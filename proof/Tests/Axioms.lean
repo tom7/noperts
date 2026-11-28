@@ -310,6 +310,7 @@ import Minimality.Type24OB1T1
 import Minimality.Type24OB1T3
 import Minimality.Type24OB1Fix
 import Minimality.Type24OB1U
+import Minimality.Type24OB1EE
 import Minimality.Type24CorePieces6
 import Minimality.Type24CorePieces7
 import Minimality.Type24CorePieces8
@@ -4718,3 +4719,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R46
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R46
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R46
+#assert_standard_axioms Minimality.T24.Cell.ob1ee_t2W_continuous
+#assert_standard_axioms Minimality.T24.Cell.ob1ee_ev_pos
+#assert_standard_axioms Minimality.T24.Cell.ob1ee_cert_ev
+#assert_standard_axioms Minimality.T24.Cell.ob1ee_N5_t2W
+#assert_standard_axioms Minimality.T24.Cell.ob1ee_N7_t2W
+#assert_standard_axioms Minimality.T24.Cell.b0t2IntHyp_of_germEE
+#assert_standard_axioms Minimality.T24.Cell.ob1ee_lStar_mem
+#assert_standard_axioms Minimality.T24.Cell.ob1ee_N7_lStar_pos
+#assert_standard_axioms Minimality.T24.Cell.b0t2IntHyp_of_endGermEE
+#assert_standard_axioms Minimality.T24.Cell.ob1EEOpenEmpty_of_germ
+#assert_standard_axioms Minimality.T24.Cell.ob1EEGerm_of_key
+#assert_standard_axioms Minimality.T24.Cell.ob1EEOpenEmpty_of_key
