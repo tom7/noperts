@@ -298,6 +298,7 @@ import Minimality.Type24CorePieces4
 import Minimality.Type24CorePieces5
 import Minimality.Type24CorePieces6
 import Minimality.Type24CorePieces7
+import Minimality.Type24CorePieces8
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3430,3 +3431,22 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.segLet_of_interior_rise
 #assert_standard_axioms Minimality.T24.Cell.segLet_of_interior_fall
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_interior_crossing
+-- Type24CorePieces8 (GR, 11-28): P1Z-NoDoubleZero, P126-LevelChord, P.t5 germs, Cp236-TwoEnd, 0536.t4
+#assert_standard_axioms Minimality.T24.Cell.coreWallE3_of_allWallE2S
+#assert_standard_axioms Minimality.T24.Cell.cellCoverEmptyAll2T_of_coreCover3
+#assert_standard_axioms Minimality.T24.Cell.openOB1_of_coreCover3
+#assert_standard_axioms Minimality.T24.Cell.p1z_no_double_zero
+#assert_standard_axioms Minimality.T24.Cell.p1z_span_break
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t5_of_P1Z_tie50
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t5_of_P1Z_tie53
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE3_of_P1Z
+#assert_standard_axioms Minimality.T24.Cell.fact_P_auto
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t5_of_levelChord
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE3_of_P_t5_levelChord
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t5_of_rim5OK_germ
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t5_of_apex_germ
+#assert_standard_axioms Minimality.T24.Cell.rForm4_of_non_crown
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_Cp_t7_of_non_crown
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_Cp_t7_of_levelChord
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE3_of_Cp_t7_levelChord
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_0536_t4_of_non_crown
