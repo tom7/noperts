@@ -298,6 +298,7 @@ import Minimality.Type24CoreWalls
 import Minimality.Type24CorePieces
 import Minimality.Type24CorePieces2
 import Minimality.Type24CorePieces3
+import Minimality.Type24CorePieces4
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3931,3 +3932,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R28
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R28
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R28
+-- Type24CorePieces4 (GN, 11-28): Theorem E1-FrontDiag closes CrownC1 on P1-Z
+#assert_standard_axioms Minimality.T24.Cell.e1_frontDiag_signs
+#assert_standard_axioms Minimality.T24.Cell.e1_frontDiag_vec
+#assert_standard_axioms Minimality.T24.Cell.e1_frontDiag_depth
+#assert_standard_axioms Minimality.T24.Cell.not_crownC1_of_P1Z
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_P1Z_all
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE_of_P1Z_all
