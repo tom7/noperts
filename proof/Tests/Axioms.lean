@@ -289,6 +289,7 @@ import Minimality.Type24WallsAll
 import Minimality.Type24WallsAll2
 import Minimality.SupportStep
 import Minimality.Type24WallsTwin
+import Minimality.Type24SplitWall
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
 import Minimality.Type24OffOB1DW3
@@ -3324,3 +3325,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.cellCoverEmptyAll2S_iff_cellCoverEmptyAll2
 #assert_standard_axioms Minimality.T24.Cell.not_holeLeaf_of_cellCoverEmptyAll2S
 #assert_standard_axioms Minimality.T24.Cell.openOB1_of_cellCoverEmptyAll2S
+-- Type24SplitWall (GI, 11-28): Lemma 0 (SplitFamily -> not WallE) and CellCoverEmptyAll2T
+#assert_standard_axioms Minimality.T24.Cell.split_imp_not_wallE
+#assert_standard_axioms Minimality.T24.Cell.twin_sd_cellB0_t2_20_50'
+#assert_standard_axioms Minimality.T24.Cell.splitTwin_imp_not_wallE
+#assert_standard_axioms Minimality.T24.Cell.cellCoverEmptyAll2S_of_T
+#assert_standard_axioms Minimality.T24.Cell.not_holeLeaf_of_cellCoverEmptyAll2T
+#assert_standard_axioms Minimality.T24.Cell.openOB1_of_cellCoverEmptyAll2T
