@@ -306,6 +306,7 @@ import Minimality.Type24CorePieces12
 import Minimality.Type24CorePieces13
 import Minimality.Type24CorePieces14
 import Minimality.Type24CorePieces15
+import Minimality.Type24CorePieces16
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3525,3 +3526,18 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.hForm_P_3_1_iff
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_3_1_neg_E1
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_crown26
+-- Type24CorePieces16 (GZ, 11-28): f236(x4) > f236(x0), counterexample under CbarIn ∧ OB1, phi4(v3) > 0
+#assert_standard_axioms Minimality.T24.Cell.f7_x0_eq
+#assert_standard_axioms Minimality.T24.Cell.f7_x4_eq
+#assert_standard_axioms Minimality.T24.Cell.f7_x0_lt_x4_iff
+#assert_standard_axioms Minimality.T24.Cell.f7_x0_lt_x4_iff_omega
+#assert_standard_axioms Minimality.T24.Cell.f7_x4_gt_x0_of_a4_le_one
+#assert_standard_axioms Minimality.T24.Cell.f7_x4_gt_x0
+#assert_standard_axioms Minimality.T24.Cell.a2t7V3_eq_segment
+#assert_standard_axioms Minimality.T24.Cell.a2t7V3_eq_pt7W
+#assert_standard_axioms Minimality.T24.Cell.a2t7V3_mem_ker3_ker7
+#assert_standard_axioms Minimality.T24.Cell.phi4_v3_identity
+#assert_standard_axioms Minimality.T24.Cell.phi4_v3_pos_iff
+#assert_standard_axioms Minimality.T24.Cell.phi4_v3_pos
+#assert_standard_axioms Minimality.T24.Cell.phi4_v3_pos_of_a4_le_one
+#assert_standard_axioms Minimality.T24.Cell.f7_x4_gt_x0_counterexample
