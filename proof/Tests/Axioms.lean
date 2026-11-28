@@ -296,6 +296,7 @@ import Minimality.Type24CoreWalls
 import Minimality.Type24SplitWall
 import Minimality.Type24CoreWalls
 import Minimality.Type24CorePieces
+import Minimality.Type24CorePieces2
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3879,3 +3880,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.not_coreWallE_of_P2a_branch2
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_0164t3_of_P2b
 #assert_standard_axioms Minimality.T24.Cell.not_coreWallE_of_P2b
+-- Type24CorePieces2 (GL, 11-28): P3-Rob (corrected sign) on A0/B0 and P1-Z gap on A2.t7_32_62
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A0_of_P3Rob
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE_A0_of_P3Rob
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_B0_of_P3Rob
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE_B0_of_P3Rob
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_P1Z
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE_A2t7_of_P1Z
