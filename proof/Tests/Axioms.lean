@@ -319,6 +319,7 @@ import Minimality.Type24OB1VE3
 import Minimality.Type24OB1VE4
 import Minimality.Type24OB1VE5
 import Minimality.Type24OB1Frontier2
+import Minimality.Type24OB1EE6
 import Minimality.Type24OB1U
 import Minimality.Type24OB1UWire
 import Minimality.Type24OB1U2
@@ -5342,3 +5343,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.ve5_rim_of_B2
 #assert_standard_axioms Minimality.T24.Cell.ve5_frontier_openOB1
 #assert_standard_axioms Minimality.T24.Cell.frontier3_openOB1
+#assert_standard_axioms Minimality.T24.Cell.ee6_rForm_of_rim
+#assert_standard_axioms Minimality.T24.Cell.ee6_fac57
+#assert_standard_axioms Minimality.T24.Cell.ee6_not_wallE_A0
+#assert_standard_axioms Minimality.T24.Cell.ee6_x5_x0
+#assert_standard_axioms Minimality.T24.Cell.ee6_w_e0_neg
+#assert_standard_axioms Minimality.T24.Cell.ee6_z16_of_WL
+#assert_standard_axioms Minimality.T24.Cell.ee6_z12_of_WL
+#assert_standard_axioms Minimality.T24.Cell.ee6_pSide_of_rim
+#assert_standard_axioms Minimality.T24.Cell.ee6_pmRim_of_ee3
+#assert_standard_axioms Minimality.T24.Cell.ob1ee5Close_of_ee6
+#assert_standard_axioms Minimality.T24.Cell.ee6_frontier_openOB1
