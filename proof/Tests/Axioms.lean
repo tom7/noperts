@@ -289,6 +289,7 @@ import Minimality.Type24WallsAll
 import Minimality.Type24WallsAll2
 import Minimality.SupportStep
 import Minimality.Type24WallsTwin
+import Minimality.Type24WallCellEquiv
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
 import Minimality.Type24OffOB1DW3
@@ -3542,3 +3543,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R2X
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R2X
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R2X
+-- Type24WallCellEquiv (GF, 11-27): wall_cellCert_or_E and CellCoverEmpty cells28 <-> CellCoverEmptyAll2(S)
+#assert_standard_axioms Minimality.T24.Cell.wall_cellCert_or_E
+#assert_standard_axioms Minimality.T24.Cell.cellWall_cellCert_or_E
+#assert_standard_axioms Minimality.T24.Cell.allWallE2_of_no_cellCert
+#assert_standard_axioms Minimality.T24.Cell.cellCoverEmpty_iff_all2
+#assert_standard_axioms Minimality.T24.Cell.cellCoverEmpty28_iff_all2
+#assert_standard_axioms Minimality.T24.Cell.cellCoverEmpty28_iff_all2S
