@@ -302,6 +302,7 @@ import Minimality.Type24CorePieces8
 import Minimality.Type24CorePieces9
 import Minimality.Type24CorePieces10
 import Minimality.Type24CorePieces11
+import Minimality.Type24CorePieces12
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3481,3 +3482,11 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.crownPersistence_236
 #assert_standard_axioms Minimality.T24.Cell.c0164_shared_f2_pos
 #assert_standard_axioms Minimality.T24.Cell.not_coreWallE4_of_c0164t8_OB1
+-- Type24CorePieces12 (GV, 11-28): P.t7_32_36 facet signs, window, apex & Rim5OK
+#assert_standard_axioms Minimality.T24.Cell.pt7_E0_facet_signs
+#assert_standard_axioms Minimality.T24.Cell.pt7_E1_facet_signs
+#assert_standard_axioms Minimality.T24.Cell.pt7_window_facets
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_apex_interior
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_apex_E1
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_rim5OK_interior
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_rim5OK_E1
