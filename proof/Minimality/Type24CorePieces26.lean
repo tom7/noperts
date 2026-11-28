@@ -50,7 +50,7 @@ noncomputable def p5W2 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : ℝ³ :=
   (1 - p5L2 x F) • (x 2 - x 1) + p5L2 x F • (x 6 - x 1)
 
 /-- The `P.t5` germ hypothesis at `w₂`. -/
-def P5E2Hyp (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
+def P5E2HypHL (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   p5L2 x F < 1 ∧ 0 < ⟪F.N 3, p5W2 x F⟫ ∧ 0 < ⟪-F.N 4, p5W2 x F⟫ ∧
   0 < ⟪F.N 6, p5W2 x F⟫ ∧ 0 < ⟪F.N 8, p5W2 x F⟫ ∧
   Rim5OK ⟪x 0, p5W2 x F⟫ ⟪x 4, p5W2 x F⟫ ⟪x 6, p5W2 x F⟫ ⟪x 2, p5W2 x F⟫ ⟪x 5, p5W2 x F⟫
@@ -451,7 +451,7 @@ theorem hl_n3_counterexample :
   exact ⟨hCb, hOB1, hl_n3_a236E, hb3, ha2u, hl_n3_faceV3Crown, hc3, hl_n3_faceE0Crown,
     hl_n3_twin_a236E, hw2⟩
 
-/-! ## Counterexample 2: Part (2) fails even when `P5E2Hyp` facet signs hold -/
+/-! ## Counterexample 2: Part (2) fails even when `P5E2HypHL` facet signs hold -/
 
 noncomputable def hl_p2_x : Fin 7 → ℝ³ := ![
   !₂[600, 0, 0],
