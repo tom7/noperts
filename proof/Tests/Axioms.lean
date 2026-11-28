@@ -315,6 +315,7 @@ import Minimality.Type24OB1UWire
 import Minimality.Type24OB1U2
 import Minimality.Type24OB1U3
 import Minimality.Type24OB1UWire2
+import Minimality.Type24OB1UWire3
 import Minimality.Type24OB1EE
 import Minimality.Type24OB1EEK
 import Minimality.Type24OB1EE2
@@ -5007,3 +5008,5 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.ho_no_64_16
 #assert_standard_axioms Minimality.T24.Cell.ho_cross_close
 #assert_standard_axioms Minimality.T24.Cell.ho_witness
+#assert_standard_axioms Minimality.T24.Cell.crw_ob1UCross
+#assert_standard_axioms Minimality.T24.Cell.crw_openOB1_of_parts
