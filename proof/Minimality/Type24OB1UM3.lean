@@ -36,7 +36,8 @@ def OB1UM4Lo : Prop :=
       (UmA0c2 x F ∨ P5GermHyp x F ∨ B0t2IntHyp x F) ∨
         ¬ WallE_cellA2_t0_02_12 x F ∨ ¬ WallE_cellA2_t2_02_52 x F ∨ ¬ WallE_cellP_t7_32_36 x F
 
-/-- **[OPEN] `a₅ > 1`, widened `OB1UMHi`:** the old closers (`A0` letters, interior points of `B0.t2_20_50` /
+/-- **[FALSE, EXACT: Carbon A108 point q108_u_no_6walls, nopert229 data/hard/holekit/q108_u.lines; x side certified only
+by B0.t0_10_20 and Cp.t4_40_46] `a₅ > 1`, widened `OB1UMHi`:** the old closers (`A0` letters, interior points of `B0.t2_20_50` /
 `A0.t2_20_50`) or one of `A2.t0_02_12`, `A2.t2_02_52`, `P.t7_32_36` is not `WallE`.  [SAMPLED: 0 counterexamples;
 the old `OB1UMHi` is refuted by 3 of the 12 exact fresh points with `a₅ > 1` (`..._x_91_264`, `..._x_92_292`,
 `..._x_93_171`), none of the walls `A0.t2`, `B0.t2` certifying, the x side certified only by 109, 114, 429.] -/
