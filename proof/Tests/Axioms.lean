@@ -308,6 +308,7 @@ import Minimality.Type24FaceV3
 import Minimality.Type24OB1Assembly
 import Minimality.Type24OB1T1
 import Minimality.Type24OB1T3
+import Minimality.Type24OB1Fix
 import Minimality.Type24CorePieces6
 import Minimality.Type24CorePieces7
 import Minimality.Type24CorePieces8
@@ -4579,3 +4580,18 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.not_crown06_of_C164K_pos
 #assert_standard_axioms Minimality.T24.Cell.C164K_fibre236_const
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_c0164t3_of_C164K
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0164t3_of_c164End'
+#assert_standard_axioms Minimality.T24.Cell.c164EndHyp'_of_c164EndHyp
+#assert_standard_axioms Minimality.T24.Cell.h236_pos_of_fac
+#assert_standard_axioms Minimality.T24.Cell.negN2_pos_of_P2b
+#assert_standard_axioms Minimality.T24.Cell.c164EndHyp'_of_C164K
+#assert_standard_axioms Minimality.T24.Cell.minor34_pos
+#assert_standard_axioms Minimality.T24.Cell.h236_lt_of_phi3u
+#assert_standard_axioms Minimality.T24.Cell.ob1SideOpen_of_open'
+#assert_standard_axioms Minimality.T24.Cell.ob1_side_split'
+#assert_standard_axioms Minimality.T24.Cell.ob1OpenEmpty'_of_openEmpty
+#assert_standard_axioms Minimality.T24.Cell.ob1Close_of_openEmpty'
+#assert_standard_axioms Minimality.T24.Cell.openOB1_of_openEmpty'
+#assert_standard_axioms Minimality.T24.Cell.not_open'_of_uRes
+#assert_standard_axioms Minimality.T24.Cell.ob1OpenEmpty'_of_parts
+#assert_standard_axioms Minimality.T24.Cell.openOB1_of_parts
