@@ -296,6 +296,7 @@ import Minimality.Type24CorePieces2
 import Minimality.Type24CorePieces3
 import Minimality.Type24CorePieces4
 import Minimality.Type24CorePieces5
+import Minimality.Type24CorePieces6
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3399,3 +3400,20 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.not_coreWallE'_of_R2b_01634
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_A2_t0_of_R2b
 #assert_standard_axioms Minimality.T24.Cell.not_coreWallE'_of_R2b_A2
+-- Type24CorePieces6 (GP, 11-28): Regions R3, R4, R5 (A92)
+#assert_standard_axioms Minimality.T24.Cell.coreWallE''_of_allWallE2S
+#assert_standard_axioms Minimality.T24.Cell.cellCoverEmptyAll2T_of_coreCover''
+#assert_standard_axioms Minimality.T24.Cell.openOB1_of_coreCover''
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A0_of_R3b
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_B0_of_R3b
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_B0_of_R3c
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A0_of_R3c
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_Cp_t7_of_R4a
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE_of_R4a
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_Cp_t7_of_R4b_E0
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_Cp_t4_of_R4
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE''_of_Cp_t4
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_B0_t3_30_50_of_R5
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE''_of_R5_30_50
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_B0_t3_30_40_of_R5
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE''_of_R5_30_40
