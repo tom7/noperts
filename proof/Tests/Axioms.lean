@@ -309,6 +309,7 @@ import Minimality.Type24CorePieces7
 import Minimality.Type24CorePieces8
 import Minimality.Type24CorePieces9
 import Minimality.Type24CorePieces10
+import Minimality.Type24CorePieces11
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -4227,3 +4228,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.faceE0Crown_of_coreWallE1
 #assert_standard_axioms Minimality.T24.Cell.holeLeaf_faceE0Crown
 #assert_standard_axioms Minimality.T24.Cell.holeLeaf_faceE0Crown_twin
+-- Type24CorePieces11 (GU, 11-28): 0164-NoCrown14, 236-CrownPersistence, c0164 shared ray
+#assert_standard_axioms Minimality.T24.Cell.no_crown14_0164
+#assert_standard_axioms Minimality.T24.Cell.no_crown14_0164_of_cbarIn
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0164t8_of_not_crown06
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0164t3_of_not_crown06
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0164t8_of_interior_not_crown06
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0164t3_of_interior_not_crown06
+#assert_standard_axioms Minimality.T24.Cell.t1_lt_t4_lt_one
+#assert_standard_axioms Minimality.T24.Cell.crownPersistence_236
+#assert_standard_axioms Minimality.T24.Cell.c0164_shared_f2_pos
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE4_of_c0164t8_OB1
