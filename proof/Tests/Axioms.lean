@@ -301,6 +301,7 @@ import Minimality.Type24OffOB1B2C
 import Minimality.Type24OffOB1E26L
 import Minimality.Type24OffOB1K0B
 import Minimality.Type24OffOB1DW5
+import Minimality.Type24OffOB1DW6
 
 /-!
 # The headline theorems use only the standard axioms
@@ -3448,3 +3449,28 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R6
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R6
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R6
+
+-- OSPEC32 (11-27): the corner DwRA45 of the double wall (Type24OffOB1DW6: view A in the wall 046 and mirror);
+-- OpenSpecialQW (= QV), OpenSpecialR2W (= R2V); left: DwRA45F (both 236 letters fail)
+#assert_standard_axioms Minimality.T24.OSpec.dw7_nA
+#assert_standard_axioms Minimality.T24.OSpec.dw7_rA
+#assert_standard_axioms Minimality.T24.OSpec.dw7_c4
+#assert_standard_axioms Minimality.T24.OSpec.dw7_viewA
+#assert_standard_axioms Minimality.T24.OSpec.dw7_viewA_sym
+#assert_standard_axioms Minimality.T24.OSpec.dw7_ra45
+#assert_standard_axioms Minimality.T24.OSpec.dwRA45F_of_resQV
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWQW_of_QV
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQW_iff_QV
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQW_iff_QU
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_QW
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialR2W_iff_R2V
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQW_of_R2W
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty_QW
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_QW
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE28_QW
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyEP28_QW
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_QW
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_QW
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R2W
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R2W
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R2W
