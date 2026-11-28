@@ -16,7 +16,7 @@ public import Minimality.Type24CorePieces27
   letters `ob1ee3_PShape` (`ω₄ ω₅ > 1`, facets `6`, `8` positive at `w(l₃)`, `σ < 1`) the closers `P5At3` /
   `B0EndGermEE` reduce to RIM letters only: `Rim5OK` at `w(l₃)` or a `B0` certificate at `x₅ - x₀`.  Facets `2`, `3`,
   `4` at `w(l₃)` are automatic (`ob1ee3_P5fac`; `a₅ < 1 < a₄` makes the facet-`3` zero lie strictly between the `025`
-  and `046` cuts).  Residue: `OB1EE3PShapeP` [OPEN, SAMPLED, G-free conclusion] and `OB1EE3PMRim` [OPEN, SAMPLED: rim
+  and `046` cuts).  Residue: `OB1EE3PShapeP` [FALSE one-sided, see its docstring; pair form in Type24OB1EE4] and `OB1EE3PMRim` [OPEN, SAMPLED: rim
   letters on P, or `B0At46` on M].
 
 `ob1ee2Close_of_ee3 : OB1EE3Rest → OB1EE3PShapeP → OB1EE3PMRim → OB1EE2Close`.
@@ -184,8 +184,9 @@ def OB1EE3Rest : Prop :=
     ¬ (oblX0 x 5 < 1 ∧ 1 < oblX0 x 4) → ¬ (oblX0 x 4 < 1 ∧ 1 < oblX0 x 5) →
     OB1EE2Side x F ∨ OB1EE2Side (x ∘ Sym.pi24) (Sym.sym24 F)
 
-/-- **[OPEN, SAMPLED: 17715 / 17715 P sides; G-free conclusion]** an E side with `a₅ < 1 < a₄` has the G-free letters
-`ob1ee3_PShape`. -/
+/-- **[FALSE, EXACT: OB1EE4, nopert229 data/hard/holekit/ob1ee4_sigma_gt1.lines]** an E side with `a₅ < 1 < a₄` has the
+G-free letters `ob1ee3_PShape`.  Fails on 221 exact one-sided P sides with `σ ∈ (1, 1.5]` (closed by `A0.t2_20_50`, not E/E
+pairs); held on the 17715 pool P sides.  Superseded by the pair form `OB1EE4PShapePair` (`ob1ee2Close_of_ee4`). -/
 def OB1EE3PShapeP : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F → OB1ERes x F →
     oblX0 x 5 < 1 → 1 < oblX0 x 4 → ob1ee3_PShape x F
