@@ -290,6 +290,7 @@ import Minimality.Type24WallsAll2
 import Minimality.SupportStep
 import Minimality.Type24WallsTwin
 import Minimality.Type24WallCellEquiv
+import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
 import Minimality.Type24OffOB1DW3
@@ -3671,3 +3672,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R17
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R17
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R17
+-- SegmentGerm (GH, 11-28): Endpoint Germ Lemma (Germ-E1 / Germ-E0) on top of SegmentHelly
+#assert_standard_axioms Minimality.exists_on_segment_of_germ_right
+#assert_standard_axioms Minimality.exists_on_segment_of_germ_left
+#assert_standard_axioms Minimality.T24.Cell.germAtE1_elim_iff
+#assert_standard_axioms Minimality.T24.Cell.germAtE0_elim_iff
+#assert_standard_axioms Minimality.T24.Cell.segLet_of_germ_E1
+#assert_standard_axioms Minimality.T24.Cell.segLet_of_germ_E0
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_of_germ_E1
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_of_germ_E0
+#assert_standard_axioms Minimality.T24.Cell.lexOrSplit_of_wall_germ_E1
+#assert_standard_axioms Minimality.T24.Cell.lexOrSplit_of_wall_germ_E0
