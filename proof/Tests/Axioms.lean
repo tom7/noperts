@@ -303,6 +303,7 @@ import Minimality.Type24CorePieces9
 import Minimality.Type24CorePieces10
 import Minimality.Type24CorePieces11
 import Minimality.Type24CorePieces12
+import Minimality.Type24CorePieces13
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3490,3 +3491,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_apex_E1
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_rim5OK_interior
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_rim5OK_E1
+-- Type24CorePieces13 (GW, 11-28): P.t7_32_36 (3,2,-1) & (1,3,+1) apex systems, crossing, counterexample
+#assert_standard_axioms Minimality.T24.Cell.dForm_P_3_2_neg_iff
+#assert_standard_axioms Minimality.T24.Cell.hForm_P_3_2_iff
+#assert_standard_axioms Minimality.T24.Cell.dForm_P_1_3_pos_iff
+#assert_standard_axioms Minimality.T24.Cell.hForm_P_1_3_iff
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_3_2_neg
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_1_3_pos
+#assert_standard_axioms Minimality.T24.Cell.pt7_depth_26_strictMono
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_crown_crossing_32
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_crown_crossing_13
+#assert_standard_axioms Minimality.T24.Cell.crownE0_not_sufficient_P_t7
