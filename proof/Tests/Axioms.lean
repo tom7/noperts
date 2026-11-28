@@ -299,6 +299,7 @@ import Minimality.Type24CorePieces
 import Minimality.Type24CorePieces2
 import Minimality.Type24CorePieces3
 import Minimality.Type24CorePieces4
+import Minimality.Type24CorePieces5
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3952,3 +3953,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R29
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R29
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R29
+-- Type24CorePieces5 (GO, 11-28): P1-Z ties + R2b (cell01634 / cellA2.t0)
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_P1Z_tie50
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_P1Z_tie53
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_P1Z_complete
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE_of_P1Z_complete
+#assert_standard_axioms Minimality.T24.Cell.coreWallE'_of_allWallE2S
+#assert_standard_axioms Minimality.T24.Cell.cellCoverEmptyAll2T_of_coreCover'
+#assert_standard_axioms Minimality.T24.Cell.openOB1_of_coreCover'
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_01634_t0_of_R2b
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE'_of_R2b_01634
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2_t0_of_R2b
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE'_of_R2b_A2
