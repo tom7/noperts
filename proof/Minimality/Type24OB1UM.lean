@@ -168,14 +168,18 @@ theorem um_closeX_of_c2 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (h : UmA0c2 x F
 /-- **[OPEN] `a₅ ≤ 1`:** off the end shape the explicit `A0` view, a `P.t5_21_61` germ or a `B0.t2_20_50` interior
 point certifies.  [SAMPLED: 0 counterexamples among 9120 exact off-shape U residue samples with `a₅ < 1` (B1 8786,
 B2 334): `UmA0c2` 8374, the rest by `P5GermHyp` at `m46x` or an end point, or `B0t2IntHyp` at the window
-midpoint.] -/
+midpoint.]
+**FALSE** [EXACT, UMW 2026-11-28]: refuted by 2 fresh off-shape points with `a₅ < 1`, see `OB1UM4Lo`
+(Type24OB1UM3). -/
 def OB1UMLo : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F → OB1URes x F →
     ¬ C164EndShape x → oblX0 x 5 ≤ 1 → UmA0c2 x F ∨ P5GermHyp x F ∨ B0t2IntHyp x F
 
 /-- **[OPEN] `a₅ > 1`:** the explicit `A0` view or an interior point of `B0.t2_20_50` or `A0.t2_20_50`.
 [SAMPLED: 0 counterexamples among 459 samples with `a₅ > 1` (B1 136, B2 323): `UmA0c2` 193, `B0t2IntHyp` at the
-window midpoint 264, two only at other interior points (one `A0`, one `B0`).] -/
+window midpoint 264, two only at other interior points (one `A0`, one `B0`).]
+**FALSE** [EXACT, UMW 2026-11-28]: refuted by 3 fresh off-shape points with `a₅ > 1`, see `OB1UM4Hi`
+(Type24OB1UM3). -/
 def OB1UMHi : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F → OB1URes x F →
     ¬ C164EndShape x → 1 < oblX0 x 5 → UmA0c2 x F ∨ B0t2IntHyp x F ∨ A0t2IntHyp x F

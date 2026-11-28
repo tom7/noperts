@@ -231,14 +231,16 @@ theorem um2_cert_of_let (F : S0xFac 9 s0x_S24 x) (h : UmA0Let x) : UmA0Cert x (u
 /-! ## The restated Props -/
 
 /-- **[OPEN] `a₅ ≤ 1`**, letters form of `OB1UMLo`.  [SAMPLED: 0 counterexamples among 9120 exact off-shape U residue
-samples with `a₅ < 1`; the first disjunct holds on 8374 (`Rim5OK` 3576, apex 4798).] -/
+samples with `a₅ < 1`; the first disjunct holds on 8374 (`Rim5OK` 3576, apex 4798).]
+Restates `OB1UMLo`, which is **FALSE** (UMW 2026-11-28, `OB1UM4Lo` in Type24OB1UM3), so this is false too. -/
 def OB1UM2Lo : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F → OB1URes x F →
     ¬ C164EndShape x → oblX0 x 5 ≤ 1 →
       (⟪F.N 8, umA0w x⟫ < 0 ∧ UmA0Let x) ∨ P5GermHyp x F ∨ B0t2IntHyp x F
 
 /-- **[OPEN] `a₅ > 1`**, letters form of `OB1UMHi`.  [SAMPLED: 0 counterexamples among 459 samples; the first
-disjunct holds on 193.] -/
+disjunct holds on 193.]
+Restates `OB1UMHi`, which is **FALSE** (UMW 2026-11-28, `OB1UM4Hi` in Type24OB1UM3), so this is false too. -/
 def OB1UM2Hi : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F → OB1URes x F →
     ¬ C164EndShape x → 1 < oblX0 x 5 →
