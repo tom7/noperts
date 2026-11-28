@@ -302,6 +302,7 @@ import Minimality.Type24CorePieces4
 import Minimality.Type24CorePieces5
 import Minimality.Type24A236Regions
 import Minimality.Type24A236Germ
+import Minimality.Type24FaceU
 import Minimality.Type24CorePieces6
 import Minimality.Type24CorePieces7
 import Minimality.Type24CorePieces8
@@ -4189,3 +4190,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.cellCoverEmptyAll2T_of_coreCover4
 #assert_standard_axioms Minimality.T24.Cell.openOB1_of_coreCover4
 #assert_standard_axioms Minimality.T24.Cell.phi4_E0_pos
+#assert_standard_axioms Minimality.T24.Cell.faceU_germs
+#assert_standard_axioms Minimality.T24.Cell.rForm4_of_cpDepthOK
+#assert_standard_axioms Minimality.T24.Cell.neg_N1_E0_pos
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0536t7_of_u
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0536t7_of_E0
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0536t7_of_v3
+#assert_standard_axioms Minimality.T24.Cell.wallE_c0536t7_of_allWallE
+#assert_standard_axioms Minimality.T24.Cell.faceU_cover
+#assert_standard_axioms Minimality.T24.Cell.faceU_cover_E0
+#assert_standard_axioms Minimality.T24.Cell.faceUCrownE0_of_allWallE
+#assert_standard_axioms Minimality.T24.Cell.holeLeaf_faceUCrownE0
+#assert_standard_axioms Minimality.T24.Cell.holeLeaf_faceUCrownE0_twin
