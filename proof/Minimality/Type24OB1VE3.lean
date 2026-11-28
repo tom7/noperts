@@ -138,14 +138,19 @@ theorem ve3_not_wallE_of_let (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hF : VE3F
   ve3_not_wallE_0536t4_of_T F (ve3_fac_T F hC.1 hF.1 hF.2) hR.1 hR.2.1 hR.2.2.1 hR.2.2.2.1 hR.2.2.2.2
 
 /-- **[OPEN] `OB1VE3Fac`:** on a V/E pair the V side has `h₀ < h₄` and `f₆(x₄) < f₆(x₀)` (Gram-free letters).
-[SAMPLED, notes OB1VE3.] -/
+[SAMPLED, notes OB1VE3.]  FALSE as stated (Carbon A107, `q107_ve_h0_eq_h4`: `h₀ = h₄ = 117/56` on a V/E pair; EXACT
+except the `CWinHyp` / `PWinHyp` conjuncts of the twin's E residue, notes OB1VE4).  Tie-tolerant replacement:
+`OB1VE4Fac` (`h₀ ≤ h₄`, Type24OB1VE4). -/
 def OB1VE3Fac : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F →
     A236E (x ∘ Sym.pi24) (Sym.sym24 F) →
     (OB1VRes x F ∧ OB1ERes (x ∘ Sym.pi24) (Sym.sym24 F) → VE3FacLet x F) ∧
     (OB1ERes x F ∧ OB1VRes (x ∘ Sym.pi24) (Sym.sym24 F) → VE3FacLet (x ∘ Sym.pi24) (Sym.sym24 F))
 
-/-- **[OPEN] `OB1VE3Rim`:** on a V/E pair the V side has the rim letters at `T`.  [SAMPLED, notes OB1VE3.] -/
+/-- **[OPEN] `OB1VE3Rim`:** on a V/E pair the V side has the rim letters at `T`.  [SAMPLED, notes OB1VE3.]  FALSE as
+stated (Carbon A107, `q107_ve_z3_eq_z6`: `z₃(T) = z₆(T) = 16/5` on a V/E pair; EXACT except the `CWinHyp` / `PWinHyp`
+conjuncts of the twin's E residue, notes OB1VE4).  Tie-tolerant replacement: `OB1VE4Rim` + `OB1VE4Tie`
+(Type24OB1VE4). -/
 def OB1VE3Rim : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F →
     A236E (x ∘ Sym.pi24) (Sym.sym24 F) →
