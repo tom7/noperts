@@ -411,6 +411,7 @@ import Minimality.Type24OffOB1All
 import Minimality.Type24OffOB1All2
 import Minimality.Type24OffOB1All3
 import Minimality.Type24OffOB1All4
+import Minimality.Type24OffOB1All5
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5106,3 +5107,24 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.um_minusB2
 #assert_standard_axioms Minimality.T24.Cell.um_openOB1_of_parts
 #assert_standard_axioms Minimality.T24.Cell.frontier_openOB1
+#assert_standard_axioms Minimality.T24.OSpec.offz_45u
+#assert_standard_axioms Minimality.T24.OSpec.offz_03
+#assert_standard_axioms Minimality.T24.OSpec.offz_46
+#assert_standard_axioms Minimality.T24.OSpec.offz_543
+#assert_standard_axioms Minimality.T24.OSpec.offz_23
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_offzZ1
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_offzZ2
+#assert_standard_axioms Minimality.T24.OSpec.offz_GL4_of
+#assert_standard_axioms Minimality.T24.OSpec.offz_GL3_of4
+#assert_standard_axioms Minimality.T24.OSpec.offz_rightG4_of
+#assert_standard_axioms Minimality.T24.OSpec.offz_rightG3_of4
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWAll6_of_all5
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWAll5_of_all6
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWAll6_of_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll6_iff_All5
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll6_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All6
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All6
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_All6
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_ob1HoleCore_All6
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_ob1OpenEmpty_All6
