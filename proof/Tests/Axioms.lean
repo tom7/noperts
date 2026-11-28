@@ -326,6 +326,7 @@ import Minimality.Type24CorePieces21
 import Minimality.Type24CorePieces22
 import Minimality.Type24CorePieces23
 import Minimality.Type24CorePieces24
+import Minimality.Type24CorePieces25
 import Minimality.Type24Fibre236
 import Minimality.Type24CorePieces20
 import Minimality.SegmentGerm
@@ -4623,3 +4624,13 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.hi_h236_lt_of_phi3u
 #assert_standard_axioms Minimality.T24.Cell.hi_witness
 #assert_standard_axioms Minimality.T24.Cell.hj_counterexample
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0536t7_of_z5_eq_z0_lt
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0536t7_of_z5_eq_z0_gt
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_Cp_t7_of_z5_eq_z0_lt
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_Cp_t7_of_z5_eq_z0_gt
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0536t7_or_Cp_of_z5_eq_z0
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0536t7_of_apex_E0
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_Cp_t7_of_apex_E0
+#assert_standard_axioms Minimality.T24.Cell.hk_ex24_not_wallE_0536
+#assert_standard_axioms Minimality.T24.Cell.hk_ex24_not_wallE_Cp
+#assert_standard_axioms Minimality.T24.Cell.hk_witness
