@@ -312,6 +312,7 @@ import Minimality.Type24CorePieces10
 import Minimality.Type24CorePieces11
 import Minimality.Type24CorePieces12
 import Minimality.Type24CorePieces13
+import Minimality.Type24CorePieces14
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -4277,3 +4278,12 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R36
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R36
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R36
+-- Type24CorePieces14 (GX, 11-28): P7-S2, level-chord 26 criterion, counterexample check
+#assert_standard_axioms Minimality.T24.Cell.cellRimScalar_cellP_eq
+#assert_standard_axioms Minimality.T24.Cell.cellP_rimSign
+#assert_standard_axioms Minimality.T24.Cell.p7_S2
+#assert_standard_axioms Minimality.T24.Cell.p7_S2_hForm
+#assert_standard_axioms Minimality.T24.Cell.p7_S2_zero_not_strict
+#assert_standard_axioms Minimality.T24.Cell.p7_S2_window
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_levelChord26
+#assert_standard_axioms Minimality.T24.Cell.levelChord26_counterexample_check
