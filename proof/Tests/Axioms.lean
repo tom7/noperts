@@ -309,6 +309,7 @@ import Minimality.Type24OB1Assembly
 import Minimality.Type24OB1T1
 import Minimality.Type24OB1T3
 import Minimality.Type24OB1Fix
+import Minimality.Type24OB1V
 import Minimality.Type24OB1U
 import Minimality.Type24OB1UWire
 import Minimality.Type24OB1EE
@@ -4790,3 +4791,17 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R48
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R48
 #assert_standard_axioms Minimality.T24.Cell.hj_counterexample
+#assert_standard_axioms Minimality.T24.Cell.ob1v_phi3u_twin_id
+#assert_standard_axioms Minimality.T24.Cell.ob1v_twin_phi3u_pos
+#assert_standard_axioms Minimality.T24.Cell.ob1v_phi3u_pos_of_twin
+#assert_standard_axioms Minimality.T24.Cell.ob1v_res_EU
+#assert_standard_axioms Minimality.T24.Cell.ob1VOpenEmpty_of_VE
+#assert_standard_axioms Minimality.T24.Cell.openOB1_of_parts_VE
+#assert_standard_axioms Minimality.T24.Cell.ob1v_N2_W2
+#assert_standard_axioms Minimality.T24.Cell.p5GermHyp_of_p5E2
+#assert_standard_axioms Minimality.T24.Cell.not_open'_of_p5E2
+#assert_standard_axioms Minimality.T24.Cell.not_open'_of_c164End'
+#assert_standard_axioms Minimality.T24.Cell.not_open'_of_vClose
+#assert_standard_axioms Minimality.T24.Cell.ob1VEOpenEmpty_of_close
+#assert_standard_axioms Minimality.T24.Cell.ob1VOpenEmpty_of_close
+#assert_standard_axioms Minimality.T24.Cell.openOB1_of_parts_close
