@@ -203,8 +203,11 @@ theorem ee4_pShape_of_st (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (ha5 : oblX0 x
 def ee4_ST (x : Fin 7 → ℝ³) : Prop :=
   ∃ σ τ : ℝ, 0 ≤ σ ∧ σ < 1 ∧ 0 < τ ∧ τ < 1 ∧ x 3 - x 0 = σ • (x 4 - x 0) + τ • (x 5 - x 0)
 
-/-- **[OPEN, SAMPLED: `σ, τ ∈ [0.538, 0.979]` on all 36958 sides of the 14561 + 3918 OB1EE2 / ADV61 exact E/E
-pair lines; G-free conclusion]** on a P/M E/E pair the P side has `ee4_ST` (both orientations).  The ONE-SIDED form (P side residue
+/-- **[FALSE, EXACT: Carbon A106 Thm 1.1, refereed in nopert229 OB1EE5 (data/hard/holekit/q106_ee.lines): an exact
+rational E/E pair with `σ = 6/5`, `τ = 19/20` on the P side; 397 exact E/E pairs around it, all with `σ ≈ 1.2`;
+replaced by `OB1EE5PShapePair` (Type24OB1EE5, `ee5_frontier_openOB1`).  Before: `σ, τ ∈ [0.538, 0.979]` on all
+36958 sides of the 14561 + 3918 OB1EE2 / ADV61 exact E/E pair lines]** on a P/M E/E pair the P side has `ee4_ST` (both
+orientations).  The ONE-SIDED form (P side residue
 only, i.e. `OB1EE3PShapeP`) is FALSE: 221 exact P sides with `σ ∈ (1, 1.5]`, 13 of them also with `a₃ > a₄`
 (facet `8` negative at `w(l₃)`, `ee4_N8_w3_iff`), all closed by the `A0.t2_20_50` wall; in every exact `σ`-push of
 a P side the M twin left its residue (nopert229 OB1EE4). -/
