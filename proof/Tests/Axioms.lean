@@ -303,6 +303,7 @@ import Minimality.Type24CorePieces5
 import Minimality.Type24A236Regions
 import Minimality.Type24A236Germ
 import Minimality.Type24CorePieces6
+import Minimality.Type24CorePieces7
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -4093,3 +4094,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R31
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R31
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R31
+-- Type24CorePieces7 (GQ, 11-28): P.t5_21_61, Cp.t7_32_36 (E1), C.t1_01_61, interior crossing
+#assert_standard_axioms Minimality.T24.Cell.rForm5_of_rim5OK
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t5_of_window
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE''_of_P_t5
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t5_of_half
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_Cp_t7_of_R4c_E1
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE''_of_Cp_t7_E1
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_C_t1_of_window
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE''_of_C_t1
+#assert_standard_axioms Minimality.T24.Cell.segLet_of_interior_rise
+#assert_standard_axioms Minimality.T24.Cell.segLet_of_interior_fall
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_interior_crossing
