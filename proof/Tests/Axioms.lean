@@ -326,6 +326,7 @@ import Minimality.Type24OB1EEK
 import Minimality.Type24OB1EE2
 import Minimality.Type24OB1EE3
 import Minimality.Type24OB1EE4
+import Minimality.Type24OB1EE5
 import Minimality.Type24CorePieces6
 import Minimality.Type24CorePieces7
 import Minimality.Type24CorePieces8
@@ -5192,3 +5193,19 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.hp_persistTie_06_counterexample
 #assert_standard_axioms Minimality.T24.Cell.hp_persistTie_50_counterexample
 #assert_standard_axioms Minimality.T24.Cell.hp_tieWR_close_false
+#assert_standard_axioms Minimality.T24.Cell.ee5_a3_lt_a4
+#assert_standard_axioms Minimality.T24.Cell.ee5_a5_lt_a3
+#assert_standard_axioms Minimality.T24.Cell.ee5_N8_x5_neg
+#assert_standard_axioms Minimality.T24.Cell.ee5_not_wallE_A0_of_sigma
+#assert_standard_axioms Minimality.T24.Cell.ee5_closeWallsX_of_A0
+#assert_standard_axioms Minimality.T24.Cell.ee5_shape_of_pSide
+#assert_standard_axioms Minimality.T24.Cell.ee5_pSide_of_rim
+#assert_standard_axioms Minimality.T24.Cell.ee5_close_of_ee2Close
+#assert_standard_axioms Minimality.T24.Cell.ob1ee5Close_of_ee5
+#assert_standard_axioms Minimality.T24.Cell.ee5_not_openW
+#assert_standard_axioms Minimality.T24.Cell.ob1EEOpenEmptyW_of_ee5Close
+#assert_standard_axioms Minimality.T24.Cell.ee5_openEmptyW_of_openEmpty
+#assert_standard_axioms Minimality.T24.Cell.ob1EEOpenEmptyW_of_ee5
+#assert_standard_axioms Minimality.T24.Cell.ee5_openEmptyW
+#assert_standard_axioms Minimality.T24.Cell.ee5_openOB1_of_parts0536
+#assert_standard_axioms Minimality.T24.Cell.ee5_frontier_openOB1
