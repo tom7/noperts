@@ -324,6 +324,7 @@ import Minimality.Type24CorePieces18
 import Minimality.Type24CorePieces19
 import Minimality.Type24CorePieces21
 import Minimality.Type24CorePieces22
+import Minimality.Type24CorePieces23
 import Minimality.Type24Fibre236
 import Minimality.Type24CorePieces20
 import Minimality.SegmentGerm
@@ -4615,3 +4616,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.doubleTie_01_witness
 #assert_standard_axioms Minimality.T24.Cell.doubleTie_16_witness
 #assert_standard_axioms Minimality.T24.Cell.doubleTie_64_witness
+#assert_standard_axioms Minimality.T24.Cell.hi_minor34_pos
+#assert_standard_axioms Minimality.T24.Cell.hi_phi3u_minor_identity
+#assert_standard_axioms Minimality.T24.Cell.b4_lt_b3_of_phi3u
+#assert_standard_axioms Minimality.T24.Cell.hi_h236_lt_of_phi3u
+#assert_standard_axioms Minimality.T24.Cell.hi_witness
