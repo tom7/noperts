@@ -297,6 +297,7 @@ import Minimality.Type24ViewGen
 import Minimality.Type24OffOB1S1
 import Minimality.Type24OffOB1K0
 import Minimality.Type24OffOB1B2C
+import Minimality.Type24OffOB1DW5
 
 /-!
 # The headline theorems use only the standard axioms
@@ -3335,3 +3336,38 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_bsView'
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_horizA'
 #assert_standard_axioms Minimality.T24.OSpec.dw5_viewB'
+
+-- OSPEC26 (11-27): the tie stratum of the double-wall slice tau = 0 (Type24OffOB1DW5: views V1 / W and mirrors);
+-- OpenSpecialQV (= QU), OpenSpecialR2V (= R2U); left: DwRA45
+#assert_standard_axioms Minimality.T24.OSpec.robUniLex_five_v1A
+#assert_standard_axioms Minimality.T24.OSpec.robUniLex_five_v1B
+#assert_standard_axioms Minimality.T24.OSpec.rimV1_cyc
+#assert_standard_axioms Minimality.T24.OSpec.rimW_cyc
+#assert_standard_axioms Minimality.T24.OSpec.dw6_qb
+#assert_standard_axioms Minimality.T24.OSpec.dw6_u
+#assert_standard_axioms Minimality.T24.OSpec.dw6_viewV1
+#assert_standard_axioms Minimality.T24.OSpec.dw6_viewV1_sym
+#assert_standard_axioms Minimality.T24.OSpec.dw6_rect
+#assert_standard_axioms Minimality.T24.OSpec.dw6_level
+#assert_standard_axioms Minimality.T24.OSpec.dw6_viewW
+#assert_standard_axioms Minimality.T24.OSpec.dw6_viewW_sym
+#assert_standard_axioms Minimality.T24.OSpec.dw6_sig_v46
+#assert_standard_axioms Minimality.T24.OSpec.dw6_sig_v52
+#assert_standard_axioms Minimality.T24.OSpec.dw6_tie
+#assert_standard_axioms Minimality.T24.OSpec.dwRA45_of_resQU
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWQV_of_QU
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQV_iff_QU
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_QV
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQ_of_QV
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialO_of_QV
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialR2V_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQV_of_R2V
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty_QV
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_QV
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE28_QV
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyEP28_QV
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_QV
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_QV
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R2V
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R2V
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R2V
