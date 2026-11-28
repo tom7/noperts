@@ -26,7 +26,7 @@ Closes the remaining OB1 residue clusters:
 - **HA3 (`B0.t3` apex germ):**
   - `dForm_B0_iff`: exact `dForm` depth characterization on `cellB0`.
   - `not_wallE_B0_t3_30_50_of_apex_E0`, `not_wallE_B0_t3_30_40_of_apex_E0`, and
-    `not_wallE_B0_t3_30_50_of_apex_interior`, plus `CoreWallE''` corollaries.
+    `not_coreWallE''_of_B0_t3_30_50_apex_E0` (the interior apex versions are in `Type24CorePieces18`).
 - **HA4 (`R2b` for `A2.t0_02_12` without `G_bc = 0`):**
   - `not_wallE_A2_t0_of_R2b_neg_Gbc`: when `⟪x 2 - x 1, x 6 - x 1⟫ < 0` (`G_bc < 0`),
     `0 < omega4 x`, `t0_nB x ≤ 0`, `0 < t0_s8 x`, `G_ab < 0`, and `z_3(x 1 - x 2) < 0` close
