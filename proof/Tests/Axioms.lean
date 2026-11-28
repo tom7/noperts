@@ -311,6 +311,7 @@ import Minimality.Type24OffOB1IE26D
 import Minimality.Type24OffOB1IB0
 import Minimality.Type24OffOB1IB2
 import Minimality.Type24OffOB1IB3
+import Minimality.Type24OffOB1IB4
 import Minimality.Type24OffOB1IJ64
 import Minimality.Type24OffOB1IJ64B
 import Minimality.Type24OffOB1IK0
@@ -3819,3 +3820,18 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R26
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R26
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R26
+#assert_standard_axioms Minimality.T24.OSpec.ib4_c3
+#assert_standard_axioms Minimality.T24.OSpec.ib4_not_dw
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_b2cF_gen
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_b2cF
+#assert_standard_axioms Minimality.T24.OSpec.b2c_angle6
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_b2cC
+#assert_standard_axioms Minimality.T24.OSpec.b2c_ia_angle
+#assert_standard_axioms Minimality.T24.OSpec.b2cLet4_lex
+#assert_standard_axioms Minimality.T24.OSpec.b2cJRes_of
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWR24_of_R21
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialR24_iff_R21
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_R24
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R24
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R24
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R24
