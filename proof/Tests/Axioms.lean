@@ -309,6 +309,7 @@ import Minimality.Type24CorePieces15
 import Minimality.Type24CorePieces16
 import Minimality.Type24CorePieces17
 import Minimality.Type24CorePieces18
+import Minimality.Type24CorePieces19
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3579,3 +3580,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.not_coreWallE1_of_A0_t0_interior
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_D_t6_of_interior
 #assert_standard_axioms Minimality.T24.Cell.wallE_D_t6_25_35_of_allWallE2S
+#assert_standard_axioms Minimality.T24.Cell.cellB0_rimSign
+#assert_standard_axioms Minimality.T24.Cell.hForm_B0_0_4_at_seg
+#assert_standard_axioms Minimality.T24.Cell.dForm_B0_0_4_neg
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_B0_t2_of_apex_m4
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE1_of_B0_t2_apex_m4
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_B0_t2_of_pt7_fail
