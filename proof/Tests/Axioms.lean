@@ -309,6 +309,7 @@ import Minimality.Type24OffOB1IB0
 import Minimality.Type24OffOB1IB2
 import Minimality.Type24OffOB1IJ64
 import Minimality.Type24OffOB1IK0
+import Minimality.Type24OffOB1IK0B
 import Minimality.Type24OffOB1K0B
 import Minimality.Type24OffOB1K0C
 import Minimality.Type24OffOB1DW5
@@ -3683,3 +3684,18 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_of_germ_E0
 #assert_standard_axioms Minimality.T24.Cell.lexOrSplit_of_wall_germ_E1
 #assert_standard_axioms Minimality.T24.Cell.lexOrSplit_of_wall_germ_E0
+#assert_standard_axioms Minimality.T24.OSpec.k0s3_clauses
+#assert_standard_axioms Minimality.T24.OSpec.k0s3_rimG
+#assert_standard_axioms Minimality.T24.OSpec.k0s3View_cell
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_k0s3
+#assert_standard_axioms Minimality.T24.OSpec.tieOrd
+#assert_standard_axioms Minimality.T24.OSpec.rimT_of_cnf
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_k0s3_tie
+#assert_standard_axioms Minimality.T24.OSpec.k0S3Res_of
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWR19_of_R11
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialR19_iff_R11
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_R19
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_R19
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R19
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R19
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R19
