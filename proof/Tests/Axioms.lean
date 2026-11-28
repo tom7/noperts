@@ -298,6 +298,8 @@ import Minimality.Type24OffOB1S1
 import Minimality.Type24OffOB1K0
 import Minimality.Type24OffOB1J64
 import Minimality.Type24OffOB1B2C
+import Minimality.Type24OffOB1E26L
+import Minimality.Type24OffOB1K0B
 import Minimality.Type24OffOB1DW5
 
 /-!
@@ -3394,3 +3396,55 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R2V
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R2V
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R2V
+-- OSPEC31 (11-27): the E26CondI letters on s = 1 / TBs1 (A derived, C / D / E only on explicit tau / Z pieces), the
+-- mirror Bs view on the D failure (BsMirD); OpenSpecialR7 (= R4)
+#assert_standard_axioms Minimality.T24.OSpec.e26L_dVU_pos
+#assert_standard_axioms Minimality.T24.OSpec.e26L_bc_pos
+#assert_standard_axioms Minimality.T24.OSpec.e26L_idA
+#assert_standard_axioms Minimality.T24.OSpec.e26L_idE
+#assert_standard_axioms Minimality.T24.OSpec.e26L_idC
+#assert_standard_axioms Minimality.T24.OSpec.e26L_idD
+#assert_standard_axioms Minimality.T24.OSpec.e26L_coords
+#assert_standard_axioms Minimality.T24.OSpec.e26L_dVE_s1
+#assert_standard_axioms Minimality.T24.OSpec.e26L_A
+#assert_standard_axioms Minimality.T24.OSpec.e26L_E
+#assert_standard_axioms Minimality.T24.OSpec.e26L_C
+#assert_standard_axioms Minimality.T24.OSpec.e26L_D
+#assert_standard_axioms Minimality.T24.OSpec.e26L_letters
+#assert_standard_axioms Minimality.T24.OSpec.e26L_lex_total
+#assert_standard_axioms Minimality.T24.OSpec.bsCondSym_of_s1D
+#assert_standard_axioms Minimality.T24.OSpec.bsCond_of_t1D
+#assert_standard_axioms Minimality.T24.OSpec.e26LRes_of
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWR7_of_R4
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialR7_iff_R4
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_R7
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R7
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R7
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R7
+#assert_standard_axioms Minimality.T24.OSpec.lex_comb4
+#assert_standard_axioms Minimality.T24.OSpec.k0AffW_of
+#assert_standard_axioms Minimality.T24.OSpec.k0AffT_of
+#assert_standard_axioms Minimality.T24.OSpec.k0AffT_sym_of
+#assert_standard_axioms Minimality.T24.OSpec.k0_z35_id
+#assert_standard_axioms Minimality.T24.OSpec.k0RU4_of_affT
+#assert_standard_axioms Minimality.T24.OSpec.k0ViewOK_of_acute2
+#assert_standard_axioms Minimality.T24.OSpec.k0ViewOK_sym_of_acute2
+#assert_standard_axioms Minimality.T24.OSpec.k0Res2_of
+#assert_standard_axioms Minimality.T24.OSpec.bs1_core
+#assert_standard_axioms Minimality.T24.OSpec.bs1_h20_of
+#assert_standard_axioms Minimality.T24.OSpec.bs1_h60_of
+#assert_standard_axioms Minimality.T24.OSpec.bs1Res2_of
+#assert_standard_axioms Minimality.T24.OSpec.diag_n5
+#assert_standard_axioms Minimality.T24.OSpec.diag_45
+#assert_standard_axioms Minimality.T24.OSpec.diag_conv
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_diagA
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_diagB
+#assert_standard_axioms Minimality.T24.OSpec.diag_sides_of_obtuse
+#assert_standard_axioms Minimality.T24.OSpec.k0DiagRes_of
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWR6_of_R3
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialR6_iff_R3
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_R6
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_R6
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R6
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R6
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R6
