@@ -293,6 +293,7 @@ import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
 import Minimality.Type24OffOB1DW3
 import Minimality.Type24OffOB1DW4
+import Minimality.Type24ViewGen
 import Minimality.Type24OffOB1S1
 import Minimality.Type24OffOB1K0
 import Minimality.Type24OffOB1B2C
@@ -3324,3 +3325,13 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.cellCoverEmptyAll2S_iff_cellCoverEmptyAll2
 #assert_standard_axioms Minimality.T24.Cell.not_holeLeaf_of_cellCoverEmptyAll2S
 #assert_standard_axioms Minimality.T24.Cell.openOB1_of_cellCoverEmptyAll2S
+-- Type24ViewGen (VIEWGEN, 11-27): rim certificate robUniLex_of_cnf, generic view lemma lexAny_of_view(_R), re-derivations
+#assert_standard_axioms Minimality.T24.ViewGen.robUniLex_of_cnf
+#assert_standard_axioms Minimality.T24.ViewGen.lexAny_of_view_R
+#assert_standard_axioms Minimality.T24.ViewGen.lexAny_of_view
+#assert_standard_axioms Minimality.T24.OSpec.robUniLex_five_bs1'
+#assert_standard_axioms Minimality.T24.OSpec.robUniLex_five_dwA'
+#assert_standard_axioms Minimality.T24.OSpec.robUniLex_six_dw'
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_bsView'
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_horizA'
+#assert_standard_axioms Minimality.T24.OSpec.dw5_viewB'
