@@ -317,6 +317,7 @@ import Minimality.Type24CorePieces14
 import Minimality.Type24CorePieces15
 import Minimality.Type24CorePieces16
 import Minimality.Type24CorePieces17
+import Minimality.Type24CorePieces18
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -4391,3 +4392,19 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R38
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R38
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R38
+-- Type24CorePieces18 (HB, 11-28): B0.t3 / A2.t0 interior apex, A2.t2 / A0.t0 / D.t6 interior
+#assert_standard_axioms Minimality.T24.Cell.hForm_B0_iff
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_B0_t3_30_50_of_apex_interior
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_B0_t3_30_40_of_apex_interior
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE''_of_B0_t3_30_50_apex_interior
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE''_of_B0_t3_30_40_apex_interior
+#assert_standard_axioms Minimality.T24.Cell.dForm_A2_iff
+#assert_standard_axioms Minimality.T24.Cell.hForm_A2_iff
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2_t0_of_apex_interior
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE'_of_A2_t0_apex_interior
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2_t2_of_interior
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE1_of_A2_t2_interior
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A0_t0_of_interior
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE1_of_A0_t0_interior
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_D_t6_of_interior
+#assert_standard_axioms Minimality.T24.Cell.wallE_D_t6_25_35_of_allWallE2S
