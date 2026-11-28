@@ -10,10 +10,8 @@ public import Minimality.Type24CorePieces27
 `OB1EE2Close` (Type24OB1EE2) asks: on an E/E pair one side has `B0At46`, `B0EndGermEE` or `P5At3`.  Split by
 `a₄, a₅` vs `1` (`π₂₄` swaps them):
 
-- `OB1EE3O` (`a₄, a₅ ≤ 1`): the end germ on some side [OPEN, SAMPLED: 38 exact pairs];
-- `OB1EE3MM` (`a₄, a₅ > 1`): `B0At46` on some side [OPEN, SAMPLED: 4 exact pairs; Carbon A102 Thm 3.1 says this class
-  is empty, which is FALSE: the class is non-empty on exact E/E pairs];
-- `OB1EE3Edge` (`a₅ = 1 < a₄` or `a₄ = 1 < a₅`) [OPEN, no sampled instance];
+- `OB1EE3Rest`: pairs outside the P / M class (`a₄, a₅ ≤ 1`; `a₄, a₅ > 1`, non-empty although Carbon A102 Thm 3.1
+  says it is empty; one `= 1 <` the other) [OPEN, SAMPLED, class-free conclusion `OB1EE2Side` on some side];
 - `P` / `M` pairs (`a₅ < 1 < a₄` on the P side): proved here (`ob1ee3_pSide_of_rim`) that on a P side with the G-free
   letters `ob1ee3_PShape` (`ω₄ ω₅ > 1`, facets `6`, `8` positive at `w(l₃)`, `σ < 1`) the closers `P5At3` /
   `B0EndGermEE` reduce to RIM letters only: `Rim5OK` at `w(l₃)` or a `B0` certificate at `x₅ - x₀`.  Facets `2`, `3`,
@@ -21,7 +19,7 @@ public import Minimality.Type24CorePieces27
   and `046` cuts).  Residue: `OB1EE3PShapeP` [OPEN, SAMPLED, G-free conclusion] and `OB1EE3PMRim` [OPEN, SAMPLED: rim
   letters on P, or `B0At46` on M].
 
-`ob1ee2Close_of_ee3 : OB1EE3O → OB1EE3MM → OB1EE3Edge → OB1EE3PShapeP → OB1EE3PMRim → OB1EE2Close`.
+`ob1ee2Close_of_ee3 : OB1EE3Rest → OB1EE3PShapeP → OB1EE3PMRim → OB1EE2Close`.
 -/
 
 @[expose] public section
@@ -154,7 +152,7 @@ theorem ob1ee3_endGerm_of_cert (F : S0xFac 9 s0x_S24 x) (ha5 : oblX0 x 5 ≤ 1) 
 /-! ## The P side: closers = rim letters -/
 
 /-- **[G-free letters of a P side]** `ω₄ ω₅ > 1`, facets `6` and `8` positive at `w(l₃)`, and `σ < 1` in the `0345`
-decomposition (nopert229 OB1EE3: all four hold on all 14509 sampled P sides; `σ, τ < 1` on all 29102 sides). -/
+decomposition (nopert229 OB1EE3: all four hold on all 17715 sampled P sides; `σ, τ < 1` on all 36938 sides). -/
 def ob1ee3_PShape (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   1 < omega4 x * omega5 x ∧ 0 < ⟪F.N 6, ob1ee2_w3 F⟫ ∧ 0 < ⟪F.N 8, ob1ee2_w3 F⟫ ∧
     ∃ σ τ : ℝ, 0 < τ ∧ σ < 1 ∧ x 3 - x 0 = σ • (x 4 - x 0) + τ • (x 5 - x 0)
@@ -176,33 +174,23 @@ theorem ob1ee3_pSide_of_rim (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (ha5 : oblX
 
 /-! ## The class split -/
 
-/-- **[OPEN, SAMPLED: 38 exact pairs, all closed by the end germ]** `a₄, a₅ ≤ 1`: the end germ on some side. -/
-def OB1EE3O : Prop :=
+/-- **[OPEN, SAMPLED: 0 failures on 754 exact pairs]** pairs outside the P / M class (`a₄, a₅ ≤ 1`, or both `> 1`, or
+one `= 1 <` the other): one side has a closer at its explicit view.  The class-sharp forms are false: one exact pair with
+`a₄, a₅ < 1` has no end germ on either side (closed by `B0At46`), one with `a₄, a₅ > 1` has no `B0At46` (closed by the
+end germ); nopert229 OB1EE3. -/
+def OB1EE3Rest : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F →
     A236E (x ∘ Sym.pi24) (Sym.sym24 F) → OB1ERes x F → OB1ERes (x ∘ Sym.pi24) (Sym.sym24 F) →
-    oblX0 x 4 ≤ 1 → oblX0 x 5 ≤ 1 → B0EndGermEE x F ∨ B0EndGermEE (x ∘ Sym.pi24) (Sym.sym24 F)
-
-/-- **[OPEN, SAMPLED: 4 exact pairs, all closed by `B0At46`]** `a₄, a₅ > 1`: `B0At46` on some side (Carbon A102
-Thm 3.1, "this class is empty", is false: e.g. nopert229 r31s35_nb30_k0_e3e-02, `a₄ ≈ 1.0007`, `a₅ ≈ 1.079`). -/
-def OB1EE3MM : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F →
-    A236E (x ∘ Sym.pi24) (Sym.sym24 F) → OB1ERes x F → OB1ERes (x ∘ Sym.pi24) (Sym.sym24 F) →
-    1 < oblX0 x 4 → 1 < oblX0 x 5 → B0At46 x F ∨ B0At46 (x ∘ Sym.pi24) (Sym.sym24 F)
-
-/-- **[OPEN, no sampled instance]** the edge classes `a₅ = 1 < a₄` / `a₄ = 1 < a₅`. -/
-def OB1EE3Edge : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F →
-    A236E (x ∘ Sym.pi24) (Sym.sym24 F) → OB1ERes x F → OB1ERes (x ∘ Sym.pi24) (Sym.sym24 F) →
-    (oblX0 x 5 = 1 ∧ 1 < oblX0 x 4) ∨ (oblX0 x 4 = 1 ∧ 1 < oblX0 x 5) →
+    ¬ (oblX0 x 5 < 1 ∧ 1 < oblX0 x 4) → ¬ (oblX0 x 4 < 1 ∧ 1 < oblX0 x 5) →
     OB1EE2Side x F ∨ OB1EE2Side (x ∘ Sym.pi24) (Sym.sym24 F)
 
-/-- **[OPEN, SAMPLED: 14509 / 14509 P sides; G-free conclusion]** an E side with `a₅ < 1 < a₄` has the G-free letters
+/-- **[OPEN, SAMPLED: 17715 / 17715 P sides; G-free conclusion]** an E side with `a₅ < 1 < a₄` has the G-free letters
 `ob1ee3_PShape`. -/
 def OB1EE3PShapeP : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F → OB1ERes x F →
     oblX0 x 5 < 1 → 1 < oblX0 x 4 → ob1ee3_PShape x F
 
-/-- **[OPEN, SAMPLED: 0 failures on 14509 exact P/M pairs]** on a P/M pair the P side has its rim letters or the M
+/-- **[OPEN, SAMPLED: 0 failures on 17715 exact P/M pairs]** on a P/M pair the P side has its rim letters or the M
 side has `B0At46` (both orientations). -/
 def OB1EE3PMRim : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F →
@@ -210,43 +198,32 @@ def OB1EE3PMRim : Prop :=
     (oblX0 x 5 < 1 → 1 < oblX0 x 4 → ob1ee3_PRim x F ∨ B0At46 (x ∘ Sym.pi24) (Sym.sym24 F)) ∧
     (oblX0 x 4 < 1 → 1 < oblX0 x 5 → ob1ee3_PRim (x ∘ Sym.pi24) (Sym.sym24 F) ∨ B0At46 x F)
 
-/-- **Class split:** the five branch Props give `OB1EE2Close` (hence `OB1EEOpenEmpty`, `ob1EEOpenEmpty_of_ee2Close`). -/
-theorem ob1ee2Close_of_ee3 (hO : OB1EE3O) (hM : OB1EE3MM) (hE : OB1EE3Edge) (hS : OB1EE3PShapeP)
-    (hR : OB1EE3PMRim) : OB1EE2Close := by
+/-- **Class split:** the three branch Props give `OB1EE2Close` (hence `OB1EEOpenEmpty`, `ob1EEOpenEmpty_of_ee2Close`). -/
+theorem ob1ee2Close_of_ee3 (hE : OB1EE3Rest) (hS : OB1EE3PShapeP) (hR : OB1EE3PMRim) : OB1EE2Close := by
   intro x F hC hO1 hA hA' r r'
   have hC' : CbarIn (x ∘ Sym.pi24) := (Sym.cbarIn_comp_pi24 x).2 hC
   have hO1' : H24K.SAT.OB1 (x ∘ Sym.pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO1
   have o4 : oblX0 (x ∘ Sym.pi24) 4 = oblX0 x 5 := by rw [Sym.oblX0_comp_pi24]; simp
   have o5 : oblX0 (x ∘ Sym.pi24) 5 = oblX0 x 4 := by rw [Sym.oblX0_comp_pi24]; simp
-  by_cases h4 : oblX0 x 4 ≤ 1 <;> by_cases h5 : oblX0 x 5 ≤ 1
-  · rcases hO x F hC hO1 hA hA' r r' h4 h5 with g | g
-    · exact Or.inl (Or.inr (Or.inl g))
-    · exact Or.inr (Or.inr (Or.inl g))
-  · push Not at h5
-    rcases lt_or_eq_of_le h4 with h4 | h4
-    · rcases (hR x F hC hO1 hA hA' r r').2 h4 h5 with g | g
-      · have hS' := hS _ _ hC' hO1' hA' r' (by rw [o5]; exact h4) (by rw [o4]; exact h5)
-        rcases ob1ee3_pSide_of_rim _ hC' (by rw [o5]; exact h4) (by rw [o4]; exact h5) hS' g with p | p
-        · exact Or.inr (Or.inr (Or.inr p))
-        · exact Or.inr (Or.inr (Or.inl p))
-      · exact Or.inl (Or.inl g)
-    · exact hE x F hC hO1 hA hA' r r' (Or.inr ⟨h4, h5⟩)
-  · push Not at h4
-    rcases lt_or_eq_of_le h5 with h5 | h5
-    · rcases (hR x F hC hO1 hA hA' r r').1 h5 h4 with g | g
-      · rcases ob1ee3_pSide_of_rim F hC h5 h4 (hS x F hC hO1 hA r h5 h4) g with p | p
-        · exact Or.inl (Or.inr (Or.inr p))
-        · exact Or.inl (Or.inr (Or.inl p))
-      · exact Or.inr (Or.inl g)
-    · exact hE x F hC hO1 hA hA' r r' (Or.inl ⟨h5, h4⟩)
-  · push Not at h4 h5
-    rcases hM x F hC hO1 hA hA' r r' h4 h5 with g | g
-    · exact Or.inl (Or.inl g)
+  by_cases hP : oblX0 x 5 < 1 ∧ 1 < oblX0 x 4
+  · obtain ⟨h5, h4⟩ := hP
+    rcases (hR x F hC hO1 hA hA' r r').1 h5 h4 with g | g
+    · rcases ob1ee3_pSide_of_rim F hC h5 h4 (hS x F hC hO1 hA r h5 h4) g with p | p
+      · exact Or.inl (Or.inr (Or.inr p))
+      · exact Or.inl (Or.inr (Or.inl p))
     · exact Or.inr (Or.inl g)
+  by_cases hM : oblX0 x 4 < 1 ∧ 1 < oblX0 x 5
+  · obtain ⟨h4, h5⟩ := hM
+    rcases (hR x F hC hO1 hA hA' r r').2 h4 h5 with g | g
+    · have hS' := hS _ _ hC' hO1' hA' r' (by rw [o5]; exact h4) (by rw [o4]; exact h5)
+      rcases ob1ee3_pSide_of_rim _ hC' (by rw [o5]; exact h4) (by rw [o4]; exact h5) hS' g with p | p
+      · exact Or.inr (Or.inr (Or.inr p))
+      · exact Or.inr (Or.inr (Or.inl p))
+    · exact Or.inl (Or.inl g)
+  exact hE x F hC hO1 hA hA' r r' hP hM
 
-/-- **Chain:** the five branch Props give `OB1EEOpenEmpty`. -/
-theorem ob1EEOpenEmpty_of_ee3 (hO : OB1EE3O) (hM : OB1EE3MM) (hE : OB1EE3Edge) (hS : OB1EE3PShapeP)
-    (hR : OB1EE3PMRim) : OB1EEOpenEmpty :=
-  ob1EEOpenEmpty_of_ee2Close (ob1ee2Close_of_ee3 hO hM hE hS hR)
+/-- **Chain:** the three branch Props give `OB1EEOpenEmpty`. -/
+theorem ob1EEOpenEmpty_of_ee3 (hE : OB1EE3Rest) (hS : OB1EE3PShapeP) (hR : OB1EE3PMRim) : OB1EEOpenEmpty :=
+  ob1EEOpenEmpty_of_ee2Close (ob1ee2Close_of_ee3 hE hS hR)
 
 end Minimality.T24.Cell
