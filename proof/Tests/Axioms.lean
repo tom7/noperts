@@ -5341,3 +5341,4 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.ve5_z36_of_E
 #assert_standard_axioms Minimality.T24.Cell.ve5_rim_of_B2
 #assert_standard_axioms Minimality.T24.Cell.ve5_frontier_openOB1
+#assert_standard_axioms Minimality.T24.Cell.frontier3_openOB1

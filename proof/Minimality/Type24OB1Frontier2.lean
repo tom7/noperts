@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type24OB1VE4
+public import Minimality.Type24OB1VE5
 
 /-!
 # Type 24, OB1 side: the frontier with the plain U-side Props (2026-11-28 evening)
@@ -24,5 +24,11 @@ theorem frontier2_openOB1 (hT : OB1UF4TieX) (hW : OB1UTieWR) (hM1 : OB1UMinusB1)
     (hE : OB1EE3Rest) (hS : OB1EE5PShapePair) (hR : OB1EE3PMRim) (hVF : OB1VE4Fac) (hVR : OB1VE4Rim)
     (hVT : OB1VE4Tie) : OpenOB1 :=
   ee5_openOB1_of_parts0536 hT hW hM1 hM2 (ob1EEOpenEmptyW_of_ee5 hE hS hR) (ve4_0536_of_parts hVF hVR hVT)
+
+/-- **The OB1 frontier with `OB1VE5RimB2`** (Type24OB1VE5) in place of `OB1VE4Rim`: ten open Props. -/
+theorem frontier3_openOB1 (hT : OB1UF4TieX) (hW : OB1UTieWR) (hM1 : OB1UMinusB1) (hM2 : OB1UMinusB2)
+    (hE : OB1EE3Rest) (hS : OB1EE5PShapePair) (hR : OB1EE3PMRim) (hVF : OB1VE4Fac) (hVB : OB1VE5RimB2)
+    (hVT : OB1VE4Tie) : OpenOB1 :=
+  frontier2_openOB1 hT hW hM1 hM2 hE hS hR hVF (ve5_rim_of_B2 hVB) hVT
 
 end Minimality.T24.Cell
