@@ -349,6 +349,7 @@ import Minimality.Type24CorePieces26
 import Minimality.Type24CorePieces27
 import Minimality.Type24CorePieces28
 import Minimality.Type24CorePieces29
+import Minimality.Type24CorePieces30
 import Minimality.Type24Fibre236
 import Minimality.Type24CorePieces20
 import Minimality.SegmentGerm
@@ -5187,3 +5188,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.um2_lo3
 #assert_standard_axioms Minimality.T24.Cell.um2_openOB1_of_parts
 #assert_standard_axioms Minimality.T24.Cell.um2_openOB1_of_parts3
+#assert_standard_axioms Minimality.T24.Cell.hp_no_persistTie_63
+#assert_standard_axioms Minimality.T24.Cell.hp_persistTie_06_counterexample
+#assert_standard_axioms Minimality.T24.Cell.hp_persistTie_50_counterexample
+#assert_standard_axioms Minimality.T24.Cell.hp_tieWR_close_false
