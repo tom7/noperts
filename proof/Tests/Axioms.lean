@@ -305,6 +305,7 @@ import Minimality.Type24A236Germ
 import Minimality.Type24CorePieces6
 import Minimality.Type24CorePieces7
 import Minimality.Type24CorePieces8
+import Minimality.Type24CorePieces9
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -4102,8 +4103,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t5_of_window
 #assert_standard_axioms Minimality.T24.Cell.not_coreWallE''_of_P_t5
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t5_of_half
-#assert_standard_axioms Minimality.T24.Cell.not_wallE_Cp_t7_of_R4c_E1
-#assert_standard_axioms Minimality.T24.Cell.not_coreWallE''_of_Cp_t7_E1
+#assert_standard_axioms Minimality.T24.Cell.cp_t7_E1_signs
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_C_t1_of_window
 #assert_standard_axioms Minimality.T24.Cell.not_coreWallE''_of_C_t1
 #assert_standard_axioms Minimality.T24.Cell.segLet_of_interior_rise
@@ -4184,3 +4184,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_Cp_t7_of_levelChord
 #assert_standard_axioms Minimality.T24.Cell.not_coreWallE3_of_Cp_t7_levelChord
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_0536_t4_of_non_crown
+-- Type24CorePieces9 (GS, 11-28): CoreWallE4, phi4_E0_pos
+#assert_standard_axioms Minimality.T24.Cell.coreWallE4_of_allWallE2S
+#assert_standard_axioms Minimality.T24.Cell.cellCoverEmptyAll2T_of_coreCover4
+#assert_standard_axioms Minimality.T24.Cell.openOB1_of_coreCover4
+#assert_standard_axioms Minimality.T24.Cell.phi4_E0_pos
