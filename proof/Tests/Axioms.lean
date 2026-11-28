@@ -305,6 +305,7 @@ import Minimality.Type24CorePieces11
 import Minimality.Type24CorePieces12
 import Minimality.Type24CorePieces13
 import Minimality.Type24CorePieces14
+import Minimality.Type24CorePieces15
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3512,3 +3513,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.p7_S2_window
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_levelChord26
 #assert_standard_axioms Minimality.T24.Cell.levelChord26_counterexample_check
+-- Type24CorePieces15 (GY, 11-28): P.t7_32_36 right/left end, (0,3,-1), (0,3,+1), (3,1,-1), unified crown26
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_right_end
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_left_end
+#assert_standard_axioms Minimality.T24.Cell.dForm_P_0_3_neg_iff
+#assert_standard_axioms Minimality.T24.Cell.hForm_P_0_3_iff
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_0_3_neg_E1
+#assert_standard_axioms Minimality.T24.Cell.dForm_P_0_3_pos_iff
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_0_3_pos_E1
+#assert_standard_axioms Minimality.T24.Cell.dForm_P_3_1_neg_iff
+#assert_standard_axioms Minimality.T24.Cell.hForm_P_3_1_iff
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_3_1_neg_E1
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_crown26
