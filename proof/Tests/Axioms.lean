@@ -404,6 +404,7 @@ import Minimality.Type24OffOB1DW8
 import Minimality.Type24OffOB1DW9
 import Minimality.Type24OffOB1All
 import Minimality.Type24OffOB1All2
+import Minimality.Type24OffOB1All3
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5010,3 +5011,26 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.ho_witness
 #assert_standard_axioms Minimality.T24.Cell.crw_ob1UCross
 #assert_standard_axioms Minimality.T24.Cell.crw_openOB1_of_parts
+#assert_standard_axioms Minimality.T24.OSpec.jgl_46u
+#assert_standard_axioms Minimality.T24.OSpec.jgl_62
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_jglC
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_jglA
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_jglB
+#assert_standard_axioms Minimality.T24.OSpec.jgl_GL2_of
+#assert_standard_axioms Minimality.T24.OSpec.jgl_GL_of2
+#assert_standard_axioms Minimality.T24.OSpec.jgl_rightG2_of
+#assert_standard_axioms Minimality.T24.OSpec.jgl_rightG_of2
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWAll4_of_all3
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWAll3_of_all4
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWAll4_of_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll4_iff_All3
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll4_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All4
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All4
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_All4
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_All4
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_All4
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_ob1HoleCore_All4
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_ob1ResidueEmpty_All4
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_ob1Close_All4
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_ob1OpenEmpty_All4
