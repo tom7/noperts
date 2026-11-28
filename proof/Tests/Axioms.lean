@@ -291,6 +291,7 @@ import Minimality.SupportStep
 import Minimality.Type24WallsTwin
 import Minimality.Type24SplitWall
 import Minimality.Type24CoreWalls
+import Minimality.Type24CorePieces
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3351,3 +3352,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_of_germ_E0
 #assert_standard_axioms Minimality.T24.Cell.lexOrSplit_of_wall_germ_E1
 #assert_standard_axioms Minimality.T24.Cell.lexOrSplit_of_wall_germ_E0
+-- Type24CorePieces (GK, 11-28): Carbon's pieces P2a and P2b on cell0164
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_0164_of_P2a
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE_of_P2a
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_0164_of_P2a_branch2
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE_of_P2a_branch2
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_0164t3_of_P2b
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE_of_P2b
