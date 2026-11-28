@@ -306,6 +306,7 @@ import Minimality.Type24FaceU
 import Minimality.Type24FaceE0
 import Minimality.Type24FaceV3
 import Minimality.Type24OB1Assembly
+import Minimality.Type24OB1T1
 import Minimality.Type24CorePieces6
 import Minimality.Type24CorePieces7
 import Minimality.Type24CorePieces8
@@ -4454,3 +4455,11 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.not_ob1CloseWalls
 #assert_standard_axioms Minimality.T24.Cell.ob1ResidueEmpty_of_close
 #assert_standard_axioms Minimality.T24.Cell.openOB1_of_ob1Close
+#assert_standard_axioms Minimality.T24.Cell.pt7_x2_ne_x6
+#assert_standard_axioms Minimality.T24.Cell.pt7_d26
+#assert_standard_axioms Minimality.T24.Cell.pt7_lstar_26
+#assert_standard_axioms Minimality.T24.Cell.pt7LStar_window
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_P_t7_of_chordEnds
+#assert_standard_axioms Minimality.T24.Cell.ob1_T1_split
+#assert_standard_axioms Minimality.T24.Cell.pt7W_comp_pi24
+#assert_standard_axioms Minimality.T24.Cell.pt7LStar_comp_pi24
