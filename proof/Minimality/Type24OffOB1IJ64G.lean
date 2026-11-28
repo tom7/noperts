@@ -162,12 +162,12 @@ theorem j64g_p (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
 
 /-! ### The views along `u0` -/
 
-def rimG1 : ZMod 5 → Fin 7 := ![0, 5, 2, 6, 4]
-def UG1 : Finset (Fin 9) := {0, 1, 2, 4, 5}
-def DnG1 : Finset (Fin 9) := {3, 6, 7, 8}
-def rimG2 : ZMod 5 → Fin 7 := ![3, 4, 6, 2, 5]
-def UG2 : Finset (Fin 9) := {0, 1, 2, 3, 4, 5}
-def DnG2 : Finset (Fin 9) := {6, 7, 8}
+def rimG1J : ZMod 5 → Fin 7 := ![0, 5, 2, 6, 4]
+def UG1J : Finset (Fin 9) := {0, 1, 2, 4, 5}
+def DnG1J : Finset (Fin 9) := {3, 6, 7, 8}
+def rimG2J : ZMod 5 → Fin 7 := ![3, 4, 6, 2, 5]
+def UG2J : Finset (Fin 9) := {0, 1, 2, 3, 4, 5}
+def DnG2J : Finset (Fin 9) := {6, 7, 8}
 
 set_option maxHeartbeats 1000000 in
 /-- **`J64G1`: `6 < 2 < 5` along `u0`**: the view `(x 0 - x 3, -N3, x 0 - x 5)` is a lex cell (rim `0 5 2 6 4`,
@@ -176,7 +176,7 @@ theorem lexAny_of_j64G1 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (ha4 : 1 ≤ oblX0 x 4) (ha5 : 1 ≤ oblX0 x 5)
     (hw : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) (hv3 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫)
     (h62 : ⟪x 6, x 0 - x 3⟫ < ⟪x 2, x 0 - x 3⟫) (h25 : ⟪x 2, x 0 - x 3⟫ < ⟪x 5, x 0 - x 3⟫) : Gen.LexAny F := by
-  exact lexAny_of_view F ![.pair 0 3, .nrm 3 false, .pair 0 5] 0 rimG1 UG1 DnG1
+  exact lexAny_of_view F ![.pair 0 3, .nrm 3 false, .pair 0 5] 0 rimG1J UG1J DnG1J
     [(5, 0, .pos)] (j64g_f5 F ha4 ha5 hw)
     [[(4, 6, 0, .zero)], [(6, 2, 0, .neg)], [(2, 5, 0, .neg)], [(5, 0, 0, .neg)]]
     ⟨j64g_46 (j64g_63 F h4 h5), h62, h25, (j64g_350 F hv3).2⟩ [] trivial [] trivial (by decide)
@@ -187,7 +187,7 @@ theorem lexAny_of_j64G2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (ha4 : 1 ≤ oblX0 x 4) (ha5 : 1 ≤ oblX0 x 5)
     (hw : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) (hv3 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫)
     (h52 : ⟪x 5, x 0 - x 3⟫ < ⟪x 2, x 0 - x 3⟫) (h26 : ⟪x 2, x 0 - x 3⟫ < ⟪x 6, x 0 - x 3⟫) : Gen.LexAny F := by
-  exact lexAny_of_view F ![.pair 0 3, .nrm 3 true, .pair 5 0] 0 rimG2 UG2 DnG2
+  exact lexAny_of_view F ![.pair 0 3, .nrm 3 true, .pair 5 0] 0 rimG2J UG2J DnG2J
     [(5, 0, .pos)] (j64g_f5 F ha4 ha5 hw)
     [[(4, 6, 0, .zero)], [(3, 5, 0, .neg)], [(5, 2, 0, .neg)], [(2, 6, 0, .neg)]]
     ⟨j64g_46 (j64g_63 F h4 h5), (j64g_350 F hv3).1, h52, h26⟩ [] trivial [] trivial (by decide)
@@ -335,7 +335,7 @@ theorem lexAny_of_j64G3a (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
   rcases le_or_gt ⟪F.N 8, w25 x⟫ 0 with h8 | h8
   · have l8 : LexPos3 (-⟪F.N 8, w25 x⟫) (-⟪F.N 8, x 0 - x 3⟫) (-⟪F.N 8, F.N 3⟫) :=
       j64g_lexn h8 (fun _ => j64g_dn F (by decide) (by decide))
-    exact lexAny_of_view F ![.free, .pair 0 3, .nrm 3 true] ![w25 x, 0, 0] rimG2 UG2 DnG2
+    exact lexAny_of_view F ![.free, .pair 0 3, .nrm 3 true] ![w25 x, 0, 0] rimG2J UG2J DnG2J
       [(0, 0, .pos), (1, 0, .pos), (4, 0, .pos), (3, 0, .zero), (6, 0, .neg), (7, 0, .neg)]
       ⟨f0, f1, f4, f3, f6, h7⟩
       [[(4, 6, 0, .zero)], [(4, 6, 1, .zero)], [(5, 2, 0, .zero)], [(5, 2, 1, .neg)], [(2, 6, 0, .neg)]]
@@ -369,7 +369,7 @@ theorem lexAny_of_j64G3b (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
   have z46b : ⟪x 4, x 3 - x 0⟫ = ⟪x 6, x 3 - x 0⟫ := by
     have := j64g_46 (j64g_63 F h4 h5)
     rw [show x 3 - x 0 = -(x 0 - x 3) by abel, inner_neg_right, inner_neg_right, this]
-  exact lexAny_of_view F ![.free, .pair 3 0, .nrm 3 false] ![w25 x, 0, 0] rimG1 UG1 DnG1
+  exact lexAny_of_view F ![.free, .pair 3 0, .nrm 3 false] ![w25 x, 0, 0] rimG1J UG1J DnG1J
     [(0, 0, .pos), (1, 0, .pos), (2, 0, .pos), (4, 0, .pos), (5, 0, .pos), (3, 0, .zero), (6, 0, .neg),
       (7, 0, .neg), (8, 0, .neg)]
     ⟨f0, f1, f2, f4, f5, f3, f6, h7, h8⟩
@@ -526,7 +526,7 @@ theorem lexAny_of_j64G4a1 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0
   have r62b : ⟪x 6, x 0 - x 4⟫ < ⟪x 2, x 0 - x 4⟫ := by rw [inner_sub_left] at hp; linarith
   have r25 : ⟪x 2, w24 x⟫ < ⟪x 5, w24 x⟫ := by rw [inner_sub_left] at z24 h54; linarith
   have r50 : ⟪x 5, w24 x⟫ < ⟪x 0, w24 x⟫ := by rw [inner_sub_left] at p05; linarith
-  exact lexAny_of_view F ![.free, .pair 0 4, .nrm 3 false] ![w24 x, 0, 0] rimG1 UG1 DnG1
+  exact lexAny_of_view F ![.free, .pair 0 4, .nrm 3 false] ![w24 x, 0, 0] rimG1J UG1J DnG1J
     [(0, 0, .pos), (1, 0, .pos), (2, 0, .pos), (4, 0, .pos), (5, 0, .pos), (3, 0, .zero), (6, 0, .neg),
       (7, 0, .neg), (8, 0, .neg)]
     ⟨f0, f1, f2, f4, f5, f3, hn6, f7, f8⟩
@@ -552,7 +552,7 @@ theorem lexAny_of_j64G4a2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0
   have r26 : ⟪x 2, w24 x⟫ = ⟪x 6, w24 x⟫ := by rw [inner_sub_left] at z24 z64; linarith
   have r26b : ⟪x 2, x 4 - x 0⟫ < ⟪x 6, x 4 - x 0⟫ := by
     rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_right, inner_sub_left] at hp; linarith
-  exact lexAny_of_view F ![.free, .pair 4 0, .nrm 3 true] ![w24 x, 0, 0] rimG2 UG2 DnG2
+  exact lexAny_of_view F ![.free, .pair 4 0, .nrm 3 true] ![w24 x, 0, 0] rimG2J UG2J DnG2J
     [(0, 0, .pos), (1, 0, .pos), (2, 0, .pos), (4, 0, .pos), (5, 0, .pos), (3, 0, .zero), (7, 0, .neg),
       (8, 0, .neg)]
     ⟨f0, f1, f2, f4, f5, f3, f7, f8⟩
