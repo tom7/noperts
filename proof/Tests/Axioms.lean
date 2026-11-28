@@ -310,6 +310,7 @@ import Minimality.Type24OB1T1
 import Minimality.Type24OB1T3
 import Minimality.Type24OB1Fix
 import Minimality.Type24OB1V
+import Minimality.Type24OB1VE2
 import Minimality.Type24OB1U
 import Minimality.Type24OB1UWire
 import Minimality.Type24OB1U2
@@ -5071,3 +5072,16 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.ee4_pShape_of_st
 #assert_standard_axioms Minimality.T24.Cell.ob1ee2Close_of_ee4
 #assert_standard_axioms Minimality.T24.Cell.ob1EEOpenEmpty_of_ee4
+#assert_standard_axioms Minimality.T24.Cell.ve2_not_ob1VEClose
+#assert_standard_axioms Minimality.T24.Cell.ve2_not_open'_of_b0t2Int
+#assert_standard_axioms Minimality.T24.Cell.ve2_closeWallsX_of_vClose2
+#assert_standard_axioms Minimality.T24.Cell.ve2_vClose2_of_vClose
+#assert_standard_axioms Minimality.T24.Cell.ve2_close2_of_0536
+#assert_standard_axioms Minimality.T24.Cell.ve2_not_wallE_0536t4_of_E0
+#assert_standard_axioms Minimality.T24.Cell.ve2_close2_of_close
+#assert_standard_axioms Minimality.T24.Cell.ve2_openEmptyW
+#assert_standard_axioms Minimality.T24.Cell.ve2_openOB1_of_parts
+#assert_standard_axioms Minimality.T24.Cell.ve2_openOB1_of_parts0536
+#assert_standard_axioms Minimality.T24.Cell.ve2_hl_p2_b0t2Int
+#assert_standard_axioms Minimality.T24.Cell.ve2_hl_n3_b0t2Int
+#assert_standard_axioms Minimality.T24.Cell.ve2_hl_control
