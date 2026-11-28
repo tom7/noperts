@@ -19,9 +19,8 @@ public import Minimality.Type24CorePieces6
     `1 < omega5 x`, plus `rForm5_of_no_crown` classifying all strict 5-rim depth orders.
 
 * **GQ2 (`Cp.t7_32_36` at `E1 = x 3 - x 6` and `C.t1_01_61`):**
-  - `not_wallE_Cp_t7_of_R4c_E1` / `not_coreWallE''_of_Cp_t7_E1`: `Germ-E1` at `E1 = x 3 - x 6`
-    under `1 < oblX6 x 3`, `0 < ⟪-F.N 2, x 3 - x 6⟫`, `0 < ⟪F.N 4, x 3 - x 6⟫`, and
-    `CpDepthOK` on `[z_0, z_5, z_2, z_6]` at `E1`.
+  - `cp_t7_E1_signs`: exact sign characterization of `wall_cellCp_t7_32_36` facets at
+    `E1 = x 3 - x 6` (showing `⟪F.N 4, x 3 - x 6⟫ < 0` always, so `GermAtE1` is vacuous).
   - `not_wallE_C_t1_of_window` / `not_coreWallE''_of_C_t1`: interior window
     `l ∈ (1 / (omega5 x + 1), omega3 x / (omega3 x + 1))` on `[x 0 - x 1, x 6 - x 1]`
     for `WallE_cellC_t1_01_61 x F`.
@@ -29,7 +28,7 @@ public import Minimality.Type24CorePieces6
 * **GQ3 (Interior crossing / Statement F):**
   - `segLet_of_interior_rise` and `segLet_of_interior_fall`: generic interior-crossing germ
     lemmas on `[E0, E1]` using `segLet_of_germ_E0` on `[w(l), E1]` or `[w(l), E0]`, plus
-    `not_wallE_A2t7_of_interior_crossing` for `z_3 = z_5` on `wall_cellA2_t7_32_62`.
+    `not_wallE_A2t7_of_interior_crossing` (`i0 = 4, L = 2`, `z_1 < z_0 < z_5 = z_3 > z_6 > z_1`).
 -/
 
 @[expose] public section
@@ -520,51 +519,32 @@ private lemma cp_rForm_of_depthOK' {X : ZMod 4 → ℝ³} {w : ℝ³}
       | (change 0 < ⟪X 3 - X 0, w⟫; rw [inner_sub_left]; linarith)
   · exfalso; linarith
 
-/-- **GQ2 (`Cp.t7_32_36` at `E1 = x 3 - x 6`):** when `1 < oblX6 x 3`, `0 < ⟪-F.N 2, x 3 - x 6⟫`,
-`0 < ⟪F.N 4, x 3 - x 6⟫`, and `CpDepthOK` holds at `E1 = x 3 - x 6`, `WallE_cellCp_t7_32_36 x F`
-fails via `Germ-E1` (facet `1` is automatically `> 0` at `E1`). -/
-theorem not_wallE_Cp_t7_of_R4c_E1 (F : S0xFac 9 s0x_S24 x) (hc3 : 1 < oblX6 x 3)
-    (hf2 : 0 < ⟪-F.N 2, x 3 - x 6⟫) (hf4 : 0 < ⟪F.N 4, x 3 - x 6⟫)
-    (hdep : CpDepthOK ⟪x 0, x 3 - x 6⟫ ⟪x 5, x 3 - x 6⟫ ⟪x 2, x 3 - x 6⟫ ⟪x 6, x 3 - x 6⟫) :
-    ¬ WallE_cellCp_t7_32_36 x F := by
+/-- **GS fix (`Cp.t7_32_36` at `E1 = x 3 - x 6`):** exact signs of the facet forms of
+`wall_cellCp_t7_32_36` at `E1 = x 3 - x 6`: `-F.N 1` is always `> 0`, `F.N 4` is always `< 0`
+(`F.f 4 (x 3) < 0`), and `-F.N 0` is `> 0` iff `1 < oblX6 x 3`. Thus `GermAtE1` never holds
+at `E1`. -/
+theorem cp_t7_E1_signs (F : S0xFac 9 s0x_S24 x) :
+    0 < ⟪-F.N 1, x 3 - x 6⟫ ∧ ⟪F.N 4, x 3 - x 6⟫ < 0 ∧
+      (0 < ⟪-F.N 0, x 3 - x 6⟫ ↔ 1 < oblX6 x 3) := by
   have T := type24OfFac F
-  set W := wall_cellCp_t7_32_36 F
-  have hf0 : 0 < ⟪-F.N 0, W.E1⟫ := by
-    have e3 := fac_eval F 0 3
-    rw [F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)] at e3
-    change 0 < ⟪-F.N 0, x 3 - x 6⟫
-    rw [inner_neg_left, ← F.hN 0 (x 3) (x 6), e3]
-    nlinarith [F.neg 0 6 (by decide)]
-  have hf1 : 0 < ⟪-F.N 1, W.E1⟫ := by
+  have hf1 : 0 < ⟪-F.N 1, x 3 - x 6⟫ := by
     have hb3 : 0 < oblX2 x 3 := T.X2_pos (v := 3) (by decide)
     have e3 := fac_eval F 1 3
     rw [F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide)] at e3
-    change 0 < ⟪-F.N 1, x 3 - x 6⟫
     rw [inner_neg_left, ← F.hN 1 (x 3) (x 6), F.zero 1 6 (by decide), sub_zero, e3]
     nlinarith [F.neg 1 2 (by decide)]
-  have hfac : GermAtE1 W.fac W.E0 W.E1 := by
-    intro i; fin_cases i
-    · exact Or.inl hf0
-    · exact Or.inl hf1
-    · exact Or.inl hf2
-    · exact Or.inl hf4
-  have hdep' : CpDepthOK ⟪x (cellC'.r 0), W.E1⟫ ⟪x (cellC'.r 1), W.E1⟫
-      ⟪x (cellC'.r 2), W.E1⟫ ⟪x (cellC'.r 3), W.E1⟫ := by
-    have hr0 : cellC'.r 0 = 0 := rfl
-    have hr1 : cellC'.r 1 = 5 := rfl
-    have hr2 : cellC'.r 2 = 2 := rfl
-    have hr3 : cellC'.r 3 = 6 := rfl
-    rw [hr0, hr1, hr2, hr3]; exact hdep
-  obtain ⟨i0, L, hr0⟩ := cp_rForm_of_depthOK' (X := fun i => x (cellC'.r i)) hdep'
-  exact not_wallE_of_germ_E1 F cellC' W _ hfac (Or.inl ⟨i0, L, fun j => Or.inl (hr0 j)⟩)
-
-/-- **GQ2 (`Cp.t7_32_36` at `E1` on `CoreWallE''`):** -/
-theorem not_coreWallE''_of_Cp_t7_E1 (F : S0xFac 9 s0x_S24 x) (hc3 : 1 < oblX6 x 3)
-    (hf2 : 0 < ⟪-F.N 2, x 3 - x 6⟫) (hf4 : 0 < ⟪F.N 4, x 3 - x 6⟫)
-    (hdep : CpDepthOK ⟪x 0, x 3 - x 6⟫ ⟪x 5, x 3 - x 6⟫ ⟪x 2, x 3 - x 6⟫ ⟪x 6, x 3 - x 6⟫) :
-    ¬ CoreWallE'' x F :=
-  fun hCW => not_wallE_Cp_t7_of_R4c_E1 F hc3 hf2 hf4 hdep
-    hCW.1.1.1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hf4 : ⟪F.N 4, x 3 - x 6⟫ < 0 := by
+    rw [← F.hN 4 (x 3) (x 6), F.zero 4 6 (by decide), sub_zero]
+    exact F.neg 4 3 (by decide)
+  have hf0 : 0 < ⟪-F.N 0, x 3 - x 6⟫ ↔ 1 < oblX6 x 3 := by
+    have e3 := fac_eval F 0 3
+    rw [F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)] at e3
+    have h06 : F.f 0 (x 6) < 0 := F.neg 0 6 (by decide)
+    have heq : -(F.f 0 (x 3) - F.f 0 (x 6)) = (oblX6 x 3 - 1) * (-F.f 0 (x 6)) := by
+      linear_combination -e3
+    rw [inner_neg_left, ← F.hN 0 (x 3) (x 6), heq, mul_pos_iff_of_pos_right (neg_pos.mpr h06),
+      sub_pos]
+  exact ⟨hf1, hf4, hf0⟩
 
 /-- **GQ2 (`C.t1_01_61` interior window):** on `[E0, E1] = [x 0 - x 1, x 6 - x 1]`, under
 `0 < omega3 x`, `0 < omega5 x`, `0 ≤ t0_nC x`, and any
@@ -714,16 +694,18 @@ theorem segLet_of_interior_fall {ι : Type*} [Fintype ι] (n : ι → ℝ³) (E0
       (1 - s) • ((1 - l) • E0 + l • E1) + s • E0 := by module
   rw [hcomb]; exact hpos i
 
-/-- **GQ3 (Statement F on `A2.t7_32_62` at interior crossing `z_3 = z_5`):** if at
-`w0 = (1 - l) • (x 3 - x 2) + l • (x 6 - x 2)` (`0 < l < 1`) all 3 facet forms of
-`wall_cellA2_t7_32_62` are `> 0`, `z_0(w0) < 0 < z_6(w0)`, `z_3(w0) = z_5(w0)`,
-`z_6(w0) < z_3(w0)`, and `⟪x 5 - x 3, x 6 - x 2⟫ > 0` (rising into `R3`), then
-`WallE_cellA2_t7_32_62 x F` fails. -/
+/-- **GS fix (Statement F on `A2.t7_32_62` at interior crossing `z_3 = z_5`, `i0 = 4, L = 2`):**
+if at `w0 = (1 - l) • (x 3 - x 2) + l • (x 6 - x 2)` (`0 < l < 1`) all 3 facet forms of
+`wall_cellA2_t7_32_62` are `> 0`, `0 < z_0(w0) < z_5(w0)`, `0 < z_6(w0) < z_3(w0)`,
+`z_3(w0) = z_5(w0)`, and `⟪x 5 - x 3, x 6 - x 2⟫ > 0` (rising into `l > l0`), then
+`WallE_cellA2_t7_32_62 x F` fails via `rForm (fun i => x (cellA2.r i)) 4 2`. -/
 theorem not_wallE_A2t7_of_interior_crossing (F : S0xFac 9 s0x_S24 x) {l : ℝ}
     (hl0 : 0 < l) (hl1 : l < 1)
     (hfac : ∀ i, 0 < ⟪(wall_cellA2_t7_32_62 F).fac i,
       (1 - l) • (x 3 - x 2) + l • (x 6 - x 2)⟫)
-    (hz0 : ⟪x 0 - x 1, (1 - l) • (x 3 - x 2) + l • (x 6 - x 2)⟫ < 0)
+    (hz01 : 0 < ⟪x 0 - x 1, (1 - l) • (x 3 - x 2) + l • (x 6 - x 2)⟫)
+    (hz05 : ⟪x 0 - x 1, (1 - l) • (x 3 - x 2) + l • (x 6 - x 2)⟫ <
+            ⟪x 5 - x 1, (1 - l) • (x 3 - x 2) + l • (x 6 - x 2)⟫)
     (hz6 : 0 < ⟪x 6 - x 1, (1 - l) • (x 3 - x 2) + l • (x 6 - x 2)⟫)
     (hz35 : ⟪x 3 - x 1, (1 - l) • (x 3 - x 2) + l • (x 6 - x 2)⟫ =
             ⟪x 5 - x 1, (1 - l) • (x 3 - x 2) + l • (x 6 - x 2)⟫)
@@ -735,7 +717,7 @@ theorem not_wallE_A2t7_of_interior_crossing (F : S0xFac 9 s0x_S24 x) {l : ℝ}
   set w0 := (1 - l) • (x 3 - x 2) + l • (x 6 - x 2)
   have h53_0 : ⟪x 5 - x 3, w0⟫ = 0 := by
     rw [show x 5 - x 3 = (x 5 - x 1) - (x 3 - x 1) by abel, inner_sub_left]; linarith
-  have hgerm : GermAtE0 (Sum.elim W.fac (rForm (fun i => x (cellA2.r i)) 0 1)) w0 W.E1 := by
+  have hgerm : GermAtE0 (Sum.elim W.fac (rForm (fun i => x (cellA2.r i)) 4 2)) w0 W.E1 := by
     rw [germAtE0_elim_iff]
     refine ⟨fun i => Or.inl (hfac i), fun j => ?_⟩
     fin_cases j <;> dsimp only <;>
@@ -746,9 +728,8 @@ theorem not_wallE_A2t7_of_interior_crossing (F : S0xFac 9 s0x_S24 x) {l : ℝ}
     · left; change 0 < ⟪x 3 - x 6, w0⟫
       rw [show x 3 - x 6 = (x 3 - x 1) - (x 6 - x 1) by abel, inner_sub_left]; linarith
     · left; change 0 < ⟪x 6 - x 1, w0⟫; exact hz6
-    · left; change 0 < ⟪x 1 - x 0, w0⟫
-      rw [show x 1 - x 0 = -(x 0 - x 1) by abel, inner_neg_left]; linarith
-  exact fun hW => hW.1 0 1 (segLet_of_interior_rise _ W.E0 W.E1 hl0 hl1 hgerm)
+    · left; change 0 < ⟪x 0 - x 1, w0⟫; exact hz01
+  exact fun hW => hW.1 4 2 (segLet_of_interior_rise _ W.E0 W.E1 hl0 hl1 hgerm)
 
 /-! ## Explicit rational satisfiability examples -/
 
