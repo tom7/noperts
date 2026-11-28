@@ -469,18 +469,16 @@ theorem not_wallE_A2t5_of_P1Z_tie53 (F : S0xFac 9 s0x_S24 x)
       · left; change 0 < ⟪x 1 - x 0, x 6 - x 2⟫
         rw [show x 1 - x 0 = -(x 0 - x 1) by abel, inner_neg_left]; linarith
 
-/-- **GR1 (`not_coreWallE3_of_P1Z`):** Complete `P1-Z` theorem on `CoreWallE3`
-needing ONLY the `P1-Z` facet hypotheses plus `h36` for the simultaneous `d_0` double-tie. -/
-theorem not_coreWallE3_of_P1Z (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < omega4 x)
+/-- **GR1, two-wall form (`not_wallE_A2t7_A2t5_of_P1Z`):** the complete `P1-Z` theorem only needs the two `A2`
+walls `t7_32_62` and `t5_12_62` of `(x, F)` (so it applies on the `π_24` twin through `AllWallE` of the twin). -/
+theorem not_wallE_A2t7_A2t5_of_P1Z (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < omega4 x)
     (hnBC : t0_nB x < t0_nC x)
     (hacab : ⟪x 0 - x 1, x 6 - x 1⟫ < ⟪x 0 - x 1, x 2 - x 1⟫)
     (hbc : ⟪x 2 - x 1, x 6 - x 1⟫ ≤ 0)
     (h36 : ⟪x 6 - x 1, x 6 - x 2⟫ ≠ ⟪x 3 - x 1, x 6 - x 2⟫ ∨
            ⟪x 6 - x 1, x 1 - x 2⟫ ≠ ⟪x 3 - x 1, x 1 - x 2⟫) :
-    ¬ CoreWallE3 x F := by
-  intro h3
-  have hA2t7 : WallE_cellA2_t7_32_62 x F := h3.1.1.1.1.1
-  have hA2t5 : WallE_cellA2_t5_12_62 x F := h3.1.2.1
+    ¬ (WallE_cellA2_t7_32_62 x F ∧ WallE_cellA2_t5_12_62 x F) := by
+  rintro ⟨hA2t7, hA2t5⟩
   by_cases heq50 : ⟪x 5 - x 1, x 6 - x 2⟫ = ⟪x 0 - x 1, x 6 - x 2⟫
   · by_cases heq50_E0 : ⟪x 5 - x 1, x 3 - x 2⟫ = ⟪x 0 - x 1, x 3 - x 2⟫
     · have hne50_E0' : ⟪x 5 - x 1, x 1 - x 2⟫ ≠ ⟪x 0 - x 1, x 1 - x 2⟫ := by
@@ -516,6 +514,17 @@ theorem not_coreWallE3_of_P1Z (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < omega4 x)
         exact not_wallE_A2t5_of_P1Z_tie53 F hnBC hacab hbc heq50 heq53 hne53_E0' hA2t5
       · exact not_wallE_A2t7_of_P1Z_tie53 F hω4 hnBC hacab hbc heq50 heq53 heq53_E0 hA2t7
     · exact not_wallE_A2t7_of_P1Z_all F hω4 hnBC hacab hbc heq50 heq53 hA2t7
+
+/-- **GR1 (`not_coreWallE3_of_P1Z`):** Complete `P1-Z` theorem on `CoreWallE3`
+needing ONLY the `P1-Z` facet hypotheses plus `h36` for the simultaneous `d_0` double-tie. -/
+theorem not_coreWallE3_of_P1Z (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < omega4 x)
+    (hnBC : t0_nB x < t0_nC x)
+    (hacab : ⟪x 0 - x 1, x 6 - x 1⟫ < ⟪x 0 - x 1, x 2 - x 1⟫)
+    (hbc : ⟪x 2 - x 1, x 6 - x 1⟫ ≤ 0)
+    (h36 : ⟪x 6 - x 1, x 6 - x 2⟫ ≠ ⟪x 3 - x 1, x 6 - x 2⟫ ∨
+           ⟪x 6 - x 1, x 1 - x 2⟫ ≠ ⟪x 3 - x 1, x 1 - x 2⟫) :
+    ¬ CoreWallE3 x F := fun h3 =>
+  not_wallE_A2t7_A2t5_of_P1Z F hω4 hnBC hacab hbc h36 ⟨h3.1.1.1.1.1, h3.1.2.1⟩
 
 /-! ## GR2: `P.t5_21_61` — `Fact P-Auto`, `Theorem P126-LevelChord` (E3), and Endpoint Germs (E4) -/
 
