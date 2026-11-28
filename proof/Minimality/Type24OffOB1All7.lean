@@ -18,8 +18,12 @@ level 2 by `x 1 - x 0`.
   `0 ~ 4` along `x 3 - x 6` (`offx_04`), `6 < 4` along `x 3 - x 6` (`offx_64`), and `N346` is a positive multiple of
   `x 4 - x 0` (`offx_n346`), so `346` along `x 1 - x 0` is the angle `1 0 4` (`offx_346`).  The locus classes
   `OffxJ1`, `OffxJ2` keep only the metric letters (`lexAny_of_offxJ1`, `lexAny_of_offxJ2`).
+* The next two views on what is left are also led by an edge (facets through it are edge-on and decided by
+  membership): `(x 1 - x 2, x 0 - x 1, x 3 - x 0)` with classes `OffxB1` (rim `0 1 6 4`), `OffxB2` (rim `0 1 6 3 5`),
+  and `(x 1 - x 6, x 0 - x 1, x 2 - x 0)` with `OffxC1` (rim `0 1 2 5`), `OffxC2` (rim `0 1 2 3 4`), `OffxC3`
+  (rim `0 1 2 5 3 4`); letters only, all metric (`offx_lexAny_B1` .. `offx_lexAny_C3`).
 
-`J64GL6` is `J64GL5` with `¬ OffxJ1 ∧ ¬ OffxJ2` on the premises; `Q45ResWAll8` is `Q45ResWAll7` with `J64RightG6`;
+`J64GL6` is `J64GL5` with `OffxNone` (no class) on the premises; `Q45ResWAll8` is `Q45ResWAll7` with `J64RightG6`;
 `openSpecialAll8_iff_All7`.
 -/
 
@@ -177,18 +181,143 @@ theorem lexAny_of_offxJ2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
   exact offx_lexAny_A2 F
     ⟨f0, f2, f7, offx_346 F h4 h5 hra s04, r10, r21, offx_04 h4 hra, offx_64 F h4 h5, s04⟩
 
-/-! ## `J64GL6`: all `J64GL` pieces without the classes `J1`, `J2` -/
+/-! ## The edge view `(x 1 - x 2, x 0 - x 1, x 3 - x 0)` (letters only) -/
 
-/-- **`J64GL5` without the edge-view classes**: on the `J64GL` premises (`64` tie, right angle `0 4 3`) neither
-`OffxJ1` nor `OffxJ2`.  The pieces `R25bb`, `R25z`, `GLw25`, `GLc`, `GLw24` stay as in `J64GL5`. -/
+/-- Rim `0 1 6 4` of class `B1`. -/
+def offx_rimB1 : ZMod 4 → Fin 7 := ![0, 1, 6, 4]
+/-- Up facets of class `B1`: `016 046`. -/
+def offx_UB1 : Finset (Fin 9) := {1, 4}
+/-- Down facets of class `B1`: `012 025 0345 126 235 236 346`. -/
+def offx_DnB1 : Finset (Fin 9) := {0, 2, 3, 5, 6, 7, 8}
+/-- Rim `0 1 6 3 5` of class `B2`. -/
+def offx_rimB2 : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
+/-- Up facets of class `B2`: `016 0345 046 346`. -/
+def offx_UB2 : Finset (Fin 9) := {1, 3, 4, 8}
+/-- Down facets of class `B2`: `012 025 126 235 236`. -/
+def offx_DnB2 : Finset (Fin 9) := {0, 2, 5, 6, 7}
+
+/-- **Class `B1`** of the view `(x 1 - x 2, x 0 - x 1, x 3 - x 0)`: `0345` down, `046` up, `346` down along
+`x 1 - x 2`; along `x 1 - x 2`, `4` is below `0`, `1`, `6`, and `1` is not below both `0` and `6`.  Rim `0 1 6 4`. -/
+def OffxB1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
+  ⟪F.N 3, x 1 - x 2⟫ < 0 ∧ 0 < ⟪F.N 4, x 1 - x 2⟫ ∧ ⟪F.N 8, x 1 - x 2⟫ < 0 ∧
+    ⟪x 4, x 1 - x 2⟫ < ⟪x 0, x 1 - x 2⟫ ∧ ⟪x 4, x 1 - x 2⟫ < ⟪x 1, x 1 - x 2⟫ ∧
+    ⟪x 4, x 1 - x 2⟫ < ⟪x 6, x 1 - x 2⟫ ∧ (⟪x 0, x 1 - x 2⟫ < ⟪x 1, x 1 - x 2⟫ ∨ ⟪x 6, x 1 - x 2⟫ < ⟪x 1, x 1 - x 2⟫)
+
+/-- **Class `B2`**: `0345`, `046`, `346` up along `x 1 - x 2`, and `5 < 3 < 6 < 1 < 0` along `x 1 - x 2`.
+Rim `0 1 6 3 5`. -/
+def OffxB2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
+  0 < ⟪F.N 3, x 1 - x 2⟫ ∧ 0 < ⟪F.N 4, x 1 - x 2⟫ ∧ 0 < ⟪F.N 8, x 1 - x 2⟫ ∧
+    ⟪x 1, x 1 - x 2⟫ < ⟪x 0, x 1 - x 2⟫ ∧ ⟪x 6, x 1 - x 2⟫ < ⟪x 1, x 1 - x 2⟫ ∧
+    ⟪x 3, x 1 - x 2⟫ < ⟪x 6, x 1 - x 2⟫ ∧ ⟪x 5, x 1 - x 2⟫ < ⟪x 3, x 1 - x 2⟫
+
+set_option maxHeartbeats 1000000 in
+/-- **`OFFX-B1`**: the letters `OffxB1` make `(x 1 - x 2, x 0 - x 1, x 3 - x 0)` a lex cell (rim `0 1 6 4`; `012`
+and `126` are edge-on at level 1 and decided by membership at levels 3 and 2). -/
+theorem offx_lexAny_B1 (F : S0xFac 9 s0x_S24 x) (hB : OffxB1 F) : Gen.LexAny F := by
+  obtain ⟨f3, f4, f8, r40, r41, r46, r1⟩ := hB
+  exact lexAny_of_view F ![.pair 1 2, .pair 0 1, .pair 3 0] 0 offx_rimB1 offx_UB1 offx_DnB1
+    [(3, 0, .neg), (4, 0, .pos), (8, 0, .neg)] ⟨f3, f4, f8⟩
+    [[(4, 0, 0, .neg)], [(4, 1, 0, .neg)], [(4, 6, 0, .neg)], [(0, 1, 0, .neg), (6, 1, 0, .neg)]]
+    ⟨r40, r41, r46, r1⟩ [] trivial [] trivial (by decide)
+
+set_option maxHeartbeats 1000000 in
+/-- **`OFFX-B2`**: the letters `OffxB2` make the same view a lex cell (rim `0 1 6 3 5`). -/
+theorem offx_lexAny_B2 (F : S0xFac 9 s0x_S24 x) (hB : OffxB2 F) : Gen.LexAny F := by
+  obtain ⟨f3, f4, f8, r10, r61, r36, r53⟩ := hB
+  exact lexAny_of_view F ![.pair 1 2, .pair 0 1, .pair 3 0] 0 offx_rimB2 offx_UB2 offx_DnB2
+    [(3, 0, .pos), (4, 0, .pos), (8, 0, .pos)] ⟨f3, f4, f8⟩
+    [[(1, 0, 0, .neg)], [(6, 1, 0, .neg)], [(3, 6, 0, .neg)], [(5, 3, 0, .neg)]]
+    ⟨r10, r61, r36, r53⟩ [] trivial [] trivial (by decide)
+
+/-! ## The edge view `(x 1 - x 6, x 0 - x 1, x 2 - x 0)` (letters only) -/
+
+/-- Rim `0 1 2 5` of class `C1`. -/
+def offx_rimC1 : ZMod 4 → Fin 7 := ![0, 1, 2, 5]
+/-- Up facets of class `C1`: `012 025`. -/
+def offx_UC1 : Finset (Fin 9) := {0, 2}
+/-- Down facets of class `C1`. -/
+def offx_DnC1 : Finset (Fin 9) := {1, 3, 4, 5, 6, 7, 8}
+/-- Rim `0 1 2 3 4` of class `C2`. -/
+def offx_rimC2 : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
+/-- Up facets of class `C2`: `012 025 0345 235`. -/
+def offx_UC2 : Finset (Fin 9) := {0, 2, 3, 6}
+/-- Down facets of class `C2`. -/
+def offx_DnC2 : Finset (Fin 9) := {1, 4, 5, 7, 8}
+/-- Rim `0 1 2 5 3 4` of class `C3`. -/
+def offx_rimC3 : ZMod 6 → Fin 7 := ![0, 1, 2, 5, 3, 4]
+/-- Up facets of class `C3`: `012 025 0345`. -/
+def offx_UC3 : Finset (Fin 9) := {0, 2, 3}
+/-- Down facets of class `C3`. -/
+def offx_DnC3 : Finset (Fin 9) := {1, 4, 5, 6, 7, 8}
+
+/-- **Class `C1`** of the view `(x 1 - x 6, x 0 - x 1, x 2 - x 0)`: `025` up, `0345`, `235` down along `x 1 - x 6`;
+along `x 1 - x 6`, `5` is below `0` and `2`, and `1` is not below both.  Rim `0 1 2 5`. -/
+def OffxC1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
+  0 < ⟪F.N 2, x 1 - x 6⟫ ∧ ⟪F.N 3, x 1 - x 6⟫ < 0 ∧ ⟪F.N 6, x 1 - x 6⟫ < 0 ∧
+    ⟪x 5, x 1 - x 6⟫ < ⟪x 0, x 1 - x 6⟫ ∧ ⟪x 5, x 1 - x 6⟫ < ⟪x 2, x 1 - x 6⟫ ∧
+    (⟪x 0, x 1 - x 6⟫ < ⟪x 1, x 1 - x 6⟫ ∨ ⟪x 2, x 1 - x 6⟫ < ⟪x 1, x 1 - x 6⟫)
+
+/-- **Class `C2`**: `025`, `0345`, `235` up along `x 1 - x 6`, and `4 < 3 < 2 < 1 < 0` along `x 1 - x 6`.
+Rim `0 1 2 3 4`. -/
+def OffxC2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
+  0 < ⟪F.N 2, x 1 - x 6⟫ ∧ 0 < ⟪F.N 3, x 1 - x 6⟫ ∧ 0 < ⟪F.N 6, x 1 - x 6⟫ ∧
+    ⟪x 1, x 1 - x 6⟫ < ⟪x 0, x 1 - x 6⟫ ∧ ⟪x 2, x 1 - x 6⟫ < ⟪x 1, x 1 - x 6⟫ ∧
+    ⟪x 3, x 1 - x 6⟫ < ⟪x 2, x 1 - x 6⟫ ∧ ⟪x 4, x 1 - x 6⟫ < ⟪x 3, x 1 - x 6⟫
+
+/-- **Class `C3`**: `025`, `0345` up, `235` down along `x 1 - x 6`, and `4 < 3 < 5 < 2 < 1 < 0` along `x 1 - x 6`.
+Rim `0 1 2 5 3 4`. -/
+def OffxC3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
+  0 < ⟪F.N 2, x 1 - x 6⟫ ∧ 0 < ⟪F.N 3, x 1 - x 6⟫ ∧ ⟪F.N 6, x 1 - x 6⟫ < 0 ∧
+    ⟪x 1, x 1 - x 6⟫ < ⟪x 0, x 1 - x 6⟫ ∧ ⟪x 2, x 1 - x 6⟫ < ⟪x 1, x 1 - x 6⟫ ∧
+    ⟪x 5, x 1 - x 6⟫ < ⟪x 2, x 1 - x 6⟫ ∧ ⟪x 3, x 1 - x 6⟫ < ⟪x 5, x 1 - x 6⟫ ∧
+    ⟪x 4, x 1 - x 6⟫ < ⟪x 3, x 1 - x 6⟫
+
+set_option maxHeartbeats 1000000 in
+/-- **`OFFX-C1`**: the letters `OffxC1` make `(x 1 - x 6, x 0 - x 1, x 2 - x 0)` a lex cell (rim `0 1 2 5`; `016`
+and `126` are edge-on at level 1 and decided by membership). -/
+theorem offx_lexAny_C1 (F : S0xFac 9 s0x_S24 x) (hC : OffxC1 F) : Gen.LexAny F := by
+  obtain ⟨f2, f3, f6, r50, r52, r1⟩ := hC
+  exact lexAny_of_view F ![.pair 1 6, .pair 0 1, .pair 2 0] 0 offx_rimC1 offx_UC1 offx_DnC1
+    [(2, 0, .pos), (3, 0, .neg), (6, 0, .neg)] ⟨f2, f3, f6⟩
+    [[(5, 0, 0, .neg)], [(5, 2, 0, .neg)], [(0, 1, 0, .neg), (2, 1, 0, .neg)]]
+    ⟨r50, r52, r1⟩ [] trivial [] trivial (by decide)
+
+set_option maxHeartbeats 1000000 in
+/-- **`OFFX-C2`**: the letters `OffxC2` make the same view a lex cell (rim `0 1 2 3 4`). -/
+theorem offx_lexAny_C2 (F : S0xFac 9 s0x_S24 x) (hC : OffxC2 F) : Gen.LexAny F := by
+  obtain ⟨f2, f3, f6, r10, r21, r32, r43⟩ := hC
+  exact lexAny_of_view F ![.pair 1 6, .pair 0 1, .pair 2 0] 0 offx_rimC2 offx_UC2 offx_DnC2
+    [(2, 0, .pos), (3, 0, .pos), (6, 0, .pos)] ⟨f2, f3, f6⟩
+    [[(1, 0, 0, .neg)], [(2, 1, 0, .neg)], [(3, 2, 0, .neg)], [(4, 3, 0, .neg)]]
+    ⟨r10, r21, r32, r43⟩ [] trivial [] trivial (by decide)
+
+set_option maxHeartbeats 1000000 in
+/-- **`OFFX-C3`**: the letters `OffxC3` make the same view a lex cell (rim `0 1 2 5 3 4`). -/
+theorem offx_lexAny_C3 (F : S0xFac 9 s0x_S24 x) (hC : OffxC3 F) : Gen.LexAny F := by
+  obtain ⟨f2, f3, f6, r10, r21, r52, r35, r43⟩ := hC
+  exact lexAny_of_view F ![.pair 1 6, .pair 0 1, .pair 2 0] 0 offx_rimC3 offx_UC3 offx_DnC3
+    [(2, 0, .pos), (3, 0, .pos), (6, 0, .neg)] ⟨f2, f3, f6⟩
+    [[(1, 0, 0, .neg)], [(2, 1, 0, .neg)], [(5, 2, 0, .neg)], [(3, 5, 0, .neg)], [(4, 3, 0, .neg)]]
+    ⟨r10, r21, r52, r35, r43⟩ [] trivial [] trivial (by decide)
+
+/-- None of the seven edge-view classes of OFFX (`J1`, `J2` are taken on the `J64GL` premises). -/
+def OffxNone {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
+  ¬ OffxJ1 F ∧ ¬ OffxJ2 F ∧ ¬ OffxB1 F ∧ ¬ OffxB2 F ∧ ¬ OffxC1 F ∧ ¬ OffxC2 F ∧ ¬ OffxC3 F
+
+/-! ## `J64GL6`: all `J64GL` pieces without the OFFX classes -/
+
+/-- **`J64GL5` without the edge-view classes**: on the `J64GL` premises (`64` tie, right angle `0 4 3`) none of
+the classes (`OffxNone`).  The pieces `R25bb`, `R25z`, `GLw25`, `GLc`, `GLw24` stay as in `J64GL5`. -/
 def J64GL6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL5 F ∧ (⟪x 6 - x 4, x 4 - x 0⟫ = 0 → ⟪x 6 - x 4, x 5 - x 0⟫ = 0 → ⟪x 0 - x 4, x 3 - x 4⟫ = 0 →
-    ¬ OffxJ1 F ∧ ¬ OffxJ2 F)
+    OffxNone F)
 
-/-- [PROVED] **Without a lex cell, `J64GL5 ⊆ J64GL6`** (`OFFX-J1`, `OFFX-J2`). -/
+/-- [PROVED] **Without a lex cell, `J64GL5 ⊆ J64GL6`** (`OFFX-J1` .. `OFFX-C3`). -/
 theorem offx_GL6_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL5 F) : J64GL6 F :=
   ⟨h, fun h4 h5 hra => ⟨fun hJ => hL (lexAny_of_offxJ1 F h4 h5 hra hJ),
-    fun hJ => hL (lexAny_of_offxJ2 F h4 h5 hra hJ)⟩⟩
+    fun hJ => hL (lexAny_of_offxJ2 F h4 h5 hra hJ), fun hB => hL (offx_lexAny_B1 F hB),
+    fun hB => hL (offx_lexAny_B2 F hB), fun hC => hL (offx_lexAny_C1 F hC), fun hC => hL (offx_lexAny_C2 F hC),
+    fun hC => hL (offx_lexAny_C3 F hC)⟩⟩
 
 /-- [PROVED] `J64GL6 ⊆ J64GL5` (no hypotheses). -/
 theorem offx_GL5_of6 {F : S0xFac 9 s0x_S24 x} (h : J64GL6 F) : J64GL5 F := h.1
