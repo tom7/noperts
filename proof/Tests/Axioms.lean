@@ -310,6 +310,7 @@ import Minimality.Type24CorePieces16
 import Minimality.Type24CorePieces17
 import Minimality.Type24CorePieces18
 import Minimality.Type24CorePieces19
+import Minimality.Type24Fibre236
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3586,3 +3587,16 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_B0_t2_of_apex_m4
 #assert_standard_axioms Minimality.T24.Cell.not_coreWallE1_of_B0_t2_apex_m4
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_B0_t2_of_pt7_fail
+#assert_standard_axioms Minimality.T24.Fibre236.eta236_basis
+#assert_standard_axioms Minimality.T24.Fibre236.h236_vals
+#assert_standard_axioms Minimality.T24.Fibre236.eta236_diff
+#assert_standard_axioms Minimality.T24.Fibre236.eta236_arc236
+#assert_standard_axioms Minimality.T24.Fibre236.stretch236_inner
+#assert_standard_axioms Minimality.T24.Fibre236.fibre236_depth
+#assert_standard_axioms Minimality.T24.Fibre236.fibre236_depth_const_iff
+#assert_standard_axioms Minimality.T24.Fibre236.fibre236_oblX
+#assert_standard_axioms Minimality.T24.Fibre236.fibre236_omega_CbarIn
+#assert_standard_axioms Minimality.T24.Fibre236.fibre236Fac
+#assert_standard_axioms Minimality.T24.Fibre236.fibre236_arc236_const
+#assert_standard_axioms Minimality.T24.Fibre236.fibre236_OB1_affine
+#assert_standard_axioms Minimality.T24.Fibre236.fibre236_OB1_iff_s
