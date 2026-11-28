@@ -290,6 +290,7 @@ import Minimality.Type24WallsAll2
 import Minimality.SupportStep
 import Minimality.Type24WallsTwin
 import Minimality.Type24SplitWall
+import Minimality.Type24CoreWalls
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
 import Minimality.Type24OffOB1DW3
@@ -3332,3 +3333,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.cellCoverEmptyAll2S_of_T
 #assert_standard_axioms Minimality.T24.Cell.not_holeLeaf_of_cellCoverEmptyAll2T
 #assert_standard_axioms Minimality.T24.Cell.openOB1_of_cellCoverEmptyAll2T
+-- Type24CoreWalls (GJ, 11-28): 20-wall (40-item) CoreWallE / CoreCover form of OpenOB1
+#assert_standard_axioms Minimality.T24.Cell.coreWallE_of_allWallE2
+#assert_standard_axioms Minimality.T24.Cell.coreWallE_of_allWallE2S
+#assert_standard_axioms Minimality.T24.Cell.cellCoverEmptyAll2T_of_coreCover
+#assert_standard_axioms Minimality.T24.Cell.not_holeLeaf_of_coreCover
+#assert_standard_axioms Minimality.T24.Cell.openOB1_of_coreCover
