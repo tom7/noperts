@@ -179,7 +179,7 @@ private lemma hp_c0536_3 : Cell0234.c0536 (3 + 1) = 0 := by decide
 
 /-! ## Counterexample 1: `PersistTie (0, 6)` (`hp_persistTie_06_counterexample`) -/
 
-private noncomputable def hp_ex06_x : Fin 7 → ℝ³ := ![
+noncomputable def hp_ex06_x : Fin 7 → ℝ³ := ![
   !₂[-3170951/2097152, -506497/2097152, 614457/524288],
   !₂[-91/128, 35/32, -35/128],
   !₂[-7/16, 33/32, -9/32],
@@ -189,7 +189,7 @@ private noncomputable def hp_ex06_x : Fin 7 → ℝ³ := ![
   !₂[-21/32, 43/32, -3/128]
 ]
 
-private noncomputable def hp_ex06_N : Fin 9 → ℝ³ := ![
+noncomputable def hp_ex06_N : Fin 9 → ℝ³ := ![
   !₂[-27050401/268435456, -104414373/268435456, -111449051/268435456],
   !₂[-5831525/8388608, 18744775/67108864, -34158425/268435456],
   !₂[14721554994459925/121722056717893632, -5934370310676165/1932096138379264, -349048825/134217728],
@@ -201,7 +201,7 @@ private noncomputable def hp_ex06_N : Fin 9 → ℝ³ := ![
   !₂[7279/16384, 21837/16384, 1757/8192]
 ]
 
-private noncomputable def hp_ex06_F : S0xFac 9 s0x_S24 hp_ex06_x where
+noncomputable def hp_ex06_F : S0xFac 9 s0x_S24 hp_ex06_x where
   f t p := ⟪hp_ex06_N t, p⟫ +
     (![515981809/2147483648, -28674019675/34359738368, 1384955178590617505/556443687853228032,
        -12009121907/4294967296, -6408892035/4294967296, -44639/524288,
@@ -326,7 +326,7 @@ theorem hp_persistTie_06_counterexample :
 
 /-! ## Counterexample 2: `PersistTie (5, 0)` (`hp_persistTie_50_counterexample`) -/
 
-private noncomputable def hp_ex50_x : Fin 7 → ℝ³ := ![
+noncomputable def hp_ex50_x : Fin 7 → ℝ³ := ![
   !₂[167/64, 71/64, 63/64],
   !₂[-93/64, 65/64, -21/32],
   !₂[-109/64, 3/4, -17/64],
@@ -336,7 +336,7 @@ private noncomputable def hp_ex50_x : Fin 7 → ℝ³ := ![
   !₂[-109/64, 29/64, -41/32]
 ]
 
-private noncomputable def hp_ex50_N : Fin 9 → ℝ³ := ![
+noncomputable def hp_ex50_N : Fin 9 → ℝ³ := ![
   !₂[-1935/4096, 2045/1024, 1081/1024],
   !₂[885/1024, 545/256, -579/256],
   !₂[-11133075/4194304, 6278225/1048576, 15594575/2097152],
@@ -348,7 +348,7 @@ private noncomputable def hp_ex50_N : Fin 9 → ℝ³ := ![
   !₂[-85797131/124194816, -171361151/124194816, -59/64]
 ]
 
-private noncomputable def hp_ex50_F : S0xFac 9 s0x_S24 hp_ex50_x where
+noncomputable def hp_ex50_F : S0xFac 9 s0x_S24 hp_ex50_x where
   f t p := ⟪hp_ex50_N t, p⟫ +
     (![-530047/262144, -156667/65536, -1888708825/268435456,
        -6923350093/3974234112, -511942401/147193856, -56827/65536,
