@@ -297,6 +297,7 @@ import Minimality.Type24SplitWall
 import Minimality.Type24CoreWalls
 import Minimality.Type24CorePieces
 import Minimality.Type24CorePieces2
+import Minimality.Type24CorePieces3
 import Minimality.SegmentGerm
 import Minimality.Type24OffOB1DW
 import Minimality.Type24OffOB1DW2
@@ -3904,3 +3905,13 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R27
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R27
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R27
+-- Type24CorePieces3 (GM, 11-28): P1-Z depth-order classification on A2.t7_32_62
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_P1Z_R1
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_P1Z_R2
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_P1Z_R3
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_P1Z_R4
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_P1Z_R5
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_P1Z_R6
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_A2t7_of_P1Z_full
+#assert_standard_axioms Minimality.T24.Cell.not_coreWallE_of_P1Z_full
+#assert_standard_axioms Minimality.T24.Cell.not_rForm_at_E1_of_crownC1
