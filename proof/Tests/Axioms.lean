@@ -309,6 +309,7 @@ import Minimality.Type24OB1Assembly
 import Minimality.Type24OB1T1
 import Minimality.Type24OB1T3
 import Minimality.Type24OB1Fix
+import Minimality.Type24OB1U
 import Minimality.Type24CorePieces6
 import Minimality.Type24CorePieces7
 import Minimality.Type24CorePieces8
@@ -4685,3 +4686,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.t2W_crossing_eq_pt7W
 #assert_standard_axioms Minimality.T24.Cell.hc2_cpt7_ob1_algebra
 #assert_standard_axioms Minimality.T24.Cell.q98_e0crown_b0t2_pass_witness
+#assert_standard_axioms Minimality.T24.Cell.ob1u_h236_eq
+#assert_standard_axioms Minimality.T24.Cell.ob1u_C164K_eq
+#assert_standard_axioms Minimality.T24.Cell.ob1u_f7_eq
+#assert_standard_axioms Minimality.T24.Cell.ob1u_decomp
+#assert_standard_axioms Minimality.T24.Cell.ob1u_kv_eq_smul_w4
+#assert_standard_axioms Minimality.T24.Cell.ob1u_K_pos_of_crown03
+#assert_standard_axioms Minimality.T24.Cell.ob1u_not_crown65
+#assert_standard_axioms Minimality.T24.Cell.ob1u_K_pos_or_tie
+#assert_standard_axioms Minimality.T24.Cell.ob1u_not_open
+#assert_standard_axioms Minimality.T24.Cell.ob1OpenEmpty'_of_partsU
+#assert_standard_axioms Minimality.T24.Cell.openOB1_of_partsU
