@@ -296,6 +296,7 @@ import Minimality.Type24OffOB1DW4
 import Minimality.Type24ViewGen
 import Minimality.Type24OffOB1S1
 import Minimality.Type24OffOB1K0
+import Minimality.Type24OffOB1J64
 import Minimality.Type24OffOB1B2C
 import Minimality.Type24OffOB1DW5
 
@@ -3288,6 +3289,28 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R3
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R3
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R3
+#assert_standard_axioms Minimality.T24.OSpec.j64_lvl1
+#assert_standard_axioms Minimality.T24.OSpec.j64_sign_neg
+#assert_standard_axioms Minimality.T24.OSpec.j64_sign_pos
+#assert_standard_axioms Minimality.T24.OSpec.j64_sign_zero
+#assert_standard_axioms Minimality.T24.OSpec.j64_sign_nn
+#assert_standard_axioms Minimality.T24.OSpec.j64_phi
+#assert_standard_axioms Minimality.T24.OSpec.lexPos3_or_neg
+#assert_standard_axioms Minimality.T24.OSpec.robUniLex_of_mx
+#assert_standard_axioms Minimality.T24.OSpec.j64_n6_bB2
+#assert_standard_axioms Minimality.T24.OSpec.j64ViewOK_of_tie
+#assert_standard_axioms Minimality.T24.OSpec.rimFE_cyc
+#assert_standard_axioms Minimality.T24.OSpec.rimFF_cyc
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_j64V2Cell
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_j64V2
+#assert_standard_axioms Minimality.T24.OSpec.j64Lt_of
+#assert_standard_axioms Minimality.T24.OSpec.q45ResWR5_of_R3
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialR5_iff_R3
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_R5
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_R5
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_R5
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE4_28_R5
+#assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmptyE10_28_R5
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_R2U
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty_QU
 #assert_standard_axioms Minimality.T24.Cell.open24Rupert_of_cellCoverEmpty28_QU
