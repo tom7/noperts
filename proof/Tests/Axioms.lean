@@ -446,6 +446,7 @@ import Minimality.Type24OffOB1BBM
 import Minimality.Type24OffOB1R25zEx
 import Minimality.Type24OffOB1R25zCx
 import Minimality.Type24OffOB1TieBrk
+import Minimality.Type24OffOB1TieBrk2
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5595,3 +5596,30 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.tieb_fcv_Y0
 #assert_standard_axioms Minimality.T24.OSpec.tieb_anyFaceChord
 #assert_standard_axioms Minimality.T24.OSpec.tiebCut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.tieb_far_id
+#assert_standard_axioms Minimality.T24.OSpec.tieb_far_proof
+#assert_standard_axioms Minimality.T24.OSpec.tieb_orth
+#assert_standard_axioms Minimality.T24.OSpec.tieb_aff
+#assert_standard_axioms Minimality.T24.OSpec.tieb_X
+#assert_standard_axioms Minimality.T24.OSpec.tieb_z25
+#assert_standard_axioms Minimality.T24.OSpec.tieb_alg_z21
+#assert_standard_axioms Minimality.T24.OSpec.tieb_z21
+#assert_standard_axioms Minimality.T24.OSpec.tieb_far_weak
+#assert_standard_axioms Minimality.T24.OSpec.tieb_far_strict0
+#assert_standard_axioms Minimality.T24.OSpec.tieb_no_z21
+#assert_standard_axioms Minimality.T24.OSpec.tieb_f7
+#assert_standard_axioms Minimality.T24.OSpec.tieb_X10
+#assert_standard_axioms Minimality.T24.OSpec.tieb_X15
+#assert_standard_axioms Minimality.T24.OSpec.tieb_X13
+#assert_standard_axioms Minimality.T24.OSpec.tieb_a45
+#assert_standard_axioms Minimality.T24.OSpec.tieb_prod
+#assert_standard_axioms Minimality.T24.OSpec.tieb_det_ev
+#assert_standard_axioms Minimality.T24.OSpec.tieb_decomp
+#assert_standard_axioms Minimality.T24.OSpec.tieb_lagrange
+#assert_standard_axioms Minimality.T24.OSpec.tieb_det_frame
+#assert_standard_axioms Minimality.T24.OSpec.tieb_ip13
+#assert_standard_axioms Minimality.T24.OSpec.tieb_Y0z_sep
+#assert_standard_axioms Minimality.T24.OSpec.tieb_letters
+#assert_standard_axioms Minimality.T24.OSpec.tieb_anyFaceChord'
+#assert_standard_axioms Minimality.T24.OSpec.tieb_r25z_hole
+#assert_standard_axioms Minimality.T24.OSpec.tieb_r25z_hole_sym
