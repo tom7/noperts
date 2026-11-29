@@ -445,6 +445,7 @@ import Minimality.Type24OffOB1M025
 import Minimality.Type24OffOB1BBM
 import Minimality.Type24OffOB1R25zEx
 import Minimality.Type24OffOB1R25zCx
+import Minimality.Type24OffOB1TieBrk
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5554,3 +5555,43 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.r25z_thin2_of_thin
 #assert_standard_axioms Minimality.T24.OSpec.r25z_thin2_of_hole
 #assert_standard_axioms Minimality.T24.OSpec.r25z_thin2_of_hole_sym
+#assert_standard_axioms Minimality.T24.Mer.tieb_inner_slide
+#assert_standard_axioms Minimality.T24.Mer.tieb_germNeg
+#assert_standard_axioms Minimality.T24.Mer.tieb_germPos
+#assert_standard_axioms Minimality.T24.Mer.tieb_germNe
+#assert_standard_axioms Minimality.T24.Mer.tieb_mid_ev
+#assert_standard_axioms Minimality.T24.Mer.tieb_mid_x
+#assert_standard_axioms Minimality.T24.Mer.tieb_chord_ne
+#assert_standard_axioms Minimality.T24.Mer.tieb_inj_ev
+#assert_standard_axioms Minimality.T24.Mer.tieb_sg_ev
+#assert_standard_axioms Minimality.T24.Mer.tieb_mid_all
+#assert_standard_axioms Minimality.T24.Mer.tieb_he_ne
+#assert_standard_axioms Minimality.T24.Mer.tieb_faceChordView_slide_cr
+#assert_standard_axioms Minimality.T24.Mer.tieb_faceChordView_slide
+#assert_standard_axioms Minimality.T24.OSpec.tieb_alg1z
+#assert_standard_axioms Minimality.T24.OSpec.tieb_alg0z
+#assert_standard_axioms Minimality.T24.OSpec.tieb_cx_N1
+#assert_standard_axioms Minimality.T24.OSpec.tieb_cx_N0
+#assert_standard_axioms Minimality.T24.OSpec.tieb_fcv_K32w
+#assert_standard_axioms Minimality.T24.OSpec.tieb_fcv_K36w
+#assert_standard_axioms Minimality.T24.OSpec.tieb_germX
+#assert_standard_axioms Minimality.T24.OSpec.tieb_ev_ne_tie
+#assert_standard_axioms Minimality.T24.OSpec.tieb_fcv_X2z
+#assert_standard_axioms Minimality.T24.OSpec.tieb_fcv_X6z
+#assert_standard_axioms Minimality.T24.OSpec.tieb_zmod5
+#assert_standard_axioms Minimality.T24.OSpec.tieb_strictUnimodal_five_a
+#assert_standard_axioms Minimality.T24.OSpec.tieb_strictUnimodal_five_b
+#assert_standard_axioms Minimality.T24.OSpec.tieb_det_ne
+#assert_standard_axioms Minimality.T24.OSpec.tieb_Y0_par
+#assert_standard_axioms Minimality.T24.OSpec.tieb_certA
+#assert_standard_axioms Minimality.T24.OSpec.tieb_certB
+#assert_standard_axioms Minimality.T24.OSpec.tieb_ev_lt_tie
+#assert_standard_axioms Minimality.T24.OSpec.tieb_f7_lt
+#assert_standard_axioms Minimality.T24.OSpec.tieb_g03
+#assert_standard_axioms Minimality.T24.OSpec.tieb_ne_swap
+#assert_standard_axioms Minimality.T24.OSpec.tieb_fcv_Y0A
+#assert_standard_axioms Minimality.T24.OSpec.tieb_fcv_Y0B
+#assert_standard_axioms Minimality.T24.OSpec.tieb_hzA
+#assert_standard_axioms Minimality.T24.OSpec.tieb_fcv_Y0
+#assert_standard_axioms Minimality.T24.OSpec.tieb_anyFaceChord
+#assert_standard_axioms Minimality.T24.OSpec.tiebCut_of_hole
