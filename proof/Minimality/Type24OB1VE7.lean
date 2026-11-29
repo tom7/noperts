@@ -26,7 +26,7 @@ namespace Minimality.T24.Cell
 open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.M4
 open Minimality.T24.HC Minimality.T24.SF Minimality.T24.Stmt Minimality.T24.Fibre236
 
-/-- **[OPEN] `OB1VE7LG`:** on a V/E pair, `h₄ < h₀` on the V side implies the twin letter
+/-- **[FALSE tail, OB1VE8: used only with `OB1VE6Tail`, which `q113_ve_h4_lt_h0` refutes; replaced by `OB1VE8Tail`] `OB1VE7LG`:** on a V/E pair, `h₄ < h₀` on the V side implies the twin letter
 `⟪x₀ - x₂, x₃ - x₆⟫ ≤ 0`.  [SAMPLED: vacuous on 6986 / 6986 sampled V sides (`h₄ > h₀` on 6985, `h₄ = h₀` on
 `q107_ve_h0_eq_h4`).] -/
 def OB1VE7LG : Prop :=

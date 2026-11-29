@@ -276,7 +276,7 @@ def OB1VE6L : Prop :=
     (OB1ERes x F ∧ OB1VRes (x ∘ Sym.pi24) (Sym.sym24 F) →
       ⟪(x ∘ Sym.pi24) 0 - (x ∘ Sym.pi24) 2, (x ∘ Sym.pi24) 3 - (x ∘ Sym.pi24) 6⟫ ≤ 0)
 
-/-- **[OPEN] `OB1VE6Tail`:** on a V/E pair the V side has `VE6TailLet` (vacuous unless `h₄ < h₀`).  [No sampled
+/-- **[FALSE, OB1VE8 (Carbon A113 `q113_ve_h4_lt_h0`: `h₄ < h₀` with the tie `z₀ = z₅` at `v₃`; see `OB1VE8Tail`)] `OB1VE6Tail`:** on a V/E pair the V side has `VE6TailLet` (vacuous unless `h₄ < h₀`).  [No sampled
 V/E pair has `h₄ < h₀`; notes OB1VE6.] -/
 def OB1VE6Tail : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F →
