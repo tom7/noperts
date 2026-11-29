@@ -482,6 +482,157 @@ theorem r25z_fcv_X6 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 
       · rw [r3]; exact r25z_hoff F e03 1 h10
 
 
+/-! ## The two `k = 3` rims at `d` (`1` hidden) -/
+
+/-- A `3`-cycle of pairwise distinct values is strictly unimodal (one local maximum). -/
+theorem r25z_strictUnimodal_three (z : ZMod 3 → ℝ) (h01 : z 0 ≠ z 1) (h12 : z 1 ≠ z 2) (h20 : z 2 ≠ z 0) :
+    Minimality.StrictUnimodal z := by
+  have hadj : ∀ i, z i ≠ z (i + 1) := by
+    intro i
+    fin_cases i
+    · exact h01
+    · exact h12
+    · exact h20
+  refine ⟨hadj, ?_⟩
+  rw [Finset.card_filter]
+  have hu : (Finset.univ : Finset (ZMod 3)) = {0, 1, 2} := by decide
+  rw [hu]
+  have e1 : (0 : ZMod 3) - 1 = 2 := by decide
+  have e2 : (1 : ZMod 3) - 1 = 0 := by decide
+  have e3 : (2 : ZMod 3) - 1 = 1 := by decide
+  have f1 : (0 : ZMod 3) + 1 = 1 := by decide
+  have f2 : (1 : ZMod 3) + 1 = 2 := by decide
+  have f3 : (2 : ZMod 3) + 1 = 0 := by decide
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton, e1, e2, e3, f1, f2, f3]
+  rcases lt_or_gt_of_ne h01 with a | a <;> rcases lt_or_gt_of_ne h12 with b | b <;>
+    rcases lt_or_gt_of_ne h20 with c | c <;> simp [not_lt_of_gt, *] <;> (exfalso; linarith)
+
+theorem r25z_zmod3 (i : ZMod 3) : i = 0 ∨ i = 1 ∨ i = 2 := by revert i; decide
+
+/-- Rim `0 3 2` (`1` hidden): edges `0-3` (chord), `3-2` (`235` down, `236` up), `2-0` (`025` down, `012` up). -/
+def r25zRim32 : ZMod 3 → Fin 7 := ![0, 3, 2]
+def r25zTn32 : ZMod 3 → Fin 9 := ![3, 6, 2]
+def r25zTp32 : ZMod 3 → Fin 9 := ![3, 7, 0]
+def r25zSp32 : ZMod 3 → Fin 9 := ![0, 8, 5]
+/-- Rim `0 3 6` (`1` hidden): edges `0-3` (chord), `3-6` (`236` down, `346` up), `6-0` (`016` down, `046` up). -/
+def r25zRim36 : ZMod 3 → Fin 7 := ![0, 3, 6]
+def r25zTn36 : ZMod 3 → Fin 9 := ![3, 7, 1]
+def r25zTp36 : ZMod 3 → Fin 9 := ![3, 8, 4]
+def r25zSp36 : ZMod 3 → Fin 9 := ![0, 6, 5]
+
+set_option synthInstance.maxSize 1024 in
+theorem r25z_cert32 : Minimality.T24.Mer.RimCert 3 r25zRim32 0 r25zTn32 r25zTp32 r25zSp32 := by decide
+set_option synthInstance.maxSize 1024 in
+theorem r25z_cert36 : Minimality.T24.Mer.RimCert 3 r25zRim36 0 r25zTn36 r25zTp36 r25zSp36 := by decide
+
+/-- **Rim `0 3 2`** (`126`, `236` up, `012` up along `d`; `1` is hidden): the chord-`03` slide gives
+`FaceChordView F 3`. -/
+theorem r25z_fcv_K32 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+    (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h25 : ⟪x 2, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫)
+    (h26 : ⟪x 2, x 0 - x 3⟫ = ⟪x 6, x 0 - x 3⟫) (hv2 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫)
+    (hN0 : 0 < ⟪F.N 0, x 4 - x 5⟫) (hN7 : 0 < ⟪F.N 7, x 4 - x 5⟫) : FaceChordView F 3 := by
+  have e03 := offz_03 F h4 h5 h25 h26
+  have g23 := offz_23 F h4 h5 h25 h26 hv2
+  have r0 : r25zRim32 0 = 0 := rfl
+  have r1 : r25zRim32 1 = 3 := rfl
+  have r2 : r25zRim32 2 = 2 := rfl
+  have a01 : (0 : ZMod 3) + 1 = 1 := rfl
+  have hee : 0 < ⟪x 3 - x 0, x 3 - x 0⟫ := real_inner_self_pos.mpr (ViewGen.sub_ne_zero_of_ne F (by decide))
+  refine r25z_faceChordView_slide_cr (k := 3) (by norm_num) F 3 (x 4 - x 5) 1 r25zRim32 0
+    r25zTn32 r25zTp32 r25zSp32 r25z_cert32 (r25z_N3_d F) ?_ ?_ ?_ ?_ one_ne_zero ?_ ?_
+  · intro i hi
+    rcases r25z_zmod3 i with rfl | rfl | rfl
+    · exact absurd rfl hi
+    · exact ⟨r25z_d_neg F 6 (by decide) (by decide), hN7⟩
+    · exact ⟨r25z_d_neg F 2 (by decide) (by decide), hN0⟩
+  · rw [a01, r0, r1]
+    exact r25z_cross_ne (ViewGen.sub_ne_zero_of_ne F (by decide)) (ViewGen.sub_ne_zero_of_ne F (by decide))
+      (by rw [real_inner_comm, inner_sub_left]; linarith)
+  · intro q hq hqr
+    rw [a01, r0, r1]
+    exact r25z_mid F q hq (fun h => hqr 0 (by rw [r0]; exact h)) (fun h => hqr 1 (by rw [r1]; exact h))
+  · intro i j hij hp
+    rcases r25z_zmod3 i with rfl | rfl | rfl <;> rcases r25z_zmod3 j with rfl | rfl | rfl <;>
+      try (first | exact absurd rfl hij | exact absurd (by decide) hp)
+    all_goals simp only [r0, r1, r2]
+    all_goals (intro h; linarith)
+  · rw [a01, r0, r1]
+    filter_upwards [self_mem_nhdsWithin, r25z_ev_lt (w := (1 : ℝ) • (x 3 - x 0)) g23,
+      r25z_ev_lt (w := (1 : ℝ) • (x 3 - x 0)) (show ⟪x 2, x 4 - x 5⟫ < ⟪x 0, x 4 - x 5⟫ by linarith)]
+      with t ht c1 c2
+    have ht' : (0 : ℝ) < t := ht
+    have c0 : ⟪x 0, x 4 - x 5 + t • ((1 : ℝ) • (x 3 - x 0))⟫ < ⟪x 3, x 4 - x 5 + t • ((1 : ℝ) • (x 3 - x 0))⟫ := by
+      have he : ⟪x 3, x 3 - x 0⟫ - ⟪x 0, x 3 - x 0⟫ = ⟪x 3 - x 0, x 3 - x 0⟫ := by rw [← inner_sub_left]
+      simp only [inner_add_right, real_inner_smul_right]
+      nlinarith [mul_pos ht' hee]
+    refine Or.inl (r25z_strictUnimodal_three _ ?_ ?_ ?_)
+    · simp only [r0, r1]; exact c0.ne
+    · simp only [r1, r2]; exact c1.ne'
+    · simp only [r2, r0]; exact c2.ne
+  · rw [a01, r0, r1]
+    refine ⟨2, by rw [r2]; decide, ?_, Or.inl ?_⟩
+    · intro m hm hmT
+      rcases r25z_zmod3 m with rfl | rfl | rfl
+      · exact absurd (by decide) hmT
+      · exact absurd (by decide) hmT
+      · exact absurd rfl hm
+    · rw [r2]; exact r25z_hoff F e03 2 (ne_of_lt (by linarith))
+
+/-- **Rim `0 3 6`** (`016` down, `046` up along `d`, `236` down; `1` is hidden): the chord-`03` slide gives
+`FaceChordView F 3`. -/
+theorem r25z_fcv_K36 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+    (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h25 : ⟪x 2, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫)
+    (h26 : ⟪x 2, x 0 - x 3⟫ = ⟪x 6, x 0 - x 3⟫)
+    (hN1 : ⟪F.N 1, x 4 - x 5⟫ < 0) (hN7 : ⟪F.N 7, x 4 - x 5⟫ < 0) : FaceChordView F 3 := by
+  have e03 := offz_03 F h4 h5 h25 h26
+  have g543 := offz_543 F h4 h5 h25 h26
+  have g36 : ⟪x 3, x 4 - x 5⟫ < ⟪x 6, x 4 - x 5⟫ := by linarith [g543.2, offz_46 h4 h5]
+  have r0 : r25zRim36 0 = 0 := rfl
+  have r1 : r25zRim36 1 = 3 := rfl
+  have r2 : r25zRim36 2 = 6 := rfl
+  have a01 : (0 : ZMod 3) + 1 = 1 := rfl
+  have hee : 0 < ⟪x 3 - x 0, x 3 - x 0⟫ := real_inner_self_pos.mpr (ViewGen.sub_ne_zero_of_ne F (by decide))
+  refine r25z_faceChordView_slide_cr (k := 3) (by norm_num) F 3 (x 4 - x 5) 1 r25zRim36 0
+    r25zTn36 r25zTp36 r25zSp36 r25z_cert36 (r25z_N3_d F) ?_ ?_ ?_ ?_ one_ne_zero ?_ ?_
+  · intro i hi
+    rcases r25z_zmod3 i with rfl | rfl | rfl
+    · exact absurd rfl hi
+    · exact ⟨hN7, r25z_d_pos F 8 (by decide) (by decide)⟩
+    · exact ⟨hN1, r25z_d_pos F 4 (by decide) (by decide)⟩
+  · rw [a01, r0, r1]
+    exact r25z_cross_ne (ViewGen.sub_ne_zero_of_ne F (by decide)) (ViewGen.sub_ne_zero_of_ne F (by decide))
+      (by rw [real_inner_comm, inner_sub_left]; linarith)
+  · intro q hq hqr
+    rw [a01, r0, r1]
+    exact r25z_mid F q hq (fun h => hqr 0 (by rw [r0]; exact h)) (fun h => hqr 1 (by rw [r1]; exact h))
+  · intro i j hij hp
+    rcases r25z_zmod3 i with rfl | rfl | rfl <;> rcases r25z_zmod3 j with rfl | rfl | rfl <;>
+      try (first | exact absurd rfl hij | exact absurd (by decide) hp)
+    all_goals simp only [r0, r1, r2]
+    all_goals (intro h; linarith)
+  · rw [a01, r0, r1]
+    filter_upwards [self_mem_nhdsWithin, r25z_ev_lt (w := (1 : ℝ) • (x 3 - x 0)) g36,
+      r25z_ev_lt (w := (1 : ℝ) • (x 3 - x 0)) (show ⟪x 0, x 4 - x 5⟫ < ⟪x 6, x 4 - x 5⟫ by linarith)]
+      with t ht c1 c2
+    have ht' : (0 : ℝ) < t := ht
+    have c0 : ⟪x 0, x 4 - x 5 + t • ((1 : ℝ) • (x 3 - x 0))⟫ < ⟪x 3, x 4 - x 5 + t • ((1 : ℝ) • (x 3 - x 0))⟫ := by
+      have he : ⟪x 3, x 3 - x 0⟫ - ⟪x 0, x 3 - x 0⟫ = ⟪x 3 - x 0, x 3 - x 0⟫ := by rw [← inner_sub_left]
+      simp only [inner_add_right, real_inner_smul_right]
+      nlinarith [mul_pos ht' hee]
+    refine Or.inl (r25z_strictUnimodal_three _ ?_ ?_ ?_)
+    · simp only [r0, r1]; exact c0.ne
+    · simp only [r1, r2]; exact c1.ne
+    · simp only [r2, r0]; exact c2.ne'
+  · rw [a01, r0, r1]
+    refine ⟨2, by rw [r2]; decide, ?_, Or.inl ?_⟩
+    · intro m hm hmT
+      rcases r25z_zmod3 m with rfl | rfl | rfl
+      · exact absurd (by decide) hmT
+      · exact absurd (by decide) hmT
+      · exact absurd rfl hm
+    · rw [r2]; exact r25z_hoff F e03 6 (ne_of_gt (by linarith))
+
+
 /-! ## The rim letter: `126` and `236` along `d` from the height letter of `2`, `6` over `0345` -/
 
 /-- Gram decomposition along `u`, `v`, `cross u v`. -/
@@ -679,22 +830,30 @@ theorem r25z_lt4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
 
 /-! ## The region theorem -/
 
-/-- The letters of the chord-`03` slide on `R25z`: `012` down and `016` up along `d` (`1` on the rim), `1` off the
-depth of `0` along `d`, and per side of the height letter `⟪N3, x 6 - x 2⟫` the depth letter of `1` against the rim
+/-- The `k = 4` letters of the chord-`03` slide on `R25z`: `012` down and `016` up along `d` (`1` on the rim), `1` off
+the depth of `0` along `d`, and per side of the height letter `⟪N3, x 6 - x 2⟫` the depth letter of `1` against the rim
 vertex `X = 2` (for `X = 6` it is derived, `r25z_lt4`) and `X ≠ 1` in height over `0345`. -/
-def R25zLet {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
+def R25zLet4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ⟪F.N 0, x 4 - x 5⟫ < 0 ∧ 0 < ⟪F.N 1, x 4 - x 5⟫ ∧ ⟪x 1, x 4 - x 5⟫ ≠ ⟪x 0, x 4 - x 5⟫ ∧
     ((0 < ⟪F.N 3, x 6 - x 2⟫ ∧ ⟪x 2, x 4 - x 5⟫ < ⟪x 1, x 4 - x 5⟫ ∧ F.f 3 (x 2) ≠ F.f 3 (x 1)) ∨
       (⟪F.N 3, x 6 - x 2⟫ < 0 ∧ F.f 3 (x 6) ≠ F.f 3 (x 1)))
 
+/-- The letters of the chord-`03` slide on `R25z`: the `k = 4` rims `0 3 2 1` / `0 3 6 1` (`R25zLet4`), or the `k = 3`
+rim `0 3 2` (`1` hidden: `X = 2` by the height letter and `012` up) or `0 3 6` (`X = 6` and `016` down).  What is left
+undecided: `z2 < z1` on the `X = 2` side of `R25zLet4`, the ties, and the cross combinations
+(`012` up with `X = 6`, `016` down with `X = 2`). -/
+def R25zLet {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
+  R25zLet4 F ∨ (0 < ⟪F.N 3, x 6 - x 2⟫ ∧ 0 < ⟪F.N 0, x 4 - x 5⟫) ∨
+    (⟪F.N 3, x 6 - x 2⟫ < 0 ∧ ⟪F.N 1, x 4 - x 5⟫ < 0)
+
 /-- [PROVED] **`OFFR25Z`: on `R25z` in the `5`-valley the letters `R25zLet` give `FaceChordView F 3`** (the chord-`03`
-slide of `0345` at `d = x 4 - x 5`; rim `0 3 2 1` or `0 3 6 1` by the height letter, the `126` / `236` facet letters
-derived by `r25z_rimLetter`). -/
+slide of `0345` at `d = x 4 - x 5`; rim `0 3 2 1`, `0 3 6 1`, `0 3 2` or `0 3 6` by the height letter, the `126` /
+`236` facet letters derived by `r25z_rimLetter`). -/
 theorem r25z_faceChordView (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h25 : ⟪x 2, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫)
     (h26 : ⟪x 2, x 0 - x 3⟫ = ⟪x 6, x 0 - x 3⟫) (hv2 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫)
     (hL : R25zLet F) : FaceChordView F 3 := by
-  obtain ⟨hN0, hN1, h10, ⟨hY, h21, hf⟩ | ⟨hY, hf⟩⟩ := hL
+  rcases hL with ⟨hN0, hN1, h10, ⟨hY, h21, hf⟩ | ⟨hY, hf⟩⟩ | ⟨hY, hN0⟩ | ⟨hY, hN1⟩
   · have p5 := r25z_rimLetter F h4 h5 h25 h26 hv2 5 (by decide) (by decide) (by decide) hY.ne'
     have p7 := r25z_rimLetter F h4 h5 h25 h26 hv2 7 (by decide) (by decide) (by decide) hY.ne'
     exact r25z_fcv_X2 F h4 h5 h25 h26 hv2 hN0 hN1 ((mul_pos_iff_of_pos_left hY).mp p5)
@@ -704,6 +863,10 @@ theorem r25z_faceChordView (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 
     have h16 : ⟪x 1, x 4 - x 5⟫ < ⟪x 6, x 4 - x 5⟫ := by
       have := r25z_lt4 F h4 h5 h25 h26 1 (by decide) (by decide); linarith [offz_46 h4 h5]
     exact r25z_fcv_X6 F h4 h5 h25 h26 hN0 hN1 (by nlinarith) (by nlinarith) h10 h16 hf
+  · have p7 := r25z_rimLetter F h4 h5 h25 h26 hv2 7 (by decide) (by decide) (by decide) hY.ne'
+    exact r25z_fcv_K32 F h4 h5 h25 h26 hv2 hN0 ((mul_pos_iff_of_pos_left hY).mp p7)
+  · have p7 := r25z_rimLetter F h4 h5 h25 h26 hv2 7 (by decide) (by decide) (by decide) hY.ne
+    exact r25z_fcv_K36 F h4 h5 h25 h26 hN1 (by nlinarith)
 
 /-- [PROVED] **Off a face chord, `R25zLet` fails on `R25z`** (the cut for a later narrowing of the `R25z` disjunct). -/
 theorem r25z_not_let (F : S0xFac 9 s0x_S24 x) (hA : ¬ Gen.AnyFaceChord F) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
