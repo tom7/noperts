@@ -240,10 +240,7 @@ lemma dense_ne (d : Fin 3 → ℝ) (hd : d ≠ 0) : Dense {l : Fin 3 → ℝ | l
   have hint : interior (P : Set (Fin 3 → ℝ)) = ∅ := by
     by_contra hne
     exact hP (P.eq_top_of_nonempty_interior' (Set.nonempty_iff_ne_empty.2 hne))
-  have := interior_eq_empty_iff_dense_compl.1 hint
-  convert this using 1
-  ext l
-  simp [P]
+  exact interior_eq_empty_iff_dense_compl.1 hint
 
 lemma dense_generic {k : ℕ} [NeZero k] (x : ZMod k → Fin 3 → ℝ) (hx : Function.Injective x) :
     Dense {l : Fin 3 → ℝ | ∀ m m' : ZMod k, m ≠ m' → l ⬝ᵥ x m ≠ l ⬝ᵥ x m'} := by

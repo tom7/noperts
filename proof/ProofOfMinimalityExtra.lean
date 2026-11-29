@@ -156,7 +156,9 @@ theorem unimodalViewIsRupert : UnimodalViewIsRupert := by
     rwa [det3_eq] at this
   · rw [Set.ofPred_forall]
     refine isOpen_iInter_of_finite fun i => ?_
-    refine IsOpen.inter ?_ ?_
+    refine IsOpen.inter
+      (s := {z : ZMod k → ℝ | z0 i < z0 (i+1) → z i < z (i+1)})
+      (t := {z : ZMod k → ℝ | z0 (i+1) < z0 i → z (i+1) < z i}) ?_ ?_
     · by_cases c : z0 i < z0 (i+1)
       · simp only [c, true_imp_iff]; exact isOpen_lt (continuous_apply i) (continuous_apply (i+1))
       · simp only [c, false_imp_iff]; exact isOpen_univ
