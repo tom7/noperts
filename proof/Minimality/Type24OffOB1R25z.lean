@@ -335,7 +335,7 @@ theorem r25z_fcv_X2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 
     (h26 : ⟪x 2, x 0 - x 3⟫ = ⟪x 6, x 0 - x 3⟫) (hv2 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫)
     (hN0 : ⟪F.N 0, x 4 - x 5⟫ < 0) (hN1 : 0 < ⟪F.N 1, x 4 - x 5⟫)
     (hN5 : 0 < ⟪F.N 5, x 4 - x 5⟫) (hN7 : 0 < ⟪F.N 7, x 4 - x 5⟫)
-    (h10 : ⟪x 1, x 4 - x 5⟫ ≠ ⟪x 0, x 4 - x 5⟫) (h21 : ⟪x 2, x 4 - x 5⟫ < ⟪x 1, x 4 - x 5⟫)
+    (h10 : ⟪x 1, x 4 - x 5⟫ ≠ ⟪x 0, x 4 - x 5⟫) (h21 : ⟪x 2, x 4 - x 5⟫ ≠ ⟪x 1, x 4 - x 5⟫)
     (hf : F.f 3 (x 2) ≠ F.f 3 (x 1)) : FaceChordView F 3 := by
   have e03 := offz_03 F h4 h5 h25 h26
   have g23 := offz_23 F h4 h5 h25 h26 hv2
@@ -366,10 +366,10 @@ theorem r25z_fcv_X2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 
     rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
       try (first | exact absurd rfl hij | exact absurd (by decide) hp)
     all_goals simp only [r0, r1, r2, r3]
-    all_goals first | (intro h; linarith) | (intro h; exact h10 (by linarith))
+    all_goals first | (intro h; linarith) | (intro h; exact h10 (by linarith)) | (intro h; exact h21 (by linarith))
   · rw [a01, r0, r1]
     filter_upwards [self_mem_nhdsWithin, r25z_ev_lt (w := (-1 : ℝ) • (x 3 - x 0)) g23,
-      r25z_ev_lt (w := (-1 : ℝ) • (x 3 - x 0)) h21, r25z_ev_ne (w := (-1 : ℝ) • (x 3 - x 0)) h10]
+      r25z_ev_ne (w := (-1 : ℝ) • (x 3 - x 0)) h21, r25z_ev_ne (w := (-1 : ℝ) • (x 3 - x 0)) h10]
       with t ht c1 c2 c3
     have ht' : (0 : ℝ) < t := ht
     have c0 : ⟪x 3, x 4 - x 5 + t • ((-1 : ℝ) • (x 3 - x 0))⟫ < ⟪x 0, x 4 - x 5 + t • ((-1 : ℝ) • (x 3 - x 0))⟫ := by
@@ -381,7 +381,7 @@ theorem r25z_fcv_X2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp only [a01, a12, a23, a30, r0, r1, r2, r3]
       · exact c0.ne'
       · exact c1.ne'
-      · exact c2.ne
+      · exact c2
       · exact c3
     · exact Or.inr (Or.inr (Or.inl c1))
     · exact Or.inl c0
@@ -831,16 +831,17 @@ theorem r25z_lt4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
 /-! ## The region theorem -/
 
 /-- The `k = 4` letters of the chord-`03` slide on `R25z`: `012` down and `016` up along `d` (`1` on the rim), `1` off
-the depth of `0` along `d`, and per side of the height letter `⟪N3, x 6 - x 2⟫` the depth letter of `1` against the rim
-vertex `X = 2` (for `X = 6` it is derived, `r25z_lt4`) and `X ≠ 1` in height over `0345`. -/
+the depth of `0` along `d`, and per side of the height letter `⟪N3, x 6 - x 2⟫` the depth letter `z2 ≠ z1` along `d`
+(`X = 2` only; for `X = 6` it is derived, `r25z_lt4`; the order `z2 < z1` is not needed: `z2 < z3 = z0` is derived) and
+`X ≠ 1` in height over `0345`. -/
 def R25zLet4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ⟪F.N 0, x 4 - x 5⟫ < 0 ∧ 0 < ⟪F.N 1, x 4 - x 5⟫ ∧ ⟪x 1, x 4 - x 5⟫ ≠ ⟪x 0, x 4 - x 5⟫ ∧
-    ((0 < ⟪F.N 3, x 6 - x 2⟫ ∧ ⟪x 2, x 4 - x 5⟫ < ⟪x 1, x 4 - x 5⟫ ∧ F.f 3 (x 2) ≠ F.f 3 (x 1)) ∨
+    ((0 < ⟪F.N 3, x 6 - x 2⟫ ∧ ⟪x 2, x 4 - x 5⟫ ≠ ⟪x 1, x 4 - x 5⟫ ∧ F.f 3 (x 2) ≠ F.f 3 (x 1)) ∨
       (⟪F.N 3, x 6 - x 2⟫ < 0 ∧ F.f 3 (x 6) ≠ F.f 3 (x 1)))
 
 /-- The letters of the chord-`03` slide on `R25z`: the `k = 4` rims `0 3 2 1` / `0 3 6 1` (`R25zLet4`), or the `k = 3`
 rim `0 3 2` (`1` hidden: `X = 2` by the height letter and `012` up) or `0 3 6` (`X = 6` and `016` down).  What is left
-undecided: `z2 < z1` on the `X = 2` side of `R25zLet4`, the ties, and the cross combinations
+undecided: the ties and the cross combinations
 (`012` up with `X = 6`, `016` down with `X = 2`). -/
 def R25zLet {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   R25zLet4 F ∨ (0 < ⟪F.N 3, x 6 - x 2⟫ ∧ 0 < ⟪F.N 0, x 4 - x 5⟫) ∨
