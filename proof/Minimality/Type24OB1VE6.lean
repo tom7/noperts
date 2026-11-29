@@ -267,7 +267,7 @@ theorem ve6_fac_of_rim (F : S0xFac 9 s0x_S24 x) (hV : OB1VRes x F) (hR : ⟪x 3,
 
 /-! ## The open Props and the frontier -/
 
-/-- **[OPEN] `OB1VE6L`:** on a V/E pair the V side has `⟪x₀ - x₂, x₃ - x₆⟫ ≤ 0` (the E side's `z₀ ≤ z₆` at its
+/-- **[FALSE, OB1VE7 (EXACT `q112_ve_ls_pos`, `⟪x₀ - x₂, x₃ - x₆⟫ = +264/25`); see `OB1VE7LG`] `OB1VE6L`:** on a V/E pair the V side has `⟪x₀ - x₂, x₃ - x₆⟫ ≤ 0` (the E side's `z₀ ≤ z₆` at its
 `E₀`).  [SAMPLED, notes OB1VE6: strict on 6986 / 6986 V sides.] -/
 def OB1VE6L : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F →
@@ -312,7 +312,7 @@ theorem ve6_not_chain_of_L (hL : ⟪x 0 - x 2, x 3 - x 6⟫ < 0) : ¬ VE5Chain (
   rw [e] at h
   linarith
 
-/-- **[OPEN] `OB1VE6Ls`:** on a V/E pair the V side has `⟪x₀ - x₂, x₃ - x₆⟫ < 0` (the E side's `z₀ < z₆` at its
+/-- **[FALSE, OB1VE7 (EXACT `q112_ve_ls_pos`, `⟪x₀ - x₂, x₃ - x₆⟫ = +264/25`); see `OB1VE7LG`, `OB1VE7LC`] `OB1VE6Ls`:** on a V/E pair the V side has `⟪x₀ - x₂, x₃ - x₆⟫ < 0` (the E side's `z₀ < z₆` at its
 `E₀`).  [SAMPLED, notes OB1VE6: strict on 6986 / 6986 V sides.] -/
 def OB1VE6Ls : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F →
