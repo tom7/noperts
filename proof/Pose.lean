@@ -5,6 +5,7 @@ public import Basic
 
 @[expose] public section
 
+open scoped Pointwise
 
 structure Pose (R : Type) : Type where
   θ₁ : R

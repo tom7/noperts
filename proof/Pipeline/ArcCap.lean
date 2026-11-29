@@ -594,12 +594,12 @@ theorem rootBox_red {pr : Params} (id : ChartId) (y : Fin 5 → ℝ) (hy : KPoly
   | u side k =>
     cases k <;> simp [redVars] at hi <;> rcases hi with rfl | rfl <;> first | exact h0 | exact h2c _ _ _ rfl
   | w π k =>
-    cases π <;> cases k <;> simp [redVars] at hi <;> (try rcases hi with rfl | rfl | rfl) <;>
+    cases π <;> cases k <;> simp [redVars] at hi <;> (rcases hi with rfl | rfl | rfl) <;>
       first | exact h0 | exact h2w _ _ _ _ rfl | exact h1w _ _ (by simp) rfl
   | pu side k =>
     cases k <;> simp [redVars] at hi <;> rcases hi with rfl | rfl <;> first | exact h0 | exact h2pc _ _ _ rfl
   | p k =>
-    cases k <;> simp [redVars] at hi <;> (try rcases hi with rfl | rfl | rfl) <;>
+    cases k <;> simp [redVars] at hi <;> (rcases hi with rfl | rfl | rfl) <;>
       first | exact h0 | exact h2p _ _ _ rfl | exact h1p _ rfl
 
 theorem chart_leaf_good (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (id : ChartId) (l : Leaf) (box : Box)

@@ -24,7 +24,7 @@ open Noperts Noperts.Pipeline
 
 namespace DeltoidalHexecontahedron
 
-open scoped Matrix
+open scoped Matrix Pointwise
 
 /-- Turn the inner copy by H_z, compose it with G on the right, negate the offset. -/
 noncomputable def _root_.MatrixPose.leftHalfTurn (p : MatrixPose) (G : SO3) : MatrixPose where

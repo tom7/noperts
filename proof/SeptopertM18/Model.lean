@@ -25,7 +25,7 @@ open scoped Matrix
 noncomputable def poly : Polyhedron (Fin 7) ℝ³ := ⟨fun i => toR3 (vertexQ i)⟩
 
 /-- The solid. -/
-def solid : Set ℝ³ := poly.hull
+noncomputable def solid : Set ℝ³ := poly.hull
 
 theorem c3Mat_vertex (k : Fin 3) (i : Fin 7) :
     (c3Mat k).toEuclideanLin (toR3 (vertexQ i)) = toR3 (vertexQ (c3Perm k i)) := by

@@ -25,9 +25,12 @@ theorem inner_lt_of_mem_interior_convexHull {V : Set ℝ²} {u x : ℝ²} {c : �
     ⟪u, x⟫ < c := by
   have h_ne : innerSL ℝ u ≠ 0 := fun h0 => hu <| by
     simpa [inner_self_eq_zero] using congrFun (congrArg DFunLike.coe h0) u
+  have h_subset : V ⊆ innerSL ℝ u ⁻¹' Set.Iic c := by
+    intro y hy
+    exact hV y hy
   have h_mem : x ∈ interior (innerSL ℝ u ⁻¹' Set.Iic c) :=
     interior_mono
-      (convexHull_min hV (convex_halfSpace_le (innerSL ℝ u).toLinearMap.isLinear c)) hx
+      (convexHull_min h_subset (convex_halfSpace_le (innerSL ℝ u).toLinearMap.isLinear c)) hx
   rw [← ((innerSL ℝ u).isOpenMap_of_ne_zero h_ne).preimage_interior_eq_interior_preimage
       (innerSL ℝ u).continuous, interior_Iic] at h_mem
   exact h_mem

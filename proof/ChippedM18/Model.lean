@@ -25,7 +25,7 @@ open scoped Matrix
 noncomputable def poly : Polyhedron (Fin 19) ℝ³ := ⟨fun i => toR3 (vertexQ i)⟩
 
 /-- The solid. -/
-def solid : Set ℝ³ := poly.hull
+noncomputable def solid : Set ℝ³ := poly.hull
 
 /-- A rational matrix acts on `toR3` of a rational vector by the rational product. -/
 theorem toEuclideanLin_toR3 (M : Matrix (Fin 3) (Fin 3) ℚ) (A : Matrix (Fin 3) (Fin 3) ℝ)
