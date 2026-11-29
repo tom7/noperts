@@ -24,6 +24,8 @@ set_option relaxedAutoImplicit false
 
 open scoped RealInnerProductSpace
 
+@[expose] public section
+
 namespace Minimality.T24.Cell
 open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.M4
 open Minimality.T24.HC Minimality.T24.SF Minimality.T24.Stmt Minimality.T24.Fibre236
