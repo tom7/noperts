@@ -432,6 +432,7 @@ import Minimality.Type24OffOB1All7
 import Minimality.Type24OffOB1All8
 import Minimality.Type24OffOB1All9
 import Minimality.Type24OffOB1All10
+import Minimality.Type24OffOB1All11
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5398,3 +5399,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.ve8_close_of_parts
 #assert_standard_axioms Minimality.T24.Cell.ve8_openEmptyW
 #assert_standard_axioms Minimality.T24.Cell.ve8_frontier_openOB1
+#assert_standard_axioms Minimality.T24.OSpec.offbb_vert
+#assert_standard_axioms Minimality.T24.OSpec.offbb_offsA_zero
+#assert_standard_axioms Minimality.T24.OSpec.offbb_offsB_zero
