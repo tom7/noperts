@@ -257,7 +257,7 @@ theorem isClosed_D : IsClosed C.D := by
     ext p; simp [D, forall_and]
   rw [this]
   refine IsClosed.inter (isClosed_iInter fun k => IsClosed.inter ?_ ?_)
-    (isClosed_biInter fun g _ => ?_)
+    (isClosed_iInter fun g => isClosed_iInter fun _ => ?_)
   · exact isClosed_le continuous_const (hc k)
   · exact isClosed_le (hc k) continuous_const
   · exact isClosed_le (Poly.continuous_eval g) continuous_const
