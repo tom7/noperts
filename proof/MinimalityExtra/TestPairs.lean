@@ -179,7 +179,8 @@ theorem thmF (v l : Fin 3 → ℝ) (hl : 0 < l ⬝ᵥ v) :
       rw [dotProduct_comm x l]; ring
     refine Matrix.PosDef.of_dotProduct_mulVec_pos ?_ ?_
     · ext i j
-      simp [Matrix.conjTranspose, transpose_add, Matrix.transpose_mul, vecMulVec, mul_comm]
+      simp [Matrix.conjTranspose, transpose_add, Matrix.transpose_mul,
+        Matrix.transpose_smul, Matrix.transpose_vecMulVec]
     · intro x hx
       simp only [star_trivial]
       rw [hq]
