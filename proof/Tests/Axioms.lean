@@ -444,6 +444,7 @@ import Minimality.Type24OffOB1All13
 import Minimality.Type24OffOB1M025
 import Minimality.Type24OffOB1BBM
 import Minimality.Type24OffOB1R25zEx
+import Minimality.Type24OffOB1R25zCx
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5545,3 +5546,11 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.r25z_thin_of_not_let
 #assert_standard_axioms Minimality.T24.OSpec.r25z_thin_of_hole
 #assert_standard_axioms Minimality.T24.OSpec.r25z_thin_of_hole_sym
+#assert_standard_axioms Minimality.T24.OSpec.r25zcx_alg1
+#assert_standard_axioms Minimality.T24.OSpec.r25zcx_alg0
+#assert_standard_axioms Minimality.T24.OSpec.r25zcx_data
+#assert_standard_axioms Minimality.T24.OSpec.r25zcx_N1
+#assert_standard_axioms Minimality.T24.OSpec.r25zcx_N0
+#assert_standard_axioms Minimality.T24.OSpec.r25z_thin2_of_thin
+#assert_standard_axioms Minimality.T24.OSpec.r25z_thin2_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.r25z_thin2_of_hole_sym
