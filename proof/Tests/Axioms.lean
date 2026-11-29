@@ -5513,3 +5513,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.m025_faceChordView
 #assert_standard_axioms Minimality.T24.OSpec.m025_not_let
 #assert_standard_axioms Minimality.T24.OSpec.m025Cut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.m025_fcv_2361
+#assert_standard_axioms Minimality.T24.OSpec.m025_fcv_234
+#assert_standard_axioms Minimality.T24.OSpec.m025_faceChordView2
+#assert_standard_axioms Minimality.T24.OSpec.m025_not_let2
+#assert_standard_axioms Minimality.T24.OSpec.m025Cut2_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.m235_fcv_2346
+#assert_standard_axioms Minimality.T24.OSpec.m235_faceChordView
+#assert_standard_axioms Minimality.T24.OSpec.m025_fcv_23640
+#assert_standard_axioms Minimality.T24.OSpec.m025_faceChordViewDS
+#assert_standard_axioms Minimality.T24.OSpec.m025_anyFaceChord3
+#assert_standard_axioms Minimality.T24.OSpec.m025Cut3_of_hole
