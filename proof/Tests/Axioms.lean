@@ -433,6 +433,7 @@ import Minimality.Type24OffOB1All8
 import Minimality.Type24OffOB1All9
 import Minimality.Type24OffOB1All10
 import Minimality.Type24OffOB1All11
+import Minimality.Type24OffOB1R25z
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5402,3 +5403,29 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.offbb_vert
 #assert_standard_axioms Minimality.T24.OSpec.offbb_offsA_zero
 #assert_standard_axioms Minimality.T24.OSpec.offbb_offsB_zero
+#assert_standard_axioms Minimality.T24.Mer.r25z_faceChordView_slide_cr
+#assert_standard_axioms Minimality.T24.OSpec.r25z_cross_cross_eq
+#assert_standard_axioms Minimality.T24.OSpec.r25z_inner_cross_cross
+#assert_standard_axioms Minimality.T24.OSpec.r25z_cross_ne
+#assert_standard_axioms Minimality.T24.OSpec.r25z_det_ne
+#assert_standard_axioms Minimality.T24.OSpec.r25z_ev_lt
+#assert_standard_axioms Minimality.T24.OSpec.r25z_ev_ne
+#assert_standard_axioms Minimality.T24.OSpec.r25z_d_pos
+#assert_standard_axioms Minimality.T24.OSpec.r25z_d_neg
+#assert_standard_axioms Minimality.T24.OSpec.r25z_N3_d
+#assert_standard_axioms Minimality.T24.OSpec.r25z_N3_e
+#assert_standard_axioms Minimality.T24.OSpec.r25z_mid
+#assert_standard_axioms Minimality.T24.OSpec.r25z_hoff
+#assert_standard_axioms Minimality.T24.OSpec.r25z_cert2
+#assert_standard_axioms Minimality.T24.OSpec.r25z_cert6
+#assert_standard_axioms Minimality.T24.OSpec.r25z_fcv_X2
+#assert_standard_axioms Minimality.T24.OSpec.r25z_fcv_X6
+#assert_standard_axioms Minimality.T24.OSpec.r25z_gram
+#assert_standard_axioms Minimality.T24.OSpec.r25z_alg
+#assert_standard_axioms Minimality.T24.OSpec.r25z_rimLetter
+#assert_standard_axioms Minimality.T24.OSpec.r25z_par
+#assert_standard_axioms Minimality.T24.OSpec.r25z_alg2
+#assert_standard_axioms Minimality.T24.OSpec.r25z_lt4
+#assert_standard_axioms Minimality.T24.OSpec.r25z_faceChordView
+#assert_standard_axioms Minimality.T24.OSpec.r25z_not_let
+#assert_standard_axioms Minimality.T24.OSpec.r25zCut_of_hole
