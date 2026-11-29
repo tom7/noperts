@@ -73,7 +73,7 @@ theorem Frame20.ra4_tBR {x : Fin 7 → ℝ³} (F : Frame20 x)
   rcases o0 with n0 | n0
   all_goals
     obtain ⟨n0_1, n0_2, n0_3, n0_4⟩ := n0
-    try simp only [rFrame_dep] at n0_1 n0_2 n0_3 n0_4
+    simp only [rFrame_dep] at n0_1 n0_2 n0_3 n0_4
     simp only [C3.rimg, rFrame_S, Shape20.swap, Frame20.dep, Frame20.GG_eq, F.ptC_1, F.ptC_3, F.ptC_4, F.ptC_6, rperm_0, rperm_1, rperm_2, rperm_6, Shape20.u_tB] at n0_1 n0_2 n0_3 n0_4
   · linarith only [mul_nonneg (hCr).le (sub_nonneg.2 n0_3), mul_pos ((mul_pos F.S.sm_pos hCr)) hbe]
   · linarith only [mul_nonneg ((mul_pos F.S.sm_pos F.S.hm_pos)).le (sub_nonneg.2 n0_1), mul_nonneg ((mul_pos htm1 F.S.km_pos)).le (sub_nonneg.2 n0_2), mul_nonneg ((mul_pos F.S.tm_pos F.S.km_pos)).le (sub_nonneg.2 n0_4), mul_pos ((mul_pos (mul_pos F.S.sm_pos F.S.sm_pos) rm)) hbe, mul_pos ((mul_pos (mul_pos F.S.sm_pos F.S.sm_pos) rm)) hga, mul_pos ((mul_pos (mul_pos F.S.km_pos F.S.km_pos) rm)) hde]

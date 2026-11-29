@@ -55,9 +55,9 @@ theorem finite_bad_tilt (p q r : ℝ³) (hΔ : det3 p q r ≠ 0) {x y : ℝ} (h 
         rw [← hX] at h2
         rw [h2, real_inner_comm X p, real_inner_comm X q, ht, hs]; ring
       exact inner_self_eq_zero.mp this
-    · convert Set.finite_empty
-      ext lam
-      simp [hexp, ht, hs]
+    · refine Set.finite_empty.subset ?_
+      intro lam hlam
+      simp [hexp, ht, hs] at hlam
   · refine (Set.finite_singleton (-⟪X, q⟫ / ⟪X, p⟫)).subset ?_
     intro lam hl
     simp only [Set.mem_ofPred_eq, hexp] at hl

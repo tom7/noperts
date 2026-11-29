@@ -39,7 +39,7 @@ theorem reflM_orth (e : ℝ³) (he : ⟪e, e⟫ = 1) :
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial] at he
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [reflM, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] <;>
+    simp [reflM, Matrix.mul_apply, Function.swap, Fin.sum_univ_three] <;>
     first
     | linear_combination (4 * e.ofLp 0 * e.ofLp 0) * he
     | linear_combination (4 * e.ofLp 1 * e.ofLp 1) * he

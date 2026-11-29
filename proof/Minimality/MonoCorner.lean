@@ -131,6 +131,7 @@ private theorem path_turn_dec {w : ℕ → ℝ} {n : ℕ} (hn : 2 ≤ n) (hle : 
 
 /-! ### Main theorem `robUni_of_monoCorners` -/
 
+set_option maxHeartbeats 1000000 in
 /-- **APPROVED.**  Monotone corners give `RobUni` (A58 Lemma 1.1(a) for k = 5, generalised; checked exactly over
 all weak orders for k = 4..7, 0 failures): if at least `k - 3` rim vertices `v` are strictly monotone
 (the two incident edges have the same strict sign), the depths are `RobUni`. -/

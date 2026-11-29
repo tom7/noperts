@@ -357,6 +357,7 @@ private lemma ep_h2_or_6 (rev : Bool) (i : ZMod 5) (hia : i ≠ 2) :
   revert i hia
   cases rev <;> decide
 
+set_option maxHeartbeats 1000000 in
 /-- Core of EU: for all small `eps > 0`, `w_eps = eps • (x 0 - x 1) + w0 x` is first-order free and an
 Edge-Plane view (strict rim, hidden points, all rows strictly positive). -/
 theorem epWall_core {x : Fin 7 → ℝ³} (F : H21.S0xFac 9 s0x_S24 x) (hC : CbarIn x) (h : EPWall F) :
@@ -514,9 +515,19 @@ theorem epWall_core {x : Fin 7 → ℝ³} (F : H21.S0xFac 9 s0x_S24 x) (hC : Cba
       dsimp [c_eps]
       refine ContinuousAt.const_smul ?_ σ
       have hcr : Continuous (fun p : ℝ³ × ℝ³ => cross p.1 p.2) := by
+        have hfst (k : Fin 3) : Continuous (fun p : ℝ³ × ℝ³ => p.1 k) :=
+          (PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) k).comp continuous_fst
+        have hsnd (k : Fin 3) : Continuous (fun p : ℝ³ × ℝ³ => p.2 k) :=
+          (PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) k).comp continuous_snd
         change Continuous (fun p : ℝ³ × ℝ³ => WithLp.toLp 2 (fun k => (cross p.1 p.2) k))
         refine (PiLp.continuous_toLp 2 (fun _ : Fin 3 => ℝ)).comp (continuous_pi fun k => ?_)
-        fin_cases k <;> fun_prop
+        fin_cases k
+        · change Continuous (fun p : ℝ³ × ℝ³ => cross p.1 p.2 0)
+          simpa only [cross_0, Pi.sub_def, Pi.mul_def] using ((hfst 1).mul (hsnd 2)).sub ((hfst 2).mul (hsnd 1))
+        · change Continuous (fun p : ℝ³ × ℝ³ => cross p.1 p.2 1)
+          simpa only [cross_1, Pi.sub_def, Pi.mul_def] using ((hfst 2).mul (hsnd 0)).sub ((hfst 0).mul (hsnd 2))
+        · change Continuous (fun p : ℝ³ × ℝ³ => cross p.1 p.2 2)
+          simpa only [cross_2, Pi.sub_def, Pi.mul_def] using ((hfst 0).mul (hsnd 1)).sub ((hfst 1).mul (hsnd 0))
       exact hcr.continuousAt.comp (hr1.prodMk hr2)
     have hc0 : ContinuousAt (fun eps => (c_eps eps) 0) 0 :=
       (PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) 0).continuousAt.comp hc_at

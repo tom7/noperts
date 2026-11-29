@@ -489,7 +489,7 @@ theorem slide_walls_pos {n : ℕ} (x : Fin n → ℝ³) (a b a' b' p q : Fin n) 
       rw [inner_neg_neg]; linarith
     · intro i hi h
       have h' : G i = 0 := by
-        try simp only [inner_neg_neg] at h
+        simp only [inner_neg_neg] at h
         linarith
       have h'' := hpu i hi h'; subst h''; exact k1
     · intro i hi h hl

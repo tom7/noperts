@@ -223,7 +223,7 @@ private theorem cross_eq_zero_of_cross_eq_zero (a b n : Fin 3 → ℝ) (hn : n �
       have hA2 : a 2 * n 0 = a 0 * n 2 := by linarith
       have hB1 : b 1 * n 0 = b 0 * n 1 := by linarith
       have hB2 : b 2 * n 0 = b 0 * n 2 := by linarith
-      fin_cases i <;> simp only [cross_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      fin_cases i <;> simp only [cross_apply]
       · calc n 0 ^ 2 * (a 1 * b 2 - a 2 * b 1)
             = (a 1 * n 0) * (b 2 * n 0) - (a 2 * n 0) * (b 1 * n 0) := by ring
           _ = 0 := by rw [hA1, hA2, hB1, hB2]; ring
@@ -239,7 +239,7 @@ private theorem cross_eq_zero_of_cross_eq_zero (a b n : Fin 3 → ℝ) (hn : n �
       have hA2 : a 2 * n 1 = a 1 * n 2 := by linarith
       have hB0 : b 0 * n 1 = b 1 * n 0 := by linarith
       have hB2 : b 2 * n 1 = b 1 * n 2 := by linarith
-      fin_cases i <;> simp only [cross_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      fin_cases i <;> simp only [cross_apply]
       · calc n 1 ^ 2 * (a 1 * b 2 - a 2 * b 1)
             = n 1 * (a 1 * (b 2 * n 1) - (a 2 * n 1) * b 1) := by ring
           _ = 0 := by rw [hA2, hB2]; ring
@@ -255,7 +255,7 @@ private theorem cross_eq_zero_of_cross_eq_zero (a b n : Fin 3 → ℝ) (hn : n �
       have hA1 : a 1 * n 2 = a 2 * n 1 := by linarith
       have hB0 : b 0 * n 2 = b 2 * n 0 := by linarith
       have hB1 : b 1 * n 2 = b 2 * n 1 := by linarith
-      fin_cases i <;> simp only [cross_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      fin_cases i <;> simp only [cross_apply]
       · calc n 2 ^ 2 * (a 1 * b 2 - a 2 * b 1)
             = n 2 * ((a 1 * n 2) * b 2 - a 2 * (b 1 * n 2)) := by ring
           _ = 0 := by rw [hA1, hB1]; ring

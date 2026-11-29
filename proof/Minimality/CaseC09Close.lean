@@ -125,6 +125,7 @@ theorem tm_lt_sm_of_K2 (H1 : S.am = S.bp) (H2 : S.bp = S.sp * S.A2) : S.tm < S.s
 
 end Shape09
 
+set_option maxHeartbeats 1000000 in
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 /-- The robust depth cycle of K2's test `T1'`, in the Lean order `(m1-, xa, m1+, m2+, xb, m2-)`

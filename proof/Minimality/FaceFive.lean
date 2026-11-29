@@ -1182,7 +1182,7 @@ theorem tiltSign_Bp {h : ℝ} {btop p y v : ℝ³} (hz : btop 2 = h) (hph : p 2 
       nlinarith
   · right
     refine ⟨?_, ?_⟩
-    · rw [det3_ey]; simp [ey]; try ring
+    · rw [det3_ey]; simp [ey]; ring
     · rw [det3_gen]; simp [ey, hv1, hv2, hz]; nlinarith [mul_pos hlam hCB]
 
 /-- The edge `p → atop`. -/

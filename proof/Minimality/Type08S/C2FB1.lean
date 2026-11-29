@@ -76,20 +76,19 @@ theorem finite_bad_sep (p q r : ℝ³) (hΔ : det3 p q r ≠ 0) {u1 u2 t1 t2 : �
           exact (mul_eq_zero.mp this).resolve_left hut
         · have : (u1 * t2 - u2 * t1) * Qv = 0 := by linear_combination u1 * hB - t1 * hA
           exact (mul_eq_zero.mp this).resolve_left hut
-      convert Set.finite_empty
-      ext lam
-      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
-      intro _ h; rw [hexp, hB, mul_zero, add_zero] at h; exact hA h
+      refine Set.finite_empty.subset ?_
+      rintro lam ⟨_, h⟩
+      rw [hexp, hB, mul_zero, add_zero] at h
+      exact (hA h).elim
     · refine (Set.finite_singleton (-(u1 * P + u2 * Qv) / (t1 * P + t2 * Qv))).subset ?_
       intro lam hl
       simp only [Set.mem_ofPred_eq, hexp] at hl
       simp only [Set.mem_singleton_iff]
       rw [eq_div_iff hB]
       linarith [hl.2]
-  · convert Set.finite_empty
-    ext lam
-    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
-    intro h; exact absurd h hr
+  · refine Set.finite_empty.subset ?_
+    rintro lam ⟨h, _⟩
+    exact (hr h).elim
 
 /-- **Toolkit.**  A tilt `v_λ`, `λ ∈ (lo, hi)`, that separates every depth tie of the cycle `X` (distinct frame
 points) in lex order. -/

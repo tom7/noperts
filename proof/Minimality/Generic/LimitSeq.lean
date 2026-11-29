@@ -415,7 +415,7 @@ theorem exists_L_prescribed_ties_core {q : ℕ} (d u : Fin q → ℝ³) (h0 : �
       by fun_prop
     exact (hLm.clm_apply e1.contDiffAt).inner ℝ (hLm.clm_apply e2.contDiffAt)
   set D1 : X →L[ℝ] (Fin q → ℝ) := fderiv ℝ tieF x0 with hD1def
-  have hD1 : HasStrictFDerivAt tieF D1 x0 := hCD.hasStrictFDerivAt one_ne_zero
+  have hD1 : HasStrictFDerivAt tieF D1 x0 := hCD.hasStrictFDerivAt_fderiv one_ne_zero
   let Fm : X → (Fin q → ℝ) × ((Fin q → ℝ³) × (Fin q → ℝ³)) := fun x => (tieF x, x.2)
   let D' : X →L[ℝ] (Fin q → ℝ) × ((Fin q → ℝ³) × (Fin q → ℝ³)) :=
     D1.prod (ContinuousLinearMap.snd ℝ (ℝ³ →L[ℝ] ℝ³) ((Fin q → ℝ³) × (Fin q → ℝ³)))
@@ -456,7 +456,7 @@ theorem exists_L_prescribed_ties_core {q : ℕ} (d u : Fin q → ℝ³) (h0 : �
     (contDiff_detC.continuous.comp (continuous_const.add continuous_fst)).continuousAt
   have hLc : ContinuousAt (fun x : X => Lm x.1) x0 := hLm.continuousAt
   have hN : {x : X | ‖Lm x.1 - 1‖ < ν ∧ 0 < detC (1 + x.1)} ∈ 𝓝 x0 := by
-    refine Filter.inter_mem ?_ ?_
+    refine Filter.Eventually.and ?_ ?_
     · have : ∀ᶠ x in 𝓝 x0, dist (Lm x.1) 1 < ν := by
         have h := hLc.tendsto
         have h0' : Lm x0.1 = 1 := Lm_zero

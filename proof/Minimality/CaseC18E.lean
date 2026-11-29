@@ -2772,7 +2772,7 @@ theorem rimW1_rupert (hQ : F.QW) (d1 d3 : ℝ) (hd1 : d1 < 0) (hd3 : 0 < F.S.am 
       rw [hc']
       rcases zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
         simp only [hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5, hdep] <;>
-        (try simp only [hhp, hhm, hkp, hkm, hsp]) <;> ring
+        (simp only [hhp, hhm, hkp, hkm, hsp]) <;> ring
     rw [e]
     refine robust_cycW1 (mul_pos hl (mul_pos F.S.tp_pos hM)) ?_ ?_ ?_
     · have : F.S.tp * (F.S.am * F.S.sm - F.S.ap * F.S.sp) < F.S.am * F.S.sm := by
@@ -2832,7 +2832,7 @@ theorem rimW2_rupert (hQ : F.QW) (d1 d3 : ℝ) (hd1 : 0 < d1) (hd3 : 0 < F.S.am 
       rw [hc']
       rcases zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
         simp only [hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5, hdep] <;>
-        (try simp only [hhp, hhm, hkp, hkm, hsp]) <;> ring
+        (simp only [hhp, hhm, hkp, hkm, hsp]) <;> ring
     rw [e]
     refine robust_cycW2 (mul_pos hl (by rw [mul_comm]; exact hz0)) ?_ ?_ ?_
     · have : F.S.tp * (F.S.am * F.S.sm - F.S.ap * F.S.sp) < F.S.am * F.S.sm := by
@@ -3241,7 +3241,7 @@ theorem rimFA_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
       have hU : F.fMu = F.fG * (F.S.bp * (1 - F.S.tp)) * F.S.bp - F.S.tp := by
         unfold fMu; rw [← hhp]
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
-        simp only [quad_0, quad_1, quad_2, quad_3] <;> (try rw [hU]) <;> ring
+        simp only [quad_0, quad_1, quad_2, quad_3] <;> (rw [hU]) <;> ring
     rw [e]
     refine robust_smul_pos (robust_quad_of_nws ?_ ?_) (mul_pos hA11 hρ)
     · exact Or.inr (Or.inl hmu)
@@ -3302,7 +3302,7 @@ theorem rimFA2_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
       have hU : F.fMu = F.fG * (F.S.bp * (1 - F.S.tp)) * F.S.bp - F.S.tp := by
         unfold fMu; rw [← hhp]
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
-        simp only [quad_0, quad_1, quad_2, quad_3, pV, pM, pB, pU] <;> (try rw [hU]) <;> ring
+        simp only [quad_0, quad_1, quad_2, quad_3, pV, pM, pB, pU] <;> (rw [hU]) <;> ring
     rw [e]
     refine robust_smul_pos (robust_quad_of_nws ?_ ?_) (mul_pos hA11 hρ)
     · exact Or.inr (Or.inl hmu)
@@ -3351,7 +3351,7 @@ theorem rimFB_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
       have hU : F.fMu = F.fG * (F.S.bp * (1 - F.S.tp)) * F.S.bp - F.S.tp := by
         unfold fMu; rw [← hhp]
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
-        simp only [quad_0, quad_1, quad_2, quad_3, pV, pB, pU, pN] <;> (try rw [hU]) <;> ring
+        simp only [quad_0, quad_1, quad_2, quad_3, pV, pB, pU, pN] <;> (rw [hU]) <;> ring
     rw [e]
     refine robust_smul_pos (robust_quad_of_nws ?_ ?_) (mul_pos hA11 hρ)
     · exact Or.inr (Or.inl hmu)
@@ -3397,7 +3397,7 @@ theorem rimFC_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
       have hU : F.fMu = F.fG * (F.S.bp * (1 - F.S.tp)) * F.S.bp - F.S.tp := by
         unfold fMu; rw [← hhp]
       rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
-        simp only [quint_0, quint_1, quint_2, quint_3, quint_4, pV, pM, pB, pU, pN] <;> (try rw [hU]) <;> ring
+        simp only [quint_0, quint_1, quint_2, quint_3, quint_4, pV, pM, pB, pU, pN] <;> (rw [hU]) <;> ring
     rw [e]
     refine robust_smul_pos (robust_cycF5 ?_ hzN1 hmu) (mul_pos hA11 hρ)
     have := mul_pos hG (mul_pos F.S.bp_pos F.S.hm_pos)
@@ -3453,7 +3453,7 @@ theorem rimFD_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
       have hU : F.fMu = F.fG * (F.S.bp * (1 - F.S.tp)) * F.S.bp - F.S.tp := by
         unfold fMu; rw [← hhp]
       rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
-        simp only [quint_0, quint_1, quint_2, quint_3, quint_4, pV, pM, pB, pU, pN] <;> (try rw [hU]) <;> ring
+        simp only [quint_0, quint_1, quint_2, quint_3, quint_4, pV, pM, pB, pU, pN] <;> (rw [hU]) <;> ring
     rw [e]
     refine robust_smul_pos (robust_cycF5 hzN0 ?_ hmu) (mul_pos hA11 hρ)
     have := mul_pos hG (mul_pos F.S.bp_pos F.S.hm_pos)
@@ -3583,7 +3583,7 @@ theorem rimFAP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
       have hU : F.fMu = F.fG * (F.S.bp * (1 - F.S.tp)) * F.S.bp - F.S.tp := by
         unfold fMu; rw [← hhp]
       rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
-        simp only [quint_0, quint_1, quint_2, quint_3, quint_4, pV, pM, pB, pU, pW] <;> (try rw [hU]) <;> ring
+        simp only [quint_0, quint_1, quint_2, quint_3, quint_4, pV, pM, pB, pU, pW] <;> (rw [hU]) <;> ring
     rw [e]
     refine robust_smul_pos (robust_cycP5 (by have := mul_pos hG (mul_pos F.S.bp_pos F.S.hm_pos); linarith [F.S.tm_pos]) hw0 hwm) (mul_pos hA11 hρ)
 
@@ -3634,7 +3634,7 @@ theorem rimFBP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
       have hU : F.fMu = F.fG * (F.S.bp * (1 - F.S.tp)) * F.S.bp - F.S.tp := by
         unfold fMu; rw [← hhp]
       rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
-        simp only [quint_0, quint_1, quint_2, quint_3, quint_4, pV, pB, pU, pN, pW] <;> (try rw [hU]) <;> ring
+        simp only [quint_0, quint_1, quint_2, quint_3, quint_4, pV, pB, pU, pN, pW] <;> (rw [hU]) <;> ring
     rw [e]
     refine robust_smul_pos (robust_cycP5 (F.fzN0 heq h22 hg hb hx) hw0 hwm) (mul_pos hA11 hρ)
 
@@ -3734,7 +3734,7 @@ theorem rimFDP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
       have hU : F.fMu = F.fG * (F.S.bp * (1 - F.S.tp)) * F.S.bp - F.S.tp := by
         unfold fMu; rw [← hhp]
       rcases zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
-        simp only [hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5, pV, pM, pB, pU, pN, pW] <;> (try rw [hU]) <;> ring
+        simp only [hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5, pV, pM, pB, pU, pN, pW] <;> (rw [hU]) <;> ring
     rw [e]
     refine robust_smul_pos (robust_cycP6 (F.fzN0 heq h22 hg hb hx) (by have := mul_pos hG (mul_pos F.S.bp_pos F.S.hm_pos); linarith [F.S.tm_pos]) hw0 hwm) (mul_pos hA11 hρ)
 

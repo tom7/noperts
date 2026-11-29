@@ -143,7 +143,7 @@ theorem splitRows_of_unimodal_separated {k : ℕ} [NeZero k] (hk : 3 ≤ k)
     have h_de2 : ρ * det3 d (X (i + 2) - X (i + 1)) w = -(g (i + 2) - g (i + 1)) := by
       have h_eq : det3 d (X (i + 2) - X (i + 1)) w = -rise (i + 1) := by
         simp only [rise, d, det3, PiLp.sub_apply]
-        ring
+        ring_nf
       rw [h_eq, hrise_eq]
       have h12 : (i + 1) + 1 = i + 2 := by ring
       rw [h12]

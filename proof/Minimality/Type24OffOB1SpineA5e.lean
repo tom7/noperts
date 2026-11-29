@@ -84,6 +84,7 @@ theorem spa5_v3a4 {E3 E4 E6 E2 : ℝ}
 theorem spa5_235_sign {κ s t : ℝ} (hκ : 0 < κ) (hs : 0 < s) : 0 < κ * (t - 1) / s ↔ 1 < t := by
   rw [div_pos_iff_of_pos_right hs, mul_pos_iff_of_pos_left hκ, sub_pos]
 
+set_option maxHeartbeats 1000000 in
 set_option linter.unusedSimpArgs false in
 /-- The 5-rim `0 1 2 3 4` of level-1 depths is `RobUni` from `z4 < z3`, N02, N14, N24. -/
 theorem spa5_robUni5 {z : ZMod 5 → ℝ} (h43 : z 4 < z 3)
