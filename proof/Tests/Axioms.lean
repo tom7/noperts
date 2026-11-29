@@ -442,6 +442,7 @@ import Minimality.Type24OffOB1Spine6
 import Minimality.Type24OffOB1Off03
 import Minimality.Type24OffOB1All13
 import Minimality.Type24OffOB1M025
+import Minimality.Type24OffOB1BBM
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5524,3 +5525,19 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.m025_faceChordViewDS
 #assert_standard_axioms Minimality.T24.OSpec.m025_anyFaceChord3
 #assert_standard_axioms Minimality.T24.OSpec.m025Cut3_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.bbm_core
+#assert_standard_axioms Minimality.T24.OSpec.bbm_slide
+#assert_standard_axioms Minimality.T24.OSpec.bbm_fcv_b1
+#assert_standard_axioms Minimality.T24.OSpec.bbm_fcv_b2
+#assert_standard_axioms Minimality.T24.OSpec.bbm_fcv_b3
+#assert_standard_axioms Minimality.T24.OSpec.bbm_fcv_b4
+#assert_standard_axioms Minimality.T24.OSpec.bbm_fcv_b5
+#assert_standard_axioms Minimality.T24.OSpec.bbm_fcv_b6
+#assert_standard_axioms Minimality.T24.OSpec.bbm_fcv_of_let_b1
+#assert_standard_axioms Minimality.T24.OSpec.bbm_fcv_of_let_b2
+#assert_standard_axioms Minimality.T24.OSpec.bbm_fcv_of_let_b3
+#assert_standard_axioms Minimality.T24.OSpec.bbm_fcv_of_let_b4
+#assert_standard_axioms Minimality.T24.OSpec.bbm_fcv_of_let_b5
+#assert_standard_axioms Minimality.T24.OSpec.bbm_fcv_of_let_b6
+#assert_standard_axioms Minimality.T24.OSpec.bbm_anyFaceChord
+#assert_standard_axioms Minimality.T24.OSpec.bbmCut_of_hole
