@@ -486,6 +486,7 @@ import Minimality.Type24OffOB1SpineA5u
 import Minimality.Type24OffOB1SpineA5v
 import Minimality.Type24OffOB1All14
 import Minimality.Type24OffOB1RA84
+import Minimality.Type24OffOB1Off03R
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6046,3 +6047,12 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- RA84-LEAN (11-30): K0 view on the right-angle ties (Type24OffOB1RA84)
 #assert_standard_axioms Minimality.T24.OSpec.ra84_k0_52
 #assert_standard_axioms Minimality.T24.OSpec.ra84_k0sym
+-- OFF03-RIMS (11-30): more Off03 rims (Type24OffOB1Off03R)
+#assert_standard_axioms Minimality.T24.OSpec.off03_faceChordView_tie'
+#assert_standard_axioms Minimality.T24.OSpec.off03_faceChordView'
+#assert_standard_axioms Minimality.T24.OSpec.off03tb_slide
+#assert_standard_axioms Minimality.T24.OSpec.off03tb_fcv_61
+#assert_standard_axioms Minimality.T24.OSpec.off03tb_fcv_21p
+#assert_standard_axioms Minimality.T24.OSpec.off03tb_fcv_21m
+#assert_standard_axioms Minimality.T24.OSpec.off03tb_fcv_2163
+#assert_standard_axioms Minimality.T24.OSpec.off03_fcv_2163
