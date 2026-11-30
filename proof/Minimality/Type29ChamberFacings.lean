@@ -143,9 +143,10 @@ theorem chamberQ_front25 (N : NF29 x) (ha : N.a2 < 0) (h02 : N.h0 ≤ N.h2) :
   dsimp [d, NF29.P4, NF29.P5, NF29.D02]
   ring
 
-/-- The crossing on 13 is in front of 24 whenever the second axis
-coefficient is nonnegative. -/
-theorem chamberQ_front13 (N : NF29 x) (h5 : 0 ≤ chamberQAxis5 N) :
+/-- The crossing on 13 is in front of 24 whenever the 234 facing
+is nonpositive. -/
+theorem chamberQ_front13_of_facing (N : NF29 x)
+    (hf : N.b2 * N.P4 + (N.a2 + N.h2 - 1) * N.P5 ≤ 0) :
     FrontOf (x 1) (x 3) (x 2) (x 4) (chamberQView N) := by
   let d := N.P5 + N.h2 * N.D02
   have hP5 : 0 < N.P5 := by simpa [NF29.P5, mul_comm] using N.hF4
@@ -154,7 +155,7 @@ theorem chamberQ_front13 (N : NF29 x) (h5 : 0 ≤ chamberQAxis5 N) :
   have hid : d - N.P5 * N.h2 = -(N.b2 * N.P4 + (N.a2 + N.h2 - 1) * N.P5) := by
     simp only [d, NF29.P4, NF29.P5, NF29.D02]
     ring
-  have hm : N.P5 * N.h2 ≤ d := sub_nonneg.mp (hid.symm ▸ (neg_pos.mpr (chamberQ_projected24 N h5)).le)
+  have hm : N.P5 * N.h2 ≤ d := sub_nonneg.mp (hid.symm ▸ (neg_nonneg.mpr hf))
   refine ⟨1 - N.P5 * N.h2 / d, N.P5 / d, -N.b2 / d, ?_, ?_, (div_pos hP5 hd).le, ?_,
     div_pos (neg_pos.mpr N.hb2) hd, ?_⟩
   · exact sub_nonneg.mpr ((div_le_one hd).2 hm)
@@ -168,6 +169,10 @@ theorem chamberQ_front13 (N : NF29 x) (h5 : 0 ≤ chamberQAxis5 N) :
   field_simp [ne_of_gt hd]
   dsimp [d, NF29.P4, NF29.P5, NF29.D02]
   ring
+
+theorem chamberQ_front13 (N : NF29 x) (h5 : 0 ≤ chamberQAxis5 N) :
+    FrontOf (x 1) (x 3) (x 2) (x 4) (chamberQView N) :=
+  chamberQ_front13_of_facing N (chamberQ_projected24 N h5).le
 
 /-- At the cap height, vertex 5 lies in front of the projected segment 16. -/
 theorem chamberQ_front_vertex5 (N : NF29 x) (h4 : chamberQAxis4 N ≤ 0) :

@@ -137,7 +137,7 @@ theorem lexAny_of_chamberQOther_lexDepth (N : NF29 x) (hc : ChamberQOtherCell N)
       (⟪x 3, chamberQView N⟫, ⟪x 3, tilt⟫, 0)) : LexAny29 (s0x_fac29 N.facets) :=
   lexAny_of_chamberQOther_cases N hc tilt htilt0 htilt5 h21 (Or.inl h36)
 
-private theorem chamberQOther_tilt_signs (N : NF29 x) :
+theorem chamberQOther_tilt_signs (N : NF29 x) :
     0 < ⟪(s0x_fac29 N.facets).N 0, x 1 - x 3⟫ ∧
     0 < ⟪(s0x_fac29 N.facets).N 5, x 1 - x 3⟫ := by
   let F := s0x_fac29 N.facets
