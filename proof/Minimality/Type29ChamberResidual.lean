@@ -98,10 +98,22 @@ theorem type29_rupert_or_holeR22 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (h
       chamber234_gram_bound_of_not_lexAny N hc hn⟩),
       fun hc hf hb h234 hcert => hn (lexAny_of_chamber234Cover N hOB hc hf hb h234 hcert)⟩
 
-/-- In the lower-height chamber, the Q facing of facet 234 is nonpositive
+/-- On the height wall the facet 234 polynomial is strictly negative
+by the normal-form orientation inequality for edge 24. -/
+theorem chamberQ_projected24_of_height_eq (N : NF29 x) (he : N.h0 = N.h2) :
+    N.b2 * N.P4 + (N.a2 + N.h2 - 1) * N.P5 < 0 := by
+  have hid : N.b2 * N.P4 + (N.a2 + N.h2 - 1) * N.P5 =
+      -(N.h2 * (N.a0 * N.b2 + (1 - N.h2 - N.a2) * N.b0 - N.b2 * (1 - N.h0))) := by
+    unfold NF29.P4 NF29.P5
+    rw [he]
+    ring
+  rw [hid]
+  exact neg_neg_of_pos (mul_pos N.hh2 N.hE24)
+
+/-- In the weakly lower-height chamber, the Q facing of facet 234 is nonpositive
 on every remaining shape. Positive facing gives a triangular silhouette. -/
 def Hole29R23 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
-  Hole29R22 x N ∧ (N.h0 < N.h2 → N.b2 * N.P4 + (N.a2 + N.h2 - 1) * N.P5 ≤ 0)
+  Hole29R22 x N ∧ (N.h0 ≤ N.h2 → N.b2 * N.P4 + (N.a2 + N.h2 - 1) * N.P5 ≤ 0)
 
 theorem type29_rupert_or_holeR23 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
     IsRupert (univ.image x) ∨ Hole29R23 x N := by
@@ -109,9 +121,41 @@ theorem type29_rupert_or_holeR23 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (h
   · exact Or.inl hR
   rcases type29_rupert_or_holeR22 N hK1 hZ hOB with h | h
   · exact (hR h).elim
-  refine Or.inr ⟨h, fun h02 => le_of_not_gt fun hp => ?_⟩
+  refine Or.inr ⟨h, fun h02 => ?_⟩
+  rcases h02.eq_or_lt with he | h02
+  · exact (chamberQ_projected24_of_height_eq N he).le
+  apply le_of_not_gt
+  intro hp
   have h5 : chamberQAxis5 N < 0 :=
     lt_of_not_ge fun h5 => (not_lt_of_ge hp.le) (chamberQ_projected24 N h5)
   exact hR (isRupert_of_chamber_negative_axis5_triangle N h02 h5 hp)
+
+/-- The remaining solid must satisfy the chamber restrictions in both
+labelings of the obtuse corner. -/
+def Hole29R24 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
+  Hole29R23 x N ∧ Hole29R23 (x ∘ sigma29) N.sigma
+
+theorem type29_rupert_or_holeR24 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
+    IsRupert (univ.image x) ∨ Hole29R24 x N := by
+  rcases type29_rupert_or_holeR23 N hK1 hZ hOB with h | h
+  · exact Or.inl h
+  have hv : N.sigma.V = -N.V := by
+    unfold NF29.V
+    change N.h2 * (1 - N.b0 - N.a0) - N.h0 * (1 - N.b2 - N.a2) = _
+    ring
+  have hk' : K1_29 N.sigma := by
+    unfold K1_29
+    rw [hv]
+    rcases hK1 with ⟨ha, hb, hv⟩ | ⟨ha, hb, hv⟩
+    · exact Or.inr ⟨hb, ha, neg_pos.mpr hv⟩
+    · exact Or.inl ⟨hb, ha, neg_neg_of_pos hv⟩
+  have hz' : ¬ Z29 (x ∘ sigma29) := by
+    rintro ⟨h35, h34, h54⟩
+    exact hZ ⟨h34, h35, (real_inner_comm _ _).trans h54⟩
+  have ho' : OB6 (x ∘ sigma29) :=
+    ⟨hOB.2.1, hOB.1, (real_inner_comm _ _).le.trans hOB.2.2⟩
+  rcases type29_rupert_or_holeR23 N.sigma hk' hz' ho' with h' | h'
+  · exact Or.inl (by simpa only [image_sigma29] using h')
+  · exact Or.inr ⟨h, h'⟩
 
 end Minimality.H29
