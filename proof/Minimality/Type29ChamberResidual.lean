@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type29ChamberFiveCover
-public import Minimality.Type29ChamberFacings
+public import Minimality.Type29ChamberNegative
 public import Minimality.Type29Chamber234Cover
 
 @[expose] public section
@@ -97,5 +97,21 @@ theorem type29_rupert_or_holeR22 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (h
     exact ⟨h, (fun hc => ⟨chamber234_failure_of_not_lexAny N hc hn,
       chamber234_gram_bound_of_not_lexAny N hc hn⟩),
       fun hc hf hb h234 hcert => hn (lexAny_of_chamber234Cover N hOB hc hf hb h234 hcert)⟩
+
+/-- In the lower-height chamber, the Q facing of facet 234 is nonpositive
+on every remaining shape. Positive facing gives a triangular silhouette. -/
+def Hole29R23 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
+  Hole29R22 x N ∧ (N.h0 < N.h2 → N.b2 * N.P4 + (N.a2 + N.h2 - 1) * N.P5 ≤ 0)
+
+theorem type29_rupert_or_holeR23 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
+    IsRupert (univ.image x) ∨ Hole29R23 x N := by
+  by_cases hR : IsRupert (univ.image x)
+  · exact Or.inl hR
+  rcases type29_rupert_or_holeR22 N hK1 hZ hOB with h | h
+  · exact (hR h).elim
+  refine Or.inr ⟨h, fun h02 => le_of_not_gt fun hp => ?_⟩
+  have h5 : chamberQAxis5 N < 0 :=
+    lt_of_not_ge fun h5 => (not_lt_of_ge hp.le) (chamberQ_projected24 N h5)
+  exact hR (isRupert_of_chamber_negative_axis5_triangle N h02 h5 hp)
 
 end Minimality.H29

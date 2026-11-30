@@ -51,11 +51,10 @@ theorem chamberQ_projected24 (N : NF29 x) (h5 : 0 ≤ chamberQAxis5 N) :
   rw [he]
   exact sub_neg.mpr ((mul_nonpos_of_nonpos_of_nonneg N.hb2.le h5).trans_lt (mul_pos hP5 N.d234))
 
-/-- All nonzero facet signs away from the facet 356 wall, supplied by the
-height order and the sign of the second transverse coefficient. -/
-theorem chamberQ_common_facings (N : NF29 x) (h02 : N.h0 < N.h2) (h5 : 0 < chamberQAxis5 N) :
+/-- Four facet facings follow from the strict height order. -/
+theorem chamberQ_base_facings (N : NF29 x) (h02 : N.h0 < N.h2) :
     (∀ i ∈ ({1, 2, 3} : Finset (Fin 9)), 0 < ⟪(s0x_fac29 N.facets).N i, chamberQView N⟫) ∧
-    (∀ i ∈ ({4, 6, 7} : Finset (Fin 9)), ⟪(s0x_fac29 N.facets).N i, chamberQView N⟫ < 0) := by
+    ⟪(s0x_fac29 N.facets).N 4, chamberQView N⟫ < 0 := by
   have hP4 : 0 < N.P4 := by simpa [NF29.P4, mul_comm] using N.hF5
   have hP5 : 0 < N.P5 := by simpa [NF29.P5, mul_comm] using N.hF4
   have hD2 : 0 < N.D ^ 2 := sq_pos_of_ne_zero N.hD
@@ -68,13 +67,7 @@ theorem chamberQ_common_facings (N : NF29 x) (h02 : N.h0 < N.h2) (h5 : 0 < chamb
     qFacing N f035; ring
   have hf4 : ⟪N.f124.N, chamberQView N⟫ = -(N.h2 * N.P5) * N.D ^ 2 := by
     qFacing N f124; ring
-  have hf6 : ⟪N.f234.N, chamberQView N⟫ =
-      (N.b2 * N.P4 + (N.a2 + N.h2 - 1) * N.P5) * N.D ^ 2 := by
-    qFacing N f234; ring
-  have hf7 : ⟪N.f346.N, chamberQView N⟫ = -chamberQAxis5 N * N.D ^ 2 := by
-    qFacing N f346; ring
   have hDG5 : 0 < N.DG5 := by exact N.hDG5
-  have h6 := chamberQ_projected24 N h5.le
   constructor
   · intro i hi
     simp only [mem_insert, mem_singleton] at hi
@@ -88,18 +81,34 @@ theorem chamberQ_common_facings (N : NF29 x) (h02 : N.h0 < N.h2) (h5 : 0 < chamb
     · change 0 < ⟪N.f035.N, chamberQView N⟫
       rw [hf3]
       exact mul_pos (sub_pos.mpr ((mul_neg_of_neg_of_pos N.ha0 (sub_pos.mpr h02)).trans (mul_pos N.hh0 hDG5))) hD2
-  · intro i hi
-    simp only [mem_insert, mem_singleton] at hi
-    rcases hi with rfl | rfl | rfl
-    · change ⟪N.f124.N, chamberQView N⟫ < 0
-      rw [hf4]
-      exact mul_neg_of_neg_of_pos (neg_neg_of_pos (mul_pos N.hh2 hP5)) hD2
-    · change ⟪N.f234.N, chamberQView N⟫ < 0
-      rw [hf6]
-      exact mul_neg_of_neg_of_pos h6 hD2
-    · change ⟪N.f346.N, chamberQView N⟫ < 0
-      rw [hf7]
-      exact mul_neg_of_neg_of_pos (neg_neg_of_pos h5) hD2
+  · change ⟪N.f124.N, chamberQView N⟫ < 0
+    rw [hf4]
+    exact mul_neg_of_neg_of_pos (neg_neg_of_pos (mul_pos N.hh2 hP5)) hD2
+
+theorem chamberQ_facing234 (N : NF29 x) :
+    ⟪(s0x_fac29 N.facets).N 6, chamberQView N⟫ =
+      (N.b2 * N.P4 + (N.a2 + N.h2 - 1) * N.P5) * N.D ^ 2 := by
+  change ⟪N.f234.N, chamberQView N⟫ = _
+  qFacing N f234; ring
+
+theorem chamberQ_facing346 (N : NF29 x) :
+    ⟪(s0x_fac29 N.facets).N 7, chamberQView N⟫ = -chamberQAxis5 N * N.D ^ 2 := by
+  change ⟪N.f346.N, chamberQView N⟫ = _
+  qFacing N f346; ring
+
+/-- Facings common to the positive second-axis chambers. -/
+theorem chamberQ_common_facings (N : NF29 x) (h02 : N.h0 < N.h2) (h5 : 0 < chamberQAxis5 N) :
+    (∀ i ∈ ({1, 2, 3} : Finset (Fin 9)), 0 < ⟪(s0x_fac29 N.facets).N i, chamberQView N⟫) ∧
+    (∀ i ∈ ({4, 6, 7} : Finset (Fin 9)), ⟪(s0x_fac29 N.facets).N i, chamberQView N⟫ < 0) := by
+  obtain ⟨hu, h4⟩ := chamberQ_base_facings N h02
+  refine ⟨hu, fun i hi => ?_⟩
+  simp only [mem_insert, mem_singleton] at hi
+  rcases hi with rfl | rfl | rfl
+  · exact h4
+  · rw [chamberQ_facing234]
+    exact mul_neg_of_neg_of_pos (chamberQ_projected24 N h5.le) (sq_pos_of_ne_zero N.hD)
+  · rw [chamberQ_facing346]
+    exact mul_neg_of_neg_of_pos (neg_neg_of_pos h5) (sq_pos_of_ne_zero N.hD)
 
 theorem chamberQ_facing356 (N : NF29 x) :
     ⟪(s0x_fac29 N.facets).N 8, chamberQView N⟫ = -chamberQAxis4 N * N.D ^ 2 := by
