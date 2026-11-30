@@ -463,6 +463,7 @@ import Minimality.Type24OffOB1SpineA5l
 import Minimality.Type24OffOB1R25bbL
 import Minimality.Type24OffOB1SpineA5m
 import Minimality.Type24OffOB1B1TX2
+import Minimality.Type24OffOB1SpineA5n
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5801,3 +5802,44 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.b1tx2_cert
 #assert_standard_axioms Minimality.T24.OSpec.b1tx2_faceChordView
 #assert_standard_axioms Minimality.T24.OSpec.b1tx2Cut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_V
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_par1
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_det3_coef
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_BC
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_facet_id
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_inner_cross
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_depth_vec
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_Q012
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_sel
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_Tq_id
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N5_sign
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_pos_of_neg_neg
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_pos_of_pos_pos
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_neg_of_pos_neg
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_neg_of_neg_pos
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_scale
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N3facts
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_ort
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_negg
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_c_nonneg
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N0_pos
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N2_pos
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N1_eq
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N4_eq
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N6_eq
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N7_neg
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N8_neg
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N5_iff
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_ab
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N4w_neg
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_depth
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_Tq_geom
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_perp3
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N3MD
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_wMD
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_lex_tri
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_cmp
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_cmp_le
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_N_ne
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_notall0
+#assert_standard_axioms Minimality.T24.OSpec.spa5r_cell
