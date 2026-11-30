@@ -7,9 +7,9 @@ public import Minimality.Type24OffOB1SpineA5p
 # Type 24 off-`OB1`, A5 / S3, `J0d`: the `pi24` mirror of the closed `J0b` cell (job J0D-MIRROR)
 
 `spa5d_resJ0dU` / `spa5d_resJ0dF` transport `spa5b_cell'` (Type24OffOB1SpineA5t) through `sym24 F` as SpineA5p does for
-`J0c`: the `J0d` residue gives `Q45S2AdjJ0 x (x3 - x5) (x5 - x0) ∨ Gen.LexAny F`.  Extra hypothesis `hS4m :
-¬ Q45S4LocusJ0 (sym24 F)`: `ResJ0dT` carries `¬ Q45S4LocusJ0 F`, which on S3 is a different locus (x6 vs x2); `spa5b_S3f`
-uses its mirror at `lam = 0`.  `tilt_mirror'`, `adj_mirror'`, `s2_mirror'` generalize the SpineA5p mirror lemmas to any `B`, `D`.
+`J0c`: the `J0d` residue gives `Q45S2AdjJ0 x (x3 - x5) (x5 - x0) ∨ Gen.LexAny F`.  Extra hypothesis `hv' : ∀ h, x 2 - x 5 ≠ h • F.N 3`
+(remaining special position: x2 directly over x5 along N3, codim >= 2 on S3): `ResJ0dT` carries `¬ Q45S4LocusJ0 F`,
+which on S3 is a different locus (x6 vs x2); `spa5b_S3f` needs the mirror of `hv` at `lam = 0`.  `tilt_mirror'`, `adj_mirror'`, `s2_mirror'` generalize the SpineA5p mirror lemmas to any `B`, `D`.
 -/
 
 @[expose] public section
@@ -75,9 +75,10 @@ theorem s2_mirror' (x : Fin 7 → ℝ³) (B D : ℝ³)
   exact this
 
 /-- **J0d residue after the tilt, mirror of `spa5b_resJ0bU`.** The mirror of `ResJ0bT` carries `¬ Q45S4LocusJ0 (sym24 F)`
-(the S4 locus on the other far vertex), which is not implied by `ResJ0dT`; it is the extra hypothesis `hS4m`. -/
+(the S4 locus on the other far vertex), not implied by `ResJ0dT`; only its consequence on S3 is used, the extra
+hypothesis `hv'`: x2 directly over x5 along N3 (the mirror of `x 6 - x 4 = h N3`; `(sym24 F).N 3 = F.N 3`). -/
 theorem spa5d_resJ0dU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0dU F t)
-    (hS4m : ¬ Q45S4LocusJ0 (sym24 F))
+    (hv' : ∀ h : ℝ, x 2 - x 5 ≠ h • F.N 3)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
     (b1 : oblX0 x 5 * oblX2 x 3 - oblX0 x 3 * oblX2 x 5 < 0)
@@ -101,15 +102,15 @@ theorem spa5d_resJ0dU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0dU F t)
     show min ⟪x 2, x 3 - x 5⟫ ⟪x 4, x 3 - x 5⟫ < max ⟪x 5, x 3 - x 5⟫ ⟪x 6, x 3 - x 5⟫
     rw [max_comm]; exact hin
   have hMid' : J0MidLex (x ∘ pi24) (x 3 - x 5) (x 5 - x 0) := hMid.symm
-  have hT' : ResJ0bT (sym24 F) t :=
-    ⟨⟨hk', ht1, hin', Or.inl hS3'⟩, Or.inr ⟨s2_mirror' x _ _ hS2, pairOff_mirror F hnP, hS4m, hMid'⟩⟩
+  have hv'' : ∀ h : ℝ, (x ∘ pi24) 6 - (x ∘ pi24) 4 ≠ h • (sym24 F).N 3 := fun h => by
+    have n3 : (sym24 F).N 3 = F.N 3 := rfl
+    rw [n3]; exact hv' h
   have hdec' : (x ∘ pi24) 3 - (x ∘ pi24) 0 =
       t • ((x ∘ pi24) 4 - (x ∘ pi24) 0) + s • ((x ∘ pi24) 5 - (x ∘ pi24) 0) := by
     show x 3 - x 0 = t • (x 5 - x 0) + s • (x 4 - x 0)
     rw [hdec, add_comm]
-  have hn' : ¬ Q45S2AdjJ0 (x ∘ pi24) ((x ∘ pi24) 3 - (x ∘ pi24) 4) ((x ∘ pi24) 4 - (x ∘ pi24) 0) :=
-    fun h => hn (adj_mirror' x _ _ h)
-  have h := spa5b_cell' (F := sym24 F) (s := t) (t := s) hT' hn' hdec' hs
+  have h := spa5b_cell_v (F := sym24 F) (s := t) (t := s) hk' ht1 hS3' (s2_mirror' x _ _ hS2)
+    (pairOff_mirror F hnP) hMid' hv'' hdec' hs
     (by rw [oblX0_comp_pi24_4]; exact h5) (by rw [oblX0_comp_pi24_5]; exact h4)
     (by rw [omega3_comp_pi24]; exact hω)
     (by simp only [oblX0_comp_pi24, oblX6_comp_pi24]; exact b1)
@@ -117,12 +118,12 @@ theorem spa5d_resJ0dU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0dU F t)
   exact lexAny_sym F h
 
 theorem spa5d_resJ0dF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0dF F t)
-    (hS4m : ¬ Q45S4LocusJ0 (sym24 F))
+    (hv' : ∀ h : ℝ, x 2 - x 5 ≠ h • F.N 3)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
     (b1 : oblX0 x 5 * oblX2 x 3 - oblX0 x 3 * oblX2 x 5 < 0)
     (b4 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) :
     Q45S2AdjJ0 x (x 3 - x 5) (x 5 - x 0) ∨ Gen.LexAny F :=
-  spa5d_resJ0dU hF.1.1 hS4m hdec hs h4 h5 hω b1 b4
+  spa5d_resJ0dU hF.1.1 hv' hdec hs h4 h5 hω b1 b4
 
 end Minimality.T24.OSpec

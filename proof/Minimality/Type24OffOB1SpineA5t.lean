@@ -191,9 +191,10 @@ theorem jb_c1_lt {F : S0xFac 9 s0x_S24 x} {s t α β a b c1 : ℝ}
 
 set_option maxHeartbeats 16000000 in
 /-- **The J0b S3f cell** (`G = <x2 - x6, x3 - x4> > 0`): the SPINEA5R pair `D'` / `D` with all letters derived
-(`c1 < 1` supplied; `lam in [0,1]` is the crossing parameter along `x2 - x6`). -/
+(`c1 < 1` supplied; `lam in [0,1]` is the crossing parameter along `x2 - x6`).  `hv` (x 6 not directly over x 4
+along `N3`) replaces the S4 locus: it is only used for `lam ≠ 0`. -/
 theorem spa5b_S3f {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1 < s)
-    (hmid : J0MidLex x (x 3 - x 4) (x 4 - x 0)) (hS2 : ¬ Q45S2LocusJ0_e34 x) (hS4 : ¬ Q45S4LocusJ0 F) {α β : ℝ}
+    (hmid : J0MidLex x (x 3 - x 4) (x 4 - x 0)) (hS2 : ¬ Q45S2LocusJ0_e34 x) (hv : ∀ h : ℝ, x 6 - x 4 ≠ h • F.N 3) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
     (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (hc1lt : c1 < 1)
@@ -441,15 +442,7 @@ theorem spa5b_S3f {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
       have h64 : x 6 - x 4 = h • F.N 3 := by
         have : x 6 - x 4 = -(x 4 - x 6) := by abel
         rw [this, hx46]; module
-      have hS4' := not_not.1 hS4
-      rw [if_neg (by rw [hS3]; exact lt_irrefl _)] at hS4'
-      rcases hS4' with c | c | c
-      · exact c (by rw [h64]; exact jb_triv2 _ _ _)
-      · rw [h64, real_inner_smul_left, spa5r_ort F 3 5 4 (by decide) (by decide)] at c
-        simp at c
-      · have e65 : x 6 - x 5 = h • F.N 3 + (x 4 - x 5) := by rw [← h64]; abel
-        rw [e65, inner_add_left, real_inner_smul_left, spa5r_ort F 3 4 5 (by decide) (by decide)] at c
-        linarith [real_inner_self_nonneg (x := x 4 - x 5)]
+      exact hv h h64
     have hl1' : lam ≠ 1 := by
       intro hl
       rw [hl] at hx46
@@ -507,23 +500,13 @@ theorem spa5b_S3f {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
 /-- **The J0b crossing letters, derived**: on `ResJ0bT` off adjacent S2 the S3 locus holds, `x 2 - x 6` is in the
 plane `span(e4, e5)`, `x 1` has a frame, and the N3-offset crossing `hX` holds with `lam, mu ∈ [0, 1]`
 (`lam` from the near pair `4 5` against the segment `6 2`, `mu` from the line `6 2` against the chord). -/
-theorem spa5b_letters {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0bT F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0)) :
+theorem spa5b_letters_v {F : S0xFac 9 s0x_S24 x} (hk : kOm x < 0) (hnP : ¬ J0PairOff F)
+    (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) :
     (∃ α β : ℝ, x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) ∧
     (∃ a b c1 : ℝ, x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) ∧
     ∀ {α β : ℝ}, x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0) →
       ∃ lam mu h : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧ 0 ≤ mu ∧ mu ≤ 1 ∧
         x 6 - x 0 + lam • (x 2 - x 6) = (1 - mu) • (x 4 - x 0) + mu • (x 5 - x 0) + h • F.N 3 := by
-  obtain ⟨hS2, hnP, hnS4, -⟩ : ¬ Q45S2LocusJ0_e34 x ∧ ¬ J0PairOff F ∧ ¬ Q45S4LocusJ0 F ∧
-      J0MidLex x (x 3 - x 4) (x 4 - x 0) := by
-    rcases hT.2 with h | h
-    · exact absurd h hn
-    · exact h
-  have hS3 : F.f 3 (x 2) = F.f 3 (x 6) := by
-    rcases hT.1.2.2.2 with h | h | h
-    · exact h
-    · exact absurd h hnS4
-    · exact absurd h hS2
   have hpos := spa5_Om_D_pos F
   have hD : det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) ≠ 0 := fun h0 => by
     rw [h0, mul_zero] at hpos; exact lt_irrefl _ hpos
@@ -583,7 +566,7 @@ theorem spa5b_letters {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0bT F s)
     by_contra hc
     push Not at hc
     nlinarith [mul_pos (neg_pos.2 hc) hK2]
-  have hsum := spa5_sum_neg F hαβ hT.1.1
+  have hsum := spa5_sum_neg F hαβ hk
   have hlam : (u + v - 1) * (u + v + α + β - 1) ≤ 0 := by
     have e : (-(u + v - 1) * det3 (x 4 - x 0) (x 5 - x 0) (F.N 3)) *
         (-(u + v + α + β - 1) * det3 (x 4 - x 0) (x 5 - x 0) (F.N 3)) =
@@ -600,6 +583,55 @@ theorem spa5b_letters {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0bT F s)
   rw [this, ← c2]
   module
 
+/-- `spa5b_letters_v` from `ResJ0bT`. -/
+theorem spa5b_letters {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0bT F s)
+    (hn : ¬ Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0)) :
+    (∃ α β : ℝ, x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) ∧
+    (∃ a b c1 : ℝ, x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) ∧
+    ∀ {α β : ℝ}, x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0) →
+      ∃ lam mu h : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧ 0 ≤ mu ∧ mu ≤ 1 ∧
+        x 6 - x 0 + lam • (x 2 - x 6) = (1 - mu) • (x 4 - x 0) + mu • (x 5 - x 0) + h • F.N 3 := by
+  obtain ⟨hS2, hnP, hnS4, -⟩ : ¬ Q45S2LocusJ0_e34 x ∧ ¬ J0PairOff F ∧ ¬ Q45S4LocusJ0 F ∧
+      J0MidLex x (x 3 - x 4) (x 4 - x 0) := by
+    rcases hT.2 with h | h
+    · exact absurd h hn
+    · exact h
+  have hS3 : F.f 3 (x 2) = F.f 3 (x 6) := by
+    rcases hT.1.2.2.2 with h | h | h
+    · exact h
+    · exact absurd h hnS4
+    · exact absurd h hS2
+  exact spa5b_letters_v hT.1.1 hnP hS3
+
+/-- **J0b S3 cell, weak form** (`spa5b_cell'` with `hv` for the `¬ Q45S4LocusJ0 F` conjunct and S3 explicit). -/
+theorem spa5b_cell_v {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1 < s)
+    (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (hS2 : ¬ Q45S2LocusJ0_e34 x) (hnP : ¬ J0PairOff F)
+    (hmid : J0MidLex x (x 3 - x 4) (x 4 - x 0)) (hv : ∀ h : ℝ, x 6 - x 4 ≠ h • F.N 3)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
+    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
+    (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
+    (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) : Gen.LexAny F := by
+  obtain ⟨⟨α, β, hd⟩, ⟨a, b, c1, hx1⟩, hX⟩ := spa5b_letters_v hk hnP hS3
+  obtain ⟨lam, mu, h, hl0, hl1, hm, hm1, hX'⟩ := hX hd
+  have hc1 := jb_c1_lt (F := F) hd hdec hs1 ht h4 h5 hω b1 b4 hx1
+  by_cases hG : ⟪x 2 - x 6, x 3 - x 4⟫ < 0
+  · exact spa5b_S3r hk hs1 hmid hd hdec ht hx1 hc1 hm hm1 hX' hG
+  · exact spa5b_S3f hk hs1 hmid hS2 hv hd hdec ht hx1 hc1 hl0 hl1 hm hm1 hX' hG
+
+/-- On S3, `¬ Q45S4LocusJ0 F` gives `hv`: the S4 locus (vertex 6 over `x 4` along `N3`) holds there. -/
+theorem spa5b_hv_of_S4 {F : S0xFac 9 s0x_S24 x} (hS3 : F.f 3 (x 2) = F.f 3 (x 6))
+    (hS4 : ¬ Q45S4LocusJ0 F) : ∀ h : ℝ, x 6 - x 4 ≠ h • F.N 3 := by
+  intro h h64
+  have hS4' := not_not.1 hS4
+  rw [if_neg (by rw [hS3]; exact lt_irrefl _)] at hS4'
+  rcases hS4' with c | c | c
+  · exact c (by rw [h64]; exact jb_triv2 _ _ _)
+  · rw [h64, real_inner_smul_left, spa5r_ort F 3 5 4 (by decide) (by decide)] at c
+    simp at c
+  · have e65 : x 6 - x 5 = h • F.N 3 + (x 4 - x 5) := by rw [← h64]; abel
+    rw [e65, inner_add_left, real_inner_smul_left, spa5r_ort F 3 4 5 (by decide) (by decide)] at c
+    linarith [real_inner_self_nonneg (x := x 4 - x 5)]
+
 /-- **The J0b S3 cell, closed.**  `ResJ0bT` off adjacent S2, with `x 3 - x 0 = s e4 + t e5` and the frame letters
 `a4, a5 ≥ 1`, `ω3 > 0`, `b1`, `b4`: `LexAny`.  `c1 < 1`, the S3f letters and the crossing are derived. -/
 theorem spa5b_cell' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0bT F s)
@@ -608,15 +640,14 @@ theorem spa5b_cell' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0bT F s)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) : Gen.LexAny F := by
-  obtain ⟨⟨α, β, hd⟩, ⟨a, b, c1, hx1⟩, hX⟩ := spa5b_letters hT hn
-  obtain ⟨lam, mu, h, hl0, hl1, hm, hm1, hX'⟩ := hX hd
-  have hc1 := jb_c1_lt (F := F) hd hdec hT.1.2.1 ht h4 h5 hω b1 b4 hx1
-  obtain ⟨⟨hk, hs1, -, -⟩, hleft⟩ := hT
-  obtain ⟨hS2, -, hS4, hmid⟩ : ¬ Q45S2LocusJ0_e34 x ∧ ¬ J0PairOff F ∧ ¬ Q45S4LocusJ0 F ∧
-      J0MidLex x (x 3 - x 4) (x 4 - x 0) := hleft.resolve_left hn
-  by_cases hG : ⟪x 2 - x 6, x 3 - x 4⟫ < 0
-  · exact spa5b_S3r hk hs1 hmid hd hdec ht hx1 hc1 hm hm1 hX' hG
-  · exact spa5b_S3f hk hs1 hmid hS2 hS4 hd hdec ht hx1 hc1 hl0 hl1 hm hm1 hX' hG
+  obtain ⟨hS2, hnP, hS4, hmid⟩ : ¬ Q45S2LocusJ0_e34 x ∧ ¬ J0PairOff F ∧ ¬ Q45S4LocusJ0 F ∧
+      J0MidLex x (x 3 - x 4) (x 4 - x 0) := hT.2.resolve_left hn
+  have hS3 : F.f 3 (x 2) = F.f 3 (x 6) := by
+    rcases hT.1.2.2.2 with h | h | h
+    · exact h
+    · exact absurd h hS4
+    · exact absurd h hS2
+  exact spa5b_cell_v hT.1.1 hT.1.2.1 hS3 hS2 hnP hmid (spa5b_hv_of_S4 hS3 hS4) hdec ht h4 h5 hω b1 b4
 
 /-- The J0b residue after the J0 tilt (`ResJ0bU`): adjacent S2 or `LexAny`. -/
 theorem spa5b_resJ0bU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0bU F s)

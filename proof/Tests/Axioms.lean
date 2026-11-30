@@ -6013,3 +6013,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.s2_mirror'
 #assert_standard_axioms Minimality.T24.OSpec.spa5d_resJ0dU
 #assert_standard_axioms Minimality.T24.OSpec.spa5d_resJ0dF
+#assert_standard_axioms Minimality.T24.OSpec.spa5b_cell_v
+#assert_standard_axioms Minimality.T24.OSpec.spa5b_hv_of_S4
+#assert_standard_axioms Minimality.T24.OSpec.spa5b_letters_v
