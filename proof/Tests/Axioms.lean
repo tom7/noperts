@@ -475,6 +475,7 @@ import Minimality.Type24OffOB1R25bbB57
 import Minimality.Type24OffOB1B1TX2c
 import Minimality.Type24OffOB1SpineA5q
 import Minimality.Type24OffOB1SpineA5r
+import Minimality.Type24OffOB1R25bbM
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5955,3 +5956,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j64RA64_il
 #assert_standard_axioms Minimality.T24.OSpec.spa5b_Dm_of_letters
 #assert_standard_axioms Minimality.T24.OSpec.spa5b_cover
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_base5
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_nm_literals
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_M025Let3_of_L20
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_C1_core
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_C1
