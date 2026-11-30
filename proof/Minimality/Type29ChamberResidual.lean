@@ -1,0 +1,84 @@
+module
+
+public import Minimality.Type29ChamberFiveCover
+public import Minimality.Type29ChamberFacings
+public import Minimality.Type29ChamberBackup
+
+@[expose] public section
+
+/-! Residual metric bounds on the complementary type 29 shape regions. -/
+
+set_option autoImplicit false
+open Finset
+open scoped RealInnerProductSpace
+open Minimality.GenQuad Minimality.H21 Minimality.H29K1 Minimality.H29S
+
+namespace Minimality.H29
+
+variable {x : Fin 7 → ℝ³}
+
+/-- The crossed bound excludes a leading-depth tie of all four vertices
+of the common quartet. -/
+theorem chamberQuartet_not_all_tied (N : NF29 x) (hOB : OB6 x)
+    (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
+    (hs : ChamberAxialSigns N) (h4 : chamberQAxis4 N ≤ 0) (h5 : 0 < chamberQAxis5 N)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+    ¬ (⟪x 2, chamberQView N⟫ = ⟪x 6, chamberQView N⟫ ∧
+      ⟪x 2, chamberQView N⟫ = ⟪x 1, chamberQView N⟫ ∧
+      ⟪x 2, chamberQView N⟫ = ⟪x 3, chamberQView N⟫) := by
+  rintro ⟨h26, h21, h23⟩
+  have h56 := chamberQ_depth5_pos_of_mixed N hOB h4 h5
+  have hqne : chamberQView N ≠ 0 := by
+    intro he
+    rw [he, inner_zero_left] at h56
+    exact (lt_irrefl 0) h56
+  have hu : ⟪chamberQView N, N.u015_023 x⟫ ≤ 0 := by
+    have hproj := (exists_failure015023_iff N hc).1 ⟨_, gramSchurFloor_lt_nf29 N,
+      failureRows015023_of_not_lexAny N hc hf hn⟩
+    rw [chamberQView, inner_neg_left, neg_nonpos, crossingDirection015023 N]
+    exact crossed015023_nonneg N hproj hs.1
+  apply chamber_axial_contradiction N hs hqne hu
+  · rw [← real_inner_comm, inner_sub_left, h23, sub_self]
+  · rw [← real_inner_comm, inner_sub_left, ← h21, h26]
+    rw [← real_inner_comm, inner_sub_left] at h56
+    exact h56.le
+  · rw [← real_inner_comm, inner_sub_left, ← h23, h26, sub_self]
+
+/-- The residual uses the mixed-ray depth bounds, the nonnegative-axis
+axial cover, and the common interval of the first and backup views. -/
+def Hole29R21 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
+  Hole29R20 x N ∧ (GramCutoffCell N → FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x) →
+    (ChamberQFiveCell N ∧ ChamberQOtherCell N ∨
+      N.a2 < 0 ∧ N.h0 < N.h2 ∧ chamberQAxis4 N < 0) →
+    ChamberAxialSigns N → chamberQAxis4 N ≤ 0 → 0 < chamberQAxis5 N →
+      0 ≤ ⟪chamberQView N, x 3 - x 6⟫ ∧ ⟪chamberQView N, x 2 - x 1⟫ ≤ 0 ∧
+        (chamberQAxis4 N < 0 → ¬ (ChamberEdge21Strict N ∨ ChamberLowEdge21 N) ∧
+          (N.s * N.b2 ≠ N.t * N.a2 → ¬ ChamberEdge21Signs N))) ∧
+  (GramCutoffCell N → FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x) →
+    N.a2 < 0 → N.h0 < N.h2 → ChamberAxialSigns N → chamberQAxis4 N < 0) ∧
+  (GramCutoffCell N → FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x) →
+    ChamberBackupCell N → ChamberJointBand N)
+
+theorem type29_rupert_or_holeR21 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
+    IsRupert (univ.image x) ∨ Hole29R21 x N :=
+  (type29_rupert_or_holeR20 N hK1 hZ hOB).imp id fun h => by
+    have hn := (hole29_of_hole29R7 h.1.1.1.1.1.1.1.1.1.1).2.2.2.2.2.1
+    refine ⟨h, fun hc hf hcell hs h4 h5 => ?_, fun hc hf ha h02 hs => ?_, fun hc hf hb => ?_⟩
+    · obtain ⟨hq, hq'⟩ : ChamberQFiveCell N ∧ ChamberQOtherCell N := by
+        rcases hcell with hcell | ⟨ha, h02, h4'⟩
+        · exact hcell
+        by_cases hcross : N.s * N.b2 = N.t * N.a2
+        · exact chamberQFiveCells_of_coplanar N ha h02 h4' h5 hcross
+            (chamberQuartet_not_all_tied N hOB hc hf hs h4 h5 hn)
+        · exact chamberQFiveCells_of_shape N ha h02 h4' h5 hcross
+      obtain ⟨h36, h21⟩ := chamberFive_depths_of_not_lexAny N hOB hc hf hq hq' hs h4 h5 hn
+      refine ⟨h36, h21, fun h4' => ?_⟩
+      have hstrict : ¬ ChamberEdge21Strict N := fun he =>
+        h.2 hc hf ⟨hq, hq', hs, h4, h5, he.1, he.2.imp (fun he4 => ⟨he4, h4'⟩) id⟩
+      refine ⟨fun he => he.elim hstrict (fun hlow =>
+        hn (lexAny_of_chamberLowEdge21 N hOB hq' h4' h5.le hlow h36 h21)), fun hcross he => ?_⟩
+      exact hstrict (chamberEdge21Strict_of_noncoplanar N hcross he)
+    · exact lt_of_not_ge fun h4 => hn (lexAny_of_chamber_nonneg_axis4 N hOB hc hf ha h02 hs h4)
+    · exact chamberJointBand_of_not_lexAny N hc hf hb hn
+
+end Minimality.H29

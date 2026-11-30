@@ -19,27 +19,26 @@ variable {x : Fin 7 → ℝ³}
 private def chamberQOtherRim : ZMod 5 → Fin 7 := ![1, 2, 3, 6, 4]
 
 /-- The 1,2,3,6,4 rim of the 012 × 1456 view, with the five front
-diagonals. The first alternating quartet allows either front diagonal. -/
+diagonals. The first alternating quartet also permits a coplanar crossing. -/
 def ChamberQOtherCell (N : NF29 x) : Prop :=
   let F := s0x_fac29 N.facets
   let v := chamberQView N
   (∀ i ∈ ({1, 2, 3, 8} : Finset (Fin 9)), 0 < ⟪F.N i, v⟫) ∧
   (∀ i ∈ ({4, 6, 7} : Finset (Fin 9)), ⟪F.N i, v⟫ < 0) ∧
-  (FrontOf (x 2) (x 6) (x 1) (x 3) v ∨ FrontOf (x 1) (x 3) (x 2) (x 6) v) ∧
+  ChamberQuartet1236 N ∧
   FrontOf (x 1) (x 3) (x 2) (x 4) v ∧
   FrontOf (x 1) (x 6) (x 2) (x 4) v ∧
   FrontOf (x 1) (x 6) (x 3) (x 4) v ∧
   FrontOf (x 2) (x 6) (x 3) (x 4) v
 
-/-- If both indicated depth pairs increase, the second tilt is a lex leaf. -/
-private theorem lexAny_of_chamberQOther_cases (N : NF29 x) (hc : ChamberQOtherCell N)
+private theorem chamberQOther_of_clauses (N : NF29 x) (hc : ChamberQOtherCell N)
     (tilt : ℝ³)
     (htilt0 : 0 < ⟪(s0x_fac29 N.facets).N 0, tilt⟫)
     (htilt5 : 0 < ⟪(s0x_fac29 N.facets).N 5, tilt⟫)
-    (h21 : 0 < ⟪chamberQView N, x 2 - x 1⟫)
-    (hcase : LexLt3 (⟪x 6, chamberQView N⟫, ⟪x 6, tilt⟫, 0)
-      (⟪x 3, chamberQView N⟫, ⟪x 3, tilt⟫, 0) ∨
-        ⟪x 2, chamberQView N⟫ < ⟪x 3, chamberQView N⟫) : LexAny29 (s0x_fac29 N.facets) := by
+    (h : ∀ (B : ZMod 5) (b c d : ℕ), 0 < b → b < c → c < d → d < 5 →
+      LexClause (x (chamberQOtherRim (B + b))) (x (chamberQOtherRim (B + d)))
+        (x (chamberQOtherRim B)) (x (chamberQOtherRim (B + c))) (chamberQView N) tilt 0) :
+    LexAny29 (s0x_fac29 N.facets) := by
   let F := s0x_fac29 N.facets
   let v := chamberQView N
   have hf (i : Fin 9) (j k : Fin 7) (hj : j ∈ s0x_S29 i) (hk : k ∈ s0x_S29 i) :
@@ -56,15 +55,6 @@ private theorem lexAny_of_chamberQOther_cases (N : NF29 x) (hc : ChamberQOtherCe
       real_inner_smul_right, real_inner_smul_right,
       hf 5 4 1 (by decide) (by decide), hf 5 5 1 (by decide) (by decide)]
     ring
-  have hv : v ≠ 0 := by
-    intro he
-    have hp : 0 < ⟪F.N 1, v⟫ := hc.1 1 (by decide)
-    rw [he, inner_zero_right] at hp
-    exact (lt_irrefl 0) hp
-  rw [← real_inner_comm, inner_sub_left, sub_pos] at h21
-  have hcase' : LexLt3 (⟪x 6, v⟫, ⟪x 6, tilt⟫, ⟪x 6, (0 : ℝ³)⟫)
-      (⟪x 3, v⟫, ⟪x 3, tilt⟫, ⟪x 3, (0 : ℝ³)⟫) ∨ ⟪x 2, v⟫ < ⟪x 3, v⟫ := by
-    simpa only [inner_zero_right] using hcase
   refine lexAny_of_clauses F (by decide) (c := chamberQOtherRim) (by decide)
     (U := {0, 1, 2, 3, 5, 8}) (Dn := {4, 6, 7}) (by decide) v tilt 0 ?_ ?_ ?_
   · intro i hi
@@ -78,38 +68,63 @@ private theorem lexAny_of_chamberQOther_cases (N : NF29 x) (hc : ChamberQOtherCe
       exact Or.inl (hc.1 i hm)
   · intro i hi
     exact Or.inl (neg_pos.mpr (hc.2.1 i hi))
-  · obtain ⟨_, _, f0123, f0124, f0134, f0234, f1234⟩ := hc
-    refine clauses_five (p := fun i => x (chamberQOtherRim i)) ?_ ?_
-      ?_ (lexClause_of_frontOf hv f0124) ?_ (lexClause_of_frontOf hv f0134)
-      ?_ (lexClause_of_frontOf hv f0234) ?_ (lexClause_of_frontOf hv f1234)
-    · rcases f0123 with h | h
-      · exact lexClause_of_frontOf hv h
-      · apply lexClause_of_notM
-        intro hm
-        exact (not_lt_of_ge hm.1) h21
-    · rcases f0123 with h | h
-      · rcases hcase' with hlex | h23
-        · exact Or.inr (Or.inr (Or.inr hlex))
-        · apply lexClause_of_notM
-          intro hm
-          exact (not_lt_of_ge hm.2.2.1) h23
-      · exact lexClause_of_frontOf hv h
+  · exact h
+
+/-- If both indicated depth pairs increase, the second tilt is a lex leaf. -/
+private theorem lexAny_of_chamberQOther_cases (N : NF29 x) (hc : ChamberQOtherCell N)
+    (tilt : ℝ³)
+    (htilt0 : 0 < ⟪(s0x_fac29 N.facets).N 0, tilt⟫)
+    (htilt5 : 0 < ⟪(s0x_fac29 N.facets).N 5, tilt⟫)
+    (h21 : 0 < ⟪chamberQView N, x 2 - x 1⟫)
+    (hcase : LexLt3 (⟪x 6, chamberQView N⟫, ⟪x 6, tilt⟫, 0)
+      (⟪x 3, chamberQView N⟫, ⟪x 3, tilt⟫, 0) ∨
+        ⟪x 2, chamberQView N⟫ < ⟪x 3, chamberQView N⟫) : LexAny29 (s0x_fac29 N.facets) := by
+  let F := s0x_fac29 N.facets
+  let v := chamberQView N
+  have hv : v ≠ 0 := by
+    intro he
+    have hp : 0 < ⟪F.N 1, v⟫ := hc.1 1 (by decide)
+    rw [he, inner_zero_right] at hp
+    exact (lt_irrefl 0) hp
+  rw [← real_inner_comm, inner_sub_left, sub_pos] at h21
+  have hcase' : LexLt3 (⟪x 6, v⟫, ⟪x 6, tilt⟫, ⟪x 6, (0 : ℝ³)⟫)
+      (⟪x 3, v⟫, ⟪x 3, tilt⟫, ⟪x 3, (0 : ℝ³)⟫) ∨ ⟪x 2, v⟫ < ⟪x 3, v⟫ := by
+    simpa only [inner_zero_right] using hcase
+  apply chamberQOther_of_clauses N hc tilt htilt0 htilt5
+  obtain ⟨_, _, f0123, f0124, f0134, f0234, f1234⟩ := hc
+  refine clauses_five (p := fun i => x (chamberQOtherRim i)) ?_ ?_
+    ?_ (lexClause_of_frontOf hv f0124) ?_ (lexClause_of_frontOf hv f0134)
+    ?_ (lexClause_of_frontOf hv f0234) ?_ (lexClause_of_frontOf hv f1234)
+  · rcases f0123 with (h | h) | h
+    · exact lexClause_of_frontOf hv h
     · apply lexClause_of_notM
       intro hm
       exact (not_lt_of_ge hm.1) h21
+    · exact (h tilt 0).1
+  · rcases f0123 with (h | h) | h
+    · rcases hcase' with hlex | h23
+      · exact Or.inr (Or.inr (Or.inr hlex))
+      · apply lexClause_of_notM
+        intro hm
+        exact (not_lt_of_ge hm.2.2.1) h23
+    · exact lexClause_of_frontOf hv h
+    · exact (h tilt 0).2
+  · apply lexClause_of_notM
+    intro hm
+    exact (not_lt_of_ge hm.1) h21
+  · apply lexClause_of_notM
+    intro hm
+    exact (not_lt_of_ge hm.1) h21
+  · rcases hcase' with hlex | h23
+    · exact Or.inr (Or.inl hlex)
     · apply lexClause_of_notM
       intro hm
-      exact (not_lt_of_ge hm.1) h21
-    · rcases hcase' with hlex | h23
-      · exact Or.inr (Or.inl hlex)
-      · apply lexClause_of_notM
-        intro hm
-        exact (not_lt_of_ge hm.1) (h21.trans h23)
-    · rcases hcase' with hlex | h23
-      · exact Or.inr (Or.inl hlex)
-      · apply lexClause_of_notM
-        intro hm
-        exact (not_lt_of_ge hm.1) h23
+      exact (not_lt_of_ge hm.1) (h21.trans h23)
+  · rcases hcase' with hlex | h23
+    · exact Or.inr (Or.inl hlex)
+    · apply lexClause_of_notM
+      intro hm
+      exact (not_lt_of_ge hm.1) h23
 
 /-- If the two comparison rows increase at the indicated levels, the
 12364 tilt gives a lex leaf. -/
@@ -156,6 +171,44 @@ theorem lexAny_of_chamberQOther_between (N : NF29 x) (hc : ChamberQOtherCell N)
   apply lexAny_of_chamberQOther_cases N hc (x 1 - x 3) h0 h5 h21
   right
   rwa [← real_inner_comm, inner_sub_left, sub_neg] at h23
+
+/-- The 12364 tilt succeeds when 2 and 1 lie below vertex 4 in depth,
+with vertex 4 below 6 and the axial pair weakly increasing. -/
+theorem lexAny_of_chamberQOther_low21 (N : NF29 x) (hc : ChamberQOtherCell N)
+    (h21 : ⟪chamberQView N, x 2 - x 1⟫ ≤ 0)
+    (h14 : ⟪chamberQView N, x 1 - x 4⟫ < 0)
+    (h46 : ⟪chamberQView N, x 4 - x 6⟫ < 0)
+    (h36 : 0 ≤ ⟪chamberQView N, x 3 - x 6⟫) : LexAny29 (s0x_fac29 N.facets) := by
+  let v := chamberQView N
+  have hv : v ≠ 0 := by
+    intro hz
+    change ⟪v, x 4 - x 6⟫ < 0 at h46
+    rw [hz, inner_zero_left] at h46
+    exact (lt_irrefl 0) h46
+  rw [← real_inner_comm, inner_sub_left, sub_nonpos] at h21
+  rw [← real_inner_comm, inner_sub_left, sub_neg] at h14 h46
+  rw [← real_inner_comm, inner_sub_left, sub_nonneg] at h36
+  have h16 := h14.trans h46
+  have h13 := h16.trans_le h36
+  have h23 := h21.trans_lt h13
+  obtain ⟨h0, h5⟩ := chamberQOther_tilt_signs N
+  apply chamberQOther_of_clauses N hc (x 1 - x 3) h0 h5
+  obtain ⟨_, _, f0123, f0124, f0134, f0234, f1234⟩ := hc
+  refine clauses_five (p := fun i => x (chamberQOtherRim i)) ?_ ?_
+    ?_ (lexClause_of_frontOf hv f0124) ?_ (lexClause_of_frontOf hv f0134)
+    ?_ (lexClause_of_frontOf hv f0234) ?_ (lexClause_of_frontOf hv f1234)
+  · rcases f0123 with (h | h) | h
+    · exact lexClause_of_frontOf hv h
+    · exact lexClause_of_notM fun hm => (not_lt_of_ge hm.2.2.1) h16
+    · exact (h (x 1 - x 3) 0).1
+  · rcases f0123 with (h | h) | h
+    · exact lexClause_of_notM fun hm => (not_lt_of_ge hm.2.2.1) h23
+    · exact lexClause_of_frontOf hv h
+    · exact (h (x 1 - x 3) 0).2
+  · exact lexClause_of_notM fun hm => (not_lt_of_ge hm.2.2.1) h14
+  · exact lexClause_of_notM fun hm => (not_lt_of_ge hm.2.2.1) h14
+  · exact lexClause_of_notM fun hm => (not_lt_of_ge hm.1) h13
+  · exact lexClause_of_notM fun hm => (not_lt_of_ge hm.1) h23
 
 /-- The mixed ray has negative depth on the fourth corner edge. -/
 theorem chamberQ_depth4_neg_of_mixed (N : NF29 x) (hOB : OB6 x)

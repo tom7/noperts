@@ -105,9 +105,9 @@ theorem chamber_axial_contradiction (N : NF29 x) (h : ChamberAxialSigns N)
 /-- If all three relevant rows fail, the axial cancellation forces three
 zero inner products. The spanning identity then forces the Q view to vanish.
 This closes both transverse sectors and the wall where both mixed entries vanish. -/
-theorem lexAny_of_chamberAxialCover (N : NF29 x) (hOB : OB6 x)
+theorem lexAny_of_chamberAxialWeakCover (N : NF29 x) (hOB : OB6 x)
     (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
-    (hq : ChamberQCell N) (h : ChamberAxialCover N) : LexAny29 (s0x_fac29 N.facets) := by
+    (hq : ChamberQWeakCell N) (h : ChamberAxialCover N) : LexAny29 (s0x_fac29 N.facets) := by
   obtain ⟨hs, h₄, h₅⟩ := h
   by_contra hn
   let q := chamberQView N
@@ -118,10 +118,13 @@ theorem lexAny_of_chamberAxialCover (N : NF29 x) (hOB : OB6 x)
     unfold q chamberQView
     rw [inner_neg_left, neg_nonpos, crossingDirection015023 N]
     exact crossed015023_nonneg N hband hs.1
-  have hD : 0 ≤ ⟪q, x 2 - x 3⟫ := chamberQ_row_of_not_lexAny N hq hn
+  have hrows := chamberQ_weak_rows_of_not_lexAny N hq hn
+  have hD : 0 ≤ ⟪q, x 2 - x 3⟫ := by
+    rw [← real_inner_comm, inner_sub_left, sub_nonneg]
+    exact hrows.2.2.1
   have hV : 0 ≤ ⟪q, x 5 - x 1⟫ := by
     rw [← real_inner_comm, inner_sub_left, sub_nonneg]
-    exact (chamberQ_rows_of_not_lexAny N hq hn).2.1
+    exact hrows.2.1
   have hE : ⟪q, x 3 - x 6⟫ ≤ 0 := by
     have hcoords := congrArg (fun z : ℝ³ => ⟪z, x 3 - x 6⟫) (chamberQ_scaled_coordinates N)
     rw [real_inner_smul_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
@@ -137,6 +140,14 @@ theorem lexAny_of_chamberAxialCover (N : NF29 x) (hOB : OB6 x)
     rw [hz, inner_zero_right] at hp
     exact (lt_irrefl 0) hp
   exact chamber_axial_contradiction N hs hqne hu hD hV hE
+
+theorem lexAny_of_chamberAxialCover (N : NF29 x) (hOB : OB6 x)
+    (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
+    (hq : ChamberQCell N) (h : ChamberAxialCover N) : LexAny29 (s0x_fac29 N.facets) :=
+  lexAny_of_chamberAxialWeakCover N hOB hc hf
+    ⟨hq.1, fun i hi => hq.2.1 i (by
+      simp only [mem_insert, mem_singleton] at hi ⊢
+      tauto), (hq.2.1 8 (by decide)).le, hq.2.2⟩ h
 
 /-- The residue after the full two-view axial cover on its shape subregion. -/
 def Hole29R16 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=

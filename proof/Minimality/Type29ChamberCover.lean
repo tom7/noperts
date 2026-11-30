@@ -30,7 +30,16 @@ def ChamberQCell (N : NF29 x) : Prop :=
   (∀ i ∈ ({4, 6, 7, 8} : Finset (Fin 9)), ⟪F.N i, v⟫ < 0) ∧
   FrontOf (x 2) (x 5) (x 1) (x 3) v
 
-theorem chamberQ_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQCell N)
+/-- The four-rim chamber including the wall of facet 356. The tilt
+towards vertex 2 already puts facet 356 on the negative side. -/
+def ChamberQWeakCell (N : NF29 x) : Prop :=
+  let F := s0x_fac29 N.facets
+  let v := chamberQView N
+  (∀ i ∈ ({1, 2, 3} : Finset (Fin 9)), 0 < ⟪F.N i, v⟫) ∧
+  (∀ i ∈ ({4, 6, 7} : Finset (Fin 9)), ⟪F.N i, v⟫ < 0) ∧
+  ⟪F.N 8, v⟫ ≤ 0 ∧ FrontOf (x 2) (x 5) (x 1) (x 3) v
+
+theorem chamberQ_weak_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQWeakCell N)
     (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
     let v := chamberQView N
     ⟪x 1, v⟫ ≤ ⟪x 2, v⟫ ∧ ⟪x 1, v⟫ ≤ ⟪x 5, v⟫ ∧
@@ -81,12 +90,31 @@ theorem chamberQ_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQCell N)
     by_cases h5 : i = 5
     · subst i
       exact Or.inr ⟨by rw [hz5, neg_zero], Or.inl (neg_pos.mpr htilt5)⟩
-    · have hm : i ∈ ({4, 6, 7, 8} : Finset (Fin 9)) := by
-        simp only [mem_insert, mem_singleton] at hi ⊢
-        tauto
-      exact Or.inl (neg_pos.mpr (hc.2.1 i hm))
-  · exact clauses_four (p := fun i => x (chamberQRim i)) (lexClause_of_frontOf hv hc.2.2)
+    · by_cases h8 : i = 8
+      · subst i
+        rcases lt_or_eq_of_le hc.2.2.1 with hl | he
+        · exact Or.inl (neg_pos.mpr hl)
+        · have htilt8 : ⟪F.N 8, tilt⟫ < 0 := by
+            change ⟪F.N 8, x 2 - x 5⟫ < 0
+            rw [← F.hN 8, F.zero 8 5 (by decide), sub_zero]
+            exact F.neg 8 2 (by decide)
+          exact Or.inr ⟨by rw [he, neg_zero], Or.inl (neg_pos.mpr htilt8)⟩
+      · have hm : i ∈ ({4, 6, 7} : Finset (Fin 9)) := by
+          simp only [mem_insert, mem_singleton] at hi ⊢
+          tauto
+        exact Or.inl (neg_pos.mpr (hc.2.1 i hm))
+  · exact clauses_four (p := fun i => x (chamberQRim i)) (lexClause_of_frontOf hv hc.2.2.2)
       (lexClause_of_notM h)
+
+theorem chamberQ_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQCell N)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+    let v := chamberQView N
+    ⟪x 1, v⟫ ≤ ⟪x 2, v⟫ ∧ ⟪x 1, v⟫ ≤ ⟪x 5, v⟫ ∧
+      ⟪x 3, v⟫ ≤ ⟪x 2, v⟫ ∧ ⟪x 3, v⟫ ≤ ⟪x 5, v⟫ :=
+  chamberQ_weak_rows_of_not_lexAny N
+    ⟨hc.1, fun i hi => hc.2.1 i (by
+      simp only [mem_insert, mem_singleton] at hi ⊢
+      tauto), (hc.2.1 8 (by decide)).le, hc.2.2⟩ hn
 
 theorem chamberQ_row_of_not_lexAny (N : NF29 x) (hc : ChamberQCell N)
     (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :

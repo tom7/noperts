@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29ChamberCover
+public import Minimality.Type29ChamberQuartet
 
 @[expose] public section
 
@@ -25,7 +25,7 @@ def ChamberQFiveCell (N : NF29 x) : Prop :=
   let v := chamberQView N
   (∀ i ∈ ({1, 2, 3, 8} : Finset (Fin 9)), 0 < ⟪F.N i, v⟫) ∧
   (∀ i ∈ ({4, 6, 7} : Finset (Fin 9)), ⟪F.N i, v⟫ < 0) ∧
-  (FrontOf (x 2) (x 6) (x 1) (x 3) v ∨ FrontOf (x 1) (x 3) (x 2) (x 6) v) ∧
+  ChamberQuartet1236 N ∧
   FrontOf (x 2) (x 5) (x 1) (x 3) v ∧
   FrontOf (x 2) (x 5) (x 1) (x 6) v ∧
   FrontOf (x 3) (x 5) (x 1) (x 6) v ∧
@@ -119,16 +119,18 @@ theorem chamberQFive_rows_of_lexDepth (N : NF29 x) (hc : ChamberQFiveCell N)
     refine clauses_five (p := fun i => x (chamberQFiveRim i)) ?_ ?_
       (lexClause_of_frontOf hv f0124) ?_ (lexClause_of_frontOf hv f0134) ?_
       (lexClause_of_frontOf hv f0234) ?_ (lexClause_of_frontOf hv f1234) ?_
-    · rcases f0123 with h | h
+    · rcases f0123 with (h | h) | h
       · exact lexClause_of_frontOf hv h
       · exact Or.inr (Or.inr (Or.inr hlex))
-    · rcases f0123 with h | h
+      · exact (h tilt 0).1
+    · rcases f0123 with (h | h) | h
       · apply lexClause_of_notM
         intro hm
         rcases hbad with hb | hb
         · exact (not_lt_of_ge hm.2.2.1) hb
         · exact (not_lt_of_ge hm.2.1) (hP.trans hb)
       · exact lexClause_of_frontOf hv h
+      · exact (h tilt 0).2
     · apply lexClause_of_notM
       intro hm
       rcases hbad with hb | hb
@@ -197,16 +199,18 @@ theorem lexAny_of_chamberQFive_tie51 (N : NF29 x) (hc : ChamberQFiveCell N)
   refine clauses_five (p := fun i => x (chamberQFiveRim i)) ?_ ?_
     (lexClause_of_frontOf hv f0124) ?_ (lexClause_of_frontOf hv f0134) ?_
     (lexClause_of_frontOf hv f0234) ?_ (lexClause_of_frontOf hv f1234) ?_
-  · rcases f0123 with h | h
+  · rcases f0123 with (h | h) | h
     · exact lexClause_of_frontOf hv h
     · apply lexClause_of_notM
       intro hm
       exact (not_lt_of_ge hm.1) h21
-  · rcases f0123 with h | h
+    · exact (h (x 2 - x 5) 0).1
+  · rcases f0123 with (h | h) | h
     · apply lexClause_of_notM
       intro hm
       exact (not_lt_of_ge hm.2.1) h61
     · exact lexClause_of_frontOf hv h
+    · exact (h (x 2 - x 5) 0).2
   · apply lexClause_of_notM
     intro hm
     exact (not_lt_of_ge hm.2.1) h51
