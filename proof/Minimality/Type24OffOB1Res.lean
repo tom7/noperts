@@ -660,6 +660,15 @@ def J0LeftT {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (S2 S2adj Mid : Prop)
 
 def ResJ0aT {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s : ℝ) : Prop :=
   ResJ0a F s ∧ J0LeftT F (Q45S2LocusJ0_e5 x) (Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (J0MidLex x (x 5 - x 0) (x 4 - x 0))
+/-- `ResJ0aT` without the `¬ Q45S4LocusJ0 F` conjunct (which is not `pi24`-symmetric and is never used by the
+SpineA5 chain). -/
+def ResJ0aW {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s : ℝ) : Prop :=
+  ResJ0a F s ∧ (Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0) ∨
+    (¬ Q45S2LocusJ0_e5 x ∧ ¬ J0PairOff F ∧ J0MidLex x (x 5 - x 0) (x 4 - x 0)))
+
+theorem ResJ0aT.toW {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s : ℝ} (h : ResJ0aT F s) : ResJ0aW F s :=
+  ⟨h.1, h.2.elim Or.inl fun ⟨a, b, _, d⟩ => Or.inr ⟨a, b, d⟩⟩
+
 def ResJ0bT {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s : ℝ) : Prop :=
   ResJ0b F s ∧ J0LeftT F (Q45S2LocusJ0_e34 x) (Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0)) (J0MidLex x (x 3 - x 4) (x 4 - x 0))
 def ResJ0cT {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : ℝ) : Prop :=

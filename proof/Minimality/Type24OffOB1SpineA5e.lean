@@ -178,7 +178,7 @@ theorem spa5_235_geom (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
 `⟪N0, d⟫ ≥ 0`, `L_up : z0 < z4 ∨ z0 < z1` and `ZP : ⟪x5 - x1, d⟫ > 0` (explicit hypotheses, not derived) give the lex
 cell `Gen.LexAny F`.  `d = x3 - x6`; the rim `RobUni` is discharged from `z4 < z3` (`spa5_z43_geom`), N14 (from `L_up`),
 N02 and N24 (from P1, `spa5_P1_geom`). -/
-theorem spa5_v1_up_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_v1_up_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t)
@@ -198,7 +198,7 @@ theorem spa5_v1_up_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
 
 /-- **V1, DN, from the locus**: `⟪N0, d⟫ < 0` and `L_dn : z0 < z2 ∨ z0 < z4 ∨ z3 < z2` (plane letters) give
 `Gen.LexAny F` (clause B from `z4 < z3`). -/
-theorem spa5_v1_dn_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_v1_dn_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t)

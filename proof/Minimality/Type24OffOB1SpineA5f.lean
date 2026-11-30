@@ -153,7 +153,7 @@ theorem spa5_cramer {e4 e5 e6 v : ℝ³} (hK : det3 e4 e5 e6 ≠ 0) :
   linarith
 
 set_option maxHeartbeats 1000000 in
-theorem spa5_v1_up_geom' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_v1_up_geom' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t)

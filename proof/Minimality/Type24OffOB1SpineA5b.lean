@@ -111,11 +111,11 @@ theorem spa5_ab {c q α β w : ℝ} (hc : 0 ≤ c) (hcq : c ≤ q) (hq : 0 < q) 
 
 /-- **`spa5_beta_ge_one'`**: on `ResJ0aT` off adjacent S2, with `¬ J0TiltOK` and the decomposition
 `x 2 - x 6 = α e4 + β e5`: `α < -1` and `1 ≤ β` (no hypothesis on `α`; `Mid` comes from `J0LeftT`). -/
-theorem spa5_beta_ge_one' {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
+theorem spa5_beta_ge_one' {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0))
     {α β : ℝ} (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) : α < -1 ∧ 1 ≤ β := by
   have hMid : J0MidLex x (x 5 - x 0) (x 4 - x 0) := by
-    rcases hT.2 with h | ⟨-, -, -, hMid⟩
+    rcases hT.2 with h | ⟨-, -, hMid⟩
     · exact absurd h hn
     · exact hMid
   have h6 := hT.1.2.2.1
@@ -156,7 +156,7 @@ theorem spa5_beta_ge_one' {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
 theorem Cut_S3_a' {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hF : ResJ0aF F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) (hβ : β < 1) : False := by
-  have := (spa5_beta_ge_one' hF.1.1.1 hn hF.1.1.2 hd).2
+  have := (spa5_beta_ge_one' hF.1.1.1.toW hn hF.1.1.2 hd).2
   linarith
 
 end Minimality.T24.OSpec

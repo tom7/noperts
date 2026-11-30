@@ -202,11 +202,11 @@ theorem spa5_U1_vec {n e4 e5 p : ℝ³} {α β : ℝ} (h4 : ⟪n, e4⟫ = 0) (h5
 
 /-- The first-level letters of `Mid` (forward chain `6 < 4 < 5 < 2` along `e5`, strict for `6 4` as a lex order)
 and `¬ J0PairOff`, from `ResJ0aT` off adjacent S2. -/
-theorem spa5_mid_fwd {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
+theorem spa5_mid_fwd {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) :
     ¬ J0PairOff F ∧ LexLt2 x (x 5 - x 0) (x 4 - x 0) 6 4 ∧ 0 ≤ ⟪x 5 - x 4, x 5 - x 0⟫ ∧
       0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫ ∧ 0 < ⟪x 5 - x 0, x 5 - x 0⟫ := by
-  obtain ⟨-, hnp, -, hMid⟩ : ¬ Q45S2LocusJ0_e5 x ∧ ¬ J0PairOff F ∧ ¬ Q45S4LocusJ0 F ∧
+  obtain ⟨-, hnp, hMid⟩ : ¬ Q45S2LocusJ0_e5 x ∧ ¬ J0PairOff F ∧
       J0MidLex x (x 5 - x 0) (x 4 - x 0) := by
     rcases hT.2 with h | h
     · exact absurd h hn
@@ -231,7 +231,7 @@ theorem spa5_mid_fwd {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
 
 /-- **`spa5_U1_geom`**: on `ResJ0aT` off adjacent S2 (so `¬ J0PairOff`) with `x 2 - x 6 = α e4 + β e5`:
 `⟪x 5 - x 4, x 6 - x 4⟫ < 0`.  (`¬ J0TiltOK` is not needed.) -/
-theorem spa5_U1_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
+theorem spa5_U1_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) : ⟪x 5 - x 4, x 6 - x 4⟫ < 0 := by
   obtain ⟨hPO, hm, h45, h25, hq⟩ := spa5_mid_fwd hT hn
@@ -284,7 +284,7 @@ theorem spa5_z43_vec {e4 e5 p : ℝ³} {s t : ℝ} (hs : s ≤ 1) (hst : 1 < s +
   rw [inner_add_right]; linarith
 
 /-- `z4 < z3` along `x 3 - x 6` (`x 3 - x 0 = s e4 + t e5`, `0 < t`, `1 < s + t`; `s ≤ 1` is in `ResJ0a`). -/
-theorem spa5_z43_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_z43_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -389,7 +389,7 @@ theorem spa5_L025 (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs : s ≤ 1) (hα
 /-- **V1 from the locus.**  `ResJ0aT` off adjacent S2 with `¬ J0TiltOK`, the S3 decomposition and `x 3 - x 0 = s e4 + t e5`:
 the 025 letter holds, so V1 is a lex cell as soon as the rim `RobUni` letters (level-1 depths along `x 3 - x 6`) hold.
 The rim hypotheses are explicit (not derived; spec section 2). -/
-theorem spa5_v1_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_v1_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))

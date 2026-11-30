@@ -242,7 +242,7 @@ set_option maxHeartbeats 1000000 in
 (see LEAN-REPORT SPINEA5M): `hL4` (strict not-L atom `z4 < z0`), `hS` (not weakly sepA in the plane letters
 `E v = ⟪x4 - x0, x v - x0⟫`), `h126` (126 up along `x0 - x4`, i.e. `a4 > 1`), `ht1 : t ≠ 1`, and for `t < 1` the
 crossing `hX` (segments `[4,5]` and `[6,2]` meet). -/
-theorem spa5_v3a_notL_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_v3a_notL_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (ht1 : t ≠ 1)

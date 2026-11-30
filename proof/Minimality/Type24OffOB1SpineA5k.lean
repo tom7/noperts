@@ -93,7 +93,7 @@ theorem spa5p_c1_le {F : S0xFac 9 s0x_S24 x} {s t α β a b c1 : ℝ}
   push Not at hc
   nlinarith [mul_pos (sub_pos.2 hc) (show 0 < oblX0 x 3 + oblX2 x 3 + oblX6 x 3 - 1 by linarith)]
 
-theorem spa5_v3a_notL_geom' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_v3a_notL_geom' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (ht1 : t ≠ 1)
@@ -176,7 +176,7 @@ theorem spa5_v3a_notL_geom' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F
 
 
 /-- E cell without the hypothesis `c1 ≤ 1`.  `c1 ≤ 1` is derived (`spa5p_c1_le`) from `a4, a5 ≥ 1` and `ω3 > 0`. -/
-theorem spa5_E_cell' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_E_cell' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t) {a b c1 : ℝ}
@@ -191,7 +191,7 @@ theorem spa5_E_cell' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
   exact spa5_E_cell hT hn hNT hd hdec ht hst hx1 (spa5p_c1_le (F := F) hd hdec hs ht h4 h5 hω hx1) hm hm1 hX hwB hTn
 
 /-- Em cell without the hypothesis `c1 ≤ 1`.  `c1 ≤ 1` is derived (`spa5p_c1_le`) from `a4, a5 ≥ 1` and `ω3 > 0`. -/
-theorem spa5_Em_cell' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_Em_cell' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t) {a b c1 : ℝ}

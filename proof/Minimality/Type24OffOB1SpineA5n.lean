@@ -208,7 +208,7 @@ theorem spa5r_negg (F : S0xFac 9 s0x_S24 x) (i : Fin 9) (j k : Fin 7) (hj : j �
   rw [F.inner_sub, F.zero i k hk]; linarith [F.neg i j hj]
 
 /-- `c = ⟪e4, e5⟫ >= 0` (the argument of `spa5o_z21_geom`). -/
-theorem spa5r_c_nonneg {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
+theorem spa5r_c_nonneg {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) : 0 ≤ ⟪x 4 - x 0, x 5 - x 0⟫ := by
   obtain ⟨u, v, hu, ha, hb, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
@@ -228,7 +228,7 @@ theorem spa5r_c_nonneg {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
 
 
 /-- Facet 012 is `+` at level 1: `0 < ⟪N012, MD⟫`. -/
-theorem spa5r_N0_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5r_N0_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -266,7 +266,7 @@ theorem spa5r_N0_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
 
 
 
-theorem spa5r_N2_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5r_N2_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -301,7 +301,7 @@ theorem spa5r_N2_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
     linear_combination id
   exact spa5r_pos_of_neg_neg (by norm_num) (mul_neg_of_neg_of_pos hY (mul_pos_of_neg_of_neg hN (by linarith))) key
 
-theorem spa5r_N1_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5r_N1_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -337,7 +337,7 @@ theorem spa5r_N1_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
     linear_combination id
   exact spa5r_scale (by nlinarith [mul_pos_of_neg_of_neg hY hN]) key
 
-theorem spa5r_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5r_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -372,7 +372,7 @@ theorem spa5r_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
     linear_combination (-1 : ℝ) * id
   exact spa5r_scale (by nlinarith [mul_pos_of_neg_of_neg hY hN]) key
 
-theorem spa5r_N6_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5r_N6_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -419,7 +419,7 @@ theorem spa5r_N6_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
     linear_combination (-1 : ℝ) * id
   exact spa5r_scale (by nlinarith [mul_pos_of_neg_of_neg hY hN]) key
 
-theorem spa5r_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5r_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -461,7 +461,7 @@ theorem spa5r_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
   exact spa5r_neg_of_pos_neg (by nlinarith) (mul_neg_of_neg_of_pos hY (mul_pos_of_neg_of_neg hN (by linarith))) key
 
 
-theorem spa5r_N8_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5r_N8_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -509,7 +509,7 @@ theorem spa5r_N8_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
   rw [← hz2] at key
   exact spa5r_neg_of_pos_neg ht (mul_neg_of_neg_of_pos hY (mul_pos_of_neg_of_neg hN hz')) key
 
-theorem spa5r_N5_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5r_N5_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -677,7 +677,7 @@ theorem spa5r_notall0 {N w N3 : ℝ³} {Dt : ℝ} (hN : N ≠ 0) (hDt : Dt ≠ 0
 
 set_option maxHeartbeats 4000000 in
 /-- The full cell: view `D'` (gate false) / `D` (gate true) closed through `spa5r_cover`. -/
-theorem spa5r_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5r_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t) {a b c1 : ℝ}

@@ -103,7 +103,7 @@ theorem spa5_u_vec {n e4 e5 p : ℝ³} {α β : ℝ} (h4 : ⟪n, e4⟫ = 0) (h5 
     (by linarith) hs ha hb hx, ha, hb⟩
 
 /-- Geometric `u > 1` with the decomposition of `⟪e4, x6 - x0⟫`, `⟪e5, x6 - x0⟫`. -/
-theorem spa5_u_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
+theorem spa5_u_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) :
     ∃ u v : ℝ, 1 < u ∧ ⟪x 4 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 4 - x 0⟫ + v * ⟪x 4 - x 0, x 5 - x 0⟫ ∧
@@ -137,7 +137,7 @@ theorem spa5_u_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
   exact hlt
 
 /-- Task 3: `z6 < z2` along `x 3 - x 6` from `α < 0`, the Mid chain and `u > 1` (derived). -/
-theorem spa5_w_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_w_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hα : α < 0) (ht : 0 < t) (hst : 1 < s + t) :
@@ -184,7 +184,7 @@ theorem spa5_w_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
   linarith
 
 /-- Task 4: `spa5_v1_up_geom'` with `hw`, `hB` derived (no extra hypotheses; `hw`/`hB` dropped). -/
-theorem spa5_v1_up_geom'' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_v1_up_geom'' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t)

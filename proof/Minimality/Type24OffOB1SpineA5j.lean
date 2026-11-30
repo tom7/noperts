@@ -117,7 +117,7 @@ example : True := by
 /-! ### Geometric forms (plane frame `e4 = x4 - x0`, `e5 = x5 - x0`, `w = x2 - x6 = α e4 + β e5`) -/
 
 /-- Context: `u v` of `spa5_u_geom`, Mid facts, Gram positivity, `α < -1`, `1 ≤ β`. -/
-theorem spa5n_ctx {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
+theorem spa5n_ctx {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) :
     ∃ u v : ℝ, 1 < u ∧ ⟪x 4 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 4 - x 0⟫ + v * ⟪x 4 - x 0, x 5 - x 0⟫ ∧
@@ -148,7 +148,7 @@ theorem spa5n_inner_w {e4 e5 y : ℝ³} {α β : ℝ} :
   rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
 
 /-- Atom `6 < 5` of E: `⟪x6, w⟫ < ⟪x5, w⟫` for `w = x2 - x6` (strict `wB > 0`). -/
-theorem spa5n_w65_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
+theorem spa5n_w65_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hwB : 0 < ⟪x 5 - x 0, x 2 - x 6⟫) : ⟪x 6, x 2 - x 6⟫ < ⟪x 5, x 2 - x 6⟫ := by
@@ -172,7 +172,7 @@ theorem spa5n_w65_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
   nlinarith [key]
 
 /-- Atom `3 < 4` of Em: `⟪x4, w⟫ < ⟪x3, w⟫`. -/
-theorem spa5n_w34_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5n_w34_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hst : 1 < s + t)
@@ -217,7 +217,7 @@ theorem spa5n_cross_vec {e4 e5 e6 n : ℝ³} {α β u v lam mu h : ℝ}
 
 /-- Crossing in the `w` direction (D4) from the in-plane crossing of `[4,5]` and `[6,2]`
 (`x6 - x0 + lam w = (1-mu) e4 + mu e5 + h N3`), for the `u v` of `spa5_u_geom`. -/
-theorem spa5n_Tq_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
+theorem spa5n_Tq_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) {lam mu h u v : ℝ}
     (ha : ⟪x 4 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 4 - x 0⟫ + v * ⟪x 4 - x 0, x 5 - x 0⟫)
@@ -236,7 +236,7 @@ theorem spa5n_Tq_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
   exact spa5n_Tq hm hm1 (by linarith) (by nlinarith [e1, e2])
 
 /-- Atom `2 < 0` of Em: `⟪x0, w⟫ < ⟪x2, w⟫` (needs the crossing and strict `wB > 0`). -/
-theorem spa5n_w20_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
+theorem spa5n_w20_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) {lam mu h : ℝ}
     (hm : 0 ≤ mu) (hm1 : mu ≤ 1)
@@ -322,7 +322,7 @@ theorem spa5n_dih_id {e4 e5 e6 N N3 : ℝ³} {α β a b k u v : ℝ}
 
 
 /-- The frame `x1 - x0 = a e4 + b e5 + c1 e6` and its sign facts (the `spa5_abc` block of `spa5_v1_up_geom'`). -/
-theorem spa5n_frame1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5n_frame1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -398,7 +398,7 @@ theorem spa5n_dih_geom {F : S0xFac 9 s0x_S24 x} {i : Fin 9} {y : ℝ³} {α β a
 set_option maxHeartbeats 1000000 in
 /-- Dihedral letter `⟪N126, N3⟫ < 0` (facet 5).  Extra hypotheses: the frame `x1 - x0 = a e4 + b e5 + c1 e6`
 (`spa5_cramer`), `c1 ≤ 1` (D5, not derived here), the in-plane crossing of `[4,5]` and `[6,2]`. -/
-theorem spa5n_N126_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5n_N126_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -437,7 +437,7 @@ theorem spa5n_N126_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
 
 set_option maxHeartbeats 1000000 in
 /-- Dihedral letter `⟪N236, N3⟫ < 0` (facet 7).  Extra hypotheses: the in-plane crossing of `[4,5]` and `[6,2]`. -/
-theorem spa5n_N236_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5n_N236_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
@@ -477,7 +477,7 @@ theorem spa5n_N236_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
 
 
 /-- `u ≤ A = -α` in geometric form (D7), for the `u v` of `spa5_u_geom`. -/
-theorem spa5n_ule_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
+theorem spa5n_ule_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) {lam mu h u v : ℝ}
     (ha : ⟪x 4 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 4 - x 0⟫ + v * ⟪x 4 - x 0, x 5 - x 0⟫)
@@ -504,7 +504,7 @@ theorem spa5n_ule_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
     hT2 (by nlinarith) (by nlinarith)
 
 /-- Atom `2 < 1` of Em (D9): `⟪x1, w⟫ < ⟪x2, w⟫` from `z21e5 = ⟪x2 - x1, e5⟫ > 0`, `c1 ≤ 1`, `x1` frame. -/
-theorem spa5n_w21_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5n_w21_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -572,7 +572,7 @@ set_option maxHeartbeats 1000000 in
 /-- **E cell** (`T < 0`): `Gen.LexAny F` by the view `E = (x2 - x6, -N3, x0 - x4)`, rim `0 1 6 3 5`.
 Extra hypotheses beyond `spa5_v1_up_geom''` (minus `hUP`, `hL`): the frame `a b c1` of `x1`, `c1 ≤ 1` (D5),
 the in-plane crossing, strict `wB > 0`, `T < 0`. -/
-theorem spa5_E_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_E_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t) {a b c1 : ℝ}
@@ -600,7 +600,7 @@ theorem spa5_E_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
 set_option maxHeartbeats 1000000 in
 /-- **Em cell** (`T > 0`): view `Em = (x6 - x2, -N3, x0 - x5)`, rim `0 1 2 3 4`.  Extra: as `spa5_E_cell` with `T > 0`
 and the open letter `z21e5 = ⟪x2 - x1, e5⟫ > 0`. -/
-theorem spa5_Em_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_Em_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t) {a b c1 : ℝ}

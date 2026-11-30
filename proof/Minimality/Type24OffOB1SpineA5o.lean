@@ -143,7 +143,7 @@ theorem spa5w_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x) : Gen.LexAny F := by
   obtain ⟨⟨α, β, hd⟩, ⟨a, b, c1, hx1⟩, hX⟩ := spa5w_letters hT hn
   obtain ⟨lam, mu, h, hm, hm1, hX'⟩ := hX hd
-  exact spa5r_cell hT hn hNT hd hdec ht hst hx1 h4 h5 hω hm hm1 hX'
+  exact spa5r_cell hT.toW hn hNT hd hdec ht hst hx1 h4 h5 hω hm hm1 hX'
 
 /-- The same for the residue `ResJ0aU` (the J0 tilt already failing). -/
 theorem spa5w_resJ0aU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0aU F s)

@@ -470,6 +470,7 @@ import Minimality.Type24OffOB1SpineA5o
 import Minimality.Type24OffOB1B1TX2b
 import Minimality.Type24OffOB1B1TX2w
 import Minimality.Type24OffOB1Off03Tie
+import Minimality.Type24OffOB1SpineA5p
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5651,6 +5652,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.spa5_rob0
 #assert_standard_axioms Minimality.T24.OSpec.ResJ0aF_of_S3_tilt
 #assert_standard_axioms Minimality.T24.OSpec.ResJ0aT_tilt_of_aff
+#assert_standard_axioms Minimality.T24.OSpec.ResJ0aT.toW
 #assert_standard_axioms Minimality.T24.OSpec.Cut_S3_a
 #assert_standard_axioms Minimality.T24.OSpec.spa5_kJ
 #assert_standard_axioms Minimality.T24.OSpec.spa5_split_det3
@@ -5867,6 +5869,18 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.spa5w_letters
 #assert_standard_axioms Minimality.T24.OSpec.spa5w_resJ0aU
 #assert_standard_axioms Minimality.T24.OSpec.spa5w_resJ0aF
+#assert_standard_axioms Minimality.T24.OSpec.spa5w_resJ0cU
+#assert_standard_axioms Minimality.T24.OSpec.spa5w_resJ0cF
+#assert_standard_axioms Minimality.T24.OSpec.robUniLex_reflect
+#assert_standard_axioms Minimality.T24.OSpec.robUniLex_reflect'
+#assert_standard_axioms Minimality.T24.OSpec.cross_tri
+#assert_standard_axioms Minimality.T24.OSpec.q_comp
+#assert_standard_axioms Minimality.T24.OSpec.s2_mirror
+#assert_standard_axioms Minimality.T24.OSpec.adj_mirror
+#assert_standard_axioms Minimality.T24.OSpec.pairOff_mirror
+#assert_standard_axioms Minimality.T24.OSpec.tilt_mirror
+#assert_standard_axioms Minimality.T24.OSpec.spa5w_letters'
+#assert_standard_axioms Minimality.T24.OSpec.spa5w_cell'
 #assert_standard_axioms Minimality.T24.OSpec.b1tx2_Z1w_core
 #assert_standard_axioms Minimality.T24.OSpec.b1tx2_span
 #assert_standard_axioms Minimality.T24.OSpec.b1tx2_e5dec

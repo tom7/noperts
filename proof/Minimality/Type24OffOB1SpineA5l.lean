@@ -50,13 +50,13 @@ theorem spa5o_z21 {a b c1 al be c q k : ℝ} (hbe : 0 < be) (hc1 : c1 ≤ 1)
   exact pos_of_mul_pos_right this hbe.le |>.trans_le le_rfl
 
 /-- Geometric `wB > 0` on the `ResJ0aT` context. -/
-theorem spa5o_wB_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
+theorem spa5o_wB_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) : 0 < ⟪x 5 - x 0, x 2 - x 6⟫ := by
   obtain ⟨u, v, hu, ha, hb, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
   obtain ⟨-, hL64, h45, h25, -⟩ := spa5_mid_fwd hT hn
   have hMid : J0MidLex x (x 5 - x 0) (x 4 - x 0) := by
-    rcases hT.2 with h | ⟨-, -, -, hMid⟩
+    rcases hT.2 with h | ⟨-, -, hMid⟩
     · exact absurd h hn
     · exact hMid
   have h6 := hT.1.2.2.1
@@ -95,7 +95,7 @@ theorem spa5o_wB_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
   exact spa5o_wB_pos hq hG hlex' hmid
 
 /-- Geometric `z21e5 > 0` in the x1 frame. -/
-theorem spa5o_z21_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5o_z21_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -142,7 +142,7 @@ theorem spa5o_z21_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
 
 
 /-- E cell without `hwB`: the strict `wB > 0` is derived (`spa5o_wB_geom`). -/
-theorem spa5_E_cell'' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_E_cell'' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t) {a b c1 : ℝ}
@@ -154,7 +154,7 @@ theorem spa5_E_cell'' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
   spa5_E_cell' hT hn hNT hd hdec ht hst hx1 h4 h5 hω hm hm1 hX (spa5o_wB_geom hT hn hNT hd) hTn
 
 /-- Em cell without `hwB` and `hz`: both derived (`spa5o_wB_geom`, `spa5o_z21_geom`). -/
-theorem spa5_Em_cell'' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aT F s)
+theorem spa5_Em_cell'' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t) {a b c1 : ℝ}

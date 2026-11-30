@@ -117,11 +117,11 @@ theorem ResJ0aF_of_S3_tilt {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hR : ResJ0a F s)
   linarith
 
 /-- The `ResJ0aT` form: off the adjacent S2 pairs, `J0LeftT` supplies `Mid`. -/
-theorem ResJ0aT_tilt_of_aff {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aT F s)
+theorem ResJ0aT_tilt_of_aff {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) (hα : α ≤ -1) (hβ : β < 1) :
     J0TiltOK F (x 5 - x 0) (x 4 - x 0) := by
-  rcases hT.2 with h | ⟨-, -, -, hMid⟩
+  rcases hT.2 with h | ⟨-, -, hMid⟩
   · exact absurd h hn
   · exact ResJ0aF_of_S3_tilt hT.1 hMid hd hα hβ
 
@@ -130,6 +130,6 @@ exist (a contradiction by design; `ResJ0aF` contains `¬ J0TiltOK`, so this need
 theorem Cut_S3_a {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hF : ResJ0aF F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) (hα : α ≤ -1) (hβ : β < 1) : False :=
-  hF.1.1.2 (ResJ0aT_tilt_of_aff hF.1.1.1 hn hd hα hβ)
+  hF.1.1.2 (ResJ0aT_tilt_of_aff hF.1.1.1.toW hn hd hα hβ)
 
 end Minimality.T24.OSpec
