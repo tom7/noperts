@@ -2,7 +2,7 @@ module
 
 public import Minimality.Type29ChamberFiveCover
 public import Minimality.Type29ChamberFacings
-public import Minimality.Type29ChamberBackup
+public import Minimality.Type29Chamber234Cover
 
 @[expose] public section
 
@@ -80,5 +80,22 @@ theorem type29_rupert_or_holeR21 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (h
       exact hstrict (chamberEdge21Strict_of_noncoplanar N hcross he)
     · exact lt_of_not_ge fun h4 => hn (lexAny_of_chamber_nonneg_axis4 N hOB hc hf ha h02 hs h4)
     · exact chamberJointBand_of_not_lexAny N hc hf hb hn
+
+/-- The 1456 × 234 branch supplies its five-cone obstruction and constant
+Gram row, and excludes the common three-view certificate region. -/
+def Hole29R22 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
+  Hole29R21 x N ∧ (Chamber234Cell N → Chamber234Failure N ∧
+    0 ≤ chamber234Axis4 N * ⟪x 4 - x 6, x 4 - x 6⟫ +
+      N.D234 * ⟪x 4 - x 6, x 5 - x 6⟫) ∧
+  (GramCutoffCell N → FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x) →
+    ChamberBackupCell N → Chamber234Cell N → ¬ Chamber234Cover N)
+
+theorem type29_rupert_or_holeR22 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
+    IsRupert (univ.image x) ∨ Hole29R22 x N :=
+  (type29_rupert_or_holeR21 N hK1 hZ hOB).imp id fun h => by
+    have hn := (hole29_of_hole29R7 h.1.1.1.1.1.1.1.1.1.1.1).2.2.2.2.2.1
+    exact ⟨h, (fun hc => ⟨chamber234_failure_of_not_lexAny N hc hn,
+      chamber234_gram_bound_of_not_lexAny N hc hn⟩),
+      fun hc hf hb h234 hcert => hn (lexAny_of_chamber234Cover N hOB hc hf hb h234 hcert)⟩
 
 end Minimality.H29

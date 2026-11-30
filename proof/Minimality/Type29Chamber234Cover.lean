@@ -1,0 +1,218 @@
+module
+
+public import Minimality.Type29Chamber234
+public import Minimality.Type29ChamberCofactor
+
+@[expose] public section
+
+/-! Four shape certificates for the first, backup, and 234 failure cones. -/
+
+set_option autoImplicit false
+open Finset
+open scoped RealInnerProductSpace
+open Minimality.GenQuad Minimality.H21 Minimality.H29K1 Minimality.H29S
+open Minimality.NF29
+
+namespace Minimality.H29
+
+variable {x : Fin 7 → ℝ³}
+
+namespace Chamber234Cert
+
+/-- Corner coordinates of each vertex from 6, scaled by the positive S. -/
+noncomputable def scaledVertex (N : NF29 x) : Fin 7 → Fin 3 → ℝ := by
+  let S := S_sp N.s N.t
+  exact ![![S * N.h0, D035_sp N.a0 N.b0 N.h0 N.s N.t, P0_sp N.a0 N.b0 N.h0 N.s N.t],
+    ![0, N.s, N.t], ![S * N.h2, P2_sp N.a2 N.b2 N.h2 N.s N.t, N.D234],
+    ![S, 0, 0], ![0, S, 0], ![0, 0, S], ![0, 0, 0]]
+
+private theorem scaledVertex_vec (N : NF29 x) (i : Fin 7) :
+    chamberCornerVector x (scaledVertex N i) = S_sp N.s N.t • (x i - x 6) := by
+  obtain ⟨h0, h1, h2⟩ := nf29_q_coords N
+  fin_cases i
+  · change _ = S_sp N.s N.t • (x 0 - x 6)
+    rw [h0]
+    dsimp [scaledVertex, chamberCornerVector]
+    module
+  · change _ = S_sp N.s N.t • (x 1 - x 6)
+    rw [h1]
+    simp [scaledVertex, chamberCornerVector]
+  · change _ = S_sp N.s N.t • (x 2 - x 6)
+    rw [h2]
+    dsimp [scaledVertex, chamberCornerVector, D234_sp, NF29.D234]
+    module
+  all_goals
+    simp [scaledVertex, chamberCornerVector, sub_self]
+
+private theorem chamberVec_sub (a b : Fin 3 → ℝ) :
+    chamberCornerVector x (a - b) = chamberCornerVector x a - chamberCornerVector x b := by
+  dsimp [chamberCornerVector]; module
+
+private theorem chamberVec_smul (k : ℝ) (a : Fin 3 → ℝ) :
+    chamberCornerVector x (k • a) = k • chamberCornerVector x a := by
+  dsimp [chamberCornerVector]; module
+
+noncomputable def scaledEdge (N : NF29 x) (i j : Fin 7) : Fin 3 → ℝ :=
+  scaledVertex N i - scaledVertex N j
+
+private theorem scaledEdge_vec (N : NF29 x) (i j : Fin 7) :
+    chamberCornerVector x (scaledEdge N i j) = S_sp N.s N.t • (x i - x j) := by
+  rw [scaledEdge, chamberVec_sub, scaledVertex_vec, scaledVertex_vec]
+  module
+
+noncomputable def firstCoeffs (N : NF29 x) : Fin 3 → ℝ :=
+  (-N.dG) • scaledEdge N 0 1 - N.D02 • scaledEdge N 5 1
+
+noncomputable def backupCoeffs (N : NF29 x) : Fin 3 → ℝ :=
+  (1 - N.h2 - N.a2) • scaledEdge N 0 1 - (N.DG4 + N.b2) • scaledEdge N 5 1
+
+noncomputable def view234Coeffs (N : NF29 x) : Fin 3 → ℝ :=
+  ![0, chamber234Axis4 N, N.D234]
+
+private theorem firstCoeffs_vec (N : NF29 x) :
+    chamberCornerVector x (firstCoeffs N) = S_sp N.s N.t • N.u015_023 x := by
+  rw [firstCoeffs, chamberVec_sub, chamberVec_smul, chamberVec_smul,
+    scaledEdge_vec, scaledEdge_vec, u015023_decomp]
+  module
+
+private theorem backupCoeffs_vec (N : NF29 x) :
+    chamberCornerVector x (backupCoeffs N) = S_sp N.s N.t • chamberBackupView N := by
+  rw [backupCoeffs, chamberVec_sub, chamberVec_smul, chamberVec_smul,
+    scaledEdge_vec, scaledEdge_vec, chamberBackupView]
+  module
+
+private theorem view234Coeffs_vec (N : NF29 x) :
+    chamberCornerVector x (view234Coeffs N) = S_sp N.s N.t • chamber234View N := by
+  rw [chamber234_coordinates]
+  simp [view234Coeffs, chamberCornerVector]
+
+private noncomputable def gram (x : Fin 7 → ℝ³) : Fin 6 → ℝ :=
+  ![⟪x 3 - x 6, x 3 - x 6⟫, ⟪x 4 - x 6, x 4 - x 6⟫, ⟪x 5 - x 6, x 5 - x 6⟫,
+    ⟪x 3 - x 6, x 4 - x 6⟫, ⟪x 3 - x 6, x 5 - x 6⟫, ⟪x 4 - x 6, x 5 - x 6⟫]
+
+private noncomputable def rowEval (x : Fin 7 → ℝ³) (r : Fin 6 → ℝ) : ℝ :=
+  ∑ j, r j * gram x j
+
+private theorem rowEval_gramRow (a b : Fin 3 → ℝ) :
+    rowEval x (chamberGramRow a b) = ⟪chamberCornerVector x a, chamberCornerVector x b⟫ := by
+  simp only [rowEval, chamberCornerVector, chamberGramRow, gram, Fin.sum_univ_succ,
+    Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero,
+    inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
+    ← real_inner_comm (x 4 - x 6) (x 3 - x 6), ← real_inner_comm (x 5 - x 6) (x 3 - x 6),
+    ← real_inner_comm (x 5 - x 6) (x 4 - x 6)]
+  ring
+
+private theorem rowEval_smul (k : ℝ) (r : Fin 6 → ℝ) :
+    rowEval x (k • r) = k * rowEval x r := by
+  simp only [rowEval, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_assoc]
+
+private theorem rowEval_add (r s : Fin 6 → ℝ) :
+    rowEval x (r + s) = rowEval x r + rowEval x s := by
+  simp only [rowEval, Pi.add_apply, add_mul, Finset.sum_add_distrib]
+
+private theorem row_nonneg (N : NF29 x) (v : ℝ³) (b : Fin 3 → ℝ)
+    (hb : chamberCornerVector x b = S_sp N.s N.t • v) (i j : Fin 7)
+    (h : 0 ≤ ⟪x i - x j, v⟫) :
+    0 ≤ rowEval x (chamberGramRow (scaledEdge N i j) b) := by
+  rw [rowEval_gramRow, scaledEdge_vec, hb, real_inner_smul_left, real_inner_smul_right,
+    ← mul_assoc]
+  exact mul_nonneg (mul_self_nonneg _) h
+
+/-- The signs force strict negativity for every positive-diagonal weak obtuse Gram matrix. -/
+def StrictGramSigns (r : Fin 6 → ℝ) : Prop :=
+  (∀ j ∈ ({0, 1, 2} : Finset (Fin 6)), r j ≤ 0) ∧
+  (∃ j ∈ ({0, 1, 2} : Finset (Fin 6)), r j < 0) ∧
+  0 ≤ r 3 ∧ 0 ≤ r 4 ∧ 0 ≤ r 5
+
+private theorem rowEval_neg (N : NF29 x) (hOB : OB6 x) (r : Fin 6 → ℝ)
+    (h : StrictGramSigns r) : rowEval x r < 0 := by
+  have hp (j : Fin 6) (hj : j ∈ ({0, 1, 2} : Finset (Fin 6))) : 0 < gram x j := by
+    simp only [mem_insert, mem_singleton] at hj
+    rcases hj with rfl | rfl | rfl
+    all_goals
+      exact real_inner_self_pos.mpr (sub_ne_zero.mpr (fun he => absurd (N.inj he) (by decide)))
+  obtain ⟨hdiag, ⟨k, hk, hn⟩, h3, h4, h5⟩ := h
+  apply Finset.sum_neg'
+  · intro j _
+    fin_cases j
+    · exact mul_nonpos_of_nonpos_of_nonneg (hdiag 0 (by decide)) (hp 0 (by decide)).le
+    · exact mul_nonpos_of_nonpos_of_nonneg (hdiag 1 (by decide)) (hp 1 (by decide)).le
+    · exact mul_nonpos_of_nonpos_of_nonneg (hdiag 2 (by decide)) (hp 2 (by decide)).le
+    · exact mul_nonpos_of_nonneg_of_nonpos h3 hOB.1
+    · exact mul_nonpos_of_nonneg_of_nonpos h4 hOB.2.1
+    · exact mul_nonpos_of_nonneg_of_nonpos h5 hOB.2.2
+  · exact ⟨k, mem_univ _, mul_neg_of_neg_of_pos hn (hp k hk)⟩
+
+noncomputable def rowFirst (N : NF29 x) (i j : Fin 7) : Fin 6 → ℝ :=
+  chamberGramRow (scaledEdge N i j) (firstCoeffs N)
+noncomputable def rowBackup (N : NF29 x) (i j : Fin 7) : Fin 6 → ℝ :=
+  chamberGramRow (scaledEdge N i j) (backupCoeffs N)
+noncomputable def row234 (N : NF29 x) (i j : Fin 7) : Fin 6 → ℝ :=
+  chamberGramRow (scaledEdge N i j) (view234Coeffs N)
+
+/-- Positively combine the opposed axial slopes of the first 1−0 and backup 2−4 rows. -/
+noncomputable def axialRow (N : NF29 x) : Fin 6 → ℝ :=
+  (N.h2 * (1 - N.h2 - N.a2)) • rowFirst N 1 0 + (N.h0 * (-N.dG)) • rowBackup N 2 4
+
+/-- The shared signed combination eliminates the axial Gram entry identically. -/
+theorem axialRow_zero (N : NF29 x) : axialRow N 0 = 0 := by
+  dsimp [axialRow, rowFirst, rowBackup, chamberGramRow, scaledEdge, firstCoeffs, backupCoeffs,
+    scaledVertex]
+  ring
+
+
+def ConeSignCertificate (a b c : Fin 6 → ℝ) : Prop :=
+  ∃ u v w : ℝ, 0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ w ∧ StrictGramSigns (u • a + v • b + w • c)
+
+private theorem coneCertificate_false (N : NF29 x) (hOB : OB6 x) (a b c : Fin 6 → ℝ)
+    (h : ConeSignCertificate a b c) (ha : 0 ≤ rowEval x a)
+    (hb : 0 ≤ rowEval x b) (hc : 0 ≤ rowEval x c) : False := by
+  obtain ⟨u, v, w, hu, hv, hw, hsign⟩ := h
+  have hneg := rowEval_neg N hOB _ hsign
+  rw [rowEval_add, rowEval_add, rowEval_smul, rowEval_smul, rowEval_smul] at hneg
+  linarith only [hneg, mul_nonneg hu ha, mul_nonneg hv hb, mul_nonneg hw hc]
+
+/-- Four signed combinations of the fixed shape rows suffice for all five cones. -/
+def Chamber234Cover (N : NF29 x) : Prop :=
+  ConeSignCertificate (axialRow N) (row234 N 0 2) (rowFirst N 1 4) ∧
+  ConeSignCertificate (axialRow N) (row234 N 6 2) 0 ∧
+  ConeSignCertificate (axialRow N) (row234 N 5 0) (rowBackup N 1 4) ∧
+  ConeSignCertificate (axialRow N) (row234 N 5 2) 0
+
+theorem lexAny_of_chamber234Cover (N : NF29 x) (hOB : OB6 x)
+    (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
+    (hb : ChamberBackupCell N) (h234 : Chamber234Cell N) (h : Chamber234Cover N) :
+    LexAny29 (s0x_fac29 N.facets) := by
+  by_contra hn
+  have h1 := cone015023_of_not_lexAny N hc hf hn
+  have h2 := chamberBackup_rows_of_not_lexAny N hb hn
+  have hFirst i j (hh : ⟪x j, N.u015_023 x⟫ ≤ ⟪x i, N.u015_023 x⟫) :
+      0 ≤ rowEval x (rowFirst N i j) :=
+    row_nonneg N _ _ (firstCoeffs_vec N) i j (by rw [inner_sub_left, sub_nonneg]; exact hh)
+  have hBackup i j (hh : ⟪x j, chamberBackupView N⟫ ≤ ⟪x i, chamberBackupView N⟫) :
+      0 ≤ rowEval x (rowBackup N i j) :=
+    row_nonneg N _ _ (backupCoeffs_vec N) i j (by rw [inner_sub_left, sub_nonneg]; exact hh)
+  have hAxial : 0 ≤ rowEval x (axialRow N) := by
+    rw [axialRow, rowEval_add, rowEval_smul, rowEval_smul]
+    exact add_nonneg (mul_nonneg (mul_nonneg N.hh2.le hb.1.le) (hFirst 1 0 h1.1))
+      (mul_nonneg (mul_nonneg N.hh0.le (neg_nonneg.mpr hc.1.le)) (hBackup 2 4 h2.2.2.2))
+  have hRow i j (hh : chamber234Depth N j ≤ chamber234Depth N i) :
+      0 ≤ rowEval x (row234 N i j) := by
+    apply row_nonneg N _ _ (view234Coeffs_vec N) i j
+    rw [chamber234Depth, chamber234Depth, inner_sub_left, inner_sub_left, sub_le_sub_iff_right] at hh
+    rwa [inner_sub_left, sub_nonneg]
+  have hz : 0 ≤ rowEval x 0 := by simp [rowEval]
+  have hz6 : chamber234Depth N 6 = 0 := by simp [chamber234Depth]
+  rcases chamber234_failure_of_not_lexAny N h234 hn with hF | hF | hF | hF | hF
+  · exact coneCertificate_false N hOB _ _ _ h.1 hAxial (hRow 0 2 hF.1) (hFirst 1 4 h1.2.2.1)
+  · exact coneCertificate_false N hOB _ _ _ h.1 hAxial (hRow 0 2 hF.1) (hFirst 1 4 h1.2.2.1)
+  · exact coneCertificate_false N hOB _ _ _ h.2.1 hAxial (hRow 6 2 (hz6 ▸ hF.2.1)) hz
+  · exact coneCertificate_false N hOB _ _ _ h.2.2.1 hAxial (hRow 5 0 hF.2.1)
+      (hBackup 1 4 h2.2.2.1)
+  · exact coneCertificate_false N hOB _ _ _ h.2.2.2 hAxial (hRow 5 2 hF.2.1) hz
+
+end Chamber234Cert
+
+export Chamber234Cert (Chamber234Cover lexAny_of_chamber234Cover)
+
+end Minimality.H29
