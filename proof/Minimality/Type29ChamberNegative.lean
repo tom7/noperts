@@ -9,7 +9,7 @@ public import Minimality.Type29ChamberFacings
 set_option autoImplicit false
 open Finset Filter
 open scoped RealInnerProductSpace Topology
-open Minimality.GenQuad Minimality.H21 Minimality.H29S Minimality.NF29 Minimality.LexCell
+open Minimality.GenQuad Minimality.H21 Minimality.H29K1 Minimality.H29S Minimality.NF29 Minimality.LexCell
 
 namespace Minimality.H29
 
@@ -110,61 +110,208 @@ def ChamberNegativeFailure (N : NF29 x) : Prop :=
   ⟪x 2, q⟫ ≤ ⟪x 1, q⟫ ∧ ⟪x 2, q⟫ ≤ ⟪x 3, q⟫ ∧
     ⟪x 4, q⟫ ≤ ⟪x 1, q⟫ ∧ ⟪x 4, q⟫ ≤ ⟪x 3, q⟫
 
+private theorem chamberNegative_failure_of_tilt (N : NF29 x)
+    (h02 : N.h0 < N.h2) (h5 : chamberQAxis5 N ≤ 0)
+    (hf : N.b2 * N.P4 + (N.a2 + N.h2 - 1) * N.P5 ≤ 0)
+    (tilt w : ℝ³)
+    (hUp : ∀ i ∈ ({0, 5, 7} : Finset (Fin 9)),
+      LexPos3 ⟪(s0x_fac29 N.facets).N i, chamberQView N⟫
+        ⟪(s0x_fac29 N.facets).N i, tilt⟫ ⟪(s0x_fac29 N.facets).N i, w⟫)
+    (hDown : LexPos3 (-⟪(s0x_fac29 N.facets).N 6, chamberQView N⟫)
+      (-⟪(s0x_fac29 N.facets).N 6, tilt⟫) (-⟪(s0x_fac29 N.facets).N 6, w⟫))
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) : ChamberNegativeFailure N := by
+  let F := s0x_fac29 N.facets
+  let q := chamberQView N
+  have h4 : chamberQAxis4 N < 0 := lt_of_not_ge fun h =>
+    (not_lt_of_ge h5) (chamberQAxis5_pos_of_axis4_nonneg N h)
+  obtain ⟨hu, h124⟩ := chamberQ_base_facings N h02
+  have h356 : 0 < ⟪F.N 8, q⟫ := by
+    rw [chamberQ_facing356 N]
+    exact mul_pos (neg_pos.mpr h4) (sq_pos_of_ne_zero N.hD)
+  have hq : q ≠ 0 := by
+    intro he
+    rw [he, inner_zero_right] at h356
+    exact (lt_irrefl 0) h356
+  by_contra h
+  apply hn
+  refine lexAny_of_clauses F (le_refl 4) (c := negQQuadRim) (by decide)
+    (U := {0, 1, 2, 3, 5, 7, 8}) (Dn := {4, 6}) (by decide) q tilt w ?_ ?_ ?_
+  · intro i hi
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact hUp 0 (by decide)
+    · exact Or.inl (hu 1 (by decide))
+    · exact Or.inl (hu 2 (by decide))
+    · exact Or.inl (hu 3 (by decide))
+    · exact hUp 5 (by decide)
+    · exact hUp 7 (by decide)
+    · exact Or.inl h356
+  · intro i hi
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl
+    · exact Or.inl (neg_pos.mpr h124)
+    · exact hDown
+  · exact clauses_four (p := fun i => x (negQQuadRim i))
+      (lexClause_of_notM h) (lexClause_of_frontOf hq (chamberQ_front13_of_facing N hf))
+
 theorem chamberNegative_failure_of_not_lexAny (N : NF29 x)
     (h02 : N.h0 < N.h2) (h5 : chamberQAxis5 N < 0)
     (hf : N.b2 * N.P4 + (N.a2 + N.h2 - 1) * N.P5 ≤ 0)
     (hn : ¬ LexAny29 (s0x_fac29 N.facets)) : ChamberNegativeFailure N := by
   let F := s0x_fac29 N.facets
-  let q := chamberQView N
-  let tilt := x 1 - x 3
-  have h4 : chamberQAxis4 N < 0 := lt_of_not_ge fun h =>
-    (not_lt_of_ge (chamberQAxis5_pos_of_axis4_nonneg N h).le) h5
-  obtain ⟨hu, h124⟩ := chamberQ_base_facings N h02
   obtain ⟨hz0, hz5⟩ := chamberQ_tangent N
   obtain ⟨ht0, ht5⟩ := chamberQOther_tilt_signs N
-  have h346 : 0 < ⟪F.N 7, q⟫ := by
-    rw [chamberQ_facing346 N]
-    exact mul_pos (neg_pos.mpr h5) (sq_pos_of_ne_zero N.hD)
-  have hq : q ≠ 0 := by
-    intro he
-    rw [he, inner_zero_right] at h346
-    exact (lt_irrefl 0) h346
-  by_contra h
-  apply hn
-  refine lexAny_of_clauses F (le_refl 4) (c := negQQuadRim) (by decide)
-    (U := {0, 1, 2, 3, 5, 7, 8}) (Dn := {4, 6}) (by decide) q tilt 0 ?_ ?_ ?_
+  refine chamberNegative_failure_of_tilt N h02 h5.le hf (x 1 - x 3) 0 ?_ ?_ hn
   · intro i hi
     simp only [mem_insert, mem_singleton] at hi
-    rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    rcases hi with rfl | rfl | rfl
     · exact Or.inr ⟨hz0, Or.inl ht0⟩
-    · exact Or.inl (hu 1 (by decide))
-    · exact Or.inl (hu 2 (by decide))
-    · exact Or.inl (hu 3 (by decide))
     · exact Or.inr ⟨hz5, Or.inl ht5⟩
-    · exact Or.inl h346
     · apply Or.inl
-      rw [chamberQ_facing356 N]
-      exact mul_pos (neg_pos.mpr h4) (sq_pos_of_ne_zero N.hD)
+      rw [chamberQ_facing346 N]
+      exact mul_pos (neg_pos.mpr h5) (sq_pos_of_ne_zero N.hD)
+  · have h234 : ⟪F.N 6, chamberQView N⟫ ≤ 0 := by
+      rw [chamberQ_facing234 N]
+      exact mul_nonpos_of_nonpos_of_nonneg hf (sq_nonneg _)
+    rcases h234.eq_or_lt with he | hl
+    · refine Or.inr ⟨by rw [he, neg_zero], Or.inl (neg_pos.mpr ?_)⟩
+      rw [← F.hN 6, F.zero 6 3 (by decide), sub_zero]
+      exact F.neg 6 1 (by decide)
+    · exact Or.inl (neg_pos.mpr hl)
+
+/-- On the axis wall a tilt along 43 and then 41 retains the 1234 rim
+when the first tilt faces facet 012 forward. -/
+theorem chamberNegative_failure_of_axis5_eq (N : NF29 x)
+    (h02 : N.h0 < N.h2) (h5 : chamberQAxis5 N = 0) (ht : N.P5 < N.D02)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) : ChamberNegativeFailure N := by
+  let F := s0x_fac29 N.facets
+  have h5' : 0 ≤ chamberQAxis5 N := h5.ge
+  have hf := chamberQ_projected24 N h5'
+  have hD := sq_pos_of_ne_zero N.hD
+  obtain ⟨hz0, hz5⟩ := chamberQ_tangent N
+  refine chamberNegative_failure_of_tilt N h02 h5.le hf.le (x 4 - x 3) (x 4 - x 1) ?_ ?_ hn
   · intro i hi
     simp only [mem_insert, mem_singleton] at hi
-    rcases hi with rfl | rfl
-    · exact Or.inl (neg_pos.mpr h124)
-    · have h234 : ⟪F.N 6, q⟫ ≤ 0 := by
-        rw [chamberQ_facing234 N]
-        exact mul_nonpos_of_nonpos_of_nonneg hf (sq_nonneg _)
-      rcases h234.eq_or_lt with he | hl
-      · refine Or.inr ⟨by rw [he, neg_zero], Or.inl (neg_pos.mpr ?_)⟩
-        dsimp only [tilt]
-        rw [← F.hN 6, F.zero 6 3 (by decide), sub_zero]
-        exact F.neg 6 1 (by decide)
-      · exact Or.inl (neg_pos.mpr hl)
-  · exact clauses_four (p := fun i => x (negQQuadRim i))
-      (lexClause_of_notM h) (lexClause_of_frontOf hq (chamberQ_front13_of_facing N hf))
+    rcases hi with rfl | rfl | rfl
+    · refine Or.inr ⟨hz0, Or.inl ?_⟩
+      rw [← F.hN 0]
+      change 0 < N.f012.f (x 4) - N.f012.f (x 3)
+      have hid : N.f012.f (x 4) - N.f012.f (x 3) = (N.D02 - N.P5) * N.D ^ 2 := by
+        dsimp only [f012, Face16.ofPoly, NF29.D02, NF29.P5]
+        nf29_simp N
+        simp only [det3c, NF29.D]
+        ring
+      rw [hid]
+      exact mul_pos (sub_pos.mpr ht) hD
+    · refine Or.inr ⟨hz5, Or.inl ?_⟩
+      rw [← F.hN 5, F.zero 5 4 (by decide), zero_sub, neg_pos]
+      exact F.neg 5 3 (by decide)
+    · refine Or.inr ⟨?_, Or.inr ⟨?_, ?_⟩⟩
+      · rw [chamberQ_facing346 N, h5, neg_zero, zero_mul]
+      · rw [← F.hN 7, F.zero 7 4 (by decide), F.zero 7 3 (by decide), sub_self]
+      · rw [← F.hN 7, F.zero 7 4 (by decide), zero_sub, neg_pos]
+        exact F.neg 7 1 (by decide)
+  · apply Or.inl
+    rw [chamberQ_facing234 N]
+    exact neg_pos.mpr (mul_neg_of_neg_of_pos hf hD)
+
+private theorem chamber_edge14_scaled (N : NF29 x) :
+    S_sp N.s N.t • (x 1 - x 4) =
+      (1 - N.t) • (x 4 - x 6) + N.t • (x 5 - x 6) := by
+  calc
+    _ = S_sp N.s N.t • (x 1 - x 6) - S_sp N.s N.t • (x 4 - x 6) := by module
+    _ = _ := by
+      rw [(nf29_q_coords N).2.1]
+      dsimp [S_sp]
+      module
+
+/-- On the axis wall the four-rim failure row 4 ≤ 1 gives a lower
+bound on the magnitude of the transverse Gram entry. -/
+theorem ChamberNegativeFailure.axis5_gram (N : NF29 x) (h5 : chamberQAxis5 N = 0)
+    (h : ChamberNegativeFailure N) :
+    (1 - N.t) * ⟪x 4 - x 6, x 4 - x 6⟫ + N.t * ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0 := by
+  have h4 := lt_of_not_ge fun hp =>
+    (not_lt_of_ge h5.le) (chamberQAxis5_pos_of_axis4_nonneg N hp)
+  have hq := chamberQ_scaled_coordinates N
+  rw [h5, zero_smul, add_zero] at hq
+  have hrow : 0 ≤ ⟪x 1 - x 4, chamberQView N⟫ := by
+    rw [inner_sub_left, sub_nonneg]
+    exact h.2.2.1
+  have he := congrArg (fun v : ℝ³ => ⟪x 1 - x 4, v⟫) hq
+  simp only [real_inner_smul_right] at he
+  have hn : ⟪x 1 - x 4, x 4 - x 6⟫ ≤ 0 := by
+    by_contra! hp
+    have hS : 0 ≤ S_sp N.s N.t := (sub_pos.mpr N.hst).le
+    linarith only [he, mul_nonneg hS hrow, mul_neg_of_neg_of_pos h4 hp]
+  have hc := congrArg (fun v : ℝ³ => ⟪v, x 4 - x 6⟫) (chamber_edge14_scaled N)
+  rw [real_inner_smul_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
+    real_inner_comm (x 4 - x 6) (x 5 - x 6)] at hc
+  have hS : 0 ≤ S_sp N.s N.t := (sub_pos.mpr N.hst).le
+  exact hc ▸ mul_nonpos_of_nonneg_of_nonpos hS hn
+
+/-- Transverse coefficients of the first view in the scaled corner frame. -/
+noncomputable def chamberFirst4 (N : NF29 x) : ℝ :=
+  (-N.dG) * (D035_sp N.a0 N.b0 N.h0 N.s N.t - N.s) + N.D02 * N.s
+
+noncomputable def chamberFirst5 (N : NF29 x) : ℝ :=
+  (-N.dG) * (P0_sp N.a0 N.b0 N.h0 N.s N.t - N.t) + N.D02 * (1 - N.s)
+
+private theorem chamberFirst_scaled (N : NF29 x) :
+    S_sp N.s N.t • N.u015_023 x =
+      ((-N.dG) * (S_sp N.s N.t * N.h0)) • (x 3 - x 6) +
+        chamberFirst4 N • (x 4 - x 6) + chamberFirst5 N • (x 5 - x 6) := by
+  rw [u015023_decomp N]
+  dsimp [chamberFirst4, chamberFirst5, D035_sp, P0_sp, S_sp, NF29.dG, NF29.D02]
+  nf29_vec N
+
+/-- On the axis wall, the first-view and quadrilateral failure bounds
+are incompatible under a uniform shape comparison. -/
+theorem lexAny_of_chamberAxis5WallCover (N : NF29 x) (hOB : OB6 x)
+    (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
+    (h02 : N.h0 < N.h2) (h5 : chamberQAxis5 N = 0) (htilt : N.P5 < N.D02)
+    (hU5 : 0 ≤ chamberFirst5 N)
+    (hcmp : N.t * chamberFirst4 N < (1 - N.t) * chamberFirst5 N) :
+    LexAny29 (s0x_fac29 N.facets) := by
+  by_contra hn
+  have h4 : chamberQAxis4 N < 0 := lt_of_not_ge fun hp =>
+    (not_lt_of_ge h5.le) (chamberQAxis5_pos_of_axis4_nonneg N hp)
+  have hquad := (chamberNegative_failure_of_axis5_eq N h02 h5 htilt hn).axis5_gram N h5
+  have hband := (exists_failure015023_iff N hc).1 ⟨_, gramSchurFloor_lt_nf29 N,
+    failureRows015023_of_not_lexAny N hc hf hn⟩
+  have hcross : ⟪chamberQView N, N.u015_023 x⟫ ≤ 0 := by
+    rw [chamberQView, inner_neg_left, neg_nonpos, crossingDirection015023 N]
+    exact crossed015023_nonneg N hband h02.le
+  have hq := chamberQ_scaled_coordinates N
+  rw [h5, zero_smul, add_zero] at hq
+  let e := x 4 - x 6
+  have hS : 0 ≤ S_sp N.s N.t := (sub_pos.mpr N.hst).le
+  have he := congrArg (fun v : ℝ³ => ⟪v, N.u015_023 x⟫) hq
+  simp only [real_inner_smul_left] at he
+  have hfirst : 0 ≤ ⟪e, N.u015_023 x⟫ := by
+    by_contra! hp
+    linarith only [he, mul_nonpos_of_nonneg_of_nonpos hS hcross,
+      mul_pos_of_neg_of_neg h4 hp]
+  have hgram := congrArg (fun v : ℝ³ => ⟪v, e⟫) (chamberFirst_scaled N)
+  simp only [real_inner_smul_left, inner_add_left] at hgram
+  have h3 := mul_nonpos_of_nonneg_of_nonpos
+    (mul_nonneg (neg_nonneg.mpr hc.1.le) (mul_nonneg hS N.hh0.le)) hOB.1
+  have hu : 0 ≤ chamberFirst4 N * ⟪e, e⟫ + chamberFirst5 N * ⟪e, x 5 - x 6⟫ := by
+    have hfirst' := mul_nonneg hS hfirst
+    rw [← real_inner_comm (N.u015_023 x) e] at hgram
+    rw [← real_inner_comm (x 5 - x 6) e] at hgram
+    linarith only [hgram, hfirst', h3]
+  have hee : 0 < ⟪e, e⟫ := real_inner_self_pos.mpr
+    (sub_ne_zero.mpr fun hz => absurd (N.inj hz) (by decide))
+  have hcomp := mul_neg_of_neg_of_pos (sub_neg.mpr hcmp) hee
+  have hquad' := mul_nonpos_of_nonneg_of_nonpos hU5 hquad
+  have hu' := mul_nonneg N.ht.le hu
+  dsimp only [e] at hcomp hu'
+  nlinarith only [hcomp, hquad', hu']
 
 /-- The four-rim obstruction forces a negative fourth depth, and a
 positive fifth depth when t < 1. -/
 theorem ChamberNegativeFailure.transverse (N : NF29 x)
-    (h5 : chamberQAxis5 N < 0) (hf : ChamberNegativeFailure N) :
+    (h5 : chamberQAxis5 N ≤ 0) (hf : ChamberNegativeFailure N) :
     ⟪chamberQView N, x 4 - x 6⟫ < 0 ∧
       (N.t < 1 → 0 < ⟪chamberQView N, x 5 - x 6⟫) := by
   let q := chamberQView N
@@ -172,23 +319,16 @@ theorem ChamberNegativeFailure.transverse (N : NF29 x)
   have hS : 0 < S := sub_pos.mpr N.hst
   have hq : q ≠ 0 := by
     intro he
-    have h346 := chamberQ_facing346 N
-    change ⟪(s0x_fac29 N.facets).N 7, q⟫ = _ at h346
-    rw [he, inner_zero_right] at h346
-    exact (ne_of_gt (mul_pos (neg_pos.mpr h5) (sq_pos_of_ne_zero N.hD))) h346.symm
+    have h4 : chamberQAxis4 N < 0 := lt_of_not_ge fun h =>
+      (not_lt_of_ge h5) (chamberQAxis5_pos_of_axis4_nonneg N h)
+    have h356 := chamberQ_facing356 N
+    change ⟪(s0x_fac29 N.facets).N 8, q⟫ = _ at h356
+    rw [he, inner_zero_right] at h356
+    exact (ne_of_gt (mul_pos (neg_pos.mpr h4) (sq_pos_of_ne_zero N.hD))) h356.symm
   have h41 := hf.2.2.1
   change ⟪x 4, q⟫ ≤ ⟪x 1, q⟫ at h41
-  have hd : S • (x 1 - x 4) =
-      (1 - N.t) • (x 4 - x 6) + N.t • (x 5 - x 6) := by
-    have h1 := (nf29_q_coords N).2.1
-    calc
-      _ = S • (x 1 - x 6) - S • (x 4 - x 6) := by module
-      _ = _ := by
-        change S_sp N.s N.t • (x 1 - x 6) - _ = _
-        rw [h1]
-        dsimp [S, S_sp]
-        module
-  have he := congrArg (fun v : ℝ³ => ⟪q, v⟫) hd
+  have he := congrArg (fun v : ℝ³ => ⟪q, v⟫) (chamber_edge14_scaled N)
+  change ⟪q, S • (x 1 - x 4)⟫ = _ at he
   rw [real_inner_smul_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
     ← real_inner_comm q (x 1 - x 4), inner_sub_left] at he
   have hm := mul_nonneg hS.le (sub_nonneg.mpr h41)
@@ -207,7 +347,7 @@ theorem ChamberNegativeFailure.transverse (N : NF29 x)
         mul_pos N.ht (mul_pos hS (real_inner_self_pos.mpr hq))
       _ ≤ N.t * (S * ⟪q, q⟫) - chamberQAxis5 N *
           ((1 - N.t) * ⟪q, x 4 - x 6⟫ + N.t * ⟪q, x 5 - x 6⟫) :=
-        by linarith only [mul_nonpos_of_nonpos_of_nonneg h5.le hlin]
+        by linarith only [mul_nonpos_of_nonpos_of_nonneg h5 hlin]
       _ = (S * N.P5) * (-⟪q, x 4 - x 6⟫) := by
         rw [hself, ← neg_neg (S * N.P5), ← hdet]
         ring

@@ -169,17 +169,46 @@ def ChamberNegativeResidual (N : NF29 x) : Prop :=
 def Hole29R25 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
   Hole29R24 x N ∧ ChamberNegativeResidual N ∧ ChamberNegativeResidual N.sigma
 
+private theorem notLex_of_holeR23 (N : NF29 x) (h : Hole29R23 x N) :
+    ¬ LexAny29 (s0x_fac29 N.facets) :=
+  (hole29_of_hole29R7 h.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.2.2.2.1
+
 private theorem negativeResidual_of_holeR23 (N : NF29 x) (h : Hole29R23 x N) :
     ChamberNegativeResidual N := by
   intro h02 h5
-  obtain ⟨h, hf⟩ := h
-  have hn := (hole29_of_hole29R7 h.1.1.1.1.1.1.1.1.1.1.1.1).2.2.2.2.2.1
-  have hfail := chamberNegative_failure_of_not_lexAny N h02 h5 (hf h02.le) hn
-  exact ⟨hfail, hfail.transverse N h5⟩
+  have hfail := chamberNegative_failure_of_not_lexAny N h02 h5 (h.2 h02.le)
+    (notLex_of_holeR23 N h)
+  exact ⟨hfail, hfail.transverse N h5.le⟩
 
 theorem type29_rupert_or_holeR25 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
     IsRupert (univ.image x) ∨ Hole29R25 x N :=
   (type29_rupert_or_holeR24 N hK1 hZ hOB).imp id fun h =>
     ⟨h, negativeResidual_of_holeR23 N h.1, negativeResidual_of_holeR23 N.sigma h.2⟩
+
+/-- The axis wall has a metric obstruction and a two-view shape exclusion. -/
+def ChamberAxis5WallResidual (N : NF29 x) : Prop :=
+  N.h0 < N.h2 → chamberQAxis5 N = 0 → N.P5 < N.D02 →
+    ChamberNegativeFailure N ∧
+    ((1 - N.t) * ⟪x 4 - x 6, x 4 - x 6⟫ + N.t * ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0) ∧
+    (GramCutoffCell N → FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x) →
+      0 ≤ chamberFirst5 N → (1 - N.t) * chamberFirst5 N ≤ N.t * chamberFirst4 N)
+
+def Hole29R26 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
+  Hole29R25 x N ∧ ChamberAxis5WallResidual N ∧ ChamberAxis5WallResidual N.sigma
+
+private theorem axis5WallResidual_of_holeR23 (N : NF29 x) (h : Hole29R23 x N) (hOB : OB6 x) :
+    ChamberAxis5WallResidual N := by
+  intro h02 h5 ht
+  have hn := notLex_of_holeR23 N h
+  have hfail := chamberNegative_failure_of_axis5_eq N h02 h5 ht hn
+  refine ⟨hfail, hfail.axis5_gram N h5, fun hc hf hu => le_of_not_gt fun hcmp => ?_⟩
+  exact hn (lexAny_of_chamberAxis5WallCover N hOB hc hf h02 h5 ht hu hcmp)
+
+theorem type29_rupert_or_holeR26 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
+    IsRupert (univ.image x) ∨ Hole29R26 x N :=
+  (type29_rupert_or_holeR25 N hK1 hZ hOB).imp id fun h =>
+    ⟨h, axis5WallResidual_of_holeR23 N h.1.1 hOB,
+      axis5WallResidual_of_holeR23 N.sigma h.1.2
+        ⟨hOB.2.1, hOB.1, (real_inner_comm _ _).le.trans hOB.2.2⟩⟩
 
 end Minimality.H29
