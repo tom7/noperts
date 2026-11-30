@@ -484,6 +484,7 @@ import Minimality.Type24OffOB1R25bbK23
 import Minimality.Type24OffOB1SpineA5t
 import Minimality.Type24OffOB1SpineA5u
 import Minimality.Type24OffOB1SpineA5v
+import Minimality.Type24OffOB1All14
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6030,3 +6031,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.s2adj_resJ0dU
 #assert_standard_axioms Minimality.T24.OSpec.s2adj_resJ0dF
 #assert_standard_axioms Minimality.T24.OSpec.s2adj_J0bd
+-- ALL14 (11-30): J0 / GLc / T26R wired into the residue (Type24OffOB1All14)
+#assert_standard_axioms Minimality.T24.OSpec.jl4_of_jl3
+#assert_standard_axioms Minimality.T24.OSpec.jl3_of_jl4
+#assert_standard_axioms Minimality.T24.OSpec.glcCut_of_RL
+#assert_standard_axioms Minimality.T24.OSpec.j0RACut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.all14_q45_of_all13
+#assert_standard_axioms Minimality.T24.OSpec.all14_q45_to_all13
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll14_iff_All13
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll14_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All14
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All14
