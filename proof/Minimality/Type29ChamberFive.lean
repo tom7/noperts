@@ -31,18 +31,14 @@ def ChamberQFiveCell (N : NF29 x) : Prop :=
   FrontOf (x 3) (x 5) (x 1) (x 6) v ∧
   FrontOf (x 3) (x 5) (x 2) (x 6) v
 
-/-- If vertex 5 is above the apex depth and vertex 3 is below it, every
-possible five-rim failure requires both the 2−3 and 5−1 rows. -/
-theorem chamberQFive_rows_of_lexDepth (N : NF29 x) (hc : ChamberQFiveCell N)
+private theorem chamberQFive_of_clauses (N : NF29 x) (hc : ChamberQFiveCell N)
     (tilt : ℝ³)
     (htilt0 : 0 < ⟪(s0x_fac29 N.facets).N 0, tilt⟫)
     (htilt5 : ⟪(s0x_fac29 N.facets).N 5, tilt⟫ < 0)
-    (h5 : 0 < ⟪chamberQView N, x 5 - x 6⟫)
-    (h3 : LexLt3 (⟪x 3, chamberQView N⟫, ⟪x 3, tilt⟫, 0)
-      (⟪x 6, chamberQView N⟫, ⟪x 6, tilt⟫, 0))
-    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
-    0 ≤ ⟪chamberQView N, x 2 - x 3⟫ ∧
-    0 ≤ ⟪chamberQView N, x 5 - x 1⟫ := by
+    (h : ∀ (B : ZMod 5) (b c d : ℕ), 0 < b → b < c → c < d → d < 5 →
+      LexClause (x (chamberQFiveRim (B + b))) (x (chamberQFiveRim (B + d)))
+        (x (chamberQFiveRim B)) (x (chamberQFiveRim (B + c))) (chamberQView N) tilt 0) :
+    LexAny29 (s0x_fac29 N.facets) := by
   let F := s0x_fac29 N.facets
   let v := chamberQView N
   have hf (i : Fin 9) (j k : Fin 7) (hj : j ∈ s0x_S29 i) (hk : k ∈ s0x_S29 i) :
@@ -59,9 +55,42 @@ theorem chamberQFive_rows_of_lexDepth (N : NF29 x) (hc : ChamberQFiveCell N)
       real_inner_smul_right, real_inner_smul_right,
       hf 5 4 1 (by decide) (by decide), hf 5 5 1 (by decide) (by decide)]
     ring
+  refine lexAny_of_clauses F (by decide) (c := chamberQFiveRim) (by decide)
+    (U := {0, 1, 2, 3, 8}) (Dn := {4, 5, 6, 7}) (by decide) v tilt 0 ?_ ?_ ?_
+  · intro i hi
+    by_cases h0 : i = 0
+    · subst i
+      exact Or.inr ⟨hz0, Or.inl htilt0⟩
+    · have hm : i ∈ ({1, 2, 3, 8} : Finset (Fin 9)) := by
+        simp only [mem_insert, mem_singleton] at hi ⊢
+        tauto
+      exact Or.inl (hc.1 i hm)
+  · intro i hi
+    by_cases h5 : i = 5
+    · subst i
+      exact Or.inr ⟨by rw [hz5, neg_zero], Or.inl (neg_pos.mpr htilt5)⟩
+    · have hm : i ∈ ({4, 6, 7} : Finset (Fin 9)) := by
+        simp only [mem_insert, mem_singleton] at hi ⊢
+        tauto
+      exact Or.inl (neg_pos.mpr (hc.2.1 i hm))
+  · exact h
+
+/-- If vertex 5 is above the apex depth and vertex 3 is below it, every
+possible five-rim failure requires both the 2−3 and 5−1 rows. -/
+theorem chamberQFive_rows_of_lexDepth (N : NF29 x) (hc : ChamberQFiveCell N)
+    (tilt : ℝ³)
+    (htilt0 : 0 < ⟪(s0x_fac29 N.facets).N 0, tilt⟫)
+    (htilt5 : ⟪(s0x_fac29 N.facets).N 5, tilt⟫ < 0)
+    (h5 : 0 < ⟪chamberQView N, x 5 - x 6⟫)
+    (h3 : LexLt3 (⟪x 3, chamberQView N⟫, ⟪x 3, tilt⟫, 0)
+      (⟪x 6, chamberQView N⟫, ⟪x 6, tilt⟫, 0))
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+    0 ≤ ⟪chamberQView N, x 2 - x 3⟫ ∧
+    0 ≤ ⟪chamberQView N, x 5 - x 1⟫ := by
+  let v := chamberQView N
   have hv : v ≠ 0 := by
     intro he
-    have hp : 0 < ⟪F.N 1, v⟫ := hc.1 1 (by decide)
+    have hp : 0 < ⟪(s0x_fac29 N.facets).N 1, v⟫ := hc.1 1 (by decide)
     rw [he, inner_zero_right] at hp
     exact (lt_irrefl 0) hp
   have hP : ⟪x 6, v⟫ < ⟪x 5, v⟫ := by
@@ -85,24 +114,7 @@ theorem chamberQFive_rows_of_lexDepth (N : NF29 x) (hc : ChamberQFiveCell N)
       rw [← real_inner_comm, inner_sub_left, sub_neg] at h'
       exact Or.inl h'
   apply hn
-  refine lexAny_of_clauses F (by decide) (c := chamberQFiveRim) (by decide)
-    (U := {0, 1, 2, 3, 8}) (Dn := {4, 5, 6, 7}) (by decide) v tilt 0 ?_ ?_ ?_
-  · intro i hi
-    by_cases h0 : i = 0
-    · subst i
-      exact Or.inr ⟨hz0, Or.inl htilt0⟩
-    · have hm : i ∈ ({1, 2, 3, 8} : Finset (Fin 9)) := by
-        simp only [mem_insert, mem_singleton] at hi ⊢
-        tauto
-      exact Or.inl (hc.1 i hm)
-  · intro i hi
-    by_cases h5 : i = 5
-    · subst i
-      exact Or.inr ⟨by rw [hz5, neg_zero], Or.inl (neg_pos.mpr htilt5)⟩
-    · have hm : i ∈ ({4, 6, 7} : Finset (Fin 9)) := by
-        simp only [mem_insert, mem_singleton] at hi ⊢
-        tauto
-      exact Or.inl (neg_pos.mpr (hc.2.1 i hm))
+  apply chamberQFive_of_clauses N hc tilt htilt0 htilt5
   · obtain ⟨hfacing, hdown, f0123, f0124, f0134, f0234, f1234⟩ := hc
     refine clauses_five (p := fun i => x (chamberQFiveRim i)) ?_ ?_
       (lexClause_of_frontOf hv f0124) ?_ (lexClause_of_frontOf hv f0134) ?_
@@ -130,13 +142,9 @@ theorem chamberQFive_rows_of_lexDepth (N : NF29 x) (hc : ChamberQFiveCell N)
     · exact Or.inr (Or.inr (Or.inl hlex))
     · exact Or.inr (Or.inr (Or.inl hlex))
 
-/-- The leading-depth version uses the standard tilt toward 012 and away from 1456. -/
-theorem chamberQFive_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQFiveCell N)
-    (h5 : 0 < ⟪chamberQView N, x 5 - x 6⟫)
-    (h3 : ⟪chamberQView N, x 3 - x 6⟫ < 0)
-    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
-    0 ≤ ⟪chamberQView N, x 2 - x 3⟫ ∧
-    0 ≤ ⟪chamberQView N, x 5 - x 1⟫ := by
+private theorem chamberQFive_tilt_signs (N : NF29 x) :
+    0 < ⟪(s0x_fac29 N.facets).N 0, x 2 - x 5⟫ ∧
+      ⟪(s0x_fac29 N.facets).N 5, x 2 - x 5⟫ < 0 := by
   let F := s0x_fac29 N.facets
   let tilt := x 2 - x 5
   have htilt0 : 0 < ⟪F.N 0, tilt⟫ := by
@@ -147,10 +155,69 @@ theorem chamberQFive_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQFiveCell N)
     change ⟪F.N 5, x 2 - x 5⟫ < 0
     rw [← F.hN 5, F.zero 5 5 (by decide), sub_zero]
     exact F.neg 5 2 (by decide)
+  exact ⟨htilt0, htilt5⟩
+
+/-- The leading-depth version uses the standard tilt toward 012 and away from 1456. -/
+theorem chamberQFive_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQFiveCell N)
+    (h5 : 0 < ⟪chamberQView N, x 5 - x 6⟫)
+    (h3 : ⟪chamberQView N, x 3 - x 6⟫ < 0)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+    0 ≤ ⟪chamberQView N, x 2 - x 3⟫ ∧
+    0 ≤ ⟪chamberQView N, x 5 - x 1⟫ := by
+  let tilt := x 2 - x 5
+  obtain ⟨htilt0, htilt5⟩ := chamberQFive_tilt_signs N
   apply chamberQFive_rows_of_lexDepth N hc tilt htilt0 htilt5 h5 _ hn
   apply Or.inl
   change 0 < ⟪x 6, chamberQView N⟫ - ⟪x 3, chamberQView N⟫
   rw [← real_inner_comm, inner_sub_left, sub_neg] at h3
   exact sub_pos.mpr h3
+
+/-- At the axial tie, an increasing 2−1 depth and a decreasing 5−1
+depth suffice on the 12365 rim. -/
+theorem lexAny_of_chamberQFive_tie51 (N : NF29 x) (hc : ChamberQFiveCell N)
+    (h56 : 0 < ⟪chamberQView N, x 5 - x 6⟫)
+    (h21 : 0 < ⟪chamberQView N, x 2 - x 1⟫)
+    (h36 : ⟪chamberQView N, x 3 - x 6⟫ = 0)
+    (h51 : ⟪chamberQView N, x 5 - x 1⟫ < 0) : LexAny29 (s0x_fac29 N.facets) := by
+  let v := chamberQView N
+  have hv : v ≠ 0 := by
+    intro he
+    change 0 < ⟪v, x 5 - x 6⟫ at h56
+    rw [he, inner_zero_left] at h56
+    exact (lt_irrefl 0) h56
+  rw [← real_inner_comm, inner_sub_left, sub_pos] at h56 h21
+  rw [← real_inner_comm, inner_sub_left, sub_eq_zero] at h36
+  rw [← real_inner_comm, inner_sub_left, sub_neg] at h51
+  have h61 := h56.trans h51
+  have h31 : ⟪x 3, v⟫ < ⟪x 1, v⟫ := h36.trans_lt h61
+  have h32 : ⟪x 3, v⟫ < ⟪x 2, v⟫ := h31.trans h21
+  obtain ⟨htilt0, htilt5⟩ := chamberQFive_tilt_signs N
+  apply chamberQFive_of_clauses N hc (x 2 - x 5) htilt0 htilt5
+  obtain ⟨_, _, f0123, f0124, f0134, f0234, f1234⟩ := hc
+  refine clauses_five (p := fun i => x (chamberQFiveRim i)) ?_ ?_
+    (lexClause_of_frontOf hv f0124) ?_ (lexClause_of_frontOf hv f0134) ?_
+    (lexClause_of_frontOf hv f0234) ?_ (lexClause_of_frontOf hv f1234) ?_
+  · rcases f0123 with h | h
+    · exact lexClause_of_frontOf hv h
+    · apply lexClause_of_notM
+      intro hm
+      exact (not_lt_of_ge hm.1) h21
+  · rcases f0123 with h | h
+    · apply lexClause_of_notM
+      intro hm
+      exact (not_lt_of_ge hm.2.1) h61
+    · exact lexClause_of_frontOf hv h
+  · apply lexClause_of_notM
+    intro hm
+    exact (not_lt_of_ge hm.2.1) h51
+  · apply lexClause_of_notM
+    intro hm
+    exact (not_lt_of_ge hm.2.1) h51
+  · apply lexClause_of_notM
+    intro hm
+    exact (not_lt_of_ge hm.1) h31
+  · apply lexClause_of_notM
+    intro hm
+    exact (not_lt_of_ge hm.1) h32
 
 end Minimality.H29

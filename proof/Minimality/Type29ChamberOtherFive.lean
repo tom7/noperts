@@ -32,13 +32,14 @@ def ChamberQOtherCell (N : NF29 x) : Prop :=
   FrontOf (x 2) (x 6) (x 3) (x 4) v
 
 /-- If both indicated depth pairs increase, the second tilt is a lex leaf. -/
-theorem lexAny_of_chamberQOther_lexDepth (N : NF29 x) (hc : ChamberQOtherCell N)
+private theorem lexAny_of_chamberQOther_cases (N : NF29 x) (hc : ChamberQOtherCell N)
     (tilt : ℝ³)
     (htilt0 : 0 < ⟪(s0x_fac29 N.facets).N 0, tilt⟫)
     (htilt5 : 0 < ⟪(s0x_fac29 N.facets).N 5, tilt⟫)
     (h21 : 0 < ⟪chamberQView N, x 2 - x 1⟫)
-    (h36 : LexLt3 (⟪x 6, chamberQView N⟫, ⟪x 6, tilt⟫, 0)
-      (⟪x 3, chamberQView N⟫, ⟪x 3, tilt⟫, 0)) : LexAny29 (s0x_fac29 N.facets) := by
+    (hcase : LexLt3 (⟪x 6, chamberQView N⟫, ⟪x 6, tilt⟫, 0)
+      (⟪x 3, chamberQView N⟫, ⟪x 3, tilt⟫, 0) ∨
+        ⟪x 2, chamberQView N⟫ < ⟪x 3, chamberQView N⟫) : LexAny29 (s0x_fac29 N.facets) := by
   let F := s0x_fac29 N.facets
   let v := chamberQView N
   have hf (i : Fin 9) (j k : Fin 7) (hj : j ∈ s0x_S29 i) (hk : k ∈ s0x_S29 i) :
@@ -61,9 +62,9 @@ theorem lexAny_of_chamberQOther_lexDepth (N : NF29 x) (hc : ChamberQOtherCell N)
     rw [he, inner_zero_right] at hp
     exact (lt_irrefl 0) hp
   rw [← real_inner_comm, inner_sub_left, sub_pos] at h21
-  have hlex : LexLt3 (⟪x 6, v⟫, ⟪x 6, tilt⟫, ⟪x 6, (0 : ℝ³)⟫)
-      (⟪x 3, v⟫, ⟪x 3, tilt⟫, ⟪x 3, (0 : ℝ³)⟫) := by
-    simpa only [inner_zero_right] using h36
+  have hcase' : LexLt3 (⟪x 6, v⟫, ⟪x 6, tilt⟫, ⟪x 6, (0 : ℝ³)⟫)
+      (⟪x 3, v⟫, ⟪x 3, tilt⟫, ⟪x 3, (0 : ℝ³)⟫) ∨ ⟪x 2, v⟫ < ⟪x 3, v⟫ := by
+    simpa only [inner_zero_right] using hcase
   refine lexAny_of_clauses F (by decide) (c := chamberQOtherRim) (by decide)
     (U := {0, 1, 2, 3, 5, 8}) (Dn := {4, 6, 7}) (by decide) v tilt 0 ?_ ?_ ?_
   · intro i hi
@@ -87,7 +88,11 @@ theorem lexAny_of_chamberQOther_lexDepth (N : NF29 x) (hc : ChamberQOtherCell N)
         intro hm
         exact (not_lt_of_ge hm.1) h21
     · rcases f0123 with h | h
-      · exact Or.inr (Or.inr (Or.inr hlex))
+      · rcases hcase' with hlex | h23
+        · exact Or.inr (Or.inr (Or.inr hlex))
+        · apply lexClause_of_notM
+          intro hm
+          exact (not_lt_of_ge hm.2.2.1) h23
       · exact lexClause_of_frontOf hv h
     · apply lexClause_of_notM
       intro hm
@@ -95,13 +100,31 @@ theorem lexAny_of_chamberQOther_lexDepth (N : NF29 x) (hc : ChamberQOtherCell N)
     · apply lexClause_of_notM
       intro hm
       exact (not_lt_of_ge hm.1) h21
-    · exact Or.inr (Or.inl hlex)
-    · exact Or.inr (Or.inl hlex)
+    · rcases hcase' with hlex | h23
+      · exact Or.inr (Or.inl hlex)
+      · apply lexClause_of_notM
+        intro hm
+        exact (not_lt_of_ge hm.1) (h21.trans h23)
+    · rcases hcase' with hlex | h23
+      · exact Or.inr (Or.inl hlex)
+      · apply lexClause_of_notM
+        intro hm
+        exact (not_lt_of_ge hm.1) h23
 
-/-- The leading-depth case uses the standard tilt toward both facets. -/
-theorem lexAny_of_chamberQOther_depths (N : NF29 x) (hc : ChamberQOtherCell N)
+/-- If the two comparison rows increase at the indicated levels, the
+12364 tilt gives a lex leaf. -/
+theorem lexAny_of_chamberQOther_lexDepth (N : NF29 x) (hc : ChamberQOtherCell N)
+    (tilt : ℝ³)
+    (htilt0 : 0 < ⟪(s0x_fac29 N.facets).N 0, tilt⟫)
+    (htilt5 : 0 < ⟪(s0x_fac29 N.facets).N 5, tilt⟫)
     (h21 : 0 < ⟪chamberQView N, x 2 - x 1⟫)
-    (h36 : 0 < ⟪chamberQView N, x 3 - x 6⟫) : LexAny29 (s0x_fac29 N.facets) := by
+    (h36 : LexLt3 (⟪x 6, chamberQView N⟫, ⟪x 6, tilt⟫, 0)
+      (⟪x 3, chamberQView N⟫, ⟪x 3, tilt⟫, 0)) : LexAny29 (s0x_fac29 N.facets) :=
+  lexAny_of_chamberQOther_cases N hc tilt htilt0 htilt5 h21 (Or.inl h36)
+
+private theorem chamberQOther_tilt_signs (N : NF29 x) :
+    0 < ⟪(s0x_fac29 N.facets).N 0, x 1 - x 3⟫ ∧
+    0 < ⟪(s0x_fac29 N.facets).N 5, x 1 - x 3⟫ := by
   let F := s0x_fac29 N.facets
   let tilt := x 1 - x 3
   have htilt (i : Fin 9) (h : i = 0 ∨ i = 5) : 0 < ⟪F.N i, tilt⟫ := by
@@ -111,10 +134,28 @@ theorem lexAny_of_chamberQOther_depths (N : NF29 x) (hc : ChamberQOtherCell N)
       exact F.neg 0 3 (by decide)
     · rw [← F.hN 5, F.zero 5 1 (by decide), zero_sub, neg_pos]
       exact F.neg 5 3 (by decide)
-  apply lexAny_of_chamberQOther_lexDepth N hc tilt (htilt 0 (Or.inl rfl)) (htilt 5 (Or.inr rfl)) h21
+  exact ⟨htilt 0 (Or.inl rfl), htilt 5 (Or.inr rfl)⟩
+
+/-- The leading-depth case uses the standard tilt toward both facets. -/
+theorem lexAny_of_chamberQOther_depths (N : NF29 x) (hc : ChamberQOtherCell N)
+    (h21 : 0 < ⟪chamberQView N, x 2 - x 1⟫)
+    (h36 : 0 < ⟪chamberQView N, x 3 - x 6⟫) : LexAny29 (s0x_fac29 N.facets) := by
+  let tilt := x 1 - x 3
+  obtain ⟨htilt0, htilt5⟩ := chamberQOther_tilt_signs N
+  apply lexAny_of_chamberQOther_lexDepth N hc tilt htilt0 htilt5 h21
   apply Or.inl
   change 0 < ⟪x 3, chamberQView N⟫ - ⟪x 6, chamberQView N⟫
   rwa [← real_inner_comm, inner_sub_left] at h36
+
+/-- If vertex 2 lies strictly between 1 and 3 in depth, the 12364
+rim gives a leaf even if the axial pair is tied. -/
+theorem lexAny_of_chamberQOther_between (N : NF29 x) (hc : ChamberQOtherCell N)
+    (h21 : 0 < ⟪chamberQView N, x 2 - x 1⟫)
+    (h23 : ⟪chamberQView N, x 2 - x 3⟫ < 0) : LexAny29 (s0x_fac29 N.facets) := by
+  obtain ⟨h0, h5⟩ := chamberQOther_tilt_signs N
+  apply lexAny_of_chamberQOther_cases N hc (x 1 - x 3) h0 h5 h21
+  right
+  rwa [← real_inner_comm, inner_sub_left, sub_neg] at h23
 
 /-- The mixed ray has negative depth on the fourth corner edge. -/
 theorem chamberQ_depth4_neg_of_mixed (N : NF29 x) (hOB : OB6 x)
@@ -147,13 +188,14 @@ theorem chamber_edge21_scaled (N : NF29 x) :
     _ = _ := by rw [h1, h2]; module
 
 /-- On this shape subregion the two five-rim tilts force an axial tie. -/
-theorem chamberQ_axial_eq_of_hole (N : NF29 x) (hOB : OB6 x) (h : Hole29R17 x N)
+theorem chamberQ_axial_eq_of_not_lexAny (N : NF29 x) (hOB : OB6 x)
+    (hnLex : ¬ LexAny29 (s0x_fac29 N.facets))
     (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
     (hq : ChamberQFiveCell N) (hq' : ChamberQOtherCell N) (hs : ChamberAxialSigns N)
     (h4 : chamberQAxis4 N < 0) (h5 : 0 < chamberQAxis5 N) (h21 : ChamberEdge21Signs N) :
     ⟪chamberQView N, x 3 - x 6⟫ = 0 := by
   let q := chamberQView N
-  have h3 := h.2 hc hf hq hs h4.le h5
+  have h3 := chamberQ_axial_nonneg_of_not_lexAny N hOB hc hf hq hs h4.le h5 hnLex
   apply le_antisymm _ h3
   by_contra hn
   have h3p := lt_of_not_ge hn
@@ -172,8 +214,7 @@ theorem chamberQ_axial_eq_of_hole (N : NF29 x) (hOB : OB6 x) (h : Hole29R17 x N)
   have hd21 : 0 < ⟪q, x 2 - x 1⟫ := by
     by_contra hneg
     exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos hS.le (le_of_not_gt hneg))) hpos
-  exact (hole29_of_hole29R7 h.1.1.1.1.1.1.1).2.2.2.2.2.1
-    (lexAny_of_chamberQOther_depths N hq' hd21 h3p)
+  exact hnLex (lexAny_of_chamberQOther_depths N hq' hd21 h3p)
 
 /-- On the shared five-rim shape region with the edge signs, only the axial tie remains. -/
 def Hole29R18 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
@@ -184,6 +225,8 @@ def Hole29R18 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
 
 theorem type29_rupert_or_holeR18 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
     IsRupert (univ.image x) ∨ Hole29R18 x N :=
-  (type29_rupert_or_holeR17 N hK1 hZ hOB).imp id (fun h => ⟨h, chamberQ_axial_eq_of_hole N hOB h⟩)
+  (type29_rupert_or_holeR17 N hK1 hZ hOB).imp id (fun h => ⟨h, fun hc hf hq hq' hs h4 h5 h21 =>
+    chamberQ_axial_eq_of_not_lexAny N hOB (hole29_of_hole29R7 h.1.1.1.1.1.1.1).2.2.2.2.2.1
+      hc hf hq hq' hs h4 h5 h21⟩)
 
 end Minimality.H29
