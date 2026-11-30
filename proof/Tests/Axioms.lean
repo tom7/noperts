@@ -481,6 +481,7 @@ import Minimality.Type24OffOB1R25bbHA
 import Minimality.Type24OffOB1SpineA5s
 import Minimality.Type24OffOB1GLc
 import Minimality.Type24OffOB1R25bbK23
+import Minimality.Type24OffOB1SpineA5t
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5992,3 +5993,16 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- R25BB-K23-LEAN (11-30): K23 edge view on R25bb, Q < 0 (Type24OffOB1R25bbK23)
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_K23_anchor
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_K23_fcv
+-- J0BS3-C (11-30): J0b S3 cell closed, c1 < 1 derived (Type24OffOB1SpineA5t)
+#assert_standard_axioms Minimality.T24.OSpec.jb_wB
+#assert_standard_axioms Minimality.T24.OSpec.jb_lam
+#assert_standard_axioms Minimality.T24.OSpec.jb_triv
+#assert_standard_axioms Minimality.T24.OSpec.jb_triv2
+#assert_standard_axioms Minimality.T24.OSpec.spa5b_lit
+#assert_standard_axioms Minimality.T24.OSpec.spa5b_G_ne
+#assert_standard_axioms Minimality.T24.OSpec.jb_c1_lt
+#assert_standard_axioms Minimality.T24.OSpec.spa5b_S3f
+#assert_standard_axioms Minimality.T24.OSpec.spa5b_letters
+#assert_standard_axioms Minimality.T24.OSpec.spa5b_cell'
+#assert_standard_axioms Minimality.T24.OSpec.spa5b_resJ0bU
+#assert_standard_axioms Minimality.T24.OSpec.spa5b_resJ0bF
