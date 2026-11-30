@@ -85,29 +85,34 @@ def FailureBand015023 (N : NF29 x) : Prop :=
     t ≤ affineConeUpper (gramCutoff015023 N) (slope015023 N) (offset015023 N) ∧
     ∀ i, slope015023 N i = 0 → 0 ≤ offset015023 N i
 
+/-- Leading-depth failure rows on the front-diagonal chamber, at the actual Gram entry. -/
+theorem failureRows015023_of_not_lexAny (N : NF29 x) (hc : GramCutoffCell N)
+    (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+    ∀ i, 0 ≤ slope015023 N i * ⟪x 3 - x 6, x 3 - x 6⟫ + offset015023 N i := by
+  obtain ⟨h01, h02, h41, h42⟩ := cone015023_of_not_lexAny N hc hf hn
+  intro i
+  rw [add_comm, slope015023, offset015023, ← gramDepth_eq]
+  fin_cases i
+  · change 0 ≤ ⟪x 1 - x 0, N.u015_023 x⟫
+    rw [inner_sub_left]
+    exact sub_nonneg.mpr h01
+  · change 0 ≤ ⟪x 2 - x 0, N.u015_023 x⟫
+    rw [inner_sub_left]
+    exact sub_nonneg.mpr h02
+  · change 0 ≤ ⟪x 1 - x 4, N.u015_023 x⟫
+    rw [inner_sub_left]
+    exact sub_nonneg.mpr h41
+  · change 0 ≤ ⟪x 2 - x 4, N.u015_023 x⟫
+    rw [inner_sub_left]
+    exact sub_nonneg.mpr h42
+
 /-- On the front-diagonal chamber the surviving failure cone gives an explicit interval
 inside the previous type-29 strip, together with its zero-slope tests. -/
 theorem failureInterval015023_of_hole (N : NF29 x) (h : Hole29R8 x N)
     (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x)) :
     FailureBand015023 N := by
-  obtain ⟨h01, h02, h41, h42⟩ := cone015023_of_not_lexAny N hc hf
-    (hole29_of_hole29R7 h.1).2.2.2.2.2.1
-  have hr (i : Fin 4) :
-      0 ≤ slope015023 N i * ⟪x 3 - x 6, x 3 - x 6⟫ + offset015023 N i := by
-    rw [add_comm, slope015023, offset015023, ← gramDepth_eq]
-    fin_cases i
-    · change 0 ≤ ⟪x 1 - x 0, N.u015_023 x⟫
-      rw [inner_sub_left]
-      exact sub_nonneg.mpr h01
-    · change 0 ≤ ⟪x 2 - x 0, N.u015_023 x⟫
-      rw [inner_sub_left]
-      exact sub_nonneg.mpr h02
-    · change 0 ≤ ⟪x 1 - x 4, N.u015_023 x⟫
-      rw [inner_sub_left]
-      exact sub_nonneg.mpr h41
-    · change 0 ≤ ⟪x 2 - x 4, N.u015_023 x⟫
-      rw [inner_sub_left]
-      exact sub_nonneg.mpr h42
+  have hr := failureRows015023_of_not_lexAny N hc hf (hole29_of_hole29R7 h.1).2.2.2.2.2.1
   exact ((affineCone_iff _ _ _ _ _).1 ⟨(h.2 hc).1, (h.2 hc).2, hr⟩).2
 
 /-- Two constraints on the five fixed Gram entries. Row 2 is constant, and the
