@@ -30,9 +30,11 @@ def ChamberQCell (N : NF29 x) : Prop :=
   (∀ i ∈ ({4, 6, 7, 8} : Finset (Fin 9)), ⟪F.N i, v⟫ < 0) ∧
   FrontOf (x 2) (x 5) (x 1) (x 3) v
 
-theorem chamberQ_row_of_not_lexAny (N : NF29 x) (hc : ChamberQCell N)
+theorem chamberQ_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQCell N)
     (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
-    0 ≤ ⟪chamberQView N, x 2 - x 3⟫ := by
+    let v := chamberQView N
+    ⟪x 1, v⟫ ≤ ⟪x 2, v⟫ ∧ ⟪x 1, v⟫ ≤ ⟪x 5, v⟫ ∧
+      ⟪x 3, v⟫ ≤ ⟪x 2, v⟫ ∧ ⟪x 3, v⟫ ≤ ⟪x 5, v⟫ := by
   let F := s0x_fac29 N.facets
   let v := chamberQView N
   let tilt := x 2 - x 5
@@ -64,9 +66,6 @@ theorem chamberQ_row_of_not_lexAny (N : NF29 x) (hc : ChamberQCell N)
     rw [he, inner_zero_right] at hp
     exact (lt_irrefl 0) hp
   by_contra h
-  have hlt : ⟪x 2, v⟫ < ⟪x 3, v⟫ := by
-    rw [← real_inner_comm, inner_sub_left] at h
-    exact sub_neg.mp (lt_of_not_ge h)
   apply hn
   refine lexAny_of_clauses F (le_refl 4) (c := chamberQRim) (by decide)
     (U := {0, 1, 2, 3}) (Dn := {4, 5, 6, 7, 8}) (by decide) v tilt 0 ?_ ?_ ?_
@@ -86,10 +85,14 @@ theorem chamberQ_row_of_not_lexAny (N : NF29 x) (hc : ChamberQCell N)
         simp only [mem_insert, mem_singleton] at hi ⊢
         tauto
       exact Or.inl (neg_pos.mpr (hc.2.1 i hm))
-  · refine clauses_four (p := fun i => x (chamberQRim i)) (lexClause_of_frontOf hv hc.2.2) ?_
-    apply lexClause_of_notM
-    intro hm
-    exact (not_lt_of_ge hm.2.2.1) hlt
+  · exact clauses_four (p := fun i => x (chamberQRim i)) (lexClause_of_frontOf hv hc.2.2)
+      (lexClause_of_notM h)
+
+theorem chamberQ_row_of_not_lexAny (N : NF29 x) (hc : ChamberQCell N)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+    0 ≤ ⟪chamberQView N, x 2 - x 3⟫ := by
+  rw [← real_inner_comm, inner_sub_left, sub_nonneg]
+  exact (chamberQ_rows_of_not_lexAny N hc hn).2.2.1
 
 /-- Remove the axial component of the 015 × 023 direction using the 2−3 row.
 The coefficient is positive when h₂ > 1 on the first chamber. -/
