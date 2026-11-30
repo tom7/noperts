@@ -493,6 +493,7 @@ import Minimality.Type24OffOB1All15
 import Minimality.Type24OffOB1R25bbArc
 import Minimality.Type24OffOB1Off03S
 import Minimality.Type24OffOB1All16
+import Minimality.Type24OffOB1All17
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6106,3 +6107,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll16_iff_R2U
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All16
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All16
+-- ALL17 (11-30): M025Let3 / BBMLet cut (Type24OffOB1All17)
+#assert_standard_axioms Minimality.T24.OSpec.mbCut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.all17_q45_of_all16
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll17_iff_All16
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All17
