@@ -126,4 +126,46 @@ theorem spa5d_resJ0dF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0dF F t)
     Q45S2AdjJ0 x (x 3 - x 5) (x 5 - x 0) ∨ Gen.LexAny F :=
   spa5d_resJ0dU hF.1.1 hv' hdec hs h4 h5 hω b1 b4
 
+
+/-- **`x2` directly over `x5` along `N3` is the adjacent S2 pair `52`** (job J0D-HV): the rim difference `x5 - x2` is a
+multiple of `N3`, which is orthogonal to the face plane `0345`. -/
+theorem s2adj52_of_N3 (F : S0xFac 9 s0x_S24 x) {h : ℝ} (hh : x 2 - x 5 = h • F.N 3) :
+    Q45S2AdjJ0 x (x 3 - x 5) (x 5 - x 0) := by
+  obtain ⟨c3, c4, c5⟩ := type24_quad_coplanar F
+  have e : quad (x 6) (x 4) (x 5) (x 2) 2 - quad (x 6) (x 4) (x 5) (x 2) (2 + 1) = (-h) • F.N 3 := by
+    have q2 : quad (x 6) (x 4) (x 5) (x 2) 2 = x 5 := rfl
+    have q3 : quad (x 6) (x 4) (x 5) (x 2) (2 + 1) = x 2 := rfl
+    rw [q2, q3, neg_smul, ← hh]; abel
+  refine ⟨2, ?_, ?_⟩ <;> rw [e, real_inner_smul_left]
+  · have : x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) := by abel
+    rw [this, inner_sub_right, c3, c5]; ring
+  · rw [c5]; ring
+
+/-- **`x6` directly over `x4` along `N3` is the adjacent S2 pair `64`** (mirror of `s2adj52_of_N3`). -/
+theorem s2adj64_of_N3 (F : S0xFac 9 s0x_S24 x) {h : ℝ} (hh : x 6 - x 4 = h • F.N 3) :
+    Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) := by
+  obtain ⟨c3, c4, c5⟩ := type24_quad_coplanar F
+  have e : quad (x 6) (x 4) (x 5) (x 2) 0 - quad (x 6) (x 4) (x 5) (x 2) (0 + 1) = h • F.N 3 := by
+    have q0 : quad (x 6) (x 4) (x 5) (x 2) 0 = x 6 := rfl
+    have q1 : quad (x 6) (x 4) (x 5) (x 2) (0 + 1) = x 4 := rfl
+    rw [q0, q1, hh]
+  refine ⟨0, ?_, ?_⟩ <;> rw [e, real_inner_smul_left]
+  · have : x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) := by abel
+    rw [this, inner_sub_right, c3, c4]; ring
+  · rw [c4]; ring
+
+/-- **The `J0d` residue without the special-position hypothesis**: `spa5d_resJ0dF`, with `x2` over `x5` along `N3`
+sent to the adjacent pair `52` (`s2adj52_of_N3`). -/
+theorem spa5d_resJ0dF' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0dF F t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
+    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
+    (b1 : oblX0 x 5 * oblX2 x 3 - oblX0 x 3 * oblX2 x 5 < 0)
+    (b4 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) :
+    Q45S2AdjJ0 x (x 3 - x 5) (x 5 - x 0) ∨ Gen.LexAny F := by
+  by_cases hv : ∀ h : ℝ, x 2 - x 5 ≠ h • F.N 3
+  · exact spa5d_resJ0dF hF hv hdec hs h4 h5 hω b1 b4
+  · push Not at hv
+    obtain ⟨h, hh⟩ := hv
+    exact Or.inl (s2adj52_of_N3 F hh)
+
 end Minimality.T24.OSpec

@@ -6016,3 +6016,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.spa5b_cell_v
 #assert_standard_axioms Minimality.T24.OSpec.spa5b_hv_of_S4
 #assert_standard_axioms Minimality.T24.OSpec.spa5b_letters_v
+-- J0D-HV (11-30): the special position hv' is the adjacent pair 52 / 64 (Type24OffOB1SpineA5u)
+#assert_standard_axioms Minimality.T24.OSpec.s2adj52_of_N3
+#assert_standard_axioms Minimality.T24.OSpec.s2adj64_of_N3
+#assert_standard_axioms Minimality.T24.OSpec.spa5d_resJ0dF'
