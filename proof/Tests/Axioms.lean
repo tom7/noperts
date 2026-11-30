@@ -456,6 +456,7 @@ import Minimality.Type24OffOB1SpineA5f
 import Minimality.Type24OffOB1SpineA5g
 import Minimality.Type24OffOB1SpineA5h
 import Minimality.Type24OffOB1SpineA5i
+import Minimality.Type24OffOB1SpineA5j
 import Minimality.Type24OffOB1SpineA1
 
 /-!
@@ -5724,3 +5725,34 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.wall_s1_empty
 #assert_standard_axioms Minimality.T24.OSpec.e3_core
 #assert_standard_axioms Minimality.T24.OSpec.q45s2adj_ne45
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_C5
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_w65
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_w34
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_Tq
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_Tq_lt
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_u_le
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_w20
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_p12
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_rho1
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_ctx
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_inner_w
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_w65_geom
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_w34_geom
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_cross_vec
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_Tq_geom
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_w20_geom
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_par
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_binet
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_det3_frame
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_dih_id
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_frame1
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_dih_geom
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_N126_geom
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_N236_geom
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_ule_geom
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_w21_geom
+#assert_standard_axioms Minimality.T24.OSpec.spa5n_S3
+#assert_standard_axioms Minimality.T24.OSpec.okE
+#assert_standard_axioms Minimality.T24.OSpec.okEm
+#assert_standard_axioms Minimality.T24.OSpec.spa5_E_cell
+#assert_standard_axioms Minimality.T24.OSpec.spa5_Em_cell
