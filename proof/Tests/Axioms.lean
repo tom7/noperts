@@ -487,6 +487,7 @@ import Minimality.Type24OffOB1SpineA5v
 import Minimality.Type24OffOB1All14
 import Minimality.Type24OffOB1RA84
 import Minimality.Type24OffOB1Off03R
+import Minimality.Type24OffOB1R25bbN7
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6056,3 +6057,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.off03tb_fcv_21m
 #assert_standard_axioms Minimality.T24.OSpec.off03tb_fcv_2163
 #assert_standard_axioms Minimality.T24.OSpec.off03_fcv_2163
+-- R25BB-N7 (11-30): N7 letter of BBMLet_b3 on R25bb (Type24OffOB1R25bbN7)
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_one_le_s
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_Lq_of_L20
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_Lq_of_L36
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_N7_core
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_N7_letter
