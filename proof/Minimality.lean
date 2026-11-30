@@ -41,7 +41,7 @@ public import Minimality.Type24Adj
 public import Minimality.Type24Face
 public import Minimality.Type24Hole
 public import Minimality.Type24HoleReduce
-public import Minimality.Type29FrontDisk
+public import Minimality.Type29ProjectedFailure
 public import Minimality.Type29CellII
 public import Minimality.Type29CellII41
 public import Minimality.Type29CellII42
@@ -1255,7 +1255,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         exact hnR (N.isRupert_K1_Z hK1 hZ)
       · by_cases hOB : inner ℝ (x 3 - x 6) (x 4 - x 6) ≤ 0 ∧ inner ℝ (x 3 - x 6) (x 5 - x 6) ≤ 0 ∧
             inner ℝ (x 4 - x 6) (x 5 - x 6) ≤ 0
-        · rcases Minimality.H29.type29_rupert_or_holeR11 N hK1 hZ hOB with hRup | hHole
+        · rcases Minimality.H29.type29_rupert_or_holeR12 N hK1 hZ hOB with hRup | hHole
           · exact hnR hRup
           · exact byThm5Faces hx hN _ h3 (fun _ => sorry)
         · -- some face angle at vertex 6 is acute: the SAT route (`NF29.isRupert_K1_offOB6`)
