@@ -32,12 +32,15 @@ def ChamberQOtherCell (N : NF29 x) : Prop :=
   FrontOf (x 2) (x 6) (x 3) (x 4) v
 
 /-- If both indicated depth pairs increase, the second tilt is a lex leaf. -/
-theorem lexAny_of_chamberQOther_depths (N : NF29 x) (hc : ChamberQOtherCell N)
+theorem lexAny_of_chamberQOther_lexDepth (N : NF29 x) (hc : ChamberQOtherCell N)
+    (tilt : ℝ³)
+    (htilt0 : 0 < ⟪(s0x_fac29 N.facets).N 0, tilt⟫)
+    (htilt5 : 0 < ⟪(s0x_fac29 N.facets).N 5, tilt⟫)
     (h21 : 0 < ⟪chamberQView N, x 2 - x 1⟫)
-    (h36 : 0 < ⟪chamberQView N, x 3 - x 6⟫) : LexAny29 (s0x_fac29 N.facets) := by
+    (h36 : LexLt3 (⟪x 6, chamberQView N⟫, ⟪x 6, tilt⟫, 0)
+      (⟪x 3, chamberQView N⟫, ⟪x 3, tilt⟫, 0)) : LexAny29 (s0x_fac29 N.facets) := by
   let F := s0x_fac29 N.facets
   let v := chamberQView N
-  let tilt := x 1 - x 3
   have hf (i : Fin 9) (j k : Fin 7) (hj : j ∈ s0x_S29 i) (hk : k ∈ s0x_S29 i) :
       ⟪F.N i, x j - x k⟫ = 0 := by
     rw [← F.hN i, F.zero i j hj, F.zero i k hk, sub_self]
@@ -52,26 +55,22 @@ theorem lexAny_of_chamberQOther_depths (N : NF29 x) (hc : ChamberQOtherCell N)
       real_inner_smul_right, real_inner_smul_right,
       hf 5 4 1 (by decide) (by decide), hf 5 5 1 (by decide) (by decide)]
     ring
-  have htilt (i : Fin 9) (h : i = 0 ∨ i = 5) : 0 < ⟪F.N i, tilt⟫ := by
-    change 0 < ⟪F.N i, x 1 - x 3⟫
-    rcases h with rfl | rfl
-    · rw [← F.hN 0, F.zero 0 1 (by decide), zero_sub, neg_pos]
-      exact F.neg 0 3 (by decide)
-    · rw [← F.hN 5, F.zero 5 1 (by decide), zero_sub, neg_pos]
-      exact F.neg 5 3 (by decide)
   have hv : v ≠ 0 := by
     intro he
     have hp : 0 < ⟪F.N 1, v⟫ := hc.1 1 (by decide)
     rw [he, inner_zero_right] at hp
     exact (lt_irrefl 0) hp
-  rw [← real_inner_comm, inner_sub_left, sub_pos] at h21 h36
+  rw [← real_inner_comm, inner_sub_left, sub_pos] at h21
+  have hlex : LexLt3 (⟪x 6, v⟫, ⟪x 6, tilt⟫, ⟪x 6, (0 : ℝ³)⟫)
+      (⟪x 3, v⟫, ⟪x 3, tilt⟫, ⟪x 3, (0 : ℝ³)⟫) := by
+    simpa only [inner_zero_right] using h36
   refine lexAny_of_clauses F (by decide) (c := chamberQOtherRim) (by decide)
     (U := {0, 1, 2, 3, 5, 8}) (Dn := {4, 6, 7}) (by decide) v tilt 0 ?_ ?_ ?_
   · intro i hi
     by_cases h : i = 0 ∨ i = 5
     · rcases h with rfl | rfl
-      · exact Or.inr ⟨hz0, Or.inl (htilt 0 (Or.inl rfl))⟩
-      · exact Or.inr ⟨hz5, Or.inl (htilt 5 (Or.inr rfl))⟩
+      · exact Or.inr ⟨hz0, Or.inl (htilt0)⟩
+      · exact Or.inr ⟨hz5, Or.inl (htilt5)⟩
     · have hm : i ∈ ({1, 2, 3, 8} : Finset (Fin 9)) := by
         simp only [mem_insert, mem_singleton] at hi ⊢
         tauto
@@ -88,9 +87,7 @@ theorem lexAny_of_chamberQOther_depths (N : NF29 x) (hc : ChamberQOtherCell N)
         intro hm
         exact (not_lt_of_ge hm.1) h21
     · rcases f0123 with h | h
-      · apply lexClause_of_notM
-        intro hm
-        exact (not_lt_of_ge hm.2.2.2) h36
+      · exact Or.inr (Or.inr (Or.inr hlex))
       · exact lexClause_of_frontOf hv h
     · apply lexClause_of_notM
       intro hm
@@ -98,12 +95,26 @@ theorem lexAny_of_chamberQOther_depths (N : NF29 x) (hc : ChamberQOtherCell N)
     · apply lexClause_of_notM
       intro hm
       exact (not_lt_of_ge hm.1) h21
-    · apply lexClause_of_notM
-      intro hm
-      exact (not_lt_of_ge hm.2.1) h36
-    · apply lexClause_of_notM
-      intro hm
-      exact (not_lt_of_ge hm.2.1) h36
+    · exact Or.inr (Or.inl hlex)
+    · exact Or.inr (Or.inl hlex)
+
+/-- The leading-depth case uses the standard tilt toward both facets. -/
+theorem lexAny_of_chamberQOther_depths (N : NF29 x) (hc : ChamberQOtherCell N)
+    (h21 : 0 < ⟪chamberQView N, x 2 - x 1⟫)
+    (h36 : 0 < ⟪chamberQView N, x 3 - x 6⟫) : LexAny29 (s0x_fac29 N.facets) := by
+  let F := s0x_fac29 N.facets
+  let tilt := x 1 - x 3
+  have htilt (i : Fin 9) (h : i = 0 ∨ i = 5) : 0 < ⟪F.N i, tilt⟫ := by
+    change 0 < ⟪F.N i, x 1 - x 3⟫
+    rcases h with rfl | rfl
+    · rw [← F.hN 0, F.zero 0 1 (by decide), zero_sub, neg_pos]
+      exact F.neg 0 3 (by decide)
+    · rw [← F.hN 5, F.zero 5 1 (by decide), zero_sub, neg_pos]
+      exact F.neg 5 3 (by decide)
+  apply lexAny_of_chamberQOther_lexDepth N hc tilt (htilt 0 (Or.inl rfl)) (htilt 5 (Or.inr rfl)) h21
+  apply Or.inl
+  change 0 < ⟪x 3, chamberQView N⟫ - ⟪x 6, chamberQView N⟫
+  rwa [← real_inner_comm, inner_sub_left] at h36
 
 /-- The mixed ray has negative depth on the fourth corner edge. -/
 theorem chamberQ_depth4_neg_of_mixed (N : NF29 x) (hOB : OB6 x)
@@ -124,6 +135,17 @@ theorem chamberQ_depth4_neg_of_mixed (N : NF29 x) (hOB : OB6 x)
 def ChamberEdge21Signs (N : NF29 x) : Prop :=
   P2_sp N.a2 N.b2 N.h2 N.s N.t ≤ N.s ∧ N.t ≤ D234_sp N.a2 N.b2 N.h2 N.s N.t
 
+/-- The explicit corner-frame coefficients of edge 2−1. -/
+theorem chamber_edge21_scaled (N : NF29 x) :
+    S_sp N.s N.t • (x 2 - x 1) =
+      (P2_sp N.a2 N.b2 N.h2 N.s N.t - N.s) • (x 4 - x 6) +
+      (D234_sp N.a2 N.b2 N.h2 N.s N.t - N.t) • (x 5 - x 6) +
+      (S_sp N.s N.t * N.h2) • (x 3 - x 6) := by
+  obtain ⟨_, h1, h2⟩ := nf29_q_coords N
+  calc
+    _ = S_sp N.s N.t • (x 2 - x 6) - S_sp N.s N.t • (x 1 - x 6) := by module
+    _ = _ := by rw [h1, h2]; module
+
 /-- On this shape subregion the two five-rim tilts force an axial tie. -/
 theorem chamberQ_axial_eq_of_hole (N : NF29 x) (hOB : OB6 x) (h : Hole29R17 x N)
     (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
@@ -138,14 +160,7 @@ theorem chamberQ_axial_eq_of_hole (N : NF29 x) (hOB : OB6 x) (h : Hole29R17 x N)
   have h4d := chamberQ_depth4_neg_of_mixed N hOB h4 h5.le
   have h5d := chamberQ_depth5_pos_of_mixed N hOB h4.le h5
   have hS : 0 < S_sp N.s N.t := sub_pos.mpr N.hst
-  have he : S_sp N.s N.t • (x 2 - x 1) =
-      (P2_sp N.a2 N.b2 N.h2 N.s N.t - N.s) • (x 4 - x 6) +
-      (D234_sp N.a2 N.b2 N.h2 N.s N.t - N.t) • (x 5 - x 6) +
-      (S_sp N.s N.t * N.h2) • (x 3 - x 6) := by
-    obtain ⟨_, h1, h2⟩ := nf29_q_coords N
-    calc
-      _ = S_sp N.s N.t • (x 2 - x 6) - S_sp N.s N.t • (x 1 - x 6) := by module
-      _ = _ := by rw [h1, h2]; module
+  have he := chamber_edge21_scaled N
   have hd := congrArg (fun z : ℝ³ => ⟪q, z⟫) he
   simp only [inner_add_right, real_inner_smul_right] at hd
   have hpos : 0 < S_sp N.s N.t * ⟪q, x 2 - x 1⟫ := by

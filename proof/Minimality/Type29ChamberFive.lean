@@ -33,15 +33,18 @@ def ChamberQFiveCell (N : NF29 x) : Prop :=
 
 /-- If vertex 5 is above the apex depth and vertex 3 is below it, every
 possible five-rim failure requires both the 2−3 and 5−1 rows. -/
-theorem chamberQFive_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQFiveCell N)
+theorem chamberQFive_rows_of_lexDepth (N : NF29 x) (hc : ChamberQFiveCell N)
+    (tilt : ℝ³)
+    (htilt0 : 0 < ⟪(s0x_fac29 N.facets).N 0, tilt⟫)
+    (htilt5 : ⟪(s0x_fac29 N.facets).N 5, tilt⟫ < 0)
     (h5 : 0 < ⟪chamberQView N, x 5 - x 6⟫)
-    (h3 : ⟪chamberQView N, x 3 - x 6⟫ < 0)
+    (h3 : LexLt3 (⟪x 3, chamberQView N⟫, ⟪x 3, tilt⟫, 0)
+      (⟪x 6, chamberQView N⟫, ⟪x 6, tilt⟫, 0))
     (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
     0 ≤ ⟪chamberQView N, x 2 - x 3⟫ ∧
     0 ≤ ⟪chamberQView N, x 5 - x 1⟫ := by
   let F := s0x_fac29 N.facets
   let v := chamberQView N
-  let tilt := x 2 - x 5
   have hf (i : Fin 9) (j k : Fin 7) (hj : j ∈ s0x_S29 i) (hk : k ∈ s0x_S29 i) :
       ⟪F.N i, x j - x k⟫ = 0 := by
     rw [← F.hN i, F.zero i j hj, F.zero i k hk, sub_self]
@@ -56,14 +59,6 @@ theorem chamberQFive_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQFiveCell N)
       real_inner_smul_right, real_inner_smul_right,
       hf 5 4 1 (by decide) (by decide), hf 5 5 1 (by decide) (by decide)]
     ring
-  have htilt0 : 0 < ⟪F.N 0, tilt⟫ := by
-    change 0 < ⟪F.N 0, x 2 - x 5⟫
-    rw [← F.hN 0, F.zero 0 2 (by decide), zero_sub, neg_pos]
-    exact F.neg 0 5 (by decide)
-  have htilt5 : ⟪F.N 5, tilt⟫ < 0 := by
-    change ⟪F.N 5, x 2 - x 5⟫ < 0
-    rw [← F.hN 5, F.zero 5 5 (by decide), sub_zero]
-    exact F.neg 5 2 (by decide)
   have hv : v ≠ 0 := by
     intro he
     have hp : 0 < ⟪F.N 1, v⟫ := hc.1 1 (by decide)
@@ -72,9 +67,13 @@ theorem chamberQFive_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQFiveCell N)
   have hP : ⟪x 6, v⟫ < ⟪x 5, v⟫ := by
     rw [← real_inner_comm, inner_sub_left, sub_pos] at h5
     exact h5
-  have hM : ⟪x 3, v⟫ < ⟪x 6, v⟫ := by
-    rw [← real_inner_comm, inner_sub_left, sub_neg] at h3
-    exact h3
+  have hM : ⟪x 3, v⟫ ≤ ⟪x 6, v⟫ := by
+    rcases h3 with h | ⟨h, _⟩
+    · exact (sub_pos.mp h).le
+    · exact le_of_eq (sub_eq_zero.mp h).symm
+  have hlex : LexLt3 (⟪x 3, v⟫, ⟪x 3, tilt⟫, ⟪x 3, (0 : ℝ³)⟫)
+      (⟪x 6, v⟫, ⟪x 6, tilt⟫, ⟪x 6, (0 : ℝ³)⟫) := by
+    simpa only [inner_zero_right] using h3
   by_contra hnrows
   push Not at hnrows
   have hbad : ⟪x 2, v⟫ < ⟪x 3, v⟫ ∨ ⟪x 5, v⟫ < ⟪x 1, v⟫ := by
@@ -110,9 +109,7 @@ theorem chamberQFive_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQFiveCell N)
       (lexClause_of_frontOf hv f0234) ?_ (lexClause_of_frontOf hv f1234) ?_
     · rcases f0123 with h | h
       · exact lexClause_of_frontOf hv h
-      · apply lexClause_of_notM
-        intro hm
-        exact (not_lt_of_ge hm.2.2.2) hM
+      · exact Or.inr (Or.inr (Or.inr hlex))
     · rcases f0123 with h | h
       · apply lexClause_of_notM
         intro hm
@@ -128,13 +125,32 @@ theorem chamberQFive_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQFiveCell N)
     · apply lexClause_of_notM
       intro hm
       rcases hbad with hb | hb
-      · exact (not_lt_of_ge hm.2.2.1) (hb.trans hM)
+      · exact (not_lt_of_ge hm.2.2.1) (hb.trans_le hM)
       · exact (not_lt_of_ge hm.2.1) hb
-    · apply lexClause_of_notM
-      intro hm
-      exact (not_lt_of_ge hm.2.2.1) hM
-    · apply lexClause_of_notM
-      intro hm
-      exact (not_lt_of_ge hm.2.2.1) hM
+    · exact Or.inr (Or.inr (Or.inl hlex))
+    · exact Or.inr (Or.inr (Or.inl hlex))
+
+/-- The leading-depth version uses the standard tilt toward 012 and away from 1456. -/
+theorem chamberQFive_rows_of_not_lexAny (N : NF29 x) (hc : ChamberQFiveCell N)
+    (h5 : 0 < ⟪chamberQView N, x 5 - x 6⟫)
+    (h3 : ⟪chamberQView N, x 3 - x 6⟫ < 0)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+    0 ≤ ⟪chamberQView N, x 2 - x 3⟫ ∧
+    0 ≤ ⟪chamberQView N, x 5 - x 1⟫ := by
+  let F := s0x_fac29 N.facets
+  let tilt := x 2 - x 5
+  have htilt0 : 0 < ⟪F.N 0, tilt⟫ := by
+    change 0 < ⟪F.N 0, x 2 - x 5⟫
+    rw [← F.hN 0, F.zero 0 2 (by decide), zero_sub, neg_pos]
+    exact F.neg 0 5 (by decide)
+  have htilt5 : ⟪F.N 5, tilt⟫ < 0 := by
+    change ⟪F.N 5, x 2 - x 5⟫ < 0
+    rw [← F.hN 5, F.zero 5 5 (by decide), sub_zero]
+    exact F.neg 5 2 (by decide)
+  apply chamberQFive_rows_of_lexDepth N hc tilt htilt0 htilt5 h5 _ hn
+  apply Or.inl
+  change 0 < ⟪x 6, chamberQView N⟫ - ⟪x 3, chamberQView N⟫
+  rw [← real_inner_comm, inner_sub_left, sub_neg] at h3
+  exact sub_pos.mpr h3
 
 end Minimality.H29
