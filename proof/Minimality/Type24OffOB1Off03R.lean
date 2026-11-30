@@ -287,8 +287,8 @@ theorem off03_fcv_2163
 
 /-- **Rim `0 3 6 1 2`, tie `z1 = z0`, `z2 < z0`**, `σ = 1`. -/
 theorem off03tb_fcv_2163 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
-    (h20 : ⟪x 2, off03_n x⟫ < ⟪x 0, off03_n x⟫) (hf61 : F.f 3 (x 6) < F.f 3 (x 1))
-    (hf21 : F.f 3 (x 2) < F.f 3 (x 1)) (hf26 : F.f 3 (x 2) ≠ F.f 3 (x 6))
+    (h20 : ⟪x 2, off03_n x⟫ < ⟪x 0, off03_n x⟫)
+    (hf1 : F.f 3 (x 6) < F.f 3 (x 1) ∨ F.f 3 (x 2) < F.f 3 (x 1)) (hf26 : F.f 3 (x 2) ≠ F.f 3 (x 6))
     (hN0 : 0 < ⟪F.N 0, off03_n x⟫) (hN1 : 0 < ⟪F.N 1, off03_n x⟫) (hN5 : ⟪F.N 5, off03_n x⟫ < 0)
     (hN7 : ⟪F.N 7, off03_n x⟫ < 0) : FaceChordView F 3 := by
   obtain ⟨h10, hd0, hdE⟩ := hT
@@ -331,7 +331,8 @@ theorem off03tb_fcv_2163 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03
       simp only [r0, r1, r2, r3, r4] <;>
       (intro h; linarith)
   · rcases lt_or_gt_of_ne hf26 with h26 | h26
-    · refine ⟨4, by decide, ?_, ?_⟩
+    · have hf21 : F.f 3 (x 2) < F.f 3 (x 1) := by rcases hf1 with h | h <;> linarith
+      refine ⟨4, by decide, ?_, ?_⟩
       · intro m hm hmS
         rcases zmod5_cases m with rfl | rfl | rfl | rfl | rfl <;>
           first
@@ -339,7 +340,8 @@ theorem off03tb_fcv_2163 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03
           | exact absurd (by decide) hmS
           | (simp only [r2, r3, r4]; first | exact h26 | exact hf21)
       · rw [r4]; exact off03_hoff hC 2 h20.ne
-    · refine ⟨2, by decide, ?_, ?_⟩
+    · have hf61 : F.f 3 (x 6) < F.f 3 (x 1) := by rcases hf1 with h | h <;> linarith
+      refine ⟨2, by decide, ?_, ?_⟩
       · intro m hm hmS
         rcases zmod5_cases m with rfl | rfl | rfl | rfl | rfl <;>
           first
@@ -368,7 +370,7 @@ def Off03LetTie' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
       -- rim 0 3 6 1 2
       (0 < ⟪F.N 0, off03_n x⟫ ∧ 0 < ⟪F.N 1, off03_n x⟫ ∧ ⟪F.N 5, off03_n x⟫ < 0 ∧ ⟪F.N 7, off03_n x⟫ < 0 ∧
         Off03Tie1 (x := x) ∧ ⟪x 2, off03_n x⟫ < ⟪x 0, off03_n x⟫ ∧
-        F.f 3 (x 6) < F.f 3 (x 1) ∧ F.f 3 (x 2) < F.f 3 (x 1)))
+        (F.f 3 (x 6) < F.f 3 (x 1) ∨ F.f 3 (x 2) < F.f 3 (x 1))))
 
 theorem off03_faceChordView_tie' (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
@@ -376,7 +378,7 @@ theorem off03_faceChordView_tie' (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 
   have hC := off03_core F h4 h5 hra hv3
   obtain ⟨h20, hf, hR⟩ := hL
   rcases hR with ⟨a0, a7⟩ | ⟨a1, a7⟩ | ⟨a5, a7, a1⟩ | ⟨a5, a7, a0⟩ | ⟨a1, a7, a5, a0, hT, hf61⟩ |
-    ⟨a0, a1, a5, a7, hT, hf21⟩ | ⟨a0, a1, a5, a7, hT, h20', hf61, hf21⟩
+    ⟨a0, a1, a5, a7, hT, hf21⟩ | ⟨a0, a1, a5, a7, hT, h20', hf1⟩
   · exact off03t_fcv_32 hC h20 a0 a7
   · exact off03t_fcv_36 hC a7 a1
   · exact off03t_fcv_26 hC h20 hf a1 a5 a7
@@ -385,7 +387,7 @@ theorem off03_faceChordView_tie' (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 
   · rcases lt_or_gt_of_ne h20 with h | h
     · exact off03tb_fcv_21m hC hT h hf21 a0 a1 a5 a7
     · exact off03tb_fcv_21p hC hT h hf21 a0 a1 a5 a7
-  · exact off03tb_fcv_2163 hC hT h20' hf61 hf21 hf a0 a1 a5 a7
+  · exact off03tb_fcv_2163 hC hT h20' hf1 hf a0 a1 a5 a7
 
 /-- `Off03Let` plus the generic rim `0 3 6 1 2` (`0 2 1 6 3`, `++--`, far vertex `6`, `σ = +1`), with `z2 < z1`. -/
 def Off03Let' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
