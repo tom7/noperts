@@ -488,6 +488,7 @@ import Minimality.Type24OffOB1All14
 import Minimality.Type24OffOB1RA84
 import Minimality.Type24OffOB1Off03R
 import Minimality.Type24OffOB1R25bbN7
+import Minimality.Type24OffOB1B1TX2d
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6063,3 +6064,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_Lq_of_L36
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_N7_core
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_N7_letter
+-- B1T-CORNER-LEAN (11-30): B1T S3 cap S7 corner views (Type24OffOB1B1TX2d)
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2dg_st
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2dg_fcv
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2dg_sg7
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2dg_faceChordView
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2dg_viewC
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2dg_dispatch
