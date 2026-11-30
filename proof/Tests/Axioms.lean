@@ -490,6 +490,7 @@ import Minimality.Type24OffOB1Off03R
 import Minimality.Type24OffOB1R25bbN7
 import Minimality.Type24OffOB1B1TX2d
 import Minimality.Type24OffOB1All15
+import Minimality.Type24OffOB1R25bbArc
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6081,3 +6082,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll15_iff_R2U
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All15
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All15
+-- R25BB-ARC-U8 (11-30): B5 arc and u8 views (Type24OffOB1R25bbArc)
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_helly1
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_helly_vec
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_B5_arc
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_B5_arc_fcv
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_fcv_u8_at
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_u8_fcv
