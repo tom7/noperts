@@ -23,6 +23,27 @@ theorem u015023_decomp (N : NF29 x) :
   dsimp [NF29.u015_023, NF29.dG, NF29.D02]
   nf29_vec N
 
+/-- Complete the square in the first depth row of the 015 × 023 cone. -/
+theorem u015023_square (N : NF29 x) :
+    let d := x 0 - x 1
+    let v := x 5 - x 1
+    let l := -N.dG
+    let m := N.D02
+    let y := (2 * l) • d - m • v
+    ⟪y, y⟫ = 4 * l * ⟪d, N.u015_023 x⟫ + m ^ 2 * ⟪v, v⟫ := by
+  let d := x 0 - x 1
+  let v := x 5 - x 1
+  let l := -N.dG
+  let m := N.D02
+  change ⟪(2 * l) • d - m • v, (2 * l) • d - m • v⟫ =
+    4 * l * ⟪d, N.u015_023 x⟫ + m ^ 2 * ⟪v, v⟫
+  rw [u015023_decomp N]
+  change ⟪(2 * l) • d - m • v, (2 * l) • d - m • v⟫ =
+    4 * l * ⟪d, l • d - m • v⟫ + m ^ 2 * ⟪v, v⟫
+  simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right,
+    ← real_inner_comm v d]
+  ring
+
 /-- A single transverse component of the first depth row can force that row
 to pass, uniformly in all components of the metric unseen by this comparison. -/
 theorem lexAny_of_015023_transverse (N : NF29 x)
@@ -42,13 +63,8 @@ theorem lexAny_of_015023_transverse (N : NF29 x)
     dsimp only [d]
     rw [inner_sub_left, sub_nonpos]
     exact (cone015023_of_not_lexAny N hc hf hn).1
-  have hy : ⟪y, y⟫ = 4 * l * ⟪d, N.u015_023 x⟫ + m ^ 2 * ⟪v, v⟫ := by
-    rw [u015023_decomp N]
-    change ⟪(2 * l) • d - m • v, (2 * l) • d - m • v⟫ =
-      4 * l * ⟪d, l • d - m • v⟫ + m ^ 2 * ⟪v, v⟫
-    simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right,
-      ← real_inner_comm v d]
-    ring
+  have hy : ⟪y, y⟫ = 4 * l * ⟪d, N.u015_023 x⟫ + m ^ 2 * ⟪v, v⟫ :=
+    u015023_square N
   have hyn : ⟪y, y⟫ ≤ m ^ 2 * ⟪v, v⟫ := by
     rw [hy]
     linarith only [mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ 4 * l by positivity) hrow]
@@ -70,6 +86,12 @@ noncomputable def frontTransverse (x : Fin 7 → ℝ³) : ℝ³ :=
   let v := x 5 - x 1
   let b := x 5 - x 6
   ⟪v, v⟫ • b - ⟪b, v⟫ • v
+
+theorem frontTransverse_orth (x : Fin 7 → ℝ³) :
+    ⟪x 5 - x 1, frontTransverse x⟫ = 0 := by
+  rw [frontTransverse, inner_sub_right, real_inner_smul_right, real_inner_smul_right,
+    real_inner_comm (x 5 - x 6) (x 5 - x 1)]
+  ring
 
 /-- The edge 1−5 has no axial coordinate. Its transverse coefficients
 are fixed by the affine shape. -/
@@ -96,12 +118,8 @@ theorem frontProjectionRes_of_hole (N : NF29 x) (h : Hole29R9 x N)
     FrontProjectionRes x N := by
   apply le_of_not_gt
   intro hsep
-  have hw : ⟪x 5 - x 1, frontTransverse x⟫ = 0 := by
-    rw [frontTransverse, inner_sub_right, real_inner_smul_right, real_inner_smul_right,
-      real_inner_comm (x 5 - x 6) (x 5 - x 1)]
-    ring
   exact (hole29_of_hole29R7 h.1.1).2.2.2.2.2.1
-    (lexAny_of_015023_transverse N hc hf (frontTransverse x) hw hsep)
+    (lexAny_of_015023_transverse N hc hf (frontTransverse x) (frontTransverse_orth x) hsep)
 
 /-- The type-29 residue with the transverse comparison on the front-diagonal chamber. -/
 def Hole29R10 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
