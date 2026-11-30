@@ -489,6 +489,7 @@ import Minimality.Type24OffOB1RA84
 import Minimality.Type24OffOB1Off03R
 import Minimality.Type24OffOB1R25bbN7
 import Minimality.Type24OffOB1B1TX2d
+import Minimality.Type24OffOB1All15
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6071,3 +6072,12 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.b1tx2dg_faceChordView
 #assert_standard_axioms Minimality.T24.OSpec.b1tx2dg_viewC
 #assert_standard_axioms Minimality.T24.OSpec.b1tx2dg_dispatch
+-- ALL15 (11-30): RA84 + B1T S3 corner cuts (Type24OffOB1All15)
+#assert_standard_axioms Minimality.T24.OSpec.j0RACut'_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.b1tS3Cut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.all15_q45_of_all14
+#assert_standard_axioms Minimality.T24.OSpec.all15_q45_to_all14
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll15_iff_All14
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll15_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All15
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All15
