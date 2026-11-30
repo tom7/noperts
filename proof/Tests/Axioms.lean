@@ -480,6 +480,7 @@ import Minimality.Type24OffOB1T26R
 import Minimality.Type24OffOB1R25bbHA
 import Minimality.Type24OffOB1SpineA5s
 import Minimality.Type24OffOB1GLc
+import Minimality.Type24OffOB1R25bbK23
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5988,3 +5989,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.glc_false
 #assert_standard_axioms Minimality.T24.OSpec.glc_alg
 #assert_standard_axioms Minimality.T24.OSpec.glc_orth3
+-- R25BB-K23-LEAN (11-30): K23 edge view on R25bb, Q < 0 (Type24OffOB1R25bbK23)
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_K23_anchor
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_K23_fcv
