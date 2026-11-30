@@ -483,6 +483,7 @@ import Minimality.Type24OffOB1GLc
 import Minimality.Type24OffOB1R25bbK23
 import Minimality.Type24OffOB1SpineA5t
 import Minimality.Type24OffOB1SpineA5u
+import Minimality.Type24OffOB1SpineA5v
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6020,3 +6021,12 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.s2adj52_of_N3
 #assert_standard_axioms Minimality.T24.OSpec.s2adj64_of_N3
 #assert_standard_axioms Minimality.T24.OSpec.spa5d_resJ0dF'
+-- S2ADJ-BD (11-30): adjacent S2 pairs of J0b / J0d (Type24OffOB1SpineA5v)
+#assert_standard_axioms Minimality.T24.OSpec.adj26_pureB
+#assert_standard_axioms Minimality.T24.OSpec.adj26_tiltOK_b
+#assert_standard_axioms Minimality.T24.OSpec.adjJ0b_core
+#assert_standard_axioms Minimality.T24.OSpec.s2adj_resJ0bU
+#assert_standard_axioms Minimality.T24.OSpec.s2adj_resJ0bF
+#assert_standard_axioms Minimality.T24.OSpec.s2adj_resJ0dU
+#assert_standard_axioms Minimality.T24.OSpec.s2adj_resJ0dF
+#assert_standard_axioms Minimality.T24.OSpec.s2adj_J0bd
