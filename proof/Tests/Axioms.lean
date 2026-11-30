@@ -479,6 +479,7 @@ import Minimality.Type24OffOB1R25bbM
 import Minimality.Type24OffOB1T26R
 import Minimality.Type24OffOB1R25bbHA
 import Minimality.Type24OffOB1SpineA5s
+import Minimality.Type24OffOB1GLc
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5981,3 +5982,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.spa5b_frame1
 #assert_standard_axioms Minimality.T24.OSpec.spa5b_S3r
 #assert_standard_axioms Minimality.T24.OSpec.spa5b_cell
+-- GLC-LEAN (11-30): GLc disjunct of J64GL empty given J64RL (Type24OffOB1GLc)
+#assert_standard_axioms Minimality.T24.OSpec.glc_n8_false
+#assert_standard_axioms Minimality.T24.OSpec.glc_n7_neg
+#assert_standard_axioms Minimality.T24.OSpec.glc_false
+#assert_standard_axioms Minimality.T24.OSpec.glc_alg
+#assert_standard_axioms Minimality.T24.OSpec.glc_orth3
