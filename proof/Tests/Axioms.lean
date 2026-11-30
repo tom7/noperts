@@ -485,6 +485,7 @@ import Minimality.Type24OffOB1SpineA5t
 import Minimality.Type24OffOB1SpineA5u
 import Minimality.Type24OffOB1SpineA5v
 import Minimality.Type24OffOB1All14
+import Minimality.Type24OffOB1RA84
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6042,3 +6043,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll14_iff_R2U
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All14
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All14
+-- RA84-LEAN (11-30): K0 view on the right-angle ties (Type24OffOB1RA84)
+#assert_standard_axioms Minimality.T24.OSpec.ra84_k0_52
+#assert_standard_axioms Minimality.T24.OSpec.ra84_k0sym
