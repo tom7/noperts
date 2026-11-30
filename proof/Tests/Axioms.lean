@@ -472,6 +472,7 @@ import Minimality.Type24OffOB1B1TX2w
 import Minimality.Type24OffOB1Off03Tie
 import Minimality.Type24OffOB1SpineA5p
 import Minimality.Type24OffOB1R25bbB57
+import Minimality.Type24OffOB1B1TX2c
 
 /-!
 # The headline theorems use only the standard axioms
@@ -5914,3 +5915,30 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_fcv_B7_at
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_B5_data
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_B7_data
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5U
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_N5
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_N7
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_coef
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_h1c
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_z50
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_midD
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_midC
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_su5C
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_su5D
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_ev
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_hA35
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_S6
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_viewD
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_viewC
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_faceChordView
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2_z63_slide
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2_ev_ne_pair
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2_ev_ne63
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2_su5P5
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2Let''_of_Let'
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2_faceChordView''
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2_left_dispatch
+#assert_standard_axioms Minimality.T24.OSpec.resB1T_x2_dispatch2
+#assert_standard_axioms Minimality.T24.OSpec.resB1T_dispatch2
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_certD
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2fc5_certC
