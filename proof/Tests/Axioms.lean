@@ -491,6 +491,7 @@ import Minimality.Type24OffOB1R25bbN7
 import Minimality.Type24OffOB1B1TX2d
 import Minimality.Type24OffOB1All15
 import Minimality.Type24OffOB1R25bbArc
+import Minimality.Type24OffOB1Off03S
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6089,3 +6090,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_B5_arc_fcv
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_fcv_u8_at
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_u8_fcv
+-- OFF03-T9T10 (11-30): Off03 tie rims T9 / T10, rim-only letters (Type24OffOB1Off03S)
+#assert_standard_axioms Minimality.T24.OSpec.off03tb_fcv_2613
+#assert_standard_axioms Minimality.T24.OSpec.off03tb_fcv_6213
+#assert_standard_axioms Minimality.T24.OSpec.off03_fcv_61r
+#assert_standard_axioms Minimality.T24.OSpec.off03_faceChordView_tie''
+#assert_standard_axioms Minimality.T24.OSpec.off03_faceChordView''
