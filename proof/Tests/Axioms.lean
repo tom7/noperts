@@ -482,6 +482,7 @@ import Minimality.Type24OffOB1SpineA5s
 import Minimality.Type24OffOB1GLc
 import Minimality.Type24OffOB1R25bbK23
 import Minimality.Type24OffOB1SpineA5t
+import Minimality.Type24OffOB1SpineA5u
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6006,3 +6007,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.spa5b_cell'
 #assert_standard_axioms Minimality.T24.OSpec.spa5b_resJ0bU
 #assert_standard_axioms Minimality.T24.OSpec.spa5b_resJ0bF
+-- J0D-MIRROR (11-30): J0d as the pi24 mirror of J0b (Type24OffOB1SpineA5u; extra hS4m)
+#assert_standard_axioms Minimality.T24.OSpec.tilt_mirror'
+#assert_standard_axioms Minimality.T24.OSpec.adj_mirror'
+#assert_standard_axioms Minimality.T24.OSpec.s2_mirror'
+#assert_standard_axioms Minimality.T24.OSpec.spa5d_resJ0dU
+#assert_standard_axioms Minimality.T24.OSpec.spa5d_resJ0dF
