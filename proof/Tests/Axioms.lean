@@ -509,6 +509,8 @@ import Minimality.Type24OffOB1B1TA115
 import Minimality.Type24OffOB1All23
 import Minimality.Type24OffOB1SpineA1T
 import Minimality.Type24OffOB1All24
+import Minimality.Type24OffOB1SpineBS1S2
+import Minimality.Type24OffOB1All25
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6247,3 +6249,22 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll24_iff_R2U
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All24
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All24
+
+-- BS1S2-LEAN (12-01): Carbon A117 closer of the spine loci BS1_S2 / CT1_S2 (Type24OffOB1SpineBS1S2, Type24OffOB1All25)
+#assert_standard_axioms Minimality.T24.OSpec.bs1_depth_core
+#assert_standard_axioms Minimality.T24.OSpec.bs1_rep
+#assert_standard_axioms Minimality.T24.OSpec.bs1_det_r
+#assert_standard_axioms Minimality.T24.OSpec.bs1_det24
+#assert_standard_axioms Minimality.T24.OSpec.bs1_depth
+#assert_standard_axioms Minimality.T24.OSpec.bs1_x34
+#assert_standard_axioms Minimality.T24.OSpec.bs1_a5
+#assert_standard_axioms Minimality.T24.OSpec.bs1_306
+#assert_standard_axioms Minimality.T24.OSpec.bs1S2Cut_of_lexAny
+#assert_standard_axioms Minimality.T24.OSpec.bs1S2Cut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.resBs1_false
+#assert_standard_axioms Minimality.T24.OSpec.resCt1_false
+#assert_standard_axioms Minimality.T24.OSpec.all25_q45_of_all24
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll25_iff_All24
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll25_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All25
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All25
