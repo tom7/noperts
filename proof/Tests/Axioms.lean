@@ -503,6 +503,8 @@ import Minimality.Type24OffOB1R25bbB6w
 import Minimality.Type24OffOB1All20
 import Minimality.Type24OffOB1B1TClassA
 import Minimality.Type24OffOB1All21
+import Minimality.Type24OffOB1B1TClassB
+import Minimality.Type24OffOB1All22
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6176,3 +6178,21 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll21_iff_R2U
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All21
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All21
+
+-- B1T-CLASSB (11-30): S3 class B, nine letters derived (Type24OffOB1B1TClassB, Type24OffOB1All22)
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2cb_kappa
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2cb_lx2
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2cb_z60
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2cb_z63
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2cb_z16
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2cb_f5
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2cb_sep
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2cb_far
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2cb_viewC_core
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2cb_viewC
+#assert_standard_axioms Minimality.T24.OSpec.b1tClassBCut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.all22_q45_of_all21
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll22_iff_All21
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll22_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All22
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All22
