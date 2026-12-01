@@ -505,6 +505,8 @@ import Minimality.Type24OffOB1B1TClassA
 import Minimality.Type24OffOB1All21
 import Minimality.Type24OffOB1B1TClassB
 import Minimality.Type24OffOB1All22
+import Minimality.Type24OffOB1B1TA115
+import Minimality.Type24OffOB1All23
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6196,3 +6198,26 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll22_iff_R2U
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All22
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All22
+
+-- B1TX2-A115 (12-01): Carbon A115 view 1F on facet 016 (Type24OffOB1B1TA115, Type24OffOB1All23)
+#assert_standard_axioms Minimality.T24.OSpec.a115_N_ne
+#assert_standard_axioms Minimality.T24.OSpec.a115_cross_cyc
+#assert_standard_axioms Minimality.T24.OSpec.a115_w_self
+#assert_standard_axioms Minimality.T24.OSpec.a115_N1N5_pos
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2a115_h1_ne
+#assert_standard_axioms Minimality.T24.OSpec.a115_su3
+#assert_standard_axioms Minimality.T24.OSpec.a115_ev_ne
+#assert_standard_axioms Minimality.T24.OSpec.a115_inner
+#assert_standard_axioms Minimality.T24.OSpec.a115_cert
+#assert_standard_axioms Minimality.T24.OSpec.a115_perp
+#assert_standard_axioms Minimality.T24.OSpec.a115_not_both
+#assert_standard_axioms Minimality.T24.OSpec.a115_not_both'
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2a115_faceChordView_1F
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2a115_dispatch
+#assert_standard_axioms Minimality.T24.OSpec.a115Cut_of_anyFaceChord
+#assert_standard_axioms Minimality.T24.OSpec.a115Cut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.all23_q45_of_all22
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll23_iff_All22
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll23_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All23
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All23
