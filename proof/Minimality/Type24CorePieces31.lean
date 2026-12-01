@@ -224,7 +224,7 @@ private lemma hq_ex06_w0536 : WallE_cell0536_t7_32_62 hq_ex06_x hq_ex06_F := by
   have hz06_E1 : ⟪hq_ex06_x 0, hq_ex06_x 6 - hq_ex06_x 2⟫ =
       ⟪hq_ex06_x 6, hq_ex06_x 6 - hq_ex06_x 2⟫ := hq_ex06_tie06.2
   have hs_val : cellRimScalar cell0536 2 0 3 1 hq_ex06_x = -4451449 / 8388608 := by
-    rw [cellRimScalar, if_pos (by decide), show (2 + 1 : ZMod cell0536.k) = 3 by decide]
+    rw [cellRimScalar, ite_eq_left (by decide), show (2 + 1 : ZMod cell0536.k) = 3 by decide]
     simp [cell0536, Cell0234.c0536, Split.det3, hq_ex06_x]; norm_num
   constructor
   · intro i0 L
@@ -290,8 +290,6 @@ private lemma hq_ex06_w0536 : WallE_cell0536_t7_32_62 hq_ex06_x hq_ex06_F := by
           (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
       | ((refine hq_neg_segLet_of_single (Sum.inl ⟨1, by decide⟩) ?_ ?_ <;>
           (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inl ⟨2, by decide⟩) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
 
 private lemma hq_ex06_wA0 : WallE_cellA0_t2_20_50 hq_ex06_x hq_ex06_F := by
   have hf20 : ⟪-hq_ex06_F.N 8, hq_ex06_x 2 - hq_ex06_x 0⟫ ≤ 0 := by
@@ -307,7 +305,7 @@ private lemma hq_ex06_wA0 : WallE_cellA0_t2_20_50 hq_ex06_x hq_ex06_F := by
 set_option maxHeartbeats 1200000 in
 private lemma hq_ex06_wB0 : WallE_cellB0_t2_20_50 hq_ex06_x hq_ex06_F := by
   have hs_val : cellRimScalar cellB0 0 5 5 0 hq_ex06_x = -1125693 / 4194304 := by
-    rw [cellRimScalar, if_pos (by decide), show (0 + 1 : ZMod cellB0.k) = 1 by decide]
+    rw [cellRimScalar, ite_eq_left (by decide), show (0 + 1 : ZMod cellB0.k) = 1 by decide]
     simp [cellB0, SF.cB, Split.det3, hq_ex06_x]; norm_num
   constructor
   · intro i0 L
@@ -329,7 +327,7 @@ private lemma hq_ex06_wB0 : WallE_cellB0_t2_20_50 hq_ex06_x hq_ex06_F := by
         | ((refine hq_neg_segLet_of_single (Sum.inr 4) ?_ ?_ <;>
             (simp [rForm, SF.cB, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; first | (split_ifs with hc <;> first | (norm_num; done) | (exfalso; revert hc; decide)) | (norm_num; done))); done)
         | ((refine hq_neg_segLet_of_single (Sum.inr 5) ?_ ?_ <;>
-            (simp [rForm, SF.cB, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; first | (split_ifs with hc <;> first | (norm_num; done) | (exfalso; revert hc; decide)) | (norm_num; done))); done)
+            (simp [rForm, SF.cB, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; first | (split_ifs with hc <;> first | (norm_num; done) | (exfalso; revert hc; decide)) )); done)
     · push Not at hL
       have hj5 : ((5 - i0 : ZMod 6).val) < L :=
         lt_of_lt_of_le (ZMod.val_lt (5 - i0)) hL
@@ -362,22 +360,6 @@ private lemma hq_ex06_wB0 : WallE_cellB0_t2_20_50 hq_ex06_x hq_ex06_F := by
           (dsimp only [Sum.elim]; simp [dForm, SF.cB, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; split_ifs with hc <;> first | (norm_num; done) | (exfalso; revert hc; dsimp [ZMod]; decide))); done)
       | ((refine hq_neg_segLet_of_single (Sum.inr (Sum.inl ⟨0, by decide⟩)) ?_ ?_ <;>
           (dsimp only [Sum.elim]; simp [hForm, SF.cB, hq_ex06_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inr (Sum.inl ⟨1, by decide⟩)) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hForm, SF.cB, hq_ex06_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inr (Sum.inl ⟨2, by decide⟩)) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hForm, SF.cB, hq_ex06_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inr (Sum.inl ⟨3, by decide⟩)) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hForm, SF.cB, hq_ex06_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inr (Sum.inl ⟨4, by decide⟩)) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hForm, SF.cB, hq_ex06_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inr (Sum.inl ⟨5, by decide⟩)) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hForm, SF.cB, hq_ex06_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inl ⟨0, by decide⟩) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inl, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inl ⟨1, by decide⟩) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inl, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inl ⟨2, by decide⟩) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inl, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
 
 set_option maxHeartbeats 800000 in
 /-- **Task HQ Gap (`PersistTie (0, 6)`):** `(hq_ex06_x, hq_ex06_F)` satisfies ALL Task HQ

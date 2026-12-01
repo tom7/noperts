@@ -446,19 +446,19 @@ theorem hp_persistTie_50_counterexample :
       · right; refine ⟨⟨1, by dsimp [cell0536, Cell0234.c0536, ZMod]; decide⟩, ?_, ?_⟩ <;>
           (simp [dForm, cell0536, Cell0234.c0536, a236Seg, hp_ex50_x, PiLp.inner_apply, Fin.sum_univ_three]; (try rw [if_pos (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); (try rw [if_neg (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); norm_num)
       · right; refine ⟨⟨3, by dsimp [cell0536, Cell0234.c0536, ZMod]; decide⟩, ?_, ?_⟩ <;>
-          (simp [dForm, cell0536, Cell0234.c0536, a236Seg, hp_ex50_x, PiLp.inner_apply, Fin.sum_univ_three]; (try rw [if_pos (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); (try rw [if_neg (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); norm_num)
+          (simp [dForm, Cell0234.c0536, a236Seg, hp_ex50_x, PiLp.inner_apply, Fin.sum_univ_three]; (try rw [if_pos (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); (try rw [if_neg (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); norm_num)
       · left; refine ⟨⟨0, by dsimp [cell0536, Cell0234.c0536, ZMod]; decide⟩, ?_, ?_⟩ <;>
           (simp only [hForm]; (try rw [hp_c0536_0]); (try rw [hp_c0536_1]); (try rw [hp_c0536_2]); (try rw [hp_c0536_3]); simp [Cell0234.c0536, a236Seg, hp_ex50_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
       · left; refine ⟨⟨0, by dsimp [cell0536, Cell0234.c0536, ZMod]; decide⟩, ?_, ?_⟩ <;>
           (simp only [hForm]; (try rw [hp_c0536_0]); (try rw [hp_c0536_1]); (try rw [hp_c0536_2]); (try rw [hp_c0536_3]); simp [Cell0234.c0536, a236Seg, hp_ex50_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
       · right; refine ⟨⟨1, by dsimp [cell0536, Cell0234.c0536, ZMod]; decide⟩, ?_, ?_⟩ <;>
-          (simp [dForm, cell0536, Cell0234.c0536, a236Seg, hp_ex50_x, PiLp.inner_apply, Fin.sum_univ_three]; (try rw [if_pos (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); (try rw [if_neg (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); norm_num)
+          (simp [dForm, Cell0234.c0536, a236Seg, hp_ex50_x, PiLp.inner_apply, Fin.sum_univ_three]; (try rw [if_pos (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); (try rw [if_neg (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); norm_num)
       · right; refine ⟨⟨3, by dsimp [cell0536, Cell0234.c0536, ZMod]; decide⟩, ?_, ?_⟩ <;>
-          (simp [dForm, cell0536, Cell0234.c0536, a236Seg, hp_ex50_x, PiLp.inner_apply, Fin.sum_univ_three]; (try rw [if_pos (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); (try rw [if_neg (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); norm_num)
+          (simp [dForm, Cell0234.c0536, a236Seg, hp_ex50_x, PiLp.inner_apply, Fin.sum_univ_three]; (try rw [if_pos (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); (try rw [if_neg (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); norm_num)
       · left; refine ⟨⟨0, by dsimp [cell0536, Cell0234.c0536, ZMod]; decide⟩, ?_, ?_⟩ <;>
-          (simp only [hForm]; (try rw [hp_c0536_0]); (try rw [hp_c0536_1]); (try rw [hp_c0536_2]); (try rw [hp_c0536_3]); simp [Cell0234.c0536, a236Seg, hp_ex50_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
+          (simp only [hForm]; (try rw [hp_c0536_0]); (try rw [hp_c0536_1]); rw [hp_c0536_2]; (try rw [hp_c0536_3]); simp [Cell0234.c0536, a236Seg, hp_ex50_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
       · left; refine ⟨⟨0, by dsimp [cell0536, Cell0234.c0536, ZMod]; decide⟩, ?_, ?_⟩ <;>
-          (simp only [hForm]; (try rw [hp_c0536_0]); (try rw [hp_c0536_1]); (try rw [hp_c0536_2]); (try rw [hp_c0536_3]); simp [Cell0234.c0536, a236Seg, hp_ex50_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
+          (simp only [hForm]; (try rw [hp_c0536_0]); (try rw [hp_c0536_1]); rw [hp_c0536_2]; (try rw [hp_c0536_3]); simp [Cell0234.c0536, a236Seg, hp_ex50_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
       · right; refine ⟨⟨0, by dsimp [cell0536, Cell0234.c0536, ZMod]; decide⟩, ?_, ?_⟩ <;>
           (simp [dForm, cell0536, Cell0234.c0536, a236Seg, hp_ex50_x, PiLp.inner_apply, Fin.sum_univ_three]; (try rw [if_pos (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); (try rw [if_neg (by dsimp [cell0536, Cell0234.c0536, ZMod]; decide)]); norm_num)
       · right; refine ⟨⟨2, by dsimp [cell0536, Cell0234.c0536, ZMod]; decide⟩, ?_, ?_⟩ <;>

@@ -186,7 +186,7 @@ theorem glc_n7_neg (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0
     rw [ec] at this; nlinarith
   have b0 : 0 < b := by
     have : 0 < ⟪u, x 5 - x 0⟫ := by
-      rw [hu]; simp only [inner_sub_left, real_inner_comm] at hb0 ⊢; linarith
+      rw [hu]; simp only [inner_sub_left] at hb0 ⊢; linarith
     rw [ub] at this; nlinarith
   have p1 : p < 1 := by
     have : x 2 - x 4 = (p - 1) • e + q • u + r • v := by rw [hx4]; rw [X2]; module
@@ -258,7 +258,7 @@ theorem glc_n7_neg (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0
   have al : ⟪x 2 - x 5, x 0 - x 3⟫ = -((p - a) * ⟪e, e⟫ + (q - b) * ⟪u, u⟫) := by
     have : x 0 - x 3 = -(e + u) := by rw [hx3]; abel
     rw [this, e25, inner_neg_right]
-    simp only [inner_add_left, inner_add_right, real_inner_smul_left, heu, hev, hue, hve, hvu, huv]; ring
+    simp only [inner_add_left, inner_add_right, real_inner_smul_left, heu, hue, hve, hvu]; ring
   have be : ⟪x 2 - x 5, x 5 - x 0⟫ = (p - a) * a * ⟪e, e⟫ + (q - b) * b * ⟪u, u⟫ + (r - s) * s * ⟪v, v⟫ := by
     rw [e25, hx5]
     simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, heu, hev, hue, hve, hvu,

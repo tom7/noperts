@@ -623,7 +623,7 @@ theorem spa5b_hv_of_S4 {F : S0xFac 9 s0x_S24 x} (hS3 : F.f 3 (x 2) = F.f 3 (x 6)
     (hS4 : ¬ Q45S4LocusJ0 F) : ∀ h : ℝ, x 6 - x 4 ≠ h • F.N 3 := by
   intro h h64
   have hS4' := not_not.1 hS4
-  rw [if_neg (by rw [hS3]; exact lt_irrefl _)] at hS4'
+  rw [ite_eq_right (by rw [hS3]; exact lt_irrefl _)] at hS4'
   rcases hS4' with c | c | c
   · exact c (by rw [h64]; exact jb_triv2 _ _ _)
   · rw [h64, real_inner_smul_left, spa5r_ort F 3 5 4 (by decide) (by decide)] at c

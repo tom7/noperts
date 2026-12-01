@@ -584,7 +584,7 @@ theorem spa5b_S3r {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
       t * (t - 1) * ⟪x 5 - x 0, x 5 - x 0⟫ := by
     have e : ⟪x 3 - x 4, x 3 - x 5⟫ = (s - 1) * s * ⟪x 4 - x 0, x 4 - x 0⟫ +
         ((s - 1) * (t - 1) + t * s) * ⟪x 4 - x 0, x 5 - x 0⟫ + t * (t - 1) * ⟪x 5 - x 0, x 5 - x 0⟫ := by
-      rw [eB, ey, jb_gram] <;> ring
+      rw [eB, ey, jb_gram]
     have h1 : ⟪x 3 - x 4, x 3 - x 5⟫ = ⟪x 3 - x 4, x 3 - x 4⟫ + ⟪x 3 - x 4, x 4 - x 5⟫ := by
       rw [← inner_add_right]; congr 1; abel
     rw [← e, h1]
