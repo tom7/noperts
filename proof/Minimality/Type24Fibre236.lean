@@ -429,13 +429,13 @@ example :
   have hb3 : oblX2 ex236_x 3 = 9/10 := by
     rw [oblX2, vol3, hdet]; simp [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
   have hc3 : oblX6 ex236_x 3 = 9/10 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX6, vol3, hdet]; simp [ex236_x]; try norm_num
   have ha4 : oblX0 ex236_x 4 = 1 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX0, vol3, hdet]; simp [ex236_x]; try norm_num
   have hb4 : oblX2 ex236_x 4 = 1/10 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX2, vol3, hdet]; simp [ex236_x]; try norm_num
   have hc4 : oblX6 ex236_x 4 = 1 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX6, vol3, hdet]; simp [ex236_x]; try norm_num
   have ha5 : oblX0 ex236_x 5 = 1 := by
     rw [oblX0, vol3, hdet]; simp [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
   have hb5 : oblX2 ex236_x 5 = 1 := by

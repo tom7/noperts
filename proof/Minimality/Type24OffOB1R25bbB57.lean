@@ -158,13 +158,13 @@ theorem r25bbl_B5_data (F : S0xFac 9 s0x_S24 x)
     rw [hQe, r25bbl_inner_comb2]
     linear_combination (-s) * E1 + (-t) * E2
   have hC : ⟪g8, g6⟫ < 0 := by
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith [mul_nonneg hc (show (0:ℝ) ≤ s + t - 1 by linarith)]
   have hs1 : 1 < s := by
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith [mul_nonneg (sub_nonneg.mpr hc) hA.le, mul_pos ht (neg_pos.mpr hC)]
   have ht1 : 1 < t := by
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith [mul_nonneg (sub_nonneg.mpr hc) hB.le, mul_pos hs (neg_pos.mpr hC)]
   -- 1 + r > 0 from facet 3
   have hρ : 0 < 1 + r := by
@@ -175,7 +175,7 @@ theorem r25bbl_B5_data (F : S0xFac 9 s0x_S24 x)
     have b1 := F.neg 3 2 (by decide)
     have b2 := F.neg 3 6 (by decide)
     rw [e25, real_inner_smul_right, a2] at a1
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     have hh := mul_nonneg (neg_nonneg.mpr hc) (neg_nonneg.mpr b2.le)
     linarith [hh, a1, b1]
   refine ⟨?_, ?_, ⟨c2, hc2, fun y => ?_⟩, ?_, ?_⟩
@@ -225,7 +225,7 @@ theorem r25bbl_B5_data (F : S0xFac 9 s0x_S24 x)
       linarith
     have w2 : F.f 0 (x 6) - F.f 0 (x 4) = ⟪F.N 0, x 6 - x 4⟫ := (F.hN 0 _ _)
     have w3 : 0 < ⟪F.N 0, x 6 - x 4⟫ := by
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith [mul_nonneg hρ.le (neg_nonneg.mpr hc)]
     nlinarith [mul_pos (sub_pos.mpr hs1) (neg_pos.mpr n4), mul_pos ht (neg_pos.mpr n5)]
 
@@ -391,7 +391,7 @@ theorem r25bbl_B5_anchor (F : S0xFac 9 s0x_S24 x)
       have h2 : ⟪r25bbl_uB5 x ε, x 5 - x 3⟫ = ⟪x 5 - x 3, r25bbl_uB5 x ε⟫ := real_inner_comm _ _
       rw [h2] at h
       have h' : ⟪x 5 - x 3, r25bbl_uB5 x ε⟫ < 0 := by
-        by_contra hc; push_neg at hc
+        by_contra hc; push Not at hc
         nlinarith [mul_nonneg hc2.le hc]
       rw [inner_sub_left] at h'; linarith
     refine ⟨hε, hN0, hN1, hN2, hN3, hN5, e6', e7', e8', hz53, e31', e32', e36', ?_, ?_, hf5, hf6, hoff⟩
@@ -485,7 +485,7 @@ theorem r25bbl_base (F : S0xFac 9 s0x_S24 x)
     have b1 := F.neg 3 2 (by decide)
     have b2 := F.neg 3 6 (by decide)
     rw [e25, real_inner_smul_right, a2] at a1
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     have hh := mul_nonneg (neg_nonneg.mpr hc) (neg_nonneg.mpr b2.le)
     linarith [hh, a1, b1]
   refine ⟨s, t, r, c2, c6, c8, hs, ht, hst, hdec, hρ, e25, hc2, hc6, hc8, fun y => ?_, fun y => ?_,
@@ -525,13 +525,13 @@ theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
   have ha : 0 < ⟪x 6 - x 4, x 6 - x 4⟫ := real_inner_self_pos.mpr (ne (by decide))
   -- signs of C, s, t
   have hC : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith [mul_nonneg (neg_nonneg.mpr hc) (show (0:ℝ) ≤ s + t - 1 by linarith)]
   have hs1 : s < 1 := by
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith [mul_nonneg (sub_nonneg.mpr hc) hA.le, mul_pos ht hC]
   have ht1 : t < 1 := by
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith [mul_nonneg (sub_nonneg.mpr hc) hB.le, mul_pos hs hC]
   obtain ⟨F0, hF0d⟩ : ∃ F0 : ℝ, F0 = -F.f 7 (x 0) := ⟨_, rfl⟩
   obtain ⟨F4, hF4d⟩ : ∃ F4 : ℝ, F4 = -F.f 7 (x 4) := ⟨_, rfl⟩
@@ -584,14 +584,14 @@ theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
   have hF50 : F4 * (1 + r) < F0 := by
     have e : (s + t - 1) * (F0 - (1 + r) * F4) = F4 * (s + (1 - s) * (1 + r)) := by
       linear_combination (1 + 0 * r) * EF
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     have := mul_nonpos_of_nonneg_of_nonpos hσ.le (show F0 - (1 + r) * F4 ≤ 0 by linarith)
     have h2 : 0 < F4 * (s + (1 - s) * (1 + r)) := by positivity
     linarith
   have hF04 : F4 < F0 := by
     have e : (s + t - 1) * (F0 - F4) = F4 * (t * (1 + r) + (1 - t)) := by
       linear_combination (1 + 0 * r) * EF
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     have := mul_nonpos_of_nonneg_of_nonpos hσ.le (show F0 - F4 ≤ 0 by linarith)
     have h2 : 0 < F4 * (t * (1 + r) + (1 - t)) := by
       have : 0 < t * (1 + r) + (1 - t) := by nlinarith [mul_pos ht hρ]
@@ -605,7 +605,7 @@ theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
     have h := F.hN 0 (x 2) (x 5)
     rw [e25, real_inner_smul_right, z2] at h
     have w3 : 0 < ⟪F.N 0, x 6 - x 4⟫ := by
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith [mul_nonneg hρ.le (neg_nonneg.mpr hc)]
     rw [hw', F.inner_sub 0 2 0, z0, z2]
     nlinarith [mul_pos hF0 w3]
@@ -654,7 +654,7 @@ theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
       rw [p5] at Ep
       linear_combination (F.f 5 (x 4)) * EF - F4 * Ep
     have : F4 * F.f 5 (x 3) < 0 := mul_neg_of_pos_of_neg hF4 n3
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     have := mul_nonneg hσ.le hc
     linarith
   · -- N6

@@ -68,17 +68,17 @@ theorem r25bbl_expand_u (g8 g6 v w y u : ℝ³) (a b c : ℝ) (ha : a = ⟪g8, g
   exact this
 
 theorem r25bbl_sgn_neg {a P R : ℝ} (h : a * P = R) (hP : 0 < P) (hR : R < 0) : a < 0 := by
-  by_contra hc; push_neg at hc; nlinarith [mul_nonneg hc hP.le]
+  by_contra hc; push Not at hc; nlinarith [mul_nonneg hc hP.le]
 
 theorem r25bbl_sgn_pos {a P R : ℝ} (h : a * P = R) (hP : 0 < P) (hR : 0 < R) : 0 < a := by
-  by_contra hc; push_neg at hc; nlinarith [mul_nonneg (neg_nonneg.mpr hc) hP.le]
+  by_contra hc; push Not at hc; nlinarith [mul_nonneg (neg_nonneg.mpr hc) hP.le]
 
 theorem r25bbl_c1 {A B C D s t mu : ℝ} (hA : 0 < A) (hB : 0 < B) (hmu : 0 < mu) (ht : 0 < t)
     (hD : 0 < D) (hDd : D = A * B - C ^ 2) (E1 : (1 - s) * A = t * C) :
     0 < (t + mu) * B - (1 - s) * C := by
   have h : A * ((t + mu) * B - (1 - s) * C) = t * D + mu * A * B := by
     rw [hDd]; linear_combination (-C) * E1
-  by_contra hc; push_neg at hc
+  by_contra hc; push Not at hc
   nlinarith [mul_nonpos_of_nonneg_of_nonpos hA.le hc, mul_pos ht hD, mul_pos (mul_pos hmu hA) hB]
 
 set_option maxHeartbeats 3200000 in
@@ -176,7 +176,7 @@ theorem r25bbl_core (F : S0xFac 9 s0x_S24 x)
     have h1 : 0 < s * t * (⟪x 4 - x 0, x 4 - x 0⟫ * ⟪x 5 - x 0, x 5 - x 0⟫ -
         ⟪x 4 - x 0, x 5 - x 0⟫ ^ 2) := by
       rw [hDst]; exact mul_pos (mul_pos hA hB) (by linarith)
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith [mul_nonpos_of_nonneg_of_nonpos (mul_pos hs ht).le hc]
   have hw6 : ⟪x 3 - x 4, x 5 - x 0⟫ ≠ 0 := by
     have e : x 3 - x 4 = (s - 1) • (x 4 - x 0) + t • (x 5 - x 0) := by
@@ -199,27 +199,27 @@ theorem r25bbl_core (F : S0xFac 9 s0x_S24 x)
   · intro hq
     obtain ⟨a1, -⟩ := hpos hq
     have hLn : L < 0 := by
-      by_contra hc; push_neg at hc; nlinarith [mul_nonneg (add_pos ht hmu).le hc]
+      by_contra hc; push Not at hc; nlinarith [mul_nonneg (add_pos ht hmu).le hc]
     have hs1 : 1 < s := by
-      by_contra hc; push_neg at hc; nlinarith [mul_nonneg (sub_nonneg.mpr hc) (neg_nonneg.mpr hLn.le)]
+      by_contra hc; push Not at hc; nlinarith [mul_nonneg (sub_nonneg.mpr hc) (neg_nonneg.mpr hLn.le)]
     have hC : ⟪x 4 - x 0, x 5 - x 0⟫ < 0 := by
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       rw [hQC] at hq; nlinarith [mul_nonneg hc (by linarith : (0 : ℝ) ≤ s + t - 1)]
     have ht1 : 1 < t := by
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith [mul_nonneg (sub_nonneg.mpr hc) hB.le, mul_neg_of_pos_of_neg hs hC]
     exact ⟨hs1, ht1, hLn, hC⟩
   · intro hq
     obtain ⟨a1, -⟩ := hneg hq
     have hLp : 0 < L := by
-      by_contra hc; push_neg at hc; nlinarith [mul_nonneg (add_pos ht hmu).le (neg_nonneg.mpr hc)]
+      by_contra hc; push Not at hc; nlinarith [mul_nonneg (add_pos ht hmu).le (neg_nonneg.mpr hc)]
     have hs1 : s < 1 := by
-      by_contra hc; push_neg at hc; nlinarith [mul_nonneg (sub_nonneg.mpr hc) hLp.le]
+      by_contra hc; push Not at hc; nlinarith [mul_nonneg (sub_nonneg.mpr hc) hLp.le]
     have hC : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       rw [hQC] at hq; nlinarith [mul_nonneg (neg_nonneg.mpr hc) (by linarith : (0 : ℝ) ≤ s + t - 1)]
     have ht1 : t < 1 := by
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith [mul_nonneg (sub_nonneg.mpr hc) hB.le, mul_pos hs hC]
     exact ⟨hs1, ht1, hLp, hC⟩
   · intro n
@@ -292,7 +292,7 @@ theorem r25bbl_A5_of_R25bb' (F : S0xFac 9 s0x_S24 x)
   have n4 := F.neg 5 4 (by decide)
   have n5 := F.neg 5 5 (by decide)
   have hρ : 0 < 1 + r := by
-    by_contra hc; push_neg at hc; nlinarith [mul_nonneg (neg_nonneg.mpr hc) (neg_nonneg.mpr n4.le)]
+    by_contra hc; push Not at hc; nlinarith [mul_nonneg (neg_nonneg.mpr hc) (neg_nonneg.mpr n4.le)]
   have hF5 : F.f 5 (x 5) = (1 + r) * F.f 5 (x 4) := by linarith
   have e4 := j64e5_ev5 F 4
   have e5 := j64e5_ev5 F 5
@@ -343,7 +343,7 @@ theorem r25bbl_A5_of_R25bb' (F : S0xFac 9 s0x_S24 x)
     have key := r25bbl_keyM hF5 fx3 hG5 gx3.symm
     have hM : F.f 7 (x 4) * F.f 5 (x 0) - F.f 5 (x 4) * F.f 7 (x 0) < 0 := by
       have h1 := mul_pos_of_neg_of_neg g4 n3
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t - 1) hc]
     rw [hF5, hG5] at hf
     have hf' : ⟪F.N 7, u⟫ * ((-F.f 5 (x 4)) * (A * B - C ^ 2)) =
@@ -365,7 +365,7 @@ theorem r25bbl_A5_of_R25bb' (F : S0xFac 9 s0x_S24 x)
     have a5 := F.neg 0 5 (by decide)
     have a6 := F.neg 0 6 (by decide)
     have hP0 : 0 < F.f 0 (x 6) - F.f 0 (x 4) := by
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith [mul_nonneg hρ.le (neg_nonneg.mpr hc)]
     have hm6 : (F.f 0 (x 6) - F.f 0 (x 4)) * (F.f 5 (x 5) - F.f 5 (x 0)) -
         (-F.f 5 (x 4)) * F.f 0 (x 5) = (F.f 0 (x 6) - F.f 0 (x 4)) * (-F.f 5 (x 0)) := by
@@ -453,7 +453,7 @@ theorem r25bbl_A7_of_R25bb' (F : S0xFac 9 s0x_S24 x)
   have g4 := F.neg 7 4 (by decide)
   have g5 := F.neg 7 5 (by decide)
   have hρ : 0 < 1 + r := by
-    by_contra hc; push_neg at hc; nlinarith [mul_nonneg (neg_nonneg.mpr hc) (neg_nonneg.mpr g4.le)]
+    by_contra hc; push Not at hc; nlinarith [mul_nonneg (neg_nonneg.mpr hc) (neg_nonneg.mpr g4.le)]
   have hG5 : F.f 7 (x 5) = (1 + r) * F.f 7 (x 4) := by linarith
   have hG3 : F.f 7 (x 0) + s * (F.f 7 (x 4) - F.f 7 (x 0)) +
       t * (F.f 7 (x 5) - F.f 7 (x 0)) = 0 := gx3.symm
@@ -464,7 +464,7 @@ theorem r25bbl_A7_of_R25bb' (F : S0xFac 9 s0x_S24 x)
         -F.f 7 (x 4) * ((1 - t) + t * (1 + r)) := by linear_combination (-1 : ℝ) * hEG
     have h2 : 0 < -F.f 7 (x 4) * ((1 - t) + t * (1 + r)) :=
       mul_pos (by linarith) (by nlinarith [mul_pos ht hρ])
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t - 1) (neg_nonneg.mpr hc)]
   have hq7 : 0 < F.f 7 (x 5) - F.f 7 (x 0) := by
     have h : (s + t - 1) * (F.f 7 (x 5) - F.f 7 (x 0)) =
@@ -472,14 +472,14 @@ theorem r25bbl_A7_of_R25bb' (F : S0xFac 9 s0x_S24 x)
       rw [hG5]; linear_combination (-1 : ℝ) * hEG
     have h2 : 0 < -F.f 7 (x 4) * (s + (1 + r) * (1 - s)) :=
       mul_pos (by linarith) (by nlinarith [mul_pos hρ (sub_pos.mpr hs1)])
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t - 1) (neg_nonneg.mpr hc)]
   have hK : 0 < B * (F.f 7 (x 4) - F.f 7 (x 0)) - C * (F.f 7 (x 5) - F.f 7 (x 0)) := by
     have h : s * (B * (F.f 7 (x 4) - F.f 7 (x 0)) - C * (F.f 7 (x 5) - F.f 7 (x 0))) =
         -B * F.f 7 (x 5) := by
       linear_combination B * hG3 + (F.f 7 (x 5) - F.f 7 (x 0)) * E2
     have h2 : 0 < -B * F.f 7 (x 5) := mul_pos_of_neg_of_neg (by linarith) g5
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith [mul_nonneg hs.le (neg_nonneg.mpr hc)]
   have eP7 : ⟪F.N 7, x 6 - x 4⟫ = -F.f 7 (x 4) := by
     rw [F.inner_sub 7 6 4, F.zero 7 6 (by decide)]; ring
@@ -508,7 +508,7 @@ theorem r25bbl_A7_of_R25bb' (F : S0xFac 9 s0x_S24 x)
       have h2 : 0 < A * (((t + mu) * B - (1 - s) * C) * (F.f 7 (x 4) - F.f 7 (x 0)) -
           mu * C * (F.f 7 (x 5) - F.f 7 (x 0))) := by
         rw [h]; exact add_pos (mul_pos (mul_pos ht hD) hp7) (mul_pos (mul_pos hmu hA) hK)
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith [mul_nonpos_of_nonneg_of_nonpos hA.le hc]
     have hf' : ⟪F.N 3, u⟫ * ((-F.f 7 (x 4)) * (A * B - C ^ 2)) =
         L * F.f 3 (x 6) * (((t + mu) * B - (1 - s) * C) * (F.f 7 (x 4) - F.f 7 (x 0)) -
@@ -531,19 +531,19 @@ theorem r25bbl_A7_of_R25bb' (F : S0xFac 9 s0x_S24 x)
     have key := r25bbl_keyM hF5 fx3 hG5 hG3
     have hM : 0 < -(F.f 7 (x 4) * F.f 5 (x 0) - F.f 5 (x 4) * F.f 7 (x 0)) := by
       have h1 := mul_pos_of_neg_of_neg g4 n3
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t - 1) (neg_nonneg.mpr hc)]
     have hBC : 0 < B - C := by
       have h : (1 - t) * (B - C) = C * (s + t - 1) := by linear_combination E2
       have h2 : 0 < C * (s + t - 1) := mul_pos hC (by linarith)
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith [mul_nonneg (sub_nonneg.mpr ht1.le) (neg_nonneg.mpr hc)]
     have hbr : 0 < ((t + mu) * B - (1 - s) * C) - mu * C := by
       have h : A * (((t + mu) * B - (1 - s) * C) - mu * C) = t * (A * B - C ^ 2) + mu * A * (B - C) := by
         linear_combination (-C) * E1
       have h2 : 0 < A * (((t + mu) * B - (1 - s) * C) - mu * C) := by
         rw [h]; exact add_pos (mul_pos ht hD) (mul_pos (mul_pos hmu hA) hBC)
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith [mul_nonpos_of_nonneg_of_nonpos hA.le hc]
     rw [hF5, hG5] at hf
     have hf' : ⟪F.N 5, u⟫ * ((-F.f 7 (x 4)) * (A * B - C ^ 2)) =

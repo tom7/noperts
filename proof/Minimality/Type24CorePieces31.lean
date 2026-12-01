@@ -252,15 +252,15 @@ private lemma hq_ex06_w0536 : WallE_cell0536_t7_32_62 hq_ex06_x hq_ex06_F := by
     · exact hq_neg_segLet_of_pair (Sum.inr (Sum.inr ⟨1, by decide⟩)) (Sum.inl ⟨0, by decide⟩)
         (by dsimp only [Sum.elim]; simp only [Sum.elim_inr, Sum.elim_inl, dForm]; split_ifs with hc <;> first | (simp [Cell0234.c0536, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; revert hc; dsimp [ZMod]; decide))
         (by dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
-        (by dsimp only [Sum.elim]; simp only [Sum.elim_inr, Sum.elim_inl, dForm]; split_ifs with hc <;> first | (simp [Cell0234.c0536, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; revert hc; dsimp [ZMod]; decide))
-        (by dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
-        (by dsimp only [Sum.elim]; simp only [Sum.elim_inr, Sum.elim_inl, dForm]; split_ifs with hc1 hc2 <;> first | (simp [Cell0234.c0536, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; first | (revert hc1; dsimp [ZMod]; decide) | (revert hc2; dsimp [ZMod]; decide)))
+        (by dsimp only [Sum.elim]; simp only [dForm]; split_ifs with hc <;> first | (simp [Cell0234.c0536, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; revert hc; dsimp [ZMod]; decide))
+        (by dsimp only [Sum.elim]; simp [hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
+        (by dsimp only [Sum.elim]; simp only [dForm]; split_ifs with hc1 hc2 <;> first | (simp [Cell0234.c0536, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; first | (revert hc1; dsimp [ZMod]; decide) | (revert hc2; dsimp [ZMod]; decide)))
     · exact hq_neg_segLet_of_pair (Sum.inl ⟨2, by decide⟩) (Sum.inr (Sum.inr ⟨2, by decide⟩))
-        (by dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
-        (by dsimp only [Sum.elim]; simp only [Sum.elim_inr, Sum.elim_inl, dForm]; split_ifs with hc <;> first | (simp [Cell0234.c0536, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; revert hc; dsimp [ZMod]; decide))
-        (by dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
-        (by dsimp only [Sum.elim]; simp only [Sum.elim_inr, Sum.elim_inl, dForm]; split_ifs with hc <;> first | (simp [Cell0234.c0536, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; revert hc; dsimp [ZMod]; decide))
-        (by dsimp only [Sum.elim]; simp only [Sum.elim_inr, Sum.elim_inl, dForm]; split_ifs with hc1 hc2 <;> first | (simp [Cell0234.c0536, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; first | (revert hc1; dsimp [ZMod]; decide) | (revert hc2; dsimp [ZMod]; decide)))
+        (by dsimp only [Sum.elim]; simp [hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
+        (by dsimp only [Sum.elim]; simp only [dForm]; split_ifs with hc <;> first | (simp [Cell0234.c0536, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; revert hc; dsimp [ZMod]; decide))
+        (by dsimp only [Sum.elim]; simp [hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
+        (by dsimp only [Sum.elim]; simp only [dForm]; split_ifs with hc <;> first | (simp [Cell0234.c0536, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; revert hc; dsimp [ZMod]; decide))
+        (by dsimp only [Sum.elim]; simp only [dForm]; split_ifs with hc1 hc2 <;> first | (simp [Cell0234.c0536, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; first | (revert hc1; dsimp [ZMod]; decide) | (revert hc2; dsimp [ZMod]; decide)))
     · exact hq_neg_segLet_of_pair (Sum.inr (Sum.inr ⟨1, by decide⟩)) (Sum.inr (Sum.inr ⟨0, by decide⟩))
         (by dsimp only [Sum.elim]; simp only [Sum.elim_inr, Sum.elim_inl, dForm]; split_ifs with hc <;> first | (simp [Cell0234.c0536, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; revert hc; dsimp [ZMod]; decide))
         (by dsimp only [Sum.elim]; simp only [Sum.elim_inr, Sum.elim_inl, dForm]; split_ifs with hc <;> first | (simp [Cell0234.c0536, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done) | (exfalso; revert hc; dsimp [ZMod]; decide))
@@ -282,14 +282,6 @@ private lemma hq_ex06_w0536 : WallE_cell0536_t7_32_62 hq_ex06_x hq_ex06_F := by
           (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hForm, Cell0234.c0536, hq_ex06_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
       | ((refine hq_neg_segLet_of_single (Sum.inr (Sum.inl ⟨1, by decide⟩)) ?_ ?_ <;>
           (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hForm, Cell0234.c0536, hq_ex06_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inr (Sum.inl ⟨2, by decide⟩)) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hForm, Cell0234.c0536, hq_ex06_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inr (Sum.inl ⟨3, by decide⟩)) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hForm, Cell0234.c0536, hq_ex06_x, cross, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inl ⟨0, by decide⟩) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
-      | ((refine hq_neg_segLet_of_single (Sum.inl ⟨1, by decide⟩) ?_ ?_ <;>
-          (dsimp only [Sum.elim]; simp [Sum.elim_inr, Sum.elim_inl, hq_ex06_F, hq_ex06_N, hq_ex06_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num; done)); done)
 
 private lemma hq_ex06_wA0 : WallE_cellA0_t2_20_50 hq_ex06_x hq_ex06_F := by
   have hf20 : ⟪-hq_ex06_F.N 8, hq_ex06_x 2 - hq_ex06_x 0⟫ ≤ 0 := by
