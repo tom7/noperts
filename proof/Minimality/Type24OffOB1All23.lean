@@ -10,7 +10,7 @@ nopert229 notes/B1TX2-SPEC.md section 16 (grade LEAN).  `b1tx2a115_faceChordView
 facet signs, `h1 : <N1, (x6 - x0) x (x2 - x0)> /= 0` and `f7 x1 <= f7 x0`, so on the hole one of the two fails:
 
 * `A115Cut F`: `<N1, (x6 - x0) x (x2 - x0)> = 0 ∨ f7 x0 < f7 x1`; holds on the hole, on both sides
-  (`a115Cut_of_hole`, via `¬ AnyFaceChord`);
+  (`a115Cut_of_hole`, via `¬ AnyFaceChord`);;
 * `Q45ResWAll23 F := Q45ResWAll22 F ∧ A115Cut F ∧ A115Cut (sym24 F)`; `OpenSpecialAll23 ↔ OpenSpecialAll22`.
 -/
 
@@ -27,7 +27,7 @@ namespace Minimality.T24.OSpec
 
 variable {x : Fin 7 → ℝ³}
 
-/-- **A115 cut**: the view `1F` is unavailable, i.e. `h1` fails or `f7 x0 < f7 x1`. -/
+/-- **A115 cut**: the view `1F` is unavailable, i.e. `h1` fails or `f7 x0 < f7 x1`. Vacuous on `CbarIn` by `f7_x0_lt_x1_of_cbarIn` (Carbon A119). -/
 def A115Cut {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ⟪F.N 1, cross (x 6 - x 0) (x 2 - x 0)⟫ = 0 ∨ F.f 7 (x 0) < F.f 7 (x 1)
 
