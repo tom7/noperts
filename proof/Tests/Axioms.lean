@@ -501,6 +501,8 @@ import Minimality.Type24OffOB1R25bbA7w
 import Minimality.Type24OffOB1All19
 import Minimality.Type24OffOB1R25bbB6w
 import Minimality.Type24OffOB1All20
+import Minimality.Type24OffOB1B1TClassA
+import Minimality.Type24OffOB1All21
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6162,3 +6164,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll20_iff_R2U
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All20
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All20
+
+-- B1T-CLASSA (11-30): S3 class A outside the open region (Type24OffOB1B1TClassA, Type24OffOB1All21)
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2_side026
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2_W_ne
+#assert_standard_axioms Minimality.T24.OSpec.classA_core
+#assert_standard_axioms Minimality.T24.OSpec.b1tx2_s3_classA_not_open
+#assert_standard_axioms Minimality.T24.OSpec.b1tClassACut
+#assert_standard_axioms Minimality.T24.OSpec.all21_q45_of_all20
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll21_iff_All20
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll21_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All21
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All21
