@@ -507,6 +507,8 @@ import Minimality.Type24OffOB1B1TClassB
 import Minimality.Type24OffOB1All22
 import Minimality.Type24OffOB1B1TA115
 import Minimality.Type24OffOB1All23
+import Minimality.Type24OffOB1SpineA1T
+import Minimality.Type24OffOB1All24
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6221,3 +6223,27 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll23_iff_R2U
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All23
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All23
+-- A1T-LEAN (12-01): Carbon A116 closer of the spine locus A1 T (Type24OffOB1SpineA1T, Type24OffOB1All24)
+#assert_standard_axioms Minimality.T24.OSpec.a1t_coords
+#assert_standard_axioms Minimality.T24.OSpec.a1t_pos
+#assert_standard_axioms Minimality.T24.OSpec.a1t_K
+#assert_standard_axioms Minimality.T24.OSpec.a1t_K'
+#assert_standard_axioms Minimality.T24.OSpec.a1t_f3
+#assert_standard_axioms Minimality.T24.OSpec.a1t_f4
+#assert_standard_axioms Minimality.T24.OSpec.a1t_f2
+#assert_standard_axioms Minimality.T24.OSpec.a1t_f8
+#assert_standard_axioms Minimality.T24.OSpec.a1t_depth
+#assert_standard_axioms Minimality.T24.OSpec.a1t_step21
+#assert_standard_axioms Minimality.T24.OSpec.a1t_lex_of
+#assert_standard_axioms Minimality.T24.OSpec.a1t_w2
+#assert_standard_axioms Minimality.T24.OSpec.a1t_gen
+#assert_standard_axioms Minimality.T24.OSpec.a1t_lexPos3_or_neg
+#assert_standard_axioms Minimality.T24.OSpec.a1t_w6
+#assert_standard_axioms Minimality.T24.OSpec.a1t_lexAny
+#assert_standard_axioms Minimality.T24.OSpec.a1tCut_of_lexAny
+#assert_standard_axioms Minimality.T24.OSpec.a1tCut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.all24_q45_of_all23
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll24_iff_All23
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll24_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All24
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All24
