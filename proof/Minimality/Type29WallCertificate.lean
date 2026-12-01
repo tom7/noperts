@@ -66,6 +66,28 @@ theorem lexAny_of_axis5_wall_certificate (N : NF29 x) (hOB : OB6 x)
     · simpa [coords] using hX
   exact hcontra.elim
 
+/-- For `0 < t ≤ 1` and `0 ≤ u5`, the comparison is necessary and
+sufficient for a signed linear certificate using these two rows. -/
+theorem axis5_wall_certificate_exists_iff {t u4 u5 : ℝ}
+    (ht : 0 < t) (ht1 : t ≤ 1) (hu5 : 0 ≤ u5) :
+    (∃ w0 w1 : ℝ, 0 ≤ w0 ∧ 0 ≤ w1 ∧
+      w0 * (t - 1) + w1 * u4 < 0 ∧ w0 * t - w1 * u5 ≤ 0) ↔
+      t * u4 < (1 - t) * u5 := by
+  constructor
+  · rintro ⟨w0, w1, _, hw1, hd, hm⟩
+    have hd' := mul_neg_of_pos_of_neg ht hd
+    have hm' := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr ht1) hm
+    have hid : t * (w0 * (t - 1) + w1 * u4) + (1 - t) * (w0 * t - w1 * u5) =
+        w1 * (t * u4 - (1 - t) * u5) := by ring
+    have hn := add_neg_of_neg_of_nonpos hd' hm'
+    rw [hid] at hn
+    by_contra! hc
+    exact (not_lt_of_ge (mul_nonneg hw1 (sub_nonneg.mpr hc))) hn
+  · intro hc
+    refine ⟨u5, t, hu5, ht.le, ?_, ?_⟩
+    · nlinarith only [hc]
+    · rw [mul_comm u5 t, sub_self]
+
 /-- On the axis wall, the first-view and quadrilateral failure bounds
 are incompatible under a uniform shape comparison. -/
 theorem lexAny_of_chamberAxis5WallCover (N : NF29 x) (hOB : OB6 x)
