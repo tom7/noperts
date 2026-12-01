@@ -511,6 +511,7 @@ import Minimality.Type24OffOB1SpineA1T
 import Minimality.Type24OffOB1All24
 import Minimality.Type24OffOB1SpineBS1S2
 import Minimality.Type24OffOB1All25
+import Minimality.Type24CorePieces32
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6268,3 +6269,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll25_iff_R2U
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All25
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All25
+
+-- Task HR (Hydrogen, 12-01): persistent w4 ties (Type24CorePieces32)
+#assert_standard_axioms Minimality.T24.Cell.hr_persistTie_35
+#assert_standard_axioms Minimality.T24.Cell.hr_persistTie_06
+#assert_standard_axioms Minimality.T24.Cell.hr_persistTie_50
+#assert_standard_axioms Minimality.T24.Cell.hr_tieWR_close
