@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type29ChamberFiveCover
-public import Minimality.Type29ChamberNegative
+public import Minimality.Type29WallCertificate
 public import Minimality.Type29Chamber234Cover
 
 @[expose] public section

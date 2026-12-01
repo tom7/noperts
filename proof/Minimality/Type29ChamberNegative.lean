@@ -264,23 +264,21 @@ private theorem chamberFirst_scaled (N : NF29 x) :
   dsimp [chamberFirst4, chamberFirst5, D035_sp, P0_sp, S_sp, NF29.dG, NF29.D02]
   nf29_vec N
 
-/-- On the axis wall, the first-view and quadrilateral failure bounds
-are incompatible under a uniform shape comparison. -/
-theorem lexAny_of_chamberAxis5WallCover (N : NF29 x) (hOB : OB6 x)
+/-- On the axis wall, failure of the first view gives an upper bound
+on the transverse Gram correlation. -/
+theorem chamberAxis5_first_gram_of_not_lexAny (N : NF29 x) (hOB : OB6 x)
     (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
-    (h02 : N.h0 < N.h2) (h5 : chamberQAxis5 N = 0) (htilt : N.P5 < N.D02)
-    (hU5 : 0 ≤ chamberFirst5 N)
-    (hcmp : N.t * chamberFirst4 N < (1 - N.t) * chamberFirst5 N) :
-    LexAny29 (s0x_fac29 N.facets) := by
-  by_contra hn
+    (h02 : N.h0 ≤ N.h2) (h5 : chamberQAxis5 N = 0)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+    0 ≤ chamberFirst4 N * ⟪x 4 - x 6, x 4 - x 6⟫ +
+      chamberFirst5 N * ⟪x 4 - x 6, x 5 - x 6⟫ := by
   have h4 : chamberQAxis4 N < 0 := lt_of_not_ge fun hp =>
     (not_lt_of_ge h5.le) (chamberQAxis5_pos_of_axis4_nonneg N hp)
-  have hquad := (chamberNegative_failure_of_axis5_eq N h02 h5 htilt hn).axis5_gram N h5
   have hband := (exists_failure015023_iff N hc).1 ⟨_, gramSchurFloor_lt_nf29 N,
     failureRows015023_of_not_lexAny N hc hf hn⟩
   have hcross : ⟪chamberQView N, N.u015_023 x⟫ ≤ 0 := by
     rw [chamberQView, inner_neg_left, neg_nonpos, crossingDirection015023 N]
-    exact crossed015023_nonneg N hband h02.le
+    exact crossed015023_nonneg N hband h02
   have hq := chamberQ_scaled_coordinates N
   rw [h5, zero_smul, add_zero] at hq
   let e := x 4 - x 6
@@ -295,18 +293,10 @@ theorem lexAny_of_chamberAxis5WallCover (N : NF29 x) (hOB : OB6 x)
   simp only [real_inner_smul_left, inner_add_left] at hgram
   have h3 := mul_nonpos_of_nonneg_of_nonpos
     (mul_nonneg (neg_nonneg.mpr hc.1.le) (mul_nonneg hS N.hh0.le)) hOB.1
-  have hu : 0 ≤ chamberFirst4 N * ⟪e, e⟫ + chamberFirst5 N * ⟪e, x 5 - x 6⟫ := by
-    have hfirst' := mul_nonneg hS hfirst
-    rw [← real_inner_comm (N.u015_023 x) e] at hgram
-    rw [← real_inner_comm (x 5 - x 6) e] at hgram
-    linarith only [hgram, hfirst', h3]
-  have hee : 0 < ⟪e, e⟫ := real_inner_self_pos.mpr
-    (sub_ne_zero.mpr fun hz => absurd (N.inj hz) (by decide))
-  have hcomp := mul_neg_of_neg_of_pos (sub_neg.mpr hcmp) hee
-  have hquad' := mul_nonpos_of_nonneg_of_nonpos hU5 hquad
-  have hu' := mul_nonneg N.ht.le hu
-  dsimp only [e] at hcomp hu'
-  nlinarith only [hcomp, hquad', hu']
+  have hfirst' := mul_nonneg hS hfirst
+  rw [← real_inner_comm (N.u015_023 x) e] at hgram
+  rw [← real_inner_comm (x 5 - x 6) e] at hgram
+  linarith only [hgram, hfirst', h3]
 
 /-- The four-rim obstruction forces a negative fourth depth, and a
 positive fifth depth when t < 1. -/
