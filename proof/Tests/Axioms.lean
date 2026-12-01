@@ -497,6 +497,7 @@ import Minimality.Type24OffOB1All17
 import Minimality.Type24OffOB1All18
 import Minimality.Type24OffOB1R25bbTL
 import Minimality.Type24OffOB1R25bbD6
+import Minimality.Type24OffOB1R25bbA7w
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6129,3 +6130,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- R25BB-D6 (11-30): depth/facet-sign dictionary D6 (Type24OffOB1R25bbD6)
 #assert_standard_axioms Minimality.T24.OSpec.r25bbd6_N4_N3
 #assert_standard_axioms Minimality.T24.OSpec.r25bb_D6
+
+-- R25BB-A7W (11-30): explicit A7 witness view (Type24OffOB1R25bbA7w)
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_fcv_A7w_at
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_ev_ne_uA7
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_A7w_anchor
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_A7w_fcv
