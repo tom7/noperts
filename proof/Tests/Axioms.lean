@@ -498,6 +498,7 @@ import Minimality.Type24OffOB1All18
 import Minimality.Type24OffOB1R25bbTL
 import Minimality.Type24OffOB1R25bbD6
 import Minimality.Type24OffOB1R25bbA7w
+import Minimality.Type24OffOB1All19
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6136,3 +6137,12 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_ev_ne_uA7
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_A7w_anchor
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_A7w_fcv
+
+-- ALL19 (11-30): A7 arc cut (Type24OffOB1All19)
+#assert_standard_axioms Minimality.T24.OSpec.a7wLet_anyFaceChord
+#assert_standard_axioms Minimality.T24.OSpec.a7wCut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.all19_q45_of_all18
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll19_iff_All18
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll19_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All19
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All19
