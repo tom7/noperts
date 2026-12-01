@@ -499,6 +499,8 @@ import Minimality.Type24OffOB1R25bbTL
 import Minimality.Type24OffOB1R25bbD6
 import Minimality.Type24OffOB1R25bbA7w
 import Minimality.Type24OffOB1All19
+import Minimality.Type24OffOB1R25bbB6w
+import Minimality.Type24OffOB1All20
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6146,3 +6148,17 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll19_iff_R2U
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All19
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All19
+
+-- R25BB-B6W (11-30): explicit B6 witness view (Type24OffOB1R25bbB6w)
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_fcv_b6w_at
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_b6w_anchor
+#assert_standard_axioms Minimality.T24.OSpec.r25bbl_b6w_fcv
+
+-- ALL20 (11-30): B6 arc cut (Type24OffOB1All20)
+#assert_standard_axioms Minimality.T24.OSpec.b6wLet_anyFaceChord
+#assert_standard_axioms Minimality.T24.OSpec.b6wCut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.all20_q45_of_all19
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll20_iff_All19
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll20_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All20
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All20
