@@ -15,8 +15,8 @@ namespace Minimality.Type08Sp.C2
 theorem k86_pts_c1 {a a' b b' c c' d R : ℝ³} {α1 β1 β6 γ6 ν : ℝ}
     (hC : K6mCoords a a' b b' c c' d α1 β1 β6 γ6) (hβ : 1 < β1)
     (hR : R = (c - d) + (ν / β1) • (a - d)) :
-    let P := (β1⁻¹ • (a - d))
-    let Q := (β1⁻¹ • (c' - a))
+    let P := β1⁻¹ • (a - d)
+    let Q := β1⁻¹ • (c' - a)
     det3 P Q R ≠ 0 ∧
     fpoint P Q R d (0, 0, 0) = d ∧
     fpoint P Q R d (β1, 0, 0) = a ∧
@@ -35,12 +35,11 @@ theorem k86_pts_c1 {a a' b b' c c' d R : ℝ³} {α1 β1 β6 γ6 ν : ℝ}
       field_simp; ring
     rw [e]; exact mul_ne_zero (inv_ne_zero hb0) hdet
   · rw [k17f_fp]; module
-  · rw [k17f_fp]
-  · rw [k17f_fp, hca, hR]
-  · rw [k17f_fp, hR]
-  · rw [k17f_fp, hca, hR, ha']
-  · rw [k17f_fp, hca, hR, hb']
-  · rw [k17f_fp, hc']
-  all_goals match_scalars <;> field_simp <;> ring
+  · rw [k17f_fp]; match_scalars <;> field_simp <;> ring
+  · rw [k17f_fp, hca, hR]; match_scalars <;> field_simp <;> ring
+  · rw [k17f_fp, hR]; match_scalars <;> field_simp <;> ring
+  · rw [k17f_fp, hca, hR, ha']; match_scalars <;> field_simp <;> ring
+  · rw [k17f_fp, hca, hR, hb']; match_scalars <;> field_simp <;> ring
+  · rw [k17f_fp, hc']; match_scalars <;> field_simp <;> ring
 
 end Minimality.Type08Sp.C2
