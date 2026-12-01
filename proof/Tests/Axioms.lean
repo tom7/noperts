@@ -512,6 +512,8 @@ import Minimality.Type24OffOB1All24
 import Minimality.Type24OffOB1SpineBS1S2
 import Minimality.Type24OffOB1All25
 import Minimality.Type24CorePieces32
+import Minimality.Type24OffOB1SpineWall
+import Minimality.Type24OffOB1All26
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6275,3 +6277,29 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.hr_persistTie_06
 #assert_standard_axioms Minimality.T24.Cell.hr_persistTie_50
 #assert_standard_axioms Minimality.T24.Cell.hr_tieWR_close
+
+-- WALL-LEAN (12-01): Carbon A118 tie-free wall closer (Type24OffOB1SpineWall, Type24OffOB1All26)
+#assert_standard_axioms Minimality.T24.OSpec.a1w_coords
+#assert_standard_axioms Minimality.T24.OSpec.a1w_s_lt_one
+#assert_standard_axioms Minimality.T24.OSpec.A1WBase.toBase
+#assert_standard_axioms Minimality.T24.OSpec.a1w_f7
+#assert_standard_axioms Minimality.T24.OSpec.a1w_f6
+#assert_standard_axioms Minimality.T24.OSpec.a1w_I1
+#assert_standard_axioms Minimality.T24.OSpec.a1w_I2
+#assert_standard_axioms Minimality.T24.OSpec.a1w_I3
+#assert_standard_axioms Minimality.T24.OSpec.a1w_lexPos3_nonneg
+#assert_standard_axioms Minimality.T24.OSpec.a1w_w6
+#assert_standard_axioms Minimality.T24.OSpec.a1w_lexAny
+#assert_standard_axioms Minimality.T24.OSpec.A1WBaseM.toSym
+#assert_standard_axioms Minimality.T24.OSpec.a1w_lexAny_mirror
+#assert_standard_axioms Minimality.T24.OSpec.resWallZ_single_lexAny
+#assert_standard_axioms Minimality.T24.OSpec.resWallZ_single_false
+#assert_standard_axioms Minimality.T24.OSpec.wallCut_of_lexAny
+#assert_standard_axioms Minimality.T24.OSpec.wallCut_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.wallCut_mirror
+#assert_standard_axioms Minimality.T24.OSpec.resWallZ_false_of_cut
+#assert_standard_axioms Minimality.T24.OSpec.all26_q45_of_all25
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll26_iff_All25
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll26_iff_R2U
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All26
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All26
