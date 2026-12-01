@@ -514,6 +514,8 @@ import Minimality.Type24OffOB1All25
 import Minimality.Type24CorePieces32
 import Minimality.Type24OffOB1SpineWall
 import Minimality.Type24OffOB1All26
+import Minimality.Type24CorePieces33
+import Minimality.Type24OB1HS
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6303,3 +6305,12 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll26_iff_R2U
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All26
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All26
+
+-- Task HS (Hydrogen, 12-01): weak-crown persistent ties and OB1UTieWR (Type24CorePieces33, Type24OB1HS)
+#assert_standard_axioms Minimality.T24.Cell.hs_persistTie_35
+#assert_standard_axioms Minimality.T24.Cell.hs_persistTie_06
+#assert_standard_axioms Minimality.T24.Cell.hs_persistTie_50
+#assert_standard_axioms Minimality.T24.Cell.hs_triplePt
+#assert_standard_axioms Minimality.T24.Cell.hs_ob1UTieWR
+#assert_standard_axioms Minimality.T24.Cell.hs_um_openOB1_of_parts
+#assert_standard_axioms Minimality.T24.Cell.hs_ee8_frontier_openOB1
