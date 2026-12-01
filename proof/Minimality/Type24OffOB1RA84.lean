@@ -80,7 +80,7 @@ theorem ra84_k0_52 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 2 - x 5, x 5 - x 0⟫ = 0
     ring
   have h34 : ⟪x 3 - x 4, x 0 - x 4⟫ = (1 - s) * ⟪x 4 - x 0, x 4 - x 0⟫ := by
     rw [show x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) by abel, hdec, show x 0 - x 4 = -(x 4 - x 0) by abel]
-    simp only [inner_neg_right, inner_add_left, inner_sub_left, real_inner_smul_left, hc', hc]
+    simp only [inner_neg_right, inner_add_left, inner_sub_left, real_inner_smul_left, hc']
     ring
   have e := bs_f7 F hdec
   refine ⟨k0_up5 F ha4, ?_, Or.inl ⟨k0_dn6 F hs0 le_rfl hdec, ?_⟩⟩
@@ -109,9 +109,9 @@ theorem ra84_k0sym (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) (hc : ⟪x 4 - x 
   have o4 : oblX0 (x ∘ Sym.pi24) 4 = oblX0 x 5 := by rw [Sym.oblX0_comp_pi24]; simp
   refine ra84_k0_52 (Sym.sym24 F) (x := x ∘ Sym.pi24) (s := t) (t := s) ?_ ?_ ?_ ?_ ht0 ht1 ?_
     (by rw [o4]; exact ha5)
-  · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_4, Sym.pi24_5, Sym.pi24_2, Sym.pi24_6]; exact h4
-  · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_4, Sym.pi24_5, Sym.pi24_2, Sym.pi24_6]; exact h5
-  · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_3, Sym.pi24_4, Sym.pi24_5]; exact hra
+  · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_5, Sym.pi24_2, Sym.pi24_6]; exact h4
+  · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_4, Sym.pi24_5, Sym.pi24_2]; exact h5
+  · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_3, Sym.pi24_5]; exact hra
   · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_4, Sym.pi24_5]; rw [real_inner_comm]; exact hc
   · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_3, Sym.pi24_4, Sym.pi24_5]
     rw [hdec]; abel

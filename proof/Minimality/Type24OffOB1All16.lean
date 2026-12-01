@@ -138,7 +138,7 @@ theorem openSpecialAll16_iff_All15 : OpenSpecialAll16 ↔ OpenSpecialAll15 := by
     by_cases hq : R25bbQ0Cut F
     · exact h x F hO h4 h5 b1 b2 b3 b4 (all16_q45_of_all15 hr hF hq) hF
     · unfold R25bbQ0Cut at hq
-      push_neg at hq
+      push Not at hq
       obtain ⟨a, b, c, d, e, f, g⟩ := hq
       exact r25bb_q0_box F a b c d e f g
   · intro h x F hO h4 h5 b1 b2 b3 b4 hr hF
