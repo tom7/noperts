@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type29ChamberFiveCover
 public import Minimality.Type29WallCertificate
+public import Minimality.Type29ChamberTriangle
 public import Minimality.Type29Chamber234Cover
 
 @[expose] public section
@@ -210,5 +211,18 @@ theorem type29_rupert_or_holeR26 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (h
     ⟨h, axis5WallResidual_of_holeR23 N h.1.1 hOB,
       axis5WallResidual_of_holeR23 N.sigma h.1.2
         ⟨hOB.2.1, hOB.1, (real_inner_comm _ _).le.trans hOB.2.2⟩⟩
+
+/-- The triangular 023 sector is excluded in both corner labelings. -/
+def Hole29R27 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
+  Hole29R26 x N ∧ ¬ Chamber023Triangle N ∧ ¬ Chamber023Triangle N.sigma
+
+theorem type29_rupert_or_holeR27 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
+    IsRupert (univ.image x) ∨ Hole29R27 x N := by
+  by_cases hR : IsRupert (univ.image x)
+  · exact Or.inl hR
+  rcases type29_rupert_or_holeR26 N hK1 hZ hOB with h | h
+  · exact (hR h).elim
+  refine Or.inr ⟨h, fun ht => hR (isRupert_of_chamber023Triangle N ht), fun ht => hR ?_⟩
+  simpa only [image_sigma29] using isRupert_of_chamber023Triangle N.sigma ht
 
 end Minimality.H29
