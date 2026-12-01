@@ -496,6 +496,7 @@ import Minimality.Type24OffOB1All16
 import Minimality.Type24OffOB1All17
 import Minimality.Type24OffOB1All18
 import Minimality.Type24OffOB1R25bbTL
+import Minimality.Type24OffOB1R25bbD6
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6124,3 +6125,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All18
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_tline_pos_E2
 #assert_standard_axioms Minimality.T24.OSpec.r25bbl_tline_neg_F1
+
+-- R25BB-D6 (11-30): depth/facet-sign dictionary D6 (Type24OffOB1R25bbD6)
+#assert_standard_axioms Minimality.T24.OSpec.r25bbd6_N4_N3
+#assert_standard_axioms Minimality.T24.OSpec.r25bb_D6
