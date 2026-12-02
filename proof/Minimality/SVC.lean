@@ -140,7 +140,7 @@ theorem dep_sign_of_facet {m n p : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin 
   rcases lt_trichotomy (mu j) 0 with h | h | h
   · have : 0 < mu i := by
       by_contra hc; push Not at hc; nlinarith [mul_nonneg_of_nonpos_of_nonpos hc fi.le]
-    rw [sign_pos this, sign_neg h]; try rfl
+    rw [sign_pos this, sign_neg h]; rfl
   · have : mu i = 0 := by
       rw [h, zero_mul, add_zero] at hs
       exact (mul_eq_zero.mp hs).resolve_right fi.ne

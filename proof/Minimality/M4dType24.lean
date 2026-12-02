@@ -191,7 +191,7 @@ private theorem ustar_row35_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         simp [Real.norm_eq_abs, sq_abs]
       ext i; fin_cases i <;>
         (simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]
-         try rw [hnorm]
+         rw [hnorm]
          ring)
     have h_spec := h_id (F.N 6) (x 5 - x 3) (x 6 - x 3) ((1 - t) • ustar x + t • (x 2 - x 3))
     have hnu : ⟪F.N 6, x 5 - x 3⟫ = 0 := by

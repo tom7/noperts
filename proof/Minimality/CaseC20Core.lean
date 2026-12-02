@@ -1291,7 +1291,7 @@ theorem Frame20.om4dn_cc {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.In
     obtain ⟨n1_1, n1_2, n1_3, n1_4⟩ := n1
     obtain ⟨n2_1, n2_2, n2_3, n2_4⟩ := n2
     obtain ⟨n3_1, n3_2, n3_3, n3_4⟩ := n3
-    try simp only [rFrame_dep] at n0_1 n0_2 n0_3 n0_4 n1_1 n1_2 n1_3 n1_4 n2_1 n2_2 n2_3 n2_4 n3_1 n3_2 n3_3 n3_4
+    simp only [rFrame_dep] at n0_1 n0_2 n0_3 n0_4 n1_1 n1_2 n1_3 n1_4 n2_1 n2_2 n2_3 n2_4 n3_1 n3_2 n3_3 n3_4
     simp only [C3.rimg, rFrame_S, Shape20.swap, Frame20.dep, Frame20.GG_eq, F.ptC_0, F.ptC_1, F.ptC_2, F.ptC_3, F.ptC_4, F.ptC_5, F.ptC_6, rperm_0, rperm_1, rperm_3, rperm_4, rperm_5, rperm_6, Shape20.u_tP, Shape20.u_tANR, Shape20.u_vRv, Shape20.u_tP] at n0_1 n0_2 n0_3 n0_4 n1_1 n1_2 n1_3 n1_4 n2_1 n2_2 n2_3 n2_4 n3_1 n3_2 n3_3 n3_4
   · linarith only [mul_nonneg (F.S.km_pos).le (sub_nonneg.2 n0_1), (mul_nonneg hKb (sub_nonneg.2 n0_2)), mul_nonneg (F.S.hm_pos).le (sub_nonneg.2 n0_4), mul_pos ((mul_pos F.S.tp_pos hA1r)) hal, mul_pos ((mul_pos htp1 hA1r)) hal, mul_pos ((mul_pos F.S.tm_pos F.S.hp_pos)) hal, mul_pos ((mul_pos htp1 rm)) hga]
   · linarith only [mul_nonneg (F.S.hm_pos).le (sub_nonneg.2 n0_2), mul_pos ((mul_pos F.S.tp_pos hA1r)) hal, mul_pos ((mul_pos htp1 hA1r)) hal, mul_pos ((mul_pos F.S.tm_pos F.S.hp_pos)) hal]

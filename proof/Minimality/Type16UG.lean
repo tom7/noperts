@@ -74,7 +74,7 @@ theorem h16u_ev1_L2_cell (T : Type16 x) (hζ : ⟪x 5 - x 3, x 6 - x 0⟫ < 0)
                         have e : 1 + (N.p + N.r - 1) / N.q + 1 / N.q = 1 + (N.p + N.r) / N.q := by field_simp; ring
                         linarith)
     (by rw [c3]; exact mem 3) (mem 6) (by rw [c5]; exact mem 5) (by rw [c4]; exact mem 4) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  all_goals try simp only [c3, c4, c5]
+  all_goals simp only [c3, c4, c5]
   · exact d1
   · exact d2
   · exact d3

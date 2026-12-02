@@ -36,7 +36,7 @@ theorem sum_torqueTerm_f {n : ℕ} (x : Fin 2 → ℝ) (g : Fin n → Fin 2 → 
   ext r s; fin_cases r <;> fin_cases s <;>
     simp [torqueTerm, Matrix.sum_apply, Finset.mul_sum,
       mul_comm] <;>
-    (try rw [← Finset.sum_add_distrib, Finset.sum_div])
+    rw [← Finset.sum_add_distrib, Finset.sum_div]
 
 theorem torqueTerm_smul_f (c : ℝ) (x f : Fin 2 → ℝ) :
     torqueTerm x (c • f) = c • torqueTerm x f := by

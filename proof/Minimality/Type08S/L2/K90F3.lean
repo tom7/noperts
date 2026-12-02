@@ -136,13 +136,13 @@ theorem k90_F3 (s pp qq qr rr m al be : ℝ) (hs : 0 < s) (hpp : 0 < pp) (hm : 0
   have e_PB : (((be*m)*(pp*(u^2+y+k)+(u*pp)) + (1+(al-1)*m)*(pp*(u^2+y-k)+(u*pp)) + (u*pp) + pp) - (pp + 2*(u*pp) + pp*(u^2+y+k))) = ((1)*k^1*pp^1*u^1*(k + u^2 + 2*u + y + 1)^1)/((Sv)^1) := by (try simp only [hαe, hβe, hme]); field_simp; try (subst hDv hSv hMv; ring)
   have p_PB : 0 < ((1)*k^1*pp^1*u^1*(k + u^2 + 2*u + y + 1)^1)/((Sv)^1) := by positivity
   have r_PB : 0 < (((be*m)*(pp*(u^2+y+k)+(u*pp)) + (1+(al-1)*m)*(pp*(u^2+y-k)+(u*pp)) + (u*pp) + pp) - (pp + 2*(u*pp) + pp*(u^2+y+k))) := by rw [e_PB]; exact p_PB
-  have e_W : -(-(al-1)*((u*pp)+pp) + be*(pp*(u^2+y-k)+(u*pp))) = ((1)*pp^1*(k - y)^1*(u^2 + u + y)^1*(k + u^2 + 2*u + y + 1)^1)/((Dv)^1) := by (try simp only [hαe, hβe]); field_simp; try (subst hDv hSv hMv; ring)
+  have e_W : -(-(al-1)*((u*pp)+pp) + be*(pp*(u^2+y-k)+(u*pp))) = ((1)*pp^1*(k - y)^1*(u^2 + u + y)^1*(k + u^2 + 2*u + y + 1)^1)/((Dv)^1) := by (try simp only [hαe, hβe]); field_simp; subst hDv hSv hMv; ring
   have p_W : 0 ≤ ((1)*pp^1*(k - y)^1*(u^2 + u + y)^1*(k + u^2 + 2*u + y + 1)^1)/((Dv)^1) := by positivity
   have p_Wneg : 0 < k - y → 0 < ((1)*pp^1*(k - y)^1*(u^2 + u + y)^1*(k + u^2 + 2*u + y + 1)^1)/((Dv)^1) := fun hGHp => by positivity
   have e_Wz : k - y = 0 → (-(al-1)*((u*pp)+pp) + be*(pp*(u^2+y-k)+(u*pp))) = 0 := fun h => by
     have h3 : -((-(al-1)*((u*pp)+pp) + be*(pp*(u^2+y-k)+(u*pp)))) = 0 := by rw [e_W, h]; simp
     linarith
-  have a_Av : (-al*(pp) - (be*m)*(u*pp) + be*(u*pp) - (1+(al-1)*m)*(u*pp)) = -((1)*k^1*pp^1*(u + 1)^1*(y^2*u + 2*y^2 - y*k*u + y*u^3 + y*u^2 - k*u^3 - k*u^2)^1)/((Sv)^1*(Dv)^1) := by (try simp only [hαe, hβe, hme]); field_simp; try (subst hDv hSv hMv; ring)
+  have a_Av : (-al*(pp) - (be*m)*(u*pp) + be*(u*pp) - (1+(al-1)*m)*(u*pp)) = -((1)*k^1*pp^1*(u + 1)^1*(y^2*u + 2*y^2 - y*k*u + y*u^3 + y*u^2 - k*u^3 - k*u^2)^1)/((Sv)^1*(Dv)^1) := by (simp only [hαe, hβe, hme]); field_simp; (subst hDv hSv hMv; ring)
 
   have hQ : 0 < 1+(al-1)*m := by linarith
   have hne' : be ≠ 1+(al-1)*m := by

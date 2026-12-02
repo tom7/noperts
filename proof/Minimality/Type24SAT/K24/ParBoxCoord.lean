@@ -43,7 +43,7 @@ theorem frameMat_orth {f1 f2 f3 : ℝ³} (h11 : ⟪f1, f1⟫ = 1) (h22 : ⟪f2, 
   rw [inner3] at h11 h22 h33 h12 h13 h23
   ext i j
   fin_cases i <;> fin_cases j <;> simp [frameMat, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    try linarith
+    linarith
 
 /-- Completeness: `⟪a, b⟫ = Σ ⟪fₖ, a⟫ ⟪fₖ, b⟫` for an orthonormal frame. -/
 theorem frame_inner {f1 f2 f3 : ℝ³} (h11 : ⟪f1, f1⟫ = 1) (h22 : ⟪f2, f2⟫ = 1) (h33 : ⟪f3, f3⟫ = 1)

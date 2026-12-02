@@ -3684,7 +3684,7 @@ theorem rimFCP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
       have hU : F.fMu = F.fG * (F.S.bp * (1 - F.S.tp)) * F.S.bp - F.S.tp := by
         unfold fMu; rw [← hhp]
       rcases zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
-        simp only [hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5, pV, pM, pB, pU, pN, pW] <;> (try rw [hU]) <;> ring
+        simp only [hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5, pV, pM, pB, pU, pN, pW] <;> rw [hU] <;> ring
     rw [e]
     refine robust_smul_pos (robust_cycP6 (by have := mul_pos hG (mul_pos F.S.bp_pos F.S.hm_pos); linarith [F.S.tm_pos]) hzN1 hw0 hwm) (mul_pos hA11 hρ)
 

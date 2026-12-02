@@ -135,7 +135,7 @@ theorem exists_facet_of_isExtreme (V : Finset ℝ³)
       (fun y hy => key y hy.1 hy.2)
   have hcomp : IsCompact face := by
     rw [hfaceKP]
-    exact (V.finite_toSet.isCompact_convexHull ℝ).inter_right P.closed_of_finiteDimensional
+    exact (V.finite_toSet.isCompact_convexHull ℝ).inter_right P.isClosed_of_finiteDimensional
   have hconvF : convexHull ℝ (F : Set ℝ³) = face := by
     have := closure_convexHull_extremePoints hcomp hconv
     rwa [hextF, (F.finite_toSet.isClosed_convexHull ℝ).closure_eq] at this

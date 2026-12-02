@@ -188,7 +188,7 @@ lemma facing_H : ∃ l : ℝ, 0 < l ∧ ∀ q : C3,
   refine ⟨(FF.f 7 (x 1)) / (-F.S.kp), div_pos_of_neg_of_neg n1 (by linarith), fun q => ?_⟩
   rw [fv, hd]; simp only [nf, Matrix.cons_val]
   field_simp
-  try ring
+  ring
 
 /-- Each facet normal paired with a frame vector is a positive multiple of the facing polynomial. -/
 lemma facing (t : Fin 8) : ∃ l : ℝ, 0 < l ∧ ∀ q : C3,

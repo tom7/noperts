@@ -178,7 +178,7 @@ theorem exists_det3_ne_zero {w d1 N1 N2 : ℝ³} (hw : ⟪N1, w⟫ ≠ 0)
   have hw0 : w ≠ 0 := fun h => hw (by simp [h])
   have hcoord : w 0 ≠ 0 ∨ w 1 ≠ 0 ∨ w 2 ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hw0 (by ext i; fin_cases i <;> simp [h])
   have hcol : ∃ c : ℝ, d1 = c • w := by
     rcases hcoord with h | h | h
