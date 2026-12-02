@@ -483,6 +483,7 @@ import Minimality.Type24OffOB1R25bbHA
 import Minimality.Type24OffOB1SpineA5s
 import Minimality.Type24OffOB1GLc
 import Minimality.Type24OffOB1K0VmAC
+import Minimality.Type24OffOB1K0W
 import Minimality.Type24OffOB1R25bbK23
 import Minimality.Type24OffOB1SpineA5t
 import Minimality.Type24OffOB1SpineA5u
@@ -6483,3 +6484,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.ht_twin_not_wallE_A2_t7_of_c3_lt_one
 #assert_standard_axioms Minimality.T24.Cell.ht_twin_not_wallE_A2_t7_of_one_le_c3
 #assert_standard_axioms Minimality.T24.Cell.ht_twin_closeX_of_persist_06
+
+-- W region closer (Carbon A124) (Type24OffOB1K0W)
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_W
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_W_cbar
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_W_t1
