@@ -589,6 +589,7 @@ import Minimality.Type24OffOB1K0Tie
 import Minimality.Type24OffOB1K0C4le
 import Minimality.Type24OB1VE8T7E
 import Minimality.Type24OB1VE8T7F
+import Minimality.Type24OB1VE8T7G
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6794,3 +6795,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_c0536t7_apex02
 #assert_standard_axioms Minimality.T24.Cell.not_wallE_c0536t7_apex10
 #assert_standard_axioms Minimality.T24.Cell.ve8_tie63_corner
+
+-- OB1 VE8 T7c: apex heights (Type24OB1VE8T7G)
+#assert_standard_axioms Minimality.T24.Cell.ve8_cross350_ne
+#assert_standard_axioms Minimality.T24.Cell.ve8_v3_heights
