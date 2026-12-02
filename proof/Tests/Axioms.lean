@@ -537,6 +537,7 @@ import Minimality.Type24OffOB1K0TieGap
 import Minimality.Type24OffOB1K0Close
 import Minimality.Type24OffOB1K0Close2
 import Minimality.Type24OffOB1K0RA4063
+import Minimality.Type24OffOB1K0Close3
 import Minimality.Type24OffOB1K0TieW1
 import Minimality.Type24OffOB1K0Tie
 import Minimality.Type24OffOB1K0C4le
@@ -6456,3 +6457,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- ResK0K leaf T2 (lexAny_of_v4063_ra) (Type24OffOB1K0RA4063)
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v4063_ra
+
+-- resK0K_close_v3: smaller ResK0K remainder (Type24OffOB1K0Close3)
+#assert_standard_axioms Minimality.T24.OSpec.resK0K_close_v3
