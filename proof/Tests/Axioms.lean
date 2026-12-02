@@ -52,6 +52,7 @@ import Minimality.Type24OffOB1K0AsmId
 import Minimality.Type24OffOB1K0AsmReg
 import Minimality.Type24OffOB1K0AsmDisp
 import Minimality.Type24OffOB1Res31
+import Minimality.Type24OffOB1Res32
 import Minimality.Type24A1Bridge
 import Minimality.M4jType24
 import Minimality.Type24A1Frame
@@ -6735,3 +6736,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all31
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All31
+
+-- Type24OffOB1Res32: open statement All32 (chord-52 branch mirrored) (Type24OffOB1Res32)
+#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce2
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all32
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All32
