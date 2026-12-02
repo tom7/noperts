@@ -493,6 +493,7 @@ import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1K0VS
 import Minimality.Type24OffOB1K0NoKJ
 import Minimality.Type24OffOB1K0QDefs
+import Minimality.Type24OffOB1J0RASgt1
 import Minimality.Type24OffOB1J0RAId
 import Minimality.Type24OffOB1K0C34
 import Minimality.Type24OffOB1K0QB
@@ -6579,3 +6580,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- 5-sign V_BC and V_AC-star without K_aff = 0 (Type24OffOB1K0NoKJ)
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc5_nokJ
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vacstar_nokJ
+
+-- J0 RA s > 1 off the valley (5:023 views; pmp weakened) (Type24OffOB1J0RASgt1)
+#assert_standard_axioms Minimality.T24.OSpec.j0ra_sgt1_nv_ppp
+#assert_standard_axioms Minimality.T24.OSpec.j0ra_sgt1_nv_pmp_w
