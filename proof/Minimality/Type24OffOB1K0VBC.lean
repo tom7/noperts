@@ -111,24 +111,37 @@ theorem vb_f5 (F : S0xFac 9 s0x_S24 x) (hl0 : 0 < vbLam x) (ha34 : oblX0 x 4 < o
     nlinarith [mul_pos hC (sub_pos.2 ha34), mul_pos (mul_pos hl0 hB) ha4]
   nlinarith [mul_pos (neg_pos.2 f0) hp]
 
-theorem vb_f2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+theorem vb_f2_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hDK : k0DK x < 0) (hl0 : 0 < vbLam x) (hs1 : s ≤ 1) : 0 < ⟪F.N 2, vbU x⟫ := by
+    (hDK : k0DK x ≤ 0) (hl0 : 0 < vbLam x) (hs1 : s ≤ 1)
+    (hstr : s < 1 ∨ k0DK x < 0) : 0 < ⟪F.N 2, vbU x⟫ := by
   obtain ⟨-, hB, hC⟩ := vm_ABC_pos F
   have f4 : F.f 2 (x 4) < 0 := F.neg 2 4 (by decide)
   have f6 : F.f 2 (x 6) < 0 := F.neg 2 6 (by decide)
   have S := k0_S48_2 F hkJ
-  have hcn : F.f 2 (x 6) - F.f 2 (x 4) < 0 := by
+  have hcn : F.f 2 (x 6) - F.f 2 (x 4) ≤ 0 := by
     rw [← F.inner_sub]
     by_contra hn
-    nlinarith [mul_nonneg (vm_a5_pos F).le (not_lt.1 hn), mul_pos (neg_pos.2 hDK) (neg_pos.2 f6)]
+    nlinarith [mul_pos (vm_a5_pos F) (not_le.1 hn), mul_nonneg (neg_nonneg.2 hDK) (neg_pos.2 f6).le]
   have h := congrArg (fun w => ⟪F.N 2, w⟫) hdec
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at h
   rw [F.zero 2 0 (by decide), F.zero 2 5 (by decide)] at h
   have e3 : F.f 2 (x 3) = s * F.f 2 (x 4) := by linarith
   rw [vb_pair, e3]
-  nlinarith [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 f4.le), mul_nonneg hC.le (mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 f4.le)),
-    mul_pos (mul_pos hl0 hB) (neg_pos.2 hcn)]
+  rcases hstr with h1 | h1
+  · nlinarith [mul_pos (sub_pos.2 h1) (neg_pos.2 f4), mul_pos hC (mul_pos (sub_pos.2 h1) (neg_pos.2 f4)),
+      mul_nonneg (mul_pos hl0 hB).le (neg_nonneg.2 hcn)]
+  · have hcn' : F.f 2 (x 6) - F.f 2 (x 4) < 0 := by
+      rw [← F.inner_sub]
+      by_contra hn
+      nlinarith [mul_nonneg (vm_a5_pos F).le (not_lt.1 hn), mul_pos (neg_pos.2 h1) (neg_pos.2 f6)]
+    nlinarith [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 f4.le), mul_nonneg hC.le (mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 f4.le)),
+      mul_pos (mul_pos hl0 hB) (neg_pos.2 hcn')]
+
+theorem vb_f2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+    {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hDK : k0DK x < 0) (hl0 : 0 < vbLam x) (hs1 : s ≤ 1) : 0 < ⟪F.N 2, vbU x⟫ :=
+  vb_f2_g F hkJ hdec hDK.le hl0 hs1 (Or.inr hDK)
 
 theorem vb_f3 (F : S0xFac 9 s0x_S24 x) (hl0 : 0 < vbLam x) : 0 < ⟪F.N 3, vbU x⟫ := by
   obtain ⟨-, hB, hC⟩ := vm_ABC_pos F
@@ -142,18 +155,22 @@ theorem vb_f4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, vbU x⟫ < 0 := by
   rw [vb_pair, F.zero 4 4 (by decide), F.zero 4 6 (by decide)]
   nlinarith [mul_pos hC (neg_pos.2 f3)]
 
-theorem vb_f6 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (hDK : k0DK x < 0) (hl0 : 0 < vbLam x) : 0 < ⟪F.N 6, vbU x⟫ := by
+theorem vb_f6_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+    (hDK : k0DK x ≤ 0) (hl0 : 0 < vbLam x) : 0 < ⟪F.N 6, vbU x⟫ := by
   obtain ⟨-, hB, hC⟩ := vm_ABC_pos F
   have f6 : F.f 6 (x 6) < 0 := F.neg 6 6 (by decide)
   have f4 : F.f 6 (x 4) < 0 := F.neg 6 4 (by decide)
   have S := k0_S48_6 F hkJ
-  have hcn : F.f 6 (x 6) - F.f 6 (x 4) < 0 := by
+  have hcn : F.f 6 (x 6) - F.f 6 (x 4) ≤ 0 := by
     rw [← F.inner_sub]
     by_contra hn
-    nlinarith [mul_nonneg (vm_a5_pos F).le (not_lt.1 hn), mul_pos (neg_pos.2 hDK) (neg_pos.2 f6)]
+    nlinarith [mul_pos (vm_a5_pos F) (not_le.1 hn), mul_nonneg (neg_nonneg.2 hDK) (neg_pos.2 f6).le]
   rw [vb_pair, F.zero 6 3 (by decide)]
-  nlinarith [mul_pos hC (neg_pos.2 f4), mul_pos (mul_pos hl0 hB) (neg_pos.2 hcn)]
+  nlinarith [mul_pos hC (neg_pos.2 f4), mul_nonneg (mul_pos hl0 hB).le (neg_nonneg.2 hcn)]
+
+theorem vb_f6 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+    (hDK : k0DK x < 0) (hl0 : 0 < vbLam x) : 0 < ⟪F.N 6, vbU x⟫ :=
+  vb_f6_g F hkJ hDK.le hl0
 
 /-- `f7` of `V_BC` has the sign of `C - lambda B`. -/
 theorem vb_f7 (F : S0xFac 9 s0x_S24 x) :
@@ -278,12 +295,12 @@ theorem vb_lex2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     left; linarith
 
 
-theorem lexAny_of_vbc_gt (F : S0xFac 9 s0x_S24 x)
+theorem lexAny_of_vbc_gt_g (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hs1 : s ≤ 1) (hc4 : 1 < oblX6 x 4) (hc34 : oblX6 x 4 < oblX6 x 3)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hDK : k0DK x ≤ 0)
+    (hs1 : s ≤ 1) (hstr : s < 1 ∨ k0DK x < 0) (hc4 : 1 < oblX6 x 4) (hc34 : oblX6 x 4 < oblX6 x 3)
     (hb34 : oblX2 x 4 < oblX2 x 3) (ha34 : oblX0 x 4 < oblX0 x 3)
     (hg : vmBe x / vmGa x < vmC x / vmB x) : Gen.LexAny F := by
   have hl0 := vb_lam_pos F hc hRA hdec
@@ -292,20 +309,20 @@ theorem lexAny_of_vbc_gt (F : S0xFac 9 s0x_S24 x)
   refine lexAny_of_view F vbL1 (vbFr x) vbRim1 ({2, 3, 6, 7, 8} : Finset (Fin 9)) ({0, 1, 4, 5} : Finset (Fin 9))
     [(0, 0, .neg), (1, 0, .neg), (2, 0, .pos), (3, 0, .pos), (4, 0, .neg), (5, 0, .neg), (6, 0, .pos),
       (7, 0, .pos), (8, 0, .zero), (8, 1, .pos)]
-    ⟨vb_f0 F hl0 hc4 hc34, vb_f1 F hl0 hb34, vb_f2 F hkJ hdec hDK hl0 hs1, vb_f3 F hl0, vb_f4 F,
-      vb_f5 F hl0 ha34, vb_f6 F hkJ hDK hl0, vb_f7_pos F hlC, vb_f8 F, ?_⟩
+    ⟨vb_f0 F hl0 hc4 hc34, vb_f1 F hl0 hb34, vb_f2_g F hkJ hdec hDK hl0 hs1 hstr, vb_f3 F hl0, vb_f4 F,
+      vb_f5 F hl0 ha34, vb_f6_g F hkJ hDK hl0, vb_f7_pos F hlC, vb_f8 F, ?_⟩
     [] trivial [] trivial [[(0, 4)], [(2, 0)], [(6, 0)]] ⟨l04, l20, l60⟩ (by decide)
   show 0 < ⟪F.N 8, x 4 - x 0⟫
   rw [F.inner_sub, F.zero 8 4 (by decide)]
   have : F.f 8 (x 0) < 0 := F.neg 8 0 (by decide)
   linarith
 
-theorem lexAny_of_vbc_lt (F : S0xFac 9 s0x_S24 x)
+theorem lexAny_of_vbc_lt_g (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hs1 : s ≤ 1) (hc4 : 1 < oblX6 x 4) (hc34 : oblX6 x 4 < oblX6 x 3)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hDK : k0DK x ≤ 0)
+    (hs1 : s ≤ 1) (hstr : s < 1 ∨ k0DK x < 0) (hc4 : 1 < oblX6 x 4) (hc34 : oblX6 x 4 < oblX6 x 3)
     (hb34 : oblX2 x 4 < oblX2 x 3) (ha34 : oblX0 x 4 < oblX0 x 3)
     (hl : vmC x / vmB x < vmBe x / vmGa x) : Gen.LexAny F := by
   have hl0 := vb_lam_pos F hc hRA hdec
@@ -314,13 +331,46 @@ theorem lexAny_of_vbc_lt (F : S0xFac 9 s0x_S24 x)
   refine lexAny_of_view F vbL2 (vbFr x) vbRim2 ({2, 3, 6} : Finset (Fin 9)) ({0, 1, 4, 5, 7, 8} : Finset (Fin 9))
     [(0, 0, .neg), (1, 0, .neg), (2, 0, .pos), (3, 0, .pos), (4, 0, .neg), (5, 0, .neg), (6, 0, .pos),
       (7, 0, .neg), (8, 0, .zero), (8, 1, .neg)]
-    ⟨vb_f0 F hl0 hc4 hc34, vb_f1 F hl0 hb34, vb_f2 F hkJ hdec hDK hl0 hs1, vb_f3 F hl0, vb_f4 F,
-      vb_f5 F hl0 ha34, vb_f6 F hkJ hDK hl0, vb_f7_neg F hlC, vb_f8 F, ?_⟩
+    ⟨vb_f0 F hl0 hc4 hc34, vb_f1 F hl0 hb34, vb_f2_g F hkJ hdec hDK hl0 hs1 hstr, vb_f3 F hl0, vb_f4 F,
+      vb_f5 F hl0 ha34, vb_f6_g F hkJ hDK hl0, vb_f7_neg F hlC, vb_f8 F, ?_⟩
     [] trivial [] trivial [[(4, 0)], [(0, 2)], [(0, 3)]] ⟨l40, l02, l03⟩ (by decide)
   show ⟪F.N 8, x 0 - x 4⟫ < 0
   rw [F.inner_sub, F.zero 8 4 (by decide)]
   have : F.f 8 (x 0) < 0 := F.neg 8 0 (by decide)
   linarith
+
+theorem lexAny_of_vbc_g (F : S0xFac 9 s0x_S24 x)
+    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hDK : k0DK x ≤ 0)
+    (hs1 : s ≤ 1) (hstr : s < 1 ∨ k0DK x < 0) (hc4 : 1 < oblX6 x 4) (hc34 : oblX6 x 4 < oblX6 x 3)
+    (hb34 : oblX2 x 4 < oblX2 x 3) (ha34 : oblX0 x 4 < oblX0 x 3)
+    (hne : vmC x / vmB x ≠ vmBe x / vmGa x) : Gen.LexAny F := by
+  rcases lt_or_gt_of_ne hne with h | h
+  · exact lexAny_of_vbc_lt_g F hkJ hc hRA hdec hDK hs1 hstr hc4 hc34 hb34 ha34 h
+  · exact lexAny_of_vbc_gt_g F hkJ hc hRA hdec hDK hs1 hstr hc4 hc34 hb34 ha34 h
+
+
+theorem lexAny_of_vbc_gt (F : S0xFac 9 s0x_S24 x)
+    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+    (hs1 : s ≤ 1) (hc4 : 1 < oblX6 x 4) (hc34 : oblX6 x 4 < oblX6 x 3)
+    (hb34 : oblX2 x 4 < oblX2 x 3) (ha34 : oblX0 x 4 < oblX0 x 3)
+    (hg : vmBe x / vmGa x < vmC x / vmB x) : Gen.LexAny F :=
+  lexAny_of_vbc_gt_g F hkJ hc hRA hdec hDK.le hs1 (Or.inr hDK) hc4 hc34 hb34 ha34 hg
+
+theorem lexAny_of_vbc_lt (F : S0xFac 9 s0x_S24 x)
+    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+    (hs1 : s ≤ 1) (hc4 : 1 < oblX6 x 4) (hc34 : oblX6 x 4 < oblX6 x 3)
+    (hb34 : oblX2 x 4 < oblX2 x 3) (ha34 : oblX0 x 4 < oblX0 x 3)
+    (hl : vmC x / vmB x < vmBe x / vmGa x) : Gen.LexAny F :=
+  lexAny_of_vbc_lt_g F hkJ hc hRA hdec hDK.le hs1 (Or.inr hDK) hc4 hc34 hb34 ha34 hl
 
 theorem lexAny_of_vbc (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
@@ -329,9 +379,7 @@ theorem lexAny_of_vbc (F : S0xFac 9 s0x_S24 x)
     (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hs1 : s ≤ 1) (hc4 : 1 < oblX6 x 4) (hc34 : oblX6 x 4 < oblX6 x 3)
     (hb34 : oblX2 x 4 < oblX2 x 3) (ha34 : oblX0 x 4 < oblX0 x 3)
-    (hne : vmC x / vmB x ≠ vmBe x / vmGa x) : Gen.LexAny F := by
-  rcases lt_or_gt_of_ne hne with h | h
-  · exact lexAny_of_vbc_lt F hkJ hc hRA hdec hs ht0 hst hDK hB3 hs1 hc4 hc34 hb34 ha34 h
-  · exact lexAny_of_vbc_gt F hkJ hc hRA hdec hs ht0 hst hDK hB3 hs1 hc4 hc34 hb34 ha34 h
+    (hne : vmC x / vmB x ≠ vmBe x / vmGa x) : Gen.LexAny F :=
+  lexAny_of_vbc_g F hkJ hc hRA hdec hDK.le hs1 (Or.inr hDK) hc4 hc34 hb34 ha34 hne
 
 end Minimality.T24.OSpec
