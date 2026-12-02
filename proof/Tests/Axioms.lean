@@ -525,6 +525,7 @@ import Minimality.Type24OffOB1K0QDefs
 import Minimality.Type24OffOB1K0RA3V2
 import Minimality.Type24OffOB1J0RASgt1
 import Minimality.Type24OffOB1J0AsmIV
+import Minimality.Type24OffOB1Res34
 import Minimality.Type24OffOB1J0RAId
 import Minimality.Type24OffOB1K0C34
 import Minimality.Type24OffOB1K0QB
@@ -6873,3 +6874,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- J0 regime IV tree (Type24OffOB1J0AsmIV)
 #assert_standard_axioms Minimality.T24.OSpec.j0asm_IV
+
+-- All34: J0 pieces reduced to regime residues (Type24OffOB1Res34)
+#assert_standard_axioms Minimality.T24.OSpec.j0w_Ddet_neg
+#assert_standard_axioms Minimality.T24.OSpec.j0w_kJ
+#assert_standard_axioms Minimality.T24.OSpec.j0w_delta_pos
+#assert_standard_axioms Minimality.T24.OSpec.j0w_delta_neg
+#assert_standard_axioms Minimality.T24.OSpec.j0a_reduce
+#assert_standard_axioms Minimality.T24.OSpec.j0b_reduce
+#assert_standard_axioms Minimality.T24.OSpec.j0c_reduce
+#assert_standard_axioms Minimality.T24.OSpec.j0d_reduce
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all34
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All34
