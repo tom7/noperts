@@ -49,6 +49,7 @@ import Minimality.Type24TieSigma
 import Minimality.M4iType24
 import Minimality.Type24Regions
 import Minimality.Type24OffOB1K0AsmId
+import Minimality.Type24OffOB1K0AsmReg
 import Minimality.Type24A1Bridge
 import Minimality.M4jType24
 import Minimality.Type24A1Frame
@@ -6717,3 +6718,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.a133_Q57_tie
 #assert_standard_axioms Minimality.T24.OSpec.a133_V05m
 #assert_standard_axioms Minimality.T24.OSpec.a133_V25346
+
+-- K0OpenRAr regime lemmas (Type24OffOB1K0AsmReg)
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_R1
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_R2
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_R3
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_R3_dk0
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_R5
