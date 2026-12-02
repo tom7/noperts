@@ -6,6 +6,7 @@ import SnubCube
 import Nopert231
 import Minimality
 import Minimality.Type24OffOB1Res28
+import Minimality.Type24OffOB1Res29
 import Minimality.Arc016Witness
 import Minimality.PSVCPairAux
 import Minimality.TwoRayDiag
@@ -6460,3 +6461,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- resK0K_close_v3: smaller ResK0K remainder (Type24OffOB1K0Close3)
 #assert_standard_axioms Minimality.T24.OSpec.resK0K_close_v3
+
+-- RES29 (12-02): dispatcher with the smaller K0 piece, open Prop OpenSpecialAll29
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all29
+#assert_standard_axioms Minimality.T24.OSpec.all28_or_rupert_of_hole
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All29
