@@ -293,6 +293,111 @@ theorem chamberFifth1235Tilt_at_t_one (N : NF29 x) (ht : N.t = 1)
     · refine Or.inr ⟨?_, Or.inl (neg_pos.mpr hd8)⟩
       rw [← F.hN, F.zero 8 5 (by decide), F.zero 8 6 (by decide), sub_self, neg_zero]
 
+set_option maxHeartbeats 1000000 in
+private theorem fifthEdge_tangent_normals (N : NF29 x) (ht : N.t = 1) :
+    let F := s0x_fac29 N.facets
+    N.s • F.N 4 + N.h2 • F.N 8 + (N.s * (N.b2 + N.h2)) • F.N 5 = 0 := by
+  change N.s • N.f124.N + N.h2 • N.f356.N +
+    (N.s * (N.b2 + N.h2)) • N.f1456.N = 0
+  dsimp only [f124, f356, f1456, Face16.ofPoly]
+  nf29_simp N
+  rw [ht]
+  ext i
+  fin_cases i <;>
+    simp [cross, nfV, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] <;>
+    ring
+
+set_option maxHeartbeats 1000000 in
+/-- The three tangent normals give an exact criterion for the 1235
+wall tilt. -/
+theorem chamberFifth1235Tilt_t_one_iff (N : NF29 x) (ht : N.t = 1) :
+    ChamberFifth1235Tilt N ↔ 0 < N.dG4 ∧ N.b2 + N.h2 < 0 := by
+  constructor
+  · rintro ⟨hup, d, hdown⟩
+    let F := s0x_fac29 N.facets
+    let v := x 5 - x 6
+    obtain ⟨_, _, h2, _, h4n, h4p, _, _⟩ := fifthEdge_facing N
+    have hw := h2.mp (hup 2 (by decide))
+    rw [ht, sub_self, zero_mul] at hw
+    refine ⟨pos_of_mul_pos_right hw N.hs.le, ?_⟩
+    have hz4 : ⟪F.N 4, v⟫ = 0 := by
+      apply le_antisymm
+      · exact le_of_not_gt fun h => (ne_of_gt (h4p.mp h)) ht
+      · exact le_of_not_gt fun h => (ne_of_lt (h4n.mp h)) ht
+    have hz5 : ⟪F.N 5, v⟫ = 0 := by
+      rw [← F.hN, F.zero 5 5 (by decide), F.zero 5 6 (by decide), sub_self]
+    have hz8 : ⟪F.N 8, v⟫ = 0 := by
+      rw [← F.hN, F.zero 8 5 (by decide), F.zero 8 6 (by decide), sub_self]
+    have hd4 : 0 < -⟪F.N 4, d⟫ := by
+      have h := hdown 4 (by decide)
+      change LexPos3 (-⟪F.N 4, v⟫) (-⟪F.N 4, d⟫) 0 at h
+      simpa [LexPos3, hz4] using h
+    have hd5 : 0 < -⟪F.N 5, d⟫ := by
+      have h := hdown 5 (by decide)
+      change LexPos3 (-⟪F.N 5, v⟫) (-⟪F.N 5, d⟫) 0 at h
+      simpa [LexPos3, hz5] using h
+    have hd8 : 0 < -⟪F.N 8, d⟫ := by
+      have h := hdown 8 (by decide)
+      change LexPos3 (-⟪F.N 8, v⟫) (-⟪F.N 8, d⟫) 0 at h
+      simpa [LexPos3, hz8] using h
+    have hh := congrArg (fun u : ℝ³ => ⟪u, d⟫) (fifthEdge_tangent_normals N ht)
+    change ⟪N.s • F.N 4 + N.h2 • F.N 8 + (N.s * (N.b2 + N.h2)) • F.N 5, d⟫ =
+      ⟪(0 : ℝ³), d⟫ at hh
+    simp only [inner_add_left, real_inner_smul_left, inner_zero_left] at hh
+    by_contra! hb
+    nlinarith only [hh, mul_pos N.hs hd4, mul_pos N.hh2 hd8,
+      mul_nonneg (mul_nonneg N.hs.le hb) hd5.le]
+  · rintro ⟨h, hb⟩
+    exact chamberFifth1235Tilt_at_t_one N ht h hb
+
+set_option maxHeartbeats 1000000 in
+/-- The opposite tilt of the same wall ray exposes the companion
+2364 quadrilateral, giving access to the 02465 comparison. -/
+theorem chamberCapFiveTilt_at_t_one (N : NF29 x) (ht : N.t = 1)
+    (hdG : 0 < N.dG4) (hb : N.b2 + N.h2 < 0) : ChamberCapFiveTilt N := by
+  let F := s0x_fac29 N.facets
+  let v := x 5 - x 6
+  obtain ⟨hup, d, hdown⟩ := chamberFifth1235Tilt_at_t_one N ht hdG hb
+  obtain ⟨_, _, _, _, h4n, h4p, _, h6⟩ := fifthEdge_facing N
+  have hzero (i : Fin 9) (hi : i ∈ ({4, 5, 8} : Finset (Fin 9))) :
+      ⟪F.N i, v⟫ = 0 := by
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl
+    · apply le_antisymm
+      · exact le_of_not_gt fun h => (ne_of_gt (h4p.mp h)) ht
+      · exact le_of_not_gt fun h => (ne_of_lt (h4n.mp h)) ht
+    · rw [← F.hN, F.zero 5 5 (by decide), F.zero 5 6 (by decide), sub_self]
+    · rw [← F.hN, F.zero 8 5 (by decide), F.zero 8 6 (by decide), sub_self]
+  have hflip (i : Fin 9) (hi : i ∈ ({4, 5, 8} : Finset (Fin 9))) :
+      LexPos3 ⟪F.N i, v⟫ ⟪F.N i, -d⟫ 0 := by
+    have hi' : i ∈ ({4, 5, 6, 7, 8} : Finset (Fin 9)) := by
+      simp only [mem_insert, mem_singleton] at hi ⊢
+      tauto
+    have h := hdown i hi'
+    change LexPos3 (-⟪F.N i, v⟫) (-⟪F.N i, d⟫) 0 at h
+    rw [hzero i hi, neg_zero] at h
+    rw [hzero i hi, inner_neg_right]
+    exact h
+  change ⟪F.N 6, v⟫ ≤ 0 ∧ ∃ e : ℝ³,
+    (∀ i ∈ ({0, 1, 2, 3, 4, 5, 8} : Finset (Fin 9)), LexPos3 ⟪F.N i, v⟫ ⟪F.N i, e⟫ 0) ∧
+    (∀ i ∈ ({6, 7} : Finset (Fin 9)), LexPos3 (-⟪F.N i, v⟫) (-⟪F.N i, e⟫) 0)
+  refine ⟨(h6 ht.le).le, -d, ?_, ?_⟩
+  · intro i hi
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact Or.inl (hup 0 (by decide))
+    · exact Or.inl (hup 1 (by decide))
+    · exact Or.inl (hup 2 (by decide))
+    · exact Or.inl (hup 3 (by decide))
+    · exact hflip 4 (by decide)
+    · exact hflip 5 (by decide)
+    · exact hflip 8 (by decide)
+  · intro i hi
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl
+    · exact Or.inl (neg_pos.mpr (h6 ht.le))
+    · exact Or.inl (neg_pos.mpr (fifth1235_neg_of_incidence N 7 (by decide) (by decide)))
+
 private def fifth1235Rim : ZMod 4 → Fin 7 := ![1, 2, 3, 5]
 
 theorem fifth1235_failure (N : NF29 x) (hc : ChamberFifth1235Tilt N)

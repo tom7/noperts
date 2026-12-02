@@ -22,7 +22,8 @@ def ChamberCapFiveQuad (N : NF29 x) : Prop :=
   (∀ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 9)), 0 < ⟪F.N i, v⟫) ∧
     ⟪F.N 6, v⟫ ≤ 0
 
-private theorem chamberCapFive_front (N : NF29 x) (hc : ChamberCapFiveQuad N) :
+private theorem chamberCapFive_front (N : NF29 x)
+    (hback : ⟪(s0x_fac29 N.facets).N 6, x 5 - x 6⟫ ≤ 0) :
     FrontOf (x 2) (x 6) (x 3) (x 4) (x 5 - x 6) := by
   let S := S_sp N.s N.t
   let p := P2_sp N.a2 N.b2 N.h2 N.s N.t
@@ -49,7 +50,7 @@ private theorem chamberCapFive_front (N : NF29 x) (hc : ChamberCapFiveQuad N) :
         F.zero 6 2 (by decide), F.zero 6 4 (by decide), F.zero 6 3 (by decide)] at he
       dsimp only [d]
       linarith only [he]
-    have hh : N.D234 * ⟪F.N 6, x 5 - x 6⟫ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos N.d234.le hc.2
+    have hh : N.D234 * ⟪F.N 6, x 5 - x 6⟫ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos N.d234.le hback
     rw [← he'] at hh
     exact sub_nonneg.mp (nonneg_of_mul_nonpos_left hh (F.neg 6 6 (by decide)))
   have hd : 0 < d := hS.trans_le hSd
@@ -70,18 +71,19 @@ private theorem chamberCapFive_front (N : NF29 x) (hc : ChamberCapFiveQuad N) :
       rw [hscaled, ← hsum]
       module
 
-private def capFiveRim : ZMod 4 → Fin 7 := ![2, 3, 6, 4]
+/-- The 2364 cell with a lexicographic tilt at supporting facets. -/
+def ChamberCapFiveTilt (N : NF29 x) : Prop :=
+  let F := s0x_fac29 N.facets
+  let v := x 5 - x 6
+  ⟪F.N 6, v⟫ ≤ 0 ∧ ∃ d : ℝ³,
+    (∀ i ∈ ({0, 1, 2, 3, 4, 5, 8} : Finset (Fin 9)), LexPos3 ⟪F.N i, v⟫ ⟪F.N i, d⟫ 0) ∧
+    (∀ i ∈ ({6, 7} : Finset (Fin 9)), LexPos3 (-⟪F.N i, v⟫) (-⟪F.N i, d⟫) 0)
 
-/-- The 2364 tilt can fail only if vertex 2 is at
-least as deep as both vertices 3 and 4 on the fifth edge. -/
-theorem chamberCapFive_depths_of_not_lexAny (N : NF29 x) (hc : ChamberCapFiveQuad N)
-    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
-    let v := x 5 - x 6
-    ⟪x 3, v⟫ ≤ ⟪x 2, v⟫ ∧ ⟪x 4, v⟫ ≤ ⟪x 2, v⟫ := by
+theorem ChamberCapFiveQuad.toTilt (N : NF29 x) (hc : ChamberCapFiveQuad N) :
+    ChamberCapFiveTilt N := by
   let v := x 5 - x 6
   let tilt := x 6 - x 2
   let F := s0x_fac29 N.facets
-  have hv : v ≠ 0 := sub_ne_zero.mpr fun hz => absurd (N.inj hz) (by decide)
   have hz (i : Fin 9) (hi : i = 5 ∨ i = 8) : LexPos3 ⟪F.N i, v⟫ ⟪F.N i, tilt⟫ 0 := by
     have h5 : 5 ∈ s0x_S29 i := by rcases hi with rfl | rfl <;> decide
     have h6 : 6 ∈ s0x_S29 i := by rcases hi with rfl | rfl <;> decide
@@ -92,13 +94,10 @@ theorem chamberCapFive_depths_of_not_lexAny (N : NF29 x) (hc : ChamberCapFiveQua
     · change 0 < ⟪F.N i, x 6 - x 2⟫
       rw [← F.hN i, F.zero i 6 h6, zero_sub, neg_pos]
       exact F.neg i 2 h2
-  by_contra h
-  apply hn
-  refine lexAny_of_clauses F (le_refl 4) (c := capFiveRim) (by decide)
-    (U := {0, 1, 2, 3, 4, 5, 8}) (Dn := {6, 7}) (by decide) v tilt 0 ?_ ?_ ?_
+  refine ⟨hc.2, tilt, ?_, ?_⟩
   · intro i hi
     by_cases ht : i = 5 ∨ i = 8
-    · simpa only [inner_zero_right] using hz i ht
+    · exact hz i ht
     · apply Or.inl (hc.1 i ?_)
       simp only [mem_insert, mem_singleton] at hi ⊢
       tauto
@@ -115,8 +114,28 @@ theorem chamberCapFive_depths_of_not_lexAny (N : NF29 x) (hc : ChamberCapFiveQua
       change 0 < -⟪F.N 7, x 5 - x 6⟫
       rw [← F.hN 7, F.zero 7 6 (by decide), sub_zero, neg_pos]
       exact F.neg 7 5 (by decide)
+
+private def capFiveRim : ZMod 4 → Fin 7 := ![2, 3, 6, 4]
+
+/-- The 2364 tilt can fail only if vertex 2 is at
+least as deep as both vertices 3 and 4 on the fifth edge. -/
+theorem chamberCapFive_depths_of_not_lexAny (N : NF29 x) (hc : ChamberCapFiveTilt N)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+    let v := x 5 - x 6
+    ⟪x 3, v⟫ ≤ ⟪x 2, v⟫ ∧ ⟪x 4, v⟫ ≤ ⟪x 2, v⟫ := by
+  let v := x 5 - x 6
+  let F := s0x_fac29 N.facets
+  have hv : v ≠ 0 := sub_ne_zero.mpr fun hz => absurd (N.inj hz) (by decide)
+  obtain ⟨hback, tilt, hup, hdown⟩ := hc
+  by_contra h
+  apply hn
+  refine lexAny_of_clauses F (le_refl 4) (c := capFiveRim) (by decide)
+    (U := {0, 1, 2, 3, 4, 5, 8}) (Dn := {6, 7}) (by decide) v tilt 0
+    (fun i hi => ?_) (fun i hi => ?_) ?_
+  · simpa only [inner_zero_right] using hup i hi
+  · simpa only [inner_zero_right, neg_zero] using hdown i hi
   · refine clauses_four (p := fun i => x (capFiveRim i)) (lexClause_of_notM ?_)
-      (lexClause_of_frontOf hv (chamberCapFive_front N hc))
+      (lexClause_of_frontOf hv (chamberCapFive_front N hback))
     exact fun hh => h ⟨hh.1, hh.2.2.1⟩
 
 end Minimality.H29

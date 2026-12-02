@@ -281,7 +281,7 @@ def Chamber234CapFiveCover (N : NF29 x) : Prop :=
 
 theorem lexAny_of_chamber234CapFiveCover (N : NF29 x) (hOB : OB6 x)
     (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
-    (hb : ChamberBackupCell N) (h234 : Chamber234Cell N) (hCap : ChamberCapFiveQuad N)
+    (hb : ChamberBackupCell N) (h234 : Chamber234Cell N) (hCap : ChamberCapFiveTilt N)
     (h : Chamber234CapFiveCover N) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   have hfirst : 0 ≤ rowEval x (rowFirst N 1 0) := by
