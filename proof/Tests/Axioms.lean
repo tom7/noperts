@@ -532,6 +532,7 @@ import Minimality.Type24OffOB1K0Branch2b1
 import Minimality.Type24OffOB1K0Branch2b2
 import Minimality.Type24OffOB1K0S4
 import Minimality.Type24OffOB1K0Asm
+import Minimality.Type24OffOB1K0Regime
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6422,3 +6423,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0_s2_chord
 #assert_standard_axioms Minimality.T24.OSpec.k0_decK_sym
 #assert_standard_axioms Minimality.T24.OSpec.k0DK_comp_pi24
+
+-- ResK0K assembly leaf M2 (12-02, Type24OffOB1K0Regime)
+#assert_standard_axioms Minimality.T24.OSpec.k0_regime
