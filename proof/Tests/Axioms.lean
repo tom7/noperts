@@ -490,6 +490,7 @@ import Minimality.Type24OffOB1K0VmAC
 import Minimality.Type24OffOB1K0W
 import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
+import Minimality.Type24OffOB1K0QDefs
 import Minimality.Type24OffOB1J0RAS1
 import Minimality.Type24OffOB1K0RI6
 import Minimality.Type24OffOB1R25bbK23
@@ -6527,3 +6528,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- J0 RA leaf s = 1 (not valley) (Type24OffOB1J0RAS1)
 #assert_standard_axioms Minimality.T24.OSpec.j0ra_s1_nov
+
+-- defs for the Q view and the tie closers (Type24OffOB1K0QDefs)
+#assert_standard_axioms Minimality.T24.OSpec.qU
+#assert_standard_axioms Minimality.T24.OSpec.qBG
+#assert_standard_axioms Minimality.T24.OSpec.tcU
