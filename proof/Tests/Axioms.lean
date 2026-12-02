@@ -492,6 +492,7 @@ import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1K0VS
 import Minimality.Type24OffOB1K0QDefs
+import Minimality.Type24OffOB1K0C34
 import Minimality.Type24OffOB1K0QB
 import Minimality.Type24OffOB1K0TC
 import Minimality.Type24OffOB1K0QC
@@ -6564,3 +6565,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_567
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_1567
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_01567
+
+-- c3 = c4 = 1 corner closers (edge-(3,6) view) (Type24OffOB1K0C34)
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_c34_V1gt
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_c34_V1tie
