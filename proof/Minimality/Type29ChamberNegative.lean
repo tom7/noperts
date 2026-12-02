@@ -346,4 +346,74 @@ theorem ChamberNegativeFailure.transverse (N : NF29 x)
   have hneg := mul_neg_of_pos_of_neg (sub_pos.mpr ht) h4
   exact pos_of_mul_pos_right (by linarith only [hlin, hneg]) N.ht.le
 
+/-- On the nonpositive second-axis ray, the 1234 obstruction bounds the
+normal-form height of vertex 2 uniformly over the obtuse metrics. -/
+theorem ChamberNegativeFailure.height_bound (N : NF29 x) (hOB : OB6 x)
+    (h5 : chamberQAxis5 N ≤ 0) (hf : ChamberNegativeFailure N) :
+    N.b2 + N.t * (N.h2 - 1) ≤ 0 ∧
+      (N.t ≤ N.D234 → N.b2 + N.t * N.h2 ≤ 0) := by
+  let q := chamberQView N
+  let z (i : Fin 7) := ⟪q, x i - x 6⟫
+  let S := S_sp N.s N.t
+  let p := P2_sp N.a2 N.b2 N.h2 N.s N.t
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hz4 : z 4 < 0 := (hf.transverse N h5).1
+  have hq4 : chamberQAxis4 N < 0 := lt_of_not_ge fun h =>
+    (not_lt_of_ge h5) (chamberQAxis5_pos_of_axis4_nonneg N h)
+  have hz3 : 0 ≤ z 3 := by
+    have he := congrArg (fun v : ℝ³ => ⟪v, x 3 - x 6⟫) (chamberQ_scaled_coordinates N)
+    simp only [inner_add_left, real_inner_smul_left] at he
+    rw [real_inner_comm (x 3 - x 6) (x 4 - x 6),
+      real_inner_comm (x 3 - x 6) (x 5 - x 6)] at he
+    exact nonneg_of_mul_nonneg_right (he ▸ add_nonneg
+      (mul_nonneg_of_nonpos_of_nonpos hq4.le hOB.1)
+      (mul_nonneg_of_nonpos_of_nonpos h5 hOB.2.1)) hS
+  have depth {i j : Fin 7} (h : ⟪x i, q⟫ ≤ ⟪x j, q⟫) : z i ≤ z j := by
+    simpa only [z, ← real_inner_comm q, inner_sub_left, sub_le_sub_iff_right] using h
+  have hd21 := depth hf.1
+  have hd23 := depth hf.2.1
+  have hd41 := depth hf.2.2.1
+  have he1 : S * z 1 = N.s * z 4 + N.t * z 5 := by
+    simpa only [inner_add_right, real_inner_smul_right, z] using
+      congrArg (fun v : ℝ³ => ⟪q, v⟫) (nf29_q_coords N).2.1
+  have he2 : S * z 2 = p * z 4 + N.D234 * z 5 + (S * N.h2) * z 3 := by
+    have he : S • (x 2 - x 6) =
+        p • (x 4 - x 6) + N.D234 • (x 5 - x 6) + (S * N.h2) • (x 3 - x 6) :=
+      (nf29_q_coords N).2.2
+    simpa only [inner_add_right, real_inner_smul_right, z] using
+      congrArg (fun v : ℝ³ => ⟪q, v⟫) he
+  have hl : (1 - N.t) * (-z 4) ≤ N.t * z 5 := by
+    have hh := mul_le_mul_of_nonneg_left hd41 hS.le
+    dsimp only [S, S_sp] at he1 hh
+    nlinarith only [he1, hh]
+  have compare {D p' : ℝ} (hD : 0 ≤ D) (hu : D * z 5 ≤ p' * (-z 4)) :
+      D * (1 - N.t) - N.t * p' ≤ 0 := by
+    have hc : (D * (1 - N.t) - N.t * p') * (-z 4) ≤ 0 := calc
+      _ = D * ((1 - N.t) * (-z 4)) - N.t * (p' * (-z 4)) := by ring
+      _ ≤ D * (N.t * z 5) - N.t * (D * z 5) :=
+        sub_le_sub (mul_le_mul_of_nonneg_left hl hD) (mul_le_mul_of_nonneg_left hu N.ht.le)
+      _ = 0 := by ring
+    exact nonpos_of_mul_nonpos_left hc (neg_pos.mpr hz4)
+  have hid : N.D234 * (1 - N.t) - N.t * p = S * (N.b2 + N.t * (N.h2 - 1)) := by
+    dsimp only [S, p, S_sp, P2_sp, NF29.D234]
+    ring
+  constructor
+  · by_cases hh : 1 ≤ N.h2
+    · have hu : N.D234 * z 5 ≤ p * (-z 4) := by
+        nlinarith only [he2, mul_le_mul_of_nonneg_left hd23 hS.le,
+          mul_nonneg (mul_nonneg hS.le (sub_nonneg.mpr hh)) hz3]
+      exact nonpos_of_mul_nonpos_right (hid ▸ compare N.d234.le hu) hS
+    · exact add_nonpos N.hb2.le
+        (mul_nonpos_of_nonneg_of_nonpos N.ht.le (sub_nonpos.mpr (le_of_not_ge hh)))
+  · intro hD
+    have hu : (N.D234 - N.t) * z 5 ≤ (p - N.s) * (-z 4) := by
+      nlinarith only [he1, he2, mul_le_mul_of_nonneg_left hd21 hS.le,
+        mul_nonneg (mul_nonneg hS.le N.hh2.le) hz3]
+    have hid' : (N.D234 - N.t) * (1 - N.t) - N.t * (p - N.s) =
+        S * (N.b2 + N.t * N.h2) := by
+      calc
+        _ = (N.D234 * (1 - N.t) - N.t * p) + N.t * S := by dsimp only [S, S_sp]; ring
+        _ = _ := by rw [hid]; ring
+    exact nonpos_of_mul_nonpos_right (hid' ▸ compare (sub_nonneg.mpr hD) hu) hS
+
 end Minimality.H29

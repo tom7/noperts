@@ -132,6 +132,18 @@ theorem type29_rupert_or_holeR23 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (h
     lt_of_not_ge fun h5 => (not_lt_of_ge hp.le) (chamberQ_projected24 N h5)
   exact hR (isRupert_of_chamber_negative_axis5_triangle N h02 h5 hp)
 
+private theorem sigma_V (N : NF29 x) : N.sigma.V = -N.V := by
+  unfold NF29.V
+  change N.h2 * (1 - N.b0 - N.a0) - N.h0 * (1 - N.b2 - N.a2) = _
+  ring
+
+private theorem sigma_not_Z (hZ : ¬ Z29 x) : ¬ Z29 (x ∘ sigma29) := by
+  rintro ⟨h35, h34, h54⟩
+  exact hZ ⟨h34, h35, (real_inner_comm _ _).trans h54⟩
+
+private theorem sigma_OB (hOB : OB6 x) : OB6 (x ∘ sigma29) :=
+  ⟨hOB.2.1, hOB.1, (real_inner_comm _ _).le.trans hOB.2.2⟩
+
 /-- The remaining solid must satisfy the chamber restrictions in both
 labelings of the obtuse corner. -/
 def Hole29R24 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
@@ -141,22 +153,13 @@ theorem type29_rupert_or_holeR24 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (h
     IsRupert (univ.image x) ∨ Hole29R24 x N := by
   rcases type29_rupert_or_holeR23 N hK1 hZ hOB with h | h
   · exact Or.inl h
-  have hv : N.sigma.V = -N.V := by
-    unfold NF29.V
-    change N.h2 * (1 - N.b0 - N.a0) - N.h0 * (1 - N.b2 - N.a2) = _
-    ring
   have hk' : K1_29 N.sigma := by
     unfold K1_29
-    rw [hv]
+    rw [sigma_V]
     rcases hK1 with ⟨ha, hb, hv⟩ | ⟨ha, hb, hv⟩
     · exact Or.inr ⟨hb, ha, neg_pos.mpr hv⟩
     · exact Or.inl ⟨hb, ha, neg_neg_of_pos hv⟩
-  have hz' : ¬ Z29 (x ∘ sigma29) := by
-    rintro ⟨h35, h34, h54⟩
-    exact hZ ⟨h34, h35, (real_inner_comm _ _).trans h54⟩
-  have ho' : OB6 (x ∘ sigma29) :=
-    ⟨hOB.2.1, hOB.1, (real_inner_comm _ _).le.trans hOB.2.2⟩
-  rcases type29_rupert_or_holeR23 N.sigma hk' hz' ho' with h' | h'
+  rcases type29_rupert_or_holeR23 N.sigma hk' (sigma_not_Z hZ) (sigma_OB hOB) with h' | h'
   · exact Or.inl (by simpa only [image_sigma29] using h')
   · exact Or.inr ⟨h, h'⟩
 
@@ -210,8 +213,7 @@ theorem type29_rupert_or_holeR26 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (h
     IsRupert (univ.image x) ∨ Hole29R26 x N :=
   (type29_rupert_or_holeR25 N hK1 hZ hOB).imp id fun h =>
     ⟨h, axis5WallResidual_of_holeR23 N h.1.1 hOB,
-      axis5WallResidual_of_holeR23 N.sigma h.1.2
-        ⟨hOB.2.1, hOB.1, (real_inner_comm _ _).le.trans hOB.2.2⟩⟩
+      axis5WallResidual_of_holeR23 N.sigma h.1.2 (sigma_OB hOB)⟩
 
 /-- The triangular 023 sector is excluded in both corner labelings. -/
 def Hole29R27 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
@@ -252,13 +254,61 @@ theorem type29_rupert_or_holeR28 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (h
   · exact Or.inl hR
   rcases type29_rupert_or_holeR27 N hK1 hZ hOB with h | h
   · exact (hR h).elim
-  have ho' : OB6 (x ∘ sigma29) :=
-    ⟨hOB.2.1, hOB.1, (real_inner_comm _ _).le.trans hOB.2.2⟩
   refine Or.inr ⟨h, fun ht => hR (isRupert_of_chamber015023Triangle N ht), ?_,
     capFiveResidual_of_holeR23 N h.1.1.1.1 hOB,
-    capFiveResidual_of_holeR23 N.sigma h.1.1.1.2 ho'⟩
+    capFiveResidual_of_holeR23 N.sigma h.1.1.1.2 (sigma_OB hOB)⟩
   intro ht
   apply hR
   simpa only [image_sigma29] using isRupert_of_chamber015023Triangle N.sigma ht
+
+/-- The negative-axis quadrilateral bounds the height on the open
+negative half of the pencil and on the wall where that rim persists. -/
+def ChamberQHeightResidual (N : NF29 x) : Prop :=
+  N.h0 < N.h2 →
+    (chamberQAxis5 N < 0 ∨ (chamberQAxis5 N = 0 ∧ N.P5 < N.D02)) →
+    N.b2 + N.t * (N.h2 - 1) ≤ 0 ∧
+      (N.t ≤ N.D234 → N.b2 + N.t * N.h2 ≤ 0)
+
+private theorem qHeightResidual_of_obstructions (N : NF29 x) (hOB : OB6 x)
+    (hn : ChamberNegativeResidual N) (hw : ChamberAxis5WallResidual N) :
+    ChamberQHeightResidual N := by
+  intro h02 ha
+  rcases ha with h5 | ⟨h5, hp⟩
+  · exact (hn h02 h5).1.height_bound N hOB h5.le
+  · exact (hw h02 h5 hp).1.height_bound N hOB h5.le
+
+/-- The chamber in the canonical K1a labeling. The established restrictions
+apply in both corner frames, including the height cut on the negative pencil. -/
+def Chamber29Remaining (N : NF29 x) : Prop :=
+  (N.a2 < 0 ∧ 0 < N.b0 ∧ N.V < 0) ∧ Hole29R28 x N ∧
+    ChamberQHeightResidual N ∧ ChamberQHeightResidual N.sigma
+
+private theorem rupert_or_chamber29Remaining (N : NF29 x)
+    (hk : N.a2 < 0 ∧ 0 < N.b0 ∧ N.V < 0) (hZ : ¬ Z29 x) (hOB : OB6 x) :
+    IsRupert (univ.image x) ∨ Chamber29Remaining N :=
+  (type29_rupert_or_holeR28 N (Or.inl hk) hZ hOB).imp id fun h => by
+    have hwall := h.1.1
+    have hneg := hwall.1
+    exact ⟨hk, h,
+      qHeightResidual_of_obstructions N hOB hneg.2.1 hwall.2.1,
+      qHeightResidual_of_obstructions N.sigma (sigma_OB hOB) hneg.2.2 hwall.2.2⟩
+
+/-- Every unresolved K1 instance has a canonical K1a representative. -/
+theorem type29_rupert_or_remaining (N : NF29 x) (hk : K1_29 N)
+    (hZ : ¬ Z29 x) (hOB : OB6 x) :
+    IsRupert (univ.image x) ∨
+      ∃ (y : Fin 7 → ℝ³) (M : NF29 y), univ.image y = univ.image x ∧ Chamber29Remaining M := by
+  rcases hk with hk | ⟨ha, hb, hv⟩
+  · exact (rupert_or_chamber29Remaining N hk hZ hOB).imp id (fun h => ⟨x, N, rfl, h⟩)
+  have hk' : N.sigma.a2 < 0 ∧ 0 < N.sigma.b0 ∧ N.sigma.V < 0 :=
+    ⟨hb, ha, (sigma_V N).symm ▸ neg_neg_of_pos hv⟩
+  exact (rupert_or_chamber29Remaining N.sigma hk' (sigma_not_Z hZ) (sigma_OB hOB)).imp
+    (fun h => image_sigma29 x ▸ h) (fun h => ⟨x ∘ sigma29, N.sigma, image_sigma29 x, h⟩)
+
+/-- The remaining Type 29 obligation after the chamber reductions and the
+admissible-face test. -/
+def Hole29Remaining (N : NF29 x) : Prop :=
+  Chamber29Remaining N ∧
+    ∀ i : Fin 9, ¬ (admissibleViews (univ.image x) ((s0x_S29 i).image x)).Nonempty
 
 end Minimality.H29

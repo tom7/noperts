@@ -687,6 +687,11 @@ theorem byThm5Faces {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   · push Not at hex
     exact rest (fun f hf => by simpa [Set.not_nonempty_iff_eq_empty] using hex f hf)
 
+/-- The outstanding Type 29 case in its canonical corner labeling. -/
+private theorem type29_remaining_false {x : Fin 7 → ℝ³} {N : Minimality.NF29 x}
+    (hN : IsNopert (Finset.univ.image x)) (h : Minimality.H29.Hole29Remaining N) : False := by
+  sorry
+
 /-- **Type 08 is closed**: no 7-point Nopert realizes the faces of type 08 (general and special positions).
 Separate from the skeleton so that its axioms can be checked (`Tests/Axioms.lean`). -/
 theorem not_type08_closed {x : Fin 7 → ℝ³} (hx : Function.Injective x)
@@ -1255,9 +1260,15 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         exact hnR (N.isRupert_K1_Z hK1 hZ)
       · by_cases hOB : inner ℝ (x 3 - x 6) (x 4 - x 6) ≤ 0 ∧ inner ℝ (x 3 - x 6) (x 5 - x 6) ≤ 0 ∧
             inner ℝ (x 4 - x 6) (x 5 - x 6) ≤ 0
-        · rcases Minimality.H29.type29_rupert_or_holeR28 N hK1 hZ hOB with hRup | hHole
+        · rcases Minimality.H29.type29_rupert_or_remaining N hK1 hZ hOB with hRup | ⟨y, M, hy, hCh⟩
           · exact hnR hRup
-          · exact byThm5Faces hx hN _ h3 (fun _ => sorry)
+          have hyN : IsNopert (Finset.univ.image y) := hy.symm ▸ hN
+          have hcard : ∀ i : Fin 9, 3 ≤ (Minimality.H21.s0x_S29 i).card := by decide
+          refine byThm5Faces M.inj hyN (List.ofFn Minimality.H21.s0x_S29) ?_ (fun hF => ?_)
+          · intro f hf
+            obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hf
+            exact hcard i
+          · exact type29_remaining_false hyN ⟨hCh, fun i => hF _ (List.mem_ofFn.mpr ⟨i, rfl⟩)⟩
         · -- some face angle at vertex 6 is acute: the SAT route (`NF29.isRupert_K1_offOB6`)
           exact hnR (N.isRupert_K1_offOB6 hK1 hOB)
     · -- class K3a: the SAT route (`NF29.isRupert_K3a_closed`)

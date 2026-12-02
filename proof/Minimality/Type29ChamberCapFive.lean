@@ -20,24 +20,41 @@ def ChamberCapFiveQuad (N : NF29 x) : Prop :=
   let F := s0x_fac29 N.facets
   let v := x 5 - x 6
   (∀ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 9)), 0 < ⟪F.N i, v⟫) ∧
-    ⟪F.N 6, v⟫ < 0 ∧ 1 ≤ N.h2 ∧ 0 ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t
+    ⟪F.N 6, v⟫ ≤ 0
 
-private theorem chamberCapFive_front (N : NF29 x) (h2 : 1 ≤ N.h2)
-    (hp : 0 ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t) :
+private theorem chamberCapFive_front (N : NF29 x) (hc : ChamberCapFiveQuad N) :
     FrontOf (x 2) (x 6) (x 3) (x 4) (x 5 - x 6) := by
   let S := S_sp N.s N.t
   let p := P2_sp N.a2 N.b2 N.h2 N.s N.t
   let d := S * N.h2 + p
+  let F := s0x_fac29 N.facets
   have hS : 0 < S := sub_pos.mpr N.hst
-  have hd : 0 < d := add_pos_of_pos_of_nonneg (mul_pos hS N.hh2) hp
-  have hSd : S ≤ d := by
-    dsimp [d]
-    linarith only [mul_le_mul_of_nonneg_left h2 hS.le, hp]
-  have hm : S * N.h2 ≤ d := le_add_of_nonneg_right hp
   have hcoords : S • (x 2 - x 6) =
       p • (x 4 - x 6) + N.D234 • (x 5 - x 6) + (S * N.h2) • (x 3 - x 6) :=
     (nf29_q_coords N).2.2
-  have hc : (S / d) • (x 2 - x 6) =
+  have hp : 0 < p := by
+    have he := congrArg (fun z : ℝ³ => ⟪F.N 8, z⟫) hcoords
+    simp only [inner_add_right, real_inner_smul_right, ← F.hN,
+      F.zero 8 3 (by decide), F.zero 8 5 (by decide), F.zero 8 6 (by decide),
+      sub_zero, sub_self, mul_zero, add_zero] at he
+    have hh := mul_neg_of_pos_of_neg hS (F.neg 8 2 (by decide))
+    rw [he] at hh
+    exact (mul_neg_iff.mp hh).elim And.left (fun h => (not_lt_of_ge
+      (F.neg 8 4 (by decide)).le h.2).elim)
+  have hSd : S ≤ d := by
+    have he := congrArg (fun z : ℝ³ => ⟪F.N 6, z⟫) hcoords
+    simp only [inner_add_right, real_inner_smul_right] at he
+    have he' : (d - S) * F.f 6 (x 6) = N.D234 * ⟪F.N 6, x 5 - x 6⟫ := by
+      rw [← F.hN 6 (x 2) (x 6), ← F.hN 6 (x 4) (x 6), ← F.hN 6 (x 3) (x 6),
+        F.zero 6 2 (by decide), F.zero 6 4 (by decide), F.zero 6 3 (by decide)] at he
+      dsimp only [d]
+      linarith only [he]
+    have hh : N.D234 * ⟪F.N 6, x 5 - x 6⟫ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos N.d234.le hc.2
+    rw [← he'] at hh
+    exact sub_nonneg.mp (nonneg_of_mul_nonpos_left hh (F.neg 6 6 (by decide)))
+  have hd : 0 < d := hS.trans_le hSd
+  have hm : S * N.h2 ≤ d := le_add_of_nonneg_right hp.le
+  have hscaled : (S / d) • (x 2 - x 6) =
       (p / d) • (x 4 - x 6) + (N.D234 / d) • (x 5 - x 6) +
         (S * N.h2 / d) • (x 3 - x 6) := by
     have hh := congrArg (fun z : ℝ³ => (1 / d) • z) hcoords
@@ -50,7 +67,7 @@ private theorem chamberCapFive_front (N : NF29 x) (h2 : 1 ≤ N.h2)
   calc
     _ = (S/d) • (x 2 - x 6) + x 6 := by module
     _ = _ := by
-      rw [hc, ← hsum]
+      rw [hscaled, ← hsum]
       module
 
 private def capFiveRim : ZMod 4 → Fin 7 := ![2, 3, 6, 4]
@@ -88,13 +105,18 @@ theorem chamberCapFive_depths_of_not_lexAny (N : NF29 x) (hc : ChamberCapFiveQua
   · intro i hi
     simp only [mem_insert, mem_singleton] at hi
     rcases hi with rfl | rfl
-    · exact Or.inl (neg_pos.mpr hc.2.1)
+    · rcases hc.2.eq_or_lt with h | h
+      · refine Or.inr ⟨by rw [h, neg_zero], Or.inl ?_⟩
+        change 0 < -⟪F.N 6, x 6 - x 2⟫
+        rw [← F.hN 6, F.zero 6 2 (by decide), sub_zero, neg_pos]
+        exact F.neg 6 6 (by decide)
+      · exact Or.inl (neg_pos.mpr h)
     · apply Or.inl
       change 0 < -⟪F.N 7, x 5 - x 6⟫
       rw [← F.hN 7, F.zero 7 6 (by decide), sub_zero, neg_pos]
       exact F.neg 7 5 (by decide)
   · refine clauses_four (p := fun i => x (capFiveRim i)) (lexClause_of_notM ?_)
-      (lexClause_of_frontOf hv (chamberCapFive_front N hc.2.2.1 hc.2.2.2))
+      (lexClause_of_frontOf hv (chamberCapFive_front N hc))
     exact fun hh => h ⟨hh.1, hh.2.2.1⟩
 
 end Minimality.H29
