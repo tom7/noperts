@@ -504,6 +504,7 @@ import Minimality.Type24OffOB1J0Asm3Id
 import Minimality.Type24OffOB1J0AsmIII
 import Minimality.Type24OffOB1J0Asm4Id
 import Minimality.Type24OffOB1J0AsmII
+import Minimality.Type24OffOB1J0LetF
 import Minimality.Type24OffOB1SpineA5r
 import Minimality.Type24OffOB1R25bbM
 import Minimality.Type24OffOB1T26R
@@ -6850,3 +6851,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- J0 regime I tree (Type24OffOB1J0AsmI)
 #assert_standard_axioms Minimality.T24.OSpec.j0asm_I
+
+-- J0 letters A134 (regime II residue) (Type24OffOB1J0LetF)
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_x6x7
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_x7x2
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_x7gt2_le1
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_W_empty_le1
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_nC6neg
+#assert_standard_axioms Minimality.T24.OSpec.a134_Wm
+#assert_standard_axioms Minimality.T24.OSpec.a134_D23m_a
+#assert_standard_axioms Minimality.T24.OSpec.a134_D23m_b
+#assert_standard_axioms Minimality.T24.OSpec.a134_VBCm_nok6
+#assert_standard_axioms Minimality.T24.OSpec.a134_D20w
