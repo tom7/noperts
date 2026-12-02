@@ -525,6 +525,7 @@ import Minimality.Type24OffOB1K0S3
 import Minimality.Type24OffOB1B1TLet4
 import Minimality.Type24OffOB1All28
 import Minimality.Type24OffOB1K0Main
+import Minimality.Type24OffOB1K0Decomp
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6380,3 +6381,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0_v4_pos
 #assert_standard_axioms Minimality.T24.OSpec.k0_mixed
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v4603_pos
+
+-- K0DECOMP (12-01): quad 6452 orthogonal to facet 3 on S2 chord 62 (Type24OffOB1K0Decomp)
+#assert_standard_axioms Minimality.T24.OSpec.k0_decomp62
+#assert_standard_axioms Minimality.T24.OSpec.k0_P1_62
+#assert_standard_axioms Minimality.T24.OSpec.k0_I2ba_62
