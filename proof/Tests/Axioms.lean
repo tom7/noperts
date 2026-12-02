@@ -504,6 +504,7 @@ import Minimality.Type24OffOB1K0QB
 import Minimality.Type24OffOB1K0TC
 import Minimality.Type24OffOB1K0QC
 import Minimality.Type24OffOB1K0QA
+import Minimality.Type24OffOB1K0RA2
 import Minimality.Type24OffOB1J0RAS1
 import Minimality.Type24OffOB1K0RI6
 import Minimality.Type24OffOB1R25bbK23
@@ -6611,3 +6612,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- Type24OffOB1Res30: open statement without B1T/C1T (Type24OffOB1Res30)
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all30
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All30
+
+-- RA residue: QP corner view, P23b, P23a weakened (Type24OffOB1K0RA2)
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra2_P23b
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra2_QP
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra2_P23a_w
