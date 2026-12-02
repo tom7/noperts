@@ -7,6 +7,7 @@ import Nopert231
 import Minimality
 import Minimality.Type24OffOB1Res28
 import Minimality.Type24OffOB1Res29
+import Minimality.Type24OffOB1Res30
 import Minimality.Type24OffOB1B1TVStar
 import Minimality.Type24OffOB1X2TX2
 import Minimality.Type24OffOB1X2T60
@@ -6606,3 +6607,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- Type24OffOB1B1TVStarC: c1t_main, ResC1T by mirror of V* (Type24OffOB1B1TVStarC)
 #assert_standard_axioms Minimality.T24.OSpec.c1t_main
+
+-- Type24OffOB1Res30: open statement without B1T/C1T (Type24OffOB1Res30)
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all30
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All30
