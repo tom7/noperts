@@ -500,6 +500,7 @@ import Minimality.Type24OffOB1J0LetA
 import Minimality.Type24OffOB1J0LetE
 import Minimality.Type24OffOB1J0AsmId
 import Minimality.Type24OffOB1J0Asm3Id
+import Minimality.Type24OffOB1J0AsmIII
 import Minimality.Type24OffOB1J0AsmII
 import Minimality.Type24OffOB1SpineA5r
 import Minimality.Type24OffOB1R25bbM
@@ -6831,3 +6832,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce3
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all33
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All33
+
+-- J0 regime III case tree (Type24OffOB1J0AsmIII)
+#assert_standard_axioms Minimality.T24.OSpec.j0asm_III
