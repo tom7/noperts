@@ -53,6 +53,7 @@ import Minimality.Type24OffOB1K0AsmReg
 import Minimality.Type24OffOB1K0AsmDisp
 import Minimality.Type24OffOB1Res31
 import Minimality.Type24OffOB1Res32
+import Minimality.Type24OffOB1Res33
 import Minimality.Type24A1Bridge
 import Minimality.M4jType24
 import Minimality.Type24A1Frame
@@ -6824,3 +6825,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.ve8_t7_tie50
 #assert_standard_axioms Minimality.T24.Cell.ve8_t7_tie35
 #assert_standard_axioms Minimality.T24.Cell.ve8_t7_alone_of_tie63
+
+-- Open statement All33 (K0 tie strata closed except s = 1) (Type24OffOB1Res33)
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_rest2
+#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce3
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all33
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All33
