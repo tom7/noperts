@@ -492,6 +492,7 @@ import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1K0VS
 import Minimality.Type24OffOB1K0QDefs
+import Minimality.Type24OffOB1K0QB
 import Minimality.Type24OffOB1K0TC
 import Minimality.Type24OffOB1K0QC
 import Minimality.Type24OffOB1K0QA
@@ -6557,3 +6558,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_tcb_gt1
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_tcb_le1
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Wtie
+
+-- QB: 4 right-angle closers (Carbon A126) (Type24OffOB1K0QB)
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_67
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_567
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_1567
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_01567
