@@ -270,6 +270,30 @@ theorem lexAny_of_chamber234CapFiveCover (N : NF29 x) (hOB : OB6 x)
   · exact close _ _ h.2.2.1 (hRow 5 0 hF.2.1) (hRow 5 6 (hz6 ▸ hF.2.2.2))
   · exact close _ _ h.2.2.2 (hRow 5 2 hF.2.1) hzero
 
+/-- Replay a finite conic combination of depth rows in the scaled corner
+frame against the weak obtuse signs. -/
+theorem gramRows_false {ι : Type*} [Fintype ι] (N : NF29 x) (hOB : OB6 x)
+    (left right : ι → Fin 7) (ray : ι → Fin 3 → ℝ) (weight : ι → ℝ)
+    (hw : ∀ i, 0 ≤ weight i)
+    (hsign : StrictGramSigns
+      (∑ i, weight i • chamberGramRow (scaledEdge N (left i) (right i)) (ray i)))
+    (hdepth : ∀ i, 0 ≤ ⟪x (left i) - x (right i), chamberCornerVector x (ray i)⟫) :
+    False := by
+  let r := fun i => chamberGramRow (scaledEdge N (left i) (right i)) (ray i)
+  have hrow (i : ι) : 0 ≤ rowEval x (r i) := by
+    change 0 ≤ rowEval x (chamberGramRow (scaledEdge N (left i) (right i)) (ray i))
+    rw [rowEval_gramRow, scaledEdge_vec, real_inner_smul_left]
+    exact mul_nonneg (sub_pos.mpr N.hst).le (hdepth i)
+  have hs : rowEval x (∑ i, weight i • r i) = ∑ i, weight i * rowEval x (r i) := by
+    calc
+      _ = ∑ j, ∑ i, weight i * r i j * gram x j := by
+        simp only [rowEval, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul]
+      _ = _ := by rw [Finset.sum_comm]; simp only [rowEval, Finset.mul_sum, mul_assoc]
+  have hn := rowEval_neg N hOB _ hsign
+  change rowEval x (∑ i, weight i • r i) < 0 at hn
+  rw [hs] at hn
+  exact (not_lt_of_ge (Finset.sum_nonneg fun i _ => mul_nonneg (hw i) (hrow i))) hn
+
 end Chamber234Cert
 
 export Chamber234Cert (Chamber234Cover lexAny_of_chamber234Cover

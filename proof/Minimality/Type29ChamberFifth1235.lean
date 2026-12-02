@@ -34,7 +34,7 @@ private theorem fifth1235_p_pos (N : NF29 x) : 0 < P2_sp N.a2 N.b2 N.h2 N.s N.t 
   exact (mul_neg_iff.mp h).elim And.left
     (fun h => (not_lt_of_ge (F.neg 8 4 (by decide)).le h.2).elim)
 
-private theorem fifth1235_front (N : NF29 x) (ha : N.a2 < 0)
+theorem fifth1235_front (N : NF29 x) (ha : N.a2 < 0)
     (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t) :
     FrontOf (x 2) (x 5) (x 1) (x 3) (x 5 - x 6) := by
   let S := S_sp N.s N.t
@@ -71,7 +71,7 @@ private theorem fifth1235_front (N : NF29 x) (ha : N.a2 < 0)
 
 private def fifth1235Rim : ZMod 4 → Fin 7 := ![1, 2, 3, 5]
 
-private theorem fifth1235_failure (N : NF29 x) (hc : ChamberFifth1235 N)
+theorem fifth1235_failure (N : NF29 x) (hc : ChamberFifth1235 N)
     (hf : FrontOf (x 2) (x 5) (x 1) (x 3) (x 5 - x 6))
     (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
     let v := x 5 - x 6

@@ -6,7 +6,7 @@ public import Minimality.Type29ChamberTriangle
 public import Minimality.Type29ChamberTriangle015
 public import Minimality.Type29Chamber234Cover
 public import Minimality.Type29ChamberPencilPair
-public import Minimality.Type29ChamberFifth1235
+public import Minimality.Type29ChamberFifthBackup
 
 @[expose] public section
 
@@ -279,11 +279,12 @@ private theorem qHeightResidual_of_obstructions (N : NF29 x) (hOB : OB6 x)
   · exact (hn h02 h5).1.height_bound N hOB h5.le
   · exact (hw h02 h5 hp).1.height_bound N hOB h5.le
 
-/-- In the fifth-edge 1235 region the two shape comparisons must both fail. -/
+/-- In the fifth-edge 1235 region both the single-view comparison and
+its backup cone must fail. -/
 def ChamberFifth1235Residual (N : NF29 x) : Prop :=
   N.a2 < 0 → ChamberFifth1235 N →
     N.s * (1 - N.h2) ≤ NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t →
-    ¬ ChamberFifth1235Comparison N
+    ¬ ChamberFifth1235Comparison N ∧ ¬ ChamberFifthBackupCover N
 
 /-- The chamber in the canonical K1a labeling. The established restrictions
 apply in both corner frames, including the negative-pencil height cut and
@@ -311,12 +312,23 @@ private theorem rupert_or_chamber29Remaining (N : NF29 x)
     apply hR
     simpa only [image_sigma29] using
       Gen.lexAny_isRupert _ N.sigma.inj (lexAny_of_chamberPencilPair N.sigma (sigma_OB hOB) hc)
-  · intro ha hc hp hcmp
-    exact hR (Gen.lexAny_isRupert _ N.inj (lexAny_of_chamberFifth1235 N hOB ha hc hp hcmp))
-  · intro ha hc hp hcmp
-    apply hR
-    simpa only [image_sigma29] using
-      Gen.lexAny_isRupert _ N.sigma.inj (lexAny_of_chamberFifth1235 N.sigma (sigma_OB hOB) ha hc hp hcmp)
+  · intro ha hc hp
+    exact ⟨fun hcmp => hR (Gen.lexAny_isRupert _ N.inj
+        (lexAny_of_chamberFifth1235 N hOB ha hc hp hcmp)),
+      fun hb => hR (Gen.lexAny_isRupert _ N.inj
+        (lexAny_of_chamberFifthBackupCover N hOB ha hc hp hb))⟩
+  · intro ha hc hp
+    refine ⟨?_, ?_⟩
+    · intro hcmp
+      apply hR
+      simpa only [image_sigma29] using
+        Gen.lexAny_isRupert _ N.sigma.inj
+          (lexAny_of_chamberFifth1235 N.sigma (sigma_OB hOB) ha hc hp hcmp)
+    · intro hb
+      apply hR
+      simpa only [image_sigma29] using
+        Gen.lexAny_isRupert _ N.sigma.inj
+          (lexAny_of_chamberFifthBackupCover N.sigma (sigma_OB hOB) ha hc hp hb)
 
 /-- Every unresolved K1 instance has a canonical K1a representative. -/
 theorem type29_rupert_or_remaining (N : NF29 x) (hk : K1_29 N)
