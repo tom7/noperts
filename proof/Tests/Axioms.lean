@@ -339,6 +339,7 @@ import Minimality.Type24OB1VE7
 import Minimality.Type24OB1EE8
 import Minimality.Type24OB1VE8
 import Minimality.Type24OB1VE8T7B
+import Minimality.Type24OB1VE8T7C
 import Minimality.Type24OB1VE8T7
 import Minimality.Type24OB1U
 import Minimality.Type24OB1UWire
@@ -6756,3 +6757,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.a133_D06m
 #assert_standard_axioms Minimality.T24.OSpec.a133_D03m
 #assert_standard_axioms Minimality.T24.OSpec.a133_D03p
+
+-- OB1 VE8 T7b: cone5 and the twin end (strict) (Type24OB1VE8T7C)
+#assert_standard_axioms Minimality.T24.Cell.ve8_v3_cone5
+#assert_standard_axioms Minimality.T24.Cell.ve8_twin_end_pos_tw
+#assert_standard_axioms Minimality.T24.Cell.ve8_twin_end_pos_w
