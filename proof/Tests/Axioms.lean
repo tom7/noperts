@@ -339,6 +339,7 @@ import Minimality.Type24OB1EE7
 import Minimality.Type24OB1VE7
 import Minimality.Type24OB1EE8
 import Minimality.Type24OB1VE8
+import Minimality.Type24OB1VE8X
 import Minimality.Type24OB1VE8T7B
 import Minimality.Type24OB1VE8T7C
 import Minimality.Type24OB1VE8T7D
@@ -6835,3 +6836,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- J0 regime III case tree (Type24OffOB1J0AsmIII)
 #assert_standard_axioms Minimality.T24.OSpec.j0asm_III
+
+-- OB1VE8TailX (OB1VE8Tail is false) (Type24OB1VE8X)
+#assert_standard_axioms Minimality.T24.Cell.ve8_tailX_of_tail
+#assert_standard_axioms Minimality.T24.Cell.ve8_close_of_partsX
+#assert_standard_axioms Minimality.T24.Cell.ve8_frontier_openOB1X
