@@ -476,6 +476,7 @@ import Minimality.Type24OffOB1R25bbQ0
 import Minimality.Type24OffOB1SpineA5o
 import Minimality.Type24OffOB1B1TX2b
 import Minimality.Type24OffOB1B1TX2w
+import Minimality.Type24OffOB1B1TVStarC
 import Minimality.Type24OffOB1Off03Tie
 import Minimality.Type24OffOB1SpineA5p
 import Minimality.Type24OffOB1R25bbB57
@@ -6602,3 +6603,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.vstar_rim5a
 #assert_standard_axioms Minimality.T24.OSpec.vstar_rim5b
 #assert_standard_axioms Minimality.T24.OSpec.vstar_main
+
+-- Type24OffOB1B1TVStarC: c1t_main, ResC1T by mirror of V* (Type24OffOB1B1TVStarC)
+#assert_standard_axioms Minimality.T24.OSpec.c1t_main
