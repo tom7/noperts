@@ -588,6 +588,7 @@ import Minimality.Type24OffOB1K0TieW1
 import Minimality.Type24OffOB1K0Tie
 import Minimality.Type24OffOB1K0C4le
 import Minimality.Type24OB1VE8T7E
+import Minimality.Type24OB1VE8T7F
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6787,3 +6788,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- J0 regime II case tree (Type24OffOB1J0AsmII)
 #assert_standard_axioms Minimality.T24.OSpec.j0asm_II
+
+-- OB1 VE8 T7c: apex germs, heights, tie-63 corner (Type24OB1VE8T7F)
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0536t7_apex31
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0536t7_apex02
+#assert_standard_axioms Minimality.T24.Cell.not_wallE_c0536t7_apex10
+#assert_standard_axioms Minimality.T24.Cell.ve8_tie63_corner
