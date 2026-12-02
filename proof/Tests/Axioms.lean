@@ -502,6 +502,7 @@ import Minimality.Type24OffOB1J0LetE
 import Minimality.Type24OffOB1J0AsmId
 import Minimality.Type24OffOB1J0Asm3Id
 import Minimality.Type24OffOB1J0AsmIII
+import Minimality.Type24OffOB1J0Asm4Id
 import Minimality.Type24OffOB1J0AsmII
 import Minimality.Type24OffOB1SpineA5r
 import Minimality.Type24OffOB1R25bbM
@@ -6841,3 +6842,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.ve8_tailX_of_tail
 #assert_standard_axioms Minimality.T24.Cell.ve8_close_of_partsX
 #assert_standard_axioms Minimality.T24.Cell.ve8_frontier_openOB1X
+
+-- J0 regime I identities (Type24OffOB1J0Asm4Id)
+#assert_standard_axioms Minimality.T24.OSpec.j0asm4_hmid_s1
+#assert_standard_axioms Minimality.T24.OSpec.j0asm4_hm_lt
