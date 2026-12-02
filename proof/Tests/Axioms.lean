@@ -7,6 +7,7 @@ import Nopert231
 import Minimality
 import Minimality.Type24OffOB1Res28
 import Minimality.Type24OffOB1Res29
+import Minimality.Type24OffOB1X2TX2
 import Minimality.Type24OffOB1X2T60
 import Minimality.Type24OffOB1X2T16
 import Minimality.Type24OffOB1X2T10
@@ -6501,3 +6502,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- B1T X2 tie closer X60 (x2_t60) (Type24OffOB1X2T60)
 #assert_standard_axioms Minimality.T24.OSpec.x2_t60
+
+-- B1T X2 tie closer XX2 (x2_tx2) (Type24OffOB1X2TX2)
+#assert_standard_axioms Minimality.T24.OSpec.x2_tx2
