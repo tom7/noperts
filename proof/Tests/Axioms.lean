@@ -490,6 +490,7 @@ import Minimality.Type24OffOB1R25bbHA
 import Minimality.Type24OffOB1SpineA5s
 import Minimality.Type24OffOB1GLc
 import Minimality.Type24OffOB1K0VmAC
+import Minimality.Type24OffOB1K0A130W
 import Minimality.Type24OffOB1K0A130P
 import Minimality.Type24OffOB1K0W
 import Minimality.Type24OffOB1K0VBC
@@ -6656,3 +6657,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.a130_P23b
 #assert_standard_axioms Minimality.T24.OSpec.a130_P23a
 #assert_standard_axioms Minimality.T24.OSpec.a130_P23a_core
+
+-- A130 letters: W_neg and 4:063 on t < 1, s > 1 (Type24OffOB1K0A130W)
+#assert_standard_axioms Minimality.T24.OSpec.a130_Wneg
+#assert_standard_axioms Minimality.T24.OSpec.a130_Wneg_nolow_w
+#assert_standard_axioms Minimality.T24.OSpec.a130_v4063_neg
