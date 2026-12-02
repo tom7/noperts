@@ -531,6 +531,7 @@ import Minimality.Type24OffOB1K0QC
 import Minimality.Type24OffOB1K0QA
 import Minimality.Type24OffOB1K0RA2
 import Minimality.Type24OffOB1J0RAS1
+import Minimality.Type24OffOB1J0AsmI
 import Minimality.Type24OffOB1K0RI6
 import Minimality.Type24OffOB1R25bbK23
 import Minimality.Type24OffOB1SpineA5t
@@ -6846,3 +6847,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- J0 regime I identities (Type24OffOB1J0Asm4Id)
 #assert_standard_axioms Minimality.T24.OSpec.j0asm4_hmid_s1
 #assert_standard_axioms Minimality.T24.OSpec.j0asm4_hm_lt
+
+-- J0 regime I tree (Type24OffOB1J0AsmI)
+#assert_standard_axioms Minimality.T24.OSpec.j0asm_I
