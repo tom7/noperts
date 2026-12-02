@@ -536,6 +536,7 @@ import Minimality.Type24OffOB1K0QA
 import Minimality.Type24OffOB1K0RA2
 import Minimality.Type24OffOB1J0RAS1
 import Minimality.Type24OffOB1J0AsmI
+import Minimality.Type24OffOB1J0LetG
 import Minimality.Type24OffOB1K0RI6
 import Minimality.Type24OffOB1R25bbK23
 import Minimality.Type24OffOB1SpineA5t
@@ -6886,3 +6887,16 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0d_reduce
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all34
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All34
+
+-- J0 letter LAC f6 positive; regime I residue I2 (Type24OffOB1J0LetG)
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_gmn
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_z52
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_c4n
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_S2neg
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_lf7
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_lf2U
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_cellUU
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_cellUD
+#assert_standard_axioms Minimality.T24.OSpec.j0r2_cellDD
+#assert_standard_axioms Minimality.T24.OSpec.j0res_lac_x6
+#assert_standard_axioms Minimality.T24.OSpec.j0asm_I2
