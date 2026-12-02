@@ -3,6 +3,8 @@ module
 public import Minimality.Type29Chamber234
 public import Minimality.Type29ChamberCapFive
 public import Minimality.Type29ChamberCofactor
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 @[expose] public section
 
@@ -124,6 +126,53 @@ def StrictGramSigns (r : Fin 6 → ℝ) : Prop :=
   (∀ j ∈ ({0, 1, 2} : Finset (Fin 6)), r j ≤ 0) ∧
   (∃ j ∈ ({0, 1, 2} : Finset (Fin 6)), r j < 0) ∧
   0 ≤ r 3 ∧ 0 ≤ r 4 ∧ 0 ≤ r 5
+
+/-- A Gram sign certificate can be replayed using at most seven rows.
+The chosen indices can depend on the certificate. -/
+theorem sparse_strictGramSigns {ι : Type*} [Fintype ι] (row : ι → Fin 6 → ℝ)
+    (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i)
+    (hs : StrictGramSigns (∑ i, w i • row i)) :
+    ∃ l ≤ 7, ∃ (j : Fin l → ι) (c : Fin l → ℝ), (∀ i, 0 ≤ c i) ∧
+      StrictGramSigns (∑ i, c i • row (j i)) := by
+  classical
+  let a := ∑ i, w i
+  have ha : 0 < a := by
+    have hnonneg : 0 ≤ a := Finset.sum_nonneg fun i _ => hw i
+    by_contra! hn
+    have hz : ∑ i, w i = 0 := le_antisymm hn hnonneg
+    have hzero (i : ι) : w i = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg fun j _ => hw j).mp hz i (mem_univ i)
+    obtain ⟨i, _, hi⟩ := hs.2.1
+    simp [hzero] at hi
+  let v := ∑ i, (w i / a) • row i
+  have hmem : v ∈ convexHull ℝ (Set.range row) := by
+    apply mem_convexHull_of_exists_fintype (fun i => w i / a) row
+    · exact fun i => div_nonneg (hw i) ha.le
+    · rw [← Finset.sum_div, div_self ha.ne']
+    · exact Set.mem_range_self
+    · rfl
+  obtain ⟨κ, hκ, z, c, hz, hind, hc, _, he⟩ := eq_pos_convex_span_of_mem_convexHull hmem
+  let _ := hκ
+  have hdim : Fintype.card κ ≤ 7 := by
+    have h := hind.card_le_finrank_succ
+    have hd := Submodule.finrank_le (vectorSpan ℝ (Set.range z))
+    rw [Module.finrank_pi] at hd
+    norm_num at hd
+    omega
+  have hr (i : κ) : ∃ j, row j = z i := hz (Set.mem_range_self i)
+  choose j hj using hr
+  let e := (Fintype.equivFin κ).symm
+  refine ⟨Fintype.card κ, hdim, j ∘ e, fun i => a * c (e i),
+    fun i => mul_nonneg ha.le (hc (e i)).le, ?_⟩
+  have hv : a • v = ∑ i, w i • row i := by
+    rw [Finset.smul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [smul_smul, mul_comm a, div_mul_cancel₀ _ ha.ne']
+  rw [← hv, ← he, Finset.smul_sum] at hs
+  convert hs using 1
+  simpa only [Function.comp_apply, hj, smul_smul] using
+    e.sum_comp (fun i => (a * c i) • z i)
 
 private theorem rowEval_neg (N : NF29 x) (hOB : OB6 x) (r : Fin 6 → ℝ)
     (h : StrictGramSigns r) : rowEval x r < 0 := by

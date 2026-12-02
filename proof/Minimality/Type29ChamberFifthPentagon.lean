@@ -172,20 +172,25 @@ def ChamberFifthPentagonCover (N : NF29 x) : Prop :=
     (pr : Fin m → FifthPentagon) (flip : Fin m → Fin 5 → Bool) (a : Fin m → Fin 3 → ℝ),
     (∀ i, chamberCornerVector x (b i) ∈ closure (fifthBackupViews N (r i))) ∧
     (∀ i, chamberCornerVector x (a i) ∈ closure {u | (pr i).view N (flip i) u}) ∧
-    ∀ choice : Fin m → Fin 5, ∃ w : PentRows k m → ℝ, (∀ i, 0 ≤ w i) ∧
-      StrictGramSigns (∑ i, w i • chamberGramRow
-        (scaledEdge N (pentPair r pr flip choice i).1 (pentPair r pr flip choice i).2)
-        (pentRay b a i))
+    ∀ choice : Fin m → Fin 5, ∃ l ≤ 7,
+      ∃ (j : Fin l → PentRows k m) (w : Fin l → ℝ), (∀ i, 0 ≤ w i) ∧
+        StrictGramSigns (∑ i, w i • chamberGramRow
+          (scaledEdge N (pentPair r pr flip choice (j i)).1 (pentPair r pr flip choice (j i)).2)
+          (pentRay b a (j i)))
 
+open Chamber234Cert in
 theorem ChamberFifthBackupCover.toPentagonCover (N : NF29 x)
     (h : ChamberFifthBackupCover N) : ChamberFifthPentagonCover N := by
   obtain ⟨k, r, b, w, hview, hw, hs⟩ := h
   refine ⟨k, 0, r, b, Fin.elim0, Fin.elim0, Fin.elim0, hview, (fun i => Fin.elim0 i), fun choice => ?_⟩
-  refine ⟨Sum.elim w (fun i => Fin.elim0 i.1), ?_, ?_⟩
+  let row (i : PentRows k 0) :=
+    let pq := pentPair r Fin.elim0 Fin.elim0 choice i
+    chamberGramRow (scaledEdge N pq.1 pq.2) (pentRay b Fin.elim0 i)
+  refine sparse_strictGramSigns row (Sum.elim w (fun i => Fin.elim0 i.1)) ?_ ?_
   · rintro (i | ⟨i, j⟩)
     · exact hw i
     · exact Fin.elim0 i
-  · simpa [Fintype.sum_sum_type, pentPair, pentRay] using hs
+  · simpa [row, Fintype.sum_sum_type, pentPair, pentRay] using hs
 
 open Chamber234Cert in
 theorem lexAny_of_chamberFifthPentagonCover (N : NF29 x) (hOB : OB6 x)
@@ -196,11 +201,13 @@ theorem lexAny_of_chamberFifthPentagonCover (N : NF29 x) (hOB : OB6 x)
   obtain ⟨k, m, r, b, pr, flip, a, hquad, hpent, hcert⟩ := h
   have hf (i : Fin m) := fifthPentagon_failure_of_mem_closure N (pr i) (flip i) hn (hpent i)
   choose choice hrows using hf
-  obtain ⟨w, hw, hs⟩ := hcert choice
-  refine gramRows_false N hOB (fun i => (pentPair r pr flip choice i).1)
-    (fun i => (pentPair r pr flip choice i).2) (pentRay b a) w hw hs ?_
-  intro i
-  rcases i with i | ⟨i, j⟩
+  obtain ⟨l, _, j, w, hw, hs⟩ := hcert choice
+  refine gramRows_false N hOB (fun i => (pentPair r pr flip choice (j i)).1)
+    (fun i => (pentPair r pr flip choice (j i)).2) (fun i => pentRay b a (j i)) w hw hs ?_
+  suffices hall : ∀ d : PentRows k m, 0 ≤
+      ⟪x (pentPair r pr flip choice d).1 - x (pentPair r pr flip choice d).2,
+        chamberCornerVector x (pentRay b a d)⟫ from fun i => hall (j i)
+  rintro (i | ⟨i, j⟩)
   · exact fifthCoupledRows_of_not_lexAny N ha hc hp hquad hn i
   · exact hrows i j
 
