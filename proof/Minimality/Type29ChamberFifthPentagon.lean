@@ -164,19 +164,28 @@ def pentRay {k m : ℕ} (b : Fin k → Fin 3 → ℝ) (a : Fin m → Fin 3 → �
     PentRows k m → Fin 3 → ℝ :=
   Sum.elim (fifthCoupledRay b) (fun i => a i.1)
 
+def pentRowAllowed (useFifth : Bool) {k m : ℕ} : PentRows k m → Prop
+  | .inl (.inl _) => useFifth = true
+  | _ => True
+
 open Chamber234Cert in
 /-- A family of pentagon views covers if every simultaneous choice of a
 failing quartet has a certificate against the shared quadrilateral rows. -/
-def ChamberFifthPentagonCover (N : NF29 x) : Prop :=
+def ChamberPentagonCoverWith (N : NF29 x) (useFifth : Bool) : Prop :=
   ∃ (k m : ℕ) (r : Fin k → FifthBackupRim) (b : Fin k → Fin 3 → ℝ)
     (pr : Fin m → FifthPentagon) (flip : Fin m → Fin 5 → Bool) (a : Fin m → Fin 3 → ℝ),
     (∀ i, chamberCornerVector x (b i) ∈ closure (fifthBackupViews N (r i))) ∧
     (∀ i, chamberCornerVector x (a i) ∈ closure {u | (pr i).view N (flip i) u}) ∧
     ∀ choice : Fin m → Fin 5, ∃ l ≤ 7,
-      ∃ (j : Fin l → PentRows k m) (w : Fin l → ℝ), (∀ i, 0 ≤ w i) ∧
+      ∃ (j : Fin l → PentRows k m) (w : Fin l → ℝ), (∀ i, pentRowAllowed useFifth (j i)) ∧ (∀ i, 0 ≤ w i) ∧
         StrictGramSigns (∑ i, w i • chamberGramRow
           (scaledEdge N (pentPair r pr flip choice (j i)).1 (pentPair r pr flip choice (j i)).2)
           (pentRay b a (j i)))
+
+abbrev ChamberFifthPentagonCover (N : NF29 x) := ChamberPentagonCoverWith N true
+
+/-- A certificate using only the quadrilateral and pentagon views. -/
+abbrev ChamberPentagonCover (N : NF29 x) := ChamberPentagonCoverWith N false
 
 open Chamber234Cert in
 theorem ChamberFifthBackupCover.toPentagonCover (N : NF29 x)
@@ -186,30 +195,51 @@ theorem ChamberFifthBackupCover.toPentagonCover (N : NF29 x)
   let row (i : PentRows k 0) :=
     let pq := pentPair r Fin.elim0 Fin.elim0 choice i
     chamberGramRow (scaledEdge N pq.1 pq.2) (pentRay b Fin.elim0 i)
-  refine sparse_strictGramSigns row (Sum.elim w (fun i => Fin.elim0 i.1)) ?_ ?_
+  have hc := sparse_strictGramSigns row (Sum.elim w (fun i => Fin.elim0 i.1)) ?_ ?_
+  · obtain ⟨l, hl, j, z, hz, hs⟩ := hc
+    exact ⟨l, hl, j, z, (fun i => by rcases j i with (k | k) | k <;> trivial), hz, hs⟩
   · rintro (i | ⟨i, j⟩)
     · exact hw i
     · exact Fin.elim0 i
   · simpa [row, Fintype.sum_sum_type, pentPair, pentRay] using hs
 
 open Chamber234Cert in
-theorem lexAny_of_chamberFifthPentagonCover (N : NF29 x) (hOB : OB6 x)
-    (ha : N.a2 < 0) (hc : ChamberFifth1235Tilt N)
-    (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
-    (h : ChamberFifthPentagonCover N) : LexAny29 (s0x_fac29 N.facets) := by
+private theorem lexAny_of_chamberPentagonCoverWith (N : NF29 x) (hOB : OB6 x)
+    (useFifth : Bool)
+    (hedge : useFifth = true → ¬ LexAny29 (s0x_fac29 N.facets) → ∀ i : Fin 3,
+      0 ≤ ⟪x (fifthEdgePair i).1 - x (fifthEdgePair i).2, x 5 - x 6⟫)
+    (h : ChamberPentagonCoverWith N useFifth) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨k, m, r, b, pr, flip, a, hquad, hpent, hcert⟩ := h
   have hf (i : Fin m) := fifthPentagon_failure_of_mem_closure N (pr i) (flip i) hn (hpent i)
   choose choice hrows using hf
-  obtain ⟨l, _, j, w, hw, hs⟩ := hcert choice
+  obtain ⟨l, _, j, w, hj, hw, hs⟩ := hcert choice
   refine gramRows_false N hOB (fun i => (pentPair r pr flip choice (j i)).1)
     (fun i => (pentPair r pr flip choice (j i)).2) (fun i => pentRay b a (j i)) w hw hs ?_
-  suffices hall : ∀ d : PentRows k m, 0 ≤
-      ⟪x (pentPair r pr flip choice d).1 - x (pentPair r pr flip choice d).2,
-        chamberCornerVector x (pentRay b a d)⟫ from fun i => hall (j i)
-  rintro (i | ⟨i, j⟩)
-  · exact fifthCoupledRows_of_not_lexAny N ha hc hp hquad hn i
-  · exact hrows i j
+  intro i
+  rcases he : j i with (d | ⟨d, e⟩) | ⟨d, e⟩
+  · have hallowed : useFifth = true := by simpa [he, pentRowAllowed] using hj i
+    have hvec : chamberCornerVector x ![0, 0, 1] = x 5 - x 6 := by simp [chamberCornerVector]
+    simpa [pentPair, pentRay, fifthCoupledPair, fifthCoupledRay, hvec] using
+      hedge hallowed hn d
+  · exact fifthBackupRows_of_not_lexAny N (r d) hn (hquad d) e
+  · exact hrows d e
+
+theorem lexAny_of_chamberPentagonCover (N : NF29 x) (hOB : OB6 x)
+    (h : ChamberPentagonCover N) : LexAny29 (s0x_fac29 N.facets) :=
+  lexAny_of_chamberPentagonCoverWith N hOB false (fun he => Bool.noConfusion he) h
+
+theorem lexAny_of_chamberFifthPentagonCover (N : NF29 x) (hOB : OB6 x)
+    (ha : N.a2 < 0) (hc : ChamberFifth1235Tilt N)
+    (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
+    (h : ChamberFifthPentagonCover N) : LexAny29 (s0x_fac29 N.facets) := by
+  apply lexAny_of_chamberPentagonCoverWith N hOB true _ h
+  intro _ hn i
+  obtain ⟨h21, h23, h51⟩ := fifth1235_failure N hc (fifth1235_front N ha hp) hn
+  fin_cases i
+  · simpa [fifthEdgePair, inner_sub_left, sub_nonneg] using h21
+  · simpa [fifthEdgePair, inner_sub_left, sub_nonneg] using h23
+  · simpa [fifthEdgePair, inner_sub_left, sub_nonneg] using h51
 
 end Minimality.H29
 
