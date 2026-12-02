@@ -338,6 +338,7 @@ import Minimality.Type24OB1EE7
 import Minimality.Type24OB1VE7
 import Minimality.Type24OB1EE8
 import Minimality.Type24OB1VE8
+import Minimality.Type24OB1VE8T7B
 import Minimality.Type24OB1VE8T7
 import Minimality.Type24OB1U
 import Minimality.Type24OB1UWire
@@ -6741,3 +6742,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce2
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all32
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All32
+
+-- OB1 VE8 T7b shape facts (Type24OB1VE8T7B)
+#assert_standard_axioms Minimality.T24.Cell.ve8_v3_cone
+#assert_standard_axioms Minimality.T24.Cell.ve8_twin_piece_of_end
