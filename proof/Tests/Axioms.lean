@@ -340,6 +340,7 @@ import Minimality.Type24OB1EE8
 import Minimality.Type24OB1VE8
 import Minimality.Type24OB1VE8T7B
 import Minimality.Type24OB1VE8T7C
+import Minimality.Type24OB1VE8T7D
 import Minimality.Type24OB1VE8T7
 import Minimality.Type24OB1U
 import Minimality.Type24OB1UWire
@@ -6762,3 +6763,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.ve8_v3_cone5
 #assert_standard_axioms Minimality.T24.Cell.ve8_twin_end_pos_tw
 #assert_standard_axioms Minimality.T24.Cell.ve8_twin_end_pos_w
+
+-- OB1 VE8 T7b: no rim alternation at v3 (b3' < 1) (Type24OB1VE8T7D)
+#assert_standard_axioms Minimality.T24.Cell.ve8_v3_noA65
+#assert_standard_axioms Minimality.T24.Cell.ve8_v3_noA03_w
