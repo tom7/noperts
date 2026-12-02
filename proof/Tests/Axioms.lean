@@ -490,6 +490,7 @@ import Minimality.Type24OffOB1K0VmAC
 import Minimality.Type24OffOB1K0W
 import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
+import Minimality.Type24OffOB1K0VS
 import Minimality.Type24OffOB1K0QDefs
 import Minimality.Type24OffOB1J0RAS1
 import Minimality.Type24OffOB1K0RI6
@@ -6533,3 +6534,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.qU
 #assert_standard_axioms Minimality.T24.OSpec.qBG
 #assert_standard_axioms Minimality.T24.OSpec.tcU
+
+-- V_AC-star and 5-sign V_BC (Carbon A126) (Type24OffOB1K0VS)
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vacstar
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc5
