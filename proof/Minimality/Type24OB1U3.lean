@@ -521,19 +521,21 @@ def OB1UF4Crown : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F → OB1URes x F →
     C164EndShape x → 0 < ⟪F.N 4, x 3 - x 2⟫ → Ob1u3E0Crown x → ¬ C164Crown06 x ∨ OB1CloseWallsX x F
 
-/-- **[OPEN] `E₀` ties off the HK configuration, and the boundary `φ₄(E₀) = 0`** (no sampled instance). -/
+/-- **[OPEN] `E₀` ties off the HK configuration, and the boundary `φ₄(E₀) = 0`.**  The conclusion allows the sym24 twin
+(the `(0,6)` persistent tie closes only there: nopert229 notes RISK-OFFOB1-1201, P06 CHECK). -/
 def OB1UF4TieX : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F → OB1URes x F →
     C164EndShape x → 0 ≤ ⟪F.N 4, x 3 - x 2⟫ → ¬ F4TieHK x F →
-    (⟪F.N 4, x 3 - x 2⟫ = 0 ∨ ¬ Ob1u3E0Dist x) → ¬ C164Crown06 x ∨ OB1CloseWallsX x F
+    (⟪F.N 4, x 3 - x 2⟫ = 0 ∨ ¬ Ob1u3E0Dist x) →
+    ¬ C164Crown06 x ∨ OB1CloseWallsX x F ∨ OB1CloseWallsX (x ∘ Sym.pi24) (Sym.sym24 F)
 
 theorem ob1u3_F4R_of (hC : OB1UF4Crown) (hT : OB1UF4TieX) : OB1UF4R := by
   intro x F hCb hO hA hu hE hf4 hk
   by_cases h0 : ⟪F.N 4, x 3 - x 2⟫ = 0
   · exact hT x F hCb hO hA hu hE hf4 hk (Or.inl h0)
   by_cases hD : Ob1u3E0Dist x
-  · exact hC x F hCb hO hA hu hE (lt_of_le_of_ne hf4 (Ne.symm h0)) (ob1u3_E0crown_of_res F hu
-      (lt_of_le_of_ne hf4 (Ne.symm h0)) hD)
+  · exact (hC x F hCb hO hA hu hE (lt_of_le_of_ne hf4 (Ne.symm h0)) (ob1u3_E0crown_of_res F hu
+      (lt_of_le_of_ne hf4 (Ne.symm h0)) hD)).imp_right Or.inl
   · exact hT x F hCb hO hA hu hE hf4 hk (Or.inr hD)
 
 /-- **The chain with the `φ₄(E₀) ≥ 0` split:** `OB1UF4Crown → OB1UF4TieX → OB1UTieWR → OB1UMinusB1 → OB1UMinusB2 →

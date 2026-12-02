@@ -48,6 +48,27 @@ germ at `E₀` closes the `FaceU` tie `z₅ = z₀`, Hydrogen HK). -/
 def OB1CloseWallsX (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   OB1CloseWalls x F ∨ ¬ WallE_cell0536_t7_32_62 x F
 
+
+/-- Transport along `π ∘ π = id`: the closer set of the twin of the twin is that of the original. -/
+theorem ob1u2_close_twin_twin (F : S0xFac 9 s0x_S24 x)
+    (h : OB1CloseWallsX ((x ∘ Sym.pi24) ∘ Sym.pi24) (Sym.sym24 (Sym.sym24 F))) : OB1CloseWallsX x F := by
+  have key : ∀ (y : Fin 7 → ℝ³) (hy : y = x) (G : S0xFac 9 s0x_S24 y), (∀ t, G.f t = F.f t) →
+      (∀ t, G.N t = F.N t) → OB1CloseWallsX y G → OB1CloseWallsX x F := by
+    intro y hy G hf hN hc
+    subst hy
+    have hG : G = F := by
+      cases F with
+      | mk f N a b c =>
+        cases G with
+        | mk f' N' a' b' c' =>
+          have h1 : f' = f := funext hf
+          have h2 : N' = N := funext hN
+          subst h1 h2
+          rfl
+    rw [← hG]; exact hc
+  exact key _ (by funext i; simp [Function.comp, Sym.pi24_pi24]) _
+    (fun t => by simp [Sym.sig24_sig24]) (fun t => by simp [Sym.sig24_sig24]) h
+
 /-- **[OPEN] `OB1CloseX`:** `OB1Close` with the extended closer set (weaker than `OB1Close`). -/
 def OB1CloseX : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F →
@@ -284,7 +305,7 @@ def C164Crown06 (x : Fin 7 → ℝ³) : Prop :=
 is FALSE there (Hydrogen HJ, `hj_counterexample`; nopert229 notes OB1U2). -/
 def OB1UF4W : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F → OB1URes x F →
-    C164EndShape x → 0 ≤ ⟪F.N 4, x 3 - x 2⟫ → ¬ C164Crown06 x ∨ OB1CloseWallsX x F
+    C164EndShape x → 0 ≤ ⟪F.N 4, x 3 - x 2⟫ → ¬ C164Crown06 x ∨ OB1CloseWallsX x F ∨ OB1CloseWallsX (x ∘ Sym.pi24) (Sym.sym24 F)
 
 /-- **[OPEN] Ties at `w₄` with `C164K ≤ 0`** (replaces `OB1UTieW`). -/
 def OB1UTieWW : Prop :=
@@ -327,12 +348,12 @@ theorem ob1u2_closeX_of_F4TieHK (F : S0xFac 9 s0x_S24 x) (hb3 : 1 < oblX2 x 3) (
 sampled U residue side with `φ₄(E₀) ≥ 0` has the tie `z₅ = z₀` at `E₀` with `F4TieHK` (nopert229 notes OB1U2). -/
 def OB1UF4R : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), CbarIn x → H24K.SAT.OB1 x → A236E x F → OB1URes x F →
-    C164EndShape x → 0 ≤ ⟪F.N 4, x 3 - x 2⟫ → ¬ F4TieHK x F → ¬ C164Crown06 x ∨ OB1CloseWallsX x F
+    C164EndShape x → 0 ≤ ⟪F.N 4, x 3 - x 2⟫ → ¬ F4TieHK x F → ¬ C164Crown06 x ∨ OB1CloseWallsX x F ∨ OB1CloseWallsX (x ∘ Sym.pi24) (Sym.sym24 F)
 
 theorem ob1u2_F4W_of_R (h : OB1UF4R) : OB1UF4W := by
   intro x F hC hO hA hu hE hf4
   by_cases hk : F4TieHK x F
-  · exact Or.inr (ob1u2_closeX_of_F4TieHK F hu.1 hk)
+  · exact Or.inr (Or.inl (ob1u2_closeX_of_F4TieHK F hu.1 hk))
   · exact h x F hC hO hA hu hE hf4 hk
 
 /-- `C164K > 0` excludes `Crown_06` on a U side (`h₄ ≤ h₀` from `φ₃(u) > 0`). -/
@@ -344,7 +365,7 @@ theorem ob1u2_F4W_of_F4 (h : OB1UF4) : OB1UF4W := by
   intro x F hC hO hA hu hE hf4
   rcases h x F hC hO hA hu hE hf4 with hK | hn
   · exact Or.inl (ob1u2_not_crown06_of_K F hu hK)
-  · exact Or.inr (ob1u2_closeWalls_of_not_open' F hC hn)
+  · exact Or.inr (Or.inl (ob1u2_closeWalls_of_not_open' F hC hn))
 
 theorem ob1u2_tieWW_of_tieW (h : OB1UTieW) : OB1UTieWW := fun x F hC hO hA hu hE hf4 hT hK =>
   Or.inr (ob1u2_closeWalls_of_not_open' F hC (h x F hC hO hA hu hE hf4 hT hK))
@@ -355,23 +376,23 @@ theorem ob1u2_minusW_of_minus (h : OB1UMinus) : OB1UMinusW := fun x F hC hO hA h
 /-- **The U side closes** given the four U Props (generic in `(x, F)`, so also for the twin). -/
 theorem ob1u2_U_closes (hF : OB1UF4W) (hW : OB1UTieWW) (hM : OB1UMinusW) (hX : OB1UCross)
     (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hO : H24K.SAT.OB1 x) (hA : A236E x F) (hu : OB1URes x F) :
-    OB1CloseWallsX x F := by
+    OB1CloseWallsX x F ∨ OB1CloseWallsX (x ∘ Sym.pi24) (Sym.sym24 F) := by
   by_cases hE : C164EndShape x
-  · have key : ¬ C164Crown06 x ∨ OB1CloseWallsX x F := by
+  · have key : ¬ C164Crown06 x ∨ OB1CloseWallsX x F ∨ OB1CloseWallsX (x ∘ Sym.pi24) (Sym.sym24 F) := by
       by_cases hf4 : ⟪F.N 4, x 3 - x 2⟫ < 0
       · by_cases hK : 0 < C164K x
         · exact Or.inl (ob1u2_not_crown06_of_K F hu hK)
         · rcases ob1u_K_pos_or_tie F hC hu hE hf4 with h | h
           · exact absurd h hK
-          · exact hW x F hC hO hA hu hE hf4 h (not_lt.mp hK)
+          · exact (hW x F hC hO hA hu hE hf4 h (not_lt.mp hK)).imp_right Or.inl
       · exact hF x F hC hO hA hu hE (not_lt.mp hf4)
     rcases key with hnc | hc
     · rcases ob1u2_closeWalls_of_c0164 F hC hE.1 (b4_lt_b3_of_phi3u F hu.2.1) hE.2.1
           (negN2_pos_of_P2b F hE.2.2) hnc with h | h
-      · exact h
-      · exact hX x F hC hO hA hu hE hnc h
+      · exact Or.inl h
+      · exact Or.inl (hX x F hC hO hA hu hE hnc h)
     · exact hc
-  · exact hM x F hC hO hA hu hE
+  · exact Or.inl (hM x F hC hO hA hu hE)
 
 /-! ## One chain for `OpenOB1` -/
 
@@ -381,9 +402,9 @@ theorem ob1u2_openEmptyW (hF : OB1UF4W) (hW : OB1UTieWW) (hM : OB1UMinusW) (hX :
   intro x F hC hO hA hA' r r' o o'
   have hC' : CbarIn (x ∘ Sym.pi24) := (Sym.cbarIn_comp_pi24 x).2 hC
   have hO' : H24K.SAT.OB1 (x ∘ Sym.pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
-  have U1 : OB1URes x F → False := fun hu => o (ob1u2_U_closes hF hW hM hX F hC hO hA hu)
+  have U1 : OB1URes x F → False := fun hu => (ob1u2_U_closes hF hW hM hX F hC hO hA hu).elim o o'
   have U2 : OB1URes (x ∘ Sym.pi24) (Sym.sym24 F) → False :=
-    fun hu => o' (ob1u2_U_closes hF hW hM hX (Sym.sym24 F) hC' hO' hA' hu)
+    fun hu => (ob1u2_U_closes hF hW hM hX (Sym.sym24 F) hC' hO' hA' hu).elim o' (fun h => o (ob1u2_close_twin_twin F h))
   have p1 := ob1u2_open'_of_openW F hC o
   have p2 := ob1u2_open'_of_openW (Sym.sym24 F) hC' o'
   obtain ⟨v1, v2⟩ := hVE x F hC hO hA hA'

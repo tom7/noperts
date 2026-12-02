@@ -118,9 +118,9 @@ theorem ve2_openEmptyW (hF : OB1UF4W) (hW : OB1UTieWW) (hM : OB1UMinusW) (hX : O
   intro x F hC hO hA hA' r r' o o'
   have hC' : CbarIn (x ∘ Sym.pi24) := (Sym.cbarIn_comp_pi24 x).2 hC
   have hO' : H24K.SAT.OB1 (x ∘ Sym.pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
-  have U1 : OB1URes x F → False := fun hu => o (ob1u2_U_closes hF hW hM hX F hC hO hA hu)
+  have U1 : OB1URes x F → False := fun hu => (ob1u2_U_closes hF hW hM hX F hC hO hA hu).elim o o'
   have U2 : OB1URes (x ∘ Sym.pi24) (Sym.sym24 F) → False :=
-    fun hu => o' (ob1u2_U_closes hF hW hM hX (Sym.sym24 F) hC' hO' hA' hu)
+    fun hu => (ob1u2_U_closes hF hW hM hX (Sym.sym24 F) hC' hO' hA' hu).elim o' (fun h => o (ob1u2_close_twin_twin F h))
   have p1 := ob1u2_open'_of_openW F hC o
   have p2 := ob1u2_open'_of_openW (Sym.sym24 F) hC' o'
   obtain ⟨v1, v2⟩ := hVE x F hC hO hA hA'
