@@ -590,6 +590,7 @@ import Minimality.Type24OffOB1K0TieW1
 import Minimality.Type24OffOB1K0Tie
 import Minimality.Type24OffOB1K0C4le
 import Minimality.Type24OB1VE8T7E
+import Minimality.Type24OB1VE8T7H
 import Minimality.Type24OB1VE8T7F
 import Minimality.Type24OB1VE8D06
 import Minimality.Type24OB1VE8T7G
@@ -6817,3 +6818,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0tie_z
 #assert_standard_axioms Minimality.T24.OSpec.k0tie_S1a
 #assert_standard_axioms Minimality.T24.OSpec.k0tie_S1b
+
+-- OB1 VE8 T7c: ties 06, 50, 35; ve8_t7_alone up to tie 63 (Type24OB1VE8T7H)
+#assert_standard_axioms Minimality.T24.Cell.ve8_t7_tie06
+#assert_standard_axioms Minimality.T24.Cell.ve8_t7_tie50
+#assert_standard_axioms Minimality.T24.Cell.ve8_t7_tie35
+#assert_standard_axioms Minimality.T24.Cell.ve8_t7_alone_of_tie63
