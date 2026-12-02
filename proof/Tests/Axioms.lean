@@ -520,6 +520,7 @@ import Minimality.Type24OffOB1Res26
 import Minimality.Type24OffOB1CbarF7
 import Minimality.Type24OffOB1B1TLet3
 import Minimality.Type24OffOB1All27
+import Minimality.Type24OffOB1K0S3
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6343,3 +6344,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll27_iff_R2U
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialQU_of_All27
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All27
+
+-- K0S3 (12-01): kJ = 0 and S3 force x4 - x5 parallel to x2 - x6 (Type24OffOB1K0S3)
+#assert_standard_axioms Minimality.T24.OSpec.k0s3_cross
+#assert_standard_axioms Minimality.T24.OSpec.k0s3_parallel
