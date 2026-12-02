@@ -280,7 +280,7 @@ private theorem qHeightResidual_of_obstructions (N : NF29 x) (hOB : OB6 x)
   · exact (hw h02 h5 hp).1.height_bound N hOB h5.le
 
 /-- In the fifth-edge 1235 region both the single-view comparison and
-its backup cone must fail. -/
+all certificates combining its backup cones must fail. -/
 def ChamberFifth1235Residual (N : NF29 x) : Prop :=
   N.a2 < 0 → ChamberFifth1235 N →
     N.s * (1 - N.h2) ≤ NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t →

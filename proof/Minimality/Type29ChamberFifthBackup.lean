@@ -5,7 +5,7 @@ public import Minimality.Type29Chamber234Cover
 
 @[expose] public section
 
-/-! The entire opposite-front 0143 view cone as backup to the fifth-edge 1235 rim. -/
+/-! Quadrilateral view cones as backups to the fifth-edge 1235 rim. -/
 
 set_option autoImplicit false
 open Finset Filter Topology
@@ -17,38 +17,94 @@ namespace Minimality.H29
 
 variable {x : Fin 7 → ℝ³}
 
-private def rim0143 : ZMod 4 → Fin 7 := ![0, 1, 4, 3]
-def fifthBackupUp : Finset (Fin 9) := {1, 3, 5, 7}
-def fifthBackupDown : Finset (Fin 9) := {0, 2, 4, 6}
+inductive FifthBackupRim
+  | rim0143
+  | rim0142
+  | rim0123
+  | rim0153
+  | rim0215
+  | rim0235
+  | rim0243
+  | rim0365
+  | rim1234
+  | rim1235
+  | rim1435
+  | rim2364
+  | rim3465
 
-/-- Directions with rim 0143 and segment 04 in front of segment 13. -/
-def fifthBackupViews (N : NF29 x) : Set ℝ³ :=
-  {v | CellAt (s0x_fac29 N.facets) fifthBackupUp fifthBackupDown v ∧
-    FrontOf (x 0) (x 4) (x 1) (x 3) v}
+def FifthBackupRim.cycle : FifthBackupRim → ZMod 4 → Fin 7
+  | .rim0143 => ![0, 1, 4, 3]
+  | .rim0142 => ![1, 0, 2, 4]
+  | .rim0123 => ![0, 1, 2, 3]
+  | .rim0153 => ![0, 1, 5, 3]
+  | .rim0215 => ![0, 2, 1, 5]
+  | .rim0235 => ![0, 2, 3, 5]
+  | .rim0243 => ![2, 4, 3, 0]
+  | .rim0365 => ![0, 3, 6, 5]
+  | .rim1234 => ![2, 3, 4, 1]
+  | .rim1235 => ![2, 3, 5, 1]
+  | .rim1435 => ![1, 4, 3, 5]
+  | .rim2364 => ![3, 6, 4, 2]
+  | .rim3465 => ![4, 6, 5, 3]
+
+def FifthBackupRim.up : FifthBackupRim → Finset (Fin 9)
+  | .rim0143 => {1, 3, 5, 7}
+  | .rim0142 => {0, 4}
+  | .rim0123 => {0, 2}
+  | .rim0153 => {1, 3}
+  | .rim0215 => {0, 1}
+  | .rim0235 => {2, 3}
+  | .rim0243 => {2, 6}
+  | .rim0365 => {0, 1, 2, 4, 5, 6, 7}
+  | .rim1234 => {4, 6}
+  | .rim1235 => {0, 1, 2, 3}
+  | .rim1435 => {0, 1, 2, 3, 4, 6}
+  | .rim2364 => {6, 7}
+  | .rim3465 => {0, 1, 2, 3, 4, 5, 6}
+
+def FifthBackupRim.down : FifthBackupRim → Finset (Fin 9)
+  | .rim0143 => {0, 2, 4, 6}
+  | .rim0142 => {1, 2, 3, 5, 6, 7, 8}
+  | .rim0123 => {1, 3, 4, 5, 6, 7, 8}
+  | .rim0153 => {0, 2, 4, 5, 6, 7, 8}
+  | .rim0215 => {2, 3, 4, 5, 6, 7, 8}
+  | .rim0235 => {0, 1, 4, 5, 6, 7, 8}
+  | .rim0243 => {0, 1, 3, 4, 5, 7, 8}
+  | .rim0365 => {3, 8}
+  | .rim1234 => {0, 1, 2, 3, 5, 7, 8}
+  | .rim1235 => {4, 5, 6, 7, 8}
+  | .rim1435 => {5, 7, 8}
+  | .rim2364 => {0, 1, 2, 3, 4, 5, 8}
+  | .rim3465 => {7, 8}
+
+/-- The zero and second vertices form the front diagonal in each backup cone. -/
+def fifthBackupViews (N : NF29 x) (r : FifthBackupRim) : Set ℝ³ :=
+  {v | CellAt (s0x_fac29 N.facets) r.up r.down v ∧
+    FrontOf (x (r.cycle 0)) (x (r.cycle 2)) (x (r.cycle 1)) (x (r.cycle 3)) v}
 
 /-- The five homogeneous determinant inequalities for the front crossing.
 The sign of the volume of 0143 decides their common orientation. -/
-noncomputable def fifthBackupFrontForms (x : Fin 7 → ℝ³) (v : ℝ³) : Fin 5 → ℝ :=
-  let a := x 0 - x 4
-  let b := x 1 - x 3
-  let c := x 3 - x 4
+noncomputable def fifthBackupFrontForms (x : Fin 7 → ℝ³) (r : FifthBackupRim) (v : ℝ³) : Fin 5 → ℝ :=
+  let a := x (r.cycle 0) - x (r.cycle 2)
+  let b := x (r.cycle 1) - x (r.cycle 3)
+  let c := x (r.cycle 3) - x (r.cycle 2)
   let D := Split.det3 a b v
   let L := Split.det3 c b v
   let M := -Split.det3 a c v
   ![D, L, D - L, M, D - M]
 
-private theorem fifthBackupFrontForms_add (u v : ℝ³) (t : ℝ) (i : Fin 5) :
-    fifthBackupFrontForms x (u + t • v) i =
-      fifthBackupFrontForms x u i + t * fifthBackupFrontForms x v i := by
+private theorem fifthBackupFrontForms_add (r : FifthBackupRim) (u v : ℝ³) (t : ℝ) (i : Fin 5) :
+    fifthBackupFrontForms x r (u + t • v) i =
+      fifthBackupFrontForms x r u i + t * fifthBackupFrontForms x r v i := by
   fin_cases i
   all_goals
     simp [fifthBackupFrontForms, Split.det3, PiLp.add_apply, PiLp.smul_apply]
     ring
 
-private theorem front_of_forms {v : ℝ³} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
-    (hvol : σ * Split.det3 (x 0 - x 4) (x 1 - x 3) (x 3 - x 4) < 0)
-    (hs : ∀ i, 0 < σ * fifthBackupFrontForms x v i) :
-    FrontOf (x 0) (x 4) (x 1) (x 3) v := by
+private theorem front_of_forms {r : FifthBackupRim} {v : ℝ³} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
+    (hvol : σ * Split.det3 (x (r.cycle 0) - x (r.cycle 2)) (x (r.cycle 1) - x (r.cycle 3)) (x (r.cycle 3) - x (r.cycle 2)) < 0)
+    (hs : ∀ i, 0 < σ * fifthBackupFrontForms x r v i) :
+    FrontOf (x (r.cycle 0)) (x (r.cycle 2)) (x (r.cycle 1)) (x (r.cycle 3)) v := by
   have h0 := hs 0
   have h1 := hs 1
   have h2 := hs 2
@@ -65,14 +121,14 @@ private theorem front_of_forms {v : ℝ³} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
 
 /-- A ray satisfying the weak signed forms is in the closure of the
 backup view set if the same forms admit a strictly feasible ray. -/
-theorem mem_fifthBackupViews_closure_of_signs (N : NF29 x) {q a : ℝ³} {σ : ℝ}
+theorem mem_fifthBackupViews_closure_of_signs (N : NF29 x) {r : FifthBackupRim} {q a : ℝ³} {σ : ℝ}
     (hσ : σ = 1 ∨ σ = -1)
-    (hvol : σ * Split.det3 (x 0 - x 4) (x 1 - x 3) (x 3 - x 4) < 0)
-    (hq : CellLe (s0x_fac29 N.facets) fifthBackupUp fifthBackupDown q)
-    (ha : CellAt (s0x_fac29 N.facets) fifthBackupUp fifthBackupDown a)
-    (hqf : ∀ i, 0 ≤ σ * fifthBackupFrontForms x q i)
-    (haf : ∀ i, 0 < σ * fifthBackupFrontForms x a i) :
-    q ∈ closure (fifthBackupViews N) := by
+    (hvol : σ * Split.det3 (x (r.cycle 0) - x (r.cycle 2)) (x (r.cycle 1) - x (r.cycle 3)) (x (r.cycle 3) - x (r.cycle 2)) < 0)
+    (hq : CellLe (s0x_fac29 N.facets) r.up r.down q)
+    (ha : CellAt (s0x_fac29 N.facets) r.up r.down a)
+    (hqf : ∀ i, 0 ≤ σ * fifthBackupFrontForms x r q i)
+    (haf : ∀ i, 0 < σ * fifthBackupFrontForms x r a i) :
+    q ∈ closure (fifthBackupViews N r) := by
   have ht : Tendsto (fun t : ℝ => q + t • a) (𝓝[>] 0) (𝓝 q) := by
     have hc : Continuous fun t : ℝ => q + t • a := by fun_prop
     simpa using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
@@ -90,44 +146,49 @@ theorem mem_fifthBackupViews_closure_of_signs (N : NF29 x) {q a : ℝ³} {σ : �
     rw [fifthBackupFrontForms_add, mul_add, mul_left_comm σ t]
     exact add_pos_of_nonneg_of_pos (hqf i) (mul_pos ht (haf i))
 
-private theorem backup_failure (N : NF29 x)
-    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v : ℝ³} (hv : v ∈ fifthBackupViews N) :
-    ⟪x 1, v⟫ ≤ ⟪x 0, v⟫ ∧ ⟪x 3, v⟫ ≤ ⟪x 0, v⟫ ∧
-      ⟪x 1, v⟫ ≤ ⟪x 4, v⟫ ∧ ⟪x 3, v⟫ ≤ ⟪x 4, v⟫ := by
+private theorem backup_failure (N : NF29 x) (r : FifthBackupRim)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v : ℝ³} (hv : v ∈ fifthBackupViews N r) :
+    ⟪x (r.cycle 1), v⟫ ≤ ⟪x (r.cycle 0), v⟫ ∧
+      ⟪x (r.cycle 1), v⟫ ≤ ⟪x (r.cycle 2), v⟫ ∧
+      ⟪x (r.cycle 3), v⟫ ≤ ⟪x (r.cycle 0), v⟫ ∧
+      ⟪x (r.cycle 3), v⟫ ≤ ⟪x (r.cycle 2), v⟫ := by
   obtain ⟨hc, hf⟩ := hv
   have hv : v ≠ 0 := by
     intro hz
-    have hp := hc.1 1 (by decide : 1 ∈ fifthBackupUp)
-    rw [hz, inner_zero_right] at hp
-    exact (lt_irrefl 0) hp
-  by_contra h
+    subst v
+    have hu : r.up.Nonempty := by cases r <;> decide
+    obtain ⟨i, hi⟩ := hu
+    simpa using hc.1 i hi
+  by_contra hm
   apply hn
-  refine lexAny_of_clauses (s0x_fac29 N.facets) (le_refl 4) (c := rim0143) (by decide)
-    (U := fifthBackupUp) (Dn := fifthBackupDown) (by decide) v 0 0
+  refine lexAny_of_clauses (s0x_fac29 N.facets) (le_refl 4) (c := r.cycle)
+    (by cases r <;> decide) (U := r.up) (Dn := r.down) (by cases r <;> decide) v 0 0
     (fun i hi => Or.inl (hc.1 i hi)) (fun i hi => Or.inl (neg_pos.mpr (hc.2 i hi))) ?_
-  refine clauses_four (p := fun i => x (rim0143 i))
-    (lexClause_of_notM ?_) (lexClause_of_frontOf hv hf)
-  intro hm
-  exact h ⟨hm.1, hm.2.2.1, hm.2.1, hm.2.2.2⟩
+  exact clauses_four (p := fun i => x (r.cycle i))
+    (lexClause_of_notM hm) (lexClause_of_frontOf hv hf)
 
 def fifthEdgePair : Fin 3 → Fin 7 × Fin 7 := ![(2, 1), (2, 3), (5, 1)]
-def fifthBackupPair : Fin 4 → Fin 7 × Fin 7 := ![(0, 1), (0, 3), (4, 1), (4, 3)]
 
-theorem fifthBackupRows_of_not_lexAny (N : NF29 x)
-    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v : ℝ³} (hv : v ∈ closure (fifthBackupViews N))
-    (j : Fin 4) : 0 ≤ ⟪x (fifthBackupPair j).1 - x (fifthBackupPair j).2, v⟫ := by
-  have hclosed : IsClosed {u : ℝ³ | 0 ≤ ⟪x (fifthBackupPair j).1 - x (fifthBackupPair j).2, u⟫} :=
+def fifthBackupPair (r : FifthBackupRim) : Fin 4 → Fin 7 × Fin 7 :=
+  ![(r.cycle 0, r.cycle 1), (r.cycle 0, r.cycle 3),
+    (r.cycle 2, r.cycle 1), (r.cycle 2, r.cycle 3)]
+
+theorem fifthBackupRows_of_not_lexAny (N : NF29 x) (r : FifthBackupRim)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v : ℝ³} (hv : v ∈ closure (fifthBackupViews N r))
+    (j : Fin 4) : 0 ≤ ⟪x (fifthBackupPair r j).1 - x (fifthBackupPair r j).2, v⟫ := by
+  have hclosed : IsClosed {u : ℝ³ | 0 ≤ ⟪x (fifthBackupPair r j).1 - x (fifthBackupPair r j).2, u⟫} :=
     isClosed_le continuous_const (continuous_const.inner continuous_id)
   refine closure_minimal (fun u hu => ?_) hclosed hv
-  obtain ⟨h01, h03, h41, h43⟩ := backup_failure N hn hu
-  change 0 ≤ ⟪x (fifthBackupPair j).1 - x (fifthBackupPair j).2, u⟫
+  obtain ⟨h01, h21, h03, h23⟩ := backup_failure N r hn hu
+  change 0 ≤ ⟪x (fifthBackupPair r j).1 - x (fifthBackupPair r j).2, u⟫
   fin_cases j
   all_goals
     simp [fifthBackupPair, inner_sub_left, sub_nonneg]
     assumption
 
-def fifthCoupledPair {k : ℕ} : Fin 3 ⊕ (Fin k × Fin 4) → Fin 7 × Fin 7 :=
-  Sum.elim fifthEdgePair (fun i => fifthBackupPair i.2)
+def fifthCoupledPair {k : ℕ} (r : Fin k → FifthBackupRim) :
+    Fin 3 ⊕ (Fin k × Fin 4) → Fin 7 × Fin 7 :=
+  Sum.elim fifthEdgePair (fun i => fifthBackupPair (r i.1) i.2)
 
 def fifthCoupledRay {k : ℕ} (b : Fin k → Fin 3 → ℝ) :
     Fin 3 ⊕ (Fin k × Fin 4) → Fin 3 → ℝ :=
@@ -137,11 +198,11 @@ open Chamber234Cert in
 /-- A finite family of backup rays, including boundary rays of the view cone,
 with a conic certificate against joint weak failure. -/
 def ChamberFifthBackupCover (N : NF29 x) : Prop :=
-  ∃ (k : ℕ) (b : Fin k → Fin 3 → ℝ) (w : Fin 3 ⊕ (Fin k × Fin 4) → ℝ),
-    (∀ i, chamberCornerVector x (b i) ∈ closure (fifthBackupViews N)) ∧
+  ∃ (k : ℕ) (r : Fin k → FifthBackupRim) (b : Fin k → Fin 3 → ℝ) (w : Fin 3 ⊕ (Fin k × Fin 4) → ℝ),
+    (∀ i, chamberCornerVector x (b i) ∈ closure (fifthBackupViews N (r i))) ∧
     (∀ i, 0 ≤ w i) ∧
     StrictGramSigns (∑ i, w i • chamberGramRow
-      (scaledEdge N (fifthCoupledPair i).1 (fifthCoupledPair i).2) (fifthCoupledRay b i))
+      (scaledEdge N (fifthCoupledPair r i).1 (fifthCoupledPair r i).2) (fifthCoupledRay b i))
 
 open Chamber234Cert in
 theorem lexAny_of_chamberFifthBackupCover (N : NF29 x) (hOB : OB6 x)
@@ -149,9 +210,9 @@ theorem lexAny_of_chamberFifthBackupCover (N : NF29 x) (hOB : OB6 x)
     (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
     (hb : ChamberFifthBackupCover N) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
-  obtain ⟨k, b, w, hview, hw, hs⟩ := hb
+  obtain ⟨k, r, b, w, hview, hw, hs⟩ := hb
   obtain ⟨h21, h23, h51⟩ := fifth1235_failure N hc (fifth1235_front N ha hp) hn
-  refine gramRows_false N hOB (fun i => (fifthCoupledPair i).1) (fun i => (fifthCoupledPair i).2)
+  refine gramRows_false N hOB (fun i => (fifthCoupledPair r i).1) (fun i => (fifthCoupledPair r i).2)
     (fifthCoupledRay b) w hw hs ?_
   intro i
   rcases i with i | ⟨i, j⟩
@@ -162,7 +223,7 @@ theorem lexAny_of_chamberFifthBackupCover (N : NF29 x) (hOB : OB6 x)
     all_goals
       simp [fifthEdgePair, inner_sub_left, sub_nonneg]
       assumption
-  · exact fifthBackupRows_of_not_lexAny N hn (hview i) j
+  · exact fifthBackupRows_of_not_lexAny N (r i) hn (hview i) j
 
 end Minimality.H29
 
