@@ -7,7 +7,7 @@ public import Minimality.Type29ChamberFifthBackup
 /-! Pentagonal backup views and finite certificates against all weak depth alternatives. -/
 
 set_option autoImplicit false
-open Finset Topology
+open Finset Filter Topology
 open scoped RealInnerProductSpace
 open Minimality.GenQuad Minimality.H21 Minimality.H29K1 Minimality.H29S Minimality.LexCell
 open Minimality.NF29
@@ -102,6 +102,57 @@ theorem fifthPentagon_failure (N : NF29 x) (r : FifthPentagon) (flip : Fin 5 →
       | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hfront 4
       | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hback 4
 
+/-- A strict witness for a fixed choice of fronts makes all weakly feasible
+directions limits of pentagon views with those same fronts. -/
+theorem mem_fifthPentagon_closure_of_signs (N : NF29 x) (r : FifthPentagon)
+    (flip : Fin 5 → Bool) {v a : ℝ³} (σ : Fin 5 → ℝ)
+    (hσ : ∀ i, σ i = 1 ∨ σ i = -1)
+    (hv : CellLe (s0x_fac29 N.facets) r.up r.upᶜ v)
+    (ha : CellAt (s0x_fac29 N.facets) r.up r.upᶜ a)
+    (hvol : ∀ i, let y := fun j => x (r.oriented flip i j)
+      σ i * Split.det3 (y 0 - y 2) (y 1 - y 3) (y 3 - y 2) < 0)
+    (hvf : ∀ i j, let y := fun k => x (r.oriented flip i k)
+      0 ≤ σ i * quadFrontForms (y 0) (y 2) (y 1) (y 3) v j)
+    (haf : ∀ i j, let y := fun k => x (r.oriented flip i k)
+      0 < σ i * quadFrontForms (y 0) (y 2) (y 1) (y 3) a j) :
+    v ∈ closure {u | r.view N flip u} := by
+  have ht : Tendsto (fun t : ℝ => v + t • a) (𝓝[>] 0) (𝓝 v) := by
+    have hc : Continuous fun t : ℝ => v + t • a := by fun_prop
+    simpa using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
+  apply mem_closure_of_tendsto ht
+  filter_upwards [eventually_mem_nhdsWithin] with t ht
+  have ht : 0 < t := ht
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · intro i hi
+    rw [inner_add_right, real_inner_smul_right]
+    exact add_pos_of_nonneg_of_pos (hv.1 i hi) (mul_pos ht (ha.1 i hi))
+  · intro i hi
+    rw [inner_add_right, real_inner_smul_right]
+    exact add_neg_of_nonpos_of_neg (hv.2 i hi) (mul_neg_of_pos_of_neg ht (ha.2 i hi))
+  · intro i
+    apply front_of_quadForms (hσ i) (hvol i)
+    intro j
+    rw [quadFrontForms_add, mul_add, mul_left_comm (σ i) t]
+    exact add_pos_of_nonneg_of_pos (hvf i j) (mul_pos ht (haf i j))
+
+/-- Weak pentagon failure persists at limits, including directions on a facet wall. -/
+theorem fifthPentagon_failure_of_mem_closure (N : NF29 x) (r : FifthPentagon)
+    (flip : Fin 5 → Bool) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v : ℝ³}
+    (hv : v ∈ closure {u | r.view N flip u}) :
+    ∃ i, ∀ j, 0 ≤ ⟪x (r.pair flip i j).1 - x (r.pair flip i j).2, v⟫ := by
+  let failures (i : Fin 5) : Set ℝ³ :=
+    ⋂ j : Fin 4, {u | 0 ≤ ⟪x (r.pair flip i j).1 - x (r.pair flip i j).2, u⟫}
+  have hclosed : IsClosed (⋃ i, failures i) := by
+    apply isClosed_iUnion_of_finite
+    intro i
+    apply isClosed_iInter
+    intro j
+    exact isClosed_le continuous_const (continuous_const.inner continuous_id)
+  have hsubset : {u | r.view N flip u} ⊆ ⋃ i, failures i := by
+    intro u hu
+    simpa [failures] using fifthPentagon_failure N r flip hn hu
+  simpa [failures] using closure_minimal hsubset hclosed hv
+
 abbrev PentRows (k m : ℕ) := (Fin 3 ⊕ (Fin k × Fin 4)) ⊕ (Fin m × Fin 4)
 
 def pentPair {k m : ℕ} (r : Fin k → FifthBackupRim) (pr : Fin m → FifthPentagon)
@@ -120,7 +171,7 @@ def ChamberFifthPentagonCover (N : NF29 x) : Prop :=
   ∃ (k m : ℕ) (r : Fin k → FifthBackupRim) (b : Fin k → Fin 3 → ℝ)
     (pr : Fin m → FifthPentagon) (flip : Fin m → Fin 5 → Bool) (a : Fin m → Fin 3 → ℝ),
     (∀ i, chamberCornerVector x (b i) ∈ closure (fifthBackupViews N (r i))) ∧
-    (∀ i, (pr i).view N (flip i) (chamberCornerVector x (a i))) ∧
+    (∀ i, chamberCornerVector x (a i) ∈ closure {u | (pr i).view N (flip i) u}) ∧
     ∀ choice : Fin m → Fin 5, ∃ w : PentRows k m → ℝ, (∀ i, 0 ≤ w i) ∧
       StrictGramSigns (∑ i, w i • chamberGramRow
         (scaledEdge N (pentPair r pr flip choice i).1 (pentPair r pr flip choice i).2)
@@ -143,7 +194,7 @@ theorem lexAny_of_chamberFifthPentagonCover (N : NF29 x) (hOB : OB6 x)
     (h : ChamberFifthPentagonCover N) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨k, m, r, b, pr, flip, a, hquad, hpent, hcert⟩ := h
-  have hf (i : Fin m) := fifthPentagon_failure N (pr i) (flip i) hn (hpent i)
+  have hf (i : Fin m) := fifthPentagon_failure_of_mem_closure N (pr i) (flip i) hn (hpent i)
   choose choice hrows using hf
   obtain ⟨w, hw, hs⟩ := hcert choice
   refine gramRows_false N hOB (fun i => (pentPair r pr flip choice i).1)

@@ -83,34 +83,34 @@ def fifthBackupViews (N : NF29 x) (r : FifthBackupRim) : Set ℝ³ :=
     FrontOf (x (r.cycle 0)) (x (r.cycle 2)) (x (r.cycle 1)) (x (r.cycle 3)) v}
 
 /-- The five homogeneous determinant inequalities for the front crossing.
-The sign of the volume of 0143 decides their common orientation. -/
-noncomputable def fifthBackupFrontForms (x : Fin 7 → ℝ³) (r : FifthBackupRim) (v : ℝ³) : Fin 5 → ℝ :=
-  let a := x (r.cycle 0) - x (r.cycle 2)
-  let b := x (r.cycle 1) - x (r.cycle 3)
-  let c := x (r.cycle 3) - x (r.cycle 2)
+The oriented volume of the four vertices decides their common sign. -/
+noncomputable def quadFrontForms (p q r s v : ℝ³) : Fin 5 → ℝ :=
+  let a := p - q
+  let b := r - s
+  let c := s - q
   let D := Split.det3 a b v
   let L := Split.det3 c b v
   let M := -Split.det3 a c v
   ![D, L, D - L, M, D - M]
 
-private theorem fifthBackupFrontForms_add (r : FifthBackupRim) (u v : ℝ³) (t : ℝ) (i : Fin 5) :
-    fifthBackupFrontForms x r (u + t • v) i =
-      fifthBackupFrontForms x r u i + t * fifthBackupFrontForms x r v i := by
+theorem quadFrontForms_add (p q r s u v : ℝ³) (t : ℝ) (i : Fin 5) :
+    quadFrontForms p q r s (u + t • v) i =
+      quadFrontForms p q r s u i + t * quadFrontForms p q r s v i := by
   fin_cases i
   all_goals
-    simp [fifthBackupFrontForms, Split.det3, PiLp.add_apply, PiLp.smul_apply]
+    simp [quadFrontForms, Split.det3, PiLp.add_apply, PiLp.smul_apply]
     ring
 
-private theorem front_of_forms {r : FifthBackupRim} {v : ℝ³} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
-    (hvol : σ * Split.det3 (x (r.cycle 0) - x (r.cycle 2)) (x (r.cycle 1) - x (r.cycle 3)) (x (r.cycle 3) - x (r.cycle 2)) < 0)
-    (hs : ∀ i, 0 < σ * fifthBackupFrontForms x r v i) :
-    FrontOf (x (r.cycle 0)) (x (r.cycle 2)) (x (r.cycle 1)) (x (r.cycle 3)) v := by
+theorem front_of_quadForms {p q r s v : ℝ³} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
+    (hvol : σ * Split.det3 (p - q) (r - s) (s - q) < 0)
+    (hs : ∀ i, 0 < σ * quadFrontForms p q r s v i) :
+    FrontOf p q r s v := by
   have h0 := hs 0
   have h1 := hs 1
   have h2 := hs 2
   have h3 := hs 3
   have h4 := hs 4
-  simp [fifthBackupFrontForms] at h0 h1 h2 h3 h4
+  simp [quadFrontForms] at h0 h1 h2 h3 h4
   apply FrontDet.frontOf
   rcases hσ with rfl | rfl
   · simp only [one_mul] at h0 h1 h2 h3 h4 hvol
@@ -118,6 +118,10 @@ private theorem front_of_forms {r : FifthBackupRim} {v : ℝ³} {σ : ℝ} (hσ 
   · simp only [neg_mul, one_mul] at h0 h1 h2 h3 h4 hvol
     exact Or.inr ⟨by linarith only [h0], by linarith only [h1], by linarith only [h2],
       by linarith only [h3], by linarith only [h4], by linarith only [hvol]⟩
+
+noncomputable def fifthBackupFrontForms (x : Fin 7 → ℝ³) (r : FifthBackupRim) (v : ℝ³) :
+    Fin 5 → ℝ :=
+  quadFrontForms (x (r.cycle 0)) (x (r.cycle 2)) (x (r.cycle 1)) (x (r.cycle 3)) v
 
 /-- A ray satisfying the weak signed forms is in the closure of the
 backup view set if the same forms admit a strictly feasible ray. -/
@@ -135,7 +139,7 @@ theorem mem_fifthBackupViews_closure_of_signs (N : NF29 x) {r : FifthBackupRim} 
   apply mem_closure_of_tendsto ht
   filter_upwards [eventually_mem_nhdsWithin] with t ht
   have ht : 0 < t := ht
-  refine ⟨⟨?_, ?_⟩, front_of_forms hσ hvol ?_⟩
+  refine ⟨⟨?_, ?_⟩, front_of_quadForms hσ hvol ?_⟩
   · intro i hi
     rw [inner_add_right, real_inner_smul_right]
     exact add_pos_of_nonneg_of_pos (hq.1 i hi) (mul_pos ht (ha.1 i hi))
@@ -143,7 +147,7 @@ theorem mem_fifthBackupViews_closure_of_signs (N : NF29 x) {r : FifthBackupRim} 
     rw [inner_add_right, real_inner_smul_right]
     exact add_neg_of_nonpos_of_neg (hq.2 i hi) (mul_neg_of_pos_of_neg ht (ha.2 i hi))
   · intro i
-    rw [fifthBackupFrontForms_add, mul_add, mul_left_comm σ t]
+    rw [quadFrontForms_add, mul_add, mul_left_comm σ t]
     exact add_pos_of_nonneg_of_pos (hqf i) (mul_pos ht (haf i))
 
 private theorem backup_failure (N : NF29 x) (r : FifthBackupRim)
