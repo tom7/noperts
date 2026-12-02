@@ -533,6 +533,7 @@ import Minimality.Type24OffOB1K0Branch2b2
 import Minimality.Type24OffOB1K0S4
 import Minimality.Type24OffOB1K0Asm
 import Minimality.Type24OffOB1K0Regime
+import Minimality.Type24OffOB1K0Tie
 import Minimality.Type24OffOB1K0C4le
 
 /-!
@@ -6430,3 +6431,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- ResK0K leaf M5 (lexAny_of_v4603_c4le) (Type24OffOB1K0C4le)
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v4603_c4le
+
+-- ResK0K leaf M6 (lexAny_of_v4603_tie_t1) (Type24OffOB1K0Tie)
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v4603_tie_t1
