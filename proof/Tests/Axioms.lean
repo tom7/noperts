@@ -529,6 +529,7 @@ import Minimality.Type24OffOB1K0Decomp
 import Minimality.Type24OffOB1K0Branch2a
 import Minimality.Type24OffOB1K0Chords
 import Minimality.Type24OffOB1K0Branch2b1
+import Minimality.Type24OffOB1K0Branch2b2
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6403,3 +6404,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- K0MAIN part 4 (12-01): Branch 2b1 (Type24OffOB1K0Branch2b1)
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v4603_2b1A_dec'
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v4603_2b1B_dec'
+
+-- K0MAIN part 5 (12-01): Branch 2b2, view 5:203 (Type24OffOB1K0Branch2b2)
+#assert_standard_axioms Minimality.T24.OSpec.k0_dec2
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v5203_2b2
