@@ -589,6 +589,7 @@ import Minimality.Type24OffOB1K0Tie
 import Minimality.Type24OffOB1K0C4le
 import Minimality.Type24OB1VE8T7E
 import Minimality.Type24OB1VE8T7F
+import Minimality.Type24OB1VE8D06
 import Minimality.Type24OB1VE8T7G
 
 /-!
@@ -6799,3 +6800,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- OB1 VE8 T7c: apex heights (Type24OB1VE8T7G)
 #assert_standard_axioms Minimality.T24.Cell.ve8_cross350_ne
 #assert_standard_axioms Minimality.T24.Cell.ve8_v3_heights
+
+-- OB1 VE8 T7c: D06 (Type24OB1VE8D06)
+#assert_standard_axioms Minimality.T24.Cell.ve8_D06
