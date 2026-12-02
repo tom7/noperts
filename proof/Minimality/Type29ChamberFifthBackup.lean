@@ -204,16 +204,15 @@ def ChamberFifthBackupCover (N : NF29 x) : Prop :=
     StrictGramSigns (∑ i, w i • chamberGramRow
       (scaledEdge N (fifthCoupledPair r i).1 (fifthCoupledPair r i).2) (fifthCoupledRay b i))
 
-open Chamber234Cert in
-theorem lexAny_of_chamberFifthBackupCover (N : NF29 x) (hOB : OB6 x)
+theorem fifthCoupledRows_of_not_lexAny (N : NF29 x)
     (ha : N.a2 < 0) (hc : ChamberFifth1235 N)
     (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
-    (hb : ChamberFifthBackupCover N) : LexAny29 (s0x_fac29 N.facets) := by
-  by_contra hn
-  obtain ⟨k, r, b, w, hview, hw, hs⟩ := hb
+    {k : ℕ} {r : Fin k → FifthBackupRim} {b : Fin k → Fin 3 → ℝ}
+    (hview : ∀ i, chamberCornerVector x (b i) ∈ closure (fifthBackupViews N (r i)))
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+    ∀ i, 0 ≤ ⟪x (fifthCoupledPair r i).1 - x (fifthCoupledPair r i).2,
+      chamberCornerVector x (fifthCoupledRay b i)⟫ := by
   obtain ⟨h21, h23, h51⟩ := fifth1235_failure N hc (fifth1235_front N ha hp) hn
-  refine gramRows_false N hOB (fun i => (fifthCoupledPair r i).1) (fun i => (fifthCoupledPair r i).2)
-    (fifthCoupledRay b) w hw hs ?_
   intro i
   rcases i with i | ⟨i, j⟩
   · change 0 ≤ ⟪x (fifthEdgePair i).1 - x (fifthEdgePair i).2, chamberCornerVector x ![0, 0, 1]⟫
@@ -224,6 +223,16 @@ theorem lexAny_of_chamberFifthBackupCover (N : NF29 x) (hOB : OB6 x)
       simp [fifthEdgePair, inner_sub_left, sub_nonneg]
       assumption
   · exact fifthBackupRows_of_not_lexAny N (r i) hn (hview i) j
+
+open Chamber234Cert in
+theorem lexAny_of_chamberFifthBackupCover (N : NF29 x) (hOB : OB6 x)
+    (ha : N.a2 < 0) (hc : ChamberFifth1235 N)
+    (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
+    (hb : ChamberFifthBackupCover N) : LexAny29 (s0x_fac29 N.facets) := by
+  by_contra hn
+  obtain ⟨k, r, b, w, hview, hw, hs⟩ := hb
+  exact gramRows_false N hOB (fun i => (fifthCoupledPair r i).1) (fun i => (fifthCoupledPair r i).2)
+    (fifthCoupledRay b) w hw hs (fifthCoupledRows_of_not_lexAny N ha hc hp hview hn)
 
 end Minimality.H29
 

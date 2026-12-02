@@ -6,7 +6,7 @@ public import Minimality.Type29ChamberTriangle
 public import Minimality.Type29ChamberTriangle015
 public import Minimality.Type29Chamber234Cover
 public import Minimality.Type29ChamberPencilPair
-public import Minimality.Type29ChamberFifthBackup
+public import Minimality.Type29ChamberFifthPentagon
 
 @[expose] public section
 
@@ -284,7 +284,7 @@ all certificates combining its backup cones must fail. -/
 def ChamberFifth1235Residual (N : NF29 x) : Prop :=
   N.a2 < 0 → ChamberFifth1235 N →
     N.s * (1 - N.h2) ≤ NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t →
-    ¬ ChamberFifth1235Comparison N ∧ ¬ ChamberFifthBackupCover N
+    ¬ ChamberFifth1235Comparison N ∧ ¬ ChamberFifthPentagonCover N
 
 /-- The chamber in the canonical K1a labeling. The established restrictions
 apply in both corner frames, including the negative-pencil height cut and
@@ -316,7 +316,7 @@ private theorem rupert_or_chamber29Remaining (N : NF29 x)
     exact ⟨fun hcmp => hR (Gen.lexAny_isRupert _ N.inj
         (lexAny_of_chamberFifth1235 N hOB ha hc hp hcmp)),
       fun hb => hR (Gen.lexAny_isRupert _ N.inj
-        (lexAny_of_chamberFifthBackupCover N hOB ha hc hp hb))⟩
+        (lexAny_of_chamberFifthPentagonCover N hOB ha hc hp hb))⟩
   · intro ha hc hp
     refine ⟨?_, ?_⟩
     · intro hcmp
@@ -328,7 +328,7 @@ private theorem rupert_or_chamber29Remaining (N : NF29 x)
       apply hR
       simpa only [image_sigma29] using
         Gen.lexAny_isRupert _ N.sigma.inj
-          (lexAny_of_chamberFifthBackupCover N.sigma (sigma_OB hOB) ha hc hp hb)
+          (lexAny_of_chamberFifthPentagonCover N.sigma (sigma_OB hOB) ha hc hp hb)
 
 /-- Every unresolved K1 instance has a canonical K1a representative. -/
 theorem type29_rupert_or_remaining (N : NF29 x) (hk : K1_29 N)

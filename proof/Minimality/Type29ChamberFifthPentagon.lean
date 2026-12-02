@@ -1,0 +1,152 @@
+module
+
+public import Minimality.Type29ChamberFifthBackup
+
+@[expose] public section
+
+/-! Pentagonal backup views and finite certificates against all weak depth alternatives. -/
+
+set_option autoImplicit false
+open Finset Topology
+open scoped RealInnerProductSpace
+open Minimality.GenQuad Minimality.H21 Minimality.H29K1 Minimality.H29S Minimality.LexCell
+open Minimality.NF29
+
+namespace Minimality.H29
+
+variable {x : Fin 7 → ℝ³}
+
+inductive FifthPentagon
+  | rim02465
+  | rim12364
+  | rim12365
+
+def FifthPentagon.cycle : FifthPentagon → ZMod 5 → Fin 7
+  | .rim02465 => ![0, 2, 4, 6, 5]
+  | .rim12364 => ![1, 2, 3, 6, 4]
+  | .rim12365 => ![1, 2, 3, 6, 5]
+
+def FifthPentagon.up : FifthPentagon → Finset (Fin 9)
+  | .rim02465 => {0, 1, 4, 5}
+  | .rim12364 => {4, 6, 7}
+  | .rim12365 => {4, 5, 6, 7}
+
+def fifthPentagonQuartet : Fin 5 → Fin 4 → ZMod 5 :=
+  ![![0, 1, 2, 3], ![0, 1, 2, 4], ![0, 1, 3, 4], ![0, 2, 3, 4], ![1, 2, 3, 4]]
+
+/-- Orient each quartet so its front diagonal occupies slots 0 and 2. -/
+def FifthPentagon.oriented (r : FifthPentagon) (flip : Fin 5 → Bool) (i : Fin 5) (j : Fin 4) :
+    Fin 7 :=
+  r.cycle (fifthPentagonQuartet i (if flip i then (![1, 0, 3, 2] : Fin 4 → Fin 4) j else j))
+
+def FifthPentagon.view (N : NF29 x) (r : FifthPentagon) (flip : Fin 5 → Bool) (v : ℝ³) : Prop :=
+  CellAt (s0x_fac29 N.facets) r.up r.upᶜ v ∧
+    ∀ i, FrontOf (x (r.oriented flip i 0)) (x (r.oriented flip i 2))
+      (x (r.oriented flip i 1)) (x (r.oriented flip i 3)) v
+
+def FifthPentagon.pair (r : FifthPentagon) (flip : Fin 5 → Bool) (i : Fin 5) :
+    Fin 4 → Fin 7 × Fin 7 :=
+  ![(r.oriented flip i 0, r.oriented flip i 1), (r.oriented flip i 0, r.oriented flip i 3),
+    (r.oriented flip i 2, r.oriented flip i 1), (r.oriented flip i 2, r.oriented flip i 3)]
+
+theorem fifthPentagon_failure (N : NF29 x) (r : FifthPentagon) (flip : Fin 5 → Bool)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v : ℝ³} (hv : r.view N flip v) :
+    ∃ i, ∀ j, 0 ≤ ⟪x (r.pair flip i j).1 - x (r.pair flip i j).2, v⟫ := by
+  have hne : v ≠ 0 := by
+    intro hz
+    subst v
+    have hu : r.up.Nonempty := by cases r <;> decide
+    obtain ⟨i, hi⟩ := hu
+    simpa using hv.1.1 i hi
+  by_contra h
+  apply hn
+  refine lexAny_of_clauses (s0x_fac29 N.facets) (by decide : 4 ≤ 5) (c := r.cycle)
+    (by cases r <;> decide) (U := r.up) (Dn := r.upᶜ) (by cases r <;> decide) v 0 0
+    (fun i hi => Or.inl (hv.1.1 i hi)) (fun i hi => Or.inl (neg_pos.mpr (hv.1.2 i hi))) ?_
+  let p := fun i => x (r.cycle i)
+  have hfront (i : Fin 5) := lexClause_of_frontOf (d1 := 0) (d2 := 0) hne (hv.2 i)
+  have hback (i : Fin 5) :
+      LexClause (x (r.oriented flip i 1)) (x (r.oriented flip i 3))
+        (x (r.oriented flip i 0)) (x (r.oriented flip i 2)) v 0 0 := by
+    apply lexClause_of_notM
+    intro hm
+    apply h
+    refine ⟨i, fun j => ?_⟩
+    fin_cases j
+    · simpa [FifthPentagon.pair, inner_sub_left, sub_nonneg] using hm.1
+    · simpa [FifthPentagon.pair, inner_sub_left, sub_nonneg] using hm.2.2.1
+    · simpa [FifthPentagon.pair, inner_sub_left, sub_nonneg] using hm.2.1
+    · simpa [FifthPentagon.pair, inner_sub_left, sub_nonneg] using hm.2.2.2
+  apply clauses_five (p := p)
+  all_goals
+    first
+    | cases hf : flip 0 <;> first
+      | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hfront 0
+      | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hback 0
+    | cases hf : flip 1 <;> first
+      | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hfront 1
+      | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hback 1
+    | cases hf : flip 2 <;> first
+      | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hfront 2
+      | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hback 2
+    | cases hf : flip 3 <;> first
+      | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hfront 3
+      | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hback 3
+    | cases hf : flip 4 <;> first
+      | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hfront 4
+      | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hback 4
+
+abbrev PentRows (k m : ℕ) := (Fin 3 ⊕ (Fin k × Fin 4)) ⊕ (Fin m × Fin 4)
+
+def pentPair {k m : ℕ} (r : Fin k → FifthBackupRim) (pr : Fin m → FifthPentagon)
+    (flip : Fin m → Fin 5 → Bool) (choice : Fin m → Fin 5) :
+    PentRows k m → Fin 7 × Fin 7 :=
+  Sum.elim (fifthCoupledPair r) (fun i => (pr i.1).pair (flip i.1) (choice i.1) i.2)
+
+def pentRay {k m : ℕ} (b : Fin k → Fin 3 → ℝ) (a : Fin m → Fin 3 → ℝ) :
+    PentRows k m → Fin 3 → ℝ :=
+  Sum.elim (fifthCoupledRay b) (fun i => a i.1)
+
+open Chamber234Cert in
+/-- A family of pentagon views covers if every simultaneous choice of a
+failing quartet has a certificate against the shared quadrilateral rows. -/
+def ChamberFifthPentagonCover (N : NF29 x) : Prop :=
+  ∃ (k m : ℕ) (r : Fin k → FifthBackupRim) (b : Fin k → Fin 3 → ℝ)
+    (pr : Fin m → FifthPentagon) (flip : Fin m → Fin 5 → Bool) (a : Fin m → Fin 3 → ℝ),
+    (∀ i, chamberCornerVector x (b i) ∈ closure (fifthBackupViews N (r i))) ∧
+    (∀ i, (pr i).view N (flip i) (chamberCornerVector x (a i))) ∧
+    ∀ choice : Fin m → Fin 5, ∃ w : PentRows k m → ℝ, (∀ i, 0 ≤ w i) ∧
+      StrictGramSigns (∑ i, w i • chamberGramRow
+        (scaledEdge N (pentPair r pr flip choice i).1 (pentPair r pr flip choice i).2)
+        (pentRay b a i))
+
+theorem ChamberFifthBackupCover.toPentagonCover (N : NF29 x)
+    (h : ChamberFifthBackupCover N) : ChamberFifthPentagonCover N := by
+  obtain ⟨k, r, b, w, hview, hw, hs⟩ := h
+  refine ⟨k, 0, r, b, Fin.elim0, Fin.elim0, Fin.elim0, hview, (fun i => Fin.elim0 i), fun choice => ?_⟩
+  refine ⟨Sum.elim w (fun i => Fin.elim0 i.1), ?_, ?_⟩
+  · rintro (i | ⟨i, j⟩)
+    · exact hw i
+    · exact Fin.elim0 i
+  · simpa [Fintype.sum_sum_type, pentPair, pentRay] using hs
+
+open Chamber234Cert in
+theorem lexAny_of_chamberFifthPentagonCover (N : NF29 x) (hOB : OB6 x)
+    (ha : N.a2 < 0) (hc : ChamberFifth1235 N)
+    (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
+    (h : ChamberFifthPentagonCover N) : LexAny29 (s0x_fac29 N.facets) := by
+  by_contra hn
+  obtain ⟨k, m, r, b, pr, flip, a, hquad, hpent, hcert⟩ := h
+  have hf (i : Fin m) := fifthPentagon_failure N (pr i) (flip i) hn (hpent i)
+  choose choice hrows using hf
+  obtain ⟨w, hw, hs⟩ := hcert choice
+  refine gramRows_false N hOB (fun i => (pentPair r pr flip choice i).1)
+    (fun i => (pentPair r pr flip choice i).2) (pentRay b a) w hw hs ?_
+  intro i
+  rcases i with i | ⟨i, j⟩
+  · exact fifthCoupledRows_of_not_lexAny N ha hc hp hquad hn i
+  · exact hrows i j
+
+end Minimality.H29
+
+end
