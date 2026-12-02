@@ -5,6 +5,7 @@ public import Minimality.Type29WallCertificate
 public import Minimality.Type29ChamberTriangle
 public import Minimality.Type29ChamberTriangle015
 public import Minimality.Type29Chamber234Cover
+public import Minimality.Type29ChamberPencilPair
 
 @[expose] public section
 
@@ -278,20 +279,30 @@ private theorem qHeightResidual_of_obstructions (N : NF29 x) (hOB : OB6 x)
   · exact (hw h02 h5 hp).1.height_bound N hOB h5.le
 
 /-- The chamber in the canonical K1a labeling. The established restrictions
-apply in both corner frames, including the height cut on the negative pencil. -/
+apply in both corner frames, including the negative-pencil height cut and
+the edge 14 / facet 346 cover. -/
 def Chamber29Remaining (N : NF29 x) : Prop :=
   (N.a2 < 0 ∧ 0 < N.b0 ∧ N.V < 0) ∧ Hole29R28 x N ∧
-    ChamberQHeightResidual N ∧ ChamberQHeightResidual N.sigma
+    ChamberQHeightResidual N ∧ ChamberQHeightResidual N.sigma ∧
+    ¬ ChamberPencilPair N ∧ ¬ ChamberPencilPair N.sigma
 
 private theorem rupert_or_chamber29Remaining (N : NF29 x)
     (hk : N.a2 < 0 ∧ 0 < N.b0 ∧ N.V < 0) (hZ : ¬ Z29 x) (hOB : OB6 x) :
-    IsRupert (univ.image x) ∨ Chamber29Remaining N :=
-  (type29_rupert_or_holeR28 N (Or.inl hk) hZ hOB).imp id fun h => by
-    have hwall := h.1.1
-    have hneg := hwall.1
-    exact ⟨hk, h,
-      qHeightResidual_of_obstructions N hOB hneg.2.1 hwall.2.1,
-      qHeightResidual_of_obstructions N.sigma (sigma_OB hOB) hneg.2.2 hwall.2.2⟩
+    IsRupert (univ.image x) ∨ Chamber29Remaining N := by
+  by_cases hR : IsRupert (univ.image x)
+  · exact Or.inl hR
+  rcases type29_rupert_or_holeR28 N (Or.inl hk) hZ hOB with h | h
+  · exact (hR h).elim
+  have hwall := h.1.1
+  have hneg := hwall.1
+  refine Or.inr ⟨hk, h,
+    qHeightResidual_of_obstructions N hOB hneg.2.1 hwall.2.1,
+    qHeightResidual_of_obstructions N.sigma (sigma_OB hOB) hneg.2.2 hwall.2.2, ?_, ?_⟩
+  · exact fun hc => hR (Gen.lexAny_isRupert _ N.inj (lexAny_of_chamberPencilPair N hOB hc))
+  · intro hc
+    apply hR
+    simpa only [image_sigma29] using
+      Gen.lexAny_isRupert _ N.sigma.inj (lexAny_of_chamberPencilPair N.sigma (sigma_OB hOB) hc)
 
 /-- Every unresolved K1 instance has a canonical K1a representative. -/
 theorem type29_rupert_or_remaining (N : NF29 x) (hk : K1_29 N)
