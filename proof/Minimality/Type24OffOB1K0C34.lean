@@ -120,13 +120,16 @@ theorem c34_z46 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) {s t : ℝ}
   rw [show x 6 - x 3 = (x 6 - x 4) - (x 3 - x 4) by abel, inner_sub_right, hCB, sub_zero]
   exact hC
 
-theorem lexAny_of_c34_V1gt (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hc3 : oblX6 x 3 = 1) (hc4 : oblX6 x 4 = 1)
-    (hz : vmB x * vmBe x < vmC x * vmGa x) : Gen.LexAny F := by
+/-- General form of `lexAny_of_c34_V1gt`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3 hc4`. -/
+theorem lexAny_of_c34_V1gt_g
+    (F : S0xFac 9 s0x_S24 x)
+    (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+    {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hc3 : oblX6 x 3 = 1)
+    (hz : vmB x * vmBe x < vmC x * vmGa x)
+    : Gen.LexAny F := by
   have h02 : 0 < ⟪x 2 - x 0, x 6 - x 3⟫ := by
     rw [c34_z02 F hc hRA hdec]; linarith
   refine lexAny_of_view F c34L c34fr c34Rim ({0, 1, 4, 5} : Finset (Fin 9))
@@ -135,6 +138,15 @@ theorem lexAny_of_c34_V1gt (F : S0xFac 9 s0x_S24 x)
     [[(0, 2)], [(0, 6)], [(4, 6)]]
     ⟨c34_zlt F 0 2 h02, c34_zlt F 0 6 (c34_z06 F hc hRA hdec), c34_zlt F 4 6 (c34_z46 F hc hdec)⟩
     (by decide)
+
+theorem lexAny_of_c34_V1gt (F : S0xFac 9 s0x_S24 x)
+    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+    (hc3 : oblX6 x 3 = 1) (hc4 : oblX6 x 4 = 1)
+    (hz : vmB x * vmBe x < vmC x * vmGa x) : Gen.LexAny F :=
+  lexAny_of_c34_V1gt_g F hc hRA hdec hc3 hz
 
 theorem c34_f0_4 (F : S0xFac 9 s0x_S24 x) (hc4 : oblX6 x 4 = 1) : F.f 0 (x 4) = F.f 0 (x 6) := by
   have e := fac_eval F 0 4
@@ -202,13 +214,18 @@ theorem c34_zlt2 (F : S0xFac 9 s0x_S24 x) (a b : Fin 7) (h1 : ⟪x b - x a, x 6 
   · rw [← inner_sub_left]; exact h1
   · rw [← inner_sub_left]; exact h2
 
-theorem lexAny_of_c34_V1tie (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hc3 : oblX6 x 3 = 1) (hc4 : oblX6 x 4 = 1)
-    (hz : vmC x * vmGa x = vmB x * vmBe x) (hbg : 1 < qBG x) : Gen.LexAny F := by
+/-- General form of `lexAny_of_c34_V1tie`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3`. -/
+theorem lexAny_of_c34_V1tie_g
+    (F : S0xFac 9 s0x_S24 x)
+    (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+    {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hc3 : oblX6 x 3 = 1)
+    (hc4 : oblX6 x 4 = 1)
+    (hz : vmC x * vmGa x = vmB x * vmBe x)
+    (hbg : 1 < qBG x)
+    : Gen.LexAny F := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
   have hK : 0 < vmBe x * vmB x := mul_pos (c34_be_pos F hc hRA hdec) hB
   have hgK : vmGa x * vmC x = vmBe x * vmB x := by
@@ -224,5 +241,14 @@ theorem lexAny_of_c34_V1tie (F : S0xFac 9 s0x_S24 x)
     [[(0, 2)], [(0, 6)], [(4, 6)]]
     ⟨c34_zlt2 F 0 2 h02 hQ, c34_zlt F 0 6 (c34_z06 F hc hRA hdec), c34_zlt F 4 6 (c34_z46 F hc hdec)⟩
     (by decide)
+
+theorem lexAny_of_c34_V1tie (F : S0xFac 9 s0x_S24 x)
+    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+    (hc3 : oblX6 x 3 = 1) (hc4 : oblX6 x 4 = 1)
+    (hz : vmC x * vmGa x = vmB x * vmBe x) (hbg : 1 < qBG x) : Gen.LexAny F :=
+  lexAny_of_c34_V1tie_g F hc hRA hdec hc3 hc4 hz hbg
 
 end Minimality.T24.OSpec
