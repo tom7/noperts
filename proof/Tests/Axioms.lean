@@ -585,6 +585,7 @@ import Minimality.Type24OffOB1K0Close3
 import Minimality.Type24OffOB1K0TieW1
 import Minimality.Type24OffOB1K0Tie
 import Minimality.Type24OffOB1K0C4le
+import Minimality.Type24OB1VE8T7E
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6767,3 +6768,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- OB1 VE8 T7b: no rim alternation at v3 (b3' < 1) (Type24OB1VE8T7D)
 #assert_standard_axioms Minimality.T24.Cell.ve8_v3_noA65
 #assert_standard_axioms Minimality.T24.Cell.ve8_v3_noA03_w
+
+-- OB1 VE8 T7: twin tie and assembly up to T7c (Type24OB1VE8T7E)
+#assert_standard_axioms Minimality.T24.Cell.ve8_twin_end_tie
+#assert_standard_axioms Minimality.T24.Cell.ve8_twin_piece_of_end_tie
+#assert_standard_axioms Minimality.T24.Cell.ve8_v3_noA03_tie
+#assert_standard_axioms Minimality.T24.Cell.ve8_t7_alone_of_tie
