@@ -483,6 +483,7 @@ import Minimality.Type24OffOB1SpineA5p
 import Minimality.Type24OffOB1R25bbB57
 import Minimality.Type24OffOB1B1TX2c
 import Minimality.Type24OffOB1SpineA5q
+import Minimality.Type24OffOB1J0LetC
 import Minimality.Type24OffOB1J0LetB
 import Minimality.Type24OffOB1J0LetA
 import Minimality.Type24OffOB1SpineA5r
@@ -6677,3 +6678,12 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.a131_D05
 #assert_standard_axioms Minimality.T24.OSpec.a131_D15
 #assert_standard_axioms Minimality.T24.OSpec.a131_VBCm_4rim
+
+-- J0 walls and letters V_N7^A, E_A- (Carbon A132) (Type24OffOB1J0LetC)
+#assert_standard_axioms Minimality.T24.OSpec.a132_det_ne
+#assert_standard_axioms Minimality.T24.OSpec.a132_wall_a5
+#assert_standard_axioms Minimality.T24.OSpec.a132_wall_a4
+#assert_standard_axioms Minimality.T24.OSpec.a132_wall_corner
+#assert_standard_axioms Minimality.T24.OSpec.a132_VN7A
+#assert_standard_axioms Minimality.T24.OSpec.a132_EAm
+#assert_standard_axioms Minimality.T24.OSpec.a132_bg
