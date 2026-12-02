@@ -524,6 +524,7 @@ import Minimality.Type24OffOB1All27
 import Minimality.Type24OffOB1K0S3
 import Minimality.Type24OffOB1B1TLet4
 import Minimality.Type24OffOB1All28
+import Minimality.Type24OffOB1K0Main
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6363,3 +6364,19 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- RES28 (12-01): reduced dispatcher over Q45ResWAll28 (no ResB2V, ResC2V)
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all28
+
+-- K0MAIN (12-01): K0 closer part 1: identities R1-R3, K1-K4, S48, facet letters of 4:603, Delta_K > 0 branch
+#assert_standard_axioms Minimality.T24.OSpec.k0_R1'
+#assert_standard_axioms Minimality.T24.OSpec.k0_R2
+#assert_standard_axioms Minimality.T24.OSpec.k0_R3
+#assert_standard_axioms Minimality.T24.OSpec.k0_K1
+#assert_standard_axioms Minimality.T24.OSpec.k0_K2
+#assert_standard_axioms Minimality.T24.OSpec.k0_K3
+#assert_standard_axioms Minimality.T24.OSpec.k0_K4
+#assert_standard_axioms Minimality.T24.OSpec.k0_S48_4
+#assert_standard_axioms Minimality.T24.OSpec.k0_S48_8
+#assert_standard_axioms Minimality.T24.OSpec.k0_S48_2
+#assert_standard_axioms Minimality.T24.OSpec.k0_S48_6
+#assert_standard_axioms Minimality.T24.OSpec.k0_v4_pos
+#assert_standard_axioms Minimality.T24.OSpec.k0_mixed
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v4603_pos
