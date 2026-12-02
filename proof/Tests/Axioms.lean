@@ -492,6 +492,7 @@ import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1K0VS
 import Minimality.Type24OffOB1K0QDefs
+import Minimality.Type24OffOB1K0QA
 import Minimality.Type24OffOB1J0RAS1
 import Minimality.Type24OffOB1K0RI6
 import Minimality.Type24OffOB1R25bbK23
@@ -6538,3 +6539,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- V_AC-star and 5-sign V_BC (Carbon A126) (Type24OffOB1K0VS)
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vacstar
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc5
+
+-- QA: 4 right-angle closers (Carbon A126) (Type24OffOB1K0QA)
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_57
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_157
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_0157
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_012567
