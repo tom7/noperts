@@ -490,6 +490,7 @@ import Minimality.Type24OffOB1K0VmAC
 import Minimality.Type24OffOB1K0W
 import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
+import Minimality.Type24OffOB1J0RAS1
 import Minimality.Type24OffOB1K0RI6
 import Minimality.Type24OffOB1R25bbK23
 import Minimality.Type24OffOB1SpineA5t
@@ -6523,3 +6524,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- lemma I6 (R closer with B1) (Type24OffOB1K0RI6)
 #assert_standard_axioms Minimality.T24.OSpec.r_hac
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_R'
+
+-- J0 RA leaf s = 1 (not valley) (Type24OffOB1J0RAS1)
+#assert_standard_axioms Minimality.T24.OSpec.j0ra_s1_nov
