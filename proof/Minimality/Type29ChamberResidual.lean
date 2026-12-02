@@ -283,13 +283,40 @@ private theorem qHeightResidual_of_obstructions (N : NF29 x) (hOB : OB6 x)
   · exact (hn h02 h5).1.height_bound N hOB h5.le
   · exact (hw h02 h5 hp).1.height_bound N hOB h5.le
 
-/-- In the fifth-edge 1235 region both the single-view comparison and
-all certificates combining its backup cones must fail. -/
+/-- The open fifth-edge region and the portion of its tangent wall
+where the same 1235 tilt can be obtained. -/
+def ChamberFifth1235Sector (N : NF29 x) : Prop :=
+  (N.t < 1 ∧ (1 - N.t) * N.P4 < N.s * N.P5 ∧ (1 - N.t) * N.dG < N.s * N.dG4) ∨
+  (N.t = 1 ∧ 0 < N.dG4 ∧ N.b2 + N.h2 < 0)
+
+private theorem fifth1235Sector_tilt (N : NF29 x) (h : ChamberFifth1235Sector N) :
+    N.t ≤ 1 ∧ ChamberFifth1235Tilt N := by
+  rcases h with h | ⟨ht, hdG, hb⟩
+  · exact ⟨h.1.le, ChamberFifth1235.toTilt N ((chamberFifth1235_iff N).mpr h)⟩
+  · exact ⟨ht.le, chamberFifth1235Tilt_at_t_one N ht hdG hb⟩
+
+/-- Failure of the 1235 comparison and its backup certificates. -/
 def ChamberFifth1235Residual (N : NF29 x) : Prop :=
-  N.a2 < 0 → N.t < 1 →
-    (1 - N.t) * N.P4 < N.s * N.P5 →
-    (1 - N.t) * N.dG < N.s * N.dG4 →
+  N.a2 < 0 → ChamberFifth1235Sector N →
     ¬ ChamberFifth1235Comparison N ∧ ¬ ChamberFifthPentagonCover N
+
+/-- On this part of the tangent wall, a remaining shape has
+`D234 ≥ 1` and an upper bound on `s`. -/
+theorem ChamberFifth1235Residual.wall_bounds (N : NF29 x)
+    (h : ChamberFifth1235Residual N) (ha : N.a2 < 0) (ht : N.t = 1)
+    (hdG : 0 < N.dG4) (hb : N.b2 + N.h2 < 0) :
+    1 ≤ N.D234 ∧ N.s ≤ -N.a2 / N.h2 := by
+  have hc := (h ha (Or.inr ⟨ht, hdG, hb⟩)).1
+  have hp : N.s ≤ NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t := by
+    dsimp only [NF29.P2_sp]
+    rw [ht]
+    nlinarith only [mul_neg_of_pos_of_neg N.hs hb]
+  have hD : 1 ≤ N.D234 := le_of_not_gt fun hD =>
+    hc (Or.inl ⟨hp, Or.inl (ht ▸ hD)⟩)
+  have hs : N.s * N.h2 ≤ -N.a2 := by
+    by_contra! hh
+    exact hc (Or.inl ⟨hp, Or.inr (by linarith only [hh])⟩)
+  exact ⟨hD, (le_div_iff₀ N.hh2).2 hs⟩
 
 /-- The chamber in the canonical K1a labeling. The established restrictions
 apply in both corner frames, including the negative-pencil height cut and
@@ -317,15 +344,15 @@ private theorem rupert_or_chamber29Remaining (N : NF29 x)
     apply hR
     simpa only [image_sigma29] using
       Gen.lexAny_isRupert _ N.sigma.inj (lexAny_of_chamberPencilPair N.sigma (sigma_OB hOB) hc)
-  · intro ha ht hu hw
-    have hc := (chamberFifth1235_iff N).mpr ⟨ht, hu, hw⟩
+  · intro ha hsector
+    obtain ⟨ht, hc⟩ := fifth1235Sector_tilt N hsector
     have hp := (fifth1235_front_bound N ha ht).le
     exact ⟨fun hcmp => hR (Gen.lexAny_isRupert _ N.inj
         (lexAny_of_chamberFifth1235 N hOB ha hc hp hcmp)),
       fun hb => hR (Gen.lexAny_isRupert _ N.inj
         (lexAny_of_chamberFifthPentagonCover N hOB ha hc hp hb))⟩
-  · intro ha ht hu hw
-    have hc := (chamberFifth1235_iff N.sigma).mpr ⟨ht, hu, hw⟩
+  · intro ha hsector
+    obtain ⟨ht, hc⟩ := fifth1235Sector_tilt N.sigma hsector
     have hp := (fifth1235_front_bound N.sigma ha ht).le
     refine ⟨?_, ?_⟩
     · intro hcmp

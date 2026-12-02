@@ -194,7 +194,7 @@ theorem ChamberFifthBackupCover.toPentagonCover (N : NF29 x)
 
 open Chamber234Cert in
 theorem lexAny_of_chamberFifthPentagonCover (N : NF29 x) (hOB : OB6 x)
-    (ha : N.a2 < 0) (hc : ChamberFifth1235 N)
+    (ha : N.a2 < 0) (hc : ChamberFifth1235Tilt N)
     (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
     (h : ChamberFifthPentagonCover N) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn

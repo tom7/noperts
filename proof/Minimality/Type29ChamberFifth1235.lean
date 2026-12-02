@@ -32,7 +32,7 @@ private theorem fifthEdge_facing (N : NF29 x) :
     (⟪F.N 4, v⟫ < 0 ↔ N.t < 1) ∧
     (0 < ⟪F.N 4, v⟫ ↔ 1 < N.t) ∧
     (⟪F.N 6, v⟫ ≤ 0 ↔ N.D234 ≤ N.del2) ∧
-    (N.t < 1 → ⟪F.N 6, v⟫ < 0) := by
+    (N.t ≤ 1 → ⟪F.N 6, v⟫ < 0) := by
   let F := s0x_fac29 N.facets
   let v := x 5 - x 6
   have hD : 0 < N.D ^ 2 := sq_pos_of_ne_zero N.hD
@@ -93,7 +93,7 @@ private theorem fifthEdge_facing (N : NF29 x) :
   · intro ht
     have hd : 0 < N.del2 := by dsimp [NF29.del2]; linarith [N.t345_2]
     exact mul_neg_of_neg_of_pos
-      (add_neg (mul_neg_of_neg_of_pos (sub_neg.mpr ht) hd)
+      (add_neg_of_nonpos_of_neg (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht) hd.le)
         (mul_neg_of_pos_of_neg (sub_pos.mpr N.hst) N.hb2)) hD
 
 /-- On the side `t < 1` only two further affine facing inequalities
@@ -115,7 +115,7 @@ theorem chamberFifth1235_iff (N : NF29 x) :
     · intro i hi
       simp only [mem_insert, mem_singleton] at hi
       rcases hi with rfl | rfl
-      exacts [h4.mpr ht, h6 ht]
+      exacts [h4.mpr ht, h6 ht.le]
 
 /-- The 2364 tilt is the companion fifth-edge region on `1 < t`.
 The last inequality permits equality at the facet 234 wall. -/
@@ -135,10 +135,10 @@ theorem chamberCapFiveQuad_iff (N : NF29 x) :
     rcases hi with rfl | rfl | rfl | rfl | rfl
     exacts [h0.mpr hu, h1, h2.mpr hw, h3, h4.mpr ht]
 
-theorem fifth1235_front_bound (N : NF29 x) (ha : N.a2 < 0) (ht : N.t < 1) :
+theorem fifth1235_front_bound (N : NF29 x) (ha : N.a2 < 0) (ht : N.t ≤ 1) :
     N.s * (1 - N.h2) < P2_sp N.a2 N.b2 N.h2 N.s N.t := by
   dsimp only [P2_sp]
-  nlinarith only [mul_pos (neg_pos.mpr ha) (sub_pos.mpr ht),
+  nlinarith only [mul_nonneg (neg_nonneg.mpr ha.le) (sub_nonneg.mpr ht),
     mul_pos (neg_pos.mpr N.hb2) N.hs]
 
 private theorem fifth1235_p_pos (N : NF29 x) : 0 < P2_sp N.a2 N.b2 N.h2 N.s N.t := by
@@ -188,43 +188,128 @@ theorem fifth1235_front (N : NF29 x) (ha : N.a2 < 0)
       rw [he, hpL]
       match_scalars <;> (field_simp [hL.ne']; try ring)
 
+/-- Facet signs at the fifth edge and a common tilt for its tangent facets. -/
+def ChamberFifth1235Tilt (N : NF29 x) : Prop :=
+  let F := s0x_fac29 N.facets
+  let v := x 5 - x 6
+  (∀ i ∈ ({0, 1, 2, 3} : Finset (Fin 9)), 0 < ⟪F.N i, v⟫) ∧
+    ∃ d : ℝ³, ∀ i ∈ ({4, 5, 6, 7, 8} : Finset (Fin 9)),
+      LexPos3 (-⟪F.N i, v⟫) (-⟪F.N i, d⟫) 0
+
+private theorem fifth1235_neg_of_incidence (N : NF29 x) (i : Fin 9)
+    (h5 : 5 ∉ s0x_S29 i) (h6 : 6 ∈ s0x_S29 i) :
+    ⟪(s0x_fac29 N.facets).N i, x 5 - x 6⟫ < 0 := by
+  let F := s0x_fac29 N.facets
+  rw [← F.hN, F.zero i 6 h6, sub_zero]
+  exact F.neg i 5 h5
+
+theorem ChamberFifth1235.toTilt (N : NF29 x) (hc : ChamberFifth1235 N) :
+    ChamberFifth1235Tilt N := by
+  let F := s0x_fac29 N.facets
+  refine ⟨hc.1, x 2 - x 6, ?_⟩
+  intro i hi
+  by_cases ht : i = 5 ∨ i = 8
+  · have h5 : 5 ∈ s0x_S29 i := by rcases ht with rfl | rfl <;> decide
+    have h6 : 6 ∈ s0x_S29 i := by rcases ht with rfl | rfl <;> decide
+    have h2 : 2 ∉ s0x_S29 i := by rcases ht with rfl | rfl <;> decide
+    refine Or.inr ⟨?_, Or.inl ?_⟩
+    · rw [← F.hN, F.zero i 5 h5, F.zero i 6 h6, sub_self, neg_zero]
+    · rw [← F.hN, F.zero i 6 h6, sub_zero, neg_pos]
+      exact F.neg i 2 h2
+  by_cases h7 : i = 7
+  · subst i
+    exact Or.inl (neg_pos.mpr (fifth1235_neg_of_incidence N 7 (by decide) (by decide)))
+  apply Or.inl (neg_pos.mpr (hc.2 i ?_))
+  simp only [mem_insert, mem_singleton] at hi ⊢
+  tauto
+
+/-- At `t = 1` the 124 normal is also tangent. When `b2 + h2 < 0`,
+the direction from 5 to 3 points inward at 124 and 1456. A small
+component from 5 to 1 points it inward at 356 as well. -/
+theorem chamberFifth1235Tilt_at_t_one (N : NF29 x) (ht : N.t = 1)
+    (hdG : 0 < N.dG4) (hb : N.b2 + N.h2 < 0) : ChamberFifth1235Tilt N := by
+  let F := s0x_fac29 N.facets
+  let v := x 5 - x 6
+  let e := -(N.b2 + N.h2) / (2 * N.h2)
+  let d := x 3 - x 5 + e • (x 1 - x 5)
+  have he : 0 < e := div_pos (neg_pos.mpr hb) (mul_pos (by norm_num) N.hh2)
+  obtain ⟨h0, h1, h2, h3, h4n, h4p, _, h6⟩ := fifthEdge_facing N
+  have hz4 : ⟪F.N 4, v⟫ = 0 := by
+    apply le_antisymm
+    · exact le_of_not_gt fun h => (ne_of_gt (h4p.mp h)) ht
+    · exact le_of_not_gt fun h => (ne_of_lt (h4n.mp h)) ht
+  have h4a : ⟪F.N 4, x 3 - x 5⟫ = (N.b2 + N.h2) * N.D ^ 2 := by
+    rw [← F.hN]
+    change N.f124.f (x 3) - N.f124.f (x 5) = _
+    dsimp only [f124, Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c, NF29.D]
+    ring
+  have h4b : ⟪F.N 4, x 1 - x 5⟫ = N.h2 * N.D ^ 2 := by
+    rw [← F.hN]
+    change N.f124.f (x 1) - N.f124.f (x 5) = _
+    dsimp only [f124, Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c, NF29.D]
+    ring
+  have hd4 : ⟪F.N 4, d⟫ < 0 := by
+    dsimp only [d]
+    rw [inner_add_right, real_inner_smul_right, h4a, h4b, ← mul_assoc, ← add_mul]
+    apply mul_neg_of_neg_of_pos _ (sq_pos_of_ne_zero N.hD)
+    have hmul : e * N.h2 = -(N.b2 + N.h2) / 2 := by
+      dsimp only [e]
+      field_simp [N.hh2.ne']
+    linarith
+  have hd5 : ⟪F.N 5, d⟫ < 0 := by
+    dsimp only [d]
+    rw [inner_add_right, real_inner_smul_right, ← F.hN 5, ← F.hN 5,
+      F.zero 5 5 (by decide), F.zero 5 1 (by decide), sub_zero, sub_self, mul_zero, add_zero]
+    exact F.neg 5 3 (by decide)
+  have hd8 : ⟪F.N 8, d⟫ < 0 := by
+    dsimp only [d]
+    rw [inner_add_right, real_inner_smul_right, ← F.hN 8, ← F.hN 8,
+      F.zero 8 5 (by decide), F.zero 8 3 (by decide), sub_self, sub_zero, zero_add]
+    exact mul_neg_of_pos_of_neg he (F.neg 8 1 (by decide))
+  refine ⟨?_, d, ?_⟩
+  · intro i hi
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl
+    · apply h0.mpr
+      rw [ht, sub_self, zero_mul]
+      exact mul_pos N.hs (by simpa [P5, mul_comm] using N.hF4)
+    · exact h1
+    · apply h2.mpr
+      rw [ht, sub_self, zero_mul]
+      exact mul_pos N.hs hdG
+    · exact h3
+  · intro i hi
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl | rfl
+    · exact Or.inr ⟨by rw [hz4, neg_zero], Or.inl (neg_pos.mpr hd4)⟩
+    · refine Or.inr ⟨?_, Or.inl (neg_pos.mpr hd5)⟩
+      rw [← F.hN, F.zero 5 5 (by decide), F.zero 5 6 (by decide), sub_self, neg_zero]
+    · exact Or.inl (neg_pos.mpr (h6 ht.le))
+    · exact Or.inl (neg_pos.mpr (fifth1235_neg_of_incidence N 7 (by decide) (by decide)))
+    · refine Or.inr ⟨?_, Or.inl (neg_pos.mpr hd8)⟩
+      rw [← F.hN, F.zero 8 5 (by decide), F.zero 8 6 (by decide), sub_self, neg_zero]
+
 private def fifth1235Rim : ZMod 4 → Fin 7 := ![1, 2, 3, 5]
 
-theorem fifth1235_failure (N : NF29 x) (hc : ChamberFifth1235 N)
+theorem fifth1235_failure (N : NF29 x) (hc : ChamberFifth1235Tilt N)
     (hf : FrontOf (x 2) (x 5) (x 1) (x 3) (x 5 - x 6))
     (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
     let v := x 5 - x 6
     ⟪x 1, v⟫ ≤ ⟪x 2, v⟫ ∧ ⟪x 3, v⟫ ≤ ⟪x 2, v⟫ ∧ ⟪x 1, v⟫ ≤ ⟪x 5, v⟫ := by
   let F := s0x_fac29 N.facets
   let v := x 5 - x 6
-  let tilt := x 2 - x 6
+  obtain ⟨hup, tilt, hdown⟩ := hc
   have hv : v ≠ 0 := sub_ne_zero.mpr fun h => absurd (N.inj h) (by decide)
   by_contra h
   apply hn
   refine lexAny_of_clauses F (le_refl 4) (c := fifth1235Rim) (by decide)
-    (U := {0, 1, 2, 3}) (Dn := {4, 5, 6, 7, 8}) (by decide) v tilt 0 ?_ ?_ ?_
-  · exact fun i hi => Or.inl (hc.1 i hi)
-  · intro i hi
-    simp only [mem_insert, mem_singleton] at hi
-    rcases hi with rfl | rfl | rfl | rfl | rfl
-    · exact Or.inl (neg_pos.mpr (hc.2 4 (by decide)))
-    · refine Or.inr ⟨?_, Or.inl ?_⟩
-      · dsimp [v]
-        rw [← F.hN, F.zero 5 5 (by decide), F.zero 5 6 (by decide), sub_self, neg_zero]
-      · dsimp [tilt]
-        rw [← F.hN, F.zero 5 6 (by decide), sub_zero, neg_pos]
-        exact F.neg 5 2 (by decide)
-    · exact Or.inl (neg_pos.mpr (hc.2 6 (by decide)))
-    · apply Or.inl
-      dsimp [v]
-      rw [← F.hN, F.zero 7 6 (by decide), sub_zero, neg_pos]
-      exact F.neg 7 5 (by decide)
-    · refine Or.inr ⟨?_, Or.inl ?_⟩
-      · dsimp [v]
-        rw [← F.hN, F.zero 8 5 (by decide), F.zero 8 6 (by decide), sub_self, neg_zero]
-      · dsimp [tilt]
-        rw [← F.hN, F.zero 8 6 (by decide), sub_zero, neg_pos]
-        exact F.neg 8 2 (by decide)
+    (U := {0, 1, 2, 3}) (Dn := {4, 5, 6, 7, 8}) (by decide) v tilt 0
+    (fun i hi => Or.inl (hup i hi)) (fun i hi => ?_) ?_
+  · simpa only [inner_zero_right, neg_zero] using hdown i hi
   · refine clauses_four (p := fun i => x (fifth1235Rim i)) (lexClause_of_frontOf hv hf)
       (lexClause_of_notM ?_)
     exact fun hm => h ⟨hm.1, hm.2.2.1, hm.2.1⟩
@@ -252,7 +337,7 @@ private theorem fifth1235_determinant (N : NF29 x) :
 /-- A convex combination of vertices 1 and 3 contradicts failure in the
 fifth-edge depth for every weakly obtuse corner metric. -/
 theorem lexAny_of_chamberFifth1235 (N : NF29 x) (hOB : OB6 x) (ha : N.a2 < 0)
-    (hc : ChamberFifth1235 N)
+    (hc : ChamberFifth1235Tilt N)
     (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
     (hcmp : ChamberFifth1235Comparison N) :
     LexAny29 (s0x_fac29 N.facets) := by
