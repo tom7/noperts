@@ -488,6 +488,7 @@ import Minimality.Type24OffOB1SpineA5s
 import Minimality.Type24OffOB1GLc
 import Minimality.Type24OffOB1K0VmAC
 import Minimality.Type24OffOB1K0W
+import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1R25bbK23
 import Minimality.Type24OffOB1SpineA5t
 import Minimality.Type24OffOB1SpineA5u
@@ -6505,3 +6506,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- B1T X2 tie closer XX2 (x2_tx2) (Type24OffOB1X2TX2)
 #assert_standard_axioms Minimality.T24.OSpec.x2_tx2
+
+-- V_BC cell closer (Carbon A125) (Type24OffOB1K0VBC)
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc_gt
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc_lt
