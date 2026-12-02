@@ -6617,3 +6617,36 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra2_P23b
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra2_QP
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra2_P23a_w
+
+-- General (_g) right-angle closers: unused hypotheses dropped, DK <= 0
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_c34_V1gt_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_c34_V1tie_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_012567_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_01567_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_0157_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_02567_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_0567_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_057_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_1567_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_157_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_567_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_57_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_67_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra2_QP_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra3_V2a_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra3_V2b_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_tcb_gt1_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_tcb_le1_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vacstar_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vacstar_nokJ_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vacstar_w_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc5_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc5_gt_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc5_lt_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc5_nokJ_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc_gt_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc_lt_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vmAC_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_W_g
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Wtie_g
