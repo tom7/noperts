@@ -131,6 +131,75 @@ def StrictGramSigns (r : Fin 6 → ℝ) : Prop :=
 def GramSlackSigns (r : Fin 6 → ℝ) : Prop :=
   (∀ j ∈ ({0, 1, 2} : Finset (Fin 6)), 0 ≤ r j) ∧ r 3 ≤ 0 ∧ r 4 ≤ 0 ∧ r 5 ≤ 0
 
+/-- Every strict Gram sign vector reaches a negative diagonal unit
+after adding signed slack and scaling by a positive number. -/
+theorem strictGramSigns_iff_slack (r : Fin 6 → ℝ) :
+    StrictGramSigns r ↔
+      ∃ d ∈ ({0, 1, 2} : Finset (Fin 6)), ∃ a : ℝ, 0 < a ∧
+        ∃ s : Fin 6 → ℝ, GramSlackSigns s ∧
+          r + s = (fun j => if j = d then -a else 0) := by
+  classical
+  have hdis (j d : Fin 6) (hj : j = 3 ∨ j = 4 ∨ j = 5)
+      (hd : d ∈ ({0, 1, 2} : Finset (Fin 6))) : j ≠ d :=
+    (by decide : ∀ j d : Fin 6, (j = 3 ∨ j = 4 ∨ j = 5) →
+      d ∈ ({0, 1, 2} : Finset (Fin 6)) → j ≠ d) j d hj hd
+  constructor
+  · rintro ⟨hr, ⟨d, hd, hneg⟩, h3, h4, h5⟩
+    let s : Fin 6 → ℝ := fun j => if j = d then 0 else -r j
+    refine ⟨d, hd, -r d, neg_pos.mpr hneg, s, ⟨?_, ?_, ?_, ?_⟩, ?_⟩
+    · intro j hj
+      by_cases he : j = d
+      · simp [s, he]
+      · simpa [s, he] using hr j hj
+    · simpa [s, hdis 3 d (by decide) hd] using h3
+    · simpa [s, hdis 4 d (by decide) hd] using h4
+    · simpa [s, hdis 5 d (by decide) hd] using h5
+    · ext j
+      by_cases he : j = d
+      · simp [s, he]
+      · simp [s, he]
+  · rintro ⟨d, hd, a, ha, s, ⟨hs, h3, h4, h5⟩, he⟩
+    have hcoord (j : Fin 6) : r j + s j = if j = d then -a else 0 :=
+      congrFun he j
+    have hmix (j : Fin 6) (hj : j = 3 ∨ j = 4 ∨ j = 5) (hjs : s j ≤ 0) :
+        0 ≤ r j := by
+      have h := hcoord j
+      rw [ite_eq_right (hdis j d hj hd)] at h
+      linarith only [h, hjs]
+    refine ⟨?_, ⟨d, hd, ?_⟩, hmix 3 (by decide) h3, hmix 4 (by decide) h4,
+      hmix 5 (by decide) h5⟩
+    · intro j hj
+      have h := hcoord j
+      have hj' := hs j hj
+      by_cases hh : j = d
+      · rw [ite_eq_left hh] at h
+        linarith only [h, ha, hj']
+      · rw [ite_eq_right hh] at h
+        linarith only [h, hj']
+    · have h := hcoord d
+      rw [ite_eq_left rfl] at h
+      linarith only [h, ha, hs d hd]
+
+/-- The six fixed columns generate all allowed slack vectors. -/
+theorem gramSlackSigns_eq_columns (s : Fin 6 → ℝ) (hs : GramSlackSigns s) :
+    ∃ w : Fin 6 → ℝ, (∀ i, 0 ≤ w i) ∧
+      s = ∑ i, w i • (fun j : Fin 6 => if i = j then (if i.val < 3 then 1 else -1) else 0) := by
+  classical
+  let w : Fin 6 → ℝ := fun i => if i.val < 3 then s i else -s i
+  refine ⟨w, ?_, ?_⟩
+  · intro i
+    fin_cases i
+    · simpa [w] using hs.1 0 (by decide)
+    · simpa [w] using hs.1 1 (by decide)
+    · simpa [w] using hs.1 2 (by decide)
+    · simpa [w] using hs.2.1
+    · simpa [w] using hs.2.2.1
+    · simpa [w] using hs.2.2.2
+  · ext j
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero,
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    by_cases h : j.val < 3 <;> simp [w, h]
+
 /-- A determinant test for a fixed choice of six depth and slack columns.
 Multiplying the Cramer numerators by the determinant avoids division
 and works for either orientation. -/
@@ -180,36 +249,16 @@ theorem strictGramSigns_of_cramer (row : Fin 6 → Fin 6 → ℝ) (depth : Fin 6
       obtain ⟨_, h3, h4, h5⟩ := hslack i hi
       rcases hj with rfl | rfl | rfl <;> assumption
     · simp [z, hi]
-  have hv (j : Fin 6) : (∑ i, w i • row i) j = ∑ i, w i * row i j := by
-    simp [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-  have hp : 0 < A.det ^ 2 := sq_pos_of_ne_zero hdet
-  have hmix (j : Fin 6) (hj : j = 3 ∨ j = 4 ∨ j = 5) :
-      0 ≤ (∑ i, w i • row i) j := by
-    rw [hv]
-    have hm' := hm j hj
-    have h := he j
-    have hdisjoint : ∀ j d : Fin 6, (j = 3 ∨ j = 4 ∨ j = 5) →
-        d ∈ ({0, 1, 2} : Finset (Fin 6)) → j ≠ d := by decide
-    have hne := hdisjoint j d hj hd
-    simp [target, hne] at h
-    linarith
-  refine ⟨w, hw, fun i hi => by simp [w, hi], ?_, ?_, hmix 3 (by decide),
-    hmix 4 (by decide), hmix 5 (by decide)⟩
-  · intro j hj
-    rw [hv]
-    have h := he j
-    have hl' := hl j hj
-    by_cases hjd : j = d
-    · subst j
-      simp [target] at h
-      linarith
-    · simp [target, hjd] at h
-      linarith
-  · refine ⟨d, hd, ?_⟩
-    rw [hv]
-    have h := he d
-    simp [target] at h
-    linarith [hl d hd]
+  refine ⟨w, hw, fun i hi => by simp [w, hi], (strictGramSigns_iff_slack _).2 ?_⟩
+  refine ⟨d, hd, A.det ^ 2, sq_pos_of_ne_zero hdet, ∑ i, z i • slack i, ?_, ?_⟩
+  · simpa only [GramSlackSigns, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using
+      (show (∀ j ∈ ({0, 1, 2} : Finset (Fin 6)), 0 ≤ ∑ i, z i * slack i j) ∧
+        (∑ i, z i * slack i 3) ≤ 0 ∧ (∑ i, z i * slack i 4) ≤ 0 ∧
+        (∑ i, z i * slack i 5) ≤ 0 from ⟨hl, hm 3 (by decide), hm 4 (by decide), hm 5 (by decide)⟩)
+  · ext j
+    simp only [Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    rw [he j]
+    by_cases hj : j = d <;> simp [target, hj]
 
 /-- A Gram sign certificate can be replayed using at most seven rows.
 The chosen indices can depend on the certificate. -/
