@@ -102,7 +102,7 @@ theorem x10_kappa (F : S0xFac 9 s0x_S24 x) (hT : ⟪x 1 - x 0, x 6 - x 2⟫ = 0)
   have hBC : 0 < oblX2 x 5 + oblX6 x 5 := by linarith
   have hCn : 0 < oblX6 x 5 * (⟪x 6, x 6 - x 2⟫ - ⟪x 2, x 6 - x 2⟫) := mul_pos hC hn
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith [mul_nonneg hBC.le hc]
 
 theorem x10_rim1 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hTie : Q45TieLocusB1 x) :
@@ -115,7 +115,7 @@ theorem x10_rim1 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hTie : Q45TieLocu
   rw [hc'] at hc
   linarith [hTie.1, hTie.2]
 
-theorem x10_rim2 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hTie : Q45TieLocusB1 x) :
+theorem x10_rim2 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) :
     CmpRel .neg ⟪x 4, x 0 - x 5⟫ ⟪x 0, x 0 - x 5⟫ := by
   have hc := sp4_c_pos F hnH
   have hc' := x10_isl x 4 0 (x 5 - x 0)
@@ -123,7 +123,7 @@ theorem x10_rim2 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hTie : Q45TieLocu
   simp only [CmpRel]
   rw [hz, inner_neg_right, inner_neg_right]
   rw [hc'] at hc
-  linarith [hTie.1, hTie.2]
+  linarith
 
 theorem x10_rim3 (hTie : Q45TieLocusB1 x) :
     CmpRel .zero ⟪x 6, x 0 - x 5⟫ ⟪x 2, x 0 - x 5⟫ := by
@@ -144,15 +144,11 @@ theorem x10_rim4 (hTie : Q45TieLocusB1 x) (kap : ⟪x 6 - x 2, x 2 - x 0⟫ < 0)
   simp only [CmpRel]
   linarith [k0, k1, f, kap]
 
-theorem x2_t10 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hO : ¬ H24K.SAT.OB1 x) (hC : CbarIn x)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
-    (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
-    (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5)
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hR : ResB1T x s) (hX : F.f 3 (x 2) ≤ F.f 3 (x 6))
-    (hT : ⟪x 1 - x 0, x 6 - x 2⟫ = 0) : Gen.LexAny F := by
+/-- Closer `x2_t10` (tie view, `oblX0 x 5 >= 1`): needs `F`, `hd`, `hR`, `hT`, `h5` only. -/
+theorem x2_t10 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+    (h5 : 1 ≤ oblX0 x 5)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hR : ResB1T x s) (hT : ⟪x 1 - x 0, x 6 - x 2⟫ = 0) : Gen.LexAny F := by
   have hTie : Q45TieLocusB1 x := hR.2.2.2.2
   have hnH : ¬ HlexB1 x := hR.2.2.2.1
   have hs1 : s < 1 := hR.2.1
@@ -160,7 +156,7 @@ theorem x2_t10 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hO : ¬ H24K.SAT.OB1 x) (hC
   have hrf : RimFacts F ![Lev.pair 0 5, Lev.pair 2 5, Lev.pair 3 5] ![0, 0, 0]
       [[(2, 0, 0, .neg)], [(4, 0, 0, .neg)], [(6, 2, 0, .zero)], [(6, 2, 1, .neg)]] := by
     unfold RimFacts CnfP AllP AnyP
-    exact ⟨x10_rim1 F hnH hTie, x10_rim2 F hnH hTie, x10_rim3 hTie, x10_rim4 hTie hkap⟩
+    exact ⟨x10_rim1 F hnH hTie, x10_rim2 F hnH, x10_rim3 hTie, x10_rim4 hTie hkap⟩
   have hlf : LexFacFacts F ![Lev.pair 0 5, Lev.pair 2 5, Lev.pair 3 5] ![0, 0, 0] [] := by
     unfold LexFacFacts AllP
     trivial

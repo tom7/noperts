@@ -69,15 +69,11 @@ theorem x60_f8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   rw [F.inner_sub 8 0 5]
   linarith
 
-theorem x2_t60 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hO : ¬ H24K.SAT.OB1 x) (hC : CbarIn x)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
-    (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
-    (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5)
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hR : ResB1T x s) (hX : F.f 3 (x 2) ≤ F.f 3 (x 6))
-    (hT : ⟪x 6 - x 0, x 6 - x 2⟫ = 0) : Gen.LexAny F := by
+/-- Closer `x2_t60` (tie view, `oblX0 x 5 >= 1`): needs `F`, `hd`, `ht`, `hR`, `hT`, `h5` only. -/
+theorem x2_t60 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+    (h5 : 1 ≤ oblX0 x 5)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
+    (hR : ResB1T x s) (hT : ⟪x 6 - x 0, x 6 - x 2⟫ = 0) : Gen.LexAny F := by
   have hs1 : s < 1 := hR.2.1
   have hnH : ¬ HlexB1 x := hR.2.2.2.1
   have hTie : Q45TieLocusB1 x := hR.2.2.2.2
