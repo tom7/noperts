@@ -498,6 +498,7 @@ import Minimality.Type24OffOB1J0LetB
 import Minimality.Type24OffOB1J0LetA
 import Minimality.Type24OffOB1J0LetE
 import Minimality.Type24OffOB1J0AsmId
+import Minimality.Type24OffOB1J0AsmII
 import Minimality.Type24OffOB1SpineA5r
 import Minimality.Type24OffOB1R25bbM
 import Minimality.Type24OffOB1T26R
@@ -6783,3 +6784,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0asm_E_neg
 #assert_standard_axioms Minimality.T24.OSpec.j0asm_band
 #assert_standard_axioms Minimality.T24.OSpec.j0asm_cor
+
+-- J0 regime II case tree (Type24OffOB1J0AsmII)
+#assert_standard_axioms Minimality.T24.OSpec.j0asm_II
