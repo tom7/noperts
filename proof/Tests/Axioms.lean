@@ -483,6 +483,7 @@ import Minimality.Type24OffOB1SpineA5p
 import Minimality.Type24OffOB1R25bbB57
 import Minimality.Type24OffOB1B1TX2c
 import Minimality.Type24OffOB1SpineA5q
+import Minimality.Type24OffOB1J0LetD
 import Minimality.Type24OffOB1J0LetC
 import Minimality.Type24OffOB1J0LetB
 import Minimality.Type24OffOB1J0LetA
@@ -6687,3 +6688,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.a132_VN7A
 #assert_standard_axioms Minimality.T24.OSpec.a132_EAm
 #assert_standard_axioms Minimality.T24.OSpec.a132_bg
+
+-- J0 extended letters W, L_AC (Carbon A132) (Type24OffOB1J0LetD)
+#assert_standard_axioms Minimality.T24.OSpec.a132_W_t1
+#assert_standard_axioms Minimality.T24.OSpec.a132_LAC_A
+#assert_standard_axioms Minimality.T24.OSpec.a132_LAC_C
