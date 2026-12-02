@@ -233,7 +233,10 @@ theorem type29_rupert_or_holeR27 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (h
 /-- Failure on the fifth-edge quadrilateral forces both depth rows.
 The four-view certificate can then rule out all five 02465 cones. -/
 def ChamberCapFiveResidual (N : NF29 x) : Prop :=
-  ChamberCapFiveQuad N →
+  1 < N.t →
+    (1 - N.t) * N.P4 < N.s * N.P5 →
+    (1 - N.t) * N.dG < N.s * N.dG4 →
+    N.D234 ≤ N.del2 →
     (⟪x 3, x 5 - x 6⟫ ≤ ⟪x 2, x 5 - x 6⟫ ∧
       ⟪x 4, x 5 - x 6⟫ ≤ ⟪x 2, x 5 - x 6⟫) ∧
     (GramCutoffCell N → FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x) →
@@ -245,7 +248,8 @@ def Hole29R28 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
 
 private theorem capFiveResidual_of_holeR23 (N : NF29 x) (h : Hole29R23 x N) (hOB : OB6 x) :
     ChamberCapFiveResidual N := by
-  intro hcap
+  intro ht hu hw hs
+  have hcap := (chamberCapFiveQuad_iff N).mpr ⟨ht, hu, hw, hs⟩
   have hn := notLex_of_holeR23 N h
   exact ⟨chamberCapFive_depths_of_not_lexAny N hcap hn, fun hc hf hb h234 hs =>
     hn (lexAny_of_chamber234CapFiveCover N hOB hc hf hb h234 hcap hs)⟩
@@ -282,8 +286,9 @@ private theorem qHeightResidual_of_obstructions (N : NF29 x) (hOB : OB6 x)
 /-- In the fifth-edge 1235 region both the single-view comparison and
 all certificates combining its backup cones must fail. -/
 def ChamberFifth1235Residual (N : NF29 x) : Prop :=
-  N.a2 < 0 → ChamberFifth1235 N →
-    N.s * (1 - N.h2) ≤ NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t →
+  N.a2 < 0 → N.t < 1 →
+    (1 - N.t) * N.P4 < N.s * N.P5 →
+    (1 - N.t) * N.dG < N.s * N.dG4 →
     ¬ ChamberFifth1235Comparison N ∧ ¬ ChamberFifthPentagonCover N
 
 /-- The chamber in the canonical K1a labeling. The established restrictions
@@ -312,12 +317,16 @@ private theorem rupert_or_chamber29Remaining (N : NF29 x)
     apply hR
     simpa only [image_sigma29] using
       Gen.lexAny_isRupert _ N.sigma.inj (lexAny_of_chamberPencilPair N.sigma (sigma_OB hOB) hc)
-  · intro ha hc hp
+  · intro ha ht hu hw
+    have hc := (chamberFifth1235_iff N).mpr ⟨ht, hu, hw⟩
+    have hp := (fifth1235_front_bound N ha ht).le
     exact ⟨fun hcmp => hR (Gen.lexAny_isRupert _ N.inj
         (lexAny_of_chamberFifth1235 N hOB ha hc hp hcmp)),
       fun hb => hR (Gen.lexAny_isRupert _ N.inj
         (lexAny_of_chamberFifthPentagonCover N hOB ha hc hp hb))⟩
-  · intro ha hc hp
+  · intro ha ht hu hw
+    have hc := (chamberFifth1235_iff N.sigma).mpr ⟨ht, hu, hw⟩
+    have hp := (fifth1235_front_bound N.sigma ha ht).le
     refine ⟨?_, ?_⟩
     · intro hcmp
       apply hR

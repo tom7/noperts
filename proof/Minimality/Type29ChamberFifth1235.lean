@@ -22,6 +22,125 @@ def ChamberFifth1235 (N : NF29 x) : Prop :=
   (∀ i ∈ ({0, 1, 2, 3} : Finset (Fin 9)), 0 < ⟪F.N i, v⟫) ∧
   (∀ i ∈ ({4, 6} : Finset (Fin 9)), ⟪F.N i, v⟫ < 0)
 
+private theorem fifthEdge_facing (N : NF29 x) :
+    let F := s0x_fac29 N.facets
+    let v := x 5 - x 6
+    (0 < ⟪F.N 0, v⟫ ↔ (1 - N.t) * N.P4 < N.s * N.P5) ∧
+    (0 < ⟪F.N 1, v⟫) ∧
+    (0 < ⟪F.N 2, v⟫ ↔ (1 - N.t) * N.dG < N.s * N.dG4) ∧
+    (0 < ⟪F.N 3, v⟫) ∧
+    (⟪F.N 4, v⟫ < 0 ↔ N.t < 1) ∧
+    (0 < ⟪F.N 4, v⟫ ↔ 1 < N.t) ∧
+    (⟪F.N 6, v⟫ ≤ 0 ↔ N.D234 ≤ N.del2) ∧
+    (N.t < 1 → ⟪F.N 6, v⟫ < 0) := by
+  let F := s0x_fac29 N.facets
+  let v := x 5 - x 6
+  have hD : 0 < N.D ^ 2 := sq_pos_of_ne_zero N.hD
+  have h0 : ⟪F.N 0, v⟫ = (N.s * N.P5 - (1 - N.t) * N.P4) * N.D ^ 2 := by
+    rw [← F.hN]
+    change N.f012.f (x 5) - N.f012.f (x 6) = _
+    dsimp only [f012, Face16.ofPoly, P4, P5]
+    nf29_simp N
+    simp only [det3c, NF29.D]
+    ring
+  have h2 : ⟪F.N 2, v⟫ = (N.s * N.dG4 - (1 - N.t) * N.dG) * N.D ^ 2 := by
+    rw [← F.hN]
+    change N.f023.f (x 5) - N.f023.f (x 6) = _
+    dsimp only [f023, Face16.ofPoly, dG4, dG]
+    nf29_simp N
+    simp only [det3c, NF29.D]
+    ring
+  have h4 : ⟪F.N 4, v⟫ = ((N.t - 1) * N.h2) * N.D ^ 2 := by
+    rw [← F.hN]
+    change N.f124.f (x 5) - N.f124.f (x 6) = _
+    dsimp only [f124, Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c, NF29.D]
+    ring
+  have h6 : ⟪F.N 6, v⟫ = ((N.t - 1) * N.del2 + (N.s + N.t - 1) * N.b2) * N.D ^ 2 := by
+    rw [← F.hN]
+    change N.f234.f (x 5) - N.f234.f (x 6) = _
+    dsimp only [f234, Face16.ofPoly, del2]
+    nf29_simp N
+    simp only [det3c, NF29.D]
+    ring
+  have ha (i : Fin 9) (hi : 5 ∈ s0x_S29 i) (hj : 6 ∉ s0x_S29 i) :
+      0 < ⟪F.N i, v⟫ := by
+    rw [← F.hN, F.zero i 5 hi, zero_sub, neg_pos]
+    exact F.neg i 6 hj
+  change (0 < ⟪F.N 0, v⟫ ↔ _) ∧ _ ∧ (0 < ⟪F.N 2, v⟫ ↔ _) ∧ _ ∧
+    (⟪F.N 4, v⟫ < 0 ↔ _) ∧ (0 < ⟪F.N 4, v⟫ ↔ _) ∧
+    (⟪F.N 6, v⟫ ≤ 0 ↔ _) ∧ (_ → ⟪F.N 6, v⟫ < 0)
+  rw [h0, h2, h4, h6]
+  refine ⟨?_, ha 1 (by decide) (by decide), ?_, ha 3 (by decide) (by decide), ?_, ?_, ?_, ?_⟩
+  · rw [mul_pos_iff_of_pos_right hD, sub_pos]
+  · rw [mul_pos_iff_of_pos_right hD, sub_pos]
+  · constructor
+    · intro h
+      exact sub_neg.mp (neg_of_mul_neg_left (neg_of_mul_neg_left h hD.le) N.hh2.le)
+    · intro h
+      exact mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (sub_neg.mpr h) N.hh2) hD
+  · rw [mul_pos_iff_of_pos_right hD, mul_pos_iff_of_pos_right N.hh2, sub_pos]
+  · have he : (N.t - 1) * N.del2 + (N.s + N.t - 1) * N.b2 = N.D234 - N.del2 := by
+      dsimp only [del2, D234]
+      ring
+    rw [he]
+    constructor
+    · intro h
+      exact sub_nonpos.mp (nonpos_of_mul_nonpos_left h hD)
+    · intro h
+      exact mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr h) hD.le
+  · intro ht
+    have hd : 0 < N.del2 := by dsimp [NF29.del2]; linarith [N.t345_2]
+    exact mul_neg_of_neg_of_pos
+      (add_neg (mul_neg_of_neg_of_pos (sub_neg.mpr ht) hd)
+        (mul_neg_of_pos_of_neg (sub_pos.mpr N.hst) N.hb2)) hD
+
+/-- On the side `t < 1` only two further affine facing inequalities
+determine whether the fifth corner edge exposes the 1235 rim. -/
+theorem chamberFifth1235_iff (N : NF29 x) :
+    ChamberFifth1235 N ↔ N.t < 1 ∧
+      (1 - N.t) * N.P4 < N.s * N.P5 ∧
+      (1 - N.t) * N.dG < N.s * N.dG4 := by
+  obtain ⟨h0, h1, h2, h3, h4, _, _, h6⟩ := fifthEdge_facing N
+  constructor
+  · intro hc
+    exact ⟨h4.mp (hc.2 4 (by decide)), h0.mp (hc.1 0 (by decide)), h2.mp (hc.1 2 (by decide))⟩
+  · rintro ⟨ht, hu, hw⟩
+    refine ⟨?_, ?_⟩
+    · intro i hi
+      simp only [mem_insert, mem_singleton] at hi
+      rcases hi with rfl | rfl | rfl | rfl
+      exacts [h0.mpr hu, h1, h2.mpr hw, h3]
+    · intro i hi
+      simp only [mem_insert, mem_singleton] at hi
+      rcases hi with rfl | rfl
+      exacts [h4.mpr ht, h6 ht]
+
+/-- The 2364 tilt is the companion fifth-edge region on `1 < t`.
+The last inequality permits equality at the facet 234 wall. -/
+theorem chamberCapFiveQuad_iff (N : NF29 x) :
+    ChamberCapFiveQuad N ↔ 1 < N.t ∧
+      (1 - N.t) * N.P4 < N.s * N.P5 ∧
+      (1 - N.t) * N.dG < N.s * N.dG4 ∧ N.D234 ≤ N.del2 := by
+  obtain ⟨h0, h1, h2, h3, _, h4, h6, _⟩ := fifthEdge_facing N
+  constructor
+  · intro hc
+    exact ⟨h4.mp (hc.1 4 (by decide)), h0.mp (hc.1 0 (by decide)),
+      h2.mp (hc.1 2 (by decide)), h6.mp hc.2⟩
+  · rintro ⟨ht, hu, hw, hs⟩
+    refine ⟨?_, h6.mpr hs⟩
+    intro i hi
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl | rfl
+    exacts [h0.mpr hu, h1, h2.mpr hw, h3, h4.mpr ht]
+
+theorem fifth1235_front_bound (N : NF29 x) (ha : N.a2 < 0) (ht : N.t < 1) :
+    N.s * (1 - N.h2) < P2_sp N.a2 N.b2 N.h2 N.s N.t := by
+  dsimp only [P2_sp]
+  nlinarith only [mul_pos (neg_pos.mpr ha) (sub_pos.mpr ht),
+    mul_pos (neg_pos.mpr N.hb2) N.hs]
+
 private theorem fifth1235_p_pos (N : NF29 x) : 0 < P2_sp N.a2 N.b2 N.h2 N.s N.t := by
   have hS : 0 < S_sp N.s N.t := sub_pos.mpr N.hst
   let F := s0x_fac29 N.facets
