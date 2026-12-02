@@ -494,6 +494,7 @@ import Minimality.Type24OffOB1J0LetD
 import Minimality.Type24OffOB1J0LetC
 import Minimality.Type24OffOB1J0LetB
 import Minimality.Type24OffOB1J0LetA
+import Minimality.Type24OffOB1J0LetE
 import Minimality.Type24OffOB1SpineA5r
 import Minimality.Type24OffOB1R25bbM
 import Minimality.Type24OffOB1T26R
@@ -6746,3 +6747,12 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- OB1 VE8 T7b shape facts (Type24OB1VE8T7B)
 #assert_standard_axioms Minimality.T24.Cell.ve8_v3_cone
 #assert_standard_axioms Minimality.T24.Cell.ve8_twin_piece_of_end
+
+-- J0 letters D23 / D36 / D06 / D03 (A133) (Type24OffOB1J0LetE)
+#assert_standard_axioms Minimality.T24.OSpec.a133_D23m
+#assert_standard_axioms Minimality.T24.OSpec.a133_D23p
+#assert_standard_axioms Minimality.T24.OSpec.a133_D36p
+#assert_standard_axioms Minimality.T24.OSpec.a133_D36m
+#assert_standard_axioms Minimality.T24.OSpec.a133_D06m
+#assert_standard_axioms Minimality.T24.OSpec.a133_D03m
+#assert_standard_axioms Minimality.T24.OSpec.a133_D03p
