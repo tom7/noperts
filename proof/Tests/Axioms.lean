@@ -518,6 +518,7 @@ import Minimality.Type24CorePieces32
 import Minimality.Type24OffOB1SpineWall
 import Minimality.Type24OffOB1All26
 import Minimality.Type24CorePieces33
+import Minimality.Type24CorePieces34
 import Minimality.Type24OB1HS
 import Minimality.Type24OffOB1Res26
 import Minimality.Type24OffOB1CbarF7
@@ -6471,3 +6472,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- V_-AC region closer and the empty 4:063 cell (Carbon A123) (Type24OffOB1K0VmAC)
 #assert_standard_axioms Minimality.T24.OSpec.vm_bonus
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vmAC
+
+-- Task HT / HT2: OB1UF4TieX (Type24CorePieces34)
+#assert_standard_axioms Minimality.T24.Cell.ht_witness
+#assert_standard_axioms Minimality.T24.Cell.ht_branch0_triplePt
+#assert_standard_axioms Minimality.T24.Cell.ht_branch0_no_persist_all
+#assert_standard_axioms Minimality.T24.Cell.ht_branch0_persist_35_of_z6_lt_z0
+#assert_standard_axioms Minimality.T24.Cell.ht_branch0_persist_35_of_not_persist_06
+#assert_standard_axioms Minimality.T24.Cell.ht_branch1_06_nonpersist
+#assert_standard_axioms Minimality.T24.Cell.ht_twin_not_wallE_A2_t7_of_c3_lt_one
+#assert_standard_axioms Minimality.T24.Cell.ht_twin_not_wallE_A2_t7_of_one_le_c3
+#assert_standard_axioms Minimality.T24.Cell.ht_twin_closeX_of_persist_06
