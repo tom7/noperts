@@ -527,6 +527,7 @@ import Minimality.Type24OffOB1All28
 import Minimality.Type24OffOB1K0Main
 import Minimality.Type24OffOB1K0Decomp
 import Minimality.Type24OffOB1K0Branch2a
+import Minimality.Type24OffOB1K0Chords
 
 /-!
 # The headline theorems use only the standard axioms
@@ -6391,3 +6392,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- K0MAIN part 2 (12-01): Branch 2a of the K0 closer on chord 62 (Type24OffOB1K0Branch2a)
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v4603_2a_view
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v4603_2a62'
+
+-- K0MAIN part 3 (12-01): Branch 2a on chords 65, 42 (Type24OffOB1K0Chords)
+#assert_standard_axioms Minimality.T24.OSpec.k0p3_dec
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v4603_2a_dec
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v4603_2a65
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_v4603_2a42
