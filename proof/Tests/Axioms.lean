@@ -5,6 +5,7 @@ import SnubDodecahedron
 import SnubCube
 import Nopert231
 import Minimality
+import Minimality.Type24OffOB1Res28
 import Minimality.Arc016Witness
 import Minimality.PSVCPairAux
 import Minimality.TwoRayDiag
@@ -6359,3 +6360,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.all28_q45_of_all27
 #assert_standard_axioms Minimality.T24.OSpec.openSpecialAll28_iff_All27
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All28
+
+-- RES28 (12-01): reduced dispatcher over Q45ResWAll28 (no ResB2V, ResC2V)
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all28
