@@ -522,6 +522,7 @@ import Minimality.Type24OffOB1J0RAId
 import Minimality.Type24OffOB1K0C34
 import Minimality.Type24OffOB1K0QB
 import Minimality.Type24OffOB1K0TC
+import Minimality.Type24OffOB1K0TieS
 import Minimality.Type24OffOB1K0QC
 import Minimality.Type24OffOB1K0QA
 import Minimality.Type24OffOB1K0RA2
@@ -6809,3 +6810,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0asm3_tbe
 #assert_standard_axioms Minimality.T24.OSpec.j0asm3_n2
 #assert_standard_axioms Minimality.T24.OSpec.j0asm3_n6
+
+-- K0 tie letters (S2, S1a, S1b) (Type24OffOB1K0TieS)
+#assert_standard_axioms Minimality.T24.OSpec.k0tie_S2
+#assert_standard_axioms Minimality.T24.OSpec.k0tie_f7
+#assert_standard_axioms Minimality.T24.OSpec.k0tie_z
+#assert_standard_axioms Minimality.T24.OSpec.k0tie_S1a
+#assert_standard_axioms Minimality.T24.OSpec.k0tie_S1b
