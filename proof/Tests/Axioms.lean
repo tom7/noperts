@@ -48,6 +48,7 @@ import Minimality.Type24TieLex
 import Minimality.Type24TieSigma
 import Minimality.M4iType24
 import Minimality.Type24Regions
+import Minimality.Type24OffOB1K0AsmId
 import Minimality.Type24A1Bridge
 import Minimality.M4jType24
 import Minimality.Type24A1Frame
@@ -6697,3 +6698,13 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- OB1 VE8 T7a: phi4(v3) > 0 from h4 < h0 (Type24OB1VE8T7)
 #assert_standard_axioms Minimality.T24.Cell.ve8_N4_v3_pos
+
+-- K0OpenRAr assembly identities (Type24OffOB1K0AsmId)
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_be_t1
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_be_tlt1
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_ord_W
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_ord_V
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_ord_U
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_h7_iff
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_k7_id
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_k7_nonneg
