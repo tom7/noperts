@@ -492,6 +492,7 @@ import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1K0VS
 import Minimality.Type24OffOB1K0QDefs
+import Minimality.Type24OffOB1J0RAId
 import Minimality.Type24OffOB1K0C34
 import Minimality.Type24OffOB1K0QB
 import Minimality.Type24OffOB1K0TC
@@ -6569,3 +6570,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- c3 = c4 = 1 corner closers (edge-(3,6) view) (Type24OffOB1K0C34)
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_c34_V1gt
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_c34_V1tie
+
+-- J0 RA tie identities (D3, D4b) (Type24OffOB1J0RAId)
+#assert_standard_axioms Minimality.T24.OSpec.d3_v2zero_p25_nonpos
+#assert_standard_axioms Minimality.T24.OSpec.d4b_one_lt_t
