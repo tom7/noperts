@@ -73,7 +73,7 @@ theorem v4063_fA7 (F : S0xFac 9 s0x_S24 x) (h7 : F.f 7 (x 4) < F.f 7 (x 0)) :
 
 theorem v4063_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) :
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t) :
     LexLt3 (lexZ F ![.pair 0 4, .pair 6 4, .pair 3 4] (![0, 0, 0] : Fin 3 → ℝ³) 3)
       (lexZ F ![.pair 0 4, .pair 6 4, .pair 3 4] (![0, 0, 0] : Fin 3 → ℝ³) 6) ∧
     LexLt3 (lexZ F ![.pair 0 4, .pair 6 4, .pair 3 4] (![0, 0, 0] : Fin 3 → ℝ³) 6)
@@ -132,10 +132,10 @@ theorem v4063_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 
 def v4063Rim : ZMod 4 → Fin 7 := ![0, 6, 3, 5]
 
-theorem lexAny_of_v4063_ra (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+theorem lexAny_of_v4063_ra (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t)
     (hst : 1 < s + t) (h4 : 1 < oblX0 x 4) (ht1 : 1 < t) (h7 : F.f 7 (x 4) < F.f 7 (x 0)) : Gen.LexAny F := by
-  obtain ⟨l36, l60, l65⟩ := v4063_lex F hc hRA hdec hs ht hst
+  obtain ⟨l36, l60, l65⟩ := v4063_lex F hc hRA hdec ht hst
   exact lexAny_of_view F ![.pair 0 4, .pair 6 4, .pair 3 4] ![0, 0, 0]
     v4063Rim ({0, 1, 2, 5, 6, 7} : Finset (Fin 9)) ({3, 4, 8} : Finset (Fin 9))
     [(5, 0, .pos), (6, 0, .pos), (7, 0, .pos)]

@@ -138,7 +138,7 @@ theorem m7_rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
   have hWpos : 0 < ⟪x 3 - x 5, x 5 - x 4⟫ := by rw [inner_sub_left]; linarith
   have hB : ⟪x 0 - x 4, x 5 - x 4⟫ < 0 := by
     by_contra hB0
-    push_neg at hB0
+    push Not at hB0
     nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ s + t - 1) hB0, mul_nonneg (sub_nonneg.2 ht1.le) hL.le]
   have hQ' : ⟪(x 5 - x 4) - (x 0 - x 4), (x 5 - x 4) - (x 0 - x 4)⟫
       = ⟪x 5 - x 4, x 5 - x 4⟫ - 2 * ⟪x 0 - x 4, x 5 - x 4⟫ + ⟪x 0 - x 4, x 0 - x 4⟫ := by
@@ -153,7 +153,7 @@ theorem m7_rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
     have hpos : 0 < (1 + s - t) * (⟪x 0 - x 4, x 0 - x 4⟫ - ⟪x 0 - x 4, x 5 - x 4⟫) := by
       rw [e1]; nlinarith [mul_pos hs hA, mul_nonneg (sub_nonneg.2 ht1.le) hQ]
     by_contra hc
-    push_neg at hc
+    push Not at hc
     nlinarith [mul_nonneg hp.le (neg_nonneg.2 hc)]
   -- decomposition inner products with a = x 0 - x 4
   have n3a : ⟪F.N 3, x 0 - x 4⟫ = 0 := by
@@ -168,11 +168,11 @@ theorem m7_rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
   rw [n3a, mul_zero, add_zero, cB] at c2
   have hD6 : ⟪x 6 - x 4, x 0 - x 4⟫ < 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     nlinarith [mul_nonneg (mul_pos hn hNN).le h, mul_neg_of_pos_of_neg (mul_pos hT6 hNN) hB]
   have hD2 : ⟪x 2 - x 4, x 0 - x 4⟫ - ⟪x 0 - x 4, x 5 - x 4⟫ < 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     nlinarith [mul_nonneg (mul_pos hn hNN).le h, mul_neg_of_pos_of_neg (mul_pos (sub_pos.2 hT2) hNN) hB]
   have hz6 : 0 < ⟪x 0 - x 6, x 0 - x 4⟫ := by
     rw [show x 0 - x 6 = (x 0 - x 4) - (x 6 - x 4) by abel, inner_sub_left]
@@ -190,7 +190,7 @@ theorem m7_rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
 theorem lexAny_of_v4036_tiegap (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hI : K0RegI F) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
     (ht : 0 < t) (hst : 1 < s + t) (h4 : 1 < oblX0 x 4)
-    (hD : k0DK x = 0) (ht1 : t < 1) (hw3 : ⟪x 5, x 5 - x 4⟫ < ⟪x 3, x 5 - x 4⟫) : Gen.LexAny F := by
+    (ht1 : t < 1) (hw3 : ⟪x 5, x 5 - x 4⟫ < ⟪x 3, x 5 - x 4⟫) : Gen.LexAny F := by
   obtain ⟨r1, r2, r3⟩ := m7_rim F hkJ hI hdec hs hst ht1 hw3
   have f5 := m7_fac5 F h4
   have f6 := m7_fac6 F hdec hs ht1

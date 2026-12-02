@@ -42,8 +42,8 @@ def K0OpenRAr {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop 
 theorem a3_cell64 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hc : K0Cell64 F t) : Gen.LexAny F := by
-  obtain ⟨hkJ, hK, hRA, h4, ht1, h7⟩ := hc
-  exact lexAny_of_v4063_ra F hkJ hK hRA hdec hs ht hst h4 ht1 h7
+  obtain ⟨-, hK, hRA, h4, ht1, h7⟩ := hc
+  exact lexAny_of_v4063_ra F hK hRA hdec hs ht hst h4 ht1 h7
 
 theorem a3_cell64_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)

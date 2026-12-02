@@ -154,11 +154,11 @@ theorem t1_rims (F : S0xFac 9 s0x_S24 x) (hI : K0RegI F) {s t : ℝ}
   have q2 : 0 < t * (⟪x 5, x 2 - x 5⟫ - ⟪x 4, x 2 - x 5⟫) := mul_pos ht hE'
   refine ⟨by linarith, ?_, ?_⟩
   · by_contra hc
-    push_neg at hc
+    push Not at hc
     obtain ⟨h0, h3⟩ := hc
     nlinarith [mul_nonneg hm.le (sub_nonneg.2 h0)]
   · by_contra hc
-    push_neg at hc
+    push Not at hc
     obtain ⟨h0, h3⟩ := hc
     nlinarith [mul_nonneg hm.le (sub_nonneg.2 h0)]
 

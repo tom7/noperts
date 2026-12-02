@@ -28,7 +28,7 @@ theorem m5_c1_real (W0 W2 W4 a4 b4 c4 L6 : ℝ)
     (h4 : 1 ≤ a4) (hb : 0 < b4) (hc : 0 < c4) (hc1 : c4 ≤ 1) (hL : 0 < L6) :
     W0 < 0 ∨ W0 < W4 ∨ W2 < 0 := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hW0, hW04, hW2⟩ := hcon
   rcases le_total 0 W4 with h | h
   · nlinarith [mul_nonneg (sub_nonneg.2 h4) h, mul_nonneg (by linarith : (0:ℝ) ≤ a4) (sub_nonneg.2 hW04),
@@ -96,7 +96,7 @@ theorem m5_c2_real (a4 b4 c4 a5 c5 s t L NN T6 T2 W0 W1 W3 g1 g2 g6 P2 P3 c2 c6 
     (hW3 : W3 = t * L - (s + t - 1) * W0)
     (hP2 : L * NN * P2 = T6 * NN * (T2 - W1) + L * g6 * (g2 - g1))
     (hP3 : L * NN * P3 = T6 * NN * (W3 - W1) + L * g6 * (0 - g1))
-    (ha4 : 0 < a4) (hb4 : 0 < b4) (hc4 : 0 < c4) (hc5 : 0 < c5) (hs : 0 < s) (ht : 0 < t)
+    (ha4 : 0 < a4) (hc5 : 0 < c5) (hs : 0 < s)
     (hm : 0 < s + t - 1) (hS4 : 0 < a4 + b4 + c4 - 1) (hc2p : 0 < c2) (hc6p : 0 < c6)
     (hB1 : (s + t - 1) * c4 < t * c6) (hL : 0 < L) (hNN : 0 < NN) (hT6 : 0 < T6) (hT2 : L ≤ T2)
     (hg6 : g6 < 0) :
@@ -262,7 +262,7 @@ theorem m5_C2 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hdecK : (‖x 5 - x 4‖ ^ 2 * ⟪F.N 3, F.N 3⟫) • (x 6 - x 4) =
       (⟪x 6 - x 4, x 5 - x 4⟫ * ⟪F.N 3, F.N 3⟫) • (x 5 - x 4) + (‖x 5 - x 4‖ ^ 2 * F.f 3 (x 6)) • F.N 3)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
+    {s t : ℝ} (hs : 0 < s) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (h4 : 1 ≤ oblX0 x 4)
     (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫) (hth2 : ‖x 5 - x 4‖ ^ 2 < ⟪x 2 - x 4, x 5 - x 4⟫)
@@ -327,7 +327,7 @@ theorem m5_C2 (F : S0xFac 9 s0x_S24 x)
     (by linear_combination S1')
     (by linear_combination hF4)
     hw3 (by linear_combination hd2) (by linear_combination hd3)
-    ha4 hb4' hc4' hc5 hs ht (by linarith) (by linarith) hb3 hb4 hB1 hL hNN hth6 hth2.le hf6
+    ha4 hc5 hs (by linarith) (by linarith) hb3 hb4 hB1 hL hNN hth6 hth2.le hf6
   rcases lt_or_ge 0 ⟪x 2 - x 1, x 6 - x 4⟫ with h | h
   · exact Or.inl (k0p2_lexLt_of_w F 1 2 h)
   · refine Or.inr (k0p2_lexLt_of_w F 3 2 ?_)
@@ -373,13 +373,13 @@ theorem m5_rim (F : S0xFac 9 s0x_S24 x)
       (⟪x 6 - x 4, x 5 - x 4⟫ * ⟪F.N 3, F.N 3⟫) • (x 5 - x 4) + (‖x 5 - x 4‖ ^ 2 * F.f 3 (x 6)) • F.N 3)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hD : k0DK x < 0) (h4 : 1 ≤ oblX0 x 4) (hc4 : oblX6 x 4 ≤ 1)
+    (h4 : 1 ≤ oblX0 x 4) (hc4 : oblX6 x 4 ≤ 1)
     (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫) (hth2 : ‖x 5 - x 4‖ ^ 2 < ⟪x 2 - x 4, x 5 - x 4⟫)
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) :
     LexRimFacts F k0V4L ![0, 0, 0] [[(4, 0), (4, 3)], [(0, 2), (3, 2)], [(0, 1), (0, 4), (2, 1)], [(1, 2), (3, 2)]] := by
   unfold LexRimFacts CnfP
   exact ⟨m5_B F hdecK ht hst hdec hth6, m5_Cmin F hdecK hs ht hst hdec hth6 hth2, m5_C1 F h4 hc4,
-    m5_C2 F hkJ hdecK hs ht hst hdec h4 hth6 hth2 hb1⟩
+    m5_C2 F hkJ hdecK hs hst hdec h4 hth6 hth2 hb1⟩
 
 /-- **M5**: Regime I with `c4 <= 1`: view 4:603 on rim 0 1 2 3 4 (CNF (B), (C-min), (C1'), (C2)). -/
 theorem lexAny_of_v4603_c4le (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
@@ -388,7 +388,7 @@ theorem lexAny_of_v4603_c4le (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x
     (hD : k0DK x < 0) (hc4 : oblX6 x 4 ≤ 1)
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) : Gen.LexAny F := by
   obtain ⟨hdecK, hth6, hth2⟩ := hI
-  have hlr := m5_rim F hkJ hdecK hs ht hst hdec hD h4 hc4 hth6 hth2 hb1
+  have hlr := m5_rim F hkJ hdecK hs ht hst hdec h4 hc4 hth6 hth2 hb1
   rcases lt_or_eq_of_le hc4 with hlt | heq
   · obtain ⟨f0, f2, f6⟩ : ⟪F.N 0, x 6 - x 4⟫ < 0 ∧ ⟪F.N 2, x 6 - x 4⟫ < 0 ∧ ⟪F.N 6, x 6 - x 4⟫ < 0 :=
       ⟨(k0p4_facets F hkJ hD hlt).1, (k0p4_facets F hkJ hD hlt).2.1, (k0p4_facets F hkJ hD hlt).2.2⟩

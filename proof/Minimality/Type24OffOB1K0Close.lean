@@ -62,7 +62,7 @@ theorem k0_regI_v1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     · have hT' : t < 1 := not_le.mp hT
       by_cases hw : ⟪x 5, x 5 - x 4⟫ < ⟪x 3, x 5 - x 4⟫
       · by_cases h4' : 1 < oblX0 x 4
-        · exact Or.inl (lexAny_of_v4036_tiegap F hkJ hI hdec hs ht hst h4' hD hT' hw)
+        · exact Or.inl (lexAny_of_v4036_tiegap F hkJ hI hdec hs ht hst h4' hT' hw)
         · exact Or.inr (Or.inr (Or.inr ⟨hI, hD, hT', le_antisymm (not_lt.mp h4') h4, hw⟩))
       · exact Or.inr (Or.inr (Or.inl ⟨hI, hD, hT', not_lt.mp hw⟩))
 
