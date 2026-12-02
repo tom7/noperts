@@ -281,7 +281,8 @@ def Chamber234CapFiveCover (N : NF29 x) : Prop :=
 
 theorem lexAny_of_chamber234CapFiveCover (N : NF29 x) (hOB : OB6 x)
     (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
-    (hb : ChamberBackupCell N) (h234 : Chamber234Cell N) (hCap : ChamberCapFiveTilt N)
+    (hb : ChamberBackupCell N) (h234 : Chamber234Cell N)
+    (hDepth : ¬ LexAny29 (s0x_fac29 N.facets) → ⟪x 4, x 5 - x 6⟫ ≤ ⟪x 2, x 5 - x 6⟫)
     (h : Chamber234CapFiveCover N) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   have hfirst : 0 ≤ rowEval x (rowFirst N 1 0) := by
@@ -297,7 +298,7 @@ theorem lexAny_of_chamber234CapFiveCover (N : NF29 x) (hOB : OB6 x)
         S_sp N.s N.t • (x 5 - x 6) := by simp [chamberCornerVector]
     apply row_nonneg N _ _ hv 2 4
     rw [inner_sub_left, sub_nonneg]
-    exact (chamberCapFive_depths_of_not_lexAny N hCap hn).2
+    exact hDepth hn
   have hRow i j (hh : chamber234Depth N j ≤ chamber234Depth N i) :
       0 ≤ rowEval x (row234 N i j) := by
     apply row_nonneg N _ _ (view234Coeffs_vec N) i j

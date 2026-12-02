@@ -398,6 +398,126 @@ theorem chamberCapFiveTilt_at_t_one (N : NF29 x) (ht : N.t = 1)
     · exact Or.inl (neg_pos.mpr (h6 ht.le))
     · exact Or.inl (neg_pos.mpr (fifth1235_neg_of_incidence N 7 (by decide) (by decide)))
 
+private def fifthMixedRim : ZMod 5 → Fin 7 := ![1, 4, 2, 3, 5]
+
+set_option maxHeartbeats 1200000 in
+/-- The mixed tangent signs on `t = 1` give the pentagon 14235.
+Its weak failure still forces the two 2364 depth comparisons. -/
+theorem fifthEdge_mixed_wall_depths (N : NF29 x) (ht : N.t = 1)
+    (ha : N.a2 < 0) (hdG : 0 < N.dG4) (hb : 0 ≤ N.b2 + N.h2)
+    (hheight : N.b2 + N.h2 < 1) (hOB : OB6 x)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+    let v := x 5 - x 6
+    ⟪x 3, v⟫ ≤ ⟪x 2, v⟫ ∧ ⟪x 4, v⟫ ≤ ⟪x 2, v⟫ := by
+  let F := s0x_fac29 N.facets
+  let v := x 5 - x 6
+  let d := x 3 - x 5 + (x 1 - x 5)
+  have hv : v ≠ 0 := sub_ne_zero.mpr fun h => absurd (N.inj h) (by decide)
+  have hpar : v = N.s • (x 1 - x 4) := by
+    dsimp only [v]
+    nf29_simp N
+    rw [ht]
+    ext i
+    simp only [nfV, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+    ring
+  have h14 : x 1 = x 4 + N.s⁻¹ • v := by
+    rw [hpar, smul_smul, inv_mul_cancel₀ N.hs.ne', one_smul]
+    abel
+  have h14d : ⟪x 4, v⟫ < ⟪x 1, v⟫ := by
+    rw [← sub_pos, ← inner_sub_left, hpar, real_inner_smul_right]
+    exact mul_pos N.hs (real_inner_self_pos.mpr (sub_ne_zero.mpr
+      (fun he => absurd (N.inj he) (by decide))))
+  have h53 : ⟪x 3, v⟫ < ⟪x 5, v⟫ := by
+    have he := hOB.2.1
+    rw [inner_sub_left] at he
+    have hpos := real_inner_self_pos.mpr hv
+    rw [show v = x 5 - x 6 from rfl, inner_sub_left] at hpos
+    linarith only [he, hpos]
+  have hf14 (p q : ℝ³) : FrontOf (x 1) p (x 4) q v := by
+    refine ⟨1, 1, N.s⁻¹, zero_le_one, le_rfl, zero_le_one, le_rfl, inv_pos.mpr N.hs, ?_⟩
+    simpa only [sub_self, one_smul, zero_smul, add_zero] using h14
+  have hf25 := fifth1235_front N ha (fifth1235_front_bound N ha ht.le).le
+  have hf2543 : FrontOf (x 2) (x 5) (x 4) (x 3) v := by
+    let k := 1 - N.b2
+    have hk : 0 < k := by dsimp [k]; linarith [N.hb2]
+    have hk2 : 0 ≤ k - N.h2 := by dsimp [k]; linarith
+    have he : 0 < k - N.h2 - N.a2 := by dsimp [k]; linarith [N.t345_2]
+    have hvec : x 2 + (k - 1) • x 5 =
+        (k - N.h2) • x 4 + N.h2 • x 3 + ((k - N.h2 - N.a2) / N.s) • v := by
+      rw [hpar, smul_smul, div_mul_cancel₀ _ N.hs.ne']
+      dsimp only [k]
+      nf29_vec N
+    refine ⟨1/k, (k-N.h2)/k, (k-N.h2-N.a2)/N.s/k, (div_pos one_pos hk).le,
+      (div_le_one hk).mpr (by dsimp [k]; linarith [N.hb2]), div_nonneg hk2 hk.le,
+      (div_le_one hk).mpr (by linarith [N.hh2]), div_pos (div_pos he N.hs) hk, ?_⟩
+    have h1 : 1 - 1/k = (k-1)/k := by field_simp
+    have h2 : 1 - (k-N.h2)/k = N.h2/k := by field_simp <;> ring
+    rw [h1, h2]
+    calc
+      _ = (1/k) • (x 2 + (k - 1) • x 5) := by module
+      _ = _ := by rw [hvec]; module
+  obtain ⟨h0, h1, h2, h3, h4n, h4p, _, h6⟩ := fifthEdge_facing N
+  have hu0 : 0 < ⟪F.N 0, v⟫ := by
+    apply h0.mpr
+    rw [ht, sub_self, zero_mul]
+    exact mul_pos N.hs (by simpa [P5, mul_comm] using N.hF4)
+  have hu2 : 0 < ⟪F.N 2, v⟫ := h2.mpr (by rw [ht, sub_self, zero_mul]; exact mul_pos N.hs hdG)
+  have hz4 : ⟪F.N 4, v⟫ = 0 := by
+    apply le_antisymm
+    · exact le_of_not_gt fun h => (ne_of_gt (h4p.mp h)) ht
+    · exact le_of_not_gt fun h => (ne_of_lt (h4n.mp h)) ht
+  have hd4 : 0 < ⟪F.N 4, d⟫ := by
+    have he : ⟪F.N 4, d⟫ = ((N.b2 + N.h2) + N.h2) * N.D ^ 2 := by
+      dsimp only [d]
+      rw [inner_add_right, ← F.hN 4, ← F.hN 4]
+      change (N.f124.f (x 3) - N.f124.f (x 5)) + (N.f124.f (x 1) - N.f124.f (x 5)) = _
+      dsimp only [f124, Face16.ofPoly]
+      nf29_simp N
+      simp only [det3c, NF29.D]
+      ring
+    rw [he]
+    exact mul_pos (add_pos_of_nonneg_of_pos hb N.hh2) (sq_pos_of_ne_zero N.hD)
+  have hz (i : Fin 9) (hi : i = 5 ∨ i = 8) : ⟪F.N i, v⟫ = 0 := by
+    have h5 : 5 ∈ s0x_S29 i := by rcases hi with rfl | rfl <;> decide
+    have h6 : 6 ∈ s0x_S29 i := by rcases hi with rfl | rfl <;> decide
+    rw [← F.hN, F.zero i 5 h5, F.zero i 6 h6, sub_self]
+  have hd5 : ⟪F.N 5, d⟫ < 0 := by
+    dsimp only [d]
+    rw [inner_add_right, ← F.hN 5, ← F.hN 5, F.zero 5 5 (by decide),
+      F.zero 5 1 (by decide), sub_zero, sub_self, add_zero]
+    exact F.neg 5 3 (by decide)
+  have hd8 : ⟪F.N 8, d⟫ < 0 := by
+    dsimp only [d]
+    rw [inner_add_right, ← F.hN 8, ← F.hN 8, F.zero 8 5 (by decide),
+      F.zero 8 3 (by decide), sub_self, sub_zero, zero_add]
+    exact F.neg 8 1 (by decide)
+  by_contra h
+  apply hn
+  refine lexAny_of_clauses F (k := 5) (by decide) (c := fifthMixedRim) (by decide)
+    (U := {0, 1, 2, 3, 4}) (Dn := {5, 6, 7, 8}) (by decide) v d 0 ?_ ?_ ?_
+  · intro i hi
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl | rfl
+    exacts [Or.inl hu0, Or.inl h1, Or.inl hu2, Or.inl h3, Or.inr ⟨hz4, Or.inl hd4⟩]
+  · intro i hi
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl
+    · exact Or.inr ⟨by rw [hz 5 (Or.inl rfl), neg_zero], Or.inl (neg_pos.mpr hd5)⟩
+    · exact Or.inl (neg_pos.mpr (h6 ht.le))
+    · exact Or.inl (neg_pos.mpr (fifth1235_neg_of_incidence N 7 (by decide) (by decide)))
+    · exact Or.inr ⟨by rw [hz 8 (Or.inr rfl), neg_zero], Or.inl (neg_pos.mpr hd8)⟩
+  · refine clauses_five (p := fun i => x (fifthMixedRim i))
+      (lexClause_of_notM ?_) (lexClause_of_frontOf hv (hf14 (x 2) (x 3)))
+      (lexClause_of_notM ?_) (lexClause_of_frontOf hv (hf14 (x 2) (x 5)))
+      (lexClause_of_notM ?_) (lexClause_of_frontOf hv (hf14 (x 3) (x 5)))
+      (lexClause_of_frontOf hv hf25) (lexClause_of_notM ?_)
+      (lexClause_of_frontOf hv hf2543) (lexClause_of_notM ?_)
+    · exact fun hm => h ⟨hm.2.2.2, hm.2.1⟩
+    · exact fun hm => h ⟨h53.le.trans hm.2.2.2, hm.2.1⟩
+    · exact fun hm => (not_lt_of_ge hm.2.2.2) h53
+    · exact fun hm => h ⟨hm.2.2.1, h14d.le.trans hm.1⟩
+    · exact fun hm => h ⟨hm.2.2.1, hm.1⟩
+
 private def fifth1235Rim : ZMod 4 → Fin 7 := ![1, 2, 3, 5]
 
 theorem fifth1235_failure (N : NF29 x) (hc : ChamberFifth1235Tilt N)

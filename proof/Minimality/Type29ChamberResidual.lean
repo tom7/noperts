@@ -235,7 +235,7 @@ The four-view certificate can then rule out all five 02465 cones. -/
 def ChamberCapFiveResidual (N : NF29 x) : Prop :=
   ((1 < N.t ∧ (1 - N.t) * N.P4 < N.s * N.P5 ∧
       (1 - N.t) * N.dG < N.s * N.dG4 ∧ N.D234 ≤ N.del2) ∨
-    (N.t = 1 ∧ 0 < N.dG4 ∧ N.b2 + N.h2 < 0)) →
+    (N.t = 1 ∧ 0 < N.dG4 ∧ (N.b2 + N.h2 < 0 ∨ (N.a2 < 0 ∧ N.b2 + N.h2 < 1)))) →
     (⟪x 3, x 5 - x 6⟫ ≤ ⟪x 2, x 5 - x 6⟫ ∧
       ⟪x 4, x 5 - x 6⟫ ≤ ⟪x 2, x 5 - x 6⟫) ∧
     (GramCutoffCell N → FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x) →
@@ -248,13 +248,19 @@ def Hole29R28 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
 private theorem capFiveResidual_of_holeR23 (N : NF29 x) (h : Hole29R23 x N) (hOB : OB6 x) :
     ChamberCapFiveResidual N := by
   intro hsector
-  have hcap : ChamberCapFiveTilt N := by
+  have hdepth (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+      ⟪x 3, x 5 - x 6⟫ ≤ ⟪x 2, x 5 - x 6⟫ ∧
+      ⟪x 4, x 5 - x 6⟫ ≤ ⟪x 2, x 5 - x 6⟫ := by
     rcases hsector with h | ⟨ht, hdG, hb⟩
-    · exact ChamberCapFiveQuad.toTilt N ((chamberCapFiveQuad_iff N).mpr h)
-    · exact chamberCapFiveTilt_at_t_one N ht hdG hb
+    · exact chamberCapFive_depths_of_not_lexAny N
+        (ChamberCapFiveQuad.toTilt N ((chamberCapFiveQuad_iff N).mpr h)) hn
+    · by_cases hneg : N.b2 + N.h2 < 0
+      · exact chamberCapFive_depths_of_not_lexAny N (chamberCapFiveTilt_at_t_one N ht hdG hneg) hn
+      · obtain ⟨ha, hlt⟩ := hb.resolve_left hneg
+        exact fifthEdge_mixed_wall_depths N ht ha hdG (le_of_not_gt hneg) hlt hOB hn
   have hn := notLex_of_holeR23 N h
-  exact ⟨chamberCapFive_depths_of_not_lexAny N hcap hn, fun hc hf hb h234 hs =>
-    hn (lexAny_of_chamber234CapFiveCover N hOB hc hf hb h234 hcap hs)⟩
+  exact ⟨hdepth hn, fun hc hf hb h234 hs =>
+    hn (lexAny_of_chamber234CapFiveCover N hOB hc hf hb h234 (fun hn => (hdepth hn).2) hs)⟩
 
 theorem type29_rupert_or_holeR28 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
     IsRupert (univ.image x) ∨ Hole29R28 x N := by
@@ -342,6 +348,16 @@ theorem Chamber29Remaining.b2_add_h2_lt_one (N : NF29 x)
     nlinarith only [hdG, h₁, h₂]
   exact (not_lt_of_ge hb) (NF29.t1l2_c234 N.a0 N.a2 N.b2 N.h2 N.b0 N.h0
     N.ha0 h.1.1 N.hDG5 hA)
+
+/-- The 02465 comparison applies on the entire positive-facing part
+of the canonical tangent wall, including the mixed 14235 rim. -/
+theorem Chamber29Remaining.capFive_wall (N : NF29 x) (h : Chamber29Remaining N)
+    (ht : N.t = 1) (hdG : 0 < N.dG4) :
+    (⟪x 3, x 5 - x 6⟫ ≤ ⟪x 2, x 5 - x 6⟫ ∧
+      ⟪x 4, x 5 - x 6⟫ ≤ ⟪x 2, x 5 - x 6⟫) ∧
+    (GramCutoffCell N → FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x) →
+      ChamberBackupCell N → Chamber234Cell N → ¬ Chamber234CapFiveCover N) :=
+  h.2.1.2.2.2.1 (Or.inr ⟨ht, hdG, Or.inr ⟨h.1.1, Chamber29Remaining.b2_add_h2_lt_one N h hdG⟩⟩)
 
 private theorem rupert_or_chamber29Remaining (N : NF29 x)
     (hk : N.a2 < 0 ∧ 0 < N.b0 ∧ N.V < 0) (hZ : ¬ Z29 x) (hOB : OB6 x) :
