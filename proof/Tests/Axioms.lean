@@ -7,6 +7,7 @@ import Nopert231
 import Minimality
 import Minimality.Type24OffOB1Res28
 import Minimality.Type24OffOB1Res29
+import Minimality.Type24OffOB1B1TVStar
 import Minimality.Type24OffOB1X2TX2
 import Minimality.Type24OffOB1X2T60
 import Minimality.Type24OffOB1X2T16
@@ -6589,3 +6590,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- RA residue: the x0 - x5 view (V2a-b) (Type24OffOB1K0RA3V2)
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra3_V2a
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra3_V2b
+
+-- V*: one view closes ResB1T (Type24OffOB1B1TVStar)
+#assert_standard_axioms Minimality.T24.OSpec.vstar_f1
+#assert_standard_axioms Minimality.T24.OSpec.vstar_cone6
+#assert_standard_axioms Minimality.T24.OSpec.vstar_cone1
+#assert_standard_axioms Minimality.T24.OSpec.vstar_dich
+#assert_standard_axioms Minimality.T24.OSpec.vstar_elim
+#assert_standard_axioms Minimality.T24.OSpec.vstar_kle0
+#assert_standard_axioms Minimality.T24.OSpec.vstar_rim4
+#assert_standard_axioms Minimality.T24.OSpec.vstar_rim5a
+#assert_standard_axioms Minimality.T24.OSpec.vstar_rim5b
+#assert_standard_axioms Minimality.T24.OSpec.vstar_main
