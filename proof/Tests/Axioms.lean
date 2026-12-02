@@ -526,6 +526,7 @@ import Minimality.Type24OffOB1K0RA3V2
 import Minimality.Type24OffOB1J0RASgt1
 import Minimality.Type24OffOB1J0AsmIV
 import Minimality.Type24OffOB1Res34
+import Minimality.Type24OffOB1Res35
 import Minimality.Type24OffOB1J0RAId
 import Minimality.Type24OffOB1K0C34
 import Minimality.Type24OffOB1K0QB
@@ -6900,3 +6901,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0r2_cellDD
 #assert_standard_axioms Minimality.T24.OSpec.j0res_lac_x6
 #assert_standard_axioms Minimality.T24.OSpec.j0asm_I2
+
+-- All35: J0 residues keep their pieces (Type24OffOB1Res35)
+#assert_standard_axioms Minimality.T24.OSpec.q45ResSTG35_of_33
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all35
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All35
