@@ -489,6 +489,7 @@ import Minimality.Type24OffOB1GLc
 import Minimality.Type24OffOB1K0VmAC
 import Minimality.Type24OffOB1K0W
 import Minimality.Type24OffOB1K0VBC
+import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1R25bbK23
 import Minimality.Type24OffOB1SpineA5t
 import Minimality.Type24OffOB1SpineA5u
@@ -6511,3 +6512,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc_gt
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc_lt
+
+-- edge views P (under D1) and R (Type24OffOB1K0PR)
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_P_D1
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_R
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_R_I
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_R_II
