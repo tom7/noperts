@@ -127,6 +127,90 @@ def StrictGramSigns (r : Fin 6 → ℝ) : Prop :=
   (∃ j ∈ ({0, 1, 2} : Finset (Fin 6)), r j < 0) ∧
   0 ≤ r 3 ∧ 0 ≤ r 4 ∧ 0 ≤ r 5
 
+/-- A slack column can add to diagonal entries and subtract from mixed entries. -/
+def GramSlackSigns (r : Fin 6 → ℝ) : Prop :=
+  (∀ j ∈ ({0, 1, 2} : Finset (Fin 6)), 0 ≤ r j) ∧ r 3 ≤ 0 ∧ r 4 ≤ 0 ∧ r 5 ≤ 0
+
+/-- A determinant test for a fixed choice of six depth and slack columns.
+Multiplying the Cramer numerators by the determinant avoids division
+and works for either orientation. -/
+theorem strictGramSigns_of_cramer (row : Fin 6 → Fin 6 → ℝ) (depth : Fin 6 → Bool)
+    (slack : Fin 6 → Fin 6 → ℝ)
+    (hslack : ∀ i, depth i = false → GramSlackSigns (slack i))
+    (d : Fin 6) (hd : d ∈ ({0, 1, 2} : Finset (Fin 6)))
+    (A : Matrix (Fin 6) (Fin 6) ℝ)
+    (hA : ∀ j i, A j i = if depth i then row i j else slack i j)
+    (hdet : A.det ≠ 0)
+    (hn : ∀ i, 0 ≤ A.det * A.cramer (fun j => if j = d then -1 else 0) i) :
+    ∃ w : Fin 6 → ℝ, (∀ i, 0 ≤ w i) ∧ (∀ i, depth i = false → w i = 0) ∧
+      StrictGramSigns (∑ i, w i • row i) := by
+  let target : Fin 6 → ℝ := fun j => if j = d then -1 else 0
+  let u : Fin 6 → ℝ := fun i => A.det * A.cramer target i
+  let w : Fin 6 → ℝ := fun i => if depth i then u i else 0
+  let z : Fin 6 → ℝ := fun i => if depth i then 0 else u i
+  have hu (i : Fin 6) : 0 ≤ u i := hn i
+  have hw (i : Fin 6) : 0 ≤ w i := by dsimp [w]; split <;> simp [hu]
+  have hz (i : Fin 6) : 0 ≤ z i := by dsimp [z]; split <;> simp [hu]
+  have he (j : Fin 6) :
+      (∑ i, w i * row i j) + (∑ i, z i * slack i j) = A.det ^ 2 * target j := by
+    have h := congrFun (Matrix.mulVec_cramer A target) j
+    change (∑ i, A j i * A.cramer target i) = A.det * target j at h
+    calc
+      _ = ∑ i, (w i * row i j + z i * slack i j) := Finset.sum_add_distrib.symm
+      _ = A.det * ∑ i, A j i * A.cramer target i := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [hA]
+        cases hi : depth i <;> simp [w, z, u, hi] <;> ring
+      _ = _ := by rw [h]; ring
+  have hl (j : Fin 6) (hj : j ∈ ({0, 1, 2} : Finset (Fin 6))) :
+      0 ≤ ∑ i, z i * slack i j := by
+    apply Finset.sum_nonneg
+    intro i _
+    cases hi : depth i
+    · exact mul_nonneg (hz i) ((hslack i hi).1 j hj)
+    · simp [z, hi]
+  have hm (j : Fin 6) (hj : j = 3 ∨ j = 4 ∨ j = 5) :
+      ∑ i, z i * slack i j ≤ 0 := by
+    apply Finset.sum_nonpos
+    intro i _
+    cases hi : depth i
+    · apply mul_nonpos_of_nonneg_of_nonpos (hz i)
+      obtain ⟨_, h3, h4, h5⟩ := hslack i hi
+      rcases hj with rfl | rfl | rfl <;> assumption
+    · simp [z, hi]
+  have hv (j : Fin 6) : (∑ i, w i • row i) j = ∑ i, w i * row i j := by
+    simp [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  have hp : 0 < A.det ^ 2 := sq_pos_of_ne_zero hdet
+  have hmix (j : Fin 6) (hj : j = 3 ∨ j = 4 ∨ j = 5) :
+      0 ≤ (∑ i, w i • row i) j := by
+    rw [hv]
+    have hm' := hm j hj
+    have h := he j
+    have hdisjoint : ∀ j d : Fin 6, (j = 3 ∨ j = 4 ∨ j = 5) →
+        d ∈ ({0, 1, 2} : Finset (Fin 6)) → j ≠ d := by decide
+    have hne := hdisjoint j d hj hd
+    simp [target, hne] at h
+    linarith
+  refine ⟨w, hw, fun i hi => by simp [w, hi], ?_, ?_, hmix 3 (by decide),
+    hmix 4 (by decide), hmix 5 (by decide)⟩
+  · intro j hj
+    rw [hv]
+    have h := he j
+    have hl' := hl j hj
+    by_cases hjd : j = d
+    · subst j
+      simp [target] at h
+      linarith
+    · simp [target, hjd] at h
+      linarith
+  · refine ⟨d, hd, ?_⟩
+    rw [hv]
+    have h := he d
+    simp [target] at h
+    linarith [hl d hd]
+
 /-- A Gram sign certificate can be replayed using at most seven rows.
 The chosen indices can depend on the certificate. -/
 theorem sparse_strictGramSigns {ι : Type*} [Fintype ι] (row : ι → Fin 6 → ℝ)
