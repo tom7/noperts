@@ -3,6 +3,7 @@ module
 public import Minimality.Type29ChamberFiveCover
 public import Minimality.Type29WallCertificate
 public import Minimality.Type29ChamberTriangle
+public import Minimality.Type29ChamberTriangle015
 public import Minimality.Type29Chamber234Cover
 
 @[expose] public section
@@ -224,5 +225,40 @@ theorem type29_rupert_or_holeR27 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (h
   · exact (hR h).elim
   refine Or.inr ⟨h, fun ht => hR (isRupert_of_chamber023Triangle N ht), fun ht => hR ?_⟩
   simpa only [image_sigma29] using isRupert_of_chamber023Triangle N.sigma ht
+
+/-- Failure on the fifth-edge quadrilateral forces both depth rows.
+The four-view certificate can then rule out all five 02465 cones. -/
+def ChamberCapFiveResidual (N : NF29 x) : Prop :=
+  ChamberCapFiveQuad N →
+    (⟪x 3, x 5 - x 6⟫ ≤ ⟪x 2, x 5 - x 6⟫ ∧
+      ⟪x 4, x 5 - x 6⟫ ≤ ⟪x 2, x 5 - x 6⟫) ∧
+    (GramCutoffCell N → FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x) →
+      ChamberBackupCell N → Chamber234Cell N → ¬ Chamber234CapFiveCover N)
+
+def Hole29R28 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
+  Hole29R27 x N ∧ ¬ Chamber015023Triangle N ∧ ¬ Chamber015023Triangle N.sigma ∧
+    ChamberCapFiveResidual N ∧ ChamberCapFiveResidual N.sigma
+
+private theorem capFiveResidual_of_holeR23 (N : NF29 x) (h : Hole29R23 x N) (hOB : OB6 x) :
+    ChamberCapFiveResidual N := by
+  intro hcap
+  have hn := notLex_of_holeR23 N h
+  exact ⟨chamberCapFive_depths_of_not_lexAny N hcap hn, fun hc hf hb h234 hs =>
+    hn (lexAny_of_chamber234CapFiveCover N hOB hc hf hb h234 hcap hs)⟩
+
+theorem type29_rupert_or_holeR28 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
+    IsRupert (univ.image x) ∨ Hole29R28 x N := by
+  by_cases hR : IsRupert (univ.image x)
+  · exact Or.inl hR
+  rcases type29_rupert_or_holeR27 N hK1 hZ hOB with h | h
+  · exact (hR h).elim
+  have ho' : OB6 (x ∘ sigma29) :=
+    ⟨hOB.2.1, hOB.1, (real_inner_comm _ _).le.trans hOB.2.2⟩
+  refine Or.inr ⟨h, fun ht => hR (isRupert_of_chamber015023Triangle N ht), ?_,
+    capFiveResidual_of_holeR23 N h.1.1.1.1 hOB,
+    capFiveResidual_of_holeR23 N.sigma h.1.1.1.2 ho'⟩
+  intro ht
+  apply hR
+  simpa only [image_sigma29] using isRupert_of_chamber015023Triangle N.sigma ht
 
 end Minimality.H29

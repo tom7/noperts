@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29Chamber234
+public import Minimality.Type29ChamberCapFive
 public import Minimality.Type29ChamberCofactor
 
 @[expose] public section
@@ -211,8 +212,67 @@ theorem lexAny_of_chamber234Cover (N : NF29 x) (hOB : OB6 x)
       (hBackup 1 4 h2.2.2.1)
   · exact coneCertificate_false N hOB _ _ _ h.2.2.2 hAxial (hRow 5 2 hF.2.1) hz
 
+/-- The row 2−4 at the fifth-edge quad, in the same scaling as the
+other rows. -/
+noncomputable def rowCapFive (N : NF29 x) : Fin 6 → ℝ :=
+  chamberGramRow (scaledEdge N 2 4) ![0, 0, S_sp N.s N.t]
+
+/-- Combine the first, backup, and fifth-edge rows with up to two
+rows from a failure cone of the 02465 view. -/
+def CapFiveConeCertificate (N : NF29 x) (a b : Fin 6 → ℝ) : Prop :=
+  ∃ u v w y z : ℝ, 0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ w ∧ 0 ≤ y ∧ 0 ≤ z ∧
+    StrictGramSigns
+      (u • rowFirst N 1 0 + v • rowBackup N 2 4 + w • rowCapFive N + y • a + z • b)
+
+def Chamber234CapFiveCover (N : NF29 x) : Prop :=
+  CapFiveConeCertificate N (row234 N 0 2) 0 ∧
+  CapFiveConeCertificate N (row234 N 6 2) (row234 N 6 5) ∧
+  CapFiveConeCertificate N (row234 N 5 0) (row234 N 5 6) ∧
+  CapFiveConeCertificate N (row234 N 5 2) 0
+
+theorem lexAny_of_chamber234CapFiveCover (N : NF29 x) (hOB : OB6 x)
+    (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
+    (hb : ChamberBackupCell N) (h234 : Chamber234Cell N) (hCap : ChamberCapFiveQuad N)
+    (h : Chamber234CapFiveCover N) : LexAny29 (s0x_fac29 N.facets) := by
+  by_contra hn
+  have hfirst : 0 ≤ rowEval x (rowFirst N 1 0) := by
+    apply row_nonneg N _ _ (firstCoeffs_vec N) 1 0
+    rw [inner_sub_left, sub_nonneg]
+    exact (cone015023_of_not_lexAny N hc hf hn).1
+  have hbackup : 0 ≤ rowEval x (rowBackup N 2 4) := by
+    apply row_nonneg N _ _ (backupCoeffs_vec N) 2 4
+    rw [inner_sub_left, sub_nonneg]
+    exact (chamberBackup_rows_of_not_lexAny N hb hn).2.2.2
+  have hcap : 0 ≤ rowEval x (rowCapFive N) := by
+    have hv : chamberCornerVector x ![0, 0, S_sp N.s N.t] =
+        S_sp N.s N.t • (x 5 - x 6) := by simp [chamberCornerVector]
+    apply row_nonneg N _ _ hv 2 4
+    rw [inner_sub_left, sub_nonneg]
+    exact (chamberCapFive_depths_of_not_lexAny N hCap hn).2
+  have hRow i j (hh : chamber234Depth N j ≤ chamber234Depth N i) :
+      0 ≤ rowEval x (row234 N i j) := by
+    apply row_nonneg N _ _ (view234Coeffs_vec N) i j
+    rw [chamber234Depth, chamber234Depth, inner_sub_left, inner_sub_left, sub_le_sub_iff_right] at hh
+    rwa [inner_sub_left, sub_nonneg]
+  have hzero : 0 ≤ rowEval x 0 := by simp [rowEval]
+  have hz6 : chamber234Depth N 6 = 0 := by simp [chamber234Depth]
+  have close (a b : Fin 6 → ℝ) (hh : CapFiveConeCertificate N a b)
+      (ha : 0 ≤ rowEval x a) (hb' : 0 ≤ rowEval x b) : False := by
+    obtain ⟨u, v, w, y, z, hu, hv, hw, hy, hz, hsign⟩ := hh
+    have hneg := rowEval_neg N hOB _ hsign
+    simp only [rowEval_add, rowEval_smul] at hneg
+    linarith only [hneg, mul_nonneg hu hfirst, mul_nonneg hv hbackup,
+      mul_nonneg hw hcap, mul_nonneg hy ha, mul_nonneg hz hb']
+  rcases chamber234_failure_of_not_lexAny N h234 hn with hF | hF | hF | hF | hF
+  · exact close _ _ h.1 (hRow 0 2 hF.1) hzero
+  · exact close _ _ h.1 (hRow 0 2 hF.1) hzero
+  · exact close _ _ h.2.1 (hRow 6 2 (hz6 ▸ hF.2.1)) (hRow 6 5 (hz6 ▸ hF.2.2.2))
+  · exact close _ _ h.2.2.1 (hRow 5 0 hF.2.1) (hRow 5 6 (hz6 ▸ hF.2.2.2))
+  · exact close _ _ h.2.2.2 (hRow 5 2 hF.2.1) hzero
+
 end Chamber234Cert
 
-export Chamber234Cert (Chamber234Cover lexAny_of_chamber234Cover)
+export Chamber234Cert (Chamber234Cover lexAny_of_chamber234Cover
+  Chamber234CapFiveCover lexAny_of_chamber234CapFiveCover)
 
 end Minimality.H29
