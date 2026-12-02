@@ -535,6 +535,7 @@ import Minimality.Type24OffOB1K0Asm
 import Minimality.Type24OffOB1K0Regime
 import Minimality.Type24OffOB1K0TieGap
 import Minimality.Type24OffOB1K0Close
+import Minimality.Type24OffOB1K0Close2
 import Minimality.Type24OffOB1K0Tie
 import Minimality.Type24OffOB1K0C4le
 
@@ -6442,3 +6443,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- ResK0K closer resK0K_close_v1 with named remainders (Type24OffOB1K0Close)
 #assert_standard_axioms Minimality.T24.OSpec.resK0K_close_v1
+
+-- K0RemC4 empty; resK0K_close_v2 (Type24OffOB1K0Close2)
+#assert_standard_axioms Minimality.T24.OSpec.k0RemC4_false
+#assert_standard_axioms Minimality.T24.OSpec.k0RemC4_sym_false
+#assert_standard_axioms Minimality.T24.OSpec.resK0K_close_v2
