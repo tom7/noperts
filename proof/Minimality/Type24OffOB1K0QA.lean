@@ -120,6 +120,26 @@ theorem qa_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
 def qaRim57 : ZMod 4 → Fin 7 := ![1, 2, 3, 6]
 example : cycOK qaRim57 ({0, 1, 2, 3, 4, 6, 8} : Finset (Fin 9)) ({5, 7} : Finset (Fin 9)) = true := by
   unfold qaRim57; decide
+/-- General form of `lexAny_of_Q_57`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3`. -/
+theorem lexAny_of_Q_57_g
+    (F : S0xFac 9 s0x_S24 x)
+    (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+    {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hk7 : 0 < wKap7 x)
+    (h0 : 0 < ⟪F.N 0, qU x⟫)
+    (h1 : 0 < ⟪F.N 1, qU x⟫)
+    (h2 : 0 < ⟪F.N 2, qU x⟫)
+    (h5 : ⟪F.N 5, qU x⟫ < 0)
+    (h6 : 0 < ⟪F.N 6, qU x⟫)
+    : Gen.LexAny F := by
+  obtain ⟨l23, l36, l60⟩ := qa_lex F hc hRA hdec hk7
+  exact lexAny_of_view F qL (qFr x) qaRim57 ({0, 1, 2, 3, 4, 6, 8} : Finset (Fin 9)) ({5, 7} : Finset (Fin 9))
+    [(0, 0, .pos), (1, 0, .pos), (2, 0, .pos), (3, 0, .pos), (4, 0, .pos), (5, 0, .neg), (6, 0, .pos), (7, 0, .neg), (8, 0, .zero), (8, 1, .zero), (8, 2, .pos)]
+    ⟨h0, h1, h2, qa_f3 F, qa_f4 F, h5, h6, qa_f7 F, qa_f8 F, qa_f8b F, qa_f8c F⟩
+    [] trivial [] trivial [[(2, 3)], [(3, 6)]] ⟨l23, l36⟩ (by decide)
+
 theorem lexAny_of_Q_57 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
@@ -130,16 +150,32 @@ theorem lexAny_of_Q_57 (F : S0xFac 9 s0x_S24 x)
     (h1 : 0 < ⟪F.N 1, qU x⟫)
     (h2 : 0 < ⟪F.N 2, qU x⟫)
     (h5 : ⟪F.N 5, qU x⟫ < 0)
-    (h6 : 0 < ⟪F.N 6, qU x⟫) : Gen.LexAny F := by
-  obtain ⟨l23, l36, l60⟩ := qa_lex F hc hRA hdec hk7
-  exact lexAny_of_view F qL (qFr x) qaRim57 ({0, 1, 2, 3, 4, 6, 8} : Finset (Fin 9)) ({5, 7} : Finset (Fin 9))
-    [(0, 0, .pos), (1, 0, .pos), (2, 0, .pos), (3, 0, .pos), (4, 0, .pos), (5, 0, .neg), (6, 0, .pos), (7, 0, .neg), (8, 0, .zero), (8, 1, .zero), (8, 2, .pos)]
-    ⟨h0, h1, h2, qa_f3 F, qa_f4 F, h5, h6, qa_f7 F, qa_f8 F, qa_f8b F, qa_f8c F⟩
-    [] trivial [] trivial [[(2, 3)], [(3, 6)]] ⟨l23, l36⟩ (by decide)
+    (h6 : 0 < ⟪F.N 6, qU x⟫) : Gen.LexAny F :=
+  lexAny_of_Q_57_g F hc hRA hdec hk7 h0 h1 h2 h5 h6
 
 def qaRim157 : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 6]
 example : cycOK qaRim157 ({0, 2, 3, 4, 6, 8} : Finset (Fin 9)) ({1, 5, 7} : Finset (Fin 9)) = true := by
   unfold qaRim157; decide
+/-- General form of `lexAny_of_Q_157`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3`. -/
+theorem lexAny_of_Q_157_g
+    (F : S0xFac 9 s0x_S24 x)
+    (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+    {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hk7 : 0 < wKap7 x)
+    (h0 : 0 < ⟪F.N 0, qU x⟫)
+    (h1 : ⟪F.N 1, qU x⟫ < 0)
+    (h2 : 0 < ⟪F.N 2, qU x⟫)
+    (h5 : ⟪F.N 5, qU x⟫ < 0)
+    (h6 : 0 < ⟪F.N 6, qU x⟫)
+    : Gen.LexAny F := by
+  obtain ⟨l23, l36, l60⟩ := qa_lex F hc hRA hdec hk7
+  exact lexAny_of_view F qL (qFr x) qaRim157 ({0, 2, 3, 4, 6, 8} : Finset (Fin 9)) ({1, 5, 7} : Finset (Fin 9))
+    [(0, 0, .pos), (1, 0, .neg), (2, 0, .pos), (3, 0, .pos), (4, 0, .pos), (5, 0, .neg), (6, 0, .pos), (7, 0, .neg), (8, 0, .zero), (8, 1, .zero), (8, 2, .pos)]
+    ⟨h0, h1, h2, qa_f3 F, qa_f4 F, h5, h6, qa_f7 F, qa_f8 F, qa_f8b F, qa_f8c F⟩
+    [] trivial [] trivial [[(2, 3)], [(3, 6)], [(6, 0)]] ⟨l23, l36, l60⟩ (by decide)
+
 theorem lexAny_of_Q_157 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
@@ -150,16 +186,32 @@ theorem lexAny_of_Q_157 (F : S0xFac 9 s0x_S24 x)
     (h1 : ⟪F.N 1, qU x⟫ < 0)
     (h2 : 0 < ⟪F.N 2, qU x⟫)
     (h5 : ⟪F.N 5, qU x⟫ < 0)
-    (h6 : 0 < ⟪F.N 6, qU x⟫) : Gen.LexAny F := by
-  obtain ⟨l23, l36, l60⟩ := qa_lex F hc hRA hdec hk7
-  exact lexAny_of_view F qL (qFr x) qaRim157 ({0, 2, 3, 4, 6, 8} : Finset (Fin 9)) ({1, 5, 7} : Finset (Fin 9))
-    [(0, 0, .pos), (1, 0, .neg), (2, 0, .pos), (3, 0, .pos), (4, 0, .pos), (5, 0, .neg), (6, 0, .pos), (7, 0, .neg), (8, 0, .zero), (8, 1, .zero), (8, 2, .pos)]
-    ⟨h0, h1, h2, qa_f3 F, qa_f4 F, h5, h6, qa_f7 F, qa_f8 F, qa_f8b F, qa_f8c F⟩
-    [] trivial [] trivial [[(2, 3)], [(3, 6)], [(6, 0)]] ⟨l23, l36, l60⟩ (by decide)
+    (h6 : 0 < ⟪F.N 6, qU x⟫) : Gen.LexAny F :=
+  lexAny_of_Q_157_g F hc hRA hdec hk7 h0 h1 h2 h5 h6
 
 def qaRim0157 : ZMod 4 → Fin 7 := ![0, 2, 3, 6]
 example : cycOK qaRim0157 ({2, 3, 4, 6, 8} : Finset (Fin 9)) ({0, 1, 5, 7} : Finset (Fin 9)) = true := by
   unfold qaRim0157; decide
+/-- General form of `lexAny_of_Q_0157`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3`. -/
+theorem lexAny_of_Q_0157_g
+    (F : S0xFac 9 s0x_S24 x)
+    (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+    {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hk7 : 0 < wKap7 x)
+    (h0 : ⟪F.N 0, qU x⟫ < 0)
+    (h1 : ⟪F.N 1, qU x⟫ < 0)
+    (h2 : 0 < ⟪F.N 2, qU x⟫)
+    (h5 : ⟪F.N 5, qU x⟫ < 0)
+    (h6 : 0 < ⟪F.N 6, qU x⟫)
+    : Gen.LexAny F := by
+  obtain ⟨l23, l36, l60⟩ := qa_lex F hc hRA hdec hk7
+  exact lexAny_of_view F qL (qFr x) qaRim0157 ({2, 3, 4, 6, 8} : Finset (Fin 9)) ({0, 1, 5, 7} : Finset (Fin 9))
+    [(0, 0, .neg), (1, 0, .neg), (2, 0, .pos), (3, 0, .pos), (4, 0, .pos), (5, 0, .neg), (6, 0, .pos), (7, 0, .neg), (8, 0, .zero), (8, 1, .zero), (8, 2, .pos)]
+    ⟨h0, h1, h2, qa_f3 F, qa_f4 F, h5, h6, qa_f7 F, qa_f8 F, qa_f8b F, qa_f8c F⟩
+    [] trivial [] trivial [[(2, 3)], [(3, 6)], [(6, 0)]] ⟨l23, l36, l60⟩ (by decide)
+
 theorem lexAny_of_Q_0157 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
@@ -170,16 +222,32 @@ theorem lexAny_of_Q_0157 (F : S0xFac 9 s0x_S24 x)
     (h1 : ⟪F.N 1, qU x⟫ < 0)
     (h2 : 0 < ⟪F.N 2, qU x⟫)
     (h5 : ⟪F.N 5, qU x⟫ < 0)
-    (h6 : 0 < ⟪F.N 6, qU x⟫) : Gen.LexAny F := by
-  obtain ⟨l23, l36, l60⟩ := qa_lex F hc hRA hdec hk7
-  exact lexAny_of_view F qL (qFr x) qaRim0157 ({2, 3, 4, 6, 8} : Finset (Fin 9)) ({0, 1, 5, 7} : Finset (Fin 9))
-    [(0, 0, .neg), (1, 0, .neg), (2, 0, .pos), (3, 0, .pos), (4, 0, .pos), (5, 0, .neg), (6, 0, .pos), (7, 0, .neg), (8, 0, .zero), (8, 1, .zero), (8, 2, .pos)]
-    ⟨h0, h1, h2, qa_f3 F, qa_f4 F, h5, h6, qa_f7 F, qa_f8 F, qa_f8b F, qa_f8c F⟩
-    [] trivial [] trivial [[(2, 3)], [(3, 6)], [(6, 0)]] ⟨l23, l36, l60⟩ (by decide)
+    (h6 : 0 < ⟪F.N 6, qU x⟫) : Gen.LexAny F :=
+  lexAny_of_Q_0157_g F hc hRA hdec hk7 h0 h1 h2 h5 h6
 
 def qaRim012567 : ZMod 4 → Fin 7 := ![0, 5, 3, 6]
 example : cycOK qaRim012567 ({3, 4, 8} : Finset (Fin 9)) ({0, 1, 2, 5, 6, 7} : Finset (Fin 9)) = true := by
   unfold qaRim012567; decide
+/-- General form of `lexAny_of_Q_012567`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3`. -/
+theorem lexAny_of_Q_012567_g
+    (F : S0xFac 9 s0x_S24 x)
+    (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+    {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hk7 : 0 < wKap7 x)
+    (h0 : ⟪F.N 0, qU x⟫ < 0)
+    (h1 : ⟪F.N 1, qU x⟫ < 0)
+    (h2 : ⟪F.N 2, qU x⟫ < 0)
+    (h5 : ⟪F.N 5, qU x⟫ < 0)
+    (h6 : ⟪F.N 6, qU x⟫ < 0)
+    : Gen.LexAny F := by
+  obtain ⟨l23, l36, l60⟩ := qa_lex F hc hRA hdec hk7
+  exact lexAny_of_view F qL (qFr x) qaRim012567 ({3, 4, 8} : Finset (Fin 9)) ({0, 1, 2, 5, 6, 7} : Finset (Fin 9))
+    [(0, 0, .neg), (1, 0, .neg), (2, 0, .neg), (3, 0, .pos), (4, 0, .pos), (5, 0, .neg), (6, 0, .neg), (7, 0, .neg), (8, 0, .zero), (8, 1, .zero), (8, 2, .pos)]
+    ⟨h0, h1, h2, qa_f3 F, qa_f4 F, h5, h6, qa_f7 F, qa_f8 F, qa_f8b F, qa_f8c F⟩
+    [] trivial [] trivial [[(3, 6)], [(6, 0)]] ⟨l36, l60⟩ (by decide)
+
 theorem lexAny_of_Q_012567 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
@@ -190,11 +258,7 @@ theorem lexAny_of_Q_012567 (F : S0xFac 9 s0x_S24 x)
     (h1 : ⟪F.N 1, qU x⟫ < 0)
     (h2 : ⟪F.N 2, qU x⟫ < 0)
     (h5 : ⟪F.N 5, qU x⟫ < 0)
-    (h6 : ⟪F.N 6, qU x⟫ < 0) : Gen.LexAny F := by
-  obtain ⟨l23, l36, l60⟩ := qa_lex F hc hRA hdec hk7
-  exact lexAny_of_view F qL (qFr x) qaRim012567 ({3, 4, 8} : Finset (Fin 9)) ({0, 1, 2, 5, 6, 7} : Finset (Fin 9))
-    [(0, 0, .neg), (1, 0, .neg), (2, 0, .neg), (3, 0, .pos), (4, 0, .pos), (5, 0, .neg), (6, 0, .neg), (7, 0, .neg), (8, 0, .zero), (8, 1, .zero), (8, 2, .pos)]
-    ⟨h0, h1, h2, qa_f3 F, qa_f4 F, h5, h6, qa_f7 F, qa_f8 F, qa_f8b F, qa_f8c F⟩
-    [] trivial [] trivial [[(3, 6)], [(6, 0)]] ⟨l36, l60⟩ (by decide)
+    (h6 : ⟪F.N 6, qU x⟫ < 0) : Gen.LexAny F :=
+  lexAny_of_Q_012567_g F hc hRA hdec hk7 h0 h1 h2 h5 h6
 
 end Minimality.T24.OSpec
