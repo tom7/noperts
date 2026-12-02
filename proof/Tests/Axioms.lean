@@ -333,6 +333,7 @@ import Minimality.Type24OB1EE7
 import Minimality.Type24OB1VE7
 import Minimality.Type24OB1EE8
 import Minimality.Type24OB1VE8
+import Minimality.Type24OB1VE8T7
 import Minimality.Type24OB1U
 import Minimality.Type24OB1UWire
 import Minimality.Type24OB1U2
@@ -6693,3 +6694,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.a132_W_t1
 #assert_standard_axioms Minimality.T24.OSpec.a132_LAC_A
 #assert_standard_axioms Minimality.T24.OSpec.a132_LAC_C
+
+-- OB1 VE8 T7a: phi4(v3) > 0 from h4 < h0 (Type24OB1VE8T7)
+#assert_standard_axioms Minimality.T24.Cell.ve8_N4_v3_pos
