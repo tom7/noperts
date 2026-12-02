@@ -482,6 +482,7 @@ import Minimality.Type24OffOB1T26R
 import Minimality.Type24OffOB1R25bbHA
 import Minimality.Type24OffOB1SpineA5s
 import Minimality.Type24OffOB1GLc
+import Minimality.Type24OffOB1K0VmAC
 import Minimality.Type24OffOB1R25bbK23
 import Minimality.Type24OffOB1SpineA5t
 import Minimality.Type24OffOB1SpineA5u
@@ -6466,3 +6467,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all29
 #assert_standard_axioms Minimality.T24.OSpec.all28_or_rupert_of_hole
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All29
+
+-- V_-AC region closer and the empty 4:063 cell (Carbon A123) (Type24OffOB1K0VmAC)
+#assert_standard_axioms Minimality.T24.OSpec.vm_bonus
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vmAC
