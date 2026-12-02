@@ -491,6 +491,7 @@ import Minimality.Type24OffOB1K0W
 import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1K0VS
+import Minimality.Type24OffOB1K0NoKJ
 import Minimality.Type24OffOB1K0QDefs
 import Minimality.Type24OffOB1J0RAId
 import Minimality.Type24OffOB1K0C34
@@ -6574,3 +6575,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- J0 RA tie identities (D3, D4b) (Type24OffOB1J0RAId)
 #assert_standard_axioms Minimality.T24.OSpec.d3_v2zero_p25_nonpos
 #assert_standard_axioms Minimality.T24.OSpec.d4b_one_lt_t
+
+-- 5-sign V_BC and V_AC-star without K_aff = 0 (Type24OffOB1K0NoKJ)
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc5_nokJ
+#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vacstar_nokJ
