@@ -496,6 +496,7 @@ import Minimality.Type24OffOB1R25bbHA
 import Minimality.Type24OffOB1SpineA5s
 import Minimality.Type24OffOB1GLc
 import Minimality.Type24OffOB1K0VmAC
+import Minimality.Type24OffOB1K0A133
 import Minimality.Type24OffOB1K0A130W
 import Minimality.Type24OffOB1K0A130P
 import Minimality.Type24OffOB1K0W
@@ -6708,3 +6709,11 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0asm_h7_iff
 #assert_standard_axioms Minimality.T24.OSpec.k0asm_k7_id
 #assert_standard_axioms Minimality.T24.OSpec.k0asm_k7_nonneg
+
+-- K0OpenRAr A133 letters (Type24OffOB1K0A133)
+#assert_standard_axioms Minimality.T24.OSpec.a133_VBCn
+#assert_standard_axioms Minimality.T24.OSpec.a133_VBCs_gt
+#assert_standard_axioms Minimality.T24.OSpec.a133_VBCs_lt
+#assert_standard_axioms Minimality.T24.OSpec.a133_Q57_tie
+#assert_standard_axioms Minimality.T24.OSpec.a133_V05m
+#assert_standard_axioms Minimality.T24.OSpec.a133_V25346
