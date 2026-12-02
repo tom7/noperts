@@ -141,6 +141,30 @@ theorem tc_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     left
     linarith
 
+/-- General form of `lexAny_of_tcb_gt1`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3`. -/
+theorem lexAny_of_tcb_gt1_g
+    (F : S0xFac 9 s0x_S24 x)
+    (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+    {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hk7 : 0 < wKap7 x)
+    (htie : vmC x / vmB x = vmBe x / vmGa x)
+    (h0 : ⟪F.N 0, tcU x⟫ < 0)
+    (h1 : ⟪F.N 1, tcU x⟫ < 0)
+    (h5 : ⟪F.N 5, tcU x⟫ < 0)
+    (h2 : 0 < ⟪F.N 2, tcU x⟫)
+    (h6 : 0 < ⟪F.N 6, tcU x⟫)
+    (hal : 1 < vmAl x)
+    : Gen.LexAny F := by
+  obtain ⟨l40, l02, l03⟩ := tc_lex F hc hRA hdec htie hal
+  refine lexAny_of_view F vbL2 (tcFr x) vbRim2 ({2, 3, 6} : Finset (Fin 9)) ({0, 1, 4, 5, 7, 8} : Finset (Fin 9))
+    [(0, 0, .neg), (1, 0, .neg), (2, 0, .pos), (3, 0, .pos), (4, 0, .neg), (5, 0, .neg), (6, 0, .pos),
+      (7, 0, .zero), (7, 1, .neg), (8, 0, .zero), (8, 1, .neg)]
+    ⟨h0, h1, h2, tc_f3 F, tc_f4 F, h5, h6, tc_f7z F, tc_f7l F hc hRA hdec hk7, tc_f8z F, ?_⟩
+    [] trivial [] trivial [[(4, 0)], [(0, 2)], [(0, 3)]] ⟨l40, l02, l03⟩ (by decide)
+  exact tc_f8l F
+
 theorem lexAny_of_tcb_gt1 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
@@ -150,14 +174,8 @@ theorem lexAny_of_tcb_gt1 (F : S0xFac 9 s0x_S24 x)
     (htie : vmC x / vmB x = vmBe x / vmGa x)
     (h0 : ⟪F.N 0, tcU x⟫ < 0) (h1 : ⟪F.N 1, tcU x⟫ < 0) (h5 : ⟪F.N 5, tcU x⟫ < 0)
     (h2 : 0 < ⟪F.N 2, tcU x⟫) (h6 : 0 < ⟪F.N 6, tcU x⟫)
-    (hal : 1 < vmAl x) : Gen.LexAny F := by
-  obtain ⟨l40, l02, l03⟩ := tc_lex F hc hRA hdec htie hal
-  refine lexAny_of_view F vbL2 (tcFr x) vbRim2 ({2, 3, 6} : Finset (Fin 9)) ({0, 1, 4, 5, 7, 8} : Finset (Fin 9))
-    [(0, 0, .neg), (1, 0, .neg), (2, 0, .pos), (3, 0, .pos), (4, 0, .neg), (5, 0, .neg), (6, 0, .pos),
-      (7, 0, .zero), (7, 1, .neg), (8, 0, .zero), (8, 1, .neg)]
-    ⟨h0, h1, h2, tc_f3 F, tc_f4 F, h5, h6, tc_f7z F, tc_f7l F hc hRA hdec hk7, tc_f8z F, ?_⟩
-    [] trivial [] trivial [[(4, 0)], [(0, 2)], [(0, 3)]] ⟨l40, l02, l03⟩ (by decide)
-  exact tc_f8l F
+    (hal : 1 < vmAl x) : Gen.LexAny F :=
+  lexAny_of_tcb_gt1_g F hc hRA hdec hk7 htie h0 h1 h5 h2 h6 hal
 
 theorem tc_P7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -286,6 +304,30 @@ theorem tc_lex2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     left
     linarith
 
+/-- General form of `lexAny_of_tcb_le1`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3 hal`. -/
+theorem lexAny_of_tcb_le1_g
+    (F : S0xFac 9 s0x_S24 x)
+    (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+    {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hk7 : 0 < wKap7 x)
+    (htie : vmC x / vmB x = vmBe x / vmGa x)
+    (h0 : ⟪F.N 0, tcU x⟫ < 0)
+    (h1 : ⟪F.N 1, tcU x⟫ < 0)
+    (h5 : ⟪F.N 5, tcU x⟫ < 0)
+    (h2 : 0 < ⟪F.N 2, tcU x⟫)
+    (h6 : 0 < ⟪F.N 6, tcU x⟫)
+    (hCA : (1 - vmAl x) / (vmGa x * wKap7 x) < vmC x / vmA x)
+    : Gen.LexAny F := by
+  obtain ⟨l40, l02, l03⟩ := tc_lex2 F hc hRA hdec htie hk7 hCA
+  refine lexAny_of_view F tcL2 (tcFr2 x) vbRim2 ({2, 3, 6} : Finset (Fin 9)) ({0, 1, 4, 5, 7, 8} : Finset (Fin 9))
+    [(0, 0, .neg), (1, 0, .neg), (2, 0, .pos), (3, 0, .pos), (4, 0, .neg), (5, 0, .neg), (6, 0, .pos),
+      (7, 0, .zero), (7, 1, .neg), (8, 0, .zero), (8, 1, .neg)]
+    ⟨h0, h1, h2, tc_f3 F, tc_f4 F, h5, h6, tc_f7z F, tc_f7w F hc hRA hdec htie hk7 hCA, tc_f8z F, ?_⟩
+    [] trivial [] trivial [[(4, 0)], [(0, 2)], [(0, 3)]] ⟨l40, l02, l03⟩ (by decide)
+  exact tc_f8w F
+
 theorem lexAny_of_tcb_le1 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
@@ -295,14 +337,8 @@ theorem lexAny_of_tcb_le1 (F : S0xFac 9 s0x_S24 x)
     (htie : vmC x / vmB x = vmBe x / vmGa x)
     (h0 : ⟪F.N 0, tcU x⟫ < 0) (h1 : ⟪F.N 1, tcU x⟫ < 0) (h5 : ⟪F.N 5, tcU x⟫ < 0)
     (h2 : 0 < ⟪F.N 2, tcU x⟫) (h6 : 0 < ⟪F.N 6, tcU x⟫)
-    (hal : vmAl x ≤ 1) (hCA : (1 - vmAl x) / (vmGa x * wKap7 x) < vmC x / vmA x) : Gen.LexAny F := by
-  obtain ⟨l40, l02, l03⟩ := tc_lex2 F hc hRA hdec htie hk7 hCA
-  refine lexAny_of_view F tcL2 (tcFr2 x) vbRim2 ({2, 3, 6} : Finset (Fin 9)) ({0, 1, 4, 5, 7, 8} : Finset (Fin 9))
-    [(0, 0, .neg), (1, 0, .neg), (2, 0, .pos), (3, 0, .pos), (4, 0, .neg), (5, 0, .neg), (6, 0, .pos),
-      (7, 0, .zero), (7, 1, .neg), (8, 0, .zero), (8, 1, .neg)]
-    ⟨h0, h1, h2, tc_f3 F, tc_f4 F, h5, h6, tc_f7z F, tc_f7w F hc hRA hdec htie hk7 hCA, tc_f8z F, ?_⟩
-    [] trivial [] trivial [[(4, 0)], [(0, 2)], [(0, 3)]] ⟨l40, l02, l03⟩ (by decide)
-  exact tc_f8w F
+    (hal : vmAl x ≤ 1) (hCA : (1 - vmAl x) / (vmGa x * wKap7 x) < vmC x / vmA x) : Gen.LexAny F :=
+  lexAny_of_tcb_le1_g F hc hRA hdec hk7 htie h0 h1 h5 h2 h6 hCA
 
 /-! ### Wtie: the W tie closer -/
 
@@ -386,6 +422,44 @@ theorem tw_k6 {A C α β γ m t a4 a5 c2 c6 DK : ℝ} (hA : 0 < A) (hC : 0 < C) 
   have hn' := not_lt.1 hn
   nlinarith [mul_le_mul_of_nonneg_right hn' h3.le, mul_pos hA G1, congrArg (fun z => γ * z) hreg]
 
+/-- Tie version of `w_k6real_g` (`DK <= 0`): strict `X > 0` and the equality `A alpha = C (beta + gamma - 1)`. -/
+theorem tw_k6_g {A C α β γ m t a4 a5 c2 c6 DK : ℝ} (hA : 0 < A) (hC : 0 < C) (ht : 0 < t)
+    (hα0 : 0 < α) (hγ : 0 < γ) (hα : c2 * α * t = a4 * m) (hβ : c2 * β * t = a4)
+    (hγ' : c2 * γ = c6) (hc2 : 0 < c2) (hc2d : c2 = a4 + DK) (hc6 : c6 = c2 + a5 - a4) (hDK : DK ≤ 0)
+    (hX : 0 < c6 * m * a4 + DK * ((1 - t) * a4 + t * a5)) (hreg : A * α = C * (β + γ - 1)) :
+    α = m * β ∧ 1 ≤ t * β ∧ 0 < β + γ - 1 ∧ A * (t * β - 1) < C * γ := by
+  have hct : 0 < c2 * t := mul_pos hc2 ht
+  have h1 : α = m * β := by
+    apply mul_left_cancel₀ hct.ne'
+    linear_combination hα - m * hβ
+  have h2 : 1 ≤ t * β := by
+    have : c2 * (t * β - 1) = -DK := by linear_combination hβ - hc2d
+    by_contra hn
+    nlinarith [mul_pos hc2 (sub_pos.2 (not_le.1 hn))]
+  have h3 : 0 < β + γ - 1 := by
+    have : 0 < A * α := mul_pos hA hα0
+    by_contra hn
+    nlinarith [mul_nonneg hC.le (neg_nonneg.2 (not_lt.1 hn))]
+  refine ⟨h1, h2, h3, ?_⟩
+  have hβ' : β = a4 / (t * c2) := by field_simp; linarith
+  have hγ'' : γ = c6 / c2 := by field_simp; linarith
+  have hα' : α = m * a4 / (t * c2) := by field_simp; linarith
+  have G : t * c2 ^ 2 * (γ * α - (t * β - 1) * (β + γ - 1)) =
+      c6 * m * a4 + DK * ((1 - t) * a4 + t * a5) := by
+    rw [hβ', hγ'', hα']
+    have hc6' : c6 = a5 + DK := by linarith
+    have hc2' : c2 = a4 + DK := hc2d
+    field_simp
+    rw [hc6']
+    rw [hc2'] at *
+    ring
+  have G1 : 0 < γ * α - (t * β - 1) * (β + γ - 1) := by
+    have : 0 < t * c2 ^ 2 * (γ * α - (t * β - 1) * (β + γ - 1)) := by rw [G]; exact hX
+    exact (mul_pos_iff_of_pos_left (by positivity)).1 this
+  by_contra hn
+  have hn' := not_lt.1 hn
+  nlinarith [mul_le_mul_of_nonneg_right hn' h3.le, mul_pos hA G1, congrArg (fun z => γ * z) hreg]
+
 theorem tw_f7z (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (htie : vmA x = wKap7 x * vmC x) (hk7 : 0 < wKap7 x) : ⟪F.N 7, wV1 x⟫ = 0 := by
@@ -417,13 +491,13 @@ def tvL : Fin 3 → Lev := ![.free, .pair 3 4, .pair 0 4]
 def tvRim : ZMod 5 → Fin 7 := ![0, 4, 6, 2, 5]
 
 set_option maxHeartbeats 3200000 in
-theorem lexAny_of_Wtie (F : S0xFac 9 s0x_S24 x)
+theorem lexAny_of_Wtie_g (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hs1 : 1 < s)
-    (hDK : k0DK x < 0) (hΔ : 0 < Delta24 x) (h4 : 1 ≤ oblX0 x 4)
+    (hDK : k0DK x ≤ 0) (hΔ : 0 < Delta24 x) (h4 : 1 ≤ oblX0 x 4)
     (htie : vmA x = wKap7 x * vmC x)
-    (ht : t ≤ 1 ∨ (t - 1) * vmC x < (s + t - 1) * wKap6 x t * vmA x) : Gen.LexAny F := by
+    (ht : (t ≤ 1 ∧ (t < 1 ∨ k0DK x < 0)) ∨ (t - 1) * vmC x < (s + t - 1) * wKap6 x t * vmA x) : Gen.LexAny F := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
   have hm : 0 < s + t - 1 := by linarith
   have hal0 := vm_alpha_pos F hc hRA hdec
@@ -442,15 +516,18 @@ theorem lexAny_of_Wtie (F : S0xFac 9 s0x_S24 x)
   have hc2d : k0c2 x = oblX0 x 4 + k0DK x := by unfold k0c2 k0DK; ring
   have hc6 : k0c6 x = k0c2 x + oblX0 x 5 - oblX0 x 4 := by
     have := k0_R2 x; have hk := k0_Kaff_zero F hkJ; linarith
-  obtain ⟨h_al, h_tb, h_bg, hk6⟩ := tw_k6 hA hC ht0 hal0 hga r1 r2 r3 hc2 hc2d hc6 hDK hX hreg
+  obtain ⟨h_al, h_tb, h_bg, hk6⟩ := tw_k6_g hA hC ht0 hal0 hga r1 r2 r3 hc2 hc2d hc6 hDK hX hreg
   have e1 : k0c2 x * (t * vmBe x - 1) = -k0DK x := by linear_combination r2 - hc2d
   have hDKC : vmA x * (-k0DK x) < vmC x * k0c6 x := by
     have h := mul_lt_mul_of_pos_left hk6 hc2
     nlinarith [h, congrArg (fun z => vmA x * z) e1, congrArg (fun z => vmC x * z) r3]
   have hc4 := w_c4 F hkJ hDKC
-  have ht' : t ≤ 1 ∨ (t - 1) * vmC x * vmGa x < (s + t - 1) * (t * vmBe x - 1) * vmA x := by
-    rcases ht with h | h
-    · exact Or.inl h
+  have himp : k0DK x < 0 → 1 < t * vmBe x := fun hd => by
+    by_contra hn
+    nlinarith [mul_nonneg hc2.le (sub_nonneg.2 (not_lt.1 hn))]
+  have ht' : (t ≤ 1 ∧ (t < 1 ∨ 1 < t * vmBe x)) ∨ (t - 1) * vmC x * vmGa x < (s + t - 1) * (t * vmBe x - 1) * vmA x := by
+    rcases ht with ⟨h, h'⟩ | h
+    · exact Or.inl ⟨h, h'.imp id himp⟩
     · right
       have h' := mul_lt_mul_of_pos_right h hga
       have e : (s + t - 1) * wKap6 x t * vmA x * vmGa x = (s + t - 1) * (t * vmBe x - 1) * vmA x := by
@@ -474,7 +551,7 @@ theorem lexAny_of_Wtie (F : S0xFac 9 s0x_S24 x)
       have : t * ((⟪x 5, wV1 x⟫ - ⟪x 4, wV1 x⟫) - (⟪x 2, wV1 x⟫ - ⟪x 4, wV1 x⟫)) =
           -(s + t - 1) + t * vmAl x + t * vmGa x := by linear_combination hy5 - t * e2
       rw [this, h_al]
-      nlinarith [mul_pos hm (sub_pos.2 h_tb), mul_pos ht0 hga]
+      nlinarith [mul_nonneg hm.le (sub_nonneg.2 h_tb), mul_pos ht0 hga]
     have h2 := (mul_pos_iff_of_pos_left ht0).1 h1
     linarith
   have hs6A : ⟪x 6, x 0 - x 4⟫ - ⟪x 4, x 0 - x 4⟫ = 0 := by
@@ -497,9 +574,22 @@ theorem lexAny_of_Wtie (F : S0xFac 9 s0x_S24 x)
     [(0, 0, .neg), (1, 0, .neg), (2, 0, .neg), (3, 0, .pos), (4, 0, .zero), (4, 1, .neg), (5, 0, .neg),
       (6, 0, .pos), (7, 0, .zero), (7, 1, .pos), (8, 0, .pos)]
     ⟨w_f0 F hc4, w_f1 F, w_f2 F hc hRA hdec hga h_al hk6, w_f3 F, w_f4 F, vm_f4b F, w_f5 F h4,
-      w_f6 F hc hRA hdec hm hga h_al h_tb ht', tw_f7z F hc hRA hdec htie hk7, tw_f7p F, ?_⟩
+      w_f6_g F hc hRA hdec hm hga h_al h_tb ht', tw_f7z F hc hRA hdec htie hk7, tw_f7p F, ?_⟩
     [] trivial [] trivial [[(2, 5)], [(5, 0)], [(6, 0)], [(0, 4)], [(6, 4)], [(2, 0)], [(2, 6)], [(2, 4)]]
     ⟨l25, l50, l60, l04, l64, l20, l26, l24⟩ (by decide)
   exact w_f8 F
+
+
+theorem lexAny_of_Wtie (F : S0xFac 9 s0x_S24 x)
+    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hs1 : 1 < s)
+    (hDK : k0DK x < 0) (hΔ : 0 < Delta24 x) (h4 : 1 ≤ oblX0 x 4)
+    (htie : vmA x = wKap7 x * vmC x)
+    (ht : t ≤ 1 ∨ (t - 1) * vmC x < (s + t - 1) * wKap6 x t * vmA x) : Gen.LexAny F :=
+  lexAny_of_Wtie_g F hkJ hc hRA hdec ht0 hs1 hDK.le hΔ h4 htie (by
+    rcases ht with h | h
+    · exact Or.inl ⟨h, Or.inr hDK⟩
+    · exact Or.inr h)
 
 end Minimality.T24.OSpec
