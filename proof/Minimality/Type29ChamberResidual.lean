@@ -6,6 +6,7 @@ public import Minimality.Type29ChamberTriangle
 public import Minimality.Type29ChamberTriangle015
 public import Minimality.Type29Chamber234Cover
 public import Minimality.Type29ChamberPencilPair
+public import Minimality.Type29ChamberFifthRayFormula
 public import Minimality.Type29ChamberFifthPentagon
 
 @[expose] public section
@@ -435,6 +436,15 @@ theorem Chamber29Remaining.fifthEdge_far_endpoint (N : NF29 x)
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hfit, _⟩ := h
   exact ⟨Minimality.H29.fifthEdge_far_endpoint N ⟨N.s, mem_fifthEdgeCapDistances N ht hOB⟩,
     hfit ht⟩
+
+/-- The unresolved fit below the wall can be posed entirely with
+the explicit endpoint formulas. -/
+theorem Chamber29Remaining.fifthEdge_explicit_fit (N : NF29 x)
+    (h : Chamber29Remaining N) (ht : N.t < 1) (hOB : OB6 x) :
+    ¬ FifthEdgeExplicitIntervalFit N := by
+  intro hf
+  exact (Chamber29Remaining.fifthEdge_far_endpoint N h ht hOB).2
+    ((fifthEdge_explicitIntervalFit_iff N ht hOB).1 hf)
 
 /-- In the canonical labeling, a positive 023 facing coefficient
 bounds the second height relative to its lateral coordinate. -/
