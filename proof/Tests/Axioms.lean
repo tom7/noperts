@@ -506,6 +506,7 @@ import Minimality.Type24OffOB1B1TVStarC
 import Minimality.Type24OffOB1Off03Tie
 import Minimality.Type24OffOB1SpineA5p
 import Minimality.Type24OffOB1Res42
+import Minimality.Type24OffOB1Res43
 import Minimality.Type24OffOB1R25bbB57
 import Minimality.Type24OffOB1B1TX2c
 import Minimality.Type24OffOB1SpineA5q
@@ -7394,3 +7395,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All42
 #assert_standard_axioms Minimality.T24.OSpec.j0resA_close42
 #assert_standard_axioms Minimality.T24.OSpec.j0resC_close42
+
+-- All43: J0 regime IV closed (J0 done off OB1) (Type24OffOB1Res43)
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All43
+#assert_standard_axioms Minimality.T24.OSpec.j0IV_close2
+#assert_standard_axioms Minimality.T24.OSpec.a133_D35p_w0
+#assert_standard_axioms Minimality.T24.OSpec.j0iv_hbt
