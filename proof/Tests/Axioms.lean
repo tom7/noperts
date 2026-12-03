@@ -555,6 +555,7 @@ import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1K0R4Split
 import Minimality.Type24OffOB1K0TieWrap
+import Minimality.Type24OffOB1K0G1T1
 import Minimality.Type24OffOB1K0VS
 import Minimality.Type24OffOB1K0NoKJ
 import Minimality.Type24OffOB1K0QDefs
@@ -7591,3 +7592,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0q2_e54ng1
 #assert_standard_axioms Minimality.T24.K0fc.k0q2_core
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_Q2_all
+
+-- L26- letter and k0G1_P01neg (Type24OffOB1K0G1T1)
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e26m
+#assert_standard_axioms Minimality.T24.K0fc.k0G1_P01neg
