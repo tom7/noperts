@@ -641,6 +641,7 @@ import Minimality.Type24OB1VE8T7F
 import Minimality.Type24OB1VE8D06
 import Minimality.Type24OB1VE8T7G
 import Minimality.Type24HRimS2
+import Minimality.Type24OffOB1Res44
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7401,3 +7402,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0IV_close2
 #assert_standard_axioms Minimality.T24.OSpec.a133_D35p_w0
 #assert_standard_axioms Minimality.T24.OSpec.j0iv_hbt
+
+-- All44: K0 cut by the Corner Slide Lemma at x4 (Type24OffOB1Res44)
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All44
+#assert_standard_axioms Minimality.T24.OSpec.k0cornerOK_rupert
+#assert_standard_axioms Minimality.T24.OSpec.k0corner_core
