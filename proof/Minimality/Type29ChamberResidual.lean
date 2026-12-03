@@ -678,6 +678,48 @@ theorem Chamber29Remaining.double_negative_both_below (N : NF29 x)
   nlinarith only [hG4,mul_nonneg h.1.2.1.le (sub_nonneg.mpr hh.2),
     mul_nonpos_of_nonpos_of_nonneg N.hb2.le (sub_nonneg.mpr hh.1)]
 
+/-- Above unit second height, the two backward fifth-edge facings
+force the first height strictly above the second. -/
+theorem Chamber29Remaining.height_order_of_double_negative (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hh : 1 ≤ N.h2) :
+    N.h2 < N.h0 := by
+  let r := (1-N.t)/N.s
+  let B := N.b0+r*N.a0
+  let C := N.b2+r*N.a2
+  have hr : 0 < r := div_pos (sub_pos.mpr hc.1) N.hs
+  have he : N.s*r = 1-N.t := by dsimp [r]; field_simp [N.hs.ne']
+  have hlat : 0 < N.b0-N.b2 := sub_pos.mpr (N.hb2.trans h.1.2.1)
+  have hgap := (lt_div_iff₀ hlat).1 (Chamber29Remaining.double_negative_shape_bounds N h hc).1
+  have hBC : B < C := by
+    apply lt_of_mul_lt_mul_left _ N.hs.le
+    dsimp [B,C]
+    nlinarith only [hgap,congrArg (fun z : ℝ => z*(N.a2-N.a0)) he]
+  have hC : C < 0 := add_neg N.hb2 (mul_neg_of_pos_of_neg hr h.1.1)
+  have h023 : N.dG4 < r*N.dG := by
+    apply lt_of_mul_lt_mul_left _ N.hs.le
+    nlinarith only [hc.2.2,congrArg (fun z : ℝ => z*N.dG) he]
+  have hf : N.dG4-r*N.dG = (N.h2-1)*(C-B)+(N.h2-N.h0)*(-C) := by
+    dsimp [NF29.dG4,NF29.dG,B,C]
+    ring
+  by_contra! hn
+  have hp := mul_nonneg (sub_nonneg.mpr hh) (sub_nonneg.mpr hBC.le)
+  have hq := mul_nonneg (sub_nonneg.mpr hn) (neg_nonneg.mpr hC.le)
+  linarith only [hf,h023,hp,hq]
+
+/-- Below both cap walls, the remaining double-negative shapes
+have both heights greater than one, in strict decreasing order. -/
+theorem Chamber29Remaining.double_negative_unit_height_cut (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1) :
+    1 < N.h2 ∧ N.h2 < N.h0 := by
+  obtain ⟨hG,_,hhigh⟩ := Chamber29Remaining.double_negative_both_below N h hc hs
+  have h2 : 1 < N.h2 := by
+    by_contra! hn
+    have h0 : 1 < N.h0 := hhigh.resolve_right (not_lt_of_ge hn)
+    dsimp only [NF29.dG] at hG
+    nlinarith only [hG,mul_pos_of_neg_of_neg h.1.1 (sub_neg.mpr h0),
+      mul_nonpos_of_nonpos_of_nonneg N.ha0.le (sub_nonneg.mpr hn)]
+  exact ⟨h2,Chamber29Remaining.height_order_of_double_negative N h hc h2.le⟩
+
 /-- In the forward 012 sector below the 015 wall, a nonnegative
 023 coefficient forces the first height strictly below the second. -/
 theorem Chamber29Remaining.height_order_of_fourthEdge (N : NF29 x)
