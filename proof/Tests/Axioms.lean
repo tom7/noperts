@@ -246,6 +246,7 @@ import Minimality.Type24OffOB1K0S1Split
 import Minimality.Type24OffOB1K0S1G1
 import Minimality.Type24OffOB1Res37
 import Minimality.Type24OffOB1K0G1Wide
+import Minimality.Type24OffOB1K0G1V61b
 import Minimality.Type24OffOB1K0G2Lin
 import Minimality.Type24OffOB1K0G2Psi
 import Minimality.Type24OffOB1K0R4W0
@@ -7293,3 +7294,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.v03_l62
 #assert_standard_axioms Minimality.T24.OSpec.j0g_v03L_gen
 #assert_standard_axioms Minimality.T24.OSpec.j0g_v03L
+
+-- K0 G1 V61 letters P6, P7 (Type24OffOB1K0G1V61b)
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P6
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P7
