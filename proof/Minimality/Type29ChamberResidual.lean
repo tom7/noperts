@@ -372,6 +372,20 @@ theorem type29_k1_of_uniform_pentagonCover (N : NF29 x) (hk : K1_29 N) (hOB : OB
   simpa only [image_sigma29] using Gen.lexAny_isRupert _ N.sigma.inj
     (lexAny_of_chamberPentagonCover N.sigma (sigma_OB hOB) (cover N.sigma hb ha hV'))
 
+/-- In canonical K1a, the entire part of the remainder above the
+124 wall lies strictly below the 234 facing wall. The 2364 comparison
+is therefore available everywhere on that side. -/
+theorem Chamber29Remaining.fifthEdge_above_one (N : NF29 x)
+    (h : Chamber29Remaining N) (ht : 1 < N.t) :
+    N.D234 < N.del2 ∧ ChamberCapFiveQuad N := by
+  obtain ⟨⟨ha, hb, _⟩, _, _, _, _, _, _, _, _, _, h1435, _⟩ := h
+  have h023 := fifthEdge_023_pos_of_t_gt_one N ha hb ht
+  have hD : N.D234 < N.del2 := lt_of_not_ge fun hD => h1435 ⟨ht, h023, hD⟩
+  have hP4 : 0 < N.P4 := by simpa [NF29.P4, mul_comm] using N.hF5
+  have hP5 : 0 < N.P5 := by simpa [NF29.P5, mul_comm] using N.hF4
+  have h012 := (mul_neg_of_neg_of_pos (sub_neg.mpr ht) hP4).trans (mul_pos N.hs hP5)
+  exact ⟨hD, (chamberCapFiveQuad_iff N).mpr ⟨ht, h012, h023, hD.le⟩⟩
+
 private theorem rupert_or_chamber29Remaining (N : NF29 x)
     (hk : N.a2 < 0 ∧ 0 < N.b0 ∧ N.V < 0) (hZ : ¬ Z29 x) (hOB : OB6 x) :
     IsRupert (univ.image x) ∨ Chamber29Remaining N := by

@@ -96,6 +96,42 @@ private theorem fifthEdge_facing (N : NF29 x) :
       (add_neg_of_nonpos_of_neg (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht) hd.le)
         (mul_neg_of_pos_of_neg (sub_pos.mpr N.hst) N.hb2)) hD
 
+/-- If the fifth edge crosses the 124 wall in canonical K1a, the
+023 facet faces strictly forward. The 035 facet bounds the slope
+when the 023 coefficient of that slope is negative. -/
+theorem fifthEdge_023_pos_of_t_gt_one (N : NF29 x) (ha : N.a2 < 0)
+    (hb : 0 < N.b0) (ht : 1 < N.t) :
+    (1 - N.t) * N.dG < N.s * N.dG4 := by
+  let A := 1 - N.b0 - N.h0
+  have h035 : 0 < N.s * A + N.a0 * (N.t - 1) := by
+    dsimp only [A]
+    nlinarith only [N.d035]
+  have hA : 0 < A := by
+    have hneg := mul_neg_of_neg_of_pos N.ha0 (sub_pos.mpr ht)
+    exact pos_of_mul_pos_left (by linarith only [h035, hneg]) N.hs.le
+  have hh0 : 0 < 1 - N.h0 := by dsimp [A] at hA; linarith
+  by_cases hg : 0 ≤ N.dG
+  · have hh2 : 0 < 1 - N.h2 := by
+      by_contra! h
+      have hneg := mul_neg_of_neg_of_pos ha hh0
+      have hnonpos := mul_nonpos_of_nonneg_of_nonpos (neg_nonneg.mpr N.ha0.le) h
+      dsimp [dG] at hg
+      nlinarith only [hg, hneg, hnonpos]
+    have hdg4 : 0 < N.dG4 := by
+      dsimp [dG4]
+      exact sub_pos.mpr ((mul_neg_of_neg_of_pos N.hb2 hh0).trans (mul_pos hb hh2))
+    exact (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht.le) hg).trans_lt
+      (mul_pos N.hs hdg4)
+  · have hg' : N.dG < 0 := lt_of_not_ge hg
+    have he : (-N.a0) * N.dG4 + A * N.dG = (1 - N.h0) * N.DG5 := by
+      dsimp [A, dG4, dG, DG5, D02]
+      ring
+    have hDG5 : 0 < N.DG5 := N.hDG5
+    have hp := mul_pos N.hs (mul_pos hh0 hDG5)
+    have hq := mul_neg_of_pos_of_neg h035 hg'
+    apply lt_of_mul_lt_mul_left _ (neg_nonneg.mpr N.ha0.le)
+    nlinarith only [hp, hq, congrArg (fun r : ℝ => N.s * r) he]
+
 /-- On the side `t < 1` only two further affine facing inequalities
 determine whether the fifth corner edge exposes the 1235 rim. -/
 theorem chamberFifth1235_iff (N : NF29 x) :
