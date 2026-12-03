@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29ChamberFifthRay
+public import Minimality.Type29ChamberFifthCollar
 public import Mathlib.Topology.Algebra.Affine
 
 @[expose] public section
@@ -174,12 +174,71 @@ theorem fifthRay_finite_band_cover_iff (w : ℝ³) {l u : ℝ} (hl : 0 < l) :
         Set.range (Function.update x 6 (x 5-s • w)) := by ext p; simp
     simpa only [hrange, fifthRayHull] using (rupert_iff_rupert_set _).1 h
 
-/-- A finite band cover of the whole interval in the positive-near-cap case. -/
+/-- A fit with the base as outer hull covers an initial segment,
+including the collapsed cap. The rest can be covered by positive bands. -/
 def FifthEdgeIntervalBandCover (N : NF29 x) : Prop :=
   let r := (1 - N.t) / N.s
   let w := (x 1 - x 4) + r • (x 5 - x 1)
   let D := fifthEdgeCapDistances N r
-  0 < sInf D ∧ FifthRayBandCover x w (Set.Icc (sInf D) (sSup D))
+  (0 < sInf D ∧ FifthRayBandCover x w (Set.Icc (sInf D) (sSup D))) ∨
+    ∃ c > 0, IsRupertPair (fifthRayHull x w c) (fifthRayHull x w 0) ∧
+      FifthRayBandCover x w (Set.Icc c (sSup D))
+
+private theorem fifthRay_rupertSet_of_band (w : ℝ³) {a s b : ℝ}
+    (ha : 0 ≤ a) (has : a ≤ s) (hsb : s ≤ b)
+    (hfit : IsRupertPair (fifthRayHull x w b) (fifthRayHull x w a)) :
+    IsRupertSet (fifthRayHull x w s) := by
+  have hf := rupert_fifth_ray_of_band w ha has hsb hfit
+  have hrange : (↑(Finset.univ.image (Function.update x 6 (x 5-s • w))) : Set ℝ³) =
+      Set.range (Function.update x 6 (x 5-s • w)) := by ext p; simp
+  simpa only [hrange, fifthRayHull] using (rupert_iff_rupert_set _).1 hf
+
+/-- The collapsed cap has an initial certified band of positive length
+on every ray because the six fixed vertices admit a strict fit. -/
+theorem fifthRay_initial_band (N : NF29 x) (w : ℝ³) :
+    ∃ c > 0, IsRupertPair (fifthRayHull x w c) (fifthRayHull x w 0) := by
+  obtain ⟨ε, hε, hcollar⟩ := fifthEdge_base_cap_collar N
+  let c := ε / (2 * (‖w‖ + 1))
+  have hden : 0 < 2 * (‖w‖ + 1) := mul_pos (by norm_num) (by positivity)
+  have hc : 0 < c := div_pos hε hden
+  have hce : c * (2 * (‖w‖ + 1)) = ε := div_mul_cancel₀ _ hden.ne'
+  have hd : dist (x 5 - c • w) (x 5) < ε := by
+    rw [dist_eq_norm, show (x 5-c • w)-x 5 = -(c • w) by abel, norm_neg,
+      norm_smul, Real.norm_of_nonneg hc.le]
+    nlinarith only [hce, hc, mul_nonneg hc.le (norm_nonneg w)]
+  have h5 : x 5 ∈ fifthEdgeBaseHull x := subset_convexHull ℝ _ ⟨5, by decide, rfl⟩
+  refine ⟨c, hc, ?_⟩
+  rw [fifthRayHull_zero]
+  exact hcollar _ ⟨x 5, h5, hd⟩
+
+/-- Finite band coverage is complete for the closed admissible interval,
+including when the near endpoint is zero. -/
+theorem fifthEdge_interval_band_cover_iff (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x) :
+    let r := (1 - N.t) / N.s
+    let w := (x 1 - x 4) + r • (x 5 - x 1)
+    let D := fifthEdgeCapDistances N r
+    FifthEdgeIntervalBandCover N ↔
+      ∀ s ∈ Set.Icc (sInf D) (sSup D), IsRupertSet (fifthRayHull x w s) := by
+  let r := (1 - N.t) / N.s
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let D := fifthEdgeCapDistances N r
+  have hmem : N.s ∈ D := mem_fifthEdgeCapDistances N ht hOB
+  have hl : 0 ≤ sInf D := le_csInf ⟨N.s, hmem⟩ fun _ hs => hs.1.1.le
+  change FifthEdgeIntervalBandCover N ↔
+    ∀ s ∈ Set.Icc (sInf D) (sSup D), IsRupertSet (fifthRayHull x w s)
+  constructor
+  · rintro (⟨ha, hbands⟩ | ⟨c, hc, hinitial, hbands⟩) s hs
+    · exact (fifthRay_finite_band_cover_iff w ha).2 hbands s hs
+    · by_cases hsc : s ≤ c
+      · exact fifthRay_rupertSet_of_band w le_rfl (hl.trans hs.1) hsc hinitial
+      · exact (fifthRay_finite_band_cover_iff w hc).2 hbands s ⟨(le_of_not_ge hsc), hs.2⟩
+  · intro h
+    rcases hl.eq_or_lt with hzero | hpos
+    · obtain ⟨c, hc, hfit⟩ := fifthRay_initial_band N w
+      refine Or.inr ⟨c, hc, hfit, (fifthRay_finite_band_cover_iff w hc).1 ?_⟩
+      intro s hs
+      exact h s ⟨hzero ▸ hc.le.trans hs.1, hs.2⟩
+    · exact Or.inl ⟨hpos, (fifthRay_finite_band_cover_iff w hpos).1 h⟩
 
 theorem rupert_of_fifthEdge_interval_band_cover (N : NF29 x)
     (ht : N.t < 1) (hOB : OB6 x) (hcover : FifthEdgeIntervalBandCover N) :
@@ -190,9 +249,9 @@ theorem rupert_of_fifthEdge_interval_band_cover (N : NF29 x)
   have hmem : N.s ∈ D := mem_fifthEdgeCapDistances N ht hOB
   have hlower : BddBelow D := ⟨0, fun _ hs => hs.1.1.le⟩
   have hupper : BddAbove D := ⟨_, fun _ hs => hs.2.1.le⟩
-  obtain ⟨hl,hbands⟩ := hcover
-  have hf := (fifthRay_finite_band_cover_iff w hl).2 hbands N.s
-    ⟨csInf_le hlower hmem, le_csSup hupper hmem⟩
+  have hf : IsRupertSet (fifthRayHull x w N.s) :=
+    (fifthEdge_interval_band_cover_iff N ht hOB).1 hcover N.s
+      ⟨csInf_le hlower hmem, le_csSup hupper hmem⟩
   have hx := congrArg (fun v : ℝ³ => x 5-v) (fifthEdge_eq_smul_of_slope N)
   rw [sub_sub_cancel] at hx
   have hrange : (↑(Finset.univ.image x) : Set ℝ³) = Set.range x := by ext p; simp
