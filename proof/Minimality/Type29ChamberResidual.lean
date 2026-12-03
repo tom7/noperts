@@ -369,6 +369,73 @@ theorem Chamber29Remaining.fifthEdge_near_endpoint (N : NF29 x)
     exact hf
   · exact Or.inr ⟨hC, ha, he, hfit ht⟩
 
+/-- A nonacute angle 354 forces angle 364 to be strictly obtuse
+at any distinct cap with obtuse angles 365 and 465. -/
+private theorem fifthEdge_strict_angle364 {y : ℝ³} (hy : y ≠ x 5)
+    (hC : ⟪x 3 - x 5, x 4 - x 5⟫ ≤ 0)
+    (hOB : OB6 (Function.update x 6 y)) :
+    ⟪x 3 - y, x 4 - y⟫ < 0 := by
+  have he (i : Fin 7) : x i - x 5 = (x i - y) - (x 5 - y) := by abel
+  have h3 : ⟪x 3 - y, x 5 - y⟫ ≤ 0 := by simpa using hOB.2.1
+  have h4 : ⟪x 4 - y, x 5 - y⟫ ≤ 0 := by simpa using hOB.2.2
+  have hpos := real_inner_self_pos.mpr (sub_ne_zero.mpr (Ne.symm hy))
+  let u := x 3 - y
+  let v := x 4 - y
+  let w := x 5 - y
+  change ⟪u, v⟫ < 0
+  rw [he 3, he 4] at hC
+  change ⟪u - w, v - w⟫ ≤ 0 at hC
+  change ⟪u, w⟫ ≤ 0 at h3
+  change ⟪v, w⟫ ≤ 0 at h4
+  change 0 < ⟪w, w⟫ at hpos
+  simp only [inner_sub_left, inner_sub_right] at hC
+  rw [real_inner_comm v w] at hC
+  linarith only [hC, h3, h4, hpos]
+
+/-- In the collapsed-near-endpoint case, the far endpoint cannot
+be on the 364 right-angle wall. -/
+theorem fifthEdge_far_endpoint_nonacute (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x)
+    (hC : ⟪x 3 - x 5, x 4 - x 5⟫ ≤ 0) :
+    let r := (1 - N.t) / N.s
+    let w := (x 1 - x 4) + r • (x 5 - x 1)
+    let b := sSup (fifthEdgeCapDistances N r)
+    let y := x 5 - b • w
+    b = N.del2 / (r * N.del2 - (1-r) * N.b2) ∨
+      (N.dG4 < r * N.dG ∧ b = N.DG5 / (r * N.dG - N.dG4)) ∨
+      ⟪x 3 - y, x 5 - y⟫ = 0 ∨ ⟪x 4 - y, x 5 - y⟫ = 0 := by
+  let r := (1 - N.t) / N.s
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let b := sSup (fifthEdgeCapDistances N r)
+  let y := x 5 - b • w
+  have hw : w ≠ 0 := by
+    intro hz
+    have he := fifthEdge_eq_smul_of_slope N
+    change x 5 - x 6 = N.s • w at he
+    rw [hz, smul_zero] at he
+    exact (by decide : (5 : Fin 7) ≠ 6) (N.inj (sub_eq_zero.mp he))
+  obtain ⟨hb, hob, _, _, hactive⟩ :=
+    fifthEdge_far_endpoint N ⟨N.s, mem_fifthEdgeCapDistances N ht hOB⟩
+  have hy : y ≠ x 5 := by
+    intro he
+    have he' : x 5 - y = 0 := sub_eq_zero.mpr he.symm
+    have : b • w = 0 := by simpa only [y, sub_sub_cancel] using he'
+    exact (smul_ne_zero hb.ne' hw) this
+  rcases hactive with h | h | h | h | h
+  · exact Or.inl h
+  · exact Or.inr (Or.inl h)
+  · exact ((ne_of_lt (fifthEdge_strict_angle364 hy hC hob)) h).elim
+  · exact Or.inr (Or.inr (Or.inl h))
+  · exact Or.inr (Or.inr (Or.inr h))
+
+/-- In the remaining chamber below the wall, the far cap is on
+an active boundary and its inner shadow still has to be fitted. -/
+theorem Chamber29Remaining.fifthEdge_far_endpoint (N : NF29 x)
+    (h : Chamber29Remaining N) (ht : N.t < 1) (hOB : OB6 x) :
+    FifthEdgeFarBoundary N ((1 - N.t) / N.s) ∧ ¬ FifthEdgeIntervalFit N := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hfit, _⟩ := h
+  exact ⟨Minimality.H29.fifthEdge_far_endpoint N ⟨N.s, mem_fifthEdgeCapDistances N ht hOB⟩,
+    hfit ht⟩
+
 /-- In the canonical labeling, a positive 023 facing coefficient
 bounds the second height relative to its lateral coordinate. -/
 theorem Chamber29Remaining.b2_add_h2_lt_one (N : NF29 x)

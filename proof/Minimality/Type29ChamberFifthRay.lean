@@ -272,6 +272,79 @@ theorem fifthEdge_near_endpoint (N : NF29 x) {r : ℝ}
     dsimp [q, A, B, C, c] at he
     linear_combination he
 
+/-- The far endpoint is on one of the two facet walls or one of
+the three right-angle walls. Several walls can be active at once. -/
+def FifthEdgeFarBoundary (N : NF29 x) (r : ℝ) : Prop :=
+    let w := (x 1 - x 4) + r • (x 5 - x 1)
+    let b := sSup (fifthEdgeCapDistances N r)
+    let y := x 5 - b • w
+    let L234 := N.del2 / (r * N.del2 - (1-r) * N.b2)
+    let L023 := N.DG5 / (r * N.dG - N.dG4)
+    let e := N.dG4 < r * N.dG
+    0 < b ∧ OB6 (Function.update x 6 y) ∧ b ≤ L234 ∧ (e → b ≤ L023) ∧
+      (b = L234 ∨ (e ∧ b = L023) ∨
+        ⟪x 3 - y, x 4 - y⟫ = 0 ∨ ⟪x 3 - y, x 5 - y⟫ = 0 ∨
+        ⟪x 4 - y, x 5 - y⟫ = 0)
+
+/-- The far endpoint satisfies every weak bound and has an active wall. -/
+theorem fifthEdge_far_endpoint (N : NF29 x) {r : ℝ}
+    (hne : (fifthEdgeCapDistances N r).Nonempty) : FifthEdgeFarBoundary N r := by
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let D := fifthEdgeCapDistances N r
+  let b := sSup D
+  let y : ℝ → ℝ³ := fun s => x 5 - s • w
+  let L234 := N.del2 / (r * N.del2 - (1-r) * N.b2)
+  let L023 := N.DG5 / (r * N.dG - N.dG4)
+  let e := N.dG4 < r * N.dG
+  let p : Fin 3 → ℝ → ℝ :=
+    ![fun s => ⟪x 3 - y s, x 4 - y s⟫, fun s => ⟪x 3 - y s, x 5 - y s⟫,
+      fun s => ⟪x 4 - y s, x 5 - y s⟫]
+  have hp (i : Fin 3) : Continuous (p i) := by
+    fin_cases i <;> dsimp [p, y] <;> fun_prop
+  have hOB (s : ℝ) : OB6 (Function.update x 6 (y s)) ↔ ∀ i, p i s ≤ 0 := by
+    unfold OB6
+    simp [p, Fin.forall_fin_succ]
+  have hupper : BddAbove D := ⟨L234, fun _ hs => hs.2.1.le⟩
+  have ⟨s, hs⟩ := hne
+  have hb : 0 < b := hs.1.1.trans_le (le_csSup hupper hs)
+  have h234 : b ≤ L234 := csSup_le hne fun _ hs => hs.2.1.le
+  have h023 (h : e) : b ≤ L023 := csSup_le hne fun _ hs => (hs.2.2 h).le
+  have hpb (i : Fin 3) : p i b ≤ 0 := by
+    have hsub : D ⊆ {s | p i s ≤ 0} := fun s hs => (hOB s).1 hs.1.2 i
+    exact closure_minimal hsub (isClosed_le (hp i) continuous_const) (csSup_mem_closure hne hupper)
+  refine ⟨hb, (hOB b).2 hpb, h234, h023, ?_⟩
+  change b = L234 ∨ (e ∧ b = L023) ∨ p 0 b = 0 ∨ p 1 b = 0 ∨ p 2 b = 0
+  by_contra! hn
+  let U : Set ℝ := {s | s < L234 ∧ (e → s < L023)} ∩ ⋂ i, {s | p i s < 0}
+  have hU : IsOpen U := by
+    apply IsOpen.inter _ (isOpen_iInter_of_finite fun i => isOpen_lt (hp i) continuous_const)
+    by_cases he : e
+    · simp only [he, true_implies]
+      exact (isOpen_Iio (a := L234)).inter (isOpen_Iio (a := L023))
+    · simp only [he, false_implies, and_true]
+      exact isOpen_Iio (a := L234)
+  have hUb : b ∈ U := by
+    refine ⟨⟨lt_of_le_of_ne h234 hn.1, fun he => lt_of_le_of_ne (h023 he) (hn.2.1 he)⟩, ?_⟩
+    apply Set.mem_iInter.mpr
+    intro i
+    apply lt_of_le_of_ne (hpb i)
+    fin_cases i
+    · exact hn.2.2.1
+    · exact hn.2.2.2.1
+    · exact hn.2.2.2.2
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hU b hUb
+  have hz : b + ε/2 ∈ Metric.ball b ε := by
+    rw [Metric.mem_ball, Real.dist_eq, show b + ε/2 - b = ε/2 by ring,
+      abs_of_pos (half_pos hε)]
+    exact half_lt_self hε
+  obtain ⟨⟨hz234, hz023⟩, hzp⟩ := hball hz
+  have hzD : b + ε/2 ∈ D := by
+    refine ⟨⟨by linarith, (hOB _).2 (fun i => ?_)⟩, hz234, hz023⟩
+    have hi : p i (b + ε/2) < 0 := Set.mem_iInter.mp hzp i
+    exact hi.le
+  have := le_csSup hupper hzD
+  linarith
+
 /-- Normalizing the ray separates the facing signs from the cap
 distance. The signed forms are the two linear functions of slope. -/
 theorem fifthEdge_normalized_facing_forms (N : NF29 x) :
