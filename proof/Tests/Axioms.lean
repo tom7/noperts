@@ -245,6 +245,7 @@ import Minimality.Type24HoleStatement
 import Minimality.Type24OffOB1K0S1Split
 import Minimality.Type24OffOB1K0S1G1
 import Minimality.Type24OffOB1Res37
+import Minimality.Type24OffOB1K0R4W0
 import Minimality.Type24OffOB1Res36
 import Minimality.Type24HoleEP
 import Minimality.EdgePlaneRim3
@@ -7038,3 +7039,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0r4_Wf6pos_min
 #assert_standard_axioms Minimality.T24.OSpec.j0r4_hw_of_tlt1
 #assert_standard_axioms Minimality.T24.OSpec.j0r4_W_tlt1_of_Wf6pos
+
+-- K0 R4 DK = 0: W view, facet 6 negative (Type24OffOB1K0R4W0)
+#assert_standard_axioms Minimality.T24.OSpec.wr4_f6
+#assert_standard_axioms Minimality.T24.OSpec.wr4_f7m
+#assert_standard_axioms Minimality.T24.OSpec.k0gap_c6
+#assert_standard_axioms Minimality.T24.OSpec.k0gap_lz
+#assert_standard_axioms Minimality.T24.OSpec.k0gap_r4_id
+#assert_standard_axioms Minimality.T24.OSpec.k0gap_r4_f6
+#assert_standard_axioms Minimality.T24.OSpec.k0gap_r4_f7m
+#assert_standard_axioms Minimality.T24.OSpec.k0gap_r4_chain
+#assert_standard_axioms Minimality.T24.OSpec.k0gap_R4_W0
