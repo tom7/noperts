@@ -671,6 +671,7 @@ import Minimality.Type24OffOB1K0TieLetters
 import Minimality.Type24OffOB1Res47
 import Minimality.Type24OffOB1K0FaceChordR4
 import Minimality.Type24OffOB1K0FaceChordR4b
+import Minimality.Type24OffOB1Res50
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7671,3 +7672,11 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L63
 #assert_standard_axioms Minimality.T24.K0fc.k0g1_T2_L16
 #assert_standard_axioms Minimality.T24.K0fc.k0g1_T2_L63
+
+-- Type24OffOB1Res50: All50 split, c1 < 1 closed by LCSL (Type24OffOB1Res50)
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_lcsl
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_lcsl_nar5
+#assert_standard_axioms Minimality.T24.OSpec.k0r50_g1core
+#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce13
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all50
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All50
