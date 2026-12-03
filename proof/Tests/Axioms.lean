@@ -541,6 +541,7 @@ import Minimality.Type24OffOB1R25bbHA
 import Minimality.Type24OffOB1SpineA5s
 import Minimality.Type24OffOB1GLc
 import Minimality.Type24OffOB1K0VmAC
+import Minimality.Type24OffOB1K0G1Split
 import Minimality.Type24OffOB1K0A133
 import Minimality.Type24OffOB1K0A130W
 import Minimality.Type24OffOB1K0A130P
@@ -7438,3 +7439,23 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- Add Type24OffOB1K0FaceChordR4b: k0fcR4_L1 face-chord letter (Type24OffOB1K0FaceChordR4b)
 #assert_standard_axioms Minimality.T24.K0fc.k0fcR4_L1
+
+-- Add K0 G1 VBC5 cone and window split (Type24OffOB1K0G1Split) (Type24OffOB1K0G1Split)
+#assert_standard_axioms Minimality.T24.K0fc.vbU_split
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_vbc5_cone
+#assert_standard_axioms Minimality.T24.K0fc.k0vb_f15e
+#assert_standard_axioms Minimality.T24.K0fc.k0vb_f6
+#assert_standard_axioms Minimality.T24.K0fc.k0vb_f2
+#assert_standard_axioms Minimality.T24.K0fc.k0vb_f1w
+#assert_standard_axioms Minimality.T24.K0fc.k0vb_f5w
+#assert_standard_axioms Minimality.T24.K0fc.k0vb_f0
+#assert_standard_axioms Minimality.T24.K0fc.k0_g_ge1
+#assert_standard_axioms Minimality.T24.K0fc.k0_a2_ge1
+#assert_standard_axioms Minimality.T24.K0fc.k0_mu_DK
+#assert_standard_axioms Minimality.T24.K0fc.k0vb_mu_B3
+#assert_standard_axioms Minimality.T24.K0fc.k0_c4_gt1_of_c5
+#assert_standard_axioms Minimality.T24.K0fc.k0vb_cornA
+#assert_standard_axioms Minimality.T24.K0fc.k0vb_cornB
+#assert_standard_axioms Minimality.T24.K0fc.k0vb_coords
+#assert_standard_axioms Minimality.T24.K0fc.k0vb_mu_of_kJ
+#assert_standard_axioms Minimality.T24.K0fc.k0G1_split
