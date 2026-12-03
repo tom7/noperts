@@ -6,6 +6,7 @@ public import Minimality.Type29ChamberTriangle
 public import Minimality.Type29ChamberTriangle015
 public import Minimality.Type29Chamber234Cover
 public import Minimality.Type29ChamberPencilPair
+public import Minimality.Type29ChamberFifthCollar
 public import Minimality.Type29ChamberFifthRayFormula
 public import Minimality.Type29ChamberFifthPentagon
 
@@ -346,7 +347,20 @@ def Chamber29Remaining (N : NF29 x) : Prop :=
     ¬ ChamberFifth1435 N ∧ ¬ ChamberFifth1435 N.sigma ∧
     ChamberFifth0153Residual N ∧ ChamberFifth0153Residual N.sigma ∧
     (N.t < 1 → ¬ FifthEdgeIntervalFit N) ∧
-    (N.sigma.t < 1 → ¬ FifthEdgeIntervalFit N.sigma)
+    (N.sigma.t < 1 → ¬ FifthEdgeIntervalFit N.sigma) ∧
+    ¬ FifthEdgeBaseCapFit x
+
+/-- A neighborhood of the whole six-vertex hull is uniformly covered.
+Every remaining cap is a positive distance from that hull. -/
+theorem Chamber29Remaining.fifthEdge_cap_separation (N : NF29 x)
+    (h : Chamber29Remaining N) :
+    ∃ ε > 0, (∀ p ∈ fifthEdgeBaseHull x, ε ≤ dist (x 6) p) ∧
+      ∀ y : ℝ³, (∃ p ∈ fifthEdgeBaseHull x, dist y p < ε) →
+        IsRupertPair (convexHull ℝ (Set.range (Function.update x 6 y))) (fifthEdgeBaseHull x) := by
+  obtain ⟨ε, hε, hcollar⟩ := fifthEdge_base_cap_collar N
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hfit⟩ := h
+  refine ⟨ε, hε, fun p hp => le_of_not_gt fun hlt => hfit ?_, hcollar⟩
+  simpa only [FifthEdgeBaseCapFit, Function.update_eq_self] using hcollar (x 6) ⟨p, hp, hlt⟩
 
 /-- Below the wall the unresolved interval fits have only two possible
 outer endpoints. When the cap collapses, the six fixed vertices give the
@@ -506,7 +520,7 @@ private theorem rupert_or_chamber29Remaining (N : NF29 x)
   have hneg := hwall.1
   refine Or.inr ⟨hk, h,
     qHeightResidual_of_obstructions N hOB hneg.2.1 hwall.2.1,
-    qHeightResidual_of_obstructions N.sigma (sigma_OB hOB) hneg.2.2 hwall.2.2, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    qHeightResidual_of_obstructions N.sigma (sigma_OB hOB) hneg.2.2 hwall.2.2, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact fun hc => hR (Gen.lexAny_isRupert _ N.inj (lexAny_of_chamberPencilPair N hOB hc))
   · intro hc
     apply hR
@@ -564,6 +578,9 @@ private theorem rupert_or_chamber29Remaining (N : NF29 x)
   · intro ht hfit
     apply hR
     simpa only [image_sigma29] using rupert_of_fifthEdge_interval N.sigma ht (sigma_OB hOB) hfit
+
+  · intro hfit
+    exact hR (rupert_of_fifthEdge_base_cap_fit hfit)
 
 /-- Every unresolved K1 instance has a canonical K1a representative. -/
 theorem type29_rupert_or_remaining (N : NF29 x) (hk : K1_29 N)
