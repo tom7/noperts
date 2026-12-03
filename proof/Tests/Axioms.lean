@@ -555,6 +555,7 @@ import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1K0R4Split
 import Minimality.Type24OffOB1K0TieWrap
+import Minimality.Type24OffOB1K0G1T1b
 import Minimality.Type24OffOB1K0G1T1
 import Minimality.Type24OffOB1K0VS
 import Minimality.Type24OffOB1K0NoKJ
@@ -7596,3 +7597,13 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- L26- letter and k0G1_P01neg (Type24OffOB1K0G1T1)
 #assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e26m
 #assert_standard_axioms Minimality.T24.K0fc.k0G1_P01neg
+
+-- K0 G1 T1: letters and wrapper (residual cell as hypothesis) (Type24OffOB1K0G1T1b)
+#assert_standard_axioms Minimality.T24.K0fc.k0G1_T1
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e32bT
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L50a
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L36
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L35le
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L35gt
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L06
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L06b
