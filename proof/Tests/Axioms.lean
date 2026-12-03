@@ -565,6 +565,7 @@ import Minimality.Type24OffOB1J0RAId
 import Minimality.Type24OffOB1K0C34
 import Minimality.Type24OffOB1K0QB
 import Minimality.Type24OffOB1K0TC
+import Minimality.Type24OffOB1K0G1Tie
 import Minimality.Type24OffOB1K0TieS
 import Minimality.Type24OffOB1K0QC
 import Minimality.Type24OffOB1K0QA
@@ -7473,3 +7474,11 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce8
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all45
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All45
+
+-- Lean: K0 G1 tie r=1 and g=1 cone (Type24OffOB1K0G1Tie) (Type24OffOB1K0G1Tie)
+#assert_standard_axioms Minimality.T24.K0fc.tcb_ge1
+#assert_standard_axioms Minimality.T24.K0fc.k0_tcU_of_cone
+#assert_standard_axioms Minimality.T24.K0fc.k0_kap7_pos
+#assert_standard_axioms Minimality.T24.K0fc.k0_a2_gt1_of_c4
+#assert_standard_axioms Minimality.T24.K0fc.k0G1_tie
+#assert_standard_axioms Minimality.T24.K0fc.k0G1_g1_cone
