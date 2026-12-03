@@ -1314,11 +1314,263 @@ theorem Chamber29Remaining.fourth01432_metric_strip (N : NF29 x)
         sub_eq_zero.mp ((mul_eq_zero.mp hz23).resolve_left N.ht.ne'),
         (mul_eq_zero.mp hzA).resolve_left (mul_pos N.ht (sub_pos.mpr h2)).ne'⟩
 
+/-- The opposite fourth-edge ray rotated toward the opposite third
+edge until it reaches facet 023. It stays tangent to facet 346. -/
+noncomputable def fourth0143WallRay (N : NF29 x) : ℝ³ :=
+  let F := s0x_fac29 N.facets
+  let u := x 3-x 6
+  let v := x 4-x 6
+  (-⟪F.N 2,-v⟫) • u - ⟪F.N 2,u⟫ • v
+
+/-- The two facet walls containing the 023/346 view ray. -/
+theorem fourth0143WallRay_tangent (N : NF29 x) :
+    let F := s0x_fac29 N.facets
+    ⟪F.N 2,fourth0143WallRay N⟫ = 0 ∧ ⟪F.N 7,fourth0143WallRay N⟫ = 0 := by
+  let F := s0x_fac29 N.facets
+  let u := x 3-x 6
+  let v := x 4-x 6
+  have hu : ⟪F.N 7,u⟫ = 0 := by
+    rw [← F.hN,F.zero 7 3 (by decide),F.zero 7 6 (by decide),sub_self]
+  have hv : ⟪F.N 7,v⟫ = 0 := by
+    rw [← F.hN,F.zero 7 4 (by decide),F.zero 7 6 (by decide),sub_self]
+  constructor
+  · change ⟪F.N 2,(-⟪F.N 2,-v⟫) • u - ⟪F.N 2,u⟫ • v⟫ = 0
+    rw [inner_sub_right,real_inner_smul_right,real_inner_smul_right,inner_neg_right,neg_neg,
+      mul_comm,sub_self]
+  · change ⟪F.N 7,(-⟪F.N 2,-v⟫) • u - ⟪F.N 2,u⟫ • v⟫ = 0
+    rw [inner_sub_right,real_inner_smul_right,real_inner_smul_right,hu,hv,mul_zero,mul_zero,sub_zero]
+
+open LexCell in
+/-- Strict nontangent facings and front comparisons suffice at the
+023/346 ray. A single tilt resolves the two tangent facets. -/
+theorem fourth0143WallRay_mem_closure (N : NF29 x) (σ : ℝ)
+    (hσ : σ = 1 ∨ σ = -1)
+    (hvol : σ * Split.det3 (x 0-x 4) (x 1-x 3) (x 3-x 4) < 0)
+    (hu : ∀ i ∈ ({1,3,5} : Finset (Fin 9)),
+      0 < ⟪(s0x_fac29 N.facets).N i,fourth0143WallRay N⟫)
+    (hd : ∀ i ∈ ({0,4,6} : Finset (Fin 9)),
+      ⟪(s0x_fac29 N.facets).N i,fourth0143WallRay N⟫ < 0)
+    (hf : ∀ i, 0 < σ * fifthBackupFrontForms x .rim0143 (fourth0143WallRay N) i) :
+    fourth0143WallRay N ∈ closure (fifthBackupViews N .rim0143) := by
+  let F := s0x_fac29 N.facets
+  let r := FifthBackupRim.rim0143
+  let q := fourth0143WallRay N
+  let u := x 3-x 6
+  let w := x 5-x 6
+  let b := ⟪F.N 2,u⟫
+  let c := ⟪F.N 2,w⟫
+  let d := (-(|c|+1)/b) • u - w
+  have hb : 0 < b := by
+    change 0 < ⟪F.N 2,x 3-x 6⟫
+    rw [← F.hN,F.zero 2 3 (by decide),zero_sub,neg_pos]
+    exact F.neg 2 6 (by decide)
+  have hd2 : ⟪F.N 2,d⟫ < 0 := by
+    change ⟪F.N 2, (-(|c|+1)/b) • u-w⟫ < 0
+    rw [inner_sub_right,real_inner_smul_right]
+    change (-(|c|+1)/b)*b-c < 0
+    rw [div_mul_cancel₀ _ hb.ne']
+    linarith only [neg_abs_le c]
+  have hu7 : ⟪F.N 7,d⟫ > 0 := by
+    have h7u : ⟪F.N 7,u⟫ = 0 := by
+      rw [← F.hN,F.zero 7 3 (by decide),F.zero 7 6 (by decide),sub_self]
+    have h7w : ⟪F.N 7,w⟫ < 0 := by
+      rw [← F.hN,F.zero 7 6 (by decide),sub_zero]
+      exact F.neg 7 5 (by decide)
+    change 0 < ⟪F.N 7, (-(|c|+1)/b) • u-w⟫
+    rw [inner_sub_right,real_inner_smul_right,h7u,mul_zero,zero_sub,neg_pos]
+    exact h7w
+  obtain ⟨hq2,hq7⟩ := fourth0143WallRay_tangent N
+  have hU (i : Fin 9) (hi : i ∈ r.up) : LexPos3 ⟪F.N i,q⟫ ⟪F.N i,d⟫ 0 := by
+    by_cases he : i = 7
+    · subst i
+      exact Or.inr ⟨hq7,Or.inl hu7⟩
+    · have hmem : i ∈ ({1,3,5} : Finset (Fin 9)) := by
+        change i ∈ ({1,3,5,7} : Finset (Fin 9)) at hi
+        simpa [he] using hi
+      exact Or.inl (hu i hmem)
+  have hD (i : Fin 9) (hi : i ∈ r.down) : LexPos3 (-⟪F.N i,q⟫) (-⟪F.N i,d⟫) 0 := by
+    by_cases he : i = 2
+    · subst i
+      exact Or.inr ⟨neg_eq_zero.mpr hq2,Or.inl (neg_pos.mpr hd2)⟩
+    · have hmem : i ∈ ({0,4,6} : Finset (Fin 9)) := by
+        change i ∈ ({0,2,4,6} : Finset (Fin 9)) at hi
+        simpa [he] using hi
+      exact Or.inl (neg_pos.mpr (hd i hmem))
+  have ht : Tendsto (fun e : ℝ => q + e • d) (𝓝[>] 0) (𝓝 q) := by
+    have hc : Continuous fun e : ℝ => q + e • d := by fun_prop
+    simpa using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
+  apply mem_closure_of_tendsto ht
+  have hUp := Filter.eventually_all_finset r.up |>.2 fun i hi => ev_lexPos3 (hU i hi)
+  have hDn := Filter.eventually_all_finset r.down |>.2 fun i hi => ev_lexPos3 (hD i hi)
+  have hF := eventually_all.2 fun i : Fin 5 => ev_lexPos3 (Or.inl (hf i) :
+    LexPos3 (σ * fifthBackupFrontForms x r q i) (σ * fifthBackupFrontForms x r d i) 0)
+  filter_upwards [hUp,hDn,hF] with e hUp hDn hF
+  refine ⟨⟨?_,?_⟩,front_of_quadForms hσ hvol ?_⟩
+  · intro i hi
+    simpa only [inner_add_right,real_inner_smul_right,mul_zero,add_zero] using hUp i hi
+  · intro i hi
+    rw [inner_add_right,real_inner_smul_right]
+    linarith only [hDn i hi]
+  · intro i
+    have hh := hF i
+    change 0 < σ * fifthBackupFrontForms x r (q+e • d) i
+    unfold fifthBackupFrontForms
+    rw [quadFrontForms_add,mul_add,mul_left_comm σ e]
+    simpa only [fifthBackupFrontForms,mul_zero,add_zero] using hh
+
+/-- If the 023/346 ray belongs to the closed 0143 view cone, its
+14 depth row excludes the negative side of the fourth-edge strip.
+Equality on that side requires both third-edge Gram entries to vanish. -/
+theorem Chamber29Remaining.fourth0143_wall_depth (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hv : fourth0143WallRay N ∈ closure (fifthBackupViews N .rim0143)) :
+    let z := fun i => ⟪x i,x 4-x 6⟫
+    z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0) := by
+  let F := s0x_fac29 N.facets
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let w := x 5-x 6
+  let a := ⟪F.N 2,-v⟫
+  let b := ⟪F.N 2,u⟫
+  let S := N.s+N.t-1
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
+  have hOB := (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.1
+  have hn := notLex_of_holeR23 N h23
+  have ha : 0 < a := by
+    obtain ⟨_,_,_,h02⟩ := fourthEdge_reverse_facing_values N
+    have he : -v = x 6-x 4 := by dsimp [v]; abel
+    have hneg := Chamber29Remaining.fourthEdge_023_negative N h hs (fourthEdge_012_forward_of_0153 N hc hs)
+    change 0 < ⟪F.N 2,-v⟫
+    rw [he,h02]
+    exact mul_pos (sub_pos.mpr hneg) (sq_pos_of_ne_zero N.hD)
+  have hb : 0 < b := by
+    change 0 < ⟪F.N 2,x 3-x 6⟫
+    rw [← F.hN,F.zero 2 3 (by decide),zero_sub,neg_pos]
+    exact F.neg 2 6 (by decide)
+  have he : S • (x 1-x 4) = (1-N.t) • v + N.t • w := by
+    dsimp [S,v,w]
+    nf29_vec N
+  have hed := congrArg (fun y : ℝ³ => ⟪u,y⟫) he
+  simp only [inner_add_right,real_inner_smul_right] at hed
+  have h3v : (1-N.t)*⟪u,v⟫ ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos (sub_pos.mpr hc.1).le hOB.1
+  have h3w : N.t*⟪u,w⟫ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos N.ht.le hOB.2.1
+  have hu : ⟪u,x 1-x 4⟫ ≤ 0 := by
+    apply nonpos_of_mul_nonpos_right _ hS
+    rw [hed]
+    exact add_nonpos h3v h3w
+  have hr := fifthBackupRows_of_not_lexAny N .rim0143 hn hv (2 : Fin 4)
+  change 0 ≤ ⟪x 4-x 1, -a • u-b • v⟫ at hr
+  have hr' : 0 ≤ a*⟪u,x 1-x 4⟫ + b*(⟪x 1,v⟫-⟪x 4,v⟫) := by
+    rw [inner_sub_right,real_inner_smul_right,real_inner_smul_right] at hr
+    have hrev : x 4-x 1 = -(x 1-x 4) := by abel
+    rw [hrev,inner_neg_left,inner_neg_left,← real_inner_comm (x 1-x 4) u,
+      inner_sub_left (x 1) (x 4) v] at hr
+    linarith only [hr]
+  have hd : 0 ≤ b*(⟪x 1,v⟫-⟪x 4,v⟫) := by
+    linarith only [hr',mul_nonpos_of_nonneg_of_nonpos ha.le hu]
+  refine ⟨sub_nonneg.mp (nonneg_of_mul_nonneg_right hd hb),?_⟩
+  intro heq
+  change ⟪x 1,v⟫ = ⟪x 4,v⟫ at heq
+  rw [heq,sub_self,mul_zero,add_zero] at hr'
+  have huz : ⟪u,x 1-x 4⟫ = 0 :=
+    le_antisymm hu (nonneg_of_mul_nonneg_right hr' ha)
+  rw [huz,mul_zero] at hed
+  have hvz : (1-N.t)*⟪u,v⟫ = 0 := by linarith only [hed,h3v,h3w]
+  have hwz : N.t*⟪u,w⟫ = 0 := by linarith only [hed,hvz]
+  exact ⟨(mul_eq_zero.mp hvz).resolve_left (sub_pos.mpr hc.1).ne',
+    (mul_eq_zero.mp hwz).resolve_left N.ht.ne'⟩
+
+
+/-- Two sufficiently separated slopes of the closed 0143 cone on the
+opposite side of facet 346 give a metric-independent cover. -/
+def Chamber0143WidePair (N : NF29 x) : Prop :=
+  N.t ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t ∧
+    ∃ l r : ℝ, 0 < l ∧ N.b0*l < N.t*N.h0*(r-l) ∧
+      (-l • (x 3-x 6)-(x 4-x 6)) ∈ closure (fifthBackupViews N .rim0143) ∧
+      (-r • (x 3-x 6)-(x 4-x 6)) ∈ closure (fifthBackupViews N .rim0143)
+
+theorem lexAny_of_chamber0143WidePair (N : NF29 x) (hOB : OB6 x)
+    (hb0 : 0 < N.b0) (h : Chamber0143WidePair N) : LexAny29 (s0x_fac29 N.facets) := by
+  by_contra hn
+  obtain ⟨hp,l,r,hl,hGap,hL,hR⟩ := h
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let w := x 1-x 4
+  let A := ⟪u,v⟫
+  let B := ⟪v,v⟫
+  let K := ⟪u-v,u⟫
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  have hA : A ≤ 0 := hOB.1
+  have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hth := mul_pos N.ht N.hh0
+  have hrl : 0 < r-l := by
+    apply pos_of_mul_pos_right _ hth.le
+    exact (mul_pos hb0 hl).trans hGap
+  have hr : 0 < r := by linarith only [hrl,hl]
+  have hL' := fifthBackupRows_of_not_lexAny N .rim0143 hn hL (3 : Fin 4)
+  have hR0 := fifthBackupRows_of_not_lexAny N .rim0143 hn hR (0 : Fin 4)
+  have hR2 := fifthBackupRows_of_not_lexAny N .rim0143 hn hR (2 : Fin 4)
+  change 0 ≤ ⟪x 4-x 3,-l • u-v⟫ at hL'
+  change 0 ≤ ⟪x 0-x 1,-r • u-v⟫ at hR0
+  change 0 ≤ ⟪x 4-x 1,-r • u-v⟫ at hR2
+  have h43 : x 4-x 3 = -(u-v) := by dsimp [u,v]; abel
+  have he : N.t • (x 0-x 1) =
+      (N.t*N.h0) • (u-v)-N.b0 • v+(p-N.t) • w := by
+    dsimp [u,v,w,p,NF29.P0_sp]
+    nf29_vec N
+  have hlow : B-A ≤ l*K := by
+    rw [h43,inner_neg_left,inner_sub_right,real_inner_smul_right,
+      inner_sub_left u v v] at hL'
+    change 0 ≤ -(-l*K-(A-B)) at hL'
+    linarith only [hL']
+  let q := -r • u-v
+  have hw : ⟪w,q⟫ ≤ 0 := by
+    rw [show x 4-x 1 = -w by dsimp [w]; abel,inner_neg_left] at hR2
+    exact neg_nonneg.mp hR2
+  have hqp := congrArg (fun z : ℝ³ => ⟪z,q⟫) he
+  simp only [inner_add_left,inner_sub_left ((N.t*N.h0) • (u-v)) (N.b0 • v) q,
+    real_inner_smul_left] at hqp
+  have hq1 : ⟪u-v,q⟫ = -(r*K+A-B) := by
+    dsimp only [q]
+    rw [inner_sub_right,real_inner_smul_right,inner_sub_left u v v]
+    change -r*K-(A-B) = _
+    ring
+  have hq2 : ⟪v,q⟫ = -(r*A+B) := by
+    dsimp only [q]
+    rw [inner_sub_right,real_inner_smul_right,← real_inner_comm v u]
+    change -r*A-B = _
+    ring
+  rw [hq1,hq2] at hqp
+  have hhigh : N.t*N.h0*(r*K+A-B) ≤ N.b0*B := by
+    have hpw : (p-N.t)*⟪w,q⟫ ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hp) hw
+    have hq0 : 0 ≤ N.t*⟪x 0-x 1,q⟫ := mul_nonneg N.ht.le hR0
+    nlinarith only [hqp,hpw,hq0,mul_nonpos_of_nonneg_of_nonpos (mul_pos hb0 hr).le hA]
+  have h1 := mul_le_mul_of_nonneg_left hlow (mul_pos hth hr).le
+  have h2 := mul_le_mul_of_nonneg_left hhigh hl.le
+  have h3 := mul_lt_mul_of_pos_right hGap hB
+  have h4 : N.t*N.h0*(r-l)*A ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos (mul_pos hth hrl).le hA
+  nlinarith only [h1,h2,h3,h4]
+
+/-- The geometric two-ray cover leaves no point of the canonical slice. -/
+theorem Chamber29Remaining.not_chamber0143WidePair (N : NF29 x)
+    (h : Chamber29Remaining N) : ¬ Chamber0143WidePair N := by
+  have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
+  have hOB := (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.1
+  exact fun hc => notLex_of_holeR23 N h23 (lexAny_of_chamber0143WidePair N hOB h.1.2.1 hc)
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
   Chamber29Remaining N ∧
     (∀ i : Fin 9, ¬ (admissibleViews (univ.image x) ((s0x_S29 i).image x)).Nonempty) ∧
-    (ChamberFifth0153 N → N.s < 1 → Fourth01432DepthFailure x ∧ Fourth01432MetricStrip N)
+    ¬ Chamber0143WidePair N ∧
+    (ChamberFifth0153 N → N.s < 1 → Fourth01432DepthFailure x ∧ Fourth01432MetricStrip N ∧
+      (fourth0143WallRay N ∈ closure (fifthBackupViews N .rim0143) →
+        let z := fun i => ⟪x i,x 4-x 6⟫
+        z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0)))
 
 end Minimality.H29
