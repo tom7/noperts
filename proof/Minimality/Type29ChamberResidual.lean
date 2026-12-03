@@ -294,14 +294,14 @@ private theorem qHeightResidual_of_obstructions (N : NF29 x) (hOB : OB6 x)
 /-- The open fifth-edge region and the portion of its tangent wall
 where the same 1235 tilt can be obtained. -/
 def ChamberFifth1235Sector (N : NF29 x) : Prop :=
-  (N.t < 1 ∧ (1 - N.t) * N.P4 < N.s * N.P5 ∧ (1 - N.t) * N.dG < N.s * N.dG4) ∨
+  (N.t < 1 ∧ (1 - N.t) * N.P4 ≤ N.s * N.P5 ∧ (1 - N.t) * N.dG ≤ N.s * N.dG4) ∨
   (N.t = 1 ∧ 0 < N.dG4 ∧ N.b2 + N.h2 < 0)
 
 private theorem fifth1235Sector_tilt (N : NF29 x) (h : ChamberFifth1235Sector N) :
-    N.t ≤ 1 ∧ ChamberFifth1235Tilt N := by
+    N.t ≤ 1 ∧ ChamberFifth1235LexTilt N := by
   rcases h with h | ⟨ht, hdG, hb⟩
-  · exact ⟨h.1.le, ChamberFifth1235.toTilt N ((chamberFifth1235_iff N).mpr h)⟩
-  · exact ⟨ht.le, chamberFifth1235Tilt_at_t_one N ht hdG hb⟩
+  · exact ⟨h.1.le, chamberFifth1235LexTilt_of_t_lt_one N h.1 h.2.1 h.2.2⟩
+  · exact ⟨ht.le, ChamberFifth1235Tilt.toLexTilt N (chamberFifth1235Tilt_at_t_one N ht hdG hb)⟩
 
 /-- Failure of the 1235 comparison and its backup certificates. -/
 def ChamberFifth1235Residual (N : NF29 x) : Prop :=

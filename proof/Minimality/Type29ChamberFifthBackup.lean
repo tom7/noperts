@@ -330,7 +330,7 @@ def ChamberFifthBackupCover (N : NF29 x) : Prop :=
       (scaledEdge N (fifthCoupledPair r i).1 (fifthCoupledPair r i).2) (fifthCoupledRay b i))
 
 theorem fifthCoupledRows_of_not_lexAny (N : NF29 x)
-    (ha : N.a2 < 0) (hc : ChamberFifth1235Tilt N)
+    (ha : N.a2 < 0) (hc : ChamberFifth1235LexTilt N)
     (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
     {k : ℕ} {r : Fin k → FifthBackupRim} {b : Fin k → Fin 3 → ℝ}
     (hview : ∀ i, chamberCornerVector x (b i) ∈ closure (fifthBackupViews N (r i)))
@@ -351,7 +351,7 @@ theorem fifthCoupledRows_of_not_lexAny (N : NF29 x)
 
 open Chamber234Cert in
 theorem lexAny_of_chamberFifthBackupCover (N : NF29 x) (hOB : OB6 x)
-    (ha : N.a2 < 0) (hc : ChamberFifth1235Tilt N)
+    (ha : N.a2 < 0) (hc : ChamberFifth1235LexTilt N)
     (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
     (hb : ChamberFifthBackupCover N) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn

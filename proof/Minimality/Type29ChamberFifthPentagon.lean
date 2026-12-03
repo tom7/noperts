@@ -230,7 +230,7 @@ theorem lexAny_of_chamberPentagonCover (N : NF29 x) (hOB : OB6 x)
   lexAny_of_chamberPentagonCoverWith N hOB false (fun he => Bool.noConfusion he) h
 
 theorem lexAny_of_chamberFifthPentagonCover (N : NF29 x) (hOB : OB6 x)
-    (ha : N.a2 < 0) (hc : ChamberFifth1235Tilt N)
+    (ha : N.a2 < 0) (hc : ChamberFifth1235LexTilt N)
     (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
     (h : ChamberFifthPentagonCover N) : LexAny29 (s0x_fac29 N.facets) := by
   apply lexAny_of_chamberPentagonCoverWith N hOB true _ h
