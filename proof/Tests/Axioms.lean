@@ -521,6 +521,7 @@ import Minimality.Type24OffOB1J0Pieces
 import Minimality.Type24OffOB1J0VB
 import Minimality.Type24OffOB1J0Pencil
 import Minimality.Type24OffOB1J0Disp
+import Minimality.Type24OffOB1Res41
 import Minimality.Type24OffOB1J0GapLet
 import Minimality.Type24OffOB1J0Asm4Id
 import Minimality.Type24OffOB1J0AsmII
@@ -7362,3 +7363,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0w_exists
 #assert_standard_axioms Minimality.T24.OSpec.j0disp_III
 #assert_standard_axioms Minimality.T24.OSpec.j0disp_IV
+
+-- All41: J0 III closed, J0 IV reduced (Type24OffOB1Res41)
+#assert_standard_axioms Minimality.T24.OSpec.noWall_of_all28
+#assert_standard_axioms Minimality.T24.OSpec.hcor_of_nw
+#assert_standard_axioms Minimality.T24.OSpec.j0IV_close
+#assert_standard_axioms Minimality.T24.OSpec.j0resA_to41
+#assert_standard_axioms Minimality.T24.OSpec.j0resC_to41
+#assert_standard_axioms Minimality.T24.OSpec.j0resB_to41
+#assert_standard_axioms Minimality.T24.OSpec.j0resD_to41
+#assert_standard_axioms Minimality.T24.OSpec.q45ResSTG41_of_40
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all41
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All41
