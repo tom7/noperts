@@ -4,6 +4,7 @@ public import Minimality.Type29Chamber234
 public import Minimality.Type29ChamberCapFive
 public import Minimality.Type29ChamberCofactor
 public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 @[expose] public section
@@ -180,10 +181,22 @@ theorem strictGramSigns_iff_slack (r : Fin 6 → ℝ) :
       rw [ite_eq_left rfl] at h
       linarith only [h, ha, hs d hd]
 
+/-- The signed coordinate columns used in Gram certificates. -/
+def gramSlackColumn (i j : Fin 6) : ℝ :=
+  if i = j then (if i.val < 3 then 1 else -1) else 0
+
+private theorem gramSlackColumn_sum (s : Fin 6 → ℝ) :
+    (∑ i, (if i.val < 3 then s i else -s i) • gramSlackColumn i) = s := by
+  classical
+  ext j
+  simp only [gramSlackColumn, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero,
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+  by_cases h : j.val < 3 <;> simp [h]
+
 /-- The six fixed columns generate all allowed slack vectors. -/
 theorem gramSlackSigns_eq_columns (s : Fin 6 → ℝ) (hs : GramSlackSigns s) :
     ∃ w : Fin 6 → ℝ, (∀ i, 0 ≤ w i) ∧
-      s = ∑ i, w i • (fun j : Fin 6 => if i = j then (if i.val < 3 then 1 else -1) else 0) := by
+      s = ∑ i, w i • gramSlackColumn i := by
   classical
   let w : Fin 6 → ℝ := fun i => if i.val < 3 then s i else -s i
   refine ⟨w, ?_, ?_⟩
@@ -195,10 +208,189 @@ theorem gramSlackSigns_eq_columns (s : Fin 6 → ℝ) (hs : GramSlackSigns s) :
     · simpa [w] using hs.2.1
     · simpa [w] using hs.2.2.1
     · simpa [w] using hs.2.2.2
-  · ext j
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-    by_cases h : j.val < 3 <;> simp [w, h]
+  · exact (gramSlackColumn_sum s).symm
+
+open Submodule in
+theorem gramSlackColumn_span : span ℝ (Set.range gramSlackColumn) = ⊤ := by
+  apply top_unique
+  intro s _
+  rw [← gramSlackColumn_sum s]
+  apply sum_mem
+  intro i _
+  exact smul_mem _ _ (subset_span (Set.mem_range_self i))
+
+/-- The weak Gram search retains only the signs and the homogeneous
+failure rows. Diagonal positivity can be imposed separately. -/
+def WeakGramFailure {ι : Type*} (row : ι → Fin 6 → ℝ) (g : Fin 6 → ℝ) : Prop :=
+  GramSlackSigns g ∧ ∀ i, 0 ≤ ∑ j, row i j * g j
+
+/-- A simultaneous choice of failure rows is infeasible with all three
+diagonals positive exactly when one of the three individual targets
+rules it out. If every individual test has a witness, their sum
+satisfies the same rows and has all three diagonals positive. -/
+theorem weakGramFailure_targets {ι : Type*} (row : ι → Fin 6 → ℝ) :
+    (¬ ∃ g, WeakGramFailure row g ∧ ∀ d ∈ ({0, 1, 2} : Finset (Fin 6)), 0 < g d) ↔
+      ∃ d ∈ ({0, 1, 2} : Finset (Fin 6)), ¬ ∃ g, WeakGramFailure row g ∧ 0 < g d := by
+  classical
+  constructor
+  · intro h
+    by_contra! hnone
+    obtain ⟨g₀, ⟨h₀, hr₀⟩, hp₀⟩ := hnone 0 (by decide)
+    obtain ⟨g₁, ⟨h₁, hr₁⟩, hp₁⟩ := hnone 1 (by decide)
+    obtain ⟨g₂, ⟨h₂, hr₂⟩, hp₂⟩ := hnone 2 (by decide)
+    apply h
+    refine ⟨g₀ + g₁ + g₂, ⟨⟨?_, ?_, ?_, ?_⟩, ?_⟩, ?_⟩
+    · intro d hd
+      exact add_nonneg (add_nonneg (h₀.1 d hd) (h₁.1 d hd)) (h₂.1 d hd)
+    · exact add_nonpos (add_nonpos h₀.2.1 h₁.2.1) h₂.2.1
+    · exact add_nonpos (add_nonpos h₀.2.2.1 h₁.2.2.1) h₂.2.2.1
+    · exact add_nonpos (add_nonpos h₀.2.2.2 h₁.2.2.2) h₂.2.2.2
+    · intro i
+      simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
+      exact add_nonneg (add_nonneg (hr₀ i) (hr₁ i)) (hr₂ i)
+    · intro d hd
+      simp only [mem_insert, mem_singleton] at hd
+      rcases hd with rfl | rfl | rfl
+      · exact add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg hp₀ (h₁.1 0 (by decide)))
+          (h₂.1 0 (by decide))
+      · exact add_pos_of_pos_of_nonneg (add_pos_of_nonneg_of_pos (h₀.1 1 (by decide)) hp₁)
+          (h₂.1 1 (by decide))
+      · exact add_pos_of_nonneg_of_pos (add_nonneg (h₀.1 2 (by decide)) (h₁.1 2 (by decide))) hp₂
+  · rintro ⟨d, hd, h⟩ ⟨g, hg, hp⟩
+    exact h ⟨g, hg, hp d hd⟩
+
+/-- A conic combination of finitely many columns can be reduced to
+independent columns by subtracting a relation until a weight vanishes. -/
+theorem gramColumns_independent_support {ι : Type*} (row : ι → Fin 6 → ℝ)
+    (s : Finset ι) (w : ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i) :
+    ∃ t ⊆ s, ∃ c : ι → ℝ, (∀ i ∈ t, 0 ≤ c i) ∧
+      LinearIndepOn ℝ row (t : Set ι) ∧
+      ∑ i ∈ t, c i • row i = ∑ i ∈ s, w i • row i := by
+  classical
+  induction s using Finset.strongInduction generalizing w with
+  | H s ih =>
+    by_cases hs : LinearIndepOn ℝ row (s : Set ι)
+    · exact ⟨s, le_rfl, w, hw, hs, rfl⟩
+    obtain ⟨f, hf, j, hj, hfj⟩ := not_linearIndepOn_finset_iff.mp hs
+    have hrel : ∃ g : ι → ℝ, (∑ i ∈ s, g i • row i) = 0 ∧ ∃ j ∈ s, 0 < g j := by
+      rcases lt_or_gt_of_ne hfj with hn | hp
+      · refine ⟨fun i => -f i, ?_, j, hj, neg_pos.mpr hn⟩
+        simp only [neg_smul, Finset.sum_neg_distrib, hf, neg_zero]
+      · exact ⟨f, hf, j, hj, hp⟩
+    obtain ⟨g, hg, j, hj, hgj⟩ := hrel
+    let pos := s.filter fun i => 0 < g i
+    have hpos : pos.Nonempty := ⟨j, Finset.mem_filter.mpr ⟨hj, hgj⟩⟩
+    obtain ⟨k, hk, hmin⟩ := pos.exists_min_image (fun i => w i / g i) hpos
+    obtain ⟨hks, hkg⟩ := Finset.mem_filter.mp hk
+    let a := w k / g k
+    let v := fun i => w i - a * g i
+    have ha : 0 ≤ a := div_nonneg (hw k hks) hkg.le
+    have hv (i : ι) (hi : i ∈ s) : 0 ≤ v i := by
+      apply sub_nonneg.mpr
+      by_cases hp : 0 < g i
+      · exact (le_div_iff₀ hp).mp (hmin i (Finset.mem_filter.mpr ⟨hi, hp⟩))
+      · exact (mul_nonpos_of_nonneg_of_nonpos ha (le_of_not_gt hp)).trans (hw i hi)
+    have hzero : v k = 0 := by
+      simp [v, a, div_mul_cancel₀ _ hkg.ne']
+    have heq : ∑ i ∈ s.erase k, v i • row i = ∑ i ∈ s, w i • row i := by
+      have hterm : v k • row k = 0 := by rw [hzero, zero_smul]
+      rw [Finset.sum_erase s hterm]
+      simp only [v, sub_smul, mul_smul, Finset.sum_sub_distrib, ← Finset.smul_sum, hg, smul_zero, sub_zero]
+    obtain ⟨t, ht, c, hc, hind, hsum⟩ :=
+      ih (s.erase k) (Finset.erase_ssubset hks) v
+        (fun i hi => hv i (Finset.mem_of_mem_erase hi))
+    exact ⟨t, ht.trans (Finset.erase_subset k s), c, hc, hind, hsum.trans heq⟩
+
+open Submodule in
+/-- For a spanning family of columns, any nonnegative solution has
+a nonsingular six-column witness with nonnegative Cramer signs. -/
+theorem gramColumns_cramer_complete {ι : Type*} [Fintype ι] (row : ι → Fin 6 → ℝ)
+    (hspan : span ℝ (Set.range row) = ⊤) (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i)
+    (target : Fin 6 → ℝ) (htarget : ∑ i, w i • row i = target) :
+    ∃ j : Fin 6 → ι, let A : Matrix (Fin 6) (Fin 6) ℝ := fun k i => row (j i) k
+      A.det ≠ 0 ∧ ∀ i, 0 ≤ A.det * A.cramer target i := by
+  classical
+  obtain ⟨s, _, c, hc, hind, hs⟩ :=
+    gramColumns_independent_support row Finset.univ w (fun i _ => hw i)
+  let T := hind.extend (Set.subset_univ _)
+  have hsub : (s : Set ι) ⊆ T := hind.subset_extend (Set.subset_univ _)
+  have hT : LinearIndepOn ℝ row T := hind.linearIndepOn_extend (Set.subset_univ _)
+  have hspanT : span ℝ (row '' T) = ⊤ := by
+    simpa [T, Set.image_univ, hspan] using
+      hind.span_image_extend_eq_span_image (Set.subset_univ (s : Set ι))
+  have hT' : LinearIndependent ℝ (fun i : T => row i) := hT
+  have hcard : Fintype.card T = 6 := by
+    have hh := finrank_span_eq_card hT'
+    change Module.finrank ℝ (span ℝ (Set.range (T.domRestrict row))) = _ at hh
+    rw [Set.range_restrict, hspanT, finrank_top, Module.finrank_pi] at hh
+    simpa using hh.symm
+  let e := (Fintype.equivFinOfCardEq hcard).symm
+  let A : Matrix (Fin 6) (Fin 6) ℝ := fun k i => row (e i : ι) k
+  have hA : LinearIndependent ℝ A.col := hT'.comp e e.injective
+  have hdet : A.det ≠ 0 :=
+    Matrix.nonsingular_iff_det_ne_zero.mp (Matrix.linearIndependent_col_iff.mp hA)
+  let v : ι → ℝ := fun i => if i ∈ s then c i else 0
+  let z : Fin 6 → ℝ := fun i => v (e i)
+  have hz (i : Fin 6) : 0 ≤ z i := by
+    dsimp [z, v]
+    split
+    · exact hc _ ‹_›
+    · exact le_rfl
+  have hsum : ∑ i : Fin 6, z i • row (e i : ι) = target := by
+    calc
+      _ = ∑ i : T, v i • row i := e.sum_comp (fun i : T => v i • row i)
+      _ = ∑ i ∈ T.toFinset, v i • row i :=
+        (Finset.sum_subtype T.toFinset (by simp) (fun i => v i • row i)).symm
+      _ = ∑ i ∈ s, v i • row i := by
+        symm
+        apply Finset.sum_subset (fun i hi => Set.mem_toFinset.mpr (hsub hi))
+        intro i _ hi
+        simp [v, hi]
+      _ = ∑ i ∈ s, c i • row i := by
+        exact Finset.sum_congr rfl (fun i hi => by simp [v, hi])
+      _ = target := hs.trans (by simpa using htarget)
+  have hmul : A.mulVec z = target := by
+    ext k
+    simpa [Matrix.mulVec, dotProduct, A, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_comm]
+      using congrFun hsum k
+  have hc' : A.cramer target = A.det • z := by
+    apply Matrix.mulVec_injective_iff.mpr hA
+    rw [Matrix.mulVec_cramer, Matrix.mulVec_smul, hmul]
+  refine ⟨fun i => e i, hdet, fun i => ?_⟩
+  change 0 ≤ A.det * A.cramer target i
+  rw [hc']
+  change 0 ≤ A.det * (A.det * z i)
+  rw [← mul_assoc, ← pow_two]
+  exact mul_nonneg (sq_nonneg _) (hz i)
+
+open Submodule in
+/-- Every Gram certificate has a nonsingular basis among its depth rows
+and the six signed slack columns. The selected diagonal is unchanged. -/
+theorem strictGramSigns_has_cramer_basis {ι : Type*} [Fintype ι] (row : ι → Fin 6 → ℝ)
+    (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (d : Fin 6)
+    (a : ℝ) (ha : 0 < a) (slack : Fin 6 → ℝ) (hs : GramSlackSigns slack)
+    (he : (∑ i, w i • row i) + slack = fun j => if j = d then -a else 0) :
+    ∃ j : Fin 6 → ι ⊕ Fin 6,
+      let A : Matrix (Fin 6) (Fin 6) ℝ := fun k i => Sum.elim row gramSlackColumn (j i) k
+      A.det ≠ 0 ∧ ∀ i, 0 ≤ A.det * A.cramer (fun j => if j = d then -1 else 0) i := by
+  obtain ⟨v, hv, hvsum⟩ := gramSlackSigns_eq_columns slack hs
+  let cols : ι ⊕ Fin 6 → Fin 6 → ℝ := Sum.elim row gramSlackColumn
+  have hspan : span ℝ (Set.range cols) = ⊤ := by
+    apply top_unique
+    rw [← gramSlackColumn_span]
+    apply span_mono
+    rintro _ ⟨i, rfl⟩
+    exact ⟨Sum.inr i, rfl⟩
+  let weights : ι ⊕ Fin 6 → ℝ := Sum.elim (fun i => a⁻¹ * w i) (fun i => a⁻¹ * v i)
+  apply gramColumns_cramer_complete cols hspan weights
+  · rintro (i | i)
+    · exact mul_nonneg (inv_nonneg.mpr ha.le) (hw i)
+    · exact mul_nonneg (inv_nonneg.mpr ha.le) (hv i)
+  · rw [Fintype.sum_sum_type]
+    simp only [weights, cols, Sum.elim_inl, Sum.elim_inr, ← smul_smul, ← Finset.smul_sum,
+      ← smul_add, ← hvsum, he]
+    ext j
+    by_cases hj : j = d <;> simp [hj, ha.ne']
 
 /-- A determinant test for a fixed choice of six depth and slack columns.
 Multiplying the Cramer numerators by the determinant avoids division
