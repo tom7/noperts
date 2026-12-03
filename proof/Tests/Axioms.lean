@@ -540,6 +540,7 @@ import Minimality.Type24OffOB1J0RASgt1
 import Minimality.Type24OffOB1J0AsmIV
 import Minimality.Type24OffOB1J0R3EA11
 import Minimality.Type24OffOB1Res34
+import Minimality.Type24OffOB1J0II2All
 import Minimality.Type24OffOB1Res35
 import Minimality.Type24OffOB1J0RAId
 import Minimality.Type24OffOB1K0C34
@@ -7114,3 +7115,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.v53_fac014
 #assert_standard_axioms Minimality.T24.OSpec.v53_fac5
 #assert_standard_axioms Minimality.T24.OSpec.j0close_S1bv
+
+-- J0 II2 slab closed (Type24OffOB1J0II2All)
+#assert_standard_axioms Minimality.T24.OSpec.j0close_II2
+#assert_standard_axioms Minimality.T24.OSpec.j0close_II2'
