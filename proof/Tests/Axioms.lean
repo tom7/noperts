@@ -655,6 +655,7 @@ import Minimality.Type24OffOB1K0G1Window
 import Minimality.Type24OffOB1K0SEdge
 import Minimality.Type24OffOB1K0R4Edge
 import Minimality.Type24OffOB1K0R4E36
+import Minimality.Type24OffOB1K0TieLetters
 import Minimality.Type24OffOB1Res47
 import Minimality.Type24OffOB1K0FaceChordR4
 import Minimality.Type24OffOB1K0FaceChordR4b
@@ -7548,3 +7549,12 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e63p
 #assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e63m
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_Q2_e63
+
+-- Add K0 tie letters e32a e32b e62 e54 and T3 tie facts (Type24OffOB1K0TieLetters)
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e32a
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e32b
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e62
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e54
+#assert_standard_axioms Minimality.T24.OSpec.k0r47_T3c_empty
+#assert_standard_axioms Minimality.T24.OSpec.k0r47_T3_third
+#assert_standard_axioms Minimality.T24.OSpec.k0r47_T3a_sub_T2
