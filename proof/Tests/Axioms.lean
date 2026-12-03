@@ -421,6 +421,7 @@ import Minimality.Type24OffOB1IJ64D
 import Minimality.Type24OffOB1IJ64E
 import Minimality.Type24OffOB1IJ64F
 import Minimality.Type24OffOB1IJ64G
+import Minimality.Type24OffOB1Res39
 import Minimality.Type24OffOB1IJ64H
 import Minimality.Type24OffOB1IJ64I
 import Minimality.Type24OffOB1IJ64J
@@ -7131,3 +7132,17 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.q45ResSTG38_of_30
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all38
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All38
+
+-- All39: J0 II2 mirror closed (Type24OffOB1Res39)
+#assert_standard_axioms Minimality.T24.OSpec.j0close_tbe_w
+#assert_standard_axioms Minimality.T24.OSpec.j0close_ga_w
+#assert_standard_axioms Minimality.T24.OSpec.j0close_II2w
+#assert_standard_axioms Minimality.T24.OSpec.depthSepAt_rev4
+#assert_standard_axioms Minimality.T24.OSpec.j0DSEv_mirror
+#assert_standard_axioms Minimality.T24.OSpec.j0FarOff_mirror
+#assert_standard_axioms Minimality.T24.OSpec.dsok_mirror
+#assert_standard_axioms Minimality.T24.OSpec.j0close_II2_mirror
+#assert_standard_axioms Minimality.T24.OSpec.j0resD_to39
+#assert_standard_axioms Minimality.T24.OSpec.q45ResSTG39_of_38
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all39
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All39
