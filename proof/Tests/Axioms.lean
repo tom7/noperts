@@ -554,6 +554,7 @@ import Minimality.Type24OffOB1K0Pencil
 import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1K0R4Split
+import Minimality.Type24OffOB1K0TieWrap
 import Minimality.Type24OffOB1K0VS
 import Minimality.Type24OffOB1K0NoKJ
 import Minimality.Type24OffOB1K0QDefs
@@ -7568,3 +7569,17 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_tie_V
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_Q2_tie_c
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_split_b2''
+
+-- Type24OffOB1K0TieWrap: amended K0 tie letters and Q2 / T1' frame wrappers (Type24OffOB1K0TieWrap)
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e54x
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e54g1
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e62'
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e32ap
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e32a0
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e32b0
+#assert_standard_axioms Minimality.T24.K0fc.k0Q2_cornC
+#assert_standard_axioms Minimality.T24.K0fc.k0Q2_g_ge1
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_Q2_rest
+#assert_standard_axioms Minimality.T24.K0fc.k0G1_T1p
+#assert_standard_axioms Minimality.T24.K0fc.k0wl_Q2_facets
+#assert_standard_axioms Minimality.T24.K0fc.k0wl_ip
