@@ -149,6 +149,97 @@ theorem lexAny_of_chamberFourth1234 (N : NF29 x)
       (lexClause_of_notM (fun hm => (not_le_of_gt hdepth) hm.2.2.2))
       (lexClause_of_frontOf hv hf)
 
+/-- The 0143 rim on the opposite fourth-edge view. The 012 and 023
+facets may be tangent when the first tilt turns them back. -/
+def ChamberFourth0143 (N : NF29 x) : Prop :=
+  let F := s0x_fac29 N.facets
+  let v := x 6-x 4
+  0 < N.b0 ∧ 0 ≤ N.b0*(N.s-1)-N.a0*N.t ∧ 0 ≤ P0_sp N.a0 N.b0 N.h0 N.s N.t ∧
+    0 < ⟪F.N 1,v⟫ ∧ 0 < ⟪F.N 3,v⟫ ∧
+    (⟪F.N 0,v⟫ < 0 ∨ (⟪F.N 0,v⟫ = 0 ∧ N.D02 < N.P5)) ∧
+    ⟪F.N 2,v⟫ ≤ 0
+
+open GenQuad H21 H29S LexCell NF29 in
+/-- At the opposite fourth-edge view the 0143 failure would put
+4 at least as deep as 3, contrary to the obtuse 364 angle. -/
+theorem lexAny_of_chamberFourth0143 (N : NF29 x) (hOB : OB6 x)
+    (hc : ChamberFourth0143 N) : LexAny29 (s0x_fac29 N.facets) := by
+  let F := s0x_fac29 N.facets
+  let v := x 6-x 4
+  let d := x 6-x 3
+  let e := x 6-x 2
+  let p := P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let L := N.t*N.h0+p
+  obtain ⟨hb0, hcross, hp, hu1, hu3, hd0, hd2⟩ := hc
+  have hLt : N.t ≤ L := by
+    dsimp [L,p,P0_sp]
+    nlinarith only [hcross]
+  have hL := N.ht.trans_le hLt
+  have hvec : N.t • x 0 + (L-N.t) • x 4 =
+      p • x 1 + (L-p) • x 3 + N.b0 • v := by
+    dsimp [L,p,P0_sp,v]
+    nf29_vec N
+  have hf : FrontOf (x 0) (x 4) (x 1) (x 3) v := by
+    refine ⟨N.t/L,p/L,N.b0/L,(div_pos N.ht hL).le,(div_le_one hL).2 hLt,
+      div_nonneg hp hL.le,(div_le_one hL).2 (by
+        dsimp [L]; linarith [mul_pos N.ht N.hh0]),div_pos hb0 hL,?_⟩
+    have h₁ : 1-N.t/L = (L-N.t)/L := by field_simp
+    have h₂ : 1-p/L = (L-p)/L := by field_simp
+    rw [h₁,h₂]
+    calc
+      _ = (1/L) • (N.t • x 0+(L-N.t) • x 4) := by module
+      _ = _ := by rw [hvec]; module
+  have hv : v ≠ 0 := sub_ne_zero.mpr (fun h => (by decide : (6 : Fin 7) ≠ 4) (N.inj h))
+  have hdepth : ⟪x 4,v⟫ < ⟪x 3,v⟫ := by
+    have hpos := real_inner_self_pos.mpr hv
+    have hv' : v = -(x 4-x 6) := by dsimp [v]; abel
+    have h₁ : 0 ≤ ⟪x 3-x 6,v⟫ := by
+      rw [hv',inner_neg_right,neg_nonneg]
+      exact hOB.1
+    change 0 < ⟪x 6-x 4,v⟫ at hpos
+    rw [inner_sub_left] at hpos h₁
+    linarith only [h₁,hpos]
+  refine lexAny_of_clauses F (le_refl 4) (c := FifthBackupRim.rim0143.cycle)
+    (by decide) (U := {1,3,5,7}) (Dn := {0,2,4,6}) (by decide) v d e ?_ ?_ ?_
+  · intro i hi
+    have hz (j : Fin 9) (h4 : 4 ∈ s0x_S29 j) (h6 : 6 ∈ s0x_S29 j) :
+        ⟪F.N j,v⟫ = 0 := by
+      rw [← F.hN,F.zero j 4 h4,F.zero j 6 h6,sub_self]
+    simp only [mem_insert,mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl
+    · exact Or.inl hu1
+    · exact Or.inl hu3
+    · refine Or.inr ⟨hz 5 (by decide) (by decide), Or.inl ?_⟩
+      rw [← F.hN,F.zero 5 6 (by decide),zero_sub,neg_pos]
+      exact F.neg 5 3 (by decide)
+    · refine Or.inr ⟨hz 7 (by decide) (by decide), Or.inr ⟨?_,?_⟩⟩
+      · rw [← F.hN,F.zero 7 3 (by decide),F.zero 7 6 (by decide),sub_self]
+      · rw [← F.hN,F.zero 7 6 (by decide),zero_sub,neg_pos]
+        exact F.neg 7 2 (by decide)
+  · intro i hi
+    have hdown (j : Fin 9) (h4 : 4 ∈ s0x_S29 j) (h6 : 6 ∉ s0x_S29 j) :
+        ⟪F.N j,v⟫ < 0 := by
+      rw [← F.hN,F.zero j 4 h4,sub_zero]
+      exact F.neg j 6 h6
+    simp only [mem_insert,mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl
+    · rcases hd0 with hs | ⟨htan,hD⟩
+      · exact Or.inl (neg_pos.mpr hs)
+      · refine Or.inr ⟨by rw [htan,neg_zero], Or.inl (neg_pos.mpr ?_)⟩
+        have he : d = v-(x 3-x 4) := by dsimp [d,v]; abel
+        rw [he,inner_sub_right,htan,zero_sub,fourthEdge_012_tilt]
+        exact neg_lt_zero.mpr (mul_pos (sub_pos.mpr hD) (sq_pos_of_ne_zero N.hD))
+    · rcases hd2.eq_or_lt with ht | hs
+      · refine Or.inr ⟨by rw [ht,neg_zero], Or.inl (neg_pos.mpr ?_)⟩
+        rw [← F.hN,F.zero 2 3 (by decide),sub_zero]
+        exact F.neg 2 6 (by decide)
+      · exact Or.inl (neg_pos.mpr hs)
+    · exact Or.inl (neg_pos.mpr (hdown 4 (by decide) (by decide)))
+    · exact Or.inl (neg_pos.mpr (hdown 6 (by decide) (by decide)))
+  · exact clauses_four (p := fun i => x (FifthBackupRim.rim0143.cycle i))
+      (lexClause_of_notM (fun hm => (not_le_of_gt hdepth) hm.2.2.2))
+      (lexClause_of_frontOf hv hf)
+
 end Minimality.H29
 
 end
