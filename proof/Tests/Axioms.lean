@@ -541,6 +541,7 @@ import Minimality.Type24OffOB1J0RAS1
 import Minimality.Type24OffOB1J0AsmI
 import Minimality.Type24OffOB1J0LetG
 import Minimality.Type24OffOB1J0LetH
+import Minimality.Type24OffOB1J0II2Slab
 import Minimality.Type24OffOB1K0RI6
 import Minimality.Type24OffOB1R25bbK23
 import Minimality.Type24OffOB1SpineA5t
@@ -6943,3 +6944,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.q45ResSTG36_of_30
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all36
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All36
+
+-- J0 regime II slab facts (Type24OffOB1J0II2Slab)
+#assert_standard_axioms Minimality.T24.OSpec.j0close_tbe
+#assert_standard_axioms Minimality.T24.OSpec.j0close_ga
+#assert_standard_axioms Minimality.T24.OSpec.j0close_R43
+#assert_standard_axioms Minimality.T24.OSpec.j0close_D03p
