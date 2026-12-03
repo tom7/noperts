@@ -141,9 +141,9 @@ theorem k0cornA_sat : ∃ x : Fin 7 → ℝ³, K0Orth3 x ∧ K0CornA x := by
   · simp [K0Orth3, EuclideanSpace.inner_eq_star_dotProduct]
   · refine ⟨?_, ?_, ?_, ⟨5, ?_⟩⟩
     · intro i h4 h6 h3
-      fin_cases i <;> simp_all [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_three, EuclideanSpace.norm_sq_eq] <;> norm_num
+      fin_cases i <;> simp_all [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_three, EuclideanSpace.norm_sq_eq]
     · intro i
-      fin_cases i <;> simp [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_three]
+      fin_cases i <;> simp [EuclideanSpace.inner_eq_star_dotProduct]
     · intro i hi
       fin_cases i <;> simp_all [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_three, EuclideanSpace.norm_sq_eq] <;> norm_num
     · simp [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_three, EuclideanSpace.norm_sq_eq]
