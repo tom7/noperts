@@ -86,7 +86,8 @@ theorem fifthEdge_cap_interval (N : NF29 x) (ht : N.t < 1) :
   have hr' : r < 1 := (div_lt_one N.hs).2 (by linarith [N.hst])
   have ht' : 1 - r * N.s = N.t := by
     dsimp [r]
-    field_simp [N.hs.ne'] <;> ring
+    field_simp [N.hs.ne']
+    ring
   refine ⟨hr, hr', (fifthEdge_cap_on_ray_iff N hr hr' N.hs).1 ?_⟩
   simp only [ht']
   exact ⟨N.ht, N.hst, by linarith only [N.d035],
@@ -196,44 +197,79 @@ theorem fifthEdge_normalized_facing_forms (N : NF29 x) :
   · linear_combination N.P4 * h
   · linear_combination N.dG * h
 
-/-- A fit for the farthest cap inside the shadow of the six fixed
-vertices certifies every nearer cap on the same ray. -/
-theorem rupert_fifth_ray_of_endpoint (w : ℝ³) {s T : ℝ}
-    (hs : 0 ≤ s) (hT : 0 < T) (hst : s ≤ T)
-    (hfit : IsRupertPair
-      (convexHull ℝ (Set.range (Function.update x 6 (x 5 - T • w))))
-      (convexHull ℝ (x '' {i | i ≠ 6}))) :
+/-- The hull as the cap moves along a ray from vertex 5. -/
+def fifthRayHull (x : Fin 7 → ℝ³) (w : ℝ³) (s : ℝ) : Set ℝ³ :=
+  convexHull ℝ (Set.range (Function.update x 6 (x 5 - s • w)))
+
+theorem fifthRayHull_subset (w : ℝ³) {s T : ℝ} (hs : 0 ≤ s) (hst : s ≤ T) :
+    fifthRayHull x w s ⊆ fifthRayHull x w T := by
+  by_cases heq : s = T
+  · subst T
+    exact Set.Subset.rfl
+  have hT : 0 < T := hs.trans_lt (lt_of_le_of_ne hst heq)
+  let y := Function.update x 6 (x 5 - s • w)
+  let z := Function.update x 6 (x 5 - T • w)
+  change convexHull ℝ (Set.range y) ⊆ convexHull ℝ (Set.range z)
+  apply convexHull_min ?_ (convex_convexHull ℝ _)
+  rintro _ ⟨i, rfl⟩
+  by_cases hi : i = 6
+  · subst i
+    have h5 : x 5 ∈ convexHull ℝ (Set.range z) :=
+      subset_convexHull ℝ _ ⟨5, by simp [z]⟩
+    have h6 : x 5 - T • w ∈ convexHull ℝ (Set.range z) :=
+      subset_convexHull ℝ _ ⟨6, by simp [z]⟩
+    have hcomb := (convex_convexHull ℝ (Set.range z)) h5 h6
+      (sub_nonneg.mpr ((div_le_one hT).2 hst)) (div_nonneg hs hT.le)
+      (sub_add_cancel 1 (s / T))
+    have he : (1 - s/T) • x 5 + (s/T) • (x 5 - T • w) = x 5 - s • w := by
+      rw [smul_sub, smul_smul, div_mul_cancel₀ _ hT.ne']
+      module
+    simpa only [he, y, Function.update_self] using hcomb
+  · exact subset_convexHull ℝ _ ⟨i, by simp [y, z, Function.update_of_ne hi]⟩
+
+/-- A fit from the upper endpoint to the lower endpoint certifies
+every cap in the band, allowing vertex 6 in the outer shadow. -/
+theorem rupert_fifth_ray_of_band (w : ℝ³) {a s b : ℝ}
+    (ha : 0 ≤ a) (has : a ≤ s) (hsb : s ≤ b)
+    (hfit : IsRupertPair (fifthRayHull x w b) (fifthRayHull x w a)) :
     IsRupert (Finset.univ.image (Function.update x 6 (x 5 - s • w))) := by
   classical
   let y := Function.update x 6 (x 5 - s • w)
-  let z := Function.update x 6 (x 5 - T • w)
   have hrange : (↑(Finset.univ.image y) : Set ℝ³) = Set.range y := by
     ext p
     simp
   apply (rupert_iff_rupert_set _).2
   rw [hrange]
-  have hout : convexHull ℝ (x '' {i | i ≠ 6}) ⊆ convexHull ℝ (Set.range y) :=
-    convexHull_mono fun _ ⟨i, hi, hp⟩ => ⟨i, by simpa [y, Function.update_of_ne hi] using hp⟩
-  have hin : convexHull ℝ (Set.range y) ⊆ convexHull ℝ (Set.range z) := by
-    apply convexHull_min ?_ (convex_convexHull ℝ _)
-    rintro _ ⟨i, rfl⟩
-    by_cases hi : i = 6
-    · subst i
-      have h5 : x 5 ∈ convexHull ℝ (Set.range z) :=
-        subset_convexHull ℝ _ ⟨5, by simp [z]⟩
-      have h6 : x 5 - T • w ∈ convexHull ℝ (Set.range z) :=
-        subset_convexHull ℝ _ ⟨6, by simp [z]⟩
-      have hcomb := (convex_convexHull ℝ (Set.range z)) h5 h6
-        (sub_nonneg.mpr ((div_le_one hT).2 hst)) (div_nonneg hs hT.le)
-        (sub_add_cancel 1 (s / T))
-      have he : (1 - s/T) • x 5 + (s/T) • (x 5 - T • w) = x 5 - s • w := by
-        rw [smul_sub, smul_smul, div_mul_cancel₀ _ hT.ne']
-        module
-      simpa only [he, y, Function.update_self] using hcomb
-    · exact subset_convexHull ℝ _ ⟨i, by simp [y, z, Function.update_of_ne hi]⟩
+  have hin := fifthRayHull_subset (x := x) w (ha.trans has) hsb
+  have hout := fifthRayHull_subset (x := x) w ha has
   obtain ⟨R, hR, d, Q, hQ, h⟩ := hfit
   refine ⟨R, hR, d, Q, hQ, ?_⟩
   exact (closure_mono (Set.image_mono hin)).trans (h.trans (interior_mono (Set.image_mono hout)))
+
+/-- The zero-distance hull is exactly the hull of the six fixed vertices. -/
+theorem fifthRayHull_zero (w : ℝ³) :
+    fifthRayHull x w 0 = convexHull ℝ (x '' {i | i ≠ 6}) := by
+  have he : Set.range (Function.update x 6 (x 5 - (0 : ℝ) • w)) =
+      x '' {i | i ≠ 6} := by
+    ext p
+    constructor
+    · rintro ⟨i, rfl⟩
+      by_cases hi : i = 6
+      · subst i
+        exact ⟨5, by decide, by simp⟩
+      · exact ⟨i, hi, by simp [Function.update_of_ne hi]⟩
+    · rintro ⟨i, hi, rfl⟩
+      exact ⟨i, by simp [Function.update_of_ne hi]⟩
+  rw [fifthRayHull, he]
+
+/-- A fit for the farthest cap inside the shadow of the six fixed
+vertices certifies every nearer cap on the same ray. -/
+theorem rupert_fifth_ray_of_endpoint (w : ℝ³) {s T : ℝ}
+    (hs : 0 ≤ s) (hst : s ≤ T)
+    (hfit : IsRupertPair (fifthRayHull x w T) (convexHull ℝ (x '' {i | i ≠ 6}))) :
+    IsRupert (Finset.univ.image (Function.update x 6 (x 5 - s • w))) := by
+  rw [← fifthRayHull_zero w] at hfit
+  exact rupert_fifth_ray_of_band w le_rfl hs hst hfit
 
 /-- The supremal cap's inner shadow fits in an outer shadow of the
 fixed six vertices. -/
@@ -257,7 +293,29 @@ theorem rupert_of_fifthEdge_cap_endpoint (N : NF29 x) (ht : N.t < 1) (hOB : OB6 
   have hle : N.s ≤ T := le_csSup hupper (mem_fifthEdgeCapDistances N ht hOB)
   have hx := congrArg (fun v : ℝ³ => x 5 - v) (fifthEdge_eq_smul_of_slope N)
   rw [sub_sub_cancel] at hx
-  have h := rupert_fifth_ray_of_endpoint w N.hs.le (N.hs.trans_le hle) hle hfit
+  have h := rupert_fifth_ray_of_endpoint w N.hs.le hle hfit
+  simpa only [w, r, ← hx, Function.update_eq_self] using h
+
+/-- The far endpoint fits in an outer shadow of the near endpoint
+of the full admissible cap interval. -/
+def FifthEdgeIntervalFit (N : NF29 x) : Prop :=
+  let r := (1 - N.t) / N.s
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let D := fifthEdgeCapDistances N r
+  IsRupertPair (fifthRayHull x w (sSup D)) (fifthRayHull x w (sInf D))
+
+theorem rupert_of_fifthEdge_interval (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x)
+    (hfit : FifthEdgeIntervalFit N) : IsRupert (Finset.univ.image x) := by
+  let r := (1 - N.t) / N.s
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let D := fifthEdgeCapDistances N r
+  have hmem : N.s ∈ D := mem_fifthEdgeCapDistances N ht hOB
+  have hlower : BddBelow D := ⟨0, fun _ hs => hs.1.1.le⟩
+  have hupper : BddAbove D := ⟨_, fun _ hs => hs.2.1.le⟩
+  have hinf : 0 ≤ sInf D := le_csInf ⟨N.s, hmem⟩ fun _ hs => hs.1.1.le
+  have hx := congrArg (fun v : ℝ³ => x 5 - v) (fifthEdge_eq_smul_of_slope N)
+  rw [sub_sub_cancel] at hx
+  have h := rupert_fifth_ray_of_band w hinf (csInf_le hlower hmem) (le_csSup hupper hmem) hfit
   simpa only [w, r, ← hx, Function.update_eq_self] using h
 
 end Minimality.H29
