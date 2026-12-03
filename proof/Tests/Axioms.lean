@@ -523,6 +523,7 @@ import Minimality.Type24OffOB1J0VB
 import Minimality.Type24OffOB1J0Pencil
 import Minimality.Type24OffOB1J0Disp
 import Minimality.Type24OffOB1Res41
+import Minimality.Type24OffOB1J0RegI
 import Minimality.Type24OffOB1J0GapLet
 import Minimality.Type24OffOB1J0Asm4Id
 import Minimality.Type24OffOB1J0AsmII
@@ -7380,3 +7381,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- K0 cone cell 0264 letter (k0cone_cell0264, k0cone_edge36) (Type24OffOB1K0Cone)
 #assert_standard_axioms Minimality.T24.K0Cone.k0cone_cell0264
 #assert_standard_axioms Minimality.T24.K0Cone.k0cone_edge36
+
+-- J0 regime I closed by one pencil cell + piece facts (j0I_close) (Type24OffOB1J0RegI)
+#assert_standard_axioms Minimality.T24.OSpec.j0I_close
+#assert_standard_axioms Minimality.T24.OSpec.j0I_close_res
+#assert_standard_axioms Minimality.T24.OSpec.j0pIV_hi
+#assert_standard_axioms Minimality.T24.OSpec.j0pIV_noTie
+#assert_standard_axioms Minimality.T24.OSpec.j0pI_tiltm
