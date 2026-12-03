@@ -543,6 +543,7 @@ import Minimality.Type24OffOB1SpineA5s
 import Minimality.Type24OffOB1GLc
 import Minimality.Type24OffOB1K0VmAC
 import Minimality.Type24OffOB1K0G1Split
+import Minimality.Type24OffOB1K0R4Window
 import Minimality.Type24OffOB1K0A133
 import Minimality.Type24OffOB1K0A130W
 import Minimality.Type24OffOB1K0A130P
@@ -7482,3 +7483,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0_a2_gt1_of_c4
 #assert_standard_axioms Minimality.T24.K0fc.k0G1_tie
 #assert_standard_axioms Minimality.T24.K0fc.k0G1_g1_cone
+
+-- Add Type24OffOB1K0R4Window: K0 R4 window theorems (k0R4_window_gen, k0R4_window_S) (Type24OffOB1K0R4Window)
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_pq
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_b1c1
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_window_gen
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_window_S
