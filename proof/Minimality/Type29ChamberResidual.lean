@@ -475,6 +475,32 @@ theorem Chamber29Remaining.height_sums_lt_one (N : NF29 x)
   exact ⟨h0.trans_le (by linarith only [mul_nonpos_of_nonpos_of_nonneg hr (neg_nonneg.mpr N.ha0.le)]),
     h2.trans_le (by linarith only [mul_nonpos_of_nonpos_of_nonneg hr (neg_nonneg.mpr h.1.1.le)])⟩
 
+/-- The 023 coefficient is strictly positive on and above the 124 wall.
+The quantitative slope bound also applies below the wall. -/
+theorem Chamber29Remaining.dG4_slope_lower_bound (N : NF29 x)
+    (h : Chamber29Remaining N) : (N.t-1)/N.s * N.D02 < N.dG4 := by
+  let r := (1-N.t)/N.s
+  obtain ⟨h0,h2⟩ := Chamber29Remaining.cap_height_bounds N h
+  have h₀ : 0 < 1-N.b0-N.h0-r*N.a0 := by
+    change N.b0 + N.h0 < 1 + r * (-N.a0) at h0
+    linarith only [h0]
+  have h₂ : 0 < 1-N.b2-N.h2-r*N.a2 := by
+    change N.b2 + N.h2 < 1 + r * (-N.a2) at h2
+    linarith only [h2]
+  have he : N.dG4 + r*N.D02 =
+      N.b0*(1-N.b2-N.h2-r*N.a2) - N.b2*(1-N.b0-N.h0-r*N.a0) := by
+    dsimp only [NF29.dG4,NF29.D02]
+    ring
+  have hp := sub_pos.mpr ((mul_neg_of_neg_of_pos N.hb2 h₀).trans (mul_pos h.1.2.1 h₂))
+  have hr : (N.t-1)/N.s = -r := by dsimp [r]; rw [← neg_div]; congr 1; ring
+  rw [hr]
+  nlinarith only [he,hp]
+
+theorem Chamber29Remaining.dG4_pos_of_t_ge_one (N : NF29 x)
+    (h : Chamber29Remaining N) (ht : 1 ≤ N.t) : 0 < N.dG4 :=
+  (mul_nonneg (div_nonneg (sub_nonneg.mpr ht) N.hs.le) N.hDD.le).trans_lt
+    (Chamber29Remaining.dG4_slope_lower_bound N h)
+
 /-- Below the 015 wall the two fourth-edge facing forms cannot be
 simultaneously forward in a remaining canonical shape. -/
 theorem Chamber29Remaining.fourthEdge_023_negative (N : NF29 x)
@@ -534,6 +560,19 @@ theorem Chamber29Remaining.capFive_wall (N : NF29 x) (h : Chamber29Remaining N)
     (GramCutoffCell N → FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x) →
       ChamberBackupCell N → Chamber234Cell N → ¬ Chamber234CapFiveCover N) :=
   h.2.1.2.2.2.1 (Or.inr ⟨ht, hdG, Or.inr ⟨h.1.1, Chamber29Remaining.b2_add_h2_lt_one N h hdG⟩⟩)
+
+/-- The first fifth-edge comparison forces a height cut on its
+negative-height portion of the tangent wall. -/
+theorem Chamber29Remaining.h2_bound_on_negative_wall (N : NF29 x)
+    (h : Chamber29Remaining N) (ht : N.t = 1) (hb : N.b2 + N.h2 < 0) :
+    N.h2 ≤ -N.a2 + N.b2*(N.s-1) ∧ N.s ≤ -N.a2/N.h2 := by
+  have hdG := Chamber29Remaining.dG4_pos_of_t_ge_one N h ht.ge
+  obtain ⟨hk, _, _, _, _, _, h1235, _⟩ := h
+  obtain ⟨hD, hs⟩ := ChamberFifth1235Residual.wall_bounds N h1235 hk.1 ht hdG hb
+  refine ⟨?_,hs⟩
+  dsimp only [NF29.D234] at hD
+  rw [ht,mul_one] at hD
+  nlinarith only [hD]
 
 /-- A uniform quadrilateral and pentagon cover on canonical K1a
 suffices for both K1 labelings. -/
