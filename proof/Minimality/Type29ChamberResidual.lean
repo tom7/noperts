@@ -501,6 +501,64 @@ theorem Chamber29Remaining.dG4_pos_of_t_ge_one (N : NF29 x)
   (mul_nonneg (div_nonneg (sub_nonneg.mpr ht) N.hs.le) N.hDD.le).trans_lt
     (Chamber29Remaining.dG4_slope_lower_bound N h)
 
+/-- Height reversal orders the two base determinants and tightens
+the upper bound on the cap determinant at 234. -/
+theorem Chamber29Remaining.height_reversal_determinants (N : NF29 x)
+    (h : Chamber29Remaining N) (he : N.h2 ≤ N.h0) :
+    N.del2 < N.del0 ∧ N.P5 < N.P4 ∧ N.D234 < N.t*N.del0 ∧
+      N.D234 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t := by
+  have hd : 0 < N.del2 := by dsimp [NF29.del2]; linarith [N.t345_2]
+  have hV : N.V = N.h0*N.del2 - N.h2*N.del0 := by
+    dsimp [NF29.V, NF29.del0, NF29.del2]
+    ring
+  have hdel : N.del2 < N.del0 := by
+    apply lt_of_mul_lt_mul_left _ N.hh2.le
+    nlinarith only [hV, h.1.2.2, mul_le_mul_of_nonneg_right he hd.le]
+  have hP : N.V = (N.h0-N.h2) + N.P5-N.P4 := by
+    dsimp [NF29.V, NF29.P4, NF29.P5]
+    ring
+  have hD : N.D234 < N.t*N.del2 := by
+    have heq : N.D234 = N.t*N.del2 + N.b2*(N.s+N.t-1) := by
+      dsimp [NF29.D234, NF29.del2]
+      ring
+    rw [heq]
+    linarith only [mul_neg_of_neg_of_pos N.hb2 (sub_pos.mpr N.hst)]
+  have hD' := hD.trans (mul_lt_mul_of_pos_left hdel N.ht)
+  have hP0 : N.t*N.del0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t := by
+    dsimp [NF29.del0,NF29.P0_sp]
+    nlinarith only [mul_pos h.1.2.1 (sub_pos.mpr N.hst)]
+  exact ⟨hdel,by linarith only [hP,h.1.2.2,he],hD',hD'.trans hP0⟩
+
+/-- The second height is at most one on the reversed-height
+sector with nonnegative 023 coefficient. Equality fixes both heights. -/
+theorem Chamber29Remaining.h2_le_one_of_height_reversal (N : NF29 x)
+    (h : Chamber29Remaining N) (he : N.h2 ≤ N.h0) (hd : 0 ≤ N.dG4) :
+    N.h2 ≤ 1 ∧ (N.h2 = 1 → N.h0 = 1) := by
+  have h₀ (h1 : 1 ≤ N.h2) : 0 ≤ N.b2 * (1-N.h0) :=
+    mul_nonneg_of_nonpos_of_nonpos N.hb2.le (sub_nonpos.mpr (h1.trans he))
+  constructor
+  · by_contra! hh
+    have hn := mul_neg_of_pos_of_neg h.1.2.1 (sub_neg.mpr hh)
+    dsimp only [NF29.dG4] at hd
+    linarith only [hd,hn,h₀ hh.le]
+  · intro hh
+    apply le_antisymm _ (hh ▸ he)
+    by_contra! hgt
+    have hp := mul_pos_of_neg_of_neg N.hb2 (sub_neg.mpr hgt)
+    dsimp only [NF29.dG4] at hd
+    rw [hh,sub_self,mul_zero] at hd
+    linarith only [hd,hp]
+
+/-- Above the 124 wall the fourth corner coordinate of vertex 0
+is strictly below that of vertex 4. -/
+theorem Chamber29Remaining.d035_lt_corner_scale (N : NF29 x)
+    (h : Chamber29Remaining N) (ht : 1 ≤ N.t) :
+    NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t < N.s+N.t-1 := by
+  have h0 := mul_pos N.hs (add_pos h.1.2.1 N.hh0)
+  have h1 := mul_nonneg (sub_nonneg.mpr ht) (sub_nonneg.mpr (N.ha0.le.trans zero_le_one))
+  dsimp [NF29.D035_sp]
+  nlinarith only [h0,h1]
+
 /-- Below the 015 wall the two fourth-edge facing forms cannot be
 simultaneously forward in a remaining canonical shape. -/
 theorem Chamber29Remaining.fourthEdge_023_negative (N : NF29 x)
