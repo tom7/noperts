@@ -334,7 +334,8 @@ def Chamber29Remaining (N : NF29 x) : Prop :=
     ChamberQHeightResidual N ∧ ChamberQHeightResidual N.sigma ∧
     ¬ ChamberPencilPair N ∧ ¬ ChamberPencilPair N.sigma ∧
     ChamberFifth1235Residual N ∧ ChamberFifth1235Residual N.sigma ∧
-    ¬ ChamberPentagonCover N ∧ ¬ ChamberPentagonCover N.sigma
+    ¬ ChamberPentagonCover N ∧ ¬ ChamberPentagonCover N.sigma ∧
+    ¬ ChamberFifth1435 N ∧ ¬ ChamberFifth1435 N.sigma
 
 /-- In the canonical labeling, a positive 023 facing coefficient
 bounds the second height relative to its lateral coordinate. -/
@@ -382,7 +383,7 @@ private theorem rupert_or_chamber29Remaining (N : NF29 x)
   have hneg := hwall.1
   refine Or.inr ⟨hk, h,
     qHeightResidual_of_obstructions N hOB hneg.2.1 hwall.2.1,
-    qHeightResidual_of_obstructions N.sigma (sigma_OB hOB) hneg.2.2 hwall.2.2, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    qHeightResidual_of_obstructions N.sigma (sigma_OB hOB) hneg.2.2 hwall.2.2, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact fun hc => hR (Gen.lexAny_isRupert _ N.inj (lexAny_of_chamberPencilPair N hOB hc))
   · intro hc
     apply hR
@@ -416,6 +417,13 @@ private theorem rupert_or_chamber29Remaining (N : NF29 x)
     apply hR
     simpa only [image_sigma29] using Gen.lexAny_isRupert _ N.sigma.inj
       (lexAny_of_chamberPentagonCover N.sigma (sigma_OB hOB) hc)
+
+  · intro hc
+    exact hR (Gen.lexAny_isRupert _ N.inj (lexAny_of_chamberFifth1435 N hOB hc))
+  · intro hc
+    apply hR
+    simpa only [image_sigma29] using Gen.lexAny_isRupert _ N.sigma.inj
+      (lexAny_of_chamberFifth1435 N.sigma (sigma_OB hOB) hc)
 
 /-- Every unresolved K1 instance has a canonical K1a representative. -/
 theorem type29_rupert_or_remaining (N : NF29 x) (hk : K1_29 N)

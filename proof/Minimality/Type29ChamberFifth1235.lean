@@ -518,6 +518,100 @@ theorem fifthEdge_mixed_wall_depths (N : NF29 x) (ht : N.t = 1)
     · exact fun hm => h ⟨hm.2.2.1, h14d.le.trans hm.1⟩
     · exact fun hm => h ⟨hm.2.2.1, hm.1⟩
 
+/-- The 1435 fifth-edge region on the high side of the 234 facing wall. -/
+def ChamberFifth1435 (N : NF29 x) : Prop :=
+  1 < N.t ∧ (1 - N.t) * N.dG < N.s * N.dG4 ∧ N.del2 ≤ N.D234
+
+private def fifth1435Rim : ZMod 4 → Fin 7 := ![1, 4, 3, 5]
+
+set_option maxHeartbeats 600000 in
+/-- The entire 1435 region is covered by a single depth row. On the
+234 wall the tilt toward vertex 2 also turns that facet forward. -/
+theorem lexAny_of_chamberFifth1435 (N : NF29 x) (hOB : OB6 x)
+    (hc : ChamberFifth1435 N) : LexAny29 (s0x_fac29 N.facets) := by
+  obtain ⟨ht, hw, hD⟩ := hc
+  have hu : (1 - N.t) * N.P4 < N.s * N.P5 := by
+    have hP4 : 0 < N.P4 := by simpa [P4, mul_comm] using N.hF5
+    have hP5 : 0 < N.P5 := by simpa [P5, mul_comm] using N.hF4
+    exact (mul_neg_of_neg_of_pos (sub_neg.mpr ht) hP4).trans (mul_pos N.hs hP5)
+  let F := s0x_fac29 N.facets
+  let v := x 5 - x 6
+  let d := x 2 - x 6
+  let S := S_sp N.s N.t
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hv : v ≠ 0 := sub_ne_zero.mpr (fun h => absurd (N.inj h) (by decide))
+  obtain ⟨h0, h1, h2, h3, _, h4, _, _⟩ := fifthEdge_facing N
+  have h6 : 0 ≤ ⟪F.N 6, v⟫ := by
+    have he : ⟪F.N 6, v⟫ = (N.D234 - N.del2) * N.D ^ 2 := by
+      rw [← F.hN]
+      change N.f234.f (x 5) - N.f234.f (x 6) = _
+      dsimp only [f234, Face16.ofPoly, D234, del2]
+      nf29_simp N
+      simp only [det3c, NF29.D]
+      ring
+    rw [he]
+    exact mul_nonneg (sub_nonneg.mpr hD) (sq_nonneg _)
+  have hd6 : 0 < ⟪F.N 6, d⟫ := by
+    rw [← F.hN, F.zero 6 2 (by decide), zero_sub, neg_pos]
+    exact F.neg 6 6 (by decide)
+  have hz (i : Fin 9) (hi : i = 5 ∨ i = 8) :
+      LexPos3 (-⟪F.N i, v⟫) (-⟪F.N i, d⟫) 0 := by
+    have h5 : 5 ∈ s0x_S29 i := by rcases hi with rfl | rfl <;> decide
+    have h6 : 6 ∈ s0x_S29 i := by rcases hi with rfl | rfl <;> decide
+    have h2 : 2 ∉ s0x_S29 i := by rcases hi with rfl | rfl <;> decide
+    refine Or.inr ⟨?_, Or.inl ?_⟩
+    · rw [← F.hN, F.zero i 5 h5, F.zero i 6 h6, sub_self, neg_zero]
+    · rw [← F.hN, F.zero i 6 h6, sub_zero, neg_pos]
+      exact F.neg i 2 h2
+  have hf : FrontOf (x 1) (x 3) (x 4) (x 5) v := by
+    have hvec : S • (x 1 - x 6) = N.s • (x 4 - x 6) + N.t • (x 5 - x 6) :=
+      (nf29_q_coords N).2.1
+    have he : S • x 1 = N.s • x 4 + (N.t - 1) • x 5 + v := by
+      calc
+        _ = S • (x 1 - x 6) + S • x 6 := by module
+        _ = _ := by
+          rw [hvec]
+          dsimp only [v, S, S_sp]
+          module
+    have hmu : 1 - N.s / S = (N.t - 1) / S := by
+      field_simp [hS.ne']
+      dsimp [S, S_sp]
+      ring
+    refine ⟨1, N.s / S, 1 / S, zero_le_one, le_rfl, (div_pos N.hs hS).le,
+      (div_le_one hS).mpr (by dsimp [S, S_sp]; linarith), div_pos one_pos hS, ?_⟩
+    simp only [sub_self, one_smul, zero_smul, add_zero, hmu]
+    calc
+      _ = (1 / S) • (S • x 1) := by rw [smul_smul, div_mul_cancel₀ _ hS.ne', one_smul]
+      _ = _ := by rw [he]; module
+  have hdepth : ⟪x 3, v⟫ < ⟪x 5, v⟫ := by
+    have h := hOB.2.1
+    rw [inner_sub_left] at h
+    have hpos := real_inner_self_pos.mpr hv
+    change 0 < ⟪x 5 - x 6, v⟫ at hpos
+    rw [inner_sub_left] at hpos
+    linarith only [h, hpos]
+  refine lexAny_of_clauses F (le_refl 4) (c := fifth1435Rim) (by decide)
+    (U := {0, 1, 2, 3, 4, 6}) (Dn := {5, 7, 8}) (by decide) v d 0 ?_ ?_ ?_
+  · intro i hi
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact Or.inl (h0.mpr hu)
+    · exact Or.inl h1
+    · exact Or.inl (h2.mpr hw)
+    · exact Or.inl h3
+    · exact Or.inl (h4.mpr ht)
+    · rcases h6.eq_or_lt with he | he
+      · exact Or.inr ⟨he.symm, Or.inl hd6⟩
+      · exact Or.inl he
+  · intro i hi
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl
+    · simpa only [inner_zero_right, neg_zero] using hz 5 (Or.inl rfl)
+    · exact Or.inl (neg_pos.mpr (fifth1235_neg_of_incidence N 7 (by decide) (by decide)))
+    · simpa only [inner_zero_right, neg_zero] using hz 8 (Or.inr rfl)
+  · exact clauses_four (p := fun i => x (fifth1435Rim i)) (lexClause_of_notM
+      (fun h => (not_le_of_gt hdepth) h.2.2.2)) (lexClause_of_frontOf hv hf)
+
 private def fifth1235Rim : ZMod 4 → Fin 7 := ![1, 2, 3, 5]
 
 theorem fifth1235_failure (N : NF29 x) (hc : ChamberFifth1235Tilt N)
