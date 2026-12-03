@@ -644,6 +644,7 @@ import Minimality.Type24HRimS2
 import Minimality.Type24OffOB1Res44
 import Minimality.Type24OffOB1K0FaceChord3
 import Minimality.Type24OffOB1K0FaceChord4
+import Minimality.Type24OffOB1K0G1Window
 import Minimality.Type24OffOB1K0FaceChordR4
 
 /-!
@@ -7427,3 +7428,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- Type24OffOB1K0FaceChordR4: k0fcR4_L4 (R4 facet-4 free-view face-chord letter) (Type24OffOB1K0FaceChordR4)
 #assert_standard_axioms Minimality.T24.K0fc.k0fcR4_L4
+
+-- Type24OffOB1K0G1Window: K0 G1 subtype window chain (k0G1_window_sub) (Type24OffOB1K0G1Window)
+#assert_standard_axioms Minimality.T24.K0fc.k0G1_window_sub
+#assert_standard_axioms Minimality.T24.K0fc.k0ws_fac
+#assert_standard_axioms Minimality.T24.K0fc.k0ws_window
+#assert_standard_axioms Minimality.T24.K0fc.k0ws_choose
