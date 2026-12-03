@@ -193,24 +193,175 @@ theorem fifthEdge_234_before_023 (N : NF29 x) (ht : N.t < 1) :
   dsimp [t, NF29.DG5] at hpos ⊢
   nlinarith only [hpos]
 
-/-- The possible active far walls at a slope of an actual normal form
-below the 124 wall. The 023 wall has already been ruled out. -/
+/-- On the region where the two angles involving vertex 5 are obtuse,
+the 364 angle polynomial decreases strictly as the cap moves out. -/
+theorem fifthEdge_angle364_strict_decrease {A B C c s t : ℝ}
+    (hc : 0 < c) (hst : s < t) (hA : A+t*c ≤ 0) (hB : B+t*c ≤ 0) :
+    C+t*(A+B)+t^2*c < C+s*(A+B)+s^2*c := by
+  have hmul := mul_pos (sub_pos.mpr hst) hc
+  have hneg : A+t*c+(B+s*c) < 0 := by linarith only [hmul, hA, hB]
+  have hp := mul_neg_of_pos_of_neg (sub_pos.mpr hst) hneg
+  nlinarith only [hp]
+
+/-- The far distance is clipped only by facet 234 and the two angles
+that involve vertex 5. The 364 angle controls the near distance. -/
+theorem fifthEdge_far_distance (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x) :
+    let r := (1 - N.t) / N.s
+    let w := (x 1 - x 4) + r • (x 5 - x 1)
+    let c := ⟪w,w⟫
+    let A := ⟪x 3-x 5,w⟫
+    let B := ⟪x 4-x 5,w⟫
+    sSup (fifthEdgeCapDistances N r) =
+      min (N.del2 / (r*N.del2 - (1-r)*N.b2)) (min (-A/c) (-B/c)) := by
+  let r := (1 - N.t) / N.s
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let c := ⟪w,w⟫
+  let A := ⟪x 3-x 5,w⟫
+  let B := ⟪x 4-x 5,w⟫
+  let C := ⟪x 3-x 5,x 4-x 5⟫
+  let L := N.del2 / (r*N.del2 - (1-r)*N.b2)
+  let U := min L (min (-A/c) (-B/c))
+  let D := fifthEdgeCapDistances N r
+  have hw : w ≠ 0 := by
+    intro hz
+    have he := fifthEdge_eq_smul_of_slope N
+    change x 5-x 6 = N.s • w at he
+    rw [hz, smul_zero] at he
+    exact (by decide : (5 : Fin 7) ≠ 6) (N.inj (sub_eq_zero.mp he))
+  have hc : 0 < c := real_inner_self_pos.mpr hw
+  have hob (s : ℝ) (hs : 0 < s) :
+      OB6 (Function.update x 6 (x 5 - s • w)) ↔
+        C + s*(A+B) + s^2*c ≤ 0 ∧ A + s*c ≤ 0 ∧ B + s*c ≤ 0 := by
+    simpa [A, B, C, c, Function.update_of_ne (by decide : (3 : Fin 7) ≠ 6),
+      Function.update_of_ne (by decide : (4 : Fin 7) ≠ 6),
+      Function.update_of_ne (by decide : (5 : Fin 7) ≠ 6)] using
+      ob6_at_fifth_ray_iff (x := Function.update x 6 (x 5 - s • w)) w s hs (by simp)
+  have hlin (s v : ℝ) : s ≤ -v/c ↔ v+s*c ≤ 0 := by
+    rw [le_div_iff₀ hc]
+    constructor <;> intro hp <;> linarith
+  have hm : N.s ∈ D := mem_fifthEdgeCapDistances N ht hOB
+  have hupper (s : ℝ) (hs : s ∈ D) : s ≤ U := by
+    obtain ⟨_, ha, hb⟩ := (hob s hs.1.1).1 hs.1.2
+    exact le_min hs.2.1.le (le_min ((hlin s A).2 ha) ((hlin s B).2 hb))
+  change sSup D = U
+  apply csSup_eq_of_forall_le_of_forall_lt_exists_gt ⟨N.s,hm⟩ hupper
+  intro z hz
+  let t := (max N.s z+U)/2
+  have hmax : max N.s z ≤ U := max_le (hupper N.s hm) hz.le
+  have hzs : z < t := by dsimp [t]; linarith [le_max_right N.s z]
+  have hst : N.s ≤ t := by dsimp [t]; linarith [le_max_left N.s z]
+  have htU : t ≤ U := by dsimp [t]; linarith
+  have htpos : 0 < t := N.hs.trans_le hst
+  have htL : t < L := by
+    have hmaxL : max N.s z < L := max_lt hm.2.1 (hz.trans_le (min_le_left _ _))
+    dsimp [t]
+    linarith [show U ≤ L from min_le_left _ _]
+  refine ⟨t, ⟨⟨htpos, (hob t htpos).2 ?_⟩, htL,
+    fun e => htL.trans (fifthEdge_234_before_023 N ht e)⟩, hzs⟩
+  have ha := (hlin t A).1 (htU.trans ((min_le_right _ _).trans (min_le_left _ _)))
+  have hb := (hlin t B).1 (htU.trans ((min_le_right _ _).trans (min_le_right _ _)))
+  refine ⟨?_,ha,hb⟩
+  have hq := ((hob N.s N.hs).1 hm.1.2).1
+  rcases hst.eq_or_lt with h | h
+  · exact h ▸ hq
+  · exact (fifthEdge_angle364_strict_decrease hc h ha hb).le.trans hq
+
+/-- The active far bound is facet 234 or one of the two right
+angles that involve vertex 5. -/
 def FifthEdgeFarWall (N : NF29 x) : Prop :=
   let r := (1 - N.t) / N.s
   let w := (x 1 - x 4) + r • (x 5 - x 1)
   let b := sSup (fifthEdgeCapDistances N r)
   let y := x 5 - b • w
   b = N.del2 / (r*N.del2 - (1-r)*N.b2) ∨
-    ⟪x 3 - y, x 4 - y⟫ = 0 ∨ ⟪x 3 - y, x 5 - y⟫ = 0 ∨ ⟪x 4 - y, x 5 - y⟫ = 0
+    ⟪x 3 - y, x 5 - y⟫ = 0 ∨ ⟪x 4 - y, x 5 - y⟫ = 0
 
 theorem fifthEdge_far_wall (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x) :
     FifthEdgeFarWall N := by
-  obtain ⟨_, _, h234, _, hwall⟩ :=
-    fifthEdge_far_endpoint N ⟨N.s, mem_fifthEdgeCapDistances N ht hOB⟩
-  rcases hwall with h | ⟨he, h⟩ | h
-  · exact Or.inl h
-  · exact ((h234.trans_lt (fifthEdge_234_before_023 N ht he)).ne h).elim
-  · exact Or.inr h
+  let r := (1 - N.t) / N.s
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let b := sSup (fifthEdgeCapDistances N r)
+  let y := x 5 - b • w
+  let c := ⟪w,w⟫
+  let A := ⟪x 3-x 5,w⟫
+  let B := ⟪x 4-x 5,w⟫
+  let L := N.del2 / (r*N.del2 - (1-r)*N.b2)
+  have hw : w ≠ 0 := by
+    intro hz
+    have he := fifthEdge_eq_smul_of_slope N
+    change x 5-x 6 = N.s • w at he
+    rw [hz, smul_zero] at he
+    exact (by decide : (5 : Fin 7) ≠ 6) (N.inj (sub_eq_zero.mp he))
+  have hc : 0 < c := real_inner_self_pos.mpr hw
+  have hfar : b = min L (min (-A/c) (-B/c)) := fifthEdge_far_distance N ht hOB
+  have he (i : Fin 7) : ⟪x i-y,x 5-y⟫ = b * (⟪x i-x 5,w⟫+b*c) := by
+    have h5 : x 5-y = b • w := by dsimp [y]; abel
+    have hi : x i-y = (x i-x 5)+b • w := by dsimp [y]; abel
+    conv_lhs => rw [hi, h5]
+    simp only [real_inner_smul_right, inner_add_left, real_inner_smul_left, c]
+    ring
+  change b = L ∨ ⟪x 3-y,x 5-y⟫ = 0 ∨ ⟪x 4-y,x 5-y⟫ = 0
+  rcases min_choice L (min (-A/c) (-B/c)) with h | h
+  · exact Or.inl (hfar.trans h)
+  · rcases min_choice (-A/c) (-B/c) with h' | h'
+    · have hA : b*c = -A := (eq_div_iff hc.ne').1 (hfar.trans (h.trans h'))
+      exact Or.inr (Or.inl (by rw [he 3, hA]; change b*(A + -A) = 0; ring))
+    · have hB : b*c = -B := (eq_div_iff hc.ne').1 (hfar.trans (h.trans h'))
+      exact Or.inr (Or.inr (by rw [he 4, hB]; change b*(B + -B) = 0; ring))
+
+/-- The far 364 angle can be right only when the admissible
+distance interval has collapsed to a single point. -/
+theorem fifthEdge_far_angle364_forces_singleton (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x) :
+    let r := (1 - N.t) / N.s
+    let w := (x 1 - x 4) + r • (x 5 - x 1)
+    let D := fifthEdgeCapDistances N r
+    let y := x 5 - sSup D • w
+    ⟪x 3-y,x 4-y⟫ = 0 → sInf D = sSup D := by
+  let r := (1 - N.t) / N.s
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let D := fifthEdgeCapDistances N r
+  let b := sSup D
+  let y := x 5 - b • w
+  let c := ⟪w,w⟫
+  let A := ⟪x 3-x 5,w⟫
+  let B := ⟪x 4-x 5,w⟫
+  let C := ⟪x 3-x 5,x 4-x 5⟫
+  have hw : w ≠ 0 := by
+    intro hz
+    have he := fifthEdge_eq_smul_of_slope N
+    change x 5-x 6 = N.s • w at he
+    rw [hz, smul_zero] at he
+    exact (by decide : (5 : Fin 7) ≠ 6) (N.inj (sub_eq_zero.mp he))
+  have hc : 0 < c := real_inner_self_pos.mpr hw
+  have hob (s : ℝ) (hs : 0 < s) :
+      OB6 (Function.update x 6 (x 5 - s • w)) ↔
+        C + s*(A+B) + s^2*c ≤ 0 ∧ A + s*c ≤ 0 ∧ B + s*c ≤ 0 := by
+    simpa [A, B, C, c, Function.update_of_ne (by decide : (3 : Fin 7) ≠ 6),
+      Function.update_of_ne (by decide : (4 : Fin 7) ≠ 6),
+      Function.update_of_ne (by decide : (5 : Fin 7) ≠ 6)] using
+      ob6_at_fifth_ray_iff (x := Function.update x 6 (x 5 - s • w)) w s hs (by simp)
+  have hm : N.s ∈ D := mem_fifthEdgeCapDistances N ht hOB
+  have hub : BddAbove D := ⟨_, fun _ hs => hs.2.1.le⟩
+  have ⟨hb,houb,_,_,_⟩ := fifthEdge_far_endpoint N ⟨N.s,hm⟩
+  have ⟨_,hA,hB⟩ := (hob b hb).1 houb
+  change ⟪x 3-y,x 4-y⟫ = 0 → sInf D = b
+  intro he
+  have heq : C+b*(A+B)+b^2*c = 0 := by
+    have hi (i : Fin 7) : x i-y = (x i-x 5)+b • w := by dsimp [y]; abel
+    rw [hi 3, hi 4] at he
+    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right] at he
+    rw [real_inner_comm (x 4-x 5) w] at he
+    dsimp [A,B,C,c]
+    linear_combination he
+  have hs_eq (s : ℝ) (hs : s ∈ D) : s = b := by
+    refine eq_of_le_of_not_lt (le_csSup hub hs) (fun hlt => ?_)
+    have hs_q := ((hob s hs.1.1).1 hs.1.2).1
+    have hd := fifthEdge_angle364_strict_decrease (C := C) hc hlt hA hB
+    linarith only [heq,hs_q,hd]
+  have hD : D = {b} :=
+    Set.Subset.antisymm (fun s hs => hs_eq s hs)
+      (by rw [← hs_eq _ hm]; exact Set.singleton_subset_iff.mpr hm)
+  rw [hD, csInf_singleton]
 
 /-- The interval certificate with its endpoints expressed directly in
 the shape and metric parameters. -/
