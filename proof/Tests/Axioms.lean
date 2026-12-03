@@ -506,6 +506,7 @@ import Minimality.Type24OffOB1J0LetE
 import Minimality.Type24OffOB1J0AsmId
 import Minimality.Type24OffOB1J0Asm3Id
 import Minimality.Type24OffOB1J0AsmIII
+import Minimality.Type24OffOB1J0Pieces
 import Minimality.Type24OffOB1J0Asm4Id
 import Minimality.Type24OffOB1J0AsmII
 import Minimality.Type24OffOB1J0LetF
@@ -7008,3 +7009,18 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0cS1_z52
 #assert_standard_axioms Minimality.T24.OSpec.j0cS1_z05
 #assert_standard_axioms Minimality.T24.OSpec.j0close_S1a
+
+-- J0 pieces: regime III slab, J64GL strata (Type24OffOB1J0Pieces)
+#assert_standard_axioms Minimality.T24.OSpec.j0r_far
+#assert_standard_axioms Minimality.T24.OSpec.jr_ds_gen
+#assert_standard_axioms Minimality.T24.OSpec.jr_ds_c
+#assert_standard_axioms Minimality.T24.OSpec.j0r3_ga
+#assert_standard_axioms Minimality.T24.OSpec.jr_rank5b
+#assert_standard_axioms Minimality.T24.OSpec.jr_coord2
+#assert_standard_axioms Minimality.T24.OSpec.jr_lt2
+#assert_standard_axioms Minimality.T24.OSpec.j0r3_tilt
+#assert_standard_axioms Minimality.T24.OSpec.jr_X
+#assert_standard_axioms Minimality.T24.OSpec.jr_Y
+#assert_standard_axioms Minimality.T24.OSpec.jr_q
+#assert_standard_axioms Minimality.T24.OSpec.j0r_gl
+#assert_standard_axioms Minimality.T24.OSpec.j0r1_gl
