@@ -544,6 +544,7 @@ import Minimality.Type24OffOB1GLc
 import Minimality.Type24OffOB1K0VmAC
 import Minimality.Type24OffOB1K0G1Split
 import Minimality.Type24OffOB1K0R4Window
+import Minimality.Type24OffOB1K0G1Face7
 import Minimality.Type24OffOB1Res46
 import Minimality.Type24OffOB1K0A133
 import Minimality.Type24OffOB1K0A130W
@@ -7522,3 +7523,13 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0S_e52
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_b2_eq1
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_split_b2'
+
+-- Type24OffOB1K0G1Face7: facet-7 face-chord letters closing the K0 G1 g=1 residue (Type24OffOB1K0G1Face7)
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_H61
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_hoff36
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_W1_eq
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_W1
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_L36
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_L23
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_small
+#assert_standard_axioms Minimality.T24.K0fc.k0G1_g1_res
