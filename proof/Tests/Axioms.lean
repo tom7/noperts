@@ -633,6 +633,7 @@ import Minimality.Type24OB1VE8T7H
 import Minimality.Type24OB1VE8T7F
 import Minimality.Type24OB1VE8D06
 import Minimality.Type24OB1VE8T7G
+import Minimality.Type24HRimS2
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7312,3 +7313,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.pc7_f8
 #assert_standard_axioms Minimality.T24.OSpec.k0g1_Cf7_gen
 #assert_standard_axioms Minimality.T24.OSpec.k0g1_Cf7
+
+-- OB1 hrim S'' lemma (Type24HRimS2)
+#assert_standard_axioms Minimality.T24.HRim.S2_om_p4_pos
