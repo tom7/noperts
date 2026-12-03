@@ -507,6 +507,7 @@ import Minimality.Type24OffOB1Off03Tie
 import Minimality.Type24OffOB1SpineA5p
 import Minimality.Type24OffOB1Res42
 import Minimality.Type24OffOB1Res43
+import Minimality.Type24OffOB1Res45
 import Minimality.Type24OffOB1R25bbB57
 import Minimality.Type24OffOB1B1TX2c
 import Minimality.Type24OffOB1SpineA5q
@@ -7465,3 +7466,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0S_e43
 #assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e43A
 #assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e43B
+
+-- Add Type24OffOB1Res45: open statement All45 (K0 G1 narrowed) (Type24OffOB1Res45)
+#assert_standard_axioms Minimality.T24.OSpec.k0r45_core
+#assert_standard_axioms Minimality.T24.OSpec.k0r45_corner_comp
+#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce8
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all45
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All45
