@@ -1,12 +1,16 @@
 module
 
-public import Minimality.Type24OffOB1Res47
+public import Minimality.Type24OffOB1Res45
+public import Minimality.Type24OffOB1K0G1Tie
+public import Minimality.Type24OffOB1K0G1Face7
+public import Minimality.Type24OffOB1K0R4Window
+public import Minimality.Type24OffOB1K0R4Edge
 public import Minimality.Type24OffOB1K0R4E36
 
 /-!
 # Type24OffOB1K0TieLetters
 
-Edge-view lex letters lexAny_of_e32a, e32b, e62, e54 for the type-24 K0 tie strata (metric-free: only facet-sign and rim-depth sign hypotheses), and the tie facts k0r47_T3c_empty (third tie of k0r47_T3 impossible), k0r47_T3_third, k0r47_T3a_sub_T2 (first tie of T3 forces the T2 polynomial to vanish).
+Edge-view lex letters lexAny_of_e32a, e32b, e62, e54 for the type-24 K0 tie strata (metric-free: only facet-sign and rim-depth sign hypotheses). (The tie facts k0r47_T3c_empty, k0r47_T3_third, k0r47_T3a_sub_T2 were deleted with Res47, see TOOLBOX-LEAN.)
 -/
 
 @[expose] public section
@@ -219,34 +223,3 @@ theorem lexAny_of_e54 (F : S0xFac 9 s0x_S24 x) (h0 : 0 < ⟪F.N 0, x 5 - x 4⟫)
       [] trivial [] trivial k0tl_ok54_3
 
 end Minimality.T24.K0fc
-
-namespace Minimality.T24.OSpec
-
-/-- The third conjunct-tie of `k0r47_T3` is impossible: `C c1 = B (b1 - 1) > 0` gives `b1 > 1`, then
-`A a1 p = B q (1 - b1) < 0`. -/
-theorem k0r47_T3c_empty (A B C a1 b1 c1 p q : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C)
-    (ha1 : 0 < a1) (hc1 : 0 < c1) (hp : 0 < p) (hq : 0 < q) :
-    ¬ (A * a1 * p + B * q * (b1 - 1) = 0 ∧ -(B * b1) + C * c1 + B = 0) := by
-  rintro ⟨h1, h2⟩
-  have hb : 1 < b1 := by
-    by_contra h
-    push Not at h
-    nlinarith [mul_pos hC hc1, mul_nonneg hB.le (sub_nonneg.2 h)]
-  nlinarith [mul_pos (mul_pos hA ha1) hp, mul_pos (mul_pos hB hq) (sub_pos.2 hb)]
-
-/-- `k0r47_T3c_empty` as the third conjunct of `k0r47_T3`. -/
-theorem k0r47_T3_third (x : Fin 7 → ℝ³) (a1 b1 c1 p q : ℝ) (hA : 0 < vmA x) (hB : 0 < vmB x)
-    (hC : 0 < vmC x) (ha1 : 0 < a1) (hc1 : 0 < c1) (hp : 0 < p) (hq : 0 < q) :
-    vmA x * a1 * p + vmB x * q * (b1 - 1) ≠ 0 ∨ -(vmB x * b1) + vmC x * c1 + vmB x ≠ 0 := by
-  by_contra h
-  push Not at h
-  exact k0r47_T3c_empty _ _ _ a1 b1 c1 p q hA hB hC ha1 hc1 hp hq h
-
-/-- The first tie of `k0r47_T3` (`d0 = d2`) implies the `k0r47_T2` polynomial vanishes:
-`det23 = (A p - B q)(B mu q - C) + B (B mu q^2 - A p (1 - mu p))`. -/
-theorem k0r47_T3a_sub_T2 (A B C mu p q : ℝ) (h1 : B * mu * q - C = 0)
-    (h2 : A * p * (1 - mu * p) - B * mu * q * q = 0) :
-    A * B * mu * p ^ 2 + A * B * mu * p * q - A * B * p - A * C * p + B * C * q = 0 := by
-  linear_combination (A * p - B * q) * h1 - B * h2
-
-end Minimality.T24.OSpec

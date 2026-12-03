@@ -245,8 +245,6 @@ import Minimality.Type24HoleStatement
 import Minimality.Type24OffOB1K0S1Split
 import Minimality.Type24OffOB1K0S1G1
 import Minimality.Type24OffOB1Res37
-import Minimality.Type24OffOB1K0G1Wide
-import Minimality.Type24OffOB1K0G1V61b
 import Minimality.Type24OffOB1K0G2Lin
 import Minimality.Type24OffOB1K0G2Psi
 import Minimality.Type24OffOB1K0R4W0
@@ -545,7 +543,6 @@ import Minimality.Type24OffOB1K0VmAC
 import Minimality.Type24OffOB1K0G1Split
 import Minimality.Type24OffOB1K0R4Window
 import Minimality.Type24OffOB1K0G1Face7
-import Minimality.Type24OffOB1Res46
 import Minimality.Type24OffOB1K0A133
 import Minimality.Type24OffOB1K0A130W
 import Minimality.Type24OffOB1K0A130P
@@ -555,14 +552,6 @@ import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1K0R4Split
 import Minimality.Type24OffOB1K0TieWrap
-import Minimality.Type24OffOB1K0G1FC5
-import Minimality.Type24OffOB1K0G1FC5a
-import Minimality.Type24OffOB1Res49
-import Minimality.Type24OffOB1K0G1T1b
-import Minimality.Type24OffOB1K0G1C1L
-import Minimality.Type24OffOB1Res51
-import Minimality.Type24OffOB1K0G1C1
-import Minimality.Type24OffOB1K0G1T1
 import Minimality.Type24OffOB1K0VS
 import Minimality.Type24OffOB1K0NoKJ
 import Minimality.Type24OffOB1K0QDefs
@@ -667,14 +656,11 @@ import Minimality.Type24OffOB1K0R4E36
 import Minimality.Type24OffOB1K0Q2All
 import Minimality.Type24OffOB1K0Q2Hz
 import Minimality.Type24OffOB1K0TieLE12
-import Minimality.Type24OffOB1Res48
 import Minimality.Type24OffOB1K0TieLetters
-import Minimality.Type24OffOB1Res47
 import Minimality.Type24OffOB1K0FaceChordR4
 import Minimality.Type24OffOB1K0FaceChordR4b
-import Minimality.Type24OffOB1Res50
+import Minimality.Type24OffOB1Final
 import Minimality.LevelCorner2
-import Minimality.Type24OffOB1Res52
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7143,19 +7129,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0g2d_a4
 #assert_standard_axioms Minimality.T24.OSpec.k0g2d_psi
 
--- K0 G1 widened letters (Type24OffOB1K0G1Wide)
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_D36m_c3lt
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_D36p_c3lt
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_D03p_free
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_D23p_f1
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_D23p_free_a
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_D23p_free_b
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P0
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P1
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P2
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P3
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P4
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P5
 
 -- J0 II2 S1b: V53 closes the sliver (Type24OffOB1J0V53)
 #assert_standard_axioms Minimality.T24.OSpec.v53_lt
@@ -7338,9 +7311,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0g_v03L_gen
 #assert_standard_axioms Minimality.T24.OSpec.j0g_v03L
 
--- K0 G1 V61 letters P6, P7 (Type24OffOB1K0G1V61b)
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P6
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P7
 
 -- K0 pencil letters A16, Cf7 (Type24OffOB1K0Pencil)
 #assert_standard_axioms Minimality.T24.OSpec.pl_expand
@@ -7513,15 +7483,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_window_gen
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_window_S
 
--- Type24OffOB1Res46: All46 open statement (G1 and R4 narrowed) (Type24OffOB1Res46)
-#assert_standard_axioms Minimality.T24.OSpec.K0G1Nar2
-#assert_standard_axioms Minimality.T24.OSpec.K0R4Nar
-#assert_standard_axioms Minimality.T24.OSpec.k0r46_g1core
-#assert_standard_axioms Minimality.T24.OSpec.k0r46_r4core
-#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce9
-#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all46
-#assert_standard_axioms Minimality.T24.OSpec.OpenSpecialAll46
-#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All46
 
 -- Type24OffOB1K0R4Split: K0 R4 b2 > 1 split and a1 < 1 on S (Type24OffOB1K0R4Split)
 #assert_standard_axioms Minimality.T24.K0fc.k0_c4_gt1_of_DK0
@@ -7553,13 +7514,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0g1_small
 #assert_standard_axioms Minimality.T24.K0fc.k0G1_g1_res
 
--- Type24OffOB1Res47: All47 residue narrowing (Type24OffOB1Res47)
-#assert_standard_axioms Minimality.T24.OSpec.k0r47_g1core
-#assert_standard_axioms Minimality.T24.OSpec.k0r47_r4core
-#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce10
-#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all47
-#assert_standard_axioms Minimality.T24.OSpec.OpenSpecialAll47
-#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All47
 
 -- Type24OffOB1K0R4E36: E36 edge-view letters and k0R4_Q2_e63 (Type24OffOB1K0R4E36)
 #assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e63p
@@ -7571,9 +7525,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e32b
 #assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e62
 #assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e54
-#assert_standard_axioms Minimality.T24.OSpec.k0r47_T3c_empty
-#assert_standard_axioms Minimality.T24.OSpec.k0r47_T3_third
-#assert_standard_axioms Minimality.T24.OSpec.k0r47_T3a_sub_T2
 
 -- Minimality: Type24OffOB1K0TieLE12 (LE12 / E54n letters, VBC5 tie, split_b2'') (Type24OffOB1K0TieLE12)
 #assert_standard_axioms Minimality.T24.K0fc.k0tie_d016_neg
@@ -7605,19 +7556,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0q2_core
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_Q2_all
 
--- L26- letter and k0G1_P01neg (Type24OffOB1K0G1T1)
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e26m
-#assert_standard_axioms Minimality.T24.K0fc.k0G1_P01neg
 
--- K0 G1 T1: letters and wrapper (residual cell as hypothesis) (Type24OffOB1K0G1T1b)
-#assert_standard_axioms Minimality.T24.K0fc.k0G1_T1
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e32bT
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L50a
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L36
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L35le
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L35gt
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L06
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L06b
 
 -- Lean: Type24OffOB1K0Q2Hz (Q2 hz letter, k0R4_Q2_all') (Type24OffOB1K0Q2Hz)
 #assert_standard_axioms Minimality.T24.K0fc.k0hz_lexAny
@@ -7625,74 +7564,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0hz_core
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_Q2_all'
 
--- Type24OffOB1Res48: All48 (R4 closed; G1 residue K0G1Nar4) (Type24OffOB1Res48)
-#assert_standard_axioms Minimality.T24.OSpec.K0G1Nar4
-#assert_standard_axioms Minimality.T24.OSpec.K0AsmRest11
-#assert_standard_axioms Minimality.T24.OSpec.K0RestRA11
-#assert_standard_axioms Minimality.T24.OSpec.k0r48_g1core
-#assert_standard_axioms Minimality.T24.OSpec.k0r48_r4core
-#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce11
-#assert_standard_axioms Minimality.T24.OSpec.Q45ResSTG48
-#assert_standard_axioms Minimality.T24.OSpec.Q45ResWG48
-#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all48
-#assert_standard_axioms Minimality.T24.OSpec.OpenSpecialAll48
-#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All48
 
--- Lean: k0G1_T1_fc5, facet-5 face chord family for the K0 G1 P01 = 0 stratum (Type24OffOB1K0G1FC5)
-#assert_standard_axioms Minimality.T24.K0fc.k0G1_T1_fc5
 
--- Type24OffOB1Res49: All49, G1 residue narrowed to FC5 tie strata (Type24OffOB1Res49)
-#assert_standard_axioms Minimality.T24.OSpec.K0G1Nar5
-#assert_standard_axioms Minimality.T24.OSpec.k0r49_g1core
-#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce12
-#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all49
-#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All49
 
--- Type24OffOB1K0G1FC5a: FC5a, L36' letters, T5 emptiness (Type24OffOB1K0G1FC5a)
-#assert_standard_axioms Minimality.T24.K0fc.k0g1_fc5a
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L36tA
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L36tA0
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L36tB
-#assert_standard_axioms Minimality.T24.K0fc.k0g1_T5_K
-#assert_standard_axioms Minimality.T24.K0fc.k0g1_T5_absurd
-#assert_standard_axioms Minimality.T24.K0fc.k0g1_K_of_Z
-#assert_standard_axioms Minimality.T24.K0fc.k0fa_fin
 
--- Add Type24OffOB1K0G1C1: c1 <= 1 from h4, wall N1 sign, T5 emptiness, c1 = 1 sign certificates (Type24OffOB1K0G1C1)
 #assert_standard_axioms Minimality.T24.K0fc.k0g1_c1_le_of_h4
-#assert_standard_axioms Minimality.T24.K0fc.k0nar5_wall_N1
-#assert_standard_axioms Minimality.T24.K0fc.k0nar5_T5_empty
-#assert_standard_axioms Minimality.T24.K0fc.k0nar5_wall_Z
-#assert_standard_axioms Minimality.T24.K0fc.k0c1_iii
-#assert_standard_axioms Minimality.T24.K0fc.k0c1_stepa
-#assert_standard_axioms Minimality.T24.K0fc.k0c1_stepb
-#assert_standard_axioms Minimality.T24.K0fc.k0c1_F35
-#assert_standard_axioms Minimality.T24.K0fc.k0c1_zc
-#assert_standard_axioms Minimality.T24.K0fc.k0c1_certs
 
--- Add Type24OffOB1K0G1C1L: c1 = 1 lex letters L16 / L63 and frame wrappers (Type24OffOB1K0G1C1L)
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L16
-#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L63
-#assert_standard_axioms Minimality.T24.K0fc.k0g1_T2_L16
-#assert_standard_axioms Minimality.T24.K0fc.k0g1_T2_L63
 
--- Type24OffOB1Res50: All50 split, c1 < 1 closed by LCSL (Type24OffOB1Res50)
 #assert_standard_axioms Minimality.T24.OSpec.k0g1_lcsl
-#assert_standard_axioms Minimality.T24.OSpec.k0g1_lcsl_nar5
-#assert_standard_axioms Minimality.T24.OSpec.k0r50_g1core
-#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce13
-#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all50
-#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All50
 
--- Add Type24OffOB1Res51: All51 split, c1 = 1 closed by sign letters L16/L63 (Type24OffOB1Res51)
-#assert_standard_axioms Minimality.T24.OSpec.K0G1Nar7
-#assert_standard_axioms Minimality.T24.OSpec.k0r51_X23
-#assert_standard_axioms Minimality.T24.OSpec.k0r51_c1
-#assert_standard_axioms Minimality.T24.OSpec.k0r51_g1core
-#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce14
-#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all51
-#assert_standard_axioms Minimality.T24.OSpec.OpenSpecialAll51
-#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All51
 
 -- LevelCorner2: Level Corner Slide Lemma with several level points (LevelCorner2)
 #assert_standard_axioms Minimality.Split.LevelCorner.exists_window2
@@ -7701,10 +7581,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.Split.LevelCorner.level_core2_rupert
 #assert_standard_axioms Minimality.Split.LevelCorner.level_corner_euclid2
 
--- Type24OffOB1Res52: c1 = 1 closed by LCSL2; Open24Rupert from OpenOB1 alone (Type24OffOB1Res52)
 #assert_standard_axioms Minimality.T24.OSpec.k0g1_lcsl2
-#assert_standard_axioms Minimality.T24.OSpec.k0r52_nar6
-#assert_standard_axioms Minimality.T24.OSpec.k0r52_rest
-#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all52
-#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll51_proved
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_OpenOB1
+#assert_standard_axioms Minimality.T24.OSpec.k0f_g1core
+#assert_standard_axioms Minimality.T24.OSpec.k0f_r4core
+#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce_final
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_final
