@@ -447,6 +447,70 @@ theorem Chamber29Remaining.fifthEdge_explicit_fit (N : NF29 x)
   exact (Chamber29Remaining.fifthEdge_far_endpoint N h ht hOB).2
     ((fifthEdge_explicitIntervalFit_iff N ht hOB).1 hf)
 
+/-- The two upper vertices obey coupled height bounds at every
+canonical K1a point, including below the 124 wall. -/
+theorem Chamber29Remaining.cap_height_bounds (N : NF29 x) (h : Chamber29Remaining N) :
+    N.b0 + N.h0 < 1 + (1-N.t)/N.s * (-N.a0) ∧
+    N.b2 + N.h2 < 1 + (1-N.t)/N.s * (-N.a2) := by
+  let r := (1-N.t)/N.s
+  have hr : N.s*r = 1-N.t := by dsimp [r]; field_simp [N.hs.ne']
+  have h0 : 0 < 1-N.b0-N.h0-r*N.a0 := by
+    apply pos_of_mul_pos_right _ N.hs.le
+    have he := congrArg (fun z : ℝ => z*N.a0) hr
+    nlinarith only [N.d035,he]
+  have hDG : 0 < -N.a0*(1-N.b2-N.h2) + N.a2*(1-N.b0-N.h0) := by
+    nlinarith only [N.hDG5]
+  have h2 : 0 < 1-N.b2-N.h2-r*N.a2 := by
+    apply pos_of_mul_pos_right _ (neg_nonneg.mpr N.ha0.le)
+    have hp := mul_neg_of_neg_of_pos h.1.1 h0
+    nlinarith only [hDG,hp]
+  exact ⟨by linarith only [h0],by linarith only [h2]⟩
+
+/-- On and above the 124 wall both lateral-height sums are below one. -/
+theorem Chamber29Remaining.height_sums_lt_one (N : NF29 x)
+    (h : Chamber29Remaining N) (ht : 1 ≤ N.t) :
+    N.b0 + N.h0 < 1 ∧ N.b2 + N.h2 < 1 := by
+  have hr := div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht) N.hs.le
+  obtain ⟨h0,h2⟩ := Chamber29Remaining.cap_height_bounds N h
+  exact ⟨h0.trans_le (by linarith only [mul_nonpos_of_nonpos_of_nonneg hr (neg_nonneg.mpr N.ha0.le)]),
+    h2.trans_le (by linarith only [mul_nonpos_of_nonpos_of_nonneg hr (neg_nonneg.mpr h.1.1.le)])⟩
+
+/-- Below the 015 wall the two fourth-edge facing forms cannot be
+simultaneously forward in a remaining canonical shape. -/
+theorem Chamber29Remaining.fourthEdge_023_negative (N : NF29 x)
+    (h : Chamber29Remaining N) (hs : N.s < 1)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4) :
+    N.t*N.dG < (1-N.s)*N.dG4 := by
+  by_contra! h023
+  obtain ⟨hk, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h0143, _⟩ := h
+  exact h0143 (chamberFourth0143_of_both_forward N hk.1 hk.2.1 hs h012 h023)
+
+/-- In the forward 012 sector below the 015 wall, a nonnegative
+023 coefficient forces the first height strictly below the second. -/
+theorem Chamber29Remaining.height_order_of_fourthEdge (N : NF29 x)
+    (h : Chamber29Remaining N) (hs : N.s < 1) (hG : 0 ≤ N.dG4)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4) : N.h0 < N.h2 := by
+  have h023 := Chamber29Remaining.fourthEdge_023_negative N h hs h012
+  have hbal : N.P5*(N.t*N.dG-(1-N.s)*N.dG4) -
+      N.dG4*(N.t*N.P4-(1-N.s)*N.P5) = N.t*N.D02*(N.h0-N.h2) := by
+    dsimp only [NF29.P4,NF29.P5,NF29.dG,NF29.dG4,NF29.D02]
+    ring
+  have hp : 0 < N.P5 := by simpa [NF29.P5, mul_comm] using N.hF4
+  have hd : 0 < N.D02 := N.hDD
+  have hneg := mul_neg_of_pos_of_neg hp (sub_neg.mpr h023)
+  have hn := mul_nonneg hG (sub_nonneg.mpr h012.le)
+  exact sub_neg.mp (neg_of_mul_neg_left (by linarith only [hbal,hneg,hn]) (mul_pos N.ht hd).le)
+
+/-- When the first height is at least the second, the forward
+012 region bounds the cap coordinate away from the 015 wall. -/
+theorem Chamber29Remaining.s_le_of_height_order (N : NF29 x)
+    (h : Chamber29Remaining N) (hs : N.s < 1) (hG : 0 ≤ N.dG4)
+    (he : N.h2 ≤ N.h0) : N.s ≤ 1 - N.t*N.P4/N.P5 := by
+  have hp : 0 < N.P5 := by simpa [NF29.P5, mul_comm] using N.hF4
+  have h012 : N.t*N.P4 ≤ (1-N.s)*N.P5 :=
+    le_of_not_gt fun hf => (not_lt_of_ge he) (Chamber29Remaining.height_order_of_fourthEdge N h hs hG hf)
+  linarith only [(div_le_iff₀ hp).2 h012]
+
 /-- In the canonical labeling, a positive 023 facing coefficient
 bounds the second height relative to its lateral coordinate. -/
 theorem Chamber29Remaining.b2_add_h2_lt_one (N : NF29 x)

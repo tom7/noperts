@@ -240,6 +240,67 @@ theorem lexAny_of_chamberFourth0143 (N : NF29 x) (hOB : OB6 x)
       (lexClause_of_notM (fun hm => (not_le_of_gt hdepth) hm.2.2.2))
       (lexClause_of_frontOf hv hf)
 
+open GenQuad H21 H29S LexCell NF29 in
+/-- Below the 015 wall, forward fourth-edge facing of 012 forces
+strictly negative fourth-edge facing of 023 in any counterexample. -/
+theorem chamberFourth0143_of_both_forward (N : NF29 x)
+    (ha : N.a2 < 0) (hb : 0 < N.b0) (hs : N.s < 1)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4) (h023 : (1-N.s)*N.dG4 ≤ N.t*N.dG) :
+    ChamberFourth0143 N := by
+  let F := s0x_fac29 N.facets
+  let v := x 6-x 4
+  have hcross : 0 ≤ N.b0*(N.s-1)-N.a0*N.t := by
+    by_contra! hn
+    have h₂ := add_neg (mul_neg_of_pos_of_neg N.ht ha)
+      (mul_neg_of_pos_of_neg (sub_pos.mpr hs) N.hb2)
+    have h₁ : 0 < N.t*N.a0+(1-N.s)*N.b0 := by linarith only [hn]
+    dsimp [P4,P5] at h012
+    nlinarith only [h012,mul_neg_of_pos_of_neg N.hh0 h₂,mul_pos N.hh2 h₁]
+  have hp : 0 ≤ P0_sp N.a0 N.b0 N.h0 N.s N.t := by
+    have hp₁ := mul_pos hb (sub_pos.mpr N.hst)
+    have hp₂ := mul_pos N.ht (sub_pos.mpr N.t345_0)
+    dsimp [P0_sp]
+    nlinarith only [hp₁,hp₂]
+  have h01 : ⟪F.N 1,v⟫ = ((1-N.s)*N.h0)*N.D^2 := by
+    rw [← F.hN]
+    change N.f015.f (x 6)-N.f015.f (x 4) = _
+    dsimp only [f015,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have h03 : ⟪F.N 3,v⟫ =
+      (((1-N.s)*(1-N.b0-N.h0))-N.t*N.a0)*N.D^2 := by
+    rw [← F.hN]
+    change N.f035.f (x 6)-N.f035.f (x 4) = _
+    dsimp only [f035,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have h00 : ⟪F.N 0,v⟫ = ((1-N.s)*N.P5-N.t*N.P4)*N.D^2 := by
+    rw [← F.hN]
+    change N.f012.f (x 6)-N.f012.f (x 4) = _
+    dsimp only [f012,Face16.ofPoly,P4,P5]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have h02 : ⟪F.N 2,v⟫ = ((1-N.s)*N.dG4-N.t*N.dG)*N.D^2 := by
+    rw [← F.hN]
+    change N.f023.f (x 6)-N.f023.f (x 4) = _
+    dsimp only [f023,Face16.ofPoly,dG4,dG]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have h03' : 0 < (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 := by
+    apply pos_of_mul_pos_right _ N.hs.le
+    have hp := mul_pos (sub_pos.mpr hs) N.d035
+    have hn := mul_neg_of_neg_of_pos N.ha0 (sub_pos.mpr N.hst)
+    nlinarith only [hp,hn]
+  have hD := sq_pos_of_ne_zero N.hD
+  exact ⟨hb,hcross,hp,by rw [h01]; exact mul_pos (mul_pos (sub_pos.mpr hs) N.hh0) hD,
+    by rw [h03]; exact mul_pos h03' hD,
+    Or.inl (by rw [h00]; exact mul_neg_of_neg_of_pos (sub_neg.mpr h012) hD),
+    by rw [h02]; exact mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr h023) hD.le⟩
+
 end Minimality.H29
 
 end
