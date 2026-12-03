@@ -555,6 +555,7 @@ import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1K0R4Split
 import Minimality.Type24OffOB1K0TieWrap
+import Minimality.Type24OffOB1K0G1FC5
 import Minimality.Type24OffOB1K0G1T1b
 import Minimality.Type24OffOB1K0G1T1
 import Minimality.Type24OffOB1K0VS
@@ -7628,3 +7629,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all48
 #assert_standard_axioms Minimality.T24.OSpec.OpenSpecialAll48
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All48
+
+-- Lean: k0G1_T1_fc5, facet-5 face chord family for the K0 G1 P01 = 0 stratum (Type24OffOB1K0G1FC5)
+#assert_standard_axioms Minimality.T24.K0fc.k0G1_T1_fc5
