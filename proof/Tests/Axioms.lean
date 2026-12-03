@@ -544,6 +544,7 @@ import Minimality.Type24OffOB1J0AsmI
 import Minimality.Type24OffOB1J0LetG
 import Minimality.Type24OffOB1J0LetH
 import Minimality.Type24OffOB1J0II2Slab
+import Minimality.Type24OffOB1J0II2GL
 import Minimality.Type24OffOB1K0RI6
 import Minimality.Type24OffOB1R25bbK23
 import Minimality.Type24OffOB1SpineA5t
@@ -6984,3 +6985,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.q45ResSTG37_of_30
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all37
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All37
+
+-- J0 regime II: J64GL strata on the slab (Type24OffOB1J0II2GL)
+#assert_standard_axioms Minimality.T24.OSpec.jg_ip
+#assert_standard_axioms Minimality.T24.OSpec.jg_coords
+#assert_standard_axioms Minimality.T24.OSpec.jg_n7
+#assert_standard_axioms Minimality.T24.OSpec.jg_w25
+#assert_standard_axioms Minimality.T24.OSpec.jg_X
+#assert_standard_axioms Minimality.T24.OSpec.jg_Xneg
+#assert_standard_axioms Minimality.T24.OSpec.jg_Ppos
+#assert_standard_axioms Minimality.T24.OSpec.jg_Y
+#assert_standard_axioms Minimality.T24.OSpec.jg_n7neg
+#assert_standard_axioms Minimality.T24.OSpec.j0close_gl
