@@ -517,6 +517,7 @@ import Minimality.Type24OffOB1J0AsmII
 import Minimality.Type24OffOB1J0LetF
 import Minimality.Type24OffOB1J0AsmII2
 import Minimality.Type24OffOB1J0II2Strata
+import Minimality.Type24OffOB1J0V53
 import Minimality.Type24OffOB1J0E61
 import Minimality.Type24OffOB1SpineA5r
 import Minimality.Type24OffOB1R25bbM
@@ -7102,3 +7103,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P3
 #assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P4
 #assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P5
+
+-- J0 II2 S1b: V53 closes the sliver (Type24OffOB1J0V53)
+#assert_standard_axioms Minimality.T24.OSpec.v53_lt
+#assert_standard_axioms Minimality.T24.OSpec.v53_fac0
+#assert_standard_axioms Minimality.T24.OSpec.v53_L5_real
+#assert_standard_axioms Minimality.T24.OSpec.v53_rim
+#assert_standard_axioms Minimality.T24.OSpec.a135_V53
+#assert_standard_axioms Minimality.T24.OSpec.v53_hS
+#assert_standard_axioms Minimality.T24.OSpec.v53_fac014
+#assert_standard_axioms Minimality.T24.OSpec.v53_fac5
+#assert_standard_axioms Minimality.T24.OSpec.j0close_S1bv
