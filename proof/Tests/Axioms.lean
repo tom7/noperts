@@ -531,6 +531,7 @@ import Minimality.Type24OffOB1K0QDefs
 import Minimality.Type24OffOB1K0RA3V2
 import Minimality.Type24OffOB1J0RASgt1
 import Minimality.Type24OffOB1J0AsmIV
+import Minimality.Type24OffOB1J0R3EA11
 import Minimality.Type24OffOB1Res34
 import Minimality.Type24OffOB1Res35
 import Minimality.Type24OffOB1J0RAId
@@ -7024,3 +7025,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.jr_q
 #assert_standard_axioms Minimality.T24.OSpec.j0r_gl
 #assert_standard_axioms Minimality.T24.OSpec.j0r1_gl
+
+-- J0 regime III: E_A letter at s = t = 1 (Type24OffOB1J0R3EA11)
+#assert_standard_axioms Minimality.T24.OSpec.j0r3_ea11_cl
+#assert_standard_axioms Minimality.T24.OSpec.j0r3_ea11_f6
+#assert_standard_axioms Minimality.T24.OSpec.j0r3_EA11
