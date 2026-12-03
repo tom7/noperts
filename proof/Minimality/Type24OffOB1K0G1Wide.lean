@@ -148,7 +148,9 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
   Minimality.T24.ViewGen Minimality.LexCell Minimality.T24.Mer
 
-/-! K0 G1: the view a134[0,-1,-1] = lex(-(e_B/B + e_C/C), x4 - x0, x4 - x3) with facet-sign and rim-lex hypotheses. -/
+/-! K0 G1: the view a134[0,-1,-1] = lex(-(e_B/B + e_C/C), x4 - x0, x4 - x3).  Facet 8 = {3, 4, 6} contains x3, x4, x6, so
+<N8, vBCm> = 0 exactly (k0g1_V61_f8a); its sign comes from level 1 (k0g1_V61_f8b).  The first landed version (4c63d888) assumed
+0 < <N8, vBCm> and was VACUOUS (RISK-OFFOB1-1201 K0 G1 LETTERS, PART 2). -/
 
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
@@ -156,6 +158,20 @@ variable {x : Fin 7 → ℝ³}
 /-- level-0 vector `-(e_B/B + e_C/C)` of the view (the `a134` family with B in place of A). -/
 noncomputable def vBCm (x : Fin 7 → ℝ³) : ℝ³ := (-(1 / vmB x)) • (x 3 - x 4) + (-(1 / vmC x)) • (x 6 - x 4)
 noncomputable def vBCmFr (x : Fin 7 → ℝ³) : Fin 3 → ℝ³ := ![vBCm x, 0, 0]
+
+theorem k0g1_V61_f8a (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, vBCm x⟫ = 0 := by
+  have h3 := F.inner_sub 8 3 4
+  have h6 := F.inner_sub 8 6 4
+  rw [F.zero 8 3 (by decide), F.zero 8 4 (by decide)] at h3
+  rw [F.zero 8 6 (by decide), F.zero 8 4 (by decide)] at h6
+  simp only [vBCm, inner_add_right, real_inner_smul_right, h3, h6]
+  ring
+
+theorem k0g1_V61_f8b (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 8, x 4 - x 0⟫ := by
+  have h := F.inner_sub 8 4 0
+  rw [F.zero 8 4 (by decide)] at h
+  have := F.neg 8 0 (by decide)
+  rw [h]; linarith
 
 def k0g1_V61_P0_Rim : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
 
@@ -169,7 +185,6 @@ theorem k0g1_V61_P0 (F : S0xFac 9 s0x_S24 x)
     (f5 : ⟪F.N 5, vBCm x⟫ < 0)
     (f6 : ⟪F.N 6, vBCm x⟫ < 0)
     (f7 : ⟪F.N 7, vBCm x⟫ < 0)
-    (f8 : 0 < ⟪F.N 8, vBCm x⟫)
     (l10 : LexLt3 (lexZ F a134L (vBCmFr x) 1) (lexZ F a134L (vBCmFr x) 0))
     (l61 : LexLt3 (lexZ F a134L (vBCmFr x) 6) (lexZ F a134L (vBCmFr x) 1))
     (l36 : LexLt3 (lexZ F a134L (vBCmFr x) 3) (lexZ F a134L (vBCmFr x) 6))
@@ -177,8 +192,8 @@ theorem k0g1_V61_P0 (F : S0xFac 9 s0x_S24 x)
     (l50 : LexLt3 (lexZ F a134L (vBCmFr x) 5) (lexZ F a134L (vBCmFr x) 0)) :
     Gen.LexAny F :=
   lexAny_of_view F a134L (vBCmFr x) k0g1_V61_P0_Rim ({1, 3, 4, 8} : Finset (Fin 9)) ({0, 2, 5, 6, 7} : Finset (Fin 9))
-    [(0, 0, SignType.neg), (1, 0, SignType.pos), (2, 0, SignType.neg), (3, 0, SignType.pos), (4, 0, SignType.pos), (5, 0, SignType.neg), (6, 0, SignType.neg), (7, 0, SignType.neg), (8, 0, SignType.pos)]
-    ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial [[(1, 0)], [(6, 1)], [(3, 6)], [(5, 3)], [(5, 0)]]
+    [(0, 0, SignType.neg), (1, 0, SignType.pos), (2, 0, SignType.neg), (3, 0, SignType.pos), (4, 0, SignType.pos), (5, 0, SignType.neg), (6, 0, SignType.neg), (7, 0, SignType.neg), (8, 0, SignType.zero), (8, 1, SignType.pos)]
+    ⟨f0, f1, f2, f3, f4, f5, f6, f7, k0g1_V61_f8a F, k0g1_V61_f8b F⟩ [] trivial [] trivial [[(1, 0)], [(6, 1)], [(3, 6)], [(5, 3)], [(5, 0)]]
     ⟨l10, l61, l36, l53, l50⟩ (by decide)
 
 def k0g1_V61_P1_Rim : ZMod 6 → Fin 7 := ![0, 1, 6, 3, 5, 2]
@@ -193,7 +208,6 @@ theorem k0g1_V61_P1 (F : S0xFac 9 s0x_S24 x)
     (f5 : ⟪F.N 5, vBCm x⟫ < 0)
     (f6 : ⟪F.N 6, vBCm x⟫ < 0)
     (f7 : ⟪F.N 7, vBCm x⟫ < 0)
-    (f8 : 0 < ⟪F.N 8, vBCm x⟫)
     (l10 : LexLt3 (lexZ F a134L (vBCmFr x) 1) (lexZ F a134L (vBCmFr x) 0))
     (l61 : LexLt3 (lexZ F a134L (vBCmFr x) 6) (lexZ F a134L (vBCmFr x) 1))
     (l36 : LexLt3 (lexZ F a134L (vBCmFr x) 3) (lexZ F a134L (vBCmFr x) 6))
@@ -202,8 +216,8 @@ theorem k0g1_V61_P1 (F : S0xFac 9 s0x_S24 x)
     (l20 : LexLt3 (lexZ F a134L (vBCmFr x) 2) (lexZ F a134L (vBCmFr x) 0)) :
     Gen.LexAny F :=
   lexAny_of_view F a134L (vBCmFr x) k0g1_V61_P1_Rim ({1, 2, 3, 4, 8} : Finset (Fin 9)) ({0, 5, 6, 7} : Finset (Fin 9))
-    [(0, 0, SignType.neg), (1, 0, SignType.pos), (2, 0, SignType.pos), (3, 0, SignType.pos), (4, 0, SignType.pos), (5, 0, SignType.neg), (6, 0, SignType.neg), (7, 0, SignType.neg), (8, 0, SignType.pos)]
-    ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial [[(1, 0)], [(6, 1)], [(3, 6)], [(5, 3)], [(2, 5)], [(2, 0)]]
+    [(0, 0, SignType.neg), (1, 0, SignType.pos), (2, 0, SignType.pos), (3, 0, SignType.pos), (4, 0, SignType.pos), (5, 0, SignType.neg), (6, 0, SignType.neg), (7, 0, SignType.neg), (8, 0, SignType.zero), (8, 1, SignType.pos)]
+    ⟨f0, f1, f2, f3, f4, f5, f6, f7, k0g1_V61_f8a F, k0g1_V61_f8b F⟩ [] trivial [] trivial [[(1, 0)], [(6, 1)], [(3, 6)], [(5, 3)], [(2, 5)], [(2, 0)]]
     ⟨l10, l61, l36, l53, l25, l20⟩ (by decide)
 
 def k0g1_V61_P2_Rim : ZMod 4 → Fin 7 := ![0, 6, 3, 5]
@@ -218,15 +232,14 @@ theorem k0g1_V61_P2 (F : S0xFac 9 s0x_S24 x)
     (f5 : ⟪F.N 5, vBCm x⟫ < 0)
     (f6 : ⟪F.N 6, vBCm x⟫ < 0)
     (f7 : ⟪F.N 7, vBCm x⟫ < 0)
-    (f8 : 0 < ⟪F.N 8, vBCm x⟫)
     (l60 : LexLt3 (lexZ F a134L (vBCmFr x) 6) (lexZ F a134L (vBCmFr x) 0))
     (l36 : LexLt3 (lexZ F a134L (vBCmFr x) 3) (lexZ F a134L (vBCmFr x) 6))
     (l53 : LexLt3 (lexZ F a134L (vBCmFr x) 5) (lexZ F a134L (vBCmFr x) 3))
     (l50 : LexLt3 (lexZ F a134L (vBCmFr x) 5) (lexZ F a134L (vBCmFr x) 0)) :
     Gen.LexAny F :=
   lexAny_of_view F a134L (vBCmFr x) k0g1_V61_P2_Rim ({3, 4, 8} : Finset (Fin 9)) ({0, 1, 2, 5, 6, 7} : Finset (Fin 9))
-    [(0, 0, SignType.neg), (1, 0, SignType.neg), (2, 0, SignType.neg), (3, 0, SignType.pos), (4, 0, SignType.pos), (5, 0, SignType.neg), (6, 0, SignType.neg), (7, 0, SignType.neg), (8, 0, SignType.pos)]
-    ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial [[(6, 0)], [(3, 6)], [(5, 3)], [(5, 0)]]
+    [(0, 0, SignType.neg), (1, 0, SignType.neg), (2, 0, SignType.neg), (3, 0, SignType.pos), (4, 0, SignType.pos), (5, 0, SignType.neg), (6, 0, SignType.neg), (7, 0, SignType.neg), (8, 0, SignType.zero), (8, 1, SignType.pos)]
+    ⟨f0, f1, f2, f3, f4, f5, f6, f7, k0g1_V61_f8a F, k0g1_V61_f8b F⟩ [] trivial [] trivial [[(6, 0)], [(3, 6)], [(5, 3)], [(5, 0)]]
     ⟨l60, l36, l53, l50⟩ (by decide)
 
 def k0g1_V61_P3_Rim : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 2]
@@ -241,7 +254,6 @@ theorem k0g1_V61_P3 (F : S0xFac 9 s0x_S24 x)
     (f5 : ⟪F.N 5, vBCm x⟫ < 0)
     (f6 : 0 < ⟪F.N 6, vBCm x⟫)
     (f7 : ⟪F.N 7, vBCm x⟫ < 0)
-    (f8 : 0 < ⟪F.N 8, vBCm x⟫)
     (l10 : LexLt3 (lexZ F a134L (vBCmFr x) 1) (lexZ F a134L (vBCmFr x) 0))
     (l61 : LexLt3 (lexZ F a134L (vBCmFr x) 6) (lexZ F a134L (vBCmFr x) 1))
     (l36 : LexLt3 (lexZ F a134L (vBCmFr x) 3) (lexZ F a134L (vBCmFr x) 6))
@@ -249,8 +261,8 @@ theorem k0g1_V61_P3 (F : S0xFac 9 s0x_S24 x)
     (l20 : LexLt3 (lexZ F a134L (vBCmFr x) 2) (lexZ F a134L (vBCmFr x) 0)) :
     Gen.LexAny F :=
   lexAny_of_view F a134L (vBCmFr x) k0g1_V61_P3_Rim ({1, 2, 3, 4, 6, 8} : Finset (Fin 9)) ({0, 5, 7} : Finset (Fin 9))
-    [(0, 0, SignType.neg), (1, 0, SignType.pos), (2, 0, SignType.pos), (3, 0, SignType.pos), (4, 0, SignType.pos), (5, 0, SignType.neg), (6, 0, SignType.pos), (7, 0, SignType.neg), (8, 0, SignType.pos)]
-    ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial [[(1, 0)], [(6, 1)], [(3, 6)], [(2, 3)], [(2, 0)]]
+    [(0, 0, SignType.neg), (1, 0, SignType.pos), (2, 0, SignType.pos), (3, 0, SignType.pos), (4, 0, SignType.pos), (5, 0, SignType.neg), (6, 0, SignType.pos), (7, 0, SignType.neg), (8, 0, SignType.zero), (8, 1, SignType.pos)]
+    ⟨f0, f1, f2, f3, f4, f5, f6, f7, k0g1_V61_f8a F, k0g1_V61_f8b F⟩ [] trivial [] trivial [[(1, 0)], [(6, 1)], [(3, 6)], [(2, 3)], [(2, 0)]]
     ⟨l10, l61, l36, l23, l20⟩ (by decide)
 
 def k0g1_V61_P4_Rim : ZMod 4 → Fin 7 := ![0, 2, 3, 6]
@@ -265,15 +277,14 @@ theorem k0g1_V61_P4 (F : S0xFac 9 s0x_S24 x)
     (f5 : ⟪F.N 5, vBCm x⟫ < 0)
     (f6 : 0 < ⟪F.N 6, vBCm x⟫)
     (f7 : ⟪F.N 7, vBCm x⟫ < 0)
-    (f8 : 0 < ⟪F.N 8, vBCm x⟫)
     (l20 : LexLt3 (lexZ F a134L (vBCmFr x) 2) (lexZ F a134L (vBCmFr x) 0))
     (l23 : LexLt3 (lexZ F a134L (vBCmFr x) 2) (lexZ F a134L (vBCmFr x) 3))
     (l36 : LexLt3 (lexZ F a134L (vBCmFr x) 3) (lexZ F a134L (vBCmFr x) 6))
     (l60 : LexLt3 (lexZ F a134L (vBCmFr x) 6) (lexZ F a134L (vBCmFr x) 0)) :
     Gen.LexAny F :=
   lexAny_of_view F a134L (vBCmFr x) k0g1_V61_P4_Rim ({2, 3, 4, 6, 8} : Finset (Fin 9)) ({0, 1, 5, 7} : Finset (Fin 9))
-    [(0, 0, SignType.neg), (1, 0, SignType.neg), (2, 0, SignType.pos), (3, 0, SignType.pos), (4, 0, SignType.pos), (5, 0, SignType.neg), (6, 0, SignType.pos), (7, 0, SignType.neg), (8, 0, SignType.pos)]
-    ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial [[(2, 0)], [(2, 3)], [(3, 6)], [(6, 0)]]
+    [(0, 0, SignType.neg), (1, 0, SignType.neg), (2, 0, SignType.pos), (3, 0, SignType.pos), (4, 0, SignType.pos), (5, 0, SignType.neg), (6, 0, SignType.pos), (7, 0, SignType.neg), (8, 0, SignType.zero), (8, 1, SignType.pos)]
+    ⟨f0, f1, f2, f3, f4, f5, f6, f7, k0g1_V61_f8a F, k0g1_V61_f8b F⟩ [] trivial [] trivial [[(2, 0)], [(2, 3)], [(3, 6)], [(6, 0)]]
     ⟨l20, l23, l36, l60⟩ (by decide)
 
 def k0g1_V61_P5_Rim : ZMod 5 → Fin 7 := ![0, 2, 5, 3, 6]
@@ -288,7 +299,6 @@ theorem k0g1_V61_P5 (F : S0xFac 9 s0x_S24 x)
     (f5 : ⟪F.N 5, vBCm x⟫ < 0)
     (f6 : ⟪F.N 6, vBCm x⟫ < 0)
     (f7 : ⟪F.N 7, vBCm x⟫ < 0)
-    (f8 : 0 < ⟪F.N 8, vBCm x⟫)
     (l20 : LexLt3 (lexZ F a134L (vBCmFr x) 2) (lexZ F a134L (vBCmFr x) 0))
     (l25 : LexLt3 (lexZ F a134L (vBCmFr x) 2) (lexZ F a134L (vBCmFr x) 5))
     (l53 : LexLt3 (lexZ F a134L (vBCmFr x) 5) (lexZ F a134L (vBCmFr x) 3))
@@ -296,8 +306,8 @@ theorem k0g1_V61_P5 (F : S0xFac 9 s0x_S24 x)
     (l60 : LexLt3 (lexZ F a134L (vBCmFr x) 6) (lexZ F a134L (vBCmFr x) 0)) :
     Gen.LexAny F :=
   lexAny_of_view F a134L (vBCmFr x) k0g1_V61_P5_Rim ({2, 3, 4, 8} : Finset (Fin 9)) ({0, 1, 5, 6, 7} : Finset (Fin 9))
-    [(0, 0, SignType.neg), (1, 0, SignType.neg), (2, 0, SignType.pos), (3, 0, SignType.pos), (4, 0, SignType.pos), (5, 0, SignType.neg), (6, 0, SignType.neg), (7, 0, SignType.neg), (8, 0, SignType.pos)]
-    ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial [[(2, 0)], [(2, 5)], [(5, 3)], [(3, 6)], [(6, 0)]]
+    [(0, 0, SignType.neg), (1, 0, SignType.neg), (2, 0, SignType.pos), (3, 0, SignType.pos), (4, 0, SignType.pos), (5, 0, SignType.neg), (6, 0, SignType.neg), (7, 0, SignType.neg), (8, 0, SignType.zero), (8, 1, SignType.pos)]
+    ⟨f0, f1, f2, f3, f4, f5, f6, f7, k0g1_V61_f8a F, k0g1_V61_f8b F⟩ [] trivial [] trivial [[(2, 0)], [(2, 5)], [(5, 3)], [(3, 6)], [(6, 0)]]
     ⟨l20, l25, l53, l36, l60⟩ (by decide)
 
 end Minimality.T24.OSpec
