@@ -416,7 +416,6 @@ theorem fifthEdge_far_endpoint_nonacute (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x
     let b := sSup (fifthEdgeCapDistances N r)
     let y := x 5 - b • w
     b = N.del2 / (r * N.del2 - (1-r) * N.b2) ∨
-      (N.dG4 < r * N.dG ∧ b = N.DG5 / (r * N.dG - N.dG4)) ∨
       ⟪x 3 - y, x 5 - y⟫ = 0 ∨ ⟪x 4 - y, x 5 - y⟫ = 0 := by
   let r := (1 - N.t) / N.s
   let w := (x 1 - x 4) + r • (x 5 - x 1)
@@ -428,28 +427,25 @@ theorem fifthEdge_far_endpoint_nonacute (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x
     change x 5 - x 6 = N.s • w at he
     rw [hz, smul_zero] at he
     exact (by decide : (5 : Fin 7) ≠ 6) (N.inj (sub_eq_zero.mp he))
-  obtain ⟨hb, hob, _, _, hactive⟩ :=
+  obtain ⟨hb, hob, _, _, _⟩ :=
     fifthEdge_far_endpoint N ⟨N.s, mem_fifthEdgeCapDistances N ht hOB⟩
   have hy : y ≠ x 5 := by
     intro he
     have he' : x 5 - y = 0 := sub_eq_zero.mpr he.symm
     have : b • w = 0 := by simpa only [y, sub_sub_cancel] using he'
     exact (smul_ne_zero hb.ne' hw) this
-  rcases hactive with h | h | h | h | h
+  rcases fifthEdge_far_wall N ht hOB with h | h | h
   · exact Or.inl h
-  · exact Or.inr (Or.inl h)
   · exact ((ne_of_lt (fifthEdge_strict_angle364 hy hC hob)) h).elim
-  · exact Or.inr (Or.inr (Or.inl h))
-  · exact Or.inr (Or.inr (Or.inr h))
+  · exact Or.inr h
 
 /-- In the remaining chamber below the wall, the far cap is on
 an active boundary and its inner shadow still has to be fitted. -/
 theorem Chamber29Remaining.fifthEdge_far_endpoint (N : NF29 x)
     (h : Chamber29Remaining N) (ht : N.t < 1) (hOB : OB6 x) :
-    FifthEdgeFarBoundary N ((1 - N.t) / N.s) ∧ ¬ FifthEdgeIntervalFit N := by
+    FifthEdgeFarWall N ∧ ¬ FifthEdgeIntervalFit N := by
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hfit, _⟩ := h
-  exact ⟨Minimality.H29.fifthEdge_far_endpoint N ⟨N.s, mem_fifthEdgeCapDistances N ht hOB⟩,
-    hfit ht⟩
+  exact ⟨fifthEdge_far_wall N ht hOB, hfit ht⟩
 
 /-- The unresolved fit below the wall can be posed entirely with
 the explicit endpoint formulas. -/

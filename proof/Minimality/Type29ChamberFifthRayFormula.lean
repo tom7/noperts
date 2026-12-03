@@ -139,6 +139,79 @@ theorem fifthEdge_cap_endpoint_formulas (N : NF29 x) {r : ℝ}
   rw [hset] at hne ⊢
   exact clipped_interval_endpoints hne
 
+/-- The ray from 5 reaches the 234 facet before the 023 facet:
+the hypothetical 234 contact is strictly on the inside of 023. -/
+theorem fifthEdge_234_before_023 (N : NF29 x) (ht : N.t < 1) :
+    let r := (1 - N.t) / N.s
+    N.dG4 < r*N.dG →
+      N.del2 / (r*N.del2 - (1-r)*N.b2) < N.DG5 / (r*N.dG - N.dG4) := by
+  let r := (1 - N.t) / N.s
+  let k := r*N.del2 - (1-r)*N.b2
+  let s := N.del2 / k
+  let t := 1 - r*s
+  obtain ⟨hr, hr', h035, _, _⟩ := fifthEdge_cap_interval N ht
+  have hdel : 0 < N.del2 := by dsimp [NF29.del2]; linarith [N.t345_2]
+  have hk : 0 < k := sub_pos.mpr
+    ((mul_neg_of_pos_of_neg (sub_pos.mpr hr') N.hb2).trans (mul_pos hr hdel))
+  have hs : 0 < s := div_pos hdel hk
+  have hsk : s*k = N.del2 := div_mul_cancel₀ _ hk.ne'
+  have hst : 0 < t := by
+    have he : k*t = -(1-r)*N.b2 := by
+      dsimp [t]
+      dsimp [k] at hsk ⊢
+      linear_combination -r*hsk
+    have hpos : 0 < -(1-r)*N.b2 := by
+      rw [neg_mul]
+      exact neg_pos.mpr (mul_neg_of_pos_of_neg (sub_pos.mpr hr') N.hb2)
+    exact pos_of_mul_pos_right (he.symm ▸ hpos) hk.le
+  have h234 : N.b2*s + (N.del2+N.b2)*t - N.b2 = 0 := by
+    dsimp [t]
+    dsimp [k] at hsk
+    linear_combination -hsk
+  let A := -N.b2*s + N.a2*t
+  have hA : 0 < A := by
+    have h₁ : 0 < (1-N.b0-N.h0)*s + N.a0*(t-1) := by
+      have hp := mul_pos hs h035
+      dsimp [t]
+      nlinarith only [hp]
+    have h₂ : (-N.b2)*((1-N.b0-N.h0)*s + N.a0*(t-1)) =
+        N.del0*A + N.E35*t := by
+      dsimp [A, NF29.del0, NF29.E35, NF29.del2] at h234 ⊢
+      linear_combination -N.a0*h234
+    have hp := mul_pos (neg_pos.mpr N.hb2) h₁
+    have hn : N.E35*t < 0 := mul_neg_of_neg_of_pos N.hE35 hst
+    have hd0 : 0 < N.del0 := by dsimp [NF29.del0]; linarith [N.t345_0]
+    exact pos_of_mul_pos_left (by linarith only [h₂, hp, hn]) hd0.le
+  have h023 : (-N.b2)*(N.D02 + s*N.dG4 + t*N.dG) = N.DG4*A := by
+    dsimp [NF29.D02, NF29.dG4, NF29.dG, NF29.DG4, A, NF29.del2] at h234 ⊢
+    linear_combination (N.a0*N.b2-N.a2*N.b0)*h234
+  have hpos : 0 < N.D02+s*N.dG4+t*N.dG :=
+    pos_of_mul_pos_right (h023.symm ▸ mul_pos N.hDG4 hA) (neg_nonneg.mpr N.hb2.le)
+  change N.dG4 < r*N.dG → s < N.DG5 / (r*N.dG-N.dG4)
+  intro e
+  apply (lt_div_iff₀ (sub_pos.mpr e)).2
+  dsimp [t, NF29.DG5] at hpos ⊢
+  nlinarith only [hpos]
+
+/-- The possible active far walls at a slope of an actual normal form
+below the 124 wall. The 023 wall has already been ruled out. -/
+def FifthEdgeFarWall (N : NF29 x) : Prop :=
+  let r := (1 - N.t) / N.s
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let b := sSup (fifthEdgeCapDistances N r)
+  let y := x 5 - b • w
+  b = N.del2 / (r*N.del2 - (1-r)*N.b2) ∨
+    ⟪x 3 - y, x 4 - y⟫ = 0 ∨ ⟪x 3 - y, x 5 - y⟫ = 0 ∨ ⟪x 4 - y, x 5 - y⟫ = 0
+
+theorem fifthEdge_far_wall (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x) :
+    FifthEdgeFarWall N := by
+  obtain ⟨_, _, h234, _, hwall⟩ :=
+    fifthEdge_far_endpoint N ⟨N.s, mem_fifthEdgeCapDistances N ht hOB⟩
+  rcases hwall with h | ⟨he, h⟩ | h
+  · exact Or.inl h
+  · exact ((h234.trans_lt (fifthEdge_234_before_023 N ht he)).ne h).elim
+  · exact Or.inr h
+
 /-- The interval certificate with its endpoints expressed directly in
 the shape and metric parameters. -/
 def FifthEdgeExplicitIntervalFit (N : NF29 x) : Prop :=
