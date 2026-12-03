@@ -501,6 +501,7 @@ import Minimality.Type24OffOB1SpineA5q
 import Minimality.Type24OffOB1J0LetD
 import Minimality.Type24OffOB1J0LetC
 import Minimality.Type24OffOB1J0LetB
+import Minimality.Type24OffOB1J0Wf6
 import Minimality.Type24OffOB1J0LetA
 import Minimality.Type24OffOB1J0LetE
 import Minimality.Type24OffOB1J0AsmId
@@ -7030,3 +7031,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0r3_ea11_cl
 #assert_standard_axioms Minimality.T24.OSpec.j0r3_ea11_f6
 #assert_standard_axioms Minimality.T24.OSpec.j0r3_EA11
+
+-- J0 W letter with the facet-6 sign hypothesis (Type24OffOB1J0Wf6)
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_f6_pos_of_hw
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_Wf6pos
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_Wf6pos_min
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_hw_of_tlt1
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_W_tlt1_of_Wf6pos
