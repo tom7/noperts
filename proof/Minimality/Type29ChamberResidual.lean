@@ -529,6 +529,88 @@ theorem Chamber29Remaining.height_reversal_determinants (N : NF29 x)
     nlinarith only [mul_pos h.1.2.1 (sub_pos.mpr N.hst)]
   exact ⟨hdel,by linarith only [hP,h.1.2.2,he],hD',hD'.trans hP0⟩
 
+/-- The two backward fifth-edge facings give an upper bound on the
+cap coordinate and order the main determinants of the 0153 sector. -/
+theorem Chamber29Remaining.double_negative_shape_bounds (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) :
+    N.s < (1-N.t)*(N.a2-N.a0)/(N.b0-N.b2) ∧
+    -N.a2 + N.b0-N.b2 < -N.a0 ∧ N.P5 < N.P4 ∧
+    N.del2 < N.del0 ∧
+    N.D234 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t ∧
+    NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.del0 ∧ N.dG4 < N.DG5 := by
+  obtain ⟨ht,h012,h023⟩ := hc
+  have ha := h.1.1
+  have hb := h.1.2.1
+  let r := (1-N.t)/N.s
+  have hr : 0 < r := div_pos (sub_pos.mpr ht) N.hs
+  have hr' : r < 1 := (div_lt_one N.hs).2 (by linarith [N.hst])
+  have hsr : N.s*r = 1-N.t := by dsimp [r]; field_simp [N.hs.ne']
+  have h012' : N.P5 < r*N.P4 := by
+    apply lt_of_mul_lt_mul_left _ N.hs.le
+    nlinarith only [h012,congrArg (fun z : ℝ => z*N.P4) hsr]
+  have h023' : N.dG4 < r*N.dG := by
+    apply lt_of_mul_lt_mul_left _ N.hs.le
+    nlinarith only [h023,congrArg (fun z : ℝ => z*N.dG) hsr]
+  have hp : 0 < N.P4 := by simpa [NF29.P4,mul_comm] using N.hF5
+  have hP : N.P5 < N.P4 := h012'.trans (by nlinarith only [mul_pos (sub_pos.mpr hr') hp])
+  let B := N.b0+r*N.a0
+  let C := N.b2+r*N.a2
+  have hf : N.P5-r*N.P4 = N.h2*B-N.h0*C := by
+    dsimp [NF29.P4,NF29.P5,B,C]
+    ring
+  have hg : N.dG4-r*N.dG = (1-N.h2)*B-(1-N.h0)*C := by
+    dsimp [NF29.dG,NF29.dG4,B,C]
+    ring
+  have hBC : B < C := by
+    linarith only [hf,hg,h012',h023']
+  have hC : C < 0 := add_neg N.hb2 (mul_neg_of_pos_of_neg hr ha)
+  have hB := hBC.trans hC
+  have hgap : N.b0-N.b2 < r*(N.a2-N.a0) := by
+    dsimp [B,C] at hBC
+    nlinarith only [hBC]
+  have hlat : 0 < N.b0-N.b2 := sub_pos.mpr (N.hb2.trans hb)
+  have haGap : 0 < N.a2-N.a0 := pos_of_mul_pos_right (hlat.trans hgap) hr.le
+  have hcoords : -N.a2+N.b0-N.b2 < -N.a0 := by
+    nlinarith only [hgap,mul_pos (sub_pos.mpr hr') haGap]
+  have hs : N.s < (1-N.t)*(N.a2-N.a0)/(N.b0-N.b2) := by
+    apply (lt_div_iff₀ hlat).2
+    nlinarith only [mul_lt_mul_of_pos_left hgap N.hs,
+      congrArg (fun z : ℝ => z*(N.a2-N.a0)) hsr]
+  have hdel : N.del2 < N.del0 := by
+    by_cases he : N.h2 ≤ N.h0
+    · exact (Chamber29Remaining.height_reversal_determinants N h he).1
+    · dsimp [NF29.del0,NF29.del2]
+      linarith only [lt_of_not_ge he,hcoords]
+  let S := N.s+N.t-1
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hp0 : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.t*N.del0 + N.b0*S := by
+    dsimp [NF29.P0_sp,NF29.del0,S]
+    ring
+  have hd234 : N.D234 = N.t*N.del2+N.b2*S := by
+    dsimp [NF29.D234,NF29.del2,S]
+    ring
+  have hDP : N.D234 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t := by
+    linarith only [hp0,hd234,mul_lt_mul_of_pos_left hdel N.ht,
+      mul_pos hlat hS]
+  have hPdel : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.del0 := by
+    have h0 := (Chamber29Remaining.cap_height_bounds N h).1
+    have he : S = N.s*(1-r) := by dsimp [S]; nlinarith only [hsr]
+    have hneg : N.b0 < r*(-N.a0) := by dsimp [B] at hB; nlinarith only [hB]
+    have hmargin : (1-r)*(-N.a0) < N.del0 := by
+      dsimp [NF29.del0]
+      change N.b0+N.h0 < 1+r*(-N.a0) at h0
+      nlinarith only [h0]
+    have hx := mul_lt_mul_of_pos_right hneg hS
+    have hy := mul_lt_mul_of_pos_left hmargin (sub_pos.mpr ht)
+    nlinarith only [hp0,hx,hy,congrArg (fun z : ℝ => r*(-N.a0)*z) he,
+      congrArg (fun z : ℝ => (1-r)*(-N.a0)*z) hsr]
+  have hG : N.dG4 < N.DG5 := by
+    have he : N.DG5-r*N.dG = r*N.D02+(1-r)*N.DG5 := by dsimp [NF29.DG5]; ring
+    have hp : 0 < r*N.D02+(1-r)*N.DG5 :=
+      add_pos (mul_pos hr N.hDD) (mul_pos (sub_pos.mpr hr') N.hDG5)
+    linarith only [he,hp,h023']
+  exact ⟨hs,hcoords,hP,hdel,hDP,hPdel,hG⟩
+
 /-- The second height is at most one on the reversed-height
 sector with nonnegative 023 coefficient. Equality fixes both heights. -/
 theorem Chamber29Remaining.h2_le_one_of_height_reversal (N : NF29 x)
@@ -568,6 +650,33 @@ theorem Chamber29Remaining.fourthEdge_023_negative (N : NF29 x)
   by_contra! h023
   obtain ⟨hk, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h0143, _⟩ := h
   exact h0143 (chamberFourth0143_of_both_forward N hk.1 hk.2.1 hs h012 h023)
+
+/-- Below both cap walls the 0153 sector can remain only when
+both 023 coefficients are negative. At least one height exceeds one. -/
+theorem Chamber29Remaining.double_negative_both_below (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1) :
+    N.dG < 0 ∧ N.dG4 < 0 ∧ (1 < N.h0 ∨ 1 < N.h2) := by
+  obtain ⟨ht,h012,h023⟩ := hc
+  have hprod : (1-N.s)*(1-N.t) < N.s*N.t := by nlinarith only [N.hst]
+  have hp : 0 < N.P4 := by simpa [NF29.P4,mul_comm] using N.hF5
+  have hfour : (1-N.s)*N.P5 < N.t*N.P4 := by
+    apply lt_of_mul_lt_mul_left _ N.hs.le
+    nlinarith only [mul_lt_mul_of_pos_left h012 (sub_pos.mpr hs),
+      mul_lt_mul_of_pos_right hprod hp]
+  have hneg := Chamber29Remaining.fourthEdge_023_negative N h hs hfour
+  have hG : N.dG < 0 := by
+    by_contra! hG
+    have hmul := mul_le_mul_of_nonneg_right hprod.le hG
+    nlinarith only [hmul,mul_lt_mul_of_pos_left hneg N.hs,
+      mul_lt_mul_of_pos_left h023 (sub_pos.mpr hs)]
+  have hG4 : N.dG4 < 0 := by
+    apply neg_of_mul_neg_right _ N.hs.le
+    exact h023.trans (mul_neg_of_pos_of_neg (sub_pos.mpr ht) hG)
+  refine ⟨hG,hG4,?_⟩
+  by_contra! hh
+  dsimp only [NF29.dG4] at hG4
+  nlinarith only [hG4,mul_nonneg h.1.2.1.le (sub_nonneg.mpr hh.2),
+    mul_nonpos_of_nonpos_of_nonneg N.hb2.le (sub_nonneg.mpr hh.1)]
 
 /-- In the forward 012 sector below the 015 wall, a nonnegative
 023 coefficient forces the first height strictly below the second. -/
