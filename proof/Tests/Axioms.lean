@@ -559,6 +559,7 @@ import Minimality.Type24OffOB1K0G1FC5
 import Minimality.Type24OffOB1K0G1FC5a
 import Minimality.Type24OffOB1Res49
 import Minimality.Type24OffOB1K0G1T1b
+import Minimality.Type24OffOB1K0G1C1
 import Minimality.Type24OffOB1K0G1T1
 import Minimality.Type24OffOB1K0VS
 import Minimality.Type24OffOB1K0NoKJ
@@ -7651,3 +7652,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0g1_T5_absurd
 #assert_standard_axioms Minimality.T24.K0fc.k0g1_K_of_Z
 #assert_standard_axioms Minimality.T24.K0fc.k0fa_fin
+
+-- Add Type24OffOB1K0G1C1: c1 <= 1 from h4, wall N1 sign, T5 emptiness, c1 = 1 sign certificates (Type24OffOB1K0G1C1)
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_c1_le_of_h4
+#assert_standard_axioms Minimality.T24.K0fc.k0nar5_wall_N1
+#assert_standard_axioms Minimality.T24.K0fc.k0nar5_T5_empty
+#assert_standard_axioms Minimality.T24.K0fc.k0nar5_wall_Z
+#assert_standard_axioms Minimality.T24.K0fc.k0c1_iii
+#assert_standard_axioms Minimality.T24.K0fc.k0c1_stepa
+#assert_standard_axioms Minimality.T24.K0fc.k0c1_stepb
+#assert_standard_axioms Minimality.T24.K0fc.k0c1_F35
+#assert_standard_axioms Minimality.T24.K0fc.k0c1_zc
+#assert_standard_axioms Minimality.T24.K0fc.k0c1_certs
