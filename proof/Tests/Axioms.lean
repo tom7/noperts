@@ -245,6 +245,7 @@ import Minimality.Type24HoleStatement
 import Minimality.Type24OffOB1K0S1Split
 import Minimality.Type24OffOB1K0S1G1
 import Minimality.Type24OffOB1Res37
+import Minimality.Type24OffOB1K0G2Lin
 import Minimality.Type24OffOB1K0R4W0
 import Minimality.Type24OffOB1Res36
 import Minimality.Type24HoleEP
@@ -7050,3 +7051,22 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0gap_r4_f7m
 #assert_standard_axioms Minimality.T24.OSpec.k0gap_r4_chain
 #assert_standard_axioms Minimality.T24.OSpec.k0gap_R4_W0
+
+-- K0 G2 linear facts, h236, h16, G01 from psi (Type24OffOB1K0G2Lin)
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2r_g2F1
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2r_g2F2
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2r_g2F6
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2r_lin
+#assert_standard_axioms Minimality.T24.OSpec.k0g2r_g2_vol3_det3
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_brackets
+#assert_standard_axioms Minimality.T24.OSpec.k0g2r_g2_pos
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_al2
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_pqr
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_lin
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_h236
+#assert_standard_axioms Minimality.T24.OSpec.k0g2r_g2_h16
+#assert_standard_axioms Minimality.T24.OSpec.k0g2r_g2_G01
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_inner
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_vecs
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_h16
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_G01_of_psi
