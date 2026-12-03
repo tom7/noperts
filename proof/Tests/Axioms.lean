@@ -560,6 +560,7 @@ import Minimality.Type24OffOB1K0G1FC5a
 import Minimality.Type24OffOB1Res49
 import Minimality.Type24OffOB1K0G1T1b
 import Minimality.Type24OffOB1K0G1C1L
+import Minimality.Type24OffOB1Res51
 import Minimality.Type24OffOB1K0G1C1
 import Minimality.Type24OffOB1K0G1T1
 import Minimality.Type24OffOB1K0VS
@@ -7680,3 +7681,13 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce13
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all50
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All50
+
+-- Add Type24OffOB1Res51: All51 split, c1 = 1 closed by sign letters L16/L63 (Type24OffOB1Res51)
+#assert_standard_axioms Minimality.T24.OSpec.K0G1Nar7
+#assert_standard_axioms Minimality.T24.OSpec.k0r51_X23
+#assert_standard_axioms Minimality.T24.OSpec.k0r51_c1
+#assert_standard_axioms Minimality.T24.OSpec.k0r51_g1core
+#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce14
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all51
+#assert_standard_axioms Minimality.T24.OSpec.OpenSpecialAll51
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All51
