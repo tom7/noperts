@@ -336,6 +336,24 @@ def ChamberFifth0153Residual (N : NF29 x) : Prop :=
     (⟪x 1, v⟫ ≤ ⟪x 0, v⟫ ∧ ⟪x 3, v⟫ ≤ ⟪x 0, v⟫ ∧ ⟪x 1, v⟫ ≤ ⟪x 5, v⟫) ∧
       ¬ ChamberFifth0153Cover N
 
+/-- The two angle cases still possible in a singleton cap interval. -/
+def FifthEdgeSingletonResidual (N : NF29 x) : Prop :=
+  N.t < 1 →
+    let D := fifthEdgeCapDistances N ((1 - N.t) / N.s)
+    sInf D = sSup D →
+      ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧
+        ((⟪x 3-x 6,x 5-x 6⟫ = 0 ∧ ⟪x 4-x 6,x 5-x 6⟫ < 0) ∨
+         (⟪x 3-x 6,x 5-x 6⟫ < 0 ∧ ⟪x 4-x 6,x 5-x 6⟫ = 0))
+
+theorem fifthEdge_singleton_residual (N : NF29 x) (hZ : ¬ Z29 x) (hOB : OB6 x) :
+    FifthEdgeSingletonResidual N := by
+  intro ht
+  dsimp only
+  intro he
+  obtain ⟨h34, h35 | h45⟩ := (fifthEdge_singleton_iff N ht hOB).1 he
+  · exact ⟨h34, Or.inl ⟨h35, lt_of_le_of_ne hOB.2.2 fun hz => hZ ⟨h34,h35,hz⟩⟩⟩
+  · exact ⟨h34, Or.inr ⟨lt_of_le_of_ne hOB.2.1 fun hz => hZ ⟨h34,hz,h45⟩, h45⟩⟩
+
 /-- The chamber in the canonical K1a labeling. The established restrictions
 apply in both corner frames, including the negative-pencil height cut and
 the edge 14 / facet 346 cover and the fifth-edge 1235 comparison. -/
@@ -351,7 +369,8 @@ def Chamber29Remaining (N : NF29 x) : Prop :=
     (N.sigma.t < 1 → ¬ FifthEdgeIntervalFit N.sigma) ∧
     ¬ FifthEdgeBaseCapFit x ∧
     (N.t < 1 → ¬ FifthEdgeIntervalBandCover N) ∧
-    (N.sigma.t < 1 → ¬ FifthEdgeIntervalBandCover N.sigma)
+    (N.sigma.t < 1 → ¬ FifthEdgeIntervalBandCover N.sigma) ∧
+    FifthEdgeSingletonResidual N ∧ FifthEdgeSingletonResidual N.sigma
 
 /-- A neighborhood of the whole six-vertex hull is uniformly covered.
 Every remaining cap is a positive distance from that hull. -/
@@ -464,7 +483,8 @@ private theorem rupert_or_chamber29Remaining (N : NF29 x)
   have hneg := hwall.1
   refine Or.inr ⟨hk, h,
     qHeightResidual_of_obstructions N hOB hneg.2.1 hwall.2.1,
-    qHeightResidual_of_obstructions N.sigma (sigma_OB hOB) hneg.2.2 hwall.2.2, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    qHeightResidual_of_obstructions N.sigma (sigma_OB hOB) hneg.2.2 hwall.2.2, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fifthEdge_singleton_residual N hZ hOB,
+    fifthEdge_singleton_residual N.sigma (sigma_not_Z hZ) (sigma_OB hOB)⟩
   · exact fun hc => hR (Gen.lexAny_isRupert _ N.inj (lexAny_of_chamberPencilPair N hOB hc))
   · intro hc
     apply hR

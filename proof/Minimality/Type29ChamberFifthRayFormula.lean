@@ -363,6 +363,102 @@ theorem fifthEdge_far_angle364_forces_singleton (N : NF29 x) (ht : N.t < 1) (hOB
       (by rw [← hs_eq _ hm]; exact Set.singleton_subset_iff.mpr hm)
   rw [hD, csInf_singleton]
 
+/-- The fiber is a singleton exactly when angle 364 and at least
+one of 365 or 465 is right at the given cap. -/
+theorem fifthEdge_singleton_iff (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x) :
+    let D := fifthEdgeCapDistances N ((1 - N.t) / N.s)
+    sInf D = sSup D ↔
+      ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧
+        (⟪x 3-x 6,x 5-x 6⟫ = 0 ∨ ⟪x 4-x 6,x 5-x 6⟫ = 0) := by
+  let r := (1 - N.t) / N.s
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let D := fifthEdgeCapDistances N r
+  let a := sInf D
+  let b := sSup D
+  let L := N.del2 / (r*N.del2 - (1-r)*N.b2)
+  have hm : N.s ∈ D := mem_fifthEdgeCapDistances N ht hOB
+  have ha : a ≤ N.s := csInf_le ⟨0, fun _ hs => hs.1.1.le⟩ hm
+  have hb : N.s ≤ b := le_csSup ⟨L, fun _ hs => hs.2.1.le⟩ hm
+  have hL : N.s < L := hm.2.1
+  have hv : x 5-x 6 = N.s • w := fifthEdge_eq_smul_of_slope N
+  have hx : x 5 - N.s • w = x 6 := by rw [← hv, sub_sub_cancel]
+  change a = b ↔ _
+  constructor
+  · intro he
+    have hs : N.s = b := le_antisymm hb (he ▸ ha)
+    have hax : x 5 - a • w = x 6 := by rw [he, ← hs, hx]
+    have hbx : x 5 - b • w = x 6 := by rw [← hs, hx]
+    have h34 : ⟪x 3-x 6,x 4-x 6⟫ = 0 := by
+      rcases fifthEdge_near_endpoint N ⟨N.s,hm⟩ with ⟨hz,_⟩ | ⟨_,_,hz⟩
+      · have hp : 0 < a := by rw [he, ← hs]; exact N.hs
+        exact ((ne_of_gt hp) hz).elim
+      · change ⟪x 3-(x 5-a • w),x 4-(x 5-a • w)⟫ = 0 at hz
+        rwa [hax] at hz
+    refine ⟨h34,?_⟩
+    have hwall := fifthEdge_far_wall N ht hOB
+    change b = L ∨ ⟪x 3-(x 5-b • w),x 5-(x 5-b • w)⟫ = 0 ∨
+      ⟪x 4-(x 5-b • w),x 5-(x 5-b • w)⟫ = 0 at hwall
+    rcases hwall with h | h
+    · exact ((ne_of_lt hL) (hs.trans h)).elim
+    · simpa only [hbx] using h
+  · rintro ⟨h34,hside⟩
+    let c := ⟪w,w⟫
+    let A := ⟪x 3-x 5,w⟫
+    let B := ⟪x 4-x 5,w⟫
+    have hc : 0 < c := by
+      apply real_inner_self_pos.mpr
+      intro hz
+      rw [hz, smul_zero] at hv
+      exact (by decide : (5 : Fin 7) ≠ 6) (N.inj (sub_eq_zero.mp hv))
+    have hfar : b = min L (min (-A/c) (-B/c)) := fifthEdge_far_distance N ht hOB
+    have hlin (i : Fin 7) (hi : ⟪x i-x 6,x 5-x 6⟫ = 0) :
+        N.s = -⟪x i-x 5,w⟫/c := by
+      have he : x i-x 6 = (x i-x 5)+N.s • w := by rw [← hv]; abel
+      conv_lhs at hi => rw [he, hv]
+      simp only [inner_add_left, real_inner_smul_left, real_inner_smul_right] at hi
+      have hzero : ⟪x i-x 5,w⟫ + N.s*c = 0 := by
+        apply (mul_eq_zero.mp _).resolve_left N.hs.ne'
+        dsimp only [c]
+        nlinarith only [hi]
+      exact (eq_div_iff hc.ne').2 (by linarith only [hzero])
+    have hsb : b ≤ N.s := by
+      rcases hside with h | h
+      · rw [hfar,hlin 3 h]
+        exact (min_le_right _ _).trans (min_le_left _ _)
+      · rw [hfar,hlin 4 h]
+        exact (min_le_right _ _).trans (min_le_right _ _)
+    have he : b = N.s := le_antisymm hsb hb
+    apply fifthEdge_far_angle364_forces_singleton N ht hOB
+    change ⟪x 3-(x 5-b • w),x 4-(x 5-b • w)⟫ = 0
+    rw [he,hx]
+    exact h34
+
+/-- A single Gram equality detects the singleton fibers. -/
+theorem fifthEdge_singleton_iff_gram (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x) :
+    let D := fifthEdgeCapDistances N ((1 - N.t) / N.s)
+    let u := x 3-x 6
+    let v := x 4-x 6
+    let w := x 5-x 6
+    sInf D = sSup D ↔ ⟪u,w⟫ * ⟪v,w⟫ = ⟪w,w⟫ * ⟪u,v⟫ := by
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let w := x 5-x 6
+  have hw : 0 < ⟪w,w⟫ := real_inner_self_pos.mpr
+    (sub_ne_zero.mpr fun he => (by decide : (5 : Fin 7) ≠ 6) (N.inj he))
+  have h₁ : 0 ≤ ⟪u,w⟫ * ⟪v,w⟫ := mul_nonneg_of_nonpos_of_nonpos hOB.2.1 hOB.2.2
+  have h₂ : ⟪w,w⟫ * ⟪u,v⟫ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hw.le hOB.1
+  have he := fifthEdge_singleton_iff N ht hOB
+  dsimp only at he ⊢
+  rw [he]
+  change (⟪u,v⟫ = 0 ∧ (⟪u,w⟫ = 0 ∨ ⟪v,w⟫ = 0)) ↔ _
+  constructor
+  · rintro ⟨h, hu | hv⟩
+    · rw [h, hu, mul_zero, zero_mul]
+    · rw [h, hv, mul_zero, mul_zero]
+  · intro h
+    have hz : ⟪w,w⟫ * ⟪u,v⟫ = 0 := by linarith only [h,h₁,h₂]
+    exact ⟨(mul_eq_zero.mp hz).resolve_left hw.ne', mul_eq_zero.mp (h.trans hz)⟩
+
 /-- The interval certificate with its endpoints expressed directly in
 the shape and metric parameters. -/
 def FifthEdgeExplicitIntervalFit (N : NF29 x) : Prop :=
