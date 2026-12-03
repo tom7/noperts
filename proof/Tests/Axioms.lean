@@ -397,6 +397,7 @@ import Minimality.Type24OffOB1DW2
 import Minimality.Type24OffOB1DW3
 import Minimality.Type24OffOB1DW4
 import Minimality.Type24ViewGen
+import Minimality.Type24ViewCell
 import Minimality.Type24OffOB1S1
 import Minimality.Type24OffOB1K0
 import Minimality.Type24OffOB1J64
@@ -7206,3 +7207,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.vb_e26y
 #assert_standard_axioms Minimality.T24.OSpec.vb_f3e
 #assert_standard_axioms Minimality.T24.OSpec.j0r3_E26mD
+
+-- Generic view-cell lemma lexAny_of_cells (Type24ViewCell)
+#assert_standard_axioms Minimality.T24.ViewCell.facFacts_flatten
+#assert_standard_axioms Minimality.T24.ViewCell.lexAny_of_cells
+#assert_standard_axioms Minimality.T24.ViewCell.alt_nonneg
+#assert_standard_axioms Minimality.T24.ViewCell.alt_nonpos
