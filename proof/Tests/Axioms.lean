@@ -505,6 +505,7 @@ import Minimality.Type24OffOB1R25bbB57
 import Minimality.Type24OffOB1B1TX2c
 import Minimality.Type24OffOB1SpineA5q
 import Minimality.Type24OffOB1J0LetD
+import Minimality.Type24OffOB1J0IVLet
 import Minimality.Type24OffOB1J0LetC
 import Minimality.Type24OffOB1J0LetB
 import Minimality.Type24OffOB1J0Wf6
@@ -7213,3 +7214,19 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.ViewCell.lexAny_of_cells
 #assert_standard_axioms Minimality.T24.ViewCell.alt_nonneg
 #assert_standard_axioms Minimality.T24.ViewCell.alt_nonpos
+
+-- J0 IV letters: WIV, VBCm4, VBCmA2, VBCpC1 (Type24OffOB1J0IVLet)
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_f6_lexpos_of_hw
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_Wf6le
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_WIV
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_vfacets_f2up
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_vlex_A3
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_VBCmA3
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_VBCm4
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_vfacets_A2
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_vlex_A2
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_VBCmA2
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_D23p_f1_down
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_vfacets_C1
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_vlex_C1
+#assert_standard_axioms Minimality.T24.OSpec.j0r4_VBCpC1
