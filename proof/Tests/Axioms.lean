@@ -646,6 +646,7 @@ import Minimality.Type24OffOB1Res44
 import Minimality.Type24OffOB1K0FaceChord3
 import Minimality.Type24OffOB1K0FaceChord4
 import Minimality.Type24OffOB1K0G1Window
+import Minimality.Type24OffOB1K0SEdge
 import Minimality.Type24OffOB1K0FaceChordR4
 import Minimality.Type24OffOB1K0FaceChordR4b
 
@@ -7459,3 +7460,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0vb_coords
 #assert_standard_axioms Minimality.T24.K0fc.k0vb_mu_of_kJ
 #assert_standard_axioms Minimality.T24.K0fc.k0G1_split
+
+-- Type24OffOB1K0SEdge: edge-view lex letters on K0 stratum S (Type24OffOB1K0SEdge)
+#assert_standard_axioms Minimality.T24.K0fc.k0S_e43
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e43A
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e43B
