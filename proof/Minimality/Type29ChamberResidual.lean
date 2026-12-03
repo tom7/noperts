@@ -1198,11 +1198,127 @@ theorem Chamber29Remaining.fourth01432_depth_failure (N : NF29 x)
   exact Minimality.H29.fourth01432_depth_failure N hOB hk.2.1
     (h0153 hk.1 hc).1.1 (fun hz => hn (hf hz))
 
+/-- Depths on the fourth edge expressed using the 14 comparison.
+The same metric coordinates control both comparisons with vertex 2. -/
+theorem fourthEdge_depth_coordinates (N : NF29 x) :
+    let z := fun i => ⟪x i,x 4 - x 6⟫
+    let B := ⟪x 4 - x 6,x 4 - x 6⟫
+    let A := ⟪x 3 - x 6,x 4 - x 6⟫
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    N.t*(z 2-z 3) = N.t*(N.h2-1)*A - (N.b2+N.t*(N.h2-1))*B + N.D234*(z 1-z 4) ∧
+    N.t*(z 2-z 0) = N.t*(N.h2-N.h0)*A +
+      (N.b0-N.b2+N.t*(N.h0-N.h2))*B - (p-N.D234)*(z 1-z 4) := by
+  let u := x 3 - x 6
+  let v := x 4 - x 6
+  let r := x 1 - x 4
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  have he23 : N.t • (x 2 - x 3) =
+      (N.t*(N.h2-1)) • u - (N.b2+N.t*(N.h2-1)) • v + N.D234 • r := by
+    dsimp [u,v,r,NF29.D234]
+    nf29_vec N
+  have he20 : N.t • (x 2 - x 0) =
+      (N.t*(N.h2-N.h0)) • u + (N.b0-N.b2+N.t*(N.h0-N.h2)) • v - (p-N.D234) • r := by
+    dsimp [u,v,r,p,NF29.D234,NF29.P0_sp]
+    nf29_vec N
+  constructor
+  · simpa only [u,v,r,inner_sub_left,inner_add_left,real_inner_smul_left] using
+      congrArg (fun y : ℝ³ => ⟪y,v⟫) he23
+  · simpa only [u,v,r,inner_sub_left,inner_add_left,real_inner_smul_left] using
+      congrArg (fun y : ℝ³ => ⟪y,v⟫) he20
+
+/-- Below both cap walls the remaining metric is confined to a strip in the
+fourth-edge depth coordinates. The nonpositive 14 side also has a shape cut
+and a rigid boundary when the shape cut is tight. -/
+def Fourth01432MetricStrip (N : NF29 x) : Prop :=
+  let z := fun i => ⟪x i,x 4 - x 6⟫
+  let B := ⟪x 4 - x 6,x 4 - x 6⟫
+  let A := ⟪x 3 - x 6,x 4 - x 6⟫
+  let k := N.b2+N.t*(N.h2-1)
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  N.s*(N.b2+N.h2-1) < (N.t-1)*N.a2 ∧
+    k*B - N.t*(N.h2-1)*A ≤ N.D234*(z 1-z 4) ∧
+    (p-N.D234)*(z 1-z 4) ≤ (N.b0-N.b2+N.t*(N.h0-N.h2))*B + N.t*(N.h2-N.h0)*A ∧
+    (z 1 ≤ z 4 → k ≤ 0 ∧ (k = 0 → z 1 = z 4 ∧ z 2 = z 3 ∧ A = 0))
+
+theorem Chamber29Remaining.fourth01432_metric_strip (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hd : Fourth01432DepthFailure x) : Fourth01432MetricStrip N := by
+  let v := x 4 - x 6
+  let w := x 5 - x 6
+  let A := ⟪x 3 - x 6,v⟫
+  let B := ⟪v,v⟫
+  let C := ⟪w,w⟫
+  let W := ⟪v,w⟫
+  let z : Fin 7 → ℝ := fun i => ⟪x i,v⟫
+  let k := N.b2+N.t*(N.h2-1)
+  let S := N.s+N.t-1
+  let m := (N.t-1)*N.a2 - N.s*(N.b2+N.h2-1)
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hC : 0 < C := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have h2 := (Chamber29Remaining.double_negative_unit_height_cut N h hc hs).1
+  have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
+  have hOB := (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.1
+  have hA : A ≤ 0 := hOB.1
+  have hf : ⟪x 1,w⟫ ≤ ⟪x 5,w⟫ := by
+    obtain ⟨hk,_,_,_,_,_,_,_,_,_,_,_,h0153,_⟩ := h
+    exact (h0153 hk.1 hc).1.2.2
+  have he51 : S • (x 5-x 1) = (N.s-1) • w - N.s • v := by
+    dsimp [S,w,v]
+    nf29_vec N
+  have h51 := congrArg (fun y : ℝ³ => ⟪y,w⟫) he51
+  simp only [inner_sub_left,real_inner_smul_left] at h51
+  change S*(⟪x 5,w⟫-⟪x 1,w⟫) = (N.s-1)*C-N.s*W at h51
+  have hW : W < 0 := by
+    by_contra! hw
+    linarith only [h51,mul_nonneg hS.le (sub_nonneg.mpr hf),
+      mul_neg_of_neg_of_pos (sub_neg.mpr hs) hC,mul_nonneg N.hs.le hw]
+  have he23 : S • (x 2-x 3) = (S*(N.h2-1)) • (x 3-x 6) + m • v + N.D234 • w := by
+    dsimp [S,m,v,w,NF29.D234]
+    nf29_vec N
+  have h23' : S*(z 2-z 3) = S*(N.h2-1)*A + m*B + N.D234*W := by
+    simpa only [z,A,B,inner_sub_left,inner_add_left,real_inner_smul_left,
+      show ⟪w,v⟫ = W from real_inner_comm ..] using congrArg (fun y : ℝ³ => ⟪y,v⟫) he23
+  have hd23 : 0 ≤ z 2-z 3 := sub_nonneg.mpr hd.2.1
+  have hm : 0 < m := by
+    by_contra! hm
+    have hSA : S*(N.h2-1)*A ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (mul_nonneg hS.le (sub_nonneg.mpr h2.le)) hA
+    have hR := add_neg_of_nonpos_of_neg
+      (add_nonpos hSA (mul_nonpos_of_nonpos_of_nonneg hm hB.le))
+      (mul_neg_of_pos_of_neg N.d234 hW)
+    exact hR.not_ge (h23' ▸ mul_nonneg hS.le hd23)
+  obtain ⟨hl,hu⟩ := fourthEdge_depth_coordinates N
+  have htA : N.t*(N.h2-1)*A ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos (mul_nonneg N.ht.le (sub_nonneg.mpr h2.le)) hA
+  refine ⟨by dsimp [m] at hm; linarith only [hm],?_,?_,?_⟩
+  · linarith only [hl,mul_nonneg N.ht.le hd23]
+  · linarith only [hu,mul_nonneg N.ht.le (sub_nonneg.mpr hd.1)]
+  · intro h14
+    have hd14 : N.D234*(z 1-z 4) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos N.d234.le (sub_nonpos.mpr h14)
+    refine ⟨?_,?_⟩
+    · apply nonpos_of_mul_nonpos_left _ hB
+      change k*B ≤ 0
+      linarith only [hl,htA,hd14,mul_nonneg N.ht.le hd23]
+    · intro hk
+      change k = 0 at hk
+      change N.t*(z 2-z 3) = N.t*(N.h2-1)*A-k*B+N.D234*(z 1-z 4) at hl
+      rw [hk,zero_mul,sub_zero] at hl
+      have hzA : N.t*(N.h2-1)*A = 0 := by
+        linarith only [hl,htA,hd14,mul_nonneg N.ht.le hd23]
+      have hz14 : N.D234*(z 1-z 4) = 0 := by
+        linarith only [hl,hzA,hd14,mul_nonneg N.ht.le hd23]
+      have hz23 : N.t*(z 2-z 3) = 0 := by linarith only [hl,hzA,hz14]
+      exact ⟨sub_eq_zero.mp ((mul_eq_zero.mp hz14).resolve_left N.d234.ne'),
+        sub_eq_zero.mp ((mul_eq_zero.mp hz23).resolve_left N.ht.ne'),
+        (mul_eq_zero.mp hzA).resolve_left (mul_pos N.ht (sub_pos.mpr h2)).ne'⟩
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
   Chamber29Remaining N ∧
     (∀ i : Fin 9, ¬ (admissibleViews (univ.image x) ((s0x_S29 i).image x)).Nonempty) ∧
-    (ChamberFifth0153 N → N.s < 1 → Fourth01432DepthFailure x)
+    (ChamberFifth0153 N → N.s < 1 → Fourth01432DepthFailure x ∧ Fourth01432MetricStrip N)
 
 end Minimality.H29
