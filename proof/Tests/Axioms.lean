@@ -243,6 +243,7 @@ import Minimality.Type24HoleMin
 import Minimality.Type24Apex
 import Minimality.Type24HoleStatement
 import Minimality.Type24OffOB1K0S1Split
+import Minimality.Type24OffOB1K0S1G1
 import Minimality.Type24OffOB1Res36
 import Minimality.Type24HoleEP
 import Minimality.EdgePlaneRim3
@@ -6950,3 +6951,28 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0close_ga
 #assert_standard_axioms Minimality.T24.OSpec.j0close_R43
 #assert_standard_axioms Minimality.T24.OSpec.j0close_D03p
+
+-- K0 s = 1 stratum at g = 1: letters H, K, Q; whole stratum closed (Type24OffOB1K0S1G1)
+#assert_standard_axioms Minimality.T24.OSpec.k0s1g1_Q_iff
+#assert_standard_axioms Minimality.T24.OSpec.g1_div
+#assert_standard_axioms Minimality.T24.OSpec.g1_kappa
+#assert_standard_axioms Minimality.T24.OSpec.g1_sg
+#assert_standard_axioms Minimality.T24.OSpec.g1_core
+#assert_standard_axioms Minimality.T24.OSpec.g1_x1_aux
+#assert_standard_axioms Minimality.T24.OSpec.k0s1g1_x1
+#assert_standard_axioms Minimality.T24.OSpec.g1H_window
+#assert_standard_axioms Minimality.T24.OSpec.g1K_window
+#assert_standard_axioms Minimality.T24.OSpec.g1H_rows
+#assert_standard_axioms Minimality.T24.OSpec.g1K_rows
+#assert_standard_axioms Minimality.T24.OSpec.k0s1g1_H_cell
+#assert_standard_axioms Minimality.T24.OSpec.k0s1g1_K_cell
+#assert_standard_axioms Minimality.T24.OSpec.g1q_pick
+#assert_standard_axioms Minimality.T24.OSpec.g1q_exists
+#assert_standard_axioms Minimality.T24.OSpec.g1q_rowsQ0
+#assert_standard_axioms Minimality.T24.OSpec.g1q_rowsQ1
+#assert_standard_axioms Minimality.T24.OSpec.g1q_rowsQ2
+#assert_standard_axioms Minimality.T24.OSpec.g1q_rowsQ3
+#assert_standard_axioms Minimality.T24.OSpec.g1q_rows_ex
+#assert_standard_axioms Minimality.T24.OSpec.k0s1g1_Q_cell
+#assert_standard_axioms Minimality.T24.OSpec.k0s1g1_close
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_closeAll
