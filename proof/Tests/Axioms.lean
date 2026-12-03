@@ -673,6 +673,7 @@ import Minimality.Type24OffOB1Res47
 import Minimality.Type24OffOB1K0FaceChordR4
 import Minimality.Type24OffOB1K0FaceChordR4b
 import Minimality.Type24OffOB1Res50
+import Minimality.LevelCorner2
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7691,3 +7692,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all51
 #assert_standard_axioms Minimality.T24.OSpec.OpenSpecialAll51
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All51
+
+-- LevelCorner2: Level Corner Slide Lemma with several level points (LevelCorner2)
+#assert_standard_axioms Minimality.Split.LevelCorner.exists_window2
+#assert_standard_axioms Minimality.Split.LevelCorner.level_core2_param
+#assert_standard_axioms Minimality.Split.LevelCorner.level_core2
+#assert_standard_axioms Minimality.Split.LevelCorner.level_core2_rupert
+#assert_standard_axioms Minimality.Split.LevelCorner.level_corner_euclid2
