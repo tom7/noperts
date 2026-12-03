@@ -399,6 +399,7 @@ import Minimality.Type24OffOB1DW3
 import Minimality.Type24OffOB1DW4
 import Minimality.Type24ViewGen
 import Minimality.Type24ViewCell
+import Minimality.Type24OffOB1K0Cone
 import Minimality.Type24OffOB1K0G2D12
 import Minimality.Type24OffOB1Res40
 import Minimality.Type24OffOB1S1
@@ -7375,3 +7376,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.q45ResSTG41_of_40
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all41
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All41
+
+-- K0 cone cell 0264 letter (k0cone_cell0264, k0cone_edge36) (Type24OffOB1K0Cone)
+#assert_standard_axioms Minimality.T24.K0Cone.k0cone_cell0264
+#assert_standard_axioms Minimality.T24.K0Cone.k0cone_edge36
