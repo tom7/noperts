@@ -201,7 +201,7 @@ theorem ChamberFifthBackupCover.toPentagonCover (N : NF29 x)
   · rintro (i | ⟨i, j⟩)
     · exact hw i
     · exact Fin.elim0 i
-  · simpa [row, Fintype.sum_sum_type, pentPair, pentRay] using hs
+  · simpa [row, Fintype.sum_sum_type, pentPair, pentRay, fifthCoupledPair] using hs
 
 open Chamber234Cert in
 private theorem lexAny_of_chamberPentagonCoverWith (N : NF29 x) (hOB : OB6 x)
@@ -220,7 +220,7 @@ private theorem lexAny_of_chamberPentagonCoverWith (N : NF29 x) (hOB : OB6 x)
   rcases he : j i with (d | ⟨d, e⟩) | ⟨d, e⟩
   · have hallowed : useFifth = true := by simpa [he, pentRowAllowed] using hj i
     have hvec : chamberCornerVector x ![0, 0, 1] = x 5 - x 6 := by simp [chamberCornerVector]
-    simpa [pentPair, pentRay, fifthCoupledPair, fifthCoupledRay, hvec] using
+    simpa [pentPair, pentRay, fifthCoupledPair, fifthCoupledPairWith, fifthCoupledRay, hvec] using
       hedge hallowed hn d
   · exact fifthBackupRows_of_not_lexAny N (r d) hn (hquad d) e
   · exact hrows d e

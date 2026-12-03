@@ -761,6 +761,146 @@ theorem lexAny_of_chamberFifth1435 (N : NF29 x) (hOB : OB6 x)
   · exact clauses_four (p := fun i => x (fifth1435Rim i)) (lexClause_of_notM
       (fun h => (not_le_of_gt hdepth) h.2.2.2)) (lexClause_of_frontOf hv hf)
 
+/-- The fifth-edge cell when both remaining leading signs face back. -/
+def ChamberFifth0153 (N : NF29 x) : Prop :=
+  N.t < 1 ∧ N.s * N.P5 < (1 - N.t) * N.P4 ∧
+    N.s * N.dG4 < (1 - N.t) * N.dG
+
+private def fifth0153Rim : ZMod 4 → Fin 7 := ![0, 1, 5, 3]
+
+set_option maxHeartbeats 700000 in
+theorem fifth0153_failure (N : NF29 x) (ha : N.a2 < 0) (hc : ChamberFifth0153 N)
+    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+    let v := x 5 - x 6
+    ⟪x 1, v⟫ ≤ ⟪x 0, v⟫ ∧ ⟪x 3, v⟫ ≤ ⟪x 0, v⟫ ∧ ⟪x 1, v⟫ ≤ ⟪x 5, v⟫ := by
+  obtain ⟨ht, h012, h023⟩ := hc
+  let F := s0x_fac29 N.facets
+  let v := x 5 - x 6
+  let d := x 2 - x 6
+  let p := D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let L := N.s * N.h0 + p
+  have hp : 0 < p := N.d035
+  have hneg : N.s * N.b0 + (1 - N.t) * N.a0 < 0 := by
+    have hv := add_neg (mul_neg_of_pos_of_neg N.hs N.hb2)
+      (mul_neg_of_pos_of_neg (sub_pos.mpr ht) ha)
+    have hh := mul_neg_of_pos_of_neg N.hh0 hv
+    by_contra! h
+    have hpos := mul_nonneg N.hh2.le h
+    dsimp [P4, P5] at h012
+    nlinarith only [h012, hh, hpos]
+  have hL : N.s ≤ L := by dsimp [L, p, D035_sp]; nlinarith only [hneg]
+  have hL0 := N.hs.trans_le hL
+  have he : N.s • x 0 + (L - N.s) • x 5 =
+      p • x 1 + (L - p) • x 3 + (-N.a0) • v := by
+    dsimp [L, p, v, D035_sp]
+    nf29_vec N
+  have hf : FrontOf (x 0) (x 5) (x 1) (x 3) v := by
+    refine ⟨N.s / L, p / L, -N.a0 / L, (div_pos N.hs hL0).le, (div_le_one hL0).2 hL,
+      (div_pos hp hL0).le, (div_le_one hL0).2 (le_add_of_nonneg_left (mul_nonneg N.hs.le N.hh0.le)),
+      div_pos (neg_pos.mpr N.ha0) hL0, ?_⟩
+    have h₁ : 1 - N.s / L = (L - N.s) / L := by field_simp
+    have h₂ : 1 - p / L = (L - p) / L := by field_simp
+    rw [h₁, h₂]
+    calc
+      _ = (1 / L) • (N.s • x 0 + (L - N.s) • x 5) := by module
+      _ = _ := by rw [he]; module
+  obtain ⟨h0, h2⟩ := fifthEdge_012_023 N
+  obtain ⟨_, h1, _, h3, h4, _, _, h6⟩ := fifthEdge_facing N
+  have hdown (i : Fin 9) (hi : i = 5 ∨ i = 8) :
+      ⟪F.N i, d⟫ < 0 := by
+    have hm : 6 ∈ s0x_S29 i := by rcases hi with rfl | rfl <;> decide
+    have hn' : 2 ∉ s0x_S29 i := by rcases hi with rfl | rfl <;> decide
+    rw [← F.hN, F.zero i 6 hm, sub_zero]
+    exact F.neg i 2 hn'
+  have hv : v ≠ 0 := sub_ne_zero.mpr (fun h => absurd (N.inj h) (by decide))
+  by_contra hh
+  apply hn
+  refine lexAny_of_clauses F (le_refl 4) (c := fifth0153Rim) (by decide)
+    (U := {1, 3}) (Dn := {0, 2, 4, 5, 6, 7, 8}) (by decide) v d 0 ?_ ?_ ?_
+  · intro i hi
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl
+    · exact Or.inl h1
+    · exact Or.inl h3
+  · intro i hi
+    have lex (j : Fin 9) (hj : j = 5 ∨ j = 8)
+        (h : ⟪F.N j, v⟫ ≤ 0) :
+        LexPos3 (-⟪F.N j, v⟫) (-⟪F.N j, d⟫) (-⟪F.N j, (0 : ℝ³)⟫) := by
+      rcases h.eq_or_lt with he | he
+      · exact Or.inr ⟨by rw [he, neg_zero], Or.inl (neg_pos.mpr (hdown j hj))⟩
+      · exact Or.inl (neg_pos.mpr he)
+    simp only [mem_insert, mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · apply Or.inl
+      change 0 < -⟪F.N 0, v⟫
+      rw [h0, neg_pos]
+      exact mul_neg_of_neg_of_pos (sub_neg.mpr h012) (sq_pos_of_ne_zero N.hD)
+    · apply Or.inl
+      change 0 < -⟪F.N 2, v⟫
+      rw [h2, neg_pos]
+      exact mul_neg_of_neg_of_pos (sub_neg.mpr h023) (sq_pos_of_ne_zero N.hD)
+    · exact Or.inl (neg_pos.mpr (h4.mpr ht))
+    · apply lex 5 (Or.inl rfl)
+      rw [← F.hN, F.zero 5 5 (by decide), F.zero 5 6 (by decide), sub_self]
+    · exact Or.inl (neg_pos.mpr (h6 ht.le))
+    · exact Or.inl (neg_pos.mpr (fifth1235_neg_of_incidence N 7 (by decide) (by decide)))
+    · apply lex 8 (Or.inr rfl)
+      rw [← F.hN, F.zero 8 5 (by decide), F.zero 8 6 (by decide), sub_self]
+  · exact clauses_four (p := fun i => x (fifth0153Rim i)) (lexClause_of_notM
+      (fun hm => hh ⟨hm.1, hm.2.2.1, hm.2.1⟩)) (lexClause_of_frontOf hv hf)
+
+/-- In canonical K1a the three 0153 leading depth rows alone admit
+a weak Gram assignment with G55 = 1, g35 = 0 and g45 = -u. -/
+theorem fifth0153_leading_failure (N : NF29 x) (hb : 0 < N.b0) :
+    let p := D035_sp N.a0 N.b0 N.h0 N.s N.t
+    let q := P0_sp N.a0 N.b0 N.h0 N.s N.t
+    ∃ u : ℝ, 0 ≤ u ∧ 1 - N.s ≤ N.s * u ∧
+      (p - N.s) * u ≤ q - N.t ∧ p * u ≤ q := by
+  let p := D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let q := P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let S := S_sp N.s N.t
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hp : 0 < p := N.d035
+  have ht : 1 - N.s < N.t := by linarith [N.hst]
+  have he : N.s * q - N.t * p = S * (N.b0 * N.s - N.a0 * N.t) := by
+    dsimp [p, q, S, D035_sp, P0_sp, S_sp]
+    ring
+  have hprod : 0 < S * (N.b0 * N.s - N.a0 * N.t) :=
+    mul_pos hS (sub_pos.mpr ((mul_neg_of_neg_of_pos N.ha0 N.ht).trans (mul_pos hb N.hs)))
+  have hq : 0 < q := pos_of_mul_pos_right (by nlinarith only [he, hprod, mul_pos N.ht hp]) N.hs.le
+  by_cases hsp : N.s ≤ p
+  · have hD : N.t < q := by
+      apply lt_of_mul_lt_mul_left _ N.hs.le
+      nlinarith only [he, hprod, mul_nonneg N.ht.le (sub_nonneg.mpr hsp)]
+    by_cases hs : 1 ≤ N.s
+    · exact ⟨0, le_rfl, by simpa using sub_nonpos.mpr hs, by simpa using sub_nonneg.mpr hD.le,
+        by simpa only [mul_zero] using hq.le⟩
+    · let u := (1 - N.s) / N.s
+      have hu : 0 ≤ u := div_nonneg (sub_nonneg.mpr (le_of_not_ge hs)) N.hs.le
+      have hu' : N.s * u = 1 - N.s := by dsimp [u]; field_simp [N.hs.ne']
+      have hA : N.a0 + N.s * N.h0 ≤ 0 := by
+        by_contra! hA
+        have hpt : 0 ≤ p - N.s := sub_nonneg.mpr hsp
+        have hn : N.a0 * N.t < 0 := mul_neg_of_neg_of_pos N.ha0 N.ht
+        have hs' := mul_pos N.hs hb
+        dsimp [p, D035_sp] at hpt
+        nlinarith only [hpt, hA, hn, hs']
+      have hid : N.s * (q - N.t) + (p - N.s) * (N.s - 1) =
+          -S * (N.a0 + N.s * N.h0) := by
+        dsimp [p, q, S, D035_sp, P0_sp, S_sp]
+        ring
+      have hm : (p - N.s) * u ≤ q - N.t := by
+        apply le_of_mul_le_mul_left _ N.hs
+        nlinarith only [hid, hu', mul_nonneg_of_nonpos_of_nonpos (neg_nonpos.mpr hS.le) hA,
+          congrArg (fun v : ℝ => (p - N.s) * v) hu']
+      exact ⟨u, hu, hu'.ge, hm, by nlinarith only [hm, hu', ht]⟩
+  · let u := q / p
+    have hu : p * u = q := by dsimp [u]; field_simp [hp.ne']
+    have hm : N.t ≤ N.s * u := by
+      apply le_of_mul_le_mul_left _ hp
+      nlinarith only [he, hprod, congrArg (fun v : ℝ => N.s * v) hu]
+    exact ⟨u, (div_pos hq hp).le, ht.le.trans hm, by nlinarith only [hm, hu], hu.le⟩
+
 private def fifth1235Rim : ZMod 4 → Fin 7 := ![1, 2, 3, 5]
 
 theorem fifth1235_failure (N : NF29 x) (hc : ChamberFifth1235LexTilt N)

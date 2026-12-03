@@ -311,9 +311,15 @@ theorem fifthBackupRows_of_not_lexAny (N : NF29 x) (r : FifthBackupRim)
     simp [fifthBackupPair, inner_sub_left, sub_nonneg]
     assumption
 
+def fifth0153EdgePair : Fin 3 → Fin 7 × Fin 7 := ![(0, 1), (0, 3), (5, 1)]
+
+def fifthCoupledPairWith {k : ℕ} (anchor : Fin 3 → Fin 7 × Fin 7)
+    (r : Fin k → FifthBackupRim) : Fin 3 ⊕ (Fin k × Fin 4) → Fin 7 × Fin 7 :=
+  Sum.elim anchor (fun i => fifthBackupPair (r i.1) i.2)
+
 def fifthCoupledPair {k : ℕ} (r : Fin k → FifthBackupRim) :
     Fin 3 ⊕ (Fin k × Fin 4) → Fin 7 × Fin 7 :=
-  Sum.elim fifthEdgePair (fun i => fifthBackupPair (r i.1) i.2)
+  fifthCoupledPairWith fifthEdgePair r
 
 def fifthCoupledRay {k : ℕ} (b : Fin k → Fin 3 → ℝ) :
     Fin 3 ⊕ (Fin k × Fin 4) → Fin 3 → ℝ :=
@@ -322,12 +328,17 @@ def fifthCoupledRay {k : ℕ} (b : Fin k → Fin 3 → ℝ) :
 open Chamber234Cert in
 /-- A finite family of backup rays, including boundary rays of the view cone,
 with a conic certificate against joint weak failure. -/
-def ChamberFifthBackupCover (N : NF29 x) : Prop :=
+def ChamberFifthBackupCoverWith (N : NF29 x) (anchor : Fin 3 → Fin 7 × Fin 7) : Prop :=
   ∃ (k : ℕ) (r : Fin k → FifthBackupRim) (b : Fin k → Fin 3 → ℝ) (w : Fin 3 ⊕ (Fin k × Fin 4) → ℝ),
     (∀ i, chamberCornerVector x (b i) ∈ closure (fifthBackupViews N (r i))) ∧
     (∀ i, 0 ≤ w i) ∧
     StrictGramSigns (∑ i, w i • chamberGramRow
-      (scaledEdge N (fifthCoupledPair r i).1 (fifthCoupledPair r i).2) (fifthCoupledRay b i))
+      (scaledEdge N (fifthCoupledPairWith anchor r i).1 (fifthCoupledPairWith anchor r i).2)
+      (fifthCoupledRay b i))
+
+abbrev ChamberFifthBackupCover (N : NF29 x) := ChamberFifthBackupCoverWith N fifthEdgePair
+
+abbrev ChamberFifth0153Cover (N : NF29 x) := ChamberFifthBackupCoverWith N fifth0153EdgePair
 
 theorem fifthCoupledRows_of_not_lexAny (N : NF29 x)
     (ha : N.a2 < 0) (hc : ChamberFifth1235LexTilt N)
@@ -358,6 +369,25 @@ theorem lexAny_of_chamberFifthBackupCover (N : NF29 x) (hOB : OB6 x)
   obtain ⟨k, r, b, w, hview, hw, hs⟩ := hb
   exact gramRows_false N hOB (fun i => (fifthCoupledPair r i).1) (fun i => (fifthCoupledPair r i).2)
     (fifthCoupledRay b) w hw hs (fifthCoupledRows_of_not_lexAny N ha hc hp hview hn)
+
+open Chamber234Cert in
+theorem lexAny_of_chamberFifth0153Cover (N : NF29 x) (hOB : OB6 x)
+    (ha : N.a2 < 0) (hc : ChamberFifth0153 N)
+    (hb : ChamberFifth0153Cover N) : LexAny29 (s0x_fac29 N.facets) := by
+  by_contra hn
+  obtain ⟨k, r, b, w, hview, hw, hs⟩ := hb
+  obtain ⟨h01, h03, h51⟩ := fifth0153_failure N ha hc hn
+  let pair := fifthCoupledPairWith fifth0153EdgePair r
+  refine gramRows_false N hOB (fun i => (pair i).1) (fun i => (pair i).2)
+    (fifthCoupledRay b) w hw hs ?_
+  rintro (i | ⟨i, j⟩)
+  · have he : chamberCornerVector x ![0, 0, 1] = x 5 - x 6 := by simp [chamberCornerVector]
+    fin_cases i
+    all_goals
+      simp [pair, fifthCoupledPairWith, fifthCoupledRay, fifth0153EdgePair, he,
+        inner_sub_left, sub_nonneg]
+      assumption
+  · exact fifthBackupRows_of_not_lexAny N (r i) hn (hview i) j
 
 end Minimality.H29
 
