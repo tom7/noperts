@@ -246,6 +246,7 @@ import Minimality.Type24OffOB1K0S1Split
 import Minimality.Type24OffOB1K0S1G1
 import Minimality.Type24OffOB1Res37
 import Minimality.Type24OffOB1K0G2Lin
+import Minimality.Type24OffOB1K0G2Psi
 import Minimality.Type24OffOB1K0R4W0
 import Minimality.Type24OffOB1Res36
 import Minimality.Type24HoleEP
@@ -7075,3 +7076,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- J0 II2 S1: the E61 letter (Type24OffOB1J0E61)
 #assert_standard_axioms Minimality.T24.OSpec.e61_lt
 #assert_standard_axioms Minimality.T24.OSpec.a135_E61
+
+-- K0 G2: psi <= 0 (Type24OffOB1K0G2Psi)
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2r_psi_le1
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2r_psi_gt1
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2r_aux1
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2r_aux2
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2r_l12
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2r_M12
+#assert_standard_axioms Minimality.T24.OSpec.k0g2d_lin2
+#assert_standard_axioms Minimality.T24.OSpec.k0g2d_a4
+#assert_standard_axioms Minimality.T24.OSpec.k0g2d_psi
