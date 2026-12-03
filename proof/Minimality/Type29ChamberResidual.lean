@@ -17,8 +17,8 @@ public import Minimality.Type29ChamberFifthPentagon
 /-! Residual metric bounds on the complementary type 29 shape regions. -/
 
 set_option autoImplicit false
-open Finset
-open scoped RealInnerProductSpace
+open Finset Filter
+open scoped RealInnerProductSpace Topology
 open Minimality.GenQuad Minimality.H21 Minimality.H29K1 Minimality.H29S
 
 namespace Minimality.H29
@@ -651,19 +651,131 @@ theorem Chamber29Remaining.fourthEdge_023_negative (N : NF29 x)
   obtain ⟨hk, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h0143, _⟩ := h
   exact h0143 (chamberFourth0143_of_both_forward N hk.1 hk.2.1 hs h012 h023)
 
+private theorem fourthEdge_012_forward_of_0153 (N : NF29 x)
+    (hc : ChamberFifth0153 N) (hs : N.s < 1) :
+    (1-N.s)*N.P5 < N.t*N.P4 := by
+  have hprod : (1-N.s)*(1-N.t) < N.s*N.t := by nlinarith only [N.hst]
+  have hp : 0 < N.P4 := by simpa [NF29.P4,mul_comm] using N.hF5
+  apply lt_of_mul_lt_mul_left _ N.hs.le
+  nlinarith only [mul_lt_mul_of_pos_left hc.2.1 (sub_pos.mpr hs),
+    mul_lt_mul_of_pos_right hprod hp]
+
+open LexCell in
+/-- In the double-negative sector below both cap walls, the fourth-edge
+ray with tilt toward vertex 2 has the 01432 facing pattern. -/
+theorem Chamber29Remaining.fourth01432_facings (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1) :
+    let F := s0x_fac29 N.facets
+    let v := x 4 - x 6
+    let d := x 2 - x 6
+    (∀ i ∈ FifthPentagon.rim01432.up, 0 < ⟪F.N i,v⟫) ∧
+    (∀ i ∈ FifthPentagon.rim01432.upᶜ, LexPos3 (-⟪F.N i,v⟫) (-⟪F.N i,d⟫) 0) := by
+  let F := s0x_fac29 N.facets
+  let v := x 4 - x 6
+  let d := x 2 - x 6
+  have hv : v = -(x 6 - x 4) := by dsimp [v]; abel
+  have hfour := fourthEdge_012_forward_of_0153 N hc hs
+  have hneg := Chamber29Remaining.fourthEdge_023_negative N h hs hfour
+  obtain ⟨h01,_,h00,h02⟩ := fourthEdge_reverse_facing_values N
+  have hD := sq_pos_of_ne_zero N.hD
+  have h0 : 0 < ⟪F.N 0,v⟫ := by
+    rw [hv,inner_neg_right,neg_pos,h00]
+    exact mul_neg_of_neg_of_pos (sub_neg.mpr hfour) hD
+  have h1 : 0 < -⟪F.N 1,v⟫ := by
+    rw [hv,inner_neg_right,neg_neg,h01]
+    exact mul_pos (mul_pos (sub_pos.mpr hs) N.hh0) hD
+  have h2 : 0 < -⟪F.N 2,v⟫ := by
+    rw [hv,inner_neg_right,neg_neg,h02]
+    exact mul_pos (sub_pos.mpr hneg) hD
+  have h3 : 0 < -⟪F.N 3,v⟫ := by
+    rw [hv,inner_neg_right,neg_neg]
+    exact fourthEdge_035_back N hs
+  have hf (i : Fin 9) (h4 : 4 ∈ s0x_S29 i) (h6 : 6 ∉ s0x_S29 i) :
+      0 < ⟪F.N i,v⟫ := by
+    dsimp only [v]
+    rw [← F.hN,F.zero i 4 h4,zero_sub,neg_pos]
+    exact F.neg i 6 h6
+  have ht (i : Fin 9) (h4 : 4 ∈ s0x_S29 i) (h6 : 6 ∈ s0x_S29 i)
+      (h2' : 2 ∉ s0x_S29 i) : LexPos3 (-⟪F.N i,v⟫) (-⟪F.N i,d⟫) 0 := by
+    refine Or.inr ⟨?_,Or.inl ?_⟩
+    · dsimp only [v]
+      rw [← F.hN,F.zero i 4 h4,F.zero i 6 h6,sub_zero,neg_zero]
+    · dsimp only [d]
+      rw [← F.hN,F.zero i 6 h6,sub_zero,neg_pos]
+      exact F.neg i 2 h2'
+  have h8 : 0 < -⟪F.N 8,v⟫ := by
+    dsimp only [v]
+    rw [← F.hN,F.zero 8 6 (by decide),sub_zero,neg_pos]
+    exact F.neg 8 4 (by decide)
+  change (∀ i ∈ ({0,4,6} : Finset (Fin 9)), 0 < ⟪F.N i,v⟫) ∧ _
+  have he : FifthPentagon.rim01432.upᶜ = ({1,2,3,5,7,8} : Finset (Fin 9)) := by decide
+  refine ⟨?_,?_⟩
+  · intro i hi
+    simp only [mem_insert,mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl
+    exacts [h0,hf 4 (by decide) (by decide),hf 6 (by decide) (by decide)]
+  · intro i hi
+    rw [he] at hi
+    simp only [mem_insert,mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl | rfl | rfl
+    exacts [Or.inl h1,Or.inl h2,Or.inl h3,ht 5 (by decide) (by decide) (by decide),
+      ht 7 (by decide) (by decide) (by decide),Or.inl h8]
+
+open LexCell in
+/-- The fourth-edge ray is a limit of strict views with rim 01432. -/
+theorem Chamber29Remaining.fourth01432_cell_closure (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1) :
+    let F := s0x_fac29 N.facets
+    let U := FifthPentagon.rim01432.up
+    x 4 - x 6 ∈ closure {u | CellAt F U Uᶜ u} := by
+  let F := s0x_fac29 N.facets
+  let U := FifthPentagon.rim01432.up
+  let v := x 4 - x 6
+  let d := x 2 - x 6
+  obtain ⟨hu,hd⟩ := Chamber29Remaining.fourth01432_facings N h hc hs
+  have ht : Tendsto (fun e : ℝ => v + e • d) (𝓝[>] 0) (𝓝 v) := by
+    have hc' : Continuous fun e : ℝ => v + e • d := by fun_prop
+    simpa using (hc'.tendsto 0).mono_left nhdsWithin_le_nhds
+  apply mem_closure_of_tendsto ht
+  refine (Filter.eventually_all_finset U |>.2 fun i hi => ?_).and
+    (Filter.eventually_all_finset Uᶜ |>.2 fun i hi => ?_)
+  · have hp : LexPos3 ⟪F.N i,v⟫ ⟪F.N i,d⟫ 0 := Or.inl (hu i hi)
+    filter_upwards [ev_lexPos3 hp] with e he
+    simpa only [inner_add_right,real_inner_smul_right,mul_zero,add_zero] using he
+  · filter_upwards [ev_lexPos3 (hd i hi)] with e he
+    rw [inner_add_right,real_inner_smul_right]
+    linarith only [he]
+
+/-- Robustly unimodal depths on the fourth-edge pentagon give a Rupert view
+throughout the part of the double-negative chamber below both cap walls. -/
+theorem Chamber29Remaining.rupert_of_fourth01432_depths (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hz : RobUni (fun i => ⟪x (FifthPentagon.rim01432.cycle i),x 4 - x 6⟫)) :
+    IsRupert (univ.image x) := by
+  let F := s0x_fac29 N.facets
+  let U := FifthPentagon.rim01432.up
+  let v := x 4 - x 6
+  have hv := Chamber29Remaining.fourth01432_cell_closure N h hc hs
+  change v ∈ closure {u | CellAt F U Uᶜ u} at hv
+  obtain ⟨a,ha⟩ := closure_nonempty_iff.mp ⟨v,hv⟩
+  obtain ⟨hu,hd⟩ := Chamber29Remaining.fourth01432_facings N h hc hs
+  have hw : CellLe F U Uᶜ v := by
+    refine ⟨fun i hi => (hu i hi).le,fun i hi => ?_⟩
+    rcases hd i hi with hi' | ⟨hi',_⟩
+    · exact (neg_pos.mp hi').le
+    · exact le_of_eq (neg_eq_zero.mp hi')
+  exact isRupert_of_closedCell (by decide) F N.inj (by decide) (by decide) ha hw hz
+
 /-- Below both cap walls the 0153 sector can remain only when
 both 023 coefficients are negative. At least one height exceeds one. -/
 theorem Chamber29Remaining.double_negative_both_below (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1) :
     N.dG < 0 ∧ N.dG4 < 0 ∧ (1 < N.h0 ∨ 1 < N.h2) := by
-  obtain ⟨ht,h012,h023⟩ := hc
+  have ht := hc.1
+  have h023 := hc.2.2
   have hprod : (1-N.s)*(1-N.t) < N.s*N.t := by nlinarith only [N.hst]
-  have hp : 0 < N.P4 := by simpa [NF29.P4,mul_comm] using N.hF5
-  have hfour : (1-N.s)*N.P5 < N.t*N.P4 := by
-    apply lt_of_mul_lt_mul_left _ N.hs.le
-    nlinarith only [mul_lt_mul_of_pos_left h012 (sub_pos.mpr hs),
-      mul_lt_mul_of_pos_right hprod hp]
-  have hneg := Chamber29Remaining.fourthEdge_023_negative N h hs hfour
+  have hneg := Chamber29Remaining.fourthEdge_023_negative N h hs
+    (fourthEdge_012_forward_of_0153 N hc hs)
   have hG : N.dG < 0 := by
     by_contra! hG
     have hmul := mul_le_mul_of_nonneg_right hprod.le hG
@@ -925,6 +1037,8 @@ theorem type29_rupert_or_remaining (N : NF29 x) (hk : K1_29 N)
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
   Chamber29Remaining N ∧
-    ∀ i : Fin 9, ¬ (admissibleViews (univ.image x) ((s0x_S29 i).image x)).Nonempty
+    (∀ i : Fin 9, ¬ (admissibleViews (univ.image x) ((s0x_S29 i).image x)).Nonempty) ∧
+    (ChamberFifth0153 N → N.s < 1 →
+      ¬ RobUni (fun i => ⟪x (FifthPentagon.rim01432.cycle i),x 4 - x 6⟫))
 
 end Minimality.H29

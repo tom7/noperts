@@ -22,6 +22,7 @@ inductive FifthPentagon
   | rim12365
   | rim01435
   | rim02365
+  | rim01432
 
 def FifthPentagon.cycle : FifthPentagon → ZMod 5 → Fin 7
   | .rim02465 => ![0, 2, 4, 6, 5]
@@ -29,6 +30,7 @@ def FifthPentagon.cycle : FifthPentagon → ZMod 5 → Fin 7
   | .rim12365 => ![1, 2, 3, 6, 5]
   | .rim01435 => ![0, 1, 4, 3, 5]
   | .rim02365 => ![0, 2, 3, 6, 5]
+  | .rim01432 => ![0, 1, 4, 3, 2]
 
 def FifthPentagon.up : FifthPentagon → Finset (Fin 9)
   | .rim02465 => {0, 1, 4, 5}
@@ -36,6 +38,7 @@ def FifthPentagon.up : FifthPentagon → Finset (Fin 9)
   | .rim12365 => {4, 5, 6, 7}
   | .rim01435 => {0, 2, 3, 4, 6}
   | .rim02365 => {0, 1, 4, 5, 6, 7}
+  | .rim01432 => {0, 4, 6}
 
 def fifthPentagonQuartet : Fin 5 → Fin 4 → ZMod 5 :=
   ![![0, 1, 2, 3], ![0, 1, 2, 4], ![0, 1, 3, 4], ![0, 2, 3, 4], ![1, 2, 3, 4]]
