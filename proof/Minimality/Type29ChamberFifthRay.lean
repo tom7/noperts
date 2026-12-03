@@ -185,6 +185,93 @@ theorem mem_fifthEdgeCapDistances (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x) :
   rw [sub_sub_cancel] at hx
   exact ⟨⟨N.hs, by simpa only [← hx, Function.update_eq_self] using hOB⟩, h234, h023⟩
 
+/-- The lower endpoint is zero exactly when the fixed angle 354 is
+nonacute. Otherwise the lower endpoint makes the angle 364 right. -/
+theorem fifthEdge_near_endpoint (N : NF29 x) {r : ℝ}
+    (hne : (fifthEdgeCapDistances N r).Nonempty) :
+    let w := (x 1 - x 4) + r • (x 5 - x 1)
+    let a := sInf (fifthEdgeCapDistances N r)
+    let C := ⟪x 3 - x 5, x 4 - x 5⟫
+    (a = 0 ∧ C ≤ 0) ∨
+      (0 < a ∧ 0 < C ∧
+        ⟪x 3 - (x 5 - a • w), x 4 - (x 5 - a • w)⟫ = 0) := by
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let D := fifthEdgeCapDistances N r
+  let a := sInf D
+  let C := ⟪x 3 - x 5, x 4 - x 5⟫
+  let A := ⟪x 3 - x 5, w⟫
+  let B := ⟪x 4 - x 5, w⟫
+  let c := ⟪w, w⟫
+  let q : ℝ → ℝ := fun s => C + s * (A+B) + s^2*c
+  have hc : 0 ≤ c := real_inner_self_nonneg
+  have hq : Continuous q := by dsimp [q]; fun_prop
+  have hD : BddBelow D := ⟨0, fun _ hs => hs.1.1.le⟩
+  have ha : 0 ≤ a := le_csInf hne fun _ hs => hs.1.1.le
+  have ⟨t, ht⟩ := hne
+  have ht₀ : 0 < t := ht.1.1
+  have hat : a ≤ t := csInf_le hD ht
+  have hob (s : ℝ) (hs : 0 < s) :
+      OB6 (Function.update x 6 (x 5 - s • w)) ↔
+        q s ≤ 0 ∧ A + s*c ≤ 0 ∧ B + s*c ≤ 0 := by
+    simpa [q, A, B, C, c, Function.update_of_ne (by decide : (3 : Fin 7) ≠ 6),
+      Function.update_of_ne (by decide : (4 : Fin 7) ≠ 6),
+      Function.update_of_ne (by decide : (5 : Fin 7) ≠ 6)] using
+      ob6_at_fifth_ray_iff (x := Function.update x 6 (x 5 - s • w)) w s hs (by simp)
+  have haq : q a ≤ 0 := by
+    have hclosed : IsClosed {s | q s ≤ 0} := isClosed_le hq continuous_const
+    have hsub : D ⊆ {s | q s ≤ 0} := fun s hs => ((hob s hs.1.1).1 hs.1.2).1
+    exact closure_minimal hsub hclosed (csInf_mem_closure hne hD)
+  obtain ⟨htq, htA, htB⟩ := (hob t ht₀).1 ht.1.2
+  have hmem {s : ℝ} (hs : 0 < s) (hst : s ≤ t) (hsq : q s ≤ 0) : s ∈ D := by
+    have hsc := mul_le_mul_of_nonneg_right hst hc
+    exact ⟨⟨hs, (hob s hs).2 ⟨hsq, by linarith, by linarith⟩⟩,
+      hst.trans_lt ht.2.1, fun h => hst.trans_lt (ht.2.2 h)⟩
+  by_cases hC : C ≤ 0
+  · left
+    refine ⟨le_antisymm ?_ ha, hC⟩
+    by_contra! ha'
+    let s := a/2
+    have hs : 0 < s := half_pos ha'
+    have hst : s ≤ t := by dsimp [s]; linarith
+    have hq' : q s ≤ 0 := by
+      have h₁ := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hst) hC
+      have h₂ := mul_nonpos_of_nonneg_of_nonpos hs.le htq
+      have h₃ := mul_nonneg (mul_nonneg (mul_nonneg hs.le ht₀.le) (sub_nonneg.mpr hst)) hc
+      apply nonpos_of_mul_nonpos_left _ ht₀
+      dsimp [q] at *
+      nlinarith only [h₁, h₂, h₃]
+    have := csInf_le hD (hmem hs hst hq')
+    dsimp [s] at this
+    linarith
+  · right
+    have ha' : 0 < a := by
+      rcases ha.eq_or_lt with hz | hp
+      · have he : q a = C := by simp [← hz, q]
+        exact (hC (he ▸ haq)).elim
+      · exact hp
+    have he : q a = 0 := by
+      by_contra hn
+      have hopen : IsOpen {s | q s < 0} := isOpen_lt hq continuous_const
+      obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hopen a (lt_of_le_of_ne haq hn)
+      let δ := min a ε / 2
+      have hδ : 0 < δ := half_pos (lt_min ha' hε)
+      have hδa : δ < a := (half_lt_self (lt_min ha' hε)).trans_le (min_le_left _ _)
+      have hδε : δ < ε := (half_lt_self (lt_min ha' hε)).trans_le (min_le_right _ _)
+      have hdist : a - δ ∈ Metric.ball a ε := by
+        rw [Metric.mem_ball, Real.dist_eq, show a - δ - a = -δ by ring,
+          abs_neg, abs_of_pos hδ]
+        exact hδε
+      have hsmall := csInf_le hD (hmem (sub_pos.mpr hδa)
+        ((sub_le_self a hδ.le).trans hat) (hball hdist).le)
+      linarith
+    refine ⟨ha', lt_of_not_ge hC, ?_⟩
+    have hvec (i : Fin 7) : x i - (x 5 - a • w) = (x i - x 5) + a • w := by abel
+    rw [hvec 3, hvec 4]
+    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
+    rw [real_inner_comm (x 4 - x 5) w]
+    dsimp [q, A, B, C, c] at he
+    linear_combination he
+
 /-- Normalizing the ray separates the facing signs from the cap
 distance. The signed forms are the two linear functions of slope. -/
 theorem fifthEdge_normalized_facing_forms (N : NF29 x) :

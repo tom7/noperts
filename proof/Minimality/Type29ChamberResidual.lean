@@ -347,6 +347,28 @@ def Chamber29Remaining (N : NF29 x) : Prop :=
     (N.t < 1 → ¬ FifthEdgeIntervalFit N) ∧
     (N.sigma.t < 1 → ¬ FifthEdgeIntervalFit N.sigma)
 
+/-- Below the wall the unresolved interval fits have only two possible
+outer endpoints. When the cap collapses, the six fixed vertices give the
+outer hull. Otherwise the outer cap has a right angle at 6. -/
+theorem Chamber29Remaining.fifthEdge_near_endpoint (N : NF29 x)
+    (h : Chamber29Remaining N) (ht : N.t < 1) (hOB : OB6 x) :
+    let r := (1 - N.t) / N.s
+    let w := (x 1 - x 4) + r • (x 5 - x 1)
+    let a := sInf (fifthEdgeCapDistances N r)
+    let C := ⟪x 3 - x 5, x 4 - x 5⟫
+    (C ≤ 0 ∧ ¬ FifthEdgeEndpointFit N) ∨
+      (0 < C ∧ 0 < a ∧ ⟪x 3 - (x 5 - a • w), x 4 - (x 5 - a • w)⟫ = 0 ∧
+        ¬ FifthEdgeIntervalFit N) := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hfit, _⟩ := h
+  rcases Minimality.H29.fifthEdge_near_endpoint N ⟨N.s, mem_fifthEdgeCapDistances N ht hOB⟩ with
+    ⟨ha, hC⟩ | ⟨ha, hC, he⟩
+  · refine Or.inl ⟨hC, fun hf => hfit ht ?_⟩
+    unfold FifthEdgeIntervalFit
+    dsimp only
+    rw [ha, fifthRayHull_zero]
+    exact hf
+  · exact Or.inr ⟨hC, ha, he, hfit ht⟩
+
 /-- In the canonical labeling, a positive 023 facing coefficient
 bounds the second height relative to its lateral coordinate. -/
 theorem Chamber29Remaining.b2_add_h2_lt_one (N : NF29 x)
