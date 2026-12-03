@@ -245,6 +245,7 @@ import Minimality.Type24HoleStatement
 import Minimality.Type24OffOB1K0S1Split
 import Minimality.Type24OffOB1K0S1G1
 import Minimality.Type24OffOB1Res37
+import Minimality.Type24OffOB1K0G1Wide
 import Minimality.Type24OffOB1K0G2Lin
 import Minimality.Type24OffOB1K0G2Psi
 import Minimality.Type24OffOB1K0R4W0
@@ -7087,3 +7088,17 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0g2d_lin2
 #assert_standard_axioms Minimality.T24.OSpec.k0g2d_a4
 #assert_standard_axioms Minimality.T24.OSpec.k0g2d_psi
+
+-- K0 G1 widened letters (Type24OffOB1K0G1Wide)
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_D36m_c3lt
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_D36p_c3lt
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_D03p_free
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_D23p_f1
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_D23p_free_a
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_D23p_free_b
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P0
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P1
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P2
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P3
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P4
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_V61_P5
