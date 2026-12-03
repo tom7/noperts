@@ -244,6 +244,7 @@ import Minimality.Type24Apex
 import Minimality.Type24HoleStatement
 import Minimality.Type24OffOB1K0S1Split
 import Minimality.Type24OffOB1K0S1G1
+import Minimality.Type24OffOB1Res37
 import Minimality.Type24OffOB1Res36
 import Minimality.Type24HoleEP
 import Minimality.EdgePlaneRim3
@@ -6976,3 +6977,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0s1g1_Q_cell
 #assert_standard_axioms Minimality.T24.OSpec.k0s1g1_close
 #assert_standard_axioms Minimality.T24.OSpec.k0s1_closeAll
+
+-- All37: K0 tie stratum closed (Type24OffOB1Res37)
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_rest4
+#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce5
+#assert_standard_axioms Minimality.T24.OSpec.q45ResSTG37_of_30
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all37
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All37
