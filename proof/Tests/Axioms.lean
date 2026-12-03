@@ -544,6 +544,7 @@ import Minimality.Type24OffOB1GLc
 import Minimality.Type24OffOB1K0VmAC
 import Minimality.Type24OffOB1K0G1Split
 import Minimality.Type24OffOB1K0R4Window
+import Minimality.Type24OffOB1Res46
 import Minimality.Type24OffOB1K0A133
 import Minimality.Type24OffOB1K0A130W
 import Minimality.Type24OffOB1K0A130P
@@ -7489,3 +7490,13 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_b1c1
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_window_gen
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_window_S
+
+-- Type24OffOB1Res46: All46 open statement (G1 and R4 narrowed) (Type24OffOB1Res46)
+#assert_standard_axioms Minimality.T24.OSpec.K0G1Nar2
+#assert_standard_axioms Minimality.T24.OSpec.K0R4Nar
+#assert_standard_axioms Minimality.T24.OSpec.k0r46_g1core
+#assert_standard_axioms Minimality.T24.OSpec.k0r46_r4core
+#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce9
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all46
+#assert_standard_axioms Minimality.T24.OSpec.OpenSpecialAll46
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All46
