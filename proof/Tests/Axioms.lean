@@ -399,6 +399,7 @@ import Minimality.Type24OffOB1DW4
 import Minimality.Type24ViewGen
 import Minimality.Type24ViewCell
 import Minimality.Type24OffOB1K0G2D12
+import Minimality.Type24OffOB1Res40
 import Minimality.Type24OffOB1S1
 import Minimality.Type24OffOB1K0
 import Minimality.Type24OffOB1J64
@@ -7244,3 +7245,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0g2_U3
 #assert_standard_axioms Minimality.T24.OSpec.a13_D12
 #assert_standard_axioms Minimality.T24.OSpec.k0asm_G2
+
+-- All40: K0 G2 removed (Type24OffOB1Res40)
+#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce7
+#assert_standard_axioms Minimality.T24.OSpec.q45ResSTG40_of_30
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all40
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All40
