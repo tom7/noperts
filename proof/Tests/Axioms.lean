@@ -644,6 +644,7 @@ import Minimality.Type24HRimS2
 import Minimality.Type24OffOB1Res44
 import Minimality.Type24OffOB1K0FaceChord3
 import Minimality.Type24OffOB1K0FaceChord4
+import Minimality.Type24OffOB1K0FaceChordR4
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7423,3 +7424,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0fcG1_R1lam_hi
 #assert_standard_axioms Minimality.T24.K0fc.k0fcG1_R1_of_lam
 #assert_standard_axioms Minimality.T24.K0fc.k0fc4_avoid3
+
+-- Type24OffOB1K0FaceChordR4: k0fcR4_L4 (R4 facet-4 free-view face-chord letter) (Type24OffOB1K0FaceChordR4)
+#assert_standard_axioms Minimality.T24.K0fc.k0fcR4_L4
