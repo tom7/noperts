@@ -674,6 +674,7 @@ import Minimality.Type24OffOB1K0FaceChordR4
 import Minimality.Type24OffOB1K0FaceChordR4b
 import Minimality.Type24OffOB1Res50
 import Minimality.LevelCorner2
+import Minimality.Type24OffOB1Res52
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7699,3 +7700,11 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.Split.LevelCorner.level_core2
 #assert_standard_axioms Minimality.Split.LevelCorner.level_core2_rupert
 #assert_standard_axioms Minimality.Split.LevelCorner.level_corner_euclid2
+
+-- Type24OffOB1Res52: c1 = 1 closed by LCSL2; Open24Rupert from OpenOB1 alone (Type24OffOB1Res52)
+#assert_standard_axioms Minimality.T24.OSpec.k0g1_lcsl2
+#assert_standard_axioms Minimality.T24.OSpec.k0r52_nar6
+#assert_standard_axioms Minimality.T24.OSpec.k0r52_rest
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all52
+#assert_standard_axioms Minimality.T24.OSpec.openSpecialAll51_proved
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_OpenOB1
