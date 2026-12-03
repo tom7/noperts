@@ -556,6 +556,7 @@ import Minimality.Type24OffOB1K0PR
 import Minimality.Type24OffOB1K0R4Split
 import Minimality.Type24OffOB1K0TieWrap
 import Minimality.Type24OffOB1K0G1FC5
+import Minimality.Type24OffOB1K0G1FC5a
 import Minimality.Type24OffOB1Res49
 import Minimality.Type24OffOB1K0G1T1b
 import Minimality.Type24OffOB1K0G1T1
@@ -7640,3 +7641,13 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce12
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all49
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All49
+
+-- Type24OffOB1K0G1FC5a: FC5a, L36' letters, T5 emptiness (Type24OffOB1K0G1FC5a)
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_fc5a
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L36tA
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L36tA0
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L36tB
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_T5_K
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_T5_absurd
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_K_of_Z
+#assert_standard_axioms Minimality.T24.K0fc.k0fa_fin
