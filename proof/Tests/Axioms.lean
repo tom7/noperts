@@ -519,6 +519,7 @@ import Minimality.Type24OffOB1J0Asm3Id
 import Minimality.Type24OffOB1J0AsmIII
 import Minimality.Type24OffOB1J0Pieces
 import Minimality.Type24OffOB1J0VB
+import Minimality.Type24OffOB1J0Pencil
 import Minimality.Type24OffOB1J0GapLet
 import Minimality.Type24OffOB1J0Asm4Id
 import Minimality.Type24OffOB1J0AsmII
@@ -7316,3 +7317,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- OB1 hrim S'' lemma (Type24HRimS2)
 #assert_standard_axioms Minimality.T24.HRim.S2_om_p4_pos
+
+-- J0 pencil cell letter C04625 (Type24OffOB1J0Pencil)
+#assert_standard_axioms Minimality.T24.OSpec.pj0_f3
+#assert_standard_axioms Minimality.T24.OSpec.pj0_f8
+#assert_standard_axioms Minimality.T24.OSpec.pj0_f4
+#assert_standard_axioms Minimality.T24.OSpec.j0pc_C04625_gen
+#assert_standard_axioms Minimality.T24.OSpec.j0pc_C04625
