@@ -1033,12 +1033,176 @@ theorem type29_rupert_or_remaining (N : NF29 x) (hk : K1_29 N)
   exact (rupert_or_chamber29Remaining N.sigma hk' (sigma_not_Z hZ) (sigma_OB hOB)).imp
     (fun h => image_sigma29 x ▸ h) (fun h => ⟨x ∘ sigma29, N.sigma, image_sigma29 x, h⟩)
 
+/-- The two weak alternating depth orders of a cyclic quartet. -/
+def FifthAlternates (z : ZMod 5 → ℝ) (i : Fin 5) (flip : Bool) : Prop :=
+  let q := fifthPentagonQuartet i
+  let a := z (q (if flip then 1 else 0))
+  let b := z (q (if flip then 0 else 1))
+  let c := z (q (if flip then 3 else 2))
+  let d := z (q (if flip then 2 else 3))
+  b ≤ a ∧ b ≤ c ∧ d ≤ a ∧ d ≤ c
+
+private theorem robUni_of_no_fifthAlternates (z : ZMod 5 → ℝ)
+    (h : ∀ i flip, ¬ FifthAlternates z i flip) : RobUni z := by
+  intro B b c d hb hbc hcd hd H
+  have hb' : b ≤ 2 := by omega
+  have hc' : c ≤ 3 := by omega
+  have hd' : d ≤ 4 := by omega
+  fin_cases B <;> interval_cases b <;> interval_cases c <;> interval_cases d
+  · exact h 0 false ⟨H.1,H.2.1,H.2.2.1,H.2.2.2⟩
+  · exact h 1 false ⟨H.1,H.2.1,H.2.2.1,H.2.2.2⟩
+  · exact h 2 false ⟨H.1,H.2.1,H.2.2.1,H.2.2.2⟩
+  · exact h 3 false ⟨H.1,H.2.1,H.2.2.1,H.2.2.2⟩
+  · exact h 4 false ⟨H.1,H.2.1,H.2.2.1,H.2.2.2⟩
+  · exact h 0 true ⟨H.2.2.1,H.2.2.2,H.1,H.2.1⟩
+  · exact h 1 true ⟨H.2.2.1,H.2.2.2,H.1,H.2.1⟩
+  · exact h 2 true ⟨H.2.2.1,H.2.2.2,H.1,H.2.1⟩
+  · exact h 3 true ⟨H.2.2.1,H.2.2.2,H.1,H.2.1⟩
+  · exact h 4 true ⟨H.2.2.1,H.2.2.2,H.1,H.2.1⟩
+  · exact h 0 false ⟨H.2.2.2,H.2.2.1,H.2.1,H.1⟩
+  · exact h 1 false ⟨H.2.2.2,H.2.2.1,H.2.1,H.1⟩
+  · exact h 2 false ⟨H.2.2.2,H.2.2.1,H.2.1,H.1⟩
+  · exact h 3 false ⟨H.2.2.2,H.2.2.1,H.2.1,H.1⟩
+  · exact h 4 false ⟨H.2.2.2,H.2.2.1,H.2.1,H.1⟩
+  · exact h 0 true ⟨H.2.1,H.1,H.2.2.2,H.2.2.1⟩
+  · exact h 1 true ⟨H.2.1,H.1,H.2.2.2,H.2.2.1⟩
+  · exact h 2 true ⟨H.2.1,H.1,H.2.2.2,H.2.2.1⟩
+  · exact h 3 true ⟨H.2.1,H.1,H.2.2.2,H.2.2.1⟩
+  · exact h 4 true ⟨H.2.1,H.1,H.2.2.2,H.2.2.1⟩
+
+/-- When vertex 4 is at least as deep as 1 on the fourth edge, the
+fifth-edge depth comparison forces 0 strictly below 1 on the fourth edge. -/
+theorem fourthEdge_depth01_of_depth14 (N : NF29 x) (hOB : OB6 x)
+    (hb : 0 < N.b0)
+    (h05 : ⟪x 1,x 5 - x 6⟫ ≤ ⟪x 0,x 5 - x 6⟫)
+    (h14 : ⟪x 1,x 4 - x 6⟫ ≤ ⟪x 4,x 4 - x 6⟫) :
+    ⟪x 0,x 4 - x 6⟫ < ⟪x 1,x 4 - x 6⟫ := by
+  let v := x 4 - x 6
+  let w := x 5 - x 6
+  let u := x 3 - x 6
+  let S := N.s + N.t - 1
+  let m := (N.t-1)*N.a0 - N.s*(N.b0+N.h0)
+  let n := (N.s-1)*N.b0 - N.t*(N.a0+N.h0)
+  let B := ⟪v,v⟫
+  let C := ⟪w,w⟫
+  let W := ⟪v,w⟫
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hC : 0 < C := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hW : W ≤ 0 := hOB.2.2
+  have hvw : ⟪w,v⟫ = W := real_inner_comm _ _
+  have hvect : S • (x 0 - x 1) = (S*N.h0) • u + m • v + n • w := by
+    dsimp [S,m,n,u,v,w]
+    nf29_vec N
+  have he14 : S • (x 4-x 1) = (N.t-1) • v - N.t • w := by
+    dsimp [S,v,w]
+    nf29_vec N
+  have he := congrArg (fun q : ℝ³ => ⟪q,v⟫) he14
+  simp only [inner_sub_left,real_inner_smul_left,hvw] at he
+  have hcut : (1-N.t)*B ≤ N.t*(-W) := by
+    change S * (⟪x 4,v⟫ - ⟪x 1,v⟫) = (N.t-1)*B-N.t*W at he
+    linarith only [he,mul_nonneg hS.le (sub_nonneg.mpr h14)]
+  have hv0 := congrArg (fun q : ℝ³ => ⟪q,v⟫) hvect
+  have hw0 := congrArg (fun q : ℝ³ => ⟪q,w⟫) hvect
+  simp only [inner_sub_left,inner_add_left,real_inner_smul_left,hvw] at hv0 hw0
+  change S * (⟪x 0,v⟫ - ⟪x 1,v⟫) = S*N.h0*⟪u,v⟫+m*B+n*W at hv0
+  change S * (⟪x 0,w⟫ - ⟪x 1,w⟫) = S*N.h0*⟪u,w⟫+m*W+n*C at hw0
+  have hn4 := mul_nonpos_of_nonneg_of_nonpos (mul_pos hS N.hh0).le hOB.1
+  have hn5 := mul_nonpos_of_nonneg_of_nonpos (mul_pos hS N.hh0).le hOB.2.1
+  have hp : 0 ≤ m*W+n*C := by
+    linarith only [hw0,hn5,mul_nonneg hS.le (sub_nonneg.mpr h05)]
+  have hm : m*B+n*W < 0 := by
+    by_cases hn : 0 ≤ n
+    · have hid : N.t*m-(1-N.t)*n = -S*(N.b0+N.t*N.h0) := by
+        dsimp [m,n,S]
+        ring
+      have hcoef : N.t*m-(1-N.t)*n < 0 := hid ▸
+        mul_neg_of_neg_of_pos (neg_neg_of_pos hS) (add_pos hb (mul_pos N.ht N.hh0))
+      apply neg_of_mul_neg_left _ N.ht.le
+      nlinarith only [mul_neg_of_neg_of_pos hcoef hB,mul_le_mul_of_nonneg_left hcut hn]
+    · have hm : m < 0 := by
+        by_contra! hm
+        linarith only [hp,mul_nonpos_of_nonneg_of_nonpos hm hW,
+          mul_neg_of_neg_of_pos (lt_of_not_ge hn) hC]
+      let q := C • v - W • w
+      let F := s0x_fac29 N.facets
+      have hnq : q ≠ 0 := by
+        have hfv : ⟪F.N 8,v⟫ < 0 := by
+          rw [← F.hN,F.zero 8 6 (by decide),sub_zero]
+          exact F.neg 8 4 (by decide)
+        have hfw : ⟪F.N 8,w⟫ = 0 := by
+          rw [← F.hN,F.zero 8 5 (by decide),F.zero 8 6 (by decide),sub_self]
+        intro hq
+        have hz := congrArg (fun z : ℝ³ => ⟪F.N 8,z⟫) hq
+        simp only [q,inner_sub_right,real_inner_smul_right,inner_zero_right,hfw,mul_zero,sub_zero] at hz
+        exact (mul_neg_of_pos_of_neg hC hfv).ne hz
+      have hsq : ⟪q,q⟫ = C*(C*B-W*W) := by
+        simp only [q,inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,hvw]
+        dsimp only [B,C,W]
+        ring
+      have hdet : 0 < C*B-W*W := pos_of_mul_pos_right (hsq ▸ real_inner_self_pos.mpr hnq) hC.le
+      apply neg_of_mul_neg_right _ hC.le
+      nlinarith only [mul_neg_of_neg_of_pos hm hdet,mul_nonpos_of_nonneg_of_nonpos hp hW]
+  apply sub_neg.mp (neg_of_mul_neg_left _ hS.le)
+  linarith only [hv0,hn4,hm]
+
+/-- The two maximal alternating depth cases on the fourth-edge ray.
+The two lower vertices are 0 and 3 in both cases. -/
+def Fourth01432DepthFailure (x : Fin 7 → ℝ³) : Prop :=
+  let z := fun i => ⟪x i,x 4 - x 6⟫
+  z 0 ≤ z 2 ∧ z 3 ≤ z 2 ∧
+    ((z 0 ≤ z 1 ∧ z 3 ≤ z 1) ∨ (z 0 ≤ z 4 ∧ z 3 ≤ z 4))
+
+/-- Of the ten weak alternating orientations, six are impossible,
+and two others imply one of the two displayed depth cases. -/
+theorem fourth01432_depth_failure (N : NF29 x) (hOB : OB6 x)
+    (hb : 0 < N.b0)
+    (h05 : ⟪x 1,x 5 - x 6⟫ ≤ ⟪x 0,x 5 - x 6⟫)
+    (h : ¬ RobUni (fun i => ⟪x (FifthPentagon.rim01432.cycle i),x 4 - x 6⟫)) :
+    Fourth01432DepthFailure x := by
+  let v := x 4 - x 6
+  let z : Fin 7 → ℝ := fun i => ⟪x i,v⟫
+  have h43 : z 3 < z 4 := by
+    have hp : 0 < ⟪v,v⟫ := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+    have hn := hOB.1
+    rw [inner_sub_left] at hn
+    rw [show ⟪v,v⟫ = ⟪x 4,v⟫ - ⟪x 6,v⟫ by exact inner_sub_left ..] at hp
+    change ⟪x 3,v⟫ < ⟪x 4,v⟫
+    linarith only [hn,hp]
+  have h01 (h14 : z 1 ≤ z 4) : z 0 < z 1 := fourthEdge_depth01_of_depth14 N hOB hb h05 h14
+  by_contra hn
+  apply h (robUni_of_no_fifthAlternates _ ?_)
+  intro i flip hi
+  apply hn
+  fin_cases i <;> cases flip
+  · exact False.elim (not_le_of_gt (h01 hi.2.1) hi.1)
+  · exact False.elim (not_le_of_gt h43 hi.2.2.2)
+  · exact False.elim (not_le_of_gt (h01 hi.2.1) hi.1)
+  · exact ⟨hi.2.1,h43.le.trans hi.2.2.2,Or.inl ⟨hi.1,h43.le.trans hi.2.2.1⟩⟩
+  · exact False.elim (not_le_of_gt (h01 (hi.2.1.trans h43.le)) hi.1)
+  · exact ⟨hi.2.1,hi.2.2.2,Or.inl ⟨hi.1,hi.2.2.1⟩⟩
+  · exact False.elim (not_le_of_gt h43 hi.2.1)
+  · exact ⟨hi.2.1,hi.2.2.2,Or.inr ⟨hi.1,hi.2.2.1⟩⟩
+  · exact False.elim (not_le_of_gt h43 hi.2.1)
+  · exact ⟨(h01 hi.1).le.trans hi.2.1,hi.2.2.2,Or.inr ⟨(h01 hi.1).le.trans hi.1,hi.2.2.1⟩⟩
+
+/-- The two alternating depth cases exhaust the below-wall 0153
+remainder after the fourth-edge test. -/
+theorem Chamber29Remaining.fourth01432_depth_failure (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hn : ¬ IsRupert (univ.image x)) : Fourth01432DepthFailure x := by
+  have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
+  have hOB := (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.1
+  have hf := Chamber29Remaining.rupert_of_fourth01432_depths N h hc hs
+  obtain ⟨hk,_,_,_,_,_,_,_,_,_,_,_,h0153,_⟩ := h
+  exact Minimality.H29.fourth01432_depth_failure N hOB hk.2.1
+    (h0153 hk.1 hc).1.1 (fun hz => hn (hf hz))
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
   Chamber29Remaining N ∧
     (∀ i : Fin 9, ¬ (admissibleViews (univ.image x) ((s0x_S29 i).image x)).Nonempty) ∧
-    (ChamberFifth0153 N → N.s < 1 →
-      ¬ RobUni (fun i => ⟪x (FifthPentagon.rim01432.cycle i),x 4 - x 6⟫))
+    (ChamberFifth0153 N → N.s < 1 → Fourth01432DepthFailure x)
 
 end Minimality.H29
