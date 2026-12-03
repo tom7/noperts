@@ -552,6 +552,7 @@ import Minimality.Type24OffOB1K0W
 import Minimality.Type24OffOB1K0Pencil
 import Minimality.Type24OffOB1K0VBC
 import Minimality.Type24OffOB1K0PR
+import Minimality.Type24OffOB1K0R4Split
 import Minimality.Type24OffOB1K0VS
 import Minimality.Type24OffOB1K0NoKJ
 import Minimality.Type24OffOB1K0QDefs
@@ -7500,3 +7501,16 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all46
 #assert_standard_axioms Minimality.T24.OSpec.OpenSpecialAll46
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All46
+
+-- Type24OffOB1K0R4Split: K0 R4 b2 > 1 split and a1 < 1 on S (Type24OffOB1K0R4Split)
+#assert_standard_axioms Minimality.T24.K0fc.k0_c4_gt1_of_DK0
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_a1_lt1_S
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_window_S'
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_g_ge1
+#assert_standard_axioms Minimality.T24.K0fc.k0vb_f0_sep
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_pd1_facets
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_h7
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_a4_gt1
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_D1a
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_D1b
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_split_b2
