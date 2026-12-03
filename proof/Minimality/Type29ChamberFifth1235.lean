@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29ChamberCapFive
+public import Minimality.Type29ChamberFifthRay
 
 @[expose] public section
 

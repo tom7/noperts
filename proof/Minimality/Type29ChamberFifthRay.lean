@@ -1,0 +1,265 @@
+module
+
+public import Minimality.Type29ChamberCapFive
+public import Rupert.Equivalences.RupertEquivRupertSet
+
+@[expose] public section
+
+/-! The fixed-slope intervals of cap distances below the fifth-edge wall. -/
+
+set_option autoImplicit false
+open scoped RealInnerProductSpace
+open Minimality.H29K1 Minimality.NF29
+
+namespace Minimality.H29
+
+variable {x : Fin 7 → ℝ³}
+
+/-- Moving the cap along a fixed ray from vertex 5 preserves the
+normalized fifth-edge view. -/
+theorem fifthEdge_eq_smul_of_slope (N : NF29 x) :
+    x 5 - x 6 = N.s •
+      ((x 1 - x 4) + ((1 - N.t) / N.s) • (x 5 - x 1)) := by
+  have h : N.s * ((1 - N.t) / N.s) = 1 - N.t := by field_simp [N.hs.ne']
+  rw [smul_add, smul_smul, h]
+  nf29_vec N
+
+/-- For a positive distance and a slope between the two horizontal
+edge directions, the facet bounds are equivalent to the cap inequalities. -/
+theorem fifthEdge_cap_on_ray_iff (N : NF29 x) {r s : ℝ}
+    (hr : 0 < r) (hr' : r < 1) (hs : 0 < s) :
+    let t := 1 - r * s
+    (0 < t ∧ 1 < s + t ∧
+      0 < (1 - N.b0 - N.h0) * s + N.a0 * (t - 1) ∧
+      0 < N.b2 * s + (N.del2 + N.b2) * t - N.b2 ∧
+      0 < N.D02 + s * N.dG4 + t * N.dG) ↔
+    (0 < 1 - N.b0 - N.h0 - r * N.a0 ∧
+      s < N.del2 / (r * N.del2 - (1 - r) * N.b2) ∧
+      (N.dG4 < r * N.dG → s < N.DG5 / (r * N.dG - N.dG4))) := by
+  let t := 1 - r * s
+  have hd : 0 < N.del2 := by dsimp [NF29.del2]; linarith [N.t345_2]
+  have hD : 0 < r * N.del2 - (1 - r) * N.b2 :=
+    sub_pos.mpr ((mul_neg_of_pos_of_neg (sub_pos.mpr hr') N.hb2).trans (mul_pos hr hd))
+  have hDG5 : 0 < N.DG5 := N.hDG5
+  have hst : 1 < s + t := by
+    have hh := mul_pos (sub_pos.mpr hr') hs
+    dsimp [t]
+    nlinarith only [hh]
+  have h035 : (1 - N.b0 - N.h0) * s + N.a0 * (t - 1) =
+      s * (1 - N.b0 - N.h0 - r * N.a0) := by dsimp [t]; ring
+  have h234 : N.b2 * s + (N.del2 + N.b2) * t - N.b2 =
+      N.del2 - s * (r * N.del2 - (1-r) * N.b2) := by dsimp [t]; ring
+  have h023 : N.D02 + s * N.dG4 + t * N.dG =
+      N.DG5 - s * (r * N.dG - N.dG4) := by dsimp [t, NF29.DG5]; ring
+  change (0 < t ∧ 1 < s + t ∧ _ ∧ _ ∧ _) ↔ _
+  rw [h035, h234, h023, mul_pos_iff_of_pos_left hs]
+  simp only [sub_pos]
+  rw [← lt_div_iff₀ hD]
+  constructor
+  · rintro ⟨_, _, h₁, h₂, h₃⟩
+    exact ⟨h₁, h₂, fun h => (lt_div_iff₀ (sub_pos.mpr h)).2 h₃⟩
+  · rintro ⟨h₁, h₂, h₃⟩
+    have ht : 0 < t := by
+      have hp := (lt_div_iff₀ hD).1 h₂
+      have hn := mul_neg_of_pos_of_neg (sub_pos.mpr hr') N.hb2
+      have hh := mul_neg_of_pos_of_neg hs hn
+      apply pos_of_mul_pos_left _ hd.le
+      dsimp [t]
+      nlinarith only [hp, hh]
+    refine ⟨ht, hst, h₁, h₂, ?_⟩
+    by_cases h : N.dG4 < r * N.dG
+    · exact (lt_div_iff₀ (sub_pos.mpr h)).1 (h₃ h)
+    · exact (mul_nonpos_of_nonneg_of_nonpos hs.le (sub_nonpos.mpr (le_of_not_gt h))).trans_lt hDG5
+
+
+/-- For fixed slope and fixed vertices 0–5, the strict cap facet
+conditions reduce to one slope inequality and two affine bounds on
+the cap distance parameter. -/
+theorem fifthEdge_cap_interval (N : NF29 x) (ht : N.t < 1) :
+    let r := (1 - N.t) / N.s
+    0 < r ∧ r < 1 ∧
+    0 < 1 - N.b0 - N.h0 - r * N.a0 ∧
+    N.s < N.del2 / (r * N.del2 - (1 - r) * N.b2) ∧
+    (N.dG4 < r * N.dG → N.s < N.DG5 / (r * N.dG - N.dG4)) := by
+  let r := (1 - N.t) / N.s
+  have hr : 0 < r := div_pos (sub_pos.mpr ht) N.hs
+  have hr' : r < 1 := (div_lt_one N.hs).2 (by linarith [N.hst])
+  have ht' : 1 - r * N.s = N.t := by
+    dsimp [r]
+    field_simp [N.hs.ne'] <;> ring
+  refine ⟨hr, hr', (fifthEdge_cap_on_ray_iff N hr hr' N.hs).1 ?_⟩
+  simp only [ht']
+  exact ⟨N.ht, N.hst, by linarith only [N.d035],
+    by dsimp [NF29.del2]; nlinarith only [N.d234], N.d023⟩
+
+/-- With vertex 6 placed at `x 5 - s • w`, obtuseness is the
+intersection of two half-lines and one convex quadratic sublevel set. -/
+theorem ob6_at_fifth_ray_iff (w : ℝ³) (s : ℝ) (hs : 0 < s)
+    (hx : x 6 = x 5 - s • w) :
+    let c := ⟪w, w⟫
+    let A := ⟪x 3 - x 5, w⟫
+    let B := ⟪x 4 - x 5, w⟫
+    OB6 x ↔
+      ⟪x 3 - x 5, x 4 - x 5⟫ + s * (A + B) + s ^ 2 * c ≤ 0 ∧
+      A + s * c ≤ 0 ∧ B + s * c ≤ 0 := by
+  have hv : ∀ i : Fin 7, x i - x 6 = (x i - x 5) + s • w := by
+    intro i
+    rw [hx]
+    abel
+  unfold OB6
+  rw [hv 3, hv 4, hv 5, sub_self, zero_add]
+  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
+  rw [real_inner_comm w (x 4 - x 5)]
+  constructor
+  · rintro ⟨h₁, h₂, h₃⟩
+    refine ⟨by linarith only [h₁], ?_, ?_⟩
+    · apply nonpos_of_mul_nonpos_right _ hs
+      nlinarith only [h₂]
+    · apply nonpos_of_mul_nonpos_right _ hs
+      nlinarith only [h₃]
+  · rintro ⟨h₁, h₂, h₃⟩
+    exact ⟨by linarith only [h₁],
+      by nlinarith only [mul_nonpos_of_nonneg_of_nonpos hs.le h₂],
+      by nlinarith only [mul_nonpos_of_nonneg_of_nonpos hs.le h₃]⟩
+
+/-- The admissible obtuse cap distances on any ray form an interval. -/
+theorem convex_ob6_fifth_ray (w : ℝ³) :
+    Convex ℝ {s : ℝ | 0 < s ∧ OB6 (Function.update x 6 (x 5 - s • w))} := by
+  let A := ⟪x 3 - x 5, w⟫
+  let B := ⟪x 4 - x 5, w⟫
+  let C := ⟪x 3 - x 5, x 4 - x 5⟫
+  let c := ⟪w, w⟫
+  have h (s : ℝ) (hs : 0 < s) : OB6 (Function.update x 6 (x 5 - s • w)) ↔
+      C + s * (A + B) + s ^ 2 * c ≤ 0 ∧ A + s * c ≤ 0 ∧ B + s * c ≤ 0 := by
+    simpa [A, B, C, c, Function.update_of_ne (by decide : (3 : Fin 7) ≠ 6),
+      Function.update_of_ne (by decide : (4 : Fin 7) ≠ 6),
+      Function.update_of_ne (by decide : (5 : Fin 7) ≠ 6)] using
+      ob6_at_fifth_ray_iff (x := Function.update x 6 (x 5 - s • w)) w s hs
+        (by simp)
+  intro s hs t ht a b ha hb hab
+  obtain ⟨hs₀, hs⟩ := hs
+  obtain ⟨ht₀, ht⟩ := ht
+  have hp : 0 < a * s + b * t := by
+    rcases ha.eq_or_lt with hz | hz
+    · have hb' : 0 < b := by linarith
+      simpa [← hz] using mul_pos hb' ht₀
+    · exact add_pos_of_pos_of_nonneg (mul_pos hz hs₀) (mul_nonneg hb ht₀.le)
+  obtain ⟨hs₁, hs₂, hs₃⟩ := (h s hs₀).1 hs
+  obtain ⟨ht₁, ht₂, ht₃⟩ := (h t ht₀).1 ht
+  refine ⟨hp, (h _ hp).2 ⟨?_, ?_, ?_⟩⟩
+  · have hd : 0 ≤ a * b * (s - t)^2 * c :=
+      mul_nonneg (mul_nonneg (mul_nonneg ha hb) (sq_nonneg _)) (real_inner_self_nonneg)
+    have he : a * s ^ 2 * c + b * t ^ 2 * c - (a*s+b*t)^2*c =
+        a*b*(s-t)^2*c := by
+      linear_combination -(a*s^2*c+b*t^2*c) * hab
+    nlinarith only [hd, he, mul_nonpos_of_nonneg_of_nonpos ha hs₁,
+      mul_nonpos_of_nonneg_of_nonpos hb ht₁, congrArg (fun z : ℝ => C * z) hab]
+  · nlinarith only [mul_nonpos_of_nonneg_of_nonpos ha hs₂,
+      mul_nonpos_of_nonneg_of_nonpos hb ht₂, congrArg (fun z : ℝ => A * z) hab]
+  · nlinarith only [mul_nonpos_of_nonneg_of_nonpos ha hs₃,
+      mul_nonpos_of_nonneg_of_nonpos hb ht₃, congrArg (fun z : ℝ => B * z) hab]
+
+/-- The cap distance parameters satisfying the two variable facet
+bounds and the three obtuse angle inequalities, for a fixed slope. -/
+def fifthEdgeCapDistances (N : NF29 x) (r : ℝ) : Set ℝ :=
+  {s | (0 < s ∧ OB6 (Function.update x 6
+      (x 5 - s • ((x 1 - x 4) + r • (x 5 - x 1))))) ∧
+    s < N.del2 / (r * N.del2 - (1 - r) * N.b2) ∧
+    (N.dG4 < r * N.dG → s < N.DG5 / (r * N.dG - N.dG4))}
+
+/-- The two variable cap constraints and obtuseness cut out a single
+interval of distances along a fixed fifth-edge ray. -/
+theorem convex_fifthEdge_cap_distances (N : NF29 x) (r : ℝ) :
+    Convex ℝ (fifthEdgeCapDistances N r) := by
+  by_cases hg : N.dG4 < r * N.dG
+  · simp only [fifthEdgeCapDistances, hg, true_implies]
+    exact (convex_ob6_fifth_ray _).inter ((convex_Iio _).inter (convex_Iio _))
+  · simp only [fifthEdgeCapDistances, hg, false_implies, and_true]
+    exact (convex_ob6_fifth_ray _).inter (convex_Iio _)
+
+theorem mem_fifthEdgeCapDistances (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x) :
+    N.s ∈ fifthEdgeCapDistances N ((1 - N.t) / N.s) := by
+  obtain ⟨_, _, _, h234, h023⟩ := fifthEdge_cap_interval N ht
+  have hx := congrArg (fun v : ℝ³ => x 5 - v) (fifthEdge_eq_smul_of_slope N)
+  rw [sub_sub_cancel] at hx
+  exact ⟨⟨N.hs, by simpa only [← hx, Function.update_eq_self] using hOB⟩, h234, h023⟩
+
+/-- Normalizing the ray separates the facing signs from the cap
+distance. The signed forms are the two linear functions of slope. -/
+theorem fifthEdge_normalized_facing_forms (N : NF29 x) :
+    let r := (1 - N.t) / N.s
+    N.s * N.P5 - (1 - N.t) * N.P4 = N.s * (N.P5 - r * N.P4) ∧
+    N.s * N.dG4 - (1 - N.t) * N.dG = N.s * (N.dG4 - r * N.dG) := by
+  let r := (1 - N.t) / N.s
+  have h : N.s * r = 1 - N.t := by dsimp [r]; field_simp [N.hs.ne']
+  constructor
+  · linear_combination N.P4 * h
+  · linear_combination N.dG * h
+
+/-- A fit for the farthest cap inside the shadow of the six fixed
+vertices certifies every nearer cap on the same ray. -/
+theorem rupert_fifth_ray_of_endpoint (w : ℝ³) {s T : ℝ}
+    (hs : 0 ≤ s) (hT : 0 < T) (hst : s ≤ T)
+    (hfit : IsRupertPair
+      (convexHull ℝ (Set.range (Function.update x 6 (x 5 - T • w))))
+      (convexHull ℝ (x '' {i | i ≠ 6}))) :
+    IsRupert (Finset.univ.image (Function.update x 6 (x 5 - s • w))) := by
+  classical
+  let y := Function.update x 6 (x 5 - s • w)
+  let z := Function.update x 6 (x 5 - T • w)
+  have hrange : (↑(Finset.univ.image y) : Set ℝ³) = Set.range y := by
+    ext p
+    simp
+  apply (rupert_iff_rupert_set _).2
+  rw [hrange]
+  have hout : convexHull ℝ (x '' {i | i ≠ 6}) ⊆ convexHull ℝ (Set.range y) :=
+    convexHull_mono fun _ ⟨i, hi, hp⟩ => ⟨i, by simpa [y, Function.update_of_ne hi] using hp⟩
+  have hin : convexHull ℝ (Set.range y) ⊆ convexHull ℝ (Set.range z) := by
+    apply convexHull_min ?_ (convex_convexHull ℝ _)
+    rintro _ ⟨i, rfl⟩
+    by_cases hi : i = 6
+    · subst i
+      have h5 : x 5 ∈ convexHull ℝ (Set.range z) :=
+        subset_convexHull ℝ _ ⟨5, by simp [z]⟩
+      have h6 : x 5 - T • w ∈ convexHull ℝ (Set.range z) :=
+        subset_convexHull ℝ _ ⟨6, by simp [z]⟩
+      have hcomb := (convex_convexHull ℝ (Set.range z)) h5 h6
+        (sub_nonneg.mpr ((div_le_one hT).2 hst)) (div_nonneg hs hT.le)
+        (sub_add_cancel 1 (s / T))
+      have he : (1 - s/T) • x 5 + (s/T) • (x 5 - T • w) = x 5 - s • w := by
+        rw [smul_sub, smul_smul, div_mul_cancel₀ _ hT.ne']
+        module
+      simpa only [he, y, Function.update_self] using hcomb
+    · exact subset_convexHull ℝ _ ⟨i, by simp [y, z, Function.update_of_ne hi]⟩
+  obtain ⟨R, hR, d, Q, hQ, h⟩ := hfit
+  refine ⟨R, hR, d, Q, hQ, ?_⟩
+  exact (closure_mono (Set.image_mono hin)).trans (h.trans (interior_mono (Set.image_mono hout)))
+
+/-- The supremal cap's inner shadow fits in an outer shadow of the
+fixed six vertices. -/
+def FifthEdgeEndpointFit (N : NF29 x) : Prop :=
+  let r := (1 - N.t) / N.s
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let T := sSup (fifthEdgeCapDistances N r)
+  IsRupertPair (convexHull ℝ (Set.range (Function.update x 6 (x 5 - T • w))))
+    (convexHull ℝ (x '' {i | i ≠ 6}))
+
+/-- One fit at the supremal admissible distance suffices for the
+entire fixed-slope fiber, including when the supremum is on a facet wall. -/
+theorem rupert_of_fifthEdge_cap_endpoint (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x)
+    (hfit : FifthEdgeEndpointFit N) :
+    IsRupert (Finset.univ.image x) := by
+  let r := (1 - N.t) / N.s
+  let w := (x 1 - x 4) + r • (x 5 - x 1)
+  let T := sSup (fifthEdgeCapDistances N r)
+  have hupper : BddAbove (fifthEdgeCapDistances N r) :=
+    ⟨_, fun _ hs => hs.2.1.le⟩
+  have hle : N.s ≤ T := le_csSup hupper (mem_fifthEdgeCapDistances N ht hOB)
+  have hx := congrArg (fun v : ℝ³ => x 5 - v) (fifthEdge_eq_smul_of_slope N)
+  rw [sub_sub_cancel] at hx
+  have h := rupert_fifth_ray_of_endpoint w N.hs.le (N.hs.trans_le hle) hle hfit
+  simpa only [w, r, ← hx, Function.update_eq_self] using h
+
+end Minimality.H29
+
+end
