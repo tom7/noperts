@@ -654,6 +654,7 @@ import Minimality.Type24OffOB1K0FaceChord4
 import Minimality.Type24OffOB1K0G1Window
 import Minimality.Type24OffOB1K0SEdge
 import Minimality.Type24OffOB1K0R4Edge
+import Minimality.Type24OffOB1Res47
 import Minimality.Type24OffOB1K0FaceChordR4
 import Minimality.Type24OffOB1K0FaceChordR4b
 
@@ -7533,3 +7534,11 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0g1_L23
 #assert_standard_axioms Minimality.T24.K0fc.k0g1_small
 #assert_standard_axioms Minimality.T24.K0fc.k0G1_g1_res
+
+-- Type24OffOB1Res47: All47 residue narrowing (Type24OffOB1Res47)
+#assert_standard_axioms Minimality.T24.OSpec.k0r47_g1core
+#assert_standard_axioms Minimality.T24.OSpec.k0r47_r4core
+#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce10
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all47
+#assert_standard_axioms Minimality.T24.OSpec.OpenSpecialAll47
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All47
