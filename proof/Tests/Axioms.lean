@@ -654,6 +654,7 @@ import Minimality.Type24OffOB1K0FaceChord4
 import Minimality.Type24OffOB1K0G1Window
 import Minimality.Type24OffOB1K0SEdge
 import Minimality.Type24OffOB1K0R4Edge
+import Minimality.Type24OffOB1K0R4E36
 import Minimality.Type24OffOB1Res47
 import Minimality.Type24OffOB1K0FaceChordR4
 import Minimality.Type24OffOB1K0FaceChordR4b
@@ -7542,3 +7543,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all47
 #assert_standard_axioms Minimality.T24.OSpec.OpenSpecialAll47
 #assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All47
+
+-- Type24OffOB1K0R4E36: E36 edge-view letters and k0R4_Q2_e63 (Type24OffOB1K0R4E36)
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e63p
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e63m
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_Q2_e63
