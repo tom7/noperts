@@ -661,6 +661,7 @@ import Minimality.Type24OffOB1K0R4E36
 import Minimality.Type24OffOB1K0Q2All
 import Minimality.Type24OffOB1K0Q2Hz
 import Minimality.Type24OffOB1K0TieLE12
+import Minimality.Type24OffOB1Res48
 import Minimality.Type24OffOB1K0TieLetters
 import Minimality.Type24OffOB1Res47
 import Minimality.Type24OffOB1K0FaceChordR4
@@ -7614,3 +7615,16 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0hz_g
 #assert_standard_axioms Minimality.T24.K0fc.k0hz_core
 #assert_standard_axioms Minimality.T24.K0fc.k0R4_Q2_all'
+
+-- Type24OffOB1Res48: All48 (R4 closed; G1 residue K0G1Nar4) (Type24OffOB1Res48)
+#assert_standard_axioms Minimality.T24.OSpec.K0G1Nar4
+#assert_standard_axioms Minimality.T24.OSpec.K0AsmRest11
+#assert_standard_axioms Minimality.T24.OSpec.K0RestRA11
+#assert_standard_axioms Minimality.T24.OSpec.k0r48_g1core
+#assert_standard_axioms Minimality.T24.OSpec.k0r48_r4core
+#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce11
+#assert_standard_axioms Minimality.T24.OSpec.Q45ResSTG48
+#assert_standard_axioms Minimality.T24.OSpec.Q45ResWG48
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all48
+#assert_standard_axioms Minimality.T24.OSpec.OpenSpecialAll48
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All48
