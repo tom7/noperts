@@ -372,9 +372,9 @@ theorem fifthEdge_singleton_residual (N : NF29 x) (hZ : ¬ Z29 x) (hOB : OB6 x)
     · exact h34
     · exact h45
 
-/-- The 1234 fourth-edge obstruction on the whole 465 right-angle wall. -/
+/-- The fourth-edge 1234 obstruction, including a strip about the 465 wall. -/
 def ChamberFourth1234Residual (N : NF29 x) : Prop :=
-  N.t < 1 → ⟪x 4-x 6,x 5-x 6⟫ = 0 → ¬ ChamberFourth1234 N
+  ChamberFourth1234Depth N → ¬ ChamberFourth1234 N
 
 /-- The chamber in the canonical K1a labeling. The established restrictions
 apply in both corner frames, including the negative-pencil height cut and
@@ -582,12 +582,12 @@ private theorem rupert_or_chamber29Remaining (N : NF29 x)
     apply hR
     simpa only [image_sigma29] using Gen.lexAny_isRupert _ N.sigma.inj h
 
-  · intro ht h45 hc
-    exact hR (Gen.lexAny_isRupert _ N.inj (lexAny_of_chamberFourth1234 N ht h45 hc))
-  · intro ht h45 hc
+  · intro hd hc
+    exact hR (Gen.lexAny_isRupert _ N.inj (lexAny_of_chamberFourth1234 N hd hc))
+  · intro hd hc
     apply hR
     simpa only [image_sigma29] using
-      Gen.lexAny_isRupert _ N.sigma.inj (lexAny_of_chamberFourth1234 N.sigma ht h45 hc)
+      Gen.lexAny_isRupert _ N.sigma.inj (lexAny_of_chamberFourth1234 N.sigma hd hc)
 
 /-- Every unresolved K1 instance has a canonical K1a representative. -/
 theorem type29_rupert_or_remaining (N : NF29 x) (hk : K1_29 N)
