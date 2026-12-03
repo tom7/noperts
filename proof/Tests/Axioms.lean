@@ -646,6 +646,7 @@ import Minimality.Type24OffOB1K0FaceChord3
 import Minimality.Type24OffOB1K0FaceChord4
 import Minimality.Type24OffOB1K0G1Window
 import Minimality.Type24OffOB1K0FaceChordR4
+import Minimality.Type24OffOB1K0FaceChordR4b
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7434,3 +7435,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0ws_fac
 #assert_standard_axioms Minimality.T24.K0fc.k0ws_window
 #assert_standard_axioms Minimality.T24.K0fc.k0ws_choose
+
+-- Add Type24OffOB1K0FaceChordR4b: k0fcR4_L1 face-chord letter (Type24OffOB1K0FaceChordR4b)
+#assert_standard_axioms Minimality.T24.K0fc.k0fcR4_L1
