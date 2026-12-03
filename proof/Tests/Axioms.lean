@@ -559,6 +559,7 @@ import Minimality.Type24OffOB1K0G1FC5
 import Minimality.Type24OffOB1K0G1FC5a
 import Minimality.Type24OffOB1Res49
 import Minimality.Type24OffOB1K0G1T1b
+import Minimality.Type24OffOB1K0G1C1L
 import Minimality.Type24OffOB1K0G1C1
 import Minimality.Type24OffOB1K0G1T1
 import Minimality.Type24OffOB1K0VS
@@ -7664,3 +7665,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0c1_F35
 #assert_standard_axioms Minimality.T24.K0fc.k0c1_zc
 #assert_standard_axioms Minimality.T24.K0fc.k0c1_certs
+
+-- Add Type24OffOB1K0G1C1L: c1 = 1 lex letters L16 / L63 and frame wrappers (Type24OffOB1K0G1C1L)
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L16
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_L63
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_T2_L16
+#assert_standard_axioms Minimality.T24.K0fc.k0g1_T2_L63
