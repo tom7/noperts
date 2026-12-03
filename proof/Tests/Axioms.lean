@@ -539,6 +539,7 @@ import Minimality.Type24OffOB1K0RA3V2
 import Minimality.Type24OffOB1J0RASgt1
 import Minimality.Type24OffOB1J0AsmIV
 import Minimality.Type24OffOB1J0R3EA11
+import Minimality.Type24OffOB1Res38
 import Minimality.Type24OffOB1Res34
 import Minimality.Type24OffOB1J0II2All
 import Minimality.Type24OffOB1Res35
@@ -7119,3 +7120,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- J0 II2 slab closed (Type24OffOB1J0II2All)
 #assert_standard_axioms Minimality.T24.OSpec.j0close_II2
 #assert_standard_axioms Minimality.T24.OSpec.j0close_II2'
+
+-- All38: J0 II2 chord 64, K0 R4 DK = 0, J0 III s = t = 1 removed (Type24OffOB1Res38)
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_rest5
+#assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce6
+#assert_standard_axioms Minimality.T24.OSpec.j0III_cut
+#assert_standard_axioms Minimality.T24.OSpec.j0resA_to38
+#assert_standard_axioms Minimality.T24.OSpec.j0resC_to38
+#assert_standard_axioms Minimality.T24.OSpec.j0resB_to38
+#assert_standard_axioms Minimality.T24.OSpec.q45ResSTG38_of_30
+#assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_all38
+#assert_standard_axioms Minimality.T24.OSpec.open24Rupert_of_split_All38
