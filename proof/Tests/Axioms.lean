@@ -656,6 +656,7 @@ import Minimality.Type24OffOB1K0G1Window
 import Minimality.Type24OffOB1K0SEdge
 import Minimality.Type24OffOB1K0R4Edge
 import Minimality.Type24OffOB1K0R4E36
+import Minimality.Type24OffOB1K0Q2All
 import Minimality.Type24OffOB1K0TieLE12
 import Minimality.Type24OffOB1K0TieLetters
 import Minimality.Type24OffOB1Res47
@@ -7583,3 +7584,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.K0fc.k0G1_T1p
 #assert_standard_axioms Minimality.T24.K0fc.k0wl_Q2_facets
 #assert_standard_axioms Minimality.T24.K0fc.k0wl_ip
+
+-- close K0 R4 Q2 (k0R4_Q2_all) (Type24OffOB1K0Q2All)
+#assert_standard_axioms Minimality.T24.K0fc.k0q2_uniq
+#assert_standard_axioms Minimality.T24.K0fc.k0q2_facets
+#assert_standard_axioms Minimality.T24.K0fc.k0q2_e54ng1
+#assert_standard_axioms Minimality.T24.K0fc.k0q2_core
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_Q2_all
