@@ -242,6 +242,7 @@ import Minimality.SplitEdgePlane
 import Minimality.Type24HoleMin
 import Minimality.Type24Apex
 import Minimality.Type24HoleStatement
+import Minimality.Type24OffOB1K0S1Split
 import Minimality.Type24HoleEP
 import Minimality.EdgePlaneRim3
 import Minimality.EdgePlaneRim4Level
@@ -6911,3 +6912,26 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- J0 letter VBCm with facet-2 hypothesis (Type24OffOB1J0LetH)
 #assert_standard_axioms Minimality.T24.OSpec.j0res_vfacets
 #assert_standard_axioms Minimality.T24.OSpec.j0res_vbcm_s
+
+-- K0 s = 1 stratum: Split letters off g = 1 (Type24OffOB1K0S1Split)
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_frame_det
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_frame_inner
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_frame_det_sq
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_rows_frame
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_Nu
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_rel
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_f0
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_f1
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_f2
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_f3
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_f4
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_f5
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_f6
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_f7
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_f8
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_gt_rows
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_lt_rows
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_pre
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_gt_cell
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_lt_cell
+#assert_standard_axioms Minimality.T24.OSpec.k0s1_close
