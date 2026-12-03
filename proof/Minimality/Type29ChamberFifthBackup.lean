@@ -173,6 +173,127 @@ private theorem backup_failure (N : NF29 x) (r : FifthBackupRim)
 
 def fifthEdgePair : Fin 3 → Fin 7 × Fin 7 := ![(2, 1), (2, 3), (5, 1)]
 
+open Chamber234Cert in
+/-- The three fifth-edge failure rows, with their nonzero columns displayed. -/
+theorem fifthEdge_row_sum (N : NF29 x) (w : Fin 3 → ℝ) :
+    let p := P2_sp N.a2 N.b2 N.h2 N.s N.t
+    let S := S_sp N.s N.t
+    (∑ i, w i • chamberGramRow
+      (scaledEdge N (fifthEdgePair i).1 (fifthEdgePair i).2) ![0, 0, 1]) =
+      ![0, 0, w 0 * (N.D234 - N.t) + w 1 * N.D234 + w 2 * (N.s - 1), 0,
+        w 0 * (S * N.h2) + w 1 * (S * (N.h2 - 1)),
+        w 0 * (p - N.s) + w 1 * p - w 2 * N.s] := by
+  ext j
+  fin_cases j <;>
+    simp [Fin.sum_univ_three, scaledEdge, scaledVertex, fifthEdgePair, chamberGramRow, S_sp] <;>
+    ring <;> simp
+
+open Chamber234Cert in
+/-- The negative 55 axis obtained from the three fifth-edge depth rows. -/
+def FifthEdgeTarget55 (N : NF29 x) : Prop :=
+    ∃ (w : Fin 3 → ℝ) (a : ℝ) (slack : Fin 6 → ℝ),
+      (∀ i, 0 ≤ w i) ∧ 0 < a ∧ GramSlackSigns slack ∧
+      (∑ i, w i • chamberGramRow
+        (scaledEdge N (fifthEdgePair i).1 (fifthEdgePair i).2) ![0, 0, 1]) + slack =
+        ![0, 0, -a, 0, 0, 0]
+
+open Chamber234Cert in
+/-- On the full fifth-edge comparison region the three failure rows
+certify the 55 target specifically. -/
+theorem fifthEdge_target55 (N : NF29 x)
+    (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
+    (hc : ChamberFifth1235Comparison N) :
+    FifthEdgeTarget55 N := by
+  let p := P2_sp N.a2 N.b2 N.h2 N.s N.t
+  let S := S_sp N.s N.t
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have close (w : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i)
+      (hD : w 0 * (N.D234 - N.t) + w 1 * N.D234 + w 2 * (N.s - 1) < 0)
+      (h35 : 0 ≤ w 0 * (S * N.h2) + w 1 * (S * (N.h2 - 1)))
+      (h45 : 0 ≤ w 0 * (p - N.s) + w 1 * p - w 2 * N.s) :
+      FifthEdgeTarget55 N := by
+    refine ⟨w, _, ![0, 0, 0, 0, -(w 0 * (S * N.h2) + w 1 * (S * (N.h2 - 1))),
+      -(w 0 * (p - N.s) + w 1 * p - w 2 * N.s)], hw, neg_pos.mpr hD, ?_, ?_⟩
+    · refine ⟨?_, le_rfl, neg_nonpos.mpr h35, neg_nonpos.mpr h45⟩
+      intro j hj
+      simp only [mem_insert, mem_singleton] at hj
+      rcases hj with rfl | rfl | rfl <;> exact le_rfl
+    · rw [fifthEdge_row_sum]
+      ext j
+      fin_cases j <;> simp [Pi.add_apply, p, S]
+  rcases hc with ⟨hs, hD | hH⟩ | ⟨hs, hχ⟩
+  · apply close ![1, 0, 0]
+    · intro i
+      fin_cases i <;> simp
+    · simpa using sub_neg.mpr hD
+    · simpa using mul_nonneg hS.le N.hh2.le
+    · simpa using sub_nonneg.mpr hs
+  · apply close ![N.s, 0, p - N.s]
+    · intro i
+      fin_cases i
+      · exact N.hs.le
+      · exact le_rfl
+      · exact sub_nonneg.mpr hs
+    · change N.s * (N.D234 - N.t) + 0 * N.D234 + (p - N.s) * (N.s - 1) < 0
+      simp only [zero_mul, add_zero]
+      have he : N.s * (N.D234 - N.t) + (p - N.s) * (N.s - 1) =
+          -S * (N.a2 + N.s * N.h2) := by
+        dsimp [p, S, P2_sp, D234, S_sp]
+        ring
+      rw [he]
+      exact mul_neg_of_neg_of_pos (neg_lt_zero.mpr hS) hH
+    · simpa using mul_nonneg N.hs.le (mul_nonneg hS.le N.hh2.le)
+    · change 0 ≤ N.s * (p - N.s) + 0 * p - (p - N.s) * N.s
+      nlinarith only []
+  · have hp0 : 0 ≤ p := (fifth1235_p_pos N).le
+    apply close ![p, N.s - p, 0]
+    · intro i
+      fin_cases i
+      · exact hp0
+      · exact sub_nonneg.mpr hs
+      · exact le_rfl
+    · change p * (N.D234 - N.t) + (N.s - p) * N.D234 + 0 * (N.s - 1) < 0
+      simp only [zero_mul, add_zero]
+      have he : p * (N.D234 - N.t) + (N.s-p) * N.D234 =
+          -S * (N.a2 * N.t - N.b2 * N.s) := by
+        dsimp [p, S, P2_sp, D234, S_sp]
+        ring
+      rw [he]
+      exact mul_neg_of_neg_of_pos (neg_lt_zero.mpr hS) hχ
+    · simp
+      have he : p * (S * N.h2) + (N.s - p) * (S * (N.h2 - 1)) =
+          S * (p - N.s * (1 - N.h2)) := by ring
+      rw [he]
+      exact mul_nonneg hS.le (sub_nonneg.mpr hp)
+    · change 0 ≤ p * (p - N.s) + (N.s - p) * p - 0 * N.s
+      nlinarith only []
+
+/-- The comparison is exhaustive for certificates from these three
+rows, with a feasible weak Gram assignment on its complement. -/
+theorem fifthEdge_target55_iff (N : NF29 x)
+    (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t) :
+    FifthEdgeTarget55 N ↔ ChamberFifth1235Comparison N := by
+  refine ⟨?_, fifthEdge_target55 N hp⟩
+  intro h
+  by_contra hc
+  obtain ⟨u, hu, hu1, hu2, hu3⟩ := fifth1235_leading_failure_of_not_comparison N hc
+  obtain ⟨w, a, slack, hw, ha, hs, he⟩ := h
+  rw [fifthEdge_row_sum] at he
+  have h2 := congrFun he (2 : Fin 6)
+  have h5 := congrFun he (5 : Fin 6)
+  let p := P2_sp N.a2 N.b2 N.h2 N.s N.t
+  change w 0 * (N.D234 - N.t) + w 1 * N.D234 + w 2 * (N.s - 1) + slack 2 = -a at h2
+  change w 0 * (p - N.s) + w 1 * p - w 2 * N.s + slack 5 = 0 at h5
+  have hs2 := hs.1 2 (by decide)
+  have hs5 := hs.2.2.2
+  have hl := mul_nonneg (hw 0) (sub_nonneg.mpr hu2)
+  have hm := mul_nonneg (hw 1) (sub_nonneg.mpr hu3)
+  have hn := mul_nonneg (hw 2) (sub_nonneg.mpr hu1)
+  have hz := mul_nonpos_of_nonneg_of_nonpos hu hs5
+  have hy := congrArg (fun z : ℝ => u * z) h5
+  dsimp only [p] at hy
+  nlinarith only [h2, ha, hs2, hl, hm, hn, hz, hy]
+
 def fifthBackupPair (r : FifthBackupRim) : Fin 4 → Fin 7 × Fin 7 :=
   ![(r.cycle 0, r.cycle 1), (r.cycle 0, r.cycle 3),
     (r.cycle 2, r.cycle 1), (r.cycle 2, r.cycle 3)]

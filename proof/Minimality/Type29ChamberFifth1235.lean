@@ -141,7 +141,7 @@ theorem fifth1235_front_bound (N : NF29 x) (ha : N.a2 < 0) (ht : N.t ≤ 1) :
   nlinarith only [mul_nonneg (neg_nonneg.mpr ha.le) (sub_nonneg.mpr ht),
     mul_pos (neg_pos.mpr N.hb2) N.hs]
 
-private theorem fifth1235_p_pos (N : NF29 x) : 0 < P2_sp N.a2 N.b2 N.h2 N.s N.t := by
+theorem fifth1235_p_pos (N : NF29 x) : 0 < P2_sp N.a2 N.b2 N.h2 N.s N.t := by
   have hS : 0 < S_sp N.s N.t := sub_pos.mpr N.hst
   let F := s0x_fac29 N.facets
   have he := congrArg (fun v : ℝ³ => ⟪F.N 8, v⟫) (nf29_q_coords N).2.2
