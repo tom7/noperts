@@ -655,6 +655,7 @@ import Minimality.Type24OffOB1K0G1Window
 import Minimality.Type24OffOB1K0SEdge
 import Minimality.Type24OffOB1K0R4Edge
 import Minimality.Type24OffOB1K0R4E36
+import Minimality.Type24OffOB1K0TieLE12
 import Minimality.Type24OffOB1K0TieLetters
 import Minimality.Type24OffOB1Res47
 import Minimality.Type24OffOB1K0FaceChordR4
@@ -7558,3 +7559,12 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0r47_T3c_empty
 #assert_standard_axioms Minimality.T24.OSpec.k0r47_T3_third
 #assert_standard_axioms Minimality.T24.OSpec.k0r47_T3a_sub_T2
+
+-- Minimality: Type24OffOB1K0TieLE12 (LE12 / E54n letters, VBC5 tie, split_b2'') (Type24OffOB1K0TieLE12)
+#assert_standard_axioms Minimality.T24.K0fc.k0tie_d016_neg
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e12w
+#assert_standard_axioms Minimality.T24.K0fc.lexAny_of_e54n
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_tie_core
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_tie_V
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_Q2_tie_c
+#assert_standard_axioms Minimality.T24.K0fc.k0R4_split_b2''
