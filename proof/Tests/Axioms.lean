@@ -398,6 +398,7 @@ import Minimality.Type24OffOB1DW3
 import Minimality.Type24OffOB1DW4
 import Minimality.Type24ViewGen
 import Minimality.Type24ViewCell
+import Minimality.Type24OffOB1K0G2D12
 import Minimality.Type24OffOB1S1
 import Minimality.Type24OffOB1K0
 import Minimality.Type24OffOB1J64
@@ -7230,3 +7231,16 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0r4_vfacets_C1
 #assert_standard_axioms Minimality.T24.OSpec.j0r4_vlex_C1
 #assert_standard_axioms Minimality.T24.OSpec.j0r4_VBCpC1
+
+-- K0 G2 closed by the D12 view (Type24OffOB1K0G2D12)
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2g_S3
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2g_U3
+#assert_standard_axioms Minimality.T24.K0G2R.k0g2g_G01s
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_psi
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_G01
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_G01s
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_G26pos
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_fac
+#assert_standard_axioms Minimality.T24.OSpec.k0g2_U3
+#assert_standard_axioms Minimality.T24.OSpec.a13_D12
+#assert_standard_axioms Minimality.T24.OSpec.k0asm_G2
