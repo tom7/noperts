@@ -2144,7 +2144,8 @@ theorem Chamber29Remaining.chamber02143_upper_cases (N : NF29 x)
     (h14 : ⟪x 1,fourth0143Slope x r⟫ ≤ ⟪x 4,fourth0143Slope x r⟫) :
     IsRupert (univ.image x) ∨
       let z := fun i => ⟪x i,fourth0143Slope x r⟫
-      z 0 ≤ z 2 ∧ z 1 ≤ z 2 ∧ z 2 < z 3 ∧ z 3 < z 4 := by
+      z 0 ≤ z 2 ∧ z 1 ≤ z 2 ∧ z 2 < z 3 ∧ z 3 < z 4 ∧
+        N.D234 < N.t ∧ 0 < (1-N.t)*(N.a2+N.h2)+N.s*N.b2 := by
   let l := fourth0143LowerSlope N
   obtain ⟨hl,hL,hgap,h0,h1,h2,h3,h4⟩ := hg
   let q := fourth0143Slope x r
@@ -2256,8 +2257,41 @@ theorem Chamber29Remaining.chamber02143_upper_cases (N : NF29 x)
     exact isRupert_of_closedCell (k := 5) (by decide) (s0x_fac29 N.facets) N.inj
       (c := fourth02143Cycle) (by decide) (by decide) hstrict hweak
       (robUni_fourth02143 z h03 h23' h34 hlo)
-  · exact Or.inr ⟨le_of_not_gt (fun hh => hlo (Or.inl hh)),
-      le_of_not_gt (fun hh => hlo (Or.inr hh)),h23',h34⟩
+  · have h02 : z 0 ≤ z 2 := le_of_not_gt (fun hh => hlo (Or.inl hh))
+    have h12 : z 1 ≤ z 2 := le_of_not_gt (fun hh => hlo (Or.inr hh))
+    have h21 : 0 ≤ z 2-z 1 := sub_nonneg.mpr h12
+    have hsmall : N.D234 < N.t := by
+      by_contra! hD
+      have hv21 : N.t • (x 2-x 1) =
+          (N.t*N.h2) • (u-v)-N.b2 • v+(N.D234-N.t) • w := by
+        dsimp [u,v,w,NF29.D234]
+        nf29_vec N
+      have he := congrArg (fun y : ℝ³ => ⟪y,q⟫) hv21
+      simp only [inner_add_left,inner_sub_left,real_inner_smul_left] at he
+      have hval : N.t*(z 2-z 1) = N.t*N.h2*⟪u-v,q⟫-N.b2*⟪v,q⟫+
+          (N.D234-N.t)*⟪w,q⟫ := by simpa only [z,inner_sub_left] using he
+      have hnR := add_neg_of_neg_of_nonpos
+        (sub_neg.mpr ((mul_neg_of_pos_of_neg (mul_pos N.ht N.hh2) h43neg).trans_le
+          (mul_nonneg_of_nonpos_of_nonpos N.hb2.le hvnonpos)))
+        (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hD) hw)
+      exact hnR.not_ge (hval ▸ mul_nonneg N.ht.le h21)
+    let c := (1-N.t)*(N.a2+N.h2)+N.s*N.b2
+    have hcpos : 0 < c := by
+      by_contra! hbad
+      have hv21 : S • (x 2-x 1) =
+          (S*N.h2) • (u-v)-c • v+(N.D234-N.t) • e := by
+        dsimp [S,c,u,v,e,NF29.D234]
+        nf29_vec N
+      have he := congrArg (fun y : ℝ³ => ⟪y,q⟫) hv21
+      simp only [inner_add_left,inner_sub_left,real_inner_smul_left] at he
+      have hval : S*(z 2-z 1) = S*N.h2*⟪u-v,q⟫-c*⟪v,q⟫+
+          (N.D234-N.t)*⟪e,q⟫ := by simpa only [z,inner_sub_left] using he
+      have hnR := add_neg_of_neg_of_nonpos
+        (sub_neg.mpr ((mul_neg_of_pos_of_neg (mul_pos hS N.hh2) h43neg).trans_le
+          (mul_nonneg_of_nonpos_of_nonpos hbad hvnonpos)))
+        (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hsmall.le) heq)
+      exact hnR.not_ge (hval ▸ mul_nonneg hS.le h21)
+    exact Or.inr ⟨h02,h12,h23',h34,hsmall,hcpos⟩
 
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
@@ -2269,7 +2303,8 @@ def Hole29Remaining (N : NF29 x) : Prop :=
       ¬ Chamber0143ThirdCriticalFacings N ∧
       (∀ r, Chamber02143UpperRay N r →
         let z := fun i => ⟪x i,fourth0143Slope x r⟫
-        z 1 ≤ z 4 → z 0 ≤ z 2 ∧ z 1 ≤ z 2 ∧ z 2 < z 3 ∧ z 3 < z 4) ∧
+        z 1 ≤ z 4 → z 0 ≤ z 2 ∧ z 1 ≤ z 2 ∧ z 2 < z 3 ∧ z 3 < z 4 ∧
+          N.D234 < N.t ∧ 0 < (1-N.t)*(N.a2+N.h2)+N.s*N.b2) ∧
       Fourth01432DepthFailure x ∧ Fourth01432MetricStrip N ∧
       (fourth0143WallRay N ∈ closure (fifthBackupViews N .rim0143) →
         let z := fun i => ⟪x i,x 4-x 6⟫
