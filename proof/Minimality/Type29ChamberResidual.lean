@@ -2520,10 +2520,10 @@ bound the width by a multiple of the cap excess s+t-1. -/
 def FourthFifthHeightBand (N : NF29 x) : Prop :=
     let X5 := (1-N.t)*(-N.a0)-N.s*N.b0
     let Y5 := (1-N.t)*(-N.a2)-N.s*N.b2
+    let X4 := N.t*(-N.a0)-(1-N.s)*N.b0
     let Y4 := N.t*(-N.a2)-(1-N.s)*N.b2
-    let E := (N.h0-1)*Y5-(N.h2-1)*X5
-    0 < Y5 ∧ 0 < Y4 ∧ N.h0*Y5 < N.h2*X5 ∧ 0 < E ∧
-      E*Y4 < (N.s+N.t-1)*N.D02*(N.h2-1)
+    0 < Y5 ∧ 0 < Y4 ∧ N.h0*Y5 < N.h2*X5 ∧
+      (N.h2-1)*X5 < (N.h0-1)*Y5 ∧ (N.h0-1)*Y4 < (N.h2-1)*X4
 
 theorem Chamber29Remaining.double_negative_height_band (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1) :
@@ -2551,15 +2551,56 @@ theorem Chamber29Remaining.double_negative_height_band (N : NF29 x)
   have hback := Chamber29Remaining.fourthEdge_023_negative N h hs hfour
   have hsub : (N.h0-1)*Y4 < (N.h2-1)*X4 := by
     linarith only [h023',sub_pos.mpr hback]
+  exact ⟨hY5,hY4,by linarith only [h012,sub_neg.mpr hc.2.1],
+    by linarith only [h023,sub_neg.mpr hc.2.2],hsub⟩
+
+/-- The determinant of the two edge directions bounds the slack above
+the lower endpoint of the height interval. -/
+theorem FourthFifthHeightBand.slack_lt (N : NF29 x) (h : FourthFifthHeightBand N) :
+    let X5 := (1-N.t)*(-N.a0)-N.s*N.b0
+    let Y5 := (1-N.t)*(-N.a2)-N.s*N.b2
+    let Y4 := N.t*(-N.a2)-(1-N.s)*N.b2
+    ((N.h0-1)*Y5-(N.h2-1)*X5)*Y4 <
+      (N.s+N.t-1)*N.D02*(N.h2-1) := by
+  let X5 := (1-N.t)*(-N.a0)-N.s*N.b0
+  let Y5 := (1-N.t)*(-N.a2)-N.s*N.b2
+  let X4 := N.t*(-N.a0)-(1-N.s)*N.b0
+  let Y4 := N.t*(-N.a2)-(1-N.s)*N.b2
+  obtain ⟨hY5,_,_,_,hsub⟩ := h
+  change 0 < Y5 at hY5
+  change (N.h0-1)*Y4 < (N.h2-1)*X4 at hsub
   have hdet : X4*Y5-X5*Y4 = (N.s+N.t-1)*N.D02 := by
     dsimp [X4,Y4,X5,Y5,NF29.D02]
     ring
-  refine ⟨hY5,hY4,by linarith only [h012,sub_neg.mpr hc.2.1],
-    by linarith only [h023,sub_neg.mpr hc.2.2],?_⟩
   change ((N.h0-1)*Y5-(N.h2-1)*X5)*Y4 <
     (N.s+N.t-1)*N.D02*(N.h2-1)
   nlinarith only [mul_lt_mul_of_pos_right hsub hY5,
     congrArg (fun z : ℝ => z*(N.h2-1)) hdet]
+
+/-- After fixing the second height above 1, the first-height interval
+is feasible exactly when both upper bounds exceed the lower bound.
+These two tests involve only the slopes of the two cap edge directions. -/
+theorem firstHeight_exists_iff (r4 r5 h2 : ℝ) (hh : 1 < h2) :
+    (∃ h0 : ℝ, 1+r5*(h2-1) < h0 ∧ h0 < r5*h2 ∧ h0 < 1+r4*(h2-1)) ↔
+      1 < r5 ∧ r5 < r4 := by
+  constructor
+  · rintro ⟨h0, hl, hu5, hu4⟩
+    refine ⟨by nlinarith only [hl.trans hu5], ?_⟩
+    apply lt_of_mul_lt_mul_right _ (sub_pos.mpr hh).le
+    linarith only [hl.trans hu4]
+  · rintro ⟨hr5, hr45⟩
+    let L := 1+r5*(h2-1)
+    let U := min (r5*h2) (1+r4*(h2-1))
+    have hu5 : L < r5*h2 := by dsimp [L]; nlinarith only [hr5]
+    have hu4 : L < 1+r4*(h2-1) := by
+      dsimp [L]
+      linarith only [mul_lt_mul_of_pos_right hr45 (sub_pos.mpr hh)]
+    have hLU : L < U := lt_min hu5 hu4
+    refine ⟨(L+U)/2, by change L < (L+U)/2; linarith only [hLU], ?_, ?_⟩
+    · have hU : U ≤ r5*h2 := min_le_left _ _
+      linarith only [hLU,hU]
+    · have hU : U ≤ 1+r4*(h2-1) := min_le_right _ _
+      linarith only [hLU,hU]
 
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
