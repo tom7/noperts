@@ -661,6 +661,7 @@ import Minimality.Type24OffOB1K0FaceChordR4
 import Minimality.Type24OffOB1K0FaceChordR4b
 import Minimality.Type24OffOB1Final
 import Minimality.LevelCorner2
+import Minimality.Type24OB1Quad603
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7561,3 +7562,13 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.k0f_r4core
 #assert_standard_axioms Minimality.T24.OSpec.k0OpenRAr_reduce_final
 #assert_standard_axioms Minimality.T24.OSpec.resW_dispatch_final
+
+-- Add Type24OB1Quad603: lexAny_of_quad603 (Type24OB1Quad603)
+#assert_standard_axioms Minimality.T24.q603_det_ne
+#assert_standard_axioms Minimality.T24.q603_cross
+#assert_standard_axioms Minimality.T24.q603C_inj
+#assert_standard_axioms Minimality.T24.q603_rim
+#assert_standard_axioms Minimality.T24.q603C_cyc
+#assert_standard_axioms Minimality.T24.q603_lexAny
+#assert_standard_axioms Minimality.T24.q603_det
+#assert_standard_axioms Minimality.T24.lexAny_of_quad603
