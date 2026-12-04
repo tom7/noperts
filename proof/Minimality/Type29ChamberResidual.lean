@@ -2457,6 +2457,63 @@ theorem Chamber29Remaining.rupert_of_upper02143_right_third (N : NF29 x)
   exact mul_pos (sub_pos.mpr hg.2.2.1)
     (real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide))))
 
+/-- The weighted difference of the cap determinants has an exact
+height-determinant term and a lateral saving. -/
+theorem D234_height_weighted_eq (N : NF29 x) :
+    N.h0*N.D234 + (N.s+N.t-1)*N.P5 =
+      N.h2*NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t + N.t*N.V := by
+  dsimp [NF29.D234,NF29.P5,NF29.P0_sp,NF29.V]
+  ring
+
+/-- The low-P0 branch has a height-weighted upper bound on D234,
+including both determinant savings. -/
+theorem lowP0_D234_bound (N : NF29 x)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) :
+    N.h0*N.D234 + (N.s+N.t-1)*N.P5 < N.t*(N.h2+N.V) := by
+  rw [D234_height_weighted_eq]
+  nlinarith only [mul_lt_mul_of_pos_left hp N.hh2]
+
+/-- In the low-P0 branch, V is strictly above the negative second height. -/
+theorem lowP0_V_lower (N : NF29 x)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) : -N.h2 < N.V := by
+  have hpos : 0 < N.h0*N.D234 + (N.s+N.t-1)*N.P5 :=
+    add_pos (mul_pos N.hh0 N.d234)
+      (mul_pos (sub_pos.mpr N.hst) (by simpa [NF29.P5,mul_comm] using N.hF4))
+  have hsum := pos_of_mul_pos_right (hpos.trans (lowP0_D234_bound N hp)) N.ht.le
+  linarith only [hsum]
+
+/-- A sufficient shape test for the mined 7/9 bound, retaining
+both determinant savings from the weighted bound. -/
+theorem D234_lt_seven_ninths_of_lowP0 (N : NF29 x)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hg : N.t*(9*(N.h2+N.V)-7*N.h0) ≤ 9*(N.s+N.t-1)*N.P5) :
+    (9:ℝ)/7*N.D234 < N.t := by
+  apply lt_of_mul_lt_mul_left _ N.hh0.le
+  have hb := lowP0_D234_bound N hp
+  nlinarith only [hb,hg]
+
+/-- Three sparse comparisons from the solver shortlist follow on
+the entire sector below both cap walls. -/
+theorem Chamber29Remaining.below_walls_sparse_bounds (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1) :
+    NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-N.t < (-N.a0)*N.t ∧
+      N.b2+N.t*(N.h2-1) < (-N.a0)*N.t ∧
+      N.D234 < (-N.a0)*N.t := by
+  obtain ⟨hh2,h20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hh0 := hh2.trans h20
+  have hb := h.1.2.1
+  have hdel : N.del0 < -N.a0 := by
+    dsimp [NF29.del0]
+    linarith only [hh0,hb]
+  have hD := (h.height_reversal_determinants N h20.le).2.2.1
+  refine ⟨?_,?_,?_⟩
+  · dsimp [NF29.P0_sp]
+    nlinarith only [mul_neg_of_neg_of_pos (sub_neg.mpr hs) hb,
+      mul_pos N.ht N.hh0]
+  · have hineq : N.h2-1 < -N.a0 := by linarith only [N.t345_0,h20,hb]
+    nlinarith only [mul_lt_mul_of_pos_right hineq N.ht,N.hb2]
+  · simpa only [mul_comm N.t (-N.a0)] using hD.trans (mul_lt_mul_of_pos_left hdel N.ht)
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
@@ -2465,6 +2522,8 @@ def Hole29Remaining (N : NF29 x) : Prop :=
     ¬ Chamber0143WidePair N ∧
     (ChamberFifth0153 N → N.s < 1 → ¬ Chamber0143CriticalFacings N ∧
       ¬ Chamber0143ThirdCriticalFacings N ∧
+      (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t →
+        N.h0*N.D234+(N.s+N.t-1)*N.P5 < N.t*(N.h2+N.V)) ∧
       (∀ r, Chamber02143UpperRay N r →
         let z := fun i => ⟪x i,fourth0143Slope x r⟫
         z 1 ≤ z 4 → z 0 ≤ z 2 ∧ z 1 ≤ z 2 ∧ z 2 < z 3 ∧ z 3 < z 4 ∧
