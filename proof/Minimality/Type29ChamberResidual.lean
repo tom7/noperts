@@ -2948,6 +2948,80 @@ theorem Chamber29Remaining.lowP0_thirdCritical_cap_partition (N : NF29 x)
   · exact Or.inl hlong
   · exact Or.inr ⟨hw,hfail,(shortSlope_015_failure_bounds N r hr hs hc.1 hw hfail).2.2⟩
 
+/-- In low P0, 012 cannot block the axial cover. Any failure of 124
+also forces the cap parameter below the explicit threshold. -/
+theorem Chamber29Remaining.lowP0_thirdCritical_obstructions (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) :
+    let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
+    (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
+      (N.s+N.t-1)*(N.b0+N.h0-1) ≤
+        (r*(1-N.t)-N.t)*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ∨
+      (N.t*(1+N.s) < 1 ∧ N.t*N.h2 ≤ -r*(N.b2+N.t*N.h2)) := by
+  let F := s0x_fac29 N.facets
+  let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
+  have hrs : 1-N.s < N.s*r := h.lowP0_thirdCritical_slope_cut N hc hs hp
+  have hr := pos_of_mul_pos_right ((sub_pos.mpr hs).trans hrs) N.hs.le
+  have hd := sq_pos_of_ne_zero N.hD
+  have hband := h.double_negative_height_band N hc hs
+  have hcap := (FourthFifthHeightBand.lowP0_cap_determinants N hband h.1.2.1 hc.1
+    (h.double_negative_both_below N hc hs).1
+    (h.double_negative_unit_height_cut N hc hs).1 hp).2.1
+  have hfour := fourthEdge_012_forward_of_0153 N hc hs
+  have h0 : 0 < -N.D02+N.t*N.P4+N.s*N.P5 := by linarith only [hcap,hfour]
+  change (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
+    (N.s+N.t-1)*(N.b0+N.h0-1) ≤
+      (r*(1-N.t)-N.t)*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ∨ _
+  by_cases h1 : (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0)
+  · exact Or.inl h1
+  right
+  by_cases h3 : (N.s+N.t-1)*(N.b0+N.h0-1) ≤
+      (r*(1-N.t)-N.t)*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  · exact Or.inl h3
+  right
+  have hp3 : 0 < (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0-
+      r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t := by
+    apply pos_of_mul_pos_left _ (sub_pos.mpr hc.1).le
+    have hp3 := lt_of_not_ge h3
+    dsimp only [NF29.D035_sp] at hp3 ⊢
+    nlinarith only [hp3]
+  have hp4 : N.t*N.h2 ≤ -r*(N.b2+N.t*N.h2) := by
+    by_contra! hn
+    have hp4 : 0 < N.t*N.h2+r*(N.b2+N.t*N.h2) := by linarith only [hn]
+    obtain ⟨hv1,hv3,hv0,_⟩ := fourthEdge_reverse_facing_values N
+    have hfacing (i : Fin 9) : ⟪F.N i,fourth0143Slope x r⟫ =
+        ⟪F.N i,x 6-x 4⟫-r*⟪F.N i,x 3-x 6⟫ := by
+      rw [fourth0143Slope,inner_sub_right,real_inner_smul_right,
+        show x 6-x 4 = -(x 4-x 6) by abel,inner_neg_right]
+      ring
+    apply h.not_chamber0143ThirdCriticalFacings N hc hs
+    change ⟪F.N 0,fourth0143Slope x r⟫ < 0 ∧
+      0 < ⟪F.N 1,fourth0143Slope x r⟫ ∧
+      0 < ⟪F.N 3,fourth0143Slope x r⟫ ∧ ⟪F.N 4,fourth0143Slope x r⟫ < 0
+    refine ⟨?_,?_,?_,?_⟩
+    · rw [hfacing,hv0,fourth0143_012_axial_facing N]
+      exact sub_neg.mpr ((mul_neg_of_neg_of_pos (sub_neg.mpr hfour) hd).trans
+        (mul_pos hr (mul_pos h0 hd)))
+    · rw [hfacing,hv1,fourth0143_015_axial_facing N,← mul_assoc,← sub_mul]
+      exact mul_pos (sub_pos.mpr (lt_of_not_ge h1)) hd
+    · rw [hfacing,hv3,fourth0143_035_axial_facing N,← mul_assoc,← sub_mul]
+      exact mul_pos hp3 hd
+    · rw [hfacing,show ⟪F.N 4,x 6-x 4⟫ = -(N.t*N.h2*N.D^2) by
+          rw [show x 6-x 4 = -(x 4-x 6) by abel,inner_neg_right,fourth0143_124_edge_facing N],
+        fourth0143_124_axial_facing N]
+      calc
+        _ = -((N.t*N.h2+r*(N.b2+N.t*N.h2))*N.D^2) := by ring
+        _ < 0 := neg_neg_of_pos (mul_pos hp4 hd)
+  have hk4 : N.b2+N.t*N.h2 < 0 := by
+    apply neg_of_mul_neg_right _ hr.le
+    nlinarith only [hp4,mul_pos N.ht N.hh2]
+  have hm := (FourthFifthHeightBand.lowP0_secondHeight N hband h.1.2.1 hc.1 hp).1
+  have ht4 : N.t*(1+N.s) < 1 := by
+    apply lt_of_mul_lt_mul_right _ N.hh2.le
+    nlinarith only [hm,mul_neg_of_pos_of_neg (sub_pos.mpr hc.1) h.1.1,
+      mul_neg_of_pos_of_neg N.hs hk4]
+  exact ⟨ht4,hp4⟩
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
@@ -2960,8 +3034,13 @@ def Hole29Remaining (N : NF29 x) : Prop :=
         N.h0*N.D234+(N.s+N.t-1)*N.P5 < N.t*(N.h2+N.V) ∧
         LowP0SecondHeightMargin N ∧ N.D02 < N.P5 ∧
         (let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
-         1-N.s < N.s*r ∧ (N.t < r*(1-N.t) ∨
-           (r*(1-N.t) ≤ N.t ∧ (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∧ N.b0+N.t*N.h0 < 1)))) ∧
+         1-N.s < N.s*r ∧
+           (N.t < r*(1-N.t) ∨
+             (r*(1-N.t) ≤ N.t ∧ (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∧ N.b0+N.t*N.h0 < 1)) ∧
+           ((1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
+             (N.s+N.t-1)*(N.b0+N.h0-1) ≤
+               (r*(1-N.t)-N.t)*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ∨
+             (N.t*(1+N.s) < 1 ∧ N.t*N.h2 ≤ -r*(N.b2+N.t*N.h2))))) ∧
       (∀ r, Chamber02143UpperRay N r →
         N.t*N.P4+N.s*N.P5 < N.D02 ∧
           N.t ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) ∧
