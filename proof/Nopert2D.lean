@@ -34,7 +34,7 @@ noncomputable def IsRupert2D (vertices : Finset ℝ²) : Prop :=
 def IsNopert2D (V : Finset ℝ²) : Prop :=
   ¬ Collinear ℝ (V : Set ℝ²) ∧ ¬ IsRupert2D V
 
-def No2DNoperts : Prop := ¬ ∃ vs : Finset ℝ², IsNopert2D vs
+-- def No2DNoperts : Prop := ¬ ∃ vs : Finset ℝ², IsNopert2D vs
 
 
 /-- For a nonempty point set projected along θ, there exists a minimum
@@ -96,4 +96,22 @@ theorem polygonWidthPositive (V : Finset ℝ²) (hV1 : ¬ Collinear ℝ (V : Set
   fin_cases i <;> simp
   · linear_combination (p₀.ofLp 0 - p.ofLp 0) * htrig + Real.cos θ * hc
   · linear_combination (p₀.ofLp 1 - p.ofLp 1) * htrig - Real.sin θ * hc
+
+theorem No2DNoperts (vs : Finset ℝ²) : ¬ IsNopert2D vs := by
+  intro is_nopert
+  have ⟨notc, notrup⟩ := is_nopert
+  clear is_nopert
+  have nonempty : vs.Nonempty := by
+    by_contra h
+    rw [Finset.not_nonempty_iff_eq_empty] at h
+    subst h
+    -- we have ↑∅ but we want ∅
+    rw [Finset.coe_empty] at notc
+    apply notc
+    exact collinear_empty ℝ ℝ²
+  have wpos : ∀ θ : ℝ, width vs nonempty θ > 0 :=
+    polygonWidthPositive vs notc nonempty
+  -- now show it is rupert to create the contradiction
+  apply notrup
+  sorry
 
