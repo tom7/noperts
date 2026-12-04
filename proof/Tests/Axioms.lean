@@ -662,6 +662,7 @@ import Minimality.Type24OffOB1K0FaceChordR4b
 import Minimality.Type24OffOB1Final
 import Minimality.LevelCorner2
 import Minimality.Type24OB1Quad603
+import Minimality.Type24OB1Foot
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7572,3 +7573,16 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.q603_lexAny
 #assert_standard_axioms Minimality.T24.q603_det
 #assert_standard_axioms Minimality.T24.lexAny_of_quad603
+
+-- Type24OB1Foot: apex foot view, F1 facts and F2 foot letters (Type24OB1Foot)
+#assert_standard_axioms Minimality.T24.Foot.foot_s_pos
+#assert_standard_axioms Minimality.T24.Foot.foot_s_lt
+#assert_standard_axioms Minimality.T24.Foot.foot_perp
+#assert_standard_axioms Minimality.T24.Foot.foot_zeta_pos
+#assert_standard_axioms Minimality.T24.Foot.foot_h2_nonpos
+#assert_standard_axioms Minimality.T24.Foot.foot_height_x
+#assert_standard_axioms Minimality.T24.Foot.foot_depth_tie
+#assert_standard_axioms Minimality.T24.Foot.foot_x2_lt
+#assert_standard_axioms Minimality.T24.Foot.foot_rupert_gen
+#assert_standard_axioms Minimality.T24.Foot.foot_rupert_five
+#assert_standard_axioms Minimality.T24.Foot.foot_rupert_four
