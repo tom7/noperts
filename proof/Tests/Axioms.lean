@@ -668,6 +668,7 @@ import Minimality.Type24OB1Quad603
 import Minimality.Type24OB1Foot
 import Minimality.Type24OB1FootWin
 import Minimality.Type24OB1FootRows
+import Minimality.Type24CrownBox
 import Minimality.Type24Kenobi
 
 /-!
@@ -7678,3 +7679,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Kenobi.KenobiOpen
 #assert_standard_axioms Minimality.T24.Kenobi.kenobi
 #assert_standard_axioms Minimality.T24.Kenobi.open24Rupert_of_kenobi
+
+-- Type24CrownBox: crown-box lemmas (four-cycle depth lemma D) for the apex feet (Type24CrownBox)
+#assert_standard_axioms Minimality.T24.CrownBox.cb_hn
+#assert_standard_axioms Minimality.T24.CrownBox.cb_hp
+#assert_standard_axioms Minimality.T24.CrownBox.cb_four_unimodal
+#assert_standard_axioms Minimality.T24.CrownBox.cb_four_crown_box
