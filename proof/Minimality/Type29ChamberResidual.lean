@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29ChamberFiveCover
+public import Minimality.RimOrder
 public import Minimality.Type29WallCertificate
 public import Minimality.Type29ChamberSingletonCover
 public import Minimality.Type29ChamberTriangle
@@ -3524,61 +3525,271 @@ theorem Chamber29Remaining.lowP0_tie_fifth_band (N : NF29 x)
     congrArg (fun z : ℝ => N.t*(p-N.t)*z) hw,
     congrArg (fun z : ℝ => (S*(N.t*N.h0+N.b0)-(p-N.t)*(1-N.t))*z) hW]
 
-/-- The remaining Type 29 obligation after the chamber reductions and the
-admissible-face test. -/
+/-- The second exact affine witness for short-slope 015 failure. -/
+def ShortSlopeWitness29 (N : NF29 x) : Prop :=
+  N.a0 = -7/4 ∧ N.b0 = 1/2 ∧ N.h0 = 2 ∧ N.a2 = -103/512 ∧
+    N.b2 = -1/32 ∧ N.h2 = 9/8 ∧ N.s = 127/128 ∧ N.t = 1/8
+
+private def fourth023465Cycle : ZMod 6 → Fin 7 := ![0,2,3,4,6,5]
+
+private theorem fourth023465_robUni (z : Fin 7 → ℝ)
+    (h02 : z 2 < z 0) (h23 : z 3 < z 2) (h34 : z 4 < z 3)
+    (h46 : z 4 < z 6) (h65 : z 6 < z 5) (h50 : z 5 < z 0) :
+    RobUni (fun i => z (fourth023465Cycle i)) := by
+  apply Minimality.GenRev.robUni_of_noAlt ({3} : Finset (ZMod 6)) ({0} : Finset (ZMod 6))
+  · intro i hi
+    fin_cases i
+    · exact Or.inl h50
+    · exact Or.inr h23
+    · exact Or.inr h34
+    · exact False.elim (hi (Finset.mem_singleton_self _))
+    · exact Or.inl h46
+    · exact Or.inl h65
+  · intro i hi
+    fin_cases i
+    · exact False.elim (hi (Finset.mem_singleton_self _))
+    · exact Or.inl h02
+    · exact Or.inl h23
+    · exact Or.inl h34
+    · exact Or.inr h65
+    · exact Or.inr h50
+  · intro B b c d hb hbc hcd hd ⟨hB,_,hBc,_⟩
+    simp only [Finset.mem_singleton] at hB hBc
+    subst B
+    rw [zero_add] at hBc
+    have hc₁ : 1 ≤ c := by omega
+    have hc₅ : c ≤ 5 := by omega
+    interval_cases c <;> exact (by decide : (_ : ZMod 6) ≠ 0) hBc
+
+private theorem shortSlopeWitness_lowerSlope (N : NF29 x) (hw : ShortSlopeWitness29 N) :
+    fourth0143LowerSlope N = 1/41 := by
+  obtain ⟨ha,hb,hh,hc,hd,hk,hs,ht⟩ := hw
+  let F := s0x_fac29 N.facets
+  have hu : ⟪F.N 2,x 3-x 6⟫ = N.D023*N.D^2 := by
+    rw [← F.hN]
+    change N.f023.f (x 3)-N.f023.f (x 6) = _
+    dsimp only [NF29.f023,Face16.ofPoly,NF29.D023,NF29.D02,NF29.dG,NF29.dG4]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  change ⟪F.N 2,x 6-x 4⟫/⟪F.N 2,x 3-x 6⟫ = (1:ℝ)/41
+  rw [(fourthEdge_reverse_facing_values N).2.2.2,hu]
+  calc
+    _ = ((1-N.s)*N.dG4-N.t*N.dG)/N.D023 :=
+      mul_div_mul_right _ _ (show N.D^2 ≠ 0 from (sq_pos_of_ne_zero N.hD).ne')
+    _ = _ := by norm_num [NF29.D023,NF29.D02,NF29.dG4,NF29.dG,ha,hb,hh,hc,hd,hk,hs,ht]
+
+private theorem shortSlopeWitness_hex_facings (N : NF29 x) (hw : ShortSlopeWitness29 N) :
+    CellAt (s0x_fac29 N.facets) {2,3,7,8} {0,1,4,5,6}
+      (nfV N.E₁ N.E₂ N.E₃ (-10) 5 (-12)) := by
+  obtain ⟨ha,hb,hh,hc,hd,hk,hs,ht⟩ := hw
+  let F := s0x_fac29 N.facets
+  let q := nfV N.E₁ N.E₂ N.E₃ (-10) 5 (-12)
+  have hq : q = (-10 : ℝ) • (x 4-x 1)+(5 : ℝ) • (x 5-x 1)+(12 : ℝ) • (x 3-x 1) := by
+    dsimp only [q]
+    nf29_vec N
+  have hf (i : Fin 9) : ⟪F.N i,q⟫ =
+      -10*(F.f i (x 4)-F.f i (x 1))+5*(F.f i (x 5)-F.f i (x 1))+
+        12*(F.f i (x 3)-F.f i (x 1)) := by
+    simp only [hq,inner_add_right,real_inner_smul_right,← F.hN]
+  have hsquare : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  constructor <;> intro i hi
+  · simp only [Finset.mem_insert,Finset.mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl <;> rw [hf]
+    all_goals
+      dsimp only [F,s0x_fac29,NF29.facets,Matrix.cons_val,Fin.isValue,Fin.zero_eta,Fin.reduceFinMk,
+        NF29.f023,NF29.f035,NF29.f346,NF29.f356,Face16.ofPoly]
+      nf29_simp N
+      norm_num [ha,hb,hh,hc,hd,hk,hs,ht,det3c,NF29.D]
+      dsimp only [NF29.D] at hsquare
+      nlinarith only [hsquare]
+  · simp only [Finset.mem_insert,Finset.mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl | rfl <;> rw [hf]
+    all_goals
+      dsimp only [F,s0x_fac29,NF29.facets,Matrix.cons_val,Fin.isValue,Fin.zero_eta,Fin.reduceFinMk,
+        NF29.f012,NF29.f015,NF29.f124,NF29.f1456,NF29.f234,Face16.ofPoly]
+      nf29_simp N
+      norm_num [ha,hb,hh,hc,hd,hk,hs,ht,det3c,NF29.D]
+      dsimp only [NF29.D] at hsquare
+      nlinarith only [hsquare]
+
+/-- The 023465 hexagon covers the entire tied metric rectangle of the
+second short-slope affine witness. -/
+theorem Chamber29Remaining.rupert_of_shortSlopeWitness_tie (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs' : N.s < 1)
+    (hw : ShortSlopeWitness29 N) (htie : ⟪x 1,x 4-x 6⟫ = ⟪x 4,x 4-x 6⟫) :
+    IsRupert (univ.image x) := by
+  have hl := shortSlopeWitness_lowerSlope N hw
+  have hface := shortSlopeWitness_hex_facings N hw
+  obtain ⟨ha,hb,hh,hc',hd,hk,hs,ht⟩ := hw
+  have hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t := by
+    norm_num [NF29.P0_sp,ha,hb,hh,hs,ht]
+  have hf : Fourth0143LowerFacings N := by
+    norm_num [Fourth0143LowerFacings,NF29.D035_sp,hl,ha,hb,hh,hd,hk,hs,ht]
+  have hlow := (h.lowP0_axialClosed_gram_bounds N hc hs' hp hf
+    (fourth0143LowerSlope N) le_rfl hf.1.le hf.2.1.le hf.2.2.le).1.1
+  have hhigh := (h.lowP0_axialClosed_gram_bounds N hc hs' hp hf (1/15)
+    (by rw [hl]; norm_num) (by norm_num [ha,hh,hs])
+    (by norm_num [NF29.D035_sp,ha,hb,hh,hs,ht]) (by norm_num [hd,hk,ht])).2.1.1
+  have hfifth := h.lowP0_tie_fifth_band N hc hs' hp hf htie
+  obtain ⟨hA,hC⟩ := (h.lowP0_lowerSlope_depth N hc hs' hp hf).2.2 htie
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let w := x 5-x 6
+  let U := ⟪u,u⟫
+  let B := ⟪v,v⟫
+  let C := ⟪w,w⟫
+  let q := nfV N.E₁ N.E₂ N.E₃ (-10) 5 (-12)
+  have hW : ⟪v,w⟫ = -7*B := by
+    have hW := hfifth.1
+    change N.t*⟪v,w⟫ = -(1-N.t)*B at hW
+    rw [ht] at hW
+    linarith only [hW]
+  have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hUlo : 41*B ≤ U := by
+    change B-⟪u,v⟫ ≤ fourth0143LowerSlope N*(U-⟪u,v⟫) at hlow
+    rw [hl,show ⟪u,v⟫ = 0 from hA] at hlow
+    linarith only [hlow]
+  have hUhi : U ≤ 45*B := by
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    have hev : ⟪x 1-x 4,v⟫ = 0 := by rw [inner_sub_left,htie,sub_self]
+    have he : (N.s+N.t-1) • (x 1-x 4) = (1-N.t) • v+N.t • w := by
+      dsimp [v,w]
+      nf29_vec N
+    have he' := congrArg (fun y : ℝ³ => ⟪u,y⟫) he
+    simp only [inner_add_right,real_inner_smul_right,show ⟪u,v⟫ = 0 from hA,
+      show ⟪u,w⟫ = 0 from hC,mul_zero,add_zero] at he'
+    have heu := (mul_eq_zero.mp he').resolve_left (sub_pos.mpr N.hst).ne'
+    change (N.t*(N.h0-1)+N.t)*((1/15)*(U-⟪u,v⟫)-(B-⟪u,v⟫))-
+      N.b0*(B+(1/15)*⟪u,v⟫) ≤ (N.t-p)*(⟪x 1-x 4,v⟫+(1/15)*⟪u,x 1-x 4⟫) at hhigh
+    norm_num [show ⟪u,v⟫ = 0 from hA,hev,heu,hh,ht,hb] at hhigh
+    linarith only [hhigh]
+  have hClo : 49*B ≤ C := by
+    have hh := hfifth.2.1
+    change (1-N.t)^2*B < N.t^2*C at hh
+    norm_num [ht] at hh
+    linarith only [hh]
+  have hChi : C ≤ 189*B := by
+    have hbound := hfifth.2.2.2
+    change N.t^2*(N.t-NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*C ≤
+      (1-N.t)*((1-N.t)*(N.t-NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)+
+        (N.s+N.t-1)*(N.t*N.h0+N.b0))*B at hbound
+    norm_num [NF29.P0_sp,ha,hb,hh,hs,ht] at hbound
+    linarith only [hbound]
+  have hq : q = (12 : ℝ) • u-((1039/15 : ℝ) • v)-((37/15 : ℝ) • w) := by
+    dsimp [q,u,v,w]
+    nf29_simp N
+    simp only [hs,ht]
+    ext
+    simp only [nfV,PiLp.add_apply,PiLp.sub_apply,PiLp.smul_apply,smul_eq_mul]
+    ring
+  let a : Fin 7 → ℝ := ![2,0,9/8,1,0,0,0]
+  let b : Fin 7 → ℝ := ![11/30,127/15,17/24,0,1,0,0]
+  let c : Fin 7 → ℝ := ![23/30,16/15,1/12,0,0,1,0]
+  have hpoint (i : Fin 7) : x i-x 6 = a i • u+b i • v+c i • w := by
+    fin_cases i <;> dsimp [a,b,c,u,v,w] <;> nf29_simp N <;>
+      simp only [ha,hb,hh,hc',hd,hk,hs,ht] <;> ext <;>
+      simp only [nfV,PiLp.add_apply,PiLp.sub_apply,PiLp.smul_apply,smul_eq_mul] <;> ring
+  have hz (i : Fin 7) : ⟪x i,q⟫-⟪x 6,q⟫ =
+      12*a i*U+(-52*b i+(7273/15)*c i)*B-(37/15)*c i*C := by
+    rw [← inner_sub_left,hpoint,hq]
+    have hAv : ⟪v,u⟫ = 0 := by rw [real_inner_comm]; exact hA
+    have hCw : ⟪w,u⟫ = 0 := by rw [real_inner_comm]; exact hC
+    have hWw : ⟪w,v⟫ = -7*B := by rw [real_inner_comm,hW]
+    simp only [inner_add_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,
+      show ⟪u,v⟫ = 0 from hA,show ⟪u,w⟫ = 0 from hC,hAv,hCw,hW,hWw]
+    change _ = 12*a i*U+(-52*b i+(7273/15)*c i)*B-(37/15)*c i*C
+    dsimp only [U,B,C]
+    ring
+  have hrob : RobUni (fun i => ⟪x (fourth023465Cycle i),q⟫) := by
+    apply fourth023465_robUni (fun i => ⟪x i,q⟫)
+    all_goals
+      have h0 := hz 0; have h2 := hz 2; have h3 := hz 3
+      have h4 := hz 4; have h5 := hz 5; have h6 := hz 6
+      norm_num [a,b,c,Matrix.cons_val] at h0 h2 h3 h4 h5 h6
+      linarith only [h0,h2,h3,h4,h5,h6,hB,hUlo,hUhi,hClo,hChi]
+  exact isRupert_of_closedCell (by decide) (s0x_fac29 N.facets) N.inj
+    (c := fourth023465Cycle) (by decide) (by decide) hface
+    ⟨fun i hi => (hface.1 i hi).le,fun i hi => (hface.2 i hi).le⟩ hrob
+
+/-- Shape restrictions in the low-P0 0153 sector. The 03 critical
+slope splits into a long-slope case and a short-slope 015 failure. -/
+def LowP0ShapeResidual29 (N : NF29 x) : Prop :=
+  N.h0*N.D234+(N.s+N.t-1)*N.P5 < N.t*(N.h2+N.V) ∧
+  LowP0SecondHeightMargin N ∧ N.D02 < N.P5 ∧
+  (let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
+   1-N.s < N.s*r ∧
+     (N.t < r*(1-N.t) ∨
+       (r*(1-N.t) ≤ N.t ∧ (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∧ N.b0+N.t*N.h0 < 1)) ∧
+     ((1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
+       (N.s+N.t-1)*(N.b0+N.h0-1) ≤
+         (r*(1-N.t)-N.t)*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ∨
+       (N.t*(1+N.s) < 1 ∧ N.t*N.h2 ≤ -r*(N.b2+N.t*N.h2))))
+
+/-- The upper 02143 ray occurs only on the high-P0 side. Its two
+depth orders have different metric obstructions. -/
+def Upper02143Residual29 (N : NF29 x) : Prop :=
+  (∀ r, Chamber02143UpperRay N r →
+    N.t*N.P4+N.s*N.P5 < N.D02 ∧
+      N.t ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) ∧
+  (∀ r, Chamber02143UpperRay N r →
+    let z := fun i => ⟪x i,fourth0143Slope x r⟫
+    z 1 ≤ z 4 → z 0 ≤ z 2 ∧ z 1 ≤ z 2 ∧ z 2 < z 3 ∧ z 3 < z 4 ∧
+      0 < (1-N.t)*(N.a2+N.h2)+N.s*N.b2) ∧
+  (∀ r, Chamber02143UpperRay N r →
+    ⟪x 4,fourth0143Slope x r⟫ < ⟪x 1,fourth0143Slope x r⟫ →
+    Chamber02143OppositeDepthFailure N r)
+
+/-- Metric restrictions from the fourth-edge pentagon and the 0143 wall. -/
+def FourthEdgeResidual29 (N : NF29 x) : Prop :=
+  Fourth01432DepthFailure x ∧ Fourth01432MetricStrip N ∧
+  (fourth0143WallRay N ∈ closure (fifthBackupViews N .rim0143) →
+    let z := fun i => ⟪x i,x 4-x 6⟫
+    z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0)) ∧
+  (ShortSlopeWitness29 N → ⟪x 1,x 4-x 6⟫ ≠ ⟪x 4,x 4-x 6⟫)
+
+/-- Metric restrictions from the closed 0143 axial interval. These
+apply in low P0 once the three strict lower-ray facings hold. -/
+def LowP0AxialResidual29 (N : NF29 x) : Prop :=
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let w := x 5-x 6
+  let z := fun i => ⟪x i,v⟫;
+  -fourth0143LowerSlope N*⟪u,x 1-x 4⟫ ≤ z 1-z 4 ∧
+    (z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪u,v⟫ = 0 ∧ ⟪u,w⟫ = 0)) ∧
+    Fourth0143CouplingBound N ∧ (z 1 = z 4 → Fourth0143TieFifthBand N) ∧
+    (∀ r, fourth0143LowerSlope N ≤ r →
+      r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0 →
+      r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤ (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 →
+      r*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2 →
+        Fourth0143AxialGramBand N r ∧ Fourth0143AxialDepthBand N r ∧ Fourth0143AxialSkewBound N r ∧
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+          (r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0 ∧
+        (z 1 = z 4 →
+          N.t*N.h0*(r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0)) ∧
+    (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+     let r := fourth0143LowerSlope N*(1+N.b0/k)
+     (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
+       (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ≤ r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ∨
+       N.t*N.h2 ≤ r*(-(N.b2+N.t*N.h2)))
+
+/-- Extra restrictions in the double-negative 0153 sector below both cap
+walls. The shape, upper-pentagon, and metric tests apply conditionally. -/
+def BelowCapWallsResidual29 (N : NF29 x) : Prop :=
+  ¬ Chamber0143CriticalFacings N ∧ ¬ Chamber0143ThirdCriticalFacings N ∧
+    FourthFifthHeightBand N ∧
+    (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t → LowP0ShapeResidual29 N) ∧
+    Upper02143Residual29 N ∧ FourthEdgeResidual29 N ∧
+    (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t →
+      Fourth0143LowerFacings N → LowP0AxialResidual29 N)
+
+/-- The outstanding chamber conditions after the nine admissible-face
+tests and the 0143 wide-pair cover. The below-wall sector carries extra
+restrictions when its defining hypotheses hold. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
   Chamber29Remaining N ∧
     (∀ i : Fin 9, ¬ (admissibleViews (univ.image x) ((s0x_S29 i).image x)).Nonempty) ∧
     ¬ Chamber0143WidePair N ∧
-    (ChamberFifth0153 N → N.s < 1 → ¬ Chamber0143CriticalFacings N ∧
-      ¬ Chamber0143ThirdCriticalFacings N ∧ FourthFifthHeightBand N ∧
-      (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t →
-        N.h0*N.D234+(N.s+N.t-1)*N.P5 < N.t*(N.h2+N.V) ∧
-        LowP0SecondHeightMargin N ∧ N.D02 < N.P5 ∧
-        (let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
-         1-N.s < N.s*r ∧
-           (N.t < r*(1-N.t) ∨
-             (r*(1-N.t) ≤ N.t ∧ (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∧ N.b0+N.t*N.h0 < 1)) ∧
-           ((1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
-             (N.s+N.t-1)*(N.b0+N.h0-1) ≤
-               (r*(1-N.t)-N.t)*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ∨
-             (N.t*(1+N.s) < 1 ∧ N.t*N.h2 ≤ -r*(N.b2+N.t*N.h2))))) ∧
-      (∀ r, Chamber02143UpperRay N r →
-        N.t*N.P4+N.s*N.P5 < N.D02 ∧
-          N.t ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) ∧
-      (∀ r, Chamber02143UpperRay N r →
-        let z := fun i => ⟪x i,fourth0143Slope x r⟫
-        z 1 ≤ z 4 → z 0 ≤ z 2 ∧ z 1 ≤ z 2 ∧ z 2 < z 3 ∧ z 3 < z 4 ∧
-          0 < (1-N.t)*(N.a2+N.h2)+N.s*N.b2) ∧
-      (∀ r, Chamber02143UpperRay N r →
-        ⟪x 4,fourth0143Slope x r⟫ < ⟪x 1,fourth0143Slope x r⟫ →
-        Chamber02143OppositeDepthFailure N r) ∧
-      Fourth01432DepthFailure x ∧ Fourth01432MetricStrip N ∧
-      (fourth0143WallRay N ∈ closure (fifthBackupViews N .rim0143) →
-        let z := fun i => ⟪x i,x 4-x 6⟫
-        z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0)) ∧
-      (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t →
-        Fourth0143LowerFacings N →
-        let u := x 3-x 6
-        let v := x 4-x 6
-        let w := x 5-x 6
-        let z := fun i => ⟪x i,v⟫;
-        -fourth0143LowerSlope N*⟪u,x 1-x 4⟫ ≤ z 1-z 4 ∧
-          (z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪u,v⟫ = 0 ∧ ⟪u,w⟫ = 0)) ∧
-          Fourth0143CouplingBound N ∧ (z 1 = z 4 → Fourth0143TieFifthBand N) ∧
-          (∀ r, fourth0143LowerSlope N ≤ r →
-            r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0 →
-            r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤ (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 →
-            r*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2 →
-              Fourth0143AxialGramBand N r ∧ Fourth0143AxialDepthBand N r ∧ Fourth0143AxialSkewBound N r ∧
-              (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
-                (r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0 ∧
-              (z 1 = z 4 →
-                N.t*N.h0*(r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0)) ∧
-          (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
-           let r := fourth0143LowerSlope N*(1+N.b0/k)
-           (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
-             (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ≤ r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ∨
-             N.t*N.h2 ≤ r*(-(N.b2+N.t*N.h2)))))
+    (ChamberFifth0153 N → N.s < 1 → BelowCapWallsResidual29 N)
 
 end Minimality.H29
