@@ -665,6 +665,7 @@ import Minimality.LevelCorner2
 import Minimality.Type24OB1Quad603
 import Minimality.Type24OB1Foot
 import Minimality.Type24OB1FootWin
+import Minimality.Type24OB1FootRows
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7618,3 +7619,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Cell.cham_f5
 #assert_standard_axioms Minimality.T24.Cell.cham_f6
 #assert_standard_axioms Minimality.T24.Cell.cham_f7
+
+-- Type24OB1FootRows: foot letters without hdir/hF, fwin_uni_four (Type24OB1FootRows)
+#assert_standard_axioms Minimality.T24.Foot.foot_hF_sign
+#assert_standard_axioms Minimality.T24.Foot.foot_hF_row
+#assert_standard_axioms Minimality.T24.Foot.foot_hF_ne
+#assert_standard_axioms Minimality.T24.Foot.foot_hdir_id
+#assert_standard_axioms Minimality.T24.Foot.foot_hdir_row
+#assert_standard_axioms Minimality.T24.Foot.foot_rupert_five'
+#assert_standard_axioms Minimality.T24.Foot.foot_rupert_four'
+#assert_standard_axioms Minimality.T24.Foot.fwin_faceChordView'
+#assert_standard_axioms Minimality.T24.Foot.fwin_uni_four
+#assert_standard_axioms Minimality.T24.Foot.frow_su4
