@@ -3613,122 +3613,143 @@ private theorem shortSlopeWitness_hex_facings (N : NF29 x) (hw : ShortSlopeWitne
       dsimp only [NF29.D] at hsquare
       nlinarith only [hsquare]
 
-/-- A single 023465 hexagon covers all remaining metrics of the second
-short-slope affine witness. -/
-theorem Chamber29Remaining.rupert_of_shortSlopeWitness (N : NF29 x)
-    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs' : N.s < 1)
-    (hw : ShortSlopeWitness29 N) :
-    IsRupert (univ.image x) := by
-  have hl := shortSlopeWitness_lowerSlope N hw
-  have hface := shortSlopeWitness_hex_facings N hw
-  obtain ⟨ha,hb,hh,hc',hd,hk,hs,ht⟩ := hw
-  have hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t := by
-    norm_num [NF29.P0_sp,ha,hb,hh,hs,ht]
-  have hf : Fourth0143LowerFacings N := by
-    norm_num [Fourth0143LowerFacings,NF29.D035_sp,hl,ha,hb,hh,hd,hk,hs,ht]
-  have hlow := (h.lowP0_axialClosed_gram_bounds N hc hs' hp hf
-    (fourth0143LowerSlope N) le_rfl hf.1.le hf.2.1.le hf.2.2.le).1.1
-  have hhigh := (h.lowP0_axialClosed_gram_bounds N hc hs' hp hf (1/15)
-    (by rw [hl]; norm_num) (by norm_num [ha,hh,hs])
-    (by norm_num [NF29.D035_sp,ha,hb,hh,hs,ht]) (by norm_num [hd,hk,ht])).2.1
-  let u := x 3-x 6
-  let v := x 4-x 6
-  let w := x 5-x 6
-  let U := ⟪u,u⟫
-  let B := ⟪v,v⟫
-  let C := ⟪w,w⟫
-  let q := nfV N.E₁ N.E₂ N.E₃ (-10) 5 (-12)
-  let ep := x 1-x 4
-  let Ae := ⟪u,v⟫
-  let Ce := ⟪u,w⟫
-  let W := ⟪v,w⟫
-  let d := ⟪ep,v⟫
-  let e := ⟪u,ep⟫
-  let g := ⟪ep,w⟫
-  have he : (N.s+N.t-1) • ep = (1-N.t) • v+N.t • w := by
-    dsimp [ep,v,w]
-    nf29_vec N
-  have hd' := congrArg (fun y : ℝ³ => ⟪y,v⟫) he
-  have he' := congrArg (fun y : ℝ³ => ⟪u,y⟫) he
-  have hg' := congrArg (fun y : ℝ³ => ⟪y,w⟫) he
-  simp only [inner_add_left,real_inner_smul_left,real_inner_comm v w] at hd' hg'
-  simp only [inner_add_right,real_inner_smul_right] at he'
-  have hdrow : 15*d = 112*B+16*W := by
-    change (N.s+N.t-1)*d = (1-N.t)*B+N.t*W at hd'
-    norm_num [hs,ht] at hd'
-    linarith only [hd']
-  have herow : 15*e = 112*Ae+16*Ce := by
-    change (N.s+N.t-1)*e = (1-N.t)*Ae+N.t*Ce at he'
-    norm_num [hs,ht] at he'
-    linarith only [he']
-  have hgrow : 15*g = 112*W+16*C := by
-    change (N.s+N.t-1)*g = (1-N.t)*W+N.t*C at hg'
-    norm_num [hs,ht] at hg'
-    linarith only [hg']
+open Chamber234Cert in
+noncomputable def hex023465Ray : Fin 3 → ℝ := ![12,-1039/15,-37/15]
+
+def hex023465Pair (i : Fin 6) : Fin 7 × Fin 7 :=
+  ![(0,2),(2,3),(3,4),(6,4),(5,6),(0,5)] i
+
+def hex023465Left (i : Fin 6) : Fin 5 → Fin 7 :=
+  ![4,0,0,0,(hex023465Pair i).2]
+
+def hex023465Right (i : Fin 6) : Fin 5 → Fin 7 :=
+  ![3,3,1,1,(hex023465Pair i).1]
+
+noncomputable def hex023465Rays (N : NF29 x) : Fin 5 → Fin 3 → ℝ :=
+  ![![-fourth0143LowerSlope N,-1,0], ![-((1:ℝ)/16),-1,0], ![-((1:ℝ)/16),-1,0],
+    ![0,0,1],hex023465Ray]
+
+noncomputable def hex023465Weights (i : Fin 6) : Fin 5 → ℝ :=
+  ![![0,0,0,57/10,1], ![717/10,3/10,28/10,1,1], ![239/10,2/10,115/10,1/10,1],
+    ![239/10,2/10,115/10,1/10,1], ![2/10,1/10,0,83/10,1], ![4401/10,1/10,512/10,0,1]] i
+
+open Chamber234Cert in
+noncomputable def hex023465Combination (N : NF29 x) (i : Fin 6) : Fin 6 → ℝ :=
+  ∑ j : Fin 5, hex023465Weights i j • chamberGramRow
+    (scaledEdge N (hex023465Left i j) (hex023465Right i j)) (hex023465Rays N j)
+
+open Chamber234Cert in
+/-- A uniform 023465 cover. The four depth rows and six signed dual
+certificates work for every obtuse metric of a shape passing the guard. -/
+def Chamber023465Cover (N : NF29 x) : Prop :=
+  NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t ∧ Fourth0143LowerFacings N ∧
+    fourth0143LowerSlope N < (1:ℝ)/16 ∧
+    (1:ℝ)/16*(N.a0+N.s*N.h0) < (1-N.s)*N.h0 ∧
+    (1:ℝ)/16*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t < (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ∧
+    (1:ℝ)/16*(-(N.b2+N.t*N.h2)) < N.t*N.h2 ∧
+    CellAt (s0x_fac29 N.facets) {2,3,7,8} {0,1,4,5,6}
+      (chamberCornerVector x hex023465Ray) ∧
+    ∀ i j : Fin 6,
+      if j.val < 3 then hex023465Combination N i j < 0 else 0 < hex023465Combination N i j
+
+open Chamber234Cert in
+theorem Chamber29Remaining.rupert_of_chamber023465Cover (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hg : Chamber023465Cover N) : IsRupert (univ.image x) := by
+  obtain ⟨hp,hf,hlr,h1,h3,h4,hface,hcert⟩ := hg
   have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
   have hOB := (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.1
-  have hA : Ae ≤ 0 := hOB.1
-  have hC : Ce ≤ 0 := hOB.2.1
-  have hCpos : 0 < C := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
-  have hlow' : B-Ae ≤ (U-Ae)/41 := by
-    change B-Ae ≤ fourth0143LowerSlope N*(U-Ae) at hlow
-    rw [hl] at hlow
-    linarith only [hlow]
-  have hrow1 := hhigh.1
-  have hrow3 := hhigh.2
-  change (N.t*(N.h0-1)+N.t)*((1/15)*(U-Ae)-(B-Ae))-N.b0*(B+(1/15)*Ae) ≤
-    (N.t-NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*(d+(1/15)*e) at hrow1
-  change NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t*(d+(1/15)*e) ≤
-    N.b0*(B+(1/15)*Ae)-N.t*(N.h0-1)*((1/15)*(U-Ae)-(B-Ae)) at hrow3
-  norm_num [NF29.P0_sp,ha,hb,hh,hs,ht] at hrow1 hrow3
-  obtain ⟨hk0,_,_,_,_,_,_,_,_,_,_,_,h0153,_⟩ := h
-  have h01 := (h0153 hk0.1 hc).1.1
-  have hvec01 : N.t • (x 0-x 1) =
-      (N.t*N.h0) • (u-v)-N.b0 • v+(NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-N.t) • ep := by
-    dsimp [u,v,ep,NF29.P0_sp]
-    nf29_vec N
-  have he01 := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec01
-  simp only [inner_add_left,inner_sub_left,real_inner_smul_left] at he01
-  norm_num [NF29.P0_sp,ha,hb,hh,hs,ht] at he01
-  have hrow01 : 0 ≤ Ce/4-3*W/4-9*g/256 := by linarith only [he01,h01]
-  have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
-  have hq : q = (12 : ℝ) • u-((1039/15 : ℝ) • v)-((37/15 : ℝ) • w) := by
-    dsimp [q,u,v,w]
-    nf29_simp N
-    simp only [hs,ht]
-    ext
-    simp only [nfV,PiLp.add_apply,PiLp.sub_apply,PiLp.smul_apply,smul_eq_mul]
-    ring
-  let a : Fin 7 → ℝ := ![2,0,9/8,1,0,0,0]
-  let b : Fin 7 → ℝ := ![11/30,127/15,17/24,0,1,0,0]
-  let c : Fin 7 → ℝ := ![23/30,16/15,1/12,0,0,1,0]
-  have hpoint (i : Fin 7) : x i-x 6 = a i • u+b i • v+c i • w := by
-    fin_cases i <;> dsimp [a,b,c,u,v,w] <;> nf29_simp N <;>
-      simp only [ha,hb,hh,hc',hd,hk,hs,ht] <;> ext <;>
-      simp only [nfV,PiLp.add_apply,PiLp.sub_apply,PiLp.smul_apply,smul_eq_mul] <;> ring
-  have hz (i : Fin 7) : ⟪x i,q⟫-⟪x 6,q⟫ =
-      a i*(12*U-(1039/15)*Ae-(37/15)*Ce)+
-        b i*(12*Ae-(1039/15)*B-(37/15)*W)+
-        c i*(12*Ce-(1039/15)*W-(37/15)*C) := by
-    rw [← inner_sub_left,hpoint,hq]
-    have hAv : ⟪v,u⟫ = Ae := by rw [real_inner_comm]
-    have hCw : ⟪w,u⟫ = Ce := by rw [real_inner_comm]
-    have hWw : ⟪w,v⟫ = W := by rw [real_inner_comm]
-    simp only [inner_add_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,
-      hAv,hCw,hWw]
-    dsimp only [U,B,C,Ae,Ce,W]
-    ring
+  have hn := notLex_of_holeR23 N h23
+  obtain ⟨_,hlview⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
+  obtain ⟨_,hrview⟩ := h.lowP0_axialSlope_view N hc hs hp _ hlr.le h1 h3 h4
+  have hrow0 := fifthBackupRows_of_not_lexAny N .rim0143 hn hlview (3 : Fin 4)
+  have hrow1 := fifthBackupRows_of_not_lexAny N .rim0143 hn hrview (1 : Fin 4)
+  have hrow2 := fifthBackupRows_of_not_lexAny N .rim0143 hn hrview (0 : Fin 4)
+  obtain ⟨hk,_,_,_,_,_,_,_,_,_,_,_,h0153,_⟩ := h
+  have hrow3 : 0 ≤ ⟪x 0-x 1,x 5-x 6⟫ := by
+    rw [inner_sub_left]
+    exact sub_nonneg.mpr (h0153 hk.1 hc).1.1
+  have hAx (r : ℝ) : chamberCornerVector x ![-r,-1,0] = fourth0143Slope x r := by
+    simp [chamberCornerVector,fourth0143Slope,sub_eq_add_neg]; module
+  let q := chamberCornerVector x hex023465Ray
+  have hpos (i : Fin 6) : 0 < ⟪x (hex023465Pair i).1-x (hex023465Pair i).2,q⟫ := by
+    by_contra! hn
+    have hw (j : Fin 5) : 0 ≤ hex023465Weights i j := by
+      fin_cases i <;> fin_cases j <;> norm_num [hex023465Weights,Matrix.cons_val]
+    have hsg (j : Fin 6) (hj : j.val < 3) : hex023465Combination N i j < 0 := by
+      simpa only [ite_eq_left hj] using hcert i j
+    have hm (j : Fin 6) (hj : ¬ j.val < 3) : 0 ≤ hex023465Combination N i j := by
+      have hh := hcert i j
+      rw [ite_eq_right hj] at hh
+      exact hh.le
+    have hsign : StrictGramSigns (hex023465Combination N i) := by
+      refine ⟨?_,⟨0,by decide,hsg 0 (by decide)⟩,hm 3 (by decide),hm 4 (by decide),hm 5 (by decide)⟩
+      intro j hj
+      simp only [Finset.mem_insert,Finset.mem_singleton] at hj
+      rcases hj with rfl | rfl | rfl
+      exacts [(hsg 0 (by decide)).le,(hsg 1 (by decide)).le,(hsg 2 (by decide)).le]
+    apply gramRows_false N hOB (hex023465Left i) (hex023465Right i)
+      (hex023465Rays N) (hex023465Weights i) hw hsign
+    intro j
+    fin_cases j
+    · change 0 ≤ ⟪x 4-x 3,chamberCornerVector x ![-fourth0143LowerSlope N,-1,0]⟫
+      rw [hAx]
+      exact hrow0
+    · change 0 ≤ ⟪x 0-x 3,chamberCornerVector x ![-((1:ℝ)/16),-1,0]⟫
+      rw [hAx]
+      exact hrow1
+    · change 0 ≤ ⟪x 0-x 1,chamberCornerVector x ![-((1:ℝ)/16),-1,0]⟫
+      rw [hAx]
+      exact hrow2
+    · simpa [hex023465Left,hex023465Right,hex023465Rays,chamberCornerVector] using hrow3
+    · change 0 ≤ ⟪x (hex023465Pair i).2-x (hex023465Pair i).1,q⟫
+      rw [show x (hex023465Pair i).2-x (hex023465Pair i).1 =
+        -(x (hex023465Pair i).1-x (hex023465Pair i).2) by abel,inner_neg_left]
+      exact neg_nonneg.mpr hn
   have hrob : RobUni (fun i => ⟪x (fourth023465Cycle i),q⟫) := by
     apply fourth023465_robUni (fun i => ⟪x i,q⟫)
-    all_goals
-      have h0 := hz 0; have h2 := hz 2; have h3 := hz 3
-      have h4 := hz 4; have h5 := hz 5; have h6 := hz 6
-      norm_num [a,b,c,Matrix.cons_val] at h0 h2 h3 h4 h5 h6
-      linarith only [h0,h2,h3,h4,h5,h6,hB,hA,hC,hCpos,hdrow,herow,hgrow,
-        hlow',hrow1,hrow3,hrow01]
+    all_goals first
+      | exact sub_pos.mp (by simpa only [hex023465Pair,Matrix.cons_val,inner_sub_left] using hpos 0)
+      | exact sub_pos.mp (by simpa only [hex023465Pair,Matrix.cons_val,inner_sub_left] using hpos 1)
+      | exact sub_pos.mp (by simpa only [hex023465Pair,Matrix.cons_val,inner_sub_left] using hpos 2)
+      | exact sub_pos.mp (by simpa only [hex023465Pair,Matrix.cons_val,inner_sub_left] using hpos 3)
+      | exact sub_pos.mp (by simpa only [hex023465Pair,Matrix.cons_val,inner_sub_left] using hpos 4)
+      | exact sub_pos.mp (by simpa only [hex023465Pair,Matrix.cons_val,inner_sub_left] using hpos 5)
   exact isRupert_of_closedCell (by decide) (s0x_fac29 N.facets) N.inj
     (c := fourth023465Cycle) (by decide) (by decide) hface
     ⟨fun i hi => (hface.1 i hi).le,fun i hi => (hface.2 i hi).le⟩ hrob
+
+open Chamber234Cert in
+theorem shortSlopeWitness_chamber023465Cover (N : NF29 x) (hw : ShortSlopeWitness29 N) :
+    Chamber023465Cover N := by
+  have hl := shortSlopeWitness_lowerSlope N hw
+  have hface := shortSlopeWitness_hex_facings N hw
+  obtain ⟨ha,hb,hh,hc,hd,hk,hs,ht⟩ := hw
+  have hq : chamberCornerVector x hex023465Ray = nfV N.E₁ N.E₂ N.E₃ (-10) 5 (-12) := by
+    dsimp [chamberCornerVector,hex023465Ray]
+    nf29_simp N
+    simp only [hs,ht]
+    ext
+    simp only [nfV,PiLp.add_apply,PiLp.smul_apply,smul_eq_mul]
+    ring
+  refine ⟨?_,?_,?_,?_,?_,?_,by simpa only [hq] using hface,?_⟩
+  · norm_num [NF29.P0_sp,ha,hb,hh,hs,ht]
+  · norm_num [Fourth0143LowerFacings,NF29.D035_sp,hl,ha,hb,hh,hd,hk,hs,ht]
+  · norm_num [hl]
+  · norm_num [ha,hh,hs]
+  · norm_num [NF29.D035_sp,ha,hb,hh,hs,ht]
+  · norm_num [hd,hk,ht]
+  · intro i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [hex023465Combination,hex023465Weights,hex023465Rays,hex023465Ray,
+        hex023465Left,hex023465Right,hex023465Pair,scaledEdge,scaledVertex,chamberGramRow,
+        Fin.sum_univ_succ,Fin.sum_univ_zero,Matrix.cons_val,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,
+        NF29.S_sp,NF29.D035_sp,NF29.P0_sp,NF29.D234,NF29.P2_sp,ha,hb,hh,hc,hd,hk,hs,ht,hl]
+
+theorem Chamber29Remaining.rupert_of_shortSlopeWitness (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hw : ShortSlopeWitness29 N) : IsRupert (univ.image x) :=
+  h.rupert_of_chamber023465Cover N hc hs (shortSlopeWitness_chamber023465Cover N hw)
 
 /-- Shape restrictions in the low-P0 0153 sector. The 03 critical
 slope splits into a long-slope case and a short-slope 015 failure. -/
@@ -3764,7 +3785,7 @@ def FourthEdgeResidual29 (N : NF29 x) : Prop :=
   (fourth0143WallRay N ∈ closure (fifthBackupViews N .rim0143) →
     let z := fun i => ⟪x i,x 4-x 6⟫
     z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0)) ∧
-  ¬ ShortSlopeWitness29 N
+  ¬ Chamber023465Cover N
 
 /-- Metric restrictions from the closed 0143 axial interval. These
 apply in low P0 once the three strict lower-ray facings hold. -/
