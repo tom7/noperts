@@ -191,6 +191,7 @@ import Minimality.AcuteEdge
 import Minimality.Type16SAT.FinalW
 import Minimality.M4Type24
 import Minimality.M4bType24
+import Minimality.Type24Chamber
 import Minimality.M4Sym24
 import ProofOfMainTheorem
 import Minimality.SVC
@@ -7604,3 +7605,16 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Foot.fwin_D_ne
 #assert_standard_axioms Minimality.T24.Foot.fwin_hoff
 #assert_standard_axioms Minimality.T24.Foot.fwin_faceChordView
+
+-- Type24Chamber: chamber shape facts (Type24Chamber)
+#assert_standard_axioms Minimality.T24.Cell.cham_a3_le_b3
+#assert_standard_axioms Minimality.T24.Cell.cham_a3_le_c3
+#assert_standard_axioms Minimality.T24.Cell.cham_b4_le_a4
+#assert_standard_axioms Minimality.T24.Cell.cham_b4_le_c4
+#assert_standard_axioms Minimality.T24.Cell.cham_c5_le_a5
+#assert_standard_axioms Minimality.T24.Cell.cham_c5_le_b5
+#assert_standard_axioms Minimality.T24.Cell.cham_R_of
+#assert_standard_axioms Minimality.T24.Cell.cham_f4
+#assert_standard_axioms Minimality.T24.Cell.cham_f5
+#assert_standard_axioms Minimality.T24.Cell.cham_f6
+#assert_standard_axioms Minimality.T24.Cell.cham_f7
