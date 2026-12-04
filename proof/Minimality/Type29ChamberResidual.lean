@@ -3613,11 +3613,11 @@ private theorem shortSlopeWitness_hex_facings (N : NF29 x) (hw : ShortSlopeWitne
       dsimp only [NF29.D] at hsquare
       nlinarith only [hsquare]
 
-/-- The 023465 hexagon covers the entire tied metric rectangle of the
-second short-slope affine witness. -/
-theorem Chamber29Remaining.rupert_of_shortSlopeWitness_tie (N : NF29 x)
+/-- A single 023465 hexagon covers all remaining metrics of the second
+short-slope affine witness. -/
+theorem Chamber29Remaining.rupert_of_shortSlopeWitness (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs' : N.s < 1)
-    (hw : ShortSlopeWitness29 N) (htie : ⟪x 1,x 4-x 6⟫ = ⟪x 4,x 4-x 6⟫) :
+    (hw : ShortSlopeWitness29 N) :
     IsRupert (univ.image x) := by
   have hl := shortSlopeWitness_lowerSlope N hw
   have hface := shortSlopeWitness_hex_facings N hw
@@ -3630,9 +3630,7 @@ theorem Chamber29Remaining.rupert_of_shortSlopeWitness_tie (N : NF29 x)
     (fourth0143LowerSlope N) le_rfl hf.1.le hf.2.1.le hf.2.2.le).1.1
   have hhigh := (h.lowP0_axialClosed_gram_bounds N hc hs' hp hf (1/15)
     (by rw [hl]; norm_num) (by norm_num [ha,hh,hs])
-    (by norm_num [NF29.D035_sp,ha,hb,hh,hs,ht]) (by norm_num [hd,hk,ht])).2.1.1
-  have hfifth := h.lowP0_tie_fifth_band N hc hs' hp hf htie
-  obtain ⟨hA,hC⟩ := (h.lowP0_lowerSlope_depth N hc hs' hp hf).2.2 htie
+    (by norm_num [NF29.D035_sp,ha,hb,hh,hs,ht]) (by norm_num [hd,hk,ht])).2.1
   let u := x 3-x 6
   let v := x 4-x 6
   let w := x 5-x 6
@@ -3640,42 +3638,60 @@ theorem Chamber29Remaining.rupert_of_shortSlopeWitness_tie (N : NF29 x)
   let B := ⟪v,v⟫
   let C := ⟪w,w⟫
   let q := nfV N.E₁ N.E₂ N.E₃ (-10) 5 (-12)
-  have hW : ⟪v,w⟫ = -7*B := by
-    have hW := hfifth.1
-    change N.t*⟪v,w⟫ = -(1-N.t)*B at hW
-    rw [ht] at hW
-    linarith only [hW]
-  have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
-  have hUlo : 41*B ≤ U := by
-    change B-⟪u,v⟫ ≤ fourth0143LowerSlope N*(U-⟪u,v⟫) at hlow
-    rw [hl,show ⟪u,v⟫ = 0 from hA] at hlow
+  let ep := x 1-x 4
+  let Ae := ⟪u,v⟫
+  let Ce := ⟪u,w⟫
+  let W := ⟪v,w⟫
+  let d := ⟪ep,v⟫
+  let e := ⟪u,ep⟫
+  let g := ⟪ep,w⟫
+  have he : (N.s+N.t-1) • ep = (1-N.t) • v+N.t • w := by
+    dsimp [ep,v,w]
+    nf29_vec N
+  have hd' := congrArg (fun y : ℝ³ => ⟪y,v⟫) he
+  have he' := congrArg (fun y : ℝ³ => ⟪u,y⟫) he
+  have hg' := congrArg (fun y : ℝ³ => ⟪y,w⟫) he
+  simp only [inner_add_left,real_inner_smul_left,real_inner_comm v w] at hd' hg'
+  simp only [inner_add_right,real_inner_smul_right] at he'
+  have hdrow : 15*d = 112*B+16*W := by
+    change (N.s+N.t-1)*d = (1-N.t)*B+N.t*W at hd'
+    norm_num [hs,ht] at hd'
+    linarith only [hd']
+  have herow : 15*e = 112*Ae+16*Ce := by
+    change (N.s+N.t-1)*e = (1-N.t)*Ae+N.t*Ce at he'
+    norm_num [hs,ht] at he'
+    linarith only [he']
+  have hgrow : 15*g = 112*W+16*C := by
+    change (N.s+N.t-1)*g = (1-N.t)*W+N.t*C at hg'
+    norm_num [hs,ht] at hg'
+    linarith only [hg']
+  have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
+  have hOB := (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.1
+  have hA : Ae ≤ 0 := hOB.1
+  have hC : Ce ≤ 0 := hOB.2.1
+  have hCpos : 0 < C := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hlow' : B-Ae ≤ (U-Ae)/41 := by
+    change B-Ae ≤ fourth0143LowerSlope N*(U-Ae) at hlow
+    rw [hl] at hlow
     linarith only [hlow]
-  have hUhi : U ≤ 45*B := by
-    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
-    have hev : ⟪x 1-x 4,v⟫ = 0 := by rw [inner_sub_left,htie,sub_self]
-    have he : (N.s+N.t-1) • (x 1-x 4) = (1-N.t) • v+N.t • w := by
-      dsimp [v,w]
-      nf29_vec N
-    have he' := congrArg (fun y : ℝ³ => ⟪u,y⟫) he
-    simp only [inner_add_right,real_inner_smul_right,show ⟪u,v⟫ = 0 from hA,
-      show ⟪u,w⟫ = 0 from hC,mul_zero,add_zero] at he'
-    have heu := (mul_eq_zero.mp he').resolve_left (sub_pos.mpr N.hst).ne'
-    change (N.t*(N.h0-1)+N.t)*((1/15)*(U-⟪u,v⟫)-(B-⟪u,v⟫))-
-      N.b0*(B+(1/15)*⟪u,v⟫) ≤ (N.t-p)*(⟪x 1-x 4,v⟫+(1/15)*⟪u,x 1-x 4⟫) at hhigh
-    norm_num [show ⟪u,v⟫ = 0 from hA,hev,heu,hh,ht,hb] at hhigh
-    linarith only [hhigh]
-  have hClo : 49*B ≤ C := by
-    have hh := hfifth.2.1
-    change (1-N.t)^2*B < N.t^2*C at hh
-    norm_num [ht] at hh
-    linarith only [hh]
-  have hChi : C ≤ 189*B := by
-    have hbound := hfifth.2.2.2
-    change N.t^2*(N.t-NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*C ≤
-      (1-N.t)*((1-N.t)*(N.t-NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)+
-        (N.s+N.t-1)*(N.t*N.h0+N.b0))*B at hbound
-    norm_num [NF29.P0_sp,ha,hb,hh,hs,ht] at hbound
-    linarith only [hbound]
+  have hrow1 := hhigh.1
+  have hrow3 := hhigh.2
+  change (N.t*(N.h0-1)+N.t)*((1/15)*(U-Ae)-(B-Ae))-N.b0*(B+(1/15)*Ae) ≤
+    (N.t-NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*(d+(1/15)*e) at hrow1
+  change NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t*(d+(1/15)*e) ≤
+    N.b0*(B+(1/15)*Ae)-N.t*(N.h0-1)*((1/15)*(U-Ae)-(B-Ae)) at hrow3
+  norm_num [NF29.P0_sp,ha,hb,hh,hs,ht] at hrow1 hrow3
+  obtain ⟨hk0,_,_,_,_,_,_,_,_,_,_,_,h0153,_⟩ := h
+  have h01 := (h0153 hk0.1 hc).1.1
+  have hvec01 : N.t • (x 0-x 1) =
+      (N.t*N.h0) • (u-v)-N.b0 • v+(NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-N.t) • ep := by
+    dsimp [u,v,ep,NF29.P0_sp]
+    nf29_vec N
+  have he01 := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec01
+  simp only [inner_add_left,inner_sub_left,real_inner_smul_left] at he01
+  norm_num [NF29.P0_sp,ha,hb,hh,hs,ht] at he01
+  have hrow01 : 0 ≤ Ce/4-3*W/4-9*g/256 := by linarith only [he01,h01]
+  have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
   have hq : q = (12 : ℝ) • u-((1039/15 : ℝ) • v)-((37/15 : ℝ) • w) := by
     dsimp [q,u,v,w]
     nf29_simp N
@@ -3691,15 +3707,16 @@ theorem Chamber29Remaining.rupert_of_shortSlopeWitness_tie (N : NF29 x)
       simp only [ha,hb,hh,hc',hd,hk,hs,ht] <;> ext <;>
       simp only [nfV,PiLp.add_apply,PiLp.sub_apply,PiLp.smul_apply,smul_eq_mul] <;> ring
   have hz (i : Fin 7) : ⟪x i,q⟫-⟪x 6,q⟫ =
-      12*a i*U+(-52*b i+(7273/15)*c i)*B-(37/15)*c i*C := by
+      a i*(12*U-(1039/15)*Ae-(37/15)*Ce)+
+        b i*(12*Ae-(1039/15)*B-(37/15)*W)+
+        c i*(12*Ce-(1039/15)*W-(37/15)*C) := by
     rw [← inner_sub_left,hpoint,hq]
-    have hAv : ⟪v,u⟫ = 0 := by rw [real_inner_comm]; exact hA
-    have hCw : ⟪w,u⟫ = 0 := by rw [real_inner_comm]; exact hC
-    have hWw : ⟪w,v⟫ = -7*B := by rw [real_inner_comm,hW]
+    have hAv : ⟪v,u⟫ = Ae := by rw [real_inner_comm]
+    have hCw : ⟪w,u⟫ = Ce := by rw [real_inner_comm]
+    have hWw : ⟪w,v⟫ = W := by rw [real_inner_comm]
     simp only [inner_add_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,
-      show ⟪u,v⟫ = 0 from hA,show ⟪u,w⟫ = 0 from hC,hAv,hCw,hW,hWw]
-    change _ = 12*a i*U+(-52*b i+(7273/15)*c i)*B-(37/15)*c i*C
-    dsimp only [U,B,C]
+      hAv,hCw,hWw]
+    dsimp only [U,B,C,Ae,Ce,W]
     ring
   have hrob : RobUni (fun i => ⟪x (fourth023465Cycle i),q⟫) := by
     apply fourth023465_robUni (fun i => ⟪x i,q⟫)
@@ -3707,7 +3724,8 @@ theorem Chamber29Remaining.rupert_of_shortSlopeWitness_tie (N : NF29 x)
       have h0 := hz 0; have h2 := hz 2; have h3 := hz 3
       have h4 := hz 4; have h5 := hz 5; have h6 := hz 6
       norm_num [a,b,c,Matrix.cons_val] at h0 h2 h3 h4 h5 h6
-      linarith only [h0,h2,h3,h4,h5,h6,hB,hUlo,hUhi,hClo,hChi]
+      linarith only [h0,h2,h3,h4,h5,h6,hB,hA,hC,hCpos,hdrow,herow,hgrow,
+        hlow',hrow1,hrow3,hrow01]
   exact isRupert_of_closedCell (by decide) (s0x_fac29 N.facets) N.inj
     (c := fourth023465Cycle) (by decide) (by decide) hface
     ⟨fun i hi => (hface.1 i hi).le,fun i hi => (hface.2 i hi).le⟩ hrob
@@ -3746,7 +3764,7 @@ def FourthEdgeResidual29 (N : NF29 x) : Prop :=
   (fourth0143WallRay N ∈ closure (fifthBackupViews N .rim0143) →
     let z := fun i => ⟪x i,x 4-x 6⟫
     z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0)) ∧
-  (ShortSlopeWitness29 N → ⟪x 1,x 4-x 6⟫ ≠ ⟪x 4,x 4-x 6⟫)
+  ¬ ShortSlopeWitness29 N
 
 /-- Metric restrictions from the closed 0143 axial interval. These
 apply in low P0 once the three strict lower-ray facings hold. -/

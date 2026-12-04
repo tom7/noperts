@@ -1286,7 +1286,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
                 (fun r hg h14 => (hCh.chamber02143_upper_cases M hc hs r hg h14).resolve_left hyN.2),
                 (fun r hg h41 => (hCh.chamber02143_opposite_cases M hc hs r hg h41).resolve_left hyN.2)⟩,
               ⟨hd, hstrip, hCh.fourth0143_wall_depth M hc hs,
-                (fun hw htie => hyN.2 (hCh.rupert_of_shortSlopeWitness_tie M hc hs hw htie))⟩,
+                (fun hw => hyN.2 (hCh.rupert_of_shortSlopeWitness M hc hs hw))⟩,
               (fun hp hf => ⟨(hCh.lowP0_lowerSlope_depth M hc hs hp hf).1,
                 (hCh.lowP0_lowerSlope_depth M hc hs hp hf).2,
                 hCh.lowP0_lowerSlope_metric_bound M hc hs hstrip hp hf,
