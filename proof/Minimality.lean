@@ -1291,7 +1291,11 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
                 (hCh.lowP0_lowerSlope_depth M hc hs hp hf).2,
                 hCh.lowP0_lowerSlope_metric_bound M hc hs hstrip hp hf,
                 hCh.lowP0_tie_fifth_band M hc hs hp hf,
-                hCh.lowP0_axialClosed_gram_bounds M hc hs hp hf,
+                (fun r hl h1 h3 h4 => by
+                  obtain ⟨hg,hd,hskew,hcut,htie⟩ :=
+                    hCh.lowP0_axialClosed_gram_bounds M hc hs hp hf r hl h1 h3 h4
+                  exact ⟨hg,hd,hskew,hcut,htie,
+                    hCh.lowP0_axial_saturation M hc hs hp hf r hl h1 h3 h4⟩),
                 hCh.lowP0_effectiveCritical_obstruction M hc hs hp hf⟩)⟩
             exact fun hg => hCh.not_chamber0143WidePair M
               (hCh.chamber0143WidePair_of_criticalFacings M hc hs hg)

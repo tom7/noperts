@@ -3399,6 +3399,71 @@ theorem Chamber29Remaining.lowP0_axialClosed_gram_bounds (N : NF29 x)
     nlinarith only [mul_le_mul_of_nonneg_left hrow hl.le,
       mul_le_mul_of_nonneg_left hlo (mul_pos hkt hr).le]
 
+/-- Saturating the shape-only slope cut forces the third and fourth
+edges to be orthogonal and both upper depth comparisons to be tight. -/
+theorem Chamber29Remaining.lowP0_axial_saturation (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hf : Fourth0143LowerFacings N)
+    (r : ℝ) (hlr : fourth0143LowerSlope N ≤ r)
+    (h1 : r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0)
+    (h3 : r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤ (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (h4 : r*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2)
+    (heq : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+        (r-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0) :
+    let u := x 3-x 6
+    let v := x 4-x 6
+    let w := x 1-x 4
+    ⟪u,v⟫ = 0 ∧ ⟪v,v⟫ = fourth0143LowerSlope N*⟪u,u⟫ ∧
+      ⟪w,v⟫+r*⟪u,w⟫ = r*⟪u,u⟫-⟪v,v⟫ := by
+  let l := fourth0143LowerSlope N
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let k := N.t*(N.h0-1)
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let w := x 1-x 4
+  let A := ⟪u,v⟫
+  let B := ⟪v,v⟫
+  let U := ⟪u,u⟫
+  let D := ⟪w,v⟫+r*⟪u,w⟫
+  change A = 0 ∧ B = l*U ∧ D = r*U-B
+  change (k+p)*(r-l) = l*N.b0 at heq
+  obtain ⟨hl,hlview⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
+  have hr := hl.trans_le hlr
+  have hlo := (h.fourth0143_gram_band_of_view N hc hs hp l hl hlview).1.1
+  obtain ⟨hb,hd,hskew,-⟩ := h.lowP0_axialClosed_gram_bounds N hc hs hp hf r hlr h1 h3 h4
+  change ( (k+p)*(r-l)+l*N.b0*r)*(-A) ≤ (l*N.b0-(k+p)*(r-l))*B at hskew
+  rw [heq,sub_self,zero_mul] at hskew
+  have hcoef : 0 < l*N.b0+l*N.b0*r :=
+    add_pos (mul_pos hl h.1.2.1) (mul_pos (mul_pos hl h.1.2.1) hr)
+  have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
+  have hOB := (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.1
+  have hA : A = 0 := le_antisymm hOB.1 (by
+    by_contra! hn
+    exact (not_lt_of_ge hskew) (mul_pos hcoef (neg_pos.mpr hn)))
+  have hh := hb.2.1
+  change (k+p)*(r*(U-A)-(B-A)) ≤ N.b0*(B+r*A) at hh
+  change B-A ≤ l*(U-A) at hlo
+  simp only [hA,sub_zero,mul_zero,add_zero] at hh hlo
+  have hp0 : 0 < p := fourth0143_P0_pos N h.1.2.1
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hkp : 0 < k+p := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20))) hp0
+  have hB : B = l*U := by
+    apply le_antisymm hlo
+    apply le_of_mul_le_mul_left _ (mul_pos hkp hr)
+    nlinarith only [mul_le_mul_of_nonneg_left hh hl.le, congrArg (fun y : ℝ => y*B) heq]
+  have hH : (k+p)*(r*U-B) = N.b0*B := by
+    rw [hB]
+    nlinarith only [congrArg (fun y : ℝ => y*U) heq]
+  obtain ⟨hd1,hd2⟩ := hd
+  change (k+N.t)*(r*(U-A)-(B-A))-N.b0*(B+r*A) ≤ (N.t-p)*D at hd1
+  change p*D ≤ N.b0*(B+r*A)-k*(r*(U-A)-(B-A)) at hd2
+  simp only [hA,sub_zero,mul_zero,add_zero] at hd1 hd2
+  refine ⟨hA,hB,le_antisymm (le_of_mul_le_mul_left ?_ hp0)
+    (le_of_mul_le_mul_left ?_ (sub_pos.mpr hp))⟩
+  · linarith only [hd2,hH]
+  · linarith only [hd1,hH]
+
 /-- At the effective critical slope, at least one facing must already
 have reached its wall. This states the shape-only cut without a slope quantifier. -/
 theorem Chamber29Remaining.lowP0_effectiveCritical_obstruction (N : NF29 x)
@@ -3813,7 +3878,11 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
         (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
           (r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0 ∧
         (z 1 = z 4 →
-          N.t*N.h0*(r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0)) ∧
+          N.t*N.h0*(r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0) ∧
+        ((N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+            (r-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0 →
+          ⟪u,v⟫ = 0 ∧ ⟪v,v⟫ = fourth0143LowerSlope N*⟪u,u⟫ ∧
+            ⟪x 1-x 4,v⟫+r*⟪u,x 1-x 4⟫ = r*⟪u,u⟫-⟪v,v⟫)) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
