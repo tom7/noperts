@@ -2639,6 +2639,29 @@ theorem FourthFifthHeightBand.lowP0_secondHeight (N : NF29 x)
   exact ⟨pos_of_mul_pos_right ((mul_pos (mul_pos hS hb) hY5).trans hbound)
     (mul_pos N.ht hX5).le, hbound⟩
 
+/-- In the low-P0 branch both height-plus-horizontal coordinates lie
+above the fourth-edge slope. Their weighted sum compares D02 with P5. -/
+theorem FourthFifthHeightBand.lowP0_cap_determinants (N : NF29 x)
+    (h : FourthFifthHeightBand N) (hb : 0 < N.b0) (ht : N.t < 1)
+    (hdG : N.dG < 0) (hh : 1 < N.h2)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) :
+    N.DG5 < N.D02 ∧ N.D02 < N.P5 ∧ N.P5 < N.h2*N.P5 := by
+  have hm := (lowP0_secondHeight N h hb ht hp).1
+  have h0 : 0 < N.t*(N.a0+N.h0)+(1-N.s)*N.b0 := by
+    dsimp only [NF29.P0_sp] at hp
+    linarith only [hp]
+  have h2 : 0 < N.t*(N.a2+N.h2)+(1-N.s)*N.b2 := by
+    apply pos_of_mul_pos_right _ (sub_pos.mpr ht).le
+    nlinarith only [mul_pos N.ht hm,
+      mul_pos (sub_pos.mpr N.hst) (neg_pos.mpr N.hb2)]
+  have hcomp : 0 < N.t*(N.P5-N.D02) := by
+    dsimp only [NF29.P5,NF29.D02]
+    nlinarith only [mul_pos hb h2, mul_pos (neg_pos.mpr N.hb2) h0]
+  have hp5 : 0 < N.P5 := by simpa [NF29.P5,mul_comm] using N.hF4
+  refine ⟨by simpa [NF29.DG5] using add_lt_add_left hdG N.D02,
+    sub_pos.mp (pos_of_mul_pos_right hcomp N.ht.le), ?_⟩
+  simpa only [one_mul] using mul_lt_mul_of_pos_right hh hp5
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
@@ -2649,7 +2672,7 @@ def Hole29Remaining (N : NF29 x) : Prop :=
       ¬ Chamber0143ThirdCriticalFacings N ∧ FourthFifthHeightBand N ∧
       (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t →
         N.h0*N.D234+(N.s+N.t-1)*N.P5 < N.t*(N.h2+N.V) ∧
-        LowP0SecondHeightMargin N) ∧
+        LowP0SecondHeightMargin N ∧ N.D02 < N.P5) ∧
       (∀ r, Chamber02143UpperRay N r →
         let z := fun i => ⟪x i,fourth0143Slope x r⟫
         z 1 ≤ z 4 → z 0 ≤ z 2 ∧ z 1 ≤ z 2 ∧ z 2 < z 3 ∧ z 3 < z 4 ∧
