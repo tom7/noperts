@@ -3617,6 +3617,55 @@ theorem Chamber29Remaining.lowP0_effectiveCritical_obstruction (N : NF29 x)
       _ = _ := by rw [div_mul_cancel₀ _ hk.ne']
   nlinarith only [hcut,heq,mul_pos hk (sub_pos.mpr hyr)]
 
+/-- Saturation cannot occur in the open facing interval or on the
+14 depth tie. At least one of the three upper facing walls is active. -/
+theorem Chamber29Remaining.lowP0_axial_saturation_walls (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hf : Fourth0143LowerFacings N)
+    (r : ℝ) (hlr : fourth0143LowerSlope N ≤ r)
+    (h1 : r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0)
+    (h3 : r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤ (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (h4 : r*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2)
+    (heq : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+        (r-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0) :
+    ⟪x 4,x 4-x 6⟫ < ⟪x 1,x 4-x 6⟫ ∧
+      (r*(N.a0+N.s*N.h0) = (1-N.s)*N.h0 ∨
+        r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t = (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ∨
+        r*(-(N.b2+N.t*N.h2)) = N.t*N.h2) := by
+  let l := fourth0143LowerSlope N
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let k := N.t*(N.h0-1)+p
+  change k*(r-l) = l*N.b0 at heq
+  obtain ⟨hl,_⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
+  have hb := h.1.2.1
+  have hrl : l < r := by
+    refine lt_of_le_of_ne hlr ?_
+    intro he
+    rw [← he,sub_self,mul_zero] at heq
+    exact (mul_pos hl hb).ne' heq.symm
+  have hpos : 0 < k := pos_of_mul_pos_left (heq ▸ mul_pos hl hb)
+    (sub_nonneg.mpr hlr)
+  constructor
+  · have hle := (h.lowP0_lowerSlope_depth N hc hs hp hf).2.1
+    refine lt_of_le_of_ne hle ?_
+    intro htie
+    have ht := (h.lowP0_axialClosed_gram_bounds N hc hs hp hf r hlr h1 h3 h4).2.2.2.2 htie.symm
+    nlinarith only [ht,heq,mul_pos (sub_pos.mpr hp) (sub_pos.mpr hrl)]
+  · have hr : r = l*(1+N.b0/k) := by
+      apply mul_left_cancel₀ hpos.ne'
+      have hd : k*(N.b0/k) = N.b0 := by rw [mul_comm,div_mul_cancel₀ _ hpos.ne']
+      nlinarith only [heq,congrArg (fun z : ℝ => l*z) hd]
+    have hwall := h.lowP0_effectiveCritical_obstruction N hc hs hp hf
+    change (1-N.s)*N.h0 ≤ (l*(1+N.b0/k))*(N.a0+N.s*N.h0) ∨
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ≤ (l*(1+N.b0/k))*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ∨
+      N.t*N.h2 ≤ (l*(1+N.b0/k))*(-(N.b2+N.t*N.h2)) at hwall
+    rw [← hr] at hwall
+    rcases hwall with hw | hw | hw
+    · exact Or.inl (le_antisymm h1 hw)
+    · exact Or.inr (Or.inl (le_antisymm h3 hw))
+    · exact Or.inr (Or.inr (le_antisymm h4 hw))
+
 /-- On the 14 depth tie the relative fifth-edge length is confined by
 positive definiteness and the two fifth-edge depth comparisons. -/
 def Fourth0143TieFifthBand (N : NF29 x) : Prop :=
@@ -3991,7 +4040,10 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
               (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)^2*
                 ⟪w,w⟫*(⟪v,v⟫+r^2*⟪u,u⟫) ∧
             (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
-              (1-N.s)*⟪w,w⟫ ≤ N.s*((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫)) ∧
+              (1-N.s)*⟪w,w⟫ ≤ N.s*((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫ ∧
+            z 4 < z 1 ∧ (r*(N.a0+N.s*N.h0) = (1-N.s)*N.h0 ∨
+              r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t = (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ∨
+              r*(-(N.b2+N.t*N.h2)) = N.t*N.h2))) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
