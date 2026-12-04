@@ -1291,17 +1291,20 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
                 (hCh.lowP0_lowerSlope_depth M hc hs hp hf).2,
                 hCh.lowP0_lowerSlope_metric_bound M hc hs hstrip hp hf,
                 hCh.lowP0_tie_fifth_band M hc hs hp hf,
-                (fun r hl h1 h3 h4 => by
-                  obtain ⟨hg,hd,hskew,hcut,htie⟩ :=
-                    hCh.lowP0_axialClosed_gram_bounds M hc hs hp hf r hl h1 h3 h4
-                  exact ⟨hg,hd,hskew,hcut,htie,
-                    fun he => by
-                      obtain ⟨ha,hb,hdepth,hfifth,hlo,hhi⟩ :=
-                        hCh.lowP0_axial_saturation M hc hs hp hf r hl h1 h3 h4 he
-                      obtain ⟨h14,hw⟩ :=
-                        hCh.lowP0_axial_saturation_walls M hc hs hp hf r hl h1 h3 h4 he
-                      exact ⟨ha,hb,hdepth,hfifth,hlo,hhi,h14,hw,
-                        hCh.lowP0_axial_saturation_strip M hc hs hp hf hstrip r hl h1 h3 h4 he⟩⟩),
+                (fun r ⟨hl,hu⟩ => by
+                  obtain ⟨h1,h3,h4⟩ := (Minimality.H29.fourth0143_le_upperSlope_iff M hf r hl).mp hu
+                  exact hCh.lowP0_axialClosed_gram_bounds M hc hs hp hf r hl h1 h3 h4),
+                (fun he => by
+                  let r := Minimality.H29.fourth0143UpperSlope M
+                  have hl : Minimality.H29.fourth0143LowerSlope M ≤ r :=
+                    (Minimality.H29.fourth0143_lowerSlope_lt_upperSlope M hf).le
+                  obtain ⟨h1,h3,h4⟩ := (Minimality.H29.fourth0143_le_upperSlope_iff M hf r hl).mp le_rfl
+                  obtain ⟨ha,hb,hdepth,hfifth,hlo,hhi⟩ :=
+                    hCh.lowP0_axial_saturation M hc hs hp hf r hl h1 h3 h4 he
+                  obtain ⟨h14,hw⟩ :=
+                    hCh.lowP0_axial_saturation_walls M hc hs hp hf r hl h1 h3 h4 he
+                  exact ⟨ha,hb,hdepth,hfifth,hlo,hhi,h14,hw,
+                    hCh.lowP0_axial_saturation_strip M hc hs hp hf hstrip r hl h1 h3 h4 he⟩),
                 hCh.lowP0_effectiveCritical_obstruction M hc hs hp hf⟩)⟩
             exact fun hg => hCh.not_chamber0143WidePair M
               (hCh.chamber0143WidePair_of_criticalFacings M hc hs hg)

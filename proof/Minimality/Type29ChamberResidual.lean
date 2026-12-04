@@ -3099,6 +3099,73 @@ def Fourth0143LowerFacings (N : NF29 x) : Prop :=
     l*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t < (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ∧
     l*(-(N.b2+N.t*N.h2)) < N.t*N.h2
 
+/-- A facing that is strict at the lower slope can bound the upper
+endpoint only when its slope coefficient is positive. -/
+noncomputable def fourth0143FacingCap (r a b : ℝ) : ℝ :=
+  if 0 < a then min r (b/a) else r
+
+private theorem le_fourth0143FacingCap_iff {l r a b y : ℝ}
+    (hl : l*a < b) (hy : l ≤ y) :
+    y ≤ fourth0143FacingCap r a b ↔ y ≤ r ∧ y*a ≤ b := by
+  by_cases ha : 0 < a
+  · simp [fourth0143FacingCap,ha,le_min_iff,le_div_iff₀ ha]
+  · simp only [fourth0143FacingCap,if_neg ha]
+    exact ⟨fun h => ⟨h,((mul_le_mul_of_nonpos_right hy (le_of_not_gt ha))).trans hl.le⟩,
+      fun h => h.1⟩
+
+/-- The upper endpoint of the closed low-P0 0143 facing interval.
+The 035 facing gives a finite bound in every normal form. -/
+noncomputable def fourth0143UpperSlope (N : NF29 x) : ℝ :=
+  let r035 := ((1-N.s)*(1-N.b0-N.h0)-N.t*N.a0) /
+    NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  fourth0143FacingCap (fourth0143FacingCap r035 (N.a0+N.s*N.h0) ((1-N.s)*N.h0))
+    (-(N.b2+N.t*N.h2)) (N.t*N.h2)
+
+theorem fourth0143_le_upperSlope_iff (N : NF29 x) (hf : Fourth0143LowerFacings N)
+    (r : ℝ) (hl : fourth0143LowerSlope N ≤ r) :
+    r ≤ fourth0143UpperSlope N ↔
+      r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0 ∧
+      r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤ (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ∧
+      r*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2 := by
+  unfold fourth0143UpperSlope
+  rw [le_fourth0143FacingCap_iff hf.2.2 hl,le_fourth0143FacingCap_iff hf.1 hl,
+    le_div_iff₀ (show 0 < NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t from N.d035)]
+  exact ⟨fun h => ⟨h.1.2,h.1.1,h.2⟩,fun h => ⟨⟨h.2.1,h.1⟩,h.2.2⟩⟩
+
+theorem fourth0143_lowerSlope_lt_upperSlope (N : NF29 x)
+    (hf : Fourth0143LowerFacings N) :
+    fourth0143LowerSlope N < fourth0143UpperSlope N := by
+  have aux {l r a b : ℝ} (hr : l < r) (hab : l*a < b) :
+      l < fourth0143FacingCap r a b := by
+    by_cases ha : 0 < a
+    · simpa [fourth0143FacingCap,ha,lt_min_iff,lt_div_iff₀ ha] using And.intro hr hab
+    · simpa [fourth0143FacingCap,ha] using hr
+  exact aux (aux ((lt_div_iff₀ N.d035).mpr hf.2.1) hf.1) hf.2.2
+
+/-- Any facing equality within the interval occurs at its upper
+endpoint. This also covers intersections of the facing walls. -/
+theorem fourth0143_eq_upperSlope_of_wall (N : NF29 x) (hf : Fourth0143LowerFacings N)
+    (r : ℝ) (hr : r ∈ Set.Icc (fourth0143LowerSlope N) (fourth0143UpperSlope N))
+    (hw : r*(N.a0+N.s*N.h0) = (1-N.s)*N.h0 ∨
+      r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t = (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ∨
+      r*(-(N.b2+N.t*N.h2)) = N.t*N.h2) :
+    r = fourth0143UpperSlope N := by
+  have hU := (fourth0143_le_upperSlope_iff N hf _ (hr.1.trans hr.2)).mp le_rfl
+  have aux {a b : ℝ} (hlo : fourth0143LowerSlope N*a < b)
+      (he : r*a = b) (hhi : fourth0143UpperSlope N*a ≤ b) :
+      fourth0143UpperSlope N ≤ r := by
+    have ha : 0 < a := by
+      by_contra! h
+      apply (not_le_of_gt hlo)
+      rw [← he]
+      exact mul_le_mul_of_nonpos_right hr.1 h
+    exact le_of_mul_le_mul_right (hhi.trans_eq he.symm) ha
+  apply le_antisymm hr.2
+  rcases hw with hw | hw | hw
+  · exact aux hf.1 hw hU.1
+  · exact aux hf.2.1 hw hU.2.1
+  · exact aux hf.2.2 hw hU.2.2
+
 private theorem Chamber29Remaining.lowP0_lowerSlope_view (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N) :
@@ -4117,16 +4184,14 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
   -fourth0143LowerSlope N*⟪u,x 1-x 4⟫ ≤ z 1-z 4 ∧
     (z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪u,v⟫ = 0 ∧ ⟪u,w⟫ = 0)) ∧
     Fourth0143CouplingBound N ∧ (z 1 = z 4 → Fourth0143TieFifthBand N) ∧
-    (∀ r, fourth0143LowerSlope N ≤ r →
-      r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0 →
-      r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤ (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 →
-      r*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2 →
+    (∀ r ∈ Set.Icc (fourth0143LowerSlope N) (fourth0143UpperSlope N),
         Fourth0143AxialGramBand N r ∧ Fourth0143AxialDepthBand N r ∧ Fourth0143AxialSkewBound N r ∧
         (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
           (r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0 ∧
         (z 1 = z 4 →
-          N.t*N.h0*(r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0) ∧
-        ((N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+          N.t*N.h0*(r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0)) ∧
+    (let r := fourth0143UpperSlope N
+     (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
             (r-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0 →
           ⟪u,v⟫ = 0 ∧ ⟪v,v⟫ = fourth0143LowerSlope N*⟪u,u⟫ ∧
             ⟪x 1-x 4,v⟫+r*⟪u,x 1-x 4⟫ = r*⟪u,u⟫-⟪v,v⟫ ∧
@@ -4144,7 +4209,7 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
             (N.D234 ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t →
               (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-N.D234)*N.b0 ≤
                 (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
-                  (N.b0-N.b2+N.t*(N.h0-N.h2))))) ∧
+                  (N.b0-N.b2+N.t*(N.h0-N.h2)))) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
