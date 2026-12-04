@@ -1289,6 +1289,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
               (fun hp hf => ⟨(hCh.lowP0_lowerSlope_depth M hc hs hp hf).1,
                 (hCh.lowP0_lowerSlope_depth M hc hs hp hf).2,
                 hCh.lowP0_lowerSlope_metric_bound M hc hs hstrip hp hf,
+                hCh.lowP0_tie_fifth_band M hc hs hp hf,
                 hCh.lowP0_axialClosed_gram_bounds M hc hs hp hf,
                 hCh.lowP0_effectiveCritical_obstruction M hc hs hp hf⟩)⟩
             exact fun hg => hCh.not_chamber0143WidePair M

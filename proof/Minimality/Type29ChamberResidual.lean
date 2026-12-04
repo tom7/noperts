@@ -3449,6 +3449,81 @@ theorem Chamber29Remaining.lowP0_effectiveCritical_obstruction (N : NF29 x)
       _ = _ := by rw [div_mul_cancel₀ _ hk.ne']
   nlinarith only [hcut,heq,mul_pos hk (sub_pos.mpr hyr)]
 
+/-- On the 14 depth tie the relative fifth-edge length is confined by
+positive definiteness and the two fifth-edge depth comparisons. -/
+def Fourth0143TieFifthBand (N : NF29 x) : Prop :=
+  let v := x 4-x 6
+  let w := x 5-x 6
+  let B := ⟪v,v⟫
+  let C := ⟪w,w⟫
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let S := N.s+N.t-1
+  N.t*⟪v,w⟫ = -(1-N.t)*B ∧
+    (1-N.t)^2*B < N.t^2*C ∧
+    (1-N.s)*N.t*C ≤ N.s*(1-N.t)*B ∧
+    N.t^2*(N.t-p)*C ≤ (1-N.t)*((1-N.t)*(N.t-p)+S*(N.t*N.h0+N.b0))*B
+
+theorem Chamber29Remaining.lowP0_tie_fifth_band (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hf : Fourth0143LowerFacings N)
+    (htie : ⟪x 1,x 4-x 6⟫ = ⟪x 4,x 4-x 6⟫) :
+    Fourth0143TieFifthBand N := by
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let w := x 5-x 6
+  let e := x 1-x 4
+  let B := ⟪v,v⟫
+  let C := ⟪w,w⟫
+  let W := ⟪v,w⟫
+  let S := N.s+N.t-1
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hev : ⟪e,v⟫ = 0 := by rw [inner_sub_left,htie,sub_self]
+  have hvec : S • e = (1-N.t) • v+N.t • w := by
+    dsimp [S,e,v,w]
+    nf29_vec N
+  have hv := congrArg (fun y : ℝ³ => ⟪v,y⟫) hvec
+  have hve : ⟪v,e⟫ = 0 := by rw [real_inner_comm,hev]
+  simp only [inner_add_right,real_inner_smul_right,hve,mul_zero] at hv
+  change 0 = (1-N.t)*B+N.t*W at hv
+  have hW : N.t*W = -(1-N.t)*B := by linarith only [hv]
+  have hw := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec
+  simp only [inner_add_left,real_inner_smul_left] at hw
+  change S*⟪e,w⟫ = (1-N.t)*W+N.t*C at hw
+  have he := congrArg (fun y : ℝ³ => ⟪e,y⟫) hvec
+  simp only [inner_add_right,real_inner_smul_right,hev,mul_zero,zero_add] at he
+  have hen : 0 < ⟪e,e⟫ := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hpd : (1-N.t)^2*B < N.t^2*C := by
+    have hpos := mul_pos hS (mul_pos hS hen)
+    nlinarith only [hpos,congrArg (fun z : ℝ => N.t*z) hw,
+      congrArg (fun z : ℝ => S*z) he,congrArg (fun z : ℝ => (1-N.t)*z) hW]
+  have hu := (h.lowP0_lowerSlope_depth N hc hs hp hf).2.2 htie
+  obtain ⟨hk,_,_,_,_,_,_,_,_,_,_,_,h0153,_⟩ := h
+  have h01 := (h0153 hk.1 hc).1.1
+  have h15 := (h0153 hk.1 hc).1.2.2
+  have hvec15 : S • (x 5-x 1) = (N.s-1) • w-N.s • v := by
+    dsimp [S,w,v]
+    nf29_vec N
+  have he15 := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec15
+  simp only [inner_sub_left,real_inner_smul_left] at he15
+  have hup : (1-N.s)*N.t*C ≤ N.s*(1-N.t)*B := by
+    nlinarith only [mul_nonneg (mul_pos N.ht hS).le (sub_nonneg.mpr h15),
+      congrArg (fun z : ℝ => N.t*z) he15,congrArg (fun z : ℝ => N.s*z) hW]
+  have hvec01 : N.t • (x 0-x 1) =
+      (N.t*N.h0) • (u-v)-N.b0 • v+(p-N.t) • e := by
+    dsimp [p,u,v,e,NF29.P0_sp]
+    nf29_vec N
+  have he01 := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec01
+  simp only [inner_add_left,inner_sub_left,real_inner_smul_left,
+    show ⟪u,w⟫ = 0 from hu.2,zero_sub] at he01
+  have hrow : 0 ≤ -(N.t*N.h0+N.b0)*W+(p-N.t)*⟪e,w⟫ := by
+    nlinarith only [he01,mul_nonneg N.ht.le (sub_nonneg.mpr h01)]
+  refine ⟨hW,hpd,hup,?_⟩
+  nlinarith only [mul_nonneg (mul_pos N.ht hS).le hrow,
+    congrArg (fun z : ℝ => N.t*(p-N.t)*z) hw,
+    congrArg (fun z : ℝ => (S*(N.t*N.h0+N.b0)-(p-N.t)*(1-N.t))*z) hW]
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
@@ -3490,7 +3565,7 @@ def Hole29Remaining (N : NF29 x) : Prop :=
         let z := fun i => ⟪x i,v⟫;
         -fourth0143LowerSlope N*⟪u,x 1-x 4⟫ ≤ z 1-z 4 ∧
           (z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪u,v⟫ = 0 ∧ ⟪u,w⟫ = 0)) ∧
-          Fourth0143CouplingBound N ∧
+          Fourth0143CouplingBound N ∧ (z 1 = z 4 → Fourth0143TieFifthBand N) ∧
           (∀ r, fourth0143LowerSlope N ≤ r →
             r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0 →
             r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤ (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 →
