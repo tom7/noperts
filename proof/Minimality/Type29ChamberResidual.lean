@@ -3183,11 +3183,10 @@ def Fourth0143AxialGramBand (N : NF29 x) (r : ℝ) : Prop :=
     N.t*(N.h0-1)*(r*(U-A)-(B-A)) ≤ N.b0*(B+r*A) ∧
     0 < B+r*A
 
-theorem Chamber29Remaining.lowP0_axialSlope_gram_band (N : NF29 x)
+private theorem Chamber29Remaining.fourth0143_gram_band_of_view (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
-    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
-    (r : ℝ) (hlr : fourth0143LowerSlope N ≤ r) (hw : r*(1-N.t) ≤ N.t)
-    (h1 : r*(N.a0+N.s*N.h0) < (1-N.s)*N.h0) :
+    (r : ℝ) (hr : 0 < r)
+    (hq : fourth0143Slope x r ∈ closure (fifthBackupViews N .rim0143)) :
     Fourth0143AxialGramBand N r := by
   let F := s0x_fac29 N.facets
   let u := x 3-x 6
@@ -3201,7 +3200,6 @@ theorem Chamber29Remaining.lowP0_axialSlope_gram_band (N : NF29 x)
   let U := ⟪u,u⟫
   have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
   have hn := notLex_of_holeR23 N h23
-  obtain ⟨hr,hq⟩ := h.lowP0_axialSlope_view N hc hs hp r hlr hw h1
   have h43 := fifthBackupRows_of_not_lexAny N .rim0143 hn hq (3 : Fin 4)
   have h03 := fifthBackupRows_of_not_lexAny N .rim0143 hn hq (1 : Fin 4)
   have h41 := fifthBackupRows_of_not_lexAny N .rim0143 hn hq (2 : Fin 4)
@@ -3262,6 +3260,76 @@ theorem Chamber29Remaining.lowP0_axialSlope_gram_band (N : NF29 x)
     exact mul_pos_of_neg_of_neg (neg_neg_of_pos hr) h5u
   simp only [hqzero,inner_zero_right,lt_self_iff_false] at hpos
 
+/-- The 015 endpoint is admitted by taking limits within the axial interval. -/
+private theorem Chamber29Remaining.lowP0_axialClosed_view (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hl1 : fourth0143LowerSlope N*(N.a0+N.s*N.h0) < (1-N.s)*N.h0)
+    (r : ℝ) (hlr : fourth0143LowerSlope N ≤ r) (hw : r*(1-N.t) ≤ N.t)
+    (h1 : r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0) :
+    0 < r ∧ fourth0143Slope x r ∈ closure (fifthBackupViews N .rim0143) := by
+  let l := fourth0143LowerSlope N
+  have hlw : l*(1-N.t) ≤ N.t :=
+    (mul_le_mul_of_nonneg_right hlr (sub_pos.mpr hc.1).le).trans hw
+  obtain ⟨hl,hlview⟩ := h.lowP0_lowerSlope_view N hc hs hp hlw hl1
+  refine ⟨hl.trans_le hlr,?_⟩
+  rcases hlr.eq_or_lt with he | ht
+  · exact he ▸ hlview
+  have hcont : Continuous (fourth0143Slope x) := by
+    unfold fourth0143Slope
+    fun_prop
+  have hclosed : IsClosed ((fourth0143Slope x) ⁻¹' closure (fifthBackupViews N .rim0143)) :=
+    isClosed_closure.preimage hcont
+  have hsub : Set.Ico l r ⊆ (fourth0143Slope x) ⁻¹' closure (fifthBackupViews N .rim0143) := by
+    intro y hy
+    obtain ⟨hly,hyr⟩ := hy
+    have hyw := (mul_le_mul_of_nonneg_right hyr.le (sub_pos.mpr hc.1).le).trans hw
+    have hy1 : y*(N.a0+N.s*N.h0) < (1-N.s)*N.h0 := by
+      by_cases hc1 : 0 < N.a0+N.s*N.h0
+      · exact (mul_lt_mul_of_pos_right hyr hc1).trans_le h1
+      · exact (mul_le_mul_of_nonpos_right hly (le_of_not_gt hc1)).trans_lt hl1
+    exact (h.lowP0_axialSlope_view N hc hs hp y hly hyw hy1).2
+  apply closure_minimal hsub hclosed
+  rw [closure_Ico ht.ne]
+  exact ⟨ht.le,le_rfl⟩
+
+/-- Eliminating the third-edge squared length between the lower and upper
+Gram rows bounds the fourth-edge coupling by the unused slope separation. -/
+def Fourth0143AxialSkewBound (N : NF29 x) (r : ℝ) : Prop :=
+  let l := fourth0143LowerSlope N
+  let k := N.t*(N.h0-1)
+  let A := ⟪x 3-x 6,x 4-x 6⟫
+  let B := ⟪x 4-x 6,x 4-x 6⟫
+  (k*(r-l)+l*N.b0*r)*(-A) ≤ (l*N.b0-k*(r-l))*B
+
+theorem Chamber29Remaining.lowP0_axialClosed_gram_bounds (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hl1 : fourth0143LowerSlope N*(N.a0+N.s*N.h0) < (1-N.s)*N.h0)
+    (r : ℝ) (hlr : fourth0143LowerSlope N ≤ r) (hw : r*(1-N.t) ≤ N.t)
+    (h1 : r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0) :
+    Fourth0143AxialGramBand N r ∧ Fourth0143AxialSkewBound N r := by
+  let l := fourth0143LowerSlope N
+  let k := N.t*(N.h0-1)
+  let A := ⟪x 3-x 6,x 4-x 6⟫
+  let B := ⟪x 4-x 6,x 4-x 6⟫
+  let U := ⟪x 3-x 6,x 3-x 6⟫
+  obtain ⟨hr,hview⟩ := h.lowP0_axialClosed_view N hc hs hp hl1 r hlr hw h1
+  have hband := h.fourth0143_gram_band_of_view N hc hs r hr hview
+  refine ⟨hband,?_⟩
+  have hlw : l*(1-N.t) ≤ N.t :=
+    (mul_le_mul_of_nonneg_right hlr (sub_pos.mpr hc.1).le).trans hw
+  obtain ⟨hl,hlview⟩ := h.lowP0_lowerSlope_view N hc hs hp hlw hl1
+  have hlo := (h.fourth0143_gram_band_of_view N hc hs l hl hlview).1
+  have hhi := hband.2.1
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hk : 0 < k := mul_pos N.ht (sub_pos.mpr (hh2.trans hh20))
+  change B-A ≤ l*(U-A) at hlo
+  change k*(r*(U-A)-(B-A)) ≤ N.b0*(B+r*A) at hhi
+  change (k*(r-l)+l*N.b0*r)*(-A) ≤ (l*N.b0-k*(r-l))*B
+  nlinarith only [mul_le_mul_of_nonneg_left hlo (mul_pos hk hr).le,
+    mul_le_mul_of_nonneg_left hhi hl.le]
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
@@ -3306,6 +3374,7 @@ def Hole29Remaining (N : NF29 x) : Prop :=
           (z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪u,v⟫ = 0 ∧ ⟪u,w⟫ = 0)) ∧
           Fourth0143CouplingBound N ∧
           (∀ r, fourth0143LowerSlope N ≤ r → r*(1-N.t) ≤ N.t →
-            r*(N.a0+N.s*N.h0) < (1-N.s)*N.h0 → Fourth0143AxialGramBand N r)))
+            r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0 →
+              Fourth0143AxialGramBand N r ∧ Fourth0143AxialSkewBound N r)))
 
 end Minimality.H29
