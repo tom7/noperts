@@ -3418,7 +3418,10 @@ theorem Chamber29Remaining.lowP0_axial_saturation (N : NF29 x)
       ⟪w,v⟫+r*⟪u,w⟫ = r*⟪u,u⟫-⟪v,v⟫ ∧
       (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
         (⟪x 5-x 6,v⟫+r*⟪u,x 5-x 6⟫) =
-        -((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫ := by
+        -((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫ ∧
+      ((1-N.t)*(-N.a0)-N.s*N.b0)^2*⟪v,v⟫^2 <
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)^2*
+          ⟪x 5-x 6,x 5-x 6⟫*(⟪v,v⟫+r^2*⟪u,u⟫) := by
   let l := fourth0143LowerSlope N
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let k := N.t*(N.h0-1)
@@ -3433,7 +3436,8 @@ theorem Chamber29Remaining.lowP0_axial_saturation (N : NF29 x)
   let X5 := (1-N.t)*(-N.a0)-N.s*N.b0
   let g := N.s+N.t-1
   change A = 0 ∧ B = l*U ∧ D = r*U-B ∧
-    (k+p)*(⟪f,v⟫+r*⟪u,f⟫) = -X5*B
+    (k+p)*(⟪f,v⟫+r*⟪u,f⟫) = -X5*B ∧
+    X5^2*B^2 < (k+p)^2*⟪f,f⟫*(B+r^2*U)
   change (k+p)*(r-l) = l*N.b0 at heq
   obtain ⟨hl,hlview⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
   have hr := hl.trans_le hlr
@@ -3471,7 +3475,6 @@ theorem Chamber29Remaining.lowP0_axial_saturation (N : NF29 x)
       (le_of_mul_le_mul_left ?_ (sub_pos.mpr hp))
     · linarith only [hd2,hH]
     · linarith only [hd1,hH]
-  refine ⟨hA,hB,hD,?_⟩
   have hvw : g • w = (1-N.t) • v+N.t • f := by
     dsimp [g,w,v,f]
     nf29_vec N
@@ -3485,10 +3488,63 @@ theorem Chamber29Remaining.lowP0_axial_saturation (N : NF29 x)
   have es : g*N.b0-(1-N.t)*(k+p) = -N.t*X5 := by
     dsimp [g,k,p,X5,NF29.P0_sp]
     ring
-  apply mul_left_cancel₀ N.ht.ne'
-  nlinarith only [congrArg (fun y : ℝ => (k+p)*y) ew,
-    congrArg (fun y : ℝ => g*y) (show (k+p)*D = N.b0*B by rw [hD]; exact hH),
-    congrArg (fun y : ℝ => y*B) es]
+  have hFifth : (k+p)*(⟪f,v⟫+r*⟪u,f⟫) = -X5*B := by
+    apply mul_left_cancel₀ N.ht.ne'
+    nlinarith only [congrArg (fun y : ℝ => (k+p)*y) ew,
+      congrArg (fun y : ℝ => g*y) (show (k+p)*D = N.b0*B by rw [hD]; exact hH),
+      congrArg (fun y : ℝ => y*B) es]
+  refine ⟨hA,hB,hD,hFifth,?_⟩
+  let q := v+r • u
+  let F := s0x_fac29 N.facets
+  have hnu : ⟪F.N 7,u⟫ = 0 := by
+    dsimp [u]
+    rw [← F.hN,F.zero 7 3 (by decide),F.zero 7 6 (by decide),sub_self]
+  have hnv : ⟪F.N 7,v⟫ = 0 := by
+    dsimp [v]
+    rw [← F.hN,F.zero 7 4 (by decide),F.zero 7 6 (by decide),sub_self]
+  have hnf : ⟪F.N 7,f⟫ < 0 := by
+    dsimp [f]
+    rw [← F.hN,F.zero 7 6 (by decide),sub_zero]
+    exact F.neg 7 5 (by decide)
+  have hnq : ⟪F.N 7,q⟫ = 0 := by
+    simp [q,inner_add_right,real_inner_smul_right,hnu,hnv]
+  have hq : q ≠ 0 := by
+    intro hz
+    have hqv : ⟪q,v⟫ = B := by
+      simp [q,inner_add_left,real_inner_smul_left,show ⟪u,v⟫ = 0 from hA,B]
+    rw [hz,inner_zero_left] at hqv
+    exact (real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide))) :
+      0 < B).ne' hqv.symm
+  have hprod : |⟪f,q⟫| < ‖f‖*‖q‖ := by
+    have hne (a : ℝ) (ha : a ≠ 0) : a • f ≠ ‖f‖ • q := by
+      intro hh
+      have e := congrArg (fun y : ℝ³ => ⟪F.N 7,y⟫) hh
+      simp only [real_inner_smul_right,hnq,mul_zero] at e
+      exact (mul_ne_zero ha hnf.ne) e
+    apply abs_lt.mpr
+    constructor
+    · have hlt := (inner_lt_norm_mul_iff_real (x := -f) (y := q)).mpr (by
+        intro hh
+        apply hne (-‖q‖) (neg_ne_zero.mpr (norm_ne_zero_iff.mpr hq))
+        simpa only [smul_neg,neg_smul,norm_neg] using hh)
+      rw [inner_neg_left,norm_neg] at hlt
+      linarith only [hlt]
+    · exact (inner_lt_norm_mul_iff_real (x := f) (y := q)).mpr
+        (hne ‖q‖ (norm_ne_zero_iff.mpr hq))
+  have hsq := (sq_lt_sq.mpr (by
+    rw [abs_of_nonneg (mul_nonneg (norm_nonneg f) (norm_nonneg q))]
+    exact hprod) : ⟪f,q⟫ ^ 2 < (‖f‖*‖q‖)^2)
+  have hq2 : ‖q‖^2 = B+r^2*U := by
+    rw [← real_inner_self_eq_norm_sq]
+    simp only [q,inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right,
+      show ⟪v,u⟫ = 0 by rw [real_inner_comm]; exact hA,
+      show ⟪u,v⟫ = 0 from hA,mul_zero,zero_add,add_zero,B,U]
+    ring
+  have hfq : ⟪f,q⟫ = ⟪f,v⟫+r*⟪u,f⟫ := by
+    rw [show q = v+r • u from rfl,inner_add_right,real_inner_smul_right,real_inner_comm f u]
+  rw [mul_pow,hq2,← real_inner_self_eq_norm_sq,hfq] at hsq
+  have he := congrArg (fun y : ℝ => y^2) hFifth
+  nlinarith only [mul_lt_mul_of_pos_left hsq (pow_pos hkp 2),he]
 
 /-- At the effective critical slope, at least one facing must already
 have reached its wall. This states the shape-only cut without a slope quantifier. -/
@@ -3910,7 +3966,10 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
           ⟪u,v⟫ = 0 ∧ ⟪v,v⟫ = fourth0143LowerSlope N*⟪u,u⟫ ∧
             ⟪x 1-x 4,v⟫+r*⟪u,x 1-x 4⟫ = r*⟪u,u⟫-⟪v,v⟫ ∧
             (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
-              (⟪w,v⟫+r*⟪u,w⟫) = -((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫)) ∧
+              (⟪w,v⟫+r*⟪u,w⟫) = -((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫ ∧
+            ((1-N.t)*(-N.a0)-N.s*N.b0)^2*⟪v,v⟫^2 <
+              (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)^2*
+                ⟪w,w⟫*(⟪v,v⟫+r^2*⟪u,u⟫))) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
