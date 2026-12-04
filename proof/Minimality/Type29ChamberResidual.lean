@@ -2514,6 +2514,53 @@ theorem Chamber29Remaining.below_walls_sparse_bounds (N : NF29 x)
     nlinarith only [mul_lt_mul_of_pos_right hineq N.ht,N.hb2]
   · simpa only [mul_comm N.t (-N.a0)] using hD.trans (mul_lt_mul_of_pos_left hdel N.ht)
 
+/-- The two edge directions bound the first height between explicit
+linear functions of the second. The fourth and fifth 023 facings
+bound the width by a multiple of the cap excess s+t-1. -/
+def FourthFifthHeightBand (N : NF29 x) : Prop :=
+    let X5 := (1-N.t)*(-N.a0)-N.s*N.b0
+    let Y5 := (1-N.t)*(-N.a2)-N.s*N.b2
+    let Y4 := N.t*(-N.a2)-(1-N.s)*N.b2
+    let E := (N.h0-1)*Y5-(N.h2-1)*X5
+    0 < Y5 ∧ 0 < Y4 ∧ N.h0*Y5 < N.h2*X5 ∧ 0 < E ∧
+      E*Y4 < (N.s+N.t-1)*N.D02*(N.h2-1)
+
+theorem Chamber29Remaining.double_negative_height_band (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1) :
+    FourthFifthHeightBand N := by
+  let X5 := (1-N.t)*(-N.a0)-N.s*N.b0
+  let Y5 := (1-N.t)*(-N.a2)-N.s*N.b2
+  let X4 := N.t*(-N.a0)-(1-N.s)*N.b0
+  let Y4 := N.t*(-N.a2)-(1-N.s)*N.b2
+  have hY5 : 0 < Y5 :=
+    sub_pos.mpr ((mul_neg_of_pos_of_neg N.hs N.hb2).trans
+      (mul_pos (sub_pos.mpr hc.1) (neg_pos.mpr h.1.1)))
+  have hY4 : 0 < Y4 :=
+    sub_pos.mpr ((mul_neg_of_pos_of_neg (sub_pos.mpr hs) N.hb2).trans
+      (mul_pos N.ht (neg_pos.mpr h.1.1)))
+  have h012 : N.h0*Y5-N.h2*X5 = N.s*N.P5-(1-N.t)*N.P4 := by
+    dsimp [X5,Y5,NF29.P4,NF29.P5]
+    ring
+  have h023 : (N.h2-1)*X5-(N.h0-1)*Y5 = N.s*N.dG4-(1-N.t)*N.dG := by
+    dsimp [X5,Y5,NF29.dG,NF29.dG4]
+    ring
+  have h023' : (N.h2-1)*X4-(N.h0-1)*Y4 = (1-N.s)*N.dG4-N.t*N.dG := by
+    dsimp [X4,Y4,NF29.dG,NF29.dG4]
+    ring
+  have hfour := fourthEdge_012_forward_of_0153 N hc hs
+  have hback := Chamber29Remaining.fourthEdge_023_negative N h hs hfour
+  have hsub : (N.h0-1)*Y4 < (N.h2-1)*X4 := by
+    linarith only [h023',sub_pos.mpr hback]
+  have hdet : X4*Y5-X5*Y4 = (N.s+N.t-1)*N.D02 := by
+    dsimp [X4,Y4,X5,Y5,NF29.D02]
+    ring
+  refine ⟨hY5,hY4,by linarith only [h012,sub_neg.mpr hc.2.1],
+    by linarith only [h023,sub_neg.mpr hc.2.2],?_⟩
+  change ((N.h0-1)*Y5-(N.h2-1)*X5)*Y4 <
+    (N.s+N.t-1)*N.D02*(N.h2-1)
+  nlinarith only [mul_lt_mul_of_pos_right hsub hY5,
+    congrArg (fun z : ℝ => z*(N.h2-1)) hdet]
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
@@ -2521,7 +2568,7 @@ def Hole29Remaining (N : NF29 x) : Prop :=
     (∀ i : Fin 9, ¬ (admissibleViews (univ.image x) ((s0x_S29 i).image x)).Nonempty) ∧
     ¬ Chamber0143WidePair N ∧
     (ChamberFifth0153 N → N.s < 1 → ¬ Chamber0143CriticalFacings N ∧
-      ¬ Chamber0143ThirdCriticalFacings N ∧
+      ¬ Chamber0143ThirdCriticalFacings N ∧ FourthFifthHeightBand N ∧
       (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t →
         N.h0*N.D234+(N.s+N.t-1)*N.P5 < N.t*(N.h2+N.V)) ∧
       (∀ r, Chamber02143UpperRay N r →
