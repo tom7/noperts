@@ -1288,7 +1288,8 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
               hd, hstrip, hCh.fourth0143_wall_depth M hc hs,
               (fun hp hw h1 => ⟨(hCh.lowP0_lowerSlope_depth M hc hs hp hw h1).1,
                 (hCh.lowP0_lowerSlope_depth M hc hs hp hw h1).2,
-                hCh.lowP0_lowerSlope_metric_bound M hc hs hstrip hp hw h1⟩)⟩
+                hCh.lowP0_lowerSlope_metric_bound M hc hs hstrip hp hw h1,
+                hCh.lowP0_lowerSlope_gram_band M hc hs hp hw h1⟩)⟩
             exact fun hg => hCh.not_chamber0143WidePair M
               (hCh.chamber0143WidePair_of_criticalFacings M hc hs hg)
         · -- some face angle at vertex 6 is acute: the SAT route (`NF29.isRupert_K1_offOB6`)
