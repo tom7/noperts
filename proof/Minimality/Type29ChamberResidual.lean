@@ -1467,25 +1467,14 @@ private theorem fourth0143_slope_forms (N : NF29 x) (r : ℝ) :
 noncomputable def fourth0143Slope (x : Fin 7 → ℝ³) (r : ℝ) : ℝ³ :=
   -r • (x 3-x 6)-(x 4-x 6)
 
-/-- Only facets 012, 035, and 124 need strict tests in this axial family.
-The other nontangent signs and all front comparisons follow from the
-normal form and the scalar bounds on the family. -/
-theorem fourth0143Slope_mem_closure (N : NF29 x) (r : ℝ)
+private theorem fourth0143Slope_015_of_P0_ge_t (N : NF29 x) (r : ℝ)
     (hr : 0 < r) (hs : N.s < 1) (hb : 0 < N.b0)
-    (hp : N.t ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
-    (h0 : ⟪(s0x_fac29 N.facets).N 0,fourth0143Slope x r⟫ < 0)
-    (h2 : ⟪(s0x_fac29 N.facets).N 2,fourth0143Slope x r⟫ ≤ 0)
-    (h3 : 0 < ⟪(s0x_fac29 N.facets).N 3,fourth0143Slope x r⟫)
-    (h4 : ⟪(s0x_fac29 N.facets).N 4,fourth0143Slope x r⟫ < 0) :
-    fourth0143Slope x r ∈ closure (fifthBackupViews N .rim0143) := by
+    (hp : N.t ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) :
+    0 < ⟪(s0x_fac29 N.facets).N 1,fourth0143Slope x r⟫ := by
   let F := s0x_fac29 N.facets
   let u := x 3-x 6
   let v := x 4-x 6
-  let q := fourth0143Slope x r
-  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
-  let W := (1+r)*(p+N.t*N.h0)+r*N.b0
   have hD := sq_pos_of_ne_zero N.hD
-  have hp' : 0 < p := N.ht.trans_le hp
   have hu1 : ⟪F.N 1,u⟫ = (N.a0+N.s*N.h0)*N.D^2 := by
     rw [← F.hN]
     change N.f015.f (x 3)-N.f015.f (x 6) = _
@@ -1498,18 +1487,34 @@ theorem fourth0143Slope_mem_closure (N : NF29 x) (r : ℝ)
     have he : v = -(x 6-x 4) := by dsimp [v]; abel
     rw [he,inner_neg_right,h1,neg_lt_zero]
     exact mul_pos (mul_pos (sub_pos.mpr hs) N.hh0) hD
-  have h1 : 0 < ⟪F.N 1,q⟫ := by
-    have ha : N.a0+N.h0 < 0 := by
-      have hp0 := hp
-      dsimp [NF29.P0_sp] at hp0
-      by_contra! hn
-      nlinarith only [hp0,mul_nonneg N.ht.le hn,mul_neg_of_neg_of_pos (sub_neg.mpr hs) hb]
-    have ha' : N.a0+N.s*N.h0 < 0 := by
-      nlinarith only [ha,mul_neg_of_neg_of_pos (sub_neg.mpr hs) N.hh0]
-    change 0 < ⟪F.N 1,-r • u-v⟫
-    rw [inner_sub_right,real_inner_smul_right,hu1]
-    exact sub_pos.mpr (hv1.trans (mul_pos_of_neg_of_neg (neg_neg_of_pos hr)
-      (mul_neg_of_neg_of_pos ha' hD)))
+  have ha : N.a0+N.h0 < 0 := by
+    have hp0 := hp
+    dsimp [NF29.P0_sp] at hp0
+    by_contra! hn
+    nlinarith only [hp0,mul_nonneg N.ht.le hn,mul_neg_of_neg_of_pos (sub_neg.mpr hs) hb]
+  have ha' : N.a0+N.s*N.h0 < 0 := by
+    nlinarith only [ha,mul_neg_of_neg_of_pos (sub_neg.mpr hs) N.hh0]
+  change 0 < ⟪F.N 1,-r • u-v⟫
+  rw [inner_sub_right,real_inner_smul_right,hu1]
+  exact sub_pos.mpr (hv1.trans (mul_pos_of_neg_of_neg (neg_neg_of_pos hr)
+    (mul_neg_of_neg_of_pos ha' hD)))
+
+private theorem fourth0143Slope_mem_closure_of_front_conditions (N : NF29 x) (r : ℝ)
+    (hr : 0 < r) (hb : 0 < N.b0)
+    (hp' : 0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hCross : 0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t + N.t*(N.h0-1))
+    (h1 : 0 < ⟪(s0x_fac29 N.facets).N 1,fourth0143Slope x r⟫)
+    (h0 : ⟪(s0x_fac29 N.facets).N 0,fourth0143Slope x r⟫ < 0)
+    (h2 : ⟪(s0x_fac29 N.facets).N 2,fourth0143Slope x r⟫ ≤ 0)
+    (h3 : 0 < ⟪(s0x_fac29 N.facets).N 3,fourth0143Slope x r⟫)
+    (h4 : ⟪(s0x_fac29 N.facets).N 4,fourth0143Slope x r⟫ < 0) :
+    fourth0143Slope x r ∈ closure (fifthBackupViews N .rim0143) := by
+  let F := s0x_fac29 N.facets
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let q := fourth0143Slope x r
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let W := (1+r)*(p+N.t*N.h0)+r*N.b0
   have hcomp (i : Fin 9) : ⟪F.N i,q⟫ = -r*⟪F.N i,u⟫-⟪F.N i,v⟫ := by
     change ⟪F.N i,-r • u-v⟫ = _
     rw [inner_sub_right,real_inner_smul_right]
@@ -1546,7 +1551,8 @@ theorem fourth0143Slope_mem_closure (N : NF29 x) (r : ℝ)
     dsimp [W]
     nlinarith only [mul_pos (add_pos zero_lt_one hr) (mul_pos N.ht N.hh0),mul_pos hr hb]
   have hwp : 0 < W-N.t*(1+r) := by
-    nlinarith only [hw,mul_le_mul_of_nonneg_right hp (add_pos zero_lt_one hr).le]
+    dsimp [W]
+    nlinarith only [mul_pos (add_pos zero_lt_one hr) hCross,mul_pos hr hb]
   have hW : 0 < W := by nlinarith only [hwp,mul_pos N.ht (add_pos zero_lt_one hr)]
   apply fourth0143_mem_closure_of_facings N _ σ h2 h7 hσ
   · rw [hvol]
@@ -1568,6 +1574,22 @@ theorem fourth0143Slope_mem_closure (N : NF29 x) (r : ℝ)
       exacts [hW,mul_pos N.ht (add_pos zero_lt_one hr),hwp,mul_pos hp' (add_pos zero_lt_one hr),hw]
     rw [mul_left_comm σ]
     exact mul_pos hi hσD
+
+/-- Only facets 012, 035, and 124 need strict tests in this axial family.
+The other nontangent signs and all front comparisons follow from the
+normal form and the scalar bounds on the family. -/
+theorem fourth0143Slope_mem_closure (N : NF29 x) (r : ℝ)
+    (hr : 0 < r) (hs : N.s < 1) (hb : 0 < N.b0)
+    (hp : N.t ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (h0 : ⟪(s0x_fac29 N.facets).N 0,fourth0143Slope x r⟫ < 0)
+    (h2 : ⟪(s0x_fac29 N.facets).N 2,fourth0143Slope x r⟫ ≤ 0)
+    (h3 : 0 < ⟪(s0x_fac29 N.facets).N 3,fourth0143Slope x r⟫)
+    (h4 : ⟪(s0x_fac29 N.facets).N 4,fourth0143Slope x r⟫ < 0) :
+    fourth0143Slope x r ∈ closure (fifthBackupViews N .rim0143) := by
+  have hCross : 0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t + N.t*(N.h0-1) := by
+    nlinarith only [hp,mul_pos N.ht N.hh0]
+  exact fourth0143Slope_mem_closure_of_front_conditions N r hr hb (N.ht.trans_le hp) hCross
+    (fourth0143Slope_015_of_P0_ge_t N r hr hs hb hp) h0 h2 h3 h4
 
 /-- If the 023/346 ray belongs to the closed 0143 view cone, its
 14 depth row excludes the negative side of the fourth-edge strip.
@@ -1642,35 +1664,37 @@ def Chamber0143WidePair (N : NF29 x) : Prop :=
       (-l • (x 3-x 6)-(x 4-x 6)) ∈ closure (fifthBackupViews N .rim0143) ∧
       (-r • (x 3-x 6)-(x 4-x 6)) ∈ closure (fifthBackupViews N .rim0143)
 
-theorem lexAny_of_chamber0143WidePair (N : NF29 x) (hOB : OB6 x)
-    (hb0 : 0 < N.b0) (h : Chamber0143WidePair N) : LexAny29 (s0x_fac29 N.facets) := by
+private theorem lexAny_of_fourth0143SeparatedSlopes (N : NF29 x)
+    (hOB : OB6 x) (hb0 : 0 < N.b0) (i : Fin 7) (j : Fin 4)
+    (hj : fifthBackupPair .rim0143 j = (0,i)) (k c l r : ℝ)
+    (hk : 0 < k) (hc : 0 ≤ c) (hl : 0 < l) (hGap : N.b0*l < k*(r-l))
+    (heq : N.t • (x 0-x i) =
+      k • ((x 3-x 6)-(x 4-x 6))-N.b0 • (x 4-x 6)+c • (x 1-x 4))
+    (hL : fourth0143Slope x l ∈ closure (fifthBackupViews N .rim0143))
+    (hR : fourth0143Slope x r ∈ closure (fifthBackupViews N .rim0143)) :
+    LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
-  obtain ⟨hp,l,r,hl,hGap,hL,hR⟩ := h
   let u := x 3-x 6
   let v := x 4-x 6
   let w := x 1-x 4
   let A := ⟪u,v⟫
   let B := ⟪v,v⟫
   let K := ⟪u-v,u⟫
-  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   have hA : A ≤ 0 := hOB.1
   have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
-  have hth := mul_pos N.ht N.hh0
   have hrl : 0 < r-l := by
-    apply pos_of_mul_pos_right _ hth.le
+    apply pos_of_mul_pos_right _ hk.le
     exact (mul_pos hb0 hl).trans hGap
   have hr : 0 < r := by linarith only [hrl,hl]
   have hL' := fifthBackupRows_of_not_lexAny N .rim0143 hn hL (3 : Fin 4)
-  have hR0 := fifthBackupRows_of_not_lexAny N .rim0143 hn hR (0 : Fin 4)
+  have hR0 := fifthBackupRows_of_not_lexAny N .rim0143 hn hR j
   have hR2 := fifthBackupRows_of_not_lexAny N .rim0143 hn hR (2 : Fin 4)
   change 0 ≤ ⟪x 4-x 3,-l • u-v⟫ at hL'
-  change 0 ≤ ⟪x 0-x 1,-r • u-v⟫ at hR0
+  rw [hj] at hR0
   change 0 ≤ ⟪x 4-x 1,-r • u-v⟫ at hR2
   have h43 : x 4-x 3 = -(u-v) := by dsimp [u,v]; abel
-  have he : N.t • (x 0-x 1) =
-      (N.t*N.h0) • (u-v)-N.b0 • v+(p-N.t) • w := by
-    dsimp [u,v,w,p,NF29.P0_sp]
-    nf29_vec N
+  have he := heq
+  change N.t • (x 0-x i) = k • (u-v)-N.b0 • v+c • w at he
   have hlow : B-A ≤ l*K := by
     rw [h43,inner_neg_left,inner_sub_right,real_inner_smul_right,
       inner_sub_left u v v] at hL'
@@ -1681,7 +1705,7 @@ theorem lexAny_of_chamber0143WidePair (N : NF29 x) (hOB : OB6 x)
     rw [show x 4-x 1 = -w by dsimp [w]; abel,inner_neg_left] at hR2
     exact neg_nonneg.mp hR2
   have hqp := congrArg (fun z : ℝ³ => ⟪z,q⟫) he
-  simp only [inner_add_left,inner_sub_left ((N.t*N.h0) • (u-v)) (N.b0 • v) q,
+  simp only [inner_add_left,inner_sub_left ((k) • (u-v)) (N.b0 • v) q,
     real_inner_smul_left] at hqp
   have hq1 : ⟪u-v,q⟫ = -(r*K+A-B) := by
     dsimp only [q]
@@ -1694,17 +1718,26 @@ theorem lexAny_of_chamber0143WidePair (N : NF29 x) (hOB : OB6 x)
     change -r*A-B = _
     ring
   rw [hq1,hq2] at hqp
-  have hhigh : N.t*N.h0*(r*K+A-B) ≤ N.b0*B := by
-    have hpw : (p-N.t)*⟪w,q⟫ ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hp) hw
-    have hq0 : 0 ≤ N.t*⟪x 0-x 1,q⟫ := mul_nonneg N.ht.le hR0
+  have hhigh : k*(r*K+A-B) ≤ N.b0*B := by
+    have hpw : c*⟪w,q⟫ ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos hc hw
+    have hq0 : 0 ≤ N.t*⟪x 0-x i,q⟫ := mul_nonneg N.ht.le hR0
     nlinarith only [hqp,hpw,hq0,mul_nonpos_of_nonneg_of_nonpos (mul_pos hb0 hr).le hA]
-  have h1 := mul_le_mul_of_nonneg_left hlow (mul_pos hth hr).le
+  have h1 := mul_le_mul_of_nonneg_left hlow (mul_pos hk hr).le
   have h2 := mul_le_mul_of_nonneg_left hhigh hl.le
   have h3 := mul_lt_mul_of_pos_right hGap hB
-  have h4 : N.t*N.h0*(r-l)*A ≤ 0 :=
-    mul_nonpos_of_nonneg_of_nonpos (mul_pos hth hrl).le hA
+  have h4 : k*(r-l)*A ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos (mul_pos hk hrl).le hA
   nlinarith only [h1,h2,h3,h4]
+
+theorem lexAny_of_chamber0143WidePair (N : NF29 x) (hOB : OB6 x)
+    (hb0 : 0 < N.b0) (h : Chamber0143WidePair N) : LexAny29 (s0x_fac29 N.facets) := by
+  obtain ⟨hp,l,r,hl,hGap,hL,hR⟩ := h
+  apply lexAny_of_fourth0143SeparatedSlopes N hOB hb0 1 0 (by decide)
+    (N.t*N.h0) (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-N.t) l r
+    (mul_pos N.ht N.hh0) (sub_nonneg.mpr hp) hl hGap _ hL hR
+  dsimp [NF29.P0_sp]
+  nf29_vec N
 
 /-- The geometric two-ray cover leaves no point of the canonical slice. -/
 theorem Chamber29Remaining.not_chamber0143WidePair (N : NF29 x)
@@ -1825,16 +1858,27 @@ theorem chamber0143CriticalFacings_iff (N : NF29 x) :
       pos_of_mul_pos_right (hpoly3.symm ▸ mul_pos h3 hD) hd'.le,
       neg_of_mul_neg_right (neg_pos.mp (hpoly4.symm ▸ mul_pos h4 hD)) hd'.le⟩
 
-/-- Three strict facings suffice to put both sides of the critical
-interval within the axial 0143 view cone. -/
-theorem Chamber29Remaining.chamber0143WidePair_of_criticalFacings (N : NF29 x)
+private theorem fourth0143Pair_of_criticalFacings (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
-    (hg : Chamber0143CriticalFacings N) : Chamber0143WidePair N := by
+    (hp : 0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hCross : 0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t + N.t*(N.h0-1))
+    (k : ℝ) (hh : 0 < k)
+    (h0r : ⟪(s0x_fac29 N.facets).N 0,fourth0143Slope x
+      (fourth0143LowerSlope N*(1+N.b0/k))⟫ < 0)
+    (h1r : 0 < ⟪(s0x_fac29 N.facets).N 1,fourth0143Slope x
+      (fourth0143LowerSlope N*(1+N.b0/k))⟫)
+    (h3r : 0 < ⟪(s0x_fac29 N.facets).N 3,fourth0143Slope x
+      (fourth0143LowerSlope N*(1+N.b0/k))⟫)
+    (h4r : ⟪(s0x_fac29 N.facets).N 4,fourth0143Slope x
+      (fourth0143LowerSlope N*(1+N.b0/k))⟫ < 0) :
+    ∃ l r : ℝ, 0 < l ∧ N.b0*l < k*(r-l) ∧
+      fourth0143Slope x l ∈ closure (fifthBackupViews N .rim0143) ∧
+      fourth0143Slope x r ∈ closure (fifthBackupViews N .rim0143) := by
   let F := s0x_fac29 N.facets
   let u := x 3-x 6
   let v := x 4-x 6
   let l := fourth0143LowerSlope N
-  let r := fourth0143CriticalSlope N
+  let r := l*(1+N.b0/k)
   have hb : 0 < N.b0 := h.1.2.1
   have hp2 : 0 < ⟪F.N 2,u⟫ := by
     rw [← F.hN,F.zero 2 3 (by decide),zero_sub,neg_pos]
@@ -1847,12 +1891,10 @@ theorem Chamber29Remaining.chamber0143WidePair_of_criticalFacings (N : NF29 x)
     rw [h2v]
     exact mul_pos (sub_pos.mpr hneg) (sq_pos_of_ne_zero N.hD)
   have hl : 0 < l := div_pos hpos2 hp2
-  have hh : 0 < N.t*N.h0 := mul_pos N.ht N.hh0
-  have hrl : N.t*N.h0*(r-l) = N.b0*l := by
-    dsimp [r,fourth0143CriticalSlope]
-    change N.t*N.h0*(l*(1+N.b0/(N.t*N.h0))-l) = _
+  have hrl : k*(r-l) = N.b0*l := by
+    dsimp only [r]
     calc
-      _ = l*((N.b0/(N.t*N.h0))*(N.t*N.h0)) := by ring
+      _ = l*((N.b0/k)*k) := by ring
       _ = _ := by rw [div_mul_cancel₀ _ hh.ne',mul_comm]
   have hlr : l < r := by
     apply sub_pos.mp (pos_of_mul_pos_right _ hh.le)
@@ -1869,7 +1911,6 @@ theorem Chamber29Remaining.chamber0143WidePair_of_criticalFacings (N : NF29 x)
   have h2nonpos (z : ℝ) (hz : l ≤ z) : ⟪F.N 2,fourth0143Slope x z⟫ ≤ 0 := by
     rw [hlin] at h2zero ⊢
     linarith only [h2zero,mul_le_mul_of_nonneg_right hz hp2.le]
-  obtain ⟨hp,h0r,h3r,h4r⟩ := hg
   have h0base : 0 < ⟪F.N 0,v⟫ := by
     rw [show v = -(x 6-x 4) by dsimp [v]; abel,inner_neg_right,neg_pos,h0v]
     exact mul_neg_of_neg_of_pos (sub_neg.mpr hfour) (sq_pos_of_ne_zero N.hD)
@@ -1895,27 +1936,101 @@ theorem Chamber29Remaining.chamber0143WidePair_of_criticalFacings (N : NF29 x)
     have hh := lower ⟪F.N 4,u⟫ ⟪F.N 4,v⟫ h4base (by rw [hlin] at h4r; linarith only [h4r])
     rw [hlin]
     linarith only [hh]
+  have h1base : 0 < -⟪F.N 1,v⟫ := by
+    obtain ⟨he,_,_,_⟩ := fourthEdge_reverse_facing_values N
+    rw [← inner_neg_right,hvrev,he]
+    exact mul_pos (mul_pos (sub_pos.mpr hs) N.hh0) (sq_pos_of_ne_zero N.hD)
+  have h1l : 0 < ⟪F.N 1,fourth0143Slope x l⟫ := by
+    have he := lower (-⟪F.N 1,u⟫) (-⟪F.N 1,v⟫) h1base
+      (by rw [hlin] at h1r; linarith only [h1r])
+    rw [hlin]
+    linarith only [he]
   have hcontinuous (i : Fin 9) : Continuous fun z : ℝ => ⟪F.N i,fourth0143Slope x z⟫ := by
     simp only [fourth0143Slope]
     fun_prop
   have hOpen : IsOpen {z : ℝ | ⟪F.N 0,fourth0143Slope x z⟫ < 0 ∧
-      0 < ⟪F.N 3,fourth0143Slope x z⟫ ∧ ⟪F.N 4,fourth0143Slope x z⟫ < 0} :=
+      0 < ⟪F.N 1,fourth0143Slope x z⟫ ∧ 0 < ⟪F.N 3,fourth0143Slope x z⟫ ∧ ⟪F.N 4,fourth0143Slope x z⟫ < 0} :=
     (isOpen_lt (hcontinuous 0) continuous_const).inter
-      ((isOpen_lt continuous_const (hcontinuous 3)).inter (isOpen_lt (hcontinuous 4) continuous_const))
+      ((isOpen_lt continuous_const (hcontinuous 1)).inter
+        ((isOpen_lt continuous_const (hcontinuous 3)).inter (isOpen_lt (hcontinuous 4) continuous_const)))
   have hnear₀ : ∀ᶠ z in 𝓝 r, ⟪F.N 0,fourth0143Slope x z⟫ < 0 ∧
-      0 < ⟪F.N 3,fourth0143Slope x z⟫ ∧ ⟪F.N 4,fourth0143Slope x z⟫ < 0 :=
-    hOpen.mem_nhds ⟨h0r,h3r,h4r⟩
+      0 < ⟪F.N 1,fourth0143Slope x z⟫ ∧ 0 < ⟪F.N 3,fourth0143Slope x z⟫ ∧ ⟪F.N 4,fourth0143Slope x z⟫ < 0 :=
+    hOpen.mem_nhds ⟨h0r,h1r,h3r,h4r⟩
   have hnear := hnear₀.filter_mono (nhdsWithin_le_nhds (s := Set.Ioi r))
   have hright : ∀ᶠ z in 𝓝[>] r, z ∈ Set.Ioi r := eventually_mem_nhdsWithin
-  obtain ⟨z,⟨h0z,h3z,h4z⟩,hrz⟩ := (hnear.and hright).exists
+  obtain ⟨z,⟨h0z,h1z,h3z,h4z⟩,hrz⟩ := (hnear.and hright).exists
   have hrz' : r < z := hrz
-  have hgap : N.b0*l < N.t*N.h0*(z-l) := by
+  have hgap : N.b0*l < k*(z-l) := by
     rw [← hrl]
     exact mul_lt_mul_of_pos_left (sub_lt_sub_right hrz' l) hh
-  exact ⟨hp,l,z,hl,hgap,
-    fourth0143Slope_mem_closure N l hl hs hb hp h0l h2zero.le h3l h4l,
-    fourth0143Slope_mem_closure N z (hl.trans (hlr.trans hrz')) hs hb hp h0z
-      (h2nonpos z (hlr.trans hrz').le) h3z h4z⟩
+  exact ⟨l,z,hl,hgap,
+    fourth0143Slope_mem_closure_of_front_conditions N l hl hb hp hCross h1l h0l h2zero.le h3l h4l,
+    fourth0143Slope_mem_closure_of_front_conditions N z (hl.trans (hlr.trans hrz')) hb hp hCross
+      h1z h0z (h2nonpos z (hlr.trans hrz').le) h3z h4z⟩
+
+/-- Three strict facings suffice to put both sides of the critical
+interval within the axial 0143 view cone. -/
+theorem Chamber29Remaining.chamber0143WidePair_of_criticalFacings (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hg : Chamber0143CriticalFacings N) : Chamber0143WidePair N := by
+  obtain ⟨hp,h0,h3,h4⟩ := hg
+  have hCross : 0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t + N.t*(N.h0-1) := by
+    nlinarith only [hp,mul_pos N.ht N.hh0]
+  have ht0 := mul_pos N.ht N.hh0
+  have hL : 0 < fourth0143LowerSlope N := by
+    have hf := fourthEdge_012_forward_of_0153 N hc hs
+    have hn := Chamber29Remaining.fourthEdge_023_negative N h hs hf
+    obtain ⟨_,_,_,he⟩ := fourthEdge_reverse_facing_values N
+    dsimp only [fourth0143LowerSlope]
+    rw [he]
+    apply div_pos (mul_pos (sub_pos.mpr hn) (sq_pos_of_ne_zero N.hD))
+    rw [← (s0x_fac29 N.facets).hN, (s0x_fac29 N.facets).zero 2 3 (by decide),zero_sub,neg_pos]
+    exact (s0x_fac29 N.facets).neg 2 6 (by decide)
+  have hr : 0 < fourth0143CriticalSlope N :=
+    mul_pos hL (add_pos zero_lt_one (div_pos h.1.2.1 ht0))
+  exact ⟨hp, fourth0143Pair_of_criticalFacings N h hc hs (N.ht.trans_le hp) hCross
+    _ ht0 h0 (fourth0143Slope_015_of_P0_ge_t N _ hr hs h.1.2.1 hp) h3 h4⟩
+
+/-- The normal-form coefficient of the fifth edge in vertex 0
+is positive throughout the canonical chamber. -/
+theorem fourth0143_P0_pos (N : NF29 x) (hb : 0 < N.b0) :
+    0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t := by
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let a := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  have ha : 0 < a := N.d035
+  have hS := sub_pos.mpr N.hst
+  have hdiff : 0 < N.b0*N.s-N.a0*N.t :=
+    sub_pos.mpr ((mul_neg_of_neg_of_pos N.ha0 N.ht).trans (mul_pos hb N.hs))
+  have he : N.s*p-N.t*a = (N.s+N.t-1)*(N.b0*N.s-N.a0*N.t) := by
+    dsimp [p,a,NF29.P0_sp,NF29.D035_sp]
+    ring
+  apply pos_of_mul_pos_right _ N.hs.le
+  linarith only [he,mul_pos hS hdiff,mul_pos N.ht ha]
+
+/-- The 03 depth row gives a wider required gap with a weaker scalar
+hypothesis. Use it when the 01 certificate cannot use its 14 row. -/
+def Chamber0143ThirdCriticalFacings (N : NF29 x) : Prop :=
+  let F := s0x_fac29 N.facets
+  let q := fourth0143Slope x (fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1))))
+  ⟪F.N 0,q⟫ < 0 ∧ 0 < ⟪F.N 1,q⟫ ∧ 0 < ⟪F.N 3,q⟫ ∧ ⟪F.N 4,q⟫ < 0
+
+theorem Chamber29Remaining.not_chamber0143ThirdCriticalFacings (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1) :
+    ¬ Chamber0143ThirdCriticalFacings N := by
+  rintro ⟨h0,h1,h3,h4⟩
+  have hp := fourth0143_P0_pos N h.1.2.1
+  obtain ⟨h2,h20⟩ := Chamber29Remaining.double_negative_unit_height_cut N h hc hs
+  have hh := h2.trans h20
+  have hk := mul_pos N.ht (sub_pos.mpr hh)
+  obtain ⟨l,r,hl,hgap,hL,hR⟩ := fourth0143Pair_of_criticalFacings N h hc hs hp
+    (add_pos hp hk) _ hk h0 h1 h3 h4
+  have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
+  have hOB := (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.1
+  apply notLex_of_holeR23 N h23
+  apply lexAny_of_fourth0143SeparatedSlopes N hOB h.1.2.1 3 1 (by decide)
+    (N.t*(N.h0-1)) (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) l r hk hp.le hl hgap _ hL hR
+  dsimp [NF29.P0_sp]
+  nf29_vec N
 
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
@@ -1924,7 +2039,7 @@ def Hole29Remaining (N : NF29 x) : Prop :=
     (∀ i : Fin 9, ¬ (admissibleViews (univ.image x) ((s0x_S29 i).image x)).Nonempty) ∧
     ¬ Chamber0143WidePair N ∧
     (ChamberFifth0153 N → N.s < 1 → ¬ Chamber0143CriticalFacings N ∧
-      Fourth01432DepthFailure x ∧ Fourth01432MetricStrip N ∧
+      ¬ Chamber0143ThirdCriticalFacings N ∧ Fourth01432DepthFailure x ∧ Fourth01432MetricStrip N ∧
       (fourth0143WallRay N ∈ closure (fifthBackupViews N .rim0143) →
         let z := fun i => ⟪x i,x 4-x 6⟫
         z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0)))

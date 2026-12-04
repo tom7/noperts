@@ -1271,7 +1271,8 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
           · refine type29_remaining_false hyN ⟨hCh, (fun i => hF _ (List.mem_ofFn.mpr ⟨i, rfl⟩)), hCh.not_chamber0143WidePair M, ?_⟩
             intro hc hs
             have hd := hCh.fourth01432_depth_failure M hc hs hyN.2
-            refine ⟨?_, hd, hCh.fourth01432_metric_strip M hc hs hd, hCh.fourth0143_wall_depth M hc hs⟩
+            refine ⟨?_, hCh.not_chamber0143ThirdCriticalFacings M hc hs,
+              hd, hCh.fourth01432_metric_strip M hc hs hd, hCh.fourth0143_wall_depth M hc hs⟩
             exact fun hg => hCh.not_chamber0143WidePair M
               (hCh.chamber0143WidePair_of_criticalFacings M hc hs hg)
         · -- some face angle at vertex 6 is acute: the SAT route (`NF29.isRupert_K1_offOB6`)
