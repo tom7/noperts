@@ -24,6 +24,7 @@ import Minimality.Type16VW
 import Minimality.Type16Arc3B
 import Minimality.SilS0XD
 import Minimality.M4cType24
+import Minimality.Type24KenobiEdgeView
 import Minimality.M4dType24
 import Minimality.Type29Leaves
 import Minimality.Type29LeavesA16
@@ -7631,3 +7632,10 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Foot.fwin_faceChordView'
 #assert_standard_axioms Minimality.T24.Foot.fwin_uni_four
 #assert_standard_axioms Minimality.T24.Foot.frow_su4
+
+-- Type24KenobiEdgeView: generic edge split-view letter and the main view 0:461 (Type24KenobiEdgeView)
+#assert_standard_axioms Minimality.T24.A8.det3_smul_third
+#assert_standard_axioms Minimality.T24.A8.inner_smul_third
+#assert_standard_axioms Minimality.T24.A8.splitAny_of_edgeView
+#assert_standard_axioms Minimality.T24.A8.lexPos3_of_zero_first
+#assert_standard_axioms Minimality.T24.A8.splitAny_ev0_461
