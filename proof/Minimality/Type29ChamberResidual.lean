@@ -1629,8 +1629,9 @@ private theorem fourth0143_axial_depth (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N)
     (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
     (hv : -a • (x 3-x 6)-b • (x 4-x 6) ∈ closure (fifthBackupViews N .rim0143)) :
-    let z := fun i => ⟪x i,x 4-x 6⟫
-    z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0) := by
+    let z := fun i => ⟪x i,x 4-x 6⟫;
+    -a*⟪x 3-x 6,x 1-x 4⟫ ≤ b*(z 1-z 4) ∧
+      z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0) := by
   let u := x 3-x 6
   let v := x 4-x 6
   let w := x 5-x 6
@@ -1661,7 +1662,7 @@ private theorem fourth0143_axial_depth (N : NF29 x)
     linarith only [hr]
   have hd : 0 ≤ b*(⟪x 1,v⟫-⟪x 4,v⟫) := by
     linarith only [hr',mul_nonpos_of_nonneg_of_nonpos ha.le hu]
-  refine ⟨sub_nonneg.mp (nonneg_of_mul_nonneg_right hd hb),?_⟩
+  refine ⟨by linarith only [hr'],sub_nonneg.mp (nonneg_of_mul_nonneg_right hd hb),?_⟩
   intro heq
   change ⟪x 1,v⟫ = ⟪x 4,v⟫ at heq
   rw [heq,sub_self,mul_zero,add_zero] at hr'
@@ -1698,7 +1699,7 @@ theorem Chamber29Remaining.fourth0143_wall_depth (N : NF29 x)
     change 0 < ⟪F.N 2,x 3-x 6⟫
     rw [← F.hN,F.zero 2 3 (by decide),zero_sub,neg_pos]
     exact F.neg 2 6 (by decide)
-  exact fourth0143_axial_depth N h hc a b ha hb hv
+  exact (fourth0143_axial_depth N h hc a b ha hb hv).2
 
 /-- Two sufficiently separated slopes of the closed 0143 cone on the
 opposite side of facet 346 give a metric-independent cover. -/
@@ -3039,8 +3040,9 @@ theorem Chamber29Remaining.lowP0_lowerSlope_depth (N : NF29 x)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
     (hw : fourth0143LowerSlope N*(1-N.t) ≤ N.t)
     (h1 : fourth0143LowerSlope N*(N.a0+N.s*N.h0) < (1-N.s)*N.h0) :
-    let z := fun i => ⟪x i,x 4-x 6⟫
-    z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0) := by
+    let z := fun i => ⟪x i,x 4-x 6⟫;
+    -fourth0143LowerSlope N*⟪x 3-x 6,x 1-x 4⟫ ≤ z 1-z 4 ∧
+      z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0) := by
   let F := s0x_fac29 N.facets
   let l := fourth0143LowerSlope N
   have hfour := fourthEdge_012_forward_of_0153 N hc hs
@@ -3100,8 +3102,55 @@ theorem Chamber29Remaining.lowP0_lowerSlope_depth (N : NF29 x)
       calc
         _ = -((N.t*N.h2+l*(N.b2+N.t*N.h2))*N.D^2) := by ring
         _ < 0 := neg_neg_of_pos (mul_pos hp4 hd)
-  apply fourth0143_axial_depth N h hc l 1 hl zero_lt_one
-  simpa only [fourth0143Slope,one_smul] using hv
+  have hview : -l • (x 3-x 6)- (1 : ℝ) • (x 4-x 6) ∈
+      closure (fifthBackupViews N .rim0143) := by
+    simpa only [fourth0143Slope,one_smul] using hv
+  simpa only [one_mul] using fourth0143_axial_depth N h hc l 1 hl zero_lt_one hview
+
+/-- The metric bound obtained by eliminating the fourth-edge depth difference. -/
+def Fourth0143CouplingBound (N : NF29 x) : Prop :=
+  let l := fourth0143LowerSlope N
+  let S := N.s+N.t-1
+  let K := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-N.D234
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let w := x 5-x 6
+  K*l*N.t*(-⟪u,w⟫) ≤ S*(N.b0-N.b2+N.t*(N.h0-N.h2))*⟪v,v⟫ +
+    (S*N.t*(N.h0-N.h2)-K*l*(1-N.t))*(-⟪u,v⟫)
+
+/-- Eliminate the fourth-edge depth difference between the lower 0143
+ray and the 01432 metric strip. The result bounds the third/fifth
+coupling relative to the squared fourth edge. -/
+theorem Chamber29Remaining.lowP0_lowerSlope_metric_bound (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hstrip : Fourth01432MetricStrip N)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hw : fourth0143LowerSlope N*(1-N.t) ≤ N.t)
+    (h1 : fourth0143LowerSlope N*(N.a0+N.s*N.h0) < (1-N.s)*N.h0) :
+    Fourth0143CouplingBound N := by
+  let l := fourth0143LowerSlope N
+  let S := N.s+N.t-1
+  let K := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-N.D234
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let w := x 5-x 6
+  have hK : 0 < K := sub_pos.mpr (h.double_negative_shape_bounds N hc).2.2.2.2.1
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hlo := (h.lowP0_lowerSlope_depth N hc hs hp hw h1).1
+  have hhi := hstrip.2.2.1
+  change -l*⟪u,x 1-x 4⟫ ≤ ⟪x 1,v⟫-⟪x 4,v⟫ at hlo
+  change K*(⟪x 1,v⟫-⟪x 4,v⟫) ≤
+    (N.b0-N.b2+N.t*(N.h0-N.h2))*⟪v,v⟫+N.t*(N.h2-N.h0)*⟪u,v⟫ at hhi
+  have hcouple := (mul_le_mul_of_nonneg_left hlo hK.le).trans hhi
+  have hvec : S • (x 1-x 4) = (1-N.t) • v+N.t • w := by
+    dsimp [S,v,w]
+    nf29_vec N
+  have he := congrArg (fun y : ℝ³ => ⟪u,y⟫) hvec
+  simp only [inner_add_right,real_inner_smul_right] at he
+  change K*l*N.t*(-⟪u,w⟫) ≤ S*(N.b0-N.b2+N.t*(N.h0-N.h2))*⟪v,v⟫ +
+    (S*N.t*(N.h0-N.h2)-K*l*(1-N.t))*(-⟪u,v⟫)
+  nlinarith only [mul_le_mul_of_nonneg_left hcouple hS.le,
+    congrArg (fun y : ℝ => K*l*y) he]
 
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
@@ -3133,11 +3182,18 @@ def Hole29Remaining (N : NF29 x) : Prop :=
         ⟪x 4,fourth0143Slope x r⟫ < ⟪x 1,fourth0143Slope x r⟫ →
         Chamber02143OppositeDepthFailure N r) ∧
       Fourth01432DepthFailure x ∧ Fourth01432MetricStrip N ∧
-      (fourth0143WallRay N ∈ closure (fifthBackupViews N .rim0143) ∨
-        (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t ∧
-          fourth0143LowerSlope N*(1-N.t) ≤ N.t ∧
-          fourth0143LowerSlope N*(N.a0+N.s*N.h0) < (1-N.s)*N.h0) →
+      (fourth0143WallRay N ∈ closure (fifthBackupViews N .rim0143) →
         let z := fun i => ⟪x i,x 4-x 6⟫
-        z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0)))
+        z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0)) ∧
+      (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t →
+        fourth0143LowerSlope N*(1-N.t) ≤ N.t →
+        fourth0143LowerSlope N*(N.a0+N.s*N.h0) < (1-N.s)*N.h0 →
+        let u := x 3-x 6
+        let v := x 4-x 6
+        let w := x 5-x 6
+        let z := fun i => ⟪x i,v⟫;
+        -fourth0143LowerSlope N*⟪u,x 1-x 4⟫ ≤ z 1-z 4 ∧
+          (z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪u,v⟫ = 0 ∧ ⟪u,w⟫ = 0)) ∧
+          Fourth0143CouplingBound N))
 
 end Minimality.H29
