@@ -3091,64 +3091,29 @@ private theorem Chamber29Remaining.lowP0_axialSlope_view (N : NF29 x)
       _ = -((N.t*N.h2+r*(N.b2+N.t*N.h2))*N.D^2) := by ring
       _ < 0 := neg_neg_of_pos (mul_pos hp4 hd)
 
-private theorem Chamber29Remaining.lowP0_lowerSlope_facings (N : NF29 x)
-    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
-    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
-    (hw : fourth0143LowerSlope N*(1-N.t) ≤ N.t) :
-    fourth0143LowerSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t <
-      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ∧
-    fourth0143LowerSlope N*(-(N.b2+N.t*N.h2)) < N.t*N.h2 := by
-  let r := fourth0143LowerSlope N
-  have hb := h.1.2.1
-  have hband := h.double_negative_height_band N hc hs
-  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
-  have hfour := fourthEdge_012_forward_of_0153 N hc hs
-  have hback := h.fourthEdge_023_negative N hs hfour
-  have hu : 0 < ⟪(s0x_fac29 N.facets).N 2,x 3-x 6⟫ := by
-    rw [← (s0x_fac29 N.facets).hN,(s0x_fac29 N.facets).zero 2 3 (by decide),zero_sub,neg_pos]
-    exact (s0x_fac29 N.facets).neg 2 6 (by decide)
-  have hr : 0 < r := by
-    apply div_pos _ hu
-    rw [(fourthEdge_reverse_facing_values N).2.2.2]
-    exact mul_pos (sub_pos.mpr hback) (sq_pos_of_ne_zero N.hD)
-  have hm := (FourthFifthHeightBand.lowP0_secondHeight N hband hb hc.1 hp).1
-  have hb2 : 0 < N.b2+N.h2 := by
-    apply pos_of_mul_pos_right _ (sub_pos.mpr hc.1).le
-    nlinarith only [hm,mul_neg_of_pos_of_neg (sub_pos.mpr hc.1) h.1.1,
-      mul_neg_of_neg_of_pos N.hb2 (sub_pos.mpr N.hst)]
-  have hp3 : 0 < (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0-
-      r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t := by
-    apply pos_of_mul_pos_left _ (sub_pos.mpr hc.1).le
-    have hm := mul_le_mul_of_nonneg_right hw N.d035.le
-    dsimp only [NF29.D035_sp] at hm ⊢
-    nlinarith only [hm, mul_pos (sub_pos.mpr N.hst)
-      (by linarith only [hh2.trans hh20,hb] : 0 < N.b0+N.h0-1)]
-  have hp4 : 0 < N.t*N.h2+r*(N.b2+N.t*N.h2) := by
-    nlinarith only [mul_nonneg (sub_nonneg.mpr hw) N.hh2.le,mul_pos hr hb2]
-  exact ⟨sub_pos.mp hp3,by nlinarith only [hp4]⟩
+/-- The three strict facing tests at the start of the low-P0 axial interval. -/
+def Fourth0143LowerFacings (N : NF29 x) : Prop :=
+  let l := fourth0143LowerSlope N
+  l*(N.a0+N.s*N.h0) < (1-N.s)*N.h0 ∧
+    l*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t < (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ∧
+    l*(-(N.b2+N.t*N.h2)) < N.t*N.h2
 
 private theorem Chamber29Remaining.lowP0_lowerSlope_view (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
-    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
-    (hw : fourth0143LowerSlope N*(1-N.t) ≤ N.t)
-    (h1 : fourth0143LowerSlope N*(N.a0+N.s*N.h0) < (1-N.s)*N.h0) :
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N) :
     0 < fourth0143LowerSlope N ∧
       fourth0143Slope x (fourth0143LowerSlope N) ∈ closure (fifthBackupViews N .rim0143) :=
-  by
-    obtain ⟨h3,h4⟩ := h.lowP0_lowerSlope_facings N hc hs hp hw
-    exact h.lowP0_axialSlope_view N hc hs hp _ le_rfl h1 h3 h4
+  h.lowP0_axialSlope_view N hc hs hp _ le_rfl hf.1 hf.2.1 hf.2.2
 
-/-- In low P0 the lower axial slope needs only the 015 facing test
-when it lies below the 124 coordinate wall. -/
+/-- The three strict lower-ray facings give the fourth-edge depth cut in low P0. -/
 theorem Chamber29Remaining.lowP0_lowerSlope_depth (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
-    (hw : fourth0143LowerSlope N*(1-N.t) ≤ N.t)
-    (h1 : fourth0143LowerSlope N*(N.a0+N.s*N.h0) < (1-N.s)*N.h0) :
+    (hf : Fourth0143LowerFacings N) :
     let z := fun i => ⟪x i,x 4-x 6⟫;
     -fourth0143LowerSlope N*⟪x 3-x 6,x 1-x 4⟫ ≤ z 1-z 4 ∧
       z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0) := by
-  obtain ⟨hl,hv⟩ := h.lowP0_lowerSlope_view N hc hs hp hw h1
+  obtain ⟨hl,hv⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
   have hview : -fourth0143LowerSlope N • (x 3-x 6)- (1 : ℝ) • (x 4-x 6) ∈
       closure (fifthBackupViews N .rim0143) := by
     simpa only [fourth0143Slope,one_smul] using hv
@@ -3172,8 +3137,7 @@ theorem Chamber29Remaining.lowP0_lowerSlope_metric_bound (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hstrip : Fourth01432MetricStrip N)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
-    (hw : fourth0143LowerSlope N*(1-N.t) ≤ N.t)
-    (h1 : fourth0143LowerSlope N*(N.a0+N.s*N.h0) < (1-N.s)*N.h0) :
+    (hf : Fourth0143LowerFacings N) :
     Fourth0143CouplingBound N := by
   let l := fourth0143LowerSlope N
   let S := N.s+N.t-1
@@ -3183,7 +3147,7 @@ theorem Chamber29Remaining.lowP0_lowerSlope_metric_bound (N : NF29 x)
   let w := x 5-x 6
   have hK : 0 < K := sub_pos.mpr (h.double_negative_shape_bounds N hc).2.2.2.2.1
   have hS : 0 < S := sub_pos.mpr N.hst
-  have hlo := (h.lowP0_lowerSlope_depth N hc hs hp hw h1).1
+  have hlo := (h.lowP0_lowerSlope_depth N hc hs hp hf).1
   have hhi := hstrip.2.2.1
   change -l*⟪u,x 1-x 4⟫ ≤ ⟪x 1,v⟫-⟪x 4,v⟫ at hlo
   change K*(⟪x 1,v⟫-⟪x 4,v⟫) ≤
@@ -3289,15 +3253,14 @@ private theorem Chamber29Remaining.fourth0143_gram_band_of_view (N : NF29 x)
 private theorem Chamber29Remaining.lowP0_axialClosed_view (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
-    (hl1 : fourth0143LowerSlope N*(N.a0+N.s*N.h0) < (1-N.s)*N.h0)
-    (hlw : fourth0143LowerSlope N*(1-N.t) ≤ N.t)
+    (hf : Fourth0143LowerFacings N)
     (r : ℝ) (hlr : fourth0143LowerSlope N ≤ r)
     (h1 : r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0)
     (h3 : r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤ (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
     (h4 : r*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2) :
     0 < r ∧ fourth0143Slope x r ∈ closure (fifthBackupViews N .rim0143) := by
   let l := fourth0143LowerSlope N
-  obtain ⟨hl,hlview⟩ := h.lowP0_lowerSlope_view N hc hs hp hlw hl1
+  obtain ⟨hl,hlview⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
   refine ⟨hl.trans_le hlr,?_⟩
   rcases hlr.eq_or_lt with he | ht
   · exact he ▸ hlview
@@ -3313,9 +3276,8 @@ private theorem Chamber29Remaining.lowP0_axialClosed_view (N : NF29 x)
       by_cases hm : 0 < m
       · exact (mul_lt_mul_of_pos_right hyr hm).trans_le hm₂
       · exact (mul_le_mul_of_nonpos_right hly (le_of_not_gt hm)).trans_lt hm₁
-    obtain ⟨hl3,hl4⟩ := h.lowP0_lowerSlope_facings N hc hs hp hlw
     exact (h.lowP0_axialSlope_view N hc hs hp y hly
-      (strict _ _ hl1 h1) (strict _ _ hl3 h3) (strict _ _ hl4 h4)).2
+      (strict _ _ hf.1 h1) (strict _ _ hf.2.1 h3) (strict _ _ hf.2.2 h4)).2
   apply closure_minimal hsub hclosed
   rw [closure_Ico ht.ne]
   exact ⟨ht.le,le_rfl⟩
@@ -3332,8 +3294,7 @@ def Fourth0143AxialSkewBound (N : NF29 x) (r : ℝ) : Prop :=
 theorem Chamber29Remaining.lowP0_axialClosed_gram_bounds (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
-    (hl1 : fourth0143LowerSlope N*(N.a0+N.s*N.h0) < (1-N.s)*N.h0)
-    (hlw : fourth0143LowerSlope N*(1-N.t) ≤ N.t)
+    (hf : Fourth0143LowerFacings N)
     (r : ℝ) (hlr : fourth0143LowerSlope N ≤ r)
     (h1 : r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0)
     (h3 : r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤ (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
@@ -3346,9 +3307,9 @@ theorem Chamber29Remaining.lowP0_axialClosed_gram_bounds (N : NF29 x)
   let A := ⟪x 3-x 6,x 4-x 6⟫
   let B := ⟪x 4-x 6,x 4-x 6⟫
   let U := ⟪x 3-x 6,x 3-x 6⟫
-  obtain ⟨hr,hview⟩ := h.lowP0_axialClosed_view N hc hs hp hl1 hlw r hlr h1 h3 h4
+  obtain ⟨hr,hview⟩ := h.lowP0_axialClosed_view N hc hs hp hf r hlr h1 h3 h4
   have hband := h.fourth0143_gram_band_of_view N hc hs hp r hr hview
-  obtain ⟨hl,hlview⟩ := h.lowP0_lowerSlope_view N hc hs hp hlw hl1
+  obtain ⟨hl,hlview⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
   have hlo := (h.fourth0143_gram_band_of_view N hc hs hp l hl hlview).1
   have hhi := hband.2.1
   obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
@@ -3370,6 +3331,57 @@ theorem Chamber29Remaining.lowP0_axialClosed_gram_bounds (N : NF29 x)
   have hslack := nonneg_of_mul_nonneg_left
     ((mul_nonneg hcoef (neg_nonneg.mpr hA)).trans hskew) hB
   exact sub_nonneg.mp hslack
+
+/-- At the effective critical slope, at least one facing must already
+have reached its wall. This states the shape-only cut without a slope quantifier. -/
+theorem Chamber29Remaining.lowP0_effectiveCritical_obstruction (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N) :
+    let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let r := fourth0143LowerSlope N*(1+N.b0/k)
+    (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ≤ r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ∨
+      N.t*N.h2 ≤ r*(-(N.b2+N.t*N.h2)) := by
+  let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let l := fourth0143LowerSlope N
+  let r := l*(1+N.b0/k)
+  let a := N.a0+N.s*N.h0
+  let b := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let c := -(N.b2+N.t*N.h2)
+  let A := (1-N.s)*N.h0
+  let B := (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0
+  let C := N.t*N.h2
+  let W : Set ℝ := {y | y*a < A ∧ y*b < B ∧ y*c < C}
+  change A ≤ r*a ∨ B ≤ r*b ∨ C ≤ r*c
+  by_contra! hn
+  have hW : IsOpen W :=
+    (isOpen_lt (continuous_id.mul continuous_const) continuous_const).inter
+      ((isOpen_lt (continuous_id.mul continuous_const) continuous_const).inter
+        (isOpen_lt (continuous_id.mul continuous_const) continuous_const))
+  obtain ⟨e,he,hw⟩ := Metric.isOpen_iff.mp hW r hn
+  let y := r+e/2
+  have hyr : r < y := by dsimp [y]; linarith only [he]
+  have hy : y ∈ W := hw (by
+    rw [Metric.mem_ball,Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr hyr.le)]
+    dsimp [y]
+    linarith only [he])
+  obtain ⟨hl,_⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hk : 0 < k := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20)))
+    (fourth0143_P0_pos N h.1.2.1)
+  have hrl : l < r := by
+    dsimp only [r]
+    nlinarith only [mul_pos hl (div_pos h.1.2.1 hk)]
+  obtain ⟨hy1,hy3,hy4⟩ := hy
+  have hcut := (h.lowP0_axialClosed_gram_bounds N hc hs hp hf y
+    (hrl.trans hyr).le hy1.le hy3.le hy4.le).2.2
+  change k*(y-l) ≤ l*N.b0 at hcut
+  have heq : k*(r-l) = l*N.b0 := by
+    dsimp only [r]
+    calc
+      _ = l*((N.b0/k)*k) := by ring
+      _ = _ := by rw [div_mul_cancel₀ _ hk.ne']
+  nlinarith only [hcut,heq,mul_pos hk (sub_pos.mpr hyr)]
 
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
@@ -3405,8 +3417,7 @@ def Hole29Remaining (N : NF29 x) : Prop :=
         let z := fun i => ⟪x i,x 4-x 6⟫
         z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0)) ∧
       (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t →
-        fourth0143LowerSlope N*(1-N.t) ≤ N.t →
-        fourth0143LowerSlope N*(N.a0+N.s*N.h0) < (1-N.s)*N.h0 →
+        Fourth0143LowerFacings N →
         let u := x 3-x 6
         let v := x 4-x 6
         let w := x 5-x 6
@@ -3420,6 +3431,11 @@ def Hole29Remaining (N : NF29 x) : Prop :=
             r*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2 →
               Fourth0143AxialGramBand N r ∧ Fourth0143AxialSkewBound N r ∧
               (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
-                (r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0)))
+                (r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0) ∧
+          (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+           let r := fourth0143LowerSlope N*(1+N.b0/k)
+           (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
+             (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ≤ r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ∨
+             N.t*N.h2 ≤ r*(-(N.b2+N.t*N.h2)))))
 
 end Minimality.H29
