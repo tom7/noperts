@@ -352,34 +352,4 @@ theorem lexAny_of_vbc_g (F : S0xFac 9 s0x_S24 x)
   · exact lexAny_of_vbc_gt_g F hkJ hc hRA hdec hDK hs1 hstr hc4 hc34 hb34 ha34 h
 
 
-theorem lexAny_of_vbc_gt (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hs1 : s ≤ 1) (hc4 : 1 < oblX6 x 4) (hc34 : oblX6 x 4 < oblX6 x 3)
-    (hb34 : oblX2 x 4 < oblX2 x 3) (ha34 : oblX0 x 4 < oblX0 x 3)
-    (hg : vmBe x / vmGa x < vmC x / vmB x) : Gen.LexAny F :=
-  lexAny_of_vbc_gt_g F hkJ hc hRA hdec hDK.le hs1 (Or.inr hDK) hc4 hc34 hb34 ha34 hg
-
-theorem lexAny_of_vbc_lt (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hs1 : s ≤ 1) (hc4 : 1 < oblX6 x 4) (hc34 : oblX6 x 4 < oblX6 x 3)
-    (hb34 : oblX2 x 4 < oblX2 x 3) (ha34 : oblX0 x 4 < oblX0 x 3)
-    (hl : vmC x / vmB x < vmBe x / vmGa x) : Gen.LexAny F :=
-  lexAny_of_vbc_lt_g F hkJ hc hRA hdec hDK.le hs1 (Or.inr hDK) hc4 hc34 hb34 ha34 hl
-
-theorem lexAny_of_vbc (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hs1 : s ≤ 1) (hc4 : 1 < oblX6 x 4) (hc34 : oblX6 x 4 < oblX6 x 3)
-    (hb34 : oblX2 x 4 < oblX2 x 3) (ha34 : oblX0 x 4 < oblX0 x 3)
-    (hne : vmC x / vmB x ≠ vmBe x / vmGa x) : Gen.LexAny F :=
-  lexAny_of_vbc_g F hkJ hc hRA hdec hDK.le hs1 (Or.inr hDK) hc4 hc34 hb34 ha34 hne
-
 end Minimality.T24.OSpec

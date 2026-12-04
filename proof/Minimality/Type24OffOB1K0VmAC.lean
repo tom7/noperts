@@ -268,9 +268,6 @@ theorem vm_f2_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
   nlinarith [mul_pos hC (neg_pos.2 f4), mul_nonneg (mul_pos hl0 hA).le (neg_nonneg.2 hcn)]
 
 
-theorem vm_f2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (hDK : k0DK x < 0) (hl0 : 0 < vmLam x) : ⟪F.N 2, vmU x⟫ < 0 := vm_f2_g F hkJ hDK.le hl0
-
 theorem vm_f3 (F : S0xFac 9 s0x_S24 x) (hl0 : 0 < vmLam x) : ⟪F.N 3, vmU x⟫ < 0 := by
   obtain ⟨hA, -, hC⟩ := vm_ABC_pos F
   have f6 : F.f 3 (x 6) < 0 := F.neg 3 6 (by decide)
@@ -339,11 +336,6 @@ theorem vm_f6_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
       nlinarith [mul_nonneg (vm_a5_pos F).le (not_lt.1 hn), mul_pos (neg_pos.2 h1) (neg_pos.2 f6)]
     nlinarith [mul_nonneg hC.le hge, mul_pos (mul_pos hl0 hA) (neg_pos.2 hcn')]
 
-
-theorem vm_f6 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    {s t : ℝ} (hs : 0 < s) (ht1 : 1 ≤ t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hDK : k0DK x < 0) (hl0 : 0 < vmLam x) : ⟪F.N 6, vmU x⟫ < 0 :=
-  vm_f6_g F hkJ hs ht1 hdec hDK.le (Or.inr hDK) hl0
 
 theorem vm_f7 (F : S0xFac 9 s0x_S24 x) (hl0 : 0 < vmLam x)
     (h7 : F.f 7 (x 0) < F.f 7 (x 4)) : 0 < ⟪F.N 7, vmU x⟫ := by

@@ -50,7 +50,7 @@ def ra3v2L : Fin 3 → Lev := ![.pair 0 5, .pair 0 4, .pair 4 6]
 /-- Rim `2 5 3 4 6` of the view V2. -/
 def ra3v2c : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]
 
-/-- General form of `lexAny_of_ra3_V2b`: drops the unused hypotheses `hkJ hs hst hDK hB3 hΔ h4 h5 hg6 hz02`. -/
+/-- General form of the former wide wrapper `lexAny_of_ra3_V2b`: drops the unused hypotheses `hkJ hs hst hDK hB3 hΔ h4 h5 hg6 hz02`. -/
 theorem lexAny_of_ra3_V2b_g
     (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)
@@ -114,16 +114,6 @@ theorem lexAny_of_ra3_V2b_g
     ({6, 7, 8} : Finset (Fin 9)) _ hff _ hrf _ hlf _ hlr (by decide)
 
 
-theorem lexAny_of_ra3_V2b (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hΔ : 0 ≤ Delta24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
-    (hz50 : 0 < ⟪x 5 - x 0, x 2 - x 3⟫) (hg6 : 0 < ⟪F.N 6, x 4 - x 0⟫) (hf5 : 0 < ⟪F.N 5, x 0 - x 5⟫) (hf7 : ⟪F.N 7, x 0 - x 5⟫ < 0) (hf8 : ⟪F.N 8, x 0 - x 5⟫ < 0) (hz02 : 0 < ⟪x 0 - x 2, x 0 - x 5⟫) (hz35 : 0 < ⟪x 3 - x 5, x 0 - x 5⟫) : Gen.LexAny F
- :=
-  lexAny_of_ra3_V2b_g F hc hRA hdec ht0 hz50 hf5 hf7 hf8 hz35
-
 theorem ra3v2_mem (t : Fin 9) (i : Fin 7) (h : i ∈ s0x_S24 t) : i ∈ s0x_S24 t := h
 
 /-- f8 > 0 forces s > 1. -/
@@ -180,7 +170,7 @@ theorem ra3v2_z35 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht0 : 0 < t
 /-- Rim `2 5 3 6` of the view V2 when facet 8 is up. -/
 def ra3v2c4 : ZMod 4 → Fin 7 := ![2, 5, 3, 6]
 
-/-- General form of `lexAny_of_ra3_V2a`: drops the unused hypotheses `hkJ hst hDK hB3 hΔ h4 h5`. -/
+/-- General form of the former wide wrapper `lexAny_of_ra3_V2a`: drops the unused hypotheses `hkJ hst hDK hB3 hΔ h4 h5`. -/
 theorem lexAny_of_ra3_V2a_g
     (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)
@@ -239,14 +229,5 @@ theorem lexAny_of_ra3_V2a_g
     trivial
   exact lexAny_of_view F ra3v2L ![0, 0, 0] ra3v2c4 ({0, 1, 2, 3, 4, 5, 8} : Finset (Fin 9))
     ({6, 7} : Finset (Fin 9)) _ hff _ hrf _ hlf _ hlr (by decide)
-
-theorem lexAny_of_ra3_V2a (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hΔ : 0 ≤ Delta24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
-    (hz50 : 0 < ⟪x 5 - x 0, x 2 - x 3⟫) (hg6 : 0 < ⟪F.N 6, x 4 - x 0⟫) (hf5 : 0 < ⟪F.N 5, x 0 - x 5⟫) (hf7 : ⟪F.N 7, x 0 - x 5⟫ < 0) (hf8 : 0 < ⟪F.N 8, x 0 - x 5⟫) : Gen.LexAny F :=
-  lexAny_of_ra3_V2a_g F hc hRA hdec hs ht0 hz50 hg6 hf5 hf7 hf8
 
 end Minimality.T24.OSpec

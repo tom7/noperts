@@ -141,7 +141,7 @@ theorem tc_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     left
     linarith
 
-/-- General form of `lexAny_of_tcb_gt1`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3`. -/
+/-- General form of the former wide wrapper `lexAny_of_tcb_gt1`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3`. -/
 theorem lexAny_of_tcb_gt1_g
     (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)
@@ -164,18 +164,6 @@ theorem lexAny_of_tcb_gt1_g
     ⟨h0, h1, h2, tc_f3 F, tc_f4 F, h5, h6, tc_f7z F, tc_f7l F hc hRA hdec hk7, tc_f8z F, ?_⟩
     [] trivial [] trivial [[(4, 0)], [(0, 2)], [(0, 3)]] ⟨l40, l02, l03⟩ (by decide)
   exact tc_f8l F
-
-theorem lexAny_of_tcb_gt1 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hk7 : 0 < wKap7 x)
-    (htie : vmC x / vmB x = vmBe x / vmGa x)
-    (h0 : ⟪F.N 0, tcU x⟫ < 0) (h1 : ⟪F.N 1, tcU x⟫ < 0) (h5 : ⟪F.N 5, tcU x⟫ < 0)
-    (h2 : 0 < ⟪F.N 2, tcU x⟫) (h6 : 0 < ⟪F.N 6, tcU x⟫)
-    (hal : 1 < vmAl x) : Gen.LexAny F :=
-  lexAny_of_tcb_gt1_g F hc hRA hdec hk7 htie h0 h1 h5 h2 h6 hal
 
 theorem tc_P7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -304,7 +292,7 @@ theorem tc_lex2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     left
     linarith
 
-/-- General form of `lexAny_of_tcb_le1`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3 hal`. -/
+/-- General form of the former wide wrapper `lexAny_of_tcb_le1`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3 hal`. -/
 theorem lexAny_of_tcb_le1_g
     (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)
@@ -327,20 +315,6 @@ theorem lexAny_of_tcb_le1_g
     ⟨h0, h1, h2, tc_f3 F, tc_f4 F, h5, h6, tc_f7z F, tc_f7w F hc hRA hdec htie hk7 hCA, tc_f8z F, ?_⟩
     [] trivial [] trivial [[(4, 0)], [(0, 2)], [(0, 3)]] ⟨l40, l02, l03⟩ (by decide)
   exact tc_f8w F
-
-theorem lexAny_of_tcb_le1 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hk7 : 0 < wKap7 x)
-    (htie : vmC x / vmB x = vmBe x / vmGa x)
-    (h0 : ⟪F.N 0, tcU x⟫ < 0) (h1 : ⟪F.N 1, tcU x⟫ < 0) (h5 : ⟪F.N 5, tcU x⟫ < 0)
-    (h2 : 0 < ⟪F.N 2, tcU x⟫) (h6 : 0 < ⟪F.N 6, tcU x⟫)
-    (hal : vmAl x ≤ 1) (hCA : (1 - vmAl x) / (vmGa x * wKap7 x) < vmC x / vmA x) : Gen.LexAny F :=
-  lexAny_of_tcb_le1_g F hc hRA hdec hk7 htie h0 h1 h5 h2 h6 hCA
-
-/-! ### Wtie: the W tie closer -/
 
 theorem tw_bridge {a3 b3 c3 a4 b4 c4 a5 b5 c5 s t : ℝ}
     (ha3 : a3 = 1 + s * (a4 - 1) + t * (a5 - 1)) (hb3 : b3 = s * b4 + t * b5) (hc3 : c3 = s * c4 + t * c5)
@@ -383,44 +357,6 @@ theorem tw_X (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 -
     (s := s) (t := t) (by linarith) hb hc hk a4pos a5pos hS4 hP
   unfold k0c6 k0DK
   exact this
-
-/-- Tie version of `w_k6real`: strict `X > 0` and the equality `A alpha = C (beta + gamma - 1)`. -/
-theorem tw_k6 {A C α β γ m t a4 a5 c2 c6 DK : ℝ} (hA : 0 < A) (hC : 0 < C) (ht : 0 < t)
-    (hα0 : 0 < α) (hγ : 0 < γ) (hα : c2 * α * t = a4 * m) (hβ : c2 * β * t = a4)
-    (hγ' : c2 * γ = c6) (hc2 : 0 < c2) (hc2d : c2 = a4 + DK) (hc6 : c6 = c2 + a5 - a4) (hDK : DK < 0)
-    (hX : 0 < c6 * m * a4 + DK * ((1 - t) * a4 + t * a5)) (hreg : A * α = C * (β + γ - 1)) :
-    α = m * β ∧ 1 < t * β ∧ 0 < β + γ - 1 ∧ A * (t * β - 1) < C * γ := by
-  have hct : 0 < c2 * t := mul_pos hc2 ht
-  have h1 : α = m * β := by
-    apply mul_left_cancel₀ hct.ne'
-    linear_combination hα - m * hβ
-  have h2 : 1 < t * β := by
-    have : c2 * (t * β - 1) = -DK := by linear_combination hβ - hc2d
-    by_contra hn
-    nlinarith [mul_nonneg hc2.le (sub_nonneg.2 (not_lt.1 hn))]
-  have h3 : 0 < β + γ - 1 := by
-    have : 0 < A * α := mul_pos hA hα0
-    by_contra hn
-    nlinarith [mul_nonneg hC.le (neg_nonneg.2 (not_lt.1 hn))]
-  refine ⟨h1, h2, h3, ?_⟩
-  have hβ' : β = a4 / (t * c2) := by field_simp; linarith
-  have hγ'' : γ = c6 / c2 := by field_simp; linarith
-  have hα' : α = m * a4 / (t * c2) := by field_simp; linarith
-  have G : t * c2 ^ 2 * (γ * α - (t * β - 1) * (β + γ - 1)) =
-      c6 * m * a4 + DK * ((1 - t) * a4 + t * a5) := by
-    rw [hβ', hγ'', hα']
-    have hc6' : c6 = a5 + DK := by linarith
-    have hc2' : c2 = a4 + DK := hc2d
-    field_simp
-    rw [hc6']
-    rw [hc2'] at *
-    ring
-  have G1 : 0 < γ * α - (t * β - 1) * (β + γ - 1) := by
-    have : 0 < t * c2 ^ 2 * (γ * α - (t * β - 1) * (β + γ - 1)) := by rw [G]; exact hX
-    exact (mul_pos_iff_of_pos_left (by positivity)).1 this
-  by_contra hn
-  have hn' := not_lt.1 hn
-  nlinarith [mul_le_mul_of_nonneg_right hn' h3.le, mul_pos hA G1, congrArg (fun z => γ * z) hreg]
 
 /-- Tie version of `w_k6real_g` (`DK <= 0`): strict `X > 0` and the equality `A alpha = C (beta + gamma - 1)`. -/
 theorem tw_k6_g {A C α β γ m t a4 a5 c2 c6 DK : ℝ} (hA : 0 < A) (hC : 0 < C) (ht : 0 < t)
@@ -579,17 +515,5 @@ theorem lexAny_of_Wtie_g (F : S0xFac 9 s0x_S24 x)
     ⟨l25, l50, l60, l04, l64, l20, l26, l24⟩ (by decide)
   exact w_f8 F
 
-
-theorem lexAny_of_Wtie (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hs1 : 1 < s)
-    (hDK : k0DK x < 0) (hΔ : 0 < Delta24 x) (h4 : 1 ≤ oblX0 x 4)
-    (htie : vmA x = wKap7 x * vmC x)
-    (ht : t ≤ 1 ∨ (t - 1) * vmC x < (s + t - 1) * wKap6 x t * vmA x) : Gen.LexAny F :=
-  lexAny_of_Wtie_g F hkJ hc hRA hdec ht0 hs1 hDK.le hΔ h4 htie (by
-    rcases ht with h | h
-    · exact Or.inl ⟨h, Or.inr hDK⟩
-    · exact Or.inr h)
 
 end Minimality.T24.OSpec

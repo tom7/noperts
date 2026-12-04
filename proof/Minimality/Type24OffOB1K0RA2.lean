@@ -188,7 +188,7 @@ theorem lexAny_of_ra2_P23b (F : S0xFac 9 s0x_S24 x)
      by rcases hB' with h | h | h | h
         exacts [Or.inl (lt _ _ h), Or.inr (Or.inl (lt _ _ h)), Or.inr (Or.inr (Or.inl (lt _ _ h))), Or.inr (Or.inr (Or.inr (lt _ _ h)))]⟩ (by decide)
 
-/-- General form of `lexAny_of_ra2_QP`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3`. -/
+/-- General form of the former wide wrapper `lexAny_of_ra2_QP`: drops the unused hypotheses `hkJ hs ht0 hst hDK hB3`. -/
 theorem lexAny_of_ra2_QP_g
     (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)
@@ -226,17 +226,5 @@ theorem lexAny_of_ra2_QP_g
     [] trivial [] trivial [[(2, 5)], [(5, 3)], [(3, 4)], [(2, 1)], [(1, 6)], [(6, 4)]]
     ⟨ra2_L _ _ _ _ _ _ d25, ra2_L _ _ _ _ _ _ d53, ra2_L _ _ _ _ _ _ d34, ra2_L _ _ _ _ _ _ d21,
      ra2_L _ _ _ _ _ _ d16, ra2_L _ _ _ _ _ _ d64⟩ (by decide)
-
-theorem lexAny_of_ra2_QP (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hc3 : oblX6 x 3 = 1) (hc4 : oblX6 x 4 = 1)
-    (h1 : 0 < ⟪F.N 1, qU x⟫) (h2 : 0 < ⟪F.N 2, qU x⟫) (h3 : 0 < ⟪F.N 3, qU x⟫) (h4 : 0 < ⟪F.N 4, qU x⟫)
-    (h5 : ⟪F.N 5, qU x⟫ < 0) (h6 : ⟪F.N 6, qU x⟫ < 0) (h7 : ⟪F.N 7, qU x⟫ < 0)
-    (hz21 : ⟪x 2 - x 1, qU x⟫ < 0) (hz25 : ⟪x 2 - x 5, qU x⟫ < 0)
-    (hz13 : ⟪x 1 - x 3, qU x⟫ < 0) (hz53 : ⟪x 5 - x 3, qU x⟫ < 0) : Gen.LexAny F :=
-  lexAny_of_ra2_QP_g F hc hRA hdec hc3 hc4 h1 h2 h3 h4 h5 h6 h7 hz21 hz25 hz13 hz53
 
 end Minimality.T24.OSpec

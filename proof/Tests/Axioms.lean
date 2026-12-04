@@ -6619,9 +6619,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.x2_tx2
 
 -- V_BC cell closer (Carbon A125) (Type24OffOB1K0VBC)
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc_gt
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc_lt
 
 -- edge views P (under D1) and R (Type24OffOB1K0PR)
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_P_D1
@@ -6642,50 +6639,28 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.tcU
 
 -- V_AC-star and 5-sign V_BC (Carbon A126) (Type24OffOB1K0VS)
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vacstar
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc5
 
 -- QA: 4 right-angle closers (Carbon A126) (Type24OffOB1K0QA)
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_57
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_157
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_0157
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_012567
 
 -- QC: 3 right-angle closers (Carbon A126) (Type24OffOB1K0QC)
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_057
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_02567
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_0567
 
 -- TC: 3 right-angle closers (Carbon A126) (Type24OffOB1K0TC)
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_tcb_gt1
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_tcb_le1
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Wtie
 
 -- QB: 4 right-angle closers (Carbon A126) (Type24OffOB1K0QB)
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_67
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_567
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_1567
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_Q_01567
 
 -- c3 = c4 = 1 corner closers (edge-(3,6) view) (Type24OffOB1K0C34)
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_c34_V1gt
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_c34_V1tie
 
 -- J0 RA tie identities (D3, D4b) (Type24OffOB1J0RAId)
 #assert_standard_axioms Minimality.T24.OSpec.d3_v2zero_p25_nonpos
 #assert_standard_axioms Minimality.T24.OSpec.d4b_one_lt_t
 
 -- 5-sign V_BC and V_AC-star without K_aff = 0 (Type24OffOB1K0NoKJ)
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vbc5_nokJ
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_vacstar_nokJ
 
 -- J0 RA s > 1 off the valley (5:023 views; pmp weakened) (Type24OffOB1J0RASgt1)
 #assert_standard_axioms Minimality.T24.OSpec.j0ra_sgt1_nv_ppp
 #assert_standard_axioms Minimality.T24.OSpec.j0ra_sgt1_nv_pmp_w
 
 -- RA residue: the x0 - x5 view (V2a-b) (Type24OffOB1K0RA3V2)
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra3_V2a
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra3_V2b
 
 -- V*: one view closes ResB1T (Type24OffOB1B1TVStar)
 #assert_standard_axioms Minimality.T24.OSpec.vstar_f1
@@ -6708,7 +6683,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- RA residue: QP corner view, P23b, P23a weakened (Type24OffOB1K0RA2)
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra2_P23b
-#assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra2_QP
 #assert_standard_axioms Minimality.T24.OSpec.lexAny_of_ra2_P23a_w
 
 -- General (_g) right-angle closers: unused hypotheses dropped, DK <= 0

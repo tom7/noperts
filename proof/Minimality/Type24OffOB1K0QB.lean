@@ -218,7 +218,7 @@ theorem qb_lex_chain (F : S0xFac 9 s0x_S24 x)
 
 
 
-/-- General form of `lexAny_of_Q_67`: drops the unused hypotheses `hst hB3`. -/
+/-- General form of the former wide wrapper `lexAny_of_Q_67`: drops the unused hypotheses `hst hB3`. -/
 theorem lexAny_of_Q_67_g
     (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
@@ -243,21 +243,7 @@ theorem lexAny_of_Q_67_g
     ⟨h0, h1, h2, qb_f3 F, qb_f4 F, h5, h6, qb_f7 F, qb_f8a F, qb_f8b F, qb_f8c F⟩
     [] trivial [] trivial [[(2, 5)], [(5, 3)], [(3, 6)]] ⟨l25, l53, l36⟩ (by decide)
 
-theorem lexAny_of_Q_67 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hk7 : 0 < wKap7 x)
-    (h0 : 0 < ⟪F.N 0, qU x⟫)
-    (h1 : 0 < ⟪F.N 1, qU x⟫)
-    (h2 : 0 < ⟪F.N 2, qU x⟫)
-    (h5 : 0 < ⟪F.N 5, qU x⟫)
-    (h6 : ⟪F.N 6, qU x⟫ < 0)
-    (ht1 : t ≤ 1) : Gen.LexAny F :=
-  lexAny_of_Q_67_g F hkJ hc hRA hdec hs ht0 hDK.le hk7 h0 h1 h2 h5 h6 ht1
-
-/-- General form of `lexAny_of_Q_567`: drops the unused hypotheses `hst hB3`. -/
+/-- General form of the former wide wrapper `lexAny_of_Q_567`: drops the unused hypotheses `hst hB3`. -/
 theorem lexAny_of_Q_567_g
     (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
@@ -282,21 +268,7 @@ theorem lexAny_of_Q_567_g
     ⟨h0, h1, h2, qb_f3 F, qb_f4 F, h5, h6, qb_f7 F, qb_f8a F, qb_f8b F, qb_f8c F⟩
     [] trivial [] trivial [[(2, 5)], [(5, 3)], [(3, 6)]] ⟨l25, l53, l36⟩ (by decide)
 
-theorem lexAny_of_Q_567 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hk7 : 0 < wKap7 x)
-    (h0 : 0 < ⟪F.N 0, qU x⟫)
-    (h1 : 0 < ⟪F.N 1, qU x⟫)
-    (h2 : 0 < ⟪F.N 2, qU x⟫)
-    (h5 : ⟪F.N 5, qU x⟫ < 0)
-    (h6 : ⟪F.N 6, qU x⟫ < 0)
-    (ht1 : t ≤ 1) : Gen.LexAny F :=
-  lexAny_of_Q_567_g F hkJ hc hRA hdec hs ht0 hDK.le hk7 h0 h1 h2 h5 h6 ht1
-
-/-- General form of `lexAny_of_Q_1567`: drops the unused hypotheses `hst hB3`. -/
+/-- General form of the former wide wrapper `lexAny_of_Q_1567`: drops the unused hypotheses `hst hB3`. -/
 theorem lexAny_of_Q_1567_g
     (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
@@ -321,21 +293,7 @@ theorem lexAny_of_Q_1567_g
     ⟨h0, h1, h2, qb_f3 F, qb_f4 F, h5, h6, qb_f7 F, qb_f8a F, qb_f8b F, qb_f8c F⟩
     [] trivial [] trivial [[(2, 5)], [(5, 3)], [(3, 6)], [(6, 0)]] ⟨l25, l53, l36, l60⟩ (by decide)
 
-theorem lexAny_of_Q_1567 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hk7 : 0 < wKap7 x)
-    (h0 : 0 < ⟪F.N 0, qU x⟫)
-    (h1 : ⟪F.N 1, qU x⟫ < 0)
-    (h2 : 0 < ⟪F.N 2, qU x⟫)
-    (h5 : ⟪F.N 5, qU x⟫ < 0)
-    (h6 : ⟪F.N 6, qU x⟫ < 0)
-    (ht1 : t ≤ 1) : Gen.LexAny F :=
-  lexAny_of_Q_1567_g F hkJ hc hRA hdec hs ht0 hDK.le hk7 h0 h1 h2 h5 h6 ht1
-
-/-- General form of `lexAny_of_Q_01567`: drops the unused hypotheses `hst hB3`. -/
+/-- General form of the former wide wrapper `lexAny_of_Q_01567`: drops the unused hypotheses `hst hB3`. -/
 theorem lexAny_of_Q_01567_g
     (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
@@ -359,19 +317,5 @@ theorem lexAny_of_Q_01567_g
     [(0, 0, .neg), (1, 0, .neg), (2, 0, .pos), (3, 0, .pos), (4, 0, .pos), (5, 0, .neg), (6, 0, .neg), (7, 0, .neg), (8, 0, .zero), (8, 1, .zero), (8, 2, .pos)]
     ⟨h0, h1, h2, qb_f3 F, qb_f4 F, h5, h6, qb_f7 F, qb_f8a F, qb_f8b F, qb_f8c F⟩
     [] trivial [] trivial [[(2, 5)], [(5, 3)], [(3, 6)], [(6, 0)]] ⟨l25, l53, l36, l60⟩ (by decide)
-
-theorem lexAny_of_Q_01567 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hk7 : 0 < wKap7 x)
-    (h0 : ⟪F.N 0, qU x⟫ < 0)
-    (h1 : ⟪F.N 1, qU x⟫ < 0)
-    (h2 : 0 < ⟪F.N 2, qU x⟫)
-    (h5 : ⟪F.N 5, qU x⟫ < 0)
-    (h6 : ⟪F.N 6, qU x⟫ < 0)
-    (ht1 : t ≤ 1) : Gen.LexAny F :=
-  lexAny_of_Q_01567_g F hkJ hc hRA hdec hs ht0 hDK.le hk7 h0 h1 h2 h5 h6 ht1
 
 end Minimality.T24.OSpec

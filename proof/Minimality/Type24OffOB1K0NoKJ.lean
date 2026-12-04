@@ -68,7 +68,7 @@ theorem nkj_vbc5_gt (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   have : F.f 8 (x 0) < 0 := F.neg 8 0 (by decide)
   linarith
 
-/-- General form of `lexAny_of_vbc5_nokJ`: drops the unused hypotheses `hs ht0 hst hDK hB3`. -/
+/-- General form of the former wide wrapper `lexAny_of_vbc5_nokJ`: drops the unused hypotheses `hs ht0 hst hDK hB3`. -/
 theorem lexAny_of_vbc5_nokJ_g
     (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)
@@ -85,17 +85,6 @@ theorem lexAny_of_vbc5_nokJ_g
   rcases lt_or_gt_of_ne hne with h | h
   · exact nkj_vbc5_lt F hc hRA hdec h0 h1 h5 h2 h6 h
   · exact nkj_vbc5_gt F hc hRA hdec h0 h1 h5 h2 h6 h
-
-/-- **5-sign V_BC without hkJ** (K_aff = 0 not needed: the five level-1 signs and f2, f6 are hypotheses). -/
-theorem lexAny_of_vbc5_nokJ (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (h0 : ⟪F.N 0, vbU x⟫ < 0) (h1 : ⟪F.N 1, vbU x⟫ < 0) (h5 : ⟪F.N 5, vbU x⟫ < 0)
-    (h2 : 0 < ⟪F.N 2, vbU x⟫) (h6 : 0 < ⟪F.N 6, vbU x⟫)
-    (hne : vmC x / vmB x ≠ vmBe x / vmGa x) : Gen.LexAny F
-  :=
-  lexAny_of_vbc5_nokJ_g F hc hRA hdec h0 h1 h5 h2 h6 hne
 
 theorem nkj_idB1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
@@ -135,7 +124,7 @@ theorem nkj_idB1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     nlinarith [mul_nonneg hn h4.le]
   linarith
 
-/-- General form of `nkj_vacstar_w`: drops the unused hypotheses `hs hDK ht1`. -/
+/-- General form of the former wide wrapper `nkj_vacstar_w`: drops the unused hypotheses `hs hDK ht1`. -/
 theorem nkj_vacstar_w_g
     (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)
@@ -184,17 +173,7 @@ theorem nkj_vacstar_w_g
       ⟨f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [(0, false), (4, false)] ⟨hN, l4⟩
       [[(4, 3)], [(3, 2)], [(3, 0)]] ⟨d43, d32, d30⟩ (by decide)
 
-theorem nkj_vacstar_w (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
-    (hDK : k0DK x < 0) (ht1 : 1 ≤ t)
-    (h7 : F.f 7 (x 0) < F.f 7 (x 4))
-    (hreg : vmC x / vmA x < vmAl x / vmGa x)
-    (hid : vmAl x * vsGa1 x < vsAl1 x * vmGa x)
-    (h2 : 0 < ⟪F.N 2, vsU x⟫) (h6 : 0 < ⟪F.N 6, vsU x⟫) : Gen.LexAny F :=
-  nkj_vacstar_w_g F hc hRA hdec h7 hreg hid h2 h6
-
-/-- General form of `lexAny_of_vacstar_nokJ`: drops the unused hypotheses `hst hB3`. -/
+/-- General form of the former wide wrapper `lexAny_of_vacstar_nokJ`: drops the unused hypotheses `hst hB3`. -/
 theorem lexAny_of_vacstar_nokJ_g
     (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)
@@ -212,18 +191,5 @@ theorem lexAny_of_vacstar_nokJ_g
   have hU : vacU x = vsU x := rfl
   rw [hU] at h2 h6
   exact nkj_vacstar_w_g F hc hRA hdec h7 hreg (nkj_idB1 F hc hRA hdec hs ht0 hB1) h2 h6
-
-/-- **V_AC-star without hkJ**: f2, f6 signs on the level-1 vector as hypotheses. -/
-theorem lexAny_of_vacstar_nokJ (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (ht1 : 1 ≤ t)
-    (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (h7 : F.f 7 (x 0) < F.f 7 (x 4))
-    (hreg : vmC x / vmA x < vmAl x / vmGa x)
-    (h2 : 0 < ⟪F.N 2, vacU x⟫) (h6 : 0 < ⟪F.N 6, vacU x⟫) : Gen.LexAny F
-  :=
-  lexAny_of_vacstar_nokJ_g F hc hRA hdec hs ht0 hB1 h7 hreg h2 h6
 
 end Minimality.T24.OSpec
