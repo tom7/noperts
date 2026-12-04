@@ -3415,7 +3415,10 @@ theorem Chamber29Remaining.lowP0_axial_saturation (N : NF29 x)
     let v := x 4-x 6
     let w := x 1-x 4
     ⟪u,v⟫ = 0 ∧ ⟪v,v⟫ = fourth0143LowerSlope N*⟪u,u⟫ ∧
-      ⟪w,v⟫+r*⟪u,w⟫ = r*⟪u,u⟫-⟪v,v⟫ := by
+      ⟪w,v⟫+r*⟪u,w⟫ = r*⟪u,u⟫-⟪v,v⟫ ∧
+      (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+        (⟪x 5-x 6,v⟫+r*⟪u,x 5-x 6⟫) =
+        -((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫ := by
   let l := fourth0143LowerSlope N
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let k := N.t*(N.h0-1)
@@ -3426,7 +3429,11 @@ theorem Chamber29Remaining.lowP0_axial_saturation (N : NF29 x)
   let B := ⟪v,v⟫
   let U := ⟪u,u⟫
   let D := ⟪w,v⟫+r*⟪u,w⟫
-  change A = 0 ∧ B = l*U ∧ D = r*U-B
+  let f := x 5-x 6
+  let X5 := (1-N.t)*(-N.a0)-N.s*N.b0
+  let g := N.s+N.t-1
+  change A = 0 ∧ B = l*U ∧ D = r*U-B ∧
+    (k+p)*(⟪f,v⟫+r*⟪u,f⟫) = -X5*B
   change (k+p)*(r-l) = l*N.b0 at heq
   obtain ⟨hl,hlview⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
   have hr := hl.trans_le hlr
@@ -3459,10 +3466,29 @@ theorem Chamber29Remaining.lowP0_axial_saturation (N : NF29 x)
   change (k+N.t)*(r*(U-A)-(B-A))-N.b0*(B+r*A) ≤ (N.t-p)*D at hd1
   change p*D ≤ N.b0*(B+r*A)-k*(r*(U-A)-(B-A)) at hd2
   simp only [hA,sub_zero,mul_zero,add_zero] at hd1 hd2
-  refine ⟨hA,hB,le_antisymm (le_of_mul_le_mul_left ?_ hp0)
-    (le_of_mul_le_mul_left ?_ (sub_pos.mpr hp))⟩
-  · linarith only [hd2,hH]
-  · linarith only [hd1,hH]
+  have hD : D = r*U-B := by
+    apply le_antisymm (le_of_mul_le_mul_left ?_ hp0)
+      (le_of_mul_le_mul_left ?_ (sub_pos.mpr hp))
+    · linarith only [hd2,hH]
+    · linarith only [hd1,hH]
+  refine ⟨hA,hB,hD,?_⟩
+  have hvw : g • w = (1-N.t) • v+N.t • f := by
+    dsimp [g,w,v,f]
+    nf29_vec N
+  have e1 := congrArg (fun y : ℝ³ => ⟪y,v⟫) hvw
+  have e2 := congrArg (fun y : ℝ³ => ⟪u,y⟫) hvw
+  simp only [inner_add_left,real_inner_smul_left] at e1
+  simp only [inner_add_right,real_inner_smul_right,show ⟪u,v⟫ = 0 from hA,mul_zero,zero_add] at e2
+  have ew : g*D = (1-N.t)*B+N.t*(⟪f,v⟫+r*⟪u,f⟫) := by
+    dsimp only [D,B]
+    nlinarith only [e1, congrArg (fun y : ℝ => r*y) e2]
+  have es : g*N.b0-(1-N.t)*(k+p) = -N.t*X5 := by
+    dsimp [g,k,p,X5,NF29.P0_sp]
+    ring
+  apply mul_left_cancel₀ N.ht.ne'
+  nlinarith only [congrArg (fun y : ℝ => (k+p)*y) ew,
+    congrArg (fun y : ℝ => g*y) (show (k+p)*D = N.b0*B by rw [hD]; exact hH),
+    congrArg (fun y : ℝ => y*B) es]
 
 /-- At the effective critical slope, at least one facing must already
 have reached its wall. This states the shape-only cut without a slope quantifier. -/
@@ -3882,7 +3908,9 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
         ((N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
             (r-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0 →
           ⟪u,v⟫ = 0 ∧ ⟪v,v⟫ = fourth0143LowerSlope N*⟪u,u⟫ ∧
-            ⟪x 1-x 4,v⟫+r*⟪u,x 1-x 4⟫ = r*⟪u,u⟫-⟪v,v⟫)) ∧
+            ⟪x 1-x 4,v⟫+r*⟪u,x 1-x 4⟫ = r*⟪u,u⟫-⟪v,v⟫ ∧
+            (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+              (⟪w,v⟫+r*⟪u,w⟫) = -((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫)) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
