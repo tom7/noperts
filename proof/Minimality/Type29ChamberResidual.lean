@@ -501,6 +501,15 @@ theorem Chamber29Remaining.dG4_pos_of_t_ge_one (N : NF29 x)
   (mul_nonneg (div_nonneg (sub_nonneg.mpr ht) N.hs.le) N.hDD.le).trans_lt
     (Chamber29Remaining.dG4_slope_lower_bound N h)
 
+/-- The cap excess contributes a strictly negative lateral term to D234. -/
+theorem D234_lt_t_del2 (N : NF29 x) : N.D234 < N.t*N.del2 := by
+  dsimp only [NF29.D234,NF29.del2]
+  nlinarith only [mul_neg_of_neg_of_pos N.hb2 (sub_pos.mpr N.hst)]
+
+theorem D234_lt_del2_below_wall (N : NF29 x) (ht : N.t < 1) : N.D234 < N.del2 := by
+  have hd : 0 < N.del2 := by dsimp [NF29.del2]; linarith only [N.t345_2]
+  exact (D234_lt_t_del2 N).trans (by simpa only [one_mul] using mul_lt_mul_of_pos_right ht hd)
+
 /-- Height reversal orders the two base determinants and tightens
 the upper bound on the cap determinant at 234. -/
 theorem Chamber29Remaining.height_reversal_determinants (N : NF29 x)
@@ -517,13 +526,7 @@ theorem Chamber29Remaining.height_reversal_determinants (N : NF29 x)
   have hP : N.V = (N.h0-N.h2) + N.P5-N.P4 := by
     dsimp [NF29.V, NF29.P4, NF29.P5]
     ring
-  have hD : N.D234 < N.t*N.del2 := by
-    have heq : N.D234 = N.t*N.del2 + N.b2*(N.s+N.t-1) := by
-      dsimp [NF29.D234, NF29.del2]
-      ring
-    rw [heq]
-    linarith only [mul_neg_of_neg_of_pos N.hb2 (sub_pos.mpr N.hst)]
-  have hD' := hD.trans (mul_lt_mul_of_pos_left hdel N.ht)
+  have hD' := (D234_lt_t_del2 N).trans (mul_lt_mul_of_pos_left hdel N.ht)
   have hP0 : N.t*N.del0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t := by
     dsimp [NF29.del0,NF29.P0_sp]
     nlinarith only [mul_pos h.1.2.1 (sub_pos.mpr N.hst)]
@@ -1763,6 +1766,16 @@ def Chamber0143CriticalFacings (N : NF29 x) : Prop :=
   N.t ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t ∧
     ⟪F.N 0,q⟫ < 0 ∧ 0 < ⟪F.N 3,q⟫ ∧ ⟪F.N 4,q⟫ < 0
 
+private theorem fourth0143_012_axial_facing (N : NF29 x) :
+    ⟪(s0x_fac29 N.facets).N 0,x 3-x 6⟫ =
+      (-N.D02+N.t*N.P4+N.s*N.P5)*N.D^2 := by
+  rw [← (s0x_fac29 N.facets).hN]
+  change N.f012.f (x 3)-N.f012.f (x 6) = _
+  dsimp only [NF29.f012,Face16.ofPoly,NF29.D02,NF29.P4,NF29.P5]
+  nf29_simp N
+  simp only [det3c,NF29.D]
+  ring
+
 /-- After clearing positive denominators, the critical-slope test uses
 only normal-form parameters. -/
 theorem chamber0143CriticalFacings_iff (N : NF29 x) :
@@ -1793,13 +1806,8 @@ theorem chamber0143CriticalFacings_iff (N : NF29 x) :
     nf29_simp N
     simp only [det3c,NF29.D]
     ring
-  have h0u : ⟪F.N 0,u⟫ = (-N.D02+N.t*N.P4+N.s*N.P5)*N.D^2 := by
-    rw [← F.hN]
-    change N.f012.f (x 3)-N.f012.f (x 6) = _
-    dsimp only [NF29.f012,Face16.ofPoly,NF29.D02,NF29.P4,NF29.P5]
-    nf29_simp N
-    simp only [det3c,NF29.D]
-    ring
+  have h0u : ⟪F.N 0,u⟫ = (-N.D02+N.t*N.P4+N.s*N.P5)*N.D^2 :=
+    fourth0143_012_axial_facing N
   have h3u : ⟪F.N 3,u⟫ = (NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t)*N.D^2 := by
     rw [← F.hN]
     change N.f035.f (x 3)-N.f035.f (x 6) = _
@@ -2126,6 +2134,18 @@ theorem fourth02143_slope_cell (N : NF29 x) (r : ℝ) (hr : 0 < r)
   · exact hh.le
   · exact hh.ge
 
+/-- A positive second-height margin imposes the stricter cap cut on
+del2, and therefore implies the D234 cut used at the upper view. -/
+theorem secondHeight_margin_cap_cut (N : NF29 x) (ht : N.t < 1)
+    (hm : 0 < (1-N.t)*(N.a2+N.h2)+N.s*N.b2) :
+    N.del2 < 1 ∧ N.D234 < N.t := by
+  have hdel : N.del2 < 1 := by
+    apply lt_of_mul_lt_mul_left _ (sub_pos.mpr ht).le
+    dsimp only [NF29.del2]
+    nlinarith only [hm, mul_neg_of_neg_of_pos N.hb2 (sub_pos.mpr N.hst)]
+  exact ⟨hdel, (D234_lt_t_del2 N).trans
+    (by simpa only [mul_one] using mul_lt_mul_of_pos_left hdel N.ht)⟩
+
 /-- The axial view beyond the 03 critical slope with the 02143 facings. -/
 def Chamber02143UpperRay (N : NF29 x) (r : ℝ) : Prop :=
   let F := s0x_fac29 N.facets
@@ -2211,7 +2231,7 @@ theorem Chamber29Remaining.chamber02143_upper_cases (N : NF29 x)
     IsRupert (univ.image x) ∨
       let z := fun i => ⟪x i,fourth0143Slope x r⟫
       z 0 ≤ z 2 ∧ z 1 ≤ z 2 ∧ z 2 < z 3 ∧ z 3 < z 4 ∧
-        N.D234 < N.t ∧ 0 < (1-N.t)*(N.a2+N.h2)+N.s*N.b2 := by
+        0 < (1-N.t)*(N.a2+N.h2)+N.s*N.b2 := by
   let l := fourth0143LowerSlope N
   have hfacts := hg
   obtain ⟨hl,_,hgap,h0,h1,h2,h3,h4⟩ := hfacts
@@ -2329,7 +2349,7 @@ theorem Chamber29Remaining.chamber02143_upper_cases (N : NF29 x)
           (mul_nonneg_of_nonpos_of_nonpos hbad hvnonpos)))
         (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hsmall.le) heq)
       exact hnR.not_ge (hval ▸ mul_nonneg hS.le h21)
-    exact Or.inr ⟨h02,h12,h23',h34,hsmall,hcpos⟩
+    exact Or.inr ⟨h02,h12,h23',h34,hcpos⟩
 
 private theorem robUni_fourth02143_of_14 (z : Fin 7 → ℝ)
     (h34 : z 3 < z 4) (h41 : z 4 < z 1)
@@ -2417,7 +2437,7 @@ and the metric lies below the explicit third-edge coupling margin. -/
 theorem Chamber29Remaining.rupert_of_upper02143_metric_gap (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (r : ℝ) (hg : Chamber02143UpperRay N r)
-    (hshape : N.t ≤ N.D234 ∨ (1-N.t)*(N.a2+N.h2)+N.s*N.b2 ≤ 0)
+    (hshape : (1-N.t)*(N.a2+N.h2)+N.s*N.b2 ≤ 0)
     (hm : let l := fourth0143LowerSlope N
           let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
           l*p*(r-l)*(-⟪x 1-x 4,x 3-x 6⟫) <
@@ -2425,8 +2445,8 @@ theorem Chamber29Remaining.rupert_of_upper02143_metric_gap (N : NF29 x)
     IsRupert (univ.image x) := by
   by_cases h14 : ⟪x 1,fourth0143Slope x r⟫ ≤ ⟪x 4,fourth0143Slope x r⟫
   · refine (h.chamber02143_upper_cases N hc hs r hg h14).resolve_right ?_
-    rintro ⟨_,_,_,_,hD,hC⟩
-    exact hshape.elim (not_le_of_gt hD) (not_le_of_gt hC)
+    rintro ⟨_,_,_,_,hC⟩
+    exact hC.not_ge hshape
   · refine (h.chamber02143_opposite_cases N hc hs r hg (lt_of_not_ge h14)).resolve_right ?_
     intro hf
     exact (not_le_of_gt hm) hf.2.2.2
@@ -2436,7 +2456,7 @@ strictly inside the covered metric region of the upper view. -/
 theorem Chamber29Remaining.rupert_of_upper02143_right_third (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (r : ℝ) (hg : Chamber02143UpperRay N r)
-    (hshape : N.t ≤ N.D234 ∨ (1-N.t)*(N.a2+N.h2)+N.s*N.b2 ≤ 0)
+    (hshape : (1-N.t)*(N.a2+N.h2)+N.s*N.b2 ≤ 0)
     (h34 : ⟪x 3-x 6,x 4-x 6⟫ = 0) (h35 : ⟪x 3-x 6,x 5-x 6⟫ = 0) :
     IsRupert (univ.image x) := by
   apply h.rupert_of_upper02143_metric_gap N hc hs r hg hshape
@@ -2662,6 +2682,90 @@ theorem FourthFifthHeightBand.lowP0_cap_determinants (N : NF29 x)
     sub_pos.mp (pos_of_mul_pos_right hcomp N.ht.le), ?_⟩
   simpa only [one_mul] using mul_lt_mul_of_pos_right hh hp5
 
+/-- The 023 facing gap is controlled by both the base determinant and
+the 012 determinant. The two bounds share the negative fourth coefficient. -/
+theorem Chamber29Remaining.below_walls_gap_bounds (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1) :
+    let g := (1-N.s)*N.dG4-N.t*N.dG
+    g < N.t*N.P4 ∧ g < N.t*N.D02 := by
+  have hg4 := (h.double_negative_both_below N hc hs).2.1
+  have hgap := (h.double_negative_shape_bounds N hc).2.1
+  have hp : -N.dG < N.P4 := by
+    dsimp only [NF29.dG,NF29.P4]
+    linarith only [hgap,h.1.2.1,N.hb2]
+  have hd : -N.dG < N.D02 := by
+    have hp := N.hDG5
+    dsimp only [NF29.dG,NF29.D02]
+    linarith only [hp]
+  constructor
+  · nlinarith only [mul_lt_mul_of_pos_left hp N.ht,
+      mul_neg_of_pos_of_neg (sub_pos.mpr hs) hg4]
+  · nlinarith only [mul_lt_mul_of_pos_left hd N.ht,
+      mul_neg_of_pos_of_neg (sub_pos.mpr hs) hg4]
+
+/-- The low-P0 branch compares the cap determinants, the 023 facing
+gap, and the normalized 234 determinant. -/
+theorem Chamber29Remaining.lowP0_ranked_comparisons (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) :
+    N.D02 < N.P4 ∧ N.D02 < N.h0*N.P5 ∧ N.DG5 < N.h0*N.P5 ∧
+      (1-N.s)*N.dG4-N.t*N.dG < N.t*N.P5 ∧
+      N.D234 < N.h2*N.t ∧ N.D234 < N.h0*N.t := by
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hh0 := hh2.trans hh20
+  have hband := h.double_negative_height_band N hc hs
+  obtain ⟨hg,hd,_⟩ := FourthFifthHeightBand.lowP0_cap_determinants N hband
+    h.1.2.1 hc.1 (h.double_negative_both_below N hc hs).1 hh2 hp
+  have hp5 : 0 < N.P5 := by simpa [NF29.P5,mul_comm] using N.hF4
+  have hd0 : N.D02 < N.h0*N.P5 := hd.trans (by
+    simpa only [one_mul] using mul_lt_mul_of_pos_right hh0 hp5)
+  have hm := (FourthFifthHeightBand.lowP0_secondHeight N hband h.1.2.1 hc.1 hp).1
+  have hd234 := (secondHeight_margin_cap_cut N hc.1 hm).2
+  exact ⟨hd.trans (h.double_negative_shape_bounds N hc).2.2.1, hd0, hg.trans hd0,
+    (h.below_walls_gap_bounds N hc hs).2.trans (mul_lt_mul_of_pos_left hd N.ht),
+    hd234.trans (by simpa only [one_mul] using mul_lt_mul_of_pos_right hh2 N.ht),
+    hd234.trans (by simpa only [one_mul] using mul_lt_mul_of_pos_right hh0 N.ht)⟩
+
+/-- On the upper axial ray, the 012 facing must have reversed from
+its sign at the fourth edge. A nonnegative axial coefficient makes
+this impossible at any positive slope. -/
+theorem Chamber29Remaining.upper02143_cap_cut (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (r : ℝ) (hg : Chamber02143UpperRay N r) :
+    N.t*N.P4+N.s*N.P5 < N.D02 ∧
+      N.t ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t := by
+  let F := s0x_fac29 N.facets
+  let u := x 3-x 6
+  let v := x 4-x 6
+  have hfour := fourthEdge_012_forward_of_0153 N hc hs
+  have hD := sq_pos_of_ne_zero N.hD
+  obtain ⟨_,_,h0v,_⟩ := fourthEdge_reverse_facing_values N
+  change ⟪F.N 0,x 6-x 4⟫ =
+    ((1-N.s)*N.P5-N.t*N.P4)*N.D^2 at h0v
+  have hv : 0 < ⟪F.N 0,v⟫ := by
+    rw [show v = -(x 6-x 4) by dsimp [v]; abel,inner_neg_right,h0v,neg_pos]
+    exact mul_neg_of_neg_of_pos (sub_neg.mpr hfour) hD
+  have hu : ⟪F.N 0,u⟫ = (-N.D02+N.t*N.P4+N.s*N.P5)*N.D^2 :=
+    fourth0143_012_axial_facing N
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hk : 0 < N.t*(N.h0-1) := mul_pos N.ht (sub_pos.mpr (hh2.trans hh20))
+  obtain ⟨hr,_,_,_⟩ := h.chamber02143_axial_comparisons N r hg hk
+  have hcut : N.t*N.P4+N.s*N.P5 < N.D02 := by
+    by_contra! hn
+    have hupos : 0 ≤ ⟪F.N 0,u⟫ := by
+      rw [hu]
+      exact mul_nonneg (by linarith only [hn]) hD.le
+    have hz := hg.2.2.2.1
+    change 0 < ⟪F.N 0,-r • u-v⟫ at hz
+    rw [inner_sub_right,real_inner_smul_right] at hz
+    linarith only [hz,hv,mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hr.le) hupos]
+  refine ⟨hcut,?_⟩
+  by_contra! hp
+  have hband := h.double_negative_height_band N hc hs
+  have hd := (FourthFifthHeightBand.lowP0_cap_determinants N hband h.1.2.1 hc.1
+    (h.double_negative_both_below N hc hs).1 hh2 hp).2.1
+  linarith only [hcut,hfour,hd]
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
@@ -2674,9 +2778,12 @@ def Hole29Remaining (N : NF29 x) : Prop :=
         N.h0*N.D234+(N.s+N.t-1)*N.P5 < N.t*(N.h2+N.V) ∧
         LowP0SecondHeightMargin N ∧ N.D02 < N.P5) ∧
       (∀ r, Chamber02143UpperRay N r →
+        N.t*N.P4+N.s*N.P5 < N.D02 ∧
+          N.t ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) ∧
+      (∀ r, Chamber02143UpperRay N r →
         let z := fun i => ⟪x i,fourth0143Slope x r⟫
         z 1 ≤ z 4 → z 0 ≤ z 2 ∧ z 1 ≤ z 2 ∧ z 2 < z 3 ∧ z 3 < z 4 ∧
-          N.D234 < N.t ∧ 0 < (1-N.t)*(N.a2+N.h2)+N.s*N.b2) ∧
+          0 < (1-N.t)*(N.a2+N.h2)+N.s*N.b2) ∧
       (∀ r, Chamber02143UpperRay N r →
         ⟪x 4,fourth0143Slope x r⟫ < ⟪x 1,fourth0143Slope x r⟫ →
         Chamber02143OppositeDepthFailure N r) ∧
