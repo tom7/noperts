@@ -663,6 +663,7 @@ import Minimality.Type24OffOB1Final
 import Minimality.LevelCorner2
 import Minimality.Type24OB1Quad603
 import Minimality.Type24OB1Foot
+import Minimality.Type24OB1FootWin
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7586,3 +7587,20 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Foot.foot_rupert_gen
 #assert_standard_axioms Minimality.T24.Foot.foot_rupert_five
 #assert_standard_axioms Minimality.T24.Foot.foot_rupert_four
+
+-- Type24OB1FootWin: f4 window identities FK0/FK1 and generic FaceChordView letter FK2 (Type24OB1FootWin)
+#assert_standard_axioms Minimality.T24.Foot.fwin_det3_vol
+#assert_standard_axioms Minimality.T24.Foot.fwin_u_eq
+#assert_standard_axioms Minimality.T24.Foot.fwin_depth
+#assert_standard_axioms Minimality.T24.Foot.fwin_depth_diff
+#assert_standard_axioms Minimality.T24.Foot.fwin_H_obl
+#assert_standard_axioms Minimality.T24.Foot.fwin_Q_obl
+#assert_standard_axioms Minimality.T24.Foot.fwin_orth
+#assert_standard_axioms Minimality.T24.Foot.fwin_hoff_core
+#assert_standard_axioms Minimality.T24.Foot.fwin_N_perp0
+#assert_standard_axioms Minimality.T24.Foot.fwin_N_perp6
+#assert_standard_axioms Minimality.T24.Foot.fwin_N_perpu
+#assert_standard_axioms Minimality.T24.Foot.fwin_hoff_id
+#assert_standard_axioms Minimality.T24.Foot.fwin_D_ne
+#assert_standard_axioms Minimality.T24.Foot.fwin_hoff
+#assert_standard_axioms Minimality.T24.Foot.fwin_faceChordView
