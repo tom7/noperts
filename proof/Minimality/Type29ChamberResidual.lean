@@ -2602,6 +2602,43 @@ theorem firstHeight_exists_iff (r4 r5 h2 : ℝ) (hh : 1 < h2) :
     · have hU : U ≤ 1+r4*(h2-1) := min_le_right _ _
       linarith only [hLU,hU]
 
+/-- The margin enforced by the low-P0 wall and fifth 012 facing. -/
+def LowP0SecondHeightMargin (N : NF29 x) : Prop :=
+  let X5 := (1-N.t)*(-N.a0)-N.s*N.b0
+  let Y5 := (1-N.t)*(-N.a2)-N.s*N.b2
+  let M := (1-N.t)*(N.a2+N.h2)+N.s*N.b2
+  0 < M ∧ (N.s+N.t-1)*N.b0*Y5 < N.t*X5*M
+
+/-- Below the low-P0 wall, the fifth 012 facing transports the cap
+excess from the first height to a positive margin on the second. -/
+theorem FourthFifthHeightBand.lowP0_secondHeight (N : NF29 x)
+    (h : FourthFifthHeightBand N) (hb : 0 < N.b0) (ht : N.t < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) :
+    LowP0SecondHeightMargin N := by
+  let X5 := (1-N.t)*(-N.a0)-N.s*N.b0
+  let Y5 := (1-N.t)*(-N.a2)-N.s*N.b2
+  let M := (1-N.t)*(N.a2+N.h2)+N.s*N.b2
+  obtain ⟨hY5,_,hf,_,_⟩ := h
+  change 0 < Y5 at hY5
+  change N.h0*Y5 < N.h2*X5 at hf
+  have hX5 : 0 < X5 :=
+    pos_of_mul_pos_right ((mul_pos N.hh0 hY5).trans hf) N.hh2.le
+  have hp' := sub_pos.mpr hp
+  dsimp only [NF29.P0_sp] at hp'
+  have hcap : (N.s+N.t-1)*N.b0 < N.t*((1-N.t)*N.h0-X5) := by
+    dsimp [X5]
+    nlinarith only [mul_pos (sub_pos.mpr ht) hp']
+  have htransport : ((1-N.t)*N.h0-X5)*Y5 < X5*M := by
+    have hm : M = (1-N.t)*N.h2-Y5 := by dsimp [M,Y5]; ring
+    nlinarith only [mul_lt_mul_of_pos_left hf (sub_pos.mpr ht),
+      congrArg (fun z : ℝ => X5*z) hm]
+  have hbound : (N.s+N.t-1)*N.b0*Y5 < N.t*X5*M := by
+    nlinarith only [mul_lt_mul_of_pos_right hcap hY5,
+      mul_lt_mul_of_pos_left htransport N.ht]
+  have hS : 0 < N.s+N.t-1 := sub_pos.mpr N.hst
+  exact ⟨pos_of_mul_pos_right ((mul_pos (mul_pos hS hb) hY5).trans hbound)
+    (mul_pos N.ht hX5).le, hbound⟩
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
@@ -2611,7 +2648,8 @@ def Hole29Remaining (N : NF29 x) : Prop :=
     (ChamberFifth0153 N → N.s < 1 → ¬ Chamber0143CriticalFacings N ∧
       ¬ Chamber0143ThirdCriticalFacings N ∧ FourthFifthHeightBand N ∧
       (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t →
-        N.h0*N.D234+(N.s+N.t-1)*N.P5 < N.t*(N.h2+N.V)) ∧
+        N.h0*N.D234+(N.s+N.t-1)*N.P5 < N.t*(N.h2+N.V) ∧
+        LowP0SecondHeightMargin N) ∧
       (∀ r, Chamber02143UpperRay N r →
         let z := fun i => ⟪x i,fourth0143Slope x r⟫
         z 1 ≤ z 4 → z 0 ≤ z 2 ∧ z 1 ≤ z 2 ∧ z 2 < z 3 ∧ z 3 < z 4 ∧

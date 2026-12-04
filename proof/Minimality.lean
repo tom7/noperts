@@ -1271,9 +1271,10 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
           · refine type29_remaining_false hyN ⟨hCh, (fun i => hF _ (List.mem_ofFn.mpr ⟨i, rfl⟩)), hCh.not_chamber0143WidePair M, ?_⟩
             intro hc hs
             have hd := hCh.fourth01432_depth_failure M hc hs hyN.2
-            refine ⟨?_, hCh.not_chamber0143ThirdCriticalFacings M hc hs,
-              hCh.double_negative_height_band M hc hs,
-              Minimality.H29.lowP0_D234_bound M, (fun r hg h14 => (hCh.chamber02143_upper_cases M hc hs r hg h14).resolve_left hyN.2),
+            have hband := hCh.double_negative_height_band M hc hs
+            refine ⟨?_, hCh.not_chamber0143ThirdCriticalFacings M hc hs, hband,
+              (fun hp => ⟨Minimality.H29.lowP0_D234_bound M hp,
+                Minimality.H29.FourthFifthHeightBand.lowP0_secondHeight M hband hCh.1.2.1 hc.1 hp⟩), (fun r hg h14 => (hCh.chamber02143_upper_cases M hc hs r hg h14).resolve_left hyN.2),
               (fun r hg h41 => (hCh.chamber02143_opposite_cases M hc hs r hg h41).resolve_left hyN.2),
               hd, hCh.fourth01432_metric_strip M hc hs hd, hCh.fourth0143_wall_depth M hc hs⟩
             exact fun hg => hCh.not_chamber0143WidePair M
