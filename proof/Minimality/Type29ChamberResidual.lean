@@ -2800,13 +2800,13 @@ theorem lowP0_D035_bounds (N : NF29 x) (hb : 0 < N.b0) (hs : N.s < 1)
     nlinarith only [hmul,mul_neg_of_neg_of_pos N.ha0 (sub_pos.mpr N.hst)]
   exact ⟨hD,hD.trans hs⟩
 
-/-- In the low-P0 chamber all four critical facings hold up to the
-slope at which the axial direction reaches the 015 coordinate wall. -/
-theorem Chamber29Remaining.lowP0_thirdCritical_slope_cut (N : NF29 x)
+/-- Up to the slope of the 124 coordinate wall, only the 015 facing
+can obstruct the low-P0 critical view. -/
+theorem Chamber29Remaining.lowP0_thirdCritical_facing_cut (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) :
     let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
-    1-N.s < N.s*r := by
+    N.t < r*(1-N.t) ∨ (r*(1-N.t) ≤ N.t ∧ (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0)) := by
   let F := s0x_fac29 N.facets
   let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
   have hfour := fourthEdge_012_forward_of_0153 N hc hs
@@ -2824,8 +2824,12 @@ theorem Chamber29Remaining.lowP0_thirdCritical_slope_cut (N : NF29 x)
     rw [hv2]
     exact mul_pos (sub_pos.mpr hback) hD
   have hr : 0 < r := mul_pos hl (add_pos zero_lt_one (div_pos hb hk))
-  change 1-N.s < N.s*r
-  by_contra! hrs
+  change N.t < r*(1-N.t) ∨ (r*(1-N.t) ≤ N.t ∧ (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0))
+  by_cases hlong : N.t < r*(1-N.t)
+  · exact Or.inl hlong
+  have hrt := le_of_not_gt hlong
+  refine Or.inr ⟨hrt,?_⟩
+  by_contra! hr1
   have hband := h.double_negative_height_band N hc hs
   have hd := (FourthFifthHeightBand.lowP0_cap_determinants N hband hb hc.1
     (h.double_negative_both_below N hc hs).1 hh2 hp).2.1
@@ -2835,19 +2839,17 @@ theorem Chamber29Remaining.lowP0_thirdCritical_slope_cut (N : NF29 x)
     nlinarith only [hm, mul_neg_of_pos_of_neg (sub_pos.mpr hc.1) h.1.1,
       mul_neg_of_neg_of_pos N.hb2 (sub_pos.mpr N.hst)]
   have hp0 : 0 < -N.D02+N.t*N.P4+N.s*N.P5 := by linarith only [hd,hfour]
-  have hp1 : 0 < (1-N.s)*N.h0-r*(N.a0+N.s*N.h0) := by
-    nlinarith only [mul_nonneg (sub_nonneg.mpr hrs) N.hh0.le,
-      mul_neg_of_pos_of_neg hr N.ha0]
+  have hp1 := sub_pos.mpr hr1
+  have h035 : 0 < NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t := N.d035
   have hp3 : 0 < (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0-
       r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t := by
-    dsimp only [NF29.D035_sp]
-    nlinarith only [mul_nonneg (sub_nonneg.mpr hrs) (by linarith only [N.t345_0] :
-      0 ≤ 1-N.b0-N.h0-N.a0), mul_neg_of_pos_of_neg
-        (mul_pos (add_pos zero_lt_one hr) (sub_pos.mpr N.hst)) N.ha0]
-  have hrt : r*(1-N.t) < N.t := by
-    nlinarith only [mul_pos hr (sub_pos.mpr N.hst),hrs,N.hst]
+    apply pos_of_mul_pos_left _ (sub_pos.mpr hc.1).le
+    have hcoef := mul_le_mul_of_nonneg_right hrt h035.le
+    dsimp only [NF29.D035_sp] at hcoef ⊢
+    nlinarith only [hcoef, mul_pos (sub_pos.mpr N.hst)
+      (by linarith only [hh2.trans hh20,hb] : 0 < N.b0+N.h0-1)]
   have hp4 : 0 < N.t*N.h2+r*(N.b2+N.t*N.h2) := by
-    nlinarith only [mul_pos (sub_pos.mpr hrt) N.hh2, mul_pos hr hb2]
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hrt) N.hh2.le, mul_pos hr hb2]
   have hfacing (i : Fin 9) : ⟪F.N i,fourth0143Slope x r⟫ =
       ⟪F.N i,x 6-x 4⟫-r*⟪F.N i,x 3-x 6⟫ := by
     rw [fourth0143Slope,inner_sub_right,real_inner_smul_right,
@@ -2873,6 +2875,38 @@ theorem Chamber29Remaining.lowP0_thirdCritical_slope_cut (N : NF29 x)
       _ = -((N.t*N.h2+r*(N.b2+N.t*N.h2))*N.D^2) := by ring
       _ < 0 := neg_neg_of_pos (mul_pos hp4 hD)
 
+/-- A shorter scalar consequence of the critical-facing cut. -/
+theorem Chamber29Remaining.lowP0_thirdCritical_slope_cut (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) :
+    let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
+    1-N.s < N.s*r := by
+  let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
+  have hr0 : 0 < N.s+N.t-1 := sub_pos.mpr N.hst
+  change 1-N.s < N.s*r
+  by_contra! hsr
+  rcases h.lowP0_thirdCritical_facing_cut N hc hs hp with hrt | ⟨_,hf⟩
+  · change N.t < r*(1-N.t) at hrt
+    have hr : 0 < r := pos_of_mul_pos_left (N.ht.trans hrt) (sub_pos.mpr hc.1).le
+    nlinarith only [mul_pos hr hr0,hsr,hrt,N.hst]
+  · change (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) at hf
+    have hr : 0 < r := by
+      -- A nonpositive slope is excluded directly by the positive 023 gap.
+      have he := (fourthEdge_reverse_facing_values N).2.2.2
+      have hgap := h.fourthEdge_023_negative N hs (fourthEdge_012_forward_of_0153 N hc hs)
+      have hu : 0 < ⟪(s0x_fac29 N.facets).N 2,x 3-x 6⟫ := by
+        rw [← (s0x_fac29 N.facets).hN,(s0x_fac29 N.facets).zero 2 3 (by decide),zero_sub,neg_pos]
+        exact (s0x_fac29 N.facets).neg 2 6 (by decide)
+      have hl : 0 < fourth0143LowerSlope N := by
+        apply div_pos _ hu
+        rw [he]
+        exact mul_pos (sub_pos.mpr hgap) (sq_pos_of_ne_zero N.hD)
+      have hh := h.double_negative_unit_height_cut N hc hs
+      exact mul_pos hl (add_pos zero_lt_one (div_pos h.1.2.1
+        (mul_pos N.ht (sub_pos.mpr (hh.1.trans hh.2)))))
+    nlinarith only [hf,mul_nonneg (sub_nonneg.mpr hsr) N.hh0.le,
+      mul_neg_of_pos_of_neg hr N.ha0]
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
@@ -2884,7 +2918,8 @@ def Hole29Remaining (N : NF29 x) : Prop :=
       (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t →
         N.h0*N.D234+(N.s+N.t-1)*N.P5 < N.t*(N.h2+N.V) ∧
         LowP0SecondHeightMargin N ∧ N.D02 < N.P5 ∧
-        1-N.s < N.s*(fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1))))) ∧
+        (let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
+         1-N.s < N.s*r ∧ (N.t < r*(1-N.t) ∨ (r*(1-N.t) ≤ N.t ∧ (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0))))) ∧
       (∀ r, Chamber02143UpperRay N r →
         N.t*N.P4+N.s*N.P5 < N.D02 ∧
           N.t ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) ∧

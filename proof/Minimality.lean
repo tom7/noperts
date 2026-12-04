@@ -1278,7 +1278,8 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
                 (Minimality.H29.FourthFifthHeightBand.lowP0_cap_determinants M hband hCh.1.2.1
                   hc.1 (hCh.double_negative_both_below M hc hs).1
                   (hCh.double_negative_unit_height_cut M hc hs).1 hp).2.1,
-                hCh.lowP0_thirdCritical_slope_cut M hc hs hp⟩),
+                hCh.lowP0_thirdCritical_slope_cut M hc hs hp,
+                hCh.lowP0_thirdCritical_facing_cut M hc hs hp⟩),
               hCh.upper02143_cap_cut M hc hs,
               (fun r hg h14 => (hCh.chamber02143_upper_cases M hc hs r hg h14).resolve_left hyN.2),
               (fun r hg h41 => (hCh.chamber02143_opposite_cases M hc hs r hg h41).resolve_left hyN.2),
