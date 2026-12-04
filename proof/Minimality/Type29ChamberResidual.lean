@@ -3625,43 +3625,43 @@ def hex023465Left (i : Fin 6) : Fin 5 → Fin 7 :=
 def hex023465Right (i : Fin 6) : Fin 5 → Fin 7 :=
   ![3,3,1,1,(hex023465Pair i).1]
 
-noncomputable def hex023465Rays (N : NF29 x) : Fin 5 → Fin 3 → ℝ :=
-  ![![-fourth0143LowerSlope N,-1,0], ![-((1:ℝ)/16),-1,0], ![-((1:ℝ)/16),-1,0],
-    ![0,0,1],hex023465Ray]
+noncomputable def hex023465Rays (N : NF29 x) (r : ℝ) (q : Fin 3 → ℝ) : Fin 5 → Fin 3 → ℝ :=
+  ![![-fourth0143LowerSlope N,-1,0], ![-r,-1,0], ![-r,-1,0], ![0,0,1],q]
 
 noncomputable def hex023465Weights (i : Fin 6) : Fin 5 → ℝ :=
   ![![0,0,0,57/10,1], ![717/10,3/10,28/10,1,1], ![239/10,2/10,115/10,1/10,1],
     ![239/10,2/10,115/10,1/10,1], ![2/10,1/10,0,83/10,1], ![4401/10,1/10,512/10,0,1]] i
 
 open Chamber234Cert in
-noncomputable def hex023465Combination (N : NF29 x) (i : Fin 6) : Fin 6 → ℝ :=
-  ∑ j : Fin 5, hex023465Weights i j • chamberGramRow
-    (scaledEdge N (hex023465Left i j) (hex023465Right i j)) (hex023465Rays N j)
+noncomputable def hex023465Combination (N : NF29 x) (r : ℝ) (q : Fin 3 → ℝ)
+    (weights : Fin 6 → Fin 5 → ℝ) (i : Fin 6) : Fin 6 → ℝ :=
+  ∑ j : Fin 5, weights i j • chamberGramRow
+    (scaledEdge N (hex023465Left i j) (hex023465Right i j)) (hex023465Rays N r q j)
 
 open Chamber234Cert in
 /-- A uniform 023465 cover. The four depth rows and six signed dual
 certificates work for every obtuse metric of a shape passing the guard. -/
 def Chamber023465Cover (N : NF29 x) : Prop :=
   NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t ∧ Fourth0143LowerFacings N ∧
-    fourth0143LowerSlope N < (1:ℝ)/16 ∧
-    (1:ℝ)/16*(N.a0+N.s*N.h0) < (1-N.s)*N.h0 ∧
-    (1:ℝ)/16*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t < (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ∧
-    (1:ℝ)/16*(-(N.b2+N.t*N.h2)) < N.t*N.h2 ∧
-    CellAt (s0x_fac29 N.facets) {2,3,7,8} {0,1,4,5,6}
-      (chamberCornerVector x hex023465Ray) ∧
-    ∀ i j : Fin 6,
-      if j.val < 3 then hex023465Combination N i j < 0 else 0 < hex023465Combination N i j
+    ∃ (r : ℝ) (q : Fin 3 → ℝ) (weights : Fin 6 → Fin 5 → ℝ),
+      fourth0143LowerSlope N < r ∧
+      r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0 ∧
+      r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤ (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ∧
+      r*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2 ∧
+      CellAt (s0x_fac29 N.facets) {2,3,7,8} {0,1,4,5,6} (chamberCornerVector x q) ∧
+      (∀ i j, 0 ≤ weights i j) ∧ (∀ i, 0 < weights i 4) ∧
+      ∀ i, StrictGramSigns (hex023465Combination N r q weights i)
 
 open Chamber234Cert in
 theorem Chamber29Remaining.rupert_of_chamber023465Cover (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hg : Chamber023465Cover N) : IsRupert (univ.image x) := by
-  obtain ⟨hp,hf,hlr,h1,h3,h4,hface,hcert⟩ := hg
+  obtain ⟨hp,hf,r,qcoeff,weights,hlr,h1,h3,h4,hface,hw,_,hcert⟩ := hg
   have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
   have hOB := (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.1
   have hn := notLex_of_holeR23 N h23
   obtain ⟨_,hlview⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
-  obtain ⟨_,hrview⟩ := h.lowP0_axialSlope_view N hc hs hp _ hlr.le h1 h3 h4
+  obtain ⟨_,hrview⟩ := h.lowP0_axialClosed_view N hc hs hp hf r hlr.le h1 h3 h4
   have hrow0 := fifthBackupRows_of_not_lexAny N .rim0143 hn hlview (3 : Fin 4)
   have hrow1 := fifthBackupRows_of_not_lexAny N .rim0143 hn hrview (1 : Fin 4)
   have hrow2 := fifthBackupRows_of_not_lexAny N .rim0143 hn hrview (0 : Fin 4)
@@ -3671,34 +3671,20 @@ theorem Chamber29Remaining.rupert_of_chamber023465Cover (N : NF29 x)
     exact sub_nonneg.mpr (h0153 hk.1 hc).1.1
   have hAx (r : ℝ) : chamberCornerVector x ![-r,-1,0] = fourth0143Slope x r := by
     simp [chamberCornerVector,fourth0143Slope,sub_eq_add_neg]; module
-  let q := chamberCornerVector x hex023465Ray
+  let q := chamberCornerVector x qcoeff
   have hpos (i : Fin 6) : 0 < ⟪x (hex023465Pair i).1-x (hex023465Pair i).2,q⟫ := by
     by_contra! hn
-    have hw (j : Fin 5) : 0 ≤ hex023465Weights i j := by
-      fin_cases i <;> fin_cases j <;> norm_num [hex023465Weights,Matrix.cons_val]
-    have hsg (j : Fin 6) (hj : j.val < 3) : hex023465Combination N i j < 0 := by
-      simpa only [ite_eq_left hj] using hcert i j
-    have hm (j : Fin 6) (hj : ¬ j.val < 3) : 0 ≤ hex023465Combination N i j := by
-      have hh := hcert i j
-      rw [ite_eq_right hj] at hh
-      exact hh.le
-    have hsign : StrictGramSigns (hex023465Combination N i) := by
-      refine ⟨?_,⟨0,by decide,hsg 0 (by decide)⟩,hm 3 (by decide),hm 4 (by decide),hm 5 (by decide)⟩
-      intro j hj
-      simp only [Finset.mem_insert,Finset.mem_singleton] at hj
-      rcases hj with rfl | rfl | rfl
-      exacts [(hsg 0 (by decide)).le,(hsg 1 (by decide)).le,(hsg 2 (by decide)).le]
     apply gramRows_false N hOB (hex023465Left i) (hex023465Right i)
-      (hex023465Rays N) (hex023465Weights i) hw hsign
+      (hex023465Rays N r qcoeff) (weights i) (hw i) (hcert i)
     intro j
     fin_cases j
     · change 0 ≤ ⟪x 4-x 3,chamberCornerVector x ![-fourth0143LowerSlope N,-1,0]⟫
       rw [hAx]
       exact hrow0
-    · change 0 ≤ ⟪x 0-x 3,chamberCornerVector x ![-((1:ℝ)/16),-1,0]⟫
+    · change 0 ≤ ⟪x 0-x 3,chamberCornerVector x ![-r,-1,0]⟫
       rw [hAx]
       exact hrow1
-    · change 0 ≤ ⟪x 0-x 1,chamberCornerVector x ![-((1:ℝ)/16),-1,0]⟫
+    · change 0 ≤ ⟪x 0-x 1,chamberCornerVector x ![-r,-1,0]⟫
       rw [hAx]
       exact hrow2
     · simpa [hex023465Left,hex023465Right,hex023465Rays,chamberCornerVector] using hrow3
@@ -3720,6 +3706,7 @@ theorem Chamber29Remaining.rupert_of_chamber023465Cover (N : NF29 x)
     ⟨fun i hi => (hface.1 i hi).le,fun i hi => (hface.2 i hi).le⟩ hrob
 
 open Chamber234Cert in
+set_option maxHeartbeats 800000 in
 theorem shortSlopeWitness_chamber023465Cover (N : NF29 x) (hw : ShortSlopeWitness29 N) :
     Chamber023465Cover N := by
   have hl := shortSlopeWitness_lowerSlope N hw
@@ -3732,7 +3719,8 @@ theorem shortSlopeWitness_chamber023465Cover (N : NF29 x) (hw : ShortSlopeWitnes
     ext
     simp only [nfV,PiLp.add_apply,PiLp.smul_apply,smul_eq_mul]
     ring
-  refine ⟨?_,?_,?_,?_,?_,?_,by simpa only [hq] using hface,?_⟩
+  refine ⟨?_,?_,1/16,hex023465Ray,hex023465Weights,?_,?_,?_,?_,
+    by simpa only [hq] using hface,?_,?_,?_⟩
   · norm_num [NF29.P0_sp,ha,hb,hh,hs,ht]
   · norm_num [Fourth0143LowerFacings,NF29.D035_sp,hl,ha,hb,hh,hd,hk,hs,ht]
   · norm_num [hl]
@@ -3740,11 +3728,31 @@ theorem shortSlopeWitness_chamber023465Cover (N : NF29 x) (hw : ShortSlopeWitnes
   · norm_num [NF29.D035_sp,ha,hb,hh,hs,ht]
   · norm_num [hd,hk,ht]
   · intro i j
-    fin_cases i <;> fin_cases j <;>
-      norm_num [hex023465Combination,hex023465Weights,hex023465Rays,hex023465Ray,
+    fin_cases i <;> fin_cases j <;> norm_num [hex023465Weights,Matrix.cons_val]
+  · intro i
+    fin_cases i <;> norm_num [hex023465Weights,Matrix.cons_val]
+  · intro i
+    have hsign (j : Fin 6) :
+        if j.val < 3 then hex023465Combination N (1/16) hex023465Ray hex023465Weights i j < 0
+        else 0 < hex023465Combination N (1/16) hex023465Ray hex023465Weights i j := by
+      fin_cases i <;> fin_cases j <;>
+        norm_num [hex023465Combination,hex023465Weights,hex023465Rays,hex023465Ray,
         hex023465Left,hex023465Right,hex023465Pair,scaledEdge,scaledVertex,chamberGramRow,
         Fin.sum_univ_succ,Fin.sum_univ_zero,Matrix.cons_val,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,
         NF29.S_sp,NF29.D035_sp,NF29.P0_sp,NF29.D234,NF29.P2_sp,ha,hb,hh,hc,hd,hk,hs,ht,hl]
+    have hdiag (j : Fin 6) (hj : j.val < 3) :
+        hex023465Combination N (1/16) hex023465Ray hex023465Weights i j < 0 := by
+      simpa only [ite_eq_left hj] using hsign j
+    have hmix (j : Fin 6) (hj : ¬ j.val < 3) :
+        0 ≤ hex023465Combination N (1/16) hex023465Ray hex023465Weights i j := by
+      have hh := hsign j
+      rw [ite_eq_right hj] at hh
+      exact hh.le
+    refine ⟨?_,⟨0,by decide,hdiag 0 (by decide)⟩,hmix 3 (by decide),hmix 4 (by decide),hmix 5 (by decide)⟩
+    intro j hj
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hj
+    rcases hj with rfl | rfl | rfl
+    exacts [(hdiag 0 (by decide)).le,(hdiag 1 (by decide)).le,(hdiag 2 (by decide)).le]
 
 theorem Chamber29Remaining.rupert_of_shortSlopeWitness (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
