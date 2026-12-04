@@ -670,6 +670,7 @@ import Minimality.Type24OB1FootWin
 import Minimality.Type24OB1FootRows
 import Minimality.Type24CrownBox
 import Minimality.Type24Kenobi
+import Minimality.OB1DualCone
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7685,3 +7686,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.CrownBox.cb_hp
 #assert_standard_axioms Minimality.T24.CrownBox.cb_four_unimodal
 #assert_standard_axioms Minimality.T24.CrownBox.cb_four_crown_box
+
+-- OB1DualCone: OB1 dual-cone sufficient conditions (Lemma DC) for any n (OB1DualCone)
+#assert_standard_axioms OB1DualCone.trace_nonneg
+#assert_standard_axioms OB1DualCone.depth_row_nonneg
