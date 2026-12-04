@@ -2907,6 +2907,47 @@ theorem Chamber29Remaining.lowP0_thirdCritical_slope_cut (N : NF29 x)
     nlinarith only [hf,mul_nonneg (sub_nonneg.mpr hsr) N.hh0.le,
       mul_neg_of_pos_of_neg hr N.ha0]
 
+/-- A failed 015 facing in the short-slope window forces the first
+cap coordinate below its unit cut. The stronger weighted bound comes
+from combining failure at the endpoint with the strict 035 determinant. -/
+theorem shortSlope_015_failure_bounds (N : NF29 x) (r : ℝ)
+    (hr : 0 < r) (hs : N.s < 1) (ht : N.t < 1)
+    (hrw : r*(1-N.t) ≤ N.t)
+    (hf : (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0)) :
+    N.t*(-N.a0) ≤ (N.s+N.t-1)*N.h0 ∧
+      N.s*N.t*(N.b0+N.h0-1) < (1-N.t)*(N.s+N.t-1)*N.h0 ∧
+      N.b0+N.t*N.h0 < 1 := by
+  have hplus : 0 < N.a0+N.s*N.h0 := pos_of_mul_pos_right
+    ((mul_pos (sub_pos.mpr hs) N.hh0).trans_le hf) hr.le
+  have hc : N.t*(-N.a0) ≤ (N.s+N.t-1)*N.h0 := by
+    nlinarith only [mul_le_mul_of_nonneg_left hf (sub_pos.mpr ht).le,
+      mul_le_mul_of_nonneg_right hrw hplus.le]
+  have hcap : N.s*N.t*(N.b0+N.h0-1) < (1-N.t)*(N.s+N.t-1)*N.h0 := by
+    have hd : 0 < NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t := N.d035
+    dsimp only [NF29.D035_sp] at hd
+    nlinarith only [mul_pos N.ht hd, mul_le_mul_of_nonneg_left hc (sub_pos.mpr ht).le]
+  have hprod : N.s+N.t-1 < N.s*N.t := by
+    nlinarith only [mul_pos (sub_pos.mpr hs) (sub_pos.mpr ht)]
+  have hscaled : N.s*N.t*(N.b0+N.t*N.h0-1) < 0 := by
+    nlinarith only [hcap, mul_lt_mul_of_pos_left hprod (mul_pos (sub_pos.mpr ht) N.hh0)]
+  have hneg := neg_of_mul_neg_right hscaled (mul_pos N.hs N.ht).le
+  exact ⟨hc,hcap,by linarith only [hneg]⟩
+
+/-- The short-slope branch now needs both 015 failure and the cap cut. -/
+theorem Chamber29Remaining.lowP0_thirdCritical_cap_partition (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) :
+    let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
+    N.t < r*(1-N.t) ∨
+      (r*(1-N.t) ≤ N.t ∧ (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∧
+        N.b0+N.t*N.h0 < 1) := by
+  let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
+  have hrs : 1-N.s < N.s*r := h.lowP0_thirdCritical_slope_cut N hc hs hp
+  have hr := pos_of_mul_pos_right ((sub_pos.mpr hs).trans hrs) N.hs.le
+  rcases h.lowP0_thirdCritical_facing_cut N hc hs hp with hlong | ⟨hw,hfail⟩
+  · exact Or.inl hlong
+  · exact Or.inr ⟨hw,hfail,(shortSlope_015_failure_bounds N r hr hs hc.1 hw hfail).2.2⟩
+
 /-- The remaining Type 29 obligation after the chamber reductions and the
 admissible-face test. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
@@ -2919,7 +2960,8 @@ def Hole29Remaining (N : NF29 x) : Prop :=
         N.h0*N.D234+(N.s+N.t-1)*N.P5 < N.t*(N.h2+N.V) ∧
         LowP0SecondHeightMargin N ∧ N.D02 < N.P5 ∧
         (let r := fourth0143LowerSlope N*(1+N.b0/(N.t*(N.h0-1)))
-         1-N.s < N.s*r ∧ (N.t < r*(1-N.t) ∨ (r*(1-N.t) ≤ N.t ∧ (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0))))) ∧
+         1-N.s < N.s*r ∧ (N.t < r*(1-N.t) ∨
+           (r*(1-N.t) ≤ N.t ∧ (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∧ N.b0+N.t*N.h0 < 1)))) ∧
       (∀ r, Chamber02143UpperRay N r →
         N.t*N.P4+N.s*N.P5 < N.D02 ∧
           N.t ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) ∧
