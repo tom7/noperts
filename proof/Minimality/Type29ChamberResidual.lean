@@ -3666,6 +3666,102 @@ theorem Chamber29Remaining.lowP0_axial_saturation_walls (N : NF29 x)
     · exact Or.inr (Or.inl (le_antisymm h3 hw))
     · exact Or.inr (Or.inr (le_antisymm h4 hw))
 
+/-- At saturation the fourth-edge depth strip yields shape-only
+restrictions by bounding the 14 gap in both directions. -/
+theorem Chamber29Remaining.lowP0_axial_saturation_strip (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hf : Fourth0143LowerFacings N) (hstrip : Fourth01432MetricStrip N)
+    (r : ℝ) (hlr : fourth0143LowerSlope N ≤ r)
+    (h1 : r*(N.a0+N.s*N.h0) ≤ (1-N.s)*N.h0)
+    (h3 : r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤ (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (h4 : r*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2)
+    (heq : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+        (r-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0) :
+    let g := N.s+N.t-1
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    g*(N.b2+N.t*(N.h2-1)) < N.D234*(1-N.t) ∧
+      (N.D234 ≤ p →
+        (p-N.D234)*N.b0 ≤ (N.t*(N.h0-1)+p)*(N.b0-N.b2+N.t*(N.h0-N.h2))) := by
+  let l := fourth0143LowerSlope N
+  let g := N.s+N.t-1
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let f := x 5-x 6
+  let e := x 1-x 4
+  let B := ⟪v,v⟫
+  let Z := ⟪e,v⟫
+  have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hg : 0 < g := sub_pos.mpr N.hst
+  obtain ⟨hl,_⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
+  have hr := hl.trans_le hlr
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20)))
+    (fourth0143_P0_pos N h.1.2.1)
+  obtain ⟨hA,hBU,hD,_,_,_⟩ := h.lowP0_axial_saturation N hc hs hp hf r hlr h1 h3 h4 heq
+  change B = l*⟪u,u⟫ at hBU
+  change Z+r*⟪u,e⟫ = r*⟪u,u⟫-B at hD
+  change K*(r-l) = l*N.b0 at heq
+  have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
+  have hOB := (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.1
+  have he : g • e = (1-N.t) • v+N.t • f := by
+    dsimp [g,e,v,f]
+    nf29_vec N
+  have hZe := congrArg (fun y : ℝ³ => ⟪y,v⟫) he
+  have hUe := congrArg (fun y : ℝ³ => ⟪u,y⟫) he
+  simp only [inner_add_left,real_inner_smul_left] at hZe
+  simp only [inner_add_right,real_inner_smul_right,show ⟪u,v⟫ = 0 from hA,mul_zero,zero_add] at hUe
+  have hu : ⟪u,e⟫ ≤ 0 := by
+    apply nonpos_of_mul_nonpos_left _ hg
+    rw [mul_comm,hUe]
+    exact mul_nonpos_of_nonneg_of_nonpos N.ht.le hOB.2.1
+  obtain ⟨hk,_,_,_,_,_,_,_,_,_,_,_,h0153,_⟩ := h
+  have h15 := (h0153 hk.1 hc).1.2.2
+  change ⟪x 1,f⟫ ≤ ⟪x 5,f⟫ at h15
+  have hvec15 : g • (x 5-x 1) = (N.s-1) • f-N.s • v := by
+    dsimp [g,f,v]
+    nf29_vec N
+  have e15 := congrArg (fun y : ℝ³ => ⟪y,f⟫) hvec15
+  simp only [inner_sub_left,real_inner_smul_left] at e15
+  rw [← real_inner_comm v f] at e15
+  have hff : 0 < ⟪f,f⟫ := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hw : ⟪f,v⟫ < 0 := by
+    by_contra! hn
+    nlinarith only [e15,mul_nonneg hg.le (sub_nonneg.mpr h15),
+      mul_neg_of_neg_of_pos (sub_neg.mpr hs) hff,mul_nonneg N.hs.le hn]
+  have hZhi : g*Z < (1-N.t)*B := by
+    change g*⟪e,v⟫ < (1-N.t)*⟪v,v⟫
+    rw [hZe]
+    linarith only [mul_neg_of_pos_of_neg N.ht hw]
+  have hZlo : N.b0*B ≤ K*Z := by
+    have e := congrArg (fun y : ℝ => y*⟪u,u⟫) heq
+    have hd := congrArg (fun y : ℝ => K*y) hD
+    nlinarith only [hd,e,congrArg (fun y : ℝ => N.b0*y) hBU,
+      congrArg (fun y : ℝ => K*y) hBU,mul_nonpos_of_nonneg_of_nonpos (mul_pos hK hr).le hu]
+  have hslo := hstrip.2.1
+  have hshi := hstrip.2.2.1
+  change (N.b2+N.t*(N.h2-1))*B-N.t*(N.h2-1)*⟪u,v⟫ ≤
+    N.D234*(⟪x 1,v⟫-⟪x 4,v⟫) at hslo
+  change (p-N.D234)*(⟪x 1,v⟫-⟪x 4,v⟫) ≤
+    (N.b0-N.b2+N.t*(N.h0-N.h2))*B+N.t*(N.h2-N.h0)*⟪u,v⟫ at hshi
+  rw [← inner_sub_left,show ⟪u,v⟫ = 0 from hA,mul_zero,sub_zero] at hslo
+  rw [← inner_sub_left,show ⟪u,v⟫ = 0 from hA,mul_zero,add_zero] at hshi
+  change (N.b2+N.t*(N.h2-1))*B ≤ N.D234*Z at hslo
+  change (p-N.D234)*Z ≤ (N.b0-N.b2+N.t*(N.h0-N.h2))*B at hshi
+  change g*(N.b2+N.t*(N.h2-1)) < N.D234*(1-N.t) ∧
+    (N.D234 ≤ p → (p-N.D234)*N.b0 ≤ K*(N.b0-N.b2+N.t*(N.h0-N.h2)))
+  refine ⟨lt_of_mul_lt_mul_right ?_ hB.le,fun hDp => le_of_mul_le_mul_right ?_ hB⟩
+  · calc
+      _ = g*((N.b2+N.t*(N.h2-1))*B) := by ring
+      _ ≤ g*(N.D234*Z) := mul_le_mul_of_nonneg_left hslo hg.le
+      _ = N.D234*(g*Z) := by ring
+      _ < N.D234*((1-N.t)*B) := mul_lt_mul_of_pos_left hZhi N.d234
+      _ = _ := by ring
+  · nlinarith only [mul_le_mul_of_nonneg_left hshi hK.le,
+      mul_le_mul_of_nonneg_left hZlo (sub_nonneg.mpr hDp)]
+
 /-- On the 14 depth tie the relative fifth-edge length is confined by
 positive definiteness and the two fifth-edge depth comparisons. -/
 def Fourth0143TieFifthBand (N : NF29 x) : Prop :=
@@ -4043,7 +4139,12 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
               (1-N.s)*⟪w,w⟫ ≤ N.s*((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫ ∧
             z 4 < z 1 ∧ (r*(N.a0+N.s*N.h0) = (1-N.s)*N.h0 ∨
               r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t = (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ∨
-              r*(-(N.b2+N.t*N.h2)) = N.t*N.h2))) ∧
+              r*(-(N.b2+N.t*N.h2)) = N.t*N.h2) ∧
+            (N.s+N.t-1)*(N.b2+N.t*(N.h2-1)) < N.D234*(1-N.t) ∧
+            (N.D234 ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t →
+              (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-N.D234)*N.b0 ≤
+                (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+                  (N.b0-N.b2+N.t*(N.h0-N.h2))))) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨

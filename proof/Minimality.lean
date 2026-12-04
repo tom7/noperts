@@ -1298,8 +1298,10 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
                     fun he => by
                       obtain ⟨ha,hb,hdepth,hfifth,hlo,hhi⟩ :=
                         hCh.lowP0_axial_saturation M hc hs hp hf r hl h1 h3 h4 he
-                      exact ⟨ha,hb,hdepth,hfifth,hlo,hhi,
-                        hCh.lowP0_axial_saturation_walls M hc hs hp hf r hl h1 h3 h4 he⟩⟩),
+                      obtain ⟨h14,hw⟩ :=
+                        hCh.lowP0_axial_saturation_walls M hc hs hp hf r hl h1 h3 h4 he
+                      exact ⟨ha,hb,hdepth,hfifth,hlo,hhi,h14,hw,
+                        hCh.lowP0_axial_saturation_strip M hc hs hp hf hstrip r hl h1 h3 h4 he⟩⟩),
                 hCh.lowP0_effectiveCritical_obstruction M hc hs hp hf⟩)⟩
             exact fun hg => hCh.not_chamber0143WidePair M
               (hCh.chamber0143WidePair_of_criticalFacings M hc hs hg)
