@@ -668,6 +668,7 @@ import Minimality.Type24OB1Quad603
 import Minimality.Type24OB1Foot
 import Minimality.Type24OB1FootWin
 import Minimality.Type24OB1FootRows
+import Minimality.Type24Kenobi
 
 /-!
 # The headline theorems use only the standard axioms
@@ -7647,3 +7648,25 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.A8.splitAny_ev2_501
 #assert_standard_axioms Minimality.T24.A8.splitAny_ev3_642
 #assert_standard_axioms Minimality.T24.A8.splitAny_ev0_541
+
+-- Type24Kenobi: level-chord letters and KenobiOpen skeleton (Type24Kenobi)
+#assert_standard_axioms Minimality.T24.OSpec.footLam
+#assert_standard_axioms Minimality.T24.OSpec.footVec
+#assert_standard_axioms Minimality.T24.Kenobi.footVec_eq
+#assert_standard_axioms Minimality.T24.Kenobi.footVec_tie
+#assert_standard_axioms Minimality.T24.Kenobi.footVec_perp
+#assert_standard_axioms Minimality.T24.Kenobi.kfacet_perp
+#assert_standard_axioms Minimality.T24.Kenobi.kfacet_le
+#assert_standard_axioms Minimality.T24.OSpec.kfacet_level
+#assert_standard_axioms Minimality.T24.Kenobi.LCRows
+#assert_standard_axioms Minimality.T24.Kenobi.isRupert_of_LCRows
+#assert_standard_axioms Minimality.T24.Kenobi.lcRows_of_four
+#assert_standard_axioms Minimality.T24.Kenobi.LC046_06
+#assert_standard_axioms Minimality.T24.Kenobi.LC012_02
+#assert_standard_axioms Minimality.T24.Kenobi.LC025_02
+#assert_standard_axioms Minimality.T24.Kenobi.kenobi_lc_046_06
+#assert_standard_axioms Minimality.T24.Kenobi.kenobi_lc_012_02
+#assert_standard_axioms Minimality.T24.Kenobi.kenobi_lc_025_02
+#assert_standard_axioms Minimality.T24.Kenobi.KenobiOpen
+#assert_standard_axioms Minimality.T24.Kenobi.kenobi
+#assert_standard_axioms Minimality.T24.Kenobi.open24Rupert_of_kenobi
