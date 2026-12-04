@@ -3109,7 +3109,7 @@ private theorem le_fourth0143FacingCap_iff {l r a b y : ℝ}
     y ≤ fourth0143FacingCap r a b ↔ y ≤ r ∧ y*a ≤ b := by
   by_cases ha : 0 < a
   · simp [fourth0143FacingCap,ha,le_min_iff,le_div_iff₀ ha]
-  · simp only [fourth0143FacingCap,if_neg ha]
+  · simp only [fourth0143FacingCap,ha,ite_false]
     exact ⟨fun h => ⟨h,((mul_le_mul_of_nonpos_right hy (le_of_not_gt ha))).trans hl.le⟩,
       fun h => h.1⟩
 
@@ -4174,6 +4174,84 @@ def FourthEdgeResidual29 (N : NF29 x) : Prop :=
     z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪x 3-x 6,x 4-x 6⟫ = 0 ∧ ⟪x 3-x 6,x 5-x 6⟫ = 0)) ∧
   ¬ Chamber023465Cover N
 
+/-- The affine metric tests at a single axial slope. -/
+def Fourth0143AxialChecks (N : NF29 x) (r : ℝ) : Prop :=
+  Fourth0143AxialGramBand N r ∧ Fourth0143AxialDepthBand N r ∧ Fourth0143AxialSkewBound N r ∧
+  (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+    (r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0 ∧
+  (⟪x 1,x 4-x 6⟫ = ⟪x 4,x 4-x 6⟫ →
+    N.t*N.h0*(r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0)
+
+private theorem axial_affine_nonneg {l r y : ℝ} (hy : y ∈ Set.Icc l r) (hlr : l < r)
+    (f : ℝ → ℝ)
+    (he : (r-l)*f y = (r-y)*f l+(y-l)*f r)
+    (hl : 0 ≤ f l) (hr : 0 ≤ f r) : 0 ≤ f y := by
+  apply nonneg_of_mul_nonneg_right _ (sub_pos.mpr hlr)
+  rw [he]
+  exact add_nonneg (mul_nonneg (sub_nonneg.mpr hy.2) hl) (mul_nonneg (sub_nonneg.mpr hy.1) hr)
+
+private theorem axial_affine_pos {l r y : ℝ} (hy : y ∈ Set.Icc l r) (hlr : l < r)
+    (f : ℝ → ℝ)
+    (he : (r-l)*f y = (r-y)*f l+(y-l)*f r)
+    (hl : 0 < f l) (hr : 0 < f r) : 0 < f y := by
+  apply pos_of_mul_pos_right _ (sub_pos.mpr hlr).le
+  rw [he]
+  rcases eq_or_lt_of_le hy.1 with heq | hlt
+  · rw [← heq,sub_self,zero_mul,add_zero]
+    exact mul_pos (sub_pos.mpr hlr) hl
+  · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr hy.2) hl.le)
+      (mul_pos (sub_pos.mpr hlt) hr)
+
+/-- The metric checks throughout the axial interval are equivalent
+to two endpoint checks, including the strict Gram comparison. -/
+theorem fourth0143_axialChecks_iff_endpoints (N : NF29 x) (hf : Fourth0143LowerFacings N) :
+    (∀ r ∈ Set.Icc (fourth0143LowerSlope N) (fourth0143UpperSlope N),
+      Fourth0143AxialChecks N r) ↔
+    Fourth0143AxialChecks N (fourth0143LowerSlope N) ∧
+      Fourth0143AxialChecks N (fourth0143UpperSlope N) := by
+  let l := fourth0143LowerSlope N
+  let R := fourth0143UpperSlope N
+  have hLR : l < R := fourth0143_lowerSlope_lt_upperSlope N hf
+  constructor
+  · intro h
+    exact ⟨h l ⟨le_rfl,hLR.le⟩,h R ⟨hLR.le,le_rfl⟩⟩
+  · intro ⟨hL,hR⟩ y hy
+    let u := x 3-x 6
+    let v := x 4-x 6
+    let w := x 1-x 4
+    let A := ⟪u,v⟫
+    let B := ⟪v,v⟫
+    let U := ⟪u,u⟫
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let k := N.t*(N.h0-1)
+    let H := fun r => r*(U-A)-(B-A)
+    let D := fun r => ⟪w,v⟫+r*⟪u,w⟫
+    obtain ⟨⟨hL1,hL2,hL3⟩,⟨hL4,hL5⟩,hL6,hL7,hL8⟩ := hL
+    obtain ⟨⟨hR1,hR2,hR3⟩,⟨hR4,hR5⟩,hR6,hR7,hR8⟩ := hR
+    refine ⟨⟨?_,?_,?_⟩,⟨?_,?_⟩,?_,?_,?_⟩
+    · exact sub_nonneg.mp (axial_affine_nonneg hy hLR
+        (fun r => H r) (by dsimp only [H]; ring) (sub_nonneg.mpr hL1) (sub_nonneg.mpr hR1))
+    · exact sub_nonneg.mp (axial_affine_nonneg hy hLR
+        (fun r => N.b0*(B+r*A)-(k+p)*H r) (by dsimp only [H]; ring)
+        (sub_nonneg.mpr hL2) (sub_nonneg.mpr hR2))
+    · exact axial_affine_pos hy hLR (fun r => B+r*A) (by ring) hL3 hR3
+    · exact sub_nonneg.mp (axial_affine_nonneg hy hLR
+        (fun r => (N.t-p)*D r-((k+N.t)*H r-N.b0*(B+r*A))) (by dsimp only [D,H]; ring)
+        (sub_nonneg.mpr hL4) (sub_nonneg.mpr hR4))
+    · exact sub_nonneg.mp (axial_affine_nonneg hy hLR
+        (fun r => N.b0*(B+r*A)-k*H r-p*D r) (by dsimp only [D,H]; ring)
+        (sub_nonneg.mpr hL5) (sub_nonneg.mpr hR5))
+    · exact sub_nonneg.mp (axial_affine_nonneg hy hLR
+        (fun r => (l*N.b0-(k+p)*(r-l))*B-((k+p)*(r-l)+l*N.b0*r)*(-A)) (by ring)
+        (sub_nonneg.mpr hL6) (sub_nonneg.mpr hR6))
+    · exact sub_nonneg.mp (axial_affine_nonneg hy hLR
+        (fun r => l*N.b0-(k+p)*(r-l)) (by ring)
+        (sub_nonneg.mpr hL7) (sub_nonneg.mpr hR7))
+    · intro he
+      exact sub_nonneg.mp (axial_affine_nonneg hy hLR
+        (fun r => l*N.b0-N.t*N.h0*(r-l)) (by ring)
+        (sub_nonneg.mpr (hL8 he)) (sub_nonneg.mpr (hR8 he)))
+
 /-- Metric restrictions from the closed 0143 axial interval. These
 apply in low P0 once the three strict lower-ray facings hold. -/
 def LowP0AxialResidual29 (N : NF29 x) : Prop :=
@@ -4184,12 +4262,8 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
   -fourth0143LowerSlope N*⟪u,x 1-x 4⟫ ≤ z 1-z 4 ∧
     (z 4 ≤ z 1 ∧ (z 1 = z 4 → ⟪u,v⟫ = 0 ∧ ⟪u,w⟫ = 0)) ∧
     Fourth0143CouplingBound N ∧ (z 1 = z 4 → Fourth0143TieFifthBand N) ∧
-    (∀ r ∈ Set.Icc (fourth0143LowerSlope N) (fourth0143UpperSlope N),
-        Fourth0143AxialGramBand N r ∧ Fourth0143AxialDepthBand N r ∧ Fourth0143AxialSkewBound N r ∧
-        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
-          (r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0 ∧
-        (z 1 = z 4 →
-          N.t*N.h0*(r-fourth0143LowerSlope N) ≤ fourth0143LowerSlope N*N.b0)) ∧
+    (Fourth0143AxialChecks N (fourth0143LowerSlope N) ∧
+      Fourth0143AxialChecks N (fourth0143UpperSlope N)) ∧
     (let r := fourth0143UpperSlope N
      (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
             (r-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0 →

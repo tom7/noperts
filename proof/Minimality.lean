@@ -1291,9 +1291,9 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
                 (hCh.lowP0_lowerSlope_depth M hc hs hp hf).2,
                 hCh.lowP0_lowerSlope_metric_bound M hc hs hstrip hp hf,
                 hCh.lowP0_tie_fifth_band M hc hs hp hf,
-                (fun r ⟨hl,hu⟩ => by
+                ((Minimality.H29.fourth0143_axialChecks_iff_endpoints M hf).mp (fun r ⟨hl,hu⟩ => by
                   obtain ⟨h1,h3,h4⟩ := (Minimality.H29.fourth0143_le_upperSlope_iff M hf r hl).mp hu
-                  exact hCh.lowP0_axialClosed_gram_bounds M hc hs hp hf r hl h1 h3 h4),
+                  exact hCh.lowP0_axialClosed_gram_bounds M hc hs hp hf r hl h1 h3 h4)),
                 (fun he => by
                   let r := Minimality.H29.fourth0143UpperSlope M
                   have hl : Minimality.H29.fourth0143LowerSlope M ≤ r :=
