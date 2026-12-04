@@ -7650,14 +7650,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.A8.splitAny_ev0_541
 
 -- Type24Kenobi: level-chord letters and KenobiOpen skeleton (Type24Kenobi)
-#assert_standard_axioms Minimality.T24.OSpec.footLam
-#assert_standard_axioms Minimality.T24.OSpec.footVec
+#assert_standard_axioms Minimality.T24.Kenobi.footLam
+#assert_standard_axioms Minimality.T24.Kenobi.footVec
 #assert_standard_axioms Minimality.T24.Kenobi.footVec_eq
 #assert_standard_axioms Minimality.T24.Kenobi.footVec_tie
 #assert_standard_axioms Minimality.T24.Kenobi.footVec_perp
 #assert_standard_axioms Minimality.T24.Kenobi.kfacet_perp
 #assert_standard_axioms Minimality.T24.Kenobi.kfacet_le
-#assert_standard_axioms Minimality.T24.OSpec.kfacet_level
+#assert_standard_axioms Minimality.T24.Kenobi.kkfacet_level
 #assert_standard_axioms Minimality.T24.Kenobi.LCRows
 #assert_standard_axioms Minimality.T24.Kenobi.isRupert_of_LCRows
 #assert_standard_axioms Minimality.T24.Kenobi.lcRows_of_four
@@ -7667,6 +7667,14 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Kenobi.kenobi_lc_046_06
 #assert_standard_axioms Minimality.T24.Kenobi.kenobi_lc_012_02
 #assert_standard_axioms Minimality.T24.Kenobi.kenobi_lc_025_02
+#assert_standard_axioms Minimality.T24.Kenobi.LC235_23
+#assert_standard_axioms Minimality.T24.Kenobi.kenobi_lc_235_23
+#assert_standard_axioms Minimality.T24.Kenobi.LCTriAny
+#assert_standard_axioms Minimality.T24.Kenobi.isRupert_of_LCTriAny
+#assert_standard_axioms Minimality.T24.Kenobi.lcTriAny_of_046_06
+#assert_standard_axioms Minimality.T24.Kenobi.lcTriAny_of_012_02
+#assert_standard_axioms Minimality.T24.Kenobi.lcTriAny_of_025_02
+#assert_standard_axioms Minimality.T24.Kenobi.lcTriAny_of_235_23
 #assert_standard_axioms Minimality.T24.Kenobi.KenobiOpen
 #assert_standard_axioms Minimality.T24.Kenobi.kenobi
 #assert_standard_axioms Minimality.T24.Kenobi.open24Rupert_of_kenobi

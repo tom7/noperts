@@ -6,7 +6,7 @@ public import Minimality.LevelChord
 /-!
 # Type24Kenobi
 
-Kenobi skeleton for type 24 OB1. A generic level-chord letter at the foot of the apex of a facet (LCRows, isRupert_of_LCRows, LC4 form lcRows_of_four), instances LC046_06 / LC012_02 / LC025_02 (facet indices 4, 0, 2 of s0x_S24), the named residue KenobiOpen, kenobi (OB1 hole points are Rupert given KenobiOpen) and open24Rupert_of_kenobi (type 24 open statement reduced to KenobiOpen). Design: nopert229 notes/OB1-CLOSURE-DESIGN.md, OB1-FACECHORD-PLAN.md.
+Kenobi skeleton for type 24 OB1. A generic level-chord letter at the foot of the apex of a facet (LCRows, isRupert_of_LCRows, LC4 form lcRows_of_four), LCTriAny (some facet, chord, apex satisfies the letter), instances LC046_06 / LC012_02 / LC025_02 / LC235_23 (facet indices 4, 0, 2, 6 of s0x_S24), the named residue KenobiOpen, kenobi (OB1 hole points are Rupert given KenobiOpen) and open24Rupert_of_kenobi (type 24 open statement reduced to KenobiOpen). Design: nopert229 notes/OB1-CLOSURE-DESIGN.md, OB1-FACECHORD-PLAN.md.
 -/
 
 @[expose] public section
@@ -141,20 +141,41 @@ theorem kenobi_lc_025_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC0
     IsRupert (univ.image x) :=
   isRupert_of_LCRows F (f := 2) (by decide) (by decide) (by decide) h
 
-/-- [OPEN] The kenobi residue: no hole point on OB1 escapes all three level-chord letters. -/
+/-- The fourth instance: facet 235 (index 6), chord 2-3, apex 5. -/
+def LC235_23 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop := LCRows F 6 2 3 5
+
+theorem kenobi_lc_235_23 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC235_23 F) :
+    IsRupert (univ.image x) :=
+  isRupert_of_LCRows F (f := 6) (by decide) (by decide) (by decide) h
+
+/-- The generic letter: SOME facet `f` of `s0x_S24` with an ordered chord `a-b` and a third vertex `c`
+of `f` (apex; for a triangle facet the third vertex) satisfies the level-chord rows at the foot view. -/
+def LCTriAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
+  ∃ (f : Fin 9) (a b c : Fin 7), a ∈ s0x_S24 f ∧ b ∈ s0x_S24 f ∧ c ∈ s0x_S24 f ∧ LCRows F f a b c
+
+theorem isRupert_of_LCTriAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LCTriAny F) :
+    IsRupert (univ.image x) := by
+  obtain ⟨f, a, b, c, ha, hb, hc, h⟩ := h
+  exact isRupert_of_LCRows F ha hb hc h
+
+theorem lcTriAny_of_046_06 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC046_06 F) : LCTriAny F :=
+  ⟨4, 0, 6, 4, by decide, by decide, by decide, h⟩
+theorem lcTriAny_of_012_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC012_02 F) : LCTriAny F :=
+  ⟨0, 0, 2, 1, by decide, by decide, by decide, h⟩
+theorem lcTriAny_of_025_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC025_02 F) : LCTriAny F :=
+  ⟨2, 0, 2, 5, by decide, by decide, by decide, h⟩
+theorem lcTriAny_of_235_23 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC235_23 F) : LCTriAny F :=
+  ⟨6, 2, 3, 5, by decide, by decide, by decide, h⟩
+
+/-- [OPEN] The kenobi residue: no hole point on OB1 escapes every level-chord letter. -/
 def KenobiOpen : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), H24K.SAT.OB1 x → Hole24 x F →
-    ¬ LC046_06 F → ¬ LC012_02 F → ¬ LC025_02 F → False
+  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), H24K.SAT.OB1 x → Hole24 x F → ¬ LCTriAny F → False
 
 theorem kenobi (hK : KenobiOpen) (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x)
     (hO : H24K.SAT.OB1 x) (hH : Hole24 x F) : IsRupert (univ.image x) := by
-  by_cases h1 : LC046_06 F
-  · exact kenobi_lc_046_06 F h1
-  by_cases h2 : LC012_02 F
-  · exact kenobi_lc_012_02 F h2
-  by_cases h3 : LC025_02 F
-  · exact kenobi_lc_025_02 F h3
-  exact (hK x F hO hH h1 h2 h3).elim
+  by_cases h : LCTriAny F
+  · exact isRupert_of_LCTriAny F h
+  exact (hK x F hO hH h).elim
 
 /-- Type 24 is closed once `KenobiOpen` holds (the OB1 branch of `open24Rupert_of_OpenOB1` by `kenobi`). -/
 theorem open24Rupert_of_kenobi (hK : KenobiOpen) : Open24Rupert := by
