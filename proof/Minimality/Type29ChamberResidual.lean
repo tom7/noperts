@@ -4427,20 +4427,19 @@ private theorem saturation01463_robUni (z : Fin 7 → ℝ)
     simp [FifthAlternates,fifthPentagonQuartet,saturation01463Cycle,Matrix.cons_val] at hi <;>
     obtain ⟨ha,hb,hc,hd⟩ := hi <;> linarith only [h01,h14,h46,h34,ha,hb,hc,hd]
 
-/-- Move off the upper axial ray in the direction of the fifth and
-fourth edges minus the third edge. The four comparisons form two
-ascending paths on the resulting pentagon. -/
-noncomputable def saturation01463Ray (N : NF29 x) (ε : ℝ) : Fin 3 → ℝ :=
-  ![-fourth0143UpperSlope N-ε,-1+ε,ε]
+/-- Move off the upper axial ray with the specified third- and
+fourth-edge tilt and unit fifth-edge component. -/
+noncomputable def saturation01463Ray (N : NF29 x) (a b ε : ℝ) : Fin 3 → ℝ :=
+  ![-fourth0143UpperSlope N+a*ε,-1+b*ε,ε]
 
 open Chamber234Cert in
-def Chamber01463SaturationCover (N : NF29 x) : Prop :=
+def Chamber01463SaturationCover (N : NF29 x) (a b : ℝ) : Prop :=
   let l := fourth0143LowerSlope N
   let r := fourth0143UpperSlope N
   let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let X := (1-N.t)*(-N.a0)-N.s*N.b0
   ∃ ε > 0,
-    let q := saturation01463Ray N ε
+    let q := saturation01463Ray N a b ε
     CellAt (s0x_fac29 N.facets) {1,3,5,8} {0,2,4,6,7} (chamberCornerVector x q) ∧
     SaturationTriangleRowPos l r K X N.s (chamberGramRow (scaledEdge N 1 0) q) ∧
     SaturationTriangleRowPos l r K X N.s (chamberGramRow (scaledEdge N 4 1) q) ∧
@@ -4509,9 +4508,9 @@ theorem positiveAffineInterval_iff {ι : Type*} [Fintype ι] [Nonempty ι] (a b 
       exact hli.trans hri
 
 open Chamber234Cert in
-noncomputable def saturation01463Score (N : NF29 x) (e : ℝ) :
+noncomputable def saturation01463Score (N : NF29 x) (a b e : ℝ) :
     Fin 9 ⊕ (Fin 4 × Fin 3) → ℝ :=
-  let q := saturation01463Ray N e
+  let q := saturation01463Ray N a b e
   let l := fourth0143LowerSlope N
   let r := fourth0143UpperSlope N
   let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
@@ -4527,10 +4526,10 @@ noncomputable def saturation01463Score (N : NF29 x) (e : ℝ) :
       let b := K*l*row 2
       (![c,(K*N.s*r)*c+(N.s*X)*a,(K*(1-N.s))*c+(N.s*X)*b] : Fin 3 → ℝ) ij.2)
 
-private theorem saturation01463Score_affine (N : NF29 x) (e : ℝ)
+private theorem saturation01463Score_affine (N : NF29 x) (a b e : ℝ)
     (i : Fin 9 ⊕ (Fin 4 × Fin 3)) :
-    saturation01463Score N e i = saturation01463Score N 0 i+
-      e*(saturation01463Score N 1 i-saturation01463Score N 0 i) := by
+    saturation01463Score N a b e i = saturation01463Score N a b 0 i+
+      e*(saturation01463Score N a b 1 i-saturation01463Score N a b 0 i) := by
   rcases i with i | ⟨i,j⟩
   · by_cases hi : i ∈ ({1,3,5,8} : Finset (Fin 9)) <;>
       simp only [saturation01463Score,Sum.elim_inl,hi,if_true,if_false,
@@ -4541,13 +4540,13 @@ private theorem saturation01463Score_affine (N : NF29 x) (e : ℝ)
 
 /-- A finite test for the near-axial ray family. At a fixed shape
 it involves only facet facings and three-corner Gram evaluations. -/
-def Chamber01463SaturationIntervals (N : NF29 x) : Prop :=
+def Chamber01463SaturationIntervals (N : NF29 x) (a b : ℝ) : Prop :=
   PositiveAffineInterval
-    (fun i => saturation01463Score N 1 i-saturation01463Score N 0 i)
-    (saturation01463Score N 0)
+    (fun i => saturation01463Score N a b 1 i-saturation01463Score N a b 0 i)
+    (saturation01463Score N a b 0)
 
-theorem chamber01463SaturationCover_iff_intervals (N : NF29 x) :
-    Chamber01463SaturationCover N ↔ Chamber01463SaturationIntervals N := by
+theorem chamber01463SaturationCover_iff_intervals (N : NF29 x) (a b : ℝ) :
+    Chamber01463SaturationCover N a b ↔ Chamber01463SaturationIntervals N a b := by
   have hdown (i : Fin 9) : i ∈ ({0,2,4,6,7} : Finset (Fin 9)) ↔
       i ∉ ({1,3,5,8} : Finset (Fin 9)) := by fin_cases i <;> decide
   unfold Chamber01463SaturationIntervals
@@ -4579,15 +4578,15 @@ theorem chamber01463SaturationCover_iff_intervals (N : NF29 x) :
       | exact h (.inr (2,0)) | exact h (.inr (2,1)) | exact h (.inr (2,2))
       | exact h (.inr (3,0)) | exact h (.inr (3,1)) | exact h (.inr (3,2))
 
-/-- The chosen 01463 perturbation points out of the required 035
-half-space when the upper axial slope is on that wall. -/
-theorem chamber01463SaturationIntervals_false_of_035 (N : NF29 x)
-    (hr : 0 < fourth0143UpperSlope N)
+/-- A 035-wall perturbation must have a positive normal component
+given by its two tilt coefficients and the axial slope. -/
+theorem chamber01463SaturationIntervals_false_of_035 (N : NF29 x) (a b : ℝ)
+    (hdir : a+1-fourth0143UpperSlope N*b ≤ 0)
     (hw : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
       (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0) :
-    ¬ Chamber01463SaturationIntervals N := by
+    ¬ Chamber01463SaturationIntervals N a b := by
   intro h
-  obtain ⟨e,he,hface,_,_,_,_⟩ := (chamber01463SaturationCover_iff_intervals N).mpr h
+  obtain ⟨e,he,hface,_,_,_,_⟩ := (chamber01463SaturationCover_iff_intervals N a b).mpr h
   let F := s0x_fac29 N.facets
   let r := fourth0143UpperSlope N
   let u := x 3-x 6
@@ -4608,22 +4607,23 @@ theorem chamber01463SaturationIntervals_false_of_035 (N : NF29 x)
     change -⟪(s0x_fac29 N.facets).N 3,x 6-x 4⟫ = _
     rw [hv,← hw]
     ring
-  have hneg : 0 > ⟪F.N 3,chamberCornerVector x (saturation01463Ray N e)⟫ := by
-    change _ > ⟪F.N 3,(-r-e) • u+(-1+e) • v+e • f⟫
+  have hneg : ⟪F.N 3,chamberCornerVector x (saturation01463Ray N a b e)⟫ ≤ 0 := by
+    change ⟪F.N 3,(-r+a*e) • u+(-1+b*e) • v+e • f⟫ ≤ 0
     rw [inner_add_right,inner_add_right,real_inner_smul_right,real_inner_smul_right,
       real_inner_smul_right,hfu,hv']
-    nlinarith only [mul_pos he (mul_pos hr hu')]
-  exact (not_lt_of_ge hneg.le) (hface.1 3 (by decide))
+    change a+1-r*b ≤ 0 at hdir
+    nlinarith only [mul_nonpos_of_nonneg_of_nonpos (mul_pos he hu').le hdir]
+  exact (not_lt_of_ge hneg) (hface.1 3 (by decide))
 
 theorem Chamber29Remaining.rupert_of_chamber01463SaturationCover (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
       (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
-    (hcover : Chamber01463SaturationCover N) :
+    (a b : ℝ) (hcover : Chamber01463SaturationCover N a b) :
     IsRupert (univ.image x) := by
   obtain ⟨ε,_,hface,h01,h14,h46,h34⟩ := hcover
-  let q := saturation01463Ray N ε
+  let q := saturation01463Ray N a b ε
   have hd := h.saturationTriangle_depth N hc hs hp hf he q
   have hr := saturation01463_robUni (fun i => ⟪x i,chamberCornerVector x q⟫)
     (sub_pos.mp (by rw [← inner_sub_left]; exact hd 1 0 h01))
@@ -4632,6 +4632,22 @@ theorem Chamber29Remaining.rupert_of_chamber01463SaturationCover (N : NF29 x)
     (sub_pos.mp (by rw [← inner_sub_left]; exact hd 4 3 h34))
   exact isRupert_of_closedCell (by decide) (s0x_fac29 N.facets) N.inj
     (c := saturation01463Cycle) (by decide) (by decide) hface hface.cellLe hr
+
+/-- The tilt can vary with the shape. The positive step size has
+already been removed by the exact interval comparison. -/
+def Chamber01463SaturationTiltCover (N : NF29 x) : Prop :=
+  ∃ a b : ℝ, Chamber01463SaturationIntervals N a b
+
+theorem Chamber29Remaining.rupert_of_chamber01463SaturationTiltCover (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (hcover : Chamber01463SaturationTiltCover N) :
+    IsRupert (univ.image x) := by
+  obtain ⟨a,b,hab⟩ := hcover
+  exact h.rupert_of_chamber01463SaturationCover N hc hs hp hf he a b
+    ((chamber01463SaturationCover_iff_intervals N a b).mpr hab)
 
 private theorem fourth0143LowerSlope_shape (N : NF29 x) :
     fourth0143LowerSlope N = ((1-N.s)*N.dG4-N.t*N.dG)/N.D023 := by
@@ -4791,7 +4807,7 @@ private theorem saturation01463Witness_facings (N : NF29 x) (hw : Saturation0146
 set_option maxHeartbeats 900000 in
 open Chamber234Cert in
 theorem saturation01463Witness_cover (N : NF29 x) (hw : Saturation01463Witness N) :
-    Chamber01463SaturationCover N := by
+    Chamber01463SaturationCover N (-1) 1 := by
   have hf := saturation01463Witness_facings N hw
   obtain ⟨ha,hb,hh,hc,hd,hk,hs,ht⟩ := hw
   have hl : fourth0143LowerSlope N = 10249/22951 := by
@@ -4800,8 +4816,8 @@ theorem saturation01463Witness_cover (N : NF29 x) (hw : Saturation01463Witness N
   have hr : fourth0143UpperSlope N = 37/59 := by
     norm_num [fourth0143UpperSlope,fourth0143FacingCap,NF29.D035_sp,
       ha,hb,hh,hc,hd,hk,hs,ht,min_def]
-  have hq : saturation01463Ray N (1/256) = ![-((37:ℝ)/59)-1/256,-1+1/256,1/256] := by
-    rw [saturation01463Ray,hr]
+  have hq : saturation01463Ray N (-1) 1 (1/256) = ![-((37:ℝ)/59)-1/256,-1+1/256,1/256] := by
+    norm_num [saturation01463Ray,hr]
   refine ⟨1/256,by norm_num,?_,?_,?_,?_,?_⟩
   · rw [hq]
     exact hf
@@ -4845,7 +4861,7 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
               (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-N.D234)*N.b0 ≤
                 (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
                   (N.b0-N.b2+N.t*(N.h0-N.h2))) ∧
-            ¬ (Chamber0123SaturationCover N ∨ Chamber1235SaturationCover N ∨ Chamber01463SaturationIntervals N)) ∧
+            ¬ (Chamber0123SaturationCover N ∨ Chamber1235SaturationCover N ∨ Chamber01463SaturationTiltCover N)) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
