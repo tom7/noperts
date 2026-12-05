@@ -43,6 +43,7 @@ import Minimality.M4fType24
 import Minimality.M4hType24
 import Minimality.Type24Quad
 import Minimality.CSLCorner
+import Minimality.Type24TieFighterAxis
 import Minimality.Type24TieFighter
 import Minimality.Type24QuadW02
 import Minimality.Type24TieCover
@@ -7695,3 +7696,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- Type24TieFighter: tieFighter_T3_csl (Corner Slide at vertex 1 on the cube-corner tie stratum) (Type24TieFighter)
 #assert_standard_axioms Minimality.T24.TieFighter.tieFighter_T3_csl
 #assert_standard_axioms Minimality.T24.TieFighter.tieFighter_T3_csl_core
+
+-- Type24TieFighterAxis: tieFighter_T3_axisSplit (metric-free axis-edge SplitAny on the cube-corner stratum) + 8 instances (Type24TieFighterAxis)
+#assert_standard_axioms Minimality.T24.TieFighter.tieFighter_T3_axisSplit
+#assert_standard_axioms Minimality.T24.TieFighter.tf_facet_axis_pos
