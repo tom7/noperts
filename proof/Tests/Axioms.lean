@@ -25,6 +25,7 @@ import Minimality.Type16Arc3B
 import Minimality.SilS0XD
 import Minimality.M4cType24
 import Minimality.Type24KenobiEdgeView
+import Minimality.Type24TieFighterCovector
 import Minimality.Type24KenobiEdgeView2
 import Minimality.M4dType24
 import Minimality.Type29Leaves
@@ -7700,3 +7701,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- Type24TieFighterAxis: tieFighter_T3_axisSplit (metric-free axis-edge SplitAny on the cube-corner stratum) + 8 instances (Type24TieFighterAxis)
 #assert_standard_axioms Minimality.T24.TieFighter.tieFighter_T3_axisSplit
 #assert_standard_axioms Minimality.T24.TieFighter.tf_facet_axis_pos
+
+-- Type24TieFighterCovector: splitAny_of_covectorView (SplitAny at a lex view given by covectors) (Type24TieFighterCovector)
+#assert_standard_axioms Minimality.T24.TieFighter.splitAny_of_covectorView
