@@ -97,6 +97,25 @@ theorem polygonWidthPositive (V : Finset ℝ²) (hV1 : ¬ Collinear ℝ (V : Set
   · linear_combination (p₀.ofLp 0 - p.ofLp 0) * htrig + Real.cos θ * hc
   · linear_combination (p₀.ofLp 1 - p.ofLp 1) * htrig - Real.sin θ * hc
 
+/-- proj_angle as a linear map. --/
+noncomputable def proj_lin (θ : ℝ) : ℝ² →ₗ[ℝ] ℝ :=
+  { toFun := proj_angle θ,
+    map_add' x y := by simp [proj_angle]; ring,
+    map_smul' c x := by simp [proj_angle]; ring, }
+
+/-- The projection of a convex polygon (convex hull of its nonempty points)
+    onto the line at θ is the closed interval from min_proj to max_proj at
+    that angle. --/
+lemma proj_convexHull_eq_Icc (V : Finset ℝ²) (hV : V.Nonempty) (θ : ℝ) :
+    { proj_angle θ p | p ∈ convexHull ℝ (V : Set ℝ²) } =
+      Set.Icc (min_proj V hV θ) (max_proj V hV θ) := by
+  change (proj_lin θ) '' (convexHull ℝ (V : Set ℝ²)) = _
+  rw [LinearMap.image_convexHull]
+  apply Set.Subset.antisymm
+  · sorry
+  · sorry
+
+
 theorem No2DNoperts (vs : Finset ℝ²) : ¬ IsNopert2D vs := by
   intro is_nopert
   have ⟨notc, notrup⟩ := is_nopert
