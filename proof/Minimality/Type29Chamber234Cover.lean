@@ -59,7 +59,7 @@ private theorem chamberVec_smul (k : ℝ) (a : Fin 3 → ℝ) :
 noncomputable def scaledEdge (N : NF29 x) (i j : Fin 7) : Fin 3 → ℝ :=
   scaledVertex N i - scaledVertex N j
 
-private theorem scaledEdge_vec (N : NF29 x) (i j : Fin 7) :
+theorem scaledEdge_vec (N : NF29 x) (i j : Fin 7) :
     chamberCornerVector x (scaledEdge N i j) = S_sp N.s N.t • (x i - x j) := by
   rw [scaledEdge, chamberVec_sub, scaledVertex_vec, scaledVertex_vec]
   module
@@ -94,10 +94,10 @@ noncomputable def gram (x : Fin 7 → ℝ³) : Fin 6 → ℝ :=
   ![⟪x 3 - x 6, x 3 - x 6⟫, ⟪x 4 - x 6, x 4 - x 6⟫, ⟪x 5 - x 6, x 5 - x 6⟫,
     ⟪x 3 - x 6, x 4 - x 6⟫, ⟪x 3 - x 6, x 5 - x 6⟫, ⟪x 4 - x 6, x 5 - x 6⟫]
 
-private noncomputable def rowEval (x : Fin 7 → ℝ³) (r : Fin 6 → ℝ) : ℝ :=
+noncomputable def rowEval (x : Fin 7 → ℝ³) (r : Fin 6 → ℝ) : ℝ :=
   ∑ j, r j * gram x j
 
-private theorem rowEval_gramRow (a b : Fin 3 → ℝ) :
+theorem rowEval_gramRow (a b : Fin 3 → ℝ) :
     rowEval x (chamberGramRow a b) = ⟪chamberCornerVector x a, chamberCornerVector x b⟫ := by
   simp only [rowEval, chamberCornerVector, chamberGramRow, gram, Fin.sum_univ_succ,
     Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero,

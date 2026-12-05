@@ -4262,6 +4262,184 @@ theorem fourth0143_axialChecks_iff_endpoints (N : NF29 x) (hf : Fourth0143LowerF
         (fun r => l*N.b0-N.t*N.h0*(r-l)) (by ring)
         (sub_nonneg.mpr (hL8 he)) (sub_nonneg.mpr (hR8 he)))
 
+/-- The three scaled corner evaluations of a Gram row on the
+low-P0 saturation triangle. All tests are polynomial in the row and
+the supplied endpoint and shape parameters. -/
+def SaturationTriangleRowPos (l r K X s : ℝ) (row : Fin 6 → ℝ) : Prop :=
+  let c := K*row 0+K*l*row 1-l*X*row 5
+  let a := K*l*(r*row 5-row 4)
+  let b := K*l*row 2
+  0 < c ∧ 0 < (K*s*r)*c+(s*X)*a ∧ 0 < (K*(1-s))*c+(s*X)*b
+
+private theorem affine_pos_of_triangle_corners {α β m B E C a b c : ℝ}
+    (hα : 0 < α) (hβ : 0 < β) (hB : 0 < B)
+    (hE : 0 ≤ E) (hC : 0 < C) (hcap : α*E+β*C ≤ m*B)
+    (hc : 0 < c) (ha : 0 < α*c+m*a) (hb : 0 < β*c+m*b) :
+    0 < c*B+a*E+b*C := by
+  have hm : 0 < m := pos_of_mul_pos_left
+    ((add_pos_of_nonneg_of_pos (mul_nonneg hα.le hE) (mul_pos hβ hC)).trans_le hcap) hB.le
+  have hslack : 0 ≤ m*B-α*E-β*C := by linarith only [hcap]
+  apply pos_of_mul_pos_right _ (mul_pos hm (mul_pos hα hβ)).le
+  calc
+    _ = (α*(β*c))*(m*B-α*E-β*C)+(β*(α*c+m*a))*(α*E)+(α*(β*c+m*b))*(β*C) := by ring
+    _ > 0 := add_pos_of_nonneg_of_pos
+      (add_nonneg (mul_nonneg (mul_pos hα (mul_pos hβ hc)).le hslack)
+        (mul_nonneg (mul_pos hβ ha).le (mul_nonneg hα.le hE)))
+      (mul_pos (mul_pos hα hb) (mul_pos hβ hC))
+
+private def saturation0123Cycle : ZMod 4 → Fin 7 := ![0,1,2,3]
+
+open Chamber234Cert in
+/-- A single 0123 ray whose two strict depth comparisons hold at the
+three metric corners covers every saturation metric at this shape. -/
+def Chamber0123SaturationCover (N : NF29 x) : Prop :=
+  let l := fourth0143LowerSlope N
+  let r := fourth0143UpperSlope N
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let X := (1-N.t)*(-N.a0)-N.s*N.b0
+  ∃ q : Fin 3 → ℝ,
+    CellAt (s0x_fac29 N.facets) {0,2} {1,3,4,5,6,7,8} (chamberCornerVector x q) ∧
+    SaturationTriangleRowPos l r K X N.s (chamberGramRow (scaledEdge N 1 0) q) ∧
+    SaturationTriangleRowPos l r K X N.s (chamberGramRow (scaledEdge N 2 3) q)
+
+open Chamber234Cert in
+theorem Chamber29Remaining.rupert_of_chamber0123SaturationCover (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (hcover : Chamber0123SaturationCover N) :
+    IsRupert (univ.image x) := by
+  let l := fourth0143LowerSlope N
+  let r := fourth0143UpperSlope N
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let X := (1-N.t)*(-N.a0)-N.s*N.b0
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let f := x 5-x 6
+  let B := ⟪v,v⟫
+  let E := -⟪u,f⟫
+  let C := ⟪f,f⟫
+  obtain ⟨hl,_⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
+  have hlr := fourth0143_lowerSlope_lt_upperSlope N hf
+  have hr := hl.trans hlr
+  obtain ⟨h1,h3,h4⟩ := (fourth0143_le_upperSlope_iff N hf r hlr.le).mp le_rfl
+  obtain ⟨horth,hBU,_,hW,_,_,hE,hC,hcap⟩ :=
+    h.lowP0_axial_saturation N hc hs hp hf r hlr.le h1 h3 h4 he
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20)))
+    (fourth0143_P0_pos N h.1.2.1)
+  have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  change B = l*⟪u,u⟫ at hBU
+  change K*(⟪f,v⟫+r*⟪u,f⟫) = -X*B at hW
+  have hbudget : (K*N.s*r)*E+(K*(1-N.s))*C ≤ (N.s*X)*B := by
+    change K*(N.s*r*E+(1-N.s)*C) ≤ N.s*X*B at hcap
+    convert hcap using 1
+    ring
+  obtain ⟨q,hface,h10,h23⟩ := hcover
+  have hrow (row : Fin 6 → ℝ) (hc : SaturationTriangleRowPos l r K X N.s row) :
+      0 < rowEval x row := by
+    obtain ⟨hc,ha,hb⟩ := hc
+    have hp := affine_pos_of_triangle_corners (mul_pos (mul_pos hK N.hs) hr)
+      (mul_pos hK (sub_pos.mpr hs)) hB hE hC hbudget hc ha hb
+    apply pos_of_mul_pos_right _ (mul_pos hK hl).le
+    convert hp using 1
+    simp only [rowEval, gram,Fin.sum_univ_succ,Fin.sum_univ_zero,
+      Matrix.cons_val_zero,Matrix.cons_val_succ,add_zero]
+    change K*l*(row 0*⟪u,u⟫+(row 1*B+(row 2*C+(row 3*⟪u,v⟫+
+      (row 4*⟪u,f⟫+row 5*⟪v,f⟫))))) =
+      (K*row 0+K*l*row 1-l*X*row 5)*B+K*l*(r*row 5-row 4)*E+K*l*row 2*C
+    have h0 : ⟪u,v⟫ = 0 := horth
+    rw [h0,mul_zero,zero_add,← real_inner_comm v f]
+    dsimp only [E]
+    linear_combination -(K*row 0)*hBU+(l*row 5)*hW
+  have hdepth (i j : Fin 7)
+      (hrow' : SaturationTriangleRowPos l r K X N.s (chamberGramRow (scaledEdge N i j) q)) :
+      0 < ⟪x i-x j,chamberCornerVector x q⟫ := by
+    have hh := hrow _ hrow'
+    rw [rowEval_gramRow,scaledEdge_vec,real_inner_smul_left] at hh
+    exact pos_of_mul_pos_right hh (sub_pos.mpr N.hst).le
+  have hrob : RobUni (fun i => ⟪x (saturation0123Cycle i),chamberCornerVector x q⟫) := by
+    apply robUni_four_of_mixed
+    · refine ⟨(0,1),by decide,?_⟩
+      have hh := hdepth 1 0 h10
+      rw [inner_sub_left] at hh
+      change ⟪x 0,chamberCornerVector x q⟫-⟪x 1,chamberCornerVector x q⟫ < 0
+      linarith only [hh]
+    · refine ⟨(2,3),by decide,?_⟩
+      simpa only [saturation0123Cycle,Matrix.cons_val,inner_sub_left] using hdepth 2 3 h23
+  exact isRupert_of_closedCell (by decide) (s0x_fac29 N.facets) N.inj
+    (c := saturation0123Cycle) (by decide) (by decide) hface hface.cellLe hrob
+
+/-- A rational 124-wall shape with a three-corner 0123 certificate. -/
+def Saturation0123Witness (N : NF29 x) : Prop :=
+  N.a0 = -41/16 ∧ N.b0 = 21/16 ∧ N.h0 = 7/4 ∧ N.a2 = -33935/209784 ∧
+    N.b2 = -11/16 ∧ N.h2 = 25/16 ∧ N.s = 7/8 ∧ N.t = 3/16
+
+private theorem saturation0123Witness_lowerSlope (N : NF29 x) (hw : Saturation0123Witness N) :
+    fourth0143LowerSlope N = 2025/14039 := by
+  obtain ⟨ha,hb,hh,hc,hd,hk,hs,ht⟩ := hw
+  let F := s0x_fac29 N.facets
+  have hu : ⟪F.N 2,x 3-x 6⟫ = N.D023*N.D^2 := by
+    rw [← F.hN]
+    change N.f023.f (x 3)-N.f023.f (x 6) = _
+    dsimp only [NF29.f023,Face16.ofPoly,NF29.D023,NF29.D02,NF29.dG,NF29.dG4]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  change ⟪F.N 2,x 6-x 4⟫/⟪F.N 2,x 3-x 6⟫ = (2025:ℝ)/14039
+  rw [(fourthEdge_reverse_facing_values N).2.2.2,hu]
+  calc
+    _ = ((1-N.s)*N.dG4-N.t*N.dG)/N.D023 :=
+      mul_div_mul_right _ _ (sq_pos_of_ne_zero N.hD).ne'
+    _ = _ := by norm_num [NF29.D023,NF29.D02,NF29.dG4,NF29.dG,ha,hb,hh,hc,hd,hk,hs,ht]
+
+private theorem saturation0123Witness_facings (N : NF29 x) (hw : Saturation0123Witness N) :
+    CellAt (s0x_fac29 N.facets) {0,2} {1,3,4,5,6,7,8}
+      (chamberCornerVector x ![1,5,1]) := by
+  obtain ⟨ha,hb,hh,hc,hd,hk,hs,ht⟩ := hw
+  let F := s0x_fac29 N.facets
+  have hf (i : Fin 9) : ⟪F.N i,chamberCornerVector x ![1,5,1]⟫ =
+      (F.f i (x 3)-F.f i (x 6))+5*(F.f i (x 4)-F.f i (x 6))+
+        (F.f i (x 5)-F.f i (x 6)) := by
+    simp only [chamberCornerVector,Matrix.cons_val,Fin.isValue,inner_add_right,
+      real_inner_smul_right,one_mul,← F.hN]
+  have hsquare : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  constructor <;> intro i hi
+  · simp only [Finset.mem_insert,Finset.mem_singleton] at hi
+    rcases hi with rfl | rfl <;> rw [hf]
+    all_goals
+      dsimp only [F,s0x_fac29,NF29.facets,Matrix.cons_val,Fin.isValue,Fin.zero_eta,Fin.reduceFinMk,
+        NF29.f012,NF29.f023,Face16.ofPoly]
+      nf29_simp N
+      norm_num [ha,hb,hh,hc,hd,hk,hs,ht,det3c,NF29.D]
+      dsimp only [NF29.D] at hsquare
+      nlinarith only [hsquare]
+  · simp only [Finset.mem_insert,Finset.mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> rw [hf]
+    all_goals
+      dsimp only [F,s0x_fac29,NF29.facets,Matrix.cons_val,Fin.isValue,Fin.zero_eta,Fin.reduceFinMk,
+        NF29.f015,NF29.f035,NF29.f124,NF29.f1456,NF29.f234,NF29.f346,NF29.f356,Face16.ofPoly]
+      nf29_simp N
+      norm_num [ha,hb,hh,hc,hd,hk,hs,ht,det3c,NF29.D]
+      dsimp only [NF29.D] at hsquare
+      nlinarith only [hsquare]
+
+set_option maxHeartbeats 900000 in
+open Chamber234Cert in
+theorem saturation0123Witness_cover (N : NF29 x) (hw : Saturation0123Witness N) :
+    Chamber0123SaturationCover N := by
+  have hl := saturation0123Witness_lowerSlope N hw
+  have hf := saturation0123Witness_facings N hw
+  obtain ⟨ha,hb,hh,hc,hd,hk,hs,ht⟩ := hw
+  have hr : fourth0143UpperSlope N = 75/101 := by
+    norm_num [fourth0143UpperSlope,fourth0143FacingCap,NF29.D035_sp,
+      ha,hb,hh,hc,hd,hk,hs,ht,min_def]
+  refine ⟨![1,5,1],hf,?_,?_⟩
+  all_goals
+    norm_num [SaturationTriangleRowPos,scaledEdge,scaledVertex,chamberGramRow,Pi.sub_apply,
+      NF29.S_sp,NF29.P0_sp,NF29.P2_sp,NF29.D035_sp,NF29.D234,ha,hb,hh,hc,hd,hk,hs,ht,hl,hr]
+
 /-- Metric restrictions from the closed 0143 axial interval. These
 apply in low P0 once the three strict lower-ray facings hold. -/
 def LowP0AxialResidual29 (N : NF29 x) : Prop :=
@@ -4297,7 +4475,8 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
             (N.D234 ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t →
               (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-N.D234)*N.b0 ≤
                 (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
-                  (N.b0-N.b2+N.t*(N.h0-N.h2)))) ∧
+                  (N.b0-N.b2+N.t*(N.h0-N.h2))) ∧
+            ¬ Chamber0123SaturationCover N) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
