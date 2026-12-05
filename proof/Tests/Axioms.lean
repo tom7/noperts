@@ -43,6 +43,7 @@ import Minimality.M4fType24
 import Minimality.M4hType24
 import Minimality.Type24Quad
 import Minimality.CSLCorner
+import Minimality.Type24TieFighter
 import Minimality.Type24QuadW02
 import Minimality.Type24TieCover
 import Minimality.Type24TieCover2
@@ -7690,3 +7691,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- OB1DualCone: OB1 dual-cone sufficient conditions (Lemma DC) for any n (OB1DualCone)
 #assert_standard_axioms OB1DualCone.trace_nonneg
 #assert_standard_axioms OB1DualCone.depth_row_nonneg
+
+-- Type24TieFighter: tieFighter_T3_csl (Corner Slide at vertex 1 on the cube-corner tie stratum) (Type24TieFighter)
+#assert_standard_axioms Minimality.T24.TieFighter.tieFighter_T3_csl
+#assert_standard_axioms Minimality.T24.TieFighter.tieFighter_T3_csl_core
