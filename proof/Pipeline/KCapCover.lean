@@ -49,8 +49,8 @@ theorem decomp3 (f0 f1 f2 v : Fin 3 → ℝ)
   have hk := congrFun (congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M *ᵥ v) hcomm) k
   simp only [Matrix.one_mulVec] at hk
   rw [← hk]
-  simp [G, Dinv, Matrix.mulVec, dotProduct, Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal,
-    Matrix.transpose_apply, rdot]
+  simp [G, Dinv, Matrix.mulVec, dotProduct, Matrix.mul_apply, Fin.sum_univ_three,
+    Matrix.diagonal, rdot]
   fin_cases k <;> simp <;> ring
 
 /-- The cap's view region: `⟪u, x⟫ > 0` and the tangent coordinates

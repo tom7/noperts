@@ -32,7 +32,7 @@ def arcBlends : List (ℕ × ℕ × ℚ) := [(0, 5, 4 / 11)]
 noncomputable def poly : Polyhedron (Fin 7) ℝ³ := ⟨fun i => toR3 (vertexQ i)⟩
 
 /-- The solid. -/
-def solid : Set ℝ³ := poly.hull
+noncomputable def solid : Set ℝ³ := poly.hull
 
 end Septopert
 

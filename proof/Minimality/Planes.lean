@@ -82,7 +82,8 @@ theorem interior_convexHull_eq_empty_of_plane {S : Set ℝ³} {N : ℝ³} (hN : 
     (h : ∀ x ∈ S, ⟪N, x⟫ = c) : interior (convexHull ℝ S) = ∅ := by
   apply Set.eq_empty_of_subset_empty
   rw [← interior_plane_eq_empty hN c]
-  exact interior_mono (convexHull_min h (convex_hyperplane (innerₛₗ ℝ N).isLinear c))
+  exact interior_mono
+    (convexHull_min (fun {x} hx => h x hx) (convex_hyperplane (innerₛₗ ℝ N).isLinear c))
 
 /-- A solid hull is not coplanar. -/
 theorem not_coplanar_of_interior_nonempty {S : Set ℝ³}

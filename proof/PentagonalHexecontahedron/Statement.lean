@@ -58,7 +58,7 @@ theorem getD_eq_get {l : List Nat} {i : Nat} (h : i < l.length) : l.getD i 0 = l
 
 /-- The pentagonal hexecontahedron: the poles of the facet planes of Wikipedia's
 snub dodecahedron (its polar dual). -/
-def pentagonalHexecontahedron : Set ℝ³ := facetPoles (snubDodecahedron : Set ℝ³)
+noncomputable def pentagonalHexecontahedron : Set ℝ³ := facetPoles (snubDodecahedron : Set ℝ³)
 
 /-- A pentagonal hexecontahedron: the image of `pentagonalHexecontahedron` under a
 similarity (an orthogonal map, possibly a reflection, a positive scaling and a

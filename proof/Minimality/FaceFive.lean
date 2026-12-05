@@ -549,8 +549,6 @@ theorem det3_add_mid (v w w' u : ℝ³) : det3 v (w + w') u = det3 v w u + det3 
 theorem det3_smul_mid (v w u : ℝ³) (c : ℝ) : det3 v (c • w) u = c * det3 v w u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_self_mid (v u : ℝ³) : det3 v v u = 0 := by
-  simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 theorem det3_mid_right (v u : ℝ³) : det3 v u u = 0 := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
@@ -608,7 +606,7 @@ theorem isRupert_caseI_at (V : Finset ℝ³) (h : ℝ) (u p q a b : ℝ³) (hu2 
       rw [hqx]; ext i; simp
       have := congrArg (fun t => t * C i) hsum; simp at this; linarith
     rw [e, det3_add_mid, det3_add_mid, det3_add_mid, det3_smul_mid, det3_smul_mid, det3_smul_mid,
-      det3_smul_mid, det3_self_mid, det3_mid_right, det3_horiz _ _ _ (hhor a C hah hC) hu2,
+      det3_smul_mid, det3_self_left, det3_mid_right, det3_horiz _ _ _ (hhor a C hah hC) hu2,
       det3_horiz _ _ _ (hhor b C hbh hC) hu2, tval_sub, tval_sub]
     simp only [PiLp.sub_apply, hC]; ring
   have hxA : ∀ C : ℝ³, C 2 = h → det3 (C - p) (q - p) u =
@@ -618,7 +616,7 @@ theorem isRupert_caseI_at (V : Finset ℝ³) (h : ℝ) (u p q a b : ℝ³) (hu2 
       rw [hqx]; ext i; simp
       have := congrArg (fun t => t * p i) hsum; simp at this; linarith
     rw [e, det3_add_mid, det3_add_mid, det3_add_mid, det3_smul_mid, det3_smul_mid, det3_smul_mid,
-      det3_smul_mid, det3_self_mid, det3_mid_right, det3_horiz _ _ _ (hhor a C hah hC) hu2,
+      det3_smul_mid, det3_self_left, det3_mid_right, det3_horiz _ _ _ (hhor a C hah hC) hu2,
       det3_horiz _ _ _ (hhor b C hbh hC) hu2, tval_sub, tval_sub]
     simp only [PiLp.sub_apply, hC]; ring
   have hsB : α * (tval u a - tval u B) + β * (tval u b - tval u B) < 0 := by
@@ -738,9 +736,6 @@ theorem det3_add_right (v w x y : ℝ³) : det3 v w (x + y) = det3 v w x + det3 
 
 theorem det3_smul_right (v w x : ℝ³) (c : ℝ) : det3 v w (c • x) = c * det3 v w x := by
   simp [det3, real_inner_smul_right]
-
-theorem det3_self_right (v w : ℝ³) : det3 v w v = 0 := by
-  simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 theorem det3_self_right' (v w : ℝ³) : det3 v w w = 0 := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
@@ -1069,9 +1064,6 @@ theorem isRupert_cycle_edgeOn (V : Finset ℝ³) (v p : ℝ³) {m : ℕ} (hm : 2
     (fun z => IsCyclicUnimodal z) isOpen_isCyclicUnimodal
     (fun z c hc hz => isCyclicUnimodal_smul hc hz) hev (fun z _ hz => hz)
 
-theorem det3_ey_mid (w v : ℝ³) : det3 w ey v = -w 2 * v 0 + w 0 * v 2 := by
-  simp [det3, cross, ey, PiLp.inner_apply, Fin.sum_univ_three]; ring
-
 /-- Points of the face with a common `x`: at most two (strict convex position). -/
 theorem ConvPos.eq_of_same_x {S : Finset ℝ²} (hS : ConvPos S) {a b c : ℝ²} (ha : a ∈ S)
     (hb : b ∈ S) (hc : c ∈ S) (hab : a 0 = b 0) (hac : a 0 = c 0) :
@@ -1190,7 +1182,7 @@ theorem tiltSign_Bp {h : ℝ} {btop p y v : ℝ³} (hz : btop 2 = h) (hph : p 2 
       nlinarith
   · right
     refine ⟨?_, ?_⟩
-    · rw [det3_ey]; simp [ey]; try ring
+    · rw [det3_ey]; simp [ey]; ring
     · rw [det3_gen]; simp [ey, hv1, hv2, hz]; nlinarith [mul_pos hlam hCB]
 
 /-- The edge `p → atop`. -/

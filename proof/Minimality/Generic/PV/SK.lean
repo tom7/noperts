@@ -62,6 +62,7 @@ lemma phi_pred (i : ZMod (m + 1)) (j : ZMod m) (hj : j ≠ 0) :
     rw [← Nat.cast_succ]; congr 1; omega
   rw [this]; ring
 
+omit [NeZero m] in
 lemma phi_zero (i : ZMod (m + 1)) : phi i 0 = i + 1 := by simp [phi]
 
 lemma phi_neg_one (i : ZMod (m + 1)) : phi i (-1) = i - 1 := by
@@ -285,7 +286,7 @@ theorem CU_del_mid (p : List ℝ) (a b c : ℝ) (t : List ℝ) (hnd : (p ++ a ::
   have hperm : (b :: (c :: t ++ (p ++ [a]))).Perm (p ++ a :: b :: c :: t) := by
     rw [e1]
     refine List.Perm.trans ?_ (List.perm_append_comm)
-    simpa using List.Perm.refl _
+    simp
   have hnd' : (b :: (c :: t ++ (p ++ [a]))).Nodup := hperm.nodup_iff.mpr hnd
   rw [e1, e2, CU_rot (p ++ [a]) (b :: c :: t), CU_rot (p ++ [a]) (c :: t)]
   have := CU_cons_iff b (c :: t ++ (p ++ [a])) (by simp; omega) (by simpa using hnd') (by

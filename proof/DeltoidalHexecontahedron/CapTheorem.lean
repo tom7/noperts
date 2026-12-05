@@ -59,7 +59,7 @@ theorem inner_le_of_mem_convexHull {T : Set ℝ³} (d : ℝ³) (M : ℝ) (hT : �
     have : {v : ℝ³ | ⟪d, v⟫ ≤ M} = {v : ℝ³ | (innerₛₗ ℝ d) v ≤ M} := rfl
     rw [this]
     exact convex_halfSpace_le (innerₛₗ ℝ d).isLinear M
-  exact fun v hv => convexHull_min hT hconv hv
+  exact fun v hv => convexHull_min (fun {w} hw => hT w hw) hconv hv
 
 def toEuc (v : Fin 3 → ℝ) : ℝ³ := WithLp.toLp 2 v
 

@@ -81,13 +81,13 @@ theorem quad_edge_tests_or {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p
     refine ⟨fun w hw h1 h2 h3 => ?_, fun w hw h1 h2 => ?_, fun w hw h1 h2 => ?_,
       fun w hw h1 h2 h3 => ?_⟩
     · have := E4 w (hmem w hw) h2 h1 h3
-      rw [det3_rev_edge] at this; nlinarith
+      rw [det3_rev] at this; nlinarith
     · have := E3 w (hmem w hw) h2 h1
-      rw [det3_rev_edge] at this; nlinarith
+      rw [det3_rev] at this; nlinarith
     · have := E2 w (hmem w hw) h2 h1
-      rw [det3_rev_edge] at this; nlinarith
+      rw [det3_rev] at this; nlinarith
     · have := E1 w (hmem w hw) h2 h1 h3
-      rw [det3_rev_edge] at this; nlinarith
+      rw [det3_rev] at this; nlinarith
   · obtain ⟨E1, E2, E3, E4⟩ := quad_edge_tests F hq₁ hq₂ hp
     exact ⟨fun w hw h1 h2 h3 => mul_pos hp (E1 w hw h1 h2 h3),
       fun w hw h1 h2 => mul_pos hp (E2 w hw h1 h2), fun w hw h1 h2 => mul_pos hp (E3 w hw h1 h2),
@@ -162,7 +162,7 @@ theorem nws4_closing_oct {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     have hS₃ : 0 < det3 (p - x) (p' - x) (y - x) := by rw [det3_shift_xy]; exact hor
     have hS₄ : 0 < det3 (p - x) (y' - x) (y - x) := by
       rw [det3_shift_xy]; exact E1 y' (by simp) (Ne.symm hyy') hy'p (Ne.symm hxy')
-    exact nws4_closing_x' hS₁ hS₂ hS₃ hS₄ (quad_edge_lower F hS₁ hS₂ hS₃ hS₄) hN hgood htouch
+    exact nws4_closing_x' hS₁ hS₂ hS₃ hS₄ (quad_edge_lower F hS₄) hN hgood htouch
   rcases lt_or_gt_of_ne (quad_orient_ne F) with hn | hp
   · refine NWS4_quad_swap (key F.swap₃ hq₂ hq₁ (by rw [det3_swap12]; linarith)
       (fun h => hN (NWS4_quad_swap h)) (by rwa [min_comm]) (fun h => htouch ⟨h.2, h.1⟩))
