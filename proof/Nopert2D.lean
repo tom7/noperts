@@ -38,7 +38,7 @@ def IsNopert2D (V : Finset ℝ²) : Prop :=
 
 
 /-- For a nonempty point set projected along θ, there exists a minimum
-    and a maximum 1D point. --/
+    and a maximum 1D point. -/
 noncomputable def min_proj (V : Finset ℝ²) (hV : V.Nonempty) (θ : ℝ) : ℝ :=
   (V.image (proj_angle θ)).min' (hV.image _)
 
@@ -113,17 +113,26 @@ lemma proj_convexHull_eq_Icc (V : Finset ℝ²) (hV : V.Nonempty) (θ : ℝ) :
   rw [LinearMap.image_convexHull]
   apply Set.Subset.antisymm
   · simp only [min_proj, max_proj]
-    -- for hull ⊆ interval, since the interval is convex and its two endpoints
-    -- are a subset, their convex hull is contained in the interval.
+    -- for hull ⊆ interval, every projected vertex lies in the interval
+    -- and the interval is convex.
     apply convexHull_min
     · rintro _ ⟨v, hv, rfl⟩
       exact ⟨Finset.min'_le _ _ (Finset.mem_image_of_mem _ hv),
              Finset.le_max' _ _ (Finset.mem_image_of_mem _ hv)⟩
     · exact convex_Icc ((image (proj_angle θ) V).min' _)
         ((image (proj_angle θ) V).max' _)
-  · sorry
-    
-
+  · -- for interval ⊆ hull, both endpoints are projections of vertices
+    -- in V, and so the interval between them is in the hull because it
+    -- is convex.
+    obtain ⟨v_min, hv_min, h_min_eq⟩ :=
+      Finset.mem_image.mp (Finset.min'_mem (V.image (proj_angle θ)) (hV.image _))
+    obtain ⟨v_max, hv_max, h_max_eq⟩ :=
+      Finset.mem_image.mp (Finset.max'_mem (V.image (proj_angle θ)) (hV.image _))
+    have hmin : min_proj V hV θ ∈ convexHull ℝ ((proj_lin θ) '' (V : Set ℝ²)) :=
+      subset_convexHull _ _ ⟨v_min, hv_min, h_min_eq⟩
+    have hmax : max_proj V hV θ ∈ convexHull ℝ ((proj_lin θ) '' (V : Set ℝ²)) :=
+      subset_convexHull _ _ ⟨v_max, hv_max, h_max_eq⟩
+    exact (convex_convexHull ℝ _).ordConnected.out hmin hmax
 
 theorem No2DNoperts (vs : Finset ℝ²) : ¬ IsNopert2D vs := by
   intro is_nopert
