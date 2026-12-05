@@ -112,8 +112,17 @@ lemma proj_convexHull_eq_Icc (V : Finset ℝ²) (hV : V.Nonempty) (θ : ℝ) :
   change (proj_lin θ) '' (convexHull ℝ (V : Set ℝ²)) = _
   rw [LinearMap.image_convexHull]
   apply Set.Subset.antisymm
+  · simp only [min_proj, max_proj]
+    -- for hull ⊆ interval, since the interval is convex and its two endpoints
+    -- are a subset, their convex hull is contained in the interval.
+    apply convexHull_min
+    · rintro _ ⟨v, hv, rfl⟩
+      exact ⟨Finset.min'_le _ _ (Finset.mem_image_of_mem _ hv),
+             Finset.le_max' _ _ (Finset.mem_image_of_mem _ hv)⟩
+    · exact convex_Icc ((image (proj_angle θ) V).min' _)
+        ((image (proj_angle θ) V).max' _)
   · sorry
-  · sorry
+    
 
 
 theorem No2DNoperts (vs : Finset ℝ²) : ¬ IsNopert2D vs := by
