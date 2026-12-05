@@ -4507,10 +4507,100 @@ theorem positiveAffineInterval_iff {ι : Type*} [Fintype ι] [Nonempty ι] (a b 
       have hri : e < b j/(-a j) := (lt_div_iff₀ (neg_pos.mpr hj)).mpr (by linarith only [h j])
       exact hli.trans hri
 
+private theorem affineLine_iff {ι : Type*} [Fintype ι] [Nonempty ι] (a b : ι → ℝ) :
+    (∃ e : ℝ, ∀ i, 0 < b i+e*a i) ↔
+      PositiveAffineInterval a b ∨ PositiveAffineInterval (fun i => -a i) b := by
+  constructor
+  · rintro ⟨e,he⟩
+    rcases lt_trichotomy e 0 with hn | hz | hp
+    · exact Or.inr ((positiveAffineInterval_iff _ _).mpr ⟨-e,neg_pos.mpr hn,fun i => by
+        simpa only [neg_mul_neg] using he i⟩)
+    · left
+      have hb (i : ι) : 0 < b i := by simpa [hz] using he i
+      exact ⟨fun i _ => hb i,fun i j hi hj =>
+        (div_neg_of_neg_of_pos (neg_neg_of_pos (hb i)) hi).trans
+          (div_pos (hb j) (neg_pos.mpr hj))⟩
+    · exact Or.inl ((positiveAffineInterval_iff _ _).mpr ⟨e,hp,he⟩)
+  · rintro (h | h)
+    · obtain ⟨e,_,he⟩ := (positiveAffineInterval_iff _ _).mp h
+      exact ⟨e,he⟩
+    · obtain ⟨e,_,he⟩ := (positiveAffineInterval_iff _ _).mp h
+      exact ⟨-e,fun i => by simpa only [neg_mul, mul_neg] using he i⟩
+
+/-- The intercepts after eliminating one positive variable. Inactive
+sign cases contribute the tautological row one. -/
+noncomputable def affineElimination {ι : Type*} (a b : ι → ℝ) : ι ⊕ (ι × ι) → ℝ :=
+  Sum.elim (fun i => if a i ≤ 0 then b i else 1)
+    (fun ij => if 0 < a ij.1 ∧ a ij.2 < 0 then b ij.2/(-a ij.2)+b ij.1/a ij.1 else 1)
+
+private theorem affineElimination_pos {ι : Type*} (a b : ι → ℝ) :
+    (∀ i, 0 < affineElimination a b i) ↔ PositiveAffineInterval a b := by
+  constructor
+  · intro h
+    constructor
+    · intro i hi
+      simpa [affineElimination,hi] using h (.inl i)
+    · intro i j hi hj
+      have hh := h (.inr (i,j))
+      simp only [affineElimination,Sum.elim_inr,if_pos (And.intro hi hj)] at hh
+      rw [neg_div]
+      linarith only [hh]
+  · rintro ⟨hb,hpair⟩ (i | ⟨i,j⟩)
+    · by_cases hi : a i ≤ 0
+      · simpa [affineElimination,hi] using hb i hi
+      · simp [affineElimination,hi]
+    · by_cases hi : 0 < a i ∧ a j < 0
+      · have hh := hpair i j hi.1 hi.2
+        rw [neg_div] at hh
+        simp only [affineElimination,Sum.elim_inr,if_pos hi]
+        linarith only [hh]
+      · simp [affineElimination,hi]
+
+private theorem affineElimination_affine {ι : Type*} (a b c : ι → ℝ) (e : ℝ)
+    (i : ι ⊕ (ι × ι)) :
+    affineElimination a (fun j => b j+e*c j) i =
+      affineElimination a b i+e*(affineElimination a (fun j => b j+c j) i-affineElimination a b i) := by
+  rcases i with i | ⟨i,j⟩
+  · by_cases h : a i ≤ 0 <;> simp [affineElimination,h] <;> ring
+  · by_cases h : 0 < a i ∧ a j < 0 <;>
+      simp [affineElimination,h,div_eq_mul_inv] <;> ring
+
+/-- Test strict feasibility in two unrestricted variables by
+eliminating one sign chart at a time. -/
+def StrictAffinePlane {ι : Type*} (a b c : ι → ℝ) : Prop :=
+  ∃ sign : Bool,
+    let s := if sign then b else fun i => -b i
+    let base := affineElimination s c
+    let slope := fun i => affineElimination s (fun j => c j+a j) i-base i
+    PositiveAffineInterval slope base ∨ PositiveAffineInterval (fun i => -slope i) base
+
+theorem strictAffinePlane_iff {ι : Type*} [Fintype ι] [Nonempty ι] (a b c : ι → ℝ) :
+    StrictAffinePlane a b c ↔ ∃ e f : ℝ, ∀ i, 0 < c i+e*a i+f*b i := by
+  have aux (s : ι → ℝ) :
+      (PositiveAffineInterval (fun i => affineElimination s (fun j => c j+a j) i-affineElimination s c i)
+          (affineElimination s c) ∨
+        PositiveAffineInterval (fun i => -(affineElimination s (fun j => c j+a j) i-affineElimination s c i))
+          (affineElimination s c)) ↔
+        ∃ e : ℝ, PositiveAffineInterval s (fun j => c j+e*a j) := by
+    rw [← affineLine_iff]
+    simp_rw [← affineElimination_affine,affineElimination_pos]
+  constructor
+  · rintro ⟨sign,h⟩
+    cases sign
+    · obtain ⟨e,he⟩ := (aux (fun i => -b i)).mp h
+      obtain ⟨f,_,hf⟩ := (positiveAffineInterval_iff _ _).mp he
+      exact ⟨e,-f,fun i => by simpa only [neg_mul,mul_neg] using hf i⟩
+    · obtain ⟨e,he⟩ := (aux b).mp h
+      obtain ⟨f,_,hf⟩ := (positiveAffineInterval_iff _ _).mp he
+      exact ⟨e,f,hf⟩
+  · rintro ⟨e,f,h⟩
+    rcases (affineLine_iff b (fun j => c j+e*a j)).mp ⟨f,h⟩ with hp | hn
+    · exact ⟨true,(aux b).mpr ⟨e,hp⟩⟩
+    · exact ⟨false,(aux (fun i => -b i)).mpr ⟨e,hn⟩⟩
+
 open Chamber234Cert in
-noncomputable def saturation01463Score (N : NF29 x) (a b e : ℝ) :
+noncomputable def saturation01463RayScore (N : NF29 x) (q : Fin 3 → ℝ) :
     Fin 9 ⊕ (Fin 4 × Fin 3) → ℝ :=
-  let q := saturation01463Ray N a b e
   let l := fourth0143LowerSlope N
   let r := fourth0143UpperSlope N
   let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
@@ -4526,17 +4616,21 @@ noncomputable def saturation01463Score (N : NF29 x) (a b e : ℝ) :
       let b := K*l*row 2
       (![c,(K*N.s*r)*c+(N.s*X)*a,(K*(1-N.s))*c+(N.s*X)*b] : Fin 3 → ℝ) ij.2)
 
+noncomputable def saturation01463Score (N : NF29 x) (a b e : ℝ) :
+    Fin 9 ⊕ (Fin 4 × Fin 3) → ℝ :=
+  saturation01463RayScore N (saturation01463Ray N a b e)
+
 private theorem saturation01463Score_affine (N : NF29 x) (a b e : ℝ)
     (i : Fin 9 ⊕ (Fin 4 × Fin 3)) :
     saturation01463Score N a b e i = saturation01463Score N a b 0 i+
       e*(saturation01463Score N a b 1 i-saturation01463Score N a b 0 i) := by
   rcases i with i | ⟨i,j⟩
   · by_cases hi : i ∈ ({1,3,5,8} : Finset (Fin 9)) <;>
-      simp only [saturation01463Score,Sum.elim_inl,hi,if_true,if_false,
+      simp only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,hi,if_true,if_false,
         saturation01463Ray,chamberCornerVector,Matrix.cons_val,
         inner_add_right,real_inner_smul_right] <;> ring
   · fin_cases j <;>
-      simp [saturation01463Score,chamberGramRow,saturation01463Ray,Matrix.cons_val] <;> ring
+      simp [saturation01463Score,saturation01463RayScore,chamberGramRow,saturation01463Ray,Matrix.cons_val] <;> ring
 
 /-- A finite test for the near-axial ray family. At a fixed shape
 it involves only facet facings and three-corner Gram evaluations. -/
@@ -4557,8 +4651,8 @@ theorem chamber01463SaturationCover_iff_intervals (N : NF29 x) (a b : ℝ) :
     refine ⟨e,he,fun i => ?_⟩
     rcases i with i | ⟨i,j⟩
     · by_cases hi : i ∈ ({1,3,5,8} : Finset (Fin 9))
-      · simpa only [saturation01463Score,Sum.elim_inl,if_pos hi] using hface.1 i hi
-      · simpa only [saturation01463Score,Sum.elim_inl,if_neg hi] using neg_pos.mpr (hface.2 i ((hdown i).mpr hi))
+      · simpa only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,if_pos hi] using hface.1 i hi
+      · simpa only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,if_neg hi] using neg_pos.mpr (hface.2 i ((hdown i).mpr hi))
     · rcases h1 with ⟨h10,h11,h12⟩
       rcases h2 with ⟨h20,h21,h22⟩
       rcases h3 with ⟨h30,h31,h32⟩
@@ -4567,10 +4661,10 @@ theorem chamber01463SaturationCover_iff_intervals (N : NF29 x) (a b : ℝ) :
   · rintro ⟨e,he,h⟩
     refine ⟨e,he,⟨?_,?_⟩,⟨?_,?_,?_⟩,⟨?_,?_,?_⟩,⟨?_,?_,?_⟩,⟨?_,?_,?_⟩⟩
     · intro i hi
-      simpa only [saturation01463Score,Sum.elim_inl,if_pos hi] using h (.inl i)
+      simpa only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,if_pos hi] using h (.inl i)
     · intro i hi
       have hh := h (.inl i)
-      simp only [saturation01463Score,Sum.elim_inl,if_neg ((hdown i).mp hi)] at hh
+      simp only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,if_neg ((hdown i).mp hi)] at hh
       exact neg_pos.mp hh
     all_goals first
       | exact h (.inr (0,0)) | exact h (.inr (0,1)) | exact h (.inr (0,2))
@@ -4637,6 +4731,54 @@ theorem Chamber29Remaining.rupert_of_chamber01463SaturationCover (N : NF29 x)
 already been removed by the exact interval comparison. -/
 def Chamber01463SaturationTiltCover (N : NF29 x) : Prop :=
   ∃ a b : ℝ, Chamber01463SaturationIntervals N a b
+
+private theorem saturation01463RayScore_smul (N : NF29 x) (q : Fin 3 → ℝ) (c : ℝ)
+    (i : Fin 9 ⊕ (Fin 4 × Fin 3)) :
+    saturation01463RayScore N (c • q) i = c*saturation01463RayScore N q i := by
+  rcases i with i | ⟨i,j⟩
+  · by_cases hi : i ∈ ({1,3,5,8} : Finset (Fin 9)) <;>
+      simp only [saturation01463RayScore,Sum.elim_inl,hi,if_true,if_false,
+        chamberCornerVector,Pi.smul_apply,smul_eq_mul,inner_add_right,real_inner_smul_right] <;> ring
+  · fin_cases j <;>
+      simp [saturation01463RayScore,chamberGramRow,Matrix.cons_val] <;> ring
+
+private theorem saturation01463RayScore_plane (N : NF29 x) (a b : ℝ)
+    (i : Fin 9 ⊕ (Fin 4 × Fin 3)) :
+    saturation01463RayScore N ![a,b,1] i = saturation01463RayScore N ![0,0,1] i+
+      a*saturation01463RayScore N ![1,0,0] i+b*saturation01463RayScore N ![0,1,0] i := by
+  rcases i with i | ⟨i,j⟩
+  · by_cases hi : i ∈ ({1,3,5,8} : Finset (Fin 9)) <;>
+      simp only [saturation01463RayScore,Sum.elim_inl,hi,if_true,if_false,
+        chamberCornerVector,Matrix.cons_val,inner_add_right,real_inner_smul_right] <;> ring
+  · fin_cases j <;> simp [saturation01463RayScore,chamberGramRow,Matrix.cons_val] <;> ring
+
+/-- The complete finite test for the 01463 three-corner certificate
+with a positive fifth-edge coefficient. -/
+def Chamber01463SaturationPlane (N : NF29 x) : Prop :=
+  StrictAffinePlane (saturation01463RayScore N ![1,0,0])
+    (saturation01463RayScore N ![0,1,0]) (saturation01463RayScore N ![0,0,1])
+
+theorem chamber01463SaturationTiltCover_iff_plane (N : NF29 x) :
+    Chamber01463SaturationTiltCover N ↔ Chamber01463SaturationPlane N := by
+  unfold Chamber01463SaturationTiltCover Chamber01463SaturationPlane Chamber01463SaturationIntervals
+  simp_rw [positiveAffineInterval_iff,← saturation01463Score_affine]
+  rw [strictAffinePlane_iff]
+  simp_rw [← saturation01463RayScore_plane]
+  constructor
+  · rintro ⟨a,b,e,he,h⟩
+    let q := saturation01463Ray N a b e
+    refine ⟨q 0/e,q 1/e,fun i => ?_⟩
+    have heq : ![q 0/e,q 1/e,1] = e⁻¹ • q := by
+      funext j
+      fin_cases j <;> simp [q,saturation01463Ray,Pi.smul_apply,div_eq_mul_inv,mul_comm,he.ne']
+    rw [heq,saturation01463RayScore_smul]
+    exact mul_pos (inv_pos.mpr he) (h i)
+  · rintro ⟨a,b,h⟩
+    refine ⟨a+fourth0143UpperSlope N,b+1,1,zero_lt_one,fun i => ?_⟩
+    have heq : saturation01463Ray N (a+fourth0143UpperSlope N) (b+1) 1 = ![a,b,1] := by
+      funext j
+      fin_cases j <;> simp [saturation01463Ray] <;> ring
+    simpa only [saturation01463Score,heq] using h i
 
 theorem Chamber29Remaining.rupert_of_chamber01463SaturationTiltCover (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
@@ -4861,7 +5003,7 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
               (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-N.D234)*N.b0 ≤
                 (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
                   (N.b0-N.b2+N.t*(N.h0-N.h2))) ∧
-            ¬ (Chamber0123SaturationCover N ∨ Chamber1235SaturationCover N ∨ Chamber01463SaturationTiltCover N)) ∧
+            ¬ (Chamber0123SaturationCover N ∨ Chamber1235SaturationCover N ∨ Chamber01463SaturationPlane N)) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
