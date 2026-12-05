@@ -3,6 +3,7 @@ module
 public import Minimality.M4Sym24
 public import Minimality.M4bType24
 public import Minimality.M4Type24
+public import Minimality.GenericCovector
 
 /-!
 # Type 24 — Refereed A8 Lemmas (Task CD)
@@ -32,12 +33,6 @@ open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.
 
 /-! ### Part 0: Lex-row `splitAny24_of_lex3'` -/
 
-private theorem det3_add_smul_smul (u v b d1 d2 : ℝ³) (ε : ℝ) :
-    det3 u v (b + ε • d1 + ε ^ 2 • d2) =
-      det3 u v b + ε * det3 u v d1 + ε ^ 2 * det3 u v d2 := by
-  simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
-  ring
-
 theorem splitAny24_of_lex3' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → Fin 7) (hc : Function.Injective c)
     (pat : Fin 9 → Bool) (hcyc : S0xCycOK s0x_S24 c pat)
@@ -54,68 +49,8 @@ theorem splitAny24_of_lex3' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         LexPos3 (σ * s * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) b)
                 (σ * s * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) d1)
                 (σ * s * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) d2)) :
-    SplitAny24 F := by
-  have hev_fac : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
-      ∀ t : Fin 9, 0 < (if pat t then ⟪F.N t, b + ε • d1 + ε ^ 2 • d2⟫ else
-        -⟪F.N t, b + ε • d1 + ε ^ 2 • d2⟫) := by
-    rw [eventually_all]
-    intro t
-    filter_upwards [ev_lexPos3 (hfac t)] with ε hε
-    by_cases ht : pat t <;> simp only [ht, ↓reduceIte, Bool.false_eq_true] at hε ⊢ <;>
-      simp only [inner_add_right, inner_smul_right] <;> linarith
-  have hev_rows : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
-      ∀ i j : ZMod k, i ≠ a → (j = i ∨ j = i + 1) → j ≠ cc →
-        0 < σ * (⟪x (c j) - x (c cc), b + ε • d1 + ε ^ 2 • d2⟫ *
-          det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a))
-            (b + ε • d1 + ε ^ 2 • d2)) := by
-    rw [eventually_all]; intro i
-    rw [eventually_all]; intro j
-    by_cases hia : i ≠ a
-    · by_cases hj : j = i ∨ j = i + 1
-      · by_cases hjc : j ≠ cc
-        · obtain ⟨s, hlex, hdet⟩ := hrows i hia j hj hjc
-          have hs_ne : s ≠ 0 := by
-            rintro rfl
-            simp only [zero_mul] at hlex
-            rcases hlex with h | ⟨_, h | ⟨_, h⟩⟩ <;> linarith
-          have h1 : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
-              0 < s * ⟪x (c j) - x (c cc), b + ε • d1 + ε ^ 2 • d2⟫ := by
-            filter_upwards [ev_lexPos3 hlex] with ε hε
-            simp only [inner_add_right, inner_smul_right]
-            linarith
-          have h2 : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
-              0 < σ * s * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a))
-                (b + ε • d1 + ε ^ 2 • d2) := by
-            have hdet' : ∀ ε : ℝ,
-                σ * s * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a))
-                  (b + ε • d1 + ε ^ 2 • d2) =
-                (σ * s * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) b) +
-                ε * (σ * s * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) d1) +
-                ε ^ 2 * (σ * s * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) d2) := by
-              intro ε; rw [det3_add_smul_smul]; ring
-            filter_upwards [ev_lexPos3 hdet] with ε hε
-            rw [hdet']; exact hε
-          filter_upwards [h1, h2] with ε hε1 hε2 _ _ _
-          have hprod : 0 < (s * ⟪x (c j) - x (c cc), b + ε • d1 + ε ^ 2 • d2⟫) *
-              (σ * s * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a))
-                (b + ε • d1 + ε ^ 2 • d2)) := mul_pos hε1 hε2
-          have hs2 : 0 < s * s := mul_self_pos.mpr hs_ne
-          nlinarith
-        · exact Eventually.of_forall fun _ _ _ h => absurd h hjc
-      · exact Eventually.of_forall fun _ _ h => absurd h hj
-    · exact Eventually.of_forall fun _ h => absurd h hia
-  obtain ⟨ε, ⟨hfac_ε, hrows_ε⟩, _⟩ := ((hev_fac.and hev_rows).and self_mem_nhdsWithin).exists
-  have hdet_eq : ∀ u v w : ℝ³, Minimality.Split.det3 u v w = Minimality.det3 u v w := by
-    intro u v w
-    simp [Minimality.Split.det3, Minimality.det3_expand]
-  refine ⟨k, inferInstance, c, pat, b + ε • d1 + ε ^ 2 • d2, 0, a, cc, σ, hk, hc, hcyc, ?_,
-    hca, hca1, fun i j hia hj hjc => by
-      simpa only [hdet_eq] using hrows_ε i j hia hj hjc⟩
-  intro t
-  have ht := hfac_ε t
-  constructor
-  · intro hpt; simp only [hpt, ↓reduceIte] at ht; exact Or.inl ht
-  · intro hpt; simp only [hpt, Bool.false_eq_true, ↓reduceIte] at ht; exact Or.inl ht
+    SplitAny24 F :=
+  Gen.splitAny_of_lex3 F hk c hc pat hcyc b d1 d2 hfac a cc hca hca1 σ hrows
 
 /-! ### Part 1: `w26_bound`, `w26'_bound`, `w26_diag_band`, `w26'_diag_band` -/
 

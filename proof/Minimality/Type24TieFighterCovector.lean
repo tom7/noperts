@@ -43,19 +43,8 @@ theorem splitAny_of_covectorView {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
                   ((InnerProductSpace.toDual ℝ ℝ³).symm φ2))
                 (σ * s * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a))
                   ((InnerProductSpace.toDual ℝ ℝ³).symm φ3))) :
-    Gen.SplitAny F := by
-  have key : ∀ (φ : StrongDual ℝ ℝ³) (d : ℝ³),
-      ⟪d, (InnerProductSpace.toDual ℝ ℝ³).symm φ⟫ = φ d := by
-    intro φ d
-    rw [real_inner_comm]; exact InnerProductSpace.toDual_symm_apply
-  refine splitAny24_of_lex3' F hk c hc pat hcyc
-    ((InnerProductSpace.toDual ℝ ℝ³).symm φ1) ((InnerProductSpace.toDual ℝ ℝ³).symm φ2)
-    ((InnerProductSpace.toDual ℝ ℝ³).symm φ3) ?_ a cc hca hca1 σ ?_
-  · intro t
-    simpa only [key] using hfac t
-  · intro i hi j hj hjc
-    obtain ⟨s, h1, h2⟩ := hrows i hi j hj hjc
-    exact ⟨s, by simpa only [key] using h1, h2⟩
+    Gen.SplitAny F :=
+  Gen.splitAny_of_covectorView F φ1 φ2 φ3 hk c hc pat hcyc hfac a cc hca hca1 σ hrows
 
 end Minimality.T24.TieFighter
 
