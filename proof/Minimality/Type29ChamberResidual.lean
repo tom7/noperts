@@ -4633,7 +4633,7 @@ theorem strictAffinePlane_iff {ι : Type*} [Fintype ι] [Nonempty ι] (a b c : �
     · exact ⟨false,(aux (fun i => -b i)).mpr ⟨e,hn⟩⟩
 
 open Chamber234Cert in
-noncomputable def saturation01463RayScore (N : NF29 x) (q : Fin 3 → ℝ) :
+noncomputable def saturation01463RayScore (N : NF29 x) (q : Fin 3 → ℝ) (shift : Option ℝ := none) :
     Fin 9 ⊕ (Fin 4 × Fin 3) → ℝ :=
   let l := fourth0143LowerSlope N
   let r := fourth0143UpperSlope N
@@ -4645,10 +4645,12 @@ noncomputable def saturation01463RayScore (N : NF29 x) (q : Fin 3 → ℝ) :
     (fun ij =>
       let p := (![ (1,0), (4,1), (6,4), (4,3)] : Fin 4 → Fin 7 × Fin 7) ij.1
       let row := chamberGramRow (scaledEdge N p.1 p.2) q
-      let c := K*row 0+K*l*row 1-l*X*row 5
+      let c0 := K*row 0+K*l*row 1-l*X*row 5
+      let c := shift.elim c0 (fun d => c0+K*l*row 2*d)
+      let m := shift.elim (N.s*X) (fun d => N.s*X-K*(1-N.s)*d)
       let a := K*l*(r*row 5-row 4)
       let b := K*l*row 2
-      (![c,(K*N.s*r)*c+(N.s*X)*a,(K*(1-N.s))*c+(N.s*X)*b] : Fin 3 → ℝ) ij.2)
+      (![c,(K*N.s*r)*c+m*a,(K*(1-N.s))*c+m*b] : Fin 3 → ℝ) ij.2)
 
 noncomputable def saturation01463Score (N : NF29 x) (a b e : ℝ) :
     Fin 9 ⊕ (Fin 4 × Fin 3) → ℝ :=
@@ -4777,7 +4779,7 @@ def Chamber01463SaturationTiltCover (N : NF29 x) : Prop :=
 
 private theorem saturation01463RayScore_smul (N : NF29 x) (q : Fin 3 → ℝ) (c : ℝ)
     (i : Fin 9 ⊕ (Fin 4 × Fin 3)) :
-    saturation01463RayScore N (c • q) i = c*saturation01463RayScore N q i := by
+    saturation01463RayScore N (c • q) none i = c*saturation01463RayScore N q none i := by
   rcases i with i | ⟨i,j⟩
   · by_cases hi : i ∈ ({1,3,5,8} : Finset (Fin 9)) <;>
       simp only [saturation01463RayScore,Sum.elim_inl,hi,if_true,if_false,
@@ -4785,15 +4787,16 @@ private theorem saturation01463RayScore_smul (N : NF29 x) (q : Fin 3 → ℝ) (c
   · fin_cases j <;>
       simp [saturation01463RayScore,chamberGramRow,Matrix.cons_val] <;> ring
 
-private theorem saturation01463RayScore_plane (N : NF29 x) (a b : ℝ)
+private theorem saturation01463RayScore_plane (N : NF29 x) (a b : ℝ) (shift : Option ℝ)
     (i : Fin 9 ⊕ (Fin 4 × Fin 3)) :
-    saturation01463RayScore N ![a,b,1] i = saturation01463RayScore N ![0,0,1] i+
-      a*saturation01463RayScore N ![1,0,0] i+b*saturation01463RayScore N ![0,1,0] i := by
-  rcases i with i | ⟨i,j⟩
-  · by_cases hi : i ∈ ({1,3,5,8} : Finset (Fin 9)) <;>
+    saturation01463RayScore N ![a,b,1] shift i = saturation01463RayScore N ![0,0,1] shift i+
+      a*saturation01463RayScore N ![1,0,0] shift i+b*saturation01463RayScore N ![0,1,0] shift i := by
+  cases shift <;> rcases i with i | ⟨i,j⟩
+  all_goals first
+  | by_cases hi : i ∈ ({1,3,5,8} : Finset (Fin 9)) <;>
       simp only [saturation01463RayScore,Sum.elim_inl,hi,if_true,if_false,
         chamberCornerVector,Matrix.cons_val,inner_add_right,real_inner_smul_right] <;> ring
-  · fin_cases j <;> simp [saturation01463RayScore,chamberGramRow,Matrix.cons_val] <;> ring
+  | fin_cases j <;> simp [saturation01463RayScore,chamberGramRow,Matrix.cons_val] <;> ring
 
 /-- The complete finite test for the 01463 three-corner certificate
 with a positive fifth-edge coefficient. -/
@@ -4833,6 +4836,63 @@ theorem Chamber29Remaining.rupert_of_chamber01463SaturationTiltCover (N : NF29 x
   obtain ⟨a,b,hab⟩ := hcover
   exact h.rupert_of_chamber01463SaturationCover N hc hs hp hf he a b
     ((chamber01463SaturationCover_iff_intervals N a b).mpr hab)
+
+/-- The 01463 ray test on a horizontally trimmed metric triangle.
+The outer choice is the metric cut. Both ray coordinates are
+eliminated by the finite plane test. -/
+def Chamber01463TrimmedPlane (N : NF29 x) : Prop :=
+  let l := fourth0143LowerSlope N
+  let r := fourth0143UpperSlope N
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let X := (1-N.t)*(-N.a0)-N.s*N.b0
+  ∃ d : ℝ, K^2*(l+r^2)*d ≤ l*X^2 ∧
+    StrictAffinePlane (saturation01463RayScore N ![1,0,0] (some d))
+      (saturation01463RayScore N ![0,1,0] (some d))
+      (saturation01463RayScore N ![0,0,1] (some d))
+
+theorem chamber01463TrimmedPlane_of_plane (N : NF29 x)
+    (hl : 0 ≤ fourth0143LowerSlope N) (h : Chamber01463SaturationPlane N) :
+    Chamber01463TrimmedPlane N := by
+  refine ⟨0,by rw [mul_zero]; exact mul_nonneg hl (sq_nonneg _),?_⟩
+  simpa [Chamber01463SaturationPlane,saturation01463RayScore] using h
+
+open Chamber234Cert in
+theorem Chamber29Remaining.rupert_of_chamber01463TrimmedPlane (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (hplane : Chamber01463TrimmedPlane N) :
+    IsRupert (univ.image x) := by
+  obtain ⟨d,hd,hplane⟩ := hplane
+  obtain ⟨a,b,hscore⟩ := (strictAffinePlane_iff _ _ _).mp hplane
+  simp_rw [← saturation01463RayScore_plane] at hscore
+  let q : Fin 3 → ℝ := ![a,b,1]
+  have huv (i : Fin 9) : i ∈ ({0,2,4,6,7} : Finset (Fin 9)) ↔
+      i ∉ ({1,3,5,8} : Finset (Fin 9)) := by fin_cases i <;> decide
+  have hface : CellAt (s0x_fac29 N.facets) {1,3,5,8} {0,2,4,6,7}
+      (chamberCornerVector x q) := by
+    constructor <;> intro i hi
+    · simpa only [saturation01463RayScore,Sum.elim_inl,if_pos hi,q] using hscore (.inl i)
+    · have hi' := hscore (.inl i)
+      simp only [saturation01463RayScore,Sum.elim_inl,if_neg ((huv i).mp hi)] at hi'
+      exact neg_pos.mp hi'
+  let pairs : Fin 4 → Fin 7 × Fin 7 := ![(1,0),(4,1),(6,4),(4,3)]
+  have hrow (i : Fin 4) :
+      SaturationTrimmedRowPos (fourth0143LowerSlope N) (fourth0143UpperSlope N)
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+        ((1-N.t)*(-N.a0)-N.s*N.b0) N.s
+        (chamberGramRow (scaledEdge N (pairs i).1 (pairs i).2) q) := by
+    exact ⟨d,hd,(hscore (.inr (i,0))).le,(hscore (.inr (i,1))).le,hscore (.inr (i,2))⟩
+  have hdepth (i : Fin 4) := h.saturationTriangle_depth N hc hs hp hf he q
+    (pairs i).1 (pairs i).2 (hrow i)
+  have hrob := saturation01463_robUni (fun i => ⟪x i,chamberCornerVector x q⟫)
+    (sub_pos.mp (by rw [← inner_sub_left]; exact hdepth 0))
+    (sub_pos.mp (by rw [← inner_sub_left]; exact hdepth 1))
+    (sub_pos.mp (by rw [← inner_sub_left]; exact hdepth 2))
+    (sub_pos.mp (by rw [← inner_sub_left]; exact hdepth 3))
+  exact isRupert_of_closedCell (by decide) (s0x_fac29 N.facets) N.inj
+    (c := saturation01463Cycle) (by decide) (by decide) hface hface.cellLe hrob
 
 private theorem fourth0143LowerSlope_shape (N : NF29 x) :
     fourth0143LowerSlope N = ((1-N.s)*N.dG4-N.t*N.dG)/N.D023 := by
@@ -5048,7 +5108,7 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
               (NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-N.D234)*N.b0 ≤
                 (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
                   (N.b0-N.b2+N.t*(N.h0-N.h2))) ∧
-            ¬ (Chamber0123SaturationCover N ∨ Chamber1235SaturationCover N ∨ Chamber01463SaturationPlane N)) ∧
+            ¬ (Chamber0123SaturationCover N ∨ Chamber1235SaturationCover N ∨ Chamber01463TrimmedPlane N)) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
