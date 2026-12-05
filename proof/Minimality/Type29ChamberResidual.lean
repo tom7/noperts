@@ -3490,7 +3490,11 @@ theorem Chamber29Remaining.lowP0_axial_saturation (N : NF29 x)
         (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)^2*
           ⟪x 5-x 6,x 5-x 6⟫*(⟪v,v⟫+r^2*⟪u,u⟫) ∧
       (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
-        (1-N.s)*⟪x 5-x 6,x 5-x 6⟫ ≤ N.s*((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫ := by
+        (1-N.s)*⟪x 5-x 6,x 5-x 6⟫ ≤ N.s*((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫ ∧
+      (0 ≤ -⟪u,x 5-x 6⟫ ∧ 0 < ⟪x 5-x 6,x 5-x 6⟫ ∧
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+          (N.s*r*(-⟪u,x 5-x 6⟫)+(1-N.s)*⟪x 5-x 6,x 5-x 6⟫) ≤
+          N.s*((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫) := by
   let l := fourth0143LowerSlope N
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let k := N.t*(N.h0-1)
@@ -3507,7 +3511,9 @@ theorem Chamber29Remaining.lowP0_axial_saturation (N : NF29 x)
   change A = 0 ∧ B = l*U ∧ D = r*U-B ∧
     (k+p)*(⟪f,v⟫+r*⟪u,f⟫) = -X5*B ∧
     X5^2*B^2 < (k+p)^2*⟪f,f⟫*(B+r^2*U) ∧
-    (k+p)*(1-N.s)*⟪f,f⟫ ≤ N.s*X5*B
+    (k+p)*(1-N.s)*⟪f,f⟫ ≤ N.s*X5*B ∧
+    (0 ≤ -⟪u,f⟫ ∧ 0 < ⟪f,f⟫ ∧
+      (k+p)*(N.s*r*(-⟪u,f⟫)+(1-N.s)*⟪f,f⟫) ≤ N.s*X5*B)
   change (k+p)*(r-l) = l*N.b0 at heq
   obtain ⟨hl,hlview⟩ := h.lowP0_lowerSlope_view N hc hs hp hf
   have hr := hl.trans_le hlr
@@ -3630,8 +3636,12 @@ theorem Chamber29Remaining.lowP0_axial_saturation (N : NF29 x)
     change ⟪x 1,f⟫ ≤ ⟪x 5,f⟫ at h15
     have hcap : (1-N.s)*⟪f,f⟫ ≤ N.s*(-⟪f,v⟫) := by
       nlinarith only [e15,mul_nonneg (sub_pos.mpr N.hst).le (sub_nonneg.mpr h15)]
-    nlinarith only [mul_le_mul_of_nonneg_left hW N.hs.le,
-      mul_le_mul_of_nonneg_left hcap hkp.le]
+    refine ⟨?_,neg_nonneg.mpr hOB.2.1,
+      real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide))),?_⟩
+    · nlinarith only [mul_le_mul_of_nonneg_left hW N.hs.le,
+        mul_le_mul_of_nonneg_left hcap hkp.le]
+    · nlinarith only [congrArg (fun z : ℝ => N.s*z) hFifth,
+        mul_le_mul_of_nonneg_left hcap hkp.le]
 
 /-- At the effective critical slope, at least one facing must already
 have reached its wall. This states the shape-only cut without a slope quantifier. -/
@@ -4276,6 +4286,10 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
                 ⟪w,w⟫*(⟪v,v⟫+r^2*⟪u,u⟫) ∧
             (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
               (1-N.s)*⟪w,w⟫ ≤ N.s*((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫ ∧
+            (0 ≤ -⟪u,w⟫ ∧ 0 < ⟪w,w⟫ ∧
+              (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+                (N.s*r*(-⟪u,w⟫)+(1-N.s)*⟪w,w⟫) ≤
+                N.s*((1-N.t)*(-N.a0)-N.s*N.b0)*⟪v,v⟫) ∧
             z 4 < z 1 ∧ (r*(N.a0+N.s*N.h0) = (1-N.s)*N.h0 ∨
               r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t = (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0 ∨
               r*(-(N.b2+N.t*N.h2)) = N.t*N.h2) ∧

@@ -1299,11 +1299,11 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
                   have hl : Minimality.H29.fourth0143LowerSlope M ≤ r :=
                     (Minimality.H29.fourth0143_lowerSlope_lt_upperSlope M hf).le
                   obtain ⟨h1,h3,h4⟩ := (Minimality.H29.fourth0143_le_upperSlope_iff M hf r hl).mp le_rfl
-                  obtain ⟨ha,hb,hdepth,hfifth,hlo,hhi⟩ :=
+                  obtain ⟨ha,hb,hdepth,hfifth,hlo,hhi,htriangle⟩ :=
                     hCh.lowP0_axial_saturation M hc hs hp hf r hl h1 h3 h4 he
                   obtain ⟨h14,hw⟩ :=
                     hCh.lowP0_axial_saturation_walls M hc hs hp hf r hl h1 h3 h4 he
-                  exact ⟨ha,hb,hdepth,hfifth,hlo,hhi,h14,hw,
+                  exact ⟨ha,hb,hdepth,hfifth,hlo,hhi,htriangle,h14,hw,
                     hCh.lowP0_axial_saturation_strip M hc hs hp hf hstrip r hl h1 h3 h4 he⟩),
                 hCh.lowP0_effectiveCritical_obstruction M hc hs hp hf⟩)⟩
             exact fun hg => hCh.not_chamber0143WidePair M
