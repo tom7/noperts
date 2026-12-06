@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type24CoverOB1
+public import Minimality.Type24CoverCell
 public import Minimality.Type24EdgeInst
 
 /-!
@@ -4169,20 +4170,11 @@ end Minimality.T24.TieFighter
 
 namespace Minimality.CoverOB1
 
-open Minimality.RimCell Minimality.Frame Minimality.CornerEQ Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
+open Minimality.RimCell Minimality.Frame Minimality.CornerEQ Minimality.CoverCell Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
 
 theorem inner_flip {n : ℕ} (x : Fin n → ℝ³) (i j : Fin n) (w : ℝ³) :
     ⟪x i - x j, w⟫ = -⟪x j - x i, w⟫ := by
   rw [← inner_neg_left, neg_sub]
-
-/-- the symmetrized row matrix `(u wᵀ + w uᵀ)/2` of a depth row -/
-noncomputable def symOuter (u w : Fin 3 → ℝ) (a b : Fin 3) : ℝ := (u a * w b + w a * u b) / 2
-
-theorem pairG_symOuter (G : Fin 3 → Fin 3 → ℝ) (u w : Fin 3 → ℝ) (hsym : ∀ a b, G a b = G b a) :
-    pairG G (symOuter u w) = pairG G (outerM u w) := by
-  simp only [pairG, symOuter, outerM, Fin.sum_univ_three]
-  rw [hsym 1 0, hsym 2 0, hsym 2 1]
-  ring
 
 
 noncomputable def rows_04625_62_5p_at05m3m1p (x : Fin 7 → ℝ³) (v p q r : Fin 7) : Fin 4 → Fin 3 → Fin 3 → ℝ :=
@@ -4201,16 +4193,16 @@ theorem edgeLeaf_04625_62_5p_at05m3m1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_04625_62_5p_at05m3m1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 0) (frameY x v p q r 5 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 5, x 5 - x 0⟫ := by linarith [h0, inner_flip x 0 5 (x 5 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 5) (frameY x v p q r 5 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 < ⟪x 2 - x 5, x 5 - x 0⟫ := by linarith [h1, inner_flip x 2 5 (x 5 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 > ⟪x 4 - x 5, x 5 - x 0⟫ := by linarith [h2, inner_flip x 4 5 (x 5 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 > ⟪x 6 - x 5, x 5 - x 0⟫ := by linarith [h3, inner_flip x 6 5 (x 5 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_04625_62_5p_at05m3m1p F hF5 hF7 hF8 hR0 hR1 hR3 hR4 hD0 hD2 hD4 hD6)
@@ -4232,19 +4224,19 @@ theorem edgeLeaf_125346_61_5m_at04m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S2
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_125346_61_5m_at04m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 1) (frameY x v p q r 4 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD1 : 0 > ⟪x 1 - x 5, x 4 - x 0⟫ := by linarith [h0, inner_flip x 1 5 (x 4 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 2) (frameY x v p q r 4 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 > ⟪x 2 - x 5, x 4 - x 0⟫ := by linarith [h1, inner_flip x 2 5 (x 4 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 < ⟪x 3 - x 5, x 4 - x 0⟫ := by linarith [h2, inner_flip x 3 5 (x 4 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 < ⟪x 4 - x 5, x 4 - x 0⟫ := by linarith [h3, inner_flip x 4 5 (x 4 - x 0)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 0)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 < ⟪x 6 - x 5, x 4 - x 0⟫ := by linarith [h4, inner_flip x 6 5 (x 4 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_125346_61_5m_at04m1m F hF5 hF6 hF7 hR0 hR1 hR2 hR3 hR4 hD1 hD2 hD3 hD4 hD6)
@@ -4264,16 +4256,16 @@ theorem edgeLeaf_01234_34_2p_at36m0p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01234_34_2p_at36m0p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 2, x 6 - x 3⟫ := by linarith [h0, inner_flip x 0 2 (x 6 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 < ⟪x 1 - x 2, x 6 - x 3⟫ := by linarith [h1, inner_flip x 1 2 (x 6 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 > ⟪x 3 - x 2, x 6 - x 3⟫ := by linarith [h2, inner_flip x 3 2 (x 6 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 < ⟪x 4 - x 2, x 6 - x 3⟫ := by linarith [h3, inner_flip x 4 2 (x 6 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01234_34_2p_at36m0p F hF0 hF2 hR0 hR1 hR2 hR4 hD0 hD1 hD3 hD4)
@@ -4295,19 +4287,19 @@ theorem edgeLeaf_125346_12_4p_at05m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S2
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_125346_12_4p_at05m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 1) (frameY x v p q r 5 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD1 : 0 > ⟪x 1 - x 4, x 5 - x 0⟫ := by linarith [h0, inner_flip x 1 4 (x 5 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 < ⟪x 2 - x 4, x 5 - x 0⟫ := by linarith [h1, inner_flip x 2 4 (x 5 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 < ⟪x 3 - x 4, x 5 - x 0⟫ := by linarith [h2, inner_flip x 3 4 (x 5 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD5 : 0 < ⟪x 5 - x 4, x 5 - x 0⟫ := by linarith [h3, inner_flip x 5 4 (x 5 - x 0)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 0)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 > ⟪x 6 - x 4, x 5 - x 0⟫ := by linarith [h4, inner_flip x 6 4 (x 5 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_125346_12_4p_at05m1m F hF5 hF7 hF8 hR1 hR2 hR3 hR4 hR5 hD1 hD2 hD3 hD5 hD6)
@@ -4328,16 +4320,16 @@ theorem edgeLeaf_04625_62_4m_at04m3m1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_04625_62_4m_at04m3m1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 0) (frameY x v p q r 4 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 4, x 4 - x 0⟫ := by linarith [h0, inner_flip x 0 4 (x 4 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 2) (frameY x v p q r 4 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 > ⟪x 2 - x 4, x 4 - x 0⟫ := by linarith [h1, inner_flip x 2 4 (x 4 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD5 : 0 > ⟪x 5 - x 4, x 4 - x 0⟫ := by linarith [h2, inner_flip x 5 4 (x 4 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 4) (frameY x v p q r 4 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 4, x 4 - x 0⟫ := by linarith [h3, inner_flip x 6 4 (x 4 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_04625_62_4m_at04m3m1p F hF5 hF6 hF7 hR0 hR1 hR3 hR4 hD0 hD2 hD5 hD6)
@@ -4359,16 +4351,16 @@ theorem edgeLeaf_01234_12_3m_at45m0m1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01234_12_3m_at45m0m1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 0) (frameY x v p q r 5 - frameY x v p q r 4)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 3, x 5 - x 4⟫ := by linarith [h0, inner_flip x 0 3 (x 5 - x 4)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 1) (frameY x v p q r 5 - frameY x v p q r 4)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 > ⟪x 1 - x 3, x 5 - x 4⟫ := by linarith [h1, inner_flip x 1 3 (x 5 - x 4)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 3) (frameY x v p q r 5 - frameY x v p q r 4)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD2 : 0 < ⟪x 2 - x 3, x 5 - x 4⟫ := by linarith [h2, inner_flip x 2 3 (x 5 - x 4)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 4)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 > ⟪x 4 - x 3, x 5 - x 4⟫ := by linarith [h3, inner_flip x 4 3 (x 5 - x 4)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01234_12_3m_at45m0m1p F hF0 hF1 hF5 hF7 hR0 hR2 hR3 hR4 hD0 hD1 hD2 hD4)
@@ -4388,19 +4380,19 @@ theorem edgeLeaf_125346_34_1m_at02m1m3m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_125346_34_1m_at02m1m3m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 1) (frameY x v p q r 2 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD2 : 0 < ⟪x 2 - x 1, x 2 - x 0⟫ := by linarith [h0, inner_flip x 2 1 (x 2 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 1) (frameY x v p q r 2 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD3 : 0 < ⟪x 3 - x 1, x 2 - x 0⟫ := by linarith [h1, inner_flip x 3 1 (x 2 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 4) (frameY x v p q r 2 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 > ⟪x 4 - x 1, x 2 - x 0⟫ := by linarith [h2, inner_flip x 4 1 (x 2 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 1) (frameY x v p q r 2 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD5 : 0 < ⟪x 5 - x 1, x 2 - x 0⟫ := by linarith [h3, inner_flip x 5 1 (x 2 - x 0)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 6) (frameY x v p q r 2 - frameY x v p q r 0)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 > ⟪x 6 - x 1, x 2 - x 0⟫ := by linarith [h4, inner_flip x 6 1 (x 2 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_125346_34_1m_at02m1m3m F hF8 hR0 hR1 hR2 hR4 hR5 hD2 hD3 hD4 hD5 hD6)
@@ -4422,19 +4414,19 @@ theorem edgeLeaf_046125_12_5p_at05m3m1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_046125_12_5p_at05m3m1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 0) (frameY x v p q r 5 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 5, x 5 - x 0⟫ := by linarith [h0, inner_flip x 0 5 (x 5 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 1) (frameY x v p q r 5 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 > ⟪x 1 - x 5, x 5 - x 0⟫ := by linarith [h1, inner_flip x 1 5 (x 5 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 5) (frameY x v p q r 5 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD2 : 0 < ⟪x 2 - x 5, x 5 - x 0⟫ := by linarith [h2, inner_flip x 2 5 (x 5 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 > ⟪x 4 - x 5, x 5 - x 0⟫ := by linarith [h3, inner_flip x 4 5 (x 5 - x 0)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 0)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 > ⟪x 6 - x 5, x 5 - x 0⟫ := by linarith [h4, inner_flip x 6 5 (x 5 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_046125_12_5p_at05m3m1p F hF5 hF7 hF8 hR0 hR1 hR2 hR4 hR5 hD0 hD1 hD2 hD4 hD6)
@@ -4454,16 +4446,16 @@ theorem edgeLeaf_01635_35_6m_at23m0m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01635_35_6m_at23m0m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 0) (frameY x v p q r 3 - frameY x v p q r 2)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 6, x 3 - x 2⟫ := by linarith [h0, inner_flip x 0 6 (x 3 - x 2)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 1) (frameY x v p q r 3 - frameY x v p q r 2)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 > ⟪x 1 - x 6, x 3 - x 2⟫ := by linarith [h1, inner_flip x 1 6 (x 3 - x 2)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 6) (frameY x v p q r 3 - frameY x v p q r 2)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 < ⟪x 3 - x 6, x 3 - x 2⟫ := by linarith [h2, inner_flip x 3 6 (x 3 - x 2)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 5) (frameY x v p q r 3 - frameY x v p q r 2)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD5 : 0 > ⟪x 5 - x 6, x 3 - x 2⟫ := by linarith [h3, inner_flip x 5 6 (x 3 - x 2)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01635_35_6m_at23m0m F hF1 hF4 hR0 hR1 hR2 hR4 hD0 hD1 hD3 hD5)
@@ -4482,16 +4474,16 @@ theorem edgeLeaf_12536_36_1m_at02m1m3m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_12536_36_1m_at02m1m3m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 1) (frameY x v p q r 2 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD2 : 0 < ⟪x 2 - x 1, x 2 - x 0⟫ := by linarith [h0, inner_flip x 2 1 (x 2 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 1) (frameY x v p q r 2 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD3 : 0 < ⟪x 3 - x 1, x 2 - x 0⟫ := by linarith [h1, inner_flip x 3 1 (x 2 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 1) (frameY x v p q r 2 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD5 : 0 < ⟪x 5 - x 1, x 2 - x 0⟫ := by linarith [h2, inner_flip x 5 1 (x 2 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 6) (frameY x v p q r 2 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 > ⟪x 6 - x 1, x 2 - x 0⟫ := by linarith [h3, inner_flip x 6 1 (x 2 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_12536_36_1m_at02m1m3m F hF8 hR0 hR1 hR2 hR4 hD2 hD3 hD5 hD6)
@@ -4513,16 +4505,16 @@ theorem edgeLeaf_04625_62_5p_at34m0m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_04625_62_5p_at34m0m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 5, x 4 - x 3⟫ := by linarith [h0, inner_flip x 0 5 (x 4 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 2) (frameY x v p q r 4 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 > ⟪x 2 - x 5, x 4 - x 3⟫ := by linarith [h1, inner_flip x 2 5 (x 4 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 < ⟪x 4 - x 5, x 4 - x 3⟫ := by linarith [h2, inner_flip x 4 5 (x 4 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 5, x 4 - x 3⟫ := by linarith [h3, inner_flip x 6 5 (x 4 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_04625_62_5p_at34m0m1m F hF0 hF1 hF2 hF5 hR0 hR1 hR3 hR4 hD0 hD2 hD4 hD6)
@@ -4544,16 +4536,16 @@ theorem edgeLeaf_04625_62_4m_at35m0m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_04625_62_4m_at35m0m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 4, x 5 - x 3⟫ := by linarith [h0, inner_flip x 0 4 (x 5 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 < ⟪x 2 - x 4, x 5 - x 3⟫ := by linarith [h1, inner_flip x 2 4 (x 5 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD5 : 0 < ⟪x 5 - x 4, x 5 - x 3⟫ := by linarith [h2, inner_flip x 5 4 (x 5 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 > ⟪x 6 - x 4, x 5 - x 3⟫ := by linarith [h3, inner_flip x 6 4 (x 5 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_04625_62_4m_at35m0m1m F hF0 hF1 hF4 hF5 hR0 hR1 hR3 hR4 hD0 hD2 hD5 hD6)
@@ -4575,19 +4567,19 @@ theorem edgeLeaf_046125_61_4m_at04m3m1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_046125_61_4m_at04m3m1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 0) (frameY x v p q r 4 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 4, x 4 - x 0⟫ := by linarith [h0, inner_flip x 0 4 (x 4 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 1) (frameY x v p q r 4 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 > ⟪x 1 - x 4, x 4 - x 0⟫ := by linarith [h1, inner_flip x 1 4 (x 4 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 2) (frameY x v p q r 4 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD2 : 0 > ⟪x 2 - x 4, x 4 - x 0⟫ := by linarith [h2, inner_flip x 2 4 (x 4 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD5 : 0 > ⟪x 5 - x 4, x 4 - x 0⟫ := by linarith [h3, inner_flip x 5 4 (x 4 - x 0)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 4) (frameY x v p q r 4 - frameY x v p q r 0)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 < ⟪x 6 - x 4, x 4 - x 0⟫ := by linarith [h4, inner_flip x 6 4 (x 4 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_046125_61_4m_at04m3m1p F hF5 hF6 hF7 hR0 hR1 hR3 hR4 hR5 hD0 hD1 hD2 hD5 hD6)
@@ -4606,16 +4598,16 @@ theorem edgeLeaf_01234_12_3m_at56m0m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01234_12_3m_at56m0m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 5)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 3, x 6 - x 5⟫ := by linarith [h0, inner_flip x 0 3 (x 6 - x 5)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 5)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 < ⟪x 1 - x 3, x 6 - x 5⟫ := by linarith [h1, inner_flip x 1 3 (x 6 - x 5)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 5)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD2 : 0 > ⟪x 2 - x 3, x 6 - x 5⟫ := by linarith [h2, inner_flip x 2 3 (x 6 - x 5)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 5)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 < ⟪x 4 - x 3, x 6 - x 5⟫ := by linarith [h3, inner_flip x 4 3 (x 6 - x 5)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01234_12_3m_at56m0m F hF0 hR0 hR2 hR3 hR4 hD0 hD1 hD2 hD4)
@@ -4635,16 +4627,16 @@ theorem edgeLeaf_01234_12_3m_at36m0p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01234_12_3m_at36m0p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 3, x 6 - x 3⟫ := by linarith [h0, inner_flip x 0 3 (x 6 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 < ⟪x 1 - x 3, x 6 - x 3⟫ := by linarith [h1, inner_flip x 1 3 (x 6 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD2 : 0 > ⟪x 2 - x 3, x 6 - x 3⟫ := by linarith [h2, inner_flip x 2 3 (x 6 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 < ⟪x 4 - x 3, x 6 - x 3⟫ := by linarith [h3, inner_flip x 4 3 (x 6 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01234_12_3m_at36m0p F hF0 hF2 hR0 hR2 hR3 hR4 hD0 hD1 hD2 hD4)
@@ -4666,16 +4658,16 @@ theorem edgeLeaf_01635_16_3p_at45m0m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01635_16_3p_at45m0m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 3) (frameY x v p q r 5 - frameY x v p q r 4)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 3, x 5 - x 4⟫ := by linarith [h0, inner_flip x 0 3 (x 5 - x 4)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 3) (frameY x v p q r 5 - frameY x v p q r 4)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 < ⟪x 1 - x 3, x 5 - x 4⟫ := by linarith [h1, inner_flip x 1 3 (x 5 - x 4)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 3) (frameY x v p q r 5 - frameY x v p q r 4)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD5 : 0 < ⟪x 5 - x 3, x 5 - x 4⟫ := by linarith [h2, inner_flip x 5 3 (x 5 - x 4)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 4)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 > ⟪x 6 - x 3, x 5 - x 4⟫ := by linarith [h3, inner_flip x 6 3 (x 5 - x 4)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01635_16_3p_at45m0m1m F hF0 hF1 hF5 hF7 hR0 hR2 hR3 hR4 hD0 hD1 hD5 hD6)
@@ -4695,16 +4687,16 @@ theorem edgeLeaf_04625_46_2m_at36m0m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_04625_46_2m_at36m0m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 0) (frameY x v p q r 6 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 2, x 6 - x 3⟫ := by linarith [h0, inner_flip x 0 2 (x 6 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 4) (frameY x v p q r 6 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD4 : 0 > ⟪x 4 - x 2, x 6 - x 3⟫ := by linarith [h1, inner_flip x 4 2 (x 6 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 5) (frameY x v p q r 6 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD5 : 0 > ⟪x 5 - x 2, x 6 - x 3⟫ := by linarith [h2, inner_flip x 5 2 (x 6 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 2, x 6 - x 3⟫ := by linarith [h3, inner_flip x 6 2 (x 6 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_04625_46_2m_at36m0m F hF0 hF2 hR0 hR2 hR3 hR4 hD0 hD4 hD5 hD6)
@@ -4723,16 +4715,16 @@ theorem edgeLeaf_01234_12_3m_at26m0p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01234_12_3m_at26m0p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 2)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 3, x 6 - x 2⟫ := by linarith [h0, inner_flip x 0 3 (x 6 - x 2)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 2)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 < ⟪x 1 - x 3, x 6 - x 2⟫ := by linarith [h1, inner_flip x 1 3 (x 6 - x 2)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 2)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD2 : 0 > ⟪x 2 - x 3, x 6 - x 2⟫ := by linarith [h2, inner_flip x 2 3 (x 6 - x 2)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 2)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 < ⟪x 4 - x 3, x 6 - x 2⟫ := by linarith [h3, inner_flip x 4 3 (x 6 - x 2)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01234_12_3m_at26m0p F hF3 hR0 hR2 hR3 hR4 hD0 hD1 hD2 hD4)
@@ -4752,16 +4744,16 @@ theorem edgeLeaf_04625_25_6p_at23m0p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_04625_25_6p_at23m0p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 6) (frameY x v p q r 3 - frameY x v p q r 2)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 6, x 3 - x 2⟫ := by linarith [h0, inner_flip x 0 6 (x 3 - x 2)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 2) (frameY x v p q r 3 - frameY x v p q r 2)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 > ⟪x 2 - x 6, x 3 - x 2⟫ := by linarith [h1, inner_flip x 2 6 (x 3 - x 2)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 6) (frameY x v p q r 3 - frameY x v p q r 2)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 < ⟪x 4 - x 6, x 3 - x 2⟫ := by linarith [h2, inner_flip x 4 6 (x 3 - x 2)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 6) (frameY x v p q r 3 - frameY x v p q r 2)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD5 : 0 < ⟪x 5 - x 6, x 3 - x 2⟫ := by linarith [h3, inner_flip x 5 6 (x 3 - x 2)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_04625_25_6p_at23m0p F hF1 hF4 hR0 hR1 hR2 hR4 hD0 hD2 hD4 hD5)
@@ -4780,16 +4772,16 @@ theorem edgeLeaf_12346_61_2m_at06m1m2m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_12346_61_2m_at06m1m2m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 1) (frameY x v p q r 6 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD1 : 0 > ⟪x 1 - x 2, x 6 - x 0⟫ := by linarith [h0, inner_flip x 1 2 (x 6 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD3 : 0 < ⟪x 3 - x 2, x 6 - x 0⟫ := by linarith [h1, inner_flip x 3 2 (x 6 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 < ⟪x 4 - x 2, x 6 - x 0⟫ := by linarith [h2, inner_flip x 4 2 (x 6 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 2, x 6 - x 0⟫ := by linarith [h3, inner_flip x 6 2 (x 6 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_12346_61_2m_at06m1m2m F hF6 hR0 hR1 hR2 hR3 hD1 hD3 hD4 hD6)
@@ -4810,16 +4802,16 @@ theorem edgeLeaf_25346_62_5m_at04m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_25346_62_5m_at04m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 2) (frameY x v p q r 4 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD2 : 0 > ⟪x 2 - x 5, x 4 - x 0⟫ := by linarith [h0, inner_flip x 2 5 (x 4 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD3 : 0 < ⟪x 3 - x 5, x 4 - x 0⟫ := by linarith [h1, inner_flip x 3 5 (x 4 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 < ⟪x 4 - x 5, x 4 - x 0⟫ := by linarith [h2, inner_flip x 4 5 (x 4 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 5, x 4 - x 0⟫ := by linarith [h3, inner_flip x 6 5 (x 4 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_25346_62_5m_at04m1m F hF5 hF6 hF7 hR0 hR1 hR2 hR3 hD2 hD3 hD4 hD6)
@@ -4841,16 +4833,16 @@ theorem edgeLeaf_01264_26_0p_at34m0m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01264_26_0p_at34m0m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 1) (frameY x v p q r 4 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD1 : 0 > ⟪x 1 - x 0, x 4 - x 3⟫ := by linarith [h0, inner_flip x 1 0 (x 4 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 2) (frameY x v p q r 4 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 > ⟪x 2 - x 0, x 4 - x 3⟫ := by linarith [h1, inner_flip x 2 0 (x 4 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 0) (frameY x v p q r 4 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 < ⟪x 4 - x 0, x 4 - x 3⟫ := by linarith [h2, inner_flip x 4 0 (x 4 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 0) (frameY x v p q r 4 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 0, x 4 - x 3⟫ := by linarith [h3, inner_flip x 6 0 (x 4 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01264_26_0p_at34m0m1m F hF0 hF1 hF2 hF5 hR0 hR1 hR3 hR4 hD1 hD2 hD4 hD6)
@@ -4870,16 +4862,16 @@ theorem edgeLeaf_01635_16_3p_at23m0m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01635_16_3p_at23m0m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 0) (frameY x v p q r 3 - frameY x v p q r 2)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 3, x 3 - x 2⟫ := by linarith [h0, inner_flip x 0 3 (x 3 - x 2)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 1) (frameY x v p q r 3 - frameY x v p q r 2)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 > ⟪x 1 - x 3, x 3 - x 2⟫ := by linarith [h1, inner_flip x 1 3 (x 3 - x 2)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 5) (frameY x v p q r 3 - frameY x v p q r 2)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD5 : 0 > ⟪x 5 - x 3, x 3 - x 2⟫ := by linarith [h2, inner_flip x 5 3 (x 3 - x 2)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 3) (frameY x v p q r 3 - frameY x v p q r 2)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 3, x 3 - x 2⟫ := by linarith [h3, inner_flip x 6 3 (x 3 - x 2)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01635_16_3p_at23m0m F hF1 hF4 hR0 hR2 hR3 hR4 hD0 hD1 hD5 hD6)
@@ -4898,16 +4890,16 @@ theorem edgeLeaf_12536_12_6p_at02m1m3m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_12536_12_6p_at02m1m3m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 1) (frameY x v p q r 2 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD1 : 0 > ⟪x 1 - x 6, x 2 - x 0⟫ := by linarith [h0, inner_flip x 1 6 (x 2 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 6) (frameY x v p q r 2 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 < ⟪x 2 - x 6, x 2 - x 0⟫ := by linarith [h1, inner_flip x 2 6 (x 2 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 6) (frameY x v p q r 2 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 < ⟪x 3 - x 6, x 2 - x 0⟫ := by linarith [h2, inner_flip x 3 6 (x 2 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 6) (frameY x v p q r 2 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD5 : 0 < ⟪x 5 - x 6, x 2 - x 0⟫ := by linarith [h3, inner_flip x 5 6 (x 2 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_12536_12_6p_at02m1m3m F hF8 hR1 hR2 hR3 hR4 hD1 hD2 hD3 hD5)
@@ -4926,16 +4918,16 @@ theorem edgeLeaf_01635_16_3p_at26m0m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01635_16_3p_at26m0m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 0) (frameY x v p q r 6 - frameY x v p q r 2)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 3, x 6 - x 2⟫ := by linarith [h0, inner_flip x 0 3 (x 6 - x 2)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 1) (frameY x v p q r 6 - frameY x v p q r 2)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 > ⟪x 1 - x 3, x 6 - x 2⟫ := by linarith [h1, inner_flip x 1 3 (x 6 - x 2)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 5) (frameY x v p q r 6 - frameY x v p q r 2)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD5 : 0 > ⟪x 5 - x 3, x 6 - x 2⟫ := by linarith [h2, inner_flip x 5 3 (x 6 - x 2)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 2)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 3, x 6 - x 2⟫ := by linarith [h3, inner_flip x 6 3 (x 6 - x 2)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01635_16_3p_at26m0m F hF3 hR0 hR2 hR3 hR4 hD0 hD1 hD5 hD6)
@@ -4954,16 +4946,16 @@ theorem edgeLeaf_01635_16_3p_at24m0m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01635_16_3p_at24m0m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 0) (frameY x v p q r 4 - frameY x v p q r 2)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 3, x 4 - x 2⟫ := by linarith [h0, inner_flip x 0 3 (x 4 - x 2)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 1) (frameY x v p q r 4 - frameY x v p q r 2)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 > ⟪x 1 - x 3, x 4 - x 2⟫ := by linarith [h1, inner_flip x 1 3 (x 4 - x 2)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 2)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD5 : 0 > ⟪x 5 - x 3, x 4 - x 2⟫ := by linarith [h2, inner_flip x 5 3 (x 4 - x 2)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 3) (frameY x v p q r 4 - frameY x v p q r 2)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 3, x 4 - x 2⟫ := by linarith [h3, inner_flip x 6 3 (x 4 - x 2)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01635_16_3p_at24m0m F hF1 hR0 hR2 hR3 hR4 hD0 hD1 hD5 hD6)
@@ -4983,19 +4975,19 @@ theorem edgeLeaf_125346_61_5m_at03m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S2
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_125346_61_5m_at03m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 1) (frameY x v p q r 3 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD1 : 0 > ⟪x 1 - x 5, x 3 - x 0⟫ := by linarith [h0, inner_flip x 1 5 (x 3 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 2) (frameY x v p q r 3 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 > ⟪x 2 - x 5, x 3 - x 0⟫ := by linarith [h1, inner_flip x 2 5 (x 3 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 5) (frameY x v p q r 3 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 < ⟪x 3 - x 5, x 3 - x 0⟫ := by linarith [h2, inner_flip x 3 5 (x 3 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 5) (frameY x v p q r 3 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 < ⟪x 4 - x 5, x 3 - x 0⟫ := by linarith [h3, inner_flip x 4 5 (x 3 - x 0)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 5) (frameY x v p q r 3 - frameY x v p q r 0)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 < ⟪x 6 - x 5, x 3 - x 0⟫ := by linarith [h4, inner_flip x 6 5 (x 3 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_125346_61_5m_at03m1m F hF5 hR0 hR1 hR2 hR3 hR4 hD1 hD2 hD3 hD4 hD6)
@@ -5018,19 +5010,19 @@ theorem edgeLeaf_046125_61_4m_at35m0m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_046125_61_4m_at35m0m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 4, x 5 - x 3⟫ := by linarith [h0, inner_flip x 0 4 (x 5 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 < ⟪x 1 - x 4, x 5 - x 3⟫ := by linarith [h1, inner_flip x 1 4 (x 5 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD2 : 0 < ⟪x 2 - x 4, x 5 - x 3⟫ := by linarith [h2, inner_flip x 2 4 (x 5 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD5 : 0 < ⟪x 5 - x 4, x 5 - x 3⟫ := by linarith [h3, inner_flip x 5 4 (x 5 - x 3)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 3)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 > ⟪x 6 - x 4, x 5 - x 3⟫ := by linarith [h4, inner_flip x 6 4 (x 5 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_046125_61_4m_at35m0m1m F hF0 hF1 hF4 hF5 hR0 hR1 hR3 hR4 hR5 hD0 hD1 hD2 hD5 hD6)
@@ -5051,16 +5043,16 @@ theorem edgeLeaf_25346_62_4p_at05m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_25346_62_4p_at05m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD2 : 0 < ⟪x 2 - x 4, x 5 - x 0⟫ := by linarith [h0, inner_flip x 2 4 (x 5 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD3 : 0 < ⟪x 3 - x 4, x 5 - x 0⟫ := by linarith [h1, inner_flip x 3 4 (x 5 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD5 : 0 < ⟪x 5 - x 4, x 5 - x 0⟫ := by linarith [h2, inner_flip x 5 4 (x 5 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 > ⟪x 6 - x 4, x 5 - x 0⟫ := by linarith [h3, inner_flip x 6 4 (x 5 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_25346_62_4p_at05m1m F hF5 hF7 hF8 hR0 hR1 hR2 hR3 hD2 hD3 hD5 hD6)
@@ -5083,19 +5075,19 @@ theorem edgeLeaf_125346_12_4p_at34m0m1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_125346_12_4p_at34m0m1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 4) (frameY x v p q r 4 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD1 : 0 < ⟪x 1 - x 4, x 4 - x 3⟫ := by linarith [h0, inner_flip x 1 4 (x 4 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 2) (frameY x v p q r 4 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 > ⟪x 2 - x 4, x 4 - x 3⟫ := by linarith [h1, inner_flip x 2 4 (x 4 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 3) (frameY x v p q r 4 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 > ⟪x 3 - x 4, x 4 - x 3⟫ := by linarith [h2, inner_flip x 3 4 (x 4 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD5 : 0 > ⟪x 5 - x 4, x 4 - x 3⟫ := by linarith [h3, inner_flip x 5 4 (x 4 - x 3)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 4) (frameY x v p q r 4 - frameY x v p q r 3)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 < ⟪x 6 - x 4, x 4 - x 3⟫ := by linarith [h4, inner_flip x 6 4 (x 4 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_125346_12_4p_at34m0m1p F hF0 hF1 hF2 hF5 hR1 hR2 hR3 hR4 hR5 hD1 hD2 hD3 hD5 hD6)
@@ -5118,19 +5110,19 @@ theorem edgeLeaf_125346_61_5m_at35m0m1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_125346_61_5m_at35m0m1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 5) (frameY x v p q r 5 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD1 : 0 < ⟪x 1 - x 5, x 5 - x 3⟫ := by linarith [h0, inner_flip x 1 5 (x 5 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 5) (frameY x v p q r 5 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 < ⟪x 2 - x 5, x 5 - x 3⟫ := by linarith [h1, inner_flip x 2 5 (x 5 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 3) (frameY x v p q r 5 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 > ⟪x 3 - x 5, x 5 - x 3⟫ := by linarith [h2, inner_flip x 3 5 (x 5 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 > ⟪x 4 - x 5, x 5 - x 3⟫ := by linarith [h3, inner_flip x 4 5 (x 5 - x 3)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 3)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 > ⟪x 6 - x 5, x 5 - x 3⟫ := by linarith [h4, inner_flip x 6 5 (x 5 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_125346_61_5m_at35m0m1p F hF0 hF1 hF4 hF5 hR0 hR1 hR2 hR3 hR4 hD1 hD2 hD3 hD4 hD6)
@@ -5150,19 +5142,19 @@ theorem edgeLeaf_125346_53_1p_at06m1m2m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_125346_53_1p_at06m1m2m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD2 : 0 > ⟪x 2 - x 1, x 6 - x 0⟫ := by linarith [h0, inner_flip x 2 1 (x 6 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 1) (frameY x v p q r 6 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD3 : 0 < ⟪x 3 - x 1, x 6 - x 0⟫ := by linarith [h1, inner_flip x 3 1 (x 6 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 1) (frameY x v p q r 6 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 < ⟪x 4 - x 1, x 6 - x 0⟫ := by linarith [h2, inner_flip x 4 1 (x 6 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 5) (frameY x v p q r 6 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD5 : 0 > ⟪x 5 - x 1, x 6 - x 0⟫ := by linarith [h3, inner_flip x 5 1 (x 6 - x 0)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 1) (frameY x v p q r 6 - frameY x v p q r 0)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 < ⟪x 6 - x 1, x 6 - x 0⟫ := by linarith [h4, inner_flip x 6 1 (x 6 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_125346_53_1p_at06m1m2m F hF6 hR0 hR1 hR3 hR4 hR5 hD2 hD3 hD4 hD5 hD6)
@@ -5181,16 +5173,16 @@ theorem edgeLeaf_01235_50_1p_at26m0p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01235_50_1p_at26m0p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 1) (frameY x v p q r 6 - frameY x v p q r 2)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 1, x 6 - x 2⟫ := by linarith [h0, inner_flip x 0 1 (x 6 - x 2)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 2)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 > ⟪x 2 - x 1, x 6 - x 2⟫ := by linarith [h1, inner_flip x 2 1 (x 6 - x 2)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 2)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 > ⟪x 3 - x 1, x 6 - x 2⟫ := by linarith [h2, inner_flip x 3 1 (x 6 - x 2)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 5) (frameY x v p q r 6 - frameY x v p q r 2)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD5 : 0 > ⟪x 5 - x 1, x 6 - x 2⟫ := by linarith [h3, inner_flip x 5 1 (x 6 - x 2)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01235_50_1p_at26m0p F hF3 hR0 hR1 hR2 hR3 hD0 hD2 hD3 hD5)
@@ -5211,16 +5203,16 @@ theorem edgeLeaf_01234_23_4p_at16m0p2p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01234_23_4p_at16m0p2p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 0) (frameY x v p q r 6 - frameY x v p q r 1)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 4, x 6 - x 1⟫ := by linarith [h0, inner_flip x 0 4 (x 6 - x 1)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 1) (frameY x v p q r 6 - frameY x v p q r 1)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 > ⟪x 1 - x 4, x 6 - x 1⟫ := by linarith [h1, inner_flip x 1 4 (x 6 - x 1)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 1)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD2 : 0 > ⟪x 2 - x 4, x 6 - x 1⟫ := by linarith [h2, inner_flip x 2 4 (x 6 - x 1)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 4) (frameY x v p q r 6 - frameY x v p q r 1)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD3 : 0 < ⟪x 3 - x 4, x 6 - x 1⟫ := by linarith [h3, inner_flip x 3 4 (x 6 - x 1)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01234_23_4p_at16m0p2p F hF2 hF3 hF6 hR0 hR1 hR3 hR4 hD0 hD1 hD2 hD3)
@@ -5241,16 +5233,16 @@ theorem edgeLeaf_25346_62_5p_at05m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_25346_62_5p_at05m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 5) (frameY x v p q r 5 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD2 : 0 < ⟪x 2 - x 5, x 5 - x 0⟫ := by linarith [h0, inner_flip x 2 5 (x 5 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 3) (frameY x v p q r 5 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD3 : 0 > ⟪x 3 - x 5, x 5 - x 0⟫ := by linarith [h1, inner_flip x 3 5 (x 5 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 > ⟪x 4 - x 5, x 5 - x 0⟫ := by linarith [h2, inner_flip x 4 5 (x 5 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 > ⟪x 6 - x 5, x 5 - x 0⟫ := by linarith [h3, inner_flip x 6 5 (x 5 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_25346_62_5p_at05m1m F hF5 hF7 hF8 hR0 hR1 hR2 hR3 hD2 hD3 hD4 hD6)
@@ -5273,19 +5265,19 @@ theorem edgeLeaf_046125_12_5p_at34m0m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_046125_12_5p_at34m0m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 5, x 4 - x 3⟫ := by linarith [h0, inner_flip x 0 5 (x 4 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 < ⟪x 1 - x 5, x 4 - x 3⟫ := by linarith [h1, inner_flip x 1 5 (x 4 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 2) (frameY x v p q r 4 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD2 : 0 > ⟪x 2 - x 5, x 4 - x 3⟫ := by linarith [h2, inner_flip x 2 5 (x 4 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 < ⟪x 4 - x 5, x 4 - x 3⟫ := by linarith [h3, inner_flip x 4 5 (x 4 - x 3)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 3)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 < ⟪x 6 - x 5, x 4 - x 3⟫ := by linarith [h4, inner_flip x 6 5 (x 4 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_046125_12_5p_at34m0m1m F hF0 hF1 hF2 hF5 hR0 hR1 hR2 hR4 hR5 hD0 hD1 hD2 hD4 hD6)
@@ -5306,16 +5298,16 @@ theorem edgeLeaf_01234_01_3p_at46m0p1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01234_01_3p_at46m0p1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 0) (frameY x v p q r 6 - frameY x v p q r 4)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 3, x 6 - x 4⟫ := by linarith [h0, inner_flip x 0 3 (x 6 - x 4)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 4)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 < ⟪x 1 - x 3, x 6 - x 4⟫ := by linarith [h1, inner_flip x 1 3 (x 6 - x 4)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 4)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD2 : 0 < ⟪x 2 - x 3, x 6 - x 4⟫ := by linarith [h2, inner_flip x 2 3 (x 6 - x 4)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 4) (frameY x v p q r 6 - frameY x v p q r 4)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 > ⟪x 4 - x 3, x 6 - x 4⟫ := by linarith [h3, inner_flip x 4 3 (x 6 - x 4)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01234_01_3p_at46m0p1p F hF0 hF2 hF6 hR1 hR2 hR3 hR4 hD0 hD1 hD2 hD4)
@@ -5337,16 +5329,16 @@ theorem edgeLeaf_25346_62_5m_at35m0m1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_25346_62_5m_at35m0m1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 5) (frameY x v p q r 5 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD2 : 0 < ⟪x 2 - x 5, x 5 - x 3⟫ := by linarith [h0, inner_flip x 2 5 (x 5 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 3) (frameY x v p q r 5 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD3 : 0 > ⟪x 3 - x 5, x 5 - x 3⟫ := by linarith [h1, inner_flip x 3 5 (x 5 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 > ⟪x 4 - x 5, x 5 - x 3⟫ := by linarith [h2, inner_flip x 4 5 (x 5 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 > ⟪x 6 - x 5, x 5 - x 3⟫ := by linarith [h3, inner_flip x 6 5 (x 5 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_25346_62_5m_at35m0m1p F hF0 hF1 hF4 hF5 hR0 hR1 hR2 hR3 hD2 hD3 hD4 hD6)
@@ -5367,16 +5359,16 @@ theorem edgeLeaf_01635_63_5m_at12m0p3p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01635_63_5m_at12m0p3p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 0) (frameY x v p q r 2 - frameY x v p q r 1)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 5, x 2 - x 1⟫ := by linarith [h0, inner_flip x 0 5 (x 2 - x 1)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 1) (frameY x v p q r 2 - frameY x v p q r 1)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 > ⟪x 1 - x 5, x 2 - x 1⟫ := by linarith [h1, inner_flip x 1 5 (x 2 - x 1)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 5) (frameY x v p q r 2 - frameY x v p q r 1)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 < ⟪x 3 - x 5, x 2 - x 1⟫ := by linarith [h2, inner_flip x 3 5 (x 2 - x 1)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 6) (frameY x v p q r 2 - frameY x v p q r 1)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 > ⟪x 6 - x 5, x 2 - x 1⟫ := by linarith [h3, inner_flip x 6 5 (x 2 - x 1)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01635_63_5m_at12m0p3p F hF3 hF4 hF8 hR0 hR1 hR3 hR4 hD0 hD1 hD3 hD6)
@@ -5397,16 +5389,16 @@ theorem edgeLeaf_01635_01_3m_at25m0m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01635_01_3m_at25m0m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 3) (frameY x v p q r 5 - frameY x v p q r 2)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 3, x 5 - x 2⟫ := by linarith [h0, inner_flip x 0 3 (x 5 - x 2)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 1) (frameY x v p q r 5 - frameY x v p q r 2)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 > ⟪x 1 - x 3, x 5 - x 2⟫ := by linarith [h1, inner_flip x 1 3 (x 5 - x 2)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 3) (frameY x v p q r 5 - frameY x v p q r 2)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD5 : 0 < ⟪x 5 - x 3, x 5 - x 2⟫ := by linarith [h2, inner_flip x 5 3 (x 5 - x 2)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 2)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 > ⟪x 6 - x 3, x 5 - x 2⟫ := by linarith [h3, inner_flip x 6 3 (x 5 - x 2)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01635_01_3m_at25m0m1m F hF1 hF4 hF8 hR1 hR2 hR3 hR4 hD0 hD1 hD5 hD6)
@@ -5427,16 +5419,16 @@ theorem edgeLeaf_01234_01_2p_at46m0p1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01234_01_2p_at46m0p1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 0) (frameY x v p q r 6 - frameY x v p q r 4)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 2, x 6 - x 4⟫ := by linarith [h0, inner_flip x 0 2 (x 6 - x 4)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 4)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 < ⟪x 1 - x 2, x 6 - x 4⟫ := by linarith [h1, inner_flip x 1 2 (x 6 - x 4)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 4)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 > ⟪x 3 - x 2, x 6 - x 4⟫ := by linarith [h2, inner_flip x 3 2 (x 6 - x 4)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 4) (frameY x v p q r 6 - frameY x v p q r 4)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 > ⟪x 4 - x 2, x 6 - x 4⟫ := by linarith [h3, inner_flip x 4 2 (x 6 - x 4)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01234_01_2p_at46m0p1p F hF0 hF2 hF6 hR1 hR2 hR3 hR4 hD0 hD1 hD3 hD4)
@@ -5458,16 +5450,16 @@ theorem edgeLeaf_25346_62_4p_at34m0m1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_25346_62_4p_at34m0m1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 2) (frameY x v p q r 4 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD2 : 0 > ⟪x 2 - x 4, x 4 - x 3⟫ := by linarith [h0, inner_flip x 2 4 (x 4 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 3) (frameY x v p q r 4 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD3 : 0 > ⟪x 3 - x 4, x 4 - x 3⟫ := by linarith [h1, inner_flip x 3 4 (x 4 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 5) (frameY x v p q r 4 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD5 : 0 > ⟪x 5 - x 4, x 4 - x 3⟫ := by linarith [h2, inner_flip x 5 4 (x 4 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 4) (frameY x v p q r 4 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 4, x 4 - x 3⟫ := by linarith [h3, inner_flip x 6 4 (x 4 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_25346_62_4p_at34m0m1p F hF0 hF1 hF2 hF5 hR0 hR1 hR2 hR3 hD2 hD3 hD5 hD6)
@@ -5486,16 +5478,16 @@ theorem edgeLeaf_12346_23_1p_at06m1m2m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_12346_23_1p_at06m1m2m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD2 : 0 > ⟪x 2 - x 1, x 6 - x 0⟫ := by linarith [h0, inner_flip x 2 1 (x 6 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 1) (frameY x v p q r 6 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD3 : 0 < ⟪x 3 - x 1, x 6 - x 0⟫ := by linarith [h1, inner_flip x 3 1 (x 6 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 1) (frameY x v p q r 6 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 < ⟪x 4 - x 1, x 6 - x 0⟫ := by linarith [h2, inner_flip x 4 1 (x 6 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 1) (frameY x v p q r 6 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 1, x 6 - x 0⟫ := by linarith [h3, inner_flip x 6 1 (x 6 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_12346_23_1p_at06m1m2m F hF6 hR0 hR2 hR3 hR4 hD2 hD3 hD4 hD6)
@@ -5516,16 +5508,16 @@ theorem edgeLeaf_01234_23_1m_at46m0p1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01234_23_1m_at46m0p1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 0) (frameY x v p q r 6 - frameY x v p q r 4)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 1, x 6 - x 4⟫ := by linarith [h0, inner_flip x 0 1 (x 6 - x 4)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 1) (frameY x v p q r 6 - frameY x v p q r 4)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 < ⟪x 2 - x 1, x 6 - x 4⟫ := by linarith [h1, inner_flip x 2 1 (x 6 - x 4)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 4)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 > ⟪x 3 - x 1, x 6 - x 4⟫ := by linarith [h2, inner_flip x 3 1 (x 6 - x 4)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 4) (frameY x v p q r 6 - frameY x v p q r 4)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 > ⟪x 4 - x 1, x 6 - x 4⟫ := by linarith [h3, inner_flip x 4 1 (x 6 - x 4)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01234_23_1m_at46m0p1p F hF0 hF2 hF6 hR0 hR1 hR3 hR4 hD0 hD2 hD3 hD4)
@@ -5547,19 +5539,19 @@ theorem edgeLeaf_125346_12_5p_at05m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S2
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_125346_12_5p_at05m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 1) (frameY x v p q r 5 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD1 : 0 > ⟪x 1 - x 5, x 5 - x 0⟫ := by linarith [h0, inner_flip x 1 5 (x 5 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 5) (frameY x v p q r 5 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 < ⟪x 2 - x 5, x 5 - x 0⟫ := by linarith [h1, inner_flip x 2 5 (x 5 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 3) (frameY x v p q r 5 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 > ⟪x 3 - x 5, x 5 - x 0⟫ := by linarith [h2, inner_flip x 3 5 (x 5 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 > ⟪x 4 - x 5, x 5 - x 0⟫ := by linarith [h3, inner_flip x 4 5 (x 5 - x 0)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 0)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 > ⟪x 6 - x 5, x 5 - x 0⟫ := by linarith [h4, inner_flip x 6 5 (x 5 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_125346_12_5p_at05m1m F hF5 hF7 hF8 hR1 hR2 hR3 hR4 hR5 hD1 hD2 hD3 hD4 hD6)
@@ -5578,16 +5570,16 @@ theorem edgeLeaf_01234_34_2p_at56m0m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01234_34_2p_at56m0m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 5)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 < ⟪x 0 - x 2, x 6 - x 5⟫ := by linarith [h0, inner_flip x 0 2 (x 6 - x 5)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 5)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 < ⟪x 1 - x 2, x 6 - x 5⟫ := by linarith [h1, inner_flip x 1 2 (x 6 - x 5)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 5)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 > ⟪x 3 - x 2, x 6 - x 5⟫ := by linarith [h2, inner_flip x 3 2 (x 6 - x 5)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 2) (frameY x v p q r 6 - frameY x v p q r 5)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 < ⟪x 4 - x 2, x 6 - x 5⟫ := by linarith [h3, inner_flip x 4 2 (x 6 - x 5)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01234_34_2p_at56m0m F hF0 hR0 hR1 hR2 hR4 hD0 hD1 hD3 hD4)
@@ -5606,16 +5598,16 @@ theorem edgeLeaf_25346_62_5m_at03m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_25346_62_5m_at03m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 2) (frameY x v p q r 3 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD2 : 0 > ⟪x 2 - x 5, x 3 - x 0⟫ := by linarith [h0, inner_flip x 2 5 (x 3 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 5) (frameY x v p q r 3 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD3 : 0 < ⟪x 3 - x 5, x 3 - x 0⟫ := by linarith [h1, inner_flip x 3 5 (x 3 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 5) (frameY x v p q r 3 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 < ⟪x 4 - x 5, x 3 - x 0⟫ := by linarith [h2, inner_flip x 4 5 (x 3 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 5) (frameY x v p q r 3 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 5, x 3 - x 0⟫ := by linarith [h3, inner_flip x 6 5 (x 3 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_25346_62_5m_at03m1m F hF5 hR0 hR1 hR2 hR3 hD2 hD3 hD4 hD6)
@@ -5636,16 +5628,16 @@ theorem edgeLeaf_12346_23_1p_at04m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_12346_23_1p_at04m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 2) (frameY x v p q r 4 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD2 : 0 > ⟪x 2 - x 1, x 4 - x 0⟫ := by linarith [h0, inner_flip x 2 1 (x 4 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 1) (frameY x v p q r 4 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD3 : 0 < ⟪x 3 - x 1, x 4 - x 0⟫ := by linarith [h1, inner_flip x 3 1 (x 4 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 4 - frameY x v p q r 1) (frameY x v p q r 4 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 < ⟪x 4 - x 1, x 4 - x 0⟫ := by linarith [h2, inner_flip x 4 1 (x 4 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 1) (frameY x v p q r 4 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 < ⟪x 6 - x 1, x 4 - x 0⟫ := by linarith [h3, inner_flip x 6 1 (x 4 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_12346_23_1p_at04m1m F hF5 hF6 hF7 hR0 hR2 hR3 hR4 hD2 hD3 hD4 hD6)
@@ -5664,16 +5656,16 @@ theorem edgeLeaf_04625_62_5p_at03m1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_04625_62_5p_at03m1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 0) (frameY x v p q r 3 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 5, x 3 - x 0⟫ := by linarith [h0, inner_flip x 0 5 (x 3 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 5) (frameY x v p q r 3 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 < ⟪x 2 - x 5, x 3 - x 0⟫ := by linarith [h1, inner_flip x 2 5 (x 3 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 4) (frameY x v p q r 3 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD4 : 0 > ⟪x 4 - x 5, x 3 - x 0⟫ := by linarith [h2, inner_flip x 4 5 (x 3 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 6) (frameY x v p q r 3 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 > ⟪x 6 - x 5, x 3 - x 0⟫ := by linarith [h3, inner_flip x 6 5 (x 3 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_04625_62_5p_at03m1p F hF5 hR0 hR1 hR3 hR4 hD0 hD2 hD4 hD6)
@@ -5692,16 +5684,16 @@ theorem edgeLeaf_01635_35_6p_at02m1p3p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01635_35_6p_at02m1p3p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 0) (frameY x v p q r 2 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 6, x 2 - x 0⟫ := by linarith [h0, inner_flip x 0 6 (x 2 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 1) (frameY x v p q r 2 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 > ⟪x 1 - x 6, x 2 - x 0⟫ := by linarith [h1, inner_flip x 1 6 (x 2 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 6) (frameY x v p q r 2 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 < ⟪x 3 - x 6, x 2 - x 0⟫ := by linarith [h2, inner_flip x 3 6 (x 2 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 6 - frameY x v p q r 5) (frameY x v p q r 2 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD5 : 0 > ⟪x 5 - x 6, x 2 - x 0⟫ := by linarith [h3, inner_flip x 5 6 (x 2 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01635_35_6p_at02m1p3p F hF8 hR0 hR1 hR2 hR4 hD0 hD1 hD3 hD5)
@@ -5723,16 +5715,16 @@ theorem edgeLeaf_01625_62_0m_at35m0m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01625_62_0m_at35m0m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 1) (frameY x v p q r 5 - frameY x v p q r 3)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD1 : 0 > ⟪x 1 - x 0, x 5 - x 3⟫ := by linarith [h0, inner_flip x 1 0 (x 5 - x 3)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 0) (frameY x v p q r 5 - frameY x v p q r 3)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 < ⟪x 2 - x 0, x 5 - x 3⟫ := by linarith [h1, inner_flip x 2 0 (x 5 - x 3)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 0) (frameY x v p q r 5 - frameY x v p q r 3)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD5 : 0 < ⟪x 5 - x 0, x 5 - x 3⟫ := by linarith [h2, inner_flip x 5 0 (x 5 - x 3)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 3)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD6 : 0 > ⟪x 6 - x 0, x 5 - x 3⟫ := by linarith [h3, inner_flip x 6 0 (x 5 - x 3)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01625_62_0m_at35m0m1m F hF0 hF1 hF4 hF5 hR0 hR1 hR3 hR4 hD1 hD2 hD5 hD6)
@@ -5755,19 +5747,19 @@ theorem edgeLeaf_012634_26_0p_at45m0m1p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_012634_26_0p_at45m0m1p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 1 - frameY x v p q r 0) (frameY x v p q r 5 - frameY x v p q r 4)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD1 : 0 < ⟪x 1 - x 0, x 5 - x 4⟫ := by linarith [h0, inner_flip x 1 0 (x 5 - x 4)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 0) (frameY x v p q r 5 - frameY x v p q r 4)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 < ⟪x 2 - x 0, x 5 - x 4⟫ := by linarith [h1, inner_flip x 2 0 (x 5 - x 4)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 3) (frameY x v p q r 5 - frameY x v p q r 4)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 > ⟪x 3 - x 0, x 5 - x 4⟫ := by linarith [h2, inner_flip x 3 0 (x 5 - x 4)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 4) (frameY x v p q r 5 - frameY x v p q r 4)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 > ⟪x 4 - x 0, x 5 - x 4⟫ := by linarith [h3, inner_flip x 4 0 (x 5 - x 4)]
   have h4 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 6) (frameY x v p q r 5 - frameY x v p q r 4)) := h 4
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h4
   have hD6 : 0 > ⟪x 6 - x 0, x 5 - x 4⟫ := by linarith [h4, inner_flip x 6 0 (x 5 - x 4)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_012634_26_0p_at45m0m1p F hF0 hF1 hF5 hF7 hR0 hR1 hR3 hR4 hR5 hD1 hD2 hD3 hD4 hD6)
@@ -5789,16 +5781,16 @@ theorem edgeLeaf_01235_12_0m_at45m0m1m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01235_12_0m_at45m0m1m x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 0 - frameY x v p q r 1) (frameY x v p q r 5 - frameY x v p q r 4)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD1 : 0 > ⟪x 1 - x 0, x 5 - x 4⟫ := by linarith [h0, inner_flip x 1 0 (x 5 - x 4)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 0) (frameY x v p q r 5 - frameY x v p q r 4)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD2 : 0 < ⟪x 2 - x 0, x 5 - x 4⟫ := by linarith [h1, inner_flip x 2 0 (x 5 - x 4)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 0) (frameY x v p q r 5 - frameY x v p q r 4)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD3 : 0 < ⟪x 3 - x 0, x 5 - x 4⟫ := by linarith [h2, inner_flip x 3 0 (x 5 - x 4)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 5 - frameY x v p q r 0) (frameY x v p q r 5 - frameY x v p q r 4)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD5 : 0 < ⟪x 5 - x 0, x 5 - x 4⟫ := by linarith [h3, inner_flip x 5 0 (x 5 - x 4)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01235_12_0m_at45m0m1m F hF0 hF1 hF5 hF7 hR0 hR2 hR3 hR4 hD1 hD2 hD3 hD5)
@@ -5817,16 +5809,16 @@ theorem edgeLeaf_01234_12_3p_at06m1p2p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_01234_12_3p_at06m1p2p x v p q r o)) :
     IsRupert (univ.image x) := by
   have h0 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 0) (frameY x v p q r 6 - frameY x v p q r 0)) := h 0
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h0
   have hD0 : 0 > ⟪x 0 - x 3, x 6 - x 0⟫ := by linarith [h0, inner_flip x 0 3 (x 6 - x 0)]
   have h1 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 1) (frameY x v p q r 6 - frameY x v p q r 0)) := h 1
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h1
   have hD1 : 0 > ⟪x 1 - x 3, x 6 - x 0⟫ := by linarith [h1, inner_flip x 1 3 (x 6 - x 0)]
   have h2 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 2 - frameY x v p q r 3) (frameY x v p q r 6 - frameY x v p q r 0)) := h 2
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h2
   have hD2 : 0 < ⟪x 2 - x 3, x 6 - x 0⟫ := by linarith [h2, inner_flip x 2 3 (x 6 - x 0)]
   have h3 : 0 < pairG (frameGram x v p q r) (symOuter (frameY x v p q r 3 - frameY x v p q r 4) (frameY x v p q r 6 - frameY x v p q r 0)) := h 3
-  rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
+  rw [pairG_symOuter _ (frameGram_symm x v p q r), ← inner_frameGram x v p q r hE] at h3
   have hD4 : 0 > ⟪x 4 - x 3, x 6 - x 0⟫ := by linarith [h3, inner_flip x 4 3 (x 6 - x 0)]
   exact Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
     (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h)) (Minimality.T24.TieFighter.edge_01234_12_3p_at06m1p2p F hF6 hR0 hR2 hR3 hR4 hD0 hD1 hD2 hD4)

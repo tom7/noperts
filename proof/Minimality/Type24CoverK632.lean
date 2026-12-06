@@ -59,7 +59,7 @@ private theorem lexRow_of_pairG {x : Fin 7 → ℝ³} (v p q r : Fin 7) (hE : (f
       (symOuter (fun k => s0 * (frameY x v p q r jv k - frameY x v p q r cc k))
                 (fun k => frameY x v p q r a' k - frameY x v p q r vv k)) =
       s0 * ⟪x jv - x cc, x a' - x vv⟫ := by
-    rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r)]
+    rw [pairG_symOuter _ (frameGram_symm x v p q r)]
     have he := inner_frameGram x v p q r hE jv cc a' vv
     simp only [pairG, outerM, Fin.sum_univ_three, Pi.sub_apply] at he ⊢
     rw [he]
@@ -68,7 +68,7 @@ private theorem lexRow_of_pairG {x : Fin 7 → ℝ³} (v p q r : Fin 7) (hE : (f
       (symOuter (fun k => s1 * (frameY x v p q r jv k - frameY x v p q r cc k))
                 (fun k => frameY x v p q r b' k - frameY x v p q r vv k)) =
       s1 * ⟪x jv - x cc, x b' - x vv⟫ := by
-    rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r)]
+    rw [pairG_symOuter _ (frameGram_symm x v p q r)]
     have he := inner_frameGram x v p q r hE jv cc b' vv
     simp only [pairG, outerM, Fin.sum_univ_three, Pi.sub_apply] at he ⊢
     rw [he]
@@ -77,7 +77,7 @@ private theorem lexRow_of_pairG {x : Fin 7 → ℝ³} (v p q r : Fin 7) (hE : (f
       (symOuter (fun k => s2 * (frameY x v p q r jv k - frameY x v p q r cc k))
                 (fun k => frameY x v p q r c' k - frameY x v p q r vv k)) =
       s2 * ⟪x jv - x cc, x c' - x vv⟫ := by
-    rw [pairG_symOuter _ _ _ (frameGram_symm x v p q r)]
+    rw [pairG_symOuter _ (frameGram_symm x v p q r)]
     have he := inner_frameGram x v p q r hE jv cc c' vv
     simp only [pairG, outerM, Fin.sum_univ_three, Pi.sub_apply] at he ⊢
     rw [he]
@@ -815,20 +815,17 @@ theorem k632_rupert {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       refine edgeLeaf_25346_34_2m_at05m1m_lex F 1 0 2 6 hE hF5 hF6 hF7 hF8 r0 r10 r11 r3 r4 fun o => ?_
       have h0 : LexPosL fun l => pairG (frameGram x 1 0 2 6) (Mm 0 o l) := h o
       convert h0 using 1; ext l
-      simp only [Mm, uR, wR, hYf, CoverCell.symOuter, CoverOB1.symOuter, pairG]
-      refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_; ring
+      simp only [Mm, uR, wR, hYf, CoverCell.symOuter, pairG]
     · obtain ⟨r0, r1, r3, r4⟩ := sgnR1 hE hY
       refine edgeLeaf_04625_62_5p_at05m3m1p_lex F 1 0 2 6 hE hF5 hF7 hF8 r0 r1 r3 r4 fun o => ?_
       have h0 : LexPosL fun l => pairG (frameGram x 1 0 2 6) (Mm 1 o l) := h o
       convert h0 using 1; ext l
-      simp only [Mm, uR, wR, hYf, CoverCell.symOuter, CoverOB1.symOuter, pairG]
-      refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_; ring
+      simp only [Mm, uR, wR, hYf, CoverCell.symOuter, pairG]
     · obtain ⟨r0, r1, r2, r3⟩ := sgnR2 hE hY
       refine edgeLeaf_04625_50_2m_at05p4p6m_lex F 1 0 2 6 hE hF5 hF7 hF8 r0 r1 r2 r3 fun o => ?_
       have h0 : LexPosL fun l => pairG (frameGram x 1 0 2 6) (Mm 2 o l) := h o
       convert h0 using 1; ext l
-      simp only [Mm, uR, wR, hYf, CoverCell.symOuter, CoverOB1.symOuter, pairG]
-      refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_; ring
+      simp only [Mm, uR, wR, hYf, CoverCell.symOuter, pairG]
   exact ob1_frame_cover_lex (L := fun _ => 3) (IsRupert (univ.image x)) x 1 0 2 6 hE hGo
     (ν := Empty) (fun i => i.elim) (fun i => i.elim) (ι := Fin 16) Cm hpiv
     (κ := Fin 3) (fun _ => Fin 4) Mm hleaf K632.hcert
