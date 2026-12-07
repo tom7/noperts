@@ -18,7 +18,7 @@ On the locus `S0xFac 9 s0x_S24` with `CbarIn`, Lemma M (`x 3 - x 0 = s (x 4 - x 
 Six pivot triples `P1 = (0 5 2 6)`, `P2 = (0 2 6 4)`, `T6 = (0 2 3 4)`, `T6R = (0 5 3 6)`,
 `T3 = (0 1 6 3 5)`, `T3R = (0 4 3 2 1)` are `PivValid` with existence witnesses (`core_*`), and the
 identities (Z) / (Z4) of `final_arith` contradict "all pairings <= 0".  The two sigma literals
-`v635`, `v432` are carried as hypotheses (only when `a3 < S`).  The generated certificates
+`v635`, `v432` are proved from `MA` (`v635_pos`, `v432_pos`).  The generated certificates
 (`core_*`: one `linarith` per validity literal, products of the named atoms of `MA`) come from
 exact LP searches.
 -/
@@ -190,6 +190,26 @@ structure MA (s t a4 b4 c4 a5 b5 c5 : ℝ) : Prop where
   q_PhiA : 0 ≤ (a4*b5*c4*s + a4*b5*c5*t + a4*c4*c5*s + a4*c5^2*t - a4*c5 - a5*b4*c4*s - a5*b4*c5*t - a5*c4^2*s - a5*c4*c5*t + a5*c4 + b4*c4*s + b4*c5*t - b4*c5 - b5*c4*s + b5*c4 - b5*c5*t + c4^2*s - c4*c5*s + c4*c5*t - c4 - c5^2*t + c5)
   q_PhiB : 0 ≤ (-a4*b4*b5*s - a4*b4*c5*s - a4*b5^2*t - a4*b5*c5*t + a4*b5 + a5*b4^2*s + a5*b4*b5*t + a5*b4*c4*s - a5*b4 + a5*b5*c4*t - b4^2*s + b4*b5*s - b4*b5*t - b4*c4*s + b4*c5*s - b4*c5 + b4 + b5^2*t - b5*c4*t + b5*c4 + b5*c5*t - b5)
 
+
+theorem v635_pos {s t a4 b4 c4 a5 b5 c5 : ℝ} (h : MA s t a4 b4 c4 a5 b5 c5) :
+    0 < (-b4*c5*s + b4*s + b5*c4*s + b5*t - b5) := by
+  have key : (a4*s + a5*t + b4*s + b5*t + c4*s + c5*t - s - t) * (-b4*c5*s + b4*s + b5*c4*s + b5*t - b5) =
+      (b4*s + b5*t) * (-a4*b5*s - a4*c5*s + a4*s + a5*b4*s + a5*c4*s + a5*t - a5 + b5*s + b5*t - b5 + c5*s + c5*t - c5 - s - t + 1)
+      + s * (b4*s + b5*t + c4*s + c5*t - 1) * (a4*b5 - a5*b4 - b4*c5 + b4 + b5*c4 - b5) := by ring
+  have hp := add_pos (mul_pos h.q_b3 h.q_Qd5) (mul_pos (mul_pos h.q_s h.q_S) h.q_f6)
+  by_contra hn
+  rw [not_lt] at hn
+  nlinarith [mul_nonneg h.q_Q0.le (neg_nonneg.2 hn)]
+
+theorem v432_pos {s t a4 b4 c4 a5 b5 c5 : ℝ} (h : MA s t a4 b4 c4 a5 b5 c5) :
+    0 < (-b4*c5*t + b5*c4*t + c4*s - c4 + c5*t) := by
+  have key : (a4*s + a5*t + b4*s + b5*t + c4*s + c5*t - s - t) * (-b4*c5*t + b5*c4*t + c4*s - c4 + c5*t) =
+      (c4*s + c5*t) * (a4*b5*t + a4*c5*t + a4*s - a4 - a5*b4*t - a5*c4*t + a5*t + b4*s + b4*t - b4 + c4*s + c4*t - c4 - s - t + 1)
+      + t * (b4*s + b5*t + c4*s + c5*t - 1) * (-a4*c5 + a5*c4 - b4*c5 + b5*c4 - c4 + c5) := by ring
+  have hp := add_pos (mul_pos h.q_c3 h.q_Qd4) (mul_pos (mul_pos h.q_t h.q_S) h.q_f2)
+  by_contra hn
+  rw [not_lt] at hn
+  nlinarith [mul_nonneg h.q_Q0.le (neg_nonneg.2 hn)]
 
 set_option maxHeartbeats 4000000 in
 theorem core_T6 (s t a4 b4 c4 a5 b5 c5 : ℝ) (h : MA s t a4 b4 c4 a5 b5 c5) :
@@ -568,8 +588,9 @@ theorem core_T6R (s t a4 b4 c4 a5 b5 c5 : ℝ) (h : MA s t a4 b4 c4 a5 b5 c5) :
 
 
 set_option maxHeartbeats 4000000 in
-theorem core_T3 (s t a4 b4 c4 a5 b5 c5 : ℝ) (h : MA s t a4 b4 c4 a5 b5 c5) (hv : 0 ≤ (-b4*c5*s + b4*s + b5*c4*s + b5*t - b5)) :
+theorem core_T3 (s t a4 b4 c4 a5 b5 c5 : ℝ) (h : MA s t a4 b4 c4 a5 b5 c5) :
     ∃ q0 s0, PivValid (Yp s t a4 b4 c4 a5 b5 c5) cT3 (rT3 (pa3 s t a4 a5) (pb3 s t b4 b5) (pc3 s t c4 c5)) sT3 q0 s0 := by
+  have hv := (v635_pos h).le
   refine exists_pivValid _ _ _ _ ((Yp s t a4 b4 c4 a5 b5 c5 2 - Yp s t a4 b4 c4 a5 b5 c5 0)) ((Yp s t a4 b4 c4 a5 b5 c5 2 - Yp s t a4 b4 c4 a5 b5 c5 0)) ?_ ?_
   · intro i w hw1 hw2
     rcases mzc5 i with rfl | rfl | rfl | rfl | rfl <;>
@@ -801,8 +822,9 @@ theorem core_T3 (s t a4 b4 c4 a5 b5 c5 : ℝ) (h : MA s t a4 b4 c4 a5 b5 c5) (hv
 
 
 set_option maxHeartbeats 4000000 in
-theorem core_T3R (s t a4 b4 c4 a5 b5 c5 : ℝ) (h : MA s t a4 b4 c4 a5 b5 c5) (hv : 0 ≤ (-b4*c5*t + b5*c4*t + c4*s - c4 + c5*t)) :
+theorem core_T3R (s t a4 b4 c4 a5 b5 c5 : ℝ) (h : MA s t a4 b4 c4 a5 b5 c5) :
     ∃ q0 s0, PivValid (Yp s t a4 b4 c4 a5 b5 c5) cT3R (rT3R (pa3 s t a4 a5) (pb3 s t b4 b5) (pc3 s t c4 c5)) sT3R q0 s0 := by
+  have hv := (v432_pos h).le
   refine exists_pivValid _ _ _ _ ((Yp s t a4 b4 c4 a5 b5 c5 6 - Yp s t a4 b4 c4 a5 b5 c5 0)) ((Yp s t a4 b4 c4 a5 b5 c5 4 - Yp s t a4 b4 c4 a5 b5 c5 2)) ?_ ?_
   · intro i w hw1 hw2
     rcases mzc5 i with rfl | rfl | rfl | rfl | rfl <;>
@@ -1730,13 +1752,7 @@ theorem moat_rupert {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn 
     (hb3 : 1 < frameY x 1 0 2 6 3 1) (hc3 : 1 < frameY x 1 0 2 6 3 2)
     (hmG1 : F.f 4 (x 2) < F.f 4 (x 3)) (hmG5 : F.f 2 (x 6) < F.f 2 (x 3))
     (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (hGo : ∀ a b : Fin 3, a ≠ b → frameGram x 1 0 2 6 a b ≤ 0)
-    (hv635 : frameY x 1 0 2 6 3 0 < frameY x 1 0 2 6 3 1 + frameY x 1 0 2 6 3 2 - 1 →
-      0 ≤ frameY x 1 0 2 6 5 1 * (frameY x 1 0 2 6 3 2 - 1) +
-        frameY x 1 0 2 6 3 1 * (1 - frameY x 1 0 2 6 5 2))
-    (hv432 : frameY x 1 0 2 6 3 0 < frameY x 1 0 2 6 3 1 + frameY x 1 0 2 6 3 2 - 1 →
-      0 ≤ frameY x 1 0 2 6 4 2 * (frameY x 1 0 2 6 3 1 - 1) +
-        frameY x 1 0 2 6 3 2 * (1 - frameY x 1 0 2 6 4 1)) :
+    (hGo : ∀ a b : Fin 3, a ≠ b → frameGram x 1 0 2 6 a b ≤ 0) :
     IsRupert (univ.image x) := by
   have hE := frameE_det_ne_of_fac F
   have hinj := EdgeViewLink.inj_of_fac24 F
@@ -1769,26 +1785,18 @@ theorem moat_rupert {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn 
     (nonpos (by norm_num) cP2 cP2_inj _ _ q2 s2 h2)
     (nonpos (by norm_num) cT6 cT6_inj _ _ q6 s6 h6)
     (nonpos (by norm_num) cT6R cT6R_inj _ _ q6r s6r h6r) ?_ ?_
-  · intro hlt
-    obtain ⟨q, s0, h⟩ := core_T3 s t _ _ _ _ _ _ hMA (by
-      have := hv635 (by rw [h3a, h3b, h3c]; unfold pa3 pb3 pc3 at hlt; linarith)
-      rw [h3b, h3c] at this; linarith)
+  · intro _
+    obtain ⟨q, s0, h⟩ := core_T3 s t _ _ _ _ _ _ hMA
     rw [← hYY] at h
     exact nonpos (by norm_num) cT3 cT3_inj _ _ q s0 h
-  · intro hlt
-    obtain ⟨q, s0, h⟩ := core_T3R s t _ _ _ _ _ _ hMA (by
-      have := hv432 (by rw [h3a, h3b, h3c]; unfold pa3 pb3 pc3 at hlt; linarith)
-      rw [h3b, h3c] at this; linarith)
+  · intro _
+    obtain ⟨q, s0, h⟩ := core_T3R s t _ _ _ _ _ _ hMA
     rw [← hYY] at h
     exact nonpos (by norm_num) cT3R cT3R_inj _ _ q s0 h
 
-/-- Exact sample (`s = 1`, `t = 1/2`) satisfying every polynomial hypothesis of the lemma, including
-the two sigma literals `v635`, `v432`, so that the hypotheses are not vacuous. -/
+/-- Exact sample (`s = 1`, `t = 1/2`) satisfying every polynomial hypothesis of the lemma, so that
+the hypotheses are not vacuous. -/
 example : MA 1 (1 / 2) 4 (1 / 2) 2 (7 / 2) (3 / 2) 1 := by
   constructor <;> norm_num
-
-example : (fun (s t a4 b4 c4 _a5 b5 c5 : ℝ) => 0 ≤ (-b4*c5*s + b4*s + b5*c4*s + b5*t - b5) ∧ 0 ≤ (-b4*c5*t + b5*c4*t + c4*s - c4 + c5*t))
-    1 (1 / 2) 4 (1 / 2) 2 (7 / 2) (3 / 2) 1 := by
-  norm_num
 
 end Minimality.T24.Moat
