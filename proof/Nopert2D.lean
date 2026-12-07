@@ -116,7 +116,8 @@ lemma exists_max_width (V : Finset ℝ²) (hV : V.Nonempty) :
     rfl
   -- 1. Continuity of width
   have h_proj_cont : ∀ v : ℝ², Continuous (fun θ => proj_angle θ v) := fun v =>
-    (continuous_const.mul Real.continuous_cos).sub (continuous_const.mul Real.continuous_sin)
+    (continuous_const.mul Real.continuous_cos).sub
+    (continuous_const.mul Real.continuous_sin)
   have h_cont : Continuous (width V hV) := by
     rw [h_eq]
     exact (Continuous.finset_sup'_apply hV fun v _ => h_proj_cont v).sub
@@ -164,7 +165,8 @@ lemma width_eventually_lt_of_max (V : Finset ℝ²) (hV : V.Nonempty) (θₒ : �
     have hg_le : ∀ θ, g θ ≤ D := fun θ => (hg θ ▸ h_pair_le p hp q hq θ).trans (hmax θ)
     rcases (hg_le θₒ).lt_or_eq with hlt | heq
     · have hcont : Continuous g :=
-        (continuous_const.mul Real.continuous_cos).sub (continuous_const.mul Real.continuous_sin)
+        (continuous_const.mul Real.continuous_cos).sub
+        (continuous_const.mul Real.continuous_sin)
       exact nhdsWithin_le_nhds ((hcont.tendsto θₒ).eventually (gt_mem_nhds hlt))
     · -- g peaks at θₒ, so its derivative vanishes there.
       have hderiv : HasDerivAt g (a * -Real.sin θₒ - b * Real.cos θₒ) θₒ :=
