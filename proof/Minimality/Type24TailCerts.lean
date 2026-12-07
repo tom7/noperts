@@ -165,7 +165,7 @@ private theorem face_inner_det_eq {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (Fc
   rw [← hL, ← hL, ← hL_diff, ← hL_diff, ← Fc.hN (x w) (x j1), hf1, sub_zero] at hcr
   exact hcr
 
-private theorem frameE_det_ne_of_fac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem frameE_det_ne_of_fac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     (frameE x 1 0 2 6).det ≠ 0 := by
   have T := type24OfFac F
   have hdet : (frameE x 1 0 2 6).det = det24 x := by
@@ -175,33 +175,33 @@ private theorem frameE_det_ne_of_fac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     ring
   rw [hdet]; exact T.det_ne
 
-private theorem inv_mulVec_cancel' {E : Matrix (Fin 3) (Fin 3) ℝ} (hE : E.det ≠ 0) (v : Fin 3 → ℝ) :
+theorem inv_mulVec_cancel' {E : Matrix (Fin 3) (Fin 3) ℝ} (hE : E.det ≠ 0) (v : Fin 3 → ℝ) :
     Matrix.mulVec E⁻¹ (Matrix.mulVec E v) = v := by
   rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul E (isUnit_iff_ne_zero.mpr hE), Matrix.one_mulVec]
 
-private theorem frameY_0 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) :
+theorem frameY_0 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) :
     frameY x 1 0 2 6 0 = ![1, 0, 0] := by
   have he : Matrix.mulVec (frameE x 1 0 2 6) ![1, 0, 0] = WithLp.ofLp (x 0 - x 1) := by
     ext c; simp [frameE, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
   rw [frameY, ← he, inv_mulVec_cancel' hE]
 
-private theorem frameY_1 {x : Fin 7 → ℝ³} : frameY x 1 0 2 6 1 = ![0, 0, 0] := by
+theorem frameY_1 {x : Fin 7 → ℝ³} : frameY x 1 0 2 6 1 = ![0, 0, 0] := by
   ext c; rcases (by omega : c = 0 ∨ c = 1 ∨ c = 2) with rfl | rfl | rfl <;>
     simp [frameY, Matrix.mulVec_zero]
 
-private theorem frameY_2 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) :
+theorem frameY_2 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) :
     frameY x 1 0 2 6 2 = ![0, 1, 0] := by
   have he : Matrix.mulVec (frameE x 1 0 2 6) ![0, 1, 0] = WithLp.ofLp (x 2 - x 1) := by
     ext c; simp [frameE, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
   rw [frameY, ← he, inv_mulVec_cancel' hE]
 
-private theorem frameY_6 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) :
+theorem frameY_6 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) :
     frameY x 1 0 2 6 6 = ![0, 0, 1] := by
   have he : Matrix.mulVec (frameE x 1 0 2 6) ![0, 0, 1] = WithLp.ofLp (x 6 - x 1) := by
     ext c; simp [frameE, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
   rw [frameY, ← he, inv_mulVec_cancel' hE]
 
-private theorem frameY_eq_obl {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (v : Fin 7) :
+theorem frameY_eq_obl {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (v : Fin 7) :
     frameY x 1 0 2 6 v = ![oblX0 x v, oblX2 x v, oblX6 x v] := by
   have T_rep : x v - x 1 = emb (frameE x 1 0 2 6) ![oblX0 x v, oblX2 x v, oblX6 x v] := by
     have hdet : det24 x ≠ 0 := by
@@ -321,7 +321,7 @@ private theorem det_346_0_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC
   rw [hdet]
   exact mul_pos ht (det_AB_x0_pos F hC)
 
-private theorem det_346_w_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+theorem det_346_w_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     {s t : ℝ} (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (w : Fin 7) (hw : w ∉ s0x_S24 8) :
     let Y := frameY x 1 0 2 6
@@ -347,7 +347,7 @@ theorem dr240_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
       Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
   rw [heq]; exact h2
 
-private theorem det_046_w_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+theorem det_046_w_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (w : Fin 7) (hw : w ∉ s0x_S24 4) :
     let Y := frameY x 1 0 2 6
     (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y w - Y 0]).det < 0 := by
@@ -372,7 +372,7 @@ theorem ds240_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     ds240 (frameY x 1 0 2 6) < 0 :=
   det_046_w_neg F 5 (by decide)
 
-private theorem det_236_w_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+theorem det_236_w_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (w : Fin 7) (hw : w ∉ ({2, 3, 6} : Finset (Fin 7))) :
     let Y := frameY x 1 0 2 6
     0 < (Matrix.of ![Y 2 - Y 6, Y 3 - Y 6, Y w - Y 6]).det := by
@@ -404,7 +404,7 @@ theorem dr418_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
       Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
   rw [heq]; exact h5
 
-private theorem det_025_w_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+theorem det_025_w_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (w : Fin 7) (hw : w ∉ s0x_S24 2) :
     let Y := frameY x 1 0 2 6
     (Matrix.of ![Y 5 - Y 2, Y 0 - Y 2, Y w - Y 2]).det < 0 := by
