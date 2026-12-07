@@ -500,7 +500,7 @@ private theorem zc5' (i : ZMod 5) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 
     first | exact Or.inl rfl | exact Or.inr (Or.inl rfl) | exact Or.inr (Or.inr (Or.inl rfl)) |
       exact Or.inr (Or.inr (Or.inr (Or.inl rfl))) | exact Or.inr (Or.inr (Or.inr (Or.inr rfl)))
 
-private theorem det_235_6_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem det_235_6_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     let Y := frameY x 1 0 2 6
     0 < (Matrix.of ![Y 5 - Y 2, Y 3 - Y 2, Y 6 - Y 2]).det := by
   intro Y
