@@ -1,7 +1,7 @@
 name = "noperts"
 defaultTargets = ["Noperts", "SeptopertClassic", "SeptopertM18", "ChippedM18", "Minimality", "ProofOfMainTheorem",
   "MinimalityExtra", "ProofOfMinimalityExtra",
-  "Nopert2D",
+  "Nopert2D", "Nopert4D",
   "DeltoidalHexecontahedron", "PentagonalHexecontahedron", "SnubDodecahedron", "SnubCube", "Nopert231",
   "constructSeptopertClassic", "checkSeptopertClassicCap", "constructSeptopertM18", "checkSeptopertM18Cap", "checkSeptopertM18Arc", "constructChippedM18", "checkChippedM18Cap", "checkChippedM18Arc", "checkSeptopertM12Arc", "checkSeptopertM12Axis", "checkSeptopertM12PCap", "constructSeptopertM12", "checkSeptopertArc", "checkSeptopertAxis", "checkSeptopertPCap", "constructSeptopert", "constructDeltoidalHexecontahedron",
   "constructPentagonalHexecontahedron", "constructSnubDodecahedron", "constructSnubCube",
@@ -95,6 +95,10 @@ globs = ["ProofOfMinimalityExtra"]
 [[lean_lib]]
 name = "Nopert2D"
 globs = ["Nopert2D"]
+
+[[lean_lib]]
+name = "Nopert4D"
+globs = ["NopertND", "Nopert4D"]
 
 [[lean_lib]]
 name = "Tests"
