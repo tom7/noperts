@@ -26,7 +26,7 @@ vertex `3`), `ULink3 := {1, 2, 4, 5}` (facet `0 = {0, 1, 2}` is not needed for `
 
 namespace Minimality.TailEVT
 
-open scoped RealInnerProductSpace
+open scoped RealInnerProductSpace Topology
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
 
 /-! ### Part 1: `T36` and `T32` -/
@@ -133,6 +133,94 @@ theorem isRupert_tail_T32 {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
     · exact absurd rfl h7
     · exact dn_of_mem_not_mem F 8 (by decide) (by decide)
 
+/-- Rim `0 1 2 3 4`: valid `S0xCycUD` rim for edge `p = 6, J = 3` (`u₀ = x 3 - x 6`). -/
+def c63 : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
+
+/-- Up facets for `c63`: `{0, 3, 6}` (facets `3` and `6` face up automatically at `x 3 - x 6`). -/
+def U63 : Finset (Fin 9) := {0, 3, 6}
+
+/-- Down facets for `c63`: `{1, 4, 5, 7, 8}` (`7, 8` are `F₁, F₂`; `1, 4, 5` face down automatically). -/
+def Dn63 : Finset (Fin 9) := {1, 4, 5, 7, 8}
+
+theorem cyc_c63 : S0xCycUD T24.SAT.s0x_S24 c63 U63 Dn63 := by decide
+theorem inj_c63 : Function.Injective c63 := by decide
+
+/-- **`T63`**: `p = 6`, `J = 3` (`u₀ = x 3 - x 6`), `F₁ = 7`, `F₂ = 8`, `v₁ = 4`, `v₂ = 2`,
+rim `c63 = ![0, 1, 2, 3, 4]`, pair `(3, 2)` (`z4, z0, z1 < z2 < z3`), needing only
+`hA : 0 < ⟪F.N 0, x 3 - x 6⟫`. -/
+theorem isRupert_tail_T63 {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
+    (hA : 0 < ⟪F.N 0, x 3 - x 6⟫)
+    (hpp : ParPairAt (fun i => x (c63 i)) (x 3 - x 6) 3 2)
+    (hz3 : ⟪x 2, x 3 - x 6⟫ < ⟪x 3, x 3 - x 6⟫)
+    (hz4 : ⟪x 4, x 3 - x 6⟫ < ⟪x 2, x 3 - x 6⟫)
+    (hz0 : ⟪x 0, x 3 - x 6⟫ < ⟪x 2, x 3 - x 6⟫)
+    (hz1 : ⟪x 1, x 3 - x 6⟫ < ⟪x 2, x 3 - x 6⟫) :
+    IsRupert (univ.image x) := by
+  have hz : DepthSepZ (fun i => ⟪x (c63 i), x 3 - x 6⟫) 3 2 := by
+    left
+    have hval : ((3 - 2 : ZMod 5).val) = 1 := by decide
+    rw [hval]
+    refine ⟨fun s hs0 hs1 => ?_, fun s hs1 hs5 => ?_⟩
+    · interval_cases s <;> push_cast
+      · simpa only [show c63 (2 + 1) = 3 by decide, show c63 2 = 2 by decide] using hz3
+    · interval_cases s <;> push_cast
+      · simpa only [show c63 (2 + 2) = 4 by decide, show c63 2 = 2 by decide] using hz4
+      · simpa only [show c63 (2 + 3) = 0 by decide, show c63 2 = 2 by decide] using hz0
+      · simpa only [show c63 (2 + 4) = 1 by decide, show c63 2 = 2 by decide] using hz1
+  refine isRupert_edgeView_link_torque F (EdgeViewLink.inj_of_fac24 F) (by norm_num)
+    inj_c63 cyc_c63 (F₁ := 7) (F₂ := 8) (p := 6) (J := 3) (v₁ := 4) (v₂ := 2)
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (fun t ht => ?_) (fun t ht h7 h8 => ?_) hpp hz
+  · simp only [U63, Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl | rfl
+    · exact hA
+    · exact up_of_mem_not_mem F 3 (by decide) (by decide)
+    · exact up_of_mem_not_mem F 6 (by decide) (by decide)
+  · simp only [Dn63, Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl | rfl | rfl | rfl
+    · exact dn_of_mem_not_mem F 1 (by decide) (by decide)
+    · exact dn_of_mem_not_mem F 4 (by decide) (by decide)
+    · exact dn_of_mem_not_mem F 5 (by decide) (by decide)
+    · exact absurd rfl h7
+    · exact absurd rfl h8
+
+/-- **`T32` tilt form**: same data as `isRupert_tail_T32`, using `isRupert_edgeView_link_torque_tilt`
+with `DepthSepZ` holding eventually along `x 2 - x 3 + ε • (l • (x 6 - x 3) + (x 0 - x 3))` (`0 < l`)
+and `hW` nonzero on `u₀` or the tilt. -/
+theorem isRupert_tail_T32_tilt {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
+    (hB : 0 < ⟪F.N 1, x 2 - x 3⟫)
+    (hE : 0 < ⟪F.N 4, x 2 - x 3⟫)
+    {l : ℝ} (hl : 0 < l)
+    (hpp : ParPairAt (fun i => x (cLink3 i)) (x 2 - x 3) 3 2)
+    (hz : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
+      DepthSepZ (fun i => ⟪x (cLink3 i), x 2 - x 3 + ε • (l • (x 6 - x 3) + (x 0 - x 3))⟫) 3 2)
+    (hW : ⟪Wv (x (cLink3 (3 + 1)) - x (cLink3 3)) (x (cLink3 2) - x (cLink3 3)), x 2 - x 3⟫ ≠ 0 ∨
+      ⟪Wv (x (cLink3 (3 + 1)) - x (cLink3 3)) (x (cLink3 2) - x (cLink3 3)),
+        l • (x 6 - x 3) + (x 0 - x 3)⟫ ≠ 0) :
+    IsRupert (univ.image x) := by
+  have hpp_ev : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
+      ParPairAt (fun i => x (cLink3 i)) (x 2 - x 3 + ε • (l • (x 6 - x 3) + (x 0 - x 3))) 3 2 :=
+    FaceCircle.ev_parPairAt _ hpp
+  have hds : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
+      DepthSepAt (fun i => x (cLink3 i)) (x 2 - x 3 + ε • (l • (x 6 - x 3) + (x 0 - x 3))) 3 2 :=
+    hpp_ev.and hz |>.mono fun _ ⟨h1, h2⟩ => depthSepAt_of h1 h2
+  refine isRupert_edgeView_link_torque_tilt F (EdgeViewLink.inj_of_fac24 F) (by norm_num)
+    inj_cLink3 cyc_cLink3 (F₁ := 6) (F₂ := 7) (p := 3) (J := 2) (v₁ := 6) (v₂ := 0)
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) hl
+    (fun t ht => ?_) (fun t ht h6 h7 => ?_) hds hW
+  · simp only [ULink3, Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl | rfl | rfl
+    · exact Or.inl hB
+    · exact Or.inl (up_of_mem_not_mem F 2 (by decide) (by decide))
+    · exact Or.inl hE
+    · exact Or.inl (up_of_mem_not_mem F 5 (by decide) (by decide))
+  · simp only [DLink3, Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl | rfl | rfl
+    · exact Or.inl (dn_of_mem_not_mem F 3 (by decide) (by decide))
+    · exact absurd rfl h6
+    · exact absurd rfl h7
+    · exact Or.inl (dn_of_mem_not_mem F 8 (by decide) (by decide))
+
 /-! ### Part 2: EV-Tilt / Rim View with a Middle (`EdgeMiddle`, no `NoHDNRim`) -/
 
 /-- **Theorem 8.9 with a depth-separated `K_v` and the torque hypothesis** (no
@@ -212,3 +300,6 @@ end Minimality.TailEVT
 #print axioms Minimality.TailEVT.isRupert_tail_T32
 #print axioms Minimality.TailEVT.isRupert_of_edgeChords_depthSeparated_torque
 #print axioms Minimality.TailEVT.isRupert_of_edgeView_depthSeparated_rim_torque
+#print axioms Minimality.TailEVT.cyc_c63
+#print axioms Minimality.TailEVT.isRupert_tail_T63
+#print axioms Minimality.TailEVT.isRupert_tail_T32_tilt
