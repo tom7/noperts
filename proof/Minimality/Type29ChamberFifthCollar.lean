@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type29ChamberFifthRay
 public import Minimality.SixClass
+public import Minimality.GenericCollar
 
 @[expose] public section
 
@@ -55,39 +56,18 @@ vertex in a uniform neighborhood of the whole base hull. -/
 theorem fifthEdge_base_cap_collar (N : NF29 x) :
     ∃ ε > 0, ∀ y : ℝ³, (∃ p ∈ fifthEdgeBaseHull x, dist y p < ε) →
       IsRupertPair (convexHull ℝ (Set.range (Function.update x 6 y))) (fifthEdgeBaseHull x) := by
-  obtain ⟨R, hR, off, Q, hQ, h⟩ := fifthEdgeBaseHull_rupert N
-  let f := full_transform_affine off ⟨R, hR⟩
-  let g := proj_xy_rotation_is_affine ⟨Q, hQ⟩
-  let U := interior (g '' fifthEdgeBaseHull x)
-  rw [proj_xy_eq_proj_xyL] at h
-  change closure (f '' fifthEdgeBaseHull x) ⊆ U at h
-  have hbase : fifthEdgeBaseHull x ⊆ f ⁻¹' U := fun p hp => h (subset_closure ⟨p, hp, rfl⟩)
   have hcompact : IsCompact (fifthEdgeBaseHull x) :=
     ((Set.toFinite {i : Fin 7 | i ≠ 6}).image x).isCompact_convexHull (𝕜 := ℝ)
-  have hOpen : IsOpen (f ⁻¹' U) := isOpen_interior.preimage f.continuous_of_finiteDimensional
-  obtain ⟨ε, hε, hthick⟩ := hcompact.exists_cthickening_subset_open hOpen hbase
-  refine ⟨ε, hε, fun y ⟨p, hp, hyp⟩ => ?_⟩
-  have hy : y ∈ f ⁻¹' U :=
-    hthick (Metric.closedBall_subset_cthickening hp ε (Metric.mem_closedBall.mpr hyp.le))
-  let V := Set.range (Function.update x 6 y)
-  have hconv : Convex ℝ (f ⁻¹' U) :=
-    (((convex_convexHull ℝ _).affine_image g).interior).affine_preimage f
-  have hsub : convexHull ℝ V ⊆ f ⁻¹' U := by
-    apply convexHull_min ?_ hconv
-    rintro _ ⟨i, rfl⟩
-    by_cases hi : i = 6
-    · subst i
-      rw [Function.update_self]
-      exact hy
-    · rw [Function.update_of_ne hi]
-      exact hbase (subset_convexHull ℝ _ ⟨i, hi, rfl⟩)
-  refine ⟨R, hR, off, Q, hQ, ?_⟩
-  rw [proj_xy_eq_proj_xyL]
-  change closure (f '' convexHull ℝ V) ⊆ U
-  have hclosed : IsClosed (f '' convexHull ℝ V) :=
-    ((Set.finite_range _).isCompact_convexHull (𝕜 := ℝ)).image f.continuous_of_finiteDimensional |>.isClosed
-  rw [hclosed.closure_eq]
-  exact fun _ ⟨p, hp, hfp⟩ => hfp ▸ hsub hp
+  obtain ⟨ε, hε, hcol⟩ := Minimality.GenericCollar.exists_collar_convexHull hcompact
+    (convex_convexHull ℝ _) (fifthEdgeBaseHull_rupert N)
+  refine ⟨ε, hε, fun y hy => hcol _ ?_⟩
+  rintro _ ⟨i, rfl⟩
+  by_cases hi : i = 6
+  · subst i
+    rw [Function.update_self]
+    exact hy
+  · rw [Function.update_of_ne hi]
+    exact ⟨x i, subset_convexHull ℝ _ ⟨i, hi, rfl⟩, by simpa using hε⟩
 
 /-- The capped hull's inner shadow fits into a shadow of just the
 six fixed vertices. -/

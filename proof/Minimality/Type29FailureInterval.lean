@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29GramCutoff
+public import Minimality.GenericGramSweep
 
 @[expose] public section
 
@@ -8,62 +9,12 @@ set_option autoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset
+open Minimality.GenericGramSweep
 open Minimality.GenQuad Minimality.H21 Minimality.H29K1 Minimality.H29S
 
 namespace Minimality.H29
 
-section AffineCone
-
-variable {ι : Type*} [Fintype ι]
-
-/-- Tightest lower bound from the positive-slope rows, clipped against the floor. -/
-noncomputable def affineConeLower (floor : ℝ) (slope offset : ι → ℝ) : ℝ := by
-  classical
-  let roots := (univ.filter fun i => 0 < slope i).image fun i => -offset i / slope i
-  exact (insert floor roots).max' ⟨floor, mem_insert_self _ _⟩
-
-/-- Tightest upper bound from the negative-slope rows, clipped against the cutoff. -/
-noncomputable def affineConeUpper (cutoff : ℝ) (slope offset : ι → ℝ) : ℝ := by
-  classical
-  let roots := (univ.filter fun i => slope i < 0).image fun i => -offset i / slope i
-  exact (insert cutoff roots).min' ⟨cutoff, mem_insert_self _ _⟩
-
-/-- The affine weak-failure cone clipped to a metric slice is one closed interval with a
-constant-row guard. The outer floor remains strict, while cone endpoint ties are retained. -/
-theorem affineCone_iff (floor cutoff t : ℝ) (slope offset : ι → ℝ) :
-    (floor < t ∧ t ≤ cutoff ∧ ∀ i, 0 ≤ slope i * t + offset i) ↔
-      (floor < t ∧ affineConeLower floor slope offset ≤ t ∧
-        t ≤ affineConeUpper cutoff slope offset ∧ ∀ i, slope i = 0 → 0 ≤ offset i) := by
-  classical
-  constructor
-  · rintro ⟨hft, htc, hr⟩
-    refine ⟨hft, ?_, ?_, fun i hi => by simpa [hi] using hr i⟩
-    · unfold affineConeLower
-      apply max'_le
-      intro r hm
-      rcases mem_insert.mp hm with rfl | hm
-      · exact hft.le
-      · obtain ⟨i, hi, rfl⟩ := mem_image.mp hm
-        exact (div_le_iff₀ (mem_filter.mp hi).2).2 (by linarith [hr i])
-    · unfold affineConeUpper
-      apply le_min'
-      intro r hm
-      rcases mem_insert.mp hm with rfl | hm
-      · exact htc
-      · obtain ⟨i, hi, rfl⟩ := mem_image.mp hm
-        exact (le_div_iff_of_neg (mem_filter.mp hi).2).2 (by linarith [hr i])
-  · rintro ⟨hft, hl, hu, h0⟩
-    refine ⟨hft, hu.trans (min'_le _ _ (mem_insert_self _ _)), fun i => ?_⟩
-    rcases lt_trichotomy (slope i) 0 with hn | he | hp
-    · have hi : t ≤ -offset i / slope i := hu.trans (min'_le _ _ (mem_insert_of_mem
-        (mem_image_of_mem _ (mem_filter.mpr ⟨mem_univ i, hn⟩))))
-      linarith [(le_div_iff_of_neg hn).1 hi]
-    · simpa [he] using h0 i he
-    · have hi : -offset i / slope i ≤ t := (le_max' _ _ (mem_insert_of_mem
-        (mem_image_of_mem _ (mem_filter.mpr ⟨mem_univ i, hp⟩)))).trans hl
-      linarith [(div_le_iff₀ hp).1 hi]
-
-end AffineCone
+export Minimality.GenericGramSweep (affineConeLower affineConeUpper affineCone_iff)
 
 variable {x : Fin 7 → ℝ³}
 
