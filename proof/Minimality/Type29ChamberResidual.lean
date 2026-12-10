@@ -5390,6 +5390,96 @@ theorem saturation_projected_coupling_iff (a b h s t l r d e W : ℝ)
       nlinarith only [mul_lt_mul_of_pos_left ((lt_div_iff₀ hs').mp hds) (neg_pos.mpr hWneg)]
     exact ⟨U, he0.trans_lt (lt_min h01 h51), hLU.mpr hcut.le, le_rfl⟩
 
+/-- The depth endpoints and the Schur floor are displacements from the
+same affine section. The unused coupling bounds all three displacements. -/
+theorem saturation_length_section (a b h s t l r d e W : ℝ)
+    (hK : t*(h-1)+NF29.P0_sp a b h s t ≠ 0)
+    (hp : NF29.P0_sp a b h s t ≠ 0)
+    (hpt : t-NF29.P0_sp a b h s t ≠ 0)
+    (hKd : (t*(h-1)+NF29.P0_sp a b h s t)*d = (1-t)*(-a)-s*b)
+    (hr : (t*(h-1)+NF29.P0_sp a b h s t)*(r-l) = l*b)
+    (hW : W = -d+r*e) :
+    let p := NF29.P0_sp a b h s t
+    let D := NF29.D035_sp a b h s t
+    let S := s+t-1
+    let K := t*(h-1)+p
+    let δ := (s*b-t*a)*(-W)/K-e
+    W^2+l*e^2 = (-W)*d-l*e*δ ∧
+    (S*(h-1)*e-D*W)/p = (-W)*d-(S*(h-1)/p)*δ ∧
+    (-S*h*e+(D-s)*W)/(t-p) = (-W)*d+(S*h/(t-p))*δ := by
+  intro p D S K δ
+  let F := s*b-t*a
+  let X := (1-t)*(-a)-s*b
+  change K ≠ 0 at hK
+  change p ≠ 0 at hp
+  change t-p ≠ 0 at hpt
+  change K*d = X at hKd
+  change K*(r-l) = l*b at hr
+  have hF : F = K+b := by dsimp [F,K,p,NF29.P0_sp]; ring
+  have hr' : K*r = l*F := by rw [hF]; linear_combination hr
+  have hδ : K*(δ+e) = F*(-W) := by
+    dsimp only [δ,F]
+    field_simp [hK]; ring
+  have hid : (s-D)*K-S*h*F = (t-p)*X := by
+    dsimp [S,D,K,F,X,p,NF29.D035_sp,NF29.P0_sp]
+    ring
+  have hid' : D*K+S*(h-1)*F = p*X := by
+    dsimp [S,D,K,F,X,p,NF29.D035_sp,NF29.P0_sp]
+    ring
+  refine ⟨?_,?_,?_⟩
+  · apply mul_left_cancel₀ hK
+    linear_combination l*e*hδ+W*e*hr'+K*W*hW
+  · apply (div_eq_iff hp).2
+    have hm : S*(h-1)/p*p = S*(h-1) := div_mul_cancel₀ _ hp
+    rw [sub_mul ((-W)*d) ((S*(h-1)/p)*δ) p, mul_right_comm (S*(h-1)/p) δ p, hm]
+    apply mul_left_cancel₀ hK
+    linear_combination S*(h-1)*hδ-W*hid'+W*p*hKd
+  · apply (div_eq_iff hpt).2
+    have hm : S*h/(t-p)*(t-p) = S*h := div_mul_cancel₀ _ hpt
+    rw [add_mul, mul_right_comm (S*h/(t-p)) δ (t-p), hm]
+    apply mul_left_cancel₀ hK
+    linear_combination -S*h*hδ-W*hid+W*(t-p)*hKd
+
+/-- The two endpoint selectors are independent scalar comparisons. Ties
+choose the Schur floor on the lower side and the 51 line on the upper side. -/
+theorem saturation_joint_endpoint_choices (a b h s t l r d e W : ℝ)
+    (hK : 0 < t*(h-1)+NF29.P0_sp a b h s t)
+    (hp : 0 < NF29.P0_sp a b h s t)
+    (hpt : NF29.P0_sp a b h s t < t)
+    (hst : 1 < s+t) (hs : s < 1)
+    (hKd : (t*(h-1)+NF29.P0_sp a b h s t)*d = (1-t)*(-a)-s*b)
+    (hr : (t*(h-1)+NF29.P0_sp a b h s t)*(r-l) = l*b)
+    (hW : W = -d+r*e)
+    (hcut : (t*(h-1)+NF29.P0_sp a b h s t)*e < (s*b-t*a)*(-W)) :
+    let p := NF29.P0_sp a b h s t
+    let D := NF29.D035_sp a b h s t
+    let S := s+t-1
+    let floor := W^2+l*e^2
+    let lower := (S*(h-1)*e-D*W)/p
+    let u01 := (-S*h*e+(D-s)*W)/(t-p)
+    let u51 := -s*W/(1-s)
+    (max floor lower, min u01 u51) =
+      (if l*e ≤ S*(h-1)/p then floor else lower,
+       if (1-s)*h*e ≤ (a+s*h)*W then u51 else u01) := by
+  intro p D S floor lower u01 u51
+  let δ := (s*b-t*a)*(-W)/(t*(h-1)+p)-e
+  have hd : 0 < δ := sub_pos.mpr ((lt_div_iff₀ hK).2 (by simpa only [mul_comm] using hcut))
+  obtain ⟨hf,hl,_⟩ := saturation_length_section a b h s t l r d e W hK.ne' hp.ne'
+    (sub_pos.mpr hpt).ne' hKd hr hW
+  change floor = (-W)*d-l*e*δ at hf
+  change lower = (-W)*d-(S*(h-1)/p)*δ at hl
+  have hlow : lower ≤ floor ↔ l*e ≤ S*(h-1)/p := by
+    rw [hf,hl, sub_le_sub_iff_left, mul_le_mul_iff_of_pos_right hd]
+  have hu : u51 ≤ u01 ↔ (1-s)*h*e ≤ (a+s*h)*W :=
+    saturation_upper_51_le_upper_01_iff a b h s t e W hst hs hpt
+  congr 1
+  · split_ifs with h
+    · exact max_eq_left (hlow.mpr h)
+    · exact max_eq_right (le_of_not_ge (mt hlow.mp h))
+  · split_ifs with h
+    · exact min_eq_right (hu.mpr h)
+    · exact min_eq_left (le_of_not_ge (mt hu.mp h))
+
 /-- The normalized fifth-edge length lies between the strict
 positive-definite parabola and the fifth-edge depth line. -/
 def SaturationCovectorMetricDomain (N : NF29 x) : Prop :=
@@ -5655,9 +5745,10 @@ def SaturationRayBand (N : NF29 x) (cycle : ZMod 5 → Fin 7)
       saturationRayDepth N e W C q (a (if front = 0 then 0 else 2)) <
         saturationRayDepth N e W C q (a (if back = 0 then 1 else 3))
 
-/-- The full fifth-diagonal interval at the actual coupling, with the
-joint weak 0153 comparisons imposed at both ends. -/
-noncomputable def saturationJointInterval (N : NF29 x) (e : ℝ) : ℝ × ℝ :=
+/-- The full fifth-diagonal interval at the actual coupling. The
+active lower and upper endpoints each have a scalar selector. -/
+noncomputable def saturationJointInterval (N : NF29 x) (e : ℝ) : ℝ × ℝ := by
+  classical
   let l := fourth0143LowerSlope N
   let r := fourth0143UpperSlope N
   let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
@@ -5665,8 +5756,17 @@ noncomputable def saturationJointInterval (N : NF29 x) (e : ℝ) : ℝ × ℝ :=
   let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
   let S := N.s+N.t-1
   let W := -d+r*e
-  (max (W^2+l*e^2) ((S*(N.h0-1)*e-D*W)/p),
-    min ((-S*N.h0*e+(D-N.s)*W)/(N.t-p)) (-N.s*W/(1-N.s)))
+  exact (if l*e ≤ S*(N.h0-1)/p then W^2+l*e^2 else (S*(N.h0-1)*e-D*W)/p,
+    if (1-N.s)*N.h0*e ≤ (N.a0+N.s*N.h0)*W then -N.s*W/(1-N.s)
+      else (-S*N.h0*e+(D-N.s)*W)/(N.t-p))
+
+/-- The affine midpoint between the common section and the 51 line.
+A certificate at this cut can be checked using two fixed-ray bands. -/
+noncomputable def saturationJointCut (N : NF29 x) (e : ℝ) : ℝ :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let W := -d+fourth0143UpperSlope N*e
+  ((-W)*d-N.s*W/(1-N.s))/2
 
 def SaturationRayMenu (N : NF29 x) (e W lo hi : ℝ) : Prop :=
   SaturationRayBand N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} e W lo hi ∨
@@ -5682,6 +5782,17 @@ def ChamberSaturationRayCover (N : NF29 x) : Prop :=
   let I := saturationJointInterval N e
   SaturationRayMenu N e W I.1 I.2 ∨
     ∃ cut, SaturationRayMenu N e W I.1 cut ∧ SaturationRayMenu N e W cut I.2
+
+theorem ChamberSaturationRayCover.of_jointCut (N : NF29 x)
+    (h : let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+      let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+      let W := -d+fourth0143UpperSlope N*e
+      let I := saturationJointInterval N e
+      let cut := max I.1 (min I.2 (saturationJointCut N e))
+      SaturationRayMenu N e W I.1 cut ∧ SaturationRayMenu N e W cut I.2) :
+    ChamberSaturationRayCover N := by
+  exact Or.inr ⟨_,h⟩
 
 open Chamber234Cert in
 private theorem Chamber29Remaining.rupert_of_saturationRay (N : NF29 x)
@@ -5800,7 +5911,19 @@ theorem Chamber29Remaining.rupert_of_saturationRayCover (N : NF29 x)
   let I := saturationJointInterval N e
   let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
   have hm := h.saturationCovector_metric_domain N hc hs hp hf he
-  have hC : C ∈ Set.Icc I.1 I.2 := ⟨max_le hm.2.1.le hm.2.2.2.2.2.1,hm.2.2.2.2.2.2⟩
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hp0 : 0 < p := fourth0143_P0_pos N h.1.2.1
+  have hK : 0 < N.t*(N.h0-1)+p :=
+    add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20))) hp0
+  have hKd : (N.t*(N.h0-1)+p)*d = (1-N.t)*(-N.a0)-N.s*N.b0 := by
+    dsimp only [d]
+    field_simp [hK.ne']
+  have hI := saturation_joint_endpoint_choices N.a0 N.b0 N.h0 N.s N.t
+    (fourth0143LowerSlope N) (fourth0143UpperSlope N) d e W hK hp0 hp N.hst hs hKd he rfl
+    hm.2.2.2.2.1
+  have hC : C ∈ Set.Icc I.1 I.2 := by
+    rw [← show _ = I from hI]
+    exact ⟨max_le hm.2.1.le hm.2.2.2.2.2.1,hm.2.2.2.2.2.2⟩
   have pass (lo hi : ℝ) (hmem : C ∈ Set.Icc lo hi) (hg : SaturationRayMenu N e W lo hi) :
       IsRupert (univ.image x) := by
     rcases hg with ha | hb
