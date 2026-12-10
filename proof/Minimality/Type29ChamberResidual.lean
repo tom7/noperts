@@ -6548,6 +6548,171 @@ theorem ChamberSaturationPlaneCover.of_fifthEdge (N : NF29 x) (lower upper : Fin
       saturationPlane_fifthEdge N lower false hp0 hp hh hb hr hd hlo0 hlo2 hsigns.2.1⟩)
     (Or.inl ⟨hu05,hu14,saturationPlane_fifthEdge N upper true hp0 hp hh hb hr hd hhi0 hhi2 hsigns.2.2⟩)
 
+/-- The three linear tests for one endpoint comparison: the sign of the
+length multiplier and the two endpoint values. -/
+noncomputable def saturationEndpointValues (N : NF29 x) (upper : Bool)
+    (a : Fin 3 → ℝ) (j : Fin 8) : Fin 3 → ℝ :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let F := N.s*N.b0-N.t*N.a0
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let E := F*d/(K+fourth0143UpperSlope N*F)
+  let row := saturationPlaneRows N upper j
+  let u := a 2/row 2
+  ![u,a 0-u*row 0,a 0-u*row 0+(a 1-u*row 1)*E]
+
+private theorem saturationEndpointValues_sound (N : NF29 x) (upper : Bool)
+    (a : Fin 3 → ℝ) (j : Fin 8) (hn : saturationPlaneRows N upper j 2 ≠ 0)
+    (h0 : 0 < saturationEndpointValues N upper a j 0)
+    (h1 : 0 < saturationEndpointValues N upper a j 1)
+    (h2 : 0 < saturationEndpointValues N upper a j 2) :
+    SaturationPlaneEndpointPositive N upper a j := ⟨hn,h0.le,h1,h2⟩
+
+def saturationRayUp (upper : Bool) : Finset (Fin 9) :=
+  if upper then {0,2,3,4,6,7,8} else {2,3,6,7,8}
+
+noncomputable def saturationRayUpper05Line (N : NF29 x) : Fin 8 := by
+  classical
+  exact if N.s+N.t-1 ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t then 7 else 6
+
+open Chamber234Cert in
+/-- Signed facings, ray coefficient bounds, and depth endpoint tests
+for the normalized ray on one side of the saturation cut. -/
+noncomputable def saturationRayLinearValue (N : NF29 x) (upper : Bool)
+    (q : Fin 3 → ℝ) : Fin 9 ⊕ Fin 9 → ℝ :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let F := N.s*N.b0-N.t*N.a0
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let M := (d+N.s/(1-N.s))/2
+  Sum.elim (fun i =>
+    (if i ∈ saturationRayUp upper then 1 else -1) *
+      ⟪(s0x_fac29 N.facets).N i,chamberCornerVector x q⟫)
+    (if upper then
+      let a := saturationEndpointValues N true (saturationPlaneComparison N q 0 5) (saturationRayUpper05Line N)
+      let b := saturationEndpointValues N true (saturationPlaneComparison N q 1 4) 7
+      ![q 0,-q 2,q 1-M*q 2,a 0,a 1,a 2,b 0,b 1,b 2]
+     else
+      let a := saturationEndpointValues N false (saturationPlaneComparison N q 2 4) 3
+      ![q 0,-q 2,d*q 2-q 1,M*q 2-q 1-F*q 0/K,a 0,a 1,a 2,1,1])
+
+open Chamber234Cert in
+private theorem saturationEndpointValues_rayAffine (N : NF29 x) (upper : Bool)
+    (i j : Fin 7) (k : Fin 8) (z : Fin 3) (u v : ℝ) :
+    let f := fun a b => saturationEndpointValues N upper
+      (saturationPlaneComparison N ![a,-1,b] i j) k z
+    f u v = f 0 0+u*(f 1 0-f 0 0)+v*(f 0 1-f 0 0) := by
+  fin_cases z <;> norm_num [saturationEndpointValues,saturationPlaneComparison,
+    saturationRayDepth,Matrix.cons_val] <;> ring
+
+open Chamber234Cert in
+private theorem saturationRayLinearValue_affine (N : NF29 x) (upper : Bool)
+    (i : Fin 9 ⊕ Fin 9) (u v : ℝ) :
+    let f := fun a b => saturationRayLinearValue N upper ![a,-1,b] i
+    f u v = f 0 0+u*(f 1 0-f 0 0)+v*(f 0 1-f 0 0) := by
+  rcases i with i | i
+  · simp only [saturationRayLinearValue,Sum.elim_inl,chamberCornerVector,Matrix.cons_val,
+      inner_add_right,real_inner_smul_right]
+    ring
+  · cases upper <;> fin_cases i <;>
+      norm_num [saturationRayLinearValue,Matrix.cons_val] <;>
+      first | exact saturationEndpointValues_rayAffine N _ _ _ _ _ u v | ring
+
+/-- A finite test for a ray with corner coordinates `(u,-1,v)`.
+The two-variable strict feasibility predicate contains only comparisons
+of coefficients. -/
+def SaturationRayAffineFeasible (N : NF29 x) (upper : Bool) : Prop :=
+  let f := fun a b => saturationRayLinearValue N upper ![a,-1,b]
+  StrictAffinePlane (fun i => f 1 0 i-f 0 0 i) (fun i => f 0 1 i-f 0 0 i) (f 0 0)
+
+theorem saturationRayAffineFeasible_iff (N : NF29 x) (upper : Bool) :
+    SaturationRayAffineFeasible N upper ↔
+      ∃ u v : ℝ, ∀ i, 0 < saturationRayLinearValue N upper ![u,-1,v] i := by
+  unfold SaturationRayAffineFeasible
+  rw [strictAffinePlane_iff]
+  constructor <;> rintro ⟨u,v,h⟩ <;> refine ⟨u,v,fun i => ?_⟩
+  · have he := saturationRayLinearValue_affine N upper i u v
+    dsimp only at he
+    rw [he]
+    exact h i
+  · have he := saturationRayLinearValue_affine N upper i u v
+    dsimp only at he
+    exact he ▸ h i
+
+
+open Chamber234Cert in
+/-- Two finite scalar feasibility tests construct the dedicated rays
+and feed the saturation dispatcher. -/
+theorem ChamberSaturationPlaneCover.of_affineFeasible (N : NF29 x)
+    (hs : N.s < 1)
+    (hp0 : 0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hh : 1 < N.h0) (hb : 0 < N.b0)
+    (hr : 0 ≤ fourth0143UpperSlope N)
+    (hd : 0 < ((1-N.t)*(-N.a0)-N.s*N.b0)/
+      (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t))
+    (hlo : SaturationRayAffineFeasible N false) (hhi : SaturationRayAffineFeasible N true) :
+    ChamberSaturationPlaneCover N := by
+  obtain ⟨u,v,hl⟩ := (saturationRayAffineFeasible_iff N false).mp hlo
+  obtain ⟨a,b,hh'⟩ := (saturationRayAffineFeasible_iff N true).mp hhi
+  let q : Fin 3 → ℝ := ![u,-1,v]
+  let q' : Fin 3 → ℝ := ![a,-1,b]
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let F := N.s*N.b0-N.t*N.a0
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let M := (d+N.s/(1-N.s))/2
+  have hc (upper : Bool) (r : Fin 3 → ℝ)
+      (h : ∀ i : Fin 9, 0 < saturationRayLinearValue N upper r (.inl i)) :
+      CellAt (s0x_fac29 N.facets) (saturationRayUp upper) (saturationRayUp upper)ᶜ
+        (chamberCornerVector x r) := by
+    constructor
+    · intro i hi
+      simpa [saturationRayLinearValue,hi] using h i
+    · intro i hi
+      have hn : i ∉ saturationRayUp upper := Finset.mem_compl.mp hi
+      simpa [saturationRayLinearValue,hn] using h i
+  have hcl : CellAt (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
+      (chamberCornerVector x q) := by
+    have he : (saturationRayUp false)ᶜ = ({0,1,4,5} : Finset (Fin 9)) := by decide
+    have ht := hc false q (fun i => hl (.inl i))
+    rw [he] at ht
+    exact ht
+  have hcu : CellAt (s0x_fac29 N.facets) {0,2,3,4,6,7,8} {1,5}
+      (chamberCornerVector x q') := by
+    have he : (saturationRayUp true)ᶜ = ({1,5} : Finset (Fin 9)) := by decide
+    have ht := hc true q' (fun i => hh' (.inl i))
+    rw [he] at ht
+    exact ht
+  let row24 := saturationPlaneComparison N q 2 4
+  let row05 := saturationPlaneComparison N q' 0 5
+  let row14 := saturationPlaneComparison N q' 1 4
+  let j := saturationRayUpper05Line N
+  have hj : saturationPlaneRows N true j 2 ≠ 0 := by
+    classical
+    dsimp only [j,saturationRayUpper05Line]
+    split_ifs
+    · norm_num [saturationPlaneRows]
+    · simpa [saturationPlaneRows] using sub_ne_zero.mpr hs.ne
+  have hl0 : 0 < q 0 := hl (.inr 0)
+  have hl2 : 0 < -q 2 := hl (.inr 1)
+  have hu0 : 0 < q' 0 := hh' (.inr 0)
+  have hu2 : 0 < -q' 2 := hh' (.inr 1)
+  have hl46 : 0 < d*q 2-q 1 := hl (.inr 2)
+  have hl65 : 0 < M*q 2-q 1-F*q 0/K := hl (.inr 3)
+  have hu56 : 0 < q' 1-M*q' 2 := hh' (.inr 2)
+  have hs65 : q 1+F*q 0/K < M*q 2 := by linarith only [hl65]
+  have h24 := saturationEndpointValues_sound N false row24 3 (by norm_num [saturationPlaneRows])
+    (hl (.inr 4)) (hl (.inr 5)) (hl (.inr 6))
+  have h05 := saturationEndpointValues_sound N true row05 j hj
+    (hh' (.inr 3)) (hh' (.inr 4)) (hh' (.inr 5))
+  have h14 := saturationEndpointValues_sound N true row14 7 (by norm_num [saturationPlaneRows])
+    (hh' (.inr 6)) (hh' (.inr 7)) (hh' (.inr 8))
+  exact ChamberSaturationPlaneCover.of_fifthEdge N q q' hp0 hp hh hb hr hd hcl hcu
+    hl0.le (neg_nonneg.mp hl2.le) hu0.le (neg_nonneg.mp hu2.le)
+    ⟨sub_pos.mp hl46,hs65,sub_pos.mp hu56⟩
+    (Or.inl h24) (Or.inl ⟨j,h05⟩) (Or.inl h14)
+
 private theorem SaturationRayPlane.to_band (N : NF29 x) (cycle : ZMod 5 → Fin 7)
     (up down : Finset (Fin 9)) (upper : Bool) (e C : ℝ)
     (hr : ∀ i, 0 ≤ saturationPlaneEval (saturationPlaneRows N upper i) e C)
