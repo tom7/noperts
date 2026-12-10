@@ -42,6 +42,7 @@ public import Minimality.Type24Face
 public import Minimality.Type24Hole
 public import Minimality.Type24HoleReduce
 public import Minimality.Type29ChamberResidual
+public import Minimality.Type29CornerOrtho
 public import Minimality.Type29CellII
 public import Minimality.Type29CellII41
 public import Minimality.Type29CellII42
