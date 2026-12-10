@@ -4940,7 +4940,7 @@ def ChamberSaturationCovector (N : NF29 x) (cycle : ZMod 5 → Fin 7)
   let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
   let W := -d+fourth0143UpperSlope N*e
-  W^2+l*e^2 ≤ a ∧ a < b ∧
+  a < b ∧
     ∃ n : Fin 3 → ℝ,
       CellAt (s0x_fac29 N.facets) up down
         (chamberCornerVector x (saturationCovectorRay l e W a n)) ∧
@@ -4961,6 +4961,57 @@ def ChamberSaturationCovectorCover (N : NF29 x) : Prop :=
   ∃ e a b : ℝ, SaturationCovectorMetricBand N e a b ∧
     (ChamberSaturationCovector N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} e a b ∨
       ChamberSaturationCovector N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} e a b)
+
+/-- The component of edge 56 normal to facet 346 gives strictness
+in the Schur complement of the orthogonal 34 block. -/
+private theorem saturation_schur_pos (N : NF29 x) (l e W C : ℝ)
+    (hA : ⟪x 3-x 6,x 4-x 6⟫ = 0)
+    (hBU : ⟪x 4-x 6,x 4-x 6⟫ = l*⟪x 3-x 6,x 3-x 6⟫)
+    (huf : ⟪x 3-x 6,x 5-x 6⟫ = -e*⟪x 4-x 6,x 4-x 6⟫)
+    (hfv : ⟪x 5-x 6,x 4-x 6⟫ = W*⟪x 4-x 6,x 4-x 6⟫)
+    (hCf : C*⟪x 4-x 6,x 4-x 6⟫ = ⟪x 5-x 6,x 5-x 6⟫) :
+    W^2+l*e^2 < C := by
+  let F := s0x_fac29 N.facets
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let f := x 5-x 6
+  let B := ⟪v,v⟫
+  let g := f+(l*e) • u-W • v
+  have hnu : ⟪F.N 7,u⟫ = 0 := by
+    dsimp [u]
+    rw [← F.hN,F.zero 7 3 (by decide),F.zero 7 6 (by decide),sub_self]
+  have hnv : ⟪F.N 7,v⟫ = 0 := by
+    dsimp [v]
+    rw [← F.hN,F.zero 7 4 (by decide),F.zero 7 6 (by decide),sub_self]
+  have hnf : ⟪F.N 7,f⟫ < 0 := by
+    dsimp [f]
+    rw [← F.hN,F.zero 7 6 (by decide),sub_zero]
+    exact F.neg 7 5 (by decide)
+  have hg : g ≠ 0 := by
+    intro hz
+    have eq := congrArg (fun y : ℝ³ => ⟪F.N 7,y⟫) hz
+    simp only [g,inner_sub_right,inner_add_right,real_inner_smul_right,
+      hnu,hnv,mul_zero,add_zero,sub_zero,inner_zero_right] at eq
+    exact hnf.ne eq
+  have hpos := real_inner_self_pos.mpr hg
+  change ⟪u,v⟫ = 0 at hA
+  change B = l*⟪u,u⟫ at hBU
+  change ⟪u,f⟫ = -e*B at huf
+  change ⟪f,v⟫ = W*B at hfv
+  change C*B = ⟪f,f⟫ at hCf
+  have hvu : ⟪v,u⟫ = 0 := by rw [real_inner_comm]; exact hA
+  have hfu : ⟪f,u⟫ = -e*B := by rw [real_inner_comm]; exact huf
+  have hvf : ⟪v,f⟫ = W*B := by rw [real_inner_comm]; exact hfv
+  have heq : ⟪g,g⟫ = (C-W^2-l*e^2)*B := by
+    simp only [g,inner_sub_left,inner_sub_right,inner_add_left,inner_add_right,
+      real_inner_smul_left,real_inner_smul_right,hA,hvu,huf,hfu,hfv,hvf,← hCf,mul_zero,
+      add_zero,sub_zero]
+    change _ = (C-W^2-l*e^2)*B
+    linear_combination -(l*e^2)*hBU
+  have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  rw [heq] at hpos
+  have hh := pos_of_mul_pos_left hpos hB.le
+  linarith only [hh]
 
 open Chamber234Cert in
 private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
@@ -4986,8 +5037,7 @@ private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
   let C := ⟪f,f⟫/B
   obtain ⟨hE,hC⟩ := hm
   change C ∈ Set.Ioo a b at hC
-  obtain ⟨hgap,hab,n,hfa,hfb,hrob⟩ := hcover
-  have hdC : W^2+l*e^2 < C := hgap.trans_lt hC.1
+  obtain ⟨hab,n,hfa,hfb,hrob⟩ := hcover
   have hCclosed : C ∈ Set.Icc a b := ⟨hC.1.le,hC.2.le⟩
   have hlr := fourth0143_lowerSlope_lt_upperSlope N hf
   obtain ⟨h1,h3,h4⟩ := (fourth0143_le_upperSlope_iff N hf r hlr.le).mp le_rfl
@@ -5010,6 +5060,7 @@ private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
     dsimp only [W]
     linear_combination hW+B*hKd
   have hCf : C*B = ⟪f,f⟫ := div_mul_cancel₀ _ hB.ne'
+  have hdC := saturation_schur_pos N l e W C hA hBU huf hfv hCf
   let q (c : ℝ) := chamberCornerVector x (saturationCovectorRay l e W c n)
   have qeq (c : ℝ) :
       q c = (l*((c-W^2)*n 0-e*W*n 1+e*n 2)) • u+
