@@ -124,15 +124,14 @@ theorem r2_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
   exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0536 Y)
     hy_inj (Finset.univ.image Y) hy_mem_image hρ_mem hσ_mem hlt)
 
-/-- **HT158 (`r2_of_tr024`)**: derives `Xi > 0` and `Om1 > 0` from `1 < Y 3 1`, `0 < Lam`,
-and `Tr024 = det(Y 5 - Y 3, Y 2 - Y 0, Y 4 - Y 0) < 0`. -/
-theorem r2_of_tr024 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+/-- Derives `Xi > 0` and `Om1 > 0` from `Facts Y s t`, `0 < W`, `1 < Y 3 1`, `0 < Lam`, and
+`Tr024 < 0`. -/
+theorem xi_om1_of_tr024 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hw : 0 < Y 3 1 + Y 3 2 - 1) (hq1 : 1 < Y 3 1)
     (hLam : 0 < (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
-    (htr024 : (Matrix.of ![Y 5 - Y 3, Y 2 - Y 0, Y 4 - Y 0]).det < 0)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
-    0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 5)) ⬝ᵥ ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1] := by
+    (htr024 : (Matrix.of ![Y 5 - Y 3, Y 2 - Y 0, Y 4 - Y 0]).det < 0) :
+    0 < (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det ∧
+    0 < (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det := by
   have hXi_id : (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det =
       s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det +
       (-(Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det) * (Y 3 1 - 1) := by
@@ -170,6 +169,18 @@ theorem r2_of_tr024 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     rw [hOm1_id]
     exact add_pos (mul_pos H.hs hLam)
       (mul_pos hw (add_pos (mul_pos H.hs H.p41) (mul_pos (sub_pos.mpr ht_gt) H.p51)))
+  exact ⟨hXi, hOm1⟩
+
+/-- **HT158 (`r2_of_tr024`)**: derives `Xi > 0` and `Om1 > 0` from `1 < Y 3 1`, `0 < Lam`,
+and `Tr024 = det(Y 5 - Y 3, Y 2 - Y 0, Y 4 - Y 0) < 0`. -/
+theorem r2_of_tr024 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+    (hw : 0 < Y 3 1 + Y 3 2 - 1) (hq1 : 1 < Y 3 1)
+    (hLam : 0 < (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
+    (htr024 : (Matrix.of ![Y 5 - Y 3, Y 2 - Y 0, Y 4 - Y 0]).det < 0)
+    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
+    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 5)) ⬝ᵥ ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1] := by
+  obtain ⟨hXi, hOm1⟩ := xi_om1_of_tr024 H hw hq1 hLam htr024
   exact r2_of_not_rupert H hw hq1 hXi hLam hOm1 E hE hnot
 
 set_option maxHeartbeats 400000 in
