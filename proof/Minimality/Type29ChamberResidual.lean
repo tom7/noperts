@@ -5958,6 +5958,84 @@ private theorem SaturationPlanePositive.eval_pos {m : ℕ} {rows : Fin m → Fin
   dsimp only [saturationPlaneEval]
   linarith only [hp,h0]
 
+/-- A depth row can be certified by scalar sign tests on at most two
+enclosure rows. With two independent rows, exchanging them makes the
+determinant positive. The one-row case uses a signed nonzero slope. -/
+def SaturationPlaneFinitePositive {m : ℕ} (rows : Fin m → Fin 3 → ℝ)
+    (a : Fin 3 → ℝ) : Prop :=
+  (a 1 = 0 ∧ a 2 = 0 ∧ 0 < a 0) ∨
+  (∃ i, ∃ k : Fin 2, ∃ flip : Bool,
+    let j : Fin 3 := if k = 0 then 1 else 2
+    let sign : ℝ := if flip then -1 else 1
+    let d := sign*rows i j
+    let u := sign*a j
+    0 < d ∧ 0 ≤ u ∧ u*rows i 1 = d*a 1 ∧ u*rows i 2 = d*a 2 ∧
+      u*rows i 0 < d*a 0) ∨
+  (∃ i j,
+    let d := rows i 1*rows j 2-rows i 2*rows j 1
+    let u := a 1*rows j 2-a 2*rows j 1
+    let v := rows i 1*a 2-rows i 2*a 1
+    0 < d ∧ 0 ≤ u ∧ 0 ≤ v ∧ u*rows i 0+v*rows j 0 < d*a 0)
+
+private theorem saturationPlanePositive_of_two {m : ℕ} (rows : Fin m → Fin 3 → ℝ)
+    (a : Fin 3 → ℝ) (i j : Fin m) (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (h1 : u*rows i 1+v*rows j 1 = a 1) (h2 : u*rows i 2+v*rows j 2 = a 2)
+    (h0 : u*rows i 0+v*rows j 0 < a 0) :
+    SaturationPlanePositive rows a := by
+  classical
+  let w (k : Fin m) := (if k = i then u else 0)+(if k = j then v else 0)
+  have hw (z : Fin 3) : (∑ k, w k * rows k z) = u*rows i z+v*rows j z := by
+    simp [w, add_mul, Finset.sum_add_distrib, ite_mul]
+  refine ⟨w, fun k => add_nonneg ?_ ?_, (hw 1).trans h1, (hw 2).trans h2, ?_⟩
+  · split_ifs <;> first | assumption | exact le_rfl
+  · split_ifs <;> first | assumption | exact le_rfl
+  · rwa [hw]
+
+theorem SaturationPlaneFinitePositive.sound {m : ℕ} {rows : Fin m → Fin 3 → ℝ}
+    {a : Fin 3 → ℝ} (h : SaturationPlaneFinitePositive rows a) :
+    SaturationPlanePositive rows a := by
+  rcases h with ⟨h1,h2,h0⟩ | ⟨i,k,f,hd,hu,h1,h2,h0⟩ | ⟨i,j,hd,hu,hv,h0⟩
+  · refine ⟨fun _ => 0, fun _ => le_rfl, ?_, ?_, ?_⟩
+    · simp [h1]
+    · simp [h2]
+    · simpa using h0
+  · let z : Fin 3 := if k = 0 then 1 else 2
+    let sign : ℝ := if f then -1 else 1
+    let d := sign*rows i z
+    let u := sign*a z
+    change 0 < d at hd
+    change 0 ≤ u at hu
+    change u*rows i 1 = d*a 1 at h1
+    change u*rows i 2 = d*a 2 at h2
+    change u*rows i 0 < d*a 0 at h0
+    refine saturationPlanePositive_of_two rows a i i (u/d) 0 (div_nonneg hu hd.le)
+      le_rfl ?_ ?_ ?_
+    · rw [zero_mul,add_zero,div_mul_eq_mul_div, div_eq_iff hd.ne']
+      rw [mul_comm (a 1) d]
+      exact h1
+    · rw [zero_mul,add_zero,div_mul_eq_mul_div, div_eq_iff hd.ne']
+      rw [mul_comm (a 2) d]
+      exact h2
+    · rw [zero_mul,add_zero,div_mul_eq_mul_div,div_lt_iff₀ hd]
+      linarith only [h0]
+  · let d := rows i 1*rows j 2-rows i 2*rows j 1
+    let u := a 1*rows j 2-a 2*rows j 1
+    let v := rows i 1*a 2-rows i 2*a 1
+    change 0 < d at hd
+    change 0 ≤ u at hu
+    change 0 ≤ v at hv
+    change u*rows i 0+v*rows j 0 < d*a 0 at h0
+    refine saturationPlanePositive_of_two rows a i j (u/d) (v/d)
+      (div_nonneg hu hd.le) (div_nonneg hv hd.le) ?_ ?_ ?_
+    · rw [div_mul_eq_mul_div,div_mul_eq_mul_div,← add_div,div_eq_iff hd.ne']
+      dsimp [u,v,d]
+      ring
+    · rw [div_mul_eq_mul_div,div_mul_eq_mul_div,← add_div,div_eq_iff hd.ne']
+      dsimp [u,v,d]
+      ring
+    · rw [div_mul_eq_mul_div,div_mul_eq_mul_div,← add_div,div_lt_iff₀ hd]
+      linarith only [h0]
+
 /-- An enclosing polygon for either side of the affine cut. Only the tangent
 to the Schur parabola at zero coupling is needed. -/
 noncomputable def saturationPlaneRows (N : NF29 x) (upper : Bool) : Fin 8 → Fin 3 → ℝ :=
@@ -6026,9 +6104,11 @@ def SaturationRayPlane (N : NF29 x) (cycle : ZMod 5 → Fin 7)
   ∃ q : Fin 3 → ℝ, CellAt (s0x_fac29 N.facets) up down (chamberCornerVector x q) ∧
     ∀ i : Fin 5, ∀ flip : Bool,
       let a := fun j => cycle (fifthPentagonQuartet i (if flip then (![1,0,3,2] : Fin 4 → Fin 4) j else j))
-      ∃ (front back : Fin 2), SaturationPlanePositive (saturationPlaneRows N upper)
-        (saturationPlaneComparison N q (a (if front = 0 then 0 else 2))
-          (a (if back = 0 then 1 else 3)))
+      ∃ (front back : Fin 2),
+        let row := saturationPlaneComparison N q (a (if front = 0 then 0 else 2))
+          (a (if back = 0 then 1 else 3))
+        SaturationPlaneFinitePositive (saturationPlaneRows N upper) row ∨
+          SaturationPlanePositive (saturationPlaneRows N upper) row
 
 open Chamber234Cert in
 /-- With a negative fifth coefficient and the 46 depth sign at zero
@@ -6053,10 +6133,11 @@ theorem saturationRayPlane_lower_of_46 (N : NF29 x) (q : Fin 3 → ℝ)
   by_cases hi : ((i = 3 ∨ i = 4) ∧ flip = true) ∨ (i = 0 ∧ flip = false)
   · rcases hi with ⟨hi,rfl⟩ | ⟨rfl,rfl⟩
     · rcases hi with rfl | rfl
-      · exact ⟨0,1,h46⟩
-      · exact ⟨0,1,h46⟩
-    · exact ⟨1,1,h46⟩
-  · exact hrows i flip hi
+      · exact ⟨0,1,Or.inr h46⟩
+      · exact ⟨0,1,Or.inr h46⟩
+    · exact ⟨1,1,Or.inr h46⟩
+  · obtain ⟨front,back,hrow⟩ := hrows i flip hi
+    exact ⟨front,back,Or.inr hrow⟩
 
 /-- A metric-uniform certificate for the two pieces at the 51 midpoint. -/
 def ChamberSaturationPlaneCover (N : NF29 x) : Prop :=
@@ -6078,7 +6159,8 @@ private theorem SaturationRayPlane.to_band (N : NF29 x) (cycle : ZMod 5 → Fin 
   refine ⟨front,back,fun y hy => ?_⟩
   have hy' : y = C := by simpa using hy
   subst y
-  have hp := hrow.eval_pos e C hr
+  have hpos := hrow.elim SaturationPlaneFinitePositive.sound id
+  have hp := hpos.eval_pos e C hr
   rw [saturationPlaneComparison_eval] at hp
   exact sub_pos.mp hp
 
