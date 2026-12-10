@@ -4931,36 +4931,86 @@ noncomputable def saturationCovectorRay (l e W C : ℝ) (n : Fin 3 → ℝ) : Fi
   ![l*((C-W^2)*n 0-e*W*n 1+e*n 2),
     -l*e*W*n 0+(C-l*e^2)*n 1-W*n 2,l*e*n 0-W*n 1+n 2]
 
+private theorem quadratic_pos_of_controls {a b y : ℝ} (hy : y ∈ Set.Icc a b)
+    (f : ℝ → ℝ)
+    (he : (b-a)^2*f y = (b-y)^2*f a+
+      (b-y)*(y-a)*(4*f ((a+b)/2)-f a-f b)+(y-a)^2*f b)
+    (ha : 0 < f a) (hb : 0 < f b) (hm : 0 < 4*f ((a+b)/2)-f a-f b) :
+    0 < f y := by
+  rcases eq_or_lt_of_le hy.1 with h | h
+  · simpa only [← h] using ha
+  · apply pos_of_mul_pos_right _ (sq_nonneg (b-a))
+    rw [he]
+    exact add_pos_of_nonneg_of_pos
+      (add_nonneg (mul_nonneg (sq_nonneg _) ha.le)
+        (mul_nonneg (mul_nonneg (sub_nonneg.mpr hy.2) (sub_nonneg.mpr hy.1)) hm.le))
+      (mul_pos (pow_pos (sub_pos.mpr h) 2) hb)
+
+/-- The covector ray for a metric with normalized coupling e and
+squared fifth-edge length C. -/
+noncomputable def saturationCovectorView (N : NF29 x) (e C : ℝ) (n : Fin 3 → ℝ) : ℝ³ :=
+  let l := fourth0143LowerSlope N
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  chamberCornerVector x (saturationCovectorRay l e (-d+fourth0143UpperSlope N*e) C n)
+
+private theorem saturationCovector_facing_interval (N : NF29 x)
+    (up down : Finset (Fin 9)) (n : Fin 3 → ℝ) (a b e C : ℝ) (he : e ∈ Set.Icc a b)
+    (ha : CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N a C n))
+    (hb : CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N b C n))
+    (hm : CellAt (s0x_fac29 N.facets) up down
+      ((4 : ℝ) • saturationCovectorView N ((a+b)/2) C n -
+        saturationCovectorView N a C n-saturationCovectorView N b C n)) :
+    CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N e C n) := by
+  let F := s0x_fac29 N.facets
+  let v := fun y => saturationCovectorView N y C n
+  have h (i : Fin 9) (sign : ℝ) :
+      let f := fun y => sign*⟪F.N i,v y⟫
+      (b-a)^2*f e = (b-e)^2*f a+
+        (b-e)*(e-a)*(4*f ((a+b)/2)-f a-f b)+(e-a)^2*f b := by
+    simp only [v,saturationCovectorView,saturationCovectorRay,chamberCornerVector,Matrix.cons_val,
+      inner_add_right,real_inner_smul_right]
+    ring
+  constructor <;> intro i hi
+  · have hm' := hm.1 i hi
+    simp only [inner_sub_right,real_inner_smul_right] at hm'
+    exact quadratic_pos_of_controls he (fun y => ⟪F.N i,v y⟫)
+      (by simpa only [one_mul] using h i 1) (ha.1 i hi) (hb.1 i hi) hm'
+  · have hm' := hm.2 i hi
+    simp only [inner_sub_right,real_inner_smul_right] at hm'
+    apply neg_pos.mp
+    exact quadratic_pos_of_controls he (fun y => -⟪F.N i,v y⟫)
+      (by simpa only [neg_one_mul] using h i (-1))
+      (neg_pos.mpr (ha.2 i hi)) (neg_pos.mpr (hb.2 i hi)) (by linarith only [hm'])
+
 open Chamber234Cert in
 /-- Fixed covector depth tests on a pentagon, with silhouette
 signs checked at the two length endpoints. -/
 def ChamberSaturationCovector (N : NF29 x) (cycle : ZMod 5 → Fin 7)
-    (up down : Finset (Fin 9)) (e a b : ℝ) : Prop :=
-  let l := fourth0143LowerSlope N
-  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
-  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
-  let W := -d+fourth0143UpperSlope N*e
-  a < b ∧
+    (up down : Finset (Fin 9)) (eLo eHi a b : ℝ) : Prop := by
+  classical
+  exact a < b ∧
     ∃ n : Fin 3 → ℝ,
-      CellAt (s0x_fac29 N.facets) up down
-        (chamberCornerVector x (saturationCovectorRay l e W a n)) ∧
-      CellAt (s0x_fac29 N.facets) up down
-        (chamberCornerVector x (saturationCovectorRay l e W b n)) ∧
+      (∀ C ∈ ({a,b} : Finset ℝ),
+        CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N eLo C n) ∧
+        CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N eHi C n) ∧
+        CellAt (s0x_fac29 N.facets) up down
+          ((4 : ℝ) • saturationCovectorView N ((eLo+eHi)/2) C n -
+            saturationCovectorView N eLo C n-saturationCovectorView N eHi C n)) ∧
       ∀ i flip, ¬ FifthAlternates (fun j => ∑ k, scaledEdge N (cycle j) 6 k*n k) i flip
 
 def saturationCovector01465Cycle : ZMod 5 → Fin 7 := ![0,1,4,6,5]
 def saturationCovector02465Cycle : ZMod 5 → Fin 7 := ![0,2,4,6,5]
 
-/-- A fixed normalized 35 coupling restricted to the open length interval
-over which the two endpoint facings certify the covector view. -/
-def SaturationCovectorMetricBand (N : NF29 x) (e a b : ℝ) : Prop :=
-  e = -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫ ∧
+/-- The coupling and length rectangle certified by the covector facings. -/
+def SaturationCovectorMetricBand (N : NF29 x) (eLo eHi a b : ℝ) : Prop :=
+  -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫ ∈ Set.Icc eLo eHi ∧
     ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫ ∈ Set.Ioo a b
 
 def ChamberSaturationCovectorCover (N : NF29 x) : Prop :=
-  ∃ e a b : ℝ, SaturationCovectorMetricBand N e a b ∧
-    (ChamberSaturationCovector N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} e a b ∨
-      ChamberSaturationCovector N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} e a b)
+  ∃ eLo eHi a b : ℝ, SaturationCovectorMetricBand N eLo eHi a b ∧
+    (ChamberSaturationCovector N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} eLo eHi a b ∨
+      ChamberSaturationCovector N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} eLo eHi a b)
 
 /-- The component of edge 56 normal to facet 346 gives strictness
 in the Schur complement of the orthogonal 34 block. -/
@@ -5019,25 +5069,32 @@ private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
       (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
-    (e a b : ℝ) (hm : SaturationCovectorMetricBand N e a b)
+    (eLo eHi a b : ℝ) (hm : SaturationCovectorMetricBand N eLo eHi a b)
     (cycle : ZMod 5 → Fin 7) (up down : Finset (Fin 9))
     (hinj : Function.Injective cycle) (hcycle : S0xCycUD s0x_S29 cycle up down)
-    (hcover : ChamberSaturationCovector N cycle up down e a b) :
+    (hcover : ChamberSaturationCovector N cycle up down eLo eHi a b) :
     IsRupert (univ.image x) := by
   let l := fourth0143LowerSlope N
   let r := fourth0143UpperSlope N
   let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let X := (1-N.t)*(-N.a0)-N.s*N.b0
   let d := X/K
-  let W := -d+r*e
   let u := x 3-x 6
   let v := x 4-x 6
   let f := x 5-x 6
   let B := ⟪v,v⟫
+  let e := -⟪u,f⟫/B
+  let W := -d+r*e
   let C := ⟪f,f⟫/B
   obtain ⟨hE,hC⟩ := hm
   change C ∈ Set.Ioo a b at hC
-  obtain ⟨hab,n,hfa,hfb,hrob⟩ := hcover
+  classical
+  obtain ⟨hab,n,hfaces,hrob⟩ := hcover
+  have hfaceAt (c : ℝ) (hc : c ∈ ({a,b} : Finset ℝ)) :=
+    saturationCovector_facing_interval N up down n eLo eHi e c hE
+      (hfaces c hc).1 (hfaces c hc).2.1 (hfaces c hc).2.2
+  have hfa := hfaceAt a (by simp)
+  have hfb := hfaceAt b (by simp)
   have hCclosed : C ∈ Set.Icc a b := ⟨hC.1.le,hC.2.le⟩
   have hlr := fourth0143_lowerSlope_lt_upperSlope N hf
   obtain ⟨h1,h3,h4⟩ := (fourth0143_le_upperSlope_iff N hf r hlr.le).mp le_rfl
@@ -5050,8 +5107,7 @@ private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
     (fourth0143_P0_pos N h.1.2.1)
   have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
   have huf : ⟪u,f⟫ = -e*B := by
-    change e = -⟪u,f⟫/B at hE
-    rw [hE]
+    dsimp only [e]
     field_simp [hB.ne']
   have hfv : ⟪f,v⟫ = W*B := by
     rw [huf] at hW
@@ -5128,9 +5184,9 @@ theorem Chamber29Remaining.rupert_of_saturationCovectorCover (N : NF29 x)
       (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
     (hcover : ChamberSaturationCovectorCover N) :
     IsRupert (univ.image x) := by
-  obtain ⟨e,a,b,hm,h01465 | h02465⟩ := hcover
-  · exact h.rupert_of_saturationCovector N hc hs hp hf he e a b hm _ _ _ (by decide) (by decide) h01465
-  · exact h.rupert_of_saturationCovector N hc hs hp hf he e a b hm _ _ _ (by decide) (by decide) h02465
+  obtain ⟨eLo,eHi,a,b,hm,h01465 | h02465⟩ := hcover
+  · exact h.rupert_of_saturationCovector N hc hs hp hf he eLo eHi a b hm _ _ _ (by decide) (by decide) h01465
+  · exact h.rupert_of_saturationCovector N hc hs hp hf he eLo eHi a b hm _ _ _ (by decide) (by decide) h02465
 
 /-- Metric restrictions from the closed 0143 axial interval. These
 apply in low P0 once the three strict lower-ray facings hold. -/
