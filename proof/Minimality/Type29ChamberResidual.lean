@@ -5173,6 +5173,223 @@ theorem fifth0153_joint_failure_iff (s t h S D p E W floor : ℝ)
     exact ⟨U, hf, (h₁ U).mpr (min_le_left _ _), (h₂ U).mpr hLU,
       (h₃ U).mpr (min_le_right _ _)⟩
 
+/-- Factoring the endpoint comparison removes both denominators and the common
+positive factor `s+t-1`. -/
+theorem saturation_upper_51_le_upper_01_iff
+    (a b h s t e W : ℝ) (hst : 1 < s+t) (hs : s < 1)
+    (hp : NF29.P0_sp a b h s t < t) :
+    let D := NF29.D035_sp a b h s t
+    let p := NF29.P0_sp a b h s t
+    (-s*W/(1-s)) ≤ (-(s+t-1)*h*e+(D-s)*W)/(t-p) ↔
+      (1-s)*h*e ≤ ((a+s*h)*W) := by
+  intro D p
+  have hs' : 0 < 1-s := sub_pos.mpr hs
+  have hp' : 0 < t-p := sub_pos.mpr hp
+  rw [le_div_iff₀ hp']
+  rw [div_mul_eq_mul_div, div_le_iff₀ hs']
+  have hfactor :
+      (-(s+t-1)*h*e+(D-s)*W)*(1-s)-(-s*W)*(t-p) =
+        (s+t-1)*((a+s*h)*W-(1-s)*h*e) := by
+    dsimp [D,p,NF29.D035_sp,NF29.P0_sp]
+    ring
+  rw [← sub_nonneg, hfactor, mul_nonneg_iff_of_pos_left (sub_pos.mpr hst), sub_nonneg]
+
+/-- Eliminating the fifth diagonal from the 01 and 03 rows yields one
+linear upper bound on coupling, independent of the edge scale. -/
+theorem saturation_lower_03_le_upper_01_iff
+    (a b h s t e W : ℝ) (hst : 1 < s+t)
+    (hp0 : 0 < NF29.P0_sp a b h s t)
+    (hp : NF29.P0_sp a b h s t < t) :
+    let D := NF29.D035_sp a b h s t
+    let p := NF29.P0_sp a b h s t
+    ((s+t-1)*(h-1)*e-D*W)/p ≤ (-(s+t-1)*h*e+(D-s)*W)/(t-p) ↔
+      (t*(h-1)+p)*e ≤ (s*b-t*a)*(-W) := by
+  intro D p
+  rw [le_div_iff₀ (sub_pos.mpr hp), div_mul_eq_mul_div, div_le_iff₀ hp0]
+  have hfactor :
+      (-(s+t-1)*h*e+(D-s)*W)*p-((s+t-1)*(h-1)*e-D*W)*(t-p) =
+        (s+t-1)*((s*b-t*a)*(-W)-(t*(h-1)+p)*e) := by
+    dsimp [D,p,NF29.D035_sp,NF29.P0_sp]
+    ring
+  rw [← sub_nonneg, hfactor, mul_nonneg_iff_of_pos_left (sub_pos.mpr hst), sub_nonneg]
+
+/-- The 51 row and the 03 row yield the second linear coupling bound. -/
+theorem saturation_lower_03_le_upper_51_iff
+    (a b h s t e W : ℝ) (hst : 1 < s+t) (hs : s < 1)
+    (hp0 : 0 < NF29.P0_sp a b h s t) :
+    let D := NF29.D035_sp a b h s t
+    let p := NF29.P0_sp a b h s t
+    ((s+t-1)*(h-1)*e-D*W)/p ≤ -s*W/(1-s) ↔
+      (1-s)*(h-1)*e ≤ (-a-s*(h-1))*(-W) := by
+  intro D p
+  rw [le_div_iff₀ (sub_pos.mpr hs), div_mul_eq_mul_div, div_le_iff₀ hp0]
+  have hfactor :
+      -s*W*p-((s+t-1)*(h-1)*e-D*W)*(1-s) =
+        (s+t-1)*((-a-s*(h-1))*(-W)-(1-s)*(h-1)*e) := by
+    dsimp [D,p,NF29.D035_sp,NF29.P0_sp]
+    ring
+  rw [← sub_nonneg, hfactor, mul_nonneg_iff_of_pos_left (sub_pos.mpr hst), sub_nonneg]
+
+/-- The 01/51 roof switch lies strictly below the coupling cap from 01.
+The cap from 51 is strictly weaker. Here coupling is measured as
+`e / (-W)`, so both thresholds are shape quantities. -/
+theorem saturation_coupling_threshold_order (a b h s t : ℝ)
+    (ha : a < 0) (hh : 1 < h) (hs : s < 1)
+    (hp0 : 0 < NF29.P0_sp a b h s t) (hp : NF29.P0_sp a b h s t < t)
+    (ht : 0 < t) :
+    let K := t*(h-1)+NF29.P0_sp a b h s t
+    let F := s*b-t*a
+    (-(a+s*h)/((1-s)*h)) < F/K ∧
+      F/K < (-a-s*(h-1))/((1-s)*(h-1)) := by
+  intro K F
+  have hK : 0 < K := add_pos (mul_pos ht (sub_pos.mpr hh)) hp0
+  have hh0 : 0 < h := zero_lt_one.trans hh
+  have hs' := sub_pos.mpr hs
+  constructor
+  · rw [div_lt_div_iff₀ (mul_pos hs' hh0) hK]
+    have he : F*((1-s)*h)-(-(a+s*h))*K = -a*(t-NF29.P0_sp a b h s t) := by
+      dsimp [F,K,NF29.P0_sp]
+      ring
+    rw [← sub_pos, he]
+    exact mul_pos (neg_pos.mpr ha) (sub_pos.mpr hp)
+  · rw [div_lt_div_iff₀ hK (mul_pos hs' (sub_pos.mpr hh))]
+    have he : (-a-s*(h-1))*K-F*((1-s)*(h-1)) = -a*NF29.P0_sp a b h s t := by
+      dsimp [F,K,NF29.P0_sp]
+      ring
+    rw [← sub_pos, he]
+    exact mul_pos (neg_pos.mpr ha) hp0
+
+/-- One coupling cap suffices for the lower depth endpoint to lie below
+both roofs. The strict Schur comparisons still apply. -/
+theorem saturation_lower_le_joint_upper_iff (a b h s t e W : ℝ)
+    (ha : a < 0) (hh : 1 < h) (hst : 1 < s+t) (hs : s < 1)
+    (hp0 : 0 < NF29.P0_sp a b h s t) (hp : NF29.P0_sp a b h s t < t)
+    (ht : 0 < t) (hW : W < 0) :
+    let D := NF29.D035_sp a b h s t
+    let p := NF29.P0_sp a b h s t
+    ((s+t-1)*(h-1)*e-D*W)/p ≤
+      min ((-(s+t-1)*h*e+(D-s)*W)/(t-p)) (-s*W/(1-s)) ↔
+      (t*(h-1)+p)*e ≤ (s*b-t*a)*(-W) := by
+  intro D p
+  have h01 := saturation_lower_03_le_upper_01_iff a b h s t e W hst hp0 hp
+  have h51 := saturation_lower_03_le_upper_51_iff a b h s t e W hst hs hp0
+  dsimp only at h01 h51
+  dsimp only [D,p]
+  rw [le_min_iff, h01, h51]
+  refine ⟨And.left, fun H => ⟨H, ?_⟩⟩
+  have hK : 0 < t*(h-1)+p := add_pos (mul_pos ht (sub_pos.mpr hh)) hp0
+  have hd : 0 < (1-s)*(h-1) := mul_pos (sub_pos.mpr hs) (sub_pos.mpr hh)
+  have hz : e/(-W) ≤ (s*b-t*a)/(t*(h-1)+p) := by
+    rw [div_le_div_iff₀ (neg_pos.mpr hW) hK]
+    simpa only [mul_comm] using H
+  have hlim := (saturation_coupling_threshold_order a b h s t ha hh hs hp0 hp ht).2
+  have he := (div_le_div_iff₀ (neg_pos.mpr hW) hd).mp (hz.trans hlim.le)
+  simpa only [mul_comm] using he
+
+/-- At the linear coupling cap, the 01 upper endpoint equals the
+Schur floor. The strict Schur condition therefore excludes the cap. -/
+theorem saturation_strict_coupling_cap (a b h s t l r d e W : ℝ)
+    (hK : 0 < t*(h-1)+NF29.P0_sp a b h s t)
+    (hp : NF29.P0_sp a b h s t < t)
+    (hKd : (t*(h-1)+NF29.P0_sp a b h s t)*d = (1-t)*(-a)-s*b)
+    (hr : (t*(h-1)+NF29.P0_sp a b h s t)*(r-l) = l*b)
+    (hW : W = -d+r*e)
+    (hc : (t*(h-1)+NF29.P0_sp a b h s t)*e ≤ (s*b-t*a)*(-W))
+    (hf : W^2+l*e^2 < (-(s+t-1)*h*e+(NF29.D035_sp a b h s t-s)*W)/
+      (t-NF29.P0_sp a b h s t)) :
+    (t*(h-1)+NF29.P0_sp a b h s t)*e < (s*b-t*a)*(-W) := by
+  let p := NF29.P0_sp a b h s t
+  let D := NF29.D035_sp a b h s t
+  let K := t*(h-1)+p
+  let F := s*b-t*a
+  let X := (1-t)*(-a)-s*b
+  let S := s+t-1
+  change 0 < K at hK
+  change p < t at hp
+  change K*d = X at hKd
+  change K*(r-l) = l*b at hr
+  change K*e ≤ F*(-W) at hc
+  change K*e < F*(-W)
+  change W^2+l*e^2 < (-S*h*e+(D-s)*W)/(t-p) at hf
+  rcases hc.lt_or_eq with hc | hc
+  · exact hc
+  have hF : F = K+b := by dsimp [F,K,p,NF29.P0_sp]; ring
+  have hr' : K*r = l*F := by rw [hF]; linear_combination hr
+  have hel : l*e = r*(-W) := by
+    apply mul_left_cancel₀ hK.ne'
+    linear_combination l*hc+W*hr'
+  have hfloor : W^2+l*e^2 = (-W)*d := by
+    linear_combination e*hel+W*hW
+  have hid : (s-D)*K-S*h*F = (t-p)*X := by
+    dsimp [S,D,K,F,X,p,NF29.D035_sp,NF29.P0_sp]
+    ring
+  have hroof : -S*h*e+(D-s)*W = (-W)*d*(t-p) := by
+    apply mul_left_cancel₀ hK.ne'
+    linear_combination -S*h*hc-W*hid+W*(t-p)*hKd
+  rw [lt_div_iff₀ (sub_pos.mpr hp), hfloor, hroof] at hf
+  exact (lt_irrefl _ hf).elim
+
+/-- At saturation, the Schur floor and the three weak depth rows admit
+a fifth diagonal exactly below the strict linear coupling cap. -/
+theorem saturation_projected_coupling_iff (a b h s t l r d e W : ℝ)
+    (ha : a < 0) (hb : 0 < b) (hh : 1 < h) (hs : s < 1) (ht : 0 < t)
+    (hst : 1 < s+t) (hp0 : 0 < NF29.P0_sp a b h s t) (hp : NF29.P0_sp a b h s t < t)
+    (hl : 0 ≤ l) (he : 0 ≤ e) (hWneg : W < 0)
+    (hKd : (t*(h-1)+NF29.P0_sp a b h s t)*d = (1-t)*(-a)-s*b)
+    (hr : (t*(h-1)+NF29.P0_sp a b h s t)*(r-l) = l*b)
+    (hW : W = -d+r*e) :
+    let p := NF29.P0_sp a b h s t
+    let D := NF29.D035_sp a b h s t
+    let L := ((s+t-1)*(h-1)*e-D*W)/p
+    let U := min ((-(s+t-1)*h*e+(D-s)*W)/(t-p)) (-s*W/(1-s))
+    (∃ C, W^2+l*e^2 < C ∧ L ≤ C ∧ C ≤ U) ↔
+      (t*(h-1)+p)*e < (s*b-t*a)*(-W) := by
+  intro p D L U
+  let K := t*(h-1)+p
+  let F := s*b-t*a
+  let X := (1-t)*(-a)-s*b
+  let S := s+t-1
+  have hK : 0 < K := add_pos (mul_pos ht (sub_pos.mpr hh)) hp0
+  have hS : 0 < S := sub_pos.mpr hst
+  have hth : 0 < t-p := sub_pos.mpr hp
+  have hs' : 0 < 1-s := sub_pos.mpr hs
+  have hLU := saturation_lower_le_joint_upper_iff a b h s t e W ha hh hst hs hp0 hp ht hWneg
+  change (L ≤ U) ↔ K*e ≤ F*(-W) at hLU
+  constructor
+  · rintro ⟨C,hfloor,hL,hU⟩
+    exact saturation_strict_coupling_cap a b h s t l r d e W hK hp hKd hr hW
+      (hLU.mp (hL.trans hU)) (hfloor.trans_le (hU.trans (min_le_left _ _)))
+  · intro hcut
+    change K*e < F*(-W) at hcut
+    have hF : F = K+b := by dsimp [F,K,p,NF29.P0_sp]; ring
+    have hr' : K*r = l*F := by rw [hF]; linear_combination hr
+    have hel : l*e ≤ r*(-W) := by
+      apply le_of_mul_le_mul_left _ hK
+      nlinarith only [mul_le_mul_of_nonneg_left hcut.le hl, congrArg (fun y => y*W) hr']
+    have he0 : W^2+l*e^2 ≤ (-W)*d := by
+      nlinarith only [mul_le_mul_of_nonneg_left hel he, congrArg (fun y => y*W) hW]
+    have hid : (s-D)*K-S*h*F = (t-p)*X := by
+      dsimp [S,D,K,F,X,p,NF29.D035_sp,NF29.P0_sp]
+      ring
+    have h01 : (-W)*d < (-S*h*e+(D-s)*W)/(t-p) := by
+      apply (lt_div_iff₀ hth).2
+      apply lt_of_mul_lt_mul_left _ hK.le
+      nlinarith only [mul_lt_mul_of_pos_left hcut (mul_pos hS (zero_lt_one.trans hh)),
+        congrArg (fun y => y*W) hid, congrArg (fun y => y*(t-p)*W) hKd]
+    have hdt : d < (1-t)/t := by
+      apply (lt_div_iff₀ ht).2
+      apply lt_of_mul_lt_mul_left _ hK.le
+      have hid' : (1-t)*K-t*X = S*b := by
+        dsimp [K,X,S,p,NF29.P0_sp]
+        ring
+      linarith only [hid', congrArg (t*·) hKd, mul_pos hS hb]
+    have hds : d < s/(1-s) := hdt.trans
+      ((div_lt_div_iff₀ ht hs').2 (by nlinarith only [hst]))
+    have h51 : (-W)*d < -s*W/(1-s) := by
+      apply (lt_div_iff₀ hs').2
+      nlinarith only [mul_lt_mul_of_pos_left ((lt_div_iff₀ hs').mp hds) (neg_pos.mpr hWneg)]
+    exact ⟨U, he0.trans_lt (lt_min h01 h51), hLU.mpr hcut.le, le_rfl⟩
+
 /-- The normalized fifth-edge length lies between the strict
 positive-definite parabola and the fifth-edge depth line. -/
 def SaturationCovectorMetricDomain (N : NF29 x) : Prop :=
@@ -5189,7 +5406,8 @@ def SaturationCovectorMetricDomain (N : NF29 x) : Prop :=
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let U := min ((-S*N.h0*e + (D-N.s)*W)/(N.t-p)) (-N.s*W/(1-N.s))
   0 ≤ e ∧ W^2+l*e^2 < C ∧ (1-N.s)*C ≤ N.s*(d-r*e) ∧
-    r*e < d ∧ (W^2+l*e^2 < U ∧ (S*(N.h0-1)*e-D*W)/p ≤ U) ∧
+    r*e < d ∧
+    K*e < (N.s*N.b0-N.t*N.a0)*(-W) ∧
     C ∈ Set.Icc ((S*(N.h0-1)*e-D*W)/p) U
 
 theorem Chamber29Remaining.saturationCovector_metric_domain (N : NF29 x)
@@ -5266,10 +5484,6 @@ theorem Chamber29Remaining.saturationCovector_metric_domain (N : NF29 x)
   have r51 : 0 ≤ -N.s*W+(N.s-1)*C := by
     dsimp only [W]
     linarith only [hupper]
-  have hh := (fifth0153_joint_failure_iff N.s N.t N.h0 S D p (-e) W
-    (W^2+l*e^2) hs (fourth0143_P0_pos N hk.2.1) hp).mp ⟨C,hlow,r01,r03,r51⟩
-  rw [show -(S*(N.h0-1)*(-e)+D*W) = S*(N.h0-1)*e-D*W by ring,
-    show S*N.h0*(-e)+(D-N.s)*W = -S*N.h0*e+(D-N.s)*W by ring] at hh
   have hLC : (S*(N.h0-1)*e-D*W)/p ≤ C := by
     apply (div_le_iff₀ (fourth0143_P0_pos N hk.2.1)).mpr
     linarith only [r03]
@@ -5279,7 +5493,21 @@ theorem Chamber29Remaining.saturationCovector_metric_domain (N : NF29 x)
   have hC51 : C ≤ -N.s*W/(1-N.s) := by
     apply (le_div_iff₀ (sub_pos.mpr hs)).mpr
     linarith only [r51]
-  exact ⟨div_nonneg hE hB.le,hlow,hupper,hde,hh,hLC,le_min hC01 hC51⟩
+  have hWneg : W < 0 := by dsimp only [W]; linarith only [hde]
+  have hl : 0 ≤ l := by
+    apply nonneg_of_mul_nonneg_right _ (real_inner_self_pos.mpr
+      (sub_ne_zero.mpr (N.inj.ne (show (3 : Fin 7) ≠ 6 by decide))))
+    change B = l*⟪u,u⟫ at hBU
+    change 0 ≤ ⟪u,u⟫*l
+    rw [mul_comm]
+    rw [← hBU]
+    exact hB.le
+  have he0 : 0 ≤ e := div_nonneg hE hB.le
+  have hCU := le_min hC01 hC51
+  have hcut := (saturation_projected_coupling_iff N.a0 N.b0 N.h0 N.s N.t l r d e W
+    N.ha0 hk.2.1 (hh2.trans hh20) hs N.ht N.hst (fourth0143_P0_pos N hk.2.1) hp hl he0
+    hWneg hKd he rfl).mp ⟨C,hlow,hLC,hCU⟩
+  exact ⟨he0,hlow,hupper,hde,hcut,hLC,hCU⟩
 
 open Chamber234Cert in
 private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
