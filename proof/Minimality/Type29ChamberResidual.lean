@@ -6139,10 +6139,151 @@ theorem saturationRayPlane_lower_of_46 (N : NF29 x) (q : Fin 3 → ℝ)
   · obtain ⟨front,back,hrow⟩ := hrows i flip hi
     exact ⟨front,back,Or.inr hrow⟩
 
+/-- Sufficient strict depth orders sampled on the lower saturation piece. -/
+def SaturationLowerOrders (R : Fin 7 → Fin 7 → Prop) : Prop :=
+  (R 0 5 ∧ R 2 4 ∧ R 4 6) ∨
+  (R 2 4 ∧ R 4 6 ∧ R 6 5)
+
+private theorem SaturationLowerOrders.blocks (R : Fin 7 → Fin 7 → Prop)
+    (trans : ∀ {i j k}, R i j → R j k → R i k)
+    (h : SaturationLowerOrders R) (i : Fin 5) (flip : Bool) :
+    let a := fun j => saturationCovector02465Cycle
+      (fifthPentagonQuartet i (if flip then (![1,0,3,2] : Fin 4 → Fin 4) j else j))
+    ∃ (front back : Fin 2), R (a (if front = 0 then 0 else 2))
+      (a (if back = 0 then 1 else 3)) := by
+  rcases h with ⟨h05,h24,h46⟩ | ⟨h24,h46,h65⟩
+  · fin_cases i <;> cases flip
+    · exact ⟨1,1,h46⟩
+    · exact ⟨0,1,h24⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,1,h24⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,1,(trans h24 h46)⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,1,h46⟩
+    · exact ⟨0,0,h24⟩
+    · exact ⟨0,1,h46⟩
+  · fin_cases i <;> cases flip
+    · exact ⟨1,1,h46⟩
+    · exact ⟨0,1,h24⟩
+    · exact ⟨1,1,(trans h46 h65)⟩
+    · exact ⟨0,1,h24⟩
+    · exact ⟨1,1,h65⟩
+    · exact ⟨0,1,(trans h24 h46)⟩
+    · exact ⟨1,1,h65⟩
+    · exact ⟨0,1,h46⟩
+    · exact ⟨0,0,h24⟩
+    · exact ⟨0,1,h46⟩
+
+/-- Sufficient strict depth orders sampled on the upper saturation piece. -/
+def SaturationUpperOrders (R : Fin 7 → Fin 7 → Prop) : Prop :=
+  (R 0 5 ∧ R 1 4 ∧ R 5 6) ∨
+  (R 0 5 ∧ R 1 4 ∧ R 4 6)
+
+private theorem SaturationUpperOrders.blocks (R : Fin 7 → Fin 7 → Prop)
+    (trans : ∀ {i j k}, R i j → R j k → R i k)
+    (h : SaturationUpperOrders R) (i : Fin 5) (flip : Bool) :
+    let a := fun j => saturationCovector01465Cycle
+      (fifthPentagonQuartet i (if flip then (![1,0,3,2] : Fin 4 → Fin 4) j else j))
+    ∃ (front back : Fin 2), R (a (if front = 0 then 0 else 2))
+      (a (if back = 0 then 1 else 3)) := by
+  rcases h with ⟨h05,h14,h56⟩ | ⟨h05,h14,h46⟩
+  · fin_cases i <;> cases flip
+    · exact ⟨0,1,(trans h05 h56)⟩
+    · exact ⟨0,1,h14⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,1,h14⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨1,1,h56⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨1,1,h56⟩
+    · exact ⟨0,0,h14⟩
+    · exact ⟨1,1,h56⟩
+  · fin_cases i <;> cases flip
+    · exact ⟨1,1,h46⟩
+    · exact ⟨0,1,h14⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,1,h14⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,1,(trans h14 h46)⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,1,h46⟩
+    · exact ⟨0,0,h14⟩
+    · exact ⟨0,1,h46⟩
+
+private theorem saturationPlaneComparison_trans (N : NF29 x) (q : Fin 3 → ℝ)
+    (upper : Bool) {i j k : Fin 7}
+    (hij : SaturationPlanePositive (saturationPlaneRows N upper) (saturationPlaneComparison N q i j))
+    (hjk : SaturationPlanePositive (saturationPlaneRows N upper) (saturationPlaneComparison N q j k)) :
+    SaturationPlanePositive (saturationPlaneRows N upper) (saturationPlaneComparison N q i k) := by
+  let a := saturationPlaneComparison N q i j
+  let b := saturationPlaneComparison N q j k
+  let c := saturationPlaneComparison N q i k
+  have hc : c = a+b := by
+    ext z
+    fin_cases z <;> norm_num [a,b,c,saturationPlaneComparison,Matrix.cons_val,Pi.add_apply] <;> ring
+  obtain ⟨u,hu,hu1,hu2,hu0⟩ := hij
+  obtain ⟨v,hv,hv1,hv2,hv0⟩ := hjk
+  refine ⟨u+v, fun z => add_nonneg (hu z) (hv z), ?_, ?_, ?_⟩
+  · change _ = c 1
+    rw [hc]
+    simp only [Pi.add_apply,add_mul,Finset.sum_add_distrib]
+    exact congrArg₂ (· + ·) hu1 hv1
+  · change _ = c 2
+    rw [hc]
+    simp only [Pi.add_apply,add_mul,Finset.sum_add_distrib]
+    exact congrArg₂ (· + ·) hu2 hv2
+  · change _ < c 0
+    rw [hc]
+    simp only [Pi.add_apply,add_mul,Finset.sum_add_distrib]
+    exact add_lt_add hu0 hv0
+
+open Chamber234Cert in
+/-- Three certified comparisons can suffice for the entire lower piece. -/
+theorem saturationRayPlane_lower_of_orders (N : NF29 x) (q : Fin 3 → ℝ)
+    (hcell : CellAt (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5} (chamberCornerVector x q))
+    (h : SaturationLowerOrders
+      (fun i j => SaturationPlanePositive (saturationPlaneRows N false) (saturationPlaneComparison N q i j))) :
+    SaturationRayPlane N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} false := by
+  refine ⟨q,hcell,fun i flip => ?_⟩
+  let R := fun i j => SaturationPlanePositive (saturationPlaneRows N false)
+    (saturationPlaneComparison N q i j)
+  change SaturationLowerOrders R at h
+  obtain ⟨front,back,hrow⟩ := SaturationLowerOrders.blocks R
+    (fun {_ _ _} a b => saturationPlaneComparison_trans N q false a b) h i flip
+  exact ⟨front,back,Or.inr hrow⟩
+
+open Chamber234Cert in
+/-- Three certified comparisons can also suffice for the upper piece. -/
+theorem saturationRayPlane_upper_of_orders (N : NF29 x) (q : Fin 3 → ℝ)
+    (hcell : CellAt (s0x_fac29 N.facets) {0,2,3,4,6,7,8} {1,5} (chamberCornerVector x q))
+    (h : SaturationUpperOrders
+      (fun i j => SaturationPlanePositive (saturationPlaneRows N true) (saturationPlaneComparison N q i j))) :
+    SaturationRayPlane N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} true := by
+  refine ⟨q,hcell,fun i flip => ?_⟩
+  let R := fun i j => SaturationPlanePositive (saturationPlaneRows N true)
+    (saturationPlaneComparison N q i j)
+  change SaturationUpperOrders R at h
+  obtain ⟨front,back,hrow⟩ := SaturationUpperOrders.blocks R
+    (fun {_ _ _} a b => saturationPlaneComparison_trans N q true a b) h i flip
+  exact ⟨front,back,Or.inr hrow⟩
+
 /-- A metric-uniform certificate for the two pieces at the 51 midpoint. -/
 def ChamberSaturationPlaneCover (N : NF29 x) : Prop :=
   SaturationRayPlane N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} false ∧
   SaturationRayPlane N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} true
+
+open Chamber234Cert in
+/-- The two three-comparison certificates feed the saturation dispatcher. -/
+theorem ChamberSaturationPlaneCover.of_orders (N : NF29 x) (lower upper : Fin 3 → ℝ)
+    (hlo : CellAt (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5} (chamberCornerVector x lower))
+    (hhi : CellAt (s0x_fac29 N.facets) {0,2,3,4,6,7,8} {1,5} (chamberCornerVector x upper))
+    (hl : SaturationLowerOrders (fun i j =>
+      SaturationPlanePositive (saturationPlaneRows N false) (saturationPlaneComparison N lower i j)))
+    (hu : SaturationUpperOrders (fun i j =>
+      SaturationPlanePositive (saturationPlaneRows N true) (saturationPlaneComparison N upper i j))) :
+    ChamberSaturationPlaneCover N :=
+  ⟨saturationRayPlane_lower_of_orders N lower hlo hl, saturationRayPlane_upper_of_orders N upper hhi hu⟩
 
 private theorem SaturationRayPlane.to_band (N : NF29 x) (cycle : ZMod 5 → Fin 7)
     (up down : Finset (Fin 9)) (upper : Bool) (e C : ℝ)
