@@ -124,7 +124,7 @@ theorem isRupert_mid_32 {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
 
 /-! ### Part B: Tilt-based `CellAt` wrapper, piercing contradiction, and quad rule -/
 
-private lemma ev_det3_sign_of_pos {a b u d : ℝ³} (h : 0 < det3 a b u) :
+lemma ev_det3_sign_of_pos {a b u d : ℝ³} (h : 0 < det3 a b u) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < det3 a b (u + ε • d) := by
   have hcont : Continuous (fun ε : ℝ => det3 a b (u + ε • d)) := by
     simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
@@ -134,7 +134,7 @@ private lemma ev_det3_sign_of_pos {a b u d : ℝ³} (h : 0 < det3 a b u) :
     simpa using h1
   exact hlim.eventually (Ioi_mem_nhds h)
 
-private lemma ev_det3_sign_of_neg {a b u d : ℝ³} (h : det3 a b u < 0) :
+lemma ev_det3_sign_of_neg {a b u d : ℝ³} (h : det3 a b u < 0) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), det3 a b (u + ε • d) < 0 := by
   have hcont : Continuous (fun ε : ℝ => det3 a b (u + ε • d)) := by
     simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
@@ -248,7 +248,7 @@ private lemma cell_rim_dets_const_ray {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SA
       exact hψ_ne t ht hft
     · exact hn
 
-private lemma cell_rim_dets_same_two {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
+lemma cell_rim_dets_same_two {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
     {c : ZMod 4 → Fin 7} (hc : Function.Injective c) {U Dn : Finset (Fin 9)}
     (hcyc : S0xCycUD T24.SAT.s0x_S24 c U Dn) {u d₁ d₂ : ℝ³}
     (h1 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), CellAt F U Dn (u + ε • d₁))
@@ -299,7 +299,7 @@ private lemma cell_rim_dets_same_two {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT
     exact hφ_ne t ht hft
   · exact Or.inr ⟨hr1, hr2⟩
 
-private lemma parPairAt_of_det_sign {p : ZMod 4 → ℝ³} {u : ℝ³} {a b d : ZMod 4}
+lemma parPairAt_of_det_sign {p : ZMod 4 → ℝ³} {u : ℝ³} {a b d : ZMod 4}
     (hba : b ≠ a) (hba1 : b ≠ a + 1) (hda : d ≠ a) (hda1 : d ≠ a + 1) (hdb : d ≠ b)
     (h : (0 < det3 (p (a + 1) - p a) (p b - p a) u ∧
           det3 (p (a + 1) - p a) (p d - p b) u < 0) ∨
@@ -344,7 +344,7 @@ private lemma parPairAt_of_det_sign {p : ZMod 4 → ℝ³} {u : ℝ³} {a b d : 
     · exact mul_neg_of_neg_of_pos h2 h1
     · exact mul_neg_of_pos_of_neg h2 h1
 
-private lemma mid_tilt_Rupert_aux {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
+lemma mid_tilt_Rupert_aux {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
     {c : ZMod 4 → Fin 7} (hc : Function.Injective c) {U Dn : Finset (Fin 9)}
     (hcyc : S0xCycUD T24.SAT.s0x_S24 c U Dn) {u d : ℝ³}
     (hcell : ∀ᶠ ε in 𝓝[>] (0 : ℝ), CellAt F U Dn (u + ε • d))
@@ -431,7 +431,7 @@ private lemma mid_tilt_Rupert {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S2
 
 /-! ### Piercing contradiction & quad-rule case split -/
 
-private lemma not_pierce_sep {x : Fin 7 → ℝ³} {u : ℝ³}
+lemma not_pierce_sep {x : Fin 7 → ℝ³} {u : ℝ³}
     (hpierce : ∃ a0 a2 a3 m5 m6 : ℝ, 0 < a0 ∧ 0 < a2 ∧ 0 < a3 ∧ 0 < m5 ∧ 0 < m6 ∧
       a0 + a2 + a3 = 1 ∧ m5 + m6 = 1 ∧
       a0 • x 0 + a2 • x 2 + a3 • x 3 = m5 • x 5 + m6 • x 6) :
@@ -470,7 +470,7 @@ private lemma not_pierce_sep {x : Fin 7 → ℝ³} {u : ℝ³}
       nlinarith
     linarith
 
-private lemma ds_neg_of {p : ZMod 4 → ℝ³} {u : ℝ³} {a b : ZMod 4}
+lemma ds_neg_of {p : ZMod 4 → ℝ³} {u : ℝ³} {a b : ZMod 4}
     (h : DepthSepZ (fun i => ⟪p i, u⟫) a b) : DepthSepZ (fun i => ⟪p i, -u⟫) a b := by
   have heq : (fun i => ⟪p i, -u⟫) = (fun i => -⟪p i, u⟫) := by ext i; simp [inner_neg_right]
   rw [heq]
@@ -478,7 +478,7 @@ private lemma ds_neg_of {p : ZMod 4 → ℝ³} {u : ℝ³} {a b : ZMod 4}
   · right; exact ⟨fun s hs1 hs2 => neg_lt_neg (h1 s hs1 hs2), fun s hs1 hs2 => neg_lt_neg (h2 s hs1 hs2)⟩
   · left; exact ⟨fun s hs1 hs2 => neg_lt_neg (h1 s hs1 hs2), fun s hs1 hs2 => neg_lt_neg (h2 s hs1 hs2)⟩
 
-private def z4 (a b c d : ℝ) : ZMod 4 → ℝ := ![a, b, c, d]
+def z4 (a b c d : ℝ) : ZMod 4 → ℝ := ![a, b, c, d]
 
 private lemma ds03 {z0 z1 z2 z3 : ℝ}
     (h : (z3 < z0 ∧ z1 < z3 ∧ z2 < z3) ∨ (z0 < z3 ∧ z3 < z1 ∧ z3 < z2)) :
@@ -608,7 +608,7 @@ private lemma ds31 {z0 z1 z2 z3 : ℝ}
       · simpa [z4, show (1 + 2 : ZMod 4) = 3 by decide] using h3
     · interval_cases s; simpa [z4, show (1 + 3 : ZMod 4) = 0 by decide] using h0
 
-private lemma quad_cover_P1 {z0 z5 z6 z2 z3 : ℝ}
+lemma quad_cover_P1 {z0 z5 z6 z2 z3 : ℝ}
     (hz23 : z2 < z3)
     (h05 : z0 ≠ z5) (h06 : z0 ≠ z6) (h02 : z0 ≠ z2) (h03 : z0 ≠ z3)
     (h56 : z5 ≠ z6) (h52 : z5 ≠ z2) (h53 : z5 ≠ z3) (h62 : z6 ≠ z2) (h63 : z6 ≠ z3)
@@ -654,7 +654,7 @@ private lemma quad_cover_P1 {z0 z5 z6 z2 z3 : ℝ}
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (ds32 (Or.inr ⟨h62', by linarith, h25'⟩))))))))
     · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (ds13 (Or.inl ⟨h60', h65', h26'⟩)))))))
 
-private lemma quad_cover_P2 {z0 z5 z6 z2 z3 : ℝ}
+lemma quad_cover_P2 {z0 z5 z6 z2 z3 : ℝ}
     (hz23 : z2 < z3)
     (h05 : z0 ≠ z5) (h06 : z0 ≠ z6) (h02 : z0 ≠ z2) (h03 : z0 ≠ z3)
     (h56 : z5 ≠ z6) (h52 : z5 ≠ z2) (h53 : z5 ≠ z3) (h62 : z6 ≠ z2) (h63 : z6 ≠ z3)
@@ -716,7 +716,7 @@ private lemma quad_cover_P2 {z0 z5 z6 z2 z3 : ℝ}
             · exact Or.inl (ds03 (Or.inl ⟨by linarith, by linarith, by linarith⟩))
             · exact Or.inr (Or.inr (Or.inr (Or.inl (ds31 (Or.inr ⟨by linarith, by linarith, by linarith⟩)))))
 
-private lemma quad_cover_P3 {z0 z5 z6 z2 z3 : ℝ}
+lemma quad_cover_P3 {z0 z5 z6 z2 z3 : ℝ}
     (hz23 : z2 < z3)
     (h05 : z0 ≠ z5) (h06 : z0 ≠ z6) (h02 : z0 ≠ z2) (h03 : z0 ≠ z3)
     (h56 : z5 ≠ z6) (h52 : z5 ≠ z2) (h53 : z5 ≠ z3) (h62 : z6 ≠ z2) (h63 : z6 ≠ z3)
@@ -790,7 +790,7 @@ private lemma quad_cover_P3 {z0 z5 z6 z2 z3 : ℝ}
             · exact Or.inr (Or.inr (Or.inl (ds21 (Or.inr ⟨by linarith, by linarith, by linarith⟩))))
             · exact Or.inr (Or.inr (Or.inr (Or.inl (ds31 (Or.inr ⟨by linarith, by linarith, by linarith⟩)))))
 
-private lemma quad_cover_P4 {z0 z5 z6 z2 z3 : ℝ}
+lemma quad_cover_P4 {z0 z5 z6 z2 z3 : ℝ}
     (hz23 : z2 < z3)
     (h05 : z0 ≠ z5) (h06 : z0 ≠ z6) (h02 : z0 ≠ z2) (h03 : z0 ≠ z3)
     (h56 : z5 ≠ z6) (h52 : z5 ≠ z2) (h53 : z5 ≠ z3) (h62 : z6 ≠ z2) (h63 : z6 ≠ z3)
