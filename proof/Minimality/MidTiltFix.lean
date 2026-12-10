@@ -420,15 +420,15 @@ private def depthSepZBool (c : List (Fin 6)) (a b : Nat) (rk : Fin 6 → Nat) : 
   ((List.range d).all (fun s => rk (c.getD ((b + (s + 1)) % k) 0) < zb) &&
    (List.range (k - 1 - d)).all (fun s => zb < rk (c.getD ((b + (d + 1 + s)) % k) 0)))
 
-private def p23List : List (List Nat) :=
+def p23List : List (List Nat) :=
   [[3, 3, 0, 2], [3, 0, 0, 1], [2, 0, 1, 1], [2, 3, 1, 2]]
 
-private def p32List : List Nat := [3, 3, 0, 2, 2]
+def p32List : List Nat := [3, 3, 0, 2, 2]
 
-private def p23Z (pi a : ZMod 4) : ZMod 4 :=
+def p23Z (pi a : ZMod 4) : ZMod 4 :=
   ((p23List.getD pi.val []).getD a.val 0 : ZMod 4)
 
-private def p32Z (a : ZMod 5) : ZMod 5 :=
+def p32Z (a : ZMod 5) : ZMod 5 :=
   (p32List.getD a.val 0 : ZMod 5)
 
 private def g0OrderOK (p : List (Fin 6)) : Bool :=
