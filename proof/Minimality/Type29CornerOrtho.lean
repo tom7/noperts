@@ -501,7 +501,310 @@ theorem isRupert_of_corner34_35_pent_OB6 {x : Fin 7 → ℝ³} (N : NF29 x) (hb0
     (lt_of_le_of_ne hOB.2.2 (fun hz => hZ ⟨h34, h35, hz⟩))
     ha0' hb2' h504' h245' h502' h652' h021'
 
+private theorem zmod4_cases (i : ZMod 4) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by
+  revert i; decide
+
+private def QQuad (z : ZMod 4 → ℝ) : Prop :=
+  (z 0 < z 2 ∨ z 2 < z 0) ∧
+    (z 0 < z 1 ∨ z 0 < z 3 ∨ z 2 < z 1 ∨ z 2 < z 3) ∧
+    (z 1 < z 0 ∨ z 1 < z 2 ∨ z 3 < z 0 ∨ z 3 < z 2)
+
+private theorem isOpen_qQuad : IsOpen {z : ZMod 4 → ℝ | QQuad z} := by
+  have h02 : IsOpen {z : ZMod 4 → ℝ | z 0 < z 2} := isOpen_lt (continuous_apply 0) (continuous_apply 2)
+  have h20 : IsOpen {z : ZMod 4 → ℝ | z 2 < z 0} := isOpen_lt (continuous_apply 2) (continuous_apply 0)
+  have h01 : IsOpen {z : ZMod 4 → ℝ | z 0 < z 1} := isOpen_lt (continuous_apply 0) (continuous_apply 1)
+  have h03 : IsOpen {z : ZMod 4 → ℝ | z 0 < z 3} := isOpen_lt (continuous_apply 0) (continuous_apply 3)
+  have h21 : IsOpen {z : ZMod 4 → ℝ | z 2 < z 1} := isOpen_lt (continuous_apply 2) (continuous_apply 1)
+  have h23 : IsOpen {z : ZMod 4 → ℝ | z 2 < z 3} := isOpen_lt (continuous_apply 2) (continuous_apply 3)
+  have h10 : IsOpen {z : ZMod 4 → ℝ | z 1 < z 0} := isOpen_lt (continuous_apply 1) (continuous_apply 0)
+  have h12 : IsOpen {z : ZMod 4 → ℝ | z 1 < z 2} := isOpen_lt (continuous_apply 1) (continuous_apply 2)
+  have h30 : IsOpen {z : ZMod 4 → ℝ | z 3 < z 0} := isOpen_lt (continuous_apply 3) (continuous_apply 0)
+  have h32 : IsOpen {z : ZMod 4 → ℝ | z 3 < z 2} := isOpen_lt (continuous_apply 3) (continuous_apply 2)
+  have a1 : IsOpen {z : ZMod 4 → ℝ | z 0 < z 2 ∨ z 2 < z 0} := h02.union h20
+  have a2 : IsOpen {z : ZMod 4 → ℝ | z 0 < z 1 ∨ z 0 < z 3 ∨ z 2 < z 1 ∨ z 2 < z 3} :=
+    h01.union (h03.union (h21.union h23))
+  have a3 : IsOpen {z : ZMod 4 → ℝ | z 1 < z 0 ∨ z 1 < z 2 ∨ z 3 < z 0 ∨ z 3 < z 2} :=
+    h10.union (h12.union (h30.union h32))
+  exact a1.inter (a2.inter a3)
+
+private theorem qQuad_scale (z : ZMod 4 → ℝ) (c : ℝ) (hc : 0 < c) (hz : QQuad z) :
+    QQuad (fun i => c * z i) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rcases hz.1 with h | h
+    · exact Or.inl (mul_lt_mul_of_pos_left h hc)
+    · exact Or.inr (mul_lt_mul_of_pos_left h hc)
+  · rcases hz.2.1 with h | h | h | h
+    · exact Or.inl (mul_lt_mul_of_pos_left h hc)
+    · exact Or.inr (Or.inl (mul_lt_mul_of_pos_left h hc))
+    · exact Or.inr (Or.inr (Or.inl (mul_lt_mul_of_pos_left h hc)))
+    · exact Or.inr (Or.inr (Or.inr (mul_lt_mul_of_pos_left h hc)))
+  · rcases hz.2.2 with h | h | h | h
+    · exact Or.inl (mul_lt_mul_of_pos_left h hc)
+    · exact Or.inr (Or.inl (mul_lt_mul_of_pos_left h hc))
+    · exact Or.inr (Or.inr (Or.inl (mul_lt_mul_of_pos_left h hc)))
+    · exact Or.inr (Or.inr (Or.inr (mul_lt_mul_of_pos_left h hc)))
+
+private theorem isCyclicUnimodal_qQuad {z : ZMod 4 → ℝ} (hinj : Function.Injective z)
+    (hz : QQuad z) : IsCyclicUnimodal z := by
+  refine ⟨hinj, ?_⟩
+  obtain ⟨a, _, ha⟩ := Finset.exists_max_image (Finset.univ : Finset (ZMod 4)) z ⟨0, Finset.mem_univ _⟩
+  have hlt : ∀ u : ZMod 4, u ≠ a → z u < z a := fun u hu =>
+    lt_of_le_of_ne (ha u (Finset.mem_univ _)) (fun h => hu (hinj h))
+  have ha_loc : z (a - 1) < z a ∧ z (a + 1) < z a :=
+    ⟨hlt (a - 1) (by rcases zmod4_cases a with rfl | rfl | rfl | rfl <;> decide),
+     hlt (a + 1) (by rcases zmod4_cases a with rfl | rfl | rfl | rfl <;> decide)⟩
+  have hf : Finset.univ.filter (fun i : ZMod 4 => z (i - 1) < z i ∧ z (i + 1) < z i) = {a} := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+    constructor
+    · intro hi
+      by_contra hia
+      rcases zmod4_cases a with rfl | rfl | rfl | rfl <;>
+        rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+        (try exact absurd rfl hia)
+      · have h1 := hlt 1 (by decide)
+        have h1' : z 0 < z 1 := by simpa only [show (1 - 1 : ZMod 4) = 0 from rfl] using hi.1
+        linarith only [h1, h1']
+      · have h30 := hlt 3 (by decide); have h10 := hlt 1 (by decide)
+        have h12 : z 1 < z 2 := by simpa only [show (2 - 1 : ZMod 4) = 1 from rfl] using hi.1
+        have h32 : z 3 < z 2 := by simpa only [show (2 + 1 : ZMod 4) = 3 from rfl] using hi.2
+        rcases hz.2.1 with h | h | h | h <;> linarith only [h, h30, h10, h12, h32]
+      · have h3 := hlt 3 (by decide)
+        have h3' : z 0 < z 3 := by simpa only [show (3 + 1 : ZMod 4) = 0 from rfl] using hi.2
+        linarith only [h3, h3']
+      · have h0 := hlt 0 (by decide)
+        have h0' : z 1 < z 0 := by simpa only [show (0 + 1 : ZMod 4) = 1 from rfl] using hi.2
+        linarith only [h0, h0']
+      · have h2 := hlt 2 (by decide)
+        have h2' : z 1 < z 2 := by simpa only [show (2 - 1 : ZMod 4) = 1 from rfl] using hi.1
+        linarith only [h2, h2']
+      · have h01 := hlt 0 (by decide); have h21 := hlt 2 (by decide)
+        have h23 : z 2 < z 3 := by simpa only [show (3 - 1 : ZMod 4) = 2 from rfl] using hi.1
+        have h03 : z 0 < z 3 := by simpa only [show (3 + 1 : ZMod 4) = 0 from rfl] using hi.2
+        rcases hz.2.2 with h | h | h | h <;> linarith only [h, h01, h21, h23, h03]
+      · have h12 := hlt 1 (by decide); have h32 := hlt 3 (by decide)
+        have h30 : z 3 < z 0 := by simpa only [show (0 - 1 : ZMod 4) = 3 from rfl] using hi.1
+        have h10 : z 1 < z 0 := by simpa only [show (0 + 1 : ZMod 4) = 1 from rfl] using hi.2
+        rcases hz.2.1 with h | h | h | h <;> linarith only [h, h12, h32, h30, h10]
+      · have h1 := hlt 1 (by decide)
+        have h1' : z 2 < z 1 := by simpa only [show (1 + 1 : ZMod 4) = 2 from rfl] using hi.2
+        linarith only [h1, h1']
+      · have h3 := hlt 3 (by decide)
+        have h3' : z 2 < z 3 := by simpa only [show (3 - 1 : ZMod 4) = 2 from rfl] using hi.1
+        linarith only [h3, h3']
+      · have h0 := hlt 0 (by decide)
+        have h0' : z 3 < z 0 := by simpa only [show (0 - 1 : ZMod 4) = 3 from rfl] using hi.1
+        linarith only [h0, h0']
+      · have h23 := hlt 2 (by decide); have h03 := hlt 0 (by decide)
+        have h01 : z 0 < z 1 := by simpa only [show (1 - 1 : ZMod 4) = 0 from rfl] using hi.1
+        have h21 : z 2 < z 1 := by simpa only [show (1 + 1 : ZMod 4) = 2 from rfl] using hi.2
+        rcases hz.2.2 with h | h | h | h <;> linarith only [h, h23, h03, h01, h21]
+      · have h2 := hlt 2 (by decide)
+        have h2' : z 3 < z 2 := by simpa only [show (2 + 1 : ZMod 4) = 3 from rfl] using hi.2
+        linarith only [h2, h2']
+    · rintro rfl; exact ha_loc
+  rw [hf, Finset.card_singleton]
+
+private theorem corner34_35_quad_dets {x : Fin 7 → ℝ³} (N : NF29 x) (hb0 : 0 < N.b0)
+    (ha0' : 0 < N.a0 + N.h0 * N.s) (ha2' : 0 < N.a2 + N.h2 * N.s)
+    (hb2' : 0 < N.b2 + N.h2 * N.t)
+    (h652' : 0 < N.s * (1 - N.b2) + N.a2 * (N.t - 1) - N.h2 * N.s)
+    (σ : ℝ) (hσD : 0 < σ * (-det3 N.E₁ N.E₂ N.E₃)) :
+    let q : ZMod 4 → ℝ³ := ![x 1, x 4, x 6, x 5]
+    let u₀ : ℝ³ := x 3 - x 6
+    (∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 → 0 < det3 (q (i + 1) - q i) (q j - q i) (σ • u₀)) ∧
+    (∀ i : ZMod 4, 0 < det3 (q (i + 1) - q i) (x 0 - q i) (σ • u₀)) ∧
+    (∀ i : ZMod 4, 0 < det3 (q (i + 1) - q i) (x 2 - q i) (σ • u₀)) ∧
+    (0 < det3 (q (0 + 1) - q 0) (x 3 - q 0) (σ • u₀)) ∧
+    (0 < det3 (q (3 + 1) - q 3) (x 3 - q 3) (σ • u₀)) := by
+  dsimp only
+  set q : ZMod 4 → ℝ³ := ![x 1, x 4, x 6, x 5]
+  set u₀ : ℝ³ := x 3 - x 6
+  have hq0 : q 0 = x 1 := rfl
+  have hq1 : q 1 = x 4 := rfl
+  have hq2 : q 2 = x 6 := rfl
+  have hq3 : q 3 = x 5 := rfl
+  have hDet : ∀ (a b : ℝ³) (c : ℝ),
+      det3 a b (σ • u₀) = c * (σ * (-det3 N.E₁ N.E₂ N.E₃)) → 0 < c →
+      0 < det3 a b (σ • u₀) := fun a b c he hc => by rw [he]; exact mul_pos hc hσD
+  have h0_14 : 0 < N.b0 + N.h0 * N.t := add_pos hb0 (mul_pos N.hh0 N.ht)
+  have h0_46 : 0 < (N.s - 1) * N.b0 + N.t * (1 - N.a0 - N.h0) := by
+    have h1ah : N.b0 < 1 - N.a0 - N.h0 := by linarith only [N.t345_0]
+    nlinarith [N.hst, N.ht, hb0]
+  have h0_65 : 0 < N.s * (1 - N.b0) + N.a0 * (N.t - 1) - N.h0 * N.s := by linarith only [N.d035]
+  have h2_46 : 0 < N.b2 * N.s + (1 - N.h2 - N.a2) * N.t - N.b2 := N.d234
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro i j hji hji1
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
+      (try exact absurd rfl hji) <;> (try exact absurd rfl hji1) <;>
+      simp only [show (0 + 1 : ZMod 4) = 1 from rfl, show (1 + 1 : ZMod 4) = 2 from rfl,
+        show (2 + 1 : ZMod 4) = 3 from rfl, show (3 + 1 : ZMod 4) = 0 from rfl, hq0, hq1, hq2, hq3]
+    · exact hDet _ _ N.t (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) N.ht
+    · exact hDet _ _ 1 (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) one_pos
+    · exact hDet _ _ N.t (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) N.ht
+    · exact hDet _ _ (N.s + N.t - 1) (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring)
+        (by linarith only [N.hst])
+    · exact hDet _ _ N.s (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) N.hs
+    · exact hDet _ _ (N.s + N.t - 1) (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring)
+        (by linarith only [N.hst])
+    · exact hDet _ _ 1 (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) one_pos
+    · exact hDet _ _ N.s (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) N.hs
+  · intro i
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      simp only [show (0 + 1 : ZMod 4) = 1 from rfl, show (1 + 1 : ZMod 4) = 2 from rfl,
+        show (2 + 1 : ZMod 4) = 3 from rfl, show (3 + 1 : ZMod 4) = 0 from rfl, hq0, hq1, hq2, hq3]
+    · exact hDet _ _ _ (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) h0_14
+    · exact hDet _ _ _ (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) h0_46
+    · exact hDet _ _ _ (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) h0_65
+    · exact hDet _ _ _ (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) ha0'
+  · intro i
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      simp only [show (0 + 1 : ZMod 4) = 1 from rfl, show (1 + 1 : ZMod 4) = 2 from rfl,
+        show (2 + 1 : ZMod 4) = 3 from rfl, show (3 + 1 : ZMod 4) = 0 from rfl, hq0, hq1, hq2, hq3]
+    · exact hDet _ _ _ (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) hb2'
+    · exact hDet _ _ _ (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) h2_46
+    · exact hDet _ _ _ (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) h652'
+    · exact hDet _ _ _ (by simp only [u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) ha2'
+  · exact hDet _ _ N.t (by simp only [show (0 + 1 : ZMod 4) = 1 from rfl, hq0, hq1, u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) N.ht
+  · exact hDet _ _ N.s (by simp only [show (3 + 1 : ZMod 4) = 0 from rfl, hq3, hq0, u₀, det3_smul_right]; nf29_simp N; simp only [det3c]; ring) N.hs
+
+/-- **Right-angle corner stratum `36 ⊥ 46, 36 ⊥ 56` (projected quadrilateral regime)**:
+when `x 3 - x 6` is perpendicular to `x 4 - x 6` and `x 5 - x 6` and the `x 3 - x 6`
+projections of `x 0` and `x 2` lie strictly inside the quadrilateral `(1, 4, 6, 5)`, tilting
+`±(x 3 - x 6)` along `±(x 6 - x 1)` yields a Rupert view via `isRupert_of_tilted_unimodal'`. -/
+theorem isRupert_of_corner34_35_quad {x : Fin 7 → ℝ³} (N : NF29 x) (hb0 : 0 < N.b0)
+    (h34 : ⟪x 3 - x 6, x 4 - x 6⟫ = 0) (h35 : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
+    (ha0' : 0 < N.a0 + N.h0 * N.s) (ha2' : 0 < N.a2 + N.h2 * N.s)
+    (hb2' : 0 < N.b2 + N.h2 * N.t)
+    (h652' : 0 < N.s * (1 - N.b2) + N.a2 * (N.t - 1) - N.h2 * N.s) :
+    IsRupert (univ.image x) := by
+  classical
+  set u₀ : ℝ³ := x 3 - x 6
+  have hu₀ : u₀ ≠ 0 := sub_ne_zero.mpr (N.inj.ne (by decide))
+  obtain ⟨hE1, hE2⟩ := inner_E1_E2_eq_zero_of_corner34_35 N h34 h35
+  have h16 : ⟪x 1 - x 6, u₀⟫ = 0 := by
+    have e : x 1 - x 6 = (-N.s) • N.E₁ + (-N.t) • N.E₂ := by nf29_vec N
+    rw [e, inner_add_left, real_inner_smul_left, real_inner_smul_left, hE1, hE2]; ring
+  have h46 : ⟪x 4 - x 6, u₀⟫ = 0 := by rw [real_inner_comm]; exact h34
+  have h56 : ⟪x 5 - x 6, u₀⟫ = 0 := by rw [real_inner_comm]; exact h35
+  have hDneg : -det3 N.E₁ N.E₂ N.E₃ ≠ 0 := neg_ne_zero.mpr N.hD
+  set q : ZMod 4 → ℝ³ := ![x 1, x 4, x 6, x 5]
+  have hq0 : q 0 = x 1 := rfl
+  have hq1 : q 1 = x 4 := rfl
+  have hq2 : q 2 = x 6 := rfl
+  have hq3 : q 3 = x 5 := rfl
+  have hqV : ∀ i, q i ∈ univ.image x := fun i => by
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> exact mem_image_of_mem x (mem_univ _)
+  have haff : N.s • x 4 + N.t • x 5 = (N.s + N.t - 1) • x 1 + x 6 := by nf29_vec N
+  have hv_ne : x 6 - x 1 ≠ 0 := sub_ne_zero.mpr (N.inj.ne (by decide))
+  have hv_pos : 0 < ⟪x 6 - x 1, x 6 - x 1⟫ := real_inner_self_pos.mpr hv_ne
+  let σ : ℝ := if 0 < -det3 N.E₁ N.E₂ N.E₃ then 1 else -1
+  have hσne : σ ≠ 0 := by dsimp [σ]; split_ifs <;> norm_num
+  have hσD : 0 < σ * (-det3 N.E₁ N.E₂ N.E₃) := by
+    dsimp [σ]
+    split_ifs with h
+    · linarith
+    · have hlt : -det3 N.E₁ N.E₂ N.E₃ < 0 := lt_of_le_of_ne (not_lt.mp h) hDneg
+      linarith
+  obtain ⟨hcyc0, h0_0, h2_0, h3_0, h3_3⟩ :=
+    corner34_35_quad_dets N hb0 ha0' ha2' hb2' h652' σ hσD
+  set u : ℝ³ := σ • u₀
+  set v : ℝ³ := σ • (x 6 - x 1)
+  have hu : u ≠ 0 := smul_ne_zero hσne hu₀
+  refine isRupert_of_tilted_unimodal' (univ.image x) u v hu (by norm_num) q hqV
+    (fun i j h1 h2 => Or.inl (hcyc0 i j h1 h2)) ?_ QQuad isOpen_qQuad qQuad_scale ?_
+    (fun z hz hq => isCyclicUnimodal_qQuad hz hq)
+  · intro y hy hyx i
+    obtain ⟨k, _, rfl⟩ := Finset.mem_image.mp hy
+    rcases fin7_cases k with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact Or.inl (h0_0 i)
+    · exact False.elim (hyx 0 rfl)
+    · exact Or.inl (h2_0 i)
+    · rcases zmod4_cases i with rfl | rfl | rfl | rfl
+      · exact Or.inl h3_0
+      · refine Or.inr ⟨?_, ?_⟩
+        · have e : x 3 - x 4 = (x 6 - x 4) + u₀ := by dsimp only [u₀]; abel
+          rw [show (1 + 1 : ZMod 4) = 2 from rfl, hq2, hq1, e]
+          simp only [u, u₀, det3_expand, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply,
+            smul_eq_mul]; ring
+        · have e2 : det3 (x 6 - x 4) (x 3 - x 4) v = det3 (x 6 - x 4) (x 1 - x 4) u := by
+            simp only [u, v, u₀, det3_expand, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
+          rw [show (1 + 1 : ZMod 4) = 2 from rfl, hq2, hq1, e2]
+          exact hcyc0 1 0 (by decide) (by decide)
+      · refine Or.inr ⟨?_, ?_⟩
+        · rw [show (2 + 1 : ZMod 4) = 3 from rfl, hq3, hq2]
+          simp only [u, u₀, det3_expand, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
+        · have e2 : det3 (x 5 - x 6) (x 3 - x 6) v = det3 (x 5 - x 6) (x 1 - x 6) u := by
+            simp only [u, v, u₀, det3_expand, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
+          rw [show (2 + 1 : ZMod 4) = 3 from rfl, hq3, hq2, e2]
+          exact hcyc0 2 0 (by decide) (by decide)
+      · exact Or.inl h3_3
+    · exact False.elim (hyx 1 rfl)
+    · exact False.elim (hyx 3 rfl)
+    · exact False.elim (hyx 2 rfl)
+  · filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
+    set z : ZMod 4 → ℝ := fun i => ⟪q i, u + ε • v⟫
+    have hz02 : z 0 ≠ z 2 := by
+      have h0u : ⟪q 0, u⟫ = ⟪q 2, u⟫ := by
+        rw [hq0, hq2]
+        have : ⟪x 1, u⟫ - ⟪x 6, u⟫ = σ * ⟪x 1 - x 6, u₀⟫ := by
+          simp only [u, inner_sub_left, real_inner_smul_right]; ring
+        rw [h16, mul_zero] at this
+        linarith only [this]
+      have h0v : ⟪q 0, v⟫ ≠ ⟪q 2, v⟫ := by
+        rw [hq0, hq2]
+        have : ⟪x 6, v⟫ - ⟪x 1, v⟫ = σ * ⟪x 6 - x 1, x 6 - x 1⟫ := by
+          simp only [v, inner_sub_left, real_inner_smul_right]; ring
+        have hne : σ * ⟪x 6 - x 1, x 6 - x 1⟫ ≠ 0 := mul_ne_zero hσne hv_pos.ne'
+        intro heq; apply hne; linarith only [this, heq]
+      intro heq
+      apply h0v
+      have : ⟪q 0, u⟫ + ε * ⟪q 0, v⟫ = ⟪q 2, u⟫ + ε * ⟪q 2, v⟫ := by
+        simpa only [z, inner_add_right, real_inner_smul_right] using heq
+      have : ε * (⟪q 0, v⟫ - ⟪q 2, v⟫) = 0 := by linarith only [this, h0u]
+      exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left hε.ne')
+    have hlin : N.s * z 1 + N.t * z 3 = (N.s + N.t - 1) * z 0 + z 2 := by
+      dsimp only [z]
+      rw [hq0, hq1, hq2, hq3]
+      have := congrArg (fun w => ⟪w, u + ε • v⟫) haff
+      simpa only [inner_add_left, real_inner_smul_left] using this
+    refine ⟨ne_iff_lt_or_gt.mp hz02, ?_, ?_⟩
+    · by_contra hcon; push Not at hcon
+      rcases ne_iff_lt_or_gt.mp hz02 with h02 | h20
+      · have hA : (N.s + N.t) * z 0 < (N.s + N.t - 1) * z 0 + z 2 := by linarith only [h02]
+        have hB : N.s * z 1 + N.t * z 3 ≤ (N.s + N.t) * z 0 := by
+          have h1 := mul_le_mul_of_nonneg_left hcon.1 N.hs.le
+          have h2 := mul_le_mul_of_nonneg_left hcon.2.1 N.ht.le
+          linarith only [h1, h2]
+        linarith only [hA, hB, hlin]
+      · have hA : (N.s + N.t) * z 2 < (N.s + N.t - 1) * z 0 + z 2 := by
+          have : 0 < (N.s + N.t - 1) * (z 0 - z 2) := mul_pos (by linarith only [N.hst]) (sub_pos.mpr h20)
+          linarith only [this]
+        have hB : N.s * z 1 + N.t * z 3 ≤ (N.s + N.t) * z 2 := by
+          have h1 := mul_le_mul_of_nonneg_left hcon.2.2.1 N.hs.le
+          have h2 := mul_le_mul_of_nonneg_left hcon.2.2.2 N.ht.le
+          linarith only [h1, h2]
+        linarith only [hA, hB, hlin]
+    · by_contra hcon; push Not at hcon
+      rcases ne_iff_lt_or_gt.mp hz02 with h02 | h20
+      · have hA : (N.s + N.t - 1) * z 0 + z 2 < (N.s + N.t) * z 2 := by
+          have : 0 < (N.s + N.t - 1) * (z 2 - z 0) := mul_pos (by linarith only [N.hst]) (sub_pos.mpr h02)
+          linarith only [this]
+        have hB : (N.s + N.t) * z 2 ≤ N.s * z 1 + N.t * z 3 := by
+          have h1 := mul_le_mul_of_nonneg_left hcon.2.1 N.hs.le
+          have h2 := mul_le_mul_of_nonneg_left hcon.2.2.2 N.ht.le
+          linarith only [h1, h2]
+        linarith only [hA, hB, hlin]
+      · have hA : (N.s + N.t - 1) * z 0 + z 2 < (N.s + N.t) * z 0 := by linarith only [h20]
+        have hB : (N.s + N.t) * z 0 ≤ N.s * z 1 + N.t * z 3 := by
+          have h1 := mul_le_mul_of_nonneg_left hcon.1 N.hs.le
+          have h2 := mul_le_mul_of_nonneg_left hcon.2.2.1 N.ht.le
+          linarith only [h1, h2]
+        linarith only [hA, hB, hlin]
+
 end Minimality.H29
 
 #print axioms Minimality.H29.isRupert_of_corner34_35_pent
 #print axioms Minimality.H29.isRupert_of_corner34_35_pent_OB6
+#print axioms Minimality.H29.isRupert_of_corner34_35_quad
