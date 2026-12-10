@@ -1,4 +1,5 @@
 import Minimality.TailRowsEG
+import Minimality.RowDirs
 import Minimality.HeadRowsC0234
 
 set_option autoImplicit false
@@ -44,10 +45,8 @@ lemma rhoT6_eq (Y : Fin 7 → Fin 3 → ℝ) {s t : ℝ} (H : Facts Y s t) :
   obtain ⟨e30, e31, e32⟩ := x3coords H
   funext i; fin_cases i <;> chk3
 
-lemma dotp_pos0 (r : Fin 3 → ℝ) (h : r 0 ≠ 0) : 0 < dotp r r := by
-  unfold dotp; nlinarith [sq_pos_of_ne_zero h, sq_nonneg (r 1), sq_nonneg (r 2)]
-lemma dotp_pos2 (r : Fin 3 → ℝ) (h : r 2 ≠ 0) : 0 < dotp r r := by
-  unfold dotp; nlinarith [sq_pos_of_ne_zero h, sq_nonneg (r 1), sq_nonneg (r 0)]
+lemma dotp_pos0 (r : Fin 3 → ℝ) (h : r 0 ≠ 0) : 0 < dotp r r := RowDirs.dotp_pos0 r h
+lemma dotp_pos2 (r : Fin 3 → ℝ) (h : r 2 ≠ 0) : 0 < dotp r r := RowDirs.dotp_pos2 r h
 
 /-! ## cycle (0,2,6,4) -/
 def y0264 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 2, Y 6, Y 4]

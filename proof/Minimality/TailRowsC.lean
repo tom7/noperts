@@ -1,9 +1,9 @@
 import Minimality.TailRowsB
 import Minimality.RowC01234N
+import Minimality.RowDirs
 
 set_option autoImplicit false
 set_option maxHeartbeats 8000000
-set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
 
 namespace Minimality.TailRowsC
@@ -58,10 +58,8 @@ macro "tie5 " d:term ", " m:term ", " mu:term ", " hmu:term ", " hd:term : tacti
   exact det_pos_of_cr _ _ $d $m $mu $hmu (by chk6) (by chk6) (by chk6) $hd))
 
 lemma tie_dir (m1 m2 : Fin 3 → ℝ) (h : 0 < dotp (cr3 m1 m2) (cr3 m1 m2)) :
-    ∃ d : Fin 3 → ℝ, 0 < dotp m1 d ∧ 0 < dotp m2 d := by
-  refine ⟨cr3 m2 (cr3 m1 m2) + cr3 (cr3 m1 m2) m1, ?_, ?_⟩
-  · rw [(dirlem m1 m2 _ rfl).1]; exact h
-  · rw [(dirlem m1 m2 _ rfl).2]; exact h
+    ∃ d : Fin 3 → ℝ, 0 < dotp m1 d ∧ 0 < dotp m2 d :=
+  RowDirs.tie_dir m1 m2 h
 
 lemma det_pos_of_cr (u w d m : Fin 3 → ℝ) (μ : ℝ) (hμ : 0 < μ)
     (h0 : cr3 u w 0 = μ * m 0) (h1 : cr3 u w 1 = μ * m 1) (h2 : cr3 u w 2 = μ * m 2)
@@ -71,16 +69,8 @@ lemma det_pos_of_cr (u w d m : Fin 3 → ℝ) (μ : ℝ) (hμ : 0 < μ)
   rw [h0, h1, h2]; nlinarith [mul_pos hμ hd]
 
 lemma dotp_pos_of_det (u w r : Fin 3 → ℝ) (h : 0 < (Matrix.of ![u, w, r]).det) :
-    0 < dotp r r := by
-  by_contra hc
-  push Not at hc
-  have h0 : r 0 = 0 := by
-    unfold dotp at hc; nlinarith [sq_nonneg (r 0), sq_nonneg (r 1), sq_nonneg (r 2)]
-  have h1 : r 1 = 0 := by
-    unfold dotp at hc; nlinarith [sq_nonneg (r 0), sq_nonneg (r 1), sq_nonneg (r 2)]
-  have h2 : r 2 = 0 := by
-    unfold dotp at hc; nlinarith [sq_nonneg (r 0), sq_nonneg (r 1), sq_nonneg (r 2)]
-  rw [det_eq_dot] at h; unfold dotp at h; rw [h0, h1, h2] at h; simp at h
+    0 < dotp r r :=
+  RowDirs.dotp_pos_of_det u w r h
 
 /-! ### cycles -/
 def y2346 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 2, Y 3, Y 4, Y 6]

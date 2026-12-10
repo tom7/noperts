@@ -11,95 +11,13 @@ namespace Minimality.LamZeroRows
 
 open scoped Topology Matrix
 open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows Minimality.TailRowsEG
-  Minimality.WedgeClosure
-
-private lemma det_y053 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (v : Fin 3 → ℝ) :
-    (Matrix.of ![Y 5 - Y 0, Y 3 - Y 0, v]).det =
-      s * (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, v]).det := by
-  rw [H.hx3]; simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-    smul_eq_mul]; ring
-
-private lemma det_y530 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (v : Fin 3 → ℝ) :
-    (Matrix.of ![Y 3 - Y 5, Y 0 - Y 5, v]).det =
-      s * (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, v]).det := by
-  have h1 : Y 3 - Y 5 = s • (Y 4 - Y 0) + (t - 1) • (Y 5 - Y 0) := by
-    have hsub : Y 3 - Y 5 = (Y 3 - Y 0) - (Y 5 - Y 0) := by abel
-    rw [hsub, H.hx3]; module
-  rw [h1]; simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-    smul_eq_mul]; ring
-
-private lemma det_y534 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (v : Fin 3 → ℝ) :
-    (Matrix.of ![Y 3 - Y 5, Y 4 - Y 5, v]).det =
-      (s + t - 1) * (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, v]).det := by
-  have h1 : Y 3 - Y 5 = s • (Y 4 - Y 0) + (t - 1) • (Y 5 - Y 0) := by
-    have hsub : Y 3 - Y 5 = (Y 3 - Y 0) - (Y 5 - Y 0) := by abel
-    rw [hsub, H.hx3]; module
-  have h4 : Y 4 - Y 5 = (Y 4 - Y 0) - (Y 5 - Y 0) := by abel
-  rw [h1, h4]; simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-    smul_eq_mul]; ring
-
-private def y0536 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 3, Y 6]
-
-private lemma hy_mem_image {Y : Fin 7 → Fin 3 → ℝ} :
-    ∀ i : ZMod 4, y0536 Y i ∈ Finset.univ.image Y := by
-  intro i
-  have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by revert i; decide
-  rcases hi with rfl | rfl | rfl | rfl <;> exact Finset.mem_image_of_mem Y (Finset.mem_univ _)
+  Minimality.WedgeClosure Minimality.PStarPivot Minimality.TailLamPos
 
 private lemma det3_add_smul (a b u v : Fin 3 → ℝ) (ε : ℝ) :
     (Matrix.of ![a, b, u + ε • v]).det =
       (Matrix.of ![a, b, u]).det + ε * (Matrix.of ![a, b, v]).det := by
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
-
-private lemma sigma05_mem_closure_convSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    {q₀ : Fin 3 → ℝ} (hy_inj : Function.Injective (y0536 Y))
-    (hq₀ : q₀ ∈ cellSet (Finset.univ.image Y) (y0536 Y)) :
-    Y 0 - Y 5 ∈ closure (convSet (y0536 Y)) := by
-  have hy0 : y0536 Y 0 = Y 0 := rfl
-  have hy1 : y0536 Y 1 = Y 5 := rfl
-  have hy2 : y0536 Y 2 = Y 3 := rfl
-  have hy3 : y0536 Y 3 = Y 6 := rfl
-  refine Minimality.CornerEQ.mem_closure_convSet
-    (cellSet_subset_convSet (by norm_num) hy_inj hy_mem_image hq₀) fun i => ?_
-  have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := (by decide : ∀ z : ZMod 4, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3) i
-  rcases hi with rfl | rfl | rfl | rfl
-  · dsimp [omega]
-    rw [show (0 : ZMod 4) + 1 = 1 by decide, show (0 : ZMod 4) + 2 = 2 by decide, hy0, hy1, hy2]
-    have heq : (Matrix.of ![Y 5 - Y 0, Y 3 - Y 0, Y 0 - Y 5]).det = 0 := by
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
-    rw [heq]
-  · dsimp [omega]
-    rw [show (1 : ZMod 4) + 1 = 2 by decide, show (1 : ZMod 4) + 2 = 3 by decide, hy1, hy2, hy3]
-    have heq : (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, Y 0 - Y 5]).det =
-        -s * (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 5 - Y 0]).det := by
-      have h35 : Y 3 - Y 5 = (Y 3 - Y 0) - (Y 5 - Y 0) := by abel
-      rw [h35, H.hx3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-        smul_eq_mul]; ring
-    rw [heq]; simpa only [mul_neg, neg_mul] using (mul_pos H.hs (neg_pos.mpr H.b5)).le
-  · dsimp [omega]
-    rw [show (2 : ZMod 4) + 1 = 3 by decide, show (2 : ZMod 4) + 2 = 0 by decide, hy2, hy3, hy0]
-    have heq : (Matrix.of ![Y 6 - Y 3, Y 0 - Y 3, Y 0 - Y 5]).det =
-        -s * (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 5 - Y 0]).det := by
-      have h63 : Y 6 - Y 3 = (Y 6 - Y 0) - (Y 3 - Y 0) := by abel
-      have h03 : Y 0 - Y 3 = -(Y 3 - Y 0) := by abel
-      rw [h63, h03, H.hx3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-        Pi.neg_apply, smul_eq_mul]; ring
-    rw [heq]; simpa only [mul_neg, neg_mul] using (mul_pos H.hs (neg_pos.mpr H.b5)).le
-  · dsimp [omega]
-    rw [show (3 : ZMod 4) + 1 = 0 by decide, show (3 : ZMod 4) + 2 = 1 by decide, hy3, hy0, hy1]
-    have heq : (Matrix.of ![Y 0 - Y 6, Y 5 - Y 6, Y 0 - Y 5]).det = 0 := by
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
-    rw [heq]
 
 /-- Lam = 0 case: closure of the cell cone of `rho1` via the wedge lemma. -/
 lemma rho1_closure_lam0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)

@@ -1,5 +1,6 @@
 import Minimality.PStarPivot
 import Minimality.CornerEQCert
+import Minimality.TailRowsE
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -11,48 +12,7 @@ set_option linter.unusedSimpArgs false
 namespace Minimality.TailRowT0536
 
 open scoped Topology Matrix
-open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows
-
-private lemma det3_add_smul (a b u v : Fin 3 → ℝ) (ε : ℝ) :
-    (Matrix.of ![a, b, u + ε • v]).det =
-      (Matrix.of ![a, b, u]).det + ε * (Matrix.of ![a, b, v]).det := by
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
-
-/-- Closure of a cell cone by perturbing along a direction `d` that is strictly positive on every
-vanishing cell determinant of `ρ`. -/
-theorem mem_closure_cellSet_dir {k : ℕ} [NeZero k] {Y : Finset (Fin 3 → ℝ)}
-    {y : ZMod k → Fin 3 → ℝ} {ρ d : Fin 3 → ℝ}
-    (h : ∀ i : ZMod k, ∀ v ∈ Y, v ≠ y i → v ≠ y (i + 1) →
-      0 < (Matrix.of ![y (i + 1) - y i, v - y i, ρ]).det ∨
-      ((Matrix.of ![y (i + 1) - y i, v - y i, ρ]).det = 0 ∧
-        0 < (Matrix.of ![y (i + 1) - y i, v - y i, d]).det)) :
-    (∃ q₀, q₀ ∈ cellSet Y y) ∧ ρ ∈ closure (cellSet Y y) := by
-  have hev : ∀ᶠ ε : ℝ in nhdsWithin 0 (Set.Ioi 0), ρ + ε • d ∈ cellSet Y y := by
-    have hfin : ∀ᶠ ε : ℝ in nhdsWithin 0 (Set.Ioi 0), ∀ i : ZMod k, ∀ v ∈ Y,
-        v ≠ y i → v ≠ y (i + 1) → 0 < (Matrix.of ![y (i + 1) - y i, v - y i, ρ + ε • d]).det := by
-      rw [Filter.eventually_all]; intro i
-      rw [Filter.eventually_all_finset]; intro v hv
-      by_cases h1 : v ≠ y i ∧ v ≠ y (i + 1)
-      · rcases h i v hv h1.1 h1.2 with hp | ⟨hz, hd⟩
-        · have hcont : Continuous fun ε : ℝ =>
-              (Matrix.of ![y (i + 1) - y i, v - y i, ρ + ε • d]).det := by
-            simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-              Matrix.cons_val_one, Matrix.cons_val, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-            fun_prop
-          have hlt : ∀ᶠ ε : ℝ in 𝓝 0, 0 < (Matrix.of ![y (i + 1) - y i, v - y i, ρ + ε • d]).det :=
-            hcont.continuousAt.eventually (lt_mem_nhds (by simpa using hp))
-          have := Filter.Eventually.filter_mono (nhdsWithin_le_nhds (s := Set.Ioi (0:ℝ))) hlt
-          filter_upwards [this] with ε hε _ _ using hε
-        · filter_upwards [self_mem_nhdsWithin] with ε hε _ _
-          rw [det3_add_smul, hz, zero_add]; exact mul_pos hε hd
-      · exact Filter.Eventually.of_forall fun ε a b => absurd ⟨a, b⟩ h1
-    filter_upwards [hfin] with ε hε i v hv hvi hvi1 using hε i v hv hvi hvi1
-  obtain ⟨ε, hq⟩ := hev.exists
-  refine ⟨⟨_, hq⟩, Minimality.CornerEQ.mem_closure_cellSet hq fun i v hv h1 h2 => ?_⟩
-  rcases h i v hv h1 h2 with hp | ⟨hz, _⟩
-  · exact hp.le
-  · exact hz.ge
+open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows Minimality.TailRowsE
 
 set_option hygiene false in
 macro "fprep" : tactic => `(tactic| (

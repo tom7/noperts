@@ -1,5 +1,6 @@
 import Minimality.HeadRowsB
 import Minimality.NotFacetBundle
+import Minimality.RowDirs
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -16,26 +17,15 @@ def dF (Y : Fin 7 → Fin 3 → ℝ) (k : Fin 7) : ℝ :=
   (Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y k - Y 2]).det * (-1)
 def cC6 (Y : Fin 7 → Fin 3 → ℝ) : ℝ := (Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det
 
-def cr3 (u v : Fin 3 → ℝ) : Fin 3 → ℝ :=
-  ![u 1 * v 2 - u 2 * v 1, u 2 * v 0 - u 0 * v 2, u 0 * v 1 - u 1 * v 0]
-def dotp (u v : Fin 3 → ℝ) : ℝ := u 0 * v 0 + u 1 * v 1 + u 2 * v 2
-
+abbrev cr3 := RowDirs.cr3
+abbrev dotp := RowDirs.dotp
 lemma det_eq_dot (u w d : Fin 3 → ℝ) :
-    (Matrix.of ![u, w, d]).det = dotp (cr3 u w) d := by
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val, cr3, dotp]; ring
-
-/-- direction `d = n2 x r + r x n1` (`r = n1 x n2`) has `n1 . d = n2 . d = |r|^2`. -/
+    (Matrix.of ![u, w, d]).det = dotp (cr3 u w) d := RowDirs.det_eq_dot u w d
 lemma dirlem (n1 n2 : Fin 3 → ℝ) :
     dotp n1 (cr3 n2 (cr3 n1 n2) + cr3 (cr3 n1 n2) n1) = dotp (cr3 n1 n2) (cr3 n1 n2) ∧
-    dotp n2 (cr3 n2 (cr3 n1 n2) + cr3 (cr3 n1 n2) n1) = dotp (cr3 n1 n2) (cr3 n1 n2) := by
-  simp only [dotp, cr3, Pi.add_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  constructor <;> ring
-
-lemma dotp_pos (r : Fin 3 → ℝ) (h : r 1 ≠ 0) : 0 < dotp r r := by
-  unfold dotp; nlinarith [sq_pos_of_ne_zero h, sq_nonneg (r 0), sq_nonneg (r 2)]
-
-lemma zc5 : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by decide
+    dotp n2 (cr3 n2 (cr3 n1 n2) + cr3 (cr3 n1 n2) n1) = dotp (cr3 n1 n2) (cr3 n1 n2) :=
+  RowDirs.dirlem n1 n2 _ rfl
+lemma dotp_pos (r : Fin 3 → ℝ) (h : r 1 ≠ 0) : 0 < dotp r r := RowDirs.dotp_pos1 r h
 
 def y01635 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 5 → Fin 3 → ℝ := ![Y 0, Y 1, Y 6, Y 3, Y 5]
 
@@ -55,7 +45,8 @@ lemma y5_mem {Y : Fin 7 → Fin 3 → ℝ} :
 
 set_option hygiene false in
 macro "chk5" : tactic => `(tactic| (
-  simp only [dF, cC6, dA2, dA6, dB2, dB5, dg, dH0, dH4, dH5, dE0, cr3, dotp, Matrix.det_fin_three,
+  simp only [dF, cC6, dA2, dA6, dB2, dB5, dg, dH0, dH4, dH5, dE0, cr3, dotp,
+    RowDirs.cr3, RowDirs.dotp, Matrix.det_fin_three,
     Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply,
     Pi.add_apply, H.hY0, H.hY1, H.hY2, H.hY6]
   try simp only [e30, e31, e32]

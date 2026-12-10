@@ -15,14 +15,14 @@ namespace Minimality.PStarPivot
 open scoped Topology Matrix
 open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows
 
-private lemma det_y053 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (v : Fin 3 → ℝ) :
+lemma det_y053 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (v : Fin 3 → ℝ) :
     (Matrix.of ![Y 5 - Y 0, Y 3 - Y 0, v]).det =
       s * (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, v]).det := by
   rw [H.hx3]; simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
     smul_eq_mul]; ring
 
-private lemma det_y530 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (v : Fin 3 → ℝ) :
+lemma det_y530 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (v : Fin 3 → ℝ) :
     (Matrix.of ![Y 3 - Y 5, Y 0 - Y 5, v]).det =
       s * (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, v]).det := by
   have h1 : Y 3 - Y 5 = s • (Y 4 - Y 0) + (t - 1) • (Y 5 - Y 0) := by
@@ -32,7 +32,7 @@ private lemma det_y530 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s 
     Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
     smul_eq_mul]; ring
 
-private lemma det_y534 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (v : Fin 3 → ℝ) :
+lemma det_y534 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (v : Fin 3 → ℝ) :
     (Matrix.of ![Y 3 - Y 5, Y 4 - Y 5, v]).det =
       (s + t - 1) * (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, v]).det := by
   have h1 : Y 3 - Y 5 = s • (Y 4 - Y 0) + (t - 1) • (Y 5 - Y 0) := by

@@ -16,39 +16,11 @@ Formalizes `fable160_DESIGN182.md` §2 and `fable160_REPORT189.md` §1–3:
 namespace Minimality.TailLamPos
 
 open scoped Topology Matrix
-open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows
+open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows Minimality.PStarPivot
 
-private lemma det_y053 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (v : Fin 3 → ℝ) :
-    (Matrix.of ![Y 5 - Y 0, Y 3 - Y 0, v]).det =
-      s * (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, v]).det := by
-  rw [H.hx3]; simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-    smul_eq_mul]; ring
+def y0536 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 3, Y 6]
 
-private lemma det_y530 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (v : Fin 3 → ℝ) :
-    (Matrix.of ![Y 3 - Y 5, Y 0 - Y 5, v]).det =
-      s * (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, v]).det := by
-  have h1 : Y 3 - Y 5 = s • (Y 4 - Y 0) + (t - 1) • (Y 5 - Y 0) := by
-    have hsub : Y 3 - Y 5 = (Y 3 - Y 0) - (Y 5 - Y 0) := by abel
-    rw [hsub, H.hx3]; module
-  rw [h1]; simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-    smul_eq_mul]; ring
-
-private lemma det_y534 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (v : Fin 3 → ℝ) :
-    (Matrix.of ![Y 3 - Y 5, Y 4 - Y 5, v]).det =
-      (s + t - 1) * (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, v]).det := by
-  have h1 : Y 3 - Y 5 = s • (Y 4 - Y 0) + (t - 1) • (Y 5 - Y 0) := by
-    have hsub : Y 3 - Y 5 = (Y 3 - Y 0) - (Y 5 - Y 0) := by abel
-    rw [hsub, H.hx3]; module
-  have h4 : Y 4 - Y 5 = (Y 4 - Y 0) - (Y 5 - Y 0) := by abel
-  rw [h1, h4]; simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-    smul_eq_mul]; ring
-
-private def y0536 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 3, Y 6]
-
-private lemma hy_mem_image {Y : Fin 7 → Fin 3 → ℝ} :
+lemma hy_mem_image {Y : Fin 7 → Fin 3 → ℝ} :
     ∀ i : ZMod 4, y0536 Y i ∈ Finset.univ.image Y := by
   intro i
   have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by revert i; decide
@@ -60,7 +32,7 @@ private lemma det3_add_smul (a b u v : Fin 3 → ℝ) (ε : ℝ) :
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
 
-private lemma sigma05_mem_closure_convSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+lemma sigma05_mem_closure_convSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     {q₀ : Fin 3 → ℝ} (hy_inj : Function.Injective (y0536 Y))
     (hq₀ : q₀ ∈ cellSet (Finset.univ.image Y) (y0536 Y)) :
     Y 0 - Y 5 ∈ closure (convSet (y0536 Y)) := by
