@@ -1,6 +1,7 @@
 module
 
 public import Minimality.M4cType24
+public import Minimality.GenericOrthoFrame
 
 /-!
 # Type24KenobiEdgeView
@@ -60,14 +61,8 @@ theorem splitAny_of_edgeView {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         LexPos3 (σ * s * (s1 * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) (x a' - x v)))
                 (σ * s * (s2 * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) (x b' - x v)))
                 (σ * s * (s3 * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) (x c' - x v)))) :
-    Gen.SplitAny F := by
-  refine splitAny24_of_lex3' F hk c hc pat hcyc
-    (s1 • (x a' - x v)) (s2 • (x b' - x v)) (s3 • (x c' - x v)) ?_ a cc hca hca1 σ ?_
-  · intro t
-    simpa only [inner_smul_third] using hfac t
-  · intro i hi j hj hjc
-    obtain ⟨s, h1, h2⟩ := hrows i hi j hj hjc
-    exact ⟨s, by simpa only [inner_smul_third] using h1, by simpa only [det3_smul_third] using h2⟩
+    Gen.SplitAny F :=
+  Minimality.Gen.splitAny_of_edgeView F v a' b' c' s1 s2 s3 hk c hc pat hcyc hfac a cc hca hca1 σ hrows
 
 /-- Facet row at a facet containing `x v` and `x a'`: the first lex coordinate vanishes. -/
 theorem lexPos3_of_zero_first {B C : ℝ} (h : 0 < B ∨ (B = 0 ∧ 0 < C)) : LexPos3 0 B C :=

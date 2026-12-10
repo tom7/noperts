@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type24KenobiEdgeView
 public import Minimality.CSLCorner
+public import Minimality.GenericOrthoFrame
 
 /-!
 # Type24TieFighterAxis
@@ -39,31 +40,24 @@ noncomputable def tfDet (f : Fin 3 → ℝ³) (u v w : ℝ³) : ℝ :=
 theorem tf_gram3 (u v w a b c : ℝ³) :
     det3 u v w * det3 a b c =
       (⟪u,a⟫ * ⟪v,b⟫ - ⟪u,b⟫ * ⟪v,a⟫) * ⟪w,c⟫ + (⟪u,b⟫ * ⟪v,c⟫ - ⟪u,c⟫ * ⟪v,b⟫) * ⟪w,a⟫ +
-      (⟪u,c⟫ * ⟪v,a⟫ - ⟪u,a⟫ * ⟪v,c⟫) * ⟪w,b⟫ := by
-  simp only [det3_expand, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
-  ring
+      (⟪u,c⟫ * ⟪v,a⟫ - ⟪u,a⟫ * ⟪v,c⟫) * ⟪w,b⟫ :=
+  Minimality.Gen.det3_mul_det3_ortho u v w a b c
 
 theorem tf_det3_dY (f : Fin 3 → ℝ³) (u v w : ℝ³) :
-    det3 u v w * det3 (f 0) (f 1) (f 2) = tfDet f u v w := by
-  rw [tf_gram3]; simp only [tfDet, tfY]; ring
+    det3 u v w * det3 (f 0) (f 1) (f 2) = tfDet f u v w :=
+  Minimality.Gen.det3_mul_ofDet f u v w
 
 section frame
 variable {f : Fin 3 → ℝ³} (hf : ∀ i j, i ≠ j → ⟪f i, f j⟫ = 0)
 
 include hf in
-theorem tf_frame_sq : det3 (f 0) (f 1) (f 2) ^ 2 = ⟪f 0, f 0⟫ * ⟪f 1, f 1⟫ * ⟪f 2, f 2⟫ := by
-  have h := tf_gram3 (f 0) (f 1) (f 2) (f 0) (f 1) (f 2)
-  have h01 := hf 0 1 (by decide); have h02 := hf 0 2 (by decide); have h12 := hf 1 2 (by decide)
-  have h10 := hf 1 0 (by decide); have h20 := hf 2 0 (by decide); have h21 := hf 2 1 (by decide)
-  rw [sq, h, h01, h02, h12, h10, h20, h21]; ring
+theorem tf_frame_sq : det3 (f 0) (f 1) (f 2) ^ 2 = ⟪f 0, f 0⟫ * ⟪f 1, f 1⟫ * ⟪f 2, f 2⟫ :=
+  Minimality.Gen.frame_sq hf
 
 include hf in
 theorem tf_det3_row (c : Fin 3) (u v : ℝ³) :
-    det3 u v (f c) * det3 (f 0) (f 1) (f 2) = ⟪f c, f c⟫ * tfCr f c u v := by
-  rw [tf_det3_dY]
-  have h01 := hf 0 1 (by decide); have h02 := hf 0 2 (by decide); have h12 := hf 1 2 (by decide)
-  have h10 := hf 1 0 (by decide); have h20 := hf 2 0 (by decide); have h21 := hf 2 1 (by decide)
-  fin_cases c <;> simp [tfDet, tfCr, tfY, h01, h02, h12, h10, h20, h21] <;> ring
+    det3 u v (f c) * det3 (f 0) (f 1) (f 2) = ⟪f c, f c⟫ * tfCr f c u v :=
+  Minimality.Gen.det3_row hf c u v
 
 end frame
 
@@ -97,50 +91,23 @@ theorem tieFighter_T3_axisSplit {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hrows : ∀ i : ZMod k, i ≠ a → ∀ j : ZMod k, (j = i ∨ j = i + 1) → j ≠ cc →
       0 < σ * tfY (fr x) (x (cyc j) - x (cyc cc)) c *
         tfCr (fr x) c (x (cyc (i + 1)) - x (cyc i)) (x (cyc (a + 1)) - x (cyc a))) :
-    Gen.SplitAny F := by
-  subst hc1 hc2
-  have hort := fr_orth h01 h02 h12
-  have hL := fr_norm_pos (Minimality.EdgeViewLink.inj_of_fac24 F) c
-  have hsq := tf_frame_sq hort
-  have hL0 := fr_norm_pos (Minimality.EdgeViewLink.inj_of_fac24 F) 0
-  have hL1 := fr_norm_pos (Minimality.EdgeViewLink.inj_of_fac24 F) 1
-  have hL2 := fr_norm_pos (Minimality.EdgeViewLink.inj_of_fac24 F) 2
-  have hΔ : det3 (fr x 0) (fr x 1) (fr x 2) ≠ 0 := by
-    intro h; rw [h] at hsq; have := mul_pos (mul_pos hL0 hL1) hL2; nlinarith
-  refine splitAny_of_edgeView F 1 (![0, 2, 6] c) (![0, 2, 6] (c + 1)) (![0, 2, 6] (c + 2)) s1 s2 s3 hk cyc hc
-    pat hcyc hfac a cc hca hca1 (σ * det3 (fr x 0) (fr x 1) (fr x 2)) ?_
-  intro i hi j hj hjc
-  have h := hrows i hi j hj hjc
-  have hD : tfY (fr x) (x (cyc j) - x (cyc cc)) c ≠ 0 := by
-    intro h0; rw [h0] at h; simp at h
-  refine ⟨s1 * tfY (fr x) (x (cyc j) - x (cyc cc)) c, Or.inl ?_, Or.inl ?_⟩
-  · have : ⟪x (cyc j) - x (cyc cc), x (![0, 2, 6] c) - x 1⟫ = tfY (fr x) (x (cyc j) - x (cyc cc)) c := rfl
-    rw [this]
-    have := mul_self_pos.mpr (mul_ne_zero hs1 hD); nlinarith
-  · have hr := tf_det3_row hort c (x (cyc (i + 1)) - x (cyc i)) (x (cyc (a + 1)) - x (cyc a))
-    have e : x (![0, 2, 6] c) - x 1 = fr x c := rfl
-    rw [e]
-    have key : σ * det3 (fr x 0) (fr x 1) (fr x 2) * (s1 * tfY (fr x) (x (cyc j) - x (cyc cc)) c) *
-        (s1 * det3 (x (cyc (i + 1)) - x (cyc i)) (x (cyc (a + 1)) - x (cyc a)) (fr x c)) =
-        s1 ^ 2 * ⟪fr x c, fr x c⟫ * (σ * tfY (fr x) (x (cyc j) - x (cyc cc)) c *
-        tfCr (fr x) c (x (cyc (i + 1)) - x (cyc i)) (x (cyc (a + 1)) - x (cyc a))) := by
-      linear_combination (σ * s1 ^ 2 * tfY (fr x) (x (cyc j) - x (cyc cc)) c) * hr
-    rw [key]
-    have : 0 < s1 ^ 2 := by positivity
-    positivity
+    Gen.SplitAny F :=
+  Minimality.Gen.splitAny_of_orthoFrame F (fr x) (fr_orth h01 h02 h12)
+    (fun i => fr_norm_pos (Minimality.EdgeViewLink.inj_of_fac24 F) i) c c1 c2 hc1 hc2 s1 s2 s3 hs1 hk cyc
+    hc pat hcyc hfac a cc hca hca1 σ hrows
 
 /-- `⟪N, x i - x j⟫` from incidence: zero, positive, negative. -/
 theorem tf_N_zero {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) {i j : Fin 7}
-    (hi : i ∈ s0x_S24 t) (hj : j ∈ s0x_S24 t) : ⟪F.N t, x i - x j⟫ = 0 := by
-  rw [F.inner_sub, F.zero t i hi, F.zero t j hj]; simp
+    (hi : i ∈ s0x_S24 t) (hj : j ∈ s0x_S24 t) : ⟪F.N t, x i - x j⟫ = 0 :=
+  Minimality.Gen.facet_inner_zero F t hi hj
 
 theorem tf_N_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) {i j : Fin 7}
-    (hi : i ∉ s0x_S24 t) (hj : j ∈ s0x_S24 t) : ⟪F.N t, x i - x j⟫ < 0 := by
-  rw [F.inner_sub, F.zero t j hj]; simpa using F.neg t i hi
+    (hi : i ∉ s0x_S24 t) (hj : j ∈ s0x_S24 t) : ⟪F.N t, x i - x j⟫ < 0 :=
+  Minimality.Gen.facet_inner_neg F t hi hj
 
 theorem tf_N_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) {i j : Fin 7}
-    (hi : i ∈ s0x_S24 t) (hj : j ∉ s0x_S24 t) : 0 < ⟪F.N t, x i - x j⟫ := by
-  rw [F.inner_sub, F.zero t i hi]; simpa using F.neg t j hj
+    (hi : i ∈ s0x_S24 t) (hj : j ∉ s0x_S24 t) : 0 < ⟪F.N t, x i - x j⟫ :=
+  Minimality.Gen.facet_inner_pos F t hi hj
 
 /-- Facet normal against the axis `f c`, metric-free: three vertices `p q r` of facet `t`, an off vertex `s`. -/
 theorem tf_facet_axis {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -148,58 +115,26 @@ theorem tf_facet_axis {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (h12 : ⟪x 2 - x 1, x 6 - x 1⟫ = 0) (c : Fin 3) (t : Fin 9) {p q r s : Fin 7}
     (hp : p ∈ s0x_S24 t) (hq : q ∈ s0x_S24 t) (hr : r ∈ s0x_S24 t) :
     ⟪F.N t, fr x c⟫ * tfDet (fr x) (x q - x p) (x s - x p) (x r - x p) =
-      -⟪F.N t, x s - x p⟫ * ⟪fr x c, fr x c⟫ * tfCr (fr x) c (x q - x p) (x r - x p) := by
-  have hort := fr_orth h01 h02 h12
-  have h1 : ⟪F.N t, x q - x p⟫ = 0 := tf_N_zero F t hq hp
-  have h2 : ⟪F.N t, x r - x p⟫ = 0 := tf_N_zero F t hr hp
-  have key := det3_mul_inner_eq h1 h2 (w := x s - x p) (w' := fr x c)
-  have hr' := tf_det3_row hort c (x q - x p) (x r - x p)
-  have hd := tf_det3_dY (fr x) (x q - x p) (x s - x p) (x r - x p)
-  have hd2 : det3 (x q - x p) (fr x c) (x r - x p) = -det3 (x q - x p) (x r - x p) (fr x c) := by
-    simp only [det3_expand]; ring
-  rw [← hd]
-  calc ⟪F.N t, fr x c⟫ * (det3 (x q - x p) (x s - x p) (x r - x p) * det3 (fr x 0) (fr x 1) (fr x 2))
-      = (det3 (x q - x p) (x s - x p) (x r - x p) * ⟪F.N t, fr x c⟫) * det3 (fr x 0) (fr x 1) (fr x 2) := by ring
-    _ = (det3 (x q - x p) (fr x c) (x r - x p) * ⟪F.N t, x s - x p⟫) * det3 (fr x 0) (fr x 1) (fr x 2) := by rw [key]
-    _ = _ := by rw [hd2]; linear_combination (-⟪F.N t, x s - x p⟫) * hr'
+      -⟪F.N t, x s - x p⟫ * ⟪fr x c, fr x c⟫ * tfCr (fr x) c (x q - x p) (x r - x p) :=
+  Minimality.Gen.facet_axis F (fr_orth h01 h02 h12) c t hp hq hr
 
 theorem tf_facet_axis_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (h01 : ⟪x 0 - x 1, x 2 - x 1⟫ = 0) (h02 : ⟪x 0 - x 1, x 6 - x 1⟫ = 0)
     (h12 : ⟪x 2 - x 1, x 6 - x 1⟫ = 0) (c : Fin 3) (t : Fin 9) {p q r s : Fin 7}
     (hp : p ∈ s0x_S24 t) (hq : q ∈ s0x_S24 t) (hr : r ∈ s0x_S24 t) (hs : s ∉ s0x_S24 t)
     (h : 0 < tfCr (fr x) c (x q - x p) (x r - x p) * tfDet (fr x) (x q - x p) (x s - x p) (x r - x p)) :
-    0 < ⟪F.N t, fr x c⟫ := by
-  have key := tf_facet_axis F h01 h02 h12 c t (s := s) hp hq hr
-  have hz := tf_N_neg F t hs hp
-  have hL := fr_norm_pos (Minimality.EdgeViewLink.inj_of_fac24 F) c
-  have hK : 0 < -⟪F.N t, x s - x p⟫ * ⟪fr x c, fr x c⟫ := mul_pos (by linarith) hL
-  have h3 : ⟪F.N t, fr x c⟫ * tfDet (fr x) (x q - x p) (x s - x p) (x r - x p) ^ 2 =
-      (-⟪F.N t, x s - x p⟫ * ⟪fr x c, fr x c⟫) * (tfCr (fr x) c (x q - x p) (x r - x p) *
-        tfDet (fr x) (x q - x p) (x s - x p) (x r - x p)) := by
-    linear_combination (tfDet (fr x) (x q - x p) (x s - x p) (x r - x p)) * key
-  by_contra hn; push Not at hn
-  have := mul_nonpos_of_nonpos_of_nonneg hn (sq_nonneg (tfDet (fr x) (x q - x p) (x s - x p) (x r - x p)))
-  have := mul_pos hK h
-  linarith
+    0 < ⟪F.N t, fr x c⟫ :=
+  Minimality.Gen.facet_axis_pos F (fr_orth h01 h02 h12) c
+    (fr_norm_pos (Minimality.EdgeViewLink.inj_of_fac24 F) c) t hp hq hr hs h
 
 theorem tf_facet_axis_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (h01 : ⟪x 0 - x 1, x 2 - x 1⟫ = 0) (h02 : ⟪x 0 - x 1, x 6 - x 1⟫ = 0)
     (h12 : ⟪x 2 - x 1, x 6 - x 1⟫ = 0) (c : Fin 3) (t : Fin 9) {p q r s : Fin 7}
     (hp : p ∈ s0x_S24 t) (hq : q ∈ s0x_S24 t) (hr : r ∈ s0x_S24 t) (hs : s ∉ s0x_S24 t)
     (h : tfCr (fr x) c (x q - x p) (x r - x p) * tfDet (fr x) (x q - x p) (x s - x p) (x r - x p) < 0) :
-    ⟪F.N t, fr x c⟫ < 0 := by
-  have key := tf_facet_axis F h01 h02 h12 c t (s := s) hp hq hr
-  have hz := tf_N_neg F t hs hp
-  have hL := fr_norm_pos (Minimality.EdgeViewLink.inj_of_fac24 F) c
-  have hK : 0 < -⟪F.N t, x s - x p⟫ * ⟪fr x c, fr x c⟫ := mul_pos (by linarith) hL
-  have h3 : ⟪F.N t, fr x c⟫ * tfDet (fr x) (x q - x p) (x s - x p) (x r - x p) ^ 2 =
-      (-⟪F.N t, x s - x p⟫ * ⟪fr x c, fr x c⟫) * (tfCr (fr x) c (x q - x p) (x r - x p) *
-        tfDet (fr x) (x q - x p) (x s - x p) (x r - x p)) := by
-    linear_combination (tfDet (fr x) (x q - x p) (x s - x p) (x r - x p)) * key
-  by_contra hn; push Not at hn
-  have := mul_nonneg hn (sq_nonneg (tfDet (fr x) (x q - x p) (x s - x p) (x r - x p)))
-  have := mul_pos hK (neg_pos.mpr h)
-  nlinarith
+    ⟪F.N t, fr x c⟫ < 0 :=
+  Minimality.Gen.facet_axis_neg F (fr_orth h01 h02 h12) c
+    (fr_norm_pos (Minimality.EdgeViewLink.inj_of_fac24 F) c) t hp hq hr hs h
 
 /-- Lexicographic positivity from a three-way case split. -/
 theorem tf_lex3 {A B C : ℝ} (h : 0 < A ∨ (A = 0 ∧ 0 < B) ∨ (A = 0 ∧ B = 0 ∧ 0 < C)) : LexPos3 A B C := by

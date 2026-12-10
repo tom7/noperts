@@ -44,15 +44,9 @@ theorem edgeInst_splitAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       LexPos3 ((ρ i : ℝ) * (σ * (s1 * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) (x a' - x v))))
               ((ρ i : ℝ) * (σ * (s2 * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) (x b' - x v))))
               ((ρ i : ℝ) * (σ * (s3 * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) (x c' - x v))))) :
-    Gen.SplitAny F := by
-  refine splitAny_of_edgeView F v a' b' c' s1 s2 s3 hk c hc pat hcyc hfac a cc hca hca1 σ ?_
-  intro i hi j hj hjc
-  refine ⟨(dsg j : ℝ), hdep j hjc, ?_⟩
-  have hr := hrise i hi
-  have e : ∀ X : ℝ, σ * (dsg j : ℝ) * X = (ρ i : ℝ) * (σ * X) := by
-    intro X; rw [hcons i hi j hj hjc]; ring
-  simp only [e]
-  exact hr
+    Gen.SplitAny F :=
+  Minimality.Gen.edgeInst_splitAny F v a' b' c' s1 s2 s3 hk c hc pat hcyc hfac a cc hca hca1 σ dsg ρ
+    hcons hdep hrise
 
 
 def tfC_edge_01234_01_2p_at06p2m : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
