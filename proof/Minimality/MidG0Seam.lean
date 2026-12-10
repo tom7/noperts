@@ -330,6 +330,105 @@ def MidG0SeamT056 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (
   ⟪x 6, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ → 0 ≤ ⟪x 5 - x 0, x 2 - x 0⟫ →
   ⟪x 5 - x 0, x 6 - x 2⟫ ≤ 0 → IsRupert (univ.image x)
 
+/-- **HT156b**: `MidG0SeamT056` discharged via `MidT056ObtusePlug` (when `0 ≤ L2`) and
+`isRupert_rim0536` at `l • (x 5 - x 2) + (x 6 - x 2)` for small `l > 0` (when `L2 < 0`). -/
+theorem midG0SeamT056 : MidG0SeamT056 := by
+  intro x F s t hM hg h5 h6 _hw1 _hw2
+  obtain ⟨hdom, hb⟩ := hM
+  obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hdom
+  have hT5 : ⟪x 5 - x 0, x 3 - x 2⟫ = 0 := by rw [inner_sub_left]; exact sub_eq_zero.mpr h5
+  have hT6 : ⟪x 6 - x 0, x 3 - x 2⟫ = 0 := by rw [inner_sub_left]; exact sub_eq_zero.mpr h6
+  by_cases hL2 : 0 ≤ ⟪x 2 - x 6, x 6 - x 0⟫
+  · exact MidT056ObtusePlug.midT056Obtuse_of_facts F hs ht hx3 hb hg.symm.le hT5 hT6 hL2
+  push Not at hL2
+  have hB := mid_hB F hb
+  have hE0 := mid_hE0 F hg
+  have hpierce := hpierce_of_facts F hs ht hx3
+  have hu_ne : x 3 - x 2 ≠ 0 := by
+    intro h0
+    have hF5 : ⟪F.N 5, x 3 - x 2⟫ < 0 := by
+      rw [F.inner_sub, F.zero 5 2 (by decide), sub_zero]; exact F.neg 5 3 (by decide)
+    rw [h0, inner_zero_right] at hF5
+    exact lt_irrefl 0 hF5
+  have hu_pos : 0 < ⟪x 3 - x 2, x 3 - x 2⟫ := by
+    rw [real_inner_self_eq_norm_sq]; exact sq_pos_of_pos (norm_pos_iff.mpr hu_ne)
+  have h63 : ⟪x 6, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ := by
+    obtain ⟨a0, a2, a3, m5, m6, _ha0, ha2, ha3, _hm5, _hm6, ha1, hm1, hcomb⟩ := hpierce
+    have hdot : ⟪a0 • x 0 + a2 • x 2 + a3 • x 3, x 3 - x 2⟫ =
+        ⟪m5 • x 5 + m6 • x 6, x 3 - x 2⟫ := congrArg (⟪·, x 3 - x 2⟫) hcomb
+    simp only [inner_add_left, real_inner_smul_left] at hdot
+    have h23 : ⟪x 2, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ := by
+      have := hu_pos; rw [inner_sub_left] at this; linarith
+    have h03 : ⟪x 0, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ := by
+      rw [h5, h6, ← add_mul, hm1, one_mul] at hdot
+      by_contra hle
+      push Not at hle
+      have h0_eq : ⟪x 0, x 3 - x 2⟫ = (a0 + a2 + a3) * ⟪x 0, x 3 - x 2⟫ := by rw [ha1, one_mul]
+      nlinarith [mul_lt_mul_of_pos_left (lt_of_lt_of_le h23 hle) ha2,
+        mul_le_mul_of_nonneg_left hle ha3.le]
+    linarith [h6]
+  let L1 := ⟪x 2 - x 5, x 6 - x 0⟫
+  let L2 := ⟪x 2 - x 6, x 6 - x 0⟫
+  let aE := ⟪F.N 4, x 5 - x 2⟫
+  let bE := ⟪F.N 4, x 6 - x 2⟫
+  have hbE : 0 < bE := by
+    dsimp [bE]
+    rw [F.inner_sub, F.zero 4 6 (by decide), zero_sub]
+    exact neg_pos.mpr (F.neg 4 2 (by decide))
+  have hL2_neg : 0 < -L2 := neg_pos.mpr hL2
+  let l := min (bE / (|aE| + 1)) ((-L2) / (|L1| + 1))
+  have hl : 0 < l := lt_min (div_pos hbE (by positivity)) (div_pos hL2_neg (by positivity))
+  have hl_E : 0 < l * aE + bE := by
+    have h1 : l ≤ bE / (|aE| + 1) := min_le_left _ _
+    have h2 : l * |aE| ≤ (bE / (|aE| + 1)) * |aE| := mul_le_mul_of_nonneg_right h1 (abs_nonneg aE)
+    have h3 : (bE / (|aE| + 1)) * |aE| < bE := by
+      rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity : 0 < |aE| + 1)]
+      nlinarith
+    have h4 : -|aE| ≤ aE := neg_abs_le aE
+    have h5' : -(l * |aE|) ≤ l * aE := by nlinarith [hl.le]
+    linarith
+  have hl_L : 0 < -l * L1 - L2 := by
+    have h1 : l ≤ (-L2) / (|L1| + 1) := min_le_right _ _
+    have h2 : l * |L1| ≤ ((-L2) / (|L1| + 1)) * |L1| := mul_le_mul_of_nonneg_right h1 (abs_nonneg L1)
+    have h3 : ((-L2) / (|L1| + 1)) * |L1| < -L2 := by
+      rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity : 0 < |L1| + 1)]
+      nlinarith
+    have h4 : L1 ≤ |L1| := le_abs_self L1
+    have h5' : l * L1 ≤ l * |L1| := mul_le_mul_of_nonneg_left h4 hl.le
+    linarith
+  let d1 : ℝ³ := l • (x 5 - x 2) + (x 6 - x 2)
+  refine isRupert_rim0536 F d1 0 hB ?_ ?_ ?_ ?_
+  · refine Or.inr ⟨hE0, Or.inl ?_⟩
+    dsimp [d1]
+    rw [inner_add_right, real_inner_smul_right]
+    exact hl_E
+  · refine Or.inr ⟨by rw [sUG F, neg_zero], Or.inl ?_⟩
+    dsimp [d1]
+    rw [inner_add_right, real_inner_smul_right, F.inner_sub, F.inner_sub,
+      F.zero 6 5 (by decide), F.zero 6 2 (by decide), sub_self, mul_zero, zero_add, sub_zero]
+    exact neg_pos.mpr (F.neg 6 6 (by decide))
+  · refine Or.inr ⟨by rw [sUH F, neg_zero], Or.inl ?_⟩
+    dsimp [d1]
+    rw [inner_add_right, real_inner_smul_right, F.inner_sub, F.inner_sub,
+      F.zero 7 6 (by decide), F.zero 7 2 (by decide), sub_self, add_zero, sub_zero]
+    rw [← mul_neg]
+    exact mul_pos hl (neg_pos.mpr (F.neg 7 5 (by decide)))
+  · have h06 : ⟪x 0, d1⟫ < ⟪x 6, d1⟫ := by
+      have hid : ⟪x 6, d1⟫ - ⟪x 0, d1⟫ = -l * L1 - L2 := by
+        dsimp [d1]
+        rw [← inner_sub_left, inner_add_right, real_inner_smul_right]
+        have ha : ⟪x 6 - x 0, x 5 - x 2⟫ = -L1 := by
+          dsimp [L1]; rw [real_inner_comm, ← inner_neg_left, neg_sub]
+        have hb' : ⟪x 6 - x 0, x 6 - x 2⟫ = -L2 := by
+          dsimp [L2]; rw [real_inner_comm, ← inner_neg_left, neg_sub]
+        rw [ha, hb']; ring
+      linarith
+    refine LexCell.robUniLex_four_of_mixed ⟨(0, 3), by decide, lexEqLt_s181 ?_ ?_⟩
+      ⟨(2, 3), by decide, lexLt_s181 ?_⟩
+    · simp [cQuad23, h6]
+    · simpa [cQuad23] using h06
+    · simpa [cQuad23] using h63
+
 /-- **s181**: `MidG0Seam` from the residue `MidG0SeamR` and the `T056` part. -/
 theorem midG0Seam_of (oR : MidG0SeamR) (oT : MidG0SeamT056) : MidG0Seam := by
   intro x F s t hM hg h5 h6 hw1 hw2

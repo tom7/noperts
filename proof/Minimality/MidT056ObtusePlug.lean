@@ -54,6 +54,10 @@ private lemma lexLt3_of_fst_eq_snd_lt {a₁ a₂ b₁ b₂ c₁ c₂ : ℝ} (ha 
     LexLt3 (a₁, b₁, c₁) (a₂, b₂, c₂) :=
   Or.inr ⟨sub_eq_zero.mpr ha.symm, Or.inl (sub_pos.mpr hb)⟩
 
+private lemma lexLt3_of_fst_le_snd_lt {a₁ a₂ b₁ b₂ c₁ c₂ : ℝ} (ha : a₁ ≤ a₂) (hb : b₁ < b₂) :
+    LexLt3 (a₁, b₁, c₁) (a₂, b₂, c₂) :=
+  ha.lt_or_eq.elim lexLt3_of_fst_lt fun h => lexLt3_of_fst_eq_snd_lt h hb
+
 private lemma lexLt3_of_fst_eq_snd_eq_thd_lt {a₁ a₂ b₁ b₂ c₁ c₂ : ℝ}
     (ha : a₁ = a₂) (hb : b₁ = b₂) (hc : c₁ < c₂) :
     LexLt3 (a₁, b₁, c₁) (a₂, b₂, c₂) :=
@@ -179,7 +183,7 @@ private theorem midT056Obtuse_of_coeffs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     (hal2 : 0 < al2) (hga2_neg : ga2 < 0) (hga2_gt : -1 < ga2)
     (hP1 : P = x 0 + al2 • (x 5 - x 0) + be2 • (x 6 - x 0))
     (hP2 : P = x 2 - ga2 • (x 3 - x 2))
-    (hal4 : 0 < al4) (hbe4 : 0 < be4)
+    (hal4 : 0 ≤ al4) (hbe4 : 0 < be4) (hga4 : 0 < ga4)
     (hx4_comb : al4 • (x 5 - x 0) + be4 • (x 6 - x 0) + ga4 • (x 3 - x 2) = x 4 - x 0)
     (hal1 : 0 < al1) (hbe1 : 0 < be1)
     (hx1_comb : al1 • (x 5 - x 0) + be1 • (x 6 - x 0) + ga1 • (x 3 - x 2) = x 1 - x 0)
@@ -264,17 +268,32 @@ private theorem midT056Obtuse_of_coeffs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     have h1 : (be2 - 1) * L2 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hbe) hL2
     have h2 : 0 < al2 * L4 := by linarith
     exact pos_of_mul_pos_right h2 hal2.le
-  have hz40_lt : be2 ≤ 1 → ⟪x 4, bStar⟫ < ⟪x 0, bStar⟫ := by
+  have hz40_le : be2 ≤ 1 → ⟪x 4, bStar⟫ ≤ ⟪x 0, bStar⟫ := by
     intro hbe
     have hsub : ⟪x 4 - x 0, bStar⟫ = -(al4 * L4 + be4 * L2) := by
       rw [← hx4_comb, inner_add_left, inner_add_left, real_inner_smul_left,
         real_inner_smul_left, real_inner_smul_left, he5_bStar, he6_bStar, hu_bStar,
         mul_zero, add_zero]
       ring
-    have hpos : 0 < al4 * L4 + be4 * L2 :=
-      add_pos_of_pos_of_nonneg (mul_pos hal4 (hL4_pos hbe)) (mul_nonneg hbe4.le hL2)
+    have hnonneg : 0 ≤ al4 * L4 + be4 * L2 :=
+      add_nonneg (mul_nonneg hal4 (hL4_pos hbe).le) (mul_nonneg hbe4.le hL2)
     rw [inner_sub_left] at hsub
     linarith
+  have hu40_neg : ⟪x 4, -u⟫ < ⟪x 0, -u⟫ := by
+    have hsub : ⟪x 4 - x 0, -u⟫ = -ga4 * ⟪u, u⟫ := by
+      have hT5' : ⟪x 5 - x 0, u⟫ = 0 := hT5
+      have hT6' : ⟪x 6 - x 0, u⟫ = 0 := hT6
+      rw [← hx4_comb, inner_add_left, inner_add_left, real_inner_smul_left,
+        real_inner_smul_left, real_inner_smul_left, inner_neg_right, inner_neg_right,
+        inner_neg_right, hT5', hT6']
+      ring
+    have hneg : -ga4 * ⟪u, u⟫ < 0 := by nlinarith
+    rw [inner_sub_left] at hsub
+    linarith
+  have hlex40 : be2 ≤ 1 →
+      LexLt3 (⟪x 4, bStar⟫, ⟪x 4, -u⟫, ⟪x 4, x 5 - x 0⟫)
+             (⟪x 0, bStar⟫, ⟪x 0, -u⟫, ⟪x 0, x 5 - x 0⟫) :=
+    fun hbe => lexLt3_of_fst_le_snd_lt (hz40_le hbe) hu40_neg
   have hx01_bStar : ⟪x 0 - x 1, bStar⟫ = al1 * L4 + be1 * L2 := by
     have : x 0 - x 1 = -(x 1 - x 0) := by abel
     rw [this, inner_neg_left, ← hx1_comb, inner_add_left, inner_add_left, real_inner_smul_left,
@@ -311,10 +330,10 @@ private theorem midT056Obtuse_of_coeffs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
   · intro hlt
     refine robUniLex_four_of_mixed ?_ ?_
     · exact ⟨(2, 3), by decide, lexLt3_of_fst_eq_snd_lt hz23_eq hu32_neg⟩
-    · exact ⟨(0, 1), by decide, lexLt3_of_fst_lt (hz40_lt hlt.le)⟩
+    · exact ⟨(0, 1), by decide, hlex40 hlt.le⟩
   · intro hlt
     refine robUniLex_five_of_order ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · exact lexLt3_of_fst_lt (hz40_lt hlt.le)
+    · exact hlex40 hlt.le
     · exact lexLt3_of_fst_lt (hz23_eq ▸ hz20_lt)
     · exact lexLt3_of_fst_lt hz20_lt
     · exact lexLt3_of_fst_lt (hz10_lt hlt.le)
@@ -328,13 +347,13 @@ private theorem midT056Obtuse_of_coeffs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
         have : ⟪x 3 - x 2, x 6 - x 0⟫ = 0 := by rw [real_inner_comm]; exact hT6
         rwa [inner_sub_left, sub_eq_zero] at this
       exact lexLt3_of_fst_eq_snd_eq_thd_lt hz23_eq h2nd hu32_neg
-    · exact ⟨(0, 3), by decide, lexLt3_of_fst_lt (hz40_lt heq.le)⟩
+    · exact ⟨(0, 1), by decide, lexLt3_of_fst_lt hz20_lt⟩
 
 set_option maxHeartbeats 400000 in
 private theorem midT056Obtuse_of_Y {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {s t : ℝ} (Y : Fin 7 → Fin 3 → ℝ) (hY_eq : Y = frameY x 1 0 2 6)
     (H : Facts Y s t) (hb3 : 1 < Y 3 1)
-    (hg : 0 < (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det)
+    (hg : 0 ≤ (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det)
     (hT5 : ⟪x 5 - x 0, x 3 - x 2⟫ = 0)
     (hT6 : ⟪x 6 - x 0, x 3 - x 2⟫ = 0)
     (hL2 : 0 ≤ ⟪x 2 - x 6, x 6 - x 0⟫) :
@@ -395,9 +414,15 @@ private theorem midT056Obtuse_of_Y {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
           (Matrix.of ![Y 5 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det)
     rw [plug_al_be_mix H hD.ne']
     exact div_pos H.d1 hD
+  have hga4_num : 0 < (Matrix.of ![Y 5 - Y 0, Y 6 - Y 0, Y 4 - Y 0]).det := by
+    have hswap : (Matrix.of ![Y 5 - Y 0, Y 6 - Y 0, Y 4 - Y 0]).det =
+        -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 5 - Y 0]).det := by
+      simp [Matrix.det_fin_three]
+      ring
+    rw [hswap]; exact neg_pos.mpr H.b5
   exact midT056Obtuse_of_coeffs F al2 be2 ga2 al4 be4 ga4 al1 be1 ga1 P
     hal2 hga2_neg hga2_gt hP1 hP2
-    (div_pos hg hD) (div_pos H.a2 hD) (hlift (plug_cram4 H hD.ne'))
+    (div_nonneg hg hD.le) (div_pos H.a2 hD) (div_pos hga4_num hD) (hlift (plug_cram4 H hD.ne'))
     (div_pos (sub_pos.mpr hb3) hD) (div_pos (plug_be1_num_pos H) hD)
     (hlift (plug_cram1 H hD.ne'))
     hal_diff_pos hdet_mix_pos hT5 hT6 hL2
@@ -407,12 +432,11 @@ theorem midT056Obtuse_of_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hb3 : 1 < frameY x 1 0 2 6 3 1)
-    (hg : 0 < (Matrix.of ![frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
+    (hg : 0 ≤ (Matrix.of ![frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
         frameY x 1 0 2 6 6 - frameY x 1 0 2 6 0,
         frameY x 1 0 2 6 3 - frameY x 1 0 2 6 2]).det)
     (hT5 : ⟪x 5 - x 0, x 3 - x 2⟫ = 0)
     (hT6 : ⟪x 6 - x 0, x 3 - x 2⟫ = 0)
-    (_hL3 : 0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫)
     (hL2 : 0 ≤ ⟪x 2 - x 6, x 6 - x 0⟫) :
     IsRupert (univ.image x) :=
   midT056Obtuse_of_Y F (frameY x 1 0 2 6) rfl (facts_of_fac F hs ht hx3) hb3 hg hT5 hT6 hL2

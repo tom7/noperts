@@ -157,4 +157,12 @@ theorem midG0SeamRG0_of (o : MidG0SeamRT1) : MidG0SeamRG0 := by
   intro x F s t hM hg h5 h60 hγ _ ha5 ha0 h30 h40 h12
   exact o x F s t hM hg h5 h60 (t_eq_one_of_gamma hM hg hγ) ha5 ha0 h30 h40 h12
 
+/-- **The middle piece**, open only at the edge-06 residue `MidG0SeamR6` and the trapezoid stratum
+`MidG0SeamRT1` (`t = 1`, edge 35 parallel to 04). -/
+theorem middle_rupert_6 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+    (hM : MidShape x F s t) (hg : 0 ≤ gdet x)
+    (oR6 : MidG0SeamR.MidG0SeamR6) (oT1 : MidG0SeamRT1) :
+    IsRupert (univ.image x) :=
+  MidG0SeamR.middle_rupert_5 hM hg oR6 (midG0SeamRG0_of oT1) MidG0Seam.midG0SeamT056
+
 end Minimality.MidG0SeamT1

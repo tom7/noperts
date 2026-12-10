@@ -137,7 +137,7 @@ theorem midT056ObtuseOpen : MidT056ObtuseOpen := by
     dsimp [MidAcute] at ha
     push Not at ha
     exact ha
-  exact MidT056ObtusePlug.midT056Obtuse_of_facts F hs ht hx3 hb hg hT.1 hT.2 hna.1 hna.2
+  exact MidT056ObtusePlug.midT056Obtuse_of_facts F hs ht hx3 hb hg.le hT.1 hT.2 hna.2
 
 /-! ### The assembly -/
 
