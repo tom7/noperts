@@ -4935,7 +4935,7 @@ private theorem quadratic_pos_of_controls {a b y : ℝ} (hy : y ∈ Set.Icc a b)
     (f : ℝ → ℝ)
     (he : (b-a)^2*f y = (b-y)^2*f a+
       (b-y)*(y-a)*(4*f ((a+b)/2)-f a-f b)+(y-a)^2*f b)
-    (ha : 0 < f a) (hb : 0 < f b) (hm : 0 < 4*f ((a+b)/2)-f a-f b) :
+    (ha : 0 < f a) (hb : 0 < f b) (hm : 0 ≤ 4*f ((a+b)/2)-f a-f b) :
     0 < f y := by
   rcases eq_or_lt_of_le hy.1 with h | h
   · simpa only [← h] using ha
@@ -4943,7 +4943,7 @@ private theorem quadratic_pos_of_controls {a b y : ℝ} (hy : y ∈ Set.Icc a b)
     rw [he]
     exact add_pos_of_nonneg_of_pos
       (add_nonneg (mul_nonneg (sq_nonneg _) ha.le)
-        (mul_nonneg (mul_nonneg (sub_nonneg.mpr hy.2) (sub_nonneg.mpr hy.1)) hm.le))
+        (mul_nonneg (mul_nonneg (sub_nonneg.mpr hy.2) (sub_nonneg.mpr hy.1)) hm))
       (mul_pos (pow_pos (sub_pos.mpr h) 2) hb)
 
 /-- The covector ray for a metric with normalized coupling e and
@@ -4954,11 +4954,23 @@ noncomputable def saturationCovectorView (N : NF29 x) (e C : ℝ) (n : Fin 3 →
   let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
   chamberCornerVector x (saturationCovectorRay l e (-d+fourth0143UpperSlope N*e) C n)
 
+/-- The curvature correction to the middle Bernstein control is
+parallel to the original upper axial ray. -/
+theorem saturationCovector_control_eq (N : NF29 x) (a b C : ℝ) (n : Fin 3 → ℝ) :
+    (4 : ℝ) • saturationCovectorView N ((a+b)/2) C n -
+        saturationCovectorView N a C n-saturationCovectorView N b C n =
+      saturationCovectorView N a C n+saturationCovectorView N b C n -
+        ((b-a)^2*fourth0143LowerSlope N*(fourth0143UpperSlope N*n 0+n 1)) •
+          fourth0143Slope x (fourth0143UpperSlope N) := by
+  simp only [saturationCovectorView,saturationCovectorRay,chamberCornerVector,
+    Matrix.cons_val,fourth0143Slope]
+  module
+
 private theorem saturationCovector_facing_interval (N : NF29 x)
     (up down : Finset (Fin 9)) (n : Fin 3 → ℝ) (a b e C : ℝ) (he : e ∈ Set.Icc a b)
     (ha : CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N a C n))
     (hb : CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N b C n))
-    (hm : CellAt (s0x_fac29 N.facets) up down
+    (hm : CellLe (s0x_fac29 N.facets) up down
       ((4 : ℝ) • saturationCovectorView N ((a+b)/2) C n -
         saturationCovectorView N a C n-saturationCovectorView N b C n)) :
     CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N e C n) := by
@@ -4994,7 +5006,7 @@ def ChamberSaturationCovector (N : NF29 x) (cycle : ZMod 5 → Fin 7)
       (∀ C ∈ ({a,b} : Finset ℝ),
         CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N eLo C n) ∧
         CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N eHi C n) ∧
-        CellAt (s0x_fac29 N.facets) up down
+        CellLe (s0x_fac29 N.facets) up down
           ((4 : ℝ) • saturationCovectorView N ((eLo+eHi)/2) C n -
             saturationCovectorView N eLo C n-saturationCovectorView N eHi C n)) ∧
       ∀ i flip, ¬ FifthAlternates (fun j => ∑ k, scaledEdge N (cycle j) 6 k*n k) i flip
