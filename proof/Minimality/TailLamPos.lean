@@ -184,19 +184,19 @@ theorem r2_of_tr024 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   exact r2_of_not_rupert H hw hq1 hXi hLam hOm1 E hE hnot
 
 set_option maxHeartbeats 400000 in
-/-- **HT158 (`r3_of_not_rupert`)**:
-`0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 5)) ⬝ᵥ ρ₄`, where
-`ρ₄ = ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1), Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)), (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1]`. -/
-theorem r3_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+/-- Shared `cellSet` closure membership for `ρ₄` on `y = ![Y 0, Y 5, Y 3, Y 6]`, needing only
+`0 < Q` in place of `0 < Lam`. -/
+theorem rho4_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hw : 0 < Y 3 1 + Y 3 2 - 1)
     (hg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
-    (hLam : 0 < (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
-    0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 5)) ⬝ᵥ
-      ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1),
-        Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
-        (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1] := by
+    (hQ : 0 < (Y 4 0 + Y 4 1 + Y 4 2 - 1) -
+      t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2))) :
+    Function.Injective (y0536 Y) ∧
+    (∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (y0536 Y)) ∧
+    ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1),
+      Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
+      (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1] ∈
+      closure (cellSet (Finset.univ.image Y) (y0536 Y)) := by
   let p := Y 3 0
   let q := Y 3 1
   let r := Y 3 2
@@ -219,18 +219,7 @@ theorem r3_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
   have hy31 : y (3 + 1) = Y 0 := rfl
   let B' : ℝ := (a - 1) * (e + f) - (d - 1) * (b + c)
   let Q : ℝ := (a + b + c - 1) - t * B'
-  have hQ_id : q * Q = b * (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det +
-      t * (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![p, 0, W]]).det := by
-    have h3 : Y 3 = s • (Y 4 - Y 0) + t • (Y 5 - Y 0) + Y 0 := eq_add_of_sub_eq H.hx3
-    dsimp [Q, B', W, p, q, r, a, b, c, d, e, f]
-    rw [h3]
-    simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-      smul_eq_mul, H.hY0, H.hY2, H.hY6]; ring
-  have hQ : 0 < Q := by
-    have hprod : 0 < q * Q := by
-      rw [hQ_id]; exact add_pos (mul_pos H.p41 H.d0) (mul_pos H.ht hLam)
-    exact pos_of_mul_pos_right hprod H.p31.le
+  change 0 < Q at hQ
   have hmg : 0 < -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det := neg_pos.mpr hg
   have hmb2 : 0 < -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 2 - Y 0]).det := neg_pos.mpr H.b2
   have hmc6 : 0 < -(Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := neg_pos.mpr H.c6
@@ -585,7 +574,76 @@ theorem r3_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
     refine Minimality.CornerEQ.mem_closure_cellSet hq₀ fun i v hv hvi hvi1 => ?_
     rcases Finset.mem_image.mp hv with ⟨w', _, rfl⟩
     exact hdet_nonneg i w' hvi hvi1
+  exact ⟨hy_inj, ⟨_, hq₀⟩, hρ_mem⟩
+
+/-- Helper: `0 < Q` from `Facts Y s t` and `0 < Lam`. -/
+theorem q_pos_of_lam_pos {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+    (hLam : 0 < (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det) :
+    0 < (Y 4 0 + Y 4 1 + Y 4 2 - 1) -
+      t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2)) := by
+  have hQ_id : Y 3 1 * ((Y 4 0 + Y 4 1 + Y 4 2 - 1) -
+      t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2))) =
+      Y 4 1 * (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det +
+      t * (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det := by
+    have h3 : Y 3 = s • (Y 4 - Y 0) + t • (Y 5 - Y 0) + Y 0 := eq_add_of_sub_eq H.hx3
+    rw [h3]
+    simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
+      smul_eq_mul, H.hY0, H.hY2, H.hY6]; ring
+  have hprod : 0 < Y 3 1 * ((Y 4 0 + Y 4 1 + Y 4 2 - 1) -
+      t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2))) := by
+    rw [hQ_id]; exact add_pos (mul_pos H.p41 H.d0) (mul_pos H.ht hLam)
+  exact pos_of_mul_pos_right hprod H.p31.le
+
+/-- **HT161(a) (`r3_of_not_rupert_of_Q`)**:
+`R3` with `0 < Q` in place of `0 < Lam` (valid on all in-domain tail shapes, including `Lam ≤ 0`). -/
+theorem r3_of_not_rupert_of_Q {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+    (hw : 0 < Y 3 1 + Y 3 2 - 1)
+    (hg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
+    (hQ : 0 < (Y 4 0 + Y 4 1 + Y 4 2 - 1) -
+      t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2)))
+    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
+    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 5)) ⬝ᵥ
+      ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1),
+        Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
+        (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1] := by
+  obtain ⟨hy_inj, ⟨_, hq₀⟩, hρ_mem⟩ := rho4_mem_closure_cellSet H hw hg hQ
   have hσ_mem := sigma05_mem_closure_convSet H hy_inj hq₀
+  by_contra hlt
+  push Not at hlt
+  exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0536 Y) hy_inj
+    (Finset.univ.image Y) hy_mem_image hρ_mem hσ_mem hlt)
+
+/-- **HT158 (`r3_of_not_rupert`)**:
+`0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 5)) ⬝ᵥ ρ₄`. -/
+theorem r3_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+    (hw : 0 < Y 3 1 + Y 3 2 - 1)
+    (hg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
+    (hLam : 0 < (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
+    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
+    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 5)) ⬝ᵥ
+      ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1),
+        Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
+        (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1] :=
+  r3_of_not_rupert_of_Q H hw hg (q_pos_of_lam_pos H hLam) E hE hnot
+
+/-- **HT161(b) (`r4_of_not_rupert_of_Q`)**:
+`0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 6)) ⬝ᵥ ρ₄` (same cell side as `R3`, `σ = Y 0 - Y 6` conv side as `P*`). -/
+theorem r4_of_not_rupert_of_Q {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+    (hw : 0 < Y 3 1 + Y 3 2 - 1)
+    (hg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
+    (hQ : 0 < (Y 4 0 + Y 4 1 + Y 4 2 - 1) -
+      t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2)))
+    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
+    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 6)) ⬝ᵥ
+      ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1),
+        Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
+        (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1] := by
+  obtain ⟨hy_inj, ⟨_, hq₀⟩, hρ_mem⟩ := rho4_mem_closure_cellSet H hw hg hQ
+  have hσ_mem := PStarPivot.sigma06_mem_closure_convSet H rfl rfl rfl rfl hy_inj hy_mem_image hq₀
   by_contra hlt
   push Not at hlt
   exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0536 Y) hy_inj
