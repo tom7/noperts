@@ -5935,6 +5935,224 @@ theorem Chamber29Remaining.rupert_of_saturationRayCover (N : NF29 x)
     · exact pass _ _ ⟨hC.1,hlo⟩ hleft
     · exact pass _ _ ⟨hhi,hC.2⟩ hright
 
+/-- Rows are constant, coupling and length coefficients, in that order. -/
+private def saturationPlaneEval (a : Fin 3 → ℝ) (e C : ℝ) : ℝ :=
+  a 0+a 1*e+a 2*C
+
+/-- A positive constant plus a nonnegative combination of the enclosing
+half-plane rows suffices to verify a depth comparison throughout the piece. -/
+def SaturationPlanePositive {m : ℕ} (rows : Fin m → Fin 3 → ℝ) (a : Fin 3 → ℝ) : Prop :=
+  ∃ w : Fin m → ℝ, (∀ i, 0 ≤ w i) ∧
+    (∑ i, w i*rows i 1) = a 1 ∧ (∑ i, w i*rows i 2) = a 2 ∧
+    (∑ i, w i*rows i 0) < a 0
+
+private theorem SaturationPlanePositive.eval_pos {m : ℕ} {rows : Fin m → Fin 3 → ℝ}
+    {a : Fin 3 → ℝ} (h : SaturationPlanePositive rows a) (e C : ℝ)
+    (hr : ∀ i, 0 ≤ saturationPlaneEval (rows i) e C) :
+    0 < saturationPlaneEval a e C := by
+  obtain ⟨w,hw,h1,h2,h0⟩ := h
+  have hp : 0 ≤ ∑ i, w i*saturationPlaneEval (rows i) e C :=
+    Finset.sum_nonneg fun i _ => mul_nonneg (hw i) (hr i)
+  simp only [saturationPlaneEval,mul_add,← mul_assoc,Finset.sum_add_distrib,
+    ← Finset.sum_mul,h1,h2] at hp
+  dsimp only [saturationPlaneEval]
+  linarith only [hp,h0]
+
+/-- An enclosing polygon for either side of the affine cut. Only the tangent
+to the Schur parabola at zero coupling is needed. -/
+noncomputable def saturationPlaneRows (N : NF29 x) (upper : Bool) : Fin 8 → Fin 3 → ℝ :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let r := fourth0143UpperSlope N
+  let S := N.s+N.t-1
+  let cut := saturationJointCut N
+  let sign : ℝ := if upper then -1 else 1
+  ![![0,1,0], ![d,-r,0], ![0,0,1], ![-d^2,2*d*r,1],
+    ![-D*d,D*r-S*(N.h0-1),p], ![(N.s-D)*d,(D-N.s)*r-S*N.h0,p-N.t],
+    ![N.s*d,-N.s*r,N.s-1], ![sign*cut 0,sign*(cut 1-cut 0),-sign]]
+
+/-- Metric-plane coefficients of a signed rim depth difference. -/
+noncomputable def saturationPlaneComparison (N : NF29 x) (q : Fin 3 → ℝ)
+    (i j : Fin 7) : Fin 3 → ℝ :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let r := fourth0143UpperSlope N
+  let f := fun e C =>
+    saturationRayDepth N e (-d+r*e) C q j-saturationRayDepth N e (-d+r*e) C q i
+  ![f 0 0,f 1 0-f 0 0,f 0 1-f 0 0]
+
+private theorem saturationPlaneComparison_eval (N : NF29 x) (q : Fin 3 → ℝ)
+    (i j : Fin 7) (e C : ℝ) :
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+    let W := -d+fourth0143UpperSlope N*e
+    saturationPlaneEval (saturationPlaneComparison N q i j) e C =
+      saturationRayDepth N e W C q j-saturationRayDepth N e W C q i := by
+  simp only [saturationPlaneEval,saturationPlaneComparison,Matrix.cons_val,saturationRayDepth]
+  ring
+
+open Chamber234Cert in
+/-- The same 46 comparison rules out three alternating orders on 02465.
+Its certificate only uses nonnegative coupling. -/
+theorem saturationPlane_46 (N : NF29 x) (q : Fin 3 → ℝ) (upper : Bool)
+    (hr : 0 ≤ fourth0143UpperSlope N) (hq : q 2 ≤ 0)
+    (hdepth : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+      q 1 < d*q 2) :
+    SaturationPlanePositive (saturationPlaneRows N upper)
+      (saturationPlaneComparison N q 4 6) := by
+  let S := N.s+N.t-1
+  let r := fourth0143UpperSlope N
+  let w : Fin 8 → ℝ := ![-S*r*q 2,0,0,0,0,0,0,0]
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hw : S*r*q 2 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (mul_nonneg hS.le hr) hq
+  refine ⟨w,?_ ,?_,?_,?_⟩
+  · intro i
+    fin_cases i <;> norm_num [w,Matrix.cons_val,hw]
+  all_goals
+    simp [w,Fin.sum_univ_succ,saturationPlaneRows,saturationPlaneComparison,saturationRayDepth,
+      scaledEdge,scaledVertex,NF29.S_sp,Pi.sub_apply,Matrix.cons_val]
+  · ring
+  · dsimp only at hdepth
+    simp only [mul_neg] at hdepth
+    have hn := mul_neg_of_pos_of_neg hS (sub_neg.mpr hdepth)
+    simpa only [S,sub_eq_add_neg] using hn
+
+open Chamber234Cert in
+/-- One ray and ten finite linear certificates control an entire metric piece. -/
+def SaturationRayPlane (N : NF29 x) (cycle : ZMod 5 → Fin 7)
+    (up down : Finset (Fin 9)) (upper : Bool) : Prop :=
+  ∃ q : Fin 3 → ℝ, CellAt (s0x_fac29 N.facets) up down (chamberCornerVector x q) ∧
+    ∀ i : Fin 5, ∀ flip : Bool,
+      let a := fun j => cycle (fifthPentagonQuartet i (if flip then (![1,0,3,2] : Fin 4 → Fin 4) j else j))
+      ∃ (front back : Fin 2), SaturationPlanePositive (saturationPlaneRows N upper)
+        (saturationPlaneComparison N q (a (if front = 0 then 0 else 2))
+          (a (if back = 0 then 1 else 3)))
+
+open Chamber234Cert in
+/-- With a negative fifth coefficient and the 46 depth sign at zero
+coupling, the lower rim only needs the seven other order certificates. -/
+theorem saturationRayPlane_lower_of_46 (N : NF29 x) (q : Fin 3 → ℝ)
+    (hr : 0 ≤ fourth0143UpperSlope N) (hq : q 2 ≤ 0)
+    (hdepth : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+      q 1 < d*q 2)
+    (hcell : CellAt (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
+      (chamberCornerVector x q))
+    (hrows : ∀ (i : Fin 5) (flip : Bool),
+      ¬ (((i = 3 ∨ i = 4) ∧ flip = true) ∨ (i = 0 ∧ flip = false)) →
+      let a := fun j => saturationCovector02465Cycle
+        (fifthPentagonQuartet i (if flip then (![1,0,3,2] : Fin 4 → Fin 4) j else j))
+      ∃ (front back : Fin 2), SaturationPlanePositive (saturationPlaneRows N false)
+        (saturationPlaneComparison N q (a (if front = 0 then 0 else 2))
+          (a (if back = 0 then 1 else 3)))) :
+    SaturationRayPlane N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} false := by
+  refine ⟨q,hcell,fun i flip => ?_⟩
+  have h46 := saturationPlane_46 N q false hr hq hdepth
+  by_cases hi : ((i = 3 ∨ i = 4) ∧ flip = true) ∨ (i = 0 ∧ flip = false)
+  · rcases hi with ⟨hi,rfl⟩ | ⟨rfl,rfl⟩
+    · rcases hi with rfl | rfl
+      · exact ⟨0,1,h46⟩
+      · exact ⟨0,1,h46⟩
+    · exact ⟨1,1,h46⟩
+  · exact hrows i flip hi
+
+/-- A metric-uniform certificate for the two pieces at the 51 midpoint. -/
+def ChamberSaturationPlaneCover (N : NF29 x) : Prop :=
+  SaturationRayPlane N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} false ∧
+  SaturationRayPlane N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} true
+
+private theorem SaturationRayPlane.to_band (N : NF29 x) (cycle : ZMod 5 → Fin 7)
+    (up down : Finset (Fin 9)) (upper : Bool) (e C : ℝ)
+    (hr : ∀ i, 0 ≤ saturationPlaneEval (saturationPlaneRows N upper i) e C)
+    (h : SaturationRayPlane N cycle up down upper) :
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+    let W := -d+fourth0143UpperSlope N*e
+    SaturationRayBand N cycle up down e W C C := by
+  obtain ⟨q,hfac,hrows⟩ := h
+  refine ⟨q,hfac,?_⟩
+  intro i flip
+  obtain ⟨front,back,hrow⟩ := hrows i flip
+  refine ⟨front,back,fun y hy => ?_⟩
+  have hy' : y = C := by simpa using hy
+  subst y
+  have hp := hrow.eval_pos e C hr
+  rw [saturationPlaneComparison_eval] at hp
+  exact sub_pos.mp hp
+
+theorem Chamber29Remaining.rupert_of_saturationPlaneCover (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (hcover : ChamberSaturationPlaneCover N) :
+    IsRupert (univ.image x) := by
+  let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let r := fourth0143UpperSlope N
+  let l := fourth0143LowerSlope N
+  let W := -d+r*e
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let S := N.s+N.t-1
+  have hm := h.saturationCovector_metric_domain N hc hs hp hf he
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hp0 : 0 < p := fourth0143_P0_pos N h.1.2.1
+  have hK : 0 < N.t*(N.h0-1)+p :=
+    add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20))) hp0
+  have hlr := fourth0143_lowerSlope_lt_upperSlope N hf
+  have hl : 0 ≤ l := by
+    have hn := mul_pos hK (sub_pos.mpr hlr)
+    rw [he] at hn
+    exact (pos_of_mul_pos_left hn h.1.2.1.le).le
+  have hfloor : W^2+l*e^2 < C := hm.2.1
+  have hC : 0 ≤ C := (add_nonneg (sq_nonneg W) (mul_nonneg hl (sq_nonneg e))).trans hfloor.le
+  have htangent : d^2-2*d*r*e ≤ C := by
+    dsimp only [W] at hfloor
+    nlinarith only [hfloor,mul_nonneg hl (sq_nonneg e),sq_nonneg (r*e)]
+  have hlower : S*(N.h0-1)*e-D*W ≤ C*p := (div_le_iff₀ hp0).mp hm.2.2.2.2.2.1
+  have hu01 := (le_div_iff₀ (sub_pos.mpr hp)).mp
+    (hm.2.2.2.2.2.2.trans (min_le_left _ _))
+  have hu51 : (1-N.s)*C ≤ N.s*(d-r*e) := hm.2.2.1
+  have hE : 0 ≤ e := hm.1
+  have hW : r*e < d := hm.2.2.2.1
+  have hcut (y : ℝ) : saturationJointCut N y =
+      saturationJointCut N 0+(saturationJointCut N 1-saturationJointCut N 0)*y := by
+    simp only [saturationJointCut]
+    ring
+  have check (upper : Bool) (hh : if upper then saturationJointCut N e ≤ C
+      else C ≤ saturationJointCut N e) :
+      ∀ i, 0 ≤ saturationPlaneEval (saturationPlaneRows N upper i) e C := by
+    intro i
+    fin_cases i <;> norm_num [saturationPlaneEval,saturationPlaneRows,Matrix.cons_val]
+    · exact hE
+    · simpa [d,r] using hW.le
+    · exact hC
+    · norm_num [d,r] at htangent
+      linarith only [htangent]
+    · norm_num [W,d,r,D,S,p] at hlower
+      nlinarith only [hlower]
+    · change C*(N.t-p) ≤ -S*N.h0*e+(D-N.s)*W at hu01
+      norm_num [W,d,r,D,S,p] at hu01
+      nlinarith only [hu01]
+    · norm_num [d,r] at hu51
+      nlinarith only [hu51]
+    · cases upper
+      · change C ≤ saturationJointCut N e at hh
+        norm_num at ⊢
+        linarith only [hcut e,hh]
+      · change saturationJointCut N e ≤ C at hh
+        norm_num at ⊢
+        linarith only [hcut e,hh]
+  rcases le_total C (saturationJointCut N e) with ha | hb
+  · exact h.rupert_of_saturationRay N hc hs hp hf he _ _ _ (by decide) (by decide)
+      C C ⟨le_rfl,le_rfl⟩ (hcover.1.to_band N _ _ _ false e C (check false ha))
+  · exact h.rupert_of_saturationRay N hc hs hp hf he _ _ _ (by decide) (by decide)
+      C C ⟨le_rfl,le_rfl⟩ (hcover.2.to_band N _ _ _ true e C (check true hb))
+
 /-- Metric restrictions from the closed 0143 axial interval. These
 apply in low P0 once the three strict lower-ray facings hold. -/
 def LowP0AxialResidual29 (N : NF29 x) : Prop :=
@@ -5972,7 +6190,7 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
                 (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
                   (N.b0-N.b2+N.t*(N.h0-N.h2))) ∧
             ¬ (Chamber0123SaturationCover N ∨ Chamber1235SaturationCover N ∨ Chamber01463TrimmedPlane N) ∧
-            SaturationCovectorMetricDomain N ∧ ¬ (ChamberSaturationCovectorCover N ∨ ChamberSaturationRayCover N)) ∧
+            SaturationCovectorMetricDomain N ∧ ¬ (ChamberSaturationCovectorCover N ∨ ChamberSaturationRayCover N ∨ ChamberSaturationPlaneCover N)) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
