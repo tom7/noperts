@@ -2,6 +2,8 @@ import Minimality.EdgeOnFace
 import Minimality.CornerEQCert
 import Minimality.TailWire
 import Minimality.MidQuad2
+import Minimality.TailTieEO
+import Minimality.TailTieEOFrame
 
 /-!
 # Type 24 Tail `Lam < 0`, Cell A: Edge-On Face Instance & One-Certificate Closure (HT157)
@@ -1778,88 +1780,332 @@ theorem gt_one_of_tr046 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s
   rw [heq] at htr046
   linarith [pos_of_mul_pos_left htr046 H.a6.le]
 
-private lemma tail_cellA_false_aux {x : Fin 7 → ℝ³} {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ}
-    (H : Facts Y s t) (hE : (frameE x 1 0 2 6).det ≠ 0) (hY_eq : Y = frameY x 1 0 2 6)
+private lemma hT_of_eo {x : Fin 7 → ℝ³} {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
     (hEO4 : ⟪x 4 - x 0, x 0 - x 6⟫ = 0)
-    (hEO5 : ⟪x 5 - x 0, x 0 - x 6⟫ = 0)
-    (hg1 : 0 < ⟪x 2 - x 6, x 5 - x 3⟫)
-    (hg2 : 0 < ⟪x 4 - x 6, x 5 - x 3⟫)
-    (hg3 : 0 < ⟪x 3 - x 5, x 3 - x 2⟫) :
-    False := by
-  let w1 : ℝ := -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det
-  let w2 : ℝ := (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det
-  let w3 : ℝ := -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 2 - Y 0]).det
-  let alpha : ℝ := w2 * Y 4 0 - w3 * Y 3 0
-  have hw1 : 0 < w1 := neg_pos.mpr hg
-  have hw2 : 0 < w2 := H.d0
-  have hw3 : 0 < w3 := neg_pos.mpr H.b2
-  have hY_id : w1 • (Y 2 - Y 6) + w2 • (Y 4 - Y 6) - w3 • (Y 3 - Y 2) =
-      alpha • (Y 0 - Y 6) := by
-    ext k
-    fin_cases k <;>
-      dsimp [w1, w2, w3, alpha] <;>
-      simp only [Pi.sub_apply, Matrix.det_fin_three,
-        Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-        H.hY0, H.hY2, H.hY6] <;> ring
-  have hrepr : ∀ w : Fin 7,
-      WithLp.ofLp (x w - x 1) = Matrix.mulVec (frameE x 1 0 2 6) (Y w) := by
-    intro w
-    rw [hY_eq, frameY, Matrix.mulVec_mulVec,
-      Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hE), Matrix.one_mulVec]
-  have hx_id : w1 • (x 2 - x 6) + w2 • (x 4 - x 6) - w3 • (x 3 - x 2) =
-      alpha • (x 0 - x 6) := by
-    apply PiLp.ext
-    intro k
-    have hmul : Matrix.mulVec (frameE x 1 0 2 6)
-        (w1 • (Y 2 - Y 6) + w2 • (Y 4 - Y 6) - w3 • (Y 3 - Y 2)) =
-        Matrix.mulVec (frameE x 1 0 2 6) (alpha • (Y 0 - Y 6)) := by
-      rw [hY_id]
-    have hm := congrFun hmul k
-    simp only [Matrix.mulVec_add, Matrix.mulVec_sub, Matrix.mulVec_smul, ← hrepr,
-      Pi.add_apply, Pi.sub_apply, Pi.smul_apply, PiLp.sub_apply, smul_eq_mul] at hm
-    simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
-    linarith only [hm]
-  have hu0_eo : ⟪x 0 - x 6, x 5 - x 3⟫ = 0 := by
-    have h53 : x 5 - x 3 = (1 - t) • (x 5 - x 0) - s • (x 4 - x 0) := by
-      have : x 5 - x 3 = (x 5 - x 0) - (x 3 - x 0) := by abel
-      rw [this, hx3]; module
-    rw [real_inner_comm] at hEO5 hEO4
-    rw [h53, inner_sub_right, real_inner_smul_right, real_inner_smul_right,
-      hEO5, hEO4, mul_zero, mul_zero, sub_zero]
-  have hpos : 0 < w1 * ⟪x 2 - x 6, x 5 - x 3⟫ + w2 * ⟪x 4 - x 6, x 5 - x 3⟫ +
-      w3 * ⟪x 3 - x 5, x 3 - x 2⟫ :=
-    add_pos (add_pos (mul_pos hw1 hg1) (mul_pos hw2 hg2)) (mul_pos hw3 hg3)
-  have hzero : w1 * ⟪x 2 - x 6, x 5 - x 3⟫ + w2 * ⟪x 4 - x 6, x 5 - x 3⟫ +
-      w3 * ⟪x 3 - x 5, x 3 - x 2⟫ = 0 := by
-    have hdot : ⟪w1 • (x 2 - x 6) + w2 • (x 4 - x 6) - w3 • (x 3 - x 2), x 5 - x 3⟫ =
-        ⟪alpha • (x 0 - x 6), x 5 - x 3⟫ := by rw [hx_id]
-    rw [inner_sub_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
-      real_inner_smul_left, real_inner_smul_left, hu0_eo, mul_zero] at hdot
-    have hswap : ⟪x 3 - x 2, x 5 - x 3⟫ = -⟪x 3 - x 5, x 3 - x 2⟫ := by
-      rw [show x 5 - x 3 = -(x 3 - x 5) by abel, inner_neg_right, real_inner_comm]
-    rw [hswap] at hdot
-    linarith only [hdot]
-  linarith only [hpos, hzero]
+    (hEO5 : ⟪x 5 - x 0, x 0 - x 6⟫ = 0) :
+    ⟪x 0 - x 6, x 5 - x 3⟫ = 0 := by
+  have h53 : x 5 - x 3 = (1 - t) • (x 5 - x 0) - s • (x 4 - x 0) := by
+    have : x 5 - x 3 = (x 5 - x 0) - (x 3 - x 0) := by abel
+    rw [this, hx3]; module
+  rw [real_inner_comm] at hEO5 hEO4
+  rw [h53, inner_sub_right, real_inner_smul_right, real_inner_smul_right,
+    hEO5, hEO4, mul_zero, mul_zero, sub_zero]
 
-/-- **HT157 Goal 2 (`tail_cellA_false_of_eo`)**:
-Cell A closure from `Facts`, `g < 0`, the three gap comparisons (`0:6<2`, `0:6<4`, `2:5<3`),
-and `EO4`, `EO5`. -/
-theorem tail_cellA_false_of_eo {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private lemma x_sub_of_Y {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (i j : Fin 7) :
+    x i - x j = emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 i - frameY x 1 0 2 6 j) := by
+  rw [frame_eq x 1 0 2 6 hE i, frame_eq x 1 0 2 6 hE j]
+  have : x 1 + emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 i) -
+      (x 1 + emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 j)) =
+      emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 i) -
+      emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 j) := by abel
+  rw [this]; ext k; simp [emb, Matrix.mulVec_sub]
+
+private lemma x_cross4_of_Y {x : Fin 7 → ℝ³} {Y : Fin 7 → Fin 3 → ℝ}
+    (hE : (frameE x 1 0 2 6).det ≠ 0) (hY_eq : Y = frameY x 1 0 2 6)
+    (A B C D : Fin 7) {wa wc wb wd κ : ℝ} (hw : wa + wc = wb + wd)
+    (hY : wa • Y A + wc • Y C = wb • Y B + wd • Y D + κ • (Y 0 - Y 6)) :
+    wa • x A + wc • x C = wb • x B + wd • x D + κ • (x 0 - x 6) := by
+  subst hY_eq
+  let E := frameE x 1 0 2 6
+  have hsub : ∀ i j : Fin 7, x i - x j = emb E (frameY x 1 0 2 6 i - frameY x 1 0 2 6 j) :=
+    fun i j => x_sub_of_Y hE i j
+  have hrel : wa • (x A - x 1) + wc • (x C - x 1) =
+      wb • (x B - x 1) + wd • (x D - x 1) + κ • (x 0 - x 6) := by
+    rw [hsub A 1, hsub C 1, hsub B 1, hsub D 1, hsub 0 6]
+    have hY1 : frameY x 1 0 2 6 1 = 0 := by dsimp [frameY]; simp
+    have hY' : wa • (frameY x 1 0 2 6 A - frameY x 1 0 2 6 1) +
+        wc • (frameY x 1 0 2 6 C - frameY x 1 0 2 6 1) =
+        wb • (frameY x 1 0 2 6 B - frameY x 1 0 2 6 1) +
+        wd • (frameY x 1 0 2 6 D - frameY x 1 0 2 6 1) +
+        κ • (frameY x 1 0 2 6 0 - frameY x 1 0 2 6 6) := by
+      simpa [hY1] using hY
+    apply PiLp.ext; intro k
+    have hm := congrFun (congrArg (Matrix.mulVec E) hY') k
+    simpa [emb, Matrix.mulVec_add, Matrix.mulVec_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul] using hm
+  have h1 : (wa + wc) • x 1 = (wb + wd) • x 1 := by rw [hw]
+  calc wa • x A + wc • x C
+      = (wa • (x A - x 1) + wc • (x C - x 1)) + (wa + wc) • x 1 := by module
+    _ = (wb • (x B - x 1) + wd • (x D - x 1) + κ • (x 0 - x 6)) + (wb + wd) • x 1 := by rw [hrel, h1]
+    _ = wb • x B + wd • x D + κ • (x 0 - x 6) := by module
+
+private lemma x_span3_of_Y {x : Fin 7 → ℝ³} {Y : Fin 7 → Fin 3 → ℝ}
+    (hE : (frameE x 1 0 2 6).det ≠ 0) (hY_eq : Y = frameY x 1 0 2 6)
+    (A B C : Fin 7) {α β κ : ℝ}
+    (hY : Y 5 - Y 3 = α • (Y B - Y A) + β • (Y C - Y A) + κ • (Y 0 - Y 6)) :
+    x 5 - x 3 = α • (x B - x A) + β • (x C - x A) + κ • (x 0 - x 6) := by
+  subst hY_eq
+  let E := frameE x 1 0 2 6
+  rw [x_sub_of_Y hE 5 3, x_sub_of_Y hE B A, x_sub_of_Y hE C A, x_sub_of_Y hE 0 6]
+  apply PiLp.ext; intro k
+  have hm := congrFun (congrArg (Matrix.mulVec E) hY) k
+  simpa [emb, Matrix.mulVec_add, Matrix.mulVec_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul] using hm
+
+private lemma o3_swap23 (h P Q R : Fin 3 → ℝ) :
+    Minimality.TailTieEO.o3 h P R Q = -Minimality.TailTieEO.o3 h P Q R := by
+  simp [Minimality.TailTieEO.o3, Matrix.det_fin_three]; ring
+
+private lemma o3_swap12 (h P Q R : Fin 3 → ℝ) :
+    Minimality.TailTieEO.o3 h Q P R = -Minimality.TailTieEO.o3 h P Q R := by
+  simp [Minimality.TailTieEO.o3, Matrix.det_fin_three]; ring
+
+private lemma o3_cyc (h P Q R : Fin 3 → ℝ) :
+    Minimality.TailTieEO.o3 h Q R P = Minimality.TailTieEO.o3 h P Q R := by
+  simp [Minimality.TailTieEO.o3, Matrix.det_fin_three]; ring
+
+/-- **HT157 Goal 2 (Cell A, `tail_cellA_of_eo`)**:
+From `Facts` (`S0xFac` + `hs, ht, hx3`), cell A facet signs at `x 5 - x 3`, and `EO4, EO5`,
+concludes `IsRupert (Finset.univ.image x)`. -/
+theorem tail_cellA_of_eo {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hA : 0 < ⟪F.N 0, x 5 - x 3⟫) (hB : 0 < ⟪F.N 1, x 5 - x 3⟫)
+    (hC : 0 < ⟪F.N 2, x 5 - x 3⟫) (hE : 0 < ⟪F.N 4, x 5 - x 3⟫)
+    (hF : 0 < ⟪F.N 5, x 5 - x 3⟫) (hH : ⟪F.N 7, x 5 - x 3⟫ < 0)
+    (hI : ⟪F.N 8, x 5 - x 3⟫ < 0)
+    (hEO4 : ⟪x 4 - x 0, x 0 - x 6⟫ = 0)
+    (hEO5 : ⟪x 5 - x 0, x 0 - x 6⟫ = 0) :
+    IsRupert (Finset.univ.image x) := by
+  let Y := frameY x 1 0 2 6
+  have H : Facts Y s t := facts_of_fac F hs ht hx3
+  have hEdet := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
+  have hT := hT_of_eo hx3 hEO4 hEO5
+  let h := Y 0 - Y 6
+  obtain ⟨_, _, _, ho023, ho024, ho034, _, _, _, ho234⟩ := Minimality.TailTieEO.o_pent_pos H
+  have hX : ∃ w2 w4 w6 w3 κ : ℝ, 0 < w2 ∧ 0 < w4 ∧ 0 < w6 ∧ 0 < w3 ∧ w2 + w4 = w6 + w3 ∧
+      w2 • x 2 + w4 • x 4 = w6 • x 6 + w3 • x 3 + κ • (x 0 - x 6) := by
+    have hc := Minimality.TailTieEO.cross4 h (Y 2) (Y 6) (Y 4) (Y 3)
+    have h61 := (Minimality.TailTieEO.o3_six Y (Y 4) (Y 3)).2.2
+    have h62 := (Minimality.TailTieEO.o3_six Y (Y 2) (Y 3)).2.1
+    have h63 := (Minimality.TailTieEO.o3_six Y (Y 2) (Y 4)).2.1
+    have h1 : Minimality.TailTieEO.o3 h (Y 6) (Y 4) (Y 3) = -Minimality.TailTieEO.o3 h (Y 0) (Y 3) (Y 4) := by
+      rw [h61, o3_swap23]
+    have h2 : Minimality.TailTieEO.o3 h (Y 2) (Y 6) (Y 3) = -Minimality.TailTieEO.o3 h (Y 0) (Y 2) (Y 3) := by
+      rw [h62, o3_swap12]
+    have h3 : Minimality.TailTieEO.o3 h (Y 2) (Y 4) (Y 3) = -Minimality.TailTieEO.o3 h (Y 2) (Y 3) (Y 4) :=
+      o3_swap23 h (Y 2) (Y 3) (Y 4)
+    have h4 : Minimality.TailTieEO.o3 h (Y 2) (Y 6) (Y 4) = -Minimality.TailTieEO.o3 h (Y 0) (Y 2) (Y 4) := by
+      rw [h63, o3_swap12]
+    rw [h1, h2, h3, h4] at hc
+    have hY : Minimality.TailTieEO.o3 h (Y 0) (Y 3) (Y 4) • Y 2 +
+        Minimality.TailTieEO.o3 h (Y 0) (Y 2) (Y 3) • Y 4 =
+        Minimality.TailTieEO.o3 h (Y 2) (Y 3) (Y 4) • Y 6 +
+        Minimality.TailTieEO.o3 h (Y 0) (Y 2) (Y 4) • Y 3 +
+        (Matrix.of ![Y 6 - Y 2, Y 4 - Y 2, Y 3 - Y 2]).det • h := by
+      have hc' := congrArg Neg.neg hc
+      simp only [neg_add, neg_smul, neg_neg] at hc'
+      exact hc'
+    have hsum := Minimality.TailTieEO.cross4_sum h (Y 2) (Y 6) (Y 4) (Y 3)
+    rw [h1, h2, h3, h4] at hsum
+    exact ⟨_, _, _, _, _, ho034, ho023, ho234, ho024, by linarith,
+      x_cross4_of_Y hEdet rfl 2 6 4 3 (by linarith) hY⟩
+  have hS : ∃ α β κ : ℝ, x 5 - x 3 = α • (x 4 - x 3) + β • (x 6 - x 3) + κ • (x 0 - x 6) := by
+    have hne : Minimality.TailTieEO.o3 h (Y 3) (Y 4) (Y 6) ≠ 0 := by
+      rw [(Minimality.TailTieEO.o3_six Y (Y 3) (Y 4)).1, o3_cyc]
+      exact ho034.ne'
+    obtain ⟨α, β, κ, hY⟩ := Minimality.TailTieEO.span3 h (Y 3) (Y 4) (Y 6) (Y 5 - Y 3) hne
+    exact ⟨α, β, κ, x_span3_of_Y hEdet rfl 3 4 6 hY⟩
+  exact Minimality.TailTieEO.isRupert_tailA_tie F hA hB hC hE hF hH hI hT hX hS
+
+set_option maxHeartbeats 400000 in
+/-- **HT157 Goal 2 (Cell C, `tail_cellC_of_eo`)**:
+From `Facts` (`S0xFac` + `hs, ht, hx3`), cell C facet signs at `x 5 - x 3`, and `EO4, EO5`,
+concludes `IsRupert (Finset.univ.image x)`. -/
+theorem tail_cellC_of_eo {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hA : 0 < ⟪F.N 0, x 5 - x 3⟫) (hB : 0 < ⟪F.N 1, x 5 - x 3⟫)
+    (hC : 0 < ⟪F.N 2, x 5 - x 3⟫) (hE : 0 < ⟪F.N 4, x 5 - x 3⟫)
+    (hF : ⟪F.N 5, x 5 - x 3⟫ < 0) (hH : ⟪F.N 7, x 5 - x 3⟫ < 0)
+    (hI : ⟪F.N 8, x 5 - x 3⟫ < 0)
+    (hEO4 : ⟪x 4 - x 0, x 0 - x 6⟫ = 0)
+    (hEO5 : ⟪x 5 - x 0, x 0 - x 6⟫ = 0) :
+    IsRupert (Finset.univ.image x) := by
+  obtain ⟨Y, hY_eq⟩ : ∃ Y, Y = frameY x 1 0 2 6 := ⟨_, rfl⟩
+  have H : Facts Y s t := hY_eq ▸ facts_of_fac F hs ht hx3
+  have hEdet := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
+  have hT := hT_of_eo hx3 hEO4 hEO5
+  let h := Y 0 - Y 6
+  obtain ⟨ho012, ho013, ho014, ho023, ho024, ho034, ho123, ho124, ho134, ho234⟩ :=
+    Minimality.TailTieEO.o_pent_pos H
+  have hX0 : ∃ w1 w2 w3 w4 κ : ℝ, 0 < w1 ∧ 0 < w2 ∧ 0 < w3 ∧ 0 < w4 ∧ w1 + w3 = w2 + w4 ∧
+      w1 • x 1 + w3 • x 3 = w2 • x 2 + w4 • x 4 + κ • (x 0 - x 6) := by
+    have hc := Minimality.TailTieEO.cross4 h (Y 1) (Y 2) (Y 3) (Y 4)
+    have hsum := Minimality.TailTieEO.cross4_sum h (Y 1) (Y 2) (Y 3) (Y 4)
+    exact ⟨_, _, _, _, _, ho234, ho134, ho124, ho123, hsum, x_cross4_of_Y hEdet hY_eq 1 2 3 4 hsum hc⟩
+  have hX1 : ∃ w1 w2 w3 w6 κ : ℝ, 0 < w1 ∧ 0 < w2 ∧ 0 < w3 ∧ 0 < w6 ∧ w1 + w3 = w2 + w6 ∧
+      w1 • x 1 + w3 • x 3 = w2 • x 2 + w6 • x 6 + κ • (x 0 - x 6) := by
+    have hc := Minimality.TailTieEO.cross4 h (Y 1) (Y 2) (Y 3) (Y 6)
+    have hsum := Minimality.TailTieEO.cross4_sum h (Y 1) (Y 2) (Y 3) (Y 6)
+    dsimp [h] at hc hsum
+    rw [(Minimality.TailTieEO.o3_six Y (Y 2) (Y 3)).1,
+      o3_cyc (Y 0 - Y 6) (Y 0) (Y 2) (Y 3),
+      (Minimality.TailTieEO.o3_six Y (Y 1) (Y 2)).1,
+      o3_cyc (Y 0 - Y 6) (Y 0) (Y 1) (Y 2),
+      (Minimality.TailTieEO.o3_six Y (Y 1) (Y 3)).1,
+      o3_cyc (Y 0 - Y 6) (Y 0) (Y 1) (Y 3)] at hc hsum
+    exact ⟨_, _, _, _, _, ho023, ho013, ho012, ho123, hsum, x_cross4_of_Y hEdet hY_eq 1 2 3 6 hsum hc⟩
+  have hX2 : ∃ w1 w2 w4 w6 κ : ℝ, 0 < w1 ∧ 0 < w2 ∧ 0 < w4 ∧ 0 < w6 ∧ w1 + w4 = w2 + w6 ∧
+      w1 • x 1 + w4 • x 4 = w2 • x 2 + w6 • x 6 + κ • (x 0 - x 6) := by
+    have hc := Minimality.TailTieEO.cross4 h (Y 1) (Y 2) (Y 4) (Y 6)
+    have hsum := Minimality.TailTieEO.cross4_sum h (Y 1) (Y 2) (Y 4) (Y 6)
+    dsimp [h] at hc hsum
+    rw [(Minimality.TailTieEO.o3_six Y (Y 2) (Y 4)).1,
+      o3_cyc (Y 0 - Y 6) (Y 0) (Y 2) (Y 4),
+      (Minimality.TailTieEO.o3_six Y (Y 1) (Y 2)).1,
+      o3_cyc (Y 0 - Y 6) (Y 0) (Y 1) (Y 2),
+      (Minimality.TailTieEO.o3_six Y (Y 1) (Y 4)).1,
+      o3_cyc (Y 0 - Y 6) (Y 0) (Y 1) (Y 4)] at hc hsum
+    exact ⟨_, _, _, _, _, ho024, ho014, ho012, ho124, hsum, x_cross4_of_Y hEdet hY_eq 1 2 4 6 hsum hc⟩
+  have hX3 : ∃ w1 w3 w4 w6 κ : ℝ, 0 < w1 ∧ 0 < w3 ∧ 0 < w4 ∧ 0 < w6 ∧ w1 + w4 = w3 + w6 ∧
+      w1 • x 1 + w4 • x 4 = w3 • x 3 + w6 • x 6 + κ • (x 0 - x 6) := by
+    have hc := Minimality.TailTieEO.cross4 h (Y 1) (Y 3) (Y 4) (Y 6)
+    have hsum := Minimality.TailTieEO.cross4_sum h (Y 1) (Y 3) (Y 4) (Y 6)
+    dsimp [h] at hc hsum
+    rw [(Minimality.TailTieEO.o3_six Y (Y 3) (Y 4)).1,
+      o3_cyc (Y 0 - Y 6) (Y 0) (Y 3) (Y 4),
+      (Minimality.TailTieEO.o3_six Y (Y 1) (Y 3)).1,
+      o3_cyc (Y 0 - Y 6) (Y 0) (Y 1) (Y 3),
+      (Minimality.TailTieEO.o3_six Y (Y 1) (Y 4)).1,
+      o3_cyc (Y 0 - Y 6) (Y 0) (Y 1) (Y 4)] at hc hsum
+    exact ⟨_, _, _, _, _, ho034, ho014, ho013, ho134, hsum, x_cross4_of_Y hEdet hY_eq 1 3 4 6 hsum hc⟩
+  have hX4 : ∃ w2 w3 w4 w6 κ : ℝ, 0 < w2 ∧ 0 < w3 ∧ 0 < w4 ∧ 0 < w6 ∧ w2 + w4 = w3 + w6 ∧
+      w2 • x 2 + w4 • x 4 = w3 • x 3 + w6 • x 6 + κ • (x 0 - x 6) := by
+    have hc := Minimality.TailTieEO.cross4 h (Y 2) (Y 3) (Y 4) (Y 6)
+    have hsum := Minimality.TailTieEO.cross4_sum h (Y 2) (Y 3) (Y 4) (Y 6)
+    dsimp [h] at hc hsum
+    rw [(Minimality.TailTieEO.o3_six Y (Y 3) (Y 4)).1,
+      o3_cyc (Y 0 - Y 6) (Y 0) (Y 3) (Y 4),
+      (Minimality.TailTieEO.o3_six Y (Y 2) (Y 3)).1,
+      o3_cyc (Y 0 - Y 6) (Y 0) (Y 2) (Y 3),
+      (Minimality.TailTieEO.o3_six Y (Y 2) (Y 4)).1,
+      o3_cyc (Y 0 - Y 6) (Y 0) (Y 2) (Y 4)] at hc hsum
+    exact ⟨_, _, _, _, _, ho034, ho024, ho023, ho234, hsum, x_cross4_of_Y hEdet hY_eq 2 3 4 6 hsum hc⟩
+  have hS1 : ∃ α β κ : ℝ, x 5 - x 3 = α • (x 2 - x 1) + β • (x 3 - x 1) + κ • (x 0 - x 6) := by
+    obtain ⟨α, β, κ, hY⟩ := Minimality.TailTieEO.span3 h (Y 1) (Y 2) (Y 3) (Y 5 - Y 3) ho123.ne'
+    exact ⟨α, β, κ, x_span3_of_Y hEdet hY_eq 1 2 3 hY⟩
+  have hS2 : ∃ α β κ : ℝ, x 5 - x 3 = α • (x 2 - x 1) + β • (x 6 - x 1) + κ • (x 0 - x 6) := by
+    have hne : Minimality.TailTieEO.o3 h (Y 1) (Y 2) (Y 6) ≠ 0 := by
+      rw [(Minimality.TailTieEO.o3_six Y (Y 1) (Y 2)).1, o3_cyc]; exact ho012.ne'
+    obtain ⟨α, β, κ, hY⟩ := Minimality.TailTieEO.span3 h (Y 1) (Y 2) (Y 6) (Y 5 - Y 3) hne
+    exact ⟨α, β, κ, x_span3_of_Y hEdet hY_eq 1 2 6 hY⟩
+  have hS3 : ∃ α β κ : ℝ, x 5 - x 3 = α • (x 4 - x 3) + β • (x 6 - x 3) + κ • (x 0 - x 6) := by
+    have hne : Minimality.TailTieEO.o3 h (Y 3) (Y 4) (Y 6) ≠ 0 := by
+      rw [(Minimality.TailTieEO.o3_six Y (Y 3) (Y 4)).1, o3_cyc]; exact ho034.ne'
+    obtain ⟨α, β, κ, hY⟩ := Minimality.TailTieEO.span3 h (Y 3) (Y 4) (Y 6) (Y 5 - Y 3) hne
+    exact ⟨α, β, κ, x_span3_of_Y hEdet hY_eq 3 4 6 hY⟩
+  exact Minimality.TailTieEO.isRupert_tailC_tie F hA hB hC hE hF hH hI hT
+    hX0 hX1 hX2 hX3 hX4 hS1 hS2 hS3
+
+set_option maxHeartbeats 400000 in
+private lemma eo_x_of_Y {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (htr046 : 0 < (Matrix.of ![frameY x 1 0 2 6 5 - frameY x 1 0 2 6 3,
+        frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
+        frameY x 1 0 2 6 6 - frameY x 1 0 2 6 0]).det)
+    (hq1 : 1 < frameY x 1 0 2 6 3 1)
     (hg : (Matrix.of ![frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
         frameY x 1 0 2 6 6 - frameY x 1 0 2 6 0,
         frameY x 1 0 2 6 3 - frameY x 1 0 2 6 2]).det < 0)
-    (hEO4 : ⟪x 4 - x 0, x 0 - x 6⟫ = 0)
-    (hEO5 : ⟪x 5 - x 0, x 0 - x 6⟫ = 0)
-    (hg1 : 0 < ⟪x 2 - x 6, x 5 - x 3⟫)
-    (hg2 : 0 < ⟪x 4 - x 6, x 5 - x 3⟫)
-    (hg3 : 0 < ⟪x 3 - x 5, x 3 - x 2⟫) :
-    False :=
-  tail_cellA_false_aux (facts_of_fac F hs ht hx3)
-    (Minimality.T24.TailCerts.frameE_det_ne_of_fac F) rfl hx3 hg hEO4 hEO5 hg1 hg2 hg3
+    (hLam : (Matrix.of ![frameY x 1 0 2 6 5 - frameY x 1 0 2 6 0,
+        frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
+        ![frameY x 1 0 2 6 3 0, 0, frameY x 1 0 2 6 3 1 + frameY x 1 0 2 6 3 2 - 1]]).det < 0)
+    (hEpos : 0 < (frameE x 1 0 2 6).det)
+    (hnot : ¬ IsRupert (Finset.univ.image x)) :
+    ⟪x 4 - x 0, x 0 - x 6⟫ = 0 ∧ ⟪x 5 - x 0, x 0 - x 6⟫ = 0 := by
+  obtain ⟨Y, hY_eq⟩ : ∃ Y, Y = frameY x 1 0 2 6 := ⟨_, rfl⟩
+  obtain ⟨E, hE_eq⟩ : ∃ E, E = frameE x 1 0 2 6 := ⟨_, rfl⟩
+  have H : Facts Y s t := hY_eq ▸ facts_of_fac F hs ht hx3
+  have htr046' : 0 < (Matrix.of ![Y 5 - Y 3, Y 4 - Y 0, Y 6 - Y 0]).det := hY_eq ▸ htr046
+  have hq1' : 1 < Y 3 1 := hY_eq ▸ hq1
+  have hg' : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0 := hY_eq ▸ hg
+  have hLam' : (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det < 0 :=
+    hY_eq ▸ hLam
+  have hEpos' : 0 < E.det := hE_eq ▸ hEpos
+  have ht_gt := gt_one_of_tr046 H htr046'
+  have hnotY : ¬ IsRupert ((Finset.univ.image Y).image (emb E)) := by
+    intro hR
+    apply hnot
+    apply isRupert_of_isRupert_image_add (-x 1)
+    have hpt : ∀ w : Fin 7, -x 1 + x w = emb E (Y w) := fun w => by
+      rw [hY_eq, hE_eq]
+      have := frame_eq x 1 0 2 6 hEpos.ne' w
+      rw [this]; abel
+    have himg : (Finset.univ.image x).image (fun p => -x 1 + p) =
+        (Finset.univ.image Y).image (emb E) := by
+      ext q
+      simp only [Finset.mem_image, Finset.mem_univ, true_and]
+      constructor
+      · rintro ⟨p, ⟨w, rfl⟩, rfl⟩
+        exact ⟨Y w, ⟨w, rfl⟩, (hpt w).symm⟩
+      · rintro ⟨y, ⟨w, rfl⟩, rfl⟩
+        exact ⟨x w, ⟨w, rfl⟩, hpt w⟩
+    rw [himg]
+    exact hR
+  obtain ⟨h4, h5⟩ := eo_of_tail_lam_neg H ht_gt hq1' hg' hLam' E hEpos' hnotY
+  have hinner : ∀ u v : Fin 3 → ℝ, ((Eᵀ * E) *ᵥ u) ⬝ᵥ v = ⟪emb E u, emb E v⟫ := by
+    intro u v
+    simp only [emb, PiLp.inner_apply, RCLike.inner_apply, conj_trivial, dotProduct,
+      Matrix.mulVec, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three]
+    ring
+  have h4' : ⟪x 4 - x 0, x 0 - x 6⟫ = 0 := by
+    rw [real_inner_comm, x_sub_of_Y hEpos.ne' 0 6, x_sub_of_Y hEpos.ne' 4 0, ← hY_eq, ← hE_eq, ← hinner]
+    exact h4
+  have h5' : ⟪x 5 - x 0, x 0 - x 6⟫ = 0 := by
+    rw [real_inner_comm, x_sub_of_Y hEpos.ne' 0 6, x_sub_of_Y hEpos.ne' 5 0, ← hY_eq, ← hE_eq, ← hinner]
+    exact h5
+  exact ⟨h4', h5'⟩
+
+/-- **HT157 End-to-End (Cell A, `Lam < 0`)**:
+`Facts` + `Tr046 > 0` + `1 < Y 3 1` + `g < 0` + `Lam < 0` + cell A facet signs at `x 5 - x 3` +
+`0 < (frameE x 1 0 2 6).det` + `¬ IsRupert (univ.image x)` => `False`. -/
+theorem tail_cellA_lam_neg_false {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (htr046 : 0 < (Matrix.of ![frameY x 1 0 2 6 5 - frameY x 1 0 2 6 3,
+        frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
+        frameY x 1 0 2 6 6 - frameY x 1 0 2 6 0]).det)
+    (hq1 : 1 < frameY x 1 0 2 6 3 1)
+    (hg : (Matrix.of ![frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
+        frameY x 1 0 2 6 6 - frameY x 1 0 2 6 0,
+        frameY x 1 0 2 6 3 - frameY x 1 0 2 6 2]).det < 0)
+    (hLam : (Matrix.of ![frameY x 1 0 2 6 5 - frameY x 1 0 2 6 0,
+        frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
+        ![frameY x 1 0 2 6 3 0, 0, frameY x 1 0 2 6 3 1 + frameY x 1 0 2 6 3 2 - 1]]).det < 0)
+    (hA : 0 < ⟪F.N 0, x 5 - x 3⟫) (hB : 0 < ⟪F.N 1, x 5 - x 3⟫)
+    (hC : 0 < ⟪F.N 2, x 5 - x 3⟫) (hE : 0 < ⟪F.N 4, x 5 - x 3⟫)
+    (hF : 0 < ⟪F.N 5, x 5 - x 3⟫) (hH : ⟪F.N 7, x 5 - x 3⟫ < 0)
+    (hI : ⟪F.N 8, x 5 - x 3⟫ < 0)
+    (hEpos : 0 < (frameE x 1 0 2 6).det)
+    (hnot : ¬ IsRupert (Finset.univ.image x)) : False := by
+  obtain ⟨h4, h5⟩ := eo_x_of_Y F hs ht hx3 htr046 hq1 hg hLam hEpos hnot
+  exact hnot (tail_cellA_of_eo F hs ht hx3 hA hB hC hE hF hH hI h4 h5)
+
+/-- **HT157 End-to-End (Cell C, `Lam < 0`)**:
+`Facts` + `Tr046 > 0` + `1 < Y 3 1` + `g < 0` + `Lam < 0` + cell C facet signs at `x 5 - x 3` +
+`0 < (frameE x 1 0 2 6).det` + `¬ IsRupert (univ.image x)` => `False`. -/
+theorem tail_cellC_lam_neg_false {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (htr046 : 0 < (Matrix.of ![frameY x 1 0 2 6 5 - frameY x 1 0 2 6 3,
+        frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
+        frameY x 1 0 2 6 6 - frameY x 1 0 2 6 0]).det)
+    (hq1 : 1 < frameY x 1 0 2 6 3 1)
+    (hg : (Matrix.of ![frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
+        frameY x 1 0 2 6 6 - frameY x 1 0 2 6 0,
+        frameY x 1 0 2 6 3 - frameY x 1 0 2 6 2]).det < 0)
+    (hLam : (Matrix.of ![frameY x 1 0 2 6 5 - frameY x 1 0 2 6 0,
+        frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
+        ![frameY x 1 0 2 6 3 0, 0, frameY x 1 0 2 6 3 1 + frameY x 1 0 2 6 3 2 - 1]]).det < 0)
+    (hA : 0 < ⟪F.N 0, x 5 - x 3⟫) (hB : 0 < ⟪F.N 1, x 5 - x 3⟫)
+    (hC : 0 < ⟪F.N 2, x 5 - x 3⟫) (hE : 0 < ⟪F.N 4, x 5 - x 3⟫)
+    (hF : ⟪F.N 5, x 5 - x 3⟫ < 0) (hH : ⟪F.N 7, x 5 - x 3⟫ < 0)
+    (hI : ⟪F.N 8, x 5 - x 3⟫ < 0)
+    (hEpos : 0 < (frameE x 1 0 2 6).det)
+    (hnot : ¬ IsRupert (Finset.univ.image x)) : False := by
+  obtain ⟨h4, h5⟩ := eo_x_of_Y F hs ht hx3 htr046 hq1 hg hLam hEpos hnot
+  exact hnot (tail_cellC_of_eo F hs ht hx3 hA hB hC hE hF hH hI h4 h5)
 
 end Minimality.TailLamNeg
 

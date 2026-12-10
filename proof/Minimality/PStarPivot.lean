@@ -43,17 +43,17 @@ private lemma det_y534 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s 
     Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
     smul_eq_mul]; ring
 
-/-- **HT154 (`pstar_of_not_rupert`)**: tail pivot fact `P*` as the contrapositive of
-`RimCell.isRupert_of_conv_pair_closure` on `y = ![Y 0, Y 5, Y 3, Y 6]`,
-`ρ = ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]`, `σ = Y 0 - Y 6`. -/
-theorem pstar_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+/-- Shared cell-cone membership for `ρ₁ = ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]` on `y = ![Y 0, Y 5, Y 3, Y 6]`. -/
+lemma rho1_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hw : 0 < Y 3 1 + Y 3 2 - 1) (hq1 : 1 < Y 3 1)
     (hXi : 0 < (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
     (hLam : 0 < (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
-    (hOm1 : 0 < (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
-    0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 6)) ⬝ᵥ ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1] := by
+    (hOm1 : 0 < (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det) :
+    let y : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 3, Y 6]
+    Function.Injective y ∧ (∀ i : ZMod 4, y i ∈ Finset.univ.image Y) ∧
+    (∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) y) ∧
+    (![Y 3 0, 0, Y 3 1 + Y 3 2 - 1] : Fin 3 → ℝ) ∈
+      closure (cellSet (Finset.univ.image Y) y) := by
   let p := Y 3 0
   let q := Y 3 1
   let r := Y 3 2
@@ -275,6 +275,28 @@ theorem pstar_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts
     refine Minimality.CornerEQ.mem_closure_cellSet hq₀ fun i v hv hvi hvi1 => ?_
     rcases Finset.mem_image.mp hv with ⟨w', _, rfl⟩
     exact hdet_nonneg i w' hvi hvi1
+  exact ⟨hy_inj, hyY, ⟨_, hq₀⟩, hρ_mem⟩
+
+/-- **HT154 (`pstar_of_not_rupert`)**: tail pivot fact `P*` as the contrapositive of
+`RimCell.isRupert_of_conv_pair_closure` on `y = ![Y 0, Y 5, Y 3, Y 6]`,
+`ρ = ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]`, `σ = Y 0 - Y 6`. -/
+theorem pstar_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+    (hw : 0 < Y 3 1 + Y 3 2 - 1) (hq1 : 1 < Y 3 1)
+    (hXi : 0 < (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
+    (hLam : 0 < (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
+    (hOm1 : 0 < (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
+    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
+    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 6)) ⬝ᵥ ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1] := by
+  let σ : Fin 3 → ℝ := Y 0 - Y 6
+  let y : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 3, Y 6]
+  have hy0 : y 0 = Y 0 := rfl
+  have hy1 : y 1 = Y 5 := rfl
+  have hy2 : y 2 = Y 3 := rfl
+  have hy3 : y 3 = Y 6 := rfl
+  have hs0 : 0 < s := H.hs
+  have ha6 : 0 < (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := H.a6
+  obtain ⟨hy_inj, hyY, ⟨_, hq₀⟩, hρ_mem⟩ := rho1_mem_closure_cellSet H hw hq1 hXi hLam hOm1
   have hσ_mem : σ ∈ closure (convSet y) := by
     refine Minimality.CornerEQ.mem_closure_convSet (cellSet_subset_convSet (by norm_num) hy_inj hyY hq₀) fun i => ?_
     have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 :=
