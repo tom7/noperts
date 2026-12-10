@@ -1312,7 +1312,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
                       · exact hyN.2 (hCh.rupert_of_chamber0123SaturationCover M hc hs hp hf he h0123)
                       · exact hyN.2 (hCh.rupert_of_chamber1235SaturationCover M hc hs hp hf he h1235)
                       · exact hyN.2 (hCh.rupert_of_chamber01463TrimmedPlane M hc hs hp hf he htrim)),
-                    fun hm hg => hyN.2 (hCh.rupert_of_saturationCovectorCover M hc hs hp hf he hm hg)⟩),
+                    fun hg => hyN.2 (hCh.rupert_of_saturationCovectorCover M hc hs hp hf he hg)⟩),
                 hCh.lowP0_effectiveCritical_obstruction M hc hs hp hf⟩)⟩
             exact fun hg => hCh.not_chamber0143WidePair M
               (hCh.chamber0143WidePair_of_criticalFacings M hc hs hg)

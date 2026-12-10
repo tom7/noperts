@@ -4930,44 +4930,35 @@ up to a positive scalar. -/
 noncomputable def saturationCovectorRay (l d C : ℝ) (n : Fin 3 → ℝ) : Fin 3 → ℝ :=
   ![l*(C-d^2)*n 0,C*n 1+d*n 2,d*n 1+n 2]
 
-noncomputable def saturationCovectorLo (s d : ℝ) : ℝ :=
-  (3*d^2+s*d/(1-s))/4
-
-noncomputable def saturationCovectorHi (s d : ℝ) : ℝ :=
-  (d^2+3*(s*d/(1-s)))/4
-
 open Chamber234Cert in
 /-- Fixed covector depth tests on a pentagon, with silhouette
 signs checked at the two length endpoints. -/
 def ChamberSaturationCovector (N : NF29 x) (cycle : ZMod 5 → Fin 7)
-    (up down : Finset (Fin 9)) : Prop :=
+    (up down : Finset (Fin 9)) (a b : ℝ) : Prop :=
   let l := fourth0143LowerSlope N
   let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
-  d^2 < N.s*d/(1-N.s) ∧
+  d^2 ≤ a ∧ a < b ∧
     ∃ n : Fin 3 → ℝ,
       CellAt (s0x_fac29 N.facets) up down
-        (chamberCornerVector x (saturationCovectorRay l d (saturationCovectorLo N.s d) n)) ∧
+        (chamberCornerVector x (saturationCovectorRay l d a n)) ∧
       CellAt (s0x_fac29 N.facets) up down
-        (chamberCornerVector x (saturationCovectorRay l d (saturationCovectorHi N.s d) n)) ∧
+        (chamberCornerVector x (saturationCovectorRay l d b n)) ∧
       ∀ i flip, ¬ FifthAlternates (fun j => ∑ k, scaledEdge N (cycle j) 6 k*n k) i flip
 
 def saturationCovector01465Cycle : ZMod 5 → Fin 7 := ![0,1,4,6,5]
 def saturationCovector02465Cycle : ZMod 5 → Fin 7 := ![0,2,4,6,5]
 
-/-- The sampled middle length band in the orthogonal 35 slice. -/
-def SaturationCovectorMetricBand (N : NF29 x) : Prop :=
-  let u := x 3-x 6
-  let v := x 4-x 6
-  let f := x 5-x 6
-  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/
-    (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
-  ⟪u,f⟫ = 0 ∧
-    ⟪f,f⟫/⟪v,v⟫ ∈ Set.Icc (saturationCovectorLo N.s d) (saturationCovectorHi N.s d)
+/-- The orthogonal 35 slice restricted to the open length interval
+over which the two endpoint facings certify the covector view. -/
+def SaturationCovectorMetricBand (N : NF29 x) (a b : ℝ) : Prop :=
+  ⟪x 3-x 6,x 5-x 6⟫ = 0 ∧
+    ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫ ∈ Set.Ioo a b
 
 def ChamberSaturationCovectorCover (N : NF29 x) : Prop :=
-  ChamberSaturationCovector N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} ∨
-    ChamberSaturationCovector N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5}
+  ∃ a b : ℝ, SaturationCovectorMetricBand N a b ∧
+    (ChamberSaturationCovector N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} a b ∨
+      ChamberSaturationCovector N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} a b)
 
 open Chamber234Cert in
 private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
@@ -4975,10 +4966,10 @@ private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
       (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
-    (hm : SaturationCovectorMetricBand N)
+    (a b : ℝ) (hm : SaturationCovectorMetricBand N a b)
     (cycle : ZMod 5 → Fin 7) (up down : Finset (Fin 9))
     (hinj : Function.Injective cycle) (hcycle : S0xCycUD s0x_S29 cycle up down)
-    (hcover : ChamberSaturationCovector N cycle up down) :
+    (hcover : ChamberSaturationCovector N cycle up down a b) :
     IsRupert (univ.image x) := by
   let l := fourth0143LowerSlope N
   let r := fourth0143UpperSlope N
@@ -4990,18 +4981,12 @@ private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
   let f := x 5-x 6
   let B := ⟪v,v⟫
   let C := ⟪f,f⟫/B
-  let a := saturationCovectorLo N.s d
-  let b := saturationCovectorHi N.s d
   obtain ⟨huf,hC⟩ := hm
   change ⟪u,f⟫ = 0 at huf
-  change C ∈ Set.Icc a b at hC
-  obtain ⟨hgap,n,hfa,hfb,hrob⟩ := hcover
-  change d^2 < N.s*d/(1-N.s) at hgap
-  have hab : a < b := by dsimp [a,b,saturationCovectorLo,saturationCovectorHi]; linarith only [hgap]
-  have hdC : d^2 < C := by
-    apply lt_of_lt_of_le _ hC.1
-    dsimp [a,saturationCovectorLo]
-    linarith only [hgap]
+  change C ∈ Set.Ioo a b at hC
+  obtain ⟨hgap,hab,n,hfa,hfb,hrob⟩ := hcover
+  have hdC : d^2 < C := hgap.trans_lt hC.1
+  have hCclosed : C ∈ Set.Icc a b := ⟨hC.1.le,hC.2.le⟩
   have hlr := fourth0143_lowerSlope_lt_upperSlope N hf
   obtain ⟨h1,h3,h4⟩ := (fourth0143_le_upperSlope_iff N hf r hlr.le).mp le_rfl
   obtain ⟨hA,hBU,_,hW,_,_,_⟩ := h.lowP0_axial_saturation N hc hs hp hf r hlr.le h1 h3 h4 he
@@ -5058,11 +5043,11 @@ private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
     ring
   have hfac : CellAt (s0x_fac29 N.facets) up down (q C) := by
     constructor <;> intro i hi
-    · exact axial_affine_pos hC hab (fun c => ⟪(s0x_fac29 N.facets).N i,q c⟫)
+    · exact axial_affine_pos hCclosed hab (fun c => ⟪(s0x_fac29 N.facets).N i,q c⟫)
         (by simp only [qeq,inner_add_right,real_inner_smul_right]; ring)
         (hfa.1 i hi) (hfb.1 i hi)
     · apply neg_pos.mp
-      exact axial_affine_pos hC hab (fun c => -⟪(s0x_fac29 N.facets).N i,q c⟫)
+      exact axial_affine_pos hCclosed hab (fun c => -⟪(s0x_fac29 N.facets).N i,q c⟫)
         (by simp only [qeq,inner_add_right,real_inner_smul_right]; ring)
         (neg_pos.mpr (hfa.2 i hi)) (neg_pos.mpr (hfb.2 i hi))
   have hrow (i j : Fin 7) (hij : ⟪x i,q C⟫ ≤ ⟪x j,q C⟫) :
@@ -5083,11 +5068,11 @@ theorem Chamber29Remaining.rupert_of_saturationCovectorCover (N : NF29 x)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
       (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
-    (hm : SaturationCovectorMetricBand N) (hcover : ChamberSaturationCovectorCover N) :
+    (hcover : ChamberSaturationCovectorCover N) :
     IsRupert (univ.image x) := by
-  rcases hcover with h01465 | h02465
-  · exact h.rupert_of_saturationCovector N hc hs hp hf he hm _ _ _ (by decide) (by decide) h01465
-  · exact h.rupert_of_saturationCovector N hc hs hp hf he hm _ _ _ (by decide) (by decide) h02465
+  obtain ⟨a,b,hm,h01465 | h02465⟩ := hcover
+  · exact h.rupert_of_saturationCovector N hc hs hp hf he a b hm _ _ _ (by decide) (by decide) h01465
+  · exact h.rupert_of_saturationCovector N hc hs hp hf he a b hm _ _ _ (by decide) (by decide) h02465
 
 /-- Metric restrictions from the closed 0143 axial interval. These
 apply in low P0 once the three strict lower-ray facings hold. -/
@@ -5126,7 +5111,7 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
                 (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
                   (N.b0-N.b2+N.t*(N.h0-N.h2))) ∧
             ¬ (Chamber0123SaturationCover N ∨ Chamber1235SaturationCover N ∨ Chamber01463TrimmedPlane N) ∧
-            (SaturationCovectorMetricBand N → ¬ ChamberSaturationCovectorCover N)) ∧
+            ¬ ChamberSaturationCovectorCover N) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
