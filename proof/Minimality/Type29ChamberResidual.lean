@@ -4966,21 +4966,25 @@ theorem saturationCovector_control_eq (N : NF29 x) (a b C : ℝ) (n : Fin 3 → 
     Matrix.cons_val,fourth0143Slope]
   module
 
+/-- A quadratic length boundary in the normalized coupling. -/
+def saturationLengthCurve (p : Fin 3 → ℝ) (e : ℝ) : ℝ :=
+  p 0+p 1*e+p 2*e^2
+
 private theorem saturationCovector_facing_interval (N : NF29 x)
-    (up down : Finset (Fin 9)) (n : Fin 3 → ℝ) (a b e C : ℝ) (he : e ∈ Set.Icc a b)
-    (ha : CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N a C n))
-    (hb : CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N b C n))
+    (up down : Finset (Fin 9)) (n : Fin 3 → ℝ) (a b e : ℝ) (p : Fin 3 → ℝ) (he : e ∈ Set.Icc a b)
+    (ha : CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N a (saturationLengthCurve p a) n))
+    (hb : CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N b (saturationLengthCurve p b) n))
     (hm : CellLe (s0x_fac29 N.facets) up down
-      ((4 : ℝ) • saturationCovectorView N ((a+b)/2) C n -
-        saturationCovectorView N a C n-saturationCovectorView N b C n)) :
-    CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N e C n) := by
+      ((4 : ℝ) • saturationCovectorView N ((a+b)/2) (saturationLengthCurve p ((a+b)/2)) n -
+        saturationCovectorView N a (saturationLengthCurve p a) n-saturationCovectorView N b (saturationLengthCurve p b) n)) :
+    CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N e (saturationLengthCurve p e) n) := by
   let F := s0x_fac29 N.facets
-  let v := fun y => saturationCovectorView N y C n
+  let v := fun y => saturationCovectorView N y (saturationLengthCurve p y) n
   have h (i : Fin 9) (sign : ℝ) :
       let f := fun y => sign*⟪F.N i,v y⟫
       (b-a)^2*f e = (b-e)^2*f a+
         (b-e)*(e-a)*(4*f ((a+b)/2)-f a-f b)+(e-a)^2*f b := by
-    simp only [v,saturationCovectorView,saturationCovectorRay,chamberCornerVector,Matrix.cons_val,
+    simp only [v,saturationLengthCurve,saturationCovectorView,saturationCovectorRay,chamberCornerVector,Matrix.cons_val,
       inner_add_right,real_inner_smul_right]
     ring
   constructor <;> intro i hi
@@ -4999,28 +5003,29 @@ open Chamber234Cert in
 /-- Fixed covector depth tests on a pentagon, with silhouette
 signs checked at the two length endpoints. -/
 def ChamberSaturationCovector (N : NF29 x) (cycle : ZMod 5 → Fin 7)
-    (up down : Finset (Fin 9)) (eLo eHi a b : ℝ) : Prop := by
+    (up down : Finset (Fin 9)) (eLo eHi : ℝ) (a b : Fin 3 → ℝ) : Prop := by
   classical
-  exact a < b ∧
-    ∃ n : Fin 3 → ℝ,
-      (∀ C ∈ ({a,b} : Finset ℝ),
-        CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N eLo C n) ∧
-        CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N eHi C n) ∧
+  exact ∃ n : Fin 3 → ℝ,
+      (∀ p ∈ ({a,b} : Finset (Fin 3 → ℝ)),
+        CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N eLo (saturationLengthCurve p eLo) n) ∧
+        CellAt (s0x_fac29 N.facets) up down (saturationCovectorView N eHi (saturationLengthCurve p eHi) n) ∧
         CellLe (s0x_fac29 N.facets) up down
-          ((4 : ℝ) • saturationCovectorView N ((eLo+eHi)/2) C n -
-            saturationCovectorView N eLo C n-saturationCovectorView N eHi C n)) ∧
+          ((4 : ℝ) • saturationCovectorView N ((eLo+eHi)/2) (saturationLengthCurve p ((eLo+eHi)/2)) n -
+            saturationCovectorView N eLo (saturationLengthCurve p eLo) n-saturationCovectorView N eHi (saturationLengthCurve p eHi) n)) ∧
       ∀ i flip, ¬ FifthAlternates (fun j => ∑ k, scaledEdge N (cycle j) 6 k*n k) i flip
 
 def saturationCovector01465Cycle : ZMod 5 → Fin 7 := ![0,1,4,6,5]
 def saturationCovector02465Cycle : ZMod 5 → Fin 7 := ![0,2,4,6,5]
 
-/-- The coupling and length rectangle certified by the covector facings. -/
-def SaturationCovectorMetricBand (N : NF29 x) (eLo eHi a b : ℝ) : Prop :=
-  -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫ ∈ Set.Icc eLo eHi ∧
-    ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫ ∈ Set.Ioo a b
+/-- The coupling strip between two quadratic length boundaries. -/
+def SaturationCovectorMetricBand (N : NF29 x) (eLo eHi : ℝ) (a b : Fin 3 → ℝ) : Prop :=
+  let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  e ∈ Set.Icc eLo eHi ∧
+    ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫ ∈
+      Set.Ioo (saturationLengthCurve a e) (saturationLengthCurve b e)
 
 def ChamberSaturationCovectorCover (N : NF29 x) : Prop :=
-  ∃ eLo eHi a b : ℝ, SaturationCovectorMetricBand N eLo eHi a b ∧
+  ∃ (eLo eHi : ℝ) (a b : Fin 3 → ℝ), SaturationCovectorMetricBand N eLo eHi a b ∧
     (ChamberSaturationCovector N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} eLo eHi a b ∨
       ChamberSaturationCovector N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} eLo eHi a b)
 
@@ -5145,7 +5150,7 @@ private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
       (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
-    (eLo eHi a b : ℝ) (hm : SaturationCovectorMetricBand N eLo eHi a b)
+    (eLo eHi : ℝ) (a b : Fin 3 → ℝ) (hm : SaturationCovectorMetricBand N eLo eHi a b)
     (cycle : ZMod 5 → Fin 7) (up down : Finset (Fin 9))
     (hinj : Function.Injective cycle) (hcycle : S0xCycUD s0x_S29 cycle up down)
     (hcover : ChamberSaturationCovector N cycle up down eLo eHi a b) :
@@ -5163,15 +5168,18 @@ private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
   let W := -d+r*e
   let C := ⟪f,f⟫/B
   obtain ⟨hE,hC⟩ := hm
-  change C ∈ Set.Ioo a b at hC
+  let alo := saturationLengthCurve a e
+  let bhi := saturationLengthCurve b e
+  change C ∈ Set.Ioo alo bhi at hC
+  have hab : alo < bhi := hC.1.trans hC.2
   classical
-  obtain ⟨hab,n,hfaces,hrob⟩ := hcover
-  have hfaceAt (c : ℝ) (hc : c ∈ ({a,b} : Finset ℝ)) :=
-    saturationCovector_facing_interval N up down n eLo eHi e c hE
-      (hfaces c hc).1 (hfaces c hc).2.1 (hfaces c hc).2.2
+  obtain ⟨n,hfaces,hrob⟩ := hcover
+  have hfaceAt (p : Fin 3 → ℝ) (hp : p ∈ ({a,b} : Finset (Fin 3 → ℝ))) :=
+    saturationCovector_facing_interval N up down n eLo eHi e p hE
+      (hfaces p hp).1 (hfaces p hp).2.1 (hfaces p hp).2.2
   have hfa := hfaceAt a (by simp)
   have hfb := hfaceAt b (by simp)
-  have hCclosed : C ∈ Set.Icc a b := ⟨hC.1.le,hC.2.le⟩
+  have hCclosed : C ∈ Set.Icc alo bhi := ⟨hC.1.le,hC.2.le⟩
   have hlr := fourth0143_lowerSlope_lt_upperSlope N hf
   obtain ⟨h1,h3,h4⟩ := (fourth0143_le_upperSlope_iff N hf r hlr.le).mp le_rfl
   obtain ⟨hA,hBU,_,hW,_,_,_⟩ := h.lowP0_axial_saturation N hc hs hp hf r hlr.le h1 h3 h4 he
