@@ -5075,6 +5075,70 @@ private theorem saturation_schur_pos (N : NF29 x) (l e W C : ℝ)
   have hh := pos_of_mul_pos_left hpos hB.le
   linarith only [hh]
 
+/-- The normalized fifth-edge length lies between the strict
+positive-definite parabola and the fifth-edge depth line. -/
+def SaturationCovectorMetricDomain (N : NF29 x) : Prop :=
+  let l := fourth0143LowerSlope N
+  let r := fourth0143UpperSlope N
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let B := ⟪x 4-x 6,x 4-x 6⟫
+  let e := -⟪x 3-x 6,x 5-x 6⟫/B
+  let C := ⟪x 5-x 6,x 5-x 6⟫/B
+  let W := -d+r*e
+  0 ≤ e ∧ W^2+l*e^2 < C ∧ (1-N.s)*C ≤ N.s*(d-r*e) ∧
+    r*e < d ∧ (1-N.s)*(W^2+l*e^2) < N.s*(d-r*e)
+
+theorem Chamber29Remaining.saturationCovector_metric_domain (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0) :
+    SaturationCovectorMetricDomain N := by
+  let l := fourth0143LowerSlope N
+  let r := fourth0143UpperSlope N
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let X := (1-N.t)*(-N.a0)-N.s*N.b0
+  let d := X/K
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let f := x 5-x 6
+  let B := ⟪v,v⟫
+  let e := -⟪u,f⟫/B
+  let C := ⟪f,f⟫/B
+  let W := -d+r*e
+  have hlr := fourth0143_lowerSlope_lt_upperSlope N hf
+  obtain ⟨h1,h3,h4⟩ := (fourth0143_le_upperSlope_iff N hf r hlr.le).mp le_rfl
+  obtain ⟨hA,hBU,_,hW,_,_,hE,hF,hcap⟩ :=
+    h.lowP0_axial_saturation N hc hs hp hf r hlr.le h1 h3 h4 he
+  change K*(⟪f,v⟫+r*⟪u,f⟫) = -X*B at hW
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20)))
+    (fourth0143_P0_pos N h.1.2.1)
+  have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have huf : ⟪u,f⟫ = -e*B := by
+    dsimp only [e]
+    field_simp [hB.ne']
+  have hKd : K*d = X := by dsimp only [d]; field_simp [hK.ne']
+  have hfv : ⟪f,v⟫ = W*B := by
+    rw [huf] at hW
+    apply mul_left_cancel₀ hK.ne'
+    dsimp only [W]
+    linear_combination hW+B*hKd
+  have hCf : C*B = ⟪f,f⟫ := div_mul_cancel₀ _ hB.ne'
+  have hlow := saturation_schur_pos N l e W C hA hBU huf hfv hCf
+  change K*(N.s*r*(-⟪u,f⟫)+(1-N.s)*⟪f,f⟫) ≤ N.s*X*B at hcap
+  rw [huf,← hCf,← hKd] at hcap
+  have hupper : (1-N.s)*C ≤ N.s*(d-r*e) := by
+    apply le_of_mul_le_mul_right _ (mul_pos hK hB)
+    nlinarith only [hcap]
+  have hCpos : 0 < C := div_pos hF hB
+  have hde : r*e < d := by
+    exact sub_pos.mp (pos_of_mul_pos_right
+      ((mul_pos (sub_pos.mpr hs) hCpos).trans_le hupper) N.hs.le)
+  exact ⟨div_nonneg hE hB.le,hlow,hupper,hde,
+    (mul_lt_mul_of_pos_left hlow (sub_pos.mpr hs)).trans_le hupper⟩
+
 open Chamber234Cert in
 private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
@@ -5237,7 +5301,7 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
                 (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
                   (N.b0-N.b2+N.t*(N.h0-N.h2))) ∧
             ¬ (Chamber0123SaturationCover N ∨ Chamber1235SaturationCover N ∨ Chamber01463TrimmedPlane N) ∧
-            ¬ ChamberSaturationCovectorCover N) ∧
+            SaturationCovectorMetricDomain N ∧ ¬ ChamberSaturationCovectorCover N) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨
