@@ -1,6 +1,7 @@
 import Minimality.MidQuad2
 import Minimality.MidTiltFix
 import Minimality.T056Acute
+import Minimality.MidT056ObtusePlug
 import Minimality.TailWire
 import Minimality.Type24CornerOpen
 
@@ -127,6 +128,16 @@ theorem mid_g0_hyps_absurd {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x
     simp only [one_smul, two_smul]; abel
   rw [this, inner_add_right, inner_smul_right, hE0] at h23
   linarith
+
+/-- The obtuse triple tie at `g > 0` (Hydrogen HT156). -/
+theorem midT056ObtuseOpen : MidT056ObtuseOpen := by
+  intro x F s t ⟨hdom, hb⟩ hg hT ha
+  obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hdom
+  have hna : 0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫ ∧ 0 ≤ ⟪x 2 - x 6, x 6 - x 0⟫ := by
+    dsimp [MidAcute] at ha
+    push Not at ha
+    exact ha
+  exact MidT056ObtusePlug.midT056Obtuse_of_facts F hs ht hx3 hb hg hT.1 hT.2 hna.1 hna.2
 
 /-! ### The assembly -/
 

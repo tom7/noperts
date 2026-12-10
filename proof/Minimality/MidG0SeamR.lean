@@ -222,4 +222,12 @@ theorem midG0SeamR_of (oR6 : MidG0SeamR6) (oG0 : MidG0SeamRG0) : MidG0SeamR := b
   push Not at h4
   exact oR6 x F s t hM hg h5 h60 hγ hε ha5 ha0 h30 h40 h12 h4.1 h4.2
 
+/-- The middle piece open only at `MidG0SeamR6`, `MidG0SeamRG0` and the T056 part of the
+`g = 0` seam (the obtuse triple tie is `MidAssembly.midT056ObtuseOpen`). -/
+theorem middle_rupert_5 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+    (hM : MidShape x F s t) (hg : 0 ≤ gdet x)
+    (oR6 : MidG0SeamR6) (oG0 : MidG0SeamRG0) (oT : MidG0SeamT056) :
+    IsRupert (univ.image x) :=
+  MidG0Seam.middle_rupert_4 hM hg (midG0SeamR_of oR6 oG0) oT MidAssembly.midT056ObtuseOpen
+
 end Minimality.MidG0SeamR
