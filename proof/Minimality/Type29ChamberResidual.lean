@@ -6285,6 +6285,135 @@ theorem ChamberSaturationPlaneCover.of_orders (N : NF29 x) (lower upper : Fin 3 
     ChamberSaturationPlaneCover N :=
   ⟨saturationRayPlane_lower_of_orders N lower hlo hl, saturationRayPlane_upper_of_orders N upper hhi hu⟩
 
+private theorem SaturationPlanePositive.add_row {m : ℕ} {rows : Fin m → Fin 3 → ℝ}
+    {a : Fin 3 → ℝ} (h : SaturationPlanePositive rows a) (i : Fin m) (u : ℝ) (hu : 0 ≤ u) :
+    SaturationPlanePositive rows (a+u • rows i) := by
+  classical
+  obtain ⟨w,hw,h1,h2,h0⟩ := h
+  let w' (j : Fin m) := w j + if j=i then u else 0
+  have he (k : Fin 3) : ∑ j, w' j*rows j k = (∑ j, w j*rows j k)+u*rows i k := by
+    simp [w',add_mul,Finset.sum_add_distrib,ite_mul]
+  refine ⟨w',fun j => add_nonneg (hw j) (by split_ifs <;> first | exact hu | exact le_rfl),?_,?_,?_⟩
+  · rw [he]; exact congrArg (·+u*rows i 1) h1
+  · rw [he]; exact congrArg (·+u*rows i 2) h2
+  · rw [he]; exact add_lt_add_left h0 _
+
+/-- The coupling cap is a nonnegative combination of the two bounding
+depth rows. These three coefficients are independent of the cut. -/
+private theorem saturationPlaneRows_cap (N : NF29 x) (upper : Bool) :
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let K := N.t*(N.h0-1)+p
+    let F := N.s*N.b0-N.t*N.a0
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+    let r := fourth0143UpperSlope N
+    let S := N.s+N.t-1
+    let R := saturationPlaneRows N upper
+    p • R 5+(N.t-p) • R 4 = ![S*F*d,-S*(K+r*F),0] := by
+  intro p K F d r S R
+  ext i
+  fin_cases i <;> norm_num [R,saturationPlaneRows,Matrix.cons_val,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+  all_goals dsimp [S,F,K,p,r,d,NF29.D035_sp,NF29.P0_sp]; ring
+
+/-- An affine comparison is positive throughout the polygon if its
+length coefficient can be removed by a nonnegative multiple of one
+enclosure row and the remaining affine function is positive at both
+coupling endpoints. -/
+theorem saturationPlanePositive_of_couplingEndpoints (N : NF29 x) (upper : Bool)
+    (a : Fin 3 → ℝ) (j : Fin 8) (u : ℝ)
+    (hp0 : 0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hh : 1 < N.h0) (hb : 0 < N.b0) (hr : 0 ≤ fourth0143UpperSlope N)
+    (hu : 0 ≤ u)
+    (h2 : a 2 = u*saturationPlaneRows N upper j 2)
+    (h0 : 0 < a 0-u*saturationPlaneRows N upper j 0)
+    (hend : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let F := N.s*N.b0-N.t*N.a0
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let r := fourth0143UpperSlope N
+      let R := saturationPlaneRows N upper
+      0 < a 0-u*R j 0+(a 1-u*R j 1)*(F*d/(K+r*F))) :
+    SaturationPlanePositive (saturationPlaneRows N upper) a := by
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let F := N.s*N.b0-N.t*N.a0
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let r := fourth0143UpperSlope N
+  let S := N.s+N.t-1
+  let G := K+r*F
+  let R := saturationPlaneRows N upper
+  let b := a-u • R j
+  have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr hh)) hp0
+  have hF : 0 < F := sub_pos.mpr ((mul_neg_of_pos_of_neg N.ht N.ha0).trans (mul_pos N.hs hb))
+  have hSG : 0 < S*G := mul_pos (sub_pos.mpr N.hst)
+    (add_pos_of_pos_of_nonneg hK (mul_nonneg hr hF.le))
+  have he : b 2 = 0 := sub_eq_zero.mpr h2
+  have hc : 0 < b 0 := h0
+  have hE : 0 < b 0+b 1*(F*d/G) := hend
+  have H : SaturationPlanePositive R b := by
+    by_cases h : 0 ≤ b 1
+    · refine saturationPlanePositive_of_two R b 0 0 (b 1) 0 h le_rfl ?_ ?_ ?_
+      · change b 1*1+0*1 = b 1
+        ring
+      · change b 1*0+0*0 = b 2
+        simp [he]
+      · change b 1*0+0*0 < b 0
+        simpa using hc
+    · let v := -(b 1)/(S*G)
+      have hv : 0 ≤ v := div_nonneg (neg_nonneg.mpr (le_of_not_ge h)) hSG.le
+      have hvg : v*(S*G) = -(b 1) := div_mul_cancel₀ _ hSG.ne'
+      have hhcap : p • R 5+(N.t-p) • R 4 = ![S*F*d,-S*G,0] :=
+        saturationPlaneRows_cap N upper
+      have hsum (i : Fin 3) : (v*p)*R 5 i+(v*(N.t-p))*R 4 i =
+          v*(![S*F*d,-S*G,0] : Fin 3 → ℝ) i := by
+        have hv' := congrFun hhcap i
+        simp only [Pi.add_apply,Pi.smul_apply,smul_eq_mul] at hv'
+        linear_combination v*hv'
+      refine saturationPlanePositive_of_two R b 5 4 _ _ (mul_nonneg hv hp0.le)
+        (mul_nonneg hv (sub_nonneg.mpr hp.le)) ?_ ?_ ?_
+      · rw [hsum]
+        change v*(-S*G) = b 1
+        linear_combination -hvg
+      · rw [hsum]
+        change v*0 = b 2
+        simp [he]
+      · rw [hsum]
+        change v*(S*F*d) < b 0
+        have hG : 0 < G := add_pos_of_pos_of_nonneg hK (mul_nonneg hr hF.le)
+        have hid : v*(S*F*d) = -(b 1)*(F*d/G) := by
+          apply mul_left_cancel₀ hG.ne'
+          have hdiv : (F*d/G)*G = F*d := div_mul_cancel₀ _ hG.ne'
+          linear_combination F*d*hvg+b 1*hdiv
+        rw [hid]
+        linarith only [hE]
+  have hsum := H.add_row j u hu
+  have heq : b+u • R j = a := sub_add_cancel _ _
+  exact heq ▸ hsum
+
+/-- Check a comparison at both coupling endpoints on one enclosing
+length line. The ratio of length coefficients fixes its multiplier. -/
+def SaturationPlaneEndpointPositive (N : NF29 x) (upper : Bool)
+    (a : Fin 3 → ℝ) (j : Fin 8) : Prop :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let F := N.s*N.b0-N.t*N.a0
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let E := F*d/(K+fourth0143UpperSlope N*F)
+  let row := saturationPlaneRows N upper j
+  let u := a 2/row 2
+  row 2 ≠ 0 ∧ 0 ≤ u ∧ 0 < a 0-u*row 0 ∧
+    0 < a 0-u*row 0+(a 1-u*row 1)*E
+
+theorem SaturationPlaneEndpointPositive.sound {N : NF29 x} {upper : Bool}
+    {a : Fin 3 → ℝ} {j : Fin 8} (h : SaturationPlaneEndpointPositive N upper a j)
+    (hp0 : 0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hh : 1 < N.h0) (hb : 0 < N.b0) (hr : 0 ≤ fourth0143UpperSlope N) :
+    SaturationPlanePositive (saturationPlaneRows N upper) a := by
+  obtain ⟨hn,hu,h0,hE⟩ := h
+  exact saturationPlanePositive_of_couplingEndpoints N upper a j _ hp0 hp hh hb hr
+    hu (div_mul_cancel₀ _ hn).symm h0 hE
+
 open Chamber234Cert in
 /-- The 56 comparison follows from a ray coefficient inequality on
 either side of the cut. Above the cut use 56; below it use 65. -/
@@ -6302,7 +6431,6 @@ theorem saturationPlane_fifthEdge (N : NF29 x) (q : Fin 3 → ℝ) (upper : Bool
     SaturationPlanePositive (saturationPlaneRows N upper)
       (saturationPlaneComparison N q (if upper then 5 else 6) (if upper then 6 else 5)) := by
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
-  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
   let K := N.t*(N.h0-1)+p
   let F := N.s*N.b0-N.t*N.a0
   let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
@@ -6336,10 +6464,8 @@ theorem saturationPlane_fifthEdge (N : NF29 x) (q : Fin 3 → ℝ) (upper : Bool
     · simpa [A,sign,T] using sub_pos.mpr hq
   have hB : 0 ≤ B := add_nonneg (div_nonneg (mul_nonneg hA.le hr) hG.le) hT
   have hm : 0 < m := div_pos (mul_pos (mul_pos (mul_pos hS hA) hK) hd) hG
-  have hrows : p • R 5 + (N.t-p) • R 4 = ![S*F*d,-S*G,0] := by
-    ext i
-    fin_cases i <;> norm_num [R,saturationPlaneRows,Matrix.cons_val,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
-    all_goals dsimp [S,F,G,K,D,p,r,d,NF29.D035_sp,NF29.P0_sp]; ring
+  have hrows : p • R 5 + (N.t-p) • R 4 = ![S*F*d,-S*G,0] :=
+    saturationPlaneRows_cap N upper
   have h7 : R 7 = ![-sign*M*d,sign*M*r,sign] := by
     ext i
     cases upper <;> fin_cases i <;>
@@ -6407,14 +6533,20 @@ theorem ChamberSaturationPlaneCover.of_fifthEdge (N : NF29 x) (lower upper : Fin
       lower 1 < d*lower 2 ∧
         lower 1+(N.s*N.b0-N.t*N.a0)*lower 0/K < M*lower 2 ∧
         M*upper 2 < upper 1)
-    (h24 : SaturationPlanePositive (saturationPlaneRows N false) (saturationPlaneComparison N lower 2 4))
-    (h05 : SaturationPlanePositive (saturationPlaneRows N true) (saturationPlaneComparison N upper 0 5))
-    (h14 : SaturationPlanePositive (saturationPlaneRows N true) (saturationPlaneComparison N upper 1 4)) :
-    ChamberSaturationPlaneCover N :=
-  ChamberSaturationPlaneCover.of_orders N lower upper hlo hhi
-    (Or.inr ⟨h24, saturationPlane_46 N lower false hr hlo2 hsigns.1,
+    (h24 : SaturationPlaneEndpointPositive N false (saturationPlaneComparison N lower 2 4) 3 ∨
+      SaturationPlanePositive (saturationPlaneRows N false) (saturationPlaneComparison N lower 2 4))
+    (h05 : (∃ j : Fin 8, SaturationPlaneEndpointPositive N true (saturationPlaneComparison N upper 0 5) j) ∨
+      SaturationPlanePositive (saturationPlaneRows N true) (saturationPlaneComparison N upper 0 5))
+    (h14 : SaturationPlaneEndpointPositive N true (saturationPlaneComparison N upper 1 4) 7 ∨
+      SaturationPlanePositive (saturationPlaneRows N true) (saturationPlaneComparison N upper 1 4)) :
+    ChamberSaturationPlaneCover N := by
+  have hl := h24.elim (fun h => h.sound hp0 hp hh hb hr) id
+  have hu14 := h14.elim (fun h => h.sound hp0 hp hh hb hr) id
+  have hu05 := h05.elim (fun ⟨_, h⟩ => h.sound hp0 hp hh hb hr) id
+  exact ChamberSaturationPlaneCover.of_orders N lower upper hlo hhi
+    (Or.inr ⟨hl, saturationPlane_46 N lower false hr hlo2 hsigns.1,
       saturationPlane_fifthEdge N lower false hp0 hp hh hb hr hd hlo0 hlo2 hsigns.2.1⟩)
-    (Or.inl ⟨h05,h14,saturationPlane_fifthEdge N upper true hp0 hp hh hb hr hd hhi0 hhi2 hsigns.2.2⟩)
+    (Or.inl ⟨hu05,hu14,saturationPlane_fifthEdge N upper true hp0 hp hh hb hr hd hhi0 hhi2 hsigns.2.2⟩)
 
 private theorem SaturationRayPlane.to_band (N : NF29 x) (cycle : ZMod 5 → Fin 7)
     (up down : Finset (Fin 9)) (upper : Bool) (e C : ℝ)
