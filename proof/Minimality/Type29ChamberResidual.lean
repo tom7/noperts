@@ -5143,6 +5143,36 @@ private theorem saturation_schur_pos (N : NF29 x) (l e W C : ℝ)
   have hh := pos_of_mul_pos_left hpos hB.le
   linarith only [hh]
 
+/-- At fixed shape and mixed Gram entries, the three weak 0153 depth rows
+leave a closed interval in the fifth diagonal. Its intersection with the
+positive-definite half-line is decided by the two endpoints. -/
+theorem fifth0153_joint_failure_iff (s t h S D p E W floor : ℝ)
+    (hs : s < 1) (hp : 0 < p) (hpt : p < t) :
+    let L := (-(S*(h-1)*E + D*W))/p
+    let U := min ((S*h*E + (D-s)*W)/(t-p)) (-s*W/(1-s))
+    (∃ C, floor < C ∧ 0 ≤ S*h*E + (D-s)*W + (p-t)*C ∧
+      0 ≤ S*(h-1)*E + D*W + p*C ∧ 0 ≤ -s*W + (s-1)*C) ↔
+    floor < U ∧ L ≤ U := by
+  intro L U
+  have h₁ (C : ℝ) : (0 ≤ S*h*E + (D-s)*W + (p-t)*C) ↔
+      C ≤ (S*h*E + (D-s)*W)/(t-p) := by
+    rw [le_div_iff₀ (sub_pos.mpr hpt)]
+    constructor <;> intro H <;> linarith only [H]
+  have h₂ (C : ℝ) : (0 ≤ S*(h-1)*E + D*W + p*C) ↔ L ≤ C := by
+    dsimp only [L]
+    rw [div_le_iff₀ hp]
+    constructor <;> intro H <;> linarith only [H]
+  have h₃ (C : ℝ) : (0 ≤ -s*W + (s-1)*C) ↔ C ≤ -s*W/(1-s) := by
+    rw [le_div_iff₀ (sub_pos.mpr hs)]
+    constructor <;> intro H <;> linarith only [H]
+  constructor
+  · rintro ⟨C, hf, h01, h03, h51⟩
+    have hCU : C ≤ U := le_min ((h₁ C).mp h01) ((h₃ C).mp h51)
+    exact ⟨hf.trans_le hCU, ((h₂ C).mp h03).trans hCU⟩
+  · rintro ⟨hf, hLU⟩
+    exact ⟨U, hf, (h₁ U).mpr (min_le_left _ _), (h₂ U).mpr hLU,
+      (h₃ U).mpr (min_le_right _ _)⟩
+
 /-- The normalized fifth-edge length lies between the strict
 positive-definite parabola and the fifth-edge depth line. -/
 def SaturationCovectorMetricDomain (N : NF29 x) : Prop :=
@@ -5154,8 +5184,12 @@ def SaturationCovectorMetricDomain (N : NF29 x) : Prop :=
   let e := -⟪x 3-x 6,x 5-x 6⟫/B
   let C := ⟪x 5-x 6,x 5-x 6⟫/B
   let W := -d+r*e
+  let S := N.s+N.t-1
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let U := min ((-S*N.h0*e + (D-N.s)*W)/(N.t-p)) (-N.s*W/(1-N.s))
   0 ≤ e ∧ W^2+l*e^2 < C ∧ (1-N.s)*C ≤ N.s*(d-r*e) ∧
-    r*e < d ∧ (1-N.s)*(W^2+l*e^2) < N.s*(d-r*e)
+    r*e < d ∧ (W^2+l*e^2 < U ∧ (S*(N.h0-1)*e-D*W)/p ≤ U)
 
 theorem Chamber29Remaining.saturationCovector_metric_domain (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
@@ -5204,8 +5238,38 @@ theorem Chamber29Remaining.saturationCovector_metric_domain (N : NF29 x)
   have hde : r*e < d := by
     exact sub_pos.mp (pos_of_mul_pos_right
       ((mul_pos (sub_pos.mpr hs) hCpos).trans_le hupper) N.hs.le)
-  exact ⟨div_nonneg hE hB.le,hlow,hupper,hde,
-    (mul_lt_mul_of_pos_left hlow (sub_pos.mpr hs)).trans_le hupper⟩
+  let S := N.s+N.t-1
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  have hS : 0 < S := sub_pos.mpr N.hst
+  obtain ⟨hk,_,_,_,_,_,_,_,_,_,_,_,h0153,_⟩ := h
+  obtain ⟨h01,h03,h51⟩ := (h0153 hk.1 hc).1
+  have v01 : S • (x 0-x 1) = (S*N.h0) • u+(D-N.s) • v+(p-N.t) • f := by
+    dsimp [S,D,p,u,v,f,NF29.D035_sp,NF29.P0_sp]
+    nf29_vec N
+  have v03 : S • (x 0-x 3) = (S*(N.h0-1)) • u+D • v+p • f := by
+    dsimp [S,D,p,u,v,f,NF29.D035_sp,NF29.P0_sp]
+    nf29_vec N
+  have e01 := congrArg (fun y : ℝ³ => ⟪y,f⟫) v01
+  have e03 := congrArg (fun y : ℝ³ => ⟪y,f⟫) v03
+  simp only [inner_sub_left,inner_add_left,real_inner_smul_left,
+    show ⟪v,f⟫ = ⟪f,v⟫ from real_inner_comm _ _,huf,hfv,← hCf] at e01 e03
+  have r01 : 0 ≤ S*N.h0*(-e)+(D-N.s)*W+(p-N.t)*C := by
+    apply nonneg_of_mul_nonneg_right _ hB
+    change S*(⟪x 0,f⟫-⟪x 1,f⟫) = _ at e01
+    nlinarith only [e01,mul_nonneg hS.le (sub_nonneg.mpr h01)]
+  have r03 : 0 ≤ S*(N.h0-1)*(-e)+D*W+p*C := by
+    apply nonneg_of_mul_nonneg_right _ hB
+    change S*(⟪x 0,f⟫-⟪x 3,f⟫) = _ at e03
+    nlinarith only [e03,mul_nonneg hS.le (sub_nonneg.mpr h03)]
+  have r51 : 0 ≤ -N.s*W+(N.s-1)*C := by
+    dsimp only [W]
+    linarith only [hupper]
+  have hh := (fifth0153_joint_failure_iff N.s N.t N.h0 S D p (-e) W
+    (W^2+l*e^2) hs (fourth0143_P0_pos N hk.2.1) hp).mp ⟨C,hlow,r01,r03,r51⟩
+  rw [show -(S*(N.h0-1)*(-e)+D*W) = S*(N.h0-1)*e-D*W by ring,
+    show S*N.h0*(-e)+(D-N.s)*W = -S*N.h0*e+(D-N.s)*W by ring] at hh
+  exact ⟨div_nonneg hE hB.le,hlow,hupper,hde,hh⟩
 
 open Chamber234Cert in
 private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
