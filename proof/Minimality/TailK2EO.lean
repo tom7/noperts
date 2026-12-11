@@ -496,11 +496,4 @@ theorem eoRows_of {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     EORows x :=
   fun E hE hnot => eo_core_Y C.facts ht1 hTI hL1 E hE hnot
 
-theorem tailK2_closed {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (C : TailCtx x F s t) (hC : ClassC x F) (hK : CellK2 x)
-    (hTI : 0 < (Matrix.of ![Yf x 6 - Yf x 3, Yf x 2 - Yf x 3, Yf x 4 - Yf x 0]).det)
-    (hL1 : 0 < (Matrix.of ![Yf x 6 - Yf x 3, Yf x 1 - Yf x 3, Yf x 4 - Yf x 0]).det) :
-    IsRupert (Finset.univ.image x) :=
-  tailK2_final C hC hK fun hL => eoRows_of C (t_gt_one C hK) hL hTI hL1
-
 end Minimality.TailK2EO
