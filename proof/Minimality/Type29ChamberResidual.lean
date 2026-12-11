@@ -8771,6 +8771,29 @@ theorem Chamber29Remaining.saturationEdgePairShape_of_edge12_zero (N : NF29 x)
       (sub_nonneg.mpr N.hst.le)) h124'
   exact ⟨hSP,0,⟨le_rfl,zero_le_one⟩,h0',h0'.trans_le (sub_nonneg.mp hcmp)⟩
 
+/-- Two mixed-sign endpoint tests admit the same convex weight
+when the product of the favorable gaps exceeds the adverse product. -/
+theorem saturation_weight_of_crossing (a b c d : ℝ)
+    (ha : 0 < a) (hd : 0 < d) (hm : b*c < a*d) :
+    ∃ w ∈ Set.Icc (0:ℝ) 1, 0 < w*a+(1-w)*b ∧ 0 < w*c+(1-w)*d := by
+  by_cases hb : 0 < b
+  · exact ⟨0,⟨le_rfl,zero_le_one⟩,by simpa using hb,by simpa using hd⟩
+  by_cases hc : 0 < c
+  · exact ⟨1,⟨zero_le_one,le_rfl⟩,by simpa using ha,by simpa using hc⟩
+  let lo := -b/(a-b)
+  let hi := d/(d-c)
+  have hAB : 0 < a-b := sub_pos.mpr ((le_of_not_gt hb).trans_lt ha)
+  have hDC : 0 < d-c := sub_pos.mpr ((le_of_not_gt hc).trans_lt hd)
+  have hh : lo < hi := (div_lt_div_iff₀ hAB hDC).2 (by nlinarith only [hm])
+  obtain ⟨w,hl,hu⟩ := exists_between hh
+  have hw0 : 0 ≤ w := (div_nonneg (neg_nonneg.mpr (le_of_not_gt hb)) hAB.le).trans hl.le
+  have hw1 : w ≤ 1 := hu.le.trans ((div_le_iff₀ hDC).2 (by linarith only [le_of_not_gt hc]))
+  refine ⟨w,⟨hw0,hw1⟩,?_,?_⟩
+  · have h := (div_lt_iff₀ hAB).1 hl
+    nlinarith only [h]
+  · have h := (lt_div_iff₀ hDC).1 hu
+    nlinarith only [h]
+
 /-- Opposite edges can supply the two endpoint gaps. In the
 mixed-sign case, their positive gap product must dominate the
 product of the two nonpositive gaps. -/
@@ -8804,30 +8827,16 @@ theorem saturationEdgePairShape_of_crossing (N : NF29 x)
   change 0 < a at ha
   change 0 < d' at hd
   change b*c < a*d' at hm
-  by_cases hb : 0 < b
-  · exact ⟨hSP,0,⟨le_rfl,zero_le_one⟩,hb,hd⟩
-  by_cases hc : 0 < c
-  · exact ⟨hSP,1,⟨zero_le_one,le_rfl⟩,ha,hc⟩
-  let lo := -b/(a-b)
-  let hi := d'/(d'-c)
-  have hAB : 0 < a-b := sub_pos.mpr ((le_of_not_gt hb).trans_lt ha)
-  have hDC : 0 < d'-c := sub_pos.mpr ((le_of_not_gt hc).trans_lt hd)
-  have hh : lo < hi := (div_lt_div_iff₀ hAB hDC).2 (by nlinarith only [hm])
-  obtain ⟨w,hl,hu⟩ := exists_between hh
-  have hw0 : 0 ≤ w := (div_nonneg (neg_nonneg.mpr (le_of_not_gt hb)) hAB.le).trans hl.le
-  have hw1 : w ≤ 1 := hu.le.trans ((div_le_iff₀ hDC).2 (by linarith only [le_of_not_gt hc]))
-  refine ⟨hSP,w,⟨hw0,hw1⟩,?_,?_⟩
-  · have hh := (div_lt_iff₀ hAB).1 hl
+  obtain ⟨w,hw,h0,hE⟩ := saturation_weight_of_crossing a b c d' ha hd hm
+  refine ⟨hSP,w,hw,?_,?_⟩
+  · change 0 < saturationEdgePairGap N w 0 (L 0)
     have he : saturationEdgePairGap N w 0 (L 0) = w*a+(1-w)*b := by
       simp [a,b,saturationEdgePairGap]
-    rw [he]
-    nlinarith only [hh]
-  · have hh := (lt_div_iff₀ hDC).1 hu
+    rwa [he]
+  · change 0 < saturationEdgePairGap N w E (L E)
     have he : saturationEdgePairGap N w E (L E) = w*c+(1-w)*d' := by
       simp [c,d',saturationEdgePairGap]
-    rw [he]
-    nlinarith only [hh]
-
+    rwa [he]
 
 /-- On the 035 wall the remaining 015 facing is precisely the
 sign of P0-S. The 015/035 tie is the equality case. -/
@@ -8873,6 +8882,273 @@ theorem Chamber29Remaining.saturationRayPoint_of_edge12_zero (N : NF29 x)
   h.saturationRayPoint_of_edgePairShape N hc hs hp hf he
     (h.saturationEdgePairShape_of_edge12_zero N hc hs hp hf h035
       (saturation_S_le_P0_on_035 N hf h035) h0)
+
+
+open Chamber234Cert in
+/-- A closed 01465 ray whose 05 depth gap is positive can be
+moved into the cell while retaining that comparison. -/
+theorem saturation_upper_closed_05 (N : NF29 x) (e W C : ℝ) (q a : Fin 3 → ℝ)
+    (hq : CellLe (s0x_fac29 N.facets) {0,2,3,4,6,7,8} {1,5} (chamberCornerVector x q))
+    (ha : CellAt (s0x_fac29 N.facets) {0,2,3,4,6,7,8} {1,5} (chamberCornerVector x a))
+    (hd : saturationRayDepth N e W C q 0 < saturationRayDepth N e W C q 5) :
+    ∃ y : Fin 3 → ℝ,
+      CellAt (s0x_fac29 N.facets) {0,2,3,4,6,7,8} {1,5} (chamberCornerVector x y) ∧
+      saturationRayDepth N e W C y 0 < saturationRayDepth N e W C y 5 := by
+  let ray (u : ℝ) : Fin 3 → ℝ := fun k => q k+u*(a k-q k)
+  let gap (y : Fin 3 → ℝ) := saturationRayDepth N e W C y 5-saturationRayDepth N e W C y 0
+  have hv (u : ℝ) : chamberCornerVector x (ray u) =
+      chamberCornerVector x q+u • (chamberCornerVector x a-chamberCornerVector x q) := by
+    simp only [chamberCornerVector,ray]
+    module
+  have hg (u : ℝ) : gap (ray u) = gap q+u*(gap a-gap q) := by
+    simp only [gap,saturationRayDepth,ray]
+    ring
+  have ht : ∀ᶠ u in 𝓝[>] (0 : ℝ), 0 < gap q+u*(gap a-gap q) :=
+    eventually_pos_affine (Or.inl (sub_pos.mpr hd))
+  obtain ⟨u,hcell,hgap⟩ := ((eventually_cellAt ha hq).and ht).exists
+  refine ⟨ray u, hv u ▸ hcell, sub_pos.mp ?_⟩
+  change 0 < gap (ray u)
+  rwa [hg u]
+
+/-- A ray on the 035 plane makes the 012 facing affine in its
+second coordinate. This gives the intersection without a three-dimensional solve. -/
+theorem saturation_012_035_facing (N : NF29 x) (u : ℝ)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0) :
+    let r := fourth0143UpperSlope N
+    let v := chamberCornerVector x ![1,u,r*u-1]
+    ⟪(s0x_fac29 N.facets).N 3,v⟫ = 0 ∧
+    ⟪(s0x_fac29 N.facets).N 0,v⟫ =
+      (N.P4-N.D02+u*(N.t*N.P4-(1-N.s)*N.P5+r*(N.s*N.P5-(1-N.t)*N.P4)))*N.D^2 := by
+  intro r v
+  let F := s0x_fac29 N.facets
+  have h3 := fourth0143_035_axial_facing N
+  have h0 := fourth0143_012_axial_facing N
+  obtain ⟨_,h3v,h0v,_⟩ := fourthEdge_reverse_facing_values N
+  have h3f : ⟪F.N 3,x 5-x 6⟫ = NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t*N.D^2 := by
+    rw [← h3]
+    change ⟪F.N 3,x 5-x 6⟫ = ⟪F.N 3,x 3-x 6⟫
+    simp only [← F.hN]
+    change N.f035.f (x 5)-N.f035.f (x 6) = N.f035.f (x 3)-N.f035.f (x 6)
+    rw [N.f035.zero 5 (by decide),N.f035.zero 3 (by decide)]
+  have h0f : ⟪F.N 0,x 5-x 6⟫ = (N.s*N.P5-(1-N.t)*N.P4)*N.D^2 := by
+    rw [← F.hN]
+    change N.f012.f (x 5)-N.f012.f (x 6) = _
+    dsimp only [NF29.f012,Face16.ofPoly,NF29.P4,NF29.P5]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have he : x 4-x 6 = -(x 6-x 4) := by abel
+  norm_num [v,chamberCornerVector,Matrix.cons_val]
+  simp only [inner_add_right,real_inner_smul_right]
+  rw [he,inner_neg_right,inner_neg_right,h3,h0,h3v,h0v,h3f,h0f]
+  constructor
+  · dsimp only [r]
+    linear_combination u*N.D^2*h035
+  · ring
+
+open Chamber234Cert in
+/-- A weighted 05 gap for a fixed ray and edge 12 at the two coupling endpoints
+on the 35-edge 14 tie line. -/
+def SaturationClosedPairShape (N : NF29 x) (q : Fin 3 → ℝ) : Prop :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let r := fourth0143UpperSlope N
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+r*F)
+  let W := fun e => -d+r*e
+  let L := fun e => -(1-N.t)*W e/N.t-e
+  let gap (y : Fin 3 → ℝ) (u v : ℝ) :=
+    saturationRayDepth N u (W u) v y 5-saturationRayDepth N u (W u) v y 0
+  let b := scaledEdge N 2 1
+  ∃ w ∈ Set.Icc (0:ℝ) 1,
+    0 < w*gap q 0 (L 0)+(1-w)*gap b 0 (L 0) ∧
+    0 < w*gap q E (L E)+(1-w)*gap b E (L E)
+
+open Chamber234Cert in
+/-- Check the closed ray and edge 12 by a determinant of four
+shape-dependent endpoint gaps. -/
+theorem saturationClosedPairShape_of_crossing (N : NF29 x) (q : Fin 3 → ℝ)
+    (hg : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let r := fourth0143UpperSlope N
+      let F := N.s*N.b0-N.t*N.a0
+      let E := F*d/(K+r*F)
+      let W := fun u => -d+r*u
+      let L := fun u => -(1-N.t)*W u/N.t-u
+      let gap := fun y u => saturationRayDepth N u (W u) (L u) y 5-
+        saturationRayDepth N u (W u) (L u) y 0
+      let b := scaledEdge N 2 1
+      0 < gap q 0 ∧ 0 < gap b E ∧ gap b 0*gap q E < gap q 0*gap b E) :
+    SaturationClosedPairShape N q := by
+  obtain ⟨ha,hd,hm⟩ := hg
+  exact saturation_weight_of_crossing _ _ _ _ ha hd hm
+
+open Chamber234Cert in
+/-- On the 035 wall, combine a closed 01465 ray with nonpositive fifth
+coefficient and edge 12. A positive weighted gap at both endpoints
+covers above the 14 tie line, where edge 35 covers below it. -/
+theorem Chamber29Remaining.saturationRayPoint_of_closedPairShape (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (q : Fin 3 → ℝ) (hq2 : q 2 ≤ 0)
+    (hq : CellLe (s0x_fac29 N.facets) {0,2,3,4,6,7,8} {1,5} (chamberCornerVector x q))
+    (hends : SaturationClosedPairShape N q) : ChamberSaturationRayPoint N := by
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let r := fourth0143UpperSlope N
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+r*F)
+  let W := fun e => -d+r*e
+  let L := fun e => -(1-N.t)*W e/N.t-e
+  let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let S := N.s+N.t-1
+  let depth (y : Fin 3 → ℝ) (u v : ℝ) :=
+    saturationRayDepth N u (W u) v y 5-saturationRayDepth N u (W u) v y 0
+  let b := scaledEdge N 2 1
+  obtain ⟨w,hw,h0,hE⟩ := hends
+  let gap (u v : ℝ) := w*depth q u v+(1-w)*depth b u v
+  change 0 < gap 0 (L 0) at h0
+  change 0 < gap E (L E) at hE
+  have hm := h.saturationCovector_metric_domain N hc hs hp hf he
+  have he0 : 0 ≤ e := hm.1
+  have hcap := hm.2.2.2.2.1
+  change K*e < F*(-W e) at hcap
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20)))
+    (fourth0143_P0_pos N h.1.2.1)
+  have hF : 0 < F := sub_pos.mpr
+    ((mul_neg_of_pos_of_neg N.ht N.ha0).trans (mul_pos N.hs h.1.2.1))
+  have hr := (h.lowP0_lowerSlope_view N hc hs hp hf).1.trans
+    (fourth0143_lowerSlope_lt_upperSlope N hf)
+  have hG : 0 < K+r*F := add_pos hK (mul_pos hr hF)
+  have heE : e < E := by
+    apply (lt_div_iff₀ hG).2
+    dsimp only [W] at hcap
+    nlinarith only [hcap]
+  have h14 : N.t*(e+L e) = -(1-N.t)*W e := by
+    dsimp only [L]
+    field_simp [N.ht.ne'] <;> ring
+  by_cases hCL : C < L e
+  · exact h.saturationRayPoint_of_edge35 N hc hs hp hf he
+      (Or.inl (by nlinarith only [h14,mul_lt_mul_of_pos_left hCL N.ht]))
+  have hL : L e ≤ C := le_of_not_gt hCL
+  have haff : E*gap e (L e) = (E-e)*gap 0 (L 0)+e*gap E (L E) := by
+    simp only [gap,depth,L,W,saturationRayDepth]
+    ring
+  have hmL : 0 < gap e (L e) := by
+    apply pos_of_mul_pos_right _ (he0.trans heE.le)
+    rw [haff]
+    exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr heE) h0) (mul_nonneg he0 hE.le)
+  have hdepth (y : Fin 3 → ℝ) (u C₁ C₂ : ℝ) :
+      depth y u C₁-depth y u C₂ = (C₁-C₂)*(p-S)*(-y 2) := by
+    simp only [depth,saturationRayDepth]
+    have hcoef : scaledEdge N 5 6 2-scaledEdge N 0 6 2 = S-p := by
+      norm_num [scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp,S,p]
+    linear_combination (C₁-C₂)*y 2*hcoef
+  have hb2 : b 2 = N.D234-N.t := by
+    norm_num [b,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val]
+  have hdelta : gap e C-gap e (L e) =
+      (C-L e)*(p-S)*(w*(-q 2)+(1-w)*(N.t-N.D234)) := by
+    calc
+      _ = w*(depth q e C-depth q e (L e))+(1-w)*(depth b e C-depth b e (L e)) := by
+        dsimp only [gap]
+        ring
+      _ = _ := by rw [hdepth,hdepth,hb2]; ring
+  have hD := (secondHeight_margin_cap_cut N hc.1
+    ((h.double_negative_height_band N hc hs).lowP0_secondHeight N h.1.2.1 hc.1 hp).1).2
+  have hmono : 0 ≤ gap e C-gap e (L e) := by
+    rw [hdelta]
+    exact mul_nonneg (mul_nonneg (sub_nonneg.mpr hL) (sub_nonneg.mpr
+      (saturation_S_le_P0_on_035 N hf h035)))
+      (add_nonneg (mul_nonneg hw.1 (neg_nonneg.mpr hq2))
+        (mul_nonneg (sub_nonneg.mpr hw.2) (sub_nonneg.mpr hD.le)))
+  have hgap : 0 < gap e C := hmL.trans_le (sub_nonneg.mp hmono)
+  by_cases hq05 : 0 < depth q e C
+  swap
+  · apply h.saturationRayPoint_of_edge12 N hc hs hp hf he
+    apply sub_pos.mp
+    have hz := mul_nonpos_of_nonneg_of_nonpos hw.1 (le_of_not_gt hq05)
+    exact pos_of_mul_pos_right (show 0 < (1-w)*depth b e C by
+      dsimp only [gap] at hgap
+      linarith only [hgap,hz]) (sub_nonneg.mpr hw.2)
+  have h012 := (h.lowP0_ranked_comparisons N hc hs hp).1
+  have hm2 := ((h.double_negative_height_band N hc hs).lowP0_secondHeight N h.1.2.1 hc.1 hp).1
+  have h124 : 0 < N.b2+N.h2 := by
+    apply pos_of_mul_pos_right _ (sub_pos.mpr hc.1).le
+    nlinarith only [hm2,mul_neg_of_pos_of_neg (sub_pos.mpr hc.1) h.1.1,
+      mul_neg_of_neg_of_pos N.hb2 (sub_pos.mpr N.hst)]
+  have hseed : saturationRayDepth N 0 (-1) 0 ![1,0,-1] 4 <
+      saturationRayDepth N 0 (-1) 0 ![1,0,-1] 1 := by
+    have heq : saturationRayDepth N 0 (-1) 0 ![1,0,-1] 1 -
+        saturationRayDepth N 0 (-1) 0 ![1,0,-1] 4 = 1-N.t := by
+      norm_num [saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp]
+      ring
+    exact sub_pos.mp (heq.symm ▸ sub_pos.mpr hc.1)
+  obtain ⟨a,ha,_⟩ := saturation_upper_35_open N 0 (-1) 0 hs h012 h124 4 1 hseed
+  obtain ⟨y,hy,hy05⟩ := saturation_upper_closed_05 N e (W e) C q a hq ha (sub_pos.mp hq05)
+  exact h.saturationRayPoint_of_upper_depth_split N hc hs hp hf he y hy (Or.inr hy05)
+
+/-- The slope of the 012 facing on the 035 plane in the chart q₀=1. -/
+noncomputable def saturation012035Slope (N : NF29 x) : ℝ :=
+  N.t*N.P4-(1-N.s)*N.P5+fourth0143UpperSlope N*(N.s*N.P5-(1-N.t)*N.P4)
+
+/-- The 012/035 intersection in the normalized 01465 ray chart. -/
+noncomputable def saturation012035Ray (N : NF29 x) : Fin 3 → ℝ :=
+  let u := (N.D02-N.P4)/saturation012035Slope N
+  ![1,u,fourth0143UpperSlope N*u-1]
+
+/-- The two active facings of the intersection vanish exactly. -/
+theorem saturation012035Ray_ties (N : NF29 x)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (hd : saturation012035Slope N ≠ 0) :
+    let v := chamberCornerVector x (saturation012035Ray N)
+    ⟪(s0x_fac29 N.facets).N 3,v⟫ = 0 ∧ ⟪(s0x_fac29 N.facets).N 0,v⟫ = 0 := by
+  let u := (N.D02-N.P4)/saturation012035Slope N
+  obtain ⟨h3,h0⟩ := saturation_012_035_facing N u h035
+  change _ = 0 ∧ _ = 0
+  refine ⟨h3,?_⟩
+  change ⟪(s0x_fac29 N.facets).N 0,chamberCornerVector x ![1,u,fourth0143UpperSlope N*u-1]⟫ = 0
+  rw [h0]
+  change (N.P4-N.D02+u*saturation012035Slope N)*N.D^2 = 0
+  rw [show u*saturation012035Slope N = N.D02-N.P4 from div_mul_cancel₀ _ hd]
+  ring
+
+open Chamber234Cert in
+/-- To use the intersection, check the remaining seven facings,
+the fifth-coordinate sign, and the two-ray endpoint test. -/
+theorem Chamber29Remaining.saturationRayPoint_of_012035 (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (hd : saturation012035Slope N ≠ 0)
+    (hq2 : saturation012035Ray N 2 ≤ 0)
+    (hq : CellLe (s0x_fac29 N.facets) {2,4,6,7,8} {1,5}
+      (chamberCornerVector x (saturation012035Ray N)))
+    (hends : SaturationClosedPairShape N (saturation012035Ray N)) : ChamberSaturationRayPoint N := by
+  obtain ⟨h3,h0⟩ := saturation012035Ray_ties N h035 hd
+  refine h.saturationRayPoint_of_closedPairShape N hc hs hp hf he h035 _ hq2 ⟨?_,hq.2⟩ hends
+  intro i hi
+  by_cases hi0 : i = 0
+  · subst i
+    exact h0.ge
+  by_cases hi3 : i = 3
+  · subst i
+    exact h3.ge
+  apply hq.1
+  simpa [Finset.mem_insert,Finset.mem_singleton,hi0,hi3] using hi
 
 /-- The finite test for either rim is equivalent to the pointwise
 guard in the active Type 29 residue. -/
