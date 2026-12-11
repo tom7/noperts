@@ -5909,6 +5909,24 @@ private theorem Chamber29Remaining.rupert_of_saturationRay (N : NF29 x)
   exact isRupert_of_closedCell (by decide) (s0x_fac29 N.facets) N.inj
     (c := cycle) hinj hcycle hfac hfac.cellLe hr
 
+/-- A quartet-order ray certificate at the actual metric suffices,
+even when the ray was chosen by a coupling subdivision. -/
+theorem Chamber29Remaining.rupert_of_saturationRayPoint (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (hcover : let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+      let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+      SaturationRayMenu N e (-d+fourth0143UpperSlope N*e) C C) :
+    IsRupert (univ.image x) := by
+  rcases hcover with hr | hr
+  · exact h.rupert_of_saturationRay N hc hs hp hf he _ _ _ (by decide) (by decide)
+      _ _ ⟨le_rfl,le_rfl⟩ hr
+  · exact h.rupert_of_saturationRay N hc hs hp hf he _ _ _ (by decide) (by decide)
+      _ _ ⟨le_rfl,le_rfl⟩ hr
+
 theorem Chamber29Remaining.rupert_of_saturationRayCover (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
