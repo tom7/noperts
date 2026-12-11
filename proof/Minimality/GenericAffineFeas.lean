@@ -175,6 +175,39 @@ theorem strictAffinePlane_iff {ι : Type*} [Fintype ι] [Nonempty ι] (a b c : �
     · exact ⟨false,(aux (fun i => -b i)).mpr ⟨e,hn⟩⟩
 
 
+
+/-- The rows that vanish identically along the boundary `u=0` can
+be replaced by the constant one if they open strictly as `u` increases. -/
+def PositiveAffineBoundary {ι : Type*} (a b c : ι → ℝ) : Prop :=
+  let opens := fun i => b i = 0 ∧ c i = 0 ∧ 0 < a i
+  PositiveAffineInterval (fun i => if opens i then 0 else b i)
+    (fun i => if opens i then 1 else c i)
+
+/-- A positive parameter on the boundary, together with an inward
+derivative for its identically vanishing rows, gives a strict point
+with both parameters positive. -/
+theorem PositiveAffineBoundary.exists_pos {ι : Type*} [Fintype ι] [Nonempty ι]
+    {a b c : ι → ℝ} (h : PositiveAffineBoundary a b c) :
+    ∃ u > 0, ∃ v > 0, ∀ i, 0 < c i+u*a i+v*b i := by
+  let opens := fun i => b i = 0 ∧ c i = 0 ∧ 0 < a i
+  obtain ⟨v,hv,hvrows⟩ := (positiveAffineInterval_iff _ _).mp h
+  have hrows (i : ι) : 0 < c i+v*b i ∨ (c i+v*b i = 0 ∧ 0 < a i) := by
+    by_cases hi : opens i
+    · exact Or.inr ⟨by simp [hi.1,hi.2.1],hi.2.2⟩
+    · exact Or.inl (by simpa [opens,hi] using hvrows i)
+  have hu : PositiveAffineInterval a (fun i => c i+v*b i) := by
+    constructor
+    · intro i hi
+      exact (hrows i).resolve_right (fun h' => (not_lt_of_ge hi) h'.2)
+    · intro i j hi hj
+      have hbi : 0 ≤ c i+v*b i := (hrows i).elim le_of_lt (fun h' => h'.1.ge)
+      have hbj : 0 < c j+v*b j := (hrows j).resolve_right
+        (fun h' => (not_lt_of_ge hj.le) h'.2)
+      exact (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hbi) hi.le).trans_lt
+        (div_pos hbj (neg_pos.mpr hj))
+  obtain ⟨u,hu0,hurows⟩ := (positiveAffineInterval_iff _ _).mp hu
+  exact ⟨u,hu0,v,hv,fun i => by linarith only [hurows i]⟩
+
 end Minimality.GenericAffineFeas
 
 end

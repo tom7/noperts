@@ -6640,6 +6640,123 @@ theorem saturationRayAffineFeasible_iff (N : NF29 x) (upper : Bool) :
     exact he ▸ h i
 
 
+/-- The lower ray can be found on the boundary `q 0 = 0` and
+perturbed inward. Only identically vanishing rows with positive
+inward derivative are removed in this one-variable test. -/
+def SaturationRayLowerBoundary (N : NF29 x) : Prop :=
+  let f := fun a b => saturationRayLinearValue N false ![a,-1,b]
+  Minimality.GenericAffineFeas.PositiveAffineBoundary
+    (fun i => f 1 0 i-f 0 0 i) (fun i => -(f 0 1 i-f 0 0 i)) (f 0 0)
+
+theorem SaturationRayLowerBoundary.sound {N : NF29 x} (h : SaturationRayLowerBoundary N) :
+    SaturationRayAffineFeasible N false := by
+  obtain ⟨u,_,v,_,hv⟩ := Minimality.GenericAffineFeas.PositiveAffineBoundary.exists_pos h
+  refine (saturationRayAffineFeasible_iff N false).2 ⟨u,-v,fun i => ?_⟩
+  have he := saturationRayLinearValue_affine N false i u (-v)
+  dsimp only at he
+  rw [he]
+  simpa only [mul_neg,neg_mul] using hv i
+
+
+/-- The lower boundary ray has a nonempty interval satisfying the
+015 and 124 facings and the 46 and 65 ray coefficient bounds. -/
+theorem saturation_lower_boundary_window (N : NF29 x)
+    (hs : N.s < 1) (ht : N.t < 1) (hb : 0 < N.b0)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hd : 0 < ((1-N.t)*(-N.a0)-N.s*N.b0)/
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)) :
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let K := N.t*(N.h0-1)+p
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+    let M := (d+N.s/(1-N.s))/2
+    ∃ v : ℝ, 0 < v ∧ 1-N.s < N.s*v ∧ (1-N.t)*v < N.t ∧ d*v < 1 ∧ M*v < 1 := by
+  intro p K d M
+  let X := (1-N.t)*(-N.a0)-N.s*N.b0
+  let S := N.s+N.t-1
+  let V := N.s/(1-N.s)
+  have hs' : 0 < 1-N.s := sub_pos.mpr hs
+  have ht' : 0 < 1-N.t := sub_pos.mpr ht
+  have hK' : 0 < K := hK
+  have hKd : d*K = X := div_mul_cancel₀ _ hK'.ne'
+  have hidentity : (1-N.t)*K-N.t*X = S*N.b0 := by
+    dsimp [K,p,X,S,NF29.P0_sp]
+    ring
+  have hdV : d < V := by
+    have hdt : d < (1-N.t)/N.t := by
+      apply (lt_div_iff₀ N.ht).2
+      apply lt_of_mul_lt_mul_right _ hK'.le
+      nlinarith only [hidentity,congrArg (N.t*·) hKd,mul_pos (sub_pos.mpr N.hst) hb]
+    exact hdt.trans ((div_lt_div_iff₀ N.ht hs').2 (by nlinarith only [N.hst]))
+  have hM : 0 < M := half_pos (add_pos hd (div_pos N.hs hs'))
+  have hdM : d ≤ M := by change d ≤ (d+V)/2; linarith only [hdV]
+  have hMV : M < V := by change (d+V)/2 < V; linarith only [hdV]
+  have hleft1 : (1-N.s)/N.s < 1/M := by
+    apply (div_lt_div_iff₀ N.hs hM).2
+    have hh := (lt_div_iff₀ hs').mp hMV
+    linarith only [hh]
+  have hleft2 : (1-N.s)/N.s < N.t/(1-N.t) := by
+    exact (div_lt_div_iff₀ N.hs ht').2 (by nlinarith only [N.hst])
+  obtain ⟨v,hlo,hhi⟩ := exists_between (lt_min hleft1 hleft2)
+  have hv : 0 < v := (div_pos hs' N.hs).trans hlo
+  have hm := (lt_div_iff₀ hM).mp (hhi.trans_le (min_le_left _ _))
+  exact ⟨v,hv,by simpa [mul_comm] using (div_lt_iff₀ N.hs).mp hlo,
+    by simpa [mul_comm] using (lt_div_iff₀ ht').mp (hhi.trans_le (min_le_right _ _)),
+    (mul_le_mul_of_nonneg_right hdM hv.le).trans_lt (by simpa [mul_comm] using hm),
+    by simpa [mul_comm] using hm⟩
+
+open Chamber234Cert in
+/-- The two base-plane facings and the two fifth-edge bounds have
+a common lower boundary ray throughout this shape range. -/
+theorem saturation_lower_boundary_base_rows (N : NF29 x)
+    (hs : N.s < 1) (ht : N.t < 1) (hb : 0 < N.b0)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hd : 0 < ((1-N.t)*(-N.a0)-N.s*N.b0)/
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)) :
+    ∃ v > 0, let q : Fin 3 → ℝ := ![0,-1,-v]
+      0 < saturationRayLinearValue N false q (.inl 1) ∧
+      0 < saturationRayLinearValue N false q (.inl 4) ∧
+      0 < saturationRayLinearValue N false q (.inr 2) ∧
+      0 < saturationRayLinearValue N false q (.inr 3) := by
+  obtain ⟨v,hv,hlo,hhi,hdv,hMv⟩ := saturation_lower_boundary_window N hs ht hb hK hd
+  let F := s0x_fac29 N.facets
+  let q : Fin 3 → ℝ := ![0,-1,-v]
+  have hD : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  have h1v : ⟪F.N 1,x 4-x 6⟫ = -((1-N.s)*N.h0*N.D^2) := by
+    rw [show x 4-x 6 = -(x 6-x 4) by abel, inner_neg_right]
+    rw [(fourthEdge_reverse_facing_values N).1]
+  have h1f : ⟪F.N 1,x 5-x 6⟫ = N.s*N.h0*N.D^2 := by
+    rw [← F.hN]
+    change N.f015.f (x 5)-N.f015.f (x 6) = _
+    dsimp only [NF29.f015,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have h4f : ⟪F.N 4,x 5-x 6⟫ = (N.t-1)*N.h2*N.D^2 := by
+    rw [← F.hN]
+    change N.f124.f (x 5)-N.f124.f (x 6) = _
+    dsimp only [NF29.f124,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have h1 : ⟪F.N 1,chamberCornerVector x q⟫ < 0 := by
+    simp only [q,chamberCornerVector,Matrix.cons_val,zero_smul,zero_add,
+      inner_add_right,real_inner_smul_right,h1v,h1f]
+    nlinarith only [mul_pos (sub_pos.mpr hlo) (mul_pos N.hh0 hD)]
+  have h4v : ⟪F.N 4,x 4-x 6⟫ = N.t*N.h2*N.D^2 := fourth0143_124_edge_facing N
+  have h4 : ⟪F.N 4,chamberCornerVector x q⟫ < 0 := by
+    simp only [q,chamberCornerVector,Matrix.cons_val,zero_smul,zero_add,
+      inner_add_right,real_inner_smul_right,h4v,h4f]
+    nlinarith only [mul_pos (sub_pos.mpr hhi) (mul_pos N.hh2 hD)]
+  refine ⟨v,hv,?_,?_,?_,?_⟩
+  · simpa [saturationRayLinearValue,saturationRayUp,F] using h1
+  · simpa [saturationRayLinearValue,saturationRayUp,F] using h4
+  · norm_num [saturationRayLinearValue,Matrix.cons_val]
+    norm_num at hdv
+    linarith only [hdv]
+  · norm_num [saturationRayLinearValue,Matrix.cons_val]
+    norm_num at hMv
+    linarith only [hMv]
+
 open Chamber234Cert in
 /-- Two finite scalar feasibility tests construct the dedicated rays
 and feed the saturation dispatcher. -/
@@ -6712,6 +6829,20 @@ theorem ChamberSaturationPlaneCover.of_affineFeasible (N : NF29 x)
     hl0.le (neg_nonneg.mp hl2.le) hu0.le (neg_nonneg.mp hu2.le)
     ⟨sub_pos.mp hl46,hs65,sub_pos.mp hu56⟩
     (Or.inl h24) (Or.inl ⟨j,h05⟩) (Or.inl h14)
+
+/-- A one-variable lower-boundary certificate can replace the
+two-variable lower-ray test in the saturation dispatcher. -/
+theorem ChamberSaturationPlaneCover.of_lowerBoundary (N : NF29 x)
+    (hs : N.s < 1)
+    (hp0 : 0 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hh : 1 < N.h0) (hb : 0 < N.b0)
+    (hr : 0 ≤ fourth0143UpperSlope N)
+    (hd : 0 < ((1-N.t)*(-N.a0)-N.s*N.b0)/
+      (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t))
+    (hlo : SaturationRayLowerBoundary N) (hhi : SaturationRayAffineFeasible N true) :
+    ChamberSaturationPlaneCover N :=
+  ChamberSaturationPlaneCover.of_affineFeasible N hs hp0 hp hh hb hr hd hlo.sound hhi
 
 private theorem SaturationRayPlane.to_band (N : NF29 x) (cycle : ZMod 5 → Fin 7)
     (up down : Finset (Fin 9)) (upper : Bool) (e C : ℝ)
