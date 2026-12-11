@@ -2,6 +2,7 @@ module
 
 public import Minimality.TailFlip
 public import Minimality.TailQNonpos
+public import Minimality.NoCell24
 
 @[expose] public section
 
@@ -109,70 +110,46 @@ theorem small_eps (c1 c2 k1 k2 : ℝ) (h1 : 0 < c1) (h2 : 0 < c2) :
   have a2 := mul_nonneg hεpos.le (abs_nonneg k2)
   refine ⟨ε, hεpos, ?_, ?_⟩ <;> nlinarith
 
-/-- (3) F2: `q < b` gives a facet cell at facet `E = 046` (index 4). -/
+/-- (3) F2: `q < b` gives a facet cell at facet `E = 046` (index 4), corollary of `NoCell24`. -/
 theorem facetCellF_of_q_lt_b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hqb : frameY x 1 0 2 6 3 1 < frameY x 1 0 2 6 4 1) : FacetCellF F := by
-  obtain ⟨Y, hY_eq⟩ : ∃ Y, Y = frameY x 1 0 2 6 := ⟨_, rfl⟩
-  have H : Facts Y s t := hY_eq ▸ facts_of_fac F hs ht hx3
-  rw [← hY_eq] at hqb
-  have hq : 0 < Y 3 1 := H.p31
-  -- relation: f1 (x4) = (b/q) f1 (x3)
-  have hrel : F.f 1 (x 4) = (Y 4 1 / Y 3 1) * F.f 1 (x 3) := by
-    let c : Fin 7 → ℝ := ![-(Y 4 0 - (Y 4 1 / Y 3 1) * Y 3 0), 0, 0, -(Y 4 1 / Y 3 1), 1, 0,
-      -(Y 4 2 - (Y 4 1 / Y 3 1) * Y 3 2)]
-    have hc : ∑ i, c i • frameY x 1 0 2 6 i = 0 := by
-      rw [← hY_eq]
-      ext j
-      simp only [Fin.sum_univ_seven, c, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, H.hY0, H.hY1, H.hY2, H.hY6]
-      fin_cases j <;> simp <;> field_simp <;> ring
-    have h := rel_f F c hc 1
-    simp only [Fin.sum_univ_seven, c, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val] at h
-    have z0 := F.zero 1 0 (by decide)
-    have z1 := F.zero 1 1 (by decide)
-    have z6 := F.zero 1 6 (by decide)
-    rw [z0, z1, z6] at h
-    field_simp at h ⊢
-    linarith
-  have n43 := F.neg 4 3 (by decide)
-  have n42 := F.neg 4 2 (by decide)
-  have n32 := F.neg 3 2 (by decide)
-  have n82 := F.neg 8 2 (by decide)
-  have n13 := F.neg 1 3 (by decide)
-  have hβ : 0 < (Y 4 1 / Y 3 1 - 1) * -F.f 1 (x 3) := by
-    have : 0 < Y 4 1 / Y 3 1 - 1 := by
-      rw [sub_pos, one_lt_div hq]; exact hqb
-    exact mul_pos this (neg_pos.mpr n13)
-  obtain ⟨ε, hε, hc1, hc2⟩ := small_eps (-F.f 4 (x 3)) ((Y 4 1 / Y 3 1 - 1) * -F.f 1 (x 3))
-    (F.f 4 (x 2)) (-(F.f 1 (x 2) - F.f 1 (x 4))) (neg_pos.mpr n43) hβ
-  let u : ℝ³ := (x 4 - x 3) + ε • (x 2 - x 4)
-  have hin : ∀ k, ⟪F.N k, u⟫ = (F.f k (x 4) - F.f k (x 3)) + ε * (F.f k (x 2) - F.f k (x 4)) := by
-    intro k
-    dsimp [u]
-    rw [inner_add_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
-  refine ⟨4, u, ?_, fun k hk => ?_⟩
-  · rw [hin, F.zero 4 4 (by decide), zero_sub, sub_zero]
-    linarith
-  · have hk' : k = 3 ∨ k = 8 ∨ k = 1 := by simpa [nb] using hk
-    rcases hk' with rfl | rfl | rfl
-    · rw [hin, F.zero 3 4 (by decide), F.zero 3 3 (by decide)]
-      nlinarith
-    · rw [hin, F.zero 8 4 (by decide), F.zero 8 3 (by decide)]
-      nlinarith
-    · rw [hin, hrel]
-      nlinarith
+  by_contra hno
+  have hnc := Minimality.NoCell24.noCellIneqs_frameY F hs ht hx3 hno
+  have hc := (Minimality.NoCell24.coords_of_facts (facts_of_fac F hs ht hx3)).2.1
+  have hbq : frameY x 1 0 2 6 4 1 ≤ (Minimality.NoCell24.cfgY (frameY x 1 0 2 6) s t).q :=
+    hnc.2.2.2.1
+  have hq_eq : (Minimality.NoCell24.cfgY (frameY x 1 0 2 6) s t).q = frameY x 1 0 2 6 3 1 := by
+    simp only [Minimality.NoCell24.cfgY, Minimality.NoCell24.Cfg.q]; linarith
+  linarith
 
-/-- (4) F3: `d0 < d4` gives a facet cell at facet `I = 346` (index 8). -/
+/-- (4) F3: `d0 < d4` gives a facet cell at facet `I = 346` (index 8), corollary of `NoCell24`. -/
 theorem facetCellF_of_d0_lt_d4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (h : dD (frameY x 1 0 2 6) 0 < dD (frameY x 1 0 2 6) 4) : FacetCellF F := by
+  by_contra hno
+  have hnc := Minimality.NoCell24.noCellIneqs_frameY F hs ht hx3 hno
+  have hI : Minimality.NoCell24.L2p (Minimality.NoCell24.cfgY (frameY x 1 0 2 6) s t) ≤
+      Minimality.NoCell24.L1p (Minimality.NoCell24.cfgY (frameY x 1 0 2 6) s t) :=
+    hnc.2.2.2.2.2.2.1
   have H := facts_of_fac F hs ht hx3
-  apply facetCellF_of_Q_neg F hs ht hx3
-  have := dD_sub_Q H
+  have h3 : frameY x 1 0 2 6 3 =
+      s • (frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0) +
+        t • (frameY x 1 0 2 6 5 - frameY x 1 0 2 6 0) + frameY x 1 0 2 6 0 :=
+    eq_add_of_sub_eq H.hx3
+  have hid : dD (frameY x 1 0 2 6) 0 - dD (frameY x 1 0 2 6) 4 =
+      Minimality.NoCell24.L1p (Minimality.NoCell24.cfgY (frameY x 1 0 2 6) s t) -
+        Minimality.NoCell24.L2p (Minimality.NoCell24.cfgY (frameY x 1 0 2 6) s t) := by
+    unfold dD
+    rw [h3]
+    simp only [Minimality.NoCell24.L1p, Minimality.NoCell24.L2p, Minimality.NoCell24.cfgY,
+      Minimality.NoCell24.Cfg.p, Minimality.NoCell24.Cfg.q, Minimality.NoCell24.Cfg.r,
+      Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul,
+      H.hY0, H.hY1, H.hY2, H.hY6]
+    ring
   linarith
 
 theorem flip_abs {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hLam : LamD Y < 0)
