@@ -8671,6 +8671,209 @@ theorem Chamber29Remaining.saturationRayPoint_of_edgePairShape (N : NF29 x)
     exact sub_pos.mp (pos_of_mul_pos_right
       (show 0 < (1-w)*(y 5-y 0) by linarith only [hgap,hnon]) (sub_nonneg.mpr hw.2))
 
+/-- The cap determinant has a positive contribution from the
+first base-plane offset. -/
+theorem saturation_P0_sub_S (N : NF29 x) :
+    NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-(N.s+N.t-1) =
+      (N.s+N.t-1)*(N.b0-1)+N.t*N.del0 := by
+  dsimp [NF29.P0_sp,NF29.del0]
+  ring
+
+theorem saturation_S_lt_P0_of_b0_ge_one (N : NF29 x) (hb : 1 ≤ N.b0) :
+    N.s+N.t-1 < NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t := by
+  apply sub_pos.mp
+  rw [saturation_P0_sub_S]
+  exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr N.hst.le) (sub_nonneg.mpr hb))
+    (mul_pos N.ht (by dsimp only [NF29.del0]; linarith only [N.t345_0]))
+
+open Chamber234Cert in
+/-- On the 035 wall, the 12-edge 05 gap along the 35-edge 14 tie
+has slope proportional to P0-S and to the 124 facing margin. -/
+theorem saturationEdge12Gap_tie_slope (N : NF29 x) (e : ℝ)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0) :
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let S := N.s+N.t-1
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+    let r := fourth0143UpperSlope N
+    let L := fun u => -(1-N.t)*(-d+r*u)/N.t-u
+    N.t*(saturationEdgePairGap N 0 e (L e)-saturationEdgePairGap N 0 0 (L 0)) =
+      e*(p-S)*S*(N.t*N.h2+r*(N.b2+N.t*N.h2)) := by
+  intro p S d r L
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let T := N.t-N.D234
+  let J := N.s-NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t
+  let H := S*N.h2
+  have hA : r*D = p-S+S*N.h0 := by
+    change r*D = _ at h035
+    rw [h035]
+    dsimp only [p,S,NF29.P0_sp]
+    ring
+  have hJ : N.t*J-(1-N.t)*T = S*(N.b2+N.t*N.h2) := by
+    dsimp only [J,T,S,NF29.P2_sp,NF29.D234]
+    ring
+  have hL : N.t*(L e-L 0) = -((1-N.t)*r+N.t)*e := by
+    dsimp only [L]
+    field_simp [N.ht.ne']
+    ring
+  have hgap : saturationEdgePairGap N 0 e (L e)-saturationEdgePairGap N 0 0 (L 0) =
+      e*((r*D-S*N.h0)*T+(p-S)*(H+r*J))+(p-S)*T*(L e-L 0) := by
+    simp only [saturationEdgePairGap,zero_mul,sub_zero,one_mul,zero_add]
+    norm_num [saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val]
+    dsimp only [p,S,D,T,J,H,r,NF29.S_sp]
+    ring
+  rw [hgap]
+  dsimp only [H]
+  linear_combination e*N.t*T*hA+e*(p-S)*r*hJ+(p-S)*T*hL
+
+/-- On the 035 wall in low P0, one strict zero-coupling 05 gap
+on edge 12 supplies the full two-edge shape certificate. -/
+theorem Chamber29Remaining.saturationEdgePairShape_of_edge12_zero (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (hSP : N.s+N.t-1 ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (h0 : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+      0 < saturationEdgePairGap N 0 0 ((1-N.t)*d/N.t)) :
+    SaturationEdgePairShape N := by
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let X := (1-N.t)*(-N.a0)-N.s*N.b0
+  let d := X/K
+  let r := fourth0143UpperSlope N
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+r*F)
+  let L := fun u => -(1-N.t)*(-d+r*u)/N.t-u
+  have hb := h.1.2.1
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20)))
+    (fourth0143_P0_pos N hb)
+  have hX : 0 < X := by
+    obtain ⟨hY,_,hh,_,_⟩ := h.double_negative_height_band N hc hs
+    exact pos_of_mul_pos_right ((mul_pos N.hh0 hY).trans hh) N.hh2.le
+  have hlr := fourth0143_lowerSlope_lt_upperSlope N hf
+  have hr : 0 < r := (h.lowP0_lowerSlope_view N hc hs hp hf).1.trans hlr
+  have hF : 0 < F := sub_pos.mpr ((mul_neg_of_pos_of_neg N.ht N.ha0).trans (mul_pos N.hs hb))
+  have hE : 0 < E := div_pos (mul_pos hF (div_pos hX hK)) (add_pos hK (mul_pos hr hF))
+  have h124 := ((fourth0143_le_upperSlope_iff N hf r hlr.le).mp le_rfl).2.2
+  have h124' : 0 ≤ N.t*N.h2+r*(N.b2+N.t*N.h2) := by linarith only [h124]
+  have hL0 : L 0 = (1-N.t)*d/N.t := by dsimp only [L]; ring
+  have h0' : 0 < saturationEdgePairGap N 0 0 (L 0) := by rwa [hL0]
+  have hi := saturationEdge12Gap_tie_slope N E h035
+  change N.t*(saturationEdgePairGap N 0 E (L E)-saturationEdgePairGap N 0 0 (L 0)) =
+    E*(p-(N.s+N.t-1))*(N.s+N.t-1)*(N.t*N.h2+r*(N.b2+N.t*N.h2)) at hi
+  have hcmp : 0 ≤ saturationEdgePairGap N 0 E (L E)-saturationEdgePairGap N 0 0 (L 0) := by
+    apply nonneg_of_mul_nonneg_right _ N.ht
+    rw [hi]
+    exact mul_nonneg (mul_nonneg (mul_nonneg hE.le (sub_nonneg.mpr hSP))
+      (sub_nonneg.mpr N.hst.le)) h124'
+  exact ⟨hSP,0,⟨le_rfl,zero_le_one⟩,h0',h0'.trans_le (sub_nonneg.mp hcmp)⟩
+
+/-- Opposite edges can supply the two endpoint gaps. In the
+mixed-sign case, their positive gap product must dominate the
+product of the two nonpositive gaps. -/
+theorem saturationEdgePairShape_of_crossing (N : NF29 x)
+    (hSP : N.s+N.t-1 ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hg : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let r := fourth0143UpperSlope N
+      let F := N.s*N.b0-N.t*N.a0
+      let E := F*d/(K+r*F)
+      let L := fun u => -(1-N.t)*(-d+r*u)/N.t-u
+      let a := saturationEdgePairGap N 1 0 (L 0)
+      let b := saturationEdgePairGap N 0 0 (L 0)
+      let c := saturationEdgePairGap N 1 E (L E)
+      let d' := saturationEdgePairGap N 0 E (L E)
+      0 < a ∧ 0 < d' ∧ b*c < a*d') :
+    SaturationEdgePairShape N := by
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let r := fourth0143UpperSlope N
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+r*F)
+  let L := fun u => -(1-N.t)*(-d+r*u)/N.t-u
+  let a := saturationEdgePairGap N 1 0 (L 0)
+  let b := saturationEdgePairGap N 0 0 (L 0)
+  let c := saturationEdgePairGap N 1 E (L E)
+  let d' := saturationEdgePairGap N 0 E (L E)
+  obtain ⟨ha,hd,hm⟩ := hg
+  change 0 < a at ha
+  change 0 < d' at hd
+  change b*c < a*d' at hm
+  by_cases hb : 0 < b
+  · exact ⟨hSP,0,⟨le_rfl,zero_le_one⟩,hb,hd⟩
+  by_cases hc : 0 < c
+  · exact ⟨hSP,1,⟨zero_le_one,le_rfl⟩,ha,hc⟩
+  let lo := -b/(a-b)
+  let hi := d'/(d'-c)
+  have hAB : 0 < a-b := sub_pos.mpr ((le_of_not_gt hb).trans_lt ha)
+  have hDC : 0 < d'-c := sub_pos.mpr ((le_of_not_gt hc).trans_lt hd)
+  have hh : lo < hi := (div_lt_div_iff₀ hAB hDC).2 (by nlinarith only [hm])
+  obtain ⟨w,hl,hu⟩ := exists_between hh
+  have hw0 : 0 ≤ w := (div_nonneg (neg_nonneg.mpr (le_of_not_gt hb)) hAB.le).trans hl.le
+  have hw1 : w ≤ 1 := hu.le.trans ((div_le_iff₀ hDC).2 (by linarith only [le_of_not_gt hc]))
+  refine ⟨hSP,w,⟨hw0,hw1⟩,?_,?_⟩
+  · have hh := (div_lt_iff₀ hAB).1 hl
+    have he : saturationEdgePairGap N w 0 (L 0) = w*a+(1-w)*b := by
+      simp [a,b,saturationEdgePairGap]
+    rw [he]
+    nlinarith only [hh]
+  · have hh := (lt_div_iff₀ hDC).1 hu
+    have he : saturationEdgePairGap N w E (L E) = w*c+(1-w)*d' := by
+      simp [c,d',saturationEdgePairGap]
+    rw [he]
+    nlinarith only [hh]
+
+
+/-- On the 035 wall the remaining 015 facing is precisely the
+sign of P0-S. The 015/035 tie is the equality case. -/
+theorem saturation_015_margin_on_035 (N : NF29 x)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0) :
+    ((1-N.s)*N.h0-fourth0143UpperSlope N*(N.a0+N.s*N.h0))*
+      NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (-N.a0)*(NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-(N.s+N.t-1)) := by
+  have hi : (1-N.s)*N.h0*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t -
+      ((1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)*(N.a0+N.s*N.h0) =
+      (-N.a0)*(NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t-(N.s+N.t-1)) := by
+    dsimp only [NF29.P0_sp,NF29.D035_sp]
+    ring
+  linear_combination hi-(N.a0+N.s*N.h0)*h035
+
+/-- The closed upper facings prove the cap sign required by the
+two-edge shape test, including the tie. -/
+theorem saturation_S_le_P0_on_035 (N : NF29 x) (hf : Fourth0143LowerFacings N)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0) :
+    N.s+N.t-1 ≤ NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t := by
+  have hl := (fourth0143_lowerSlope_lt_upperSlope N hf).le
+  have h015 := ((fourth0143_le_upperSlope_iff N hf _ hl).1 le_rfl).1
+  have hd : 0 ≤ NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t := N.d035.le
+  have hh := mul_nonneg (sub_nonneg.mpr h015) hd
+  rw [saturation_015_margin_on_035 N h035] at hh
+  exact sub_nonneg.mp (nonneg_of_mul_nonneg_right hh (neg_pos.mpr N.ha0))
+
+/-- On the 035 wall a single zero-coupling comparison suffices
+for all normalized metrics whenever the 12 edge wins there. -/
+theorem Chamber29Remaining.saturationRayPoint_of_edge12_zero (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (h0 : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+      0 < saturationEdgePairGap N 0 0 ((1-N.t)*d/N.t)) :
+    ChamberSaturationRayPoint N :=
+  h.saturationRayPoint_of_edgePairShape N hc hs hp hf he
+    (h.saturationEdgePairShape_of_edge12_zero N hc hs hp hf h035
+      (saturation_S_le_P0_on_035 N hf h035) h0)
+
 /-- The finite test for either rim is equivalent to the pointwise
 guard in the active Type 29 residue. -/
 theorem chamberSaturationRayPoint_iff_affine (N : NF29 x) :
