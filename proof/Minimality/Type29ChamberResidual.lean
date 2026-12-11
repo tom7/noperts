@@ -9150,6 +9150,519 @@ theorem Chamber29Remaining.saturationRayPoint_of_012035 (N : NF29 x)
   apply hq.1
   simpa [Finset.mem_insert,Finset.mem_singleton,hi0,hi3] using hi
 
+/-- Given the 46 rise, six two-comparison tests exhaust the robust
+02465 depth orders. -/
+def SaturationLower46Orders (R : Fin 7 → Fin 7 → Prop) : Prop :=
+  (R 0 2 ∧ R 2 4) ∨ (R 0 5 ∧ R 2 0) ∨ (R 0 5 ∧ R 2 4) ∨
+  (R 2 0 ∧ R 6 5) ∨ (R 2 4 ∧ R 6 5) ∨ (R 6 5 ∧ R 5 0)
+
+private theorem SaturationLower46Orders.blocks (R : Fin 7 → Fin 7 → Prop)
+    (trans : ∀ {i j k}, R i j → R j k → R i k)
+    (h46 : R 4 6) (h : SaturationLower46Orders R) (i : Fin 5) (flip : Bool) :
+    let a := fun j => saturationCovector02465Cycle
+      (fifthPentagonQuartet i (if flip then (![1,0,3,2] : Fin 4 → Fin 4) j else j))
+    ∃ front back : Fin 2, R (a (if front = 0 then 0 else 2))
+      (a (if back = 0 then 1 else 3)) := by
+  rcases h with ⟨h02,h24⟩ | ⟨h05,h20⟩ | ⟨h05,h24⟩ | ⟨h20,h65⟩ | ⟨h24,h65⟩ | ⟨h65,h50⟩
+  · fin_cases i <;> cases flip
+    · exact ⟨0,0,h02⟩
+    · exact ⟨0,1,h24⟩
+    · exact ⟨0,0,h02⟩
+    · exact ⟨0,1,h24⟩
+    · exact ⟨0,0,h02⟩
+    · exact ⟨0,1,(trans h24 h46)⟩
+    · exact ⟨0,0,(trans h02 h24)⟩
+    · exact ⟨0,1,h46⟩
+    · exact ⟨0,0,h24⟩
+    · exact ⟨0,1,h46⟩
+  · fin_cases i <;> cases flip
+    · exact ⟨1,1,h46⟩
+    · exact ⟨0,0,h20⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,0,h20⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,0,h20⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,1,h46⟩
+    · exact ⟨0,1,(trans h20 h05)⟩
+    · exact ⟨0,1,h46⟩
+  · fin_cases i <;> cases flip
+    · exact ⟨1,1,h46⟩
+    · exact ⟨0,1,h24⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,1,h24⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,1,(trans h24 h46)⟩
+    · exact ⟨0,1,h05⟩
+    · exact ⟨0,1,h46⟩
+    · exact ⟨0,0,h24⟩
+    · exact ⟨0,1,h46⟩
+  · fin_cases i <;> cases flip
+    · exact ⟨1,1,h46⟩
+    · exact ⟨0,0,h20⟩
+    · exact ⟨1,1,(trans h46 h65)⟩
+    · exact ⟨0,0,h20⟩
+    · exact ⟨1,1,h65⟩
+    · exact ⟨0,0,h20⟩
+    · exact ⟨1,1,h65⟩
+    · exact ⟨0,1,h46⟩
+    · exact ⟨1,1,h65⟩
+    · exact ⟨0,1,h46⟩
+  · fin_cases i <;> cases flip
+    · exact ⟨1,1,h46⟩
+    · exact ⟨0,1,h24⟩
+    · exact ⟨1,1,(trans h46 h65)⟩
+    · exact ⟨0,1,h24⟩
+    · exact ⟨1,1,h65⟩
+    · exact ⟨0,1,(trans h24 h46)⟩
+    · exact ⟨1,1,h65⟩
+    · exact ⟨0,1,h46⟩
+    · exact ⟨0,0,h24⟩
+    · exact ⟨0,1,h46⟩
+  · fin_cases i <;> cases flip
+    · exact ⟨1,1,h46⟩
+    · exact ⟨1,0,(trans h65 h50)⟩
+    · exact ⟨1,1,(trans h46 h65)⟩
+    · exact ⟨1,0,h50⟩
+    · exact ⟨1,1,h65⟩
+    · exact ⟨1,0,h50⟩
+    · exact ⟨1,1,h65⟩
+    · exact ⟨0,0,(trans (trans h46 h65) h50)⟩
+    · exact ⟨1,1,h65⟩
+    · exact ⟨0,1,h46⟩
+
+private theorem saturationLower46Orders_of_three (z : Fin 7 → ℝ) (h46 : z 4 < z 6)
+    (ha : z 2 < z 4 ∨ z 2 < z 5 ∨ z 6 < z 4 ∨ z 6 < z 5)
+    (hb : z 0 < z 2 ∨ z 0 < z 5 ∨ z 6 < z 2 ∨ z 6 < z 5)
+    (hc : z 2 < z 0 ∨ z 2 < z 4 ∨ z 5 < z 0 ∨ z 5 < z 4) :
+    SaturationLower46Orders (fun i j => z i < z j) := by
+  unfold SaturationLower46Orders
+  grind
+
+/-- The six tests are exact at a fixed ray, including depth ties.
+Only three oriented quartets are needed for necessity. -/
+theorem saturationLower46Orders_iff (z : Fin 7 → ℝ) (h46 : z 4 < z 6) :
+    SaturationLower46Orders (fun i j => z i < z j) ↔
+      ∀ (i : Fin 5) (flip : Bool),
+        let a := fun j => saturationCovector02465Cycle
+          (fifthPentagonQuartet i (if flip then (![1,0,3,2] : Fin 4 → Fin 4) j else j))
+        ∃ front back : Fin 2, z (a (if front = 0 then 0 else 2)) <
+          z (a (if back = 0 then 1 else 3)) := by
+  refine ⟨fun h => SaturationLower46Orders.blocks (fun i j => z i < z j) (fun a b => lt_trans a b) h46 h,?_⟩
+  intro h
+  apply saturationLower46Orders_of_three z h46
+  · obtain ⟨a,b,h⟩ := h 4 false
+    fin_cases a <;> fin_cases b
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr (Or.inl h))
+    · exact Or.inr (Or.inr (Or.inr h))
+  · obtain ⟨a,b,h⟩ := h 2 false
+    fin_cases a <;> fin_cases b
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr (Or.inl h))
+    · exact Or.inr (Or.inr (Or.inr h))
+  · obtain ⟨a,b,h⟩ := h 1 true
+    fin_cases a <;> fin_cases b
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr (Or.inl h))
+    · exact Or.inr (Or.inr (Or.inr h))
+
+/-- A 02465 ray with a 46 rise can be sent to the standard
+pointwise certificate using two more depth comparisons. -/
+theorem saturationRayBand_lower_of_46_orders (N : NF29 x) (e W C : ℝ)
+    (q : Fin 3 → ℝ)
+    (hcell : CellAt (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5} (chamberCornerVector x q))
+    (h46 : saturationRayDepth N e W C q 4 < saturationRayDepth N e W C q 6)
+    (h : SaturationLower46Orders (fun i j => saturationRayDepth N e W C q i <
+      saturationRayDepth N e W C q j)) :
+    SaturationRayBand N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} e W C C := by
+  refine ⟨q,hcell,fun i flip => ?_⟩
+  obtain ⟨a,b,hab⟩ := (saturationLower46Orders_iff _ h46).1 h i flip
+  refine ⟨a,b,fun v hv => ?_⟩
+  have : v = C := by simpa using hv
+  subst v
+  exact hab
+
+open Chamber234Cert in
+/-- Edge 01 provides a closed 02465 view when its seven nonincident
+facings are strict. Tilting toward vertex 6 opens the two incident
+facets without disturbing any of the strict quartet comparisons. -/
+theorem saturationRayBand_lower_of_edge01 (N : NF29 x) (e W C : ℝ)
+    (hfac : CellAt (s0x_fac29 N.facets) {2,3,6,7,8} {4,5} (x 0-x 1))
+    (h46 : saturationRayDepth N e W C (scaledEdge N 0 1) 4 <
+      saturationRayDepth N e W C (scaledEdge N 0 1) 6)
+    (hdepth : SaturationLower46Orders (fun i j =>
+      saturationRayDepth N e W C (scaledEdge N 0 1) i <
+        saturationRayDepth N e W C (scaledEdge N 0 1) j)) :
+    SaturationRayBand N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} e W C C := by
+  let F := s0x_fac29 N.facets
+  let S := N.s+N.t-1
+  let q := scaledEdge N 0 1
+  let tilt := scaledEdge N 6 1
+  let ray (u : ℝ) : Fin 3 → ℝ := fun k => q k+u*tilt k
+  let z (u : ℝ) := saturationRayDepth N e W C (ray u)
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hvec (u : ℝ) : chamberCornerVector x (ray u) = S • (x 0-x 1)+u • (S • (x 6-x 1)) := by
+    have hlin : chamberCornerVector x (ray u) =
+        chamberCornerVector x q+u • chamberCornerVector x tilt := by
+      simp only [chamberCornerVector,ray]
+      module
+    rw [hlin,scaledEdge_vec,scaledEdge_vec]
+    rfl
+  have hrow (i : Fin 9) (u : ℝ) : ⟪F.N i,chamberCornerVector x (ray u)⟫ =
+      S*⟪F.N i,x 0-x 1⟫+u*(S*⟪F.N i,x 6-x 1⟫) := by
+    rw [hvec,inner_add_right,real_inner_smul_right,real_inner_smul_right,real_inner_smul_right]
+  have hzero (i : Fin 9) (hi : i ∈ ({0,1} : Finset (Fin 9))) :
+      ⟪F.N i,x 0-x 1⟫ = 0 ∧ ⟪F.N i,x 6-x 1⟫ < 0 := by
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hi
+    rcases hi with rfl | rfl
+    · rw [← F.hN 0,← F.hN 0,F.zero 0 0 (by decide),F.zero 0 1 (by decide),sub_zero]
+      exact ⟨rfl,by simpa using F.neg 0 6 (by decide)⟩
+    · rw [← F.hN 1,← F.hN 1,F.zero 1 0 (by decide),F.zero 1 1 (by decide),sub_zero]
+      exact ⟨rfl,by simpa using F.neg 1 6 (by decide)⟩
+  have hcell : ∀ᶠ u in 𝓝[>] (0 : ℝ),
+      CellAt F {2,3,6,7,8} {0,1,4,5} (chamberCornerVector x (ray u)) := by
+    refine (Filter.eventually_all_finset _ |>.2 fun i hi => ?_).and
+      (Filter.eventually_all_finset _ |>.2 fun i hi => ?_)
+    · have hh := eventually_pos_affine (B := S*⟪F.N i,x 6-x 1⟫)
+          (Or.inl (mul_pos hS (hfac.1 i hi)))
+      exact hh.mono fun u hu => by rwa [hrow]
+    · have ht : 0 < -(S*⟪F.N i,x 0-x 1⟫) ∨
+          (-(S*⟪F.N i,x 0-x 1⟫) = 0 ∧ 0 < -(S*⟪F.N i,x 6-x 1⟫)) := by
+        by_cases hj : i ∈ ({0,1} : Finset (Fin 9))
+        · obtain ⟨h0,h1⟩ := hzero i hj
+          exact Or.inr ⟨by rw [h0,mul_zero,neg_zero],neg_pos.mpr (mul_neg_of_pos_of_neg hS h1)⟩
+        · have hk : i ∈ ({4,5} : Finset (Fin 9)) := by
+            fin_cases i <;> simp_all
+          exact Or.inl (neg_pos.mpr (mul_neg_of_pos_of_neg hS (hfac.2 i hk)))
+      exact (eventually_pos_affine ht).mono fun u hu => by rw [hrow]; linarith only [hu]
+  have horder := (saturationLower46Orders_iff _ h46).1 hdepth
+  choose front back hcompare using horder
+  have hpreserve (i j : Fin 7)
+      (hd : saturationRayDepth N e W C q i < saturationRayDepth N e W C q j) :
+      ∀ᶠ u in 𝓝[>] (0 : ℝ), z u i < z u j := by
+    let gap (y : Fin 3 → ℝ) := saturationRayDepth N e W C y j-saturationRayDepth N e W C y i
+    have he (u : ℝ) : z u j-z u i = gap q+u*gap tilt := by
+      simp only [gap,z,ray,saturationRayDepth]
+      ring
+    exact (eventually_pos_affine (B := gap tilt) (Or.inl (sub_pos.mpr hd))).mono
+      fun u hu => sub_pos.mp (he u ▸ hu)
+  have hall : ∀ᶠ u in 𝓝[>] (0 : ℝ), ∀ (i : Fin 5) (flip : Bool),
+      let a := fun j => saturationCovector02465Cycle
+        (fifthPentagonQuartet i (if flip then (![1,0,3,2] : Fin 4 → Fin 4) j else j))
+      z u (a (if front i flip = 0 then 0 else 2)) <
+        z u (a (if back i flip = 0 then 1 else 3)) := by
+    apply Filter.eventually_all.2
+    intro i
+    apply Filter.eventually_all.2
+    intro flip
+    exact hpreserve _ _ (hcompare i flip)
+  obtain ⟨u,hu,hz⟩ := (hcell.and hall).exists
+  refine ⟨ray u,hu,fun i flip => ⟨front i flip,back i flip,fun y hy => ?_⟩⟩
+  have : y = C := by simpa using hy
+  subst y
+  exact hz i flip
+
+open Chamber234Cert in
+/-- The upper length cap for edge 01 and strict Schur positivity
+force the 46 rise of that same ray. They also give the weak 65 rise. -/
+theorem saturationEdge01_order_of_metric (N : NF29 x)
+    (hm : SaturationCovectorMetricDomain N) (hl : 0 ≤ fourth0143LowerSlope N)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) :
+    let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+    let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+    let W := -d+fourth0143UpperSlope N*e
+    let z := saturationRayDepth N e W C (scaledEdge N 0 1)
+    z 4 < z 6 ∧ z 6 ≤ z 5 ∧
+      NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t < N.s := by
+  intro e C p d W z
+  let S := N.s+N.t-1
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let B := -S*N.h0*e+(D-N.s)*W
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hcap : C ≤ B/(N.t-p) := (hm.2.2.2.2.2.2.trans (min_le_left _ _))
+  have hF := (le_div_iff₀ (sub_pos.mpr hp)).1 hcap
+  have hW : W < 0 := by
+    have hr := hm.2.2.2.1
+    change fourth0143UpperSlope N*e < d at hr
+    dsimp only [W]
+    linarith only [hr]
+  have hCW : W^2 < C := (le_add_of_nonneg_right (mul_nonneg hl (sq_nonneg e))).trans_lt hm.2.1
+  have hg : (D-N.s)+W*(p-N.t) < 0 := by
+    apply neg_of_mul_pos_left _ hW.le
+    dsimp only [B] at hF
+    have hh := mul_lt_mul_of_pos_left hCW (sub_pos.mpr hp)
+    have he := mul_nonneg (mul_nonneg hS.le N.hh0.le) hm.1
+    nlinarith only [hF,hh,he]
+  have h4 : z 4-z 6 = S*((D-N.s)+W*(p-N.t)) := by
+    norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp,S,D,p]
+  have h5 : z 5-z 6 = S*(B-(N.t-p)*C) := by
+    norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp,S,D,p,B]
+    left
+    ring
+  exact ⟨sub_neg.mp (h4.symm ▸ mul_neg_of_pos_of_neg hS hg),
+    sub_nonneg.mp (h5.symm ▸ mul_nonneg hS.le (by linarith only [hF])),
+    sub_neg.mp (by linarith only [hg,mul_pos_of_neg_of_neg hW (sub_neg.mpr hp)])⟩
+
+open Chamber234Cert in
+/-- With the low-P0 metric, the sign of facet 234 is the only
+nonincident facing check for edge 01. -/
+theorem saturationEdge01_facings (N : NF29 x)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t)
+    (hD : NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t < N.s)
+    (h234 : 0 < N.f234.f (x 0)-N.f234.f (x 1)) :
+    CellAt (s0x_fac29 N.facets) {2,3,6,7,8} {4,5} (x 0-x 1) := by
+  let F := s0x_fac29 N.facets
+  let S := N.s+N.t-1
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hq : scaledEdge N 0 1 = ![S*N.h0,D-N.s,p-N.t] := by
+    ext i
+    fin_cases i <;> simp [scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp,S,D,p]
+  have hvec : S • (x 0-x 1) =
+      (S*N.h0) • (x 3-x 6)+(D-N.s) • (x 4-x 6)+(p-N.t) • (x 5-x 6) := by
+    change NF29.S_sp N.s N.t • (x 0-x 1) = _
+    rw [← scaledEdge_vec N 0 1,hq]
+    rfl
+  have hinner (i j : Fin 7) (k : Fin 9) :
+      ⟪F.N k,x i-x j⟫ = F.f k (x i)-F.f k (x j) := by rw [← F.hN]
+  have hrow (k : Fin 9) :
+      S*⟪F.N k,x 0-x 1⟫ =
+        S*N.h0*⟪F.N k,x 3-x 6⟫+(D-N.s)*⟪F.N k,x 4-x 6⟫+
+          (p-N.t)*⟪F.N k,x 5-x 6⟫ := by
+    have hh := congrArg (fun v : ℝ³ => ⟪F.N k,v⟫) hvec
+    simpa only [inner_add_right,real_inner_smul_right] using hh
+  constructor
+  · intro i hi
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl | rfl
+    · rw [hinner,F.zero 2 0 (by decide),zero_sub,neg_pos]
+      exact F.neg 2 1 (by decide)
+    · rw [hinner,F.zero 3 0 (by decide),zero_sub,neg_pos]
+      exact F.neg 3 1 (by decide)
+    · rw [hinner]
+      exact h234
+    · apply pos_of_mul_pos_right _ hS.le
+      rw [hrow,hinner,hinner,hinner]
+      simp only [F.zero 7 3 (by decide),F.zero 7 4 (by decide),F.zero 7 6 (by decide),
+        sub_zero,mul_zero,zero_add]
+      exact mul_pos_of_neg_of_neg (sub_neg.mpr hp) (F.neg 7 5 (by decide))
+    · apply pos_of_mul_pos_right _ hS.le
+      rw [hrow,hinner,hinner,hinner]
+      simp only [F.zero 8 3 (by decide),F.zero 8 5 (by decide),F.zero 8 6 (by decide),
+        sub_zero,mul_zero,zero_add,add_zero]
+      exact mul_pos_of_neg_of_neg (sub_neg.mpr hD) (F.neg 8 4 (by decide))
+  · intro i hi
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hi
+    rcases hi with rfl | rfl
+    · rw [hinner,F.zero 4 1 (by decide),sub_zero]
+      exact F.neg 4 0 (by decide)
+    · rw [hinner,F.zero 5 1 (by decide),sub_zero]
+      exact F.neg 5 0 (by decide)
+
+open Chamber234Cert in
+/-- The saturation metric supplies the 46 rise and the other facing
+signs. Edge 01 then requires one shape inequality and two more
+depth comparisons from the six possible pairs. -/
+theorem Chamber29Remaining.saturationRayPoint_of_edge01 (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (hl : 0 ≤ fourth0143LowerSlope N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h234 : N.DG4 < -N.b2)
+    (hdepth : let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+      let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+      let z := saturationRayDepth N e (-d+fourth0143UpperSlope N*e) C (scaledEdge N 0 1)
+      SaturationLower46Orders (fun i j => z i < z j)) : ChamberSaturationRayPoint N := by
+  have hface : N.f234.f (x 0)-N.f234.f (x 1) = -(N.DG4+N.b2)*N.D^2 := by
+    dsimp only [NF29.f234,Face16.ofPoly,NF29.DG4,NF29.D02,NF29.dG4]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have hfacepos : 0 < N.f234.f (x 0)-N.f234.f (x 1) := by
+    rw [hface]
+    exact mul_pos (by linarith only [h234]) (sq_pos_of_ne_zero N.hD)
+  obtain ⟨h46,_,hD⟩ :=
+    saturationEdge01_order_of_metric N (h.saturationCovector_metric_domain N hc hs hp hf he) hl hp
+  exact Or.inr (saturationRayBand_lower_of_edge01 N _ _ _
+    (saturationEdge01_facings N hp hD hfacepos) h46 hdepth)
+
+/-- At edge 01, vertex 5 is at least as deep as 6. In the strict
+case a single additional comparison suffices. On their tie
+the exact condition requires 0<5 and one of the two comparisons of 2. -/
+theorem saturationLower46Orders_iff_65_split (z : Fin 7 → ℝ)
+    (h46 : z 4 < z 6) (h65 : z 6 ≤ z 5) :
+    SaturationLower46Orders (fun i j => z i < z j) ↔
+      (z 6 < z 5 ∧ (z 2 < z 0 ∨ z 2 < z 4 ∨ z 5 < z 0)) ∨
+      (z 6 = z 5 ∧ z 0 < z 5 ∧ (z 2 < z 0 ∨ z 2 < z 4)) := by
+  unfold SaturationLower46Orders
+  grind
+
+open Chamber234Cert in
+/-- Equivalent depth test for the 01-edge cover, split at the
+upper length cap. The metric and shape hypotheses are the same
+as in the ordinary saturation dispatcher. -/
+theorem Chamber29Remaining.saturationRayPoint_of_edge01_split (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (hl : 0 ≤ fourth0143LowerSlope N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h234 : N.DG4 < -N.b2)
+    (hdepth : let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+      let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+      let z := saturationRayDepth N e (-d+fourth0143UpperSlope N*e) C (scaledEdge N 0 1)
+      (z 6 < z 5 ∧ (z 2 < z 0 ∨ z 2 < z 4 ∨ z 5 < z 0)) ∨
+        (z 6 = z 5 ∧ z 0 < z 5 ∧ (z 2 < z 0 ∨ z 2 < z 4))) : ChamberSaturationRayPoint N := by
+  obtain ⟨h46,h65,_⟩ :=
+    saturationEdge01_order_of_metric N (h.saturationCovector_metric_domain N hc hs hp hf he) hl hp
+  exact h.saturationRayPoint_of_edge01 N hc hs hp hf hl he h234
+    ((saturationLower46Orders_iff_65_split _ h46 h65).2 hdepth)
+
+/-- The part of the edge-01 depth gap 20 supplied by the first
+two metric coordinates. The third contribution is nonnegative
+when P0 is at least D234. -/
+noncomputable def saturationEdge01Gap20Floor (N : NF29 x) (e : ℝ) : ℝ :=
+  let S := N.s+N.t-1
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let P := NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let W := -d+fourth0143UpperSlope N*e
+  S*(N.h0-N.h2)*(S*N.h0/fourth0143LowerSlope N-e*(p-N.t))+
+    (D-P)*(D-N.s+W*(p-N.t))
+
+/-- The weighted sum of the edge-01 depth gaps 20 and 24
+cancels the fifth-diagonal entry. -/
+noncomputable def saturationEdge01JointGap (N : NF29 x) (e : ℝ) : ℝ :=
+  let S := N.s+N.t-1
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let P := NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let W := -d+fourth0143UpperSlope N*e
+  S*(N.D234*N.h0-p*N.h2)*(S*N.h0/fourth0143LowerSlope N-e*(p-N.t))+
+    (N.D234*(D-S)+p*(S-P))*(D-N.s+W*(p-N.t))
+
+/-- The 05 gap at the upper length cap, where vertex 5 ties 6. -/
+noncomputable def saturationEdge01Gap05OnCap (N : NF29 x) (e : ℝ) : ℝ :=
+  let S := N.s+N.t-1
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let W := -d+fourth0143UpperSlope N*e
+  (-S*N.h0)*(S*N.h0/fourth0143LowerSlope N-e*(p-N.t))-D*(D-N.s+W*(p-N.t))
+
+/-- Shape-only tests for the joint 20/24 comparison throughout
+the metric region and the 05 comparison on the upper length cap. -/
+def SaturationEdge01Shape (N : NF29 x) : Prop :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+fourth0143UpperSlope N*F)
+  N.D234 ≤ p ∧
+    ((0 < saturationEdge01Gap20Floor N 0 ∧ 0 < saturationEdge01Gap20Floor N E) ∨
+      (0 < saturationEdge01JointGap N 0 ∧ 0 < saturationEdge01JointGap N E)) ∧
+    0 < saturationEdge01Gap05OnCap N 0 ∧ 0 < saturationEdge01Gap05OnCap N E
+
+open Chamber234Cert in
+/-- These endpoint tests cover the whole saturated metric
+region, including the upper length cap. -/
+theorem Chamber29Remaining.saturationRayPoint_of_edge01Shape (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (hl : 0 ≤ fourth0143LowerSlope N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h234 : N.DG4 < -N.b2) (hshape : SaturationEdge01Shape N) : ChamberSaturationRayPoint N := by
+  let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/
+    (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+  let z := saturationRayDepth N e (-d+fourth0143UpperSlope N*e) C (scaledEdge N 0 1)
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let r := fourth0143UpperSlope N
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+r*F)
+  let W := -d+r*e
+  let S := N.s+N.t-1
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let J := -e*(S*N.h0)+W*(D-N.s)+C*(p-N.t)
+  obtain ⟨hp2,hends,h05₀,h05E⟩ := hshape
+  change (0 < saturationEdge01Gap20Floor N 0 ∧ 0 < saturationEdge01Gap20Floor N E) ∨
+    (0 < saturationEdge01JointGap N 0 ∧ 0 < saturationEdge01JointGap N E) at hends
+  have hm := h.saturationCovector_metric_domain N hc hs hp hf he
+  have he0 : 0 ≤ e := hm.1
+  have hcap := hm.2.2.2.2.1
+  change K*e < F*(-W) at hcap
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20)))
+    (fourth0143_P0_pos N h.1.2.1)
+  have hF : 0 < F := sub_pos.mpr
+    ((mul_neg_of_pos_of_neg N.ht N.ha0).trans (mul_pos N.hs h.1.2.1))
+  have hr := hl.trans_lt (fourth0143_lowerSlope_lt_upperSlope N hf)
+  have heE : e < E := by
+    apply (lt_div_iff₀ (add_pos hK (mul_pos hr hF))).2
+    dsimp only [W] at hcap
+    nlinarith only [hcap]
+  have interpolate {f : ℝ → ℝ} (h0 : 0 < f 0) (hE : 0 < f E)
+      (haff : E*f e = (E-e)*f 0+e*f E) : 0 < f e := by
+    apply pos_of_mul_pos_right _ (he0.trans heE.le)
+    rw [haff]
+    exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr heE) h0) (mul_nonneg he0 hE.le)
+  have h5 : z 5-z 6 = S*J := by
+    norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp,S,D,p,J,W,r]
+  have hsplit : z 2 < z 0 ∨ z 2 < z 4 := by
+    rcases hends with ⟨h0,hE⟩ | ⟨h0,hE⟩
+    · have hfloor := interpolate h0 hE (by dsimp only [saturationEdge01Gap20Floor]; ring)
+      have hJ : 0 ≤ J := by
+        apply nonneg_of_mul_nonneg_right _ (sub_pos.mpr N.hst)
+        rw [← h5]
+        exact sub_nonneg.mpr (saturationEdge01_order_of_metric N hm hl hp).2.1
+      have heq : z 0-z 2 = saturationEdge01Gap20Floor N e+(p-N.D234)*J := by
+        norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
+          NF29.S_sp,S,D,p,J,W,r,saturationEdge01Gap20Floor]
+        ring
+      exact Or.inl (sub_pos.mp (heq.symm ▸ add_pos_of_pos_of_nonneg hfloor
+        (mul_nonneg (sub_nonneg.mpr hp2) hJ)))
+    · have hfloor := interpolate h0 hE (by dsimp only [saturationEdge01JointGap]; ring)
+      have heq : N.D234*(z 0-z 2)+(p-N.D234)*(z 4-z 2) =
+          saturationEdge01JointGap N e := by
+        norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
+          NF29.S_sp,S,D,p,W,r,saturationEdge01JointGap]
+        ring
+      by_contra! hh
+      have hnon := add_nonpos (mul_nonpos_of_nonneg_of_nonpos N.d234.le (sub_nonpos.mpr hh.1))
+        (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hp2) (sub_nonpos.mpr hh.2))
+      exact (not_lt_of_ge (heq ▸ hnon)) hfloor
+  apply h.saturationRayPoint_of_edge01_split N hc hs hp hf hl he h234
+  rcases lt_or_eq_of_le (saturationEdge01_order_of_metric N hm hl hp).2.1 with h65 | h65
+  · exact Or.inl ⟨h65,hsplit.elim Or.inl (fun h => Or.inr (Or.inl h))⟩
+  · refine Or.inr ⟨h65,?_,hsplit⟩
+    have hJ0 : J = 0 := by
+      have hSJ : S*J = 0 := h5.symm.trans (sub_eq_zero.mpr h65.symm)
+      exact (mul_eq_zero.mp hSJ).resolve_left (sub_pos.mpr N.hst).ne'
+    have hgap05 := interpolate h05₀ h05E (by dsimp only [saturationEdge01Gap05OnCap]; ring)
+    have heq05 : z 5-z 0 = saturationEdge01Gap05OnCap N e+(S-p)*J := by
+      norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
+        NF29.S_sp,S,D,p,J,W,r,saturationEdge01Gap05OnCap]
+      ring
+    rw [hJ0,mul_zero,add_zero] at heq05
+    exact sub_pos.mp (heq05.symm ▸ hgap05)
+
 /-- The finite test for either rim is equivalent to the pointwise
 guard in the active Type 29 residue. -/
 theorem chamberSaturationRayPoint_iff_affine (N : NF29 x) :
