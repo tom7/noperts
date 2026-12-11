@@ -1,8 +1,12 @@
-import Minimality.SignPatternLeaf
-import Minimality.TailLamPos
-import Minimality.LamZeroRows
-import Minimality.PStarPivot36
-import Minimality.HeadRowsC0234
+module
+
+public import Minimality.SignPatternLeaf
+public import Minimality.TailLamPos
+public import Minimality.LamZeroRows
+public import Minimality.PStarPivot36
+public import Minimality.HeadRowsC0234
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

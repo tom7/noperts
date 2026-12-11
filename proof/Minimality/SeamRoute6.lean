@@ -1,9 +1,13 @@
-import Minimality.SeamRoute5
-import Minimality.SeamView53Lits
-import Minimality.SeamStarB
-import Minimality.SeamF3B
-import Minimality.SeamRowC05264V
-import Minimality.SeamRowC12346
+module
+
+public import Minimality.SeamRoute5
+public import Minimality.SeamView53Lits
+public import Minimality.SeamStarB
+public import Minimality.SeamF3B
+public import Minimality.SeamRowC05264V
+public import Minimality.SeamRowC12346
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false

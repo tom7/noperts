@@ -1,6 +1,10 @@
-import Minimality.SignPatternLeaf
-import Minimality.TailRowsES
-import Minimality.TailRowsB
+module
+
+public import Minimality.SignPatternLeaf
+public import Minimality.TailRowsES
+public import Minimality.TailRowsB
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

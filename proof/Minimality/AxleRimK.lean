@@ -1,5 +1,9 @@
-import Minimality.TailEVT
-import Minimality.CornerFrame
+module
+
+public import Minimality.TailEVT
+public import Minimality.CornerFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

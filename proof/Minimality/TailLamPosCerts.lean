@@ -1,6 +1,10 @@
-import Minimality.TailLamPos
-import Minimality.Type24TailCerts
-import Minimality.ResidueRows
+module
+
+public import Minimality.TailLamPos
+public import Minimality.Type24TailCerts
+public import Minimality.ResidueRows
+
+@[expose] public section
 
 /-!
 # Tail `Lam > 0`, Cell A: Certificates `S_A1` and `S_A3` (`TailLamPosCerts.lean`, HT159)

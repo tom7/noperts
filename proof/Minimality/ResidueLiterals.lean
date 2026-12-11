@@ -1,4 +1,8 @@
-import Minimality.ChordVolume
+module
+
+public import Minimality.ChordVolume
+
+@[expose] public section
 
 /-!
 # HT130: Shape Literals of `depthZ40'` in Coordinates

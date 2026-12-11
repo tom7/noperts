@@ -1,6 +1,10 @@
-import Minimality.SliceAffine
-import Minimality.AdjAnchor
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Minimality.SliceAffine
+public import Minimality.AdjAnchor
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-!
 # Slice-Vertex Lemma (Support ≤ 3) and Carbon A197 Identities
@@ -40,7 +44,7 @@ open Minimality.SliceAffine
 with `∃ i ∈ S, 0 < nu i`, and `(BOUNDED)` holds, then `nu` is a strict convex combination
 of two nonnegative vectors `nu₁, nu₂` on the same slice `∑ nu_k • (V_k *ᵥ c)` each supported
 on a strictly smaller subset of `S`. -/
-private lemma slice_support_step {n : ℕ} (V : Fin n → Matrix (Fin 3) (Fin 3) ℝ)
+lemma slice_support_step {n : ℕ} (V : Fin n → Matrix (Fin 3) (Fin 3) ℝ)
     (c : Fin 3 → ℝ)
     (hbdd : ∀ nu : Fin n → ℝ, (∀ i, 0 ≤ nu i) →
       (∑ i, nu i • (V i *ᵥ c) = 0) → ∀ i, nu i = 0)
@@ -236,7 +240,7 @@ private lemma slice_support_step {n : ℕ} (V : Fin n → Matrix (Fin 3) (Fin 3)
       field_simp [ne_of_gt hden_pos]
       ring
 
-private theorem slice_vertex_aux {n : ℕ} (V : Fin n → Matrix (Fin 3) (Fin 3) ℝ)
+theorem slice_vertex_aux {n : ℕ} (V : Fin n → Matrix (Fin 3) (Fin 3) ℝ)
     (c : Fin 3 → ℝ)
     (hbdd : ∀ nu : Fin n → ℝ, (∀ i, 0 ≤ nu i) →
       (∑ i, nu i • (V i *ᵥ c) = 0) → ∀ i, nu i = 0)
@@ -401,23 +405,23 @@ section FrameA197
 
 variable (a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ : ℝ)
 
-private def vx0 : Fin 3 → ℝ := ![1, 0, 0]
-private def vx2 : Fin 3 → ℝ := ![0, 1, 0]
-private def vx6 : Fin 3 → ℝ := ![0, 0, 1]
-private def vc : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
-private def vx4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
-private def vx5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
+def vx0 : Fin 3 → ℝ := ![1, 0, 0]
+def vx2 : Fin 3 → ℝ := ![0, 1, 0]
+def vx6 : Fin 3 → ℝ := ![0, 0, 1]
+def vc : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
+def vx4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
+def vx5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
 
-private def ve52 : Fin 3 → ℝ := vx2 - vx5 a₅ b₅ c₅
-private def ve26 : Fin 3 → ℝ := vx6 - vx2
-private def ve64 : Fin 3 → ℝ := vx4 a₄ b₄ c₄ - vx6
-private def ve40 : Fin 3 → ℝ := vx0 - vx4 a₄ b₄ c₄
+def ve52 : Fin 3 → ℝ := vx2 - vx5 a₅ b₅ c₅
+def ve26 : Fin 3 → ℝ := vx6 - vx2
+def ve64 : Fin 3 → ℝ := vx4 a₄ b₄ c₄ - vx6
+def ve40 : Fin 3 → ℝ := vx0 - vx4 a₄ b₄ c₄
 
-private def vn52 : Fin 3 → ℝ := cross3 (ve52 a₅ b₅ c₅) (vc a₃ b₃ c₃)
-private def vn64 : Fin 3 → ℝ := cross3 (ve64 a₄ b₄ c₄) (vc a₃ b₃ c₃)
-private def vn40 : Fin 3 → ℝ := cross3 (ve40 a₄ b₄ c₄) (vc a₃ b₃ c₃)
+def vn52 : Fin 3 → ℝ := cross3 (ve52 a₅ b₅ c₅) (vc a₃ b₃ c₃)
+def vn64 : Fin 3 → ℝ := cross3 (ve64 a₄ b₄ c₄) (vc a₃ b₃ c₃)
+def vn40 : Fin 3 → ℝ := cross3 (ve40 a₄ b₄ c₄) (vc a₃ b₃ c₃)
 
-private def vz (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
+def vz (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
   x ⬝ᵥ (G *ᵥ vc a₃ b₃ c₃)
 
 /-- `(A197 DEL-64-C2)`:

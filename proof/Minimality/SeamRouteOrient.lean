@@ -1,5 +1,9 @@
-import Minimality.SeamRouteFrame
-import Minimality.Type24A1Tie
+module
+
+public import Minimality.SeamRouteFrame
+public import Minimality.Type24A1Tie
+
+@[expose] public section
 
 set_option autoImplicit false
 

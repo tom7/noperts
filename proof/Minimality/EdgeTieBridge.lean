@@ -1,4 +1,8 @@
-import Minimality.EdgeTiltBD
+module
+
+public import Minimality.EdgeTiltBD
+
+@[expose] public section
 
 open scoped RealInnerProductSpace Topology
 open Finset Filter MeasureTheory

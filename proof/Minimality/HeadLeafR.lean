@@ -1,9 +1,13 @@
-import Minimality.TailLam2Neg
-import Minimality.Type24Z0
-import Minimality.Type24Regions
-import Minimality.Type24TailCerts
-import Minimality.RDispatch24
-import Minimality.ResidueRows
+module
+
+public import Minimality.TailLam2Neg
+public import Minimality.Type24Z0
+public import Minimality.Type24Regions
+public import Minimality.Type24TailCerts
+public import Minimality.RDispatch24
+public import Minimality.ResidueRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

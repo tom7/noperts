@@ -1,7 +1,11 @@
-import Minimality.Farkas3D
-import Minimality.PlaneNormalSpin
-import Minimality.PointwiseCorner
-import Minimality.GLTLeaf
+module
+
+public import Minimality.Farkas3D
+public import Minimality.PlaneNormalSpin
+public import Minimality.PointwiseCorner
+public import Minimality.GLTLeaf
+
+@[expose] public section
 
 /-!
 # Stieltjes Adjugate Signs, A190 Identities, and Generic Cell-Certificate Leaf
@@ -59,9 +63,9 @@ theorem adjugate_entries_of_symm {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G
     try rw [hG21]
     ring
 
-private lemma z3 (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> simp
+lemma z3 (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> simp
 
-private lemma posDef_diag_pos {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : G.PosDef) (i : Fin 3) :
+lemma posDef_diag_pos {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : G.PosDef) (i : Fin 3) :
     0 < G i i := by
   have hq := hG.dotProduct_mulVec_pos (x := Pi.single i (1 : ℝ)) (by
     intro h
@@ -70,7 +74,7 @@ private lemma posDef_diag_pos {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : G.PosDef) (
   rcases z3 i with rfl | rfl | rfl <;>
     simpa [dotProduct, Matrix.mulVec, Fin.sum_univ_three] using hq
 
-private lemma posDef_symm {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : G.PosDef) : Gᵀ = G := by
+lemma posDef_symm {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : G.PosDef) : Gᵀ = G := by
   ext i j
   have hH := hG.isHermitian
   simpa [Matrix.conjTranspose_apply] using congrFun (congrFun hH i) j
@@ -151,18 +155,18 @@ section A190Identities
 
 variable (a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ : ℝ)
 
-private def ax2 : Fin 3 → ℝ := ![0, 1, 0]
-private def ax6 : Fin 3 → ℝ := ![0, 0, 1]
-private def ac : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
-private def ax4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
-private def ax5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
+def ax2 : Fin 3 → ℝ := ![0, 1, 0]
+def ax6 : Fin 3 → ℝ := ![0, 0, 1]
+def ac : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
+def ax4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
+def ax5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
 
-private def ae52 : Fin 3 → ℝ := ax2 - ax5 a₅ b₅ c₅
-private def ae64 : Fin 3 → ℝ := ax4 a₄ b₄ c₄ - ax6
-private def an52 : Fin 3 → ℝ := cross3 (ae52 a₅ b₅ c₅) (ac a₃ b₃ c₃)
-private def an64 : Fin 3 → ℝ := cross3 (ae64 a₄ b₄ c₄) (ac a₃ b₃ c₃)
+def ae52 : Fin 3 → ℝ := ax2 - ax5 a₅ b₅ c₅
+def ae64 : Fin 3 → ℝ := ax4 a₄ b₄ c₄ - ax6
+def an52 : Fin 3 → ℝ := cross3 (ae52 a₅ b₅ c₅) (ac a₃ b₃ c₃)
+def an64 : Fin 3 → ℝ := cross3 (ae64 a₄ b₄ c₄) (ac a₃ b₃ c₃)
 
-private def az (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
+def az (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
   x ⬝ᵥ (G *ᵥ ac a₃ b₃ c₃)
 
 /-- `B_{52}(G) = (e_{52}ᵀ G e_{52})(z_6 - z_2) + ((x_6 - x_2)ᵀ G e_{52})(z_5 - z_2)`. -/

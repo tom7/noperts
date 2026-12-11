@@ -1,6 +1,10 @@
-import Minimality.HeadRowsC
-import Minimality.HeadRowsB
-import Minimality.PStarPivot
+module
+
+public import Minimality.HeadRowsC
+public import Minimality.HeadRowsB
+public import Minimality.PStarPivot
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 3200000

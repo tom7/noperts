@@ -1,4 +1,8 @@
-import Minimality.MidG0
+module
+
+public import Minimality.MidG0
+
+@[expose] public section
 
 /-!
 # s181: the `g = 0` seam `z5 = z0` (scratch, not in the tree)

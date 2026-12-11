@@ -1,4 +1,8 @@
-import Minimality.AxleRimK
+module
+
+public import Minimality.AxleRimK
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Minimality.HeadRowsC0234
-import Minimality.HeadOB1Leaf
+module
+
+public import Minimality.HeadRowsC0234
+public import Minimality.HeadOB1Leaf
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000

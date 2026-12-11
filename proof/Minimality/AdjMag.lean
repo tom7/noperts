@@ -1,8 +1,12 @@
-import Minimality.Farkas3D
-import Minimality.PlaneNormalSpin
-import Minimality.PointwiseCorner
-import Minimality.CellCert
-import Minimality.LabelL1
+module
+
+public import Minimality.Farkas3D
+public import Minimality.PlaneNormalSpin
+public import Minimality.PointwiseCorner
+public import Minimality.CellCert
+public import Minimality.LabelL1
+
+@[expose] public section
 
 /-!
 # Carbon A193 Identities: Linear-Factor Structure of Adjugate-Lift Quadratics
@@ -72,29 +76,29 @@ section FrameL1
 
 variable (a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ : ℝ)
 
-private def ax0 : Fin 3 → ℝ := ![1, 0, 0]
-private def ax2 : Fin 3 → ℝ := ![0, 1, 0]
-private def ax6 : Fin 3 → ℝ := ![0, 0, 1]
-private def ac : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
-private def ax4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
-private def ax5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
+def ax0 : Fin 3 → ℝ := ![1, 0, 0]
+def ax2 : Fin 3 → ℝ := ![0, 1, 0]
+def ax6 : Fin 3 → ℝ := ![0, 0, 1]
+def ac : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
+def ax4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
+def ax5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
 
-private def ae52 : Fin 3 → ℝ := ax2 - ax5 a₅ b₅ c₅
-private def ae26 : Fin 3 → ℝ := ax6 - ax2
-private def ae64 : Fin 3 → ℝ := ax4 a₄ b₄ c₄ - ax6
-private def ae40 : Fin 3 → ℝ := ax0 - ax4 a₄ b₄ c₄
-private def ae05 : Fin 3 → ℝ := ax5 a₅ b₅ c₅ - ax0
+def ae52 : Fin 3 → ℝ := ax2 - ax5 a₅ b₅ c₅
+def ae26 : Fin 3 → ℝ := ax6 - ax2
+def ae64 : Fin 3 → ℝ := ax4 a₄ b₄ c₄ - ax6
+def ae40 : Fin 3 → ℝ := ax0 - ax4 a₄ b₄ c₄
+def ae05 : Fin 3 → ℝ := ax5 a₅ b₅ c₅ - ax0
 
-private def an52 : Fin 3 → ℝ := cross3 (ae52 a₅ b₅ c₅) (ac a₃ b₃ c₃)
-private def an26 : Fin 3 → ℝ := cross3 ae26 (ac a₃ b₃ c₃)
-private def an64 : Fin 3 → ℝ := cross3 (ae64 a₄ b₄ c₄) (ac a₃ b₃ c₃)
-private def an40 : Fin 3 → ℝ := cross3 (ae40 a₄ b₄ c₄) (ac a₃ b₃ c₃)
-private def an05 : Fin 3 → ℝ := cross3 (ae05 a₅ b₅ c₅) (ac a₃ b₃ c₃)
+def an52 : Fin 3 → ℝ := cross3 (ae52 a₅ b₅ c₅) (ac a₃ b₃ c₃)
+def an26 : Fin 3 → ℝ := cross3 ae26 (ac a₃ b₃ c₃)
+def an64 : Fin 3 → ℝ := cross3 (ae64 a₄ b₄ c₄) (ac a₃ b₃ c₃)
+def an40 : Fin 3 → ℝ := cross3 (ae40 a₄ b₄ c₄) (ac a₃ b₃ c₃)
+def an05 : Fin 3 → ℝ := cross3 (ae05 a₅ b₅ c₅) (ac a₃ b₃ c₃)
 
-private def az (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
+def az (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
   x ⬝ᵥ (G *ᵥ ac a₃ b₃ c₃)
 
-private def aN046 : Fin 3 → ℝ := cross3 (ae40 a₄ b₄ c₄) (ax0 - ax6)
+def aN046 : Fin 3 → ℝ := cross3 (ae40 a₄ b₄ c₄) (ax0 - ax6)
 
 /-- `|S₃(G)| = N₀₄₆ᵀ (adj G) n₄₀`. -/
 def absS3 (G : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
@@ -198,7 +202,7 @@ theorem a193_s1_mag {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
 
 /-! ### 3. Group 4 (Edge-05) Circuits `(PSI-G4-2)`, `(PSI-G4-1)`, `(PSI-G4-3)` and `S₅₆` -/
 
-private def adet2 (u v : Fin 3 → ℝ) : ℝ := u 1 * v 2 - u 2 * v 1
+def adet2 (u v : Fin 3 → ℝ) : ℝ := u 1 * v 2 - u 2 * v 1
 
 /-- `w₄₅ := det2_12 n₄₀ n₀₅ = (u₁ v₄ - u₄ v₁) / beta`. -/
 def lw45 : ℝ := adet2 (an40 a₃ b₃ c₃ a₄ b₄ c₄) (an05 a₃ b₃ c₃ a₅ b₅ c₅)

@@ -1,5 +1,9 @@
-import Minimality.SeamRowC05264T
-import Minimality.TailLam2Neg
+module
+
+public import Minimality.SeamRowC05264T
+public import Minimality.TailLam2Neg
+
+@[expose] public section
 
 /-!
 # Seam row C05264: `p < d` (incl. `p = d` and `p > d`) and `E04v6` for `t ≥ 1` (HT168)

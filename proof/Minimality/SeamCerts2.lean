@@ -1,4 +1,8 @@
-import Minimality.SeamView53
+module
+
+public import Minimality.SeamView53
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false

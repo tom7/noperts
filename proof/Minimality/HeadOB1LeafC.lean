@@ -1,4 +1,8 @@
-import Minimality.HeadOB1Leaf
+module
+
+public import Minimality.HeadOB1Leaf
+
+@[expose] public section
 
 set_option autoImplicit false
 

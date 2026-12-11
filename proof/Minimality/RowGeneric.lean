@@ -1,4 +1,8 @@
-import Minimality.HeadRowsC0234
+module
+
+public import Minimality.HeadRowsC0234
+
+@[expose] public section
 
 /-!
 # s296 prototype: one generic mechanism for conv-pair pool rows

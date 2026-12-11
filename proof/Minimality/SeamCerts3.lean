@@ -1,4 +1,8 @@
-import Minimality.SeamCerts2
+module
+
+public import Minimality.SeamCerts2
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false

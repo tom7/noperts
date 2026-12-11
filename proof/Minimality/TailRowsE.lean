@@ -1,5 +1,9 @@
-import Minimality.PStarPivot
-import Minimality.CornerEQCert
+module
+
+public import Minimality.PStarPivot
+public import Minimality.CornerEQCert
+
+@[expose] public section
 
 set_option autoImplicit false
 -- generated per-cell lemmas (hygiene off) hide hypothesis uses from the linter

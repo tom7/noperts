@@ -1,9 +1,13 @@
-import Minimality.Farkas3D
-import Minimality.PlaneNormalSpin
-import Minimality.PointwiseCorner
-import Minimality.CellCert
-import Minimality.LabelL1
-import Minimality.AdjMag
+module
+
+public import Minimality.Farkas3D
+public import Minimality.PlaneNormalSpin
+public import Minimality.PointwiseCorner
+public import Minimality.CellCert
+public import Minimality.LabelL1
+public import Minimality.AdjMag
+
+@[expose] public section
 
 /-!
 # Carbon A195 Identities: Optimal Anchor, `L₆₄` Trapezoid, `G4_2` Insertion, Gap 4 Positivity
@@ -42,7 +46,7 @@ theorem adj_anchor {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G)
   have hG10 : G 1 0 = G 0 1 := by simpa using congrFun (congrFun hG 0) 1
   have hG20 : G 2 0 = G 0 2 := by simpa using congrFun (congrFun hG 0) 2
   have hG21 : G 2 1 = G 1 2 := by simpa using congrFun (congrFun hG 1) 2
-  rw [cauchy_binet_3d hG u v w c]
+  rw [AdjMag.cauchy_binet_3d hG u v w c]
   simp only [dotProduct_fin3, Matrix.mulVec, cross3_apply_0, cross3_apply_1, cross3_apply_2]
   rw [hG10, hG20, hG21]
   ring
@@ -51,26 +55,26 @@ section FrameA195
 
 variable (a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ : ℝ)
 
-private def fx0 : Fin 3 → ℝ := ![1, 0, 0]
-private def fx2 : Fin 3 → ℝ := ![0, 1, 0]
-private def fx6 : Fin 3 → ℝ := ![0, 0, 1]
-private def fc : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
-private def fx4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
-private def fx5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
+def fx0 : Fin 3 → ℝ := ![1, 0, 0]
+def fx2 : Fin 3 → ℝ := ![0, 1, 0]
+def fx6 : Fin 3 → ℝ := ![0, 0, 1]
+def fc : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
+def fx4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
+def fx5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
 
-private def fe52 : Fin 3 → ℝ := fx2 - fx5 a₅ b₅ c₅
-private def fe26 : Fin 3 → ℝ := fx6 - fx2
-private def fe64 : Fin 3 → ℝ := fx4 a₄ b₄ c₄ - fx6
-private def fe40 : Fin 3 → ℝ := fx0 - fx4 a₄ b₄ c₄
-private def fe05 : Fin 3 → ℝ := fx5 a₅ b₅ c₅ - fx0
+def fe52 : Fin 3 → ℝ := fx2 - fx5 a₅ b₅ c₅
+def fe26 : Fin 3 → ℝ := fx6 - fx2
+def fe64 : Fin 3 → ℝ := fx4 a₄ b₄ c₄ - fx6
+def fe40 : Fin 3 → ℝ := fx0 - fx4 a₄ b₄ c₄
+def fe05 : Fin 3 → ℝ := fx5 a₅ b₅ c₅ - fx0
 
-private def fn52 : Fin 3 → ℝ := cross3 (fe52 a₅ b₅ c₅) (fc a₃ b₃ c₃)
-private def fn26 : Fin 3 → ℝ := cross3 fe26 (fc a₃ b₃ c₃)
-private def fn64 : Fin 3 → ℝ := cross3 (fe64 a₄ b₄ c₄) (fc a₃ b₃ c₃)
-private def fn40 : Fin 3 → ℝ := cross3 (fe40 a₄ b₄ c₄) (fc a₃ b₃ c₃)
-private def fn05 : Fin 3 → ℝ := cross3 (fe05 a₅ b₅ c₅) (fc a₃ b₃ c₃)
+def fn52 : Fin 3 → ℝ := cross3 (fe52 a₅ b₅ c₅) (fc a₃ b₃ c₃)
+def fn26 : Fin 3 → ℝ := cross3 fe26 (fc a₃ b₃ c₃)
+def fn64 : Fin 3 → ℝ := cross3 (fe64 a₄ b₄ c₄) (fc a₃ b₃ c₃)
+def fn40 : Fin 3 → ℝ := cross3 (fe40 a₄ b₄ c₄) (fc a₃ b₃ c₃)
+def fn05 : Fin 3 → ℝ := cross3 (fe05 a₅ b₅ c₅) (fc a₃ b₃ c₃)
 
-private def fz (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
+def fz (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
   x ⬝ᵥ (G *ᵥ fc a₃ b₃ c₃)
 
 /-- `B₆₄(G) := (e₆₄ × e₂₆)ᵀ (adj G) n₆₄`. -/
@@ -140,7 +144,7 @@ theorem a195_b64_cb {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
   · simp only [q13, fn64, fe64, fc, fx4, fx6, dotProduct_fin3, Pi.sub_apply,
       cross3_apply_1, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     ring
-  · have hcb := cauchy_binet_3d hG (fe64 a₄ b₄ c₄) (fe64 a₄ b₄ c₄) fe26 (fc a₃ b₃ c₃)
+  · have hcb := AdjMag.cauchy_binet_3d hG (fe64 a₄ b₄ c₄) (fe64 a₄ b₄ c₄) fe26 (fc a₃ b₃ c₃)
     have hB : fB64 a₃ b₃ c₃ a₄ b₄ c₄ G =
         cross3 (fe64 a₄ b₄ c₄) fe26 ⬝ᵥ
           (G.adjugate *ᵥ cross3 (fe64 a₄ b₄ c₄) (fc a₃ b₃ c₃)) := rfl
@@ -165,7 +169,7 @@ theorem a195_del_g4_det (w_C3 w_G4_2 w_C4 : Fin 3 → ℝ) :
     dotProduct_fin3, Pi.neg_apply, Pi.sub_apply]
   ring
 
-private lemma cross3_cross3_right (a b x : Fin 3 → ℝ) :
+lemma cross3_cross3_right (a b x : Fin 3 → ℝ) :
     cross3 (cross3 a x) (cross3 b x) = (Farkas3D.det3 a b x) • x := by
   ext k
   have hk : k = 0 ∨ k = 1 ∨ k = 2 := by fin_cases k <;> simp
@@ -174,7 +178,7 @@ private lemma cross3_cross3_right (a b x : Fin 3 → ℝ) :
       cross3_apply_0, cross3_apply_1, cross3_apply_2] <;>
     ring
 
-private lemma cross3_G_symm {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G)
+lemma cross3_G_symm {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G)
     (u v : Fin 3 → ℝ) :
     cross3 (G *ᵥ u) (G *ᵥ v) = G.adjugate *ᵥ cross3 u v := by
   have hG10 : G 1 0 = G 0 1 := by simpa using congrFun (congrFun hG 0) 1
@@ -189,7 +193,7 @@ private lemma cross3_G_symm {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G)
     rw [hG10, hG20, hG21] <;>
     ring
 
-private lemma det3_fn52_fn05 (x : Fin 3 → ℝ) :
+lemma det3_fn52_fn05 (x : Fin 3 → ℝ) :
     a₃ * Farkas3D.det3 (fn52 a₃ b₃ c₃ a₅ b₅ c₅) (fn05 a₃ b₃ c₃ a₅ b₅ c₅) x =
       -(lv1 a₃ b₃ c₃ a₅ b₅ c₅ * (fc a₃ b₃ c₃ ⬝ᵥ x)) := by
   have hlv1 : lv1 a₃ b₃ c₃ a₅ b₅ c₅ =
@@ -201,7 +205,7 @@ private lemma det3_fn52_fn05 (x : Fin 3 → ℝ) :
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
-private lemma det3_fn64_fn05 (x : Fin 3 → ℝ) :
+lemma det3_fn64_fn05 (x : Fin 3 → ℝ) :
     a₃ * Farkas3D.det3 (fn64 a₃ b₃ c₃ a₄ b₄ c₄) (fn05 a₃ b₃ c₃ a₅ b₅ c₅) x =
       lv4 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ * (fc a₃ b₃ c₃ ⬝ᵥ x) := by
   have hlv4 : lv4 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ =

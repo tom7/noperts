@@ -1,6 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # PhiBShort: Short Certificate of `Φ_b` & `23`/`36` Complementarity (Carbon A185 + A186 Addendum)

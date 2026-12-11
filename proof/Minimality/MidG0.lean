@@ -1,5 +1,9 @@
-import Minimality.MidTwoView
-import Minimality.Type24ViewGen
+module
+
+public import Minimality.MidTwoView
+public import Minimality.Type24ViewGen
+
+@[expose] public section
 
 /-!
 # s174: the `g = 0` middle piece below `z0` (scratch, not in the tree)

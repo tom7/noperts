@@ -1,8 +1,12 @@
-import Mathlib
-import Minimality.HiddenApexOB1
-import MinimalityExtra.RupertStable
-import Minimality.ThinCases
-import Pipeline.Similarity
+module
+
+public import Mathlib
+public import Minimality.HiddenApexOB1
+public import MinimalityExtra.RupertStable
+public import Minimality.ThinCases
+public import Pipeline.Similarity
+
+@[expose] public section
 
 /-! Euclidean Lemma HA (hidden apex) at an OB1 corner, from the Gram-algebra form in HiddenApexOB1. -/
 namespace CapKOB1

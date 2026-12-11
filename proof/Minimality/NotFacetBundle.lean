@@ -1,5 +1,9 @@
-import Minimality.K02General
-import Minimality.TailLam2Neg
+module
+
+public import Minimality.K02General
+public import Minimality.TailLam2Neg
+
+@[expose] public section
 
 set_option autoImplicit false
 

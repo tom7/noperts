@@ -1,5 +1,9 @@
-import Minimality.AxleRimK
-import Minimality.ResidueRows7
+module
+
+public import Minimality.AxleRimK
+public import Minimality.ResidueRows7
+
+@[expose] public section
 
 set_option autoImplicit false
 

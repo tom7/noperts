@@ -1,4 +1,8 @@
-import Minimality.SeamRoute
+module
+
+public import Minimality.SeamRoute
+
+@[expose] public section
 
 set_option autoImplicit false
 

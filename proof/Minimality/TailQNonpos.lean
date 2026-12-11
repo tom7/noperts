@@ -1,6 +1,10 @@
-import Minimality.Type24Z0
-import Minimality.ResidueRows
-import Minimality.Type24TailCerts
+module
+
+public import Minimality.Type24Z0
+public import Minimality.ResidueRows
+public import Minimality.Type24TailCerts
+
+@[expose] public section
 
 /-!
 # Tail `Q < 0` -> `FacetCellF` at Facet `346` (`TailQNonpos.lean`, HT161(c))

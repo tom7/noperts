@@ -1,6 +1,10 @@
-import Minimality.HeadRowsB
-import Minimality.NotFacetBundle
-import Minimality.RowDirs
+module
+
+public import Minimality.HeadRowsB
+public import Minimality.NotFacetBundle
+public import Minimality.RowDirs
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

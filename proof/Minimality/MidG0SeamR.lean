@@ -1,4 +1,8 @@
-import Minimality.MidG0Seam
+module
+
+public import Minimality.MidG0Seam
+
+@[expose] public section
 
 /-!
 # s186: the edge-06 view on `MidG0SeamR` (scratch, not in the tree)

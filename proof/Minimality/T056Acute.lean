@@ -1,5 +1,9 @@
-import Minimality.LexCell
-import Minimality.MidQuad2
+module
+
+public import Minimality.LexCell
+public import Minimality.MidQuad2
+
+@[expose] public section
 
 /-!
 # Middle piece triple tie `T056`, acute part (HT148)

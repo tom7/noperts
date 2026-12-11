@@ -1,5 +1,9 @@
-import Minimality.SeamRowK02
-import Minimality.TailFlipFacet
+module
+
+public import Minimality.SeamRowK02
+public import Minimality.TailFlipFacet
+
+@[expose] public section
 
 set_option linter.unusedSimpArgs false
 

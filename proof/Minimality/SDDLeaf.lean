@@ -1,5 +1,9 @@
-import Minimality.Stieltjes
-import Minimality.SignPatternLeaf
+module
+
+public import Minimality.Stieltjes
+public import Minimality.SignPatternLeaf
+
+@[expose] public section
 
 set_option autoImplicit false
 

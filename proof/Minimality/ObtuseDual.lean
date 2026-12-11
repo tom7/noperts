@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
 
 set_option autoImplicit false
 

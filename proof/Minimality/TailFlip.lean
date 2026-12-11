@@ -1,4 +1,8 @@
-import Minimality.ViewSOS
+module
+
+public import Minimality.ViewSOS
+
+@[expose] public section
 
 /-!
 # Tail `Lam < 0` Two-View Flip Certificate (`TailFlip.lean`, HT165)

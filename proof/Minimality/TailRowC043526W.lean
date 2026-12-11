@@ -1,5 +1,9 @@
-import Minimality.TailRowC043526
-import Minimality.WedgeClosure
+module
+
+public import Minimality.TailRowC043526
+public import Minimality.WedgeClosure
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000

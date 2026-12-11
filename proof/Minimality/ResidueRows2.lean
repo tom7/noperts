@@ -1,4 +1,8 @@
-import Minimality.ResidueRows
+module
+
+public import Minimality.ResidueRows
+
+@[expose] public section
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 open scoped RealInnerProductSpace

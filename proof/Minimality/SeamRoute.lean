@@ -1,5 +1,9 @@
-import Minimality.SeamInstances
-import Minimality.SeamView53
+module
+
+public import Minimality.SeamInstances
+public import Minimality.SeamView53
+
+@[expose] public section
 
 set_option autoImplicit false
 

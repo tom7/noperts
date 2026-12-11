@@ -1,4 +1,8 @@
-import Minimality.ResidueRows
+module
+
+public import Minimality.ResidueRows
+
+@[expose] public section
 
 /-!
 # s185 frame side: crossing / span relations modulo `h = Y0 - Y6` and the projected

@@ -1,7 +1,11 @@
-import Minimality.PlaneNormalSpin
-import Minimality.PointwiseCorner
-import Minimality.AdjMag
-import Mathlib.Data.Fin.Basic
+module
+
+public import Minimality.PlaneNormalSpin
+public import Minimality.PointwiseCorner
+public import Minimality.AdjMag
+public import Mathlib.Data.Fin.Basic
+
+@[expose] public section
 
 /-!
 # Slice Affinity of Newell Functionals, PD Bonus, and Slice Forms (Carbon A196)
@@ -36,18 +40,18 @@ open Minimality.AdjMag
 
 /-! ### 1. `(SLICE-AFFINE, 3-circuit label)` -/
 
-private lemma alphaT_smul {k : ℕ} (a : ℝ) (G : Matrix (Fin 3) (Fin 3) ℝ)
+lemma alphaT_smul {k : ℕ} (a : ℝ) (G : Matrix (Fin 3) (Fin 3) ℝ)
     (lam : Fin k → ℝ) (y d : Fin k → Fin 3 → ℝ) :
     alphaT (a • G) lam y d = a * alphaT G lam y d := by
   simp only [alphaT, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, Finset.mul_sum]
   refine Finset.sum_congr rfl (fun i _ => by ring)
 
-private lemma alphaT_add {k : ℕ} (G G' : Matrix (Fin 3) (Fin 3) ℝ)
+lemma alphaT_add {k : ℕ} (G G' : Matrix (Fin 3) (Fin 3) ℝ)
     (lam : Fin k → ℝ) (y d : Fin k → Fin 3 → ℝ) :
     alphaT (G + G') lam y d = alphaT G lam y d + alphaT G' lam y d := by
   simp only [alphaT, Matrix.add_mulVec, dotProduct_add, mul_add, Finset.sum_add_distrib]
 
-private lemma alphaT_sum {ι : Type*} (s : Finset ι) {k : ℕ}
+lemma alphaT_sum {ι : Type*} (s : Finset ι) {k : ℕ}
     (mu : ι → ℝ) (G : ι → Matrix (Fin 3) (Fin 3) ℝ)
     (lam : Fin k → ℝ) (y d : Fin k → Fin 3 → ℝ) :
     alphaT (∑ i ∈ s, mu i • G i) lam y d = ∑ i ∈ s, mu i * alphaT (G i) lam y d := by
@@ -57,13 +61,13 @@ private lemma alphaT_sum {ι : Type*} (s : Finset ι) {k : ℕ}
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha, alphaT_add, alphaT_smul, ih]
 
-private lemma deltaT_eq_of_mulVec_eq {k : ℕ} {G : Matrix (Fin 3) (Fin 3) ℝ}
+lemma deltaT_eq_of_mulVec_eq {k : ℕ} {G : Matrix (Fin 3) (Fin 3) ℝ}
     {c l : Fin 3 → ℝ} (hGc : G *ᵥ c = l)
     (lam : Fin k → ℝ) (y d : Fin k → Fin 3 → ℝ) :
     deltaT G c lam y d = ∑ i : Fin k, (lam i * (y i ⬝ᵥ l)) • d i := by
   simp only [deltaT, hGc]
 
-private lemma det3_torqueVec_eq (c d1 d2 d3 : Fin 3 → ℝ) (a1 a2 a3 : ℝ) :
+lemma det3_torqueVec_eq (c d1 d2 d3 : Fin 3 → ℝ) (a1 a2 a3 : ℝ) :
     Farkas3D.det3 (a1 • c - d1) (a2 • c - d2) (a3 • c - d3) =
       a1 * Farkas3D.det3 c d2 d3 +
       a2 * Farkas3D.det3 d1 c d3 +
@@ -129,7 +133,7 @@ theorem slice_affine_3circuit {k1 k2 k3 kT : ℕ}
 def mgonNewell (m : ℕ) [NeZero m] (w : Fin m → Fin 3 → ℝ) : Fin 3 → ℝ :=
   ∑ k : Fin m, cross3 (w k) (w (k + 1))
 
-private lemma mgonNewell_dot_wT (m : ℕ) [NeZero m] (w : Fin m → Fin 3 → ℝ)
+lemma mgonNewell_dot_wT (m : ℕ) [NeZero m] (w : Fin m → Fin 3 → ℝ)
     (wT : Fin 3 → ℝ) :
     mgonNewell m w ⬝ᵥ wT = ∑ k : Fin m, Farkas3D.det3 (w k) (w (k + 1)) wT := by
   simp only [mgonNewell, sum_dotProduct]
@@ -384,19 +388,19 @@ section SliceForms
 
 variable (a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ : ℝ)
 
-private def sx0 : Fin 3 → ℝ := ![1, 0, 0]
-private def sx2 : Fin 3 → ℝ := ![0, 1, 0]
-private def sx6 : Fin 3 → ℝ := ![0, 0, 1]
-private def sc : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
-private def sx4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
-private def sx5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
+def sx0 : Fin 3 → ℝ := ![1, 0, 0]
+def sx2 : Fin 3 → ℝ := ![0, 1, 0]
+def sx6 : Fin 3 → ℝ := ![0, 0, 1]
+def sc : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
+def sx4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
+def sx5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
 
-private def se52 : Fin 3 → ℝ := sx2 - sx5 a₅ b₅ c₅
-private def se64 : Fin 3 → ℝ := sx4 a₄ b₄ c₄ - sx6
-private def se40 : Fin 3 → ℝ := sx0 - sx4 a₄ b₄ c₄
-private def sn52 : Fin 3 → ℝ := cross3 (se52 a₅ b₅ c₅) (sc a₃ b₃ c₃)
+def se52 : Fin 3 → ℝ := sx2 - sx5 a₅ b₅ c₅
+def se64 : Fin 3 → ℝ := sx4 a₄ b₄ c₄ - sx6
+def se40 : Fin 3 → ℝ := sx0 - sx4 a₄ b₄ c₄
+def sn52 : Fin 3 → ℝ := cross3 (se52 a₅ b₅ c₅) (sc a₃ b₃ c₃)
 
-private def sz (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
+def sz (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
   x ⬝ᵥ (G *ᵥ sc a₃ b₃ c₃)
 
 /-- `B₅₂(G)` (`PointwiseCorner.B52`) equals `(z₆ - z₂) q₅₂ + (z₅ - z₂) m₅₂` (constant `+1`). -/

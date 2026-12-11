@@ -1,5 +1,9 @@
-import Minimality.LexCell
-import Minimality.MidQuad2
+module
+
+public import Minimality.LexCell
+public import Minimality.MidQuad2
+
+@[expose] public section
 
 /-!
 # Middle piece triple tie `T056`, obtuse part (`T056Obtuse.lean`, HT153)
@@ -20,30 +24,30 @@ namespace Minimality.T056Obtuse
 open scoped RealInnerProductSpace Topology
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.T24.SAT Minimality.LexCell
 
-private def c0432 : ZMod 4 → Fin 7 := ![0, 4, 3, 2]
-private def c04321 : ZMod 5 → Fin 7 := ![0, 4, 3, 2, 1]
-private def c253 : ZMod 3 → Fin 7 := ![2, 5, 3]
-private def c0234 : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
+def c0432 : ZMod 4 → Fin 7 := ![0, 4, 3, 2]
+def c04321 : ZMod 5 → Fin 7 := ![0, 4, 3, 2, 1]
+def c253 : ZMod 3 → Fin 7 := ![2, 5, 3]
+def c0234 : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
 
-private lemma inj_c0432 : Function.Injective c0432 := by
+lemma inj_c0432 : Function.Injective c0432 := by
   intro i j h
   have hZ : ∀ z : ZMod 4, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 := by decide
   rcases hZ i with rfl | rfl | rfl | rfl <;> rcases hZ j with rfl | rfl | rfl | rfl <;>
     simp_all [c0432]
 
-private lemma inj_c04321 : Function.Injective c04321 := by
+lemma inj_c04321 : Function.Injective c04321 := by
   intro i j h
   have hZ : ∀ z : ZMod 5, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 ∨ z = 4 := by decide
   rcases hZ i with rfl | rfl | rfl | rfl | rfl <;> rcases hZ j with rfl | rfl | rfl | rfl | rfl <;>
     simp_all [c04321]
 
-private lemma inj_c253 : Function.Injective c253 := by
+lemma inj_c253 : Function.Injective c253 := by
   intro i j h
   have hZ : ∀ z : ZMod 3, z = 0 ∨ z = 1 ∨ z = 2 := by decide
   rcases hZ i with rfl | rfl | rfl <;> rcases hZ j with rfl | rfl | rfl <;>
     simp_all [c253]
 
-private lemma inj_c0234 : Function.Injective c0234 := by
+lemma inj_c0234 : Function.Injective c0234 := by
   intro i j h
   have hZ : ∀ z : ZMod 4, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 := by decide
   rcases hZ i with rfl | rfl | rfl | rfl <;> rcases hZ j with rfl | rfl | rfl | rfl <;>
@@ -173,7 +177,7 @@ theorem isRupert_T056_view56m {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-! ## Identities E1, E2, E3 for `b* = x 6 - P` -/
 
-private lemma bStar_E1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+lemma bStar_E1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {al2 be2 : ℝ} {P : ℝ³}
     (hP1 : P = x 0 + al2 • (x 5 - x 0) + be2 • (x 6 - x 0)) (f : Fin 9) :
     ⟪F.N f, x 6 - P⟫ = (1 - be2) * (F.f f (x 6) - F.f f (x 0)) - al2 * (F.f f (x 5) - F.f f (x 0)) := by
@@ -181,7 +185,7 @@ private lemma bStar_E1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     rw [hP1]; module
   rw [hsub, inner_sub_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
 
-private lemma bStar_E2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+lemma bStar_E2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {ga2 : ℝ} {P : ℝ³}
     (hP2 : P = x 2 - ga2 • (x 3 - x 2)) (f : Fin 9) :
     ⟪F.N f, x 6 - P⟫ = (F.f f (x 6) - F.f f (x 2)) + ga2 * ⟪F.N f, x 3 - x 2⟫ := by
@@ -189,7 +193,7 @@ private lemma bStar_E2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     rw [hP2]; module
   rw [hsub, inner_add_right, real_inner_smul_right, F.inner_sub]
 
-private lemma bStar_E3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+lemma bStar_E3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {ga2 : ℝ} {P : ℝ³}
     (hP2 : P = x 2 - ga2 • (x 3 - x 2)) (f : Fin 9) :
     ⟪F.N f, x 6 - P⟫ = (F.f f (x 6) - F.f f (x 3)) + (ga2 + 1) * ⟪F.N f, x 3 - x 2⟫ := by
@@ -197,7 +201,7 @@ private lemma bStar_E3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     rw [hP2]; module
   rw [hsub, inner_add_right, real_inner_smul_right, F.inner_sub]
 
-private lemma bStar_common_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+lemma bStar_common_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {al2 be2 ga2 : ℝ} {P : ℝ³}
     (hal2 : 0 < al2) (hga2_neg : ga2 < 0) (hga2_gt : -1 < ga2)
     (hP1 : P = x 0 + al2 • (x 5 - x 0) + be2 • (x 6 - x 0))
@@ -222,7 +226,7 @@ private lemma bStar_common_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · rw [bStar_E2 F hP2 7, F.zero 7 2 (by decide), F.zero 7 6 (by decide), huH, mul_zero,
       sub_self, add_zero]
 
-private lemma bStar_H_e5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+lemma bStar_H_e5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {al2 be2 ga2 : ℝ} {P : ℝ³}
     (hal2 : 0 < al2)
     (hP1 : P = x 0 + al2 • (x 5 - x 0) + be2 • (x 6 - x 0))

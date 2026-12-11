@@ -1,4 +1,8 @@
-import Minimality.SeamInstances
+module
+
+public import Minimality.SeamInstances
+
+@[expose] public section
 
 open scoped RealInnerProductSpace Topology
 open Finset Filter MeasureTheory

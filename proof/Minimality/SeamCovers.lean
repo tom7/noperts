@@ -1,4 +1,8 @@
-import Minimality.EdgeTieBridge
+module
+
+public import Minimality.EdgeTieBridge
+
+@[expose] public section
 
 open scoped RealInnerProductSpace
 open Finset

@@ -1,4 +1,8 @@
-import Minimality.MidG0SeamT1H
+module
+
+public import Minimality.MidG0SeamT1H
+
+@[expose] public section
 
 set_option autoImplicit false
 

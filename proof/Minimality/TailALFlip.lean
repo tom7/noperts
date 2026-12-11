@@ -1,6 +1,10 @@
-import Minimality.PStarPivot
-import Minimality.TailRow12346
-import Minimality.ViewSOS
+module
+
+public import Minimality.PStarPivot
+public import Minimality.TailRow12346
+public import Minimality.ViewSOS
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 1600000

@@ -1,4 +1,8 @@
-import Minimality.PStarPivot
+module
+
+public import Minimality.PStarPivot
+
+@[expose] public section
 
 /-!
 # Head `K06` Fact (`HeadK06.lean`, HT162)
@@ -19,30 +23,30 @@ open scoped Topology Matrix
 open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows
   Minimality.PStarPivot
 
-private lemma det3_add_smul (u v w dv : Fin 3 → ℝ) (t : ℝ) :
+lemma det3_add_smul (u v w dv : Fin 3 → ℝ) (t : ℝ) :
     (Matrix.of ![u, v, w + t • dv]).det =
       (Matrix.of ![u, v, w]).det + t * (Matrix.of ![u, v, dv]).det := by
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   ring
 
-private lemma two_mul_abs_add_one_pos (x : ℝ) : 0 < 2 * (|x| + 1) := by positivity
+lemma two_mul_abs_add_one_pos (x : ℝ) : 0 < 2 * (|x| + 1) := by positivity
 
-private lemma two_mul_norm_add_one_pos (x : Fin 3 → ℝ) : 0 < 2 * (‖x‖ + 1) := by positivity
+lemma two_mul_norm_add_one_pos (x : Fin 3 → ℝ) : 0 < 2 * (‖x‖ + 1) := by positivity
 
-private lemma pos_add_mul_gt_zero {m x δ : ℝ} (hm : 0 < m) (hδ : 0 ≤ δ) (hb : δ * |x| ≤ m / 2) :
+lemma pos_add_mul_gt_zero {m x δ : ℝ} (hm : 0 < m) (hδ : 0 ≤ δ) (hb : δ * |x| ≤ m / 2) :
     0 < m + δ * x := by
   have h1 : -|x| ≤ x := neg_abs_le x
   have h2 : -(δ * |x|) ≤ δ * x := by nlinarith
   linarith
 
-private lemma exists_eps_min {m d0 d1 : ℝ} (hm : 0 < m) :
+lemma exists_eps_min {m d0 d1 : ℝ} (hm : 0 < m) :
     ∃ ε₁ : ℝ, 0 < ε₁ ∧ ε₁ ≤ m / (2 * (|d0| + 1)) ∧ ε₁ ≤ m / (2 * (|d1| + 1)) :=
   ⟨min (m / (2 * (|d0| + 1))) (m / (2 * (|d1| + 1))),
     lt_min (div_pos hm (two_mul_abs_add_one_pos d0)) (div_pos hm (two_mul_abs_add_one_pos d1)),
     min_le_left _ _, min_le_right _ _⟩
 
-private lemma mem_closure_ray {S : Set (Fin 3 → ℝ)} {σ dv : Fin 3 → ℝ} {ε₁ : ℝ}
+lemma mem_closure_ray {S : Set (Fin 3 → ℝ)} {σ dv : Fin 3 → ℝ} {ε₁ : ℝ}
     (hε₁ : 0 < ε₁) (hmem : ∀ ε, 0 < ε → ε ≤ ε₁ → σ + ε • dv ∈ S) :
     σ ∈ closure S := by
   rw [Metric.mem_closure_iff]
@@ -62,9 +66,9 @@ private lemma mem_closure_ray {S : Set (Fin 3 → ℝ)} {σ dv : Fin 3 → ℝ} 
       _ = δ' / 2 := by field_simp [h2n.ne']
   linarith
 
-private def y0526 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 2, Y 6]
+def y0526 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 2, Y 6]
 
-private lemma y0526_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
+lemma y0526_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     Function.Injective (y0526 Y) := by
   intro i j hij
   have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 :=
@@ -631,7 +635,7 @@ theorem k06_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y
   exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE y hinj
     (Finset.univ.image Y) hy_sub hρ_clos hσ_clos hlt)
 
-private def y0264 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 2, Y 6, Y 4]
+def y0264 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 2, Y 6, Y 4]
 
 set_option maxHeartbeats 400000 in
 /-- Head `K02` fact (`head153_REPORT196.md`, §0, with explicit validity hypotheses):

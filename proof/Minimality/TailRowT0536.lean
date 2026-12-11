@@ -1,6 +1,10 @@
-import Minimality.PStarPivot
-import Minimality.CornerEQCert
-import Minimality.TailRowsE
+module
+
+public import Minimality.PStarPivot
+public import Minimality.CornerEQCert
+public import Minimality.TailRowsE
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

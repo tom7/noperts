@@ -1,5 +1,9 @@
-import Minimality.ChordVolume
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
+
+public import Minimality.ChordVolume
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+@[expose] public section
 
 /-!
 # HT133: Head-Side Projection Identities (Carbon A202)

@@ -1,5 +1,9 @@
-import Minimality.HeadOB1LeafD
-import Minimality.K02General
+module
+
+public import Minimality.HeadOB1LeafD
+public import Minimality.K02General
+
+@[expose] public section
 
 set_option autoImplicit false
 

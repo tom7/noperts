@@ -1,9 +1,13 @@
-import Minimality.MidQuad2
-import Minimality.MidTiltFix
-import Minimality.T056Acute
-import Minimality.MidT056ObtusePlug
-import Minimality.TailWire
-import Minimality.Type24CornerOpen
+module
+
+public import Minimality.MidQuad2
+public import Minimality.MidTiltFix
+public import Minimality.T056Acute
+public import Minimality.MidT056ObtusePlug
+public import Minimality.TailWire
+public import Minimality.Type24CornerOpen
+
+@[expose] public section
 
 /-!
 # Middle region assembly (s152): `middle_rupert`

@@ -1,5 +1,9 @@
-import Minimality.SeamView53Two
-import Minimality.SeamRouteFrame
+module
+
+public import Minimality.SeamView53Two
+public import Minimality.SeamRouteFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Minimality.MidQuad2
+module
+
+public import Minimality.MidQuad2
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

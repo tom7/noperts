@@ -1,4 +1,8 @@
-import Minimality.SeamRowC05264
+module
+
+public import Minimality.SeamRowC05264
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedVariables false

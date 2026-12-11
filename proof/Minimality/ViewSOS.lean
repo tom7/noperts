@@ -1,5 +1,9 @@
-import Minimality.TailRowsE
-import Minimality.RimCellStar
+module
+
+public import Minimality.TailRowsE
+public import Minimality.RimCellStar
+
+@[expose] public section
 
 /-!
 # View-Certificate SOS and Two-View Flip (`ViewSOS.lean`, HT164)

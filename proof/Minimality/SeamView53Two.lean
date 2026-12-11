@@ -1,4 +1,8 @@
-import Minimality.SeamInstances
+module
+
+public import Minimality.SeamInstances
+
+@[expose] public section
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT

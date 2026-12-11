@@ -1,10 +1,14 @@
-import Minimality.TailLamNeg
-import Minimality.TailTieEO
-import Minimality.TailTieEOFrame
-import Minimality.EdgeOnFace
-import Minimality.CornerEQCert
-import Minimality.TailWire
-import Minimality.MidQuad2
+module
+
+public import Minimality.TailLamNeg
+public import Minimality.TailTieEO
+public import Minimality.TailTieEOFrame
+public import Minimality.EdgeOnFace
+public import Minimality.CornerEQCert
+public import Minimality.TailWire
+public import Minimality.MidQuad2
+
+@[expose] public section
 
 /-!
 # s198: type 24 tail `Lam > 0`, tie leaf of S_A1 (scratch)

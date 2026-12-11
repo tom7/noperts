@@ -1,5 +1,9 @@
-import Minimality.MidG0SeamR
-import Minimality.Type24SAT.K24.Wire24
+module
+
+public import Minimality.MidG0SeamR
+public import Minimality.Type24SAT.K24.Wire24
+
+@[expose] public section
 
 set_option autoImplicit false
 

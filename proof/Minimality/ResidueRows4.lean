@@ -1,5 +1,9 @@
-import Minimality.ResidueRows3
-import Minimality.ChordVolume
+module
+
+public import Minimality.ResidueRows3
+public import Minimality.ChordVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

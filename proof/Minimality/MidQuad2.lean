@@ -1,5 +1,9 @@
-import Minimality.MidQuad
-import Minimality.ResidueRows
+module
+
+public import Minimality.MidQuad
+public import Minimality.ResidueRows
+
+@[expose] public section
 
 /-!
 # Middle piece loose ends (HT146): piercing from `Facts`, `σ₁ = 0` / `σ₂ = 0`, and `g = 0`

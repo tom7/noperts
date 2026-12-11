@@ -1,4 +1,8 @@
-import Minimality.HeadLeafA260
+module
+
+public import Minimality.HeadLeafA260
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

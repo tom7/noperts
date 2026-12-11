@@ -1,4 +1,8 @@
-import Minimality.ResidueRows6
+module
+
+public import Minimality.ResidueRows6
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

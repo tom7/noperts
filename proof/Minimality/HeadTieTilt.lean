@@ -1,6 +1,10 @@
-import Minimality.LexCell
-import Minimality.HeadTie
-import Minimality.TailWire
+module
+
+public import Minimality.LexCell
+public import Minimality.HeadTie
+public import Minimality.TailWire
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

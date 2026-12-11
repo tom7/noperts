@@ -1,6 +1,10 @@
-import Minimality.SignPatternLeaf
-import Minimality.HeadK06
-import Minimality.HeadRowsD
+module
+
+public import Minimality.SignPatternLeaf
+public import Minimality.HeadK06
+public import Minimality.HeadRowsD
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

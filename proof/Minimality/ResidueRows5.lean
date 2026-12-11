@@ -1,5 +1,9 @@
-import Minimality.ResidueRows4
-import Minimality.ResidueLiterals
+module
+
+public import Minimality.ResidueRows4
+public import Minimality.ResidueLiterals
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

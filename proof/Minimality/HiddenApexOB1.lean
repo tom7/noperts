@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Lemma HA (hidden apex), OB1 frame.  Frame: x1 = 0, other three frame vertices x0, x2, x6 = e0, e1, e2
 (coordinates y in R^3), Gram matrix G = [[a,p,q],[p,b,r],[q,r,c]] with off-diagonals p q r <= 0 and G PD.

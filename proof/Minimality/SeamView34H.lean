@@ -1,4 +1,8 @@
-import Minimality.SeamView34
+module
+
+public import Minimality.SeamView34
+
+@[expose] public section
 
 set_option autoImplicit false
 

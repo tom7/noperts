@@ -1,5 +1,9 @@
-import Minimality.T056Obtuse
-import Minimality.MidQuad2
+module
+
+public import Minimality.T056Obtuse
+public import Minimality.MidQuad2
+
+@[expose] public section
 
 /-!
 # Plugging `T056Obtuse` into `MidAssembly` (HT156)

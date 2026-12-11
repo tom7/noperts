@@ -1,4 +1,8 @@
-import Minimality.SeamView34P1
+module
+
+public import Minimality.SeamView34P1
+
+@[expose] public section
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

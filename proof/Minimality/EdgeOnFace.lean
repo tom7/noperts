@@ -1,4 +1,8 @@
-import Minimality.RimCellConv
+module
+
+public import Minimality.RimCellConv
+
+@[expose] public section
 
 set_option autoImplicit false
 open Matrix

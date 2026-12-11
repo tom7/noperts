@@ -1,6 +1,10 @@
-import Minimality.Farkas3D
-import Minimality.PlaneNormalSpin
-import Minimality.Type24CoverOB1
+module
+
+public import Minimality.Farkas3D
+public import Minimality.PlaneNormalSpin
+public import Minimality.Type24CoverOB1
+
+@[expose] public section
 
 /-!
 # Chord-Times-Volume Identities for Residue Pivot Rows (HT129)

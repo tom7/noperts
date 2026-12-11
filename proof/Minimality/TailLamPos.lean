@@ -1,4 +1,8 @@
-import Minimality.PStarPivot
+module
+
+public import Minimality.PStarPivot
+
+@[expose] public section
 
 /-!
 # Tail `Lam > 0` Conv-Pair Facts `R2`, `R3` (`TailLamPos.lean`, HT158)

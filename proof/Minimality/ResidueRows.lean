@@ -1,5 +1,9 @@
-import Minimality.Type24CollarWire
-import Minimality.Type24CollarI1T
+module
+
+public import Minimality.Type24CollarWire
+public import Minimality.Type24CollarI1T
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

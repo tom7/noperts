@@ -1,6 +1,10 @@
-import Minimality.SeamRouteLits
-import Minimality.HeadLeafR
-import Minimality.NotFacetBundle
+module
+
+public import Minimality.SeamRouteLits
+public import Minimality.HeadLeafR
+public import Minimality.NotFacetBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

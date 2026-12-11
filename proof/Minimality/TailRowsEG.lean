@@ -1,4 +1,8 @@
-import Minimality.TailRow2346
+module
+
+public import Minimality.TailRow2346
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

@@ -1,5 +1,9 @@
-import Minimality.EdgeTiltBD
-import Minimality.MidQuad
+module
+
+public import Minimality.EdgeTiltBD
+public import Minimality.MidQuad
+
+@[expose] public section
 
 /-!
 # Type-Free Edge-View Quad Rule (`EdgeQuad.lean`)

@@ -1,7 +1,11 @@
-import Minimality.SeamGeCert
-import Minimality.SeamRouteFrame
-import Minimality.SeamGe
-import Minimality.SeamView34H
+module
+
+public import Minimality.SeamGeCert
+public import Minimality.SeamRouteFrame
+public import Minimality.SeamGe
+public import Minimality.SeamView34H
+
+@[expose] public section
 
 set_option autoImplicit false
 

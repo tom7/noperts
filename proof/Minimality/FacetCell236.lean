@@ -1,5 +1,9 @@
-import Minimality.NotFacetBundle
-import Minimality.TailFlipFacet
+module
+
+public import Minimality.NotFacetBundle
+public import Minimality.TailFlipFacet
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false

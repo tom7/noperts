@@ -1,7 +1,11 @@
-import Minimality.WedgeClosure
-import Minimality.PStarPivot
-import Minimality.TailLamPos
-import Minimality.PStarPivot36
+module
+
+public import Minimality.WedgeClosure
+public import Minimality.PStarPivot
+public import Minimality.TailLamPos
+public import Minimality.PStarPivot36
+
+@[expose] public section
 
 set_option maxHeartbeats 8000000
 set_option autoImplicit false

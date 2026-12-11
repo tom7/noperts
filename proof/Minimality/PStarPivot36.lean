@@ -1,4 +1,8 @@
-import Minimality.PStarPivot
+module
+
+public import Minimality.PStarPivot
+
+@[expose] public section
 
 namespace Minimality.PStarPivot36
 

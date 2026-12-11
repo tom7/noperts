@@ -1,6 +1,10 @@
-import Minimality.SeamStarB
-import Minimality.SeamCertsC12
-import Minimality.SeamRowC05264
+module
+
+public import Minimality.SeamStarB
+public import Minimality.SeamCertsC12
+public import Minimality.SeamRowC05264
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false

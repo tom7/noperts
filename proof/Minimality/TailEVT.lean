@@ -1,5 +1,9 @@
-import Minimality.EdgeTiltBD
-import Minimality.Type24Side
+module
+
+public import Minimality.EdgeTiltBD
+public import Minimality.Type24Side
+
+@[expose] public section
 
 set_option autoImplicit false
 

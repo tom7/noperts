@@ -1,7 +1,11 @@
-import Minimality.Farkas3D
-import Minimality.PlaneNormalSpin
-import Minimality.PointwiseCorner
-import Minimality.CellCert
+module
+
+public import Minimality.Farkas3D
+public import Minimality.PlaneNormalSpin
+public import Minimality.PointwiseCorner
+public import Minimality.CellCert
+
+@[expose] public section
 
 /-!
 # Carbon A191 Identities: Structural Decomposition for Census Label `L1`
@@ -29,26 +33,26 @@ section Geometry26405
 
 variable (a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ : ℝ)
 
-private def lx0 : Fin 3 → ℝ := ![1, 0, 0]
-private def lx2 : Fin 3 → ℝ := ![0, 1, 0]
-private def lx6 : Fin 3 → ℝ := ![0, 0, 1]
-private def lc : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
-private def lx4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
-private def lx5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
+def lx0 : Fin 3 → ℝ := ![1, 0, 0]
+def lx2 : Fin 3 → ℝ := ![0, 1, 0]
+def lx6 : Fin 3 → ℝ := ![0, 0, 1]
+def lc : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
+def lx4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
+def lx5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
 
-private def le52 : Fin 3 → ℝ := lx2 - lx5 a₅ b₅ c₅
-private def le26 : Fin 3 → ℝ := lx6 - lx2
-private def le64 : Fin 3 → ℝ := lx4 a₄ b₄ c₄ - lx6
-private def le40 : Fin 3 → ℝ := lx0 - lx4 a₄ b₄ c₄
-private def le05 : Fin 3 → ℝ := lx5 a₅ b₅ c₅ - lx0
+def le52 : Fin 3 → ℝ := lx2 - lx5 a₅ b₅ c₅
+def le26 : Fin 3 → ℝ := lx6 - lx2
+def le64 : Fin 3 → ℝ := lx4 a₄ b₄ c₄ - lx6
+def le40 : Fin 3 → ℝ := lx0 - lx4 a₄ b₄ c₄
+def le05 : Fin 3 → ℝ := lx5 a₅ b₅ c₅ - lx0
 
-private def ln52 : Fin 3 → ℝ := cross3 (le52 a₅ b₅ c₅) (lc a₃ b₃ c₃)
-private def ln26 : Fin 3 → ℝ := cross3 le26 (lc a₃ b₃ c₃)
-private def ln64 : Fin 3 → ℝ := cross3 (le64 a₄ b₄ c₄) (lc a₃ b₃ c₃)
-private def ln40 : Fin 3 → ℝ := cross3 (le40 a₄ b₄ c₄) (lc a₃ b₃ c₃)
-private def ln05 : Fin 3 → ℝ := cross3 (le05 a₅ b₅ c₅) (lc a₃ b₃ c₃)
+def ln52 : Fin 3 → ℝ := cross3 (le52 a₅ b₅ c₅) (lc a₃ b₃ c₃)
+def ln26 : Fin 3 → ℝ := cross3 le26 (lc a₃ b₃ c₃)
+def ln64 : Fin 3 → ℝ := cross3 (le64 a₄ b₄ c₄) (lc a₃ b₃ c₃)
+def ln40 : Fin 3 → ℝ := cross3 (le40 a₄ b₄ c₄) (lc a₃ b₃ c₃)
+def ln05 : Fin 3 → ℝ := cross3 (le05 a₅ b₅ c₅) (lc a₃ b₃ c₃)
 
-private def det2_12 (u v : Fin 3 → ℝ) : ℝ := u 1 * v 2 - u 2 * v 1
+def det2_12 (u v : Fin 3 → ℝ) : ℝ := u 1 * v 2 - u 2 * v 1
 
 /-- Unnormalized Cramer weights on `(52, 26, 64)`. -/
 def lalpha : ℝ := det2_12 (ln26 a₃ b₃ c₃) (ln64 a₃ b₃ c₃ a₄ b₄ c₄)
@@ -138,7 +142,7 @@ theorem a191_norm26_div (hu1 : lu1 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ 
 
 /-! ### 2. `(SIG-L1-EX)` and `σ_{L1}^+ ⬝ᵥ v₅₂ = 0` -/
 
-private def lz (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
+def lz (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
   x ⬝ᵥ (G *ᵥ lc a₃ b₃ c₃)
 
 /-- `B_{52}(G) = (e_{52}ᵀ G e_{52})(z_6 - z_2) + ((x_6 - x_2)ᵀ G e_{52})(z_5 - z_2)`. -/
@@ -201,7 +205,7 @@ theorem a191_sig_l1_ex (G : Matrix (Fin 3) (Fin 3) ℝ) :
 
 /-! ### 3. Master Edge-Blocks `(BLK-52)`, `(BLK-40)`, `(BLK-ALL)` and Circuit Reductions -/
 
-private lemma a191_det3_e40_e52_c :
+lemma a191_det3_e40_e52_c :
     Farkas3D.det3 (le40 a₄ b₄ c₄) (le52 a₅ b₅ c₅) (lc a₃ b₃ c₃) * a₃ =
       lu1 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ := by
   simp only [lu1, det2_12, ln40, ln52, le40, le52, lc, lx0, lx2, lx4, lx5,
@@ -209,7 +213,7 @@ private lemma a191_det3_e40_e52_c :
     Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
-private lemma cauchy_binet_3d {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G)
+lemma cauchy_binet_3d {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G)
     (u v w z : Fin 3 → ℝ) :
     (u ⬝ᵥ (G *ᵥ v)) * (w ⬝ᵥ (G *ᵥ z)) - (w ⬝ᵥ (G *ᵥ v)) * (u ⬝ᵥ (G *ᵥ z)) =
       cross3 u w ⬝ᵥ (G.adjugate *ᵥ cross3 v z) := by
@@ -222,7 +226,7 @@ private lemma cauchy_binet_3d {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G)
   rw [hG10, hG20, hG21]
   ring
 
-private lemma cross3_n40_n52 :
+lemma cross3_n40_n52 :
     cross3 (ln40 a₃ b₃ c₃ a₄ b₄ c₄) (ln52 a₃ b₃ c₃ a₅ b₅ c₅) =
       Farkas3D.det3 (le40 a₄ b₄ c₄) (le52 a₅ b₅ c₅) (lc a₃ b₃ c₃) • lc a₃ b₃ c₃ := by
   ext k
@@ -232,7 +236,7 @@ private lemma cross3_n40_n52 :
       cross3_apply_0, cross3_apply_1, cross3_apply_2] <;>
     ring
 
-private lemma cross3_e4052_n52 :
+lemma cross3_e4052_n52 :
     cross3 (cross3 (le40 a₄ b₄ c₄) (le52 a₅ b₅ c₅)) (ln52 a₃ b₃ c₃ a₅ b₅ c₅) =
       Farkas3D.det3 (le40 a₄ b₄ c₄) (le52 a₅ b₅ c₅) (lc a₃ b₃ c₃) • le52 a₅ b₅ c₅ := by
   ext k
@@ -242,7 +246,7 @@ private lemma cross3_e4052_n52 :
       cross3_apply_0, cross3_apply_1, cross3_apply_2] <;>
     ring
 
-private lemma cross3_e4052_n40 :
+lemma cross3_e4052_n40 :
     cross3 (cross3 (le40 a₄ b₄ c₄) (le52 a₅ b₅ c₅)) (ln40 a₃ b₃ c₃ a₄ b₄ c₄) =
       Farkas3D.det3 (le40 a₄ b₄ c₄) (le52 a₅ b₅ c₅) (lc a₃ b₃ c₃) • le40 a₄ b₄ c₄ := by
   ext k

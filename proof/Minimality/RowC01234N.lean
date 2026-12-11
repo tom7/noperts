@@ -1,5 +1,9 @@
-import Minimality.TailALFlip
-import Minimality.NotFacetBundle
+module
+
+public import Minimality.TailALFlip
+public import Minimality.NotFacetBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 1600000

@@ -1,4 +1,8 @@
-import Minimality.TailRowsE
+module
+
+public import Minimality.TailRowsE
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedVariables false

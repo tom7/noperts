@@ -1,5 +1,9 @@
-import Minimality.CornerEQCert
-import Minimality.ResidueRows
+module
+
+public import Minimality.CornerEQCert
+public import Minimality.ResidueRows
+
+@[expose] public section
 
 /-!
 # Tail Pivot Fact `P*` (`PStarPivot.lean`, HT154)

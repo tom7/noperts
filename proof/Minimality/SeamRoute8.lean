@@ -1,4 +1,8 @@
-import Minimality.SeamCaseB7
+module
+
+public import Minimality.SeamCaseB7
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000

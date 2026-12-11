@@ -1,5 +1,9 @@
-import Minimality.LexCell
-import Minimality.EdgeViewLink
+module
+
+public import Minimality.LexCell
+public import Minimality.EdgeViewLink
+
+@[expose] public section
 
 /-!
 # s185: tail cells A / C on the edge-on tie `⟪x0 - x6, x5 - x3⟫ = 0` (scratch, not in the tree)

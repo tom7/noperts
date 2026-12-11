@@ -1,8 +1,12 @@
-import Minimality.Farkas3D
-import Minimality.PlaneNormalSpin
-import Minimality.Farkas3DConverse
-import Minimality.FrameMotionRows
-import Minimality.Type24CornerOpen
+module
+
+public import Minimality.Farkas3D
+public import Minimality.PlaneNormalSpin
+public import Minimality.Farkas3DConverse
+public import Minimality.FrameMotionRows
+public import Minimality.Type24CornerOpen
+
+@[expose] public section
 
 /-!
 # Pointwise Plane-Normal Bridge to `FrameLexTiltCert` / `CornerFree` and A189 Factorization
@@ -37,10 +41,10 @@ open Minimality.Farkas3D
 open Minimality.PlaneNormalSpin
 open Minimality.Farkas3DConverse
 
-private lemma frame_cross3_eq (a b : Fin 3 → ℝ) :
+lemma frame_cross3_eq (a b : Fin 3 → ℝ) :
     FrameMotionRows.cross3 a b = cross3 a b := rfl
 
-private lemma frame_rimRow_eq (G : Matrix (Fin 3) (Fin 3) ℝ) (σ τ y n : Fin 3 → ℝ) :
+lemma frame_rimRow_eq (G : Matrix (Fin 3) (Fin 3) ℝ) (σ τ y n : Fin 3 → ℝ) :
     FrameMotionRows.rimRow G σ τ y n =
       (∑ a : Fin 3, ∑ b : Fin 3, y a * G a b * cross3 σ n b) - n ⬝ᵥ τ := rfl
 
@@ -271,25 +275,25 @@ section Shape26405
 
 variable (a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ : ℝ)
 
-private def vx2 : Fin 3 → ℝ := ![0, 1, 0]
-private def vx6 : Fin 3 → ℝ := ![0, 0, 1]
-private def vc : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
-private def vx4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
-private def vx5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
+def vx2 : Fin 3 → ℝ := ![0, 1, 0]
+def vx6 : Fin 3 → ℝ := ![0, 0, 1]
+def vc : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
+def vx4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
+def vx5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
 
-private def ve52 : Fin 3 → ℝ := vx2 - vx5 a₅ b₅ c₅
-private def ve26 : Fin 3 → ℝ := vx6 - vx2
-private def ve64 : Fin 3 → ℝ := vx4 a₄ b₄ c₄ - vx6
+def ve52 : Fin 3 → ℝ := vx2 - vx5 a₅ b₅ c₅
+def ve26 : Fin 3 → ℝ := vx6 - vx2
+def ve64 : Fin 3 → ℝ := vx4 a₄ b₄ c₄ - vx6
 
-private def vn52 : Fin 3 → ℝ := cross3 (ve52 a₅ b₅ c₅) (vc a₃ b₃ c₃)
-private def vn26 : Fin 3 → ℝ := cross3 ve26 (vc a₃ b₃ c₃)
-private def vn64 : Fin 3 → ℝ := cross3 (ve64 a₄ b₄ c₄) (vc a₃ b₃ c₃)
+def vn52 : Fin 3 → ℝ := cross3 (ve52 a₅ b₅ c₅) (vc a₃ b₃ c₃)
+def vn26 : Fin 3 → ℝ := cross3 ve26 (vc a₃ b₃ c₃)
+def vn64 : Fin 3 → ℝ := cross3 (ve64 a₄ b₄ c₄) (vc a₃ b₃ c₃)
 
-private def det2_12 (u v : Fin 3 → ℝ) : ℝ := u 1 * v 2 - u 2 * v 1
+def det2_12 (u v : Fin 3 → ℝ) : ℝ := u 1 * v 2 - u 2 * v 1
 
-private def alpha264 : ℝ := det2_12 (vn26 a₃ b₃ c₃) (vn64 a₃ b₃ c₃ a₄ b₄ c₄)
-private def beta264 : ℝ := det2_12 (vn64 a₃ b₃ c₃ a₄ b₄ c₄) (vn52 a₃ b₃ c₃ a₅ b₅ c₅)
-private def gamma264 : ℝ := det2_12 (vn52 a₃ b₃ c₃ a₅ b₅ c₅) (vn26 a₃ b₃ c₃)
+def alpha264 : ℝ := det2_12 (vn26 a₃ b₃ c₃) (vn64 a₃ b₃ c₃ a₄ b₄ c₄)
+def beta264 : ℝ := det2_12 (vn64 a₃ b₃ c₃ a₄ b₄ c₄) (vn52 a₃ b₃ c₃ a₅ b₅ c₅)
+def gamma264 : ℝ := det2_12 (vn52 a₃ b₃ c₃ a₅ b₅ c₅) (vn26 a₃ b₃ c₃)
 
 /-- Key geometric identity of A189 Part (A) §4:
 `det3 c e₆₄ e₅₂ * a₃ = β`, where `β = det2_12 n₆₄ n₅₂`. -/
@@ -303,27 +307,27 @@ theorem a189_det3_c_e64_e52 :
 
 /-- The 2-term torque vectors `w_{T_b}, w_{T_{64}}, w_{T_{52}}, w_{T_a}` on `(52, 26, 64)`
 with symmetric `G` (`Gᵀ = G`). -/
-private def depthZ (G : Matrix (Fin 3) (Fin 3) ℝ) (c x : Fin 3 → ℝ) : ℝ :=
+def depthZ (G : Matrix (Fin 3) (Fin 3) ℝ) (c x : Fin 3 → ℝ) : ℝ :=
   x ⬝ᵥ (G *ᵥ c)
 
-private def wTb (G : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → ℝ :=
+def wTb (G : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → ℝ :=
   alpha264 a₃ b₃ c₃ a₄ b₄ c₄ •
     (((vx6 - vx2) ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) • vc a₃ b₃ c₃ -
      (depthZ G (vc a₃ b₃ c₃) vx6 - depthZ G (vc a₃ b₃ c₃) vx2) • ve52 a₅ b₅ c₅)
 
-private def wT64 (G : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → ℝ :=
+def wT64 (G : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → ℝ :=
   wTb a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G +
   gamma264 a₃ b₃ c₃ a₅ b₅ c₅ •
     ((-(ve64 a₄ b₄ c₄ ⬝ᵥ (G *ᵥ ve64 a₄ b₄ c₄))) • vc a₃ b₃ c₃ +
      (depthZ G (vc a₃ b₃ c₃) (vx4 a₄ b₄ c₄) - depthZ G (vc a₃ b₃ c₃) vx6) • ve64 a₄ b₄ c₄)
 
-private def wT52 (G : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → ℝ :=
+def wT52 (G : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → ℝ :=
   wTb a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G +
   alpha264 a₃ b₃ c₃ a₄ b₄ c₄ •
     ((ve52 a₅ b₅ c₅ ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) • vc a₃ b₃ c₃ +
      (depthZ G (vc a₃ b₃ c₃) (vx5 a₅ b₅ c₅) - depthZ G (vc a₃ b₃ c₃) vx2) • ve52 a₅ b₅ c₅)
 
-private def wTa (G : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → ℝ :=
+def wTa (G : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → ℝ :=
   gamma264 a₃ b₃ c₃ a₅ b₅ c₅ •
     (((vx2 - vx6) ⬝ᵥ (G *ᵥ ve64 a₄ b₄ c₄)) • vc a₃ b₃ c₃ -
      (depthZ G (vc a₃ b₃ c₃) vx2 - depthZ G (vc a₃ b₃ c₃) vx6) • ve64 a₄ b₄ c₄)
@@ -389,13 +393,13 @@ theorem a189_B52_eq_adjugate {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
   rw [hG10, hG20, hG21]
   ring
 
-private lemma det3_eq_cross3_sub (w1 w2 w3 : Fin 3 → ℝ) :
+lemma det3_eq_cross3_sub (w1 w2 w3 : Fin 3 → ℝ) :
     Farkas3D.det3 w1 w2 w3 = cross3 (w2 - w1) (w3 - w1) ⬝ᵥ w1 := by
   simp only [Farkas3D.det3_eq, cross3_apply_0, cross3_apply_1, cross3_apply_2,
     dotProduct_fin3, Pi.sub_apply]
   ring
 
-private lemma sigmaL_eq_cross3_sub (w1 w2 w3 : Fin 3 → ℝ) :
+lemma sigmaL_eq_cross3_sub (w1 w2 w3 : Fin 3 → ℝ) :
     sigmaL w1 w2 w3 = cross3 (w2 - w1) (w3 - w1) := by
   ext k
   have hk : k = 0 ∨ k = 1 ∨ k = 2 := by fin_cases k <;> simp

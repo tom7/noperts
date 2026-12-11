@@ -1,6 +1,10 @@
-import Minimality.MidG0SeamT1
-import Minimality.Type24SAT.K24.ParR2
-import Minimality.Type24SAT.K24.ParBox
+module
+
+public import Minimality.MidG0SeamT1
+public import Minimality.Type24SAT.K24.ParR2
+public import Minimality.Type24SAT.K24.ParBox
+
+@[expose] public section
 
 set_option autoImplicit false
 

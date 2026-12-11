@@ -1,5 +1,9 @@
-import Minimality.TailFlip
-import Minimality.TailQNonpos
+module
+
+public import Minimality.TailFlip
+public import Minimality.TailQNonpos
+
+@[expose] public section
 
 set_option linter.unusedSimpArgs false
 

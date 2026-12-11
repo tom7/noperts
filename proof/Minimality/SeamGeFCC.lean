@@ -1,5 +1,9 @@
-import Minimality.SeamGe
-import Minimality.FaceCircleClosed
+module
+
+public import Minimality.SeamGe
+public import Minimality.FaceCircleClosed
+
+@[expose] public section
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT

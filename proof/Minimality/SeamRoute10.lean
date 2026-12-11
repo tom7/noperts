@@ -1,5 +1,9 @@
-import Minimality.SeamRoute9
-import Minimality.FaceTieBridge
+module
+
+public import Minimality.SeamRoute9
+public import Minimality.FaceTieBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000

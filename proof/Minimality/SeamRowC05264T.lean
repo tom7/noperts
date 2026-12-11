@@ -1,5 +1,9 @@
-import Minimality.SeamRowC05264S
-import Minimality.TailFlipFacet
+module
+
+public import Minimality.SeamRowC05264S
+public import Minimality.TailFlipFacet
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedVariables false

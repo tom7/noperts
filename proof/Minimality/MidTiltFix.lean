@@ -1,4 +1,8 @@
-import Minimality.MidQuad2
+module
+
+public import Minimality.MidQuad2
+
+@[expose] public section
 
 /-!
 # Middle Piece Fixes (`MidTiltFix.lean`, HT151)

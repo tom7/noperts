@@ -1,5 +1,9 @@
-import Minimality.FaceTieBridge
-import Minimality.ResidueRows
+module
+
+public import Minimality.FaceTieBridge
+public import Minimality.ResidueRows
+
+@[expose] public section
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT

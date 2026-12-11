@@ -1,6 +1,10 @@
-import Minimality.TailEVT
-import Minimality.ResidueRows5
-import Minimality.RDispatch24
+module
+
+public import Minimality.TailEVT
+public import Minimality.ResidueRows5
+public import Minimality.RDispatch24
+
+@[expose] public section
 
 set_option autoImplicit false
 

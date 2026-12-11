@@ -1,4 +1,8 @@
-import Minimality.MidAssembly
+module
+
+public import Minimality.MidAssembly
+
+@[expose] public section
 
 /-!
 # s173: the two-view closer of the middle piece (scratch, not in the tree)

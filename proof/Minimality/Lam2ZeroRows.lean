@@ -1,5 +1,9 @@
-import Minimality.LamZeroRows
-import Minimality.TailLam2Neg
+module
+
+public import Minimality.LamZeroRows
+public import Minimality.TailLam2Neg
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000

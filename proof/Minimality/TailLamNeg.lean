@@ -1,4 +1,8 @@
-import Minimality.TailFlipFacet
+module
+
+public import Minimality.TailFlipFacet
+
+@[expose] public section
 
 set_option linter.unusedSimpArgs false
 

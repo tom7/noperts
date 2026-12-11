@@ -1,4 +1,8 @@
-import Minimality.TailEVT
+module
+
+public import Minimality.TailEVT
+
+@[expose] public section
 
 set_option autoImplicit false
 

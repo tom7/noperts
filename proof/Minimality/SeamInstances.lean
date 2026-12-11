@@ -1,6 +1,10 @@
-import Minimality.SeamCovers
-import Minimality.MidG0SeamS
-import Minimality.EdgeViewLink
+module
+
+public import Minimality.SeamCovers
+public import Minimality.MidG0SeamS
+public import Minimality.EdgeViewLink
+
+@[expose] public section
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT

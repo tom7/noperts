@@ -1,5 +1,9 @@
-import Minimality.TraceCnfOB1
-import Minimality.CornerFarkas
+module
+
+public import Minimality.TraceCnfOB1
+public import Minimality.CornerFarkas
+
+@[expose] public section
 
 /-!
 # AQ items for the trace-CNF theorem

@@ -1,4 +1,8 @@
-import Minimality.SeamGeFCC
+module
+
+public import Minimality.SeamGeFCC
+
+@[expose] public section
 
 set_option autoImplicit false
 

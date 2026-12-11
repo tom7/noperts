@@ -1,4 +1,8 @@
-import Minimality.TailRowsE
+module
+
+public import Minimality.TailRowsE
+
+@[expose] public section
 
 /-!
 # Tail Rim `(1, 2, 3, 4, 6)` Conv-Pair Fact (`TailRow12346.lean`, HT163)
@@ -23,10 +27,10 @@ open scoped Topology Matrix
 open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows
   Minimality.TailRowsE
 
-private def y12346 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 5 → Fin 3 → ℝ :=
+def y12346 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 5 → Fin 3 → ℝ :=
   ![Y 1, Y 2, Y 3, Y 4, Y 6]
 
-private lemma y12346_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
+lemma y12346_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     Function.Injective (y12346 Y) := by
   have hne := ne_all H
   intro i j hij
@@ -36,7 +40,7 @@ private lemma y12346_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
   rcases hj with rfl | rfl | rfl | rfl | rfl <;>
     first | rfl | (dsimp [y12346] at hij; exact absurd hij (hne _ _ (by decide)))
 
-private lemma y12346_mem {Y : Fin 7 → Fin 3 → ℝ} :
+lemma y12346_mem {Y : Fin 7 → Fin 3 → ℝ} :
     ∀ i : ZMod 5, y12346 Y i ∈ (Finset.univ.image Y : Finset (Fin 3 → ℝ)) := by
   intro i
   have hi := zc5 i

@@ -1,4 +1,8 @@
-import Minimality.MidQuad2
+module
+
+public import Minimality.MidQuad2
+
+@[expose] public section
 
 /-!
 # Band & Tail Quad Rules (HT147): Band Edge `36 / 63`

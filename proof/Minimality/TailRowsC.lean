@@ -1,6 +1,10 @@
-import Minimality.TailRowsB
-import Minimality.RowC01234N
-import Minimality.RowDirs
+module
+
+public import Minimality.TailRowsB
+public import Minimality.RowC01234N
+public import Minimality.RowDirs
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 8000000

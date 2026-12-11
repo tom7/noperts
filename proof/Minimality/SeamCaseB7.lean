@@ -1,4 +1,8 @@
-import Minimality.SeamRoute6
+module
+
+public import Minimality.SeamRoute6
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000

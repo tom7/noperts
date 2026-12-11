@@ -1,5 +1,9 @@
-import Minimality.TailLamNeg
-import Minimality.Sym24Transport
+module
+
+public import Minimality.TailLamNeg
+public import Minimality.Sym24Transport
+
+@[expose] public section
 
 set_option linter.unusedSimpArgs false
 
