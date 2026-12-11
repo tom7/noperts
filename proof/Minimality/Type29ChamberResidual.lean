@@ -7225,6 +7225,279 @@ theorem saturationRayAffineFeasible_lower_of_left (N : NF29 x) (a : ℝ)
   rw [hi]
   exact hv i
 
+/-- The facets through the opposite edge give two strict signs and
+one sign opened by the first ray coefficient. -/
+theorem saturation_lower_edge_facings (N : NF29 x) (v : ℝ) (hv : 0 < v) :
+    let f := fun u v i => saturationRayLinearValue N false ![u,-1,-v] i
+    0 < f 0 v (.inl 7) ∧ 0 < f 0 v (.inl 8) ∧
+      (∀ w, f 0 w (.inl 5) = 0) ∧ 0 < f 1 v (.inl 5) := by
+  intro f
+  let F := s0x_fac29 N.facets
+  have h74 : ⟪F.N 7,x 4-x 6⟫ = 0 := by
+    rw [← F.hN]
+    change N.f346.f (x 4)-N.f346.f (x 6) = _
+    rw [N.f346.zero 4 (by decide),N.f346.zero 6 (by decide),sub_zero]
+  have h75 : ⟪F.N 7,x 5-x 6⟫ < 0 := by
+    rw [← F.hN]
+    change N.f346.f (x 5)-N.f346.f (x 6) < _
+    rw [N.f346.zero 6 (by decide),sub_zero]
+    exact N.f346.neg 5 (by decide)
+  have h84 : ⟪F.N 8,x 4-x 6⟫ < 0 := by
+    rw [← F.hN]
+    change N.f356.f (x 4)-N.f356.f (x 6) < _
+    rw [N.f356.zero 6 (by decide),sub_zero]
+    exact N.f356.neg 4 (by decide)
+  have h85 : ⟪F.N 8,x 5-x 6⟫ = 0 := by
+    rw [← F.hN]
+    change N.f356.f (x 5)-N.f356.f (x 6) = _
+    rw [N.f356.zero 5 (by decide),N.f356.zero 6 (by decide),sub_zero]
+  have h53 : ⟪F.N 5,x 3-x 6⟫ < 0 := by
+    rw [← F.hN]
+    change N.f1456.f (x 3)-N.f1456.f (x 6) < _
+    rw [N.f1456.zero 6 (by decide),sub_zero]
+    exact N.f1456.neg 3 (by decide)
+  have h54 : ⟪F.N 5,x 4-x 6⟫ = 0 := by
+    rw [← F.hN]
+    change N.f1456.f (x 4)-N.f1456.f (x 6) = _
+    rw [N.f1456.zero 4 (by decide),N.f1456.zero 6 (by decide),sub_zero]
+  have h55 : ⟪F.N 5,x 5-x 6⟫ = 0 := by
+    rw [← F.hN]
+    change N.f1456.f (x 5)-N.f1456.f (x 6) = _
+    rw [N.f1456.zero 5 (by decide),N.f1456.zero 6 (by decide),sub_zero]
+  have hr : x 6-x 4 = -(x 4-x 6) := by abel
+  refine ⟨?_,?_,fun w => ?_,?_⟩
+  · norm_num [f,F,saturationRayLinearValue,saturationRayUp,chamberCornerVector,Matrix.cons_val,
+      inner_add_right,real_inner_smul_right,h74,h75]
+    rw [hr, inner_neg_right,h74,neg_zero]
+    exact mul_neg_of_pos_of_neg hv h75
+  · norm_num [f,F,saturationRayLinearValue,saturationRayUp,chamberCornerVector,Matrix.cons_val,
+      inner_add_right,real_inner_smul_right,h84,h85]
+    rw [hr,inner_neg_right]
+    exact neg_pos.mpr h84
+  · norm_num [f,F,saturationRayLinearValue,saturationRayUp,chamberCornerVector,Matrix.cons_val,
+      inner_add_right,real_inner_smul_right,h54,h55]
+    rw [hr,inner_neg_right,h54,neg_zero]
+  · norm_num [f,F,saturationRayLinearValue,saturationRayUp,chamberCornerVector,Matrix.cons_val,
+      inner_add_right,real_inner_smul_right,h53,h54,h55]
+    rw [hr,inner_neg_right,h54,neg_zero,neg_zero]
+    exact h53
+
+private theorem saturation_lower_012_023_facings (N : NF29 x) (v : ℝ)
+    (hlo : 1-N.s ≤ N.s*v) (hhi : (1-N.t)*v < N.t)
+    (hG : N.dG < 0) (hG4 : N.dG4 ≤ 0) :
+    0 < saturationRayLinearValue N false ![0,-1,-v] (.inl 0) ∧
+    0 < saturationRayLinearValue N false ![0,-1,-v] (.inl 2) := by
+  let F := s0x_fac29 N.facets
+  obtain ⟨_,_,h0v,h2v⟩ := fourthEdge_reverse_facing_values N
+  have h0f : ⟪F.N 0,x 5-x 6⟫ = (N.s*N.P5-(1-N.t)*N.P4)*N.D^2 := by
+    rw [← F.hN]
+    change N.f012.f (x 5)-N.f012.f (x 6) = _
+    dsimp only [NF29.f012,Face16.ofPoly,NF29.P4,NF29.P5]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have h2f : ⟪F.N 2,x 5-x 6⟫ = (N.s*N.dG4-(1-N.t)*N.dG)*N.D^2 := by
+    rw [← F.hN]
+    change N.f023.f (x 5)-N.f023.f (x 6) = _
+    dsimp only [NF29.f023,Face16.ofPoly,NF29.dG4,NF29.dG]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  dsimp only [F] at h0f h2f
+  have hP4 : 0 < N.P4 := by dsimp only [NF29.P4]; linarith only [N.hF5]
+  have hP5 : 0 < N.P5 := by dsimp only [NF29.P5]; linarith only [N.hF4]
+  have hD : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  have h0 : 0 < (N.s*v-(1-N.s))*N.P5 + (N.t-(1-N.t)*v)*N.P4 :=
+    add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr hlo) hP5.le)
+      (mul_pos (sub_pos.mpr hhi) hP4)
+  have h2 : 0 < ((1-N.s)-N.s*v)*N.dG4+((1-N.t)*v-N.t)*N.dG :=
+    add_pos_of_nonneg_of_pos (mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hlo) hG4)
+      (mul_pos_of_neg_of_neg (sub_neg.mpr hhi) hG)
+  constructor
+  · norm_num [saturationRayLinearValue,saturationRayUp,chamberCornerVector,Matrix.cons_val,
+      inner_add_right,real_inner_smul_right,h0v,h0f]
+    nlinarith only [mul_pos h0 hD]
+  · norm_num [saturationRayLinearValue,saturationRayUp,chamberCornerVector,Matrix.cons_val,
+      inner_add_right,real_inner_smul_right,h2v,h2f]
+    nlinarith only [mul_pos h2 hD]
+
+private theorem saturation_lower_035_facing (N : NF29 x) (v : ℝ)
+    (ht : N.t < 1) (hb0 : 0 < N.b0) (hh : 1 < N.h0)
+    (hhi : (1-N.t)*v ≤ N.t) :
+    0 < saturationRayLinearValue N false ![0,-1,-v] (.inl 3) := by
+  let F := s0x_fac29 N.facets
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let A := (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0
+  have hD : 0 < D := N.d035
+  have h3v : ⟪F.N 3,x 6-x 4⟫ = A*N.D^2 :=
+    (fourthEdge_reverse_facing_values N).2.1
+  have h3f : ⟪F.N 3,x 5-x 6⟫ = D*N.D^2 := by
+    rw [← (fourth0143_035_axial_facing N)]
+    change ⟪F.N 3,x 5-x 6⟫ = ⟪F.N 3,x 3-x 6⟫
+    simp only [← F.hN]
+    change N.f035.f (x 5)-N.f035.f (x 6) =
+      N.f035.f (x 3)-N.f035.f (x 6)
+    rw [N.f035.zero 5 (by decide),N.f035.zero 3 (by decide)]
+  have hid : (1-N.t)*A-N.t*D = (N.s+N.t-1)*(N.b0+N.h0-1) := by
+    dsimp [A,D,NF29.D035_sp]
+    ring
+  have hp : 0 < A-v*D := by
+    apply pos_of_mul_pos_left _ (sub_nonneg.mpr ht.le)
+    nlinarith only [hid,mul_pos (sub_pos.mpr N.hst)
+      (show 0 < N.b0+N.h0-1 by linarith only [hb0,hh]),
+      mul_nonneg (sub_nonneg.mpr hhi) hD.le]
+  dsimp only [F] at h3v h3f
+  norm_num [saturationRayLinearValue,saturationRayUp,chamberCornerVector,Matrix.cons_val,
+    inner_add_right,real_inner_smul_right,h3v,h3f]
+  rw [← mul_assoc]
+  exact mul_lt_mul_of_pos_right (sub_pos.mp hp) (sq_pos_of_ne_zero N.hD)
+
+private theorem saturation_lower_threshold_values (N : NF29 x) (v : ℝ) :
+    let f := fun i => saturationRayLinearValue N false ![0,-1,-v] (.inl i)
+    let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+    f 1 = (N.s*v-(1-N.s))*(N.h0*N.D^2) ∧
+    f 4 = (N.t-(1-N.t)*v)*(N.h2*N.D^2) ∧
+    f 6 = (H*v-N.D234)*N.D^2 := by
+  intro f H
+  let F := s0x_fac29 N.facets
+  have h1v : ⟪F.N 1,x 4-x 6⟫ = -((1-N.s)*N.h0*N.D^2) := by
+    rw [show x 4-x 6 = -(x 6-x 4) by abel, inner_neg_right]
+    rw [(fourthEdge_reverse_facing_values N).1]
+  have h1f : ⟪F.N 1,x 5-x 6⟫ = N.s*N.h0*N.D^2 := by
+    rw [← F.hN]
+    change N.f015.f (x 5)-N.f015.f (x 6) = _
+    dsimp only [NF29.f015,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have h4f : ⟪F.N 4,x 5-x 6⟫ = (N.t-1)*N.h2*N.D^2 := by
+    rw [← F.hN]
+    change N.f124.f (x 5)-N.f124.f (x 6) = _
+    dsimp only [NF29.f124,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have h4v : ⟪F.N 4,x 4-x 6⟫ = N.t*N.h2*N.D^2 := fourth0143_124_edge_facing N
+  obtain ⟨h6v,h6f⟩ := saturation_boundary_234_facings N
+  dsimp only [F] at h1v h1f h4v h4f
+  have hr : x 6-x 4 = -(x 4-x 6) := by abel
+  refine ⟨?_,?_,?_⟩ <;>
+    norm_num [f,saturationRayLinearValue,saturationRayUp,chamberCornerVector,Matrix.cons_val,
+      inner_add_right,real_inner_smul_right,h1v,h1f,h4v,h4f,h6v,h6f,H] <;>
+    simp only [hr,inner_neg_right,h1v,h4v,h6v] <;> ring
+
+open Chamber234Cert in
+private theorem saturation_lower24_length_value (N : NF29 x) (v : ℝ) :
+    saturationRayLinearValue N false ![0,-1,-v] (.inr 4) = v*N.D234 := by
+  norm_num [saturationRayLinearValue,saturationEndpointValues,saturationPlaneComparison,
+    saturationPlaneRows,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val]
+  ring
+
+/-- On the common left edge all signed facings follow from the
+shape signs and the interval. Only two depth comparisons remain. -/
+theorem saturationRayAffineFeasible_lower_of_shape_rows (N : NF29 x)
+    (hs : N.s < 1) (ht : N.t < 1) (hb0 : 0 < N.b0) (hb2 : N.b2 < 0)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hd : 0 < ((1-N.t)*(-N.a0)-N.s*N.b0)/
+      (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t))
+    (hh : 1 < N.h0) (hG : N.dG < 0) (hG4 : N.dG4 ≤ 0)
+    (hm : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*(N.b2+N.t*N.h2) <
+      N.b0*N.D234)
+    (hrows : let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+      let a := max ((1-N.s)/N.s) (N.D234/H)
+      0 < saturationRayLinearValue N false ![0,-1,-a] (.inr 6)) :
+    SaturationRayAffineFeasible N false := by
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+  let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+  let a := max ((1-N.s)/N.s) (N.D234/H)
+  let f := fun u v i => saturationRayLinearValue N false ![u,-1,-v] i
+  have hfar := hrows
+  obtain ⟨w,hw,hsw,htw,hdw,hMw,hHw⟩ := saturation234_lower_boundary_window N hs ht hb0 hb2 hK hd
+  change N.D234 < H*w at hHw
+  have hH : 0 < H := pos_of_mul_pos_left (N.d234.trans hHw) hw.le
+  have haw : a < w := max_lt
+    ((div_lt_iff₀ N.hs).2 (by simpa only [mul_comm] using hsw))
+    ((div_lt_iff₀ hH).2 (by simpa only [mul_comm] using hHw))
+  have ha : 0 < a := (div_pos (sub_pos.mpr hs) N.hs).trans_le (le_max_left _ _)
+  have hsa : 1-N.s ≤ N.s*a := by
+    simpa only [mul_comm] using (div_le_iff₀ N.hs).mp (le_max_left ((1-N.s)/N.s) (N.D234/H))
+  have hHa : N.D234 ≤ H*a := by
+    simpa only [mul_comm] using (div_le_iff₀ hH).mp (le_max_right ((1-N.s)/N.s) (N.D234/H))
+  have hta : (1-N.t)*a < N.t :=
+    (mul_le_mul_of_nonneg_left haw.le (sub_nonneg.mpr ht.le)).trans_lt htw
+  obtain ⟨h012,h023⟩ := saturation_lower_012_023_facings N a hsa hta hG hG4
+  have h035 := saturation_lower_035_facing N a ht hb0 hh hta.le
+  have hda : d*a < 1 := (mul_le_mul_of_nonneg_left haw.le hd.le).trans_lt hdw
+  have hM : 0 < saturation234CutFactor N :=
+    hd.trans (saturation234CutFactor_bounds N hs hb0 hb2 hK).1
+  have hMa : saturation234CutFactor N*a < 1 :=
+    (mul_le_mul_of_nonneg_left haw.le hM.le).trans_lt hMw
+  obtain ⟨h1,h4,h6⟩ := saturation_lower_threshold_values N a
+  obtain ⟨h1',_,h6'⟩ := saturation_lower_threshold_values N (a+1)
+  dsimp only at h1 h4 h6 h1' h6'
+  obtain ⟨h7,h8,h5,h5'⟩ := saturation_lower_edge_facings N a ha
+  change ∀ w, f 0 w (.inl 5) = 0 at h5
+  have hD : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  have hc1 : 0 ≤ f 0 a (.inl 1) := by
+    rw [show f 0 a (.inl 1) = _ from h1]
+    exact mul_nonneg (sub_nonneg.mpr hsa) (mul_pos N.hh0 hD).le
+  have hb1 : 0 < f 0 (a+1) (.inl 1)-f 0 a (.inl 1) := by
+    change 0 < saturationRayLinearValue N false ![0,-1,-(a+1)] (.inl 1) -
+      saturationRayLinearValue N false ![0,-1,-a] (.inl 1)
+    rw [h1',h1]
+    nlinarith only [mul_pos N.hs (mul_pos N.hh0 hD)]
+  have hc6 : 0 ≤ f 0 a (.inl 6) := by
+    rw [show f 0 a (.inl 6) = _ from h6]
+    exact mul_nonneg (sub_nonneg.mpr hHa) hD.le
+  have hb6 : 0 < f 0 (a+1) (.inl 6)-f 0 a (.inl 6) := by
+    change 0 < saturationRayLinearValue N false ![0,-1,-(a+1)] (.inl 6) -
+      saturationRayLinearValue N false ![0,-1,-a] (.inl 6)
+    rw [h6',h6]
+    nlinarith only [mul_pos hH hD]
+  have hc4 : 0 < f 0 a (.inl 4) := by
+    rw [show f 0 a (.inl 4) = _ from h4]
+    exact mul_pos (sub_pos.mpr hta) (mul_pos N.hh2 hD)
+  have h46 : 0 < f 0 a (.inr 2) := by
+    norm_num [f,saturationRayLinearValue,Matrix.cons_val]
+    simpa only [d,mul_neg] using hda
+  have h65 : 0 < f 0 a (.inr 3) := by
+    norm_num [f,saturationRayLinearValue,Matrix.cons_val]
+    linarith only [hMa]
+  have hlen : 0 < f 0 a (.inr 4) := by
+    change 0 < saturationRayLinearValue N false ![0,-1,-a] (.inr 4)
+    rw [saturation_lower24_length_value]
+    exact mul_pos ha N.d234
+  have hzero := (saturation_lower24_zero_iff N a hK hda).2 hm
+  apply saturationRayAffineFeasible_lower_of_left N a
+  rintro (i | i)
+  · fin_cases i
+    · exact Or.inl h012
+    · exact hc1.lt_or_eq.elim Or.inl (fun he => Or.inr ⟨he.symm,Or.inl hb1⟩)
+    · exact Or.inl h023
+    · exact Or.inl h035
+    · exact Or.inl hc4
+    · exact Or.inr ⟨h5 a,Or.inr ⟨by
+        change f 0 (a+1) (.inl 5)-f 0 a (.inl 5) = 0
+        rw [h5 (a+1),h5 a,sub_zero],by
+        change 0 < f 1 a (.inl 5)-f 0 a (.inl 5)
+        rw [h5 a,sub_zero]
+        exact h5'⟩⟩
+    · exact hc6.lt_or_eq.elim Or.inl (fun he => Or.inr ⟨he.symm,Or.inl hb6⟩)
+    · exact Or.inl h7
+    · exact Or.inl h8
+  · fin_cases i
+    · exact Or.inr ⟨by norm_num [saturationRayLinearValue,Matrix.cons_val],
+        Or.inr ⟨by norm_num [saturationRayLinearValue,Matrix.cons_val],by
+          norm_num [saturationRayLinearValue,Matrix.cons_val]⟩⟩
+    · exact Or.inl (by simpa [saturationRayLinearValue,Matrix.cons_val] using ha)
+    · exact Or.inl h46
+    · exact Or.inl h65
+    · exact Or.inl hlen
+    · exact Or.inl hzero
+    · exact Or.inl hfar
+    · exact Or.inl (by norm_num [saturationRayLinearValue,Matrix.cons_val])
+    · exact Or.inl (by norm_num [saturationRayLinearValue,Matrix.cons_val])
+
 private theorem saturationRayAffineFeasible_of_lower_slice (N : NF29 x) (v : ℝ)
     (hrows : ∀ i : Fin 9 ⊕ Fin 9,
       let f := fun u => saturationRayLinearValue N false ![u,-1,-v] i
@@ -7365,6 +7638,30 @@ theorem ChamberSaturationPlaneCover.of_lowerBoundary (N : NF29 x)
     (hlo : SaturationRayLowerBoundary N) (hhi : SaturationRayAffineFeasible N true) :
     ChamberSaturationPlaneCover N :=
   ChamberSaturationPlaneCover.of_affineFeasible N hs hp0 hp hh hb hr hd hlo.sound hhi
+
+/-- The lower strip of the saturation dispatcher is supplied by two
+shape comparisons. The upper strip keeps its affine feasibility test. -/
+theorem ChamberSaturationPlaneCover.of_lowerShapeRows (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (hd : 0 < ((1-N.t)*(-N.a0)-N.s*N.b0)/
+      (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t))
+    (hm : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*(N.b2+N.t*N.h2) <
+      N.b0*N.D234)
+    (hfar : let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+      let a := max ((1-N.s)/N.s) (N.D234/H)
+      0 < saturationRayLinearValue N false ![0,-1,-a] (.inr 6))
+    (hhi : SaturationRayAffineFeasible N true) : ChamberSaturationPlaneCover N := by
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  obtain ⟨hG,hG4,_⟩ := h.double_negative_both_below N hc hs
+  have hh := hh2.trans hh20
+  have hb := h.1.2.1
+  have hp0 := fourth0143_P0_pos N hb
+  have hK := add_pos (mul_pos N.ht (sub_pos.mpr hh)) hp0
+  have hr := (h.lowP0_lowerSlope_view N hc hs hp hf).1.trans
+    (fourth0143_lowerSlope_lt_upperSlope N hf)
+  exact ChamberSaturationPlaneCover.of_affineFeasible N hs hp0 hp hh hb hr.le hd
+    (saturationRayAffineFeasible_lower_of_shape_rows N hs hc.1 hb N.hb2 hK hd hh hG hG4.le hm hfar) hhi
 
 private theorem SaturationRayPlane.to_band (N : NF29 x) (cycle : ZMod 5 → Fin 7)
     (up down : Finset (Fin 9)) (upper : Bool) (e C : ℝ)
