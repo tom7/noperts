@@ -5783,6 +5783,18 @@ def ChamberSaturationRayCover (N : NF29 x) : Prop :=
   SaturationRayMenu N e W I.1 I.2 ∨
     ∃ cut, SaturationRayMenu N e W I.1 cut ∧ SaturationRayMenu N e W cut I.2
 
+/-- A cut that stays strictly on the safe side of the 234 facing threshold. -/
+noncomputable def saturation234CutFactor (N : NF29 x) : ℝ :=
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+  (d+min (N.s/(1-N.s)) (H/N.D234))/2
+
+noncomputable def saturation234Cut (N : NF29 x) (e : ℝ) : ℝ :=
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  saturation234CutFactor N*(d-fourth0143UpperSlope N*e)
+
 theorem ChamberSaturationRayCover.of_jointCut (N : NF29 x)
     (h : let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
       let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
@@ -6044,7 +6056,7 @@ noncomputable def saturationPlaneRows (N : NF29 x) (upper : Bool) : Fin 8 → Fi
   let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
   let r := fourth0143UpperSlope N
   let S := N.s+N.t-1
-  let cut := saturationJointCut N
+  let cut := saturation234Cut N
   let sign : ℝ := if upper then -1 else 1
   ![![0,1,0], ![d,-r,0], ![0,0,1], ![-d^2,2*d*r,1],
     ![-D*d,D*r-S*(N.h0-1),p], ![(N.s-D)*d,(D-N.s)*r-S*N.h0,p-N.t],
@@ -6268,7 +6280,7 @@ theorem saturationRayPlane_upper_of_orders (N : NF29 x) (q : Fin 3 → ℝ)
     (fun {_ _ _} a b => saturationPlaneComparison_trans N q true a b) h i flip
   exact ⟨front,back,Or.inr hrow⟩
 
-/-- A metric-uniform certificate for the two pieces at the 51 midpoint. -/
+/-- A metric-uniform certificate for the two pieces at the adapted cut. -/
 def ChamberSaturationPlaneCover (N : NF29 x) : Prop :=
   SaturationRayPlane N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} false ∧
   SaturationRayPlane N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} true
@@ -6426,7 +6438,7 @@ theorem saturationPlane_fifthEdge (N : NF29 x) (q : Fin 3 → ℝ) (upper : Bool
     (hq0 : 0 ≤ q 0) (hq2 : q 2 ≤ 0)
     (hq : let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
       let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
-      let M := (d+N.s/(1-N.s))/2
+      let M := saturation234CutFactor N
       if upper then M*q 2 < q 1 else q 1+(N.s*N.b0-N.t*N.a0)*q 0/K < M*q 2) :
     SaturationPlanePositive (saturationPlaneRows N upper)
       (saturationPlaneComparison N q (if upper then 5 else 6) (if upper then 6 else 5)) := by
@@ -6436,7 +6448,7 @@ theorem saturationPlane_fifthEdge (N : NF29 x) (q : Fin 3 → ℝ) (upper : Bool
   let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
   let r := fourth0143UpperSlope N
   let S := N.s+N.t-1
-  let M := (d+N.s/(1-N.s))/2
+  let M := saturation234CutFactor N
   let sign : ℝ := if upper then 1 else -1
   let T := if upper then 0 else q 0/K
   let E := if upper then q 0 else 0
@@ -6469,7 +6481,7 @@ theorem saturationPlane_fifthEdge (N : NF29 x) (q : Fin 3 → ℝ) (upper : Bool
   have h7 : R 7 = ![-sign*M*d,sign*M*r,sign] := by
     ext i
     cases upper <;> fin_cases i <;>
-      norm_num [R,saturationPlaneRows,saturationJointCut,Matrix.cons_val,sign]
+      norm_num [R,saturationPlaneRows,saturation234Cut,Matrix.cons_val,sign]
     all_goals dsimp [M,d,r,K,p]; ring
   have hgoal : saturationPlaneComparison N q (if upper then 5 else 6) (if upper then 6 else 5) =
       ![sign*S*d*q 1,sign*S*(q 0-r*q 1),-sign*S*q 2] := by
@@ -6529,7 +6541,7 @@ theorem ChamberSaturationPlaneCover.of_fifthEdge (N : NF29 x) (lower upper : Fin
     (hlo0 : 0 ≤ lower 0) (hlo2 : lower 2 ≤ 0) (hhi0 : 0 ≤ upper 0) (hhi2 : upper 2 ≤ 0)
     (hsigns : let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
       let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
-      let M := (d+N.s/(1-N.s))/2
+      let M := saturation234CutFactor N
       lower 1 < d*lower 2 ∧
         lower 1+(N.s*N.b0-N.t*N.a0)*lower 0/K < M*lower 2 ∧
         M*upper 2 < upper 1)
@@ -6584,7 +6596,7 @@ noncomputable def saturationRayLinearValue (N : NF29 x) (upper : Bool)
   let K := N.t*(N.h0-1)+p
   let F := N.s*N.b0-N.t*N.a0
   let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
-  let M := (d+N.s/(1-N.s))/2
+  let M := saturation234CutFactor N
   Sum.elim (fun i =>
     (if i ∈ saturationRayUp upper then 1 else -1) *
       ⟪(s0x_fac29 N.facets).N i,chamberCornerVector x q⟫)
@@ -6753,22 +6765,16 @@ theorem saturation_lower_boundary_base_rows (N : NF29 x)
   · norm_num [saturationRayLinearValue,Matrix.cons_val]
     norm_num at hdv
     linarith only [hdv]
-  · norm_num [saturationRayLinearValue,Matrix.cons_val]
-    norm_num at hMv
-    linarith only [hMv]
+  · have hM : saturation234CutFactor N ≤
+        (((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)+
+          N.s/(1-N.s))/2 := by
+      unfold saturation234CutFactor
+      linarith only [min_le_left (N.s/(1-N.s))
+        (((1-N.t)*(1-N.a2-N.h2)-N.s*N.b2)/N.D234)]
+    have hadapt := (mul_le_mul_of_nonneg_right hM hv.le).trans_lt hMv
+    norm_num [saturationRayLinearValue,Matrix.cons_val]
+    linarith only [hadapt]
 
-
-/-- A cut that stays strictly on the safe side of the 234 facing threshold. -/
-noncomputable def saturation234CutFactor (N : NF29 x) : ℝ :=
-  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
-  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
-  let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
-  (d+min (N.s/(1-N.s)) (H/N.D234))/2
-
-noncomputable def saturation234Cut (N : NF29 x) (e : ℝ) : ℝ :=
-  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
-  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
-  saturation234CutFactor N*(d-fourth0143UpperSlope N*e)
 
 /-- The 234-adapted cut feeds the same pair of length bands used
 by the saturation dispatcher. -/
@@ -6842,6 +6848,55 @@ theorem saturation234CutFactor_bounds (N : NF29 x)
   change d < (d+min (N.s/(1-N.s)) (H/N.D234))/2 ∧
     (d+min (N.s/(1-N.s)) (H/N.D234))/2 < min (N.s/(1-N.s)) (H/N.D234)
   constructor <;> linarith only [h]
+/-- At the adapted cut, there is a common interval for the three
+base-plane facet thresholds and the two lower depth bounds. -/
+theorem saturation234_lower_boundary_window (N : NF29 x)
+    (hs : N.s < 1) (ht : N.t < 1) (hb0 : 0 < N.b0) (hb2 : N.b2 < 0)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hd : 0 < ((1-N.t)*(-N.a0)-N.s*N.b0)/
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)) :
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+    ∃ v : ℝ, 0 < v ∧ 1-N.s < N.s*v ∧ (1-N.t)*v < N.t ∧ d*v < 1 ∧
+      saturation234CutFactor N*v < 1 ∧ N.D234 < H*v := by
+  intro d H
+  let M := saturation234CutFactor N
+  let A := 1-N.a2-N.h2
+  let B := -N.b2
+  let S := N.s+N.t-1
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hs' := sub_pos.mpr hs
+  have ht' := sub_pos.mpr ht
+  obtain ⟨hdM,hM⟩ := saturation234CutFactor_bounds N hs hb0 hb2 hK
+  change d < M at hdM
+  change M < min (N.s/(1-N.s)) (H/N.D234) at hM
+  have hMpos : 0 < M := hd.trans hdM
+  have hH : 0 < H := (mul_pos hMpos N.d234).trans
+    ((lt_div_iff₀ N.d234).mp (hM.trans_le (min_le_right _ _)))
+  have h234t : N.D234/H < N.t/(1-N.t) := by
+    rw [div_lt_div_iff₀ hH ht']
+    have he : N.t*H-N.D234*(1-N.t) = S*B := by dsimp [H,S,B,NF29.D234]; ring
+    change N.D234*(1-N.t) < N.t*H
+    linarith only [he,mul_pos hS (neg_pos.mpr hb2)]
+  have h234M : N.D234/H < 1/M := by
+    rw [div_lt_div_iff₀ hH hMpos,one_mul,mul_comm N.D234 M]
+    exact (lt_div_iff₀ N.d234).mp (hM.trans_le (min_le_right _ _))
+  have h015t : (1-N.s)/N.s < N.t/(1-N.t) :=
+    (div_lt_div_iff₀ N.hs ht').mpr (by nlinarith only [N.hst])
+  have h015M : (1-N.s)/N.s < 1/M := by
+    rw [div_lt_div_iff₀ N.hs hMpos,one_mul,mul_comm (1-N.s) M]
+    exact (lt_div_iff₀ hs').mp (hM.trans_le (min_le_left _ _))
+  obtain ⟨v,hlo,hhi⟩ := exists_between
+    (lt_min (max_lt h015t h234t) (max_lt h015M h234M))
+  have hvlo := (le_max_left _ _).trans_lt hlo
+  have hv : 0 < v := (div_pos hs' N.hs).trans hvlo
+  have hM1 : M*v < 1 := by
+    simpa only [mul_comm] using (lt_div_iff₀ hMpos).mp (hhi.trans_le (min_le_right _ _))
+  exact ⟨v,hv,by simpa only [mul_comm] using (div_lt_iff₀ N.hs).mp hvlo,
+    by simpa only [mul_comm] using (lt_div_iff₀ ht').mp (hhi.trans_le (min_le_left _ _)),
+    (mul_le_mul_of_nonneg_right hdM.le hv.le).trans_lt hM1,hM1,
+    by simpa only [mul_comm] using (div_lt_iff₀ hH).mp ((le_max_right _ _).trans_lt hlo)⟩
+
 private theorem saturation_boundary_234_facings (N : NF29 x) :
     let F := s0x_fac29 N.facets
     ⟪F.N 6,x 4-x 6⟫ = N.D234*N.D^2 ∧
@@ -7038,7 +7093,7 @@ theorem ChamberSaturationPlaneCover.of_affineFeasible (N : NF29 x)
   let K := N.t*(N.h0-1)+p
   let F := N.s*N.b0-N.t*N.a0
   let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
-  let M := (d+N.s/(1-N.s))/2
+  let M := saturation234CutFactor N
   have hc (upper : Bool) (r : Fin 3 → ℝ)
       (h : ∀ i : Fin 9, 0 < saturationRayLinearValue N upper r (.inl i)) :
       CellAt (s0x_fac29 N.facets) (saturationRayUp upper) (saturationRayUp upper)ᶜ
@@ -7161,12 +7216,12 @@ theorem Chamber29Remaining.rupert_of_saturationPlaneCover (N : NF29 x)
   have hu51 : (1-N.s)*C ≤ N.s*(d-r*e) := hm.2.2.1
   have hE : 0 ≤ e := hm.1
   have hW : r*e < d := hm.2.2.2.1
-  have hcut (y : ℝ) : saturationJointCut N y =
-      saturationJointCut N 0+(saturationJointCut N 1-saturationJointCut N 0)*y := by
-    simp only [saturationJointCut]
+  have hcut (y : ℝ) : saturation234Cut N y =
+      saturation234Cut N 0+(saturation234Cut N 1-saturation234Cut N 0)*y := by
+    simp only [saturation234Cut]
     ring
-  have check (upper : Bool) (hh : if upper then saturationJointCut N e ≤ C
-      else C ≤ saturationJointCut N e) :
+  have check (upper : Bool) (hh : if upper then saturation234Cut N e ≤ C
+      else C ≤ saturation234Cut N e) :
       ∀ i, 0 ≤ saturationPlaneEval (saturationPlaneRows N upper i) e C := by
     intro i
     fin_cases i <;> norm_num [saturationPlaneEval,saturationPlaneRows,Matrix.cons_val]
@@ -7183,13 +7238,13 @@ theorem Chamber29Remaining.rupert_of_saturationPlaneCover (N : NF29 x)
     · norm_num [d,r] at hu51
       nlinarith only [hu51]
     · cases upper
-      · change C ≤ saturationJointCut N e at hh
+      · change C ≤ saturation234Cut N e at hh
         norm_num at ⊢
         linarith only [hcut e,hh]
-      · change saturationJointCut N e ≤ C at hh
+      · change saturation234Cut N e ≤ C at hh
         norm_num at ⊢
         linarith only [hcut e,hh]
-  rcases le_total C (saturationJointCut N e) with ha | hb
+  rcases le_total C (saturation234Cut N e) with ha | hb
   · exact h.rupert_of_saturationRay N hc hs hp hf he _ _ _ (by decide) (by decide)
       C C ⟨le_rfl,le_rfl⟩ (hcover.1.to_band N _ _ _ false e C (check false ha))
   · exact h.rupert_of_saturationRay N hc hs hp hf he _ _ _ (by decide) (by decide)
