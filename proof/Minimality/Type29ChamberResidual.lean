@@ -7965,6 +7965,161 @@ theorem Chamber29Remaining.saturationCovectorCover_toPoint (N : NF29 x)
   · exact Or.inl (saturationCovectorBand_to_rayPoint N hl hm eLo eHi a b hband _ _ _ h01465)
   · exact Or.inr (saturationCovectorBand_to_rayPoint N hl hm eLo eHi a b hband _ _ _ h02465)
 
+/-- One choice of comparison for each alternating order of each quartet. -/
+abbrev SaturationQuartetChoices := Fin 5 → Bool → Fin 2 × Fin 2
+
+/-- The signed facings and the ten selected depth gaps are linear in the ray. -/
+noncomputable def saturationPointRow (N : NF29 x) (cycle : ZMod 5 → Fin 7)
+    (up : Finset (Fin 9)) (e W C : ℝ) (pick : SaturationQuartetChoices)
+    (q : Fin 3 → ℝ) : Fin 9 ⊕ (Fin 5 × Bool) → ℝ :=
+  Sum.elim (fun i => (if i ∈ up then 1 else -1) *
+      ⟪(s0x_fac29 N.facets).N i,chamberCornerVector x q⟫)
+    (fun j =>
+      let a := fun i => cycle (fifthPentagonQuartet j.1
+        (if j.2 then (![1,0,3,2] : Fin 4 → Fin 4) i else i))
+      let (u,v) := pick j.1 j.2
+      saturationRayDepth N e W C q (a (if v = 0 then 1 else 3)) -
+        saturationRayDepth N e W C q (a (if u = 0 then 0 else 2)))
+
+private theorem saturationPointRow_linear (N : NF29 x) (cycle : ZMod 5 → Fin 7)
+    (up : Finset (Fin 9)) (e W C : ℝ) (pick : SaturationQuartetChoices)
+    (q : Fin 3 → ℝ) (i : Fin 9 ⊕ (Fin 5 × Bool)) :
+    let f := fun q => saturationPointRow N cycle up e W C pick q i
+    f q = q 0*f ![1,0,0]+q 1*f ![0,1,0]+q 2*f ![0,0,1] := by
+  rcases i with i | i
+  · simp only [saturationPointRow,Sum.elim_inl,chamberCornerVector,Matrix.cons_val,Fin.isValue,
+      inner_add_right,real_inner_smul_right]
+    ring
+  · simp only [saturationPointRow,Sum.elim_inr,saturationRayDepth,Matrix.cons_val,Fin.isValue]
+    ring
+
+/-- Both saturation pentagons face down at 1456. Its supporting
+plane fixes the sign of the first corner coefficient. -/
+private theorem saturationPoint_q0_pos (N : NF29 x) (q : Fin 3 → ℝ)
+    (h : ⟪(s0x_fac29 N.facets).N 5,chamberCornerVector x q⟫ < 0) : 0 < q 0 := by
+  let F := s0x_fac29 N.facets
+  have hval (i : Fin 7) : ⟪F.N 5,x i-x 6⟫ = N.f1456.f (x i) := by
+    rw [← F.hN]
+    change N.f1456.f (x i)-N.f1456.f (x 6) = _
+    rw [N.f1456.zero 6 (by decide),sub_zero]
+  change ⟪F.N 5,chamberCornerVector x q⟫ < 0 at h
+  simp only [chamberCornerVector,inner_add_right,real_inner_smul_right,hval,
+    N.f1456.zero 4 (by decide),N.f1456.zero 5 (by decide),mul_zero,add_zero] at h
+  exact pos_of_mul_neg_left h (N.f1456.neg 3 (by decide)).le
+
+/-- Finite coefficient feasibility for a rim at one metric. Facet
+1456 allows the single normalization q₀=1 for both rims. -/
+def SaturationPointAffine (N : NF29 x) (cycle : ZMod 5 → Fin 7)
+    (up : Finset (Fin 9)) (e W C : ℝ) : Prop :=
+  ∃ pick : SaturationQuartetChoices,
+    let f := saturationPointRow N cycle up e W C pick
+    Minimality.GenericAffineFeas.StrictAffinePlane (f ![0,1,0]) (f ![0,0,1]) (f ![1,0,0])
+
+theorem saturationPointAffine_iff (N : NF29 x) (cycle : ZMod 5 → Fin 7)
+    (up down : Finset (Fin 9)) (hdown : down = upᶜ) (h5 : (5 : Fin 9) ∈ down) (e W C : ℝ) :
+    SaturationPointAffine N cycle up e W C ↔ SaturationRayBand N cycle up down e W C C := by
+  classical
+  have hcell (q : Fin 3 → ℝ) (pick : SaturationQuartetChoices) :
+      (∀ i : Fin 9, 0 < saturationPointRow N cycle up e W C pick q (.inl i)) ↔
+        CellAt (s0x_fac29 N.facets) up down (chamberCornerVector x q) := by
+    constructor
+    · intro hh
+      constructor
+      · intro i hi
+        simpa [saturationPointRow,hi] using hh i
+      · intro i hi
+        have hu : i ∉ up := Finset.mem_compl.mp (hdown ▸ hi)
+        simpa [saturationPointRow,hu] using hh i
+    · intro hh i
+      by_cases hi : i ∈ up
+      · simpa [saturationPointRow,hi] using hh.1 i hi
+      · have hd : i ∈ down := hdown.symm ▸ Finset.mem_compl.mpr hi
+        simpa [saturationPointRow,hi] using hh.2 i hd
+  constructor
+  · rintro ⟨pick,h⟩
+    let f := saturationPointRow N cycle up e W C pick
+    obtain ⟨u,v,hv⟩ := (Minimality.GenericAffineFeas.strictAffinePlane_iff
+      (f ![0,1,0]) (f ![0,0,1]) (f ![1,0,0])).mp h
+    let q : Fin 3 → ℝ := ![1,u,v]
+    have hq (i) : 0 < f q i := by
+      have he := saturationPointRow_linear N cycle up e W C pick q i
+      change f q i = _ at he
+      rw [he]
+      simpa [q,f,Matrix.cons_val] using hv i
+    refine ⟨q,(hcell q pick).1 (fun i => hq (.inl i)),?_⟩
+    intro i flip
+    refine ⟨(pick i flip).1,(pick i flip).2,fun y hy => ?_⟩
+    have hy' : y = C := by simpa using hy
+    subst y
+    apply sub_pos.mp
+    simpa only [f,saturationPointRow,Sum.elim_inr,Prod.mk.eta] using hq (.inr (i,flip))
+  · rintro ⟨q,hfac,hdepth⟩
+    have hq : 0 < q 0 := saturationPoint_q0_pos N q (hfac.2 5 h5)
+    have hdepth' (i : Fin 5) (flip : Bool) :
+        ∃ a b : Fin 2,
+          let v := fun j => cycle (fifthPentagonQuartet i
+            (if flip then (![1,0,3,2] : Fin 4 → Fin 4) j else j))
+          saturationRayDepth N e W C q (v (if a = 0 then 0 else 2)) <
+            saturationRayDepth N e W C q (v (if b = 0 then 1 else 3)) := by
+      obtain ⟨a,b,hab⟩ := hdepth i flip
+      exact ⟨a,b,hab C (Set.mem_insert C _)⟩
+    choose a b hab using hdepth'
+    let pick : SaturationQuartetChoices := fun i flip => (a i flip,b i flip)
+    let f := saturationPointRow N cycle up e W C pick
+    have hstrict (i) : 0 < f q i := by
+      rcases i with i | ⟨i,flip⟩
+      · exact (hcell q pick).2 hfac i
+      · exact sub_pos.mpr (hab i flip)
+    refine ⟨pick,(Minimality.GenericAffineFeas.strictAffinePlane_iff
+      (f ![0,1,0]) (f ![0,0,1]) (f ![1,0,0])).2 ⟨q 1/q 0,q 2/q 0,fun i => ?_⟩⟩
+    have he := saturationPointRow_linear N cycle up e W C pick q i
+    change f q i = _ at he
+    have he' : (f ![1,0,0] i+q 1/q 0*f ![0,1,0] i+q 2/q 0*f ![0,0,1] i)*q 0 = f q i := by
+      rw [he]
+      field_simp [hq.ne']; ring
+    exact pos_of_mul_pos_left (he'.symm ▸ hstrict i) hq.le
+
+/-- The 01465 rim has a second order certificate independent of
+vertex 0. The reverse chain blocks every alternating quartet. -/
+theorem saturationRayBand_upper_of_reverse_chain (N : NF29 x) (e W C : ℝ)
+    (q : Fin 3 → ℝ)
+    (hcell : CellAt (s0x_fac29 N.facets) {0,2,3,4,6,7,8} {1,5} (chamberCornerVector x q))
+    (h56 : saturationRayDepth N e W C q 5 < saturationRayDepth N e W C q 6)
+    (h64 : saturationRayDepth N e W C q 6 < saturationRayDepth N e W C q 4)
+    (h41 : saturationRayDepth N e W C q 4 < saturationRayDepth N e W C q 1) :
+    SaturationRayBand N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} e W C C := by
+  refine ⟨q,hcell,?_⟩
+  intro i flip
+  have atC {y : ℝ} (hy : y ∈ ({C,C} : Set ℝ)) : y = C := by simpa using hy
+  fin_cases i <;> cases flip
+  · exact ⟨1,0,fun _ hy => (atC hy).symm ▸ h41⟩
+  · exact ⟨1,1,fun _ hy => (atC hy).symm ▸ h64⟩
+  · exact ⟨1,0,fun _ hy => (atC hy).symm ▸ h41⟩
+  · exact ⟨1,1,fun _ hy => (atC hy).symm ▸ h56.trans h64⟩
+  · exact ⟨1,0,fun _ hy => (atC hy).symm ▸ h64.trans h41⟩
+  · exact ⟨1,1,fun _ hy => (atC hy).symm ▸ h56⟩
+  · exact ⟨1,0,fun _ hy => (atC hy).symm ▸ h64⟩
+  · exact ⟨1,1,fun _ hy => (atC hy).symm ▸ h56⟩
+  · exact ⟨1,0,fun _ hy => (atC hy).symm ▸ h64⟩
+  · exact ⟨0,0,fun _ hy => (atC hy).symm ▸ h41⟩
+
+/-- The finite test for either rim is equivalent to the pointwise
+guard in the active Type 29 residue. -/
+theorem chamberSaturationRayPoint_iff_affine (N : NF29 x) :
+    let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+    let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    let W := -d+fourth0143UpperSlope N*e
+    ChamberSaturationRayPoint N ↔
+      SaturationPointAffine N saturationCovector01465Cycle {0,2,3,4,6,7,8} e W C ∨
+      SaturationPointAffine N saturationCovector02465Cycle {2,3,6,7,8} e W C := by
+  intro e C d W
+  change SaturationRayMenu N e W C C ↔ _
+  unfold SaturationRayMenu
+  exact or_congr
+    (saturationPointAffine_iff N _ _ _ (by decide) (by decide) e W C).symm
+    (saturationPointAffine_iff N _ _ _ (by decide) (by decide) e W C).symm
+
 /-- Metric restrictions from the closed 0143 axial interval. These
 apply in low P0 once the three strict lower-ray facings hold. -/
 def LowP0AxialResidual29 (N : NF29 x) : Prop :=
