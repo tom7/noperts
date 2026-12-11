@@ -2,9 +2,13 @@
 Copyright (c) 2026 The Nopert Project Authors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Minimality.Type24ChamberAssembly
-import Minimality.GLTLeaf
-import Minimality.RCell24
+module
+
+public import Minimality.Type24ChamberAssembly
+public import Minimality.GLTLeaf
+public import Minimality.RCell24
+
+@[expose] public section
 
 /-!
 # `CoreRest` from `CornerOpen` and `T3Open` (`Type24CornerOpen`)

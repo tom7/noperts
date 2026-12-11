@@ -1,5 +1,9 @@
-import Minimality.Type24TailFinal
-import Minimality.Type24TMH3B
+module
+
+public import Minimality.Type24TailFinal
+public import Minimality.Type24TMH3B
+
+@[expose] public section
 
 /-!
 # The type-24 tail region `T` is Rupert

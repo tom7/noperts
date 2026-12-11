@@ -2,10 +2,14 @@
 Copyright (c) 2026 The Nopert Project Authors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Minimality.Type24KenobiFree
-import Minimality.Type24TailRegion
-import Minimality.Type24CollarFinal
-import Minimality.Type24Moat
+module
+
+public import Minimality.Type24KenobiFree
+public import Minimality.Type24TailRegion
+public import Minimality.Type24CollarFinal
+public import Minimality.Type24Moat
+
+@[expose] public section
 
 /-!
 # Type 24 Chamber Assembly (`Type24ChamberAssembly`)
