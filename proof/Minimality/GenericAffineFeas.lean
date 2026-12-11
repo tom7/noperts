@@ -214,6 +214,17 @@ theorem PositiveAffineBoundary.exists_pos {ι : Type*} [Fintype ι] [Nonempty ι
   obtain ⟨u,hu0,hurows⟩ := (positiveAffineInterval_iff _ _).mp hu
   exact ⟨u,hu0,v,hv,fun i => by linarith only [hurows i]⟩
 
+/-- An affine function (given by its secant identity on `[a, b]`) that is nonnegative at the
+left end and positive at the right end is positive at every `y` in `(a, b]`. Only the identity
+`(b-a) f y = (b-y) f a + (y-a) f b` is used, so any `f` that is affine on the interval will do. -/
+theorem affine_pos_of_weak_lower {a b y : ℝ} (hy : y ∈ Set.Ioc a b)
+    (f : ℝ → ℝ) (he : (b-a)*f y = (b-y)*f a+(y-a)*f b)
+    (ha : 0 ≤ f a) (hb : 0 < f b) : 0 < f y := by
+  apply pos_of_mul_pos_right _ (sub_nonneg.mpr (hy.1.le.trans hy.2))
+  rw [he]
+  exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr hy.2) ha)
+    (mul_pos (sub_pos.mpr hy.1) hb)
+
 end Minimality.GenericAffineFeas
 
 end

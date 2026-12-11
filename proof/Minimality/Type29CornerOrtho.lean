@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type29Hole
 public import Minimality.Tilt
+public import Minimality.GenericTiltLex
 
 @[expose] public section
 
@@ -135,18 +136,13 @@ private theorem isOpen_pentNeg :
   exact h1.inter (h2.inter (h3.inter h4))
 
 private theorem eventually_lt_tilt {a b u v : ℝ³} (h : ⟪a, u⟫ < ⟪b, u⟫) :
-    ∀ᶠ ε in 𝓝[>] (0 : ℝ), ⟪a, u + ε • v⟫ < ⟪b, u + ε • v⟫ := by
-  have hc : Continuous fun ε : ℝ => ⟪a, u + ε • v⟫ - ⟪b, u + ε • v⟫ := by fun_prop
-  have h0 : (fun ε : ℝ => ⟪a, u + ε • v⟫ - ⟪b, u + ε • v⟫) 0 < 0 := by simpa using sub_lt_zero.mpr h
-  exact (hc.continuousAt.eventually (isOpen_Iio.mem_nhds h0)).filter_mono nhdsWithin_le_nhds |>.mono
-    fun _ hε => sub_lt_zero.mp hε
+    ∀ᶠ ε in 𝓝[>] (0 : ℝ), ⟪a, u + ε • v⟫ < ⟪b, u + ε • v⟫ :=
+  Minimality.GenericTiltLex.eventually_inner_lt_lex (Or.inl h)
 
 private theorem eventually_lt_tilt_eq {a b u v : ℝ³} (hu : ⟪a, u⟫ = ⟪b, u⟫)
     (hv : ⟪a, v⟫ < ⟪b, v⟫) :
-    ∀ᶠ ε in 𝓝[>] (0 : ℝ), ⟪a, u + ε • v⟫ < ⟪b, u + ε • v⟫ := by
-  filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
-  simp only [inner_add_right, real_inner_smul_right, hu]
-  linarith [mul_lt_mul_of_pos_left hv hε]
+    ∀ᶠ ε in 𝓝[>] (0 : ℝ), ⟪a, u + ε • v⟫ < ⟪b, u + ε • v⟫ :=
+  Minimality.GenericTiltLex.eventually_inner_lt_lex (Or.inr ⟨hu, hv⟩)
 
 private theorem corner34_35_pent_dets {x : Fin 7 → ℝ³} (N : NF29 x) (hb0 : 0 < N.b0)
     (ha0' : N.a0 + N.h0 * N.s < 0) (hb2' : N.b2 + N.h2 * N.t < 0)

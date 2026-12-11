@@ -27,7 +27,7 @@ open Minimality.GenQuad Minimality.H21 Minimality.H29K1 Minimality.H29S
 namespace Minimality.H29
 
 export Minimality.GenericAffineFeas (PositiveAffineInterval positiveAffineInterval_iff StrictAffinePlane
-  strictAffinePlane_iff)
+  strictAffinePlane_iff affine_pos_of_weak_lower)
 
 variable {x : Fin 7 → ℝ³}
 
@@ -5003,14 +5003,6 @@ private theorem quadratic_nonneg_of_controls {a b y : ℝ} (hy : y ∈ Set.Icc a
       (add_nonneg (mul_nonneg (sq_nonneg _) ha)
         (mul_nonneg (mul_nonneg (sub_nonneg.mpr hy.2) (sub_nonneg.mpr hy.1)) hm))
       (mul_nonneg (sq_nonneg _) hb)
-
-private theorem affine_pos_of_weak_lower {a b y : ℝ} (hy : y ∈ Set.Ioc a b)
-    (f : ℝ → ℝ) (he : (b-a)*f y = (b-y)*f a+(y-a)*f b)
-    (ha : 0 ≤ f a) (hb : 0 < f b) : 0 < f y := by
-  apply pos_of_mul_pos_right _ (sub_nonneg.mpr (hy.1.le.trans hy.2))
-  rw [he]
-  exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr hy.2) ha)
-    (mul_pos (sub_pos.mpr hy.1) hb)
 
 private theorem saturationCovector_facing_interval (N : NF29 x)
     (up down : Finset (Fin 9)) (n : Fin 3 → ℝ) (a b e : ℝ) (p : Fin 3 → ℝ) (he : e ∈ Set.Icc a b)
@@ -10402,8 +10394,9 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit (N : NF29 x)
 
 open Chamber234Cert in
 /-- On the double facing tie, the limiting 02465 ray has both
-the 05 and 46 comparisons. Only its 24 depth gap remains. -/
-theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tie24 (N : NF29 x)
+the 05 and 46 comparisons. Either 20 or 24 therefore supplies
+the remaining strict comparison. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieDepth (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
@@ -10414,12 +10407,12 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tie24 (N : NF29 x)
     (v : ℝ) (hv : 0 ≤ v) (hiv : (1-N.t)*v ≤ N.t)
     (hfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
       (chamberCornerVector x ![0,-1,-v]))
-    (h24 : let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+    (hdepth : let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
       let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
       let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/
         (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
       let z := saturationRayDepth N e (-d+fourth0143UpperSlope N*e) C ![0,-1,-v]
-      z 2 < z 4) : ChamberSaturationRayPoint N := by
+      z 2 < z 0 ∨ z 2 < z 4) : ChamberSaturationRayPoint N := by
   let S := N.s+N.t-1
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let K := N.t*(N.h0-1)+p
@@ -10464,9 +10457,36 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tie24 (N : NF29 x)
     change z 5-z 0 = _ at heq
     rw [heq]
     norm_num [Matrix.cons_val] <;> ring
-  exact h.saturationRayPoint_of_lowerLimit N hc hs hp v hfac (Or.inl
-    ⟨sub_pos.mp (h05v.symm ▸ mul_pos N.d035 (sub_pos.mpr hdv)),h24,
-      sub_pos.mp (h46v.symm ▸ mul_pos hS ha)⟩)
+  have h05 : z 0 < z 5 := sub_pos.mp (h05v.symm ▸ mul_pos N.d035 (sub_pos.mpr hdv))
+  have h46 : z 4 < z 6 := sub_pos.mp (h46v.symm ▸ mul_pos hS ha)
+  have horders : SaturationLower46Orders (fun i j => z i < z j) := by
+    change z 2 < z 0 ∨ z 2 < z 4 at hdepth
+    exact hdepth.elim (fun hh => Or.inr (Or.inl ⟨h05,hh⟩))
+      (fun hh => Or.inr (Or.inr (Or.inl ⟨h05,hh⟩)))
+  exact Or.inr (h.saturationRayBand_lower_of_closed_ray N hc hs hp e W C _ hfac
+    ((saturationLower46Orders_iff _ h46).1 horders))
+
+open Chamber234Cert in
+/-- On the double facing tie, the limiting 02465 ray has both
+the 05 and 46 comparisons. Only its 24 depth gap remains. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tie24 (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (v : ℝ) (hv : 0 ≤ v) (hiv : (1-N.t)*v ≤ N.t)
+    (hfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
+      (chamberCornerVector x ![0,-1,-v]))
+    (h24 : let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+      let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+      let z := saturationRayDepth N e (-d+fourth0143UpperSlope N*e) C ![0,-1,-v]
+      z 2 < z 4) : ChamberSaturationRayPoint N :=
+  h.saturationRayPoint_of_lowerLimit_tieDepth N hc hs hf he h035 htie v hv hiv hfac (Or.inr h24)
 
 open Chamber234Cert in
 /-- The limiting-ray 24 gap along the affine 03 length floor. -/
@@ -10489,10 +10509,39 @@ def SaturationLimit24Shape (N : NF29 x) (v : ℝ) : Prop :=
   0 < saturationLimit24On03 N v 0 ∧ 0 < saturationLimit24On03 N v E
 
 open Chamber234Cert in
+/-- The 24 gap evaluated on the tangent to the Schur parabola
+at coupling z. This is affine in the running coupling e. -/
+noncomputable def saturationLimit24OnTangent (N : NF29 x) (v z e : ℝ) : ℝ :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let r := fourth0143UpperSlope N
+  let Q := r^2+fourth0143LowerSlope N
+  let C := d^2-Q*z^2+(2*Q*z-2*d*r)*e
+  let depth := saturationRayDepth N e (-d+r*e) C ![0,-1,-v]
+  depth 4-depth 2
+
+/-- A common convex combination of the 03 floor and one Schur
+tangent is strict at both coupling endpoints. -/
+def SaturationLimit24MixedShape (N : NF29 x) (v : ℝ) : Prop :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+fourth0143UpperSlope N*F)
+  ∃ z w : ℝ, w ∈ Set.Icc 0 1 ∧
+    0 < w*saturationLimit24On03 N v 0+(1-w)*saturationLimit24OnTangent N v z 0 ∧
+    0 < w*saturationLimit24On03 N v E+(1-w)*saturationLimit24OnTangent N v z E
+
+theorem SaturationLimit24Shape.mixed (N : NF29 x) (v : ℝ)
+    (h : SaturationLimit24Shape N v) : SaturationLimit24MixedShape N v := by
+  obtain ⟨h0,hE⟩ := h
+  exact ⟨0,1,⟨zero_le_one,le_rfl⟩,by simpa using h0,by simpa using hE⟩
+
+open Chamber234Cert in
 /-- On the double facing tie, a fixed limiting ray covers the
-whole metric region if its 03-floor gaps are positive at the two
-coupling endpoints. -/
-theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieShape (N : NF29 x)
+whole metric region if a common mixture of its two lower estimates
+has strict endpoint gaps. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieMixed (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
@@ -10502,7 +10551,7 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieShape (N : NF29 x
     (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
     (v : ℝ) (hv : 0 ≤ v) (hiv : (1-N.t)*v ≤ N.t)
     (hfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
-      (chamberCornerVector x ![0,-1,-v])) (hshape : SaturationLimit24Shape N v) :
+      (chamberCornerVector x ![0,-1,-v])) (hshape : SaturationLimit24MixedShape N v) :
     ChamberSaturationRayPoint N := by
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let K := N.t*(N.h0-1)+p
@@ -10531,13 +10580,14 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieShape (N : NF29 x
     apply (lt_div_iff₀ (add_pos hK (mul_pos hr hF))).2
     dsimp only [W] at hcap
     nlinarith only [hcap]
-  obtain ⟨h0,hE⟩ := hshape
-  change 0 < saturationLimit24On03 N v E at hE
-  have haff : E*saturationLimit24On03 N v e =
-      (E-e)*saturationLimit24On03 N v 0+e*saturationLimit24On03 N v E := by
-    dsimp only [saturationLimit24On03,saturationRayDepth]
+  obtain ⟨u,w,hw,h0,hE⟩ := hshape
+  let g (e : ℝ) := w*saturationLimit24On03 N v e+(1-w)*saturationLimit24OnTangent N v u e
+  change 0 < g 0 at h0
+  change 0 < g E at hE
+  have haff : E*g e = (E-e)*g 0+e*g E := by
+    dsimp only [g,saturationLimit24On03,saturationLimit24OnTangent,saturationRayDepth]
     ring
-  have hgap : 0 < saturationLimit24On03 N v e := by
+  have hgap : 0 < g e := by
     apply pos_of_mul_pos_right _ (he0.trans heE.le)
     rw [haff]
     exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr heE) h0) (mul_nonneg he0 hE.le)
@@ -10548,9 +10598,75 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieShape (N : NF29 x
       (C₁-C₂)*v*N.D234 := by
     norm_num [saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val] <;> ring
   have hdelta' : z 4-z 2-saturationLimit24On03 N v e = (C-lo)*v*N.D234 := hdelta C lo
-  have hpos : 0 < z 4-z 2 := hgap.trans_le (sub_nonneg.mp
-    (hdelta'.symm ▸ mul_nonneg (mul_nonneg (sub_nonneg.mpr hC) hv) N.d234.le))
-  exact h.saturationRayPoint_of_lowerLimit_tie24 N hc hs hf he h035 htie v hv hiv hfac (sub_pos.mp hpos)
+  let Q := r^2+fourth0143LowerSlope N
+  let tangent := d^2-Q*u^2+(2*Q*u-2*d*r)*e
+  have hl := (h.lowP0_lowerSlope_view N hc hs hp hf).1
+  have htangent : tangent ≤ C := by
+    have hQ : 0 ≤ Q := add_nonneg (sq_nonneg r) hl.le
+    have hdiff : W^2+fourth0143LowerSlope N*e^2-tangent = Q*(e-u)^2 := by
+      dsimp only [W,tangent,Q]
+      ring
+    have hschur : W^2+fourth0143LowerSlope N*e^2 < C := hm.2.1
+    linarith only [hdiff,hschur,mul_nonneg hQ (sq_nonneg (e-u))]
+  have hdelta₂ : z 4-z 2-saturationLimit24OnTangent N v u e = (C-tangent)*v*N.D234 :=
+    hdelta C tangent
+  have h03le : saturationLimit24On03 N v e ≤ z 4-z 2 := sub_nonneg.mp
+    (hdelta'.symm ▸ mul_nonneg (mul_nonneg (sub_nonneg.mpr hC) hv) N.d234.le)
+  have htle : saturationLimit24OnTangent N v u e ≤ z 4-z 2 := sub_nonneg.mp
+    (hdelta₂.symm ▸ mul_nonneg (mul_nonneg (sub_nonneg.mpr htangent) hv) N.d234.le)
+  have hle : g e ≤ z 4-z 2 := by
+    dsimp only [g]
+    linarith only [mul_le_mul_of_nonneg_left h03le hw.1,
+      mul_le_mul_of_nonneg_left htle (sub_nonneg.mpr hw.2)]
+  exact h.saturationRayPoint_of_lowerLimit_tie24 N hc hs hf he h035 htie v hv hiv hfac
+    (sub_pos.mp (hgap.trans_le hle))
+
+open Chamber234Cert in
+/-- On the double facing tie, a fixed limiting ray covers the
+whole metric region if its 03-floor gaps are positive at the two
+coupling endpoints. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieShape (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (v : ℝ) (hv : 0 ≤ v) (hiv : (1-N.t)*v ≤ N.t)
+    (hfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
+      (chamberCornerVector x ![0,-1,-v])) (hshape : SaturationLimit24Shape N v) :
+    ChamberSaturationRayPoint N :=
+  h.saturationRayPoint_of_lowerLimit_tieMixed N hc hs hf he h035 htie v hv hiv hfac
+    (hshape.mixed N v)
+
+/-- Either admissible limiting endpoint with positive mixed lower
+gaps at both coupling endpoints discharges the saturation guard. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieMixedEndpoints (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (hshape : (1 ≤ N.a2+N.h2 ∧ SaturationLimit24MixedShape N ((1-N.s)/N.s)) ∨
+      SaturationLimit24MixedShape N (N.t/(1-N.t))) : ChamberSaturationRayPoint N := by
+  have ht := sub_pos.mpr hc.1
+  rcases hshape with ⟨ha,hlo⟩ | hhi
+  · have hv : ((1-N.s)/N.s)*N.s = 1-N.s := div_mul_cancel₀ _ N.hs.ne'
+    have hb : (1-N.t)*((1-N.s)/N.s) ≤ N.t := by
+      apply le_of_mul_le_mul_right _ N.hs
+      rw [mul_assoc,hv]
+      nlinarith only [N.hst]
+    exact h.saturationRayPoint_of_lowerLimit_tieMixed N hc hs hf he h035 htie _
+      (div_nonneg (sub_nonneg.mpr hs.le) N.hs.le) hb
+      (h.saturationLowerLimit_015_facings N hc hs ha) hlo
+  · have hv : (1-N.t)*(N.t/(1-N.t)) = N.t := by
+      rw [mul_comm,div_mul_cancel₀ _ ht.ne']
+    exact h.saturationRayPoint_of_lowerLimit_tieMixed N hc hs hf he h035 htie _
+      (div_nonneg N.ht.le ht.le) hv.le
+      (h.saturationLowerLimit_124_facings N hc hs) hhi
 
 /-- Either admissible limiting endpoint with positive 03-floor
 gaps at both coupling endpoints discharges the saturation guard. -/
@@ -10564,21 +10680,179 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieEndpoints (N : NF
     (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
     (hshape : (1 ≤ N.a2+N.h2 ∧ SaturationLimit24Shape N ((1-N.s)/N.s)) ∨
       SaturationLimit24Shape N (N.t/(1-N.t))) : ChamberSaturationRayPoint N := by
-  have ht := sub_pos.mpr hc.1
-  rcases hshape with ⟨ha,hlo⟩ | hhi
-  · have hv : ((1-N.s)/N.s)*N.s = 1-N.s := div_mul_cancel₀ _ N.hs.ne'
-    have hb : (1-N.t)*((1-N.s)/N.s) ≤ N.t := by
-      apply le_of_mul_le_mul_right _ N.hs
-      rw [mul_assoc,hv]
-      nlinarith only [N.hst]
-    exact h.saturationRayPoint_of_lowerLimit_tieShape N hc hs hf he h035 htie _
-      (div_nonneg (sub_nonneg.mpr hs.le) N.hs.le) hb
-      (h.saturationLowerLimit_015_facings N hc hs ha) hlo
-  · have hv : (1-N.t)*(N.t/(1-N.t)) = N.t := by
-      rw [mul_comm,div_mul_cancel₀ _ ht.ne']
-    exact h.saturationRayPoint_of_lowerLimit_tieShape N hc hs hf he h035 htie _
-      (div_nonneg N.ht.le ht.le) hv.le
-      (h.saturationLowerLimit_124_facings N hc hs) hhi
+  apply h.saturationRayPoint_of_lowerLimit_tieMixedEndpoints N hc hs hf he h035 htie
+  exact hshape.elim (fun ⟨ha,hl⟩ => Or.inl ⟨ha,hl.mixed N _⟩) (fun hr => Or.inr (hr.mixed N _))
+
+/-- The lower end of the feasible limiting-ray interval is the
+larger of the 015 and 234 facing thresholds. -/
+noncomputable def saturationLowerLimitMin (N : NF29 x) : ℝ :=
+  max ((1-N.s)/N.s) (N.D234/((1-N.t)*(1-N.a2-N.h2)-N.s*N.b2))
+
+theorem saturationLowerLimitMin_bounds (N : NF29 x) (ht : N.t < 1) (hs : N.s < 1) :
+    let v := saturationLowerLimitMin N
+    0 ≤ v ∧ 1-N.s ≤ N.s*v ∧ (1-N.t)*v ≤ N.t ∧
+      N.D234 ≤ ((1-N.t)*(1-N.a2-N.h2)-N.s*N.b2)*v := by
+  intro v
+  let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+  let u := N.t/(1-N.t)
+  have ht' := sub_pos.mpr ht
+  have hu : u*(1-N.t) = N.t := div_mul_cancel₀ _ ht'.ne'
+  have hu0 : 0 < u := div_pos N.ht ht'
+  have hid : H*N.t-N.D234*(1-N.t) = (-N.b2)*(N.s+N.t-1) := by
+    dsimp only [H,NF29.D234]
+    ring
+  have hD : N.D234 < H*u := by
+    apply lt_of_mul_lt_mul_right _ ht'.le
+    rw [mul_assoc,hu]
+    linarith only [hid,mul_pos (neg_pos.mpr N.hb2) (sub_pos.mpr N.hst)]
+  have hH : 0 < H := pos_of_mul_pos_left (N.d234.trans hD) hu0.le
+  have h1 : (1-N.s)/N.s ≤ u := by
+    apply (div_le_iff₀ N.hs).2
+    apply le_of_mul_le_mul_right _ ht'
+    rw [mul_right_comm,hu]
+    nlinarith only [N.hst]
+  have h2 : N.D234/H ≤ u := (div_le_iff₀ hH).2 (by simpa [mul_comm] using hD.le)
+  have hmax : v ≤ u := max_le h1 h2
+  have hv : (1-N.s)/N.s ≤ v := le_max_left _ _
+  refine ⟨(div_nonneg (sub_nonneg.mpr hs.le) N.hs.le).trans hv,?_,?_,?_⟩
+  · simpa [mul_comm] using (div_le_iff₀ N.hs).1 hv
+  · exact (mul_le_mul_of_nonneg_left hmax ht'.le).trans (by simpa [mul_comm] using hu.le)
+  · have h3 : N.D234/H ≤ v := le_max_right _ _
+    have h4 := (div_le_iff₀ hH).1 h3
+    dsimp only [H] at h4
+    nlinarith only [h4]
+
+/-- The two ends of the full limiting-ray interval give a
+shape-only cover test even when the 015 ray fails facet 234. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieFullEndpoints (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (hshape : SaturationLimit24MixedShape N (saturationLowerLimitMin N) ∨
+      SaturationLimit24MixedShape N (N.t/(1-N.t))) : ChamberSaturationRayPoint N := by
+  rcases hshape with hlo | hhi
+  · obtain ⟨hv,h1,h2,h3⟩ := saturationLowerLimitMin_bounds N hc.1 hs
+    exact h.saturationRayPoint_of_lowerLimit_tieMixed N hc hs hf he h035 htie _ hv h2
+      (h.saturationLowerLimit_facings N hc hs _ h1 h2 h3) hlo
+  · exact h.saturationRayPoint_of_lowerLimit_tieMixedEndpoints N hc hs hf he h035 htie (Or.inr hhi)
+
+open Chamber234Cert in
+/-- The 24 comparison is affine along the limiting interval.
+At a fixed metric one of its two endpoints attains the maximum. -/
+theorem saturationLimit24_interval_iff (N : NF29 x) (e W C : ℝ)
+    (ht : N.t < 1) (hs : N.s < 1) :
+    let a := saturationLowerLimitMin N
+    let b := N.t/(1-N.t)
+    let gap := fun v : ℝ => saturationRayDepth N e W C ![0,-1,-v] 4 -
+      saturationRayDepth N e W C ![0,-1,-v] 2
+    (∃ v ∈ Set.Icc a b, 0 < gap v) ↔ 0 < gap a ∨ 0 < gap b := by
+  intro a b gap
+  obtain ⟨_,_,ha,_⟩ := saturationLowerLimitMin_bounds N ht hs
+  have hab : a ≤ b := by
+    exact (le_div_iff₀ (sub_pos.mpr ht)).2 (by simpa [mul_comm] using ha)
+  have hlin (u v : ℝ) : gap u-gap v = (u-v)*(gap 1-gap 0) := by
+    norm_num [gap,saturationRayDepth,Matrix.cons_val]
+    ring
+  constructor
+  · rintro ⟨v,hv,hpos⟩
+    by_cases hm : 0 ≤ gap 1-gap 0
+    · exact Or.inr (hpos.trans_le (sub_nonneg.mp ((hlin b v).symm ▸
+        mul_nonneg (sub_nonneg.mpr hv.2) hm)))
+    · exact Or.inl (hpos.trans_le (sub_nonneg.mp ((hlin a v).symm ▸
+        mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hv.1) (le_of_not_ge hm))))
+  · rintro (ha | hb)
+    · exact ⟨a,⟨le_rfl,hab⟩,ha⟩
+    · exact ⟨b,⟨hab,le_rfl⟩,hb⟩
+
+/-- A combination of the two successful limiting-ray comparisons
+in which the length coefficient cancels on the double tie. -/
+noncomputable def saturationLimitJointGap (N : NF29 x) (v e : ℝ) : ℝ :=
+  let S := N.s+N.t-1
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let P := NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t
+  let T := N.D234
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let W := -d+fourth0143UpperSlope N*e
+  S*(T*N.h0-S*N.h2)*e*v+(T*(D-S)+S*(S-P))*(-1-W*v)
+
+/-- Both coupling endpoints test a uniform 20-or-24 cover. -/
+def SaturationLimitJointShape (N : NF29 x) (v : ℝ) : Prop :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+fourth0143UpperSlope N*F)
+  0 < saturationLimitJointGap N v 0 ∧ 0 < saturationLimitJointGap N v E
+
+open Chamber234Cert in
+/-- The limiting ray covers the whole metric region if its
+length-independent joint gap is strict at both coupling endpoints. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieJoint (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (v : ℝ) (hv : 0 ≤ v) (hiv : (1-N.t)*v ≤ N.t)
+    (hfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
+      (chamberCornerVector x ![0,-1,-v])) (hshape : SaturationLimitJointShape N v) :
+    ChamberSaturationRayPoint N := by
+  let S := N.s+N.t-1
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let r := fourth0143UpperSlope N
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+r*F)
+  let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let W := -d+r*e
+  let z := saturationRayDepth N e W C ![0,-1,-v]
+  have hp : p < N.t := by dsimp only [p]; linarith only [htie,hs]
+  have hm := h.saturationCovector_metric_domain N hc hs hp hf he
+  have he0 : 0 ≤ e := hm.1
+  have hcap := hm.2.2.2.2.1
+  change K*e < F*(-W) at hcap
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20)))
+    (fourth0143_P0_pos N h.1.2.1)
+  have hF : 0 < F := sub_pos.mpr
+    ((mul_neg_of_pos_of_neg N.ht N.ha0).trans (mul_pos N.hs h.1.2.1))
+  have hr := (h.lowP0_lowerSlope_view N hc hs hp hf).1.trans
+    (fourth0143_lowerSlope_lt_upperSlope N hf)
+  have heE : e < E := by
+    apply (lt_div_iff₀ (add_pos hK (mul_pos hr hF))).2
+    dsimp only [W] at hcap
+    nlinarith only [hcap]
+  obtain ⟨h0,hE⟩ := hshape
+  change 0 < saturationLimitJointGap N v E at hE
+  have haff : E*saturationLimitJointGap N v e =
+      (E-e)*saturationLimitJointGap N v 0+e*saturationLimitJointGap N v E := by
+    dsimp only [saturationLimitJointGap]
+    ring
+  have hpos : 0 < saturationLimitJointGap N v e := by
+    apply pos_of_mul_pos_right _ (he0.trans heE.le)
+    rw [haff]
+    exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr heE) h0) (mul_nonneg he0 hE.le)
+  have hj : (S-N.D234)*(z 4-z 2)+N.D234*(z 0-z 2) = saturationLimitJointGap N v e := by
+    norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
+      NF29.S_sp,S,saturationLimitJointGap,W,r,NF29.D234,NF29.P2_sp,d,K,p,htie]
+    ring
+  have hT : N.D234 < S := (h.double_negative_shape_bounds N hc).2.2.2.2.1.trans_eq htie
+  apply h.saturationRayPoint_of_lowerLimit_tieDepth N hc hs hf he h035 htie v hv hiv hfac
+  change z 2 < z 0 ∨ z 2 < z 4
+  by_contra! hfail
+  have hn := add_nonpos (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hT.le)
+      (sub_nonpos.mpr hfail.2)) (mul_nonpos_of_nonneg_of_nonpos N.d234.le
+      (sub_nonpos.mpr hfail.1))
+  exact (not_lt_of_ge (hj ▸ hn)) hpos
 
 /-- The finite test for either rim is equivalent to the pointwise
 guard in the active Type 29 residue. -/
