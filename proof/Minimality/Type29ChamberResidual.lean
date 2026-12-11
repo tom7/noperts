@@ -5909,6 +5909,33 @@ private theorem Chamber29Remaining.rupert_of_saturationRay (N : NF29 x)
   exact isRupert_of_closedCell (by decide) (s0x_fac29 N.facets) N.inj
     (c := cycle) hinj hcycle hfac hfac.cellLe hr
 
+/-- A quartet-order ray at the actual normalized metric. -/
+def ChamberSaturationRayPoint (N : NF29 x) : Prop :=
+  let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+  SaturationRayMenu N e (-d+fourth0143UpperSlope N*e) C C
+
+private theorem SaturationRayBand.atPoint (N : NF29 x)
+    {cycle : ZMod 5 → Fin 7} {up down : Finset (Fin 9)} {e W lo hi C : ℝ}
+    (hr : SaturationRayBand N cycle up down e W lo hi) (hC : C ∈ Set.Icc lo hi) :
+    SaturationRayBand N cycle up down e W C C := by
+  obtain ⟨q,hfac,hrows⟩ := hr
+  refine ⟨q,hfac,?_⟩
+  intro i flip
+  obtain ⟨a,b,hab⟩ := hrows i flip
+  refine ⟨a,b,fun y hy => ?_⟩
+  have hy' : y = C := by simpa using hy
+  subst y
+  have ha := hab lo (Set.mem_insert lo _)
+  have hb := hab hi (Set.mem_insert_of_mem lo (Set.mem_singleton hi))
+  rcases lt_or_eq_of_le hC.1 with hlt | heq
+  · apply sub_pos.mp
+    exact affine_pos_of_weak_lower ⟨hlt,hC.2⟩
+      (fun c => saturationRayDepth N e W c q _ - saturationRayDepth N e W c q _)
+      (by dsimp only [saturationRayDepth]; ring) (sub_pos.mpr ha).le (sub_pos.mpr hb)
+  · exact heq ▸ ha
+
 /-- A quartet-order ray certificate at the actual metric suffices,
 even when the ray was chosen by a coupling subdivision. -/
 theorem Chamber29Remaining.rupert_of_saturationRayPoint (N : NF29 x)
@@ -5916,10 +5943,7 @@ theorem Chamber29Remaining.rupert_of_saturationRayPoint (N : NF29 x)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
       (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
-    (hcover : let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
-      let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
-      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
-      SaturationRayMenu N e (-d+fourth0143UpperSlope N*e) C C) :
+    (hcover : ChamberSaturationRayPoint N) :
     IsRupert (univ.image x) := by
   rcases hcover with hr | hr
   · exact h.rupert_of_saturationRay N hc hs hp hf he _ _ _ (by decide) (by decide)
@@ -5927,13 +5951,13 @@ theorem Chamber29Remaining.rupert_of_saturationRayPoint (N : NF29 x)
   · exact h.rupert_of_saturationRay N hc hs hp hf he _ _ _ (by decide) (by decide)
       _ _ ⟨le_rfl,le_rfl⟩ hr
 
-theorem Chamber29Remaining.rupert_of_saturationRayCover (N : NF29 x)
+theorem Chamber29Remaining.saturationRayCover_toPoint (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
       (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
     (hcover : ChamberSaturationRayCover N) :
-    IsRupert (univ.image x) := by
+    ChamberSaturationRayPoint N := by
   let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
@@ -5955,15 +5979,23 @@ theorem Chamber29Remaining.rupert_of_saturationRayCover (N : NF29 x)
     rw [← show _ = I from hI]
     exact ⟨max_le hm.2.1.le hm.2.2.2.2.2.1,hm.2.2.2.2.2.2⟩
   have pass (lo hi : ℝ) (hmem : C ∈ Set.Icc lo hi) (hg : SaturationRayMenu N e W lo hi) :
-      IsRupert (univ.image x) := by
-    rcases hg with ha | hb
-    · exact h.rupert_of_saturationRay N hc hs hp hf he _ _ _ (by decide) (by decide) lo hi hmem ha
-    · exact h.rupert_of_saturationRay N hc hs hp hf he _ _ _ (by decide) (by decide) lo hi hmem hb
+      SaturationRayMenu N e W C C :=
+    hg.elim (fun hr => Or.inl (hr.atPoint N hmem)) (fun hr => Or.inr (hr.atPoint N hmem))
   rcases hcover with hfull | ⟨cut,hleft,hright⟩
   · exact pass _ _ hC hfull
   · rcases le_total C cut with hlo | hhi
     · exact pass _ _ ⟨hC.1,hlo⟩ hleft
     · exact pass _ _ ⟨hhi,hC.2⟩ hright
+
+theorem Chamber29Remaining.rupert_of_saturationRayCover (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (hcover : ChamberSaturationRayCover N) :
+    IsRupert (univ.image x) :=
+  h.rupert_of_saturationRayPoint N hc hs hp hf he
+    (h.saturationRayCover_toPoint N hc hs hp hf he hcover)
 
 /-- Rows are constant, coupling and length coefficients, in that order. -/
 private def saturationPlaneEval (a : Fin 3 → ℝ) (e C : ℝ) : ℝ :=
@@ -7765,13 +7797,13 @@ private theorem SaturationRayPlane.to_band (N : NF29 x) (cycle : ZMod 5 → Fin 
   rw [saturationPlaneComparison_eval] at hp
   exact sub_pos.mp hp
 
-theorem Chamber29Remaining.rupert_of_saturationPlaneCover (N : NF29 x)
+theorem Chamber29Remaining.saturationPlaneCover_toPoint (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
       (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
     (hcover : ChamberSaturationPlaneCover N) :
-    IsRupert (univ.image x) := by
+    ChamberSaturationRayPoint N := by
   let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
   let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
@@ -7842,10 +7874,96 @@ theorem Chamber29Remaining.rupert_of_saturationPlaneCover (N : NF29 x)
         norm_num at ⊢
         linarith only [hcut e,hh]
   rcases le_total C (saturation234Cut N e) with ha | hb
-  · exact h.rupert_of_saturationRay N hc hs hp hf he _ _ _ (by decide) (by decide)
-      C C ⟨le_rfl,le_rfl⟩ (hcover.1.to_band N _ _ _ false e C (check false ha))
-  · exact h.rupert_of_saturationRay N hc hs hp hf he _ _ _ (by decide) (by decide)
-      C C ⟨le_rfl,le_rfl⟩ (hcover.2.to_band N _ _ _ true e C (check true hb))
+  · exact Or.inr (hcover.1.to_band N _ _ _ false e C (check false ha))
+  · exact Or.inl (hcover.2.to_band N _ _ _ true e C (check true hb))
+
+theorem Chamber29Remaining.rupert_of_saturationPlaneCover (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (hcover : ChamberSaturationPlaneCover N) :
+    IsRupert (univ.image x) :=
+  h.rupert_of_saturationRayPoint N hc hs hp hf he
+    (h.saturationPlaneCover_toPoint N hc hs hp hf he hcover)
+
+open Chamber234Cert in
+private theorem saturationCovectorBand_to_rayPoint (N : NF29 x)
+    (hl : 0 < fourth0143LowerSlope N) (hm : SaturationCovectorMetricDomain N)
+    (eLo eHi : ℝ) (a b : Fin 3 → ℝ) (hb : SaturationCovectorMetricBand N eLo eHi a b)
+    (cycle : ZMod 5 → Fin 7) (up down : Finset (Fin 9))
+    (hv : ChamberSaturationCovector N cycle up down eLo eHi a b) :
+    let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+    let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    SaturationRayBand N cycle up down e (-d+fourth0143UpperSlope N*e) C C := by
+  intro e C d
+  let l := fourth0143LowerSlope N
+  let W := -d+fourth0143UpperSlope N*e
+  let m := C-W^2-l*e^2
+  obtain ⟨hE,hC⟩ := hb
+  obtain ⟨n,haLo,haHi,haMid,hbLo,hbHi,hbMid,hrob⟩ := hv
+  let q := saturationCovectorRay l e W C n
+  have hfa := saturationCovector_facing_closed_interval N up down n eLo eHi e a hE
+    haLo haHi haMid
+  have hfb := saturationCovector_facing_interval N up down n eLo eHi e b hE
+    hbLo hbHi hbMid
+  have hq (c : ℝ) : saturationCovectorView N e c n =
+      chamberCornerVector x (saturationCovectorRay l e W c n) := rfl
+  have hfac : CellAt (s0x_fac29 N.facets) up down (chamberCornerVector x q) := by
+    constructor <;> intro i hi
+    · exact affine_pos_of_weak_lower hC (fun c => ⟪(s0x_fac29 N.facets).N i,saturationCovectorView N e c n⟫)
+        (by simp only [hq,chamberCornerVector,saturationCovectorRay,Matrix.cons_val,
+          inner_add_right,real_inner_smul_right]; ring) (hfa.1 i hi) (hfb.1 i hi)
+    · apply neg_pos.mp
+      exact affine_pos_of_weak_lower hC
+        (fun c => -⟪(s0x_fac29 N.facets).N i,saturationCovectorView N e c n⟫)
+        (by simp only [hq,chamberCornerVector,saturationCovectorRay,Matrix.cons_val,
+          inner_add_right,real_inner_smul_right]; ring)
+        (neg_nonneg.mpr (hfa.2 i hi)) (neg_pos.mpr (hfb.2 i hi))
+  let z := fun i => ∑ j, scaledEdge N (cycle i) 6 j*n j
+  have hp : 0 < m := by
+    have h := hm.2.1
+    change W^2+l*e^2 < C at h
+    dsimp only [m]
+    linarith only [h]
+  have hd (i : ZMod 5) : saturationRayDepth N e W C q (cycle i) = m*z i := by
+    simp only [z,Fin.sum_univ_succ,Fin.sum_univ_zero,add_zero]
+    change _ = m*(scaledEdge N (cycle i) 6 0*n 0+
+      (scaledEdge N (cycle i) 6 1*n 1+scaledEdge N (cycle i) 6 2*n 2))
+    simp only [saturationRayDepth,q,saturationCovectorRay,Matrix.cons_val,← show
+      l = fourth0143LowerSlope N from rfl,m]
+    have hl' : l ≠ 0 := hl.ne'
+    field_simp
+    ring
+  refine ⟨q,hfac,fun i flip => ?_⟩
+  let a := fun j => fifthPentagonQuartet i (if flip then (![1,0,3,2] : Fin 4 → Fin 4) j else j)
+  have hchoose : ∃ u v : Fin 2, z (a (if u = 0 then 0 else 2)) <
+      z (a (if v = 0 then 1 else 3)) := by
+    by_contra! hnot
+    apply hrob i flip
+    cases flip <;>
+      exact ⟨hnot 0 0,hnot 1 0,hnot 0 1,hnot 1 1⟩
+  obtain ⟨u,v,hlt⟩ := hchoose
+  refine ⟨u,v,fun y hy => ?_⟩
+  have hy' : y = C := by simpa using hy
+  subst y
+  change saturationRayDepth N e W C q (cycle (a _)) <
+    saturationRayDepth N e W C q (cycle (a _))
+  rw [hd,hd]
+  exact mul_lt_mul_of_pos_left hlt hp
+
+theorem Chamber29Remaining.saturationCovectorCover_toPoint (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (hcover : ChamberSaturationCovectorCover N) : ChamberSaturationRayPoint N := by
+  have hl := (h.lowP0_lowerSlope_view N hc hs hp hf).1
+  have hm := h.saturationCovector_metric_domain N hc hs hp hf he
+  obtain ⟨eLo,eHi,a,b,hband,h01465 | h02465⟩ := hcover
+  · exact Or.inl (saturationCovectorBand_to_rayPoint N hl hm eLo eHi a b hband _ _ _ h01465)
+  · exact Or.inr (saturationCovectorBand_to_rayPoint N hl hm eLo eHi a b hband _ _ _ h02465)
 
 /-- Metric restrictions from the closed 0143 axial interval. These
 apply in low P0 once the three strict lower-ray facings hold. -/
@@ -7884,7 +8002,7 @@ def LowP0AxialResidual29 (N : NF29 x) : Prop :=
                 (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
                   (N.b0-N.b2+N.t*(N.h0-N.h2))) ∧
             ¬ (Chamber0123SaturationCover N ∨ Chamber1235SaturationCover N ∨ Chamber01463TrimmedPlane N) ∧
-            SaturationCovectorMetricDomain N ∧ ¬ (ChamberSaturationCovectorCover N ∨ ChamberSaturationRayCover N ∨ ChamberSaturationPlaneCover N)) ∧
+            SaturationCovectorMetricDomain N ∧ ¬ ChamberSaturationRayPoint N) ∧
     (let k := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
      let r := fourth0143LowerSlope N*(1+N.b0/k)
      (1-N.s)*N.h0 ≤ r*(N.a0+N.s*N.h0) ∨

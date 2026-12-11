@@ -235,17 +235,14 @@ are covered by three fixed rays. The first cut is at half the
 coupling interval and the second is the section line. -/
 theorem SaturationThreePieceWitness.rayMenu (N : NF29 x)
     (hw : SaturationThreePieceWitness N) (hm : SaturationCovectorMetricDomain N) :
-    let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
-    let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
-    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
-    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
-    SaturationRayMenu N e (-d+fourth0143UpperSlope N*e) C C := by
-  intro e C p' d'
+    ChamberSaturationRayPoint N := by
+  unfold ChamberSaturationRayPoint
+  intro e C d'
   obtain ⟨hr,hl⟩ := slopes N hw
   have ⟨ha,hb,hh,hc,hj,hk,hs,ht⟩ := hw
   dsimp only [SaturationCovectorMetricDomain] at hm
   rw [hr,hl,ha,hb,hh,hs,ht] at hm
-  have hdd : d' = d := by dsimp only [d',p',d,K,p]; rw [ha,hb,hh,hs,ht]; rfl
+  have hdd : d' = d := by dsimp only [d',d,K,p]; rw [ha,hb,hh,hs,ht]; rfl
   rw [hr,hdd]
   change SaturationRayMenu N e (W e) C C
   have ⟨he,hq,_,hcap,_,h03,hupper⟩ := hm
