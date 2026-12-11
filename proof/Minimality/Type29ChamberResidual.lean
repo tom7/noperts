@@ -6757,6 +6757,182 @@ theorem saturation_lower_boundary_base_rows (N : NF29 x)
     norm_num at hMv
     linarith only [hMv]
 
+
+private theorem saturation_boundary_234_facings (N : NF29 x) :
+    let F := s0x_fac29 N.facets
+    ⟪F.N 6,x 4-x 6⟫ = N.D234*N.D^2 ∧
+    ⟪F.N 6,x 5-x 6⟫ = ((N.t-1)*(1-N.a2-N.h2)+N.s*N.b2)*N.D^2 := by
+  intro F
+  constructor
+  · rw [← F.hN]
+    change N.f234.f (x 4)-N.f234.f (x 6) = _
+    dsimp only [NF29.f234, Face16.ofPoly, NF29.D234]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  · rw [← F.hN]
+    change N.f234.f (x 5)-N.f234.f (x 6) = _
+    dsimp only [NF29.f234,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+
+/-- If the horizontal 234 coefficient is nonpositive, the strict
+234 lower threshold for the boundary ray lies below both the 124
+upper threshold and the 65 depth threshold. -/
+theorem saturation_lower_boundary_234_threshold (N : NF29 x)
+    (hs : N.s < 1) (ht : N.t < 1) (hA : 1-N.a2-N.h2 ≤ 0) (hb2 : N.b2 < 0)
+    (hd : 0 < ((1-N.t)*(-N.a0)-N.s*N.b0)/
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t))
+    (hdV : ((1-N.t)*(-N.a0)-N.s*N.b0)/
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) < N.s/(1-N.s)) :
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/
+      (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    let M := (d+N.s/(1-N.s))/2
+    let F := s0x_fac29 N.facets
+    let w := -⟪F.N 6,x 5-x 6⟫
+    0 < w ∧ ⟪F.N 6,x 4-x 6⟫/w < min (1/M) (N.t/(1-N.t)) := by
+  intro d M F w
+  let A := 1-N.a2-N.h2
+  let B := -N.b2
+  let S := N.s+N.t-1
+  let V := N.s/(1-N.s)
+  let H := (1-N.t)*A+N.s*B
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hs' := sub_pos.mpr hs
+  have ht' := sub_pos.mpr ht
+  have hD : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  have hM : 0 < M := half_pos (add_pos hd (div_pos N.hs hs'))
+  have hMV : M < V := by change d < V at hdV; change (d+V)/2 < V; linarith only [hdV]
+  have hD234 : N.D234 = N.t*A+(1-N.s)*B := by dsimp [NF29.D234,A,B]; ring
+  have hV : V*N.D234 ≤ H := by
+    dsimp only [V]
+    rw [div_mul_eq_mul_div,div_le_iff₀ hs']
+    nlinarith only [congrArg (N.s*·) hD234, mul_nonneg hS.le (neg_nonneg.mpr hA)]
+  have hMH : M*N.D234 < H :=
+    (mul_lt_mul_of_pos_right hMV N.d234).trans_le hV
+  have hH : 0 < H := (mul_pos hM N.d234).trans hMH
+  have hTH : (1-N.t)*N.D234 < N.t*H := by
+    nlinarith only [congrArg ((1-N.t)*·) hD234,mul_pos hS (neg_pos.mpr hb2)]
+  obtain ⟨hv,hf⟩ := saturation_boundary_234_facings N
+  have hw : w = H*N.D^2 := by change -⟪F.N 6,x 5-x 6⟫ = _; rw [hf]; dsimp [H,A,B]; ring
+  have hwpos : 0 < w := hw.symm ▸ mul_pos hH hD
+  refine ⟨hwpos,lt_min ?_ ?_⟩
+  · rw [div_lt_div_iff₀ hwpos hM, hw, hv]
+    nlinarith only [mul_lt_mul_of_pos_right hMH hD]
+  · rw [div_lt_div_iff₀ hwpos ht', hw, hv]
+    nlinarith only [mul_lt_mul_of_pos_right hTH hD]
+
+/-- The sign of the horizontal shape coefficient decides which of
+015 and 234 gives the stronger lower threshold. -/
+theorem saturation_lower_boundary_234_le_015_iff (N : NF29 x)
+    (hw : 0 < -⟪(s0x_fac29 N.facets).N 6,x 5-x 6⟫) :
+    ⟪(s0x_fac29 N.facets).N 6,x 4-x 6⟫/(-⟪(s0x_fac29 N.facets).N 6,x 5-x 6⟫)
+      ≤ (1-N.s)/N.s ↔ 1-N.a2-N.h2 ≤ 0 := by
+  let A := 1-N.a2-N.h2
+  let S := N.s+N.t-1
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hD : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  obtain ⟨hv,hf⟩ := saturation_boundary_234_facings N
+  rw [div_le_div_iff₀ hw N.hs, hv, hf]
+  have he : (1-N.s)*(-(((N.t-1)*A+N.s*N.b2)*N.D^2)) -
+      (N.D234*N.D^2)*N.s = (-(S*A))*N.D^2 := by
+    dsimp [A,S,NF29.D234]
+    ring
+  change (N.D234*N.D^2)*N.s ≤ (1-N.s)*(-(((N.t-1)*A+N.s*N.b2)*N.D^2)) ↔ A ≤ 0
+  rw [← sub_nonneg, he, mul_nonneg_iff_of_pos_right hD, neg_nonneg]
+  calc
+    S*A ≤ 0 ↔ S*A ≤ S*0 := by rw [mul_zero]
+    _ ↔ A ≤ 0 := mul_le_mul_iff_of_pos_left hS
+
+open Chamber234Cert in
+/-- In the nonpositive shape sector, a base-plane ray beyond the 015
+threshold already has the strict 234 facing. -/
+theorem saturation_lower_boundary_234_of_015_threshold (N : NF29 x) (v : ℝ)
+    (hw : 0 < -⟪(s0x_fac29 N.facets).N 6,x 5-x 6⟫)
+    (hA : 1-N.a2-N.h2 ≤ 0) (hv : (1-N.s)/N.s < v) :
+    0 < saturationRayLinearValue N false ![0,-1,-v] (.inl 6) := by
+  have h := ((saturation_lower_boundary_234_le_015_iff N hw).2 hA).trans_lt hv
+  have h' := (div_lt_iff₀ hw).mp h
+  norm_num [saturationRayLinearValue,saturationRayUp,chamberCornerVector,Matrix.cons_val,
+    inner_add_right,real_inner_smul_right]
+  have hvrev : ⟪(s0x_fac29 N.facets).N 6,x 6-x 4⟫ =
+      -⟪(s0x_fac29 N.facets).N 6,x 4-x 6⟫ := by
+    rw [show x 6-x 4 = -(x 4-x 6) by abel,inner_neg_right]
+  nlinarith only [h',hvrev]
+
+
+/-- The nontrivial 234-to-65 threshold comparison reduces to one
+polynomial inequality in the shape. -/
+theorem saturation_lower_boundary_234_lt_65_iff (N : NF29 x)
+    (hs : N.s < 1)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hw : 0 < -⟪(s0x_fac29 N.facets).N 6,x 5-x 6⟫)
+    (hM : let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      0 < (d+N.s/(1-N.s))/2) :
+    let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+    let M := (d+N.s/(1-N.s))/2
+    ⟪(s0x_fac29 N.facets).N 6,x 4-x 6⟫/(-⟪(s0x_fac29 N.facets).N 6,x 5-x 6⟫)
+      < 1/M ↔ 2*K*(1-N.a2-N.h2) < (-N.a0)*N.D234 := by
+  intro K d M
+  let A := 1-N.a2-N.h2
+  let B := -N.b2
+  let S := N.s+N.t-1
+  let X := (1-N.t)*(-N.a0)-N.s*N.b0
+  let H := (1-N.t)*A+N.s*B
+  let T := (1-N.s)*K*2
+  have hK' : 0 < K := hK
+  have hT : 0 < T := mul_pos (mul_pos (sub_pos.mpr hs) hK') (by norm_num)
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hD : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  have hKd : d*K = X := div_mul_cancel₀ _ hK'.ne'
+  have hMT : M*T = (1-N.s)*X+N.s*K := by
+    calc
+      M*T = (1-N.s)*(d*K)+(N.s/(1-N.s)*(1-N.s))*K := by dsimp only [M,T]; ring
+      _ = _ := by rw [hKd,div_mul_cancel₀ _ (sub_pos.mpr hs).ne']
+  have hid : T*H-((1-N.s)*X+N.s*K)*N.D234 =
+      S*((-N.a0)*N.D234-2*K*A) := by
+    dsimp [T,H,K,S,X,A,B,NF29.D234,NF29.P0_sp]
+    ring
+  have hid' : T*(H-M*N.D234) = S*((-N.a0)*N.D234-2*K*A) := by
+    linear_combination hid-N.D234*hMT
+  obtain ⟨hv,hf⟩ := saturation_boundary_234_facings N
+  have he : -⟪(s0x_fac29 N.facets).N 6,x 5-x 6⟫ = H*N.D^2 := by rw [hf]; dsimp [H,A,B]; ring
+  rw [div_lt_div_iff₀ hw hM,hv,he,one_mul]
+  have hfac : (N.D234*N.D^2)*M < H*N.D^2 ↔ 0 < H-M*N.D234 := by
+    rw [show (N.D234*N.D^2)*M = (M*N.D234)*N.D^2 by ring,
+      mul_lt_mul_iff_of_pos_right hD, sub_pos]
+  have ht' : (0 < T*(H-M*N.D234)) ↔ 0 < H-M*N.D234 := mul_pos_iff_of_pos_left hT
+  rw [hfac, ← ht',hid',mul_pos_iff_of_pos_left hS,sub_pos]
+
+/-- After selecting a lower boundary ray beyond 015, the 234 row
+can be omitted when its horizontal shape coefficient is nonpositive. -/
+theorem saturationRayAffineFeasible_lower_without_234 (N : NF29 x) (v : ℝ)
+    (hw : 0 < -⟪(s0x_fac29 N.facets).N 6,x 5-x 6⟫)
+    (hA : 1-N.a2-N.h2 ≤ 0) (hv : (1-N.s)/N.s < v)
+    (h : ∀ i : Fin 9 ⊕ Fin 9, i ≠ .inl 6 →
+      let f := fun u => saturationRayLinearValue N false ![u,-1,-v] i
+      0 < f 0 ∨ (f 0 = 0 ∧ 0 < f 1-f 0)) :
+    SaturationRayAffineFeasible N false := by
+  let f := fun u i => saturationRayLinearValue N false ![u,-1,-v] i
+  have hrows (i : Fin 9 ⊕ Fin 9) : 0 < f 0 i ∨ (f 0 i = 0 ∧ 0 < f 1 i-f 0 i) := by
+    by_cases hi : i = .inl 6
+    · subst i
+      exact Or.inl (saturation_lower_boundary_234_of_015_threshold N v hw hA hv)
+    · exact h i hi
+  have hi := Minimality.GenericAffineFeas.PositiveAffineInterval.of_boundary hrows
+  obtain ⟨u,_,hu⟩ := (positiveAffineInterval_iff _ _).mp hi
+  refine (saturationRayAffineFeasible_iff N false).2 ⟨u,-v,fun i => ?_⟩
+  have h0 := saturationRayLinearValue_affine N false i 0 (-v)
+  have h1 := saturationRayLinearValue_affine N false i 1 (-v)
+  have h' := saturationRayLinearValue_affine N false i u (-v)
+  dsimp only [f] at hu
+  dsimp only at h0 h1 h'
+  rw [h']
+  nlinarith only [hu i, congrArg (u*·) h0,congrArg (u*·) h1,h0]
+
 open Chamber234Cert in
 /-- Two finite scalar feasibility tests construct the dedicated rays
 and feed the saturation dispatcher. -/

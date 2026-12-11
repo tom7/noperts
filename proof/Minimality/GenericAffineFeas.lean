@@ -176,6 +176,20 @@ theorem strictAffinePlane_iff {ι : Type*} [Fintype ι] [Nonempty ι] (a b c : �
 
 
 
+/-- Strict rows persist under a small positive step, and boundary
+rows with positive slope become strict on that same step. -/
+theorem PositiveAffineInterval.of_boundary {ι : Type*} {a b : ι → ℝ}
+    (h : ∀ i, 0 < b i ∨ (b i = 0 ∧ 0 < a i)) :
+    PositiveAffineInterval a b := by
+  constructor
+  · intro i hi
+    exact (h i).resolve_right (fun h' => (not_lt_of_ge hi) h'.2)
+  · intro i j hi hj
+    have hbi : 0 ≤ b i := (h i).elim le_of_lt (fun h' => h'.1.ge)
+    have hbj : 0 < b j := (h j).resolve_right (fun h' => (not_lt_of_ge hj.le) h'.2)
+    exact (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hbi) hi.le).trans_lt
+      (div_pos hbj (neg_pos.mpr hj))
+
 /-- The rows that vanish identically along the boundary `u=0` can
 be replaced by the constant one if they open strictly as `u` increases. -/
 def PositiveAffineBoundary {ι : Type*} (a b c : ι → ℝ) : Prop :=
@@ -195,16 +209,8 @@ theorem PositiveAffineBoundary.exists_pos {ι : Type*} [Fintype ι] [Nonempty ι
     by_cases hi : opens i
     · exact Or.inr ⟨by simp [hi.1,hi.2.1],hi.2.2⟩
     · exact Or.inl (by simpa [opens,hi] using hvrows i)
-  have hu : PositiveAffineInterval a (fun i => c i+v*b i) := by
-    constructor
-    · intro i hi
-      exact (hrows i).resolve_right (fun h' => (not_lt_of_ge hi) h'.2)
-    · intro i j hi hj
-      have hbi : 0 ≤ c i+v*b i := (hrows i).elim le_of_lt (fun h' => h'.1.ge)
-      have hbj : 0 < c j+v*b j := (hrows j).resolve_right
-        (fun h' => (not_lt_of_ge hj.le) h'.2)
-      exact (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hbi) hi.le).trans_lt
-        (div_pos hbj (neg_pos.mpr hj))
+  have hu : PositiveAffineInterval a (fun i => c i+v*b i) :=
+    PositiveAffineInterval.of_boundary hrows
   obtain ⟨u,hu0,hurows⟩ := (positiveAffineInterval_iff _ _).mp hu
   exact ⟨u,hu0,v,hv,fun i => by linarith only [hurows i]⟩
 
