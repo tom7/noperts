@@ -7100,6 +7100,131 @@ theorem saturation_lower24_zero_of_124_nonpos (N : NF29 x) (v : ℝ)
   (saturation_lower24_zero_iff N v hK hv).2
     ((mul_nonpos_of_nonneg_of_nonpos hK.le h124).trans_lt (mul_pos hb0 N.d234))
 
+open Chamber234Cert in
+/-- At the far coupling endpoint on the zero tangent, the boundary
+ray's depth gap is affine in its fifth-edge slope. -/
+theorem saturation_lower24_far_value (N : NF29 x) (v : ℝ) :
+    let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let F := N.s*N.b0-N.t*N.a0
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+    let r := fourth0143UpperSlope N
+    let E := F*d/(K+r*F)
+    let J := NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t-(N.s+N.t-1)
+    saturationRayLinearValue N false ![0,-1,-v] (.inr 6) =
+      (1-d*v)*(J-d*N.D234) +
+        E*(r*N.D234+v*(r*(J-2*d*N.D234)-(N.s+N.t-1)*N.h2)) := by
+  intro K F d r E J
+  norm_num [saturationRayLinearValue,saturationEndpointValues,saturationPlaneComparison,
+    saturationPlaneRows,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,
+    Matrix.cons_val,NF29.S_sp]
+  dsimp only [J,E,d,r,F,K]
+  ring
+
+private theorem exists_between_of_left_pos {a b : ℝ} (hab : a < b)
+    (f : ℝ → ℝ) (hf : Continuous f) (ha : 0 < f a) :
+    ∃ v, a < v ∧ v < b ∧ 0 < f v := by
+  have ho : IsOpen {v | 0 < f v} := isOpen_lt continuous_const hf
+  obtain ⟨ε,hε,he⟩ := Metric.isOpen_iff.mp ho a ha
+  obtain ⟨v,hav,hvb⟩ := exists_between (lt_min hab (lt_add_of_pos_right a hε))
+  refine ⟨v,hav,hvb.trans_le (min_le_left _ _),he ?_⟩
+  rw [Metric.mem_ball,Real.dist_eq,abs_of_pos (sub_pos.mpr hav)]
+  have h := hvb.trans_le (min_le_right b (a+ε))
+  linarith only [h]
+
+/-- With the zero-coupling shape margin, it suffices to check the
+far 24 endpoint at the left edge of the common boundary interval. -/
+theorem saturation_lower24_endpoint_window (N : NF29 x)
+    (hs : N.s < 1) (ht : N.t < 1) (hb0 : 0 < N.b0) (hb2 : N.b2 < 0)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hd : 0 < ((1-N.t)*(-N.a0)-N.s*N.b0)/
+        (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t))
+    (hm : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*(N.b2+N.t*N.h2) <
+      N.b0*N.D234)
+    (hfar : let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+      let v := max ((1-N.s)/N.s) (N.D234/H)
+      0 < saturationRayLinearValue N false ![0,-1,-v] (.inr 6)) :
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+    ∃ v : ℝ, 0 < v ∧ 1-N.s < N.s*v ∧ (1-N.t)*v < N.t ∧ d*v < 1 ∧
+      saturation234CutFactor N*v < 1 ∧ N.D234 < H*v ∧
+      0 < saturationRayLinearValue N false ![0,-1,-v] (.inr 5) ∧
+      0 < saturationRayLinearValue N false ![0,-1,-v] (.inr 6) := by
+  intro d H
+  let M := saturation234CutFactor N
+  let a := max ((1-N.s)/N.s) (N.D234/H)
+  let f := fun v : ℝ => saturationRayLinearValue N false ![0,-1,-v] (.inr 6)
+  obtain ⟨w,hw,hsw,htw,hdw,hMw,hHw⟩ := saturation234_lower_boundary_window N hs ht hb0 hb2 hK hd
+  change N.D234 < H*w at hHw
+  have hH : 0 < H := pos_of_mul_pos_left (N.d234.trans hHw) hw.le
+  have hw₁ : (1-N.s)/N.s < w := (div_lt_iff₀ N.hs).2 (by simpa only [mul_comm] using hsw)
+  have hw₂ : N.D234/H < w := (div_lt_iff₀ hH).2 (by simpa only [mul_comm] using hHw)
+  have hf : Continuous f := by
+    dsimp only [f]
+    simp_rw [saturation_lower24_far_value]
+    fun_prop
+  obtain ⟨v,hav,hvw,hfv⟩ := exists_between_of_left_pos (max_lt hw₁ hw₂) f hf hfar
+  have hv₁ : (1-N.s)/N.s < v := (le_max_left _ _).trans_lt hav
+  have hv₂ : N.D234/H < v := (le_max_right _ _).trans_lt hav
+  have hv : 0 < v := (div_pos (sub_pos.mpr hs) N.hs).trans hv₁
+  have hdv : d*v < 1 := (mul_le_mul_of_nonneg_left hvw.le hd.le).trans_lt hdw
+  have hM : 0 < M := hd.trans (saturation234CutFactor_bounds N hs hb0 hb2 hK).1
+  exact ⟨v,hv,by simpa only [mul_comm] using (div_lt_iff₀ N.hs).mp hv₁,
+    (mul_le_mul_of_nonneg_left hvw.le (sub_nonneg.mpr ht.le)).trans_lt htw,
+    hdv,(mul_le_mul_of_nonneg_left hvw.le hM.le).trans_lt hMw,
+    by simpa only [mul_comm] using (div_lt_iff₀ hH).mp hv₂,
+    (saturation_lower24_zero_iff N v hK hdv).2 hm,hfv⟩
+
+/-- A lower ray can be constructed from the rows at the left edge
+of its slope interval. A vanishing row must open either as the
+slope enters the interval or under the subsequent inward perturbation. -/
+theorem saturationRayAffineFeasible_lower_of_left (N : NF29 x) (a : ℝ)
+    (h : ∀ i : Fin 9 ⊕ Fin 9,
+      let f := fun u v => saturationRayLinearValue N false ![u,-1,-v] i
+      let c := f 0 a
+      let b := f 0 (a+1)-c
+      0 < c ∨ (c = 0 ∧ (0 < b ∨ (b = 0 ∧ 0 < f 1 a-c)))) :
+    SaturationRayAffineFeasible N false := by
+  let f := fun u v i => saturationRayLinearValue N false ![u,-1,-v] i
+  let c := f 0 a
+  let b := fun i => f 0 (a+1) i-c i
+  let m := fun i => f 1 a i-c i
+  let opens := fun i => b i = 0 ∧ c i = 0 ∧ 0 < m i
+  classical
+  have hb : Minimality.GenericAffineFeas.PositiveAffineBoundary m b c := by
+    apply Minimality.GenericAffineFeas.PositiveAffineInterval.of_boundary
+    intro i
+    change 0 < (if opens i then 1 else c i) ∨
+      ((if opens i then 1 else c i) = 0 ∧ 0 < if opens i then 0 else b i)
+    have hi := h i
+    change 0 < c i ∨ (c i = 0 ∧ (0 < b i ∨ (b i = 0 ∧ 0 < m i))) at hi
+    rcases hi with hc | ⟨hc,hs | ⟨hs,hm⟩⟩
+    · by_cases hi : opens i
+      · exact Or.inl (by simp [hi])
+      · exact Or.inl (by simpa only [if_neg hi] using hc)
+    · by_cases hi : opens i
+      · exact Or.inl (by simp [hi])
+      · exact Or.inr (by simpa only [if_neg hi] using And.intro hc hs)
+    · have hi : opens i := ⟨hs,hc,hm⟩
+      exact Or.inl (by simp [hi])
+  obtain ⟨u,_,v,_,hv⟩ := Minimality.GenericAffineFeas.PositiveAffineBoundary.exists_pos hb
+  refine (saturationRayAffineFeasible_iff N false).2 ⟨u,-(a+v),fun i => ?_⟩
+  have he (u v : ℝ) :
+      f u v i = f 0 0 i + u*(f 1 0 i-f 0 0 i)+v*(f 0 1 i-f 0 0 i) := by
+    have he := saturationRayLinearValue_affine N false i u (-v)
+    have he' : f u v i = f 0 0 i + u*(f 1 0 i-f 0 0 i)+(-v)*(f 0 (-1) i-f 0 0 i) := by
+      simpa only [f,neg_neg,neg_zero] using he
+    have he₂ := saturationRayLinearValue_affine N false i 0 (-1)
+    have he₂' : f 0 1 i = f 0 0 i + 0*(f 1 0 i-f 0 0 i)+(-1)*(f 0 (-1) i-f 0 0 i) := by
+      simpa only [f,neg_neg,neg_zero] using he₂
+    linear_combination he'-v*he₂'
+  have hi : f u (a+v) i = c i+u*m i+v*b i := by
+    dsimp only [c,m,b]
+    rw [he u (a+v),he 0 (a+1),he 0 a,he 1 a]
+    ring
+  change 0 < f u (a+v) i
+  rw [hi]
+  exact hv i
+
 private theorem saturationRayAffineFeasible_of_lower_slice (N : NF29 x) (v : ℝ)
     (hrows : ∀ i : Fin 9 ⊕ Fin 9,
       let f := fun u => saturationRayLinearValue N false ![u,-1,-v] i
