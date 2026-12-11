@@ -244,4 +244,177 @@ theorem no_inward_motion_at_one
     simp only [hsplit, Finset.sum_add_distrib, htau0, hva0, hvh0, add_zero]
   linarith
 
+/-! ### Sweeping lemmas for a cover-based 5D Nopert verification -/
+
+/-- If a linear functional `⟪f, ·⟫` is bounded by `b` on all projected vertices
+of `V`, it is bounded by `b` on the entire projected convex hull. -/
+theorem linear_le_projected_hull {m : ℕ} (V : Finset (E (m + 1)))
+    (R : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ) (f : E m) (b : ℝ)
+    (hV : ∀ w ∈ V, ⟪f, proj (n := m) (R.toEuclideanLin w)⟫ ≤ b) :
+    ∀ x ∈ {x | ∃ p ∈ convexHull ℝ (V : Set (E (m + 1))),
+      proj (n := m) (R.toEuclideanLin p) = x}, ⟪f, x⟫ ≤ b := by
+  rintro x ⟨p, hp, rfl⟩
+  change p ∈ {q : E (m + 1) | ⟪f, proj (n := m) (R.toEuclideanLin q)⟫ ≤ b}
+  refine convexHull_min (fun q hq => hV q hq) ?_ hp
+  intro x hx y hy α β hα hβ hαβ
+  change ⟪f, proj (n := m) (R.toEuclideanLin (α • x + β • y))⟫ ≤ b
+  simp only [Set.mem_ofPred_eq] at hx hy
+  rw [map_add, map_smul, map_smul, map_add, map_smul, map_smul,
+    inner_add_right, real_inner_smul_right, real_inner_smul_right]
+  calc α * ⟪f, proj (n := m) (R.toEuclideanLin x)⟫ +
+        β * ⟪f, proj (n := m) (R.toEuclideanLin y)⟫
+      ≤ α * b + β * b := by gcongr
+    _ = b := by rw [← add_mul, hαβ, one_mul]
+
+/-- **Sweeping Lemma 1 (Width obstruction):** If `(R_in, offset, R_out)` is a
+Rupert passage for `V`, then along any nonzero direction `η`, the projected
+width of `R_in` between any two vertices is strictly less than any outer
+bound `M_max - M_min`. -/
+theorem width_lt_of_passage {m : ℕ} (V : Finset (E (m + 1)))
+    (R_in R_out : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ) (offset : E m)
+    (hpass : {x | ∃ p ∈ convexHull ℝ (V : Set (E (m + 1))),
+        offset + proj (n := m) (R_in.toEuclideanLin p) = x} ⊆
+      interior {x | ∃ p ∈ convexHull ℝ (V : Set (E (m + 1))),
+        proj (n := m) (R_out.toEuclideanLin p) = x})
+    (η : E m) (hη : η ≠ 0) (M_min M_max : ℝ)
+    (houter : ∀ w ∈ V, M_min ≤ ⟪η, proj (n := m) (R_out.toEuclideanLin w)⟫ ∧
+      ⟪η, proj (n := m) (R_out.toEuclideanLin w)⟫ ≤ M_max) :
+    ∀ v1 ∈ V, ∀ v2 ∈ V,
+      ⟪η, proj (n := m) (R_in.toEuclideanLin (v1 - v2))⟫ < M_max - M_min := by
+  intro v1 hv1 v2 hv2
+  have hin1 : offset + proj (n := m) (R_in.toEuclideanLin v1) ∈
+      interior {x | ∃ p ∈ convexHull ℝ (V : Set (E (m + 1))),
+        proj (n := m) (R_out.toEuclideanLin p) = x} :=
+    hpass ⟨v1, subset_convexHull ℝ _ hv1, rfl⟩
+  have hin2 : offset + proj (n := m) (R_in.toEuclideanLin v2) ∈
+      interior {x | ∃ p ∈ convexHull ℝ (V : Set (E (m + 1))),
+        proj (n := m) (R_out.toEuclideanLin p) = x} :=
+    hpass ⟨v2, subset_convexHull ℝ _ hv2, rfl⟩
+  have hmax := linear_lt_of_mem_interior η hη M_max
+    (linear_le_projected_hull V R_out η M_max fun w hw => (houter w hw).2) hin1
+  have hmin := linear_lt_of_mem_interior (-η) (neg_ne_zero.mpr hη) (-M_min)
+    (linear_le_projected_hull V R_out (-η) (-M_min) fun w hw => by
+      rw [inner_neg_left]; linarith [(houter w hw).1]) hin2
+  rw [inner_neg_left] at hmin
+  rw [map_sub, map_sub, inner_sub_right]
+  rw [inner_add_right] at hmax hmin
+  linarith
+
+/-- **Sweeping Lemma 2 (Side-view thickness bound for $\Delta_h$):**
+For any `R_out ∈ SO(5)` and `η = proj (R_out e5)`, the outer shadow of $\Delta_h$
+along `η` is bounded in `[-B, B]` where `B = |h|/2 + |R_out e5 4| * R_max`,
+whenever every vertex `w ∈ V` satisfies `|w 4| ≤ |h|/2` and `‖w‖ ≤ R_max`. -/
+theorem side_view_outer_bound (V : Finset (E 5))
+    (R_out : Matrix (Fin 5) (Fin 5) ℝ)
+    (hR : R_out ∈ Matrix.specialOrthogonalGroup (Fin 5) ℝ)
+    (h R_max : ℝ)
+    (hV5 : ∀ w ∈ V, |w 4| ≤ |h| / 2)
+    (hVnrm : ∀ w ∈ V, ‖w‖ ≤ R_max) :
+    let e5 : E 5 := WithLp.toLp 2 ![0, 0, 0, 0, 1]
+    let η : E 4 := proj (n := 4) (R_out.toEuclideanLin e5)
+    let u5 : ℝ := R_out.toEuclideanLin e5 4
+    ∀ w ∈ V, -( |h| / 2 + |u5| * R_max ) ≤ ⟪η, proj (n := 4) (R_out.toEuclideanLin w)⟫ ∧
+      ⟪η, proj (n := 4) (R_out.toEuclideanLin w)⟫ ≤ |h| / 2 + |u5| * R_max := by
+  intro e5 η u5 w hw
+  have hproj_apply : ∀ (v : E 5) (i : Fin 4), proj (n := 4) v i = v i.castSucc := fun _ _ => rfl
+  have hproj_inner : ∀ x y : E 5,
+      ⟪proj (n := 4) x, proj (n := 4) y⟫ = ⟪x, y⟫ - x 4 * y 4 := by
+    intro x y
+    simp only [PiLp.inner_apply, Fin.sum_univ_five, Fin.sum_univ_four, hproj_apply,
+      RCLike.inner_apply, conj_trivial, Fin.castSucc_zero, Fin.castSucc_one,
+      show (2 : Fin 4).castSucc = 2 from rfl, show (3 : Fin 4).castSucc = 3 from rfl]
+    ring
+  have hR_orth : R_outᵀ * R_out = 1 := by
+    have h1 := (Matrix.mem_specialOrthogonalGroup_iff.mp hR).1
+    rw [Matrix.mem_orthogonalGroup_iff] at h1
+    exact mul_eq_one_comm.mp h1
+  have hinner_pres : ∀ x y : E 5, ⟪R_out.toEuclideanLin x, R_out.toEuclideanLin y⟫ = ⟪x, y⟫ := by
+    intro x y
+    have h1 : ⟪R_out.toEuclideanLin x, R_out.toEuclideanLin y⟫ =
+        (R_out *ᵥ x.ofLp) ⬝ᵥ (R_out *ᵥ y.ofLp) := by
+      simp [Matrix.toLpLin_apply, PiLp.inner_apply, dotProduct, mul_comm]
+    have h2 : ⟪x, y⟫ = x.ofLp ⬝ᵥ y.ofLp := by
+      simp [PiLp.inner_apply, dotProduct, mul_comm]
+    rw [h1, h2]
+    calc (R_out *ᵥ x.ofLp) ⬝ᵥ (R_out *ᵥ y.ofLp)
+        = ((R_out *ᵥ x.ofLp) ᵥ* R_out) ⬝ᵥ y.ofLp := Matrix.dotProduct_mulVec _ _ _
+      _ = (R_outᵀ *ᵥ (R_out *ᵥ x.ofLp)) ⬝ᵥ y.ofLp := by rw [Matrix.mulVec_transpose]
+      _ = ((R_outᵀ * R_out) *ᵥ x.ofLp) ⬝ᵥ y.ofLp := by rw [Matrix.mulVec_mulVec]
+      _ = x.ofLp ⬝ᵥ y.ofLp := by rw [hR_orth, Matrix.one_mulVec]
+  have he5w : ⟪e5, w⟫ = w 4 := by
+    simp only [e5, PiLp.inner_apply, Fin.sum_univ_five, RCLike.inner_apply, conj_trivial,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    ring
+  have hRw_nrm : |R_out.toEuclideanLin w 4| ≤ R_max := by
+    have h1 : |R_out.toEuclideanLin w 4| ≤ ‖R_out.toEuclideanLin w‖ := by
+      simpa [Real.norm_eq_abs] using PiLp.norm_apply_le (R_out.toEuclideanLin w) 4
+    have h2 : ‖R_out.toEuclideanLin w‖ = ‖w‖ := by
+      rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), ← real_inner_self_eq_norm_sq,
+        ← real_inner_self_eq_norm_sq, hinner_pres]
+    linarith [hVnrm w hw]
+  have hval : ⟪η, proj (n := 4) (R_out.toEuclideanLin w)⟫ =
+      w 4 - u5 * R_out.toEuclideanLin w 4 := by
+    dsimp only [η, u5]
+    rw [hproj_inner, hinner_pres, he5w]
+  rw [hval]
+  have h1 : |w 4| ≤ |h| / 2 := hV5 w hw
+  have h2 : |u5 * R_out.toEuclideanLin w 4| ≤ |u5| * R_max := by
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_left hRw_nrm (abs_nonneg _)
+  obtain ⟨ha, hb⟩ := abs_le.mp h1
+  obtain ⟨hc, hd⟩ := abs_le.mp h2
+  constructor <;> linarith
+
+/-- **Sweeping Lemma 3 (Dual LP / Farkas certificate for `IsRupertND`):**
+For any pose `(R_in, R_out)`, a nonnegative dual combination of active
+`(facet, vertex)` constraints with `∑ λ_i • f_i = 0` and nonpositive
+weighted slack rules out *every* translation `offset : E m`. -/
+theorem not_passage_of_dual_certificate {m : ℕ} {ι : Type*} (s : Finset ι)
+    (V : Finset (E (m + 1)))
+    (R_in R_out : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ)
+    (f : ι → E m) (b : ι → ℝ) (v : ι → E (m + 1)) (lam : ι → ℝ)
+    (hlam_nn : ∀ i ∈ s, 0 ≤ lam i)
+    (hlam_pos : ∃ i ∈ s, 0 < lam i)
+    (hf_ne : ∀ i ∈ s, f i ≠ 0)
+    (hv : ∀ i ∈ s, v i ∈ V)
+    (hbound : ∀ i ∈ s, ∀ w ∈ V, ⟪f i, proj (n := m) (R_out.toEuclideanLin w)⟫ ≤ b i)
+    (hbal : ∑ i ∈ s, lam i • f i = 0)
+    (hslack : ∑ i ∈ s, lam i * (b i - ⟪f i, proj (n := m) (R_in.toEuclideanLin (v i))⟫) ≤ 0) :
+    ∀ offset : E m, ¬ ({x | ∃ p ∈ convexHull ℝ (V : Set (E (m + 1))),
+        offset + proj (n := m) (R_in.toEuclideanLin p) = x} ⊆
+      interior {x | ∃ p ∈ convexHull ℝ (V : Set (E (m + 1))),
+        proj (n := m) (R_out.toEuclideanLin p) = x}) := by
+  intro offset hpass
+  have hlt : ∀ i ∈ s, ⟪f i, offset + proj (n := m) (R_in.toEuclideanLin (v i))⟫ < b i := by
+    intro i hi
+    have hmem := hpass ⟨v i, subset_convexHull ℝ _ (hv i hi), rfl⟩
+    exact linear_lt_of_mem_interior (f i) (hf_ne i hi) (b i)
+      (linear_le_projected_hull V R_out (f i) (b i) (hbound i hi)) hmem
+  have hpos_term : ∀ i ∈ s,
+      0 ≤ lam i * (b i - ⟪f i, offset + proj (n := m) (R_in.toEuclideanLin (v i))⟫) := by
+    intro i hi
+    exact mul_nonneg (hlam_nn i hi) (by linarith [hlt i hi])
+  obtain ⟨i0, hi0, hlam0⟩ := hlam_pos
+  have hstrict : 0 < lam i0 * (b i0 - ⟪f i0, offset + proj (n := m) (R_in.toEuclideanLin (v i0))⟫) :=
+    mul_pos hlam0 (by linarith [hlt i0 hi0])
+  have hsum_pos : 0 < ∑ i ∈ s,
+      lam i * (b i - ⟪f i, offset + proj (n := m) (R_in.toEuclideanLin (v i))⟫) := by
+    calc 0 < lam i0 * (b i0 - ⟪f i0, offset + proj (n := m) (R_in.toEuclideanLin (v i0))⟫) := hstrict
+      _ ≤ ∑ i ∈ s, lam i * (b i - ⟪f i, offset + proj (n := m) (R_in.toEuclideanLin (v i))⟫) :=
+        Finset.single_le_sum hpos_term hi0
+  have hoffset : ∑ i ∈ s, lam i * ⟪f i, offset⟫ = 0 := by
+    have h : ⟪∑ i ∈ s, lam i • f i, offset⟫ = 0 := by rw [hbal, inner_zero_left]
+    simpa only [sum_inner, real_inner_smul_left] using h
+  have hrew : ∑ i ∈ s, lam i * (b i - ⟪f i, offset + proj (n := m) (R_in.toEuclideanLin (v i))⟫) =
+      ∑ i ∈ s, lam i * (b i - ⟪f i, proj (n := m) (R_in.toEuclideanLin (v i))⟫) := by
+    have hterm : ∀ i ∈ s,
+        lam i * (b i - ⟪f i, offset + proj (n := m) (R_in.toEuclideanLin (v i))⟫) =
+        lam i * (b i - ⟪f i, proj (n := m) (R_in.toEuclideanLin (v i))⟫) -
+        lam i * ⟪f i, offset⟫ := by
+      intro i _
+      rw [inner_add_right]
+      ring
+    rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib, hoffset, sub_zero]
+  linarith
+
 end Nopert5D
