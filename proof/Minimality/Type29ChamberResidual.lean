@@ -7046,6 +7046,97 @@ theorem saturation_lower_boundary_234_lt_65_iff (N : NF29 x)
   have ht' : (0 < T*(H-M*N.D234)) ↔ 0 < H-M*N.D234 := mul_pos_iff_of_pos_left hT
   rw [hfac, ← ht',hid',mul_pos_iff_of_pos_left hS,sub_pos]
 
+open Chamber234Cert in
+/-- At zero coupling the lower 24 depth comparison factors on the
+boundary ray. Its shape factor is independent of the ray slope. -/
+theorem saturation_lower24_zero_factor (N : NF29 x) (v : ℝ)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) :
+    let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+    let q : Fin 3 → ℝ := ![0,-1,-v]
+    (N.t*K)*saturationRayLinearValue N false q (.inr 5) =
+      (1-d*v)*(N.s+N.t-1)*(N.b0*N.D234-K*(N.b2+N.t*N.h2)) := by
+  intro K d q
+  let X := (1-N.t)*(-N.a0)-N.s*N.b0
+  let J := NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t-(N.s+N.t-1)
+  have hK' : 0 < K := hK
+  have hKd : d*K = X := div_mul_cancel₀ _ hK'.ne'
+  have hid : N.t*(K*J-X*N.D234) =
+      (N.s+N.t-1)*(N.b0*N.D234-K*(N.b2+N.t*N.h2)) := by
+    dsimp [K,J,X,NF29.D234,NF29.P0_sp,NF29.P2_sp]
+    ring
+  have hv : saturationRayLinearValue N false q (.inr 5) =
+      (1-d*v)*(J-d*N.D234) := by
+    norm_num [saturationRayLinearValue,saturationEndpointValues,saturationPlaneComparison,
+      saturationPlaneRows,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,
+      Matrix.cons_val,q,J,NF29.S_sp]
+    dsimp only [d,K]
+    ring
+  rw [hv]
+  linear_combination (1-d*v)*hid-(1-d*v)*N.t*N.D234*hKd
+
+/-- On the lower boundary, the zero-coupling 24 row is equivalent to
+a single polynomial comparison for every slope satisfying 46. -/
+theorem saturation_lower24_zero_iff (N : NF29 x) (v : ℝ)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hv : let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      ((1-N.t)*(-N.a0)-N.s*N.b0)/K*v < 1) :
+    0 < saturationRayLinearValue N false ![0,-1,-v] (.inr 5) ↔
+      (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*(N.b2+N.t*N.h2) <
+        N.b0*N.D234 := by
+  have he := saturation_lower24_zero_factor N v hK
+  dsimp only at he hv
+  rw [← mul_pos_iff_of_pos_left (mul_pos N.ht hK),he,
+    mul_pos_iff_of_pos_left (mul_pos (sub_pos.mpr hv) (sub_pos.mpr N.hst)),sub_pos]
+
+/-- The 124 axial coefficient's nonpositive half-space satisfies
+the zero-coupling comparison throughout the common boundary interval. -/
+theorem saturation_lower24_zero_of_124_nonpos (N : NF29 x) (v : ℝ)
+    (hb0 : 0 < N.b0) (h124 : N.b2+N.t*N.h2 ≤ 0)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hv : let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      ((1-N.t)*(-N.a0)-N.s*N.b0)/K*v < 1) :
+    0 < saturationRayLinearValue N false ![0,-1,-v] (.inr 5) :=
+  (saturation_lower24_zero_iff N v hK hv).2
+    ((mul_nonpos_of_nonneg_of_nonpos hK.le h124).trans_lt (mul_pos hb0 N.d234))
+
+private theorem saturationRayAffineFeasible_of_lower_slice (N : NF29 x) (v : ℝ)
+    (hrows : ∀ i : Fin 9 ⊕ Fin 9,
+      let f := fun u => saturationRayLinearValue N false ![u,-1,-v] i
+      0 < f 0 ∨ (f 0 = 0 ∧ 0 < f 1-f 0)) :
+    SaturationRayAffineFeasible N false := by
+  let f := fun u i => saturationRayLinearValue N false ![u,-1,-v] i
+  change ∀ i, 0 < f 0 i ∨ (f 0 i = 0 ∧ 0 < f 1 i-f 0 i) at hrows
+  have hi := Minimality.GenericAffineFeas.PositiveAffineInterval.of_boundary hrows
+  obtain ⟨u,_,hu⟩ := (positiveAffineInterval_iff _ _).mp hi
+  refine (saturationRayAffineFeasible_iff N false).2 ⟨u,-v,fun i => ?_⟩
+  have h0 := saturationRayLinearValue_affine N false i 0 (-v)
+  have h1 := saturationRayLinearValue_affine N false i 1 (-v)
+  have h' := saturationRayLinearValue_affine N false i u (-v)
+  dsimp only [f] at hu
+  dsimp only at h0 h1 h'
+  rw [h']
+  nlinarith only [hu i, congrArg (u*·) h0,congrArg (u*·) h1,h0]
+
+/-- A shape comparison and the lower 46 bound supply the zero-coupling
+24 row in the inward-perturbation certificate. -/
+theorem saturationRayAffineFeasible_lower_without_zero24 (N : NF29 x) (v : ℝ)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hv : let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      ((1-N.t)*(-N.a0)-N.s*N.b0)/K*v < 1)
+    (hmargin : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*(N.b2+N.t*N.h2) <
+      N.b0*N.D234)
+    (h : ∀ i : Fin 9 ⊕ Fin 9, i ≠ .inr 5 →
+      let f := fun u => saturationRayLinearValue N false ![u,-1,-v] i
+      0 < f 0 ∨ (f 0 = 0 ∧ 0 < f 1-f 0)) :
+    SaturationRayAffineFeasible N false := by
+  apply saturationRayAffineFeasible_of_lower_slice N v
+  intro i
+  by_cases hi : i = .inr 5
+  · subst i
+    exact Or.inl ((saturation_lower24_zero_iff N v hK hv).2 hmargin)
+  · exact h i hi
+
 /-- After selecting a lower boundary ray beyond 015, the 234 row
 can be omitted when its horizontal shape coefficient is nonpositive. -/
 theorem saturationRayAffineFeasible_lower_without_234 (N : NF29 x) (v : ℝ)
@@ -7061,16 +7152,7 @@ theorem saturationRayAffineFeasible_lower_without_234 (N : NF29 x) (v : ℝ)
     · subst i
       exact Or.inl (saturation_lower_boundary_234_of_015_threshold N v hw hA hv)
     · exact h i hi
-  have hi := Minimality.GenericAffineFeas.PositiveAffineInterval.of_boundary hrows
-  obtain ⟨u,_,hu⟩ := (positiveAffineInterval_iff _ _).mp hi
-  refine (saturationRayAffineFeasible_iff N false).2 ⟨u,-v,fun i => ?_⟩
-  have h0 := saturationRayLinearValue_affine N false i 0 (-v)
-  have h1 := saturationRayLinearValue_affine N false i 1 (-v)
-  have h' := saturationRayLinearValue_affine N false i u (-v)
-  dsimp only [f] at hu
-  dsimp only at h0 h1 h'
-  rw [h']
-  nlinarith only [hu i, congrArg (u*·) h0,congrArg (u*·) h1,h0]
+  exact saturationRayAffineFeasible_of_lower_slice N v hrows
 
 open Chamber234Cert in
 /-- Two finite scalar feasibility tests construct the dedicated rays
