@@ -44,6 +44,7 @@ public import Minimality.Type24HoleReduce
 public import Minimality.Type24Wire
 public import Minimality.Type24Wire2
 public import Minimality.SeamT1Wire
+public import Minimality.TailSplit
 public import Minimality.Type29ChamberResidual
 public import Minimality.Type29SaturationThreePiece
 public import Minimality.Type29CornerOrtho
@@ -405,7 +406,7 @@ point inside the hull of the others (`isRupert_of_mem_convexHull_erase`), faces 
 vertices (Theorem A, `facet_card_le_four_of_isNopert`), and that a 2-dimensional extreme face is
 a facet (`Minimality.exists_facet_of_isExtreme`, `Minimality/FaceBridge.lean`), and the
 classification into the 29 types (`Minimality.exists_sevenType`, `Minimality/Classify.lean`: a
-sign-vector certificate checked in the kernel). Not formalized (`sorry`): type 24 inside `Minimality.T24.Hole24`, reduced by `Minimality.SeamT1Wire.not_hole24_of_open3` to the single open statement `type24_open` (`Minimality/SeamT1Wire.lean`: four special cells of the seam at `t = 1`, `CornerOpenOffSeam`, `T3OpenOffSeam`)
+sign-vector certificate checked in the kernel). Not formalized (`sorry`): type 24 inside `Minimality.T24.Hole24`, reduced by `Minimality.TailSplit.not_hole24_of_open4` to the single open statement `type24_open` (four special cells of the seam at `t = 1` (`Minimality/SeamT1Wire.lean`), `TailRupert`, `CornerOpenOffSeamTail`, `T3OpenOffSeamTail` (`Minimality/TailSplit.lean`))
 (`HoleLeaf`: inside `C̄` with no facet cell, face-chord view, lex cell, split cell, no Edge-Plane view `Gen.EdgePlaneAny`, and `¬ BoxApplies`; together with the proved-lemma flags `Hole24Lemmas`, `Resid24` and the region tag `Region24`, i.e. `Q45Special'` or the twelve `R1` pieces; the box exclusion (box-lemma exclusion, covers the plate rule and every glob rule; BoxLemma.lean); outside `C̄` is closed by `isRupert_type24_outside_Cbar'` (window triangle or Lemma CV; no Σ_B)
 and `Q45-Half` off `Q45Special` by `isRupert_q45_half`, while off-`OB1` outside `mpppz`/`mpppp`/`mpppm` is closed by
 `Minimality.T24.rupert_or_resid24`, `Minimality/Type24SAT/K24`); and type 29 inside `Minimality.H29.Hole29` (split by
@@ -694,13 +695,15 @@ theorem byThm5Faces {x : Fin 7 → ℝ³} (hx : Function.Injective x)
 
 /-- The outstanding Type 24 statement.  The seam `g = 0, 1 < b3` is closed in `Minimality.SeamUniform`
 (`t > 1`) and `Minimality.SeamT1Wire` (`t = 1`) except four special cells of `t = 1` (`kappa = 0`; `kappa < 0`
-with `s = 1`; `kappa < 0, s < 1, c >= r`; `kappa < 0, s < 1, c < r, A = B`); off the seam every point of
-the chamber domain has a free edge-lex corner view (`CornerOpenOffSeam`) or a split cell on the `T3`
-face (`T3OpenOffSeam`).  With it, `Minimality.SeamT1Wire.not_hole24_of_open3` closes the type-24 hole. -/
+with `s = 1`; `kappa < 0, s < 1, c >= r`; `kappa < 0, s < 1, c < r, A = B`).  The tail `g < 0` (`TailSplit.Tail`)
+asks only for `IsRupert` (`TailRupert`); off the seam and off the tail every point of the chamber domain has a free
+edge-lex corner view (`CornerOpenOffSeamTail`) or a split cell on the `T3` face (`T3OpenOffSeamTail`).  With it,
+`Minimality.TailSplit.not_hole24_of_open4` closes the type-24 hole. -/
 private theorem type24_open :
     (Minimality.SeamT1Wire.SeamT1KappaZero ∧ Minimality.SeamT1Wire.SeamT1SOne ∧
         Minimality.SeamT1Wire.SeamT1GeNeg ∧ Minimality.SeamT1Wire.SeamT1AeqB) ∧
-      Minimality.T24.SeamCarve.CornerOpenOffSeam ∧ Minimality.T24.SeamCarve.T3OpenOffSeam := by
+      Minimality.TailSplit.TailRupert ∧ Minimality.TailSplit.CornerOpenOffSeamTail ∧
+      Minimality.TailSplit.T3OpenOffSeamTail := by
   sorry
 
 /-- The outstanding Type 29 case in its canonical corner labeling. -/
@@ -1146,7 +1149,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     -- Edge-Plane Lemma), and the box-lemma exclusion
     -- `¬ BoxApplies`, which covers the plate rule and every glob rule; `isRupert_of_boxApplies`, BoxLemma.lean),
     -- the four proved-lemma flags `Hole24Lemmas`, `Resid24`, and the region tag `Region24` (`Q45Special'` or the twelve
-    -- `R1` pieces).  The hole is closed from `type24_open` (four `t = 1` seam cells ∧ `CornerOpenOffSeam` ∧ `T3OpenOffSeam`; the only type-24 `sorry`).
+    -- `R1` pieces).  The hole is closed from `type24_open` (four `t = 1` seam cells ∧ `TailRupert` ∧ `CornerOpenOffSeamTail` ∧ `T3OpenOffSeamTail`; the only type-24 `sorry`).
     obtain ⟨fA, hfA⟩ := hR {0, 1, 2} (by decide)
     obtain ⟨fB, hfB⟩ := hR {0, 1, 6} (by decide)
     obtain ⟨fC, hfC⟩ := hR {1, 2, 6} (by decide)
@@ -1161,7 +1164,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     · exact hnR hRup
     · exact byGen1
         (fun (hHole' : Minimality.T24.Hole24 _ _) => byThm5Faces hx hN _ h3
-          (fun _ => Minimality.SeamT1Wire.not_hole24_of_open3 type24_open hN hHole'))
+          (fun _ => Minimality.TailSplit.not_hole24_of_open4 type24_open hN hHole'))
         (fun hnot => hnot hHole)
   · -- type 25: `not_type25_of_isNopert`; its general position (3 hypotheses) holds always: the
     -- edge view `13` has two triangles (`edgePar_or_farP_idx`), the vertex views a triangle
