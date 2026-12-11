@@ -6048,20 +6048,6 @@ theorem SaturationPlaneFinitePositive.sound {m : ℕ} {rows : Fin m → Fin 3 �
     · rw [div_mul_eq_mul_div,div_mul_eq_mul_div,← add_div,div_lt_iff₀ hd]
       linarith only [h0]
 
-/-- An enclosing polygon for either side of the affine cut. Only the tangent
-to the Schur parabola at zero coupling is needed. -/
-noncomputable def saturationPlaneRows (N : NF29 x) (upper : Bool) : Fin 8 → Fin 3 → ℝ :=
-  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
-  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
-  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
-  let r := fourth0143UpperSlope N
-  let S := N.s+N.t-1
-  let cut := saturation234Cut N
-  let sign : ℝ := if upper then -1 else 1
-  ![![0,1,0], ![d,-r,0], ![0,0,1], ![-d^2,2*d*r,1],
-    ![-D*d,D*r-S*(N.h0-1),p], ![(N.s-D)*d,(D-N.s)*r-S*N.h0,p-N.t],
-    ![N.s*d,-N.s*r,N.s-1], ![sign*cut 0,sign*(cut 1-cut 0),-sign]]
-
 /-- Metric-plane coefficients of a signed rim depth difference. -/
 noncomputable def saturationPlaneComparison (N : NF29 x) (q : Fin 3 → ℝ)
     (i j : Fin 7) : Fin 3 → ℝ :=
@@ -6071,6 +6057,35 @@ noncomputable def saturationPlaneComparison (N : NF29 x) (q : Fin 3 → ℝ)
   let f := fun e C =>
     saturationRayDepth N e (-d+r*e) C q j-saturationRayDepth N e (-d+r*e) C q i
   ![f 0 0,f 1 0-f 0 0,f 0 1-f 0 0]
+
+/-- The quadratic minimum of the lower 24 depth gap on the reference
+boundary ray determines the additional Schur tangent. -/
+noncomputable def saturationLower24TangentPoint (N : NF29 x) : ℝ :=
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let r := fourth0143UpperSlope N
+  let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+  let v := max ((1-N.s)/N.s) (N.D234/H)
+  let a := saturationPlaneComparison N ![0,-1,-v] 2 4
+  let Q := r^2+fourth0143LowerSlope N
+  (2*d*r*a 2-a 1)/(2*(a 2*Q))
+
+/-- An enclosing polygon for either side of the affine cut. Use both the
+zero tangent and a shape-dependent Schur tangent on the lower piece. -/
+noncomputable def saturationPlaneRows (N : NF29 x) (upper : Bool) : Fin 8 → Fin 3 → ℝ :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let r := fourth0143UpperSlope N
+  let S := N.s+N.t-1
+  let cut := saturation234Cut N
+  let sign : ℝ := if upper then -1 else 1
+  let Q := r^2+fourth0143LowerSlope N
+  let z := saturationLower24TangentPoint N
+  let extra : Fin 3 → ℝ := if upper then ![0,0,1] else ![-d^2+Q*z^2,2*d*r-2*Q*z,1]
+  ![![0,1,0], ![d,-r,0], extra, ![-d^2,2*d*r,1],
+    ![-D*d,D*r-S*(N.h0-1),p], ![(N.s-D)*d,(D-N.s)*r-S*N.h0,p-N.t],
+    ![N.s*d,-N.s*r,N.s-1], ![sign*cut 0,sign*(cut 1-cut 0),-sign]]
 
 private theorem saturationPlaneComparison_eval (N : NF29 x) (q : Fin 3 → ℝ)
     (i j : Fin 7) (e C : ℝ) :
@@ -7498,6 +7513,55 @@ theorem saturationRayAffineFeasible_lower_of_shape_rows (N : NF29 x)
     · exact Or.inl (by norm_num [saturationRayLinearValue,Matrix.cons_val])
     · exact Or.inl (by norm_num [saturationRayLinearValue,Matrix.cons_val])
 
+/-- A positive discriminant margin for the Schur depth quadratic
+supplies the entire lower 24 comparison at the reference slope. -/
+theorem saturation_lower24_of_quadratic_margin (N : NF29 x)
+    (hQ : 0 < fourth0143UpperSlope N^2+fourth0143LowerSlope N)
+    (h : let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let r := fourth0143UpperSlope N
+      let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+      let v := max ((1-N.s)/N.s) (N.D234/H)
+      let a := saturationPlaneComparison N ![0,-1,-v] 2 4
+      let Q := r^2+fourth0143LowerSlope N
+      0 < a 2 ∧ (a 1-2*d*r*a 2)^2 < 4*(a 2*Q)*(a 0+d^2*a 2)) :
+    let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+    let v := max ((1-N.s)/N.s) (N.D234/H)
+    SaturationPlanePositive (saturationPlaneRows N false)
+      (saturationPlaneComparison N ![0,-1,-v] 2 4) := by
+  intro H v
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let r := fourth0143UpperSlope N
+  let Q := r^2+fourth0143LowerSlope N
+  let a := saturationPlaneComparison N ![0,-1,-v] 2 4
+  let A := a 2*Q
+  let B := a 1-2*d*r*a 2
+  let M := a 0+d^2*a 2
+  let z := saturationLower24TangentPoint N
+  obtain ⟨hu,hm⟩ := h
+  change 0 < a 2 at hu
+  change B^2 < 4*A*M at hm
+  have hA : 0 < A := mul_pos hu hQ
+  have hz : z*(2*A) = -B := by
+    change ((2*d*r*a 2-a 1)/(2*A))*(2*A) = -B
+    rw [div_mul_cancel₀ _ (mul_pos (by norm_num) hA).ne']
+    dsimp only [B]
+    ring
+  have hzsq : 4*A*(A*z^2) = B^2 := by
+    linear_combination (z*(2*A)-B)*hz
+  have hstrict : A*z^2 < M := by
+    exact lt_of_mul_lt_mul_left (hzsq.symm ▸ hm) (mul_nonneg (by norm_num) hA.le)
+  refine saturationPlanePositive_of_two _ a 2 2 (a 2) 0 hu.le le_rfl ?_ ?_ ?_
+  · change a 2*(2*d*r-2*Q*z)+0*(2*d*r-2*Q*z) = a 1
+    dsimp only [A,B] at hz
+    linear_combination -hz
+  · change a 2*1+0*1 = a 2
+    ring
+  · change a 2*(-d^2+Q*z^2)+0*(-d^2+Q*z^2) < a 0
+    dsimp only [A,M] at hstrict
+    linarith only [hstrict]
+
 private theorem saturationRayAffineFeasible_of_lower_slice (N : NF29 x) (v : ℝ)
     (hrows : ∀ i : Fin 9 ⊕ Fin 9,
       let f := fun u => saturationRayLinearValue N false ![u,-1,-v] i
@@ -7731,7 +7795,18 @@ theorem Chamber29Remaining.rupert_of_saturationPlaneCover (N : NF29 x)
     fin_cases i <;> norm_num [saturationPlaneEval,saturationPlaneRows,Matrix.cons_val]
     · exact hE
     · simpa [d,r] using hW.le
-    · exact hC
+    · cases upper
+      · let z := saturationLower24TangentPoint N
+        have hschur : 0 ≤ C-((d-r*e)^2+l*e^2) := by
+          dsimp only [W] at hfloor
+          nlinarith only [hfloor]
+        have hq : 0 ≤ r^2+l := add_nonneg (sq_nonneg _) hl
+        norm_num [Matrix.cons_val]
+        have he : -((1-N.t)*N.a0)-N.s*N.b0 = (1-N.t)*(-N.a0)-N.s*N.b0 := by ring
+        rw [he]
+        change 0 ≤ -d^2+(r^2+l)*z^2+(2*d*r-2*(r^2+l)*z)*e+C
+        nlinarith only [hschur,mul_nonneg hq (sq_nonneg (e-z))]
+      · simpa using hC
     · norm_num [d,r] at htangent
       linarith only [htangent]
     · norm_num [W,d,r,D,S,p] at hlower
