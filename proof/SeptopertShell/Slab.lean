@@ -9,7 +9,7 @@ public import Cayley
 /-!
 # Slab certificates
 
-A computable checker for one slab of the shell (nopert229 `islandmap/bnd/shellcert4.cc`): all data are rational
+A computable checker for one slab of the shell (its data come from an external C++ certificate generator): all data are rational
 polynomials in `(x₀, x₁, x₂)` (a box `|x₀| ≤ H₀, |x₁| ≤ H₁, D₀ ≤ x₂ ≤ D₁`), and the soundness theorem
 `SlabData.isRupert_of_check` says that if `check` returns `true` then the Septopert-family shape
 `(s, y, z)(x)` is Rupert for every `x` in the box.
@@ -522,7 +522,7 @@ theorem PiK_ev (hd : D.denomsOk) (k : Fin 7) (j : Fin 3) :
 
 theorem N0i_ev (hd : D.denomsOk) (i j : Fin 3) : (D.core.N0i i j : ℝ) = D.Dn * (D.N0 i j : ℝ) := by
   have hn : (((D.N0 i j * (D.Dn : ℚ)).num : ℤ) : ℚ) = D.N0 i j * D.Dn :=
-    Rat.coe_int_num_of_den_eq_one (hd.2.2.2.2.2.2.2.2.2.2.2.2 i j)
+    Rat.intCast_num_of_den_eq_one (hd.2.2.2.2.2.2.2.2.2.2.2.2 i j)
   have := congrArg (Rat.cast : ℚ → ℝ) hn
   push_cast at this
   simp only [core]

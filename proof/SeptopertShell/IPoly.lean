@@ -204,7 +204,7 @@ theorem eval_clear {D : ℕ} {p : Poly} (h : clearOk D p = true) (x : Fin 3 → 
   | cons t p ih =>
     simp only [clearOk, List.all_cons, Bool.and_eq_true, decide_eq_true_eq] at h
     have ih' := ih (by simpa [clearOk] using h.2)
-    have hn : (((t.2 * D).num : ℤ) : ℚ) = t.2 * D := Rat.coe_int_num_of_den_eq_one h.1
+    have hn : (((t.2 * D).num : ℤ) : ℚ) = t.2 * D := Rat.intCast_num_of_den_eq_one h.1
     have hnR : (((t.2 * D).num : ℤ) : ℝ) = (t.2 : ℝ) * D := by
       have := congrArg (Rat.cast : ℚ → ℝ) hn
       push_cast at this; exact this
