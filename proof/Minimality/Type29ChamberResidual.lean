@@ -6758,6 +6758,90 @@ theorem saturation_lower_boundary_base_rows (N : NF29 x)
     linarith only [hMv]
 
 
+/-- A cut that stays strictly on the safe side of the 234 facing threshold. -/
+noncomputable def saturation234CutFactor (N : NF29 x) : ℝ :=
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+  (d+min (N.s/(1-N.s)) (H/N.D234))/2
+
+noncomputable def saturation234Cut (N : NF29 x) (e : ℝ) : ℝ :=
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  saturation234CutFactor N*(d-fourth0143UpperSlope N*e)
+
+/-- The 234-adapted cut feeds the same pair of length bands used
+by the saturation dispatcher. -/
+theorem ChamberSaturationRayCover.of_234Cut (N : NF29 x)
+    (h : let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+      let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+      let W := -d+fourth0143UpperSlope N*e
+      let I := saturationJointInterval N e
+      let cut := max I.1 (min I.2 (saturation234Cut N e))
+      SaturationRayMenu N e W I.1 cut ∧ SaturationRayMenu N e W cut I.2) :
+    ChamberSaturationRayCover N := Or.inr ⟨_,h⟩
+
+/-- The common section lies strictly below the cutoff imposed by the
+234 facing, on either side of its horizontal shape sign. -/
+theorem saturation_section_lt_234_ratio (N : NF29 x)
+    (hs : N.s < 1) (hb0 : 0 < N.b0) (hb2 : N.b2 < 0)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) :
+    let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+    let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+    d < min (N.s/(1-N.s)) (H/N.D234) := by
+  intro K d H
+  let A := 1-N.a2-N.h2
+  let B := -N.b2
+  let m := -N.a0
+  let S := N.s+N.t-1
+  let X := (1-N.t)*m-N.s*N.b0
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hK' : 0 < K := hK
+  have hs' : 0 < 1-N.s := sub_pos.mpr hs
+  have hKd : d*K = X := div_mul_cancel₀ _ hK'.ne'
+  have hds : d < N.s/(1-N.s) := by
+    apply (lt_div_iff₀ hs').2
+    apply lt_of_mul_lt_mul_right _ hK'.le
+    have hid : N.s*K-(1-N.s)*X = S*m := by
+      dsimp [K,X,m,S,NF29.P0_sp]
+      ring
+    nlinarith only [hid,congrArg ((1-N.s)*·) hKd,mul_pos hS (neg_pos.mpr N.ha0)]
+  refine lt_min hds ((lt_div_iff₀ N.d234).2 ?_)
+  by_cases ha : A ≤ 0
+  · have hid : (1-N.s)*H-N.s*N.D234 = -S*A := by
+      dsimp [H,S,A,NF29.D234]
+      ring
+    have hV : N.s/(1-N.s)*N.D234 ≤ H := by
+      rw [div_mul_eq_mul_div,div_le_iff₀ hs']
+      nlinarith only [hid,mul_nonpos_of_nonneg_of_nonpos hS.le ha]
+    exact (mul_lt_mul_of_pos_right hds N.d234).trans_le hV
+  · apply lt_of_mul_lt_mul_right _ hK'.le
+    change (d*N.D234)*K < H*K
+    have hid : K*H-X*N.D234 = S*(m*B+N.b0*A) := by
+      dsimp [H,K,X,m,B,A,S,NF29.D234,NF29.P0_sp]
+      ring
+    have hpos : 0 < m*B+N.b0*A := add_pos_of_pos_of_nonneg (mul_pos (neg_pos.mpr N.ha0) (neg_pos.mpr hb2))
+      (mul_nonneg hb0.le (le_of_not_ge ha))
+    nlinarith only [hid,congrArg (N.D234*·) hKd,mul_pos hS hpos]
+
+/-- The adapted cut stays strictly above the common section and
+strictly below both candidate upper bounds. -/
+theorem saturation234CutFactor_bounds (N : NF29 x)
+    (hs : N.s < 1) (hb0 : 0 < N.b0) (hb2 : N.b2 < 0)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) :
+    let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+    let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+    d < saturation234CutFactor N ∧
+      saturation234CutFactor N < min (N.s/(1-N.s)) (H/N.D234) := by
+  intro K d H
+  have h := saturation_section_lt_234_ratio N hs hb0 hb2 hK
+  change d < min (N.s/(1-N.s)) (H/N.D234) at h
+  change d < (d+min (N.s/(1-N.s)) (H/N.D234))/2 ∧
+    (d+min (N.s/(1-N.s)) (H/N.D234))/2 < min (N.s/(1-N.s)) (H/N.D234)
+  constructor <;> linarith only [h]
 private theorem saturation_boundary_234_facings (N : NF29 x) :
     let F := s0x_fac29 N.facets
     ⟪F.N 6,x 4-x 6⟫ = N.D234*N.D^2 ∧
