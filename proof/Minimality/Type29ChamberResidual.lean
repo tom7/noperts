@@ -8103,6 +8103,177 @@ theorem saturationRayBand_upper_of_reverse_chain (N : NF29 x) (e W C : ℝ)
   · exact ⟨1,0,fun _ hy => (atC hy).symm ▸ h64⟩
   · exact ⟨0,0,fun _ hy => (atC hy).symm ▸ h41⟩
 
+/-- On either pentagon the up-facing facet 346 fixes the sign of
+the fifth corner coefficient. -/
+private theorem saturationPoint_q2_neg (N : NF29 x) (q : Fin 3 → ℝ)
+    (h : 0 < ⟪(s0x_fac29 N.facets).N 7,chamberCornerVector x q⟫) : q 2 < 0 := by
+  let F := s0x_fac29 N.facets
+  have hval (i : Fin 7) : ⟪F.N 7,x i-x 6⟫ = N.f346.f (x i) := by
+    rw [← F.hN]
+    change N.f346.f (x i)-N.f346.f (x 6) = _
+    rw [N.f346.zero 6 (by decide),sub_zero]
+  change 0 < ⟪F.N 7,chamberCornerVector x q⟫ at h
+  simp only [chamberCornerVector,inner_add_right,real_inner_smul_right,hval,
+    N.f346.zero 3 (by decide),N.f346.zero 4 (by decide),mul_zero,zero_add] at h
+  exact neg_of_mul_pos_left h (N.f346.neg 5 (by decide)).le
+
+open Chamber234Cert in
+/-- On 01465 the Schur gap makes the older fifth-edge choice
+automatic. It also forces the entire reverse chain from 4<1. -/
+theorem saturationRayBand_upper_of_depth_split (N : NF29 x) (e W C : ℝ)
+    (he : 0 ≤ e) (hW : W ≤ 0) (hC : W^2 < C)
+    (hcoef : 0 < (1-N.t)+N.t*W) (q : Fin 3 → ℝ)
+    (hcell : CellAt (s0x_fac29 N.facets) {0,2,3,4,6,7,8} {1,5} (chamberCornerVector x q))
+    (hdepth : let z := saturationRayDepth N e W C q
+      z 4 < z 1 ∨ (z 1 < z 4 ∧ z 0 < z 5)) :
+    SaturationRayBand N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} e W C C := by
+  let z := saturationRayDepth N e W C q
+  let S := N.s+N.t-1
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hq0 := saturationPoint_q0_pos N q (hcell.2 5 (by decide))
+  have hq2 := saturationPoint_q2_neg N q (hcell.1 7 (by decide))
+  have h6 : z 6 = 0 := by simp [z,saturationRayDepth,scaledEdge]
+  have h5 : z 5-W*z 4 = S*(-e*q 0+(C-W^2)*q 2) := by
+    norm_num [S,z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp]
+    ring
+  have hgap : z 5-W*z 4 < 0 := by
+    rw [h5]
+    exact mul_neg_of_pos_of_neg hS (add_neg_of_nonpos_of_neg
+      (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr he) hq0.le)
+      (mul_neg_of_pos_of_neg (sub_pos.mpr hC) hq2))
+  have h5neg (hv : 0 ≤ z 4) : z 5 < z 6 := by
+    rw [h6]
+    exact (sub_neg.mp hgap).trans_le (mul_nonpos_of_nonpos_of_nonneg hW hv)
+  have h14 : S*(z 1-z 4) = (1-N.t)*z 4+N.t*z 5 := by
+    norm_num [S,z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp]
+    ring
+  rcases hdepth with hd | ⟨h14lt,h05⟩
+  · have h4 : 0 < z 4 := by
+      apply pos_of_mul_pos_left _ hcoef.le
+      nlinarith only [mul_pos hS (sub_pos.mpr hd),h14,mul_neg_of_pos_of_neg N.ht hgap]
+    exact saturationRayBand_upper_of_reverse_chain N e W C q hcell
+      (h5neg h4.le) (by change z 6 < z 4; rwa [h6]) hd
+  · have horders : SaturationUpperOrders (fun i j => z i < z j) := by
+      rcases lt_or_ge (z 4) 0 with h4 | h4
+      · exact Or.inr ⟨h05,h14lt,by change z 4 < z 6; rwa [h6]⟩
+      · exact Or.inl ⟨h05,h14lt,h5neg h4⟩
+    refine ⟨q,hcell,fun i flip => ?_⟩
+    obtain ⟨a,b,hab⟩ := SaturationUpperOrders.blocks (fun i j => z i < z j)
+      (fun ha hb => ha.trans hb) horders i flip
+    exact ⟨a,b,fun y hy => by
+      have hy' : y = C := by simpa using hy
+      subst y
+      exact hab⟩
+
+open Chamber234Cert in
+/-- A tie of 1 and 4 in the open 01465 cell opens into the reverse
+chain under a small increase of the fourth corner coefficient. -/
+theorem saturationRayBand_upper_of_14_tie (N : NF29 x) (e W C : ℝ)
+    (he : 0 ≤ e) (hW : W ≤ 0) (hC : W^2 < C)
+    (hcoef : 0 < (1-N.t)+N.t*W) (q : Fin 3 → ℝ)
+    (hcell : CellAt (s0x_fac29 N.facets) {0,2,3,4,6,7,8} {1,5} (chamberCornerVector x q))
+    (htie : saturationRayDepth N e W C q 4 = saturationRayDepth N e W C q 1) :
+    SaturationRayBand N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} e W C C := by
+  let F := s0x_fac29 N.facets
+  let up : Finset (Fin 9) := {0,2,3,4,6,7,8}
+  let down : Finset (Fin 9) := {1,5}
+  let ray := fun t : ℝ => ![q 0,q 1+t,q 2]
+  let f := fun (i : Fin 9) (t : ℝ) => ⟪F.N i,chamberCornerVector x (ray t)⟫
+  let U : Set ℝ := {t | CellAt F up down (chamberCornerVector x (ray t))}
+  have cf (i) : Continuous (f i) := by
+    simp only [f,ray,chamberCornerVector,Matrix.cons_val,inner_add_right,real_inner_smul_right]
+    fun_prop
+  have hU : IsOpen U := by
+    have hEq : U = (⋂ i ∈ up, {t | 0 < f i t}) ∩ (⋂ i ∈ down, {t | f i t < 0}) := by
+      ext t
+      simp [U,CellAt,f]
+    rw [hEq]
+    exact (isOpen_biInter_finset fun i _ => isOpen_lt continuous_const (cf i)).inter
+      (isOpen_biInter_finset fun i _ => isOpen_lt (cf i) continuous_const)
+  have hq : ray 0 = q := by
+    funext i
+    fin_cases i <;> simp [ray,Matrix.cons_val]
+  have h0 : 0 ∈ U := by
+    change CellAt F up down (chamberCornerVector x (ray 0))
+    rw [hq]
+    exact hcell
+  obtain ⟨ε,hε,hball⟩ := Metric.isOpen_iff.mp hU 0 h0
+  let t := ε/2
+  have ht : 0 < t := half_pos hε
+  have htu : t ∈ U := hball (by
+    rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_of_pos ht]
+    exact half_lt_self hε)
+  have h14 : ∀ t, saturationRayDepth N e W C (ray t) 1-saturationRayDepth N e W C (ray t) 4 =
+      saturationRayDepth N e W C q 1-saturationRayDepth N e W C q 4+t*((1-N.t)+N.t*W) := by
+    intro u
+    norm_num [saturationRayDepth,ray,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp]
+    ring
+  apply saturationRayBand_upper_of_depth_split N e W C he hW hC hcoef (ray t) htu
+  apply Or.inl
+  apply sub_pos.mp
+  rw [h14,htie,sub_self,zero_add]
+  exact mul_pos ht hcoef
+
+/-- On the upper rim it suffices to find either one of the two
+depth comparisons, possibly on different rays. -/
+theorem saturationRayBand_upper_of_two_comparisons (N : NF29 x) (e W C : ℝ)
+    (he : 0 ≤ e) (hW : W ≤ 0) (hC : W^2 < C)
+    (hcoef : 0 < (1-N.t)+N.t*W) (q : Fin 3 → ℝ)
+    (hcell : CellAt (s0x_fac29 N.facets) {0,2,3,4,6,7,8} {1,5} (chamberCornerVector x q))
+    (hdepth : let z := saturationRayDepth N e W C q; z 4 < z 1 ∨ z 0 < z 5) :
+    SaturationRayBand N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} e W C C := by
+  rcases hdepth with h41 | h05
+  · exact saturationRayBand_upper_of_depth_split N e W C he hW hC hcoef q hcell (Or.inl h41)
+  · rcases lt_trichotomy (saturationRayDepth N e W C q 4) (saturationRayDepth N e W C q 1)
+      with h41 | htie | h14
+    · exact saturationRayBand_upper_of_depth_split N e W C he hW hC hcoef q hcell (Or.inl h41)
+    · exact saturationRayBand_upper_of_14_tie N e W C he hW hC hcoef q hcell htie
+    · exact saturationRayBand_upper_of_depth_split N e W C he hW hC hcoef q hcell (Or.inr ⟨h14,h05⟩)
+
+/-- The upper ray at the actual saturation metric needs just
+one of the 41 and 05 comparisons. -/
+theorem Chamber29Remaining.saturationRayPoint_of_upper_depth_split (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (q : Fin 3 → ℝ)
+    (hcell : CellAt (s0x_fac29 N.facets) {0,2,3,4,6,7,8} {1,5} (chamberCornerVector x q))
+    (hdepth : let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+      let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+      let z := saturationRayDepth N e (-d+fourth0143UpperSlope N*e) C q
+      z 4 < z 1 ∨ z 0 < z 5) : ChamberSaturationRayPoint N := by
+  unfold ChamberSaturationRayPoint
+  intro e C d
+  let r := fourth0143UpperSlope N
+  let W := -d+r*e
+  let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let X := (1-N.t)*(-N.a0)-N.s*N.b0
+  have hb := h.1.2.1
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20)))
+    (fourth0143_P0_pos N hb)
+  have hl := (h.lowP0_lowerSlope_view N hc hs hp hf).1
+  have hr := hl.trans (fourth0143_lowerSlope_lt_upperSlope N hf)
+  have hdK : d*K = X := div_mul_cancel₀ _ hK.ne'
+  have hId : (1-N.t)*K-N.t*X = (N.s+N.t-1)*N.b0 := by
+    dsimp [K,X,NF29.P0_sp]
+    ring
+  have hcoef : 0 < (1-N.t)+N.t*W := by
+    apply pos_of_mul_pos_right _ hK.le
+    dsimp only [W]
+    nlinarith only [hId,congrArg (N.t*·) hdK,mul_pos (sub_pos.mpr N.hst) hb,
+      mul_nonneg (mul_pos (mul_pos N.ht hr) hK).le (h.saturationCovector_metric_domain N hc hs hp hf he).1]
+  have hm := h.saturationCovector_metric_domain N hc hs hp hf he
+  have hW : W ≤ 0 := by
+    have hh := hm.2.2.2.1
+    change r*e < d at hh
+    linarith only [hh]
+  have hC : W^2 < C := (le_add_of_nonneg_right
+    (mul_nonneg hl.le (sq_nonneg e))).trans_lt hm.2.1
+  exact Or.inl (saturationRayBand_upper_of_two_comparisons N e W C hm.1 hW hC hcoef q hcell hdepth)
+
 /-- The finite test for either rim is equivalent to the pointwise
 guard in the active Type 29 residue. -/
 theorem chamberSaturationRayPoint_iff_affine (N : NF29 x) :
