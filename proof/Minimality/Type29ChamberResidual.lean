@@ -11265,11 +11265,36 @@ theorem saturationLimitUpperTwoRays_of_unit_crossing (N : NF29 x) (vj vg : ℝ)
     exact mul_pos hE (mul_pos (sub_pos.mpr hs) (sub_pos.mpr hh))
   exact saturationLimitUpperTwoRays_of_crossing N vj vg ⟨ha,hd,sub_pos.mp hpos⟩
 
+/-- A Schur tangent minus the upper length cap. This affine row
+is strictly negative on every realized metric. -/
+noncomputable def saturationSchurTangentAbove01 (N : NF29 x) (u e : ℝ) : ℝ :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let r := fourth0143UpperSlope N
+  let Q := r^2+fourth0143LowerSlope N
+  let W := -d+r*e
+  let S := N.s+N.t-1
+  let U := (-S*N.h0*e+(NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t-N.s)*W)/(N.t-p)
+  d^2-Q*u^2+(2*Q*u-2*d*r)*e-U
+
+/-- An affine combination of the two depth comparisons and a strict
+metric restriction. A positive tangent weight supplies strictness
+even when both endpoint evaluations vanish. -/
+def SaturationLimitUpperWithSchur (N : NF29 x) (vj vg u : ℝ) : Prop :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+fourth0143UpperSlope N*F)
+  ∃ w ∈ Set.Icc (0:ℝ) 1, ∃ c : ℝ, 0 ≤ c ∧
+    let g := fun e => w*saturationLimitJointGap N vj e+(1-w)*saturationLimit20On01 N vg e+
+      c*saturationSchurTangentAbove01 N u e
+    0 ≤ g 0 ∧ 0 ≤ g E ∧ (0 < g 0 ∨ 0 < c)
+
 open Chamber234Cert in
-/-- The joint gap on one limiting ray can hand off to the upper-cap gap
-on a different ray. Strictness at the near endpoint suffices, since the
-actual coupling lies strictly below the far endpoint. -/
-theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperTwoRays (N : NF29 x)
+/-- The Schur tangent removes metrics from the putative gap between
+the two depth comparisons. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperWithSchur (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
@@ -11283,7 +11308,8 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperTwoRays (N :
       (chamberCornerVector x ![0,-1,-vj]))
     (hgfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
       (chamberCornerVector x ![0,-1,-vg]))
-    (hshape : SaturationLimitUpperTwoRays N vj vg) : ChamberSaturationRayPoint N := by
+    (u : ℝ) (hshape : SaturationLimitUpperWithSchur N vj vg u) :
+    ChamberSaturationRayPoint N := by
   let S := N.s+N.t-1
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let K := N.t*(N.h0-1)+p
@@ -11311,17 +11337,16 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperTwoRays (N :
     apply (lt_div_iff₀ (add_pos hK (mul_pos hr hF))).2
     dsimp only [W] at hcap
     nlinarith only [hcap]
-  obtain ⟨w,hw,h0,hE⟩ := hshape
-  let g (u : ℝ) := w*saturationLimitJointGap N vj u+(1-w)*saturationLimit20On01 N vg u
-  change 0 < g 0 at h0
+  obtain ⟨w,hw,c,hc0,h0,hE,hstrict⟩ := hshape
+  let g (e : ℝ) := w*saturationLimitJointGap N vj e+(1-w)*saturationLimit20On01 N vg e+
+    c*saturationSchurTangentAbove01 N u e
+  change 0 ≤ g 0 at h0
+  change 0 < g 0 ∨ 0 < c at hstrict
   change 0 ≤ g E at hE
   have haff : E*g e = (E-e)*g 0+e*g E := by
-    dsimp only [g,saturationLimitJointGap,saturationLimit20On01,saturationRayDepth]
+    dsimp only [g,saturationLimitJointGap,saturationLimit20On01,saturationRayDepth,
+      saturationSchurTangentAbove01]
     ring
-  have hpos : 0 < g e := by
-    apply pos_of_mul_pos_right _ (he0.trans heE.le)
-    rw [haff]
-    exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr heE) h0) (mul_nonneg he0 hE)
   have hj : (S-N.D234)*(z vj 4-z vj 2)+N.D234*(z vj 0-z vj 2) = saturationLimitJointGap N vj e := by
     norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
       NF29.S_sp,S,saturationLimitJointGap,W,r,NF29.D234,NF29.P2_sp,d,K,p,htie]
@@ -11352,7 +11377,59 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperTwoRays (N :
   have h1 := mul_nonpos_of_nonneg_of_nonpos hw.1 (hj ▸ hn)
   have h2 := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hw.2)
     (hc20.trans (sub_nonpos.mpr hgbad.1))
-  exact (not_lt_of_ge (add_nonpos h1 h2)) hpos
+  have hl : 0 < fourth0143LowerSlope N := (h.lowP0_lowerSlope_view N hc hs hp hf).1
+  let Q := r^2+fourth0143LowerSlope N
+  have hQ : 0 ≤ Q := add_nonneg (sq_nonneg r) hl.le
+  have hdiffQ : W^2+fourth0143LowerSlope N*e^2-U-saturationSchurTangentAbove01 N u e =
+      Q*(e-u)^2 := by
+    dsimp only [saturationSchurTangentAbove01,W,r,U,S,d,K,p,Q]
+    ring
+  have htan : saturationSchurTangentAbove01 N u e < 0 := by
+    have hh : W^2+fourth0143LowerSlope N*e^2 < C := hm.2.1
+    have hle := mul_nonneg hQ (sq_nonneg (e-u))
+    linarith only [hdiffQ,hh,hU,hle]
+  have hg_nonpos : g e ≤ 0 :=
+    add_nonpos (add_nonpos h1 h2) (mul_nonpos_of_nonneg_of_nonpos hc0 htan.le)
+  rcases hstrict with hs0 | hcp
+  · have hpos : 0 < g e := by
+      apply pos_of_mul_pos_right _ (he0.trans heE.le)
+      rw [haff]
+      exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr heE) hs0) (mul_nonneg he0 hE)
+    exact (not_lt_of_ge hg_nonpos) hpos
+  · have hg_neg : g e < 0 := add_neg_of_nonpos_of_neg (add_nonpos h1 h2)
+      (mul_neg_of_pos_of_neg hcp htan)
+    have hg_nonneg : 0 ≤ g e := by
+      apply nonneg_of_mul_nonneg_right _ (he0.trans_lt heE)
+      rw [haff]
+      exact add_nonneg (mul_nonneg (sub_nonneg.mpr heE.le) h0) (mul_nonneg he0 hE)
+    exact (not_lt_of_ge hg_nonneg) hg_neg
+
+
+/-- The joint gap on one limiting ray can hand off to the upper-cap gap
+on a different ray. Strictness at the near endpoint suffices, since the
+actual coupling lies strictly below the far endpoint. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperTwoRays (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (vj vg : ℝ) (hj0 : 0 ≤ vj) (hg0 : 0 ≤ vg)
+    (hjv : (1-N.t)*vj ≤ N.t) (hgv : (1-N.t)*vg ≤ N.t)
+    (hjfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
+      (chamberCornerVector x ![0,-1,-vj]))
+    (hgfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
+      (chamberCornerVector x ![0,-1,-vg]))
+    (hshape : SaturationLimitUpperTwoRays N vj vg) : ChamberSaturationRayPoint N := by
+  obtain ⟨w,hw,h0,hE⟩ := hshape
+  apply h.saturationRayPoint_of_lowerLimit_tieUpperWithSchur N hc hs hf he h035 htie
+    vj vg hj0 hg0 hjv hgv hjfac hgfac 0
+  refine ⟨w,hw,0,le_rfl,?_,?_,Or.inl ?_⟩
+  · simpa only [zero_mul,add_zero] using h0.le
+  · simpa only [zero_mul,add_zero] using hE
+  · simpa only [zero_mul,add_zero] using h0
 
 /-- The joint gap can hand coverage to the upper-cap 20 gap
 before it loses strictness. -/
