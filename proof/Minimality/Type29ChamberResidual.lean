@@ -11105,6 +11105,74 @@ theorem saturationLimit20On01_015_slope (N : NF29 x) (e : ℝ)
   rw [he,hU,sub_self,mul_zero,add_zero]
   linear_combination -e*v*hA
 
+open Chamber234Cert in
+/-- The cap gap's coupling rate on the double tie. The first term is
+the rate at the 015 slope. The second records the change of slope
+needed to keep the 234 facing. -/
+theorem saturationLimit20On01_double_tie_rate (N : NF29 x) (v e : ℝ)
+    (hs : N.s < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    let S := N.s+N.t-1
+    let r := fourth0143UpperSlope N
+    let P := NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t
+    (1-N.s)*(saturationLimit20On01 N v e-saturationLimit20On01 N v 0) =
+      e*((1-N.s)*v*(r*P-S*N.h2)+(S-N.D234)*r*(N.s*v-(1-N.s))) := by
+  intro S r P
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let W (u : ℝ) := -d+r*u
+  let U (u : ℝ) := ((N.s-D)*d-N.s*r*u)/(1-N.s)
+  let z (u : ℝ) := saturationRayDepth N u (W u) (U u) ![0,-1,-v]
+  have hu (u : ℝ) : saturationLimit20On01 N v u = z u 0-z u 2 := by
+    have he := (saturation_double_tie_length_lines N u hs h035 htie).2
+    simp only [saturationLimit20On01]
+    rw [he]
+  have hA : r*D = S*N.h0 := by
+    change r*D = _ at h035
+    dsimp only [p,S,NF29.P0_sp] at htie ⊢
+    linear_combination h035+htie
+  have he : z e 0-z e 2-(z 0 0-z 0 2) =
+      S*(N.h0-N.h2)*e*v+(D-P)*(-r*e*v)+
+        (S-N.D234)*(-r*e-(U e-U 0)*v) := by
+    norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
+      NF29.S_sp,S,D,P,p,W,r,htie]
+    ring
+  rw [hu,hu,he]
+  have hU : (1-N.s)*(U e-U 0) = -N.s*r*e := by
+    dsimp only [U]
+    simp only [mul_sub,mul_div_cancel₀ _ (sub_pos.mpr hs).ne']
+    ring
+  linear_combination -v*(S-N.D234)*hU-e*v*(1-N.s)*hA
+
+/-- In the crossing determinant the positive coupling cap factors out.
+The remaining expression only needs the gaps and rates at zero. -/
+theorem saturationLimit_crossing_rate (N : NF29 x) (vj vg e : ℝ)
+    (hs : N.s < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    let S := N.s+N.t-1
+    let r := fourth0143UpperSlope N
+    let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+    let P := NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t
+    let T := N.D234
+    let j := vj*(S*(T*N.h0-S*N.h2)-r*(T*(D-S)+S*(S-P)))
+    let g := (1-N.s)*vg*(r*P-S*N.h2)+(S-T)*r*(N.s*vg-(1-N.s))
+    (1-N.s)*(saturationLimitJointGap N vj 0*saturationLimit20On01 N vg e-
+      saturationLimit20On01 N vg 0*saturationLimitJointGap N vj e) =
+      e*(saturationLimitJointGap N vj 0*g-(1-N.s)*saturationLimit20On01 N vg 0*j) := by
+  intro S r D P T j g
+  have hj : saturationLimitJointGap N vj e-saturationLimitJointGap N vj 0 = e*j := by
+    dsimp only [saturationLimitJointGap,j,S,r,D,P,T]
+    ring
+  have hg : (1-N.s)*(saturationLimit20On01 N vg e-saturationLimit20On01 N vg 0) =
+      e*g := saturationLimit20On01_double_tie_rate N vg e hs h035 htie
+  linear_combination saturationLimitJointGap N vj 0*hg-
+    (1-N.s)*saturationLimit20On01 N vg 0*hj
+
 /-- A common convex weight certifies overlap of the joint gap
 and the 01-cap comparison. -/
 def SaturationLimitUpperOverlap (N : NF29 x) (v : ℝ) : Prop :=
@@ -11159,6 +11227,43 @@ theorem saturationLimitUpperTwoRays_of_crossing (N : NF29 x) (vj vg : ℝ)
   obtain ⟨ha,hd,hm⟩ := hg
   obtain ⟨w,hw,h0,hE⟩ := saturation_weight_of_crossing _ _ _ _ ha hd hm
   exact ⟨w,hw,h0,hE.le⟩
+
+/-- For a positive coupling cap, the crossing determinant may be
+checked at unit coupling. The far-end gap still checks that the
+second ray reaches the domain before the handoff is needed. -/
+theorem saturationLimitUpperTwoRays_of_unit_crossing (N : NF29 x) (vj vg : ℝ)
+    (hs : N.s < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (hg : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let F := N.s*N.b0-N.t*N.a0
+      let E := F*d/(K+fourth0143UpperSlope N*F)
+      0 < E ∧ 0 < saturationLimitJointGap N vj 0 ∧ 0 < saturationLimit20On01 N vg E ∧
+        saturationLimit20On01 N vg 0*saturationLimitJointGap N vj 1 <
+          saturationLimitJointGap N vj 0*saturationLimit20On01 N vg 1) :
+    SaturationLimitUpperTwoRays N vj vg := by
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+fourth0143UpperSlope N*F)
+  obtain ⟨hE,ha,hd,hh⟩ := hg
+  change 0 < E at hE
+  let det (e : ℝ) := saturationLimitJointGap N vj 0*saturationLimit20On01 N vg e-
+    saturationLimit20On01 N vg 0*saturationLimitJointGap N vj e
+  have h1 := saturationLimit_crossing_rate N vj vg 1 hs h035 htie
+  have h2 := saturationLimit_crossing_rate N vj vg E hs h035 htie
+  have hdet : (1-N.s)*det E = E*((1-N.s)*det 1) := by
+    dsimp only [det]
+    linear_combination h2-E*h1
+  have hpos : 0 < det E := by
+    apply pos_of_mul_pos_right _ (sub_nonneg.mpr hs.le)
+    rw [hdet]
+    exact mul_pos hE (mul_pos (sub_pos.mpr hs) (sub_pos.mpr hh))
+  exact saturationLimitUpperTwoRays_of_crossing N vj vg ⟨ha,hd,sub_pos.mp hpos⟩
 
 open Chamber234Cert in
 /-- The joint gap on one limiting ray can hand off to the upper-cap gap
