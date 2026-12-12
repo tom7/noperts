@@ -13135,6 +13135,152 @@ private theorem saturation015_axis_pos_of_double_tie (N : NF29 x) (hs : N.s < 1)
   exact pos_of_mul_pos_right (he.symm ▸ mul_pos (sub_pos.mpr hs) N.d035)
       (sub_pos.mpr N.hst).le
 
+/-- On the double tie, the lower-corner test reduces to two axis
+intercepts and the 56-edge inequality at vertex 3. -/
+theorem base1456LowerCorner_iff_double_tie (N : NF29 x) (hs : N.s < 1)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    Base1456LowerCorner N ↔
+      N.h2*N.b0-N.h0*N.b2 < N.h2 ∧ N.h0*N.a2-N.h2*N.a0 < N.h0 ∧
+        (1-N.t)*(-N.a0/N.h0)+N.s*(-N.b2/N.h2) < N.s := by
+  let u := -N.a0/N.h0
+  let v := -N.b2/N.h2
+  let A := N.a2+N.h2*u
+  let B := N.b0+N.h0*v
+  have hu : u*N.h0 = -N.a0 := div_mul_cancel₀ _ N.hh0.ne'
+  have hv : v*N.h2 = -N.b2 := div_mul_cancel₀ _ N.hh2.ne'
+  have hm : max (-N.a0/N.h0) (-N.a2/N.h2) = u := by
+    apply max_eq_left
+    apply (div_le_iff₀ N.hh2).2
+    apply le_of_mul_le_mul_right _ N.hh0
+    nlinarith only [N.hF5, mul_left_comm u N.h2 N.h0, congrArg (N.h2 * ·) hu]
+  have huS : u < N.s := (div_lt_iff₀ N.hh0).2 (by
+    linarith only [saturation015_axis_pos_of_double_tie N hs htie])
+  have hA : A*N.h0 = N.h0*N.a2-N.h2*N.a0 := by
+    linear_combination N.h2*hu
+  have hB : B*N.h2 = N.h2*N.b0-N.h0*N.b2 := by
+    linear_combination N.h0*hv
+  have rows : Base1456LowerCorner N ↔
+      ((1-N.s)*B < N.t ∧ N.s*B < N.s) ∧
+      (N.t*A < N.t ∧ (1-N.t)*A < N.s) ∧
+      (N.t*u+(1-N.s)*v < N.t ∧ (1-N.t)*u+N.s*v < N.s) := by
+    have h0 : N.a0+N.h0*u = 0 := by linarith only [hu]
+    have h2 : N.b2+N.h2*v = 0 := by linarith only [hv]
+    unfold Base1456LowerCorner
+    have h2' : N.b2+N.h2*(-N.b2/N.h2)=0 := h2
+    simp only [hm, Fin.forall_fin_succ, Fin.isValue, Matrix.cons_val_zero,
+      Matrix.cons_val_succ, h0,h2', mul_zero,
+      zero_add, add_zero, one_mul, Fin.forall_fin_zero, and_true]
+    rfl
+  rw [rows]
+  change _ ↔ _ ∧ _ ∧ (1-N.t)*u+N.s*v < N.s
+  constructor
+  · rintro ⟨h0,h2,h3⟩
+    refine ⟨?_,?_,h3.2⟩
+    · rw [← hB]
+      have hB1 : N.s*B < N.s*1 := by simpa only [mul_one] using h0.2
+      simpa only [one_mul] using mul_lt_mul_of_pos_right
+        (lt_of_mul_lt_mul_left hB1 N.hs.le) N.hh2
+    · rw [← hA]
+      have hA1 : N.t*A < N.t*1 := by simpa only [mul_one] using h2.1
+      simpa only [one_mul] using mul_lt_mul_of_pos_right
+        (lt_of_mul_lt_mul_left hA1 N.ht.le) N.hh0
+  · rintro ⟨h0,h2,h3⟩
+    have hB1 : B < 1 := lt_of_mul_lt_mul_right (by simpa only [hB,one_mul] using h0) N.hh2.le
+    have hA1 : A < 1 := lt_of_mul_lt_mul_right (by simpa only [hA,one_mul] using h2) N.hh0.le
+    have h3' : 0 < N.s*(N.t-(N.t*u+(1-N.s)*v)) := by
+      nlinarith only [mul_pos (sub_pos.mpr hs) (sub_pos.mpr h3),
+        mul_pos (sub_pos.mpr N.hst) (sub_pos.mpr huS)]
+    refine ⟨⟨?_,by simpa using mul_lt_mul_of_pos_left hB1 N.hs⟩,
+      ⟨by simpa using mul_lt_mul_of_pos_left hA1 N.ht,?_⟩,
+      ⟨sub_pos.mp (pos_of_mul_pos_right h3' N.hs.le),h3⟩⟩
+    · nlinarith only [N.hst,mul_lt_mul_of_pos_left hB1 (sub_pos.mpr hs)]
+    · by_cases ht : N.t < 1
+      · nlinarith only [N.hst,mul_lt_mul_of_pos_left hA1 (sub_pos.mpr ht)]
+      · have hApos : 0 < A := by
+          apply pos_of_mul_pos_right _ N.hh0.le
+          rw [mul_comm N.h0 A,hA]
+          exact N.hF5
+        exact (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (le_of_not_gt ht)) hApos.le).trans_lt N.hs
+
+
+/-- Failure at the 56 edge forces a quantitative gap from the 124 tie
+whenever both axis projections stay below their outer vertices. -/
+theorem base1456_124_gap_of_double_tie (N : NF29 x) (hs : N.s < 1) (ht : N.t < 1)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (hn : ¬ Base1456LowerCorner N)
+    (h5 : N.h2*N.b0-N.h0*N.b2 < N.h2) (h4 : N.h0*N.a2-N.h2*N.a0 < N.h0) :
+    N.s * (-(N.b2+N.t*N.h2)) ≥
+      N.h2*(1-N.t)*(N.s-(-N.a0/N.h0)) ∧ N.b2+N.t*N.h2 < 0 := by
+  let u := -N.a0/N.h0
+  let v := -N.b2/N.h2
+  have hf : N.s ≤ (1-N.t)*u+N.s*v := le_of_not_gt
+    (fun hh => hn ((base1456LowerCorner_iff_double_tie N hs htie).2 ⟨h5,h4,hh⟩))
+  have hv : v*N.h2 = -N.b2 := div_mul_cancel₀ _ N.hh2.ne'
+  have hu : u < N.s := (div_lt_iff₀ N.hh0).2 (by
+    linarith only [saturation015_axis_pos_of_double_tie N hs htie])
+  have hg : N.h2*(1-N.t)*(N.s-u) ≤ N.s*(-(N.b2+N.t*N.h2)) := by
+    nlinarith only [mul_le_mul_of_nonneg_right hf N.hh2.le, congrArg (N.s * ·) hv]
+  refine ⟨hg,?_⟩
+  have hp := (mul_pos (mul_pos N.hh2 (sub_pos.mpr ht)) (sub_pos.mpr hu)).trans_le hg
+  exact neg_pos.mp (pos_of_mul_pos_right hp N.hs.le)
+
+/-- On the strict 124 side of the lower-facing cone, the two axis
+projections lie inside their edges. Only vertex 3 can fail the test. -/
+theorem base1456_axes_of_double_tie (N : NF29 x) (hs : N.s < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (h124 : fourth0143UpperSlope N*(-(N.b2+N.t*N.h2)) < N.t*N.h2) :
+    N.h2*N.b0-N.h0*N.b2 < N.h2 ∧ N.h0*N.a2-N.h2*N.a0 < N.h0 := by
+  let r := fourth0143UpperSlope N
+  let S := N.s+N.t-1
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hD : r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t = S*N.h0 := by
+    change r*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t = _ at h035
+    dsimp only [S,NF29.P0_sp] at htie ⊢
+    linear_combination h035+htie
+  have hr : 0 < r := pos_of_mul_pos_left (hD.symm ▸ mul_pos hS N.hh0) N.d035.le
+  have hface : S*(N.a0+N.s*N.h0) =
+      (1-N.s)*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t := by
+    dsimp only [S,NF29.D035_sp]
+    dsimp only [NF29.P0_sp] at htie
+    linear_combination -N.s*htie
+  have hdir : r*(N.a0+N.s*N.h0) = (1-N.s)*N.h0 := by
+    apply mul_right_cancel₀ hS.ne'
+    linear_combination r*hface+(1-N.s)*hD
+  have hrow : (1-N.s)*(1-N.b0-N.t*N.h0) = N.t*(N.a0+N.s*N.h0) := by
+    dsimp only [NF29.P0_sp] at htie
+    linear_combination htie
+  have hr0 : r*(1-N.b0-N.t*N.h0) = N.t*N.h0 := by
+    apply mul_left_cancel₀ (sub_pos.mpr hs).ne'
+    linear_combination r*hrow+N.t*hdir
+  let Δ := N.t*N.h2-r*(-(N.b2+N.t*N.h2))
+  have hΔ : 0 < Δ := sub_pos.mpr h124
+  have h5 : r*(N.h2-(N.h2*N.b0-N.h0*N.b2)) = N.h0*Δ := by
+    dsimp only [Δ]
+    linear_combination N.h2*hr0
+  have h4 : r*N.t*(N.h0-(N.h0*N.a2-N.h2*N.a0)) =
+      N.h0*r*(N.b2*N.s+(1-N.h2-N.a2)*N.t-N.b2)+(1-N.s)*N.h0*Δ := by
+    dsimp only [Δ]
+    linear_combination N.h2*N.t*hdir
+  exact ⟨sub_pos.mp (pos_of_mul_pos_right (h5.symm ▸ mul_pos N.hh0 hΔ) hr.le),
+    sub_pos.mp (pos_of_mul_pos_right (h4.symm ▸
+      add_pos (mul_pos (mul_pos N.hh0 hr) N.d234)
+        (mul_pos (mul_pos (sub_pos.mpr hs) N.hh0) hΔ)) (mul_pos hr N.ht).le)⟩
+
+/-- The base projection covers the strict 124 lower-facing sector
+up to the single 56 edge at vertex 3. -/
+theorem isRupert_of_double_tie_base56 (N : NF29 x) (hb : 0 < N.b0) (hs : N.s < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (h124 : fourth0143UpperSlope N*(-(N.b2+N.t*N.h2)) < N.t*N.h2)
+    (h56 : (1-N.t)*(-N.a0/N.h0)+N.s*(-N.b2/N.h2) < N.s) :
+    IsRupert (univ.image x) := by
+  obtain ⟨h5,h4⟩ := base1456_axes_of_double_tie N hs h035 htie h124
+  exact isRupert_of_1456_lowerCorner N hb
+    ((base1456LowerCorner_iff_double_tie N hs htie).2 ⟨h5,h4,h56⟩)
+
 /-- The 015 axis facing is strict on the double tie, so a
 positive 124 coefficient alone supplies the base-face cover. -/
 theorem isRupert_of_1456_axial_double_tie (N : NF29 x) (hs : N.s < 1)
@@ -13393,5 +13539,18 @@ def Hole29Remaining (N : NF29 x) : Prop :=
     (∀ i : Fin 9, ¬ (admissibleViews (univ.image x) ((s0x_S29 i).image x)).Nonempty) ∧
     ¬ Chamber0143WidePair N ∧ ¬ ChamberTriangle015Cell N ∧ ¬ Base1456LowerCorner N ∧
     (ChamberFifth0153 N → N.s < 1 → BelowCapWallsResidual29 N)
+
+/-- In the strict 124 lower-facing sector of the double tie, the
+base exclusion forces a quantitative gap from zero 124 coefficient. -/
+theorem Hole29Remaining.double_tie_base_gap (N : NF29 x) (h : Hole29Remaining N)
+    (hs : N.s < 1) (ht : N.t < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (h124 : fourth0143UpperSlope N*(-(N.b2+N.t*N.h2)) < N.t*N.h2) :
+    N.s * (-(N.b2+N.t*N.h2)) ≥
+      N.h2*(1-N.t)*(N.s-(-N.a0/N.h0)) ∧ N.b2+N.t*N.h2 < 0 := by
+  obtain ⟨h5,h4⟩ := base1456_axes_of_double_tie N hs h035 htie h124
+  exact base1456_124_gap_of_double_tie N hs ht htie h.2.2.2.2.1 h5 h4
 
 end Minimality.H29
