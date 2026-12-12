@@ -11173,6 +11173,103 @@ theorem saturationLimit_crossing_rate (N : NF29 x) (vj vg e : ℝ)
   linear_combination saturationLimitJointGap N vj 0*hg-
     (1-N.s)*saturationLimit20On01 N vg 0*hj
 
+/-- The 40 depth gap on the 01 upper length cap. -/
+noncomputable def saturationLimit40On01 (N : NF29 x) (v e : ℝ) : ℝ :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let W := -d+fourth0143UpperSlope N*e
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let C := (-(N.s+N.t-1)*N.h0*e+(D-N.s)*W)/(N.t-p)
+  let z := saturationRayDepth N e W C ![0,-1,-v]
+  z 0-z 4
+
+open Chamber234Cert in
+/-- The joint gap is the cap-20 gap scaled by S, minus the
+cap-40 gap scaled by S-D234. Only the first term contains vertex 2. -/
+theorem saturationLimit_joint_cap40 (N : NF29 x) (v e : ℝ)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    let S := N.s+N.t-1
+    S*saturationLimit20On01 N v e-saturationLimitJointGap N v e =
+      (S-N.D234)*saturationLimit40On01 N v e := by
+  intro S
+  norm_num [saturationLimit20On01,saturationLimit40On01,saturationLimitJointGap,
+    saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp,S,htie]
+  ring
+
+/-- On one ray the crossing sign is the comparison between the
+joint gap and the 40 gap. Vertex 2 enters only through the joint gap. -/
+theorem saturationLimit_crossing_cap40 (N : NF29 x) (v e : ℝ)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    let S := N.s+N.t-1
+    S*(saturationLimitJointGap N v 0*saturationLimit20On01 N v e-
+      saturationLimit20On01 N v 0*saturationLimitJointGap N v e) =
+      (S-N.D234)*(saturationLimitJointGap N v 0*saturationLimit40On01 N v e-
+        saturationLimit40On01 N v 0*saturationLimitJointGap N v e) := by
+  have h0 := saturationLimit_joint_cap40 N v 0 htie
+  have he := saturationLimit_joint_cap40 N v e htie
+  linear_combination saturationLimitJointGap N v 0*he-saturationLimitJointGap N v e*h0
+
+open Chamber234Cert in
+/-- The cap-40 rate depends only on the 0-side shape and the
+chosen limiting ray. -/
+theorem saturationLimit40On01_rate (N : NF29 x) (v e : ℝ)
+    (hs : N.s < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    (1-N.s)*(saturationLimit40On01 N v e-saturationLimit40On01 N v 0) =
+      e*(N.s+N.t-1)*fourth0143UpperSlope N*(v-(1-N.s)) := by
+  let S := N.s+N.t-1
+  let r := fourth0143UpperSlope N
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  have hA : r*D = S*N.h0 := by
+    change r*D = _ at h035
+    dsimp only [S,NF29.P0_sp] at htie ⊢
+    linear_combination h035+htie
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let W (u : ℝ) := -d+r*u
+  let U (u : ℝ) := ((N.s-D)*d-N.s*r*u)/(1-N.s)
+  let z (u : ℝ) := saturationRayDepth N u (W u) (U u) ![0,-1,-v]
+  have hcap (u : ℝ) : saturationLimit40On01 N v u = z u 0-z u 4 := by
+    have he := (saturation_double_tie_length_lines N u hs h035 htie).2
+    simp only [saturationLimit40On01]
+    rw [he]
+  have he : z e 0-z e 4-(z 0 0-z 0 4) =
+      S*N.h0*e*v+(D-S)*(-r*e*v)+S*(-r*e-(U e-U 0)*v) := by
+    norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
+      NF29.S_sp,S,D,p,W,r,htie]
+    ring
+  rw [hcap,hcap,he]
+  have hU : (1-N.s)*(U e-U 0) = -N.s*r*e := by
+    dsimp only [U]
+    simp only [mul_sub,mul_div_cancel₀ _ (sub_pos.mpr hs).ne']
+    ring
+  change _ = e*S*r*(v-(1-N.s))
+  linear_combination -v*S*hU-e*v*(1-N.s)*hA
+
+/-- The cap-40 gap strictly increases along every admissible
+coupling interval. Hence it can change sign at most once. -/
+theorem saturationLimit40On01_strictMono (N : NF29 x) (v : ℝ)
+    (hs : N.s < 1) (hr : 0 < fourth0143UpperSlope N)
+    (hv : 1-N.s ≤ N.s*v)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    StrictMono (saturationLimit40On01 N v) := by
+  have hv0 : 0 < v := pos_of_mul_pos_right ((sub_pos.mpr hs).trans_le hv) N.hs.le
+  have hvs : 1-N.s < v := hv.trans_lt (by simpa using mul_lt_mul_of_pos_right hs hv0)
+  intro a b hab
+  apply sub_pos.mp
+  apply pos_of_mul_pos_right _ (sub_nonneg.mpr hs.le)
+  have ha := saturationLimit40On01_rate N v a hs h035 htie
+  have hb := saturationLimit40On01_rate N v b hs h035 htie
+  have he : (1-N.s)*(saturationLimit40On01 N v b-saturationLimit40On01 N v a) =
+      (b-a)*(N.s+N.t-1)*fourth0143UpperSlope N*(v-(1-N.s)) := by
+    linear_combination hb-ha
+  rw [he]
+  exact mul_pos (mul_pos (mul_pos (sub_pos.mpr hab) (sub_pos.mpr N.hst)) hr) (sub_pos.mpr hvs)
+
 /-- A common convex weight certifies overlap of the joint gap
 and the 01-cap comparison. -/
 def SaturationLimitUpperOverlap (N : NF29 x) (v : ℝ) : Prop :=
@@ -11199,6 +11296,38 @@ theorem saturationLimitUpperOverlap_of_crossing (N : NF29 x) (v : ℝ)
     SaturationLimitUpperOverlap N v := by
   obtain ⟨ha,hd,hm⟩ := hg
   exact saturation_weight_of_crossing _ _ _ _ ha hd hm
+
+/-- The sign of the cap-40 determinant suffices for a same-ray
+handoff between the joint gap and the cap-20 gap. -/
+theorem saturationLimitUpperOverlap_of_cap40_crossing (N : NF29 x) (v : ℝ)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (hT : N.D234 < N.s+N.t-1)
+    (hg : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let F := N.s*N.b0-N.t*N.a0
+      let E := F*d/(K+fourth0143UpperSlope N*F)
+      0 < saturationLimitJointGap N v 0 ∧ 0 < saturationLimit20On01 N v E ∧
+        saturationLimit40On01 N v 0*saturationLimitJointGap N v E <
+          saturationLimitJointGap N v 0*saturationLimit40On01 N v E) :
+    SaturationLimitUpperOverlap N v := by
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+fourth0143UpperSlope N*F)
+  let S := N.s+N.t-1
+  obtain ⟨h0,hE,hcross⟩ := hg
+  apply saturationLimitUpperOverlap_of_crossing N v
+  refine ⟨h0,hE,?_⟩
+  apply sub_pos.mp
+  apply pos_of_mul_pos_right _ (sub_nonneg.mpr N.hst.le)
+  change 0 < S*(saturationLimitJointGap N v 0*saturationLimit20On01 N v E-
+    saturationLimit20On01 N v 0*saturationLimitJointGap N v E)
+  have h := saturationLimit_crossing_cap40 N v E htie
+  change S*_ = _ at h
+  rw [h]
+  exact mul_pos (sub_pos.mpr hT) (sub_pos.mpr hcross)
 
 /-- Two admissible limiting rays may share the two comparisons.
 The far coupling cap is outside the actual metric domain. -/
