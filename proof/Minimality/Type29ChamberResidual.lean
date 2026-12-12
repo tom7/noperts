@@ -12564,15 +12564,18 @@ private theorem saturationBase1456_robUni (N : NF29 x) (q : ℝ³)
     exact hne' (le_antisymm (sub_nonneg.mp (nonneg_of_mul_nonneg_right hprod hS)) hz)
 
 open Minimality.LexCell in
-/-- The edge-36 view opens into the base quadrilateral when the
-015 and 124 axis facings are positive. The tilt picks a strict cell
-and avoids a constant depth on the base. -/
-theorem isRupert_of_1456_axial (N : NF29 x) (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
-    (h015 : 0 < N.a0+N.s*N.h0) (h124 : 0 < N.b2+N.t*N.h2) :
+/-- At the edge-36 axis only the 124 row and the two tied base
+rows need an explicit choice of tilt. -/
+private theorem isRupert_of_1456_axial_lex (N : NF29 x)
+    (hD : N.D02 < N.P5) (hP : N.P5 < N.P4) (h015 : 0 < N.a0+N.s*N.h0)
+    (tilt : ℝ³)
+    (hspecial : ∀ i ∈ ({4,7,8} : Finset (Fin 9)),
+      let F := s0x_fac29 N.facets
+      LexPos3 ⟪F.N i,x 3-x 6⟫ ⟪F.N i,tilt⟫ ⟪F.N i,x 1-x 6⟫) :
     IsRupert (univ.image x) := by
+  let tilt2 := x 1-x 6
   let F := s0x_fac29 N.facets
   let q := x 3-x 6
-  let tilt := x 6-x 1
   let up : Finset (Fin 9) := {0,1,2,3,4,6,7,8}
   have hcyc : S0xCycUD s0x_S29 saturationBase1456Cycle up {5} := by decide
   have hsquare : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
@@ -12588,11 +12591,8 @@ theorem isRupert_of_1456_axial (N : NF29 x) (hD : N.D02 < N.P5) (hP : N.P5 < N.P
   have h1 : 0 < ⟪F.N 1,q⟫ := by
     rw [fourth0143_015_axial_facing N]
     exact mul_pos h015 hsquare
-  have h4 : 0 < ⟪F.N 4,q⟫ := by
-    rw [fourth0143_124_axial_facing N]
-    exact mul_pos h124 hsquare
   have hup (i : Fin 9) (hi : i ∈ up) :
-      LexPos3 ⟪F.N i,q⟫ ⟪F.N i,tilt⟫ 0 := by
+      LexPos3 ⟪F.N i,q⟫ ⟪F.N i,tilt⟫ ⟪F.N i,tilt2⟫ := by
     have hh : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 6 ∨ i = 7 ∨ i = 8 := by
       simpa only [up,Finset.mem_insert,Finset.mem_singleton] using hi
     have hface (i : Fin 9) (h3 : 3 ∈ s0x_S29 i) (h6 : 6 ∉ s0x_S29 i) :
@@ -12600,53 +12600,137 @@ theorem isRupert_of_1456_axial (N : NF29 x) (hD : N.D02 < N.P5) (hP : N.P5 < N.P
       dsimp only [q]
       rw [← F.hN i,F.zero i 3 h3,zero_sub]
       exact neg_pos.mpr (F.neg i 6 h6)
-    have htie (i : Fin 9) (h3 : 3 ∈ s0x_S29 i) (h6 : 6 ∈ s0x_S29 i) (h1 : 1 ∉ s0x_S29 i) :
-        LexPos3 ⟪F.N i,q⟫ ⟪F.N i,tilt⟫ 0 := by
-      dsimp only [q,tilt]
-      rw [← F.hN i,← F.hN i,F.zero i 3 h3,F.zero i 6 h6,sub_self,zero_sub]
-      exact Or.inr ⟨rfl,Or.inl (neg_pos.mpr (F.neg i 1 h1))⟩
     rcases hh with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
     · exact Or.inl h0
     · exact Or.inl h1
     · exact Or.inl (hface 2 (by decide) (by decide))
     · exact Or.inl (hface 3 (by decide) (by decide))
-    · exact Or.inl h4
+    · exact hspecial 4 (by decide)
     · exact Or.inl (hface 6 (by decide) (by decide))
-    · exact htie 7 (by decide) (by decide) (by decide)
-    · exact htie 8 (by decide) (by decide) (by decide)
+    · exact hspecial 7 (by decide)
+    · exact hspecial 8 (by decide)
   have hdown : ⟪F.N 5,q⟫ < 0 := by
     dsimp only [q]
     rw [← F.hN 5,F.zero 5 6 (by decide),sub_zero]
     exact F.neg 5 3 (by decide)
-  have hcell : ∀ᶠ e in 𝓝[>] (0 : ℝ), CellAt F up {5} (q+e • tilt) := by
+  let ray (e : ℝ) := q+e • tilt+e^2 • tilt2
+  have hcell : ∀ᶠ e in 𝓝[>] (0 : ℝ), CellAt F up {5} (ray e) := by
     refine (Filter.eventually_all_finset up |>.2 fun i hi => ?_).and
       (Filter.eventually_all_finset ({5} : Finset (Fin 9)) |>.2 fun i hi => ?_)
     · filter_upwards [ev_lexPos3 (hup i hi)] with e he
-      simpa only [inner_add_right,real_inner_smul_right,mul_zero,add_zero] using he
+      simpa only [ray,inner_add_right,real_inner_smul_right] using he
     · rw [Finset.mem_singleton.mp hi]
       filter_upwards [ev_lexPos3 (Or.inl (neg_pos.mpr hdown) :
-        LexPos3 (-⟪F.N 5,q⟫) (-⟪F.N 5,tilt⟫) 0)] with e he
-      rw [inner_add_right,real_inner_smul_right]
+        LexPos3 (-⟪F.N 5,q⟫) (-⟪F.N 5,tilt⟫) (-⟪F.N 5,tilt2⟫))] with e he
+      simp only [ray,inner_add_right,real_inner_smul_right]
       linarith only [he]
-  have ht0 : tilt ≠ 0 := sub_ne_zero.mpr (N.inj.ne (by decide : (6:Fin 7) ≠ 1))
-  have htpos : 0 < ⟪tilt,tilt⟫ := real_inner_self_pos.mpr ht0
-  have hne : ∀ᶠ e in 𝓝[>] (0 : ℝ), ⟪tilt,q+e • tilt⟫ ≠ 0 := by
-    rcases lt_trichotomy ⟪tilt,q⟫ 0 with hneg | hz | hpos
-    · filter_upwards [ev_lexPos3 (Or.inl (neg_pos.mpr hneg) :
-        LexPos3 (-⟪tilt,q⟫) (-⟪tilt,tilt⟫) 0)] with e he
-      rw [inner_add_right,real_inner_smul_right]
-      exact (show ⟪tilt,q⟫+e*⟪tilt,tilt⟫ < 0 by linarith only [he]).ne
-    · filter_upwards [ev_lexPos3 (Or.inr ⟨hz,Or.inl htpos⟩ :
-        LexPos3 ⟪tilt,q⟫ ⟪tilt,tilt⟫ 0)] with e he
-      exact (show 0 < ⟪tilt,q+e • tilt⟫ by
-        simpa only [inner_add_right,real_inner_smul_right,mul_zero,add_zero] using he).ne'
-    · filter_upwards [ev_lexPos3 (Or.inl hpos :
-        LexPos3 ⟪tilt,q⟫ ⟪tilt,tilt⟫ 0)] with e he
-      exact (show 0 < ⟪tilt,q+e • tilt⟫ by
-        simpa only [inner_add_right,real_inner_smul_right,mul_zero,add_zero] using he).ne'
+  let g := x 6-x 1
+  have hg0 : g ≠ 0 := sub_ne_zero.mpr (N.inj.ne (by decide : (6:Fin 7) ≠ 1))
+  have htneg : 0 < -⟪g,tilt2⟫ := by
+    have he : tilt2 = -g := by dsimp only [tilt2,g]; abel
+    rw [he,inner_neg_right,neg_neg]
+    exact real_inner_self_pos.mpr hg0
+  have hlex : LexPos3 ⟪g,q⟫ ⟪g,tilt⟫ ⟪g,tilt2⟫ ∨
+      LexPos3 (-⟪g,q⟫) (-⟪g,tilt⟫) (-⟪g,tilt2⟫) := by
+    rcases lt_trichotomy ⟪g,q⟫ 0 with hn | hz | hp
+    · exact Or.inr (Or.inl (neg_pos.mpr hn))
+    · rcases lt_trichotomy ⟪g,tilt⟫ 0 with hn | hb | hp
+      · exact Or.inr (Or.inr ⟨by rw [hz,neg_zero],Or.inl (neg_pos.mpr hn)⟩)
+      · exact Or.inr (Or.inr ⟨by rw [hz,neg_zero],Or.inr ⟨by rw [hb,neg_zero],htneg⟩⟩)
+      · exact Or.inl (Or.inr ⟨hz,Or.inl hp⟩)
+    · exact Or.inl (Or.inl hp)
+  have hne : ∀ᶠ e in 𝓝[>] (0 : ℝ), ⟪g,ray e⟫ ≠ 0 := by
+    rcases hlex with hp | hn
+    · filter_upwards [ev_lexPos3 hp] with e he
+      exact (show 0 < ⟪g,ray e⟫ by simpa only [ray,inner_add_right,real_inner_smul_right] using he).ne'
+    · filter_upwards [ev_lexPos3 hn] with e he
+      have hn' : ⟪g,ray e⟫ < 0 := by
+        simp only [ray,inner_add_right,real_inner_smul_right]
+        linarith only [he]
+      exact hn'.ne
   obtain ⟨e,ha,hn⟩ := (hcell.and hne).exists
   exact isRupert_of_closedCell (by decide) F N.inj
     (c := saturationBase1456Cycle) (by decide) hcyc ha ha.cellLe (saturationBase1456_robUni N _ hn)
+
+open Minimality.LexCell in
+/-- The edge-36 axis opens into 1456 when the two axial facings are strict. -/
+theorem isRupert_of_1456_axial (N : NF29 x) (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
+    (h015 : 0 < N.a0+N.s*N.h0) (h124 : 0 < N.b2+N.t*N.h2) :
+    IsRupert (univ.image x) := by
+  apply isRupert_of_1456_axial_lex N hD hP h015 (x 6-x 1)
+  let F := s0x_fac29 N.facets
+  have htie (i : Fin 9) (h3 : 3 ∈ s0x_S29 i) (h6 : 6 ∈ s0x_S29 i) (h1 : 1 ∉ s0x_S29 i) :
+      LexPos3 ⟪F.N i,x 3-x 6⟫ ⟪F.N i,x 6-x 1⟫ ⟪F.N i,x 1-x 6⟫ := by
+    rw [← F.hN i,← F.hN i,F.zero i 3 h3,F.zero i 6 h6,sub_self,zero_sub]
+    exact Or.inr ⟨rfl,Or.inl (neg_pos.mpr (F.neg i 1 h1))⟩
+  intro i hi
+  simp only [Finset.mem_insert,Finset.mem_singleton] at hi
+  rcases hi with rfl | rfl | rfl
+  · apply Or.inl
+    rw [fourth0143_124_axial_facing N]
+    exact mul_pos h124 (sq_pos_of_ne_zero N.hD)
+  · exact htie 7 (by decide) (by decide) (by decide)
+  · exact htie 8 (by decide) (by decide) (by decide)
+
+open Minimality.LexCell in
+/-- The edge-36 view opens into the base quadrilateral when the
+015 axis facing is positive and the 124 facing is nonnegative.
+A second tilt opens 124 when equality holds. -/
+theorem isRupert_of_1456_axial_weak124 (N : NF29 x) (ht : N.t < 1) (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
+    (h015 : 0 < N.a0+N.s*N.h0) (h124 : 0 ≤ N.b2+N.t*N.h2) :
+    IsRupert (univ.image x) := by
+  apply isRupert_of_1456_axial_lex N hD hP h015 (x 4-x 1)
+  let F := s0x_fac29 N.facets
+  let q := x 3-x 6
+  let tilt := x 4-x 1
+  let tilt2 := x 1-x 6
+  have hsquare : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  have h4 : 0 ≤ ⟪F.N 4,q⟫ := by
+    rw [fourth0143_124_axial_facing N]
+    exact mul_nonneg h124 hsquare.le
+  have hzero (i : Fin 9) (h3 : 3 ∈ s0x_S29 i) (h6 : 6 ∈ s0x_S29 i) :
+      ⟪F.N i,q⟫ = 0 := by
+    dsimp only [q]
+    rw [← F.hN i,F.zero i 3 h3,F.zero i 6 h6,sub_self]
+  have h7 : 0 < ⟪F.N 7,tilt⟫ := by
+    dsimp only [tilt]
+    rw [← F.hN 7,F.zero 7 4 (by decide),zero_sub]
+    exact neg_pos.mpr (F.neg 7 1 (by decide))
+  have h8 : 0 < ⟪F.N 8,tilt⟫ := by
+    have he : ⟪F.N 8,x 4-x 1⟫ = (1-N.t)*N.D^2 := by
+      rw [← F.hN 8]
+      change N.f356.f (x 4)-N.f356.f (x 1) = _
+      dsimp only [NF29.f356,Face16.ofPoly]
+      nf29_simp N
+      simp only [det3c,NF29.D]
+      ring
+    exact he.symm ▸ mul_pos (sub_pos.mpr ht) hsquare
+  intro i hi
+  simp only [Finset.mem_insert,Finset.mem_singleton] at hi
+  rcases hi with rfl | rfl | rfl
+  · rcases lt_or_eq_of_le h4 with hp | hz
+    · exact Or.inl hp
+    · have htilt : ⟪F.N 4,tilt⟫ = 0 := by
+        dsimp only [tilt]
+        rw [← F.hN 4,F.zero 4 4 (by decide),F.zero 4 1 (by decide),sub_self]
+      have hpos : 0 < ⟪F.N 4,tilt2⟫ := by
+        dsimp only [tilt2]
+        rw [← F.hN 4,F.zero 4 1 (by decide),zero_sub]
+        exact neg_pos.mpr (F.neg 4 6 (by decide))
+      exact Or.inr ⟨hz.symm,Or.inr ⟨htilt,hpos⟩⟩
+  · exact Or.inr ⟨hzero 7 (by decide) (by decide),Or.inl h7⟩
+  · exact Or.inr ⟨hzero 8 (by decide) (by decide),Or.inl h8⟩
+
+private theorem saturation015_axis_pos_of_double_tie (N : NF29 x) (hs : N.s < 1)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    0 < N.a0+N.s*N.h0 := by
+  have he : (N.s+N.t-1)*(N.a0+N.s*N.h0) =
+      (1-N.s)*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t := by
+    dsimp only [NF29.P0_sp] at htie
+    dsimp only [NF29.D035_sp]
+    linear_combination -N.s*htie
+  exact pos_of_mul_pos_right (he.symm ▸ mul_pos (sub_pos.mpr hs) N.d035)
+      (sub_pos.mpr N.hst).le
 
 /-- The 015 axis facing is strict on the double tie, so a
 positive 124 coefficient alone supplies the base-face cover. -/
@@ -12654,15 +12738,23 @@ theorem isRupert_of_1456_axial_double_tie (N : NF29 x) (hs : N.s < 1)
     (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
     (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
     (h124 : 0 < N.b2+N.t*N.h2) : IsRupert (univ.image x) := by
-  have he : (N.s+N.t-1)*(N.a0+N.s*N.h0) =
-      (1-N.s)*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t := by
-    dsimp only [NF29.P0_sp] at htie
-    dsimp only [NF29.D035_sp]
-    linear_combination -N.s*htie
-  have h015 : 0 < N.a0+N.s*N.h0 :=
-    pos_of_mul_pos_right (he.symm ▸ mul_pos (sub_pos.mpr hs) N.d035)
-      (sub_pos.mpr N.hst).le
-  exact isRupert_of_1456_axial N hD hP h015 h124
+  exact isRupert_of_1456_axial N hD hP (saturation015_axis_pos_of_double_tie N hs htie) h124
+
+/-- The exact 124 tie is also covered by the base silhouette. -/
+theorem isRupert_of_1456_axial_double_tie_weak124 (N : NF29 x) (ht : N.t < 1) (hs : N.s < 1)
+    (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (h124 : 0 ≤ N.b2+N.t*N.h2) : IsRupert (univ.image x) := by
+  exact isRupert_of_1456_axial_weak124 N ht hD hP (saturation015_axis_pos_of_double_tie N hs htie) h124
+
+/-- The open part of the double tie has strictly negative 124 coefficient. -/
+theorem Chamber29Remaining.double_tie_124_coeff_neg (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hD : N.D02 < N.P5) (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (hnot : ¬ IsRupert (univ.image x)) : N.b2+N.t*N.h2 < 0 := by
+  exact lt_of_not_ge (fun h124 => hnot
+    (isRupert_of_1456_axial_double_tie_weak124 N hc.1 hs hD
+      (h.double_negative_shape_bounds N hc).2.2.1 htie h124))
 
 /-- A double-tie counterexample has nonpositive 124 coefficient.
 In particular its joint depth gap at zero coupling is strict. -/
@@ -12735,7 +12827,7 @@ theorem Chamber29Remaining.rupert_of_double_tie_height_handoff (N : NF29 x)
       (h.saturationRayPoint_of_lowerLimit_tieFarNumerator N hc hs hf he h035 htie hfar)
 
 /-- The height-order comparison is only needed on the
-nonpositive 124 side. The positive side has the base view. -/
+strictly negative 124 side. The other side has the base view. -/
 theorem Chamber29Remaining.rupert_of_double_tie_height_handoff_124 (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hf : Fourth0143LowerFacings N) (hD : N.D02 < N.P5)
@@ -12744,7 +12836,7 @@ theorem Chamber29Remaining.rupert_of_double_tie_height_handoff_124 (N : NF29 x)
     (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
       (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
     (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
-    (horder : N.b2+N.t*N.h2 ≤ 0 → let S := N.s+N.t-1
+    (horder : N.b2+N.t*N.h2 < 0 → let S := N.s+N.t-1
       let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
       let K := N.t*(N.h0-1)+p
       let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
@@ -12758,7 +12850,7 @@ theorem Chamber29Remaining.rupert_of_double_tie_height_handoff_124 (N : NF29 x)
         Q*(N.h0-1)*(Q*M+d*v*B)) : IsRupert (univ.image x) := by
   by_contra hnot
   exact hnot (h.rupert_of_double_tie_height_handoff N hc hs hf hD he h035 htie
-    (horder (h.double_tie_124_coeff_nonpos N hc hs hD htie hnot)))
+    (horder (h.double_tie_124_coeff_neg N hc hs hD htie hnot)))
 
 /-- The finite test for either rim is equivalent to the pointwise
 guard in the active Type 29 residue. -/
