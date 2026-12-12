@@ -2,12 +2,13 @@ module
 
 public import Minimality.Type29ChamberResidual
 public import Minimality.HiddenCapFree
+public import Minimality.HiddenEnd
 public import Minimality.Q45B2View
 
 @[expose] public section
 
-open Finset
-open scoped RealInnerProductSpace
+open Finset Filter
+open scoped RealInnerProductSpace Topology
 
 namespace Minimality.H29
 open H29K1
@@ -23,6 +24,68 @@ def Cap29Foot (x : Fin 7 → ℝ³) (f : ℝ³) : Prop :=
 def CapSandwichFree29 (x : Fin 7 → ℝ³) : Prop :=
   ∃ f : ℝ³, Cap29Foot x f ∧ ∃ c₃ c₄ c₅ : ℝ, 0 < c₃ ∧ 0 < c₄ ∧ 0 < c₅ ∧
     Split.FreeAt ((univ.erase 6).image x) (c₃ • (x 3-f)+c₄ • (x 4-f)+c₅ • (x 5-f))
+
+/-- A foot-cone ray in barycentric direction coordinates. -/
+noncomputable def cap29Ray (x : Fin 7 → ℝ³) (f : ℝ³) (c : Fin 3 → ℝ) : ℝ³ :=
+  c 0 • (x 3-f)+c 1 • (x 4-f)+c 2 • (x 5-f)
+
+/-- A fixed motion can certify a one-sided view at a tied boundary of
+the foot cone. The view and the three cone weights may all be quadratic
+in the same positive parameter. -/
+theorem capSandwichFree29_of_lex (f : ℝ³) (hf : Cap29Foot x f)
+    (c d e : Fin 3 → ℝ) (hcone : ∀ i, Split.HEL.LexPos3 (c i) (d i) (e i))
+    (ω τ : ℝ³) (h : ∀ y ∈ (univ.erase 6).image x,
+      Split.HEL.LexTiltCert ((univ.erase 6).image x)
+        (cap29Ray x f c) (cap29Ray x f d) (cap29Ray x f e) ω τ y) :
+    CapSandwichFree29 x := by
+  let O := (univ.erase 6).image x
+  let w (s : ℝ) (i : Fin 3) := c i+s*d i+s^2*e i
+  have hpos : ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ i, 0 < w s i :=
+    Filter.eventually_all.2 fun i => (hcone i).eventually
+  have hfree : ∀ᶠ s in 𝓝[>] (0 : ℝ),
+      Split.FreeAt O (Split.HEL.tiltView (cap29Ray x f c) (cap29Ray x f d) (cap29Ray x f e) s) := by
+    filter_upwards [(Filter.eventually_all_finset O).2 fun y hy => (h y hy).eventually]
+      with s hs
+    exact ⟨ω,τ,hs⟩
+  obtain ⟨s,hs,hv⟩ := (hpos.and hfree).exists
+  have he : Split.HEL.tiltView (cap29Ray x f c) (cap29Ray x f d) (cap29Ray x f e) s =
+      cap29Ray x f (w s) := by
+    dsimp only [Split.HEL.tiltView,cap29Ray,w]
+    module
+  rw [he] at hv
+  exact ⟨f,hf,w s 0,w s 1,w s 2,hs 0,hs 1,hs 2,hv⟩
+
+/-- The boundary itself suffices if the six-point motion already has
+strict determinant rows there. -/
+theorem capSandwichFree29_of_closed (f : ℝ³) (hf : Cap29Foot x f)
+    (c : Fin 3 → ℝ) (hc : ∀ i, 0 ≤ c i)
+    (h : Split.FreeAt ((univ.erase 6).image x) (cap29Ray x f c)) :
+    CapSandwichFree29 x := by
+  obtain ⟨ω,τ,h⟩ := h
+  refine capSandwichFree29_of_lex f hf c (fun _ => 1) (fun _ => 0) (fun i => ?_)
+    ω τ (fun y hy => Split.HEL.lexTilt_of_tiltCert (h y hy))
+  rcases (hc i).lt_or_eq with hp | hz
+  · exact Or.inl hp
+  · exact Or.inr ⟨hz.symm,Or.inl zero_lt_one⟩
+
+/-- The dispatcher can ask for a view in the closed cone. Strict motion
+rows make this equivalent to asking for an interior free view. -/
+def CapSandwichClosedFree29 (x : Fin 7 → ℝ³) : Prop :=
+  ∃ f : ℝ³, Cap29Foot x f ∧ ∃ c : Fin 3 → ℝ, (∀ i, 0 ≤ c i) ∧
+    Split.FreeAt ((univ.erase 6).image x) (cap29Ray x f c)
+
+theorem capSandwichClosedFree29_iff :
+    CapSandwichClosedFree29 x ↔ CapSandwichFree29 x := by
+  constructor
+  · rintro ⟨f,hf,c,hc,h⟩
+    exact capSandwichFree29_of_closed f hf c hc h
+  · rintro ⟨f,hf,a,b,c,ha,hb,hc,h⟩
+    refine ⟨f,hf,![a,b,c],?_,h⟩
+    intro i
+    fin_cases i
+    · exact ha.le
+    · exact hb.le
+    · exact hc.le
 
 private theorem cap29_det (N : NF29 x) :
     det3 (x 3-x 6) (x 4-x 6) (x 5-x 6) = (N.s+N.t-1)*N.D := by
@@ -163,10 +226,10 @@ theorem type29_cap_or_remaining (N : NF29 x) (hk : K1_29 N)
     (hZ : ¬ Z29 x) (hOB : OB6 x) :
     IsRupert (univ.image x) ∨
       ∃ (y : Fin 7 → ℝ³) (M : NF29 y), univ.image y = univ.image x ∧ Chamber29Remaining M := by
-  by_cases hc : CapSandwichFree29 x
-  · exact Or.inl (isRupert_of_capSandwichFree29 N hOB hc)
-  by_cases hc' : CapSandwichFree29 (x ∘ sigma29)
-  · exact Or.inl (image_sigma29 x ▸ isRupert_of_capSandwichFree29 N.sigma (show OB6 (x ∘ sigma29) from ⟨hOB.2.1,hOB.1,(real_inner_comm _ _).le.trans hOB.2.2⟩) hc')
+  by_cases hc : CapSandwichClosedFree29 x
+  · exact Or.inl (isRupert_of_capSandwichFree29 N hOB (capSandwichClosedFree29_iff.mp hc))
+  by_cases hc' : CapSandwichClosedFree29 (x ∘ sigma29)
+  · exact Or.inl (image_sigma29 x ▸ isRupert_of_capSandwichFree29 N.sigma (show OB6 (x ∘ sigma29) from ⟨hOB.2.1,hOB.1,(real_inner_comm _ _).le.trans hOB.2.2⟩) (capSandwichClosedFree29_iff.mp hc'))
   exact type29_rupert_or_remaining N hk hZ hOB
 
 end Minimality.H29
