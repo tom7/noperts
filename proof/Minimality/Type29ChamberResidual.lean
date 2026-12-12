@@ -11579,6 +11579,50 @@ theorem saturation_vertex2_direction_line (N : NF29 x)
   linear_combination -hsat+K*b*η*hdir+K*b*η*hQ'-
     b*(N.h0-1)*(1-N.s)*η*hFdef
 
+/-- The strict upper height bound strengthens the normalized
+124 cutoff, even when the 124 coefficient is zero. -/
+theorem saturation_vertex2_lateral_ceiling (N : NF29 x)
+    (hh : 1 < N.h2) (hh20 : N.h2 < N.h0) (h124 : N.b2+N.t*N.h2 ≤ 0) :
+    N.b2/(N.h2-1) < -(N.t*N.h0)/(N.h0-1) := by
+  have hh0 := hh.trans hh20
+  have h₁ : N.b2*(N.h0-1) ≤ -(N.t*N.h2)*(N.h0-1) :=
+    mul_le_mul_of_nonneg_right (by linarith only [h124]) (sub_nonneg.mpr hh0.le)
+  have h₂ : -(N.t*N.h2)*(N.h0-1) < -(N.t*N.h0)*(N.h2-1) := by
+    nlinarith only [mul_pos N.ht (sub_pos.mpr hh20)]
+  exact (div_lt_div_iff₀ (sub_pos.mpr hh) (sub_pos.mpr hh0)).2 (h₁.trans_lt h₂)
+
+/-- The normalized direction lies below the endpoint obtained
+from the 124 cutoff at maximal vertex-2 height. -/
+theorem saturation_vertex2_direction_ceiling (N : NF29 x)
+    (hb : 0 < N.b0) (hh : 1 < N.h2) (hh20 : N.h2 < N.h0)
+    (hs : N.s < 1) (hr : 0 < fourth0143UpperSlope N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (h124 : N.b2+N.t*N.h2 ≤ 0) :
+    let S := N.s+N.t-1
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let K := N.t*(N.h0-1)+p
+    let F := N.s*N.b0-N.t*N.a0
+    let r := fourth0143UpperSlope N
+    let Q := K+r*F
+    let A := K*r*(N.b0+N.t*(N.h0-1))+F*N.t*(N.h0-1)
+    let B := K*Q+N.b0*(N.h0-1)*(1-N.s)
+    (1-N.a2-N.h2)/(N.h2-1) < (S*(K*r+F)-B*(N.t*N.h0/(N.h0-1)))/A := by
+  intro S p K F r Q A B
+  obtain ⟨hA,hB,hline⟩ := saturation_vertex2_direction_line N hb hh (hh.trans hh20)
+    hs hr he h035 htie
+  have hB' : 0 < B := hB
+  have hA' : 0 < A := hA
+  have hbound := mul_lt_mul_of_pos_left (saturation_vertex2_lateral_ceiling N hh hh20 h124) hB'
+  change B*(N.b2/(N.h2-1)) =
+    A*((1-N.a2-N.h2)/(N.h2-1))-S*(K*r+F) at hline
+  apply (lt_div_iff₀ hA').2
+  rw [neg_div] at hbound
+  linarith only [hline,hbound]
+
 open Chamber234Cert in
 /-- The 20 gap on the 01 cap is affine in coupling. At the
 015 limiting slope its rate has the same sign as the
