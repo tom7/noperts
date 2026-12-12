@@ -10854,6 +10854,112 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieJoint (N : NF29 x
       (sub_nonpos.mpr hfail.1))
   exact (not_lt_of_ge (hj ▸ hn)) hpos
 
+/-- Every admissible limiting ray has the same zero-coupling
+joint sign, with a positive ray-dependent factor. -/
+theorem saturationLimitJointGap_zero (N : NF29 x) (v : ℝ) :
+    let S := N.s+N.t-1
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+    saturationLimitJointGap N v 0 = (1-d*v)*
+      (S*(NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t-S)+
+        N.D234*(S-NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t)) := by
+  dsimp only [saturationLimitJointGap]
+  ring
+
+/-- The scalar controlling the zero-coupling sign can be
+checked once for both endpoints of the limiting-ray interval. -/
+theorem saturationLimitJointShape_of_common_zero (N : NF29 x)
+    (hb : 0 < N.b0) (hh : 1 < N.h0) (v : ℝ)
+    (hv : 0 ≤ v) (hiv : (1-N.t)*v ≤ N.t)
+    (hzero : let S := N.s+N.t-1
+      0 < S*(NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t-S)+
+        N.D234*(S-NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t))
+    (hfar : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let F := N.s*N.b0-N.t*N.a0
+      let E := F*d/(K+fourth0143UpperSlope N*F)
+      0 < saturationLimitJointGap N v E) : SaturationLimitJointShape N v := by
+  let S := N.s+N.t-1
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let X := (1-N.t)*(-N.a0)-N.s*N.b0
+  let d := X/K
+  have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr hh)) (fourth0143_P0_pos N hb)
+  have hKd : d*K = X := div_mul_cancel₀ _ hK.ne'
+  have hi : (1-N.t)*K-N.t*X = S*N.b0 := by
+    dsimp only [K,X,S,p,NF29.P0_sp]
+    ring
+  have hd : N.t*d < 1-N.t := by
+    apply lt_of_sub_pos
+    have he : K*((1-N.t)-N.t*d) = S*N.b0 := by linear_combination hi-N.t*hKd
+    exact pos_of_mul_pos_right (he.symm ▸ mul_pos (sub_pos.mpr N.hst) hb) hK.le
+  have hdv : d*v < 1 := by
+    by_cases hz : v=0
+    · simp [hz]
+    · have hm := mul_lt_mul_of_pos_right hd (lt_of_le_of_ne hv (Ne.symm hz))
+      apply lt_of_mul_lt_mul_left _ N.ht.le
+      nlinarith only [hm,hiv]
+  refine ⟨?_,hfar⟩
+  rw [saturationLimitJointGap_zero]
+  exact mul_pos (sub_pos.mpr hdv) hzero
+
+/-- Use the shared zero-coupling sign and just the far-end
+joint comparison at the lower endpoint of the limiting interval. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieCommonZero (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (hzero : let S := N.s+N.t-1
+      0 < S*(NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t-S)+
+        N.D234*(S-NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t))
+    (hfar : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let F := N.s*N.b0-N.t*N.a0
+      let E := F*d/(K+fourth0143UpperSlope N*F)
+      0 < saturationLimitJointGap N (saturationLowerLimitMin N) E) : ChamberSaturationRayPoint N := by
+  obtain ⟨hv,hlo,hhi,h234⟩ := saturationLowerLimitMin_bounds N hc.1 hs
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  exact h.saturationRayPoint_of_lowerLimit_tieJoint N hc hs hf he h035 htie _ hv hhi
+    (h.saturationLowerLimit_facings N hc hs _ hlo hhi h234)
+    (saturationLimitJointShape_of_common_zero N h.1.2.1 (hh2.trans hh20) _ hv hhi hzero hfar)
+
+/-- The common joint sign on the double tie compares two
+height-weighted base determinants. -/
+theorem saturationLimitJoint_zero_shape_identity (N : NF29 x)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    let S := N.s+N.t-1
+    N.t*(S*(NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t-S)+
+      N.D234*(S-NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t)) =
+      S*(N.D234*(N.t*N.h0+N.b0)-S*(N.t*N.h2+N.b2)) := by
+  intro S
+  dsimp only [S,NF29.P0_sp,NF29.P2_sp,NF29.D035_sp,NF29.D234] at htie ⊢
+  linear_combination -(N.b2*(N.s-1)+(1-N.a2-N.h2)*N.t)*(1-N.t)*htie
+
+/-- A nonpositive 124 coefficient proves the shared zero-end
+test on the double tie. -/
+theorem saturationLimitJoint_zero_of_124_nonpos (N : NF29 x)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (hb : 0 < N.b0) (h124 : N.b2+N.t*N.h2 ≤ 0) :
+    let S := N.s+N.t-1
+    0 < S*(NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t-S)+
+      N.D234*(S-NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t) := by
+  intro S
+  have hid := saturationLimitJoint_zero_shape_identity N htie
+  dsimp only at hid
+  apply pos_of_mul_pos_right _ N.ht.le
+  change 0 < N.t*(S*(NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t-S)+
+    N.D234*(S-NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t))
+  rw [hid]
+  have hS : 0 < S := sub_pos.mpr N.hst
+  exact mul_pos hS (sub_pos.mpr ((mul_nonpos_of_nonneg_of_nonpos hS.le
+    (by linarith only [h124])).trans_lt (mul_pos N.d234 (add_pos (mul_pos N.ht N.hh0) hb))))
+
 /-- The finite test for either rim is equivalent to the pointwise
 guard in the active Type 29 residue. -/
 theorem chamberSaturationRayPoint_iff_affine (N : NF29 x) :
