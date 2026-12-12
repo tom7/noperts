@@ -1290,7 +1290,8 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
           · intro f hf
             obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hf
             exact hcard i
-          · refine type29_remaining_false hyN ⟨hCh, (fun i => hF _ (List.mem_ofFn.mpr ⟨i, rfl⟩)), hCh.not_chamber0143WidePair M, ?_⟩
+          · refine type29_remaining_false hyN ⟨hCh, (fun i => hF _ (List.mem_ofFn.mpr ⟨i, rfl⟩)), hCh.not_chamber0143WidePair M,
+              (fun ht => hyN.2 (Minimality.H29.isRupert_of_chamberTriangle015Cell M ht)), ?_⟩
             intro hc hs
             have hd := hCh.fourth01432_depth_failure M hc hs hyN.2
             have hband := hCh.double_negative_height_band M hc hs

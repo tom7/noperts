@@ -10960,6 +10960,171 @@ theorem saturationLimitJoint_zero_of_124_nonpos (N : NF29 x)
   exact mul_pos hS (sub_pos.mpr ((mul_nonpos_of_nonneg_of_nonpos hS.le
     (by linarith only [h124])).trans_lt (mul_pos N.d234 (add_pos (mul_pos N.ht N.hh0) hb))))
 
+/-- The limiting ray's 20 gap on the 01 upper length cap. -/
+noncomputable def saturationLimit20On01 (N : NF29 x) (v e : ℝ) : ℝ :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let W := -d+fourth0143UpperSlope N*e
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let C := (-(N.s+N.t-1)*N.h0*e+(D-N.s)*W)/(N.t-p)
+  let z := saturationRayDepth N e W C ![0,-1,-v]
+  z 0-z 2
+
+/-- A common convex weight certifies overlap of the joint gap
+and the 01-cap comparison. -/
+def SaturationLimitUpperOverlap (N : NF29 x) (v : ℝ) : Prop :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+fourth0143UpperSlope N*F)
+  ∃ w ∈ Set.Icc (0:ℝ) 1,
+    0 < w*saturationLimitJointGap N v 0+(1-w)*saturationLimit20On01 N v 0 ∧
+    0 < w*saturationLimitJointGap N v E+(1-w)*saturationLimit20On01 N v E
+
+/-- The crossing determinant checks strict overlap with opposite
+successful endpoints. -/
+theorem saturationLimitUpperOverlap_of_crossing (N : NF29 x) (v : ℝ)
+    (hg : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let F := N.s*N.b0-N.t*N.a0
+      let E := F*d/(K+fourth0143UpperSlope N*F)
+      0 < saturationLimitJointGap N v 0 ∧ 0 < saturationLimit20On01 N v E ∧
+        saturationLimit20On01 N v 0*saturationLimitJointGap N v E <
+          saturationLimitJointGap N v 0*saturationLimit20On01 N v E) :
+    SaturationLimitUpperOverlap N v := by
+  obtain ⟨ha,hd,hm⟩ := hg
+  exact saturation_weight_of_crossing _ _ _ _ ha hd hm
+
+open Chamber234Cert in
+/-- The joint gap can hand coverage to the upper-cap 20 gap
+before it loses strictness. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperOverlap (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (v : ℝ) (hv : 0 ≤ v) (hiv : (1-N.t)*v ≤ N.t)
+    (hfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
+      (chamberCornerVector x ![0,-1,-v])) (hshape : SaturationLimitUpperOverlap N v) :
+    ChamberSaturationRayPoint N := by
+  let S := N.s+N.t-1
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let r := fourth0143UpperSlope N
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+r*F)
+  let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let W := -d+r*e
+  let z := saturationRayDepth N e W C ![0,-1,-v]
+  have hp : p < N.t := by dsimp only [p]; linarith only [htie,hs]
+  have hm := h.saturationCovector_metric_domain N hc hs hp hf he
+  have he0 : 0 ≤ e := hm.1
+  have hcap := hm.2.2.2.2.1
+  change K*e < F*(-W) at hcap
+  obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+  have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20)))
+    (fourth0143_P0_pos N h.1.2.1)
+  have hF : 0 < F := sub_pos.mpr
+    ((mul_neg_of_pos_of_neg N.ht N.ha0).trans (mul_pos N.hs h.1.2.1))
+  have hr := (h.lowP0_lowerSlope_view N hc hs hp hf).1.trans
+    (fourth0143_lowerSlope_lt_upperSlope N hf)
+  have heE : e < E := by
+    apply (lt_div_iff₀ (add_pos hK (mul_pos hr hF))).2
+    dsimp only [W] at hcap
+    nlinarith only [hcap]
+  obtain ⟨w,hw,h0,hE⟩ := hshape
+  let g (u : ℝ) := w*saturationLimitJointGap N v u+(1-w)*saturationLimit20On01 N v u
+  change 0 < g 0 at h0
+  change 0 < g E at hE
+  have haff : E*g e = (E-e)*g 0+e*g E := by
+    dsimp only [g,saturationLimitJointGap,saturationLimit20On01,saturationRayDepth]
+    ring
+  have hpos : 0 < g e := by
+    apply pos_of_mul_pos_right _ (he0.trans heE.le)
+    rw [haff]
+    exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr heE) h0) (mul_nonneg he0 hE.le)
+  have hj : (S-N.D234)*(z 4-z 2)+N.D234*(z 0-z 2) = saturationLimitJointGap N v e := by
+    norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
+      NF29.S_sp,S,saturationLimitJointGap,W,r,NF29.D234,NF29.P2_sp,d,K,p,htie]
+    ring
+  have hT : N.D234 < S := (h.double_negative_shape_bounds N hc).2.2.2.2.1.trans_eq htie
+  apply h.saturationRayPoint_of_lowerLimit_tieDepth N hc hs hf he h035 htie v hv hiv hfac
+  change z 2 < z 0 ∨ z 2 < z 4
+  by_contra! hfail
+  have hn := add_nonpos (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hT.le)
+      (sub_nonpos.mpr hfail.2)) (mul_nonpos_of_nonneg_of_nonpos N.d234.le
+      (sub_nonpos.mpr hfail.1))
+  let U := (-S*N.h0*e+(NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t-N.s)*W)/(N.t-p)
+  have hU : C ≤ U := hm.2.2.2.2.2.2.trans (min_le_left _ _)
+  have hdiff : z 0-z 2-saturationLimit20On01 N v e = (U-C)*v*(S-N.D234) := by
+    norm_num [z,saturationLimit20On01,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,
+      Matrix.cons_val,NF29.S_sp,S,U,W,r,d,K,p,htie]
+    ring
+  have hc20 : saturationLimit20On01 N v e ≤ z 0-z 2 := sub_nonneg.mp
+    (hdiff.symm ▸ mul_nonneg (mul_nonneg (sub_nonneg.mpr hU) hv) (sub_nonneg.mpr hT.le))
+  have h1 := mul_nonpos_of_nonneg_of_nonpos hw.1 (hj ▸ hn)
+  have h2 := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hw.2)
+    (hc20.trans (sub_nonpos.mpr hfail.1))
+  exact (not_lt_of_ge (add_nonpos h1 h2)) hpos
+
+/-- The two ends of the full limiting-ray interval give a
+shape-only cover test even when the 015 ray fails facet 234. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperEndpoints (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (hshape : SaturationLimitUpperOverlap N (saturationLowerLimitMin N) ∨
+      SaturationLimitUpperOverlap N (N.t/(1-N.t))) : ChamberSaturationRayPoint N := by
+  rcases hshape with hlo | hhi
+  · obtain ⟨hv,h1,h2,h3⟩ := saturationLowerLimitMin_bounds N hc.1 hs
+    exact h.saturationRayPoint_of_lowerLimit_tieUpperOverlap N hc hs hf he h035 htie _ hv h2
+      (h.saturationLowerLimit_facings N hc hs _ h1 h2 h3) hlo
+  · have ht := sub_pos.mpr hc.1
+    have hv : (1-N.t)*(N.t/(1-N.t)) = N.t := by
+      rw [mul_comm,div_mul_cancel₀ _ ht.ne']
+    exact h.saturationRayPoint_of_lowerLimit_tieUpperOverlap N hc hs hf he h035 htie _
+      (div_nonneg N.ht.le ht.le) hv.le
+      (h.saturationLowerLimit_124_facings N hc hs) hhi
+
+private def strictTriangle015Cycle : ZMod 3 → Fin 7 := ![0,1,5]
+
+open Minimality.LexCell in
+/-- A strict view isolating facet 015 gives a triangular
+silhouette and a metric-independent Rupert certificate. -/
+theorem isRupert_of_triangle015_cell (N : NF29 x) (q : ℝ³)
+    (h : CellAt (s0x_fac29 N.facets) {1} {0,2,3,4,5,6,7,8} q) :
+    IsRupert (univ.image x) := by
+  have hcyc : S0xCycUD s0x_S29 strictTriangle015Cycle {1} {0,2,3,4,5,6,7,8} := by decide
+  obtain ⟨D⟩ := silL_of_cell (s0x_fac29 N.facets) hcyc h.cellLe h
+  have hq : q ≠ 0 := by
+    intro he
+    have hp := h.1 1 (by decide)
+    rw [he,inner_zero_right] at hp
+    exact (lt_irrefl 0) hp
+  exact s0x_sil_isRupert_lex le_rfl N.inj (by decide : Function.Injective strictTriangle015Cycle) hq D (by
+    intro _ b c d hb hbc hcd hd
+    omega)
+
+/-- Shape guard for an open cell with triangular silhouette 015. -/
+def ChamberTriangle015Cell (N : NF29 x) : Prop :=
+  ∃ q : ℝ³, CellAt (s0x_fac29 N.facets) {1} {0,2,3,4,5,6,7,8} q
+
+theorem isRupert_of_chamberTriangle015Cell (N : NF29 x) (h : ChamberTriangle015Cell N) :
+    IsRupert (univ.image x) := by
+  obtain ⟨q,hq⟩ := h
+  exact isRupert_of_triangle015_cell N q hq
+
 /-- The finite test for either rim is equivalent to the pointwise
 guard in the active Type 29 residue. -/
 theorem chamberSaturationRayPoint_iff_affine (N : NF29 x) :
@@ -11037,7 +11202,7 @@ restrictions when its defining hypotheses hold. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
   Chamber29Remaining N ∧
     (∀ i : Fin 9, ¬ (admissibleViews (univ.image x) ((s0x_S29 i).image x)).Nonempty) ∧
-    ¬ Chamber0143WidePair N ∧
+    ¬ Chamber0143WidePair N ∧ ¬ ChamberTriangle015Cell N ∧
     (ChamberFifth0153 N → N.s < 1 → BelowCapWallsResidual29 N)
 
 end Minimality.H29
