@@ -11218,6 +11218,61 @@ theorem saturation012035Slope_height_form (N : NF29 x) (hh : 1 < N.h2) :
   dsimp only [K,X,r,NF29.P0_sp]
   ring
 
+/-- At unit vertex-2 height the chart denominator is the
+horizontal 035 scale times (1-h_0). -/
+theorem saturation012035Slope_height_intercept (N : NF29 x)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let K := N.t*(N.h0-1)+p
+    let X := (1-N.t)*(-N.a0)-N.s*N.b0
+    let F := N.s*N.b0-N.t*N.a0
+    let r := fourth0143UpperSlope N
+    K-r*X = (K+r*F)*(1-N.h0) := by
+  intro p K X F r
+  let Q := N.s*r-(1-N.s)
+  let A := (1-N.t)*r-N.t
+  let S := N.s+N.t-1
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  have hdir : N.a0*A+(N.b0+N.h0-1)*Q = 0 := by
+    dsimp only [A,Q,r,NF29.D035_sp] at h035 ⊢
+    linear_combination -h035
+  have hA : r*D = S*N.h0 := by
+    change r*D = _ at h035
+    dsimp only [p,S,NF29.P0_sp] at htie ⊢
+    linear_combination h035+htie
+  have hF : F = K+N.b0 := by
+    dsimp only [F,K,p,NF29.P0_sp]
+    ring
+  have hD : N.t*D = S*(1-N.b0-N.t*N.h0) := by
+    dsimp only [D,S,NF29.D035_sp,p,NF29.P0_sp] at htie ⊢
+    linear_combination (1-N.t)*htie
+  have hDS : N.t*D = S*(N.s-F) := by
+    rw [hD,hF]
+    have heq : N.s-(K+N.b0) = 1-N.b0-N.t*N.h0 := by
+      dsimp only [K]
+      change p = S at htie
+      rw [htie]
+      dsimp only [S]
+      ring
+    rw [heq]
+  have hsr : Q = K+r*F := by
+    apply mul_right_cancel₀ (sub_pos.mpr N.hst).ne'
+    change Q*S = (K+r*F)*S
+    have hts : N.t*N.h0-(1-N.s) = K := by
+      dsimp only [K]
+      change p = S at htie
+      rw [htie]
+      dsimp only [S]
+      ring
+    dsimp only [Q]
+    linear_combination N.t*hA-r*hDS+S*hts
+  rw [←hsr]
+  dsimp only [K,X,p,NF29.P0_sp]
+  dsimp only [A,Q] at hdir ⊢
+  linear_combination hdir
+
 /-- If the far comparison can hold on a normalized vertex-2 ray,
 the affine coefficient is positive and the height exceeds its
 explicit threshold. -/
@@ -12455,6 +12510,67 @@ theorem isRupert_of_chamberTriangle015Cell (N : NF29 x) (h : ChamberTriangle015C
     IsRupert (univ.image x) := by
   obtain ⟨q,hq⟩ := h
   exact isRupert_of_triangle015_cell N q hq
+
+/-- On the double tie, the two height certificates meet if the
+far numerator exceeds the chart denominator times the ratio of their
+negative height-zero intercepts. This test contains no metric variable. -/
+theorem Chamber29Remaining.rupert_of_double_tie_height_handoff (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N) (hD : N.D02 < N.P5)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (horder : let S := N.s+N.t-1
+      let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let F := N.s*N.b0-N.t*N.a0
+      let Q := K+fourth0143UpperSlope N*F
+      let T := N.D234
+      let M := T*(N.t*N.h0+N.b0)-S*(N.t*N.h2+N.b2)
+      let B := N.b0*T*(1-N.s)+S*(K*N.b2-N.t*N.b0*N.h2)
+      let v := saturationLowerLimitMin N
+      S*N.t*(Q+d*v*N.b0)*saturation012035Slope N ≤
+        Q*(N.h0-1)*(Q*M+d*v*B)) : IsRupert (univ.image x) := by
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let F := N.s*N.b0-N.t*N.a0
+  let Q := K+fourth0143UpperSlope N*F
+  let S := N.s+N.t-1
+  let T := N.D234
+  let M := T*(N.t*N.h0+N.b0)-S*(N.t*N.h2+N.b2)
+  let B := N.b0*T*(1-N.s)+S*(K*N.b2-N.t*N.b0*N.h2)
+  let v := saturationLowerLimitMin N
+  have hp : p < N.t := by dsimp only [p]; linarith only [htie,hs]
+  have hr := (h.lowP0_lowerSlope_view N hc hs hp hf).1.trans
+    (fourth0143_lowerSlope_lt_upperSlope N hf)
+  rcases lt_or_ge (saturation012035Slope N) 0 with hneg | hnon
+  · have hP := (h.double_negative_shape_bounds N hc).2.2.1
+    have hdel0 : 0 < N.del0 := by dsimp only [NF29.del0]; linarith only [N.t345_0]
+    have hdel2 : 0 < N.del2 := by dsimp only [NF29.del2]; linarith only [N.t345_2]
+    exact isRupert_of_chamberTriangle015Cell N
+      (chamberTriangle015Cell_of_012035_negative_chart_cover N hs hr hD hP hdel0 hdel2 hneg h035 htie)
+  · obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+    have hh := hh2.trans hh20
+    have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr hh))
+      (fourth0143_P0_pos N h.1.2.1)
+    have hF : 0 < F := sub_pos.mpr
+      ((mul_neg_of_pos_of_neg N.ht N.ha0).trans (mul_pos N.hs h.1.2.1))
+    have hQ : 0 < Q := add_pos hK (mul_pos hr hF)
+    have hm := h.saturationCovector_metric_domain N hc hs hp hf he
+    have hd : 0 < d := (mul_nonneg hr.le hm.1).trans_lt hm.2.2.2.1
+    have hv : 0 ≤ v := (saturationLowerLimitMin_bounds N hc.1 hs).1
+    have hi : 0 ≤ S*N.t*(Q+d*v*N.b0) :=
+      mul_nonneg (mul_pos (sub_pos.mpr N.hst) N.ht).le
+        (add_nonneg hQ.le (mul_nonneg (mul_nonneg hd.le hv) h.1.2.1.le))
+    have hfar : 0 ≤ Q*M+d*v*B :=
+      nonneg_of_mul_nonneg_right ((mul_nonneg hi hnon).trans horder)
+        (mul_pos hQ (sub_pos.mpr hh))
+    exact h.rupert_of_saturationRayPoint N hc hs hp hf he
+      (h.saturationRayPoint_of_lowerLimit_tieFarNumerator N hc hs hf he h035 htie hfar)
 
 /-- The finite test for either rim is equivalent to the pointwise
 guard in the active Type 29 residue. -/
