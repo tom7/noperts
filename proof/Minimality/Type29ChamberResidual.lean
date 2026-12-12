@@ -11140,6 +11140,98 @@ theorem saturationLimitJoint_far_facing_rows (N : NF29 x)
     · rw [max_eq_left h]
       exact ha
 
+/-- Scaling the displacement of vertex 2 from its unit-height
+position preserves the two facing thresholds. In these coordinates
+the far numerator is affine in height above the unit plane. -/
+theorem saturationLimitJoint_far_height_form (N : NF29 x) (hh : 1 < N.h2) :
+    let S := N.s+N.t-1
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let K := N.t*(N.h0-1)+p
+    let X := (1-N.t)*(-N.a0)-N.s*N.b0
+    let d := X/K
+    let F := N.s*N.b0-N.t*N.a0
+    let Q := K+fourth0143UpperSlope N*F
+    let T := N.D234
+    let M := T*(N.t*N.h0+N.b0)-S*(N.t*N.h2+N.b2)
+    let B := N.b0*T*(1-N.s)+S*(K*N.b2-N.t*N.b0*N.h2)
+    let η := N.h2-1
+    let a := (1-N.a2-N.h2)/η
+    let b := N.b2/η
+    let T' := N.t*a-(1-N.s)*b
+    let H' := (1-N.t)*a-N.s*b
+    let v := max ((1-N.s)/N.s) (T'/H')
+    let M' := T'*(N.t*N.h0+N.b0)-S*(N.t+b)
+    let B' := N.b0*T'*(1-N.s)+S*(K*b-N.t*N.b0)
+    saturationLowerLimitMin N = v ∧
+      Q*M+d*v*B = η*(Q*M'+d*v*B')-S*N.t*(Q+d*v*N.b0) := by
+  intro S p K X d F Q T M B η a b T' H' v M' B'
+  have hη : 0 < η := sub_pos.mpr hh
+  have ha : a*η = 1-N.a2-N.h2 := div_mul_cancel₀ _ hη.ne'
+  have hb : b*η = N.b2 := div_mul_cancel₀ _ hη.ne'
+  have hT : T = T'*η := by
+    dsimp only [T,T',NF29.D234]
+    linear_combination -N.t*ha+(1-N.s)*hb
+  have hH : (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2 = H'*η := by
+    dsimp only [H']
+    linear_combination -(1-N.t)*ha+N.s*hb
+  constructor
+  · unfold saturationLowerLimitMin
+    change max ((1-N.s)/N.s) (T/_) = v
+    rw [hT,hH,mul_div_mul_right _ _ hη.ne']
+  · have h2 : N.h2 = 1+η := by dsimp only [η]; ring
+    have hM : M = η*M'-S*N.t := by
+      dsimp only [M,M']
+      rw [hT,←hb,h2]
+      ring
+    have hB : B = η*B'-S*N.t*N.b0 := by
+      dsimp only [B,B']
+      rw [hT,←hb,h2]
+      ring
+    rw [hM,hB]
+    ring
+
+/-- The 012/035 ray's chart denominator is another affine function
+of the normalized vertex-2 height. Its intercept only uses vertex 0. -/
+theorem saturation012035Slope_height_form (N : NF29 x) (hh : 1 < N.h2) :
+    let η := N.h2-1
+    let a := (1-N.a2-N.h2)/η
+    let b := N.b2/η
+    let r := fourth0143UpperSlope N
+    let p4 := -(a+1)*N.h0-N.a0
+    let p5 := N.b0-b*N.h0
+    let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let X := (1-N.t)*(-N.a0)-N.s*N.b0
+    saturation012035Slope N = K-r*X+
+      η*(N.t*p4-(1-N.s)*p5+r*(N.s*p5-(1-N.t)*p4)) := by
+  intro η a b r p4 p5 K X
+  have hη : 0 < η := sub_pos.mpr hh
+  have ha : a*η = 1-N.a2-N.h2 := div_mul_cancel₀ _ hη.ne'
+  have hb : b*η = N.b2 := div_mul_cancel₀ _ hη.ne'
+  have h2 : N.h2 = 1+η := by dsimp only [η]; ring
+  have h4 : N.P4 = -N.a0+η*p4 := by
+    dsimp only [NF29.P4,p4]
+    linear_combination N.h0*ha-(N.h0+N.a0)*h2
+  have h5 : N.P5 = N.b0+η*p5 := by
+    dsimp only [NF29.P5,p5]
+    linear_combination N.h0*hb+N.b0*h2
+  simp only [saturation012035Slope,h4,h5]
+  dsimp only [K,X,r,NF29.P0_sp]
+  ring
+
+/-- If the far comparison can hold on a normalized vertex-2 ray,
+the affine coefficient is positive and the height exceeds its
+explicit threshold. -/
+theorem saturationLimitJoint_far_height_iff
+    {height rate intercept : ℝ} (hh : 0 < height) (hi : 0 < intercept) :
+    0 ≤ height*rate-intercept ↔ 0 < rate ∧ intercept/rate ≤ height := by
+  constructor
+  · intro h
+    have hr : 0 < rate := pos_of_mul_pos_right
+      (hi.trans_le (sub_nonneg.mp h)) hh.le
+    exact ⟨hr,(div_le_iff₀ hr).2 (sub_nonneg.mp h)⟩
+  · rintro ⟨hr,hm⟩
+    exact sub_nonneg.mpr ((div_le_iff₀ hr).1 hm)
+
 /-- A nonpositive 124 coefficient proves the shared zero-end
 test on the double tie. -/
 theorem saturationLimitJoint_zero_of_124_nonpos (N : NF29 x)
@@ -12096,6 +12188,45 @@ theorem isRupert_of_triangle015_cell (N : NF29 x) (q : ℝ³)
 /-- Shape guard for an open cell with triangular silhouette 015. -/
 def ChamberTriangle015Cell (N : NF29 x) : Prop :=
   ∃ q : ℝ³, CellAt (s0x_fac29 N.facets) {1} {0,2,3,4,5,6,7,8} q
+
+open Minimality.LexCell in
+/-- The 012/035 boundary ray opens into the 015 triangular cell
+when the seven other facings already have their strict signs. -/
+theorem chamberTriangle015Cell_of_012035 (N : NF29 x)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (hd : saturation012035Slope N ≠ 0)
+    (hcell : CellAt (s0x_fac29 N.facets) {1} {2,4,5,6,7,8}
+      (chamberCornerVector x (saturation012035Ray N))) : ChamberTriangle015Cell N := by
+  let F := s0x_fac29 N.facets
+  let q := chamberCornerVector x (saturation012035Ray N)
+  let tilt := x 6-x 0
+  have ⟨h3,h0⟩ := saturation012035Ray_ties N h035 hd
+  have htilt (i : Fin 9) (hi : i = 0 ∨ i = 3) : ⟪F.N i,tilt⟫ < 0 := by
+    have hi0 : 0 ∈ s0x_S29 i := by rcases hi with rfl | rfl <;> decide
+    have hi6 : 6 ∉ s0x_S29 i := by rcases hi with rfl | rfl <;> decide
+    dsimp only [tilt]
+    rw [← F.hN i,F.zero i 0 hi0,sub_zero]
+    exact F.neg i 6 hi6
+  have hview : ∀ᶠ e in 𝓝[>] (0 : ℝ), CellAt F {1} {0,2,3,4,5,6,7,8} (q+e • tilt) := by
+    refine (Filter.eventually_all_finset ({1} : Finset (Fin 9)) |>.2 fun i hi => ?_).and
+      (Filter.eventually_all_finset ({0,2,3,4,5,6,7,8} : Finset (Fin 9)) |>.2 fun i hi => ?_)
+    · filter_upwards [ev_lexPos3 (Or.inl (hcell.1 i hi) :
+        LexPos3 ⟪F.N i,q⟫ ⟪F.N i,tilt⟫ 0)] with e he
+      simpa only [inner_add_right,real_inner_smul_right,mul_zero,add_zero] using he
+    · have hneg : LexPos3 (-⟪F.N i,q⟫) (-⟪F.N i,tilt⟫) 0 := by
+        by_cases he : i = 0 ∨ i = 3
+        · have hq : ⟪F.N i,q⟫ = 0 := he.elim (fun h => h ▸ h0) (fun h => h ▸ h3)
+          exact Or.inr ⟨by rw [hq,neg_zero],Or.inl (neg_pos.mpr (htilt i he))⟩
+        · have hmem : i ∈ ({2,4,5,6,7,8} : Finset (Fin 9)) := by
+            simp only [mem_insert,mem_singleton] at hi ⊢
+            tauto
+          exact Or.inl (neg_pos.mpr (hcell.2 i hmem))
+      filter_upwards [ev_lexPos3 hneg] with e he
+      rw [inner_add_right,real_inner_smul_right]
+      linarith only [he]
+  obtain ⟨e,he⟩ := hview.exists
+  exact ⟨q+e • tilt,he⟩
 
 theorem isRupert_of_chamberTriangle015Cell (N : NF29 x) (h : ChamberTriangle015Cell N) :
     IsRupert (univ.image x) := by
