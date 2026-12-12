@@ -12782,6 +12782,191 @@ private theorem saturationBase1456_robUni (N : NF29 x) (q : ℝ³)
     exact hne' (le_antisymm (sub_nonneg.mp (nonneg_of_mul_nonneg_right hprod hS)) hz)
 
 open Minimality.LexCell in
+private theorem isRupert_of_1456_cell (N : NF29 x) (q : ℝ³)
+    (hc : CellAt (s0x_fac29 N.facets) {0,1,2,3,4,6,7,8} {5} q) :
+    IsRupert (univ.image x) := by
+  let F := s0x_fac29 N.facets
+  let up : Finset (Fin 9) := {0,1,2,3,4,6,7,8}
+  let g := x 6-x 1
+  have finish (r : ℝ³) (h : CellAt F up {5} r) (hn : ⟪g,r⟫ ≠ 0) :
+      IsRupert (univ.image x) :=
+    isRupert_of_closedCell (by decide) F N.inj (c := saturationBase1456Cycle)
+      (by decide) (by decide) h h.cellLe (saturationBase1456_robUni N r hn)
+  by_cases hn : ⟪g,q⟫ = 0
+  · have hg : 0 < ⟪g,g⟫ := real_inner_self_pos.mpr
+      (sub_ne_zero.mpr (N.inj.ne (by decide : (6 : Fin 7) ≠ 1)))
+    have hr : ∀ᶠ e in 𝓝[>] (0 : ℝ), CellAt F up {5} (q+e • g) := by
+      refine (Filter.eventually_all_finset up |>.2 fun i hi => ?_).and
+        (Filter.eventually_all_finset ({5} : Finset (Fin 9)) |>.2 fun i hi => ?_)
+      · filter_upwards [ev_lexPos3 (Or.inl (hc.1 i hi) :
+          LexPos3 ⟪F.N i,q⟫ ⟪F.N i,g⟫ 0)] with e he
+        simpa [inner_add_right,real_inner_smul_right] using he
+      · filter_upwards [ev_lexPos3 (Or.inl (neg_pos.mpr (hc.2 i hi)) :
+          LexPos3 (-⟪F.N i,q⟫) (-⟪F.N i,g⟫) 0)] with e he
+        simp only [inner_add_right,real_inner_smul_right]
+        simp only [mul_zero,add_zero] at he
+        linarith only [he]
+    have he : ∀ᶠ e in 𝓝[>] (0 : ℝ), 0 < e := self_mem_nhdsWithin
+    obtain ⟨e,hc',he'⟩ := (hr.and he).exists
+    apply finish _ hc'
+    rw [inner_add_right,real_inner_smul_right,hn,zero_add]
+    exact (mul_pos he' hg).ne'
+  · exact finish q hc hn
+
+/-- Strict membership in the base quadrilateral gives positive weights on
+all four vertices. -/
+private theorem base1456_weights (N : NF29 x) {A B : ℝ}
+    (hA : 0 < A) (hB : 0 < B)
+    (ht : N.t*A+(1-N.s)*B < N.t)
+    (hs : (1-N.t)*A+N.s*B < N.s) :
+    ∃ w : ℝ, 0 < w ∧ 0 < A-N.s*w ∧ 0 < B-N.t*w ∧
+      0 < 1-A-B+(N.s+N.t-1)*w := by
+  have hS : 0 < N.s+N.t-1 := sub_pos.mpr N.hst
+  have hlA : (A+B-1)/(N.s+N.t-1) < A/N.s :=
+    (div_lt_div_iff₀ hS N.hs).2 (by linarith only [hs])
+  have hlB : (A+B-1)/(N.s+N.t-1) < B/N.t :=
+    (div_lt_div_iff₀ hS N.ht).2 (by linarith only [ht])
+  obtain ⟨w,hl,hu⟩ := exists_between
+    (max_lt (lt_min (div_pos hA N.hs) (div_pos hB N.ht)) (lt_min hlA hlB))
+  refine ⟨w,(le_max_left _ _).trans_lt hl,?_,?_,?_⟩
+  · linarith only [(lt_div_iff₀ N.hs).mp (hu.trans_le (min_le_left _ _))]
+  · linarith only [(lt_div_iff₀ N.ht).mp (hu.trans_le (min_le_right _ _))]
+  · linarith only [(div_lt_iff₀ hS).mp ((le_max_right _ _).trans_lt hl)]
+
+/-- Project the three off-base vertices strictly inside the base. -/
+theorem isRupert_of_1456_projection (N : NF29 x) (u v : ℝ)
+    (h : ∀ i : Fin 3,
+      let A := (![N.a0,N.a2,0] : Fin 3 → ℝ) i + (![N.h0,N.h2,1] : Fin 3 → ℝ) i*u
+      let B := (![N.b0,N.b2,0] : Fin 3 → ℝ) i + (![N.h0,N.h2,1] : Fin 3 → ℝ) i*v
+      0 < A ∧ 0 < B ∧ N.t*A+(1-N.s)*B < N.t ∧ (1-N.t)*A+N.s*B < N.s) :
+    IsRupert (univ.image x) := by
+  let q := nfV N.E₁ N.E₂ N.E₃ u v 1
+  let F := s0x_fac29 N.facets
+  have hp (j : Fin 7) (hj : j = 0 ∨ j = 2 ∨ j = 3) :
+      ∃ d α β γ : ℝ, 0 < d ∧ 0 < α ∧ 0 < β ∧ 0 < γ ∧ 0 < 1-α-β-γ ∧
+        d • q = (1-α-β-γ) • (x 1-x j) + α • (x 4-x j) +
+          β • (x 5-x j) + γ • (x 6-x j) := by
+    rcases hj with rfl | rfl | rfl <;>
+      first
+      | have ⟨hA,hB,ht,hs⟩ := h 0
+        obtain ⟨w,hw,hα,hβ,hγ⟩ := base1456_weights N hA hB ht hs
+        refine ⟨N.h0,_,_,w,N.hh0,hα,hβ,hw,?_,?_⟩
+        · simpa only [Matrix.cons_val] using (show _ from by
+            dsimp at hγ ⊢
+            linarith only [hγ])
+        · dsimp only [q, Matrix.cons_val]
+          nf29_vec N
+      | have ⟨hA,hB,ht,hs⟩ := h 1
+        obtain ⟨w,hw,hα,hβ,hγ⟩ := base1456_weights N hA hB ht hs
+        refine ⟨N.h2,_,_,w,N.hh2,hα,hβ,hw,?_,?_⟩
+        · dsimp at hγ ⊢
+          linarith only [hγ]
+        · dsimp only [q, Matrix.cons_val, Matrix.cons_val_one]
+          nf29_vec N
+      | have ⟨hA,hB,ht,hs⟩ := h 2
+        obtain ⟨w,hw,hα,hβ,hγ⟩ := base1456_weights N hA hB ht hs
+        refine ⟨1,_,_,w,zero_lt_one,hα,hβ,hw,?_,?_⟩
+        · dsimp at hγ ⊢
+          linarith only [hγ]
+        · dsimp [q]
+          nf29_vec N
+  apply isRupert_of_1456_cell N (-q)
+  constructor
+  · intro i hi
+    have hh (i : Fin 9) : i ∈ ({0,1,2,3,4,6,7,8} : Finset (Fin 9)) →
+        (∃ j, (j = 0 ∨ j = 2 ∨ j = 3) ∧ j ∈ s0x_S29 i) ∧
+        (1 ∉ s0x_S29 i ∨ 4 ∉ s0x_S29 i ∨ 5 ∉ s0x_S29 i ∨ 6 ∉ s0x_S29 i) := by
+      fin_cases i <;> decide
+    obtain ⟨⟨j,hj,hji⟩,hout⟩ := hh i hi
+    obtain ⟨d,α,β,γ,hd,hα,hβ,hγ,hδ,hp⟩ := hp j hj
+    have he := congrArg (fun p : ℝ³ => ⟪F.N i,p⟫) hp
+    simp only [inner_add_right,real_inner_smul_right,← F.hN i,F.zero i j hji,sub_zero] at he
+    have h1 := mul_nonpos_of_nonneg_of_nonpos hδ.le (F.le i 1)
+    have h4 := mul_nonpos_of_nonneg_of_nonpos hα.le (F.le i 4)
+    have h5 := mul_nonpos_of_nonneg_of_nonpos hβ.le (F.le i 5)
+    have h6 := mul_nonpos_of_nonneg_of_nonpos hγ.le (F.le i 6)
+    have hn : d * ⟪F.N i,q⟫ < 0 := by
+      rcases hout with h | h | h | h
+      · linarith only [he,mul_neg_of_pos_of_neg hδ (F.neg i 1 h),h4,h5,h6]
+      · linarith only [he,h1,mul_neg_of_pos_of_neg hα (F.neg i 4 h),h5,h6]
+      · linarith only [he,h1,h4,mul_neg_of_pos_of_neg hβ (F.neg i 5 h),h6]
+      · linarith only [he,h1,h4,h5,mul_neg_of_pos_of_neg hγ (F.neg i 6 h)]
+    rw [inner_neg_right]
+    exact neg_pos.mpr (neg_of_mul_neg_right hn hd.le)
+  · intro i hi
+    rw [Finset.mem_singleton.mp hi]
+    obtain ⟨d,α,β,γ,hd,hα,hβ,hγ,hδ,hp⟩ := hp 3 (Or.inr (Or.inr rfl))
+    have he := congrArg (fun p : ℝ³ => ⟪F.N 5,p⟫) hp
+    have hz (j : Fin 7) (hj : j ∈ s0x_S29 5) := F.zero 5 j hj
+    simp only [inner_add_right,real_inner_smul_right,← F.hN 5,
+      hz 1 (by decide),hz 4 (by decide),hz 5 (by decide),hz 6 (by decide)] at he
+    have hh : 0 < -F.f 5 (x 3) := neg_pos.mpr (F.neg 5 3 (by decide))
+    have hn : 0 < d * ⟪F.N 5,q⟫ := by
+      linarith only [he,mul_pos hδ hh,mul_pos hα hh,mul_pos hβ hh,mul_pos hγ hh]
+    rw [inner_neg_right]
+    exact neg_neg_of_pos (pos_of_mul_pos_right hn hd.le)
+
+/-- At the lower corner of the projection constraints, only the six
+upper-edge inequalities need to be tested. -/
+def Base1456LowerCorner (N : NF29 x) : Prop :=
+  let u := max (-N.a0/N.h0) (-N.a2/N.h2)
+  let v := -N.b2/N.h2
+  ∀ i : Fin 3,
+    let A := (![N.a0,N.a2,0] : Fin 3 → ℝ) i + (![N.h0,N.h2,1] : Fin 3 → ℝ) i*u
+    let B := (![N.b0,N.b2,0] : Fin 3 → ℝ) i + (![N.h0,N.h2,1] : Fin 3 → ℝ) i*v
+    N.t*A+(1-N.s)*B < N.t ∧ (1-N.t)*A+N.s*B < N.s
+
+open Minimality.LexCell in
+theorem isRupert_of_1456_lowerCorner (N : NF29 x) (hb : 0 < N.b0)
+    (hc : Base1456LowerCorner N) : IsRupert (univ.image x) := by
+  let u := max (-N.a0/N.h0) (-N.a2/N.h2)
+  let v := -N.b2/N.h2
+  let a : Fin 3 → ℝ := ![N.a0,N.a2,0]
+  let b : Fin 3 → ℝ := ![N.b0,N.b2,0]
+  let d : Fin 3 → ℝ := ![N.h0,N.h2,1]
+  have hu : 0 < u := (div_pos (neg_pos.mpr N.ha0) N.hh0).trans_le (le_max_left _ _)
+  have hv : 0 < v := div_pos (neg_pos.mpr N.hb2) N.hh2
+  have hd (i : Fin 3) : 0 < d i := by
+    fin_cases i
+    · exact N.hh0
+    · exact N.hh2
+    · exact zero_lt_one
+  have ha (i : Fin 3) : 0 ≤ a i+d i*u := by
+    fin_cases i
+    · change 0 ≤ N.a0+N.h0*u
+      linarith only [(div_le_iff₀ N.hh0).mp (le_max_left (-N.a0/N.h0) (-N.a2/N.h2))]
+    · change 0 ≤ N.a2+N.h2*u
+      linarith only [(div_le_iff₀ N.hh2).mp (le_max_right (-N.a0/N.h0) (-N.a2/N.h2))]
+    · simpa [a,d] using hu.le
+  have hb' (i : Fin 3) : 0 ≤ b i+d i*v := by
+    fin_cases i
+    · exact (add_pos hb (mul_pos N.hh0 hv)).le
+    · change 0 ≤ N.b2+N.h2*v
+      linarith only [(div_mul_cancel₀ (-N.b2) N.hh2.ne')]
+    · simpa [b,d] using hv.le
+  have hr : ∀ᶠ e in 𝓝[>] (0 : ℝ), ∀ i : Fin 3,
+      0 < a i+d i*(u+e) ∧ 0 < b i+d i*(v+e) ∧
+      N.t*(a i+d i*(u+e))+(1-N.s)*(b i+d i*(v+e)) < N.t ∧
+      (1-N.t)*(a i+d i*(u+e))+N.s*(b i+d i*(v+e)) < N.s := by
+    have he : ∀ᶠ e in 𝓝[>] (0 : ℝ), 0 < e := self_mem_nhdsWithin
+    refine (Filter.eventually_all_finset (univ : Finset (Fin 3))).2 (fun i _ => ?_) |>.mono
+      (fun _ hh i => hh i (mem_univ i))
+    · have hh := hc i
+      change N.t*(a i+d i*u)+(1-N.s)*(b i+d i*v) < N.t ∧
+        (1-N.t)*(a i+d i*u)+N.s*(b i+d i*v) < N.s at hh
+      filter_upwards [he, ev_lexPos3 (Or.inl (sub_pos.mpr hh.1) :
+        LexPos3 (N.t-(N.t*(a i+d i*u)+(1-N.s)*(b i+d i*v)))
+          (-(N.t*d i+(1-N.s)*d i)) 0),
+        ev_lexPos3 (Or.inl (sub_pos.mpr hh.2) :
+        LexPos3 (N.s-((1-N.t)*(a i+d i*u)+N.s*(b i+d i*v)))
+          (-((1-N.t)*d i+N.s*d i)) 0)] with e he ht hs
+      exact ⟨by linarith only [ha i,mul_pos (hd i) he],
+        by linarith only [hb' i,mul_pos (hd i) he],
+        by linarith only [ht],by linarith only [hs]⟩
+  obtain ⟨e,he⟩ := hr.exists
+  exact isRupert_of_1456_projection N (u+e) (v+e) he
+
+open Minimality.LexCell in
 /-- At the edge-36 axis only the 124 row and the two tied base
 rows need an explicit choice of tilt. -/
 private theorem isRupert_of_1456_axial_lex (N : NF29 x)
@@ -13206,7 +13391,7 @@ restrictions when its defining hypotheses hold. -/
 def Hole29Remaining (N : NF29 x) : Prop :=
   Chamber29Remaining N ∧
     (∀ i : Fin 9, ¬ (admissibleViews (univ.image x) ((s0x_S29 i).image x)).Nonempty) ∧
-    ¬ Chamber0143WidePair N ∧ ¬ ChamberTriangle015Cell N ∧
+    ¬ Chamber0143WidePair N ∧ ¬ ChamberTriangle015Cell N ∧ ¬ Base1456LowerCorner N ∧
     (ChamberFifth0153 N → N.s < 1 → BelowCapWallsResidual29 N)
 
 end Minimality.H29
