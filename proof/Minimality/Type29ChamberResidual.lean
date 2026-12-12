@@ -11140,6 +11140,33 @@ theorem saturationLimitJoint_far_facing_rows (N : NF29 x)
     · rw [max_eq_left h]
       exact ha
 
+/-- The two ray thresholds cross exactly at (a_2+h_2=1). -/
+theorem saturationLowerLimitMin_facing_split (N : NF29 x) (ht : N.t < 1) (hs : N.s < 1) :
+    let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+    (1 ≤ N.a2+N.h2 → saturationLowerLimitMin N = (1-N.s)/N.s) ∧
+    (N.a2+N.h2 ≤ 1 → saturationLowerLimitMin N = N.D234/H) := by
+  intro H
+  obtain ⟨hv,_,_,hface⟩ := saturationLowerLimitMin_bounds N ht hs
+  have hH : 0 < H := pos_of_mul_pos_left (N.d234.trans_le hface) hv
+  have hid : N.s*N.D234-(1-N.s)*H = (N.s+N.t-1)*(1-N.a2-N.h2) := by
+    dsimp only [H,NF29.D234]
+    ring
+  constructor
+  · intro ha
+    have hprod := mul_nonpos_of_nonneg_of_nonpos (sub_pos.mpr N.hst).le
+      (show 1-N.a2-N.h2 ≤ 0 by linarith only [ha])
+    unfold saturationLowerLimitMin
+    change max ((1-N.s)/N.s) (N.D234/H) = _
+    rw [max_eq_left]
+    exact (div_le_div_iff₀ hH N.hs).2 (by linarith only [hid,hprod])
+  · intro ha
+    have hprod := mul_nonneg (sub_pos.mpr N.hst).le
+      (show 0 ≤ 1-N.a2-N.h2 by linarith only [ha])
+    unfold saturationLowerLimitMin
+    change max ((1-N.s)/N.s) (N.D234/H) = _
+    rw [max_eq_right]
+    exact (div_le_div_iff₀ N.hs hH).2 (by linarith only [hid,hprod])
+
 /-- Scaling the displacement of vertex 2 from its unit-height
 position preserves the two facing thresholds. In these coordinates
 the far numerator is affine in height above the unit plane. -/
@@ -11454,6 +11481,103 @@ theorem saturation_double_tie_triangle_width (N : NF29 x) (e : ℝ)
   rw [mul_sub,mul_comm (1-N.s) (((N.s-D)*d-N.s*r*e)/(1-N.s)),
     div_mul_cancel₀ _ hu.ne',mul_sub,hc]
   linear_combination -e*hsr
+
+/-- Axial saturation on the double tie fixes a line of normalized
+vertex-2 directions. The coefficient of the lateral coordinate is
+strictly positive, so the line can be solved without a sign split. -/
+theorem saturation_vertex2_direction_line (N : NF29 x)
+    (hb : 0 < N.b0) (hh : 1 < N.h2) (hh0 : 1 < N.h0)
+    (hs : N.s < 1) (hr : 0 < fourth0143UpperSlope N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    let S := N.s+N.t-1
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let K := N.t*(N.h0-1)+p
+    let F := N.s*N.b0-N.t*N.a0
+    let r := fourth0143UpperSlope N
+    let Q := K+r*F
+    let η := N.h2-1
+    let a := (1-N.a2-N.h2)/η
+    let b := N.b2/η
+    let A := K*r*(N.b0+N.t*(N.h0-1))+F*N.t*(N.h0-1)
+    let B := K*Q+N.b0*(N.h0-1)*(1-N.s)
+    0 < A ∧ 0 < B ∧ B*b = A*a-S*(K*r+F) := by
+  intro S p K F r Q η a b A B
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let L := (1-N.s)*N.dG4-N.t*N.dG
+  have hη := sub_pos.mpr hh
+  have ha : a*η = 1-N.a2-N.h2 := div_mul_cancel₀ _ hη.ne'
+  have hbη : b*η = N.b2 := div_mul_cancel₀ _ hη.ne'
+  have hd023 : 0 < N.D023 := N.d023
+  have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr hh0)) (fourth0143_P0_pos N hb)
+  have hF : 0 < F := sub_pos.mpr
+    ((mul_neg_of_pos_of_neg N.ht N.ha0).trans (mul_pos N.hs hb))
+  have hQ : 0 < Q := add_pos hK (mul_pos hr hF)
+  have hA : 0 < A := add_pos (mul_pos (mul_pos hK hr)
+    (add_pos hb (mul_pos N.ht (sub_pos.mpr hh0))))
+    (mul_pos (mul_pos hF N.ht) (sub_pos.mpr hh0))
+  have hB : 0 < B := add_pos (mul_pos hK hQ)
+    (mul_pos (mul_pos hb (sub_pos.mpr hh0)) (sub_pos.mpr hs))
+  refine ⟨hA,hB,?_⟩
+  have hFdef : F = K+N.b0 := by
+    dsimp only [F,K,p,NF29.P0_sp]
+    ring
+  have hsat : K*r*N.D023 = F*L := by
+    change K*(r-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0 at he
+    rw [fourth0143LowerSlope_shape] at he
+    change K*(r-L/N.D023) = (L/N.D023)*N.b0 at he
+    have hL : (L/N.D023)*N.D023 = L := div_mul_cancel₀ _ hd023.ne'
+    linear_combination N.D023*he+(K+N.b0)*hL-L*hFdef
+  have hDbar : N.D023 =
+      ((N.a0+N.s*(N.h0-1))*b+(N.b0+N.t*(N.h0-1))*a-S)*η := by
+    dsimp only [NF29.D023,NF29.D02,NF29.dG,NF29.dG4]
+    have h2 : N.h2 = 1+η := by dsimp only [η]; ring
+    change p = S at htie
+    dsimp only [p,NF29.P0_sp] at htie
+    linear_combination -(N.a0+N.s*(N.h0-1))*hbη-
+      (N.b0+N.t*(N.h0-1))*ha+(N.b0+N.t*(N.h0-1)-F)*h2-η*htie
+  have hLbar : L = ((N.h0-1)*((1-N.s)*b-N.t*a)+S)*η := by
+    dsimp only [L,NF29.dG,NF29.dG4]
+    have h2 : N.h2 = 1+η := by dsimp only [η]; ring
+    change p = S at htie
+    dsimp only [p,NF29.P0_sp] at htie
+    linear_combination -(N.h0-1)*((1-N.s)*hbη-N.t*ha)-
+      ((1-N.s)*N.b0+N.t*N.a0+N.t*(N.h0-1))*h2+η*htie
+  have hdir : r*(N.a0+N.s*N.h0) = (1-N.s)*N.h0 := by
+    have h0 : S*(N.a0+N.s*N.h0) = (1-N.s)*D := by
+      dsimp only [S,D,NF29.D035_sp]
+      dsimp only [NF29.P0_sp] at htie
+      linear_combination -N.s*htie
+    have hd : r*D = S*N.h0 := by
+      change r*D = _ at h035
+      dsimp only [S,NF29.P0_sp] at htie ⊢
+      linear_combination h035+htie
+    apply mul_right_cancel₀ (sub_pos.mpr N.hst).ne'
+    change _*S = _*S
+    linear_combination r*h0+(1-N.s)*hd
+  have hQ' : Q = N.s*r-(1-N.s) := by
+    have he := saturation_double_tie_triangle_width N 1 hs h035 htie
+    -- Compare the widths at 0 and 1 to read off the coupling coefficient.
+    have h0 := saturation_double_tie_triangle_width N 0 hs h035 htie
+    have h01 : (1-N.s)*(((N.s-D)*(((1-N.t)*(-N.a0)-N.s*N.b0)/K)-N.s*r)/(1-N.s)-
+        (D*(((1-N.t)*(-N.a0)-N.s*N.b0)/K)/S-1)) =
+        F*(((1-N.t)*(-N.a0)-N.s*N.b0)/K)-Q := by
+      simpa only [mul_one] using he
+    have h00 : (1-N.s)*(((N.s-D)*(((1-N.t)*(-N.a0)-N.s*N.b0)/K))/(1-N.s)-
+        D*(((1-N.t)*(-N.a0)-N.s*N.b0)/K)/S) =
+        F*(((1-N.t)*(-N.a0)-N.s*N.b0)/K) := by
+      simpa only [mul_zero,sub_zero] using h0
+    have hcancel := sub_pos.mpr hs
+    simp only [mul_sub,mul_div_cancel₀ _ hcancel.ne'] at h01 h00
+    linear_combination h01-h00
+  rw [hDbar,hLbar] at hsat
+  apply mul_right_cancel₀ hη.ne'
+  dsimp only [A,B]
+  linear_combination -hsat+K*b*η*hdir+K*b*η*hQ'-
+    b*(N.h0-1)*(1-N.s)*η*hFdef
 
 open Chamber234Cert in
 /-- The 20 gap on the 01 cap is affine in coupling. At the
