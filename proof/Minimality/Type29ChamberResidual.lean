@@ -11209,9 +11209,10 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperOverlap (N :
     (hc20.trans (sub_nonpos.mpr hfail.1))
   exact (not_lt_of_ge (add_nonpos h1 h2)) hpos
 
-/-- When its slope is nonnegative, the 015 limiting ray needs
-only the zero-coupling 20 comparison at the upper length cap. -/
-theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_015_cap20_zero (N : NF29 x)
+/-- Select the 01-cap endpoint by the sign of the coupling slope.
+The far endpoint lies outside the metric domain, so its gap may vanish
+when the slope is strictly negative. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_015_cap20_endpoint (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
@@ -11220,9 +11221,17 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_015_cap20_zero (N : 
       (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
     (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
     (ha : 1 ≤ N.a2+N.h2)
-    (hmono : N.h2*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤
-      N.h0*NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t)
-    (hzero : 0 < saturationLimit20On01 N ((1-N.s)/N.s) 0) : ChamberSaturationRayPoint N := by
+    (hends :
+      let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let F := N.s*N.b0-N.t*N.a0
+      let E := F*d/(K+fourth0143UpperSlope N*F)
+      let m := N.h0*NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t-
+        N.h2*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+      let v := (1-N.s)/N.s
+      (0 ≤ m ∧ 0 < saturationLimit20On01 N v 0) ∨
+      (m < 0 ∧ 0 ≤ saturationLimit20On01 N v E)) : ChamberSaturationRayPoint N := by
   let S := N.s+N.t-1
   let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
   let P := NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t
@@ -11235,11 +11244,6 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_015_cap20_zero (N : 
     linear_combination h035+hh
   have hprod : (r*P-S*N.h2)*D = S*(N.h0*P-N.h2*D) := by
     linear_combination P*hA
-  have hrate : 0 ≤ r*P-S*N.h2 := by
-    have hD : 0 < D := N.d035
-    apply nonneg_of_mul_nonneg_left _ hD
-    rw [hprod]
-    exact mul_nonneg (sub_pos.mpr N.hst).le (sub_nonneg.mpr hmono)
   have hv : 0 ≤ v := div_nonneg (sub_nonneg.mpr hs.le) N.hs.le
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   have hp : p < N.t := by dsimp only [p]; linarith only [htie,hs]
@@ -11258,17 +11262,75 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_015_cap20_zero (N : 
     ring
   have hle : saturationLimit20On01 N v e ≤ z 0-z 2 := sub_nonneg.mp
     (hdif.symm ▸ mul_nonneg (mul_nonneg (sub_nonneg.mpr hC) hv) (sub_nonneg.mpr hT.le))
-  have hge : saturationLimit20On01 N v 0 ≤ saturationLimit20On01 N v e := by
-    apply sub_nonneg.mp
-    rw [saturationLimit20On01_015_slope N e hs h035 htie]
-    exact mul_nonneg (mul_nonneg hm.1 hv) hrate
+  have hD : 0 < D := N.d035
+  have hgap : 0 < saturationLimit20On01 N v e := by
+    rcases hends with ⟨hmono,hzero⟩ | ⟨hneg,hfar⟩
+    · have hrate : 0 ≤ r*P-S*N.h2 := by
+        apply nonneg_of_mul_nonneg_left _ hD
+        rw [hprod]
+        exact mul_nonneg (sub_pos.mpr N.hst).le hmono
+      have hge : saturationLimit20On01 N v 0 ≤ saturationLimit20On01 N v e := by
+        apply sub_nonneg.mp
+        rw [saturationLimit20On01_015_slope N e hs h035 htie]
+        exact mul_nonneg (mul_nonneg hm.1 hv) hrate
+      exact hzero.trans_le hge
+    · let K := N.t*(N.h0-1)+p
+      let F := N.s*N.b0-N.t*N.a0
+      let E := F*d/(K+r*F)
+      have hcap := hm.2.2.2.2.1
+      change K*e < F*(-W) at hcap
+      obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+      have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20)))
+        (fourth0143_P0_pos N h.1.2.1)
+      have hF : 0 < F := sub_pos.mpr
+        ((mul_neg_of_pos_of_neg N.ht N.ha0).trans (mul_pos N.hs h.1.2.1))
+      have hr := (h.lowP0_lowerSlope_view N hc hs hp hf).1.trans
+        (fourth0143_lowerSlope_lt_upperSlope N hf)
+      have heE : e < E := by
+        apply (lt_div_iff₀ (add_pos hK (mul_pos hr hF))).2
+        dsimp only [W] at hcap
+        nlinarith only [hcap]
+      have hrate : r*P-S*N.h2 < 0 := by
+        apply neg_of_mul_neg_left _ hD.le
+        rw [hprod]
+        exact mul_neg_of_pos_of_neg (sub_pos.mpr N.hst) hneg
+      have hslope : saturationLimit20On01 N v E-saturationLimit20On01 N v e =
+          (E-e)*v*(r*P-S*N.h2) := by
+        have h1 := saturationLimit20On01_015_slope N E hs h035 htie
+        have h2 := saturationLimit20On01_015_slope N e hs h035 htie
+        change _ = E*v*(r*P-S*N.h2) at h1
+        change _ = e*v*(r*P-S*N.h2) at h2
+        linear_combination h1-h2
+      have hlt : saturationLimit20On01 N v E < saturationLimit20On01 N v e := by
+        apply sub_neg.mp
+        rw [hslope]
+        exact mul_neg_of_pos_of_neg
+          (mul_pos (sub_pos.mpr heE) (div_pos (sub_pos.mpr hs) N.hs)) hrate
+      exact hfar.trans_lt hlt
   have hvs : v*N.s = 1-N.s := div_mul_cancel₀ _ N.hs.ne'
   have hiv : (1-N.t)*v ≤ N.t := by
     apply le_of_mul_le_mul_right _ N.hs
     rw [mul_assoc,hvs]
     nlinarith only [N.hst]
   exact h.saturationRayPoint_of_lowerLimit_tieDepth N hc hs hf he h035 htie v hv hiv
-    (h.saturationLowerLimit_015_facings N hc hs ha) (Or.inl (sub_pos.mp (hzero.trans_le (hge.trans hle))))
+    (h.saturationLowerLimit_015_facings N hc hs ha) (Or.inl (sub_pos.mp (hgap.trans_le hle)))
+
+/-- When its slope is nonnegative, the 015 limiting ray needs
+only the zero-coupling 20 comparison at the upper length cap. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_015_cap20_zero (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (ha : 1 ≤ N.a2+N.h2)
+    (hmono : N.h2*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤
+      N.h0*NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t)
+    (hzero : 0 < saturationLimit20On01 N ((1-N.s)/N.s) 0) : ChamberSaturationRayPoint N := by
+  exact h.saturationRayPoint_of_lowerLimit_015_cap20_endpoint N hc hs hf he h035 htie ha
+    (Or.inl ⟨sub_nonneg.mpr hmono,hzero⟩)
 
 /-- The two ends of the full limiting-ray interval give a
 shape-only cover test even when the 015 ray fails facet 234. -/
