@@ -11132,10 +11132,39 @@ theorem saturationLimitUpperOverlap_of_crossing (N : NF29 x) (v : ℝ)
   obtain ⟨ha,hd,hm⟩ := hg
   exact saturation_weight_of_crossing _ _ _ _ ha hd hm
 
+/-- Two admissible limiting rays may share the two comparisons.
+The far coupling cap is outside the actual metric domain. -/
+def SaturationLimitUpperTwoRays (N : NF29 x) (vj vg : ℝ) : Prop :=
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+fourth0143UpperSlope N*F)
+  ∃ w ∈ Set.Icc (0:ℝ) 1,
+    0 < w*saturationLimitJointGap N vj 0+(1-w)*saturationLimit20On01 N vg 0 ∧
+    0 ≤ w*saturationLimitJointGap N vj E+(1-w)*saturationLimit20On01 N vg E
+
+/-- The crossing determinant can use the joint gap and the cap gap
+from different admissible rays. -/
+theorem saturationLimitUpperTwoRays_of_crossing (N : NF29 x) (vj vg : ℝ)
+    (hg : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let F := N.s*N.b0-N.t*N.a0
+      let E := F*d/(K+fourth0143UpperSlope N*F)
+      0 < saturationLimitJointGap N vj 0 ∧ 0 < saturationLimit20On01 N vg E ∧
+        saturationLimit20On01 N vg 0*saturationLimitJointGap N vj E <
+          saturationLimitJointGap N vj 0*saturationLimit20On01 N vg E) :
+    SaturationLimitUpperTwoRays N vj vg := by
+  obtain ⟨ha,hd,hm⟩ := hg
+  obtain ⟨w,hw,h0,hE⟩ := saturation_weight_of_crossing _ _ _ _ ha hd hm
+  exact ⟨w,hw,h0,hE.le⟩
+
 open Chamber234Cert in
-/-- The joint gap can hand coverage to the upper-cap 20 gap
-before it loses strictness. -/
-theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperOverlap (N : NF29 x)
+/-- The joint gap on one limiting ray can hand off to the upper-cap gap
+on a different ray. Strictness at the near endpoint suffices, since the
+actual coupling lies strictly below the far endpoint. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperTwoRays (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
@@ -11143,10 +11172,13 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperOverlap (N :
     (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
       (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
     (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
-    (v : ℝ) (hv : 0 ≤ v) (hiv : (1-N.t)*v ≤ N.t)
-    (hfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
-      (chamberCornerVector x ![0,-1,-v])) (hshape : SaturationLimitUpperOverlap N v) :
-    ChamberSaturationRayPoint N := by
+    (vj vg : ℝ) (hj0 : 0 ≤ vj) (hg0 : 0 ≤ vg)
+    (hjv : (1-N.t)*vj ≤ N.t) (hgv : (1-N.t)*vg ≤ N.t)
+    (hjfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
+      (chamberCornerVector x ![0,-1,-vj]))
+    (hgfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
+      (chamberCornerVector x ![0,-1,-vg]))
+    (hshape : SaturationLimitUpperTwoRays N vj vg) : ChamberSaturationRayPoint N := by
   let S := N.s+N.t-1
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let K := N.t*(N.h0-1)+p
@@ -11157,7 +11189,7 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperOverlap (N :
   let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
   let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
   let W := -d+r*e
-  let z := saturationRayDepth N e W C ![0,-1,-v]
+  let z (v : ℝ) := saturationRayDepth N e W C ![0,-1,-v]
   have hp : p < N.t := by dsimp only [p]; linarith only [htie,hs]
   have hm := h.saturationCovector_metric_domain N hc hs hp hf he
   have he0 : 0 ≤ e := hm.1
@@ -11175,39 +11207,65 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperOverlap (N :
     dsimp only [W] at hcap
     nlinarith only [hcap]
   obtain ⟨w,hw,h0,hE⟩ := hshape
-  let g (u : ℝ) := w*saturationLimitJointGap N v u+(1-w)*saturationLimit20On01 N v u
+  let g (u : ℝ) := w*saturationLimitJointGap N vj u+(1-w)*saturationLimit20On01 N vg u
   change 0 < g 0 at h0
-  change 0 < g E at hE
+  change 0 ≤ g E at hE
   have haff : E*g e = (E-e)*g 0+e*g E := by
     dsimp only [g,saturationLimitJointGap,saturationLimit20On01,saturationRayDepth]
     ring
   have hpos : 0 < g e := by
     apply pos_of_mul_pos_right _ (he0.trans heE.le)
     rw [haff]
-    exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr heE) h0) (mul_nonneg he0 hE.le)
-  have hj : (S-N.D234)*(z 4-z 2)+N.D234*(z 0-z 2) = saturationLimitJointGap N v e := by
+    exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr heE) h0) (mul_nonneg he0 hE)
+  have hj : (S-N.D234)*(z vj 4-z vj 2)+N.D234*(z vj 0-z vj 2) = saturationLimitJointGap N vj e := by
     norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
       NF29.S_sp,S,saturationLimitJointGap,W,r,NF29.D234,NF29.P2_sp,d,K,p,htie]
     ring
   have hT : N.D234 < S := (h.double_negative_shape_bounds N hc).2.2.2.2.1.trans_eq htie
-  apply h.saturationRayPoint_of_lowerLimit_tieDepth N hc hs hf he h035 htie v hv hiv hfac
-  change z 2 < z 0 ∨ z 2 < z 4
-  by_contra! hfail
+  by_contra hfail
+  have hbad (v : ℝ) (hv : 0 ≤ v) (hiv : (1-N.t)*v ≤ N.t)
+      (hfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
+        (chamberCornerVector x ![0,-1,-v])) :
+      z v 0 ≤ z v 2 ∧ z v 4 ≤ z v 2 := by
+    exact ⟨le_of_not_gt (fun hp => hfail
+      (h.saturationRayPoint_of_lowerLimit_tieDepth N hc hs hf he h035 htie v hv hiv hfac (Or.inl hp))),
+      le_of_not_gt (fun hp => hfail
+        (h.saturationRayPoint_of_lowerLimit_tieDepth N hc hs hf he h035 htie v hv hiv hfac (Or.inr hp)))⟩
+  have hjbad := hbad vj hj0 hjv hjfac
+  have hgbad := hbad vg hg0 hgv hgfac
   have hn := add_nonpos (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hT.le)
-      (sub_nonpos.mpr hfail.2)) (mul_nonpos_of_nonneg_of_nonpos N.d234.le
-      (sub_nonpos.mpr hfail.1))
+      (sub_nonpos.mpr hjbad.2)) (mul_nonpos_of_nonneg_of_nonpos N.d234.le
+      (sub_nonpos.mpr hjbad.1))
   let U := (-S*N.h0*e+(NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t-N.s)*W)/(N.t-p)
   have hU : C ≤ U := hm.2.2.2.2.2.2.trans (min_le_left _ _)
-  have hdiff : z 0-z 2-saturationLimit20On01 N v e = (U-C)*v*(S-N.D234) := by
+  have hdiff : z vg 0-z vg 2-saturationLimit20On01 N vg e = (U-C)*vg*(S-N.D234) := by
     norm_num [z,saturationLimit20On01,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,
       Matrix.cons_val,NF29.S_sp,S,U,W,r,d,K,p,htie]
     ring
-  have hc20 : saturationLimit20On01 N v e ≤ z 0-z 2 := sub_nonneg.mp
-    (hdiff.symm ▸ mul_nonneg (mul_nonneg (sub_nonneg.mpr hU) hv) (sub_nonneg.mpr hT.le))
+  have hc20 : saturationLimit20On01 N vg e ≤ z vg 0-z vg 2 := sub_nonneg.mp
+    (hdiff.symm ▸ mul_nonneg (mul_nonneg (sub_nonneg.mpr hU) hg0) (sub_nonneg.mpr hT.le))
   have h1 := mul_nonpos_of_nonneg_of_nonpos hw.1 (hj ▸ hn)
   have h2 := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hw.2)
-    (hc20.trans (sub_nonpos.mpr hfail.1))
+    (hc20.trans (sub_nonpos.mpr hgbad.1))
   exact (not_lt_of_ge (add_nonpos h1 h2)) hpos
+
+/-- The joint gap can hand coverage to the upper-cap 20 gap
+before it loses strictness. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperOverlap (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (v : ℝ) (hv : 0 ≤ v) (hiv : (1-N.t)*v ≤ N.t)
+    (hfac : CellLe (s0x_fac29 N.facets) {2,3,6,7,8} {0,1,4,5}
+      (chamberCornerVector x ![0,-1,-v])) (hshape : SaturationLimitUpperOverlap N v) :
+    ChamberSaturationRayPoint N := by
+  obtain ⟨w,hw,h0,hE⟩ := hshape
+  exact h.saturationRayPoint_of_lowerLimit_tieUpperTwoRays N hc hs hf he h035 htie
+    v v hv hv hiv hiv hfac hfac ⟨w,hw,h0,hE.le⟩
 
 /-- Select the 01-cap endpoint by the sign of the coupling slope.
 The far endpoint lies outside the metric domain, so its gap may vanish
