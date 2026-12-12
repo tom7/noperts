@@ -11248,6 +11248,39 @@ theorem saturationLimit40On01_rate (N : NF29 x) (v e : ℝ)
   change _ = e*S*r*(v-(1-N.s))
   linear_combination -v*S*hU-e*v*(1-N.s)*hA
 
+open Chamber234Cert in
+/-- The cap-40 intercept on the double tie only uses the 0-side
+shape. Write it with the denominator cleared for the root test. -/
+theorem saturationLimit40On01_zero (N : NF29 x) (v : ℝ)
+    (hs : N.s < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    let S := N.s+N.t-1
+    let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/
+      (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (1-N.s)*saturationLimit40On01 N v 0 =
+      (1-N.s)*(S-D+S*d)-S*d*v*(N.b0+N.t*N.h0) := by
+  intro S D d
+  have hD : N.t*D = S*(1-N.b0-N.t*N.h0) := by
+    dsimp only [D,S,NF29.D035_sp,NF29.P0_sp] at htie ⊢
+    linear_combination (1-N.t)*htie
+  let U := (N.s-D)*d/(1-N.s)
+  have hU : (1-N.s)*U = (N.s-D)*d :=
+    mul_div_cancel₀ _ (sub_pos.mpr hs).ne'
+  have hz : saturationLimit40On01 N v 0 =
+      (D-S)*(-1+d*v)+S*(d-U*v) := by
+    have he := (saturation_double_tie_length_lines N 0 hs h035 htie).2
+    simp only [saturationLimit40On01]
+    rw [he]
+    norm_num [saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
+      NF29.S_sp,S,D,d,htie,U]
+    ring
+  rw [hz]
+  dsimp only [S] at hD ⊢
+  linear_combination d*v*hD-(N.s+N.t-1)*v*hU
+
 /-- The cap-40 gap strictly increases along every admissible
 coupling interval. Hence it can change sign at most once. -/
 theorem saturationLimit40On01_strictMono (N : NF29 x) (v : ℝ)
@@ -11328,6 +11361,57 @@ theorem saturationLimitUpperOverlap_of_cap40_crossing (N : NF29 x) (v : ℝ)
   change S*_ = _ at h
   rw [h]
   exact mul_pos (sub_pos.mpr hT) (sub_pos.mpr hcross)
+
+/-- With a positive cap-40 rate, it suffices that the joint gap
+is still positive when 40 ties. This test does not need the 40
+gap at the far coupling cap. -/
+theorem saturationLimitUpperOverlap_of_cap40_root (N : NF29 x) (v : ℝ)
+    (hs : N.s < 1) (hr : 0 < fourth0143UpperSlope N) (hv : 1-N.s ≤ N.s*v)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (hT : N.D234 < N.s+N.t-1)
+    (hg : let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let F := N.s*N.b0-N.t*N.a0
+      let E := F*d/(K+fourth0143UpperSlope N*F)
+      let A := (N.s+N.t-1)*fourth0143UpperSlope N*(v-(1-N.s))
+      let u := -(1-N.s)*saturationLimit40On01 N v 0/A
+      0 < E ∧ 0 < saturationLimitJointGap N v 0 ∧ 0 < saturationLimit20On01 N v E ∧
+        0 < saturationLimitJointGap N v u) : SaturationLimitUpperOverlap N v := by
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let K := N.t*(N.h0-1)+p
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+  let F := N.s*N.b0-N.t*N.a0
+  let E := F*d/(K+fourth0143UpperSlope N*F)
+  let A := (N.s+N.t-1)*fourth0143UpperSlope N*(v-(1-N.s))
+  let J := saturationLimitJointGap N v
+  let G := saturationLimit40On01 N v
+  let u := -(1-N.s)*G 0/A
+  obtain ⟨hE,hJ,h20,hu⟩ := hg
+  change 0 < E at hE
+  change 0 < J u at hu
+  have hmono := saturationLimit40On01_strictMono N v hs hr hv h035 htie
+  have hA : 0 < A := by
+    have h : (1-N.s)*(G 1-G 0) = A := by
+      simpa only [G,A,one_mul] using saturationLimit40On01_rate N v 1 hs h035 htie
+    exact h ▸ mul_pos (sub_pos.mpr hs) (sub_pos.mpr (hmono zero_lt_one))
+  have huA : u*A = -(1-N.s)*G 0 := div_mul_cancel₀ _ hA.ne'
+  have hGE : (1-N.s)*(G E-G 0) = E*A := by
+    simpa only [G,A,mul_assoc] using saturationLimit40On01_rate N v E hs h035 htie
+  have hJaff : E*(J u-J 0) = u*(J E-J 0) := by
+    dsimp only [J,saturationLimitJointGap]
+    ring
+  have hdet : (1-N.s)*(J 0*G E-G 0*J E) = E*A*J u := by
+    linear_combination J 0*hGE-A*hJaff-(J E-J 0)*huA
+  apply saturationLimitUpperOverlap_of_cap40_crossing N v htie hT
+  refine ⟨hJ,h20,?_⟩
+  apply sub_pos.mp
+  apply pos_of_mul_pos_right _ (sub_nonneg.mpr hs.le)
+  change 0 < (1-N.s)*(J 0*G E-G 0*J E)
+  rw [hdet]
+  exact mul_pos (mul_pos hE hA) hu
 
 /-- Two admissible limiting rays may share the two comparisons.
 The far coupling cap is outside the actual metric domain. -/
