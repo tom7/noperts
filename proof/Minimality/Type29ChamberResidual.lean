@@ -1031,16 +1031,24 @@ private theorem rupert_or_chamber29Remaining (N : NF29 x)
       Gen.lexAny_isRupert _ N.sigma.inj (lexAny_of_chamberFourth0143 N.sigma (sigma_OB hOB) hc)
 
 /-- Every unresolved K1 instance has a canonical K1a representative. -/
-theorem type29_rupert_or_remaining (N : NF29 x) (hk : K1_29 N)
+theorem type29_rupert_or_canonical (N : NF29 x) (hk : K1_29 N)
     (hZ : ¬ Z29 x) (hOB : OB6 x) :
     IsRupert (univ.image x) ∨
-      ∃ (y : Fin 7 → ℝ³) (M : NF29 y), univ.image y = univ.image x ∧ Chamber29Remaining M := by
+      ∃ (y : Fin 7 → ℝ³) (M : NF29 y), univ.image y = univ.image x ∧ Chamber29Remaining M ∧
+        (y = x ∨ y = x ∘ sigma29) := by
   rcases hk with hk | ⟨ha, hb, hv⟩
-  · exact (rupert_or_chamber29Remaining N hk hZ hOB).imp id (fun h => ⟨x, N, rfl, h⟩)
+  · exact (rupert_or_chamber29Remaining N hk hZ hOB).imp id (fun h => ⟨x, N, rfl, h, Or.inl rfl⟩)
   have hk' : N.sigma.a2 < 0 ∧ 0 < N.sigma.b0 ∧ N.sigma.V < 0 :=
     ⟨hb, ha, (sigma_V N).symm ▸ neg_neg_of_pos hv⟩
   exact (rupert_or_chamber29Remaining N.sigma hk' (sigma_not_Z hZ) (sigma_OB hOB)).imp
-    (fun h => image_sigma29 x ▸ h) (fun h => ⟨x ∘ sigma29, N.sigma, image_sigma29 x, h⟩)
+    (fun h => image_sigma29 x ▸ h) (fun h => ⟨x ∘ sigma29, N.sigma, image_sigma29 x, h, Or.inr rfl⟩)
+
+theorem type29_rupert_or_remaining (N : NF29 x) (hk : K1_29 N)
+    (hZ : ¬ Z29 x) (hOB : OB6 x) :
+    IsRupert (univ.image x) ∨
+      ∃ (y : Fin 7 → ℝ³) (M : NF29 y), univ.image y = univ.image x ∧ Chamber29Remaining M :=
+  (type29_rupert_or_canonical N hk hZ hOB).imp id
+    (fun ⟨y,M,hy,hch,_⟩ => ⟨y,M,hy,hch⟩)
 
 /-- The two weak alternating depth orders of a cyclic quartet. -/
 def FifthAlternates (z : ZMod 5 → ℝ) (i : Fin 5) (flip : Bool) : Prop :=

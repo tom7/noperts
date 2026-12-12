@@ -222,14 +222,25 @@ theorem isRupert_of_capSandwichFree29 (N : NF29 x) (ho : OB6 x)
     rw [← Finset.image_insert,Finset.insert_erase (mem_univ _)]
   exact hi ▸ hfull.isRupert hnv
 
+/-- The canonical Type 29 hole after the cap-sandwich test. -/
+def CapSandwichHole29 (N : NF29 x) : Prop :=
+  Hole29Remaining N ∧ ¬ CapSandwichClosedFree29 x
+
 theorem type29_cap_or_remaining (N : NF29 x) (hk : K1_29 N)
     (hZ : ¬ Z29 x) (hOB : OB6 x) :
     IsRupert (univ.image x) ∨
-      ∃ (y : Fin 7 → ℝ³) (M : NF29 y), univ.image y = univ.image x ∧ Chamber29Remaining M := by
+      ∃ (y : Fin 7 → ℝ³) (M : NF29 y), univ.image y = univ.image x ∧ Chamber29Remaining M ∧
+        ¬ CapSandwichClosedFree29 y := by
   by_cases hc : CapSandwichClosedFree29 x
   · exact Or.inl (isRupert_of_capSandwichFree29 N hOB (capSandwichClosedFree29_iff.mp hc))
   by_cases hc' : CapSandwichClosedFree29 (x ∘ sigma29)
   · exact Or.inl (image_sigma29 x ▸ isRupert_of_capSandwichFree29 N.sigma (show OB6 (x ∘ sigma29) from ⟨hOB.2.1,hOB.1,(real_inner_comm _ _).le.trans hOB.2.2⟩) (capSandwichClosedFree29_iff.mp hc'))
-  exact type29_rupert_or_remaining N hk hZ hOB
+  refine (type29_rupert_or_canonical N hk hZ hOB).imp id ?_
+  rintro ⟨y,M,hy,hch,he⟩
+  rcases he with he | he
+  · subst y
+    exact ⟨x,M,hy,hch,hc⟩
+  · subst y
+    exact ⟨x ∘ sigma29,M,hy,hch,hc'⟩
 
 end Minimality.H29
