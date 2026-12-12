@@ -10999,6 +10999,147 @@ theorem saturationLimitJoint_far_scaled (N : NF29 x) (v : ℝ)
   linear_combination N.t*S*(T*N.h0-S*N.h2)*v*hE+
     (-Q-Q*(-d+r*E)*v)*hM + S*M*v*hW + S*d*v*hcoeff
 
+/-- The correction in the scaled far numerator is negative.
+The 2-side height term alone dominates the positive 0-side term. -/
+theorem saturationLimitJoint_far_correction_neg (N : NF29 x)
+    (hb : 0 < N.b0) (hh : 1 < N.h2) (hs : N.s < 1)
+    (hT : N.D234 < N.s+N.t-1)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t) :
+    let S := N.s+N.t-1
+    let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    N.b0*N.D234*(1-N.s)+S*(K*N.b2-N.t*N.b0*N.h2) < 0 := by
+  intro S K
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have h1 : 0 < 1-N.s := sub_pos.mpr hs
+  have ht : 1-N.s < N.t := by linarith only [N.hst]
+  have hhT : N.D234*(1-N.s) < S*(N.t*N.h2) :=
+    (mul_lt_mul_of_pos_right hT h1).trans
+      (mul_lt_mul_of_pos_left (ht.trans (by simpa using mul_lt_mul_of_pos_left hh N.ht)) hS)
+  calc
+    _ = N.b0*(N.D234*(1-N.s)-S*(N.t*N.h2))+S*(K*N.b2) := by ring
+    _ < 0 := add_neg (mul_neg_of_pos_of_neg hb (sub_neg.mpr hhT))
+      (mul_neg_of_pos_of_neg hS (mul_neg_of_pos_of_neg hK N.hb2))
+
+/-- At the far coupling cap, the joint gap strictly decreases
+with the limiting-ray parameter. -/
+theorem saturationLimitJoint_far_strictAnti (N : NF29 x)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (hb : 0 < N.b0) (hh : 1 < N.h2) (hs : N.s < 1) (hT : N.D234 < N.s+N.t-1)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hd : 0 < (1-N.t)*(-N.a0)-N.s*N.b0)
+    (hr : 0 < fourth0143UpperSlope N) :
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let K := N.t*(N.h0-1)+p
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+    let F := N.s*N.b0-N.t*N.a0
+    let E := F*d/(K+fourth0143UpperSlope N*F)
+    StrictAnti (fun v => saturationLimitJointGap N v E) := by
+  intro p K d F E a b hab
+  let S := N.s+N.t-1
+  let T := N.D234
+  let Q := K+fourth0143UpperSlope N*F
+  let B := N.b0*T*(1-N.s)+S*(K*N.b2-N.t*N.b0*N.h2)
+  have hF : 0 < F := sub_pos.mpr
+    ((mul_neg_of_pos_of_neg N.ht N.ha0).trans (mul_pos N.hs hb))
+  have hQ : 0 < Q := add_pos hK (mul_pos hr hF)
+  have hB : B < 0 := saturationLimitJoint_far_correction_neg N hb hh hs hT hK
+  have hd' : 0 < d := div_pos hd hK
+  have ha := saturationLimitJoint_far_scaled N a htie hQ
+  have hb' := saturationLimitJoint_far_scaled N b htie hQ
+  have hid : N.t*Q*(saturationLimitJointGap N a E-saturationLimitJointGap N b E) =
+      S*d*(a-b)*B := by
+    linear_combination ha-hb'
+  have hpos := mul_pos_of_neg_of_neg
+    (mul_neg_of_pos_of_neg (mul_pos (sub_pos.mpr N.hst) hd') (sub_neg.mpr hab)) hB
+  apply sub_pos.mp
+  exact pos_of_mul_pos_right (hid.symm ▸ hpos) (mul_pos N.ht hQ).le
+
+/-- Among the feasible limiting rays, the first one passes the
+far joint test whenever any of them does. -/
+theorem saturationLimitJoint_far_first_iff (N : NF29 x)
+    (ht : N.t < 1) (hs : N.s < 1)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (hb : 0 < N.b0) (hh : 1 < N.h2) (hT : N.D234 < N.s+N.t-1)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hd : 0 < (1-N.t)*(-N.a0)-N.s*N.b0)
+    (hr : 0 < fourth0143UpperSlope N) :
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let K := N.t*(N.h0-1)+p
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+    let F := N.s*N.b0-N.t*N.a0
+    let E := F*d/(K+fourth0143UpperSlope N*F)
+    let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+    (∃ v, 1-N.s ≤ N.s*v ∧ (1-N.t)*v ≤ N.t ∧ N.D234 ≤ H*v ∧
+      0 ≤ saturationLimitJointGap N v E) ↔
+      0 ≤ saturationLimitJointGap N (saturationLowerLimitMin N) E := by
+  intro p K d F E H
+  have ⟨hv,h1,h2,h3⟩ := saturationLowerLimitMin_bounds N ht hs
+  have hH : 0 < H := pos_of_mul_pos_left (N.d234.trans_le h3) hv
+  have hn := saturationLimitJoint_far_strictAnti N htie hb hh hs hT hK hd hr
+  change StrictAnti (fun v => saturationLimitJointGap N v E) at hn
+  constructor
+  · rintro ⟨v,ha,_,hc,hg⟩
+    have hvmin : saturationLowerLimitMin N ≤ v := by
+      unfold saturationLowerLimitMin
+      exact max_le ((div_le_iff₀ N.hs).2 (by simpa [mul_comm] using ha))
+        ((div_le_iff₀ hH).2 (by simpa [mul_comm] using hc))
+    exact hg.trans (hn.antitone hvmin)
+  · intro hg
+    exact ⟨saturationLowerLimitMin N,h1,h2,h3,hg⟩
+
+/-- The best-ray numerator can be checked with two polynomial
+comparisons, one for each facing threshold. -/
+theorem saturationLimitJoint_far_facing_rows (N : NF29 x)
+    (ht : N.t < 1) (hs : N.s < 1)
+    (hb : 0 < N.b0) (hh : 1 < N.h2) (hT : N.D234 < N.s+N.t-1)
+    (hK : 0 < N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)
+    (hX : 0 ≤ (1-N.t)*(-N.a0)-N.s*N.b0) :
+    let S := N.s+N.t-1
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let K := N.t*(N.h0-1)+p
+    let X := (1-N.t)*(-N.a0)-N.s*N.b0
+    let d := X/K
+    let F := N.s*N.b0-N.t*N.a0
+    let Q := K+fourth0143UpperSlope N*F
+    let T := N.D234
+    let M := T*(N.t*N.h0+N.b0)-S*(N.t*N.h2+N.b2)
+    let B := N.b0*T*(1-N.s)+S*(K*N.b2-N.t*N.b0*N.h2)
+    let H := (1-N.t)*(1-N.a2-N.h2)-N.s*N.b2
+    0 ≤ Q*M+d*saturationLowerLimitMin N*B ↔
+      0 ≤ N.s*K*Q*M+X*(1-N.s)*B ∧ 0 ≤ H*K*Q*M+X*T*B := by
+  intro S p K X d F Q T M B H
+  have ⟨hv,_,_,hface⟩ := saturationLowerLimitMin_bounds N ht hs
+  have hH : 0 < H := pos_of_mul_pos_left (N.d234.trans_le hface) hv
+  have hB : B < 0 := saturationLimitJoint_far_correction_neg N hb hh hs hT hK
+  have hd : 0 ≤ d := div_nonneg hX hK.le
+  let g (v : ℝ) := Q*M+d*v*B
+  have hg : Antitone g := by
+    intro a b hab
+    exact add_le_add (le_refl _)
+      (mul_le_mul_of_nonpos_right (mul_le_mul_of_nonneg_left hab hd) hB.le)
+  have clear (a b : ℝ) (hb : 0 < b) :
+      0 ≤ g (a/b) ↔ 0 ≤ b*K*Q*M+X*a*B := by
+    have h1 : d*K = X := div_mul_cancel₀ _ hK.ne'
+    have h2 : (a/b)*b = a := div_mul_cancel₀ _ hb.ne'
+    have hexp : (b*K)*g (a/b) = b*K*Q*M+X*a*B := by
+      dsimp only [g]
+      linear_combination B*((a/b)*b)*h1+B*X*h2
+    rw [←hexp]
+    exact ⟨fun h => mul_nonneg (mul_pos hb hK).le h,
+      fun h => nonneg_of_mul_nonneg_right h (mul_pos hb hK)⟩
+  change 0 ≤ g (saturationLowerLimitMin N) ↔ _
+  change 0 ≤ g (max ((1-N.s)/N.s) (T/H)) ↔ _
+  rw [←clear (1-N.s) N.s N.hs,←clear T H hH]
+  constructor
+  · intro h
+    exact ⟨h.trans (hg (le_max_left _ _)),h.trans (hg (le_max_right _ _))⟩
+  · rintro ⟨ha,hb⟩
+    rcases le_total ((1-N.s)/N.s) (T/H) with h | h
+    · rw [max_eq_right h]
+      exact hb
+    · rw [max_eq_left h]
+      exact ha
+
 /-- A nonpositive 124 coefficient proves the shared zero-end
 test on the double tie. -/
 theorem saturationLimitJoint_zero_of_124_nonpos (N : NF29 x)
@@ -11721,7 +11862,8 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperOverlap (N :
     v v hv hv hiv hiv hfac hfac ⟨w,hw,h0,hE.le⟩
 
 /-- The first limiting ray covers the double tie when the
-scaled far numerator is nonnegative and its near gap is positive. -/
+scaled far numerator is nonnegative. The negative correction
+forces the near gap to be positive. -/
 theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieFarNumerator (N : NF29 x)
     (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
     (hf : Fourth0143LowerFacings N)
@@ -11730,9 +11872,6 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieFarNumerator (N :
     (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
       (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
     (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
-    (hzero : let S := N.s+N.t-1
-      0 < S*(NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t-S)+
-        N.D234*(S-NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t))
     (hfar : let S := N.s+N.t-1
       let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
       let K := N.t*(N.h0-1)+p
@@ -11748,7 +11887,6 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieFarNumerator (N :
   obtain ⟨hv,hlo,hhi,h234⟩ := saturationLowerLimitMin_bounds N hc.1 hs
   have hfac := h.saturationLowerLimit_facings N hc hs v hlo hhi h234
   obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
-  have hJ := saturationLimitJointGap_pos_at_zero N h.1.2.1 (hh2.trans hh20) v hv hhi hzero
   let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
   let K := N.t*(N.h0-1)+p
   let F := N.s*N.b0-N.t*N.a0
@@ -11763,6 +11901,21 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieFarNumerator (N :
   have hr := (h.lowP0_lowerSlope_view N hc hs hp hf).1.trans
     (fourth0143_lowerSlope_lt_upperSlope N hf)
   have hQ : 0 < Q := add_pos hK (mul_pos hr hF)
+  let S := N.s+N.t-1
+  let T := N.D234
+  let M := T*(N.t*N.h0+N.b0)-S*(N.t*N.h2+N.b2)
+  let B := N.b0*T*(1-N.s)+S*(K*N.b2-N.t*N.b0*N.h2)
+  have hT : T < S := (h.double_negative_shape_bounds N hc).2.2.2.2.1.trans_eq htie
+  have hB : B < 0 := saturationLimitJoint_far_correction_neg N h.1.2.1 hh2 hs hT hK
+  have hm := h.saturationCovector_metric_domain N hc hs hp hf he
+  have hd : 0 < d := (mul_nonneg hr.le hm.1).trans_lt hm.2.2.2.1
+  have hv' : 0 < v := pos_of_mul_pos_right ((sub_pos.mpr hs).trans_le hlo) N.hs.le
+  have hneg : d*v*B < 0 := mul_neg_of_pos_of_neg (mul_pos hd hv') hB
+  change 0 ≤ Q*M+d*v*B at hfar
+  have hM : 0 < M := pos_of_mul_pos_right (by linarith only [hfar,hneg]) hQ.le
+  have hzero := saturationLimitJoint_zero_shape_identity N htie
+  have hJ := saturationLimitJointGap_pos_at_zero N h.1.2.1 (hh2.trans hh20) v hv hhi
+    (pos_of_mul_pos_right (hzero.symm ▸ mul_pos (sub_pos.mpr N.hst) hM) N.ht.le)
   have hJe : 0 ≤ saturationLimitJointGap N v E := by
     apply nonneg_of_mul_nonneg_right _ (mul_pos N.ht hQ)
     have hh := saturationLimitJoint_far_scaled N v htie hQ
