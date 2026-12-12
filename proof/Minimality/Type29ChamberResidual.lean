@@ -12228,6 +12228,229 @@ theorem chamberTriangle015Cell_of_012035 (N : NF29 x)
   obtain ⟨e,he⟩ := hview.exists
   exact ⟨q+e • tilt,he⟩
 
+/-- A negative chart denominator puts the 012/035 ray on the
+down-facing side of each of the three facets through vertex 6. -/
+theorem saturation012035Ray_base_down (N : NF29 x) (hs : N.s < 1)
+    (hr : 0 < fourth0143UpperSlope N) (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
+    (hZ : saturation012035Slope N < 0) :
+    ∀ i ∈ ({5,7,8} : Finset (Fin 9)),
+      ⟪(s0x_fac29 N.facets).N i,chamberCornerVector x (saturation012035Ray N)⟫ < 0 := by
+  let r := fourth0143UpperSlope N
+  let Z := saturation012035Slope N
+  let u := (N.D02-N.P4)/Z
+  have hP5 : 0 < N.P5 := by dsimp only [NF29.P5]; linarith only [N.hF4]
+  have h1 : 0 < N.t*N.P4-(1-N.s)*N.P5 := by
+    have ht : 1-N.s < N.t := by linarith only [N.hst]
+    exact sub_pos.mpr ((mul_lt_mul_of_pos_right ht hP5).trans
+      (mul_lt_mul_of_pos_left hP N.ht))
+  have h2 : 0 < N.s*N.P5+N.t*N.P4-N.D02 := by
+    have hsum : N.P5 < (N.s+N.t)*N.P5 := by
+      simpa using mul_lt_mul_of_pos_right N.hst hP5
+    have hsum' : (N.s+N.t)*N.P5 ≤ N.s*N.P5+N.t*N.P4 := by
+      rw [add_mul]
+      exact add_le_add (le_refl _) (mul_le_mul_of_nonneg_left hP.le N.ht.le)
+    exact sub_pos.mpr (hD.trans (hsum.trans_le hsum'))
+  have hgap : 0 < Z-r*(N.D02-N.P4) := by
+    calc
+      _ = (N.t*N.P4-(1-N.s)*N.P5)+r*(N.s*N.P5+N.t*N.P4-N.D02) := by
+        dsimp only [Z,saturation012035Slope,r]
+        ring
+      _ > 0 := add_pos h1 (mul_pos hr h2)
+  have hu : 0 < u := div_pos_of_neg_of_neg (sub_neg.mpr (hD.trans hP)) hZ
+  have huZ : u*Z = N.D02-N.P4 := div_mul_cancel₀ _ hZ.ne
+  have hq2 : 0 < r*u-1 := by
+    apply pos_of_mul_pos_left _ (neg_nonneg.mpr hZ.le)
+    have he : (r*u-1)*(-Z) = Z-r*(N.D02-N.P4) := by linear_combination -r*huZ
+    rwa [he]
+  let F := s0x_fac29 N.facets
+  have hzero (i : Fin 9) (j : Fin 7) (hj : j ∈ s0x_S29 i) (h6 : 6 ∈ s0x_S29 i) :
+      ⟪F.N i,x j-x 6⟫ = 0 := by rw [← F.hN i,F.zero i j hj,F.zero i 6 h6,sub_self]
+  have hneg (i : Fin 9) (j : Fin 7) (hj : j ∉ s0x_S29 i) (h6 : 6 ∈ s0x_S29 i) :
+      ⟪F.N i,x j-x 6⟫ < 0 := by
+    rw [← F.hN i,F.zero i 6 h6,sub_zero]
+    exact F.neg i j hj
+  intro i hi
+  change ⟪F.N i,chamberCornerVector x ![1,u,r*u-1]⟫ < 0
+  norm_num [chamberCornerVector,Matrix.cons_val,inner_add_right,real_inner_smul_right]
+  simp only [Finset.mem_insert,Finset.mem_singleton] at hi
+  rcases hi with rfl | rfl | rfl
+  · rw [hzero 5 4 (by decide) (by decide),hzero 5 5 (by decide) (by decide)]
+    simpa only [mul_zero,add_zero] using hneg 5 3 (by decide) (by decide)
+  · rw [hzero 7 3 (by decide) (by decide),hzero 7 4 (by decide) (by decide)]
+    simpa only [mul_zero,zero_add] using mul_neg_of_pos_of_neg hq2 (hneg 7 5 (by decide) (by decide))
+  · rw [hzero 8 3 (by decide) (by decide),hzero 8 5 (by decide) (by decide)]
+    simpa only [mul_zero,zero_add,add_zero] using mul_neg_of_pos_of_neg hu (hneg 8 4 (by decide) (by decide))
+
+/-- The remaining four facings are affine in the second ray
+coordinate on the 035 plane. The two coefficients are the
+horizontal components of the in-plane ray through the origin. -/
+theorem saturation012035_triangle_facing_values (N : NF29 x) (u r : ℝ) :
+    let Q := N.s*r-(1-N.s)
+    let A := (1-N.t)*r-N.t
+    let H := 1-N.a2-N.h2
+    let F := s0x_fac29 N.facets
+    let q := chamberCornerVector x ![1,u,r*u-1]
+    ⟪F.N 1,q⟫ = (N.a0+N.h0*Q*u)*N.D^2 ∧
+    ⟪F.N 2,q⟫ = (N.DG5+(N.dG4*Q-N.dG*A)*u)*N.D^2 ∧
+    ⟪F.N 4,q⟫ = (N.h2+N.b2-N.h2*A*u)*N.D^2 ∧
+    ⟪F.N 6,q⟫ = (H-N.b2+(N.b2*Q-H*A)*u)*N.D^2 := by
+  intro Q A H F q
+  refine ⟨?_,?_,?_,?_⟩
+  all_goals
+    norm_num [q,chamberCornerVector,Matrix.cons_val,inner_add_right,real_inner_smul_right]
+    simp only [← F.hN]
+    dsimp only [F,s0x_fac29,NF29.facets,Matrix.cons_val,Fin.isValue,Fin.zero_eta,Fin.reduceFinMk,
+      NF29.f015,NF29.f023,NF29.f124,NF29.f234,Face16.ofPoly,
+      Q,A,H,NF29.DG5,NF29.D02,NF29.dG,NF29.dG4]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+
+/-- After the chart sign is fixed, the triangle test only needs
+the four facings that depend on the remaining shape geometry. -/
+theorem chamberTriangle015Cell_of_012035_negative_chart (N : NF29 x)
+    (hs : N.s < 1) (hr : 0 < fourth0143UpperSlope N) (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
+    (hZ : saturation012035Slope N < 0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (hcell : CellAt (s0x_fac29 N.facets) {1} {2,4,6}
+      (chamberCornerVector x (saturation012035Ray N))) : ChamberTriangle015Cell N := by
+  apply chamberTriangle015Cell_of_012035 N h035 hZ.ne
+  refine ⟨hcell.1,fun i hi => ?_⟩
+  have hsplit : i ∈ ({2,4,6} : Finset (Fin 9)) ∨ i ∈ ({5,7,8} : Finset (Fin 9)) := by
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hi ⊢
+    tauto
+  exact hsplit.elim (hcell.2 i) (saturation012035Ray_base_down N hs hr hD hP hZ i)
+
+/-- Four scalar comparisons suffice for the 015 triangular
+silhouette on the negative side of the chart. -/
+theorem chamberTriangle015Cell_of_012035_shape (N : NF29 x)
+    (hs : N.s < 1) (hr : 0 < fourth0143UpperSlope N) (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
+    (hZ : saturation012035Slope N < 0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (hshape : let r := fourth0143UpperSlope N
+      let u := (N.D02-N.P4)/saturation012035Slope N
+      let Q := N.s*r-(1-N.s)
+      let A := (1-N.t)*r-N.t
+      let H := 1-N.a2-N.h2
+      0 < N.a0+N.h0*Q*u ∧
+        N.DG5+(N.dG4*Q-N.dG*A)*u < 0 ∧
+        N.h2+N.b2-N.h2*A*u < 0 ∧ H-N.b2+(N.b2*Q-H*A)*u < 0) :
+    ChamberTriangle015Cell N := by
+  let r := fourth0143UpperSlope N
+  let u := (N.D02-N.P4)/saturation012035Slope N
+  obtain ⟨h1,h2,h4,h6⟩ := saturation012035_triangle_facing_values N u r
+  obtain ⟨hh1,hh2,hh4,hh6⟩ := hshape
+  have hsq : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  apply chamberTriangle015Cell_of_012035_negative_chart N hs hr hD hP hZ h035
+  change CellAt (s0x_fac29 N.facets) {1} {2,4,6} (chamberCornerVector x ![1,u,r*u-1])
+  constructor <;> intro i hi
+  · rw [Finset.mem_singleton.mp hi,h1]
+    exact mul_pos hh1 hsq
+  · simp only [Finset.mem_insert,Finset.mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl
+    · rw [h2]
+      exact mul_neg_of_neg_of_pos hh2 hsq
+    · rw [h4]
+      exact mul_neg_of_neg_of_pos hh4 hsq
+    · rw [h6]
+      exact mul_neg_of_neg_of_pos hh6 hsq
+
+/-- On the negative chart the 012 tie forces the required
+015, 124, and 234 signs. The oriented 023/035 edge
+forces the last sign through E35. -/
+theorem chamberTriangle015Cell_of_012035_negative_chart_cover (N : NF29 x)
+    (hs : N.s < 1) (hr : 0 < fourth0143UpperSlope N) (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
+    (hdel0 : 0 < N.del0) (hdel2 : 0 < N.del2)
+    (hZ : saturation012035Slope N < 0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    ChamberTriangle015Cell N := by
+  let r := fourth0143UpperSlope N
+  let Z := saturation012035Slope N
+  let u := (N.D02-N.P4)/Z
+  let Q := N.s*r-(1-N.s)
+  let A := (1-N.t)*r-N.t
+  let H := 1-N.a2-N.h2
+  have hu : 0 < u := div_pos_of_neg_of_neg (sub_neg.mpr (hD.trans hP)) hZ
+  have hP5 : 0 < N.P5 := by dsimp only [NF29.P5]; linarith only [N.hF4]
+  have hP4 : 0 < N.P4 := hP5.trans hP
+  have hAQ : A < Q := by
+    have h := mul_pos (sub_pos.mpr N.hst) (add_pos zero_lt_one hr)
+    dsimp only [A,Q]
+    nlinarith only [h]
+  have hZA : Z = Q*N.P5-A*N.P4 := by
+    dsimp only [Z,saturation012035Slope,Q,A,r]
+    ring
+  have hA : 0 < A := by
+    by_contra! ha
+    have hle : A*N.P4 ≤ Q*N.P5 := by
+      calc
+        _ ≤ A*N.P5 := mul_le_mul_of_nonpos_left hP.le ha
+        _ ≤ _ := mul_le_mul_of_nonneg_right hAQ.le hP5.le
+    change Z < 0 at hZ
+    linarith only [hZA,hle,hZ]
+  have huZ : u*Z = N.D02-N.P4 := div_mul_cancel₀ _ hZ.ne
+  have haux : 0 < Q*N.P5-A*N.D02 := sub_pos.mpr
+    ((mul_lt_mul_of_pos_left hD hA).trans (mul_lt_mul_of_pos_right hAQ hP5))
+  have hAu : 1 < A*u := by
+    apply lt_of_sub_pos
+    apply pos_of_mul_pos_left _ (neg_nonneg.mpr hZ.le)
+    have he : (A*u-1)*(-Z) = Q*N.P5-A*N.D02 := by linear_combination -A*huZ+hZA
+    rwa [he]
+  have hQu : A*u < Q*u := mul_lt_mul_of_pos_right hAQ hu
+  have h0 : 0 < N.a0+N.h0 := by
+    have hdel : 0 < 1-N.b0 := by
+      have he : N.t*N.del0 = (N.s+N.t-1)*(1-N.b0) := by
+        dsimp only [NF29.P0_sp] at htie
+        dsimp only [NF29.del0]
+        linear_combination htie
+      exact pos_of_mul_pos_right (he ▸ mul_pos N.ht hdel0) (sub_pos.mpr N.hst).le
+    have he : N.t*(N.a0+N.h0) = (1-N.s)*(1-N.b0) := by
+      dsimp only [NF29.P0_sp] at htie
+      linear_combination -htie
+    exact pos_of_mul_pos_right (he.symm ▸ mul_pos (sub_pos.mpr hs) hdel) N.ht.le
+  have h023' : N.DG5+(N.dG4*Q-N.dG*A)*u < 0 := by
+    have hdet : N.D02 > 0 := N.hDD
+    have he : Z*(N.DG5+(N.dG4*Q-N.dG*A)*u) =
+        N.D02*(Q*(N.h0-N.h2+N.b0-N.b2)-A*(N.a2-N.a0)) := by
+      calc
+        _ = (Q*N.P5-A*N.P4)*N.DG5+(N.dG4*Q-N.dG*A)*(N.D02-N.P4) := by
+          linear_combination N.DG5*hZA+(N.dG4*Q-N.dG*A)*huZ
+        _ = _ := by
+          dsimp only [NF29.DG5,NF29.D02,NF29.dG,NF29.dG4,NF29.P4,NF29.P5]
+          ring
+    have hdir : N.a0*A+(N.b0+N.h0-1)*Q = 0 := by
+      dsimp only [A,Q,r,NF29.D035_sp] at h035 ⊢
+      linear_combination -h035
+    have hrow : A*(N.a2-N.a0) < Q*(N.h0-N.h2+N.b0-N.b2) := by
+      apply lt_of_sub_pos
+      apply pos_of_mul_pos_right _ (neg_nonneg.mpr N.ha0.le)
+      have hE : (-N.a0)*(Q*(N.h0-N.h2+N.b0-N.b2)-A*(N.a2-N.a0)) = -Q*N.E35 := by
+        dsimp only [NF29.E35]
+        linear_combination (N.a2-N.a0)*hdir
+      rw [hE,neg_mul]
+      exact neg_pos.mpr (mul_neg_of_pos_of_neg (hA.trans hAQ) N.hE35)
+    have hpos := mul_pos hdet (sub_pos.mpr hrow)
+    apply neg_of_mul_pos_left _ hZ.le
+    change 0 < (N.DG5+(N.dG4*Q-N.dG*A)*u)*Z
+    rwa [mul_comm,he]
+  apply chamberTriangle015Cell_of_012035_shape N hs hr hD hP hZ h035
+  change 0 < N.a0+N.h0*Q*u ∧ _ ∧ N.h2+N.b2-N.h2*A*u < 0 ∧
+    H-N.b2+(N.b2*Q-H*A)*u < 0
+  refine ⟨?_,h023',?_,?_⟩
+  · nlinarith only [h0,mul_pos N.hh0 (sub_pos.mpr (hAu.trans hQu))]
+  · nlinarith only [N.hb2,mul_pos N.hh2 (sub_pos.mpr hAu)]
+  · have hd : 0 < H-N.b2 := by
+      dsimp only [H,NF29.del2] at hdel2 ⊢
+      linarith only [hdel2]
+    calc
+      _ = -(H-N.b2)*(A*u-1)+N.b2*(Q*u-A*u) := by ring
+      _ < 0 := add_neg (mul_neg_of_neg_of_pos (neg_neg_of_pos hd) (sub_pos.mpr hAu))
+        (mul_neg_of_neg_of_pos N.hb2 (sub_pos.mpr hQu))
+
 theorem isRupert_of_chamberTriangle015Cell (N : NF29 x) (h : ChamberTriangle015Cell N) :
     IsRupert (univ.image x) := by
   obtain ⟨q,hq⟩ := h
