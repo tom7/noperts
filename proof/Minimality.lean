@@ -49,6 +49,7 @@ public import Minimality.OpenTwentyOne
 public import Minimality.OpenTwentyTwo
 public import Minimality.OpenTwentyThree
 public import Minimality.OpenTwentyFour
+public import Minimality.OpenTwentyFive
 public import Minimality.Type29ChamberResidual
 public import Minimality.Type29SaturationThreePiece
 public import Minimality.Type29CornerOrtho
@@ -410,7 +411,7 @@ point inside the hull of the others (`isRupert_of_mem_convexHull_erase`), faces 
 vertices (Theorem A, `facet_card_le_four_of_isNopert`), and that a 2-dimensional extreme face is
 a facet (`Minimality.exists_facet_of_isExtreme`, `Minimality/FaceBridge.lean`), and the
 classification into the 29 types (`Minimality.exists_sevenType`, `Minimality/Classify.lean`: a
-sign-vector certificate checked in the kernel). Not formalized (`sorry`): type 24 inside `Minimality.T24.Hole24`, reduced by `Minimality.OpenTwentyFour.not_hole24_of_open24` to the single open statement `type24_open` (seven named pieces: `OffBandT2Residual7`, `TailFacetTieW63Open`, `TailResidueRCoreOpen`, `TailQ45CoreOpen`, `R0Wedge`, `TailDclsZeroCornerCoreOpen`, `HeadSelfOpen2`; see `Minimality/OpenTwentyFour.lean`)
+sign-vector certificate checked in the kernel). Not formalized (`sorry`): type 24 inside `Minimality.T24.Hole24`, reduced by `Minimality.OpenTwentyFive.not_hole24_of_open25` to the single open statement `type24_open` (seven named pieces: `OffBandT2Residual8`, `TailFacetTieW63Open`, `TailResidueRCoreOpen`, `TailQ45CoreOpen`, `R0Wedge`, `TailDclsZeroCornerCoreOpen`, `HeadSelfOpen2`; see `Minimality/OpenTwentyFive.lean`)
 (`HoleLeaf`: inside `C̄` with no facet cell, face-chord view, lex cell, split cell, no Edge-Plane view `Gen.EdgePlaneAny`, and `¬ BoxApplies`; together with the proved-lemma flags `Hole24Lemmas`, `Resid24` and the region tag `Region24`, i.e. `Q45Special'` or the twelve `R1` pieces; the box exclusion (box-lemma exclusion, covers the plate rule and every glob rule; BoxLemma.lean); outside `C̄` is closed by `isRupert_type24_outside_Cbar'` (window triangle or Lemma CV; no Σ_B)
 and `Q45-Half` off `Q45Special` by `isRupert_q45_half`, while off-`OB1` outside `mpppz`/`mpppp`/`mpppm` is closed by
 `Minimality.T24.rupert_or_resid24`, `Minimality/Type24SAT/K24`); and type 29 inside `Minimality.H29.Hole29` (split by
@@ -697,15 +698,15 @@ theorem byThm5Faces {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   · push Not at hex
     exact rest (fun f hf => by simpa [Set.not_nonempty_iff_eq_empty] using hex f hf)
 
-/-- The outstanding Type 24 statement (open statement v24, `Minimality.OpenTwentyFour`).  The seam, the band, the
+/-- The outstanding Type 24 statement (open statement v25, `Minimality.OpenTwentyFive`).  The seam, the band, the
 strict off-band part, every row of the off-band tie, the tail classes A and C cells and the R0 boundary outside one
 depth wedge are closed; open are the off-band tie's certificate cell for
-non-Rupert shapes over nine rows, left only on the edge tauB = 0 and the f4 tie and the J52 tie of two codimension >= 3 pieces of the Q45-half branch (`OffBandT2Residual7`), the `r = 1` facet tie `TailFacetTieW63Open`, the class-C residue R (`TailResidueRCoreOpen`),
+non-Rupert shapes over nine rows, left only on three pieces of the edge tauB = 0 (Q45HalfPred, branch 1 with N_z < 0, p = a) and the f4 tie and the J52 tie of two codimension >= 3 pieces of the Q45-half branch (`OffBandT2Residual8`), the `r = 1` facet tie `TailFacetTieW63Open`, the class-C residue R (`TailResidueRCoreOpen`),
 the tail `Q45` branch (`TailQ45CoreOpen`, on the `Q45Special'` loci), the R0 wedge `R0Wedge`, the corner `a = p`
 (`TailDclsZeroCornerCoreOpen`) and the generic self-mirror head (`HeadSelfOpen2`).
-With it, `Minimality.OpenTwentyFour.not_hole24_of_open24` closes the type-24 hole. -/
+With it, `Minimality.OpenTwentyFive.not_hole24_of_open25` closes the type-24 hole. -/
 private theorem type24_open :
-    Minimality.OffBandT2Res7.OffBandT2Residual7 ∧ Minimality.TailTies.TailFacetTieW63Open ∧
+    Minimality.OffBandT2Res8.OffBandT2Residual8 ∧ Minimality.TailTies.TailFacetTieW63Open ∧
       Minimality.TailLam2Split.TailResidueRCoreOpen ∧ Minimality.TailLam2Split.TailQ45CoreOpen ∧
       Minimality.TailR0Wedge.R0Wedge ∧ Minimality.TailLam2Split.TailDclsZeroCornerCoreOpen ∧
       Minimality.HeadSelf2.HeadSelfOpen2 := by
@@ -1154,7 +1155,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     -- Edge-Plane Lemma), and the box-lemma exclusion
     -- `¬ BoxApplies`, which covers the plate rule and every glob rule; `isRupert_of_boxApplies`, BoxLemma.lean),
     -- the four proved-lemma flags `Hole24Lemmas`, `Resid24`, and the region tag `Region24` (`Q45Special'` or the twelve
-    -- `R1` pieces).  The hole is closed from `type24_open` (open statement v24, seven named pieces; the only type-24 `sorry`).
+    -- `R1` pieces).  The hole is closed from `type24_open` (open statement v25, seven named pieces; the only type-24 `sorry`).
     obtain ⟨fA, hfA⟩ := hR {0, 1, 2} (by decide)
     obtain ⟨fB, hfB⟩ := hR {0, 1, 6} (by decide)
     obtain ⟨fC, hfC⟩ := hR {1, 2, 6} (by decide)
@@ -1169,7 +1170,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     · exact hnR hRup
     · exact byGen1
         (fun (hHole' : Minimality.T24.Hole24 _ _) => byThm5Faces hx hN _ h3
-          (fun _ => Minimality.OpenTwentyFour.not_hole24_of_open24 type24_open hN hHole'))
+          (fun _ => Minimality.OpenTwentyFive.not_hole24_of_open25 type24_open hN hHole'))
         (fun hnot => hnot hHole)
   · -- type 25: `not_type25_of_isNopert`; its general position (3 hypotheses) holds always: the
     -- edge view `13` has two triangles (`edgePar_or_farP_idx`), the vertex views a triangle
