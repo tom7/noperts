@@ -13224,14 +13224,14 @@ theorem base1456_124_gap_of_double_tie (N : NF29 x) (hs : N.s < 1) (ht : N.t < 1
   have hp := (mul_pos (mul_pos N.hh2 (sub_pos.mpr ht)) (sub_pos.mpr hu)).trans_le hg
   exact neg_pos.mp (pos_of_mul_pos_right hp N.hs.le)
 
-/-- On the strict 124 side of the lower-facing cone, the two axis
-projections lie inside their edges. Only vertex 3 can fail the test. -/
-theorem base1456_axes_of_double_tie (N : NF29 x) (hs : N.s < 1)
+/-- On the two ties the 035 slope is positive and its direction
+passes through the lower projection corner. -/
+private theorem double_tie_035_axis (N : NF29 x)
     (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
       (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
-    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
-    (h124 : fourth0143UpperSlope N*(-(N.b2+N.t*N.h2)) < N.t*N.h2) :
-    N.h2*N.b0-N.h0*N.b2 < N.h2 ∧ N.h0*N.a2-N.h2*N.a0 < N.h0 := by
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    0 < fourth0143UpperSlope N ∧
+      fourth0143UpperSlope N*(N.a0+N.s*N.h0) = (1-N.s)*N.h0 := by
   let r := fourth0143UpperSlope N
   let S := N.s+N.t-1
   have hS : 0 < S := sub_pos.mpr N.hst
@@ -13248,6 +13248,18 @@ theorem base1456_axes_of_double_tie (N : NF29 x) (hs : N.s < 1)
   have hdir : r*(N.a0+N.s*N.h0) = (1-N.s)*N.h0 := by
     apply mul_right_cancel₀ hS.ne'
     linear_combination r*hface+(1-N.s)*hD
+  exact ⟨hr,hdir⟩
+
+/-- On the strict 124 side of the lower-facing cone, the two axis
+projections lie inside their edges. Only vertex 3 can fail the test. -/
+theorem base1456_axes_of_double_tie (N : NF29 x) (hs : N.s < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (h124 : fourth0143UpperSlope N*(-(N.b2+N.t*N.h2)) < N.t*N.h2) :
+    N.h2*N.b0-N.h0*N.b2 < N.h2 ∧ N.h0*N.a2-N.h2*N.a0 < N.h0 := by
+  let r := fourth0143UpperSlope N
+  obtain ⟨hr,hdir⟩ := double_tie_035_axis N h035 htie
   have hrow : (1-N.s)*(1-N.b0-N.t*N.h0) = N.t*(N.a0+N.s*N.h0) := by
     dsimp only [NF29.P0_sp] at htie
     linear_combination htie
@@ -13552,5 +13564,90 @@ theorem Hole29Remaining.double_tie_base_gap (N : NF29 x) (h : Hole29Remaining N)
       N.h2*(1-N.t)*(N.s-(-N.a0/N.h0)) ∧ N.b2+N.t*N.h2 < 0 := by
   obtain ⟨h5,h4⟩ := base1456_axes_of_double_tie N hs h035 htie h124
   exact base1456_124_gap_of_double_tie N hs ht htie h.2.2.2.2.1 h5 h4
+
+/-- After excluding the 1456 projection, the normalized 124 facing
+occupies a strip of width `(s+t-1)/(s*t)`, including the upper equality. -/
+theorem Hole29Remaining.double_tie_124_strip (N : NF29 x) (h : Hole29Remaining N)
+    (hs : N.s < 1) (ht : N.t < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (h124 : fourth0143UpperSlope N*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2) :
+    N.h2*(1-N.s)*(1-N.t) ≤ N.s*fourth0143UpperSlope N*(-(N.b2+N.t*N.h2)) := by
+  let r := fourth0143UpperSlope N
+  rcases lt_or_eq_of_le h124 with hlt | heq
+  · obtain ⟨hr,hdir⟩ := double_tie_035_axis N h035 htie
+    let u := -N.a0/N.h0
+    have hu : u*N.h0 = -N.a0 := div_mul_cancel₀ _ N.hh0.ne'
+    have hru : r*(N.s-u) = 1-N.s := by
+      apply mul_right_cancel₀ N.hh0.ne'
+      linear_combination hdir-r*hu
+    have hg := mul_le_mul_of_nonneg_right (h.double_tie_base_gap N hs ht h035 htie hlt).1 hr.le
+    change N.h2*(1-N.t)*(N.s-u)*r ≤ N.s*(-(N.b2+N.t*N.h2))*r at hg
+    nlinarith only [hg, congrArg (N.h2*(1-N.t) * ·) hru]
+  · change r*(-(N.b2+N.t*N.h2)) = N.t*N.h2 at heq
+    nlinarith only [congrArg (N.s * ·) heq, mul_pos N.hh2 (sub_pos.mpr N.hst)]
+
+/-- The edge-56 failure sharpens the ceiling on the normalized
+vertex-2 direction even at lower-facing 124 equality. -/
+theorem Hole29Remaining.double_tie_lateral_ceiling56 (N : NF29 x)
+    (h : Hole29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (h124 : fourth0143UpperSlope N*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2) :
+    let r := fourth0143UpperSlope N
+    let L := N.t+(1-N.s)*(1-N.t)/(N.s*r)
+    N.b2/(N.h2-1) < -(L*N.h0)/(N.h0-1) := by
+  intro r L
+  obtain ⟨hr,_⟩ := double_tie_035_axis N h035 htie
+  obtain ⟨hh2,hh20⟩ := h.1.double_negative_unit_height_cut N hc hs
+  have hh0 := hh2.trans hh20
+  have hsr : 0 < N.s*r := mul_pos N.hs hr
+  have hL : 0 < L := add_pos N.ht
+    (div_pos (mul_pos (sub_pos.mpr hs) (sub_pos.mpr hc.1)) hsr)
+  have hLr : L*(N.s*r) = N.t*(N.s*r)+(1-N.s)*(1-N.t) := by
+    dsimp only [L]
+    rw [add_mul,div_mul_cancel₀ _ hsr.ne']
+  have hstrip := h.double_tie_124_strip N hs hc.1 h035 htie h124
+  have hb : N.b2 ≤ -(L*N.h2) := by
+    apply le_of_mul_le_mul_right _ hsr
+    nlinarith only [hstrip, congrArg (N.h2 * ·) hLr]
+  apply (div_lt_div_iff₀ (sub_pos.mpr hh2) (sub_pos.mpr hh0)).2
+  have h₁ := mul_le_mul_of_nonneg_right hb (sub_nonneg.mpr hh0.le)
+  exact h₁.trans_lt (by nlinarith only [mul_pos hL (sub_pos.mpr hh20)])
+
+/-- Use the sharper 56 cutoff on the normalized direction line. -/
+theorem Hole29Remaining.double_tie_direction_ceiling56 (N : NF29 x)
+    (h : Hole29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (h124 : fourth0143UpperSlope N*(-(N.b2+N.t*N.h2)) ≤ N.t*N.h2) :
+    let S := N.s+N.t-1
+    let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let F := N.s*N.b0-N.t*N.a0
+    let r := fourth0143UpperSlope N
+    let Q := K+r*F
+    let A := K*r*(N.b0+N.t*(N.h0-1))+F*N.t*(N.h0-1)
+    let B := K*Q+N.b0*(N.h0-1)*(1-N.s)
+    let L := N.t+(1-N.s)*(1-N.t)/(N.s*r)
+    (1-N.a2-N.h2)/(N.h2-1) < (S*(K*r+F)-B*(L*N.h0/(N.h0-1)))/A := by
+  intro S K F r Q A B L
+  obtain ⟨hr,_⟩ := double_tie_035_axis N h035 htie
+  obtain ⟨hh2,hh20⟩ := h.1.double_negative_unit_height_cut N hc hs
+  obtain ⟨hA,hB,hline⟩ := saturation_vertex2_direction_line N h.1.1.2.1 hh2
+    (hh2.trans hh20) hs hr he h035 htie
+  have hA' : 0 < A := hA
+  have hB' : 0 < B := hB
+  have hbound := mul_lt_mul_of_pos_left (h.double_tie_lateral_ceiling56 N hc hs h035 htie h124) hB'
+  change B*(N.b2/(N.h2-1)) < B*(-(L*N.h0)/(N.h0-1)) at hbound
+  change B*(N.b2/(N.h2-1)) =
+    A*((1-N.a2-N.h2)/(N.h2-1))-S*(K*r+F) at hline
+  apply (lt_div_iff₀ hA').2
+  rw [neg_div] at hbound
+  linarith only [hline,hbound]
 
 end Minimality.H29
