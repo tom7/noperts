@@ -10970,6 +10970,141 @@ noncomputable def saturationLimit20On01 (N : NF29 x) (v e : ℝ) : ℝ :=
   let z := saturationRayDepth N e W C ![0,-1,-v]
   z 0-z 2
 
+/-- The coincident facings eliminate the mixed shape coefficients
+from both affine length bounds on the double tie. -/
+theorem saturation_double_tie_length_lines (N : NF29 x) (e : ℝ)
+    (hs : N.s < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    let S := N.s+N.t-1
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+    let r := fourth0143UpperSlope N
+    let W := -d+r*e
+    (S*(N.h0-1)*e-D*W)/p = D*d/S-e ∧
+      (-S*N.h0*e+(D-N.s)*W)/(N.t-p) = ((N.s-D)*d-N.s*r*e)/(1-N.s) := by
+  intro S p D d r W
+  change p = S at htie
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hA : r*D = S*N.h0 := by
+    change r*D = _ at h035
+    dsimp only [p,S,NF29.P0_sp] at htie ⊢
+    linear_combination h035+htie
+  have htS : N.t-S = 1-N.s := by dsimp only [S]; ring
+  constructor
+  · rw [htie]
+    apply (div_eq_iff hS.ne').2
+    simp only [sub_mul,div_mul_cancel₀ _ hS.ne']
+    dsimp only [W]
+    linear_combination -e*hA
+  · rw [htie,htS]
+    congr 1
+    dsimp only [W]
+    linear_combination e*hA
+
+/-- Away from the Schur floor, the double-tie metric domain
+lies in a triangle. Its two affine length bounds meet at E. -/
+theorem saturation_double_tie_triangle_width (N : NF29 x) (e : ℝ)
+    (hs : N.s < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    let S := N.s+N.t-1
+    let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+    let K := N.t*(N.h0-1)+p
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+    let r := fourth0143UpperSlope N
+    let F := N.s*N.b0-N.t*N.a0
+    (1-N.s)*(((N.s-D)*d-N.s*r*e)/(1-N.s)-(D*d/S-e)) =
+      F*d-(K+r*F)*e := by
+  intro S p D K d r F
+  change p = S at htie
+  have hA : r*D = S*N.h0 := by
+    change r*D = _ at h035
+    dsimp only [p,S,NF29.P0_sp] at htie ⊢
+    linear_combination h035+htie
+  have hF : F = K+N.b0 := by
+    dsimp only [F,K,p,NF29.P0_sp]
+    ring
+  have hD : N.t*D = S*(1-N.b0-N.t*N.h0) := by
+    dsimp only [D,S,NF29.D035_sp,p,NF29.P0_sp] at htie ⊢
+    linear_combination (1-N.t)*htie
+  have hDS : N.t*D = S*(N.s-F) := by
+    rw [hD,hF]
+    have heq : N.s-(K+N.b0) = 1-N.b0-N.t*N.h0 := by
+      dsimp only [K]
+      rw [htie]
+      dsimp only [S]
+      ring
+    rw [heq]
+  have hS : 0 < S := sub_pos.mpr N.hst
+  have hsr : N.s*r-(1-N.s) = K+r*F := by
+    apply mul_right_cancel₀ hS.ne'
+    have hts : N.t*N.h0-(1-N.s) = K := by
+      dsimp only [K]
+      rw [htie]
+      dsimp only [S]
+      ring
+    linear_combination N.t*hA-r*hDS+S*hts
+  have hu : 0 < 1-N.s := sub_pos.mpr hs
+  have hc : (1-N.s)*(D*d/S) = (N.s-D)*d-F*d := by
+    apply mul_right_cancel₀ hS.ne'
+    rw [mul_assoc,div_mul_cancel₀ _ hS.ne']
+    dsimp only [S] at hDS ⊢
+    linear_combination d*hDS
+  rw [mul_sub,mul_comm (1-N.s) (((N.s-D)*d-N.s*r*e)/(1-N.s)),
+    div_mul_cancel₀ _ hu.ne',mul_sub,hc]
+  linear_combination -e*hsr
+
+open Chamber234Cert in
+/-- The 20 gap on the 01 cap is affine in coupling. At the
+015 limiting slope its rate has the same sign as the
+edge-01 shape comparison. -/
+theorem saturationLimit20On01_015_slope (N : NF29 x) (e : ℝ)
+    (hs : N.s < 1)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
+    let v := (1-N.s)/N.s
+    let S := N.s+N.t-1
+    saturationLimit20On01 N v e-saturationLimit20On01 N v 0 =
+      e*v*(fourth0143UpperSlope N*NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t-S*N.h2) := by
+  intro v S
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let r := fourth0143UpperSlope N
+  let W (u : ℝ) := -d+r*u
+  let U (u : ℝ) := ((N.s-D)*d-N.s*r*u)/(1-N.s)
+  let z (u : ℝ) := saturationRayDepth N u (W u) (U u) ![0,-1,-v]
+  have hu (u : ℝ) : saturationLimit20On01 N v u = z u 0-z u 2 := by
+    have he := (saturation_double_tie_length_lines N u hs h035 htie).2
+    simp only [saturationLimit20On01]
+    rw [he]
+  have hA : r*D = S*N.h0 := by
+    change r*D = _ at h035
+    dsimp only [S,NF29.P0_sp] at htie ⊢
+    linear_combination h035+htie
+  have hU : (U e-U 0)*v = -r*e := by
+    have hv : v/(1-N.s) = 1/N.s := by
+      dsimp only [v]
+      field_simp [N.hs.ne',(sub_pos.mpr hs).ne']
+    calc
+      _ = v/(1-N.s)*(-N.s*r*e) := by dsimp only [U]; ring
+      _ = _ := by rw [hv]; field_simp [N.hs.ne']
+  rw [hu,hu]
+  have he : z e 0-z e 2-(z 0 0-z 0 2) =
+      S*(N.h0-N.h2)*e*v+(D-NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t)*(-r*e*v)+
+        (p-N.D234)*(-r*e-(U e-U 0)*v) := by
+    norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
+      NF29.S_sp,S,D,p,W,r]
+    ring
+  rw [he,hU,sub_self,mul_zero,add_zero]
+  linear_combination -e*v*hA
+
 /-- A common convex weight certifies overlap of the joint gap
 and the 01-cap comparison. -/
 def SaturationLimitUpperOverlap (N : NF29 x) (v : ℝ) : Prop :=
@@ -11073,6 +11208,67 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieUpperOverlap (N :
   have h2 := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hw.2)
     (hc20.trans (sub_nonpos.mpr hfail.1))
   exact (not_lt_of_ge (add_nonpos h1 h2)) hpos
+
+/-- When its slope is nonnegative, the 015 limiting ray needs
+only the zero-coupling 20 comparison at the upper length cap. -/
+theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_015_cap20_zero (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (ha : 1 ≤ N.a2+N.h2)
+    (hmono : N.h2*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t ≤
+      N.h0*NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t)
+    (hzero : 0 < saturationLimit20On01 N ((1-N.s)/N.s) 0) : ChamberSaturationRayPoint N := by
+  let S := N.s+N.t-1
+  let D := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+  let P := NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t
+  let v := (1-N.s)/N.s
+  let r := fourth0143UpperSlope N
+  have hA : r*D = S*N.h0 := by
+    change r*D = _ at h035
+    have hh := htie
+    dsimp only [S,NF29.P0_sp] at hh ⊢
+    linear_combination h035+hh
+  have hprod : (r*P-S*N.h2)*D = S*(N.h0*P-N.h2*D) := by
+    linear_combination P*hA
+  have hrate : 0 ≤ r*P-S*N.h2 := by
+    have hD : 0 < D := N.d035
+    apply nonneg_of_mul_nonneg_left _ hD
+    rw [hprod]
+    exact mul_nonneg (sub_pos.mpr N.hst).le (sub_nonneg.mpr hmono)
+  have hv : 0 ≤ v := div_nonneg (sub_nonneg.mpr hs.le) N.hs.le
+  let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  have hp : p < N.t := by dsimp only [p]; linarith only [htie,hs]
+  have hm := h.saturationCovector_metric_domain N hc hs hp hf he
+  let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let C := ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
+  let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+p)
+  let W := -d+r*e
+  let U := (-S*N.h0*e+(D-N.s)*W)/(N.t-p)
+  let z := saturationRayDepth N e W C ![0,-1,-v]
+  have hC : C ≤ U := hm.2.2.2.2.2.2.trans (min_le_left _ _)
+  have hT : N.D234 < S := (h.double_negative_shape_bounds N hc).2.2.2.2.1.trans_eq htie
+  have hdif : z 0-z 2-saturationLimit20On01 N v e = (U-C)*v*(S-N.D234) := by
+    norm_num [z,saturationLimit20On01,saturationRayDepth,Chamber234Cert.scaledEdge,
+      Chamber234Cert.scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp,S,U,W,r,d,p,htie]
+    ring
+  have hle : saturationLimit20On01 N v e ≤ z 0-z 2 := sub_nonneg.mp
+    (hdif.symm ▸ mul_nonneg (mul_nonneg (sub_nonneg.mpr hC) hv) (sub_nonneg.mpr hT.le))
+  have hge : saturationLimit20On01 N v 0 ≤ saturationLimit20On01 N v e := by
+    apply sub_nonneg.mp
+    rw [saturationLimit20On01_015_slope N e hs h035 htie]
+    exact mul_nonneg (mul_nonneg hm.1 hv) hrate
+  have hvs : v*N.s = 1-N.s := div_mul_cancel₀ _ N.hs.ne'
+  have hiv : (1-N.t)*v ≤ N.t := by
+    apply le_of_mul_le_mul_right _ N.hs
+    rw [mul_assoc,hvs]
+    nlinarith only [N.hst]
+  exact h.saturationRayPoint_of_lowerLimit_tieDepth N hc hs hf he h035 htie v hv hiv
+    (h.saturationLowerLimit_015_facings N hc hs ha) (Or.inl (sub_pos.mp (hzero.trans_le (hge.trans hle))))
 
 /-- The two ends of the full limiting-ray interval give a
 shape-only cover test even when the 015 ray fails facet 234. -/
