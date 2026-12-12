@@ -11287,6 +11287,56 @@ theorem saturationLimitJoint_far_height_iff
   · rintro ⟨hr,hm⟩
     exact sub_nonneg.mpr ((div_le_iff₀ hr).1 hm)
 
+/-- On a fixed normalized ray, the far threshold must precede
+the larger of the chart and base thresholds. The base inequality is
+strict because its tie is already covered. The two alternatives are
+the denominator-cleared comparisons. -/
+theorem saturation_far_height_max_iff {I C L f z b : ℝ}
+    (hI : 0 < I) (hC : 0 < C) (hL : 0 < L) (hz : 0 < z) (hb : 0 < b) :
+    (∀ h : ℝ, C ≤ h*z → L < h*b → I ≤ h*f) ↔
+      I*z ≤ C*f ∨ I*b ≤ L*f := by
+  constructor
+  · intro h
+    by_contra! hbad
+    let a := max (C/z) (L/b)
+    have ha0 : 0 < a := (div_pos hC hz).trans_le (le_max_left _ _)
+    have hCa : C ≤ a*z := (div_le_iff₀ hz).mp (le_max_left _ _)
+    have hLa : L ≤ a*b := (div_le_iff₀ hb).mp (le_max_right _ _)
+    have haf : a*f < I := by
+      rcases le_total (C/z) (L/b) with hle | hle
+      · change max (C/z) (L/b)*f < I
+        rw [max_eq_right hle]
+        apply lt_of_mul_lt_mul_right _ hb.le
+        rw [mul_right_comm,div_mul_cancel₀ _ hb.ne']
+        exact hbad.2
+      · change max (C/z) (L/b)*f < I
+        rw [max_eq_left hle]
+        apply lt_of_mul_lt_mul_right _ hz.le
+        rw [mul_right_comm,div_mul_cancel₀ _ hz.ne']
+        exact hbad.1
+    by_cases hf : 0 < f
+    · have hright : a < I/f := (lt_div_iff₀ hf).2 haf
+      obtain ⟨k,hak,hk⟩ := exists_between hright
+      have hCk := hCa.trans (mul_lt_mul_of_pos_right hak hz).le
+      have hLk := hLa.trans_lt (mul_lt_mul_of_pos_right hak hb)
+      exact (not_le_of_gt ((lt_div_iff₀ hf).1 hk)) (h k hCk hLk)
+    · let k := a+1
+      have hak : a < k := lt_add_one a
+      have hCk := hCa.trans (mul_lt_mul_of_pos_right hak hz).le
+      have hLk := hLa.trans_lt (mul_lt_mul_of_pos_right hak hb)
+      have hk0 : 0 ≤ k := (ha0.trans hak).le
+      exact (not_le_of_gt ((mul_nonpos_of_nonneg_of_nonpos hk0 (le_of_not_gt hf)).trans_lt hI))
+        (h k hCk hLk)
+  · rintro (hc | hl) h hch hbh
+    · have hf : 0 < f := pos_of_mul_pos_right ((mul_pos hI hz).trans_le hc) hC.le
+      have hh := mul_le_mul_of_nonneg_right hch hf.le
+      apply le_of_mul_le_mul_right _ hz
+      nlinarith only [hc,hh]
+    · have hf : 0 < f := pos_of_mul_pos_right ((mul_pos hI hb).trans_le hl) hL.le
+      have hh := mul_lt_mul_of_pos_right hbh hf
+      apply le_of_mul_le_mul_right _ hb
+      nlinarith only [hl,hh]
+
 /-- A nonpositive 124 coefficient proves the shared zero-end
 test on the double tie. -/
 theorem saturationLimitJoint_zero_of_124_nonpos (N : NF29 x)
@@ -12826,6 +12876,66 @@ theorem Chamber29Remaining.rupert_of_double_tie_height_handoff (N : NF29 x)
     exact h.rupert_of_saturationRayPoint N hc hs hp hf he
       (h.saturationRayPoint_of_lowerLimit_tieFarNumerator N hc hs hf he h035 htie hfar)
 
+/-- Either the chart threshold or the 124 threshold can reach
+the range where the far joint cover begins. -/
+theorem Chamber29Remaining.rupert_of_double_tie_height_handoff_max (N : NF29 x)
+    (h : Chamber29Remaining N) (hc : ChamberFifth0153 N) (hs : N.s < 1)
+    (hf : Fourth0143LowerFacings N) (hD : N.D02 < N.P5)
+    (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
+      (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
+    (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
+      (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
+    (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1)
+    (horder : N.b2+N.t*N.h2 < 0 → let S := N.s+N.t-1
+      let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let K := N.t*(N.h0-1)+p
+      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+      let F := N.s*N.b0-N.t*N.a0
+      let Q := K+fourth0143UpperSlope N*F
+      let T := N.D234
+      let M := T*(N.t*N.h0+N.b0)-S*(N.t*N.h2+N.b2)
+      let B := N.b0*T*(1-N.s)+S*(K*N.b2-N.t*N.b0*N.h2)
+      let v := saturationLowerLimitMin N
+      let I := S*N.t*(Q+d*v*N.b0)
+      let Y := Q*M+d*v*B
+      I*saturation012035Slope N ≤ Q*(N.h0-1)*Y ∨
+        0 ≤ N.t*Y+I*(N.b2+N.t*N.h2)) : IsRupert (univ.image x) := by
+  by_contra hnot
+  have h124 := h.double_tie_124_coeff_neg N hc hs hD htie hnot
+  rcases horder h124 with hchart | hbase
+  · exact hnot (h.rupert_of_double_tie_height_handoff N hc hs hf hD he h035 htie hchart)
+  · let p := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let K := N.t*(N.h0-1)+p
+    let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
+    let F := N.s*N.b0-N.t*N.a0
+    let Q := K+fourth0143UpperSlope N*F
+    let S := N.s+N.t-1
+    let T := N.D234
+    let M := T*(N.t*N.h0+N.b0)-S*(N.t*N.h2+N.b2)
+    let B := N.b0*T*(1-N.s)+S*(K*N.b2-N.t*N.b0*N.h2)
+    let v := saturationLowerLimitMin N
+    let I := S*N.t*(Q+d*v*N.b0)
+    let Y := Q*M+d*v*B
+    have hp : p < N.t := by dsimp only [p]; linarith only [htie,hs]
+    have hr := (h.lowP0_lowerSlope_view N hc hs hp hf).1.trans
+      (fourth0143_lowerSlope_lt_upperSlope N hf)
+    obtain ⟨hh2,hh20⟩ := h.double_negative_unit_height_cut N hc hs
+    have hK : 0 < K := add_pos (mul_pos N.ht (sub_pos.mpr (hh2.trans hh20)))
+      (fourth0143_P0_pos N h.1.2.1)
+    have hF : 0 < F := sub_pos.mpr
+      ((mul_neg_of_pos_of_neg N.ht N.ha0).trans (mul_pos N.hs h.1.2.1))
+    have hQ : 0 < Q := add_pos hK (mul_pos hr hF)
+    have hm := h.saturationCovector_metric_domain N hc hs hp hf he
+    have hd : 0 < d := (mul_nonneg hr.le hm.1).trans_lt hm.2.2.2.1
+    have hv : 0 ≤ v := (saturationLowerLimitMin_bounds N hc.1 hs).1
+    have hi : 0 < I := mul_pos (mul_pos (sub_pos.mpr N.hst) N.ht)
+      (add_pos_of_pos_of_nonneg hQ (mul_nonneg (mul_nonneg hd.le hv) h.1.2.1.le))
+    change 0 ≤ N.t*Y+I*(N.b2+N.t*N.h2) at hbase
+    have hY : 0 ≤ Y := nonneg_of_mul_nonneg_right
+      (by linarith only [hbase,mul_neg_of_pos_of_neg hi h124]) N.ht
+    exact hnot (h.rupert_of_saturationRayPoint N hc hs hp hf he
+      (h.saturationRayPoint_of_lowerLimit_tieFarNumerator N hc hs hf he h035 htie hY))
+
 /-- The height-order comparison is only needed on the
 strictly negative 124 side. The other side has the base view. -/
 theorem Chamber29Remaining.rupert_of_double_tie_height_handoff_124 (N : NF29 x)
@@ -12848,9 +12958,8 @@ theorem Chamber29Remaining.rupert_of_double_tie_height_handoff_124 (N : NF29 x)
       let v := saturationLowerLimitMin N
       S*N.t*(Q+d*v*N.b0)*saturation012035Slope N ≤
         Q*(N.h0-1)*(Q*M+d*v*B)) : IsRupert (univ.image x) := by
-  by_contra hnot
-  exact hnot (h.rupert_of_double_tie_height_handoff N hc hs hf hD he h035 htie
-    (horder (h.double_tie_124_coeff_neg N hc hs hD htie hnot)))
+  exact h.rupert_of_double_tie_height_handoff_max N hc hs hf hD he h035 htie
+    (fun hn => Or.inl (horder hn))
 
 /-- The finite test for either rim is equivalent to the pointwise
 guard in the active Type 29 residue. -/
