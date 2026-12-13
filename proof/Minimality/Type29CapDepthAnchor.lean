@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29CapLexNormal
+public import Minimality.SplitSupportChord
 
 @[expose] public section
 
@@ -153,5 +154,26 @@ theorem capDepthTie_inner_pos_iff (D R u v : ℝ³)
     ring
   rw [← he]
   exact (mul_pos_iff_of_pos_left hd).symm
+
+/-- The exact 01 anchor cannot be free when its tied chord spans both supports
+of the base. A nearby view remains eligible for a strict certificate. -/
+theorem not_capBaseFreeAt_depthTie01 {x : Fin 7 → ℝ³} {u v : ℝ³}
+    (hne : x 0 ≠ x 1) (ht : ⟪x 1 - x 0, u⟫ ≠ ⟪x 1 - x 0, v⟫)
+    (hmin : ∀ i : Fin 6, 0 ≤ ⟪x 1 - x 0, capBase29 x i - x 0⟫)
+    (hmax : ∀ i : Fin 6, ⟪x 1 - x 0, capBase29 x i - x 1⟫ ≤ 0) :
+    ¬ Split.FreeAt (Finset.univ.image (capBase29 x))
+      (capArcView u v (capDepthTie (x 1 - x 0) u v)) := by
+  apply Split.not_freeAt_of_supportChord
+    (Finset.mem_image_of_mem (capBase29 x) (Finset.mem_univ (0 : Fin 6)))
+    (Finset.mem_image_of_mem (capBase29 x) (Finset.mem_univ (1 : Fin 6)))
+    hne (capDepthTie_zero _ _ _ ht)
+  · intro y hy
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hy
+    exact hmin i
+  · intro y hy
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hy
+    exact hmax i
+
+#print axioms not_capBaseFreeAt_depthTie01
 
 end Minimality.H29
