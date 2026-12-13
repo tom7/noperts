@@ -31,6 +31,16 @@ public noncomputable def lam012 (x : Fin 7 → ℝ³) : ℝ := B012 x / A012 x
 public noncomputable def mu012 (x : Fin 7 → ℝ³) : ℝ :=
   (A012 x * (-Gm x 0 2) + B012 x * (-Gm x 1 2)) / M22_012 x
 
+/-- Unfolding `M22_012` (for other modules: the def is not exposed). -/
+public theorem M22_012_eq (x : Fin 7 → ℝ³) : M22_012 x = Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2 := by
+  unfold M22_012; rfl
+
+/-- Unfolding `mu012` (for other modules: the def is not exposed). -/
+public theorem mu012_eq (x : Fin 7 → ℝ³) : mu012 x =
+    ((Gm x 1 1 - Gm x 0 1) * (-Gm x 0 2) + (Gm x 0 0 - Gm x 0 1) * (-Gm x 1 2)) /
+      (Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2) := by
+  unfold mu012 A012 B012 M22_012; rfl
+
 /-- `V012 = A • (x 0 - x 1) + B • (x 2 - x 1)` in `ℝ³`. -/
 public noncomputable def V012 (x : Fin 7 → ℝ³) : ℝ³ :=
   A012 x • (x 0 - x 1) + B012 x • (x 2 - x 1)
