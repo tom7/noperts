@@ -121,6 +121,24 @@ theorem Chamber29Remaining.segment03_1235_alternates {x : Fin 7 → ℝ³} {N : 
     fun hu => h.genResid.1 _ _ _ (capSegment03_1235 N h4 h5 hu)
   exact NF29.alt4_of_not_robUni_four hn
 
+/-- Eliminate the vertex 4 coordinate from x0 using x2. -/
+private theorem capSegment1235_balance {x : Fin 7 → ℝ³} (N : NF29 x) (w : ℝ³) :
+    let A := -N.a2
+    let B := -N.a0
+    let C := A*N.b0-B*N.b2
+    let D := A*N.h0-B*N.h2
+    let E := A-B-C-D
+    A*⟪x 0,w⟫ = B*⟪x 2,w⟫+C*⟪x 5,w⟫+D*⟪x 3,w⟫+E*⟪x 1,w⟫ := by
+  dsimp only
+  have he : (-N.a2) • x 0 =
+      (-N.a0) • x 2 + ((-N.a2)*N.b0-(-N.a0)*N.b2) • x 5 +
+        ((-N.a2)*N.h0-(-N.a0)*N.h2) • x 3 +
+          ((-N.a2)-(-N.a0)-((-N.a2)*N.b0-(-N.a0)*N.b2)-
+            ((-N.a2)*N.h0-(-N.a0)*N.h2)) • x 1 := by
+    nf29_vec N
+  simpa only [inner_add_left,real_inner_smul_left] using
+    congrArg (fun v : ℝ³ => ⟪v,w⟫) he
+
 /-- In the 03 view only one diagonal can be low. Eliminate the
 vertex 4 coordinate from x0 using x2, which leaves positive weights
 on 2 and 5 and negative weights on 1 and 3. -/
@@ -144,12 +162,7 @@ theorem Chamber29Remaining.segment03_1235_low25 {x : Fin 7 → ℝ³} {N : NF29 
     sub_pos.mpr ((mul_neg_of_pos_of_neg hB N.hb2).trans (mul_pos hA h.1.2.1))
   have hD : D < 0 := by dsimp only [A,B,D]; linarith only [N.hF5]
   have hE : E < 0 := by dsimp only [A,B,C,D,E]; nlinarith only [N.hDG5]
-  have hvec : A • x 0 = B • x 2+C • x 5+D • x 3+E • x 1 := by
-    dsimp only [A,B,C,D,E]
-    nf29_vec N
-  have heq : A*z 0 = B*z 2+C*z 5+D*z 3+E*z 1 := by
-    have he := congrArg (fun v : ℝ³ => ⟪v,w⟫) hvec
-    simpa only [z,inner_add_left,real_inner_smul_left] using he
+  have heq : A*z 0 = B*z 2+C*z 5+D*z 3+E*z 1 := capSegment1235_balance N w
   have hsum : A = B+C+D+E := by dsimp only [E]; ring
   have hpos : 0 < z 3-z 0 := by
     rw [show z 3-z 0 = ⟪w,w⟫ by simp only [z,w,inner_sub_left]]
@@ -216,5 +229,72 @@ theorem Chamber29Remaining.segment02_1235_alternates {x : Fin 7 → ℝ³} {N : 
   have hn : ¬ RobUni (fun i : ZMod 4 => z ((![1,2,3,5] : ZMod 4 → Fin 7) i)) :=
     fun hu => h.genResid.1 _ _ _ (capSegment02_1235 N h5 h7 h8 hu)
   exact NF29.alt4_of_not_robUni_four hn
+
+/-- When the 02 facings select rim 1235, the height order forces
+the same low diagonal as in the 03 view. -/
+theorem Chamber29Remaining.segment02_1235_low25 {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0))) :
+    let z := fun i : Fin 7 => ⟪x i,x 2-x 0⟫
+    z 2 ≤ z 1 ∧ z 5 ≤ z 1 ∧ z 2 ≤ z 3 ∧ z 5 ≤ z 3 := by
+  let w := x 2-x 0
+  let z := fun i : Fin 7 => ⟪x i,w⟫
+  rcases h.segment02_1235_alternates hh h346 h356 with h25 | ⟨h12,h32,h15,h35⟩
+  · exact h25
+  exfalso
+  let A := -N.a2
+  let B := -N.a0
+  let C := A*N.b0-B*N.b2
+  let D := A*N.h0-B*N.h2
+  let E := A-B-C-D
+  have hA : 0 < A := neg_pos.mpr h.1.1
+  have hB : 0 < B := neg_pos.mpr N.ha0
+  have hC : 0 < C :=
+    sub_pos.mpr ((mul_neg_of_pos_of_neg hB N.hb2).trans (mul_pos hA h.1.2.1))
+  have hD : D < 0 := by dsimp only [A,B,D]; linarith only [N.hF5]
+  have hE : E < 0 := by dsimp only [A,B,C,D,E]; nlinarith only [N.hDG5]
+  have hAB : A < B := by
+    by_contra! hba
+    have h0 := mul_pos hA (sub_pos.mpr hh)
+    have h1 := mul_nonneg (sub_nonneg.mpr hba) N.hh2.le
+    dsimp only [D] at hD
+    nlinarith only [hD,h0,h1]
+  have heq : A*z 0 = B*z 2+C*z 5+D*z 3+E*z 1 := capSegment1235_balance N w
+  have hsum : A = B+C+D+E := by dsimp only [E]; ring
+  have hpos : 0 < z 2-z 0 := by
+    rw [show z 2-z 0 = ⟪w,w⟫ by simp only [z,w,inner_sub_left]]
+    exact real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hp := mul_pos hA hpos
+  rcases le_total (z 2) (z 5) with h25 | h52
+  · have h5 := mul_nonneg hC.le (sub_nonneg.mpr h25)
+    have h3 := mul_nonneg (neg_nonneg.mpr hD.le) (sub_nonneg.mpr h32)
+    have h1 := mul_nonneg (neg_nonneg.mpr hE.le) (sub_nonneg.mpr h12)
+    have hsum2 := congrArg (fun a : ℝ => a*z 2) hsum
+    nlinarith only [hp,heq,h5,h3,h1,hsum2]
+  · have h2 := mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hAB.le) (sub_nonneg.mpr h52)
+    have h3 := mul_nonneg (neg_nonneg.mpr hD.le) (sub_nonneg.mpr h35)
+    have h1 := mul_nonneg (neg_nonneg.mpr hE.le) (sub_nonneg.mpr h15)
+    have hsum5 := congrArg (fun a : ℝ => a*z 5) hsum
+    nlinarith only [hp,heq,h2,h3,h1,hsum5]
+
+/-- In this 02 sector the angle at vertex 2 in triangle 023 is
+nonacute. The squared lengths therefore satisfy the reverse
+Pythagorean inequality. -/
+theorem Chamber29Remaining.segment02_1235_length_bound {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0))) :
+    ‖x 2-x 0‖^2 + ‖x 3-x 2‖^2 ≤ ‖x 3-x 0‖^2 := by
+  have hd := (h.segment02_1235_low25 hh h346 h356).2.2.1
+  let u := x 2-x 0
+  let v := x 3-x 2
+  have hnonneg : 0 ≤ ⟪v,u⟫ := by
+    rw [show v = x 3-x 2 by rfl,inner_sub_left]
+    exact sub_nonneg.mpr hd
+  rw [show x 3-x 0 = u+v by dsimp only [u,v]; abel]
+  change ‖u‖^2 + ‖v‖^2 ≤ ‖u+v‖^2
+  simp only [← real_inner_self_eq_norm_sq,inner_add_left,inner_add_right,real_inner_comm u v]
+  linarith only [hnonneg, (real_inner_comm v u) ▸ hnonneg]
 
 end Minimality.H29
