@@ -222,4 +222,52 @@ theorem Chamber29Remaining.segment01_joint_depth {x : Fin 7 → ℝ³} {N : NF29
   exact (segment01_joint_failure_iff z h01).mp
     ⟨h.segment01_depth_failure h6 h7 h8 true,h.segment01_depth_failure h6 h7 h8 false⟩
 
+/-- Combining the low diagonals in views 02 and 03 forces the
+segment 01 projection of vertex 3 past that of vertex 0 by at least
+the squared length of edge 02. -/
+theorem Chamber29Remaining.segment01_depth3_lower {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh0 : 1 < N.h0) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0))) :
+    ‖x 2-x 0‖^2 ≤ ⟪x 3-x 0,x 1-x 0⟫ := by
+  have h02 := (h.segment02_1235_low25 hh h346 h356).2.2.1
+  have h03 := (h.segment03_1235_low25 hh0).1
+  have hb : ⟪x 2-x 0,x 2-x 0⟫ ≤ ⟪x 3-x 0,x 2-x 0⟫ := by
+    simp only [inner_sub_left]
+    linarith only [h02]
+  have hc : ⟪x 2-x 0,x 3-x 0⟫ ≤ ⟪x 1-x 0,x 3-x 0⟫ := by
+    simp only [inner_sub_left]
+    linarith only [h03]
+  rw [← real_inner_self_eq_norm_sq]
+  rw [← real_inner_comm (x 3-x 0) (x 2-x 0)] at hb
+  rw [← real_inner_comm (x 1-x 0) (x 3-x 0)] at hc
+  exact hb.trans hc
+
+/-- In the joint 1235-facing sector, vertex 3 lies strictly above
+vertex 0 in view 01. -/
+theorem Chamber29Remaining.segment01_depth0_lt_depth3 {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh0 : 1 < N.h0) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0))) :
+    ⟪x 0,x 1-x 0⟫ < ⟪x 3,x 1-x 0⟫ := by
+  have he := h.segment01_depth3_lower hh0 hh h346 h356
+  have hn : 0 < ‖x 2-x 0‖ := norm_pos_iff.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hp := (pow_pos hn 2).trans_le he
+  rw [inner_sub_left] at hp
+  exact sub_pos.mp hp
+
+/-- The other low-depth comparison in the 02 sector makes
+triangle 012 nonacute at vertex 2 as well. -/
+theorem Chamber29Remaining.segment02_1235_length01_bound {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0))) :
+    ‖x 2-x 0‖^2 + ‖x 1-x 2‖^2 ≤ ‖x 1-x 0‖^2 := by
+  have hd := (h.segment02_1235_low25 hh h346 h356).1
+  have hp : 0 ≤ ⟪x 2-x 0,x 1-x 2⟫ := by
+    rw [real_inner_comm (x 1-x 2) (x 2-x 0),inner_sub_left]
+    exact sub_nonneg.mpr hd
+  rw [show x 1-x 0 = (x 2-x 0)+(x 1-x 2) by abel,norm_add_sq_real]
+  linarith only [hp]
+
 end Minimality.H29
