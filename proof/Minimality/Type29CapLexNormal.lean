@@ -35,6 +35,70 @@ private theorem capLexInner (D u v : ℝ³) (t : ℝ) :
 def CapLexDet (P E u v : ℝ³) : Prop :=
   CapLexPos (Split.det3 P E u) (Split.det3 P E v)
 
+/-- A fixed inward motion, or a hiding triangle, verified by one-sided
+determinant signs at the start of an arc. -/
+def CapLexTilt (V : Finset ℝ³) (u v ω τ x : ℝ³) : Prop :=
+  (∃ a ∈ V, ∃ b ∈ V,
+    CapLexDet (b - x) (a - x) u v ∧
+    CapLexDet (b - x) (cross ω x + τ) u v ∧
+    CapLexDet (x - a) (cross ω x + τ) u v) ∨
+  (∃ a ∈ V, ∃ b ∈ V, ∃ c ∈ V,
+    CapLexDet (b - a) (c - a) u v ∧
+    CapLexDet (b - a) (x - a) u v ∧
+    CapLexDet (c - b) (x - b) u v ∧
+    CapLexDet (a - c) (x - c) u v)
+
+theorem CapLexTilt.eventually {V : Finset ℝ³} {u v ω τ x : ℝ³}
+    (h : CapLexTilt V u v ω τ x) :
+    ∀ᶠ t in 𝓝[>] (0 : ℝ), Split.TiltCert V (capArcView u v t) ω τ x := by
+  rcases h with ⟨a, ha, b, hb, h₁, h₂, h₃⟩ | ⟨a, ha, b, hb, c, hc, h₁, h₂, h₃, h₄⟩
+  · filter_upwards [capLexDet_ev _ _ _ _ h₁, capLexDet_ev _ _ _ _ h₂,
+      capLexDet_ev _ _ _ _ h₃] with t ht₁ ht₂ ht₃
+    exact Or.inl ⟨a, ha, b, hb, ht₁, ht₂, ht₃⟩
+  · filter_upwards [capLexDet_ev _ _ _ _ h₁, capLexDet_ev _ _ _ _ h₂,
+      capLexDet_ev _ _ _ _ h₃, capLexDet_ev _ _ _ _ h₄] with t ht₁ ht₂ ht₃ ht₄
+    exact Or.inr ⟨a, ha, b, hb, c, hc, ht₁, ht₂, ht₃, ht₄⟩
+
+/-- A common one-sided motion on the six-point base yields a cap certificate. -/
+theorem capSandwichClosedFree29_of_lexTilt {x : Fin 7 → ℝ³} {f ω τ : ℝ³}
+    (hf : Cap29Foot x f) (j : Fin 7) (hj : j = 4 ∨ j = 5)
+    {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1)
+    (h : ∀ y ∈ (univ.erase 6).image x,
+      CapLexTilt ((univ.erase 6).image x) (capArcView (x 3-f) (x j-f) s) (x j-f) ω τ y) :
+    CapSandwichClosedFree29 x := by
+  let u := x 3-f
+  let v := x j-f
+  let V := (univ.erase 6).image x
+  have ht : ∀ᶠ t in 𝓝[>] (0 : ℝ), t ∈ Set.Icc (0 : ℝ) 1 := by
+    filter_upwards [self_mem_nhdsWithin,
+      Split.HEL.ev_pos_of_cont (g := fun t : ℝ => 1-t) (by fun_prop) (by simp)] with t h0 h1
+    exact ⟨h0.le, (sub_pos.mp h1).le⟩
+  have hc : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ y ∈ V,
+      Split.TiltCert V (capArcView (capArcView u v s) v t) ω τ y := by
+    have he := eventually_all.2 (fun y : V => (h y y.property).eventually)
+    exact he.mono (fun t ht y hy => ht ⟨y, hy⟩)
+  obtain ⟨t, ht, hc⟩ := (ht.and hc).exists
+  let r := s+t*(1-s)
+  have hr : r ∈ Set.Icc (0 : ℝ) 1 := by
+    constructor
+    · exact add_nonneg hs.1 (mul_nonneg ht.1 (sub_nonneg.mpr hs.2))
+    · dsimp only [r]
+      nlinarith only [mul_nonneg (sub_nonneg.mpr ht.2) (sub_nonneg.mpr hs.2)]
+  have heq : capArcView (capArcView u v s) v t = capArcView u v r := by
+    simp only [capArcView,smul_add,smul_smul,r]
+    rw [show (1-t)*(1-s) = 1-(s+t*(1-s)) by ring, add_assoc, ← add_smul,
+      show (1-t)*s+t = s+t*(1-s) by ring]
+  exact capSandwichClosedFree29_of_arc hf hr j hj ⟨ω, τ, heq ▸ hc⟩
+
+theorem CapSandwichHole29.no_lexTilt {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : CapSandwichHole29 N) {f ω τ : ℝ³} (hf : Cap29Foot x f)
+    (j : Fin 7) (hj : j = 4 ∨ j = 5) {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
+    ¬ (∀ y ∈ (univ.erase 6).image x,
+      CapLexTilt ((univ.erase 6).image x) (capArcView (x 3-f) (x j-f) s) (x j-f) ω τ y) :=
+  fun ht => h.2 (capSandwichClosedFree29_of_lexTilt hf j hj hs ht)
+
+#print axioms CapSandwichHole29.no_lexTilt
+
 /-- One-sided product sign for one split row, with fixed orientation. -/
 def CapLexSplitRow (D P E u v : ℝ³) (positive : Bool) : Prop :=
   let a := ⟪D,u⟫
