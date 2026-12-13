@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29ChamberResidual
+public import Minimality.Type29CellII44
 
 @[expose] public section
 
@@ -80,5 +81,140 @@ theorem Chamber29Remaining.segment03_1235_obstruction {x : Fin 7 → ℝ³} {N :
       ⟪(s0x_fac29 N.facets).N 5,x 3-x 0⟫ ≤ 0 := by
   by_contra! hn
   exact h.genResid.1 _ _ _ (capSegment03_1235 N hn.1 hn.2 hdepth)
+
+/-- The two free 03 facings are functions of the affine shape alone. -/
+theorem capSegment03_facings {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hb : 0 < N.b0) (hh : 1 < N.h0) :
+    0 < ⟪(s0x_fac29 N.facets).N 4,x 3-x 0⟫ ∧
+      0 < ⟪(s0x_fac29 N.facets).N 5,x 3-x 0⟫ := by
+  have hD : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  have h4 :
+      ⟪(s0x_fac29 N.facets).N 4,x 3-x 0⟫ =
+        N.D^2*(N.b0*N.h2+N.b2*(1-N.h0)) := by
+    rw [(s0x_fac29 N.facets).inner_sub]
+    change N.f124.f (x 3) - N.f124.f (x 0) = _
+    simp only [NF29.f124,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have h5 :
+      ⟪(s0x_fac29 N.facets).N 5,x 3-x 0⟫ = N.D^2*(N.h0-1) := by
+    rw [(s0x_fac29 N.facets).inner_sub]
+    change N.f1456.f (x 3) - N.f1456.f (x 0) = _
+    simp only [NF29.f1456,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  rw [h4,h5]
+  exact ⟨mul_pos hD (add_pos (mul_pos hb N.hh2)
+    (mul_pos_of_neg_of_neg N.hb2 (sub_neg.mpr hh))), mul_pos hD (sub_pos.mpr hh)⟩
+
+/-- Above height one, any remaining shape must alternate weakly on
+the rim 1235 in the segment 03 view. No facing assumptions are needed. -/
+theorem Chamber29Remaining.segment03_1235_alternates {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : 1 < N.h0) :
+    let z := fun i : Fin 7 => ⟪x i,x 3-x 0⟫
+    NF29.Alt4 (z 1) (z 2) (z 3) (z 5) := by
+  let z := fun i : Fin 7 => ⟪x i,x 3-x 0⟫
+  obtain ⟨h4,h5⟩ := capSegment03_facings N h.1.2.1 hh
+  have hn : ¬ RobUni (fun i : ZMod 4 => z ((![1,2,3,5] : ZMod 4 → Fin 7) i)) :=
+    fun hu => h.genResid.1 _ _ _ (capSegment03_1235 N h4 h5 hu)
+  exact NF29.alt4_of_not_robUni_four hn
+
+/-- In the 03 view only one diagonal can be low. Eliminate the
+vertex 4 coordinate from x0 using x2, which leaves positive weights
+on 2 and 5 and negative weights on 1 and 3. -/
+theorem Chamber29Remaining.segment03_1235_low25 {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : 1 < N.h0) :
+    let z := fun i : Fin 7 => ⟪x i,x 3-x 0⟫
+    z 2 ≤ z 1 ∧ z 5 ≤ z 1 ∧ z 2 ≤ z 3 ∧ z 5 ≤ z 3 := by
+  let w := x 3-x 0
+  let z := fun i : Fin 7 => ⟪x i,w⟫
+  rcases h.segment03_1235_alternates hh with h25 | ⟨h12,h32,h15,h35⟩
+  · exact h25
+  exfalso
+  let A := -N.a2
+  let B := -N.a0
+  let C := A*N.b0-B*N.b2
+  let D := A*N.h0-B*N.h2
+  let E := A-B-C-D
+  have hA : 0 < A := neg_pos.mpr h.1.1
+  have hB : 0 < B := neg_pos.mpr N.ha0
+  have hC : 0 < C :=
+    sub_pos.mpr ((mul_neg_of_pos_of_neg hB N.hb2).trans (mul_pos hA h.1.2.1))
+  have hD : D < 0 := by dsimp only [A,B,D]; linarith only [N.hF5]
+  have hE : E < 0 := by dsimp only [A,B,C,D,E]; nlinarith only [N.hDG5]
+  have hvec : A • x 0 = B • x 2+C • x 5+D • x 3+E • x 1 := by
+    dsimp only [A,B,C,D,E]
+    nf29_vec N
+  have heq : A*z 0 = B*z 2+C*z 5+D*z 3+E*z 1 := by
+    have he := congrArg (fun v : ℝ³ => ⟪v,w⟫) hvec
+    simpa only [z,inner_add_left,real_inner_smul_left] using he
+  have hsum : A = B+C+D+E := by dsimp only [E]; ring
+  have hpos : 0 < z 3-z 0 := by
+    rw [show z 3-z 0 = ⟪w,w⟫ by simp only [z,w,inner_sub_left]]
+    exact real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hp := mul_pos hA hpos
+  rcases le_total (z 3) (z 1) with h31 | h13
+  · have h1 := mul_nonpos_of_nonneg_of_nonpos (sub_pos.mpr (hD.trans hA)).le (sub_nonpos.mpr h31)
+    have h2 := mul_nonneg hB.le (sub_nonneg.mpr h12)
+    have h5 := mul_nonneg hC.le (sub_nonneg.mpr h15)
+    have hsum1 := congrArg (fun a : ℝ => a*z 1) hsum
+    nlinarith only [hp,heq,h1,h2,h5,hsum1]
+  · have h2 := mul_nonpos_of_nonneg_of_nonpos hB.le (sub_nonpos.mpr h32)
+    have h5 := mul_nonpos_of_nonneg_of_nonpos hC.le (sub_nonpos.mpr h35)
+    have h1 := mul_nonpos_of_nonpos_of_nonneg hE.le (sub_nonneg.mpr h13)
+    have hsum3 := congrArg (fun a : ℝ => a*z 3) hsum
+    nlinarith only [hp,heq,h1,h2,h5,hsum3]
+
+/-- The free 02 facings can be read from three shape inequalities. -/
+theorem capSegment02_facings {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0))) :
+    0 < ⟪(s0x_fac29 N.facets).N 5,x 2-x 0⟫ ∧
+      0 < ⟪(s0x_fac29 N.facets).N 7,x 2-x 0⟫ ∧
+      0 < ⟪(s0x_fac29 N.facets).N 8,x 2-x 0⟫ := by
+  have hD : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  have h5 :
+      ⟪(s0x_fac29 N.facets).N 5,x 2-x 0⟫ = N.D^2*(N.h0-N.h2) := by
+    rw [(s0x_fac29 N.facets).inner_sub]
+    change N.f1456.f (x 2) - N.f1456.f (x 0) = _
+    simp only [NF29.f1456,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have h7 :
+      ⟪(s0x_fac29 N.facets).N 7,x 2-x 0⟫ =
+        N.D^2*(N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0)) := by
+    rw [(s0x_fac29 N.facets).inner_sub]
+    change N.f346.f (x 2) - N.f346.f (x 0) = _
+    simp only [NF29.f346,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  have h8 :
+      ⟪(s0x_fac29 N.facets).N 8,x 2-x 0⟫ =
+        N.D^2*((1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0))) := by
+    rw [(s0x_fac29 N.facets).inner_sub]
+    change N.f356.f (x 2) - N.f356.f (x 0) = _
+    simp only [NF29.f356,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D]
+    ring
+  rw [h5,h7,h8]
+  exact ⟨mul_pos hD (sub_pos.mpr hh),mul_pos hD h346,mul_pos hD h356⟩
+
+theorem Chamber29Remaining.segment02_1235_alternates {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0))) :
+    let z := fun i : Fin 7 => ⟪x i,x 2-x 0⟫
+    NF29.Alt4 (z 1) (z 2) (z 3) (z 5) := by
+  let z := fun i : Fin 7 => ⟪x i,x 2-x 0⟫
+  obtain ⟨h5,h7,h8⟩ := capSegment02_facings N hh h346 h356
+  have hn : ¬ RobUni (fun i : ZMod 4 => z ((![1,2,3,5] : ZMod 4 → Fin 7) i)) :=
+    fun hu => h.genResid.1 _ _ _ (capSegment02_1235 N h5 h7 h8 hu)
+  exact NF29.alt4_of_not_robUni_four hn
 
 end Minimality.H29
