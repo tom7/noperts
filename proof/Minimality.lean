@@ -1319,7 +1319,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         exact hnR (N.isRupert_K1_Z hK1 hZ)
       · by_cases hOB : inner ℝ (x 3 - x 6) (x 4 - x 6) ≤ 0 ∧ inner ℝ (x 3 - x 6) (x 5 - x 6) ≤ 0 ∧
             inner ℝ (x 4 - x 6) (x 5 - x 6) ≤ 0
-        · rcases Minimality.H29.type29_cap0153_or_remaining N hK1 hZ hOB with hRup | ⟨y, M, hy, hCh, hcap⟩
+        · rcases Minimality.H29.type29_cap_or_remaining N hK1 hZ hOB with hRup | ⟨y, M, hy, hCh, hcap⟩
           · exact hnR hRup
           have hyN : IsNopert (Finset.univ.image y) := hy.symm ▸ hN
           have hcard : ∀ i : Fin 9, 3 ≤ (Minimality.H21.s0x_S29 i).card := by decide

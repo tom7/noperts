@@ -374,7 +374,7 @@ set_option maxHeartbeats 800000 in
 /-- Direct cap-arc cover by a split antipodal edge and corner.
 The geometric guards use only projected orientations and linear forms
 in the view. -/
-theorem isRupert_of_capArcSplitRows {x : Fin 7 → ℝ³} (N : NF29 x) (ho : OB6 x)
+theorem capSandwichClosedFree29_of_arcSplitRows {x : Fin 7 → ℝ³}
     {f : ℝ³} (hf : Cap29Foot x f) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1)
     (j : Fin 7) (hj : j = 4 ∨ j = 5)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) (lab : ZMod k → Fin 6) (a c : ZMod k) (σ : ℝ)
@@ -386,13 +386,12 @@ theorem isRupert_of_capArcSplitRows {x : Fin 7 → ℝ³} (N : NF29 x) (ho : OB6
       Split.StrictRimN (capBase29 x) w lab ∧ Split.HiddenInTriangles (capBase29 x) w lab ∧
       Split.SplitRows X w a c σ ∧ ⟪E,w⟫ ≠ 0 ∧
       ⟪E,E⟫*⟪C,w⟫-⟪C,E⟫*⟪E,w⟫ ≠ 0) :
-    IsRupert (Finset.univ.image x) := by
+    CapSandwichClosedFree29 x := by
   obtain ⟨hrim,hhid,hrows,hd,hgap⟩ := h
   let w := capArcView (x 3-f) (x j-f) t
   have hgap' := (Split.levelGap_ne_zero_iff (fun i => capBase29 x (lab i)) w a c hd).2 hgap
   have hfree := Split.freeAt_of_splitRows hk (capBase29 x) w lab hinj hrim hhid a c σ hrows hd hgap'
   rw [image_capBase29] at hfree
-  exact isRupert_of_capSandwichFree29 N ho
-    (capSandwichClosedFree29_iff.mp (capSandwichClosedFree29_of_arc hf ht j hj hfree))
+  exact capSandwichClosedFree29_of_arc hf ht j hj hfree
 
 end Minimality.H29

@@ -127,11 +127,11 @@ set_option maxHeartbeats 800000 in
 /-- A finite bound comparison closes the entire 0153 edge-15 sector.
 The two triangles are discrete choices. No view or motion is an
 assumption of the guard. -/
-theorem isRupert_of_cap0153Bounds {x : Fin 7 → ℝ³} (N : NF29 x) (ho : OB6 x)
+theorem capSandwichClosedFree29_of_0153Bounds {x : Fin 7 → ℝ³} (N : NF29 x)
     {f : ℝ³} (hf : Cap29Foot x f) (j : Fin 7) (hj : j = 4 ∨ j = 5)
     (a b c d e g : Fin 6)
     (h : CapArcBounds (cap0153Normals x a b c d e g) (x 3-f) (x j-f)) :
-    IsRupert (univ.image x) := by
+    CapSandwichClosedFree29 x := by
   classical
   let X := capBase29 x
   obtain ⟨t,ht,hrow⟩ := (capArcBounds_iff _ _ _).1 h
@@ -176,7 +176,7 @@ theorem isRupert_of_cap0153Bounds {x : Fin 7 → ℝ³} (N : NF29 x) (ho : OB6 x
       -Split.det3 (x 5-x 1) (x 0-x 3) w := by
     simp only [Split.det3]
     ring
-  apply isRupert_of_cap0153_edge15 N ho hf ⟨ht.1.le,ht.2.le⟩ j hj
+  apply capSandwichClosedFree29_of_0153_edge15 N hf ⟨ht.1.le,ht.2.le⟩ j hj
   exact ⟨cap0153_rim_of_normals x w hR,hH,sub_pos.mp h1,sub_pos.mp h5,sub_pos.mp h3,
     hswap.symm ▸ neg_neg_of_pos hopp⟩
 
@@ -187,23 +187,15 @@ noncomputable def Cap0153EndpointCover (x : Fin 7 → ℝ³) : Prop :=
     (CapArcBounds (cap0153Normals x 0 5 3 1 5 3) (x 3-f) (x j-f) ∨
       CapArcBounds (cap0153Normals x 0 1 3 1 5 3) (x 3-f) (x j-f))
 
-theorem isRupert_of_cap0153EndpointCover {x : Fin 7 → ℝ³} (N : NF29 x) (ho : OB6 x)
-    (h : Cap0153EndpointCover x) : IsRupert (univ.image x) := by
+theorem capSandwichClosedFree29_of_0153EndpointCover {x : Fin 7 → ℝ³} (N : NF29 x)
+    (h : Cap0153EndpointCover x) : CapSandwichClosedFree29 x := by
   obtain ⟨f,hf,j,hj,h | h⟩ := h
-  · exact isRupert_of_cap0153Bounds N ho hf j hj 0 5 3 1 5 3 h
-  · exact isRupert_of_cap0153Bounds N ho hf j hj 0 1 3 1 5 3 h
+  · exact capSandwichClosedFree29_of_0153Bounds N hf j hj 0 5 3 1 5 3 h
+  · exact capSandwichClosedFree29_of_0153Bounds N hf j hj 0 1 3 1 5 3 h
 
-/-- Try the endpoint guard before the general cap-cone and chamber tests. -/
-theorem type29_cap0153_or_remaining {x : Fin 7 → ℝ³} (N : NF29 x) (hk : K1_29 N)
-    (hZ : ¬ Z29 x) (hOB : OB6 x) :
-    IsRupert (univ.image x) ∨
-      ∃ (y : Fin 7 → ℝ³) (M : NF29 y), univ.image y = univ.image x ∧ Chamber29Remaining M ∧
-        ¬ CapSandwichClosedFree29 y := by
-  by_cases h : Cap0153EndpointCover x
-  · exact Or.inl (isRupert_of_cap0153EndpointCover N hOB h)
-  by_cases h' : Cap0153EndpointCover (x ∘ sigma29)
-  · have ho : OB6 (x ∘ sigma29) := ⟨hOB.2.1,hOB.1,(real_inner_comm _ _).le.trans hOB.2.2⟩
-    exact Or.inl (image_sigma29 x ▸ isRupert_of_cap0153EndpointCover N.sigma ho h')
-  exact type29_cap_or_remaining N hk hZ hOB
+/-- A cap-sandwich residue already rules out the finite 0153 guard. -/
+theorem CapSandwichHole29.not_endpointCover {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : CapSandwichHole29 N) : ¬ Cap0153EndpointCover x :=
+  fun hcover => h.2 (capSandwichClosedFree29_of_0153EndpointCover N hcover)
 
 end Minimality.H29

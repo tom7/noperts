@@ -43,7 +43,7 @@ set_option maxHeartbeats 800000 in
 /-- A strict split on a cap arc survives both level ties, provided
 neither of the two nondegeneracy forms vanishes identically along the
 arc. This includes views where both forms vanish simultaneously. -/
-theorem isRupert_of_capArcSplitRows_on_tie {x : Fin 7 → ℝ³} (N : NF29 x) (ho : OB6 x)
+theorem capSandwichClosedFree29_of_arcSplitRows_on_tie {x : Fin 7 → ℝ³}
     {f : ℝ³} (hf : Cap29Foot x f) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1)
     (j : Fin 7) (hj : j = 4 ∨ j = 5)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) (lab : ZMod k → Fin 6) (a c : ZMod k) (σ : ℝ)
@@ -58,7 +58,7 @@ theorem isRupert_of_capArcSplitRows_on_tie {x : Fin 7 → ℝ³} (N : NF29 x) (h
       Split.StrictRimN (capBase29 x) w lab ∧ Split.HiddenInTriangles (capBase29 x) w lab ∧
       Split.SplitRows X w a c σ ∧
       (⟪E,u⟫ ≠ 0 ∨ ⟪E,v⟫ ≠ 0) ∧ (⟪G,u⟫ ≠ 0 ∨ ⟪G,v⟫ ≠ 0)) :
-    IsRupert (univ.image x) := by
+    CapSandwichClosedFree29 x := by
   let u := x 3-f
   let v := x j-f
   let w := capArcView u v t
@@ -96,7 +96,7 @@ theorem isRupert_of_capArcSplitRows_on_tie {x : Fin 7 → ℝ³} (N : NF29 x) (h
   have hv : capArcView u v r = w+e • d := capArc_move u v s t e
   have hG'' : ⟪E,E⟫*⟪C,w+e • d⟫-⟪C,E⟫*⟪E,w+e • d⟫ ≠ 0 := by
     simpa only [G,inner_sub_left,real_inner_smul_left] using hG'
-  apply isRupert_of_capArcSplitRows N ho hf hrI j hj hk lab a c σ hinj
+  apply capSandwichClosedFree29_of_arcSplitRows hf hrI j hj hk lab a c σ hinj
   change Split.StrictRimN _ (capArcView u v r) _ ∧
     Split.HiddenInTriangles _ (capArcView u v r) _ ∧ Split.SplitRows X (capArcView u v r) a c σ ∧
     ⟪E,capArcView u v r⟫ ≠ 0 ∧ ⟪E,E⟫*⟪C,capArcView u v r⟫-⟪C,E⟫*⟪E,capArcView u v r⟫ ≠ 0
@@ -186,7 +186,7 @@ theorem capSplitRows0153 {x : Fin 7 → ℝ³} {w : ℝ³}
 set_option maxHeartbeats 800000 in
 /-- A uniform cover on the 0153 rim for edge 15 and pivot 0.
 The base geometry removes both nondegeneracy checks. -/
-theorem isRupert_of_cap0153_edge15 {x : Fin 7 → ℝ³} (N : NF29 x) (ho : OB6 x)
+theorem capSandwichClosedFree29_of_0153_edge15 {x : Fin 7 → ℝ³} (N : NF29 x)
     {f : ℝ³} (hf : Cap29Foot x f) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1)
     (j : Fin 7) (hj : j = 4 ∨ j = 5)
     (h : let w := capArcView (x 3-f) (x j-f) t
@@ -194,10 +194,10 @@ theorem isRupert_of_cap0153_edge15 {x : Fin 7 → ℝ³} (N : NF29 x) (ho : OB6 
       Split.HiddenInTriangles (capBase29 x) w capRim0153 ∧
       ⟪x 0,w⟫ < ⟪x 1,w⟫ ∧ ⟪x 5,w⟫ < ⟪x 0,w⟫ ∧ ⟪x 3,w⟫ < ⟪x 0,w⟫ ∧
       Split.det3 (x 0-x 3) (x 5-x 1) w < 0) :
-    IsRupert (univ.image x) := by
+    CapSandwichClosedFree29 x := by
   obtain ⟨hr,hh,h1,h5,h3,hopp⟩ := h
   have hi : Function.Injective capRim0153 := by decide
-  apply isRupert_of_capArcSplitRows_on_tie N ho hf ht j hj (by decide) capRim0153 1 0 1 hi
+  apply capSandwichClosedFree29_of_arcSplitRows_on_tie hf ht j hj (by decide) capRim0153 1 0 1 hi
   refine ⟨hr,hh,capSplitRows0153 hr h1 h5 h3 hopp,?_,?_⟩
   · change ⟪x 5-x 1,x 3-f⟫ ≠ 0 ∨ ⟪x 5-x 1,x j-f⟫ ≠ 0
     by_contra! hz
