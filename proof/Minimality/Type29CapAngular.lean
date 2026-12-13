@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29CapCircuits
+public import Mathlib.Analysis.Convex.Radon
 
 @[expose] public section
 
@@ -238,6 +239,33 @@ theorem rimTorqueRows_iff {n k : ℕ} [NeZero k] (x : Fin n → ℝ³)
   simpa only [rimTorqueRows,RimSpinCircuits,Q,N,edge,he] using
     screenTorqueRows_iff w ω N Q (fun ib => hn ib.1)
 
+/-- If no angular velocity satisfies all strict torque rows, at most four
+rows already preclude one. This treats both spin signs at once. -/
+theorem torqueRows_small_obstruction (Q : Finset ℝ³)
+    (h : ¬ ∃ ω : ℝ³, ∀ q ∈ Q, 0 < ⟪q, ω⟫) :
+    ∃ T ⊆ Q, T.card ≤ 4 ∧ ¬ ∃ ω : ℝ³, ∀ q ∈ T, 0 < ⟪q, ω⟫ := by
+  classical
+  by_contra! hT
+  let F (q : ℝ³) : Set ℝ³ := {ω | 0 < ⟪q, ω⟫}
+  have hconv (q : ℝ³) : Convex ℝ (F q) := by
+    intro a ha b hb r s hr hs hrs
+    change 0 < ⟪q, a⟫ at ha
+    change 0 < ⟪q, b⟫ at hb
+    change 0 < ⟪q, r • a + s • b⟫
+    rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
+    rcases hr.eq_or_lt with h0 | hpos
+    · have h1 : s = 1 := by linarith only [h0, hrs]
+      simpa [← h0, h1] using hb
+    · exact add_pos_of_pos_of_nonneg (mul_pos hpos ha) (mul_nonneg hs hb.le)
+  have hd : Module.finrank ℝ ℝ³ + 1 = 4 := by simp
+  obtain ⟨ω, hω⟩ := Convex.helly_theorem' (𝕜 := ℝ) (F := F) (s := Q)
+    (fun q _ => hconv q) (by
+      intro T hTQ hc
+      rw [hd] at hc
+      obtain ⟨ω, hω⟩ := hT T hTQ hc
+      exact ⟨ω, Set.mem_iInter₂.mpr hω⟩)
+  exact h ⟨ω, Set.mem_iInter₂.mp hω⟩
+
 /-- When two normals in a balanced translation circuit are evaluated
 at one vertex, only the third normal and a relative position matter. -/
 theorem sharedVertexTorque (n₁ n₂ n₃ a c : ℝ³) (r s t : ℝ)
@@ -326,6 +354,27 @@ end Minimality.Split
 namespace Minimality.H29
 
 open H29K1
+
+/-- An interior or boundary cap ray with a strict rim has a small
+angular obstruction whenever the Type 29 cap test fails. -/
+theorem CapSandwichHole29.rimTorque_small_obstruction {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : CapSandwichHole29 N) {f : ℝ³} (hf : Cap29Foot x f)
+    (c : Fin 3 → ℝ) (hc : ∀ i, 0 ≤ c i) {k : ℕ} [NeZero k] (hk : 3 ≤ k)
+    (lab : ZMod k → Fin 6) (hinj : Function.Injective lab)
+    (hw : cap29Ray x f c ≠ 0)
+    (hrim : Split.StrictRimN (capBase29 x) (cap29Ray x f c) lab)
+    (hhid : Split.HiddenInTriangles (capBase29 x) (cap29Ray x f c) lab)
+    (hn : ∀ i, cross (capBase29 x (lab (i+1)) - capBase29 x (lab i)) (cap29Ray x f c) ≠ 0) :
+    ∃ T ⊆ Split.rimTorqueRows (capBase29 x) lab (cap29Ray x f c),
+      T.card ≤ 4 ∧ ¬ ∃ ω : ℝ³, ∀ q ∈ T, 0 < ⟪q, ω⟫ := by
+  apply Split.torqueRows_small_obstruction
+  rintro ⟨ω, hω⟩
+  have hfree := Split.freeAt_of_rimSpinCircuits hk (capBase29 x) lab _ ω hw hinj hrim hhid hn
+    ((Split.rimTorqueRows_iff _ _ _ _ hn).mp hω)
+  rw [image_capBase29] at hfree
+  exact h.2 ⟨f, hf, c, hc, hfree⟩
+
+#print axioms CapSandwichHole29.rimTorque_small_obstruction
 
 /-- A cap-arc certificate with no unknown translation or rotation.
 Only the view, its rim, and the chosen spin sign enter the test. -/
