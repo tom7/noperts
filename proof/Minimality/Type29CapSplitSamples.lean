@@ -24,6 +24,23 @@ theorem CapSameSign.mul_pos {a b c d r : ℝ} (h : CapSameSign a b) (h' : CapSam
   have hn : a * c < 0 ↔ b * d < 0 := by simp only [mul_neg_iff, h.1, h.2, h'.1, h'.2]
   simp only [mul_pos_iff, hp, hn]
 
+/-- A strict sign at the source persists at the destination. -/
+def CapKeepsSign (a b : ℝ) : Prop :=
+  (0 < b → 0 < a) ∧ (b < 0 → a < 0)
+
+theorem CapKeepsSign.ne_zero {a b : ℝ} (h : CapKeepsSign a b) (hb : b ≠ 0) : a ≠ 0 :=
+  (lt_or_gt_of_ne hb).elim (fun hn => (h.2 hn).ne) (fun hp => (h.1 hp).ne')
+
+theorem CapKeepsSign.mul_pos {a b c d r : ℝ} (h : CapKeepsSign a b)
+    (h' : CapKeepsSign c d) (hp : 0 < r * (b * d)) : 0 < r * (a * c) := by
+  rcases mul_pos_iff.mp hp with ⟨hr, hp⟩ | ⟨hr, hn⟩
+  · exact _root_.mul_pos hr ((mul_pos_iff.mp hp).elim
+      (fun hbd => _root_.mul_pos (h.1 hbd.1) (h'.1 hbd.2))
+      (fun hbd => mul_pos_of_neg_of_neg (h.2 hbd.1) (h'.2 hbd.2)))
+  · exact mul_pos_of_neg_of_neg hr ((mul_neg_iff.mp hn).elim
+      (fun hbd => mul_neg_of_pos_of_neg (h.1 hbd.1) (h'.2 hbd.2))
+      (fun hbd => mul_neg_of_neg_of_pos (h.2 hbd.1) (h'.1 hbd.2)))
+
 private theorem capSplitScreen (a b w : ℝ³) :
     ⟪cross a b,w⟫ = Split.det3 a b w := by
   simp only [Split.inner3, Split.det3, Split.cross_0, Split.cross_1, Split.cross_2]
@@ -67,7 +84,7 @@ def CapStrictSplit (x : Fin 6 → ℝ³) (w : ℝ³) {k : ℕ} [NeZero k]
 
 private theorem capHidden_transport {x : Fin 6 → ℝ³} {s t : ℝ³} {k : ℕ}
     {lab : ZMod k → Fin 6} (hh : Split.HiddenInTriangles x t lab)
-    (hc : ∀ i j k l : Fin 6, CapSameSign
+    (hc : ∀ i j k l : Fin 6, CapKeepsSign
       (Split.det3 (x j-x i) (x l-x k) s) (Split.det3 (x j-x i) (x l-x k) t)) :
     Split.HiddenInTriangles x s lab := by
   intro m hm
@@ -75,9 +92,9 @@ private theorem capHidden_transport {x : Fin 6 → ℝ³} {s t : ℝ³} {k : ℕ
   obtain ⟨i, _, rfl⟩ := mem_image.mp hp
   obtain ⟨j, _, rfl⟩ := mem_image.mp hq
   obtain ⟨l, _, rfl⟩ := mem_image.mp hr
-  exact ⟨x i, hp, x j, hq, x l, hr, (hc i j i l).1.mpr h1,
-    (hc i j i m).1.mpr h2, (hc j l j m).1.mpr h3,
-    (hc l i l m).1.mpr h4⟩
+  exact ⟨x i, hp, x j, hq, x l, hr, (hc i j i l).1 h1,
+    (hc i j i m).1 h2, (hc j l j m).1 h3,
+    (hc l i l m).1 h4⟩
 
 private theorem capSplitEdge_mem (x : Fin 6 → ℝ³) (i j : Fin 6) :
     x j-x i ∈ capSplitEdges x := by
@@ -106,15 +123,15 @@ private theorem capSplitNormal_mem_gap {x : Fin 6 → ℝ³} {e f : ℝ³}
 
 attribute [local irreducible] capSplitEdges capSplitNormals
 
-theorem CapStrictSplit.transport {x : Fin 6 → ℝ³} {s t : ℝ³} {k : ℕ} [NeZero k]
+theorem CapStrictSplit.transport_strict {x : Fin 6 → ℝ³} {s t : ℝ³} {k : ℕ} [NeZero k]
     {lab : ZMod k → Fin 6} {a c : ZMod k} {σ : ℝ}
     (h : CapStrictSplit x t (k := k) lab a c σ)
-    (hs : ∀ n ∈ capSplitNormals x, CapSameSign ⟪n,s⟫ ⟪n,t⟫) :
+    (hs : ∀ n ∈ capSplitNormals x, CapKeepsSign ⟪n,s⟫ ⟪n,t⟫) :
     CapStrictSplit x s (k := k) lab a c σ := by
-  have hd (i j : Fin 6) : CapSameSign ⟪x j-x i,s⟫ ⟪x j-x i,t⟫ :=
+  have hd (i j : Fin 6) : CapKeepsSign ⟪x j-x i,s⟫ ⟪x j-x i,t⟫ :=
     hs (x j-x i) (capSplitNormal_mem_edge (x := x) (e := x j-x i) (capSplitEdge_mem x i j))
   have hc (i j p q : Fin 6) :
-      CapSameSign (Split.det3 (x j-x i) (x q-x p) s)
+      CapKeepsSign (Split.det3 (x j-x i) (x q-x p) s)
         (Split.det3 (x j-x i) (x q-x p) t) := by
     rw [← capSplitScreen, ← capSplitScreen]
     exact hs (cross (x j-x i) (x q-x p))
@@ -124,12 +141,12 @@ theorem CapStrictSplit.transport {x : Fin 6 → ℝ³} {s t : ℝ³} {k : ℕ} [
   obtain ⟨hr, hh, hp, he, hg⟩ := h
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro m i h1 h2
-    exact (hc (lab i) (lab (i+1)) (lab i) m).1.mpr (hr m i h1 h2)
+    exact (hc (lab i) (lab (i+1)) (lab i) m).1 (hr m i h1 h2)
   · exact capHidden_transport hh hc
   · intro i j h1 h2 h3
     exact ((hd (lab c) (lab j)).mul_pos
-      (hc (lab i) (lab (i+1)) (lab a) (lab (a+1)))).mpr (hp i j h1 h2 h3)
-  · exact (hd (lab a) (lab (a+1))).ne_zero.mpr he
+      (hc (lab i) (lab (i+1)) (lab a) (lab (a+1)))) (hp i j h1 h2 h3)
+  · exact (hd (lab a) (lab (a+1))).ne_zero he
   · let E := x (lab (a+1))-x (lab a)
     let C := x (lab c)-x (lab a)
     have hG := hs (⟪E,E⟫ • C-⟪C,E⟫ • E)
@@ -137,7 +154,14 @@ theorem CapStrictSplit.transport {x : Fin 6 → ℝ³} {s t : ℝ³} {k : ℕ} [
         (capSplitEdge_mem x (lab a) (lab c)))
     have ht : ⟪⟪E,E⟫ • C-⟪C,E⟫ • E,t⟫ ≠ 0 := by
       simpa only [E, C, inner_sub_left, real_inner_smul_left] using hg
-    simpa only [E, C, inner_sub_left, real_inner_smul_left] using hG.ne_zero.mpr ht
+    simpa only [E, C, inner_sub_left, real_inner_smul_left] using hG.ne_zero ht
+
+theorem CapStrictSplit.transport {x : Fin 6 → ℝ³} {s t : ℝ³} {k : ℕ} [NeZero k]
+    {lab : ZMod k → Fin 6} {a c : ZMod k} {σ : ℝ}
+    (h : CapStrictSplit x t (k := k) lab a c σ)
+    (hs : ∀ n ∈ capSplitNormals x, CapSameSign ⟪n,s⟫ ⟪n,t⟫) :
+    CapStrictSplit x s (k := k) lab a c σ :=
+  h.transport_strict (fun n hn => ⟨(hs n hn).1.mpr, (hs n hn).2.mpr⟩)
 
 attribute [local irreducible] capNormalSamples CapStrictSplit
 set_option maxHeartbeats 800000 in
