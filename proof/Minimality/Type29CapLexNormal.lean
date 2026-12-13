@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29CapSplitTies
+public import Minimality.Type29CapSplitSamples
 
 @[expose] public section
 
@@ -86,14 +87,11 @@ def CapLexNormalSplit (x : Fin 7 → ℝ³) (u v : ℝ³) {k : ℕ} [NeZero k]
   (⟪E,u⟫ ≠ 0 ∨ ⟪E,v⟫ ≠ 0) ∧ (⟪G,u⟫ ≠ 0 ∨ ⟪G,v⟫ ≠ 0)
 
 set_option maxHeartbeats 800000 in
-theorem capSandwichClosedFree29_of_lexNormal {x : Fin 7 → ℝ³} {f : ℝ³}
-    (hf : Cap29Foot x f) (j : Fin 7) (hj : j = 4 ∨ j = 5)
-    {k : ℕ} [NeZero k] (hk : 3 ≤ k) (lab : ZMod k → Fin 6)
-    (hinj : Function.Injective lab) (a c : ZMod k) (positive : Bool)
-    (h : CapLexNormalSplit x (x 3-f) (x j-f) (k := k) lab a c positive) :
-    CapSandwichClosedFree29 x := by
-  let u := x 3-f
-  let v := x j-f
+theorem capLexNormalSplit_eventually {x : Fin 7 → ℝ³} {u v : ℝ³}
+    {k : ℕ} [NeZero k] (lab : ZMod k → Fin 6) (a c : ZMod k) (positive : Bool)
+    (h : CapLexNormalSplit x u v (k := k) lab a c positive) :
+    ∀ᶠ t in 𝓝[>] (0 : ℝ), CapStrictSplit (capBase29 x) (capArcView u v t)
+      (k := k) lab a c (if positive then 1 else -1) := by
   let X := capBase29 x
   let Y := fun i => X (lab i)
   let σ : ℝ := if positive then 1 else -1
@@ -127,12 +125,95 @@ theorem capSandwichClosedFree29_of_lexNormal {x : Fin 7 → ℝ³} {f : ℝ³}
       · exact Eventually.of_forall (fun _ _ _ h => (h hc).elim)
       exact (capLexSplitRow_ev _ _ _ u v positive (hS i l hi hl hc)).mono (fun _ h _ _ _ => h)
     · exact Eventually.of_forall (fun _ _ h => (hl h).elim)
+  have hne (n : ℝ³) (hn : ⟪n,u⟫ ≠ 0 ∨ ⟪n,v⟫ ≠ 0) :
+      ∀ᶠ t in 𝓝[>] (0 : ℝ), ⟪n,capArcView u v t⟫ ≠ 0 := by
+    by_cases hu : ⟪n,u⟫ = 0
+    · have hv := hn.resolve_left (not_not.mpr hu)
+      filter_upwards [self_mem_nhdsWithin] with t ht
+      rw [capLexInner,hu,sub_zero,zero_add]
+      exact mul_ne_zero ht.ne' hv
+    · have H := Split.HEL.ev_pos_of_cont
+        (g := fun t : ℝ => (⟪n,u⟫+t*(⟪n,v⟫-⟪n,u⟫))^2)
+        (by fun_prop) (by simpa using sq_pos_of_ne_zero hu)
+      filter_upwards [H] with t ht
+      rw [capLexInner]
+      exact fun hz => ht.ne' (by simp [hz])
+  let E := Y (a+1)-Y a
+  let C := Y c-Y a
+  let G := ⟪E,E⟫ • C-⟪C,E⟫ • E
+  filter_upwards [hr,hh,hs,hne E hE,hne G hG] with t hr hh hs hE hG
+  refine ⟨hr,hh,hs,hE,?_⟩
+  simpa only [G,E,C,Y,X,inner_sub_left,real_inner_smul_left] using hG
+
+theorem capSandwichClosedFree29_of_lexArcStart {x : Fin 7 → ℝ³} {f : ℝ³}
+    (hf : Cap29Foot x f) (j : Fin 7) (hj : j = 4 ∨ j = 5)
+    {k : ℕ} [NeZero k] (hk : 3 ≤ k) (lab : ZMod k → Fin 6)
+    (hinj : Function.Injective lab) (a c : ZMod k) (positive : Bool)
+    {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1)
+    (h : CapLexNormalSplit x (capArcView (x 3-f) (x j-f) s) (x j-f)
+      (k := k) lab a c positive) : CapSandwichClosedFree29 x := by
+  let u := x 3-f
+  let v := x j-f
   have hI : ∀ᶠ t in 𝓝[>] (0 : ℝ), t ∈ Set.Icc (0 : ℝ) 1 := by
     filter_upwards [self_mem_nhdsWithin,
       Split.HEL.ev_pos_of_cont (g := fun t : ℝ => 1-t) (by fun_prop) (by simp)] with t h0 h1
     exact ⟨h0.le,(sub_pos.mp h1).le⟩
-  obtain ⟨t,ht,hr,hh,hs⟩ := (hI.and (hr.and (hh.and hs))).exists
-  exact capSandwichClosedFree29_of_arcSplitRows_on_tie hf ht j hj hk lab a c σ hinj
-    ⟨hr,hh,hs,hE,hG⟩
+  obtain ⟨t,ht,hcert⟩ := (hI.and
+    (capLexNormalSplit_eventually lab a c positive h)).exists
+  let r := s+t*(1-s)
+  have hr : r ∈ Set.Icc (0 : ℝ) 1 := by
+    constructor
+    · exact add_nonneg hs.1 (mul_nonneg ht.1 (sub_nonneg.mpr hs.2))
+    · dsimp only [r]
+      nlinarith only [mul_nonneg (sub_nonneg.mpr ht.2) (sub_nonneg.mpr hs.2)]
+  have heq : capArcView (capArcView u v s) v t = capArcView u v r := by
+    simp only [capArcView,smul_add,smul_smul,r]
+    rw [show (1-t)*(1-s) = 1-(s+t*(1-s)) by ring, add_assoc, ← add_smul,
+      show (1-t)*s+t = s+t*(1-s) by ring]
+  exact capSandwichClosedFree29_of_arcSplitRows hf hr j hj hk lab a c
+    (if positive then 1 else -1) hinj (heq ▸ hcert)
+
+theorem capSandwichClosedFree29_of_lexNormal {x : Fin 7 → ℝ³} {f : ℝ³}
+    (hf : Cap29Foot x f) (j : Fin 7) (hj : j = 4 ∨ j = 5)
+    {k : ℕ} [NeZero k] (hk : 3 ≤ k) (lab : ZMod k → Fin 6)
+    (hinj : Function.Injective lab) (a c : ZMod k) (positive : Bool)
+    (h : CapLexNormalSplit x (x 3-f) (x j-f) (k := k) lab a c positive) :
+    CapSandwichClosedFree29 x := by
+  apply capSandwichClosedFree29_of_lexArcStart hf j hj hk lab hinj a c positive
+    (s := 0) ⟨le_rfl,zero_le_one⟩
+  simpa [capArcView] using h
+
+/-- A depth-tied view picked by exact interpolation. -/
+noncomputable def capDepthTie (D u v : ℝ³) : ℝ :=
+  ⟪D,u⟫ / (⟪D,u⟫-⟪D,v⟫)
+
+theorem capDepthTie_zero (D u v : ℝ³) (h : ⟪D,u⟫ ≠ ⟪D,v⟫) :
+    ⟪D,capArcView u v (capDepthTie D u v)⟫ = 0 := by
+  rw [capLexInner,capDepthTie]
+  field_simp [sub_ne_zero.mpr h]
+  ring
+
+/-- The depth ties 01 and 12 on the arc toward vertex 4. Each is
+tested on the side of increasing arc parameter. -/
+def CapTwoDepthTies (x : Fin 7 → ℝ³) (f : ℝ³) : Prop :=
+  let u := x 3-f
+  let v := x 4-f
+  ∃ D : ℝ³, (D = x 1-x 0 ∨ D = x 2-x 1) ∧
+    ⟪D,u⟫ ≠ ⟪D,v⟫ ∧ capDepthTie D u v ∈ Set.Ico (0 : ℝ) 1 ∧
+    ∃ (k : ℕ) (_ : 3 ≤ k) (_ : NeZero k) (lab : ZMod k → Fin 6),
+      Function.Injective lab ∧ ∃ (a c : ZMod k) (positive : Bool),
+        CapLexNormalSplit x (capArcView u v (capDepthTie D u v)) v
+          (k := k) lab a c positive
+
+theorem capSandwichClosedFree29_of_twoDepthTies {x : Fin 7 → ℝ³} {f : ℝ³}
+    (hf : Cap29Foot x f) (h : CapTwoDepthTies x f) : CapSandwichClosedFree29 x := by
+  obtain ⟨D,_,_,hs,k,hk,hk0,lab,hinj,a,c,positive,hcert⟩ := h
+  let _ := hk0
+  exact capSandwichClosedFree29_of_lexArcStart hf 4 (Or.inl rfl) hk lab hinj a c positive
+    ⟨hs.1,hs.2.le⟩ hcert
+
+theorem CapSandwichHole29.no_twoDepthTies {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : CapSandwichHole29 N) {f : ℝ³} (hf : Cap29Foot x f) : ¬ CapTwoDepthTies x f :=
+  fun ht => h.2 (capSandwichClosedFree29_of_twoDepthTies hf ht)
 
 end Minimality.H29
