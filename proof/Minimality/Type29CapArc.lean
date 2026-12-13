@@ -89,14 +89,12 @@ theorem capArcOrient_signStable (x : Fin 6 → ℝ³) (u v : ℝ³)
     simp only [mul_pos_iff, mul_neg_iff, hs, ht, true_and, hs.not_gt, ht.not_gt,
       false_and, false_or]
 
-/-- An arc certificate rules out the canonical residue. Either base
-edge may be used, and the endpoints are allowed. -/
-theorem CapSandwichHole29.no_arc_free {x : Fin 7 → ℝ³} {N : NF29 x}
-    (h : CapSandwichHole29 N) {f : ℝ³} (hf : Cap29Foot x f) {t : ℝ}
-    (ht : t ∈ Set.Icc (0 : ℝ) 1) (j : Fin 7) (hj : j = 4 ∨ j = 5) :
-    ¬ Split.FreeAt ((univ.erase 6).image x) (capArcView (x 3-f) (x j-f) t) := by
-  intro hfree
-  apply h.2
+/-- A free view on either closed boundary arc is a cap certificate. -/
+theorem capSandwichClosedFree29_of_arc {x : Fin 7 → ℝ³} {f : ℝ³}
+    (hf : Cap29Foot x f) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1)
+    (j : Fin 7) (hj : j = 4 ∨ j = 5)
+    (hfree : Split.FreeAt ((univ.erase 6).image x) (capArcView (x 3-f) (x j-f) t)) :
+    CapSandwichClosedFree29 x := by
   rcases hj with rfl | rfl
   · refine ⟨f,hf,![1-t,t,0],?_,?_⟩
     · intro i
@@ -112,5 +110,12 @@ theorem CapSandwichHole29.no_arc_free {x : Fin 7 → ℝ³} {N : NF29 x}
       · exact le_rfl
       · exact ht.1
     · simpa [capArcView,cap29Ray] using hfree
+
+/-- No free view on either closed boundary arc survives the canonical residue. -/
+theorem CapSandwichHole29.no_arc_free {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : CapSandwichHole29 N) {f : ℝ³} (hf : Cap29Foot x f) {t : ℝ}
+    (ht : t ∈ Set.Icc (0 : ℝ) 1) (j : Fin 7) (hj : j = 4 ∨ j = 5) :
+    ¬ Split.FreeAt ((univ.erase 6).image x) (capArcView (x 3-f) (x j-f) t) :=
+  fun hfree => h.2 (capSandwichClosedFree29_of_arc hf ht j hj hfree)
 
 end Minimality.H29
