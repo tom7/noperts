@@ -53,4 +53,10 @@ public theorem headSelf2_of_3 (hL : HeadCE1LCTri) (h3 : HeadSelfOpen3) :
       have he1 : 1 ≤ Yf x 5 1 := le_of_not_gt he
       exact isRupert_of_LCTriAny F (hL x F s t hCR hb hb24 hts hc1 he1)
 
+/-- Unfold `HeadSelfOpen3` (for other modules). -/
+public theorem headSelfOpen3_apply (h : HeadSelfOpen3) :
+    ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
+      CoreRestDomain x F s t → b3 x ≤ 1 → b3 (x ∘ pi24) ≤ 1 → t ≤ s →
+      (Yf x 4 2 < 1 ∨ Yf x 5 1 < 1) → IsRupert (univ.image x) := h
+
 end Minimality.HeadCE1

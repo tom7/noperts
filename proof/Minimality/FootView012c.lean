@@ -242,4 +242,13 @@ public theorem v012MuNonneg : V012MuNonneg := by
   · rw [Minimality.FootView012.M22_012_eq]; exact hM.ne'
   · rw [Minimality.FootView012.mu012_eq]; exact hmu
 
+/-- Unfold `HeadCE1Rup5` (for other modules). -/
+public theorem headCE1Rup5_apply (h : HeadCE1Rup5) :
+    ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
+      CoreRestDomain x F s t → b3 x ≤ 1 → b3 (x ∘ pi24) ≤ 1 → t ≤ s →
+      1 ≤ Yf x 4 2 → 1 ≤ Yf x 5 1 →
+      (HeadCE1Exc2 x F ∨ LC012Tie x F) →
+      (HeadCE1Exc2 (x ∘ pi24) (sym24 F) ∨ LC012Tie (x ∘ pi24) (sym24 F)) →
+      IsRupert (univ.image x) := h
+
 end Minimality.FootView012c
