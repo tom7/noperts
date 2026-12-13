@@ -86,6 +86,7 @@ public import Minimality.Type29CapSplitCone
 public import Minimality.Type29CapConeHelly
 public import Minimality.Type29CapSplitTies
 public import Minimality.Type29Cap1532
+public import Minimality.Type29Cap0341
 public import Minimality.Type29Cap0153Cover
 public import Minimality.Type29CornerOrtho
 public import Minimality.Type29CellII
