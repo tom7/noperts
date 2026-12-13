@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type29CapSplitTies
-public import Minimality.GenericAffineFeas
+public import Minimality.Type29CapConeHelly
 
 @[expose] public section
 
@@ -124,18 +124,15 @@ theorem cap0153Normals_card_le (x : Fin 7 → ℝ³) (a b c d e g : Fin 6) :
     (fourNormals_card_le _ _ _ _))
 
 set_option maxHeartbeats 800000 in
-/-- A finite bound comparison closes the entire 0153 edge-15 sector.
-The two triangles are discrete choices. No view or motion is an
-assumption of the guard. -/
-theorem capSandwichClosedFree29_of_0153Bounds {x : Fin 7 → ℝ³} (N : NF29 x)
-    {f : ℝ³} (hf : Cap29Foot x f) (j : Fin 7) (hj : j = 4 ∨ j = 5)
+private theorem cap0153_geometry_of_normals (x : Fin 7 → ℝ³) (w : ℝ³)
     (a b c d e g : Fin 6)
-    (h : CapArcBounds (cap0153Normals x a b c d e g) (x 3-f) (x j-f)) :
-    CapSandwichClosedFree29 x := by
+    (hrow : ∀ n ∈ cap0153Normals x a b c d e g, 0 < ⟪n,w⟫) :
+    Split.StrictRimN (capBase29 x) w capRim0153 ∧
+    Split.HiddenInTriangles (capBase29 x) w capRim0153 ∧
+    ⟪x 0,w⟫ < ⟪x 1,w⟫ ∧ ⟪x 5,w⟫ < ⟪x 0,w⟫ ∧ ⟪x 3,w⟫ < ⟪x 0,w⟫ ∧
+    Split.det3 (x 0-x 3) (x 5-x 1) w < 0 := by
   classical
   let X := capBase29 x
-  obtain ⟨t,ht,hrow⟩ := (capArcBounds_iff _ _ _).1 h
-  let w := capArcView (x 3-f) (x j-f) t
   have hR : ∀ n ∈ cap0153RimNormals x, 0 < ⟪n,w⟫ := by
     intro n hn
     apply hrow
@@ -176,9 +173,99 @@ theorem capSandwichClosedFree29_of_0153Bounds {x : Fin 7 → ℝ³} (N : NF29 x)
       -Split.det3 (x 5-x 1) (x 0-x 3) w := by
     simp only [Split.det3]
     ring
-  apply capSandwichClosedFree29_of_0153_edge15 N hf ⟨ht.1.le,ht.2.le⟩ j hj
   exact ⟨cap0153_rim_of_normals x w hR,hH,sub_pos.mp h1,sub_pos.mp h5,sub_pos.mp h3,
     hswap.symm ▸ neg_neg_of_pos hopp⟩
+
+set_option maxHeartbeats 800000 in
+/-- A finite bound comparison closes the entire 0153 edge-15 sector.
+The two triangles are discrete choices. No view or motion is an
+assumption of the guard. -/
+theorem capSandwichClosedFree29_of_0153Bounds {x : Fin 7 → ℝ³} (N : NF29 x)
+    {f : ℝ³} (hf : Cap29Foot x f) (j : Fin 7) (hj : j = 4 ∨ j = 5)
+    (a b c d e g : Fin 6)
+    (h : CapArcBounds (cap0153Normals x a b c d e g) (x 3-f) (x j-f)) :
+    CapSandwichClosedFree29 x := by
+  classical
+  let X := capBase29 x
+  obtain ⟨t,ht,hrow⟩ := (capArcBounds_iff _ _ _).1 h
+  let w := capArcView (x 3-f) (x j-f) t
+  exact capSandwichClosedFree29_of_0153_edge15 N hf ⟨ht.1.le,ht.2.le⟩ j hj
+    (cap0153_geometry_of_normals x w a b c d e g hrow)
+
+/-- The gap normal of the edge 15 split with pivot 0. -/
+noncomputable def cap0153GapNormal (x : Fin 7 → ℝ³) : ℝ³ :=
+  let E := x 5-x 1
+  let C := x 0-x 1
+  ⟪E,E⟫ • C - ⟪C,E⟫ • E
+
+/-- The 0153 rows with one strict orientation of the level gap. -/
+noncomputable def cap0153ConeNormals (x : Fin 7 → ℝ³) (a b c d e g : Fin 6)
+    (sign : Bool) : Finset ℝ³ := by
+  classical
+  exact insert (if sign then cap0153GapNormal x else -cap0153GapNormal x)
+    (cap0153Normals x a b c d e g)
+
+theorem capSandwichClosedFree29_of_0153Cone {x : Fin 7 → ℝ³}
+    {f : ℝ³} (hf : Cap29Foot x f) (a b c d e g : Fin 6) (sign : Bool)
+    (h : CapConeRows (cap0153ConeNormals x a b c d e g sign) (x 3-f) (x 4-f) (x 5-f)) :
+    CapSandwichClosedFree29 x := by
+  classical
+  obtain ⟨s,hs,t,ht,hrow⟩ := (capConeRows_iff _ _ _ _).mp h
+  let w := x 3-f+s • (x 4-f)+t • (x 5-f)
+  obtain ⟨hr,hh,h1,h5,h3,hop⟩ := cap0153_geometry_of_normals x w a b c d e g
+    (fun n hn => hrow n (mem_insert_of_mem hn))
+  have he : ⟪x 5-x 1,w⟫ ≠ 0 := by
+    rw [inner_sub_left]
+    exact (sub_neg.mpr (h5.trans h1)).ne
+  have hgap : ⟪cap0153GapNormal x,w⟫ ≠ 0 := by
+    have hg := hrow _ (mem_insert_self
+      (if sign then cap0153GapNormal x else -cap0153GapNormal x) (cap0153Normals x a b c d e g))
+    cases sign
+    · exact (by simpa only [Bool.false_eq_true, ite_false, inner_neg_left, neg_pos] using hg :
+        ⟪cap0153GapNormal x,w⟫ < 0).ne
+    · exact (by simpa using hg : 0 < ⟪cap0153GapNormal x,w⟫).ne'
+  let X := fun i => capBase29 x (capRim0153 i)
+  have hgap' :
+      ⟪X (1+1)-X 1,X (1+1)-X 1⟫*⟪X 0-X 1,w⟫ -
+        ⟪X 0-X 1,X (1+1)-X 1⟫*⟪X (1+1)-X 1,w⟫ ≠ 0 := by
+    change ⟪x 5-x 1,x 5-x 1⟫*⟪x 0-x 1,w⟫ - ⟪x 0-x 1,x 5-x 1⟫*⟪x 5-x 1,w⟫ ≠ 0
+    simpa only [cap0153GapNormal, inner_sub_left, real_inner_smul_left] using hgap
+  have hg := (Split.levelGap_ne_zero_iff X w 1 0 he).2 hgap'
+  have hfree := Split.freeAt_of_splitRows (by decide : 3 ≤ 4) (capBase29 x) w capRim0153
+    (by decide) hr hh 1 0 1 (capSplitRows0153 hr h1 h5 h3 hop) he hg
+  rw [image_capBase29] at hfree
+  refine ⟨f,hf,![1,s,t],?_,?_⟩
+  · intro i
+    fin_cases i <;> simp [hs.le, ht.le]
+  · simpa [cap29Ray,w] using hfree
+
+/-- If triangle 012 is nonpositive at every generator, edge 01 cannot
+bound a strict 0153 rim anywhere in the closed cap cone. -/
+theorem not_strictRim0153_of_012_nonpos {x : Fin 7 → ℝ³} (f : ℝ³) (c : Fin 3 → ℝ)
+    (hc : ∀ i, 0 ≤ c i)
+    (h : let n := cross (x 1-x 0) (x 2-x 0)
+      ⟪n,x 3-f⟫ ≤ 0 ∧ ⟪n,x 4-f⟫ ≤ 0 ∧ ⟪n,x 5-f⟫ ≤ 0) :
+    ¬ Split.StrictRimN (capBase29 x) (cap29Ray x f c) capRim0153 := by
+  intro hr
+  have hpos := hr 2 0 (by decide) (by decide)
+  change 0 < Split.det3 (x 1-x 0) (x 2-x 0) (cap29Ray x f c) at hpos
+  rw [← cap0153_screen_det] at hpos
+  let n := cross (x 1-x 0) (x 2-x 0)
+  change 0 < ⟪n,cap29Ray x f c⟫ at hpos
+  have hnonpos : ⟪n,cap29Ray x f c⟫ ≤ 0 := by
+    simp only [cap29Ray,inner_add_right,real_inner_smul_right]
+    exact add_nonpos (add_nonpos (mul_nonpos_of_nonneg_of_nonpos (hc 0) h.1)
+      (mul_nonpos_of_nonneg_of_nonpos (hc 1) h.2.1))
+      (mul_nonpos_of_nonneg_of_nonpos (hc 2) h.2.2)
+  exact hpos.not_ge hnonpos
+
+theorem CapSandwichHole29.obstruction0153Cone {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : CapSandwichHole29 N) {f : ℝ³} (hf : Cap29Foot x f)
+    (a b c d e g : Fin 6) (sign : Bool) :
+    ∃ T ⊆ cap0153ConeNormals x a b c d e g sign,
+      T.card ≤ 3 ∧ ¬ CapConeRows T (x 3-f) (x 4-f) (x 5-f) :=
+  capConeRows_small_obstruction (fun hc => h.2
+    (capSandwichClosedFree29_of_0153Cone hf a b c d e g sign hc))
 
 /-- The two triangle choices seen in the 0153 sector. Vertex 4 is
 in 153; vertex 2 is in 053 or 013. -/
