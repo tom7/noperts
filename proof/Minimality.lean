@@ -82,6 +82,7 @@ public import Minimality.Type29CapCircuits
 public import Minimality.Type29CapAngular
 public import Minimality.Type29CapSplitSamples
 public import Minimality.Type29CapSplitCone
+public import Minimality.Type29CapConeHelly
 public import Minimality.Type29CapSplitTies
 public import Minimality.Type29Cap0153Cover
 public import Minimality.Type29CornerOrtho
