@@ -75,6 +75,7 @@ public import Minimality.Type29SaturationThreePiece
 public import Minimality.Type29CapSandwich
 public import Minimality.Type29CapArc
 public import Minimality.Type29CapCircuits
+public import Minimality.Type29CapAngular
 public import Minimality.Type29CornerOrtho
 public import Minimality.Type29CellII
 public import Minimality.Type29CellII41
