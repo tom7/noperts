@@ -122,7 +122,7 @@ theorem Chamber29Remaining.segment03_1235_alternates {x : Fin 7 → ℝ³} {N : 
   exact NF29.alt4_of_not_robUni_four hn
 
 /-- Eliminate the vertex 4 coordinate from x0 using x2. -/
-private theorem capSegment1235_balance {x : Fin 7 → ℝ³} (N : NF29 x) (w : ℝ³) :
+theorem capSegment1235_balance {x : Fin 7 → ℝ³} (N : NF29 x) (w : ℝ³) :
     let A := -N.a2
     let B := -N.a0
     let C := A*N.b0-B*N.b2

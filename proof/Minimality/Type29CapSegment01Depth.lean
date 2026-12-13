@@ -270,4 +270,46 @@ theorem Chamber29Remaining.segment02_1235_length01_bound {x : Fin 7 → ℝ³} {
   rw [show x 1-x 0 = (x 2-x 0)+(x 1-x 2) by abel,norm_add_sq_real]
   linarith only [hp]
 
+/-- The mixed depth order gives a shape-dependent contraction of
+edge 02 relative to 01 when both 1235 obstructions apply. -/
+theorem Chamber29Remaining.segment01_mixed_length_bound {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh0 : 1 < N.h0) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (h32 : ⟪x 3,x 1-x 0⟫ ≤ ⟪x 2,x 1-x 0⟫)
+    (h35 : ⟪x 3,x 1-x 0⟫ ≤ ⟪x 5,x 1-x 0⟫) :
+    (-N.a2+N.DG5)*‖x 2-x 0‖^2 ≤ N.DG5*‖x 1-x 0‖^2 := by
+  let w := x 1-x 0
+  let z := fun i : Fin 7 => ⟪x i,w⟫
+  let A := -N.a2
+  let B := -N.a0
+  let C := A*N.b0-B*N.b2
+  let D := A*N.h0-B*N.h2
+  let E := A-B-C-D
+  have heq : A*z 0 = B*z 2+C*z 5+D*z 3+E*z 1 := capSegment1235_balance N w
+  have hE : E = -N.DG5 := by dsimp only [E,A,B,C,D,NF29.DG5,NF29.D02,NF29.dG]; ring
+  have hsum : A = B+C+D+E := by dsimp only [E]; ring
+  have hB : 0 < B := neg_pos.mpr N.ha0
+  have hC : 0 < C := sub_pos.mpr
+    ((mul_neg_of_pos_of_neg hB N.hb2).trans (mul_pos (neg_pos.mpr h.1.1) h.1.2.1))
+  have hp2 := mul_nonneg hB.le (sub_nonneg.mpr h32)
+  have hp5 := mul_nonneg hC.le (sub_nonneg.mpr h35)
+  have he0 := congrArg (fun t : ℝ => t*z 0) hE
+  have he1 := congrArg (fun t : ℝ => t*z 1) hE
+  have he3 := congrArg (fun t : ℝ => t*z 3) hE
+  have hs3 := congrArg (fun t : ℝ => t*z 3) hsum
+  have hineq : (A+N.DG5)*(z 3-z 0) ≤ N.DG5*(z 1-z 0) := by
+    change 0 ≤ B*(z 2-z 3) at hp2
+    change 0 ≤ C*(z 5-z 3) at hp5
+    nlinarith only [heq,hp2,hp5,he0,he1,he3,hs3]
+  have hin : ‖x 2-x 0‖^2 ≤ z 3-z 0 := by
+    rw [← inner_sub_left]
+    exact h.segment01_depth3_lower hh0 hh h346 h356
+  have hhigh : z 1-z 0 = ‖x 1-x 0‖^2 := by
+    dsimp only [z,w]
+    rw [← inner_sub_left,real_inner_self_eq_norm_sq]
+  rw [hhigh] at hineq
+  have hpos : 0 < N.DG5 := N.hDG5
+  exact (mul_le_mul_of_nonneg_left hin (add_nonneg (neg_nonneg.mpr h.1.1.le) hpos.le)).trans hineq
+
 end Minimality.H29

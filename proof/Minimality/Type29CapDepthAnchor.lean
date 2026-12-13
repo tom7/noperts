@@ -72,6 +72,72 @@ theorem capDepthTies01_12_iff {x : Fin 7 → ℝ³} (N : NF29 x) {f : ℝ³}
   · rw [h2]
     exact mul_pos N.hh2 hlen
 
+/-- The 01 anchor is interior exactly when the 34 depth gap in
+the segment 01 view exceeds the normal contribution. -/
+theorem capDepthTie01_iff_segment_gap {x : Fin 7 → ℝ³} (N : NF29 x) {f : ℝ³}
+    (hf : Cap29Foot x f) :
+    let D := x 0-x 1
+    let u := x 3-f
+    let v := x 4-f
+    (⟪D,u⟫ ≠ ⟪D,v⟫ ∧ capDepthTie D u v ∈ Set.Ioo (0 : ℝ) 1) ↔
+      N.h0*‖u‖^2 < ⟪x 4-x 3,x 1-x 0⟫ := by
+  dsimp only
+  rw [capDepthTies01_12_iff N hf (x 4-f) _ (Or.inl rfl)]
+  have hd := (capFoot_depths N hf).1
+  have he : ⟪x 0-x 1,x 4-f⟫ =
+      N.h0*‖x 3-f‖^2 - ⟪x 4-x 3,x 1-x 0⟫ := by
+    rw [show x 4-f = (x 4-x 3)+(x 3-f) by abel,inner_add_right,hd,
+      real_inner_self_eq_norm_sq,show x 0-x 1 = -(x 1-x 0) by abel,inner_neg_left,
+      real_inner_comm (x 4-x 3) (x 1-x 0)]
+    ring
+  rw [he,sub_neg]
+
+/-- Express the 01 tie test using the cap foot coefficients and two
+ordinary depths along segment 01. -/
+theorem capDepthTie01_iff_sandwich {x : Fin 7 → ℝ³} (N : NF29 x) {f : ℝ³}
+    (hf : Cap29Foot x f) {a b : ℝ} (hfoot : f = x 6-a • (x 4-x 6)-b • (x 5-x 6)) :
+    let D := x 0-x 1
+    let u := x 3-f
+    let v := x 4-f
+    let w := x 1-x 0
+    (⟪D,u⟫ ≠ ⟪D,v⟫ ∧ capDepthTie D u v ∈ Set.Ioo (0 : ℝ) 1) ↔
+      0 < (1+a+b)*(N.s+N.t-1)*⟪x 1-x 4,w⟫ +
+        (N.t*(1+a)-(1-N.t)*b)*⟪x 4-x 5,w⟫ := by
+  dsimp only
+  rw [capDepthTies01_12_iff N hf (x 4-f) _ (Or.inl rfl)]
+  let w := x 1-x 0
+  have hrel : x 4-x 6 = (N.s+N.t-1) • (x 1-x 4)+N.t • (x 4-x 5) := by
+    nf29_vec N
+  have hv : x 4-f = (1+a+b) • (x 4-x 6)-b • (x 4-x 5) := by
+    rw [hfoot]
+    simp only [add_smul,one_smul,smul_sub]
+    abel
+  rw [show x 0-x 1 = -w by dsimp only [w]; abel,inner_neg_left,neg_lt_zero,
+    real_inner_comm (x 4-f) w,hv,hrel]
+  simp only [inner_sub_left,inner_add_left,real_inner_smul_left]
+  constructor <;> intro h <;> nlinarith only [h]
+
+/-- In the indicated 01 depth order the cap sandwich gives an
+interior 01 tie as soon as the foot coefficients meet one linear
+comparison. The comparison may be an equality. -/
+theorem capDepthTie01_of_sandwich_order {x : Fin 7 → ℝ³} (N : NF29 x) {f : ℝ³}
+    (hf : Cap29Foot x f) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hfoot : f = x 6-a • (x 4-x 6)-b • (x 5-x 6))
+    (hcoeff : (1-N.t)*b ≤ N.t*(1+a))
+    (h41 : ⟪x 4,x 1-x 0⟫ < ⟪x 1,x 1-x 0⟫)
+    (h54 : ⟪x 5,x 1-x 0⟫ ≤ ⟪x 4,x 1-x 0⟫) :
+    let D := x 0-x 1
+    let u := x 3-f
+    let v := x 4-f
+    ⟪D,u⟫ ≠ ⟪D,v⟫ ∧ capDepthTie D u v ∈ Set.Ioo (0 : ℝ) 1 := by
+  dsimp only
+  apply (capDepthTie01_iff_sandwich N hf hfoot).2
+  simp only [inner_sub_left]
+  exact add_pos_of_pos_of_nonneg
+    (mul_pos (mul_pos (add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg zero_lt_one ha) hb)
+      (sub_pos.mpr N.hst)) (sub_pos.mpr h41))
+    (mul_nonneg (sub_nonneg.mpr hcoeff) (sub_nonneg.mpr h54))
+
 /-- A depth comparison at the tied view has a division-free sign
 test whenever the tied row decreases strictly. -/
 theorem capDepthTie_inner_pos_iff (D R u v : ℝ³)
