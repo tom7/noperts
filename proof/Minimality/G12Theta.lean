@@ -1,6 +1,5 @@
 module
 
-public import Minimality.FootView016b
 public import Minimality.FrameMotionRows
 public import Minimality.Type24CoverOB1
 
