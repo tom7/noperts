@@ -92,6 +92,7 @@ public import Minimality.Type29Cap1532
 public import Minimality.Type29Cap0341
 public import Minimality.Type29CapLexNormal
 public import Minimality.Type29CapDepthAnchor
+public import Minimality.Type29CapSegmentScreen
 public import Minimality.Type29Cap0153Cover
 public import Minimality.Type29CornerOrtho
 public import Minimality.Type29CellII
