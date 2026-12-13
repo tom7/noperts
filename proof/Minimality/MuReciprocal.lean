@@ -21,8 +21,9 @@ Proves:
 namespace Minimality.MuReciprocal
 
 open scoped RealInnerProductSpace Matrix
-open Minimality Minimality.H24K.SAT Minimality.T24.SAT Minimality.T24.Corner
-open Minimality.TailK2Close Minimality.Frame Minimality.FootView012
+open Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24.SAT Minimality.T24.Corner Minimality.T24.Kenobi
+open Minimality.TailK2Close Minimality.Frame Minimality.RimCell Minimality.CoverOB1
+open Minimality.TailR0Cells Minimality.FootView012
 
 /-! ### 1. A315 Theorem 1.1 (Universal OB1 + PD μ-Reciprocal Theorem) -/
 
@@ -373,5 +374,153 @@ theorem mo1_n4_V5_nonpos {w2 D01 b n4V n4V5 c1 c2 : ℝ}
       have : 0 < D01 * b * c2 := mul_pos (mul_pos hD01 hb) hc2pos
       have : w2 * n4V5 < 0 := by linarith
       exact ((mul_neg_iff.mp this).resolve_right (fun ⟨hh, _⟩ => by linarith)).2
+
+/-! ### 3. A319 Theorem G12a & Geometric Tie for MO1 -/
+
+/-- **A319 Theorem G12a (Left, algebraic):**
+On `cl(L1) ∪ cl(L2)` (`o4 * B ≥ A`), `B' * o4 > δ'` holds unconditionally
+for every PD + OB1 metric `G` (even without `o4 * o5 ≥ 1`). -/
+theorem G12a_L {g00 g11 u01 u02 u12 o4 : ℝ}
+    (hu02 : 0 ≤ u02) (hu12 : 0 ≤ u12)
+    (hA : 0 < g11 + u01) (hB : 0 < g00 + u01)
+    (hM22 : 0 < g00 * g11 - u01 ^ 2)
+    (hL : g11 + u01 ≤ o4 * (g00 + u01)) :
+    u01 - u12 < (g00 + u02) * o4 := by
+  let A := g11 + u01
+  let B := g00 + u01
+  let Bp := g00 + u02
+  let deltap := u01 - u12
+  have hBp : 0 < Bp := by dsimp [Bp]; linarith [show 0 < g00 by nlinarith [sq_nonneg u01]]
+  have hid : B * (Bp * o4 - deltap) =
+      (g00 * g11 - u01 ^ 2) + A * u02 + B * u12 + (o4 * B - A) * Bp := by
+    dsimp only [A, B, Bp, deltap]; ring
+  have hpos : 0 < B * (Bp * o4 - deltap) := by
+    rw [hid]
+    have h1 : 0 ≤ A * u02 := mul_nonneg hA.le hu02
+    have h2 : 0 ≤ B * u12 := mul_nonneg hB.le hu12
+    have h3 : 0 ≤ (o4 * B - A) * Bp := mul_nonneg (sub_nonneg.mpr hL) hBp.le
+    linarith
+  have : 0 < Bp * o4 - deltap := (mul_pos_iff_of_pos_left hB).mp hpos
+  linarith
+
+/-- **A319 Theorem G12a (Right, pi24 mirror):**
+On `cl(R1) ∪ cl(R2)` (`o5 * B' ≥ A'`), `B * o5 > δ` holds unconditionally. -/
+theorem G12a_R {g00 g22 u01 u02 u12 o5 : ℝ}
+    (hu01 : 0 ≤ u01) (hu12 : 0 ≤ u12)
+    (hAp : 0 < g22 + u02) (hBp : 0 < g00 + u02)
+    (hM11 : 0 < g00 * g22 - u02 ^ 2)
+    (hR : g22 + u02 ≤ o5 * (g00 + u02)) :
+    u02 - u12 < (g00 + u01) * o5 :=
+  G12a_L hu01 hu12 hAp hBp hM11 hR
+
+/-- **Geometric `G12a_L` in `Gm x`, `Yf x`, `V012 x`:**
+If `OB1 x` and `⟪F.N 4, V012 x⟫ ≤ 0` (`cl(L1) ∪ cl(L2)`), then
+`(-Gm x 0 1) - (-Gm x 1 2) < (Gm x 0 0 + (-Gm x 0 2)) * o4`
+where `o4 = (Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1`. -/
+theorem G12a_L_geom {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
+    (hb : 0 < Yf x 4 1)
+    (hA : 0 < Gm x 1 1 + (-Gm x 0 1)) (hB : 0 < Gm x 0 0 + (-Gm x 0 1))
+    (hM22 : 0 < Gm x 0 0 * Gm x 1 1 - (-Gm x 0 1) ^ 2)
+    (hn4V : ⟪F.N 4, V012 x⟫ ≤ 0) :
+    (-Gm x 0 1) - (-Gm x 1 2) <
+      (Gm x 0 0 + (-Gm x 0 2)) * ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) := by
+  have hu02 : 0 ≤ -Gm x 0 2 := by simpa [Gm, Minimality.CoverOB1.frameGram] using neg_nonneg.mpr hO.2.1
+  have hu12 : 0 ≤ -Gm x 1 2 := by simpa [Gm, Minimality.CoverOB1.frameGram] using neg_nonneg.mpr hO.2.2
+  have hk4 : 0 < -F.f 4 (x 1) := neg_pos.mpr (F.neg 4 1 (by decide))
+  have ev44 : F.f 4 (x 4) - F.f 4 (x 1) =
+      Yf x 4 0 * (F.f 4 (x 0) - F.f 4 (x 1)) + Yf x 4 1 * (F.f 4 (x 2) - F.f 4 (x 1)) +
+        Yf x 4 2 * (F.f 4 (x 6) - F.f 4 (x 1)) := by
+    have h4 := Minimality.Frame.frame_eq x 1 0 2 6 (Minimality.T24.TailCerts.frameE_det_ne_of_fac F) 4
+    have hsub : x 4 - x 1 =
+        Yf x 4 0 • (x 0 - x 1) + Yf x 4 1 • (x 2 - x 1) + Yf x 4 2 • (x 6 - x 1) := by
+      rw [sub_eq_iff_eq_add']; simpa [Yf, emb_frameE_eq] using h4
+    have hdot := congrArg (fun v => ⟪F.N 4, v⟫) hsub
+    simpa [F.inner_sub, inner_add_right, real_inner_smul_right] using hdot
+  rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at ev44
+  have h42 : Yf x 4 1 * ⟪F.N 4, x 2 - x 1⟫ =
+      (1 - Yf x 4 0 - Yf x 4 2) * (-F.f 4 (x 1)) := by
+    rw [F.inner_sub]; linear_combination -ev44
+  have hV_eq : ⟪F.N 4, V012 x⟫ =
+      (-F.f 4 (x 1)) * ((Gm x 1 1 - Gm x 0 1) -
+        ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) * (Gm x 0 0 - Gm x 0 1)) := by
+    rw [V012_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right,
+      F.inner_sub 4 0 1, F.zero 4 0 (by decide), zero_sub]
+    have hbnz : Yf x 4 1 ≠ 0 := hb.ne'
+    field_simp [hbnz]
+    linear_combination (Gm x 0 0 - Gm x 0 1) * h42
+  have hle : (Gm x 1 1 - Gm x 0 1) -
+      ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) * (Gm x 0 0 - Gm x 0 1) ≤ 0 := by
+    rw [hV_eq] at hn4V
+    by_contra hgt; push Not at hgt
+    exact absurd (mul_pos hk4 hgt) hn4V.not_gt
+  have hL : Gm x 1 1 + (-Gm x 0 1) ≤
+      ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) * (Gm x 0 0 + (-Gm x 0 1)) := by linarith
+  exact G12a_L hu02 hu12 hA hB hM22 hL
+
+/-- **Geometric `MO1` (`G6`) in `Gm x`, `Yf x`, and `V5` (`LC025_02`):**
+Links `n4_dot_n3_eq` + `mo1_n4_V5_nonpos` directly to `F.N 4` and the `Yf`-coordinate vector
+`V5 := emb E ![-f*(A*o5+δ), -f*(B*o5-δ), -f*(A+B)]`. -/
+theorem G6_mo1_geom {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+    {o4 o5 c1 c2 : ℝ} (hb : 0 < Yf x 4 1) (hf : 0 < Yf x 5 2)
+    (hD01 : 0 < (Gm x 1 1 + (-Gm x 0 1)) + (Gm x 0 0 + (-Gm x 0 1)))
+    (hw2 : 0 < w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2))
+    (ho4 : o4 = (Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1)
+    (hc1_eq : c1 = w0G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
+      w1G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
+      o5 * w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2))
+    (hc2_eq : c2 = w0G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
+      w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
+      o4 * w1G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2))
+    (hc1 : 0 ≤ c1) (hc2 : 0 ≤ c2)
+    (hn4V : ⟪F.N 4, V012 x⟫ < 0) :
+    let A := Gm x 1 1 + (-Gm x 0 1)
+    let B := Gm x 0 0 + (-Gm x 0 1)
+    let delta := (-Gm x 0 2) - (-Gm x 1 2)
+    let V5 := emb (frameE x 1 0 2 6)
+      ![-(Yf x 5 2 * (A * o5 + delta)), -(Yf x 5 2 * (B * o5 - delta)), -(Yf x 5 2 * (A + B))]
+    ⟪F.N 4, V5⟫ ≤ 0 := by
+  intro A B delta V5
+  have hk4 : 0 < -F.f 4 (x 1) := neg_pos.mpr (F.neg 4 1 (by decide))
+  have ev44 : F.f 4 (x 4) - F.f 4 (x 1) =
+      Yf x 4 0 * (F.f 4 (x 0) - F.f 4 (x 1)) + Yf x 4 1 * (F.f 4 (x 2) - F.f 4 (x 1)) +
+        Yf x 4 2 * (F.f 4 (x 6) - F.f 4 (x 1)) := by
+    have h4 := Minimality.Frame.frame_eq x 1 0 2 6 (Minimality.T24.TailCerts.frameE_det_ne_of_fac F) 4
+    have hsub : x 4 - x 1 =
+        Yf x 4 0 • (x 0 - x 1) + Yf x 4 1 • (x 2 - x 1) + Yf x 4 2 • (x 6 - x 1) := by
+      rw [sub_eq_iff_eq_add']; simpa [Yf, emb_frameE_eq] using h4
+    have hdot := congrArg (fun v => ⟪F.N 4, v⟫) hsub
+    simpa [F.inner_sub, inner_add_right, real_inner_smul_right] using hdot
+  rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at ev44
+  have h42 : Yf x 4 1 * ⟪F.N 4, x 2 - x 1⟫ =
+      (1 - Yf x 4 0 - Yf x 4 2) * (-F.f 4 (x 1)) := by
+    rw [F.inner_sub]; linear_combination -ev44
+  have hbnz : Yf x 4 1 ≠ 0 := hb.ne'
+  have h42' : ⟪F.N 4, x 2 - x 1⟫ = -o4 * (-F.f 4 (x 1)) := by
+    rw [ho4]; field_simp [hbnz]; linear_combination h42
+  have hV_eq : ⟪F.N 4, V012 x⟫ = ((-F.f 4 (x 1)) / Yf x 4 1) * (Yf x 4 1 * A - Yf x 4 1 * o4 * B) := by
+    rw [V012_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right,
+      F.inner_sub 4 0 1, F.zero 4 0 (by decide), zero_sub, h42']
+    dsimp only [A, B]; field_simp [hbnz]; ring
+  have hV5_eq : ⟪F.N 4, V5⟫ = (Yf x 5 2 * ((-F.f 4 (x 1)) / Yf x 4 1)) *
+      (Yf x 4 1 * (-(A * o5 + delta)) - (Yf x 4 1 * o4) * (-(B * o5 - delta)) + Yf x 4 1 * (-(A + B))) := by
+    dsimp only [V5]
+    rw [emb_frameE_eq, inner_add_right, inner_add_right,
+      real_inner_smul_right, real_inner_smul_right, real_inner_smul_right,
+      F.inner_sub 4 0 1, F.zero 4 0 (by decide), zero_sub,
+      F.inner_sub 4 6 1, F.zero 4 6 (by decide), zero_sub, h42']
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    field_simp [hbnz]; ring
+  have hn4V_alg : Yf x 4 1 * A - Yf x 4 1 * o4 * B < 0 := by
+    rw [hV_eq] at hn4V
+    exact (mul_neg_iff.mp hn4V).resolve_right (fun ⟨h, _⟩ => by
+      have : 0 < (-F.f 4 (x 1)) / Yf x 4 1 := div_pos hk4 hb
+      linarith) |>.2
+  have hid := n4_dot_n3_eq (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2)
+    o4 o5 (Yf x 4 1)
+  dsimp only at hid
+  rw [← hc1_eq, ← hc2_eq] at hid
+  have hmo1 := (mo1_n4_V5_nonpos hw2 hD01 hb hn4V_alg hc1 hc2 hid).1
+  rw [hV5_eq]
+  exact mul_nonpos_of_nonneg_of_nonpos (mul_pos hf (div_pos hk4 hb)).le hmo1
 
 end Minimality.MuReciprocal
