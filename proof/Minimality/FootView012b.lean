@@ -198,4 +198,14 @@ public theorem headCE1LCTri_of_open4
     · exact lcTriAny_of_016_06 F hL1
     · exact h4 x F s t hCR hb hb24 hts hc he hE0 hE1
 
+
+/-- Unfolding `LC012Tie`. -/
+public theorem lc012Tie_iff (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) :
+    LC012Tie x F ↔
+      (⟪F.N 3, V012 x⟫ = 0 ∨ ⟪F.N 4, V012 x⟫ = 0 ∨ ⟪F.N 6, V012 x⟫ = 0 ∨
+       ⟪F.N 7, V012 x⟫ = 0 ∨ ⟪F.N 8, V012 x⟫ = 0 ∨
+       ∃ i ∈ ({2, 3, 4, 5, 6} : Finset (Fin 7)), ∃ j ∈ ({2, 3, 4, 5, 6} : Finset (Fin 7)),
+         i ≠ j ∧ h012 x i = h012 x j) := by
+  unfold LC012Tie; exact Iff.rfl
+
 end Minimality.FootView012b
