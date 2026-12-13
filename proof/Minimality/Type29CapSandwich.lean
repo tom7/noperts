@@ -3,6 +3,7 @@ module
 public import Minimality.Type29ChamberResidual
 public import Minimality.HiddenCapFree
 public import Minimality.HiddenEnd
+public import Minimality.ScreenSpin
 public import Minimality.Q45B2View
 
 @[expose] public section
@@ -86,6 +87,23 @@ theorem capSandwichClosedFree29_iff :
     · exact ha.le
     · exact hb.le
     · exact hc.le
+
+/-- The cap test in a fixed-spin motion gauge. -/
+def CapSandwichClosedSpin29 (x : Fin 7 → ℝ³) : Prop :=
+  ∃ f : ℝ³, Cap29Foot x f ∧ ∃ c : Fin 3 → ℝ, (∀ i, 0 ≤ c i) ∧
+    let O := (univ.erase 6).image x
+    let w := cap29Ray x f c
+    ∃ ω τ : ℝ³, |⟪ω,w⟫| = 1 ∧ ⟪τ,w⟫ = 0 ∧ ∀ y ∈ O, Split.TiltCert O w ω τ y
+
+theorem capSandwichClosedSpin29_iff :
+    CapSandwichClosedSpin29 x ↔ CapSandwichClosedFree29 x := by
+  have hne : ((univ.erase 6).image x).Nonempty :=
+    ⟨x 0,mem_image_of_mem x (mem_erase.2 ⟨by decide,mem_univ _⟩)⟩
+  constructor
+  · rintro ⟨f,hf,c,hc,h⟩
+    exact ⟨f,hf,c,hc,(Split.freeAt_iff_unitSpin hne _).2 h⟩
+  · rintro ⟨f,hf,c,hc,h⟩
+    exact ⟨f,hf,c,hc,(Split.freeAt_iff_unitSpin hne _).1 h⟩
 
 private theorem cap29_det (N : NF29 x) :
     det3 (x 3-x 6) (x 4-x 6) (x 5-x 6) = (N.s+N.t-1)*N.D := by
@@ -231,16 +249,16 @@ theorem type29_cap_or_remaining (N : NF29 x) (hk : K1_29 N)
     IsRupert (univ.image x) ∨
       ∃ (y : Fin 7 → ℝ³) (M : NF29 y), univ.image y = univ.image x ∧ Chamber29Remaining M ∧
         ¬ CapSandwichClosedFree29 y := by
-  by_cases hc : CapSandwichClosedFree29 x
-  · exact Or.inl (isRupert_of_capSandwichFree29 N hOB (capSandwichClosedFree29_iff.mp hc))
-  by_cases hc' : CapSandwichClosedFree29 (x ∘ sigma29)
-  · exact Or.inl (image_sigma29 x ▸ isRupert_of_capSandwichFree29 N.sigma (show OB6 (x ∘ sigma29) from ⟨hOB.2.1,hOB.1,(real_inner_comm _ _).le.trans hOB.2.2⟩) (capSandwichClosedFree29_iff.mp hc'))
+  by_cases hc : CapSandwichClosedSpin29 x
+  · exact Or.inl (isRupert_of_capSandwichFree29 N hOB ((capSandwichClosedSpin29_iff.trans capSandwichClosedFree29_iff).mp hc))
+  by_cases hc' : CapSandwichClosedSpin29 (x ∘ sigma29)
+  · exact Or.inl (image_sigma29 x ▸ isRupert_of_capSandwichFree29 N.sigma (show OB6 (x ∘ sigma29) from ⟨hOB.2.1,hOB.1,(real_inner_comm _ _).le.trans hOB.2.2⟩) ((capSandwichClosedSpin29_iff.trans capSandwichClosedFree29_iff).mp hc'))
   refine (type29_rupert_or_canonical N hk hZ hOB).imp id ?_
   rintro ⟨y,M,hy,hch,he⟩
   rcases he with he | he
   · subst y
-    exact ⟨x,M,hy,hch,hc⟩
+    exact ⟨x,M,hy,hch,hc ∘ capSandwichClosedSpin29_iff.mpr⟩
   · subst y
-    exact ⟨x ∘ sigma29,M,hy,hch,hc'⟩
+    exact ⟨x ∘ sigma29,M,hy,hch,hc' ∘ capSandwichClosedSpin29_iff.mpr⟩
 
 end Minimality.H29
