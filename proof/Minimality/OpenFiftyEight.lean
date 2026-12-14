@@ -13,6 +13,7 @@ public import Minimality.G13Letter635
 public import Minimality.G13Corner9
 public import Minimality.G12CellCSmall
 public import Minimality.G12CellASplit
+public import Minimality.G10RN7Kill
 
 @[expose] public section
 
@@ -20,8 +21,8 @@ set_option autoImplicit false
 
 namespace Minimality.OpenFiftyEight
 
-/-- G10DU residue (verbatim `G10RN7Rem2`). -/
-def P10Rem2 : Prop := Minimality.G10RN7.G10RN7Rem2
+/-- G10DU residue (`G10RN7Rem3`: `G10RN7Rem2` with the surviving V025 failure patterns). -/
+def P10Rem2 : Prop := Minimality.G10RN7Kill.G10RN7Rem3
 def P10R1Pair : Prop := Minimality.G10Cells2.R1PairOpen
 def P10F7Tie : Prop := Minimality.G10Cells2.F7BTieOpen
 def P10LCell : Prop := Minimality.G10T246.LCellOpen
@@ -51,7 +52,7 @@ theorem type24_open_of_open58 (h : Open58) :
     (Minimality.G12CellLetters.g12CellB_of_res c2) (Minimality.G12CellCSmall.g12CellC_of_split' c3)
   have g13 := Minimality.G13Letter635.g13_corners_of_res d1 d2
   exact ⟨Minimality.G10Corner.chainTailG10DU_leaf2_of_cell
-      (Minimality.G10RN7.g10DURN7Cell_of_rem2 a1)
+      (Minimality.G10RN7.g10DURN7Cell_of_rem2 (Minimality.G10RN7Kill.g10RN7Rem2_of_rem3 a1))
       (Minimality.G10Cells2.g10DUOpenSym_of_cells2 a2 a3 a4),
     Minimality.G11bCells2.chainTailG11b_rem7_of_T3'
       (Minimality.G11bT3Small.g11bT3'_of_resSmall b1) b2 b3 b4,
