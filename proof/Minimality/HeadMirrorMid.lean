@@ -100,7 +100,8 @@ theorem head_mirror_middle (hSeam : OpenSeven.SeamT1GeNeg') {x : Fin 7 → ℝ³
   have hC : CbarIn (x ∘ pi24) := hG.1.1
   have hGo := Minimality.T24.ChamberAssembly.frameGram_offdiag_nonpos_of_OB1 hO'
   by_cases hCarved : CarvedOut (x ∘ pi24) G t s
-  · rcases hCarved with hT | hCollar | hMoat
+  · rcases hCarved with hRup | hT | hCollar | hMoat
+    · exact hRup
     · exact Minimality.T24.TailRegion.tail_region_rupert G hC ht hs hx3'
         hT.1 hT.2.1 hT.2.2.1 hT.2.2.2.1 hT.2.2.2.2.1 hT.2.2.2.2.2.1 hT.2.2.2.2.2.2 hGo
     · exact Minimality.T24.CollarFinal.collar_cover_final_v G hC ht hs hx3'

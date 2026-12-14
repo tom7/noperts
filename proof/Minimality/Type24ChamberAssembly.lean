@@ -69,9 +69,11 @@ def CarvedOutMoat (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   F.f 4 (x 2) < F.f 4 (x 3) ∧ F.f 2 (x 6) < F.f 2 (x 3) ∧
   0 ≤ PhiA (frameY x 1 0 2 6) ∧ 0 ≤ PhiB (frameY x 1 0 2 6)
 
-/-- Union of the three proved carve-outs (`T`, `collar`, `moat`). -/
+/-- Union of the three proved carve-outs (`T`, `collar`, `moat`), plus the trivially closed case `IsRupert` itself
+(added 2026-12-13 so that the open pieces downstream of `CoreRestDomain` may assume `¬ IsRupert`: their view
+lemmas conclude `IsRupert`, while the pieces are stated as `→ False`). -/
 def CarvedOut (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (_s _t : ℝ) : Prop :=
-  CarvedOutT x F ∨ CarvedOutCollar x F ∨ CarvedOutMoat x F
+  IsRupert (univ.image x) ∨ CarvedOutT x F ∨ CarvedOutCollar x F ∨ CarvedOutMoat x F
 
 /-- [OPEN] The remaining core predicate: every `OB1` hole point outside `LCTriAny`,
 `Gen.FreeAny`, and `CarvedOut` is Rupert. -/
@@ -111,7 +113,8 @@ theorem open24Rupert_of_coreRest (h : CoreRest) : Open24Rupert := by
       frameGram_offdiag_nonpos_of_OB1 hO
     obtain ⟨s, t, hs, ht, _, hx3⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F
     by_cases hCarved : CarvedOut x F s t
-    · rcases hCarved with hT | hCollar | hMoat
+    · rcases hCarved with hRup | hT | hCollar | hMoat
+      · exact hRup
       · exact tail_region_rupert F hC hs ht hx3
           hT.1 hT.2.1 hT.2.2.1 hT.2.2.2.1 hT.2.2.2.2.1 hT.2.2.2.2.2.1 hT.2.2.2.2.2.2 hGo
       · exact collar_cover_final_v F hC hs ht hx3

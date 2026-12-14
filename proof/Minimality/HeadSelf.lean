@@ -52,7 +52,8 @@ theorem mirror_dom {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
   have hGo := Minimality.T24.ChamberAssembly.frameGram_offdiag_nonpos_of_OB1 hO'
   by_cases hCarved : CarvedOut (x ∘ pi24) G t s
   · refine Or.inl (isRupert_of_comp_pi24 ?_)
-    rcases hCarved with hT | hCollar | hMoat
+    rcases hCarved with hRup | hT | hCollar | hMoat
+    · exact hRup
     · exact Minimality.T24.TailRegion.tail_region_rupert G hC ht hs hx3'
         hT.1 hT.2.1 hT.2.2.1 hT.2.2.2.1 hT.2.2.2.2.1 hT.2.2.2.2.2.1 hT.2.2.2.2.2.2 hGo
     · exact Minimality.T24.CollarFinal.collar_cover_final_v G hC ht hs hx3'
