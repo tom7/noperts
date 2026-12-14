@@ -19,6 +19,7 @@ public import Minimality.G11bN3Close
 public import Minimality.G11bN3Tie
 public import Minimality.G13MixLetterOK
 public import Minimality.G12CellSplitW
+public import Minimality.G12CellCApex0
 
 @[expose] public section
 
@@ -35,7 +36,8 @@ def P11bT3Small : Prop := Minimality.G11bT3Small.G11bT3'_resSmall
 def P11bTie : Prop := Minimality.G12CellBSplit.G11bResTie_split
 def P12CellA : Prop := Minimality.G12CellSplitW.G12CellA_splitW
 def P12CellB : Prop := Minimality.G12CellSplitW.G12CellB_splitW
-def P12CellC : Prop := Minimality.G12CellCSmall.G12CellC_split'
+/-- G12 cell C: apex-0 letters f4(4,6,0) / f2(2,5,0) (Hydrogen HT316) or the old split. -/
+def P12CellC : Prop := Minimality.G12CellCApex0.G12CellC_split3
 /-- G13 mixed corner: `LetterOK x F` (f2(0,2,5)) or `Res635` at `x` or the mirror (Carbon A415/A416). -/
 def P13MixL : Prop := Minimality.G13MixLetterOK.G13MixL_res2
 /-- G13 tie-tie corner: `LetterOK` at `x` or the mirror, or `Res635` at `x` or the mirror (Hydrogen HT313/HT315). -/
@@ -54,7 +56,7 @@ theorem type24_open_of_open58 (h : Open58) :
       Minimality.ChainTails6.ChainTailG13_leaf2 := by
   obtain ⟨⟨a1, a2⟩, ⟨b1, b4⟩, ⟨c1, c2, c3⟩, ⟨d1, d2⟩⟩ := h
   have g12 := Minimality.G12Letter.g12_pieces_of_cells (Minimality.G12CellSplitW.g12CellA_of_splitW c1)
-    (Minimality.G12CellSplitW.g12CellB_of_splitW c2) (Minimality.G12CellCSmall.g12CellC_of_split' c3)
+    (Minimality.G12CellSplitW.g12CellB_of_splitW c2) (Minimality.G12CellCApex0.g12CellC_of_split3 c3)
   have g13 := Minimality.G13MixLetterOK.g13_corners_of_res22 d1 d2
   exact ⟨Minimality.G10Corner.chainTailG10DU_leaf2_of_cell
       (Minimality.G10RN7.g10DURN7Cell_of_rem2 (Minimality.G10RN7Kill.g10RN7Rem2_of_rem3 (Minimality.G11bN3Close.g10RN7Rem3_of_rem4 a1)))
