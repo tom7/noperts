@@ -12,6 +12,7 @@ public import Minimality.G12CellLetters
 public import Minimality.G13Letter635
 public import Minimality.G13Corner9
 public import Minimality.G12CellCSmall
+public import Minimality.G12CellASplit
 
 @[expose] public section
 
@@ -28,7 +29,7 @@ def P11bT3Small : Prop := Minimality.G11bT3Small.G11bT3'_resSmall
 def P11bN3neg : Prop := Minimality.G11bCells2.G11bResN3neg
 def P11bN3zero : Prop := Minimality.G11bCells2.G11bResN3zero
 def P11bTie : Prop := Minimality.G11bCells2.G11bResTie
-def P12CellA : Prop := Minimality.G12CellLetters.G12CellA_res
+def P12CellA : Prop := Minimality.G12CellASplit.G12CellA_split
 def P12CellB : Prop := Minimality.G12CellLetters.G12CellB_res
 def P12CellC : Prop := Minimality.G12CellCSmall.G12CellC_split'
 def P13MixL : Prop := Minimality.G13Letter635.G13MixL_res
@@ -46,7 +47,7 @@ theorem type24_open_of_open58 (h : Open58) :
       (Minimality.ChainTails9.ChainTailG12_12a_rem6 ∧ Minimality.ChainTails9.ChainTailG12_12b_rem4) ∧
       Minimality.ChainTails6.ChainTailG13_leaf2 := by
   obtain ⟨⟨a1, a2, a3, a4⟩, ⟨b1, b2, b3, b4⟩, ⟨c1, c2, c3⟩, ⟨d1, d2⟩⟩ := h
-  have g12 := Minimality.G12Letter.g12_pieces_of_cells (Minimality.G12CellLetters.g12CellA_of_res c1)
+  have g12 := Minimality.G12Letter.g12_pieces_of_cells (Minimality.G12CellASplit.g12CellA_of_split c1)
     (Minimality.G12CellLetters.g12CellB_of_res c2) (Minimality.G12CellCSmall.g12CellC_of_split' c3)
   have g13 := Minimality.G13Letter635.g13_corners_of_res d1 d2
   exact ⟨Minimality.G10Corner.chainTailG10DU_leaf2_of_cell
