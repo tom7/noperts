@@ -226,30 +226,22 @@ def C2Facts (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   ⟪x 2, footVec (x 3) (x 4) (x 6)⟫ < ⟪x 4, footVec (x 3) (x 4) (x 6)⟫ ∧
   ⟪x 4, footVec (x 3) (x 4) (x 6)⟫ < ⟪x 0, footVec (x 3) (x 4) (x 6)⟫
 
-/-- Fallback residue of the acute branch when `N1 m1 >= 0` (tree sign; Hydrogen `N1 <= 0`, HT304: 3 exact points,
-all in `LCTriAny`).  Left as the plain Rupert conclusion, to be replaced by a letter residue. -/
-def C1Fallback (x : Fin 7 → ℝ³) (_F : S0xFac 9 s0x_S24 x) : Prop := IsRupert (univ.image x)
-
-/-- **Open residue Prop, cell C split by the sign of `lam1`** (`lam1 <= 0`: obtuse angle at 3 in triangle 2-3-6).
-Acute case: `C1Facts` or (`0 <= N1 m1` and the fallback). -/
+/-- **Cell C, split form.**  Either the main letter `f7(3,6,2)` applies (foot of apex 2 inside chord 3-6 and the
+`C1Facts`), or the letter `f8(3,4,6)` does (`C2Facts`).  SAMPLED (Hydrogen HT304 / HT305, exact, 343 walk points):
+the first disjunct on 322 acute points; the second on the 18 obtuse points (`lam1 <= 0`) and on the 3 acute points
+where `C1Facts` fails (`N1` of the wrong sign). -/
 def G12CellC_split : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s τ : ℝ), G12Ctx x F s τ →
     ¬ LetterOK x F → ¬ LetterOK (x ∘ pi24) (sym24 F) → omega3 x ≤ 1 → H3_num (x ∘ pi24) ≤ 0 →
-    footLam (x 3) (x 6) (x 2) < 1 ∧
-    (0 < footLam (x 3) (x 6) (x 2) →
-      C1Facts x F ∨ (0 ≤ ⟪F.N 1, footVec (x 3) (x 6) (x 2)⟫ ∧ C1Fallback x F)) ∧
-    (footLam (x 3) (x 6) (x 2) ≤ 0 → C2Facts x F)
+    (0 < footLam (x 3) (x 6) (x 2) ∧ footLam (x 3) (x 6) (x 2) < 1 ∧ C1Facts x F) ∨ C2Facts x F
 
 theorem g12CellC_of_split (h : G12CellC_split) : G12RemCellC := by
   intro x F s τ hG h1 h2 ho hH
-  obtain ⟨hlt, hC1, hC2⟩ := h x F s τ hG h1 h2 ho hH
   obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hG.1
-  by_cases hl : 0 < footLam (x 3) (x 6) (x 2)
-  · rcases hC1 hl with ⟨n1, n3, n4, z53, z30, z40⟩ | ⟨_, hf⟩
-    · exact rupert_of_resC1
-        (resC1_of_facts hs ht.le (chamber24_of_hole hG.1).hst hx3 hl hlt n1 n3 n4 z53 z30 z40)
-    · exact hf
-  · obtain ⟨l0, l1, n0, n2, n6, z12, z24, z40⟩ := hC2 (not_lt.1 hl)
-    exact rupert_of_resC2 (resC2_of_facts l0 l1 n0 n2 n6 z12 z24 z40)
+  rcases h x F s τ hG h1 h2 ho hH with
+    ⟨hl, hlt, n1, n3, n4, z53, z30, z40⟩ | ⟨l0, l1, n0, n2, n6, z12, z24, z40⟩
+  · exact rupert_of_resC1
+      (resC1_of_facts hs ht.le (chamber24_of_hole hG.1).hst hx3 hl hlt n1 n3 n4 z53 z30 z40)
+  · exact rupert_of_resC2 (resC2_of_facts l0 l1 n0 n2 n6 z12 z24 z40)
 
 end Minimality.G12CellCSplit
