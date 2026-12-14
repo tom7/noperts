@@ -16,6 +16,7 @@ public import Minimality.G12CellASplit
 public import Minimality.G10RN7Kill
 public import Minimality.G12CellBSplit
 public import Minimality.G11bN3Close
+public import Minimality.G11bN3Tie
 
 @[expose] public section
 
@@ -29,7 +30,6 @@ def P10Rem2 : Prop := Minimality.G11bN3Close.G10RN7Rem4
 `R1PairOpen ∧ F7BTieOpen ∧ LCellOpen`, which imply it by `G10Cells2.g10DUOpenSym_of_cells2`). -/
 def P10OpenSym : Prop := Minimality.G10Core5.G10DUOpenSym
 def P11bT3Small : Prop := Minimality.G11bT3Small.G11bT3'_resSmall
-def P11bN3zero : Prop := Minimality.G11bN3Close.G11bResN3zeroTie
 def P11bTie : Prop := Minimality.G12CellBSplit.G11bResTie_split
 def P12CellA : Prop := Minimality.G12CellASplit.G12CellA_split
 def P12CellB : Prop := Minimality.G12CellBSplit.G12CellB_split
@@ -37,10 +37,10 @@ def P12CellC : Prop := Minimality.G12CellCSmall.G12CellC_split'
 def P13MixL : Prop := Minimality.G13Letter635.G13MixL_res
 def P13TieTie : Prop := Minimality.G13Letter635.G13TieTie_res
 
-/-- Open statement v58: ten named residue Props (`G11bResN3neg` is proved: `G11bN3Close.g11bResN3neg`). -/
+/-- Open statement v58: nine named residue Props (`G11bResN3neg`, `G11bResN3zero` are proved: `G11bN3Close`, `G11bN3Tie`). -/
 def Open58 : Prop :=
   (P10Rem2 ∧ P10OpenSym) ∧
-  (P11bT3Small ∧ P11bN3zero ∧ P11bTie) ∧
+  (P11bT3Small ∧ P11bTie) ∧
   (P12CellA ∧ P12CellB ∧ P12CellC) ∧
   (P13MixL ∧ P13TieTie)
 
@@ -48,7 +48,7 @@ theorem type24_open_of_open58 (h : Open58) :
     Minimality.ChainTails6.ChainTailG10DU_leaf2 ∧ Minimality.ChainTails12.ChainTailG11b_rem7 ∧
       (Minimality.ChainTails9.ChainTailG12_12a_rem6 ∧ Minimality.ChainTails9.ChainTailG12_12b_rem4) ∧
       Minimality.ChainTails6.ChainTailG13_leaf2 := by
-  obtain ⟨⟨a1, a2⟩, ⟨b1, b3, b4⟩, ⟨c1, c2, c3⟩, ⟨d1, d2⟩⟩ := h
+  obtain ⟨⟨a1, a2⟩, ⟨b1, b4⟩, ⟨c1, c2, c3⟩, ⟨d1, d2⟩⟩ := h
   have g12 := Minimality.G12Letter.g12_pieces_of_cells (Minimality.G12CellASplit.g12CellA_of_split c1)
     (Minimality.G12CellBSplit.g12CellB_of_split c2) (Minimality.G12CellCSmall.g12CellC_of_split' c3)
   have g13 := Minimality.G13Letter635.g13_corners_of_res d1 d2
@@ -57,7 +57,7 @@ theorem type24_open_of_open58 (h : Open58) :
       a2,
     Minimality.G11bCells2.chainTailG11b_rem7_of_T3'
       (Minimality.G11bT3Small.g11bT3'_of_resSmall b1) Minimality.G11bN3Close.g11bResN3neg
-      (Minimality.G11bN3Close.g11bResN3zero_of_tie b3) (Minimality.G12CellBSplit.g11bResTie_of_split b4),
+      Minimality.G11bN3Tie.g11bResN3zero (Minimality.G12CellBSplit.g11bResTie_of_split b4),
     g12,
     Minimality.G13Corner9Proof.chainTailG13_leaf2_of_props13' g12.1 g12.2 g13.1 g13.2.1 g13.2.2⟩
 

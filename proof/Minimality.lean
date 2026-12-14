@@ -461,7 +461,7 @@ point inside the hull of the others (`isRupert_of_mem_convexHull_erase`), faces 
 vertices (Theorem A, `facet_card_le_four_of_isNopert`), and that a 2-dimensional extreme face is
 a facet (`Minimality.exists_facet_of_isExtreme`, `Minimality/FaceBridge.lean`), and the
 classification into the 29 types (`Minimality.exists_sevenType`, `Minimality/Classify.lean`: a
-sign-vector certificate checked in the kernel). Not formalized (`sorry`): type 24 inside `Minimality.T24.Hole24`, reduced by `Minimality.OpenFiftySeven.not_hole24_of_open57` to the single open statement `type24_open58` (v58, `Minimality.OpenFiftyEight.Open58`: ten named Props, mostly letter residues, which give the five pieces `ChainTailG10DU_leaf2`, `ChainTailG11b_rem7`, `ChainTailG12_12a_rem6`, `ChainTailG12_12b_rem4`, `ChainTailG13_leaf2` of the 7-letter `LCTriAny` chain)
+sign-vector certificate checked in the kernel). Not formalized (`sorry`): type 24 inside `Minimality.T24.Hole24`, reduced by `Minimality.OpenFiftySeven.not_hole24_of_open57` to the single open statement `type24_open58` (v58, `Minimality.OpenFiftyEight.Open58`: nine named Props, mostly letter residues, which give the five pieces `ChainTailG10DU_leaf2`, `ChainTailG11b_rem7`, `ChainTailG12_12a_rem6`, `ChainTailG12_12b_rem4`, `ChainTailG13_leaf2` of the 7-letter `LCTriAny` chain)
 (`HoleLeaf`: inside `C̄` with no facet cell, face-chord view, lex cell, split cell, no Edge-Plane view `Gen.EdgePlaneAny`, and `¬ BoxApplies`; together with the proved-lemma flags `Hole24Lemmas`, `Resid24` and the region tag `Region24`, i.e. `Q45Special'` or the twelve `R1` pieces; the box exclusion (box-lemma exclusion, covers the plate rule and every glob rule; BoxLemma.lean); outside `C̄` is closed by `isRupert_type24_outside_Cbar'` (window triangle or Lemma CV; no Σ_B)
 and `Q45-Half` off `Q45Special` by `isRupert_q45_half`, while off-`OB1` outside `mpppz`/`mpppp`/`mpppm` is closed by
 `Minimality.T24.rupert_or_resid24`, `Minimality/Type24SAT/K24`); and type 29 inside `Minimality.H29.Hole29` (split by
@@ -748,9 +748,9 @@ theorem byThm5Faces {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   · push Not at hex
     exact rest (fun f hf => by simpa [Set.not_nonempty_iff_eq_empty] using hex f hf)
 
-/-- The outstanding Type 24 statement (open statement v58, `Minimality.OpenFiftyEight.Open58`): ten named
+/-- The outstanding Type 24 statement (open statement v58, `Minimality.OpenFiftyEight.Open58`): nine named
 Props.  G10DU: `G10RN7Rem4` (surviving V025 failure patterns), `G10DUOpenSym` (the symmetric open cell); G11b: `G11bT3'_resSmall` (a letter residue),
-`G11bResN3zeroTie` (the tie case of `G11bResN3zero`; `G11bResN3neg` is proved), `G11bResTie_split` (fact lists); G12: `G12CellA_split`, `G12CellB_split` (fact lists),
+(`G11bResN3neg`, `G11bResN3zero` are proved), `G11bResTie_split` (fact lists); G12: `G12CellA_split`, `G12CellB_split` (fact lists),
 `G12CellC_split'` (cell C: two named letters by fact lists); G13: the letter residues `G13MixL_res`, `G13TieTie_res`.  A letter residue says that a named
 triangular-facet letter holds (foot inside its chord, free facet signs, a unimodal rim). -/
 private theorem type24_open58 : Minimality.OpenFiftyEight.Open58 := by
