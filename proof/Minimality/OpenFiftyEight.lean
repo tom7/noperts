@@ -17,6 +17,7 @@ public import Minimality.G10RN7Kill
 public import Minimality.G12CellBSplit
 public import Minimality.G11bN3Close
 public import Minimality.G11bN3Tie
+public import Minimality.G13MixLetterOK
 
 @[expose] public section
 
@@ -34,7 +35,8 @@ def P11bTie : Prop := Minimality.G12CellBSplit.G11bResTie_split
 def P12CellA : Prop := Minimality.G12CellASplit.G12CellA_split
 def P12CellB : Prop := Minimality.G12CellBSplit.G12CellB_split
 def P12CellC : Prop := Minimality.G12CellCSmall.G12CellC_split'
-def P13MixL : Prop := Minimality.G13Letter635.G13MixL_res
+/-- G13 mixed corner: `LetterOK x F` (f2(0,2,5)) or `Res635` at `x` or the mirror (Carbon A415/A416). -/
+def P13MixL : Prop := Minimality.G13MixLetterOK.G13MixL_res2
 def P13TieTie : Prop := Minimality.G13Letter635.G13TieTie_res
 
 /-- Open statement v58: nine named residue Props (`G11bResN3neg`, `G11bResN3zero` are proved: `G11bN3Close`, `G11bN3Tie`). -/
@@ -51,7 +53,7 @@ theorem type24_open_of_open58 (h : Open58) :
   obtain ⟨⟨a1, a2⟩, ⟨b1, b4⟩, ⟨c1, c2, c3⟩, ⟨d1, d2⟩⟩ := h
   have g12 := Minimality.G12Letter.g12_pieces_of_cells (Minimality.G12CellASplit.g12CellA_of_split c1)
     (Minimality.G12CellBSplit.g12CellB_of_split c2) (Minimality.G12CellCSmall.g12CellC_of_split' c3)
-  have g13 := Minimality.G13Letter635.g13_corners_of_res d1 d2
+  have g13 := Minimality.G13MixLetterOK.g13_corners_of_res2 d1 d2
   exact ⟨Minimality.G10Corner.chainTailG10DU_leaf2_of_cell
       (Minimality.G10RN7.g10DURN7Cell_of_rem2 (Minimality.G10RN7Kill.g10RN7Rem2_of_rem3 (Minimality.G11bN3Close.g10RN7Rem3_of_rem4 a1)))
       a2,
