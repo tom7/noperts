@@ -81,7 +81,7 @@ public theorem tet_step {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {a : Fin 
   linarith
 
 /-- Both sign implications for an edge, from one nonzero tetrahedron. -/
-private theorem edge_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+theorem edge_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {i j p q : Fin 7} {a b : Fin 9}
     (hia : i ∈ s0x_S24 a) (hja : j ∈ s0x_S24 a) (hpa : p ∈ s0x_S24 a)
     (hib : i ∈ s0x_S24 b) (hjb : j ∈ s0x_S24 b) (hqb : q ∈ s0x_S24 b)
@@ -153,13 +153,13 @@ private theorem edgeN {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     have := hB this
     linarith
 
-private theorem tetS0126 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0126 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 1 2 6 * ((-1:ℝ) * frameDet24 x) := by
   have e : tet x 0 1 2 6 = -frameDet24 x := by tet_base
   have hd : frameDet24 x ≠ 0 := frameE_det_ne_of_fac F
   rw [e]; nlinarith [sq_pos_of_ne_zero hd]
 
-private theorem tetS0123 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0123 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 1 2 3 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0126 F
   have e1 : tet x 0 1 2 6 = (1:ℝ) * tet x 0 1 2 6 := by tet_perm
@@ -168,7 +168,7 @@ private theorem tetS0123 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 1 2 3 = (1:ℝ) * tet x 0 1 2 3 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0124 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0124 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 1 2 4 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0126 F
   have e1 : tet x 0 1 2 6 = (1:ℝ) * tet x 0 1 2 6 := by tet_perm
@@ -177,7 +177,7 @@ private theorem tetS0124 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 1 2 4 = (1:ℝ) * tet x 0 1 2 4 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0125 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0125 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 1 2 5 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0126 F
   have e1 : tet x 0 1 2 6 = (1:ℝ) * tet x 0 1 2 6 := by tet_perm
@@ -186,7 +186,7 @@ private theorem tetS0125 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 1 2 5 = (1:ℝ) * tet x 0 1 2 5 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0146 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0146 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 1 4 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0126 F
   have e1 : tet x 0 1 2 6 = (-1:ℝ) * tet x 0 1 6 2 := by tet_perm
@@ -195,7 +195,7 @@ private theorem tetS0146 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 1 4 6 = (-1:ℝ) * tet x 0 1 6 4 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0346 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0346 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 3 4 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0146 F
   have e1 : tet x 0 1 4 6 = (1:ℝ) * tet x 0 4 6 1 := by tet_perm
@@ -204,7 +204,7 @@ private theorem tetS0346 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 3 4 6 = (1:ℝ) * tet x 0 4 6 3 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0134 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0134 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 1 3 4 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0346 F
   have e1 : tet x 0 3 4 6 = (1:ℝ) * tet x 0 3 4 6 := by tet_perm
@@ -213,7 +213,7 @@ private theorem tetS0134 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 1 3 4 = (1:ℝ) * tet x 0 3 4 1 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0235 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0235 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 2 3 5 * ((1:ℝ) * frameDet24 x) := by
   have H := tetS0125 F
   have e1 : tet x 0 1 2 5 = (1:ℝ) * tet x 0 2 5 1 := by tet_perm
@@ -222,7 +222,7 @@ private theorem tetS0235 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 2 3 5 = (-1:ℝ) * tet x 0 2 5 3 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0135 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0135 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 1 3 5 * ((1:ℝ) * frameDet24 x) := by
   have H := tetS0235 F
   have e1 : tet x 0 2 3 5 = (1:ℝ) * tet x 0 3 5 2 := by tet_perm
@@ -231,7 +231,7 @@ private theorem tetS0135 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 1 3 5 = (1:ℝ) * tet x 0 3 5 1 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0136 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0136 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 1 3 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0126 F
   have e1 : tet x 0 1 2 6 = (-1:ℝ) * tet x 0 1 6 2 := by tet_perm
@@ -240,7 +240,7 @@ private theorem tetS0136 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 1 3 6 = (-1:ℝ) * tet x 0 1 6 3 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0245 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0245 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 2 4 5 * ((1:ℝ) * frameDet24 x) := by
   have H := tetS0125 F
   have e1 : tet x 0 1 2 5 = (1:ℝ) * tet x 0 2 5 1 := by tet_perm
@@ -249,7 +249,7 @@ private theorem tetS0245 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 2 4 5 = (-1:ℝ) * tet x 0 2 5 4 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0145 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0145 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 1 4 5 * ((1:ℝ) * frameDet24 x) := by
   have H := tetS0245 F
   have e1 : tet x 0 2 4 5 = (1:ℝ) * tet x 0 4 5 2 := by tet_perm
@@ -258,7 +258,7 @@ private theorem tetS0145 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 1 4 5 = (1:ℝ) * tet x 0 4 5 1 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0156 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0156 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 1 5 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0126 F
   have e1 : tet x 0 1 2 6 = (-1:ℝ) * tet x 0 1 6 2 := by tet_perm
@@ -267,7 +267,7 @@ private theorem tetS0156 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 1 5 6 = (-1:ℝ) * tet x 0 1 6 5 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0234 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0234 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 2 3 4 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0346 F
   have e1 : tet x 0 3 4 6 = (1:ℝ) * tet x 0 3 4 6 := by tet_perm
@@ -276,7 +276,7 @@ private theorem tetS0234 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 2 3 4 = (1:ℝ) * tet x 0 3 4 2 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS1236 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS1236 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 1 2 3 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0126 F
   have e1 : tet x 0 1 2 6 = (-1:ℝ) * tet x 1 2 6 0 := by tet_perm
@@ -285,7 +285,7 @@ private theorem tetS1236 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 1 2 3 6 = (-1:ℝ) * tet x 1 2 6 3 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0236 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0236 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 2 3 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS1236 F
   have e1 : tet x 1 2 3 6 = (-1:ℝ) * tet x 2 3 6 1 := by tet_perm
@@ -294,7 +294,7 @@ private theorem tetS0236 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 2 3 6 = (-1:ℝ) * tet x 2 3 6 0 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0246 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0246 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 2 4 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0146 F
   have e1 : tet x 0 1 4 6 = (1:ℝ) * tet x 0 4 6 1 := by tet_perm
@@ -303,7 +303,7 @@ private theorem tetS0246 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 2 4 6 = (1:ℝ) * tet x 0 4 6 2 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0256 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0256 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 2 5 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0125 F
   have e1 : tet x 0 1 2 5 = (1:ℝ) * tet x 0 2 5 1 := by tet_perm
@@ -312,7 +312,7 @@ private theorem tetS0256 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 2 5 6 = (1:ℝ) * tet x 0 2 5 6 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0356 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0356 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 3 5 6 * ((1:ℝ) * frameDet24 x) := by
   have H := tetS0235 F
   have e1 : tet x 0 2 3 5 = (1:ℝ) * tet x 0 3 5 2 := by tet_perm
@@ -321,7 +321,7 @@ private theorem tetS0356 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 3 5 6 = (1:ℝ) * tet x 0 3 5 6 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS0456 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS0456 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 0 4 5 6 * ((1:ℝ) * frameDet24 x) := by
   have H := tetS0146 F
   have e1 : tet x 0 1 4 6 = (1:ℝ) * tet x 0 4 6 1 := by tet_perm
@@ -330,7 +330,7 @@ private theorem tetS0456 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 0 4 5 6 = (-1:ℝ) * tet x 0 4 6 5 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS1235 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS1235 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 1 2 3 5 * ((1:ℝ) * frameDet24 x) := by
   have H := tetS0235 F
   have e1 : tet x 0 2 3 5 = (-1:ℝ) * tet x 2 3 5 0 := by tet_perm
@@ -339,7 +339,7 @@ private theorem tetS1235 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 1 2 3 5 = (-1:ℝ) * tet x 2 3 5 1 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS1246 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS1246 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 1 2 4 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0126 F
   have e1 : tet x 0 1 2 6 = (-1:ℝ) * tet x 1 2 6 0 := by tet_perm
@@ -348,7 +348,7 @@ private theorem tetS1246 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 1 2 4 6 = (-1:ℝ) * tet x 1 2 6 4 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS1256 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS1256 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 1 2 5 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0126 F
   have e1 : tet x 0 1 2 6 = (-1:ℝ) * tet x 1 2 6 0 := by tet_perm
@@ -357,7 +357,7 @@ private theorem tetS1256 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 1 2 5 6 = (-1:ℝ) * tet x 1 2 6 5 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS2345 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS2345 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 2 3 4 5 * ((1:ℝ) * frameDet24 x) := by
   have H := tetS0235 F
   have e1 : tet x 0 2 3 5 = (-1:ℝ) * tet x 2 3 5 0 := by tet_perm
@@ -366,7 +366,7 @@ private theorem tetS2345 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 2 3 4 5 = (-1:ℝ) * tet x 2 3 5 4 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS1345 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS1345 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 1 3 4 5 * ((1:ℝ) * frameDet24 x) := by
   have H := tetS2345 F
   have e1 : tet x 2 3 4 5 = (-1:ℝ) * tet x 3 4 5 2 := by tet_perm
@@ -375,7 +375,7 @@ private theorem tetS1345 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 1 3 4 5 = (-1:ℝ) * tet x 3 4 5 1 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS1346 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS1346 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 1 3 4 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0346 F
   have e1 : tet x 0 3 4 6 = (-1:ℝ) * tet x 3 4 6 0 := by tet_perm
@@ -384,7 +384,7 @@ private theorem tetS1346 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 1 3 4 6 = (-1:ℝ) * tet x 3 4 6 1 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS2346 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS2346 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 2 3 4 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS1236 F
   have e1 : tet x 1 2 3 6 = (-1:ℝ) * tet x 2 3 6 1 := by tet_perm
@@ -393,7 +393,7 @@ private theorem tetS2346 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 2 3 4 6 = (-1:ℝ) * tet x 2 3 6 4 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS2356 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS2356 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 2 3 5 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS1236 F
   have e1 : tet x 1 2 3 6 = (-1:ℝ) * tet x 2 3 6 1 := by tet_perm
@@ -402,7 +402,7 @@ private theorem tetS2356 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 2 3 5 6 = (-1:ℝ) * tet x 2 3 6 5 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-private theorem tetS3456 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+theorem tetS3456 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < tet x 3 4 5 6 * ((-1:ℝ) * frameDet24 x) := by
   have H := tetS0346 F
   have e1 : tet x 0 3 4 6 = (-1:ℝ) * tet x 3 4 6 0 := by tet_perm
