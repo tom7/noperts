@@ -751,7 +751,7 @@ theorem byThm5Faces {x : Fin 7 → ℝ³} (hx : Function.Injective x)
 /-- The outstanding Type 24 statement (open statement v58, `Minimality.OpenFiftyEight.Open58`): nine named
 Props.  G10DU: `G10RN7Rem4` (surviving V025 failure patterns), `G10DUOpenSym` (the symmetric open cell); G11b: `G11bT3'_resSmall` (a letter residue),
 (`G11bResN3neg`, `G11bResN3zero` are proved), `G11bResTie_split` (fact lists); G12: `G12CellA_splitW`, `G12CellB_splitW` (fact lists, ties closed by a lex view),
-`G12CellC_split'` (cell C: two named letters by fact lists); G13: the letter residues `G13MixL_res2` (with the f2(0,2,5) letter `LetterOK` as a second disjunct), `G13TieTie_res`.  A letter residue says that a named
+`G12CellC_split'` (cell C: two named letters by fact lists); G13: the letter residues `G13MixL_res2` and `G13TieTie_res2` (with the f2(0,2,5) letter `LetterOK` as further disjuncts).  A letter residue says that a named
 triangular-facet letter holds (foot inside its chord, free facet signs, a unimodal rim). -/
 private theorem type24_open58 : Minimality.OpenFiftyEight.Open58 := by
   sorry
