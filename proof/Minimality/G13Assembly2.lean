@@ -117,18 +117,19 @@ theorem g13_mirror {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
 /-- **Assembly:** `ChainTailG13_leaf2` verbatim. -/
 theorem chainTailG13_leaf2_of_props
     (hP : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-      G13Props x F ∧ G13Props (x ∘ pi24) (sym24 F))
+      G13b1 x F → LC012Fail x F → G13Props x F)
+    (hP' : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
+      G13b1 (x ∘ pi24) (sym24 F) → LC012Fail (x ∘ pi24) (sym24 F) → G13Props (x ∘ pi24) (sym24 F))
     (hL : G13ResidBoxL1bTie) (hL' : G13ResidBoxR1bTie)
     (hT : G13ResidTieTie) (hO : G13ResidOneSided) : ChainTailG13_leaf2 := by
   intro x F s t hCR hFC hS hCb hg1 hg2 hg3 hg4 hBox h012 h012' h126
   have hh0 : G13Hyp x F s t := ⟨hCR, hFC, hS, hCb, hg1, hg2, hg3, hg4, hBox, h012, h012', h126⟩
   have hR : ¬ IsRupert (univ.image x) := fun h => hCR.2.2.2.2.2.2.2 (Or.inl h)
   have hCRm := coreRest_mirror hCR hR
-  obtain ⟨hp, hp'⟩ := hP x F s t hh0
   by_cases hA : G13b1 x F ∧ LC012Fail x F
-  · exact g13_here hCR hA.1 hA.2 hp hR
+  · exact g13_here hCR hA.1 hA.2 (hP x F s t hh0 hA.1 hA.2) hR
   by_cases hB : G13b1 (x ∘ pi24) (sym24 F) ∧ LC012Fail (x ∘ pi24) (sym24 F)
-  · exact g13_mirror hCR hB.1 hB.2 hp' hR
+  · exact g13_mirror hCR hB.1 hB.2 (hP' x F s t hh0 hB.1 hB.2) hR
   have tx : G13b1 x F → LC012Tie x F := fun hb =>
     h012.resolve_left fun hf => hA ⟨hb, hf⟩
   have tm : G13b1 (x ∘ pi24) (sym24 F) → LC012Tie (x ∘ pi24) (sym24 F) := fun hb =>
