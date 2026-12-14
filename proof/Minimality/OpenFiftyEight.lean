@@ -1,0 +1,58 @@
+/-
+Copyright (c) 2026. All rights reserved.
+Released under Apache 2.0 license.
+-/
+module
+
+public import Minimality.G10RN7
+public import Minimality.G10Cells2
+public import Minimality.G11bCells2
+public import Minimality.G11bT3Small
+public import Minimality.G12CellLetters
+public import Minimality.G13Letter635
+public import Minimality.G13Corner9
+
+@[expose] public section
+
+set_option autoImplicit false
+
+namespace Minimality.OpenFiftyEight
+
+/-- G10DU residue (verbatim `G10RN7Rem2`). -/
+def P10Rem2 : Prop := Minimality.G10RN7.G10RN7Rem2
+def P10R1Pair : Prop := Minimality.G10Cells2.R1PairOpen
+def P10F7Tie : Prop := Minimality.G10Cells2.F7BTieOpen
+def P10LCell : Prop := Minimality.G10T246.LCellOpen
+def P11bT3Small : Prop := Minimality.G11bT3Small.G11bT3'_resSmall
+def P11bN3neg : Prop := Minimality.G11bCells2.G11bResN3neg
+def P11bN3zero : Prop := Minimality.G11bCells2.G11bResN3zero
+def P11bTie : Prop := Minimality.G11bCells2.G11bResTie
+def P12CellA : Prop := Minimality.G12CellLetters.G12CellA_res
+def P12CellB : Prop := Minimality.G12CellLetters.G12CellB_res
+def P12CellC : Prop := Minimality.G12CellLetters.G12CellC_res
+def P13MixL : Prop := Minimality.G13Letter635.G13MixL_res
+def P13TieTie : Prop := Minimality.G13Letter635.G13TieTie_res
+
+/-- Open statement v58: thirteen named residue Props. -/
+def Open58 : Prop :=
+  (P10Rem2 ∧ P10R1Pair ∧ P10F7Tie ∧ P10LCell) ∧
+  (P11bT3Small ∧ P11bN3neg ∧ P11bN3zero ∧ P11bTie) ∧
+  (P12CellA ∧ P12CellB ∧ P12CellC) ∧
+  (P13MixL ∧ P13TieTie)
+
+theorem type24_open_of_open58 (h : Open58) :
+    Minimality.ChainTails6.ChainTailG10DU_leaf2 ∧ Minimality.ChainTails12.ChainTailG11b_rem7 ∧
+      (Minimality.ChainTails9.ChainTailG12_12a_rem6 ∧ Minimality.ChainTails9.ChainTailG12_12b_rem4) ∧
+      Minimality.ChainTails6.ChainTailG13_leaf2 := by
+  obtain ⟨⟨a1, a2, a3, a4⟩, ⟨b1, b2, b3, b4⟩, ⟨c1, c2, c3⟩, ⟨d1, d2⟩⟩ := h
+  have g12 := Minimality.G12CellLetters.g12_pieces_of_res c1 c2 c3
+  have g13 := Minimality.G13Letter635.g13_corners_of_res d1 d2
+  exact ⟨Minimality.G10Corner.chainTailG10DU_leaf2_of_cell
+      (Minimality.G10RN7.g10DURN7Cell_of_rem2 a1)
+      (Minimality.G10Cells2.g10DUOpenSym_of_cells2 a2 a3 a4),
+    Minimality.G11bCells2.chainTailG11b_rem7_of_T3'
+      (Minimality.G11bT3Small.g11bT3'_of_resSmall b1) b2 b3 b4,
+    g12,
+    Minimality.G13Corner9Proof.chainTailG13_leaf2_of_props13' g12.1 g12.2 g13.1 g13.2.1 g13.2.2⟩
+
+end Minimality.OpenFiftyEight
