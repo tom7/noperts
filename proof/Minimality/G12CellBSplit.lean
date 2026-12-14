@@ -135,18 +135,21 @@ theorem lcRows_of_t2bExtra {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : T
       (case_mkA2 F (N := 5) {5, 7, 8} (by decide) (by decide) (by simp [*]) (by simp [*]) (hB d5))
 
 /-- **`G11bResTie`, split form.**  Main letter `f2(0,2,5)` (`0 < lam < 1` and `T2Facts`) or the fallback
-`f2(2,5,0)`.  SAMPLED (HT308, exact, 120 points): main on 109 (`lam` in `(0,1)` on 119), fallback on the other 11. -/
+`f2(2,5,0)`.  SAMPLED (HT308, exact, 120 points): main on 109 (`lam` in `(0,1)` on 119), fallback on the other 11.
+The hypothesis `G11bBase` does not include `¬ LCTriAny`, so `LCTriAny F` is a third disjunct: the 12-14 superset walk (w727/g11bwalk, tie `z5 = z3`) found 11821 exact points where the two
+fact lists fail, all closed by an `LCTri` letter (`f6(2,5,3)` on the 66 checked). -/
 def G11bResTie_split : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), G11bBase x F → t4 x ≤ t6 x →
     0 < ⟪F.N 3, w7 x (t4 x)⟫ → ¬ S1G11b x → LexFail x →
-    (0 < footLam (x 0) (x 2) (x 5) ∧ footLam (x 0) (x 2) (x 5) < 1 ∧ T2Facts F) ∨ T2bFacts F
+    (0 < footLam (x 0) (x 2) (x 5) ∧ footLam (x 0) (x 2) (x 5) < 1 ∧ T2Facts F) ∨ T2bFacts F ∨ LCTriAny F
 
 theorem g11bResTie_of_split (h : G11bResTie_split) : G11bResTie := by
   intro x F hB h46 hN hS hL
-  rcases h x F hB h46 hN hS hL with ⟨l0, l1, hf⟩ | hf | hf
+  rcases h x F hB h46 hN hS hL with ⟨l0, l1, hf⟩ | (hf | hf) | hf
   · exact isRupert_of_LCRows F (by decide) (by decide) (by decide)
       (lcRows_of_resT2 (resT2_of_facts l0 l1 hf))
   · exact rupert_of_resA2 (resA2_of_facts hf)
   · exact isRupert_of_LCRows F (by decide) (by decide) (by decide) (lcRows_of_t2bExtra hf)
+  · exact isRupert_of_LCTriAny F hf
 
 end Minimality.G12CellBSplit
