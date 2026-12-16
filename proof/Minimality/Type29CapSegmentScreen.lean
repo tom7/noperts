@@ -357,6 +357,28 @@ theorem Chamber29Remaining.segment05_1235_low25_or_obtuse {x : Fin 7 → ℝ³} 
 
 #print axioms Chamber29Remaining.segment05_1235_low25_or_obtuse
 
+/-- The high 25 diagonal at 05 requires a chord longer than the
+Pythagorean length of the two sides meeting at vertex 0. -/
+theorem Chamber29Remaining.segment05_1235_low25_or_longChord {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N)
+    (h4 : 0 < ⟪(s0x_fac29 N.facets).N 4, x 5 - x 0⟫)
+    (h6 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 5 - x 0⟫)
+    (h7 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 5 - x 0⟫) :
+    let z := fun i : Fin 7 => ⟪x i, x 5 - x 0⟫
+    (z 2 ≤ z 1 ∧ z 5 ≤ z 1 ∧ z 2 ≤ z 3 ∧ z 5 ≤ z 3) ∨
+      ‖x 2 - x 0‖^2 + ‖x 5 - x 0‖^2 < ‖x 2 - x 5‖^2 := by
+  rcases h.segment05_1235_low25_or_obtuse h4 h6 h7 with hlow | ⟨_, _, ho⟩
+  · exact Or.inl hlow
+  · right
+    let u := x 2 - x 0
+    let v := x 5 - x 0
+    rw [show x 2 - x 5 = u-v by dsimp only [u,v]; abel]
+    change ‖u‖^2 + ‖v‖^2 < ‖u-v‖^2
+    simp only [← real_inner_self_eq_norm_sq, inner_sub_left, inner_sub_right, real_inner_comm u v]
+    linarith only [show ⟪u,v⟫ < 0 from ho]
+
+#print axioms Chamber29Remaining.segment05_1235_low25_or_longChord
+
 /-- The free 02 facings can be read from three shape inequalities. -/
 theorem capSegment02_facings {x : Fin 7 → ℝ³} (N : NF29 x)
     (hh : N.h2 < N.h0)
