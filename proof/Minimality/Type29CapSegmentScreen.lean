@@ -208,6 +208,52 @@ theorem Chamber29Remaining.segment03_1235_low25 {x : Fin 7 → ℝ³} {N : NF29 
     have hsum3 := congrArg (fun a : ℝ => a*z 3) hsum
     nlinarith only [hp,heq,h1,h2,h5,hsum3]
 
+/-- If 25 is the high diagonal at 05, the affine balance forces a
+positive depth gap proportional to the squared length of 05. -/
+theorem Chamber29Remaining.segment05_1235_depth_gap {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N)
+    (h4 : 0 < ⟪(s0x_fac29 N.facets).N 4, x 5 - x 0⟫)
+    (h6 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 5 - x 0⟫)
+    (h7 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 5 - x 0⟫) :
+    let z := fun i : Fin 7 => ⟪x i, x 5 - x 0⟫
+    (z 2 ≤ z 1 ∧ z 5 ≤ z 1 ∧ z 2 ≤ z 3 ∧ z 5 ≤ z 3) ∨
+      (z 2 < z 5 ∧ (-N.a2) * (z 5-z 0) ≤
+        (-N.a2-((-N.a2)*N.b0-(-N.a0)*N.b2)) * (z 5-z 2)) := by
+  let w := x 5 - x 0
+  let z := fun i : Fin 7 => ⟪x i, w⟫
+  rcases h.segment05_1235_alternates h4 h6 h7 with h25 | ⟨h12,h32,h15,h35⟩
+  · exact Or.inl h25
+  let A := -N.a2
+  let B := -N.a0
+  let C := A*N.b0-B*N.b2
+  let D := A*N.h0-B*N.h2
+  let E := A-B-C-D
+  have hA : 0 < A := neg_pos.mpr h.1.1
+  have hB : 0 < B := neg_pos.mpr N.ha0
+  have hD : D < 0 := by dsimp only [A,B,D]; linarith only [N.hF5]
+  have hE : E < 0 := by dsimp only [A,B,C,D,E]; nlinarith only [N.hDG5]
+  have heq : A*z 0 = B*z 2+C*z 5+D*z 3+E*z 1 := capSegment1235_balance N w
+  have hsum : A = B+C+D+E := by dsimp only [E]; ring
+  have hpos : 0 < z 5-z 0 := by
+    rw [show z 5-z 0 = ⟪w,w⟫ by simp only [z,w,inner_sub_left]]
+    exact real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have hp := mul_pos hA hpos
+  have h25 : z 2 < z 5 := by
+    by_contra! h52
+    have h2 := mul_nonneg hB.le (sub_nonneg.mpr h52)
+    have h3 := mul_nonpos_of_nonpos_of_nonneg hD.le (sub_nonneg.mpr h35)
+    have h1 := mul_nonpos_of_nonpos_of_nonneg hE.le (sub_nonneg.mpr h15)
+    have hs := congrArg (fun a : ℝ => a*z 5) hsum
+    nlinarith only [hp,heq,h2,h3,h1,hs]
+  refine Or.inr ⟨h25, ?_⟩
+  change A * (z 5-z 0) ≤ (A-C) * (z 5-z 2)
+  have h3 := mul_nonpos_of_nonpos_of_nonneg hD.le (sub_nonneg.mpr h32)
+  have h1 := mul_nonpos_of_nonpos_of_nonneg hE.le (sub_nonneg.mpr h12)
+  have hs := congrArg (fun a : ℝ => a*z 2) hsum
+  nlinarith only [heq,h3,h1,hs]
+
+#print axioms Chamber29Remaining.segment05_1235_depth_gap
+
 /-- When the coefficient of vertex 5 in the affine balance is at least
 one, the 05 view forces 25 to be the low diagonal. -/
 theorem Chamber29Remaining.segment05_1235_low25 {x : Fin 7 → ℝ³} {N : NF29 x}
@@ -218,38 +264,14 @@ theorem Chamber29Remaining.segment05_1235_low25 {x : Fin 7 → ℝ³} {N : NF29 
     (hcoeff : -N.a2 ≤ (-N.a2)*N.b0-(-N.a0)*N.b2) :
     let z := fun i : Fin 7 => ⟪x i, x 5 - x 0⟫
     z 2 ≤ z 1 ∧ z 5 ≤ z 1 ∧ z 2 ≤ z 3 ∧ z 5 ≤ z 3 := by
-  let w := x 5 - x 0
-  let z := fun i : Fin 7 => ⟪x i, w⟫
-  rcases h.segment05_1235_alternates h4 h6 h7 with h25 | ⟨h12,h32,h15,h35⟩
-  · exact h25
+  rcases h.segment05_1235_depth_gap h4 h6 h7 with hlow | ⟨h25, hgap⟩
+  · exact hlow
   exfalso
-  let A := -N.a2
-  let B := -N.a0
-  let C := A*N.b0-B*N.b2
-  let D := A*N.h0-B*N.h2
-  let E := A-B-C-D
-  have hA : 0 < A := neg_pos.mpr h.1.1
-  have hB : 0 < B := neg_pos.mpr N.ha0
-  have hC : A ≤ C := hcoeff
-  have hD : D < 0 := by dsimp only [A,B,D]; linarith only [N.hF5]
-  have hE : E < 0 := by dsimp only [A,B,C,D,E]; nlinarith only [N.hDG5]
-  have heq : A*z 0 = B*z 2+C*z 5+D*z 3+E*z 1 := capSegment1235_balance N w
-  have hsum : A = B+C+D+E := by dsimp only [E]; ring
-  have hpos : 0 < z 5-z 0 := by
-    rw [show z 5-z 0 = ⟪w,w⟫ by simp only [z,w,inner_sub_left]]
+  have hpos : 0 < ⟪x 5, x 5 - x 0⟫ - ⟪x 0, x 5 - x 0⟫ := by
+    rw [← inner_sub_left]
     exact real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
-  have hp := mul_pos hA hpos
-  rcases le_total (z 5) (z 2) with h52 | h25
-  · have h2 := mul_nonneg hB.le (sub_nonneg.mpr h52)
-    have h3 := mul_nonpos_of_nonpos_of_nonneg hD.le (sub_nonneg.mpr h35)
-    have h1 := mul_nonpos_of_nonpos_of_nonneg hE.le (sub_nonneg.mpr h15)
-    have hs := congrArg (fun a : ℝ => a*z 5) hsum
-    nlinarith only [hp,heq,h2,h3,h1,hs]
-  · have h5 := mul_nonneg (sub_nonneg.mpr hC) (sub_nonneg.mpr h25)
-    have h3 := mul_nonpos_of_nonpos_of_nonneg hD.le (sub_nonneg.mpr h32)
-    have h1 := mul_nonpos_of_nonpos_of_nonneg hE.le (sub_nonneg.mpr h12)
-    have hs := congrArg (fun a : ℝ => a*z 2) hsum
-    nlinarith only [hp,heq,h5,h3,h1,hs]
+  exact (mul_pos (neg_pos.mpr h.1.1) hpos).not_ge
+    (hgap.trans (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hcoeff) (sub_nonneg.mpr h25.le)))
 
 #print axioms Chamber29Remaining.segment05_1235_low25
 
