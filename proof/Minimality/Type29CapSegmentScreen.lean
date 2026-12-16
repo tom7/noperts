@@ -370,4 +370,43 @@ theorem Chamber29Remaining.segment02_1235_length_bound {x : Fin 7 → ℝ³} {N 
   simp only [← real_inner_self_eq_norm_sq,inner_add_left,inner_add_right,real_inner_comm u v]
   linarith only [hnonneg, (real_inner_comm v u) ▸ hnonneg]
 
+/-- Two points in the ball with diameter `ab` satisfy a chord-length
+bound with an additional term for the displacement of their midpoint. -/
+private theorem diameterChord_bound (a b p q : ℝ³)
+    (hp : 0 ≤ ⟪b - p, p - a⟫) (hq : 0 ≤ ⟪b - q, q - a⟫) :
+    ⟪p - q, p - q⟫ + ⟪p + q - (a + b), p + q - (a + b)⟫ ≤ ⟪b - a, b - a⟫ := by
+  have he : ⟪b - a, b - a⟫ -
+      (⟪p - q, p - q⟫ + ⟪p + q - (a + b), p + q - (a + b)⟫) =
+      2 * (⟪b - p, p - a⟫ + ⟪b - q, q - a⟫) := by
+    simp only [Minimality.Split.inner3, PiLp.sub_apply, PiLp.add_apply]
+    ring
+  linarith only [he, hp, hq]
+
+/-- On the joint 02/05 facing region, the 25 chord is bounded by
+both 01 and 03, with a midpoint correction for each bound. -/
+theorem Chamber29Remaining.segment02_05_chord25_bound {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (h4 : 0 < ⟪(s0x_fac29 N.facets).N 4, x 5 - x 0⟫)
+    (h6 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 5 - x 0⟫)
+    (h7 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 5 - x 0⟫)
+    (hcoeff : -N.a2 ≤ (-N.a2)*N.b0-(-N.a0)*N.b2)
+    {j : Fin 7} (hj : j = 1 ∨ j = 3) :
+    let d := x 2 + x 5 - (x 0 + x j)
+    ⟪x 2 - x 5, x 2 - x 5⟫ + ⟪d,d⟫ ≤ ⟪x j - x 0, x j - x 0⟫ := by
+  obtain ⟨h21, _, h23, _⟩ := h.segment02_1235_low25 hh h346 h356
+  obtain ⟨_, h51, _, h53⟩ := h.segment05_1235_low25 h4 h6 h7 hcoeff
+  apply diameterChord_bound
+  · rw [inner_sub_left, sub_nonneg]
+    rcases hj with rfl | rfl
+    · exact h21
+    · exact h23
+  · rw [inner_sub_left, sub_nonneg]
+    rcases hj with rfl | rfl
+    · exact h51
+    · exact h53
+
+#print axioms Chamber29Remaining.segment02_05_chord25_bound
+
 end Minimality.H29
