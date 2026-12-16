@@ -65,6 +65,34 @@ theorem capSegment03_1235 {x : Fin 7 → ℝ³} (N : NF29 x)
   · exact h29g_robUni_tr capSegment1235Pattern (k := 4) (by decide) ![1,2,3,5]
       (by intro i; fin_cases i <;> decide) (x 3-x 0) hdepth
 
+/-- The segment 05 uses the same rim as 02 and 03. Its three free
+facings correspond to facets 124, 234 and 346. -/
+theorem Chamber29Remaining.segment05_1235_alternates {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N)
+    (h4 : 0 < ⟪(s0x_fac29 N.facets).N 4, x 5 - x 0⟫)
+    (h6 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 5 - x 0⟫)
+    (h7 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 5 - x 0⟫) :
+    let z := fun i : Fin 7 => ⟪x i, x 5 - x 0⟫
+    NF29.Alt4 (z 1) (z 2) (z 3) (z 5) := by
+  let w := x 5 - x 0
+  apply NF29.alt4_of_not_robUni_four (z := fun i => ⟪x ((![1,2,3,5] : ZMod 4 → Fin 7) i), w⟫)
+  intro hu
+  apply h.genResid.1 0 5 capSegment1235Pattern
+  refine ⟨by decide, ?_, ?_⟩
+  · intro t hi hj
+    have ht : t = 4 ∨ t = 6 ∨ t = 7 := by
+      have hall : ∀ t : Fin 9, 0 ∉ s0x_S29 t → 5 ∉ s0x_S29 t →
+          t = 4 ∨ t = 6 ∨ t = 7 := by decide
+      exact hall t hi hj
+    rcases ht with rfl | rfl | rfl
+    · exact ⟨fun _ => by rw [(s0x_fac29 N.facets).hN]; exact h4, fun hn => absurd hn (by decide)⟩
+    · exact ⟨fun _ => by rw [(s0x_fac29 N.facets).hN]; exact h6, fun hn => absurd hn (by decide)⟩
+    · exact ⟨fun _ => by rw [(s0x_fac29 N.facets).hN]; exact h7, fun hn => absurd hn (by decide)⟩
+  · exact h29g_robUni_tr capSegment1235Pattern (k := 4) (by decide) ![1,2,3,5]
+      (by intro i; fin_cases i <;> decide) w hu
+
+#print axioms Chamber29Remaining.segment05_1235_alternates
+
 theorem Chamber29Remaining.segment02_1235_obstruction {x : Fin 7 → ℝ³} {N : NF29 x}
     (h : Chamber29Remaining N)
     (hdepth : RobUni (fun i : ZMod 4 => ⟪x ((![1,2,3,5] : ZMod 4 → Fin 7) i),x 2-x 0⟫)) :
