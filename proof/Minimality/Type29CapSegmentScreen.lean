@@ -208,6 +208,47 @@ theorem Chamber29Remaining.segment03_1235_low25 {x : Fin 7 → ℝ³} {N : NF29 
     have hsum3 := congrArg (fun a : ℝ => a*z 3) hsum
     nlinarith only [hp,heq,h1,h2,h5,hsum3]
 
+/-- The three free facings for 05 depend only on the affine normal form. -/
+theorem capSegment05_facings_iff {x : Fin 7 → ℝ³} (N : NF29 x) :
+    (0 < ⟪(s0x_fac29 N.facets).N 4, x 5 - x 0⟫ ∧
+      0 < ⟪(s0x_fac29 N.facets).N 6, x 5 - x 0⟫ ∧
+      0 < ⟪(s0x_fac29 N.facets).N 7, x 5 - x 0⟫) ↔
+    (0 < N.h2*(N.b0-1)-N.b2*N.h0 ∧
+      0 < N.a0*N.b2+(1-N.h2-N.a2)*N.b0-N.b2*(1-N.h0)+N.a2+N.b2+N.h2-1 ∧
+      0 < (1-N.s)*(1-N.b0)-N.t*(N.a0+N.h0)) := by
+  have e4 : ⟪(s0x_fac29 N.facets).N 4, x 5 - x 0⟫ =
+      N.D^2 * (N.h2*(N.b0-1)-N.b2*N.h0) := by
+    rw [(s0x_fac29 N.facets).inner_sub]
+    change N.f124.f (x 5) - N.f124.f (x 0) = _
+    simp only [NF29.f124, Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c, NF29.D]
+    ring
+  have e6 : ⟪(s0x_fac29 N.facets).N 6, x 5 - x 0⟫ =
+      N.D^2 * (N.a0*N.b2+(1-N.h2-N.a2)*N.b0-N.b2*(1-N.h0)+N.a2+N.b2+N.h2-1) := by
+    rw [(s0x_fac29 N.facets).inner_sub]
+    change N.f234.f (x 5) - N.f234.f (x 0) = _
+    simp only [NF29.f234, Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c, NF29.D]
+    ring
+  have e7 : ⟪(s0x_fac29 N.facets).N 7, x 5 - x 0⟫ =
+      N.D^2 * ((1-N.s)*(1-N.b0)-N.t*(N.a0+N.h0)) := by
+    rw [(s0x_fac29 N.facets).inner_sub]
+    change N.f346.f (x 5) - N.f346.f (x 0) = _
+    simp only [NF29.f346, Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c, NF29.D]
+    ring
+  have hs : ∀ r : ℝ, 0 < N.D^2 * r ↔ 0 < r := by
+    intro r
+    have hD := sq_pos_of_ne_zero N.hD
+    exact ⟨fun hp => lt_of_not_ge (fun hr => hp.not_ge (mul_nonpos_of_nonneg_of_nonpos hD.le hr)),
+      mul_pos hD⟩
+  simp only [e4, e6, e7, hs]
+
+#print axioms capSegment05_facings_iff
+
 /-- If 25 is the high diagonal at 05, the affine balance forces a
 positive depth gap proportional to the squared length of 05. -/
 theorem Chamber29Remaining.segment05_1235_depth_gap {x : Fin 7 → ℝ³} {N : NF29 x}
