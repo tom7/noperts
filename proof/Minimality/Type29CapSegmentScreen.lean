@@ -275,6 +275,47 @@ theorem Chamber29Remaining.segment05_1235_low25 {x : Fin 7 → ℝ³} {N : NF29 
 
 #print axioms Chamber29Remaining.segment05_1235_low25
 
+/-- In the high-25 branch at segment 05 the angle at vertex 0 in
+triangle 025 is strictly obtuse. The affine balance bounds its dot
+product away from zero in terms of the length of 05. -/
+theorem Chamber29Remaining.segment05_1235_low25_or_obtuse {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N)
+    (h4 : 0 < ⟪(s0x_fac29 N.facets).N 4, x 5 - x 0⟫)
+    (h6 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 5 - x 0⟫)
+    (h7 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 5 - x 0⟫) :
+    let w := x 5 - x 0
+    let z := fun i : Fin 7 => ⟪x i, w⟫
+    let A := -N.a2
+    let C := A*N.b0-(-N.a0)*N.b2
+    (z 2 ≤ z 1 ∧ z 5 ≤ z 1 ∧ z 2 ≤ z 3 ∧ z 5 ≤ z 3) ∨
+      (C < A ∧ (A-C)*⟪x 2 - x 0, w⟫ ≤ -C*⟪w,w⟫ ∧ ⟪x 2 - x 0, w⟫ < 0) := by
+  let w := x 5 - x 0
+  let z := fun i : Fin 7 => ⟪x i, w⟫
+  let A := -N.a2
+  let C := A*N.b0-(-N.a0)*N.b2
+  rcases h.segment05_1235_depth_gap h4 h6 h7 with hlow | ⟨h25, hgap⟩
+  · exact Or.inl hlow
+  change A * (z 5-z 0) ≤ (A-C) * (z 5-z 2) at hgap
+  have hw : 0 < ⟪w,w⟫ :=
+    real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have he5 : z 5-z 0 = ⟪w,w⟫ := by simp only [z,w,inner_sub_left]
+  have he2 : z 2-z 0 = ⟪x 2 - x 0,w⟫ := by simp only [z,inner_sub_left]
+  have hA : 0 < A := neg_pos.mpr h.1.1
+  have hC : 0 < C := sub_pos.mpr
+    ((mul_neg_of_pos_of_neg (neg_pos.mpr N.ha0) N.hb2).trans (mul_pos hA h.1.2.1))
+  have hCA : C < A := by
+    by_contra! hc
+    exact (mul_pos hA hw).not_ge (he5 ▸ hgap.trans
+      (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hc) (sub_nonneg.mpr h25.le)))
+  have hb : (A-C)*⟪x 2 - x 0,w⟫ ≤ -C*⟪w,w⟫ := by
+    rw [← he2, ← he5]
+    nlinarith only [hgap]
+  exact Or.inr ⟨hCA, hb, lt_of_not_ge (fun hp =>
+    (mul_neg_of_neg_of_pos (neg_neg_of_pos hC) hw).not_ge
+      ((mul_nonneg (sub_nonneg.mpr hCA.le) hp).trans hb))⟩
+
+#print axioms Chamber29Remaining.segment05_1235_low25_or_obtuse
+
 /-- The free 02 facings can be read from three shape inequalities. -/
 theorem capSegment02_facings {x : Fin 7 → ℝ³} (N : NF29 x)
     (hh : N.h2 < N.h0)
