@@ -68,4 +68,30 @@ theorem lc012_bridge (a b c g00 g11 h01 h02 h12 : ℝ) :
       - c * (g11 * h02 + h01 * (h02 + h12)) := by
   ring
 
+/-- LC012 failure (cofactor form `(a+b-1) C22 - c (C02 + C12) ≥ 0`) gives two G-linear rows:
+regroup the expansion around `g00` or around `g11`. -/
+theorem lc012_fail_rows (a b c g00 g11 h01 h02 h12 : ℝ)
+    (hc : 0 ≤ c) (hg00 : 0 < g00) (hg11 : 0 < g11) (hpd : h01 ^ 2 < g00 * g11)
+    (h01n : 0 ≤ h01) (h02n : 0 ≤ h02) (h12n : 0 ≤ h12)
+    (hF : 0 ≤ (a + b - 1) * (g00 * g11 - h01 ^ 2) - c * ((h01 * h12 + g11 * h02) + (g00 * h12 + h01 * h02))) :
+    0 ≤ (a + b - 1) * g11 - c * h12 ∧ 0 ≤ (a + b - 1) * g00 - c * h02 := by
+  have hcs : 0 ≤ c * ((h01 * h12 + g11 * h02) + (g00 * h12 + h01 * h02)) := by positivity
+  have hab : 0 ≤ a + b - 1 := by
+    by_contra hn
+    have : (a + b - 1) * (g00 * g11 - h01 ^ 2) < 0 :=
+      mul_neg_of_neg_of_pos (lt_of_not_ge hn) (by linarith)
+    linarith
+  have k1 : g00 * ((a + b - 1) * g11 - c * h12) =
+      ((a + b - 1) * (g00 * g11 - h01 ^ 2) - c * ((h01 * h12 + g11 * h02) + (g00 * h12 + h01 * h02)))
+      + ((a + b - 1) * h01 ^ 2 + c * (g11 * h02 + h01 * (h02 + h12))) := by ring
+  have k2 : g11 * ((a + b - 1) * g00 - c * h02) =
+      ((a + b - 1) * (g00 * g11 - h01 ^ 2) - c * ((h01 * h12 + g11 * h02) + (g00 * h12 + h01 * h02)))
+      + ((a + b - 1) * h01 ^ 2 + c * (g00 * h12 + h01 * (h02 + h12))) := by ring
+  have r1 : 0 ≤ (a + b - 1) * h01 ^ 2 + c * (g11 * h02 + h01 * (h02 + h12)) := by positivity
+  have r2 : 0 ≤ (a + b - 1) * h01 ^ 2 + c * (g00 * h12 + h01 * (h02 + h12)) := by positivity
+  constructor
+  · exact nonneg_of_mul_nonneg_right (by linarith) hg00
+  · exact nonneg_of_mul_nonneg_right (by linarith) hg11
+
+
 end Minimality.Cell1EP
