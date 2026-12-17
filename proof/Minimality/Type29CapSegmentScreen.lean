@@ -508,6 +508,26 @@ private theorem diameterChord_bound (a b p q : ℝ³)
     ring
   linarith only [he, hp, hq]
 
+private theorem segment02_05_chord25_of_depth {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (h51 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 1, x 5 - x 0⟫)
+    (h53 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫)
+    {j : Fin 7} (hj : j = 1 ∨ j = 3) :
+    let d := x 2 + x 5 - (x 0 + x j)
+    ⟪x 2 - x 5, x 2 - x 5⟫ + ⟪d,d⟫ ≤ ⟪x j - x 0, x j - x 0⟫ := by
+  obtain ⟨h21, _, h23, _⟩ := h.segment02_1235_low25 hh h346 h356
+  apply diameterChord_bound
+  · rw [inner_sub_left, sub_nonneg]
+    rcases hj with rfl | rfl
+    · exact h21
+    · exact h23
+  · rw [inner_sub_left, sub_nonneg]
+    rcases hj with rfl | rfl
+    · exact h51
+    · exact h53
+
 /-- On the joint 02/05 facing region, the 25 chord is bounded by
 both 01 and 03, with a midpoint correction for each bound. -/
 theorem Chamber29Remaining.segment02_05_chord25_bound {x : Fin 7 → ℝ³} {N : NF29 x}
@@ -521,17 +541,28 @@ theorem Chamber29Remaining.segment02_05_chord25_bound {x : Fin 7 → ℝ³} {N :
     {j : Fin 7} (hj : j = 1 ∨ j = 3) :
     let d := x 2 + x 5 - (x 0 + x j)
     ⟪x 2 - x 5, x 2 - x 5⟫ + ⟪d,d⟫ ≤ ⟪x j - x 0, x j - x 0⟫ := by
-  obtain ⟨h21, _, h23, _⟩ := h.segment02_1235_low25 hh h346 h356
   obtain ⟨_, h51, _, h53⟩ := h.segment05_1235_low25 h4 h6 h7 hcoeff
-  apply diameterChord_bound
-  · rw [inner_sub_left, sub_nonneg]
-    rcases hj with rfl | rfl
-    · exact h21
-    · exact h23
-  · rw [inner_sub_left, sub_nonneg]
-    rcases hj with rfl | rfl
-    · exact h51
-    · exact h53
+  exact segment02_05_chord25_of_depth h hh h346 h356 h51 h53 hj
+
+/-- The two 05 alternatives exclude chords between the joint diameter
+bound and the Pythagorean threshold, including equality at that threshold. -/
+theorem Chamber29Remaining.segment02_05_excludes_intermediate_chord {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (h4 : 0 < ⟪(s0x_fac29 N.facets).N 4, x 5 - x 0⟫)
+    (h6 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 5 - x 0⟫)
+    (h7 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 5 - x 0⟫)
+    {j : Fin 7} (hj : j = 1 ∨ j = 3)
+    (hshort : ‖x 2 - x 5‖^2 ≤ ‖x 2 - x 0‖^2 + ‖x 5 - x 0‖^2)
+    (hlong : let d := x 2 + x 5 - (x 0 + x j)
+      ⟪x j - x 0, x j - x 0⟫ < ⟪x 2 - x 5, x 2 - x 5⟫ + ⟪d,d⟫) :
+    False := by
+  rcases h.segment05_1235_low25_or_longChord h4 h6 h7 with ⟨_, h51, _, h53⟩ | ht
+  · exact hlong.not_ge (segment02_05_chord25_of_depth h hh h346 h356 h51 h53 hj)
+  · exact ht.not_ge hshort
+
+#print axioms Chamber29Remaining.segment02_05_excludes_intermediate_chord
 
 #print axioms Chamber29Remaining.segment02_05_chord25_bound
 
