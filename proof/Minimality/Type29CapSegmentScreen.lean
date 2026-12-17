@@ -1072,4 +1072,94 @@ theorem Chamber29Remaining.rupert_of_facet023_cross346_three_facings
 
 #print axioms Chamber29Remaining.rupert_of_facet023_cross346_three_facings
 
+/-- Exact affine inequalities for the three remaining facings of the
+32-to-346 arc. The common positive frame factors cancel. -/
+theorem facet023_cross346_three_facings_iff {x : Fin 7 → ℝ³} (N : NF29 x) :
+    let F := s0x_fac29 N.facets
+    let A := N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0)
+    let B := N.t*(1-N.a2-N.h2)+(N.s-1)*N.b2
+    let C := (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0))
+    (⟪F.N 1,x 2-x 3⟫ ≤ 0 ∧ ⟪F.N 5,facet023Cross346 N⟫ ≤ 0 ∧
+      ⟪F.N 8,facet023Cross346 N⟫ ≤ 0) ↔
+    (N.a0*N.h2-N.a2*N.h0-N.a0 ≤ 0 ∧ A*(1-N.h2)+B*(N.h0-N.h2) ≤ 0 ∧
+      A*((1-N.t)*N.a2+N.s*(N.b2+N.h2-1))+B*C ≤ 0) := by
+  dsimp only
+  let F := s0x_fac29 N.facets
+  let A := N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0)
+  let B := N.t*(1-N.a2-N.h2)+(N.s-1)*N.b2
+  let C := (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0))
+  have e1 : ⟪F.N 1,x 2-x 3⟫ = N.D^2 * (N.a0*N.h2-N.a2*N.h0-N.a0) := by
+    rw [F.inner_sub]
+    change N.f015.f (x 2) - N.f015.f (x 3) = _
+    simp only [NF29.f015,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D,A,B,C]
+    ring
+  have e7u : ⟪F.N 7,x 2-x 3⟫ = N.D^2 * (-B) := by
+    rw [F.inner_sub]
+    change N.f346.f (x 2) - N.f346.f (x 3) = _
+    simp only [NF29.f346,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D,A,B,C]
+    ring
+  have e7v : ⟪F.N 7,x 2-x 0⟫ = N.D^2 * (A) := by
+    rw [F.inner_sub]
+    change N.f346.f (x 2) - N.f346.f (x 0) = _
+    simp only [NF29.f346,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D,A,B,C]
+    ring
+  have e5u : ⟪F.N 5,x 2-x 3⟫ = N.D^2 * (1-N.h2) := by
+    rw [F.inner_sub]
+    change N.f1456.f (x 2) - N.f1456.f (x 3) = _
+    simp only [NF29.f1456,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D,A,B,C]
+    ring
+  have e5v : ⟪F.N 5,x 2-x 0⟫ = N.D^2 * (N.h0-N.h2) := by
+    rw [F.inner_sub]
+    change N.f1456.f (x 2) - N.f1456.f (x 0) = _
+    simp only [NF29.f1456,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D,A,B,C]
+    ring
+  have e8u : ⟪F.N 8,x 2-x 3⟫ = N.D^2 * ((1-N.t)*N.a2+N.s*(N.b2+N.h2-1)) := by
+    rw [F.inner_sub]
+    change N.f356.f (x 2) - N.f356.f (x 3) = _
+    simp only [NF29.f356,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D,A,B,C]
+    ring
+  have e8v : ⟪F.N 8,x 2-x 0⟫ = N.D^2 * (C) := by
+    rw [F.inner_sub]
+    change N.f356.f (x 2) - N.f356.f (x 0) = _
+    simp only [NF29.f356,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D,A,B,C]
+    ring
+  have e5 : ⟪F.N 5,facet023Cross346 N⟫ =
+      N.D^4 * (A*(1-N.h2)+B*(N.h0-N.h2)) := by
+    change ⟪F.N 5, ⟪F.N 7,x 2-x 0⟫ • (x 2-x 3) -
+      ⟪F.N 7,x 2-x 3⟫ • (x 2-x 0)⟫ = _
+    rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right,e7u,e7v,e5u,e5v]
+    ring
+  have e8 : ⟪F.N 8,facet023Cross346 N⟫ =
+      N.D^4 * (A*((1-N.t)*N.a2+N.s*(N.b2+N.h2-1))+B*C) := by
+    change ⟪F.N 8, ⟪F.N 7,x 2-x 0⟫ • (x 2-x 3) -
+      ⟪F.N 7,x 2-x 3⟫ • (x 2-x 0)⟫ = _
+    rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right,e7u,e7v,e8u,e8v]
+    ring
+  change (⟪F.N 1,x 2-x 3⟫ ≤ 0 ∧ ⟪F.N 5,facet023Cross346 N⟫ ≤ 0 ∧
+      ⟪F.N 8,facet023Cross346 N⟫ ≤ 0) ↔
+    (N.a0*N.h2-N.a2*N.h0-N.a0 ≤ 0 ∧ A*(1-N.h2)+B*(N.h0-N.h2) ≤ 0 ∧
+      A*((1-N.t)*N.a2+N.s*(N.b2+N.h2-1))+B*C ≤ 0)
+  have hD : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+  have hD4 : 0 < N.D^4 := by rw [show (4 : ℕ) = 2*2 by decide,pow_mul]; exact pow_pos hD 2
+  have cancel {p : ℝ} (hp : 0 < p) (r : ℝ) : p*r ≤ 0 ↔ r ≤ 0 :=
+    ⟨fun h => le_of_not_gt fun hr => (mul_pos hp hr).not_ge h,
+      mul_nonpos_of_nonneg_of_nonpos hp.le⟩
+  simp only [e1,e5,e8,cancel hD,cancel hD4]
+
+#print axioms facet023_cross346_three_facings_iff
+
 end Minimality.H29
