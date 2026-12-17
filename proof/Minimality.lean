@@ -2,6 +2,7 @@ module
 
 public import Minimality.Cases
 public import Minimality.A8
+public import Minimality.Wire60
 public import Minimality.Type21SAT.Main
 public import Minimality.Type29SAT.Main
 public import Minimality.Type29TSAT.FinalBoundary
@@ -749,13 +750,25 @@ theorem byThm5Faces {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   · push Not at hex
     exact rest (fun f hf => by simpa [Set.not_nonempty_iff_eq_empty] using hex f hf)
 
-/-- The outstanding Type 24 statement (open statement v59, `Minimality.A8.Open58Small`, 12-17): six emptiness statements
-on `CoreRestDomain` -- `P10Small` (both G10 boxes), `P12CellASmall`, `P12CellBSmall`, `P12CellCSmall`, `P13MixLSmall`,
-`P13TieTieSmall`.  The G11b branch of v58 is closed (`A8.p11bT3Small`, `A8.g11b_closed`) and the other seven v58 Props
-are equivalent to these (`A8.open58NoG11b_iff_small`).  Progress on `P10Small` by cells: `Cell3.cell3_rupert` (closed),
-`C2A9.cell2_rupert_mod3` / `C2K0.c2ResK0_of_R` (Cell 2 modulo three tie corners), Cell 1 via `LC126Red`, `R13Kill`, `AxM`. -/
-private theorem type24_open58small : Minimality.A8.Open58Small := by
+/-- The outstanding Type 24 statement (open statement v60, 12-17): the ten named leaves of `Minimality.Wire60`
+(box-free form `Wire60.open58Small_of_wire_boxfree`).  Cell 1 (q, r <= 1): `Tie236W` (codim-1 ties at `V236`) and
+`Res236W` (`Residue236` with both A20-orbit endpoints failing).  Strict crown (q <= 1 < r, z2 < z0, i.e. BoxL2):
+`CrownStrictNoT246`, `CrownStrictT246Bad` (after B17 F5 sector A, `T246B.t246m_close`; survivors (48), (35) of `B17E5`).
+Cell-2 tie corners `C2K0.C2ResK0R`, `A11.C2ResTie`.  Non-strict crown corners at r > 1: `A8.P10Rem2Small` and
+`RGt1Empty` on `MixRB`, `MixB`, `TTB`.  Previous form v59 = `A8.Open58Small` (six emptiness statements), recovered by
+`Wire60.open58Small_of_wire_boxfree`. -/
+private theorem type24_open_leaves :
+    Minimality.Wire60.Tie236W (fun _ _ => True) ∧ Minimality.Wire60.Res236W (fun _ _ => True) ∧
+      Minimality.Wire60.CrownStrictNoT246 ∧ Minimality.Wire60.CrownStrictT246Bad ∧
+      Minimality.C2K0.C2ResK0R ∧ Minimality.A11.C2ResTie ∧ Minimality.A8.P10Rem2Small ∧
+      Minimality.Wire60.RGt1Empty Minimality.Wire60.MixRB ∧ Minimality.Wire60.RGt1Empty Minimality.Wire60.MixB ∧
+      Minimality.Wire60.RGt1Empty Minimality.Wire60.TTB := by
   sorry
+
+/-- v59 (`Minimality.A8.Open58Small`) from the ten leaves (`Wire60.open58Small_of_wire_boxfree`). -/
+private theorem type24_open58small : Minimality.A8.Open58Small := by
+  obtain ⟨hT, hR, hSN, hSB, hK0, hTie, hRem, hMR, hML, hTT⟩ := type24_open_leaves
+  exact Minimality.Wire60.open58Small_of_wire_boxfree hT hR hSN hSB hK0 hTie hRem hMR hML hTT
 
 /-- The five pieces of the 7-letter `LCTriAny` chain, from `type24_open58small` (`A8.type24_open_of_open58NoG11b`).
 With it, `Minimality.OpenFiftySeven.not_hole24_of_open57` closes the type-24 hole. -/
