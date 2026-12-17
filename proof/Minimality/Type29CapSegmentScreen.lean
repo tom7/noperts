@@ -1244,4 +1244,59 @@ theorem Chamber29Remaining.rupert_of_facet023_forward {x : Fin 7 → ℝ³}
 
 #print axioms Chamber29Remaining.facet023_cross346_forward_guards
 
+/-- For depth tests on the 346 crossing, the frame scale cancels.
+The coefficients of segments 32 and 02 are respectively P0 - D234 and D234. -/
+theorem facet023Cross346_inner_eq {x : Fin 7 → ℝ³} (N : NF29 x) (y : ℝ³) :
+    let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+    ⟪y,facet023Cross346 N⟫ =
+      N.D^2*((P-D)*⟪y,x 2-x 3⟫+D*⟪y,x 2-x 0⟫) := by
+  let F := s0x_fac29 N.facets
+  let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+  change ⟪y,facet023Cross346 N⟫ = N.D^2*((P-D)*⟪y,x 2-x 3⟫+D*⟪y,x 2-x 0⟫)
+  have h32 : ⟪F.N 7,x 2-x 3⟫ = -N.D^2*D := by
+    rw [F.inner_sub]
+    change N.f346.f (x 2) - N.f346.f (x 3) = _
+    simp only [NF29.f346,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D,D,NF29.D234_sp]
+    ring
+  have h02 : ⟪F.N 7,x 2-x 0⟫ = N.D^2*(P-D) := by
+    rw [F.inner_sub]
+    change N.f346.f (x 2) - N.f346.f (x 0) = _
+    simp only [NF29.f346,Face16.ofPoly]
+    nf29_simp N
+    simp only [det3c,NF29.D,D,P,NF29.D234_sp,NF29.P0_sp]
+    ring
+  change ⟪y, ⟪F.N 7,x 2-x 0⟫ • (x 2-x 3) - ⟪F.N 7,x 2-x 3⟫ • (x 2-x 0)⟫ = _
+  rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right,h32,h02]
+  ring
+
+/-- The forward arc closes even with reversed 34 depths at 32 if
+the segment-02 contribution compensates at the crossing. -/
+theorem Chamber29Remaining.rupert_of_facet023_forward_weighted {x : Fin 7 → ℝ³}
+    {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0) (hs : N.s < 1)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0)
+    (h34 : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+      (P-D)*⟪x 3-x 4,x 2-x 3⟫ + D*⟪x 3-x 4,x 2-x 0⟫ < 0) :
+    IsRupert (Finset.univ.image x) := by
+  obtain ⟨h1,h5,h8⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
+  obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
+  refine isRupert_of_facet023_rim0143_cross346_strict N
+    (facet023_cross346_endpoint_facings N hp5 hp7 h1 h5 h8)
+    (h.facet023Cross346_depth01 hh h346 h356 h01) ?_
+  have he := facet023Cross346_inner_eq N (x 3-x 4)
+  dsimp only at he h34
+  rw [he]
+  exact mul_neg_of_pos_of_neg (sq_pos_of_ne_zero N.hD) h34
+
+#print axioms Chamber29Remaining.rupert_of_facet023_forward_weighted
+
 end Minimality.H29
