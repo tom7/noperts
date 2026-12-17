@@ -1162,4 +1162,25 @@ theorem facet023_cross346_three_facings_iff {x : Fin 7 → ℝ³} (N : NF29 x) :
 
 #print axioms facet023_cross346_three_facings_iff
 
+/-- In the existing shape invariants, the 356 crossing condition is a
+product comparison, and the 1456 condition compares the height excesses. -/
+theorem facet023_cross346_three_facings_invariants {x : Fin 7 → ℝ³} (N : NF29 x) :
+    let F := s0x_fac29 N.facets
+    let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let Q := NF29.P2_sp N.a2 N.b2 N.h2 N.s N.t
+    let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+    let E := NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t
+    (⟪F.N 1,x 2-x 3⟫ ≤ 0 ∧ ⟪F.N 5,facet023Cross346 N⟫ ≤ 0 ∧
+      ⟪F.N 8,facet023Cross346 N⟫ ≤ 0) ↔
+    N.a0*(N.h2-1) ≤ N.a2*N.h0 ∧ D*(N.h0-1) ≤ P*(N.h2-1) ∧ D*E ≤ P*Q := by
+  have he := facet023_cross346_three_facings_iff N
+  dsimp only at he ⊢
+  rw [he]
+  dsimp only [NF29.P0_sp,NF29.P2_sp,NF29.D234_sp,NF29.D035_sp]
+  constructor <;> rintro ⟨h1,h5,h8⟩
+  · exact ⟨by nlinarith only [h1], by nlinarith only [h5], by nlinarith only [h8]⟩
+  · exact ⟨by nlinarith only [h1], by nlinarith only [h5], by nlinarith only [h8]⟩
+
+#print axioms facet023_cross346_three_facings_invariants
+
 end Minimality.H29
