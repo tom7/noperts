@@ -921,4 +921,42 @@ theorem Chamber29Remaining.facet023Cross346_depth01 {x : Fin 7 → ℝ³} {N : N
 
 #print axioms Chamber29Remaining.facet023Cross346_depth01
 
+/-- On the 32-to-346 arc, the 34 comparison is decided by the
+relative contributions from 32 and 02. A weak order at 32 and a
+strict order at 02 suffice. -/
+theorem facet023Cross346_depth34 {x : Fin 7 → ℝ³} (N : NF29 x)
+    (h346 : 0 < ⟪(s0x_fac29 N.facets).N 7,x 2-x 0⟫)
+    (h32 : ⟪x 3-x 4,x 2-x 3⟫ ≤ 0)
+    (h02 : ⟪x 3-x 4,x 2-x 0⟫ < 0) :
+    ⟪x 3-x 4,facet023Cross346 N⟫ < 0 := by
+  let F := s0x_fac29 N.facets
+  have hn : ⟪F.N 7,x 2-x 3⟫ < 0 := by
+    rw [F.inner_sub, F.zero 7 3 (by decide), sub_zero]
+    exact F.neg 7 2 (by decide)
+  unfold facet023Cross346
+  dsimp only
+  rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right]
+  exact sub_neg.mpr ((mul_nonpos_of_nonneg_of_nonpos h346.le h32).trans_lt
+    (mul_pos_of_neg_of_neg hn h02))
+
+/-- Joint 02/32 orders give a sufficient region for the 023 arc
+certificate. Equal depths at 32 are included. -/
+theorem Chamber29Remaining.rupert_of_facet023_cross346_orders {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hf : let face := fun (w : ℝ³) (i : Fin 9) =>
+        (if facet023Rim0143Pattern i then 1 else -1) * ⟪(s0x_fac29 N.facets).N i,w⟫
+      ∀ i, i ≠ 2 → 0 ≤ face (x 2-x 3) i ∧ 0 ≤ face (facet023Cross346 N) i ∧
+        (0 < face (x 2-x 3) i ∨ 0 < face (facet023Cross346 N) i))
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0)
+    (h34 : ⟪x 3-x 4,x 2-x 3⟫ ≤ 0)
+    (h34' : ⟪x 3-x 4,x 2-x 0⟫ < 0) :
+    IsRupert (Finset.univ.image x) :=
+  isRupert_of_facet023_rim0143_cross346_strict N hf
+    (h.facet023Cross346_depth01 hh h346 h356 h01)
+    (facet023Cross346_depth34 N (capSegment02_facings N hh h346 h356).2.1 h34 h34')
+
+#print axioms Chamber29Remaining.rupert_of_facet023_cross346_orders
+
 end Minimality.H29
