@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type29ChamberResidual
 public import Minimality.Type29CellII44
+public import Minimality.ArcEnvelope
 
 @[expose] public section
 
@@ -715,5 +716,67 @@ theorem Chamber29Remaining.segment35_01465_alternating_quartet {x : Fin 7 → �
   · exact ⟨4, true, H.2.1,H.1,H.2.2.2,H.2.2.1⟩
 
 #print axioms Chamber29Remaining.segment35_01465_alternating_quartet
+
+/-- The 0143 pattern on the interior of the 023 facet circle. -/
+def facet023Rim0143Pattern : Fin 9 → Bool :=
+  ![true,false,true,false,true,false,true,false,false]
+
+/-- A 023 arc with rim 0143 closes if the two depth rows have a common
+strict solution. The endpoint criterion checks that feasibility without
+choosing an angle in advance. -/
+theorem isRupert_of_facet023_rim0143_arc {x : Fin 7 → ℝ³} (N : NF29 x)
+    (u v tilt : ℝ³)
+    (hf : ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+      S0xFacOK (s0x_fac29 N.facets) facet023Rim0143Pattern ((1-θ) • u + θ • v) tilt)
+    (hab : let row := fun (w : ℝ³) (i : Fin 2) =>
+        if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
+      ¬ (ArcEnvelope.H1 (row u) (row v) ∨ ArcEnvelope.H2 (row u) (row v))) :
+    IsRupert (Finset.univ.image x) := by
+  let row := fun (w : ℝ³) (i : Fin 2) =>
+    if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
+  obtain ⟨θ,hθ,hr⟩ := ArcEnvelope.lemmaH_closes (row u) (row v) hab
+  let w := (1-θ) • u + θ • v
+  let lab : ZMod 4 → Fin 7 := ![0,1,4,3]
+  let z := fun i => ⟪x (lab i),w⟫
+  have h01 : z 0 < z 1 := by
+    have h0 := hr 0
+    change (1-θ)*⟪x 0-x 1,u⟫ + θ*⟪x 0-x 1,v⟫ < 0 at h0
+    change ⟪x 0,w⟫ < ⟪x 1,w⟫
+    simp only [w, inner_add_right, real_inner_smul_right]
+    simp only [inner_sub_left] at h0
+    linarith only [h0]
+  have h34 : z 3 < z 2 := by
+    have h1 := hr 1
+    change (1-θ)*⟪x 3-x 4,u⟫ + θ*⟪x 3-x 4,v⟫ < 0 at h1
+    change ⟪x 3,w⟫ < ⟪x 4,w⟫
+    simp only [w, inner_add_right, real_inner_smul_right]
+    simp only [inner_sub_left] at h1
+    linarith only [h1]
+  have hz : RobUni z := by
+    by_contra hn
+    rcases NF29.alt4_of_not_robUni_four hn with ha | hb
+    · exact h01.not_ge ha.1
+    · exact h34.not_ge hb.2.2.2
+  have hw : w ≠ 0 := by
+    intro h0
+    simp [z,h0] at h01
+  have hc : S0xCycOK (k := 4) s0x_S29 lab facet023Rim0143Pattern := by
+    intro i
+    fin_cases i
+    · refine ⟨0,1, ?_⟩
+      decide
+    · refine ⟨4,5, ?_⟩
+      decide
+    · refine ⟨6,7, ?_⟩
+      decide
+    · refine ⟨2,3, ?_⟩
+      decide
+  obtain ⟨D⟩ := s0x_silL (s0x_fac29 N.facets) hc (hf θ hθ)
+  have hi : Function.Injective lab := by
+    intro i j hij
+    fin_cases i <;> fin_cases j <;> first | rfl | (exfalso; revert hij; decide)
+  exact s0x_sil_isRupert_lex (by decide) N.inj hi hw D hz
+
+#print axioms isRupert_of_facet023_rim0143_arc
 
 end Minimality.H29
