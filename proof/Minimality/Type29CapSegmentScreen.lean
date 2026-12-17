@@ -959,4 +959,117 @@ theorem Chamber29Remaining.rupert_of_facet023_cross346_orders {x : Fin 7 → ℝ
 
 #print axioms Chamber29Remaining.rupert_of_facet023_cross346_orders
 
+/-- For the 32-to-346 arc, incidence forces all the signed facings
+apart from three comparisons on facets 015, 1456 and 356. -/
+theorem facet023_cross346_endpoint_facings {x : Fin 7 → ℝ³} (N : NF29 x)
+    (h5 : 0 < ⟪(s0x_fac29 N.facets).N 5,x 2-x 0⟫)
+    (h7 : 0 < ⟪(s0x_fac29 N.facets).N 7,x 2-x 0⟫)
+    (h1 : ⟪(s0x_fac29 N.facets).N 1,x 2-x 3⟫ ≤ 0)
+    (h5' : ⟪(s0x_fac29 N.facets).N 5,facet023Cross346 N⟫ ≤ 0)
+    (h8 : ⟪(s0x_fac29 N.facets).N 8,facet023Cross346 N⟫ ≤ 0) :
+    let face := fun (w : ℝ³) (i : Fin 9) =>
+      (if facet023Rim0143Pattern i then 1 else -1) * ⟪(s0x_fac29 N.facets).N i,w⟫
+    ∀ i, i ≠ 2 → 0 ≤ face (x 2-x 3) i ∧ 0 ≤ face (facet023Cross346 N) i ∧
+      (0 < face (x 2-x 3) i ∨ 0 < face (facet023Cross346 N) i) := by
+  let F := s0x_fac29 N.facets
+  let u := x 2-x 3
+  let v := x 2-x 0
+  let w := facet023Cross346 N
+  let d := fun i : Fin 9 => fun z : ℝ³ => ⟪F.N i,z⟫
+  have hin (i : Fin 9) (j k : Fin 7) (hj : j ∈ s0x_S29 i) (hk : k ∉ s0x_S29 i) :
+      0 < d i (x j-x k) := by
+    change 0 < ⟪F.N i,x j-x k⟫
+    rw [F.inner_sub,F.zero i j hj,zero_sub]
+    exact neg_pos.mpr (F.neg i k hk)
+  have hout (i : Fin 9) (j k : Fin 7) (hj : j ∉ s0x_S29 i) (hk : k ∈ s0x_S29 i) :
+      d i (x j-x k) < 0 := by
+    change ⟪F.N i,x j-x k⟫ < 0
+    rw [F.inner_sub,F.zero i k hk,sub_zero]
+    exact F.neg i j hj
+  have hzero (i : Fin 9) (j k : Fin 7) (hj : j ∈ s0x_S29 i) (hk : k ∈ s0x_S29 i) :
+      d i (x j-x k) = 0 := by
+    change ⟪F.N i,x j-x k⟫ = 0
+    rw [F.inner_sub,F.zero i j hj,F.zero i k hk,sub_self]
+  have ha : 0 < d 7 v := h7
+  have hb : 0 < -d 7 u := neg_pos.mpr (hout 7 2 3 (by decide) (by decide))
+  have hw (i : Fin 9) : d i w = d 7 v*d i u + (-d 7 u)*d i v := by
+    change ⟪F.N i,facet023Cross346 N⟫ = _
+    unfold facet023Cross346
+    dsimp only
+    rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right]
+    simp only [F,d,u,v,neg_mul,sub_eq_add_neg]
+  have pos (i : Fin 9) (h0 : 0 ≤ d i u) (h1 : 0 ≤ d i v)
+      (hs : 0 < d i u ∨ 0 < d i v) : 0 < d i w := by
+    rw [hw]
+    exact hs.elim
+      (fun h => add_pos_of_pos_of_nonneg (mul_pos ha h) (mul_nonneg hb.le h1))
+      (fun h => add_pos_of_nonneg_of_pos (mul_nonneg ha.le h0) (mul_pos hb h))
+  have neg (i : Fin 9) (h0 : d i u ≤ 0) (h1 : d i v < 0) : d i w < 0 := by
+    rw [hw]
+    exact add_neg_of_nonpos_of_neg (mul_nonpos_of_nonneg_of_nonpos ha.le h0) (mul_neg_of_pos_of_neg hb h1)
+  have hp0 := hin 0 2 3 (by decide) (by decide)
+  have hp4 := hin 4 2 3 (by decide) (by decide)
+  have hn3 := hout 3 2 3 (by decide) (by decide)
+  have hn7 := hout 7 2 3 (by decide) (by decide)
+  have hn8 := hout 8 2 3 (by decide) (by decide)
+  have hz6 := hzero 6 2 3 (by decide) (by decide)
+  have hn5 : d 5 u < 0 := by
+    by_contra! h0
+    have hpos := pos 5 h0 h5.le (Or.inr h5)
+    exact hpos.not_ge h5'
+  have hp0' := pos 0 hp0.le (hzero 0 2 0 (by decide) (by decide)).ge (Or.inl hp0)
+  have hn1' := neg 1 h1 (hout 1 2 0 (by decide) (by decide))
+  have hn3' := neg 3 hn3.le (hout 3 2 0 (by decide) (by decide))
+  have hp4' := pos 4 hp4.le (hin 4 2 0 (by decide) (by decide)).le (Or.inl hp4)
+  have hp6' := pos 6 hz6.ge (hin 6 2 0 (by decide) (by decide)).le
+    (Or.inr (hin 6 2 0 (by decide) (by decide)))
+  intro face i hi
+  fin_cases i
+  · change 0 ≤ 1*d 0 u ∧ 0 ≤ 1*d 0 w ∧ (0 < 1*d 0 u ∨ 0 < 1*d 0 w)
+    simp only [one_mul]
+    exact ⟨hp0.le, hp0'.le, Or.inl hp0⟩
+  · change 0 ≤ -1*d 1 u ∧ 0 ≤ -1*d 1 w ∧ (0 < -1*d 1 u ∨ 0 < -1*d 1 w)
+    simp only [neg_one_mul, neg_nonneg, neg_pos]
+    exact ⟨h1, hn1'.le, Or.inr hn1'⟩
+  · exact (hi rfl).elim
+  · change 0 ≤ -1*d 3 u ∧ 0 ≤ -1*d 3 w ∧ (0 < -1*d 3 u ∨ 0 < -1*d 3 w)
+    simp only [neg_one_mul, neg_nonneg, neg_pos]
+    exact ⟨hn3.le, hn3'.le, Or.inl hn3⟩
+  · change 0 ≤ 1*d 4 u ∧ 0 ≤ 1*d 4 w ∧ (0 < 1*d 4 u ∨ 0 < 1*d 4 w)
+    simp only [one_mul]
+    exact ⟨hp4.le, hp4'.le, Or.inl hp4⟩
+  · change 0 ≤ -1*d 5 u ∧ 0 ≤ -1*d 5 w ∧ (0 < -1*d 5 u ∨ 0 < -1*d 5 w)
+    simp only [neg_one_mul, neg_nonneg, neg_pos]
+    exact ⟨hn5.le, h5', Or.inl hn5⟩
+  · change 0 ≤ 1*d 6 u ∧ 0 ≤ 1*d 6 w ∧ (0 < 1*d 6 u ∨ 0 < 1*d 6 w)
+    simp only [one_mul]
+    exact ⟨hz6.ge, hp6'.le, Or.inr hp6'⟩
+  · change 0 ≤ -1*d 7 u ∧ 0 ≤ -1*d 7 w ∧ (0 < -1*d 7 u ∨ 0 < -1*d 7 w)
+    simp only [neg_one_mul, neg_nonneg, neg_pos]
+    exact ⟨hn7.le, (facet023Cross346_faces N).2.le, Or.inl hn7⟩
+  · change 0 ≤ -1*d 8 u ∧ 0 ≤ -1*d 8 w ∧ (0 < -1*d 8 u ∨ 0 < -1*d 8 w)
+    simp only [neg_one_mul, neg_nonneg, neg_pos]
+    exact ⟨hn8.le, h8, Or.inl hn8⟩
+
+#print axioms facet023_cross346_endpoint_facings
+
+/-- The joint order certificate with the three remaining affine
+facing comparisons exposed. -/
+theorem Chamber29Remaining.rupert_of_facet023_cross346_three_facings
+    {x : Fin 7 → ℝ³} {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (h1 : ⟪(s0x_fac29 N.facets).N 1,x 2-x 3⟫ ≤ 0)
+    (h5 : ⟪(s0x_fac29 N.facets).N 5,facet023Cross346 N⟫ ≤ 0)
+    (h8 : ⟪(s0x_fac29 N.facets).N 8,facet023Cross346 N⟫ ≤ 0)
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0)
+    (h34 : ⟪x 3-x 4,x 2-x 3⟫ ≤ 0)
+    (h34' : ⟪x 3-x 4,x 2-x 0⟫ < 0) :
+    IsRupert (Finset.univ.image x) := by
+  obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
+  exact h.rupert_of_facet023_cross346_orders hh h346 h356
+    (facet023_cross346_endpoint_facings N hp5 hp7 h1 h5 h8) h01 h34 h34'
+
+#print axioms Chamber29Remaining.rupert_of_facet023_cross346_three_facings
+
 end Minimality.H29
