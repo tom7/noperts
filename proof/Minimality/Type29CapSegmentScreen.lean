@@ -1563,4 +1563,64 @@ theorem facet023Cross346_wall_depth14_or_orthogonal {x : Fin 7 → ℝ³} (N : N
 
 #print axioms facet023Cross346_wall_depth14_or_orthogonal
 
+/-- Above the wall, a nonpositive 34 row in the corner cone forces
+the 14 order. A nonzero crossing cannot have both generating edges
+at nonpositive depth. -/
+theorem facet023Cross346_depth14_of_nonpositive34 {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hOB : H29K1.OB6 x) (ht : 1 < N.t) (hw : facet023Cross346 N ≠ 0)
+    (hcone : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+      0 ≤ N.t*(P*(N.h2-1)-D*(N.h0-1)) ∧
+        0 ≤ D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1)))
+    (h34 : ⟪x 3-x 4,facet023Cross346 N⟫ ≤ 0) :
+    ⟪x 1-x 4,facet023Cross346 N⟫ < 0 := by
+  apply facet023Cross346_depth14_of_corner N hOB ht hcone
+  let w := facet023Cross346 N
+  by_contra! hv
+  have hu : ⟪x 3-x 6,w⟫ ≤ 0 := by
+    have hdiff : ⟪x 3-x 4,w⟫ ≤ 0 := h34
+    simp only [inner_sub_left,sub_nonpos] at hdiff
+    simp only [inner_sub_left] at hv ⊢
+    linarith only [hdiff,hv]
+  have he := facet023Cross346_corner_inner_eq N w
+  have hD : 0 ≤ N.D^2 := sq_nonneg _
+  have hu' : ⟪w,x 3-x 6⟫ ≤ 0 := by rw [real_inner_comm]; exact hu
+  have hv' : ⟪w,x 4-x 6⟫ ≤ 0 := by rw [real_inner_comm]; exact hv
+  dsimp only at he hcone
+  have hn := mul_nonpos_of_nonneg_of_nonpos hD
+    (add_nonpos (mul_nonpos_of_nonneg_of_nonpos hcone.1 hu')
+      (mul_nonpos_of_nonneg_of_nonpos hcone.2 hv'))
+  rw [← he] at hn
+  exact (mul_pos N.ht (real_inner_self_pos.mpr hw)).not_ge hn
+
+/-- A surviving shape above the wall has strictly reversed 34
+depths at the crossing if the corner cone and endpoint facings hold. -/
+theorem Chamber29Remaining.facet023Cross346_depth43_strict {x : Fin 7 → ℝ³}
+    {N : NF29 x} (h : Chamber29Remaining N) (hn : ¬ IsRupert (Finset.univ.image x))
+    (hh : N.h2 < N.h0) (hOB : H29K1.OB6 x) (ht : 1 < N.t)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (h1 : ⟪(s0x_fac29 N.facets).N 1,x 2-x 3⟫ ≤ 0)
+    (h5 : ⟪(s0x_fac29 N.facets).N 5,facet023Cross346 N⟫ ≤ 0)
+    (h8 : ⟪(s0x_fac29 N.facets).N 8,facet023Cross346 N⟫ ≤ 0)
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0)
+    (hcone : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+      0 ≤ N.t*(P*(N.h2-1)-D*(N.h0-1)) ∧
+        0 ≤ D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))) :
+    0 < ⟪x 3-x 4,facet023Cross346 N⟫ := by
+  have hs := h.facet023Cross346_depth01 hh h346 h356 h01
+  have hw : facet023Cross346 N ≠ 0 := by
+    intro he
+    rw [he,inner_zero_right] at hs
+    exact (lt_irrefl _ hs)
+  obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
+  have hf := facet023_cross346_endpoint_facings N hp5 hp7 h1 h5 h8
+  apply lt_of_not_ge
+  intro h34
+  exact hn (isRupert_of_facet023_rim0143_cross346_strict_row N 2 hf hs
+    (facet023Cross346_depth14_of_nonpositive34 N hOB ht hw hcone h34))
+
+#print axioms Chamber29Remaining.facet023Cross346_depth43_strict
+
 end Minimality.H29
