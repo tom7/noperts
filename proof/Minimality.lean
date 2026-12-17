@@ -11,6 +11,7 @@ public import Minimality.Tie236
 public import Minimality.B17Bridge
 public import Minimality.ExcW
 public import Minimality.ResS37
+public import Minimality.WallEdges
 public import Minimality.Type21SAT.Main
 public import Minimality.Type29SAT.Main
 public import Minimality.Type29TSAT.FinalBoundary
@@ -758,17 +759,17 @@ theorem byThm5Faces {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   · push Not at hex
     exact rest (fun f hf => by simpa [Set.not_nonempty_iff_eq_empty] using hex f hf)
 
-/-- The outstanding Type 24 statement (open statement v65, 12-17): the leaves of `Minimality.Wire60` after
+/-- The outstanding Type 24 statement (open statement v66, 12-17): the leaves of `Minimality.Wire60` after
 `B17Asm` (strict crown = BoxL2-cascade residues; `ResS36` closed by `ResS36`), `LeafE` (`C2ResK0R` closed) and `Axis24` (leaf `RGt1Empty MixRB` closed, `TTB` reduced to diagonal Gram).
 Cell 1 (q, r <= 1): `Tie236W` (codim-1 ties at `V236`) reduced by `Tie236.tie236W_of` to `Tie236.ExcW` (closed by
-`ExcWProof.excW_closed`), `WallN2Rest`, `WallN4Rest`, and `Res236W` (`Residue236`, both A20 endpoints failing).  Strict crown
+`ExcWProof.excW_closed`), `WallN2Rest`, `WallN4Rest` (reduced to `WallEdges.WallN2Edges`, `WallN4Edges`: Astra (12)), and `Res236W` (`Residue236`, both A20 endpoints failing).  Strict crown
 (q <= 1 < r, z2 < z0): `B17Bridge.ResOpen38` (B17Facts ∧ Open38; gives `ResGt`, `ResLt`), the `d <= 1` exceptions
 `B17Bridge.D1Exc`, the `s = 1` exceptions `B17Red.P11 ∨ P8 ∨ ResS37.P9` (with `ResOpen38` they give `ResD1`, `ResS1`), and the `s < 1`
 exceptions `P8 ∨ P9` (give `ResS37`).  Cell-2 tie corner
 `A11.C2ResTie`.  Non-strict crown at r > 1: `A8.P10Rem2Small`, `RGt1Empty MixB`, `RGt1Empty (TTB ∧ G02 = 0)`.
-Previous forms: v64 (`ExcW`, `ResS37` whole, `P9h`), v63 (`ResD1`, `ResS1`, `ResGt`, `ResLt` whole), v62 (11 leaves, `Tie236W` whole), v61 (13 leaves, with `ResS36`, `C2ResK0R`), v60 (ten `Wire60` leaves), v59 = `A8.Open58Small`. -/
+Previous forms: v65 (`WallN2Rest`, `WallN4Rest` whole), v64 (`ExcW`, `ResS37` whole, `P9h`), v63 (`ResD1`, `ResS1`, `ResGt`, `ResLt` whole), v62 (11 leaves, `Tie236W` whole), v61 (13 leaves, with `ResS36`, `C2ResK0R`), v60 (ten `Wire60` leaves), v59 = `A8.Open58Small`. -/
 private theorem type24_open_leaves :
-    (Minimality.Tie236.WallN2Rest ∧ Minimality.Tie236.WallN4Rest) ∧ Minimality.Wire60.Res236W (fun _ _ => True) ∧
+    (Minimality.WallEdges.WallN2Edges ∧ Minimality.WallEdges.WallN4Edges) ∧ Minimality.Wire60.Res236W (fun _ _ => True) ∧
       (∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ), Minimality.B17Bridge.ResOpen38 x F s t) ∧
       (∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ), Minimality.B17Asm.B17Facts x F s t →
         Minimality.TailK2Close.Yf x 5 0 ≤ 1 → Minimality.B17Bridge.D1Exc x F s → False) ∧
@@ -781,7 +782,7 @@ private theorem type24_open_leaves :
       Minimality.Wire60.RGt1Empty (fun x F => Minimality.Wire60.TTB x F ∧ Minimality.TailK2Close.Gm x 0 2 = 0) := by
   sorry
 
-/-- v59 (`Minimality.A8.Open58Small`) from the v65 leaves (`Wire60.open58Small_of_wire_boxfree`, `B17Asm`, `Axis24`). -/
+/-- v59 (`Minimality.A8.Open58Small`) from the v66 leaves (`Wire60.open58Small_of_wire_boxfree`, `B17Asm`, `Axis24`). -/
 private theorem type24_open58small : Minimality.A8.Open58Small := by
   obtain ⟨⟨hW2, hW4⟩, hR, h38, hD1, hS1, hS37, hTie, hRem, hML, hTT⟩ := type24_open_leaves
   have h1 := fun x F s t => Minimality.B17Bridge.resD1_of (h38 x F s t) (hD1 x F s t)
@@ -789,7 +790,8 @@ private theorem type24_open58small : Minimality.A8.Open58Small := by
   have h6 := fun x F s t => Minimality.ResS37.resS37_of (hS37 x F s t)
   have h3 := fun x F s t => Minimality.B17Bridge.resGt_of_open38 (h38 x F s t)
   have h4 := fun x F s t => Minimality.B17Bridge.resLt_of_open38 (h38 x F s t)
-  exact Minimality.Wire60.open58Small_of_wire_boxfree (Minimality.Tie236.tie236W_of Minimality.ExcWProof.excW_closed hW2 hW4) hR
+  exact Minimality.Wire60.open58Small_of_wire_boxfree (Minimality.Tie236.tie236W_of Minimality.ExcWProof.excW_closed
+      (Minimality.WallEdges.wallN2Rest_of_edges hW2) (Minimality.WallEdges.wallN4Rest_of_edges hW4)) hR
     (Minimality.B17Asm.strictNoT246_of_b17 h1 h2 h3 h4 Minimality.ResS36.resS36_closed h6)
     (Minimality.B17Asm.strictT246Bad_of_b17 h1 h2 h3 h4 Minimality.ResS36.resS36_closed h6)
     Minimality.LeafE.c2ResK0R_closed hTie hRem
