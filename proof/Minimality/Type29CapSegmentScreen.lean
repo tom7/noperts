@@ -676,4 +676,44 @@ theorem Chamber29Remaining.segment35_01465_depth_failure {x : Fin 7 → ℝ³} {
 
 #print axioms Chamber29Remaining.segment35_01465_depth_failure
 
+/-- The five cyclic quartets and their two polarities exhaust the
+segment 35 depth obstruction, including all weak ties. -/
+theorem Chamber29Remaining.segment35_01465_alternating_quartet {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N)
+    (h012 : N.a0*N.b2-N.a2*N.b0 < -N.a0*N.h2+N.a2*N.h0)
+    (h124 : -N.b2 < N.h2) :
+    let z := fun i : ZMod 5 => ⟪x ((![0,1,4,6,5] : ZMod 5 → Fin 7) i), x 5 - x 3⟫
+    ∃ i flip, FifthAlternates z i flip := by
+  let z := fun i : ZMod 5 => ⟪x ((![0,1,4,6,5] : ZMod 5 → Fin 7) i), x 5 - x 3⟫
+  have hn : ¬ RobUni z := h.segment35_01465_depth_failure h012 h124
+  simp only [RobUni, not_forall, not_not] at hn
+  obtain ⟨B, b, c, d, hb, hbc, hcd, hd, H⟩ := hn
+  have hb' : b ≤ 2 := by omega
+  have hc' : c ≤ 3 := by omega
+  have hd' : d ≤ 4 := by omega
+  change ∃ i flip, FifthAlternates z i flip
+  fin_cases B <;> interval_cases b <;> interval_cases c <;> interval_cases d
+  · exact ⟨0, false, H⟩
+  · exact ⟨1, false, H⟩
+  · exact ⟨2, false, H⟩
+  · exact ⟨3, false, H⟩
+  · exact ⟨4, false, H⟩
+  · exact ⟨0, true, H.2.2.1,H.2.2.2,H.1,H.2.1⟩
+  · exact ⟨1, true, H.2.2.1,H.2.2.2,H.1,H.2.1⟩
+  · exact ⟨2, true, H.2.2.1,H.2.2.2,H.1,H.2.1⟩
+  · exact ⟨3, true, H.2.2.1,H.2.2.2,H.1,H.2.1⟩
+  · exact ⟨4, true, H.2.2.1,H.2.2.2,H.1,H.2.1⟩
+  · exact ⟨0, false, H.2.2.2,H.2.2.1,H.2.1,H.1⟩
+  · exact ⟨1, false, H.2.2.2,H.2.2.1,H.2.1,H.1⟩
+  · exact ⟨2, false, H.2.2.2,H.2.2.1,H.2.1,H.1⟩
+  · exact ⟨3, false, H.2.2.2,H.2.2.1,H.2.1,H.1⟩
+  · exact ⟨4, false, H.2.2.2,H.2.2.1,H.2.1,H.1⟩
+  · exact ⟨0, true, H.2.1,H.1,H.2.2.2,H.2.2.1⟩
+  · exact ⟨1, true, H.2.1,H.1,H.2.2.2,H.2.2.1⟩
+  · exact ⟨2, true, H.2.1,H.1,H.2.2.2,H.2.2.1⟩
+  · exact ⟨3, true, H.2.1,H.1,H.2.2.2,H.2.2.1⟩
+  · exact ⟨4, true, H.2.1,H.1,H.2.2.2,H.2.2.1⟩
+
+#print axioms Chamber29Remaining.segment35_01465_alternating_quartet
+
 end Minimality.H29
