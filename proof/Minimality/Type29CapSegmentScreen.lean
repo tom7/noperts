@@ -566,4 +566,50 @@ theorem Chamber29Remaining.segment02_05_excludes_intermediate_chord {x : Fin 7 �
 
 #print axioms Chamber29Remaining.segment02_05_chord25_bound
 
+/-- Opposite depth orders at 02 and 05 make the angles 125 and 325
+nonacute. In the high-25 branch those angles transfer the strict lower
+bound on chord 25 to chords 15 and 35. -/
+theorem Chamber29Remaining.segment02_05_low25_or_longSides {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (h4 : 0 < ⟪(s0x_fac29 N.facets).N 4, x 5 - x 0⟫)
+    (h6 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 5 - x 0⟫)
+    (h7 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 5 - x 0⟫) :
+    let z := fun i : Fin 7 => ⟪x i, x 5 - x 0⟫
+    (z 2 ≤ z 1 ∧ z 5 ≤ z 1 ∧ z 2 ≤ z 3 ∧ z 5 ≤ z 3) ∨
+      (∀ j : Fin 7, j = 1 ∨ j = 3 →
+        ‖x j - x 2‖^2 + (‖x 2 - x 0‖^2 + ‖x 5 - x 0‖^2) < ‖x j - x 5‖^2) := by
+  rcases h.segment05_1235_low25_or_longChord h4 h6 h7 with hlow | hlong
+  · exact Or.inl hlow
+  rcases h.segment05_1235_alternates h4 h6 h7 with hlow | ⟨h12, h32, _, _⟩
+  · exact Or.inl hlow
+  obtain ⟨h21, _, h23, _⟩ := h.segment02_1235_low25 hh h346 h356
+  right
+  intro j hj
+  have ha : 0 ≤ ⟪x j - x 2, x 2 - x 0⟫ := by
+    rw [inner_sub_left, sub_nonneg]
+    rcases hj with rfl | rfl
+    · exact h21
+    · exact h23
+  have hb : ⟪x j - x 2, x 5 - x 0⟫ ≤ 0 := by
+    rw [inner_sub_left, sub_nonpos]
+    rcases hj with rfl | rfl
+    · exact h12
+    · exact h32
+  let u := x j - x 2
+  let v := x 2 - x 5
+  have hnonneg : 0 ≤ ⟪u,v⟫ := by
+    rw [show v = (x 2 - x 0) - (x 5 - x 0) by dsimp only [v]; abel, inner_sub_right]
+    exact sub_nonneg.mpr (hb.trans ha)
+  have hside : ‖u‖^2 + ‖v‖^2 ≤ ‖x j - x 5‖^2 := by
+    rw [show x j - x 5 = u+v by dsimp only [u,v]; abel]
+    simp only [← real_inner_self_eq_norm_sq, inner_add_left, inner_add_right, real_inner_comm u v]
+    linarith only [hnonneg]
+  change ‖u‖^2 + (‖x 2 - x 0‖^2 + ‖x 5 - x 0‖^2) < ‖x j - x 5‖^2
+  have hlongv : ‖x 2 - x 0‖^2 + ‖x 5 - x 0‖^2 < ‖v‖^2 := hlong
+  linarith only [hlongv, hside]
+
+#print axioms Chamber29Remaining.segment02_05_low25_or_longSides
+
 end Minimality.H29
