@@ -868,4 +868,57 @@ theorem isRupert_of_facet023_rim0143_cross346 {x : Fin 7 → ℝ³} (N : NF29 x)
 
 #print axioms isRupert_of_facet023_rim0143_cross346
 
+/-- If both depth comparisons hold at the 346 endpoint, they hold
+together slightly inside the facing arc. No depth determinant is needed. -/
+theorem isRupert_of_facet023_rim0143_cross346_strict {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hf : let face := fun (w : ℝ³) (i : Fin 9) =>
+        (if facet023Rim0143Pattern i then 1 else -1) * ⟪(s0x_fac29 N.facets).N i,w⟫
+      ∀ i, i ≠ 2 → 0 ≤ face (x 2-x 3) i ∧ 0 ≤ face (facet023Cross346 N) i ∧
+        (0 < face (x 2-x 3) i ∨ 0 < face (facet023Cross346 N) i))
+    (h01 : ⟪x 0-x 1,facet023Cross346 N⟫ < 0)
+    (h34 : ⟪x 3-x 4,facet023Cross346 N⟫ < 0) :
+    IsRupert (Finset.univ.image x) := by
+  apply isRupert_of_facet023_rim0143_cross346 N hf
+  let row := fun (w : ℝ³) (i : Fin 2) =>
+    if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
+  change ¬ (ArcEnvelope.H1 (row (x 2-x 3)) (row (facet023Cross346 N)) ∨
+    ArcEnvelope.H2 (row (x 2-x 3)) (row (facet023Cross346 N)))
+  intro he
+  obtain ⟨i,hi⟩ := ArcEnvelope.helly_of (row (x 2-x 3)) (row (facet023Cross346 N))
+    he 1 ⟨zero_le_one,le_rfl⟩
+  have hn : row (facet023Cross346 N) i < 0 := by
+    fin_cases i
+    · exact h01
+    · exact h34
+  exact hn.not_ge (by simpa using hi)
+
+#print axioms isRupert_of_facet023_rim0143_cross346_strict
+
+/-- The 02 low-diagonal constraint transfers the weak 01 order at
+segment 32 into a strict 01 order at the 346 crossing. -/
+theorem Chamber29Remaining.facet023Cross346_depth01 {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (h32 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0) :
+    ⟪x 0-x 1,facet023Cross346 N⟫ < 0 := by
+  let F := s0x_fac29 N.facets
+  have hpos := (capSegment02_facings N hh h346 h356).2.1
+  have hneg : ⟪F.N 7,x 2-x 3⟫ < 0 := by
+    rw [F.inner_sub, F.zero 7 3 (by decide), sub_zero]
+    exact F.neg 7 2 (by decide)
+  have h02 := (h.segment02_1235_low25 hh h346 h356).1
+  have hd : ⟪x 0-x 1,x 2-x 0⟫ < 0 := by
+    have hp : 0 < ⟪x 2-x 0,x 2-x 0⟫ :=
+      real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+    rw [inner_sub_left] at hp ⊢
+    linarith only [hp,h02]
+  unfold facet023Cross346
+  dsimp only
+  rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right]
+  exact sub_neg.mpr ((mul_nonpos_of_nonneg_of_nonpos hpos.le h32).trans_lt
+    (mul_pos_of_neg_of_neg hneg hd))
+
+#print axioms Chamber29Remaining.facet023Cross346_depth01
+
 end Minimality.H29
