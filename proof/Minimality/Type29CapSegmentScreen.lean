@@ -1623,4 +1623,50 @@ theorem Chamber29Remaining.facet023Cross346_depth43_strict {x : Fin 7 → ℝ³}
 
 #print axioms Chamber29Remaining.facet023Cross346_depth43_strict
 
+/-- Above the wall, the joint 02/346 sector is covered when the
+fourth edge is at least as long and receives at least as much weight
+as the third. Both equalities are allowed. -/
+theorem Chamber29Remaining.rupert_of_facet023_forward_corner {x : Fin 7 → ℝ³}
+    {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0) (hs : N.s < 1)
+    (hOB : H29K1.OB6 x) (ht : 1 < N.t)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0)
+    (hL : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+      N.t*(P*(N.h2-1)-D*(N.h0-1)) ≤
+        D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1)))
+    (hmetric : ⟪x 3-x 6,x 3-x 6⟫ ≤ ⟪x 4-x 6,x 4-x 6⟫) :
+    IsRupert (Finset.univ.image x) := by
+  by_contra hn
+  let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+  let T := N.t*(P*(N.h2-1)-D*(N.h0-1))
+  let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
+  let u := x 3-x 6
+  let v := x 4-x 6
+  have hT : 0 < T := by
+    have he : P*(N.h2-1)-D*(N.h0-1) = (1-N.s)*N.dG4-N.t*N.dG := by
+      dsimp only [P,D,NF29.P0_sp,NF29.D234_sp,NF29.dG4,NF29.dG]
+      ring
+    exact mul_pos N.ht (he.symm ▸ sub_pos.mpr (h.fourthEdge_023_negative N hs h012))
+  obtain ⟨hf1,hf5,hf8⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
+  have hab : T ≤ L := hL
+  have hrev := h.facet023Cross346_depth43_strict hn hh hOB ht h346 h356
+    hf1 hf5 hf8 h01 ⟨hT.le,hT.le.trans hab⟩
+  have hv : 0 ≤ ⟪v,v⟫-⟪u,v⟫ := sub_nonneg.mpr (hOB.1.trans real_inner_self_nonneg)
+  have hp : T*(⟪u,u⟫-⟪u,v⟫) ≤ L*(⟪v,v⟫-⟪u,v⟫) :=
+    (mul_le_mul_of_nonneg_left (sub_le_sub_right hmetric _) hT.le).trans
+      (mul_le_mul_of_nonneg_right hab hv)
+  have he : N.t*⟪x 3-x 4,facet023Cross346 N⟫ =
+      N.D^2*(T*(⟪u,u⟫-⟪u,v⟫)-L*(⟪v,v⟫-⟪u,v⟫)) :=
+    facet023Cross346_corner_depth34_eq N
+  exact (mul_pos N.ht hrev).not_ge
+    (he.symm ▸ mul_nonpos_of_nonneg_of_nonpos (sq_nonneg N.D) (sub_nonpos.mpr hp))
+
+#print axioms Chamber29Remaining.rupert_of_facet023_forward_corner
+
 end Minimality.H29
