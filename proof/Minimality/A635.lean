@@ -197,7 +197,8 @@ theorem Z_identity (x : Fin 7 → ℝ³) (α β γ : ℝ)
   simp only [capView, A126, B126] at hb hc ⊢
   linear_combination (norm := module) hb • (x 2 - x 1) + hc • (x 6 - x 1)
 
-/-- **N3 . V126 = M00 (N3 . Z) - alpha (N3 . P0)**; sign conclusion. -/
+/-- **N3 . V126 = M00 (N3 . Z) - alpha (N3 . P0)**; sign conclusion.  CAUTION: `hK3 : N5.Z < 0` is K3's own conjunct, not
+its failure (see `h126_five_lt_one`), so this does not apply where K3 fails at that conjunct. -/
 theorem n3_V126_neg (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (Z : ℝ³)
     (h2 : ⟪x 2 - x 1, Z⟫ = 1) (h6 : ⟪x 6 - x 1, Z⟫ = 1)
     (hK3 : ⟪F.N 5, Z⟫ < 0) (h56 : ⟪F.N 3, Z⟫ ≤ 0) (hP : 0 < ⟪F.N 3, P0_126 x⟫) :
@@ -239,7 +240,9 @@ theorem inner_obl_P0 (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
   unfold M00_126
   ring
 
-/-- **K3 failure forces `h126(5) < 1 = h126(6)`**, so Alt-B is impossible. -/
+/-- **`N5.Z < 0` forces `h126(5) < 1 = h126(6)`**, so Alt-B is impossible.  CAUTION (a635chk 12-17): `N5.Z < 0` is the
+K3 closer's own conjunct, so this is NOT a consequence of K3 *failure*; on the Res236W stratum K3 fails exactly there
+(`N5.Z >= 0` on 5,419 / 5,423 sampled points).  Carbon A635 had this sign inverted. -/
 theorem h126_five_lt_one (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (Z : ℝ³)
     (hZ0 : ⟪x 0 - x 1, Z⟫ = (1 - oblX2 x 5 - oblX6 x 5) / oblX0 x 5)
     (h2 : ⟪x 2 - x 1, Z⟫ = 1) (h6 : ⟪x 6 - x 1, Z⟫ = 1) (hK3 : ⟪F.N 5, Z⟫ < 0) :
