@@ -185,6 +185,7 @@ public import Minimality.PolygonHalfPlanes
 public import Minimality.Type29GA
 public import Minimality.A33Rows
 public import Minimality.B2Pos
+public import Minimality.A34
 
 /-!
 # Every nopert has at least 7 points
@@ -761,7 +762,7 @@ theorem byThm5Faces {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   · push Not at hex
     exact rest (fun f hf => by simpa [Set.not_nonempty_iff_eq_empty] using hex f hf)
 
-/-- The outstanding Type 24 statement (open statement v68, 12-17; v68: `NSCrown2` + `B2Pos` reduce the three non-strict crown leaves to `CrownResidue` (NS38 ∨ NS46 ∨ named exceptions); v67: `A33Rows` closes the `s = 1` exceptions, drops `P8` from the `s < 1` exceptions and cuts `D1Exc` to `s <= 1 ∧ b4 <= b6`): the leaves of `Minimality.Wire60` after
+/-- The outstanding Type 24 statement (open statement v69, 12-17; v69: `A34` removes the `s < 1 ∧ b4 = b6` crown disjunct (`CrownResidue'`); v68: `NSCrown2` + `B2Pos` reduce the three non-strict crown leaves to `CrownResidue` (NS38 ∨ NS46 ∨ named exceptions); v67: `A33Rows` closes the `s = 1` exceptions, drops `P8` from the `s < 1` exceptions and cuts `D1Exc` to `s <= 1 ∧ b4 <= b6`): the leaves of `Minimality.Wire60` after
 `B17Asm` (strict crown = BoxL2-cascade residues; `ResS36` closed by `ResS36`), `LeafE` (`C2ResK0R` closed) and `Axis24` (leaf `RGt1Empty MixRB` closed, `TTB` reduced to diagonal Gram).
 Cell 1 (q, r <= 1): `Tie236W` (codim-1 ties at `V236`) reduced by `Tie236.tie236W_of` to `Tie236.ExcW` (closed by
 `ExcWProof.excW_closed`), `WallN2Rest`, `WallN4Rest` (reduced to `WallEdges.WallN2Edges`, `WallN4Edges`: Astra (12)), and `Res236W` (`Residue236`, both A20 endpoints failing).  Strict crown
@@ -769,7 +770,7 @@ Cell 1 (q, r <= 1): `Tie236W` (codim-1 ties at `V236`) reduced by `Tie236.tie236
 `B17Bridge.D1Exc`, the `s = 1` exceptions `B17Red.P11 ∨ P8 ∨ ResS37.P9` (with `ResOpen38` they give `ResD1`, `ResS1`), and the `s < 1`
 exceptions `P8 ∨ P9` (give `ResS37`).  Cell-2 tie corner
 `A11.C2ResTie`.  Non-strict crown at r > 1: `A8.P10Rem2Small`, `RGt1Empty MixB`, `RGt1Empty (TTB ∧ G02 = 0)`.
-Previous forms: v67 (`P10Rem2Small`, `RGt1Empty MixB`, `RGt1Empty (TTB ∧ G02 = 0)` whole), v66 (`D1Exc` whole, `s = 1` leaf `P11 ∨ P8 ∨ P9`, `s < 1` leaf `P8 ∨ P9`), v65 (`WallN2Rest`, `WallN4Rest` whole), v64 (`ExcW`, `ResS37` whole, `P9h`), v63 (`ResD1`, `ResS1`, `ResGt`, `ResLt` whole), v62 (11 leaves, `Tie236W` whole), v61 (13 leaves, with `ResS36`, `C2ResK0R`), v60 (ten `Wire60` leaves), v59 = `A8.Open58Small`. -/
+Previous forms: v68 (`CrownResidue` with the tie disjunct), v67 (`P10Rem2Small`, `RGt1Empty MixB`, `RGt1Empty (TTB ∧ G02 = 0)` whole), v66 (`D1Exc` whole, `s = 1` leaf `P11 ∨ P8 ∨ P9`, `s < 1` leaf `P8 ∨ P9`), v65 (`WallN2Rest`, `WallN4Rest` whole), v64 (`ExcW`, `ResS37` whole, `P9h`), v63 (`ResD1`, `ResS1`, `ResGt`, `ResLt` whole), v62 (11 leaves, `Tie236W` whole), v61 (13 leaves, with `ResS36`, `C2ResK0R`), v60 (ten `Wire60` leaves), v59 = `A8.Open58Small`. -/
 private theorem type24_open_leaves :
     (Minimality.WallEdges.WallN2Edges ∧ Minimality.WallEdges.WallN4Edges) ∧ Minimality.Wire60.Res236W (fun _ _ => True) ∧
       (∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ), Minimality.B17Bridge.ResOpen38 x F s t) ∧
@@ -781,21 +782,29 @@ private theorem type24_open_leaves :
       Minimality.A11.C2ResTie ∧
       (∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ), Minimality.T24.Corner.CoreRestDomain x F s t →
         1 < Minimality.TailK2Close.Yf x 3 2 → Minimality.G13Corner3Proof.RN7 x F → Minimality.TailK2Close.Yf x 4 0 ≤ 1 →
-        Minimality.NSCrown2.CrownResidue x s → False) ∧
+        Minimality.A34.CrownResidue' x s → False) ∧
       (∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ), Minimality.T24.Corner.CoreRestDomain x F s t →
         Minimality.Wire60.MixB x F → 1 < Minimality.TailK2Close.Yf x 3 2 → Minimality.G13Corner3Proof.RN7 x F →
-        Minimality.NSCrown2.CrownResidue x s → False) ∧
+        Minimality.A34.CrownResidue' x s → False) ∧
       (∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ), Minimality.T24.Corner.CoreRestDomain x F s t →
         Minimality.Wire60.TTB x F → 1 < Minimality.TailK2Close.Yf x 3 2 → Minimality.G13Corner3Proof.RN7 x F →
-        Minimality.NSCrown2.CrownResidue x s → False) := by
+        Minimality.A34.CrownResidue' x s → False) := by
   sorry
 
 /-- v59 (`Minimality.A8.Open58Small`) from the v66 leaves (`Wire60.open58Small_of_wire_boxfree`, `B17Asm`, `Axis24`). -/
 private theorem type24_open58small : Minimality.A8.Open58Small := by
   obtain ⟨⟨hW2, hW4⟩, hR, h38, hD1', hS37', hTie, hRem', hML', hTT'⟩ := type24_open_leaves
-  have hRem := Minimality.NSCrown2.p10Rem2Small_of_reduced Minimality.B2Pos.hb2d_p10 hRem'
-  have hML := Minimality.NSCrown2.rgt1_mixB_of_reduced Minimality.B2Pos.hb2d_mixB hML'
-  have hTT := Minimality.NSCrown2.rgt1_ttb_of_reduced Minimality.B2Pos.hb2d_ttb hTT'
+  have hRem := Minimality.NSCrown2.p10Rem2Small_of_reduced Minimality.B2Pos.hb2d_p10
+    (fun x F s t hCR hr hRN ha _ => hRem' x F s t hCR hr hRN ha
+      (Minimality.A34.crown_reduce_all' hCR hRN hr (Minimality.B2Pos.b2_pos hCR hRN hr ha)))
+  have hML := Minimality.NSCrown2.rgt1_mixB_of_reduced Minimality.B2Pos.hb2d_mixB
+    (fun x F s t hCR hb hr hRN _ => hML' x F s t hCR hb hr hRN
+      (Minimality.A34.crown_reduce_all' hCR hRN hr
+        (Minimality.B2Pos.b2_pos hCR hRN hr (Minimality.B2Pos.a_le_one_of_L1b hCR hb.1))))
+  have hTT := Minimality.NSCrown2.rgt1_ttb_of_reduced Minimality.B2Pos.hb2d_ttb
+    (fun x F s t hCR hb hr hRN _ => hTT' x F s t hCR hb hr hRN
+      (Minimality.A34.crown_reduce_all' hCR hRN hr
+        (Minimality.B2Pos.b2_pos hCR hRN hr (Minimality.B2Pos.a_le_one_of_L1b hCR hb.1))))
   have hD1 : ∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ),
       Minimality.B17Asm.B17Facts x F s t → Minimality.TailK2Close.Yf x 5 0 ≤ 1 → Minimality.B17Bridge.D1Exc x F s → False :=
     fun x F s t hF hd hE => (Minimality.A33Rows.d1exc_le hF hd hE).elim (h38 x F s t hF)
