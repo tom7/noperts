@@ -372,6 +372,13 @@ theorem open38_reduce' (sA : SubA x F) (sB : SubB x F) {s t : ℝ} (hF : B17Fact
       (1 ≤ t ∧ Fv F 3 (Hh x) = 0 ∧ ⟪x 4 - x 0, x 2 - x 0⟫ ≤ 0) :=
   open38_reduce F sA sB (subC_holds F) hF hO
 
+/-- Astra A30 (10) on `ResOpen38` with all three exception lemmas discharged. -/
+theorem open38_reduce_full {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x) :
+    1 ≤ R5 x ∨ (chi x < 0 ∧ 0 ≤ Fv F 2 (Hh x)) ∨
+      (Yf x 3 1 = 1 ∧ Yf x 5 1 < 1 ∧ omega3 x < 1 ∧ gI x ≤ gK x ∧ Fv F 6 (Hh x) ≤ 0) ∨
+      (1 ≤ t ∧ Fv F 3 (Hh x) = 0 ∧ ⟪x 4 - x 0, x 2 - x 0⟫ ≤ 0) :=
+  open38_reduce' F (subA_holds F) (fun hF' h5 h6 => subB_holds' F hF' h5 h6) hF hO
+
 end subc
 
 end Minimality.O38SubC
