@@ -612,4 +612,26 @@ theorem Chamber29Remaining.segment02_05_low25_or_longSides {x : Fin 7 → ℝ³}
 
 #print axioms Chamber29Remaining.segment02_05_low25_or_longSides
 
+/-- A violation of either corrected diameter bound can survive the
+joint 02/05 facing region only if both side chords are long.
+Either side chord at or below its threshold excludes the shape. -/
+theorem Chamber29Remaining.segment02_05_excludes_short_side {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (h4 : 0 < ⟪(s0x_fac29 N.facets).N 4, x 5 - x 0⟫)
+    (h6 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 5 - x 0⟫)
+    (h7 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 5 - x 0⟫)
+    {j k : Fin 7} (hj : j = 1 ∨ j = 3) (hk : k = 1 ∨ k = 3)
+    (hlong : let d := x 2 + x 5 - (x 0 + x j)
+      ⟪x j - x 0, x j - x 0⟫ < ⟪x 2 - x 5, x 2 - x 5⟫ + ⟪d,d⟫)
+    (hshort : ‖x k - x 5‖^2 ≤ ‖x k - x 2‖^2 + (‖x 2 - x 0‖^2 + ‖x 5 - x 0‖^2)) :
+    False := by
+  rcases h.segment02_05_low25_or_longSides hh h346 h356 h4 h6 h7 with
+    ⟨_, h51, _, h53⟩ | hside
+  · exact hlong.not_ge (segment02_05_chord25_of_depth h hh h346 h356 h51 h53 hj)
+  · exact (hside k hk).not_ge hshort
+
+#print axioms Chamber29Remaining.segment02_05_excludes_short_side
+
 end Minimality.H29
