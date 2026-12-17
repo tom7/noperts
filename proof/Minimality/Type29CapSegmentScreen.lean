@@ -1398,6 +1398,34 @@ theorem Chamber29Remaining.facet023_forward_cross346_low04 {x : Fin 7 → ℝ³}
 
 /-- Express the 346 crossing in the two edges from vertex 6.
 Multiplication by t avoids divisions in both shape coefficients. -/
+theorem facet023Cross346_corner_inner_eq {x : Fin 7 → ℝ³} (N : NF29 x) (y : ℝ³) :
+    let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+    let T := N.t*(P*(N.h2-1)-D*(N.h0-1))
+    let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
+    let u := x 3-x 6
+    let v := x 4-x 6
+    N.t*⟪y,facet023Cross346 N⟫ =
+      N.D^2*(T*⟪y,u⟫+L*⟪y,v⟫) := by
+  let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+  let T := N.t*(P*(N.h2-1)-D*(N.h0-1))
+  let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
+  let u := x 3-x 6
+  let v := x 4-x 6
+  have hv : N.t • ((P-D) • (x 2-x 3)+D • (x 2-x 0)) = T • u+L • v := by
+    dsimp only [P,D,T,L,u,v,NF29.P0_sp,NF29.D234_sp]
+    nf29_vec N
+  have he := facet023Cross346_inner_eq N y
+  change ⟪y,facet023Cross346 N⟫ =
+    N.D^2*((P-D)*⟪y,x 2-x 3⟫+D*⟪y,x 2-x 0⟫) at he
+  have hr := congrArg (fun w : ℝ³ => ⟪y,w⟫) hv
+  simp only [inner_add_right,real_inner_smul_right] at hr
+  change N.t*⟪y,facet023Cross346 N⟫ = N.D^2*(T*⟪y,u⟫+L*⟪y,v⟫)
+  rw [he, mul_left_comm, hr]
+
+/-- Express the 346 crossing in the two edges from vertex 6.
+Multiplication by t avoids divisions in both shape coefficients. -/
 theorem facet023Cross346_corner_depth34_eq {x : Fin 7 → ℝ³} (N : NF29 x) :
     let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
     let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
@@ -1413,19 +1441,14 @@ theorem facet023Cross346_corner_depth34_eq {x : Fin 7 → ℝ³} (N : NF29 x) :
   let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
   let u := x 3-x 6
   let v := x 4-x 6
-  have hv : N.t • ((P-D) • (x 2-x 3)+D • (x 2-x 0)) = T • u+L • v := by
-    dsimp only [P,D,T,L,u,v,NF29.P0_sp,NF29.D234_sp]
-    nf29_vec N
-  have he := facet023Cross346_inner_eq N (x 3-x 4)
-  change ⟪x 3-x 4,facet023Cross346 N⟫ =
-    N.D^2*((P-D)*⟪x 3-x 4,x 2-x 3⟫+D*⟪x 3-x 4,x 2-x 0⟫) at he
-  have hr := congrArg (fun w : ℝ³ => ⟪x 3-x 4,w⟫) hv
-  simp only [inner_add_right,real_inner_smul_right] at hr
+  have he := facet023Cross346_corner_inner_eq N (x 3-x 4)
+  change N.t*⟪x 3-x 4,facet023Cross346 N⟫ =
+    N.D^2*(T*⟪x 3-x 4,u⟫+L*⟪x 3-x 4,v⟫) at he
   have hu : x 3-x 4 = u-v := by dsimp only [u,v]; abel
   have hcomm : ⟪v,u⟫ = ⟪u,v⟫ := real_inner_comm u v
   change N.t*⟪x 3-x 4,facet023Cross346 N⟫ =
     N.D^2*(T*(⟪u,u⟫-⟪u,v⟫)-L*(⟪v,v⟫-⟪u,v⟫))
-  rw [he, mul_left_comm, hr, hu, inner_sub_left u v u, inner_sub_left u v v,hcomm]
+  rw [he, hu, inner_sub_left u v u, inner_sub_left u v v,hcomm]
   ring
 
 #print axioms facet023Cross346_corner_depth34_eq
@@ -1466,5 +1489,38 @@ theorem Chamber29Remaining.facet023Cross346_depth34_of_corner {x : Fin 7 → ℝ
     (he ▸ mul_nonneg N.ht.le hn)
 
 #print axioms Chamber29Remaining.facet023Cross346_depth34_of_corner
+
+/-- Above the t-wall, a positive fourth-edge depth gives the 14
+comparison whenever the crossing lies in the corner cone. -/
+theorem facet023Cross346_depth14_of_corner {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hOB : H29K1.OB6 x) (ht : 1 < N.t)
+    (hcone : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+      0 ≤ N.t*(P*(N.h2-1)-D*(N.h0-1)) ∧
+        0 ≤ D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1)))
+    (h4 : 0 < ⟪x 4-x 6,facet023Cross346 N⟫) :
+    ⟪x 1-x 4,facet023Cross346 N⟫ < 0 := by
+  let w := facet023Cross346 N
+  have he := facet023Cross346_corner_inner_eq N (x 5-x 6)
+  have hn5 : ⟪x 5-x 6,w⟫ ≤ 0 := by
+    have hu : ⟪x 5-x 6,x 3-x 6⟫ ≤ 0 := by rw [real_inner_comm]; exact hOB.2.1
+    have hv : ⟪x 5-x 6,x 4-x 6⟫ ≤ 0 := by rw [real_inner_comm]; exact hOB.2.2
+    dsimp only at he hcone
+    have hn := add_nonpos (mul_nonpos_of_nonneg_of_nonpos hcone.1 hu)
+      (mul_nonpos_of_nonneg_of_nonpos hcone.2 hv)
+    have hn' := mul_nonpos_of_nonneg_of_nonpos (sq_nonneg N.D) hn
+    rw [← he] at hn'
+    exact le_of_not_gt fun hp => (mul_pos N.ht hp).not_ge hn'
+  have hvec : (N.s+N.t-1) • (x 1-x 4) =
+      (1-N.t) • (x 4-x 6)+N.t • (x 5-x 6) := by nf29_vec N
+  have hrow := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec
+  simp only [real_inner_smul_left,inner_add_left] at hrow
+  have hn : (N.s+N.t-1)*⟪x 1-x 4,w⟫ < 0 := by
+    rw [hrow]
+    exact add_neg_of_neg_of_nonpos (mul_neg_of_neg_of_pos (sub_neg.mpr ht) h4)
+      (mul_nonpos_of_nonneg_of_nonpos N.ht.le hn5)
+  exact lt_of_not_ge fun hp => hn.not_ge (mul_nonneg (sub_nonneg.mpr N.hst.le) hp)
+
+#print axioms facet023Cross346_depth14_of_corner
 
 end Minimality.H29
