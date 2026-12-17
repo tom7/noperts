@@ -826,4 +826,46 @@ theorem isRupert_of_facet023_rim0143_endpoints {x : Fin 7 → ℝ³} (N : NF29 x
 
 #print axioms isRupert_of_facet023_rim0143_endpoints
 
+/-- The facet-346 crossing on the 023 circle between segment views
+32 and 02. Its coefficients are positive under the 02 facing sign. -/
+noncomputable def facet023Cross346 {x : Fin 7 → ℝ³} (N : NF29 x) : ℝ³ :=
+  let n := (s0x_fac29 N.facets).N 7
+  ⟪n,x 2-x 0⟫ • (x 2-x 3) - ⟪n,x 2-x 3⟫ • (x 2-x 0)
+
+theorem facet023Cross346_faces {x : Fin 7 → ℝ³} (N : NF29 x) :
+    ⟪(s0x_fac29 N.facets).N 2,facet023Cross346 N⟫ = 0 ∧
+    ⟪(s0x_fac29 N.facets).N 7,facet023Cross346 N⟫ = 0 := by
+  let F := s0x_fac29 N.facets
+  have h32 : ⟪F.N 2,x 2-x 3⟫ = 0 := by
+    rw [F.inner_sub, F.zero 2 2 (by decide), F.zero 2 3 (by decide), sub_self]
+  have h02 : ⟪F.N 2,x 2-x 0⟫ = 0 := by
+    rw [F.inner_sub, F.zero 2 2 (by decide), F.zero 2 0 (by decide), sub_self]
+  constructor
+  · change ⟪F.N 2, ⟪F.N 7,x 2-x 0⟫ • (x 2-x 3) -
+        ⟪F.N 7,x 2-x 3⟫ • (x 2-x 0)⟫ = 0
+    simp only [inner_sub_right, real_inner_smul_right, h32, h02, mul_zero, sub_self]
+  · change ⟪F.N 7, ⟪F.N 7,x 2-x 0⟫ • (x 2-x 3) -
+        ⟪F.N 7,x 2-x 3⟫ • (x 2-x 0)⟫ = 0
+    simp only [inner_sub_right, real_inner_smul_right]
+    ring
+
+/-- The replay's 023 arc is tested using just its shape-determined endpoint
+at 346 and the segment 32 endpoint. -/
+theorem isRupert_of_facet023_rim0143_cross346 {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hf : let face := fun (w : ℝ³) (i : Fin 9) =>
+        (if facet023Rim0143Pattern i then 1 else -1) * ⟪(s0x_fac29 N.facets).N i,w⟫
+      ∀ i, i ≠ 2 → 0 ≤ face (x 2-x 3) i ∧ 0 ≤ face (facet023Cross346 N) i ∧
+        (0 < face (x 2-x 3) i ∨ 0 < face (facet023Cross346 N) i))
+    (hab : let row := fun (w : ℝ³) (i : Fin 2) =>
+        if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
+      ¬ (ArcEnvelope.H1 (row (x 2-x 3)) (row (facet023Cross346 N)) ∨
+          ArcEnvelope.H2 (row (x 2-x 3)) (row (facet023Cross346 N)))) :
+    IsRupert (Finset.univ.image x) := by
+  let F := s0x_fac29 N.facets
+  have h32 : ⟪F.N 2,x 2-x 3⟫ = 0 := by
+    rw [F.inner_sub, F.zero 2 2 (by decide), F.zero 2 3 (by decide), sub_self]
+  exact isRupert_of_facet023_rim0143_endpoints N _ _ h32 (facet023Cross346_faces N).1 hf hab
+
+#print axioms isRupert_of_facet023_rim0143_cross346
+
 end Minimality.H29
