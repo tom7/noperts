@@ -1366,4 +1366,34 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_weighted {x : Fin 7 → �
 #print axioms Chamber29Remaining.rupert_of_facet023_forward_weighted_row
 #print axioms Chamber29Remaining.rupert_of_facet023_forward_weighted
 
+/-- In the forward sector the chamber obstruction at 346 has a
+single possible polarity. The 01 order is strict even on its 32 tie. -/
+theorem Chamber29Remaining.facet023_forward_cross346_low04 {x : Fin 7 → ℝ³}
+    {N : NF29 x} (h : Chamber29Remaining N) (hn : ¬ IsRupert (Finset.univ.image x))
+    (hh : N.h2 < N.h0) (hs : N.s < 1)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0) :
+    let z := fun i : Fin 7 => ⟪x i,facet023Cross346 N⟫
+    z 0 < z 1 ∧ z 0 ≤ z 3 ∧ z 4 ≤ z 1 ∧ z 4 ≤ z 3 := by
+  obtain ⟨h1,h5,h8⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
+  obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
+  have hf := facet023_cross346_endpoint_facings N hp5 hp7 h1 h5 h8
+  have hstrict := h.facet023Cross346_depth01 hh h346 h356 h01
+  have hnrow (q : Fin 3) : 0 ≤ ⟪facet023OppositeDepthRow (x := x) q,facet023Cross346 N⟫ :=
+    le_of_not_gt fun hr => hn (isRupert_of_facet023_rim0143_cross346_strict_row N q hf hstrict hr)
+  have h0 := hnrow 0
+  have h1 := hnrow 1
+  have h2 := hnrow 2
+  change 0 ≤ ⟪x 3-x 4,facet023Cross346 N⟫ at h0
+  change 0 ≤ ⟪x 3-x 0,facet023Cross346 N⟫ at h1
+  change 0 ≤ ⟪x 1-x 4,facet023Cross346 N⟫ at h2
+  simp only [inner_sub_left, sub_nonneg,sub_neg] at hstrict h0 h1 h2
+  exact ⟨hstrict,h1,h2,h0⟩
+
+#print axioms Chamber29Remaining.facet023_forward_cross346_low04
+
 end Minimality.H29
