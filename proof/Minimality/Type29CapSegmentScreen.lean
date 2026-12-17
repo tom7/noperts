@@ -634,4 +634,46 @@ theorem Chamber29Remaining.segment02_05_excludes_short_side {x : Fin 7 → ℝ³
 
 #print axioms Chamber29Remaining.segment02_05_excludes_short_side
 
+/-- At segment 35 the pentagon 01465 has only two free facings.
+Their strict signs are affine, leaving a metric depth obstruction. -/
+theorem Chamber29Remaining.segment35_01465_depth_failure {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N)
+    (h012 : N.a0*N.b2-N.a2*N.b0 < -N.a0*N.h2+N.a2*N.h0)
+    (h124 : -N.b2 < N.h2) :
+    ¬ RobUni (fun i : ZMod 5 => ⟪x ((![0,1,4,6,5] : ZMod 5 → Fin 7) i), x 5 - x 3⟫) := by
+  let pat : Fin 9 → Bool := ![false,true,false,false,false,true,false,false,false]
+  intro hu
+  apply h.genResid.1 3 5 pat
+  refine ⟨by decide, ?_, ?_⟩
+  · intro t hi hj
+    have ht : t = 0 ∨ t = 4 := by
+      have hall : ∀ t : Fin 9, 3 ∉ s0x_S29 t → 5 ∉ s0x_S29 t →
+          t = 0 ∨ t = 4 := by decide
+      exact hall t hi hj
+    have hD := sq_pos_of_ne_zero N.hD
+    rcases ht with rfl | rfl
+    · refine ⟨fun hp => absurd hp (by decide), fun _ => ?_⟩
+      change N.f012.f (x 5) - N.f012.f (x 3) < 0
+      have he : N.f012.f (x 5) - N.f012.f (x 3) =
+          N.D^2 * (N.a0*N.b2-N.a2*N.b0-(-N.a0*N.h2+N.a2*N.h0)) := by
+        simp only [NF29.f012, Face16.ofPoly]
+        nf29_simp N
+        simp only [det3c, NF29.D]
+        ring
+      rw [he]
+      exact mul_neg_of_pos_of_neg hD (sub_neg.mpr h012)
+    · refine ⟨fun hp => absurd hp (by decide), fun _ => ?_⟩
+      change N.f124.f (x 5) - N.f124.f (x 3) < 0
+      have he : N.f124.f (x 5) - N.f124.f (x 3) = N.D^2 * (-N.b2-N.h2) := by
+        simp only [NF29.f124, Face16.ofPoly]
+        nf29_simp N
+        simp only [det3c, NF29.D]
+        ring
+      rw [he]
+      exact mul_neg_of_pos_of_neg hD (sub_neg.mpr h124)
+  · exact h29g_robUni_tr pat (k := 5) (by decide) ![0,1,4,6,5]
+      (by intro i; fin_cases i <;> decide) (x 5 - x 3) hu
+
+#print axioms Chamber29Remaining.segment35_01465_depth_failure
+
 end Minimality.H29
