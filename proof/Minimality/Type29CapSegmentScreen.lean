@@ -1523,4 +1523,44 @@ theorem facet023Cross346_depth14_of_corner {x : Fin 7 → ℝ³} (N : NF29 x)
 
 #print axioms facet023Cross346_depth14_of_corner
 
+/-- At and above the t-wall, a nonnegative fourth-edge projection
+and a positive third-edge coefficient force either strict depth 14
+or a right angle between edges 36 and 56. -/
+theorem facet023Cross346_wall_depth14_or_orthogonal {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hOB : H29K1.OB6 x) (ht : 1 ≤ N.t)
+    (hcone : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+      0 < N.t*(P*(N.h2-1)-D*(N.h0-1)) ∧
+        0 ≤ D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1)))
+    (h4 : 0 ≤ ⟪x 4-x 6,facet023Cross346 N⟫) :
+    ⟪x 1-x 4,facet023Cross346 N⟫ < 0 ∨ ⟪x 3-x 6,x 5-x 6⟫ = 0 := by
+  rcases (show ⟪x 3-x 6,x 5-x 6⟫ ≤ 0 from hOB.2.1).lt_or_eq with hu | hu
+  · left
+    let w := facet023Cross346 N
+    have hv : ⟪x 5-x 6,x 4-x 6⟫ ≤ 0 := by
+      rw [real_inner_comm]
+      exact hOB.2.2
+    have hu' : ⟪x 5-x 6,x 3-x 6⟫ < 0 := by rw [real_inner_comm]; exact hu
+    have he := facet023Cross346_corner_inner_eq N (x 5-x 6)
+    dsimp only at he hcone
+    have hneg := add_neg_of_neg_of_nonpos (mul_neg_of_pos_of_neg hcone.1 hu')
+      (mul_nonpos_of_nonneg_of_nonpos hcone.2 hv)
+    have hD : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
+    have hneg' := mul_neg_of_pos_of_neg hD hneg
+    rw [← he] at hneg'
+    have h5 : ⟪x 5-x 6,w⟫ < 0 :=
+      lt_of_not_ge fun hp => hneg'.not_ge (mul_nonneg N.ht.le hp)
+    have hvec : (N.s+N.t-1) • (x 1-x 4) =
+        (1-N.t) • (x 4-x 6)+N.t • (x 5-x 6) := by nf29_vec N
+    have hrow := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec
+    simp only [real_inner_smul_left,inner_add_left] at hrow
+    have hstrict : (N.s+N.t-1)*⟪x 1-x 4,w⟫ < 0 := by
+      rw [hrow]
+      exact add_neg_of_nonpos_of_neg (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht) h4)
+        (mul_neg_of_pos_of_neg N.ht h5)
+    exact lt_of_not_ge fun hp => hstrict.not_ge (mul_nonneg (sub_nonneg.mpr N.hst.le) hp)
+  · exact Or.inr hu
+
+#print axioms facet023Cross346_wall_depth14_or_orthogonal
+
 end Minimality.H29
