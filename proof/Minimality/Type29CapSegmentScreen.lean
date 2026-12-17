@@ -726,7 +726,7 @@ strict solution. The endpoint criterion checks that feasibility without
 choosing an angle in advance. -/
 theorem isRupert_of_facet023_rim0143_arc {x : Fin 7 → ℝ³} (N : NF29 x)
     (u v tilt : ℝ³)
-    (hf : ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+    (hf : ∀ θ ∈ Set.Ioo (0 : ℝ) 1,
       S0xFacOK (s0x_fac29 N.facets) facet023Rim0143Pattern ((1-θ) • u + θ • v) tilt)
     (hab : let row := fun (w : ℝ³) (i : Fin 2) =>
         if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
@@ -734,7 +734,10 @@ theorem isRupert_of_facet023_rim0143_arc {x : Fin 7 → ℝ³} (N : NF29 x)
     IsRupert (Finset.univ.image x) := by
   let row := fun (w : ℝ³) (i : Fin 2) =>
     if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
-  obtain ⟨θ,hθ,hr⟩ := ArcEnvelope.lemmaH_closes (row u) (row v) hab
+  have hex : ∃ θ ∈ Set.Ioo (0 : ℝ) 1, ∀ i, (1-θ)*row u i + θ*row v i < 0 := by
+    by_contra! hn
+    exact hab ((ArcEnvelope.lemmaH_Ioo (row u) (row v)).mp hn)
+  obtain ⟨θ,hθ,hr⟩ := hex
   let w := (1-θ) • u + θ • v
   let lab : ZMod 4 → Fin 7 := ![0,1,4,3]
   let z := fun i => ⟪x (lab i),w⟫
@@ -778,5 +781,49 @@ theorem isRupert_of_facet023_rim0143_arc {x : Fin 7 → ℝ³} (N : NF29 x)
   exact s0x_sil_isRupert_lex (by decide) N.inj hi hw D hz
 
 #print axioms isRupert_of_facet023_rim0143_arc
+
+/-- An interior 023 arc has rim 0143 when every other signed facing
+is nonnegative at both endpoints and positive at one of them.
+The endpoints may be facet crossings. -/
+theorem isRupert_of_facet023_rim0143_endpoints {x : Fin 7 → ℝ³} (N : NF29 x)
+    (u v : ℝ³)
+    (hu : ⟪(s0x_fac29 N.facets).N 2,u⟫ = 0)
+    (hv : ⟪(s0x_fac29 N.facets).N 2,v⟫ = 0)
+    (hf : let face := fun (w : ℝ³) (i : Fin 9) =>
+        (if facet023Rim0143Pattern i then 1 else -1) * ⟪(s0x_fac29 N.facets).N i,w⟫
+      ∀ i, i ≠ 2 → 0 ≤ face u i ∧ 0 ≤ face v i ∧ (0 < face u i ∨ 0 < face v i))
+    (hab : let row := fun (w : ℝ³) (i : Fin 2) =>
+        if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
+      ¬ (ArcEnvelope.H1 (row u) (row v) ∨ ArcEnvelope.H2 (row u) (row v))) :
+    IsRupert (Finset.univ.image x) := by
+  let F := s0x_fac29 N.facets
+  refine isRupert_of_facet023_rim0143_arc N u v (F.N 2) ?_ hab
+  intro θ hθ i
+  by_cases hi : i = 2
+  · subst i
+    have hn : F.N 2 ≠ 0 := by
+      intro he
+      have ht := F.neg 2 1 (by decide)
+      have hh := F.inner_sub 2 1 0
+      rw [he, inner_zero_left, F.zero 2 0 (by decide), sub_zero] at hh
+      exact ht.ne' hh
+    refine ⟨fun _ => Or.inr ⟨?_, real_inner_self_pos.mpr hn⟩, fun hp => absurd hp (by decide)⟩
+    simp only [inner_add_right, real_inner_smul_right, hu, hv, mul_zero, add_zero]
+  · obtain ⟨ha,hb,hp⟩ := hf i hi
+    have h₀ : 0 < 1-θ := sub_pos.mpr hθ.2
+    have hp' := hp.elim
+      (fun hp => add_pos_of_pos_of_nonneg (mul_pos h₀ hp) (mul_nonneg hθ.1.le hb))
+      (fun hp => add_pos_of_nonneg_of_pos (mul_nonneg h₀.le ha) (mul_pos hθ.1 hp))
+    constructor
+    · intro hs
+      simp only [hs, ite_true, one_mul] at hp'
+      exact Or.inl (by simpa only [inner_add_right, real_inner_smul_right] using hp')
+    · intro hs
+      simp only [hs, Bool.false_eq_true, ite_false, neg_one_mul] at hp'
+      apply Or.inl
+      simp only [inner_add_right, real_inner_smul_right]
+      linarith only [hp']
+
+#print axioms isRupert_of_facet023_rim0143_endpoints
 
 end Minimality.H29
