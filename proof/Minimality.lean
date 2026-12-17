@@ -5,6 +5,8 @@ public import Minimality.A8
 public import Minimality.Wire60
 public import Minimality.B17Asm
 public import Minimality.Axis24
+public import Minimality.ResS36
+public import Minimality.LeafE
 public import Minimality.Type21SAT.Main
 public import Minimality.Type29SAT.Main
 public import Minimality.Type29TSAT.FinalBoundary
@@ -752,31 +754,31 @@ theorem byThm5Faces {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   · push Not at hex
     exact rest (fun f hf => by simpa [Set.not_nonempty_iff_eq_empty] using hex f hf)
 
-/-- The outstanding Type 24 statement (open statement v61, 12-17): the leaves of `Minimality.Wire60` after
-`B17Asm` (strict crown = six BoxL2-cascade residues) and `Axis24` (leaf `RGt1Empty MixRB` closed, `TTB` reduced to diagonal Gram).
+/-- The outstanding Type 24 statement (open statement v62, 12-17): the leaves of `Minimality.Wire60` after
+`B17Asm` (strict crown = BoxL2-cascade residues; `ResS36` closed by `ResS36`), `LeafE` (`C2ResK0R` closed) and `Axis24` (leaf `RGt1Empty MixRB` closed, `TTB` reduced to diagonal Gram).
 Cell 1 (q, r <= 1): `Tie236W` (codim-1 ties at `V236`) and `Res236W` (`Residue236`, both A20 endpoints failing).  Strict crown
-(q <= 1 < r, z2 < z0): `B17Asm.ResD1`, `ResS1`, `ResGt`, `ResLt`, `ResS36`, `ResS37`, each carrying `B17Facts`.  Cell-2 tie corners
-`C2K0.C2ResK0R`, `A11.C2ResTie`.  Non-strict crown at r > 1: `A8.P10Rem2Small`, `RGt1Empty MixB`, `RGt1Empty (TTB ∧ G02 = 0)`.
-Previous forms: v60 (ten `Wire60` leaves), v59 = `A8.Open58Small`. -/
+(q <= 1 < r, z2 < z0): `B17Asm.ResD1`, `ResS1`, `ResGt`, `ResLt`, `ResS37`, each carrying `B17Facts`.  Cell-2 tie corner
+`A11.C2ResTie`.  Non-strict crown at r > 1: `A8.P10Rem2Small`, `RGt1Empty MixB`, `RGt1Empty (TTB ∧ G02 = 0)`.
+Previous forms: v61 (13 leaves, with `ResS36`, `C2ResK0R`), v60 (ten `Wire60` leaves), v59 = `A8.Open58Small`. -/
 private theorem type24_open_leaves :
     Minimality.Wire60.Tie236W (fun _ _ => True) ∧ Minimality.Wire60.Res236W (fun _ _ => True) ∧
       (∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ), Minimality.B17Asm.ResD1 x F s t) ∧
       (∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ), Minimality.B17Asm.ResS1 x F s t) ∧
       (∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ), Minimality.B17Asm.ResGt x F s t) ∧
       (∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ), Minimality.B17Asm.ResLt x F s t) ∧
-      (∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ), Minimality.B17Asm.ResS36 x F s t) ∧
       (∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ), Minimality.B17Asm.ResS37 x F s t) ∧
-      Minimality.C2K0.C2ResK0R ∧ Minimality.A11.C2ResTie ∧ Minimality.A8.P10Rem2Small ∧
+      Minimality.A11.C2ResTie ∧ Minimality.A8.P10Rem2Small ∧
       Minimality.Wire60.RGt1Empty Minimality.Wire60.MixB ∧
       Minimality.Wire60.RGt1Empty (fun x F => Minimality.Wire60.TTB x F ∧ Minimality.TailK2Close.Gm x 0 2 = 0) := by
   sorry
 
-/-- v59 (`Minimality.A8.Open58Small`) from the v61 leaves (`Wire60.open58Small_of_wire_boxfree`, `B17Asm`, `Axis24`). -/
+/-- v59 (`Minimality.A8.Open58Small`) from the v62 leaves (`Wire60.open58Small_of_wire_boxfree`, `B17Asm`, `Axis24`). -/
 private theorem type24_open58small : Minimality.A8.Open58Small := by
-  obtain ⟨hT, hR, h1, h2, h3, h4, h5, h6, hK0, hTie, hRem, hML, hTT⟩ := type24_open_leaves
+  obtain ⟨hT, hR, h1, h2, h3, h4, h6, hTie, hRem, hML, hTT⟩ := type24_open_leaves
   exact Minimality.Wire60.open58Small_of_wire_boxfree hT hR
-    (Minimality.B17Asm.strictNoT246_of_b17 h1 h2 h3 h4 h5 h6)
-    (Minimality.B17Asm.strictT246Bad_of_b17 h1 h2 h3 h4 h5 h6) hK0 hTie hRem
+    (Minimality.B17Asm.strictNoT246_of_b17 h1 h2 h3 h4 Minimality.ResS36.resS36_closed h6)
+    (Minimality.B17Asm.strictT246Bad_of_b17 h1 h2 h3 h4 Minimality.ResS36.resS36_closed h6)
+    Minimality.LeafE.c2ResK0R_closed hTie hRem
     Minimality.Axis24.rgt1Empty_mixRB hML (Minimality.Axis24.rgt1Empty_ttb_of_diag hTT)
 
 /-- The five pieces of the 7-letter `LCTriAny` chain, from `type24_open58small` (`A8.type24_open_of_open58NoG11b`).
