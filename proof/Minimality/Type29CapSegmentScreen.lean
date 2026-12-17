@@ -721,19 +721,24 @@ theorem Chamber29Remaining.segment35_01465_alternating_quartet {x : Fin 7 → �
 def facet023Rim0143Pattern : Fin 9 → Bool :=
   ![true,false,true,false,true,false,true,false,false]
 
+/-- With the 01 order strict, any of these three comparisons rules
+out the remaining alternating order on rim 0143. -/
+def facet023OppositeDepthRow {x : Fin 7 → ℝ³} (q : Fin 3) : ℝ³ :=
+  ![x 3-x 4, x 3-x 0, x 1-x 4] q
+
 /-- A 023 arc with rim 0143 closes if the two depth rows have a common
 strict solution. The endpoint criterion checks that feasibility without
 choosing an angle in advance. -/
-theorem isRupert_of_facet023_rim0143_arc {x : Fin 7 → ℝ³} (N : NF29 x)
-    (u v tilt : ℝ³)
+private theorem isRupert_of_facet023_rim0143_arc_row {x : Fin 7 → ℝ³} (N : NF29 x)
+    (u v tilt : ℝ³) (q : Fin 3)
     (hf : ∀ θ ∈ Set.Ioo (0 : ℝ) 1,
       S0xFacOK (s0x_fac29 N.facets) facet023Rim0143Pattern ((1-θ) • u + θ • v) tilt)
     (hab : let row := fun (w : ℝ³) (i : Fin 2) =>
-        if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
+        if i = 0 then ⟪x 0-x 1,w⟫ else ⟪facet023OppositeDepthRow (x := x) q,w⟫
       ¬ (ArcEnvelope.H1 (row u) (row v) ∨ ArcEnvelope.H2 (row u) (row v))) :
     IsRupert (Finset.univ.image x) := by
   let row := fun (w : ℝ³) (i : Fin 2) =>
-    if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
+    if i = 0 then ⟪x 0-x 1,w⟫ else ⟪facet023OppositeDepthRow (x := x) q,w⟫
   have hex : ∃ θ ∈ Set.Ioo (0 : ℝ) 1, ∀ i, (1-θ)*row u i + θ*row v i < 0 := by
     by_contra! hn
     exact hab ((ArcEnvelope.lemmaH_Ioo (row u) (row v)).mp hn)
@@ -748,18 +753,25 @@ theorem isRupert_of_facet023_rim0143_arc {x : Fin 7 → ℝ³} (N : NF29 x)
     simp only [w, inner_add_right, real_inner_smul_right]
     simp only [inner_sub_left] at h0
     linarith only [h0]
-  have h34 : z 3 < z 2 := by
+  have hrow : ⟪facet023OppositeDepthRow (x := x) q,w⟫ < 0 := by
     have h1 := hr 1
-    change (1-θ)*⟪x 3-x 4,u⟫ + θ*⟪x 3-x 4,v⟫ < 0 at h1
-    change ⟪x 3,w⟫ < ⟪x 4,w⟫
-    simp only [w, inner_add_right, real_inner_smul_right]
-    simp only [inner_sub_left] at h1
-    linarith only [h1]
+    change (1-θ)*⟪facet023OppositeDepthRow (x := x) q,u⟫ +
+      θ*⟪facet023OppositeDepthRow (x := x) q,v⟫ < 0 at h1
+    simpa only [w, inner_add_right, real_inner_smul_right] using h1
   have hz : RobUni z := by
     by_contra hn
     rcases NF29.alt4_of_not_robUni_four hn with ha | hb
     · exact h01.not_ge ha.1
-    · exact h34.not_ge hb.2.2.2
+    · fin_cases q
+      · change ⟪x 3-x 4,w⟫ < 0 at hrow
+        rw [inner_sub_left,sub_neg] at hrow
+        exact hrow.not_ge hb.2.2.2
+      · change ⟪x 3-x 0,w⟫ < 0 at hrow
+        rw [inner_sub_left,sub_neg] at hrow
+        exact hrow.not_ge hb.2.2.1
+      · change ⟪x 1-x 4,w⟫ < 0 at hrow
+        rw [inner_sub_left,sub_neg] at hrow
+        exact hrow.not_ge hb.2.1
   have hw : w ≠ 0 := by
     intro h0
     simp [z,h0] at h01
@@ -780,24 +792,23 @@ theorem isRupert_of_facet023_rim0143_arc {x : Fin 7 → ℝ³} (N : NF29 x)
     fin_cases i <;> fin_cases j <;> first | rfl | (exfalso; revert hij; decide)
   exact s0x_sil_isRupert_lex (by decide) N.inj hi hw D hz
 
-#print axioms isRupert_of_facet023_rim0143_arc
 
 /-- An interior 023 arc has rim 0143 when every other signed facing
 is nonnegative at both endpoints and positive at one of them.
 The endpoints may be facet crossings. -/
-theorem isRupert_of_facet023_rim0143_endpoints {x : Fin 7 → ℝ³} (N : NF29 x)
-    (u v : ℝ³)
+private theorem isRupert_of_facet023_rim0143_endpoints_row {x : Fin 7 → ℝ³} (N : NF29 x)
+    (u v : ℝ³) (q : Fin 3)
     (hu : ⟪(s0x_fac29 N.facets).N 2,u⟫ = 0)
     (hv : ⟪(s0x_fac29 N.facets).N 2,v⟫ = 0)
     (hf : let face := fun (w : ℝ³) (i : Fin 9) =>
         (if facet023Rim0143Pattern i then 1 else -1) * ⟪(s0x_fac29 N.facets).N i,w⟫
       ∀ i, i ≠ 2 → 0 ≤ face u i ∧ 0 ≤ face v i ∧ (0 < face u i ∨ 0 < face v i))
     (hab : let row := fun (w : ℝ³) (i : Fin 2) =>
-        if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
+        if i = 0 then ⟪x 0-x 1,w⟫ else ⟪facet023OppositeDepthRow (x := x) q,w⟫
       ¬ (ArcEnvelope.H1 (row u) (row v) ∨ ArcEnvelope.H2 (row u) (row v))) :
     IsRupert (Finset.univ.image x) := by
   let F := s0x_fac29 N.facets
-  refine isRupert_of_facet023_rim0143_arc N u v (F.N 2) ?_ hab
+  refine isRupert_of_facet023_rim0143_arc_row N u v (F.N 2) q ?_ hab
   intro θ hθ i
   by_cases hi : i = 2
   · subst i
@@ -824,7 +835,35 @@ theorem isRupert_of_facet023_rim0143_endpoints {x : Fin 7 → ℝ³} (N : NF29 x
       simp only [inner_add_right, real_inner_smul_right]
       linarith only [hp']
 
-#print axioms isRupert_of_facet023_rim0143_endpoints
+
+/-- A 023 arc with rim 0143 closes if the two depth rows have a common
+strict solution. The endpoint criterion checks that feasibility without
+choosing an angle in advance. -/
+theorem isRupert_of_facet023_rim0143_arc {x : Fin 7 → ℝ³} (N : NF29 x)
+    (u v tilt : ℝ³)
+    (hf : ∀ θ ∈ Set.Ioo (0 : ℝ) 1,
+      S0xFacOK (s0x_fac29 N.facets) facet023Rim0143Pattern ((1-θ) • u + θ • v) tilt)
+    (hab : let row := fun (w : ℝ³) (i : Fin 2) =>
+        if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
+      ¬ (ArcEnvelope.H1 (row u) (row v) ∨ ArcEnvelope.H2 (row u) (row v))) :
+    IsRupert (Finset.univ.image x) :=
+  isRupert_of_facet023_rim0143_arc_row N u v tilt 0 hf hab
+
+/-- An interior 023 arc has rim 0143 when every other signed facing
+is nonnegative at both endpoints and positive at one of them.
+The endpoints may be facet crossings. -/
+theorem isRupert_of_facet023_rim0143_endpoints {x : Fin 7 → ℝ³} (N : NF29 x)
+    (u v : ℝ³)
+    (hu : ⟪(s0x_fac29 N.facets).N 2,u⟫ = 0)
+    (hv : ⟪(s0x_fac29 N.facets).N 2,v⟫ = 0)
+    (hf : let face := fun (w : ℝ³) (i : Fin 9) =>
+        (if facet023Rim0143Pattern i then 1 else -1) * ⟪(s0x_fac29 N.facets).N i,w⟫
+      ∀ i, i ≠ 2 → 0 ≤ face u i ∧ 0 ≤ face v i ∧ (0 < face u i ∨ 0 < face v i))
+    (hab : let row := fun (w : ℝ³) (i : Fin 2) =>
+        if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
+      ¬ (ArcEnvelope.H1 (row u) (row v) ∨ ArcEnvelope.H2 (row u) (row v))) :
+    IsRupert (Finset.univ.image x) :=
+  isRupert_of_facet023_rim0143_endpoints_row N u v 0 hu hv hf hab
 
 /-- The facet-346 crossing on the 023 circle between segment views
 32 and 02. Its coefficients are positive under the 02 facing sign. -/
@@ -870,17 +909,20 @@ theorem isRupert_of_facet023_rim0143_cross346 {x : Fin 7 → ℝ³} (N : NF29 x)
 
 /-- If both depth comparisons hold at the 346 endpoint, they hold
 together slightly inside the facing arc. No depth determinant is needed. -/
-theorem isRupert_of_facet023_rim0143_cross346_strict {x : Fin 7 → ℝ³} (N : NF29 x)
+theorem isRupert_of_facet023_rim0143_cross346_strict_row {x : Fin 7 → ℝ³} (N : NF29 x) (q : Fin 3)
     (hf : let face := fun (w : ℝ³) (i : Fin 9) =>
         (if facet023Rim0143Pattern i then 1 else -1) * ⟪(s0x_fac29 N.facets).N i,w⟫
       ∀ i, i ≠ 2 → 0 ≤ face (x 2-x 3) i ∧ 0 ≤ face (facet023Cross346 N) i ∧
         (0 < face (x 2-x 3) i ∨ 0 < face (facet023Cross346 N) i))
     (h01 : ⟪x 0-x 1,facet023Cross346 N⟫ < 0)
-    (h34 : ⟪x 3-x 4,facet023Cross346 N⟫ < 0) :
+    (h34 : ⟪facet023OppositeDepthRow (x := x) q,facet023Cross346 N⟫ < 0) :
     IsRupert (Finset.univ.image x) := by
-  apply isRupert_of_facet023_rim0143_cross346 N hf
+  let F := s0x_fac29 N.facets
+  have h32 : ⟪F.N 2,x 2-x 3⟫ = 0 := by
+    rw [F.inner_sub, F.zero 2 2 (by decide), F.zero 2 3 (by decide), sub_self]
+  apply isRupert_of_facet023_rim0143_endpoints_row N _ _ q h32 (facet023Cross346_faces N).1 hf
   let row := fun (w : ℝ³) (i : Fin 2) =>
-    if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 4,w⟫
+    if i = 0 then ⟪x 0-x 1,w⟫ else ⟪facet023OppositeDepthRow (x := x) q,w⟫
   change ¬ (ArcEnvelope.H1 (row (x 2-x 3)) (row (facet023Cross346 N)) ∨
     ArcEnvelope.H2 (row (x 2-x 3)) (row (facet023Cross346 N)))
   intro he
@@ -891,6 +933,16 @@ theorem isRupert_of_facet023_rim0143_cross346_strict {x : Fin 7 → ℝ³} (N : 
     · exact h01
     · exact h34
   exact hn.not_ge (by simpa using hi)
+
+theorem isRupert_of_facet023_rim0143_cross346_strict {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hf : let face := fun (w : ℝ³) (i : Fin 9) =>
+        (if facet023Rim0143Pattern i then 1 else -1) * ⟪(s0x_fac29 N.facets).N i,w⟫
+      ∀ i, i ≠ 2 → 0 ≤ face (x 2-x 3) i ∧ 0 ≤ face (facet023Cross346 N) i ∧
+        (0 < face (x 2-x 3) i ∨ 0 < face (facet023Cross346 N) i))
+    (h01 : ⟪x 0-x 1,facet023Cross346 N⟫ < 0)
+    (h34 : ⟪x 3-x 4,facet023Cross346 N⟫ < 0) :
+    IsRupert (Finset.univ.image x) :=
+  isRupert_of_facet023_rim0143_cross346_strict_row N 0 hf h01 h34
 
 #print axioms isRupert_of_facet023_rim0143_cross346_strict
 
@@ -1275,6 +1327,28 @@ theorem facet023Cross346_inner_eq {x : Fin 7 → ℝ³} (N : NF29 x) (y : ℝ³)
 
 /-- The forward arc closes even with reversed 34 depths at 32 if
 the segment-02 contribution compensates at the crossing. -/
+theorem Chamber29Remaining.rupert_of_facet023_forward_weighted_row {x : Fin 7 → ℝ³}
+    {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0) (hs : N.s < 1) (q : Fin 3)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0)
+    (h34 : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+      (P-D)*⟪facet023OppositeDepthRow (x := x) q,x 2-x 3⟫ + D*⟪facet023OppositeDepthRow (x := x) q,x 2-x 0⟫ < 0) :
+    IsRupert (Finset.univ.image x) := by
+  obtain ⟨h1,h5,h8⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
+  obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
+  refine isRupert_of_facet023_rim0143_cross346_strict_row N q
+    (facet023_cross346_endpoint_facings N hp5 hp7 h1 h5 h8)
+    (h.facet023Cross346_depth01 hh h346 h356 h01) ?_
+  have he := facet023Cross346_inner_eq N (facet023OppositeDepthRow (x := x) q)
+  dsimp only at he h34
+  rw [he]
+  exact mul_neg_of_pos_of_neg (sq_pos_of_ne_zero N.hD) h34
+
 theorem Chamber29Remaining.rupert_of_facet023_forward_weighted {x : Fin 7 → ℝ³}
     {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0) (hs : N.s < 1)
     (h012 : (1-N.s)*N.P5 < N.t*N.P4)
@@ -1286,17 +1360,10 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_weighted {x : Fin 7 → �
     (h34 : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
       let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
       (P-D)*⟪x 3-x 4,x 2-x 3⟫ + D*⟪x 3-x 4,x 2-x 0⟫ < 0) :
-    IsRupert (Finset.univ.image x) := by
-  obtain ⟨h1,h5,h8⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
-  obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
-  refine isRupert_of_facet023_rim0143_cross346_strict N
-    (facet023_cross346_endpoint_facings N hp5 hp7 h1 h5 h8)
-    (h.facet023Cross346_depth01 hh h346 h356 h01) ?_
-  have he := facet023Cross346_inner_eq N (x 3-x 4)
-  dsimp only at he h34
-  rw [he]
-  exact mul_neg_of_pos_of_neg (sq_pos_of_ne_zero N.hD) h34
+    IsRupert (Finset.univ.image x) :=
+  h.rupert_of_facet023_forward_weighted_row hh hs 0 h012 h346 h356 hcoord h015 h01 h34
 
+#print axioms Chamber29Remaining.rupert_of_facet023_forward_weighted_row
 #print axioms Chamber29Remaining.rupert_of_facet023_forward_weighted
 
 end Minimality.H29
