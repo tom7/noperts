@@ -2164,6 +2164,45 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_depth01
 
 #print axioms Chamber29Remaining.rupert_of_facet023_forward_depth01
 
+/-- The order of the two depth thresholds depends only on the
+two segment directions. The component of the crossing along 32
+cancels from the determinant. -/
+theorem facet023Cross346_depth_determinant_iff {x : Fin 7 → ℝ³} (N : NF29 x) :
+    let a := fun (w : ℝ³) => ⟪x 0-x 1,w⟫
+    let b := fun (w : ℝ³) => ⟪x 3-x 0,w⟫
+    let u := x 2-x 3
+    a u * b (facet023Cross346 N) < b u * a (facet023Cross346 N) ↔
+      a u * b (x 2-x 0) < b u * a (x 2-x 0) := by
+  let F := s0x_fac29 N.facets
+  have hn : ⟪F.N 7,x 2-x 3⟫ < 0 := by
+    rw [F.inner_sub, F.zero 7 3 (by decide), sub_zero]
+    exact F.neg 7 2 (by decide)
+  dsimp only
+  unfold facet023Cross346
+  simp only [inner_sub_right, real_inner_smul_right]
+  have he :
+      ⟪x 3-x 0,x 2-x 3⟫ *
+          (⟪F.N 7,x 2-x 0⟫ * ⟪x 0-x 1,x 2-x 3⟫ -
+            ⟪F.N 7,x 2-x 3⟫ * ⟪x 0-x 1,x 2-x 0⟫) -
+        ⟪x 0-x 1,x 2-x 3⟫ *
+          (⟪F.N 7,x 2-x 0⟫ * ⟪x 3-x 0,x 2-x 3⟫ -
+            ⟪F.N 7,x 2-x 3⟫ * ⟪x 3-x 0,x 2-x 0⟫) =
+        (-⟪F.N 7,x 2-x 3⟫) *
+          (⟪x 3-x 0,x 2-x 3⟫ * ⟪x 0-x 1,x 2-x 0⟫ -
+            ⟪x 0-x 1,x 2-x 3⟫ * ⟪x 3-x 0,x 2-x 0⟫) := by ring
+  simp only [inner_sub_right] at he hn
+  constructor
+  · intro h
+    have hp := sub_pos.mpr h
+    rw [he] at hp
+    exact sub_pos.mp ((mul_pos_iff_of_pos_left (neg_pos.mpr hn)).mp hp)
+  · intro h
+    apply sub_pos.mp
+    rw [he]
+    exact mul_pos (neg_pos.mpr hn) (sub_pos.mpr h)
+
+#print axioms facet023Cross346_depth_determinant_iff
+
 /-- A reversed 01 order is covered if 01 becomes strict at the crossing
 before 30 ceases to be strict. The determinant compares the two zero
 locations without dividing by either depth difference. -/
@@ -2176,8 +2215,8 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_reversed01
     (hcoord : N.s*N.b2 ≤ N.t*N.a2)
     (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
     (hb01 : ⟪x 0-x 1,facet023Cross346 N⟫ < 0)
-    (hdet : ⟪x 0-x 1,x 2-x 3⟫ * ⟪x 3-x 0,facet023Cross346 N⟫ <
-      ⟪x 3-x 0,x 2-x 3⟫ * ⟪x 0-x 1,facet023Cross346 N⟫) :
+    (hdet : ⟪x 0-x 1,x 2-x 3⟫ * ⟪x 3-x 0,x 2-x 0⟫ <
+      ⟪x 3-x 0,x 2-x 3⟫ * ⟪x 0-x 1,x 2-x 0⟫) :
     IsRupert (Finset.univ.image x) := by
   let F := s0x_fac29 N.facets
   let u := x 2-x 3
@@ -2194,7 +2233,8 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_reversed01
   change ¬ (ArcEnvelope.H1 (row u) (row v) ∨ ArcEnvelope.H2 (row u) (row v))
   have ha1 : row u 1 < 0 := h.segment32_depth30 hh h346 h356
   have hb0 : row v 0 < 0 := hb01
-  have hstrict : row u 0 * row v 1 < row u 1 * row v 0 := hdet
+  have hstrict : row u 0 * row v 1 < row u 1 * row v 0 :=
+    (facet023Cross346_depth_determinant_iff N).mpr hdet
   rintro (⟨i,hi,hj⟩ | ⟨i,j,hi,hj,hbound⟩)
   · fin_cases i
     · exact hb0.not_ge hj
