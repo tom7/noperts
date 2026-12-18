@@ -2541,4 +2541,107 @@ theorem facet023_wall_adjacent_tilt {x : Fin 7 → ℝ³} (N : NF29 x)
 
 #print axioms facet023_wall_adjacent_tilt
 
+private def wallAdjacentCycle29 : ZMod 5 → Fin 7 := ![0,1,4,6,3]
+
+private theorem wallAdjacent_robUni (z : Fin 7 → ℝ)
+    (h01 : z 0 < z 1) (h14 : z 1 < z 4) (h46 : z 4 < z 6) (h43 : z 4 < z 3) :
+    RobUni (fun i => z (wallAdjacentCycle29 i)) := by
+  intro B b c d hb hbc hcd hd H
+  have hb' : b ≤ 2 := by omega
+  have hc' : c ≤ 3 := by omega
+  have hd' : d ≤ 4 := by omega
+  have h04 := h01.trans h14
+  have h06 := h04.trans h46
+  have h03 := h04.trans h43
+  have h16 := h14.trans h46
+  have h13 := h14.trans h43
+  fin_cases B <;> interval_cases b <;> interval_cases c <;> interval_cases d <;>
+    obtain ⟨ha,hb,hc,hd⟩ := H <;>
+    solve_by_elim only [h01.not_ge,h14.not_ge,h46.not_ge,h43.not_ge,
+      h04.not_ge,h06.not_ge,h03.not_ge,h16.not_ge,h13.not_ge,ha,hb,hc,hd]
+
+open Filter Topology in
+/-- The adjacent pentagon covers the right-angle wall when the other
+facings are strict and both 3 and 6 lie beyond 4 at the crossing. -/
+theorem isRupert_of_facet023_wall_adjacent {x : Fin 7 → ℝ³} (N : NF29 x)
+    (ht : N.t = 1) (ho : ⟪x 3-x 6,x 5-x 6⟫ = 0)
+    (hf : let F := s0x_fac29 N.facets
+      ∀ i, i ≠ 2 → i ≠ 7 →
+        0 < if facet023Rim0143Pattern i then ⟪F.N i,facet023Cross346 N⟫
+          else -⟪F.N i,facet023Cross346 N⟫)
+    (h01 : ⟪x 0-x 1,facet023Cross346 N⟫ < 0)
+    (h14 : ⟪x 1-x 4,facet023Cross346 N⟫ ≤ 0)
+    (h46 : ⟪x 4-x 6,facet023Cross346 N⟫ < 0)
+    (h43 : ⟪x 4-x 3,facet023Cross346 N⟫ < 0) :
+    IsRupert (Finset.univ.image x) := by
+  let F := s0x_fac29 N.facets
+  let w := facet023Cross346 N
+  obtain ⟨d,hd2,hd7,hd14⟩ := facet023_wall_adjacent_tilt N ht ho
+  let ray (e : ℝ) := w+e • d
+  let U : Finset (Fin 9) := {0,2,4,6,7}
+  let Dn : Finset (Fin 9) := {1,3,5,8}
+  let face (i : Fin 9) := if i ∈ U then F.N i else -F.N i
+  have hfaces : ∀ᶠ e in 𝓝[>] (0 : ℝ), ∀ i, 0 < ⟪face i,ray e⟫ := by
+    apply eventually_all.mpr
+    intro i
+    have hi : 0 < ⟪face i,w⟫ ∨ (⟪face i,w⟫ = 0 ∧ 0 < ⟪face i,d⟫) := by
+      by_cases hi2 : i = 2
+      · subst i
+        exact Or.inr ⟨(facet023Cross346_faces N).1,hd2⟩
+      by_cases hi7 : i = 7
+      · subst i
+        exact Or.inr ⟨(facet023Cross346_faces N).2,hd7⟩
+      left
+      have h := hf i hi2 hi7
+      fin_cases i <;> first | contradiction |
+        simpa [face,U,F,w,facet023Rim0143Pattern,Matrix.cons_val,inner_neg_left] using h
+    simpa only [ray,inner_add_right,real_inner_smul_right] using eventually_pos_affine hi
+  have ev (a b : Fin 7) (h : ⟪x a-x b,w⟫ < 0 ∨
+      (⟪x a-x b,w⟫ = 0 ∧ ⟪x a-x b,d⟫ < 0)) :
+      ∀ᶠ e in 𝓝[>] (0 : ℝ), ⟪x a,ray e⟫ < ⟪x b,ray e⟫ := by
+    have hp : 0 < -⟪x a-x b,w⟫ ∨ (-⟪x a-x b,w⟫ = 0 ∧ 0 < -⟪x a-x b,d⟫) := by
+      rcases h with h | ⟨hh,hd⟩
+      · exact Or.inl (neg_pos.mpr h)
+      · exact Or.inr ⟨by rw [hh,neg_zero],neg_pos.mpr hd⟩
+    filter_upwards [eventually_pos_affine hp] with e he
+    apply sub_neg.mp
+    rw [← inner_sub_left]
+    simp only [ray,inner_add_right,real_inner_smul_right]
+    linarith only [he]
+  have eh14 : ⟪x 1-x 4,w⟫ < 0 ∨ (⟪x 1-x 4,w⟫ = 0 ∧ ⟪x 1-x 4,d⟫ < 0) :=
+    h14.lt_or_eq.imp id (fun h => ⟨h,hd14⟩)
+  have hh : ∀ᶠ e in 𝓝[>] (0 : ℝ), CellAt F U Dn (ray e) ∧
+      RobUni (fun i => ⟪x (wallAdjacentCycle29 i),ray e⟫) := by
+    filter_upwards [hfaces,ev 0 1 (Or.inl h01),ev 1 4 eh14,ev 4 6 (Or.inl h46),
+      ev 4 3 (Or.inl h43)] with e hf h01 h14 h46 h43
+    refine ⟨⟨fun i hi => ?_,fun i hi => ?_⟩,wallAdjacent_robUni (fun i => ⟪x i,ray e⟫) h01 h14 h46 h43⟩
+    · simpa only [face,ite_eq_left hi] using hf i
+    · have hu : i ∉ U := by fin_cases i <;> simp [U,Dn] at hi ⊢
+      exact neg_pos.mp (by simpa only [face,ite_eq_right hu,inner_neg_left] using hf i)
+  obtain ⟨e,hcell,hrob⟩ := hh.exists
+  exact isRupert_of_closedCell (by decide) F N.inj
+    (c := wallAdjacentCycle29) (by decide) (by decide) hcell hcell.cellLe hrob
+
+#print axioms isRupert_of_facet023_wall_adjacent
+
+/-- With the adjacent pentagon's facing guards, a surviving wall
+shape cannot have both 3 and 6 strictly beyond vertex 4. -/
+def WallAdjacentResidual29 {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
+  N.t = 1 → ⟪x 3-x 6,x 5-x 6⟫ = 0 →
+  (let F := s0x_fac29 N.facets
+   ∀ i, i ≠ 2 → i ≠ 7 →
+     0 < if facet023Rim0143Pattern i then ⟪F.N i,facet023Cross346 N⟫
+       else -⟪F.N i,facet023Cross346 N⟫) →
+  ⟪x 0-x 1,facet023Cross346 N⟫ < 0 →
+  ⟪x 1-x 4,facet023Cross346 N⟫ ≤ 0 →
+  0 ≤ ⟪x 4-x 6,facet023Cross346 N⟫ ∨ 0 ≤ ⟪x 4-x 3,facet023Cross346 N⟫
+
+theorem wallAdjacentResidual29 {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hn : ¬ IsRupert (Finset.univ.image x)) : WallAdjacentResidual29 N := by
+  intro ht ho hf h01 h14
+  by_contra! h
+  exact hn (isRupert_of_facet023_wall_adjacent N ht ho hf h01 h14 h.1 h.2)
+
+#print axioms wallAdjacentResidual29
+
 end Minimality.H29

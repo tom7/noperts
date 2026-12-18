@@ -924,7 +924,8 @@ private theorem type24_open :
 /-- The outstanding Type 29 case in its canonical corner labeling. -/
 private theorem type29_remaining_false {x : Fin 7 → ℝ³} {N : Minimality.NF29 x}
     (hN : IsNopert (Finset.univ.image x)) (h : Minimality.H29.CapSandwichHole29 N)
-    (hArc : Minimality.H29.ForwardArcResidual29 N) : False := by
+    (hArc : Minimality.H29.ForwardArcResidual29 N)
+    (hWall : Minimality.H29.WallAdjacentResidual29 N) : False := by
   sorry
 
 /-- **Type 08 is closed**: no 7-point Nopert realizes the faces of type 08 (general and special positions).
@@ -1508,6 +1509,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
             refine type29_remaining_false hyN ⟨⟨hCh, (fun i => hF _ (List.mem_ofFn.mpr ⟨i, rfl⟩)), hCh.not_chamber0143WidePair M,
               (fun ht => hyN.2 (Minimality.H29.isRupert_of_chamberTriangle015Cell M ht)),
               (fun hb => hyN.2 (Minimality.H29.isRupert_of_1456_lowerCorner M hCh.1.2.1 hb)), ?_⟩, hcap⟩ hArc
+                (Minimality.H29.wallAdjacentResidual29 M hyN.2)
             intro hc hs
             have hd := hCh.fourth01432_depth_failure M hc hs hyN.2
             have hband := hCh.double_negative_height_band M hc hs
