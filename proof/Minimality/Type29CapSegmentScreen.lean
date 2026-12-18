@@ -2497,4 +2497,48 @@ theorem ForwardArcResidual29.wall_orthogonal {x : Fin 7 → ℝ³} {N : NF29 x}
 
 #print axioms ForwardArcResidual29.wall_orthogonal
 
+/-- At the right-angle wall, a tilt toward the 346-forward side
+also makes 14 strict. Adding edge 36 to the tilt turns 023 forward
+without changing either of those comparisons. -/
+theorem facet023_wall_adjacent_tilt {x : Fin 7 → ℝ³} (N : NF29 x)
+    (ht : N.t = 1) (ho : ⟪x 3-x 6,x 5-x 6⟫ = 0) :
+    let F := s0x_fac29 N.facets
+    ∃ d : ℝ³, 0 < ⟪F.N 2,d⟫ ∧ 0 < ⟪F.N 7,d⟫ ∧ ⟪x 1-x 4,d⟫ < 0 := by
+  let F := s0x_fac29 N.facets
+  let u := x 3-x 6
+  let q := x 5-x 6
+  have hu2 : 0 < ⟪F.N 2,u⟫ := by
+    rw [show u = x 3-x 6 by rfl, F.inner_sub, F.zero 2 3 (by decide), zero_sub, neg_pos]
+    exact F.neg 2 6 (by decide)
+  have hu7 : ⟪F.N 7,u⟫ = 0 := by
+    rw [show u = x 3-x 6 by rfl, F.inner_sub, F.zero 7 3 (by decide),
+      F.zero 7 6 (by decide), sub_self]
+  have hq7 : ⟪F.N 7,q⟫ < 0 := by
+    rw [show q = x 5-x 6 by rfl, F.inner_sub, F.zero 7 6 (by decide), sub_zero]
+    exact F.neg 7 5 (by decide)
+  let k := (⟪F.N 2,q⟫+1)/⟪F.N 2,u⟫
+  let d := k • u-q
+  have hk : k*⟪F.N 2,u⟫ = ⟪F.N 2,q⟫+1 := div_mul_cancel₀ _ hu2.ne'
+  have hq : ⟪q,u⟫ = 0 := (real_inner_comm u q) ▸ ho
+  have hvec : (N.s+N.t-1) • (x 1-x 4) =
+      (1-N.t) • (x 4-x 6)+N.t • (x 5-x 6) := by nf29_vec N
+  have hr := congrArg (fun y : ℝ³ => ⟪y,d⟫) hvec
+  simp only [inner_add_left,real_inner_smul_left,ht,sub_self,zero_mul,zero_add,one_mul] at hr
+  have hqd : ⟪q,d⟫ < 0 := by
+    have hp : 0 < ⟪q,q⟫ := real_inner_self_pos.mpr
+      (sub_ne_zero.mpr (N.inj.ne (by decide)))
+    simp only [d,inner_sub_right,real_inner_smul_right,hq,mul_zero,zero_sub]
+    exact neg_neg_of_pos hp
+  refine ⟨d,?_,?_,?_⟩
+  · change 0 < ⟪F.N 2,d⟫
+    simp only [d,inner_sub_right,real_inner_smul_right,hk]
+    linarith
+  · change 0 < ⟪F.N 7,d⟫
+    simp only [d,inner_sub_right,real_inner_smul_right,hu7,mul_zero,zero_sub]
+    exact neg_pos.mpr hq7
+  · exact lt_of_not_ge (fun hn => hqd.not_ge (hr ▸ mul_nonneg
+      (by linarith only [N.hs]) hn))
+
+#print axioms facet023_wall_adjacent_tilt
+
 end Minimality.H29
