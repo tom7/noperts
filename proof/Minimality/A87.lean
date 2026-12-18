@@ -30,7 +30,7 @@ theorem resRefl2_of (h : ResRefl3) : A75.ResRefl2 := by
   by_cases hV : 0 < ⟪F.N 3, x 6 - x 2⟫
   · by_cases hs : s < 1
     · by_cases ht : t < 1
-      · exact A48b.noSplit_of_dom F hN.1 (A83.wall_split_st' ⟨hN, hC, h12, hd, hχ, hV, hs, ht⟩)
+      · exact A48b.noSplit_of_dom F hN.1 (A83.wall_split_st' ⟨hN, hC, h12, hd, hχ, hV, ht⟩ hs)
       · exact h x F s t hN hC h12 hS hd hχ (Or.inr (Or.inr (not_lt.1 ht)))
     · exact h x F s t hN hC h12 hS hd hχ (Or.inr (Or.inl (not_lt.1 hs)))
   · exact h x F s t hN hC h12 hS hd hχ (Or.inl (not_lt.1 hV))
