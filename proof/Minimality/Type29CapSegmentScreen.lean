@@ -1669,4 +1669,84 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_corner {x : Fin 7 → ℝ�
 
 #print axioms Chamber29Remaining.rupert_of_facet023_forward_corner
 
+/-- The corner crossing has positive fourth-edge depth when the
+weighted length of edge 46 dominates the weighted length of edge 36.
+This includes equality and permits either unweighted length ordering. -/
+theorem facet023Cross346_depth46_of_weighted_length {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hw : facet023Cross346 N ≠ 0)
+    (hmetric : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+      let T := N.t*(P*(N.h2-1)-D*(N.h0-1))
+      let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
+      0 ≤ L ∧ T^2*⟪x 3-x 6,x 3-x 6⟫ ≤ L^2*⟪x 4-x 6,x 4-x 6⟫) :
+    0 < ⟪x 4-x 6,facet023Cross346 N⟫ := by
+  let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+  let T := N.t*(P*(N.h2-1)-D*(N.h0-1))
+  let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let w := facet023Cross346 N
+  let q := T • u+L • v
+  have hrep (y : ℝ³) : N.t*⟪y,w⟫ = N.D^2*⟪y,q⟫ := by
+    have he := facet023Cross346_corner_inner_eq N y
+    simpa only [q,w,inner_add_right,real_inner_smul_right] using he
+  have hq : q ≠ 0 := by
+    intro he
+    have hp := hrep w
+    rw [he,inner_zero_right,mul_zero] at hp
+    exact (mul_pos N.ht (real_inner_self_pos.mpr hw)).ne' hp
+  have hbal : 2*L*⟪v,q⟫ = ⟪q,q⟫+L^2*⟪v,v⟫-T^2*⟪u,u⟫ := by
+    simp only [q,inner_add_left,inner_add_right,real_inner_smul_left,
+      real_inner_smul_right, real_inner_comm v u]
+    ring
+  have hlen : T^2*⟪u,u⟫ ≤ L^2*⟪v,v⟫ := hmetric.2
+  have hp : 0 < 2*L*⟪v,q⟫ := by
+    linarith only [hbal,hlen,real_inner_self_pos.mpr hq]
+  have hqv : 0 < ⟪v,q⟫ :=
+    lt_of_not_ge fun hn => hp.not_ge
+      (mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by norm_num) hmetric.1) hn)
+  have hpos : 0 < N.D^2*⟪v,q⟫ := mul_pos (sq_pos_of_ne_zero N.hD) hqv
+  rw [← hrep v] at hpos
+  exact lt_of_not_ge fun hn => hpos.not_ge (mul_nonpos_of_nonneg_of_nonpos N.ht.le hn)
+
+#print axioms facet023Cross346_depth46_of_weighted_length
+
+/-- The weighted length condition supplies the 14 certificate in
+the forward chamber, also when one of the separate corner orders fails. -/
+theorem Chamber29Remaining.rupert_of_facet023_forward_weighted_length
+    {x : Fin 7 → ℝ³} {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (hs : N.s < 1) (hOB : H29K1.OB6 x) (ht : 1 < N.t)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0)
+    (hmetric : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+      let T := N.t*(P*(N.h2-1)-D*(N.h0-1))
+      let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
+      0 ≤ L ∧ T^2*⟪x 3-x 6,x 3-x 6⟫ ≤ L^2*⟪x 4-x 6,x 4-x 6⟫) :
+    IsRupert (Finset.univ.image x) := by
+  let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+  have he : P*(N.h2-1)-D*(N.h0-1) = (1-N.s)*N.dG4-N.t*N.dG := by
+    dsimp only [P,D,NF29.P0_sp,NF29.D234_sp,NF29.dG4,NF29.dG]
+    ring
+  have hT := mul_pos N.ht (he.symm ▸ sub_pos.mpr (h.fourthEdge_023_negative N hs h012))
+  obtain ⟨hf1,hf5,hf8⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
+  obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
+  have hf := facet023_cross346_endpoint_facings N hp5 hp7 hf1 hf5 hf8
+  have hstrict := h.facet023Cross346_depth01 hh h346 h356 h01
+  have hw : facet023Cross346 N ≠ 0 := by
+    intro hz
+    rw [hz,inner_zero_right] at hstrict
+    exact lt_irrefl _ hstrict
+  exact isRupert_of_facet023_rim0143_cross346_strict_row N 2 hf hstrict
+    (facet023Cross346_depth14_of_corner N hOB ht ⟨hT.le,hmetric.1⟩
+      (facet023Cross346_depth46_of_weighted_length N hw hmetric))
+
+#print axioms Chamber29Remaining.rupert_of_facet023_forward_weighted_length
+
 end Minimality.H29
