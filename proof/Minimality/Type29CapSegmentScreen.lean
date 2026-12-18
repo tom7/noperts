@@ -2335,8 +2335,8 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_cross_depth34
 
 /-- In the forward affine sector, a surviving shape must start with
 reversed 01 depth. If the 01 threshold is reached, the 30 threshold
-must come too early, and the obtuse corner cannot permit weak 34
-depth at the crossing. -/
+must come too early. All three opposite rows must be nonnegative
+at the crossing, and the obtuse corner rules out a 34 tie. -/
 def ForwardArcResidual29 {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   N.h2 < N.h0 → N.s < 1 → (1-N.s)*N.P5 < N.t*N.P4 →
   0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0) →
@@ -2346,6 +2346,7 @@ def ForwardArcResidual29 {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
     (⟪x 0-x 1,facet023Cross346 N⟫ < 0 →
       ⟪x 3-x 0,x 2-x 3⟫ * ⟪x 0-x 1,x 2-x 0⟫ ≤
         ⟪x 0-x 1,x 2-x 3⟫ * ⟪x 3-x 0,x 2-x 0⟫ ∧
+      (∀ q : Fin 3, 0 ≤ ⟪facet023OppositeDepthRow (x := x) q,facet023Cross346 N⟫) ∧
       (H29K1.OB6 x → 1 < N.t →
         (let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
          let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
@@ -2357,10 +2358,15 @@ theorem Chamber29Remaining.forwardArcResidual29 {x : Fin 7 → ℝ³} {N : NF29 
     (h : Chamber29Remaining N) (hn : ¬ IsRupert (Finset.univ.image x)) :
     ForwardArcResidual29 N := by
   intro hh hs h012 h346 h356 hcoord h015
+  obtain ⟨hf1,hf5,hf8⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
+  obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
+  have hf := facet023_cross346_endpoint_facings N hp5 hp7 hf1 hf5 hf8
   refine ⟨lt_of_not_ge (fun h01 =>
     hn (h.rupert_of_facet023_forward_depth01 hh hs h012 h346 h356 hcoord h015 h01)),
     fun hb01 => ⟨le_of_not_gt (fun hdet =>
       hn (h.rupert_of_facet023_forward_reversed01 hh hs h012 h346 h356 hcoord h015 hb01 hdet)),
+      fun q => le_of_not_gt (fun hq =>
+        hn (isRupert_of_facet023_rim0143_cross346_strict_row N q hf hb01 hq)),
       fun hOB ht hcone => lt_of_not_ge (fun h34 =>
         hn (h.rupert_of_facet023_forward_cross_depth34 hh hs h012 h346 h356 hcoord h015
           hOB ht hcone hb01 h34))⟩⟩
