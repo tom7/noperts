@@ -2164,4 +2164,47 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_depth01
 
 #print axioms Chamber29Remaining.rupert_of_facet023_forward_depth01
 
+/-- A reversed 01 order is covered if 01 becomes strict at the crossing
+before 30 ceases to be strict. The determinant compares the two zero
+locations without dividing by either depth difference. -/
+theorem Chamber29Remaining.rupert_of_facet023_forward_reversed01
+    {x : Fin 7 → ℝ³} {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (hs : N.s < 1)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (hb01 : ⟪x 0-x 1,facet023Cross346 N⟫ < 0)
+    (hdet : ⟪x 0-x 1,x 2-x 3⟫ * ⟪x 3-x 0,facet023Cross346 N⟫ <
+      ⟪x 3-x 0,x 2-x 3⟫ * ⟪x 0-x 1,facet023Cross346 N⟫) :
+    IsRupert (Finset.univ.image x) := by
+  let F := s0x_fac29 N.facets
+  let u := x 2-x 3
+  let v := facet023Cross346 N
+  let row := fun (w : ℝ³) (i : Fin 2) =>
+    if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 0,w⟫
+  have hu : ⟪F.N 2,u⟫ = 0 := by
+    change ⟪F.N 2,x 2-x 3⟫ = 0
+    rw [F.inner_sub, F.zero 2 2 (by decide), F.zero 2 3 (by decide), sub_self]
+  obtain ⟨hf1,hf5,hf8⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
+  obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
+  apply isRupert_of_facet023_rim0143_endpoints_row N u v 1 hu
+    (facet023Cross346_faces N).1 (facet023_cross346_endpoint_facings N hp5 hp7 hf1 hf5 hf8)
+  change ¬ (ArcEnvelope.H1 (row u) (row v) ∨ ArcEnvelope.H2 (row u) (row v))
+  have ha1 : row u 1 < 0 := h.segment32_depth30 hh h346 h356
+  have hb0 : row v 0 < 0 := hb01
+  have hstrict : row u 0 * row v 1 < row u 1 * row v 0 := hdet
+  rintro (⟨i,hi,hj⟩ | ⟨i,j,hi,hj,hbound⟩)
+  · fin_cases i
+    · exact hb0.not_ge hj
+    · exact ha1.not_ge hi
+  · fin_cases i <;> fin_cases j
+    · exact hb0.not_ge hj
+    · exact hstrict.not_ge hbound
+    · exact ha1.not_ge hi
+    · exact ha1.not_ge hi
+
+#print axioms Chamber29Remaining.rupert_of_facet023_forward_reversed01
+
 end Minimality.H29
