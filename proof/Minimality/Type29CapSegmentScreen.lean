@@ -2083,4 +2083,85 @@ theorem Chamber29Remaining.facet023_forward_corner_coupling_bound
 
 #print axioms Chamber29Remaining.facet023_forward_corner_coupling_bound
 
+/-- The 02 low diagonal places segment 32 strictly on the successful
+side of the 30 row. Otherwise both angles at 2 and 3 of triangle 023
+would be nonacute. -/
+theorem Chamber29Remaining.segment32_depth30 {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0))) :
+    ⟪x 3-x 0,x 2-x 3⟫ < 0 := by
+  have hlow := (h.segment02_1235_low25 hh h346 h356).2.2.1
+  have hnonneg : 0 ≤ ⟪x 3-x 2,x 2-x 0⟫ := by
+    rw [inner_sub_left,sub_nonneg]
+    exact hlow
+  have hpos : 0 < ⟪x 2-x 3,x 2-x 3⟫ :=
+    real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
+  have he : ⟪x 3-x 0,x 2-x 3⟫ =
+      -⟪x 2-x 3,x 2-x 3⟫-⟪x 3-x 2,x 2-x 0⟫ := by
+    simp only [Minimality.Split.inner3,PiLp.sub_apply]
+    ring
+  rw [he]
+  linarith only [hpos,hnonneg]
+
+/-- The 32 endpoint supplies the second strict depth comparison,
+while the crossing makes the first strict. An interior point then
+has both strict comparisons, including when 01 ties at 32. -/
+theorem Chamber29Remaining.rupert_of_facet023_cross346_of_depth01
+    {x : Fin 7 → ℝ³} {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hf : let face := fun (w : ℝ³) (i : Fin 9) =>
+        (if facet023Rim0143Pattern i then 1 else -1) * ⟪(s0x_fac29 N.facets).N i,w⟫
+      ∀ i, i ≠ 2 → 0 ≤ face (x 2-x 3) i ∧ 0 ≤ face (facet023Cross346 N) i ∧
+        (0 < face (x 2-x 3) i ∨ 0 < face (facet023Cross346 N) i))
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0) :
+    IsRupert (Finset.univ.image x) := by
+  let F := s0x_fac29 N.facets
+  let u := x 2-x 3
+  let v := facet023Cross346 N
+  let row := fun (w : ℝ³) (i : Fin 2) =>
+    if i = 0 then ⟪x 0-x 1,w⟫ else ⟪x 3-x 0,w⟫
+  have hu : ⟪F.N 2,u⟫ = 0 := by
+    change ⟪F.N 2,x 2-x 3⟫ = 0
+    rw [F.inner_sub, F.zero 2 2 (by decide), F.zero 2 3 (by decide), sub_self]
+  apply isRupert_of_facet023_rim0143_endpoints_row N u v 1 hu
+    (facet023Cross346_faces N).1 hf
+  change ¬ (ArcEnvelope.H1 (row u) (row v) ∨ ArcEnvelope.H2 (row u) (row v))
+  have ha0 : row u 0 ≤ 0 := h01
+  have ha1 : row u 1 < 0 := h.segment32_depth30 hh h346 h356
+  have hb0 : row v 0 < 0 := h.facet023Cross346_depth01 hh h346 h356 h01
+  rintro (⟨i,hi,hj⟩ | ⟨i,j,hi,hj,hdet⟩)
+  · fin_cases i
+    · exact hb0.not_ge hj
+    · exact ha1.not_ge hi
+  · fin_cases i <;> fin_cases j
+    · exact hb0.not_ge hj
+    · have hz : row u 0 = 0 := le_antisymm ha0 hi
+      have hp := mul_pos_of_neg_of_neg ha1 hb0
+      change row u 1*row v 0 ≤ row u 0*row v 1 at hdet
+      rw [hz,zero_mul] at hdet
+      exact hp.not_ge hdet
+    · exact ha1.not_ge hi
+    · exact ha1.not_ge hi
+
+/-- The affine forward guards and the weak 01 order at 32 suffice.
+The crossing depth orders and all corner metric branches are covered. -/
+theorem Chamber29Remaining.rupert_of_facet023_forward_depth01
+    {x : Fin 7 → ℝ³} {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (hs : N.s < 1)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0) :
+    IsRupert (Finset.univ.image x) := by
+  obtain ⟨hf1,hf5,hf8⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
+  obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
+  exact h.rupert_of_facet023_cross346_of_depth01 hh h346 h356
+    (facet023_cross346_endpoint_facings N hp5 hp7 hf1 hf5 hf8) h01
+
+#print axioms Chamber29Remaining.rupert_of_facet023_forward_depth01
+
 end Minimality.H29
