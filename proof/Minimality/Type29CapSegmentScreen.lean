@@ -1749,21 +1749,19 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_weighted_length
 
 #print axioms Chamber29Remaining.rupert_of_facet023_forward_weighted_length
 
-/-- With the third edge at positive depth and the fourth at
-nonpositive depth, the weak 41 order forces 0 above 3. -/
-private theorem facet023_depth30_of_corner_signs {x : Fin 7 → ℝ³} (N : NF29 x)
-    (hh : 1 < N.h0) (hb : 0 < N.b0) (w : ℝ³)
-    (h41 : ⟪x 4,w⟫ ≤ ⟪x 1,w⟫)
-    (h3 : 0 < ⟪x 3-x 6,w⟫) (h4 : ⟪x 4-x 6,w⟫ ≤ 0) :
-    ⟪x 3,w⟫ < ⟪x 0,w⟫ := by
+/-- The weak 41 order bounds the 30 depth gap through the affine
+relations for vertices 1 and 0. -/
+theorem facet023_depth30_bound_of_depth41 {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hb : 0 < N.b0) (w : ℝ³)
+    (h41 : ⟪x 4,w⟫ ≤ ⟪x 1,w⟫) :
+    let z := fun i : Fin 7 => ⟪x i-x 6,w⟫
+    N.t*(N.h0-1)*(z 3-z 4) - N.b0*z 4 ≤ N.t*(z 0-z 3) := by
   let z := fun i : Fin 7 => ⟪x i-x 6,w⟫
   have h41' : z 4 ≤ z 1 := by
     dsimp only [z]
     simp only [inner_sub_left]
     linarith only [h41]
-  change 0 < z 3 at h3
-  change z 4 ≤ 0 at h4
-  have h45 : z 4 ≤ z 5 := by
+  have h45 : -z 4 ≤ N.t*(z 5-z 4) := by
     have hvec : (N.s+N.t-1) • (x 1-x 4) =
         (1-N.t) • (x 4-x 6)+N.t • (x 5-x 6) := by nf29_vec N
     have hr := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec
@@ -1771,8 +1769,7 @@ private theorem facet023_depth30_of_corner_signs {x : Fin 7 → ℝ³} (N : NF29
     have hdiff : 0 ≤ ⟪x 1,w⟫-⟪x 4,w⟫ := sub_nonneg.mpr h41
     have hpos := mul_nonneg (sub_nonneg.mpr N.hst.le) hdiff
     change (N.s+N.t-1)*(⟪x 1,w⟫-⟪x 4,w⟫) = (1-N.t)*z 4+N.t*z 5 at hr
-    have hp : 0 ≤ N.t*(z 5-z 4) := by linarith only [hr,hpos,h4]
-    exact sub_nonneg.mp (nonneg_of_mul_nonneg_right hp N.ht)
+    linarith only [hr,hpos]
   let δ := 1-N.a0-N.b0-N.h0
   have hδ : 0 < δ := by dsimp only [δ]; linarith only [N.t345_0]
   have hvec : x 0-x 6 = N.a0 • (x 4-x 6)+N.b0 • (x 5-x 6)+
@@ -1782,15 +1779,33 @@ private theorem facet023_depth30_of_corner_signs {x : Fin 7 → ℝ³} (N : NF29
   have hr := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec
   simp only [real_inner_smul_left,inner_add_left] at hr
   change z 0 = N.a0*z 4+N.b0*z 5+N.h0*z 3+δ*z 1 at hr
-  have hp := mul_pos (sub_pos.mpr hh) (sub_pos.mpr (h4.trans_lt h3))
-  have hq := mul_nonneg hb.le (sub_nonneg.mpr h45)
-  have hq' := mul_nonneg hδ.le (sub_nonneg.mpr h41')
+  have hq := mul_le_mul_of_nonneg_left h45 hb.le
+  have hq' := mul_nonneg (mul_nonneg N.ht.le hδ.le) (sub_nonneg.mpr h41')
   have he : δ+N.a0+N.b0+N.h0 = 1 := by dsimp only [δ]; ring
-  have he' := congrArg (fun r : ℝ => r*z 4) he
-  have h30 : z 3 < z 0 := by nlinarith only [hp,hq,hq',hr,he']
-  dsimp only [z] at h30
-  simp only [inner_sub_left] at h30
-  linarith only [h30]
+  have he' := congrArg (fun r : ℝ => N.t*z 4*r) he
+  have hr' := congrArg (fun r : ℝ => N.t*r) hr
+  change N.t*(N.h0-1)*(z 3-z 4)-N.b0*z 4 ≤ N.t*(z 0-z 3)
+  nlinarith only [hq,hq',he',hr']
+
+#print axioms facet023_depth30_bound_of_depth41
+
+/-- With the third edge at positive depth and the fourth at
+nonpositive depth, the weak 41 order forces 0 above 3. -/
+private theorem facet023_depth30_of_corner_signs {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hh : 1 < N.h0) (hb : 0 < N.b0) (w : ℝ³)
+    (h41 : ⟪x 4,w⟫ ≤ ⟪x 1,w⟫)
+    (h3 : 0 < ⟪x 3-x 6,w⟫) (h4 : ⟪x 4-x 6,w⟫ ≤ 0) :
+    ⟪x 3,w⟫ < ⟪x 0,w⟫ := by
+  let z := fun i : Fin 7 => ⟪x i-x 6,w⟫
+  have hr := facet023_depth30_bound_of_depth41 N hb w h41
+  change N.t*(N.h0-1)*(z 3-z 4)-N.b0*z 4 ≤ N.t*(z 0-z 3) at hr
+  have hp := mul_pos (mul_pos N.ht (sub_pos.mpr hh)) (sub_pos.mpr (h4.trans_lt h3))
+  have hq := mul_nonpos_of_nonneg_of_nonpos hb.le h4
+  have ht : 0 < N.t*(z 0-z 3) := by linarith only [hr,hp,hq]
+  have hz := sub_pos.mp ((mul_pos_iff_of_pos_left N.ht).mp ht)
+  dsimp only [z] at hz
+  simp only [inner_sub_left] at hz
+  linarith only [hz]
 
 /-- The low diagonal 04 is impossible for a nonzero crossing in the
 corner cone above the wall. The 14 order and obtuseness put both
@@ -1933,5 +1948,75 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_signed_weights
       ⟨hT.le, le_of_lt (lt_of_not_ge hL)⟩
 
 #print axioms Chamber29Remaining.rupert_of_facet023_forward_signed_weights
+
+/-- On the remaining forward corner branch, the fourth-edge depth
+is positive and the 34 gap is bounded by that depth. -/
+theorem Chamber29Remaining.facet023_forward_corner_depth_window
+    {x : Fin 7 → ℝ³} {N : NF29 x} (h : Chamber29Remaining N)
+    (hn : ¬ IsRupert (Finset.univ.image x)) (hh : N.h2 < N.h0)
+    (hs : N.s < 1) (hOB : H29K1.OB6 x)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0) :
+    let w := facet023Cross346 N
+    let z := fun i : Fin 7 => ⟪x i-x 6,w⟫
+    0 < z 4 ∧ 0 ≤ z 3-z 4 ∧ N.t*(N.h0-1)*(z 3-z 4) ≤ N.b0*z 4 := by
+  let w := facet023Cross346 N
+  let z := fun i : Fin 7 => ⟪x i-x 6,w⟫
+  let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+  let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
+  have hL : 0 < L := by
+    by_contra! hneg
+    exact hn (h.rupert_of_facet023_forward_signed_weights hh hs hOB
+      h012 h346 h356 hcoord h015 h01 (Or.inr hneg))
+  have he : P*(N.h2-1)-D*(N.h0-1) = (1-N.s)*N.dG4-N.t*N.dG := by
+    dsimp only [P,D,NF29.P0_sp,NF29.D234_sp,NF29.dG4,NF29.dG]
+    ring
+  have hT := mul_pos N.ht (he.symm ▸ sub_pos.mpr (h.fourthEdge_023_negative N hs h012))
+  obtain ⟨h01',h03,h41,h43⟩ := h.facet023_forward_cross346_low04 hn hh hs
+    h012 h346 h356 hcoord h015 h01
+  have hw : w ≠ 0 := by
+    intro hz
+    change ⟪x 0,w⟫ < ⟪x 1,w⟫ at h01'
+    simp [hz] at h01'
+  have h03' : z 0 ≤ z 3 := by
+    dsimp only [z,w]
+    simp only [inner_sub_left]
+    linarith only [h03]
+  have h43' : z 4 ≤ z 3 := by
+    dsimp only [z,w]
+    simp only [inner_sub_left]
+    linarith only [h43]
+  have hgap := facet023_depth30_bound_of_depth41 N h.1.2.1 w h41
+  change N.t*(N.h0-1)*(z 3-z 4)-N.b0*z 4 ≤ N.t*(z 0-z 3) at hgap
+  have hlim : N.t*(N.h0-1)*(z 3-z 4) ≤ N.b0*z 4 := by
+    linarith only [hgap,mul_nonpos_of_nonneg_of_nonpos N.ht.le (sub_nonpos.mpr h03')]
+  have hh2 : 1 < N.h2 := by
+    by_contra! h2
+    exact (mul_neg_of_neg_of_pos h.1.1 N.hh0).not_ge
+      ((mul_nonneg_of_nonpos_of_nonpos N.ha0.le (sub_nonpos.mpr h2)).trans h015)
+  have hp := mul_pos N.ht (sub_pos.mpr (hh2.trans hh))
+  refine ⟨?_,sub_nonneg.mpr h43',hlim⟩
+  by_contra! h4
+  have h3 : z 3 ≤ 0 := by
+    by_contra! h3pos
+    exact (mul_pos hp (sub_pos.mpr (h4.trans_lt h3pos))).not_ge
+      (hlim.trans (mul_nonpos_of_nonneg_of_nonpos h.1.2.1.le h4))
+  have hu : ⟪w,x 3-x 6⟫ ≤ 0 := by rw [real_inner_comm]; exact h3
+  have hv : ⟪w,x 4-x 6⟫ ≤ 0 := by rw [real_inner_comm]; exact h4
+  have hi := facet023Cross346_corner_inner_eq N w
+  dsimp only at hi
+  have hD : 0 ≤ N.D^2 := sq_nonneg _
+  have hnp := mul_nonpos_of_nonneg_of_nonpos hD
+    (add_nonpos (mul_nonpos_of_nonneg_of_nonpos hT.le hu)
+      (mul_nonpos_of_nonneg_of_nonpos hL.le hv))
+  rw [← hi] at hnp
+  exact (mul_pos N.ht (real_inner_self_pos.mpr hw)).not_ge hnp
+
+#print axioms Chamber29Remaining.facet023_forward_corner_depth_window
 
 end Minimality.H29
