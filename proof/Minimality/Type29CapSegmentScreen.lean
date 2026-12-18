@@ -2203,6 +2203,43 @@ theorem facet023Cross346_depth_determinant_iff {x : Fin 7 → ℝ³} (N : NF29 x
 
 #print axioms facet023Cross346_depth_determinant_iff
 
+/-- The common obtuse coupling contributes equally to the two
+30 depth magnitudes. Thus the determinant is positive if the 01
+gain dominates the loss both absolutely and per squared length. -/
+theorem Chamber29Remaining.facet023_depth_determinant_of_length
+    {x : Fin 7 → ℝ³} {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0))) :
+    let u := x 2-x 3
+    let w := x 2-x 0
+    let a := x 0-x 1
+    let b := x 3-x 0
+    ⟪a,u⟫ ≤ -⟪a,w⟫ →
+    ⟪a,u⟫ * ⟪w,w⟫ < -⟪a,w⟫ * ⟪u,u⟫ →
+    ⟪a,u⟫ * ⟪b,w⟫ < ⟪b,u⟫ * ⟪a,w⟫ := by
+  let u := x 2-x 3
+  let w := x 2-x 0
+  let a := x 0-x 1
+  let b := x 3-x 0
+  change ⟪a,u⟫ ≤ -⟪a,w⟫ →
+    ⟪a,u⟫ * ⟪w,w⟫ < -⟪a,w⟫ * ⟪u,u⟫ →
+    ⟪a,u⟫ * ⟪b,w⟫ < ⟪b,u⟫ * ⟪a,w⟫
+  intro hgain hlength
+  have hlo := (h.segment02_1235_low25 hh h346 h356).2.2.1
+  have hc : 0 ≤ -⟪u,w⟫ := by
+    dsimp only [u,w]
+    rw [inner_sub_left, neg_sub, sub_nonneg]
+    exact hlo
+  have hb : b = w-u := by
+    dsimp only [b,w,u]
+    abel
+  have he : ⟪u,w⟫ = ⟪w,u⟫ := real_inner_comm _ _
+  rw [hb, inner_sub_left w u w, inner_sub_left w u u, ← he]
+  have hp := mul_nonneg (sub_nonneg.mpr hgain) hc
+  nlinarith only [hp,hlength]
+
+#print axioms Chamber29Remaining.facet023_depth_determinant_of_length
+
 /-- A reversed 01 order is covered if 01 becomes strict at the crossing
 before 30 ceases to be strict. The determinant compares the two zero
 locations without dividing by either depth difference. -/
@@ -2246,5 +2283,23 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_reversed01
     · exact ha1.not_ge hi
 
 #print axioms Chamber29Remaining.rupert_of_facet023_forward_reversed01
+
+theorem Chamber29Remaining.rupert_of_facet023_forward_of_depth_length
+    {x : Fin 7 → ℝ³} {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (hs : N.s < 1)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (hb01 : ⟪x 0-x 1,facet023Cross346 N⟫ < 0)
+    (hgain : ⟪x 0-x 1,x 2-x 3⟫ ≤ -⟪x 0-x 1,x 2-x 0⟫)
+    (hlength : ⟪x 0-x 1,x 2-x 3⟫ * ⟪x 2-x 0,x 2-x 0⟫ <
+      -⟪x 0-x 1,x 2-x 0⟫ * ⟪x 2-x 3,x 2-x 3⟫) :
+    IsRupert (Finset.univ.image x) :=
+  h.rupert_of_facet023_forward_reversed01 hh hs h012 h346 h356 hcoord h015 hb01
+    (h.facet023_depth_determinant_of_length hh h346 h356 hgain hlength)
+
+#print axioms Chamber29Remaining.rupert_of_facet023_forward_of_depth_length
 
 end Minimality.H29
