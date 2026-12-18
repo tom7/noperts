@@ -2333,10 +2333,51 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_cross_depth34
 
 #print axioms Chamber29Remaining.rupert_of_facet023_forward_cross_depth34
 
+/-- After 01 changes sign, any opposite row that is strictly
+negative at the 01 tie stays negative just beyond the tie. -/
+theorem isRupert_of_facet023_cross346_at_depth01_tie
+    {x : Fin 7 → ℝ³} (N : NF29 x) (q : Fin 3)
+    (hf : let face := fun (w : ℝ³) (i : Fin 9) =>
+        (if facet023Rim0143Pattern i then 1 else -1) * ⟪(s0x_fac29 N.facets).N i,w⟫
+      ∀ i, i ≠ 2 → 0 ≤ face (x 2-x 3) i ∧ 0 ≤ face (facet023Cross346 N) i ∧
+        (0 < face (x 2-x 3) i ∨ 0 < face (facet023Cross346 N) i))
+    (ha : 0 < ⟪x 0-x 1,x 2-x 3⟫)
+    (hb : ⟪x 0-x 1,facet023Cross346 N⟫ < 0)
+    (hd : let r := facet023OppositeDepthRow (x := x) q
+      ⟪x 0-x 1,x 2-x 3⟫ * ⟪r,facet023Cross346 N⟫ <
+        ⟪r,x 2-x 3⟫ * ⟪x 0-x 1,facet023Cross346 N⟫) :
+    IsRupert (Finset.univ.image x) := by
+  let F := s0x_fac29 N.facets
+  let u := x 2-x 3
+  let v := facet023Cross346 N
+  let r := facet023OppositeDepthRow (x := x) q
+  let row := fun (w : ℝ³) (i : Fin 2) => if i = 0 then ⟪x 0-x 1,w⟫ else ⟪r,w⟫
+  have hu : ⟪F.N 2,u⟫ = 0 := by
+    change ⟪F.N 2,x 2-x 3⟫ = 0
+    rw [F.inner_sub, F.zero 2 2 (by decide), F.zero 2 3 (by decide), sub_self]
+  apply isRupert_of_facet023_rim0143_endpoints_row N u v q hu (facet023Cross346_faces N).1 hf
+  change ¬ (ArcEnvelope.H1 (row u) (row v) ∨ ArcEnvelope.H2 (row u) (row v))
+  have ha0 : 0 < row u 0 := ha
+  have hb0 : row v 0 < 0 := hb
+  have hd' : row u 0 * row v 1 < row u 1 * row v 0 := hd
+  have hn : ¬ (0 ≤ row u 1 ∧ 0 ≤ row v 1) := by
+    rintro ⟨h1,h2⟩
+    exact hd'.not_ge ((mul_nonpos_of_nonneg_of_nonpos h1 hb0.le).trans
+      (mul_nonneg ha0.le h2))
+  rintro (⟨j,hj,hj'⟩ | ⟨j,k,hj,hk,hjk⟩)
+  · fin_cases j
+    · exact hb0.not_ge hj'
+    · exact hn ⟨hj,hj'⟩
+  · fin_cases j <;> fin_cases k
+    · exact hb0.not_ge hk
+    · exact hd'.not_ge hjk
+    · exact hb0.not_ge hk
+    · exact hn ⟨hj,hk⟩
+
 /-- In the forward affine sector, a surviving shape must start with
-reversed 01 depth. If the 01 threshold is reached, the 30 threshold
-must come too early. All three opposite rows must be nonnegative
-at the crossing, and the obtuse corner rules out a 34 tie. -/
+reversed 01 depth. If the 01 threshold is reached, all three
+opposite rows must be nonnegative at both the 01 tie and the
+crossing. The obtuse corner also rules out a 34 tie at the crossing. -/
 def ForwardArcResidual29 {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   N.h2 < N.h0 → N.s < 1 → (1-N.s)*N.P5 < N.t*N.P4 →
   0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0) →
@@ -2344,8 +2385,9 @@ def ForwardArcResidual29 {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   N.s*N.b2 ≤ N.t*N.a2 → N.a0*(N.h2-1) ≤ N.a2*N.h0 →
   0 < ⟪x 0-x 1,x 2-x 3⟫ ∧
     (⟪x 0-x 1,facet023Cross346 N⟫ < 0 →
-      ⟪x 3-x 0,x 2-x 3⟫ * ⟪x 0-x 1,x 2-x 0⟫ ≤
-        ⟪x 0-x 1,x 2-x 3⟫ * ⟪x 3-x 0,x 2-x 0⟫ ∧
+      (∀ q : Fin 3, let r := facet023OppositeDepthRow (x := x) q
+        ⟪r,x 2-x 3⟫ * ⟪x 0-x 1,facet023Cross346 N⟫ ≤
+          ⟪x 0-x 1,x 2-x 3⟫ * ⟪r,facet023Cross346 N⟫) ∧
       (∀ q : Fin 3, 0 ≤ ⟪facet023OppositeDepthRow (x := x) q,facet023Cross346 N⟫) ∧
       (H29K1.OB6 x → 1 < N.t →
         (let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
@@ -2361,10 +2403,10 @@ theorem Chamber29Remaining.forwardArcResidual29 {x : Fin 7 → ℝ³} {N : NF29 
   obtain ⟨hf1,hf5,hf8⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
   obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
   have hf := facet023_cross346_endpoint_facings N hp5 hp7 hf1 hf5 hf8
-  refine ⟨lt_of_not_ge (fun h01 =>
-    hn (h.rupert_of_facet023_forward_depth01 hh hs h012 h346 h356 hcoord h015 h01)),
-    fun hb01 => ⟨le_of_not_gt (fun hdet =>
-      hn (h.rupert_of_facet023_forward_reversed01 hh hs h012 h346 h356 hcoord h015 hb01 hdet)),
+  have ha01 : 0 < ⟪x 0-x 1,x 2-x 3⟫ := lt_of_not_ge (fun h01 =>
+    hn (h.rupert_of_facet023_forward_depth01 hh hs h012 h346 h356 hcoord h015 h01))
+  refine ⟨ha01, fun hb01 => ⟨fun q => le_of_not_gt (fun hdet =>
+      hn (isRupert_of_facet023_cross346_at_depth01_tie N q hf ha01 hb01 hdet)),
       fun q => le_of_not_gt (fun hq =>
         hn (isRupert_of_facet023_rim0143_cross346_strict_row N q hf hb01 hq)),
       fun hOB ht hcone => lt_of_not_ge (fun h34 =>
