@@ -2302,4 +2302,35 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_of_depth_length
 
 #print axioms Chamber29Remaining.rupert_of_facet023_forward_of_depth_length
 
+/-- At the crossing, a weak 34 order suffices in the obtuse corner
+cone above the wall. The 14 row supplies the strict comparison
+even at a 34 tie, independently of the 30 threshold. -/
+theorem Chamber29Remaining.rupert_of_facet023_forward_cross_depth34
+    {x : Fin 7 → ℝ³} {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (hs : N.s < 1)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (hOB : H29K1.OB6 x) (ht : 1 < N.t)
+    (hcone : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+      0 ≤ N.t*(P*(N.h2-1)-D*(N.h0-1)) ∧
+        0 ≤ D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1)))
+    (h01 : ⟪x 0-x 1,facet023Cross346 N⟫ < 0)
+    (h34 : ⟪x 3-x 4,facet023Cross346 N⟫ ≤ 0) :
+    IsRupert (Finset.univ.image x) := by
+  have hw : facet023Cross346 N ≠ 0 := by
+    intro he
+    rw [he,inner_zero_right] at h01
+    exact (lt_irrefl _ h01)
+  obtain ⟨hf1,hf5,hf8⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
+  obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
+  exact isRupert_of_facet023_rim0143_cross346_strict_row N 2
+    (facet023_cross346_endpoint_facings N hp5 hp7 hf1 hf5 hf8) h01
+    (facet023Cross346_depth14_of_nonpositive34 N hOB ht hw hcone h34)
+
+#print axioms Chamber29Remaining.rupert_of_facet023_forward_cross_depth34
+
 end Minimality.H29
