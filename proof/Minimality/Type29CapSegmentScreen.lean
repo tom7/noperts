@@ -1024,8 +1024,7 @@ private theorem facet023_cross346_endpoint_facings_aux {x : Fin 7 → ℝ³} (N 
     (∀ i, i ≠ 2 → 0 ≤ face (x 2-x 3) i ∧ 0 ≤ face (facet023Cross346 N) i ∧
       (0 < face (x 2-x 3) i ∨ 0 < face (facet023Cross346 N) i)) ∧
     (⟪(s0x_fac29 N.facets).N 5,facet023Cross346 N⟫ < 0 →
-      ⟪(s0x_fac29 N.facets).N 8,facet023Cross346 N⟫ < 0 →
-      ∀ i, i ≠ 2 → i ≠ 7 → 0 < face (facet023Cross346 N) i) := by
+      ∀ i, i ≠ 2 → i ≠ 7 → i ≠ 8 → 0 < face (facet023Cross346 N) i) := by
   let F := s0x_fac29 N.facets
   let u := x 2-x 3
   let v := x 2-x 0
@@ -1109,7 +1108,7 @@ private theorem facet023_cross346_endpoint_facings_aux {x : Fin 7 → ℝ³} (N 
     · change 0 ≤ -1*d 8 u ∧ 0 ≤ -1*d 8 w ∧ (0 < -1*d 8 u ∨ 0 < -1*d 8 w)
       simp only [neg_one_mul, neg_nonneg, neg_pos]
       exact ⟨hn8.le, h8, Or.inl hn8⟩
-  · intro hs5 hs8 i hi2 hi7
+  · intro hs5 i hi2 hi7 hi8
     fin_cases i
     · change 0 < 1*d 0 w
       simpa only [one_mul] using hp0'
@@ -1125,8 +1124,7 @@ private theorem facet023_cross346_endpoint_facings_aux {x : Fin 7 → ℝ³} (N 
     · change 0 < 1*d 6 w
       simpa only [one_mul] using hp6'
     · exact (hi7 rfl).elim
-    · change 0 < -1*d 8 w
-      simpa only [neg_one_mul,neg_pos] using hs8
+    · exact (hi8 rfl).elim
 
 theorem facet023_cross346_endpoint_facings {x : Fin 7 → ℝ³} (N : NF29 x)
     (h5 : 0 < ⟪(s0x_fac29 N.facets).N 5,x 2-x 0⟫)
@@ -2537,10 +2535,11 @@ theorem ForwardArcResidual29.wall_orthogonal {x : Fin 7 → ℝ³} {N : NF29 x}
 /-- At the right-angle wall, a tilt toward the 346-forward side
 also makes 14 strict. Adding edge 36 to the tilt turns 023 forward
 without changing either of those comparisons. -/
-theorem facet023_wall_adjacent_tilt {x : Fin 7 → ℝ³} (N : NF29 x)
+private theorem facet023_wall_adjacent_tilt_tangent8 {x : Fin 7 → ℝ³} (N : NF29 x)
     (ht : N.t = 1) (ho : ⟪x 3-x 6,x 5-x 6⟫ = 0) :
     let F := s0x_fac29 N.facets
     ∃ d : ℝ³, 0 < ⟪F.N 2,d⟫ ∧ 0 < ⟪F.N 7,d⟫ ∧ ⟪x 1-x 4,d⟫ < 0 ∧
+      ⟪F.N 8,d⟫ = 0 ∧
       (⟪x 4-x 6,x 5-x 6⟫ = 0 → ⟪x 4-x 6,x 3-x 6⟫ < 0 →
         ⟪x 4-x 6,d⟫ < 0) := by
   let F := s0x_fac29 N.facets
@@ -2570,7 +2569,7 @@ theorem facet023_wall_adjacent_tilt {x : Fin 7 → ℝ³} (N : NF29 x)
       (sub_ne_zero.mpr (N.inj.ne (by decide)))
     simp only [d,inner_sub_right,real_inner_smul_right,hq,mul_zero,zero_sub]
     exact neg_neg_of_pos hp
-  refine ⟨d,?_,?_,?_,?_⟩
+  refine ⟨d,?_,?_,?_,?_,?_⟩
   · change 0 < ⟪F.N 2,d⟫
     simp only [d,inner_sub_right,real_inner_smul_right,hk]
     dsimp only [num]
@@ -2580,11 +2579,60 @@ theorem facet023_wall_adjacent_tilt {x : Fin 7 → ℝ³} (N : NF29 x)
     exact neg_pos.mpr hq7
   · exact lt_of_not_ge (fun hn => hqd.not_ge (hr ▸ mul_nonneg
       (by linarith only [N.hs]) hn))
+  · have hu8 : ⟪F.N 8,u⟫ = 0 := by
+      change ⟪F.N 8,x 3-x 6⟫ = 0
+      rw [F.inner_sub,F.zero 8 3 (by decide),F.zero 8 6 (by decide),sub_self]
+    have hq8 : ⟪F.N 8,q⟫ = 0 := by
+      change ⟪F.N 8,x 5-x 6⟫ = 0
+      rw [F.inner_sub,F.zero 8 5 (by decide),F.zero 8 6 (by decide),sub_self]
+    change ⟪F.N 8,d⟫ = 0
+    simp only [d,inner_sub_right,real_inner_smul_right,hu8,hq8,mul_zero,sub_self]
   · intro hvq hvu
     change ⟪x 4-x 6,q⟫ = 0 at hvq
     change ⟪x 4-x 6,u⟫ < 0 at hvu
     simp only [d,inner_sub_right,real_inner_smul_right,hvq,sub_zero]
     exact mul_neg_of_pos_of_neg hkp hvu
+
+open Filter Topology in
+/-- A further tilt toward 46 opens facet 356 whenever its facing ties,
+while retaining all strict comparisons of the original tilt. -/
+theorem facet023_wall_adjacent_tilt {x : Fin 7 → ℝ³} (N : NF29 x)
+    (ht : N.t = 1) (ho : ⟪x 3-x 6,x 5-x 6⟫ = 0) :
+    let F := s0x_fac29 N.facets
+    ∃ d : ℝ³, 0 < ⟪F.N 2,d⟫ ∧ 0 < ⟪F.N 7,d⟫ ∧ ⟪x 1-x 4,d⟫ < 0 ∧
+      ⟪F.N 8,d⟫ < 0 ∧
+      (⟪x 4-x 6,x 5-x 6⟫ = 0 → ⟪x 4-x 6,x 3-x 6⟫ < 0 →
+        ⟪x 4-x 6,d⟫ < 0) := by
+  let F := s0x_fac29 N.facets
+  let v := x 4-x 6
+  obtain ⟨d,hd2,hd7,hd14,hd8,hd46⟩ := facet023_wall_adjacent_tilt_tangent8 N ht ho
+  let ray (e : ℝ) := d+e • v
+  have ev (y : ℝ³) (hp : 0 < ⟪y,d⟫ ∨ (⟪y,d⟫ = 0 ∧ 0 < ⟪y,v⟫)) :
+      ∀ᶠ e in 𝓝[>] (0 : ℝ), 0 < ⟪y,ray e⟫ := by
+    simpa only [ray,inner_add_right,real_inner_smul_right] using eventually_pos_affine hp
+  have hv8 : ⟪F.N 8,v⟫ < 0 := by
+    change ⟪F.N 8,x 4-x 6⟫ < 0
+    rw [F.inner_sub,F.zero 8 6 (by decide),sub_zero]
+    exact F.neg 8 4 (by decide)
+  have h8 := ev (-F.N 8) (Or.inr ⟨by simpa only [inner_neg_left,neg_eq_zero] using hd8,
+    by simpa only [inner_neg_left,neg_pos] using hv8⟩)
+  have h14 := ev (-(x 1-x 4)) (Or.inl (by simpa only [inner_neg_left,neg_pos] using hd14))
+  have h46 : ∀ᶠ e in 𝓝[>] (0 : ℝ), ⟪v,x 5-x 6⟫ = 0 →
+      ⟪v,x 3-x 6⟫ < 0 → ⟪v,ray e⟫ < 0 := by
+    by_cases hcond : ⟪v,x 5-x 6⟫ = 0 ∧ ⟪v,x 3-x 6⟫ < 0
+    · filter_upwards [ev (-v) (Or.inl
+        (by simpa only [inner_neg_left,neg_pos] using hd46 hcond.1 hcond.2))] with e he _ _
+      simpa only [inner_neg_left,neg_pos] using he
+    · exact Eventually.of_forall fun _ h₁ h₂ => (hcond ⟨h₁,h₂⟩).elim
+  have hfinal : ∀ᶠ e in 𝓝[>] (0 : ℝ), 0 < ⟪F.N 2,ray e⟫ ∧ 0 < ⟪F.N 7,ray e⟫ ∧
+      ⟪x 1-x 4,ray e⟫ < 0 ∧ ⟪F.N 8,ray e⟫ < 0 ∧
+      (⟪v,x 5-x 6⟫ = 0 → ⟪v,x 3-x 6⟫ < 0 → ⟪v,ray e⟫ < 0) := by
+    filter_upwards [ev (F.N 2) (Or.inl hd2),ev (F.N 7) (Or.inl hd7),h14,h8,h46]
+      with e he2 he7 he14 he8 he46
+    exact ⟨he2,he7,by simpa only [inner_neg_left,neg_pos] using he14,
+      by simpa only [inner_neg_left,neg_pos] using he8,he46⟩
+  obtain ⟨e,he⟩ := hfinal.exists
+  exact ⟨ray e,he⟩
 
 #print axioms facet023_wall_adjacent_tilt
 
@@ -2612,9 +2660,10 @@ successive depths 0, 1, 4, 6 are enough, regardless of depth 3. -/
 theorem isRupert_of_facet023_wall_adjacent {x : Fin 7 → ℝ³} (N : NF29 x)
     (ht : N.t = 1) (ho : ⟪x 3-x 6,x 5-x 6⟫ = 0)
     (hf : let F := s0x_fac29 N.facets
-      ∀ i, i ≠ 2 → i ≠ 7 →
+      ∀ i, i ≠ 2 → i ≠ 7 → i ≠ 8 →
         0 < if facet023Rim0143Pattern i then ⟪F.N i,facet023Cross346 N⟫
           else -⟪F.N i,facet023Cross346 N⟫)
+    (hf8 : ⟪(s0x_fac29 N.facets).N 8,facet023Cross346 N⟫ ≤ 0)
     (h01 : ⟪x 0-x 1,facet023Cross346 N⟫ < 0)
     (h14 : ⟪x 1-x 4,facet023Cross346 N⟫ ≤ 0)
     (h46 : ⟪x 4-x 6,facet023Cross346 N⟫ < 0 ∨
@@ -2623,7 +2672,7 @@ theorem isRupert_of_facet023_wall_adjacent {x : Fin 7 → ℝ³} (N : NF29 x)
     IsRupert (Finset.univ.image x) := by
   let F := s0x_fac29 N.facets
   let w := facet023Cross346 N
-  obtain ⟨d,hd2,hd7,hd14,hd46⟩ := facet023_wall_adjacent_tilt N ht ho
+  obtain ⟨d,hd2,hd7,hd14,hd8,hd46⟩ := facet023_wall_adjacent_tilt N ht ho
   let ray (e : ℝ) := w+e • d
   let U : Finset (Fin 9) := {0,2,4,6,7}
   let Dn : Finset (Fin 9) := {1,3,5,8}
@@ -2638,8 +2687,13 @@ theorem isRupert_of_facet023_wall_adjacent {x : Fin 7 → ℝ³} (N : NF29 x)
       by_cases hi7 : i = 7
       · subst i
         exact Or.inr ⟨(facet023Cross346_faces N).2,hd7⟩
+      by_cases hi8 : i = 8
+      · subst i
+        change 0 < ⟪-F.N 8,w⟫ ∨ (⟪-F.N 8,w⟫ = 0 ∧ 0 < ⟪-F.N 8,d⟫)
+        simp only [inner_neg_left,neg_pos,neg_eq_zero]
+        exact hf8.lt_or_eq.imp id (fun he => ⟨he,hd8⟩)
       left
-      have h := hf i hi2 hi7
+      have h := hf i hi2 hi7 hi8
       fin_cases i <;> first | contradiction |
         simpa [face,U,F,w,facet023Rim0143Pattern,Matrix.cons_val,inner_neg_left] using h
     simpa only [ray,inner_add_right,real_inner_smul_right] using eventually_pos_affine hi
@@ -2678,9 +2732,10 @@ shape cannot have 6 strictly beyond vertex 4. -/
 def WallAdjacentResidual29 {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   N.t = 1 → ⟪x 3-x 6,x 5-x 6⟫ = 0 →
   (let F := s0x_fac29 N.facets
-   ∀ i, i ≠ 2 → i ≠ 7 →
+   ∀ i, i ≠ 2 → i ≠ 7 → i ≠ 8 →
      0 < if facet023Rim0143Pattern i then ⟪F.N i,facet023Cross346 N⟫
        else -⟪F.N i,facet023Cross346 N⟫) →
+  ⟪(s0x_fac29 N.facets).N 8,facet023Cross346 N⟫ ≤ 0 →
   ⟪x 0-x 1,facet023Cross346 N⟫ < 0 →
   ⟪x 1-x 4,facet023Cross346 N⟫ ≤ 0 →
   0 ≤ ⟪x 4-x 6,facet023Cross346 N⟫ ∧
@@ -2689,19 +2744,19 @@ def WallAdjacentResidual29 {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
 
 theorem wallAdjacentResidual29 {x : Fin 7 → ℝ³} (N : NF29 x)
     (hn : ¬ IsRupert (Finset.univ.image x)) : WallAdjacentResidual29 N := by
-  intro ht ho hf h01 h14
+  intro ht ho hf hf8 h01 h14
   have hle : 0 ≤ ⟪x 4-x 6,facet023Cross346 N⟫ :=
-    le_of_not_gt fun hp => hn (isRupert_of_facet023_wall_adjacent N ht ho hf h01 h14 (Or.inl hp))
+    le_of_not_gt fun hp => hn (isRupert_of_facet023_wall_adjacent N ht ho hf hf8 h01 h14 (Or.inl hp))
   refine ⟨hle,fun ho' hc => lt_of_le_of_ne hle ?_⟩
   intro he
-  exact hn (isRupert_of_facet023_wall_adjacent N ht ho hf h01 h14 (Or.inr ⟨he.symm,ho',hc⟩))
+  exact hn (isRupert_of_facet023_wall_adjacent N ht ho hf hf8 h01 h14 (Or.inr ⟨he.symm,ho',hc⟩))
 
 #print axioms wallAdjacentResidual29
 
-/-- In the positive-weight wall cone, incidence gives all seven
-non-tangent facings and the right angles give the 14 tie. The
-adjacent pentagon then forces the reverse 46 order. -/
-theorem WallAdjacentResidual29.reverse46_of_positive_weights
+/-- In the forward wall cone, incidence and the tilt give the
+adjacent pentagon facings. Zero weight on 46 is possible only
+when the 36–46 angle is also right. -/
+theorem WallAdjacentResidual29.reverse46_of_cone
     {x : Fin 7 → ℝ³} {N : NF29 x} (hWall : WallAdjacentResidual29 N)
     (hArc : ForwardArcResidual29 N) (h : Chamber29Remaining N)
     (hh : N.h2 < N.h0) (hs : N.s < 1)
@@ -2716,9 +2771,10 @@ theorem WallAdjacentResidual29.reverse46_of_positive_weights
     let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
     let T := N.t*(P*(N.h2-1)-D*(N.h0-1))
     let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
-    0 < T → 0 < L →
+    0 < T → 0 ≤ L →
     0 ≤ ⟪x 4-x 6,facet023Cross346 N⟫ ∧
-      (⟪x 4-x 6,x 3-x 6⟫ < 0 → 0 < ⟪x 4-x 6,facet023Cross346 N⟫) := by
+      (0 < L → ⟪x 4-x 6,x 3-x 6⟫ < 0 → 0 < ⟪x 4-x 6,facet023Cross346 N⟫) ∧
+      (L = 0 → ⟪x 4-x 6,x 3-x 6⟫ = 0) := by
   intro P D T L hT hL
   let F := s0x_fac29 N.facets
   let w := facet023Cross346 N
@@ -2738,21 +2794,24 @@ theorem WallAdjacentResidual29.reverse46_of_positive_weights
     have hn := hr.trans_lt (mul_neg_of_pos_of_neg (sq_pos_of_ne_zero N.hD)
       (mul_neg_of_pos_of_neg hT (off 5 3 (by decide) (by decide))))
     exact lt_of_not_ge fun hp => hn.not_ge (mul_nonneg N.ht.le hp)
-  have hf8 : ⟪F.N 8,w⟫ < 0 := by
+  have hf8 : ⟪F.N 8,w⟫ ≤ 0 := by
     have hr := rep (F.N 8)
     rw [on 8 3 (by decide) (by decide),mul_zero,zero_add] at hr
-    have hn := hr.trans_lt (mul_neg_of_pos_of_neg (sq_pos_of_ne_zero N.hD)
-      (mul_neg_of_pos_of_neg hL (off 8 4 (by decide) (by decide))))
-    exact lt_of_not_ge fun hp => hn.not_ge (mul_nonneg N.ht.le hp)
+    have hn := hr.trans_le (mul_nonpos_of_nonneg_of_nonpos (sq_nonneg N.D)
+      (mul_nonpos_of_nonneg_of_nonpos hL (off 8 4 (by decide) (by decide)).le))
+    exact le_of_not_gt fun hp => hn.not_gt (mul_pos N.ht hp)
   obtain ⟨hf1,_,_⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
   obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
-  have hf := (facet023_cross346_endpoint_facings_aux N hp5 hp7 hf1 hf5.le hf8.le).2 hf5 hf8
-  obtain ⟨ho3,ho4⟩ := hArc.wall_orthogonal hh hs h012 h346 h356 hcoord h015 h01 hOB ht hT.le hL.le
+  have hf := (facet023_cross346_endpoint_facings_aux N hp5 hp7 hf1 hf5.le hf8).2 hf5
+  obtain ⟨ho3,ho4⟩ := hArc.wall_orthogonal hh hs h012 h346 h356 hcoord h015 h01 hOB ht hT.le hL
   have ho3 := ho3 hT
-  have ho4 := ho4 hL
+  have hzero : L * ⟪x 4-x 6,x 5-x 6⟫ = 0 := by
+    rcases hL.eq_or_lt with hz | hp
+    · rw [← hz,zero_mul]
+    · rw [ho4 hp,mul_zero]
   have hr := rep (x 5-x 6)
   rw [← real_inner_comm (x 5-x 6) (x 3-x 6), ← real_inner_comm (x 5-x 6) (x 4-x 6),
-    ho3,ho4] at hr
+    ho3,hzero] at hr
   simp only [ht,mul_zero,zero_add,one_mul] at hr
   have hvec : (N.s+N.t-1) • (x 1-x 4) =
       (1-N.t) • (x 4-x 6)+N.t • (x 5-x 6) := by nf29_vec N
@@ -2760,14 +2819,23 @@ theorem WallAdjacentResidual29.reverse46_of_positive_weights
   simp only [inner_add_left,real_inner_smul_left,ht,sub_self,zero_mul,zero_add,one_mul,hr] at hd
   have h14 : ⟪x 1-x 4,w⟫ ≤ 0 := le_of_eq
     ((mul_eq_zero.mp hd).resolve_left (by linarith only [N.hs]))
-  have hfac (i : Fin 9) (hi2 : i ≠ 2) (hi7 : i ≠ 7) :
+  have hfac (i : Fin 9) (hi2 : i ≠ 2) (hi7 : i ≠ 7) (hi8 : i ≠ 8) :
       0 < if facet023Rim0143Pattern i then ⟪F.N i,w⟫ else -⟪F.N i,w⟫ := by
-    have hi := hf i hi2 hi7
+    have hi := hf i hi2 hi7 hi8
     by_cases hp : facet023Rim0143Pattern i = true <;>
       simpa [hp,F,w] using hi
-  obtain ⟨hn,hstrict⟩ := hWall ht ho3 hfac h01 h14
-  exact ⟨hn,hstrict ho4⟩
+  obtain ⟨hn,hstrict⟩ := hWall ht ho3 hfac hf8 h01 h14
+  refine ⟨hn,fun hp => hstrict (ho4 hp),fun hz => ?_⟩
+  have hc : ⟪x 4-x 6,x 3-x 6⟫ ≤ 0 := by
+    rw [real_inner_comm]
+    exact hOB.1
+  apply le_antisymm hc
+  by_contra! hneg
+  have hrep := rep (x 4-x 6)
+  rw [hz,zero_mul,add_zero] at hrep
+  exact (hrep.trans_lt (mul_neg_of_pos_of_neg (sq_pos_of_ne_zero N.hD)
+    (mul_neg_of_pos_of_neg hT hneg))).not_ge (mul_nonneg N.ht.le hn)
 
-#print axioms WallAdjacentResidual29.reverse46_of_positive_weights
+#print axioms WallAdjacentResidual29.reverse46_of_cone
 
 end Minimality.H29
