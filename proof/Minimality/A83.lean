@@ -136,7 +136,6 @@ structure Ctx (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop 
   d : ⟪x 0, Tie236.Vv x⟫ = ⟪x 2, Tie236.Vv x⟫
   χ : WallEdges.chi x ≤ ⟪x 0 - x 2, x 0 - x 2⟫
   hV : 0 < ⟪F.N 3, x 6 - x 2⟫
-  ht : t < 1
 
 theorem DD_pos (F : S0xFac 9 s0x_S24 x) : 0 < DD x := WallEdges.D_pos F
 
@@ -871,12 +870,12 @@ theorem scD_vec (c : Ctx x F s t) :
         (α * (K4 x + 1 - L4 x)) • (x 6 - x 2) := by rw [c1, c2, c3]
     _ = _ := by module
 
-theorem scD_n6 (c : Ctx x F s t) : 0 < C5 x (ys F) := by
+theorem scD_n6 (c : Ctx x F s t) (ht : t < 1) : 0 < C5 x (ys F) := by
   have W := A54.wd_of A54.psiPos c.N
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have hy0 : 0 < ys F := lt_of_lt_of_le hp0 c.R.1
   obtain ⟨α, β, hα, hβ, hT⟩ := scD_vec c
-  obtain ⟨-, -, -, -, hM6, -⟩ := A82.wallM_facings c.N c.hV c.R.1 c.ht
+  obtain ⟨-, -, -, -, hM6, -⟩ := A82.wallM_facings c.N c.hV c.R.1 ht
   have hN6 : 0 < ⟪F.N 6, x 5 - x 0⟫ := by
     rw [F.inner_sub 6 5 0, F.zero 6 5 (by decide)]; linarith [F.neg 6 0 (by decide)]
   have hE6 : ⟪F.N 6, x 6 - x 2⟫ < 0 := by
@@ -896,12 +895,12 @@ theorem scD_n6 (c : Ctx x F s t) : 0 < C5 x (ys F) := by
       (-⟪F.N 6, x 6 - x 2⟫) * (ys F * (enR0 F (th x) * lam x + lam x / D5 x - th x)) := by ring
   linarith
 
-theorem scD_n8 (c : Ctx x F s t) (hs : s < 1) : 0 < C4 x (ys F) := by
+theorem scD_n8 (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) : 0 < C4 x (ys F) := by
   have W := A54.wd_of A54.psiPos c.N
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have hy0 : 0 < ys F := lt_of_lt_of_le hp0 c.R.1
   obtain ⟨α, β, hα, hβ, hT⟩ := scD_vec c
-  obtain ⟨-, -, -, -, -, hM8⟩ := A82.wallM_facings c.N c.hV c.R.1 c.ht
+  obtain ⟨-, -, -, -, -, hM8⟩ := A82.wallM_facings c.N c.hV c.R.1 ht
   have hCR := c.N.1
   have hs0 : 0 < s := hCR.2.2.2.2.1
   have ht0 : 0 < t := hCR.2.2.2.2.2.1
@@ -930,7 +929,7 @@ theorem scD_n8 (c : Ctx x F s t) (hs : s < 1) : 0 < C4 x (ys F) := by
       ⟪F.N 8, x 6 - x 2⟫ * (ys F * (enR0 F (th x) * (1 - lam x) - 1 + th x + ((1 - lam x) + enKa x) / D4 x)) := by ring
   linarith
 
-theorem scD_of (c : Ctx x F s t) (hs : s < 1) : ScD (sdOf x) := by
+theorem scD_of (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) : ScD (sdOf x) := by
   have W := A54.wd_of A54.psiPos c.N
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have hdl := dlt_zero c
@@ -938,10 +937,10 @@ theorem scD_of (c : Ctx x F s t) (hs : s < 1) : ScD (sdOf x) := by
   have hys : pp x ≤ ys F := c.R.1
   have hd0 : enD0 x = QQ x / (pp x * PP x) := by unfold enD0; rw [hdl]; simp
   have g5 := good_side (c := lam x) (e := e5 x) (Q' := QQ x - D5 x * dlt x) (S := D5 x * PP x - dlt x)
-    (q5_pos W) W.H.lamp hp0 hys (by have := scD_n6 c; unfold C5 at this; linarith)
+    (q5_pos W) W.H.lamp hp0 hys (by have := scD_n6 c ht; unfold C5 at this; linarith)
     (fun y hy hyp => (c.C.avoid y hy hyp (lt_of_lt_of_le hyp hys)).1)
   have g4 := good_side (c := 1 - lam x) (e := e4 x) (Q' := QQ x - D4 x * dlt x) (S := D4 x * PP x - dlt x)
-    (q4_pos W) (by linarith [W.H.lam1]) hp0 hys (by have := scD_n8 c hs; unfold C4 at this; linarith)
+    (q4_pos W) (by linarith [W.H.lam1]) hp0 hys (by have := scD_n8 c ht hs; unfold C4 at this; linarith)
     (fun y hy hyp => (c.C.avoid y hy hyp (lt_of_lt_of_le hyp hys)).2)
   rw [hdl] at g5 g4
   refine ⟨?_, ?_, ?_, ?_⟩
@@ -1375,14 +1374,14 @@ theorem st_gt (c : Ctx x F s t) : 1 < s + t := by
   linarith
 
 /-- the three depth gaps in raw form -/
-theorem raw_gaps (c : Ctx x F s t) (hs : s < 1) :
+theorem raw_gaps (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) :
     0 < ⟪x 5 - x 2, x 4 - x 0⟫ ∧ ⟪x 5 - x 2, x 4 - x 0⟫ < ⟪x 6 - x 2, x 4 - x 0⟫ ∧
       ⟪x 5 - x 2, x 4 - x 0⟫ < ⟪x 4 - x 2, x 4 - x 0⟫ := by
   have a := scA_of c
   have b := sc6_of c
   have g := sc8_of c
   have k := sc10_of c
-  have d := scD_of c hs
+  have d := scD_of c ht hs
   obtain ⟨c1, c2, c3⟩ := depth_gaps a b g k d
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
@@ -1398,8 +1397,8 @@ theorem raw_gaps (c : Ctx x F s t) (hs : s < 1) :
   exact ⟨mul_pos hc c1, mul_lt_mul_of_pos_left c2 hc, mul_lt_mul_of_pos_left c3 hc⟩
 
 /-- **the wall split at `V > U` with `s, t < 1`**: the five depth rows at `M` -/
-theorem wall_split_st' (c : Ctx x F s t) (hs1 : s < 1) : Gen.SplitAny F := by
-  obtain ⟨g1, g2, g3⟩ := raw_gaps c hs1
+theorem wall_split_st' (c : Ctx x F s t) (ht : t < 1) (hs1 : s < 1) : Gen.SplitAny F := by
+  obtain ⟨g1, g2, g3⟩ := raw_gaps c ht hs1
   have z21 := z21_pos c
   have z01 := z01_neg c
   have hst := st_gt c
@@ -1426,7 +1425,7 @@ theorem wall_split_st' (c : Ctx x F s t) (hs1 : s < 1) : Gen.SplitAny F := by
   have hp : A54.pp x ≤ A54.ys F := c.R.1
   have z3 : 0 < ⟪x 3 - x 5, x 4 - x 0⟫ := by
     rw [p3]; nlinarith [mul_pos hs hz4, mul_pos (sub_pos.2 hst) hN]
-  exact A82.wall_split_st c.N c.hV hp c.ht
+  exact A82.wall_split_st c.N c.hV hp ht
     (Or.inl (by rw [p1]; linarith)) (Or.inl g1) (Or.inl z3) (Or.inl hz4) (Or.inl (by rw [p6]; linarith))
 
 end Minimality.A83

@@ -38,7 +38,7 @@ theorem scalarsG (c : Ctx x F s t) :
   ⟨scA_of c, sc6_of c, sc8_of c, sc10_of c⟩
 
 /-- (11)-(13): `0 < D5 <= d0` from `Cover11.avoid` with `C5(p) > 0` (A83 `scD_n6`, uses `ht` only). -/
-theorem D5_le (c : Ctx x F s t) : 0 < (sdOf x).D5 ∧ (sdOf x).D5 ≤ (sdOf x).d0 := by
+theorem D5_le (c : Ctx x F s t) (ht : t < 1) : 0 < (sdOf x).D5 ∧ (sdOf x).D5 ≤ (sdOf x).d0 := by
   have W := A54.wd_of A54.psiPos c.N
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have hdl := dlt_zero c
@@ -46,7 +46,7 @@ theorem D5_le (c : Ctx x F s t) : 0 < (sdOf x).D5 ∧ (sdOf x).D5 ≤ (sdOf x).d
   have hys : pp x ≤ ys F := c.R.1
   have hd0 : enD0 x = QQ x / (pp x * PP x) := by unfold enD0; rw [hdl]; simp
   have g5 := good_side (c := WallEdges.lam x) (e := e5 x) (Q' := QQ x - D5 x * WallEdges.dlt x) (S := D5 x * PP x - WallEdges.dlt x)
-    (q5_pos W) W.H.lamp hp0 hys (by have := scD_n6 c; unfold C5 at this; linarith)
+    (q5_pos W) W.H.lamp hp0 hys (by have := scD_n6 c ht; unfold C5 at this; linarith)
     (fun y hy hyp => (c.C.avoid y hy hyp (lt_of_lt_of_le hyp hys)).1)
   rw [hdl] at g5
   refine ⟨?_, ?_⟩
@@ -302,7 +302,7 @@ theorem gaps14_scalar {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S)
 
 /-- (15) transition lemma 2b: `mθ - p R0 <= η (h/d0 - θ)` on a survivor (uses `¬ LexAny` and the open convex
 region argument in the plane `n2 = 0`) -- GEOMETRIC, the hard step. -/
-def Trans15 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), Ctx x F s t → 1 ≤ s →
+def Trans15 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), Ctx x F s t → t < 1 → 1 ≤ s →
     (sdOf x).Q ≤ (1 - (sdOf x).lam) * ((1 - (sdOf x).θ) - (1 - (sdOf x).lam)) →
     (sdOf x).m * (sdOf x).θ - (sdOf x).p * (sdOf x).R0 ≤
       (1 - (sdOf x).lam) * ((sdOf x).h / (sdOf x).d0 - (sdOf x).θ)
@@ -498,7 +498,7 @@ theorem Tdet36A (c : Ctx x F s t) :
   exact ⟨fun h => (mul_pos_iff_of_pos_right hdd2).1 h, fun h => mul_pos h hdd2⟩
 
 /-- the strict conditions at `T(L0)`; `hz6` (`z6 > 0`) is a hypothesis (from `trans15`). -/
-theorem T0_strict (c : Ctx x F s t) (hs1 : 1 ≤ s)
+theorem T0_strict (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s)
     (hG : (sdOf x).Q ≤ (1 - (sdOf x).lam) * ((1 - (sdOf x).θ) - (1 - (sdOf x).lam)))
     (hz6 : 0 < L0 (sdOf x) * (sdOf x).Q + (sdOf x).p * (sdOf x).R0 - (sdOf x).m * (sdOf x).θ) :
     0 < 1 - (sdOf x).p * L0 (sdOf x) ∧ 0 < L0 (sdOf x) ∧
@@ -510,7 +510,7 @@ theorem T0_strict (c : Ctx x F s t) (hs1 : 1 ≤ s)
     0 < ⟪x 3 - x 6, Tv x (L0 (sdOf x))⟫ ∧ 0 < ⟪x 6 - x 1, Tv x (L0 (sdOf x))⟫ := by
   obtain ⟨a1, a2, a3, a4⟩ := scalarsG c
   obtain ⟨hhη, hL0, hLu, hpL⟩ := L0_facts a1 a2 a4 hG
-  obtain ⟨hD5, hD5d⟩ := D5_le c
+  obtain ⟨hD5, hD5d⟩ := D5_le c ht
   have hLe := L0_eq a1
   have W := A54.wd_of A54.psiPos c.N
   have hD := DD_pos F
@@ -706,13 +706,13 @@ theorem z6_of_trans15 (c : Ctx x F s t)
   exact z6_alg a1 a2 a3 a4 hG (p_sigma_le_u c) h15
 
 /-- **the wall branch `1 <= s`** (uses `trans15`) -/
-theorem wall_s_ge (h15 : Trans15) (c : Ctx x F s t) (hs1 : 1 ≤ s) : Gen.SplitAny F := by
+theorem wall_s_ge (h15 : Trans15) (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s) : Gen.SplitAny F := by
   have a := scalarsG c
   by_cases hg : 0 < ⟪x 3 - x 2, x 3 - x 6⟫ ∨ A59.Guard x
   · exact j8_split' F c.N.1 c.N.2.1 c.N.2.2.1 (h02_wall c) (P4_le c) (J8_neg c hs1) hg
   · have hG := G11_of c hg
-    have hz6 := z6_of_trans15 c hG (h15 x F s t c hs1 hG)
-    obtain ⟨hxs, hL, n2, n3, n4, n6, n8, g53, g36, z2, z5, z3, z1⟩ := T0_strict c hs1 hG hz6
+    have hz6 := z6_of_trans15 c hG (h15 x F s t c ht hs1 hG)
+    obtain ⟨hxs, hL, n2, n3, n4, n6, n8, g53, g36, z2, z5, z3, z1⟩ := T0_strict c ht hs1 hG hz6
     have hy : 0 < 1 + (sdOf x).m * L0 (sdOf x) := by
       have := a.1.hm; positivity
     have hf : 0 < (sdOf x).h * L0 (sdOf x) := by
@@ -741,7 +741,7 @@ theorem resRefl3_of (h4 : ResRefl4) (h15 : Trans15) : A87.ResRefl3 := by
   · by_cases ht : t < 1
     · rcases hor with h | h | h
       · linarith
-      · exact A48b.noSplit_of_dom F hN.1 (wall_s_ge h15 ⟨hN, hC, h12, hd, hχ, hV, ht⟩ h)
+      · exact A48b.noSplit_of_dom F hN.1 (wall_s_ge h15 ⟨hN, hC, h12, hd, hχ, hV⟩ ht h)
       · linarith
     · exact h4 x F s t hN hC h12 hS hd hχ (Or.inr (not_lt.1 ht))
   · exact h4 x F s t hN hC h12 hS hd hχ (Or.inl (not_lt.1 hV))
