@@ -1,6 +1,7 @@
 module
 
 public import Minimality.A100
+public import Minimality.A20OrbitMirror
 
 @[expose] public section
 
@@ -68,11 +69,13 @@ def SysII (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- The leaf hypotheses Astra uses on the `W > 0` branch (A124 1b), stated in one frame so that they
 transport to the `pi24` frame (`pw_mirror`).  `J6 >= 0` is `j6`; `¬OrientA` is automatic for `W > 0`
-(its guard is `-W > 0`, A128 1e) and `Residue236` is not used. -/
+(its guard is `-W > 0`, A128 1e); `Residue236 F` is kept (`res`; Astra's end rows and crossings use it) and
+transports to the mirror by `A20Mirror.residue236_iff_pi24`. -/
 structure PW (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop where
   cr : CoreRestDomain x F s t
   q1 : Yf x 3 1 ≤ 1
   r1 : Yf x 3 2 ≤ 1
+  res : U36g.Residue236 F
   p4 : Res236K.P4 x ≤ 0
   p5 : Res236K.P5 x ≤ 0
   j8 : 0 ≤ A59.J8 F
@@ -196,18 +199,18 @@ theorem j6_sym_of_j8 (F : S0xFac 9 s0x_S24 x) (h : 0 ≤ A59.J8 F) :
 
 theorem pw_of_leaf {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A100.LeafHyp x F s t) (hW : 0 < WW x) :
     PW x F s t := by
-  obtain ⟨hCR, hq, hr, -, hP4, hP5, hJ, hJ', hs1, ht1, -, hB, hm, hp, hτ⟩ := h
-  exact ⟨hCR, hq, hr, hP4, hP5, hJ, A95.j6_of_j8mirror F hJ', hs1, ht1, hB, hm, hp, hτ, hW⟩
+  obtain ⟨hCR, hq, hr, hRes, hP4, hP5, hJ, hJ', hs1, ht1, -, hB, hm, hp, hτ⟩ := h
+  exact ⟨hCR, hq, hr, hRes, hP4, hP5, hJ, A95.j6_of_j8mirror F hJ', hs1, ht1, hB, hm, hp, hτ, hW⟩
 
 theorem pw_mirror {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A100.LeafHyp x F s t)
     (hW : 0 < WW (x ∘ Sym.pi24)) : PW (x ∘ Sym.pi24) (Sym.sym24 F) t s := by
-  obtain ⟨hCR, hq, hr, -, hP4, hP5, hJ, hJ', hs1, ht1, hA, -, hm, hp, hτ⟩ := h
+  obtain ⟨hCR, hq, hr, hRes, hP4, hP5, hJ, hJ', hs1, ht1, hA, -, hm, hp, hτ⟩ := h
   have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
   obtain ⟨-, y31, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
   have o3 : oblX0 (x ∘ Sym.pi24) 3 = oblX0 x 3 := by rw [Sym.oblX0_comp_pi24, Sym.pi24_3]
   have o4 : oblX0 (x ∘ Sym.pi24) 4 = oblX0 x 5 := by rw [Sym.oblX0_comp_pi24, Sym.pi24_4]
   have o5 : oblX0 (x ∘ Sym.pi24) 5 = oblX0 x 4 := by rw [Sym.oblX0_comp_pi24, Sym.pi24_5]
-  refine ⟨hCR', by rw [y31]; exact hr, by rw [y32]; exact hq, ?_, ?_, hJ', j6_sym_of_j8 F hJ, ht1, hs1,
+  refine ⟨hCR', by rw [y31]; exact hr, by rw [y32]; exact hq, (A20Mirror.residue236_iff_pi24 F).2 hRes, ?_, ?_, hJ', j6_sym_of_j8 F hJ, ht1, hs1,
     fun hO => hA (orientA_of_mirror hO), by rw [o3, o4, o5, max_comm]; exact hm, by rw [o3]; exact hp,
     by rw [tau_pi24]; exact hτ, hW⟩
   · show Res236K.P4 (x ∘ Sym.pi24) ≤ 0
