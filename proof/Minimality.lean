@@ -911,6 +911,28 @@ private theorem type29_remaining_false {x : Fin 7 → ℝ³} {N : Minimality.NF2
     (hWall : Minimality.H29.WallAdjacentResidual29 N) : False := by
   sorry
 
+/-- **Type 24 is closed** (12-18): no 7-point Nopert realizes the faces of type 24 (general and special
+positions).  SAT + region lemmas leave `Minimality.T24.Hole24` (`T24.type24_rupert_or_hole`), which
+`OpenFiftySeven.not_hole24_of_open57` closes from `type24_open`; its last leaf is leaf b
+(`LeafB.Final.leafBRestP1T_proof'`).  Separate from the skeleton so that its axioms can be checked
+(`Tests/Axioms.lean`). -/
+theorem not_type24_closed {x : Fin 7 → ℝ³} (hx : Function.Injective x)
+    (hN : IsNopert (Finset.univ.image x))
+    (hR : Minimality.RealizesFaces x (Minimality.sevenTypeFaces 23)) : False := by
+  obtain ⟨fA, hfA⟩ := hR {0, 1, 2} (by decide)
+  obtain ⟨fB, hfB⟩ := hR {0, 1, 6} (by decide)
+  obtain ⟨fC, hfC⟩ := hR {1, 2, 6} (by decide)
+  obtain ⟨fD, hfD⟩ := hR {2, 3, 6} (by decide)
+  obtain ⟨fE, hfE⟩ := hR {0, 4, 6} (by decide)
+  obtain ⟨fF, hfF⟩ := hR {0, 2, 5} (by decide)
+  obtain ⟨fG, hfG⟩ := hR {0, 3, 4, 5} (by decide)
+  obtain ⟨fH, hfH⟩ := hR {2, 3, 5} (by decide)
+  obtain ⟨fI, hfI⟩ := hR {3, 4, 6} (by decide)
+  rcases Minimality.T24.type24_rupert_or_hole hN.interior_nonempty fA fB fC fD fE fF fG fH fI hfA hfB hfC hfD hfE
+      hfF hfG hfH hfI with hRup | ⟨_, hHole⟩
+  · exact hN.2 hRup
+  · exact Minimality.OpenFiftySeven.not_hole24_of_open57 type24_open hN hHole
+
 /-- **Type 08 is closed**: no 7-point Nopert realizes the faces of type 08 (general and special positions).
 Separate from the skeleton so that its axioms can be checked (`Tests/Axioms.lean`). -/
 theorem not_type08_closed {x : Fin 7 → ℝ³} (hx : Function.Injective x)
@@ -1342,30 +1364,8 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
       (fun _ => (Minimality.triGenPar_or_farP_idx hx hgen {0, 3, 4, 5} {1, 2, 5} 5
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
-  · -- type 24: `Minimality.T24.type24_rupert_or_hole` combines `rupert_or_resid24_noFacetCell_noNC_noAdj_noFace`
-    -- (SAT + no facet cell, Root T0, Lemma NC, Adjacency, Lemma E2), `isRupert_type24_outside_Cbar'` (closes outside
-    -- `C̄`), and `Q45.isRupert_q45_half` (closes `Q45-Half` off `Q45Special`), leaving `Minimality.T24.Hole24`:
-    -- `HoleLeaf` (inside `C̄`, no facet cell, face-chord view, lex cell, split cell, Edge-Plane view (`Gen.EdgePlaneAny`,
-    -- Edge-Plane Lemma), and the box-lemma exclusion
-    -- `¬ BoxApplies`, which covers the plate rule and every glob rule; `isRupert_of_boxApplies`, BoxLemma.lean),
-    -- the four proved-lemma flags `Hole24Lemmas`, `Resid24`, and the region tag `Region24` (`Q45Special'` or the twelve
-    -- `R1` pieces).  The hole is closed from `type24_open` (open statement v57, five named pieces; the only type-24 `sorry`).
-    obtain ⟨fA, hfA⟩ := hR {0, 1, 2} (by decide)
-    obtain ⟨fB, hfB⟩ := hR {0, 1, 6} (by decide)
-    obtain ⟨fC, hfC⟩ := hR {1, 2, 6} (by decide)
-    obtain ⟨fD, hfD⟩ := hR {2, 3, 6} (by decide)
-    obtain ⟨fE, hfE⟩ := hR {0, 4, 6} (by decide)
-    obtain ⟨fF, hfF⟩ := hR {0, 2, 5} (by decide)
-    obtain ⟨fG, hfG⟩ := hR {0, 3, 4, 5} (by decide)
-    obtain ⟨fH, hfH⟩ := hR {2, 3, 5} (by decide)
-    obtain ⟨fI, hfI⟩ := hR {3, 4, 6} (by decide)
-    rcases Minimality.T24.type24_rupert_or_hole hN.interior_nonempty fA fB fC fD fE fF fG fH fI hfA hfB hfC hfD hfE hfF hfG hfH hfI with
-      hRup | ⟨_, hHole⟩
-    · exact hnR hRup
-    · exact byGen1
-        (fun (hHole' : Minimality.T24.Hole24 _ _) => byThm5Faces hx hN _ h3
-          (fun _ => Minimality.OpenFiftySeven.not_hole24_of_open57 type24_open hN hHole'))
-        (fun hnot => hnot hHole)
+  · -- type 24: closed, no `sorry` (`not_type24_closed`, 12-18)
+    exact not_type24_closed hx hN hR
   · -- type 25: `not_type25_of_isNopert`; its general position (3 hypotheses) holds always: the
     -- edge view `13` has two triangles (`edgePar_or_farP_idx`), the vertex views a triangle
     -- (`triGenPar_or_farP_idx`): closed, no special position is left
