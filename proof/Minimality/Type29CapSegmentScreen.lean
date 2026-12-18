@@ -2377,7 +2377,8 @@ theorem isRupert_of_facet023_cross346_at_depth01_tie
 /-- In the forward affine sector, a surviving shape must start with
 reversed 01 depth. If the 01 threshold is reached, all three
 opposite rows must be nonnegative at both the 01 tie and the
-crossing. The obtuse corner also rules out a 34 tie at the crossing. -/
+crossing. Above the wall in the obtuse corner cone, the 34 order
+is strict and the weighted 36 length dominates 46. -/
 def ForwardArcResidual29 {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   N.h2 < N.h0 → N.s < 1 → (1-N.s)*N.P5 < N.t*N.P4 →
   0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0) →
@@ -2394,7 +2395,12 @@ def ForwardArcResidual29 {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
          let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
          0 ≤ N.t*(P*(N.h2-1)-D*(N.h0-1)) ∧
            0 ≤ D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))) →
-        0 < ⟪x 3-x 4,facet023Cross346 N⟫))
+        (let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+         let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+         let T := N.t*(P*(N.h2-1)-D*(N.h0-1))
+         let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
+         0 < ⟪x 3-x 4,facet023Cross346 N⟫ ∧
+           L^2*⟪x 4-x 6,x 4-x 6⟫ < T^2*⟪x 3-x 6,x 3-x 6⟫)))
 
 theorem Chamber29Remaining.forwardArcResidual29 {x : Fin 7 → ℝ³} {N : NF29 x}
     (h : Chamber29Remaining N) (hn : ¬ IsRupert (Finset.univ.image x)) :
@@ -2409,9 +2415,18 @@ theorem Chamber29Remaining.forwardArcResidual29 {x : Fin 7 → ℝ³} {N : NF29 
       hn (isRupert_of_facet023_cross346_at_depth01_tie N q hf ha01 hb01 hdet)),
       fun q => le_of_not_gt (fun hq =>
         hn (isRupert_of_facet023_rim0143_cross346_strict_row N q hf hb01 hq)),
-      fun hOB ht hcone => lt_of_not_ge (fun h34 =>
-        hn (h.rupert_of_facet023_forward_cross_depth34 hh hs h012 h346 h356 hcoord h015
-          hOB ht hcone hb01 h34))⟩⟩
+      ?_⟩⟩
+  intro hOB ht hcone
+  refine ⟨lt_of_not_ge (fun h34 =>
+    hn (h.rupert_of_facet023_forward_cross_depth34 hh hs h012 h346 h356 hcoord h015
+      hOB ht hcone hb01 h34)), lt_of_not_ge (fun hlen => ?_)⟩
+  have hw : facet023Cross346 N ≠ 0 := by
+    intro he
+    rw [he,inner_zero_right] at hb01
+    exact (lt_irrefl _ hb01)
+  have h46 := facet023Cross346_depth46_of_weighted_length N hw ⟨hcone.2,hlen⟩
+  exact hn (isRupert_of_facet023_rim0143_cross346_strict_row N 2 hf hb01
+    (facet023Cross346_depth14_of_corner N hOB ht hcone h46))
 
 #print axioms Chamber29Remaining.forwardArcResidual29
 
