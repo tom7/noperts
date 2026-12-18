@@ -2374,6 +2374,49 @@ theorem isRupert_of_facet023_cross346_at_depth01_tie
     · exact hb0.not_ge hk
     · exact hn ⟨hj,hk⟩
 
+/-- On the wall the 46 contribution to depth 14 vanishes.
+If 14 fails in the obtuse cone, every positive corner weight
+must multiply a right-angle coupling with edge 56. -/
+theorem facet023Cross346_wall_orthogonal_of_depth14 {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hOB : H29K1.OB6 x) (ht : N.t = 1)
+    (h14 : 0 ≤ ⟪x 1-x 4,facet023Cross346 N⟫) :
+    let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+    let T := N.t*(P*(N.h2-1)-D*(N.h0-1))
+    let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
+    0 ≤ T → 0 ≤ L →
+      (0 < T → ⟪x 3-x 6,x 5-x 6⟫ = 0) ∧
+      (0 < L → ⟪x 4-x 6,x 5-x 6⟫ = 0) := by
+  let w := facet023Cross346 N
+  have hvec : (N.s+N.t-1) • (x 1-x 4) =
+      (1-N.t) • (x 4-x 6)+N.t • (x 5-x 6) := by nf29_vec N
+  have hr := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec
+  simp only [inner_add_left,real_inner_smul_left,ht,sub_self,zero_mul,
+    zero_add,one_mul] at hr
+  have hy : 0 ≤ ⟪x 5-x 6,w⟫ := by
+    rw [← hr]
+    exact mul_nonneg (by linarith only [N.hs]) h14
+  have he := facet023Cross346_corner_inner_eq N (x 5-x 6)
+  dsimp only at he ⊢
+  rw [← real_inner_comm (x 5-x 6) (x 3-x 6),
+    ← real_inner_comm (x 5-x 6) (x 4-x 6)] at he
+  intro hT hL
+  have hp := mul_nonneg N.ht.le hy
+  change 0 ≤ N.t*⟪x 5-x 6,facet023Cross346 N⟫ at hp
+  rw [he] at hp
+  have hsum := nonneg_of_mul_nonneg_right hp (sq_pos_of_ne_zero N.hD)
+  have h3 := mul_nonpos_of_nonneg_of_nonpos hT hOB.2.1
+  have h4 := mul_nonpos_of_nonneg_of_nonpos hL hOB.2.2
+  constructor
+  · intro hT'
+    apply le_antisymm hOB.2.1
+    by_contra! hn
+    linarith only [mul_neg_of_pos_of_neg hT' hn,h4,hsum]
+  · intro hL'
+    apply le_antisymm hOB.2.2
+    by_contra! hn
+    linarith only [mul_neg_of_pos_of_neg hL' hn,h3,hsum]
+
 /-- In the forward affine sector, a surviving shape must start with
 reversed 01 depth. If the 01 threshold is reached, all three
 opposite rows must be nonnegative at both the 01 tie and the
@@ -2429,5 +2472,29 @@ theorem Chamber29Remaining.forwardArcResidual29 {x : Fin 7 → ℝ³} {N : NF29 
     (facet023Cross346_depth14_of_corner N hOB ht hcone h46))
 
 #print axioms Chamber29Remaining.forwardArcResidual29
+
+/-- The forward wall residue inherits the right-angle restrictions
+directly from failure of the 14 row. -/
+theorem ForwardArcResidual29.wall_orthogonal {x : Fin 7 → ℝ³} {N : NF29 x}
+    (h : ForwardArcResidual29 N)
+    (hh : N.h2 < N.h0) (hs : N.s < 1)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (h01 : ⟪x 0-x 1,facet023Cross346 N⟫ < 0)
+    (hOB : H29K1.OB6 x) (ht : N.t = 1) :
+    let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+    let T := N.t*(P*(N.h2-1)-D*(N.h0-1))
+    let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
+    0 ≤ T → 0 ≤ L →
+      (0 < T → ⟪x 3-x 6,x 5-x 6⟫ = 0) ∧
+      (0 < L → ⟪x 4-x 6,x 5-x 6⟫ = 0) :=
+  facet023Cross346_wall_orthogonal_of_depth14 N hOB ht
+    (((h hh hs h012 h346 h356 hcoord h015).2 h01).2.1 2)
+
+#print axioms ForwardArcResidual29.wall_orthogonal
 
 end Minimality.H29
