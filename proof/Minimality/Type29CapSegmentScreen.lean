@@ -2019,4 +2019,68 @@ theorem Chamber29Remaining.facet023_forward_corner_depth_window
 
 #print axioms Chamber29Remaining.facet023_forward_corner_depth_window
 
+/-- The remaining forward branch near the wall forces small
+coupling to edge 56. This bounds the combined obtuse couplings by
+a factor proportional to the distance from the t-wall. -/
+theorem Chamber29Remaining.facet023_forward_corner_coupling_bound
+    {x : Fin 7 → ℝ³} {N : NF29 x} (h : Chamber29Remaining N)
+    (hn : ¬ IsRupert (Finset.univ.image x)) (hh : N.h2 < N.h0)
+    (hs : N.s < 1) (hOB : H29K1.OB6 x)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0) :
+    let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+    let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+    let T := N.t*(P*(N.h2-1)-D*(N.h0-1))
+    let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
+    let u := x 3-x 6
+    let v := x 4-x 6
+    let q := x 5-x 6
+    N.t*(T*(-⟪u,q⟫)+L*(-⟪v,q⟫)) ≤ (1-N.t)*L*⟪v,v⟫ := by
+  let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+  let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+  let T := N.t*(P*(N.h2-1)-D*(N.h0-1))
+  let L := D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))
+  let u := x 3-x 6
+  let v := x 4-x 6
+  let q := x 5-x 6
+  let w := facet023Cross346 N
+  have hwall : N.t ≤ 1 := by
+    by_contra! ht
+    exact hn (h.rupert_of_facet023_forward_signed_weights hh hs hOB
+      h012 h346 h356 hcoord h015 h01 (Or.inl ht))
+  have he : P*(N.h2-1)-D*(N.h0-1) = (1-N.s)*N.dG4-N.t*N.dG := by
+    dsimp only [P,D,NF29.P0_sp,NF29.D234_sp,NF29.dG4,NF29.dG]
+    ring
+  have hT : 0 < T :=
+    mul_pos N.ht (he.symm ▸ sub_pos.mpr (h.fourthEdge_023_negative N hs h012))
+  obtain ⟨_,_,h41,_⟩ := h.facet023_forward_cross346_low04 hn hh hs
+    h012 h346 h356 hcoord h015 h01
+  have ha : 0 ≤ (1-N.t)*⟪v,w⟫+N.t*⟪q,w⟫ := by
+    have hvec : (N.s+N.t-1) • (x 1-x 4) =
+        (1-N.t) • (x 4-x 6)+N.t • (x 5-x 6) := by nf29_vec N
+    have hr := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec
+    simp only [inner_add_left,real_inner_smul_left,inner_sub_left (x 1) (x 4) w] at hr
+    rw [← hr]
+    exact mul_nonneg (sub_nonneg.mpr N.hst.le) (sub_nonneg.mpr h41)
+  have hf (y : ℝ³) : N.t*⟪y,w⟫ = N.D^2*(T*⟪y,u⟫+L*⟪y,v⟫) :=
+    facet023Cross346_corner_inner_eq N y
+  have hb := mul_nonneg N.ht.le ha
+  have hc : 0 ≤ N.D^2*((1-N.t)*(T*⟪v,u⟫+L*⟪v,v⟫)+N.t*(T*⟪q,u⟫+L*⟪q,v⟫)) := by
+    rw [show N.D^2*((1-N.t)*(T*⟪v,u⟫+L*⟪v,v⟫)+N.t*(T*⟪q,u⟫+L*⟪q,v⟫)) =
+        (1-N.t)*(N.t*⟪v,w⟫)+N.t*(N.t*⟪q,w⟫) by rw [hf v,hf q]; ring]
+    convert hb using 1 <;> ring
+  have hd := nonneg_of_mul_nonneg_right hc (sq_pos_of_ne_zero N.hD)
+  have hv : ⟪v,u⟫ ≤ 0 := by rw [real_inner_comm]; exact hOB.1
+  have hneg := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hwall)
+    (mul_nonpos_of_nonneg_of_nonpos hT.le hv)
+  rw [real_inner_comm u q,real_inner_comm v q] at hd
+  change N.t*(T*(-⟪u,q⟫)+L*(-⟪v,q⟫)) ≤ (1-N.t)*L*⟪v,v⟫
+  nlinarith only [hd,hneg]
+
+#print axioms Chamber29Remaining.facet023_forward_corner_coupling_bound
+
 end Minimality.H29
