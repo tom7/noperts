@@ -8,6 +8,7 @@ public import Minimality.LeafBJE
 public import Minimality.LeafBP6
 public import Minimality.LeafBUV
 public import Minimality.LeafBB2
+public import Minimality.LeafBWalls
 
 /-!
 # Leaf b: the parts proved so far
@@ -30,11 +31,11 @@ namespace Minimality.LeafB
 def PartsRest : Prop :=
   Part2_Upper ∧ Part5_SplitZ6Z5 ∧ Minimality.LeafBP6.Z6Cmp ∧
     Part8_SysI ∧ Part9_SysIIi0 ∧ JE.Part10Red ∧
-    Part11a_Double ∧ Part11b_Walls ∧ Part11c_Open ∧ Part11d_Single
+    Part11a_Double ∧ Part11c_Open ∧ Part11d_Single
 
 theorem parts_of_rest (h : PartsRest) : Parts := by
-  obtain ⟨h2, h5, h6, h8, h9, h10, ha, hb, hc, hd⟩ := h
+  obtain ⟨h2, h5, h6, h8, h9, h10, ha, hc, hd⟩ := h
   exact ⟨part0_proof, part1_proof, h2, Minimality.LeafBP3.part3_proof, P4c.part4_of_B2 B2.b2pos_proof, h5, Minimality.LeafBP6.part6_of_cmp h6,
-    part7_proof (fun _ _ _ _ hw => hw.res) part0_proof, h8, h9, JE.part10_red_proof h10, part11_of ha hb hc hd⟩
+    part7_proof (fun _ _ _ _ hw => hw.res) part0_proof, h8, h9, JE.part10_red_proof h10, part11_of ha part11b_proof hc hd⟩
 
 end Minimality.LeafB
