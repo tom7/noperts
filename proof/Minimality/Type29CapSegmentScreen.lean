@@ -1749,4 +1749,102 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_weighted_length
 
 #print axioms Chamber29Remaining.rupert_of_facet023_forward_weighted_length
 
+/-- The low diagonal 04 is impossible for a nonzero crossing in the
+corner cone above the wall. The 14 order and obtuseness put both
+horizontal edges 46 and 56 at nonpositive depth. The affine equation
+of vertex 0 then places it strictly above vertex 3. -/
+theorem facet023Cross346_not_low04_of_corner {x : Fin 7 → ℝ³} (N : NF29 x)
+    (hOB : H29K1.OB6 x) (ht : 1 < N.t) (hh : 1 < N.h0) (hb : 0 < N.b0)
+    (hw : facet023Cross346 N ≠ 0)
+    (hcone : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+      0 ≤ N.t*(P*(N.h2-1)-D*(N.h0-1)) ∧
+        0 ≤ D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1)))
+    (h41 : ⟪x 4,facet023Cross346 N⟫ ≤ ⟪x 1,facet023Cross346 N⟫) :
+    ⟪x 3,facet023Cross346 N⟫ < ⟪x 0,facet023Cross346 N⟫ := by
+  let w := facet023Cross346 N
+  let z := fun i : Fin 7 => ⟪x i-x 6,w⟫
+  have h41' : z 4 ≤ z 1 := by
+    dsimp only [z,w]
+    simp only [inner_sub_left]
+    linarith only [h41]
+  have h4 : z 4 ≤ 0 := by
+    by_contra! hp
+    have hn := facet023Cross346_depth14_of_corner N hOB ht hcone hp
+    rw [inner_sub_left,sub_neg] at hn
+    exact hn.not_ge h41
+  have h3 : 0 < z 3 := by
+    by_contra! h3neg
+    have hu : ⟪w,x 3-x 6⟫ ≤ 0 := by rw [real_inner_comm]; exact h3neg
+    have hv : ⟪w,x 4-x 6⟫ ≤ 0 := by rw [real_inner_comm]; exact h4
+    have he := facet023Cross346_corner_inner_eq N w
+    dsimp only at he
+    have hD : 0 ≤ N.D^2 := sq_nonneg _
+    have hn := mul_nonpos_of_nonneg_of_nonpos hD
+      (add_nonpos (mul_nonpos_of_nonneg_of_nonpos hcone.1 hu)
+        (mul_nonpos_of_nonneg_of_nonpos hcone.2 hv))
+    rw [← he] at hn
+    exact hn.not_gt (mul_pos N.ht (real_inner_self_pos.mpr hw))
+  have h45 : z 4 ≤ z 5 := by
+    have hvec : (N.s+N.t-1) • (x 1-x 4) =
+        (1-N.t) • (x 4-x 6)+N.t • (x 5-x 6) := by nf29_vec N
+    have hr := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec
+    simp only [real_inner_smul_left,inner_add_left,inner_sub_left (x 1) (x 4) w] at hr
+    have hdiff : 0 ≤ ⟪x 1,w⟫-⟪x 4,w⟫ := sub_nonneg.mpr h41
+    have hpos := mul_nonneg (sub_nonneg.mpr N.hst.le) hdiff
+    change (N.s+N.t-1)*(⟪x 1,w⟫-⟪x 4,w⟫) = (1-N.t)*z 4+N.t*z 5 at hr
+    have hp : 0 ≤ N.t*(z 5-z 4) := by linarith only [hr,hpos,h4]
+    exact sub_nonneg.mp (nonneg_of_mul_nonneg_right hp N.ht)
+  let δ := 1-N.a0-N.b0-N.h0
+  have hδ : 0 < δ := by dsimp only [δ]; linarith only [N.t345_0]
+  have hvec : x 0-x 6 = N.a0 • (x 4-x 6)+N.b0 • (x 5-x 6)+
+      N.h0 • (x 3-x 6)+δ • (x 1-x 6) := by
+    dsimp only [δ]
+    nf29_vec N
+  have hr := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec
+  simp only [real_inner_smul_left,inner_add_left] at hr
+  change z 0 = N.a0*z 4+N.b0*z 5+N.h0*z 3+δ*z 1 at hr
+  have hp := mul_pos (sub_pos.mpr hh) (sub_pos.mpr (h4.trans_lt h3))
+  have hq := mul_nonneg hb.le (sub_nonneg.mpr h45)
+  have hq' := mul_nonneg hδ.le (sub_nonneg.mpr h41')
+  have he : δ+N.a0+N.b0+N.h0 = 1 := by dsimp only [δ]; ring
+  have he' := congrArg (fun r : ℝ => r*z 4) he
+  have h30 : z 3 < z 0 := by nlinarith only [hp,hq,hq',hr,he']
+  dsimp only [z,w] at h30
+  simp only [inner_sub_left] at h30
+  linarith only [h30]
+
+#print axioms facet023Cross346_not_low04_of_corner
+
+/-- The forward sector above the wall is Rupert whenever the crossing
+lies in the corner cone. No corner length ordering is required. -/
+theorem Chamber29Remaining.rupert_of_facet023_forward_cone
+    {x : Fin 7 → ℝ³} {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
+    (hs : N.s < 1) (hOB : H29K1.OB6 x) (ht : 1 < N.t)
+    (h012 : (1-N.s)*N.P5 < N.t*N.P4)
+    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
+    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
+    (hcoord : N.s*N.b2 ≤ N.t*N.a2)
+    (h015 : N.a0*(N.h2-1) ≤ N.a2*N.h0)
+    (h01 : ⟪x 0-x 1,x 2-x 3⟫ ≤ 0)
+    (hcone : let P := NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
+      let D := NF29.D234_sp N.a2 N.b2 N.h2 N.s N.t
+      0 ≤ N.t*(P*(N.h2-1)-D*(N.h0-1)) ∧
+        0 ≤ D*(N.b0+N.t*(N.h0-1))-P*(N.b2+N.t*(N.h2-1))) :
+    IsRupert (Finset.univ.image x) := by
+  by_contra hn
+  obtain ⟨h01',h03,h41,_⟩ := h.facet023_forward_cross346_low04 hn hh hs
+    h012 h346 h356 hcoord h015 h01
+  have hw : facet023Cross346 N ≠ 0 := by
+    intro hz
+    simp only [hz,inner_zero_right,lt_irrefl] at h01'
+  have hh2 : 1 < N.h2 := by
+    by_contra! h2
+    exact (mul_neg_of_neg_of_pos h.1.1 N.hh0).not_ge
+      ((mul_nonneg_of_nonpos_of_nonpos N.ha0.le (sub_nonpos.mpr h2)).trans h015)
+  exact (not_lt_of_ge h03)
+    (facet023Cross346_not_low04_of_corner N hOB ht (hh2.trans hh) h.1.2.1 hw hcone h41)
+
+#print axioms Chamber29Remaining.rupert_of_facet023_forward_cone
+
 end Minimality.H29
