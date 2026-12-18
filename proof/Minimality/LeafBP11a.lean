@@ -919,7 +919,7 @@ theorem br_raw {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t)
     Raw (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) (oblX0 x 4) (oblX2 x 4)
       (oblX6 x 4) (oblX0 x 5) (oblX2 x 5) (oblX6 x 5) (oblX0 x 3) (oblX2 x 3) (oblX6 x 3) (Uq F) (Vq F)
       (omega3 x) (WallEdges.mm x) (WallEdges.hh x) := by
-  obtain ⟨hL, -, -, hU0, hV0, -, -⟩ := h
+  obtain ⟨hL, -, -, hU0, hV0⟩ := h
   have hCR := hL.cr
   have hq := hL.q1
   have hr := hL.r1

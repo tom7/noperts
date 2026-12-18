@@ -152,11 +152,10 @@ def Part10_SysIIipos : Prop :=
     0 < ⟪x 5 - x 4, A81.Rst x⟫ → SysII F → Gm x 0 1 ≠ 0 → False
 
 /-- **Part 11 (OPEN, A124 3b, A125, A127).** The `U, V >= 0` branch (`W <= 0` in both frames, so
-`RecipOK` fails in both frames automatically) is empty: no quad letter (A125), stratum (17) without LC/Sig36. -/
+`RecipOK` fails in both frames automatically) is empty: no quad letter (A125), stratum (17) without LC (the `¬Sig36` hypotheses are not needed). -/
 def Part11_UV : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), A100.LeafHyp x F s t →
-    WW x ≤ 0 → WW (x ∘ Sym.pi24) ≤ 0 → 0 ≤ Uq F → 0 ≤ Vq F →
-    ¬ A100.Sig36 F → ¬ A100.Sig36 (Sym.sym24 F) → False
+    WW x ≤ 0 → WW (x ∘ Sym.pi24) ≤ 0 → 0 ≤ Uq F → 0 ≤ Vq F → False
 
 /-- All Parts. -/
 def Parts : Prop :=
@@ -319,6 +318,6 @@ theorem leafB_of_parts (hP : Parts) : A100.LeafBRestP1T4 := by
   rcases lt_or_ge 0 (WW (x ∘ Sym.pi24)) with hW' | hW'
   · exact posW_closed hP (pw_mirror hL hW') hR'
   obtain ⟨hU, hV⟩ := hP.2.1 x F s t hL.1 hW hW'
-  exact hP.2.2.2.2.2.2.2.2.2.2.2 x F s t hL hW hW' hU hV hS hS'
+  exact hP.2.2.2.2.2.2.2.2.2.2.2 x F s t hL hW hW' hU hV
 
 end Minimality.LeafB

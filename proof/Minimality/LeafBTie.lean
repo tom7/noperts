@@ -1227,18 +1227,18 @@ theorem n4_W0_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU : 0
 
 /-- row (1): `n8(W0) >= 0` (`hI8 + lJ8 >= 0`) -/
 theorem row1_uv {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) (hD5 : Dg5 x ≤ 0) :
-    0 ≤ ⟪F.N 8, W0 x⟫ := row1_W0 h.1 h.2.2.2.1 h.2.2.2.2.1 hD5
+    0 ≤ ⟪F.N 8, W0 x⟫ := row1_W0 h.1 h.2.2.2.1 h.2.2.2.2 hD5
 
 /-- row (2): `n4(W0) <= 0` -/
 theorem row2_uv {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) (hD5 : Dg5 x ≤ 0) :
-    ⟪F.N 4, W0 x⟫ ≤ 0 := row2_W0 h.1 h.2.2.2.1 h.2.2.2.2.1 hD5
+    ⟪F.N 4, W0 x⟫ ≤ 0 := row2_W0 h.1 h.2.2.2.1 h.2.2.2.2 hD5
 
 /-- row (3): `n4(R*) <= 0` -/
 theorem row3_uv {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) (hD5 : Dg5 x ≤ 0) :
-    ⟪F.N 4, Rs x⟫ ≤ 0 := row3_Rs h.1 h.2.2.2.1 h.2.2.2.2.1 hD5
+    ⟪F.N 4, Rs x⟫ ≤ 0 := row3_Rs h.1 h.2.2.2.1 h.2.2.2.2 hD5
 
 /-- strict row (2) via row (3) (A147 3c): `n4(W0) < 0` -/
 theorem row2s_uv {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) (hD5 : Dg5 x ≤ 0) :
-    ⟪F.N 4, W0 x⟫ < 0 := n4_W0_neg h.1 h.2.2.2.1 h.2.2.2.2.1 hD5
+    ⟪F.N 4, W0 x⟫ < 0 := n4_W0_neg h.1 h.2.2.2.1 h.2.2.2.2 hD5
 
 end Minimality.LeafB.Tie

@@ -1,6 +1,8 @@
 module
 
-public import Minimality.LeafBDone
+public import Minimality.LeafBP4c
+public import Minimality.LeafBB2
+public import Minimality.A48b
 public import Minimality.A101
 public import Minimality.A65
 public import Minimality.Forces
@@ -695,17 +697,5 @@ theorem edge05_split (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t) (hH :
 theorem posW_false {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) (hU : Upper3 x) : False := by
   have hE := P4c.part4_of_B2 B2.b2pos_proof x F s t h
   exact A48b.noSplit_of_dom F h.cr (edge05_split F h hE.2.1 hU)
-
-theorem leafB_rest (hU : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → Upper3 x)
-    (ha : Part11a_Double) (hb : Part11b_Walls) (hc : Part11c_Open) (hd : Part11d_Single) :
-    A100.LeafBRestP1T4 := by
-  intro x F s t hL hS hS' hR hR'
-  rcases lt_or_ge 0 (WW x) with hW | hW
-  · exact posW_false (pw_of_leaf hL hW) (hU x F s t (pw_of_leaf hL hW))
-  rcases lt_or_ge 0 (WW (x ∘ Sym.pi24)) with hW' | hW'
-  · exact posW_false (pw_mirror hL hW') (hU _ _ _ _ (pw_mirror hL hW'))
-  obtain ⟨hU1, hV1⟩ := part1_proof x F s t hL.1 hW hW'
-  exact part11_of ha hb hc hd x F s t hL hW hW' hU1 hV1 hS hS'
-
 
 end Minimality.LeafB.E05

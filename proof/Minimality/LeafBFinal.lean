@@ -20,7 +20,7 @@ open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24
 
 /-- leaf b directly: `A76.LeafBRestP1T` (= `LeafHyp -> False`, curried), without the A94 / A100 `RecipOK`
-detour; the `¬Sig36` context fields of `UVCtx` are discharged by `A100.sig36_closed`. -/
+detour (`UVCtx` has no `¬Sig36` fields). -/
 theorem leafBRestP1T_proof
     (hU : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → E05.Upper3 x)
     (ha : Part11a_Double) (hb : Part11b_Walls) (hc : Part11c_Open) (hd : Part11d_Single) :
@@ -33,7 +33,6 @@ theorem leafBRestP1T_proof
   · exact E05.posW_false (pw_mirror hL hW') (hU _ _ _ _ (pw_mirror hL hW'))
   obtain ⟨hU1, hV1⟩ := part1_proof x F s t hL.1 hW hW'
   exact part11_of ha hb hc hd x F s t hL hW hW' hU1 hV1
-    (fun hS => A100.sig36_closed hL hS) (fun hS => A100.sig36_closed_sym hL hS)
 
 theorem leafBRestP1T_proof' : A76.LeafBRestP1T :=
   leafBRestP1T_proof (fun _ _ _ _ h => Upper3D.upper3_all h) P11aB.part11a_proof part11b_proof part11c_proof

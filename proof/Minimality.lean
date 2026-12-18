@@ -232,7 +232,6 @@ public import Minimality.A114L
 public import Minimality.A114n
 public import Minimality.A130G
 public import Minimality.LeafB
-public import Minimality.LeafBDone
 public import Minimality.LeafBE05
 public import Minimality.LeafBUpper3G
 public import Minimality.LeafBUpper3D

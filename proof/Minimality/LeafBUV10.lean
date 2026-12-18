@@ -414,7 +414,7 @@ theorem k_ge_Vi_LH {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU0 :
       rw [fdir, F.zero 1 0 (by decide), F.zero 1 1 (by decide)]; nlinarith only [f12]
 
 theorem k_ge_Vi {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) :
-    Vq F * (-Gm x 0 1) ≤ -Gm x 1 2 := k_ge_Vi_LH h.1 h.2.2.2.1 h.2.2.2.2.1
+    Vq F * (-Gm x 0 1) ≤ -Gm x 1 2 := k_ge_Vi_LH h.1 h.2.2.2.1 h.2.2.2.2
 
 /-- mirror: `U j <= k` -/
 theorem k_ge_Uj {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) :

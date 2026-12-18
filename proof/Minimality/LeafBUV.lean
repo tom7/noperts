@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 `Part11_UV` follows from `Part11a_Double`, `Part11b_Walls`, `Part11c_Open`, `Part11d_Single`
 (`part11_of`).  All four are stated in one frame over the context `UVCtx` (the `A100.LeafHyp` data with the
-mirror-stable form of the `J8'` field, plus `WW <= 0` in both frames, `U, V >= 0` and both `¬Sig36`);
+mirror-stable form of the `J8'` field, plus `WW <= 0` in both frames and `U, V >= 0`);
 the reflected versions are obtained by `uvctx_mirror` (the `pi24` transport as in `LeafB.pw_mirror`).
 -/
 
@@ -107,24 +107,19 @@ theorem lh_mirror {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : LH x F s t) : LH (x 
 
 /-! ### the context and its mirror -/
 
-/-- The common context of Part 11: leaf data, `RecipOK` fails in both frames (`W <= 0`), `U, V >= 0`, both `¬Sig36`. -/
+/-- The common context of Part 11: leaf data, `RecipOK` fails in both frames (`W <= 0`), `U, V >= 0`. -/
 def UVCtx (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
-  LH x F s t ∧ WW x ≤ 0 ∧ WW (x ∘ Sym.pi24) ≤ 0 ∧ 0 ≤ Uq F ∧ 0 ≤ Vq F ∧
-    ¬ A100.Sig36 F ∧ ¬ A100.Sig36 (Sym.sym24 F)
+  LH x F s t ∧ WW x ≤ 0 ∧ WW (x ∘ Sym.pi24) ≤ 0 ∧ 0 ≤ Uq F ∧ 0 ≤ Vq F
 
 theorem Uq_sym (F : S0xFac 9 s0x_S24 x) : Uq (Sym.sym24 F) = Vq F := rfl
 theorem Vq_sym (F : S0xFac 9 s0x_S24 x) : Vq (Sym.sym24 F) = Uq F := rfl
 
-theorem sig36_symsym (F : S0xFac 9 s0x_S24 x) :
-    A100.Sig36 (Sym.sym24 (Sym.sym24 F)) ↔ A100.Sig36 F := Iff.rfl
-
 theorem uvctx_mirror {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) :
     UVCtx (x ∘ Sym.pi24) (Sym.sym24 F) t s := by
-  obtain ⟨hL, hW, hW', hU, hV, hS, hS'⟩ := h
+  obtain ⟨hL, hW, hW', hU, hV⟩ := h
   have e : (x ∘ Sym.pi24) ∘ Sym.pi24 = x := by funext i; simp [Function.comp_apply]
-  refine ⟨lh_mirror hL, hW', ?_, hV, hU, hS', fun h => hS ?_⟩
-  · rw [e]; exact hW
-  · exact h
+  refine ⟨lh_mirror hL, hW', ?_, hV, hU⟩
+  rw [e]; exact hW
 
 /-! ### the four named Props -/
 
@@ -170,8 +165,8 @@ theorem ne45 (F : S0xFac 9 s0x_S24 x) : x 4 ≠ x 5 := by
 
 theorem part11_of (ha : Part11a_Double) (hb : Part11b_Walls) (hc : Part11c_Open) (hd : Part11d_Single) :
     Part11_UV := by
-  intro x F s t hL hW hW' hU hV hS hS'
-  have h : UVCtx x F s t := ⟨lh_of_leaf hL, hW, hW', hU, hV, hS, hS'⟩
+  intro x F s t hL hW hW' hU hV
+  have h : UVCtx x F s t := ⟨lh_of_leaf hL, hW, hW', hU, hV⟩
   rcases le_or_gt (Dg4 x) 0 with h4 | h4
   · rcases le_or_gt (Dg5 x) 0 with h5 | h5
     · exact ha x F s t h h4 h5
