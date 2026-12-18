@@ -5,8 +5,10 @@ non-expert readers, that every nopert (`IsNopert`, in
 [`../Nopert.lean`](../Nopert.lean)) has at least 7 points, that a nopert with
 exactly 7 points has no face with 5 or more of them, and the sharp statements
 about flat point sets.  It also has the skeleton `anySevenVertexNopertIsSimplicial`
-of `AnySevenVertexNopertIsSimplicial` (every 7-vertex nopert is simplicial; with
-`sorry`): the split into the 29 non-simplicial types of
+of `AnySevenVertexNopertIsSimplicial` (every 7-vertex nopert is simplicial).  Status
+(2026-12-18): one `sorry` is left, in type 29 (`type29_remaining_false`, the obtuse
+corner of class K1); every other type is closed, type 24 last
+(`not_type24_closed`, like `not_type08_closed` checked in `Tests/Axioms.lean`).  The skeleton is the split into the 29 non-simplicial types of
 [`SevenTypes.lean`](SevenTypes.lean), whose per-type theorems are in
 [`Cases.lean`](Cases.lean); [`FaceBridge.lean`](FaceBridge.lean) proves that a
 2-dimensional extreme face of the hull is a facet, and [`Classify.lean`](Classify.lean)

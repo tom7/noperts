@@ -107,6 +107,14 @@ through a copy of itself):
   side of the triangle shadow, and a view tilted to match that side still
   gives a passage (`isRupert_of_facets_vertex_chord`).
 
+Status of the full question (2026-12-18): Is every 7-vertex Nopert simplicial
+(all faces triangles)?  The skeleton `anySevenVertexNopertIsSimplicial` in
+`proof/Minimality.lean` splits it into the 29 non-simplicial face structures.
+Twenty-eight of them are now closed in Lean in every position, special
+positions included; the last was type 24 (`not_type24_closed`, closed on
+2026-12-18).  One `sorry` remains: type 29, near an obtuse
+corner of its octahedron (`type29_remaining_false`).
+
 ## How it is proved
 
 The proof finds an explicit passage for every possible solid. Each
