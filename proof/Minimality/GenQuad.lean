@@ -226,8 +226,9 @@ theorem clauses_four {p : ZMod 4 → ℝ³} {b d1 d2 : ℝ³}
     have ha : a < 4 := by omega
     have hb : b < 4 := by omega
     have hc : c < 4 := by omega
-    interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d <;>
-      first | omega | (simpa using hA0123) | (simpa using hB0123)
+    interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d;
+      first | omega
+
 /-- `k = 5`: `LexClause` for every alternating quadruple of a 5-cycle, in canonical form.
 For each 4-subset `{i<j<l<m}` of `0..4` (written `ijlm`): `hAijlm` has valleys `j, m` and peaks `i, l`
 (`LexClause (p j) (p m) (p i) (p l)`); `hBijlm` has valleys `i, l` and peaks `j, m`
@@ -253,7 +254,8 @@ theorem clauses_five {p : ZMod 5 → ℝ³} {b d1 d2 : ℝ³}
     have hb : b < 5 := by omega
     have hc : c < 5 := by omega
     interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d <;>
-      first | omega | (simpa using hA0123) | (simpa using hB0123) | (simpa using hA0124) | (simpa using hB0124) | (simpa using hA0134) | (simpa using hB0134) | (simpa using hA0234) | (simpa using hB0234) | (simpa using hA1234) | (simpa using hB1234)
+      first | omega
+
 /-- `k = 6`: `LexClause` for every alternating quadruple of a 6-cycle, in canonical form.
 For each 4-subset `{i<j<l<m}` of `0..5` (written `ijlm`): `hAijlm` has valleys `j, m` and peaks `i, l`
 (`LexClause (p j) (p m) (p i) (p l)`); `hBijlm` has valleys `i, l` and peaks `j, m`
@@ -299,7 +301,7 @@ theorem clauses_six {p : ZMod 6 → ℝ³} {b d1 d2 : ℝ³}
     have hb : b < 6 := by omega
     have hc : c < 6 := by omega
     interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d <;>
-      first | omega | (simpa using hA0123) | (simpa using hB0123) | (simpa using hA0124) | (simpa using hB0124) | (simpa using hA0125) | (simpa using hB0125) | (simpa using hA0134) | (simpa using hB0134) | (simpa using hA0135) | (simpa using hB0135) | (simpa using hA0145) | (simpa using hB0145) | (simpa using hA0234) | (simpa using hB0234) | (simpa using hA0235) | (simpa using hB0235) | (simpa using hA0245) | (simpa using hB0245) | (simpa using hA0345) | (simpa using hB0345) | (simpa using hA1234) | (simpa using hB1234) | (simpa using hA1235) | (simpa using hB1235) | (simpa using hA1245) | (simpa using hB1245) | (simpa using hA1345) | (simpa using hB1345) | (simpa using hA2345) | (simpa using hB2345)
+      first | omega
 
 /-- `p q` in front of `r s` along `b`, as sign conditions on four `det3` values (either orientation). -/
 def FrontDet (p q r s b : ℝ³) : Prop :=
