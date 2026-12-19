@@ -241,6 +241,7 @@ public import Minimality.LeafBLe
 public import Minimality.LeafBGt
 public import Minimality.LeafBFinal
 public import Minimality.Type29StageGCells
+public import Minimality.Type29ArcView
 public import Minimality.Type29StageGOpen
 
 /-!
