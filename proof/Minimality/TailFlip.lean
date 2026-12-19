@@ -642,7 +642,7 @@ private lemma r2_yA_cell {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
       dsimp [r2, Lam, d0, d5, a1, a2, a6]; rw [h3]
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul,
-        H.hY0, H.hY1, H.hY2, H.hY6]; ring
+        H.hY0, H.hY2, H.hY6]; ring
     rw [h]; exact mul_pos (sub_pos.mpr hF4) H.a2
   · -- E05 v=3: 0, dir gives s * det(5,4,dir)
     right; rw [hy0, hy01]
@@ -670,7 +670,7 @@ private lemma r2_yA_cell {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
       dsimp [r2, Lam, d0, d5, a1, a2, a6]; rw [h3]
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul,
-        H.hY0, H.hY1, H.hY2, H.hY6]; ring
+        H.hY0, H.hY2, H.hY6]; ring
     rw [h]; exact mul_pos (sub_pos.mpr hF4) H.a6
   · -- E53 v=0: 0, dir gives s * det(5,4,dir)
     right; rw [hy1, hy11]
@@ -699,7 +699,7 @@ private lemma r2_yA_cell {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
       dsimp [r2, Lam, d5, a1, a2, a6]; rw [h3]
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul,
-        H.hY0, H.hY1, H.hY2, H.hY6]; ring
+        H.hY0, H.hY2, H.hY6]; ring
     rw [h]; exact mul_pos H.d5 H.a2
   · -- E53 v=4: 0, dir gives (s + t - 1) * det(5,4,dir)
     right; rw [hy1, hy11]
@@ -720,7 +720,7 @@ private lemma r2_yA_cell {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
       dsimp [r2, Lam, d5, a1, a2, a6]; rw [h3]
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul,
-        H.hY0, H.hY1, H.hY2, H.hY6]; ring
+        H.hY0, H.hY2, H.hY6]; ring
     rw [h]; exact mul_pos H.d5 H.a6
   · -- E36 v=0: a6 * d0
     left; rw [hy2, hy21]
@@ -894,7 +894,7 @@ private lemma r2_yB_cell {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
       dsimp [r2, Lam, d0, d4, a1, a2, a6]; rw [h3]
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul,
-        H.hY0, H.hY1, H.hY2, H.hY6]; ring
+        H.hY0, H.hY2, H.hY6]; ring
     rw [h]; exact mul_pos (sub_pos.mpr hF3) H.a2
   · -- E04 v=3: 0, dir gives t * det(4,5,dir)
     right; rw [hy0, hy01]
@@ -922,7 +922,7 @@ private lemma r2_yB_cell {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
       dsimp [r2, Lam, d0, d4, a1, a2, a6]; rw [h3]
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul,
-        H.hY0, H.hY1, H.hY2, H.hY6]; ring
+        H.hY0, H.hY2, H.hY6]; ring
     rw [h]; exact mul_pos (sub_pos.mpr hF3) H.a6
   · -- E43 v=0: 0, dir gives t * det(4,5,dir)
     right; rw [hy1, hy11]
@@ -951,7 +951,7 @@ private lemma r2_yB_cell {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
       dsimp [r2, Lam, d4, a1, a2, a6]; rw [h3]
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul,
-        H.hY0, H.hY1, H.hY2, H.hY6]; ring
+        H.hY0, H.hY2, H.hY6]; ring
     rw [h]; exact mul_pos H.d4 H.a2
   · -- E43 v=5: 0, dir gives (s + t - 1) * det(4,5,dir)
     right; rw [hy1, hy11]
@@ -972,7 +972,7 @@ private lemma r2_yB_cell {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
       dsimp [r2, Lam, d4, a1, a2, a6]; rw [h3]
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul,
-        H.hY0, H.hY1, H.hY2, H.hY6]; ring
+        H.hY0, H.hY2, H.hY6]; ring
     rw [h]; exact mul_pos H.d4 H.a6
   · -- E36 v=0: a6 * d0
     left; rw [hy2, hy21]

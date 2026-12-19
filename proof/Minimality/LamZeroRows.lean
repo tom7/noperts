@@ -374,7 +374,7 @@ noncomputable def tT1120 : ℝ := (6983821230888890899 / 2290794190264687500 : �
 lemma facts_H176 : Facts YH176 sH176 tH176 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [YH176, sH176, tH176] <;> (try norm_num))
+  | (funext i; fin_cases i <;> simp [YH176, sH176, tH176] <;> norm_num)
   | (simp [YH176, sH176, tH176, Matrix.det_fin_three]; try norm_num)
 
 lemma hyps_H176 :
@@ -397,7 +397,7 @@ example : let y : ZMod 4 → Fin 3 → ℝ := ![YH176 0, YH176 5, YH176 3, YH176
 lemma facts_T1120 : Facts YT1120 sT1120 tT1120 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [YT1120, sT1120, tT1120] <;> (try norm_num))
+  | (funext i; fin_cases i <;> simp [YT1120, sT1120, tT1120] <;> norm_num)
   | (simp [YT1120, sT1120, tT1120, Matrix.det_fin_three]; try norm_num)
 
 lemma hyps_T1120 :

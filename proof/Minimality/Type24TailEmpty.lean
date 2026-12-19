@@ -95,19 +95,18 @@ theorem tailCert_j3_of_cone {x : Fin 7 → ℝ³} (i : Fin 4) {l0 l2 w : ℝ}
   intro hE _ _ hhold2 _ hfail2
   have hB0 : 0 ≤ ⟪x 2 - x 0, x 6 - x 3⟫ := by
     have h := level0_nonneg_of_lexPosL' (hhold2 0 (by decide))
-    simp only [rowL2_note, rowsL2_lex, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val] at h
+    simp only [rowL2_note, rowsL2_lex, Matrix.cons_val_zero] at h
     rw [pairG_symOuter _ (frameGram_symm x 1 0 2 6), ← inner_frameGram x 1 0 2 6 hE] at h
     exact h
   have hB2 : 0 ≤ ⟪x 6 - x 2, x 6 - x 3⟫ := by
     have h := level0_nonneg_of_lexPosL' (hhold2 2 (by decide))
-    simp only [rowL2_note, rowsL2_lex, Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rowL2_note, rowsL2_lex, Matrix.cons_val_zero,
       Matrix.cons_val] at h
     rw [pairG_symOuter _ (frameGram_symm x 1 0 2 6), ← inner_frameGram x 1 0 2 6 hE] at h
     exact h
   have hB3 : ⟪x 2 - x 5, x 6 - x 3⟫ ≤ 0 := by
     have h := level0_nonpos_of_not_lexPosL' hfail2
-    simp only [rowL2_note, rowsL2_lex, Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rowL2_note, rowsL2_lex, Matrix.cons_val_zero,
       Matrix.cons_val] at h
     rw [pairG_symOuter _ (frameGram_symm x 1 0 2 6), ← inner_frameGram x 1 0 2 6 hE] at h
     exact h
@@ -268,11 +267,10 @@ theorem c12_matrix_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) 
   have Y2 : Y 2 = ![0, 1, 0] := frameY_2 hE
   have Y6 : Y 6 = ![0, 0, 1] := frameY_6 hE
   simp only [rowsL1_lex, rowsL2_lex, symOuter, skSum, c12_m, c12_r, c12_K', c12_K, c12_L,
-    c12_D, c12_DA, E11, E12, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+    c12_D, c12_DA, E11, E12, Matrix.cons_val_zero, Matrix.cons_val,
     Pi.sub_apply]
   rw [frameY_0 hE, frameY_2 hE, frameY_6 hE]
-  fin_cases a <;> fin_cases b <;>
-    (simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; norm_num; ring)
+  fin_cases a <;> fin_cases b <;> (norm_num; ring)
 
 /-- Sign-fact discharge of `TailCert x 1 2` (note choice `12`). -/
 theorem tailCert_12_of_signs {x : Fin 7 → ℝ³}

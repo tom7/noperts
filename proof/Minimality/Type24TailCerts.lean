@@ -90,7 +90,7 @@ theorem align240_id (x : Fin 7 → ℝ³) (a b : Fin 3) :
   intro Y
   rw [rho240_eq_smul Y, sig240_eq_smul Y]
   simp only [pivC, rowL2_note, rowsL2_lex, symOuter, Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
 theorem align418_id (x : Fin 7 → ℝ³) (a b : Fin 3) :
@@ -100,7 +100,7 @@ theorem align418_id (x : Fin 7 → ℝ³) (a b : Fin 3) :
   intro Y
   rw [rho418_eq_smul Y, sig418_eq_smul Y]
   simp only [pivC, rowL1_note, rowsL1_lex, symOuter, Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    Matrix.cons_val_zero, Matrix.cons_val]
   ring
 
 private theorem det_linear_cramer (l0 l1 l2 : ℝ) (v1 v2 vw vab : Fin 3 → ℝ)
@@ -214,7 +214,7 @@ theorem frameY_eq_obl {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) 
     have hc := congrArg (fun p : ℝ³ => p c) hcr
     simp only [PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul,
       oblX0, oblX2, oblX6, det24] at hc ⊢
-    simp only [emb, WithLp.toLp, Matrix.mulVec, dotProduct, Fin.sum_univ_three, frameE,
+    simp only [emb, Matrix.mulVec, dotProduct, Fin.sum_univ_three, frameE,
       Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, PiLp.sub_apply]
     linarith [hc]
   have hY : emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 v) =
@@ -549,7 +549,7 @@ theorem pivValid_240_of_T {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : C
   have hom_smul : ∀ (u v w : Fin 3 → ℝ) (k : ℝ),
       RimCell.omega (k • w) u v = k * (Matrix.of ![u, v, w]).det := fun u v w k => by
     simp only [RimCell.omega, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Pi.smul_apply, smul_eq_mul, Fin.sum_univ_three]; ring
+      Matrix.cons_val_one, Matrix.cons_val, Pi.smul_apply, smul_eq_mul]; ring
   rcases hopen with ⟨hr01, hr02, hr05, hr21, hr24, hr51, hr53, hr54, hr56, hg2, hq0, hs0⟩
   refine ⟨?_, hq0, ?_, hs0⟩
   · intro i w hwi hwi1
@@ -752,7 +752,7 @@ theorem pivValid_418_of_T {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : C
   have hom_smul : ∀ (u v w : Fin 3 → ℝ) (k : ℝ),
       RimCell.omega (k • w) u v = k * (Matrix.of ![u, v, w]).det := fun u v w k => by
     simp only [RimCell.omega, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Pi.smul_apply, smul_eq_mul, Fin.sum_univ_three]; ring
+      Matrix.cons_val_one, Matrix.cons_val, Pi.smul_apply, smul_eq_mul]; ring
   rcases hopen with ⟨hr01, hr02, hr03, hr05, hr11, hr15, hr51, hr54, hr56, hg1', hq0, hs0⟩
   refine ⟨?_, hq0, ?_, hs0⟩
   · intro i w hwi hwi1

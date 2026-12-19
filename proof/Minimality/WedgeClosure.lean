@@ -216,7 +216,7 @@ theorem rho3_closure_c04635_weak {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : 
   · -- E04 v6
     have h0 : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, rho3 Y]).det = 0 := by chk2
     have hc : cr3 (Y 4 - Y 0) (Y 6 - Y 0) = nG Y := by
-      funext i; fin_cases i <;> simp [cr3, nE, nG] <;> ring
+      funext i; fin_cases i <;> simp [cr3, nE, nG]
     exact Or.inr ⟨h0, 0, 1, le_refl _, zero_le_one, by norm_num, hc.trans (by simp)⟩
   · -- E46 v0
     have h0 : (Matrix.of ![Y 6 - Y 4, Y 0 - Y 4, rho3 Y]).det = 0 := by chk2
@@ -315,8 +315,8 @@ noncomputable def Yexw : Fin 7 → Fin 3 → ℝ :=
 lemma facts_exw : Facts Yexw (3/2) (3/2) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [Yexw] <;> (try norm_num))
-  | (simp [Yexw, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> simp [Yexw] <;> norm_num)
+  | norm_num [Yexw, Matrix.det_fin_three]
 
 lemma lits_exw : (1 : ℝ) < 3/2 ∧ dg Yexw < 0 ∧ dF Yexw 4 = dF Yexw 6 ∧
     dA6 Yexw < -dBk Yexw 2 ∧

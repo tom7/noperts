@@ -91,7 +91,7 @@ private theorem sig70_eq (Y : Fin 7 → Fin 3 → ℝ)
     sig70 Y = ![-Y 3 1, 0, 0] := by
   ext c
   rcases z3 c with rfl | rfl | rfl <;>
-    (simp only [sig70, nu70, c70, zmod5_add1, zmod5_add2, c70_eval, h0, h1, h6, cross3,
+    (simp only [sig70, nu70, c70, zmod5_add1, zmod5_add2, h0, h1, h6, cross3,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.neg_apply]; ring)
 
 private theorem rho92_eq (Y : Fin 7 → Fin 3 → ℝ)
@@ -108,7 +108,7 @@ private theorem sig92_eq (Y : Fin 7 → Fin 3 → ℝ)
     sig92 Y = ![Y 3 2, -Y 3 2, 0] := by
   ext c
   rcases z3 c with rfl | rfl | rfl <;>
-    (simp only [sig92, nu410, c410, zmod4_add1, zmod4_add2, c92_eval, h0, h2, cross3,
+    (simp only [sig92, nu410, c410, zmod4_add1, zmod4_add2, h0, h2, cross3,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring)
 
 private theorem omega_edge_lin (Y : Fin 7 → Fin 3 → ℝ) {k : ℕ} (cyc : ZMod k → Fin 7)
@@ -192,7 +192,7 @@ private theorem N20_core (Y : Fin 7 → Fin 3 → ℝ) {s t : ℝ} (hs : 0 < s)
     simp only [zmod5_add1, zmod5_add2, c70_eval]
     rw [Y6]
     simp only [sigN20, RimCell.omega, Matrix.det_fin_three, Matrix.of_apply,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0, Y1, Y6]
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0, Y1]
     ring
   have v3 : RimCell.omega (sigN20 Y) (Y (c70 (3 + 1)) - Y (c70 3)) (Y (c70 (3 + 2)) - Y (c70 3))
       = s * Y 5 0 * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
@@ -293,7 +293,7 @@ theorem sqB0_id (Y : Fin 7 → Fin 3 → ℝ)
   rcases z3 a with rfl | rfl | rfl <;> rcases z3 b with rfl | rfl | rfl <;>
     (simp only [pivC, symOuter, sigN20, Efun, Y0, Y2, Y6,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-      Pi.sub_apply, Pi.neg_apply]; ring)
+      Pi.sub_apply]; ring)
 
 set_option maxHeartbeats 8000000 in
 private theorem leaf70 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0)

@@ -162,11 +162,10 @@ theorem tail_ob1_rupert_A243 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fact
   refine a243core (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2)
     _ _ _ _ _ _ m1 m2 m3 m4 hN22 hN01 hN02 ?_ ?_ ?_ ?_
     (gram_diag_pos E hE 0) (gram_diag_pos E hE 1) (gram_diag_pos E hE 2) o01 o02 o12
-  · convert ra using 2 <;> simp [a243rowk, a243sgm, a243rhm, a243row, H.hY0, H.hY6]
-  · convert rb using 2 <;> simp [a243rowk, a243sgm, a243rhm, a243row, a243B2, a243K4, a243d0,
-      H.hY0] <;> ring
-  · convert rc using 2 <;> simp [a243rowk, a243sgm, a243rhm, a243row, H.hY6] <;> ring
-  · convert rd using 2 <;> simp [a243rowk, a243sgm, a243rhm, a243row] <;> ring
+  · convert ra using 2; simp [a243rowk, a243sgm, a243rhm, a243row, H.hY0, H.hY6]
+  · convert rb using 2; simp [a243rowk, a243sgm, a243rhm, a243row, a243B2, a243K4, a243d0, H.hY0]; ring
+  · convert rc using 2 <;> simp [a243rowk, a243sgm, a243rhm, a243row, H.hY6]
+  · convert rd using 2 <;> simp [a243rowk, a243sgm, a243rhm, a243row]
 
 
 /-! ## Corollary A243': lam2, lam4 >= 0 are automatic from q > b -/
