@@ -244,6 +244,8 @@ public import Minimality.Type29StageGCells
 public import Minimality.Type29ArcView
 public import Minimality.Type29SlabT1
 public import Minimality.Type29StageGOpen
+public import Minimality.Type29EdgeTies
+public import Minimality.Type29StageGTies
 
 /-!
 # Every nopert has at least 7 points
@@ -536,7 +538,7 @@ classification into the 29 types (`Minimality.exists_sevenType`, `Minimality/Cla
 sign-vector certificate checked in the kernel). Type 24 is fully formalized (12-18): `Minimality.T24.Hole24` is closed through `Minimality.OpenFiftySeven.not_hole24_of_open57` and the wiring chain of `type24_open58small`, whose last leaf is `Minimality.LeafB.Final.leafBRestP1T_proof'` (leaf b; outline in nopert229 notes LEAF-B-OUTLINE.md; open-statement history v59-v121 in TYPE24-ROOT-HISTORY.md)
 (`HoleLeaf`: inside `C̄` with no facet cell, face-chord view, lex cell, split cell, no Edge-Plane view `Gen.EdgePlaneAny`, and `¬ BoxApplies`; together with the proved-lemma flags `Hole24Lemmas`, `Resid24` and the region tag `Region24`, i.e. `Q45Special'` or the twelve `R1` pieces; the box exclusion (box-lemma exclusion, covers the plate rule and every glob rule; BoxLemma.lean); outside `C̄` is closed by `isRupert_type24_outside_Cbar'` (window triangle or Lemma CV; no Σ_B)
 and `Q45-Half` off `Q45Special` by `isRupert_q45_half`, while off-`OB1` outside `mpppz`/`mpppp`/`mpppm` is closed by
-`Minimality.T24.rupert_or_resid24`, `Minimality/Type24SAT/K24`).  Not formalized (`sorry`): type 29, the Prop `Minimality.H29.StageGOpen29R` (12-19: cap-sandwich residue minus the Stage G cells `CellI` .. `CellV`) inside `Minimality.H29.Hole29` (split by
+`Minimality.T24.rupert_or_resid24`, `Minimality/Type24SAT/K24`).  Not formalized (`sorry`): type 29, the Prop `Minimality.H29.StageGOpen29T` (12-19: cap-sandwich residue minus the Stage G cells `CellI` .. `CellV`) inside `Minimality.H29.Hole29` (split by
 the class of its octahedron, `Minimality.type29_cap`, `Minimality.NF29.classes`, class K1 on `OB6` off `Z`, under
 `H29GenResid N.facets` and off `AnyFaceChord29`, `LexAny29`, `SplitAny29`;
 (K2 is closed, on the strata `Z1 ∪ σ(Z1)` by a metric case split and the Slide Lemma at a right
@@ -912,9 +914,11 @@ private theorem type24_open :
 cap-sandwich residue with the residual arc / wall hypotheses, minus the proved Stage G cells
 `Minimality.H29.StageGCells` (I, II: Astra A163 two-mask theorem; III, IV, T0 .. T3: one-leaf theorems;
 V: `W2.l1_cell'`; `CellT1Slab`: one leaf, with exact ties, off the stratum `ResidueT1` at `t = 1`).
+`Minimality.H29.EdgeTieResid` adds what the K1a edge-view cells prove with exact ties included (most pairs of cells,
+cell W, and `1 < h0` with `h2 <= 1` are closed; otherwise an explicit metric stratum).
 It follows from the cleaner target `Minimality.H29.StageGClean29` (no upstream residual hypotheses) by
-`Minimality.H29.stageGOpen29R_of_clean`. -/
-private theorem type29_stageG_open : Minimality.H29.StageGOpen29R := by
+`Minimality.H29.stageGOpen29T_of_clean`. -/
+private theorem type29_stageG_open : Minimality.H29.StageGOpen29T := by
   sorry
 
 /-- The outstanding Type 29 case in its canonical corner labeling. -/
@@ -922,7 +926,8 @@ private theorem type29_remaining_false {x : Fin 7 → ℝ³} {N : Minimality.NF2
     (hN : IsNopert (Finset.univ.image x)) (h : Minimality.H29.CapSandwichHole29 N)
     (hArc : Minimality.H29.ForwardArcResidual29 N)
     (hWall : Minimality.H29.WallAdjacentResidual29 N) : False :=
-  Minimality.H29.type29_remaining_false_of_stageGR type29_stageG_open hN h hArc hWall
+  Minimality.H29.type29_remaining_false_of_stageGR
+    (Minimality.H29.stageGOpen29R_of_ties type29_stageG_open) hN h hArc hWall
 
 /-- **Type 24 is closed** (12-18): no 7-point Nopert realizes the faces of type 24 (general and special
 positions).  SAT + region lemmas leave `Minimality.T24.Hole24` (`T24.type24_rupert_or_hole`), which
