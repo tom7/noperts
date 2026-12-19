@@ -248,6 +248,7 @@ public import Minimality.Type29StageGOpen
 public import Minimality.Type29EdgeTies
 public import Minimality.Type29SlabH0
 public import Minimality.Type29SlabH2
+public import Minimality.Type29SlabAH
 public import Minimality.Type29EdgeStrata
 public import Minimality.Type29StageGTies
 
