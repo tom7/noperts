@@ -1180,49 +1180,49 @@ theorem facet023_cross346_three_facings_iff {x : Fin 7 → ℝ³} (N : NF29 x) :
     change N.f015.f (x 2) - N.f015.f (x 3) = _
     simp only [NF29.f015,Face16.ofPoly]
     nf29_simp N
-    simp only [det3c,NF29.D,A,B,C]
+    simp only [det3c,NF29.D]
     ring
   have e7u : ⟪F.N 7,x 2-x 3⟫ = N.D^2 * (-B) := by
     rw [F.inner_sub]
     change N.f346.f (x 2) - N.f346.f (x 3) = _
     simp only [NF29.f346,Face16.ofPoly]
     nf29_simp N
-    simp only [det3c,NF29.D,A,B,C]
+    simp only [det3c,NF29.D,B]
     ring
   have e7v : ⟪F.N 7,x 2-x 0⟫ = N.D^2 * (A) := by
     rw [F.inner_sub]
     change N.f346.f (x 2) - N.f346.f (x 0) = _
     simp only [NF29.f346,Face16.ofPoly]
     nf29_simp N
-    simp only [det3c,NF29.D,A,B,C]
+    simp only [det3c,NF29.D,A]
     ring
   have e5u : ⟪F.N 5,x 2-x 3⟫ = N.D^2 * (1-N.h2) := by
     rw [F.inner_sub]
     change N.f1456.f (x 2) - N.f1456.f (x 3) = _
     simp only [NF29.f1456,Face16.ofPoly]
     nf29_simp N
-    simp only [det3c,NF29.D,A,B,C]
+    simp only [det3c,NF29.D]
     ring
   have e5v : ⟪F.N 5,x 2-x 0⟫ = N.D^2 * (N.h0-N.h2) := by
     rw [F.inner_sub]
     change N.f1456.f (x 2) - N.f1456.f (x 0) = _
     simp only [NF29.f1456,Face16.ofPoly]
     nf29_simp N
-    simp only [det3c,NF29.D,A,B,C]
+    simp only [det3c,NF29.D]
     ring
   have e8u : ⟪F.N 8,x 2-x 3⟫ = N.D^2 * ((1-N.t)*N.a2+N.s*(N.b2+N.h2-1)) := by
     rw [F.inner_sub]
     change N.f356.f (x 2) - N.f356.f (x 3) = _
     simp only [NF29.f356,Face16.ofPoly]
     nf29_simp N
-    simp only [det3c,NF29.D,A,B,C]
+    simp only [det3c,NF29.D]
     ring
   have e8v : ⟪F.N 8,x 2-x 0⟫ = N.D^2 * (C) := by
     rw [F.inner_sub]
     change N.f356.f (x 2) - N.f356.f (x 0) = _
     simp only [NF29.f356,Face16.ofPoly]
     nf29_simp N
-    simp only [det3c,NF29.D,A,B,C]
+    simp only [det3c,NF29.D,C]
     ring
   have e5 : ⟪F.N 5,facet023Cross346 N⟫ =
       N.D^4 * (A*(1-N.h2)+B*(N.h0-N.h2)) := by

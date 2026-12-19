@@ -9267,7 +9267,7 @@ theorem claim5_101h (c : W3 x F s t) (hp : (1 - (sdOf x).lam) * (sdOf x).v ≤ (
     · exact Or.inr ⟨by rw [hwM]; ring, Or.inr ⟨by rw [hN]; ring, by linarith⟩⟩
     · exact lexN_101h _ _ _ _ _ _ (by linarith)
   · refine ⟨-1, ?_, ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rc5, rs0, rs1, rs2, rs3, rs4, rs5]
+      simp only [rc0, rc1, rc3, rc5, rs1, rs3, rs5]
     · exact Or.inl (by linarith)
     · exact lexN_101h _ _ _ _ _ _ (by linarith)
 
@@ -9275,7 +9275,7 @@ theorem claim5_101h (c : W3 x F s t) (hp : (1 - (sdOf x).lam) * (sdOf x).v ≤ (
 theorem claim5_full_101h
     (h3 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), W3 x F s t →
       (sdOf x).p < (1 - (sdOf x).lam) * (sdOf x).v → Gen.SplitAny F)
-    (c : W3 x F s t) (hV : V3 x F < 0) (hz34 : zM x 3 = zM x 4) (hz : zM x 4 = zM x 6)
+    (c : W3 x F s t) (hV : V3 x F < 0) (hz : zM x 4 = zM x 6)
     (hN : ⟪x 4 - x 6, x 5 - x 0⟫ = 0) : Gen.SplitAny F := by
   by_cases hp : (1 - (sdOf x).lam) * (sdOf x).v ≤ (sdOf x).p
   · exact claim5_101h c hp hV hz hN

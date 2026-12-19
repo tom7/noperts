@@ -30,6 +30,6 @@ def ResRefl8 : Prop :=
 
 theorem resRefl7_of (h : ResRefl8) : A101.ResRefl7 :=
   ⟨A113f.claim1_113, A113b.claim2_113, h.1, h.2,
-    fun x F _ _ c hV hz34 hz hN => A101.claim5_full_101h (x := x) (F := F) h.1 c hV hz34 hz hN⟩
+    fun x F _ _ c hV _ hz hN => A101.claim5_full_101h (x := x) (F := F) h.1 c hV hz hN⟩
 
 end Minimality.A113L

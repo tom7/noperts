@@ -41,7 +41,7 @@ theorem z46_alg (W I E : ℝ³) (Q H θ DD p h Z F4 D4 κ y : ℝ)
   have hIW : ⟪I, W⟫ = 0 := by rw [real_inner_comm]; exact hWI
   have hEW : ⟪E, W⟫ = 0 := by rw [real_inner_comm]; exact hWE
   have hEI : ⟪E, I⟫ = θ * DD := by rw [real_inner_comm]; exact hIE
-  simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, real_inner_smul_left,
+  simp only [inner_add_left, inner_add_right, inner_sub_right, real_inner_smul_left,
     real_inner_smul_right, hWW, hWI, hWE, hII, hIE, hEE, hIW, hEW, hEI]
   field_simp
   ring

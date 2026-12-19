@@ -27,7 +27,7 @@ variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-- scalar core of (16)+(17) for `z3`: from the three Gram identities of `Z T*` in the frame `W, I, E` -/
 theorem d3s113b (p m h θ lam d0 R0 DD l xs e g3 QQ PP : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h)
-    (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hDD : 0 < DD) (hl : 0 < l)
+    (hθ0 : 0 < θ) (hd0 : 0 < d0) (hl : 0 < l)
     (hml : m = lam - p * l) (hc1 : (1 - θ) * d0 ≤ m) (he : 0 < e)
     (h14 : h * (1 - θ) - p * R0 ≤ lam * (m / d0 - (1 - θ)))
     (hQQ : QQ = p * d0 * PP) (hPP : PP = (R0 + θ * (1 - θ)) * DD)
@@ -80,10 +80,10 @@ theorem d3s113b (p m h θ lam d0 R0 DD l xs e g3 QQ PP : ℝ) (hp : 0 < p) (hm :
 
 
 /-- (16)+(17), `z3 > z2`: `w > -lam` at `T*`; zero-depth line monotonicity, `D4 h < p R`, (14), (18) -/
-theorem d3x_113b (c : WCtx x F s t) (h1t : 1 ≤ t)
+theorem d3x_113b (c : WCtx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
-    {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96J x) (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
+    {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
     (hz2 : ⟪x 2 - x 1, Tp x (l96J x, xs0)⟫ = 0) : 0 < ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ ∧
       (D96J x < l96J x * ((sdOf x).p * (sdOf x).θ + (sdOf x).h) →
         (sdOf x).lam * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ < ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫) ∧
@@ -133,7 +133,7 @@ theorem d3x_113b (c : WCtx x F s t) (h1t : 1 ≤ t)
   have hθ : WallEdges.chi x = (sdOf x).θ * DD x := hch
   have hth : th x = (sdOf x).θ := rfl
   rw [hdl, hθ, hth] at gB gG gE
-  exact d3s113b (xs := xs0) (QQ := QQ x) (PP := PP x) (DD := DD x) _ _ _ _ _ _ _ _ _ _ a.hp a.hm a.hh a.hθ0 a.hθ1 a.hd0 hDD hl
+  exact d3s113b (xs := xs0) (QQ := QQ x) (PP := PP x) (DD := DD x) _ _ _ _ _ _ _ _ _ _ a.hp a.hm a.hh a.hθ0 a.hd0 hl
     (by linarith) c8.c1 he hDb hQd hPP (by linear_combination gB) (by linear_combination gG)
     (by linear_combination gE)
 
@@ -239,13 +239,13 @@ theorem d4_113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x).R
     (h6 : (sdOf x).m * (sdOf x).θ ≤ (sdOf x).h * (1 - (sdOf x).θ)) (hD4d : (sdOf x).D4 ≤ (sdOf x).d0)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
-    {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96J x) (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
+    {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
     (hz2 : ⟪x 2 - x 1, Tp x (l96J x, xs0)⟫ = 0) : 0 < ⟪x 4 - x 2, Tp x (l96J x, xs0)⟫ := by
   have a := scA_of_c c
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
   have hL4 := WallEdges.L4_pos F W.H.hO W.H.hR
-  have hd3 := d3x_113b c h1t hQ hDb h0 h1 hBC hz2
+  have hd3 := d3x_113b c hQ hDb hBC hz2
   have hg3 := hd3.1
   have he := d6_96J c hQ hBC hz2
   have hB := (show ((sdOf x).p + (sdOf x).m + (sdOf x).h) • (x 2 - x 1) =
@@ -337,11 +337,11 @@ theorem depths113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x
     (h6 : (sdOf x).m * (sdOf x).θ ≤ (sdOf x).h * (1 - (sdOf x).θ)) (hD4d : (sdOf x).D4 ≤ (sdOf x).d0)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
-    {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96J x) (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
+    {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
     (hz2 : ⟪x 2 - x 1, Tp x (l96J x, xs0)⟫ = 0) :
     0 < ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ ∧ 0 < ⟪x 4 - x 2, Tp x (l96J x, xs0)⟫ ∧
       0 < ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ :=
-  ⟨(d3x_113b c h1t hQ hDb h0 h1 hBC hz2).1, d4_113b c h1t hD h6 hD4d hQ hDb h0 h1 hBC hz2, d6_96J c hQ hBC hz2⟩
+  ⟨(d3x_113b c hQ hDb hBC hz2).1, d4_113b c h1t hD h6 hD4d hQ hDb hBC hz2, d6_96J c hQ hBC hz2⟩
 
 theorem finish113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
     (h6 : (sdOf x).m * (sdOf x).θ ≤ (sdOf x).h * (1 - (sdOf x).θ)) (hD4d : (sdOf x).D4 ≤ (sdOf x).d0)
@@ -351,7 +351,7 @@ theorem finish113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x
   obtain ⟨xs0, h0, h1, hz2⟩ := exists_xs0_96J c hQ hz
   have hBC := bc_neg96J c hQ hz
   obtain ⟨n2, n3, n4, n6⟩ := signs96J c h1t hQ h0 h1
-  obtain ⟨d3, d4, d6⟩ := depths113b c h1t hD h6 hD4d hQ hDb h0 h1 hBC hz2
+  obtain ⟨d3, d4, d6⟩ := depths113b c h1t hD h6 hD4d hQ hDb hBC hz2
   exact split_of_tstar96J c hQ h0 hBC hz2 n2 n3 n4 n6 d3 d4 d6
 
 theorem scD_vec_113b (c : WCtx x F s t) :
