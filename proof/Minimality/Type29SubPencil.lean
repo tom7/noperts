@@ -507,7 +507,7 @@ theorem cert_FB_CQ1_NF29_false {x : Fin 7 → ℝ³} (N : NF29 x) (ha2 : N.a2 < 
   have hqA4 : 0 < qA4_sp N.a2 N.b2 N.s N.t := by
     dsimp [qA4_sp]
     have ht1' : 0 < 1 - N.t := sub_pos.mpr ht1
-    nlinarith [mul_pos (neg_pos.mpr ha2) ht1', mul_pos (neg_pos.mpr N.hb2) N.hs]
+    linarith [mul_pos (neg_pos.mpr ha2) ht1', mul_pos (neg_pos.mpr N.hb2) N.hs]
   have hG55 : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ :=
     real_inner_self_pos.mpr (sub_ne_zero.mpr (fun h => absurd (N.inj h) (by decide)))
   have hqc := nf29_q_coords N
@@ -781,7 +781,7 @@ theorem cert_FB_CQ34_mults_pos {a0 b0 h0 a2 b2 h2 s t : ℝ}
   have hh01 : 0 < 1 - h0 := sub_pos.mpr hh0
   have hh2pos : 0 < h2 := by linarith
   have hqA4 : 0 < qA4_sp a2 b2 s t := by
-    dsimp [qA4_sp]; nlinarith [mul_pos (neg_pos.mpr ha2) ht1, mul_pos (neg_pos.mpr hb2) hs]
+    dsimp [qA4_sp]; linarith [mul_pos (neg_pos.mpr ha2) ht1, mul_pos (neg_pos.mpr hb2) hs]
   have hK : 0 < Kstar_sp a0 b0 h0 a2 b2 h2 s t := by
     rw [Kstar_sos]
     have t1 : 0 < s * P4C_sp b0 h0 b2 h2 * G4_sp b0 h0 b2 h2 * qA4_sp a2 b2 s t := by positivity
@@ -831,7 +831,7 @@ theorem cert_FB_CQ34_false {a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35 : ℝ}
     have : 0 < S_sp s t ^ 2 * (h2 - 1) * D0_sp a0 b0 a2 b2 *
         P4C_sp b0 h0 b2 h2 ^ 2 * G4_sp b0 h0 b2 h2 * G55 := by positivity
     linarith
-  nlinarith [mul_nonneg hm20.le hQ20, mul_nonneg hm24.le hQ24, mul_nonneg hm21 hW21,
+  linarith [mul_nonneg hm20.le hQ20, mul_nonneg hm24.le hQ24, mul_nonneg hm21 hW21,
     mul_nonneg hm23.le hW23, mul_nonneg hm12.le hF12]
 
 /-- Positivity corollary of `del12_split` in quadrant II. -/
@@ -886,7 +886,7 @@ theorem nf29_vQ_eq_u23Q (N : NF29 x) :
             N.t * (N.a2 * (1 - N.h0) - N.a0 * (1 - N.h2))))) * (1 - N.t) =
       (N.s + N.t - 1) * ((1 - N.h2) * N.b0 - (1 - N.h0) * N.b2) := by ring
   have c3 : (1 - N.h2) * (-N.h0 - -1) - (1 - N.h0) * (-N.h2 - -1) = (0 : ℝ) := by ring
-  simp only [smul_add, smul_sub, smul_smul, sub_zero, zero_smul, add_zero]
+  simp only [smul_add, smul_sub, smul_smul, zero_smul, add_zero]
   module
 
 theorem nf29_v14_eq (N : NF29 x) :
@@ -964,11 +964,11 @@ private theorem u23Q_params_of_Gstar (N : NF29 x)
     have ha0 : N.a0 < 0 := N.ha0
     have hh21 : 0 < N.h2 - 1 := sub_pos.mpr hh2
     have hh01 : 0 < 1 - N.h0 := sub_pos.mpr hh0
-    nlinarith [mul_pos (neg_pos.mpr ha2) hh01, mul_pos (neg_pos.mpr ha0) hh21]
+    linarith [mul_pos (neg_pos.mpr ha2) hh01, mul_pos (neg_pos.mpr ha0) hh21]
   have hK : 0 < (-N.dG) * N.P5 + N.dG4 * N.P4 := by
     have hP4 : 0 < N.P4 := by dsimp [NF29.P4]; linarith [N.hF5]
     have hP5 : 0 < N.P5 := by dsimp [NF29.P5]; linarith [N.hF4]
-    nlinarith [mul_pos (neg_pos.mpr hdG) hP5, mul_pos hdG4 hP4]
+    linarith [mul_pos (neg_pos.mpr hdG) hP5, mul_pos hdG4 hP4]
   have h4 : 0 < N.D023 - N.DG5 := by
     have : N.D023 - N.DG5 = U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t := by
       dsimp [U4_sp, DG5_sp, D023_sp, D0_sp, G4_sp, G5_sp, NF29.D023, NF29.DG5, NF29.dG4,
@@ -1249,7 +1249,7 @@ theorem cert_FB_CQ1_leaf (N : NF29 x)
   have hP4 : 0 < P4C_sp N.b0 N.h0 N.b2 N.h2 := by dsimp [P4C_sp]; linarith [N.hF4]
   have hqA4 : 0 < qA4_sp N.a2 N.b2 N.s N.t := by
     dsimp [qA4_sp]
-    nlinarith [mul_pos (neg_pos.mpr hk) (sub_pos.mpr ht1), mul_pos (neg_pos.mpr N.hb2) N.hs]
+    linarith [mul_pos (neg_pos.mpr hk) (sub_pos.mpr ht1), mul_pos (neg_pos.mpr N.hb2) N.hs]
   have hG55 : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ :=
     real_inner_self_pos.mpr (sub_ne_zero.mpr (fun h => absurd (N.inj h) (by decide)))
   obtain ⟨r24, q4n, q5n⟩ := cq1_of_not_lexAny29 N hk hh2 hh0 hdG4 hU4 hU5
