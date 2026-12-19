@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type29EdgeTies
-public import Minimality.Type29SlabH0
+public import Minimality.Type29SlabH2
 
 /-!
 # The Stage G open statement with the edge-view cells, exact ties included
@@ -31,6 +31,8 @@ structure EdgeTieResid (N : NF29 x) : Prop where
   e15a : LiveE15a N → Stratum x 5 1 0 4 2
   /-- The slab `1 < h0` (exactly the facings of `E03a`) is closed. -/
   h0 : N.h0 ≤ 1
+  /-- The slab `h2 ≤ h0`: only `1 ≤ s` with `0 < g5` is left (for `1 < s` this is the cell E15a2), or `h0 = h2 = 1`. -/
+  h20 : N.h2 ≤ N.h0 → (0 < g5 N ∧ 1 ≤ N.s) ∨ (N.h0 = 1 ∧ N.h2 = 1)
   /-- Cell W. -/
   cellW : ¬ (0 < g5 N ∧ N.a2 + N.h2 < 1 ∧ N.s < 1)
   /-- Cell E15a3. -/
@@ -50,6 +52,7 @@ theorem edgeTieResid (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
       e15a2 := fun h => e15a2_stratum N hn hD.hb0 h.1 h.2
       e15a := fun h => e15a_stratum N hn hD.hV h.1 h.2.1 h.2.2.1 h.2.2.2
       h0 := Minimality.SlabH0.h0_le_one N hN hD
+      h20 := Minimality.SlabH2.slab_h2 N hN hD
       cellW := fun h => cellW_closed N hD.hOB hn hD.hb0 h.1 h.2.1 h.2.2
       e15a3 := fun h => e15a3_closed N hD.hOB hn hD.hb0 h.1 h.2.1 h.2.2
       pairs := have h := live_pairs N hD.ha2 hD.hb0 hD.hV hn; ⟨h.1, h.2.2⟩ }

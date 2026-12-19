@@ -247,6 +247,7 @@ public import Minimality.Type29ResidueT1
 public import Minimality.Type29StageGOpen
 public import Minimality.Type29EdgeTies
 public import Minimality.Type29SlabH0
+public import Minimality.Type29SlabH2
 public import Minimality.Type29StageGTies
 
 /-!
