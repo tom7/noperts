@@ -84,8 +84,8 @@ theorem vs_dec_pos (F : S0xFac 9 s0x_S24 x) (w : Fin 7) (h3 : F.f 3 (x w) < 0) (
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub, F.zero 2 0 (by decide),
     F.zero 2 2 (by decide), F.zero 2 5 (by decide), sub_zero, mul_zero, add_zero, zero_add] at e2
   refine ⟨α, β, γ, ?_, ?_, h⟩
-  · by_contra hn; push_neg at hn; nlinarith
-  · by_contra hn; push_neg at hn; nlinarith
+  · by_contra hn; push Not at hn; nlinarith
+  · by_contra hn; push Not at hn; nlinarith
 
 theorem vs_ident (hT : Q45TieLocusB1 x) (w : Fin 7) {α β γ : ℝ}
     (h : x w - x 0 = α • (x 2 - x 0) + β • (x 4 - x 0) + γ • (x 5 - x 0)) :
@@ -112,7 +112,7 @@ theorem vs_gam (hT : Q45TieLocusB1 x) {α β γ : ℝ}
     intro h0
     simp [h0] at hc
   rw [t2, t6] at e
-  by_contra hh; push_neg at hh
+  by_contra hh; push Not at hh
   nlinarith [mul_nonneg (sub_nonneg.2 hh) hc.le, mul_pos_of_neg_of_neg hg (neg_neg_of_pos hn)]
 
 /-- V-STAR lemma vstar_cone6 (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
@@ -127,7 +127,7 @@ theorem vstar_cone6 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < �
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub, F.zero 1 0 (by decide),
     F.zero 1 6 (by decide), sub_zero, mul_zero, add_zero, zero_sub] at e1
   have hg : γ < 0 := by
-    by_contra hn; push_neg at hn
+    by_contra hn; push Not at hn
     nlinarith [mul_pos hα (neg_pos.2 n12), mul_pos hβ (neg_pos.2 n14), mul_nonneg hn (neg_pos.2 n15).le]
   exact ⟨α, β, hα, hβ, vs_gam hT h hc hg, vs_ident hT 6 h⟩
 
@@ -148,7 +148,7 @@ theorem vstar_dich (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < ⟪
   have hU := vs_U_pos F
   by_cases hp : 0 < ⟪x 4 - x 0, x 4 - x 2⟫
   · exact Or.inl hp
-  · push_neg at hp
+  · push Not at hp
     right
     rw [h]
     nlinarith [mul_pos hα hU, mul_nonneg (add_pos hα hβ).le (neg_nonneg.2 hp)]
@@ -167,7 +167,7 @@ theorem vstar_elim (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h5 : 1 ≤ o
   have e5 : ⟪x 5 - x 0, x 4 - x 2⟫ = ⟪x 5 - x 1, x 4 - x 2⟫ - ⟪x 0 - x 1, x 4 - x 2⟫ := by
     rw [← inner_sub_left]; congr 1; abel
   by_contra hn
-  push_neg at hn
+  push Not at hn
   obtain ⟨n0, n6⟩ := hn
   have c1 : 0 < oblX2 x 5 * ⟪x 4 - x 2, x 4 - x 2⟫ := mul_pos hb5 hU
   have key : oblX2 x 5 * ⟪x 4 - x 2, x 4 - x 2⟫ =
@@ -322,7 +322,7 @@ theorem vstar_main (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     rcases vstar_dich F hT hc with hp | hn
     · right; rw [vs_x35u hT hd]; exact mul_pos hs hp
     · left; exact hn
-  · push_neg at hb
+  · push Not at hb
     have h1 : 0 ≤ ⟪F.N 1, x 4 - x 2⟫ := by
       rcases hb.lt_or_eq with h | h
       · exact (f1b h).le
@@ -333,7 +333,7 @@ theorem vstar_main (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
       linarith [F.neg 1 4 (by decide)]
     by_cases hk : ⟪x 4 - x 0, x 4 - x 2⟫ ≤ 0
     · exact vstar_rim5a F hT h1 h1' (vstar_kle0 F hT hc hd hs hs1 hk)
-    · push_neg at hk
+    · push Not at hk
       exact vstar_rim5b F hT h1 h1' (by rw [vs_x35u hT hd]; exact mul_pos hs hk)
         (vstar_elim F hT h5 hb ha4 hc4 hb5 hc5)
 

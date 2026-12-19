@@ -61,11 +61,11 @@ theorem j0asm_II (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hm : 0 < s + t - 1 := by linarith
   by_cases ht1 : t ≤ 1
   · exact Or.inl (a132_EAm F hRA hd hs ht0 hst h4 h5 ht1 (Or.inr hs1))
-  push_neg at ht1
+  push Not at ht1
   by_cases htb1 : t * vmBe x < 1
   · exact Or.inl (a131_EB F hRA hd hs ht0 hst h4 h5
       (j0asm_cor hd hs1 ht0 h4 h5 (lac_c4pos F) hc5 hB1) hs1 (Or.inr htb1))
-  push_neg at htb1
+  push Not at htb1
   have hal0 : 0 < vmAl x := vm_alpha_pos F hc hR hd
   have hga : 0 < vmGa x := vm_gamma_pos F hc hR hd
   have hbe : 0 < vmBe x := j0la_beta_pos F hc hR hd
@@ -78,11 +78,11 @@ theorem j0asm_II (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     · exact Or.inr (not_le.1 h)
   by_cases hbg : vmBe x + vmGa x ≤ 1
   · exact Or.inl (a131_EA F hRA hd hs ht0 hst h4 h5 (Or.inr ⟨ht1, hbg⟩))
-  push_neg at hbg
+  push Not at hbg
   by_cases hx7 : vmC x * (vmBe x + vmGa x - 1) < vmAl x * vmA x
   · exact Or.inl (a131_LAC F hRA hd hs ht0 hst h4 h5 hs1.le hx7
       (j0asm_band F hRA hd hs ht0 hst) (fun _ _ => j0asm_mid ht0 hst hD htb1 hga))
-  push_neg at hx7
+  push Not at hx7
   have hn2 : a131nC2 x s ≤ 0 := by
     rw [j0asm_nC2_id]
     linarith

@@ -40,7 +40,7 @@ theorem j0asm4_hmid_s1 {s t : ℝ} (ht0 : 0 < t) (hs1 : s = 1) (hD : (s + t - 1)
   unfold a131nC6 at h2
   by_cases ha : 1 ≤ vmAl x
   · nlinarith [mul_pos ht0 hga]
-  · push_neg at ha
+  · push Not at ha
     exfalso
     have hpos : 0 < (1 + t - 1) * (1 - vmBe x) + (1 - t) * vmAl x := by nlinarith
     nlinarith [mul_pos (mul_pos (sub_pos.2 ht1) hga) hC, mul_pos hpos hA]

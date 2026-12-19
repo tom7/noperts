@@ -253,7 +253,7 @@ private lemma exists_tilt_Wv_ne_two {W u v₁ v₂ : ℝ³} (hW : W ≠ 0)
     {l₁ l₂ : ℝ} (hl : l₁ ≠ l₂) :
     ⟪W, u⟫ ≠ 0 ∨ ⟪W, l₁ • v₁ + v₂⟫ ≠ 0 ∨ ⟪W, l₂ • v₁ + v₂⟫ ≠ 0 := by
   by_contra h
-  push_neg at h
+  push Not at h
   rcases h with ⟨hu, h1, h2⟩
   rw [inner_add_right, real_inner_smul_right] at h1 h2
   have hv1 : ⟪W, v₁⟫ = 0 := by

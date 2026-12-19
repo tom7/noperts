@@ -74,7 +74,7 @@ theorem cut_C6a (x : Fin 7 → ℝ³) (hs : 0 < -(-((oblX6 x 4)-1)*(oblX0 x 5) +
 /-- crow 6 4 3 ≤ 0 gives the cut at `z = α/s` (needs `s > 0`; the hypothesis is the positive-slope case). -/
 theorem cut_C6b (x : Fin 7 → ℝ³) (hs : 0 < -(-((oblX6 x 4)-1)*(oblX0 x 3) + (oblX0 x 4)*((oblX6 x 3)-1) + (oblX0 x 4)*(oblX2 x 3) - (oblX2 x 4)*(oblX0 x 3))) (h : crow x 6 4 3 ≤ 0) :
     0 ≤ cutRow x ((((oblX2 x 4)*((oblX6 x 3)-1) - ((oblX6 x 4)-1)*(oblX2 x 3)) + (omega3 x)*(((oblX6 x 4)-1)*(oblX0 x 3) - (oblX0 x 4)*((oblX6 x 3)-1))) / -(-((oblX6 x 4)-1)*(oblX0 x 3) + (oblX0 x 4)*((oblX6 x 3)-1) + (oblX0 x 4)*(oblX2 x 3) - (oblX2 x 4)*(oblX0 x 3))) :=
-  cut_of_crow (s := -(-((oblX6 x 4)-1)*(oblX0 x 3) + (oblX0 x 4)*((oblX6 x 3)-1) + (oblX0 x 4)*(oblX2 x 3) - (oblX2 x 4)*(oblX0 x 3))) (by rw [crow_C6b] <;> ring) hs (z_of_div hs) h
+  cut_of_crow (s := -(-((oblX6 x 4)-1)*(oblX0 x 3) + (oblX0 x 4)*((oblX6 x 3)-1) + (oblX0 x 4)*(oblX2 x 3) - (oblX2 x 4)*(oblX0 x 3))) (by rw [crow_C6b]) hs (z_of_div hs) h
 
 /-- C6 (row `crow x 6 4 3`) never fails on `r < 1`: `α = (r-1)(b+c-1-a o3) > 0`, `β = p (a o3 - b - c + 1) > 0`.
 (`c ≤ 1` is not needed.) -/

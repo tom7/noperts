@@ -149,7 +149,7 @@ theorem k0p3_pos_a (F : S0xFac 9 s0x_S24 x)
   have hL := k0p2_L_pos x hth6
   have hNN := k0p2_NN_pos F
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith [mul_le_mul_of_nonneg_left hc (mul_pos hL hNN).le, mul_pos (mul_pos hth6 hNN) hb]
 
 theorem k0p3_a_lt_c (F : S0xFac 9 s0x_S24 x)
@@ -163,7 +163,7 @@ theorem k0p3_a_lt_c (F : S0xFac 9 s0x_S24 x)
   have hL := k0p2_L_pos x hth6
   have hNN := k0p2_NN_pos F
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith [mul_le_mul_of_nonneg_left hc (mul_pos hL hNN).le,
     mul_lt_mul_of_pos_left hb (mul_pos hth6 hNN)]
 
@@ -181,7 +181,7 @@ theorem k0p3_c_lt_a2 (F : S0xFac 9 s0x_S24 x)
   have hNN := k0p2_NN_pos F
   have hf := mul_pos_of_neg_of_neg (k0p2_facet3_six_neg F) (k0p2_facet3_two_neg F)
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith [mul_le_mul_of_nonneg_left hc (mul_pos hL hNN).le,
     mul_lt_mul_of_pos_left hth2' (mul_pos hth6 hNN), mul_pos hL hf]
 

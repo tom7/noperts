@@ -271,26 +271,26 @@ theorem r25bbl_alg {s t mu L c4 A Q : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < 
   have hneg : 1 - s - t < 0 := by linarith
   have hM : 0 < (1 - s) * L := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     nlinarith [mul_nonpos_of_nonneg_of_nonpos (mul_pos hc4 hmu).le hcon]
   have hpos2 : 0 < s * mu + s + t - 1 := by nlinarith [mul_pos hs hmu]
   rcases lt_trichotomy s 1 with h | h | h
   · have h1 : 0 < 1 - s := by linarith
     have hL : 0 < L := by
-      by_contra hc; push_neg at hc; nlinarith [mul_nonpos_of_nonneg_of_nonpos h1.le hc]
+      by_contra hc; push Not at hc; nlinarith [mul_nonpos_of_nonneg_of_nonpos h1.le hc]
     have hQ : Q < 0 := by
       have : t * Q < 0 := by rw [hQt]; exact mul_neg_of_pos_of_neg (mul_pos h1 hA) hneg
-      by_contra hc; push_neg at hc; nlinarith [mul_nonneg ht.le hc]
+      by_contra hc; push Not at hc; nlinarith [mul_nonneg ht.le hc]
     refine ⟨hM, hQ.ne, fun hq => absurd hq (not_lt.mpr hQ.le), fun _ => ⟨?_, mul_pos hpos2 hL⟩⟩
     nlinarith [mul_pos (add_pos ht hmu) hL]
   · rw [h] at hM; simp at hM
   · have h1 : 0 < s - 1 := by linarith
     have hL : L < 0 := by
-      by_contra hc; push_neg at hc; nlinarith [mul_nonneg h1.le hc]
+      by_contra hc; push Not at hc; nlinarith [mul_nonneg h1.le hc]
     have hQ : 0 < Q := by
       have : 0 < t * Q := by
         rw [hQt]; nlinarith [mul_pos (mul_pos h1 hA) (neg_pos.mpr hneg)]
-      by_contra hc; push_neg at hc; nlinarith [mul_nonpos_of_nonneg_of_nonpos ht.le hc]
+      by_contra hc; push Not at hc; nlinarith [mul_nonpos_of_nonneg_of_nonpos ht.le hc]
     refine ⟨hM, hQ.ne', fun _ => ⟨?_, mul_neg_of_pos_of_neg hpos2 hL⟩, fun hq => absurd hq (not_lt.mpr hQ.le)⟩
     nlinarith [mul_pos (add_pos ht hmu) (neg_pos.mpr hL)]
 

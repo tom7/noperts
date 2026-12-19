@@ -881,7 +881,7 @@ theorem a133_D03m_lt (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) :
 
 theorem a133_D03m_pos_div (X t : ℝ) (ht : 0 < t) (h : 0 < t * X) : 0 < X := by
   by_contra hn
-  push_neg at hn
+  push Not at hn
   nlinarith
 
 theorem a133_D03m_l46 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : a133_D03m_JIp x s t) (hC : 0 < vmC x) :
@@ -1011,11 +1011,11 @@ theorem a133_D23p_realA (s t Q0 Q3 Q5 : ℝ) (hs : 0 < s) (ht0 : 0 < t) (ht1 : 1
     Q0 < Q5 ∧ Q5 < Q3 := by
   constructor
   · by_contra h
-    push_neg at h
+    push Not at h
     have h1 : Q3 ≤ (1 - s) * Q0 := by nlinarith [mul_le_mul_of_nonneg_left h ht0.le]
     nlinarith [mul_nonneg (sub_nonneg.2 ht1.le) (sub_nonneg.2 h1), mul_pos (mul_pos hs ht0) hQ0]
   · by_contra h
-    push_neg at h
+    push Not at h
     nlinarith [mul_le_mul_of_nonneg_left h ht0.le]
 
 theorem a133_D23p_realB (s t Q0 Q3 Q5 : ℝ) (hs : 0 < s) (ht0 : 0 < t) (ht1 : 1 < t) (hQ0 : 0 < Q0)
@@ -1023,11 +1023,11 @@ theorem a133_D23p_realB (s t Q0 Q3 Q5 : ℝ) (hs : 0 < s) (ht0 : 0 < t) (ht1 : 1
     Q3 < Q5 ∧ Q5 < Q0 := by
   constructor
   · by_contra h
-    push_neg at h
+    push Not at h
     nlinarith [mul_le_mul_of_nonneg_left h ht0.le, mul_lt_mul_of_pos_left hb (sub_pos.2 ht1),
       mul_pos (mul_pos hs ht0) hQ0]
   · by_contra h
-    push_neg at h
+    push Not at h
     nlinarith [mul_le_mul_of_nonneg_left h ht0.le]
 
 theorem a133_D23p_realCD (s t Q0 Q3 Q5 : ℝ) (hs : 0 < s) (ht0 : 0 < t) (ht1 : 1 < t)
@@ -1036,11 +1036,11 @@ theorem a133_D23p_realCD (s t Q0 Q3 Q5 : ℝ) (hs : 0 < s) (ht0 : 0 < t) (ht1 : 
     Q0 < Q5 ∧ Q3 < Q5 := by
   constructor
   · by_contra h
-    push_neg at h
+    push Not at h
     have h1 : Q3 ≤ (1 - s) * Q0 := by nlinarith [mul_le_mul_of_nonneg_left h ht0.le]
     exact absurd (le_antisymm h1 (not_lt.1 hb)) hb'
   · by_contra h
-    push_neg at h
+    push Not at h
     have h1 : (s + t - 1) * Q0 ≤ (t - 1) * Q3 := by nlinarith [mul_le_mul_of_nonneg_left h ht0.le]
     exact absurd (le_antisymm h1 (not_lt.1 ha)) ha'
 

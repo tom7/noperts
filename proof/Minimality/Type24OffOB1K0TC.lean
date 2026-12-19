@@ -93,7 +93,7 @@ theorem tc_f7l (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     rw [key]; nlinarith [mul_pos hpos hQ]
   rw [F.inner_sub]
   by_contra hn
-  push_neg at hn
+  push Not at hn
   nlinarith [mul_nonneg hal.le (sub_nonneg.2 hn)]
 
 theorem tc_f8l (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, x 0 - x 4⟫ < 0 := by
@@ -479,7 +479,7 @@ theorem lexAny_of_Wtie_g (F : S0xFac 9 s0x_S24 x)
   have hq5 : (⟪x 5, wV1 x⟫ - ⟪x 4, wV1 x⟫) + 1 < 0 := by
     have h : t * ((⟪x 5, wV1 x⟫ - ⟪x 4, wV1 x⟫) + 1) = -(s - 1) := by linear_combination hy5
     by_contra hn
-    push_neg at hn
+    push Not at hn
     have := mul_nonneg ht0.le hn
     linarith only [this, h, hs1]
   have m0 : 0 < ⟪x 5, wV1 x⟫ - ⟪x 2, wV1 x⟫ := by

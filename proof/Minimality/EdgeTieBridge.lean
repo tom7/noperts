@@ -19,7 +19,7 @@ theorem exists_mem_open_avoid_hyperplanes {E : Type*} [NormedAddCommGroup E] [In
     {O : Set E} (hO : IsOpen O) (hne : O.Nonempty) {V : Set E} (hV : V.Finite)
     (hv : ∀ v ∈ V, v ≠ 0) : ∃ d ∈ O, ∀ v ∈ V, ⟪v, d⟫ ≠ 0 := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hsub : O ⊆ ⋃ v ∈ V, ((ℝ ∙ v)ᗮ : Set E) := by
     intro d hd
     obtain ⟨v, hvV, hv0⟩ := hcon d hd
@@ -147,7 +147,7 @@ theorem isRupert_edgeView_closedTie (F : S0xFac m S x) (hx : Function.Injective 
       fun h => by have := e1.2 h; linarith
     have B : ¬(0 < -⟪x b - x a, u⟫ ∨ (-⟪x b - x a, u⟫ = 0 ∧ 0 < -⟪x b - x a, d⟫)) :=
       fun h => by have := e2.2 h; linarith
-    push_neg at A B
+    push Not at A B
     have hu0 : ⟪x b - x a, u⟫ = 0 := by linarith [A.1, B.1]
     have := A.2 hu0
     have := B.2 (by linarith)

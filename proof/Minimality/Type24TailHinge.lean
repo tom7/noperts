@@ -1,7 +1,3 @@
-/-
-Copyright (c) 2026 The Nopert Project Authors.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
 
 public import Minimality.Type24TailCerts
@@ -548,7 +544,7 @@ theorem s240_samp_and_cutE {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 
         Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
     have hcutE : 0 < cutE := by
       by_contra hle
-      push_neg at hle
+      push Not at hle
       set d046_2 := -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 2 - Y 0]).det
       set d025_6 := -(Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det
       have idE : Y 5 1 * (d046_2 - cutE) * (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 5 - Y 2]).det +
@@ -748,7 +744,7 @@ theorem s418_samp_and_cutF {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 
         Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
     have hcutF : 0 < cutF := by
       by_contra hle
-      push_neg at hle
+      push Not at hle
       set d025_6 := -(Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det
       set d046_2 := -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 2 - Y 0]).det
       have idF : Y 4 2 * (d025_6 - cutF) * (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 4 - Y 2]).det +

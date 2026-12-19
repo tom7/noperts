@@ -21,7 +21,7 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 namespace Minimality.T24.K0fc
 
 theorem k0ws_key {u w x y : ℝ} (hu : 0 < u) (hx : x < 0) (hy : y < 0) (h : u * x = w * y) : 0 < w := by
-  by_contra hw; push_neg at hw
+  by_contra hw; push Not at hw
   nlinarith [mul_pos hu (neg_pos.2 hx), mul_nonneg (neg_nonneg.2 hw) (neg_nonneg.2 hy.le)]
 
 theorem k0ws_fac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -122,9 +122,9 @@ theorem k0ws_pq {x : Fin 7 → ℝ³} (h3 : K0Orth3 x) (hα : 0 < ⟪x 0 - x 4, 
     rw [this]; module
   obtain ⟨c1, d1⟩ := k0ws_dec_coef _ _ h3.1 hα hβ _ _ hd'.symm.symm
   refine ⟨?_, ?_, ?_⟩
-  · by_contra h; push_neg at h; nlinarith
-  · by_contra h; push_neg at h; nlinarith
-  · by_contra h; push_neg at h; nlinarith
+  · by_contra h; push Not at h; nlinarith
+  · by_contra h; push Not at h; nlinarith
+  · by_contra h; push Not at h; nlinarith
 
 def k0ws_cd (A1 B1 C1 A2 B2 C2 A3 B3 C3 : ℝ) : ℝ :=
   (B1 * C2 - C1 * B2) * A3 + (C1 * A2 - A1 * C2) * B3 + (A1 * B2 - B1 * A2) * C3
@@ -195,7 +195,7 @@ theorem k0ws_facts (a1 b1 c1 a2 b2 g : ℝ) (ha1 : 1 ≤ a1) (hb1 : 0 < b1) (hc1
   have hfar : c1 < g := by
     by_cases hc : c1 < 1
     · linarith
-    · by_contra h; push_neg at h
+    · by_contra h; push Not at h
       have hc' : 1 < c1 := by linarith
       nlinarith [mul_nonneg hc1.le hA4, mul_pos (sub_pos.2 hc') hF04,
         mul_nonpos_of_nonneg_of_nonpos hb1.le (sub_nonpos.2 h)]
@@ -206,7 +206,7 @@ theorem k0ws_facts (a1 b1 c1 a2 b2 g : ℝ) (ha1 : 1 ≤ a1) (hb1 : 0 < b1) (hc1
   have hy : 0 < (1 - c1) * a2 + (g - 1) * a1 := by
     by_cases hc : c1 ≤ 1
     · nlinarith [mul_nonneg (sub_nonneg.2 hc) ha2.le, mul_pos (sub_pos.2 hg) (by linarith : (0:ℝ) < a1)]
-    · push_neg at hc
+    · push Not at hc
       have h : 0 < b1 * ((1 - c1) * a2 + (g - 1) * a1) := by
         nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ a1) hA4, mul_pos (sub_pos.2 hc) hF54]
       exact (pos_iff_pos_of_mul_pos h).1 hb1
@@ -303,7 +303,7 @@ theorem k0ws_window (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 1 ≤ a1) (hc1 : 0 < c1)
     refine ⟨w1, w2, w3, w4, ?_⟩
     have := (lt_div_iff₀ hny).1 (lt_of_lt_of_le h2 (min_le_right _ _))
     linarith
-  · push_neg at hy
+  · push Not at hy
     refine ⟨lo, (b2 + g - 1) / a2, hl0.le, hlt1, ?_⟩
     intro ν h1 h2
     obtain ⟨w1, w2, w3, w4⟩ := common ν h1 h2
@@ -391,14 +391,14 @@ theorem k0ws_choose (α β : ℝ) (hα : 0 < α) (hβ : 0 < β)
     have hl1' : lam < 1 := by
       have h := lt_of_lt_of_le hν2 (min_le_right _ _)
       have h' := (div_lt_div_iff₀ hβ hβ).1 h
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith [mul_pos hα hβ]
     refine ⟨lam, hlam, W016, W126, W7, W5a, W5b, W012, W123, Or.inl ⟨hl1', ?_, ?_, ?_, ?_⟩⟩
     · nlinarith [mul_pos hlam hb1]
     · intro h; apply t1; linarith
     · intro h; apply t2; linarith
     · intro h; apply t3; linarith
-  · push_neg at hr
+  · push Not at hr
     obtain ⟨lam, hl1, hl2, t1, t2, t3⟩ := k0fc4_avoid3 (lo * β / α) (hi * β / α)
       (hint _ _ hlohi) a1 (b1 - 1) a2 (b2 - 1) 1 0
       (Or.inl (by linarith : a1 ≠ 0)) (Or.inl ha2.ne') (Or.inl one_ne_zero)
@@ -407,7 +407,7 @@ theorem k0ws_choose (α β : ℝ) (hα : 0 < α) (hβ : 0 < β)
     have hl1' : 1 < lam := by
       have h1 := (div_le_iff₀ hβ).1 hr
       have h2 := (div_lt_iff₀ hα).1 hl1
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith
     have hlam : 0 < lam := by linarith
     obtain ⟨w1, w2, w3, w4, w5⟩ := hW (lam * α / β) hν1 hν2

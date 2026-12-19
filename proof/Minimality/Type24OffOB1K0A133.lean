@@ -437,7 +437,7 @@ theorem a133_V05m_f7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (hs1 : s 
   rw [h1, h2, h3, z3] at key
   rw [h1]
   by_contra h
-  push_neg at h
+  push Not at h
   nlinarith [mul_nonneg ht0.le h]
 
 /-- Facet 8 at level 1. -/
@@ -456,7 +456,7 @@ theorem a133_V05m_f8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1) (ht0 : 0
   rw [h1, h2, h3, z3, z4] at key
   rw [h1]
   by_contra h
-  push_neg at h
+  push Not at h
   nlinarith [mul_nonneg ht0.le h]
 
 /-- Facet 2 on the K2-A levels (whole-facet letter): `LexPos3` of `(0, ⟪N2,x4-x6⟫, ⟪N2,x0-x4⟫)`. -/
@@ -474,7 +474,7 @@ theorem a133_V05m_f2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6
     linarith
   have hc : ⟪F.N 2, x 6 - x 4⟫ ≤ 0 := by
     by_contra hn
-    push_neg at hn
+    push Not at hn
     nlinarith [mul_pos a5 hn, mul_nonneg (neg_nonneg.2 hDK) (neg_pos.2 f6).le]
   have e46 : x 4 - x 6 = -(x 6 - x 4) := (neg_sub _ _).symm
   have hb : 0 ≤ ⟪F.N 2, x 4 - x 6⟫ := by
@@ -531,7 +531,7 @@ theorem a133_V05m_lex36 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     ring
   have hX : ⟪x 3 - x 4, x 0 - x 5⟫ < 0 := by
     by_contra hn
-    push_neg at hn
+    push Not at hn
     nlinarith [mul_nonneg ht0.le hn]
   have a3 : ⟪x 6, x 0 - x 5⟫ - ⟪x 3, x 0 - x 5⟫ = ⟪x 6 - x 4, x 0 - x 5⟫ - ⟪x 3 - x 4, x 0 - x 5⟫ := by
     rw [← inner_sub_left, ← inner_sub_left]
@@ -740,7 +740,7 @@ theorem a133_V05m_z25 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     have hpos : 0 < t ^ 2 * ⟪x 5 - x 2, x 0 - x 5⟫ := by
       rw [hD]; exact mul_pos_of_neg_of_neg (by linarith) hN
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     nlinarith [mul_nonneg (sq_nonneg t) (neg_nonneg.2 hneg)]
 
 /-- Rim atom `z5 < z3` of the K2-A view (lex). -/
@@ -770,7 +770,7 @@ theorem a133_V05m_z53 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     rw [hD3]; linarith
   have hD' : 0 < ⟪x 3 - x 5, x 0 - x 5⟫ := by
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     nlinarith [mul_nonneg (sq_nonneg t) (neg_nonneg.2 hneg)]
   show LexPos3 (⟪x 3, x 0 - x 5⟫ - ⟪x 5, x 0 - x 5⟫) (⟪x 3, x 4 - x 6⟫ - ⟪x 5, x 4 - x 6⟫)
     (⟪x 3, x 0 - x 4⟫ - ⟪x 5, x 0 - x 4⟫)

@@ -139,7 +139,7 @@ theorem sp5_H35 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x)
   have pbe : 1 < be := by
     rw [hbe, one_lt_div_of_neg f3_2]; exact hX6
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   set P := ⟪x 5 - x 0, x 5 - x 0⟫
   set H := ⟪x 3 - x 0, x 5 - x 0⟫
   have hk1 : ⟪x 4, x 5 - x 0⟫ - ⟪x 5, x 5 - x 0⟫ < 0 := by

@@ -81,7 +81,7 @@ theorem j0asm_III_s1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   by_cases hx7 : vmC x * (vmBe x + vmGa x - 1) < vmAl x * vmA x
   · exact Or.inl (a131_LAC F hRA hd hs ht0 hst h4 h5 hs1.ge hx7
       (j0asm_band F hRA hd hs ht0 hst) (fun h1 _ => by linarith))
-  push_neg at hx7
+  push Not at hx7
   by_cases hfb : (vmC x / vmB x * (s + t - 1) * vmGa x <
           vmC x * (vmBe x + vmGa x - 1) / (vmAl x * vmA x) * (t - 1) * vmGa x - a131nC6 x s t ∧
        oblX0 x 4 < vmC x / vmB x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) +
@@ -103,14 +103,14 @@ theorem j0asm_III (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
   by_cases hr : vmAl x * t < s + t - 1 ∨ 1 < s
   · exact Or.inl (a132_EAm F hRA hd hs ht0 hst h4 h5 ht1 hr)
-  push_neg at hr
+  push Not at hr
   obtain ⟨hal, hs1⟩ := hr
   by_cases hr2 : t < 1 ∧ 1 ≤ s
   · exact Or.inl (a131_EA F hRA hd hs ht0 hst h4 h5 (Or.inl ⟨hr2.1, Or.inl hr2.2⟩))
   have htb : 1 < t * vmBe x := j0asm3_tbe ht0 hst hD hal
   have hbe1 : 1 < vmBe x := by
     by_contra hb
-    push_neg at hb
+    push Not at hb
     linarith [mul_le_mul_of_nonneg_right ht1 hbe.le]
   have hbg : 1 < vmBe x + vmGa x := by linarith
   by_cases hL34 : (s < 1 ∨ 1 < vmAl x) ∧ ((1 < oblX6 x 3 ∧ vmC x * vmGa x < vmBe x * vmB x) ∨

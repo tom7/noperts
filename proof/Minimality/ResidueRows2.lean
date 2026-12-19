@@ -27,7 +27,7 @@ theorem rho_4_6_1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
   rw [e30, e31, e32] at *
   by_contra hT
-  push_neg at hT
+  push Not at hT
   linarith [mul_pos (neg_pos.mpr b2) hT, mul_nonneg p40.le hg1, mul_pos (neg_pos.mpr b1) d4]
 
 theorem rho_4_6_5 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
@@ -45,7 +45,7 @@ theorem rho_4_6_5 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
   rw [e30, e31, e32] at *
   by_contra hT
-  push_neg at hT
+  push Not at hT
   linarith [mul_pos ht hT, e2, mul_nonneg hst.le hg1]
 
 theorem depthZ40' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)

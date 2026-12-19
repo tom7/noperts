@@ -136,7 +136,7 @@ theorem isRupert_edgeOn_closedTie' (F : S0xFac m S x) (hx : Function.Injective x
       fun h => by have := e1.2 h; linarith
     have B : ¬(0 < -⟪x b - x a, u⟫ ∨ (-⟪x b - x a, u⟫ = 0 ∧ 0 < -⟪x b - x a, d⟫)) :=
       fun h => by have := e2.2 h; linarith
-    push_neg at A B
+    push Not at A B
     have hu0 : ⟪x b - x a, u⟫ = 0 := by linarith [A.1, B.1]
     have := A.2 hu0
     have := B.2 (by linarith)

@@ -167,11 +167,11 @@ theorem k0asm_R5_g2 {x : Fin 7 → ℝ³} {s t : ℝ}
     1 < oblX0 x 4 ∧ vmA x * vmAl x < vmC x * vmGa x * (1 - 1 / oblX0 x 4) := by
   have h4' : 1 < oblX0 x 4 := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hnG2 ⟨c1, c2, fun h' => absurd h' (not_lt.2 h)⟩
   refine ⟨h4', ?_⟩
   by_contra hl
-  push_neg at hl
+  push Not at hl
   exact hnG2 ⟨c1, c2, fun _ => hl⟩
 
 theorem k0asm_R5_fin (F : S0xFac 9 s0x_S24 x)
@@ -206,12 +206,12 @@ theorem k0asm_R5 (F : S0xFac 9 s0x_S24 x)
   by_cases hX : vmC x * vmGa x < vmA x * vmAl x
   · exact lexAny_of_vacstar_g F hkJ hc hRA hdec hs ht0 hDK ht1.le (Or.inl ht1) hB1 hh7
       (by rw [div_lt_div_iff₀ hA hga]; nlinarith [hX])
-  · push_neg at hX
+  · push Not at hX
     rcases lt_trichotomy (vmBe x) 1 with hbe | hbe | hbe
     · have hU := k0asm_ord_U F hkJ hc hRA hdec hs ht0 hst hDK ht1 hbe hX
       by_cases hxW : vmC x * wKap7 x < vmA x
       · exact a130_Wneg F hkJ hc hRA hdec hs ht0 hst hDK hB3 h4 hs1 hh7 hk7 hxW (Or.inl ⟨ht1, hU⟩)
-      · push_neg at hxW
+      · push Not at hxW
         exact k0asm_R5_fin F hkJ hc hRA hdec hs ht1 hDK hh7
           (by linarith [mul_comm (wKap7 x) (vmC x)]) hU.le hnG2
     · exact k0asm_R5_fin F hkJ hc hRA hdec hs ht1 hDK hh7
@@ -220,7 +220,7 @@ theorem k0asm_R5 (F : S0xFac 9 s0x_S24 x)
     · have hW := k0asm_ord_W F hc hRA hdec hbe hX
       by_cases hWc : (t - 1) * vmC x < (s + t - 1) * wKap6 x t * vmA x
       · exact lexAny_of_W_g F hkJ hc hRA hdec ht0 hst hDK hΔ h4 hW (Or.inr hWc)
-      · push_neg at hWc
+      · push Not at hWc
         exact k0asm_R5_fin F hkJ hc hRA hdec hs ht1 hDK hh7 hW.le hWc hnG2
 
 end Minimality.T24.OSpec

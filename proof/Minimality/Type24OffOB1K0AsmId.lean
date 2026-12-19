@@ -47,7 +47,7 @@ theorem k0asm_be_t1 (F : S0xFac 9 s0x_S24 x)
   constructor
   · intro hneg
     by_contra hle
-    push_neg at hle
+    push Not at hle
     have hnp : k0c2 x * (vmBe x - 1) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos hpos.le (by linarith)
     linarith
@@ -275,7 +275,7 @@ theorem k0asm_k7_nonneg (F : S0xFac 9 s0x_S24 x)
     nlinarith [mul_pos hm ha4, hpos]
   · have ha4' : 1 < oblX0 x 4 := by linarith
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     apply hcell
     unfold K0Cell64
     refine ⟨hkJ, hc, hRA, ha4', ht1, ?_⟩

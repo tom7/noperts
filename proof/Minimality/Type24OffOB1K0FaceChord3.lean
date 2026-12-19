@@ -231,7 +231,7 @@ theorem k0fc_mid_of (x4 x0 x3 xq : ℝ³) (A B C s δ ν : ℝ) (hC : C = 0) (x6
   rw [e, ← h1, ← h2]; module
 
 theorem k0fc_pos_of2 {β E : ℝ} (hβ : 0 < β) (h : 0 < 2 * β * E) : 0 < E := by
-  by_contra hE; push_neg at hE; nlinarith [mul_nonneg hβ.le (neg_nonneg.mpr hE)]
+  by_contra hE; push Not at hE; nlinarith [mul_nonneg hβ.le (neg_nonneg.mpr hE)]
 
 
 theorem k0fc_ne_of_facet {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i j : Fin 7)
@@ -258,7 +258,7 @@ theorem k0fc_coefC {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (A
   rw [F.zero 3 0 (by decide), F.zero 3 3 (by decide), F.zero 3 4 (by decide)] at this
   have h1 := F.neg 3 v h
   have h2 := F.neg 3 6 (by decide)
-  by_contra hC; push_neg at hC
+  by_contra hC; push Not at hC
   nlinarith
 
 theorem k0fc_coefA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (A B C : ℝ)
@@ -268,7 +268,7 @@ theorem k0fc_coefA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (A
   rw [F.zero 8 6 (by decide), F.zero 8 3 (by decide), F.zero 8 4 (by decide)] at this
   have h1 := F.neg 8 v h
   have h2 := F.neg 8 0 (by decide)
-  by_contra hC; push_neg at hC
+  by_contra hC; push Not at hC
   nlinarith
 
 theorem k0fc_coefB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (A B C : ℝ)
@@ -278,7 +278,7 @@ theorem k0fc_coefB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (A
   rw [F.zero 4 6 (by decide), F.zero 4 0 (by decide), F.zero 4 4 (by decide)] at this
   have h1 := F.neg 4 v h
   have h2 := F.neg 4 3 (by decide)
-  by_contra hC; push_neg at hC
+  by_contra hC; push Not at hC
   nlinarith
 
 def k0fc_rimR1 : ZMod 4 → Fin 7 := ![0, 1, 2, 3]

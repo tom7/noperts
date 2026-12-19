@@ -76,7 +76,7 @@ theorem ve8_D06_alg (a b c J B M P Q R G Ii : ℝ) (ha : 0 < a) (hb : 0 < b) (hc
     (hR : R = -Ii + J)
     (hP0 : P ≤ 0) (hR0 : P = 0 → R ≤ 0) : 0 < Q := by
   by_contra hQ0
-  push_neg at hQ0
+  push Not at hQ0
   have h2 : 0 ≤ -(a * J) := by nlinarith [mul_nonneg ha.le (neg_nonneg.2 hJ)]
   have h3 : 0 ≤ -(b * B) := by nlinarith [mul_nonneg hb.le (neg_nonneg.2 hB)]
   have h4 : 0 ≤ (1 - c) * M := mul_nonneg (by linarith) hM
@@ -130,12 +130,12 @@ theorem ve8_D06 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (
     rw [e1, e2, inner_neg_left, inner_sub_right]; ring
   have hP0 : ⟪x 1 - x 0, x 3 - x 6⟫ ≤ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hA1 (ve8_D06_piece x F hC hb3' (Or.inl h))
   have hR0 : ⟪x 1 - x 0, x 3 - x 6⟫ = 0 → ⟪x 1 - x 0, x 2 - x 6⟫ ≤ 0 := by
     intro h0
     by_contra h
-    push_neg at h
+    push Not at h
     exact hA1 (ve8_D06_piece x F hC hb3' (Or.inr ⟨h0, h⟩))
   exact ve8_D06_alg (a := oblX0 x 3) (b := oblX2 x 3) (c := oblX6 x 3)
     (J := ⟪x 0 - x 1, x 6 - x 1⟫) (B := ⟪x 2 - x 1, x 6 - x 1⟫) (M := ⟪x 6 - x 1, x 6 - x 1⟫)

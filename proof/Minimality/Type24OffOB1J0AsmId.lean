@@ -147,7 +147,7 @@ theorem j0asm_cor {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 -
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hc4 : 0 < oblX6 x 4) (hc5 : 0 < oblX6 x 5)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5 := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have h5e : oblX0 x 5 = 1 := le_antisymm hcon.2 h5
   exact a132_wall_a5 hd h5e hs1.le ht0 h4 hc4 hc5 hB1
 

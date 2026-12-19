@@ -172,7 +172,7 @@ theorem sp4_t_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have a := F.neg 4 3 (by decide)
   have b := F.neg 4 5 (by decide)
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith
 
 theorem sp4_s_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
@@ -183,7 +183,7 @@ theorem sp4_s_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have a := F.neg 2 3 (by decide)
   have b := F.neg 2 4 (by decide)
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith
 
 /-- `c = ⟪e4, e5⟫ > 0` from `¬ HlexB1` and the tie. -/
@@ -191,7 +191,7 @@ theorem sp4_c_pos (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) : 0 < ⟪x 4 - x 
   have h4 : x 4 - x 0 ≠ 0 := ViewGen.sub_ne_zero_of_ne F (by decide)
   have hee : 0 < ⟪x 4 - x 0, x 4 - x 0⟫ := real_inner_self_pos.mpr h4
   by_contra hc
-  push_neg at hc
+  push Not at hc
   apply hnH
   refine ⟨4, by simp, 0, by simp, ?_⟩
   rcases lt_or_eq_of_le hc with h | h
@@ -204,7 +204,7 @@ theorem sp4_x6x4 (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x) :
     rw [inner_sub_left]; linarith [hT.2]
   refine ⟨e5, ?_⟩
   by_contra hc
-  push_neg at hc
+  push Not at hc
   apply hnH
   refine ⟨4, by simp, 6, by simp, Or.inr ⟨?_, ?_⟩⟩
   · rw [← neg_sub, inner_neg_left, e5, neg_zero]
