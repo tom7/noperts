@@ -242,6 +242,7 @@ public import Minimality.LeafBGt
 public import Minimality.LeafBFinal
 public import Minimality.Type29StageGCells
 public import Minimality.Type29ArcView
+public import Minimality.Type29SlabT1
 public import Minimality.Type29StageGOpen
 
 /-!
@@ -910,7 +911,7 @@ private theorem type24_open :
 /-- **The open Type 29 obligation** (Stage G of the 12-18 plan, nopert229 notes/TYPE29-PLAN.md): the
 cap-sandwich residue with the residual arc / wall hypotheses, minus the proved Stage G cells
 `Minimality.H29.StageGCells` (I, II: Astra A163 two-mask theorem; III, IV, T0 .. T3: one-leaf theorems;
-V: `W2.l1_cell'`).
+V: `W2.l1_cell'`; `CellT1Slab`: one leaf, with exact ties, off the stratum `ResidueT1` at `t = 1`).
 It follows from the cleaner target `Minimality.H29.StageGClean29` (no upstream residual hypotheses) by
 `Minimality.H29.stageGOpen29R_of_clean`. -/
 private theorem type29_stageG_open : Minimality.H29.StageGOpen29R := by

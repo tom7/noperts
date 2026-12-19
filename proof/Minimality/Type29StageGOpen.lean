@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29StageGOneLeafB
+public import Minimality.Type29SlabT1
 public import Minimality.Type29TurnBridge
 
 /-!
@@ -28,7 +29,8 @@ def CellV (N : NF29 x) : Prop :=
 
 /-- The union of the closed Stage G cells. -/
 def StageGCells (N : NF29 x) : Prop :=
-  CellI N ∨ CellII N ∨ CellIII N ∨ CellIV N ∨ CellV N ∨ CellT0 N ∨ CellT1 N ∨ CellT2 N ∨ CellT3 N
+  CellI N ∨ CellII N ∨ CellIII N ∨ CellIV N ∨ CellV N ∨ CellT0 N ∨ CellT1 N ∨ CellT2 N ∨ CellT3 N ∨
+    (CellT1Slab N ∧ ¬ ResidueT1 N)
 
 /-- The domain of Stage G: class K1a, obtuse corner `OB6`, off the stratum `Z`. -/
 structure StageGDomain (N : NF29 x) : Prop where
@@ -43,15 +45,16 @@ theorem not_cellV_of_genResid (N : NF29 x) (hD : StageGDomain N) (hres : H29GenR
   hD.hZ (W2.l1_cell' N ((W2.v29_eq N).trans_le hD.hV.le)
     ⟨sub_pos.mpr N.hst, hC.1, hC.2.1, hD.hb0, hC.2.2.1, hC.2.2.2⟩ hres hD.hOB)
 
-/-- On the domain, every closed cell contradicts the generic residual. -/
-theorem not_stageGCells_of_genResid (N : NF29 x) (hD : StageGDomain N)
+/-- On the domain, no Nopert with the generic residual lies in a closed cell. -/
+theorem not_stageGCells_of_genResid (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (hres : H29GenResid N.facets) : ¬ StageGCells N := by
   obtain ⟨h1, h2⟩ := not_cells_of_genResid N hD.ha2 hD.hb0 hD.hOB hres
-  rintro (h | h | h | h | h | h | h | h | h)
+  rintro (h | h | h | h | h | h | h | h | h | h)
   exacts [h1 h, h2 h, not_cellIII_of_genResid N hD.hOB hres h, not_cellIV_of_genResid N hD.hOB hres h,
     not_cellV_of_genResid N hD hres h, not_cellT0_of_genResid N hD.hOB hres h,
     not_cellT1_of_genResid N hD.hb0 hD.hOB hres h, not_cellT2_of_genResid N hD.hOB hres h,
-    not_cellT3_of_genResid N hD.hb0 hD.hOB hres h]
+    not_cellT3_of_genResid N hD.hb0 hD.hOB hres h,
+    h.2 (residueT1_of_cellT1Slab N hN hD.hb0 hD.hOB h.1)]
 
 theorem Chamber29Remaining.stageGDomain {N : NF29 x} (h : Chamber29Remaining N) : StageGDomain N where
   ha2 := h.1.1
@@ -80,6 +83,6 @@ theorem stageGOpen29R_of_clean (h : StageGClean29) : StageGOpen29R :=
 theorem type29_remaining_false_of_stageGR (hG : StageGOpen29R) {N : NF29 x}
     (hN : IsNopert (univ.image x)) (h : CapSandwichHole29 N) (hArc : ForwardArcResidual29 N)
     (hWall : WallAdjacentResidual29 N) : False :=
-  hG hN h hArc hWall (not_stageGCells_of_genResid N h.1.1.stageGDomain h.1.1.genResid)
+  hG hN h hArc hWall (not_stageGCells_of_genResid N hN h.1.1.stageGDomain h.1.1.genResid)
 
 end Minimality.H29
