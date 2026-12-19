@@ -335,7 +335,7 @@ theorem d3xb_j (c : WCtx x F s t)
   have hθ : WallEdges.chi x = (sdOf x).θ * DD x := hch
   have hth : th x = (sdOf x).θ := rfl
   rw [hdl, hθ, hth] at gB gG gE
-  exact d3s113b (xs := xs0) (QQ := QQ x) (PP := PP x) (DD := DD x) _ _ _ _ _ _ _ _ _ _ a.hp a.hm a.hh a.hθ0 a.hθ1 a.hd0 hDD hl
+  exact d3s113b (xs := xs0) (QQ := QQ x) (PP := PP x) (DD := DD x) _ _ _ _ _ _ _ _ _ _ a.hp a.hm a.hh a.hθ0 a.hd0 hl
     (by linarith) c8.c1 he hDb hQd hPP (by linear_combination gB) (by linear_combination gG)
     (by linear_combination gE)
 
