@@ -908,7 +908,8 @@ private theorem type24_open :
 
 /-- **The open Type 29 obligation** (Stage G of the 12-18 plan, nopert229 notes/TYPE29-PLAN.md): the
 cap-sandwich residue with the residual arc / wall hypotheses, minus the proved Stage G cells
-`Minimality.H29.StageGCells` (I, II: Astra A163 two-mask theorem; III, IV: one-leaf sign theorems; V: `W2.l1_cell'`).
+`Minimality.H29.StageGCells` (I, II: Astra A163 two-mask theorem; III, IV, T0 .. T3: one-leaf theorems;
+V: `W2.l1_cell'`).
 It follows from the cleaner target `Minimality.H29.StageGClean29` (no upstream residual hypotheses) by
 `Minimality.H29.stageGOpen29R_of_clean`. -/
 private theorem type29_stageG_open : Minimality.H29.StageGOpen29R := by

@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29StageGOneLeaf
+public import Minimality.Type29StageGOneLeafB
 public import Minimality.Type29TurnBridge
 
 /-!
@@ -28,7 +28,7 @@ def CellV (N : NF29 x) : Prop :=
 
 /-- The union of the closed Stage G cells. -/
 def StageGCells (N : NF29 x) : Prop :=
-  CellI N ∨ CellII N ∨ CellIII N ∨ CellIV N ∨ CellV N
+  CellI N ∨ CellII N ∨ CellIII N ∨ CellIV N ∨ CellV N ∨ CellT0 N ∨ CellT1 N ∨ CellT2 N ∨ CellT3 N
 
 /-- The domain of Stage G: class K1a, obtuse corner `OB6`, off the stratum `Z`. -/
 structure StageGDomain (N : NF29 x) : Prop where
@@ -47,9 +47,11 @@ theorem not_cellV_of_genResid (N : NF29 x) (hD : StageGDomain N) (hres : H29GenR
 theorem not_stageGCells_of_genResid (N : NF29 x) (hD : StageGDomain N)
     (hres : H29GenResid N.facets) : ¬ StageGCells N := by
   obtain ⟨h1, h2⟩ := not_cells_of_genResid N hD.ha2 hD.hb0 hD.hOB hres
-  rintro (h | h | h | h | h)
+  rintro (h | h | h | h | h | h | h | h | h)
   exacts [h1 h, h2 h, not_cellIII_of_genResid N hD.hOB hres h, not_cellIV_of_genResid N hD.hOB hres h,
-    not_cellV_of_genResid N hD hres h]
+    not_cellV_of_genResid N hD hres h, not_cellT0_of_genResid N hD.hOB hres h,
+    not_cellT1_of_genResid N hD.hb0 hD.hOB hres h, not_cellT2_of_genResid N hD.hOB hres h,
+    not_cellT3_of_genResid N hD.hb0 hD.hOB hres h]
 
 theorem Chamber29Remaining.stageGDomain {N : NF29 x} (h : Chamber29Remaining N) : StageGDomain N where
   ha2 := h.1.1
