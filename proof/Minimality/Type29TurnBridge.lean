@@ -507,3 +507,49 @@ theorem cellL1_sat : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ,
   ⟨-41/2048, 171/512, 5/1024, -41/4096, -5/1024, 411/2048, 3071/4096, 3081/4096, by norm_num⟩
 
 end Minimality.H29.W2
+
+/-! ### L1 ray turns from K1a (Sonnet t29W3): `W0 = t V - F4 S`, `W4 = (1 - s) V - F5 S` -/
+
+namespace Minimality.H29.W2
+open StageG
+variable {x : Fin 7 → ℝ³}
+
+/-- K1a: `V = h f - k d` with `d = 1 - a0 - b0 - h0`, `f = 1 - a2 - b2 - h2`, `h = h0`, `k = h2`. -/
+noncomputable def V29 (N : NF29 x) : ℝ :=
+  N.h0 * (1 - N.a2 - N.b2 - N.h2) - N.h2 * (1 - N.a0 - N.b0 - N.h0)
+
+/-- Identity: `W0 = t V - F4 S`. -/
+theorem w0_identity (N : NF29 x) :
+    W0L1 N = N.t * V29 N - (N.h2 * N.b0 - N.h0 * N.b2) * (N.s + N.t - 1) := by
+  unfold W0L1 V29; ring
+
+/-- Identity: `W4 = (1-s) V - F5 S`. -/
+theorem w4_identity (N : NF29 x) :
+    W4L1 N = (1 - N.s) * V29 N - (N.h0 * N.a2 - N.h2 * N.a0) * (N.s + N.t - 1) := by
+  unfold W4L1 V29; ring
+
+/-- `W0L1 <= 0` from NF29 and K1a (`V < 0`; `V <= 0` suffices). -/
+theorem w0_le (N : NF29 x) (hV : V29 N ≤ 0) : W0L1 N ≤ 0 := by
+  have h1 := N.hF4; have h2 := N.hst; have h3 := N.ht
+  rw [w0_identity]
+  nlinarith [mul_nonneg h3.le (neg_nonneg.2 hV), mul_pos h1 (show 0 < N.s + N.t - 1 by linarith)]
+
+/-- `W4L1 <= 0` from NF29, `s <= 1` and K1a. -/
+theorem w4_le (N : NF29 x) (hs1 : N.s ≤ 1) (hV : V29 N ≤ 0) : W4L1 N ≤ 0 := by
+  have h1 := N.hF5; have h2 := N.hst
+  rw [w4_identity]
+  nlinarith [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 hV), mul_pos h1 (show 0 < N.s + N.t - 1 by linarith)]
+
+/-- Variant of `l1_cell` with `W0, W4 <= 0` replaced by K1a. -/
+theorem l1_cell' (N : NF29 x) (hV : V29 N ≤ 0)
+    (hC : 0 < S N ∧ N.s < 1 ∧ N.t < 1 ∧ 0 < N.b0 ∧ 0 < g5 N ∧ N.a2 + N.h2 < 1)
+    (hres : H29GenResid N.facets) (hOB : OB6 x) : Z29 x :=
+  l1_cell N ⟨hC.1, hC.2.1, hC.2.2.1, hC.2.2.2.1, hC.2.2.2.2.1, hC.2.2.2.2.2,
+    w0_le N hV, w4_le N hC.2.1.le hV⟩ hres hOB
+
+
+/-- `V29` is the bridge's `NF29.V` (K1a sign: `N.V < 0`). -/
+theorem v29_eq (N : NF29 x) : V29 N = N.V := by
+  unfold V29 NF29.V; ring
+
+end Minimality.H29.W2
