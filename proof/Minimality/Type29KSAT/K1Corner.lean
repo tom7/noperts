@@ -3,6 +3,7 @@ module
 public import Minimality.Type29TSAT.TTop
 public import Minimality.LevelCorner
 public import Minimality.CSLCorner
+public import Minimality.GenericCorner
 public import Minimality.Oct9Par
 public import Minimality.BadViews
 public import Minimality.Type29SAT.Nf
@@ -72,67 +73,12 @@ theorem lcsl29 (F : S0xFac 9 s0x_S29 x) (J M K P Wv : Fin 7) (tg te tf : Fin 9)
     (hlev : ⟪F.N te, x P - x J⟫ = 0)
     (hNj : ∀ i : Fin 7, i.val < 3 → i ∉ s0x_S29 te → i ≠ P → ⟪x i - x J, x J - x 6⟫ < 0)
     (hWf : 0 < ⟪x Wv - x M, x M - x 6⟫) :
-    IsRupert (univ.image x) := by
-  have hteM : M ∈ s0x_S29 te := (hte M).2 (Or.inr (Or.inl rfl))
-  have hteK : K ∈ s0x_S29 te := (hte K).2 (Or.inr (Or.inr (Or.inl rfl)))
-  have hte6 : (6 : Fin 7) ∈ s0x_S29 te := (hte 6).2 (Or.inr (Or.inr (Or.inr rfl)))
-  have hteW : Wv ∈ s0x_S29 te := (hte Wv).2 (Or.inl rfl)
-  obtain ⟨heN, hepar⟩ := edge_par F (inj_of_fac F) 6 J M K te hM6 hK6 hJK hJM hMK hteM hteK hte6 hJte
-  have hMJ : ⟪x M - x 6, x J - x 6⟫ = 0 := by rw [real_inner_comm]; exact hJM
-  obtain ⟨hfN, hfpar⟩ := edge_par F (inj_of_fac F) 6 M J K tf hJ6 hK6 hMK hMJ hJK htf.1 htf.2.1 htf.2.2.1 htf.2.2.2
-  have hee : 0 < ⟪x J - x 6, x J - x 6⟫ := real_inner_self_pos.2 (sub_ne_of_ne (inj_of_fac F) hJ6)
-  have hff : 0 < ⟪x M - x 6, x M - x 6⟫ := real_inner_self_pos.2 (sub_ne_of_ne (inj_of_fac F) hM6)
-  have hgJ : J ∈ s0x_S29 tg := (hg J).2 (Or.inl rfl)
-  have hgM : M ∈ s0x_S29 tg := (hg M).2 (Or.inr (Or.inl rfl))
-  have hg6 : (6 : Fin 7) ∈ s0x_S29 tg := (hg 6).2 (Or.inr (Or.inr rfl))
-  refine Minimality.Split.LevelCorner.level_corner_euclid x 6 J M P Wv (x J - x 6) (x M - x 6) (-F.N tg)
-    rfl rfl (sub_ne_of_ne (inj_of_fac F) hJ6) (sub_ne_of_ne (inj_of_fac F) hM6) ?_ hJM ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · intro h
-    have := fac_neg F hKg hg6
-    rw [neg_eq_zero.1 h, inner_zero_left] at this
-    exact lt_irrefl 0 this
-  · rw [inner_neg_right, real_inner_comm, fac_zero F hgJ hg6, neg_zero]
-  · rw [inner_neg_right, real_inner_comm, fac_zero F hgM hg6, neg_zero]
-  · intro i h1 h2 h3
-    have hi : i ∉ s0x_S29 tg := by
-      rw [hg]; rintro (h | h | h)
-      exacts [h2 h, h3 h, h1 h]
-    rw [inner_neg_right, real_inner_comm]; linarith [fac_neg F hi hg6]
-  · intro i
-    refine ⟨(sign_tr (hepar _) heN hee).1 ?_, (sign_tr (hfpar _) hfN hff).1 ?_⟩
-    · rw [real_inner_comm]; exact fac_le F i hte6
-    · rw [real_inner_comm]; exact fac_le F i htf.2.2.1
-  · -- hPe: P level with J
-    have h0 : ⟪x P - x J, x J - x 6⟫ = 0 := (sign_tr (hepar _) heN hee).2.2 (by
-      rw [real_inner_comm]; exact hlev)
-    have : ⟪x P - x 6, x J - x 6⟫ = ⟪x P - x J, x J - x 6⟫ + ⟪x J - x 6, x J - x 6⟫ := by
-      rw [← inner_add_left]; congr 1; abel
-    linarith
-  · -- hPf: P off the floor wall
-    exact (sign_tr (hfpar _) hfN hff).2.1 (by rw [real_inner_comm]; exact fac_neg F hPtf htf.2.2.1)
-  · intro i hiJ hiP
-    have key : ⟪x i - x 6, x J - x 6⟫ - ⟪x J - x 6, x J - x 6⟫ = ⟪x i - x J, x J - x 6⟫ := by
-      rw [← inner_sub_left]; congr 1; abel
-    by_cases hi : i ∈ s0x_S29 te
-    · have : ⟪x i - x 6, x J - x 6⟫ = 0 := (sign_tr (hepar _) heN hee).2.2 (by
-        rw [real_inner_comm]; exact fac_zero F hi hte6)
-      linarith
-    · by_cases h3 : i.val < 3
-      · linarith [hNj i h3 hi hiP]
-      · exact absurd (hte3 i (by omega) hi) hiJ
-  · exact (sign_tr (hepar _) heN hee).2.2 (by rw [real_inner_comm]; exact fac_zero F hteW hte6)
-  · have key : ⟪x Wv - x 6, x M - x 6⟫ - ⟪x M - x 6, x M - x 6⟫ = ⟪x Wv - x M, x M - x 6⟫ := by
-      rw [← inner_sub_left]; congr 1; abel
-    linarith
-  · intro i hiW h0
-    by_cases hi : i ∈ s0x_S29 te
-    · rcases (hte i).1 hi with h | h | h | h
-      · exact absurd h hiW
-      · rw [h]
-      · rw [h, real_inner_comm, hMK]; exact hff.le
-      · rw [h, sub_self, inner_zero_left]; exact hff.le
-    · have := (sign_tr (hepar _) heN hee).2.1 (by rw [real_inner_comm]; exact fac_neg F hi hte6)
-      linarith
+    IsRupert (univ.image x) :=
+  Minimality.Gen.lcsl_facet F (inj_of_fac F) 6 J M K P Wv tg te tf hJ6 hM6 hK6 hJM hJK hMK hg hKg hte hJte htf hPtf hlev
+    (fun i hi hiJ hiP => by
+      by_cases h3 : i.val < 3
+      · exact hNj i h3 hi hiP
+      · exact absurd (hte3 i (by omega) hi) hiJ) hWf
 
 /-! ### Part 2: the clause bridges -/
 
