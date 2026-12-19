@@ -1937,18 +1937,18 @@ theorem ht_twin_not_wallE_A2_t7_of_c3_lt_one (F : S0xFac 9 s0x_S24 x) (hC : Cbar
       rcases hj_cases with rfl | rfl | rfl | rfl | rfl
       · simpa only [Sum.elim_inr, Function.comp_apply, Sym.pi24_3, Sym.pi24_2, Sym.pi24_6] using h_j0
       · left
-        rw [Sum.elim_inr]; dsimp only [rForm]; rw [if_pos h_j1]
+        rw [Sum.elim_inr]; dsimp only [rForm]; rw [ite_eq_left h_j1]
         simp only [Function.comp_apply, show cellA2.r 1 = 5 by decide, show cellA2.r (1 + 1) = 3 by decide,
           Sym.pi24_5, Sym.pi24_3, Sym.pi24_2]
         rw [inner_sub_left]; linarith [hz43]
       · simpa only [Sum.elim_inr, Function.comp_apply, Sym.pi24_3, Sym.pi24_2, Sym.pi24_6] using h_j2
       · left
-        rw [Sum.elim_inr]; dsimp only [rForm]; rw [if_neg h_j3]
+        rw [Sum.elim_inr]; dsimp only [rForm]; rw [ite_eq_right h_j3]
         simp only [Function.comp_apply, show cellA2.r 3 = 6 by decide, show cellA2.r (3 + 1) = 1 by decide,
           Sym.pi24_6, Sym.pi24_1, Sym.pi24_2]
         exact hz2
       · left
-        rw [Sum.elim_inr]; dsimp only [rForm]; rw [if_neg h_j4]
+        rw [Sum.elim_inr]; dsimp only [rForm]; rw [ite_eq_right h_j4]
         simp only [Function.comp_apply, show cellA2.r 4 = 1 by decide, show cellA2.r (4 + 1) = 0 by decide,
           Sym.pi24_1, Sym.pi24_0, Sym.pi24_3, Sym.pi24_2]
         rw [inner_sub_left] at hz01 ⊢; linarith
@@ -1976,7 +1976,7 @@ theorem ht_twin_not_wallE_A2_t7_of_c3_lt_one (F : S0xFac 9 s0x_S24 x) (hC : Cbar
       (h1_32 : (1 - i0).val < L32) (h3_32 : ¬(3 - i0).val < L32) (h4_32 : ¬(4 - i0).val < L32) : False := by
     by_cases h23 : 0 < ⟪x 3 - x 2, x 3 - x 6⟫
     · refine hclose_with i0 L23 h_j0 (Or.inl ?_) h1_23 h3_23 h4_23
-      dsimp only [rForm]; rw [if_neg h23_lt]
+      dsimp only [rForm]; rw [ite_eq_right h23_lt]
       simp only [Function.comp_apply, show cellA2.r 2 = 3 by decide, show cellA2.r (2 + 1) = 6 by decide,
         Sym.pi24_3, Sym.pi24_6]
       exact h23
@@ -1985,7 +1985,7 @@ theorem ht_twin_not_wallE_A2_t7_of_c3_lt_one (F : S0xFac 9 s0x_S24 x) (hC : Cbar
            0 < ⟪rForm (fun i => (x ∘ Sym.pi24) (cellA2.r i)) i0 L32 0, x 2 - x 6⟫) := by
         simpa only [rForm, hL23_0] using h_j0
       refine hclose_with i0 L32 h_j0' ?_ h1_32 h3_32 h4_32
-      dsimp only [rForm]; rw [if_pos h32_lt]
+      dsimp only [rForm]; rw [ite_eq_left h32_lt]
       simp only [Function.comp_apply, show cellA2.r 2 = 3 by decide, show cellA2.r (2 + 1) = 6 by decide,
         Sym.pi24_3, Sym.pi24_6]
       rcases h23_le (not_lt.mp h23) with ⟨h0, hp⟩ | hp
@@ -1993,32 +1993,32 @@ theorem ht_twin_not_wallE_A2_t7_of_c3_lt_one (F : S0xFac 9 s0x_S24 x) (hC : Cbar
       · exact Or.inl hp
   rcases lt_trichotomy ⟪x 4 - x 0, x 3 - x 6⟫ 0 with h04_lt | h04_eq | h04_gt
   · refine hrun 1 1 2 (by decide) (Or.inl ?_) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    dsimp only [rForm]; rw [if_neg (by decide)]
+    dsimp only [rForm]; rw [ite_eq_right (by decide)]
     simp only [Function.comp_apply, show cellA2.r 0 = 0 by decide, show cellA2.r (0 + 1) = 5 by decide,
       Sym.pi24_0, Sym.pi24_5]
     rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_left]; linarith
   · have hE1_ne : ⟪x 4 - x 0, x 2 - x 6⟫ ≠ 0 := hz04_ne.resolve_left (not_not.mpr h04_eq)
     rcases lt_or_gt_of_ne hE1_ne with hE1_lt | hE1_gt
     · refine hrun 1 1 2 (by decide) (Or.inr ⟨?_, ?_⟩) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-      · dsimp only [rForm]; rw [if_neg (by decide)]
+      · dsimp only [rForm]; rw [ite_eq_right (by decide)]
         simp only [Function.comp_apply, show cellA2.r 0 = 0 by decide, show cellA2.r (0 + 1) = 5 by decide,
           Sym.pi24_0, Sym.pi24_5]
         rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_left, h04_eq, neg_zero]
-      · dsimp only [rForm]; rw [if_neg (by decide)]
+      · dsimp only [rForm]; rw [ite_eq_right (by decide)]
         simp only [Function.comp_apply, show cellA2.r 0 = 0 by decide, show cellA2.r (0 + 1) = 5 by decide,
           Sym.pi24_0, Sym.pi24_5]
         rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_left]; linarith
     · refine hrun 0 2 3 (by decide) (Or.inr ⟨?_, ?_⟩) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-      · dsimp only [rForm]; rw [if_pos (by decide)]
+      · dsimp only [rForm]; rw [ite_eq_left (by decide)]
         simp only [Function.comp_apply, show cellA2.r 0 = 0 by decide, show cellA2.r (0 + 1) = 5 by decide,
           Sym.pi24_0, Sym.pi24_5]
         exact h04_eq
-      · dsimp only [rForm]; rw [if_pos (by decide)]
+      · dsimp only [rForm]; rw [ite_eq_left (by decide)]
         simp only [Function.comp_apply, show cellA2.r 0 = 0 by decide, show cellA2.r (0 + 1) = 5 by decide,
           Sym.pi24_0, Sym.pi24_5]
         exact hE1_gt
   · refine hrun 0 2 3 (by decide) (Or.inl ?_) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    dsimp only [rForm]; rw [if_pos (by decide)]
+    dsimp only [rForm]; rw [ite_eq_left (by decide)]
     simp only [Function.comp_apply, show cellA2.r 0 = 0 by decide, show cellA2.r (0 + 1) = 5 by decide,
       Sym.pi24_0, Sym.pi24_5]
     exact h04_gt
@@ -2233,7 +2233,7 @@ theorem ht_twin_not_wallE_A2_t7_of_one_le_c3 (F : S0xFac 9 s0x_S24 x) (hC : Cbar
         · right; refine ⟨by rw [real_inner_smul_right, h0, mul_zero], ?_⟩
           simpa only [Function.comp_apply, Sym.pi24_6, Sym.pi24_2] using he
       · left
-        rw [Sum.elim_inr]; dsimp only [rForm]; rw [if_pos h_j1]
+        rw [Sum.elim_inr]; dsimp only [rForm]; rw [ite_eq_left h_j1]
         simp only [Function.comp_apply, show cellA2.r 1 = 5 by decide, show cellA2.r (1 + 1) = 3 by decide,
           Sym.pi24_5, Sym.pi24_3]
         rw [show x 3 - x 4 = (x 3 - x 1) - (x 4 - x 1) by abel, real_inner_smul_right, inner_sub_left]
@@ -2244,11 +2244,11 @@ theorem ht_twin_not_wallE_A2_t7_of_one_le_c3 (F : S0xFac 9 s0x_S24 x) (hC : Cbar
         · right; refine ⟨by rw [real_inner_smul_right, h0, mul_zero], ?_⟩
           simpa only [Function.comp_apply, Sym.pi24_6, Sym.pi24_2] using he
       · left
-        rw [Sum.elim_inr]; dsimp only [rForm]; rw [if_neg h_j3]
+        rw [Sum.elim_inr]; dsimp only [rForm]; rw [ite_eq_right h_j3]
         simp only [Function.comp_apply, show cellA2.r 3 = 6 by decide, show cellA2.r (3 + 1) = 1 by decide,
           Sym.pi24_6, Sym.pi24_1]
         rw [real_inner_smul_right]; exact mul_pos hscale hz12
-      · rw [Sum.elim_inr]; dsimp only [rForm]; rw [if_neg h_j4]
+      · rw [Sum.elim_inr]; dsimp only [rForm]; rw [ite_eq_right h_j4]
         simp only [Function.comp_apply, show cellA2.r 4 = 1 by decide, show cellA2.r (4 + 1) = 0 by decide,
           Sym.pi24_1, Sym.pi24_0]
         rcases lt_or_eq_of_le hz01.1 with hlt0 | heq0
@@ -2296,24 +2296,24 @@ theorem ht_twin_not_wallE_A2_t7_of_one_le_c3 (F : S0xFac 9 s0x_S24 x) (hC : Cbar
       simpa only [rForm, hL23_0] using h_j0
     rcases hz23_ok with h23_gt | h23_ge | h32_gt | h32_ge
     · refine hclose_with i0 L23 h_j0 ?_ h1_23 h3_23 h4_23
-      dsimp only [rForm]; rw [if_neg h23_lt]
+      dsimp only [rForm]; rw [ite_eq_right h23_lt]
       simp only [Function.comp_apply, show cellA2.r 2 = 3 by decide, show cellA2.r (2 + 1) = 6 by decide,
         Sym.pi24_3, Sym.pi24_6]; exact Or.inl h23_gt
     · refine hclose_with i0 L23 h_j0 ?_ h1_23 h3_23 h4_23
-      dsimp only [rForm]; rw [if_neg h23_lt]
+      dsimp only [rForm]; rw [ite_eq_right h23_lt]
       simp only [Function.comp_apply, show cellA2.r 2 = 3 by decide, show cellA2.r (2 + 1) = 6 by decide,
         Sym.pi24_3, Sym.pi24_6]; exact Or.inr h23_ge
     · refine hclose_with i0 L32 h_j0' ?_ h1_32 h3_32 h4_32
-      dsimp only [rForm]; rw [if_pos h32_lt]
+      dsimp only [rForm]; rw [ite_eq_left h32_lt]
       simp only [Function.comp_apply, show cellA2.r 2 = 3 by decide, show cellA2.r (2 + 1) = 6 by decide,
         Sym.pi24_3, Sym.pi24_6]; exact Or.inl h32_gt
     · refine hclose_with i0 L32 h_j0' ?_ h1_32 h3_32 h4_32
-      dsimp only [rForm]; rw [if_pos h32_lt]
+      dsimp only [rForm]; rw [ite_eq_left h32_lt]
       simp only [Function.comp_apply, show cellA2.r 2 = 3 by decide, show cellA2.r (2 + 1) = 6 by decide,
         Sym.pi24_3, Sym.pi24_6]; exact Or.inr h32_ge
   rcases lt_trichotomy ⟪x 4 - x 0, wl0⟫ 0 with h04_lt | h04_eq | h04_gt
   · refine hrun 1 1 2 (by decide) (Or.inl ?_) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    dsimp only [rForm]; rw [if_neg (by decide)]
+    dsimp only [rForm]; rw [ite_eq_right (by decide)]
     simp only [Function.comp_apply, show cellA2.r 0 = 0 by decide, show cellA2.r (0 + 1) = 5 by decide,
       Sym.pi24_0, Sym.pi24_5]
     rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_left]; linarith
@@ -2325,23 +2325,23 @@ theorem ht_twin_not_wallE_A2_t7_of_one_le_c3 (F : S0xFac 9 s0x_S24 x) (hC : Cbar
       · exact h he
     rcases lt_or_gt_of_ne hE1_ne with hE1_lt | hE1_gt
     · refine hrun 1 1 2 (by decide) (Or.inr ⟨?_, ?_⟩) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-      · dsimp only [rForm]; rw [if_neg (by decide)]
+      · dsimp only [rForm]; rw [ite_eq_right (by decide)]
         simp only [Function.comp_apply, show cellA2.r 0 = 0 by decide, show cellA2.r (0 + 1) = 5 by decide,
           Sym.pi24_0, Sym.pi24_5]
         rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_left, h04_eq, neg_zero]
-      · dsimp only [rForm]; rw [if_neg (by decide)]
+      · dsimp only [rForm]; rw [ite_eq_right (by decide)]
         simp only [Function.comp_apply, show cellA2.r 0 = 0 by decide, show cellA2.r (0 + 1) = 5 by decide,
           Sym.pi24_0, Sym.pi24_5]
         rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_left]; linarith
     · refine hrun 0 2 3 (by decide) (Or.inr ⟨?_, ?_⟩) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-      · dsimp only [rForm]; rw [if_pos (by decide)]
+      · dsimp only [rForm]; rw [ite_eq_left (by decide)]
         simp only [Function.comp_apply, show cellA2.r 0 = 0 by decide, show cellA2.r (0 + 1) = 5 by decide,
           Sym.pi24_0, Sym.pi24_5]; exact h04_eq
-      · dsimp only [rForm]; rw [if_pos (by decide)]
+      · dsimp only [rForm]; rw [ite_eq_left (by decide)]
         simp only [Function.comp_apply, show cellA2.r 0 = 0 by decide, show cellA2.r (0 + 1) = 5 by decide,
           Sym.pi24_0, Sym.pi24_5]; exact hE1_gt
   · refine hrun 0 2 3 (by decide) (Or.inl ?_) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    dsimp only [rForm]; rw [if_pos (by decide)]
+    dsimp only [rForm]; rw [ite_eq_left (by decide)]
     simp only [Function.comp_apply, show cellA2.r 0 = 0 by decide, show cellA2.r (0 + 1) = 5 by decide,
       Sym.pi24_0, Sym.pi24_5]; exact h04_gt
 

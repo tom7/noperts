@@ -196,7 +196,7 @@ theorem width_le_cross (a n b : ℝ³) (hn : ‖n‖ = 1) (han : inner ℝ a n =
       = inner ℝ a a * inner ℝ u v - inner ℝ a v * inner ℝ u a := by
     intro u v
     simp only [inner3c, MinimalityExtra.cross]
-    simp [PiLp.inner_apply, Fin.sum_univ_three]; ring
+    simp [Fin.sum_univ_three]; ring
   have h1 : inner ℝ (MinimalityExtra.cross a b) (MinimalityExtra.cross a n) = ‖a‖^2 * inner ℝ b n := by
     rw [hc, real_inner_self_eq_norm_sq, han]; ring
   have h2 : ‖MinimalityExtra.cross a n‖ = ‖a‖ := by

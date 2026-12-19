@@ -107,7 +107,7 @@ theorem k0g1_lcsl (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
       · exact h
       · exact absurd h hγ.ne'
     have : k0fc_cB b1 b2 q i ≤ 1 := by
-      fin_cases i <;> simp [k0fc_cC, k0fc_cB, hg] at h0' hiW ⊢ <;> linarith
+      fin_cases i <;> simp [k0fc_cC, k0fc_cB, hg] at h0' hiW ⊢; linarith
     nlinarith
 
 /-- Level Corner Slide Lemma with several level points at the right-angle vertex `x 4` of the K0
