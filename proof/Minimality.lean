@@ -245,6 +245,7 @@ public import Minimality.Type29ArcView
 public import Minimality.Type29SlabT1
 public import Minimality.Type29StageGOpen
 public import Minimality.Type29EdgeTies
+public import Minimality.Type29SlabH0
 public import Minimality.Type29StageGTies
 
 /-!
@@ -915,7 +916,7 @@ cap-sandwich residue with the residual arc / wall hypotheses, minus the proved S
 `Minimality.H29.StageGCells` (I, II: Astra A163 two-mask theorem; III, IV, T0 .. T3: one-leaf theorems;
 V: `W2.l1_cell'`; `CellT1Slab`: one leaf, with exact ties, off the stratum `ResidueT1` at `t = 1`).
 `Minimality.H29.EdgeTieResid` adds what the K1a edge-view cells prove with exact ties included (most pairs of cells,
-cell W, and `1 < h0` with `h2 <= 1` are closed; otherwise an explicit metric stratum).
+cell W and the slab `1 < h0` are closed; otherwise an explicit metric stratum).
 It follows from the cleaner target `Minimality.H29.StageGClean29` (no upstream residual hypotheses) by
 `Minimality.H29.stageGOpen29T_of_clean`. -/
 private theorem type29_stageG_open : Minimality.H29.StageGOpen29T := by

@@ -1,13 +1,13 @@
 module
 
 public import Minimality.Type29EdgeTies
+public import Minimality.Type29SlabH0
 
 /-!
 # The Stage G open statement with the edge-view cells, exact ties included
 
 `EdgeTieResid N` collects what `Type29EdgeTies.lean` leaves of the K1a edge-view cells: a shape with the facings of such a
-cell is on one explicit metric stratum, most pairs of cells exclude each other, and the slab `1 < h0` and the cell `W`
-are mostly closed.  `StageGOpen29T` is the open statement with these facts as hypotheses.
+cell is on one explicit metric stratum, most pairs of cells exclude each other, and the slab `1 < h0` and the cell `W` are closed.  `StageGOpen29T` is the open statement with these facts as hypotheses.
 -/
 
 @[expose] public section
@@ -29,15 +29,14 @@ structure EdgeTieResid (N : NF29 x) : Prop where
   e24a2 : LiveE24a2 N → Stratum x 2 4 1 3 5
   e15a2 : LiveE15a2 N → Stratum x 1 5 0 6 3
   e15a : LiveE15a N → Stratum x 5 1 0 4 2
-  /-- The slab `1 < h0` (the facings of `E03a`). -/
-  h0 : 1 < N.h0 → Stratum x 0 3 2 5 1 ∧ (g5 N ≤ 0 ∨ (N.s < 1 ∧ 1 - N.a2 ≤ N.h2))
+  /-- The slab `1 < h0` (exactly the facings of `E03a`) is closed. -/
+  h0 : N.h0 ≤ 1
   /-- Cell W. -/
   cellW : ¬ (0 < g5 N ∧ N.a2 + N.h2 < 1 ∧ N.s < 1)
   /-- Cell E15a3. -/
   e15a3 : ¬ (0 < ⟪(s0x_fac29 N.facets).N 2, x 1 - x 5⟫ ∧ 0 < ⟪(s0x_fac29 N.facets).N 6, x 1 - x 5⟫ ∧
     ⟪(s0x_fac29 N.facets).N 7, x 1 - x 5⟫ < 0)
   pairs : (LiveE01 N → ¬ LiveE24 N ∧ ¬ LiveE15a2 N ∧ ¬ LiveE02a N ∧ ¬ LiveE15a N ∧ ¬ LiveE24a2 N) ∧
-    (LiveE03a N → ¬ LiveE24 N ∧ ¬ LiveE15a2 N ∧ ¬ LiveE02a N ∧ ¬ LiveE15a N ∧ ¬ LiveE24a2 N) ∧
     (LiveE24 N → ¬ LiveE15a2 N ∧ ¬ LiveE15a N) ∧
     (LiveE15a N → ¬ LiveE02a N ∧ ¬ LiveE24a2 N)
 
@@ -50,10 +49,10 @@ theorem edgeTieResid (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
       e24a2 := fun h => e24a2_stratum N hn hD.ha2 h.1 h.2.1 h.2.2
       e15a2 := fun h => e15a2_stratum N hn hD.hb0 h.1 h.2
       e15a := fun h => e15a_stratum N hn hD.hV h.1 h.2.1 h.2.2.1 h.2.2.2
-      h0 := fun h => slab_h0 N hD h hn
+      h0 := Minimality.SlabH0.h0_le_one N hN hD
       cellW := fun h => cellW_closed N hD.hOB hn hD.hb0 h.1 h.2.1 h.2.2
       e15a3 := fun h => e15a3_closed N hD.hOB hn hD.hb0 h.1 h.2.1 h.2.2
-      pairs := live_pairs N hD.ha2 hD.hb0 hD.hV hn }
+      pairs := have h := live_pairs N hD.ha2 hD.hb0 hD.hV hn; ⟨h.1, h.2.2⟩ }
 
 /-- **The root's open obligation** for type 29: the old residue minus the cells, with the edge-view facts. -/
 def StageGOpen29T : Prop :=
