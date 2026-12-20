@@ -5,7 +5,7 @@ public import Minimality.Type29Chamber
 /-!
 # Type 29: the wall `M > H` for `1 ≤ s`
 
-Letters as in `Type29Chamber`.  Suppose `M ≤ H`, `1 ≤ s` and `q < 0`.  Then `c < k`, because `M - H = b (c - k) + e (a - h)` and `h c < k a`; so `s e ≤ t c` by the wall `P1456N`.
+Letters as in `Type29Chamber`.  Suppose `M ≤ H`, `1 ≤ s`, `q ≤ 0` and `h < k`.  Then `c < k`, because `M - H = b (c - k) + e (a - h)` and `h c < k a`; so `s e ≤ t c` by the wall `P1456N`.
 With `n = 1 - b - h` and `bt = t a - (s - 1) n`:
 * if `0 < bt`, the shape is in `RegionW9`;
 * if `bt ≤ 0`, the shape is in cell III: `(1 + c - k) n > a e`, and then `0 < a e + a (1 - k) - c n` gives `k < 1`.
@@ -38,7 +38,7 @@ theorem c_lt_k (H : Cvx a b h c e k s t) (hM : a * e + b * c ≤ b * k + h * e) 
   linarith [H.x0F4, mul_le_mul i2 hc H.hk.le H.hh.le]
 
 theorem w9_of (H : Cvx a b h c e k s t) (ht1 : t < 1) (han : 0 < a + (1 - b - h)) (hs : 1 ≤ s)
-    (hM : a * e + b * c ≤ b * k + h * e) (hq : a * (1 - k) < c * (1 - h)) (hE : s * e ≤ t * c)
+    (hM : a * e + b * c ≤ b * k + h * e) (hq : a * (1 - k) ≤ c * (1 - h)) (hE : s * e ≤ t * c)
     (hbt : 0 < t * a - (s - 1) * (1 - b - h)) : RegionW9 a b h c e k s t := by
   have hck := c_lt_k H hM
   have hs1 := sub_nonneg.2 hs
@@ -60,7 +60,7 @@ theorem w9_of (H : Cvx a b h c e k s t) (ht1 : t < 1) (han : 0 < a + (1 - b - h)
   · linarith [mul_pos H.x2F3 H.x0F7]
   · have h1 : h ≤ 1 := by linarith [H.hb]
     have j : 0 < a * (b * (1 - k) + e * (1 - h)) := by
-      linarith [mul_pos H.hb H.x2F3, mul_nonneg (sub_nonneg.2 h1) H.x2F3.le, mul_nonneg (sub_pos.2 hq).le (hn hn1), mul_nonneg H.x5F2.le (hn hn1)]
+      linarith [mul_pos H.hb H.x2F3, mul_nonneg (sub_nonneg.2 h1) H.x2F3.le, mul_nonneg (sub_nonneg.2 hq) (hn hn1), mul_nonneg H.x5F2.le (hn hn1)]
     exact (pos_of_mul_pos_right j H.ha.le).le
 
 theorem cell3_of (H : Cvx a b h c e k s t) (han : 0 < a + (1 - b - h)) (hs : 1 ≤ s)
@@ -84,20 +84,20 @@ end scalar
 section geom
 variable {x : Fin 7 → ℝ³}
 
-/-- **Wall MH**: `H < M` for `1 ≤ s` (and `q < 0`). -/
+/-- **Wall MH**: `H < M` for `1 ≤ s` (and `q ≤ 0`, `h < k`). -/
 def WallMHN (N : NF29 x) : Prop :=
-  1 ≤ N.s → -N.a0 * (1 - N.h2) < -N.a2 * (1 - N.h0) → N.b0 * N.h2 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2
+  1 ≤ N.s → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → N.b0 * N.h2 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2
 
 theorem wallMH_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) (hP : P1456N N) : WallMHN N := by
-  intro hs hq
+  intro hs hq hhk
   by_contra hM
   push Not at hM
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
   have H := cvx_of N hD.ha2 hD.hb0
   have han : 0 < -N.a0 + (1 - N.b0 - N.h0) := by linarith [N.t345_0]
   have hck := c_lt_k H hM
-  have hE : N.s * -N.b2 ≤ N.t * -N.a2 := hP (by linarith) (by nlinarith [mul_nonneg (sub_nonneg.2 hs) H.hk.le])
+  have hE : N.s * -N.b2 ≤ N.t * -N.a2 := hP (by linarith) hhk (by nlinarith [mul_nonneg (sub_nonneg.2 hs) H.hk.le])
   rcases lt_or_ge 0 (N.t * -N.a0 - (N.s - 1) * (1 - N.b0 - N.h0)) with hb | hb
   · exact regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht1 h1 hg (w9_of H ht1 han hs hM hq hE hb)
   · obtain ⟨k1, hK⟩ := cell3_of H han hs hb

@@ -27,8 +27,19 @@ open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.Extent Mini
 namespace Minimality.H29.Planes
 open Minimality.H29.Edge34 Minimality.H29.Edge36
 
+/-- `F8_aux` with `q = 0` allowed, for `h < k`. -/
+theorem F8_aux' {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hhk : h < k) :
+    0 < (1 - t) * (-(a * (1 - k) - c * (1 - h))) + s * (b * (1 - k) + e * (1 - h)) := by
+  rcases lt_or_ge 0 (b * (1 - k) + e * (1 - h)) with hp | hp
+  · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_pos.2 ht1).le (neg_nonneg.2 hq)) (mul_pos H.hs hp)
+  · have hk1 : 1 < k := by
+      by_contra hk
+      push Not at hk
+      linarith [mul_nonneg H.hb.le (sub_nonneg.2 hk), mul_pos H.he (sub_pos.2 (hhk.trans_le hk))]
+    linarith [mul_pos (sub_pos.2 hk1) H.x0F8, mul_nonneg (sub_nonneg.2 h1) H.x2F8.le]
+
 /-- The interval of views in the plane of 1456: two of its points. -/
-theorem seg1456 {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) < 0) :
+theorem seg1456 {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hhk : h < k) :
     ∃ y1 y2 : ℝ, y2 < y1 ∧ ∀ y, y = y1 ∨ y = y2 → 0 < y ∧ 0 < (k * b + h * e) - (k * a - h * c) * y ∧ 0 < (1 - b - h) + a * y ∧
       0 < (b * (1 - k) + e * (1 - h)) - (a * (1 - k) - c * (1 - h)) * y ∧ 0 < (1 - t) - s * y ∧ 0 < t + (s - 1) * y := by
   have ha := H.ha
@@ -37,18 +48,6 @@ theorem seg1456 {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) 
   have hZ := H.x0F4
   have hH : 0 < k * b + h * e := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)
   have hM : 0 < a * e + b * c := add_pos (mul_pos ha H.he) (mul_pos H.hb H.hc)
-  have hhk : h < k := by
-    by_contra hk
-    push Not at hk
-    have k1 : a * (1 - h) ≤ a * (1 - k) := mul_le_mul_of_nonneg_left (by linarith) ha.le
-    have hac : a < c := by
-      by_contra hac
-      push Not at hac
-      have := mul_le_mul_of_nonneg_right hac (sub_nonneg.2 h1)
-      linarith
-    have k2 : k * a ≤ h * a := mul_le_mul_of_nonneg_right hk ha.le
-    have k3 : h * a < h * c := mul_lt_mul_of_pos_left hac H.hh
-    linarith
   obtain ⟨y0, p0, p1, p2, p3, p4, p5⟩ : ∃ y0 : ℝ, 0 < y0 ∧ 0 ≤ (k * b + h * e) - (k * a - h * c) * y0 ∧ 0 < (1 - b - h) + a * y0 ∧
       0 < (b * (1 - k) + e * (1 - h)) - (a * (1 - k) - c * (1 - h)) * y0 ∧ 0 ≤ (1 - t) - s * y0 ∧ 0 < t + (s - 1) * y0 := by
     rcases le_total (s * (k * b + h * e)) ((1 - t) * (k * a - h * c)) with hu | hu
@@ -77,7 +76,7 @@ theorem seg1456 {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) 
         exact div_pos H.x0F8 hs
       · rw [show (b * (1 - k) + e * (1 - h)) - (a * (1 - k) - c * (1 - h)) * ((1 - t) / s) =
           ((1 - t) * (-(a * (1 - k) - c * (1 - h))) + s * (b * (1 - k) + e * (1 - h))) / s by field_simp; ring]
-        exact div_pos (F8_aux H ht1 h1 hq) hs
+        exact div_pos (F8_aux' H ht1 h1 hq hhk) hs
       · rw [mul_div_cancel₀ _ hs.ne', sub_self]
       · rw [show t + (s - 1) * ((1 - t) / s) = (s + t - 1) / s by field_simp; ring]
         exact div_pos (by linarith [H.hst]) hs
@@ -92,10 +91,10 @@ theorem seg1456 {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) 
 section geom
 variable {x : Fin 7 → ℝ³}
 
-/-- **The plane of 1456**: `c ≤ k s` and `t c < s e` never hold together (for `a (1 - k) < c (1 - h)`). -/
+/-- **The plane of 1456**: `c ≤ k s` and `t c < s e` never hold together (for `a (1 - k) ≤ c (1 - h)`, `h < k`). -/
 theorem plane1456_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hg : k ≤ 1 + c)
-    (hq : a * (1 - k) - c * (1 - h) < 0) (hks : c ≤ k * s) (hE : t * c < s * e) : False := by
+    (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hhk : h < k) (hks : c ≤ k * s) (hE : t * c < s * e) : False := by
   have hs := H.hs
   have ht := H.ht
   have hc := H.hc
@@ -124,7 +123,7 @@ theorem plane1456_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x
       have w2 := mul_nonneg (sub_nonneg.2 h1s) (sub_pos.2 hE).le
       have w3 : 0 < t * (s - k * s + c) := by linarith
       exact (mul_pos_iff_of_pos_left ht).1 w3
-  obtain ⟨y1, y2, hy, hY⟩ := seg1456 H ht1 h1 hq
+  obtain ⟨y1, y2, hy, hY⟩ := seg1456 H ht1 h1 hq hhk
   have row : ∀ y, y = y1 ∨ y = y2 → ∀ j, 0 ≤ ⟪x (rimPair 1 j).1 - x (rimPair 1 j).2, Y N 1 (-y) 0⟫ := by
     intro y hy'
     obtain ⟨i0, i1, i2, i3, i4, i5⟩ := hY y hy'
@@ -281,7 +280,7 @@ theorem plane356_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
 
 /-- The wall `P1456N` in the letters of the normal form (`a = -a0`, `c = -a2`, `e = -b2`). -/
 def P1456N (N : NF29 x) : Prop :=
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a2 ≤ N.h2 * N.s → N.s * -N.b2 ≤ N.t * -N.a2
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → N.h0 < N.h2 → -N.a2 ≤ N.h2 * N.s → N.s * -N.b2 ≤ N.t * -N.a2
 
 /-- The wall `P356N`. -/
 def P356N (N : NF29 x) : Prop :=
@@ -292,9 +291,9 @@ theorem walls_of (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (h
     (hg : N.a2 + N.h2 ≤ 1) : P1456N N ∧ P356N N := by
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have H := cvx_of N ha2 hb0
-  refine ⟨fun hq hks => ?_, fun hs1 A1 => ?_⟩
+  refine ⟨fun hq hhk hks => ?_, fun hs1 A1 => ?_⟩
   · by_contra hE
-    exact plane1456_false N hN hOB ha2 hb0 L H ht1 h1 (by linarith) hq hks (not_le.1 hE)
+    exact plane1456_false N hN hOB ha2 hb0 L H ht1 h1 (by linarith) hq hhk hks (not_le.1 hE)
   · by_contra A4
     exact plane356_false N hN hOB ha2 hb0 L H ht1 (by linarith) hs1 A1 (not_le.1 A4)
 

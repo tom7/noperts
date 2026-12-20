@@ -6,7 +6,7 @@ public import Minimality.Type29ChamberMH
 # Type 29: the walls `H ≤ M` for `s < 1`, and `h < a`
 
 Letters as in `Type29Chamber`; `f07 = t a + (s - 1) b - t h + t`, `Y2 = t (1 + c - k) - (s - 1) e` (the facet 346 at `x0` and `x2`), `ga = t (k - c) - (1 - s) e`, `n = 1 - b - h`.
-The edge cell `E02a` gives `Y2 ≤ f07` if `h < k`.  Suppose `s < 1`, `q < 0`, `M ≤ H`, not both `M = H` and `f07 = Y2`.  Then the shape is in `RegionW9`:
+The edge cell `E02a` gives `Y2 ≤ f07` if `h < k`.  Suppose `s < 1`, `q ≤ 0`, `h < k`, `M ≤ H`, not both `M = H` and `f07 = Y2`.  Then the shape is in `RegionW9`:
 * `(b + e) ga = e (f07 - Y2) + t (H - M) > 0`, so `c < k`;
 * `s e < t c`: by the wall `P1456N` if `c ≤ k s`, and by `(1 - s)(t c - s e) = s ga + t (c - k s)` if not;
 * `s (a k + c n - a e) = a (s k - (1 - t) c - s e) + c ((1 - t) a + s n) > 0`;
@@ -30,7 +30,7 @@ section scalar
 variable {a b h c e k s t : ℝ}
 
 theorem w9_of_lt (H : Cvx a b h c e k s t) (ht1 : t < 1) (hs : s < 1)
-    (hV : h * (1 + c + e) < k * (1 + a - b)) (hM : a * e + b * c ≤ b * k + h * e) (hq : a * (1 - k) < c * (1 - h))
+    (hV : h * (1 + c + e) < k * (1 + a - b)) (hM : a * e + b * c ≤ b * k + h * e) (hq : a * (1 - k) ≤ c * (1 - h))
     (hP : c ≤ k * s → s * e ≤ t * c) (hY : t * (1 + c - k) - (s - 1) * e ≤ t * a + (s - 1) * b - t * h + t)
     (hne : a * e + b * c < b * k + h * e ∨ t * (1 + c - k) - (s - 1) * e < t * a + (s - 1) * b - t * h + t) :
     RegionW9 a b h c e k s t := by
@@ -71,7 +71,7 @@ theorem w9_of_lt (H : Cvx a b h c e k s t) (ht1 : t < 1) (hs : s < 1)
   · linarith [mul_pos H.x2F3 H.x0F7]
   · have h1 : h ≤ 1 := by linarith [H.hb]
     have j : 0 < a * (b * (1 - k) + e * (1 - h)) := by
-      linarith [mul_pos H.hb H.x2F3, mul_nonneg (sub_nonneg.2 h1) H.x2F3.le, mul_nonneg (sub_pos.2 hq).le (hn hn1), mul_nonneg H.x5F2.le (hn hn1)]
+      linarith [mul_pos H.hb H.x2F3, mul_nonneg (sub_nonneg.2 h1) H.x2F3.le, mul_nonneg (sub_nonneg.2 hq) (hn hn1), mul_nonneg H.x5F2.le (hn hn1)]
     exact (pos_of_mul_pos_right j H.ha.le).le
   · linarith [mul_pos hs1 (sub_pos.2 hV), mul_pos hs1 H.hh, mul_pos hS H.x0F4]
 
@@ -80,12 +80,12 @@ end scalar
 section geom
 variable {x : Fin 7 → ℝ³}
 
-/-- **Walls `H ≤ M` for `s < 1` and `h < a`** (if `q < 0`). -/
+/-- **Walls `H ≤ M` for `s < 1` and `h < a`** (if `q ≤ 0`, `h < k`). -/
 structure WallHAN (N : NF29 x) : Prop where
-  hM : N.s < 1 → -N.a0 * (1 - N.h2) < -N.a2 * (1 - N.h0) → N.b0 * N.h2 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2 ∨
+  hM : N.s < 1 → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → N.b0 * N.h2 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2 ∨
     N.b0 * N.h2 + N.h0 * -N.b2 = -N.a0 * -N.b2 + N.b0 * -N.a2 ∧
       N.t * (1 + -N.a2 - N.h2) - (N.s - 1) * -N.b2 = N.t * -N.a0 + (N.s - 1) * N.b0 - N.t * N.h0 + N.t
-  ha : -N.a0 * (1 - N.h2) < -N.a2 * (1 - N.h0) → N.h0 < -N.a0
+  ha : -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → N.h0 < -N.a0
 
 /-- The edge cell `E02a`: the facet 346 at `x0` is not below its value at `x2`. -/
 theorem y2_le (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (hk : N.h0 < N.h2) :
@@ -97,30 +97,26 @@ theorem y2_le (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) 
   · rw [facing_eq, slk_346, slk_346]; exact mul_pos (stageG_D2pos N) (by simp; linarith)
 
 theorem wallHA_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
-    (hg : N.a2 + N.h2 ≤ 1) (hP : P1456N N) (hW : Chamber.WallsN N) (hMH : ChamberMH.WallMHN N) : WallHAN N := by
+    (hg : N.a2 + N.h2 ≤ 1) (hP : P1456N N) (hMH : ChamberMH.WallMHN N) : WallHAN N := by
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
   have H := cvx_of N hD.ha2 hD.hb0
   have hV : N.h0 * (1 + -N.a2 + -N.b2) < N.h2 * (1 + -N.a0 - N.b0) := by
     have := hD.hV
     unfold NF29.V at this
     linarith
-  have key : N.s < 1 → -N.a0 * (1 - N.h2) < -N.a2 * (1 - N.h0) → N.b0 * N.h2 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2 ∨
+  have key : N.s < 1 → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → N.b0 * N.h2 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2 ∨
     N.b0 * N.h2 + N.h0 * -N.b2 = -N.a0 * -N.b2 + N.b0 * -N.a2 ∧
       N.t * (1 + -N.a2 - N.h2) - (N.s - 1) * -N.b2 = N.t * -N.a0 + (N.s - 1) * N.b0 - N.t * N.h0 + N.t := by
-    intro hs hq
+    intro hs hq hkh
     by_contra hc
     push Not at hc
     obtain ⟨hM, hne⟩ := hc
-    have hkh : N.h0 < N.h2 := by
-      rcases hW.hk hs.ne with h | ⟨h, h'⟩
-      · exact h
-      · rw [h, h'] at hq; simp at hq
     have hY := y2_le N hN hD hkh
-    refine regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht1 h1 hg (w9_of_lt H ht1 hs hV hM hq (hP (by linarith)) hY ?_)
+    refine regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht1 h1 hg (w9_of_lt H ht1 hs hV hM hq (hP (by linarith) hkh) hY ?_)
     rcases lt_or_eq_of_le hM with h | h
     · exact Or.inl h
     · exact Or.inr (lt_of_le_of_ne hY (hne h.symm))
-  refine ⟨key, fun hq => ?_⟩
+  refine ⟨key, fun hq hkh => ?_⟩
   by_contra hL
   push Not at hL
   have hck : -N.a2 < N.h2 := by
@@ -130,8 +126,8 @@ theorem wallHA_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
   have hlt : -N.a0 * -N.b2 + N.b0 * -N.a2 < N.b0 * N.h2 + N.h0 * -N.b2 := by
     linarith [mul_pos H.hb (sub_pos.2 hck), mul_nonneg H.he.le (sub_nonneg.2 hL)]
   rcases lt_or_ge N.s 1 with hs | hs
-  · rcases key hs hq with h | ⟨h, -⟩ <;> linarith
-  · linarith [hMH hs hq]
+  · rcases key hs hq hkh with h | ⟨h, -⟩ <;> linarith
+  · linarith [hMH hs hq hkh]
 
 end geom
 
@@ -147,6 +143,6 @@ theorem stageGOpen29Q25_of_Q26 (hQ : StageGOpen29Q26) : ChamberMH.StageGOpen29Q2
   intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9 hE36 hE56 hW10 hP1 hP2 hW11 hW12 hW13 hW14 hW15 hJ23 hWs hWM
   have hD := hS.1.1.stageGDomain
   exact hQ hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9 hE36 hE56 hW10 hP1 hP2 hW11 hW12 hW13 hW14 hW15 hJ23 hWs hWM
-    (wallHA_of N hI hD ht ha hP1 hWs hWM)
+    (wallHA_of N hI hD ht ha hP1 hWM)
 
 end Minimality.H29.ChamberHA

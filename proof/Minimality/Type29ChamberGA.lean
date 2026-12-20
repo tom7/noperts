@@ -5,7 +5,7 @@ public import Minimality.Type29TieS1
 /-!
 # Type 29: the walls `h s ≤ a` and `t k < c` for `1 ≤ s`
 
-Letters as in `Type29Chamber`; `ga = t (k - c) - (1 - s) e`, `be = s k - (1 - t) c - s e`, `q < 0`, `1 ≤ s`.  No new view is used.
+Letters as in `Type29Chamber`; `ga = t (k - c) - (1 - s) e`, `be = s k - (1 - t) c - s e`, `q ≤ 0`, `h < k`, `1 ≤ s`.  No new view is used.
 * `h s ≤ a`.  If `a < h s`, then `h (k s - c) > k a - h c > 0`, so `c < k s` and `s e ≤ t c` by `P1456N`; so `s (t k - e) = t (s k - c) + (t c - s e) > 0`, against the wall `Edge36N`.
 * `ga ≤ 0` or `k s < c`.  If `c ≤ k s`, then `s e ≤ t c`, so with `0 < ga` also `0 < be` and `e < t k`: the shape is in `RegionW9` if `(s - 1)(1 - b - h) < t a`, and in cell III if not.
 * `t k < c`, because `t k - c = ga - (1 - t) c - (s - 1) e`.
@@ -26,7 +26,7 @@ open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.
 section scalar
 variable {a b h c e k s t : ℝ}
 
-theorem w9_of_ga (H : Cvx a b h c e k s t) (hs : 1 ≤ s) (hL : h < a) (hq : a * (1 - k) < c * (1 - h)) (hE : s * e ≤ t * c)
+theorem w9_of_ga (H : Cvx a b h c e k s t) (hs : 1 ≤ s) (hL : h < a) (hq : a * (1 - k) ≤ c * (1 - h)) (hE : s * e ≤ t * c)
     (hck : c ≤ k * s) (hga : 0 < t * (k - c) - (1 - s) * e) (hbt : 0 < t * a - (s - 1) * (1 - b - h)) :
     RegionW9 a b h c e k s t := by
   have hs1 := sub_nonneg.2 hs
@@ -48,7 +48,7 @@ theorem w9_of_ga (H : Cvx a b h c e k s t) (hs : 1 ≤ s) (hL : h < a) (hq : a *
   · linarith [mul_pos H.x2F3 H.x0F7]
   · have h1 : h ≤ 1 := by linarith [H.hb]
     have j : 0 < a * (b * (1 - k) + e * (1 - h)) := by
-      linarith [mul_pos H.hb H.x2F3, mul_nonneg (sub_nonneg.2 h1) H.x2F3.le, mul_nonneg (sub_pos.2 hq).le (hn hn1), mul_nonneg H.x5F2.le (hn hn1)]
+      linarith [mul_pos H.hb H.x2F3, mul_nonneg (sub_nonneg.2 h1) H.x2F3.le, mul_nonneg (sub_nonneg.2 hq) (hn hn1), mul_nonneg H.x5F2.le (hn hn1)]
     exact (pos_of_mul_pos_right j H.ha.le).le
 
 end scalar
@@ -56,7 +56,7 @@ end scalar
 section geom
 variable {x : Fin 7 → ℝ³}
 
-/-- **Walls for `1 ≤ s`** (if `q < 0`): `h s ≤ a`;  `ga ≤ 0` or `k s < c`;  `t k < c`. -/
+/-- **Walls for `1 ≤ s`** (if `q ≤ 0`, `h < k`): `h s ≤ a`;  `ga ≤ 0` or `k s < c`;  `t k < c`. -/
 structure WallGA (a h c e k s t : ℝ) : Prop where
   has : h * s ≤ a
   hga : t * (k - c) - (1 - s) * e ≤ 0 ∨ k * s < c
@@ -64,16 +64,16 @@ structure WallGA (a h c e k s t : ℝ) : Prop where
 
 /-- `WallGA` in the letters of the normal form. -/
 def WallGAN (N : NF29 x) : Prop :=
-  1 ≤ N.s → -N.a0 * (1 - N.h2) < -N.a2 * (1 - N.h0) → WallGA (-N.a0) N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
+  1 ≤ N.s → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → WallGA (-N.a0) N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
 theorem wallGA_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) (hP : P1456N N) (hE36 : Edge36N N) (hA : ChamberHA.WallHAN N) : WallGAN N := by
-  intro hs hq
+  intro hs hq hhk
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
   have H := cvx_of N hD.ha2 hD.hb0
-  have hL := hA.ha hq
+  have hL := hA.ha hq hhk
   have han : 0 < -N.a0 + (1 - N.b0 - N.h0) := by linarith [N.t345_0]
-  have hP' : -N.a2 ≤ N.h2 * N.s → N.s * -N.b2 ≤ N.t * -N.a2 := hP (by linarith)
+  have hP' : -N.a2 ≤ N.h2 * N.s → N.s * -N.b2 ≤ N.t * -N.a2 := hP (by linarith) hhk
   have k2 : N.t * (N.h2 - -N.a2) - (1 - N.s) * -N.b2 ≤ 0 ∨ N.h2 * N.s < -N.a2 := by
     by_contra hc
     push Not at hc
