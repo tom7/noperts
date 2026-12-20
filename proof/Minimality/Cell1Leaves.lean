@@ -1,6 +1,12 @@
+module
+
+public import Mathlib.Basic.Real.Basic
+
 import Mathlib
 
 namespace Minimality.Cell1Leaves
+
+@[expose] public section
 
 /-- The quadratic form of the metric. -/
 def Q (g00 g11 g22 h01 h02 h12 x y z : ℝ) : ℝ :=
@@ -108,4 +114,5 @@ theorem not_L3a (p q r o3 g00 g11 g22 h01 h02 h12 : ℝ) (hp : 0 < p) (hdef : p 
     rw [key] at hl
     linarith [mul_pos hpos hb]
 
+end
 end Minimality.Cell1Leaves
