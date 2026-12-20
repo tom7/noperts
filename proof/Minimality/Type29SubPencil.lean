@@ -128,6 +128,9 @@ theorem cert_FB_CQ5_pos_eta5_pos :
   have hQ := qA5_U4_sub_qA4_U5_id a0 b0 h0 a2 b2 h2 s t
   change t * U4 - (1 - t) * U5 = S * G4 at hG
   change qA5 * U4 - qA4 * U5 = -S * (h2 - 1) * D0 at hQ
+  -- The two syzygies suffice once the smaller polynomials are treated as variables.
+  dsimp only [B1_6, B2_diff, Q5_pos, eta5]
+  clear_value S D0 G4 P4 U4 U5 qA4 qA5
   linear_combination
     -((h2 - h0) * D0 * P4 * S * s * g45 * (qA5 * U4 - qA4 * U5)) * hG -
       (h2 - h0) * D0 * P4 * S ^ 2 * s * G4 * g45 * hQ
@@ -165,7 +168,6 @@ def del12_sp (a0 b0 h0 a2 b2 h2 s t : R) : R :=
   (h2 - h0) * D0_sp a0 b0 a2 b2 * qA4_sp a2 b2 s t -
     (h2 - 1) * P4C_sp b0 h0 b2 h2 * U4_sp a0 b0 h0 a2 b2 h2 s t
 
-set_option maxHeartbeats 400000 in
 /-- **`S2` (`del12 ≥ 0`)**: `C_Q1 × W14 × F-B` polynomial identity. -/
 theorem cert_FB_CQ1_ge (a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35 : R) :
     let S := S_sp s t
@@ -189,36 +191,65 @@ theorem cert_FB_CQ1_ge (a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35 : R) :
       U4 * del12 * R21 + h2 * P4 * U4 ^ 2 * R23 + G4 * U4 * qA4 * R12 =
       -S ^ 2 * (h2 - 1) * D0 * P4 * G4 * G55 := by
   intro S D0 G4 P4 P5 U4 U5 qA4 P2 D234 R24 Q5n R21 R23 R12 del12
+  let qA5 := qA5_sp a2 b2 s t
+  have hS : S = s + t - 1 := rfl
+  have hdel12 : del12 = (h2 - h0) * D0 * qA4 - (h2 - 1) * P4 * U4 := rfl
+  have hP2 : P2 = qA4 - (h2 - 1) * s := by
+    dsimp only [P2, P2_sp, qA4, qA4_sp]
+    ring
+  have hD234 : D234 = qA5 - (h2 - 1) * t := by
+    dsimp only [D234, D234_sp, qA5, qA5_sp]
+    ring
+  have hG : t * U4 - (1 - t) * U5 = S * G4 :=
+    u4_u5_G4_id a0 b0 h0 a2 b2 h2 s t
+  have hQ : qA5 * U4 - qA4 * U5 = -S * (h2 - 1) * D0 :=
+    qA5_U4_sub_qA4_U5_id a0 b0 h0 a2 b2 h2 s t
+  obtain ⟨hv4, hv5⟩ := syz_012_14_Q a0 b0 h0 a2 b2 h2 s t
+  change -G4 * ((1 - t) * P5 - s * P4) + (h2 - h0) * D0 * (1 - t) +
+    P4 * (-U4) = 0 at hv4
+  change -G4 * (t * P5 + (s - 1) * P4) + (h2 - h0) * D0 * t +
+    P4 * (-U5) = 0 at hv5
+  -- Check the five Gram coefficients using the syzygies in the factored coordinates.
   have cG44 : P4 * U4 * qA4 * ((P2 - S) * (-U4)) + U4 * del12 * ((P2 - s) * (1 - t)) +
       h2 * P4 * U4 ^ 2 * (P2 * (1 - t)) +
       G4 * U4 * qA4 * ((s - P2) * ((1 - t) * P5 - s * P4)) = 0 := by
-    dsimp only [S, D0, G4, P4, P5, U4, qA4, P2, del12, del12_sp, S_sp, D0_sp, G4_sp, G5_sp,
-      DG5_sp, D023_sp, P4C_sp, P5C_sp, U4_sp, qA4_sp, P2_sp]; ring
+    rw [hdel12, hP2, hS]
+    clear_value S D0 G4 P4 P5 U4 U5 qA4 qA5
+    linear_combination U4 * qA4 * (s - (qA4 - (h2 - 1) * s)) * (-hv4)
   have cG55 : P4 * U4 * qA4 * (D234 * (-U5)) + (h2 - 1) * D0 * P4 * (1 - t) * ((-S) * (-U5)) +
       U4 * del12 * ((D234 - t) * t) + h2 * P4 * U4 ^ 2 * (D234 * t) +
       G4 * U4 * qA4 * ((t - D234) * (t * P5 + (s - 1) * P4)) =
       -S ^ 2 * (h2 - 1) * D0 * P4 * G4 := by
-    dsimp only [S, D0, G4, P4, P5, U4, U5, qA4, D234, del12, del12_sp, S_sp, D0_sp, G4_sp, G5_sp,
-      DG4_sp, DG5_sp, D023_sp, P4C_sp, P5C_sp, U4_sp, U5_sp, qA4_sp, D234_sp]; ring
+    rw [hdel12, hD234, hS]
+    rw [hS] at hG hQ
+    clear_value D0 G4 P4 P5 U4 U5 qA4 qA5
+    linear_combination U4 * qA4 * (t - (qA5 - (h2 - 1) * t)) * (-hv5) +
+      P4 * U4 * t * hQ - (h2 - 1) * D0 * P4 * (s + t - 1) * hG
   have cg45 : P4 * U4 * qA4 * ((P2 - S) * (-U5) + D234 * (-U4)) +
       (h2 - 1) * D0 * P4 * (1 - t) * ((-S) * (-U4)) +
       U4 * del12 * ((P2 - s) * t + (D234 - t) * (1 - t)) +
       h2 * P4 * U4 ^ 2 * (P2 * t + D234 * (1 - t)) +
       G4 * U4 * qA4 * ((s - P2) * (t * P5 + (s - 1) * P4) +
         (t - D234) * ((1 - t) * P5 - s * P4)) = 0 := by
-    dsimp only [S, D0, G4, P4, P5, U4, U5, qA4, P2, D234, del12, del12_sp, S_sp, D0_sp, G4_sp,
-      G5_sp, DG4_sp, DG5_sp, D023_sp, P4C_sp, P5C_sp, U4_sp, U5_sp, qA4_sp, P2_sp, D234_sp]; ring
+    rw [hdel12, hP2, hD234, hS]
+    rw [hS] at hQ
+    clear_value D0 G4 P4 P5 U4 U5 qA4 qA5
+    linear_combination U4 * qA4 * (s - (qA4 - (h2 - 1) * s)) * (-hv5) +
+      U4 * qA4 * (t - (qA5 - (h2 - 1) * t)) * (-hv4) + P4 * U4 * (1 - t) * hQ
   have cg34 : P4 * U4 * qA4 * (S * h2 * (-U4)) + U4 * del12 * (S * h2 * (1 - t)) +
       h2 * P4 * U4 ^ 2 * (S * (h2 - 1) * (1 - t)) +
       G4 * U4 * qA4 * (S * (-h2) * ((1 - t) * P5 - s * P4)) = 0 := by
-    dsimp only [S, D0, G4, P4, P5, U4, qA4, del12, del12_sp, S_sp, D0_sp, G4_sp, G5_sp,
-      DG5_sp, D023_sp, P4C_sp, P5C_sp, U4_sp, qA4_sp]; ring
+    rw [hdel12]
+    clear_value S D0 G4 P4 P5 U4 U5 qA4 qA5
+    linear_combination U4 * qA4 * S * (-h2) * (-hv4)
   have cg35 : P4 * U4 * qA4 * (S * h2 * (-U5)) + U4 * del12 * (S * h2 * t) +
       h2 * P4 * U4 ^ 2 * (S * (h2 - 1) * t) +
       G4 * U4 * qA4 * (S * (-h2) * (t * P5 + (s - 1) * P4)) = 0 := by
-    dsimp only [S, D0, G4, P4, P5, U4, U5, qA4, del12, del12_sp, S_sp, D0_sp, G4_sp, G5_sp,
-      DG4_sp, DG5_sp, D023_sp, P4C_sp, P5C_sp, U4_sp, U5_sp, qA4_sp]; ring
+    rw [hdel12]
+    clear_value S D0 G4 P4 P5 U4 U5 qA4 qA5
+    linear_combination U4 * qA4 * S * (-h2) * (-hv5)
   dsimp only [R24, Q5n, R21, R23, R12, Row_sp]
+  clear_value S D0 G4 P4 P5 U4 U5 qA4 P2 D234 del12
   linear_combination G44 * cG44 + G55 * cG55 + g45 * cg45 + g34 * cg34 + g35 * cg35
 
 /-- **`S2` (`del12 < 0` variant)**: eliminates `R21` via `S B1 = -P4 [(1 - t) Q4n + t Q5n]`,
@@ -253,31 +284,26 @@ theorem cert_FB_CQ1_lt (a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35 : R) :
   let R21 := Row_sp (P2 - s) (D234 - t) h2 (1 - t) t G44 G55 g45 g34 g35 S
   have hge := cert_FB_CQ1_ge a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35
   have hB1 : S * P4 * R24 + P4 * (1 - t) * Q4n + P4 * t * Q5n + S * G4 * R12 + K * R21 = 0 := by
-    have bG44 : S * P4 * ((P2 - S) * (-U4)) + P4 * (1 - t) * ((-S) * (-U4)) +
-        S * G4 * ((s - P2) * ((1 - t) * P5 - s * P4)) + K * ((P2 - s) * (1 - t)) = 0 := by
-      dsimp only [S, K, D0, G4, P4, P5, U4, P2, S_sp, D0_sp, G4_sp, G5_sp, DG5_sp, D023_sp,
-        P4C_sp, P5C_sp, U4_sp, P2_sp]; ring
-    have bG55 : S * P4 * (D234 * (-U5)) + P4 * t * ((-S) * (-U5)) +
-        S * G4 * ((t - D234) * (t * P5 + (s - 1) * P4)) + K * ((D234 - t) * t) = 0 := by
-      dsimp only [S, K, D0, G4, P4, P5, U5, D234, S_sp, D0_sp, G4_sp, G5_sp, DG4_sp, DG5_sp,
-        D023_sp, P4C_sp, P5C_sp, U5_sp, D234_sp]; ring
-    have bg45 : S * P4 * ((P2 - S) * (-U5) + D234 * (-U4)) + P4 * (1 - t) * ((-S) * (-U5)) +
-        P4 * t * ((-S) * (-U4)) +
-        S * G4 * ((s - P2) * (t * P5 + (s - 1) * P4) + (t - D234) * ((1 - t) * P5 - s * P4)) +
-        K * ((P2 - s) * t + (D234 - t) * (1 - t)) = 0 := by
-      dsimp only [S, K, D0, G4, P4, P5, U4, U5, P2, D234, S_sp, D0_sp, G4_sp, G5_sp, DG4_sp,
-        DG5_sp, D023_sp, P4C_sp, P5C_sp, U4_sp, U5_sp, P2_sp, D234_sp]; ring
-    have bg34 : S * P4 * (S * h2 * (-U4)) + S * G4 * (S * (-h2) * ((1 - t) * P5 - s * P4)) +
-        K * (S * h2 * (1 - t)) = 0 := by
-      dsimp only [S, K, D0, G4, P4, P5, U4, S_sp, D0_sp, G4_sp, G5_sp, DG5_sp, D023_sp,
-        P4C_sp, P5C_sp, U4_sp]; ring
-    have bg35 : S * P4 * (S * h2 * (-U5)) + S * G4 * (S * (-h2) * (t * P5 + (s - 1) * P4)) +
-        K * (S * h2 * t) = 0 := by
-      dsimp only [S, K, D0, G4, P4, P5, U5, S_sp, D0_sp, G4_sp, G5_sp, DG4_sp, DG5_sp, D023_sp,
-        P4C_sp, P5C_sp, U5_sp]; ring
-    dsimp only [R24, Q4n, Q5n, R12, R21, Row_sp]
-    linear_combination G44 * bG44 + G55 * bG55 + g45 * bg45 + g34 * bg34 + g35 * bg35
-  linear_combination K * hge + m * hB1
+    obtain ⟨hv4, hv5⟩ := syz_012_14_Q a0 b0 h0 a2 b2 h2 s t
+    change -G4 * ((1 - t) * P5 - s * P4) + (h2 - h0) * D0 * (1 - t) +
+      P4 * (-U4) = 0 at hv4
+    change -G4 * (t * P5 + (s - 1) * P4) + (h2 - h0) * D0 * t +
+      P4 * (-U5) = 0 at hv5
+    have hS : S = s + t - 1 := rfl
+    dsimp only [R24, Q4n, Q5n, R12, R21, Row_sp, K]
+    rw [hS]
+    clear_value D0 G4 P4 P5 U4 U5 P2 D234
+    linear_combination
+      (s + t - 1) * ((s - P2) * G44 + (t - D234) * g45 -
+        (s + t - 1) * h2 * g34) * (-hv4) +
+      (s + t - 1) * ((t - D234) * G55 + (s - P2) * g45 -
+        (s + t - 1) * h2 * g35) * (-hv5)
+  change P4 * U4 * qA4 * R24 + (h2 - 1) * D0 * P4 * (1 - t) * Q5n +
+    U4 * del12 * R21 + h2 * P4 * U4 ^ 2 * R23 + G4 * U4 * qA4 * R12 =
+      -S ^ 2 * (h2 - 1) * D0 * P4 * G4 * G55 at hge
+  dsimp only [m]
+  clear_value S D0 G4 P4 U4 qA4 R24 Q4n Q5n R21 R23 R12 del12 K
+  linear_combination K * hge + (-U4 * del12) * hB1
 
 end S2
 
@@ -602,7 +628,7 @@ def Kstar_sp (a0 b0 h0 a2 b2 h2 s t : R) : R :=
   P4C_sp b0 h0 b2 h2 * U4_sp a0 b0 h0 a2 b2 h2 s t * qA4_sp a2 b2 s t +
     (1 - t) * (h2 - 1) * D0_sp a0 b0 a2 b2 * v4_sp a0 b0 h0 a2 b2 h2 s t
 
-def m20_sp (a0 b0 h0 a2 b2 h2 s t : R) : R :=
+def m20_sp (a0 b0 h0 a2 b2 h2 _s t : R) : R :=
   h2 * (h2 - 1) * (1 - t) ^ 2 * D0_sp a0 b0 a2 b2 * P4C_sp b0 h0 b2 h2
 
 def m24_sp (a0 b0 h0 a2 b2 h2 s t : R) : R :=
@@ -649,30 +675,21 @@ theorem block_B20 (a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35 : R) :
     h2 * P4 * Q20 + (h2 - h0) ^ 2 * D0 * W21 + (h2 - h0) * G4 * F12 =
       P4 * (v4 * U4 * G44 + v5 * U5 * G55 + (v4 * U5 + v5 * U4) * g45) := by
   intro S D0 G4 P4 U4 U5 v4 v5 P2 D234 P0 D035 Q20 W21 F12
-  have cG44 : h2 * P4 * ((P2 - D035) * (-U4)) + (h2 - h0) ^ 2 * D0 * ((P2 - s) * (1 - t)) +
-      (h2 - h0) * G4 * ((s - P2) * v4) = P4 * (v4 * U4) := by
-    dsimp only [S, D0, G4, P4, U4, v4, v4_sp, P2, D035, S_sp, D0_sp, G4_sp, G5_sp, DG5_sp, D023_sp,
-      P4C_sp, P5C_sp, U4_sp, P2_sp, D035_sp]; ring
-  have cG55 : h2 * P4 * ((D234 - P0) * (-U5)) + (h2 - h0) ^ 2 * D0 * ((D234 - t) * t) +
-      (h2 - h0) * G4 * ((t - D234) * v5) = P4 * (v5 * U5) := by
-    dsimp only [S, D0, G4, P4, U5, v5, v5_sp, D234, P0, S_sp, D0_sp, G4_sp, G5_sp, DG4_sp, D023_sp,
-      P4C_sp, P5C_sp, U5_sp, D234_sp, P0_sp]; ring
-  have cg45 : h2 * P4 * ((P2 - D035) * (-U5) + (D234 - P0) * (-U4)) +
-      (h2 - h0) ^ 2 * D0 * ((P2 - s) * t + (D234 - t) * (1 - t)) +
-      (h2 - h0) * G4 * ((s - P2) * v5 + (t - D234) * v4) = P4 * (v4 * U5 + v5 * U4) := by
-    dsimp only [S, D0, G4, P4, U4, U5, v4, v5, v4_sp, v5_sp, P2, D234, P0, D035, S_sp, D0_sp,
-      G4_sp, G5_sp, DG4_sp, DG5_sp, D023_sp, P4C_sp, P5C_sp, U4_sp, U5_sp, P2_sp, D234_sp, P0_sp,
-      D035_sp]; ring
-  have cg34 : h2 * P4 * (S * (h2 - h0) * (-U4)) + (h2 - h0) ^ 2 * D0 * (S * h2 * (1 - t)) +
-      (h2 - h0) * G4 * (S * (-h2) * v4) = 0 := by
-    dsimp only [S, D0, G4, P4, U4, v4, v4_sp, S_sp, D0_sp, G4_sp, G5_sp, DG5_sp, D023_sp, P4C_sp,
-      P5C_sp, U4_sp]; ring
-  have cg35 : h2 * P4 * (S * (h2 - h0) * (-U5)) + (h2 - h0) ^ 2 * D0 * (S * h2 * t) +
-      (h2 - h0) * G4 * (S * (-h2) * v5) = 0 := by
-    dsimp only [S, D0, G4, P4, U5, v5, v5_sp, S_sp, D0_sp, G4_sp, G5_sp, DG4_sp, D023_sp, P4C_sp,
-      P5C_sp, U5_sp]; ring
+  have hX : h2 * (P2 - D035) - (h2 - h0) * (P2 - s) = -v4 := by
+    dsimp only [P2, D035, v4, P2_sp, D035_sp, v4_sp, P4C_sp, P5C_sp]
+    ring
+  have hY : h2 * (D234 - P0) - (h2 - h0) * (D234 - t) = -v5 := by
+    dsimp only [D234, P0, v5, D234_sp, P0_sp, v5_sp, P4C_sp, P5C_sp]
+    ring
+  obtain ⟨hv4, hv5⟩ := syz_012_14_Q a0 b0 h0 a2 b2 h2 s t
+  change -G4 * v4 + (h2 - h0) * D0 * (1 - t) + P4 * (-U4) = 0 at hv4
+  change -G4 * v5 + (h2 - h0) * D0 * t + P4 * (-U5) = 0 at hv5
   dsimp only [Q20, W21, F12, Row_sp]
-  linear_combination G44 * cG44 + G55 * cG55 + g45 * cg45 + g34 * cg34 + g35 * cg35
+  clear_value S D0 G4 P4 U4 U5 v4 v5 P2 D234 P0 D035
+  linear_combination
+    (h2 - h0) * ((s - P2) * G44 + (t - D234) * g45 - S * h2 * g34) * (-hv4) +
+    (h2 - h0) * ((t - D234) * G55 + (s - P2) * g45 - S * h2 * g35) * (-hv5) -
+    P4 * (U4 * G44 + U5 * g45) * hX - P4 * (U5 * G55 + U4 * g45) * hY
 
 /-- `A35-REFEREE` L2: sum-of-positives form of `Kstar_sp`. -/
 theorem Kstar_sos (a0 b0 h0 a2 b2 h2 s t : R) :
@@ -684,7 +701,6 @@ theorem Kstar_sos (a0 b0 h0 a2 b2 h2 s t : R) :
   dsimp only [Kstar_sp, v4_sp, qA4_sp, U4_sp, DG5_sp, D023_sp, D0_sp, G4_sp, G5_sp, P4C_sp, P5C_sp]
   ring
 
-set_option maxHeartbeats 1200000 in
 /-- `A35-REFEREE` L3: common polynomial certificate for `C_Q3 × W14 × F-B` and `C_Q4 × W14 × F-B`. -/
 theorem cert_FB_CQ34_common (a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35 : R) :
     let S := S_sp s t
@@ -709,45 +725,50 @@ theorem cert_FB_CQ34_common (a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35 : R) :
       m12_sp a0 b0 h0 a2 b2 h2 s t * F12 =
       -S ^ 2 * (h2 - 1) * D0 * P4 ^ 2 * G4 * G55 := by
   intro S D0 G4 P4 U4 U5 v4 v5 P2 D234 P0 D035 Q20 Q24 W21 W23 F12
-  let m20 := m20_sp a0 b0 h0 a2 b2 h2 s t
-  let m24 := m24_sp a0 b0 h0 a2 b2 h2 s t
-  let m21 := m21_sp a0 b0 h0 a2 b2 h2 s t
-  let m23 := m23_sp a0 b0 h0 a2 b2 h2 s t
-  let m12 := m12_sp a0 b0 h0 a2 b2 h2 s t
-  have cG44 : m20 * ((P2 - D035) * (-U4)) + m24 * ((P2 - S) * (-U4)) +
-      m21 * ((P2 - s) * (1 - t)) + m23 * (P2 * (1 - t)) + m12 * ((s - P2) * v4) = 0 := by
-    dsimp only [m20, m24, m21, m23, m12, m20_sp, m24_sp, m21_sp, m23_sp, m12_sp, Kstar_sp,
-      del12_sp, qA4_sp, v4, v4_sp, S, D0, G4, P4, U4, P2, D035, S_sp, D0_sp, G4_sp, G5_sp,
-      DG5_sp, D023_sp, P4C_sp, P5C_sp, U4_sp, P2_sp, D035_sp]; ring
-  have cG55 : m20 * ((D234 - P0) * (-U5)) + m24 * (D234 * (-U5)) +
-      m21 * ((D234 - t) * t) + m23 * (D234 * t) + m12 * ((t - D234) * v5) =
-      -S ^ 2 * (h2 - 1) * D0 * P4 ^ 2 * G4 := by
-    dsimp only [m20, m24, m21, m23, m12, m20_sp, m24_sp, m21_sp, m23_sp, m12_sp, Kstar_sp,
-      del12_sp, qA4_sp, v4_sp, v5, v5_sp, S, D0, G4, P4, U4, U5, D234, P0, S_sp, D0_sp, G4_sp,
-      G5_sp, DG4_sp, DG5_sp, D023_sp, P4C_sp, P5C_sp, U4_sp, U5_sp, D234_sp, P0_sp]; ring
-  have cg45 : m20 * ((P2 - D035) * (-U5) + (D234 - P0) * (-U4)) +
-      m24 * ((P2 - S) * (-U5) + D234 * (-U4)) +
-      m21 * ((P2 - s) * t + (D234 - t) * (1 - t)) +
-      m23 * (P2 * t + D234 * (1 - t)) +
-      m12 * ((s - P2) * v5 + (t - D234) * v4) = 0 := by
-    dsimp only [m20, m24, m21, m23, m12, m20_sp, m24_sp, m21_sp, m23_sp, m12_sp, Kstar_sp,
-      del12_sp, qA4_sp, v4, v5, v4_sp, v5_sp, S, D0, G4, P4, U4, U5, P2, D234, P0, D035, S_sp,
-      D0_sp, G4_sp, G5_sp, DG4_sp, DG5_sp, D023_sp, P4C_sp, P5C_sp, U4_sp, U5_sp, P2_sp, D234_sp,
-      P0_sp, D035_sp]; ring
-  have cg34 : m20 * (S * (h2 - h0) * (-U4)) + m24 * (S * h2 * (-U4)) +
-      m21 * (S * h2 * (1 - t)) + m23 * (S * (h2 - 1) * (1 - t)) +
-      m12 * (S * (-h2) * v4) = 0 := by
-    dsimp only [m20, m24, m21, m23, m12, m20_sp, m24_sp, m21_sp, m23_sp, m12_sp, Kstar_sp,
-      del12_sp, qA4_sp, v4, v4_sp, S, D0, G4, P4, U4, S_sp, D0_sp, G4_sp, G5_sp, DG5_sp, D023_sp,
-      P4C_sp, P5C_sp, U4_sp]; ring
-  have cg35 : m20 * (S * (h2 - h0) * (-U5)) + m24 * (S * h2 * (-U5)) +
-      m21 * (S * h2 * t) + m23 * (S * (h2 - 1) * t) +
-      m12 * (S * (-h2) * v5) = 0 := by
-    dsimp only [m20, m24, m21, m23, m12, m20_sp, m24_sp, m21_sp, m23_sp, m12_sp, Kstar_sp,
-      del12_sp, qA4_sp, v4_sp, v5, v5_sp, S, D0, G4, P4, U4, U5, S_sp, D0_sp, G4_sp, G5_sp,
-      DG4_sp, DG5_sp, D023_sp, P4C_sp, P5C_sp, U4_sp, U5_sp]; ring
-  dsimp only [Q20, Q24, W21, W23, F12, Row_sp]
-  linear_combination G44 * cG44 + G55 * cG55 + g45 * cg45 + g34 * cg34 + g35 * cg35
+  let qA4 := qA4_sp a2 b2 s t
+  let del12 := del12_sp a0 b0 h0 a2 b2 h2 s t
+  let Q5n := Row_sp 0 (-S) 0 (-U4) (-U5) G44 G55 g45 g34 g35 S
+  have hB20 := block_B20 a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35
+  change h2 * P4 * Q20 + (h2 - h0) ^ 2 * D0 * W21 + (h2 - h0) * G4 * F12 =
+    P4 * (v4 * U4 * G44 + v5 * U5 * G55 + (v4 * U5 + v5 * U4) * g45) at hB20
+  have hCQ1 := cert_FB_CQ1_ge a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35
+  change P4 * U4 * qA4 * Q24 + (h2 - 1) * D0 * P4 * (1 - t) * Q5n +
+    U4 * del12 * W21 + h2 * P4 * U4 ^ 2 * W23 + G4 * U4 * qA4 * F12 =
+      -S ^ 2 * (h2 - 1) * D0 * P4 * G4 * G55 at hCQ1
+  have hRow : P4 * Q24 + G4 * F12 + (h2 - h0) * D0 * W21 =
+      P4 * Row_sp (1 - t) t 0 (-U4) (-U5) G44 G55 g45 g34 g35 S := by
+    obtain ⟨hv4, hv5⟩ := syz_012_14_Q a0 b0 h0 a2 b2 h2 s t
+    change -G4 * v4 + (h2 - h0) * D0 * (1 - t) + P4 * (-U4) = 0 at hv4
+    change -G4 * v5 + (h2 - h0) * D0 * t + P4 * (-U5) = 0 at hv5
+    have hS : S = s + t - 1 := rfl
+    dsimp only [Q24, F12, W21, Row_sp]
+    rw [hS]
+    clear_value D0 G4 P4 U4 U5 v4 v5 P2 D234
+    linear_combination
+      ((s - P2) * G44 + (t - D234) * g45 - (s + t - 1) * h2 * g34) * (-hv4) +
+      ((t - D234) * G55 + (s - P2) * g45 - (s + t - 1) * h2 * g35) * (-hv5)
+  have hExtra : v4 * (P4 * Q24 + G4 * F12 + (h2 - h0) * D0 * W21) - P4 ^ 2 * Q5n +
+      (1 - t) * P4 * (v4 * U4 * G44 + v5 * U5 * G55 + (v4 * U5 + v5 * U4) * g45) = 0 := by
+    rw [hRow]
+    dsimp only [Q5n, Row_sp]
+    have hv : (1 - t) * v5 - t * v4 = S * P4 := by
+      dsimp only [v4, v5, v4_sp, v5_sp, S, S_sp, P4]
+      ring
+    clear_value S P4 U4 U5 v4 v5
+    linear_combination P4 * (U5 * G55 + U4 * g45) * hv
+  -- The common certificate is a combination of CQ1, B20, and the extra row term.
+  let Kstar := P4 * U4 * qA4 + (1 - t) * (h2 - 1) * D0 * v4
+  change
+    (h2 * (h2 - 1) * (1 - t) ^ 2 * D0 * P4) * Q20 + (P4 * Kstar) * Q24 +
+      (P4 * U4 * del12 + (1 - t) * (h2 - 1) * (h2 - h0) * D0 ^ 2 *
+        (v4 + (1 - t) * (h2 - h0))) * W21 +
+      (h2 * P4 ^ 2 * U4 ^ 2) * W23 +
+      (G4 * (Kstar + (1 - t) ^ 2 * (h2 - 1) * (h2 - h0) * D0)) * F12 =
+      -S ^ 2 * (h2 - 1) * D0 * P4 ^ 2 * G4 * G55
+  dsimp only [Kstar]
+  clear_value S D0 G4 P4 U4 U5 v4 v5 qA4 del12 Q20 Q24 W21 W23 F12 Q5n
+  linear_combination P4 * hCQ1 + (h2 - 1) * (1 - t) ^ 2 * D0 * hB20 +
+    (1 - t) * (h2 - 1) * D0 * hExtra
 
 /-- `A35-REFEREE` L6: `del12_sp` split in quadrant II. -/
 theorem del12_split (a0 b0 h0 a2 b2 h2 s t : R) :
