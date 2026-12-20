@@ -218,11 +218,13 @@ theorem z12 (N : NF29 x) (hOB : OB6 x) {a b h c e k s t : ℝ} (L : Lt N a b h c
   have p4 : 0 ≤ ⟪x 1 - x 2, Y N w0 w1 0⟫ := by rw [inner_sub_left]; linarith
   linarith [mul_nonneg hsg.le p4]
 
-/-- **`0 ≤ ⟪vW, p⟫`**, `p = -F1 x F2`, `P = a e - b J`: both from the rim 0142 at `p`. -/
-theorem row_vp (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+/-- The rows 0, 1 and 0, 2 of the rim 0142 at the line of the facets 015 and 023, `p = -F1 x F2`. -/
+theorem rows_p (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hL : h < a) (h1 : h ≤ 1) (hb : b - 1 < a - h) (hJ : h * c < a * (k - 1)) :
-    0 ≤ ⟪Y N (k * a - h * c) (-(k * b + h * e)) 0, Y N (a * (a * (1 - k) - c * (1 - h)))
-      (-(h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))) (-(h * (a * (1 - k) - c * (1 - h))))⟫ := by
+    ⟪x 1, Y N (a * (a * (1 - k) - c * (1 - h))) (-(h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))) (-(h * (a * (1 - k) - c * (1 - h))))⟫ ≤
+      ⟪x 0, Y N (a * (a * (1 - k) - c * (1 - h))) (-(h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))) (-(h * (a * (1 - k) - c * (1 - h))))⟫ ∧
+    ⟪x 2, Y N (a * (a * (1 - k) - c * (1 - h))) (-(h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))) (-(h * (a * (1 - k) - c * (1 - h))))⟫ ≤
+      ⟪x 0, Y N (a * (a * (1 - k) - c * (1 - h))) (-(h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))) (-(h * (a * (1 - k) - c * (1 - h))))⟫ := by
   have hw := Triangle.wallK N hN L H hL h1 hb hJ
   have hM : 0 < a * e + b * c := add_pos (mul_pos H.ha H.he) (mul_pos H.hb H.hc)
   have hD := Triangle.D3_neg H hL h1 hb hJ.le
@@ -284,12 +286,21 @@ theorem row_vp (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0
   have hW : ConeW (rimSgn12 3) a b h c e k s t v := fun i => (hv i).elim le_of_lt And.left
   have r1 := weak_rows12 N hN ha2 hb0 L 3 hI hW 0
   have r2 := weak_rows12 N hN ha2 hb0 L 3 hI hW 2
-  have r1 : ⟪x 1, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ := r1
-  have r2 : ⟪x 2, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ := r2
+  exact ⟨r1, r2⟩
+
+/-- **`0 ≤ ⟪vW, p⟫`**, `p = -F1 x F2`, `P = a e - b J`: both rows of `rows_p`. -/
+theorem row_vp (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hL : h < a) (h1 : h ≤ 1) (hb : b - 1 < a - h) (hJ : h * c < a * (k - 1)) :
+    0 ≤ ⟪Y N (k * a - h * c) (-(k * b + h * e)) 0, Y N (a * (a * (1 - k) - c * (1 - h)))
+      (-(h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))) (-(h * (a * (1 - k) - c * (1 - h))))⟫ := by
+  have hq : a * (1 - k) - c * (1 - h) < 0 := by
+    have := mul_nonneg H.hc.le (sub_nonneg.2 h1)
+    linarith [mul_pos H.hh H.hc]
+  have hhk := hk_of H h1 hq
+  obtain ⟨r1, r2⟩ := rows_p N hN ha2 hb0 L H hL h1 hb hJ
   have e1 : Y N (k * a - h * c) (-(k * b + h * e)) 0 = (k - h) • (x 0 - x 1) + h • (x 0 - x 2) := by
     rw [show x 0 - x 2 = (x 0 - x 1) - (x 2 - x 1) by abel, coord N L 0, coord N L 2]
     simp [Y, rimCpt]; module
-  show 0 ≤ ⟪Y N (k * a - h * c) (-(k * b + h * e)) 0, Y N (v 0) (v 1) (v 2)⟫
   rw [e1, inner_add_left, real_inner_smul_left, real_inner_smul_left, inner_sub_left, inner_sub_left]
   exact add_nonneg (mul_nonneg (sub_nonneg.2 hhk.le) (sub_nonneg.2 r1)) (mul_nonneg H.hh.le (sub_nonneg.2 r2))
 
