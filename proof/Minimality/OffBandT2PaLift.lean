@@ -93,7 +93,7 @@ theorem lift_core (x : Sh) (hpa : x.p = x.a) (hqb : 0 ≤ x.q - x.b) (hrc : 0 �
     by_cases h7 : i = 7
     · subst h7
       have : (7 : Fin 9) ≠ lab := fun h => hl7 h.symm
-      rw [if_pos rfl, if_neg this, add_zero]
+      rw [ite_eq_left rfl, ite_eq_right this, add_zero]
       have := mul_nonneg hZ2' hρ.le
       have := mul_nonneg hΓ0 (h0 7)
       linarith

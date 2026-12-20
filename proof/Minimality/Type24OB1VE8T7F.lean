@@ -289,15 +289,15 @@ theorem not_wallE_c0536t7_apex31 (F : S0xFac 9 s0x_S24 x) (hb3 : 1 < oblX2 x 3)
 /-- apex02 helper: the depth form of index `1` (`a = 0`, `m = 2`, `σ = -1`). -/
 theorem not_wallE_c0536t7_apex02_d1 (X : ZMod cell0536.k → ℝ³) :
     dForm X 0 2 (-1) ⟨1, by decide⟩ = (-1 : ℝ) • (X 2 - X 1) := by
-  unfold dForm; rw [if_pos (by decide)]
+  unfold dForm; rw [ite_eq_left (by decide)]
 
 theorem not_wallE_c0536t7_apex02_d0 (X : ZMod cell0536.k → ℝ³) :
     dForm X 0 2 (-1) ⟨0, by decide⟩ = (-1 : ℝ) • (X 0 - X 2) := by
-  unfold dForm; rw [if_neg (by decide)]
+  unfold dForm; rw [ite_eq_right (by decide)]
 
 theorem not_wallE_c0536t7_apex02_d3 (X : ZMod cell0536.k → ℝ³) :
     dForm X 0 2 (-1) ⟨3, by decide⟩ = (-1 : ℝ) • (X 3 - X 2) := by
-  unfold dForm; rw [if_neg (by decide)]
+  unfold dForm; rw [ite_eq_right (by decide)]
 
 theorem not_wallE_c0536t7_apex02_h3 (X : ZMod cell0536.k → ℝ³) (s : ℝ) :
     hForm X s 0 2 ⟨3, by decide⟩ = s • cross (X 3 - X 2) (X 1 - X 0) := rfl
@@ -609,7 +609,7 @@ theorem ve8_v3_heights_w (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hb3 : 1
   rw [hw]
   have hs : cellRimScalar cell0536 2 0 3 1 x = ⟪cross (x 3 - x 5) (x 0 - x 5), x 1 - x 3⟫ := by
     unfold cellRimScalar
-    rw [if_pos (by decide)]
+    rw [ite_eq_left (by decide)]
     have e1 : cell0536.r (2 + 1) = 5 := by decide
     have e2 : cell0536.r 2 = 3 := by decide
     have e0 : cell0536.r 0 = 0 := by decide

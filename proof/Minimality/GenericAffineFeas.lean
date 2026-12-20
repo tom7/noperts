@@ -45,7 +45,7 @@ theorem positiveAffineInterval_iff {ι : Type*} [Fintype ι] [Nonempty ι] (a b 
     have hlo (j : ι) (hj : 0 < a j) : -b j/a j ≤ L := by
       have hj' := hi j (mem_univ j)
       dsimp only [lo] at hj'
-      rw [if_pos hj] at hj'
+      rw [ite_eq_left hj] at hj'
       exact (le_max_right _ _).trans hj'
     have hhi (j : ι) (hj : a j < 0) : L < b j/(-a j) := by
       have hpos : 0 < b j/(-a j) := div_pos (hb j hj.le) (neg_pos.mpr hj)
@@ -69,7 +69,7 @@ theorem positiveAffineInterval_iff {ι : Type*} [Fintype ι] [Nonempty ι] (a b 
     rcases lt_trichotomy (a k) 0 with hneg | hz | hpos
     · have hkj := hj k (mem_univ k)
       dsimp only [up] at hkj
-      rw [if_pos hneg] at hkj
+      rw [ite_eq_left hneg] at hkj
       have hed := (heU.trans_le hkj).trans_le (min_le_right _ _)
       have hh := (lt_div_iff₀ (neg_pos.mpr hneg)).mp hed
       linarith only [hh]
@@ -118,7 +118,7 @@ theorem affineElimination_pos {ι : Type*} (a b : ι → ℝ) :
       simpa [affineElimination,hi] using h (.inl i)
     · intro i j hi hj
       have hh := h (.inr (i,j))
-      simp only [affineElimination,Sum.elim_inr,if_pos (And.intro hi hj)] at hh
+      simp only [affineElimination,Sum.elim_inr,ite_eq_left (And.intro hi hj)] at hh
       rw [neg_div]
       linarith only [hh]
   · rintro ⟨hb,hpair⟩ (i | ⟨i,j⟩)
@@ -128,7 +128,7 @@ theorem affineElimination_pos {ι : Type*} (a b : ι → ℝ) :
     · by_cases hi : 0 < a i ∧ a j < 0
       · have hh := hpair i j hi.1 hi.2
         rw [neg_div] at hh
-        simp only [affineElimination,Sum.elim_inr,if_pos hi]
+        simp only [affineElimination,Sum.elim_inr,ite_eq_left hi]
         linarith only [hh]
       · simp [affineElimination,hi]
 
@@ -137,9 +137,11 @@ theorem affineElimination_affine {ι : Type*} (a b c : ι → ℝ) (e : ℝ)
     affineElimination a (fun j => b j+e*c j) i =
       affineElimination a b i+e*(affineElimination a (fun j => b j+c j) i-affineElimination a b i) := by
   rcases i with i | ⟨i,j⟩
-  · by_cases h : a i ≤ 0 <;> simp [affineElimination,h] <;> ring
-  · by_cases h : 0 < a i ∧ a j < 0 <;>
-      simp [affineElimination,h,div_eq_mul_inv] <;> ring
+  · by_cases h : a i ≤ 0 <;> simp [affineElimination,h]
+  · by_cases h : 0 < a i ∧ a j < 0
+    · simp only [affineElimination, Sum.elim_inr, ite_eq_left h, div_eq_mul_inv]
+      ring
+    · simp [affineElimination,h]
 
 /-- Test strict feasibility in two unrestricted variables by
 eliminating one sign chart at a time. -/

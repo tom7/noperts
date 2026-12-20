@@ -1099,16 +1099,16 @@ theorem fac_lex (c : Ctx2 x F s t) : ∀ t : Fin 9,
   have g3 := n3_self_pos F
   intro k
   fin_cases k
-  · rw [if_neg (by decide), if_neg (by decide), if_neg (by decide)]; exact Or.inl (neg_pos.2 m0)
-  · rw [if_neg (by decide), if_neg (by decide), if_neg (by decide)]; exact Or.inl (neg_pos.2 m1)
-  · rw [if_neg (by decide), if_neg (by decide), if_neg (by decide)]; exact Or.inl (neg_pos.2 m2)
-  · rw [if_pos (by decide), if_pos (by decide), if_pos (by decide)]; exact Or.inr ⟨m3, Or.inr ⟨n3, g3⟩⟩
-  · rw [if_neg (by decide), if_neg (by decide), if_neg (by decide)]
+  · rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide)]; exact Or.inl (neg_pos.2 m0)
+  · rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide)]; exact Or.inl (neg_pos.2 m1)
+  · rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide)]; exact Or.inl (neg_pos.2 m2)
+  · rw [ite_eq_left (by decide), ite_eq_left (by decide), ite_eq_left (by decide)]; exact Or.inr ⟨m3, Or.inr ⟨n3, g3⟩⟩
+  · rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide)]
     exact Or.inr ⟨neg_eq_zero.2 m4, Or.inl (neg_pos.2 n4)⟩
-  · rw [if_neg (by decide), if_neg (by decide), if_neg (by decide)]; exact Or.inl (neg_pos.2 m5)
-  · rw [if_pos (by decide), if_pos (by decide), if_pos (by decide)]; exact Or.inl h6M
-  · rw [if_pos (by decide), if_pos (by decide), if_pos (by decide)]; exact Or.inl h7M
-  · rw [if_pos (by decide), if_pos (by decide), if_pos (by decide)]; exact Or.inl h8M
+  · rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide)]; exact Or.inl (neg_pos.2 m5)
+  · rw [ite_eq_left (by decide), ite_eq_left (by decide), ite_eq_left (by decide)]; exact Or.inl h6M
+  · rw [ite_eq_left (by decide), ite_eq_left (by decide), ite_eq_left (by decide)]; exact Or.inl h7M
+  · rw [ite_eq_left (by decide), ite_eq_left (by decide), ite_eq_left (by decide)]; exact Or.inl h8M
 
 /-- `x4 - x6` is not orthogonal to all of `M, N, n3` (their determinant is nonzero). -/
 theorem trich46 (F : S0xFac 9 s0x_S24 x) :

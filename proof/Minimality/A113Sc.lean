@@ -14,9 +14,9 @@ set_option autoImplicit false
 namespace Minimality.A113b
 
 /-- (20), multiplied out: `δ h (p θ) <= (λ - m)(v0 - λ)(θ - λ)` with `δ = m - d σ`. -/
-theorem est20 {p m h θ lam d R Q v0 : ℝ} (hp : 0 < p) (hm : 0 < m) (hml : m < lam) (hl0 : 0 < lam)
-    (hθ0 : 0 < θ) (hθ1 : θ < 1) (hlt : lam < θ) (hd : 0 < d) (hh : 0 < h)
-    (h6 : m * θ ≤ h * (1 - θ)) (hθd : θ * d ≤ h)
+theorem est20 {p m h θ lam d R Q v0 : ℝ} (hp : 0 < p) (hm : 0 < m) (hθ0 : 0 < θ)
+    (hlt : lam < θ) (hd : 0 < d) (hh : 0 < h)
+    (h6 : m * θ ≤ h * (1 - θ))
     (cap : h * R ≤ Q + p * d * θ ^ 2) (hRp : p * θ ≤ R) (hQ : Q ≤ lam * (θ - lam))
     (hm4 : m * v0 ≤ lam * (v0 - lam)) :
     (m - d * (1 - θ)) * h * (p * θ) ≤ (lam - m) * (v0 - lam) * (θ - lam) := by
@@ -64,7 +64,7 @@ theorem est22 {p m h θ lam d R Q v0 : ℝ} (hp : 0 < p) (hm : 0 < m) (hml : m <
     (cap : h * R ≤ Q + p * d * θ ^ 2) (hRp : p * θ ≤ R) (hQ : Q ≤ lam * (θ - lam))
     (hm4 : m * v0 ≤ lam * (v0 - lam)) (h7 : v0 - lam < p * (R + d * θ)) :
     (m - d * (1 - θ)) * (lam * (p + d) + d * h) < (lam - m) * (R + d * θ) * (p + d) := by
-  have e20 := est20 hp hm hml hl0 hθ0 hθ1 hlt hd hh h6 hθd cap hRp hQ hm4
+  have e20 := est20 hp hm hθ0 hlt hd hh h6 cap hRp hQ hm4
   have e21 := est21 hp hl0 hlt hθ1 hd hlh hθd hph
   have hδ : 0 ≤ m - d * (1 - θ) := by linarith
   have hlm : 0 < lam - m := by linarith

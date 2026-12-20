@@ -4548,8 +4548,8 @@ theorem chamber01463SaturationCover_iff_intervals (N : NF29 x) (a b : ℝ) :
     refine ⟨e,he,fun i => ?_⟩
     rcases i with i | ⟨i,j⟩
     · by_cases hi : i ∈ ({1,3,5,8} : Finset (Fin 9))
-      · simpa only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,if_pos hi] using hface.1 i hi
-      · simpa only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,if_neg hi] using neg_pos.mpr (hface.2 i ((hdown i).mpr hi))
+      · simpa only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,ite_eq_left hi] using hface.1 i hi
+      · simpa only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,ite_eq_right hi] using neg_pos.mpr (hface.2 i ((hdown i).mpr hi))
     · rcases h1 with ⟨h10,h11,h12⟩
       rcases h2 with ⟨h20,h21,h22⟩
       rcases h3 with ⟨h30,h31,h32⟩
@@ -4558,10 +4558,10 @@ theorem chamber01463SaturationCover_iff_intervals (N : NF29 x) (a b : ℝ) :
   · rintro ⟨e,he,h⟩
     refine ⟨e,he,⟨?_,?_⟩,⟨?_,?_,?_⟩,⟨?_,?_,?_⟩,⟨?_,?_,?_⟩,⟨?_,?_,?_⟩⟩
     · intro i hi
-      simpa only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,if_pos hi] using h (.inl i)
+      simpa only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,ite_eq_left hi] using h (.inl i)
     · intro i hi
       have hh := h (.inl i)
-      simp only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,if_neg ((hdown i).mp hi)] at hh
+      simp only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,ite_eq_right ((hdown i).mp hi)] at hh
       exact neg_pos.mp hh
     all_goals first
       | exact h (.inr (0,0)) | exact h (.inr (0,1)) | exact h (.inr (0,2))
@@ -4734,9 +4734,9 @@ theorem Chamber29Remaining.rupert_of_chamber01463TrimmedPlane (N : NF29 x)
   have hface : CellAt (s0x_fac29 N.facets) {1,3,5,8} {0,2,4,6,7}
       (chamberCornerVector x q) := by
     constructor <;> intro i hi
-    · simpa only [saturation01463RayScore,Sum.elim_inl,if_pos hi,q] using hscore (.inl i)
+    · simpa only [saturation01463RayScore,Sum.elim_inl,ite_eq_left hi,q] using hscore (.inl i)
     · have hi' := hscore (.inl i)
-      simp only [saturation01463RayScore,Sum.elim_inl,if_neg ((huv i).mp hi)] at hi'
+      simp only [saturation01463RayScore,Sum.elim_inl,ite_eq_right ((huv i).mp hi)] at hi'
       exact neg_pos.mp hi'
   let pairs : Fin 4 → Fin 7 × Fin 7 := ![(1,0),(4,1),(6,4),(4,3)]
   have hrow (i : Fin 4) :
@@ -7266,10 +7266,10 @@ theorem saturationRayAffineFeasible_lower_of_left (N : NF29 x) (a : ℝ)
     rcases hi with hc | ⟨hc,hs | ⟨hs,hm⟩⟩
     · by_cases hi : opens i
       · exact Or.inl (by simp [hi])
-      · exact Or.inl (by simpa only [if_neg hi] using hc)
+      · exact Or.inl (by simpa only [ite_eq_right hi] using hc)
     · by_cases hi : opens i
       · exact Or.inl (by simp [hi])
-      · exact Or.inr (by simpa only [if_neg hi] using And.intro hc hs)
+      · exact Or.inr (by simpa only [ite_eq_right hi] using And.intro hc hs)
     · have hi : opens i := ⟨hs,hc,hm⟩
       exact Or.inl (by simp [hi])
   obtain ⟨u,_,v,_,hv⟩ := Minimality.GenericAffineFeas.PositiveAffineBoundary.exists_pos hb

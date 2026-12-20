@@ -196,11 +196,11 @@ theorem vs_g2 (F : S0xFac 9 s0x_S24 x) :
 
 theorem vs_mu_case1 (h : vmGa x ≤ vsGa1 x) :
     vsMu x = (vmC x / vmA x + vmAl x / vmGa x) / 2 := by
-  unfold vsMu; rw [if_pos h]
+  unfold vsMu; rw [ite_eq_left h]
 
 theorem vs_mu_case2 (h : ¬ vmGa x ≤ vsGa1 x) :
     vsMu x = (max (vmC x / vmA x) ((vmAl x - vsAl1 x) / (vmGa x - vsGa1 x)) + vmAl x / vmGa x) / 2 := by
-  unfold vsMu; rw [if_neg h]
+  unfold vsMu; rw [ite_eq_right h]
 
 theorem vs_mu_props (hid : vmAl x * vsGa1 x < vsAl1 x * vmGa x) (hreg : vmC x / vmA x < vmAl x / vmGa x)
     (hga : 0 < vmGa x) :

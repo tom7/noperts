@@ -34,11 +34,11 @@ noncomputable def tiltDirK {k : ℕ} (p : ZMod k → ℝ³) (η : ℝ) : ℝ³ :
 
 private lemma rimInsert_of_lt {k : ℕ} (p : ZMod k → ℝ³) (w : ℝ³) {i : ZMod (k + 1)}
     (hi : i.val < k) : rimInsert p w i = p (i.val : ZMod k) :=
-  if_pos hi
+  ite_eq_left hi
 
 private lemma rimInsert_of_eq {k : ℕ} (p : ZMod k → ℝ³) (w : ℝ³) {i : ZMod (k + 1)}
     (hi : i.val = k) : rimInsert p w i = w :=
-  if_neg (by omega)
+  ite_eq_right (by omega)
 
 private lemma det3_basis_perp_eq_zero {a b u W : ℝ³} (hdet : det3 a b u ≠ 0)
     (ha : ⟪W, a⟫ = 0) (hb : ⟪W, b⟫ = 0) (hu : ⟪W, u⟫ = 0) : W = 0 := by

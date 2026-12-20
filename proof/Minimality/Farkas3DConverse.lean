@@ -423,7 +423,7 @@ theorem farkas_2d_converse {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m → �
         have hpos := hanti i j ((p i).1 / (-(p j).1))
           (div_pos hij.1 (neg_pos.mpr hij.2)) ha
         have hmul := mul_pos (neg_pos.mpr hij.2) hpos
-        simp only [d1d, if_pos hij]
+        simp only [d1d, ite_eq_left hij]
         have : -(p j).1 * (A i + (p i).1 / -(p j).1 * A j) =
             (p i).1 * A j + -(p j).1 * A i := by
           field_simp [hij.2.ne]; ring
@@ -434,7 +434,7 @@ theorem farkas_2d_converse {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m → �
     · -- Z vs Z
       simp only [c1d] at hr hs
       split_ifs at hr hs with hk hl <;> try (exfalso; linarith)
-      simp only [c1d, d1d, if_pos hk, if_pos hl]
+      simp only [c1d, d1d, ite_eq_left hk, ite_eq_left hl]
       have h := pos_of_nonneg_dep3 p A hp hanti htri k l k (-(p l).2) (p k).2 0
         (neg_pos.mpr hs).le hr.le (le_refl 0) (Or.inl (neg_pos.mpr hs).ne') (by
           ext
@@ -444,7 +444,7 @@ theorem farkas_2d_converse {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m → �
     · -- Z vs (P, N)
       simp only [c1d] at hr hs
       split_ifs at hr hs with hk hij <;> try (exfalso; linarith)
-      simp only [c1d, d1d, if_pos hk, if_pos hij]
+      simp only [c1d, d1d, ite_eq_left hk, ite_eq_left hij]
       have hw1 : 0 < cross2 (p k) (p j') := by
         simp only [cross2, hk, zero_mul, zero_sub]
         nlinarith [mul_pos hr (neg_pos.mpr hij.2)]
@@ -457,7 +457,7 @@ theorem farkas_2d_converse {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m → �
     · -- (P, N) vs Z
       simp only [c1d] at hr hs
       split_ifs at hr hs with hij hl <;> try (exfalso; linarith)
-      simp only [c1d, d1d, if_pos hij, if_pos hl]
+      simp only [c1d, d1d, ite_eq_left hij, ite_eq_left hl]
       have hw1 : 0 < cross2 (p j) (p l) := by simp [cross2, hl]; exact mul_pos_of_neg_of_neg hij.2 hs
       have hw2 : 0 < cross2 (p l) (p i) := by
         simp only [cross2, hl, mul_zero, zero_sub]
@@ -470,7 +470,7 @@ theorem farkas_2d_converse {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m → �
     · -- (P, N) vs (P, N): 4-vector Carathéodory step
       simp only [c1d] at hr hs
       split_ifs at hr hs with hij hij' <;> try (exfalso; linarith)
-      simp only [c1d, d1d, if_pos hij, if_pos hij']
+      simp only [c1d, d1d, ite_eq_left hij, ite_eq_left hij']
       let alpha := cross2 (p i) (p j) * (p i').1
       let beta := cross2 (p i) (p j) * (-(p j').1)
       let gamma := (-cross2 (p i') (p j')) * (p i).1
@@ -686,14 +686,14 @@ theorem farkas_2d_converse {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m → �
   have hzero_x : ∀ k : Fin m, (p k).1 = 0 → 0 < A k - (p k).2 * y := by
     intro k hk
     have h1 := hy (Sum.inl k)
-    simp only [c1d, d1d, if_pos hk] at h1
+    simp only [c1d, d1d, ite_eq_left hk] at h1
     linarith
   have hpair_x : ∀ i j : Fin m, 0 < (p i).1 → (p j).1 < 0 →
       0 < (p i).1 * (A j - (p j).2 * y) + (-(p j).1) * (A i - (p i).2 * y) := by
     intro i j hi hj
     have hij : 0 < (p i).1 ∧ (p j).1 < 0 := ⟨hi, hj⟩
     have h1 := hy (Sum.inr (i, j))
-    simp only [c1d, d1d, if_pos hij, cross2] at h1
+    simp only [c1d, d1d, ite_eq_left hij, cross2] at h1
     linarith
   obtain ⟨x, hx⟩ := exists_y_1d (fun k => (p k).1) (fun k => A k - (p k).2 * y) hzero_x hpair_x
   exact ⟨x, y, fun k => by linarith [hx k]⟩

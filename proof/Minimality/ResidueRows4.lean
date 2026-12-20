@@ -278,20 +278,20 @@ theorem pivValid_cB {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   have hA1_nonneg : ∀ k : Fin 35, 0 ≤ A1 k := by
     intro k; dsimp only [A1]
     by_cases h : wOf k ≠ cB (iOf k) ∧ wOf k ≠ cB (iOf k + 1)
-    · rw [if_pos h, show qBase = -(Y 3 - Y 2) from rfl, det_neg_right4, neg_nonneg]
+    · rw [ite_eq_left h, show qBase = -(Y 3 - Y 2) from rfl, det_neg_right4, neg_nonneg]
       exact hρ_raw (iOf k) (wOf k) h.1 h.2
-    · rw [if_neg h]; exact zero_le_one
+    · rw [ite_eq_right h]; exact zero_le_one
   have hB1_zero : ∀ k : Fin 35, iOf k = 2 ∧ wOf k = 2 → A1 k = 0 ∧ B1 k = 0 := by
     intro k ⟨hi, hw⟩
     have hne : wOf k ≠ cB (iOf k) ∧ wOf k ≠ cB (iOf k + 1) := by rw [hi, hw]; decide
-    dsimp only [A1, B1]; rw [if_pos hne, if_pos hne, hi, hw]
+    dsimp only [A1, B1]; rw [ite_eq_left hne, ite_eq_left hne, hi, hw]
     simp only [z5a1, cB_eval, qBase, q1, Matrix.det_fin_three, Matrix.of_apply,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.neg_apply, Pi.sub_apply]
     constructor <;> ring
   have h1_or : ∀ k : Fin 35, 0 < A1 k ∨ 0 < B1' k := by
     intro k; dsimp only [A1, B1', B1]
     by_cases hne : wOf k ≠ cB (iOf k) ∧ wOf k ≠ cB (iOf k + 1)
-    · rw [if_pos hne, if_pos hne]
+    · rw [ite_eq_left hne, ite_eq_left hne]
       rcases zmod5_cases (iOf k) with hi | hi | hi | hi | hi <;>
         simp only [hi, z5a1, cB_eval] at hne ⊢ <;>
         revert hne <;> generalize wOf k = w <;> intro hne <;> fin_cases w
@@ -334,7 +334,7 @@ theorem pivValid_cB {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
       · left; rw [show qBase = -(Y 3 - Y 2) from rfl, det_neg_right4, neg_pos]; exact rho_5_0_4_lt H
       · exact absurd rfl hne.1
       · left; rw [show qBase = -(Y 3 - Y 2) from rfl, det_neg_right4, neg_pos]; exact rho_5_0_6_lt H
-    · rw [if_neg hne]; left; exact one_pos
+    · rw [ite_eq_right hne]; left; exact one_pos
   obtain ⟨ε₁, hε₁, hstep1⟩ := exists_pos_pert4 A1 B1' hA1_nonneg h1_or
   let A2 (k : Fin 35) : ℝ := A1 k + ε₁ * B1 k
   let B2 (k : Fin 35) : ℝ :=
@@ -345,21 +345,21 @@ theorem pivValid_cB {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     intro k
     by_cases hk : iOf k = 2 ∧ wOf k = 2
     · obtain ⟨ha, hb⟩ := hB1_zero k hk; simp [A2, ha, hb]
-    · have hb : B1' k = B1 k := if_neg hk
+    · have hb : B1' k = B1 k := ite_eq_right hk
       have hpos := hstep1 k; rw [hb] at hpos; exact hpos.le
   have h2_or : ∀ k : Fin 35, 0 < A2 k ∨ 0 < B2 k := by
     intro k
     by_cases hk : iOf k = 2 ∧ wOf k = 2
     · right
       have hne : wOf k ≠ cB (iOf k) ∧ wOf k ≠ cB (iOf k + 1) := by rw [hk.1, hk.2]; decide
-      dsimp only [B2]; rw [if_pos hne, hk.1, hk.2]; simp only [z5a1, cB_eval]
+      dsimp only [B2]; rw [ite_eq_left hne, hk.1, hk.2]; simp only [z5a1, cB_eval]
       have hd0 := H.d0
       have hdet : (Matrix.of ![Y 3 - Y 6, Y 2 - Y 6, -(Y 0 - Y 2)]).det =
           (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det := by
         simp [Matrix.det_fin_three]; ring
       rw [show q2 = -(Y 0 - Y 2) from rfl, hdet]; exact hd0
     · left
-      have hb : B1' k = B1 k := if_neg hk
+      have hb : B1' k = B1 k := ite_eq_right hk
       have hpos := hstep1 k; rw [hb] at hpos; exact hpos
   obtain ⟨ε₂, hε₂, hstep2⟩ := exists_pos_pert4 A2 B2 hA2_nonneg h2_or
   -- Strict `s0 = -(Y 4 - Y 6) + δ₁ • (Y 0 - Y 4) - δ₂ • (Y 2 - Y 0)`
@@ -391,7 +391,7 @@ theorem pivValid_cB {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   have hS1_or : ∀ i : Fin 5, 0 < SA1 i ∨ 0 < SB1' i := by
     intro i; fin_cases i
     · right; simp [SB1']
-    · right; dsimp only [SB1', SB1]; rw [if_neg (by decide)]
+    · right; dsimp only [SB1', SB1]; rw [ite_eq_right (by decide)]
       simp only [Fin.isValue, Nat.cast_one, z5a1, z5a2, cB_eval]
       have hdet : (Matrix.of ![Y 6 - Y 4, Y 3 - Y 4, Y 0 - Y 4]).det =
           (Matrix.of ![Y 6 - Y 4, Y 0 - Y 4, Y 6 - Y 3]).det := by
@@ -411,14 +411,14 @@ theorem pivValid_cB {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   have hSA2_nonneg : ∀ i : Fin 5, 0 ≤ SA2 i := by
     intro i; by_cases hi : i = 0
     · subst hi; simp [SA2, hSB1_0.1, hSB1_0.2]
-    · have hb : SB1' i = SB1 i := if_neg hi
+    · have hb : SB1' i = SB1 i := ite_eq_right hi
       have hpos := hSstep1 i; rw [hb] at hpos; exact hpos.le
   have hS2_or : ∀ i : Fin 5, 0 < SA2 i ∨ 0 < SB2 i := by
     intro i; by_cases hi : i = 0
     · right; subst hi; dsimp only [SB2]
       simp only [Fin.val_zero, Nat.cast_zero, z5a1, z5a2, cB_eval]
       rw [show s2 = -(Y 2 - Y 0) from rfl, det_neg_right4, neg_pos]; exact H.b2
-    · left; have hb : SB1' i = SB1 i := if_neg hi
+    · left; have hb : SB1' i = SB1 i := ite_eq_right hi
       have hpos := hSstep1 i; rw [hb] at hpos; exact hpos
   obtain ⟨δ₂, hδ₂, hSstep2⟩ := exists_pos_pert4 SA2 SB2 hSA2_nonneg hS2_or
   refine ⟨qBase + ε₁ • q1 + ε₂ • q2, sBase + δ₁ • s1 + δ₂ • s2, hρ_nonneg, ?_, hσ_nonneg, ?_⟩
@@ -432,7 +432,7 @@ theorem pivValid_cB {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     have hne : wOf k ≠ cB (iOf k) ∧ wOf k ≠ cB (iOf k + 1) := by rw [hik, hwk]; exact ⟨h1, h2⟩
     have hpos := hstep2 k
     dsimp only [A2, A1, B1, B2] at hpos
-    rw [if_pos hne, if_pos hne, if_pos hne, hik, hwk] at hpos
+    rw [ite_eq_left hne, ite_eq_left hne, ite_eq_left hne, hik, hwk] at hpos
     rw [det_add_right4, det_add_right4, det_smul3, det_smul3]
     exact hpos
   · intro i
@@ -674,20 +674,20 @@ theorem pivValid_cA {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   have hA1_nonneg : ∀ k : Fin 35, 0 ≤ A1 k := by
     intro k; dsimp only [A1]
     by_cases h : wOf k ≠ cA (iOf k) ∧ wOf k ≠ cA (iOf k + 1)
-    · rw [if_pos h, show qBase = -(Y 4 - Y 6) from rfl, det_neg_right4, neg_nonneg]
+    · rw [ite_eq_left h, show qBase = -(Y 4 - Y 6) from rfl, det_neg_right4, neg_nonneg]
       exact hρ_raw (iOf k) (wOf k) h.1 h.2
-    · rw [if_neg h]; exact zero_le_one
+    · rw [ite_eq_right h]; exact zero_le_one
   have hB1_zero : ∀ k : Fin 35, iOf k = 0 ∧ wOf k = 6 → A1 k = 0 ∧ B1 k = 0 := by
     intro k ⟨hi, hw⟩
     have hne : wOf k ≠ cA (iOf k) ∧ wOf k ≠ cA (iOf k + 1) := by rw [hi, hw]; decide
-    dsimp only [A1, B1]; rw [if_pos hne, if_pos hne, hi, hw]
+    dsimp only [A1, B1]; rw [ite_eq_left hne, ite_eq_left hne, hi, hw]
     simp only [z5a1, cA_eval, qBase, q1, Matrix.det_fin_three, Matrix.of_apply,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.neg_apply, Pi.sub_apply]
     constructor <;> ring
   have h1_or : ∀ k : Fin 35, 0 < A1 k ∨ 0 < B1' k := by
     intro k; dsimp only [A1, B1', B1]
     by_cases hne : wOf k ≠ cA (iOf k) ∧ wOf k ≠ cA (iOf k + 1)
-    · rw [if_pos hne, if_pos hne]
+    · rw [ite_eq_left hne, ite_eq_left hne]
       rcases zmod5_cases (iOf k) with hi | hi | hi | hi | hi <;>
         simp only [hi, z5a1, cA_eval] at hne ⊢ <;>
         revert hne <;> generalize wOf k = w <;> intro hne <;> fin_cases w
@@ -704,7 +704,7 @@ theorem pivValid_cA {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
       · exact absurd rfl hne.2
       · exact absurd rfl hne.1
       · left; rw [show qBase = -(Y 4 - Y 6) from rfl, det_neg_right4, neg_pos]; exact cA_rho_1_5_lt H
-      · right; rw [if_neg (by decide)]
+      · right; rw [ite_eq_right (by decide)]
         have hdet : (Matrix.of ![Y 3 - Y 4, Y (6 : Fin 7) - Y 4, Y 4 - Y 0]).det =
             t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
           have hx := H.hx3
@@ -739,7 +739,7 @@ theorem pivValid_cA {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
       · left; rw [show qBase = -(Y 4 - Y 6) from rfl, det_neg_right4, neg_pos]; exact cB_sig_4_lt H
       · exact absurd rfl hne.1
       · left; rw [show qBase = -(Y 4 - Y 6) from rfl, det_neg_right4, neg_pos]; exact cA_rho_4_6_lt H
-    · rw [if_neg hne]; left; exact one_pos
+    · rw [ite_eq_right hne]; left; exact one_pos
   obtain ⟨ε₁, hε₁, hstep1⟩ := exists_pos_pert4 A1 B1' hA1_nonneg h1_or
   let A2 (k : Fin 35) : ℝ := A1 k + ε₁ * B1 k
   let B2 (k : Fin 35) : ℝ :=
@@ -749,15 +749,15 @@ theorem pivValid_cA {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   have hA2_nonneg : ∀ k : Fin 35, 0 ≤ A2 k := by
     intro k; by_cases hk : iOf k = 0 ∧ wOf k = 6
     · obtain ⟨ha, hb⟩ := hB1_zero k hk; simp [A2, ha, hb]
-    · have hb : B1' k = B1 k := if_neg hk
+    · have hb : B1' k = B1 k := ite_eq_right hk
       have hpos := hstep1 k; rw [hb] at hpos; exact hpos.le
   have h2_or : ∀ k : Fin 35, 0 < A2 k ∨ 0 < B2 k := by
     intro k; by_cases hk : iOf k = 0 ∧ wOf k = 6
     · right
       have hne : wOf k ≠ cA (iOf k) ∧ wOf k ≠ cA (iOf k + 1) := by rw [hk.1, hk.2]; decide
-      dsimp only [B2]; rw [if_pos hne, hk.1, hk.2]; simp only [z5a1, cA_eval]
+      dsimp only [B2]; rw [ite_eq_left hne, hk.1, hk.2]; simp only [z5a1, cA_eval]
       rw [show q2 = -(Y 2 - Y 0) from rfl, det_neg_right4, neg_pos]; exact H.b2
-    · left; have hb : B1' k = B1 k := if_neg hk
+    · left; have hb : B1' k = B1 k := ite_eq_right hk
       have hpos := hstep1 k; rw [hb] at hpos; exact hpos
   obtain ⟨ε₂, hε₂, hstep2⟩ := exists_pos_pert4 A2 B2 hA2_nonneg h2_or
   -- Strict `s0 = -(Y 3 - Y 2) + δ₁ • (Y 6 - Y 2)` (1-step perturbation)
@@ -808,7 +808,7 @@ theorem pivValid_cA {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     have hne : wOf k ≠ cA (iOf k) ∧ wOf k ≠ cA (iOf k + 1) := by rw [hik, hwk]; exact ⟨h1, h2⟩
     have hpos := hstep2 k
     dsimp only [A2, A1, B1, B2] at hpos
-    rw [if_pos hne, if_pos hne, if_pos hne, hik, hwk] at hpos
+    rw [ite_eq_left hne, ite_eq_left hne, ite_eq_left hne, hik, hwk] at hpos
     rw [det_add_right4, det_add_right4, det_smul3, det_smul3]
     exact hpos
   · intro i
@@ -928,16 +928,16 @@ theorem pivValid_cM {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   have hA1_nonneg : ∀ k : Fin 35, 0 ≤ A1 k := by
     intro k; dsimp only [A1]
     by_cases h : wOf k ≠ cM (iOf k) ∧ wOf k ≠ cM (iOf k + 1)
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       by_cases h046 : (iOf k = 0 ∨ iOf k = 4) ∧ wOf k = 6
       · rcases h046 with ⟨hi | hi, hw⟩ <;> rw [hi, hw] <;> simp only [z5a1, cM_eval] <;>
           simp [qBase, Matrix.det_fin_three] <;> ring_nf <;> exact le_rfl
       · exact (hρ_strict (iOf k) (wOf k) h.1 h.2 h046).le
-    · rw [if_neg h]; exact zero_le_one
+    · rw [ite_eq_right h]; exact zero_le_one
   have h1_or : ∀ k : Fin 35, 0 < A1 k ∨ 0 < B1 k := by
     intro k; dsimp only [A1, B1]
     by_cases h : wOf k ≠ cM (iOf k) ∧ wOf k ≠ cM (iOf k + 1)
-    · rw [if_pos h, if_pos h]
+    · rw [ite_eq_left h, ite_eq_left h]
       by_cases h046 : (iOf k = 0 ∨ iOf k = 4) ∧ wOf k = 6
       · right
         rcases h046 with ⟨hi | hi, hw⟩
@@ -949,7 +949,7 @@ theorem pivValid_cM {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
             simp [Matrix.det_fin_three]; ring
           rw [hdet]; exact neg_pos.mpr H.b2
       · left; exact hρ_strict (iOf k) (wOf k) h.1 h.2 h046
-    · rw [if_neg h]; left; exact one_pos
+    · rw [ite_eq_right h]; left; exact one_pos
   obtain ⟨ε₁, hε₁, hstep1⟩ := exists_pos_pert4 A1 B1 hA1_nonneg h1_or
   -- Strict `s0 = (Y 0 - Y 4) + δ₁ • (Y 5 - Y 0) - δ₂ • (Y 6 - Y 0)` (2-step perturbation)
   let sBase : Fin 3 → ℝ := Y 0 - Y 4
@@ -990,7 +990,7 @@ theorem pivValid_cM {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     · left; dsimp only [SA1]; simp only [Fin.isValue, Nat.cast_one, z5a1, z5a2, cM_eval]; exact hsig1
     · left; dsimp only [SA1]; simp only [Fin.isValue, Nat.cast_ofNat, z5a1, z5a2, cM_eval]; exact hsig2
     · right; simp [SB1']
-    · right; dsimp only [SB1', SB1]; rw [if_neg (by decide)]
+    · right; dsimp only [SB1', SB1]; rw [ite_eq_right (by decide)]
       simp only [Fin.isValue, Nat.cast_ofNat, z5a1, z5a2, cM_eval]
       have hdet : (Matrix.of ![Y 0 - Y 4, Y 1 - Y 4, Y 5 - Y 0]).det =
           (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
@@ -1004,7 +1004,7 @@ theorem pivValid_cM {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   have hSA2_nonneg : ∀ i : Fin 5, 0 ≤ SA2 i := by
     intro i; by_cases hi : i = 3
     · subst hi; simp [SA2, hSB1_3.1, hSB1_3.2]
-    · have hb : SB1' i = SB1 i := if_neg hi
+    · have hb : SB1' i = SB1 i := ite_eq_right hi
       have hpos := hSstep1 i; rw [hb] at hpos; exact hpos.le
   have hS2_or : ∀ i : Fin 5, 0 < SA2 i ∨ 0 < SB2 i := by
     intro i; by_cases hi : i = 3
@@ -1022,7 +1022,7 @@ theorem pivValid_cM {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
           have := congrFun hx 2; simp [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at this; linarith
         simp [Matrix.det_fin_three, h30, h31, h32]; ring
       rw [show s2 = -(Y 6 - Y 0) from rfl, hdet]; exact mul_pos H.ht H.a6
-    · left; have hb : SB1' i = SB1 i := if_neg hi
+    · left; have hb : SB1' i = SB1 i := ite_eq_right hi
       have hpos := hSstep1 i; rw [hb] at hpos; exact hpos
   obtain ⟨δ₂, hδ₂, hSstep2⟩ := exists_pos_pert4 SA2 SB2 hSA2_nonneg hS2_or
   refine ⟨qBase + ε₁ • q1, sBase + δ₁ • s1 + δ₂ • s2, hρ_nonneg, ?_, hσ_nonneg, ?_⟩
@@ -1036,7 +1036,7 @@ theorem pivValid_cM {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     have hne : wOf k ≠ cM (iOf k) ∧ wOf k ≠ cM (iOf k + 1) := by rw [hik, hwk]; exact ⟨h1, h2⟩
     have hpos := hstep1 k
     dsimp only [A1, B1] at hpos
-    rw [if_pos hne, if_pos hne, hik, hwk] at hpos
+    rw [ite_eq_left hne, ite_eq_left hne, hik, hwk] at hpos
     rw [det_add_right4, det_smul3]
     exact hpos
   · intro i

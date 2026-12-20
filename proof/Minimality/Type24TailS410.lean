@@ -471,7 +471,7 @@ theorem strictPerturb_pos {α : Type*} (S : Finset α) (hS : S.Nonempty)
   · by_cases hv_neg : f a v < 0
     · have hle : eps ≤ f a u / (-f a v) := by
         have hinf_le : S.inf' hS g ≤ g a := Finset.inf'_le g ha
-        have hga : g a = f a u / (-f a v) := by dsimp only [g]; exact if_pos ⟨hu_pos, hv_neg⟩
+        have hga : g a = f a u / (-f a v) := by dsimp only [g]; exact ite_eq_left ⟨hu_pos, hv_neg⟩
         have hga_pos : 0 < f a u / (-f a v) := div_pos hu_pos (neg_pos.mpr hv_neg)
         dsimp only [eps]
         nlinarith
@@ -479,7 +479,7 @@ theorem strictPerturb_pos {α : Type*} (S : Finset α) (hS : S.Nonempty)
       have hmul : eps * (-f a v) ≤ f a u := (le_div_iff₀ hneg_pos).mp hle
       have hhalf : eps * (-f a v) < f a u := by
         have hinf_le : S.inf' hS g ≤ g a := Finset.inf'_le g ha
-        have hga : g a = f a u / (-f a v) := by dsimp only [g]; exact if_pos ⟨hu_pos, hv_neg⟩
+        have hga : g a = f a u / (-f a v) := by dsimp only [g]; exact ite_eq_left ⟨hu_pos, hv_neg⟩
         have hlt : eps < f a u / (-f a v) := by dsimp only [eps]; linarith
         exact (lt_div_iff₀ hneg_pos).mp hlt
       linarith
