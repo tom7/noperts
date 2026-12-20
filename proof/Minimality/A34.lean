@@ -119,7 +119,7 @@ theorem ca_depths (A B C : ℝ³) {p q r w : ℝ} (hO2 : ⟪A, C⟫ ≤ 0) (hO3 
       (Y := ⟪C, C⟫) (w := w) (p := p) (q := q) (r := r) (by linarith) (by linarith) hw hp hr hq hwp
       (by nlinarith) (by nlinarith) (by nlinarith)
     nlinarith
-  · have hB0 : 0 ≤ ⟪B, B⟫ := by simpa using (real_inner_self_nonneg (x := B))
+  · have hB0 : 0 ≤ ⟪B, B⟫ := real_inner_self_nonneg (x := B)
     nlinarith [mul_nonneg (sub_nonneg.2 hq) hB0, mul_nonneg hr.le (neg_nonneg.2 hO3)]
 
 /-- rim `0-1-2-3-4`. -/
@@ -289,15 +289,16 @@ theorem pview_q1 (F : S0xFac 9 s0x_S24 x) {p w d e f : ℝ}
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at E3 E5
   have hα : F.f 6 (x 0) - F.f 6 (x 1) = -w * (F.f 6 (x 6) - F.f 6 (x 1)) := by
     apply mul_left_cancel₀ hp.ne'
-    nlinarith
+    linarith only [E3, hf63, hf6]
   have hγ : F.f 6 (x 6) - F.f 6 (x 1) ≤ 0 := by
     by_contra hc
     push Not at hc
-    have : (F.f 6 (x 6) - F.f 6 (x 1)) * (w * p * d - p * f) = -p * (1 - e) * (-F.f 6 (x 1)) := by
+    have hprod : (F.f 6 (x 6) - F.f 6 (x 1)) * (w * p * d - p * f) = -p * (1 - e) * (-F.f 6 (x 1)) := by
       rw [hf65, hf6] at E5
       linear_combination p * E5 + (p * d) * hα
-    nlinarith [mul_pos hc (sub_pos.2 hrd), mul_nonneg hp.le (sub_nonneg.2 he), mul_nonneg (mul_nonneg hp.le (sub_nonneg.2 he)) (neg_nonneg.2 hf61.le)]
-  have hK : F.f 6 (x 6) ≤ F.f 6 (x 0) := by nlinarith
+    linarith only [hprod, mul_pos hc (sub_pos.2 hrd), mul_nonneg (mul_nonneg hp.le (sub_nonneg.2 he)) (neg_nonneg.2 hf61.le)]
+  have hK : F.f 6 (x 6) ≤ F.f 6 (x 0) := by
+    linarith only [hα, hγ, mul_nonpos_of_nonneg_of_nonpos hw.le hγ]
   -- case `i > k`: the 1a cut
   by_cases hik : 0 < ⟪x 2 - x 1, x 6 - x 0⟫
   · refine ca_cut F hO hinj hw hp hR1 le_rfl (by ring) hx3 hRH hcap hK hl hik |> fun h => ?_
@@ -411,7 +412,7 @@ theorem pview_q1 (F : S0xFac 9 s0x_S24 x) {p w d e f : ℝ}
       · exact lp_tie (by rw [n1P, neg_zero]) (neg_pos.2 (b1 h))
       · exact lp_neg hn2P
       · exact lp_neg n5P
-      · exact lp_tie (by rw [n7P, neg_zero]) (by rw [b7]; nlinarith [mul_pos (neg_pos.2 f71) (sub_pos.2 hh1)])
+      · exact lp_tie (by rw [n7P, neg_zero]) (by rw [b7]; linarith only [mul_pos (neg_pos.2 f71) (sub_pos.2 hh1)])
     · have d05P : ⟪x 0, P⟫ - ⟪x 5, P⟫ = 0 := by
         rw [← inner_sub_left, e50, inner_neg_left, hNP0, neg_zero]
       have d05B : 0 < ⟪x 0, (x 2 - x 1) - h • (x 6 - x 1)⟫ - ⟪x 5, (x 2 - x 1) - h • (x 6 - x 1)⟫ := by
@@ -430,7 +431,7 @@ theorem pview_q1 (F : S0xFac 9 s0x_S24 x) {p w d e f : ℝ}
     have hz' : ⟪x 0, P⟫ - ⟪x 6, P⟫ = 0 := by
       rw [← inner_sub_left, e60, inner_neg_left, ← hz, neg_zero]
     have d06B : 0 < ⟪x 0, (x 2 - x 1) - (1 / 2 : ℝ) • (x 6 - x 1)⟫ - ⟪x 6, (x 2 - x 1) - (1 / 2 : ℝ) • (x 6 - x 1)⟫ := by
-      rw [← inner_sub_left, e60, inner_neg_left, hCAB]; nlinarith [mul_pos hh0 hYj']
+      rw [← inner_sub_left, e60, inner_neg_left, hCAB]; linarith only [hik', mul_pos hh0 hYj']
     have d05P : ⟪x 5, P⟫ - ⟪x 0, P⟫ = 0 := by rw [← inner_sub_left, hNP0]
     have d05B : 0 < ⟪x 5, (x 2 - x 1) - (1 / 2 : ℝ) • (x 6 - x 1)⟫ - ⟪x 0, (x 2 - x 1) - (1 / 2 : ℝ) • (x 6 - x 1)⟫ := by
       rw [← inner_sub_left, hNB]; linarith
@@ -442,7 +443,7 @@ theorem pview_q1 (F : S0xFac 9 s0x_S24 x) {p w d e f : ℝ}
       · exact lp_pos n3P
       · exact lp_pos n4P
       · exact lp_tie n6P (b6 _ hh0)
-      · exact lp_tie n7P (by rw [b7]; nlinarith [mul_pos (neg_pos.2 f71) (show (0:ℝ) < 1 - 1 / 2 by norm_num)])
+      · exact lp_tie n7P (by rw [b7]; linarith only [mul_pos (neg_pos.2 f71) (show (0:ℝ) < 1 - 1 / 2 by norm_num)])
       · exact lp_pos n8P
     · intro t ht
       simp only [Finset.mem_insert, Finset.mem_singleton] at ht

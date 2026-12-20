@@ -100,33 +100,33 @@ theorem lem2 {p q r a b c d e f s t o3 o4 o5 : ℝ} (hs : 0 < s) (ht : 0 < t) (h
   have hp1 := one_sub_p_pos hs ht ha hd M1
   have hde : 0 < d + e - 1 := by rw [← e5]; positivity
   have L1 := lem1 hs ht hb hq0 ha hab hd hqe hdp hn hpr hde M1 M2 M3 e4 h1
-  have hX : 0 < p + r - 1 := by nlinarith [mul_pos ho4 hp1]
+  have hX : 0 < p + r - 1 := by linarith only [L1, mul_pos ho4 hp1]
   have h8 : (p + r - 1) * (o5 + 1) < o3 + 1 := by
     have a1 : f * (o5 + 1) = d + e + f - 1 := by linear_combination e5
-    have a2 : d * (o3 + 1) ≤ o3 + 1 := by nlinarith
+    have a2 := mul_le_of_le_one_left (by positivity : 0 ≤ o3 + 1) hd
     have a3 : (p + r - 1) * (o5 + 1) ≤ f * (o5 + 1) :=
       mul_le_mul_of_nonneg_right (by linarith) (by linarith)
-    nlinarith
+    linarith only [a1, a2, a3, h236]
   have h9 : 1 < o3 * o4 := omega_prod_gt_one ho3 ho4 ho5 hΔ
-  have h10 : (o3 + 1) * (o4 + 1) ≤ (o3 * o4 - 1) * (o5 + 1) := by nlinarith [hΔ]
+  have h10 : (o3 + 1) * (o4 + 1) ≤ (o3 * o4 - 1) * (o5 + 1) := by linarith only [hΔ]
   have A1 := mul_le_mul_of_nonneg_left h10 hX.le
   have A2 := mul_lt_mul_of_pos_left h8 (sub_pos.2 h9)
-  have A3 : (o3 + 1) * ((p + r - 1) * (o4 + 1)) < (o3 + 1) * (o3 * o4 - 1) := by nlinarith [A1, A2]
+  have A3 : (o3 + 1) * ((p + r - 1) * (o4 + 1)) < (o3 + 1) * (o3 * o4 - 1) := by linarith only [A1, A2]
   have h11 := lt_of_mul_lt_mul_left A3 (by linarith)
   have h12 : 0 < o3 - (p + r - 1) := by
     by_contra h
     rw [not_lt] at h
-    nlinarith [mul_nonneg ho4.le (neg_nonneg.2 h)]
+    linarith only [h11, hX, mul_nonneg ho4.le (neg_nonneg.2 h)]
   have h13 : (1 - p) * (p + r) < (p + r - 1) * (o3 - (p + r - 1)) := by
-    have b1 : p + r < o4 * (o3 - (p + r - 1)) := by nlinarith
+    have b1 : p + r < o4 * (o3 - (p + r - 1)) := by linarith only [h11]
     have b2 := mul_lt_mul_of_pos_left b1 hp1
     have b3 := mul_le_mul_of_nonneg_right L1 h12.le
     have b4 : (1 - p) * (o4 * (o3 - (p + r - 1))) = o4 * (1 - p) * (o3 - (p + r - 1)) := by ring
-    linarith
+    linarith only [b2, b3, b4]
   have h14 : p * (o3 - (p + r - 1)) ≤ (1 - p) * (p + r) := by
     have z : p * (o3 - (p + r - 1)) = (q + r - 1) - p * (p + r - 1) := by linear_combination e3
     have z2 : (1 - p) * (p + r) = r - p * (p + r - 1) := by ring
-    linarith
+    linarith only [z, z2, hq1]
   have h17 := fin_aux hp hX.le (mul_pos hp1 (by linarith)) h13 h14
   linarith
 
@@ -190,7 +190,7 @@ theorem step2_poly {p q r d e f : ℝ} (hp : 0 < p) (hf : 0 < f) (hu : p < d) (h
 set_option maxHeartbeats 1000000 in
 /-- Step 5 of A604, given the `key` inequality. -/
 theorem b2_fin {p q r d e f : ℝ} (hp : 0 < p) (hf : 0 < f) (hu : p < d)
-    (hq1 : q ≤ 1) (hqe : q < e) (hr : r < 1) (hpq : 1 < p + q) (hqr : 1 < q + r)
+    (hqe : q < e) (hr : r < 1) (hpq : 1 < p + q) (hqr : 1 < q + r)
     (hfr : f < r) (hsub : p * e < f * (q + r - 1))
     (hAp : p < q + r - 1)
     (key : p * (p + q) * (d - p) < (q + r - 1 - p) * (p + q - 1) * (p + r - d - f)) :
@@ -202,39 +202,37 @@ theorem b2_fin {p q r d e f : ℝ} (hp : 0 < p) (hf : 0 < f) (hu : p < d)
   have hu' : 0 < q + r - 1 - p := by linarith
   have hm : 0 < p + q - 1 := by linarith
   have hk : 0 < d - p := by linarith
-  have hc : 0 ≤ 1 - q := by linarith
   have hg : 0 < f * (q + r - 1) - p * e := by linarith
-  have hi : (1 - q) * (p + q - 1) ≤ p ^ 2 / 4 := by nlinarith [sq_nonneg (p - 2 * (1 - q))]
+  have hi : (1 - q) * (p + q - 1) ≤ p ^ 2 / 4 := by linarith only [sq_nonneg (p - 2 * (1 - q))]
   have hA1 : q + r - 1 < q := by linarith
   have hg2 : f * (q + r - 1) - p * e < r * e := by
-    have : f * (q + r - 1) < r * e := by
-      nlinarith [mul_pos hf (show 0 < q + r - 1 by linarith), mul_pos hr0 (sub_pos.2 hqe),
-        mul_lt_mul_of_pos_left hA1 hf, mul_lt_mul_of_pos_right hfr hq0]
-    nlinarith [mul_pos hp he]
+    have hfe := (mul_lt_mul_of_pos_left hA1 hf).trans
+      ((mul_lt_mul_of_pos_right hfr hq0).trans (mul_lt_mul_of_pos_left hqe hr0))
+    linarith only [hfe, mul_pos hp he]
   have hug : (q + r - 1 - p) * (f * (q + r - 1) - p * e) < (p + q) * (r * e) :=
     mul_lt_mul'' (by linarith) hg2 hu'.le hg.le
   have hum : 0 < (q + r - 1 - p) * (p + q - 1) := mul_pos hu' hm
   -- (u m) * (k c g) < (u m) * (p e r w)
   have s1 : (q + r - 1 - p) * (p + q - 1) * ((d - p) * (1 - q) * (f * (q + r - 1) - p * e)) ≤
       p ^ 2 / 4 * ((q + r - 1 - p) * (f * (q + r - 1) - p * e)) * (d - p) := by
-    have := mul_le_mul_of_nonneg_right hi (mul_nonneg (mul_nonneg hu'.le hg.le) hk.le)
-    nlinarith
+    linarith only [mul_le_mul_of_nonneg_right hi (mul_nonneg (mul_nonneg hu'.le hg.le) hk.le)]
   have s2 : p ^ 2 / 4 * ((q + r - 1 - p) * (f * (q + r - 1) - p * e)) * (d - p) <
       p ^ 2 / 4 * ((p + q) * (r * e)) * (d - p) :=
     mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hug (by positivity)) hk
   have s3 : p ^ 2 / 4 * ((p + q) * (r * e)) * (d - p) < p * e * r * (p * (p + q) * (d - p)) := by
-    have : 0 < p ^ 2 * (e * r * (p + q) * (d - p)) := by positivity
-    nlinarith
+    have hpos : 0 < p ^ 2 * (e * r * (p + q) * (d - p)) := by positivity
+    linarith only [hpos]
   have s4 : p * e * r * (p * (p + q) * (d - p)) <
       p * e * r * ((q + r - 1 - p) * (p + q - 1) * (p + r - d - f)) :=
     mul_lt_mul_of_pos_left key (by positivity)
   have s5 : (q + r - 1 - p) * (p + q - 1) * ((d - p) * (1 - q) * (f * (q + r - 1) - p * e)) <
-      (q + r - 1 - p) * (p + q - 1) * (p * e * r * (p + r - d - f)) := by nlinarith
+      (q + r - 1 - p) * (p + q - 1) * (p * e * r * (p + r - d - f)) := by
+    linarith only [s1, s2, s3, s4]
   have s6 := lt_of_mul_lt_mul_left s5 hum.le
   have t3 : 0 < p * f * (e - q) * (q + r - 1) := by
     have : 0 < q + r - 1 := by linarith
     positivity
-  nlinarith
+  linarith only [s6, t3]
 
 set_option maxHeartbeats 1000000 in
 /-- Pure polynomial core of the B2 case (Carbon A604). -/
@@ -280,7 +278,7 @@ theorem b2_core {p q r d e f : ℝ} (hp : 0 < p) (hf : 0 < f) (hu : p < d) (hd :
           mul_pos hp (show (0:ℝ) < q + r - 1 - p by linarith)]
       nlinarith [mul_pos (show (0:ℝ) < (d - p) + (e - q) by linarith) (show (0:ℝ) < p * (q - p) - (q + r - 1 - p) * (p + r - 1) by linarith),
         mul_pos (show 0 < p * (2 - p - q) by nlinarith) (show 0 < e - q by linarith)]
-    exact b2_fin hp hf hu hq1 hqe hr hpq hqr hf' hs hAp key
+    exact b2_fin hp hf hu hqe hr hpq hqr hf' hs hAp key
 
 
 /-! ### `S22 > 0`, pure -/

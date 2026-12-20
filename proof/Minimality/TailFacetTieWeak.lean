@@ -260,7 +260,14 @@ def cells2 (r : Fin 6 → Fin 6) : Bool :=
 def row12 (r : Fin 6 → Fin 6) : Bool :=
   (!(decide (pre1 r)) || cells1 r) && (!(decide (pre2 r)) || cells2 r)
 
-def vec6 (a b c d e f : Fin 6) : Fin 6 → Fin 6 := ![a, b, c, d, e, f]
+def vec6 (a b c d e f : Fin 6) : Fin 6 → Fin 6 := fun i =>
+  match i.val with
+  | 0 => a
+  | 1 => b
+  | 2 => c
+  | 3 => d
+  | 4 => e
+  | _ => f
 
 def allW6 (f : Fin 6 → Bool) : Bool :=
   f 0 && f 1 && f 2 && f 3 && f 4 && f 5
@@ -276,18 +283,18 @@ def for1 (r0 r1 : Fin 6) : Bool :=
 def forlo (r0 : Fin 6) : Bool := for1 r0 0 && for1 r0 1 && for1 r0 2
 def forhi (r0 : Fin 6) : Bool := for1 r0 3 && for1 r0 4 && for1 r0 5
 
-theorem forlo0 : forlo 0 = true := rfl
-theorem forlo1 : forlo 1 = true := rfl
-theorem forlo2 : forlo 2 = true := rfl
-theorem forlo3 : forlo 3 = true := rfl
-theorem forlo4 : forlo 4 = true := rfl
-theorem forlo5 : forlo 5 = true := rfl
-theorem forhi0 : forhi 0 = true := rfl
-theorem forhi1 : forhi 1 = true := rfl
-theorem forhi2 : forhi 2 = true := rfl
-theorem forhi3 : forhi 3 = true := rfl
-theorem forhi4 : forhi 4 = true := rfl
-theorem forhi5 : forhi 5 = true := rfl
+theorem forlo0 : forlo 0 = true := by decide +kernel
+theorem forlo1 : forlo 1 = true := by decide +kernel
+theorem forlo2 : forlo 2 = true := by decide +kernel
+theorem forlo3 : forlo 3 = true := by decide +kernel
+theorem forlo4 : forlo 4 = true := by decide +kernel
+theorem forlo5 : forlo 5 = true := by decide +kernel
+theorem forhi0 : forhi 0 = true := by decide +kernel
+theorem forhi1 : forhi 1 = true := by decide +kernel
+theorem forhi2 : forhi 2 = true := by decide +kernel
+theorem forhi3 : forhi 3 = true := by decide +kernel
+theorem forhi4 : forhi 4 = true := by decide +kernel
+theorem forhi5 : forhi 5 = true := by decide +kernel
 
 attribute [irreducible] for1
 

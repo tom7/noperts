@@ -378,21 +378,21 @@ theorem highT_core (hF : B17Facts x F s t) (hq : Yf x 3 1 < 1) (ht1 : 1 ≤ t) :
   have hlb := l_mul_b F
   have hlp := l_pos F hF
   have hqe : Yf x 5 1 < Yf x 3 1 := by
-    nlinarith [mul_pos hs hb, mul_nonneg (sub_nonneg.2 ht1) he.le]
+    linarith only [hq', mul_pos hs hb, mul_nonneg (sub_nonneg.2 ht1) he.le]
   have hfr : Yf x 5 2 < Yf x 3 2 := by
-    nlinarith [mul_pos hs hc, mul_nonneg (sub_nonneg.2 ht1) hf.le]
+    linarith only [hr', mul_pos hs hc, mul_nonneg (sub_nonneg.2 ht1) hf.le]
   have g4 : s * (Yf x 4 0 * Lc F + Yf x 4 1 + Yf x 4 2 * Kc F - Lc F) = (1 - Lc F) * (1 - t) := by
     rw [hp', hq', hr'] at E1
     linear_combination E1 - t * E2
   have hle : Yf x 4 0 * Lc F + Yf x 4 1 + Yf x 4 2 * Kc F - Lc F ≤ 0 := by
     have : s * (Yf x 4 0 * Lc F + Yf x 4 1 + Yf x 4 2 * Kc F - Lc F) ≤ 0 := by
-      rw [g4]; nlinarith
-    by_contra hc'; push Not at hc'
-    nlinarith [mul_pos hs hc']
-  have hte : t * Yf x 5 1 < 1 := by nlinarith [mul_pos hs hb]
+      rw [g4]
+      exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 hLlt.le) (sub_nonpos.2 ht1)
+    exact nonpos_of_mul_nonpos_right this hs
+  have hte : t * Yf x 5 1 < 1 := by linarith only [hq, hq', mul_pos hs hb]
   have hineq : (Yf x 4 0 - 1) * Yf x 3 2 < Yf x 4 2 * Yf x 3 0 := by
     rw [hp', hr']
-    nlinarith [mul_pos (lt_of_lt_of_le one_pos ht1) (sub_pos.2 hn2), mul_pos hc (sub_pos.2 hte),
+    linarith only [mul_pos (lt_of_lt_of_le one_pos ht1) (sub_pos.2 hn2), mul_pos hc (sub_pos.2 hte),
       mul_pos (mul_pos (lt_of_lt_of_le one_pos ht1) hb) hf]
   have hL0 : 0 < Lc F := by
     by_contra hL; push Not at hL
@@ -402,32 +402,30 @@ theorem highT_core (hF : B17Facts x F s t) (hq : Yf x 3 1 < 1) (ht1 : 1 ≤ t) :
       linear_combination Yf x 4 2 * E1
     have h1 := mul_nonneg (neg_nonneg.2 hL) (sub_pos.2 hineq).le
     have h2 : Yf x 3 2 * (Lc F * (Yf x 4 0 - 1) + Yf x 4 1 + Yf x 4 2 * Kc F) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos hr0.le (by nlinarith)
-    nlinarith [mul_pos hb hr0, mul_pos hc (sub_pos.2 hq)]
-  have hacc : Yf x 4 1 + Yf x 4 2 * Kc F ≤ (1 - Yf x 4 0) * Lc F := by linarith
-  have hpos : 0 < Yf x 4 1 + Yf x 4 2 * Kc F := by nlinarith [mul_nonneg hc.le hK0]
+      mul_nonpos_of_nonneg_of_nonpos hr0.le (by linarith only [hle])
+    linarith only [key, h1, h2, mul_pos hb hr0, mul_pos hc (sub_pos.2 hq)]
+  have hacc : Yf x 4 1 + Yf x 4 2 * Kc F ≤ (1 - Yf x 4 0) * Lc F := by linarith only [hle]
+  have hpos : 0 < Yf x 4 1 + Yf x 4 2 * Kc F := add_pos_of_pos_of_nonneg hb (mul_nonneg hc.le hK0)
   have ha1 : Yf x 4 0 < 1 := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 h) hL0.le]
-  have hca : 1 - Yf x 4 0 < Yf x 4 2 := by nlinarith
+    linarith only [hacc, hpos, mul_nonneg (sub_nonneg.2 h) hL0.le]
+  have hca : 1 - Yf x 4 0 < Yf x 4 2 := by linarith only [hlb, mul_pos hlp hb]
   have hLK : Kc F < Lc F := by
     have : 0 < (1 - Yf x 4 0) * (Lc F - Kc F) := by
-      nlinarith [mul_nonneg (sub_nonneg.2 hca.le) hK0]
-    have := pos_of_mul_pos_right this (sub_pos.2 ha1).le
-    linarith
+      linarith only [hacc, hb, mul_nonneg (sub_nonneg.2 hca.le) hK0]
+    exact sub_pos.1 (pos_of_mul_pos_right this (sub_pos.2 ha1).le)
   have hdp : Yf x 3 0 < Yf x 5 0 := by
     have hLeq : (Yf x 5 0 - Yf x 3 0) * Lc F =
         (Yf x 3 1 - Yf x 5 1) + (Yf x 3 2 - Yf x 5 2) * Kc F := by linear_combination E2 - E1
     have : 0 < (Yf x 5 0 - Yf x 3 0) * Lc F := by
-      rw [hLeq]; nlinarith [mul_nonneg (sub_pos.2 hfr).le hK0]
-    rw [mul_comm] at this
-    have := pos_of_mul_pos_right this hL0.le
-    linarith
+      rw [hLeq]
+      exact add_pos_of_pos_of_nonneg (sub_pos.2 hqe) (mul_nonneg (sub_pos.2 hfr).le hK0)
+    exact sub_pos.1 (pos_of_mul_pos_left this hL0.le)
   refine ⟨hdp, hqe, hfr, ha1, hLK, hK0, ik_of_KL F hF hLK.le, hacc, fun ht2 => ?_⟩
   have : s * (Yf x 4 0 * Lc F + Yf x 4 1 + Yf x 4 2 * Kc F - Lc F) < 0 := by
-    rw [g4]; nlinarith
-  by_contra hc'; push Not at hc'
-  nlinarith [mul_nonneg hs.le (sub_nonneg.2 hc')]
+    rw [g4]
+    exact mul_neg_of_pos_of_neg (sub_pos.2 hLlt) (sub_neg.2 ht2)
+  linarith only [neg_of_mul_neg_right this hs.le]
 
 set_option maxHeartbeats 1000000 in
 theorem exc_false (hF : B17Facts x F s t) (ht : t ≤ 1) (hq1 : Yf x 3 1 = 1) (he1 : Yf x 5 1 = 1)
@@ -468,7 +466,8 @@ theorem exc_false (hF : B17Facts x F s t) (ht : t ≤ 1) (hq1 : Yf x 3 1 = 1) (h
     · exfalso
       rw [hBu, hq1, he1] at h
       simp only [gI, gK] at hik hk
-      nlinarith [mul_nonneg (sub_nonneg.2 h4') hk, mul_nonneg (sub_pos.2 hpd).le (sub_nonneg.2 hik)]
+      linarith only [h, mul_nonneg (sub_nonneg.2 h4') hk,
+        mul_nonneg (sub_pos.2 hpd).le (sub_nonneg.2 hik)]
     · exact ⟨by simp [gI, h1], by simp [gK, h2]⟩
   obtain ⟨hi0, hk0⟩ := hik0
   have hNP := NP_zero F hF hq1
@@ -491,8 +490,7 @@ theorem exc_false (hF : B17Facts x F s t) (ht : t ≤ 1) (hq1 : Yf x 3 1 = 1) (h
       gG, gI, gJ, gK]; ring
   rw [hexp, hi0, hk0] at hRB
   have hgwj : 0 ≤ gG x - omega3 x * gJ x := by
-    have := nonneg_of_mul_nonneg_right hRB hp
-    linarith
+    linarith only [nonneg_of_mul_nonneg_right hRB hp]
   -- wY - j > 0
   have hD := gD_pos F
   have hX := gX_pos F
@@ -500,19 +498,20 @@ theorem exc_false (hF : B17Facts x F s t) (ht : t ≤ 1) (hq1 : Yf x 3 1 = 1) (h
   have hj := gJ_nn hO
   have hgY : gG x * gY x > gJ x ^ 2 := by
     simp only [gD, gS, hi0, hk0] at hD
-    nlinarith [mul_pos hX hY]
+    have h : 0 < gX x * (gG x * gY x - gJ x ^ 2) := by linarith only [hD]
+    exact sub_pos.1 (pos_of_mul_pos_right h hX.le)
   have hmr' : gG x + gJ x ≤ omega3 x * (gY x + gJ x) := by
     simp only [gG, gJ, gY]; linarith
   have hwY : 0 < omega3 x * gY x - gJ x := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.2 hc) hY.le, mul_nonneg (sub_nonneg.2 hc) hj,
+    linarith only [hgY, mul_nonneg (sub_nonneg.2 hc) hY.le, mul_nonneg (sub_nonneg.2 hc) hj,
       mul_nonneg (sub_nonneg.2 hmr') hY.le]
   have hd1 : Yf x 5 0 < 1 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.2 hc) hgwj, mul_pos hf hwY]
+    linarith only [hNP', mul_nonneg (sub_nonneg.2 hc) hgwj, mul_pos hf hwY]
   have hz6 : 0 < ⟪x 6 - x 1, x 5 - x 0⟫ := by
     rw [real_inner_comm, N_dot_C F, hk0, he1]
-    nlinarith [mul_nonneg (sub_pos.2 hd1).le hj, mul_pos hf hY]
+    linarith only [mul_nonneg (sub_pos.2 hd1).le hj, mul_pos hf hY]
   exact pview_close F hF hq1 he1.le hz6
 
 theorem high38_reduce (hF : B17Facts x F s t) (hO : Open38 x) :

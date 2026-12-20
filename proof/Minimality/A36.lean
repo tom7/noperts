@@ -188,32 +188,34 @@ theorem fac6_pure {g i j k X Y p r d e f w α β γ Lc Bc Kc : ℝ}
     (hF6 : Lc * α + Bc * β + Kc * γ ≤ 0) (hrd : 0 < r * d - p * f) : d < p := by
   subst hwp
   have ha0 : 0 ≤ (g - w * j) - w * (i + w * k) := by
-    have : 0 ≤ p * ((g - w * j) - w * (i + w * k)) := by nlinarith
+    have : 0 ≤ p * ((g - w * j) - w * (i + w * k)) := by linarith only [hcrown]
     exact nonneg_of_mul_nonneg_right this hp
   have hb0 : 0 ≤ i + w * k := by positivity
-  have hc_a : g - w * j ≤ w * Y - j := by nlinarith
-  have hgwi : w * i ≤ g := by nlinarith [mul_nonneg hw0.le hj, mul_nonneg (mul_nonneg hw0.le hw0.le) hk]
+  have hc_a : g - w * j ≤ w * Y - j := by linarith only [hmir]
+  have hgwi : w * i ≤ g := by
+    linarith only [ha0, mul_nonneg hw0.le hj, mul_nonneg (mul_nonneg hw0.le hw0.le) hk]
   have hc0 : 0 < w * Y - j := by
     by_contra hc
     push Not at hc
-    have h1 : g ≤ w * j := by nlinarith
+    have h1 : g ≤ w * j := by linarith only [hc, hc_a]
     have h2 : g * Y ≤ w * j * Y := mul_le_mul_of_nonneg_right h1 hY.le
     have h3 : w * j * Y = j * (w * Y) := by ring
-    have h4 : j * (w * Y) ≤ j * j := mul_le_mul_of_nonneg_left (by linarith) hj
-    have h5 : j ^ 2 = j * j := sq j
-    linarith
+    have h4 : j * (w * Y) ≤ j * j := mul_le_mul_of_nonneg_left (by linarith only [hc]) hj
+    linarith only [hGAC, h2, h3, h4, sq j]
   have hg2 : w ^ 2 * X < g := by
-    nlinarith [mul_pos hw0 (sub_pos.2 hbox), mul_nonneg (sub_nonneg.2 hw1.le) (sub_nonneg.2 hgwi)]
+    linarith only [mul_pos hw0 (sub_pos.2 hbox), mul_nonneg (sub_nonneg.2 hw1.le) (sub_nonneg.2 hgwi)]
   have hYX : w * X < Y := by
-    have : w * (w * X) < w * Y := by nlinarith [mul_nonneg (sub_nonneg.2 hw1.le) hj]
+    have : w * (w * X) < w * Y := by
+      linarith only [hg2, hmir, mul_nonneg (sub_nonneg.2 hw1.le) hj]
     exact lt_of_mul_lt_mul_left this hw0.le
   -- (8')
   have h8 : w * (Y + k) * (γ - w * α) < (Y + k) * β := by
     have e1 : w * (Y + k) * (γ - w * α) = w * (X + k) * β + w * (j - i - w * (Y + k)) * α := by
       linear_combination w * hrow
-    have c1 : 0 < (Y + k) - w * (X + k) := by nlinarith [mul_nonneg (sub_nonneg.2 hw1.le) hk]
-    have c2 : j - i - w * (Y + k) < 0 := by nlinarith [mul_nonneg hw0.le hk]
-    nlinarith [mul_pos c1 hβ, mul_pos hw0 hα, mul_neg_of_pos_of_neg (mul_pos hw0 hα) c2]
+    have c1 : 0 < (Y + k) - w * (X + k) := by
+      linarith only [hYX, mul_nonneg (sub_nonneg.2 hw1.le) hk]
+    have c2 : j - i - w * (Y + k) < 0 := by linarith only [hc0, hi, mul_nonneg hw0.le hk]
+    linarith only [e1, mul_pos c1 hβ, mul_neg_of_pos_of_neg (mul_pos hw0 hα) c2]
   -- facet 6
   have hL : Lc = -(w * Kc) := by
     have : p * (Lc + w * Kc) = 0 := by linear_combination E3
@@ -221,56 +223,51 @@ theorem fac6_pure {g i j k X Y p r d e f w α β γ Lc Bc Kc : ℝ}
     · exact absurd h hp.ne'
     · linarith
   have hwdf : 0 < w * d - f := by
-    have : 0 < p * (w * d - f) := by nlinarith
+    have : 0 < p * (w * d - f) := by linarith only [hrd]
     exact pos_of_mul_pos_right this hp.le
   have hK : Kc * (f - w * d) = Bc * (1 - e) := by
     subst hL; linear_combination E5
   set κ := -Kc with hκ
-  have hκ1 : κ * (w * d - f) = Bc * (1 - e) := by rw [hκ]; linarith
+  have hκ1 : κ * (w * d - f) = Bc * (1 - e) := by rw [hκ]; linarith only [hK]
   have hκpos : 0 < κ := by
     have : 0 < κ * (w * d - f) := by rw [hκ1]; exact mul_pos hBc (by linarith)
     exact pos_of_mul_pos_left this hwdf.le
   have hF6' : Bc * β ≤ κ * (γ - w * α) := by
-    subst hL; rw [hκ]; nlinarith
+    subst hL; rw [hκ]; linarith only [hF6]
   have hγw : 0 < γ - w * α := by
-    by_contra hc; push Not at hc
-    nlinarith [mul_pos hBc hβ, mul_nonneg hκpos.le (neg_nonneg.2 hc)]
+    exact pos_of_mul_pos_right ((mul_pos hBc hβ).trans_le hF6') hκpos.le
   have hκw : w * Bc < κ := by
     have hYk : 0 < Y + k := by linarith
     have : (Y + k) * (γ - w * α) * (w * Bc) < (Y + k) * (γ - w * α) * κ := by
-      nlinarith [mul_le_mul_of_nonneg_left hF6' hYk.le, mul_lt_mul_of_pos_left h8 hBc]
+      linarith only [mul_le_mul_of_nonneg_left hF6' hYk.le, mul_lt_mul_of_pos_left h8 hBc]
     exact lt_of_mul_lt_mul_left this (mul_pos hYk hγw).le
   -- the case d ≥ p
   by_contra hdp
   push Not at hdp
-  have hp1 : 1 < p := by linarith [mul_pos hp (sub_pos.2 hw1)]
-  have hwd : 1 < w * d := by linarith [mul_le_mul_of_nonneg_left hdp hw0.le]
-  have hd1 : 0 ≤ d - 1 := by linarith
-  have ha0' : 0 ≤ g - w * j := by nlinarith [mul_nonneg hw0.le hb0]
-  have hcrit : e * (i + w * k) = (d - 1) * (g - w * j) + f * (w * Y - j) := by linarith
+  have hp1 : 1 < p := by linarith only [hr, mul_pos hp (sub_pos.2 hw1)]
+  have hwd : 1 < w * d := hr.trans_le (mul_le_mul_of_nonneg_left hdp hw0.le)
+  have hd1 : 0 ≤ d - 1 := sub_nonneg.2 (hp1.le.trans hdp)
+  have ha0' : 0 ≤ g - w * j := by linarith only [ha0, mul_nonneg hw0.le hb0]
+  have hcrit : e * (i + w * k) = (d - 1) * (g - w * j) + f * (w * Y - j) := by linarith only [hNP]
   have hbpos : 0 < i + w * k := by
     by_contra hc; push Not at hc
     have h0 : i + w * k = 0 := le_antisymm hc hb0
     rw [h0, mul_zero] at hcrit
-    have := mul_nonneg hd1 ha0'
-    have := mul_pos hf hc0
-    linarith
+    linarith only [hcrit, mul_nonneg hd1 ha0', mul_pos hf hc0]
   have hbd : w * (d - 1 + f) ≤ e := by
     have h1 : (d - 1) * (w * (i + w * k)) ≤ (d - 1) * (g - w * j) :=
-      mul_le_mul_of_nonneg_left (by linarith) hd1
-    have h2 : f * (w * (i + w * k)) ≤ f * (w * Y - j) := mul_le_mul_of_nonneg_left (by linarith) hf.le
-    have h3 : w * (d - 1 + f) * (i + w * k) ≤ e * (i + w * k) := by linarith
+      mul_le_mul_of_nonneg_left (sub_nonneg.1 ha0) hd1
+    have h2 : f * (w * (i + w * k)) ≤ f * (w * Y - j) :=
+      mul_le_mul_of_nonneg_left ((sub_nonneg.1 ha0).trans hc_a) hf.le
+    have h3 : w * (d - 1 + f) * (i + w * k) ≤ e * (i + w * k) := by
+      linarith only [h1, h2, hcrit]
     exact le_of_mul_le_mul_right h3 hbpos
-  have h1e : 1 - e < w * (1 - f) := by linarith
-  have hf1 : 0 < 1 - f := by
-    by_contra hc; push Not at hc
-    have := mul_nonneg hw0.le (neg_nonneg.2 hc)
-    linarith
-  have hA : κ * (1 - f) < κ * (w * d - f) := mul_lt_mul_of_pos_left (by linarith) hκpos
+  have h1e : 1 - e < w * (1 - f) := by linarith only [hbd, hwd]
+  have hf1 : 0 < 1 - f := pos_of_mul_pos_right ((sub_pos.2 he1).trans h1e) hw0.le
+  have hA : κ * (1 - f) < κ * (w * d - f) := mul_lt_mul_of_pos_left (sub_lt_sub_right hwd f) hκpos
   have hB : Bc * (1 - e) < Bc * (w * (1 - f)) := mul_lt_mul_of_pos_left h1e hBc
-  have : κ * (1 - f) < w * Bc * (1 - f) := by linarith
-  have := lt_of_mul_lt_mul_right this hf1.le
-  linarith
+  have hlt : κ * (1 - f) < w * Bc * (1 - f) := by linarith only [hA, hκ1, hB]
+  exact (not_lt_of_ge (lt_of_mul_lt_mul_right hlt hf1.le).le) hκw
 
 /-! ## 4. facet-6 exception: geometric wrapper -/
 
