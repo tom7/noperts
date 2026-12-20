@@ -186,7 +186,7 @@ theorem w3_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 
       have c3 := mul_nonneg (sub_nonneg.2 hs1) b3
       have c4 := mul_nonneg ht.le hch
       linarith
-  have hC := row12_C N hN ha2 hb0 L H ht1 h1 hk1 hq hu1.le
+  have hC := row12_C N hN ha2 hb0 L H ht1 h1 hg hq hu1.le
   have hDB := row_D N hN hOB ha2 hb0 L H ht1 hD hr2 T6 hF0 hF4
   have hBB : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   -- the failure at `vW`

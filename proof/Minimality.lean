@@ -264,6 +264,7 @@ public import Minimality.Type29Edge34C
 public import Minimality.Type29Triangle
 public import Minimality.Type29RimW
 public import Minimality.Type29RimV
+public import Minimality.Type29RimX
 public import Minimality.Type29SixSigns
 
 /-!
@@ -557,7 +558,7 @@ classification into the 29 types (`Minimality.exists_sevenType`, `Minimality/Cla
 sign-vector certificate checked in the kernel). Type 24 is fully formalized (12-18): `Minimality.T24.Hole24` is closed through `Minimality.OpenFiftySeven.not_hole24_of_open57` and the wiring chain of `type24_open58small`, whose last leaf is `Minimality.LeafB.Final.leafBRestP1T_proof'` (leaf b; outline in nopert229 notes LEAF-B-OUTLINE.md; open-statement history v59-v121 in TYPE24-ROOT-HISTORY.md)
 (`HoleLeaf`: inside `C̄` with no facet cell, face-chord view, lex cell, split cell, no Edge-Plane view `Gen.EdgePlaneAny`, and `¬ BoxApplies`; together with the proved-lemma flags `Hole24Lemmas`, `Resid24` and the region tag `Region24`, i.e. `Q45Special'` or the twelve `R1` pieces; the box exclusion (box-lemma exclusion, covers the plate rule and every glob rule; BoxLemma.lean); outside `C̄` is closed by `isRupert_type24_outside_Cbar'` (window triangle or Lemma CV; no Σ_B)
 and `Q45-Half` off `Q45Special` by `isRupert_q45_half`, while off-`OB1` outside `mpppz`/`mpppp`/`mpppm` is closed by
-`Minimality.T24.rupert_or_resid24`, `Minimality/Type24SAT/K24`).  Not formalized (`sorry`): type 29, the Prop `Minimality.H29.RimV.StageGOpen29Q6` (12-20: cap-sandwich residue minus the Stage G cells `CellI` .. `CellV`) inside `Minimality.H29.Hole29` (split by
+`Minimality.T24.rupert_or_resid24`, `Minimality/Type24SAT/K24`).  Not formalized (`sorry`): type 29, the Prop `Minimality.H29.RimX.StageGOpen29Q7` (12-20: cap-sandwich residue minus the Stage G cells `CellI` .. `CellV`) inside `Minimality.H29.Hole29` (split by
 the class of its octahedron, `Minimality.type29_cap`, `Minimality.NF29.classes`, class K1 on `OB6` off `Z`, under
 `H29GenResid N.facets` and off `AnyFaceChord29`, `LexAny29`, `SplitAny29`;
 (K2 is closed, on the strata `Z1 ∪ σ(Z1)` by a metric case split and the Slide Lemma at a right
@@ -947,9 +948,10 @@ it replaces `¬ RimCert12`, which it implies.  Nodes: the exchange of 3 and 4 (`
 `NoTriangle N` (12-20): no view sees exactly one triangular facet (`Minimality.H29.Triangle.triangle_false`); `WallKN N`: `h c < a (k - 1)` implies `0 ≤ k P + e h q` (`wallK`).
 `¬ RegionW1N N` (12-20): `h c < a (k - 1)`, with the common direction of the facets 012 and 1456 in the closed cone of the rim 12364 and `x1 - x2` of signs `+`, `-` on `x4 - x6`, `x5 - x6` (`Minimality.H29.RimW.w1_false`); `¬ RegionW2N N`: the same with `t (k - c) > (1 - s) e` and one more inequality (`w2_false`).
 `¬ RegionW3N N` (12-20): no condition on `x1 - x2`; a second view, the rim 02465 at the line of 1456 and 234, when the first one fails (`Minimality.H29.RimV.w3_false`).
+`¬ RegionW4N N` (12-20): the first region for `a (k - 1) < h c`: the rim 12364 at the line of 012 and 1456, refuted by one row of the rim 1435 (`Minimality.H29.RimX.w4_false`).
 It follows from the cleaner target `Minimality.H29.StageGClean29` (no upstream residual hypotheses) by
 `Minimality.H29.stageGOpen29T_of_clean`. -/
-private theorem type29_stageG_open : Minimality.H29.RimV.StageGOpen29Q6 := by
+private theorem type29_stageG_open : Minimality.H29.RimX.StageGOpen29Q7 := by
   sorry
 
 /-- The outstanding Type 29 case in its canonical corner labeling. -/
@@ -966,7 +968,8 @@ private theorem type29_remaining_false {x : Fin 7 → ℝ³} {N : Minimality.NF2
               (Minimality.H29.Edge34.stageGOpen29Q_of_Q2
                 (Minimality.H29.Triangle.stageGOpen29Q2_of_Q3
                   (Minimality.H29.RimW.stageGOpen29Q3_of_Q5
-                    (Minimality.H29.RimV.stageGOpen29Q5_of_Q6 type29_stageG_open))))))))))
+                    (Minimality.H29.RimV.stageGOpen29Q5_of_Q6
+                      (Minimality.H29.RimX.stageGOpen29Q6_of_Q7 type29_stageG_open)))))))))))
     hN h hArc hWall
 
 /-- **Type 24 is closed** (12-18): no 7-point Nopert realizes the faces of type 24 (general and special

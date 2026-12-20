@@ -9,7 +9,7 @@ public import Minimality.Type29Triangle
 
 * `modesW`: a failure of this rim there is one of `z4 ≤ z6`, `z1 ≤ z6`, (`z1 ≤ z2` and `z1 ≤ z4`), or (`z2 ≤ z3` and `z6 ≤ z3`): four statements for the ten failure modes.
 * `z64`: `z6 < z4`, from `OB6` alone.
-* `row12_C`: `z1 ≤ z2` at the view `C` (rim 1235), for `k > 1`, `q < 0`.
+* `row12_C`: `z1 ≤ z2` at the view `C` (rim 1235), for `k ≤ 1 + c`, `q < 0`.
 * `z12`: `z2 < z1` at `vW`, when `t (k - c) ≤ (1 - s) e`.
 * `row_vp`: `0 ≤ ⟪vW, p⟫` with `p = -F1 x F2`: the rows 0, 1 and 0, 2 of the rim 0142 at `p`, because `vW = (k - h) (x1 - x0) + h (x2 - x0)`.
 * `z12'`: the same when `t (k - c) > (1 - s) e`: then `z1 ≤ z2` and `row12_C` would give `|be B + ga C|^2 ≤ 0`.
@@ -138,9 +138,9 @@ theorem z64 (N : NF29 x) (hOB : OB6 x) {a b h c e k s t : ℝ} (L : Lt N a b h c
   have p3 : 0 ≤ ⟪x 4 - x 6, Y N w0 w1 0⟫ := by rw [inner_sub_left]; linarith
   linarith [mul_nonneg hsg.le p3]
 
-/-- **`z1 ≤ z2` at the view `x5 - x6`** (rim 1235), for `1 < k` and `q < 0`. -/
+/-- **`z1 ≤ z2` at the view `x5 - x6`** (rim 1235), for `k ≤ 1 + c` and `q < 0`. -/
 theorem row12_C (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hk1 : 1 < k)
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hg : k ≤ 1 + c)
     (hq : a * (1 - k) - c * (1 - h) < 0) (hu1 : 0 ≤ s * (k * b + h * e) - (1 - t) * (k * a - h * c)) :
     ⟪x 1 - x 2, x 5 - x 6⟫ ≤ 0 := by
   have hst := H.hst
@@ -152,9 +152,9 @@ theorem row12_C (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb
   have hk0 := H.hk
   have f3 := H.x0F8
   have f6 : 0 < e * s + (1 + c - k) * (1 - t) := by
-    have := H.x2F8
-    have := mul_pos (sub_pos.2 hk1) (by linarith : 0 < s + t - 1)
-    nlinarith
+    have p1 := mul_pos H.he hs
+    have p2 := mul_nonneg (by linarith : 0 ≤ 1 + c - k) ht0.le
+    linarith
   have hH : 0 < k * b + h * e := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)
   obtain ⟨X, hX0, hX1, hX2⟩ : ∃ X : ℝ, 0 < X ∧ a * e + b * c < (k * b + h * e) * X ∧ s < (1 - t) * X := by
     have p1 := div_pos hM hH
@@ -546,13 +546,8 @@ theorem w1_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 
     (T6 : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))
     (R : RegionW1 a b h c e k s t) : False := by
   obtain ⟨hJ, hu1, hu2, hbe, hga⟩ := R
-  have hk1 : 1 < k := by
-    by_contra hk
-    push Not at hk
-    have := mul_nonneg H.ha.le (sub_nonneg.2 hk)
-    linarith [mul_pos H.hh H.hc]
   have hq : a * (1 - k) - c * (1 - h) < 0 := by linarith [mul_nonneg H.hc.le (sub_nonneg.2 h1), mul_pos H.hh H.hc]
-  have hC := row12_C N hN ha2 hb0 L H ht1 h1 hk1 hq hu1.le
+  have hC := row12_C N hN ha2 hb0 L H ht1 h1 hg hq hu1.le
   have e8 : ffp a b h c e k s t (k * a - h * c) (-(k * b + h * e)) 0 8 = s * (k * b + h * e) - (1 - t) * (k * a - h * c) := by
     simp [ffp]; ring
   have e7 : ffp a b h c e k s t (k * a - h * c) (-(k * b + h * e)) 0 7 = (1 - s) * (k * b + h * e) - t * (k * a - h * c) := by
@@ -598,13 +593,8 @@ theorem w2_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 
     (T6 : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))
     (R : RegionW2 a b h c e k s t) : False := by
   obtain ⟨hJ, hu1, hu2, hga, hK3⟩ := R
-  have hk1 : 1 < k := by
-    by_contra hk
-    push Not at hk
-    have := mul_nonneg H.ha.le (sub_nonneg.2 hk)
-    linarith [mul_pos H.hh H.hc]
   have hq : a * (1 - k) - c * (1 - h) < 0 := by linarith [mul_nonneg H.hc.le (sub_nonneg.2 h1), mul_pos H.hh H.hc]
-  have hC := row12_C N hN ha2 hb0 L H ht1 h1 hk1 hq hu1.le
+  have hC := row12_C N hN ha2 hb0 L H ht1 h1 hg hq hu1.le
   have e8 : ffp a b h c e k s t (k * a - h * c) (-(k * b + h * e)) 0 8 = s * (k * b + h * e) - (1 - t) * (k * a - h * c) := by
     simp [ffp]; ring
   have e7 : ffp a b h c e k s t (k * a - h * c) (-(k * b + h * e)) 0 7 = (1 - s) * (k * b + h * e) - t * (k * a - h * c) := by
