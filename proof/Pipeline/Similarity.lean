@@ -163,7 +163,7 @@ theorem isRupert_image_similarity (c : EuclideanSpace ℝ (Fin 3)) (s : ℝ) (hs
       · rw [Matrix.mem_orthogonalGroup_iff']
         simpa using (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hM
       · rw [Matrix.det_neg]
-        simp [h1]; norm_num
+        norm_num [h1]
   have h1 := isRupert_image_rotation Q hQ V h
   have h2 := isRupert_image_smul (σ * s) (mul_ne_zero hσ hs.ne') _ h1
   have h3 := isRupert_image_add c _ h2

@@ -61,11 +61,11 @@ private noncomputable def ex24_F : S0xFac 9 s0x_S24 ex24_x where
   zero t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex24_N, ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [ex24_N, ex24_x, PiLp.inner_apply, Fin.sum_univ_three])
   neg t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex24_N, ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [ex24_N, ex24_x, PiLp.inner_apply, Fin.sum_univ_three])
 
 private lemma ex24_not_segLet_of_both_le {k : ℕ} (P : Fin k → ℝ³) (i : Fin 4 ⊕ Fin k)
     (h0 : ⟪Sum.elim (a236Fac ex24_F) P i, ex24_x 3 - ex24_x 2⟫ ≤ 0)
@@ -102,25 +102,25 @@ theorem hj_counterexample :
       0 ≤ ⟪F.N 4, x 3 - x 2⟫ ∧ C164K x < 0 := by
   refine ⟨ex24_x, ex24_F, ?_⟩
   have hdet : det24 ex24_x = 24 := by
-    simp [det24, vol3, ex24_x]; norm_num
+    norm_num [det24, vol3, ex24_x]
   have ha3 : oblX0 ex24_x 3 = 31/60 := by
-    rw [oblX0, vol3, hdet]; simp [ex24_x]; norm_num
+    rw [oblX0, vol3, hdet]; norm_num [ex24_x]
   have hb3 : oblX2 ex24_x 3 = 27/20 := by
-    rw [oblX2, vol3, hdet]; simp [ex24_x]; norm_num
+    rw [oblX2, vol3, hdet]; norm_num [ex24_x]
   have hc3 : oblX6 ex24_x 3 = 5/4 := by
-    rw [oblX6, vol3, hdet]; simp [ex24_x]; norm_num
+    rw [oblX6, vol3, hdet]; norm_num [ex24_x]
   have ha4 : oblX0 ex24_x 4 = 25/48 := by
-    rw [oblX0, vol3, hdet]; simp [ex24_x]; norm_num
+    rw [oblX0, vol3, hdet]; norm_num [ex24_x]
   have hb4 : oblX2 ex24_x 4 = 1/4 := by
-    rw [oblX2, vol3, hdet]; simp [ex24_x]; norm_num
+    rw [oblX2, vol3, hdet]; norm_num [ex24_x]
   have hc4 : oblX6 ex24_x 4 = 3/2 := by
-    rw [oblX6, vol3, hdet]; simp [ex24_x]; norm_num
+    rw [oblX6, vol3, hdet]; norm_num [ex24_x]
   have ha5 : oblX0 ex24_x 5 = 4/5 := by
-    rw [oblX0, vol3, hdet]; simp [ex24_x]; norm_num
+    rw [oblX0, vol3, hdet]; norm_num [ex24_x]
   have hb5 : oblX2 ex24_x 5 = 23/10 := by
-    rw [oblX2, vol3, hdet]; simp [ex24_x]; norm_num
+    rw [oblX2, vol3, hdet]; norm_num [ex24_x]
   have hc5 : oblX6 ex24_x 5 = 1/10 := by
-    rw [oblX6, vol3, hdet]; simp [ex24_x]; norm_num
+    rw [oblX6, vol3, hdet]; norm_num [ex24_x]
   have hw3 : omega3 ex24_x = 96/31 := by rw [omega3, ha3, hb3, hc3]; norm_num
   have hw4 : omega4 ex24_x = 49/12 := by rw [omega4, ha4, hb4, hc4]; norm_num
   have hw5 : omega5 ex24_x = 21 := by rw [omega5, ha5, hb5, hc5]; norm_num
@@ -131,10 +131,10 @@ theorem hj_counterexample :
     refine ⟨?_, ?_, ?_⟩ <;> simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
   have ha2u : a2u ex24_x = !₂[6, 0, 192/31] := by
     rw [a2u, hw3]
-    ext i; fin_cases i <;> simp [ex24_x] <;> norm_num
+    ext i; fin_cases i <;> norm_num [ex24_x]
   have hN3 : 0 < ⟪ex24_F.N 3, a2u ex24_x⟫ := by
     rw [ha2u]
-    simp [ex24_F, ex24_N, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    norm_num [ex24_F, ex24_N, PiLp.inner_apply, Fin.sum_univ_three]
   have hA236E : A236E ex24_x ex24_F := by
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
     · -- Piece 1: x1 - x0 <= 0 at E0 and E1
@@ -143,15 +143,15 @@ theorem hj_counterexample :
       · simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
     · -- Piece 2: x5 - x0 <= 0 at E0 and E1
       apply ex24_not_segLet_of_both_le ![ex24_x 5 - ex24_x 0, ex24_x 6 - ex24_x 0] (Sum.inr 0)
-      · simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-      · simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      · norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
+      · norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
     · -- Piece 3: F.N 1 (rising: <= 0 at E0, > 0 at E1) vs x5 - x0? Wait: x3 - x0 (falling) vs F.N 1 (rising)
       -- Check: F.N 1 at E0 = -7/10 <= 0, at E1 = 2 > 0; F.N 4 at E0 = 27/40? No, x3 - x0 vs F.N 1:
       -- Actually F.N 1 at E0 = -7/10, at E1 = 2; F.N 3 at E0 = 1369/5 > 0, at E1 = 368/5? Let's use F.N 1 vs x5 - x0:
       -- x5 - x0 at E0 = 0, at E1 = -24/5! So x5 - x0 <= 0 at E0 and <= 0 at E1!
       apply ex24_not_segLet_of_both_le ![ex24_x 5 - ex24_x 0, ex24_x 3 - ex24_x 0] (Sum.inr 0)
-      · simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-      · simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      · norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
+      · norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
     · -- Piece 4: x3 - x6 (falling: > 0 at E0, < 0 at E1) vs F.N 1 (rising: < 0 at E0, > 0 at E1)
       --Wait: x3 - x6 at E0 = 31/10*6 + 7/10*2 + 1/2*2? Let's check: E0 = (31/10, 7/10, 5/2), E1 = (0, -2, 2).
       -- x5 - x3 = (17/10, 19/10, -23/10) -> at E0: < 0? Let's check!
@@ -162,11 +162,11 @@ theorem hj_counterexample :
       -- Cross: (-7/10)*(-84/10) - 2*(85/100) = 588/100 - 170/100 = 418/100 >= 0!
       apply ex24_not_segLet_of_cross ![ex24_x 3 - ex24_x 6, ex24_x 5 - ex24_x 3]
         (Sum.inl 0) (Sum.inr 1)
-      · simp [a236Fac, ex24_F, ex24_N, ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-      · simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      · norm_num [a236Fac, ex24_F, ex24_N, ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
+      · norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
       · simp [a236Fac, ex24_F, ex24_N, ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
-      · simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-      · simp [a236Fac, ex24_F, ex24_N, ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      · norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
+      · norm_num [a236Fac, ex24_F, ex24_N, ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
     · -- Piece 5: x1 - x6 = (0, 0, -2) -> at E0 = -5 <= 0, at E1 = -4 <= 0!
       apply ex24_not_segLet_of_both_le ![ex24_x 6 - ex24_x 3, ex24_x 1 - ex24_x 6] (Sum.inr 1)
       · simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
@@ -175,35 +175,35 @@ theorem hj_counterexample :
       apply ex24_not_segLet_of_both_le ![a236Q ex24_x, ex24_x 3 - ex24_x 0, ex24_x 6 - ex24_x 0]
         (Sum.inr 0)
       · simp only [Sum.elim_inr, Matrix.cons_val_zero]
-        rw [inner_a236Q, hdet]; simp [Split.det3, ex24_x]; norm_num
+        rw [inner_a236Q, hdet]; norm_num [Split.det3, ex24_x]
       · simp only [Sum.elim_inr, Matrix.cons_val_zero]
-        rw [inner_a236Q, hdet]; simp [Split.det3, ex24_x]; norm_num
+        rw [inner_a236Q, hdet]; norm_num [Split.det3, ex24_x]
   have hFaceU : FaceUCrownE0 ex24_x ex24_F := by
     refine ⟨⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩, ?_, ?_⟩
     · rw [ha2u]; simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
-    · right; rw [ha2u]; simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-    · left; rw [ha2u]; simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-    · right; left; rw [ha2u]; simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-    · right; rw [ha2u]; simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-    · left; rw [ha2u]; simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    · right; rw [ha2u]; norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
+    · left; rw [ha2u]; norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
+    · right; left; rw [ha2u]; norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
+    · right; rw [ha2u]; norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
+    · left; rw [ha2u]; norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
     · intro hcp
       have h05 : ⟪ex24_x 5, a2u ex24_x⟫ < ⟪ex24_x 0, a2u ex24_x⟫ := by
-        rw [ha2u]; simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+        rw [ha2u]; norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
       have h35 : ⟪ex24_x 5, a2u ex24_x⟫ < ⟪ex24_x 3, a2u ex24_x⟫ := by
-        rw [ha2u]; simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+        rw [ha2u]; norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
       have h36 : ⟪ex24_x 6, a2u ex24_x⟫ < ⟪ex24_x 3, a2u ex24_x⟫ := by
-        rw [ha2u]; simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+        rw [ha2u]; norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
       have h06 : ⟪ex24_x 6, a2u ex24_x⟫ < ⟪ex24_x 0, a2u ex24_x⟫ := by
-        rw [ha2u]; simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+        rw [ha2u]; norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
       exact hcp.2.2.2.2.2 ⟨h06, h36, h35, h05⟩
     · intro ⟨_, hcp⟩
       -- Tie z5(E0) = z0(E0)!
       have htie : ⟪ex24_x 5, ex24_x 3 - ex24_x 2⟫ = ⟪ex24_x 0, ex24_x 3 - ex24_x 2⟫ := by
-        simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+        norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
       exact hcp.2.2.2.1 htie.symm
     · intro ⟨_, _, hcp⟩
       have htie : ⟪ex24_x 5, ex24_x 3 - ex24_x 2⟫ = ⟪ex24_x 0, ex24_x 3 - ex24_x 2⟫ := by
-        simp [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+        norm_num [ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
       exact hcp.1 htie
   have hK : C164K ex24_x < 0 := by
     have hh0 : h236 ex24_x 0 = 127/31 := by
@@ -216,6 +216,6 @@ theorem hj_counterexample :
   refine ⟨hCbar, hOB1, hA236E, by rw [hb3]; norm_num, hN3, hFaceU,
     by rw [hc3, hc4]; norm_num, by rw [ha3, ha4]; norm_num,
     by rw [ha3, ha4, hb3, hb4, hc3, hc4, hw5]; norm_num, ?_, hK⟩
-  simp [ex24_F, ex24_N, ex24_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  norm_num [ex24_F, ex24_N, ex24_x, PiLp.inner_apply, Fin.sum_univ_three]
 
 end Minimality.T24.Cell

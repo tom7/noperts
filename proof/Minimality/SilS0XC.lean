@@ -228,8 +228,8 @@ theorem s0x_lin_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.In
     intro t h0 h1
     rw [h0, h1]
     refine ⟨fun hp => Or.inr ⟨rfl, ?_⟩, fun hp => Or.inr ⟨neg_zero, ?_⟩⟩
-    · simp only [sg, hp, ite_true]; norm_num
-    · simp only [sg, hp]; norm_num
+    · norm_num [sg, hp, ite_true]
+    · norm_num [sg, hp]
   have hfac : S0xFacOK F s.pat u v := by
     intro t
     by_cases htX : t = s.X

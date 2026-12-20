@@ -371,7 +371,7 @@ lemma sqR1_mem_SO3 : sqR1 ∈ SO3 := by
   · rw [Matrix.mem_orthogonalGroup_iff]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [sqR1, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
+      norm_num [sqR1, Matrix.mul_apply, Fin.sum_univ_three]
   · rw [Matrix.det_fin_three]
     simp [sqR1]
     norm_num

@@ -317,8 +317,8 @@ noncomputable def Yex : Fin 7 → Fin 3 → ℝ :=
 lemma facts_ex : Facts Yex (186741/125000) (525659/500000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [Yex] <;> norm_num)
-  | (simp [Yex, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [Yex])
+  | (norm_num [Yex, Matrix.det_fin_three])
 
 lemma head_ex :
     Yex 3 1 < 1 ∧ 0 < dg Yex ∧ 0 < Yex 3 1 + Yex 3 2 - 1 ∧
@@ -326,7 +326,7 @@ lemma head_ex :
       ((Yex 3 1 + Yex 3 2 - 1) * Yex 4 1 * Yex 5 2 + (Yex 4 0 + Yex 4 2 - 1) * Yex 3 0 * Yex 5 2 +
         (Yex 5 0 + Yex 5 1 - 1) * Yex 3 0 * Yex 4 1) - 2 * Yex 3 0 * Yex 4 1 * Yex 5 2 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-  simp [Yex, dg, Matrix.det_fin_three] <;> norm_num
+  norm_num [Yex, dg, Matrix.det_fin_three]
 
 lemma hyps3_ex :
     0 < Yex 3 1 + Yex 3 2 - 1 ∧ 1 < Yex 3 2 ∧
@@ -336,7 +336,7 @@ lemma hyps3_ex :
     0 < (Yex 4 2 - Yex 3 2) * dH5 Yex + dH4 Yex * (Yex 3 2 - Yex 5 2) ∧
     Yex 5 2 * (dH0 Yex - dH4 Yex) < Yex 4 2 * (dH0 Yex - dH5 Yex) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp [Yex, dA2, dA6, dH0, dH4, dH5, Matrix.det_fin_three] <;> norm_num
+  norm_num [Yex, dA2, dA6, dH0, dH4, dH5, Matrix.det_fin_three]
 
 lemma hyps4_ex :
     0 < Yex 4 0 + Yex 4 2 - 1 ∧ 1 < Yex 4 2 ∧
@@ -345,6 +345,6 @@ lemma hyps4_ex :
     Yex 5 2 * dg Yex < Yex 3 2 * ((-dB2 Yex) - (-dB5 Yex)) ∧
     0 < Yex 4 2 * dE0 Yex + Yex 4 1 * (Yex 3 2 - Yex 4 2) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp [Yex, dg, dB2, dB5, dE0, Matrix.det_fin_three] <;> norm_num
+  norm_num [Yex, dg, dB2, dB5, dE0, Matrix.det_fin_three]
 
 end Minimality.HeadRowsC0234

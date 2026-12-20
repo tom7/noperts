@@ -275,12 +275,12 @@ theorem f7_x4_gt_x0_counterexample :
     intro t v hv
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three])
   have hneg : ∀ t v, v ∉ s0x_S24 t → f t (x v) < 0 := by
     intro t v hv
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three])
   have hdet : det24 x = 1 := by
     simp [det24, vol3, det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have ha3 : oblX0 x 3 = 2 := by
@@ -296,20 +296,20 @@ theorem f7_x4_gt_x0_counterexample :
   have hc4 : oblX6 x 4 = 2 := by
     rw [oblX6, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have ha5 : oblX0 x 5 = 3/2 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX0, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb5 : oblX2 x 5 = 5/2 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX2, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc5 : oblX6 x 5 = 1/2 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
-  have hw3 : omega3 x = 2 := by simp [omega3, ha3, hb3, hc3]; norm_num
-  have hw4 : omega4 x = 4 := by simp [omega4, ha4, hb4, hc4]; norm_num
-  have hw5 : omega5 x = 6 := by simp [omega5, ha5, hb5, hc5]; norm_num
+    rw [oblX6, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+  have hw3 : omega3 x = 2 := by norm_num [omega3, ha3, hb3, hc3]
+  have hw4 : omega4 x = 4 := by norm_num [omega4, ha4, hb4, hc4]
+  have hw5 : omega5 x = 6 := by norm_num [omega5, ha5, hb5, hc5]
   have hC : CbarIn x := by
     refine ⟨?_, ?_, ?_, ?_⟩
     · rw [hw3]; norm_num
     · rw [hw4]; norm_num
     · rw [hw5]; norm_num
-    · simp [Delta24, hw3, hw4, hw5]; norm_num
+    · norm_num [Delta24, hw3, hw4, hw5]
   have hOB1 : H24K.SAT.OB1 x := by
     refine ⟨?_, ?_, ?_⟩ <;>
       simp [x, PiLp.inner_apply, Fin.sum_univ_three]
@@ -319,7 +319,7 @@ theorem f7_x4_gt_x0_counterexample :
     unfold a2t7V3
     rw [hFN, hFf]
     refine ⟨?_, ?_, ?_⟩ <;>
-      (simp [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three])
   let F : S0xFac 9 s0x_S24 x :=
     { N := N, f := f, hN := fun t p q => (hN t p q).symm, zero := hzero, neg := hneg }
   obtain ⟨h36, h74, hv3⟩ := hf_ineq F rfl rfl
@@ -360,41 +360,41 @@ example :
     intro t v hv
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three])
   have hneg : ∀ t v, v ∉ s0x_S24 t → f t (x v) < 0 := by
     intro t v hv
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three])
   have hdet : det24 x = 1 := by
     simp [det24, vol3, det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have ha3 : oblX0 x 3 = 1/4 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX0, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb3 : oblX2 x 3 = 5/2 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX2, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc3 : oblX6 x 3 = 1 := by
     rw [oblX6, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have ha4 : oblX0 x 4 = 1 := by
     rw [oblX0, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb4 : oblX2 x 4 = 1/2 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX2, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc4 : oblX6 x 4 = 1/2 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX6, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have ha5 : oblX0 x 5 = 1/2 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX0, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb5 : oblX2 x 5 = 3/2 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX2, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc5 : oblX6 x 5 = 1/2 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
-  have hw3 : omega3 x = 10 := by simp [omega3, ha3, hb3, hc3]; norm_num
+    rw [oblX6, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+  have hw3 : omega3 x = 10 := by norm_num [omega3, ha3, hb3, hc3]
   have hw4 : omega4 x = 1 := by simp [omega4, ha4, hb4, hc4]
-  have hw5 : omega5 x = 2 := by simp [omega5, ha5, hb5, hc5]; norm_num
+  have hw5 : omega5 x = 2 := by norm_num [omega5, ha5, hb5, hc5]
   have hC : CbarIn x := by
     refine ⟨?_, ?_, ?_, ?_⟩
     · rw [hw3]; norm_num
     · rw [hw4]; norm_num
     · rw [hw5]; norm_num
-    · simp [Delta24, hw3, hw4, hw5]; norm_num
+    · norm_num [Delta24, hw3, hw4, hw5]
   have hOB1 : H24K.SAT.OB1 x := by
     refine ⟨?_, ?_, ?_⟩ <;>
       simp [x, PiLp.inner_apply, Fin.sum_univ_three]
@@ -404,7 +404,7 @@ example :
     unfold a2t7V3
     rw [hFN, hFf]
     refine ⟨?_, ?_, ?_⟩ <;>
-      (simp [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three])
   let F : S0xFac 9 s0x_S24 x :=
     { N := N, f := f, hN := fun t p q => (hN t p q).symm, zero := hzero, neg := hneg }
   obtain ⟨h36, h74, hv3⟩ := hf_ineq F rfl rfl

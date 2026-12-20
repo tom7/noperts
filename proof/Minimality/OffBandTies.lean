@@ -309,13 +309,13 @@ theorem ev_pp32_tie {s t : ℝ} (ht : 0 < t)
     refine ev_pp_entry (Or.inl ?_)
     rw [det3_pts hx2 hx3 5 2 0 6 6 3 (by decide), c2]
     refine prod_sq_neg ?_ hΔ
-    simp only [cf]; norm_num
+    norm_num [cf]
     nlinarith [mul_pos (neg_pos.2 hd0) h2]
   · show ∀ᶠ ε in 𝓝[>] (0 : ℝ), Minimality.det3 (x 5 - x 2) (x 4 - x 6) _ *
       Minimality.det3 (x 5 - x 2) (x 6 - x 2) _ < 0
     refine ev_pp_entry (Or.inr ⟨?_, ?_⟩)
     · rw [det3_pts hx2 hx3 5 2 4 6 6 3 (by decide)]
-      simp only [cf]; norm_num
+      norm_num [cf]
       left; linear_combination hd4
     · have dA : Minimality.det3 (x 5 - x 2) (x 4 - x 6) (x 4 - x 3) = 0 := by
         rw [det3_pts hx2 hx3 5 2 4 6 4 3 (by decide)]
@@ -333,14 +333,14 @@ theorem ev_pp32_tie {s t : ℝ} (ht : 0 < t)
     refine ev_pp_entry (Or.inl ?_)
     rw [det3_pts hx2 hx3 5 2 2 6 6 3 (by decide), c2]
     refine prod_sq_neg ?_ hΔ
-    simp only [cf]; norm_num
+    norm_num [cf]
     nlinarith [mul_pos h2 h2]
   · show ∀ᶠ ε in 𝓝[>] (0 : ℝ), Minimality.det3 (x 5 - x 2) (x 5 - x 6) _ *
       Minimality.det3 (x 5 - x 2) (x 6 - x 2) _ < 0
     refine ev_pp_entry (Or.inl ?_)
     rw [det3_pts hx2 hx3 5 2 5 6 6 3 (by decide), c2]
     refine prod_sq_neg ?_ hΔ
-    simp only [cf]; norm_num
+    norm_num [cf]
     nlinarith [mul_pos h2 h2]
 
 /-- `sigma = 0`, `F.f 4 (x 2) < F.f 4 (x 5)`: the pair `(1, 3)` along every tilt. -/
@@ -369,21 +369,21 @@ theorem ev_pp13_tie {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     refine ev_pp_entry (Or.inl ?_)
     rw [det3_pts hx2 hx3 6 4 0 2 6 3 (by decide), d2]
     refine prod_sq_neg ?_ hΔ
-    simp only [cf]; norm_num
+    norm_num [cf]
     nlinarith [mul_pos (sub_pos.2 hs1) hk]
   · show ∀ᶠ ε in 𝓝[>] (0 : ℝ), Minimality.det3 (x 6 - x 4) (x 4 - x 2) _ *
       Minimality.det3 (x 6 - x 4) (x 2 - x 4) _ < 0
     refine ev_pp_entry (Or.inl ?_)
     rw [det3_pts hx2 hx3 6 4 4 2 6 3 (by decide), d2]
     refine prod_sq_neg ?_ hΔ
-    simp only [cf]; norm_num
+    norm_num [cf]
     nlinarith [mul_pos hk hk]
   · show ∀ᶠ ε in 𝓝[>] (0 : ℝ), Minimality.det3 (x 6 - x 4) (x 6 - x 2) _ *
       Minimality.det3 (x 6 - x 4) (x 2 - x 4) _ < 0
     refine ev_pp_entry (Or.inl ?_)
     rw [det3_pts hx2 hx3 6 4 6 2 6 3 (by decide), d2]
     refine prod_sq_neg ?_ hΔ
-    simp only [cf]; norm_num
+    norm_num [cf]
     nlinarith [mul_pos hk hk]
   · show ∀ᶠ ε in 𝓝[>] (0 : ℝ), Minimality.det3 (x 6 - x 4) (x 5 - x 2) _ *
       Minimality.det3 (x 6 - x 4) (x 2 - x 4) _ < 0

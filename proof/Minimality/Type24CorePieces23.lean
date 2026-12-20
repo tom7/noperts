@@ -214,11 +214,11 @@ private noncomputable def ex23_F : S0xFac 9 s0x_S24 ex23_x where
   zero t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex23_N, ex23_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [ex23_N, ex23_x, PiLp.inner_apply, Fin.sum_univ_three])
   neg t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex23_N, ex23_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [ex23_N, ex23_x, PiLp.inner_apply, Fin.sum_univ_three])
 
 /-- **Joint rational witness for Task HI:** satisfies `CbarIn x`, `S0xFac 9 s0x_S24 x`,
 `1 < oblX2 x 3`, `0 < ⟪F.N 3, a2u x⟫`, `oblX6 x 3 < oblX6 x 4`, `oblX0 x 3 < oblX0 x 4`,

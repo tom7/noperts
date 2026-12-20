@@ -355,7 +355,7 @@ example :
   have h4b : oblX2 x 4 = 1/2 := by simp [oblX2, det24, vol3, hx0, hsub4, hx2, hx6, e0, e2, e6]
   have h4c : oblX6 x 4 = 1 := by simp [oblX6, det24, vol3, hx0, hx2, hsub4, hx6, e0, e2, e6]
   have hE0 : x 4 - x 3 = !₂[3/2, -3/2, 1/2] := by
-    ext i; fin_cases i <;> simp [x, e0, e2, e6] <;> norm_num
+    ext i; fin_cases i <;> norm_num [x, e0, e2, e6]
   rw [hE0]
   refine ⟨by rw [hdet3_s]; norm_num, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [h3c, h4c]; norm_num
@@ -363,9 +363,9 @@ example :
   · rw [h3a, h4a]; norm_num
   · simp [x, e0, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [x, e6, PiLp.inner_apply, Fin.sum_univ_three]
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
 
 /-- Explicit rational example of the **Crown A (`{0, 6} > {1, 4}`)** class at `E0 = x 4 - x 3`
@@ -404,13 +404,13 @@ example :
   have h4b : oblX2 x 4 = 1/2 := by simp [oblX2, det24, vol3, hx0, hsub4, hx2, hx6, e0, e2, e6]
   have h4c : oblX6 x 4 = 1 := by simp [oblX6, det24, vol3, hx0, hx2, hsub4, hx6, e0, e2, e6]
   have hE0 : x 4 - x 3 = !₂[1/2, -7/2, 1/2] := by
-    ext i; fin_cases i <;> simp [x, e0, e2, e6] <;> norm_num
+    ext i; fin_cases i <;> norm_num [x, e0, e2, e6]
   rw [hE0]
   refine ⟨by rw [hdet3_s]; norm_num, ?_, ?_, ?_, ?_⟩
   · rw [h3c, h4c]; norm_num
   · rw [h4b, h3b]; norm_num
   · rw [h3a, h4a]; norm_num
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
 
 /-- Explicit rational example of an interior flip from Crown A (`{0, 6} > {1, 4}`) at `E0 = x 4 - x 3`
 to non-crown at `w0 = (1/2) • (x 4 - x 3) + (1/2) • (x 6 - x 3)`:
@@ -485,20 +485,20 @@ example :
   have h4b : oblX2 x 4 = 1/2 := by simp [oblX2, det24, vol3, hx0, hsub4, hx2, hx6, e0, e2, e6]
   have h4c : oblX6 x 4 = 1 := by simp [oblX6, det24, vol3, hx0, hx2, hsub4, hx6, e0, e2, e6]
   have hE0 : x 4 - x 3 = !₂[1/4, -7/2, 3/4] := by
-    ext i; fin_cases i <;> simp [x, e0, e2, e6] <;> norm_num
+    ext i; fin_cases i <;> norm_num [x, e0, e2, e6]
   have hw : (1/4 : ℝ) • (x 4 - x 3) + (3/4 : ℝ) • (x 6 - x 3) = !₂[-5/16, -31/8, 3/4] := by
-    ext i; fin_cases i <;> simp [x, e0, e2, e6] <;> norm_num
+    ext i; fin_cases i <;> norm_num [x, e0, e2, e6]
   rw [hw, hE0]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [h3c, h4c]; norm_num
   · rw [h4b, h3b]; norm_num
   · rw [h3a, h4a]; norm_num
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [x, e0, PiLp.inner_apply, Fin.sum_univ_three]
-  · simp [x, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [x, e6, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
 
 end Minimality.T24.Cell

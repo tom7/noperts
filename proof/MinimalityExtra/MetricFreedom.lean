@@ -113,11 +113,11 @@ theorem strictX : StrictRimN (k := 4) TX WB (![0, 1, 2, 3] : ZMod 4 → Fin 4) :
 
 theorem dX (i : Fin 4) : ⟪TX i, WB⟫ = ![(0:ℝ), 11, 9, 10] i := by
   rcases all4 i with rfl | rfl | rfl | rfl <;>
-    simp [TX, WB, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+    norm_num [TX, WB, PiLp.inner_apply, Fin.sum_univ_three]
 
 theorem dY (i : Fin 4) : ⟪TY i, WY⟫ = ![(0:ℝ), 109, 57, 58] i := by
   rcases all4 i with rfl | rfl | rfl | rfl <;>
-    simp [TY, WY, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+    norm_num [TY, WY, PiLp.inner_apply, Fin.sum_univ_three]
 
 theorem existsMetricChangingFreedom : ExistsMetricChangingFreedom := by
   have hf : (fun i : Fin 4 => Matrix.toEuclideanLin AM (TX i)) = TY := funext AM_TX

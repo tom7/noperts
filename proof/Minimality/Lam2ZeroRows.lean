@@ -369,7 +369,7 @@ lemma hyps_lam2_0 :
     (Matrix.of ![Y_lam2_0 5 - Y_lam2_0 0, Y_lam2_0 4 - Y_lam2_0 0, rho2 Y_lam2_0]).det = 0 ∧
     0 < (Matrix.of ![Y_lam2_0 1 - Y_lam2_0 4, Y_lam2_0 3 - Y_lam2_0 4, rho2 Y_lam2_0]).det := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp [Y_lam2_0, YH176, rho2, pi24, sg, Equiv.swap_apply_def, Matrix.det_fin_three] <;> norm_num
+  norm_num [Y_lam2_0, YH176, rho2, pi24, sg, Equiv.swap_apply_def, Matrix.det_fin_three]
 
 example : Function.Injective (y0234 Y_lam2_0) ∧
     (∀ i : ZMod 4, y0234 Y_lam2_0 i ∈ Finset.univ.image Y_lam2_0) ∧

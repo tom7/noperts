@@ -337,12 +337,12 @@ noncomputable def tieWitF : S0xFac 9 s0x_S24 tieWitX where
     fin_cases t <;> fin_cases i <;>
       first
       | (exfalso; revert hi; decide)
-      | (simp [tieWitN, tieWitX, ip3_lit] <;> norm_num)
+      | (norm_num [tieWitN, tieWitX, ip3_lit])
   neg t i hi := by
     fin_cases t <;> fin_cases i <;>
       first
       | (exfalso; apply hi; decide)
-      | (simp [tieWitN, tieWitX, ip3_lit] <;> norm_num)
+      | (norm_num [tieWitN, tieWitX, ip3_lit])
 
 /-- `tieWitX` satisfies the `CbarIn` chamber inequalities (`om3, om4, om5 > 0`, `Delta24 ≥ 0`). -/
 theorem tieWit_cbar :

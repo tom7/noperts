@@ -234,8 +234,8 @@ lemma facts_Y0 : Facts Y0 (31523/15625) (232129/250000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [Y0] <;> norm_num)
-  | (simp [Y0, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [Y0])
+  | (norm_num [Y0, Matrix.det_fin_three])
 
 open Minimality.TailRowsEG Minimality.TailRow2346 in
 theorem tail_A241_hyps_instance :

@@ -335,10 +335,10 @@ noncomputable def Fe : S0xFac 9 s0x_S24 xe where
   hN t y z := by rw [inner_sub_right]; ring
   zero t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [inner3, Ne, xe, ce] <;> norm_num)
+      (norm_num [inner3, Ne, xe, ce])
   neg t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [inner3, Ne, xe, ce] <;> norm_num)
+      (norm_num [inner3, Ne, xe, ce])
 
 theorem sat34 :
     (0 < ⟪Fe.N 0, xe 4 - xe 3⟫ ∧ 0 < ⟪Fe.N 1, xe 4 - xe 3⟫ ∧ 0 < ⟪Fe.N 2, xe 4 - xe 3⟫ ∧

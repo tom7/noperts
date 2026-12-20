@@ -345,18 +345,18 @@ noncomputable def Yex : Fin 7 → Fin 3 → ℝ :=
 theorem Yex_facts : Facts Yex (13/20) (52/111) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · funext i; fin_cases i <;> simp [Yex] <;> norm_num
-  all_goals (simp [Yex, Matrix.det_fin_three]; try norm_num)
+  · funext i; fin_cases i <;> norm_num [Yex]
+  all_goals (norm_num [Yex, Matrix.det_fin_three])
 
 theorem Yex_g0 : (Matrix.of ![Yex 4 - Yex 0, Yex 6 - Yex 0, Yex 3 - Yex 2]).det = 0 := by
-  simp [Yex, Matrix.det_fin_three]; norm_num
+  norm_num [Yex, Matrix.det_fin_three]
 
 theorem Yex_hyps :
     0 < Lam244 Yex ∧ 0 < Lam2_244 Yex ∧ aD Yex 6 ≤ aD Yex 2 ∧
     0 ≤ (Yex 3 1 - 1) * (Yex 4 2 - Yex 3 2) - Yex 3 2 * (Yex 4 1 - Yex 3 1) ∧
     Yex 3 2 ≤ Yex 4 2 ∧ Yex 4 0 * Yex 3 2 ≤ Yex 4 2 * Yex 3 0 ∧ Yex 4 1 ≤ Yex 3 1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp [Lam244, Lam2_244, aD, dD, Yex, Matrix.det_fin_three] <;> norm_num
+    norm_num [Lam244, Lam2_244, aD, dD, Yex, Matrix.det_fin_three]
 
 end tab
 end Minimality.RowC01234N

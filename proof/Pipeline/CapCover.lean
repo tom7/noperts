@@ -267,7 +267,7 @@ def tieBox (m Z Z2 K Kp : ℕ) : (ℚ × ℚ) × (ℚ × ℚ) :=
      else if m = 15 then (-(Z2 : ℚ), (Z2 : ℚ)) else if m = 17 then (0, 1) else (0, 2)))
 
 /-- Closes a tie-box bound goal. -/
-macro "tie_bound" : tactic => `(tactic| (simp only [tieBox]; norm_num <;> first
+macro "tie_bound" : tactic => `(tactic| (norm_num [tieBox] <;> first
   | linarith
   | positivity
   | (rw [div_le_iff₀ (by assumption)]; linarith)
@@ -354,11 +354,11 @@ theorem tie_decomp (Z Z2 K Kp : ℕ) (hK : Z + Z2 ≤ K) (hKp : K < Kp)
               ?_, ?_, ?_, ?_, ?_⟩
             · tie_bound
             · tie_bound
-            · simp only [tieBox]; norm_num; exact div_nonneg (by linarith) hDpos.le
-            · simp only [tieBox]; norm_num; exact (div_le_one hDpos).mpr hD.le
+            · norm_num [tieBox]; exact div_nonneg (by linarith) hDpos.le
+            · norm_num [tieBox]; exact (div_le_one hDpos).mpr hD.le
             · refine Prod.ext ?_ ?_
               · simp [tieE]
-              · simp only [tieE]; norm_num
+              · norm_num [tieE]
                 rw [hsub, show e - K * μ + (K - Z - Z2) * μ = e - (Z + Z2) * μ by ring,
                   div_mul_cancel₀ _ hDpos.ne']
                 ring

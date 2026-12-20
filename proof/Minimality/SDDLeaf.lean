@@ -156,8 +156,8 @@ value = -3 + 6 * 2/5 = -3/5 < 0. -/
 example : (-1 : ℝ) * G0 0 0 + (-1) * G0 1 1 + (-1) * G0 2 2 + (-2) * G0 0 1 + (-2) * G0 0 2
     + (-2) * G0 1 2 < 0 ∧ G0.PosDef := by
   refine ⟨?_, G0_posDef⟩
-  have := sdd_value G0 G0_posDef (by simp [G0]; norm_num) (by simp [G0]; norm_num)
-    (by simp [G0]; norm_num) (-1) (-1) (-1) (-2) (-2) (-2) (by norm_num) (by norm_num)
+  have := sdd_value G0 G0_posDef (by norm_num [G0]) (by norm_num [G0])
+    (by norm_num [G0]) (-1) (-1) (-1) (-2) (-2) (-2) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (Or.inr (by norm_num)) (Or.inr (by norm_num))
     (Or.inr (by norm_num))
   exact this

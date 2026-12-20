@@ -1730,25 +1730,25 @@ theorem example_unimodal_edgePlane : Gen.EdgePlaneAny exU5 := by
     refine ⟨exU5 0, mem_image_of_mem _ (mem_univ 0),
             exU5 2, mem_image_of_mem _ (mem_univ 2),
             exU5 3, mem_image_of_mem _ (mem_univ 3), ?_, ?_, ?_, ?_⟩ <;>
-      · simp [exU5, w, det3, Matrix.cons_val_zero, Matrix.cons_val_one]; try norm_num
+      · norm_num [exU5, w, det3, Matrix.cons_val_zero, Matrix.cons_val_one]
   refine edgePlaneAny_of_unimodal (k := 5) (by norm_num) exU5 exULab5 hinj w hrim hhid 0 2
     ?_ ?_ ?_ ?_
   · intro i j hij
     have hi : ∀ t : ZMod 5, t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 := by decide
     rcases hi i with rfl | rfl | rfl | rfl | rfl <;> rcases hi j with rfl | rfl | rfl | rfl | rfl <;>
       (try exact absurd rfl hij) <;>
-      simp [exULab5, exU5, w, inner3, Matrix.cons_val_zero, Matrix.cons_val_one] <;> try norm_num
+      norm_num [exULab5, exU5, w, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]
   · refine ⟨by decide, fun s hs => ?_, fun s hs1 hs2 => ?_⟩
     · have hL : ((2 : ZMod 5) - 0).val = 2 := by decide
       rw [hL] at hs
       have hs' : s = 0 ∨ s = 1 := by omega
       rcases hs' with rfl | rfl <;>
-        · simp [exULab5, exU5, w, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]; try norm_num
+        · norm_num [exULab5, exU5, w, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]
     · have hL : ((2 : ZMod 5) - 0).val = 2 := by decide
       rw [hL] at hs1
       have hs' : s = 2 ∨ s = 3 ∨ s = 4 := by omega
       rcases hs' with rfl | rfl | rfl <;>
-        · simp [exULab5, exU5, w, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]; try norm_num
+        · norm_num [exULab5, exU5, w, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]
   · intro i j hij
     have hi : ∀ t : ZMod 5, t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 := by decide
     rcases hi i with rfl | rfl | rfl | rfl | rfl <;> rcases hi j with rfl | rfl | rfl | rfl | rfl <;>
@@ -1758,7 +1758,7 @@ theorem example_unimodal_edgePlane : Gen.EdgePlaneAny exU5 := by
       (try rw [show (2 + 1 : ZMod 5) = 3 from by decide]) <;>
       (try rw [show (1 + 1 : ZMod 5) = 2 from by decide]) <;>
       (try rw [show (0 + 1 : ZMod 5) = 1 from by decide]) <;>
-      simp [exULab5, exU5, w, det3, Matrix.cons_val_zero, Matrix.cons_val_one] <;> try norm_num
+      norm_num [exULab5, exU5, w, det3, Matrix.cons_val_zero, Matrix.cons_val_one]
   · intro a c hca hca1
     have hi : ∀ t : ZMod 5, t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 := by decide
     rcases hi a with rfl | rfl | rfl | rfl | rfl <;> rcases hi c with rfl | rfl | rfl | rfl | rfl <;>
@@ -1768,6 +1768,6 @@ theorem example_unimodal_edgePlane : Gen.EdgePlaneAny exU5 := by
       (try rw [show (2 + 1 : ZMod 5) = 3 from by decide]) <;>
       (try rw [show (1 + 1 : ZMod 5) = 2 from by decide]) <;>
       (try rw [show (0 + 1 : ZMod 5) = 1 from by decide]) <;>
-      simp [levelPoint, exULab5, exU5, w, inner3, Matrix.cons_val_zero, Matrix.cons_val_one] <;> try norm_num
+      norm_num [levelPoint, exULab5, exU5, w, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 end Minimality.Split.UnimodalSplit

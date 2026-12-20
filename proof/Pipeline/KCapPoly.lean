@@ -95,7 +95,7 @@ theorem eval_kOne [ExactScalarVal K] (y : Fin 5 → ℝ) : KPoly.eval 5 (kOne (K
   simp [kOne, KPoly.eval_const, ExactScalarVal.val_one]
 
 theorem eval_kTwo [ExactScalarVal K] (y : Fin 5 → ℝ) : KPoly.eval 5 (kTwo (K := K)) y = 2 := by
-  simp [kTwo, KPoly.eval_add, eval_kOne]; norm_num
+  norm_num [kTwo, KPoly.eval_add, eval_kOne]
 
 /-- N(w) v = (1 − |w|²) v + 2 (w·v) w + 2 w × v. -/
 def cayleyNum (w : PVec K) (v : KVec K) : PVec K :=

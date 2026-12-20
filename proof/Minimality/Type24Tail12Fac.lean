@@ -56,7 +56,7 @@ theorem c12b_matrix_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0)
     Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]
   rw [Y0, Y2, Y6]
   fin_cases a <;> fin_cases b <;>
-    (simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; norm_num; ring)
+    (norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; ring)
 
 private theorem x6_ne_x2_of_frameE_det_ne' {x : Fin 7 → ℝ³}
     (hE : (frameE x 1 0 2 6).det ≠ 0) : x 6 ≠ x 2 := by

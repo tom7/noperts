@@ -353,8 +353,8 @@ lemma l250_facts_Y1b : Facts l250Y1b (33909/25000) (457169/500000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [l250Y1b] <;> norm_num)
-  | (simp [l250Y1b, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [l250Y1b])
+  | (norm_num [l250Y1b, Matrix.det_fin_three])
 
 /-- Satisfiability of every hypothesis of `head_ob1_rupert_A250_V1b` (Facts, the four rows' hypotheses, the vertex
 literals), on a minimal-closer shape. -/
@@ -393,8 +393,8 @@ lemma l250_facts_Y2b : Facts l250Y2b (273589/200000) (139737/100000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [l250Y2b] <;> norm_num)
-  | (simp [l250Y2b, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [l250Y2b])
+  | (norm_num [l250Y2b, Matrix.det_fin_three])
 
 /-- Satisfiability of every hypothesis of `head_ob1_rupert_A250_V2b` (Facts, the four rows' hypotheses, the vertex
 literals), on a minimal-closer shape. -/

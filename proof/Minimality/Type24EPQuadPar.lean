@@ -955,7 +955,7 @@ theorem example_quad_par_edgePlane : Gen.EdgePlaneAny exPar4 := by
       try norm_num
   refine edgePlaneAny_of_strictRim4_par0 exPar4 hseg hx exParLab4 hinj w₀ hR 1 1
     one_pos one_pos (by norm_num) ?_ ?_
-  · ext i; fin_cases i <;> simp [exParLab4, exPar4, exPar4Z] <;> norm_num
-  · ext i; fin_cases i <;> (simp [exParLab4, exPar4, exPar4Z, cross]; try norm_num)
+  · ext i; fin_cases i <;> norm_num [exParLab4, exPar4, exPar4Z]
+  · ext i; fin_cases i <;> (norm_num [exParLab4, exPar4, exPar4Z, cross])
 
 end Minimality.T24.EPQP

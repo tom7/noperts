@@ -690,11 +690,11 @@ private noncomputable def ho_ex_F : S0xFac 9 s0x_S24 ho_ex_x where
   zero t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ho_ex_N, ho_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [ho_ex_N, ho_ex_x, PiLp.inner_apply, Fin.sum_univ_three])
   neg t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ho_ex_N, ho_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [ho_ex_N, ho_ex_x, PiLp.inner_apply, Fin.sum_univ_three])
 
 /-- **Joint rational witness for `ho_cross_close`:** `ho_ex_x` and `ho_ex_F` satisfy
 `S0xFac 9 s0x_S24 ho_ex_x`, `OB1 ho_ex_x`, `oblX2 ho_ex_x 4 < oblX2 ho_ex_x 3`,
@@ -711,13 +711,13 @@ theorem ho_witness :
       · simp [ho_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
   · have hdet : det24 ho_ex_x = 1 := by simp [det24, vol3, ho_ex_x]
     rw [oblX2, oblX2, vol3, vol3, hdet]
-    simp [ho_ex_x]; norm_num
+    norm_num [ho_ex_x]
   · have hdet : det24 ho_ex_x = 1 := by simp [det24, vol3, ho_ex_x]
     rw [oblX6, oblX6, vol3, vol3, hdet]
-    simp [ho_ex_x]; norm_num
+    norm_num [ho_ex_x]
   · have hdet : det24 ho_ex_x = 1 := by simp [det24, vol3, ho_ex_x]
     rw [oblX0, oblX0, vol3, vol3, hdet]
-    simp [ho_ex_x]; norm_num
-  · simp [ho_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    norm_num [ho_ex_x]
+  · norm_num [ho_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
 
 end Minimality.T24.Cell

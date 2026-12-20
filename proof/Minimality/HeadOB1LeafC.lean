@@ -219,13 +219,13 @@ example : IsRupert ((Finset.univ.image Yex).image (emb (1 : Matrix (Fin 3) (Fin 
   obtain ⟨c1, c2, _, _⟩ := extra_ex
   have ht0 : 0 ≤ Yex 4 1 * (Yex 3 1 - Yex 4 1) * Yex 3 0 +
       (Yex 4 0 + Yex 4 2 - 1) * (Yex 4 0 - Yex 3 0) * (Yex 3 1 + Yex 3 2 - 1) := by
-    simp [Yex]; norm_num
+    norm_num [Yex]
   have hmid : 0 ≤ (Yex 4 1 * (Yex 3 1 - Yex 4 1) * Yex 3 0 +
       (Yex 4 0 + Yex 4 2 - 1) * (Yex 4 0 - Yex 3 0) * (Yex 3 1 + Yex 3 2 - 1)) *
       ((Yex 3 1 + Yex 3 2 - 1) - Yex 3 0) +
       2 * (Yex 3 1 + Yex 3 2 - 1) * Yex 3 0 *
         ((Yex 4 0 + Yex 4 2 - 1) * (Yex 3 1 - Yex 4 1) - Yex 4 1 * (Yex 4 0 - Yex 3 0)) := by
-    simp [Yex]; norm_num
+    norm_num [Yex]
   exact head_ob1_rupert_C_mid facts_ex a1 a2 a3 a4 a5 a6 a7 b1 b2 b4 b5 b6 c1 c2
     ht0 (Or.inl hmid) 1 (by simp) (by simp) (by simp) (by simp)
 

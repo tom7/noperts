@@ -163,7 +163,7 @@ example :
   · simp [omega3, h3a, h3b, h3c]
   · simp [omega4, h4a, h4b, h4c]
   · simp [omega5, h5a, h5b, h5c]
-  · simp [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]; norm_num
+  · norm_num [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]
   · rw [h3b]
   · rw [h3a]; norm_num
   · rw [h3c]; norm_num
@@ -190,14 +190,14 @@ example :
   refine ⟨x, ?_⟩
   dsimp only
   have hw : (1/2 : ℝ) • (x 3 - x 2) + (1/2 : ℝ) • (x 6 - x 2) = !₂[1, 0, 1] := by
-    ext i; fin_cases i <;> simp [x, e0, e2, e6] <;> norm_num
+    ext i; fin_cases i <;> norm_num [x, e0, e2, e6]
   rw [hw]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · simp [x, e0, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [x, e6, PiLp.inner_apply, Fin.sum_univ_three]
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
 
 end Minimality.T24.Cell

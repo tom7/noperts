@@ -563,11 +563,11 @@ example :
       0 < Phi_36_S1 b3 c3 b4 c4 G := by
   dsimp only
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · simp [twoArea345]; norm_num
+  · norm_num [twoArea345]
   · norm_num
   · norm_num
   · simp [Phi_32_S1]; ring
-  · simp [Phi_36_S1]; norm_num
+  · norm_num [Phi_36_S1]
 
 end Minimality.PhiBShort
 

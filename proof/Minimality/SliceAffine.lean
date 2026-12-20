@@ -544,7 +544,7 @@ example :
   · intro i; fin_cases i <;> norm_num
   · intro i j hij; fin_cases i <;> fin_cases j <;> simp at hij ⊢ <;> norm_num
   · intro i; fin_cases i <;>
-      simp [Matrix.mulVec] <;> norm_num
+      norm_num [Matrix.mulVec]
 
 end Minimality.SliceAffine
 

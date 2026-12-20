@@ -1662,9 +1662,9 @@ private theorem valid_0_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_1]
   constructor
-  · simp [combination_0_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_1, supportGenerator]
@@ -1678,9 +1678,9 @@ private theorem valid_0_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_2]
   constructor
-  · simp [combination_0_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_2, supportGenerator]
@@ -1694,9 +1694,9 @@ private theorem valid_0_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_3]
   constructor
-  · simp [combination_0_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_3, supportGenerator]
@@ -1710,9 +1710,9 @@ private theorem valid_0_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_4]
   constructor
-  · simp [combination_0_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_4, supportGenerator]
@@ -1726,9 +1726,9 @@ private theorem valid_0_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_5]
   constructor
-  · simp [combination_0_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_5, supportGenerator]
@@ -1742,9 +1742,9 @@ private theorem valid_0_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_6]
   constructor
-  · simp [combination_0_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_6, supportGenerator]
@@ -1758,9 +1758,9 @@ private theorem valid_0_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_7]
   constructor
-  · simp [combination_0_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_7, supportGenerator]
@@ -1774,9 +1774,9 @@ private theorem valid_0_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_8]
   constructor
-  · simp [combination_0_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_8, supportGenerator]
@@ -1790,9 +1790,9 @@ private theorem valid_0_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_9]
   constructor
-  · simp [combination_0_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_9, supportGenerator]
@@ -1806,9 +1806,9 @@ private theorem valid_0_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_10]
   constructor
-  · simp [combination_0_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_10, supportGenerator]
@@ -1822,9 +1822,9 @@ private theorem valid_0_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_11]
   constructor
-  · simp [combination_0_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_11, supportGenerator]
@@ -1838,9 +1838,9 @@ private theorem valid_0_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_12]
   constructor
-  · simp [combination_0_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_12, supportGenerator]
@@ -1854,9 +1854,9 @@ private theorem valid_0_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_13]
   constructor
-  · simp [combination_0_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_13, supportGenerator]
@@ -1870,9 +1870,9 @@ private theorem valid_0_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_14]
   constructor
-  · simp [combination_0_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_14, supportGenerator]
@@ -1886,9 +1886,9 @@ private theorem valid_0_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_15]
   constructor
-  · simp [combination_0_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_15, supportGenerator]
@@ -1902,9 +1902,9 @@ private theorem valid_0_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_16]
   constructor
-  · simp [combination_0_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_16, supportGenerator]
@@ -1918,9 +1918,9 @@ private theorem valid_0_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_17]
   constructor
-  · simp [combination_0_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_17, supportGenerator]
@@ -1934,9 +1934,9 @@ private theorem valid_0_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_18]
   constructor
-  · simp [combination_0_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_18, supportGenerator]
@@ -1950,9 +1950,9 @@ private theorem valid_0_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_0_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_0_19]
   constructor
-  · simp [combination_0_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_0_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_0_19, supportGenerator]
@@ -1966,9 +1966,9 @@ private theorem valid_1_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_0]
   constructor
-  · simp [combination_1_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_0, supportGenerator]
@@ -1982,9 +1982,9 @@ private theorem valid_1_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_2]
   constructor
-  · simp [combination_1_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_2, supportGenerator]
@@ -1998,9 +1998,9 @@ private theorem valid_1_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_3]
   constructor
-  · simp [combination_1_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_3, supportGenerator]
@@ -2014,9 +2014,9 @@ private theorem valid_1_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_4]
   constructor
-  · simp [combination_1_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_4, supportGenerator]
@@ -2030,9 +2030,9 @@ private theorem valid_1_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_5]
   constructor
-  · simp [combination_1_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_5, supportGenerator]
@@ -2046,9 +2046,9 @@ private theorem valid_1_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_6]
   constructor
-  · simp [combination_1_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_6, supportGenerator]
@@ -2062,9 +2062,9 @@ private theorem valid_1_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_7]
   constructor
-  · simp [combination_1_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_7, supportGenerator]
@@ -2078,9 +2078,9 @@ private theorem valid_1_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_8]
   constructor
-  · simp [combination_1_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_8, supportGenerator]
@@ -2094,9 +2094,9 @@ private theorem valid_1_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_9]
   constructor
-  · simp [combination_1_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_9, supportGenerator]
@@ -2110,9 +2110,9 @@ private theorem valid_1_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_10]
   constructor
-  · simp [combination_1_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_10, supportGenerator]
@@ -2126,9 +2126,9 @@ private theorem valid_1_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_11]
   constructor
-  · simp [combination_1_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_11, supportGenerator]
@@ -2142,9 +2142,9 @@ private theorem valid_1_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_12]
   constructor
-  · simp [combination_1_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_12, supportGenerator]
@@ -2158,9 +2158,9 @@ private theorem valid_1_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_13]
   constructor
-  · simp [combination_1_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_13, supportGenerator]
@@ -2174,9 +2174,9 @@ private theorem valid_1_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_14]
   constructor
-  · simp [combination_1_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_14, supportGenerator]
@@ -2190,9 +2190,9 @@ private theorem valid_1_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_15]
   constructor
-  · simp [combination_1_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_15, supportGenerator]
@@ -2206,9 +2206,9 @@ private theorem valid_1_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_16]
   constructor
-  · simp [combination_1_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_16, supportGenerator]
@@ -2222,9 +2222,9 @@ private theorem valid_1_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_17]
   constructor
-  · simp [combination_1_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_17, supportGenerator]
@@ -2238,9 +2238,9 @@ private theorem valid_1_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_18]
   constructor
-  · simp [combination_1_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_18, supportGenerator]
@@ -2254,9 +2254,9 @@ private theorem valid_1_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_1_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_1_19]
   constructor
-  · simp [combination_1_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_1_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_1_19, supportGenerator]
@@ -2270,9 +2270,9 @@ private theorem valid_2_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_0]
   constructor
-  · simp [combination_2_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_0, supportGenerator]
@@ -2286,9 +2286,9 @@ private theorem valid_2_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_1]
   constructor
-  · simp [combination_2_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_1, supportGenerator]
@@ -2302,9 +2302,9 @@ private theorem valid_2_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_3]
   constructor
-  · simp [combination_2_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_3, supportGenerator]
@@ -2318,9 +2318,9 @@ private theorem valid_2_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_4]
   constructor
-  · simp [combination_2_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_4, supportGenerator]
@@ -2334,9 +2334,9 @@ private theorem valid_2_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_5]
   constructor
-  · simp [combination_2_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_5, supportGenerator]
@@ -2350,9 +2350,9 @@ private theorem valid_2_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_6]
   constructor
-  · simp [combination_2_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_6, supportGenerator]
@@ -2366,9 +2366,9 @@ private theorem valid_2_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_7]
   constructor
-  · simp [combination_2_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_7, supportGenerator]
@@ -2382,9 +2382,9 @@ private theorem valid_2_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_8]
   constructor
-  · simp [combination_2_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_8, supportGenerator]
@@ -2398,9 +2398,9 @@ private theorem valid_2_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_9]
   constructor
-  · simp [combination_2_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_9, supportGenerator]
@@ -2414,9 +2414,9 @@ private theorem valid_2_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_10]
   constructor
-  · simp [combination_2_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_10, supportGenerator]
@@ -2430,9 +2430,9 @@ private theorem valid_2_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_11]
   constructor
-  · simp [combination_2_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_11, supportGenerator]
@@ -2446,9 +2446,9 @@ private theorem valid_2_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_12]
   constructor
-  · simp [combination_2_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_12, supportGenerator]
@@ -2462,9 +2462,9 @@ private theorem valid_2_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_13]
   constructor
-  · simp [combination_2_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_13, supportGenerator]
@@ -2478,9 +2478,9 @@ private theorem valid_2_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_14]
   constructor
-  · simp [combination_2_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_14, supportGenerator]
@@ -2494,9 +2494,9 @@ private theorem valid_2_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_15]
   constructor
-  · simp [combination_2_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_15, supportGenerator]
@@ -2510,9 +2510,9 @@ private theorem valid_2_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_16]
   constructor
-  · simp [combination_2_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_16, supportGenerator]
@@ -2526,9 +2526,9 @@ private theorem valid_2_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_17]
   constructor
-  · simp [combination_2_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_17, supportGenerator]
@@ -2542,9 +2542,9 @@ private theorem valid_2_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_18]
   constructor
-  · simp [combination_2_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_18, supportGenerator]
@@ -2558,9 +2558,9 @@ private theorem valid_2_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_2_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_2_19]
   constructor
-  · simp [combination_2_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_2_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_2_19, supportGenerator]
@@ -2574,9 +2574,9 @@ private theorem valid_3_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_0]
   constructor
-  · simp [combination_3_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_0, supportGenerator]
@@ -2590,9 +2590,9 @@ private theorem valid_3_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_1]
   constructor
-  · simp [combination_3_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_1, supportGenerator]
@@ -2606,9 +2606,9 @@ private theorem valid_3_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_2]
   constructor
-  · simp [combination_3_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_2, supportGenerator]
@@ -2622,9 +2622,9 @@ private theorem valid_3_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_4]
   constructor
-  · simp [combination_3_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_4, supportGenerator]
@@ -2638,9 +2638,9 @@ private theorem valid_3_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_5]
   constructor
-  · simp [combination_3_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_5, supportGenerator]
@@ -2654,9 +2654,9 @@ private theorem valid_3_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_6]
   constructor
-  · simp [combination_3_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_6, supportGenerator]
@@ -2670,9 +2670,9 @@ private theorem valid_3_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_7]
   constructor
-  · simp [combination_3_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_7, supportGenerator]
@@ -2686,9 +2686,9 @@ private theorem valid_3_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_8]
   constructor
-  · simp [combination_3_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_8, supportGenerator]
@@ -2702,9 +2702,9 @@ private theorem valid_3_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_9]
   constructor
-  · simp [combination_3_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_9, supportGenerator]
@@ -2718,9 +2718,9 @@ private theorem valid_3_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_10]
   constructor
-  · simp [combination_3_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_10, supportGenerator]
@@ -2734,9 +2734,9 @@ private theorem valid_3_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_11]
   constructor
-  · simp [combination_3_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_11, supportGenerator]
@@ -2750,9 +2750,9 @@ private theorem valid_3_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_12]
   constructor
-  · simp [combination_3_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_12, supportGenerator]
@@ -2766,9 +2766,9 @@ private theorem valid_3_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_13]
   constructor
-  · simp [combination_3_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_13, supportGenerator]
@@ -2782,9 +2782,9 @@ private theorem valid_3_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_14]
   constructor
-  · simp [combination_3_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_14, supportGenerator]
@@ -2798,9 +2798,9 @@ private theorem valid_3_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_15]
   constructor
-  · simp [combination_3_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_15, supportGenerator]
@@ -2814,9 +2814,9 @@ private theorem valid_3_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_16]
   constructor
-  · simp [combination_3_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_16, supportGenerator]
@@ -2830,9 +2830,9 @@ private theorem valid_3_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_17]
   constructor
-  · simp [combination_3_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_17, supportGenerator]
@@ -2846,9 +2846,9 @@ private theorem valid_3_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_18]
   constructor
-  · simp [combination_3_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_18, supportGenerator]
@@ -2862,9 +2862,9 @@ private theorem valid_3_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_3_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_3_19]
   constructor
-  · simp [combination_3_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_3_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_3_19, supportGenerator]
@@ -2878,9 +2878,9 @@ private theorem valid_4_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_0]
   constructor
-  · simp [combination_4_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_0, supportGenerator]
@@ -2894,9 +2894,9 @@ private theorem valid_4_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_1]
   constructor
-  · simp [combination_4_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_1, supportGenerator]
@@ -2910,9 +2910,9 @@ private theorem valid_4_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_2]
   constructor
-  · simp [combination_4_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_2, supportGenerator]
@@ -2926,9 +2926,9 @@ private theorem valid_4_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_3]
   constructor
-  · simp [combination_4_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_3, supportGenerator]
@@ -2942,9 +2942,9 @@ private theorem valid_4_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_5]
   constructor
-  · simp [combination_4_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_5, supportGenerator]
@@ -2958,9 +2958,9 @@ private theorem valid_4_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_6]
   constructor
-  · simp [combination_4_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_6, supportGenerator]
@@ -2974,9 +2974,9 @@ private theorem valid_4_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_7]
   constructor
-  · simp [combination_4_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_7, supportGenerator]
@@ -2990,9 +2990,9 @@ private theorem valid_4_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_8]
   constructor
-  · simp [combination_4_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_8, supportGenerator]
@@ -3006,9 +3006,9 @@ private theorem valid_4_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_9]
   constructor
-  · simp [combination_4_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_9, supportGenerator]
@@ -3022,9 +3022,9 @@ private theorem valid_4_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_10]
   constructor
-  · simp [combination_4_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_10, supportGenerator]
@@ -3038,9 +3038,9 @@ private theorem valid_4_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_11]
   constructor
-  · simp [combination_4_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_11, supportGenerator]
@@ -3054,9 +3054,9 @@ private theorem valid_4_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_12]
   constructor
-  · simp [combination_4_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_12, supportGenerator]
@@ -3070,9 +3070,9 @@ private theorem valid_4_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_13]
   constructor
-  · simp [combination_4_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_13, supportGenerator]
@@ -3086,9 +3086,9 @@ private theorem valid_4_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_14]
   constructor
-  · simp [combination_4_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_14, supportGenerator]
@@ -3102,9 +3102,9 @@ private theorem valid_4_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_15]
   constructor
-  · simp [combination_4_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_15, supportGenerator]
@@ -3118,9 +3118,9 @@ private theorem valid_4_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_16]
   constructor
-  · simp [combination_4_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_16, supportGenerator]
@@ -3134,9 +3134,9 @@ private theorem valid_4_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_17]
   constructor
-  · simp [combination_4_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_17, supportGenerator]
@@ -3150,9 +3150,9 @@ private theorem valid_4_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_18]
   constructor
-  · simp [combination_4_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_18, supportGenerator]
@@ -3166,9 +3166,9 @@ private theorem valid_4_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_4_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_4_19]
   constructor
-  · simp [combination_4_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_4_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_4_19, supportGenerator]
@@ -3182,9 +3182,9 @@ private theorem valid_5_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_0]
   constructor
-  · simp [combination_5_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_0, supportGenerator]
@@ -3198,9 +3198,9 @@ private theorem valid_5_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_1]
   constructor
-  · simp [combination_5_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_1, supportGenerator]
@@ -3214,9 +3214,9 @@ private theorem valid_5_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_2]
   constructor
-  · simp [combination_5_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_2, supportGenerator]
@@ -3230,9 +3230,9 @@ private theorem valid_5_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_3]
   constructor
-  · simp [combination_5_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_3, supportGenerator]
@@ -3246,9 +3246,9 @@ private theorem valid_5_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_4]
   constructor
-  · simp [combination_5_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_4, supportGenerator]
@@ -3262,9 +3262,9 @@ private theorem valid_5_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_6]
   constructor
-  · simp [combination_5_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_6, supportGenerator]
@@ -3278,9 +3278,9 @@ private theorem valid_5_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_7]
   constructor
-  · simp [combination_5_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_7, supportGenerator]
@@ -3294,9 +3294,9 @@ private theorem valid_5_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_8]
   constructor
-  · simp [combination_5_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_8, supportGenerator]
@@ -3310,9 +3310,9 @@ private theorem valid_5_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_9]
   constructor
-  · simp [combination_5_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_9, supportGenerator]
@@ -3326,9 +3326,9 @@ private theorem valid_5_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_10]
   constructor
-  · simp [combination_5_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_10, supportGenerator]
@@ -3342,9 +3342,9 @@ private theorem valid_5_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_11]
   constructor
-  · simp [combination_5_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_11, supportGenerator]
@@ -3358,9 +3358,9 @@ private theorem valid_5_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_12]
   constructor
-  · simp [combination_5_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_12, supportGenerator]
@@ -3374,9 +3374,9 @@ private theorem valid_5_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_13]
   constructor
-  · simp [combination_5_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_13, supportGenerator]
@@ -3390,9 +3390,9 @@ private theorem valid_5_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_14]
   constructor
-  · simp [combination_5_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_14, supportGenerator]
@@ -3406,9 +3406,9 @@ private theorem valid_5_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_15]
   constructor
-  · simp [combination_5_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_15, supportGenerator]
@@ -3422,9 +3422,9 @@ private theorem valid_5_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_16]
   constructor
-  · simp [combination_5_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_16, supportGenerator]
@@ -3438,9 +3438,9 @@ private theorem valid_5_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_17]
   constructor
-  · simp [combination_5_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_17, supportGenerator]
@@ -3454,9 +3454,9 @@ private theorem valid_5_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_18]
   constructor
-  · simp [combination_5_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_18, supportGenerator]
@@ -3470,9 +3470,9 @@ private theorem valid_5_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_5_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_5_19]
   constructor
-  · simp [combination_5_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_5_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_5_19, supportGenerator]
@@ -3486,9 +3486,9 @@ private theorem valid_6_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_0]
   constructor
-  · simp [combination_6_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_0, supportGenerator]
@@ -3502,9 +3502,9 @@ private theorem valid_6_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_1]
   constructor
-  · simp [combination_6_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_1, supportGenerator]
@@ -3518,9 +3518,9 @@ private theorem valid_6_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_2]
   constructor
-  · simp [combination_6_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_2, supportGenerator]
@@ -3534,9 +3534,9 @@ private theorem valid_6_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_3]
   constructor
-  · simp [combination_6_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_3, supportGenerator]
@@ -3550,9 +3550,9 @@ private theorem valid_6_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_4]
   constructor
-  · simp [combination_6_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_4, supportGenerator]
@@ -3566,9 +3566,9 @@ private theorem valid_6_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_5]
   constructor
-  · simp [combination_6_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_5, supportGenerator]
@@ -3582,9 +3582,9 @@ private theorem valid_6_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_7]
   constructor
-  · simp [combination_6_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_7, supportGenerator]
@@ -3598,9 +3598,9 @@ private theorem valid_6_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_8]
   constructor
-  · simp [combination_6_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_8, supportGenerator]
@@ -3614,9 +3614,9 @@ private theorem valid_6_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_9]
   constructor
-  · simp [combination_6_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_9, supportGenerator]
@@ -3630,9 +3630,9 @@ private theorem valid_6_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_10]
   constructor
-  · simp [combination_6_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_10, supportGenerator]
@@ -3646,9 +3646,9 @@ private theorem valid_6_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_11]
   constructor
-  · simp [combination_6_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_11, supportGenerator]
@@ -3662,9 +3662,9 @@ private theorem valid_6_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_12]
   constructor
-  · simp [combination_6_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_12, supportGenerator]
@@ -3678,9 +3678,9 @@ private theorem valid_6_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_13]
   constructor
-  · simp [combination_6_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_13, supportGenerator]
@@ -3694,9 +3694,9 @@ private theorem valid_6_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_14]
   constructor
-  · simp [combination_6_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_14, supportGenerator]
@@ -3710,9 +3710,9 @@ private theorem valid_6_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_15]
   constructor
-  · simp [combination_6_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_15, supportGenerator]
@@ -3726,9 +3726,9 @@ private theorem valid_6_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_16]
   constructor
-  · simp [combination_6_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_16, supportGenerator]
@@ -3742,9 +3742,9 @@ private theorem valid_6_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_17]
   constructor
-  · simp [combination_6_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_17, supportGenerator]
@@ -3758,9 +3758,9 @@ private theorem valid_6_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_18]
   constructor
-  · simp [combination_6_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_18, supportGenerator]
@@ -3774,9 +3774,9 @@ private theorem valid_6_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_6_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_6_19]
   constructor
-  · simp [combination_6_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_6_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_6_19, supportGenerator]
@@ -3790,9 +3790,9 @@ private theorem valid_7_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_0]
   constructor
-  · simp [combination_7_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_0, supportGenerator]
@@ -3806,9 +3806,9 @@ private theorem valid_7_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_1]
   constructor
-  · simp [combination_7_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_1, supportGenerator]
@@ -3822,9 +3822,9 @@ private theorem valid_7_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_2]
   constructor
-  · simp [combination_7_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_2, supportGenerator]
@@ -3838,9 +3838,9 @@ private theorem valid_7_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_3]
   constructor
-  · simp [combination_7_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_3, supportGenerator]
@@ -3854,9 +3854,9 @@ private theorem valid_7_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_4]
   constructor
-  · simp [combination_7_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_4, supportGenerator]
@@ -3870,9 +3870,9 @@ private theorem valid_7_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_5]
   constructor
-  · simp [combination_7_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_5, supportGenerator]
@@ -3886,9 +3886,9 @@ private theorem valid_7_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_6]
   constructor
-  · simp [combination_7_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_6, supportGenerator]
@@ -3902,9 +3902,9 @@ private theorem valid_7_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_8]
   constructor
-  · simp [combination_7_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_8, supportGenerator]
@@ -3918,9 +3918,9 @@ private theorem valid_7_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_9]
   constructor
-  · simp [combination_7_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_9, supportGenerator]
@@ -3934,9 +3934,9 @@ private theorem valid_7_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_10]
   constructor
-  · simp [combination_7_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_10, supportGenerator]
@@ -3950,9 +3950,9 @@ private theorem valid_7_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_11]
   constructor
-  · simp [combination_7_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_11, supportGenerator]
@@ -3966,9 +3966,9 @@ private theorem valid_7_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_12]
   constructor
-  · simp [combination_7_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_12, supportGenerator]
@@ -3982,9 +3982,9 @@ private theorem valid_7_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_13]
   constructor
-  · simp [combination_7_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_13, supportGenerator]
@@ -3998,9 +3998,9 @@ private theorem valid_7_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_14]
   constructor
-  · simp [combination_7_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_14, supportGenerator]
@@ -4014,9 +4014,9 @@ private theorem valid_7_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_15]
   constructor
-  · simp [combination_7_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_15, supportGenerator]
@@ -4030,9 +4030,9 @@ private theorem valid_7_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_16]
   constructor
-  · simp [combination_7_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_16, supportGenerator]
@@ -4046,9 +4046,9 @@ private theorem valid_7_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_17]
   constructor
-  · simp [combination_7_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_17, supportGenerator]
@@ -4062,9 +4062,9 @@ private theorem valid_7_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_18]
   constructor
-  · simp [combination_7_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_18, supportGenerator]
@@ -4078,9 +4078,9 @@ private theorem valid_7_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_7_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_7_19]
   constructor
-  · simp [combination_7_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_7_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_7_19, supportGenerator]
@@ -4094,9 +4094,9 @@ private theorem valid_8_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_0]
   constructor
-  · simp [combination_8_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_0, supportGenerator]
@@ -4110,9 +4110,9 @@ private theorem valid_8_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_1]
   constructor
-  · simp [combination_8_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_1, supportGenerator]
@@ -4126,9 +4126,9 @@ private theorem valid_8_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_2]
   constructor
-  · simp [combination_8_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_2, supportGenerator]
@@ -4142,9 +4142,9 @@ private theorem valid_8_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_3]
   constructor
-  · simp [combination_8_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_3, supportGenerator]
@@ -4158,9 +4158,9 @@ private theorem valid_8_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_4]
   constructor
-  · simp [combination_8_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_4, supportGenerator]
@@ -4174,9 +4174,9 @@ private theorem valid_8_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_5]
   constructor
-  · simp [combination_8_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_5, supportGenerator]
@@ -4190,9 +4190,9 @@ private theorem valid_8_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_6]
   constructor
-  · simp [combination_8_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_6, supportGenerator]
@@ -4206,9 +4206,9 @@ private theorem valid_8_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_7]
   constructor
-  · simp [combination_8_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_7, supportGenerator]
@@ -4222,9 +4222,9 @@ private theorem valid_8_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_9]
   constructor
-  · simp [combination_8_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_9, supportGenerator]
@@ -4238,9 +4238,9 @@ private theorem valid_8_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_10]
   constructor
-  · simp [combination_8_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_10, supportGenerator]
@@ -4254,9 +4254,9 @@ private theorem valid_8_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_11]
   constructor
-  · simp [combination_8_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_11, supportGenerator]
@@ -4270,9 +4270,9 @@ private theorem valid_8_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_12]
   constructor
-  · simp [combination_8_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_12, supportGenerator]
@@ -4286,9 +4286,9 @@ private theorem valid_8_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_13]
   constructor
-  · simp [combination_8_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_13, supportGenerator]
@@ -4302,9 +4302,9 @@ private theorem valid_8_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_14]
   constructor
-  · simp [combination_8_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_14, supportGenerator]
@@ -4318,9 +4318,9 @@ private theorem valid_8_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_15]
   constructor
-  · simp [combination_8_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_15, supportGenerator]
@@ -4334,9 +4334,9 @@ private theorem valid_8_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_16]
   constructor
-  · simp [combination_8_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_16, supportGenerator]
@@ -4350,9 +4350,9 @@ private theorem valid_8_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_17]
   constructor
-  · simp [combination_8_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_17, supportGenerator]
@@ -4366,9 +4366,9 @@ private theorem valid_8_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_18]
   constructor
-  · simp [combination_8_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_18, supportGenerator]
@@ -4382,9 +4382,9 @@ private theorem valid_8_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_8_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_8_19]
   constructor
-  · simp [combination_8_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_8_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_8_19, supportGenerator]
@@ -4398,9 +4398,9 @@ private theorem valid_9_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_0]
   constructor
-  · simp [combination_9_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_0, supportGenerator]
@@ -4414,9 +4414,9 @@ private theorem valid_9_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_1]
   constructor
-  · simp [combination_9_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_1, supportGenerator]
@@ -4430,9 +4430,9 @@ private theorem valid_9_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_2]
   constructor
-  · simp [combination_9_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_2, supportGenerator]
@@ -4446,9 +4446,9 @@ private theorem valid_9_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_3]
   constructor
-  · simp [combination_9_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_3, supportGenerator]
@@ -4462,9 +4462,9 @@ private theorem valid_9_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_4]
   constructor
-  · simp [combination_9_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_4, supportGenerator]
@@ -4478,9 +4478,9 @@ private theorem valid_9_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_5]
   constructor
-  · simp [combination_9_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_5, supportGenerator]
@@ -4494,9 +4494,9 @@ private theorem valid_9_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_6]
   constructor
-  · simp [combination_9_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_6, supportGenerator]
@@ -4510,9 +4510,9 @@ private theorem valid_9_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_7]
   constructor
-  · simp [combination_9_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_7, supportGenerator]
@@ -4526,9 +4526,9 @@ private theorem valid_9_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_8]
   constructor
-  · simp [combination_9_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_8, supportGenerator]
@@ -4542,9 +4542,9 @@ private theorem valid_9_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_10]
   constructor
-  · simp [combination_9_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_10, supportGenerator]
@@ -4558,9 +4558,9 @@ private theorem valid_9_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_11]
   constructor
-  · simp [combination_9_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_11, supportGenerator]
@@ -4574,9 +4574,9 @@ private theorem valid_9_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_12]
   constructor
-  · simp [combination_9_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_12, supportGenerator]
@@ -4590,9 +4590,9 @@ private theorem valid_9_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_13]
   constructor
-  · simp [combination_9_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_13, supportGenerator]
@@ -4606,9 +4606,9 @@ private theorem valid_9_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_14]
   constructor
-  · simp [combination_9_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_14, supportGenerator]
@@ -4622,9 +4622,9 @@ private theorem valid_9_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_15]
   constructor
-  · simp [combination_9_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_15, supportGenerator]
@@ -4638,9 +4638,9 @@ private theorem valid_9_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_16]
   constructor
-  · simp [combination_9_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_16, supportGenerator]
@@ -4654,9 +4654,9 @@ private theorem valid_9_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_17]
   constructor
-  · simp [combination_9_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_17, supportGenerator]
@@ -4670,9 +4670,9 @@ private theorem valid_9_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_18]
   constructor
-  · simp [combination_9_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_18, supportGenerator]
@@ -4686,9 +4686,9 @@ private theorem valid_9_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_9_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_9_19]
   constructor
-  · simp [combination_9_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_9_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_9_19, supportGenerator]
@@ -4702,9 +4702,9 @@ private theorem valid_10_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_0]
   constructor
-  · simp [combination_10_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_0, supportGenerator]
@@ -4718,9 +4718,9 @@ private theorem valid_10_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_1]
   constructor
-  · simp [combination_10_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_1, supportGenerator]
@@ -4734,9 +4734,9 @@ private theorem valid_10_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_2]
   constructor
-  · simp [combination_10_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_2, supportGenerator]
@@ -4750,9 +4750,9 @@ private theorem valid_10_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_3]
   constructor
-  · simp [combination_10_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_3, supportGenerator]
@@ -4766,9 +4766,9 @@ private theorem valid_10_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_4]
   constructor
-  · simp [combination_10_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_4, supportGenerator]
@@ -4782,9 +4782,9 @@ private theorem valid_10_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_5]
   constructor
-  · simp [combination_10_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_5, supportGenerator]
@@ -4798,9 +4798,9 @@ private theorem valid_10_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_6]
   constructor
-  · simp [combination_10_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_6, supportGenerator]
@@ -4814,9 +4814,9 @@ private theorem valid_10_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_7]
   constructor
-  · simp [combination_10_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_7, supportGenerator]
@@ -4830,9 +4830,9 @@ private theorem valid_10_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_8]
   constructor
-  · simp [combination_10_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_8, supportGenerator]
@@ -4846,9 +4846,9 @@ private theorem valid_10_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_9]
   constructor
-  · simp [combination_10_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_9, supportGenerator]
@@ -4862,9 +4862,9 @@ private theorem valid_10_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_11]
   constructor
-  · simp [combination_10_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_11, supportGenerator]
@@ -4878,9 +4878,9 @@ private theorem valid_10_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_12]
   constructor
-  · simp [combination_10_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_12, supportGenerator]
@@ -4894,9 +4894,9 @@ private theorem valid_10_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_13]
   constructor
-  · simp [combination_10_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_13, supportGenerator]
@@ -4910,9 +4910,9 @@ private theorem valid_10_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_14]
   constructor
-  · simp [combination_10_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_14, supportGenerator]
@@ -4926,9 +4926,9 @@ private theorem valid_10_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_15]
   constructor
-  · simp [combination_10_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_15, supportGenerator]
@@ -4942,9 +4942,9 @@ private theorem valid_10_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_16]
   constructor
-  · simp [combination_10_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_16, supportGenerator]
@@ -4958,9 +4958,9 @@ private theorem valid_10_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_17]
   constructor
-  · simp [combination_10_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_17, supportGenerator]
@@ -4974,9 +4974,9 @@ private theorem valid_10_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_18]
   constructor
-  · simp [combination_10_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_18, supportGenerator]
@@ -4990,9 +4990,9 @@ private theorem valid_10_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_10_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_10_19]
   constructor
-  · simp [combination_10_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_10_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_10_19, supportGenerator]
@@ -5006,9 +5006,9 @@ private theorem valid_11_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_0]
   constructor
-  · simp [combination_11_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_0, supportGenerator]
@@ -5022,9 +5022,9 @@ private theorem valid_11_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_1]
   constructor
-  · simp [combination_11_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_1, supportGenerator]
@@ -5038,9 +5038,9 @@ private theorem valid_11_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_2]
   constructor
-  · simp [combination_11_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_2, supportGenerator]
@@ -5054,9 +5054,9 @@ private theorem valid_11_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_3]
   constructor
-  · simp [combination_11_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_3, supportGenerator]
@@ -5070,9 +5070,9 @@ private theorem valid_11_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_4]
   constructor
-  · simp [combination_11_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_4, supportGenerator]
@@ -5086,9 +5086,9 @@ private theorem valid_11_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_5]
   constructor
-  · simp [combination_11_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_5, supportGenerator]
@@ -5102,9 +5102,9 @@ private theorem valid_11_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_6]
   constructor
-  · simp [combination_11_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_6, supportGenerator]
@@ -5118,9 +5118,9 @@ private theorem valid_11_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_7]
   constructor
-  · simp [combination_11_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_7, supportGenerator]
@@ -5134,9 +5134,9 @@ private theorem valid_11_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_8]
   constructor
-  · simp [combination_11_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_8, supportGenerator]
@@ -5150,9 +5150,9 @@ private theorem valid_11_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_9]
   constructor
-  · simp [combination_11_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_9, supportGenerator]
@@ -5166,9 +5166,9 @@ private theorem valid_11_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_10]
   constructor
-  · simp [combination_11_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_10, supportGenerator]
@@ -5182,9 +5182,9 @@ private theorem valid_11_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_12]
   constructor
-  · simp [combination_11_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_12, supportGenerator]
@@ -5198,9 +5198,9 @@ private theorem valid_11_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_13]
   constructor
-  · simp [combination_11_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_13, supportGenerator]
@@ -5214,9 +5214,9 @@ private theorem valid_11_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_14]
   constructor
-  · simp [combination_11_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_14, supportGenerator]
@@ -5230,9 +5230,9 @@ private theorem valid_11_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_15]
   constructor
-  · simp [combination_11_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_15, supportGenerator]
@@ -5246,9 +5246,9 @@ private theorem valid_11_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_16]
   constructor
-  · simp [combination_11_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_16, supportGenerator]
@@ -5262,9 +5262,9 @@ private theorem valid_11_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_17]
   constructor
-  · simp [combination_11_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_17, supportGenerator]
@@ -5278,9 +5278,9 @@ private theorem valid_11_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_18]
   constructor
-  · simp [combination_11_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_18, supportGenerator]
@@ -5294,9 +5294,9 @@ private theorem valid_11_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_11_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_11_19]
   constructor
-  · simp [combination_11_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_11_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_11_19, supportGenerator]
@@ -5310,9 +5310,9 @@ private theorem valid_12_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_0]
   constructor
-  · simp [combination_12_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_0, supportGenerator]
@@ -5326,9 +5326,9 @@ private theorem valid_12_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_1]
   constructor
-  · simp [combination_12_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_1, supportGenerator]
@@ -5342,9 +5342,9 @@ private theorem valid_12_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_2]
   constructor
-  · simp [combination_12_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_2, supportGenerator]
@@ -5358,9 +5358,9 @@ private theorem valid_12_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_3]
   constructor
-  · simp [combination_12_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_3, supportGenerator]
@@ -5374,9 +5374,9 @@ private theorem valid_12_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_4]
   constructor
-  · simp [combination_12_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_4, supportGenerator]
@@ -5390,9 +5390,9 @@ private theorem valid_12_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_5]
   constructor
-  · simp [combination_12_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_5, supportGenerator]
@@ -5406,9 +5406,9 @@ private theorem valid_12_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_6]
   constructor
-  · simp [combination_12_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_6, supportGenerator]
@@ -5422,9 +5422,9 @@ private theorem valid_12_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_7]
   constructor
-  · simp [combination_12_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_7, supportGenerator]
@@ -5438,9 +5438,9 @@ private theorem valid_12_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_8]
   constructor
-  · simp [combination_12_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_8, supportGenerator]
@@ -5454,9 +5454,9 @@ private theorem valid_12_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_9]
   constructor
-  · simp [combination_12_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_9, supportGenerator]
@@ -5470,9 +5470,9 @@ private theorem valid_12_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_10]
   constructor
-  · simp [combination_12_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_10, supportGenerator]
@@ -5486,9 +5486,9 @@ private theorem valid_12_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_11]
   constructor
-  · simp [combination_12_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_11, supportGenerator]
@@ -5502,9 +5502,9 @@ private theorem valid_12_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_13]
   constructor
-  · simp [combination_12_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_13, supportGenerator]
@@ -5518,9 +5518,9 @@ private theorem valid_12_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_14]
   constructor
-  · simp [combination_12_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_14, supportGenerator]
@@ -5534,9 +5534,9 @@ private theorem valid_12_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_15]
   constructor
-  · simp [combination_12_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_15, supportGenerator]
@@ -5550,9 +5550,9 @@ private theorem valid_12_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_16]
   constructor
-  · simp [combination_12_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_16, supportGenerator]
@@ -5566,9 +5566,9 @@ private theorem valid_12_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_17]
   constructor
-  · simp [combination_12_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_17, supportGenerator]
@@ -5582,9 +5582,9 @@ private theorem valid_12_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_18]
   constructor
-  · simp [combination_12_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_18, supportGenerator]
@@ -5598,9 +5598,9 @@ private theorem valid_12_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_12_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_12_19]
   constructor
-  · simp [combination_12_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_12_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_12_19, supportGenerator]
@@ -5614,9 +5614,9 @@ private theorem valid_13_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_0]
   constructor
-  · simp [combination_13_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_0, supportGenerator]
@@ -5630,9 +5630,9 @@ private theorem valid_13_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_1]
   constructor
-  · simp [combination_13_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_1, supportGenerator]
@@ -5646,9 +5646,9 @@ private theorem valid_13_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_2]
   constructor
-  · simp [combination_13_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_2, supportGenerator]
@@ -5662,9 +5662,9 @@ private theorem valid_13_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_3]
   constructor
-  · simp [combination_13_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_3, supportGenerator]
@@ -5678,9 +5678,9 @@ private theorem valid_13_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_4]
   constructor
-  · simp [combination_13_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_4, supportGenerator]
@@ -5694,9 +5694,9 @@ private theorem valid_13_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_5]
   constructor
-  · simp [combination_13_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_5, supportGenerator]
@@ -5710,9 +5710,9 @@ private theorem valid_13_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_6]
   constructor
-  · simp [combination_13_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_6, supportGenerator]
@@ -5726,9 +5726,9 @@ private theorem valid_13_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_7]
   constructor
-  · simp [combination_13_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_7, supportGenerator]
@@ -5742,9 +5742,9 @@ private theorem valid_13_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_8]
   constructor
-  · simp [combination_13_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_8, supportGenerator]
@@ -5758,9 +5758,9 @@ private theorem valid_13_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_9]
   constructor
-  · simp [combination_13_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_9, supportGenerator]
@@ -5774,9 +5774,9 @@ private theorem valid_13_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_10]
   constructor
-  · simp [combination_13_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_10, supportGenerator]
@@ -5790,9 +5790,9 @@ private theorem valid_13_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_11]
   constructor
-  · simp [combination_13_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_11, supportGenerator]
@@ -5806,9 +5806,9 @@ private theorem valid_13_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_12]
   constructor
-  · simp [combination_13_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_12, supportGenerator]
@@ -5822,9 +5822,9 @@ private theorem valid_13_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_14]
   constructor
-  · simp [combination_13_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_14, supportGenerator]
@@ -5838,9 +5838,9 @@ private theorem valid_13_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_15]
   constructor
-  · simp [combination_13_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_15, supportGenerator]
@@ -5854,9 +5854,9 @@ private theorem valid_13_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_16]
   constructor
-  · simp [combination_13_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_16, supportGenerator]
@@ -5870,9 +5870,9 @@ private theorem valid_13_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_17]
   constructor
-  · simp [combination_13_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_17, supportGenerator]
@@ -5886,9 +5886,9 @@ private theorem valid_13_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_18]
   constructor
-  · simp [combination_13_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_18, supportGenerator]
@@ -5902,9 +5902,9 @@ private theorem valid_13_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_13_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_13_19]
   constructor
-  · simp [combination_13_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_13_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_13_19, supportGenerator]
@@ -5918,9 +5918,9 @@ private theorem valid_14_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_0]
   constructor
-  · simp [combination_14_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_0, supportGenerator]
@@ -5934,9 +5934,9 @@ private theorem valid_14_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_1]
   constructor
-  · simp [combination_14_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_1, supportGenerator]
@@ -5950,9 +5950,9 @@ private theorem valid_14_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_2]
   constructor
-  · simp [combination_14_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_2, supportGenerator]
@@ -5966,9 +5966,9 @@ private theorem valid_14_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_3]
   constructor
-  · simp [combination_14_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_3, supportGenerator]
@@ -5982,9 +5982,9 @@ private theorem valid_14_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_4]
   constructor
-  · simp [combination_14_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_4, supportGenerator]
@@ -5998,9 +5998,9 @@ private theorem valid_14_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_5]
   constructor
-  · simp [combination_14_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_5, supportGenerator]
@@ -6014,9 +6014,9 @@ private theorem valid_14_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_6]
   constructor
-  · simp [combination_14_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_6, supportGenerator]
@@ -6030,9 +6030,9 @@ private theorem valid_14_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_7]
   constructor
-  · simp [combination_14_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_7, supportGenerator]
@@ -6046,9 +6046,9 @@ private theorem valid_14_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_8]
   constructor
-  · simp [combination_14_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_8, supportGenerator]
@@ -6062,9 +6062,9 @@ private theorem valid_14_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_9]
   constructor
-  · simp [combination_14_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_9, supportGenerator]
@@ -6078,9 +6078,9 @@ private theorem valid_14_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_10]
   constructor
-  · simp [combination_14_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_10, supportGenerator]
@@ -6094,9 +6094,9 @@ private theorem valid_14_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_11]
   constructor
-  · simp [combination_14_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_11, supportGenerator]
@@ -6110,9 +6110,9 @@ private theorem valid_14_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_12]
   constructor
-  · simp [combination_14_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_12, supportGenerator]
@@ -6126,9 +6126,9 @@ private theorem valid_14_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_13]
   constructor
-  · simp [combination_14_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_13, supportGenerator]
@@ -6142,9 +6142,9 @@ private theorem valid_14_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_15]
   constructor
-  · simp [combination_14_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_15, supportGenerator]
@@ -6158,9 +6158,9 @@ private theorem valid_14_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_16]
   constructor
-  · simp [combination_14_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_16, supportGenerator]
@@ -6174,9 +6174,9 @@ private theorem valid_14_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_17]
   constructor
-  · simp [combination_14_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_17, supportGenerator]
@@ -6190,9 +6190,9 @@ private theorem valid_14_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_18]
   constructor
-  · simp [combination_14_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_18, supportGenerator]
@@ -6206,9 +6206,9 @@ private theorem valid_14_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_14_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_14_19]
   constructor
-  · simp [combination_14_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_14_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_14_19, supportGenerator]
@@ -6222,9 +6222,9 @@ private theorem valid_15_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_0]
   constructor
-  · simp [combination_15_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_0, supportGenerator]
@@ -6238,9 +6238,9 @@ private theorem valid_15_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_1]
   constructor
-  · simp [combination_15_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_1, supportGenerator]
@@ -6254,9 +6254,9 @@ private theorem valid_15_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_2]
   constructor
-  · simp [combination_15_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_2, supportGenerator]
@@ -6270,9 +6270,9 @@ private theorem valid_15_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_3]
   constructor
-  · simp [combination_15_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_3, supportGenerator]
@@ -6286,9 +6286,9 @@ private theorem valid_15_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_4]
   constructor
-  · simp [combination_15_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_4, supportGenerator]
@@ -6302,9 +6302,9 @@ private theorem valid_15_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_5]
   constructor
-  · simp [combination_15_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_5, supportGenerator]
@@ -6318,9 +6318,9 @@ private theorem valid_15_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_6]
   constructor
-  · simp [combination_15_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_6, supportGenerator]
@@ -6334,9 +6334,9 @@ private theorem valid_15_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_7]
   constructor
-  · simp [combination_15_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_7, supportGenerator]
@@ -6350,9 +6350,9 @@ private theorem valid_15_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_8]
   constructor
-  · simp [combination_15_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_8, supportGenerator]
@@ -6366,9 +6366,9 @@ private theorem valid_15_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_9]
   constructor
-  · simp [combination_15_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_9, supportGenerator]
@@ -6382,9 +6382,9 @@ private theorem valid_15_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_10]
   constructor
-  · simp [combination_15_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_10, supportGenerator]
@@ -6398,9 +6398,9 @@ private theorem valid_15_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_11]
   constructor
-  · simp [combination_15_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_11, supportGenerator]
@@ -6414,9 +6414,9 @@ private theorem valid_15_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_12]
   constructor
-  · simp [combination_15_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_12, supportGenerator]
@@ -6430,9 +6430,9 @@ private theorem valid_15_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_13]
   constructor
-  · simp [combination_15_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_13, supportGenerator]
@@ -6446,9 +6446,9 @@ private theorem valid_15_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_14]
   constructor
-  · simp [combination_15_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_14, supportGenerator]
@@ -6462,9 +6462,9 @@ private theorem valid_15_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_16]
   constructor
-  · simp [combination_15_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_16, supportGenerator]
@@ -6478,9 +6478,9 @@ private theorem valid_15_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_17]
   constructor
-  · simp [combination_15_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_17, supportGenerator]
@@ -6494,9 +6494,9 @@ private theorem valid_15_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_18]
   constructor
-  · simp [combination_15_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_18, supportGenerator]
@@ -6510,9 +6510,9 @@ private theorem valid_15_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_15_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_15_19]
   constructor
-  · simp [combination_15_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_15_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_15_19, supportGenerator]
@@ -6526,9 +6526,9 @@ private theorem valid_16_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_0]
   constructor
-  · simp [combination_16_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_0, supportGenerator]
@@ -6542,9 +6542,9 @@ private theorem valid_16_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_1]
   constructor
-  · simp [combination_16_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_1, supportGenerator]
@@ -6558,9 +6558,9 @@ private theorem valid_16_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_2]
   constructor
-  · simp [combination_16_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_2, supportGenerator]
@@ -6574,9 +6574,9 @@ private theorem valid_16_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_3]
   constructor
-  · simp [combination_16_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_3, supportGenerator]
@@ -6590,9 +6590,9 @@ private theorem valid_16_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_4]
   constructor
-  · simp [combination_16_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_4, supportGenerator]
@@ -6606,9 +6606,9 @@ private theorem valid_16_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_5]
   constructor
-  · simp [combination_16_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_5, supportGenerator]
@@ -6622,9 +6622,9 @@ private theorem valid_16_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_6]
   constructor
-  · simp [combination_16_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_6, supportGenerator]
@@ -6638,9 +6638,9 @@ private theorem valid_16_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_7]
   constructor
-  · simp [combination_16_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_7, supportGenerator]
@@ -6654,9 +6654,9 @@ private theorem valid_16_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_8]
   constructor
-  · simp [combination_16_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_8, supportGenerator]
@@ -6670,9 +6670,9 @@ private theorem valid_16_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_9]
   constructor
-  · simp [combination_16_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_9, supportGenerator]
@@ -6686,9 +6686,9 @@ private theorem valid_16_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_10]
   constructor
-  · simp [combination_16_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_10, supportGenerator]
@@ -6702,9 +6702,9 @@ private theorem valid_16_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_11]
   constructor
-  · simp [combination_16_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_11, supportGenerator]
@@ -6718,9 +6718,9 @@ private theorem valid_16_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_12]
   constructor
-  · simp [combination_16_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_12, supportGenerator]
@@ -6734,9 +6734,9 @@ private theorem valid_16_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_13]
   constructor
-  · simp [combination_16_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_13, supportGenerator]
@@ -6750,9 +6750,9 @@ private theorem valid_16_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_14]
   constructor
-  · simp [combination_16_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_14, supportGenerator]
@@ -6766,9 +6766,9 @@ private theorem valid_16_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_15]
   constructor
-  · simp [combination_16_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_15, supportGenerator]
@@ -6782,9 +6782,9 @@ private theorem valid_16_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_17]
   constructor
-  · simp [combination_16_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_17, supportGenerator]
@@ -6798,9 +6798,9 @@ private theorem valid_16_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_18]
   constructor
-  · simp [combination_16_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_18, supportGenerator]
@@ -6814,9 +6814,9 @@ private theorem valid_16_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_16_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_16_19]
   constructor
-  · simp [combination_16_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_16_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_16_19, supportGenerator]
@@ -6830,9 +6830,9 @@ private theorem valid_17_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_0]
   constructor
-  · simp [combination_17_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_0, supportGenerator]
@@ -6846,9 +6846,9 @@ private theorem valid_17_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_1]
   constructor
-  · simp [combination_17_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_1, supportGenerator]
@@ -6862,9 +6862,9 @@ private theorem valid_17_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_2]
   constructor
-  · simp [combination_17_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_2, supportGenerator]
@@ -6878,9 +6878,9 @@ private theorem valid_17_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_3]
   constructor
-  · simp [combination_17_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_3, supportGenerator]
@@ -6894,9 +6894,9 @@ private theorem valid_17_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_4]
   constructor
-  · simp [combination_17_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_4, supportGenerator]
@@ -6910,9 +6910,9 @@ private theorem valid_17_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_5]
   constructor
-  · simp [combination_17_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_5, supportGenerator]
@@ -6926,9 +6926,9 @@ private theorem valid_17_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_6]
   constructor
-  · simp [combination_17_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_6, supportGenerator]
@@ -6942,9 +6942,9 @@ private theorem valid_17_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_7]
   constructor
-  · simp [combination_17_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_7, supportGenerator]
@@ -6958,9 +6958,9 @@ private theorem valid_17_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_8]
   constructor
-  · simp [combination_17_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_8, supportGenerator]
@@ -6974,9 +6974,9 @@ private theorem valid_17_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_9]
   constructor
-  · simp [combination_17_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_9, supportGenerator]
@@ -6990,9 +6990,9 @@ private theorem valid_17_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_10]
   constructor
-  · simp [combination_17_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_10, supportGenerator]
@@ -7006,9 +7006,9 @@ private theorem valid_17_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_11]
   constructor
-  · simp [combination_17_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_11, supportGenerator]
@@ -7022,9 +7022,9 @@ private theorem valid_17_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_12]
   constructor
-  · simp [combination_17_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_12, supportGenerator]
@@ -7038,9 +7038,9 @@ private theorem valid_17_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_13]
   constructor
-  · simp [combination_17_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_13, supportGenerator]
@@ -7054,9 +7054,9 @@ private theorem valid_17_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_14]
   constructor
-  · simp [combination_17_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_14, supportGenerator]
@@ -7070,9 +7070,9 @@ private theorem valid_17_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_15]
   constructor
-  · simp [combination_17_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_15, supportGenerator]
@@ -7086,9 +7086,9 @@ private theorem valid_17_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_16]
   constructor
-  · simp [combination_17_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_16, supportGenerator]
@@ -7102,9 +7102,9 @@ private theorem valid_17_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_18]
   constructor
-  · simp [combination_17_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_18, supportGenerator]
@@ -7118,9 +7118,9 @@ private theorem valid_17_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_17_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_17_19]
   constructor
-  · simp [combination_17_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_17_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_17_19, supportGenerator]
@@ -7134,9 +7134,9 @@ private theorem valid_18_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_0]
   constructor
-  · simp [combination_18_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_0, supportGenerator]
@@ -7150,9 +7150,9 @@ private theorem valid_18_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_1]
   constructor
-  · simp [combination_18_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_1, supportGenerator]
@@ -7166,9 +7166,9 @@ private theorem valid_18_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_2]
   constructor
-  · simp [combination_18_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_2, supportGenerator]
@@ -7182,9 +7182,9 @@ private theorem valid_18_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_3]
   constructor
-  · simp [combination_18_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_3, supportGenerator]
@@ -7198,9 +7198,9 @@ private theorem valid_18_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_4]
   constructor
-  · simp [combination_18_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_4, supportGenerator]
@@ -7214,9 +7214,9 @@ private theorem valid_18_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_5]
   constructor
-  · simp [combination_18_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_5, supportGenerator]
@@ -7230,9 +7230,9 @@ private theorem valid_18_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_6]
   constructor
-  · simp [combination_18_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_6, supportGenerator]
@@ -7246,9 +7246,9 @@ private theorem valid_18_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_7]
   constructor
-  · simp [combination_18_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_7, supportGenerator]
@@ -7262,9 +7262,9 @@ private theorem valid_18_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_8]
   constructor
-  · simp [combination_18_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_8, supportGenerator]
@@ -7278,9 +7278,9 @@ private theorem valid_18_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_9]
   constructor
-  · simp [combination_18_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_9, supportGenerator]
@@ -7294,9 +7294,9 @@ private theorem valid_18_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_10]
   constructor
-  · simp [combination_18_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_10, supportGenerator]
@@ -7310,9 +7310,9 @@ private theorem valid_18_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_11]
   constructor
-  · simp [combination_18_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_11, supportGenerator]
@@ -7326,9 +7326,9 @@ private theorem valid_18_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_12]
   constructor
-  · simp [combination_18_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_12, supportGenerator]
@@ -7342,9 +7342,9 @@ private theorem valid_18_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_13]
   constructor
-  · simp [combination_18_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_13, supportGenerator]
@@ -7358,9 +7358,9 @@ private theorem valid_18_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_14]
   constructor
-  · simp [combination_18_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_14, supportGenerator]
@@ -7374,9 +7374,9 @@ private theorem valid_18_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_15]
   constructor
-  · simp [combination_18_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_15, supportGenerator]
@@ -7390,9 +7390,9 @@ private theorem valid_18_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_16]
   constructor
-  · simp [combination_18_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_16, supportGenerator]
@@ -7406,9 +7406,9 @@ private theorem valid_18_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_17]
   constructor
-  · simp [combination_18_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_17, supportGenerator]
@@ -7422,9 +7422,9 @@ private theorem valid_18_19 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_18_19] <;> norm_num
+    fin_cases l <;> norm_num [combination_18_19]
   constructor
-  · simp [combination_18_19, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_18_19, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_18_19, supportGenerator]
@@ -7438,9 +7438,9 @@ private theorem valid_19_0 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_0] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_0]
   constructor
-  · simp [combination_19_0, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_0, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_0, supportGenerator]
@@ -7454,9 +7454,9 @@ private theorem valid_19_1 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_1] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_1]
   constructor
-  · simp [combination_19_1, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_1, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_1, supportGenerator]
@@ -7470,9 +7470,9 @@ private theorem valid_19_2 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_2] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_2]
   constructor
-  · simp [combination_19_2, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_2, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_2, supportGenerator]
@@ -7486,9 +7486,9 @@ private theorem valid_19_3 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_3] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_3]
   constructor
-  · simp [combination_19_3, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_3, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_3, supportGenerator]
@@ -7502,9 +7502,9 @@ private theorem valid_19_4 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_4] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_4]
   constructor
-  · simp [combination_19_4, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_4, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_4, supportGenerator]
@@ -7518,9 +7518,9 @@ private theorem valid_19_5 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_5] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_5]
   constructor
-  · simp [combination_19_5, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_5, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_5, supportGenerator]
@@ -7534,9 +7534,9 @@ private theorem valid_19_6 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_6] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_6]
   constructor
-  · simp [combination_19_6, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_6, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_6, supportGenerator]
@@ -7550,9 +7550,9 @@ private theorem valid_19_7 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_7] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_7]
   constructor
-  · simp [combination_19_7, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_7, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_7, supportGenerator]
@@ -7566,9 +7566,9 @@ private theorem valid_19_8 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_8] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_8]
   constructor
-  · simp [combination_19_8, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_8, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_8, supportGenerator]
@@ -7582,9 +7582,9 @@ private theorem valid_19_9 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_9] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_9]
   constructor
-  · simp [combination_19_9, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_9, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_9, supportGenerator]
@@ -7598,9 +7598,9 @@ private theorem valid_19_10 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_10] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_10]
   constructor
-  · simp [combination_19_10, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_10, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_10, supportGenerator]
@@ -7614,9 +7614,9 @@ private theorem valid_19_11 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_11] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_11]
   constructor
-  · simp [combination_19_11, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_11, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_11, supportGenerator]
@@ -7630,9 +7630,9 @@ private theorem valid_19_12 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_12] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_12]
   constructor
-  · simp [combination_19_12, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_12, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_12, supportGenerator]
@@ -7646,9 +7646,9 @@ private theorem valid_19_13 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_13] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_13]
   constructor
-  · simp [combination_19_13, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_13, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_13, supportGenerator]
@@ -7662,9 +7662,9 @@ private theorem valid_19_14 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_14] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_14]
   constructor
-  · simp [combination_19_14, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_14, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_14, supportGenerator]
@@ -7678,9 +7678,9 @@ private theorem valid_19_15 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_15] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_15]
   constructor
-  · simp [combination_19_15, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_15, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_15, supportGenerator]
@@ -7694,9 +7694,9 @@ private theorem valid_19_16 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_16] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_16]
   constructor
-  · simp [combination_19_16, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_16, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_16, supportGenerator]
@@ -7710,9 +7710,9 @@ private theorem valid_19_17 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_17] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_17]
   constructor
-  · simp [combination_19_17, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_17, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_17, supportGenerator]
@@ -7726,9 +7726,9 @@ private theorem valid_19_18 :
   unfold TangentCombination.Valid
   constructor
   · intro l
-    fin_cases l <;> simp [combination_19_18] <;> norm_num
+    fin_cases l <;> norm_num [combination_19_18]
   constructor
-  · simp [combination_19_18, Fin.sum_univ_three] <;> norm_num
+  · norm_num [combination_19_18, Fin.sum_univ_three]
   constructor
   · intro l hnonzero
     fin_cases l <;> simp [combination_19_18, supportGenerator]

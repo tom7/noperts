@@ -1050,20 +1050,20 @@ noncomputable def P1 : Fin 7 → Fin 3 → ℝ :=
 lemma P1_facts : Facts P1 (1709917/1000000) (68959/250000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [P1] <;> norm_num)
-  | (simp [P1, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [P1])
+  | (norm_num [P1, Matrix.det_fin_three])
 
 lemma P1_hyps :
     aD P1 6 < aD P1 1 ∧ P1 3 1 < P1 5 1 ∧ P1 4 1 < P1 5 1 ∧
       0 < P1 5 1 * aD P1 2 + (1 - P1 5 1) * aD P1 1 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [aD, P1, Matrix.det_fin_three] <;> norm_num
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [aD, P1, Matrix.det_fin_three]
 
 lemma Y2_hyps2 :
     let Y := Minimality.HeadRowsC0234.Yex
     Y 3 1 < 1 ∧ 0 < Y 3 1 + Y 3 2 - 1 ∧ dD Y 0 - dD Y 5 < Y 5 1 * dD Y 0 ∧
       0 < dD Y 5 + (Y 5 1 - 1) * Y 3 0 ∧ 0 < dD Y 5 * (1 - Y 4 1) + (Y 5 1 - 1) * dD Y 4 := by
   intro Y
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [Y, Minimality.HeadRowsC0234.Yex, dD, Matrix.det_fin_three] <;> norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [Y, Minimality.HeadRowsC0234.Yex, dD, Matrix.det_fin_three]
 
 noncomputable def P4m : Fin 7 → Fin 3 → ℝ :=
   ![![1, 0, 0], ![0, 0, 0], ![0, 1, 0],
@@ -1074,13 +1074,13 @@ noncomputable def P4m : Fin 7 → Fin 3 → ℝ :=
 lemma P4m_facts : Facts P4m (177613/62500) (212931/200000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [P4m] <;> norm_num)
-  | (simp [P4m, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [P4m])
+  | (norm_num [P4m, Matrix.det_fin_three])
 
 lemma P4m_hyps :
     eD P4m 1 < eD P4m 2 ∧ eD P4m 0 < eD P4m 1 ∧ 1 < P4m 3 2 ∧ P4m 4 2 < 1 ∧
       P4m 5 2 * eD P4m 2 < P4m 3 2 * (eD P4m 2 - eD P4m 5) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [eD, P4m, Matrix.det_fin_three] <;> norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [eD, P4m, Matrix.det_fin_three]
 
 noncomputable def P4p : Fin 7 → Fin 3 → ℝ :=
   ![![1, 0, 0], ![0, 0, 0], ![0, 1, 0],
@@ -1091,12 +1091,12 @@ noncomputable def P4p : Fin 7 → Fin 3 → ℝ :=
 lemma P4p_facts : Facts P4p (48247/125000) (215869/200000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [P4p] <;> norm_num)
-  | (simp [P4p, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [P4p])
+  | (norm_num [P4p, Matrix.det_fin_three])
 
 lemma P4p_hyps :
     eD P4p 2 < eD P4p 1 ∧ eD P4p 1 < eD P4p 0 ∧ P4p 3 2 < 1 ∧ 1 < P4p 4 2 ∧
       P4p 3 2 * (eD P4p 2 - eD P4p 5) < P4p 5 2 * eD P4p 2 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [eD, P4p, Matrix.det_fin_three] <;> norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [eD, P4p, Matrix.det_fin_three]
 
 end Minimality.HeadRowsD

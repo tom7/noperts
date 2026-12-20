@@ -359,8 +359,8 @@ lemma a243_facts_Y0 : Facts a243Y0 (338499/250000) (2575097/1000000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [a243Y0] <;> norm_num)
-  | (simp [a243Y0, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [a243Y0])
+  | (norm_num [a243Y0, Matrix.det_fin_three])
 
 open Minimality.HeadRowsC0234 in
 theorem tail_A243_hyps_instance :

@@ -514,7 +514,7 @@ lemma facts_K1 : Facts YK1 (14039/62500) (151447/125000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
   | (funext i; fin_cases i <;> simp [YK1] <;> (try norm_num))
-  | (simp [YK1, Matrix.det_fin_three]; try norm_num)
+  | (norm_num [YK1, Matrix.det_fin_three])
 
 noncomputable def GK1 : Matrix (Fin 3) (Fin 3) ℝ := !![6/5, -3/20, 0; -3/20, 8, 0; 0, 0, 9/5]
 

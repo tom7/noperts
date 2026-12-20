@@ -56,11 +56,11 @@ noncomputable def ht_ex_F : S0xFac 9 s0x_S24 ht_ex_x where
   zero t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      simp [ht_ex_N, ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+      norm_num [ht_ex_N, ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
   neg t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      simp [ht_ex_N, ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+      norm_num [ht_ex_N, ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
 
 /-! ## Branch 0: `⟪F.N 4, x 3 - x 2⟫ = 0` -/
 
@@ -1514,25 +1514,25 @@ theorem ht_witness :
       (⟪F.N 4, x 3 - x 2⟫ = 0 ∨ ¬ Ob1u3E0Dist x) := by
   refine ⟨ht_ex_x, ht_ex_F, ?_⟩
   have hdet : det24 ht_ex_x = 30 := by
-    simp [det24, vol3, ht_ex_x]; norm_num
+    norm_num [det24, vol3, ht_ex_x]
   have ha3 : oblX0 ht_ex_x 3 = 31/60 := by
-    rw [oblX0, vol3, hdet]; simp [ht_ex_x]; norm_num
+    rw [oblX0, vol3, hdet]; norm_num [ht_ex_x]
   have hb3 : oblX2 ht_ex_x 3 = 27/20 := by
-    rw [oblX2, vol3, hdet]; simp [ht_ex_x]; norm_num
+    rw [oblX2, vol3, hdet]; norm_num [ht_ex_x]
   have hc3 : oblX6 ht_ex_x 3 = 5/4 := by
-    rw [oblX6, vol3, hdet]; simp [ht_ex_x]; norm_num
+    rw [oblX6, vol3, hdet]; norm_num [ht_ex_x]
   have ha4 : oblX0 ht_ex_x 4 = 38635/74152 := by
-    rw [oblX0, vol3, hdet]; simp [ht_ex_x]; norm_num
+    rw [oblX0, vol3, hdet]; norm_num [ht_ex_x]
   have hb4 : oblX2 ht_ex_x 4 = 1/4 := by
-    rw [oblX2, vol3, hdet]; simp [ht_ex_x]; norm_num
+    rw [oblX2, vol3, hdet]; norm_num [ht_ex_x]
   have hc4 : oblX6 ht_ex_x 4 = 3/2 := by
-    rw [oblX6, vol3, hdet]; simp [ht_ex_x]; norm_num
+    rw [oblX6, vol3, hdet]; norm_num [ht_ex_x]
   have ha5 : oblX0 ht_ex_x 5 = 73/93 := by
-    rw [oblX0, vol3, hdet]; simp [ht_ex_x]; norm_num
+    rw [oblX0, vol3, hdet]; norm_num [ht_ex_x]
   have hb5 : oblX2 ht_ex_x 5 = 5/2 := by
-    rw [oblX2, vol3, hdet]; simp [ht_ex_x]; norm_num
+    rw [oblX2, vol3, hdet]; norm_num [ht_ex_x]
   have hc5 : oblX6 ht_ex_x 5 = 1/10 := by
-    rw [oblX6, vol3, hdet]; simp [ht_ex_x]; norm_num
+    rw [oblX6, vol3, hdet]; norm_num [ht_ex_x]
   have hw3 : omega3 ht_ex_x = 96/31 := by rw [omega3, ha3, hb3, hc3]; norm_num
   have hw4 : omega4 ht_ex_x = 75711/18538 := by rw [omega4, ha4, hb4, hc4]; norm_num
   have hw5 : omega5 ht_ex_x = 2125/93 := by rw [omega5, ha5, hb5, hc5]; norm_num
@@ -1546,43 +1546,43 @@ theorem ht_witness :
     ext i; fin_cases i
     · simp [ht_ex_x]
     · simp [ht_ex_x]
-    · simp [ht_ex_x]; norm_num
+    · norm_num [ht_ex_x]
   have hN3 : 0 < ⟪ht_ex_F.N 3, a2u ht_ex_x⟫ := by
     rw [ha2u]
-    simp [ht_ex_F, ht_ex_N, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    norm_num [ht_ex_F, ht_ex_N, PiLp.inner_apply, Fin.sum_univ_three]
   have hA236E : A236E ht_ex_x ht_ex_F := by
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
     · apply ht_not_segLet_of_both_le ![ht_ex_x 1 - ht_ex_x 0] (Sum.inr 0)
       · simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
       · simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
     · apply ht_not_segLet_of_both_le ![ht_ex_x 5 - ht_ex_x 0, ht_ex_x 6 - ht_ex_x 0] (Sum.inr 0)
-      · simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-      · simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      · norm_num [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
+      · norm_num [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
     · apply ht_not_segLet_of_both_le ![ht_ex_x 5 - ht_ex_x 0, ht_ex_x 3 - ht_ex_x 0] (Sum.inr 0)
-      · simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-      · simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      · norm_num [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
+      · norm_num [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
     · apply ht_not_segLet_of_both_le ![ht_ex_x 3 - ht_ex_x 6, ht_ex_x 5 - ht_ex_x 3] (Sum.inr 1)
-      · simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-      · simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      · norm_num [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
+      · norm_num [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
     · apply ht_not_segLet_of_both_le ![ht_ex_x 6 - ht_ex_x 3, ht_ex_x 1 - ht_ex_x 6] (Sum.inr 1)
       · simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
       · simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
     · apply ht_not_segLet_of_both_le ![a236Q ht_ex_x, ht_ex_x 3 - ht_ex_x 0, ht_ex_x 6 - ht_ex_x 0]
         (Sum.inr 0)
       · simp only [Sum.elim_inr, Matrix.cons_val_zero]
-        rw [inner_a236Q, hdet]; simp [Split.det3, ht_ex_x]; norm_num
+        rw [inner_a236Q, hdet]; norm_num [Split.det3, ht_ex_x]
       · simp only [Sum.elim_inr, Matrix.cons_val_zero]
-        rw [inner_a236Q, hdet]; simp [Split.det3, ht_ex_x]; norm_num
+        rw [inner_a236Q, hdet]; norm_num [Split.det3, ht_ex_x]
   have h50_E0 : ⟪ht_ex_x 5, ht_ex_x 3 - ht_ex_x 2⟫ = ⟪ht_ex_x 0, ht_ex_x 3 - ht_ex_x 2⟫ := by
-    simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    norm_num [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
   have h50_E1 : ⟪ht_ex_x 5, ht_ex_x 6 - ht_ex_x 2⟫ = ⟪ht_ex_x 0, ht_ex_x 6 - ht_ex_x 2⟫ := by
-    simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    norm_num [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb3' : 1 < oblX2 ht_ex_x 3 := by rw [hb3]; norm_num
   have hFaceU : FaceUCrownE0W ht_ex_x ht_ex_F := by
     refine ⟨⟨⟨(faceU_germs ht_ex_F hb3' hN3).resolve_left (not_not.mpr hA236E), ?_⟩, ?_, ?_⟩, ?_, ?_⟩
     · intro hcp
       have h50_u : ⟪ht_ex_x 5, a2u ht_ex_x⟫ = ⟪ht_ex_x 0, a2u ht_ex_x⟫ := by
-        rw [ha2u]; simp [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+        rw [ha2u]; norm_num [ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
       exact hcp.2.2.2.1 h50_u.symm
     · rintro ⟨_, hcp⟩
       exact hcp.2.2.2.1 h50_E0.symm
@@ -1590,16 +1590,16 @@ theorem ht_witness :
       exact hcp.1 h50_E0
     · rintro ⟨h4neg, _⟩
       have h4pos : 0 < ⟪ht_ex_F.N 4, ht_ex_x 3 - ht_ex_x 2⟫ := by
-        simp [ht_ex_F, ht_ex_N, ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+        norm_num [ht_ex_F, ht_ex_N, ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
       exact h4neg.not_ge h4pos.le
     · rintro ⟨h4le, _⟩
       have h4pos : 0 < ⟪ht_ex_F.N 4, ht_ex_x 3 - ht_ex_x 2⟫ := by
-        simp [ht_ex_F, ht_ex_N, ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+        norm_num [ht_ex_F, ht_ex_N, ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]
       exact h4le.not_gt h4pos
   refine ⟨hCbar, hOB1, hA236E, ⟨hb3', hN3, hFaceU⟩,
     ⟨by rw [hc3, hc4]; norm_num, by rw [ha3, ha4]; norm_num,
      by rw [ha3, hb3, hc3, ha4, hb4, hc4, hw5]; norm_num⟩,
-    by simp [ht_ex_F, ht_ex_N, ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num,
+    by norm_num [ht_ex_F, ht_ex_N, ht_ex_x, PiLp.inner_apply, Fin.sum_univ_three],
     fun hHK => hHK.2.2.2.2.2.2.2 h50_E1,
     Or.inr fun hD => hD.2.2.2.1 h50_E0⟩
 

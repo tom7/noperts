@@ -284,7 +284,7 @@ theorem collarWit_frame : P126Frame collarWitX :=
   ⟨by ext i; fin_cases i <;> rfl, rfl, rfl, rfl⟩
 
 theorem collarWit_b4 : 0 < (collarWitX 4) 1 ∧ (collarWitX 4) 1 < 1 / 100 := by
-  simp [collarWitX]; norm_num
+  norm_num [collarWitX]
 
 /-- `collarWitX` realises `S0xFac 9 s0x_S24`. -/
 noncomputable def collarWitF : S0xFac 9 s0x_S24 collarWitX where
@@ -311,9 +311,9 @@ theorem collarWit_cbar : CbarIn collarWitX := by
   have h2 : ∀ v, oblX2 collarWitX v = (collarWitX v) 1 := oblX2_frame hfr
   have h6 : ∀ v, oblX6 collarWitX v = (collarWitX v) 2 := oblX6_frame hfr
   refine ⟨?_, ?_, ?_, ?_⟩
-  · simp only [omega3, h0, h2, h6]; simp [collarWitX]; norm_num
-  · simp only [omega4, h0, h2, h6]; simp [collarWitX]; norm_num
-  · simp only [omega5, h0, h2, h6]; simp [collarWitX]; norm_num
-  · simp only [Delta24, omega3, omega4, omega5, h0, h2, h6]; simp [collarWitX]; norm_num
+  · simp only [omega3, h0, h2, h6]; norm_num [collarWitX]
+  · simp only [omega4, h0, h2, h6]; norm_num [collarWitX]
+  · simp only [omega5, h0, h2, h6]; norm_num [collarWitX]
+  · simp only [Delta24, omega3, omega4, omega5, h0, h2, h6]; norm_num [collarWitX]
 
 end Minimality.T24.FacetCollar

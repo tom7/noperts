@@ -80,7 +80,7 @@ theorem kval_q (v : KCap.KVec ℚ) (i : Fin 3) : KCap.PVec.kval v i = (v i : ℝ
 theorem pFrame_ok : FrameOkP pFrame (15 / 2) 6 5 (49 / 50) (24 / 25) (48 / 49) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, by norm_num, by norm_num, by norm_num, ?_, ?_, ?_, ?_, ?_, ?_,
     by norm_num, by norm_num, by norm_num, ?_, ?_, ?_⟩ <;>
-    simp [pFrame, rdot, kval_q] <;> norm_num
+    norm_num [pFrame, rdot, kval_q]
 
 theorem hull_pVerts : hull pVerts = solid := by
   unfold hull solid poly Polyhedron.hull

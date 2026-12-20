@@ -198,7 +198,7 @@ lemma extra_ex :
     (0 ≤ Yex 4 1 * (Yex 3 1 - Yex 4 1) * ((Yex 3 1 + Yex 3 2 - 1) - Yex 3 0)
         + (Yex 3 1 + Yex 3 2 - 1) * ((Yex 4 0 + Yex 4 2 - 1) * (Yex 3 1 - Yex 4 1)
           - Yex 4 1 * (Yex 4 0 - Yex 3 0)) ∧ Yex 4 1 ≤ Yex 3 1) := by
-  refine ⟨?_, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [Yex] <;> norm_num
+  refine ⟨?_, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> norm_num [Yex]
 
 /-- instance: all hypotheses hold at the exact head point with E = 1 (OB1 trivially: Gram = 1). -/
 example : IsRupert ((Finset.univ.image Yex).image (emb (1 : Matrix (Fin 3) (Fin 3) ℝ))) := by

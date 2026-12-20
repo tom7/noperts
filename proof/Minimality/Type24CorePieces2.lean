@@ -340,6 +340,6 @@ example : ∃ (e0 e2 e6 : Fin 3 → ℝ) (a3 b3 c3 a4 b4 c4 a5 b5 c5 : ℝ),
     dot x3 E1 < dot x5 E1 := by
   refine ⟨![1, 0, 0], ![-1/10, 2, -1], ![-1/5, 0, 1],
     1/2, 1, 1/2,  1/4, 1, 1/2,  3/4, 1/2, 1, ?_⟩
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; norm_num
+  norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
 
 end Minimality.T24.Cell

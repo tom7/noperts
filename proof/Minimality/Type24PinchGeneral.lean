@@ -457,19 +457,19 @@ theorem pinchUpper {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     fin_cases i <;> fin_cases w <;> dsimp at h1 h2 ⊢ <;>
       (try exact absurd rfl h1) <;> (try exact absurd rfl h2)
     -- i = 0 (0 -> 1)
-    · left; simp only [det3_of, hy0, hy1, hy2, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; norm_num
+    · left; norm_num [det3_of, hy0, hy1, hy2, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     · left; simp only [det3_of, hy0, hy1, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; linarith
     · left; simp only [det3_of, hy0, hy1, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; linarith
     · left; simp only [det3_of, hy0, hy1, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; linarith
-    · left; simp only [det3_of, hy0, hy1, hy6, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; norm_num
+    · left; norm_num [det3_of, hy0, hy1, hy6, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     -- i = 1 (1 -> 2)
-    · left; simp only [det3_of, hy1, hy2, hy0, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; norm_num
+    · left; norm_num [det3_of, hy1, hy2, hy0, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     · left; simp only [det3_of, hy1, hy2, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; linarith
     · left; simp only [det3_of, hy1, hy2, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; linarith
     · left; simp only [det3_of, hy1, hy2, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; linarith
     · right; refine ⟨?_, ?_⟩
-      · simp only [det3_of, hy1, hy2, hy6, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; norm_num
-      · simp only [det3_of, hy1, hy2, hy6, dρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; norm_num
+      · norm_num [det3_of, hy1, hy2, hy6, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      · norm_num [det3_of, hy1, hy2, hy6, dρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     -- i = 2 (2 -> 3)
     · left; simp only [det3_of, hy2, hy0, ρ, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; linarith
     · left; simp only [det3_of, hy2, hy1, ρ, Pi.sub_apply, Pi.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; linarith
@@ -848,10 +848,10 @@ theorem puWit_frameY : frameY puWitX 1 0 2 6 = fun i => (puWitCoords i).ofLp := 
   fin_cases i <;> fin_cases c <;> simp [puWitX, puWitCoords, Matrix.diagonal]
 
 theorem puWit_D_pos : 0 < pinchD (fun i => (puWitCoords i).ofLp) := by
-  unfold pinchD; simp [puWitCoords]; norm_num
+  unfold pinchD; norm_num [puWitCoords]
 
 theorem puWit_S1_nonneg : 0 ≤ pinchS1 (fun i => (puWitCoords i).ofLp) := by
-  unfold pinchS1; simp [puWitCoords]; norm_num
+  unfold pinchS1; norm_num [puWitCoords]
 
 theorem puWit_U_pos : 0 < pinchU (fun i => (puWitCoords i).ofLp) (frameGram puWitX 1 0 2 6) := by
   unfold pinchU

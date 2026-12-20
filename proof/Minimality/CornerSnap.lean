@@ -42,10 +42,10 @@ theorem cosine_sum_ge (a b c : ℝ³) :
     subst this
     by_cases hb0 : ‖b‖ = 0
     · have : b = 0 := norm_eq_zero.mp hb0
-      simp [this]; norm_num
+      norm_num [this]
     by_cases hc0 : ‖c‖ = 0
     · have : c = 0 := norm_eq_zero.mp hc0
-      simp [this]; norm_num
+      norm_num [this]
     have := abs_real_inner_div_norm_mul_norm_le_one b c
     have := (abs_le.mp this).1
     simp
@@ -55,7 +55,7 @@ theorem cosine_sum_ge (a b c : ℝ³) :
     subst this
     by_cases hc0 : ‖c‖ = 0
     · have : c = 0 := norm_eq_zero.mp hc0
-      simp [this]; norm_num
+      norm_num [this]
     have := (abs_le.mp (abs_real_inner_div_norm_mul_norm_le_one a c)).1
     simp
     linarith

@@ -238,8 +238,8 @@ noncomputable def Yb : Fin 7 → Fin 3 → ℝ :=
 lemma facts_b : Facts Yb (306719/250000) (1680093/1000000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [Yb] <;> norm_num)
-  | (simp [Yb, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [Yb])
+  | (norm_num [Yb, Matrix.det_fin_three])
 
 lemma hyps2_b :
     eD Yb 1 < eD Yb 2 ∧ Yb 4 0 < Yb 3 0 ∧
@@ -247,7 +247,7 @@ lemma hyps2_b :
     0 < Yb 3 0 * eD Yb 5 + (Yb 5 0 - Yb 3 0) * eD Yb 2 ∧
     0 < Yb 4 0 * eD Yb 5 + (Yb 5 0 - Yb 4 0) * eD Yb 2 := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp [Yb, eD, cD6, Matrix.det_fin_three] <;> norm_num
+  norm_num [Yb, eD, cD6, Matrix.det_fin_three]
 
 /-! ## Item (3): head leaf from rows (1) and c0234b + OB1 signs (row a not needed) -/
 
@@ -331,8 +331,8 @@ noncomputable def Yc : Fin 7 → Fin 3 → ℝ :=
 lemma facts_c : Facts Yc (2225209/1000000) (43519/40000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [Yc] <;> norm_num)
-  | (simp [Yc, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [Yc])
+  | (norm_num [Yc, Matrix.det_fin_three])
 
 lemma hyps_c :
     0 < Yc 3 1 + Yc 3 2 - 1 ∧ 1 < Yc 3 2 ∧
@@ -346,7 +346,7 @@ lemma hyps_c :
     Yc 5 2 * dg Yc < Yc 3 2 * ((-dB2 Yc) - (-dB5 Yc)) ∧
     0 < Yc 4 2 * dE0 Yc + Yc 4 1 * (Yc 3 2 - Yc 4 2) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp [Yc, dA2, dA6, dH0, dH4, dH5, dg, dB2, dB5, dE0, Matrix.det_fin_three] <;> norm_num
+  norm_num [Yc, dA2, dA6, dH0, dH4, dH5, dg, dB2, dB5, dE0, Matrix.det_fin_three]
 
 lemma lam_c (lam : ℝ) (hl : lam = 1/10) :
     0 ≤ lam ∧
@@ -359,6 +359,6 @@ lemma lam_c (lam : ℝ) (hl : lam = 1/10) :
     (0 < (Yc 4 0 + Yc 4 2 - 1) * (Yc 4 0 - Yc 3 0) - lam * Yc 3 0 ^ 2 ∨
      0 < lam * (Yc 3 1 + Yc 3 2 - 1) * (1 - Yc 3 1) - Yc 4 1 * (Yc 3 1 - Yc 4 1)) := by
   subst hl
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> simp [Yc] <;> norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, Or.inl ?_⟩ <;> norm_num [Yc]
 
 end Minimality.HeadRowsB

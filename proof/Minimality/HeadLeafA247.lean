@@ -109,8 +109,8 @@ lemma facts_Yq271 : Facts Yq271 (92407/62500) (429599/1000000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [Yq271] <;> try norm_num)
-  | (simp [Yq271, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [Yq271])
+  | (norm_num [Yq271, Matrix.det_fin_three])
 
 theorem A247_hyps_instance :
     ∃ (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ), Facts Y s t ∧

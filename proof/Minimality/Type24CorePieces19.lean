@@ -344,33 +344,33 @@ example :
     intro t v hv
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three])
   have hneg : ∀ t v, v ∉ s0x_S24 t → f t (x v) < 0 := by
     intro t v hv
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three])
   have hdet : det24 x = 1/8 := by
-    simp [det24, vol3, det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    norm_num [det24, vol3, det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have ha3 : oblX0 x 3 = 1 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [oblX0, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb3 : oblX2 x 3 = 9/10 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [oblX2, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc3 : oblX6 x 3 = 9/10 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [oblX6, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have ha4 : oblX0 x 4 = 1 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [oblX0, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb4 : oblX2 x 4 = 1/10 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [oblX2, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc4 : oblX6 x 4 = 1 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [oblX6, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have ha5 : oblX0 x 5 = 1 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [oblX0, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb5 : oblX2 x 5 = 1 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [oblX2, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc5 : oblX6 x 5 = 1/10 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  have hw3 : omega3 x = 4/5 := by simp [omega3, ha3, hb3, hc3]; norm_num
+    rw [oblX6, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+  have hw3 : omega3 x = 4/5 := by norm_num [omega3, ha3, hb3, hc3]
   have hw4 : omega4 x = 10 := by simp [omega4, ha4, hb4, hc4]
   have hw5 : omega5 x = 10 := by simp [omega5, ha5, hb5, hc5]
   have hC : CbarIn x := by
@@ -378,24 +378,24 @@ example :
     · rw [hw3]; norm_num
     · rw [hw4]; norm_num
     · rw [hw5]; norm_num
-    · simp [Delta24, hw3, hw4, hw5]; norm_num
+    · norm_num [Delta24, hw3, hw4, hw5]
   have hOB1 : H24K.SAT.OB1 x := by
     refine ⟨?_, ?_, ?_⟩ <;>
       simp [x, PiLp.inner_apply, Fin.sum_univ_three]
   let F : S0xFac 9 s0x_S24 x :=
     { N := N, f := f, hN := hN, zero := hzero, neg := hneg }
   have hF5 : 0 < ⟪F.N 5, (1 - (9/10 : ℝ)) • (x 2 - x 0) + (9/10 : ℝ) • (x 5 - x 0)⟫ := by
-    change 0 < ⟪N 5, _⟫; simp [N, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    change 0 < ⟪N 5, _⟫; norm_num [N, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hF7 : 0 < ⟪F.N 7, (1 - (9/10 : ℝ)) • (x 2 - x 0) + (9/10 : ℝ) • (x 5 - x 0)⟫ := by
-    change 0 < ⟪N 7, _⟫; simp [N, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    change 0 < ⟪N 7, _⟫; norm_num [N, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hF8 : 0 < ⟪F.N 8, (1 - (9/10 : ℝ)) • (x 2 - x 0) + (9/10 : ℝ) • (x 5 - x 0)⟫ := by
-    change 0 < ⟪N 8, _⟫; simp [N, x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    change 0 < ⟪N 8, _⟫; norm_num [N, x, PiLp.inner_apply, Fin.sum_univ_three]
   refine ⟨x, F, hC, hOB1, by rw [hb3]; norm_num, by rw [hc3]; norm_num,
     ?_, ?_, hF5, hF7, hF8,
     by rw [ha4, hc4, ha5, hc5]; norm_num,
     by rw [ha3, hc3, ha4, hc4, ha5, hc5]; norm_num,
     by rw [ha4, hc4, ha5, hc5]; norm_num,
     ?_, ?_, ?_, ?_, ?_⟩ <;>
-    (simp [pt7W, x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+    (norm_num [pt7W, x, PiLp.inner_apply, Fin.sum_univ_three])
 
 end Minimality.T24.Cell

@@ -449,7 +449,7 @@ theorem u_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {a b x y z 
         · simp only [Fin.zero_eta, Matrix.cons_val_zero, pow_one, abs_mul, abs_two]; linarith
         · simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero, pow_one, abs_mul, abs_neg, abs_two]
           linarith
-        · simp only [Fin.reduceFinMk, Matrix.cons_val]; norm_num; linarith)
+        · norm_num [Fin.reduceFinMk, Matrix.cons_val]; linarith)
   have s0 := hs 0; have s1 := hs 1; have s2 := hs 2
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, pow_one] at s0 s1 s2
   have hr : ∀ i : Fin 3, |s i| ≤ rng m7Params i := by

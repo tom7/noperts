@@ -72,7 +72,7 @@ theorem kval_q (v : KCap.KVec ℚ) (i : Fin 3) : KCap.PVec.kval v i = (v i : ℝ
 
 theorem axisFrame_ok : FrameOkG axisFrame 2 (3 / 2) 3 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, by norm_num, by norm_num, by norm_num, ?_, ?_, ?_, rfl, rfl, rfl⟩ <;>
-    simp [axisFrame, rdot, kval_q] <;> norm_num
+    norm_num [axisFrame, rdot, kval_q]
 
 theorem hull_axisVerts : hull axisVerts = solid := by
   unfold hull solid poly Polyhedron.hull

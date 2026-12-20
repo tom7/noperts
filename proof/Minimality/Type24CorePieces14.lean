@@ -407,7 +407,7 @@ theorem levelChord26_counterexample_check :
       ⟪-F'.N 2, pt7W x (65/72)⟫ < 0 := by
     intro F' hFN
     rw [hFN]
-    simp [pt7W, N, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    norm_num [pt7W, N, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
   let v0 : Fin 9 → Fin 7 := ![0, 0, 0, 0, 0, 1, 2, 2, 3]
   let F : S0xFac 9 s0x_S24 x :=
     { f := fun t y => ⟪N t, y - x (v0 t)⟫
@@ -417,12 +417,12 @@ theorem levelChord26_counterexample_check :
         intro t i hi
         fin_cases t <;> fin_cases i <;>
           (try (exfalso; revert hi; decide)) <;>
-          (simp [v0, N, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+          (norm_num [v0, N, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three])
       neg := by
         intro t i hi
         fin_cases t <;> fin_cases i <;>
           (try (exfalso; revert hi; decide)) <;>
-          (simp [v0, N, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num) }
+          (norm_num [v0, N, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]) }
   refine ⟨x, F, ?_⟩
   have hx0 : x 0 - x 1 = e0 := by simp [x]
   have hx2 : x 2 - x 1 = e2 := by simp [x]
@@ -430,26 +430,26 @@ theorem levelChord26_counterexample_check :
   have hsub3 : x 3 - x 1 = (1/4 : ℝ) • e0 + e2 + (7/4 : ℝ) • e6 := by simp [x]
   have hsub4 : x 4 - x 1 = (1/2 : ℝ) • e0 + (1/2 : ℝ) • e2 + (3/2 : ℝ) • e6 := by simp [x]
   have hsub5 : x 5 - x 1 = (15/16 : ℝ) • e0 + (1/8 : ℝ) • e2 + (1/16 : ℝ) • e6 := by simp [x]
-  have h3a : oblX0 x 3 = 1/4 := by simp [oblX0, det24, vol3, hsub3, hx0, hx2, hx6, e0, e2, e6]; norm_num
-  have h3b : oblX2 x 3 = 1 := by simp [oblX2, det24, vol3, hx0, hsub3, hx2, hx6, e0, e2, e6]; norm_num
+  have h3a : oblX0 x 3 = 1/4 := by norm_num [oblX0, det24, vol3, hsub3, hx0, hx2, hx6, e0, e2, e6]
+  have h3b : oblX2 x 3 = 1 := by norm_num [oblX2, det24, vol3, hx0, hsub3, hx2, hx6, e0, e2, e6]
   have h3c : oblX6 x 3 = 7/4 := by simp [oblX6, det24, vol3, hx0, hx2, hsub3, hx6, e0, e2, e6]
-  have h4a : oblX0 x 4 = 1/2 := by simp [oblX0, det24, vol3, hsub4, hx0, hx2, hx6, e0, e2, e6]; norm_num
-  have h4b : oblX2 x 4 = 1/2 := by simp [oblX2, det24, vol3, hx0, hsub4, hx2, hx6, e0, e2, e6]; norm_num
+  have h4a : oblX0 x 4 = 1/2 := by norm_num [oblX0, det24, vol3, hsub4, hx0, hx2, hx6, e0, e2, e6]
+  have h4b : oblX2 x 4 = 1/2 := by norm_num [oblX2, det24, vol3, hx0, hsub4, hx2, hx6, e0, e2, e6]
   have h4c : oblX6 x 4 = 3/2 := by simp [oblX6, det24, vol3, hx0, hx2, hsub4, hx6, e0, e2, e6]
-  have h5a : oblX0 x 5 = 15/16 := by simp [oblX0, det24, vol3, hsub5, hx0, hx2, hx6, e0, e2, e6]; norm_num
-  have h5b : oblX2 x 5 = 1/8 := by simp [oblX2, det24, vol3, hx0, hsub5, hx2, hx6, e0, e2, e6]; norm_num
+  have h5a : oblX0 x 5 = 15/16 := by norm_num [oblX0, det24, vol3, hsub5, hx0, hx2, hx6, e0, e2, e6]
+  have h5b : oblX2 x 5 = 1/8 := by norm_num [oblX2, det24, vol3, hx0, hsub5, hx2, hx6, e0, e2, e6]
   have h5c : oblX6 x 5 = 1/16 := by simp [oblX6, det24, vol3, hx0, hx2, hsub5, hx6, e0, e2, e6]
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_, ?_, hF F rfl, ?_⟩
   · simp [omega3, h3a, h3b, h3c]
-  · simp [omega4, h4a, h4b, h4c]; norm_num
-  · simp [omega5, h5a, h5b, h5c]; norm_num
-  · simp [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]; norm_num
-  · simp [hx0, hx2, e0, e2, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [omega4, h4a, h4b, h4c]
+  · norm_num [omega5, h5a, h5b, h5c]
+  · norm_num [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]
+  · norm_num [hx0, hx2, e0, e2, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [hx0, hx6, e0, e6, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [hx2, hx6, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
   · rw [h3b]
-  · simp [pt7W, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [pt7W, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [pt7W, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [pt7W, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
 
 /-- **GX2 joint rational satisfiability for `not_wallE_P_t7_of_levelChord26`:**
 on the Task GW Point A at `l_star = 63/68 ∈ (4/5, 1)`, all hypotheses of
@@ -480,13 +480,13 @@ example :
     intro F' hFN
     rw [pt7_fac_apply14, hFN]
     refine ⟨?_, ?_, ?_, ?_⟩ <;>
-      (simp [pt7W, N, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
+      (norm_num [pt7W, N, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three])
   have hw63 : pt7W x (63/68) = !₂[1/4, 7/68, 7/17] := by
-    ext i; fin_cases i <;> simp [pt7W, x, e0, e2, e6] <;> norm_num
+    ext i; fin_cases i <;> norm_num [pt7W, x, e0, e2, e6]
   have hx46 : x 4 - x 6 = !₂[1/4, 0, 1/4] := by
-    ext i; fin_cases i <;> simp [x, e0, e2, e6] <;> norm_num
+    ext i; fin_cases i <;> norm_num [x, e0, e2, e6]
   have hx52 : x 5 - x 2 = !₂[1, -15/16, 1/32] := by
-    ext i; fin_cases i <;> simp [x, e0, e2, e6] <;> norm_num
+    ext i; fin_cases i <;> norm_num [x, e0, e2, e6]
   let v0 : Fin 9 → Fin 7 := ![0, 0, 0, 0, 0, 1, 2, 2, 3]
   let F : S0xFac 9 s0x_S24 x :=
     { f := fun t y => ⟪N t, y - x (v0 t)⟫
@@ -496,12 +496,12 @@ example :
         intro t i hi
         fin_cases t <;> fin_cases i <;>
           (try (exfalso; revert hi; decide)) <;>
-          (simp [v0, N, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+          (norm_num [v0, N, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three])
       neg := by
         intro t i hi
         fin_cases t <;> fin_cases i <;>
           (try (exfalso; revert hi; decide)) <;>
-          (simp [v0, N, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num) }
+          (norm_num [v0, N, x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]) }
   refine ⟨x, F, ?_⟩
   have hx0 : x 0 - x 1 = e0 := by simp [x]
   have hx2 : x 2 - x 1 = e2 := by simp [x]
@@ -510,30 +510,30 @@ example :
   have hsub4 : x 4 - x 1 = (1/4 : ℝ) • e0 + (1/2 : ℝ) • e2 + (3/2 : ℝ) • e6 := by simp [x]
   have hsub5 : x 5 - x 1 = e0 + (1/8 : ℝ) • e2 + (1/16 : ℝ) • e6 := by simp [x]
   have h3a : oblX0 x 3 = 1/4 := by simp [oblX0, det24, vol3, hsub3, hx0, hx2, hx6, e0, e2, e6]
-  have h3b : oblX2 x 3 = 1 := by simp [oblX2, det24, vol3, hx0, hsub3, hx2, hx6, e0, e2, e6]; norm_num
+  have h3b : oblX2 x 3 = 1 := by norm_num [oblX2, det24, vol3, hx0, hsub3, hx2, hx6, e0, e2, e6]
   have h3c : oblX6 x 3 = 7/4 := by simp [oblX6, det24, vol3, hx0, hx2, hsub3, hx6, e0, e2, e6]
   have h4a : oblX0 x 4 = 1/4 := by simp [oblX0, det24, vol3, hsub4, hx0, hx2, hx6, e0, e2, e6]
-  have h4b : oblX2 x 4 = 1/2 := by simp [oblX2, det24, vol3, hx0, hsub4, hx2, hx6, e0, e2, e6]; norm_num
+  have h4b : oblX2 x 4 = 1/2 := by norm_num [oblX2, det24, vol3, hx0, hsub4, hx2, hx6, e0, e2, e6]
   have h4c : oblX6 x 4 = 3/2 := by simp [oblX6, det24, vol3, hx0, hx2, hsub4, hx6, e0, e2, e6]
   have h5a : oblX0 x 5 = 1 := by simp [oblX0, det24, vol3, hsub5, hx0, hx2, hx6, e0, e2, e6]
-  have h5b : oblX2 x 5 = 1/8 := by simp [oblX2, det24, vol3, hx0, hsub5, hx2, hx6, e0, e2, e6]; norm_num
+  have h5b : oblX2 x 5 = 1/8 := by norm_num [oblX2, det24, vol3, hx0, hsub5, hx2, hx6, e0, e2, e6]
   have h5c : oblX6 x 5 = 1/16 := by simp [oblX6, det24, vol3, hx0, hx2, hsub5, hx6, e0, e2, e6]
   have hdet24 : det24 x = 1/2 := by
     simp [det24, vol3, hx0, hx2, hx6, e0, e2, e6]
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_, hF F rfl, ?_, ?_, ?_, ?_, ?_⟩
   · simp [omega3, h3a, h3b, h3c]
-  · simp [omega4, h4a, h4b, h4c]; norm_num
+  · norm_num [omega4, h4a, h4b, h4c]
   · simp [omega5, h5a, h5b, h5c]
-  · simp [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]; norm_num
+  · norm_num [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]
   · simp [hx0, hx2, e0, e2, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [hx0, hx6, e0, e6, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [hx2, hx6, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
   · rw [h3b]
-  · rw [hw63]; simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · rw [hw63]; simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · rw [hw63]; simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · rw [hw63]; simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · rw [hw63]; norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
+  · rw [hw63]; norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
+  · rw [hw63]; norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
+  · rw [hw63]; norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
   · rw [Q2P, hdet24, hw63, hx46, hx52]
-    simp [Split.det3]; norm_num
+    norm_num [Split.det3]
 
 end Minimality.T24.Cell

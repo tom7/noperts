@@ -193,7 +193,7 @@ theorem frameE_xg : frameE xg 1 0 2 6 = 1 := by
   fin_cases i <;> fin_cases j <;> simp [frameE, xg]
 
 theorem hx3_xg : xg 3 - xg 0 = (140157 / 125000 : ℝ) • (xg 4 - xg 0) + (49560000 / 20343343 : ℝ) • (xg 5 - xg 0) := by
-  ext i; fin_cases i <;> simp [xg] <;> norm_num
+  ext i; fin_cases i <;> norm_num [xg]
 
 theorem hg_xg : gdet xg = 0 := by
   simp only [gdet, frameY, frameE_xg, inv_one, Matrix.one_mulVec, Matrix.det_fin_three]

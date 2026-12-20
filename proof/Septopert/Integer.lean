@@ -42,12 +42,12 @@ theorem simM_mem : simM ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
   rw [Matrix.mem_orthogonalGroup_iff']
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [simM, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
+    norm_num [simM, Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem simMap_intVertex (i : Fin 7) : simMap (toR3 (intVertexQ i)) = toR3 (vertexQ i) := by
   ext k
   fin_cases i <;> fin_cases k <;>
-    simp [simMap, simM, toR3, intVertexQ, vertexQ, Matrix.toEuclideanLin, dotProduct, Fin.sum_univ_three] <;> norm_num
+    norm_num [simMap, simM, toR3, intVertexQ, vertexQ, Matrix.toEuclideanLin, dotProduct, Fin.sum_univ_three]
 
 theorem intVerts_image_eq : intVerts.image simMap = verts := by
   unfold intVerts verts

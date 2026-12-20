@@ -703,7 +703,7 @@ theorem boxApplies_of_thin_fin {k : ℕ} (x : Fin k → ℝ³)
     linarith [(abs_le.1 this).2]
 
 theorem thinAlpha_seven : thinAlpha 7 = 1 / 39050880000 := by
-  simp only [thinAlpha, needleKappa, plateKappa]; norm_num
+  norm_num [thinAlpha, needleKappa, plateKappa]
 
 end Minimality
 

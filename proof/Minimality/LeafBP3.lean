@@ -365,22 +365,22 @@ theorem part3_proof : LeafB.Part3_JK := by
   have e1 := aff_ev (fun ε : ℝ => 1 - ε) (by fun_prop) (by simp)
   have e2 := aff_ev (fun ε : ℝ => yy ε) (by simp only [yy]; fun_prop) (by simpa [yy] using hL1)
   have e3' := aff_ev (fun ε : ℝ => (1 - ε) + yy ε - 1) (by simp only [yy]; fun_prop)
-    (by simp only [yy]; norm_num; linarith)
+    (by norm_num [yy]; linarith)
   have e4 := aff_ev (fun ε : ℝ => (1 - ε) * Gm x 0 0 + yy ε * Gm x 0 2 - Gm x 0 1)
-    (by simp only [yy]; fun_prop) (by simp only [yy]; norm_num; linarith)
+    (by simp only [yy]; fun_prop) (by norm_num [yy]; linarith)
   have e5 := aff_ev (fun ε : ℝ => -(Yf x 3 0 * ((1 - ε) * Gm x 0 0 + yy ε * Gm x 0 2 - Gm x 0 1) +
         Yf x 3 1 * ((1 - ε) * Gm x 0 1 + yy ε * Gm x 1 2 - Gm x 1 1) +
         (Yf x 3 2 - 1) * ((1 - ε) * Gm x 0 2 + yy ε * Gm x 2 2 - Gm x 1 2)))
     (by simp only [yy]; fun_prop) (by
       have h6 : (1 - 0) * Gm x 0 2 + Y0 * Gm x 2 2 - Gm x 1 2 = 0 := by linear_combination hY0m
-      simp only [yy]; norm_num at h6 ⊢
+      norm_num [yy] at h6 ⊢
       rw [h6]; linarith)
   have e6 := aff_ev (fun ε : ℝ => (1 - ε) * Yf x 3 2 - yy ε * Yf x 3 0)
-    (by simp only [yy]; fun_prop) (by simp only [yy]; norm_num; linarith)
+    (by simp only [yy]; fun_prop) (by norm_num [yy]; linarith)
   have e7 := aff_ev (fun ε : ℝ => 1 + (1 - ε) * omega3 x - yy ε)
-    (by simp only [yy]; fun_prop) (by simp only [yy]; norm_num; linarith)
+    (by simp only [yy]; fun_prop) (by norm_num [yy]; linarith)
   have e8 := aff_ev (fun ε : ℝ => (1 - ε) * (F.f 8 (x 0) - F.f 8 (x 1)) - (F.f 8 (x 2) - F.f 8 (x 1)) +
-        yy ε * (-F.f 8 (x 1))) (by simp only [yy]; fun_prop) (by simp only [yy]; norm_num; linarith)
+        yy ε * (-F.f 8 (x 1))) (by simp only [yy]; fun_prop) (by norm_num [yy]; linarith)
   have hev := e1.and (e2.and (e3'.and (e4.and (e5.and (e6.and (e7.and e8))))))
   obtain ⟨ε, ⟨hl0, hy0, hly, hz0, hz36', hyp', hy7', h8'⟩, hε⟩ := (hev.and self_mem_nhdsWithin).exists
   have hε0 : 0 < ε := hε

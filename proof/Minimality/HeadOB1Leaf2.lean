@@ -211,7 +211,7 @@ lemma facts_k02 : Facts Y_k02 (7 / 5) 2 where
   hY1 := rfl
   hY2 := rfl
   hY6 := rfl
-  hx3 := by ext i; fin_cases i <;> simp [Y_k02] <;> norm_num
+  hx3 := by ext i; fin_cases i <;> norm_num [Y_k02]
   hs := by norm_num
   ht := by norm_num
   hst := by norm_num
@@ -224,29 +224,29 @@ lemma facts_k02 : Facts Y_k02 (7 / 5) 2 where
   p50 := by simp [Y_k02]
   p51 := by simp [Y_k02]
   p52 := by simp [Y_k02]
-  a1 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  a2 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  a6 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
+  a1 := by norm_num [Y_k02, Matrix.det_fin_three]
+  a2 := by norm_num [Y_k02, Matrix.det_fin_three]
+  a6 := by norm_num [Y_k02, Matrix.det_fin_three]
   b1 := by simp [Y_k02, Matrix.det_fin_three]
-  b2 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  b3 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  b5 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
+  b2 := by norm_num [Y_k02, Matrix.det_fin_three]
+  b3 := by norm_num [Y_k02, Matrix.det_fin_three]
+  b5 := by norm_num [Y_k02, Matrix.det_fin_three]
   c1 := by simp [Y_k02, Matrix.det_fin_three]
-  c3 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  c4 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  c6 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  d0 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
+  c3 := by norm_num [Y_k02, Matrix.det_fin_three]
+  c4 := by norm_num [Y_k02, Matrix.det_fin_three]
+  c6 := by norm_num [Y_k02, Matrix.det_fin_three]
+  d0 := by norm_num [Y_k02, Matrix.det_fin_three]
   d1 := by simp [Y_k02, Matrix.det_fin_three]
-  d4 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  d5 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  e0 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  e1 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  e2 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  e5 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  f0 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  f1 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  f4 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
-  f6 := by simp [Y_k02, Matrix.det_fin_three]; norm_num
+  d4 := by norm_num [Y_k02, Matrix.det_fin_three]
+  d5 := by norm_num [Y_k02, Matrix.det_fin_three]
+  e0 := by norm_num [Y_k02, Matrix.det_fin_three]
+  e1 := by norm_num [Y_k02, Matrix.det_fin_three]
+  e2 := by norm_num [Y_k02, Matrix.det_fin_three]
+  e5 := by norm_num [Y_k02, Matrix.det_fin_three]
+  f0 := by norm_num [Y_k02, Matrix.det_fin_three]
+  f1 := by norm_num [Y_k02, Matrix.det_fin_three]
+  f4 := by norm_num [Y_k02, Matrix.det_fin_three]
+  f6 := by norm_num [Y_k02, Matrix.det_fin_three]
 
 /-- Exact satisfiability check for `head_ob1_rupert_K02` at `Y_k02` with `G02 = 1 > 0`. -/
 example :
@@ -266,7 +266,7 @@ example :
        Y_k02 4 2 * dg Y_k02 < Y_k02 3 2 * (-dB2 Y_k02) ∧
        Y_k02 5 2 * dg Y_k02 < Y_k02 3 2 * ((-dB2 Y_k02) - (-dB5 Y_k02)) ∧
        0 < Y_k02 4 2 * dE0 Y_k02 + Y_k02 4 1 * (Y_k02 3 2 - Y_k02 4 2)) := by
-    simp [Y_k02, dA2, dA6, dH0, dH4, dH5, dg, dB2, dB5, dE0, Matrix.det_fin_three]; norm_num
+    norm_num [Y_k02, dA2, dA6, dH0, dH4, dH5, dg, dB2, dB5, dE0, Matrix.det_fin_three]
   have h2 :
       (0 < DelG Y_k02 ∧ 0 < WDG Y_k02 ∧
        Minimality.TailFlipFacet.dD Y_k02 4 ≤ Minimality.TailFlipFacet.dD Y_k02 0 ∧

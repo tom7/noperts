@@ -406,11 +406,11 @@ private noncomputable def ex236_F : S0xFac 9 s0x_S24 ex236_x where
   zero t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex236_N, ex236_x, PiLp.inner_apply, Fin.sum_univ_three, PiLp.norm_sq_eq_of_L2]; try norm_num)
+      (norm_num [ex236_N, ex236_x, PiLp.inner_apply, Fin.sum_univ_three, PiLp.norm_sq_eq_of_L2])
   neg t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex236_N, ex236_x, PiLp.inner_apply, Fin.sum_univ_three, PiLp.norm_sq_eq_of_L2]; try norm_num)
+      (norm_num [ex236_N, ex236_x, PiLp.inner_apply, Fin.sum_univ_three, PiLp.norm_sq_eq_of_L2])
 
 /-- Rational witness on the `236` fibre: `CbarIn x`, `OB1 x`, `S0xFac 9 s0x_S24 x`,
 and deformed `fibre236 x (6/5)` preserving `CbarIn`, `OB1`, `S0xFac`, `h236`, and `236`-arc vanishing. -/
@@ -425,35 +425,35 @@ example :
   have hdet : det24 ex236_x = 1 := by
     simp [det24, vol3, det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]
   have ha3 : oblX0 ex236_x 3 = 1 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX0, vol3, hdet]; norm_num [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb3 : oblX2 ex236_x 3 = 9/10 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX2, vol3, hdet]; norm_num [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc3 : oblX6 ex236_x 3 = 9/10 := by
-    rw [oblX6, vol3, hdet]; simp [ex236_x]; try norm_num
+    rw [oblX6, vol3, hdet]; norm_num [ex236_x]
   have ha4 : oblX0 ex236_x 4 = 1 := by
-    rw [oblX0, vol3, hdet]; simp [ex236_x]; try norm_num
+    rw [oblX0, vol3, hdet]; norm_num [ex236_x]
   have hb4 : oblX2 ex236_x 4 = 1/10 := by
-    rw [oblX2, vol3, hdet]; simp [ex236_x]; try norm_num
+    rw [oblX2, vol3, hdet]; norm_num [ex236_x]
   have hc4 : oblX6 ex236_x 4 = 1 := by
-    rw [oblX6, vol3, hdet]; simp [ex236_x]; try norm_num
+    rw [oblX6, vol3, hdet]; norm_num [ex236_x]
   have ha5 : oblX0 ex236_x 5 = 1 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX0, vol3, hdet]; norm_num [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb5 : oblX2 ex236_x 5 = 1 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
+    rw [oblX2, vol3, hdet]; norm_num [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc5 : oblX6 ex236_x 5 = 1/10 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num
-  have hw3 : omega3 ex236_x = 4/5 := by simp [omega3, ha3, hb3, hc3]; norm_num
-  have hw4 : omega4 ex236_x = 10 := by simp [omega4, ha4, hb4, hc4]; try norm_num
-  have hw5 : omega5 ex236_x = 10 := by simp [omega5, ha5, hb5, hc5]; try norm_num
+    rw [oblX6, vol3, hdet]; norm_num [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]
+  have hw3 : omega3 ex236_x = 4/5 := by norm_num [omega3, ha3, hb3, hc3]
+  have hw4 : omega4 ex236_x = 10 := by norm_num [omega4, ha4, hb4, hc4]
+  have hw5 : omega5 ex236_x = 10 := by norm_num [omega5, ha5, hb5, hc5]
   have hC : CbarIn ex236_x := by
     refine ⟨?_, ?_, ?_, ?_⟩
     · rw [hw3]; norm_num
     · rw [hw4]; norm_num
     · rw [hw5]; norm_num
-    · simp [Delta24, hw3, hw4, hw5]; norm_num
+    · norm_num [Delta24, hw3, hw4, hw5]
   have hOB1 : H24K.SAT.OB1 ex236_x := by
     refine ⟨?_, ?_, ?_⟩ <;>
-      (simp [ex236_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [ex236_x, PiLp.inner_apply, Fin.sum_univ_three])
   have hC' : CbarIn (fibre236 ex236_x (6/5)) :=
     (fibre236_omega_CbarIn T.det_ne (by norm_num)).2.2.2.2.mpr hC
   have hs0 : 0 ≤ sOfT ex236_x (6/5) := by

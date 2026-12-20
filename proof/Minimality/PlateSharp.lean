@@ -204,7 +204,7 @@ theorem plateSharp_example :
     rw [show (10:ℝ) ^ 2 + 0 ^ 2 + 0 ^ 2 = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   have hlo : lineOffset !₂[0, 0, 0] !₂[10, 0, 0] !₂[5, 5, 0] = !₂[0, 5, 0] := by
     ext i
-    fin_cases i <;> simp [lineOffset, inner, Fin.sum_univ_three, hq] <;> norm_num
+    fin_cases i <;> norm_num [lineOffset, inner, Fin.sum_univ_three, hq]
   have hlo5 : ‖lineOffset !₂[0, 0, 0] !₂[10, 0, 0] !₂[5, 5, 0]‖ = 5 := by
     rw [hlo, norm3_eq]
     rw [show (0:ℝ) ^ 2 + 5 ^ 2 + 0 ^ 2 = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
@@ -214,7 +214,7 @@ theorem plateSharp_example :
     (by simp) ?_ 5 (by norm_num) hlo5.ge ?_
   · intro v hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
-    rcases hv with rfl | rfl | rfl | rfl <;> simp [inner, Fin.sum_univ_three] <;> norm_num
+    rcases hv with rfl | rfl | rfl | rfl <;> norm_num [inner, Fin.sum_univ_three]
   · intro x hx y hy
     rw [hq]
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
@@ -238,7 +238,7 @@ theorem plateU_example :
     rw [show (10:ℝ) ^ 2 + 0 ^ 2 + 0 ^ 2 = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   have hlo : lineOffset !₂[0, 0, 0] !₂[10, 0, 0] !₂[5, 5, 0] = !₂[0, 5, 0] := by
     ext i
-    fin_cases i <;> simp [lineOffset, inner, Fin.sum_univ_three, hq] <;> norm_num
+    fin_cases i <;> norm_num [lineOffset, inner, Fin.sum_univ_three, hq]
   have hlo5 : ‖lineOffset !₂[0, 0, 0] !₂[10, 0, 0] !₂[5, 5, 0]‖ = 5 := by
     rw [hlo, norm3_eq]
     rw [show (0:ℝ) ^ 2 + 5 ^ 2 + 0 ^ 2 = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
@@ -247,7 +247,7 @@ theorem plateU_example :
     (by simp) (by simp) ?_ !₂[5, 5, 0] (by simp) 5 (by norm_num) hlo5.ge (by norm_num)
   · intro v hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
-    rcases hv with rfl | rfl | rfl | rfl <;> simp [inner, Fin.sum_univ_three] <;> norm_num
+    rcases hv with rfl | rfl | rfl | rfl <;> norm_num [inner, Fin.sum_univ_three]
   · intro x hx y hy
     rw [hq]
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy

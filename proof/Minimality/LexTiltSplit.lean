@@ -301,27 +301,27 @@ theorem example_weak_tilt_edgePlane : Gen.EdgePlaneAny weakX5 := by
     rw [hca] at hs2
     have hs : s = 1 ∨ s = 2 := by omega
     rcases hs with rfl | rfl <;>
-      · simp [weakLab5, weakX5, w₀, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]; norm_num
+      · norm_num [weakLab5, weakX5, w₀, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]
   · intro s hs1 hs2
     have hca : ((1 : ZMod 5) - 4).val = 2 := by decide
     rw [hca] at hs1
     have hs : s = 3 ∨ s = 4 := by omega
     rcases hs with rfl | rfl <;>
-      · simp [weakLab5, weakX5, w₀, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]; norm_num
+      · norm_num [weakLab5, weakX5, w₀, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]
   · intro s hs1 hs2 h0
     have hca : ((1 : ZMod 5) - 4).val = 2 := by decide
     rw [hca] at hs2
     have hs : s = 1 ∨ s = 2 := by omega
     rcases hs with rfl | rfl
     · simp [weakLab5, weakX5, w₀, inner3, Matrix.cons_val_zero, Matrix.cons_val_one] at h0; norm_num at h0
-    · simp [weakLab5, weakX5, v, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]; norm_num
+    · norm_num [weakLab5, weakX5, v, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]
   · intro s hs1 hs2 h0
     have hca : ((1 : ZMod 5) - 4).val = 2 := by decide
     rw [hca] at hs1
     have hs : s = 3 ∨ s = 4 := by omega
     rcases hs with rfl | rfl <;>
       · simp [weakLab5, weakX5, w₀, inner3, Matrix.cons_val_zero, Matrix.cons_val_one] at h0; norm_num at h0
-  · simp [weakLab5, weakX5, w₀, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]; norm_num
+  · norm_num [weakLab5, weakX5, w₀, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]
   · simp [levelPoint, weakLab5, weakX5, w₀, inner3, Matrix.cons_val_zero, Matrix.cons_val_one]
     norm_num
 

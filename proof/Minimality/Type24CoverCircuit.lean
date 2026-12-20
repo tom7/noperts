@@ -479,7 +479,7 @@ theorem wit_two_row {G : Fin 3 → Fin 3 → ℝ} (hG : OB1Cone G) (hne : G ≠ 
   · intro a b; fin_cases a <;> fin_cases b <;> rfl
   · simp [symCoords, witC]
   · simp [symCoords, witC]
-  · simp [symCoords, witM]; norm_num
+  · norm_num [symCoords, witM]
   · simp [symCoords, witM]
   · simp [symCoords, witC, witM]
     norm_num
@@ -487,12 +487,12 @@ theorem wit_two_row {G : Fin 3 → Fin 3 → ℝ} (hG : OB1Cone G) (hne : G ≠ 
     fin_cases i
     · simp [symCoords, witC, witM]
     · simp [symCoords, witC, witM]
-    · simp [symCoords, witC, witM]; norm_num
+    · norm_num [symCoords, witC, witM]
   · intro i
     fin_cases i
     · simp [symCoords, witC, witM]
-    · simp [symCoords, witC, witM]; norm_num
-    · simp [symCoords, witC, witM]; norm_num
+    · norm_num [symCoords, witC, witM]
+    · norm_num [symCoords, witC, witM]
 
 /-- Non-vacuity: the identity matrix lies in `OB1Cone \ {0}`. -/
 theorem wit_id_nonvacuous :

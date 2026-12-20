@@ -179,7 +179,7 @@ theorem gam_le_of_t {a b c d e f s t : ℝ} (ha2 : 0 < a2f a b c d e f)
 /-! ## Non-vacuity: a point with `tie = 0`, `tau > 0`, `s > 1` (exact, not a full hole point) -/
 example : tieF 1 1 1 1 5 1 2 1 = 0 ∧ 0 < tauF 1 1 1 1 5 1 2 1 ∧ 0 < Xf 1 1 1 1 5 1 ∧
     0 < Pf 1 1 1 1 5 1 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [tieF, tauF, Xf, Pf] <;> norm_num
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [tieF, tauF, Xf, Pf]
 
 
 /-! ## (2b) Facts-level versions -/

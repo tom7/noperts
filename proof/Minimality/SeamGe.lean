@@ -1119,18 +1119,18 @@ noncomputable def Fs : S0xFac 9 s0x_S24 xs where
   hN t y z := by rw [inner_sub_right]; ring
   zero t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [SeamInst.inner3, Ns, xs, cs] <;> norm_num)
+      (norm_num [SeamInst.inner3, Ns, xs, cs])
   neg t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [SeamInst.inner3, Ns, xs, cs] <;> norm_num)
+      (norm_num [SeamInst.inner3, Ns, xs, cs])
 
 theorem sat_A : IsRupert (Finset.univ.image xs) := by
-  apply isRupert_seamGeA Fs <;> simp only [Fs, Ns, xs, cs, SeamInst.inner3, det3_expand, PiLp.sub_apply] <;> norm_num
+  apply isRupert_seamGeA Fs <;> norm_num [Fs, Ns, xs, cs, SeamInst.inner3, det3_expand, PiLp.sub_apply]
 
 theorem sat_E1 : IsRupert (Finset.univ.image xs) := by
-  apply isRupert_seamGeE1x Fs <;> simp only [Fs, Ns, xs, cs, SeamInst.inner3, det3_expand, PiLp.sub_apply] <;> norm_num
+  apply isRupert_seamGeE1x Fs <;> norm_num [Fs, Ns, xs, cs, SeamInst.inner3, det3_expand, PiLp.sub_apply]
 
 theorem sat_E0a : IsRupert (Finset.univ.image xs) := by
-  apply isRupert_seamGeE0a Fs <;> simp only [Fs, Ns, xs, cs, SeamInst.inner3, det3_expand, PiLp.sub_apply] <;> norm_num
+  apply isRupert_seamGeE0a Fs <;> norm_num [Fs, Ns, xs, cs, SeamInst.inner3, det3_expand, PiLp.sub_apply]
 
 end Minimality.SeamGe

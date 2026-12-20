@@ -202,11 +202,11 @@ theorem hyp_s : Hyp330 xsk Fsk.N := by
 
 /-- The tie: `z2 = z6` exactly at `u = x3 - x5`. -/
 theorem tie_t : ⟪xtk 6 - xtk 2, xtk 3 - xtk 5⟫ = 0 := by
-  simp only [xtk, Minimality.EdgeTieBridge.SeamInst.inner3, PiLp.sub_apply]; norm_num
+  norm_num [xtk, Minimality.EdgeTieBridge.SeamInst.inner3, PiLp.sub_apply]
 
 /-- Strict: `z6 < z2`. -/
 theorem lt_s : ⟪xsk 6 - xsk 2, xsk 3 - xsk 5⟫ < 0 := by
-  simp only [xsk, Minimality.EdgeTieBridge.SeamInst.inner3, PiLp.sub_apply]; norm_num
+  norm_num [xsk, Minimality.EdgeTieBridge.SeamInst.inner3, PiLp.sub_apply]
 
 theorem rupert_t : IsRupert (Finset.univ.image xtk) := rupert_of_hyp Ftk hyp_t
 theorem rupert_s : IsRupert (Finset.univ.image xsk) := rupert_of_hyp Fsk hyp_s

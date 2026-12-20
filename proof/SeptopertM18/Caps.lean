@@ -185,14 +185,14 @@ theorem capHolds_of_cert (c : CapCert) (hc : certOk c = true) : CapHolds := by
     (by
       intro i
       rw [wsq, hrange i, hmu, hfv]
-      fin_cases i <;> simp [isoWt, rdot, capMu0] <;> norm_num)
+      fin_cases i <;> norm_num [isoWt, rdot, capMu0])
     (by rw [hmu]; norm_num [capMu0])
     solid (solid_eq_hull c.verts hV)
   rw [wsq] at hclaim
   have hd0 : dualVec c.st 0 = ![0, 2, 0] := by
     funext k
     simp only [dualVec, hfv, hx, kv_capX]
-    fin_cases k <;> simp [rdot] ; norm_num
+    fin_cases k <;> norm_num [rdot]
   have hd1 : dualVec c.st 1 = ![1, 0, 1] := by
     funext k
     simp only [dualVec, hfv, hx, kv_capX]

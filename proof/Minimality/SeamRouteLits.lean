@@ -376,7 +376,7 @@ theorem frameE_xe : frameE xe 1 0 2 6 = 1 := by
   fin_cases i <;> fin_cases j <;> simp [frameE, xe, Matrix.one_apply]
 
 theorem hx3_xe : xe 3 - xe 0 = (26 / 25 : ℝ) • (xe 4 - xe 0) + (56 / 25 : ℝ) • (xe 5 - xe 0) := by
-  ext i; fin_cases i <;> simp [xe] <;> norm_num
+  ext i; fin_cases i <;> norm_num [xe]
 
 theorem K1_xe : K1 xe < 0 := by
   simp only [K1, frameY, frameE_xe, inv_one, Matrix.one_mulVec]

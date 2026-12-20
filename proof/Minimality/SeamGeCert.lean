@@ -440,7 +440,7 @@ noncomputable def xs0 : Fin 7 → ℝ³ :=
 theorem sat_facts_A : 0 < ⟪xs0 0 - xs0 5, uA xs0⟫ ∧ 0 < ⟪xs0 4 - xs0 0, uA xs0⟫ ∧
     0 < ⟪xs0 6 - xs0 4, uA xs0⟫ ∧ 0 < ⟪xs0 5 - xs0 2, uB xs0⟫ := by
   have C : Coord xs0 (1/2) (1/2) (1/2) 2 := by
-    refine ⟨?_, ?_⟩ <;> ext i <;> fin_cases i <;> simp [xs0] <;> norm_num
+    refine ⟨?_, ?_⟩ <;> ext i <;> fin_cases i <;> norm_num [xs0]
   have b : Base (1/2) (1/2) (1/2) 2 := ⟨by norm_num, by norm_num, by norm_num, by norm_num,
     by norm_num, by norm_num⟩
   have ne : ∀ i j : Fin 7, (i = 0 ∧ j = 5 ∨ i = 0 ∧ j = 4 ∨ i = 3 ∧ j = 5) → xs0 i ≠ xs0 j := by
@@ -450,13 +450,13 @@ theorem sat_facts_A : 0 < ⟪xs0 0 - xs0 5, uA xs0⟫ ∧ 0 < ⟪xs0 4 - xs0 0, 
       (try norm_num [xs0] at this) <;> (try norm_num [xs0] at h2)
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply factA05 C b (ne 0 5 (by simp)) <;>
-      simp only [xs0, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val] <;> norm_num
+      norm_num [xs0, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val]
   · apply factA40 C b (ne 0 4 (by simp)) <;>
-      simp only [xs0, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val] <;> norm_num
+      norm_num [xs0, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val]
   · apply factA64 C b <;>
-      simp only [xs0, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val] <;> norm_num
+      norm_num [xs0, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val]
   · apply factB52 C b (ne 3 5 (by simp)) <;>
-      simp only [xs0, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val] <;> norm_num
+      norm_num [xs0, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val]
 
 noncomputable def xs1 : Fin 7 → ℝ³ :=
   ![!₂[0, 0, 0], !₂[5, 7, 3], !₂[-1/2, -1/4, 2], !₂[1/2, -1/4, 2], !₂[1, -1/2, 0], !₂[0, 0, 1],
@@ -465,16 +465,16 @@ noncomputable def xs1 : Fin 7 → ℝ³ :=
 /-- `B = 1`, `A = s = 1/2`, `t = 2`, identity Gram; the E-fact hypotheses (`n3`, `n4`, `h30`, `ha56`). -/
 theorem sat_facts_E : 0 < ⟪xs1 2 - xs1 3, uE xs1⟫ ∧ 0 < ⟪xs1 6 - xs1 4, uE xs1⟫ := by
   have C : Coord xs1 1 (1/2) (1/2) 2 := by
-    refine ⟨?_, ?_⟩ <;> ext i <;> fin_cases i <;> simp [xs1] <;> norm_num
+    refine ⟨?_, ?_⟩ <;> ext i <;> fin_cases i <;> norm_num [xs1]
   have b : Base 1 (1/2) (1/2) 2 := ⟨by norm_num, by norm_num, by norm_num, by norm_num,
     by norm_num, by norm_num⟩
   have h04 : xs1 0 ≠ xs1 4 := by
     intro h; have := congrArg (fun v : ℝ³ => v 0) h; simp [xs1] at this
   refine ⟨?_, ?_⟩
   · apply factE23 C b h04 <;>
-      simp only [xs1, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val] <;> norm_num
+      norm_num [xs1, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val]
   · apply factE64 C b (by norm_num) h04 <;>
-      simp only [xs1, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val] <;> norm_num
+      norm_num [xs1, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val]
 
 end Minimality.SeamGeCert
 

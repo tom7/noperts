@@ -243,7 +243,7 @@ lemma facts_ex : Facts Yex 1 2 := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
   | (funext i; fin_cases i <;> simp [Yex] <;> (try norm_num))
-  | (simp [Yex, Matrix.det_fin_three]; try norm_num)
+  | (norm_num [Yex, Matrix.det_fin_three])
 
 lemma hyps_ex : 1 < (2:ℝ) ∧ 0 < 2 * dA2 Yex + dg Yex ∧ 1 < Yex 4 0 ∧
     0 < Yex 3 0 * Yex 4 2 + Yex 3 2 * (1 - Yex 4 0) ∧ Yex 4 1 ≤ Yex 3 1 := by

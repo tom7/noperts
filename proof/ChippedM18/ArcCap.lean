@@ -45,7 +45,7 @@ theorem arcCertOk_of_par (c : ArcCap.Cert) (h : arcCertOkPar c = true) : arcCert
 theorem kval_q (v : KCap.KVec ℚ) (i : Fin 3) : KCap.PVec.kval v i = (v i : ℝ) := rfl
 
 theorem apexFrame_ok : FrameOk apexFrame := by
-  constructor <;> simp [apexFrame, rdot, kval_q] <;> norm_num
+  constructor <;> norm_num [apexFrame, rdot, kval_q]
 
 theorem hull_arcVerts : hull arcVerts = solid := by
   unfold hull solid poly Polyhedron.hull

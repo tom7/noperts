@@ -498,25 +498,25 @@ lemma facts_ex3 : Facts Yex3 2 (1/2) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
   | (funext i; fin_cases i <;> simp [Yex3] <;> (try norm_num))
-  | (simp [Yex3, Matrix.det_fin_three]; try norm_num)
+  | (norm_num [Yex3, Matrix.det_fin_three])
 
 lemma facts_ex4 : Facts Yex4 1 (3/2) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
   | (funext i; fin_cases i <;> simp [Yex4] <;> (try norm_num))
-  | (simp [Yex4, Matrix.det_fin_three]; try norm_num)
+  | (norm_num [Yex4, Matrix.det_fin_three])
 
 lemma lits_ex3 : (1/2 : ℝ) < 1 ∧ dg Yex3 < 0 ∧ dF Yex3 6 < dF Yex3 4 ∧
     0 < (-dBk Yex3 2) * dF Yex3 1 - A4 Yex3 * dF Yex3 6 ∧
     0 < dA6 Yex3 * (dF Yex3 0 - dF Yex3 1) - Yex3 4 1 * dF Yex3 0 := by
   refine ⟨by norm_num, ?_, ?_, ?_, ?_⟩ <;>
-  simp [Yex3, dg, dF, dBk, A4, dA6, Matrix.det_fin_three] <;> norm_num
+  norm_num [Yex3, dg, dF, dBk, A4, dA6, Matrix.det_fin_three]
 
 lemma lits_ex4 : 1 < (3/2 : ℝ) ∧ dg Yex4 < 0 ∧ dF Yex4 4 < dF Yex4 6 ∧
     dA6 Yex4 < -dBk Yex4 2 ∧
     0 < dF Yex4 6 * (e0d Yex4 - Yex4 4 1) - e0d Yex4 * dF Yex4 1 ∧
     0 < dA6 Yex4 * (dF Yex4 1 - dF Yex4 0) + Yex4 4 1 * dF Yex4 0 := by
   refine ⟨by norm_num, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp [Yex4, dg, dF, dBk, A4, dA6, e0d, Matrix.det_fin_three] <;> norm_num
+  norm_num [Yex4, dg, dF, dBk, A4, dA6, e0d, Matrix.det_fin_three]
 
 end Minimality.TailRowsEG

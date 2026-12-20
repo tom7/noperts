@@ -152,10 +152,10 @@ theorem ex_capLexView :
   refine ⟨fun t ht => ?_, fun t ht => ?_, fun j => ?_⟩
   · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
     rcases ht with rfl | rfl | rfl | rfl | rfl <;>
-      simp only [capFac_F0, LexPos3, NN] <;> norm_num
+      norm_num [capFac_F0, LexPos3, NN]
   · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
     rcases ht with rfl | rfl | rfl | rfl <;>
-      simp only [capFac_F0, LexPos3, NN] <;> norm_num
+      norm_num [capFac_F0, LexPos3, NN]
   · rcases zc4 j with rfl | rfl | rfl | rfl <;>
       simp only [rForm, capView, x0, Yd, cV, PiLp.inner_apply, Fin.sum_univ_three] <;>
       norm_num [show (0 : ZMod 4) - 2 = 2 from rfl, show (1 : ZMod 4) - 2 = 3 from rfl,

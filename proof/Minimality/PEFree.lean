@@ -580,7 +580,7 @@ theorem parallelEdge_hyps_sat :
     · exact absurd v5.symm (hm 5)
     · refine ⟨xEx 0, mem_image_of_mem _ (mem_univ _), xEx 1, mem_image_of_mem _ (mem_univ _),
         xEx 3, mem_image_of_mem _ (mem_univ _), ?_⟩
-      simp [xEx, wEx, Split.det3]; norm_num
+      norm_num [xEx, wEx, Split.det3]
   · rw [v0, v1, v3, v4]; ext i; fin_cases i <;> norm_num [xEx, wEx]
   all_goals simp only [v0, v1, v2, v3, v4, v5]; simp [xEx, wEx, inner3]
 

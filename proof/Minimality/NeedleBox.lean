@@ -320,7 +320,7 @@ theorem needleGap_example :
     (hullComb_of_mem (by simp)) (hullComb_of_mem (by simp)) (hullComb_of_mem (by simp))
     5 5 (by norm_num) ?_ ?_ (Or.inl ?_) ?_
   all_goals try (simp [inner, Fin.sum_univ_three]; done)
-  all_goals try (simp [inner, Fin.sum_univ_three]; norm_num; done)
+  all_goals try (norm_num [inner, Fin.sum_univ_three]; done)
   · intro v hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl <;>

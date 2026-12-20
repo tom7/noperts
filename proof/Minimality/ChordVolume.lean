@@ -306,10 +306,10 @@ theorem chord_volume_satisfiability_and_z4z0_counterexample :
   intro Y
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · ext k; fin_cases k <;>
-      simp [Y, Matrix.cons_val_zero, Matrix.cons_val_one]; norm_num
-  · simp [vol, Y, Farkas3D.det3_eq]; norm_num
-  · simp [vol, Y, Farkas3D.det3_eq]; norm_num
-  · simp [vol, Y, Farkas3D.det3_eq]; norm_num
+      norm_num [Y, Matrix.cons_val_zero, Matrix.cons_val_one]
+  · norm_num [vol, Y, Farkas3D.det3_eq]
+  · norm_num [vol, Y, Farkas3D.det3_eq]
+  · norm_num [vol, Y, Farkas3D.det3_eq]
   · simp [vol, Y, Farkas3D.det3_eq]
   · simp [vol, Y, Farkas3D.det3_eq]
   · simp [vol, Y, Farkas3D.det3_eq]

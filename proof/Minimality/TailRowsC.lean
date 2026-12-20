@@ -636,22 +636,22 @@ lemma facts_T1 : Facts YT1 (326199/1000000) (1284641/1000000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
   | (funext i; fin_cases i <;> simp [YT1] <;> (try norm_num))
-  | (simp [YT1, Matrix.det_fin_three]; try norm_num)
+  | (norm_num [YT1, Matrix.det_fin_three])
 
 lemma facts_T2 : Facts YT2 (302361/500000) (705161/250000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
   | (funext i; fin_cases i <;> simp [YT2] <;> (try norm_num))
-  | (simp [YT2, Matrix.det_fin_three]; try norm_num)
+  | (norm_num [YT2, Matrix.det_fin_three])
 
 lemma facts_Seam : Facts YSeam (4941/40000) (520676500000/344291592887) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
   | (funext i; fin_cases i <;> simp [YSeam] <;> (try norm_num))
-  | (simp [YSeam, Matrix.det_fin_three]; try norm_num)
+  | (norm_num [YSeam, Matrix.det_fin_three])
 
 lemma g_Seam : (Matrix.of ![YSeam 4 - YSeam 0, YSeam 6 - YSeam 0, YSeam 3 - YSeam 2]).det = 0 := by
-  simp [YSeam, Matrix.det_fin_three]; norm_num
+  norm_num [YSeam, Matrix.det_fin_three]
 
 def lits3a (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
   0 < Lam2_244 Y ∧ 0 < Y 3 1 + Y 3 2 - 1 ∧ Y 3 2 < 1 ∧
@@ -695,19 +695,19 @@ lemma ex_T1 : Facts YT1 (326199/1000000) (1284641/1000000) ∧ lits3a YT1 ∧
   refine ⟨facts_T1, ?_, ?_⟩
   · unfold lits3a
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-      simp [YT1, Lam2_244, aD, dD, Matrix.det_fin_three] <;> norm_num
+      norm_num [YT1, Lam2_244, aD, dD, Matrix.det_fin_three]
   · unfold lits5B
     refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-      first | (norm_num; done) | (simp [YT1, aD, dF, Matrix.det_fin_three] <;> norm_num)
+      first | (norm_num; done) | (norm_num [YT1, aD, dF, Matrix.det_fin_three])
 
 lemma ex_T2 : Facts YT2 (302361/500000) (705161/250000) ∧ lits3a YT2 ∧ lits5A YT2 := by
   refine ⟨facts_T2, ?_, ?_⟩
   · unfold lits3a
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-      simp [YT2, Lam2_244, aD, dD, Matrix.det_fin_three] <;> norm_num
+      norm_num [YT2, Lam2_244, aD, dD, Matrix.det_fin_three]
   · unfold lits5A
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-      simp [YT2, dD, eD, Matrix.det_fin_three] <;> norm_num
+      norm_num [YT2, dD, eD, Matrix.det_fin_three]
 
 lemma ex_Seam : Facts YSeam (4941/40000) (520676500000/344291592887) ∧
     (Matrix.of ![YSeam 4 - YSeam 0, YSeam 6 - YSeam 0, YSeam 3 - YSeam 2]).det = 0 ∧
@@ -715,16 +715,16 @@ lemma ex_Seam : Facts YSeam (4941/40000) (520676500000/344291592887) ∧
   refine ⟨facts_Seam, g_Seam, ?_, ?_, ?_, ?_, ?_⟩
   · unfold lits3a
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-      simp [YSeam, Lam2_244, aD, dD, Matrix.det_fin_three] <;> norm_num
+      norm_num [YSeam, Lam2_244, aD, dD, Matrix.det_fin_three]
   · unfold lits3b
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-      simp [YSeam, Lam2_244, aD, dD, Matrix.det_fin_three] <;> norm_num
+      norm_num [YSeam, Lam2_244, aD, dD, Matrix.det_fin_three]
   · unfold lits6
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-      first | (norm_num; done) | (simp [YSeam, aD, dF, Matrix.det_fin_three] <;> norm_num)
+      first | (norm_num; done) | (norm_num [YSeam, aD, dF, Matrix.det_fin_three])
   · unfold lits6x
-    refine ⟨?_, ?_⟩ <;> simp [YSeam] <;> norm_num
+    refine ⟨?_, ?_⟩ <;> norm_num [YSeam]
   · unfold lits6y
-    refine ⟨?_, ?_⟩ <;> simp [YSeam] <;> norm_num
+    refine ⟨?_, ?_⟩ <;> norm_num [YSeam]
 
 end Minimality.TailRowsC

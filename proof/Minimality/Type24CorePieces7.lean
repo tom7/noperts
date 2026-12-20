@@ -757,7 +757,7 @@ example :
   have hx4 : x 4 - x 1 = (3/4 : ℝ) • e0 + (1/10 : ℝ) • e2 + (1/2 : ℝ) • e6 := by simp [x]
   have hx5 : x 5 - x 1 = (3/4 : ℝ) • e0 + (1/2 : ℝ) • e2 + (1/10 : ℝ) • e6 := by simp [x]
   have hdet : det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) = 8 := by
-    rw [hx0, hx2, hx6]; simp [det3_expand, e0, e2, e6]; norm_num
+    rw [hx0, hx2, hx6]; norm_num [det3_expand, e0, e2, e6]
   have hlin : ∀ v : Fin 7, ∀ a b c : ℝ, x v - x 1 = a • e0 + b • e2 + c • e6 →
       oblX0 x v = a ∧ oblX2 x v = b ∧ oblX6 x v = c := by
     intro v a b c hu
@@ -774,7 +774,7 @@ example :
   · unfold t0_nB; rw [h4.1, h4.2.2, h5.1, h5.2.2]; norm_num
   · unfold t0_nC; rw [h4.1, h4.2.1, h5.1, h5.2.1]; norm_num
   · have hw : (1/2 : ℝ) • (x 2 - x 1) + (1/2 : ℝ) • (x 6 - x 1) = !₂[0, 1, 2] := by
-      rw [hx2, hx6]; ext i; fin_cases i <;> (simp [e2, e6]; try norm_num)
+      rw [hx2, hx6]; ext i; fin_cases i <;> (norm_num [e2, e6])
     rw [hw]
     have hz0 : ⟪x 0, !₂[0, 1, 2]⟫ = 0 := by
       simp [x, Fin.sum_univ_three, e0, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
@@ -782,7 +782,7 @@ example :
       simp [x, Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct,
         dotProduct]; norm_num
     have hz6 : ⟪x 6, !₂[0, 1, 2]⟫ = 8 := by
-      simp [x, Fin.sum_univ_three, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
+      norm_num [x, Fin.sum_univ_three, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
     have hz2 : ⟪x 2, !₂[0, 1, 2]⟫ = 2 := by
       simp [x, Fin.sum_univ_three, e2, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
     have hz5 : ⟪x 5, !₂[0, 1, 2]⟫ = 9/5 := by

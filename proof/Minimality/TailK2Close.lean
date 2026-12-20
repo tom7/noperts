@@ -457,6 +457,6 @@ theorem lit_YT1 :
     1 < TailRowsC.YT1 3 1 ∧ TailRowsC.YT1 4 1 < TailRowsC.YT1 3 1 ∧
     TailRowsC.YT1 3 0 + TailRowsC.YT1 3 2 < TailRowsC.YT1 4 0 + TailRowsC.YT1 4 2 ∧
     0 < TailRowsC.YT1 4 0 + TailRowsC.YT1 4 2 - 1 ∧ TailRowsC.YT1 3 2 < 1 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [TailRowsC.YT1, Matrix.vecHead, Matrix.vecTail] <;> norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [TailRowsC.YT1, Matrix.vecHead, Matrix.vecTail]
 
 end Minimality.TailK2Close

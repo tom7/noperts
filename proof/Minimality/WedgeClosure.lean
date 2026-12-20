@@ -315,7 +315,7 @@ noncomputable def Yexw : Fin 7 → Fin 3 → ℝ :=
 lemma facts_exw : Facts Yexw (3/2) (3/2) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [Yexw] <;> norm_num)
+  | (funext i; fin_cases i <;> norm_num [Yexw])
   | norm_num [Yexw, Matrix.det_fin_three]
 
 lemma lits_exw : (1 : ℝ) < 3/2 ∧ dg Yexw < 0 ∧ dF Yexw 4 = dF Yexw 6 ∧
@@ -323,6 +323,6 @@ lemma lits_exw : (1 : ℝ) < 3/2 ∧ dg Yexw < 0 ∧ dF Yexw 4 = dF Yexw 6 ∧
     0 < dF Yexw 6 * (e0d Yexw - Yexw 4 1) - e0d Yexw * dF Yexw 1 ∧
     0 < dA6 Yexw * (dF Yexw 1 - dF Yexw 0) + Yexw 4 1 * dF Yexw 0 := by
   refine ⟨by norm_num, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp [Yexw, dg, dF, dBk, A4, dA6, e0d, Matrix.det_fin_three] <;> norm_num
+  norm_num [Yexw, dg, dF, dBk, A4, dA6, e0d, Matrix.det_fin_three]
 
 end Minimality.WedgeClosure

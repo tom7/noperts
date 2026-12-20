@@ -1139,8 +1139,8 @@ noncomputable def YS461 : Fin 7 → Fin 3 → ℝ :=
 lemma facts_YS : Facts YS461 (4077/25000) (1542/625) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [YS461] <;> norm_num)
-  | (simp [YS461, Matrix.det_fin_three]; norm_num)
+  | (funext i; fin_cases i <;> norm_num [YS461])
+  | (norm_num [YS461, Matrix.det_fin_three])
   | (simp [YS461, Matrix.det_fin_three])
 
 macro "exs" : tactic => `(tactic| ((try simp [YS461, D0f, wf, lamf, d4f, Wf, vAf, dt, e0, e2, e6, LamD, aD,

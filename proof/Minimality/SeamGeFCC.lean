@@ -228,15 +228,15 @@ noncomputable def FsA : S0xFac 9 s0x_S24 xsA where
   hN t y z := by rw [inner_sub_right]; ring
   zero t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [SeamInst.inner3, NsA, xsA, csA] <;> norm_num)
+      (norm_num [SeamInst.inner3, NsA, xsA, csA])
   neg t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [SeamInst.inner3, NsA, xsA, csA] <;> norm_num)
+      (norm_num [SeamInst.inner3, NsA, xsA, csA])
 
 /-- Satisfiability: all hypotheses of `isRupert_seamGe_E0A` hold at this explicit shape (identity metric). -/
 theorem sat_E0A : IsRupert (Finset.univ.image xsA) := by
   apply isRupert_seamGe_E0A FsA <;>
-    simp only [FsA, NsA, xsA, csA, uA, SeamInst.inner3, PiLp.sub_apply, PiLp.add_apply] <;> norm_num
+    norm_num [FsA, NsA, xsA, csA, uA, SeamInst.inner3, PiLp.sub_apply, PiLp.add_apply]
 
 noncomputable def xsB : Fin 7 → ℝ³ :=
   ![!₂[1, -1/2, -1], !₂[0, 0, 0], !₂[0, 1, 0], !₂[9/8, 5/8, -1/8], !₂[3/4, -1/4, 3/4], !₂[5/4, 1/2, -1], !₂[0, 0, 1]]
@@ -252,15 +252,15 @@ noncomputable def FsB : S0xFac 9 s0x_S24 xsB where
   hN t y z := by rw [inner_sub_right]; ring
   zero t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [SeamInst.inner3, NsB, xsB, csB] <;> norm_num)
+      (norm_num [SeamInst.inner3, NsB, xsB, csB])
   neg t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [SeamInst.inner3, NsB, xsB, csB] <;> norm_num)
+      (norm_num [SeamInst.inner3, NsB, xsB, csB])
 
 /-- Satisfiability: all hypotheses of `isRupert_seamGe_E0B` hold at this explicit shape (identity metric). -/
 theorem sat_E0B : IsRupert (Finset.univ.image xsB) := by
   apply isRupert_seamGe_E0B FsB <;>
-    simp only [FsB, NsB, xsB, csB, uB, SeamInst.inner3, PiLp.sub_apply, PiLp.add_apply] <;> norm_num
+    norm_num [FsB, NsB, xsB, csB, uB, SeamInst.inner3, PiLp.sub_apply, PiLp.add_apply]
 
 noncomputable def xsC : Fin 7 → ℝ³ :=
   ![!₂[2, -1, -1], !₂[0, 0, 0], !₂[0, 2, 0], !₂[3, 5/4, 21/16], !₂[3/2, -1/4, 3], !₂[3, 1/2, -3/4], !₂[0, 0, 3]]
@@ -276,15 +276,15 @@ noncomputable def FsC : S0xFac 9 s0x_S24 xsC where
   hN t y z := by rw [inner_sub_right]; ring
   zero t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [SeamInst.inner3, NsC, xsC, csC] <;> norm_num)
+      (norm_num [SeamInst.inner3, NsC, xsC, csC])
   neg t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [SeamInst.inner3, NsC, xsC, csC] <;> norm_num)
+      (norm_num [SeamInst.inner3, NsC, xsC, csC])
 
 /-- Satisfiability: all hypotheses of `isRupert_seamGe_E0C` hold at this explicit shape (identity metric). -/
 theorem sat_E0C : IsRupert (Finset.univ.image xsC) := by
   apply isRupert_seamGe_E0C FsC <;>
-    simp only [FsC, NsC, xsC, csC, uC, SeamInst.inner3, PiLp.sub_apply, PiLp.add_apply] <;> norm_num
+    norm_num [FsC, NsC, xsC, csC, uC, SeamInst.inner3, PiLp.sub_apply, PiLp.add_apply]
 
 noncomputable def xsE1 : Fin 7 → ℝ³ :=
   ![!₂[3, 1/2, 0], !₂[0, 0, 0], !₂[0, 3, 0], !₂[3, 5, 15/8], !₂[9/4, 9/8, 2], !₂[27/8, 51/16, 1/4], !₂[0, 0, 2]]
@@ -300,15 +300,15 @@ noncomputable def FsE1 : S0xFac 9 s0x_S24 xsE1 where
   hN t y z := by rw [inner_sub_right]; ring
   zero t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [SeamInst.inner3, NsE1, xsE1, csE1] <;> norm_num)
+      (norm_num [SeamInst.inner3, NsE1, xsE1, csE1])
   neg t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [SeamInst.inner3, NsE1, xsE1, csE1] <;> norm_num)
+      (norm_num [SeamInst.inner3, NsE1, xsE1, csE1])
 
 /-- Satisfiability: all hypotheses of `isRupert_seamGe_E1` hold at this explicit shape (identity metric). -/
 theorem sat_E1 : IsRupert (Finset.univ.image xsE1) := by
   apply isRupert_seamGe_E1 FsE1 <;>
-    simp only [FsE1, NsE1, xsE1, csE1, uE, SeamInst.inner3, PiLp.sub_apply, PiLp.add_apply] <;> norm_num
+    norm_num [FsE1, NsE1, xsE1, csE1, uE, SeamInst.inner3, PiLp.sub_apply, PiLp.add_apply]
 
 end Minimality.SeamGeFCC
 

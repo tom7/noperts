@@ -247,7 +247,7 @@ theorem p126Wit_lin :
     p126WitX 3 - p126WitX 0 = (9 / 10 : ℝ) • (p126WitX 4 - p126WitX 0) +
       (9 / 10 : ℝ) • (p126WitX 5 - p126WitX 0) := by
   ext i; fin_cases i <;>
-    simp [p126WitX, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply] <;> norm_num
+    norm_num [p126WitX, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply]
 
 theorem p126Wit_cbar :
     let om3 : ℝ := (99 / 100 + 99 / 100 - 1) / 1

@@ -273,14 +273,14 @@ noncomputable def Yex : Fin 7 → Fin 3 → ℝ :=
 theorem Yex_facts : Facts Yex (7/5) (455/243) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · funext i; fin_cases i <;> simp [Yex] <;> norm_num
-  all_goals (simp [Yex, Matrix.det_fin_three]; try norm_num)
+  · funext i; fin_cases i <;> norm_num [Yex]
+  all_goals (norm_num [Yex, Matrix.det_fin_three])
 
 theorem Yex_g0 : (Matrix.of ![Yex 4 - Yex 0, Yex 6 - Yex 0, Yex 3 - Yex 2]).det = 0 := by
-  simp [Yex, Matrix.det_fin_three]; norm_num
+  norm_num [Yex, Matrix.det_fin_three]
 
-theorem Yex_q1 : 1 < Yex 3 1 := by simp [Yex]; norm_num
-theorem Yex_a5 : 1 < Yex 5 0 := by simp [Yex]; norm_num
+theorem Yex_q1 : 1 < Yex 3 1 := by norm_num [Yex]
+theorem Yex_a5 : 1 < Yex 5 0 := by norm_num [Yex]
 
 theorem Yex_hyps :
     0 < Yex 4 0 + Yex 4 2 - 1 ∧ Fk Yex 0 < Fk Yex 1 ∧ Yex 5 2 < Yex 3 2 ∧
@@ -289,6 +289,6 @@ theorem Yex_hyps :
     0 < (Yex 4 2 - Yex 3 2) * Fk Yex 1 + Yex 3 2 * Fk Yex 4 ∧
     Yex 3 0 * (Yex 4 1 - 1) ≤ Yex 4 0 * (Yex 3 1 - 1) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp [Yex, Fk, Matrix.det_fin_three] <;> norm_num
+    norm_num [Yex, Fk, Matrix.det_fin_three]
 
 end Minimality.SeamRowC12346

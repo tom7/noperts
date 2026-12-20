@@ -289,10 +289,10 @@ noncomputable def F0 : S0xFac 9 s0x_S24 x0 where
   hN t y z := by rw [inner_sub_right]; ring
   zero t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [x0, NN, CC, Yd, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num)
+      (norm_num [x0, NN, CC, Yd, PiLp.inner_apply, Fin.sum_univ_three])
   neg t i hi := by
     fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (simp [x0, NN, CC, Yd, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num)
+      (norm_num [x0, NN, CC, Yd, PiLp.inner_apply, Fin.sum_univ_three])
 
 theorem frameE_x0 : frameE x0 1 0 2 6 = 1 := by
   ext i c; fin_cases i <;> fin_cases c <;> simp [frameE, x0, Yd]

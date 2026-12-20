@@ -150,8 +150,8 @@ lemma l245_facts : Facts l245Y (1388659/1000000) (1624809/1000000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [l245Y] <;> norm_num)
-  | (simp [l245Y, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [l245Y])
+  | (norm_num [l245Y, Matrix.det_fin_three])
 
 /-- Facts, all rows' hypotheses and both window literals hold at one shape (fresh pool shape
 s208headM275001_000152, HT181 = 1). -/

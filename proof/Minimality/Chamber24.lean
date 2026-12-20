@@ -248,13 +248,13 @@ example : Chamber24 x369 (7/4) (3/2) := by
   have hY : ∀ u : Fin 7, ∀ j : Fin 3, frameY x369 1 0 2 6 u j = (x369 u).ofLp j := frameY_x369
   have hw3 : omega3 x369 = 53 / 23 := by
     rw [omega3, oblX0, oblX2, oblX6, det24_x369]
-    simp [vol3, x369]; norm_num
+    norm_num [vol3, x369]
   have hw4 : omega4 x369 = 7 / 2 := by
     rw [omega4, oblX0, oblX2, oblX6, det24_x369]
-    simp [vol3, x369]; norm_num
+    norm_num [vol3, x369]
   have hw5 : omega5 x369 = 11 / 6 := by
     rw [omega5, oblX0, oblX2, oblX6, det24_x369]
-    simp [vol3, x369]; norm_num
+    norm_num [vol3, x369]
   have hcham : ChamR
       (frameY x369 1 0 2 6 3 0) (frameY x369 1 0 2 6 3 1) (frameY x369 1 0 2 6 3 2)
       (frameY x369 1 0 2 6 4 0) (frameY x369 1 0 2 6 4 1) (frameY x369 1 0 2 6 4 2)

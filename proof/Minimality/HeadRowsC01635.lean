@@ -342,13 +342,13 @@ theorem c01635b_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fac
 
 lemma sat1 :
     Yc 3 1 < 1 ∧ dH5 Yc ≤ dH0 Yc ∧ Yc 3 1 * (Yc 5 0 - 1) ≤ Yc 3 0 * Yc 5 1 := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [Yc, dH0, dH5, Matrix.det_fin_three] <;> norm_num
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num [Yc, dH0, dH5, Matrix.det_fin_three]
 
 lemma sat5 :
     (Yc 4 2 - 1) * (Yc 3 0 + Yc 3 1) < (Yc 3 2 - 1) * (Yc 4 0 + Yc 4 1) ∧
     (Yc 5 2 - 1) * (Yc 3 0 + Yc 3 1) < (Yc 3 2 - 1) * (Yc 5 0 + Yc 5 1) ∧
     Yc 5 2 * (Yc 3 0 + Yc 3 1) < Yc 3 2 * (Yc 5 0 + Yc 5 1) ∧
     Yc 3 1 * (Yc 5 0 - 1) ≤ Yc 3 0 * Yc 5 1 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [Yc] <;> norm_num
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [Yc]
 
 end Minimality.HeadRowsC01635

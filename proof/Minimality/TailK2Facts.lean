@@ -181,12 +181,12 @@ theorem tailK2_f1_ex :
     (Gex *ᵥ (TailRowsC.YT1 0 - TailRowsC.YT1 6)) ⬝ᵥ TailRowsC.YT1 2 <
       (Gex *ᵥ (TailRowsC.YT1 0 - TailRowsC.YT1 6)) ⬝ᵥ TailRowsC.YT1 3 := by
   refine tailK2_f1_x TailRowsC.facts_T1 Gex Gex_symm ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
-  simp [Gex, TailRowsC.YT1, Matrix.vecHead, Matrix.vecTail] <;> norm_num
+  norm_num [Gex, TailRowsC.YT1, Matrix.vecHead, Matrix.vecTail]
 
 theorem tailK2_f2_ex :
     (Gex *ᵥ (TailRowsC.YT1 0 - TailRowsC.YT1 6)) ⬝ᵥ TailRowsC.YT1 3 <
       (Gex *ᵥ (TailRowsC.YT1 0 - TailRowsC.YT1 6)) ⬝ᵥ TailRowsC.YT1 4 := by
   refine tailK2_f2_x TailRowsC.facts_T1 Gex Gex_symm ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
-  simp [Gex, TailRowsC.YT1, Matrix.det_fin_three, Matrix.vecHead, Matrix.vecTail] <;> norm_num
+  norm_num [Gex, TailRowsC.YT1, Matrix.det_fin_three, Matrix.vecHead, Matrix.vecTail]
 
 end Minimality.TailK2Facts

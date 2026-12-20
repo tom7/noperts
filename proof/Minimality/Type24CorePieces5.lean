@@ -714,15 +714,15 @@ example :
   refine ⟨x, by rw [hdet]; norm_num, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · unfold t0_nB; rw [h4.1, h4.2.2, h5.1, h5.2.2]; norm_num
   · unfold t0_s8; rw [h3.1, h3.2.2, h4.1, h4.2.2]; norm_num
-  · rw [hx0, hx2]; simp [Fin.sum_univ_three, e0, e2, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
-  · rw [hx2, hx6]; simp [Fin.sum_univ_three, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
-  · rw [hx0, hx6]; simp [Fin.sum_univ_three, e0, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
+  · rw [hx0, hx2]; norm_num [Fin.sum_univ_three, e0, e2, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
+  · rw [hx2, hx6]; norm_num [Fin.sum_univ_three, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
+  · rw [hx0, hx6]; norm_num [Fin.sum_univ_three, e0, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
   · rw [hx3, show x 1 - x 2 = -e2 by simp [x]]
-    simp [Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
+    norm_num [Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
   · rw [hx4, hx0, show x 1 - x 2 = -e2 by simp [x]]
-    simp [Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
+    norm_num [Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
   · rw [hx3, hx4, show x 1 - x 2 = -e2 by simp [x]]
-    simp [Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
+    norm_num [Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
 
 /-- Satisfiability of `R2b-A2` at `t0_nB x = 0` (`p_b4_onDW` parameters with `a_3 = a_4 = a_5 = 1`):
 `t0_nB x ≤ 0`, `0 < t0_s8 x`, `G_ab < 0`, `G_bc = 0`, `G_ac < 0`, `z_3(r_2) < 0`,
@@ -766,14 +766,14 @@ example :
   refine ⟨x, by rw [hdet]; norm_num, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · unfold t0_nB; rw [h4.1, h4.2.2, h5.1, h5.2.2]; norm_num
   · unfold t0_s8; rw [h3.1, h3.2.2, h4.1, h4.2.2]; norm_num
-  · rw [hx0, hx2]; simp [Fin.sum_univ_three, e0, e2, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
-  · rw [hx2, hx6]; simp [Fin.sum_univ_three, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
-  · rw [hx0, hx6]; simp [Fin.sum_univ_three, e0, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
+  · rw [hx0, hx2]; norm_num [Fin.sum_univ_three, e0, e2, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
+  · rw [hx2, hx6]; norm_num [Fin.sum_univ_three, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
+  · rw [hx0, hx6]; norm_num [Fin.sum_univ_three, e0, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
   · rw [hx3, show x 1 - x 2 = -e2 by simp [x]]
-    simp [Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
+    norm_num [Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
   · rw [hx5, hx0, show x 1 - x 2 = -e2 by simp [x]]
-    simp [Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
+    norm_num [Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
   · rw [hx5, hx3, show x 1 - x 2 = -e2 by simp [x]]
-    simp [Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]; norm_num
+    norm_num [Fin.sum_univ_three, e0, e2, e6, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
 
 end Minimality.T24.Cell

@@ -621,7 +621,7 @@ lemma eventually_Bs1_middle_bounds (t : ℝ) (ht : 0 < t) :
     have hc_sub : ContinuousAt (fun ε : ℝ => 1 - ε / (1 + ε * t)) 0 := by
       exact ContinuousAt.sub continuousAt_const (ContinuousAt.div continuousAt_id hcD (by norm_num [hD0]))
     have hval0 : 0 < 1 - (0 : ℝ) / (1 + (0 : ℝ) * t) := by
-      simp only [zero_mul, add_zero, zero_div, sub_zero]; norm_num
+      norm_num [zero_mul, add_zero, zero_div, sub_zero]
     have h_gt : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < 1 - ε / (1 + ε * t) :=
       (ContinuousAt.eventually_lt (continuousAt_const (x := 0)) hc_sub hval0).filter_mono nhdsWithin_le_nhds
     have h_lt : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 1 - ε / (1 + ε * t) < 1 := by
@@ -1607,7 +1607,7 @@ lemma eventually_Ct1_middle_bounds (s : ℝ) (hs : 0 < s) :
     have hc_sub : ContinuousAt (fun ε : ℝ => ε / (1 + ε * s)) 0 := by
       exact ContinuousAt.div continuousAt_id hcD (by norm_num [hD0])
     have hval1 : (0 : ℝ) / (1 + (0 : ℝ) * s) < 1 := by
-      simp only [zero_mul, add_zero, zero_div]; norm_num
+      norm_num [zero_mul, add_zero, zero_div]
     have h_lt : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ε / (1 + ε * s) < 1 :=
       (ContinuousAt.eventually_lt hc_sub (continuousAt_const (x := 0)) hval1).filter_mono nhdsWithin_le_nhds
     have h_gt : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ε / (1 + ε * s) := by

@@ -373,11 +373,11 @@ private noncomputable def ex20_F : S0xFac 9 s0x_S24 ex20_x where
   zero t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex20_N, ex20_x, PiLp.inner_apply, Fin.sum_univ_three, PiLp.norm_sq_eq_of_L2]; try norm_num)
+      (norm_num [ex20_N, ex20_x, PiLp.inner_apply, Fin.sum_univ_three, PiLp.norm_sq_eq_of_L2])
   neg t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex20_N, ex20_x, PiLp.inner_apply, Fin.sum_univ_three, PiLp.norm_sq_eq_of_L2]; try norm_num)
+      (norm_num [ex20_N, ex20_x, PiLp.inner_apply, Fin.sum_univ_three, PiLp.norm_sq_eq_of_L2])
 
 /-- Joint rational witness for `not_wallE_c0164t3_of_C164K` with an exact depth tie
 `⟪x 4, x 4 - x 3⟫ = ⟪x 0, x 4 - x 3⟫` at `v = x 4 - x 3`. -/
@@ -414,27 +414,27 @@ example :
     rw [oblX2, vol3, hdet]; simp [det3, cross, ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc5 : oblX6 ex20_x 5 = 1/16 := by
     rw [oblX6, vol3, hdet]; simp [det3, cross, ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
-  have hw3 : omega3 ex20_x = 11/16 := by simp [omega3, ha3, hb3, hc3]; norm_num
+  have hw3 : omega3 ex20_x = 11/16 := by norm_num [omega3, ha3, hb3, hc3]
   have hw4 : omega4 ex20_x = 5 := by simp [omega4, ha4, hb4, hc4]
-  have hw5 : omega5 ex20_x = 100/11 := by simp [omega5, ha5, hb5, hc5]; norm_num
+  have hw5 : omega5 ex20_x = 100/11 := by norm_num [omega5, ha5, hb5, hc5]
   have hC : CbarIn ex20_x := by
     refine ⟨?_, ?_, ?_, ?_⟩
     · rw [hw3]; norm_num
     · rw [hw4]; norm_num
     · rw [hw5]; norm_num
-    · simp [Delta24, hw3, hw4, hw5]; norm_num
+    · norm_num [Delta24, hw3, hw4, hw5]
   have hv := h236_vals T
   have hh0 : h236 ex20_x 0 = 27/16 := by rw [hv.2.1, hw3]; norm_num
-  have hh4 : h236 ex20_x 4 = 39/64 := by simp [h236, hw3, ha4, hb4, hc4]; norm_num
+  have hh4 : h236 ex20_x 4 = 39/64 := by norm_num [h236, hw3, ha4, hb4, hc4]
   have hz40 : ⟪ex20_x 4, ex20_x 4 - ex20_x 3⟫ = ⟪ex20_x 0, ex20_x 4 - ex20_x 3⟫ := by
-    simp [ex20_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    norm_num [ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hz4 : ⟪ex20_x 4, ex20_x 4 - ex20_x 3⟫ = 1/4 := by
-    simp [ex20_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    norm_num [ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hz0 : ⟪ex20_x 0, ex20_x 4 - ex20_x 3⟫ = 1/4 := by rw [← hz40, hz4]
   have hz1 : ⟪ex20_x 1, ex20_x 4 - ex20_x 3⟫ = 0 := by
     simp [ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hz6 : ⟪ex20_x 6, ex20_x 4 - ex20_x 3⟫ = 1/16 := by
-    simp [ex20_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    norm_num [ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hK : 0 < C164K ex20_x := by
     rw [← C164K_identity, hh0, hh4, hz4, hz0, hz6]; norm_num
   have hc34 : oblX6 ex20_x 3 < oblX6 ex20_x 4 := by rw [hc3, hc4]; norm_num

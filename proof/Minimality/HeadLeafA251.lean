@@ -151,8 +151,8 @@ lemma l251_facts_Y0 : Facts l251Y0 (6191/6250) (41343/500000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [l251Y0] <;> norm_num)
-  | (simp [l251Y0, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [l251Y0])
+  | (norm_num [l251Y0, Matrix.det_fin_three])
 
 /-- Every hypothesis of `head_ob1_rupert_A251` (rows and literals) holds at one explicit shape. -/
 theorem l251_instance :

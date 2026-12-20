@@ -548,9 +548,9 @@ example :
     · exact absurd rfl hi
   · intro i hi
     fin_cases i
-    · constructor <;> (simp [FrameMotionRows.rimRow, FrameMotionRows.cross3, cross3, Y, j₀, j₁, Fin.sum_univ_three]; norm_num)
-    · constructor <;> (simp [FrameMotionRows.rimRow, FrameMotionRows.cross3, cross3, Y, j₀, j₁, Fin.sum_univ_three]; norm_num)
-    · constructor <;> (simp [FrameMotionRows.rimRow, FrameMotionRows.cross3, cross3, Y, j₀, j₁, Fin.sum_univ_three]; norm_num)
+    · constructor <;> (norm_num [FrameMotionRows.rimRow, FrameMotionRows.cross3, cross3, Y, j₀, j₁, Fin.sum_univ_three])
+    · constructor <;> (norm_num [FrameMotionRows.rimRow, FrameMotionRows.cross3, cross3, Y, j₀, j₁, Fin.sum_univ_three])
+    · constructor <;> (norm_num [FrameMotionRows.rimRow, FrameMotionRows.cross3, cross3, Y, j₀, j₁, Fin.sum_univ_three])
     · exact absurd rfl hi
   · intro i hi
     have hi3 : i = 3 := by fin_cases i <;> first | exact absurd (by decide) hi | rfl

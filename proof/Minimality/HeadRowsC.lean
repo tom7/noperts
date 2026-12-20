@@ -527,14 +527,14 @@ noncomputable def Y2 : Fin 7 → Fin 3 → ℝ :=
 theorem Y2_facts : Facts Y2 (45899/50000) (78549/200000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals (simp [Y2, Matrix.det_fin_three] <;> norm_num)
+  all_goals (norm_num [Y2, Matrix.det_fin_three])
 
 theorem Y2_hyps :
     0 < Lam244 Y2 ∧ 0 < Lam2_244 Y2 ∧ aD Y2 2 < aD Y2 6 ∧
     0 ≤ Y2 4 2 * Y2 3 1 + Y2 4 1 * (1 - Y2 3 2) ∧
     Y2 4 1 ≤ Y2 3 1 ∧ Y2 4 1 * Y2 3 0 ≤ Y2 4 0 * Y2 3 1 ∧ Y2 4 1 * Y2 3 2 ≤ Y2 4 2 * Y2 3 1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp [Lam244, Lam2_244, aD, dD, Y2, Matrix.det_fin_three] <;> norm_num
+    norm_num [Lam244, Lam2_244, aD, dD, Y2, Matrix.det_fin_three]
 
 noncomputable def Y7 : Fin 7 → Fin 3 → ℝ :=
   ![![1, 0, 0], ![0, 0, 0], ![0, 1, 0],
@@ -545,13 +545,13 @@ noncomputable def Y7 : Fin 7 → Fin 3 → ℝ :=
 theorem Y7_facts : Facts Y7 (70357/200000) (176197/200000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals (simp [Y7, Matrix.det_fin_three]; try norm_num)
+  all_goals (norm_num [Y7, Matrix.det_fin_three])
 
 theorem Y7_hyps :
     Y7 3 1 < 1 ∧ 1 < Y7 5 1 ∧ FF7 Y7 1 < FF7 Y7 0 ∧ FF7 Y7 6 < FF7 Y7 1 ∧
     Y7 4 1 * FF7 Y7 0 < Y7 5 1 * (FF7 Y7 0 - FF7 Y7 4) ∧
     0 < Y7 3 1 * (FF7 Y7 4 - FF7 Y7 6) + Y7 4 1 * FF7 Y7 6 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp [FF7, Y7, Matrix.det_fin_three] <;> norm_num
+    norm_num [FF7, Y7, Matrix.det_fin_three]
 
 end Minimality.HeadRowsC

@@ -855,11 +855,11 @@ noncomputable def tailWitF : S0xFac 9 s0x_S24 tailWitX where
   zero t i hi := by
     fin_cases t <;> fin_cases i <;>
       first | (exfalso; revert hi; decide) |
-        (simp [tailWitX, tailWitN, tailWitC, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num)
+        (norm_num [tailWitX, tailWitN, tailWitC, PiLp.inner_apply, Fin.sum_univ_three])
   neg t i hi := by
     fin_cases t <;> fin_cases i <;>
       first | (exfalso; revert hi; decide) |
-        (simp [tailWitX, tailWitN, tailWitC, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num)
+        (norm_num [tailWitX, tailWitN, tailWitC, PiLp.inner_apply, Fin.sum_univ_three])
 
 theorem tailWit_sat :
     CbarIn tailWitX ∧
@@ -901,14 +901,14 @@ theorem tailWit_sat :
     rw [omega5, hX0_5, hX2_5, hX6_5]; norm_num
   refine ⟨⟨by linarith, by linarith, by linarith, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, Or.inl ?_⟩
   · rw [Delta24, hω3, hω4, hω5]; norm_num
-  · ext c; fin_cases c <;> simp [tailWitX] <;> norm_num
+  · ext c; fin_cases c <;> norm_num [tailWitX]
   · rw [hX2_3]; norm_num
-  · simp [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]
   · rw [hX6_3]; norm_num
-  · simp [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]
 
 end Sat
 

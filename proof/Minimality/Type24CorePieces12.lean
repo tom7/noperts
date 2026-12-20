@@ -389,20 +389,20 @@ example :
   have h5b : oblX2 x 5 = 1 := by simp [oblX2, det24, vol3, hx0, hsub5, hx2, hx6, e0, e2, e6]
   have h5c : oblX6 x 5 = 1/2 := by simp [oblX6, det24, vol3, hx0, hx2, hsub5, hx6, e0, e2, e6]
   have hw : pt7W x (1/2) = !₂[1/16, 1/2, 3/8] := by
-    ext i; fin_cases i <;> simp [pt7W, x, e0, e2, e6] <;> norm_num
+    ext i; fin_cases i <;> norm_num [pt7W, x, e0, e2, e6]
   refine ⟨by rw [hdet3_s]; norm_num, ⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_⟩
   · simp [omega3, h3a, h3b, h3c]
   · simp [omega4, h4a, h4b, h4c]
   · simp [omega5, h5a, h5b, h5c]
-  · simp [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]; norm_num
+  · norm_num [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]
   · rw [h3b]
   · rw [h3c]; norm_num
   · rw [hw]
     refine dForm_P_4_2_pos !₂[1/16, 1/2, 3/8] ?_ ?_ ?_ ?_
-    · simp [x, e0, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-    · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-    · simp [x, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-    · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    · norm_num [x, e0, e6, PiLp.inner_apply, Fin.sum_univ_three]
+    · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
+    · norm_num [x, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
+    · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
 
 /-- **GV2 satisfiability (`Rim5OK` at `l = 5/8` with `CbarIn x` and `oblX2 x 3 ≤ 1`):** -/
 example :
@@ -442,25 +442,25 @@ example :
   have h5b : oblX2 x 5 = 2 := by simp [oblX2, det24, vol3, hx0, hsub5, hx2, hx6, e0, e2, e6]
   have h5c : oblX6 x 5 = 1/3 := by simp [oblX6, det24, vol3, hx0, hx2, hsub5, hx6, e0, e2, e6]
   have hw : pt7W x (5/8) = !₂[1/4, 3/8, 1/8] := by
-    ext i; fin_cases i <;> simp [pt7W, x, e0, e2, e6] <;> norm_num
+    ext i; fin_cases i <;> norm_num [pt7W, x, e0, e2, e6]
   refine ⟨by rw [hdet3_s]; norm_num, ⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_⟩
-  · simp [omega3, h3a, h3b, h3c]; norm_num
+  · norm_num [omega3, h3a, h3b, h3c]
   · simp [omega4, h4a, h4b, h4c]
   · simp [omega5, h5a, h5b, h5c]
-  · simp [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]; norm_num
+  · norm_num [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]
   · rw [h3b]; norm_num
   · rw [h3c]; norm_num
   · rw [hw]
     have hz0 : ⟪x 0, !₂[1/4, 3/8, 1/8]⟫ = 1/4 := by
       simp [x, e0, PiLp.inner_apply, Fin.sum_univ_three]
     have hz4 : ⟪x 4, !₂[1/4, 3/8, 1/8]⟫ = 13/64 := by
-      simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
     have hz6 : ⟪x 6, !₂[1/4, 3/8, 1/8]⟫ = 1/8 := by
       simp [x, e6, PiLp.inner_apply, Fin.sum_univ_three]
     have hz2 : ⟪x 2, !₂[1/4, 3/8, 1/8]⟫ = 3/8 := by
       simp [x, e2, PiLp.inner_apply, Fin.sum_univ_three]
     have hz5 : ⟪x 5, !₂[1/4, 3/8, 1/8]⟫ = 25/24 := by
-      simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
     rw [hz0, hz4, hz6, hz2, hz5]
     refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
       by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩

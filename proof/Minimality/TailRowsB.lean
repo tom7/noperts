@@ -350,7 +350,7 @@ lemma facts_exS : Facts YS (11297/100000) (1231073/1000000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
   | (funext i; fin_cases i <;> simp [YS] <;> (try norm_num))
-  | (simp [YS, Matrix.det_fin_three]; try norm_num)
+  | (norm_num [YS, Matrix.det_fin_three])
 
 lemma lits3_exS :
     dF YS 1 < dF YS 0 ∧ (-dBk YS 2) * dF YS 1 < A4 YS * dF YS 0 ∧
@@ -358,7 +358,7 @@ lemma lits3_exS :
     0 < (YS 4 2 - YS 3 2) * dF YS 1 + YS 3 2 * dF YS 4 ∧
     0 < (YS 4 2 - YS 3 2) * dF YS 6 + dF YS 4 * (YS 3 2 - 1) ∧ YS 5 2 < YS 3 2 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp [YS, dF, dBk, A4, Matrix.det_fin_three] <;> norm_num
+  norm_num [YS, dF, dBk, A4, Matrix.det_fin_three]
 
 lemma lits6_exS :
     0 < D5d YS ∧ YS 5 0 < 1 ∧
@@ -367,7 +367,7 @@ lemma lits6_exS :
     0 < (YS 4 0 - YS 5 0) * mc6 YS + YS 5 0 * dA2 YS ∧
     0 < A4 YS * D5d YS - YS 4 1 * YS 5 2 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp [YS, dF, dA2, mc6, D5d, A4, Matrix.det_fin_three] <;> norm_num
+  norm_num [YS, dF, dA2, mc6, D5d, A4, Matrix.det_fin_three]
 
 /-- row (4) hypotheses: the instance `Yex4` of `TailRowsEG`. -/
 lemma lits4_ex : Facts Yex4 1 (3/2) ∧ 1 < (3/2 : ℝ) ∧ dg Yex4 < 0 ∧ dF Yex4 4 < dF Yex4 6 ∧

@@ -348,15 +348,15 @@ example :
       0 < w0 * rotRHS σ G x0 n0 + w1 * rotRHS σ G x1 n1 + w2 * rotRHS σ G x2 n2 := by
   dsimp only
   have hc0 : det3 (cross3 ![1, 0, 0] ![1, 1, 1]) (cross3 ![-1, -1, 0] ![1, 1, 1]) ![1, 1, 1] ≠ 0 := by
-    simp [det3_eq]; norm_num
+    norm_num [det3_eq]
   refine ⟨?_, ?_, ?_, hc0,
     dotProduct_c_tau3D _ _ _ 2 3,
     dotProduct_ni_tau3D hc0 2 3,
     dotProduct_nl_tau3D hc0 2 3, ?_⟩
-  · simp [det3_eq]; norm_num
-  · simp [det3_eq]; norm_num
-  · simp [det3_eq]; norm_num
-  · simp [rotRHS, det3_eq, dotProduct_fin3]; norm_num
+  · norm_num [det3_eq]
+  · norm_num [det3_eq]
+  · norm_num [det3_eq]
+  · norm_num [rotRHS, det3_eq, dotProduct_fin3]
 
 /-- Satisfiability example 2: Antiparallel pair `n0 + (1/2) • n1 = 0`. -/
 example :

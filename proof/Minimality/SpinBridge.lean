@@ -673,7 +673,7 @@ noncomputable def exIn : In :=
     1, 2, 1, 0, 0, 0⟩
 
 example : exIn.X ≠ 0 ∧ exIn.u ≠ 0 ∧ exIn.f ≠ 0 ∧ exIn.V ≠ 0 ∧ exIn.J ≠ 0 ∧ exIn.K46 ≠ 0 := by
-  simp only [exIn, In.u, In.V, In.J, In.D, In.K46]; norm_num
+  norm_num [exIn, In.u, In.V, In.J, In.D, In.K46]
 
 example : True := by
   have := rowpos (δ := 1) (Dl := 1) (X := 1) (κ := 1) (zz := 1) (M := 0) (Q := 0) (h := 1) (T := 0)

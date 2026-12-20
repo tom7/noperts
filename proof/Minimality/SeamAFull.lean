@@ -92,8 +92,8 @@ example : ∃ (x0 x2 x3 x4 x6 : ℝ³) (B A : ℝ), x4 - x0 = B • (x3 - x2) - 
   refine ⟨0, 0, !₂[0, 1, 0], !₂[-1/2, 1/4, 0], !₂[-1, 0, 0], 1/4, 1/2, ?_, by norm_num,
     by norm_num, by norm_num, ?_, ?_⟩
   · ext i; fin_cases i <;> simp <;> norm_num
-  · simp [PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [PiLp.inner_apply, Fin.sum_univ_three]
 
 /-- `z2 < z6` at `u = x4 - x3` on the seam (`gdet = 0`, `1 < s`), given `h43` and the A' row `z2 < z4`. -/
 theorem z26_of_seam {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : 1 < s) (ht : 0 < t)

@@ -537,32 +537,32 @@ noncomputable def hm_F : S0xFac 9 s0x_S24 hm_x where
   zero t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [hm_N, hm_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [hm_N, hm_x, PiLp.inner_apply, Fin.sum_univ_three])
   neg t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [hm_N, hm_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [hm_N, hm_x, PiLp.inner_apply, Fin.sum_univ_three])
 
 private lemma hm_det24 : det24 hm_x = 131072 := by
-  simp [det24, vol3, hm_x]; norm_num
+  norm_num [det24, vol3, hm_x]
 
 private lemma hm_obl3 :
     oblX0 hm_x 3 = 3/8 ∧ oblX2 hm_x 3 = 17/16 ∧ oblX6 hm_x 3 = 11/16 := by
   refine ⟨?_, ?_, ?_⟩ <;>
     ((first | rw [oblX0] | rw [oblX2] | rw [oblX6])
-     rw [hm_det24]; simp [vol3, hm_x]; norm_num)
+     rw [hm_det24]; norm_num [vol3, hm_x])
 
 private lemma hm_obl4 :
     oblX0 hm_x 4 = 1/2 ∧ oblX2 hm_x 4 = 1/4 ∧ oblX6 hm_x 4 = 1 := by
   refine ⟨?_, ?_, ?_⟩ <;>
     ((first | rw [oblX0] | rw [oblX2] | rw [oblX6])
-     rw [hm_det24]; simp [vol3, hm_x]; norm_num)
+     rw [hm_det24]; norm_num [vol3, hm_x])
 
 private lemma hm_obl5 :
     oblX0 hm_x 5 = 1/2 ∧ oblX2 hm_x 5 = 5/4 ∧ oblX6 hm_x 5 = 1/4 := by
   refine ⟨?_, ?_, ?_⟩ <;>
     ((first | rw [oblX0] | rw [oblX2] | rw [oblX6])
-     rw [hm_det24]; simp [vol3, hm_x]; norm_num)
+     rw [hm_det24]; norm_num [vol3, hm_x])
 
 /-- Joint rational witness where `S0xFac`, `CbarIn`, `H24K.SAT.OB1`, `oblX0 x 4 ≤ 1`,
 `oblX0 x 5 ≤ 1`, `1 < omega4 x * omega5 x`, and `Rim5OK` at `hm_wP5R` all hold. -/
@@ -583,23 +583,23 @@ theorem hm_witness :
     · rw [hw5]; norm_num
     · rw [Delta24, hw3, hw4, hw5]; norm_num
   have hOB1 : H24K.SAT.OB1 hm_x := by
-    refine ⟨?_, ?_, ?_⟩ <;> (simp [hm_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+    refine ⟨?_, ?_, ?_⟩ <;> (norm_num [hm_x, PiLp.inner_apply, Fin.sum_univ_three])
   have h45 : 1 < omega4 hm_x * omega5 hm_x := by rw [hw4, hw5]; norm_num
   have ha4 : oblX0 hm_x 4 ≤ 1 := by rw [hm_obl4.1]; norm_num
   have ha5 : oblX0 hm_x 5 ≤ 1 := by rw [hm_obl5.1]; norm_num
   have hz0 : hm_Z hm_x 0 = -3072 := by
-    rw [hm_Z, hm_wP5R, hw4]; simp [hm_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [hm_Z, hm_wP5R, hw4]; norm_num [hm_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hz4 : hm_Z hm_x 4 = 1472 := by
-    rw [hm_Z, hm_wP5R, hw4]; simp [hm_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [hm_Z, hm_wP5R, hw4]; norm_num [hm_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hz6 : hm_Z hm_x 6 = 2304 := by
-    rw [hm_Z, hm_wP5R, hw4]; simp [hm_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [hm_Z, hm_wP5R, hw4]; norm_num [hm_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hz2 : hm_Z hm_x 2 = 2816 := by
-    rw [hm_Z, hm_wP5R, hw4]; simp [hm_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [hm_Z, hm_wP5R, hw4]; norm_num [hm_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hz5 : hm_Z hm_x 5 = 2560 := by
-    rw [hm_Z, hm_wP5R, hw4]; simp [hm_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    rw [hm_Z, hm_wP5R, hw4]; norm_num [hm_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hrim : Rim5OK (hm_Z hm_x 0) (hm_Z hm_x 4) (hm_Z hm_x 6) (hm_Z hm_x 2) (hm_Z hm_x 5) := by
     apply hm_wP5R_rim5OK_of_remaining hm_F hOB1 (by rw [hw4]; norm_num) h45 ha4 ha5
-    all_goals (simp only [hz0, hz4, hz6, hz2, hz5]; norm_num)
+    all_goals (norm_num [hz0, hz4, hz6, hz2, hz5])
   exact ⟨hCb, hOB1, ha4, ha5, h45, hrim⟩
 
 end Minimality.T24.Cell

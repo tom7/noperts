@@ -433,8 +433,8 @@ lemma l260_facts_YA : Facts l260YA (409581/200000) (351491/1000000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [l260YA] <;> norm_num)
-  | (simp [l260YA, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [l260YA])
+  | (norm_num [l260YA, Matrix.det_fin_three])
 
 /-- Facts, all rows' hypotheses, and literals L_VA1, L_VA2, R >= 0 of V_A hold at one shape (fresh pool U275002_000405). -/
 theorem l260_instance_A :
@@ -473,8 +473,8 @@ lemma l260_facts_YA0 : Facts l260YA0 (96413/50000) (598203/1000000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [l260YA0] <;> norm_num)
-  | (simp [l260YA0, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [l260YA0])
+  | (norm_num [l260YA0, Matrix.det_fin_three])
 
 /-- Facts, the three rows' hypotheses and literal L_VA0 of V_A0 hold at one shape (fresh pool U275002_000196). -/
 theorem l260_instance_A0 :

@@ -190,8 +190,8 @@ lemma l249_facts_Y0 : Facts l249Y0 (642543/1000000) (178681/250000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [l249Y0] <;> norm_num)
-  | (simp [l249Y0, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [l249Y0])
+  | (norm_num [l249Y0, Matrix.det_fin_three])
 
 /-- Both vertex theorems are satisfiable together: every hypothesis (rows, vertex literals) holds. -/
 theorem l249_instance :

@@ -662,21 +662,21 @@ example :
   have h5b : oblX2 x 5 = 1 := by simp [oblX2, det24, vol3, hx0, hsub5, hx2, hx6, e0, e2, e6]
   have h5c : oblX6 x 5 = 1/2 := by simp [oblX6, det24, vol3, hx0, hx2, hsub5, hx6, e0, e2, e6]
   have hE0 : x 4 - x 3 = !₂[3/2, -3/2, 1/2] := by
-    ext i; fin_cases i <;> simp [x, e0, e2, e6] <;> norm_num
+    ext i; fin_cases i <;> norm_num [x, e0, e2, e6]
   rw [hE0]
   refine ⟨by rw [hdet3_s]; norm_num, ⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simp [omega3, h3a, h3b, h3c]; norm_num
+  · norm_num [omega3, h3a, h3b, h3c]
   · simp [omega4, h4a, h4b, h4c]
   · simp [omega5, h5a, h5b, h5c]
-  · simp [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]; norm_num
+  · norm_num [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]
   · rw [h3c, h4c]; norm_num
   · rw [h4b, h3b]; norm_num
   · rw [h3a, h4a]; norm_num
   · simp [x, e0, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [x, e6, PiLp.inner_apply, Fin.sum_univ_three]
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [x, e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
 
 /-- **GU2 & GU3 satisfiability:** `CbarIn x`, `H24K.SAT.OB1 x`, positive Lemma-M
 (`σ = 1/2, τ = 3/4`), `1 < oblX2 x 3` (`b3 = 7/4`), `oblX6 x 3 < oblX6 x 4` (`c3 = 11/8 < 2 = c4`),
@@ -725,17 +725,17 @@ example :
   have h5c : oblX6 x 5 = 1/2 := by simp [oblX6, det24, vol3, hx0, hx2, hsub5, hx6, e0, e2, e6]
   refine ⟨by rw [hdet3_s]; norm_num, ⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩,
     ⟨1/2, 3/4, by norm_num, by norm_num, by norm_num, ?_⟩, ?_, ?_, ?_⟩
-  · simp [omega3, h3a, h3b, h3c]; norm_num
-  · simp [omega4, h4a, h4b, h4c]; norm_num
+  · norm_num [omega3, h3a, h3b, h3c]
+  · norm_num [omega4, h4a, h4b, h4c]
   · simp [omega5, h5a, h5b, h5c]
-  · simp [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]; norm_num
+  · norm_num [Delta24, omega3, omega4, omega5, h3a, h3b, h3c, h4a, h4b, h4c, h5a, h5b, h5c]
   · simp [x, e0, e2, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [x, e0, e6, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [x, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
-  · ext i; fin_cases i <;> simp [x, e0, e2, e6] <;> norm_num
+  · ext i; fin_cases i <;> norm_num [x, e0, e2, e6]
   · rw [h3b]; norm_num
   · rw [h3c, h4c]; norm_num
   · rw [h3a, h3b, h3c, hsub3, hx0, hx6]
-    simp [e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    norm_num [e0, e2, e6, PiLp.inner_apply, Fin.sum_univ_three]
 
 end Minimality.T24.Cell

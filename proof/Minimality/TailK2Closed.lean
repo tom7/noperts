@@ -239,10 +239,10 @@ theorem sat_hyps :
   refine ⟨?_, by norm_num, ?_, ?_, ?_⟩
   · constructor <;>
       first
-      | (ext i; fin_cases i <;> simp [Ysat] <;> norm_num)
+      | (ext i; fin_cases i <;> norm_num [Ysat])
       | norm_num [Ysat, Matrix.det_fin_three]
-  · simp [Ysat]; norm_num
-  · simp [Ysat]; norm_num
-  · simp [LamY, Ysat, Matrix.det_fin_three]; norm_num
+  · norm_num [Ysat]
+  · norm_num [Ysat]
+  · norm_num [LamY, Ysat, Matrix.det_fin_three]
 
 end Minimality.TailK2Closed

@@ -420,7 +420,7 @@ example :
   intro p q r a b c d e f s t β α
   have hF : FrameF p q r a b c d e f s t β α := by
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-      simp only [fDl, p, q, r, a, b, c, d, e, f, s, t, β, α] <;> norm_num
+      norm_num [fDl, p, q, r, a, b, c, d, e, f, s, t, β, α]
   have hL : F3aLits' (ofFrame p q r d e f s t β α) := by
     simp only [F3aLits', f3ma, f3c, f3det, f3n1, f3n2, f3mz, f3d3, f3R01, f3R02, f3Zq,
       f3Rha, x5W, P1Data.T11, P1Data.T22, P1Data.T33, P1Data.T12, P1Data.T23, P1Data.L0,

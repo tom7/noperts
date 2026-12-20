@@ -385,11 +385,11 @@ private noncomputable def ex22_01_F : S0xFac 9 s0x_S24 ex22_01_x where
   zero t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex22_01_N, ex22_01_x, PiLp.inner_apply, Fin.sum_univ_three, PiLp.norm_sq_eq_of_L2]; try norm_num)
+      (norm_num [ex22_01_N, ex22_01_x, PiLp.inner_apply, Fin.sum_univ_three, PiLp.norm_sq_eq_of_L2])
   neg t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex22_01_N, ex22_01_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [ex22_01_N, ex22_01_x, PiLp.inner_apply, Fin.sum_univ_three])
 
 private lemma ex22_cbar_shape (y : Fin 7 → ℝ³)
     (ha3 : oblX0 y 3 = 3/8) (hb3 : oblX2 y 3 = 7/4) (hc3 : oblX6 y 3 = 7/8)
@@ -422,21 +422,21 @@ theorem doubleTie_01_witness :
       ⟪x 0, x 0 - x 3⟫ = ⟪x 1, x 0 - x 3⟫ := by
   refine ⟨ex22_01_x, ex22_01_F, ?_⟩
   have hdet : det24 ex22_01_x = -16/21 := by
-    simp [det24, vol3, ex22_01_x]; norm_num
+    norm_num [det24, vol3, ex22_01_x]
   have hcs := ex22_cbar_shape ex22_01_x
-    (by rw [oblX0, vol3, hdet]; simp [ex22_01_x]; norm_num)
-    (by rw [oblX2, vol3, hdet]; simp [ex22_01_x]; norm_num)
-    (by rw [oblX6, vol3, hdet]; simp [ex22_01_x]; norm_num)
-    (by rw [oblX0, vol3, hdet]; simp [ex22_01_x]; norm_num)
-    (by rw [oblX2, vol3, hdet]; simp [ex22_01_x]; norm_num)
-    (by rw [oblX6, vol3, hdet]; simp [ex22_01_x]; norm_num)
-    (by rw [oblX0, vol3, hdet]; simp [ex22_01_x]; norm_num)
-    (by rw [oblX2, vol3, hdet]; simp [ex22_01_x]; norm_num)
-    (by rw [oblX6, vol3, hdet]; simp [ex22_01_x]; norm_num)
+    (by rw [oblX0, vol3, hdet]; norm_num [ex22_01_x])
+    (by rw [oblX2, vol3, hdet]; norm_num [ex22_01_x])
+    (by rw [oblX6, vol3, hdet]; norm_num [ex22_01_x])
+    (by rw [oblX0, vol3, hdet]; norm_num [ex22_01_x])
+    (by rw [oblX2, vol3, hdet]; norm_num [ex22_01_x])
+    (by rw [oblX6, vol3, hdet]; norm_num [ex22_01_x])
+    (by rw [oblX0, vol3, hdet]; norm_num [ex22_01_x])
+    (by rw [oblX2, vol3, hdet]; norm_num [ex22_01_x])
+    (by rw [oblX6, vol3, hdet]; norm_num [ex22_01_x])
   refine ⟨hcs.1, hcs.2.1, hcs.2.2.1, hcs.2.2.2, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simp [ex22_01_F, ex22_01_N, ex22_01_x, PiLp.inner_apply, Fin.sum_univ_three]
-  · simp [ex22_01_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [ex22_01_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [ex22_01_x, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [ex22_01_x, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [ex22_01_x, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [ex22_01_x, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [ex22_01_x, PiLp.inner_apply, Fin.sum_univ_three]
@@ -471,11 +471,11 @@ private noncomputable def ex22_16_F : S0xFac 9 s0x_S24 ex22_16_x where
   zero t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex22_16_N, ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [ex22_16_N, ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three])
   neg t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex22_16_N, ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [ex22_16_N, ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three])
 
 /-- **Joint rational witness for `(1, 6)` double tie (`not_wallE_c0164t8_of_doubleTie_16`).** -/
 theorem doubleTie_16_witness :
@@ -491,23 +491,23 @@ theorem doubleTie_16_witness :
       ⟪x 1, x 0 - x 3⟫ = ⟪x 6, x 0 - x 3⟫ := by
   refine ⟨ex22_16_x, ex22_16_F, ?_⟩
   have hdet : det24 ex22_16_x = 16/9 := by
-    simp [det24, vol3, ex22_16_x]; norm_num
+    norm_num [det24, vol3, ex22_16_x]
   have hcs := ex22_cbar_shape ex22_16_x
-    (by rw [oblX0, vol3, hdet]; simp [ex22_16_x]; norm_num)
-    (by rw [oblX2, vol3, hdet]; simp [ex22_16_x]; norm_num)
-    (by rw [oblX6, vol3, hdet]; simp [ex22_16_x]; norm_num)
-    (by rw [oblX0, vol3, hdet]; simp [ex22_16_x]; norm_num)
-    (by rw [oblX2, vol3, hdet]; simp [ex22_16_x]; norm_num)
-    (by rw [oblX6, vol3, hdet]; simp [ex22_16_x]; norm_num)
-    (by rw [oblX0, vol3, hdet]; simp [ex22_16_x]; norm_num)
-    (by rw [oblX2, vol3, hdet]; simp [ex22_16_x]; norm_num)
-    (by rw [oblX6, vol3, hdet]; simp [ex22_16_x]; norm_num)
+    (by rw [oblX0, vol3, hdet]; norm_num [ex22_16_x])
+    (by rw [oblX2, vol3, hdet]; norm_num [ex22_16_x])
+    (by rw [oblX6, vol3, hdet]; norm_num [ex22_16_x])
+    (by rw [oblX0, vol3, hdet]; norm_num [ex22_16_x])
+    (by rw [oblX2, vol3, hdet]; norm_num [ex22_16_x])
+    (by rw [oblX6, vol3, hdet]; norm_num [ex22_16_x])
+    (by rw [oblX0, vol3, hdet]; norm_num [ex22_16_x])
+    (by rw [oblX2, vol3, hdet]; norm_num [ex22_16_x])
+    (by rw [oblX6, vol3, hdet]; norm_num [ex22_16_x])
   refine ⟨hcs.1, hcs.2.1, hcs.2.2.1, hcs.2.2.2, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simp [ex22_16_F, ex22_16_N, ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [ex22_16_F, ex22_16_N, ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [ex22_16_x, PiLp.inner_apply, Fin.sum_univ_three]
 
@@ -540,11 +540,11 @@ private noncomputable def ex22_64_F : S0xFac 9 s0x_S24 ex22_64_x where
   zero t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex22_64_N, ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [ex22_64_N, ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three])
   neg t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex22_64_N, ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      (norm_num [ex22_64_N, ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three])
 
 /-- **Joint rational witness for `(6, 4)` double tie (`not_wallE_c0164t8_of_doubleTie_64`).** -/
 theorem doubleTie_64_witness :
@@ -560,23 +560,23 @@ theorem doubleTie_64_witness :
       ⟪x 6, x 0 - x 3⟫ = ⟪x 4, x 0 - x 3⟫ := by
   refine ⟨ex22_64_x, ex22_64_F, ?_⟩
   have hdet : det24 ex22_64_x = 4/3 := by
-    simp [det24, vol3, ex22_64_x]; norm_num
+    norm_num [det24, vol3, ex22_64_x]
   have hcs := ex22_cbar_shape ex22_64_x
-    (by rw [oblX0, vol3, hdet]; simp [ex22_64_x]; norm_num)
-    (by rw [oblX2, vol3, hdet]; simp [ex22_64_x]; norm_num)
-    (by rw [oblX6, vol3, hdet]; simp [ex22_64_x]; norm_num)
-    (by rw [oblX0, vol3, hdet]; simp [ex22_64_x]; norm_num)
-    (by rw [oblX2, vol3, hdet]; simp [ex22_64_x]; norm_num)
-    (by rw [oblX6, vol3, hdet]; simp [ex22_64_x]; norm_num)
-    (by rw [oblX0, vol3, hdet]; simp [ex22_64_x]; norm_num)
-    (by rw [oblX2, vol3, hdet]; simp [ex22_64_x]; norm_num)
-    (by rw [oblX6, vol3, hdet]; simp [ex22_64_x]; norm_num)
+    (by rw [oblX0, vol3, hdet]; norm_num [ex22_64_x])
+    (by rw [oblX2, vol3, hdet]; norm_num [ex22_64_x])
+    (by rw [oblX6, vol3, hdet]; norm_num [ex22_64_x])
+    (by rw [oblX0, vol3, hdet]; norm_num [ex22_64_x])
+    (by rw [oblX2, vol3, hdet]; norm_num [ex22_64_x])
+    (by rw [oblX6, vol3, hdet]; norm_num [ex22_64_x])
+    (by rw [oblX0, vol3, hdet]; norm_num [ex22_64_x])
+    (by rw [oblX2, vol3, hdet]; norm_num [ex22_64_x])
+    (by rw [oblX6, vol3, hdet]; norm_num [ex22_64_x])
   refine ⟨hcs.1, hcs.2.1, hcs.2.2.1, hcs.2.2.2, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simp [ex22_64_F, ex22_64_N, ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
-  · simp [ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+  · norm_num [ex22_64_F, ex22_64_N, ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]
+  · norm_num [ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]
   · simp [ex22_64_x, PiLp.inner_apply, Fin.sum_univ_three]
 

@@ -247,8 +247,8 @@ theorem headSide_nonneg_offdiag_counterexamples :
         linarith
       apply hx; ext i; fin_cases i <;> assumption
   refine ⟨hPD1, by norm_num, by norm_num, ?_, hPD2, by norm_num, by norm_num, ?_⟩
-  · simp [dotProduct, Matrix.mulVec, Fin.sum_univ_three]; norm_num
-  · simp [dotProduct, Matrix.mulVec, Fin.sum_univ_three]; norm_num
+  · norm_num [dotProduct, Matrix.mulVec, Fin.sum_univ_three]
+  · norm_num [dotProduct, Matrix.mulVec, Fin.sum_univ_three]
 
 end Minimality.HeadSide23
 

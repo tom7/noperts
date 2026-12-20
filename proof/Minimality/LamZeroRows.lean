@@ -374,8 +374,8 @@ noncomputable def tT1120 : ℝ := (6983821230888890899 / 2290794190264687500 : �
 lemma facts_H176 : Facts YH176 sH176 tH176 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [YH176, sH176, tH176] <;> norm_num)
-  | (simp [YH176, sH176, tH176, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [YH176, sH176, tH176])
+  | (norm_num [YH176, sH176, tH176, Matrix.det_fin_three])
 
 lemma hyps_H176 :
     0 < YH176 3 1 + YH176 3 2 - 1 ∧ 1 < YH176 3 1 ∧
@@ -383,7 +383,7 @@ lemma hyps_H176 :
     (Matrix.of ![YH176 5 - YH176 0, YH176 4 - YH176 0, ![YH176 3 0, 0, YH176 3 1 + YH176 3 2 - 1]]).det = 0 ∧
     0 < (Matrix.of ![YH176 3 - YH176 5, YH176 1 - YH176 5, ![YH176 3 0, 0, YH176 3 1 + YH176 3 2 - 1]]).det := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp [YH176, Matrix.det_fin_three] <;> norm_num
+  norm_num [YH176, Matrix.det_fin_three]
 
 /-- the Lam = 0 hypotheses of the new lemmas are satisfiable. -/
 example : let y : ZMod 4 → Fin 3 → ℝ := ![YH176 0, YH176 5, YH176 3, YH176 6]
@@ -397,8 +397,8 @@ example : let y : ZMod 4 → Fin 3 → ℝ := ![YH176 0, YH176 5, YH176 3, YH176
 lemma facts_T1120 : Facts YT1120 sT1120 tT1120 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [YT1120, sT1120, tT1120] <;> norm_num)
-  | (simp [YT1120, sT1120, tT1120, Matrix.det_fin_three]; try norm_num)
+  | (funext i; fin_cases i <;> norm_num [YT1120, sT1120, tT1120])
+  | (norm_num [YT1120, sT1120, tT1120, Matrix.det_fin_three])
 
 lemma hyps_T1120 :
     0 < YT1120 3 1 + YT1120 3 2 - 1 ∧ 1 < YT1120 3 1 ∧
@@ -406,7 +406,7 @@ lemma hyps_T1120 :
     (Matrix.of ![YT1120 5 - YT1120 0, YT1120 4 - YT1120 0, ![YT1120 3 0, 0, YT1120 3 1 + YT1120 3 2 - 1]]).det = 0 ∧
     0 < (Matrix.of ![YT1120 3 - YT1120 5, YT1120 1 - YT1120 5, ![YT1120 3 0, 0, YT1120 3 1 + YT1120 3 2 - 1]]).det := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp [YT1120, Matrix.det_fin_three] <;> norm_num
+  norm_num [YT1120, Matrix.det_fin_three]
 
 /-- the Lam = 0 hypotheses of the new lemmas are satisfiable. -/
 example : let y : ZMod 4 → Fin 3 → ℝ := ![YT1120 0, YT1120 5, YT1120 3, YT1120 6]
@@ -418,6 +418,6 @@ example : let y : ZMod 4 → Fin 3 → ℝ := ![YT1120 0, YT1120 5, YT1120 3, YT
   exact rho1_mem_closure_cellSet_ge facts_T1120 a b c d.ge e
 
 lemma tail_g_neg : Minimality.TailRow2346.dg YT1120 < 0 := by
-  simp [YT1120, Minimality.TailRow2346.dg, Matrix.det_fin_three]; norm_num
+  norm_num [YT1120, Minimality.TailRow2346.dg, Matrix.det_fin_three]
 
 end Minimality.LamZeroRows

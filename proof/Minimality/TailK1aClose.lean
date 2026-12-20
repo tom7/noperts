@@ -892,7 +892,7 @@ lemma facts_sh : Facts Ysh (3/10) (19/20) := by
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
   | (funext i; fin_cases i <;> simp [Ysh] <;> (try norm_num))
-  | (simp [Ysh, Matrix.det_fin_three]; try norm_num)
+  | (norm_num [Ysh, Matrix.det_fin_three])
 
 noncomputable def Gsh : Matrix (Fin 3) (Fin 3) ℝ := !![5, 0, 0; 0, 3, -5/2; 0, -5/2, 5]
 

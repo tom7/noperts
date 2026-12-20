@@ -325,21 +325,21 @@ private theorem zmod5_add2 :
 
 private theorem tailWit_rho240_val :
     rho240 tailWitY = ![-135360/10000, -270720/10000, -255680/10000] := by
-  ext c; fin_cases c <;> (simp [rho240, cross3, tailWitY]; norm_num)
+  ext c; fin_cases c <;> (norm_num [rho240, cross3, tailWitY])
 
 private theorem tailWit_sig240_val :
     sig240 tailWitY = ![-860/10000, -860/10000, -8600/10000] := by
   ext c; fin_cases c <;>
-    (simp [sig240, nu04625, c04625, zmod5_add1, zmod5_add2, cross3, tailWitY]; norm_num)
+    (norm_num [sig240, nu04625, c04625, zmod5_add1, zmod5_add2, cross3, tailWitY])
 
 private theorem tailWit_rho418_val :
     rho418 tailWitY = ![-141840/10000, -204880/10000, -346720/10000] := by
-  ext c; fin_cases c <;> (simp [rho418, cross3, tailWitY]; norm_num)
+  ext c; fin_cases c <;> (norm_num [rho418, cross3, tailWitY])
 
 private theorem tailWit_sig418_val :
     sig418 tailWitY = ![-880/10000, -7040/10000, -880/10000] := by
   ext c; fin_cases c <;>
-    (simp [sig418, nu04625, c04625, zmod5_add1, zmod5_add2, cross3, tailWitY]; norm_num)
+    (norm_num [sig418, nu04625, c04625, zmod5_add1, zmod5_add2, cross3, tailWitY])
 
 private theorem zc5 (i : ZMod 5) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by
   fin_cases i <;>

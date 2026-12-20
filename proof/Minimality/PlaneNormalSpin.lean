@@ -235,7 +235,7 @@ example :
   refine ⟨?_, ?_, ?_⟩
   · simp [det3_eq]
   · ext k; fin_cases k <;> simp [sigmaL, cross3]
-  · rw [sigmaL_dot_comb]; simp [det3_eq]; norm_num
+  · rw [sigmaL_dot_comb]; norm_num [det3_eq]
 
 /-- Satisfiability example 2: `(ADJ-V)` on a non-diagonal symmetric `G`. -/
 example :
