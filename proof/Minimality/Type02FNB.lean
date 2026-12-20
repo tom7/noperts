@@ -293,7 +293,7 @@ theorem rimR1 (F : Frame02 x) (hr : gA12 x = gA11 x)
   · exact cyc_R1 _ _ _ _ _ _ _ ha1 ha3 ha4 hk hl a1 a3 a4 hBB hsa hsb hsc
   · intro j' hj' i
     rcases hj j' hj' with rfl
-    all_goals exact rest_R1 _ _ _ _ _ _ _ ha1 ha3 ha4 hk hl a1 a3 a4 hBB hsa hsb hsc _ (by simp) i
+    exact rest_R1 _ _ _ _ _ _ _ ha1 ha3 ha4 hk hl a1 a3 a4 hBB hsa hsb hsc _ (by simp) i
   · intro i hi
     obtain ⟨b0, b1, b2, b3, b4, b5⟩ := zmod6_add_one
     obtain ⟨d0, d1, d2, d3, d4, d5⟩ := zmod6_sub_one
@@ -353,7 +353,7 @@ theorem rimR3 (F : Frame02 x) (hr : gA12 x = gA11 x)
   · exact cyc_R3 _ _ _ _ _ _ _ ha1 ha3 ha4 hk hl a1 a3 a4 hBB hsa hsb hsc
   · intro j' hj' i
     rcases hj j' hj' with rfl
-    all_goals exact rest_R3 _ _ _ _ _ _ _ ha1 ha3 ha4 hk hl a1 a3 a4 hBB hsa hsb hsc _ (by simp) i
+    exact rest_R3 _ _ _ _ _ _ _ ha1 ha3 ha4 hk hl a1 a3 a4 hBB hsa hsb hsc _ (by simp) i
   · intro i hi
     obtain ⟨b0, b1, b2, b3, b4, b5⟩ := zmod6_add_one
     obtain ⟨d0, d1, d2, d3, d4, d5⟩ := zmod6_sub_one

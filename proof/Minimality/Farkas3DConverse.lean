@@ -223,10 +223,10 @@ private lemma pos_of_nonneg_dep3 {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m
     have hc3_pos : 0 < c3 := lt_of_le_of_ne hc3 (Ne.symm h3)
     have ha : p j + (c3 / c2) • p l = (0, 0) := by
       ext
-      · simp only [Prod.fst_add, Prod.smul_fst, Prod.fst_zero, smul_eq_mul]
+      · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]
         rw [show (p j).1 + c3 / c2 * (p l).1 = (0 * (p i).1 + c2 * (p j).1 + c3 * (p l).1) / c2 by
           field_simp [h2]; ring, hdep1, zero_div]
-      · simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_zero, smul_eq_mul]
+      · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
         rw [show (p j).2 + c3 / c2 * (p l).2 = (0 * (p i).2 + c2 * (p j).2 + c3 * (p l).2) / c2 by
           field_simp [h2]; ring, hdep2, zero_div]
     have := hanti j l (c3 / c2) (div_pos hc3_pos hc2_pos) ha
@@ -244,10 +244,10 @@ private lemma pos_of_nonneg_dep3 {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m
       have hc3_pos : 0 < c3 := lt_of_le_of_ne hc3 (Ne.symm h3)
       have ha : p i + (c3 / c1) • p l = (0, 0) := by
         ext
-        · simp only [Prod.fst_add, Prod.smul_fst, Prod.fst_zero, smul_eq_mul]
+        · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]
           rw [show (p i).1 + c3 / c1 * (p l).1 = (c1 * (p i).1 + 0 * (p j).1 + c3 * (p l).1) / c1 by
             field_simp [h1]; ring, hdep1, zero_div]
-        · simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_zero, smul_eq_mul]
+        · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
           rw [show (p i).2 + c3 / c1 * (p l).2 = (c1 * (p i).2 + 0 * (p j).2 + c3 * (p l).2) / c1 by
             field_simp [h1]; ring, hdep2, zero_div]
       have := hanti i l (c3 / c1) (div_pos hc3_pos hc1_pos) ha
@@ -260,10 +260,10 @@ private lemma pos_of_nonneg_dep3 {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m
       · subst h3
         have ha : p i + (c2 / c1) • p j = (0, 0) := by
           ext
-          · simp only [Prod.fst_add, Prod.smul_fst, Prod.fst_zero, smul_eq_mul]
+          · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]
             rw [show (p i).1 + c2 / c1 * (p j).1 = (c1 * (p i).1 + c2 * (p j).1 + 0 * (p l).1) / c1 by
               field_simp [h1]; ring, hdep1, zero_div]
-          · simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_zero, smul_eq_mul]
+          · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
             rw [show (p i).2 + c2 / c1 * (p j).2 = (c1 * (p i).2 + c2 * (p j).2 + 0 * (p l).2) / c1 by
               field_simp [h1]; ring, hdep2, zero_div]
         have := hanti i j (c2 / c1) (div_pos hc2_pos hc1_pos) ha
@@ -328,7 +328,7 @@ private lemma pos_of_nonneg_dep3 {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m
               refine hanti a b (-(p a).2 / (p b).2) hlam' ?_
               ext
               · simp [ha1, hb1]
-              · simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_zero, smul_eq_mul]
+              · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
                 rw [div_mul_cancel₀ _ hb2_ne]; ring
             exact pos_of_1d_dep3 (p i).2 (p j).2 (p l).2 (A i) (A j) (A l) c1 c2 c3
               hpi2 hpj2 hpl2 hc1_pos hc2_pos hc3_pos hdep2
@@ -361,9 +361,9 @@ private lemma pos_of_nonneg_dep3 {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m
                 rw [heq]; exact div_pos (neg_pos.mpr hneg) (mul_self_pos.mpr hb1)
               refine hanti a b (-(p a).1 / (p b).1) hlam ?_
               ext
-              · simp only [Prod.fst_add, Prod.smul_fst, Prod.fst_zero, smul_eq_mul]
+              · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]
                 rw [div_mul_cancel₀ _ hb1]; ring
-              · simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_zero, smul_eq_mul]
+              · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
                 rw [show (p a).2 + -(p a).1 / (p b).1 * (p b).2 =
                     ((p a).2 * (p b).1 - (p a).1 * (p b).2) / (p b).1 by field_simp [hb1]; ring,
                   sub_eq_zero.mpr hcoll.symm, zero_div]
@@ -412,9 +412,9 @@ theorem farkas_2d_converse {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m → �
       split_ifs at hr with hij
       · have ha : p i + ((p i).1 / (-(p j).1)) • p j = (0, 0) := by
           ext
-          · simp only [Prod.fst_add, Prod.smul_fst, Prod.fst_zero, smul_eq_mul]
+          · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]
             field_simp [hij.2.ne]; ring
-          · simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_zero, smul_eq_mul]
+          · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
             rw [show (p i).2 + (p i).1 / -(p j).1 * (p j).2 =
                 -((p i).1 * (p j).2 - (p i).2 * (p j).1) / (p j).1 by
               field_simp [hij.2.ne]; ring]
@@ -439,7 +439,7 @@ theorem farkas_2d_converse {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m → �
         (neg_pos.mpr hs).le hr.le (le_refl 0) (Or.inl (neg_pos.mpr hs).ne') (by
           ext
           · simp [hk, hl]
-          · simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_zero, smul_eq_mul]; ring)
+          · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]; ring)
       linarith
     · -- Z vs (P, N)
       simp only [c1d] at hr hs
@@ -460,7 +460,7 @@ theorem farkas_2d_converse {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m → �
       simp only [c1d, d1d, ite_eq_left hij, ite_eq_left hl]
       have hw1 : 0 < cross2 (p j) (p l) := by simp [cross2, hl]; exact mul_pos_of_neg_of_neg hij.2 hs
       have hw2 : 0 < cross2 (p l) (p i) := by
-        simp only [cross2, hl, mul_zero, zero_sub]
+        simp [cross2, hl]
         nlinarith [mul_pos (neg_pos.mpr hs) hij.1]
       have hw3 : 0 < cross2 (p i) (p j) := hr
       have htri' := htri i j l hw1 hw2 hw3
@@ -563,9 +563,9 @@ theorem farkas_2d_converse {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m → �
         have lam_pos : 0 < (p i).1 / (-(p j').1) := div_pos hij.1 (neg_pos.mpr hij'.2)
         have ha_ij' : p i + ((p i).1 / (-(p j').1)) • p j' = (0, 0) := by
           ext
-          · simp only [Prod.fst_add, Prod.smul_fst, Prod.fst_zero, smul_eq_mul]
+          · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]
             field_simp [hij'.2.ne]; ring
-          · simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_zero, smul_eq_mul]
+          · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
             rw [show (p i).2 + (p i).1 / -(p j').1 * (p j').2 =
                 -((p i).1 * (p j').2 - (p i).2 * (p j').1) / (p j').1 by
               field_simp [hij'.2.ne]; ring]
@@ -583,12 +583,12 @@ theorem farkas_2d_converse {m : ℕ} (p : Fin m → ℝ × ℝ) (A : Fin m → �
             (0, 0) := by
           ext
           · have h1 := congrArg Prod.fst hsum4; have h2 := congrArg Prod.fst ha_ij'
-            simp only [Prod.fst_add, Prod.smul_fst, Prod.fst_zero, smul_eq_mul] at h1 h2 ⊢
+            simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul] at h1 h2 ⊢
             change beta * (p i').1 + gamma * (p j).1 + (delta - t) * (p i).1 + (alpha - t * lam) * (p j').1 = 0
             dsimp only [lam]
             linear_combination h1 - t * h2
           · have h1 := congrArg Prod.snd hsum4; have h2 := congrArg Prod.snd ha_ij'
-            simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_zero, smul_eq_mul] at h1 h2 ⊢
+            simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul] at h1 h2 ⊢
             change beta * (p i').2 + gamma * (p j).2 + (delta - t) * (p i).2 + (alpha - t * lam) * (p j').2 = 0
             dsimp only [lam]
             linear_combination h1 - t * h2
@@ -1004,7 +1004,7 @@ example :
   dsimp only
   apply farkas_3d_converse ![0, 0, 1] (by intro h; have := congrFun h 2; norm_num at this)
     ![![1, 0, 0], ![0, 1, 0], ![-1, 0, 0], ![0, -1, 0]] ![1, 1, 1, 1]
-  · intro k; fin_cases k <;> simp [dotProduct_fin3]
+  · intro k; fin_cases k <;> simp
   · intro k h; fin_cases k <;> [ (have := congrFun h 0; norm_num at this);
       (have := congrFun h 1; norm_num at this);
       (have := congrFun h 0; norm_num at this);
@@ -1012,15 +1012,11 @@ example :
   · intro i j l h1 h2 h3
     exfalso
     fin_cases i <;> fin_cases j <;> fin_cases l <;>
-      simp [det3_eq] at h1 h2 h3 <;> linarith
-  · intro i j lam hlam hanti
+      simp [det3_eq] at h1 h2 h3
+  · intro i j lam hlam _
     have hi1 : ∀ k : Fin 4, ![1, 1, 1, 1] k = (1 : ℝ) := fun k => by fin_cases k <;> rfl
     rw [hi1 i, hi1 j]
-    fin_cases i <;> fin_cases j <;>
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hanti
-    all_goals
-      try (have h0 := congrFun hanti 0; simp at h0; linarith)
-      try (have h1 := congrFun hanti 1; simp at h1; linarith)
+    linarith
 
 /-- Satisfiability example 2: 5-gon normals in `c^⊥` (`c = ![0, 0, 1]`) with `A = ![1,1,1,1,1]`,
 all positively spanning triples positive (and no antiparallel pairs), yielding `τ`. -/
@@ -1033,7 +1029,7 @@ example :
   dsimp only
   apply farkas_3d_converse ![0, 0, 1] (by intro h; have := congrFun h 2; norm_num at this)
     ![![1, 0, 0], ![1, 1, 0], ![-1, 2, 0], ![-1, -1, 0], ![1, -2, 0]] ![1, 1, 1, 1, 1]
-  · intro k; fin_cases k <;> simp [dotProduct_fin3]
+  · intro k; fin_cases k <;> simp
   · intro k h; fin_cases k <;> [ (have := congrFun h 0; norm_num at this);
       (have := congrFun h 0; norm_num at this);
       (have := congrFun h 0; norm_num at this);

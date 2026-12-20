@@ -301,11 +301,11 @@ private noncomputable def ex21_F : S0xFac 9 s0x_S24 ex21_x where
   zero t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex21_N, ex21_x, PiLp.inner_apply, Fin.sum_univ_three, PiLp.norm_sq_eq_of_L2]; try norm_num)
+      norm_num [ex21_N, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]
   neg t v hv := by
     fin_cases t <;> fin_cases v <;>
       (try (exfalso; revert hv; decide)) <;>
-      (simp [ex21_N, ex21_x, PiLp.inner_apply, Fin.sum_univ_three, PiLp.norm_sq_eq_of_L2]; try norm_num)
+      norm_num [ex21_N, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]
 
 /-- **Section 5 (`q98_e0crown_b0t2_pass`):** rational point satisfying `CbarIn`, `OB1`, `FaceE0High`,
 `¬ CpDepthOK`, and `B0t2IntHyp` at `l = 19/20` via `rForm` (`i0 = 0, L = 1`). -/
@@ -316,37 +316,37 @@ theorem q98_e0crown_b0t2_pass_witness :
       B0t2IntHyp x F := by
   refine ⟨ex21_x, ex21_F, ?_, ?_, ?_, ?_, ?_⟩
   · have hdet : det24 ex21_x = -13/10 := by
-      simp [det24, vol3, det3, cross, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      simp [det24, vol3, ex21_x]; norm_num
     have ha3 : oblX0 ex21_x 3 = 1 := by
-      rw [oblX0, vol3, hdet]; simp [det3, cross, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      rw [oblX0, vol3, hdet]; simp [ex21_x]; norm_num
     have hb3 : oblX2 ex21_x 3 = 9/10 := by
-      rw [oblX2, vol3, hdet]; simp [det3, cross, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      rw [oblX2, vol3, hdet]; simp [ex21_x]; norm_num
     have hc3 : oblX6 ex21_x 3 = 9/10 := by
-      rw [oblX6, vol3, hdet]; simp [det3, cross, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      rw [oblX6, vol3, hdet]; simp [ex21_x]; norm_num
     have ha4 : oblX0 ex21_x 4 = 1 := by
-      rw [oblX0, vol3, hdet]; simp [det3, cross, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      rw [oblX0, vol3, hdet]; simp [ex21_x]; norm_num
     have hb4 : oblX2 ex21_x 4 = 1/10 := by
-      rw [oblX2, vol3, hdet]; simp [det3, cross, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      rw [oblX2, vol3, hdet]; simp [ex21_x]; norm_num
     have hc4 : oblX6 ex21_x 4 = 1 := by
-      rw [oblX6, vol3, hdet]; simp [det3, cross, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      rw [oblX6, vol3, hdet]; simp [ex21_x]; norm_num
     have ha5 : oblX0 ex21_x 5 = 1 := by
-      rw [oblX0, vol3, hdet]; simp [det3, cross, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      rw [oblX0, vol3, hdet]; simp [ex21_x]; norm_num
     have hb5 : oblX2 ex21_x 5 = 1 := by
-      rw [oblX2, vol3, hdet]; simp [det3, cross, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      rw [oblX2, vol3, hdet]; simp [ex21_x]; norm_num
     have hc5 : oblX6 ex21_x 5 = 1/10 := by
-      rw [oblX6, vol3, hdet]; simp [det3, cross, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+      rw [oblX6, vol3, hdet]; simp [ex21_x]; norm_num
     have hw3 : omega3 ex21_x = 4/5 := by simp [omega3, ha3, hb3, hc3]; norm_num
     have hw4 : omega4 ex21_x = 10 := by simp [omega4, ha4, hb4, hc4]
     have hw5 : omega5 ex21_x = 10 := by simp [omega5, ha5, hb5, hc5]
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [Delta24, hw3, hw4, hw5] <;> norm_num
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [Delta24, hw3, hw4, hw5]
   · refine ⟨?_, ?_, ?_⟩ <;>
     · simp [ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
   · refine ⟨?_, Or.inl ?_, Or.inl ?_, Or.inl ?_, Or.inl ?_, Or.inl ?_⟩ <;>
-    · simp [a236Q, det24, vol3, det3, cross, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
+    · simp [a236Q, det24, vol3, cross, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
   · intro hcp
     apply hcp.2.2.2.2.1
     refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    · simp [cp_wL, omega3, oblX0, oblX2, oblX6, det24, vol3, det3, cross, ex21_x,
+    · simp [cp_wL, omega3, oblX0, oblX2, oblX6, det24, vol3, ex21_x,
         PiLp.inner_apply, Fin.sum_univ_three]; norm_num
   · refine ⟨19/20, by norm_num, by norm_num, ?_, ?_, ?_, Or.inl ⟨0, 1, fun j => ?_⟩⟩
     · simp [ex21_F, t2W, ex21_N, ex21_x, PiLp.inner_apply, Fin.sum_univ_three]; norm_num

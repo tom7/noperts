@@ -18,11 +18,10 @@ theorem aq_pb_pos {a b p q PW C4 : ℝ} (ha : 0 < a) (hb : 0 < b) (hC4 : 0 < C4)
   exact lt_of_mul_lt_mul_left this hC4.le
 
 /-- A148 1b (9): `f ≤ u` where `u = (1-s)/t` (written `1 - s = t u`). -/
-theorem u_ge_f {a b c d e f s t u p q r J8 I8 : ℝ} (ha : 0 < a) (hf : 0 < f)
+theorem u_ge_f {a b c d f s t u p q r J8 I8 : ℝ} (ha : 0 < a)
     (hs : 0 < s) (ht : 0 < t) (hca : 1 - a < c) (hfb : 1 - d ≤ f)
     (hu : 1 - s = t * u)
     (hp : p = 1 - s * (1 - a) - t * (1 - d)) (hr : r = s * c + t * f)
-    (hq : q = s * b + t * e)
     (hr1 : r ≤ 1) (hJ8 : 0 ≤ J8)
     (inc1 : p * I8 + q * J8 = 1 - r) (inc2 : a * I8 + b * J8 = 1 - c)
     (hapb : 0 < a * q - p * b) : f ≤ u := by
@@ -39,8 +38,7 @@ theorem u_ge_f {a b c d e f s t u p q r J8 I8 : ℝ} (ha : 0 < a) (hf : 0 < f)
   have h0 : 0 ≤ a * (u - f) + ((1 - d) - u) * (1 - c) := by
     have : 0 ≤ t * (a * (u - f) + ((1 - d) - u) * (1 - c)) := by
       rw [← e2, ← e1]; exact mul_nonneg hapb.le hJ8
-    by_contra hneg; push Not at hneg
-    nlinarith [mul_neg_of_pos_of_neg ht hneg]
+    exact nonneg_of_mul_nonneg_right this ht
   -- 1 - r = s(1-c) + t(u - f) ≥ 0
   have e3 : 1 - r = s * (1 - c) + t * (u - f) := by
     have hs' : s = 1 - t * u := by linarith
@@ -54,10 +52,7 @@ theorem u_ge_f {a b c d e f s t u p q r J8 I8 : ℝ} (ha : 0 < a) (hf : 0 < f)
     nlinarith [mul_nonpos_of_nonneg_of_nonpos hc1.le hh, mul_pos ha hfu]
   have : a * (f - u) ≤ (f - u) * (1 - c) := by
     nlinarith [mul_le_mul_of_nonneg_right hfb hc1.le, mul_pos hb1 hc1]
-  have hmul : a * (f - u) ≤ (f - u) * (1 - c) := this
-  have : a ≤ 1 - c := by
-    by_contra hh; push Not at hh
-    nlinarith [mul_lt_mul_of_pos_right hh hfu]
+  have : a ≤ 1 - c := le_of_mul_le_mul_right (by rwa [mul_comm (f - u) (1 - c)] at this) hfu
   linarith
 
 /-- A148 1b: `B0 ≥ 0` and `A0 ≥ 0` from (1), (2), facet-8 incidence at 4, `0 ≤ J8 < 1`. -/
@@ -115,7 +110,7 @@ theorem gram_identity {l i j k Y E B Δ μ R0 z G0 det : ℝ}
   rw [this]; subst hΔ
   ring
 
-theorem eq25 {M0 D δ L : ℝ} (hL : 1 ≤ L) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1) (hM : M0 = D - 1 + L * δ)
+theorem eq25 {M0 D δ L : ℝ} (hL : 1 ≤ L) (hδ1 : δ ≤ 1) (hM : M0 = D - 1 + L * δ)
     (hD : 0 ≤ D) : M0 + 1 ≤ L * (D + 1) := by
   subst hM; nlinarith [mul_nonneg (sub_nonneg.2 hL) hD, mul_nonneg (sub_nonneg.2 hδ1) (by linarith : (0:ℝ) ≤ L)]
 
