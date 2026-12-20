@@ -184,7 +184,6 @@ theorem fi (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (a b : Fin 7) :
     ⟪x a - x b, F.N t⟫ = F.f t (x a) - F.f t (x b) := by
   rw [real_inner_comm]; exact F.inner_sub t a b
 
-set_option maxHeartbeats 2000000 in
 /-- **A57 sec. 1d (the split)**: at a tangent-line parameter `0 < τ < 1` with `p r0 < 1`
 (`n5 > 0`), `τ < (p + m) r0` (`TA + TB > 0`), `n6, n8 > 0` and the depth rows `6, 4 > 5 > 2, 1, 0`,
 the view `(T_τ, -N3)` gives `SplitAny` (rim `1-6-4-3-5-2`, base `16`, corner `5`), when `n3(E) > 0`. -/
@@ -215,7 +214,7 @@ theorem enSplit (W : WD x F) (hV : 0 < ⟪F.N 3, x 6 - x 2⟫) {τ : ℝ} (h0 : 
     have e : ⟪x 3, T⟫ - ⟪x 0, T⟫ = s * (⟪x 4, T⟫ - ⟪x 0, T⟫) + t * (⟪x 5, T⟫ - ⟪x 0, T⟫) := by
       rw [← inner_sub_left, hx3, inner_add_left, real_inner_smul_left, real_inner_smul_left, inner_sub_left,
         inner_sub_left]
-    nlinarith [mul_pos hs (sub_pos.2 z54), mul_pos (by linarith : (0:ℝ) < s + t - 1) (sub_pos.2 z05)]
+    nlinarith only [e, mul_pos hs (sub_pos.2 z54), mul_pos hst (sub_pos.2 z05)]
   -- heights
   obtain ⟨a, b, ha, hb, hdec⟩ := enT_dec W h0 h1
   have hlin : ∀ (u v : ℝ³) (c d : ℝ), enH F T (c • u + d • v) = c * enH F T u + d * enH F T v := by
@@ -260,7 +259,7 @@ theorem enSplit (W : WD x F) (hV : 0 < ⟪F.N 3, x 6 - x 2⟫) {τ : ℝ} (h0 : 
         + (enR0 F τ * enH F T (x 0 - x 2)) * n3N - (F5 x * enH F T (x 0 - x 2)) * e4
     have : 0 < ⟪F.N 3, x 6 - x 2⟫ * enH F T (x 0 - x 2) - ⟪F.N 3, x 0 - x 2⟫ * enH F T (x 6 - x 2) := by
       rw [hA2, hE]
-      nlinarith [mul_pos hV (mul_pos (neg_pos.2 g5) (neg_pos.2 t1)), mul_pos (sub_pos.2 hαε) (mul_pos g1 t5)]
+      nlinarith only [mul_pos hV (mul_pos (neg_pos.2 g5) (neg_pos.2 t1)), mul_pos (sub_pos.2 hαε) (mul_pos g1 t5)]
     have h' : 0 < ⟪F.N 3, x 0 - x 2⟫ * enR0 F τ * enH F T (x 5 - x 0) := by
       rw [key]; exact mul_pos (mul_pos hF5 h0) this
     exact pos_of_mul_pos_right h' (mul_pos hα hr).le
@@ -287,11 +286,10 @@ theorem enSplit (W : WD x F) (hV : 0 < ⟪F.N 3, x 6 - x 2⟫) {τ : ℝ} (h0 : 
     have K : 0 < a * t + b * (1 - s) := by
       have : t * ⟪F.N 8, T⟫ = ⟪F.N 8, x 4 - x 0⟫ * (a * t + b * (1 - s)) := by
         rw [n8T]; linear_combination b * n8a
-      have := mul_pos ht h8
-      nlinarith
+      exact pos_of_mul_pos_right (this ▸ mul_pos ht h8) n8M.le
     have : a * enH F T (x 3 - x 4) = enH F T (x 5 - x 0) * (a * t + b * (1 - s)) := by
       rw [e]; linear_combination (s - 1) * hMN
-    nlinarith [mul_pos hNp K]
+    exact pos_of_mul_pos_right (this.symm ▸ mul_pos hNp K) ha.le
   have h53 : 0 < enH F T (x 5 - x 3) := by
     have e : enH F T (x 5 - x 3) = (1 - t) * enH F T (x 5 - x 0) - s * enH F T (x 4 - x 0) := by
       rw [show x 5 - x 3 = (x 5 - x 0) - (x 3 - x 0) by abel, hsub, hx3, hlin]; ring
@@ -304,23 +302,22 @@ theorem enSplit (W : WD x F) (hV : 0 < ⟪F.N 3, x 6 - x 2⟫) {τ : ℝ} (h0 : 
     have K : 0 < a * (1 - t) + b * s := by
       have : s * ⟪F.N 6, T⟫ = ⟪F.N 6, x 5 - x 0⟫ * (a * (1 - t) + b * s) := by
         rw [n6T]; linear_combination a * n6a
-      have := mul_pos hs h6
-      nlinarith
+      exact pos_of_mul_pos_right (this ▸ mul_pos hs h6) n6N.le
     have : a * enH F T (x 5 - x 3) = enH F T (x 5 - x 0) * (a * (1 - t) + b * s) := by
       rw [e]; linear_combination (-s) * hMN
-    nlinarith [mul_pos hNp K]
+    exact pos_of_mul_pos_right (this.symm ▸ mul_pos hNp K) ha.le
   have hA2p : 0 < enH F T (x 0 - x 2) := by
     rw [hA2, real_inner_comm (F.N 1) T, real_inner_comm (F.N 5) T, f1e, f5e]
     have := mul_pos (neg_pos.2 g5) g1
-    nlinarith [mul_pos this (sub_pos.2 hAB)]
+    nlinarith only [mul_pos this (sub_pos.2 hAB)]
   have h25 : enH F T (x 2 - x 5) < 0 := by
     have : enH F T (x 2 - x 5) = -(enH F T (x 5 - x 0) + enH F T (x 0 - x 2)) := by
       rw [show x 2 - x 5 = -((x 5 - x 0) + (x 0 - x 2)) by abel]; unfold enH
       simp only [inner_neg_left, inner_add_left]; ring
-    rw [this]; linarith
+    rw [this]; exact neg_neg_of_pos (add_pos hNp hA2p)
   have h12 : enH F T (x 1 - x 2) < 0 := by
     unfold enH; rw [fi, fi, F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 1 1 (by decide)]
-    nlinarith [mul_pos g1 t5]
+    nlinarith only [mul_pos g1 t5]
   have hCC : 0 < ⟪x 6 - x 1, x 6 - x 1⟫ := real_inner_self_pos.2 (fun h => by
     have := F.neg 1 2 (by decide); have h2 := fi F 0 6 1
     rw [h, inner_zero_left, F.zero 0 1 (by decide)] at h2; linarith [F.neg 0 6 (by decide)])
@@ -343,17 +340,17 @@ theorem enSplit (W : WD x F) (hV : 0 < ⟪F.N 3, x 6 - x 2⟫) {τ : ℝ} (h0 : 
   · intro i hi j hj hjc
     rcases rowsEZ i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
       ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · exact enRow F T (x 4 - x 6) (x 6 - x 5) _ _ 1 (by rw [d]; linarith) (by nlinarith [mul_pos hCC h46])
-    · exact enRow F T (x 4 - x 6) (x 4 - x 5) _ _ 1 (by rw [d]; linarith) (by nlinarith [mul_pos hCC h46])
-    · exact enRow F T (x 3 - x 4) (x 4 - x 5) _ _ 1 (by rw [d]; linarith) (by nlinarith [mul_pos hCC h34])
-    · exact enRow F T (x 3 - x 4) (x 3 - x 5) _ _ 1 (by rw [d]; linarith) (by nlinarith [mul_pos hCC h34])
-    · exact enRow F T (x 5 - x 3) (x 3 - x 5) _ _ 1 (by rw [d]; linarith) (by nlinarith [mul_pos hCC h53])
+    · exact enRow F T (x 4 - x 6) (x 6 - x 5) _ _ 1 (by rw [d]; linarith) (by simpa only [one_mul] using mul_pos hCC h46)
+    · exact enRow F T (x 4 - x 6) (x 4 - x 5) _ _ 1 (by rw [d]; linarith) (by simpa only [one_mul] using mul_pos hCC h46)
+    · exact enRow F T (x 3 - x 4) (x 4 - x 5) _ _ 1 (by rw [d]; linarith) (by simpa only [one_mul] using mul_pos hCC h34)
+    · exact enRow F T (x 3 - x 4) (x 3 - x 5) _ _ 1 (by rw [d]; linarith) (by simpa only [one_mul] using mul_pos hCC h34)
+    · exact enRow F T (x 5 - x 3) (x 3 - x 5) _ _ 1 (by rw [d]; linarith) (by simpa only [one_mul] using mul_pos hCC h53)
     · exact enRow F T (x 2 - x 5) (x 2 - x 5) _ _ (-1) (by rw [d]; linarith)
-        (by nlinarith [mul_pos hCC (neg_pos.2 h25)])
+        (by simpa only [neg_one_mul, mul_neg] using mul_pos hCC (neg_pos.2 h25))
     · exact enRow F T (x 1 - x 2) (x 2 - x 5) _ _ (-1) (by rw [d]; linarith)
-        (by nlinarith [mul_pos hCC (neg_pos.2 h12)])
+        (by simpa only [neg_one_mul, mul_neg] using mul_pos hCC (neg_pos.2 h12))
     · exact enRow F T (x 1 - x 2) (x 1 - x 5) _ _ (-1) (by rw [d]; linarith)
-        (by nlinarith [mul_pos hCC (neg_pos.2 h12)])
+        (by simpa only [neg_one_mul, mul_neg] using mul_pos hCC (neg_pos.2 h12))
 
 /-! ## A57 sec. 1b-1c: the endpoint, reduced to the metric package `EnMetric` -/
 
@@ -530,7 +527,6 @@ theorem en_coord (F : S0xFac 9 s0x_S24 x) (τ : ℝ) : enT F τ =
       (hh x * enR0 F τ + τ) • (x 6 - x 1) := by
   unfold enT; rw [Wv_rep F]; unfold pp; module
 
-set_option maxHeartbeats 4000000 in
 /-- **A57 sec. 1c-1d at one parameter**: `θ < τ < min(1, x6)` with `F(d0, τ) > 0` gives the split. -/
 theorem enEnd_at (W : WD x F) (hST : StrictTan x F) (hD5d : D5 x ≤ enD0 x) (hD4d : D4 x ≤ enD0 x)
     (hθd : th x * enD0 x ≤ hh x) (hd1 : enD0 x ≤ 1) (hcap : 1 ≤ (pp x + mm x) * enR0 F 1)
@@ -574,9 +570,13 @@ theorem enEnd_at (W : WD x F) (hST : StrictTan x F) (hD5d : D5 x ≤ enD0 x) (hD
   have hp : pp x * enR0 F τ < 1 := by
     have a1 := mul_le_mul_of_nonneg_left hrθ hp0.le
     have a2 := mul_lt_mul_of_pos_right hST.hp (enR0_pos W hθ0.le hθ1.le)
-    nlinarith
+    calc
+      pp x * enR0 F τ ≤ pp x * enR0 F (th x) := a1
+      _ < ys F * enR0 F (th x) := a2
+      _ = 1 := by rw [mul_comm, hr0ys]
   have hm := mm_pos F W.H.hO W.H.hR
-  have hAB : τ < (pp x + mm x) * enR0 F τ := by nlinarith [mul_le_mul_of_nonneg_left hr1 (add_pos hp0 hm).le]
+  have hAB : τ < (pp x + mm x) * enR0 F τ := by
+    exact hτ1.trans_le (hcap.trans (mul_le_mul_of_nonneg_left hr1 (add_pos hp0 hm).le))
   -- `F(d, τ) > 0` for `0 <= d <= d0`
   have hd0 : 0 < enD0 x := lt_of_lt_of_le hD5 hD5d
   have hFF : ∀ d : ℝ, 0 ≤ d → d ≤ enD0 x → 0 < enFF F d τ := by
@@ -585,17 +585,16 @@ theorem enEnd_at (W : WD x F) (hST : StrictTan x F) (hD5d : D5 x ≤ enD0 x) (hD
       unfold enFF; ring
     have : 0 < enD0 x * enFF F d τ := by
       rw [e]
+      have hF0 := add_pos_of_pos_of_nonneg (mul_pos hr hQ) hδ
       rcases h0.lt_or_eq with h0 | h0
-      · have hF0 : 0 < enR0 F τ * QQ x + dlt x := by nlinarith [mul_pos hr hQ]
-        nlinarith [mul_nonneg (sub_nonneg.2 h1) hF0.le, mul_pos h0 hFd]
-      · subst h0
-        have : 0 < enD0 x - 0 := by linarith
-        nlinarith [mul_pos this (add_pos_of_pos_of_nonneg (mul_pos hr hQ) hδ)]
+      · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.2 h1) hF0.le) (mul_pos h0 hFd)
+      · subst d
+        simpa only [sub_zero, zero_mul, add_zero] using mul_pos hd0 hF0
     exact pos_of_mul_pos_right this hd0.le
   have F5p := hFF (D5 x) hD5.le hD5d
   have F4p := hFF (D4 x) hD4.le hD4d
   -- depth differences
-  have hb0p : 0 < DD x * (τ - th x) := mul_pos hD (by linarith)
+  have hb0p : 0 < DD x * (τ - th x) := mul_pos hD (sub_pos.2 hτθ)
   have z52 := en_z52 W τ
   have z42 := en_z42 W τ
   have z62 := en_zE F τ
@@ -607,59 +606,64 @@ theorem enEnd_at (W : WD x F) (hST : StrictTan x F) (hD5d : D5 x ≤ enD0 x) (hD
     have h1 : enR0 F (th x) * (QQ x - D5 x * dlt x) + dlt x - D5 x * PP x < 0 := by
       have : ys F * (enR0 F (th x) * (QQ x - D5 x * dlt x) + dlt x - D5 x * PP x) =
           (QQ x - D5 x * dlt x) - ys F * (D5 x * PP x - dlt x) := by linear_combination (QQ x - D5 x * dlt x) * hr0ys
-      by_contra hc; push Not at hc; have := mul_nonneg hys.le hc; linarith
+      exact neg_of_mul_neg_right (by rw [this]; exact g) hys.le
     unfold enFF
-    have := mul_le_mul_of_nonneg_right hrθ hq5.le
-    linarith
+    linarith only [h1, mul_le_mul_of_nonneg_right hrθ hq5.le]
   have h1L : 1 - lam x < enU x := by
     have : (enU x - (1 - lam x)) * ⟪F.N 3, x 0 - x 2⟫ = lam x * (⟪F.N 3, x 0 - x 2⟫ - ⟪F.N 3, x 6 - x 2⟫) := by
       linear_combination hua + hω
-    nlinarith [mul_pos hlam (sub_pos.2 hαε)]
+    exact sub_pos.1 (pos_of_mul_pos_left (this.symm ▸ mul_pos hlam (sub_pos.2 hαε)) hα.le)
   have hhη : hh x ≤ 1 - lam x := by have := W.H.hr; unfold hh; linarith
   have hF5u : F5 x * (enU x + D5 x) = 1 := by unfold enU D5; field_simp; ring
   have z5lt : ⟪x 5 - x 2, enT F τ⟫ < (DD x * (τ - th x)) / 2 := by
     rw [z52]
     have h2 : 2 * (th x * D5 x) < enU x + D5 x := by
-      nlinarith [mul_le_mul_of_nonneg_left hD5d hθ0.le, mul_lt_mul_of_pos_right hθ1 hD5]
-    nlinarith [mul_lt_mul_of_pos_left hFlt hF5, mul_lt_mul_of_pos_left h2 (mul_pos hF5 hb0p)]
+      linarith only [hθd, hhη, h1L, mul_le_mul_of_nonneg_left hD5d hθ0.le,
+        mul_lt_mul_of_pos_right hθ1 hD5]
+    nlinarith only [mul_lt_mul_of_pos_left hFlt hF5, mul_lt_mul_of_pos_left h2 (mul_pos hF5 hb0p),
+      congrArg (· * (DD x * (τ - th x))) hF5u]
   -- `z4 - z2 > (DD x * (τ - th x)) / 2`
   have hR1 : 1 < enRR x := by
     have : (enRR x - 1) * (⟪F.N 3, x 0 - x 2⟫ - ⟪F.N 3, x 6 - x 2⟫) =
         (1 - lam x) * ⟪F.N 3, x 6 - x 2⟫ + enKa x * ⟪F.N 3, x 0 - x 2⟫ := by
       linear_combination hRa + hω
     have : 0 < (enRR x - 1) * (⟪F.N 3, x 0 - x 2⟫ - ⟪F.N 3, x 6 - x 2⟫) := by
-      rw [this]; nlinarith [mul_pos (sub_pos.2 hlam1) hV, mul_nonneg hKa hα.le]
-    nlinarith [pos_of_mul_pos_left this (sub_pos.2 hαε).le]
+      rw [this]
+      exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.2 hlam1) hV) (mul_nonneg hKa hα.le)
+    exact sub_pos.1 (pos_of_mul_pos_left this (sub_pos.2 hαε).le)
   have hF4v : F4 x * (enV4 x + D4 x) = 1 := by unfold enV4 D4; field_simp; ring
   have z4gt : (DD x * (τ - th x)) / 2 < ⟪x 4 - x 2, enT F τ⟫ := by
     rw [z42]
     have hRR : enRR x = enV4 x + enKa x := rfl
-    have : 1 ≤ 2 * F4 x * enRR x := by nlinarith [mul_le_mul_of_nonneg_left (show D4 x ≤ enRR x + enKa x by linarith) hF4.le]
-    nlinarith [mul_pos hF4 F4p, mul_le_mul_of_nonneg_right this hb0p.le]
+    have hD4' : D4 x ≤ enRR x + enKa x := by linarith only [hD4d, hd1, hR1, hKa]
+    have hscale : 1 ≤ 2 * F4 x * enRR x := by
+      nlinarith only [mul_le_mul_of_nonneg_left hD4' hF4.le, hF4v, congrArg (F4 x * ·) hRR]
+    nlinarith only [mul_pos hF4 F4p, mul_le_mul_of_nonneg_right hscale hb0p.le]
   have z25 : ⟪x 2, enT F τ⟫ < ⟪x 5, enT F τ⟫ := by
-    have := mul_pos hF5 F5p; rw [← z52, inner_sub_left] at this; linarith
+    have := mul_pos hF5 F5p; rw [← z52, inner_sub_left] at this; exact sub_pos.1 this
   have z54 : ⟪x 5, enT F τ⟫ < ⟪x 4, enT F τ⟫ := by
-    rw [inner_sub_left] at z5lt z4gt; linarith
+    rw [inner_sub_left] at z5lt z4gt; linarith only [z5lt, z4gt]
   have z56 : ⟪x 5, enT F τ⟫ < ⟪x 6, enT F τ⟫ := by
-    rw [inner_sub_left] at z5lt z62; linarith
+    rw [inner_sub_left] at z5lt z62; linarith only [z5lt, z62, hb0p]
   have z12 := en_z12 W hz1 hτθ.le hτ1
-  have z15 : ⟪x 1, enT F τ⟫ < ⟪x 5, enT F τ⟫ := by rw [inner_sub_left] at z12; linarith
+  have z15 : ⟪x 1, enT F τ⟫ < ⟪x 5, enT F τ⟫ := by rw [inner_sub_left] at z12; exact (sub_pos.1 z12).trans z25
   -- `z0 < z1`
   have z05 : ⟪x 0, enT F τ⟫ < ⟪x 5, enT F τ⟫ := by
     have hO := W.H.hO
     have hh0 := W.H.hhp
     have hg : 0 < ⟪x 0 - x 1, x 0 - x 1⟫ := real_inner_self_pos.2 (fun h0 => by
       have := fi F 5 0 1; rw [h0, inner_zero_left, F.zero 5 1 (by decide)] at this
-      linarith [F.neg 5 0 (by decide)])
+      linarith only [this, F.neg 5 0 (by decide)])
     have e : ⟪x 0 - x 1, enT F τ⟫ = (pp x * enR0 F τ - 1) * ⟪x 0 - x 1, x 0 - x 1⟫ +
         (mm x * enR0 F τ + 1 - τ) * ⟪x 0 - x 1, x 2 - x 1⟫ + (hh x * enR0 F τ + τ) * ⟪x 0 - x 1, x 6 - x 1⟫ := by
       rw [en_coord F τ]; simp only [inner_add_right, real_inner_smul_right]
     have : ⟪x 0 - x 1, enT F τ⟫ < 0 := by
       rw [e]
-      nlinarith [mul_pos (sub_pos.2 hp) hg, mul_nonneg (by nlinarith [mul_pos hm hr] : (0:ℝ) ≤ mm x * enR0 F τ + 1 - τ)
-        (neg_nonneg.2 hO.1), mul_nonneg (by nlinarith [mul_pos hh0 hr] : (0:ℝ) ≤ hh x * enR0 F τ + τ)
-        (neg_nonneg.2 hO.2.1)]
-    rw [inner_sub_left] at this; linarith
+      have hM : 0 ≤ mm x * enR0 F τ + 1 - τ := by linarith only [mul_pos hm hr, hτ1]
+      have hH : 0 ≤ hh x * enR0 F τ + τ := (add_pos (mul_pos hh0 hr) hτ0).le
+      nlinarith only [mul_pos (sub_pos.2 hp) hg, mul_nonneg hM (neg_nonneg.2 hO.1),
+        mul_nonneg hH (neg_nonneg.2 hO.2.1)]
+    rw [inner_sub_left] at this; exact (sub_neg.1 this).trans z15
   -- facets 6, 8
   have h6 : 0 < ⟪F.N 6, enT F τ⟫ := by
     rw [en_n6 W]
@@ -669,7 +673,7 @@ theorem enEnd_at (W : WD x F) (hST : StrictTan x F) (hD5d : D5 x ≤ enD0 x) (hD
       unfold enX6
       linear_combination (enR0 F τ * lam x - τ) * hua + lam x * hrω - τ * hω
     have : 0 < enU x * ⟪F.N 3, x 0 - x 2⟫ * (enR0 F τ * lam x + lam x / D5 x - τ) := by
-      rw [key]; exact mul_pos hα (by linarith)
+      rw [key]; exact mul_pos hα (sub_pos.2 hτ6)
     exact pos_of_mul_pos_right this (mul_pos hu hα).le
   have h8 : 0 < ⟪F.N 8, enT F τ⟫ := by
     rw [en_n8 W]
@@ -680,7 +684,7 @@ theorem enEnd_at (W : WD x F) (hST : StrictTan x F) (hD5d : D5 x ≤ enD0 x) (hD
       have : ys F * (enR0 F (th x) * (1 - lam x) - 1 + th x + ((1 - lam x) + enKa x) / D4 x) =
           (1 - lam x) - ys F * ((1 - th x) - ((1 - lam x) + K4 x / F4 x) / D4 x) := by
         unfold enKa; linear_combination (1 - lam x) * hr0ys
-      nlinarith
+      exact pos_of_mul_pos_right (this.symm ▸ hC4) hys.le
     have hrθ' : enR0 F (th x) * ⟪F.N 3, WallEdges.Wv x⟫ = ⟪F.N 3, x 0 - x 2⟫ - th x * ⟪F.N 3, x 6 - x 2⟫ := by
       unfold enR0; field_simp
     have sl : ⟪F.N 3, WallEdges.Wv x⟫ * ((enR0 F τ * (1 - lam x) - 1 + τ) - (enR0 F (th x) * (1 - lam x) - 1 + th x)) =
@@ -689,9 +693,9 @@ theorem enEnd_at (W : WD x F) (hST : StrictTan x F) (hD5d : D5 x ≤ enD0 x) (hD
     have hd : 0 ≤ (enR0 F τ * (1 - lam x) - 1 + τ) - (enR0 F (th x) * (1 - lam x) - 1 + th x) := by
       have h0 : 0 ≤ ⟪F.N 3, WallEdges.Wv x⟫ * ((enR0 F τ * (1 - lam x) - 1 + τ) -
           (enR0 F (th x) * (1 - lam x) - 1 + th x)) := by
-        rw [sl]; exact mul_nonneg (by linarith) (by linarith)
-      by_contra hc; push Not at hc; nlinarith [mul_neg_of_pos_of_neg hω0 hc]
-    linarith
+        rw [sl]; exact mul_nonneg (sub_nonneg.2 hτθ.le) (sub_nonneg.2 hαε.le)
+      exact nonneg_of_mul_nonneg_right h0 hω0
+    linarith only [hd, g0]
   exact enSplit W hV hτ0 hτ1 hp hAB h6 h8 z25 z15 z05 z54 z56
 
 open Filter Topology in
