@@ -32,8 +32,8 @@ def upQ : Finset (Fin 9) := {0, 1, 2, 4, 6}
 /-- Its facets seen from behind at `-v`. -/
 def dnQ : Finset (Fin 9) := {3, 5, 7, 8}
 
-/-- **Region W14**: `w0`, `w1` in the cone of the rim 0143, `w` in the cone of the rim 03415, two free weights `n1`, `n2`. -/
-structure RegionW14 (a b h c e k s t w0 w1 w n1 n2 : ℝ) : Prop where
+/-- What every variant needs: `w0`, `w1` in the cone of the rim 0143, `w` in the cone of the rim 03415, a free weight `n1`.  It gives all relations of the chain except `y0 < y3`. -/
+structure RegionBase (a b h c e k s t w0 w1 w n1 : ℝ) : Prop where
   hs1 : 1 ≤ s
   hMH : k * b + h * e < a * e + b * c
   w0p : 0 < w0
@@ -63,6 +63,9 @@ structure RegionW14 (a b h c e k s t w0 w1 w n1 n2 : ℝ) : Prop where
   u2 : n1 * w0 < w * ((1 - t) * a - s * b - s * h + s) + h * (s + t - 1) * w1
   u3 : (1 - t) * ((t * a + (s - 1) * b - t * h + t) - (s + t - 1)) ≤ t * n1
   u4 : (1 - t) * ((t * a + (s - 1) * b - t * h + t) - (s + t - 1)) * w ≤ t * n1 * w0
+
+/-- **Region W14**: the base, and `y0 < y3` from the rows 3, 4 and 1, 4 of the rim 0143 with a free weight `n2`. -/
+structure RegionW14 (a b h c e k s t w0 w1 w n1 n2 : ℝ) : Prop extends RegionBase a b h c e k s t w0 w1 w n1 where
   n2p : 0 ≤ n2
   v1 : (1 - h) * (s + t - 1) * (w - w1 + 1) - ((1 - t) * a - s * b - s * h + s) ≤ n2
   v2 : n2 * w0 < (1 - h) * (s + t - 1) * w1 - w * ((1 - t) * a - s * b - s * h + s)
@@ -126,17 +129,32 @@ theorem chain_false (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t
   simp only [List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hq
   rcases hq with hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq <;> obtain ⟨rfl, rfl, rfl, rfl⟩ := hq <;> linarith
 
-theorem w14_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t w0 w1 w n1 n2 : ℝ}
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (hh1 : h ≤ 1)
-    (hC : (0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫ ∧ ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0) ∨ (⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 ∧ ⟪x 2 - x 0, x 3 - x 4⟫ ≤ 0))
-    (R : RegionW14 a b h c e k s t w0 w1 w n1 n2) : False := by
-  obtain ⟨hs1, -, w0p, w1p, w0w, p3, p0, p4, p2, p1, q3, q0, q4, q2, q1, r3, r0, r4, r2, r1, hkh, hf2, hfS, hA, hw, u1, u2, u3, u4, n2p, v1, v2⟩ := R
+/-- The vectors used, in terms of `x3 - x6`, `x4 - x6`, `x5 - x6`. -/
+theorem frame (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) :
+    (s + t - 1) • (x 0 - x 5) = (h * (s + t - 1)) • (x 3 - x 6) + ((1 - t) * a - s * b - s * h + s) • (x 4 - x 6) + ((t * a + (s - 1) * b - t * h + t) - (s + t - 1)) • (x 5 - x 6) ∧
+    (s + t - 1) • (x 3 - x 0) = ((1 - h) * (s + t - 1)) • (x 3 - x 6) + (-((1 - t) * a - s * b - s * h + s)) • (x 4 - x 6) + (-(t * a + (s - 1) * b - t * h + t)) • (x 5 - x 6) ∧
+    (s + t - 1) • (x 1 - x 4) = (1 - t) • (x 4 - x 6) + t • (x 5 - x 6) ∧
+    ∀ w, Y N (s + w * (s - 1)) (t + w * t) (-1) = (x 3 - x 6) + w • (x 4 - x 6) := by
+  have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
+  have h0 : x 0 - x 1 = (-a) • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1) := by simpa [rimCpt] using coord N L 0
+  have h36 : x 3 - x 6 = (x 3 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
+  have h46 : x 4 - x 6 = (x 4 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
+  have h56 : x 5 - x 6 = (x 5 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [h36, h46, h56, show x 0 - x 5 = (x 0 - x 1) - (x 5 - x 1) by abel, h0]; module
+  · rw [h36, h46, h56, show x 3 - x 0 = (x 3 - x 1) - (x 0 - x 1) by abel, h0]; module
+  · rw [h46, h56, show x 1 - x 4 = -(x 4 - x 1) by abel]; module
+  · intro w; rw [h36, h46]; unfold Y; module
+
+/-- The two rows of the rim 0143 in the plane of the facet 346, in terms of `x3 - x6`, `x4 - x6`, `x5 - x6`. -/
+theorem rows_0143 (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t w0 w1 w n1 : ℝ}
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionBase a b h c e k s t w0 w1 w n1) :
+    0 ≤ ⟪(1 - t) • (x 4 - x 6) + t • (x 5 - x 6), (x 3 - x 6) + w0 • (x 4 - x 6)⟫ ∧ 0 ≤ ⟪x 3 - x 4, (x 3 - x 6) + w1 • (x 4 - x 6)⟫ := by
+  obtain ⟨hs1, -, w0p, w1p, w0w, p3, p0, p4, p2, p1, q3, q0, q4, q2, q1, -⟩ := R
   have hs := H.hs
   have ht := H.ht
-  have ht0 : 0 < 1 - t := sub_pos.2 ht1
   have hsg : 0 < s + t - 1 := by linarith
   have hY2 := H.x2F7
-  have wp : 0 < w := w0p.trans w0w
   have R14 : 0 ≤ ⟪x 1 - x 4, Y N (s + w0 * (s - 1)) (t + w0 * t) (-1)⟫ := by
     have m6 := mul_pos w0p hY2
     have m8 := mul_pos w0p hsg
@@ -169,6 +187,27 @@ theorem w14_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2
       · refine le_of_eq ?_; simp [rimSgn, ffp]; ring
       · simp [rimSgn, ffp]; exact ht
     · left; simp [rimSgn, ffp]; linarith
+  obtain ⟨-, -, e14, yw⟩ := frame N L
+  rw [yw] at R14 R34
+  refine ⟨?_, R34⟩
+  rw [← e14, real_inner_smul_left]
+  exact mul_nonneg hsg.le R14
+
+/-- **The core**: in the base region only `y0 < y3` can be missing. -/
+theorem w14_core (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t w0 w1 w n1 : ℝ}
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1)
+    (hC : (0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫ ∧ ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0) ∨ (⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 ∧ ⟪x 2 - x 0, x 3 - x 4⟫ ≤ 0))
+    (R : RegionBase a b h c e k s t w0 w1 w n1) (Z : 0 < (s + t - 1) * ⟪x 3 - x 0, Y N (s + w * (s - 1)) (t + w * t) (-1)⟫) : False := by
+  have R' := R
+  obtain ⟨hs1, -, w0p, w1p, w0w, p3, p0, p4, p2, p1, q3, q0, q4, q2, q1, r3, r0, r4, r2, r1, hkh, hf2, hfS, hA, hw, u1, u2, u3, u4⟩ := R
+  obtain ⟨P14, R34⟩ := rows_0143 N hN ha2 hb0 L H R'
+  obtain ⟨e05, -, e14, yw⟩ := frame N L
+  have hs := H.hs
+  have ht := H.ht
+  have ht0 : 0 < 1 - t := sub_pos.2 ht1
+  have hsg : 0 < s + t - 1 := by linarith
+  have hY2 := H.x2F7
+  have wp : 0 < w := w0p.trans w0w
   have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
   have h2 : x 2 - x 1 = (-c) • (x 4 - x 1) + (-e) • (x 5 - x 1) + k • (x 3 - x 1) := by simpa [rimCpt] using coord N L 2
   have h0 : x 0 - x 1 = (-a) • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1) := by simpa [rimCpt] using coord N L 0
@@ -176,16 +215,8 @@ theorem w14_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2
   have h46 : x 4 - x 6 = (x 4 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
   have h56 : x 5 - x 6 = (x 5 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
   have e34 : x 3 - x 4 = (x 3 - x 6) + (-1 : ℝ) • (x 4 - x 6) := by module
-  have e14 : (s + t - 1) • (x 1 - x 4) = (1 - t) • (x 4 - x 6) + t • (x 5 - x 6) := by
-    rw [h46, h56, show x 1 - x 4 = -(x 4 - x 1) by abel]; module
-  have e05 : (s + t - 1) • (x 0 - x 5) = (h * (s + t - 1)) • (x 3 - x 6) + (((1 - t) * a - s * b - s * h + s)) • (x 4 - x 6) + ((t * a + (s - 1) * b - t * h + t) - (s + t - 1)) • (x 5 - x 6) := by
-    rw [h36, h46, h56, show x 0 - x 5 = (x 0 - x 1) - (x 5 - x 1) by abel, h0]; module
-  have e30 : (s + t - 1) • (x 3 - x 0) = ((1 - h) * (s + t - 1)) • (x 3 - x 6) + (-((1 - t) * a - s * b - s * h + s)) • (x 4 - x 6) + (-(t * a + (s - 1) * b - t * h + t)) • (x 5 - x 6) := by
-    rw [h36, h46, h56, show x 3 - x 0 = (x 3 - x 1) - (x 0 - x 1) by abel, h0]; module
   have e20 : (s + t - 1) • (x 2 - x 0) = ((k - h) * (s + t - 1)) • (x 3 - x 6) + (((1 - t) * c + s * e - s * k + s) - ((1 - t) * a - s * b - s * h + s)) • (x 4 - x 6) + ((t * (1 + c - k) - (s - 1) * e) - (t * a + (s - 1) * b - t * h + t)) • (x 5 - x 6) := by
     rw [h36, h46, h56, show x 2 - x 0 = (x 2 - x 1) - (x 0 - x 1) by abel, h2, h0]; module
-  have yw : ∀ w, Y N (s + w * (s - 1)) (t + w * t) (-1) = (x 3 - x 6) + w • (x 4 - x 6) := by
-    intro w; rw [h36, h46]; unfold Y; module
   have key := chain_false N hN L (v := ![s + w * (s - 1), t + w * t, -1]) (d := ![0, 0, 1]) (fun i => by
     have m6 := mul_pos wp hY2
     have m8 := mul_pos wp hsg
@@ -207,14 +238,11 @@ theorem w14_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2
     have := (mul_pos_iff_of_pos_left hsg).1 hij
     rw [inner_sub_left] at this; linarith
   have k1 := fun z => key (sw 0 5 z)
-  have k2 := fun z1 z2 => k1 z1 (sw 3 0 z2)
-  have k3 := fun z1 z2 z3 => k2 z1 z2 (sw 4 3 z3)
-  have k4 := fun z1 z2 z3 z4 => k3 z1 z2 z3 (sw 1 4 z4)
-  clear key k1 k2 k3 sw
-  have P14 := mul_nonneg hsg.le R14
-  rw [yw, ← real_inner_smul_left, e14] at P14
-  rw [yw, e34] at R34
-  rw [yw, ← real_inner_smul_left, ← real_inner_smul_left, ← real_inner_smul_left, ← real_inner_smul_left, e05, e30, e14,
+  have k3 := fun z1 z3 => k1 z1 (sw 3 0 Z) (sw 4 3 z3)
+  have k4 := fun z1 z3 z4 => k3 z1 z3 (sw 1 4 z4)
+  clear key k1 k3 sw Z
+  rw [e34] at R34
+  rw [yw, ← real_inner_smul_left, ← real_inner_smul_left, ← real_inner_smul_left, e05, e14,
     show x 4 - x 3 = (x 4 - x 6) + (-1 : ℝ) • (x 3 - x 6) by module] at k4
   have hC' : (0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫ ∧ ⟪(s + t - 1) • (x 0 - x 5), x 3 - x 4⟫ ≤ 0) ∨ (⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 ∧ ⟪(s + t - 1) • (x 2 - x 0), x 3 - x 4⟫ ≤ 0) := by
     simp only [real_inner_smul_left]
@@ -233,20 +261,19 @@ theorem w14_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2
   generalize ⟪x 4 - x 6, x 5 - x 6⟫ = bc at *
   generalize ⟪x 3 - x 6, x 3 - x 6⟫ = uu at *
   generalize ⟪x 4 - x 6, x 4 - x 6⟫ = bb at *
-  clear e34 e14 e05 e30 e20 yw h6 h2 h0 h36 h46 h56 R14 p3 p0 p4 p2 p1 q3 q0 q4 q2 q1 r3 r0 r4 r2 r1 hY2 hs1
+  clear e34 e14 e05 e20 yw h6 h2 h0 h36 h46 h56 R' p3 p0 p4 p2 p1 q3 q0 q4 q2 q1 r3 r0 r4 r2 r1 hY2 hs1
   have hh := H.hh
   clear H L
   generalize ((1 - t) * a - s * b - s * h + s) = F08 at *
   generalize (t * a + (s - 1) * b - t * h + t) = F7 at *
   generalize ((1 - t) * c + s * e - s * k + s) = F8 at *
   generalize (t * (1 + c - k) - (s - 1) * e) = Y2 at *
-  have hf0 : 0 ≤ F7 := hsg.le.trans hfS
   generalize s + t - 1 = S at *
   have D : 0 < bb - ub := by linarith
   have q34 := mul_nonneg (mul_pos hh hsg).le R34
   rcases hC' with ⟨g1, g2⟩ | ⟨g1, g2⟩
   · linarith [mul_nonneg (sub_nonneg.2 hfS) g1, mul_pos (sub_pos.2 hA) D]
-  · refine k4 ?_ ?_ ?_ ?_
+  · refine k4 ?_ ?_ ?_
     · have i1 := mul_nonneg (mul_nonneg ht0.le (sub_nonneg.2 u1)) (neg_nonneg.2 hUB)
       have i2 := mul_pos (mul_pos ht0 (sub_pos.2 u2)) hBB
       have i3 := mul_nonneg (sub_nonneg.2 u3) (neg_nonneg.2 hUC)
@@ -256,12 +283,6 @@ theorem w14_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2
         by_contra j; linarith [mul_pos ht (neg_pos.2 (not_le.1 j))]
       refine (mul_pos_iff_of_pos_left ht0).1 ?_
       linarith [mul_nonneg ht0.le q34, mul_nonneg n1p P14]
-    · have i1 := mul_nonneg (mul_nonneg ht0.le (sub_nonneg.2 v1)) (neg_nonneg.2 hUB)
-      have i2 := mul_pos (mul_pos ht0 (sub_pos.2 v2)) hBB
-      have i3 := mul_nonneg (add_nonneg (mul_nonneg ht0.le hf0) (mul_nonneg ht.le n2p)) (neg_nonneg.2 hUC)
-      have i4 := mul_nonneg (add_nonneg (mul_nonneg (mul_nonneg ht0.le hf0) wp.le) (mul_nonneg (mul_nonneg ht.le n2p) w0p.le)) (neg_nonneg.2 hBC)
-      refine (mul_pos_iff_of_pos_left ht0).1 ?_
-      linarith [mul_nonneg ht0.le (mul_nonneg (mul_nonneg (sub_nonneg.2 hh1) hsg.le) R34), mul_nonneg n2p P14]
     · refine (mul_pos_iff_of_pos_left (sub_pos.2 hkh)).1 ?_
       linarith [mul_pos (sub_pos.2 hw) D, mul_nonneg (sub_nonneg.2 hf2) (neg_nonneg.2 g1)]
     · by_contra hcon
@@ -272,6 +293,47 @@ theorem w14_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2
       have j3 : 0 ≤ t * uc := by linarith [mul_nonneg w0p.le (neg_nonneg.2 j2), mul_nonneg ht0.le (neg_nonneg.2 hUB)]
       have j4 : 0 ≤ t * (bc - uc) := mul_nonneg ht.le (by linarith)
       linarith [mul_pos ht0 hBB]
+
+theorem w14_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t w0 w1 w n1 n2 : ℝ}
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (hh1 : h ≤ 1)
+    (hC : (0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫ ∧ ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0) ∨ (⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 ∧ ⟪x 2 - x 0, x 3 - x 4⟫ ≤ 0))
+    (R : RegionW14 a b h c e k s t w0 w1 w n1 n2) : False := by
+  refine w14_core N hN hOB ha2 hb0 L H ht1 hC R.toRegionBase ?_
+  obtain ⟨P14, R34⟩ := rows_0143 N hN ha2 hb0 L H R.toRegionBase
+  obtain ⟨-, e30, -, yw⟩ := frame N L
+  have v1 := R.v1
+  have v2 := R.v2
+  have n2p := R.n2p
+  have w0p := R.w0p
+  have wp := w0p.trans R.w0w
+  have hfS := R.hfS
+  have ht := H.ht
+  have ht0 : 0 < 1 - t := sub_pos.2 ht1
+  have hsg : 0 < s + t - 1 := by linarith [R.hs1]
+  rw [yw, ← real_inner_smul_left, e30]
+  rw [show x 3 - x 4 = (x 3 - x 6) + (-1 : ℝ) • (x 4 - x 6) by module] at R34
+  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right] at P14 R34 ⊢
+  rw [real_inner_comm (x 3 - x 6) (x 4 - x 6)] at P14 R34 ⊢
+  rw [real_inner_comm (x 3 - x 6) (x 5 - x 6)] at P14 ⊢
+  rw [real_inner_comm (x 4 - x 6) (x 5 - x 6)] at P14 ⊢
+  obtain ⟨hUB, hUC, hBC⟩ := hOB
+  have hBB : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
+  generalize ⟪x 3 - x 6, x 4 - x 6⟫ = ub at *
+  generalize ⟪x 3 - x 6, x 5 - x 6⟫ = uc at *
+  generalize ⟪x 4 - x 6, x 5 - x 6⟫ = bc at *
+  generalize ⟪x 3 - x 6, x 3 - x 6⟫ = uu at *
+  generalize ⟪x 4 - x 6, x 4 - x 6⟫ = bb at *
+  clear R H L e30 yw hC
+  generalize ((1 - t) * a - s * b - s * h + s) = F08 at *
+  generalize (t * a + (s - 1) * b - t * h + t) = F7 at *
+  have hf0 : 0 ≤ F7 := hsg.le.trans hfS
+  generalize s + t - 1 = S at *
+  have i1 := mul_nonneg (mul_nonneg ht0.le (sub_nonneg.2 v1)) (neg_nonneg.2 hUB)
+  have i2 := mul_pos (mul_pos ht0 (sub_pos.2 v2)) hBB
+  have i3 := mul_nonneg (add_nonneg (mul_nonneg ht0.le hf0) (mul_nonneg ht.le n2p)) (neg_nonneg.2 hUC)
+  have i4 := mul_nonneg (add_nonneg (mul_nonneg (mul_nonneg ht0.le hf0) wp.le) (mul_nonneg (mul_nonneg ht.le n2p) w0p.le)) (neg_nonneg.2 hBC)
+  refine (mul_pos_iff_of_pos_left ht0).1 ?_
+  linarith [mul_nonneg ht0.le (mul_nonneg (mul_nonneg (sub_nonneg.2 hh1) hsg.le) R34), mul_nonneg n2p P14]
 
 /-- `RegionW14` for some ratios and weights, in the letters of the normal form. -/
 def RegionW14N (N : NF29 x) : Prop := ∃ w0 w1 w n1 n2, RegionW14 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t w0 w1 w n1 n2
