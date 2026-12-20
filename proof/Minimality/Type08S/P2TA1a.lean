@@ -90,8 +90,8 @@ theorem pic_KbT {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c c' d) (hT : I
     simp only [sub_self, inner_zero_left, sub_zero, hf2, zero_mul, mul_zero] at h1
     refine kD_pos hκ (L := ⟪(nfShape08 d E₁ E₂ E₃ θ 4) - d, e1⟫) (Y := ⟪(nfShape08 d E₁ E₂ E₃ θ 3) - d, e2⟫) (P := θ 2) ?_ hL hr p2
     linear_combination h2 - h1
-  have T1 := tgt_nf d E₁ E₂ E₃ θ hF hκ hkD hu d 3 5 3 4 _ (by simp [ddet, cp08]; try ring) t3
-  have T2 := tgt_nf d E₁ E₂ E₃ θ hF hκ hkD hu d 6 3 6 5 _ (by simp [ddet, cp08]; try ring) t0
+  have T1 := tgt_nf d E₁ E₂ E₃ θ hF hκ hkD hu d 3 5 3 4 _ (by simp [ddet, cp08]; ring) t3
+  have T2 := tgt_nf d E₁ E₂ E₃ θ hF hκ hkD hu d 6 3 6 5 _ (by simp [ddet, cp08]; ring) t0
   have T3 := tgt_eq d E₁ E₂ E₃ θ hF hu d 6 4 6 0 1 (by simp [ddet, cp08])
   have T4 := tgt_eq d E₁ E₂ E₃ θ hF hu d 6 4 6 5 (θ 0) (by simp [ddet, cp08])
   simp only [h66, sub_self, inner_zero_left, sub_zero, hf2, zero_mul, mul_zero] at T1 T2 T3 T4
@@ -225,7 +225,7 @@ theorem extra_KbT {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c c' d) (hT :
     have hn := det3_nfd d E₁ E₂ E₃ θ 2 4 2 1 2 3
     have hq : ddet (fun k => cp08 θ 4 k - cp08 θ 2 k) (fun k => cp08 θ 1 k - cp08 θ 2 k)
         (fun k => cp08 θ 3 k - cp08 θ 2 k) = - (θ 2 * (θ 4 + θ 5 - 1)) := by
-      simp [ddet, cp08]; try ring
+      simp [ddet, cp08]; ring
     rw [hq, hdet] at hn
     simp only [hb1, hb2, hb3, hf2, hYp, sub_zero, zero_sub, mul_zero, zero_mul, sub_self, add_zero] at hn
     have hz0 : ((⟪(nfShape08 d E₁ E₂ E₃ θ 4) - d, e3⟫ - κ) * ⟪nfShape08 d E₁ E₂ E₃ θ 1 - d, e1⟫ -
@@ -241,7 +241,7 @@ theorem extra_KbT {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c c' d) (hT :
     have hn := det3_nfd d E₁ E₂ E₃ θ 5 2 5 0 6 3
     have hq : ddet (fun k => cp08 θ 2 k - cp08 θ 5 k) (fun k => cp08 θ 0 k - cp08 θ 5 k)
         (fun k => cp08 θ 3 k - cp08 θ 6 k) = θ 3 * (θ 0 + θ 1 - 1) := by
-      simp [ddet, cp08]; try ring
+      simp [ddet, cp08]; ring
     rw [hq] at hn
     simp only [h66] at hn
     rw [hdet] at hn

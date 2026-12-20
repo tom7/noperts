@@ -99,8 +99,7 @@ theorem rho_0_4_1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   push Not at hT
   linarith [mul_pos a6 hT, mul_pos a1 a1, mul_pos a1 a2, mul_pos a1 a6, mul_pos a1 (neg_pos.mpr b1), mul_pos a1 (neg_pos.mpr b2), mul_pos a1 (neg_pos.mpr b3), mul_pos a1 (neg_pos.mpr b5), mul_pos a1 (neg_pos.mpr c1), mul_pos a1 (neg_pos.mpr c3), mul_pos a1 (neg_pos.mpr c4), mul_pos a1 (neg_pos.mpr c6), mul_pos a1 hs, mul_pos a1 ht, mul_pos a2 a2, mul_pos a2 a6, mul_pos a2 (neg_pos.mpr b1), mul_pos a2 (neg_pos.mpr b2), mul_pos a2 (neg_pos.mpr b3), mul_pos a2 (neg_pos.mpr b5), mul_pos a2 (neg_pos.mpr c1), mul_pos a2 (neg_pos.mpr c3), mul_pos a2 (neg_pos.mpr c4), mul_pos a2 (neg_pos.mpr c6), mul_pos a2 hs, mul_pos a2 ht, mul_pos a6 a6, mul_pos a6 (neg_pos.mpr b1), mul_pos a6 (neg_pos.mpr b2), mul_pos a6 (neg_pos.mpr b3), mul_pos a6 (neg_pos.mpr b5), mul_pos a6 (neg_pos.mpr c1), mul_pos a6 (neg_pos.mpr c3), mul_pos a6 (neg_pos.mpr c4), mul_pos a6 (neg_pos.mpr c6), mul_pos a6 hs, mul_pos a6 ht, mul_pos (neg_pos.mpr b1) (neg_pos.mpr b1), mul_pos (neg_pos.mpr b1) (neg_pos.mpr b2), mul_pos (neg_pos.mpr b1) (neg_pos.mpr b3), mul_pos (neg_pos.mpr b1) (neg_pos.mpr b5), mul_pos (neg_pos.mpr b1) (neg_pos.mpr c1), mul_pos (neg_pos.mpr b1) (neg_pos.mpr c3), mul_pos (neg_pos.mpr b1) (neg_pos.mpr c4), mul_pos (neg_pos.mpr b1) (neg_pos.mpr c6), mul_pos (neg_pos.mpr b1) hs, mul_pos (neg_pos.mpr b1) ht, mul_pos (neg_pos.mpr b2) (neg_pos.mpr b2), mul_pos (neg_pos.mpr b2) (neg_pos.mpr b3), mul_pos (neg_pos.mpr b2) (neg_pos.mpr b5), mul_pos (neg_pos.mpr b2) (neg_pos.mpr c1), mul_pos (neg_pos.mpr b2) (neg_pos.mpr c3), mul_pos (neg_pos.mpr b2) (neg_pos.mpr c4), mul_pos (neg_pos.mpr b2) (neg_pos.mpr c6), mul_pos (neg_pos.mpr b2) hs, mul_pos (neg_pos.mpr b2) ht, mul_pos (neg_pos.mpr b3) (neg_pos.mpr b3), mul_pos (neg_pos.mpr b3) (neg_pos.mpr b5), mul_pos (neg_pos.mpr b3) (neg_pos.mpr c1), mul_pos (neg_pos.mpr b3) (neg_pos.mpr c3), mul_pos (neg_pos.mpr b3) (neg_pos.mpr c4), mul_pos (neg_pos.mpr b3) (neg_pos.mpr c6), mul_pos (neg_pos.mpr b3) hs, mul_pos (neg_pos.mpr b3) ht, mul_pos (neg_pos.mpr b5) (neg_pos.mpr b5), mul_pos (neg_pos.mpr b5) (neg_pos.mpr c1), mul_pos (neg_pos.mpr b5) (neg_pos.mpr c3), mul_pos (neg_pos.mpr b5) (neg_pos.mpr c4), mul_pos (neg_pos.mpr b5) (neg_pos.mpr c6), mul_pos (neg_pos.mpr b5) hs, mul_pos (neg_pos.mpr b5) ht, mul_pos (neg_pos.mpr c1) (neg_pos.mpr c1), mul_pos (neg_pos.mpr c1) (neg_pos.mpr c3), mul_pos (neg_pos.mpr c1) (neg_pos.mpr c4), mul_pos (neg_pos.mpr c1) (neg_pos.mpr c6), mul_pos (neg_pos.mpr c1) hs, mul_pos (neg_pos.mpr c1) ht, mul_pos (neg_pos.mpr c3) (neg_pos.mpr c3), mul_pos (neg_pos.mpr c3) (neg_pos.mpr c4), mul_pos (neg_pos.mpr c3) (neg_pos.mpr c6), mul_pos (neg_pos.mpr c3) hs, mul_pos (neg_pos.mpr c3) ht, mul_pos (neg_pos.mpr c4) (neg_pos.mpr c4), mul_pos (neg_pos.mpr c4) (neg_pos.mpr c6), mul_pos (neg_pos.mpr c4) hs, mul_pos (neg_pos.mpr c4) ht, mul_pos (neg_pos.mpr c6) (neg_pos.mpr c6), mul_pos (neg_pos.mpr c6) hs, mul_pos (neg_pos.mpr c6) ht, mul_pos hs hs, mul_pos hs ht, mul_pos ht ht, mul_nonneg a1.le hg1, mul_nonneg a2.le hg1, mul_nonneg a6.le hg1, mul_nonneg (neg_pos.mpr b1).le hg1, mul_nonneg (neg_pos.mpr b2).le hg1, mul_nonneg (neg_pos.mpr b3).le hg1, mul_nonneg (neg_pos.mpr b5).le hg1, mul_nonneg (neg_pos.mpr c1).le hg1, mul_nonneg (neg_pos.mpr c3).le hg1, mul_nonneg (neg_pos.mpr c4).le hg1, mul_nonneg (neg_pos.mpr c6).le hg1, mul_nonneg hs.le hg1, mul_nonneg ht.le hg1, mul_nonneg hg1 hg1, mul_pos d0 a1, mul_pos d0 a2, mul_pos d0 a6, mul_pos d0 (neg_pos.mpr b1), mul_pos d0 (neg_pos.mpr b2), mul_pos d0 (neg_pos.mpr b3), mul_pos d0 (neg_pos.mpr b5), mul_pos d0 (neg_pos.mpr c1), mul_pos d0 (neg_pos.mpr c3), mul_pos d0 (neg_pos.mpr c4), mul_pos d0 (neg_pos.mpr c6), mul_pos d0 hs, mul_pos d0 ht, mul_pos d1 a1, mul_pos d1 a2, mul_pos d1 a6, mul_pos d1 (neg_pos.mpr b1), mul_pos d1 (neg_pos.mpr b2), mul_pos d1 (neg_pos.mpr b3), mul_pos d1 (neg_pos.mpr b5), mul_pos d1 (neg_pos.mpr c1), mul_pos d1 (neg_pos.mpr c3), mul_pos d1 (neg_pos.mpr c4), mul_pos d1 (neg_pos.mpr c6), mul_pos d1 hs, mul_pos d1 ht, mul_pos d4 a1, mul_pos d4 a2, mul_pos d4 a6, mul_pos d4 (neg_pos.mpr b1), mul_pos d4 (neg_pos.mpr b2), mul_pos d4 (neg_pos.mpr b3), mul_pos d4 (neg_pos.mpr b5), mul_pos d4 (neg_pos.mpr c1), mul_pos d4 (neg_pos.mpr c3), mul_pos d4 (neg_pos.mpr c4), mul_pos d4 (neg_pos.mpr c6), mul_pos d4 hs, mul_pos d4 ht, mul_pos d5 a1, mul_pos d5 a2, mul_pos d5 a6, mul_pos d5 (neg_pos.mpr b1), mul_pos d5 (neg_pos.mpr b2), mul_pos d5 (neg_pos.mpr b3), mul_pos d5 (neg_pos.mpr b5), mul_pos d5 (neg_pos.mpr c1), mul_pos d5 (neg_pos.mpr c3), mul_pos d5 (neg_pos.mpr c4), mul_pos d5 (neg_pos.mpr c6), mul_pos d5 hs, mul_pos d5 ht, mul_pos e0 a1, mul_pos e0 a2, mul_pos e0 a6, mul_pos e0 (neg_pos.mpr b1), mul_pos e0 (neg_pos.mpr b2), mul_pos e0 (neg_pos.mpr b3), mul_pos e0 (neg_pos.mpr b5), mul_pos e0 (neg_pos.mpr c1), mul_pos e0 (neg_pos.mpr c3), mul_pos e0 (neg_pos.mpr c4), mul_pos e0 (neg_pos.mpr c6), mul_pos e0 hs, mul_pos e0 ht, mul_pos e1 a1, mul_pos e1 a2, mul_pos e1 a6, mul_pos e1 (neg_pos.mpr b1), mul_pos e1 (neg_pos.mpr b2), mul_pos e1 (neg_pos.mpr b3), mul_pos e1 (neg_pos.mpr b5), mul_pos e1 (neg_pos.mpr c1), mul_pos e1 (neg_pos.mpr c3), mul_pos e1 (neg_pos.mpr c4), mul_pos e1 (neg_pos.mpr c6), mul_pos e1 hs, mul_pos e1 ht, mul_pos e2 a1, mul_pos e2 a2, mul_pos e2 a6, mul_pos e2 (neg_pos.mpr b1), mul_pos e2 (neg_pos.mpr b2), mul_pos e2 (neg_pos.mpr b3), mul_pos e2 (neg_pos.mpr b5), mul_pos e2 (neg_pos.mpr c1), mul_pos e2 (neg_pos.mpr c3), mul_pos e2 (neg_pos.mpr c4), mul_pos e2 (neg_pos.mpr c6), mul_pos e2 hs, mul_pos e2 ht, mul_pos e5 a1, mul_pos e5 a2, mul_pos e5 a6, mul_pos e5 (neg_pos.mpr b1), mul_pos e5 (neg_pos.mpr b2), mul_pos e5 (neg_pos.mpr b3), mul_pos e5 (neg_pos.mpr b5), mul_pos e5 (neg_pos.mpr c1), mul_pos e5 (neg_pos.mpr c3), mul_pos e5 (neg_pos.mpr c4), mul_pos e5 (neg_pos.mpr c6), mul_pos e5 hs, mul_pos e5 ht, mul_pos f0 a1, mul_pos f0 a2, mul_pos f0 a6, mul_pos f0 (neg_pos.mpr b1), mul_pos f0 (neg_pos.mpr b2), mul_pos f0 (neg_pos.mpr b3), mul_pos f0 (neg_pos.mpr b5), mul_pos f0 (neg_pos.mpr c1), mul_pos f0 (neg_pos.mpr c3), mul_pos f0 (neg_pos.mpr c4), mul_pos f0 (neg_pos.mpr c6), mul_pos f0 hs, mul_pos f0 ht, mul_pos f1 a1, mul_pos f1 a2, mul_pos f1 a6, mul_pos f1 (neg_pos.mpr b1), mul_pos f1 (neg_pos.mpr b2), mul_pos f1 (neg_pos.mpr b3), mul_pos f1 (neg_pos.mpr b5), mul_pos f1 (neg_pos.mpr c1), mul_pos f1 (neg_pos.mpr c3), mul_pos f1 (neg_pos.mpr c4), mul_pos f1 (neg_pos.mpr c6), mul_pos f1 hs, mul_pos f1 ht, mul_pos f4 a1, mul_pos f4 a2, mul_pos f4 a6, mul_pos f4 (neg_pos.mpr b1), mul_pos f4 (neg_pos.mpr b2), mul_pos f4 (neg_pos.mpr b3), mul_pos f4 (neg_pos.mpr b5), mul_pos f4 (neg_pos.mpr c1), mul_pos f4 (neg_pos.mpr c3), mul_pos f4 (neg_pos.mpr c4), mul_pos f4 (neg_pos.mpr c6), mul_pos f4 hs, mul_pos f4 ht, mul_pos f6 a1, mul_pos f6 a2, mul_pos f6 a6, mul_pos f6 (neg_pos.mpr b1), mul_pos f6 (neg_pos.mpr b2), mul_pos f6 (neg_pos.mpr b3), mul_pos f6 (neg_pos.mpr b5), mul_pos f6 (neg_pos.mpr c1), mul_pos f6 (neg_pos.mpr c3), mul_pos f6 (neg_pos.mpr c4), mul_pos f6 (neg_pos.mpr c6), mul_pos f6 hs, mul_pos f6 ht]
 
-theorem rho_0_4_2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_0_4_2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 4 - Y 0, Y 2 - Y 0, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   have e3 := H.hx3
@@ -111,12 +110,11 @@ theorem rho_0_4_2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     have := congrFun e3 1; simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hY0] at this; simp at this; linarith
   have e32 : Y 3 2 = s * Y 4 2 + t * Y 5 2 := by
     have := congrFun e3 2; simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hY0] at this; simp at this; linarith
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   rw [e30, e31, e32] at *
-  linarith [mul_pos hs a1, mul_pos hs a2, mul_pos hs a6, mul_pos hs d0, mul_pos hs d1, mul_pos hs d4, mul_pos hs d5, mul_pos hs e0, mul_pos hs e1, mul_pos hs e2, mul_pos hs e5, mul_pos hs f0, mul_pos hs f1, mul_pos hs f4, mul_pos hs f6, mul_pos hs (neg_pos.mpr b1), mul_pos hs (neg_pos.mpr b2), mul_pos hs (neg_pos.mpr b3), mul_pos hs (neg_pos.mpr b5), mul_pos hs (neg_pos.mpr c1), mul_pos hs (neg_pos.mpr c3), mul_pos hs (neg_pos.mpr c4), mul_pos hs (neg_pos.mpr c6), mul_nonneg hs.le hg1, mul_pos ht a1, mul_pos ht a2, mul_pos ht a6, mul_pos ht d0, mul_pos ht d1, mul_pos ht d4, mul_pos ht d5, mul_pos ht e0, mul_pos ht e1, mul_pos ht e2, mul_pos ht e5, mul_pos ht f0, mul_pos ht f1, mul_pos ht f4, mul_pos ht f6, mul_pos ht (neg_pos.mpr b1), mul_pos ht (neg_pos.mpr b2), mul_pos ht (neg_pos.mpr b3), mul_pos ht (neg_pos.mpr b5), mul_pos ht (neg_pos.mpr c1), mul_pos ht (neg_pos.mpr c3), mul_pos ht (neg_pos.mpr c4), mul_pos ht (neg_pos.mpr c6), mul_nonneg ht.le hg1, mul_pos p40 a1, mul_pos p40 a2, mul_pos p40 a6, mul_pos p40 d0, mul_pos p40 d1, mul_pos p40 d4, mul_pos p40 d5, mul_pos p40 e0, mul_pos p40 e1, mul_pos p40 e2, mul_pos p40 e5, mul_pos p40 f0, mul_pos p40 f1, mul_pos p40 f4, mul_pos p40 f6, mul_pos p40 (neg_pos.mpr b1), mul_pos p40 (neg_pos.mpr b2), mul_pos p40 (neg_pos.mpr b3), mul_pos p40 (neg_pos.mpr b5), mul_pos p40 (neg_pos.mpr c1), mul_pos p40 (neg_pos.mpr c3), mul_pos p40 (neg_pos.mpr c4), mul_pos p40 (neg_pos.mpr c6), mul_nonneg p40.le hg1, mul_pos p41 a1, mul_pos p41 a2, mul_pos p41 a6, mul_pos p41 d0, mul_pos p41 d1, mul_pos p41 d4, mul_pos p41 d5, mul_pos p41 e0, mul_pos p41 e1, mul_pos p41 e2, mul_pos p41 e5, mul_pos p41 f0, mul_pos p41 f1, mul_pos p41 f4, mul_pos p41 f6, mul_pos p41 (neg_pos.mpr b1), mul_pos p41 (neg_pos.mpr b2), mul_pos p41 (neg_pos.mpr b3), mul_pos p41 (neg_pos.mpr b5), mul_pos p41 (neg_pos.mpr c1), mul_pos p41 (neg_pos.mpr c3), mul_pos p41 (neg_pos.mpr c4), mul_pos p41 (neg_pos.mpr c6), mul_nonneg p41.le hg1, mul_pos p42 a1, mul_pos p42 a2, mul_pos p42 a6, mul_pos p42 d0, mul_pos p42 d1, mul_pos p42 d4, mul_pos p42 d5, mul_pos p42 e0, mul_pos p42 e1, mul_pos p42 e2, mul_pos p42 e5, mul_pos p42 f0, mul_pos p42 f1, mul_pos p42 f4, mul_pos p42 f6, mul_pos p42 (neg_pos.mpr b1), mul_pos p42 (neg_pos.mpr b2), mul_pos p42 (neg_pos.mpr b3), mul_pos p42 (neg_pos.mpr b5), mul_pos p42 (neg_pos.mpr c1), mul_pos p42 (neg_pos.mpr c3), mul_pos p42 (neg_pos.mpr c4), mul_pos p42 (neg_pos.mpr c6), mul_nonneg p42.le hg1, mul_pos p50 a1, mul_pos p50 a2, mul_pos p50 a6, mul_pos p50 d0, mul_pos p50 d1, mul_pos p50 d4, mul_pos p50 d5, mul_pos p50 e0, mul_pos p50 e1, mul_pos p50 e2, mul_pos p50 e5, mul_pos p50 f0, mul_pos p50 f1, mul_pos p50 f4, mul_pos p50 f6, mul_pos p50 (neg_pos.mpr b1), mul_pos p50 (neg_pos.mpr b2), mul_pos p50 (neg_pos.mpr b3), mul_pos p50 (neg_pos.mpr b5), mul_pos p50 (neg_pos.mpr c1), mul_pos p50 (neg_pos.mpr c3), mul_pos p50 (neg_pos.mpr c4), mul_pos p50 (neg_pos.mpr c6), mul_nonneg p50.le hg1, mul_pos p51 a1, mul_pos p51 a2, mul_pos p51 a6, mul_pos p51 d0, mul_pos p51 d1, mul_pos p51 d4, mul_pos p51 d5, mul_pos p51 e0, mul_pos p51 e1, mul_pos p51 e2, mul_pos p51 e5, mul_pos p51 f0, mul_pos p51 f1, mul_pos p51 f4, mul_pos p51 f6, mul_pos p51 (neg_pos.mpr b1), mul_pos p51 (neg_pos.mpr b2), mul_pos p51 (neg_pos.mpr b3), mul_pos p51 (neg_pos.mpr b5), mul_pos p51 (neg_pos.mpr c1), mul_pos p51 (neg_pos.mpr c3), mul_pos p51 (neg_pos.mpr c4), mul_pos p51 (neg_pos.mpr c6), mul_nonneg p51.le hg1, mul_pos p52 a1, mul_pos p52 a2, mul_pos p52 a6, mul_pos p52 d0, mul_pos p52 d1, mul_pos p52 d4, mul_pos p52 d5, mul_pos p52 e0, mul_pos p52 e1, mul_pos p52 e2, mul_pos p52 e5, mul_pos p52 f0, mul_pos p52 f1, mul_pos p52 f4, mul_pos p52 f6, mul_pos p52 (neg_pos.mpr b1), mul_pos p52 (neg_pos.mpr b2), mul_pos p52 (neg_pos.mpr b3), mul_pos p52 (neg_pos.mpr b5), mul_pos p52 (neg_pos.mpr c1), mul_pos p52 (neg_pos.mpr c3), mul_pos p52 (neg_pos.mpr c4), mul_pos p52 (neg_pos.mpr c6), mul_nonneg p52.le hg1]
+  linarith [mul_pos hs a1, mul_pos hs a2, mul_pos hs a6, mul_pos hs d0, mul_pos hs d1, mul_pos hs d4, mul_pos hs d5, mul_pos hs e0, mul_pos hs e1, mul_pos hs e2, mul_pos hs e5, mul_pos hs f0, mul_pos hs f1, mul_pos hs f4, mul_pos hs f6, mul_pos hs (neg_pos.mpr b1), mul_pos hs (neg_pos.mpr b2), mul_pos hs (neg_pos.mpr b3), mul_pos hs (neg_pos.mpr b5), mul_pos hs (neg_pos.mpr c1), mul_pos hs (neg_pos.mpr c3), mul_pos hs (neg_pos.mpr c4), mul_pos hs (neg_pos.mpr c6), mul_pos ht a1, mul_pos ht a2, mul_pos ht a6, mul_pos ht d0, mul_pos ht d1, mul_pos ht d4, mul_pos ht d5, mul_pos ht e0, mul_pos ht e1, mul_pos ht e2, mul_pos ht e5, mul_pos ht f0, mul_pos ht f1, mul_pos ht f4, mul_pos ht f6, mul_pos ht (neg_pos.mpr b1), mul_pos ht (neg_pos.mpr b2), mul_pos ht (neg_pos.mpr b3), mul_pos ht (neg_pos.mpr b5), mul_pos ht (neg_pos.mpr c1), mul_pos ht (neg_pos.mpr c3), mul_pos ht (neg_pos.mpr c4), mul_pos ht (neg_pos.mpr c6), mul_pos p40 a1, mul_pos p40 a2, mul_pos p40 a6, mul_pos p40 d0, mul_pos p40 d1, mul_pos p40 d4, mul_pos p40 d5, mul_pos p40 e0, mul_pos p40 e1, mul_pos p40 e2, mul_pos p40 e5, mul_pos p40 f0, mul_pos p40 f1, mul_pos p40 f4, mul_pos p40 f6, mul_pos p40 (neg_pos.mpr b1), mul_pos p40 (neg_pos.mpr b2), mul_pos p40 (neg_pos.mpr b3), mul_pos p40 (neg_pos.mpr b5), mul_pos p40 (neg_pos.mpr c1), mul_pos p40 (neg_pos.mpr c3), mul_pos p40 (neg_pos.mpr c4), mul_pos p40 (neg_pos.mpr c6), mul_pos p41 a1, mul_pos p41 a2, mul_pos p41 a6, mul_pos p41 d0, mul_pos p41 d1, mul_pos p41 d4, mul_pos p41 d5, mul_pos p41 e0, mul_pos p41 e1, mul_pos p41 e2, mul_pos p41 e5, mul_pos p41 f0, mul_pos p41 f1, mul_pos p41 f4, mul_pos p41 f6, mul_pos p41 (neg_pos.mpr b1), mul_pos p41 (neg_pos.mpr b2), mul_pos p41 (neg_pos.mpr b3), mul_pos p41 (neg_pos.mpr b5), mul_pos p41 (neg_pos.mpr c1), mul_pos p41 (neg_pos.mpr c3), mul_pos p41 (neg_pos.mpr c4), mul_pos p41 (neg_pos.mpr c6), mul_pos p42 a1, mul_pos p42 a2, mul_pos p42 a6, mul_pos p42 d0, mul_pos p42 d1, mul_pos p42 d4, mul_pos p42 d5, mul_pos p42 e0, mul_pos p42 e1, mul_pos p42 e2, mul_pos p42 e5, mul_pos p42 f0, mul_pos p42 f1, mul_pos p42 f4, mul_pos p42 f6, mul_pos p42 (neg_pos.mpr b1), mul_pos p42 (neg_pos.mpr b2), mul_pos p42 (neg_pos.mpr b3), mul_pos p42 (neg_pos.mpr b5), mul_pos p42 (neg_pos.mpr c1), mul_pos p42 (neg_pos.mpr c3), mul_pos p42 (neg_pos.mpr c4), mul_pos p42 (neg_pos.mpr c6), mul_pos p50 a1, mul_pos p50 a2, mul_pos p50 a6, mul_pos p50 d0, mul_pos p50 d1, mul_pos p50 d4, mul_pos p50 d5, mul_pos p50 e0, mul_pos p50 e1, mul_pos p50 e2, mul_pos p50 e5, mul_pos p50 f0, mul_pos p50 f1, mul_pos p50 f4, mul_pos p50 f6, mul_pos p50 (neg_pos.mpr b1), mul_pos p50 (neg_pos.mpr b2), mul_pos p50 (neg_pos.mpr b3), mul_pos p50 (neg_pos.mpr b5), mul_pos p50 (neg_pos.mpr c1), mul_pos p50 (neg_pos.mpr c3), mul_pos p50 (neg_pos.mpr c4), mul_pos p50 (neg_pos.mpr c6), mul_pos p51 a1, mul_pos p51 a2, mul_pos p51 a6, mul_pos p51 d0, mul_pos p51 d1, mul_pos p51 d4, mul_pos p51 d5, mul_pos p51 e0, mul_pos p51 e1, mul_pos p51 e2, mul_pos p51 e5, mul_pos p51 f0, mul_pos p51 f1, mul_pos p51 f4, mul_pos p51 f6, mul_pos p51 (neg_pos.mpr b1), mul_pos p51 (neg_pos.mpr b2), mul_pos p51 (neg_pos.mpr b3), mul_pos p51 (neg_pos.mpr b5), mul_pos p51 (neg_pos.mpr c1), mul_pos p51 (neg_pos.mpr c3), mul_pos p51 (neg_pos.mpr c4), mul_pos p51 (neg_pos.mpr c6), mul_pos p52 a1, mul_pos p52 a2, mul_pos p52 a6, mul_pos p52 d0, mul_pos p52 d1, mul_pos p52 d4, mul_pos p52 d5, mul_pos p52 e0, mul_pos p52 e1, mul_pos p52 e2, mul_pos p52 e5, mul_pos p52 f0, mul_pos p52 f1, mul_pos p52 f4, mul_pos p52 f6, mul_pos p52 (neg_pos.mpr b1), mul_pos p52 (neg_pos.mpr b2), mul_pos p52 (neg_pos.mpr b3), mul_pos p52 (neg_pos.mpr b5), mul_pos p52 (neg_pos.mpr c1), mul_pos p52 (neg_pos.mpr c3), mul_pos p52 (neg_pos.mpr c4), mul_pos p52 (neg_pos.mpr c6)]
 
-theorem rho_0_4_3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_0_4_3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 4 - Y 0, Y 3 - Y 0, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   have e3 := H.hx3
@@ -127,16 +125,15 @@ theorem rho_0_4_3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     have := congrFun e3 1; simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hY0] at this; simp at this; linarith
   have e32 : Y 3 2 = s * Y 4 2 + t * Y 5 2 := by
     have := congrFun e3 2; simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hY0] at this; simp at this; linarith
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   rw [e30, e31, e32] at *
-  linarith [mul_pos hs a1, mul_pos hs a2, mul_pos hs a6, mul_pos hs d0, mul_pos hs d1, mul_pos hs d4, mul_pos hs d5, mul_pos hs e0, mul_pos hs e1, mul_pos hs e2, mul_pos hs e5, mul_pos hs f0, mul_pos hs f1, mul_pos hs f4, mul_pos hs f6, mul_pos hs (neg_pos.mpr b1), mul_pos hs (neg_pos.mpr b2), mul_pos hs (neg_pos.mpr b3), mul_pos hs (neg_pos.mpr b5), mul_pos hs (neg_pos.mpr c1), mul_pos hs (neg_pos.mpr c3), mul_pos hs (neg_pos.mpr c4), mul_pos hs (neg_pos.mpr c6), mul_nonneg hs.le hg1, mul_pos ht a1, mul_pos ht a2, mul_pos ht a6, mul_pos ht d0, mul_pos ht d1, mul_pos ht d4, mul_pos ht d5, mul_pos ht e0, mul_pos ht e1, mul_pos ht e2, mul_pos ht e5, mul_pos ht f0, mul_pos ht f1, mul_pos ht f4, mul_pos ht f6, mul_pos ht (neg_pos.mpr b1), mul_pos ht (neg_pos.mpr b2), mul_pos ht (neg_pos.mpr b3), mul_pos ht (neg_pos.mpr b5), mul_pos ht (neg_pos.mpr c1), mul_pos ht (neg_pos.mpr c3), mul_pos ht (neg_pos.mpr c4), mul_pos ht (neg_pos.mpr c6), mul_nonneg ht.le hg1, mul_pos p40 a1, mul_pos p40 a2, mul_pos p40 a6, mul_pos p40 d0, mul_pos p40 d1, mul_pos p40 d4, mul_pos p40 d5, mul_pos p40 e0, mul_pos p40 e1, mul_pos p40 e2, mul_pos p40 e5, mul_pos p40 f0, mul_pos p40 f1, mul_pos p40 f4, mul_pos p40 f6, mul_pos p40 (neg_pos.mpr b1), mul_pos p40 (neg_pos.mpr b2), mul_pos p40 (neg_pos.mpr b3), mul_pos p40 (neg_pos.mpr b5), mul_pos p40 (neg_pos.mpr c1), mul_pos p40 (neg_pos.mpr c3), mul_pos p40 (neg_pos.mpr c4), mul_pos p40 (neg_pos.mpr c6), mul_nonneg p40.le hg1, mul_pos p41 a1, mul_pos p41 a2, mul_pos p41 a6, mul_pos p41 d0, mul_pos p41 d1, mul_pos p41 d4, mul_pos p41 d5, mul_pos p41 e0, mul_pos p41 e1, mul_pos p41 e2, mul_pos p41 e5, mul_pos p41 f0, mul_pos p41 f1, mul_pos p41 f4, mul_pos p41 f6, mul_pos p41 (neg_pos.mpr b1), mul_pos p41 (neg_pos.mpr b2), mul_pos p41 (neg_pos.mpr b3), mul_pos p41 (neg_pos.mpr b5), mul_pos p41 (neg_pos.mpr c1), mul_pos p41 (neg_pos.mpr c3), mul_pos p41 (neg_pos.mpr c4), mul_pos p41 (neg_pos.mpr c6), mul_nonneg p41.le hg1, mul_pos p42 a1, mul_pos p42 a2, mul_pos p42 a6, mul_pos p42 d0, mul_pos p42 d1, mul_pos p42 d4, mul_pos p42 d5, mul_pos p42 e0, mul_pos p42 e1, mul_pos p42 e2, mul_pos p42 e5, mul_pos p42 f0, mul_pos p42 f1, mul_pos p42 f4, mul_pos p42 f6, mul_pos p42 (neg_pos.mpr b1), mul_pos p42 (neg_pos.mpr b2), mul_pos p42 (neg_pos.mpr b3), mul_pos p42 (neg_pos.mpr b5), mul_pos p42 (neg_pos.mpr c1), mul_pos p42 (neg_pos.mpr c3), mul_pos p42 (neg_pos.mpr c4), mul_pos p42 (neg_pos.mpr c6), mul_nonneg p42.le hg1, mul_pos p50 a1, mul_pos p50 a2, mul_pos p50 a6, mul_pos p50 d0, mul_pos p50 d1, mul_pos p50 d4, mul_pos p50 d5, mul_pos p50 e0, mul_pos p50 e1, mul_pos p50 e2, mul_pos p50 e5, mul_pos p50 f0, mul_pos p50 f1, mul_pos p50 f4, mul_pos p50 f6, mul_pos p50 (neg_pos.mpr b1), mul_pos p50 (neg_pos.mpr b2), mul_pos p50 (neg_pos.mpr b3), mul_pos p50 (neg_pos.mpr b5), mul_pos p50 (neg_pos.mpr c1), mul_pos p50 (neg_pos.mpr c3), mul_pos p50 (neg_pos.mpr c4), mul_pos p50 (neg_pos.mpr c6), mul_nonneg p50.le hg1, mul_pos p51 a1, mul_pos p51 a2, mul_pos p51 a6, mul_pos p51 d0, mul_pos p51 d1, mul_pos p51 d4, mul_pos p51 d5, mul_pos p51 e0, mul_pos p51 e1, mul_pos p51 e2, mul_pos p51 e5, mul_pos p51 f0, mul_pos p51 f1, mul_pos p51 f4, mul_pos p51 f6, mul_pos p51 (neg_pos.mpr b1), mul_pos p51 (neg_pos.mpr b2), mul_pos p51 (neg_pos.mpr b3), mul_pos p51 (neg_pos.mpr b5), mul_pos p51 (neg_pos.mpr c1), mul_pos p51 (neg_pos.mpr c3), mul_pos p51 (neg_pos.mpr c4), mul_pos p51 (neg_pos.mpr c6), mul_nonneg p51.le hg1, mul_pos p52 a1, mul_pos p52 a2, mul_pos p52 a6, mul_pos p52 d0, mul_pos p52 d1, mul_pos p52 d4, mul_pos p52 d5, mul_pos p52 e0, mul_pos p52 e1, mul_pos p52 e2, mul_pos p52 e5, mul_pos p52 f0, mul_pos p52 f1, mul_pos p52 f4, mul_pos p52 f6, mul_pos p52 (neg_pos.mpr b1), mul_pos p52 (neg_pos.mpr b2), mul_pos p52 (neg_pos.mpr b3), mul_pos p52 (neg_pos.mpr b5), mul_pos p52 (neg_pos.mpr c1), mul_pos p52 (neg_pos.mpr c3), mul_pos p52 (neg_pos.mpr c4), mul_pos p52 (neg_pos.mpr c6), mul_nonneg p52.le hg1]
+  linarith [mul_pos hs a1, mul_pos hs a2, mul_pos hs a6, mul_pos hs d0, mul_pos hs d1, mul_pos hs d4, mul_pos hs d5, mul_pos hs e0, mul_pos hs e1, mul_pos hs e2, mul_pos hs e5, mul_pos hs f0, mul_pos hs f1, mul_pos hs f4, mul_pos hs f6, mul_pos hs (neg_pos.mpr b1), mul_pos hs (neg_pos.mpr b2), mul_pos hs (neg_pos.mpr b3), mul_pos hs (neg_pos.mpr b5), mul_pos hs (neg_pos.mpr c1), mul_pos hs (neg_pos.mpr c3), mul_pos hs (neg_pos.mpr c4), mul_pos hs (neg_pos.mpr c6), mul_pos ht a1, mul_pos ht a2, mul_pos ht a6, mul_pos ht d0, mul_pos ht d1, mul_pos ht d4, mul_pos ht d5, mul_pos ht e0, mul_pos ht e1, mul_pos ht e2, mul_pos ht e5, mul_pos ht f0, mul_pos ht f1, mul_pos ht f4, mul_pos ht f6, mul_pos ht (neg_pos.mpr b1), mul_pos ht (neg_pos.mpr b2), mul_pos ht (neg_pos.mpr b3), mul_pos ht (neg_pos.mpr b5), mul_pos ht (neg_pos.mpr c1), mul_pos ht (neg_pos.mpr c3), mul_pos ht (neg_pos.mpr c4), mul_pos ht (neg_pos.mpr c6), mul_pos p40 a1, mul_pos p40 a2, mul_pos p40 a6, mul_pos p40 d0, mul_pos p40 d1, mul_pos p40 d4, mul_pos p40 d5, mul_pos p40 e0, mul_pos p40 e1, mul_pos p40 e2, mul_pos p40 e5, mul_pos p40 f0, mul_pos p40 f1, mul_pos p40 f4, mul_pos p40 f6, mul_pos p40 (neg_pos.mpr b1), mul_pos p40 (neg_pos.mpr b2), mul_pos p40 (neg_pos.mpr b3), mul_pos p40 (neg_pos.mpr b5), mul_pos p40 (neg_pos.mpr c1), mul_pos p40 (neg_pos.mpr c3), mul_pos p40 (neg_pos.mpr c4), mul_pos p40 (neg_pos.mpr c6), mul_pos p41 a1, mul_pos p41 a2, mul_pos p41 a6, mul_pos p41 d0, mul_pos p41 d1, mul_pos p41 d4, mul_pos p41 d5, mul_pos p41 e0, mul_pos p41 e1, mul_pos p41 e2, mul_pos p41 e5, mul_pos p41 f0, mul_pos p41 f1, mul_pos p41 f4, mul_pos p41 f6, mul_pos p41 (neg_pos.mpr b1), mul_pos p41 (neg_pos.mpr b2), mul_pos p41 (neg_pos.mpr b3), mul_pos p41 (neg_pos.mpr b5), mul_pos p41 (neg_pos.mpr c1), mul_pos p41 (neg_pos.mpr c3), mul_pos p41 (neg_pos.mpr c4), mul_pos p41 (neg_pos.mpr c6), mul_pos p42 a1, mul_pos p42 a2, mul_pos p42 a6, mul_pos p42 d0, mul_pos p42 d1, mul_pos p42 d4, mul_pos p42 d5, mul_pos p42 e0, mul_pos p42 e1, mul_pos p42 e2, mul_pos p42 e5, mul_pos p42 f0, mul_pos p42 f1, mul_pos p42 f4, mul_pos p42 f6, mul_pos p42 (neg_pos.mpr b1), mul_pos p42 (neg_pos.mpr b2), mul_pos p42 (neg_pos.mpr b3), mul_pos p42 (neg_pos.mpr b5), mul_pos p42 (neg_pos.mpr c1), mul_pos p42 (neg_pos.mpr c3), mul_pos p42 (neg_pos.mpr c4), mul_pos p42 (neg_pos.mpr c6), mul_pos p50 a1, mul_pos p50 a2, mul_pos p50 a6, mul_pos p50 d0, mul_pos p50 d1, mul_pos p50 d4, mul_pos p50 d5, mul_pos p50 e0, mul_pos p50 e1, mul_pos p50 e2, mul_pos p50 e5, mul_pos p50 f0, mul_pos p50 f1, mul_pos p50 f4, mul_pos p50 f6, mul_pos p50 (neg_pos.mpr b1), mul_pos p50 (neg_pos.mpr b2), mul_pos p50 (neg_pos.mpr b3), mul_pos p50 (neg_pos.mpr b5), mul_pos p50 (neg_pos.mpr c1), mul_pos p50 (neg_pos.mpr c3), mul_pos p50 (neg_pos.mpr c4), mul_pos p50 (neg_pos.mpr c6), mul_pos p51 a1, mul_pos p51 a2, mul_pos p51 a6, mul_pos p51 d0, mul_pos p51 d1, mul_pos p51 d4, mul_pos p51 d5, mul_pos p51 e0, mul_pos p51 e1, mul_pos p51 e2, mul_pos p51 e5, mul_pos p51 f0, mul_pos p51 f1, mul_pos p51 f4, mul_pos p51 f6, mul_pos p51 (neg_pos.mpr b1), mul_pos p51 (neg_pos.mpr b2), mul_pos p51 (neg_pos.mpr b3), mul_pos p51 (neg_pos.mpr b5), mul_pos p51 (neg_pos.mpr c1), mul_pos p51 (neg_pos.mpr c3), mul_pos p51 (neg_pos.mpr c4), mul_pos p51 (neg_pos.mpr c6), mul_pos p52 a1, mul_pos p52 a2, mul_pos p52 a6, mul_pos p52 d0, mul_pos p52 d1, mul_pos p52 d4, mul_pos p52 d5, mul_pos p52 e0, mul_pos p52 e1, mul_pos p52 e2, mul_pos p52 e5, mul_pos p52 f0, mul_pos p52 f1, mul_pos p52 f4, mul_pos p52 f6, mul_pos p52 (neg_pos.mpr b1), mul_pos p52 (neg_pos.mpr b2), mul_pos p52 (neg_pos.mpr b3), mul_pos p52 (neg_pos.mpr b5), mul_pos p52 (neg_pos.mpr c1), mul_pos p52 (neg_pos.mpr c3), mul_pos p52 (neg_pos.mpr c4), mul_pos p52 (neg_pos.mpr c6)]
 
-theorem rho_0_4_5 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_0_4_5 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
 theorem rho_0_4_6 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
@@ -155,144 +152,126 @@ theorem rho_4_6_0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
   linarith
 
-theorem rho_4_6_2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_4_6_2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 6 - Y 4, Y 2 - Y 4, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_4_6_3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_4_6_3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 6 - Y 4, Y 3 - Y 4, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_6_2_0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_6_2_0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 2 - Y 6, Y 0 - Y 6, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_6_2_1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_6_2_1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 2 - Y 6, Y 1 - Y 6, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_6_2_3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_6_2_3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 2 - Y 6, Y 3 - Y 6, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_6_2_4 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_6_2_4 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 2 - Y 6, Y 4 - Y 6, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_6_2_5 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_6_2_5 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 2 - Y 6, Y 5 - Y 6, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_2_3_0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_2_3_0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 3 - Y 2, Y 0 - Y 2, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345  ⊢
   linarith
 
-theorem rho_2_3_1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_2_3_1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 3 - Y 2, Y 1 - Y 2, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_2_3_4 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_2_3_4 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 3 - Y 2, Y 4 - Y 2, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_2_3_5 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_2_3_5 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_2_3_6 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_2_3_6 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_3_5_0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_3_5_0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 5 - Y 3, Y 0 - Y 3, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_3_5_1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_3_5_1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 5 - Y 3, Y 1 - Y 3, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_3_5_2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_3_5_2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 5 - Y 3, Y 2 - Y 3, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_3_5_4 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_3_5_4 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 5 - Y 3, Y 4 - Y 3, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_3_5_6 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_3_5_6 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 5 - Y 3, Y 6 - Y 3, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_5_0_1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_5_0_1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 0 - Y 5, Y 1 - Y 5, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   have e3 := H.hx3
@@ -303,32 +282,29 @@ theorem rho_5_0_1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     have := congrFun e3 1; simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hY0] at this; simp at this; linarith
   have e32 : Y 3 2 = s * Y 4 2 + t * Y 5 2 := by
     have := congrFun e3 2; simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hY0] at this; simp at this; linarith
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   rw [e30, e31, e32] at *
-  linarith [mul_pos hs a1, mul_pos hs a2, mul_pos hs a6, mul_pos hs d0, mul_pos hs d1, mul_pos hs d4, mul_pos hs d5, mul_pos hs e0, mul_pos hs e1, mul_pos hs e2, mul_pos hs e5, mul_pos hs f0, mul_pos hs f1, mul_pos hs f4, mul_pos hs f6, mul_pos hs (neg_pos.mpr b1), mul_pos hs (neg_pos.mpr b2), mul_pos hs (neg_pos.mpr b3), mul_pos hs (neg_pos.mpr b5), mul_pos hs (neg_pos.mpr c1), mul_pos hs (neg_pos.mpr c3), mul_pos hs (neg_pos.mpr c4), mul_pos hs (neg_pos.mpr c6), mul_nonneg hs.le hg1, mul_pos ht a1, mul_pos ht a2, mul_pos ht a6, mul_pos ht d0, mul_pos ht d1, mul_pos ht d4, mul_pos ht d5, mul_pos ht e0, mul_pos ht e1, mul_pos ht e2, mul_pos ht e5, mul_pos ht f0, mul_pos ht f1, mul_pos ht f4, mul_pos ht f6, mul_pos ht (neg_pos.mpr b1), mul_pos ht (neg_pos.mpr b2), mul_pos ht (neg_pos.mpr b3), mul_pos ht (neg_pos.mpr b5), mul_pos ht (neg_pos.mpr c1), mul_pos ht (neg_pos.mpr c3), mul_pos ht (neg_pos.mpr c4), mul_pos ht (neg_pos.mpr c6), mul_nonneg ht.le hg1, mul_pos p40 a1, mul_pos p40 a2, mul_pos p40 a6, mul_pos p40 d0, mul_pos p40 d1, mul_pos p40 d4, mul_pos p40 d5, mul_pos p40 e0, mul_pos p40 e1, mul_pos p40 e2, mul_pos p40 e5, mul_pos p40 f0, mul_pos p40 f1, mul_pos p40 f4, mul_pos p40 f6, mul_pos p40 (neg_pos.mpr b1), mul_pos p40 (neg_pos.mpr b2), mul_pos p40 (neg_pos.mpr b3), mul_pos p40 (neg_pos.mpr b5), mul_pos p40 (neg_pos.mpr c1), mul_pos p40 (neg_pos.mpr c3), mul_pos p40 (neg_pos.mpr c4), mul_pos p40 (neg_pos.mpr c6), mul_nonneg p40.le hg1, mul_pos p41 a1, mul_pos p41 a2, mul_pos p41 a6, mul_pos p41 d0, mul_pos p41 d1, mul_pos p41 d4, mul_pos p41 d5, mul_pos p41 e0, mul_pos p41 e1, mul_pos p41 e2, mul_pos p41 e5, mul_pos p41 f0, mul_pos p41 f1, mul_pos p41 f4, mul_pos p41 f6, mul_pos p41 (neg_pos.mpr b1), mul_pos p41 (neg_pos.mpr b2), mul_pos p41 (neg_pos.mpr b3), mul_pos p41 (neg_pos.mpr b5), mul_pos p41 (neg_pos.mpr c1), mul_pos p41 (neg_pos.mpr c3), mul_pos p41 (neg_pos.mpr c4), mul_pos p41 (neg_pos.mpr c6), mul_nonneg p41.le hg1, mul_pos p42 a1, mul_pos p42 a2, mul_pos p42 a6, mul_pos p42 d0, mul_pos p42 d1, mul_pos p42 d4, mul_pos p42 d5, mul_pos p42 e0, mul_pos p42 e1, mul_pos p42 e2, mul_pos p42 e5, mul_pos p42 f0, mul_pos p42 f1, mul_pos p42 f4, mul_pos p42 f6, mul_pos p42 (neg_pos.mpr b1), mul_pos p42 (neg_pos.mpr b2), mul_pos p42 (neg_pos.mpr b3), mul_pos p42 (neg_pos.mpr b5), mul_pos p42 (neg_pos.mpr c1), mul_pos p42 (neg_pos.mpr c3), mul_pos p42 (neg_pos.mpr c4), mul_pos p42 (neg_pos.mpr c6), mul_nonneg p42.le hg1, mul_pos p50 a1, mul_pos p50 a2, mul_pos p50 a6, mul_pos p50 d0, mul_pos p50 d1, mul_pos p50 d4, mul_pos p50 d5, mul_pos p50 e0, mul_pos p50 e1, mul_pos p50 e2, mul_pos p50 e5, mul_pos p50 f0, mul_pos p50 f1, mul_pos p50 f4, mul_pos p50 f6, mul_pos p50 (neg_pos.mpr b1), mul_pos p50 (neg_pos.mpr b2), mul_pos p50 (neg_pos.mpr b3), mul_pos p50 (neg_pos.mpr b5), mul_pos p50 (neg_pos.mpr c1), mul_pos p50 (neg_pos.mpr c3), mul_pos p50 (neg_pos.mpr c4), mul_pos p50 (neg_pos.mpr c6), mul_nonneg p50.le hg1, mul_pos p51 a1, mul_pos p51 a2, mul_pos p51 a6, mul_pos p51 d0, mul_pos p51 d1, mul_pos p51 d4, mul_pos p51 d5, mul_pos p51 e0, mul_pos p51 e1, mul_pos p51 e2, mul_pos p51 e5, mul_pos p51 f0, mul_pos p51 f1, mul_pos p51 f4, mul_pos p51 f6, mul_pos p51 (neg_pos.mpr b1), mul_pos p51 (neg_pos.mpr b2), mul_pos p51 (neg_pos.mpr b3), mul_pos p51 (neg_pos.mpr b5), mul_pos p51 (neg_pos.mpr c1), mul_pos p51 (neg_pos.mpr c3), mul_pos p51 (neg_pos.mpr c4), mul_pos p51 (neg_pos.mpr c6), mul_nonneg p51.le hg1, mul_pos p52 a1, mul_pos p52 a2, mul_pos p52 a6, mul_pos p52 d0, mul_pos p52 d1, mul_pos p52 d4, mul_pos p52 d5, mul_pos p52 e0, mul_pos p52 e1, mul_pos p52 e2, mul_pos p52 e5, mul_pos p52 f0, mul_pos p52 f1, mul_pos p52 f4, mul_pos p52 f6, mul_pos p52 (neg_pos.mpr b1), mul_pos p52 (neg_pos.mpr b2), mul_pos p52 (neg_pos.mpr b3), mul_pos p52 (neg_pos.mpr b5), mul_pos p52 (neg_pos.mpr c1), mul_pos p52 (neg_pos.mpr c3), mul_pos p52 (neg_pos.mpr c4), mul_pos p52 (neg_pos.mpr c6), mul_nonneg p52.le hg1]
+  linarith [mul_pos hs a1, mul_pos hs a2, mul_pos hs a6, mul_pos hs d0, mul_pos hs d1, mul_pos hs d4, mul_pos hs d5, mul_pos hs e0, mul_pos hs e1, mul_pos hs e2, mul_pos hs e5, mul_pos hs f0, mul_pos hs f1, mul_pos hs f4, mul_pos hs f6, mul_pos hs (neg_pos.mpr b1), mul_pos hs (neg_pos.mpr b2), mul_pos hs (neg_pos.mpr b3), mul_pos hs (neg_pos.mpr b5), mul_pos hs (neg_pos.mpr c1), mul_pos hs (neg_pos.mpr c3), mul_pos hs (neg_pos.mpr c4), mul_pos hs (neg_pos.mpr c6), mul_pos ht a1, mul_pos ht a2, mul_pos ht a6, mul_pos ht d0, mul_pos ht d1, mul_pos ht d4, mul_pos ht d5, mul_pos ht e0, mul_pos ht e1, mul_pos ht e2, mul_pos ht e5, mul_pos ht f0, mul_pos ht f1, mul_pos ht f4, mul_pos ht f6, mul_pos ht (neg_pos.mpr b1), mul_pos ht (neg_pos.mpr b2), mul_pos ht (neg_pos.mpr b3), mul_pos ht (neg_pos.mpr b5), mul_pos ht (neg_pos.mpr c1), mul_pos ht (neg_pos.mpr c3), mul_pos ht (neg_pos.mpr c4), mul_pos ht (neg_pos.mpr c6), mul_pos p40 a1, mul_pos p40 a2, mul_pos p40 a6, mul_pos p40 d0, mul_pos p40 d1, mul_pos p40 d4, mul_pos p40 d5, mul_pos p40 e0, mul_pos p40 e1, mul_pos p40 e2, mul_pos p40 e5, mul_pos p40 f0, mul_pos p40 f1, mul_pos p40 f4, mul_pos p40 f6, mul_pos p40 (neg_pos.mpr b1), mul_pos p40 (neg_pos.mpr b2), mul_pos p40 (neg_pos.mpr b3), mul_pos p40 (neg_pos.mpr b5), mul_pos p40 (neg_pos.mpr c1), mul_pos p40 (neg_pos.mpr c3), mul_pos p40 (neg_pos.mpr c4), mul_pos p40 (neg_pos.mpr c6), mul_pos p41 a1, mul_pos p41 a2, mul_pos p41 a6, mul_pos p41 d0, mul_pos p41 d1, mul_pos p41 d4, mul_pos p41 d5, mul_pos p41 e0, mul_pos p41 e1, mul_pos p41 e2, mul_pos p41 e5, mul_pos p41 f0, mul_pos p41 f1, mul_pos p41 f4, mul_pos p41 f6, mul_pos p41 (neg_pos.mpr b1), mul_pos p41 (neg_pos.mpr b2), mul_pos p41 (neg_pos.mpr b3), mul_pos p41 (neg_pos.mpr b5), mul_pos p41 (neg_pos.mpr c1), mul_pos p41 (neg_pos.mpr c3), mul_pos p41 (neg_pos.mpr c4), mul_pos p41 (neg_pos.mpr c6), mul_pos p42 a1, mul_pos p42 a2, mul_pos p42 a6, mul_pos p42 d0, mul_pos p42 d1, mul_pos p42 d4, mul_pos p42 d5, mul_pos p42 e0, mul_pos p42 e1, mul_pos p42 e2, mul_pos p42 e5, mul_pos p42 f0, mul_pos p42 f1, mul_pos p42 f4, mul_pos p42 f6, mul_pos p42 (neg_pos.mpr b1), mul_pos p42 (neg_pos.mpr b2), mul_pos p42 (neg_pos.mpr b3), mul_pos p42 (neg_pos.mpr b5), mul_pos p42 (neg_pos.mpr c1), mul_pos p42 (neg_pos.mpr c3), mul_pos p42 (neg_pos.mpr c4), mul_pos p42 (neg_pos.mpr c6), mul_pos p50 a1, mul_pos p50 a2, mul_pos p50 a6, mul_pos p50 d0, mul_pos p50 d1, mul_pos p50 d4, mul_pos p50 d5, mul_pos p50 e0, mul_pos p50 e1, mul_pos p50 e2, mul_pos p50 e5, mul_pos p50 f0, mul_pos p50 f1, mul_pos p50 f4, mul_pos p50 f6, mul_pos p50 (neg_pos.mpr b1), mul_pos p50 (neg_pos.mpr b2), mul_pos p50 (neg_pos.mpr b3), mul_pos p50 (neg_pos.mpr b5), mul_pos p50 (neg_pos.mpr c1), mul_pos p50 (neg_pos.mpr c3), mul_pos p50 (neg_pos.mpr c4), mul_pos p50 (neg_pos.mpr c6), mul_pos p51 a1, mul_pos p51 a2, mul_pos p51 a6, mul_pos p51 d0, mul_pos p51 d1, mul_pos p51 d4, mul_pos p51 d5, mul_pos p51 e0, mul_pos p51 e1, mul_pos p51 e2, mul_pos p51 e5, mul_pos p51 f0, mul_pos p51 f1, mul_pos p51 f4, mul_pos p51 f6, mul_pos p51 (neg_pos.mpr b1), mul_pos p51 (neg_pos.mpr b2), mul_pos p51 (neg_pos.mpr b3), mul_pos p51 (neg_pos.mpr b5), mul_pos p51 (neg_pos.mpr c1), mul_pos p51 (neg_pos.mpr c3), mul_pos p51 (neg_pos.mpr c4), mul_pos p51 (neg_pos.mpr c6), mul_pos p52 a1, mul_pos p52 a2, mul_pos p52 a6, mul_pos p52 d0, mul_pos p52 d1, mul_pos p52 d4, mul_pos p52 d5, mul_pos p52 e0, mul_pos p52 e1, mul_pos p52 e2, mul_pos p52 e5, mul_pos p52 f0, mul_pos p52 f1, mul_pos p52 f4, mul_pos p52 f6, mul_pos p52 (neg_pos.mpr b1), mul_pos p52 (neg_pos.mpr b2), mul_pos p52 (neg_pos.mpr b3), mul_pos p52 (neg_pos.mpr b5), mul_pos p52 (neg_pos.mpr c1), mul_pos p52 (neg_pos.mpr c3), mul_pos p52 (neg_pos.mpr c4), mul_pos p52 (neg_pos.mpr c6)]
 
-theorem rho_5_0_2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_5_0_2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 0 - Y 5, Y 2 - Y 5, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_5_0_3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_5_0_3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 0 - Y 5, Y 3 - Y 5, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
-theorem rho_5_0_4 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_5_0_4 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Matrix.of ![Y 0 - Y 5, Y 4 - Y 5, Y 3 - Y 2]).det ≤ 0 := by
   have h345 := H.h345
   obtain ⟨hY0, hY1, hY2, hY6, hx3, hs, ht, hst, p30, p31, p32, p40, p41, p42, p50, p51, p52, a1, a2, a6, b1, b2, b3, b5, c1, c3, c4, c6, d0, d1, d4, d5, e0, e1, e2, e5, f0, f1, f4, f6⟩ := H
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 hg1 ⊢
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at p30 p31 p32 p40 p41 p42 p50 p51 p52 a1 a2 a6 b1 b2 b3 b5 c1 c3 c4 c6 d0 d1 d4 d5 e0 e1 e2 e5 f0 f1 f4 f6 h345 ⊢
   linarith
 
 theorem rho_5_0_6 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
@@ -411,10 +387,10 @@ theorem rho_edge_0_4 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   fin_cases w
   · exact absurd rfl h1
   · exact rho_0_4_1 H hg1
-  · exact rho_0_4_2 H hg1
-  · exact rho_0_4_3 H hg1
+  · exact rho_0_4_2 H
+  · exact rho_0_4_3 H
   · exact absurd rfl h2
-  · exact rho_0_4_5 H hg1
+  · exact rho_0_4_5 H
   · exact rho_0_4_6 H hg1
 
 theorem rho_edge_4_6 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
@@ -426,61 +402,57 @@ theorem rho_edge_4_6 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   fin_cases w
   · exact rho_4_6_0 H hg1
   · exact hr461
-  · exact rho_4_6_2 H hg1
-  · exact rho_4_6_3 H hg1
+  · exact rho_4_6_2 H
+  · exact rho_4_6_3 H
   · exact absurd rfl h1
   · exact hr465
   · exact absurd rfl h2
 
-theorem rho_edge_6_2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_edge_6_2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     ∀ w : Fin 7, w ≠ 6 → w ≠ 2 → (Matrix.of ![Y 2 - Y 6, Y w - Y 6, Y 3 - Y 2]).det ≤ 0 := by
   intro w h1 h2
   fin_cases w
-  · exact rho_6_2_0 H hg1
-  · exact rho_6_2_1 H hg1
+  · exact rho_6_2_0 H
+  · exact rho_6_2_1 H
   · exact absurd rfl h2
-  · exact rho_6_2_3 H hg1
-  · exact rho_6_2_4 H hg1
-  · exact rho_6_2_5 H hg1
+  · exact rho_6_2_3 H
+  · exact rho_6_2_4 H
+  · exact rho_6_2_5 H
   · exact absurd rfl h1
 
-theorem rho_edge_2_3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_edge_2_3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     ∀ w : Fin 7, w ≠ 2 → w ≠ 3 → (Matrix.of ![Y 3 - Y 2, Y w - Y 2, Y 3 - Y 2]).det ≤ 0 := by
   intro w h1 h2
   fin_cases w
-  · exact rho_2_3_0 H hg1
-  · exact rho_2_3_1 H hg1
+  · exact rho_2_3_0 H
+  · exact rho_2_3_1 H
   · exact absurd rfl h1
   · exact absurd rfl h2
-  · exact rho_2_3_4 H hg1
-  · exact rho_2_3_5 H hg1
-  · exact rho_2_3_6 H hg1
+  · exact rho_2_3_4 H
+  · exact rho_2_3_5 H
+  · exact rho_2_3_6 H
 
-theorem rho_edge_3_5 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_edge_3_5 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     ∀ w : Fin 7, w ≠ 3 → w ≠ 5 → (Matrix.of ![Y 5 - Y 3, Y w - Y 3, Y 3 - Y 2]).det ≤ 0 := by
   intro w h1 h2
   fin_cases w
-  · exact rho_3_5_0 H hg1
-  · exact rho_3_5_1 H hg1
-  · exact rho_3_5_2 H hg1
+  · exact rho_3_5_0 H
+  · exact rho_3_5_1 H
+  · exact rho_3_5_2 H
   · exact absurd rfl h1
-  · exact rho_3_5_4 H hg1
+  · exact rho_3_5_4 H
   · exact absurd rfl h2
-  · exact rho_3_5_6 H hg1
+  · exact rho_3_5_6 H
 
-theorem rho_edge_5_0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hg1 : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det) :
+theorem rho_edge_5_0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     ∀ w : Fin 7, w ≠ 5 → w ≠ 0 → (Matrix.of ![Y 0 - Y 5, Y w - Y 5, Y 3 - Y 2]).det ≤ 0 := by
   intro w h1 h2
   fin_cases w
   · exact absurd rfl h2
-  · exact rho_5_0_1 H hg1
-  · exact rho_5_0_2 H hg1
-  · exact rho_5_0_3 H hg1
-  · exact rho_5_0_4 H hg1
+  · exact rho_5_0_1 H
+  · exact rho_5_0_2 H
+  · exact rho_5_0_3 H
+  · exact rho_5_0_4 H
   · exact absurd rfl h1
   · exact rho_5_0_6 H
 
@@ -494,10 +466,10 @@ theorem rho_nonpos {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   rcases zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> zs at h1 h2 ⊢
   · exact rho_edge_0_4 H hg1 w h1 h2
   · exact rho_edge_4_6 H hg1 hr461 hr465 w h1 h2
-  · exact rho_edge_6_2 H hg1 w h1 h2
-  · exact rho_edge_2_3 H hg1 w h1 h2
-  · exact rho_edge_3_5 H hg1 w h1 h2
-  · exact rho_edge_5_0 H hg1 w h1 h2
+  · exact rho_edge_6_2 H w h1 h2
+  · exact rho_edge_2_3 H w h1 h2
+  · exact rho_edge_3_5 H w h1 h2
+  · exact rho_edge_5_0 H w h1 h2
 
 theorem sig_nonpos {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hc2 : (Matrix.of ![Y 2 - Y 6, Y 3 - Y 6, Y 4 - Y 0]).det ≤ 0)
