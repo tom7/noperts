@@ -121,8 +121,8 @@ theorem w15_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2
       · simp [rimSgn, ffp]; linarith
     · left; simp [rimSgn, ffp]; linarith
     · right; constructor
-      · refine le_of_eq ?_; simp [rimSgn, ffp]; try ring
-      · simp [rimSgn, ffp]; try linarith
+      · refine le_of_eq ?_; simp [rimSgn, ffp]
+      · simp [rimSgn, ffp]
     · left; simp [rimSgn, ffp]; linarith
     · left; simp [rimSgn, ffp]; linarith
     · left; simp [rimSgn, ffp]; linarith
