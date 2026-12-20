@@ -102,7 +102,7 @@ theorem s_gt_one_alg {a b c d e f s t : ℝ} (hst : 0 < s + t - 1)
   simp only at h
   rw [hσ, mul_zero, add_zero] at h
   by_contra hn; push Not at hn
-  nlinarith [mul_nonneg (sub_nonneg.2 hn) (neg_nonneg.2 hn7.le), mul_pos hst hgm]
+  linarith only [h, mul_nonneg (sub_nonneg.2 hn) (neg_nonneg.2 hn7.le), mul_pos hst hgm]
 
 /-- Lean-wired: `s > 1` on T2 (from `tie_data`; strict `<N2, x6 - x3> > 0` from `g' < 0`). -/
 theorem s_gt_one_T2 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
@@ -135,9 +135,12 @@ theorem c_gt_one_of_gam {a b c d e f s t : ℝ} (ha : 0 < a) (hf : 0 < f) (hac :
   rw [hσ, mul_zero, zero_add] at h
   set p := 1 + s*(a-1) + t*(d-1)
   set r := s*c + t*f
+  set q := s*b + t*e
+  clear_value p q r
   by_contra hn; push Not at hn
-  have hg8 : 0 < -(a*(1-r) - p*(1-c)) := by nlinarith [mul_pos ha (sub_pos.2 hr), mul_nonneg hp.le (sub_nonneg.2 hn)]
-  nlinarith [mul_nonneg hg8.le hG, mul_nonneg (mul_nonneg hf1.le (sub_nonneg.2 hn)) h4.le,
+  have hg8 : 0 < -(a*(1-r) - p*(1-c)) := by
+    linarith only [mul_pos ha (sub_pos.2 hr), mul_nonneg hp.le (sub_nonneg.2 hn)]
+  linarith only [h, mul_nonneg hg8.le hG, mul_nonneg (mul_nonneg hf1.le (sub_nonneg.2 hn)) h4.le,
     mul_pos hac (mul_pos hf hd4)]
 
 /-! ## (4) The five raw L5 guards of S585 from `Gamma_46 < 0` (A291 3A via facet pairs) -/
@@ -197,18 +200,21 @@ theorem l5_guards (hb : 0 < b) (hf : 0 < f) (hr : 0 < s*c + t*f)
   have hl := id_lam (a := a) (b := b) (c := c) (d := d) (e := e) (f := f) (s := s) (t := t)
   simp only at hl
   have hrf : 0 < (s*c + t*f) - f := by
-    by_contra hn; push Not at hn
-    nlinarith [mul_nonneg (mul_nonneg hW.le (sub_nonneg.2 hn)) ha2.le,
-      mul_pos (mul_pos hr hd5) ha1, mul_nonneg (neg_nonneg.2 hbe.le) hL]
+    have hprod : 0 < ((s*b + t*e) + (s*c + t*f) - 1) * ((s*c + t*f) - f) *
+        ((c-1)*(d+e-1) - f*(a+b) + d + e + f - 1) := by
+      rw [hl]
+      exact add_pos_of_pos_of_nonneg (mul_pos (mul_pos hr hd5) ha1)
+        (mul_nonneg (neg_nonneg.2 hbe.le) hL)
+    exact pos_of_mul_pos_right (pos_of_mul_pos_left hprod ha2.le) hW.le
   refine ⟨by rw [id_g1]; exact hrf, ?_, ?_, ?_, ?_⟩
   · have h2 := id_g2 (a := a) (b := b) (c := c) (d := d) (e := e) (f := f) (s := s) (t := t)
     rw [hσ, mul_zero, add_zero] at h2
     have : 0 < (a*e - e - b*d + b - b*f + c*e) * (-a*c*f*s*t - a*f^2*t^2 + a*f^2*t - b*c*f*s^2 - b*c*f*s*t + b*c*f*s - b*f^2*s*t - b*f^2*t^2 + b*f^2*t + c^2*d*s*t + c^2*e*s^2 + c^2*e*s*t - c^2*e*s - c^2*s^2 - c^2*s*t + c^2*s + c*d*f*t^2 - c*d*f*t + c*e*f*s*t + c*e*f*t^2 - c*e*f*t - c*f*s*t + c*f*s - c*f*t^2 + 2*c*f*t - c*f) := by
-      rw [h2]; nlinarith [mul_pos ha1 (mul_pos hf hd4), mul_pos (mul_pos hrf ha2) hn81]
+      rw [h2]; exact add_pos (mul_pos ha1 (mul_pos hf hd4)) (mul_pos (mul_pos hrf ha2) hn81)
     exact pos_of_mul_pos_right this ha6.le
   · rw [id_g3, hσ, mul_zero, add_zero]; exact mul_pos hf hd4
-  · rw [id_g4]; linarith
-  · rw [id_g5]; linarith
+  · rw [id_g4]; exact neg_pos.2 hbe
+  · rw [id_g5]; exact neg_pos.2 hG
 
 end l5
 

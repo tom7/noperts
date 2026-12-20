@@ -37,23 +37,25 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 1. Unimodality at the increasing order `z0 < z2 < z6` -/
 
-/-- Rim `0-2-6-4` with `0` the minimum and `z2 < z6`. -/
+/-- Rim `0-2-6-4` with `z0 < z2 < z6`. -/
 theorem uniQ1 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function.Injective f)
-    (h01 : f 0 < f 1) (h12 : f 1 < f 2) (h03 : f 0 < f 3) : UniC f := by
-  have n13 : f 1 ≠ f 3 := fun e => absurd (hf e) (by decide)
-  have n23 : f 2 ≠ f 3 := fun e => absurd (hf e) (by decide)
-  rcases lt_or_gt_of_ne n13 with a | a <;> rcases lt_or_gt_of_ne n23 with b | b <;> unitry4 f
+    (h01 : f 0 < f 1) (h12 : f 1 < f 2) : UniC f := by
+  have hne : f 2 ≠ f 3 := hf.ne (by decide)
+  rcases lt_or_gt_of_ne hne with h23 | h32
+  · exact uniC4_of f 3 (fun _ => Or.inr h01) (fun _ => Or.inr h12)
+      (fun _ => Or.inr h23) (fun h => (h rfl).elim)
+  · exact uniC4_of f 2 (fun _ => Or.inr h01) (fun _ => Or.inr h12)
+      (fun h => (h rfl).elim) (fun _ => Or.inl h32)
 
-set_option maxHeartbeats 8000000 in
-/-- Rim `0-2-6-3-4` with `z0 < z2 < z6`, `z0 < z4 < z3`. -/
+/-- Rim `0-2-6-3-4` with `z2 < z6`, `z0 < z4 < z3`. -/
 theorem uniQ3 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
-    (h01 : f 0 < f 1) (h12 : f 1 < f 2) (h04 : f 0 < f 4) (h43 : f 4 < f 3) : UniC f := by
-  have n13 : f 1 ≠ f 3 := fun e => absurd (hf e) (by decide)
-  have n14 : f 1 ≠ f 4 := fun e => absurd (hf e) (by decide)
-  have n23 : f 2 ≠ f 3 := fun e => absurd (hf e) (by decide)
-  have n24 : f 2 ≠ f 4 := fun e => absurd (hf e) (by decide)
-  rcases lt_or_gt_of_ne n13 with a | a <;> rcases lt_or_gt_of_ne n14 with b | b <;>
-    rcases lt_or_gt_of_ne n23 with c | c <;> rcases lt_or_gt_of_ne n24 with d | d <;> unitry5 f
+    (h12 : f 1 < f 2) (h04 : f 0 < f 4) (h43 : f 4 < f 3) : UniC f := by
+  have hne : f 2 ≠ f 3 := hf.ne (by decide)
+  rcases lt_or_gt_of_ne hne with h23 | h32
+  · exact uniC5_of f 3 (fun _ => Or.inl h04) (fun _ => Or.inr h12)
+      (fun _ => Or.inr h23) (fun h => (h rfl).elim) (fun _ => Or.inl h43)
+  · exact uniC5_of f 2 (fun _ => Or.inl h04) (fun _ => Or.inr h12)
+      (fun h => (h rfl).elim) (fun _ => Or.inl h32) (fun _ => Or.inl h43)
 
 /-! ### 2. The view lemma -/
 
@@ -76,12 +78,10 @@ theorem boxA_view (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
   rcases LPv_trich u v1 v2 (F.N 8) with h8 | h8 | h8
   · exact v012_rim0264 F _ _ _ hu fN0 fN5 fN4 fN2 fN7 h8 fN3
       (uniQ1 (fun i : ZMod 4 => zz ((![0, 2, 6, 4] : ZMod 4 → Fin 7) i))
-        (inj_rim (by decide : Function.Injective (![0, 2, 6, 4] : ZMod 4 → Fin 7)) zz hzinj) o02 o26
-        o04)
+        (inj_rim (by decide : Function.Injective (![0, 2, 6, 4] : ZMod 4 → Fin 7)) zz hzinj) o02 o26)
   · exact v012_rim02634 F _ _ _ hu fN0 fN5 (lneg_of_LPv h8) fN4 fN2 fN7 fN3
       (uniQ3 (fun i : ZMod 5 => zz ((![0, 2, 6, 3, 4] : ZMod 5 → Fin 7) i))
-        (inj_rim (by decide : Function.Injective (![0, 2, 6, 3, 4] : ZMod 5 → Fin 7)) zz hzinj) o02 o26
-        o04 o43)
+        (inj_rim (by decide : Function.Injective (![0, 2, 6, 3, 4] : ZMod 5 → Fin 7)) zz hzinj) o26 o04 o43)
   · exact (n8_ne F (zv_zero hd h8.1 h8.2.1 h8.2.2)).elim
 
 /-! ### 3. Half A of `RN7m13` -/
