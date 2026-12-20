@@ -88,8 +88,8 @@ theorem j0id_key (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   · linarith
 
 theorem d4b_one_lt_t (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hN6 : ⟪F.N 6, w24 x⟫ = 0) (hp : 0 < ⟪x 5 - x 4, w24 x⟫) : 1 < t := by
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hst : 1 < s + t)
+    (hN6 : ⟪F.N 6, w24 x⟫ = 0) : 1 < t := by
   have k := j0id_key F hd hN6
   have P := j0id_pos8 F hRA hd
   have Q := j0id_pos4 F hRA hd

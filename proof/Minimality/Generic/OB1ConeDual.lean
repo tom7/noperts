@@ -146,7 +146,7 @@ theorem ob1_needle_decomp (G : Matrix (Fin 3) (Fin 3) ℝ) (hG : G.PosDef)
   intro a b
   have := congrFun (congrFun hE a) b
   rw [this]
-  simp only [Matrix.add_apply, Matrix.sum_apply, Finset.sum_filter, Fin.sum_univ_three,
+  simp only [Matrix.add_apply, Finset.sum_filter, Fin.sum_univ_three,
     vecMulVec_apply, Matrix.smul_apply]
   fin_cases a <;> fin_cases b <;>
-    simp [needle, Pi.single_apply, Matrix.vecMulVec_apply] <;> field_simp <;> ring
+    simp [needle, Matrix.vecMulVec_apply] <;> field_simp <;> ring

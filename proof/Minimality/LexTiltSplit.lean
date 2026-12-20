@@ -270,7 +270,7 @@ theorem example_weak_tilt_edgePlane : Gen.EdgePlaneAny weakX5 := by
       (try rw [show (0 + 1 : ZMod 5) = 1 from by decide] at hm2 ⊢) <;>
       fin_cases m <;>
       simp_all [weakLab5, weakX5, w₀, det3, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
-      try norm_num
+      norm_num
   have hhid : HiddenInTriangles weakX5 w₀ weakLab5 := by
     intro m hm
     have hm5 : m = 5 := by
@@ -285,16 +285,16 @@ theorem example_weak_tilt_edgePlane : Gen.EdgePlaneAny weakX5 := by
     refine ⟨weakX5 0, mem_image_of_mem _ (mem_univ 0),
             weakX5 2, mem_image_of_mem _ (mem_univ 2),
             weakX5 3, mem_image_of_mem _ (mem_univ 3), ?_, ?_, ?_, ?_⟩ <;>
-      · simp [weakX5, w₀, det3, Matrix.cons_val_zero, Matrix.cons_val_one]; try norm_num
+      · norm_num [weakX5, w₀, det3, Matrix.cons_val_zero, Matrix.cons_val_one]
   refine edgePlaneAny_of_weakDepthSep_tilt (k := 5) (by norm_num) weakX5 weakLab5 hinj w₀ v
     hrim hhid 1 4 (by decide) (by decide) ?_ (-1) (Or.inr rfl) ?_ ?_ ?_ ?_ ?_ ?_
   · intro i hi
     have hi' : ∀ t : ZMod 5, t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 := by decide
     rcases hi' i with rfl | rfl | rfl | rfl | rfl
-    · simp [weakLab5, weakX5, w₀, det3, Matrix.cons_val_zero, Matrix.cons_val_one]; norm_num
-    · simp [weakLab5, weakX5, w₀, det3, Matrix.cons_val_zero, Matrix.cons_val_one]; norm_num
-    · simp [weakLab5, weakX5, w₀, det3, Matrix.cons_val_zero, Matrix.cons_val_one]; norm_num
-    · simp [weakLab5, weakX5, w₀, det3, Matrix.cons_val_zero, Matrix.cons_val_one]; norm_num
+    · norm_num [weakLab5, weakX5, w₀, det3, Matrix.cons_val_zero, Matrix.cons_val_one]
+    · norm_num [weakLab5, weakX5, w₀, det3, Matrix.cons_val_zero, Matrix.cons_val_one]
+    · norm_num [weakLab5, weakX5, w₀, det3, Matrix.cons_val_zero, Matrix.cons_val_one]
+    · norm_num [weakLab5, weakX5, w₀, det3, Matrix.cons_val_zero, Matrix.cons_val_one]
     · exact absurd rfl hi
   · intro s hs1 hs2
     have hca : ((1 : ZMod 5) - 4).val = 2 := by decide
@@ -354,7 +354,7 @@ theorem skew5_strictRim : StrictRimN skewX5 !₂[0, 0, 1] skewLab5 := by
     (try rw [show (0 + 1 : ZMod 5) = 1 from by decide] at hm2 ⊢) <;>
     fin_cases m <;>
     simp_all [skewLab5, skewX5, det3, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
-    try norm_num
+    norm_num
 
 theorem skew5_hiddenInTriangles : HiddenInTriangles skewX5 !₂[0, 0, 1] skewLab5 := by
   intro m hm
@@ -403,7 +403,7 @@ private theorem skewX5_det (i a : ZMod 5) :
     (try rw [show (2 + 1 : ZMod 5) = 3 from by decide]) <;>
     (try rw [show (1 + 1 : ZMod 5) = 2 from by decide]) <;>
     (try rw [show (0 + 1 : ZMod 5) = 1 from by decide]) <;>
-    · simp [skewLab5, skewX5, skewDet5, skewPt5, det3, Matrix.cons_val_zero, Matrix.cons_val_one]; try norm_num
+    · norm_num [skewLab5, skewX5, skewDet5, skewPt5, det3, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 private theorem skew5_nonpos_witness (a c : ZMod 5) (hca : c ≠ a) (hca1 : c ≠ a + 1)
     (s : ℝ) (hs : s = 1 ∨ s = -1) :

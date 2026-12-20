@@ -222,7 +222,7 @@ theorem r25bbl_fcv_u8_at (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hnu : ⟪F.N 8, u
     rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       rcases zmod5_cases j with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [e0, e1, e2, e3, e4] at hij ⊢) <;>
-      first | rfl | (exfalso; linarith)
+      first | (exfalso; linarith)
   refine faceChordView_of_rimCert (k := 5) (by norm_num) F 8 u rimU8 2 tnU8 tpU8 spU8 cert_U8 hnu ?_
     n7.ne ?_ hinj (Or.inl hdec) ?_
   · intro i hi
@@ -234,7 +234,7 @@ theorem r25bbl_fcv_u8_at (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hnu : ⟪F.N 8, u
     · exact ⟨n2, n3⟩
   · intro q hq hqr
     have hq1 : q = 4 := by
-      fin_cases q <;> first | rfl | exact absurd hq (by decide) | exact (hqr 0 rfl).elim | exact (hqr 1 rfl).elim | exact (hqr 2 rfl).elim | exact (hqr 3 rfl).elim | exact (hqr 4 rfl).elim
+      fin_cases q <;> first | rfl | exact absurd hq (by decide) | exact (hqr 2 rfl).elim | exact (hqr 3 rfl).elim
     subst hq1
     exact hmid
   · refine ⟨0, by decide, fun m hm hmr => ?_, hoff⟩
