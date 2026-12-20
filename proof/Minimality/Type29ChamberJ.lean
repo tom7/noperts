@@ -29,7 +29,7 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 /-- The rim 0143 at `D = x2 - x3`, for `0 ≤ J`. -/
 theorem rowsD (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (L : Lt N a b h c e k s t)
-    (H : Cvx a b h c e k s t) (hg : 0 < 1 + c - k) (hah : h < a) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hJ : h * c ≤ a * (k - 1)) :
+    (H : Cvx a b h c e k s t) (hg : 0 < 1 + c - k) (hah : h < a) (hJ : h * c ≤ a * (k - 1)) :
     ⟪x 0 - x 1, x 2 - x 3⟫ ≤ 0 ∧ ⟪x 4 - x 1, x 2 - x 3⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 4, x 2 - x 3⟫ := by
   have hk1 : 0 < k - 1 := pos_of_mul_pos_right ((mul_pos H.hh H.hc).trans_le hJ) H.ha.le
   have hMp := H.x4F2
@@ -203,7 +203,7 @@ theorem wallJ_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain 
     · refine pos_of_mul_pos_right (a := N.t) ?_ H.ht.le
       linarith [H.x2F7, mul_nonneg (sub_nonneg.2 hs) H.he.le]
     · linarith [lt_of_le_of_ne hgl (hk1 hs)]
-  obtain ⟨r0, r4, r34⟩ := rowsD N hN hD.ha2 hD.hb0 L H hg hah hq' hJ
+  obtain ⟨r0, r4, r34⟩ := rowsD N hN hD.ha2 hD.hb0 L H hg hah hJ
   have hb := belowJ N L H hM r0 r4 r34
   rcases lt_or_ge 0 (N.s * (N.h2 * N.b0 + N.h0 * -N.b2) - (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2)) with hL | hL
   · exact endgame N hN hD.hOB hD.ha2 hD.hb0 L H hNn ht1 hg hhk hL hb (Or.inr ⟨hne, hF0_of H h1 hhk hq'⟩)
