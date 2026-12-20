@@ -105,15 +105,13 @@ theorem indep3 {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   have hEW : ⟪E, W⟫ = 0 := by rw [real_inner_comm]; exact hWE
   have ha : a = 0 := by
     have := congrArg (fun v => ⟪W, v⟫) h
-    simp only [inner_add_right, inner_smul_right, hWE, inner_zero_right, zero_smul, add_zero,
-      mul_zero, zero_add] at this
+    simp only [inner_add_right, inner_smul_right, hWE, inner_zero_right, zero_smul, add_zero, mul_zero] at this
     have hp : ⟪W, W⟫ ≠ 0 := by simpa using hW
     exact (mul_eq_zero.1 this).resolve_right hp
   subst ha
   have hb : b = 0 := by
     have := congrArg (fun v => ⟪E, v⟫) h
-    simp only [inner_add_right, inner_smul_right, hEW, inner_zero_right, zero_smul, add_zero,
-      mul_zero, zero_add] at this
+    simp only [inner_smul_right, inner_zero_right, zero_smul, add_zero, zero_add] at this
     have hp : ⟪E, E⟫ ≠ 0 := by simpa using hE
     exact (mul_eq_zero.1 this).resolve_right hp
   exact ⟨rfl, hb, rfl⟩

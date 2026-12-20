@@ -90,11 +90,30 @@ def Dp (a b c d E f w : ℝ) : ℝ :=
 def m5 (a b c d E f w : ℝ) : ℝ :=
   (1 + w * Pp a b c d E f) * Sg a b c d E f - Pq a b c d E f w
 
+-- With A = a + b + c - 1, C = 1 - c, and H = d + E + f, the forms
+-- P = C * H + f * A and X = E * A - b * H stay compact during normalization.
+local macro "center625" a:ident b:ident c:ident d:ident E:ident f:ident " with " hP:ident hX:ident :
+    tactic => `(tactic|
+  (generalize hA : $a + $b + $c - 1 = A
+   generalize hC : 1 - $c = C
+   generalize hH : $d + $E + $f = H
+   have ha : $a = A + C - $b := by linarith only [hA, hC]
+   have hc : $c = 1 - C := by linarith only [hC]
+   have hd : $d = H - $E - $f := by linarith only [hH]
+   subst $a $c $d
+   have $hP : Pp (A + C - $b) $b (1 - C) (H - $E - $f) $E $f = C * H + $f * A := by
+     unfold Pp
+     ring
+   have $hX : Xx (A + C - $b) $b (1 - C) (H - $E - $f) $E $f = $E * A - $b * H := by
+     unfold Xx
+     ring))
+
 theorem RA1 (a b c d E f w : ℝ) :
     Kk a b c d E f * (L5p a b c d E f w - gg a b c d E f * WW a b c d E f w)
       = Xx a b c d E f * rr a b c d E f w *
           (E * Pq a b c d E f w + (E + 1) * m5 a b c d E f w) := by
-  simp only [Kk, L5p, gg, WW, Xx, rr, Pq, m5, Sg, Pp, Z0, Z1, Z2, pp, qq, hg, omt, F1, Ech, bep, abc1, ac1]
+  center625 a b c d E f with hP hX
+  simp only [hP, hX, Kk, L5p, gg, WW, rr, Pq, m5, Sg, Z0, Z1, Z2, pp, qq, hg, omt, F1, Ech, bep, abc1, ac1]
   ring
 
 theorem RA0 (a b c d E f w : ℝ) :
@@ -102,14 +121,16 @@ theorem RA0 (a b c d E f w : ℝ) :
         - L5p a b c d E f w * f1 a b c d E f w
       = bep a b c d E f w *
           (L5p a b c d E f w - gg a b c d E f * (WW a b c d E f w + pp a b c d E f w)) := by
-  simp only [gcy, gam627, Y627, f1, L5p, gg, WW, Xx, rr, Pp, Z0, Z1, Z2, pp, qq, hg, omt, F1, Ech, bep,
+  center625 a b c d E f with hP hX
+  simp only [hP, hX, gcy, gam627, Y627, f1, L5p, gg, WW, rr, Z0, Z1, Z2, pp, qq, hg, omt, F1, Ech, bep,
     abc1]
   ring
 
 theorem RB2 (a b c d E f w : ℝ) :
     Dp a b c d E f w + (w * Xx a b c d E f - 1) * Pp a b c d E f * f * Sg a b c d E f
       = Xx a b c d E f * f * Pq a b c d E f w - Pp a b c d E f * c * m5 a b c d E f w := by
-  simp only [Dp, Sg, Pq, m5, Br, Kk, gg, WW, Xx, rr, Pp, Z0, Z1, Z2, pp, qq, hg, Ech, abc1, ac1]
+  center625 a b c d E f with hP hX
+  simp only [hP, hX, Dp, Sg, Pq, m5, Br, Kk, gg, WW, rr, Z0, Z1, Z2, pp, qq, hg, Ech, abc1, ac1]
   ring
 
 theorem RB1 (a b c d E f w : ℝ) :
@@ -117,7 +138,8 @@ theorem RB1 (a b c d E f w : ℝ) :
       = -(Kk a b c d E f * L5p a b c d E f w)
         + Xx a b c d E f * rr a b c d E f w * Pq a b c d E f w * E
         - Pp a b c d E f * rr a b c d E f w * m5 a b c d E f w * b := by
-  simp only [Dp, L5p, Sg, Pq, m5, Br, Kk, gg, WW, Xx, rr, Pp, Z0, Z1, Z2, pp, qq, hg, omt, F1, Ech,
+  center625 a b c d E f with hP hX
+  simp only [hP, hX, Dp, L5p, Sg, Pq, m5, Br, Kk, gg, WW, rr, Z0, Z1, Z2, pp, qq, hg, omt, F1, Ech,
     bep, abc1, ac1]
   ring
 
@@ -127,7 +149,8 @@ theorem RB0 (a b c d E f w : ℝ) :
         + (w * Xx a b c d E f - 1) * Pp a b c d E f * rr a b c d E f w * Sg a b c d E f * (d + E)
         - Xx a b c d E f * rr a b c d E f w * Pq a b c d E f w * d
         + Pp a b c d E f * rr a b c d E f w * m5 a b c d E f w * (a - 1) := by
-  simp only [Dp, L5p, Sg, Pq, m5, Br, Kk, gg, WW, Xx, rr, Pp, Z0, Z1, Z2, pp, qq, hg, omt, F1, Ech,
+  center625 a b c d E f with hP hX
+  simp only [hP, hX, Dp, L5p, Sg, Pq, m5, Br, Kk, gg, WW, rr, Z0, Z1, Z2, pp, qq, hg, omt, F1, Ech,
     bep, abc1, ac1]
   ring
 
