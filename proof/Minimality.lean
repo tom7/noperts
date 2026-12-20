@@ -308,6 +308,7 @@ public import Minimality.Type29PlanarEC
 public import Minimality.Type29SlideReduce
 public import Minimality.Type29PlanarS
 public import Minimality.Type29WallE01
+public import Minimality.Type29TieD1
 public import Minimality.Type29SixSigns
 
 /-!
@@ -601,7 +602,7 @@ classification into the 29 types (`Minimality.exists_sevenType`, `Minimality/Cla
 sign-vector certificate checked in the kernel). Type 24 is fully formalized (12-18): `Minimality.T24.Hole24` is closed through `Minimality.OpenFiftySeven.not_hole24_of_open57` and the wiring chain of `type24_open58small`, whose last leaf is `Minimality.LeafB.Final.leafBRestP1T_proof'` (leaf b; outline in nopert229 notes LEAF-B-OUTLINE.md; open-statement history v59-v121 in TYPE24-ROOT-HISTORY.md)
 (`HoleLeaf`: inside `C̄` with no facet cell, face-chord view, lex cell, split cell, no Edge-Plane view `Gen.EdgePlaneAny`, and `¬ BoxApplies`; together with the proved-lemma flags `Hole24Lemmas`, `Resid24` and the region tag `Region24`, i.e. `Q45Special'` or the twelve `R1` pieces; the box exclusion (box-lemma exclusion, covers the plate rule and every glob rule; BoxLemma.lean); outside `C̄` is closed by `isRupert_type24_outside_Cbar'` (window triangle or Lemma CV; no Σ_B)
 and `Q45-Half` off `Q45Special` by `isRupert_q45_half`, while off-`OB1` outside `mpppz`/`mpppp`/`mpppm` is closed by
-`Minimality.T24.rupert_or_resid24`, `Minimality/Type24SAT/K24`).  Not formalized (`sorry`): type 29, the Prop `Minimality.H29.WallE01.StageGOpen29Q49` (12-20: cap-sandwich residue minus the Stage G cells `CellI` .. `CellV`) inside `Minimality.H29.Hole29` (split by
+`Minimality.T24.rupert_or_resid24`, `Minimality/Type24SAT/K24`).  Not formalized (`sorry`): type 29, the Prop `Minimality.H29.TieD1.StageGOpen29Q50` (12-20: cap-sandwich residue minus the Stage G cells `CellI` .. `CellV`) inside `Minimality.H29.Hole29` (split by
 the class of its octahedron, `Minimality.type29_cap`, `Minimality.NF29.classes`, class K1 on `OB6` off `Z`, under
 `H29GenResid N.facets` and off `AnyFaceChord29`, `LexAny29`, `SplitAny29`;
 (K2 is closed, on the strata `Z1 ∪ σ(Z1)` by a metric case split and the Slide Lemma at a right
@@ -1034,9 +1035,10 @@ The walls `P1456N` (`c ≤ k s` gives `s e ≤ t c`) and `P356N` (12-20): views 
 `WallSPN N` (12-20): with `g n < a e` (d < 1) and SlidePerp's field P8, its field h3 fails (A180 section 2: the other 29 fields follow from the walls; `Minimality.H29.SlideReduce.wallSP_of`, Lean by Hydrogen).
 `WallSZN N` (12-20): for `k ≥ 1`, `K < h s` on the main side off the ties; on `h s ≤ K` the region Planar holds (A180 section 1; `Minimality.H29.PlanarS.wallSZ_of`, Lean by Hydrogen).
 `WallE01N N` (12-20): `(1 - t) a ≤ s (b + h)` on the main side, from the edge cell E01 (`Minimality.H29.WallE01.wallE01_of`).
+`WallD1N N` (12-20): for `s > 1`, `k < 1`, `g n < a e` (d < 1; closes the tie d = 1 of the strict cell III; `Minimality.H29.TieD1.wallD1_of`, view and Lean by Hydrogen).
 It follows from the cleaner target `Minimality.H29.StageGClean29` (no upstream residual hypotheses) by
 `Minimality.H29.stageGOpen29T_of_clean`. -/
-private theorem type29_stageG_open : Minimality.H29.WallE01.StageGOpen29Q49 := by
+private theorem type29_stageG_open : Minimality.H29.TieD1.StageGOpen29Q50 := by
   sorry
 
 /-- The outstanding Type 29 case in its canonical corner labeling. -/
@@ -1096,7 +1098,8 @@ private theorem type29_remaining_false {x : Fin 7 → ℝ³} {N : Minimality.NF2
                                                                                           (Minimality.H29.PlanarEC.stageGOpen29Q45_of_Q46
                                                                                             (Minimality.H29.SlideReduce.stageGOpen29Q46_of_Q47
                                                                                               (Minimality.H29.PlanarS.stageGOpen29Q47_of_Q48
-                                                                                                (Minimality.H29.WallE01.stageGOpen29Q48_of_Q49 type29_stageG_open)))))))))))))))))))))))))))))))))))))))))))))))))))))
+                                                                                                (Minimality.H29.WallE01.stageGOpen29Q48_of_Q49
+                                                                                                  (Minimality.H29.TieD1.stageGOpen29Q49_of_Q50 type29_stageG_open))))))))))))))))))))))))))))))))))))))))))))))))))))))
     hN h hArc hWall
 
 /-- **Type 24 is closed** (12-18): no 7-point Nopert realizes the faces of type 24 (general and special
