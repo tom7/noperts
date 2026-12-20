@@ -503,7 +503,7 @@ theorem WW_eq (N : NF29 x) (L : Lt N a b h c e k s t) (l : ℝ) :
 
 /-- **The two pentagons at `W = C - l B`**, `0 < l < L / N`: what their failure says about `x2 - x3`, `U` and `x2 - x1`. -/
 theorem moving (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
-    (hs : 1 < s) (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k) {l : ℝ} (hl : 0 < l)
+    (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e)) (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k) {l : ℝ} (hl : 0 < l)
     (hl1 : l * (t * (k * a - h * c) + (s - 1) * (k * b + h * e)) < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     (h2 : 0 < (s - l * (s - 1)) * (b * (1 - k) + e * (1 - h)) - (1 - t + l * t) * (a * (1 - k) - c * (1 - h))) :
     (0 < ⟪x 2 - x 3, WW x l⟫ → ⟪x 3 - x 6, WW x l⟫ ≤ 0 ∧ 0 ≤ ⟪x 2 - x 1, WW x l⟫) ∧
@@ -511,7 +511,6 @@ theorem moving (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x
   have hD := stageG_D2pos N
   have hK := H.x0F4
   have hJ : 0 < k * b + h * e := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)
-  have hs1 := sub_pos.2 hs
   have ht0 := sub_pos.2 ht1
   have hsg : 0 < s + t - 1 := by linarith [H.hst]
   have hbb : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
@@ -526,7 +525,7 @@ theorem moving (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x
     refine pos_of_mul_pos_right (a := k * b + h * e) ?_ hJ.le
     linarith [mul_pos hl (mul_pos H.ht hK), mul_pos ht0 hK]
   have hLp : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c) :=
-    (mul_pos hl (add_pos (mul_pos H.ht hK) (mul_pos hs1 hJ))).trans hl1
+    (mul_pos hl hNn).trans hl1
   have hFQ : 0 < (k * a - h * c) * (1 - b - h) + (k * b + h * e) * a := by linarith [mul_pos H.hh H.x2F3, mul_pos (sub_pos.2 hhk) H.ha]
   have hF3 : 0 < (s - l * (s - 1)) * (1 - b - h) + (1 - t + l * t) * a := by
     refine pos_of_mul_pos_right (a := s * (k * b + h * e) - (1 - t) * (k * a - h * c)) ?_ hLp.le
@@ -563,7 +562,7 @@ theorem moving (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x
     simp; rw [E3, E4, E5]; ring
   have f7 : ⟪(s0x_fac29 N.facets).N 7, WW x l⟫ < 0 := by
     rw [e0, facing_eq, facing_eq, slk_346, slk_346, slk_346]
-    refine lt_of_eq_of_lt ?_ (neg_neg_of_pos (mul_pos hD (add_pos (mul_pos hρ H.ht) (mul_pos hσ hs1))))
+    refine lt_of_eq_of_lt ?_ (neg_neg_of_pos (mul_pos hD hsg))
     simp; rw [E6, E7]; ring
   have f8 : 0 < ⟪(s0x_fac29 N.facets).N 8, WW x l⟫ := by
     rw [e0, facing_eq, facing_eq, slk_356, slk_356, slk_356]
@@ -582,7 +581,8 @@ theorem moving (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x
 
 /-- **The endgame**: `x2` is below `x3` at `Q`; the pentagons on the segment from `C` to `Q` close the shape. -/
 theorem endgame (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hs : 1 < s) (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k)
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e))
+    (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k)
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)) (h23 : ⟪x 2 - x 3, QQ x h k⟫ < 0)
     (hii : (0 ≤ s * k - (1 - t) * c - s * e ∧ 0 ≤ t * (c - k) - (s - 1) * e ∧ 0 < (s * k - (1 - t) * c - s * e) + (t * (c - k) - (s - 1) * e)) ∨
       (t * c ≠ s * e ∧ 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)))) : False := by
@@ -590,8 +590,6 @@ theorem endgame (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 :
   have hsg : 0 < s + t - 1 := by linarith [H.hst]
   have hK := H.x0F4
   have hJ : 0 < k * b + h * e := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)
-  have hs1 := sub_pos.2 hs
-  have hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e) := add_pos (mul_pos H.ht hK) (mul_pos hs1 hJ)
   have hbb : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   have hcc : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   obtain ⟨lam, hlam⟩ : ∃ l, l = (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) / (t * (k * a - h * c) + (s - 1) * (k * b + h * e)) := ⟨_, rfl⟩
@@ -622,7 +620,7 @@ theorem endgame (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 :
       (D := lam * ((-(s - 1)) * (b * (1 - k) + e * (1 - h)) - t * (a * (1 - k) - c * (1 - h)))) hDl (neg_neg_of_pos hFl)
     have hl : 0 < (1 - τ) * lam := mul_pos (by linarith) hl0
     have hl' : (1 - τ) * lam < lam := by linarith [mul_pos h0 hl0]
-    obtain ⟨-, m⟩ := moving N hn hOB L H hs ht1 hg hhk hl (hin _ hl') (by linarith)
+    obtain ⟨-, m⟩ := moving N hn hOB L H hNn ht1 hg hhk hl (hin _ hl') (by linarith)
     rw [af] at e1
     obtain ⟨u0, u1⟩ := m (by rw [af]; linarith)
     have f := congrArg (fun y => ⟪y, WW x ((1 - τ) * lam)⟫) (frame2 N L)
@@ -645,7 +643,7 @@ theorem endgame (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 :
       intro l h0 h1
       refine pos_of_mul_pos_right (a := lam) ?_ hl0.le
       linarith [mul_pos (sub_pos.2 h1) hF0, mul_pos h0 hFl]
-    have mv := fun l h0 h1 => moving N hn hOB L H hs ht1 hg hhk h0 (hin l h1) (hF l h0 h1)
+    have mv := fun l h0 h1 => moving N hn hOB L H hNn ht1 hg hhk h0 (hin l h1) (hF l h0 h1)
     rw [af] at hDl
     have hD1 : 0 < ⟪x 2 - x 3, x 4 - x 6⟫ := pos_of_mul_pos_right (a := lam) (by linarith) hl0.le
     obtain ⟨l, hl⟩ : ∃ l, l = ⟪x 2 - x 3, x 5 - x 6⟫ / ⟪x 2 - x 3, x 4 - x 6⟫ := ⟨_, rfl⟩
@@ -873,7 +871,7 @@ theorem belowB (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (L : Lt
 theorem tr_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionTr a b h c e k s t) : False := by
   have G := R.toGuardT
-  refine endgame N hN hOB ha2 hb0 L H G.hs G.ht1 G.hg G.hhk R.hL ?_ R.hii
+  refine endgame N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 G.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)))) G.ht1 G.hg G.hhk R.hL ?_ R.hii
   rcases R.hm with h3 | ⟨h3, hB⟩
   · obtain ⟨h0, h4, h34⟩ := rowsT N hN ha2 hb0 L H G h3
     exact below N L G (qP_pos N hN hOB L H G R.hL h34) (qT_of N L H G h0 h4 h34)
