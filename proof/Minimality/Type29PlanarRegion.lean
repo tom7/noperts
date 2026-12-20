@@ -6,7 +6,7 @@ public import Minimality.Type29MoveRegion
 # Type 29: the planar region (`m < 1`)
 
 Letters as in `Type29FarRegion`; `X = x4 - x1`, `Y = x5 - x1`, `Z = x3 - x1`.  Suppose `0 ≤ ⟪D, Q⟫`.
-* `rowE`: the rim 0143 at the edge direction `x0 - x5`.  If it fails, then `0 ≤ ⟪a X - b Y, x0 - x5⟫`, in both patterns of failure;
+* `rowE`: the rim 0143 or 01463 at the edge direction `x0 - x5`.  If it fails, then `0 ≤ ⟪a X - b Y, x0 - x5⟫`, in both patterns of failure;
   the height of `x3` over the plane of 1456 is no longer in this inequality.
 * `rowUY`: `0 ≤ ⟪x3 - x6, Y⟫`, the pentagon 02365 at `Y`.
 * `MoveRegion.rowW`: the foot of `x2` is beyond the line `x1 x5`.
@@ -65,7 +65,6 @@ structure RegionPlanar (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k
   h1 : h ≤ 1
   hne : t * c ≠ s * e
   hka : 0 < h * (1 + e) - k * (1 - b)
-  h346 : (s - 1) * (1 - b) < t * (a - h)
   pos : ∀ ν v : ℝ, 0 ≤ ν → a * ν < b → s * ν + t ≤ v → (1 + c - k) * h * v ≤ (1 + c - k) * a * ν + e * (a - h) →
     c * ((1 - b - h * v + a * ν) * (b - a * ν)) < a * ((k * b + h * e - (k * a - h * c) * ν) * (e + c * ν + (1 - k) * v))
   neg : ∀ ν v : ℝ, ν ≤ 0 → s * ν + t ≤ v → (1 + c - k) * h * v ≤ (1 + c - k) * a * ν + e * (a - h) →
@@ -102,9 +101,34 @@ theorem rimM0143 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : �
       simp at m1 m2 m3 m4
       rcases hz with hz | hz <;> linarith
 
-/-- **The rim 0143 at the edge direction `x0 - x5`**: how it can fail. -/
-theorem rowE (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
-    (g4 : h * e < k * (1 - b)) (g6 : 0 < (1 + c - k) * (1 - b) - e * (a - h)) (g7 : (s - 1) * (1 - b) < t * (a - h)) :
+/-- The rim 01463 with `x6` below `x4` below `x1`, and `x1` or `x3` below `x0`. -/
+theorem rimM01463 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}
+    (hU : ∀ t ∈ ({0, 2, 4, 6, 7} : Finset (Fin 9)), 0 < ⟪(s0x_fac29 N.facets).N t, v0⟫ ∨
+      ⟪(s0x_fac29 N.facets).N t, v0⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N t, v1⟫)
+    (hDn : ∀ t ∈ ({1, 3, 5, 8} : Finset (Fin 9)), 0 < -⟪(s0x_fac29 N.facets).N t, v0⟫ ∨
+      -⟪(s0x_fac29 N.facets).N t, v0⟫ = 0 ∧ 0 < -⟪(s0x_fac29 N.facets).N t, v1⟫)
+    (z41 : ⟪x 4, v0⟫ < ⟪x 1, v0⟫) (z64 : ⟪x 6, v0⟫ < ⟪x 4, v0⟫) (hz : ⟪x 1, v0⟫ < ⟪x 0, v0⟫ ∨ ⟪x 3, v0⟫ < ⟪x 0, v0⟫) : False := by
+  set F := s0x_fac29 N.facets with hF
+  obtain ⟨i, j, l, r, hij, hjl, hlr, hr5, hc⟩ := exists_sep F hn (k := 5) (by norm_num)
+    (c := (![0, 1, 4, 6, 3] : ZMod 5 → Fin 7))
+    (by have h : Function.Injective (![0, 1, 4, 6, 3] : Fin 5 → Fin 7) := by decide
+        exact h) (U := {0, 2, 4, 6, 7}) (Dn := {1, 3, 5, 8})
+    (by unfold S0xCycUD; decide) v0 v1 0 (fun t ht => (hU t ht).imp id fun h => ⟨h.1, Or.inl h.2⟩)
+    (fun t ht => (hDn t ht).imp id fun h => ⟨h.1, Or.inl h.2⟩)
+  have hcase : (i = 0 ∧ j = 1 ∧ l = 2 ∧ r = 3) ∨ (i = 0 ∧ j = 1 ∧ l = 2 ∧ r = 4) ∨ (i = 0 ∧ j = 1 ∧ l = 3 ∧ r = 4) ∨ (i = 0 ∧ j = 2 ∧ l = 3 ∧ r = 4) ∨ (i = 1 ∧ j = 2 ∧ l = 3 ∧ r = 4) := by omega
+  rcases hcase with ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ <;>
+  · rcases hc with hc | hc <;>
+    · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
+      have m1 : ⟪x _, v0⟫ ≤ ⟪x _, v0⟫ := key_base m1
+      have m2 : ⟪x _, v0⟫ ≤ ⟪x _, v0⟫ := key_base m2
+      have m3 : ⟪x _, v0⟫ ≤ ⟪x _, v0⟫ := key_base m3
+      have m4 : ⟪x _, v0⟫ ≤ ⟪x _, v0⟫ := key_base m4
+      simp at m1 m2 m3 m4
+      rcases hz with hz | hz <;> linarith
+
+/-- **The rims 0143 and 01463 at the edge direction `x0 - x5`**: how they can fail. -/
+theorem rowE (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t) (hs : 0 ≤ s - 1) (ht : 0 < t)
+    (g4 : h * e < k * (1 - b)) (g6 : 0 < (1 + c - k) * (1 - b) - e * (a - h)) (h5 : ⟪x 5 - x 1, x 0 - x 5⟫ < 0) :
     0 ≤ ⟪x 4 - x 1, x 0 - x 5⟫ ∨ ⟪x 0 - x 1, x 0 - x 5⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 0, x 0 - x 5⟫ := by
   by_contra hcon
   push Not at hcon
@@ -120,26 +144,46 @@ theorem rowE (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s
     rw [F 4]; refine mul_pos hD ?_; simp [ffp]; linarith
   have p6 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 0 - x 5⟫ := by
     rw [F 6]; refine mul_pos hD ?_; simp [ffp]; linarith
-  have n7 : ⟪(s0x_fac29 N.facets).N 7, x 0 - x 5⟫ < 0 := by
-    rw [F 7]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith
-  refine rimM0143 N hn (v0 := x 0 - x 5) (v1 := x 4 - x 0)
-    (fun i hi => by
-      fin_cases i <;> first
-        | exact absurd hi (by decide)
-        | exact Or.inl p4
-        | exact Or.inl p6
-        | exact Or.inl (edge_pos _ _ (by decide) (by decide)))
-    (fun i hi => by
-      fin_cases i <;> first
-        | exact absurd hi (by decide)
-        | exact Or.inl (neg_pos.2 n7)
-        | exact Or.inl (neg_pos.2 (edge_neg _ _ (by decide) (by decide)))
-        | exact Or.inr ⟨by rw [neg_eq_zero]; exact edge_zero _ _ (by decide) (by decide), neg_pos.2 (edge_neg _ _ (by decide) (by decide))⟩) ?_ ?_
-  · rw [inner_sub_left] at h4; linarith
-  · simp only [inner_sub_left (x _) (x _) (x 0 - x 5)] at h03
+  have z41 : ⟪x 4, x 0 - x 5⟫ < ⟪x 1, x 0 - x 5⟫ := by rw [inner_sub_left] at h4; linarith
+  have hz : ⟪x 1, x 0 - x 5⟫ < ⟪x 0, x 0 - x 5⟫ ∨ ⟪x 3, x 0 - x 5⟫ < ⟪x 0, x 0 - x 5⟫ := by
+    simp only [inner_sub_left (x _) (x _) (x 0 - x 5)] at h03
     rcases le_or_gt ⟪x 0, x 0 - x 5⟫ ⟪x 1, x 0 - x 5⟫ with h' | h'
     · right; linarith [h03 (by linarith)]
     · exact Or.inl h'
+  rcases lt_or_ge ⟪(s0x_fac29 N.facets).N 7, x 0 - x 5⟫ 0 with n7 | p7
+  · exact rimM0143 N hn (v0 := x 0 - x 5) (v1 := x 4 - x 0)
+      (fun i hi => by
+        fin_cases i <;> first
+          | exact absurd hi (by decide)
+          | exact Or.inl p4
+          | exact Or.inl p6
+          | exact Or.inl (edge_pos _ _ (by decide) (by decide)))
+      (fun i hi => by
+        fin_cases i <;> first
+          | exact absurd hi (by decide)
+          | exact Or.inl (neg_pos.2 n7)
+          | exact Or.inl (neg_pos.2 (edge_neg _ _ (by decide) (by decide)))
+          | exact Or.inr ⟨by rw [neg_eq_zero]; exact edge_zero _ _ (by decide) (by decide), neg_pos.2 (edge_neg _ _ (by decide) (by decide))⟩) z41 hz
+  · have z64 : ⟪x 6, x 0 - x 5⟫ < ⟪x 4, x 0 - x 5⟫ := by
+      have e6 : x 6 - x 4 = (s - 1) • (x 4 - x 1) + t • (x 5 - x 1) := by
+        rw [L.hs, L.ht, N.x1, N.x4, N.x5, N.x6]; simp only [nfP]; module
+      have f := congrArg (fun y => ⟪y, x 0 - x 5⟫) e6
+      simp only [inner_add_left, real_inner_smul_left] at f
+      rw [inner_sub_left (x 6) (x 4)] at f
+      linarith [mul_nonneg hs (neg_pos.2 h4).le, mul_pos ht (neg_pos.2 h5)]
+    exact rimM01463 N hn (v0 := x 0 - x 5) (v1 := x 4 - x 0)
+      (fun i hi => by
+        fin_cases i <;> first
+          | exact absurd hi (by decide)
+          | exact Or.inl p4
+          | exact Or.inl p6
+          | exact p7.lt_or_eq.imp id fun h => ⟨h.symm, edge_pos _ _ (by decide) (by decide)⟩
+          | exact Or.inl (edge_pos _ _ (by decide) (by decide)))
+      (fun i hi => by
+        fin_cases i <;> first
+          | exact absurd hi (by decide)
+          | exact Or.inl (neg_pos.2 (edge_neg _ _ (by decide) (by decide)))
+          | exact Or.inr ⟨by rw [neg_eq_zero]; exact edge_zero _ _ (by decide) (by decide), neg_pos.2 (edge_neg _ _ (by decide) (by decide))⟩) z41 z64 hz
 
 /-- `0 ≤ ⟪x3 - x6, x5 - x1⟫`: the pentagon 02365 at `x5 - x1`. -/
 theorem rowUY (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t) (hs1 : 0 < s - 1) (hg : 0 < 1 + c - k)
@@ -364,11 +408,11 @@ theorem belowP (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : 
     have g4 : h * e < k * (1 - b) := by
       refine lt_of_mul_lt_mul_left (a := g) ?_ hg.le
       linarith [mul_pos H.hk hm, mul_nonneg H.he.le (sub_nonneg.2 G.h4)]
-    have r := rowE N hN L g4 R.hm R.h346
     have wX : ⟪X, x 0 - x 5⟫ = yy * (h * (ν * v + A) - a * (ν ^ 2 + ξ) - (1 - b) * ν) := by
       rw [e05, inner_sub_right, inner_sub_right, real_inner_smul_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm Z X, hzx, hxx, hν]; ring
     have wY : ⟪Yv, x 0 - x 5⟫ = -(yy * (1 - b - h * v + a * ν)) := by
       rw [e05, inner_sub_right, inner_sub_right, real_inner_smul_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm Z Yv, hv, hν', ← hyyd]; ring
+    have r := rowE N hN L hs1.le H.ht g4 R.hm (by rw [← hYv, wY]; linarith [mul_pos hyy hy1])
     have key : 0 ≤ a * ⟪X, x 0 - x 5⟫ - b * ⟪Yv, x 0 - x 5⟫ := by
       rcases r with r | ⟨r1, r2⟩
       · rw [wY]; linarith [mul_nonneg H.ha.le r, mul_nonneg H.hb.le (mul_pos hyy hy1).le]
