@@ -90,15 +90,16 @@ theorem modesV (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : �
     | linarith
     | (exact absurd (n3 (by linarith)) (by linarith))
 
-/-- **`0 ≤ (1 - t) ⟪B, B⟫ + t ⟪B, C⟫`**, i.e. `0 ≤ ⟪x1 - x4, x4 - x6⟫`: the row 1, 4 of the rim 0143 at the line of the facets 023 and 346. -/
-theorem row_D (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (hD : D3 a b h c e k s t < 0)
+/-- The row 1, 4 of the rim 0143 at the line of the facets 023 and 346. -/
+theorem row_Dr (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hD : D3 a b h c e k s t < 0)
     (hr2 : (s - 1) * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) < 0)
     (T6 : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))
     (hF0 : t * (1 + c - k) - (s - 1) * e < t * a + (s - 1) * b - t * h + t)
     (hF4 : 0 < k * (t * ((a * e + b * c) + (b * (1 - k) + e * (1 - h)))) +
       e * ((s - 1) * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)))) :
-    0 ≤ (1 - t) * ⟪x 4 - x 6, x 4 - x 6⟫ + t * ⟪x 4 - x 6, x 5 - x 6⟫ := by
+    0 ≤ ⟪x 1 - x 4, Y N (-(t * (a * (1 - k) - c * (1 - h))) + (a * e + b * c) * (s - 1)) (t * ((a * e + b * c) + (b * (1 - k) + e * (1 - h))))
+      ((s - 1) * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)))⟫ := by
   have hsg : 0 < s + t - 1 := by linarith [H.hst]
   have hM : 0 < a * e + b * c := add_pos (mul_pos H.ha H.he) (mul_pos H.hb H.hc)
   have hmu := H.x4F2
@@ -111,10 +112,8 @@ theorem row_D (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N
   set v : Fin 3 → ℝ := ![-(t * (a * (1 - k) - c * (1 - h))) + (a * e + b * c) * (s - 1),
     t * ((a * e + b * c) + (b * (1 - k) + e * (1 - h))),
     (s - 1) * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h))] with hvd
-  have h7 : ffp a b h c e k s t (v 0) (v 1) (v 2) 7 = 0 := by simp [ffp, hvd]; ring
-  have h8 : ffp a b h c e k s t (v 0) (v 1) (v 2) 8 < 0 := by simp [ffp, hvd]; linarith
   have r := row_gen N hN ha2 hb0 L 0 (v := v) (d := ![a + 1, -b, -h]) (fun i => ?_) 1
-  · exact bound_BC N hOB L H ht1 (u0 := v 0) (u1 := v 1) (u2 := v 2) (by simp [hvd]; linarith) h7 h8 r
+  · exact r
   · fin_cases i
     · left; simp [rimSgn, ffp, hvd]; linarith
     · left; simp [rimSgn, ffp, hvd]; linarith
@@ -129,6 +128,20 @@ theorem row_D (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N
       · refine le_of_eq ?_; simp [rimSgn, ffp, hvd]; ring
       · simp [rimSgn, ffp]; linarith
     · left; simp [rimSgn, ffp, hvd]; linarith
+
+/-- **`0 ≤ (1 - t) ⟪B, B⟫ + t ⟪B, C⟫`**, i.e. `0 ≤ ⟪x1 - x4, x4 - x6⟫`: the row 1, 4 of the rim 0143 at the line of the facets 023 and 346. -/
+theorem row_D (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (hD : D3 a b h c e k s t < 0)
+    (hr2 : (s - 1) * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) < 0)
+    (T6 : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))
+    (hF0 : t * (1 + c - k) - (s - 1) * e < t * a + (s - 1) * b - t * h + t)
+    (hF4 : 0 < k * (t * ((a * e + b * c) + (b * (1 - k) + e * (1 - h)))) +
+      e * ((s - 1) * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)))) :
+    0 ≤ (1 - t) * ⟪x 4 - x 6, x 4 - x 6⟫ + t * ⟪x 4 - x 6, x 5 - x 6⟫ := by
+  have hsg : 0 < s + t - 1 := by linarith [H.hst]
+  refine bound_BC N hOB L H ht1 (by linarith) (by simp [ffp]; ring) ?_ (row_Dr N hN ha2 hb0 L H hD hr2 T6 hF0 hF4)
+  have g8 := mul_pos hsg T6
+  simp [ffp]; linarith
 
 /-- **Region W3**: the cone of 12364 at `vW`, and four sign conditions (`K3`; `y0 = x1 - vW / k` against `x5 - x6`, twice; the line of 023 and 346 in the cone of the rim 0143, twice). -/
 structure RegionW3 (a b h c e k s t : ℝ) : Prop where
