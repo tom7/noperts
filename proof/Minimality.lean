@@ -254,6 +254,7 @@ public import Minimality.Type29StageGTies
 public import Minimality.Type29SlabTlt
 public import Minimality.Type29QuadViews
 public import Minimality.Type29Arc6
+public import Minimality.Type29Arc6Rows
 
 /-!
 # Every nopert has at least 7 points
