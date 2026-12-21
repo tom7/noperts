@@ -7,12 +7,13 @@ public import Minimality.Type29WallGBig
 public import Minimality.Type29WallJTie
 public import Minimality.Type29WallG10
 public import Minimality.Type29WallS1J
+public import Minimality.Type29WallP1
 
 /-!
 # Type 29: the final assembly of the open statement `WallQ75.StageGOpen29Q75`
 
 A case split through the root walls:
-* `q > 0` is excluded (`WallsN.hq`, `WallQ1N`); `q = 0` is piece P1 (open);
+* `q > 0` is excluded (`WallsN.hq`, `WallQ1N`); `q = 0` is piece P1 (`WallP1.openP1_of`, with three open sub-cases inside);
 * `J >= 0`: `s < 1` is closed by `WallS1J.openP2b_of`; `s >= 1` leaves only the tie `t c = s e` (`WallJN`), closed by `WallJTieN`;
 * `J < 0` forces `s > 1` (`WallsN.hs`); the tie `t c = s e` is piece P3 (open);
   the tie `m1 = 0` is closed by `WallM1KN` (`k >= 1`) and `WallM1LowN` (`k < 1`);
@@ -71,11 +72,6 @@ theorem wallK1_root (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
       rw [div_lt_iff₀ hg]; linarith only [hm]
     linarith only [e1, e2]
 
-/-- OPEN PIECE P1: the tie `q = 0`. -/
-theorem openP1 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
-    (hq : -N.a0 * (1 - N.h2) = -N.a2 * (1 - N.h0)) : False := by
-  sorry
-
 /-- OPEN PIECE P3: the tie `t c = s e` on the main side. -/
 theorem openP3 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hs : 1 < N.s) (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0) (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
@@ -94,7 +90,7 @@ theorem stageGOpen29Q75_proof : WallQ75.StageGOpen29Q75 := by
     · exact hWs.hq hs1
   rcases hqle.lt_or_eq with hqlt | hq0
   swap
-  · exact openP1 N hI hD ht hq0
+  · exact WallP1.openP1_of N hI hD ht hq0 hWs hWM hWA hHKC hWB hWD1
   have hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 := by linarith only [hqlt]
   have hhk : N.h0 < N.h2 := Edge34.hk_of H h1 hq
   by_cases hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2
