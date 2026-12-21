@@ -264,4 +264,58 @@ theorem wallF2_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
     linarith only [hraw, hev]
   exact f2_scalar hYY hL1 hL2 hL3 hL7 hLo hLy hr1 hr4b hr3 hr7f huc hy1
 
+/-! ## `HT497a`: `Bq > 0` (`A196` §1d `(9)`), `L3 > 0`, and `L7 > 0` -/
+
+/-- Exact identity `(9)` of `A196` §1d. -/
+theorem Bq_eq (a h c e k s t : ℝ) :
+    Bq_of a h c e k s t =
+      (s - 1) * (1 - t) * (a * k - h * c) + s * h * (t * (c - k) - (s - 1) * e) := by
+  unfold Bq_of w_of; ring
+
+/-- `Bq_of > 0` from `s > 1`, `t < 1`, `h > 0`, `h * c < a * k`, and `0 < t * (c - k) - (s - 1) * e`. -/
+theorem Bq_pos_of {a h c e k s t : ℝ}
+    (hs : 1 < s) (ht : t < 1) (hh : 0 < h)
+    (hak : h * c < a * k) (hgn : 0 < t * (c - k) - (s - 1) * e) :
+    0 < Bq_of a h c e k s t := by
+  rw [Bq_eq]
+  have h1 : 0 < (s - 1) * (1 - t) * (a * k - h * c) :=
+    mul_pos (mul_pos (by linarith only [hs]) (by linarith only [ht])) (by linarith only [hak])
+  have h2 : 0 < s * h * (t * (c - k) - (s - 1) * e) :=
+    mul_pos (mul_pos (by linarith only [hs]) hh) hgn
+  linarith only [h1, h2]
+
+/-- `R_of > 0` under the same conditions. -/
+theorem R_pos_of {a h c e k s t : ℝ}
+    (hs : 1 < s) (ht : t < 1) (hh : 0 < h)
+    (hak : h * c < a * k) (hgn : 0 < t * (c - k) - (s - 1) * e) :
+    0 < R_of a h c e k s t :=
+  mul_pos (by linarith only [hs]) (Bq_pos_of hs ht hh hak hgn)
+
+/-- `L3_of > 0` on `F2` unconditionally from `g > 0`, `h > 0`, `0 < k < 1`, `s > 1`, `t < 1`,
+`h * c < a * k`, and `WallGNN`'s first conjunct `0 < t * (c - k) - (s - 1) * e`. -/
+theorem L3_pos_of {a h c e k s t : ℝ}
+    (hs : 1 < s) (ht : t < 1) (hh : 0 < h) (hk : 0 < k) (hk1 : k < 1) (hg : 0 < g_of c k)
+    (hak : h * c < a * k) (hgn : 0 < t * (c - k) - (s - 1) * e) :
+    0 < L3_of a h c e k s t := by
+  unfold L3_of
+  have hR : 0 < R_of a h c e k s t := R_pos_of hs ht hh hak hgn
+  have hs1 : 0 < s - 1 := by linarith only [hs]
+  have hs0 : 0 < s := by linarith only [hs]
+  have h1k : 0 < 1 - k := by linarith only [hk1]
+  positivity
+
+/-- `L7_of > 0` on `F2` unconditionally from `g > 0`, `0 < h < k`, `s > 1`, `t < 1`,
+`h * c < a * k`, and `WallGNN`'s first conjunct `0 < t * (c - k) - (s - 1) * e`. -/
+theorem L7_pos_of {a h c e k s t : ℝ}
+    (hs : 1 < s) (ht : t < 1) (hh : 0 < h) (hhk : h < k) (hg : 0 < g_of c k)
+    (hak : h * c < a * k) (hgn : 0 < t * (c - k) - (s - 1) * e) :
+    0 < L7_of a h c e k s t := by
+  unfold L7_of
+  have hR : 0 < R_of a h c e k s t := R_pos_of hs ht hh hak hgn
+  have hk : 0 < k := by linarith only [hh, hhk]
+  have hkh : 0 < k - h := by linarith only [hhk]
+  have hs1 : 0 < s - 1 := by linarith only [hs]
+  have hs0 : 0 < s := by linarith only [hs]
+  positivity
+
 end Minimality.H29.WallF2

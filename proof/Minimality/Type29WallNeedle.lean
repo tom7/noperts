@@ -3,6 +3,7 @@ module
 public import Minimality.Type29CoreRows
 public import Minimality.Type29WallA185
 public import Minimality.Type29WallBox
+public import Minimality.Type29BranchK1
 public import Minimality.NeedleBox
 
 /-!
@@ -1971,5 +1972,121 @@ theorem wallNeedle2_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.i
     (h_t_lt_Me hs hq hJ htcse hm1ne)
   have ⟨hym, hphi⟩ := needle_core_of N hN hD ht hMH hA hOS hCR hs hq hJ htcse hm1ne hG
   exact ⟨hphi, not_lt_of_ge hym⟩
+
+/-! ## `HT496a`: discharging `1 ≤ k → t < M * e` via `BranchK1.WallBranchK1N` -/
+
+/-- Scalar core of `HT496a`: `t + (s - 1) ν ≤ w ≤ M (g ν + e)`, `s - 1 < g M`, `ν < 0` → `t < M e`. -/
+lemma t_lt_Me_scalar {t s g M e ν w : ℝ}
+    (h1 : t + (s - 1) * ν ≤ w)
+    (h2 : w ≤ M * (g * ν + e))
+    (h3 : s - 1 < g * M)
+    (hν : ν < 0) :
+    t < M * e := by
+  have h4 : t - M * e ≤ (g * M - (s - 1)) * ν := by linarith only [h1, h2]
+  have h5 : (g * M - (s - 1)) * ν < 0 := mul_neg_of_pos_of_neg (by linarith only [h3]) hν
+  linarith only [h4, h5]
+
+/-- **`t_lt_Me_of_branchK1`**: discharges `wallNeedle2_of`'s `h_t_lt_Me` guard from
+`BranchK1.WallBranchK1N`, `WallA185.WallGNN`, and `CoreRows.CoreRowsN`. -/
+theorem t_lt_Me_of_branchK1 {x : Fin 7 → ℝ³} (N : NF29 x) (hD : StageGDomain N)
+    (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsN N)
+    (hBK1 : BranchK1.WallBranchK1N N) :
+    1 < N.s →
+    -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+    -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    N.t * -N.a2 ≠ N.s * -N.b2 →
+    (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+    1 ≤ N.h2 →
+      N.t < M_of (-N.a0) N.h0 (-N.a2) N.h2 * -N.b2 := by
+  intro hs hq hJ htcse hm1ne hk1
+  set a := -N.a0; set b := N.b0; set h := N.h0
+  set c := -N.a2; set e := -N.b2; set k := N.h2
+  set s := N.s; set t := N.t
+  have H : Cvx a b h c e k s t := cvx_of N hD.ha2 hD.hb0
+  have hGN' := hGN hs hq hJ
+  have hhs_a : h * s < a := hGN'.2
+  have hnu_raw : ⟪x 4 - x 1, x 5 - x 1⟫ < 0 := hBK1 hs hq hJ htcse hm1ne hk1
+  obtain ⟨hYT_raw, hUY_raw, -, -, -, -, -, -, -, -, -, -, -, -⟩ := hCR hs hq hJ htcse hm1ne
+  have hYY_pos : 0 < ⟪x 5 - x 1, x 5 - x 1⟫ :=
+    real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
+  set X : ℝ³ := x 4 - x 1; set Y : ℝ³ := x 5 - x 1; set Z : ℝ³ := x 3 - x 1
+  set YY := ⟪Y, Y⟫
+  set ν := ⟪X, Y⟫ / YY
+  set v := ⟪Z, Y⟫ / YY
+  set w := v - ν
+  have hν_neg : ν < 0 := div_neg_of_neg_of_pos hnu_raw hYY_pos
+  have hg_pos : 0 < g_of c k := by
+    dsimp only [g_of]
+    have h1' : 0 < t * (c - k) - (s - 1) * e := hGN'.1
+    have h2' : 0 < (s - 1) * e := mul_pos (by linarith only [hs]) H.he
+    have h3' : 0 < t * (c - k) := by linarith only [h1', h2']
+    have h4' : 0 < c - k := pos_of_mul_pos_right h3' H.ht.le
+    linarith only [h4']
+  have hUY_sc : t + (s - 1) * ν ≤ w := by
+    have eU : x 3 - x 6 = Z - s • X - t • Y := by
+      dsimp only [Z, X, Y]; rw [N.x1, N.x3, N.x4, N.x5, N.x6]; simp only [nfP]; module
+    rw [eU, inner_sub_left, inner_sub_left, real_inner_smul_left, real_inner_smul_left] at hUY_raw
+    have hdiv := div_le_div_of_nonneg_right (by linarith only [hUY_raw] : s * ⟪X, Y⟫ + t * YY ≤ ⟪Z, Y⟫) hYY_pos.le
+    have hsimp_l : (s * ⟪X, Y⟫ + t * YY) / YY = s * ν + t := by dsimp only [ν]; field_simp [hYY_pos.ne']
+    rw [hsimp_l] at hdiv
+    dsimp only [w]; linarith only [hdiv]
+  have hYT_sc : w ≤ M_of a h c k * (g_of c k * ν + e) := by
+    have hev : ⟪Y, TT x a h c e k⟫ =
+        h * g_of c k * ⟪Z, Y⟫ - a * g_of c k * ⟪X, Y⟫ - (a - h) * e * YY := by
+      unfold TT; dsimp only [g_of, X, Y, Z]
+      rw [inner_sub_right, inner_sub_right, real_inner_smul_right, real_inner_smul_right,
+          real_inner_smul_right, real_inner_comm (x 5 - x 1) (x 3 - x 1),
+          real_inner_comm (x 5 - x 1) (x 4 - x 1)]
+      ring
+    have hraw : h * g_of c k * ⟪Z, Y⟫ - a * g_of c k * ⟪X, Y⟫ - (a - h) * e * YY ≤ 0 := by
+      linarith only [hYT_raw, hev]
+    have hdiv : h * g_of c k * v - a * g_of c k * ν - (a - h) * e ≤ 0 := by
+      have hd := div_nonpos_of_nonpos_of_nonneg hraw hYY_pos.le
+      have hsimp : (h * g_of c k * ⟪Z, Y⟫ - a * g_of c k * ⟪X, Y⟫ - (a - h) * e * YY) / YY =
+          h * g_of c k * v - a * g_of c k * ν - (a - h) * e := by
+        dsimp only [v, ν]; field_simp [hYY_pos.ne']
+      rwa [hsimp] at hd
+    have hhg_pos : 0 < h * g_of c k := mul_pos H.hh hg_pos
+    have hmul : h * g_of c k * w ≤ h * g_of c k * (M_of a h c k * (g_of c k * ν + e)) := by
+      have heq : h * g_of c k * (M_of a h c k * (g_of c k * ν + e)) =
+          (a - h) * (g_of c k * ν + e) := by
+        dsimp only [M_of, m_of]; field_simp [H.hh.ne', hg_pos.ne']
+      rw [heq]; dsimp only [w]; linarith only [hdiv]
+    exact le_of_mul_le_mul_left hmul hhg_pos
+  have hgM : s - 1 < g_of c k * M_of a h c k := by
+    have heq : g_of c k * M_of a h c k = (a - h) / h := by
+      dsimp only [M_of, m_of]; field_simp [hg_pos.ne', H.hh.ne']
+    rw [heq, lt_div_iff₀ H.hh]
+    linarith only [hhs_a]
+  exact t_lt_Me_scalar hUY_sc hYT_sc hgM hν_neg
+
+/-- **Full unconditional `WallNeedle2N` (`HT496a`)**: discharges `h_t_lt_Me` via `BranchK1.WallBranchK1N`,
+closing both `k < 1` and `1 ≤ k`. -/
+theorem wallNeedle2_full_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+    (ht : N.t < 1)
+    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
+    (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsN N)
+    (hBK1 : BranchK1.WallBranchK1N N)
+    (hδ_of : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        0 < 1 - N.b0 - (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2)
+    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
+          (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0))
+    (hSZS : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s)
+    (hFar : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        1 ≤ N.h2 → ((1 + -N.a2 - N.h2) * (N.h2 * N.b0 + N.h0 * -N.b2) + -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)) *
+            (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) ≤
+          (-N.a0 - N.h0) * ((1 + -N.a2 - N.h2) * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)) +
+            -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2))) :
+    WallNeedle2N N :=
+  wallNeedle2_of N hN hD ht hMH hA hOS hGN hCR hδ_of hK2S hSZS hFar
+    (t_lt_Me_of_branchK1 N hD hGN hCR hBK1)
 
 end Minimality.H29.WallNeedle
