@@ -98,20 +98,7 @@ theorem rim12364 (N : NF29 x) {q q2 q3 : ℝ³}
       | (have h' := key_base m2; simp at h'; linarith)
       | (have h' := key_base m3; simp at h'; linarith)
       | (have h' := key_base m4; simp at h'; linarith)
-      | (simp at m1 m2 m3 m4;
-         first
-         | exact key_not_rev z46 z46' m1
-         | exact key_not_rev z46 z46' m2
-         | exact key_not_rev z46 z46' m3
-         | exact key_not_rev z46 z46' m4
-         | exact key_not_rev z63 z63' m1
-         | exact key_not_rev z63 z63' m2
-         | exact key_not_rev z63 z63' m3
-         | exact key_not_rev z63 z63' m4
-         | exact key_not_rev (by linarith) (by linarith) m1
-         | exact key_not_rev (by linarith) (by linarith) m2
-         | exact key_not_rev (by linarith) (by linarith) m3
-         | exact key_not_rev (by linarith) (by linarith) m4)
+      | (simp at m1 m2 m3 m4; exact key_not_rev z46 z46' m4)
 
 /-- **`C.P ≤ 0`** (`A185` (4)), via `PRows.exchange2` + `(1 - t) * K < s * κ`. -/
 theorem CP_nonpos (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)

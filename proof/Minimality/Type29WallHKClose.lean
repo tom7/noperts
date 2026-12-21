@@ -115,9 +115,6 @@ theorem rim051463 (N : NF29 x) {q q2 q3 : ℝ³}
       have b1 := key_base m1; have b2 := key_base m2; have b3 := key_base m3; have b4 := key_base m4
       simp at b1 b2 b3 b4 m1 m2 m3 m4
       first
-      | exact key_not_rev z36 z36' m1
-      | exact key_not_rev z36 z36' m2
-      | exact key_not_rev z36 z36' m3
       | exact key_not_rev z36 z36' m4
       | linarith
       | (rcases z4 with h4 | h4 <;> linarith)
@@ -170,10 +167,7 @@ theorem rim1235 (N : NF29 x) {q q2 q3 : ℝ³}
     have b1 := key_base m1; have b2 := key_base m2; have b3 := key_base m3; have b4 := key_base m4
     simp at b1 b2 b3 b4 m1 m2 m3 m4
     first
-    | exact key_not_rev z51 z51' m1
     | exact key_not_rev z51 z51' m2
-    | exact key_not_rev z51 z51' m3
-    | exact key_not_rev z51 z51' m4
     | linarith
 
 /-- **Missing `1 < s < a, U.Y = 0, U.X ≠ 0` case of `TieHK.tieHK_lex`** (`A185` §1). -/
