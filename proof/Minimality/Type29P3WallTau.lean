@@ -95,9 +95,7 @@ theorem wallTau_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
     (L := ⟪x 3 - x 4, x 3 - x 4⟫) (mul_pos (by linarith only [hha]) hMc) (mul_pos H.hh hg) real_inner_self_nonneg
   have hb1 : 0 < 1 - b - h + a := by have := N.t345_0; simp only [a, b, h]; linarith
   -- the view
-  have hh1 : h < 1 := by
-    have := Edge34.hk_of H h1 hq; rcases lt_or_eq_of_le h1 with h' | h'; exact h'
-    exfalso; have hk1' := hk1; subst_vars; linarith
+  have hh1 : h < 1 := hhk.trans hk1
   have hrows := rows1435 N hN (v1 := V1 a h c k u) (v2 := V2 a h e) (v3 := u) (x 1 - x 3) hu0
     (Dn_of_p LtN (Or.inl (fac0 H.ha H.hb H.hh H.hc H.he H.hk hha hg hK hu0 hu1)))
     (Dn_of_p LtN (Or.inl (fac1 H.hh hha hu1)))

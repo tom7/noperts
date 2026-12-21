@@ -30,12 +30,12 @@ def WallBranchK1NT (N : NF29 x) : Prop :=
 
 /-- Pure scalar contradiction of Astra `A186` §2, equations `(13)–(15)`. -/
 private theorem scalar_kge1_contra
-    (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk1 : 1 ≤ k)
-    (hs : 1 < s) (hha : h < a) (hg : 0 < 1 + c - k)
+    (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (he : 0 < e) (hk1 : 1 ≤ k)
+    (hha : h < a) (hg : 0 < 1 + c - k)
     (hKh : h < k * a - h * c) (hKhs : k * a - h * c < h * s) (hcks : k * s < c)
     (hH_pos : 0 < k * b + h * e)
     {r d x_ w_ beta rho : ℝ}
-    (hr_ge : h / (a - h) ≤ r) (hw_pos : 0 < w_) (hx_pos : 0 < x_)
+    (hr_ge : h / (a - h) ≤ r) (hx_pos : 0 < x_)
     (hr_eq : r * w_ = x_)
     (h8 : x_ + w_ ≤ beta)
     (h13a : rho * ((1 + c - k) * r + 1 - k) ≤ d)
@@ -609,9 +609,9 @@ theorem wallBranchK1_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : Stage
     rw [hreq, div_le_div_iff₀ (mul_pos hg hwY_pos) (mul_pos (mul_pos hg hYY) hwY_pos)]
     have hmul := mul_le_mul_of_nonneg_right hraw (mul_pos hg hwY_pos).le
     linarith
-  exact scalar_kge1_contra H.ha H.hb H.hh H.hc H.he hk1 hs hha hg hKh hKhs hcks
+  exact scalar_kge1_contra H.ha H.hb H.hh H.he hk1 hha hg hKh hKhs hcks
     (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))
-    hr_ge hw_pos hx_pos hr_eq h8 h13a h13b rfl rfl
+    hr_ge hx_pos hr_eq h8 h13a h13b rfl rfl
 
 
 end Minimality.H29.BranchK1

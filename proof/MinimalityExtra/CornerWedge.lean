@@ -39,6 +39,7 @@ theorem cornerWedgeRupert : CornerWedgeRupert := by
     · intro i j hij
       fin_cases i <;> fin_cases j <;> simp at hij ⊢ <;>
         simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_succ]
+  have hρH6 : (1 - ρ) * H = H6 := by linarith only [hρH, hHdef]
   let G : Frame7 (cornerWedgeVertices A B H1 H6) :=
     { base := 0, u1 := !₂[A, 0, 0], u2 := !₂[0, H, 0], e := !₂[0, 0, B], indep := hind
       inner_u1_e := by simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_succ]
@@ -49,8 +50,7 @@ theorem cornerWedgeRupert : CornerWedgeRupert := by
         fin_cases j <;>
         · simp only [cornerWedgeVertices, wpts]
           ext i
-          fin_cases i <;> simp [hρH]
-          all_goals nlinarith [hρH] }
+          fin_cases i <;> simp [hρH, hρH6, ← hHdef] }
   exact G.wedge_rupert ρ hρ hρ1
     (by simp [Frame7.a12, G, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_succ]) rfl
 

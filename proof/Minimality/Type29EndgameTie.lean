@@ -188,8 +188,6 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
     (hJ : o + Rlen • (1 • e1 + 0 • e2 + 0 • e3) ∈ V)
     (hV : o + Rlen • (v • e1 + j • e2 + 0 • e3) ∈ V)
     (hT : o + Rlen • ((-u) • e1 + w • e2 + 0 • e3) ∈ V)
-    (hG : o + Rlen • (q • e1 + 0 • e2 + (-z') • e3) ∈ V)
-    (hO : o + Rlen • (ox • e1 + oy • e2 + oz • e3) ∈ V)
     (hV_eq : ∀ y ∈ V,
       y = o + Rlen • (0 • e1 + 0 • e2 + 0 • e3) ∨
       y = o + Rlen • (p • e1 + 0 • e2 + z • e3) ∨
@@ -1224,7 +1222,6 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
   have hx3_m : x 3 ∈ univ.image x := mem_image_of_mem x (mem_univ _)
   have hx2_m : x 2 ∈ univ.image x := mem_image_of_mem x (mem_univ _)
   have hx6_m : x 6 ∈ univ.image x := mem_image_of_mem x (mem_univ _)
-  have hx0_m : x 0 ∈ univ.image x := mem_image_of_mem x (mem_univ _)
   have h_all : ∀ y ∈ univ.image x,
       y = x 1 ∨ y = x 5 ∨ y = x 6 ∨ y = x 3 ∨ y = x 2 ∨ y = x 4 ∨ y = x 0 := by
     intro y hy; obtain ⟨i, _, rfl⟩ := mem_image.1 hy
@@ -1263,8 +1260,6 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
           exact e.symm ▸ hx6_m)
       (by simpa only [← h3_eq] using hx3_m)
       (by simpa only [← h2_eq] using hx2_m)
-      (by simpa only [← h4_eq] using hx4_m)
-      (by simpa only [← h0_eq] using hx0_m)
       (fun y hy => by
         rcases h_all y hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl
         · exact Or.inl h1_eq
@@ -1288,7 +1283,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
       have : cross e2 (-e3') = -cross e2 e3' := by ext i; fin_cases i <;> simp [cross] <;> ring
       rw [this, hc23']; module
     have hfc31 : cross (-e3') (-e1) = so • e2 := by
-      have : cross (-e3') (-e1) = cross e3' e1 := by ext i; fin_cases i <;> simp [cross] <;> ring
+      have : cross (-e3') (-e1) = cross e3' e1 := by ext i; fin_cases i <;> simp [cross]
       rw [this, hc31']
     have r1' : x 1 = x 6 + Rlen • ((1 : ℝ) • (-e1) + 0 • e2 + 0 • (-e3')) := by rw [hR_eq]; module
     have r5' : x 5 = x 6 + Rlen • ((1 - ry) • (-e1) + 0 • e2 + (-zy) • (-e3')) := by rw [h5_eq, hR_eq]; module
@@ -1320,8 +1315,6 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
           exact e.symm ▸ hx1_m)
       (by simpa only [← r2'] using hx2_m)
       (by simpa only [← r3'] using hx3_m)
-      (by simpa only [← r5'] using hx5_m)
-      (by simpa only [← r0'] using hx0_m)
       (fun y hy => by
         rcases h_all y hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl
         · exact Or.inr (Or.inr (Or.inl (by simpa using r1')))

@@ -152,8 +152,8 @@ theorem fld_hd0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N
     field_simp; ring
   rw [key]; exact div_pos (by linarith) hp
 
-theorem fld_hδ0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (hB : Branch N) (hA : ChamberHA.WallHAN N) (hGN : WallA185.WallGNN N)
+theorem fld_hδ0 (N : NF29 x) (hD : StageGDomain N)
+    (hB : Branch N) (hGN : WallA185.WallGNN N)
     (hK2S : Consolidate.WallK2SNT N) (hM : WallM.WallMN1T N)
     (hUU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) +
@@ -335,10 +335,12 @@ theorem dZ : vec N (parOf N).Zv = x 3 - x 1 := by
   have : (parOf N).Zv = ![(parOf N).l, 1, -(parOf N).f] := rfl
   rw [this, vec_mk, hlF N hha]; module
 
+omit hha in
 theorem dY : vec N (parOf N).Yv = x 5 - x 1 := by
   have : (parOf N).Yv = ![0, 0, 1] := rfl
   rw [this, vec_mk]; module
 
+omit hha in
 theorem dP : vec N (parOf N).Pv = x 3 - x 4 := by
   have : (parOf N).Pv = ![0, 1, 0] := rfl
   rw [this, vec_mk]; module
@@ -401,7 +403,7 @@ theorem dV : vec N (parOf N).Vv = Vl N := by
   have hz : ⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ =
       -(parOf N).h * (parOf N).x + (parOf N).h * (parOf N).w + (1 - (parOf N).δ) := by
     have : (parOf N).gram (parOf N).Ov (parOf N).Yv = ⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ := by
-      rw [gram_eq, dO N hha, dY N hha]
+      rw [gram_eq, dO N hha, dY N]
     rw [← this]
     simp [Par.gram, Par.Ov, Par.Yv]
   have hv : (parOf N).Vv = ![-1, 1, (parOf N).x - (parOf N).w] := rfl
@@ -422,8 +424,7 @@ end dict
 theorem fld_psd (N : NF29 x) : ∀ u : Fin 3 → ℝ, 0 ≤ (parOf N).gram u u := fun u => by
   rw [gram_eq]; exact div_nonneg real_inner_self_nonneg (YY_pos N).le
 
-theorem fld_hN0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2) :
+theorem fld_hN0 (N : NF29 x) (hha : N.h0 < -N.a0) :
     0 < (parOf N).N := by
   have e1 : (parOf N).N = ⟪Fv N, Fv N⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ := rfl
   rw [e1]
@@ -445,8 +446,7 @@ theorem fld_hN0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N
   apply N.hD
   simp only [det3_expand, c 0, c 1, c 2]; ring
 
-theorem fld_hQZ (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hQZ (N : NF29 x) (hB : Branch N) (hha : N.h0 < -N.a0)
     (hCR : CoreRows.CoreRowsNT N) :
     (parOf N).r * (parOf N).x + (parOf N).J ≤ (parOf N).w := by
   have hC := hCR hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
@@ -458,11 +458,10 @@ theorem fld_hQZ (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N
   have hv : vec N ((parOf N).Zv - (parOf N).Qv) = x 3 - x 6 := by
     rw [vec_sub, dZ N hha, dQ N hha]; abel
   have h2 : 0 ≤ (parOf N).gram ((parOf N).Zv - (parOf N).Qv) (parOf N).Yv := by
-    rw [gram_eq, hv, dY N hha]; exact div_nonneg hUY (YY_pos N).le
+    rw [gram_eq, hv, dY N]; exact div_nonneg hUY (YY_pos N).le
   linarith
 
-theorem fld_hwx (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hwx (N : NF29 x) (hB : Branch N) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
     (hCR : CoreRows.CoreRowsNT N) :
     (parOf N).w ≤ (parOf N).x := by
   have hC := hCR hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
@@ -489,15 +488,14 @@ theorem fld_hwx (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N
   rw [real_inner_comm (x 5 - x 1) (x 3 - x 4), real_inner_comm (x 5 - x 1) (Fv N)]
   exact div_le_div_of_nonneg_right hle hY
 
-theorem fld_haZ (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_haZ (N : NF29 x) (hB : Branch N) (hha : N.h0 < -N.a0)
     (hCR : CoreRows.CoreRowsNT N) :
     (parOf N).a * (parOf N).gram (parOf N).Zv (parOf N).Yv ≤ (parOf N).b := by
   have hC := hCR hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
   dsimp only at hC
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, haZ, -⟩ := hC
   have hY := (YY_pos N)
-  rw [gram_eq, dZ N hha, dY N hha, sa N hha, sb N hha]
+  rw [gram_eq, dZ N hha, dY N, sa N hha, sb N hha]
   have e1 : -N.a0 * (⟪x 3 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) =
       (-N.a0 * ⟪x 3 - x 1, x 5 - x 1⟫) / ⟪x 5 - x 1, x 5 - x 1⟫ := by ring
   have e2 : N.b0 = (N.b0 * ⟪x 5 - x 1, x 5 - x 1⟫) / ⟪x 5 - x 1, x 5 - x 1⟫ := by
@@ -505,19 +503,17 @@ theorem fld_haZ (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N
   rw [e1]; conv_rhs => rw [e2]
   exact div_le_div_of_nonneg_right haZ hY.le
 
-theorem fld_hOYP (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hOYP (N : NF29 x) (hB : Branch N) (hha : N.h0 < -N.a0)
     (hCR : CoreRows.CoreRowsNT N) :
     0 ≤ (parOf N).gram ((parOf N).Ov - (parOf N).Yv) (parOf N).Pv := by
   have hC := hCR hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
   dsimp only at hC
   obtain ⟨-, -, hEP, -⟩ := hC
   have hv : vec N ((parOf N).Ov - (parOf N).Yv) = x 0 - x 5 := by
-    rw [vec_sub, dO N hha, dY N hha]; abel
-  rw [gram_eq, hv, dP N hha]; exact div_nonneg hEP (YY_pos N).le
+    rw [vec_sub, dO N hha, dY N]; abel
+  rw [gram_eq, hv, dP N]; exact div_nonneg hEP (YY_pos N).le
 
-theorem fld_hOAP (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hOAP (N : NF29 x) (hB : Branch N) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
     (hCR : CoreRows.CoreRowsNT N) :
     0 ≤ (parOf N).gram ((parOf N).Ov - (parOf N).Av) (parOf N).Pv := by
   have hC := hCR hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
@@ -525,28 +521,26 @@ theorem fld_hOAP (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain 
   obtain ⟨-, -, -, hOAP, -⟩ := hC
   have hv : vec N ((parOf N).Ov - (parOf N).Av) = x 0 - x 2 := by
     rw [vec_sub, dO N hha, dA N hha hck]; abel
-  rw [gram_eq, hv, dP N hha]; exact div_nonneg hOAP (YY_pos N).le
+  rw [gram_eq, hv, dP N]; exact div_nonneg hOAP (YY_pos N).le
 
-theorem fld_hYQP (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hYQP (N : NF29 x) (hha : N.h0 < -N.a0)
     (hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0) :
     (parOf N).gram ((parOf N).Yv - (parOf N).Qv) (parOf N).Pv ≤ 0 := by
   have hv : vec N ((parOf N).Yv - (parOf N).Qv) = x 5 - x 6 := by
-    rw [vec_sub, dY N hha, dQ N hha]; abel
-  rw [gram_eq, hv, dP N hha]; exact div_nonpos_of_nonpos_of_nonneg hCP (YY_pos N).le
+    rw [vec_sub, dY N, dQ N hha]; abel
+  rw [gram_eq, hv, dP N]; exact div_nonpos_of_nonpos_of_nonneg hCP (YY_pos N).le
 
-theorem fld_hXQ (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2) :
+theorem fld_hXQ (N : NF29 x) (hD : StageGDomain N)
+    (hha : N.h0 < -N.a0) :
     (parOf N).gram ((parOf N).Xv - (parOf N).Qv) ((parOf N).Yv - (parOf N).Qv) ≤ 0 := by
   have hv1 : vec N ((parOf N).Xv - (parOf N).Qv) = x 4 - x 6 := by
     rw [vec_sub, dX N hha, dQ N hha]; abel
   have hv2 : vec N ((parOf N).Yv - (parOf N).Qv) = x 5 - x 6 := by
-    rw [vec_sub, dY N hha, dQ N hha]; abel
+    rw [vec_sub, dY N, dQ N hha]; abel
   rw [gram_eq, hv1, hv2]
   exact div_nonpos_of_nonpos_of_nonneg hD.hOB.2.2 (YY_pos N).le
 
-theorem fld_hZV (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hZV (N : NF29 x) (hB : Branch N) (hha : N.h0 < -N.a0)
     (hCR : CoreRows.CoreRowsNT N) :
     (parOf N).gram (parOf N).Zv (parOf N).Vv ≤ 0 := by
   have hC := hCR hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
@@ -555,8 +549,7 @@ theorem fld_hZV (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N
   rw [gram_eq, dZ N hha, dV N hha]
   exact div_nonpos_of_nonpos_of_nonneg hZV (YY_pos N).le
 
-theorem fld_hXV (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hXV (N : NF29 x) (hB : Branch N) (hha : N.h0 < -N.a0)
     (hPV : PerpV.WallPerpVNT N) :
     (parOf N).a * (parOf N).h * (- (parOf N).gram (parOf N).Xv (parOf N).Vv) ≤
       (1 - (parOf N).gram (parOf N).Ov (parOf N).Yv) * ((parOf N).b - (parOf N).a * (parOf N).nu) := by
@@ -567,8 +560,8 @@ theorem fld_hXV (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N
   have hnu : (parOf N).nu = ⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ := by
     have : (parOf N).gram (parOf N).Xv (parOf N).Yv = (parOf N).nu := by
       simp [Par.gram, Par.Xv, Par.Yv, Par.nu]; ring
-    rw [← this, gram_eq, dX N hha, dY N hha]
-  rw [hnu, gram_eq N (parOf N).Xv, gram_eq N (parOf N).Ov, dX N hha, dV N hha, dO N hha, dY N hha,
+    rw [← this, gram_eq, dX N hha, dY N]
+  rw [hnu, gram_eq N (parOf N).Xv, gram_eq N (parOf N).Ov, dX N hha, dV N hha, dO N hha, dY N,
     sa N hha, sb N hha, ph]
   set YY := ⟪x 5 - x 1, x 5 - x 1⟫ with hYY
   set z := ⟪x 0 - x 1, x 5 - x 1⟫ / YY with hz
@@ -580,8 +573,7 @@ theorem fld_hXV (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N
   rw [e1, e2]
   exact div_le_div_of_nonneg_right hXV hY.le
 
-theorem fld_hAZOA (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hAZOA (N : NF29 x) (hB : Branch N) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
     (hCR : CoreRows.CoreRowsNT N) :
     0 ≤ (parOf N).gram ((parOf N).Av - (parOf N).Zv)
       ((parOf N).k • (parOf N).Ov - (parOf N).h • (parOf N).Av) := by
@@ -595,8 +587,7 @@ theorem fld_hAZOA (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
     rw [vec_sub, vec_smul, vec_smul, dO N hha, dA N hha hck]; rfl
   rw [gram_eq, hv1, hv2]; exact div_nonneg hQQ (YY_pos N).le
 
-theorem fld_hAXAZ (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hAXAZ (N : NF29 x) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
     (hCR : CoreRows.CoreRowsNT N) :
     (parOf N).gram ((parOf N).Av - (parOf N).Xv) ((parOf N).Av - (parOf N).Zv) ≤ 0 := by
   have hC := hCR hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
@@ -613,10 +604,9 @@ theorem nu_eq (N : NF29 x) (hha : N.h0 < -N.a0) :
     (parOf N).nu = ⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ := by
   have : (parOf N).gram (parOf N).Xv (parOf N).Yv = (parOf N).nu := by
     simp [Par.gram, Par.Xv, Par.Yv, Par.nu]; ring
-  rw [← this, gram_eq, dX N hha, dY N hha]
+  rw [← this, gram_eq, dX N hha, dY N]
 
-theorem fld_hnuneg (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hnuneg (N : NF29 x) (hB : Branch N) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
     (hCR : CoreRows.CoreRowsNT N) :
     (parOf N).nu ≤ 0 → (parOf N).gram (parOf N).Av (parOf N).Xv ≤ 0 := by
   intro hnu
@@ -630,8 +620,7 @@ theorem fld_hnuneg (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
   rw [gram_eq, dA N hha hck, dX N hha]
   exact div_nonpos_of_nonpos_of_nonneg (hAXn h1) hY.le
 
-theorem fld_hnupos (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hnupos (N : NF29 x) (hB : Branch N) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
     (hCR : CoreRows.CoreRowsNT N) :
     0 ≤ (parOf N).nu → 0 ≤ (parOf N).gram (parOf N).Av ((parOf N).nu • (parOf N).Yv - (parOf N).Xv) := by
   intro hnu
@@ -646,17 +635,16 @@ theorem fld_hnupos (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
   have hv : vec N ((parOf N).nu • (parOf N).Yv - (parOf N).Xv) =
       (1 / ⟪x 5 - x 1, x 5 - x 1⟫) •
         (⟪x 4 - x 1, x 5 - x 1⟫ • (x 5 - x 1) - ⟪x 5 - x 1, x 5 - x 1⟫ • (x 4 - x 1)) := by
-    rw [vec_sub, vec_smul, dY N hha, dX N hha, hnu']
+    rw [vec_sub, vec_smul, dY N, dX N hha, hnu']
     ext i
-    simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
+    simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
     field_simp
   rw [gram_eq, dA N hha hck, hv, real_inner_smul_right]
   have := hAXp h1
   apply div_nonneg _ hY.le
   exact mul_nonneg (by positivity) this
 
-theorem fld_hW18 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hW18 (N : NF29 x) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
     (hCR : CoreRows.CoreRowsNT N) :
     (parOf N).gram ((parOf N).Ov - (parOf N).Zv) ((parOf N).Xv + (parOf N).lam18 • (parOf N).Yv) ≤ 0 := by
   have hC := hCR hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
@@ -670,12 +658,11 @@ theorem fld_hW18 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain 
     rw [vec_sub, dO N hha, dZ N hha]; abel
   have hv2 : vec N ((parOf N).Xv + (parOf N).lam18 • (parOf N).Yv) =
       (x 4 - x 1) + (parOf N).lam18 • (x 5 - x 1) := by
-    rw [vec_add, vec_smul, dX N hha, dY N hha]
+    rw [vec_add, vec_smul, dX N hha, dY N]
   rw [gram_eq, hv1, hv2, hlam]
   exact div_nonpos_of_nonpos_of_nonneg (h18 hk) (YY_pos N).le
 
-theorem fld_hτ (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hτ (N : NF29 x) (hB : Branch N) (hk : N.h2 < 1) (hck : N.h2 < -N.a2)
     (hTau : WallTau.WallTauNT N) :
     (parOf N).tau < 1 + (parOf N).f := by
   have hv := hTau hB.1 hB.2.1 hB.2.2.1 hB.2.2.2 hk
@@ -698,8 +685,7 @@ theorem dg_alg (Rs R ε τ f l r M L : ℝ) (hD : 0 < 1 + f - τ)
     linear_combination (r * M) * hRsD + ((1 + f) * M) * hRr + (τ * M) * hεr
   nlinarith [h1, h2]
 
-theorem fld_hDG (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
+theorem fld_hDG (N : NF29 x) (hB : Branch N) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
     (hQ : WallQuadRow.WallQuadRowNT N) (hτ : (parOf N).tau < 1 + (parOf N).f) :
     (parOf N).S * (parOf N).tau * (parOf N).M ≤
       ((parOf N).L - (parOf N).M) * (1 + (parOf N).f - (parOf N).tau) := by
@@ -810,35 +796,32 @@ lemma ival_eq (P : G10.Par) (a b c e s t : ℝ) (hg : P.g = 1 + c - P.k) (hf : P
   have hδo : Minimality.H29.WallNeedle.δ_of a b P.h c e P.k = P.δ := by
     simp only [Minimality.H29.WallNeedle.δ_of, hmo, hδ, hah, hf]; field_simp
   fin_cases i
-  · simp only [Minimality.H29.WallNeedle.Ival, hmo, hδo, hfo, hlo, hSo, G10.Par.Ivec]
+  · simp only [Minimality.H29.WallNeedle.Ival, hmo, hδo, G10.Par.Ivec]
     simp [hm, hnu]
     field_simp
-    try ring
+    ring
   · simp [Minimality.H29.WallNeedle.Ival, G10.Par.Ivec]
-  · simp only [Minimality.H29.WallNeedle.Ival, hmo, hδo, hfo, hlo, hSo, G10.Par.Ivec]
+  · simp only [Minimality.H29.WallNeedle.Ival, hfo, hlo, G10.Par.Ivec]
     simp [hm, hnu, hq, hf]
     field_simp
-    try ring
-  · simp only [Minimality.H29.WallNeedle.Ival, hmo, hδo, hfo, hlo, hSo, G10.Par.Ivec]
+  · simp only [Minimality.H29.WallNeedle.Ival, hfo, G10.Par.Ivec]
     simp [hm, hnu, hq, hf]
     field_simp
-    try ring
-  · simp only [Minimality.H29.WallNeedle.Ival, hmo, hδo, hfo, hlo, hSo, G10.Par.Ivec]
+    ring
+  · simp only [Minimality.H29.WallNeedle.Ival, hfo, G10.Par.Ivec]
     simp [hm, hnu, hq, hf]
     field_simp
-    try ring
-  · simp only [Minimality.H29.WallNeedle.Ival, hmo, hδo, hfo, hlo, hSo, G10.Par.Ivec]
+  · simp only [Minimality.H29.WallNeedle.Ival, G10.Par.Ivec]
     simp [hm, hnu, hq, hf]
-    try field_simp
-  · simp only [Minimality.H29.WallNeedle.Ival, hmo, hδo, hfo, hlo, hSo, G10.Par.Ivec]
+  · simp only [Minimality.H29.WallNeedle.Ival, hSo, G10.Par.Ivec]
     simp [hm, hnu, hq, hf, hr, hJ]
     field_simp
-    try ring
+    ring
 
 
 set_option maxHeartbeats 1600000 in
 theorem close_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hB : Branch N) (hk : N.h2 < 1) (hH : G10.Par.Hyp (parOf N))
+    (hk : N.h2 < 1) (hH : G10.Par.Hyp (parOf N))
     (hz : 10 ≤ 1 + -N.a2 - N.h2) : False := by
   have hz' : (parOf N).z ≤ 1 / 10 := by
     have : (parOf N).z = 1 / (1 + -N.a2 - N.h2) := rfl
@@ -1100,7 +1083,7 @@ theorem wallG10_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
         N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
           (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0) :=
     fun a b c e => ⟨(hK2S a b c e).1, fun hk' => ⟨((hK2S a b c e).2 hk').1, ((hK2S a b c e).2 hk').2.1⟩⟩
-  have hδ := fld_hδ0 N hN hD hB hA hGN hK2S hM hUU
+  have hδ := fld_hδ0 N hD hB hGN hK2S hM hUU
   have hQ : WallQuadRow.WallQuadRowNT N :=
     WallQuadRow.wallQuadRow_ofT N hN hD ht hA hGN hUU hK2S'
       (fun _ _ _ _ => by
@@ -1109,21 +1092,21 @@ theorem wallG10_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
         simp only [WallQuadRow.del_of, WallQuadRow.g_of, mul_div_assoc]
         exact this)
       (fun _ _ _ _ => by linarith only [hhk, hk])
-  have hτ := fld_hτ N hN hD ht hB hk hha hck hTau
+  have hτ := fld_hτ N hB hk hck hTau
   have hH : G10.Par.Hyp (parOf N) :=
     ⟨fld_hh0 N hD, fld_hhk N hN hD hB, fld_hk1 N hk, fld_hl0 N hN hD hB hA, fld_hg1 N hB hGN hD,
      fld_hf0 N hB hGN hD, fld_hr0 N hN hD hB hA, fld_hr1 N hN hD hB hA hGN,
      fld_hd0 N hN hD hB hA hK2S, hδ, fld_hqJ N hN hD hB hA hGN, fld_hca N hB hk hK2S hN hD hA,
      fld_hb0 N hD hN hB hA, fld_hba N hD hN hB hk hA hK2S, fld_ht1 N hN hD hB hA ht,
-     fld_hden N hN hD hB hA, fld_psd N, fld_hN0 N hN hD ht hB hk hha hck,
-     fld_hQZ N hN hD ht hB hk hha hck hCR, fld_hwx N hN hD ht hB hk hha hck hCR,
-     fld_haZ N hN hD ht hB hk hha hck hCR, fld_hOYP N hN hD ht hB hk hha hck hCR,
-     fld_hOAP N hN hD ht hB hk hha hck hCR, fld_hYQP N hN hD ht hB hk hha hck hCP,
-     fld_hXQ N hN hD ht hB hk hha hck, fld_hZV N hN hD ht hB hk hha hck hCR,
-     fld_hXV N hN hD ht hB hk hha hck hPV, fld_hAZOA N hN hD ht hB hk hha hck hCR,
-     fld_hAXAZ N hN hD ht hB hk hha hck hCR, fld_hnuneg N hN hD ht hB hk hha hck hCR,
-     fld_hnupos N hN hD ht hB hk hha hck hCR, hτ,
-     fld_hDG N hN hD ht hB hk hha hck hQ hτ, fld_hW18 N hN hD ht hB hk hha hck hCR⟩
-  exact LB.close_of N hN hD ht hB hk hH hz
+     fld_hden N hN hD hB hA, fld_psd N, fld_hN0 N hha,
+     fld_hQZ N hB hha hCR, fld_hwx N hB hha hck hCR,
+     fld_haZ N hB hha hCR, fld_hOYP N hB hha hCR,
+     fld_hOAP N hB hha hck hCR, fld_hYQP N hha hCP,
+     fld_hXQ N hD hha, fld_hZV N hB hha hCR,
+     fld_hXV N hB hha hPV, fld_hAZOA N hB hha hck hCR,
+     fld_hAXAZ N hB hk hha hck hCR, fld_hnuneg N hB hha hck hCR,
+     fld_hnupos N hB hha hck hCR, hτ,
+     fld_hDG N hB hha hck hQ hτ, fld_hW18 N hB hk hha hck hCR⟩
+  exact LB.close_of N hN hD hk hH hz
 
 end Minimality.H29.WallG10T

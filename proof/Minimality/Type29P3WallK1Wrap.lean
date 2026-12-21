@@ -38,7 +38,7 @@ open Minimality.H29.WallQuadRow
 /-- Pure-scalar bootstrap `(30)` (`A198` §2b): extracted from `wallK1_of` so no `NF29`/`Euc(3)`
     context slows down `nlinarith`. -/
 private lemma k1_boot_band {a h ε R k Δ b1 f δ J : ℝ}
-    (ha_pos : 0 < a) (ha_lt28 : a < 28) (hh_pos : 0 < h) (hh1 : h ≤ 1)
+    (ha_pos : 0 < a) (ha_lt28 : a < 28) (hh_pos : 0 < h)
     (hε_pos : 0 < ε) (hε_lt01 : ε < (1 : ℝ) / 10)
     (hR_lb : 1 < R) (hk_ge : 1 ≤ k) (hΔ_pos : 0 < Δ) (hΔ_lt1 : Δ < 1)
     (hb1_nn : 0 ≤ b1) (hb1_le_Δ : b1 ≤ Δ) (hR_ge_db : 1 + (Δ - b1) / k ≤ R)
@@ -604,7 +604,7 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
                 show ⟪-F - (t - E) • Y_v, F⟫ = -⟪F, F⟫ - (t - E) * ⟪Y_v, F⟫ by
                   rw [inner_sub_left, inner_neg_left, real_inner_smul_left]]
         _ = lam1 * (⟪F, F⟫ - ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY) := by
-            rw [hFY, hYF]; change lam1 * (p0 * (-(x_ * YY) - (t - E) * YY) - (-⟪F, F⟫ - (t - E) * (x_ * YY))) = _; ring
+            rw [hFY, hYF]; ring
     rw [hXQ, hYQ, h_ex] at hBC_raw
     have hle : ⟪F, F⟫ ≤ ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY := by
       have h1 : lam1 * (⟪F, F⟫ - ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY) ≤ 0 := by linarith only [hBC_raw]
@@ -1695,7 +1695,7 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
         _ = h * (R + ε) * (1 + f) * R := by ring
     rwa [← hR_eq] at h3
   obtain ⟨hε_lb_b, hε_ub_b, ha_lb_b, hR_ub_b, hk_ub_b⟩ :=
-    k1_boot_band H.ha ha_lt28 H.hh hh1 hε_pos hε_lt01 hR_lb hk_ge hΔ_pos hΔ_lt1
+    k1_boot_band H.ha ha_lt28 H.hh hε_pos hε_lt01 hR_lb hk_ge hΔ_pos hΔ_lt1
       hb1_nn hb1_le_Δ hR_ge_db hf_pos hf_le_ε_b hJ_pos (by linarith only [hax_lb, hx_pos, hw_ub])
       hJ_R_b hR_eq hAK' h27 hδ_le_b h1δ_ae_b h28_raw
   -- (31)-(33) bounds for k1_needle_close via (Y - Q).P ≤ 0 and (X - Q).(Y - Q) ≤ 0

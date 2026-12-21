@@ -122,7 +122,7 @@ theorem openP3_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
   have hPV := PerpV.wallPerpV_ofT N hN hD ht hMH hA hGA hOS hWC hH4U hUU hMB wK
   have hBK1 := BranchK1.wallBranchK1_ofT N hN hD ht hMH hA hGA hOS hWC hH4U hUU hMB wK wZ
   have hCR := CoreRows.coreRows_ofT N hN hD ht hMH hA hGA hOS hWC hH4U hUU hMB wK
-  have hAK := WallAK.wallAK_ofT N hN hD ht hMH hA hOS hGN hCR hPV hBK1
+  have hAK := WallAK.wallAK_ofT N hN hD ht hA hOS hGN hCR hPV hBK1
   have hTau := WallTau.wallTau_ofT N hN hD ht hMH hA hOS hGN hUU wK
   have hA28 := wallA28_rootT N hN hD ht hMH hA hOS hGN hCR hM1 hH4U hUU wF wK wZ hE hAK
   have H := cvx_of N hD.ha2 hD.hb0

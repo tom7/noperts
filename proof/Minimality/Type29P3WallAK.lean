@@ -93,8 +93,6 @@ private theorem rim05642 (N : NF29 x) {q q2 q3 : ℝ³}
   have k05 := hlt 0 5 z05
   have k56 := hlt 5 6 z56
   have k46 := hlt 4 6 z46
-  have k06 := lt_trans k05 k56
-  have k26 := lt_trans z24 k46
   rcases hc with hc | hc <;>
   · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
     have := key_base m1; have := key_base m2; have := key_base m3; have := key_base m4
@@ -107,18 +105,11 @@ private theorem rim05642 (N : NF29 x) {q q2 q3 : ℝ³}
       ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ <;>
       simp at m1 m2 m3 m4 <;>
       first
-      | exact absurd k05 (not_lt.2 m1) | exact absurd k05 (not_lt.2 m2)
-      | exact absurd k05 (not_lt.2 m3) | exact absurd k05 (not_lt.2 m4)
-      | exact absurd k56 (not_lt.2 m1) | exact absurd k56 (not_lt.2 m2)
-      | exact absurd k56 (not_lt.2 m3) | exact absurd k56 (not_lt.2 m4)
-      | exact absurd k46 (not_lt.2 m1) | exact absurd k46 (not_lt.2 m2)
-      | exact absurd k46 (not_lt.2 m3) | exact absurd k46 (not_lt.2 m4)
-      | exact absurd z24 (not_lt.2 m1) | exact absurd z24 (not_lt.2 m2)
-      | exact absurd z24 (not_lt.2 m3) | exact absurd z24 (not_lt.2 m4)
-      | exact absurd k06 (not_lt.2 m1) | exact absurd k06 (not_lt.2 m2)
-      | exact absurd k06 (not_lt.2 m3) | exact absurd k06 (not_lt.2 m4)
-      | exact absurd k26 (not_lt.2 m1) | exact absurd k26 (not_lt.2 m2)
-      | exact absurd k26 (not_lt.2 m3) | exact absurd k26 (not_lt.2 m4)
+      | exact absurd k05 (not_lt.2 m1)
+      | exact absurd k56 (not_lt.2 m1)
+      | exact absurd k56 (not_lt.2 m3)
+      | exact absurd k46 (not_lt.2 m2)
+      | exact absurd z24 (not_lt.2 m4)
 
 /-- **Rim `05142`** (`A192` §1a, `z₂ > z₄`):
     outward signs `- - + + - 0 + + +` with `f5'' > 0` (`U = {2, 3, 5, 6, 7, 8}`, `Dn = {0, 1, 4}`),
@@ -170,12 +161,7 @@ private theorem rim05142 (N : NF29 x) {q q2 q3 : ℝ³}
   have k05 := hlt 0 5 z05
   have k14 := hlt 1 4 z14
   have k42 := hlt 4 2 z42
-  have k01 := lt_trans k05 z51
   have k54 := lt_trans z51 k14
-  have k12 := lt_trans k14 k42
-  have k04 := lt_trans k01 k14
-  have k52 := lt_trans k54 k42
-  have k02 := lt_trans k04 k42
   rcases hc with hc | hc <;>
   · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
     have hcases : (i = 0 ∧ j = 1 ∧ l = 2 ∧ r = 3) ∨
@@ -187,26 +173,12 @@ private theorem rim05142 (N : NF29 x) {q q2 q3 : ℝ³}
       ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ <;>
       simp at m1 m2 m3 m4 <;>
       first
-      | exact absurd k05 (not_lt.2 m1) | exact absurd k05 (not_lt.2 m2)
-      | exact absurd k05 (not_lt.2 m3) | exact absurd k05 (not_lt.2 m4)
-      | exact absurd z51 (not_lt.2 m1) | exact absurd z51 (not_lt.2 m2)
-      | exact absurd z51 (not_lt.2 m3) | exact absurd z51 (not_lt.2 m4)
-      | exact absurd k14 (not_lt.2 m1) | exact absurd k14 (not_lt.2 m2)
-      | exact absurd k14 (not_lt.2 m3) | exact absurd k14 (not_lt.2 m4)
-      | exact absurd k42 (not_lt.2 m1) | exact absurd k42 (not_lt.2 m2)
-      | exact absurd k42 (not_lt.2 m3) | exact absurd k42 (not_lt.2 m4)
-      | exact absurd k01 (not_lt.2 m1) | exact absurd k01 (not_lt.2 m2)
-      | exact absurd k01 (not_lt.2 m3) | exact absurd k01 (not_lt.2 m4)
-      | exact absurd k54 (not_lt.2 m1) | exact absurd k54 (not_lt.2 m2)
-      | exact absurd k54 (not_lt.2 m3) | exact absurd k54 (not_lt.2 m4)
-      | exact absurd k12 (not_lt.2 m1) | exact absurd k12 (not_lt.2 m2)
-      | exact absurd k12 (not_lt.2 m3) | exact absurd k12 (not_lt.2 m4)
-      | exact absurd k04 (not_lt.2 m1) | exact absurd k04 (not_lt.2 m2)
-      | exact absurd k04 (not_lt.2 m3) | exact absurd k04 (not_lt.2 m4)
-      | exact absurd k52 (not_lt.2 m1) | exact absurd k52 (not_lt.2 m2)
-      | exact absurd k52 (not_lt.2 m3) | exact absurd k52 (not_lt.2 m4)
-      | exact absurd k02 (not_lt.2 m1) | exact absurd k02 (not_lt.2 m2)
-      | exact absurd k02 (not_lt.2 m3) | exact absurd k02 (not_lt.2 m4)
+      | exact absurd k05 (not_lt.2 m1)
+      | exact absurd z51 (not_lt.2 m1)
+      | exact absurd z51 (not_lt.2 m3)
+      | exact absurd k14 (not_lt.2 m3)
+      | exact absurd k42 (not_lt.2 m4)
+      | exact absurd k54 (not_lt.2 m3)
 
 set_option maxHeartbeats 400000 in
 /-- **`wallAK_ofT`** (`A192` §1a `(5)–(10)`): proves `WallAKNT` on `1 ≤ k` using
@@ -214,7 +186,7 @@ set_option maxHeartbeats 400000 in
     (for `a > h * s` and `c > k`), and `OrdStrict` (for `κ > 0`). -/
 theorem wallAK_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
+    (hA : ChamberHA.WallHAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
     (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsNT N) (hPV : PerpV.WallPerpVNT N)
