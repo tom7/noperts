@@ -225,15 +225,18 @@ structure MoveLt (a b h c e k s t : ℝ) : Prop where
     (a - h) * ((k - h) * (h * (1 + c - k) * (1 + c - k + 1) * k - (k * (h * c + a * (1 - k)) - (1 - k) * h * (1 + c - k)) * (1 + c - k)) + k * (1 - k) * (1 + c - k) * (k * a - h * c)) * (1 - t) +
       s * (k - h) * (h * (1 + c - k)) ^ 2 * e
 
-/-- The region: the second case of the exchange at `P` is forced (`(1 - t)/s < κ/K`), and one of the two lists holds. -/
-structure RegionMove (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
+/-- The fields of `RegionMove` without the guard `t c ≠ s e`; `belowM` needs only these (Astra A182). -/
+structure RegionMove0 (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
   hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
   hm : 0 < (1 + c - k) * (1 - b) - e * (a - h)
   hq : a * (1 - k) - c * (1 - h) ≤ 0
   h1 : h ≤ 1
-  hne : t * c ≠ s * e
   hor : (1 - t) * (k * a - h * c) < s * (h * (1 + e) - k * (1 - b))
   hE : MoveGe a b h c e k s t ∨ MoveLt a b h c e k s t
+
+/-- The region: the second case of the exchange at `P` is forced (`(1 - t)/s < κ/K`), and one of the two lists holds. -/
+structure RegionMove (a b h c e k s t : ℝ) : Prop extends RegionMove0 a b h c e k s t where
+  hne : t * c ≠ s * e
 
 end scalar
 
@@ -486,7 +489,7 @@ theorem rowW (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s
 set_option maxHeartbeats 800000 in
 /-- **`x2` is below `x3` at `Q`** in the region. -/
 theorem belowM (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionMove a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionMove0 a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
   have G := R.toGuardT
   obtain ⟨-, h5, h34⟩ := rowsT' N hN ha2 hb0 L H G (by linarith [R.hm])
   have hqP := qP_pos N hN hOB L H G R.hL h34
@@ -786,7 +789,7 @@ theorem belowM (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : 
 theorem move_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionMove a b h c e k s t) : False :=
   endgame N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
-    R.ht1 R.hg R.hhk R.hL (belowM N hN hOB ha2 hb0 L H R) (Or.inr ⟨R.hne, hF0_of H R.h1 R.hhk R.hq⟩)
+    R.ht1 R.hg R.hhk R.hL (belowM N hN hOB ha2 hb0 L H R.toRegionMove0) (Or.inr ⟨R.hne, hF0_of H R.h1 R.hhk R.hq⟩)
 
 /-- `RegionMove` in the letters of the normal form. -/
 def RegionMoveN (N : NF29 x) : Prop := RegionMove (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
