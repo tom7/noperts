@@ -485,10 +485,10 @@ theorem isRupert_tail_cell35 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       (F₁ := 3) (F₂ := 6) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
       (by decide) (by decide) (by decide) ?_ ?_ (hpar_m a) hz'
     · intro t ht; fin_cases t <;> simp at ht <;>
-      · rw [show x 3 - x 5 = -(x 5 - x 3) by abel, inner_neg_right, neg_pos]; assumption
+      · rwa [show x 3 - x 5 = -(x 5 - x 3) by abel, inner_neg_right, neg_pos]
     · intro t ht h1 h2; fin_cases t <;> simp at ht <;>
       first | exact absurd rfl h1 | exact absurd rfl h2 |
-        (rw [show x 3 - x 5 = -(x 5 - x 3) by abel, inner_neg_right, neg_lt_zero]; assumption)
+        (rwa [show x 3 - x 5 = -(x 5 - x 3) by abel, inner_neg_right, neg_lt_zero])
 
 /-! ## Cell (3): `pp35 = 26522`, edge `34` (`p = 3, J = 4`) -/
 
@@ -709,10 +709,10 @@ theorem isRupert_tail_cell34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       (F₁ := 3) (F₂ := 8) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
       (by decide) (by decide) (by decide) ?_ ?_ (hpar_m a) hz'
     · intro t ht; fin_cases t <;> simp at ht <;>
-      · rw [show x 3 - x 4 = -(x 4 - x 3) by abel, inner_neg_right, neg_pos]; assumption
+      · rwa [show x 3 - x 4 = -(x 4 - x 3) by abel, inner_neg_right, neg_pos]
     · intro t ht h1 h2; fin_cases t <;> simp at ht <;>
       first | exact absurd rfl h1 | exact absurd rfl h2 |
-        (rw [show x 3 - x 4 = -(x 4 - x 3) by abel, inner_neg_right, neg_lt_zero]; assumption)
+        (rwa [show x 3 - x 4 = -(x 4 - x 3) by abel, inner_neg_right, neg_lt_zero])
 
 end Minimality.TailCells
 

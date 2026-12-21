@@ -310,7 +310,7 @@ theorem wall16K_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
     have hmul := mul_le_mul_of_nonneg_right hraw hg.le; linarith
   have hnn_le : n ≤ (k / g) * d := by
     dsimp only [n, d]
-    rw [show k / g * (⟪F, x 3 - x 4⟫ / (g * wY)) = k * ⟪F, x 3 - x 4⟫ / (g * g * wY) by ring]
+    rw [show k / g * (⟪F, x 3 - x 4⟫ / (g * wY)) = k * ⟪F, x 3 - x 4⟫ / (g * g * wY) by ring_nf]
     exact div_le_div_of_nonneg_right hfar (mul_pos (mul_pos hg hg) hwY_pos).le
   have h12 : k * d - (g - 1) * n ≤ f * (k - (g - 1) * r) := by
     have hA_eq : g • (x 2 - x 1) = (k * g) • (x 3 - x 4) - (g - 1) • F - e • (x 5 - x 1) := by

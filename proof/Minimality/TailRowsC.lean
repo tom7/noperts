@@ -37,7 +37,7 @@ macro "chk6" : tactic => `(tactic| (
     Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
     H.hY0, H.hY1, H.hY2, H.hY6, e30, e31, e32]
-  ring))
+  first | ring1 | ring_nf))
 
 set_option hygiene false in
 macro "cp4 " e:term : tactic => `(tactic| (

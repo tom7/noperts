@@ -70,7 +70,7 @@ set_option hygiene false in
 macro "gev" : tactic => `(tactic| (
   simp only [Fin.sum_univ_three, cfx, Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, gm_comm x 0 1, gm_comm x 0 2, gm_comm x 1 2]
-  ring))
+  first | ring1 | ring_nf))
 
 
 /-- The base set of sign literals (to be derived later). -/

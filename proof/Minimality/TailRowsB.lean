@@ -37,7 +37,7 @@ macro "chk3" : tactic => `(tactic| (
     Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.add_apply, H.hY0, H.hY1, H.hY2, H.hY6]
   try rw [e30, e31, e32]
-  ring))
+  first | ring1 | ring_nf))
 
 lemma rhoT3_eq (Y : Fin 7 → Fin 3 → ℝ) {s t : ℝ} (H : Facts Y s t) :
     rhoT3 Y = cr3 (nE Y) (nZ Y) := by

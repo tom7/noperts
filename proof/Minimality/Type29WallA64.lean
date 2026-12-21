@@ -1506,7 +1506,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
       calc (-a) • ((ε / u) • B_old + (ε * (x_ - E)) • Y_v) + b • Y_v + h • (H_v + (1 / g) • B_old + v • Y_v) - Y_v
           = h • H_v + ((-a) * (ε / u) + h * (1 / g)) • B_old + (-a * (ε * (x_ - E)) + b + h * v - 1) • Y_v := by module
         _ = h • H_v + (-r / u) • B_old + (h * w - r * x_ - δ) • Y_v := by
-            rw [hcY]; congr 2; dsimp only [r, u, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring
+            rw [hcY]; congr 2; dsimp only [r, u, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring_nf
     have hdot : ⟪x 0 - x 5, P⟫ = (h * Ln - r * Dn + (h * w - r * x_ - δ) * w) * YY := by
       rw [eOY, hP_BH]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
@@ -1536,7 +1536,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
       calc (-a) • ((ε / u) • B_old + (ε * (x_ - E)) • Y_v) + b • Y_v + h • (H_v + (1 / g) • B_old + v • Y_v)
           = h • H_v + ((-a) * (ε / u) + h * (1 / g)) • B_old + (-a * (ε * (x_ - E)) + b + h * v) • Y_v := by module
         _ = h • H_v + (-r / u) • B_old + (1 - δ - r * x_ + h * w) • Y_v := by
-            rw [hcY]; congr 2; dsimp only [r, u, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring
+            rw [hcY]; congr 2; dsimp only [r, u, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring_nf
     have hz_eq : z_v = 1 - δ - r * x_ + h * w := by
       dsimp only [z_v]; rw [eO, inner_add_left, inner_add_left,
         real_inner_smul_left, real_inner_smul_left, real_inner_smul_left,
@@ -1578,7 +1578,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
       calc (-c) • ((ε / u) • B_old + (ε * (x_ - E)) • Y_v) + (-e) • Y_v + k • (H_v + (1 / g) • B_old + v • Y_v)
           = k • H_v + ((-c) * (ε / u) + k * (1 / g)) • B_old + (-c * (ε * (x_ - E)) + -e + k * v) • Y_v := by module
         _ = k • H_v + (-C / u) • B_old + (k * w - C * x_ - ε * E) • Y_v := by
-            rw [hcY]; congr 2; dsimp only [C, u, g, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring
+            rw [hcY]; congr 2; dsimp only [C, u, g, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring_nf
     have hdot : ⟪x 2 - x 1, X⟫ =
         ε * (k * Dn - C * Nn + (x_ - E) * (k * w - C * x_ - ε * E)) * YY := by
       rw [eA, hX_BH']
@@ -1609,7 +1609,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
       calc (-c) • ((ε / u) • B_old + (ε * (x_ - E)) • Y_v) + (-e) • Y_v + k • (H_v + (1 / g) • B_old + v • Y_v)
           = k • H_v + ((-c) * (ε / u) + k * (1 / g)) • B_old + (-c * (ε * (x_ - E)) + -e + k * v) • Y_v := by module
         _ = k • H_v + (-C / u) • B_old + (k * w - C * x_ - ε * E) • Y_v := by
-            rw [hcY]; congr 2; dsimp only [C, u, g, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring
+            rw [hcY]; congr 2; dsimp only [C, u, g, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring_nf
     have hdot : ⟪x 2 - x 1, nu • Y_v - X⟫ = ε * (C * Nn - k * Dn) * YY := by
       have hperp : nu • Y_v - X = (-(ε / u)) • B_old := by
         rw [hX_BH]
@@ -1705,7 +1705,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
                 (H_v + (1 / g) • B_old + v • Y_v)
             = (h - 1) • H_v + ((-a) * (ε / u) + (h - 1) * (1 / g)) • B_old + (-a * (ε * (x_ - E)) + b + h * v - v) • Y_v := by module
           _ = (h - 1) • H_v + (-(r + ε) / u) • B_old + (1 - δ - r * x_ + h * w - v) • Y_v := by
-              rw [hcY]; congr 2; dsimp only [r, u, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring
+              rw [hcY]; congr 2; dsimp only [r, u, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring_nf
       have eXlam : X + lam18 • Y_v = (ε / u) • B_old + (ε * (x_ + lam18 / ε - E)) • Y_v := by
         rw [hX_BH', add_assoc, ← add_smul]; congr 2; field_simp [hε_pos.ne']; ring
       have hdot : ⟪x 0 - x 3, X + lam18 • Y_v⟫ =
@@ -1744,7 +1744,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
               have h1g : (1 : ℝ) / g = ε / u := by dsimp only [u, ε]; field_simp [hs1_pos.ne', hg_pos.ne']
               rw [h1g]; module
           _ = (h - k) • H_v + ((C - r) / u) • B_old + ((1 - δ - r * x_ + h * w) - (k * w - C * x_ - ε * E)) • Y_v := by
-              rw [hcY]; congr 2; dsimp only [C, r, u, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring
+              rw [hcY]; congr 2; dsimp only [C, r, u, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring_nf
       have hdot : ⟪x 0 - x 2, P⟫ =
           ((C - r) * Dn + (h - k) * Ln + ((1 - δ - r * x_ + h * w) - (k * w - C * x_ - ε * E)) * w) * YY := by
         rw [eOA, hP_BH]
@@ -1801,7 +1801,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
             = k • H_v + ((-c - 1) * (ε / u) + k * (1 / g)) • B_old +
                 (-c * (ε * (x_ - E)) + -e + k * v - ε * (x_ - E)) • Y_v := by module
           _ = k • H_v + (-u / u) • B_old + (k * w - u * x_) • Y_v := by
-              rw [hcY]; congr 2; dsimp only [u, g, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring
+              rw [hcY]; congr 2; dsimp only [u, g, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring_nf
       have eAZ : x 2 - x 3 = (k - 1) • H_v + (-u / u) • B_old + ((k - 1) * w - u * x_) • Y_v := by
         rw [show x 2 - x 3 = (x 2 - x 4) - P by dsimp only [P]; module, eAX, hP_BH]; module
       have hdot : ⟪x 2 - x 4, x 2 - x 3⟫ =

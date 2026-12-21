@@ -186,7 +186,7 @@ theorem fifthEdge_row_sum (N : NF29 x) (w : Fin 3 → ℝ) :
   ext j
   fin_cases j <;>
     simp [Fin.sum_univ_three, scaledEdge, scaledVertex, fifthEdgePair, chamberGramRow, S_sp] <;>
-    ring <;> simp
+    ring_nf <;> simp
 
 open Chamber234Cert in
 /-- The negative 55 axis obtained from the three fifth-edge depth rows. -/

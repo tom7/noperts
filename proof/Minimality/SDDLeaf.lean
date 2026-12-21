@@ -87,7 +87,7 @@ theorem sdd_value (G : Matrix (Fin 3) (Fin 3) ℝ) (hG : G.PosDef)
     have s' : ∀ i j, G j i = G i j := fun i j => by
       simpa using hG.isHermitian.apply i j
     fin_cases i <;> fin_cases j <;> simp at hij ⊢ <;>
-      first | assumption | (rw [s']; assumption)
+      first | assumption | rwa [s']
   have hpos := Minimality.Stieltjes.stieltjes_inv_mulVec_ones_pos G hG hoff
   have hmul : G *ᵥ (G⁻¹ *ᵥ fun _ => (1 : ℝ)) = fun _ => 1 := by
     rw [mulVec_mulVec, Matrix.mul_nonsing_inv G hG.det_pos.ne'.isUnit, one_mulVec]

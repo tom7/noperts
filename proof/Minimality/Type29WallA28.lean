@@ -1768,7 +1768,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
     calc (-c) • ((ε / u) • B_old + (ε * (x_ - E)) • Y_v) + (-e) • Y_v + k • (H_v + (1 / g) • B_old + v • Y_v)
         = k • H_v + ((-c) * (ε / u) + k * (1 / g)) • B_old + (-c * (ε * (x_ - E)) + -e + k * v) • Y_v := by module
       _ = k • H_v + (-C / u) • B_old + (k * w - C * x_ - ε * E) • Y_v := by
-          rw [hcY]; congr 2; dsimp only [C, u, g, ε]; field_simp [hs1_ne, hne_g]; ring
+          rw [hcY]; congr 2; dsimp only [C, u, g, ε]; field_simp [hs1_ne, hne_g]; ring_nf
   have eC : x 5 - x 6 = (-(1 + ε) / u) • B_old + (1 - ((1 + ε) * x_ + J - ε * E)) • Y_v := by
     have h1' : x 5 - x 6 = Y_v - (x 6 - x 1) := by dsimp only [Y_v]; module
     have hR : x 6 - x 1 = s • X + t • Y_v := by
@@ -1858,7 +1858,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       calc (-a) • ((ε / u) • B_old + (ε * (x_ - E)) • Y_v) + b • Y_v + h • (H_v + (1 / g) • B_old + v • Y_v) - Y_v
           = h • H_v + ((-a) * (ε / u) + h * (1 / g)) • B_old + (-a * (ε * (x_ - E)) + b + h * v - 1) • Y_v := by module
         _ = h • H_v + (-r / u) • B_old + (h * w - r * x_ - δ) • Y_v := by
-            rw [hcY]; congr 2; dsimp only [r, u, ε]; field_simp [hs1_ne, hne_g]; ring
+            rw [hcY]; congr 2; dsimp only [r, u, ε]; field_simp [hs1_ne, hne_g]; ring_nf
     have hdot : ⟪x 0 - x 5, P⟫ = (h * Ln - r * Dn + (h * w - r * x_ - δ) * w) * YY := by
       rw [eOY, hP_BH]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
@@ -1884,7 +1884,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       calc (-a) • ((ε / u) • B_old + (ε * (x_ - E)) • Y_v) + b • Y_v + h • (H_v + (1 / g) • B_old + v • Y_v)
           = h • H_v + ((-a) * (ε / u) + h * (1 / g)) • B_old + (-a * (ε * (x_ - E)) + b + h * v) • Y_v := by module
         _ = h • H_v + (-r / u) • B_old + (1 - δ - r * x_ + h * w) • Y_v := by
-            rw [hcY]; congr 2; dsimp only [r, u, ε]; field_simp [hs1_ne, hne_g]; ring
+            rw [hcY]; congr 2; dsimp only [r, u, ε]; field_simp [hs1_ne, hne_g]; ring_nf
     have hz_eq : z_v = 1 - δ - r * x_ + h * w := by
       dsimp only [z_v]; rw [eO, inner_add_left, inner_add_left,
         real_inner_smul_left, real_inner_smul_left, real_inner_smul_left,
@@ -2016,7 +2016,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
               (-a * (ε * (x_ - E)) + b + h * v - (-c * (ε * (x_ - E)) + -e + k * v)) • Y_v := by
             rw [show (1 : ℝ) / g = ε / u by dsimp only [u, ε]; field_simp [hs1_ne, hg_pos.ne']]; module
         _ = (h - k) • H_v + ((C - r) / u) • B_old + ((1 - δ - r * x_ + h * w) - (k * w - C * x_ - ε * E)) • Y_v := by
-            rw [hcY]; congr 2; dsimp only [C, r, u, ε]; field_simp [hs1_ne, hne_g]; ring
+            rw [hcY]; congr 2; dsimp only [C, r, u, ε]; field_simp [hs1_ne, hne_g]; ring_nf
     have hdot : ⟪x 0 - x 2, P⟫ =
         ((C - r) * Dn + (h - k) * Ln + ((1 - δ - r * x_ + h * w) - (k * w - C * x_ - ε * E)) * w) * YY := by
       rw [eOA, hP_BH]
@@ -2076,7 +2076,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
                 (H_v + (1 / g) • B_old + v • Y_v)
             = (h - 1) • H_v + ((-a) * (ε / u) + (h - 1) * (1 / g)) • B_old + (-a * (ε * (x_ - E)) + b + h * v - v) • Y_v := by module
           _ = (h - 1) • H_v + (-(r + ε) / u) • B_old + (1 - δ - r * x_ + h * w - v) • Y_v := by
-              rw [hcY]; congr 2; dsimp only [r, u, ε]; field_simp [hs1_ne, hne_g]; ring
+              rw [hcY]; congr 2; dsimp only [r, u, ε]; field_simp [hs1_ne, hne_g]; ring_nf
       have eXlam : X + lam18 • Y_v = (ε / u) • B_old + (ε * (x_ + lam18 / ε - E)) • Y_v := by
         rw [hX_BH', add_assoc, ← add_smul]; congr 2; field_simp [hε_pos.ne']; ring
       have hdot : ⟪x 0 - x 3, X + lam18 • Y_v⟫ =

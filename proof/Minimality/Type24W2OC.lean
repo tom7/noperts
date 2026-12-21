@@ -111,7 +111,7 @@ theorem w2oc_noMax {k : ℕ} [NeZero k] (hk : 3 ≤ k) {X : ZMod k → ℝ³} {w
     have h_de2 : ρ * Split.det3 d (X (i + 2) - X (i + 1)) w = -(g (i + 2) - g (i + 1)) := by
       have h_eq : Split.det3 d (X (i + 2) - X (i + 1)) w = -rise (i + 1) := by
         simp only [rise, d, Split.det3, PiLp.sub_apply]
-        ring
+        ring_nf
       rw [h_eq, hrise_eq]
       have h12 : (i + 1) + 1 = i + 2 := by ring
       rw [h12]

@@ -51,7 +51,7 @@ theorem cs_pure (M N n : ℝ³) (hM : 0 < ⟪M, M⟫) (hnM : ⟪n, M⟫ = 0) (hn
   have : 0 < b - m ^ 2 / a := by nlinarith
   have h3 : 0 < (b * a - m ^ 2) / a := by
     have : (b * a - m ^ 2) / a = b - m ^ 2 / a := by field_simp
-    rw [this]; assumption
+    rwa [this]
   have := (div_pos_iff_of_pos_right hM).1 h3
   nlinarith
 

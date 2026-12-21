@@ -1141,7 +1141,7 @@ public theorem v012PatternBridgeCore'
   · exact absurd (not_facetCell_of_v012' F hFC 7 (V012 x) hf7
       (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | assumption)) id -- m11
   · exact absurd (not_facetCell_of_v012' F hFC 6 (-V012 x) (by rw [inner_neg_right]; exact neg_pos.mpr hf6)
-      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | (rw [inner_neg_right, neg_lt_zero]; assumption))) id -- m27
+      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | rwa [inner_neg_right, neg_lt_zero])) id -- m27
   · -- m7: c02346
     by_cases hA : AltQuad' (h012 x 2) (h012 x 3) (h012 x 4) (h012 x 6)
     · exact Or.inl ⟨hf3, hf4, hf6, hf7, hf8, hA⟩
@@ -1156,7 +1156,7 @@ public theorem v012PatternBridgeCore'
       (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
       (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) -- m23
   · exact absurd (not_facetCell_of_v012' F hFC 8 (-V012 x) (by rw [inner_neg_right]; exact neg_pos.mpr hf8)
-      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | (rw [inner_neg_right, neg_lt_zero]; assumption))) id -- m15
+      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | rwa [inner_neg_right, neg_lt_zero])) id -- m15
   · exact absurd (m31TriRupert_proof F hO hf3 hf4 hf6 hf7 hf8) hLT -- m31
 
 private theorem yf_pi24_42' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :

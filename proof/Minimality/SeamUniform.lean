@@ -193,7 +193,7 @@ theorem lit_g2c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 1 < t) (hD : 0 < Dv x
     det3 (x 6 - x 4) (x 5 - x 2) (x 2 - x 3) < 0 := by
   have e : det3 (x 6 - x 4) (x 5 - x 2) (x 2 - x 3) = -(Dv x * ((1 - A) * (t - 1))) := by
     rw [det_vb C 6 4 5 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-    simp [cfx]; (try ring); (try simp)
+    simp [cfx]; ring_nf; simp
   rw [e]; exact neg_neg_of_pos (mul_pos hD (mul_pos (sub_pos.2 hA1) (by linarith)))
 
 theorem lit_g0d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 1 < t) (hD : 0 < Dv x) :
