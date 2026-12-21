@@ -1045,7 +1045,7 @@ The walls `P1456N` (`c ≤ k s` gives `s e ≤ t c`) and `P356N` (12-20): views 
 `WallH4SN N` (12-20): `h (1 + c) ≤ k a` on the main side without the exception of the 356 tie `(1 - t)(1 + c) + s e = s k` (`Minimality.H29.Tie356.wallH4S_of`; view and Lean by Hydrogen).
 `WallUSN`, `WallFarSN`, `WallK2SN`, `WallECSN`, `WallSPSN`, `WallSZSN` (12-20): the walls of 12-20 without the antecedents of the 356 tie and the order tie (`Minimality.H29.Consolidate`).
 `WallH4UN`, `WallUUN` (12-20): h4 `h (1 + c) ≤ k a` and `u ≥ 0` on the main side with no tie exception (`Minimality.H29.WallH4U`; `b ≥ 1` direct, `b < 1` by `h4_or_tie` and the 356-tie lemma; Astra A182 remark).
-`¬ RegionMoveTieN N` (12-20): Move on the tie `t c = s e` without its guard, with `k s ≤ c`, `h ≤ K`, `0 < b (1 - k) + e (1 - h)` (Astra A182; Lean by Hydrogen, HT481a-b; `Minimality.H29.MoveTie.moveTie_false`).
+`¬ RegionMoveTieN N` (12-20): Move on the tie `t c = s e` without its guard, with `k s ≤ c`, `h ≤ K` (Astra A182; Lean by Hydrogen, HT481a-b; `Minimality.H29.MoveTie.moveTie_false`).
 It follows from the cleaner target `Minimality.H29.StageGClean29` (no upstream residual hypotheses) by
 `Minimality.H29.stageGOpen29T_of_clean`. -/
 private theorem type29_stageG_open : Minimality.H29.MoveTie.StageGOpen29Q55 := by
