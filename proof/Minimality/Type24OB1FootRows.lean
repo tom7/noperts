@@ -188,9 +188,9 @@ theorem frow_su4 {z : ZMod 4 → ℝ} (hinj : Function.Injective z)
     rcases lt_or_gt_of_ne d01 with h01 | h01 <;> rcases lt_or_gt_of_ne d02 with h02 | h02 <;>
     rcases lt_or_gt_of_ne d03 with h03 | h03 <;> rcases lt_or_gt_of_ne d12 with h12 | h12 <;>
     rcases lt_or_gt_of_ne d13 with h13 | h13 <;> rcases lt_or_gt_of_ne d23 with h23 | h23 <;>
-    simp [h01, h03, h12, h23, not_lt_of_gt] <;> first | omega |
-      (exfalso; rcases hn with h | h | h | h <;> linarith) |
-      (exfalso; rcases hp with h | h | h | h <;> linarith)
+    simp [h01, h03, h12, h23, not_lt_of_gt] <;> first
+      | (exfalso; rcases hn with h | h | h | h <;> linarith)
+      | (exfalso; rcases hp with h | h | h | h <;> linarith)
 
 /-- **`UniOrSep` for the 4-rim `(0, 6, 3, 5)` at the window view `u(s)`** from depth rows.  The six
 depth differences `D v w = (H_v - H_w) + (s - s*)(Q_v - Q_w)` are nonzero, and the two diagonals

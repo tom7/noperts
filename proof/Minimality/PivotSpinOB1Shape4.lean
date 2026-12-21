@@ -106,7 +106,7 @@ def pt (j : Fin 7) : Fin 3 → ℝ := cst (ptQ j)
 
 theorem ptQ_inj : Function.Injective ptQ := by decide +kernel
 
-theorem pt_inj : Function.Injective pt := fun a b h => ptQ_inj (cst_inj h)
+theorem pt_inj : Function.Injective pt := fun {a b} h => show a = b from ptQ_inj (cst_inj h)
 
 /-- the point set -/
 noncomputable def Y : Finset (Fin 3 → ℝ) := Finset.univ.image pt
@@ -181,7 +181,7 @@ theorem trip_of {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → Fin 7) (hc :
     ∃ (k : ℕ) (_ : NeZero k) (_ : 3 ≤ k) (y : ZMod k → Fin 3 → ℝ),
       Function.Injective y ∧ (∀ i, y i ∈ Y) ∧ cst ρ ∈ closure (cellSet Y y) ∧
         cst σ ∈ closure (convSet y) :=
-  ⟨k, inferInstance, hk, fun i => pt (c i), fun a b h => hc (pt_inj h), fun i => pt_mem _,
+  ⟨k, inferInstance, hk, fun i => pt (c i), fun {a b} h => show a = b from hc (pt_inj h), fun i => pt_mem (c i),
     cell_closure c ρ q0 h1 h2, conv_closure c σ u0 h3 h4⟩
 
 /-- real data -/
@@ -306,7 +306,7 @@ theorem spinS_cast (α : Fin 23 → ℚ) (ρ σ : Fin 23 → Fin 3 → ℚ) (μ 
       ((spinSQ α ρ σ μ (spinMQ sg A v p y) a b : ℚ) : ℝ) := by
   simp only [spinS, pivM, spinSQ, spinM, spinMQ, cross_cst, Fin.sum_univ_one]
   fin_cases a <;> fin_cases b <;>
-    simp [cst, crossQ, Fin.sum_univ_three] <;> push_cast
+    simp [cst, crossQ, Fin.sum_univ_three]
 
 theorem rowP_cst (y0 y1 y : Fin 3 → ℚ) (b : Bool) :
     rowP (cst y0) (cst y1) (cst y) b = cst (rowPQ y0 y1 y b) := by

@@ -180,7 +180,6 @@ theorem lexAny_of_vacstar_nokJ_g
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hs : 0 < s)
     (ht0 : 0 < t)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (h7 : F.f 7 (x 0) < F.f 7 (x 4))

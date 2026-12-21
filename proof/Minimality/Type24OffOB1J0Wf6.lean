@@ -44,8 +44,8 @@ theorem j0r4_f6_pos_of_hw (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ
   nlinarith [mul_nonneg hmg.le (neg_nonneg.2 hn), key, mul_pos hP (neg_pos.2 hneg')]
 
 theorem j0r4_Wf6pos (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hs1 : s < 1)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (h4 : 1 ≤ oblX0 x 4) (hs1 : s < 1)
     (hw : (t - 1) * vmGa x * vmC x + vmA x * a131nC6 x s t < 0)
     (hx0 : 0 < oblX6 x 4 ∧ (1 - oblX6 x 4) * vmA x < oblX6 x 4 * vmC x)
     (hx2 : a131nC2 x s < 0 → -a131nC2 x s * vmA x < vmGa x * vmC x)
@@ -128,13 +128,13 @@ theorem j0r4_hw_of_tlt1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 /-- strict generalization: W_tlt1 follows. -/
 theorem j0r4_W_tlt1_of_Wf6pos (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (h4 : 1 ≤ oblX0 x 4)
     (hs1 : s < 1) (ht1 : t < 1) (h6 : a131nC6 x s t ≤ 0)
     (hx0 : 0 < oblX6 x 4 ∧ (1 - oblX6 x 4) * vmA x < oblX6 x 4 * vmC x)
     (hx2 : a131nC2 x s < 0 → -a131nC2 x s * vmA x < vmGa x * vmC x)
     (hx7 : vmAl x * vmA x < vmC x * (vmBe x + vmGa x - 1))
     (hm : (s + t - 1) < t * (vmAl x + vmGa x)) : Gen.LexAny F :=
-  j0r4_Wf6pos F hRA hd hs ht0 hst h4 h5 hs1 (j0r4_hw_of_tlt1 F hRA hd ht1 h6) hx0 hx2 hx7 hm
+  j0r4_Wf6pos F hRA hd ht0 hst h4 hs1 (j0r4_hw_of_tlt1 F hRA hd ht1 h6) hx0 hx2 hx7 hm
 
 end Minimality.T24.OSpec

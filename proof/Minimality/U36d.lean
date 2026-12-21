@@ -162,7 +162,7 @@ theorem step2_abs {p f A B D4 N4 : ℝ} (hp : 0 < p) (hf : 0 < f) (hA : 0 < A) (
 
 /-- Polynomial form of step 2 (A604): `N4 > 0` and `(A - p) N4 > 2 p D4` when `f A > p e`. -/
 theorem step2_poly {p q r d e f : ℝ} (hp : 0 < p) (hf : 0 < f) (hu : p < d) (hd : d ≤ 1)
-    (hqe : q < e) (hpq : 1 < p + q) (hqr : 1 < q + r)
+    (hqe : q < e) (hqr : 1 < q + r)
     (hAB : p * f < (q + r - 1) * (d + e - 1))
     (hq0 : 0 < q)
     (hsub : p * e < f * (q + r - 1))
@@ -259,7 +259,7 @@ theorem b2_core {p q r d e f : ℝ} (hp : 0 < p) (hf : 0 < f) (hu : p < d) (hd :
       positivity
     linarith
   · rw [not_le] at hs
-    obtain ⟨hN, h2⟩ := step2_poly hp hf hu hd hqe hpq hqr hAB hq0 hs hDel
+    obtain ⟨hN, h2⟩ := step2_poly hp hf hu hd hqe hqr hAB hq0 hs hDel
     have hAp : p < q + r - 1 := by
       by_contra h; rw [not_lt] at h
       have hD : 0 < e * (1 - p) - q * (1 - d) := by

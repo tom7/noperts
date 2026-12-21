@@ -668,7 +668,7 @@ theorem caseBig (c : Ctx x F s t) (h1t : 1 ≤ t)
 
 /-- (13) `D4 <= d0` when `Q <= λ(θ-λ)` (`s < 1` via `A59.s_lt_one`; `C4(y*) > 0` positive combination of `M/F4`, `N/F5`;
 `Cover11.avoid` at `G4(p) = Q - D4 p P`). -/
-theorem D4_le_d0 (c : Ctx x F s t) (h1t : 1 ≤ t)
+theorem D4_le_d0 (c : Ctx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) : (sdOf x).D4 ≤ (sdOf x).d0 := by
   have a := scA_of c
   have b := sc6_of c

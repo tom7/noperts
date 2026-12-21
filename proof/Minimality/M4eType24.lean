@@ -240,7 +240,7 @@ private theorem robUniLex_five_twopeak_lex3 (z : ZMod 5 → ℝ × ℝ × ℝ)
     | exact Or.inr (Or.inr (Or.inr h12))
 
 theorem tie1_bound {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : CbarIn x) (ha5 : 1 < oblX0 x 5) (ha4 : oblX0 x 4 < 1)
+    (ha5 : 1 < oblX0 x 5) (ha4 : oblX0 x 4 < 1)
     (hL : 0 ≤ Lam5 x) (h346 : F.f 8 (x 0) ≤ F.f 8 (x 5))
     (hU : ¬ Gen.LexAny F) (hS : ¬ SplitAny24 F)
     (htie : ⟪x 2 - x 1, x 5 - x 0⟫ = ⟪x 5 - x 1, x 5 - x 0⟫)

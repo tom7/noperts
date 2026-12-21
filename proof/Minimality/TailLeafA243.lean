@@ -37,7 +37,7 @@ def a243l4 (p q r _a _b _c _d e _f : ℝ) : ℝ := p * q * (q + r - 1) * (e * a2
 
 def a243sgm (p q r a b c d e f : ℝ) : Fin 4 → Fin 3 → ℝ :=
   ![![1, 0, -1], ![1 - d, -e, -f], ![p, q, r - 1], ![p - a, q - b, r - c]]
-def a243rhm (p q r a b c d e f : ℝ) : Fin 4 → Fin 3 → ℝ :=
+def a243rhm (p q r a b c : ℝ) : Fin 4 → Fin 3 → ℝ :=
   ![![p, 0, q + r - 1], ![p * a243B2 a b c, b * a243d0 p q r, a243K4 p q r a b c],
     ![p, 0, q + r - 1], ![a + c - 1, b, 0]]
 def a243mus (p q r a b c d e f : ℝ) : Fin 4 → ℝ :=
@@ -46,11 +46,11 @@ def a243mus (p q r a b c d e f : ℝ) : Fin 4 → ℝ :=
 
 /-- `N_ii = sum_k lam_k sigma_ki rho_ki`. -/
 def a243Nd (p q r a b c d e f : ℝ) (i : Fin 3) : ℝ :=
-  ∑ k, a243mus p q r a b c d e f k * (a243sgm p q r a b c d e f k i * a243rhm p q r a b c d e f k i)
+  ∑ k, a243mus p q r a b c d e f k * (a243sgm p q r a b c d e f k i * a243rhm p q r a b c k i)
 /-- `N_ij = sum_k lam_k (sigma_ki rho_kj + sigma_kj rho_ki)`. -/
 def a243No (p q r a b c d e f : ℝ) (i j : Fin 3) : ℝ :=
-  ∑ k, a243mus p q r a b c d e f k * (a243sgm p q r a b c d e f k i * a243rhm p q r a b c d e f k j
-    + a243sgm p q r a b c d e f k j * a243rhm p q r a b c d e f k i)
+  ∑ k, a243mus p q r a b c d e f k * (a243sgm p q r a b c d e f k i * a243rhm p q r a b c k j
+    + a243sgm p q r a b c d e f k j * a243rhm p q r a b c k i)
 
 def a243row (s0 s1 s2 r0 r1 r2 g00 g11 g22 g01 g02 g12 : ℝ) : ℝ :=
   s0 * r0 * g00 + s1 * r1 * g11 + s2 * r2 * g22 + (s0 * r1 + s1 * r0) * g01
@@ -59,7 +59,7 @@ def a243row (s0 s1 s2 r0 r1 r2 g00 g11 g22 g01 g02 g12 : ℝ) : ℝ :=
 def a243rowk (p q r a b c d e f : ℝ) (k : Fin 4) (g00 g11 g22 g01 g02 g12 : ℝ) : ℝ :=
   a243row (a243sgm p q r a b c d e f k 0) (a243sgm p q r a b c d e f k 1)
     (a243sgm p q r a b c d e f k 2)
-    (a243rhm p q r a b c d e f k 0) (a243rhm p q r a b c d e f k 1) (a243rhm p q r a b c d e f k 2)
+    (a243rhm p q r a b c k 0) (a243rhm p q r a b c k 1) (a243rhm p q r a b c k 2)
     g00 g11 g22 g01 g02 g12
 
 lemma a243N00_zero (p q r a b c d e f : ℝ) : a243Nd p q r a b c d e f 0 = 0 := by

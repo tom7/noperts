@@ -485,7 +485,7 @@ theorem n8C_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 8, x 6 - x 1⟫ := by
 theorem n2C_neg (c : Ctx x F s t) : ⟪F.N 2, x 6 - x 1⟫ < 0 := by
   obtain ⟨a1, -, -, -⟩ := scalarsG c
   have h0 := Tn2 c 1
-  rw [Tv_frame c 1] at h0
+  rw [Tv_frame F 1] at h0
   simp only [inner_add_right, real_inner_smul_right] at h0
   rw [n2B_eq F] at h0
   have hA := n2A_pos F
@@ -838,7 +838,7 @@ theorem wall_s_ge' (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s) : Gen.SplitAny
       have := a.1.hm; positivity
     have hf : 0 < (sdOf x).h * L0 (sdOf x) := by
       have := a.1.hh; positivity
-    refine A86.shiftSplitLex12536 F c.N.1 hxs hy hf (Tv_frame c _) ?_ n3 n4 n6 (Or.inl (neg_pos.2 n8)) g53
+    refine A86.shiftSplitLex12536 F c.N.1 hxs hy hf (Tv_frame F _) ?_ n3 n4 n6 (Or.inl (neg_pos.2 n8)) g53
       (Or.inr ⟨g36, Or.inl ?_⟩) z2 z5 z3 z1
     · refine Or.inr ⟨?_, Or.inl ?_⟩
       · rw [n2]; simp

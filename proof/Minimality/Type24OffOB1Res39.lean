@@ -140,7 +140,7 @@ theorem j0close_II2w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have htb := j0close_tbe_w F hRA hd hs ht0 hD ht1 htb0 hT
   have hga := j0close_ga_w F hRA hd hs ht0 hst hD ht1 htb hDS
   by_cases hG : J64GL F
-  · rcases j0close_gl F hRA hd hs ht0 hst h4 h5 hcor hD hs1 ht1 htb hga hbg hG with hV | hD1 | hS3
+  · rcases j0close_gl F hRA hd hs ht0 h4 h5 hcor hD hs1 ht1 htb hga hbg hG with hV | hD1 | hS3
     · exact j0close_S1bv F hRA hd h5 hD hs1 ht1 htb hga hbg hV
     · exact j0close_D1 F hRA hd hs ht0 hst h4 h5 hcor hD ht1.le htb hD1
     · exact j0close_S3 F hRA hd ht0 hD htb hS3

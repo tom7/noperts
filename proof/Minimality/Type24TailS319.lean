@@ -477,7 +477,7 @@ theorem pivValid_319_of_T {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-- **Corollary `tailCert_10_of_TH`:** discharges `TailCert x 1 0` (note choice `10`) on `T ∧ H`
 modulo `S319Open` and the `dd ≥ 1` tie fallback `htie`. -/
-theorem tailCert_10_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+theorem tailCert_10_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2))
@@ -849,7 +849,7 @@ private theorem s319_hr_pos_of_ne (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ)
           Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
       rw [hid]; exact mul_pos (by linarith) hd236_0
 private theorem s319_hr_nonneg (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ)
-    (hs : 0 < s) (ht : 0 < t)
+    (hs : 0 < s)
     (h3c : ∀ k : Fin 3, Y 3 k = Y 0 k + s * (Y 4 k - Y 0 k) + t * (Y 5 k - Y 0 k))
     (hcutC : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det -
       (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 4 - Y 2]).det)
@@ -959,7 +959,7 @@ private theorem s319_hq0 (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ)
     intro a b; rw [rho319_eq Y]
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
-  have hr_nonneg := s319_hr_nonneg Y s t hs ht h3c hcutC hd046_1 hd046_2 hd046_3 hd046_5
+  have hr_nonneg := s319_hr_nonneg Y s t hs h3c hcutC hd046_1 hd046_2 hd046_3 hd046_5
     hd236_0 hd236_1 hd236_4 hd236_5 hst1 hg1' hsamp
   have hr_pos_of_ne := s319_hr_pos_of_ne Y s t hs h3c hcutC hd046_1 hd046_2 hd046_3 hd046_5
     hd236_0 hd236_1 hd236_4 hd236_5 hst1 hsamp
@@ -978,8 +978,7 @@ private theorem s319_hq0 (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ)
         Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
     rw [hid]; linarith
   by_cases hg1z : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det = 0
-  ·
-      have ht1 : 1 < t := by
+  ·   have ht1 : 1 < t := by
         rcases hg1t with hpos | ht1
         · exfalso; linarith
         · exact ht1
@@ -1085,8 +1084,7 @@ private theorem s319_hq0 (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ)
               rw [hid]; exact hu1_pos_06
           · exact absurd hz (ne_of_gt (hu1_pos' p (Finset.mem_filter.mpr ⟨hp, h0⟩))))
         (i, w) hmem
-  ·
-      dsimp only [q0_319_TH]; rw [ite_eq_right hg1z]
+  ·   dsimp only [q0_319_TH]; rw [ite_eq_right hg1z]
       refine strictPerturb_pos qPairs6 qPairs6_ne f6 hlin6 (rho319 Y) (Y 0 - Y 2)
         (fun p hp => by
           simp only [qPairs6, Finset.mem_filter, Finset.mem_univ, true_and] at hp
@@ -1303,7 +1301,7 @@ theorem tailCert_10_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 
     (htie : pairG (frameGram x 1 0 2 6) (rowL1_note x 1 0 2 6 1 0) = 0 →
       IsRupert (univ.image x)) :
     TailCert x 1 0 :=
-  tailCert_10_of_TH F hC hs ht hx3 hg1
+  tailCert_10_of_TH F hs ht hx3 hg1
     (q0_319_TH (frameY x 1 0 2 6)) (s0_319_TH (frameY x 1 0 2 6))
     (s319Open_of_TH F hC hs ht hx3 hg1 hPhiB hsamp hg1t) htie
 

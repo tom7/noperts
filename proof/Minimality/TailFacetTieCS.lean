@@ -51,7 +51,7 @@ theorem X1_pos {a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5 : ℝ}
   exact pos_of_mul_pos_right this h.ps.le
 
 /-- identity behind L716d (pure, after eliminating `c, d, e, f`). -/
-theorem Zp_id {p a b c d e f o3 o4 s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+theorem Zp_id {p a b c d e f o3 o4 s t : ℝ} (ht : 0 < t)
     (e4 : a + c - 1 = o4 * b) (qa : p - 1 = s * (a - 1) + t * (d - 1))
     (qb : o3 * p = s * b + t * e) (qc : 1 = s * c + t * f) :
     t * c * (a + b + c - 1) * (o4 * p * (1 + o3 * d - e - f) - (1 + o4) * (d - f * p)) =
@@ -85,7 +85,7 @@ theorem Zp_pos {a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5 : ℝ}
   have qc := h.qc
   have hq : b3 = o3 * a3 := by subst hr; linarith
   have key := Zp_id (p := a3) (a := a4) (b := b4) (c := c4) (d := a5) (e := b5) (f := c5) (o3 := o3)
-    (o4 := o4) (s := s) (t := t) h.ps h.pt (by linarith) (by linarith)
+    (o4 := o4) (s := s) (t := t) h.pt (by linarith) (by linarith)
     (by rw [← hq]; linarith) (by subst hr; linarith)
   rw [← hq] at key
   have h0 : 0 < a4 + b4 + c4 - 1 := by nlinarith [h.pb4, mul_pos h.pb4 h.po4]

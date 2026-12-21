@@ -79,7 +79,7 @@ theorem step17 {p a b c h m q r n θ : ℝ} (hp : 0 < p) (hp1 : p < 1) (ha0 : 0 
     (hn : n = p + (m + h)) (hq : q + r - 1 = m + h) (hn1 : h < p * (n - 1))
     (hθ : p * θ = p - p * b - a * (1 - q))
     (hnb : n * b < m * (b + c - (1 - a))) (hpb : p * b < m * a)
-    (hδ : (1 - p) * n < m * r) (hαr : (1 - p) * c < (1 - a) * r) :
+    (hαr : (1 - p) * c < (1 - a) * r) :
     h < θ * (p + (1 - p) * h) := by
   obtain ⟨z, hz⟩ : ∃ z, z = (p - a) / p := ⟨_, rfl⟩
   have hpz : p * z = p - a := by rw [hz]; field_simp
@@ -323,7 +323,7 @@ theorem endgame {p h n K w1 T1 f σ d β v u r g0 ν θ : ℝ} (hp : 0 < p) (hp1
 
 /-- `p d g0 <= r ν` (A138 (18)) for an unnormalized Gram data, via `step18b_pre` and `hl_le` at the scaled data. -/
 theorem h18b_S {X Y k i j g u v g0 e f d p w r h l σ ν E D F0 q n K C5 J : ℝ}
-    (hX : 0 < X) (hY : 0 < Y) (hH0 : 0 < X * Y - k ^ 2) (hS : 0 < X + Y + 2 * k)
+    (hH0 : 0 < X * Y - k ^ 2) (hS : 0 < X + Y + 2 * k)
     (hi : i = u * X - v * k) (hj : j = v * Y - u * k) (hg : g = g0 + u * i + v * j)
     (hv0 : 0 ≤ v) (hσdef : σ = e + f - 1 - d * (u + v)) (hσ : 0 ≤ σ) (hp : 0 < p)
     (hμ0 : 0 ≤ u + v) (hμw : u + v ≤ w)
@@ -464,8 +464,8 @@ theorem upper3_pure_le1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
     (hXY : k ^ 2 < X * Y) (hgX : i ^ 2 < g * X) (hgY : j ^ 2 < g * Y)
     (hdet : Y * i ^ 2 + 2 * k * i * j + X * j ^ 2 < g * (X * Y - k ^ 2))
     (ha0 : 0 < a) (hap : a < p) (hp1 : p < 1) (hb : 0 < b) (he : 0 < e) (hf : 0 < f)
-    (hfr : f < r) (hrc : r ≤ c) (hs : 0 < s) (hs1 : s < 1) (ht : 0 < t)
-    (hqp : p = 1 + s * (a - 1) + t * (d - 1)) (hqq : q = s * b + t * e) (hqr : r = s * c + t * f)
+    (hfr : f < r) (hrc : r ≤ c) (hs : 0 < s) (ht : 0 < t)
+    (hqp : p = 1 + s * (a - 1) + t * (d - 1)) (hqr : r = s * c + t * f)
     (hr1 : r ≤ 1) (hq1 : q ≤ 1) (hd1 : d ≤ 1) (hpd : p < d)
     (hW : 0 < (1 - a) * f - (1 - d) * c)
     (hμ : μ * (X * Y - k ^ 2) = (Y + k) * i + (X + k) * j) (hwμ : μ < w) (hw : 0 < w)
@@ -474,7 +474,7 @@ theorem upper3_pure_le1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
     (c1f : e * ((Y + j) * i + (g + j) * k) ≤ (f - (1 - d)) * (g * Y - j ^ 2))
     (h4a : (1 + w) * f * (X + i - j + k) + (e + f - (1 - d)) * (g + i) ≤
       (e + f - (1 - d)) * w * (X + i))
-    (hJ : 0 < X + i - j + k) (hJ2 : 0 < Y + j - i + k) (hν : 0 < E - D) (hE0 : 0 < E)
+    (hJ : 0 < X + i - j + k) (hν : 0 < E - D) (hE0 : 0 < E)
     (hh : h * (X + Y + 2 * k) = p * (1 + w) * (X + k) - p * (X + i - j + k))
     (hnf : p * (1 + w) * f < h * (e + f - (1 - d)))
     (hnb : p * (1 + w) * b < m * (b + c - (1 - a)))
@@ -558,7 +558,7 @@ theorem upper3_pure_le1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
     have hμK : p * μ < K := by have := mul_lt_mul_of_pos_left hwμ hp; linarith
     -- (17)
     have h17 := Upper3D.step17 (n := p + K) (q := q) (r := r) (θ := θ) hp hp1 ha0.le hap hh0 hh1 hm hr1
-      (by linarith) (by linarith) hn1 (by linarith only [hθ]) hnb' hpb hδ hαr
+      (by linarith) (by linarith) hn1 (by linarith only [hθ]) hnb' hpb hαr
     -- (18a)
     obtain ⟨w1, hw1, hww1, hpw1⟩ : ∃ w1, 1 ≤ w1 ∧ w ≤ w1 ∧ p * w1 ≤ 1 := by
       refine ⟨max 1 w, le_max_left _ _, le_max_right _ _, ?_⟩
@@ -586,7 +586,7 @@ theorem upper3_pure_le1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
     have hS' : h * (X + Y + 2 * k) = (p + K) * (X + k) - p * (X + i - j + k) := hh
     have h18b := h18b_S (g0 := g0) (u := u) (v := v) (e := e) (f := f) (d := d) (p := p) (w := w) (r := r)
       (h := h) (l := l) (σ := σ) (ν := E - D) (E := E) (D := D) (F0 := F0) (q := q) (n := p + K) (K := K)
-      (C5 := C5) (J := X + i - j + k) hX hY hH0 hS hu.symm hv.symm (by rw [hg0]; ring) hv0 hσdef hσ hp
+      (C5 := C5) (J := X + i - j + k) hH0 hS hu.symm hv.symm (by rw [hg0]; ring) hv0 hσdef hσ hp
       (by linarith) (by linarith) rfl hJ rfl (by linarith) (by linarith) hS' rfl hE hD hF a20l hP5 hC5A hl hnf' hd0.le hd1 hf.le hK1
       hnn1.le hC5p hh0
     -- endgame
@@ -701,8 +701,8 @@ theorem upper3_le1 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h
     g00 g11 hY i0 j0 k0 (by rw [neg_sq]; linarith) (by rw [neg_sq]; linarith) (by rw [neg_sq]; linarith)
     (b2hdet_of F) (Tt.X0_pos (v := 4) (by decide)) pa h.p1 (Tt.X2_pos (v := 4) (by decide))
     (Tt.X2_pos (v := 5) (by decide)) (Tt.X6_pos (v := 5) (by decide)) (P4c.fr_of h)
-    (A61.r_le_c F h.j8 pa hr') hs h.s1 ht hqp hq2 hq3 hr' hq' hd (P4c.dp_of h) (by have := h.W; unfold WW at this; exact this) hμ hwμ hw hcap5
-    (by linarith [c1b]) (by linarith [c1f]) (by linarith [hA20]) (by linarith) (by linarith)
+    (A61.r_le_c F h.j8 pa hr') hs ht hqp hq3 hr' hq' hd (P4c.dp_of h) (by have := h.W; unfold WW at this; exact this) hμ hwμ hw hcap5
+    (by linarith [c1b]) (by linarith [c1f]) (by linarith [hA20]) (by linarith)
     (by rw [← hnuE]; exact hν) hEpos hFoot hnf hnb hm hh0
     (lt_of_lt_of_le hhp (pow_lt_one₀ (Tt.X0_pos (v := 3) (by decide)).le h.p1 (by norm_num)).le) hmh hpb
     (by

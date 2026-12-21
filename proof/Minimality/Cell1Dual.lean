@@ -128,11 +128,11 @@ def Lg (a0 a1 a2 b01 b02 b12 g00 g11 g22 h01 h02 h12 : ℝ) : ℝ :=
   a0 * g00 + a1 * g11 - a2 * g22 + b01 * h01 + b02 * h02 + b12 * h12
 
 /-- `Z06(z) . G`  (`z0 - z6` at `(1, o - z, z)`) -/
-def Z06g (o z g00 g11 g22 h01 h02 h12 : ℝ) : ℝ :=
+def Z06g (o z g00 g22 h01 h02 h12 : ℝ) : ℝ :=
   g00 - z * g22 - (o - z) * h01 + (1 - z) * h02 + (o - z) * h12
 
 /-- `Z20(z) . G`  (`z2 - z0` at `(1, o - z, z)`) -/
-def Z20g (o z g00 g11 g22 h01 h02 h12 : ℝ) : ℝ :=
+def Z20g (o z g00 g11 h01 h02 h12 : ℝ) : ℝ :=
   -g00 + (o - z) * g11 + (o - z - 1) * h01 + z * h02 - z * h12
 
 /-- `R_L(z) . G` (no `g11`, `g22` terms) -/
@@ -143,39 +143,39 @@ def Rg (a0 a1 a2 b01 b02 b12 o z g00 h01 h02 h12 : ℝ) : ℝ :=
   ((o - z) * (a2 * (o - z) - z * b12) - z ^ 2 * a1) * h12
 
 theorem master (a0 a1 a2 b01 b02 b12 o z g00 g11 g22 h01 h02 h12 : ℝ) :
-    (o - z) * a2 * Z06g o z g00 g11 g22 h01 h02 h12 =
+    (o - z) * a2 * Z06g o z g00 g22 h01 h02 h12 =
       z * (o - z) * Lg a0 a1 a2 b01 b02 b12 g00 g11 g22 h01 h02 h12
         + Rg a0 a1 a2 b01 b02 b12 o z g00 h01 h02 h12
-        - z * a1 * Z20g o z g00 g11 g22 h01 h02 h12 := by
+        - z * a1 * Z20g o z g00 g11 h01 h02 h12 := by
   unfold Z06g Lg Rg Z20g; ring
 
 theorem master_cor {a0 a1 a2 b01 b02 b12 o z g00 g11 g22 h01 h02 h12 : ℝ}
     (hL : 0 ≤ Lg a0 a1 a2 b01 b02 b12 g00 g11 g22 h01 h02 h12) (ha2 : 0 < a2)
     (hz0 : 0 < z) (hz1 : z < o) (hR : 0 < Rg a0 a1 a2 b01 b02 b12 o z g00 h01 h02 h12)
-    (h20 : Z20g o z g00 g11 g22 h01 h02 h12 = 0) :
-    0 < Z06g o z g00 g11 g22 h01 h02 h12 := by
+    (h20 : Z20g o z g00 g11 h01 h02 h12 = 0) :
+    0 < Z06g o z g00 g22 h01 h02 h12 := by
   have m := master a0 a1 a2 b01 b02 b12 o z g00 g11 g22 h01 h02 h12
   rw [h20, mul_zero, sub_zero] at m
   have h1 : 0 < (o - z) * a2 := mul_pos (sub_pos.2 hz1) ha2
   have h2 : 0 ≤ z * (o - z) * Lg a0 a1 a2 b01 b02 b12 g00 g11 g22 h01 h02 h12 :=
     mul_nonneg (mul_nonneg hz0.le (sub_pos.2 hz1).le) hL
-  have : 0 < (o - z) * a2 * Z06g o z g00 g11 g22 h01 h02 h12 := by rw [m]; linarith
+  have : 0 < (o - z) * a2 * Z06g o z g00 g22 h01 h02 h12 := by rw [m]; linarith
   exact (mul_pos_iff_of_pos_left h1).mp this
 
 /-! ### links to inner products at the E9' view -/
 
 theorem z20_G (hu : x 2 - x 0 = (-1:ℝ) • (x 0 - x 1) + (1:ℝ) • (x 2 - x 1) + (0:ℝ) • (x 6 - x 1)) :
-    ⟪x 2 - x 0, Wb x⟫ = Z20g (omega3 x) (Zs x) (G00 x) (G11 x) (G22 x) (h01 x) (h02 x) (h12 x) := by
+    ⟪x 2 - x 0, Wb x⟫ = Z20g (omega3 x) (Zs x) (G00 x) (G11 x) (h01 x) (h02 x) (h12 x) := by
   have := depth_of_coords hu 1 (omega3 x - Zs x) (Zs x)
   unfold Wb; rw [this]; unfold Z20g; ring
 
 theorem z06_G (hu : x 0 - x 6 = (1:ℝ) • (x 0 - x 1) + (0:ℝ) • (x 2 - x 1) + (-1:ℝ) • (x 6 - x 1)) :
-    ⟪x 0 - x 6, Wb x⟫ = Z06g (omega3 x) (Zs x) (G00 x) (G11 x) (G22 x) (h01 x) (h02 x) (h12 x) := by
+    ⟪x 0 - x 6, Wb x⟫ = Z06g (omega3 x) (Zs x) (G00 x) (G22 x) (h01 x) (h02 x) (h12 x) := by
   have := depth_of_coords hu 1 (omega3 x - Zs x) (Zs x)
   unfold Wb; rw [this]; unfold Z06g; ring
 
 theorem z20_zero (hD : 0 < Dd x) :
-    Z20g (omega3 x) (Zs x) (G00 x) (G11 x) (G22 x) (h01 x) (h02 x) (h12 x) = 0 := by
+    Z20g (omega3 x) (Zs x) (G00 x) (G11 x) (h01 x) (h02 x) (h12 x) = 0 := by
   obtain ⟨z0e, _⟩ := z20 hD
   have hu : x 2 - x 0 = (-1:ℝ) • (x 0 - x 1) + (1:ℝ) • (x 2 - x 1) + (0:ℝ) • (x 6 - x 1) := by module
   have h0 : ⟪x 0 - x 2, Wb x⟫ = 0 := by simpa only [Wt_zero] using z0e
@@ -255,7 +255,7 @@ theorem dual_gen (F : S0xFac 9 s0x_S24 x) (h : T24.HoleLeaf x F) (hD : 0 < Dd x)
     have := (z20 hD).1
     rw [Wt_zero, inner_sub_left] at this
     rw [inner_sub_left, inner_sub_left]; linarith
-  have h06 : 0 < Z06g (omega3 x) (Zs x) (G00 x) (G11 x) (G22 x) (h01 x) (h02 x) (h12 x) :=
+  have h06 : 0 < Z06g (omega3 x) (Zs x) (G00 x) (G22 x) (h01 x) (h02 x) (h12 x) :=
     master_cor hL ha2 hZpos hz1 hR (z20_zero hD)
   have hu06 : x 0 - x 6 = (1:ℝ) • (x 0 - x 1) + (0:ℝ) • (x 2 - x 1) + (-1:ℝ) • (x 6 - x 1) := by module
   rw [← z06_G hu06, inner_sub_left] at h06

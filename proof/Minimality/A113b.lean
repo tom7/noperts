@@ -235,7 +235,7 @@ theorem est22_of_c (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf
     exact lt_of_mul_lt_mul_left i3 a.hθ0.le
   exact est22 a.hp a.hm (by linarith [a.hmL, show (sdOf x).m < (sdOf x).lam from sub_pos.1 (lm_pos_g c hQ)]) hl0 a.hθ0 a.hθ1 hlt a.hd0 a.hh hlh hph h6 c1 c2 cap hRp hQ hm4 h7
 
-theorem d4_113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
+theorem d4_113b (c : WCtx x F s t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
     (h6 : (sdOf x).m * (sdOf x).θ ≤ (sdOf x).h * (1 - (sdOf x).θ)) (hD4d : (sdOf x).D4 ≤ (sdOf x).d0)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
@@ -333,7 +333,7 @@ theorem d4_113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x).R
   exact d4sJ _ _ _ _ _ (WallEdges.F4 x) (WallEdges.L4 x) (WallEdges.K4 x) (sdOf x).p (sdOf x).h (sdOf x).lam
     (sdOf x).D4 (sdOf x).R hF4 hD4 hR hW hg4' a.hp hpos hg3'
 
-theorem depths113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
+theorem depths113b (c : WCtx x F s t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
     (h6 : (sdOf x).m * (sdOf x).θ ≤ (sdOf x).h * (1 - (sdOf x).θ)) (hD4d : (sdOf x).D4 ≤ (sdOf x).d0)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
@@ -341,7 +341,7 @@ theorem depths113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x
     (hz2 : ⟪x 2 - x 1, Tp x (l96J x, xs0)⟫ = 0) :
     0 < ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ ∧ 0 < ⟪x 4 - x 2, Tp x (l96J x, xs0)⟫ ∧
       0 < ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ :=
-  ⟨(d3x_113b c hQ hDb hBC hz2).1, d4_113b c h1t hD h6 hD4d hQ hDb hBC hz2, d6_96J c hQ hBC hz2⟩
+  ⟨(d3x_113b c hQ hDb hBC hz2).1, d4_113b c hD h6 hD4d hQ hDb hBC hz2, d6_96J c hQ hBC hz2⟩
 
 theorem finish113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
     (h6 : (sdOf x).m * (sdOf x).θ ≤ (sdOf x).h * (1 - (sdOf x).θ)) (hD4d : (sdOf x).D4 ≤ (sdOf x).d0)
@@ -351,7 +351,7 @@ theorem finish113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x
   obtain ⟨xs0, h0, h1, hz2⟩ := exists_xs0_96J c hQ hz
   have hBC := bc_neg96J c hQ hz
   obtain ⟨n2, n3, n4, n6⟩ := signs96J c h1t hQ h0 h1
-  obtain ⟨d3, d4, d6⟩ := depths113b c h1t hD h6 hD4d hQ hDb hBC hz2
+  obtain ⟨d3, d4, d6⟩ := depths113b c hD h6 hD4d hQ hDb hBC hz2
   exact split_of_tstar96J c hQ h0 hBC hz2 n2 n3 n4 n6 d3 d4 d6
 
 theorem scD_vec_113b (c : WCtx x F s t) :
@@ -490,7 +490,7 @@ theorem claim2_core_113b (c : WCtx x F s t) (ht : 1 ≤ t) (hz : z2end (sdOf x) 
   have hz' := z2_nonpos_g c hz
   by_cases hL : Gen.LexAny F
   · exact absurd hL c.N.1.2.1.1.2.2.2.1
-  · exact finish113b c ht hD h6 hD4d hQ hz' (D_bound_g c ht hL hQ hz')
+  · exact finish113b c ht hD h6 hD4d hQ hz' (D_bound_g c ht hL hQ)
 
 theorem claim2_113 :
     ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), WCtx x F s t → 1 ≤ t →

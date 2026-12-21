@@ -39,7 +39,7 @@ theorem dual_gen' (F : S0xFac 9 s0x_S24 x) (h : T24.HoleLeaf x F) (hD : 0 < Dd x
     have := (z20 hD).1
     rw [Wt_zero, inner_sub_left] at this
     rw [inner_sub_left, inner_sub_left]; linarith
-  have h06 : 0 < Z06g (omega3 x) (Zs x) (G00 x) (G11 x) (G22 x) (h01 x) (h02 x) (h12 x) :=
+  have h06 : 0 < Z06g (omega3 x) (Zs x) (G00 x) (G22 x) (h01 x) (h02 x) (h12 x) :=
     master_cor hL ha2 hZpos hz1 hR (z20_zero hD)
   have hu06 : x 0 - x 6 = (1:ℝ) • (x 0 - x 1) + (0:ℝ) • (x 2 - x 1) + (-1:ℝ) • (x 6 - x 1) := by module
   rw [← z06_G hu06, inner_sub_left] at h06

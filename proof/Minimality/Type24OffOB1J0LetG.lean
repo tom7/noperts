@@ -267,7 +267,7 @@ theorem j0asm_I2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (hD : (s + t - 1) * vmBe x < vmAl x) (hs1 : s ≤ 1) :
     Gen.LexAny F ∨ J0AsmRestI2 F s t := by
-  rcases j0asm_I F hRA hd hs ht0 hst h4 h5 hD hs1 with h | h
+  rcases j0asm_I F hRA hd hs ht0 hst h4 h5 hs1 with h | h
   · exact Or.inl h
   · by_cases hq : vmC x * (vmBe x + vmGa x - 1) ≤ vmAl x * vmA x ∧
         0 ≤ (t - 1) * vmGa x * vmC x + vmA x * a131nC6 x s t ∧

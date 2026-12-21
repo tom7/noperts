@@ -273,10 +273,12 @@ theorem fifth1235_front (N : NF29 x) (ha : N.a2 < 0)
   calc
     _ = (1 / L) • (N.s • (x 2 - x 6) + (L - N.s) • (x 5 - x 6)) + x 6 := by
       rw [hSL]
-      match_scalars <;> (field_simp [hL.ne']; try ring)
+      match_scalars <;> field_simp [hL.ne']
+      ring
     _ = _ := by
       rw [he, hpL]
-      match_scalars <;> (field_simp [hL.ne']; try ring)
+      match_scalars <;> field_simp [hL.ne']
+      ring
 
 /-- Facet signs at the fifth edge and a common tilt for its tangent facets. -/
 def ChamberFifth1235Tilt (N : NF29 x) : Prop :=
@@ -348,12 +350,10 @@ theorem chamberFifth1235LexTilt_of_t_lt_one (N : NF29 x) (ht : N.t < 1)
     simp only [mem_insert, mem_singleton] at hi
     rcases hi with rfl | rfl | rfl | rfl
     · apply hu 0 (by decide) (by decide)
-      change 0 ≤ ⟪F.N 0, v⟫
       rw [h0]
       exact mul_nonneg (sub_nonneg.mpr h012) (sq_nonneg _)
     · exact Or.inl h1
     · apply hu 2 (by decide) (by decide)
-      change 0 ≤ ⟪F.N 2, v⟫
       rw [h2]
       exact mul_nonneg (sub_nonneg.mpr h023) (sq_nonneg _)
     · exact Or.inl h3
@@ -832,11 +832,9 @@ theorem fifth0153_failure (N : NF29 x) (ha : N.a2 < 0) (hc : ChamberFifth0153 N)
     simp only [mem_insert, mem_singleton] at hi
     rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl
     · apply Or.inl
-      change 0 < -⟪F.N 0, v⟫
       rw [h0, neg_pos]
       exact mul_neg_of_neg_of_pos (sub_neg.mpr h012) (sq_pos_of_ne_zero N.hD)
     · apply Or.inl
-      change 0 < -⟪F.N 2, v⟫
       rw [h2, neg_pos]
       exact mul_neg_of_neg_of_pos (sub_neg.mpr h023) (sq_pos_of_ne_zero N.hD)
     · exact Or.inl (neg_pos.mpr (h4.mpr ht))

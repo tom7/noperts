@@ -314,7 +314,7 @@ theorem j0disp_IV2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have tbe := j0iv_hbt F hRA hd hst ht1 hD hC
   by_cases hf : s < 1 ∧ vmB x * (t * vmBe x - 1) ≤ (1 - s) * vmA x * (t * vmAl x - (s + t - 1))
   · obtain ⟨hn2, hn7, hz⟩ := j0iv_D05_hyps F hRA hd hs ht0 hst hD tbe hf.1 hf.2
-    exact a131_D05 F hRA hd hs ht0 hst h4 h5 hf.1 hn2 hn7 hz
+    exact a131_D05 F hRA hd ht0 hst h5 hf.1 hn2 hn7 hz
   · have hP2 : s < 1 → (1 - s) * vmA x * (t * vmAl x - (s + t - 1)) < vmB x * (t * vmBe x - 1) :=
       fun h => not_le.1 (fun h' => hf ⟨h, h'⟩)
     by_cases hz : (s + t - 1) * vmAl x * vmA x < (t - 1) * vmBe x * vmB x

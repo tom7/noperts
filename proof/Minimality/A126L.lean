@@ -508,12 +508,12 @@ theorem sgn117 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2) (hV0 : 0 < Vq103 F
       -(F.f t (x 0) - F.f t (x 1)) + x0 * (F.f t (x 6) - F.f t (x 1)) := by
     intro t; rw [fv_103]; ring
   have n2C : F.f 2 (x 6) - F.f 2 (x 1) < 0 := by
-    have := n2_C_neg F c.hde c.hf; rwa [F.inner_sub] at this
+    have := n2_C_neg F c.hde (yf52_pos F); rwa [F.inner_sub] at this
   have A3 : 0 < -F.f 3 (x 1) := neg_pos.2 (F.neg 3 1 (by decide))
   have hVe : Vq103 F * (-F.f 3 (x 1)) = F.f 3 (x 6) - F.f 3 (x 1) := by
     unfold Vq103; exact div_mul_cancel₀ _ A3.ne'
   have hV1 := Vq103_lt_one F
-  have a7 := a7_103 F c.hp hK
+  have a7 := a7_103 F (A95.hp3 F) hK
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [fv, F.zero 0 0 (by decide), F.zero 0 1 (by decide)]
     nlinarith [mul_pos hx0 (neg_pos.2 (F.neg 0 6 (by decide)))]
@@ -629,8 +629,8 @@ theorem h6_117 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hqe : Yf x 5 1 ≤ Yf x 3 1
   set β := -F.f 6 (x 1) with hβ
   have G1 : Yf x 3 0 * α + Yf x 3 2 * γ = (1 - Yf x 3 1) * β := by linarith [hE3]
   have G2 : Yf x 5 0 * α + Yf x 5 2 * γ = (1 - Yf x 5 1) * β := by linarith [hE5]
-  have hd := c.hd
-  have hf := c.hf
+  have hd := yf50_pos F
+  have hf := yf52_pos F
   have hfr := f_lt_r c
   have hdp := c.dp
   have hαe : α * (Yf x 5 0 * Yf x 3 2 - Yf x 3 0 * Yf x 5 2) =
@@ -674,11 +674,11 @@ theorem i8_117 (c : Ctx F s t) :
     have hp : Yf x 3 0 * I8 * (-F.f 8 (x 1)) = Yf x 3 0 * (F.f 8 (x 0) - F.f 8 (x 1)) := by
       rw [mul_assoc, hI]
     have : (1 - Yf x 3 2) * (-F.f 8 (x 1)) < Yf x 3 0 * I8 * (-F.f 8 (x 1)) := by
-      linarith [hp, hE, mul_neg_of_pos_of_neg c.hq0 hb8]
+      linarith [hp, hE, mul_neg_of_pos_of_neg (yf31_pos F) hb8]
     exact lt_of_mul_lt_mul_right this C8.le
   have h0 : 0 < I8 := by
     have : 0 < Yf x 3 0 * I8 := by linarith [c.hr1]
-    exact pos_of_mul_pos_right this c.hp.le
+    exact pos_of_mul_pos_right this (A95.hp3 F).le
   refine ⟨h1, h0, ?_⟩
   have : I8 * (-F.f 8 (x 1)) < 1 * (-F.f 8 (x 1)) := by
     nlinarith [F.neg 8 0 (by decide)]
@@ -769,7 +769,7 @@ theorem ctx117 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < Gm x 0 2)
   have hcc : 0 < Yf x 4 2 := by
     have := (M4.type24OfFac F).X6_pos (v := 4) (by decide)
     rwa [(TailK1aClose.yf_obl F 4).2.2]
-  have hr0 : 0 < Yf x 3 2 := lt_trans c.hf (f_lt_r c)
+  have hr0 : 0 < Yf x 3 2 := lt_trans (yf52_pos F) (f_lt_r c)
   have h4 := (Minimality.A8.pkg2 c.hCR c.hr).2.1
   rw [h012_eq F hM22] at h4
   have hμM : mu012 x * (Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2) =
@@ -909,11 +909,11 @@ theorem ctx117 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < Gm x 0 2)
     refine W3 x0 h0 h1 ?_ ?_
     · rw [hA0eq, hC0eq]; have := mul_lt_mul_of_pos_left h2 g11; linarith only [this]
     · rw [hk, hi]; linarith only [mul_lt_mul_of_pos_right h3 g11]
-  have hsh := shape_103e c.hp c.hr1 c.hq hs ht hb hcc c.hf ha hm hh hmh' hμ0 (ν := u0 + v0) (by linarith only [hu00, hv00]) hr0
-    hcap1 (by linarith only [hcap2]) c.he h5a h5b e1 e2 e3
+  have hsh := shape_103e (A95.hp3 F) c.hr1 c.hq hs ht hb hcc (yf52_pos F) ha hm hh hmh' hμ0 (ν := u0 + v0) (by linarith only [hu00, hv00]) hr0
+    hcap1 (by linarith only [hcap2]) (yf51_pos F) h5a h5b e1 e2 e3
   have hn : 1 < Yf x 3 0 + (Yf x 3 1 + Yf x 3 2 - 1) := by
     linarith only [hsh, mul_nonneg hr0.le hμ0]
-  exact final117 hg0 hi0 hj0 hjk hW hY2 hΔ c.hp hp1 c.hq0 c.hq hr0 c.hr1 c.hf c.hd c.he hqe hn hμ hsh hA hδ
+  exact final117 hg0 hi0 hj0 hjk hW hY2 hΔ (A95.hp3 F) hp1 (yf31_pos F) c.hq hr0 c.hr1 (yf52_pos F) (yf50_pos F) (yf51_pos F) hqe hn hμ hsh hA hδ
     c.hde hB5' hG hA0 hP5 (by linarith only [hcap2]) hu0 hv0 h1 hA108' hI8 hI80 V1' V2' V3'
 
 
@@ -939,18 +939,18 @@ theorem sgn126 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2) (hV0 : 0 < Vq103 F
     ⟪F.N 7, V3_103 x (Vq103 F) 0 (-1)⟫ < 0 ∧ ⟪F.N 8, V3_103 x (Vq103 F) 0 (-1)⟫ < 0 := by
   have hV1 := Vq103_lt_one F
   have hU1 := Uq103_lt_one F
-  have he0 := c.he
+  have he0 := yf51_pos F
   have n2C : F.f 2 (x 6) - F.f 2 (x 1) < 0 := by
-    have := n2_C_neg F c.hde c.hf; rwa [F.inner_sub] at this
+    have := n2_C_neg F c.hde (yf52_pos F); rwa [F.inner_sub] at this
   have A3 : 0 < -F.f 3 (x 1) := neg_pos.2 (F.neg 3 1 (by decide))
   have hVe : Vq103 F * (-F.f 3 (x 1)) = F.f 3 (x 6) - F.f 3 (x 1) := by
     unfold Vq103; exact div_mul_cancel₀ _ A3.ne'
   have hUe : Uq103 F * (-F.f 3 (x 1)) = F.f 3 (x 2) - F.f 3 (x 1) := by
     unfold Uq103; exact div_mul_cancel₀ _ A3.ne'
   have inc5 := inc_103 F 5 (Or.inr rfl)
-  have a7 := a7_103 F c.hp hK
-  have hd := c.hd
-  have hf := c.hf
+  have a7 := a7_103 F (A95.hp3 F) hK
+  have hd := yf50_pos F
+  have hf := yf52_pos F
   have hfr := f_lt_r c
   have hdp := c.dp
   have z62 := F.zero 6 2 (by decide)
@@ -1054,7 +1054,7 @@ theorem eq_q_one_closed (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < G
   have hcc : 0 < Yf x 4 2 := by
     have := (M4.type24OfFac F).X6_pos (v := 4) (by decide)
     rwa [(TailK1aClose.yf_obl F 4).2.2]
-  have hr0 : 0 < Yf x 3 2 := lt_trans c.hf (f_lt_r c)
+  have hr0 : 0 < Yf x 3 2 := lt_trans (yf52_pos F) (f_lt_r c)
   have h4 := (Minimality.A8.pkg2 c.hCR c.hr).2.1
   rw [h012_eq F hM22] at h4
   have hμM : mu012 x * (Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2) =
@@ -1169,14 +1169,14 @@ theorem eq_q_one_closed (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < G
       positivity
     exact nonneg_of_mul_nonneg_left this hΔ
   have hK : 1 < Yf x 3 1 + Yf x 3 2 := by linarith only [hmh', hm, hh]
-  have hsh := shape_103e c.hp c.hr1 c.hq hs ht hb hcc c.hf ha hm hh hmh' hμ0 (ν := u0 + v0) (by linarith only [hu00, hv00]) hr0
-    hcap1 (by linarith only [hcap2]) c.he h5a h5b e1 e2 e3
+  have hsh := shape_103e (A95.hp3 F) c.hr1 c.hq hs ht hb hcc (yf52_pos F) ha hm hh hmh' hμ0 (ν := u0 + v0) (by linarith only [hu00, hv00]) hr0
+    hcap1 (by linarith only [hcap2]) (yf51_pos F) h5a h5b e1 e2 e3
   have hn : 1 < Yf x 3 0 + (Yf x 3 1 + Yf x 3 2 - 1) := by
     linarith only [hsh, mul_nonneg hr0.le hμ0]
   have hV1 := Vq103_lt_one F
   have hI3 := inc_103 F 3 (Or.inl rfl)
   have hI5 := inc_103 F 5 (Or.inr rfl)
-  obtain ⟨hik, h10⟩ := scal126 hg0 hi0 hj0 hjk hW hY2 hΔ c.hp hp1 c.hq0 c.hq hr0 c.hr1 c.hf c.hd c.he
+  obtain ⟨hik, h10⟩ := scal126 hg0 hi0 hj0 hjk hW hY2 hΔ (A95.hp3 F) hp1 (yf31_pos F) c.hq hr0 c.hr1 (yf52_pos F) (yf50_pos F) (yf51_pos F)
     (by rw [hq1e, he1e]) hn hμ hsh hA hδ c.hde hB5' hG hA0 hP5 (by linarith only [hcap2]) hu0 hv0 h1
     hA108' hq1e he1e hV hI3 hI5
   have e61 : x 6 - x 1 = V3_103 x 0 0 1 := by unfold V3_103; module

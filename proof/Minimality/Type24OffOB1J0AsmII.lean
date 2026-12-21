@@ -51,7 +51,7 @@ def J0AsmRestII (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
 variable {x : Fin 7 → ℝ³}
 
 theorem j0asm_II (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hc5 : 0 < oblX6 x 5)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (hD : (s + t - 1) * vmBe x < vmAl x) (hs1 : 1 < s) :
@@ -60,10 +60,10 @@ theorem j0asm_II (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hR : ⟪x 0 - x 4, x 3 - x 4⟫ = 0 := hRA.2.2
   have hm : 0 < s + t - 1 := by linarith
   by_cases ht1 : t ≤ 1
-  · exact Or.inl (a132_EAm F hRA hd hs ht0 hst h4 h5 ht1 (Or.inr hs1))
+  · exact Or.inl (a132_EAm F hRA hd ht0 hst h4 h5 ht1 (Or.inr hs1))
   push Not at ht1
   by_cases htb1 : t * vmBe x < 1
-  · exact Or.inl (a131_EB F hRA hd hs ht0 hst h4 h5
+  · exact Or.inl (a131_EB F hRA hd ht0 h4 h5
       (j0asm_cor hd hs1 ht0 h4 h5 (lac_c4pos F) hc5 hB1) hs1 (Or.inr htb1))
   push Not at htb1
   have hal0 : 0 < vmAl x := vm_alpha_pos F hc hR hd
@@ -77,11 +77,11 @@ theorem j0asm_II (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     · exact Or.inl (not_lt.1 h)
     · exact Or.inr (not_le.1 h)
   by_cases hbg : vmBe x + vmGa x ≤ 1
-  · exact Or.inl (a131_EA F hRA hd hs ht0 hst h4 h5 (Or.inr ⟨ht1, hbg⟩))
+  · exact Or.inl (a131_EA F hRA hd ht0 hst h4 (Or.inr ⟨ht1, hbg⟩))
   push Not at hbg
   by_cases hx7 : vmC x * (vmBe x + vmGa x - 1) < vmAl x * vmA x
-  · exact Or.inl (a131_LAC F hRA hd hs ht0 hst h4 h5 hs1.le hx7
-      (j0asm_band F hRA hd hs ht0 hst) (fun _ _ => j0asm_mid ht0 hst hD htb1 hga))
+  · exact Or.inl (a131_LAC F hRA hd ht0 hst h4 h5 hs1.le hx7
+      (j0asm_band F hRA hd ht0))
   push Not at hx7
   have hn2 : a131nC2 x s ≤ 0 := by
     rw [j0asm_nC2_id]
@@ -90,7 +90,7 @@ theorem j0asm_II (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
           vmC x * (vmBe x + vmGa x - 1) / (vmAl x * vmA x) * (t - 1) * vmGa x - a131nC6 x s t ∧
        oblX0 x 4 < vmC x / vmB x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) +
           vmC x * (vmBe x + vmGa x - 1) / (vmAl x * vmA x) * (oblX0 x 4 - 1))
-  · exact Or.inl (a132_VN7A F hRA hd hs ht0 hst h4 h5 hs1.le hbg hal0 hn2 hx7 hfb.1 hfb.2)
+  · exact Or.inl (a132_VN7A F hRA hd ht0 hst h4 hs1.le hal0 hn2 hx7 hfb.1 hfb.2)
   · exact Or.inr ⟨ht1, htb1, hpk, hbg, hx7, hfb⟩
 
 end Minimality.T24.OSpec

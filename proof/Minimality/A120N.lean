@@ -414,7 +414,7 @@ theorem guard_q_lt_e_120 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < 
   have hcc : 0 < Yf x 4 2 := by
     have := (M4.type24OfFac F).X6_pos (v := 4) (by decide)
     rwa [(TailK1aClose.yf_obl F 4).2.2]
-  have hr0 : 0 < Yf x 3 2 := lt_trans c.hf (f_lt_r c)
+  have hr0 : 0 < Yf x 3 2 := lt_trans (yf52_pos F) (f_lt_r c)
   have h4 := (Minimality.A8.pkg2 c.hCR c.hr).2.1
   rw [h012_eq F hM22] at h4
   have hμM : mu012 x * (Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2) =
@@ -523,12 +523,12 @@ theorem guard_q_lt_e_120 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < 
   have hv00 : 0 ≤ v0 := by
     have : 0 ≤ v0 * (g * y - j ^ 2) := by rw [hv0]; have := hg0; positivity
     exact nonneg_of_mul_nonneg_left this hΔ
-  have hsh := shape_103e c.hp c.hr1 c.hq hs ht hb hcc c.hf ha hm hh hmh' hμ0 (ν := u0 + v0)
-    (by linarith only [hu00, hv00]) hr0 hcap1 (by linarith only [hcap2]) c.he h5a h5b e1 e2 e3
+  have hsh := shape_103e (A95.hp3 F) c.hr1 c.hq hs ht hb hcc (yf52_pos F) ha hm hh hmh' hμ0 (ν := u0 + v0)
+    (by linarith only [hu00, hv00]) hr0 hcap1 (by linarith only [hcap2]) (yf51_pos F) h5a h5b e1 e2 e3
   have hE := hE_scalar (g := g) (i := i) (j := j) (k := k) (y := y) (p := Yf x 3 0) (q := Yf x 3 1)
     (r := Yf x 3 2) (d := Yf x 5 0) (e := Yf x 5 1) (f := Yf x 5 2) (U := Uq103 F) (V := Vq103 F)
-    (δ := δ) (m := m) (h := h) (μ := mu012 x) hi0 hj0 hjk hW hY2 c.hp c.hq0 c.hq hr0 c.hr1 c.hf
-    (f_lt_r c) c.hd c.he c.hde hqe hm hh hmh' ort h5b hA hδ hB5' hP5 h1 hA108' hμ hsh hU1 hy3 inc5
+    (δ := δ) (m := m) (h := h) (μ := mu012 x) hi0 hj0 hjk hW hY2 (A95.hp3 F) (yf31_pos F) c.hq hr0 c.hr1 (yf52_pos F)
+    (f_lt_r c) (yf50_pos F) (yf51_pos F) c.hde hqe hm hh hmh' ort h5b hA hδ hB5' hP5 h1 hA108' hμ hsh hU1 hy3 inc5
     (fun c0 hc0 hd1 => by rw [hδd]; exact h10 g i j k y c0 hg hi hj hk hy hc0 hd1)
   exact c.hCR.2.1.1.2.2.2.1 (A116.f1_closed_116 c hp1 hqe g i j k y hg hi hj hk hy hkk hE)
 

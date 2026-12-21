@@ -67,14 +67,14 @@ theorem ve8_twin_piece_of_end_tie (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x)
   exact key
 
 /-- (P1, EXACT per sample: 741 tie shapes, 0 nonclosed) `ve8_v3_noA03_w` at the twin tie `b₃' = 1`. -/
-theorem ve8_v3_noA03_tie (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+theorem ve8_v3_noA03_tie (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x)
     (hA' : A236E (x ∘ Sym.pi24) (Sym.sym24 F)) (hb3 : 1 < oblX2 x 3)
     (hN3 : ⟪F.N 3, a2u x⟫ ≤ 0) (hb3' : oblX2 (x ∘ Sym.pi24) 3 = 1) (h4 : h236 x 4 < h236 x 0) :
     ¬ (⟪x 6, a2v3 x F⟫ < ⟪x 0, a2v3 x F⟫ ∧ ⟪x 6, a2v3 x F⟫ < ⟪x 3, a2v3 x F⟫ ∧
         ⟪x 5, a2v3 x F⟫ < ⟪x 0, a2v3 x F⟫ ∧ ⟪x 5, a2v3 x F⟫ < ⟪x 3, a2v3 x F⟫) := by
   rintro ⟨-, h63, -, -⟩
   have hpos := ve8_v3_noA03_w_pos x F hb3 hN3 h63
-  obtain ⟨β, γ, hβ, hγ, hv⟩ := ve8_v3_cone x F hC hb3 hN3 h4
+  obtain ⟨β, γ, hβ, hγ, hv⟩ := ve8_v3_cone x F hb3 hN3 h4
   have hu : 0 < ⟪x 3 - x 6, a2v3 x F⟫ := by
     rw [inner_sub_left]; linarith
   rw [hv, inner_add_right, real_inner_smul_right, real_inner_smul_right] at hu
@@ -130,7 +130,7 @@ theorem ve8_t7_alone_of_tie (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hC :
         ⟪x 5, a2v3 x F⟫ < ⟪x 0, a2v3 x F⟫ ∧ ⟪x 5, a2v3 x F⟫ < ⟪x 3, a2v3 x F⟫) := by
       rcases hb3'.lt_or_eq with h | h
       · exact ve8_v3_noA03_w x F hC hA' hb3 hN3 h h4
-      · exact ve8_v3_noA03_tie x F hC hA' hb3 hN3 h h4
+      · exact ve8_v3_noA03_tie x F hA' hb3 hN3 h h4
     refine not_wallE_c0536t7_of_v3_le F hb3 (faceV3_N3_E1 F hb3 hN3) (faceV3_N1_v3 F hb3 hN3)
       (ve8_N4_v3_pos x F hb3 hN3 h4) ?_
     refine ⟨Ne.symm e06, Ne.symm e63, Ne.symm e35, Ne.symm e50, ?_, ?_⟩

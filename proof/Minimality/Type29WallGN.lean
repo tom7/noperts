@@ -59,7 +59,7 @@ theorem rim12364 (N : NF29 x) {q q2 q3 : ℝ³}
     (z14 : ⟪x 1, q⟫ < ⟪x 4, q⟫)
     (z21 : ⟪x 2, q⟫ ≤ ⟪x 1, q⟫)
     (z46 : ⟪x 4, q⟫ = ⟪x 6, q⟫) (z46' : ⟪x 4, q2⟫ < ⟪x 6, q2⟫)
-    (z63 : ⟪x 6, q⟫ = ⟪x 3, q⟫) (z63' : ⟪x 6, q2⟫ < ⟪x 3, q2⟫) :
+    (z63 : ⟪x 6, q⟫ = ⟪x 3, q⟫) :
     LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   set F := s0x_fac29 N.facets with hF
@@ -101,7 +101,7 @@ theorem rim12364 (N : NF29 x) {q q2 q3 : ℝ³}
 /-- **`C.P ≤ 0`** (`A185` (4)), via `PRows.exchange2` + `(1 - t) * K < s * κ`. -/
 theorem CP_nonpos (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
-    (hs1 : 1 < s) (ht1 : t < 1)
+    (hs1 : 1 < s)
     (hhk : h < k) (hah : h < a) (hHM : k * b + h * e < a * e + b * c)
     (hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h)) :
     ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 := by
@@ -135,7 +135,9 @@ theorem CP_nonpos (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     have hS_pos : 0 < s + t - 1 := by linarith [H.hst]
     have hipY_pos : 0 < ⟪x 5 - x 1, x 3 - x 4⟫ := by
       have : 0 < (s + t - 1) * ⟪x 5 - x 1, x 3 - x 4⟫ := by
-        nlinarith [H.hs, sub_pos.2 hs1, sub_pos.2 ht1]
+        have hB := mul_pos H.hs h1_ineq
+        have hC := mul_le_mul_of_nonneg_left h2_ineq (sub_nonneg.mpr hs1.le)
+        nlinarith only [hB, hC]
       exact pos_of_mul_pos_right this hS_pos.le
     have hK_eq : (k - h) • (x 0 - x 5) + h • (x 0 - x 2) =
         (-(k * a - h * c)) • (x 4 - x 1) + (k * b + h * e - k + h) • (x 5 - x 1) := by
@@ -208,7 +210,7 @@ theorem UC_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
       linarith
     exact neg_of_mul_neg_right (by linarith [mul_pos H.ht hCC]) hS.le
   refine hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj (rim12364 N
-    (q := -(x 5 - x 6)) (q2 := x 3 - x 6) (q3 := x 4 - x 6) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_))
+    (q := -(x 5 - x 6)) (q2 := x 3 - x 6) (q3 := x 4 - x 6) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_))
   · rw [FC 0]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith
   · rw [FC 1]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith [mul_pos H.hs H.hh]
   · rw [FC 2]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith
@@ -233,7 +235,6 @@ theorem UC_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     rw [inner_sub_left] at hUB; linarith
   · have : ⟪x 3 - x 6, -(x 5 - x 6)⟫ = 0 := by rw [inner_neg_right, hUC, neg_zero]
     rw [inner_sub_left] at this; linarith
-  · rw [inner_sub_left] at hUU; linarith
 
 /-- **`WallGN`: `G = t(c - k) - (s - 1)e > 0`** (`A185` (7)), closing shelved `A3`. -/
 theorem G_pos (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)

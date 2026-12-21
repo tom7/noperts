@@ -34,10 +34,10 @@ theorem j0close_II2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hD := j0w_delta_pos F hRA hd ht0 hK
   have hcor := j0asm_cor hd hs1 ht0 h4 h5 (lac_c4pos F) hc5 hB1
   obtain ⟨ht1, htb0, -, hbg, -⟩ := hR.1
-  have htb := j0close_tbe F hRA hd hs ht0 hst hD ht1 htb0 p
+  have htb := j0close_tbe F hRA hd hs ht0 hD ht1 htb0 p
   have hga := j0close_ga F hRA hd hs ht0 hst hD ht1 htb p
   by_cases hG : J64GL F
-  · rcases j0close_gl F hRA hd hs ht0 hst h4 h5 hcor hD hs1 ht1 htb hga hbg hG with hV | hD1 | hS3
+  · rcases j0close_gl F hRA hd hs ht0 h4 h5 hcor hD hs1 ht1 htb hga hbg hG with hV | hD1 | hS3
     · exact j0close_S1bv F hRA hd h5 hD hs1 ht1 htb hga hbg hV
     · exact j0close_D1 F hRA hd hs ht0 hst h4 h5 hcor hD ht1.le htb hD1
     · exact j0close_S3 F hRA hd ht0 hD htb hS3

@@ -429,13 +429,13 @@ theorem u37_bound {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
 
 /-- Tie corollary: at the A1 tie `z2(w05) = z5(w05)`, `z5(u37) ≤ z2(u37)`. -/
 theorem u37_tie {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : CbarIn x) (ha5 : 1 < oblX0 x 5) (ha4 : oblX0 x 4 < 1)
+    (ha5 : 1 < oblX0 x 5) (ha4 : oblX0 x 4 < 1)
     (hL : 0 ≤ Lam5 x) (h346 : F.f 8 (x 0) ≤ F.f 8 (x 5))
     (hU : ¬ Gen.LexAny F) (hS : ¬ SplitAny24 F)
     (htie : z x (x 5 - x 0) 2 = z x (x 5 - x 0) 5)
     (h45 : z x (x 5 - x 0) 4 < z x (x 5 - x 0) 5) :
     z x (u37 x) 5 ≤ z x (u37 x) 2 := by
-  have hb := (A12.tie1_bound F hC ha5 ha4 hL h346 hU hS htie h45).1
+  have hb := (A12.tie1_bound F ha5 ha4 hL h346 hU hS htie h45).1
   have e : z x (u37 x) 2 - z x (u37 x) 5 =
       Lam4' x * (z x (x 5 - x 0) 2 - z x (x 5 - x 0) 5) - Lam5 x * ⟪x 2 - x 5, x 4 - x 0⟫ := by
     have h25 : z x (u37 x) 2 - z x (u37 x) 5 = ⟪x 2 - x 5, u37 x⟫ := by

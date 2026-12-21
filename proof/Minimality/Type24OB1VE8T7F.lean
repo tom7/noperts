@@ -31,7 +31,7 @@ theorem ve8_v3_not_lt63_w (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hC : C
     ¬ (⟪x 6, a2v3 x F⟫ < ⟪x 3, a2v3 x F⟫) := by
   intro h63
   have hpos := ve8_v3_noA03_w_pos x F hb3 hN3 h63
-  obtain ⟨β, γ, hβ, hγ, hv⟩ := ve8_v3_cone x F hC hb3 hN3 h4
+  obtain ⟨β, γ, hβ, hγ, hv⟩ := ve8_v3_cone x F hb3 hN3 h4
   have hu : 0 < ⟪x 3 - x 6, a2v3 x F⟫ := by
     rw [inner_sub_left]; linarith
   rw [hv, inner_add_right, real_inner_smul_right, real_inner_smul_right] at hu
@@ -66,13 +66,13 @@ theorem ve8_v3_not_lt63_w (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hC : C
     · show 0 < ⟪x 3 - x 0, x 3 - x 6⟫
       linarith [real_inner_comm (x 3 - x 6) (x 3 - x 0)]
 
-theorem ve8_v3_not_lt63_tie (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+theorem ve8_v3_not_lt63_tie (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x)
     (hA' : A236E (x ∘ Sym.pi24) (Sym.sym24 F)) (hb3 : 1 < oblX2 x 3)
     (hN3 : ⟪F.N 3, a2u x⟫ ≤ 0) (hb3' : oblX2 (x ∘ Sym.pi24) 3 = 1) (h4 : h236 x 4 < h236 x 0) :
     ¬ (⟪x 6, a2v3 x F⟫ < ⟪x 3, a2v3 x F⟫) := by
   intro h63
   have hpos := ve8_v3_noA03_w_pos x F hb3 hN3 h63
-  obtain ⟨β, γ, hβ, hγ, hv⟩ := ve8_v3_cone x F hC hb3 hN3 h4
+  obtain ⟨β, γ, hβ, hγ, hv⟩ := ve8_v3_cone x F hb3 hN3 h4
   have hu : 0 < ⟪x 3 - x 6, a2v3 x F⟫ := by
     rw [inner_sub_left]; linarith
   rw [hv, inner_add_right, real_inner_smul_right, real_inner_smul_right] at hu
@@ -116,7 +116,7 @@ theorem ve8_v3_z3_le_z6 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hC : Cba
   apply not_lt.1
   rcases hb3'.lt_or_eq with h | h
   · exact ve8_v3_not_lt63_w x F hC hA' hb3 hN3 h h4
-  · exact ve8_v3_not_lt63_tie x F hC hA' hb3 hN3 h h4
+  · exact ve8_v3_not_lt63_tie x F hA' hb3 hN3 h h4
 
 /-- (K3, LEAN) the cone `v₃ = λ (x₃ - x₅) + κ (x₀ - x₅)` gives `0 < λ (z₃ - z₅) + κ (z₀ - z₅)` (`|v₃|² > 0`
 since `φ₄(v₃) > 0`). -/
@@ -190,7 +190,6 @@ theorem not_wallE_c0536t7_apex31_w (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x
   unfold a2v3 a236Seg
   first
     | module
-    | (simp only [smul_sub, sub_smul, one_smul]; abel)
 
 theorem not_wallE_c0536t7_apex31_d0 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hl0 : 0 < l3 F)
     (h60 : ⟪x 6, a2v3 x F⟫ ≤ ⟪x 0, a2v3 x F⟫)
@@ -462,7 +461,7 @@ theorem ve8_tie63_corner (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hC : Cb
   · rw [hne]
     simp
   · have hpos := ve8_tie63_corner_hpos x F hb3 hN3 h hne
-    obtain ⟨β, γ, hβ, hγ, hv⟩ := ve8_v3_cone x F hC hb3 hN3 h4
+    obtain ⟨β, γ, hβ, hγ, hv⟩ := ve8_v3_cone x F hb3 hN3 h4
     have hu : ⟪x 3 - x 6, a2v3 x F⟫ = 0 := by
       rw [inner_sub_left, h, sub_self]
     rw [hv, inner_add_right, real_inner_smul_right, real_inner_smul_right] at hu

@@ -443,7 +443,7 @@ theorem Tz6 (c : Ctx x F s t) (L : ℝ) :
   simp only [sdOf]; ring
 
 /-- `Tv x L = -xs A + y B + f C` with `xs = 1 - pL, y = 1 + mL, f = hL` (`Wv = pA + mB + hC`, `A - B = I`). -/
-theorem Tv_frame (c : Ctx x F s t) (L : ℝ) :
+theorem Tv_frame (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
     Tv x L = -(1 - (sdOf x).p * L) • (x 0 - x 1) + (1 + (sdOf x).m * L) • (x 2 - x 1) +
       ((sdOf x).h * L) • (x 6 - x 1) := by
   unfold Tv
@@ -458,7 +458,7 @@ theorem S53_alg (p h lam L5 F5 D5 u L : ℝ) (hL : p * L * (1 - lam) = (1 - lam)
   linear_combination ((p - (L5 + p * F5)) * h - ((h + lam) - F5 * h) * p) * hL +
     h * (p + h - (1 - lam)) * hLD - h * p * hFu
 
-theorem Tdet53 (c : Ctx x F s t) (L : ℝ) :
+theorem Tdet53 (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
     det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 3 - x 5) (x 2 - x 1) (Tv x L) =
       (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)) *
         ((oblX0 x 3 - oblX0 x 5) * (WallEdges.hh x * L) +
@@ -467,10 +467,10 @@ theorem Tdet53 (c : Ctx x F s t) (L : ℝ) :
   have E53 : x 3 - x 5 = (oblX0 x 3 - oblX0 x 5) • (x 0 - x 1) + (oblX2 x 3 - oblX2 x 5) • (x 2 - x 1) +
       (oblX6 x 3 - oblX6 x 5) • (x 6 - x 1) := by
     rw [show x 3 - x 5 = (x 3 - x 1) - (x 5 - x 1) by abel, coord_eq F 3, coord_eq F 5]; module
-  rw [det3_cc E53 hB (Tv_frame c L)]
+  rw [det3_cc E53 hB (Tv_frame F L)]
   simp only [sdOf, pp]; ring
 
-theorem Tdet36 (c : Ctx x F s t) (L : ℝ) :
+theorem Tdet36 (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
     det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 6 - x 3) (x 2 - x 1) (Tv x L) =
       (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)) *
         ((-oblX0 x 3) * (WallEdges.hh x * L) + (1 - oblX6 x 3) * (1 - oblX0 x 3 * L)) := by
@@ -478,7 +478,7 @@ theorem Tdet36 (c : Ctx x F s t) (L : ℝ) :
   have E36 : x 6 - x 3 = (-oblX0 x 3) • (x 0 - x 1) + (-oblX2 x 3) • (x 2 - x 1) +
       (1 - oblX6 x 3) • (x 6 - x 1) := by
     rw [show x 6 - x 3 = (x 6 - x 1) - (x 3 - x 1) by abel, coord_eq F 3]; module
-  rw [det3_cc E36 hB (Tv_frame c L)]
+  rw [det3_cc E36 hB (Tv_frame F L)]
   simp only [sdOf, pp]; ring
 
 theorem Tdet36A (F : S0xFac 9 s0x_S24 x) :
@@ -534,7 +534,7 @@ theorem T0_strict (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s)
     have hp' : 0 < oblX0 x 3 := hp
     by_contra hn; push Not at hn
     nlinarith [mul_nonneg hp'.le hn, mul_neg_of_pos_of_neg hZ hb]
-  · rw [Tdet53 c]
+  · rw [Tdet53 F]
     apply mul_pos hdd2
     have hF5 := WallEdges.F5_pos F W.H.hhp
     have hX05 : oblX0 x 5 = WallEdges.L5 x + oblX0 x 3 * WallEdges.F5 x := by unfold WallEdges.L5; ring
@@ -566,7 +566,7 @@ theorem T0_strict (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s)
         (WallEdges.hh x * L0 (sdOf x)) + ((WallEdges.hh x + WallEdges.lam x) - WallEdges.F5 x * WallEdges.hh x) *
         (1 - oblX0 x 3 * L0 (sdOf x))) := by rw [key]; exact hrhs
     exact pos_of_mul_pos_right this (mul_pos hη' hp').le
-  · rw [Tdet36 c, show (-oblX0 x 3) * (WallEdges.hh x * L0 (sdOf x)) +
+  · rw [Tdet36 F, show (-oblX0 x 3) * (WallEdges.hh x * L0 (sdOf x)) +
         (1 - oblX6 x 3) * (1 - oblX0 x 3 * L0 (sdOf x)) = 0 from ?_]
     · ring
     · have hs : oblX6 x 3 = WallEdges.hh x + WallEdges.lam x := by unfold WallEdges.hh; ring
@@ -716,7 +716,7 @@ theorem wall_s_ge (h15 : Trans15) (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s)
       have := a.1.hm; positivity
     have hf : 0 < (sdOf x).h * L0 (sdOf x) := by
       have := a.1.hh; positivity
-    refine A86.shiftSplitLex12536 F c.N.1 hxs hy hf (Tv_frame c _) ?_ n3 n4 n6 (Or.inl (neg_pos.2 n8)) g53
+    refine A86.shiftSplitLex12536 F c.N.1 hxs hy hf (Tv_frame F _) ?_ n3 n4 n6 (Or.inl (neg_pos.2 n8)) g53
       (Or.inr ⟨g36, Or.inl ?_⟩) z2 z5 z3 z1
     · refine Or.inr ⟨?_, Or.inl ?_⟩
       · rw [n2]; simp

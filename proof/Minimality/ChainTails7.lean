@@ -55,9 +55,9 @@ private theorem yf_p52' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 private theorem n4_V025_alg' (g00 g11 g22 u01 u02 u12 b f O4 O5 : ℝ)
     (hb : b ≠ 0) (hf : f ≠ 0) :
-    let w0 := w0G g00 g11 g22 u01 u02 u12
-    let w1 := w1G g00 g11 g22 u01 u02 u12
-    let w2 := w2G g00 g11 g22 u01 u02 u12
+    let w0 := w0G g11 g22 u01 u02 u12
+    let w1 := w1G g00 g22 u01 u02 u12
+    let w2 := w2G g00 g11 u01 u02 u12
     let A := g11 + u01
     let B := g00 + u01
     let delta := u02 - u12
@@ -190,10 +190,10 @@ public theorem c2_zero_forces_n4_V025_nonpos {x : Fin 7 → ℝ³} (F : S0xFac 9
     exact pos_of_mul_pos_right hrhs hg22.le
   have hA : 0 < Gm x 1 1 + (-Gm x 0 1) := by linarith
   have hB : 0 < Gm x 0 0 + (-Gm x 0 1) := by linarith
-  have hw2 : 0 < w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) := by
+  have hw2 : 0 < w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) := by
     dsimp only [w2G]; linarith [mul_nonneg hA.le hu02, mul_nonneg hB.le hu12]
   have hk4 : 0 < -F.f 4 (x 1) := neg_pos.mpr (F.neg 4 1 (by decide))
-  have hid : w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) *
+  have hid : w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) *
       (Yf x 4 1 * ⟪F.N 4, V025 x⟫) =
       Yf x 5 2 * (-F.f 4 (x 1)) *
         (c1_025 x * (Yf x 4 1 * (Gm x 1 1 - Gm x 0 1) -
@@ -202,14 +202,14 @@ public theorem c2_zero_forces_n4_V025_nonpos {x : Fin 7 → ℝ³} (F : S0xFac 9
     rw [n4_V025_eq' F hf.ne']
     have halg := n4_V025_alg' (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2)
       (Yf x 4 1) (Yf x 5 2) (Yf x 4 0 + Yf x 4 2 - 1) (Yf x 5 0 + Yf x 5 1 - 1) hb.ne' hf.ne'
-    have hc1_eq : c1_025 x = w0G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
-        w1G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
+    have hc1_eq : c1_025 x = w0G (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
+        w1G (Gm x 0 0) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
         ((Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2) *
-          w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) := rfl
-    have hc2_eq : c2_025 x = w0G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
-        w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
+          w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) := rfl
+    have hc2_eq : c2_025 x = w0G (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
+        w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
         ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) *
-          w1G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) := rfl
+          w1G (Gm x 0 0) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) := rfl
     rw [hc1_eq, hc2_eq]
     linear_combination (-F.f 4 (x 1)) * halg
   have hsc_le : Yf x 4 1 * (Gm x 1 1 - Gm x 0 1) -
@@ -224,7 +224,7 @@ public theorem c2_zero_forces_n4_V025_nonpos {x : Fin 7 → ℝ³} (F : S0xFac 9
       (c1_025 x * (Yf x 4 1 * (Gm x 1 1 - Gm x 0 1) -
           (Yf x 4 0 + Yf x 4 2 - 1) * (Gm x 0 0 - Gm x 0 1))) ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos (mul_pos hf hk4).le (mul_nonpos_of_nonneg_of_nonpos hc1 hsc_le)
-  have hlhs_le : w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) *
+  have hlhs_le : w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) *
       (Yf x 4 1 * ⟪F.N 4, V025 x⟫) ≤ 0 := by linarith
   by_contra hpos; push Not at hpos
   linarith [mul_pos hw2 (mul_pos hb hpos)]

@@ -127,7 +127,7 @@ def OpenFull : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ Ho
 /-- [PROVED] `OpenLeaf → OpenFull → Open24`. -/
 theorem openFull_of_openLeaf (h : OpenLeaf) : OpenFull := fun x F hF => h x F hF.1
 
-theorem open24_of_openFull (h : OpenFull) : Open24 := fun x fs hh hH => h x _ (holeFull_of_hole24 hH)
+theorem open24_of_openFull (h : OpenFull) : Open24 := fun x fs hh hH => h x (mkFac24 fs hh) (holeFull_of_hole24 hH)
 
 /-! ## 3. Generic / special split -/
 

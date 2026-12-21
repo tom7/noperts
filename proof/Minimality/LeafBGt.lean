@@ -14,7 +14,7 @@ namespace Minimality.LeafB.P11d
 
 /-- Row (a): `τ V ≥ s S` (A156 2a), `τ = t f`. -/
 theorem gt_row_a {l h α b c E B v s t f p q r w y z V S : ℝ}
-    (hh1 : h < 1) (hp0 : 0 < p) (hs : 0 < s) (ht : 0 < t) (hf : 0 < f)
+    (hp0 : 0 < p)
     (hpd : p = 1 - s * α - t * (f * B)) (hq : q = s * b + t * (f * E)) (hr : r = s * c + t * f)
     (hτ : t * f * v = 1 - s) (hpw : p * w = q + r - 1)
     (hy : y * (E - B + 1) = 1) (hW : 0 < E - B + 1)
@@ -47,7 +47,7 @@ theorem gt_row_a {l h α b c E B v s t f p q r w y z V S : ℝ}
   linarith [hP, hid]
 
 /-- Row (b): `D S ≥ L C U`. -/
-theorem gt_row_b {l h α b c E B v z V U D C S : ℝ}
+theorem gt_row_b {l h α b c v z V U D C S : ℝ}
     (hh1 : h < 1) (hVp : 0 < V) (hl : 0 < l)
     (hV : V = z - (1 + l) * v) (hU : U = z - (l + h) * v) (hD : D = z - (l + h))
     (hS : S = (l * (c - α) - b) + (1 + l) * (1 - c) + (1 - h) * C)
@@ -241,7 +241,7 @@ theorem gt_shape_of {l j k μ a b c d e f p q r s t w u y E B v : ℝ}
   have hq' : q = s * b + t * (f * E) := by rw [hq, hE]
   have hSa : S = (l * (c - (1 - a)) - b) + (1 + l) * (1 - c)
       + (1 - (j - k)) * (y * (b + c - (1 - a))) := by rw [hS, hC]
-  have ha := gt_row_a (h := j - k) (α := 1 - a) hh1 hp0 hs ht hf hpd hq' hr hτ hpw hyW hW
+  have ha := gt_row_a (h := j - k) (α := 1 - a) hp0 hpd hq' hr hτ hpw hyW hW
     hA20' hV hz hSa
   have hG : 0 ≤ (v - 1) * (l * (c - (1 - a)) - b) - D * (c - 1) := by
     have hF := (SingleJK.t8p_id (l := l) hu hp hq hr hpw).2
@@ -252,7 +252,7 @@ theorem gt_shape_of {l j k μ a b c d e f p q r s t w u y E B v : ℝ}
         = (u - f) * ((a * l - b) + l * (c - 1)) - (e + l * (1 - d) - l * f) * (c - 1) := by
       rw [hv, hE, hB, hD, hz]; ring
     exact (mul_nonneg_iff_of_pos_left hf).1 (by rw [h3]; exact h2)
-  have hb := gt_row_b (h := j - k) (α := 1 - a) (E := E) (B := B) hh1 hVp' hl hV hU hD hS hTQC hG
+  have hb := gt_row_b (h := j - k) (α := 1 - a) hh1 hVp' hl hV hU hD hS hTQC hG
   have hcμ : (1 + μ) * c ≤ b + c - (1 - a) := by linarith [hcap4']
   have hc' := gt_row_c (h := j - k) (α := 1 - a) hμ0.le hMp hyW hW hm1 hl hcμ hC hS
     (by linarith [hTQC])

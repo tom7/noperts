@@ -37,7 +37,6 @@ theorem k0asm_be_t1 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0)
     (ht1 : t = 1) : (k0DK x < 0 → 1 < vmBe x) ∧ (k0DK x = 0 → vmBe x = 1) := by
   subst ht1
   have hw : k0c2 x * vmBe x * 1 = oblX0 x 4 := (w_rel F hkJ hc hRA hdec ht0).2.1
@@ -79,7 +78,7 @@ theorem k0asm_be_tlt1_ge (F : S0xFac 9 s0x_S24 x)
 theorem k0asm_be_tlt1 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (hDK : k0DK x ≤ 0)
     (ht1 : t < 1) : 1 < vmBe x := by
   have hge := k0asm_be_tlt1_ge F hkJ hc hRA hdec ht0 (by linarith) hDK
@@ -140,8 +139,7 @@ theorem k0asm_ord_U_alg {A C ga be al m t : ℝ} (hA : 0 < A) (hga : 0 < ga)
 theorem k0asm_ord_U (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (ht1 : 1 < t) (hbe : vmBe x < 1) (hx : vmA x * vmAl x ≤ vmC x * vmGa x) :
     (s + t - 1) * wKap6 x t * vmA x < (t - 1) * vmC x
  := by
@@ -202,8 +200,8 @@ theorem k0asm_k7_id_alg (m t be ga al a4 a5 c2 c6 : ℝ) (hm : 0 < m) (ht : 0 < 
 theorem k0asm_k7_id (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0) :
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+ :
     wKap7 x * (s + t - 1) * oblX0 x 4 = oblX0 x 4 + t * (oblX0 x 5 - oblX0 x 4) := by
   have hm : 0 < s + t - 1 := by linarith
   have hc2 := w_pos_c2 F hkJ hc hRA hdec ht0 hm
@@ -256,8 +254,7 @@ theorem k0asm_k7_nonneg_key (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hkJ : det3 (x 
 theorem k0asm_k7_nonneg (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (h5 : 1 ≤ oblX0 x 5) (ht1 : 1 < t) (hcell : ¬ K0Cell64 F t) : 0 ≤ wKap7 x
  := by
   have hm : 0 < s + t - 1 := by linarith

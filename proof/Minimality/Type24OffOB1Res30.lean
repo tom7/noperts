@@ -33,11 +33,11 @@ theorem resW_dispatch_all30 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H
   · exact Or.inl hr
   · refine Or.inr ⟨s, t, hs, ht, hst, hd, ?_⟩
     rcases hp with p | p | p | p | p | p | p
-    · exact (hF.1.2.2.2.1 (vstar_main F hd hs ht h5 p)).elim
+    · exact (hF.1.2.2.2.1 (vstar_main F hd hs h5 p)).elim
     · exact Or.inl p
     · exact Or.inr (Or.inl p)
     · exact Or.inr (Or.inr (Or.inl p))
-    · exact (hF.1.2.2.2.1 (c1t_main F hd hs ht h4 p)).elim
+    · exact (hF.1.2.2.2.1 (c1t_main F hd ht h4 p)).elim
     · exact Or.inr (Or.inr (Or.inr (Or.inl p)))
     · exact Or.inr (Or.inr (Or.inr (Or.inr p)))
 

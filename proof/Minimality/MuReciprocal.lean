@@ -226,15 +226,15 @@ theorem min_mu_lt_two {g00 g11 g22 u01 u02 u12 : ℝ}
 /-! ### 2. A316 Section 1 (`N₀₂₆`, `N1`–`N4`, and Theorem `MO1`) -/
 
 /-- `w₀ = M₀₀ (1 + μ'') = M₀₀ + (g₂₂ + u₁₂) u₀₁ + (g₁₁ + u₁₂) u₀₂`. -/
-def w0G (g00 g11 g22 u01 u02 u12 : ℝ) : ℝ :=
+def w0G (g11 g22 u01 u02 u12 : ℝ) : ℝ :=
   (g11 * g22 - u12 ^ 2) + (g22 + u12) * u01 + (g11 + u12) * u02
 
 /-- `w₁ = M₁₁ (1 + μ') = M₁₁ + (g₂₂ + u₀₂) u₀₁ + (g₀₀ + u₀₂) u₁₂`. -/
-def w1G (g00 g11 g22 u01 u02 u12 : ℝ) : ℝ :=
+def w1G (g00 g22 u01 u02 u12 : ℝ) : ℝ :=
   (g00 * g22 - u02 ^ 2) + (g22 + u02) * u01 + (g00 + u02) * u12
 
 /-- `w₂ = M₂₂ (1 + μ) = M₂₂ + (g₁₁ + u₀₁) u₀₂ + (g₀₀ + u₀₁) u₁₂`. -/
-def w2G (g00 g11 g22 u01 u02 u12 : ℝ) : ℝ :=
+def w2G (g00 g11 u01 u02 u12 : ℝ) : ℝ :=
   (g00 * g11 - u01 ^ 2) + (g11 + u01) * u02 + (g00 + u01) * u12
 
 /-- **A316 (N1):** `M₂₂ * (o₅ - μ) * (1 + μ) ≤ D₀₁ * det(G) / M₂₂ ↔ 0 ≤ w₀ + w₁ - o₅ * w₂`. -/
@@ -245,9 +245,9 @@ theorem n1_iff_alg {g00 g11 g22 u01 u02 u12 o5 : ℝ}
     let B := g00 + u01
     let D01 := A + B
     let mu := (A * u02 + B * u12) / M22
-    let w0 := w0G g00 g11 g22 u01 u02 u12
-    let w1 := w1G g00 g11 g22 u01 u02 u12
-    let w2 := w2G g00 g11 g22 u01 u02 u12
+    let w0 := w0G g11 g22 u01 u02 u12
+    let w1 := w1G g00 g22 u01 u02 u12
+    let w2 := w2G g00 g11 u01 u02 u12
     M22 * (o5 - mu) * (1 + mu) ≤ D01 * detG3 g00 g11 g22 u01 u02 u12 / M22 ↔
       0 ≤ w0 + w1 - o5 * w2 := by
   intro M22 A B D01 mu w0 w1 w2
@@ -278,9 +278,9 @@ theorem n2_iff_alg {g00 g11 g22 u01 u02 u12 o4 : ℝ}
     let Bp := g00 + u02
     let D02 := Ap + Bp
     let mup := (Ap * u01 + Bp * u12) / M11
-    let w0 := w0G g00 g11 g22 u01 u02 u12
-    let w1 := w1G g00 g11 g22 u01 u02 u12
-    let w2 := w2G g00 g11 g22 u01 u02 u12
+    let w0 := w0G g11 g22 u01 u02 u12
+    let w1 := w1G g00 g22 u01 u02 u12
+    let w2 := w2G g00 g11 u01 u02 u12
     M11 * (o4 - mup) * (1 + mup) ≤ D02 * detG3 g00 g11 g22 u01 u02 u12 / M11 ↔
       0 ≤ w0 + w2 - o4 * w1 := by
   intro M11 Ap Bp D02 mup w0 w1 w2
@@ -309,9 +309,9 @@ theorem n3_vec_eq (g00 g11 g22 u01 u02 u12 o5 : ℝ) :
     let B := g00 + u01
     let D01 := A + B
     let delta := u02 - u12
-    let w0 := w0G g00 g11 g22 u01 u02 u12
-    let w1 := w1G g00 g11 g22 u01 u02 u12
-    let w2 := w2G g00 g11 g22 u01 u02 u12
+    let w0 := w0G g11 g22 u01 u02 u12
+    let w1 := w1G g00 g22 u01 u02 u12
+    let w2 := w2G g00 g11 u01 u02 u12
     (w2 * (-(A * o5 + delta)) = (w0 + w1 - o5 * w2) * A - D01 * w0) ∧
     (w2 * (-(B * o5 - delta)) = (w0 + w1 - o5 * w2) * B - D01 * w1) ∧
     (w2 * (-(A + B)) = (w0 + w1 - o5 * w2) * 0 - D01 * w2) := by
@@ -340,9 +340,9 @@ theorem n4_dot_n3_eq (g00 g11 g22 u01 u02 u12 o4 o5 b : ℝ) :
     let B := g00 + u01
     let D01 := A + B
     let delta := u02 - u12
-    let w0 := w0G g00 g11 g22 u01 u02 u12
-    let w1 := w1G g00 g11 g22 u01 u02 u12
-    let w2 := w2G g00 g11 g22 u01 u02 u12
+    let w0 := w0G g11 g22 u01 u02 u12
+    let w1 := w1G g00 g22 u01 u02 u12
+    let w2 := w2G g00 g11 u01 u02 u12
     let n4V := b * A - (b * o4) * B
     let n4V5norm := b * (-(A * o5 + delta)) - (b * o4) * (-(B * o5 - delta)) + b * (-(A + B))
     w2 * n4V5norm = (w0 + w1 - o5 * w2) * n4V - D01 * b * (w0 + w2 - o4 * w1) := by
@@ -462,14 +462,14 @@ Links `n4_dot_n3_eq` + `mo1_n4_V5_nonpos` directly to `F.N 4` and the `Yf`-coord
 theorem G6_mo1_geom {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {o4 o5 c1 c2 : ℝ} (hb : 0 < Yf x 4 1) (hf : 0 < Yf x 5 2)
     (hD01 : 0 < (Gm x 1 1 + (-Gm x 0 1)) + (Gm x 0 0 + (-Gm x 0 1)))
-    (hw2 : 0 < w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2))
+    (hw2 : 0 < w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2))
     (ho4 : o4 = (Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1)
-    (hc1_eq : c1 = w0G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
-      w1G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
-      o5 * w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2))
-    (hc2_eq : c2 = w0G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
-      w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
-      o4 * w1G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2))
+    (hc1_eq : c1 = w0G (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
+      w1G (Gm x 0 0) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
+      o5 * w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2))
+    (hc2_eq : c2 = w0G (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
+      w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
+      o4 * w1G (Gm x 0 0) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2))
     (hc1 : 0 ≤ c1) (hc2 : 0 ≤ c2)
     (hn4V : ⟪F.N 4, V012 x⟫ < 0) :
     let A := Gm x 1 1 + (-Gm x 0 1)

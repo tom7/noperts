@@ -219,7 +219,7 @@ set_option maxHeartbeats 1200000 in
 /-- **`wallTheta_of`**: proves `WallThetaN` from `CoreRowsN`, root walls (`hMH`, `hA`, `hOS`),
 `WallGN.CP_nonpos`, and `OB6.2.2`. -/
 theorem wallTheta_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
-    (hD : StageGDomain N) (ht : N.t < 1)
+    (hD : StageGDomain N)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
@@ -242,7 +242,7 @@ theorem wallTheta_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.ima
     have := hOS hs1.le hq hJ
     linarith [this]
   have hCP_raw : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 :=
-    WallGN.CP_nonpos N hN hD.hOB LtN H hs1 ht hhk hha hHM hordS
+    WallGN.CP_nonpos N hN hD.hOB LtN H hs1 hhk hha hHM hordS
   have hh_pos : 0 < h := H.hh
   have hk_pos : 0 < k := H.hk
   have hs1_pos : 0 < s - 1 := by linarith only [hs1]
@@ -533,7 +533,7 @@ def WallTheta2N {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
 set_option maxHeartbeats 1200000 in
 /-- **`wallTheta2_of`**: proves `WallTheta2N` with NO `b ≤ a t`, `k < c`, `R > 1`, or `J > 0` guards. -/
 theorem wallTheta2_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
-    (hD : StageGDomain N) (ht : N.t < 1)
+    (hD : StageGDomain N)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
@@ -556,7 +556,7 @@ theorem wallTheta2_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.im
     have := hOS hs1.le hq hJ
     linarith [this]
   have hCP_raw : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 :=
-    WallGN.CP_nonpos N hN hD.hOB LtN H hs1 ht hhk hha hHM hordS
+    WallGN.CP_nonpos N hN hD.hOB LtN H hs1 hhk hha hHM hordS
   obtain ⟨hgn1, hgn2⟩ := hGN hs1 hq hJ
   obtain ⟨hck, hR1, hJ_pos⟩ := theta_guards_of_gn hs1 H.hh H.he H.ht hgn1 hgn2
   have hs1_pos : 0 < s - 1 := by linarith only [hs1]

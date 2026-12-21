@@ -133,7 +133,6 @@ theorem rim1235 (N : NF29 x) {q q2 q3 : ℝ³}
     (f7 : ⟪(s0x_fac29 N.facets).N 7, q⟫ < 0)
     (f8 : ⟪(s0x_fac29 N.facets).N 8, q⟫ < 0)
     (z31 : ⟪x 3, q⟫ < ⟪x 1, q⟫)
-    (z21 : ⟪x 2, q⟫ = ⟪x 1, q⟫)
     (z51 : ⟪x 5, q⟫ = ⟪x 1, q⟫) (z51' : ⟪x 5, q2⟫ < ⟪x 1, q2⟫) :
     LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
@@ -292,7 +291,7 @@ theorem tieHK_gt_lex (N : NF29 x) (hOB : OB6 x)
     have hs1bta : 0 < (s - 1) * b + t * a := by
       have := H.x0F7; rw [hh1] at this; linarith
     refine hn (rim1235 N (q := -v) (q2 := x 3 - x 5) (q3 := x 3 - x 1)
-      ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
+      ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
     · rw [F1 0]; refine mul_pos hD ?_; simp [ffp, hh1, hk1]; linarith
     · rw [F1 1]; refine mul_pos hD ?_; simp [ffp, hh1]; linarith [H.ha]
     · rw [F1 2]; simp [ffp, hh1, hk1]
@@ -307,7 +306,6 @@ theorem tieHK_gt_lex (N : NF29 x) (hOB : OB6 x)
     · rw [F1 7]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith
     · rw [F1 8]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith
     · simp only [inner_neg_right, inner_sub_left] at hZv ⊢; linarith
-    · simp only [inner_neg_right, inner_sub_left] at hx2v ⊢; linarith
     · simp only [inner_neg_right, inner_sub_left] at hj_eq ⊢; linarith
     · have hsub : ⟪x 5 - x 1, x 3 - x 5⟫ < 0 := by
         have : x 3 - x 5 = (x 3 - x 1) - (x 5 - x 1) := by module

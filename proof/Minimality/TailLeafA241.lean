@@ -22,11 +22,11 @@ def F1r (p _q r _a _b _c d _e f : ℝ) : ℝ := d * r - f * p
 /-- `F0 = (e-1) r - f (q-1) + F1`. -/
 def F0r (p q r a b c d e f : ℝ) : ℝ := (e - 1) * r - f * (q - 1) + F1r p q r a b c d e f
 /-- `F6 = d (q+r-1) - p (e+f-1)`. -/
-def F6r (p q r a b c d e f : ℝ) : ℝ := d * (q + r - 1) - p * (e + f - 1)
+def F6r (p q r d e f : ℝ) : ℝ := d * (q + r - 1) - p * (e + f - 1)
 /-- `rho3 = n_E x n_G`. -/
 def r3x (p q r a b c d e f : ℝ) : ℝ :=
-  (a + b + c - 1) * F1r p q r a b c d e f - (a + c - 1) * F6r p q r a b c d e f
-def r3y (p q r a b c d e f : ℝ) : ℝ := b * (F0r p q r a b c d e f - F6r p q r a b c d e f)
+  (a + b + c - 1) * F1r p q r a b c d e f - (a + c - 1) * F6r p q r d e f
+def r3y (p q r a b c d e f : ℝ) : ℝ := b * (F0r p q r a b c d e f - F6r p q r d e f)
 def r3z (p q r a b c d e f : ℝ) : ℝ :=
   (a + c - 1) * F0r p q r a b c d e f - (a + b + c - 1) * F1r p q r a b c d e f
 
@@ -37,10 +37,10 @@ def mu1 (p q r a b c d e f : ℝ) : ℝ :=
   - (q + r - 1) * r3y p q r a b c d e f * (a - p) * F1r p q r a b c d e f
 def mu2 (p q r a b c d e f : ℝ) : ℝ :=
   f * (q - b) * (r3x p q r a b c d e f * (q - b) * (F0r p q r a b c d e f - F1r p q r a b c d e f)
-    + r3y p q r a b c d e f * (a - p) * (F6r p q r a b c d e f - F1r p q r a b c d e f))
+    + r3y p q r a b c d e f * (a - p) * (F6r p q r d e f - F1r p q r a b c d e f))
 def mu3 (p q r a b c d e f : ℝ) : ℝ :=
   f * (p * (q - b) ^ 2 * (F0r p q r a b c d e f - F1r p q r a b c d e f)
-    - (q + r - 1) * (a - p) * ((r - c) * (F6r p q r a b c d e f - F1r p q r a b c d e f)
+    - (q + r - 1) * (a - p) * ((r - c) * (F6r p q r d e f - F1r p q r a b c d e f)
       + (q - b) * F1r p q r a b c d e f))
 def mu4 (p q r a b c d e f : ℝ) : ℝ :=
   (q + r - 1) * r3x p q r a b c d e f * ((r - c) * (e - 1) + f * (q - b))
@@ -108,7 +108,7 @@ theorem core268 (p q r a b c d e f g00 g11 g22 g01 g02 g12 : ℝ)
     (N11_zero _ _ _ _ _ _ _ _ _).le hN22.le hN01 hN02 (N12_zero _ _ _ _ _ _ _ _ _).ge
     (by rw [N00_zero, N11_zero]; linarith) p00 p11 p22 o01 o02 o12
   · intro j; fin_cases j <;> simpa
-  · intro j; fin_cases j <;> simpa [mus, m1, m2, m3, m4]
+  · intro j; fin_cases j <;> simp [mus, m1, m2, m3, m4]
   · simp only [Fin.sum_univ_four, Nd, No, rowk, row, mus]
     ring
 
@@ -134,7 +134,7 @@ lemma dF0_eq (H : Facts Y s t) :
   simp only [Minimality.TailRowsEG.dF, F0r, F1r, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY2]
   ring
 lemma dF6_eq (H : Facts Y s t) :
-    Minimality.TailRowsEG.dF Y 6 = F6r (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 0) (Y 4 1) (Y 4 2)
+    Minimality.TailRowsEG.dF Y 6 = F6r (Y 3 0) (Y 3 1) (Y 3 2)
       (Y 5 0) (Y 5 1) (Y 5 2) := by
   simp only [Minimality.TailRowsEG.dF, F6r, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY2, H.hY6]
   ring
@@ -298,32 +298,32 @@ lemma id_mu4 : f * (q - b) ^ 2 * (F0r p q r a b c d e f - F1r p q r a b c d e f)
   simp only [mu2, mu3, mu4, r3x, r3y, F0r, F1r, F6r]; ring
 
 lemma id_r3 : r3x p q r a b c d e f * (F0r p q r a b c d e f - F1r p q r a b c d e f)
-    - r3y p q r a b c d e f * (F1r p q r a b c d e f - F6r p q r a b c d e f)
-    = r3z p q r a b c d e f * (F1r p q r a b c d e f - F6r p q r a b c d e f)
-      + F6r p q r a b c d e f * r3y p q r a b c d e f := by
+    - r3y p q r a b c d e f * (F1r p q r a b c d e f - F6r p q r d e f)
+    = r3z p q r a b c d e f * (F1r p q r a b c d e f - F6r p q r d e f)
+      + F6r p q r d e f * r3y p q r a b c d e f := by
   simp only [r3x, r3y, r3z, F0r, F1r, F6r]; ring
 
 theorem mu_nonneg_of_mu3 (hf : 0 < f) (hW : 0 < q + r - 1) (hu : 0 < a - p)
     (hw : 0 < r - c) (hv : 0 < q - b) (hvu : a - p < q - b) (he : 1 < e)
     (hF01 : F1r p q r a b c d e f < F0r p q r a b c d e f)
     (hx : 0 < r3x p q r a b c d e f) (hy : 0 < r3y p q r a b c d e f) (hz : 0 < r3z p q r a b c d e f)
-    (hF6 : 0 < F6r p q r a b c d e f) (m3 : 0 ≤ mu3 p q r a b c d e f) :
+    (hF6 : 0 < F6r p q r d e f) (m3 : 0 ≤ mu3 p q r a b c d e f) :
     0 ≤ mu1 p q r a b c d e f ∧ 0 ≤ mu2 p q r a b c d e f ∧ 0 ≤ mu4 p q r a b c d e f := by
   have hd : 0 < F0r p q r a b c d e f - F1r p q r a b c d e f := sub_pos.2 hF01
   have hin : 0 < r3x p q r a b c d e f * (q - b) * (F0r p q r a b c d e f - F1r p q r a b c d e f)
-      + r3y p q r a b c d e f * (a - p) * (F6r p q r a b c d e f - F1r p q r a b c d e f) := by
-    by_cases h : F1r p q r a b c d e f ≤ F6r p q r a b c d e f
+      + r3y p q r a b c d e f * (a - p) * (F6r p q r d e f - F1r p q r a b c d e f) := by
+    by_cases h : F1r p q r a b c d e f ≤ F6r p q r d e f
     · have := mul_nonneg (mul_pos hy hu).le (sub_nonneg.2 h)
       have := mul_pos (mul_pos hx hv) hd
       linarith
-    · have h' : 0 < F1r p q r a b c d e f - F6r p q r a b c d e f := sub_pos.2 (not_le.1 h)
+    · have h' : 0 < F1r p q r a b c d e f - F6r p q r d e f := sub_pos.2 (not_le.1 h)
       have key := id_r3 p q r a b c d e f
       have e1 : r3x p q r a b c d e f * (q - b) * (F0r p q r a b c d e f - F1r p q r a b c d e f)
-          + r3y p q r a b c d e f * (a - p) * (F6r p q r a b c d e f - F1r p q r a b c d e f)
-          = (q - b) * (r3z p q r a b c d e f * (F1r p q r a b c d e f - F6r p q r a b c d e f)
-              + F6r p q r a b c d e f * r3y p q r a b c d e f)
+          + r3y p q r a b c d e f * (a - p) * (F6r p q r d e f - F1r p q r a b c d e f)
+          = (q - b) * (r3z p q r a b c d e f * (F1r p q r a b c d e f - F6r p q r d e f)
+              + F6r p q r d e f * r3y p q r a b c d e f)
             + ((q - b) - (a - p)) * r3y p q r a b c d e f
-              * (F1r p q r a b c d e f - F6r p q r a b c d e f) := by
+              * (F1r p q r a b c d e f - F6r p q r d e f) := by
         linear_combination (q - b) * key
       rw [e1]
       have := mul_pos hv (add_pos (mul_pos hz h') (mul_pos hF6 hy))
@@ -332,7 +332,7 @@ theorem mu_nonneg_of_mu3 (hf : 0 < f) (hW : 0 < q + r - 1) (hu : 0 < a - p)
   have hm2 : 0 ≤ mu2 p q r a b c d e f := by
     have : mu2 p q r a b c d e f = f * (q - b) * (r3x p q r a b c d e f * (q - b)
         * (F0r p q r a b c d e f - F1r p q r a b c d e f) + r3y p q r a b c d e f * (a - p)
-        * (F6r p q r a b c d e f - F1r p q r a b c d e f)) := rfl
+        * (F6r p q r d e f - F1r p q r a b c d e f)) := rfl
     rw [this]; exact (mul_pos (mul_pos hf hv) hin).le
   have hfv : 0 < f * (q - b) ^ 2 := mul_pos hf (pow_pos hv 2)
   refine ⟨?_, hm2, ?_⟩
@@ -420,7 +420,7 @@ theorem tail_ob1_rupert_A241' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fac
   have d6 := dF6_eq H
   have hb := dBk2_eq H
   obtain ⟨q0, q1, q2⟩ := rho3_coords H
-  have hF6' : 0 < F6r (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) := by
+  have hF6' : 0 < F6r (Y 3 0) (Y 3 1) (Y 3 2) (Y 5 0) (Y 5 1) (Y 5 2) := by
     rw [← d6]; exact hF6
   have hF1' : 0 < F1r (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) := by
     rw [← d1]; exact hF1
@@ -439,7 +439,7 @@ theorem tail_ob1_rupert_A241' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fac
     simp only [r3z]; linarith
   have hy : 0 < r3y (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) := by
     have h06 : 0 < F0r (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2)
-        - F6r (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) := by
+        - F6r (Y 3 0) (Y 3 1) (Y 3 2) (Y 5 0) (Y 5 1) (Y 5 2) := by
       rw [← d0, ← d6]
       have := mul_pos (sub_pos.2 ht1) hA2
       linarith

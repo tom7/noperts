@@ -719,7 +719,7 @@ theorem edgeLeaf_L1_of_T {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : Cb
     (h : ∀ o : Fin 4, LexPosL fun l : Fin 2 =>
       pairG (frameGram x 1 0 2 6) (rowsL1_lex x 1 0 2 6 o l)) :
     IsRupert (univ.image x) :=
-  edgeLeaf_L1_of_tail F hC hs ht hx3 (b3_gt_one F hC hg1) hg1 (t_gt_one F hC hs ht hx3 hg1 hg3 hg13) hg3 hg36 h
+  edgeLeaf_L1_of_tail F hC hs hx3 (b3_gt_one F hC hg1) hg1 (t_gt_one F hC hs ht hx3 hg1 hg3 hg13) hg3 hg36 h
 
 /-- **L2 (`04625/46/2-@36-0-`) on the tail region `T` (without `hg4` or `hg7` hypotheses):** -/
 theorem edgeLeaf_L2_of_T {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
@@ -731,6 +731,6 @@ theorem edgeLeaf_L2_of_T {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : Cb
     (h : ∀ o : Fin 4, LexPosL fun l : Fin 2 =>
       pairG (frameGram x 1 0 2 6) (rowsL2_lex x 1 0 2 6 o l)) :
     IsRupert (univ.image x) :=
-  edgeLeaf_L2_of_tail F hC hs ht hx3 (c3_gt_one F hC hg5) hg5 hg6 (s_gt_one F hC hs ht hx3 hg5 hg6 hg56) hg36 h
+  edgeLeaf_L2_of_tail F hC ht hx3 (c3_gt_one F hC hg5) hg5 hg6 (s_gt_one F hC hs ht hx3 hg5 hg6 hg56) hg36 h
 
 end Minimality.T24.TailF2

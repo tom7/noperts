@@ -16,10 +16,10 @@ def qf (a b c p q r y0 y1 y2 : ℝ) : ℝ :=
 def det (a b c p q r : ℝ) : ℝ := a*b*c + 2*p*q*r - a*r^2 - b*q^2 - c*p^2
 
 /-- adj(G) 1 : lam0, lam1, lam2 (row sums of the adjugate) -/
-def lam0 (a b c p q r : ℝ) : ℝ := (b*c - r^2) + (q*r - p*c) + (p*r - q*b)
-def lam1 (a b c p q r : ℝ) : ℝ := (q*r - p*c) + (a*c - q^2) + (p*q - a*r)
-def lam2 (a b c p q r : ℝ) : ℝ := (p*r - q*b) + (p*q - a*r) + (a*b - p^2)
-def SHA (a b c p q r : ℝ) : ℝ := lam0 a b c p q r + lam1 a b c p q r + lam2 a b c p q r
+def lam0 (b c p q r : ℝ) : ℝ := (b*c - r^2) + (q*r - p*c) + (p*r - q*b)
+def lam1 (a c p q r : ℝ) : ℝ := (q*r - p*c) + (a*c - q^2) + (p*q - a*r)
+def lam2 (a b p q r : ℝ) : ℝ := (p*r - q*b) + (p*q - a*r) + (a*b - p^2)
+def SHA (a b c p q r : ℝ) : ℝ := lam0 b c p q r + lam1 a c p q r + lam2 a b p q r
 
 /-- Gram determinant of (e1-e0, e2-e0) = 4 area(026)^2 -/
 def gram2 (a b c p q r : ℝ) : ℝ := (a+b-2*p)*(a+c-2*q) - (a - p - q + r)^2
@@ -40,7 +40,7 @@ variable {a b c p q r : ℝ}
 
 /-- HA-A, nonnegativity of the weights -/
 theorem lam_nonneg (h : OB1 a b c p q r) :
-    0 ≤ lam0 a b c p q r ∧ 0 ≤ lam1 a b c p q r ∧ 0 ≤ lam2 a b c p q r := by
+    0 ≤ lam0 b c p q r ∧ 0 ≤ lam1 a c p q r ∧ 0 ≤ lam2 a b p q r := by
   obtain ⟨ha, hb, hc, hA, hB, hC, hd, hp, hq, hr⟩ := h
   unfold lam0 lam1 lam2
   refine ⟨?_, ?_, ?_⟩ <;> nlinarith [mul_nonneg_of_nonpos_of_nonpos hq hr,
@@ -51,19 +51,19 @@ theorem lam_nonneg (h : OB1 a b c p q r) :
 
 /-- G lam = det * 1 -/
 theorem G_lam :
-    a*lam0 a b c p q r + p*lam1 a b c p q r + q*lam2 a b c p q r = det a b c p q r ∧
-    p*lam0 a b c p q r + b*lam1 a b c p q r + r*lam2 a b c p q r = det a b c p q r ∧
-    q*lam0 a b c p q r + r*lam1 a b c p q r + c*lam2 a b c p q r = det a b c p q r := by
+    a*lam0 b c p q r + p*lam1 a c p q r + q*lam2 a b p q r = det a b c p q r ∧
+    p*lam0 b c p q r + b*lam1 a c p q r + r*lam2 a b p q r = det a b c p q r ∧
+    q*lam0 b c p q r + r*lam1 a c p q r + c*lam2 a b p q r = det a b c p q r := by
   unfold lam0 lam1 lam2 det
   refine ⟨?_, ?_, ?_⟩ <;> ring
 
 /-- lam^T G lam = det * s -/
 theorem qf_lam :
-    qf a b c p q r (lam0 a b c p q r) (lam1 a b c p q r) (lam2 a b c p q r)
+    qf a b c p q r (lam0 b c p q r) (lam1 a c p q r) (lam2 a b p q r)
       = det a b c p q r * SHA a b c p q r := by
   obtain ⟨h0, h1, h2⟩ := G_lam (a:=a) (b:=b) (c:=c) (p:=p) (q:=q) (r:=r)
   unfold qf SHA
-  linear_combination (lam0 a b c p q r) * h0 + (lam1 a b c p q r) * h1 + (lam2 a b c p q r) * h2
+  linear_combination (lam0 b c p q r) * h0 + (lam1 a c p q r) * h1 + (lam2 a b p q r) * h2
 
 /-- s = 4 area(026)^2 -/
 theorem S_eq_gram2 : SHA a b c p q r = gram2 a b c p q r := by
@@ -91,9 +91,9 @@ theorem S_pos (h : OB1 a b c p q r) : 0 < SHA a b c p q r := by
 projection of x1 = 0 onto the plane; and |f|_G^2 = det / s = h1^2. -/
 theorem HA_A (h : OB1 a b c p q r) :
     let s := SHA a b c p q r
-    let f0 := lam0 a b c p q r / s
-    let f1 := lam1 a b c p q r / s
-    let f2 := lam2 a b c p q r / s
+    let f0 := lam0 b c p q r / s
+    let f1 := lam1 a c p q r / s
+    let f2 := lam2 a b p q r / s
     (0 ≤ f0 ∧ 0 ≤ f1 ∧ 0 ≤ f2) ∧ f0 + f1 + f2 = 1 ∧
     (a*f0 + p*f1 + q*f2 = det a b c p q r / s ∧ p*f0 + b*f1 + r*f2 = det a b c p q r / s ∧
       q*f0 + r*f1 + c*f2 = det a b c p q r / s) ∧

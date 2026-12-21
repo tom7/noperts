@@ -61,9 +61,9 @@ def J0AsmRestIII (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
 
 -- from h_j0asm_III_1.lean
 theorem j0asm_III_s1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hs1 : s = 1) (ht1 : t = 1)
-    (hal : s + t - 1 ≤ vmAl x * t) (hbg : 1 < vmBe x + vmGa x) :
+    (hal : s + t - 1 ≤ vmAl x * t) :
     Gen.LexAny F ∨ (vmAl x * vmA x ≤ vmC x * (vmBe x + vmGa x - 1) ∧
       ¬ (vmC x / vmB x * (s + t - 1) * vmGa x <
           vmC x * (vmBe x + vmGa x - 1) / (vmAl x * vmA x) * (t - 1) * vmGa x - a131nC6 x s t ∧
@@ -79,19 +79,19 @@ theorem j0asm_III_s1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     rw [j0asm_nC2_id s t, hs1, ht1]
     linarith
   by_cases hx7 : vmC x * (vmBe x + vmGa x - 1) < vmAl x * vmA x
-  · exact Or.inl (a131_LAC F hRA hd hs ht0 hst h4 h5 hs1.ge hx7
-      (j0asm_band F hRA hd hs ht0 hst) (fun h1 _ => by linarith))
+  · exact Or.inl (a131_LAC F hRA hd ht0 hst h4 h5 hs1.ge hx7
+      (j0asm_band F hRA hd ht0))
   push Not at hx7
   by_cases hfb : (vmC x / vmB x * (s + t - 1) * vmGa x <
           vmC x * (vmBe x + vmGa x - 1) / (vmAl x * vmA x) * (t - 1) * vmGa x - a131nC6 x s t ∧
        oblX0 x 4 < vmC x / vmB x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) +
           vmC x * (vmBe x + vmGa x - 1) / (vmAl x * vmA x) * (oblX0 x 4 - 1))
-  · exact Or.inl (a132_VN7A F hRA hd hs ht0 hst h4 h5 hs1.ge hbg hal0 hn2 hx7 hfb.1 hfb.2)
+  · exact Or.inl (a132_VN7A F hRA hd ht0 hst h4 hs1.ge hal0 hn2 hx7 hfb.1 hfb.2)
   · exact Or.inr ⟨hx7, hfb⟩
 
 
 theorem j0asm_III (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (hD : vmAl x < (s + t - 1) * vmBe x) (ht1 : t ≤ 1) :
     Gen.LexAny F ∨ J0AsmRestIII x s t
@@ -102,11 +102,11 @@ theorem j0asm_III (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hbe : 0 < vmBe x := j0la_beta_pos F hc hR hd
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
   by_cases hr : vmAl x * t < s + t - 1 ∨ 1 < s
-  · exact Or.inl (a132_EAm F hRA hd hs ht0 hst h4 h5 ht1 hr)
+  · exact Or.inl (a132_EAm F hRA hd ht0 hst h4 h5 ht1 hr)
   push Not at hr
   obtain ⟨hal, hs1⟩ := hr
   by_cases hr2 : t < 1 ∧ 1 ≤ s
-  · exact Or.inl (a131_EA F hRA hd hs ht0 hst h4 h5 (Or.inl ⟨hr2.1, Or.inl hr2.2⟩))
+  · exact Or.inl (a131_EA F hRA hd ht0 hst h4 (Or.inl ⟨hr2.1, Or.inl hr2.2⟩))
   have htb : 1 < t * vmBe x := j0asm3_tbe ht0 hst hD hal
   have hbe1 : 1 < vmBe x := by
     by_contra hb
@@ -127,7 +127,7 @@ theorem j0asm_III (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     · rcases ht1.lt_or_eq with htl | hte
       · have h6 : a131nC6 x s t ≤ 0 := (j0asm3_n6 hst ht1 hD htb).le
         have hm : s + t - 1 < t * (vmAl x + vmGa x) := by nlinarith [mul_pos ht0 hga]
-        exact Or.inl (a131_W_tlt1 F hRA hd hs ht0 hst h4 h5 hs1lt htl hbg h6 hW.1 hW.2.1 hW.2.2 hm)
+        exact Or.inl (a131_W_tlt1 F hRA hd ht0 hst h4 hs1lt htl h6 hW.1 hW.2.1 hW.2.2 hm)
       · have hm : 0 ≤ a131nC6 x s t ∨ (s + t - 1) < vmAl x + vmGa x :=
           Or.inr (by rw [hte] at hal ⊢; linarith)
         exact Or.inl (a132_W_t1 F hRA hd ht0 hst h4 hs1lt hte hW.1 hW.2.1 hW.2.2 hm)
@@ -143,7 +143,7 @@ theorem j0asm_III (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       fun _ => hL7⟩
   have hs1eq : s = 1 := le_antisymm hs1 (not_lt.1 hs1lt)
   have ht1eq : t = 1 := le_antisymm ht1 (not_lt.1 (fun h => hr2 ⟨h, hs1eq.ge⟩))
-  rcases j0asm_III_s1 F hRA hd hs ht0 hst h4 h5 hs1eq ht1eq hal hbg with h | ⟨hx7', hnf⟩
+  rcases j0asm_III_s1 F hRA hd ht0 hst h4 h5 hs1eq ht1eq hal with h | ⟨hx7', hnf⟩
   · exact Or.inl h
   · exact Or.inr ⟨hs1, hal, Or.inr ht1eq, hL34, fun _ => ⟨hx7', hnf⟩,
       fun h => absurd hs1eq (ne_of_lt h), fun h => absurd hs1eq (ne_of_lt h)⟩

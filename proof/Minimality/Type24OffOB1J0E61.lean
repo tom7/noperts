@@ -30,8 +30,7 @@ theorem e61_lt (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) (h : ⟪x v, x 6 - x 1⟫ 
     LexLt3 (lexZ F e61L (![0, 0, 0] : Fin 3 → ℝ³) v) (lexZ F e61L (![0, 0, 0] : Fin 3 → ℝ³) w) :=
   Or.inl (sub_pos.2 h)
 
-theorem a135_E61 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+theorem a135_E61 (F : S0xFac 9 s0x_S24 x)
     (hfac : ⟪F.N 2, x 6 - x 1⟫ < 0 ∧ ⟪F.N 3, x 6 - x 1⟫ < 0 ∧ ⟪F.N 6, x 6 - x 1⟫ < 0)
     (hrim : ⟪x 3, x 6 - x 1⟫ < ⟪x 4, x 6 - x 1⟫ ∧ ⟪x 0, x 6 - x 1⟫ < ⟪x 4, x 6 - x 1⟫ ∧
       ⟪x 2, x 6 - x 1⟫ < ⟪x 3, x 6 - x 1⟫ ∧

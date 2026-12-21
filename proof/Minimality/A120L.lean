@@ -9,7 +9,7 @@ set_option autoImplicit false
 namespace Minimality.A120L
 
 /-- A120 (11): the expansion identity of `q(r-δ) - P(r-qF)(1+uz)` -/
-theorem expand_11 {p q r δ c0 F u z n : ℝ} (hδ : δ = n * u) (hα : F * (1 - u * (1 - z)) = u) :
+theorem expand_11 {q r δ c0 F u z n : ℝ} (hδ : δ = n * u) (hα : F * (1 - u * (1 - z)) = u) :
     q * (r - δ) - (q - (1 - c0) * ((1 - r) + δ)) * (r - q * F) * (1 + u * z) =
       (1 - c0) * (1 - r) * (r - δ) + u * ((q - (1 - c0) * ((1 - r) + δ)) * (q * (1 + F) - r * z)
         + n * ((1 - q) - c0)) := by
@@ -229,7 +229,7 @@ set_option maxHeartbeats 2000000 in
 theorem ineq10 {p q r δ c0 F u z n : ℝ}
     (hn : n = p + q + r - 1) (hp0 : 0 < p) (hpK : p < q + r - 1) (hq1 : q ≤ 1) (hr1 : r < 1)
     (hz0 : 0 < z) (hz1 : z < 1) (hF : 0 < F) (hu0 : 0 < u) (hδ : δ = n * u)
-    (hα : F * (1 - u * (1 - z)) = u) (hn1 : 1 < n) (hc0 : 0 < c0) (hc1 : c0 < 1)
+    (hα : F * (1 - u * (1 - z)) = u) (hn1 : 1 < n) (hc1 : c0 < 1)
     (h5 : (p + δ) * (n * c0 + (1 - q)) < p ^ 2)
     (hqw : q * (F * z) ≤ 1 - q)
     (h13 : δ * (1 - z) < p * z → q * c0 * z ≤ (1 - z) * ((1 - q) + q * (F * z)))
@@ -246,7 +246,7 @@ theorem ineq10 {p q r δ c0 F u z n : ℝ}
                              positivity
       exact brace_neg hn hp0 hpK hq1 hr1 hz0 hz1 hF hu0 hδ hn1 h5
         (by nlinarith) h13 hQ hh
-  have hid := expand_11 (p := p) (q := q) (r := r) (c0 := c0) (F := F) (u := u) (z := z) hδ hα
+  have hid := expand_11 (q := q) (r := r) (c0 := c0) (F := F) (u := u) (z := z) hδ hα
   have h1 : 0 ≤ (1 - c0) * (1 - r) * (r - δ) :=
     mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)
   nlinarith [mul_pos hu0 hbr]

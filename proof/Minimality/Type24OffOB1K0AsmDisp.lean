@@ -50,11 +50,11 @@ theorem k0asm_chord64_lt (F : S0xFac 9 s0x_S24 x)
     (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (h4 : 1 ≤ oblX0 x 4)
     (hΔ : 0 ≤ Delta24 x) (ht1 : t < 1) : Gen.LexAny F ∨ K0AsmRest x s t := by
   by_cases hs1 : 1 < s
-  · exact Or.inl (k0asm_R1 F hkJ hc hRA hdec hs ht0 hst hDK hB3 h4 ht1 hs1)
+  · exact Or.inl (k0asm_R1 F hkJ hc hRA hdec hs ht0 hDK hB3 h4 ht1 hs1)
   have hs1' : s ≤ 1 := not_lt.mp hs1
   by_cases hG1 : oblX2 x 3 ≤ 1 ∧ vmC x * wKap7 x ≤ vmA x
   · exact Or.inr (Or.inl ⟨ht1, hs1', hG1.1, hG1.2⟩)
-  · exact Or.inl (k0asm_R2 F hkJ hc hRA hdec hs ht0 hst hDK hB3 h4 hΔ ht1 hs1' hG1)
+  · exact Or.inl (k0asm_R2 F hkJ hc hRA hdec hs ht0 hst hDK hB3 h4 hΔ ht1 hG1)
 
 theorem k0asm_chord64_eq (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
@@ -81,7 +81,7 @@ theorem k0asm_chord64_gt (F : S0xFac 9 s0x_S24 x)
   by_cases hs1 : s ≤ 1
   · exact Or.inr (Or.inr (Or.inl ⟨ht1, hs1⟩))
   have hs1' : 1 < s := not_le.mp hs1
-  have hk : 0 ≤ wKap7 x := k0asm_k7_nonneg F hkJ hc hRA hdec hs ht0 hst hDK h5 ht1 hcell
+  have hk : 0 ≤ wKap7 x := k0asm_k7_nonneg F hkJ hc hRA hdec hs ht0 h5 ht1 hcell
   by_cases hk0 : wKap7 x = 0
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨ht1, hs1', hk0⟩))))
   have hk7 : 0 < wKap7 x := lt_of_le_of_ne hk (Ne.symm hk0)

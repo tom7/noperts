@@ -80,16 +80,16 @@ private theorem hx3_pi24 {x : Fin 7 → ℝ³} {s t : ℝ}
 
 /-- `H_5(x6) ≤ 1` indicator `c1 = w0 + w1 - o5 * w2` in `G6_mo1_geom`. -/
 @[expose] public noncomputable def c1_025 (x : Fin 7 → ℝ³) : ℝ :=
-  w0G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
-  w1G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
-  o5_of x * w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2)
+  w0G (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
+  w1G (Gm x 0 0) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
+  o5_of x * w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2)
 
 /-- `H_4(x2) ≤ 1` indicator `c2 = w0 + w2 - o4 * w1` in `G6_mo1_geom`. -/
 @[expose] public noncomputable def c2_025 (x : Fin 7 → ℝ³) : ℝ :=
-  w0G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
-  w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
+  w0G (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) +
+  w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
   ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) *
-    w1G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2)
+    w1G (Gm x 0 0) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2)
 
 /-- Triangle `0-2-6` closer at `V025 x`: if `016, 126` are strictly UP and `046, 236` are strictly
 DOWN at `V025 x` with `¬ LC025Tie x F`, `CoreRestDomain` yields `False`. -/
@@ -149,7 +149,7 @@ public theorem g6_mo1_V025 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have hb := yf_p41 F hC
   have hf := yf_p52 F hC
   have hD01 : 0 < (Gm x 1 1 + (-Gm x 0 1)) + (Gm x 0 0 + (-Gm x 0 1)) := by linarith
-  have hw2 : 0 < w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) := by
+  have hw2 : 0 < w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) := by
     dsimp only [w2G]
     have hM : 0 < Gm x 0 0 * Gm x 1 1 - (-Gm x 0 1) ^ 2 := by linarith
     have hu02 : 0 ≤ -Gm x 0 2 := by simpa [Gm, frameGram] using neg_nonneg.mpr hO.2.1
@@ -571,11 +571,11 @@ private theorem yf_p30' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     linarith
 
 private theorem hid_c1_alg (g00 g11 g22 u01 u02 u12 d e f : ℝ) :
-    (g00 * g11 - u01 ^ 2) * (f * (w0G g00 g11 g22 u01 u02 u12 + w1G g00 g11 g22 u01 u02 u12) -
-      (d + e - 1) * w2G g00 g11 g22 u01 u02 u12) =
+    (g00 * g11 - u01 ^ 2) * (f * (w0G g11 g22 u01 u02 u12 + w1G g00 g22 u01 u02 u12) -
+      (d + e - 1) * w2G g00 g11 u01 u02 u12) =
     f * ((g11 + u01) + (g00 + u01)) * detG3 g00 g11 g22 u01 u02 u12 -
     ((g00 * g11 - u01 ^ 2) * (d + e - 1) - f * ((g11 + u01) * u02 + (g00 + u01) * u12)) *
-      w2G g00 g11 g22 u01 u02 u12 := by
+      w2G g00 g11 u01 u02 u12 := by
   dsimp only [w0G, w1G, w2G, detG3]; ring
 
 /-- **`[A325 G13_DUAL]`:** On `OB1 x` and `CbarIn x`, `S5_num x ≤ 0` (`mu ≥ o5`) unconditionally
@@ -681,7 +681,7 @@ public theorem g13_dual {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       rw [Matrix.det_fin_three, hs10, hs20, hs21]; dsimp only [detG3]; ring
     rw [hdet_eq]; exact hdet_pos
   have hD01 : 0 < (Gm x 1 1 + (-Gm x 0 1)) + (Gm x 0 0 + (-Gm x 0 1)) := by linarith
-  have hw2 : 0 < w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) := by
+  have hw2 : 0 < w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) := by
     dsimp only [w2G]
     have hM : 0 < Gm x 0 0 * Gm x 1 1 - (-Gm x 0 1) ^ 2 := by linarith
     have hA' : 0 < Gm x 1 1 + (-Gm x 0 1) := by linarith
@@ -692,7 +692,7 @@ public theorem g13_dual {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have hid_c1 : (Gm x 0 0 * Gm x 1 1 - (-Gm x 0 1) ^ 2) * (Yf x 5 2 * c1_025 x) =
       Yf x 5 2 * ((Gm x 1 1 + (-Gm x 0 1)) + (Gm x 0 0 + (-Gm x 0 1))) *
         detG3 (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) -
-      S5_num x * w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) := by
+      S5_num x * w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) := by
     dsimp only [c1_025, S5_num]
     rw [mul_sub (Yf x 5 2), ← mul_assoc (Yf x 5 2), ho5_mul]
     exact hid_c1_alg (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2)
@@ -701,7 +701,7 @@ public theorem g13_dual {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     have h1 : 0 < Yf x 5 2 * ((Gm x 1 1 + (-Gm x 0 1)) + (Gm x 0 0 + (-Gm x 0 1))) *
         detG3 (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) :=
       mul_pos (mul_pos hf hD01) hdet
-    have h2 : S5_num x * w2G (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) ≤ 0 :=
+    have h2 : S5_num x * w2G (Gm x 0 0) (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg hs5 hw2.le
     have hM : 0 < Gm x 0 0 * Gm x 1 1 - (-Gm x 0 1) ^ 2 := by linarith
     have hprod : 0 < (Gm x 0 0 * Gm x 1 1 - (-Gm x 0 1) ^ 2) * (Yf x 5 2 * c1_025 x) := by linarith

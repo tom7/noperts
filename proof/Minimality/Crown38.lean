@@ -653,7 +653,7 @@ theorem final_closer_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F
 theorem T_all_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
     (ha1 : Yf x 4 0 < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫)
-    (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0) (hn : ⟪x 5 - x 0, x 4 - x 6⟫ ≤ 0)
+    (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0)
     (hF34 : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫) :
     ⟪x 0 - x 1, Tv x⟫ < 0 ∧ ⟪x 2 - x 1, Tv x⟫ < 0 ∧ 0 < ⟪x 6 - x 1, Tv x⟫ ∧ ⟪x 5 - x 0, Tv x⟫ = 0 ∧
       0 < ⟪x 4 - x 0, Tv x⟫ ∧ ⟪F.N 0, Tv x⟫ < 0 := by
@@ -728,7 +728,7 @@ theorem T_all_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (
   have key := core (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) (x 4 - x 0) (x 5 - x 0) (x 4 - x 6) (Tv x)
     (b4 := ⟪x 4 - x 0, x 5 - x 0⟫) (b5 := ⟪x 5 - x 0, x 5 - x 0⟫) (w := omega3 x) (r := Yf x 3 2)
     (p := Yf x 3 0) (q := Yf x 3 1) (s := s) (t := t)
-    vM vN vD rfl rfl rfl ha ha1 hb0 hc hd he hf hec hb7 hw hs hs1 ht ht1 hst hrf hr3 hb4 hb5 hb hh hn hF34' hT0
+    vM vN vD rfl rfl rfl ha ha1 hb0 hc hd he hf hec hb7 hw hs hs1 ht ht1 hst hrf hr3 hb4 hb5 hb hh hF34' hT0
     hO.1 hO.2.1 hO.2.2 hg hY hmir (by rw [← vR]; exact hH) hwp hq (by linarith)
   obtain ⟨k1, k2, k3, k4, k5⟩ := key
   refine ⟨k1, k2, k3, k4, k5, ?_⟩
@@ -752,19 +752,19 @@ theorem T_all_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (
 theorem T_signs_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
     (ha1 : Yf x 4 0 < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫)
-    (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0) (hn : ⟪x 5 - x 0, x 4 - x 6⟫ ≤ 0)
+    (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0)
     (hF34 : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫) :
     ⟪x 0 - x 1, Tv x⟫ < 0 ∧ ⟪x 2 - x 1, Tv x⟫ < 0 ∧ 0 < ⟪x 6 - x 1, Tv x⟫ ∧ ⟪x 5 - x 0, Tv x⟫ = 0 ∧
       0 < ⟪x 4 - x 0, Tv x⟫ := by
-  obtain ⟨a, b, c, d, e, -⟩ := T_all_c hF hd hs1 ha1 hb4 ht1 hb53 hh hn hF34
+  obtain ⟨a, b, c, d, e, -⟩ := T_all_c hF hd hs1 ha1 hb4 ht1 hb53 hh hF34
   exact ⟨a, b, c, d, e⟩
 
 theorem T_n0_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
     (ha1 : Yf x 4 0 < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫)
-    (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0) (hn : ⟪x 5 - x 0, x 4 - x 6⟫ ≤ 0)
+    (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0)
     (hF34 : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫) : ⟪F.N 0, Tv x⟫ < 0 :=
-  (T_all_c hF hd hs1 ha1 hb4 ht1 hb53 hh hn hF34).2.2.2.2.2
+  (T_all_c hF hd hs1 ha1 hb4 ht1 hb53 hh hF34).2.2.2.2.2
 
 /-- `M . Wn <= 0` -/
 theorem mWn_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) : ⟪x 4 - x 0, Wn x⟫ ≤ 0 :=
@@ -923,8 +923,8 @@ theorem d1res_open38_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F
     rw [e, inner_sub_right, real_inner_comm (x 4 - x 0) (x 5 - x 0), real_inner_comm (x 6 - x 0) (x 5 - x 0)]
     linarith
   have ha1 := a_lt_one_c hF hs1 hb4 ht1 hh hn hF34
-  obtain ⟨hA, hB, hC, -, -⟩ := T_signs_c hF hd hs1 ha1 hb4 ht1 hb53 hh hn hF34
-  have hN0 := T_n0_c hF hd hs1 ha1 hb4 ht1 hb53 hh hn hF34
+  obtain ⟨hA, hB, hC, -, -⟩ := T_signs_c hF hd hs1 ha1 hb4 ht1 hb53 hh hF34
+  have hN0 := T_n0_c hF hd hs1 ha1 hb4 ht1 hb53 hh hF34
   have eT : Tstar x = A35T.Tv x := rfl
   rw [← eT] at hA hB hC hN0
   exact cf_hnl hF (final_closer_c hF hs hb4 hb53 hA hB hC hN0)

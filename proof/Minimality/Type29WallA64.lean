@@ -72,9 +72,9 @@ theorem a64_gap {y K1 d0 : ℝ}
 
 /-- **`a64_basic`** (`A193` §1a `(6)–(9)`): basic Gram estimates in the `(s - 1)`-rescaled frame. -/
 theorem a64_basic {a b h c e k s t nu v w x_ N D L : ℝ}
-    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (he : 0 < e) (hh : 0 < h) (hk : 0 < k)
-    (hs1 : 1 < s) (ht_pos : 0 < t) (ht1 : t < 1)
-    (hh1 : h ≤ 1) (hhk : h < k) (hba : b < a)
+    (ha : 0 < a) (hb : 0 < b) (he : 0 < e) (hh : 0 < h) (hk : 0 < k)
+    (hs1 : 1 < s) (ht1 : t < 1)
+    (hba : b < a)
     (hδ_nn : 0 ≤ 1 - b - (a - h) / (s - 1) * (e / ((1 + c - k) / (s - 1))))
     (hJ_pos : 0 < t - e / ((1 + c - k) / (s - 1)))
     (hR1 : 1 < (a - h) / (s - 1) / h)
@@ -92,7 +92,7 @@ theorem a64_basic {a b h c e k s t nu v w x_ N D L : ℝ}
     (hN_pos : 0 < N) :
     let ε := 1 / (s - 1); let g := 1 + c - k; let u := g * ε
     let C := (c - k) * ε; let r := (a - h) * ε; let R := r / h
-    let E := e / u; let δ := 1 - b - r * E; let J := t - E
+    let E := e / u; let δ := 1 - b - r * E
     let z := 1 - δ - r * x_ + h * w
     let Rstar := R + ε * (R - 1)
     0 < x_ ∧ x_ ≤ w ∧ w ≤ 1 / a ∧ v ≤ b / a ∧ 0 < z ∧ z ≤ 1 ∧
@@ -262,8 +262,8 @@ theorem a64_basic {a b h c e k s t nu v w x_ N D L : ℝ}
 /-- **`a64_scale`** (`A193` §1b `(10)–(11)`): `E01` + `64 ≤ a` forces `s > 31.7`,
     `ε < 0.033`, `r ≤ h + 1.05 ≤ 2.05`, `δ < 0.068`, `z - v > 0.883`. -/
 theorem a64_scale {a b h c e k s t nu v w x_ : ℝ}
-    (ha64 : 64 ≤ a) (hb : 0 < b) (hc : 0 < c) (he : 0 < e) (hh : 0 < h) (hh1 : h ≤ 1)
-    (hs1 : 1 < s) (hck : k < c) (hδ_nn : 0 ≤ 1 - b - (a - h) / (s - 1) * (e / ((1 + c - k) / (s - 1))))
+    (ha64 : 64 ≤ a) (hh : 0 < h) (hh1 : h ≤ 1)
+    (hs1 : 1 < s) (hδ_nn : 0 ≤ 1 - b - (a - h) / (s - 1) * (e / ((1 + c - k) / (s - 1))))
     (hE_pos : 0 < e / ((1 + c - k) / (s - 1)))
     (hw_def : w = v - nu) (hx_def : x_ = (s - 1) * nu + e / ((1 + c - k) / (s - 1)))
     (hUY_raw : s * nu + t ≤ v)
@@ -373,7 +373,7 @@ theorem a64_scale {a b h c e k s t nu v w x_ : ℝ}
 /-- **`a64_wall18_lt`** (`A193` §1c `(12)`): on `k < 1`, Wall18 forces
     `1 - k ≤ 0.041 * (1 - h) * (3.14 + h)` and hence `0.87 < k`. -/
 theorem a64_wall18_lt {a b h c e k s w N D z v : ℝ}
-    (ha64 : 64 ≤ a) (hb : 0 < b) (hc : 0 < c) (he : 0 < e) (hh : 0 < h) (hh1 : h ≤ 1)
+    (ha64 : 64 ≤ a) (he : 0 < e) (hh : 0 < h) (hh1 : h ≤ 1)
     (hk : 0 < k) (hk1 : k < 1) (hhk : h < k) (hca : c < a) (hck : k < c)
     (hs1 : 1 < s) (hw_pos : 0 < w) (hw_ub : w ≤ 1 / a)
     (hN_le_w : N ≤ w) (hD_Ckw : D ≤ ((c - k) * (1 / (s - 1)) / k + 1) * w)
@@ -503,7 +503,7 @@ theorem a64_wall18_lt {a b h c e k s w N D z v : ℝ}
 
 /-- **`a64_ratio_lt`** (`A193` §1d `(14)`): on `k < 1` at `64 ≤ a`, `k R < C + 1.085` and `R < 2.9`. -/
 theorem a64_ratio_lt {h r C k ε v : ℝ}
-    (hh : 0 < h) (hh1 : h ≤ 1) (hk : 0 < k) (hk1 : k < 1) (hhk : h < k)
+    (hh : 0 < h) (hk : 0 < k)
     (hCr : C < r) (hε_pos : 0 < ε) (hε_lt : ε < (33 : ℝ) / 1000)
     (hv_64 : v ≤ (1 : ℝ) / 64) (hr_hh : r ≤ h + (105 : ℝ) / 100)
     (hW18 : 1 - k ≤ (41 : ℝ) / 1000 * (1 - h) * ((314 : ℝ) / 100 + h))
@@ -537,10 +537,10 @@ theorem a64_ratio_lt {h r C k ε v : ℝ}
 /-- **`a64_ratio_ge`** (`A193` §1e `(15)`): on `k ≥ 1` at `64 ≤ a`, using the far letter wall
     and `WallAKN`, `R < 1 + r(1 + ε)/k < 2.9`, `k < 1.016`, and `C < u < 2.17`. -/
 theorem a64_ratio_ge {a h r u C k ε E δ : ℝ}
-    (ha64 : 64 ≤ a) (hh : 0 < h) (hh1 : h ≤ 1) (hk1 : 1 ≤ k)
+    (ha64 : 64 ≤ a) (hh : 0 < h) (hk1 : 1 ≤ k)
     (hε_pos : 0 < ε) (hε_lt : ε < (33 : ℝ) / 1000)
     (hE_pos : 0 < E) (hE_lt1 : E < 1) (hδ_nn : 0 ≤ δ)
-    (hR1 : 1 < r / h) (hu_pos : 0 < u)
+    (hR1 : 1 < r / h)
     (hr_hh : r ≤ h + (105 : ℝ) / 100) (hr_le : r ≤ (205 : ℝ) / 100)
     (hC_eq : C = u - ε) (hkR_gt_u : u < k * (r / h)) (hkR_lt_u1 : k * (r / h) < u + 1)
     (hAK : a * (k - 1) < k * (1 - h))
@@ -751,8 +751,8 @@ set_option maxHeartbeats 600000 in
 private theorem a64_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
     {a b h c e k s t nu v w x_ Nn Dn Ln pn qn : ℝ}
     (hLt : Lt N a b h c e k s t)
-    (hh_pos : 0 < h) (hh1 : h ≤ 1) (hk_pos : 0 < k) (he_pos : 0 < e) (hs1 : 1 < s) (ht1 : t < 1)
-    (hhk : h < k) (hck : k < c)
+    (hh_pos : 0 < h) (hh1 : h ≤ 1) (hk_pos : 0 < k) (he_pos : 0 < e) (hs1 : 1 < s)
+    (hck : k < c)
     (hYY_pos : 0 < ⟪x 5 - x 1, x 5 - x 1⟫)
     (hX_eq : nu = ⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫)
     (hZ_eq : v = ⟪x 3 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫)
@@ -1289,7 +1289,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
     have := hMH hs.le (by linarith) hhk; linarith [mul_comm b k]
   have hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h) := by
     have := hOS hs.le hq hJ; linarith
-  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs ht hhk hha hHM hordS
+  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs hhk hha hHM hordS
   have hgn := hGN hs hq hJ
   have hck : k < c := by
     have : 0 < (s - 1) * e := mul_pos (by linarith) H.he
@@ -1643,7 +1643,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
   obtain ⟨hx_pos, hx_le_w, hw_ub, hv_ub, hz_pos, hz_le1,
           hN_le_w, hN_le_D, hD_lb_ex, hD_le_RN, hδ_ub, hRD_le_L, hL_le_Rstar,
           hkD_ub, hD_Ckw⟩ :=
-    a64_basic H.ha H.hb H.hc H.he H.hh H.hk hs H.ht ht h1 hhk hba hδ_nn' hJ_pos' hR1' hck
+    a64_basic H.ha H.hb H.he H.hh H.hk hs ht hba hδ_nn' hJ_pos' hR1' hck
       rfl (by rw [hx_eq_alt]; congr 2; dsimp only [E, u, ε]; ring)
       hYT_sc hUY_sc hv_le hOB_sc hCP_sc hEP_sc hZV_sc hAX_neg_sc hAX_pos_sc hNn_pos
   have hw_pos : 0 < w := lt_of_lt_of_le hx_pos hx_le_w
@@ -1660,7 +1660,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
     have h2' : (a - h) / (s - 1) = r := by dsimp only [r, ε]; ring
     rw [h1', h2']; exact hz_le1
   obtain ⟨hr_h, hs_gt, hε_lt, hr_hh, hr_le, hδ_lt, hzv_gt, hv_64, hw_64⟩ :=
-    a64_scale ha64 H.hb H.hc H.he H.hh h1 hs hck hδ_nn' hE_pos'
+    a64_scale ha64 H.hh h1 hs hδ_nn' hE_pos'
       rfl (by rw [hx_eq_alt]; congr 2; dsimp only [E, u, ε]; ring)
       hUY_raw_sc hE01 hw_ub hv_ub hw_pos hδ_ub' hx_le_w hz_le1' hR1'
   -- Derived bound D ≥ 0.95 w from (7) and (11)
@@ -1720,7 +1720,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
         linarith only [hW18', mul_pos (mul_pos hε_pos (sub_pos.2 hc)) hYY_pos]
       have hx_zv : 0 ≤ x_ * (1 - δ - r * x_ + h * w - v) := mul_nonneg hx_pos.le (by linarith only [hzv_gt])
       linarith only [hle, hx_zv]
-    obtain ⟨hW18_bd, hk_gt⟩ := a64_wall18_lt ha64 H.hb H.hc H.he H.hh h1 H.hk hk1 hhk hca hck
+    obtain ⟨hW18_bd, hk_gt⟩ := a64_wall18_lt ha64 H.he H.hh h1 H.hk hk1 hhk hca hck
       hs hw_pos hw_ub hN_le_w hD_Ckw hε_lt hr_hh hδ_lt hzv_gt hden_pos hW18_sc
     have hOA_bd : (k * R - C) * ((1 - v) / (1 + ε)) ≤ 1 + ε := by
       have eOA : x 0 - x 2 = (h - k) • H_v + ((C - r) / u) • B_old + ((1 - δ - r * x_ + h * w) - (k * w - C * x_ - ε * E)) • Y_v := by
@@ -1783,7 +1783,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
       have heq : (k * R - C) * ((1 - v) * w / (1 + ε)) = (k * R - C) * ((1 - v) / (1 + ε)) * w := by ring
       have : (k * R - C) * ((1 - v) / (1 + ε)) * w ≤ (1 + ε) * w := by linarith only [hD_mul, hstep, heq]
       exact le_of_mul_le_mul_right this hw_pos
-    obtain ⟨hkR_lt, hR_lt⟩ := a64_ratio_lt H.hh h1 H.hk hk1 hhk hCr hε_pos hε_lt hv_64 hr_hh hW18_bd hOA_bd
+    obtain ⟨hkR_lt, hR_lt⟩ := a64_ratio_lt H.hh H.hk hCr hε_pos hε_lt hv_64 hr_hh hW18_bd hOA_bd
     have hC_lt : C < (217 : ℝ) / 100 := by linarith only [hCr, hr_le]
     have hkR_lt_u1 : 1 ≤ k → k * R < u + 1 := fun h => absurd h (not_le_of_gt hk1)
     have hfar_lt_sc : u ^ 2 * Nn ≤ (2 * k - 1) * u * Dn + k * (1 - k) * Ln + w ^ 2 / 4 := by
@@ -1821,7 +1821,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
       linarith only [hle, hsq]
     have hexc := a64_excursion_lt hk_gt hk1 hε_pos (by dsimp only [C, u, g]; ring)
       hR1 hR_lt rfl hkR_lt hε_lt hL_le_Rstar hw_64 hw_pos hD_lb hNn_pos rfl hfar_lt_sc
-    exact a64_needle_close N hN LtN H.hh h1 H.hk H.he hs ht hhk hck hYY_pos
+    exact a64_needle_close N hN LtN H.hh h1 H.hk H.he hs hck hYY_pos
       rfl rfl rfl (by rw [hx_eq_alt])
       rfl rfl rfl rfl rfl hNn_pos hDn_pos hpn_pos hN_le_D hN_le_w hD_lb hD_lb_ex
       hw_pos hw_64 hv_64 hx_pos hx_le_w hUY_raw_sc hz_le1 hr_h hε_lt hR1 hR_lt
@@ -1865,8 +1865,8 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
         rw [← hf3]; dsimp only [r]; field_simp [hg_pos.ne', H.hh.ne', hε_pos.ne']
       rw [← hLHS_id, ← hRHS_id]; exact h1'
     have hC_eq : C = u - ε := by dsimp only [C, u, g]; ring
-    obtain ⟨-, hR_lt, hk_lt, hC_lt⟩ := a64_ratio_ge (C := C) ha64 H.hh h1 hk1 hε_pos hε_lt hE_pos hE_lt1 hδ_nn
-      hR1 hu_pos hr_hh hr_le hC_eq hkR_gt_u hkR_lt_u1 hAK_raw hfar_wall_sc
+    obtain ⟨-, hR_lt, hk_lt, hC_lt⟩ := a64_ratio_ge (C := C) ha64 H.hh hk1 hε_pos hε_lt hE_pos hE_lt1 hδ_nn
+      hR1 hr_hh hr_le hC_eq hkR_gt_u hkR_lt_u1 hAK_raw hfar_wall_sc
     have hfar_ge_sc : u ^ 2 * Nn ≤ k * u * Dn + k ^ 2 * w ^ 2 / 4 := by
       have hF_eq' : F = B_old + (u * x_) • Y_v := by
         dsimp only [B_old]
@@ -1889,7 +1889,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
     have hexc := a64_excursion_ge hk1 hk_lt hε_pos hC_eq
       hw_64 hw_pos hD_lb hNn_pos rfl hfar_ge_sc
     have hC_lt' : (c - k) * (1 / (s - 1)) < (217 : ℝ) / 100 := hC_lt
-    exact a64_needle_close N hN LtN H.hh h1 H.hk H.he hs ht hhk hck hYY_pos
+    exact a64_needle_close N hN LtN H.hh h1 H.hk H.he hs hck hYY_pos
       rfl rfl rfl (by rw [hx_eq_alt])
       rfl rfl rfl rfl rfl hNn_pos hDn_pos hpn_pos hN_le_D hN_le_w hD_lb hD_lb_ex
       hw_pos hw_64 hv_64 hx_pos hx_le_w hUY_raw_sc hz_le1 hr_h hε_lt hR1 hR_lt

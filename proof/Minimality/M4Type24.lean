@@ -1033,7 +1033,6 @@ theorem w02_dichotomy {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
             | exact Or.inl (Or.inl (by dsimp only; linarith [hz_shift 0, hz_shift 1, hz_shift 5, hz_shift 3, hz_shift 6]))
             | exact Or.inr (Or.inl (Or.inl (by dsimp only; linarith [hz_shift 0, hz_shift 1, hz_shift 5, hz_shift 3, hz_shift 6])))
             | exact Or.inr (Or.inr (Or.inl (Or.inl (by dsimp only; linarith [hz_shift 0, hz_shift 1, hz_shift 5, hz_shift 3, hz_shift 6]))))
-            | exact Or.inr (Or.inr (Or.inr (Or.inl (by dsimp only; linarith [hz_shift 0, hz_shift 1, hz_shift 5, hz_shift 3, hz_shift 6]))))
 
 /-! ### L9: U-Q4 bound at `u07 = (x 0 - x 1) + omega3 x • (x 2 - x 1)` -/
 

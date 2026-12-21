@@ -132,7 +132,7 @@ theorem vstar_cone6 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < �
   exact ⟨α, β, hα, hβ, vs_gam hT h hc hg, vs_ident hT 6 h⟩
 
 /-- V-STAR lemma vstar_cone1 (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
-theorem vstar_cone1 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) :
+theorem vstar_cone1 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) :
     ∃ α β : ℝ, 0 < α ∧ 0 < β ∧
       ⟪x 1 - x 0, x 4 - x 2⟫ = (α + β) * ⟪x 4 - x 0, x 4 - x 2⟫ - α * ⟪x 4 - x 2, x 4 - x 2⟫ := by
   obtain ⟨α, β, γ, hα, hβ, h⟩ := vs_dec_pos F 1 (F.neg 3 1 (by decide)) (F.neg 2 1 (by decide))
@@ -193,11 +193,11 @@ theorem vs_x35u (hT : Q45TieLocusB1 x) {s t : ℝ}
 
 /-- V-STAR lemma vstar_kle0 (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
 theorem vstar_kle0 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫)
-    {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (hs1 : s < 1)
+    {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : s < 1)
     (hk : ⟪x 4 - x 0, x 4 - x 2⟫ ≤ 0) :
     0 < ⟪x 3 - x 6, x 4 - x 2⟫ ∧ 0 < ⟪x 0 - x 6, x 4 - x 2⟫ ∧ 0 < ⟪x 0 - x 1, x 4 - x 2⟫ := by
   obtain ⟨α, β, hα, hβ, h1, h6⟩ := vstar_cone6 F hT hc
-  obtain ⟨α', β', hα', hβ', h1'⟩ := vstar_cone1 F hT hc
+  obtain ⟨α', β', hα', hβ', h1'⟩ := vstar_cone1 F hT
   have hU := vs_U_pos F
   have a36 : x 3 - x 6 = (x 3 - x 0) - (x 6 - x 0) := by abel
   have a06 : x 0 - x 6 = -(x 6 - x 0) := by abel
@@ -223,7 +223,6 @@ theorem vs_tie_atoms (hT : Q45TieLocusB1 x) :
 
 /-- V-STAR lemma vstar_rim4 (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
 theorem vstar_rim4 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : ⟪F.N 1, x 4 - x 2⟫ < 0)
-    {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
     (hcl : ⟪x 6 - x 0, x 4 - x 2⟫ < 0 ∨ 0 < ⟪x 3 - x 5, x 4 - x 2⟫) : Gen.LexAny F := by
   obtain ⟨t1, t2⟩ := vs_tie_atoms hT
   have hff : FacFacts F vstL 0 [(1, 0, .neg)] := by
@@ -243,7 +242,6 @@ theorem vstar_rim4 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : ⟪F.N 
 
 /-- V-STAR lemma vstar_rim5a (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
 theorem vstar_rim5a (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : 0 ≤ ⟪F.N 1, x 4 - x 2⟫)
-    (h1' : ⟪F.N 1, x 4 - x 2⟫ = 0 → 0 < ⟪F.N 1, x 6 - x 4⟫)
     (hA : 0 < ⟪x 3 - x 6, x 4 - x 2⟫ ∧ 0 < ⟪x 0 - x 6, x 4 - x 2⟫ ∧ 0 < ⟪x 0 - x 1, x 4 - x 2⟫) : Gen.LexAny F := by
   obtain ⟨t1, t2⟩ := vs_tie_atoms hT
   obtain ⟨a1, a2, a3⟩ := hA
@@ -274,7 +272,6 @@ theorem vstar_rim5a (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : 0 ≤ 
 
 /-- V-STAR lemma vstar_rim5b (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
 theorem vstar_rim5b (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : 0 ≤ ⟪F.N 1, x 4 - x 2⟫)
-    (h1' : ⟪F.N 1, x 4 - x 2⟫ = 0 → 0 < ⟪F.N 1, x 6 - x 4⟫)
     (hB : 0 < ⟪x 3 - x 5, x 4 - x 2⟫)
     (hcl : 0 < ⟪x 0 - x 1, x 4 - x 2⟫ ∨ 0 < ⟪x 6 - x 1, x 4 - x 2⟫) : Gen.LexAny F := by
   obtain ⟨t1, t2⟩ := vs_tie_atoms hT
@@ -306,7 +303,7 @@ theorem vstar_rim5b (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : 0 ≤ 
 
 /-- V-STAR lemma vstar_main (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
 theorem vstar_main (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
     (h5 : 1 ≤ oblX0 x 5) (hR : ResB1T x s) : Gen.LexAny F := by
   have hT : Q45TieLocusB1 x := hR.2.2.2.2
   have hnH : ¬ HlexB1 x := hR.2.2.2.1
@@ -318,7 +315,7 @@ theorem vstar_main (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   obtain ⟨f1a, f1b, f1c⟩ := vstar_f1 F
   by_cases hb : 1 < oblX2 x 4
   · have h1 := f1a hb
-    refine vstar_rim4 F hT h1 hd hs ?_
+    refine vstar_rim4 F hT h1 ?_
     rcases vstar_dich F hT hc with hp | hn
     · right; rw [vs_x35u hT hd]; exact mul_pos hs hp
     · left; exact hn
@@ -332,9 +329,9 @@ theorem vstar_main (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
       rw [F.inner_sub, F.zero 1 6 (by decide)]
       linarith [F.neg 1 4 (by decide)]
     by_cases hk : ⟪x 4 - x 0, x 4 - x 2⟫ ≤ 0
-    · exact vstar_rim5a F hT h1 h1' (vstar_kle0 F hT hc hd hs hs1 hk)
+    · exact vstar_rim5a F hT h1 (vstar_kle0 F hT hc hd hs1 hk)
     · push Not at hk
-      exact vstar_rim5b F hT h1 h1' (by rw [vs_x35u hT hd]; exact mul_pos hs hk)
+      exact vstar_rim5b F hT h1 (by rw [vs_x35u hT hd]; exact mul_pos hs hk)
         (vstar_elim F hT h5 hb ha4 hc4 hb5 hc5)
 
 end Minimality.T24.OSpec

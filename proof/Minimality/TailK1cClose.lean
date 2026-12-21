@@ -1141,7 +1141,6 @@ lemma facts_YS : Facts YS461 (4077/25000) (1542/625) := by
   first
   | (funext i; fin_cases i <;> norm_num [YS461])
   | (norm_num [YS461, Matrix.det_fin_three])
-  | (simp [YS461, Matrix.det_fin_three])
 
 macro "exs" : tactic => `(tactic| ((try simp [YS461, D0f, wf, lamf, d4f, Wf, vAf, dt, e0, e2, e6, LamD, aD,
   Lam2_244, dD, l3f, Matrix.det_fin_three, Matrix.vecHead, Matrix.vecTail]) <;> norm_num))

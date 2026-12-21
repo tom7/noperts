@@ -273,7 +273,7 @@ theorem jc_lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
 set_option maxHeartbeats 2000000 in
 /-- Piece fact 1. -/
 theorem j0close_tbe (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (hD : (s + t - 1) * vmBe x < vmAl x) (ht1 : 1 < t) (htb : 1 ≤ t * vmBe x) (p : ResJ0bF F s) :
     1 < t * vmBe x := by
   by_contra hn
@@ -375,7 +375,7 @@ def J0cD03p (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
     vmB x * (t * vmBe x - 1) < (t * vmAl x - (s + t - 1)) * vmA x
 
 theorem j0close_D03p (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (h : J0cD03p x s t) : Gen.LexAny F :=
   a133_D03p F hRA hd ht0 hst h.1 h.2.1 h.2.2.1 h.2.2.2
 

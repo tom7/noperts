@@ -84,7 +84,9 @@ def Bval (b3 c3 : ℝ) : ℝ := b3 + c3 - 1
 
 lemma N236_eq (a3 b3 c3 : ℝ) :
     N236 a3 b3 c3 = ![-Bval b3 c3, a3, a3] := by
-  ext k; fin_cases k <;> (simp [N236, cross3, pt, x2, x6, Bval] <;> ring)
+  ext k
+  fin_cases k <;> simp [N236, cross3, pt, x2, x6, Bval]
+  ring
 
 /-- Rim edge normal `n₅₂ := (x₂ - x₅) × (x₃ - x₂)` for view `c = x₃ - x₂`. -/
 def n52 (a3 b3 c3 a5 b5 c5 : ℝ) : Fin 3 → ℝ :=
@@ -234,7 +236,7 @@ theorem det_corr_factor (a3 b3 c3 a4 b4 c4 a5 b5 : ℝ) :
   simp only [det_corr, det3Vals, Q_corr, P1_00, P1_11, P1_01, P3_11, P3_01, PA_00, PA_11, PA_01]
   ring
 
-def num1_corr (a3 b3 c3 a4 b4 c4 a5 b5 delta : ℝ) : ℝ :=
+def num1_corr (a3 b3 a4 b4 a5 b5 delta : ℝ) : ℝ :=
   det3Vals
     (-delta) 0 (PA_00 a3 a4)
     (-w2 a3 b3 a5 b5 - delta) (P3_11 a3 b3 a4 b4) (PA_11 b3 b4)
@@ -253,7 +255,7 @@ def numA_corr (a3 b3 c3 a4 b4 c4 a5 b5 delta : ℝ) : ℝ :=
     (P1_01 a3 b3 c3 a4 b4 c4 a5 b5) (P3_01 a3 b3 a4 b4) 0
 
 noncomputable def l1_corr (a3 b3 c3 a4 b4 c4 a5 b5 delta : ℝ) : ℝ :=
-  num1_corr a3 b3 c3 a4 b4 c4 a5 b5 delta / det_corr a3 b3 c3 a4 b4 c4 a5 b5
+  num1_corr a3 b3 a4 b4 a5 b5 delta / det_corr a3 b3 c3 a4 b4 c4 a5 b5
 
 noncomputable def l3_corr (a3 b3 c3 a4 b4 c4 a5 b5 delta : ℝ) : ℝ :=
   num3_corr a3 b3 c3 a4 b4 c4 a5 b5 delta / det_corr a3 b3 c3 a4 b4 c4 a5 b5
@@ -282,7 +284,7 @@ noncomputable def m4_corr (a3 b3 c3 a4 b4 c4 a5 b5 c5 delta : ℝ) : ℝ :=
 theorem id_all_corr_poly (a3 b3 c3 a4 b4 c4 a5 b5 c5 delta : ℝ)
     {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
     let d := det_corr a3 b3 c3 a4 b4 c4 a5 b5
-    let n1 := num1_corr a3 b3 c3 a4 b4 c4 a5 b5 delta
+    let n1 := num1_corr a3 b3 a4 b4 a5 b5 delta
     let n3 := num3_corr a3 b3 c3 a4 b4 c4 a5 b5 delta
     let nA := numA_corr a3 b3 c3 a4 b4 c4 a5 b5 delta
     let mu2n := d * w3 a3 c3 a5 c5 -
@@ -352,7 +354,7 @@ theorem id_all_corr (a3 b3 c3 a4 b4 c4 a5 b5 c5 delta : ℝ)
 /-- `4×4` upper-delta vertex (`μ₂ = 0`) numerator & denominator (`det₄` up to sign). -/
 def deltaStar_num (a3 b3 c3 a4 b4 c4 a5 b5 c5 : ℝ) : ℝ :=
   det_corr a3 b3 c3 a4 b4 c4 a5 b5 * w3 a3 c3 a5 c5 -
-  (num1_corr a3 b3 c3 a4 b4 c4 a5 b5 0 * P1_22 a3 b3 c3 a4 b4 c4 c5 +
+  (num1_corr a3 b3 a4 b4 a5 b5 0 * P1_22 a3 b3 c3 a4 b4 c4 c5 +
    num3_corr a3 b3 c3 a4 b4 c4 a5 b5 0 * P3_22 a3 c3 a4 c4 +
    numA_corr a3 b3 c3 a4 b4 c4 a5 b5 0 * PA_22 c3 c4)
 

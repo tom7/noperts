@@ -313,9 +313,9 @@ theorem inner_bounds {a b h c e k s t nu v w x_ N D L p : ℝ}
     (hv_le : a * v ≤ b)
     (hw_pos : 0 < w) (hx_pos : 0 < x_) (hnu_neg : nu < 0)
     (hw_ub : w < (195 : ℝ) / 10000) (hx_ub : x_ < (23 : ℝ) / 1000)
-    (hL_ge : (170 : ℝ) / 100 * D ≤ L) (hL_ub : L ≤ (2174 : ℝ) / 1000 * D)
+    (hL_ub : L ≤ (2174 : ℝ) / 1000 * D)
     (hN_le : N ≤ (1044 : ℝ) / 1000 * D) (hD_le_N : D ≤ (112 : ℝ) / 100 * N)
-    (hD_pos : 0 < D) (hN_pos : 0 < N) (hL_pos : 0 < L) (hp_pos : 0 < p)
+    (hD_pos : 0 < D) (hN_pos : 0 < N) (hL_pos : 0 < L)
     (hCS : D ^ 2 ≤ N * L) :
     let g := 1 + c - k; let m := (a - h) / g; let S := s / g
     let y := D / N
@@ -562,7 +562,7 @@ theorem boxApplies_of_gram {x : Fin 7 → ℝ³} (N : NF29 x)
     {a b h c e k s t sh I_lo μ_fac w_fac : ℝ}
     (hLt : Lt N a b h c e k s t)
     (hh_nn : 0 ≤ h) (hh_le1 : h ≤ 1) (hk_pos : 0 < k) (hg_pos : 0 < 1 + c - k)
-    (hsh_nn : 0 ≤ sh) (hI_lo_le : I_lo ≤ 0) (hI_range : sh - I_lo ≤ μ_fac)
+    (hI_range : sh - I_lo ≤ μ_fac)
     (hμ_nn : 0 ≤ μ_fac) (hw_nn : 0 ≤ w_fac)
     (hYY_pos : 0 < ⟪x 5 - x 1, x 5 - x 1⟫) :
     let YY := ⟪x 5 - x 1, x 5 - x 1⟫
@@ -570,7 +570,6 @@ theorem boxApplies_of_gram {x : Fin 7 → ℝ³} (N : NF29 x)
     let Y := x 5 - x 1
     let Z := x 3 - x 1
     let P := x 3 - x 4
-    let F := x 4 - x 1
     let nu := ⟪X, Y⟫ / YY
     let v := ⟪Z, Y⟫ / YY
     let w := v - nu
@@ -602,8 +601,8 @@ theorem boxApplies_of_gram {x : Fin 7 → ℝ³} (N : NF29 x)
     ∀ (ρ_lo : ℝ), 0 < ρ_lo → ρ_lo ≤ 1 - nu - qn * w / pn →
     w_fac * ρ_lo + μ_fac * √Nn < ρ_lo →
     BoxApplies (univ.image x) := by
-  intro YY X Y Z P F nu v w x_ g m S B H Nn Dn Ln pn qn y OY AY RY
-  intro hNn_pos hpn_pos hIO hI1 hIA hIZ hIX hIY hIR hQ_bd hqn_pos hqn_lt ρ_lo hρlo_pos hρlo_le hgap_n
+  intro YY X Y Z P nu v w x_ g m S B H Nn Dn Ln pn qn y OY AY RY
+    hNn_pos hpn_pos hIO hI1 hIA hIZ hIX hIY hIR hQ_bd hqn_pos hqn_lt ρ_lo hρlo_pos hρlo_le hgap_n
   -- Exact vector identities (4) in terms of B, H, Y:
   have hY_eq : x 5 - x 1 = Y := rfl
   have hX_eq : x 4 - x 1 = X := rfl
@@ -1013,7 +1012,7 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
   have hordS : (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) <
       N.s * (N.h2 * N.b0 + N.h0 * -N.b2 - N.h2 + N.h0) := by
     have := hOS hs.le hq hJ; linarith
-  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs ht hhk hha hHM hordS
+  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs hhk hha hHM hordS
   have hC := hCR hs hq hJ htcse hm1ne
   dsimp only at hC
   obtain ⟨hYT_raw, hUY_raw, hEP_raw, hOAP_raw, hAXb_raw, -, -, -, -, -, hZV_raw, hv_raw, hflt_raw, hfge_raw⟩ := hC
@@ -1310,8 +1309,7 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
     rw [sub_nonneg, div_le_iff₀ hN_pos] at this; linarith
   -- Call inner_bounds (10)–(11)
   obtain ⟨hIO, hI1, hIA, hIZ, hIX, hIY, hIR, hQ_lt⟩ :=
-    inner_bounds hBox rfl rfl hp_def hYT_sc hUY_sc hv_le hw_pos hx_pos hnu_neg hw_ub hx_ub
-      hL_ge hL_ub hN_le hD_le_N hD_pos hN_pos hL_pos hp_pos hCS
+    inner_bounds hBox rfl rfl hp_def hYT_sc hUY_sc hv_le hw_pos hx_pos hnu_neg hw_ub hx_ub hL_ub hN_le hD_le_N hD_pos hN_pos hL_pos hCS
   -- Call outer_bounds (12)–(13)
   have hq_def : qn = w - (dn - e * w) / g := by
     have hXP : ⟪X, P⟫ = (dn - e * w) * YY / g := by
@@ -1353,8 +1351,7 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
   have hBA : BoxApplies (univ.image x) :=
     boxApplies_of_gram N LtN hh_pos.le hh_hi hk_pos hg_pos
       (sh := (119 : ℝ) / 100) (I_lo := -(8 : ℝ) / 100)
-      (μ_fac := (127 : ℝ) / 100) (w_fac := (765 : ℝ) / 1000)
-      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (μ_fac := (127 : ℝ) / 100) (w_fac := (765 : ℝ) / 1000) (by norm_num) (by norm_num) (by norm_num)
       hYY_pos hN_pos hp_pos
       hIO hI1 hIA hIZ hIX hIY hIR hQ_lt.le hqn_pos hqn_lt
       ((98 : ℝ) / 100) (by norm_num) hρ_lo_le hgap_norm

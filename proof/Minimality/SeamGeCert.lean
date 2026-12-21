@@ -447,7 +447,7 @@ theorem sat_facts_A : 0 < ⟪xs0 0 - xs0 5, uA xs0⟫ ∧ 0 < ⟪xs0 4 - xs0 0, 
     intro i j h h'; have := congrArg (fun v : ℝ³ => v 1) h'
     have h2 := congrArg (fun v : ℝ³ => v 2) h'
     rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
-      (try norm_num [xs0] at this); (try norm_num [xs0] at h2)
+      norm_num [xs0] at this; norm_num [xs0] at h2
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply factA05 C b (ne 0 5 (by simp)) <;>
       norm_num [xs0, SeamInst.inner3, PiLp.sub_apply, Matrix.cons_val]

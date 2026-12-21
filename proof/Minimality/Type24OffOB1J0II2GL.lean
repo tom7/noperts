@@ -190,7 +190,7 @@ theorem jg_n7neg {s t al be ga P Q g fa : ℝ} (ht1 : 1 < t) (hs1 : 1 < s)
   nlinarith [mul_nonneg hal.le hc]
 
 theorem j0close_gl (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
     (hD : (s + t - 1) * vmBe x < vmAl x) (hs1 : 1 < s) (ht1 : 1 < t) (htb : 1 < t * vmBe x) (hga : vmGa x ≤ 1)
     (hbg : 1 < vmBe x + vmGa x)

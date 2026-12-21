@@ -183,7 +183,7 @@ theorem a130_P23b (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+    (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (ht1 : t ≤ 1) (hbe : 1 < vmBe x) (hxV : vmC x * vmGa x < vmA x * vmAl x) (hb3 : 1 < oblX2 x 3) : Gen.LexAny F := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
   have ha4 := vm_a4_pos F
@@ -244,7 +244,7 @@ theorem a130_P23a (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+    (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (ht1 : t ≤ 1) (hbe : 1 < vmBe x) (hxV : vmC x * vmGa x < vmA x * vmAl x) (hb3 : oblX2 x 3 ≤ 1)
     (hCa : ⟪x 1 - x 0, x 2 - x 3⟫ < 0 ∨ ⟪x 5 - x 0, x 2 - x 3⟫ < 0)
     (hCb : ⟪x 6 - x 1, x 2 - x 3⟫ < 0 ∨ ⟪x 6 - x 3, x 2 - x 3⟫ < 0) : Gen.LexAny F := by
@@ -299,7 +299,7 @@ theorem a130_P23a_core (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+    (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (ht1 : t ≤ 1) (hbe : 1 < vmBe x)
     (hCa : ⟪x 1 - x 0, x 2 - x 3⟫ < 0 ∨ ⟪x 5 - x 0, x 2 - x 3⟫ < 0)
     (hCb : ⟪x 6 - x 1, x 2 - x 3⟫ < 0 ∨ ⟪x 6 - x 3, x 2 - x 3⟫ < 0) : Gen.LexAny F := by

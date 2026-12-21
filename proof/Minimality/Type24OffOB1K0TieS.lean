@@ -32,10 +32,10 @@ theorem k0tie_S2 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0) (h4 : 1 ≤ oblX0 x 4)
+ (h4 : 1 ≤ oblX0 x 4)
     (h5 : 1 ≤ oblX0 x 5)
     (ht1 : 1 < t) (hk0 : wKap7 x = 0) : Gen.LexAny F := by
-  have hid := k0asm_k7_id F hkJ hc hRA hdec hs ht0 hst hDK
+  have hid := k0asm_k7_id F hkJ hc hRA hdec ht0 hst
   rw [hk0] at hid
   have ha4 := vm_a4_pos F
   have h4' : 1 < oblX0 x 4 := by nlinarith

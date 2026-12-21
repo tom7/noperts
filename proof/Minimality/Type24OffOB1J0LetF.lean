@@ -198,14 +198,14 @@ theorem a134_Wm_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4,
     linarith
 
 theorem a134_Wm (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (h4 : 1 ≤ oblX0 x 4)
     (hs1 : 1 < s) (ht1 : 1 < t) (hD : (s + t - 1) * vmBe x < vmAl x) (htb : 1 ≤ t * vmBe x)
     (hbg : 1 < vmBe x + vmGa x) (hx7 : vmAl x * vmA x ≤ vmC x * (vmBe x + vmGa x - 1))
     (hx2 : -a131nC2 x s * vmA x < vmGa x * vmC x)
     (hx6 : vmC x * ((t - 1) * vmGa x) < -a131nC6 x s t * vmA x) : Gen.LexAny F := by
   have hm0 : 0 < s + t - 1 := by linarith
-  have E := j0asm_E_neg F hRA hd hs ht0 hst
+  have E := j0asm_E_neg F hRA hd ht0
   obtain ⟨h1, h2, h3⟩ := hRA
   have hRA' : J64RA64w x := ⟨h1, h2, h3⟩
   have hc : K0Ch64 x := ⟨h1, h2⟩
@@ -598,8 +598,8 @@ theorem a134_VBCm_nok6_hf6 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : �
   nlinarith [h2, h3, key]
 
 theorem a134_VBCm_nok6 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+
     (hs1 : 1 < s) (ht1 : 1 < t) (hn2 : a131nC2 x s ≤ 0) (hbe : 1 ≤ t * vmBe x)
     (hD : (s + t - 1) * vmBe x < vmAl x)
     (hx7 : vmAl x * vmA x ≤ vmC x * (vmBe x + vmGa x - 1))
@@ -608,7 +608,7 @@ theorem a134_VBCm_nok6 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (ha5 : oblX0 x 4 * vmB x < vmC x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)))
     (hok6 : ¬ (vmC x / vmB x * (s + t - 1) * vmGa x <
         vmC x * (vmBe x + vmGa x - 1) / (vmAl x * vmA x) * (t - 1) * vmGa x - a131nC6 x s t)) : Gen.LexAny F :=
-  a131_VBCm_4rim F hRA hd hs ht0 hst h4 h5 hs1 ht1 hn2 hbe hc0 hb1 ha5
+  a131_VBCm_4rim F hRA hd hs1 ht1 hn2 hbe hc0 hb1 ha5
     (a134_VBCm_nok6_hf6 F hRA hd ht0 hst ht1 hbe hD hx7 hok6)
 
 

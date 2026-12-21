@@ -114,7 +114,7 @@ structure RegionW9 (a b h c e k s t : ℝ) : Prop where
   hm : s < 1 → (1 - s) * (k * b + h * e - k) ≤ t * (k * a - h * c)
 
 theorem w9_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hg : k ≤ 1 + c) (hb : b - 1 < a - h)
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hg : k ≤ 1 + c)
     (R : RegionW9 a b h c e k s t) : False := by
   obtain ⟨hbe, hga, hF3, hte, hbt, g0, g2, hp, hmm⟩ := R
   have ha := H.ha
@@ -129,7 +129,10 @@ theorem w9_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 
   have hZ := H.x0F4
   have hH : 0 < k * b + h * e := add_pos (mul_pos hk0 H.hb) (mul_pos hh he)
   have hal := H.x0F8
-  have han : 0 < a + (1 - b - h) := by linarith [hb]
+  have han : 0 < a + (1 - b - h) := by
+    have hscaled : 0 < (a + (1 - b - h)) * s := by
+      nlinarith only [hal, mul_pos hsg ha]
+    exact pos_of_mul_pos_left hscaled hs.le
   -- the row 1, 4
   have r1 : 0 ≤ ⟪x 1 - x 4, Y N (v37 a b h s t 0) (v37 a b h s t 1) (v37 a b h s t 2)⟫ := by
     have q4 := mul_pos han (sub_pos.2 hte)
@@ -332,7 +335,7 @@ def RegionW9N (N : NF29 x) : Prop := RegionW9 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) 
 
 theorem regionW9_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
     (ht1 : N.t < 1) (h1 : N.h0 ≤ 1) (hg : N.a2 + N.h2 ≤ 1) (R : RegionW9N N) : False :=
-  w9_false N hN hOB ha2 hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ (cvx_of N ha2 hb0) ht1 h1 (by linarith) (by linarith [N.t345_0]) R
+  w9_false N hN hOB ha2 hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ (cvx_of N ha2 hb0) ht1 h1 (by linarith) R
 
 end geom
 

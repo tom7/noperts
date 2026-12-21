@@ -362,7 +362,7 @@ noncomputable def j0ldFr (x : Fin 7 → ℝ³) : Fin 3 → ℝ³ := ![j0lbV x, 0
 def j0ldL : Fin 3 → Lev := ![.free, .pair 0 4, .pair 3 4]
 
 theorem j0ld_vlex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (ht1 : t ≤ 1) :
     LexLt3 (lexZ F j0ldL (j0ldFr x) 6) (lexZ F j0ldL (j0ldFr x) 3) ∧
     LexLt3 (lexZ F j0ldL (j0ldFr x) 3) (lexZ F j0ldL (j0ldFr x) 5) ∧
@@ -440,7 +440,7 @@ theorem j0ld_vlex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 
 theorem j0ld_VBCp_core (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (ht1 : t ≤ 1)
     (hc0 : (oblX6 x 4 - 1) * vmB x < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4))
     (hb1 : oblX2 x 4 * vmB x < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4))
@@ -450,7 +450,7 @@ theorem j0ld_VBCp_core (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hm0 : 0 < s + t - 1 := by linarith
   obtain ⟨g0, g1, g2, g3, g4, g5, g6, g7, g8⟩ :=
     j0ld_vfacets F hRA hd hm0 hf2 hc0 hb1 ha5 hf6
-  obtain ⟨l63, l35, l62⟩ := j0ld_vlex F hRA hd hs ht0 hst ht1
+  obtain ⟨l63, l35, l62⟩ := j0ld_vlex F hRA hd ht0 hst ht1
   refine lexAny_of_view F j0ldL (j0ldFr x) j0lbRimV ({6, 7} : Finset (Fin 9))
     ({0, 1, 2, 3, 4, 5, 8} : Finset (Fin 9))
     [(0, 0, .neg), (1, 0, .neg), (2, 0, .neg), (3, 0, .neg), (4, 0, .neg), (5, 0, .neg), (6, 0, .pos),
@@ -461,7 +461,7 @@ theorem j0ld_VBCp_core (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 /-- WEAKENED V_BC^+ extended to `t <= 1`: the first disjunct of `h2` is split so that the tie `s = 1`, `n_{C,2} = 0`
 (facet 2 edge-on, lex-up at the second level, so the cycle changes to `0 2 6 3 5`, which is not unimodal) is excluded. -/
 theorem a132_VBCp_ext_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (ht1 : t ≤ 1)
     (hc0 : (oblX6 x 4 - 1) * vmB x < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4))
     (hb1 : oblX2 x 4 * vmB x < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4))
@@ -473,7 +473,7 @@ theorem a132_VBCp_ext_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hga : 0 < vmGa x := by
     obtain ⟨h1, h2', h3⟩ := hRA
     exact vm_gamma_pos F ⟨h1, h2'⟩ h3 hd
-  refine j0ld_VBCp_core F hRA hd hs ht0 hst ht1 hc0 hb1 ha5 hf6 ?_
+  refine j0ld_VBCp_core F hRA hd ht0 hst ht1 hc0 hb1 ha5 hf6 ?_
   rcases h2 with ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b, c⟩
   · nlinarith [mul_pos hC hga, mul_pos (mul_pos hC hga) (sub_pos.2 a), mul_nonneg hB.le (neg_nonneg.2 b)]
   · nlinarith [mul_nonneg (mul_pos hC hga).le (sub_nonneg.2 a), mul_pos hB (neg_pos.2 b)]

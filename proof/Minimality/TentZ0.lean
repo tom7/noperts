@@ -150,8 +150,8 @@ theorem rimQ_inj : Function.Injective fun i => F.pt (rimQ i) := by
     have h0 := congrFun h 0
     have h1 := congrFun h 1
     have h2 := congrFun h 2
-    simp [rimQ, pt] at h0 h1 h2
-    all_goals linarith [F.ha0, F.hg0, F.hb1, F.hg1, F.ha2, F.hb2])
+    simp [rimQ, pt] at h0 h1 h2)
+  all_goals linarith [F.ha0, F.hg0, F.hb1, F.hg1, F.ha2, F.hb2]
 
 theorem rimP_inj : Function.Injective fun i => F.pt (rimP i) := by
   intro i j h

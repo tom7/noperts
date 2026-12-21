@@ -151,7 +151,7 @@ theorem needle_scalar {a b h c e k s t nu v w x_ N D L n d p : ℝ}
     (hfar_lt : k < 1 → n ≤ (2 * k - 1) * d + k * (1 - k) * p)
     (hfar_ge : 1 ≤ k → n ≤ k * d)
     (hN_pos : 0 < N) :
-    let M := M_of a h c k; let f := f_of c k; let σ := σ_of c k s
+    let M := M_of a h c k; let f := f_of c k
     let xm := xm_of a h c e k s t; let xp := xp_of a b c e k s t
     let wp := wp_of a b h c e k
     let rm := rm_of c e k s t; let rp := rp_of a b h c e k
@@ -339,8 +339,7 @@ theorem needle_scalar {a b h c e k s t nu v w x_ N D L n d p : ℝ}
     rw [div_mul_eq_mul_div, le_div_iff₀ hden']; linarith only [h3]
   have hN_le_CD : N ≤ C * D := by
     dsimp only [C, C_of]; split_ifs with hden
-    · change N ≤ min (C1_of a b h c e k s) (C2_of a b h c e k s) * D
-      rw [min_mul_of_nonneg _ _ hD_pos.le]
+    · rw [min_mul_of_nonneg _ _ hD_pos.le]
       exact le_min (hC1_bd hden) hC2_bd
     · exact hC2_bd
   have hL_le_L0D : L ≤ L0 * D := by
@@ -505,7 +504,6 @@ lemma axial_triangle_bary {M σ f J B0 x w : ℝ}
     let xm := J / (M - σ)
     let xp := (B0 - J) / (σ + f)
     let wp := B0 / (1 + f / M)
-    let t1 := M * (xp - x) - (w - (J + σ * x))
     ∃ α₁ α₂ α₃ : ℝ, 0 ≤ α₁ ∧ 0 ≤ α₂ ∧ 0 ≤ α₃ ∧ α₁ + α₂ + α₃ = 1 ∧
       x = α₁ * xm + α₂ * xp + α₃ * (wp / M) ∧
       w = α₁ * (M * xm) + α₂ * (J + σ * xp) + α₃ * wp := by
@@ -747,8 +745,7 @@ theorem boxApplies_of_needle_gram {x : Fin 7 → ℝ³} (N : NF29 x)
     (hYY_pos : 0 < ⟪x 5 - x 1, x 5 - x 1⟫) :
     let YY := ⟪x 5 - x 1, x 5 - x 1⟫
     let X := x 4 - x 1; let Y := x 5 - x 1; let Z := x 3 - x 1; let P := x 3 - x 4
-    let g := 1 + c - k; let f := 1 / g; let l := 1 - f
-    let m := (a - h) / g; let S := s / g
+    let g := 1 + c - k
     let nu := ⟪X, Y⟫ / YY; let v := ⟪Z, Y⟫ / YY; let w := v - nu; let x_ := g * nu + e
     let B := (g • X + e • Y) - x_ • Y; let H := P - w • Y
     let Nn := ⟪B, B⟫ / YY; let Dn := ⟪B, H⟫ / YY; let Ln := ⟪H, H⟫ / YY
@@ -761,8 +758,12 @@ theorem boxApplies_of_needle_gram {x : Fin 7 → ℝ³} (N : NF29 x)
     max 1 (qn / pn) - min 0 (qn / pn) ≤ E_fac →
     w_fac * ρ_lo + μ_fac * E_fac < ρ_lo →
     BoxApplies (univ.image x) := by
-  intro YY X Y Z P g f l m S nu v w x_ B H Nn Dn Ln pn qn y
-  intro hNn_pos hDn_pos hpn_pos hQ_bd hμ_bd hρ_bd hE_bd hgap_n
+  intro YY X Y Z P g nu v w x_ B H Nn Dn Ln pn qn y
+    hNn_pos hDn_pos hpn_pos hQ_bd hμ_bd hρ_bd hE_bd hgap_n
+  let f := 1 / g
+  let l := 1 - f
+  let m := (a - h) / g
+  let S := s / g
   have hYY_ne : YY ≠ 0 := hYY_pos.ne'
   have hP_eq : Z - X = P := by dsimp only [P, Z, X]; module
   have hF_eq : g • X + e • Y = B + x_ • Y := by dsimp only [B]; module
@@ -1155,7 +1156,7 @@ private theorem needle_core_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert
   have hordS : (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) <
       N.s * (N.h2 * N.b0 + N.h0 * -N.b2 - N.h2 + N.h0) := by
     have := hOS hs.le hq hJ; linarith
-  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs ht hhk hha hHM hordS
+  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs hhk hha hHM hordS
   have hC := hCR hs hq hJ htcse hm1ne
   dsimp only at hC
   obtain ⟨hYT_raw, hUY_raw, hEP_raw, hOAP_raw, hAXn_raw, hAXp_raw, -, -, -, hZR_raw, hZV_raw, hv_raw, hflt_raw, hfge_raw⟩ := hC

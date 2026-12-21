@@ -258,7 +258,7 @@ theorem rowW (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s
 theorem XY_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (H : Cvx a b h c e k s t) (hs : 1 < s) (hg : 0 < 1 + c - k) (h1 : h ≤ 1)
     (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
-    (hG : 0 < t * (c - k) - (s - 1) * e) (hcks : c ≤ k * s)
+    (hcks : c ≤ k * s)
     (hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ < 0)
     (hUY : 0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫) :
     ⟪x 4 - x 1, x 5 - x 1⟫ < 0 := by
@@ -357,7 +357,7 @@ theorem wall14 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
     real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   have hXX : 0 < ⟪x 4 - x 1, x 4 - x 1⟫ :=
     real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have hXY := XY_neg N hN L H hs hg h1 hq hL hG hcks hCY hUC hUY
+  have hXY := XY_neg N hN L H hs hg h1 hq hL hcks hCY hUC hUY
   -- Normalized coordinates (dividing by Y^2 > 0)
   set z := -⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫
   set xv := ⟪x 4 - x 1, x 4 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫

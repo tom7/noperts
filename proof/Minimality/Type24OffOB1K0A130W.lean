@@ -185,7 +185,7 @@ theorem a130v_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hkJ : det3 (x 5 - x 6) (
       refine ⟨by linarith, Or.inl ?_⟩
       linarith
 
-theorem a130_v4063_neg (F : S0xFac 9 s0x_S24 x)    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)    (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)    (h4 : 1 ≤ oblX0 x 4) (ht1 : t < 1) (hs1 : 1 < s) : Gen.LexAny F := by
+theorem a130_v4063_neg (F : S0xFac 9 s0x_S24 x)    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)    (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)    (h4 : 1 ≤ oblX0 x 4) (ht1 : t < 1) (hs1 : 1 < s) : Gen.LexAny F := by
   have hal := vm_alpha_pos F hc hRA hdec
   have hga := vm_gamma_pos F hc hRA hdec
   have hbe := a130v_be F hkJ hc hRA hdec ht0 ht1 hB3 hDK
@@ -443,7 +443,7 @@ theorem a130w_f6L1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 theorem a130_Wneg_nolow_w (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (h4 : 1 ≤ oblX0 x 4) (hs1 : 1 < s) (hk7 : 0 < wKap7 x)
     (hxW : vmC x * wKap7 x < vmA x)
@@ -498,9 +498,9 @@ theorem a130_Wneg_nolow_w (F : S0xFac 9 s0x_S24 x)
 theorem a130_Wneg (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (h4 : 1 ≤ oblX0 x 4) (hs1 : 1 < s) (hn7 : F.f 7 (x 0) < F.f 7 (x 4)) (hk7 : 0 < wKap7 x)
+    (h4 : 1 ≤ oblX0 x 4) (hs1 : 1 < s) (hk7 : 0 < wKap7 x)
     (hxW : vmC x * wKap7 x < vmA x)
     (ht : (1 < t ∧ (s + t - 1) * wKap6 x t * vmA x < (t - 1) * vmC x) ∨
       (t ≤ 1 ∧ wKap6 x t * vmA x < vmC x)) : Gen.LexAny F := by
@@ -526,6 +526,6 @@ theorem a130_Wneg (F : S0xFac 9 s0x_S24 x)
         linear_combination (vmA x) * hκ
       rw [e] at h'
       exact h'
-  exact a130_Wneg_nolow_w F hkJ hc hRA hdec hs ht0 hst hDK hB3 h4 hs1 hk7 hxW hk6
+  exact a130_Wneg_nolow_w F hkJ hc hRA hdec hs ht0 hDK hB3 h4 hs1 hk7 hxW hk6
 
 end Minimality.T24.OSpec

@@ -32,7 +32,7 @@ theorem k0asm_rest2 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+ (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (r : K0AsmRest x s t) :
     Gen.LexAny F ∨ K0AsmRest2 x s t := by
   rcases r with a | a | a | ⟨ht1, hDK0, hn⟩ | ⟨ht1, hs1, hk0⟩
@@ -44,7 +44,7 @@ theorem k0asm_rest2 (F : S0xFac 9 s0x_S24 x)
     · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨ht1, hDK0, h⟩)))
     · exact Or.inl (k0tie_S1b F hkJ hc hRA hdec ht0 hB3 h4 ht1 hDK0 h
         (by by_contra hh; exact hn ⟨h, by nlinarith [vm_ABC_pos F]⟩))
-  · exact Or.inl (k0tie_S2 F hkJ hc hRA hdec hs ht0 hst hDK h4 h5 ht1 hk0)
+  · exact Or.inl (k0tie_S2 F hkJ hc hRA hdec hs ht0 hst h4 h5 ht1 hk0)
 
 def K0RestRA3 {x : Fin 7 → ℝ³} (_F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   (K0Ch64 x ∧ ⟪x 0 - x 4, x 3 - x 4⟫ = 0 ∧ K0AsmRest2 x s t) ∨
@@ -59,7 +59,7 @@ theorem k0OpenRAr_reduce3 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24
     · exact Or.inl r
     · obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
       obtain ⟨-, -, hB3⟩ := resid24_frame_signs h.2.2.1 hO
-      rcases k0asm_rest2 F hkJ h1 h2 hdec hs ht hst hDK hB3 h4 h5 r0 with l | r
+      rcases k0asm_rest2 F hkJ h1 h2 hdec hs ht hst hB3 h4 h5 r0 with l | r
       · exact Or.inl l
       · exact Or.inr (Or.inl ⟨h1, h2, r⟩)
   · obtain ⟨hkJ', hdec'⟩ := k0_sym_data hkJ hdec
@@ -85,7 +85,7 @@ theorem k0OpenRAr_reduce3 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24
       (by rw [e4, e3, f33, f34]; nlinarith) (by rw [e4, e5, g4, g5]; nlinarith) (by rw [e4]; exact h5)
       (by rw [e5]; exact h4) (by rw [Sym.Delta24_comp_pi24]; exact hΔ) with r | r0
     · exact Or.inl (Sym.lexAny_sym F r)
-    · rcases k0asm_rest2 (Sym.sym24 F) hkJ' hc' hRA' hdec' ht hs (by linarith) hDK'
+    · rcases k0asm_rest2 (Sym.sym24 F) hkJ' hc' hRA' hdec' ht hs (by linarith)
         (by rw [e4, e5, g4, g5]; nlinarith) (by rw [e4]; exact h5) (by rw [e5]; exact h4) r0 with l | r
       · exact Or.inl (Sym.lexAny_sym F l)
       · exact Or.inr (Or.inr ⟨h1, h2, r⟩)

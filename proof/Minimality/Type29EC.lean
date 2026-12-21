@@ -83,9 +83,9 @@ noncomputable def P_E (a b h c e k x_ y_ : ℝ) : ℝ :=
   Ntrue * x_ + l * (Ntrue - a * x_ - B * y_) - b1 * Rm c e k x_ y_ - b2 * I * (y_ - x_)
 
 /-- **Sign identities (`A188` (39)) for `k < 1`**. -/
-lemma sign_ids_lt1 {a b h c e k : ℝ}
+lemma sign_ids_lt1 {a h c k : ℝ}
     (ha : 0 < a) (hh : 0 < h) (hk : 0 < k)
-    (hhk : h < k) (h1 : h ≤ 1) (hk1 : k < 1) (hr : 0 < c - k) (hKh : h < k * a - h * c)
+    (hhk : h < k) (hk1 : k < 1) (hr : 0 < c - k) (hKh : h < k * a - h * c)
     (hW : 0 < c * (1 - h) - a * (1 - k)) :
     let z := 1 - k; let B := 1 - h; let δ := k - h; let r := c - k; let g := 1 + r
     let C := a + B; let K := k * a - h * c
@@ -149,8 +149,8 @@ set_option maxHeartbeats 800000 in
     `P_D ≤ 0` and `(k < 1 → P_E ≤ 0)`. -/
 theorem projectRows (N : NF29 x)
     {a b h c e k s t : ℝ} (LtN : Lt N a b h c e k s t)
-    (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk : 0 < k)
-    (hs : 1 < s) (ht : 0 < t)
+    (ha : 0 < a) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk : 0 < k)
+    (hs : 1 < s)
     (hhk : h < k) (h1 : h ≤ 1) (hha : h < a) (hahs : h * s < a)
     (hck : k < c) (hKh : h < k * a - h * c)
     (hW : 0 < c * (1 - h) - a * (1 - k))
@@ -405,7 +405,7 @@ theorem projectRows (N : NF29 x)
   · -- P_D ≤ 0
     by_cases hk1 : k < 1
     · obtain ⟨-, -, -, -, -, -, -, -, -, -, hΔ_pos, hgMz_pos, -⟩ :=
-        sign_ids_lt1 (b := b) (e := e) ha hh hk hhk h1 hk1 hr hKh hW
+        sign_ids_lt1 ha hh hk hhk hk1 hr hKh hW
       set M := (2 * k - 1) / g + k * z * (c - a - δ) / (g ^ 2 * δ)
       set I := k * z * Ntrue / (g ^ 2 * δ)
       set Δ := k - r * M
@@ -465,7 +465,7 @@ theorem projectRows (N : NF29 x)
   · -- P_E ≤ 0 for k < 1
     intro hk1
     obtain ⟨-, -, -, -, -, -, -, -, -, -, hΔ_pos, -, hCMB_pos⟩ :=
-      sign_ids_lt1 (b := b) (e := e) ha hh hk hhk h1 hk1 hr hKh hW
+      sign_ids_lt1 ha hh hk hhk hk1 hr hKh hW
     set M := (2 * k - 1) / g + k * z * (c - a - δ) / (g ^ 2 * δ)
     set I := k * z * Ntrue / (g ^ 2 * δ)
     set Δ := k - r * M
@@ -665,7 +665,7 @@ lemma coeff_signs {a b h c e k : ℝ}
   have hρ : 0 < rho_of a b h c e k := add_pos (div_pos hH hK) hf
   by_cases hk1 : k < 1
   · obtain ⟨-, hz, hB', hδ, -, -, -, -, -, -, hΔ_pos, hgMz_pos, hCMB_pos⟩ :=
-      sign_ids_lt1 (b := b) (e := e) ha hh hk hhk h1 hk1 hr hKh hW
+      sign_ids_lt1 ha hh hk hhk hk1 hr hKh hW
     have hΔ' : 0 < Δ_of a h c k := by
       unfold Δ_of M_of; simp only [ite_eq_left hk1, show 1 + (c - k) = 1 + c - k by ring] at hΔ_pos ⊢; exact hΔ_pos
     have hmD' : 0 < mD_of a h c k := by
@@ -841,7 +841,7 @@ theorem movePositive {a b h c e k s t x_ y_ : ℝ}
     coeff_signs ha hb hh hc he hk hhk h1 hr hKh hW
   obtain ⟨hl, hmE, -⟩ := hposE hk1
   obtain ⟨hg, hz, -, hδ, hK, -, hid1, -, -, -, -, -, -⟩ :=
-    sign_ids_lt1 (b := b) (e := e) ha hh hk hhk h1 hk1 hr hKh hW
+    sign_ids_lt1 ha hh hk hhk hk1 hr hKh hW
   have hH : 0 < k * b + h * e := add_pos (mul_pos hk hb) (mul_pos hh he)
   have hβ_pos : 0 < β := add_pos (div_pos hb ha) hf
   set u := x_ / y_
@@ -1067,7 +1067,7 @@ def ECPos (a b h c e k s t : ℝ) : Prop :=
    else sub L0 U0)
 
 /-- Combined shape-only endpoint conflict predicate (`A188` §3). -/
-def EC (a b h c e k s t : ℝ) : Prop :=
+def EndpointCondition (a b h c e k s t : ℝ) : Prop :=
   ECNeg a b h c e k s t ∧ (k < 1 → ECPos a b h c e k s t)
 
 /-- **Lemma 4a (`endpointConflictNeg`)**: `ECNeg` rules out any feasible `u` at `y* = min(β, a*f/h)`. -/
@@ -1181,7 +1181,7 @@ def WallECN (N : NF29 x) : Prop :=
   -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
   N.t * -N.a2 ≠ N.s * -N.b2 →
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-    ¬ EC (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
+    ¬ EndpointCondition (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
 set_option maxHeartbeats 800000 in
 /-- **`wallEC_of`**: proves `WallECN` from `Q61`/`Q58` antecedents + `CoreRows.coreRows_of` + `BranchK1`. -/
@@ -1232,7 +1232,7 @@ theorem wallEC_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
   have hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
     have := Edge34.F8_aux H ht h1 hq; linarith
   have hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 :=
-    WallGN.CP_nonpos N hN hD.hOB LtN H hs ht hhk hha hHM hordS
+    WallGN.CP_nonpos N hN hD.hOB LtN H hs hhk hha hHM hordS
   obtain ⟨hAC, -⟩ := Transport.rowsC N hN hD.ha2 hD.hb0 LtN H ht hg hLpos hF8
   have hUC : ⟪x 3 - x 6, x 5 - x 6⟫ < 0 :=
     WallGN.UC_neg N hN hD.hOB hD.hZ LtN H ht hg hLpos hF8 hCP hAC
@@ -1256,7 +1256,7 @@ theorem wallEC_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
   have hcore := CoreRows.coreRows_of N hN hD ht hMH hA hGA hOS hCK hH4 hU hM hK2S hs hq hJ htcse hm1ne
   obtain ⟨hYT, hUY, -, hOAP, hAX_neg, hAX_pos, -, h18, hDQ, -, -, hv_le, hfar_lt, hfar_ge⟩ := hcore
   obtain ⟨x_, y_, hy_pos, hx_pos, -, hy_le, h36a, h36b, hnu_f, hPD, hPE⟩ :=
-    projectRows N LtN H.ha H.hb H.hh H.hc H.he H.hk hs H.ht hhk h1 hha hahs hck hKh hW hj
+    projectRows N LtN H.ha H.hh H.hc H.he H.hk hs hhk h1 hha hahs hck hKh hW hj
       hYT hUY hOAP hAX_neg hAX_pos h18 hDQ hv_le hfar_lt hfar_ge
   by_cases hneg : x_ ≤ f_of c e k
   · obtain ⟨u, hys_pos, hu0, hu1, huf, hpD, hpE⟩ :=

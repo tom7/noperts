@@ -54,7 +54,7 @@ theorem uyt_scalar {a b h e g s t YY nu v : ℝ} (ha : 0 < a) (hg : 0 < g) (hs :
     linear_combination a * h1 + mul_le_mul_of_nonneg_left hv hc
   have h3 : (s * h - a) * g * b + a * (a * g * t - s * e * (a - h)) ≤ 0 := by
     by_contra hc'
-    push_neg at hc'
+    push Not at hc'
     nlinarith [mul_pos hc' hYY]
   linarith [h3]
 

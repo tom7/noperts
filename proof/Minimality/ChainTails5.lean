@@ -82,8 +82,8 @@ private theorem yf_pi24_5_4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   exact ⟨congrFun hzu 0, congrFun hzu 2, congrFun hzu 1⟩
 
 private theorem c_alg (g00 g11 g22 u01 u02 u12 o : ℝ) :
-    w0G g00 g22 g11 u02 u01 u12 + w1G g00 g22 g11 u02 u01 u12 - o * w2G g00 g22 g11 u02 u01 u12 =
-    w0G g00 g11 g22 u01 u02 u12 + w2G g00 g11 g22 u01 u02 u12 - o * w1G g00 g11 g22 u01 u02 u12 := by
+    w0G g22 g11 u02 u01 u12 + w1G g00 g11 u02 u01 u12 - o * w2G g00 g22 u02 u01 u12 =
+    w0G g11 g22 u01 u02 u12 + w2G g00 g11 u01 u02 u12 - o * w1G g00 g22 u01 u02 u12 := by
   dsimp only [w0G, w1G, w2G]; ring
 
 /-- `c2_025 x = c1_025 (x ∘ pi24)` (`pi24` swaps `H_4(x2)` and `H_5(x6)`). -/

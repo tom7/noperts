@@ -410,7 +410,7 @@ theorem j0disp_III (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have tbe := j0asm3_tbe ht0 hst hD hlam
   by_cases hf : s < 1 ∧ vmB x * (t * vmBe x - 1) ≤ (1 - s) * vmA x * (t * vmAl x - (s + t - 1))
   · obtain ⟨hn2, hn7, hz⟩ := j0disp_D05_hyps_IV_gen F hRA hd hs ht0 hst hD hlam hf.1 hf.2
-    exact a131_D05 F hRA hd hs ht0 hst h4 h5 hf.1 hn2 hn7 hz
+    exact a131_D05 F hRA hd ht0 hst h5 hf.1 hn2 hn7 hz
   · have hP2 : s < 1 → (1 - s) * vmA x * (t * vmAl x - (s + t - 1)) < vmB x * (t * vmBe x - 1) :=
       fun h => not_le.1 (fun h' => hf ⟨h, h'⟩)
     have hP6 : (t - 1) * vmB x * vmBe x < (s + t - 1) * vmA x * vmAl x := by
@@ -437,11 +437,11 @@ theorem j0disp_IV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have tbe := j0asm3_tbe ht0 hst hD hlam
   by_cases hf : s < 1 ∧ vmB x * (t * vmBe x - 1) ≤ (1 - s) * vmA x * (t * vmAl x - (s + t - 1))
   · obtain ⟨hn2, hn7, hz⟩ := j0disp_D05_hyps_IV_gen F hRA hd hs ht0 hst hD hlam hf.1 hf.2
-    exact a131_D05 F hRA hd hs ht0 hst h4 h5 hf.1 hn2 hn7 hz
+    exact a131_D05 F hRA hd ht0 hst h5 hf.1 hn2 hn7 hz
   · have hP2 : s < 1 → (1 - s) * vmA x * (t * vmAl x - (s + t - 1)) < vmB x * (t * vmBe x - 1) :=
       fun h => not_le.1 (fun h' => hf ⟨h, h'⟩)
     by_cases hz : (s + t - 1) * vmAl x * vmA x < (t - 1) * vmBe x * vmB x
-    · exact a132_D35p_w F hRA hd hs ht0 hst h4 h5 hcor ht1 (j0disp_D35p_n6_gen ht0 hst ht1 hD hlam) hz
+    · exact a132_D35p_w F hRA hd hs ht0 h4 h5 hcor ht1 (j0disp_D35p_n6_gen ht0 hst ht1 hD hlam) hz
     · have hz' : (t - 1) * vmBe x * vmB x < (s + t - 1) * vmAl x * vmA x :=
         lt_of_le_of_ne (not_lt.1 hz) (fun h => hnotie h.symm)
       have hP6 : (t - 1) * vmB x * vmBe x < (s + t - 1) * vmA x * vmAl x := by nlinarith

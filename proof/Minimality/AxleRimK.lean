@@ -76,7 +76,7 @@ private lemma zmod_neg_one_val {k : ℕ} (hk : 3 ≤ k) : ((-1 : ZMod k)).val = 
 
 private lemma zmod_val_add_one {n : ℕ} (hn : 1 < n) {i : ZMod n} (hi : i.val + 1 < n) :
     (i + 1).val = i.val + 1 := by
-  haveI : Fact (1 < n) := ⟨hn⟩
+  have : Fact (1 < n) := ⟨hn⟩
   rw [ZMod.val_add, ZMod.val_one, Nat.mod_eq_of_lt hi]
 
 private lemma zmod_ne_of_val_ne {n : ℕ} [NeZero n] {i j : ZMod n} (h : i.val ≠ j.val) : i ≠ j :=
@@ -100,8 +100,8 @@ theorem isRupert_of_edgeView_axleRim_k (V M : Finset ℝ³) (u : ℝ³) (hu : u 
     (hz1 : ∀ s : ℕ, 0 < s → s ≤ a.val → ⟪p 0, u⟫ < ⟪p (s : ZMod k), u⟫)
     (hz2 : ∀ s : ℕ, a.val < s → s < k → ⟪p (s : ZMod k), u⟫ < ⟪p 0, u⟫) :
     IsRupert V := by
-  haveI : Fact (1 < k) := ⟨by omega⟩
-  haveI : Fact (1 < k + 1) := ⟨by omega⟩
+  have : Fact (1 < k) := ⟨by omega⟩
+  have : Fact (1 < k + 1) := ⟨by omega⟩
   let w : ℝ³ := p 0 - h • u
   let p' : ZMod (k + 1) → ℝ³ := rimInsert p w
   have hp'_lt_i : ∀ {i : ZMod (k + 1)}, i.val < k → p' i = p (i.val : ZMod k) :=

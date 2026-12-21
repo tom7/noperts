@@ -87,7 +87,7 @@ theorem glc_n8_false (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ =
 
 
 /-- Pure real core of `glc_n7_neg`. -/
-theorem glc_alg (E U V p q r a b n1 n2 : ℝ) (hE : 0 < E) (hU : 0 < U) (p1 : p < 1) (hr : 0 < r)
+theorem glc_alg (E U V p q r a b n1 n2 : ℝ) (hE : 0 < E) (hU : 0 < U) (hr : 0 < r)
     (a0 : a ≤ 0) (b0 : 0 < b) (hQ : 0 ≤ q - b) (hal : 0 < -((p - a) * E + (q - b) * U))
     (g2 : (p - 1) * n1 + (q - 1) * n2 + r * n2 = 0) (g4 : 0 < n2) :
     0 < (-((p - a) * E + (q - b) * U)) * (a * n1 + b * n2 + 0 * n2) +
@@ -275,7 +275,7 @@ theorem glc_n7_neg (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0
   subst s0
 
   rw [g1] at g2
-  have := glc_alg E U V p q r a b n1 n2 hE hU p1 hr a0 b0 hQ hal g2 g4
+  have := glc_alg E U V p q r a b n1 n2 hE hU hr a0 b0 hQ hal g2 g4
   linarith
 
 

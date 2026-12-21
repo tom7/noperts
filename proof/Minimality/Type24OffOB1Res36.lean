@@ -59,7 +59,7 @@ theorem k0OpenRAr_reduce4 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24
     · exact Or.inl r
     · obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
       obtain ⟨-, -, hB3⟩ := resid24_frame_signs h.2.2.1 hO
-      rcases k0asm_rest2 F hkJ h1 h2 hdec hs ht hst hDK hB3 h4 h5 r0 with l | r
+      rcases k0asm_rest2 F hkJ h1 h2 hdec hs ht hst hB3 h4 h5 r0 with l | r
       · exact Or.inl l
       · rcases k0asm_rest3 F hkJ h1 h2 hdec hB3 h4 h5 r with l | r'
         · exact Or.inr (Or.inl l)
@@ -89,7 +89,7 @@ theorem k0OpenRAr_reduce4 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24
     · exact Or.inl (Sym.lexAny_sym F r)
     · have hB3' : 0 < oblX0 (x ∘ Sym.pi24) 4 * oblX2 (x ∘ Sym.pi24) 5 - oblX0 (x ∘ Sym.pi24) 5 * oblX2 (x ∘ Sym.pi24) 4 := by
         rw [e4, e5, g4, g5]; nlinarith
-      rcases k0asm_rest2 (Sym.sym24 F) hkJ' hc' hRA' hdec' ht hs (by linarith) hDK'
+      rcases k0asm_rest2 (Sym.sym24 F) hkJ' hc' hRA' hdec' ht hs (by linarith)
         hB3' (by rw [e4]; exact h5) (by rw [e5]; exact h4) r0 with l | r
       · exact Or.inl (Sym.lexAny_sym F l)
       · rcases k0asm_rest3 (Sym.sym24 F) hkJ' hc' hRA' hdec' hB3' (by rw [e4]; exact h5) (by rw [e5]; exact h4) r with l | r'

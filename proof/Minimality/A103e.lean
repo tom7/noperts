@@ -576,7 +576,7 @@ theorem foot_kj (c : Ctx F s t) :
     rw [z20, z22] at w2
     exact foot2_pure (A := -F.f 2 (x 1)) (p := Yf x 3 0) (m := WallEdges.mm x) (h := WallEdges.hh x)
       (f := Yf x 5 2) (d := Yf x 5 0) (e := Yf x 5 1) (γ := F.f 2 (x 6) - F.f 2 (x 1))
-      (by linarith) (by linarith [E]) (by rw [hp3] at w2; linarith [w2]) c.hf
+      (by linarith) (by linarith [E]) (by rw [hp3] at w2; linarith [w2]) (yf52_pos F)
 
 /-- the reflected cap (mirror construction of `A57.en_refCap`) -/
 theorem cap2_kj (c : Ctx F s t) (hΔ : 0 < Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2) :
@@ -643,8 +643,8 @@ theorem a_lt_one_103f (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) :
   have hcc : 0 < Yf x 4 2 := by
     have := (M4.type24OfFac F).X6_pos (v := 4) (by decide)
     rwa [(TailK1aClose.yf_obl F 4).2.2]
-  have hf := c.hf
-  have hd := c.hd
+  have hf := yf52_pos F
+  have hd := yf50_pos F
   have hde := c.hde
   -- facet 025 sign at x4
   have z20 := F.zero 2 0 (by decide)
@@ -675,10 +675,10 @@ theorem a_lt_one_103f (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) :
     linear_combination (-(Yf x 5 1)) * inc4 + (Yf x 4 1) * inc5
   have hpos := mul_pos hV hΔ
   by_contra hneg; push Not at hneg
-  have he := c.he
+  have he := yf51_pos F
   have hd1 : 1 < Yf x 5 0 := by
     nlinarith [mul_nonneg (sub_nonneg.2 hneg) he.le, mul_pos hb he]
-  have hp := c.hp
+  have hp := A95.hp3 F
   have hsum : 1 - Yf x 3 0 = s * (1 - Yf x 4 0) + t * (1 - Yf x 5 0) := e1
   nlinarith [mul_nonneg hs.le (sub_nonneg.2 hneg), mul_pos ht (sub_pos.2 hd1)]
 
@@ -704,7 +704,7 @@ theorem ij_zero_closed (c : Ctx F s t) (hi : Gm x 0 1 = 0) (hj : Gm x 0 2 = 0) (
   have hk' : Gm x 1 2 < Gm x 0 2 := by rw [hj]; exact lt_of_le_of_ne g12 (by rw [hj] at *; exact hk)
   have h := ineq5 c hk'
   rw [hi, hj] at h
-  nlinarith [mul_pos (mul_pos c.hp g00) (neg_pos.2 (by rw [hj] at hk'; exact hk' : Gm x 1 2 < 0))]
+  nlinarith [mul_pos (mul_pos (A95.hp3 F) g00) (neg_pos.2 (by rw [hj] at hk'; exact hk' : Gm x 1 2 < 0))]
 
 theorem lexany_kj_103f (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hqe : Yf x 3 1 < Yf x 5 1)
     (hK : 1 < Yf x 3 1 + Yf x 3 2)
@@ -714,7 +714,7 @@ theorem lexany_kj_103f (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hqe : Yf x 3 1 < Yf
   have hV1 := Vq103_lt_one F
   have hU1 := Uq103_lt_one F
   have n2C : F.f 2 (x 6) - F.f 2 (x 1) < 0 := by
-    have := n2_C_neg F c.hde c.hf; rwa [F.inner_sub] at this
+    have := n2_C_neg F c.hde (yf52_pos F); rwa [F.inner_sub] at this
   have A3 : 0 < -F.f 3 (x 1) := neg_pos.2 (F.neg 3 1 (by decide))
   have V3a : Vq103 F * (-F.f 3 (x 1)) = F.f 3 (x 6) - F.f 3 (x 1) := by
     unfold Vq103; exact div_mul_cancel₀ _ A3.ne'
@@ -723,12 +723,12 @@ theorem lexany_kj_103f (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hqe : Yf x 3 1 < Yf
   have U0 := fU0_103 F (Vq103 F) (Yf x 5 0) (Yf x 5 2)
   have U2 := fU2_103 F (Vq103 F) (Yf x 5 0) (Yf x 5 2) hV n2C
   have D1 := fD1_103 F (Vq103 F) (Yf x 5 0) (Yf x 5 2)
-  have D3 := fD3_103 F (Vq103 F) (Yf x 5 0) (Yf x 5 2) hV c.hd c.hf V3a
+  have D3 := fD3_103 F (Vq103 F) (Yf x 5 0) (Yf x 5 2) hV (yf50_pos F) (yf52_pos F) V3a
   have D4 := fD4_103 F (Vq103 F) (Yf x 5 0) (Yf x 5 2) hV1
   have D5 := fD5_103 F (Vq103 F) (Yf x 5 0) (Yf x 5 2) hV
-  have D7 := fD7_103 F (Vq103 F) (Yf x 5 0) (Yf x 5 2) hV c.hp hK
+  have D7 := fD7_103 F (Vq103 F) (Yf x 5 0) (Yf x 5 2) hV (A95.hp3 F) hK
   have D8 := fD8_103 F (Vq103 F) (Yf x 5 0) (Yf x 5 2) hV hV1
-  have D6 := fD6_103 F (Vq103 F) (Uq103 F) (Yf x 5 0) (Yf x 5 1) (Yf x 5 2) c.hd c.hf
+  have D6 := fD6_103 F (Vq103 F) (Uq103 F) (Yf x 5 0) (Yf x 5 1) (Yf x 5 2) (yf50_pos F) (yf52_pos F)
     (f_lt_r c) c.dp hU1 hqe inc3 inc5 (ex_103 F 6 3) (ex_103 F 6 5)
   refine ⟨4, inferInstance, rim4_103, {0, 2}, {1, 3, 4, 5, 6, 7, 8}, V3_103 x (Vq103 F) 0 (-1),
     V3_103 x (-(Yf x 5 0)) 0 (-(Yf x 5 2)), V3_103 x 0 1 0, by norm_num, rim4_103_inj,
@@ -765,7 +765,7 @@ theorem kj_closed (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkj : Gm x 1 2 = Gm x 0 
   have hcc : 0 < Yf x 4 2 := by
     have := (M4.type24OfFac F).X6_pos (v := 4) (by decide)
     rwa [(TailK1aClose.yf_obl F 4).2.2]
-  have hr0 : 0 < Yf x 3 2 := lt_trans c.hf (f_lt_r c)
+  have hr0 : 0 < Yf x 3 2 := lt_trans (yf52_pos F) (f_lt_r c)
   -- caps
   have h4 := (Minimality.A8.pkg2 c.hCR c.hr).2.1
   rw [h012_eq F hM22] at h4
@@ -880,7 +880,7 @@ theorem kj_closed (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkj : Gm x 1 2 = Gm x 0 
   obtain ⟨hqe, hcmp⟩ := scalar_103f (g := g) (i := i) (j := j) (y := y) (p := Yf x 3 0) (q := Yf x 3 1)
     (r := Yf x 3 2) (d := Yf x 5 0) (e := Yf x 5 1) (f := Yf x 5 2) (s := s) (t := t) (a := Yf x 4 0)
     (b := Yf x 4 1) (c := Yf x 4 2) (m := m) (h := h) (U := Uq103 F) (V := Vq103 F) (δ := δ)
-    (μ := mu012 x) (u0 := u0) (v0 := v0) hi0 hj0 hY2 hW hΔ c.hp hp1 c.hq0 c.hq hr0 c.hr1 c.hd c.he c.hf
+    (μ := mu012 x) (u0 := u0) (v0 := v0) hi0 hj0 hY2 hW hΔ (A95.hp3 F) hp1 (yf31_pos F) c.hq hr0 c.hr1 (yf50_pos F) (yf51_pos F) (yf52_pos F)
     (f_lt_r c) c.hde hs ht hb hcc ha hm hh hmh' ort h5a h5b e1 e2 e3 hcap1 hμ hcap2 hu0 hv0 hA hδ hB5' hG hP5
     hA0 heq4 hU1 hV hy3 inc5
   have hK : 1 < Yf x 3 1 + Yf x 3 2 := by linarith only [hmh', hm, hh]

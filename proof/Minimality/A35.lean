@@ -753,7 +753,7 @@ theorem algGa {g ab ac bb bc w p q r : ℝ} (hr : 0 < r) (hq : q ≤ 1) (hw : 0 
   have := nonneg_of_mul_nonneg_right h1 hr
   linarith
 
-theorem algC {g i j k w Y α β γ A0 C0 : ℝ} (hg : 0 < g) (hY : 0 < Y) (hw : 0 < w) (hi : 0 ≤ i) (hj : 0 ≤ j)
+theorem algC {g i j k w Y α β γ A0 C0 : ℝ} (hg : 0 < g) (hY : 0 < Y) (hi : 0 ≤ i) (hj : 0 ≤ j)
     (hk : 0 ≤ k) (hK : w * (g * k + i * j) ≤ g * Y - j ^ 2) (hγ : 0 < γ) (hβ : β < w * γ)
     (hA0 : A0 = g * α - i * β - j * γ) (hC0 : C0 = -j * α - k * β + Y * γ) (hA : A0 < 0) : 0 < C0 := by
   have e : g * C0 = (g * Y - j ^ 2) * γ - (g * k + i * j) * β - j * A0 := by
@@ -807,7 +807,7 @@ theorem core (A B C M N D T : ℝ³) {a b c d e f p q r w s t b4 b5 : ℝ}
     (hs : 0 < s) (hs1 : s < 1) (ht : 0 < t) (ht1 : t < 1) (hst : 1 < s + t) (hrf : f ≤ r)
     (hr3 : r = s * c + t * f)
     (hb4 : 0 < b4) (hb5 : 0 < b5) (hb : s * b4 + t * b5 < b5)
-    (hh : ⟪M, D⟫ ≤ 0) (hn : ⟪N, D⟫ ≤ 0) (hF34 : 0 ≤ (s - 1) * ⟪M, D⟫ + t * ⟪N, D⟫)
+    (hh : ⟪M, D⟫ ≤ 0) (hF34 : 0 ≤ (s - 1) * ⟪M, D⟫ + t * ⟪N, D⟫)
     (hT0 : T ≠ 0)
     (hab : ⟪A, B⟫ ≤ 0) (hac : ⟪A, C⟫ ≤ 0) (hbc : ⟪B, C⟫ ≤ 0) (hg : 0 < ⟪A, A⟫) (hY : 0 < ⟪C, C⟫)
     (hmir : ⟪A, A⟫ - ⟪A, C⟫ ≤ w * (⟪C, C⟫ - ⟪A, C⟫))
@@ -873,7 +873,7 @@ theorem core (A B C M N D T : ℝ³) {a b c d e f p q r w s t b4 b5 : ℝ}
   have hβ := algBeta hw ha1 hc he hb4 hec hb7 hγ
   have hC := algC (g := ⟪A, A⟫) (i := -⟪A, B⟫) (j := -⟪A, C⟫) (k := -⟪B, C⟫) (w := w) (Y := ⟪C, C⟫)
     (α := b5 * (a - 1) - b4 * (d - 1)) (β := b5 * b - b4 * e) (γ := b5 * c - b4 * f)
-    (A0 := ⟪A, T⟫) (C0 := ⟪C, T⟫) hg hY hw (by linarith) (by linarith) (by linarith) hK hγ hβ
+    (A0 := ⟪A, T⟫) (C0 := ⟪C, T⟫) hg hY (by linarith) (by linarith) (by linarith) hK hγ hβ
     (by rw [hA0]; ring) (by rw [hC0]; ring) hA
   have hB : ⟪B, T⟫ < 0 := by
     have h1 : e * ⟪B, T⟫ = (1 - d) * ⟪A, T⟫ - f * ⟪C, T⟫ := by
@@ -922,7 +922,7 @@ noncomputable def Tv (x : Fin 7 → ℝ³) : ℝ³ :=
 theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
     (ha1 : Yf x 4 0 < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫)
-    (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0) (hn : ⟪x 5 - x 0, x 4 - x 6⟫ ≤ 0)
+    (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0)
     (hF34 : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫) :
     ⟪x 0 - x 1, Tv x⟫ < 0 ∧ ⟪x 2 - x 1, Tv x⟫ < 0 ∧ 0 < ⟪x 6 - x 1, Tv x⟫ ∧ ⟪x 5 - x 0, Tv x⟫ = 0 ∧
       0 < ⟪x 4 - x 0, Tv x⟫ ∧ ⟪F.N 0, Tv x⟫ < 0 := by
@@ -997,7 +997,7 @@ theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd :
   have key := core (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) (x 4 - x 0) (x 5 - x 0) (x 4 - x 6) (Tv x)
     (b4 := ⟪x 4 - x 0, x 5 - x 0⟫) (b5 := ⟪x 5 - x 0, x 5 - x 0⟫) (w := omega3 x) (r := Yf x 3 2)
     (p := Yf x 3 0) (q := Yf x 3 1) (s := s) (t := t)
-    vM vN vD rfl rfl rfl ha ha1 hb0 hc hd he hf hec hb7 hw hs hs1 ht ht1 hst hrf hr3 hb4 hb5 hb hh hn hF34' hT0
+    vM vN vD rfl rfl rfl ha ha1 hb0 hc hd he hf hec hb7 hw hs hs1 ht ht1 hst hrf hr3 hb4 hb5 hb hh hF34' hT0
     hO.1 hO.2.1 hO.2.2 hg hY hmir (by rw [← vR]; exact hH) hwp hq (by linarith)
   obtain ⟨k1, k2, k3, k4, k5⟩ := key
   refine ⟨k1, k2, k3, k4, k5, ?_⟩
@@ -1021,19 +1021,19 @@ theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd :
 theorem T_signs {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
     (ha1 : Yf x 4 0 < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫)
-    (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0) (hn : ⟪x 5 - x 0, x 4 - x 6⟫ ≤ 0)
+    (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0)
     (hF34 : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫) :
     ⟪x 0 - x 1, Tv x⟫ < 0 ∧ ⟪x 2 - x 1, Tv x⟫ < 0 ∧ 0 < ⟪x 6 - x 1, Tv x⟫ ∧ ⟪x 5 - x 0, Tv x⟫ = 0 ∧
       0 < ⟪x 4 - x 0, Tv x⟫ := by
-  obtain ⟨a, b, c, d, e, -⟩ := T_all hF hd hs1 ha1 hb4 ht1 hb53 hh hn hF34
+  obtain ⟨a, b, c, d, e, -⟩ := T_all hF hd hs1 ha1 hb4 ht1 hb53 hh hF34
   exact ⟨a, b, c, d, e⟩
 
 theorem T_n0 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
     (ha1 : Yf x 4 0 < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫)
-    (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0) (hn : ⟪x 5 - x 0, x 4 - x 6⟫ ≤ 0)
+    (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0)
     (hF34 : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫) : ⟪F.N 0, Tv x⟫ < 0 :=
-  (T_all hF hd hs1 ha1 hb4 ht1 hb53 hh hn hF34).2.2.2.2.2
+  (T_all hF hd hs1 ha1 hb4 ht1 hb53 hh hF34).2.2.2.2.2
 
 end Minimality.A35T
 
@@ -1225,7 +1225,7 @@ theorem m62 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (h9 : P
   rw [real_inner_comm] at e
   nlinarith [mul_pos hβ h8]
 
-theorem a_lt_one {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1)
+theorem a_lt_one {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
     (hs1 : s < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0) (hn : ⟪x 5 - x 0, x 4 - x 6⟫ ≤ 0)
     (hF34 : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫) : Yf x 4 0 < 1 := by
@@ -1309,9 +1309,9 @@ theorem d1res_open38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t
     have e : x 4 - x 6 = (x 4 - x 0) - (x 6 - x 0) := by abel
     rw [e, inner_sub_right, real_inner_comm (x 4 - x 0) (x 5 - x 0), real_inner_comm (x 6 - x 0) (x 5 - x 0)]
     linarith
-  have ha1 := A35M.a_lt_one hF hd hs1 hb4 ht1 hh hn hF34
-  obtain ⟨hA, hB, hC, -, -⟩ := A35T.T_signs hF hd hs1 ha1 hb4 ht1 hb53 hh hn hF34
-  have hN0 := A35T.T_n0 hF hd hs1 ha1 hb4 ht1 hb53 hh hn hF34
+  have ha1 := A35M.a_lt_one hF hs1 hb4 ht1 hh hn hF34
+  obtain ⟨hA, hB, hC, -, -⟩ := A35T.T_signs hF hd hs1 ha1 hb4 ht1 hb53 hh hF34
+  have hN0 := A35T.T_n0 hF hd hs1 ha1 hb4 ht1 hb53 hh hF34
   have eT : Tstar x = A35T.Tv x := rfl
   rw [← eT] at hA hB hC hN0
   exact facts_hnl hF (final_closer hF hs hb4 hb53 hA hB hC hN0)

@@ -837,9 +837,10 @@ theorem right_X12_pf (hr : gA12 x = gA11 x)
   have hxe : ∀ j : Fin 7, x j = x 2 + (wpts F.S.tp j).x • (x 0 - x 2) + (wpts F.S.tp j).y • (x 4 - x 3) +
       (wpts F.S.tp j).z • (x 5 - x 2) := by
     intro j
-    rcases fin7_cases j with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-    · norm_num [wpts]
-      try (simp only [F.x0_eq, F.x1_eq, F.x5_eq, F.x6_eq, htm, hhm, e2, e3, ← hA, ← hB]; module)
+    rcases fin7_cases j with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [wpts]
+    all_goals
+      simp only [F.x0_eq, F.x1_eq, F.x5_eq, F.x6_eq, htm, hhm, e2, e3, ← hA, ← hB]
+      module
   let G : Frame7 x :=
     { base := x 2, u1 := x 0 - x 2, u2 := x 4 - x 3, e := x 5 - x 2, indep := hind
       inner_u1_e := o13, inner_u2_e := o23

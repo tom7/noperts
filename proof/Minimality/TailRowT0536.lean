@@ -70,7 +70,7 @@ theorem ne_all {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     | (simp [H.hY0, H.hY1, H.hY2, H.hY6] at h0 h1 h2; linarith)
     | (have hh := H.d4; (first | rw [h] at hh | rw [← h] at hh); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hh; linarith)
     | (have hh := H.d5; (first | rw [h] at hh | rw [← h] at hh); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hh; linarith)
-    | (have hh := H.a1; (first | rw [h] at hh | rw [← h] at hh); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hh; linarith)
+    | (have hh := H.a1; rw [h] at hh; simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hh; linarith)
 
 theorem t0536c_051 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 5 - Y 0, Y 1 - Y 0, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by

@@ -97,28 +97,26 @@ theorem x6x3_eq (F : S0xFac 9 s0x_S24 x) :
 theorem Ctx.kj (c : Ctx F s t) : Gm x 1 2 ≤ Gm x 0 2 :=
   kj_of_guard F c.hCR c.hq c.hr c.e3 c.hJ
 
-theorem Ctx.hp (c : Ctx F s t) : 0 < Yf x 3 0 := A95.hp3 F
-
-theorem Ctx.he (c : Ctx F s t) : 0 < Yf x 5 1 := by
+theorem yf51_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 5 1 := by
   have y := TailK1aClose.yf_obl F 5
   rw [y.2.1]; exact (M4.type24OfFac F).X2_pos (v := 5) (by decide)
 
-theorem Ctx.hd (c : Ctx F s t) : 0 < Yf x 5 0 := by
+theorem yf50_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 5 0 := by
   have y := TailK1aClose.yf_obl F 5
   rw [y.1]; exact (M4.type24OfFac F).X0_pos (v := 5) (by decide)
 
-theorem Ctx.hf (c : Ctx F s t) : 0 < Yf x 5 2 := by
+theorem yf52_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 5 2 := by
   have y := TailK1aClose.yf_obl F 5
   rw [y.2.2]; exact (M4.type24OfFac F).X6_pos (v := 5) (by decide)
 
-theorem Ctx.hq0 (c : Ctx F s t) : 0 < Yf x 3 1 := by
+theorem yf31_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 1 := by
   have y := TailK1aClose.yf_obl F 3
   rw [y.2.1]; exact (M4.type24OfFac F).X2_pos (v := 3) (by decide)
 
 theorem Ctx.hde (c : Ctx F s t) : 1 < Yf x 5 0 + Yf x 5 1 := by
   have hO : OB1 x := c.hCR.1
   obtain ⟨g11, g00, g01, g02, g12⟩ := a46_gram F hO
-  have hf := c.hf
+  have hf := yf52_pos F
   obtain ⟨-, -, hM, -⟩ := FootView012b.v012_pos_of_ob1 F hO
   have hM22 : M22_012 x ≠ 0 := by rw [M22_012_eq]; exact hM.ne'
   have h5 := (A8.pkg2 c.hCR c.hr).2.2.2
@@ -206,9 +204,9 @@ theorem alg_flr {p q r d e f m u v : ℝ} (hp : 0 < p) (hq : 0 < q) (hf : 0 < f)
 /-! ### the three geometric inputs -/
 
 /-- facet 7 strict support at 5 -/
-theorem Ctx.hs7 (c : Ctx F s t) :
+theorem facet7_support (F : S0xFac 9 s0x_S24 x) :
     Yf x 3 0 * (Yf x 5 1 + Yf x 5 2 - 1) < Yf x 5 0 * (Yf x 3 1 + Yf x 3 2 - 1) := by
-  have hp := c.hp
+  have hp := A95.hp3 F
   have a7 : 0 < -F.f 7 (x 1) := neg_pos.2 (F.neg 7 1 (by decide))
   have e73 : F.f 7 (x 3) - F.f 7 (x 1) = Yf x 3 0 * (F.f 7 (x 0) - F.f 7 (x 1)) +
       Yf x 3 1 * (F.f 7 (x 2) - F.f 7 (x 1)) + Yf x 3 2 * (F.f 7 (x 6) - F.f 7 (x 1)) := by
@@ -231,12 +229,12 @@ theorem Ctx.hs7 (c : Ctx F s t) :
 
 /-- `f < r` (Astra A93 1c, first paragraph). -/
 theorem f_lt_r (c : Ctx F s t) : Yf x 5 2 < Yf x 3 2 := by
-  have hp := c.hp
-  have hq0 := c.hq0
-  have hf := c.hf
+  have hp := A95.hp3 F
+  have hq0 := yf31_pos F
+  have hf := yf52_pos F
   have A2 : 0 < -F.f 2 (x 1) := neg_pos.2 (F.neg 2 1 (by decide))
   have A3 : 0 < -F.f 3 (x 1) := neg_pos.2 (F.neg 3 1 (by decide))
-  have n2C := n2_C_neg F c.hde c.hf
+  have n2C := n2_C_neg F c.hde (yf52_pos F)
   rw [F.inner_sub] at n2C
   have e25 : F.f 2 (x 5) - F.f 2 (x 1) = Yf x 5 0 * (F.f 2 (x 0) - F.f 2 (x 1)) +
       Yf x 5 1 * (F.f 2 (x 2) - F.f 2 (x 1)) + Yf x 5 2 * (F.f 2 (x 6) - F.f 2 (x 1)) := by
@@ -287,11 +285,9 @@ theorem f_lt_r (c : Ctx F s t) : Yf x 5 2 < Yf x 3 2 := by
         first
           | linear_combination Yf x 3 2 * hm - e23
           | linear_combination Yf x 3 2 * hm + e23
-          | linear_combination -(Yf x 3 2 * hm) - e23
-          | linear_combination -(Yf x 3 2 * hm) + e23
       rw [e]; linarith
     exact pos_of_mul_pos_left this A2.le
-  have hA := c.hs7
+  have hA := facet7_support F
   exact alg_flr hp hq0 hf c.hr1 hm0 hu0 hmf hP hD hv0 hΛ (by linarith)
 
 set_option maxHeartbeats 2000000 in
@@ -303,11 +299,11 @@ theorem eq4_of_kj (c : Ctx F s t) (hkj : Gm x 1 2 = Gm x 0 2) :
   obtain ⟨g11, g00, g01, g02, g12⟩ := a46_gram F c.hCR.1
   have g22 := Gm22_pos (x := x) F
   have hfr := f_lt_r c
-  have hp := c.hp
+  have hp := A95.hp3 F
   have hr1 := c.hr1
   have Δne := det3_e026_ne F
-  have n8 := n8_posb F c.hq0 c.hr c.hJ hp
-  have n2C := n2_C_neg F c.hde c.hf
+  have n8 := n8_posb F (yf31_pos F) c.hr c.hJ hp
+  have n2C := n2_C_neg F c.hde (yf52_pos F)
   have f2 : F.f 3 (x 2) < 0 := F.neg 3 2 (by decide)
   have f4 : F.f 4 (x 2) < 0 := F.neg 4 2 (by decide)
   have f6 : F.f 6 (x 0) < 0 := F.neg 6 0 (by decide)
@@ -586,8 +582,8 @@ theorem P0_5 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) :
   obtain ⟨g11, g00, g01, g02, g12⟩ := a46_gram F c.hCR.1
   have g22 := Gm22_pos (x := x) F
   obtain ⟨e00, e01, e02, e11, e12, e22⟩ := gm_inner x
-  have hp := c.hp
-  have hq0 := c.hq0
+  have hp := A95.hp3 F
+  have hq0 := yf31_pos F
   have g12n : Gm x 1 2 < 0 := by linarith
   have cs : Gm x 1 2 * Gm x 1 2 ≤ Gm x 1 1 * Gm x 2 2 := by
     rw [e11, e12, e22]; exact real_inner_mul_inner_self_le (x 2 - x 1) (x 6 - x 1)
@@ -606,8 +602,8 @@ theorem P0_5 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) :
   have z86 : F.f 8 (x 6) = 0 := F.zero 8 6 (by decide)
   have z62 : F.f 6 (x 2) = 0 := F.zero 6 2 (by decide)
   have n2C : F.f 2 (x 6) - F.f 2 (x 1) < 0 := by
-    have := n2_C_neg F c.hde c.hf; rwa [F.inner_sub] at this
-  have n8p := n8_posb F c.hq0 c.hr c.hJ hp
+    have := n2_C_neg F c.hde (yf52_pos F); rwa [F.inner_sub] at this
+  have n8p := n8_posb F (yf31_pos F) c.hr c.hJ hp
   rw [F.inner_sub] at n8p
   obtain ⟨A8, B8⟩ := n8AB5 F hq0 c.hr c.hJ hp
   have hSu := c.su_gm
@@ -655,8 +651,8 @@ theorem nearP5 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) (ℓ : ℝ × ℝ → 
   obtain ⟨g11, g00, g01, g02, g12⟩ := a46_gram F c.hCR.1
   have g22 := Gm22_pos (x := x) F
   obtain ⟨e00, e01, e02, e11, e12, e22⟩ := gm_inner x
-  have hp := c.hp
-  have hq0 := c.hq0
+  have hp := A95.hp3 F
+  have hq0 := yf31_pos F
   have g12n : Gm x 1 2 < 0 := by linarith
   have cs : Gm x 1 2 * Gm x 1 2 ≤ Gm x 1 1 * Gm x 2 2 := by
     rw [e11, e12, e22]; exact real_inner_mul_inner_self_le (x 2 - x 1) (x 6 - x 1)
@@ -675,8 +671,8 @@ theorem nearP5 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) (ℓ : ℝ × ℝ → 
   have z86 : F.f 8 (x 6) = 0 := F.zero 8 6 (by decide)
   have z62 : F.f 6 (x 2) = 0 := F.zero 6 2 (by decide)
   have n2C : F.f 2 (x 6) - F.f 2 (x 1) < 0 := by
-    have := n2_C_neg F c.hde c.hf; rwa [F.inner_sub] at this
-  have n8p := n8_posb F c.hq0 c.hr c.hJ hp
+    have := n2_C_neg F c.hde (yf52_pos F); rwa [F.inner_sub] at this
+  have n8p := n8_posb F (yf31_pos F) c.hr c.hJ hp
   rw [F.inner_sub] at n8p
   obtain ⟨A8, B8⟩ := n8AB5 F hq0 c.hr c.hJ hp
   have hSu := c.su_gm
@@ -839,7 +835,7 @@ theorem gram_pos6 (F : S0xFac 9 s0x_S24 x) :
   linarith
 
 theorem alg6 {g X Y i j k p q d e : ℝ} (g00 : 0 < g) (g11 : 0 < X) (g22 : 0 < Y) (hi0 : 0 ≤ i)
-    (hj0 : 0 ≤ j) (hkj : 0 < k - j) (hk0 : 0 < k)
+    (hj0 : 0 ≤ j) (hk0 : 0 < k)
     (hdet : 0 < g * X * Y + 2 * (-i) * (-k) * (-j) - g * (-k) ^ 2 - X * (-j) ^ 2 - Y * (-i) ^ 2)
     (hp : 0 < p) (hd : 0 < d) (h5 : p * (g * k + i * j) ≤ q * (i * k + j * X))
     (h6 : d * (g * k + i * j) ≤ e * (i * k + j * X)) :
@@ -883,16 +879,16 @@ theorem ineq6' (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2)
   have g22 := Gm22_pos (x := x) F
   have hdet := gram_pos6 F
   have hfr := f_lt_r c
-  have hp := c.hp
-  have hq0 := c.hq0
-  have hd := c.hd
-  have he := c.he
-  have hf := c.hf
+  have hp := A95.hp3 F
+  have hq0 := yf31_pos F
+  have hd := yf50_pos F
+  have he := yf51_pos F
+  have hf := yf52_pos F
   have hr1 := c.hr1
   have Δne := det3_e026_ne F
   have hΔ := mul_self_pos.2 Δne
-  have n8 := n8_posb F c.hq0 c.hr c.hJ hp
-  have n2C := n2_C_neg F c.hde c.hf
+  have n8 := n8_posb F (yf31_pos F) c.hr c.hJ hp
+  have n2C := n2_C_neg F c.hde (yf52_pos F)
   have f2 : F.f 3 (x 2) < 0 := F.neg 3 2 (by decide)
   have f4 : F.f 4 (x 2) < 0 := F.neg 4 2 (by decide)
   have f2' : F.f 2 (x 1) < 0 := F.neg 2 1 (by decide)
@@ -937,7 +933,7 @@ theorem ineq6' (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2)
   have h5' : Yf x 3 0 * (g * k + i * j) ≤ Yf x 3 1 * (i * k + j * X) := by linarith
   have h6' : Yf x 5 0 * (g * k + i * j) ≤ Yf x 5 1 * (i * k + j * X) := by linarith
   -- algebra
-  obtain ⟨hD, hU, hT, hder3, hder5⟩ := alg6 g00 g11 g22 hi0 hj0 hkq hk0 hdet hp hd h5' h6'
+  obtain ⟨hD, hU, hT, hder3, hder5⟩ := alg6 g00 g11 g22 hi0 hj0 hk0 hdet hp hd h5' h6'
   -- choose z
   obtain ⟨z0, hz0, hall⟩ := small_many6
     [ -- n2
@@ -1037,18 +1033,18 @@ theorem Ctx.pe (c : Ctx F s t) : Yf x 3 0 * Yf x 5 1 < Yf x 5 0 * Yf x 3 1 := by
   obtain ⟨g11, g00, g01, g02, g12⟩ := a46_gram F c.hCR.1
   rcases c.kj.lt_or_eq with hlt | heq
   · refine alg_kgj (T := Gm x 0 1 * Gm x 1 2 - Gm x 0 2 * Gm x 1 1)
-      (U := Gm x 0 1 * Gm x 0 2 - Gm x 0 0 * Gm x 1 2) c.hp c.hd ?_ (ineq5 c hlt) (ineq6 c hlt)
+      (U := Gm x 0 1 * Gm x 0 2 - Gm x 0 0 * Gm x 1 2) (A95.hp3 F) (yf50_pos F) ?_ (ineq5 c hlt) (ineq6 c hlt)
     nlinarith [mul_nonneg (neg_nonneg.2 g01) (neg_nonneg.2 g12),
       mul_nonneg (neg_nonneg.2 g02) g11.le]
   · have hSu := c.su_gm
     rw [heq] at hSu
     have h4 := eq4_of_kj c heq
-    refine alg_kj (g := Gm x 0 0) (i := -Gm x 0 1) (X := Gm x 1 1) c.hp c.he (by linarith)
+    refine alg_kj (g := Gm x 0 0) (i := -Gm x 0 1) (X := Gm x 1 1) (A95.hp3 F) (yf51_pos F) (by linarith)
       (by linarith) (by nlinarith) (by nlinarith)
 
 theorem Ctx.dp (c : Ctx F s t) : Yf x 3 0 < Yf x 5 0 := by
   have hpe := c.pe
-  have hp := c.hp
+  have hp := A95.hp3 F
   have a6 : 0 < -F.f 6 (x 1) := neg_pos.2 (F.neg 6 1 (by decide))
   have a7 : 0 < -F.f 7 (x 1) := neg_pos.2 (F.neg 7 1 (by decide))
   have e63 : F.f 6 (x 3) - F.f 6 (x 1) = Yf x 3 0 * (F.f 6 (x 0) - F.f 6 (x 1)) +

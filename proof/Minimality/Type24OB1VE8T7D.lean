@@ -70,7 +70,7 @@ theorem ve8_v3_noA03_w (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hC : Cbar
         ⟪x 5, a2v3 x F⟫ < ⟪x 0, a2v3 x F⟫ ∧ ⟪x 5, a2v3 x F⟫ < ⟪x 3, a2v3 x F⟫) := by
   rintro ⟨-, h63, -, -⟩
   have hpos := ve8_v3_noA03_w_pos x F hb3 hN3 h63
-  obtain ⟨β, γ, hβ, hγ, hv⟩ := ve8_v3_cone x F hC hb3 hN3 h4
+  obtain ⟨β, γ, hβ, hγ, hv⟩ := ve8_v3_cone x F hb3 hN3 h4
   have hu : 0 < ⟪x 3 - x 6, a2v3 x F⟫ := by
     rw [inner_sub_left]; linarith
   rw [hv, inner_add_right, real_inner_smul_right, real_inner_smul_right] at hu

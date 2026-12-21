@@ -20,7 +20,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 theorem c1t_main (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
     (h4 : 1 ≤ oblX0 x 4) (hR : ResC1T x t) : Gen.LexAny F := by
   have hR' := resB1T_of_resC1T hR
   have hd' : (x ∘ pi24) 3 - (x ∘ pi24) 0 =
@@ -28,6 +28,6 @@ theorem c1t_main (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     simp only [Function.comp_apply, pi24_0, pi24_3, pi24_4, pi24_5, hd]; abel
   have h5 : 1 ≤ oblX0 (x ∘ pi24) 5 := by
     rw [oblX0_comp_pi24]; simpa [pi24_5] using h4
-  exact lexAny_sym F (vstar_main (sym24 F) hd' ht hs h5 hR')
+  exact lexAny_sym F (vstar_main (sym24 F) hd' ht h5 hR')
 
 end Minimality.T24.OSpec

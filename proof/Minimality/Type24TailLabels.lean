@@ -339,7 +339,7 @@ under `S0xFac 9 s0x_S24 x`, `CbarIn x`, the Lemma-M decomposition `x 3 - x 0 = s
 (`g3` and `g6` not both tied simultaneously), the lex leaf predicate of `L1` for
 `ob1_frame_cover_lex` proves `IsRupert (univ.image x)`. -/
 theorem edgeLeaf_L1_of_tail {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+    {s t : ℝ} (hs : 0 < s)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg0 : 1 < oblX2 x 3) (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg2 : 1 < t)
     (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
@@ -587,7 +587,7 @@ under `S0xFac 9 s0x_S24 x`, `CbarIn x`, the Lemma-M decomposition `x 3 - x 0 = s
 (`g3` and `g6` not both tied simultaneously), the lex leaf predicate of `L2` for
 `ob1_frame_cover_lex` proves `IsRupert (univ.image x)`. -/
 theorem edgeLeaf_L2_of_tail {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+    {s t : ℝ} (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg4 : 1 < oblX6 x 3) (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6))
     (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5)) (hg7 : 1 < s)

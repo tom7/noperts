@@ -162,7 +162,7 @@ theorem hlt_j (c : WCtx x F s t)
     have : 0 < (sdOf x).m * (sdOf x).u * (sdOf x).θ :=
       mul_pos (mul_pos a.hm (by linarith [b.hu1])) a.hθ0
     nlinarith [mul_nonneg hl0.le (sub_nonneg.2 hge)]
-  have key : D96J x < ((sdOf x).lam - (sdOf x).m) * (sdOf x).θ := fb21_g (D := D96J x) a.hp a.hm a.hh a.hθ0 a.hθ1 a.hd0 hl0 a.hl1 b.hu1 b.hv0 b.e1 hRv rfl hDb k3 hpu hQ Qmu Qh hlt
+  have key : D96J x < ((sdOf x).lam - (sdOf x).m) * (sdOf x).θ := fb21_g (D := D96J x) a.hm a.hθ0 a.hθ1 a.hd0 hl0 b.hu1 b.hv0 b.e1 hRv rfl hDb k3 hpu hQ Qmu Qh hlt
   have hpl : (sdOf x).p * l96J x = (sdOf x).lam - (sdOf x).m := by
     unfold l96J; have := a.hp.ne'; field_simp
   have hlp : 0 < l96J x := l96_posJ c hQ
@@ -222,7 +222,7 @@ theorem d3xa_j (c : WCtx x F s t)
   have hθ : WallEdges.chi x = (sdOf x).θ * DD x := hch
   have hth : th x = (sdOf x).θ := rfl
   rw [hdl, hθ, hth] at gB gG gE
-  exact d3sJ (xs := xs0) (QQ := QQ x) (PP := PP x) (DD := DD x) _ _ _ _ _ _ _ _ _ _ a.hp a.hm a.hh a.hθ0 a.hθ1 a.hd0 hDD hl
+  exact d3sJ (xs := xs0) (QQ := QQ x) (PP := PP x) (DD := DD x) _ _ _ _ _ _ _ _ _ _ a.hp a.hm a.hh a.hθ0 a.hd0 hl
     (by linarith) c8.c1 he hDb hQd hPP (by linear_combination gB) (by linear_combination gG)
     (by linear_combination gE)
 

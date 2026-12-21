@@ -143,7 +143,7 @@ theorem wallXLex_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
   have hordS : (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) <
       N.s * (N.h2 * N.b0 + N.h0 * -N.b2 - N.h2 + N.h0) := by
     have := hOS hs.le hq hJ; linarith
-  have hCP := WallGN.CP_nonpos N hN hD.hOB LtN H hs ht hhk hha hHM hordS
+  have hCP := WallGN.CP_nonpos N hN hD.hOB LtN H hs hhk hha hHM hordS
   have hck : N.h2 ≤ -N.a2 := hCK hs hq
   have hsa : N.h0 * N.s < -N.a0 := (hGN hs hq hJ).2
   have hh0 : 0 < N.h0 := H.hh

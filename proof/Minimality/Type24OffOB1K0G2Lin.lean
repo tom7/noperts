@@ -197,7 +197,7 @@ set_option maxHeartbeats 800000 in
 theorem k0g2_lin (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hDK : k0DK x ≤ 0)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (hB2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
@@ -314,7 +314,7 @@ theorem k0g2_lin (F : S0xFac 9 s0x_S24 x)
 theorem k0g2_h236 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hDK : k0DK x ≤ 0)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (hB2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
@@ -322,7 +322,7 @@ theorem k0g2_h236 (F : S0xFac 9 s0x_S24 x)
     (ht1 : 1 < t) (hs1 : 1 < s) :
     (F.f 2 (x 6) < F.f 2 (x 1) ∧ F.f 3 (x 6) < F.f 3 (x 1) ∧ F.f 6 (x 6) < F.f 6 (x 1)) := by
   obtain ⟨p, q, r, -, -, -, -, -, -, -, -, -, -, -, -, -, h⟩ :=
-    k0g2_lin F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
+    k0g2_lin F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1
   exact h
 
 
@@ -389,7 +389,7 @@ theorem k0g2_vecs {s t : ℝ} (p q r b g : ℝ)
 theorem k0g2_h16 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hDK : k0DK x ≤ 0)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (hB2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
@@ -397,7 +397,7 @@ theorem k0g2_h16 (F : S0xFac 9 s0x_S24 x)
     (ht1 : 1 < t) (hs1 : 1 < s) (hG26 : 0 ≤ ⟪x 2 - x 1, x 6 - x 1⟫) :
     ⟪x 1, x 2 - x 0⟫ < ⟪x 6, x 2 - x 0⟫ := by
   obtain ⟨p, q, r, -, hspan, -, hp, hq, hr, hr1, hrg, hqb, hpm, hY, hZ, -, -⟩ :=
-    k0g2_lin F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
+    k0g2_lin F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1
   obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hDK h4 hs1
   have hx2 : x 2 - x 4 = vmAl x • (x 0 - x 4) + vmBe x • (x 3 - x 4) + vmGa x • (x 6 - x 4) :=
     vm_span F hc hRA hdec (x 2 - x 4)
@@ -416,7 +416,7 @@ theorem k0g2_h16 (F : S0xFac 9 s0x_S24 x)
 theorem k0g2_G01_of_psi (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hDK : k0DK x ≤ 0)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (hB2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
@@ -426,7 +426,7 @@ theorem k0g2_G01_of_psi (F : S0xFac 9 s0x_S24 x)
       (1 - p) * (vmAl x - p) * (vmBe x + vmGa x - 1) - vmAl x * r * (vmGa x - r) ≤ 0) :
     ⟪x 0 - x 1, x 2 - x 1⟫ ≤ 0 := by
   obtain ⟨p, q, r, ⟨hpd, -, hrd⟩, hspan, -, hp, hq, hr, hr1, hrg, hqb, hpm, hY, hZ, -, -⟩ :=
-    k0g2_lin F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
+    k0g2_lin F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1
   obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hDK h4 hs1
   have hg := vm_gamma_pos F hc hRA hdec
   have hx2 : x 2 - x 4 = vmAl x • (x 0 - x 4) + vmBe x • (x 3 - x 4) + vmGa x • (x 6 - x 4) :=

@@ -101,9 +101,8 @@ private lemma rim021465_contra (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facet
   have hj5 : j ≤ 5 := by omega
   have hl5 : l ≤ 5 := by omega
   have hr5 : r' ≤ 5 := by omega
-  interval_cases i <;> interval_cases j <;> interval_cases l <;> interval_cases r'
-  all_goals
-    first | (exfalso; omega) | skip
+  interval_cases i <;> interval_cases j <;> interval_cases l <;> interval_cases r' <;>
+    norm_num at hij hjl hlr
   all_goals
     rcases hc with hc | hc <;>
     · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
@@ -520,7 +519,7 @@ theorem step2a (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x
       have hl5 : l ≤ 5 := by omega
       have hr5 : r' ≤ 5 := by omega
       interval_cases i <;> interval_cases j <;> interval_cases l <;> interval_cases r' <;>
-        try (exfalso; omega)
+        norm_num at hij hjl hlr
       all_goals
         rcases hc with hc | hc <;>
         · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
@@ -673,7 +672,7 @@ theorem step2b (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x
       have hl4 : l ≤ 4 := by omega
       have hr4 : r' ≤ 4 := by omega
       interval_cases i <;> interval_cases j <;> interval_cases l <;> interval_cases r' <;>
-        try (exfalso; omega)
+        norm_num at hij hjl hlr
       all_goals
         rcases hc with hc | hc <;>
         · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
@@ -724,7 +723,7 @@ theorem step2b (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x
       have hl4 : l ≤ 4 := by omega
       have hr4 : r' ≤ 4 := by omega
       interval_cases i <;> interval_cases j <;> interval_cases l <;> interval_cases r' <;>
-        try (exfalso; omega)
+        norm_num at hij hjl hlr
       all_goals
         rcases hc with hc | hc <;>
         · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
@@ -756,7 +755,7 @@ theorem step2b (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x
       have hl4 : l ≤ 4 := by omega
       have hr4 : r' ≤ 4 := by omega
       interval_cases i <;> interval_cases j <;> interval_cases l <;> interval_cases r' <;>
-        first | (exfalso; omega) | skip
+        norm_num at hij hjl hlr
       all_goals
         rcases hc with hc | hc <;>
         · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
@@ -903,7 +902,7 @@ theorem step3_le (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6
     have hl4 : l ≤ 4 := by omega
     have hr4 : r' ≤ 4 := by omega
     interval_cases i <;> interval_cases j <;> interval_cases l <;> interval_cases r' <;>
-      first | (exfalso; omega) | skip
+      norm_num at hij hjl hlr
     all_goals
       rcases hc with hc | hc <;>
       · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
@@ -1107,8 +1106,8 @@ private lemma rim021465_U_contra (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.fac
   have hj5 : j ≤ 5 := by omega
   have hl5 : l ≤ 5 := by omega
   have hr5 : r' ≤ 5 := by omega
-  interval_cases i <;> interval_cases j <;> interval_cases l <;> interval_cases r'
-  all_goals try (exfalso; omega)
+  interval_cases i <;> interval_cases j <;> interval_cases l <;> interval_cases r' <;>
+    norm_num at hij hjl hlr
   all_goals
     rcases hc with hc | hc <;>
     · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
@@ -1145,8 +1144,8 @@ private lemma rim01465_U_contra (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.face
   have hj4 : j ≤ 4 := by omega
   have hl4 : l ≤ 4 := by omega
   have hr4 : r' ≤ 4 := by omega
-  interval_cases i <;> interval_cases j <;> interval_cases l <;> interval_cases r'
-  all_goals try (exfalso; omega)
+  interval_cases i <;> interval_cases j <;> interval_cases l <;> interval_cases r' <;>
+    norm_num at hij hjl hlr
   all_goals
     rcases hc with hc | hc <;>
     · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
@@ -1159,7 +1158,7 @@ private lemma rim01465_U_contra (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.face
 
 /-- **T3 Step 3 (`1 < s`, `s < a`)**: with `⟪U, D⟫ = 0` and `⟪B, C⟫ < 0`,
     view `(-U, B, C)` closes rim `02465`, `021465`, or `01465`. -/
-theorem step3_gt (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x)
+theorem step3_gt (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hh1 : h = 1) (hk1 : k = 1) (hs1 : 1 < s) (hsa : s < a)
     (hUD : ⟪x 3 - x 6, x 5 - x 1⟫ = 0)
@@ -1323,7 +1322,7 @@ theorem step3_gt (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6
     have hl4 : l ≤ 4 := by omega
     have hr4 : r' ≤ 4 := by omega
     interval_cases i <;> interval_cases j <;> interval_cases l <;> interval_cases r' <;>
-      (try exfalso; omega)
+      norm_num at hij hjl hlr
     all_goals
       rcases hc with hc | hc <;>
       · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
@@ -1404,7 +1403,7 @@ theorem tieHK_lex (N : NF29 x) (hOB : OB6 x)
             · exact absurd hUC0 h
             · exact h
           exact lt_of_le_of_ne hOB.2.2 hBC_ne
-        exact step3_gt N hn hOB L H hh1 hk1 hs_gt hsa hUD hUP0 hBC hDv hPv hx2v
+        exact step3_gt N hn L H hh1 hk1 hs_gt hsa hUD hUP0 hBC hDv hPv hx2v
       · exact step3_s1 N hn L H hh1 hk1 hs_eq.symm (by linarith only [hs_eq, hsa]) hUD hDv hx2D
 
 end step3

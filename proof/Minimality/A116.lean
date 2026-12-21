@@ -38,13 +38,13 @@ theorem lexany_view_116 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2)
     (h1 : ⟪x 1, V3_103 x α β (-1)⟫ < ⟪x 0, V3_103 x α β (-1)⟫)
     (h2 : ⟪x 2, V3_103 x α β (-1)⟫ < ⟪x 5, V3_103 x α β (-1)⟫) : Gen.LexAny F := by
   have n2C : F.f 2 (x 6) - F.f 2 (x 1) < 0 := by
-    have := n2_C_neg F c.hde c.hf; rwa [F.inner_sub] at this
+    have := n2_C_neg F c.hde (yf52_pos F); rwa [F.inner_sub] at this
   have A3 : 0 < -F.f 3 (x 1) := neg_pos.2 (F.neg 3 1 (by decide))
   have hUe : Uq103 F * (-F.f 3 (x 1)) = F.f 3 (x 2) - F.f 3 (x 1) := by
     unfold Uq103; exact div_mul_cancel₀ _ A3.ne'
   have hVe : Vq103 F * (-F.f 3 (x 1)) = F.f 3 (x 6) - F.f 3 (x 1) := by
     unfold Vq103; exact div_mul_cancel₀ _ A3.ne'
-  have a7 := a7_103 F c.hp hK
+  have a7 := a7_103 F (A95.hp3 F) hK
   have hβ1 : β ≤ 1 := by linarith
   -- facet signs
   have s0 : 0 < ⟪F.N 0, V3_103 x α β (-1)⟫ := by
@@ -121,7 +121,7 @@ theorem row6_116 (c : Ctx F s t) (hqe : Yf x 3 1 < Yf x 5 1) :
       (1 - Yf x 3 1) * (-F.f 6 (x 1)) := by linarith [hE3]
   have G2 : Yf x 5 0 * (F.f 6 (x 0) - F.f 6 (x 1)) + Yf x 5 2 * (F.f 6 (x 6) - F.f 6 (x 1)) =
       (1 - Yf x 5 1) * (-F.f 6 (x 1)) := by linarith [hE5]
-  exact d6_pure_103 c.hd c.hf hβ0 (f_lt_r c) c.dp hU1 hqe G1 G2 inc3 inc5
+  exact d6_pure_103 (yf50_pos F) (yf52_pos F) hβ0 (f_lt_r c) c.dp hU1 hqe G1 G2 inc3 inc5
 
 /-- the closer F1 for `k > j`: view `T = alpha A + beta B - C` with `alpha = V - (|U|+1) delta`, `beta = delta`.
 Residual scalar condition `hE` (Gram names, `V = Vq103 F`):
@@ -159,8 +159,8 @@ theorem f1_closed_116 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hqe : Yf x 3 1 < Yf 
   set f := Yf x 5 2 with hf_def
   set V := Vq103 F with hV_def
   set U := Uq103 F with hU_def
-  have hd := c.hd
-  have hf := c.hf
+  have hd := yf50_pos F
+  have hf := yf52_pos F
   have r6 := row6_116 c hqe
   have B6 : 0 < -F.f 6 (x 1) := neg_pos.2 (F.neg 6 1 (by decide))
   -- coefficients

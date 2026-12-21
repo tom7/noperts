@@ -614,7 +614,7 @@ theorem ineq10_scalar (F z w u c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (
     exact pos_of_mul_pos_left this hD.le
   obtain ⟨hα, -⟩ := alpha_rel S F z u hF hz hu
   exact Minimality.A120L.ineq10 (n := p + (q + r - 1)) (by ring) S.hp0 (pK S F z w hF hz hw) S.hq1 S.hr1 hz0 hz1
-    hF0 hu0 (delta_eq S u hu) hα hn1 hc00 hc01 h5 (wbound S F z w hF hz hw) (h13 S F z w c0 hF hz hw hc0)
+    hF0 hu0 (delta_eq S u hu) hα hn1 hc01 h5 (wbound S F z w hF hz hw) (h13 S F z w c0 hF hz hw hc0)
     (hPalpha S F z w u c0 hF hz hw hu hc0) (delta_lt_r S)
 
 end
@@ -663,7 +663,7 @@ theorem h10_of_ctx (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < Gm x 0
   have hcc : 0 < Yf x 4 2 := by
     have := (M4.type24OfFac F).X6_pos (v := 4) (by decide)
     rwa [(TailK1aClose.yf_obl F 4).2.2]
-  have hr0 : 0 < Yf x 3 2 := lt_trans c.hf (f_lt_r c)
+  have hr0 : 0 < Yf x 3 2 := lt_trans (yf52_pos F) (f_lt_r c)
   have h4 := (Minimality.A8.pkg2 c.hCR c.hr).2.1
   rw [h012_eq F hM22] at h4
   have hμM : mu012 x * (Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2) =
@@ -776,18 +776,18 @@ theorem h10_of_ctx (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < Gm x 0
   have hv00 : 0 ≤ v0 := by
     have : 0 ≤ v0 * (g * y - j ^ 2) := by rw [hv0]; have := hg0; positivity
     exact nonneg_of_mul_nonneg_left this hΔ
-  have hsh := shape_103e c.hp c.hr1 c.hq hs ht hb hcc c.hf ha hm hh hmh' hμ0 (ν := u0 + v0)
-    (by linarith only [hu00, hv00]) hr0 hcap1 (by linarith only [hcap2]) c.he h5a h5b e1 e2 e3
+  have hsh := shape_103e (A95.hp3 F) c.hr1 c.hq hs ht hb hcc (yf52_pos F) ha hm hh hmh' hμ0 (ν := u0 + v0)
+    (by linarith only [hu00, hv00]) hr0 hcap1 (by linarith only [hcap2]) (yf51_pos F) h5a h5b e1 e2 e3
   have hSc : Sc120 g i j k y (Yf x 3 0) (Yf x 3 1) (Yf x 3 2) (Yf x 5 0) (Yf x 5 1) (Yf x 5 2) s t
       (Yf x 4 0) (Yf x 4 1) (Yf x 4 2) m h (Uq103 F) (Vq103 F) δ (mu012 x) u0 v0 :=
-    ⟨hi0, hj0, hjk, hY2, hW, hΔ, c.hp, hp1, c.hq0, c.hq, hr0, c.hr1, c.hd, hd1, c.he, c.hf, f_lt_r c,
+    ⟨hi0, hj0, hjk, hY2, hW, hΔ, (A95.hp3 F), hp1, (yf31_pos F), c.hq, hr0, c.hr1, (yf50_pos F), hd1, (yf51_pos F), (yf52_pos F), f_lt_r c,
       c.hde, hs, ht, hb, hcc, ha, hm, hh, hmh', ort, h5a, h5b, e1, e2, e3, hcap1, hμ, hcap2, hu0, hv0,
       by linarith only [hA], hδ, hB5', hG, hP5, hA0, h1, hA108', hqe⟩
-  have hD : 0 < Yf x 5 0 + Yf x 5 1 + Yf x 5 2 - 1 := by linarith only [c.hde, c.hf]
+  have hD : 0 < Yf x 5 0 + Yf x 5 1 + Yf x 5 2 - 1 := by linarith only [c.hde, (yf52_pos F)]
   have hc0' : c0 * (Yf x 3 1 - Yf x 3 0 * i) = Yf x 3 2 * k := hc0
   have := ineq10_scalar hSc (Yf x 5 2 / Yf x 5 1) ((1 - Yf x 5 0) / Yf x 5 2) ((1 - Yf x 5 0) / Yf x 5 1)
     (Yf x 5 2 / (Yf x 5 0 + Yf x 5 1 + Yf x 5 2 - 1)) c0
-    (div_mul_cancel₀ _ c.he.ne') (div_mul_cancel₀ _ c.hf.ne') (div_mul_cancel₀ _ c.he.ne')
+    (div_mul_cancel₀ _ (yf51_pos F).ne') (div_mul_cancel₀ _ (yf52_pos F).ne') (div_mul_cancel₀ _ (yf51_pos F).ne')
     (div_mul_cancel₀ _ hD.ne') hc0'
   rw [← hδd]
   exact this

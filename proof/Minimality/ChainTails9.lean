@@ -173,7 +173,7 @@ private theorem a329_h4_x5_x2_alg
     let O4 := a + c - 1
     let o4 := O4 / b
     let detG := detG3 g00 g11 g22 u01 u02 u12
-    let w1 := w1G g00 g11 g22 u01 u02 u12
+    let w1 := w1G g00 g22 u01 u02 u12
     let S4p := M11 * O4 - b * (Ap * u01 + Bp * u12)
     let Hp5 := M11 * (d + f - 1) - e * (Ap * u01 + Bp * u12)
     let v25_0 := -d
@@ -202,7 +202,7 @@ public theorem a329_h4_x5_x2_id {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     let u12 := -Gm x 1 2
     let M11 := g00 * g22 - u02 ^ 2
     let D02 := (g22 + u02) + (g00 + u02)
-    let w1 := w1G g00 g11 g22 u01 u02 u12
+    let w1 := w1G g00 g22 u01 u02 u12
     let Hp5 := M11 * (Yf x 5 0 + Yf x 5 2 - 1) - Yf x 5 1 * ((g22 + u02) * u01 + (g00 + u02) * u12)
     M11 * ⟪x 2 - x 5, V025 (x ∘ pi24)⟫ =
       (Yf x 5 1 - 1) * Yf x 4 1 * D02 * detG3 g00 g11 g22 u01 u02 u12 +

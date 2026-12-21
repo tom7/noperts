@@ -234,10 +234,9 @@ theorem lexAny_of_Q_057_g
     [] trivial [] trivial [[(6, 1)], [(3, 6)], [(2, 3)], [(6, 0)]] ⟨a, b, c, d⟩ (by decide)
 
 theorem lexAny_of_Q_057_proof (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hk7 : 0 < wKap7 x)
     (h0 : ⟪F.N 0, qU x⟫ < 0) (h1 : 0 < ⟪F.N 1, qU x⟫) (h2 : 0 < ⟪F.N 2, qU x⟫)
     (h5 : ⟪F.N 5, qU x⟫ < 0) (h6 : 0 < ⟪F.N 6, qU x⟫)
@@ -270,11 +269,9 @@ theorem lexAny_of_Q_02567_g
     [] trivial [] trivial [[(6, 1)], [(3, 6)], [(5, 0)], [(6, 0)]] ⟨a, b, c, d⟩ (by decide)
 
 theorem lexAny_of_Q_02567_proof (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hk7 : 0 < wKap7 x)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (h0 : ⟪F.N 0, qU x⟫ < 0) (h1 : 0 < ⟪F.N 1, qU x⟫) (h2 : ⟪F.N 2, qU x⟫ < 0)
     (h5 : ⟪F.N 5, qU x⟫ < 0) (h6 : ⟪F.N 6, qU x⟫ < 0)
     (hbg : qBG x < 1) : Gen.LexAny F :=
@@ -313,10 +310,9 @@ theorem lexAny_of_Q_0567_g
 
 
 theorem lexAny_of_Q_0567_proof (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hk7 : 0 < wKap7 x)
     (h0 : ⟪F.N 0, qU x⟫ < 0) (h1 : 0 < ⟪F.N 1, qU x⟫) (h2 : 0 < ⟪F.N 2, qU x⟫)
     (h5 : ⟪F.N 5, qU x⟫ < 0) (h6 : ⟪F.N 6, qU x⟫ < 0)

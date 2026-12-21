@@ -121,7 +121,8 @@ theorem sA1_of_not_rupert
     rw [H.hY2, H.hY6]
     ext i
     rcases (by decide : ∀ j : Fin 3, j = 0 ∨ j = 1 ∨ j = 2) i with rfl | rfl | rfl <;>
-      (simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; norm_num <;> ring)
+      (simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; norm_num)
+    ring
   have hid : (Y 3 1 - 1) * (((Eᵀ * E) *ᵥ (Y 6 - Y 0)) ⬝ᵥ (Y 6 - Y 2)) +
       ((Eᵀ * E) *ᵥ (Y 6 - Y 0)) ⬝ᵥ (Y 3 - Y 2) +
       ((Eᵀ * E) *ᵥ (Y 0 - Y 6)) ⬝ᵥ ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1] = 0 := by

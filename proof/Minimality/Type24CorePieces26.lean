@@ -88,7 +88,7 @@ theorem p5L2_lt_one (F : S0xFac 9 s0x_S24 x) (h5 : 0 < omega5 x) : p5L2 x F < 1 
   rw [p5L2_eq_inv_one_add_omega5 F h5, div_lt_one (by linarith)]
   linarith
 
-theorem p5W2_neg_N4_pos (F : S0xFac 9 s0x_S24 x) (h4 : 0 < omega4 x) (h5 : 0 < omega5 x)
+theorem p5W2_neg_N4_pos (F : S0xFac 9 s0x_S24 x) (h5 : 0 < omega5 x)
     (h45 : 1 < omega4 x * omega5 x) : 0 < ⟪-F.N 4, p5W2 x F⟫ := by
   let T := type24OfFac F
   have e4 := T.eval T.t046 4
@@ -130,7 +130,7 @@ theorem p5W2_neg_N4_pos_of_cbarIn (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) :
   have h45 : 1 < omega4 x * omega5 x := by
     rw [Delta24] at hd
     nlinarith
-  exact p5W2_neg_N4_pos F h4 h5 h45
+  exact p5W2_neg_N4_pos F h5 h45
 
 theorem p5W2_N6_pos (F : S0xFac 9 s0x_S24 x) (h5 : 0 < omega5 x) :
     0 < ⟪F.N 6, p5W2 x F⟫ := by

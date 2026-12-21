@@ -119,7 +119,7 @@ theorem isRupert_edgeView_closedTie (F : S0xFac m S x) (hx : Function.Injective 
     (fun I : EdgeInst m n S =>
       Wv (x (I.c (I.a + 1)) - x (I.c I.a)) (x (I.c I.b) - x (I.c I.a))) '' T with hV
   have hVfin : V.Finite :=
-    ((Set.finite_range _).diff).union (hT.image _)
+    ((Set.finite_range _).sdiff).union (hT.image _)
   have hVne : ∀ v ∈ V, v ≠ 0 := by
     rintro v (⟨-, hv⟩ | ⟨I, hI, rfl⟩)
     · exact hv
@@ -153,7 +153,7 @@ theorem isRupert_edgeView_closedTie (F : S0xFac m S x) (hx : Function.Injective 
     have := B.2 (by linarith)
     exact hd (by linarith)
   obtain ⟨I, hIT, hIz⟩ := hcov _ hw1 hw2
-  haveI : NeZero I.k := inferInstance
+  have : NeZero I.k := inferInstance
   have hds : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       DepthSepAt (fun i => x (I.c i)) (u + ε • d) I.a I.b := by
     have hpe := FaceCircle.ev_parPairAt d (hpp I hIT)

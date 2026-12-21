@@ -518,7 +518,7 @@ theorem coords_comb_h (hF : H38Facts x F s t) :
       _ = _ := by rw [hx3]; abel
   obtain ⟨m0, m2⟩ := Minimality.AxM.lemM F hs ht hx3
   have m6 := Minimality.Type24.oblX6_comb h
-  rw [obl6_zero F] at m6
+  rw [obl6_zero] at m6
   obtain ⟨a3, a4, a5⟩ := (yf_obl F 3)
   obtain ⟨b3, b4, b5⟩ := (yf_obl F 4)
   obtain ⟨c3, c4, c5⟩ := (yf_obl F 5)

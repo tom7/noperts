@@ -165,7 +165,7 @@ def WallF2N {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
 
 /-- **`wallF2_of`**: proves `WallF2N` from `CoreRowsN`, `WallGN.CP_nonpos`, and `OB6`. -/
 theorem wallF2_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1)
+
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
@@ -185,7 +185,7 @@ theorem wallF2_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
   have hordS : (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) <
       N.s * (N.h2 * N.b0 + N.h0 * -N.b2 - N.h2 + N.h0) := by
     have := hOS hs.le hq hJ; linarith
-  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs ht hhk hha hHM hordS
+  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs hhk hha hHM hordS
   have hC := hCR hs hq hJ htcse hm1ne
   dsimp only at hC
   obtain ⟨hYT_raw, hUY_raw, -, hOAP_raw, hAXb_raw, -, -, -, -, -, -, hv_raw, hflt_raw, -⟩ := hC

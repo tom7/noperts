@@ -28,7 +28,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ### j0r_far -/
 
 theorem j0r_far (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hD : (s + t - 1) * vmBe x ≠ vmAl x) (hga : 1 < vmGa x) : J0FarOff F := by
   obtain ⟨hab, hac, hbc⟩ := jc_orth hRA hd
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
@@ -147,8 +147,8 @@ theorem jr_ds_c (z : ZMod 4 → ℝ³) (o a b c D : ℝ³) (al be ga q r : ℝ)
     nlinarith [mul_pos ha hq]
 
 theorem j0r3_ga (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hD : vmAl x < (s + t - 1) * vmBe x) (hs1 : s ≤ 1) (hm : s + t - 1 < vmAl x * t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hD : vmAl x < (s + t - 1) * vmBe x) (hm : s + t - 1 < vmAl x * t)
     (hDS : ¬ J0DSOK F (x 4 - x 0) (x 5 - x 0)) : vmGa x ≤ 1 := by
   by_contra hn
   have hga : 1 < vmGa x := not_le.1 hn
@@ -164,7 +164,7 @@ theorem j0r3_ga (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hbe : 1 / t < vmBe x := by rw [div_lt_iff₀ ht0]; linarith
   have hbpos : 0 < 1 / t := by positivity
   have hal : (s + t - 1) / t < vmAl x := by rw [div_lt_iff₀ ht0]; linarith
-  refine ⟨⟨3, 2, ?_⟩, j0r_far F hRA hd hs ht0 hst hD.ne' hga⟩
+  refine ⟨⟨3, 2, ?_⟩, j0r_far F hRA hd ht0 hD.ne' hga⟩
   have hD' : x 4 - x 0 = -(x 0 - x 4) := (neg_sub _ _).symm
   rw [hD']
   exact jr_ds_c (fun i => x (quad 6 4 5 2 i)) (x 4) (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) (x 5 - x 0)
@@ -237,7 +237,7 @@ theorem jr_lt2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
 
 set_option maxHeartbeats 2000000 in
 theorem j0r3_tilt (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (hD : vmAl x < (s + t - 1) * vmBe x) (hs1 : s ≤ 1) (hm : s + t - 1 ≤ vmAl x * t)
     (hT : ¬ J0TiltOK F (x 4 - x 0) (x 5 - x 0)) : s + t - 1 < vmAl x * t := by
   by_contra hn
@@ -326,9 +326,9 @@ theorem jr_q (hRA : J64RA64w x) {s t : ℝ}
   unfold vmA; ring
 
 theorem j0r_gl (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
-    (hD : vmAl x < (s + t - 1) * vmBe x) (hs1 : s < 1) (htb : 1 < t * vmBe x)
+    (hD : vmAl x < (s + t - 1) * vmBe x) (hs1 : s < 1)
     (hG : J64GL F) :
     ¬ (⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫ ∧ ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫) ∨
     ⟪x 2, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫ ∨
@@ -373,7 +373,7 @@ theorem j0r_gl (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     · exact hd5 h25 h26 hh.1
 
 theorem j0r1_gl (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
     (hD : (s + t - 1) * vmBe x < vmAl x) (hs1 : s < 1)
     (hG : J64GL F) :

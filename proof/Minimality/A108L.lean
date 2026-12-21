@@ -192,7 +192,7 @@ theorem a108_kj (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < Gm x 0 2)
   have hb : 0 < Yf x 4 1 := by
     have := (M4.type24OfFac F).X2_pos (v := 4) (by decide)
     rwa [(TailK1aClose.yf_obl F 4).2.1]
-  have hr0 : 0 < Yf x 3 2 := lt_trans c.hf (f_lt_r c)
+  have hr0 : 0 < Yf x 3 2 := lt_trans (yf52_pos F) (f_lt_r c)
   have hμM : mu012 x * (Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2) =
       (Gm x 1 1 - Gm x 0 1) * (-Gm x 0 2) + (Gm x 0 0 - Gm x 0 1) * (-Gm x 1 2) := by
     rw [mu012_eq]; exact div_mul_cancel₀ _ det01.ne'
@@ -270,10 +270,10 @@ theorem a108_kj (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < Gm x 0 2)
   have hcap3 : Yf x 3 2 * mu012 x < Yf x 3 0 + Yf x 3 1 - 1 := by linarith only [h3c]
   have hcap5 : Yf x 5 2 * mu012 x < Yf x 5 0 + Yf x 5 1 - 1 := by linarith only [h5c]
   have hK : 1 < Yf x 3 1 + Yf x 3 2 := by linarith only [hmh', hm, hh]
-  have hp0 := c.hp
-  have hd0 := c.hd
-  have hf0 := c.hf
-  have he0 := c.he
+  have hp0 := A95.hp3 F
+  have hd0 := yf50_pos F
+  have hf0 := yf52_pos F
+  have he0 := yf51_pos F
   have hr1 := c.hr1
   have hδpos : 0 ≤ δ := by
     have hd2 : 0 < Yf x 5 0 + Yf x 5 1 + Yf x 5 2 - 1 := by linarith only [c.hde, hf0]
@@ -339,7 +339,7 @@ theorem a108_kj (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < Gm x 0 2)
     rw [F.zero 8 3 (by decide), F.zero 8 6 (by decide)] at E
     rw [nW99, F.zero 8 6 (by decide)]
     have := n8_108 (a := F.f 8 (x 0) - F.f 8 (x 1)) (b := F.f 8 (x 2) - F.f 8 (x 1)) (c := -F.f 8 (x 1)) (r := Yf x 3 2)
-      hp0 c8 (sub_neg.2 j8) c.hq0 (by linarith only [E]) hpz hyR
+      hp0 c8 (sub_neg.2 j8) (yf31_pos F) (by linarith only [E]) hpz hyR
     linarith only [this]
   obtain ⟨R, hR⟩ : ∃ R : ℝ³, R = (-1:ℝ) • (x 0 - x 1) + (1 + mu012 x * z) • (x 2 - x 1) + z • (x 6 - x 1) := ⟨_, rfl⟩
   obtain ⟨S, hS⟩ : ∃ S : ℝ³, S = (0:ℝ) • (x 0 - x 1) + y • (x 2 - x 1) + k • (x 6 - x 1) := ⟨_, rfl⟩

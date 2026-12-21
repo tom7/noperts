@@ -709,7 +709,6 @@ theorem r25bbl_fcv_B7_at (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hnu : ⟪F.N 7, u
     rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
       (simp only [e0, e1, e2, e3] at hij ⊢) <;>
       first
-        | rfl
         | (exfalso; linarith)
         | (exfalso; exact d02 hij)
         | (exfalso; exact d02 hij.symm)

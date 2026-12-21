@@ -142,9 +142,9 @@ theorem j0w_delta_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 theorem j0w_I (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hK : kOm x < 0) (hs1 : s ≤ 1) :
+    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hs1 : s ≤ 1) :
     Gen.LexAny F ∨ J0AsmRestI F s t :=
-  j0asm_I F hRA hd hs ht0 hst h4 h5 (j0w_delta_pos F hRA hd ht0 hK) hs1
+  j0asm_I F hRA hd hs ht0 hst h4 h5 hs1
 
 theorem j0w_II (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
@@ -152,15 +152,15 @@ theorem j0w_II (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) (hK : kOm x < 0) (hs1 : 1 < s) :
     Gen.LexAny F ∨ J0AsmRestII2 x s t := by
   have hD := j0w_delta_pos F hRA hd ht0 hK
-  rcases j0asm_II F hRA hd hs ht0 hst h4 h5 hc5 hB1 hD hs1 with l | r
+  rcases j0asm_II F hRA hd ht0 hst h4 h5 hc5 hB1 hD hs1 with l | r
   · exact Or.inl l
   · exact j0asm_restII F hRA hd hs ht0 hst h4 h5 hc5 hB1 hD hs1 r
 
 theorem j0w_III (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hK : 0 < kOm x) (ht1 : t ≤ 1) :
     Gen.LexAny F ∨ J0AsmRestIII x s t :=
-  j0asm_III F hRA hd hs ht0 hst h4 h5 (j0w_delta_neg F hRA hd ht0 hK) ht1
+  j0asm_III F hRA hd ht0 hst h4 h5 (j0w_delta_neg F hRA hd ht0 hK) ht1
 
 theorem j0w_IV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
@@ -226,15 +226,16 @@ theorem j0a_reduce {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.O
   obtain ⟨h4, h5, hc5, b1, b2⟩ := j0w_facts h hO
   obtain ⟨-, -, b3⟩ := resid24_frame_signs h.2.2.1 hO
   have b4 := resid24_b1245 h.2.2.1 hO
-  have hK : kOm x < 0 := p.1.1.1.1.1
   have hs1 : s ≤ 1 := p.1.1.1.1.2.1
   rcases j0RACut_of_hole (holeFull_of_hole24 h) s t hs ht hst hd h4 h5 b1 b2 b3 b4 (Or.inl p) with hRA | hRA
-  · rcases j0w_I F hRA hd hs ht hst h4 h5 hK hs1 with l | r
+  · rcases j0w_I F hRA hd hs ht hst h4 h5 hs1 with l | r
     · exact Or.inl l
     · exact Or.inr (Or.inl ⟨hRA, r⟩)
   · obtain ⟨m1, m2, m3, m4, m5, m6⟩ := j0w_mirror_data F hRA hd h4 h5 b2
-    have hK' : 0 < kOm (x ∘ Sym.pi24) := by rw [sp2_kOm_pi24]; linarith
-    rcases j0w_III (Sym.sym24 F) m1 m2 ht hs (by linarith) m3 m4 hK' hs1 with l | r
+    have hK' : 0 < kOm (x ∘ Sym.pi24) := by
+      rw [sp2_kOm_pi24]
+      exact neg_pos.mpr p.1.1.1.1.1
+    rcases j0w_III (Sym.sym24 F) m1 m2 hs (by linarith) m3 m4 hK' hs1 with l | r
     · exact Or.inl (Sym.lexAny_sym F l)
     · exact Or.inr (Or.inr ⟨hRA, r⟩)
 
@@ -264,12 +265,11 @@ theorem j0c_reduce {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.O
   have hK : 0 < kOm x := p.1.1.1.1.1
   have ht1 : t ≤ 1 := p.1.1.1.1.2.1
   rcases j0RACut_of_hole (holeFull_of_hole24 h) s t hs ht hst hd h4 h5 b1 b2 b3 b4 (Or.inr (Or.inr (Or.inl p))) with hRA | hRA
-  · rcases j0w_III F hRA hd hs ht hst h4 h5 hK ht1 with l | r
+  · rcases j0w_III F hRA hd ht hst h4 h5 hK ht1 with l | r
     · exact Or.inl l
     · exact Or.inr (Or.inl ⟨hRA, r⟩)
   · obtain ⟨m1, m2, m3, m4, m5, m6⟩ := j0w_mirror_data F hRA hd h4 h5 b2
-    have hK' : kOm (x ∘ Sym.pi24) < 0 := by rw [sp2_kOm_pi24]; linarith
-    rcases j0w_I (Sym.sym24 F) m1 m2 ht hs (by linarith) m3 m4 hK' ht1 with l | r
+    rcases j0w_I (Sym.sym24 F) m1 m2 ht hs (by linarith) m3 m4 ht1 with l | r
     · exact Or.inl (Sym.lexAny_sym F l)
     · exact Or.inr (Or.inr ⟨hRA, r⟩)
 

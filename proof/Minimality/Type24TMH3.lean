@@ -315,7 +315,7 @@ theorem R1_rho {a4 b4 c4 a5 b5 c5 s t : ℝ} (h : SqPrim a4 b4 c4 a5 b5 c5 s t) 
     first | exact absurd rfl h1 | exact absurd rfl h2 | skip
   · -- rho edge 0->2 vs 1
     refine ⟨?_, Or.inr ?_⟩
-    · simp [cR1, rhoR1c, dqR1c, sigR1c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three] <;> linarith
+    · simp [cR1, rhoR1c, dqR1c, sigR1c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three]
     · simp [cR1, rhoR1c, dqR1c, sigR1c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three] <;> linarith [h.f_d012_3]
   · -- rho edge 0->2 vs 3
     refine ⟨?_, Or.inl ?_⟩ <;> (simp [cR1, rhoR1c, dqR1c, sigR1c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three] <;> linarith [(mul_pos h.f_d025_4 h.f_d012_3)])
@@ -597,7 +597,7 @@ theorem R3_rho {a4 b4 c4 a5 b5 c5 s t : ℝ} (h : SqPrim a4 b4 c4 a5 b5 c5 s t) 
     refine ⟨?_, Or.inl ?_⟩ <;> (simp [cR3, rhoR3c, dqR3c, sigR3c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three] <;> linarith [(mul_pos d.b35 h.f_d235_6)])
   · -- rho edge 6->0 vs 1
     refine ⟨?_, Or.inr ?_⟩
-    · simp [cR3, rhoR3c, dqR3c, sigR3c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three] <;> linarith
+    · simp [cR3, rhoR3c, dqR3c, sigR3c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three]
     · simp [cR3, rhoR3c, dqR3c, sigR3c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three] <;> linarith [h.f_b4]
   · -- rho edge 6->0 vs 2
     have hfR3r3w2_0 : 0 < -a4*b5*s + a4*s + a5*b4*s + a5*t - a5 + b4*c5*s - b5*c4*s + b5*s + b5*t - b5 + c4*s + c5*t - c5 - s - t + 1 := by linarith [(mul_pos h.f_d025_6 h.f_B3), (mul_nonneg h.f_d236_0.le hbr)]
@@ -686,7 +686,7 @@ theorem R3p_rho {a4 b4 c4 a5 b5 c5 s t : ℝ} (h : SqPrim a4 b4 c4 a5 b5 c5 s t)
     refine ⟨?_, Or.inl ?_⟩ <;> (simp [cR3, rhoR3pc, dqR3c, sigR3c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three] <;> linarith [hfR3pr2w5_0])
   · -- rho edge 6->0 vs 1
     refine ⟨?_, Or.inr ?_⟩
-    · simp [cR3, rhoR3pc, dqR3c, sigR3c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three] <;> linarith
+    · simp [cR3, rhoR3pc, dqR3c, sigR3c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three]
     · simp [cR3, rhoR3pc, dqR3c, sigR3c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three] <;> linarith [h.f_b4]
   · -- rho edge 6->0 vs 2
     refine ⟨?_, Or.inl ?_⟩ <;> (simp [cR3, rhoR3pc, dqR3c, sigR3c, s0e1, Dl8, ny8, nz8, mA8, PhiB8, Pc8, Pc, omega, Matrix.det_fin_three] <;> linarith [h.f_d025_6])

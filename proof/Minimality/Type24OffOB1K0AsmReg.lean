@@ -37,10 +37,10 @@ variable {x : Fin 7 → ℝ³}
 theorem k0asm_R1 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (hDK : k0DK x ≤ 0)
     (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (h4 : 1 ≤ oblX0 x 4) (ht1 : t < 1) (hs1 : 1 < s) : Gen.LexAny F :=
-  a130_v4063_neg F hkJ hc hRA hdec hs ht0 hst hDK hB3 h4 ht1 hs1
+  a130_v4063_neg F hkJ hc hRA hdec hs ht0 hDK hB3 h4 ht1 hs1
 
 -- from h_k0asm_R2_1.lean
 theorem k0asm_R2 (F : S0xFac 9 s0x_S24 x)
@@ -48,14 +48,14 @@ theorem k0asm_R2 (F : S0xFac 9 s0x_S24 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (hDK : k0DK x ≤ 0)
-    (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (h4 : 1 ≤ oblX0 x 4) (hΔ : 0 ≤ Delta24 x) (ht1 : t < 1) (hs1 : s ≤ 1)
+    (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (h4 : 1 ≤ oblX0 x 4) (hΔ : 0 ≤ Delta24 x) (ht1 : t < 1)
     (hnG1 : ¬ (oblX2 x 3 ≤ 1 ∧ vmC x * wKap7 x ≤ vmA x)) : Gen.LexAny F
  := by
   by_cases hx : vmC x * wKap7 x ≤ vmA x
   · have hb3 : 1 < oblX2 x 3 := not_le.mp (fun h => hnG1 ⟨h, hx⟩)
-    have hbe := k0asm_be_tlt1 F hkJ hc hRA hdec hs ht0 hst hDK ht1
+    have hbe := k0asm_be_tlt1 F hkJ hc hRA hdec ht0 hst hDK ht1
     have hxV := k0asm_ord_V F hc hRA hdec hbe hx
-    exact a130_P23b F hkJ hc hRA hdec hs ht0 hst hDK hB3 ht1.le hbe hxV hb3
+    exact a130_P23b F hkJ hc hRA hdec hs ht0 hst hB3 ht1.le hbe hxV hb3
   · have hreg : vmA x < wKap7 x * vmC x := by
       rw [mul_comm]; exact not_le.mp hx
     exact lexAny_of_W_g F hkJ hc hRA hdec ht0 hst hDK hΔ h4 hreg (Or.inl ⟨ht1.le, Or.inl ht1⟩)
@@ -93,7 +93,7 @@ theorem k0asm_R3 (F : S0xFac 9 s0x_S24 x)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (hDK : k0DK x ≤ 0)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) (h4 : 1 ≤ oblX0 x 4) (hΔ : 0 ≤ Delta24 x) (ht1 : t = 1) (hDKs : k0DK x < 0) : Gen.LexAny F := by
-  have hbe : 1 < vmBe x := (k0asm_be_t1 F hkJ hc hRA hdec hs ht0 hst hDK ht1).1 hDKs
+  have hbe : 1 < vmBe x := (k0asm_be_t1 F hkJ hc hRA hdec hs ht0 hst ht1).1 hDKs
   by_cases hcase : vmC x * vmGa x < vmA x * vmAl x
   · exact k0asm_R3_vs F hkJ hc hRA hdec hs ht0 hDK ht1 hDKs hB1 hcase
   · have hcase2 := not_lt.mp hcase
@@ -112,12 +112,12 @@ theorem k0asm_R3_dk0 (F : S0xFac 9 s0x_S24 x)
     (hDK : k0DK x ≤ 0)
     (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (h4 : 1 ≤ oblX0 x 4) (ht1 : t = 1) (hDK0 : k0DK x = 0) (hs1 : 1 < s) (hxW : vmC x * wKap7 x < vmA x) : Gen.LexAny F
   := by
-  have hbe : vmBe x = 1 := (k0asm_be_t1 F hkJ hc hRA hdec hs ht0 hst hDK ht1).2 hDK0
+  have hbe : vmBe x = 1 := (k0asm_be_t1 F hkJ hc hRA hdec hs ht0 hst ht1).2 hDK0
   have hn7 : F.f 7 (x 0) < F.f 7 (x 4) := vm_bonus F hkJ hc hRA hdec ht0 ht1.le hDK
   have hk7 : 0 < wKap7 x := (k0asm_h7_iff F hc hRA hdec).1 hn7
   have hC : 0 < vmC x := (vm_ABC_pos F).2.2
   have h6 : wKap6 x t = 0 := k0asm_R3_dk0_wk6 ht1 hbe
-  exact a130_Wneg F hkJ hc hRA hdec hs ht0 hst hDK hB3 h4 hs1 hn7 hk7 hxW
+  exact a130_Wneg F hkJ hc hRA hdec hs ht0 hDK hB3 h4 hs1 hk7 hxW
     (Or.inr ⟨ht1.le, by rw [h6, zero_mul]; exact hC⟩)
 
 -- from h_k0asm_R5_1.lean
@@ -208,9 +208,9 @@ theorem k0asm_R5 (F : S0xFac 9 s0x_S24 x)
       (by rw [div_lt_div_iff₀ hA hga]; nlinarith [hX])
   · push Not at hX
     rcases lt_trichotomy (vmBe x) 1 with hbe | hbe | hbe
-    · have hU := k0asm_ord_U F hkJ hc hRA hdec hs ht0 hst hDK ht1 hbe hX
+    · have hU := k0asm_ord_U F hkJ hc hRA hdec hs ht0 ht1 hbe hX
       by_cases hxW : vmC x * wKap7 x < vmA x
-      · exact a130_Wneg F hkJ hc hRA hdec hs ht0 hst hDK hB3 h4 hs1 hh7 hk7 hxW (Or.inl ⟨ht1, hU⟩)
+      · exact a130_Wneg F hkJ hc hRA hdec hs ht0 hDK hB3 h4 hs1 hk7 hxW (Or.inl ⟨ht1, hU⟩)
       · push Not at hxW
         exact k0asm_R5_fin F hkJ hc hRA hdec hs ht1 hDK hh7
           (by linarith [mul_comm (wKap7 x) (vmC x)]) hU.le hnG2

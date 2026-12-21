@@ -196,7 +196,7 @@ theorem k0g2_G01 (F : S0xFac 9 s0x_S24 x)
     (hW : vmA x ≤ wKap7 x * vmC x) (hU : (s + t - 1) * wKap6 x t * vmA x ≤ (t - 1) * vmC x)
     (hM : 1 < oblX0 x 4 → vmC x * vmGa x * (1 - 1 / oblX0 x 4) ≤ vmA x * vmAl x) :
     ⟪x 0 - x 1, x 2 - x 1⟫ ≤ 0 :=
-  k0g2_G01_of_psi F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1 hW (k0g2_psi F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1 hW hU hM)
+  k0g2_G01_of_psi F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1 hW (k0g2_psi F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1 hW hU hM)
 
 /-- G01 < 0 strict: the proof of `k0g2_G01_of_psi` with the strict form of `k0g2r_g2_G01`. -/
 theorem k0g2_G01s (F : S0xFac 9 s0x_S24 x)
@@ -212,7 +212,7 @@ theorem k0g2_G01s (F : S0xFac 9 s0x_S24 x)
     (hM : 1 < oblX0 x 4 → vmC x * vmGa x * (1 - 1 / oblX0 x 4) ≤ vmA x * vmAl x) :
     ⟪x 0 - x 1, x 2 - x 1⟫ < 0 := by
   obtain ⟨p, q, r, ⟨hpd, -, hrd⟩, hspan, -, hp, hq, hr, hr1, hrg, hqb, hpm, hY, hZ, -, -⟩ :=
-    k0g2_lin F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
+    k0g2_lin F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1
   obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hDK h4 hs1
   have hg := vm_gamma_pos F hc hRA hdec
   have hx2 : x 2 - x 4 = vmAl x • (x 0 - x 4) + vmBe x • (x 3 - x 4) + vmGa x • (x 6 - x 4) :=
@@ -249,7 +249,7 @@ theorem k0g2_G26pos (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x)
   rcases hG.lt_or_eq with h | h
   · exact h
   exfalso
-  have h16 := k0g2_h16 F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1 hG
+  have h16 := k0g2_h16 F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1 hG
   have g01 := k0g2_G01 F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1 hW hU hM
   have e : ⟪x 6, x 2 - x 0⟫ - ⟪x 1, x 2 - x 0⟫ = ⟪x 2 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ := by
     simp only [inner_sub_left, inner_sub_right, real_inner_comm]; ring
@@ -259,7 +259,7 @@ theorem k0g2_G26pos (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x)
 theorem k0g2_fac (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hDK : k0DK x ≤ 0)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (hB2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
@@ -267,7 +267,7 @@ theorem k0g2_fac (F : S0xFac 9 s0x_S24 x)
     (ht1 : 1 < t) (hs1 : 1 < s) :
     F.f 3 (x 2) < F.f 3 (x 1) ∧ F.f 8 (x 2) < F.f 8 (x 1) := by
   obtain ⟨p, q, r, -, -, hf, hp, hq, hr, hr1, hrg, hqb, hpm, hY, hZ, -, -⟩ :=
-    k0g2_lin F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
+    k0g2_lin F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1
   have a3 := hf 3
   have b3 := w_e2 F hc hRA hdec 3
   rw [F.zero 3 0 (by decide), F.zero 3 3 (by decide), F.zero 3 4 (by decide)] at a3 b3
@@ -284,7 +284,7 @@ theorem k0g2_fac (F : S0xFac 9 s0x_S24 x)
 theorem k0g2_U3 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hDK : k0DK x ≤ 0)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (hB2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
@@ -294,7 +294,7 @@ theorem k0g2_U3 (F : S0xFac 9 s0x_S24 x)
     ⟪x 2, x 1 - x 6⟫ ≤ ⟪x 3, x 1 - x 6⟫ → ⟪x 3, x 1 - x 2⟫ < ⟪x 5, x 1 - x 2⟫ := by
   intro hD
   obtain ⟨p, q, r, ⟨hpd, -, hrd⟩, hspan, -, hp, hq, hr, hr1, hrg, hqb, hpm, hY, hZ, C15, -, E1, P3, L⟩ :=
-    k0g2d_lin2 F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
+    k0g2d_lin2 F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1
   obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hDK h4 hs1
   have hg := vm_gamma_pos F hc hRA hdec
   have hx2 : x 2 - x 4 = vmAl x • (x 0 - x 4) + vmBe x • (x 3 - x 4) + vmGa x • (x 6 - x 4) :=
@@ -363,7 +363,7 @@ theorem k0asm_G2 (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x)
     (hW : vmA x ≤ wKap7 x * vmC x) (hU : (s + t - 1) * wKap6 x t * vmA x ≤ (t - 1) * vmC x)
     (hM : 1 < oblX0 x 4 → vmC x * vmGa x * (1 - 1 / oblX0 x 4) ≤ vmA x * vmAl x) :
     Gen.LexAny F := by
-  obtain ⟨h2, h3, h6⟩ := k0g2_h236 F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
+  obtain ⟨h2, h3, h6⟩ := k0g2_h236 F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1
   have g01 := k0g2_G01 F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1 hW hU hM
   by_cases hb : ⟪x 2 - x 1, x 6 - x 1⟫ < 0 ∨ ⟪x 3, x 1 - x 6⟫ < ⟪x 2, x 1 - x 6⟫
   · have hnO : 0 < ⟪x 0 - x 1, x 2 - x 1⟫ ∨ 0 < ⟪x 0 - x 1, x 6 - x 1⟫ ∨ 0 < ⟪x 2 - x 1, x 6 - x 1⟫ := by
@@ -380,8 +380,8 @@ theorem k0asm_G2 (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x)
     obtain ⟨hG, hD⟩ := hb
     have hGp := k0g2_G26pos F hO hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1 hW hU hM hG
     have g01s := k0g2_G01s F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1 hW hU hM
-    obtain ⟨f3, f8⟩ := k0g2_fac F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
-    have z35 := k0g2_U3 F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1 hM hD
+    obtain ⟨f3, f8⟩ := k0g2_fac F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1
+    have z35 := k0g2_U3 F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1 hM hD
     have z61 : ⟪x 6, x 1 - x 2⟫ < ⟪x 1, x 1 - x 2⟫ := by
       have e : ⟪x 1, x 1 - x 2⟫ - ⟪x 6, x 1 - x 2⟫ = ⟪x 2 - x 1, x 6 - x 1⟫ := by
         simp only [inner_sub_left, inner_sub_right, real_inner_comm]; ring

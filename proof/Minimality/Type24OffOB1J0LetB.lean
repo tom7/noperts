@@ -175,9 +175,9 @@ theorem j0lb_lex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 /-! ### W_tlt1 -/
 
 theorem a131_W_tlt1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
-    (hs1 : s < 1) (ht1 : t < 1) (hbg : 1 < vmBe x + vmGa x) (h6 : a131nC6 x s t ≤ 0)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (h4 : 1 ≤ oblX0 x 4)
+    (hs1 : s < 1) (ht1 : t < 1) (h6 : a131nC6 x s t ≤ 0)
     (hx0 : 0 < oblX6 x 4 ∧ (1 - oblX6 x 4) * vmA x < oblX6 x 4 * vmC x)
     (hx2 : a131nC2 x s < 0 → -a131nC2 x s * vmA x < vmGa x * vmC x)
     (hx7 : vmAl x * vmA x < vmC x * (vmBe x + vmGa x - 1))
@@ -216,14 +216,14 @@ theorem a131_W_tlt1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 def j0lbRim5 : ZMod 5 → Fin 7 := ![0, 5, 3, 2, 6]
 
 theorem a131_W_tgt1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
-    (hs1 : s < 1) (ht1 : 1 < t) (hbg : 1 < vmBe x + vmGa x)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
+    (h4 : 1 ≤ oblX0 x 4)
+    (hs1 : s < 1) (ht1 : 1 < t)
     (hx0 : 0 < oblX6 x 4 ∧ (1 - oblX6 x 4) * vmA x < oblX6 x 4 * vmC x)
     (hx2 : a131nC2 x s < 0 → -a131nC2 x s * vmA x < vmGa x * vmC x)
     (hx6 : a131nC6 x s t < 0 → -a131nC6 x s t * vmA x < (t - 1) * vmGa x * vmC x)
     (hx7 : vmAl x * vmA x < vmC x * (vmBe x + vmGa x - 1))
-    (hm : (s + t - 1) ≤ t * (vmAl x + vmGa x)) : Gen.LexAny F := by
+ : Gen.LexAny F := by
   have hm0 : 0 < s + t - 1 := by linarith
   have hRA' := hRA
   obtain ⟨h1, h2, h3⟩ := hRA'
@@ -398,8 +398,8 @@ theorem j0lb_d05_lex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     linarith
 
 theorem a131_D05 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (h5 : 1 ≤ oblX0 x 5)
     (hs1 : s < 1) (hn2 : a131nC2 x s < 0) (hn7 : (1 - s) * (1 - vmBe x - vmGa x) < vmAl x)
     (hz : vmBe x * vmB x < (1 - s) * vmAl x * vmA x) : Gen.LexAny F := by
   have hm0 : 0 < s + t - 1 := by linarith
@@ -449,8 +449,7 @@ theorem j0lb_d15_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     nlinarith [mul_nonneg ht0.le hn, mul_pos (sub_pos.2 ha) (neg_pos.2 f0)]
 
 theorem a131_D15 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (hb : t * a131Be1 x < 1) (ha : s + t - 1 < t * a131Al1 x) (hn7 : ⟪F.N 7, x 1 - x 5⟫ < 0)
     (h40 : ⟪x 4, x 1 - x 5⟫ < ⟪x 0, x 1 - x 5⟫) (h46 : ⟪x 4, x 1 - x 5⟫ < ⟪x 6, x 1 - x 5⟫)
     (h42 : ⟪x 4, x 1 - x 5⟫ < ⟪x 2, x 1 - x 5⟫)
@@ -709,8 +708,7 @@ theorem j0lb_vlex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     exact ⟨d63, Or.inr ⟨a63, b63⟩⟩
 
 theorem a131_VBCm_4rim (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs1 : 1 < s) (ht1 : 1 < t) (hn2 : a131nC2 x s ≤ 0) (hbe : 1 ≤ t * vmBe x)
     (hc0 : (oblX6 x 4 - 1) * vmB x < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4))
     (hb1 : oblX2 x 4 * vmB x < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4))

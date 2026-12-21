@@ -1183,7 +1183,7 @@ positions).  SAT + region lemmas leave `Minimality.T24.Hole24` (`T24.type24_rupe
 `OpenFiftySeven.not_hole24_of_open57` closes from `type24_open`; its last leaf is leaf b
 (`LeafB.Final.leafBRestP1T_proof'`).  Separate from the skeleton so that its axioms can be checked
 (`Tests/Axioms.lean`). -/
-theorem not_type24_closed {x : Fin 7 → ℝ³} (hx : Function.Injective x)
+theorem not_type24_closed {x : Fin 7 → ℝ³}
     (hN : IsNopert (Finset.univ.image x))
     (hR : Minimality.RealizesFaces x (Minimality.sevenTypeFaces 23)) : False := by
   obtain ⟨fA, hfA⟩ := hR {0, 1, 2} (by decide)
@@ -1632,7 +1632,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
       (fun _ => (Minimality.triGenPar_or_farP_idx hx hgen {0, 3, 4, 5} {1, 2, 5} 5
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
   · -- type 24: closed, no `sorry` (`not_type24_closed`, 12-18)
-    exact not_type24_closed hx hN hR
+    exact not_type24_closed hN hR
   · -- type 25: `not_type25_of_isNopert`; its general position (3 hypotheses) holds always: the
     -- edge view `13` has two triangles (`edgePar_or_farP_idx`), the vertex views a triangle
     -- (`triGenPar_or_farP_idx`): closed, no special position is left

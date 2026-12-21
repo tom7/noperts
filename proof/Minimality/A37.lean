@@ -72,10 +72,11 @@ theorem vol3_self (a b : ℝ³) : vol3 a b a = 0 := by
 
 section common
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-include F
 
 theorem obl6_zero : oblX6 x 0 = 0 := by
   unfold oblX6; rw [vol3_self]; simp
+
+include F
 
 theorem coords_comb (hF : B17Facts x F s t) :
     Yf x 3 0 = 1 + s * (Yf x 4 0 - 1) + t * (Yf x 5 0 - 1) ∧
@@ -89,7 +90,7 @@ theorem coords_comb (hF : B17Facts x F s t) :
       _ = _ := by rw [hx3]; abel
   obtain ⟨m0, m2⟩ := Minimality.AxM.lemM F hs ht hx3
   have m6 := Minimality.Type24.oblX6_comb h
-  rw [obl6_zero F] at m6
+  rw [obl6_zero] at m6
   obtain ⟨a3, a4, a5⟩ := (yf_obl F 3)
   obtain ⟨b3, b4, b5⟩ := (yf_obl F 4)
   obtain ⟨c3, c4, c5⟩ := (yf_obl F 5)

@@ -79,7 +79,7 @@ theorem j0asm_restII_cor (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   unfold J0AsmRestII at hR
   obtain ⟨ht1, htb, hpk, hbg, hx7, hnot⟩ := hR
   by_cases hWm : RegWm x s t
-  · exact Or.inl (a134_Wm F hRA hd hs ht0 hst h4 hs1 ht1 hD htb hbg hx7 hWm.1 hWm.2)
+  · exact Or.inl (a134_Wm F hRA hd ht0 h4 hs1 ht1 hD htb hbg hx7 hWm.1 hWm.2)
   by_cases hA : RegD23a x
   · exact Or.inl (a134_D23m_a F hRA hd ht0 hst hs1 ht1 hD htb hA.1 hA.2.1 hA.2.2.1 hA.2.2.2)
   by_cases hB : RegD23b x
@@ -88,12 +88,12 @@ theorem j0asm_restII_cor (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   · have hn2 : a131nC2 x s ≤ 0 := by
       rw [j0asm_nC2_id (x := x) s t]
       linarith [hD, htb]
-    exact Or.inl (a134_VBCm_nok6 F hRA hd hs ht0 hst h4 h5 hs1 ht1 hn2 htb hD hx7
+    exact Or.inl (a134_VBCm_nok6 F hRA hd ht0 hst hs1 ht1 hn2 htb hD hx7
       hV.2.1 hV.2.2.1 hV.2.2.2 hV.1)
   by_cases hD20 : RegD20 x s t
   · exact Or.inl (a134_D20w F hRA hd ht0 hs1 hD htb hD20.1 hD20.2)
   by_cases hD35 : RegD35 x s t
-  · exact Or.inl (a132_D35p_w F hRA hd hs ht0 hst h4 h5 hcor ht1
+  · exact Or.inl (a132_D35p_w F hRA hd hs ht0 h4 h5 hcor ht1
       (j0asm_restII_nC6neg ht1 hD htb hst) hD35)
   exact Or.inr ⟨hR0, hWm, hA, hB, hV, hD20, hD35⟩
 

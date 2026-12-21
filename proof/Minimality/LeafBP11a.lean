@@ -340,7 +340,7 @@ theorem hW_alg {U V q r p w : ℝ} (hU : U < 1) (hV : V < 1) (hp : 0 < p) (hδ :
   ring
 
 theorem L_alg {a b c U V C : ℝ} (hα : 1 - a = U * b + V * c) (ha : 0 < a) (hC : C = b + c - (1 - a))
-    (hCp : 0 < C) (hU : U < 1) (hV : V < 1) :
+    (hCp : 0 < C) (hU : U < 1) :
     ((b - (1 - a)) / a) * ((1 - V) / (1 - U)) = (b / C - V / (1 - U)) * (1 + (b + c - 1) / a) := by
   have h1U : (1 - U) ≠ 0 := (sub_pos.2 hU).ne'
   have ha0 := ha.ne'
@@ -654,11 +654,11 @@ theorem double_false {g X Y i j k a b c d e f p q r U V w m h E D F E' D' F' : �
     exact this
   have hL : ((b - (1 - a)) / a) * ((1 - V) / (1 - U)) =
       (b / (b + c - (1 - a)) - V / (1 - U)) * (1 + (b + c - 1) / a) := by
-    exact L_alg (C := b + c - (1 - a)) R.hα R.ha rfl hC4 R.hU1 R.hV1
+    exact L_alg (C := b + c - (1 - a)) R.hα R.ha rfl hC4 R.hU1
   have hM : ((f - (1 - d)) / d) * ((1 - U) / (1 - V)) =
       (f / (e + f - (1 - d)) - U / (1 - V)) * (1 + (e + f - 1) / d) := by
     have := L_alg (a := d) (b := f) (c := e) (U := V) (V := U) (C := e + f - (1 - d))
-      (by linarith [R.hβ]) R.hd (by ring) hC5 R.hV1 R.hU1
+      (by linarith [R.hβ]) R.hd (by ring) hC5 R.hV1
     rw [show f + e - 1 = e + f - 1 by ring] at this; exact this
   -- the endpoint errors and the (19) chain
   have h15 : 1 + (e + f - 1) / d - (f - (1 - d)) / d = e / d := by

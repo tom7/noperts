@@ -41,7 +41,7 @@ theorem evb_pos {g : ℝ → ℝ} (hg : Continuous g) {v0 : ℝ} (h : 0 < g v0) 
 /-- Hidden-triangle determinants (triangle `y2, y5, o` in either orientation), coordinates in a frame. -/
 theorem tri_hid {o y0 y2 y5 E0 E1 E2 : ℝ³} {d e f U v : ℝ} (hΔ : Split.det3 E0 E1 E2 ≠ 0)
     (e0 : y0 = o + E0) (e2 : y2 = o + E1) (e5 : y5 = o + (d • E0 + e • E1 + f • E2))
-    (h1 : 0 < d + f * U) (h2 : f * (v - U) < d + e - 1) (h3 : e < f * v) :
+    (h2 : f * (v - U) < d + e - 1) (h3 : e < f * v) :
     (0 < Split.det3 (y5 - y2) (o - y2) ((-U) • E0 + v • E1 + E2) ∧
       0 < Split.det3 (y5 - y2) (y0 - y2) ((-U) • E0 + v • E1 + E2) ∧
       0 < Split.det3 (o - y5) (y0 - y5) ((-U) • E0 + v • E1 + E2) ∧
@@ -73,6 +73,7 @@ theorem tri_hid {o y0 y2 y5 E0 E1 E2 : ℝ³} {d e f U v : ℝ} (hΔ : Split.det
   have m4 : Split.det3 (o + (d • E0 + e • E1 + f • E2) - o) (o + E0 - o) ((-U) • E0 + v • E1 + E2) =
       (f * v - e) * Split.det3 E0 E1 E2 := by
     simp only [Split.det3, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
+  have h1 : 0 < d + f * U := by linarith only [h2, h3]
   rw [k1, k2, k3, k4, m1, m2, m3, m4]
   rcases hΔ.lt_or_gt with hn | hp
   · left
@@ -92,7 +93,7 @@ theorem split_det3_e026_ne (F : S0xFac 9 s0x_S24 x) :
 
 /-- `x 0` hidden in the projected triangle `2, 5, 1` at `w(v) = -U E0 + v E1 + E2`. -/
 theorem hid_x (F : S0xFac 9 s0x_S24 x) {U v : ℝ}
-    (h1 : 0 < oblX0 x 5 + oblX6 x 5 * U) (h2 : oblX6 x 5 * (v - U) < oblX0 x 5 + oblX2 x 5 - 1)
+    (h2 : oblX6 x 5 * (v - U) < oblX0 x 5 + oblX2 x 5 - 1)
     (h3 : oblX2 x 5 < oblX6 x 5 * v) :
     ∃ p ∈ univ.image x, ∃ q ∈ univ.image x, ∃ r ∈ univ.image x,
       0 < Split.det3 (q - p) (r - p) ((-U) • (x 0 - x 1) + v • (x 2 - x 1) + (x 6 - x 1)) ∧
@@ -102,7 +103,7 @@ theorem hid_x (F : S0xFac 9 s0x_S24 x) {U v : ℝ}
   have r5 := Minimality.T24.Cell.w2oc_rep F 5
   have m : ∀ i : Fin 7, x i ∈ univ.image x := fun i => mem_image_of_mem _ (mem_univ _)
   rcases tri_hid (o := x 1) (y0 := x 0) (y2 := x 2) (y5 := x 5) (split_det3_e026_ne F)
-      (by abel) (by abel) (by rw [← r5]; abel) h1 h2 h3 with ⟨a1, a2, a3, a4⟩ | ⟨a1, a2, a3, a4⟩
+      (by abel) (by abel) (by rw [← r5]; abel) h2 h3 with ⟨a1, a2, a3, a4⟩ | ⟨a1, a2, a3, a4⟩
   · exact ⟨x 2, m 2, x 5, m 5, x 1, m 1, a1, a2, a3, a4⟩
   · exact ⟨x 5, m 5, x 2, m 2, x 1, m 1, a1, a2, a3, a4⟩
 
@@ -268,7 +269,7 @@ theorem pe_endpoint_freeAny (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (by rw [hc, hr, hp, ha]; linarith) hT0 (sub_pos.1 z4) (sub_pos.1 z6) (sub_pos.1 z2) (sub_pos.1 z5)
     (sub_pos.1 z3) ?_
   have hfv := mul_lt_mul_of_pos_left hv hf0
-  refine hid_x F (by rw [hd, hf]; nlinarith [mul_pos hf0 hU, T.X0_pos (v := 5) (by decide)]) ?_
+  refine hid_x F ?_
     (by rw [he, hf]; exact sub_pos.1 zH)
   rw [hd, he, hf]
   nlinarith

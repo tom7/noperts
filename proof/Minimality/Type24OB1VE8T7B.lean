@@ -153,7 +153,7 @@ theorem ve8_v3_cone_N4 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hb3 : 1 <
   exact pos_of_mul_pos_right h1 (mul_pos hb4 hDpos).le
 
 
-theorem ve8_v3_cone (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hb3 : 1 < oblX2 x 3)
+theorem ve8_v3_cone (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hb3 : 1 < oblX2 x 3)
     (hN3 : ⟪F.N 3, a2u x⟫ ≤ 0) (h4 : h236 x 4 < h236 x 0) :
     ∃ β γ : ℝ, 0 < β ∧ 0 < γ ∧ a2v3 x F = β • (x 4 - x 3) + γ • (x 4 - x 0) := by
   obtain ⟨s, t, hs, ht, hd3, -, -, -⟩ := Minimality.T24.A7.lemmaM_coords F

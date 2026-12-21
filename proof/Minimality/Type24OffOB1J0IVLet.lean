@@ -138,8 +138,8 @@ theorem j0r4_Wf6le (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 /-- WIV = W_tgt1 without hx6 (regime IV, s < 1, t > 1): hx6 is exactly `0 < wC`; wC <= 0 is j0r4_Wf6le. -/
 theorem j0r4_WIV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
-    (hs1 : s < 1) (ht1 : 1 < t) (hbg : 1 < vmBe x + vmGa x)
+    (h4 : 1 ≤ oblX0 x 4)
+    (hs1 : s < 1) (ht1 : 1 < t)
     (hx0 : 0 < oblX6 x 4 ∧ (1 - oblX6 x 4) * vmA x < oblX6 x 4 * vmC x)
     (hx2 : a131nC2 x s < 0 → -a131nC2 x s * vmA x < vmGa x * vmC x)
     (hx7 : vmAl x * vmA x < vmC x * (vmBe x + vmGa x - 1))
@@ -147,7 +147,7 @@ theorem j0r4_WIV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   by_cases hw : (t - 1) * vmGa x * vmC x + vmA x * a131nC6 x s t ≤ 0
   · exact j0r4_Wf6le F hRA hd ht0 hst h4 hs1 ht1 hw hx0 hx2 hx7 hm
   · push Not at hw
-    exact a131_W_tgt1 F hRA hd hs ht0 hst h4 h5 hs1 ht1 hbg hx0 hx2 (fun _ => by linarith) hx7 hm
+    exact a131_W_tgt1 F hRA hd hs ht0 h4 hs1 ht1 hx0 hx2 (fun _ => by linarith) hx7
 
 set_option maxHeartbeats 4000000 in
 theorem j0r4_vfacets_f2up (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}

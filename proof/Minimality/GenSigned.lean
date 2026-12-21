@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 namespace Minimality
 
-theorem exists_signed_of_pd2 {EA EB h : ℝ} (hEA : 0 < EA) (hEB : 0 < EB) (hD : h ^ 2 < EA * EB)
+theorem exists_signed_of_pd2 {EA EB h : ℝ} (hD : h ^ 2 < EA * EB)
     {sA sB : ℝ} (α β : Fin 3 → ℝ) (m₁ m₂ : ℝ)
     (hm : ∀ i, 0 < α i * m₁ + β i * m₂)
     (hA : 0 < sA * (EB * m₁ - h * m₂)) (hB : 0 < sB * (EA * m₂ - h * m₁)) :

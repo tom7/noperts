@@ -78,7 +78,8 @@ def RxC : AddChar ℝ (ℝ³ →L[ℝ] ℝ³) where
     ext v i; fin_cases i <;> simp [RxL, Matrix.vecHead, Matrix.vecTail]
   map_add_eq_mul' α β := by
     ext v i
-    fin_cases i <;> (simp [RxL, Matrix.vecHead, Matrix.vecTail, cos_add, sin_add]; try ring)
+    fin_cases i <;> simp [RxL, Matrix.vecHead, Matrix.vecTail, cos_add, sin_add]
+    all_goals ring
 
 lemma RxC_coe : RxC = RxL := rfl
 
@@ -99,7 +100,8 @@ def RyC : AddChar ℝ (ℝ³ →L[ℝ] ℝ³) where
     ext v i; fin_cases i <;> simp [RyL,  Matrix.vecHead, Matrix.vecTail]
   map_add_eq_mul' α β := by
     ext v i
-    fin_cases i <;> (simp [RyL, Matrix.vecHead, Matrix.vecTail, cos_add, sin_add]; try ring)
+    fin_cases i <;> simp [RyL, Matrix.vecHead, Matrix.vecTail, cos_add, sin_add]
+    all_goals ring
 
 lemma RyC_coe : RyC = RyL := rfl
 
@@ -122,10 +124,9 @@ def RzC : AddChar ℝ (ℝ³ →L[ℝ] ℝ³) where
     fin_cases i <;> simp [RzL, Matrix.vecHead, Matrix.vecTail]
   map_add_eq_mul' a b := by
     ext v i
-    fin_cases i <;> {
-      simp [RzL, Fin.sum_univ_succ, Matrix.toLpLin_apply, Matrix.mulVec_eq_sum, Rz_mat, cos_add, sin_add];
-      try ring_nf
-    }
+    fin_cases i <;>
+      simp [RzL, Fin.sum_univ_succ, Matrix.toLpLin_apply, Matrix.mulVec_eq_sum, Rz_mat, cos_add, sin_add]
+    all_goals ring_nf
 
 lemma RzC_coe : RzC = RzL := rfl
 
@@ -295,7 +296,8 @@ lemma vecX_identity (θ φ : ℝ) :
 lemma rotM_identity (θ φ : ℝ) : rotM θ φ = reduceL ∘L RyL φ ∘L RzL (-θ) := by
   unfold reduceL
   ext v i
-  fin_cases i <;> (simp [RzL, RyL, rotM, rotM_mat, Matrix.vecHead, Matrix.vecTail]; try ring_nf)
+  fin_cases i <;> simp [RzL, RyL, rotM, rotM_mat, Matrix.vecHead, Matrix.vecTail]
+  ring_nf
 
 lemma rotprojRM_identity (θ φ α : ℝ) : rotprojRM θ φ α = reduceL ∘L RzL α ∘L RyL φ ∘L RzL (-θ) := by
   simp only [rotprojRM]

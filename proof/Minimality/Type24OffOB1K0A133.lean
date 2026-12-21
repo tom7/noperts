@@ -98,10 +98,9 @@ theorem a133_VBCn_lt10 (F : S0xFac 9 s0x_S24 x) (hz0 : ⟪x 0 - x 4, vbU x⟫ = 
     linarith
 
 theorem a133_VBCn (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hy : vmBe x / vmGa x < vmC x / vmB x)
     (h0 : lexPos3 ⟪F.N 0, vbU x⟫ ⟪F.N 0, -(x 0 - x 4)⟫ ⟪F.N 0, x 3 - x 4⟫)
     (h1 : lexNeg3 ⟪F.N 1, vbU x⟫ ⟪F.N 1, -(x 0 - x 4)⟫ ⟪F.N 1, x 3 - x 4⟫)
@@ -161,10 +160,9 @@ theorem a133_VBCs_gt_pos (a b c : ℝ) (h : lexPos3 a b c) :
   · exact Or.inr ⟨h1, Or.inr ⟨h2, h3⟩⟩
 
 theorem a133_VBCs_gt (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hy : vmBe x / vmGa x < vmC x / vmB x)
     (h0 : lexNeg3 ⟪F.N 0, vbU x⟫ ⟪F.N 0, -(x 0 - x 4)⟫ ⟪F.N 0, x 3 - x 4⟫)
     (h1 : lexNeg3 ⟪F.N 1, vbU x⟫ ⟪F.N 1, -(x 0 - x 4)⟫ ⟪F.N 1, x 3 - x 4⟫)
@@ -219,10 +217,9 @@ theorem a133_VBCs_lt_pos_to (a b c : ℝ) (h : lexPos3 a b c) : LexPos3 a b c :=
 
 
 theorem a133_VBCs_lt (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hy : vmC x / vmB x < vmBe x / vmGa x)
     (h0 : lexNeg3 ⟪F.N 0, vbU x⟫ ⟪F.N 0, x 0 - x 4⟫ ⟪F.N 0, x 3 - x 4⟫)
     (h1 : lexNeg3 ⟪F.N 1, vbU x⟫ ⟪F.N 1, x 0 - x 4⟫ ⟪F.N 1, x 3 - x 4⟫)
@@ -371,10 +368,9 @@ theorem a133_Q57_tie_dn (F : S0xFac 9 s0x_S24 x) (k : Fin 9)
   exact a133_Q57_tie_negL _ _ _ h
 
 theorem a133_Q57_tie (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hk7 : 0 < wKap7 x)
     (h0 : lexPos3 ⟪F.N 0, qU x⟫ ⟪F.N 0, x 6 - x 4⟫ ⟪F.N 0, -(x 0 - x 4)⟫)
     (h1 : lexPos3 ⟪F.N 1, qU x⟫ ⟪F.N 1, x 6 - x 4⟫ ⟪F.N 1, -(x 0 - x 4)⟫)
@@ -635,7 +631,7 @@ theorem a133_V05m_kaff (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 theorem a133_V05m_D1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (ht : t ≠ 0) :
+ :
     t ^ 2 * ⟪x 5 - x 2, x 0 - x 5⟫ = (1 - t * vmBe x) * ((1 - s) * ((s + t - 1) * vmA x) - vmB x) := by
   have hA := (vm_ABC_pos F).1
   have hB := (vm_ABC_pos F).2.1
@@ -716,7 +712,7 @@ theorem a133_V05m_z25 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     LexLt3 (lexZ F a133L (fun _ => 0) 2) (lexZ F a133L (fun _ => 0) 5) := by
   have ht : t ≠ 0 := ht0.ne'
   have hq := a133_V05m_qb F hkJ hc hRA hdec ht0 hDK
-  have hD := a133_V05m_D1 F hkJ hc hRA hdec ht
+  have hD := a133_V05m_D1 F hkJ hc hRA hdec
   have hD2 := a133_V05m_D2 F hc hdec
   have hgam := vm_gamma_pos F hc hRA hdec
   have hC := (vm_ABC_pos F).2.2
@@ -785,9 +781,9 @@ theorem a133_V05m_z53 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 theorem a133_V05m (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hs1 : s < 1) (ht1 : t < 1) (h5 : 1 < oblX0 x 5)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
+    (hDK : k0DK x ≤ 0)
+    (hs1 : s < 1) (h5 : 1 < oblX0 x 5)
     (hreg : (s + t - 1) * (1 - s) * vmA x < (1 - t) * vmB x) : Gen.LexAny F :=
   lexAny_of_view F a133L (fun _ => 0) a133c a133U a133Dn a133ff
     ⟨a133_V05m_f5 F h5, a133_V05m_f7 F hs hs1 ht0 hdec, a133_V05m_f8 F hs1 ht0 hdec⟩ []
@@ -929,7 +925,7 @@ theorem a133_V25346_hal (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - 
     by_contra hn
     nlinarith [mul_nonneg hc2.le (sub_nonneg.2 (not_lt.1 hn))]
 
-theorem a133_V25346_kC {t m k6 : ℝ} {α β γ f0 f3 f4 f6 nA : ℝ}
+theorem a133_V25346_kC {t m k6 : ℝ} {α β γ f3 f4 f6 nA : ℝ}
     (hga : 0 < γ) (hal : α = m * β) (hk : k6 * γ = t * β - 1) (e2 : -f4 = α * nA + β * (f3 - f4) + γ * (f6 - f4))
     (h3 : m * nA = (1 - t) * f4 ∧ f3 = 0) : f6 - f4 = f4 * k6 := by
   obtain ⟨hnA, hf3⟩ := h3
@@ -1076,7 +1072,7 @@ theorem a133_V25346_rim (F : S0xFac 9 s0x_S24 x) {s t ρ τ : ℝ} (hc : K0Ch64 
 theorem a133_V25346 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (hDK : k0DK x < 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hs1 : s < 1) (ht1 : t < 1) (h34 : oblX0 x 3 = oblX0 x 4) (h4 : 1 < oblX0 x 4)
     (rmin rmax ρ tlo thi τ : ℝ)

@@ -394,7 +394,8 @@ theorem lexAny_of_Rc (F : S0xFac 9 s0x_S24 x) {k : ℕ} [NeZero k] (hk : 4 ≤ k
         oblX6 x (c i) * (![0, 0, 1] : Fin 3 → ℝ) 2)) = fun i => lexRc x s (c i) := by
     funext i
     simp only [lexRc, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
-    ext <;> (simp; try ring)
+    ext <;> simp
+    ring
   rw [e]; exact hR
 
 /-- **EM(ii)-R1.**  If the lex view `R^(c)_+` lies in the cell of rim `0.2.6.4` then `LexAny F` (no further condition). -/

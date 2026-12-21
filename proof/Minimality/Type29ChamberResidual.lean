@@ -5135,7 +5135,6 @@ private theorem saturation_schur_pos (N : NF29 x) (l e W C : ℝ)
     simp only [g,inner_sub_left,inner_sub_right,inner_add_left,inner_add_right,
       real_inner_smul_left,real_inner_smul_right,hA,hvu,huf,hfu,hfv,hvf,← hCf,mul_zero,
       add_zero,sub_zero]
-    change _ = (C-W^2-l*e^2)*B
     linear_combination -(l*e^2)*hBU
   have hB : 0 < B := real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
   rw [heq] at hpos
@@ -5902,7 +5901,6 @@ private theorem Chamber29Remaining.rupert_of_saturationRay (N : NF29 x)
     have hb : hi ∈ ({lo, hi} : Set ℝ) := Set.mem_insert_of_mem lo (Set.mem_singleton hi)
     have hc' := hcompare _ _ (hab lo ha) (hab hi hb)
     fin_cases front <;> fin_cases back <;> cases flip <;>
-      (try simp only [Fin.isValue, Bool.false_eq_true, ↓reduceIte] at hc') <;>
       exact (not_lt_of_ge (by
         first | exact hAlt.1 | exact hAlt.2.1 | exact hAlt.2.2.1 | exact hAlt.2.2.2)) hc'
   exact isRupert_of_closedCell (by decide) (s0x_fac29 N.facets) N.inj
@@ -6501,7 +6499,6 @@ theorem saturationPlane_fifthEdge (N : NF29 x) (q : Fin 3 → ℝ) (upper : Bool
     (hd : 0 < ((1-N.t)*(-N.a0)-N.s*N.b0)/(N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t))
     (hq0 : 0 ≤ q 0) (hq2 : q 2 ≤ 0)
     (hq : let K := N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t
-      let d := ((1-N.t)*(-N.a0)-N.s*N.b0)/K
       let M := saturation234CutFactor N
       if upper then M*q 2 < q 1 else q 1+(N.s*N.b0-N.t*N.a0)*q 0/K < M*q 2) :
     SaturationPlanePositive (saturationPlaneRows N upper)
@@ -9842,7 +9839,6 @@ theorem saturationEdge01_tie05 (N : NF29 x) (e C : ℝ)
       e*v*(r*D-S*N.h0) := by
     norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
       NF29.S_sp]
-    change _ = _
     dsimp only [W,r,D,v,S,l]
     dsimp only [p,S] at htie
     rw [htie]
@@ -12588,7 +12584,7 @@ theorem saturation012035_triangle_facing_values (N : NF29 x) (u r : ℝ) :
 /-- After the chart sign is fixed, the triangle test only needs
 the four facings that depend on the remaining shape geometry. -/
 theorem chamberTriangle015Cell_of_012035_negative_chart (N : NF29 x)
-    (hs : N.s < 1) (hr : 0 < fourth0143UpperSlope N) (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
+    (hr : 0 < fourth0143UpperSlope N) (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
     (hZ : saturation012035Slope N < 0)
     (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
       (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
@@ -12604,7 +12600,7 @@ theorem chamberTriangle015Cell_of_012035_negative_chart (N : NF29 x)
 /-- Four scalar comparisons suffice for the 015 triangular
 silhouette on the negative side of the chart. -/
 theorem chamberTriangle015Cell_of_012035_shape (N : NF29 x)
-    (hs : N.s < 1) (hr : 0 < fourth0143UpperSlope N) (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
+    (hr : 0 < fourth0143UpperSlope N) (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
     (hZ : saturation012035Slope N < 0)
     (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
       (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
@@ -12622,7 +12618,7 @@ theorem chamberTriangle015Cell_of_012035_shape (N : NF29 x)
   obtain ⟨h1,h2,h4,h6⟩ := saturation012035_triangle_facing_values N u r
   obtain ⟨hh1,hh2,hh4,hh6⟩ := hshape
   have hsq : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
-  apply chamberTriangle015Cell_of_012035_negative_chart N hs hr hD hP hZ h035
+  apply chamberTriangle015Cell_of_012035_negative_chart N hr hD hP hZ h035
   change CellAt (s0x_fac29 N.facets) {1} {2,4,6} (chamberCornerVector x ![1,u,r*u-1])
   constructor <;> intro i hi
   · rw [Finset.mem_singleton.mp hi,h1]
@@ -12716,7 +12712,7 @@ theorem chamberTriangle015Cell_of_012035_negative_chart_cover (N : NF29 x)
     apply neg_of_mul_pos_left _ hZ.le
     change 0 < (N.DG5+(N.dG4*Q-N.dG*A)*u)*Z
     rwa [mul_comm,he]
-  apply chamberTriangle015Cell_of_012035_shape N hs hr hD hP hZ h035
+  apply chamberTriangle015Cell_of_012035_shape N hr hD hP hZ h035
   change 0 < N.a0+N.h0*Q*u ∧ _ ∧ N.h2+N.b2-N.h2*A*u < 0 ∧
     H-N.b2+(N.b2*Q-H*A)*u < 0
   refine ⟨?_,h023',?_,?_⟩

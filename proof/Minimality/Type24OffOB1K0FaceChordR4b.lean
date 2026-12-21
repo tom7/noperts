@@ -273,7 +273,7 @@ theorem k0fcR4_L1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x
       | exact absurd (by decide) h2'
       | (refine key _ _ _ ?_
          simp [k0r4l_rim, k0fc_cA, k0fc_cB, k0fc_cC, k0r4m_U0, k0r4m_U1, k0r4m_U2]
-         first | linarith | nlinarith)
+         linarith)
   · intro q' hqS hqr i
     have h12 : q' = 2 ∨ q' = 4 := k0r4m_cases1 q' hqS hqr
     rcases h12 with rfl | rfl <;>

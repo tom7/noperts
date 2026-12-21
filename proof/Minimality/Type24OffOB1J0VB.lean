@@ -493,10 +493,10 @@ theorem vb_ips (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     rw [e1, e2]; field_simp
 
 theorem vb_keys (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (ht1 : t ≤ 1) (hbt : 1 < t * (vmBe x + vmGa x)) :
     LexRimFacts F j0ldL (j0ldFr x) vblr := by
-  obtain ⟨l63, l35, l62⟩ := j0ld_vlex F hRA hd hs ht0 hst ht1
+  obtain ⟨l63, l35, l62⟩ := j0ld_vlex F hRA hd ht0 hst ht1
   obtain ⟨v3, v6, v2, v0, v5, v1⟩ := vb_ips F hRA hd
   have hbg := j0ld_bg F hRA hd ht0 hst ht1
   have hc : K0Ch64 x := ⟨hRA.1, hRA.2.1⟩
@@ -511,10 +511,10 @@ theorem vb_keys (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     vb_lt1 F (v := 0) (w := 2) (by rw [v0, v2]; linarith)⟩
 
 theorem vb_keysb (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (ht1 : t ≤ 1) (hbt : 1 < t * (vmBe x + vmGa x)) (hz : a131Be1 x + a131Ga1 x < 1) :
     LexRimFacts F j0ldL (j0ldFr x) vblrb := by
-  have K := vb_keys F hRA hd hs ht0 hst ht1 hbt
+  have K := vb_keys F hRA hd ht0 hst ht1 hbt
   obtain ⟨v3, v6, v2, v0, v5, v1⟩ := vb_ips F hRA hd
   obtain ⟨k1, k2, k3, k4, k5, k6, k7, k8, k9, k10⟩ := K
   exact ⟨k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, vb_lt1 F (v := 1) (w := 6) (by rw [v1, v6]; exact hz)⟩
@@ -600,7 +600,7 @@ theorem vbp_d2 (F : S0xFac 9 s0x_S24 x)
 /-! ### Letters -/
 theorem j0vb_a (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (ht1 : t ≤ 1) (hbt : 1 < t * (vmBe x + vmGa x))
+    (ht1 : t ≤ 1) (hbt : 1 < t * (vmBe x + vmGa x))
     (hs1 : s < 1) (hm : s + t - 1 < vmAl x * t)
     (hc0 : vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4) ≤ (oblX6 x 4 - 1) * vmB x)
     (hb1 : vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4) ≤ oblX2 x 4 * vmB x)
@@ -608,7 +608,7 @@ theorem j0vb_a (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
            (vmC x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) = oblX0 x 4 * vmB x ∧ 1 < oblX0 x 4)) : Gen.LexAny F := by
   have hm0 : 0 < s + t - 1 := by linarith
   obtain ⟨-, hB, -⟩ := vm_ABC_pos F
-  have K := vb_keys F hRA hd hs ht0 hst ht1 hbt
+  have K := vb_keys F hRA hd ht0 hst ht1 hbt
   have fx := vb_fixed F
   have L0 := vb_L0u F hd hc0
   have L1 := vb_L1u F hd hb1
@@ -624,7 +624,7 @@ theorem j0vb_a (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 theorem j0vb_b (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (ht1 : t ≤ 1) (hbt : 1 < t * (vmBe x + vmGa x))
+    (ht1 : t ≤ 1) (hbt : 1 < t * (vmBe x + vmGa x))
     (hs1 : s < 1) (hm : s + t - 1 < vmAl x * t)
     (hc0 : vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4) ≤ (oblX6 x 4 - 1) * vmB x)
     (hb1 : oblX2 x 4 * vmB x < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4))
@@ -633,7 +633,7 @@ theorem j0vb_b (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hz : a131Be1 x + a131Ga1 x < 1) : Gen.LexAny F := by
   have hm0 : 0 < s + t - 1 := by linarith
   obtain ⟨-, hB, -⟩ := vm_ABC_pos F
-  have K := vb_keysb F hRA hd hs ht0 hst ht1 hbt hz
+  have K := vb_keysb F hRA hd ht0 hst ht1 hbt hz
   have fx := vb_fixed F
   have L0 := vb_L0u F hd hc0
   have L1 := vb_L1d F hd hb1
@@ -649,8 +649,8 @@ theorem j0vb_b (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 /-- VB-c with the extra clause `hx` (facet 5 lex-up or facet 6 lex-up) that excludes the triangle rim (f5, f6 both down). -/
 theorem j0vb_c_x (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (ht1 : t ≤ 1) (hbt : 1 < t * (vmBe x + vmGa x))
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (h4 : 1 ≤ oblX0 x 4) (ht1 : t ≤ 1) (hbt : 1 < t * (vmBe x + vmGa x))
     (hc0 : (oblX6 x 4 - 1) * vmB x < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4))
     (hb1 : oblX2 x 4 * vmB x < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4))
     (hf2 : vmC x * vmGa x * (1 - s) + vmB x * a131nC2 x s < 0)
@@ -659,7 +659,7 @@ theorem j0vb_c_x (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       0 < vmC x * (s + t - 1) * vmGa x + vmB x * a131nC6 x s t ∨
       (vmC x * (s + t - 1) * vmGa x + vmB x * a131nC6 x s t = 0 ∧ t = 1)) : Gen.LexAny F := by
   have hm0 : 0 < s + t - 1 := by linarith
-  have K := vb_keys F hRA hd hs ht0 hst ht1 hbt
+  have K := vb_keys F hRA hd ht0 hst ht1 hbt
   have fx := vb_fixed F
   have L0 := vb_L0d F hd hc0
   have L1 := vb_L1d F hd hb1
@@ -675,15 +675,15 @@ theorem j0vb_c_x (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     · exact vb_not_both F 6 (vb_L6t2 F hRA hd hm0 h.1 h.2) L6
 
 theorem j0vb_d (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (ht1 : t ≤ 1) (hbt : 1 < t * (vmBe x + vmGa x))
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (ht1 : t ≤ 1) (hbt : 1 < t * (vmBe x + vmGa x))
     (hc0 : (oblX6 x 4 - 1) * vmB x < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4))
     (hb1 : vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4) ≤ oblX2 x 4 * vmB x)
     (ha5 : vmC x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) < oblX0 x 4 * vmB x ∨
            (vmC x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) = oblX0 x 4 * vmB x ∧ 1 < oblX0 x 4))
     (hf2 : vmC x * vmGa x * (1 - s) + vmB x * a131nC2 x s < 0) : Gen.LexAny F := by
   have hm0 : 0 < s + t - 1 := by linarith
-  have K := vb_keys F hRA hd hs ht0 hst ht1 hbt
+  have K := vb_keys F hRA hd ht0 hst ht1 hbt
   have fx := vb_fixed F
   have L0 := vb_L0d F hd hc0
   have L1 := vb_L1u F hd hb1
@@ -768,8 +768,8 @@ theorem vb_f3e (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 /-- E26m = lex(x6 - x2, e_C, e_A): `ga <= 1`, E1, E3 (replaces L3). -/
 theorem j0r3_E26mD (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (ht1 : t ≤ 1) (hga1 : vmGa x ≤ 1)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hga1 : vmGa x ≤ 1)
     (E1 : vmC x * vmGa x * (1 - vmGa x) < vmA x * vmAl x ^ 2 + vmB x * vmBe x * (vmBe x - 1))
     (E3 : vmC x * a131Ga1 x * (1 - vmGa x) < vmA x * vmAl x * (a131Al1 x - 1) + vmB x * vmBe x * a131Be1 x) :
     Gen.LexAny F := by

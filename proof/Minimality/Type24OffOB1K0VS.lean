@@ -115,9 +115,9 @@ theorem vs_D4_pos (F : S0xFac 9 s0x_S24 x) :
 
 
 theorem vs_idB1 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) :
     vmAl x * vsGa1 x < vsAl1 x * vmGa x := by
   have T := Minimality.T24.M4.type24OfFac F
@@ -167,7 +167,7 @@ theorem vs_g3 {s t : ℝ} (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
   have hBC : ⟪x 3 - x 4, x 6 - x 4⟫ = 0 := by rw [real_inner_comm]; exact hCB
   rw [vs_inner, hBA, hBC]; ring
 
-theorem vs_g0 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+theorem vs_g0 {s t : ℝ} (hc : K0Ch64 x)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 0 - x 4, vsU x⟫ = vmC x * vmA x := by
   obtain ⟨hCA, -⟩ := vm_orth hc hdec
@@ -400,7 +400,7 @@ theorem vs_dep30 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     LexLt3 (lexZ F vsL (vsFr x) 3) (lexZ F vsL (vsFr x) 0) := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
   have e3 := vs_g3 (s := s) (t := t) hc hRA hdec
-  have e0 := vs_g0 (s := s) (t := t) F hc hdec
+  have e0 := vs_g0 (s := s) (t := t) hc hdec
   have r0 : ⟪x 0, vsU x⟫ - ⟪x 4, vsU x⟫ = vmC x * vmA x := by rw [← inner_sub_left]; exact e0
   have r3 : ⟪x 3, vsU x⟫ - ⟪x 4, vsU x⟫ = 0 := by rw [← inner_sub_left]; exact e3
   have pos : 0 < vmC x * vmA x := mul_pos hC hA
@@ -415,7 +415,7 @@ theorem vs_dep40 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     LexLt3 (lexZ F vsL (vsFr x) 4) (lexZ F vsL (vsFr x) 0) := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
-  have e0 := vs_g0 (s := s) (t := t) F hc hdec
+  have e0 := vs_g0 (s := s) (t := t) hc hdec
   have r0 : ⟪x 0, vsU x⟫ - ⟪x 4, vsU x⟫ = vmC x * vmA x := by rw [← inner_sub_left]; exact e0
   have pos : 0 < vmC x * vmA x := mul_pos hC hA
   show LexLt3 (⟪x 4, vsU x⟫, ⟪x 4, x 3 - x 4⟫, ⟪x 4, x 0 - x 4⟫)
@@ -504,7 +504,7 @@ theorem lexAny_of_vacstar_g (F : S0xFac 9 s0x_S24 x)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (h7 : F.f 7 (x 0) < F.f 7 (x 4))
     (hreg : vmC x / vmA x < vmAl x / vmGa x) : Gen.LexAny F :=
-  lexAny_of_vacstar_w_g F hkJ hc hRA hdec hs hDK ht1 hstr h7 hreg (vs_idB1 F hkJ hc hRA hdec hs ht0 hB1)
+  lexAny_of_vacstar_w_g F hkJ hc hRA hdec hs hDK ht1 hstr h7 hreg (vs_idB1 F hc hRA hdec ht0 hB1)
 
 theorem lexAny_of_vbc5_lt_g (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)

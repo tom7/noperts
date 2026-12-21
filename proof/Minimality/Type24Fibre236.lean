@@ -415,8 +415,8 @@ private noncomputable def ex236_F : S0xFac 9 s0x_S24 ex236_x where
 /-- Rational witness on the `236` fibre: `CbarIn x`, `OB1 x`, `S0xFac 9 s0x_S24 x`,
 and deformed `fibre236 x (6/5)` preserving `CbarIn`, `OB1`, `S0xFac`, `h236`, and `236`-arc vanishing. -/
 example :
-    ∃ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x),
-      CbarIn x ∧ H24K.SAT.OB1 x ∧
+    ∃ x : Fin 7 → ℝ³,
+      Nonempty (S0xFac 9 s0x_S24 x) ∧ CbarIn x ∧ H24K.SAT.OB1 x ∧
       CbarIn (fibre236 x (6/5)) ∧ H24K.SAT.OB1 (fibre236 x (6/5)) ∧
       Nonempty (S0xFac 9 s0x_S24 (fibre236 x (6/5))) ∧
       h236 x 2 = 0 ∧ h236 x 3 = 0 ∧ h236 x 6 = 0 ∧ h236 x 1 = 1 ∧
@@ -489,7 +489,7 @@ example :
     rw [eta236_diff T, hv.2.2.1, hv.2.2.2.2, sub_zero]
   have he36 : eta236 ex236_x (ex236_x 3 - ex236_x 6) = 0 := by
     rw [eta236_diff T, hv.2.2.2.1, hv.2.2.2.2, sub_zero]
-  exact ⟨ex236_x, ex236_F, hC, hOB1, hC', hOB1', ⟨fibre236Fac ex236_F T.det_ne (by norm_num)⟩,
+  exact ⟨ex236_x, ⟨ex236_F⟩, hC, hOB1, hC', hOB1', ⟨fibre236Fac ex236_F T.det_ne (by norm_num)⟩,
     hv.2.2.1, hv.2.2.2.2, hv.2.2.2.1, hv.1, he32, he36⟩
 
 end Minimality.T24.Fibre236

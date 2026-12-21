@@ -453,12 +453,10 @@ theorem ps13405_neg (N : NF29 x) (hb0 : N.b0 < 0) : PlaneSide x 1 3 4 0 5 < 0 :=
   rw [ps13405_nf]; exact mul_neg_of_neg_of_pos hb0 (nf_D2 N)
 theorem ps23514_pos (N : NF29 x) (ha2 : N.a2 < 0) : 0 < PlaneSide x 2 3 5 1 4 := by
   rw [ps23514_nf]
-  have h := N.t345_2
-  exact mul_pos (by nlinarith) (nf_D2 N)
+  exact mul_pos (by nlinarith [N.t345_2]) (nf_D2 N)
 theorem ps23514_neg (N : NF29 x) (ha2 : 0 < N.a2) : PlaneSide x 2 3 5 1 4 < 0 := by
   rw [ps23514_nf]
-  have h := N.t345_2
-  exact mul_neg_of_neg_of_pos (by nlinarith) (nf_D2 N)
+  exact mul_neg_of_neg_of_pos (by nlinarith [N.t345_2]) (nf_D2 N)
 theorem ps24501_pos (N : NF29 x) (hV : N.V < 0) : 0 < PlaneSide x 2 4 5 0 1 := by
   rw [ps24501_nf]; exact mul_pos (by nlinarith [N.hh2]) (nf_D2 N)
 theorem ps24501_neg (N : NF29 x) (hV : 0 < N.V) : PlaneSide x 2 4 5 0 1 < 0 := by

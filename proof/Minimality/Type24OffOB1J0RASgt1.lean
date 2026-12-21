@@ -129,10 +129,8 @@ theorem j0s_z (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
 /-- `j0ra_sgt1_nv_ppp`: view `5:023:+++`, rim `0 2 3 4`. -/
 theorem j0ra_sgt1_nv_ppp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 1 < s) (ht : 1 ≤ t)
-    (h4 : 1 < oblX0 x 4) (h5 : 1 < oblX0 x 5)
+    (h5 : 1 < oblX0 x 5)
     (hE3 : ⟪F.N 7, x 5 - x 0⟫ ≤ 0)
-    (hR29a : ⟪x 5, -F.N 4⟫ ≤ ⟪x 3, -F.N 4⟫ ∧ ⟪x 5, -F.N 4⟫ ≤ ⟪x 2, -F.N 4⟫)
-    (hnv : ⟪x 2, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫ ∨ ⟪x 3, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫)
     (hz : ⟪x 2, x 0 - x 5⟫ < ⟪x 0, x 0 - x 5⟫ ∨ ⟪x 2, x 0 - x 5⟫ < ⟪x 3, x 0 - x 5⟫) : Gen.LexAny F := by
   have f5 : 0 < ⟪F.N 5, x 0 - x 5⟫ := x10_n5 F h5
   have f8 : 0 < ⟪F.N 8, x 0 - x 5⟫ := j0s_n8 F hd hs (by linarith)

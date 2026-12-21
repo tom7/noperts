@@ -40,7 +40,7 @@ private lemma tail_lift_rupert {k : ℕ} [NeZero k] (hk : 4 ≤ k)
     {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (c : ZMod k → Fin 7) (hc : Function.Injective c)
     (U Dn : Finset (Fin 9)) (hcyc : S0xCycUD s0x_S24 c U Dn)
-    {p J v₁ v₂ : Fin 7} (hpJ : p ≠ J) (hv₁₂ : v₁ ≠ v₂)
+    {p J v₁ v₂ : Fin 7} (hpJ : p ≠ J)
     {F₁ F₂ : Fin 9} (hF₁_dn : F₁ ∈ Dn) (hF₂_dn : F₂ ∈ Dn)
     (hp₁ : p ∈ s0x_S24 F₁) (hp₂ : p ∈ s0x_S24 F₂)
     (hJ₁ : J ∈ s0x_S24 F₁) (hJ₂ : J ∈ s0x_S24 F₂)
@@ -459,7 +459,7 @@ theorem isRupert_tail_cell35 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         ext i; fin_cases i <;> rfl
       rw [heq]; exact ha
     refine tail_lift_rupert (k := 5) (by norm_num) F c35p inj_c35p {0, 1, 2, 4, 5} {3, 6, 7, 8}
-      hcyc (p := 3) (J := 5) (v₁ := 2) (v₂ := 1) (by decide) (by decide)
+      hcyc (p := 3) (J := 5) (v₁ := 2) (v₂ := 1) (by decide)
       (F₁ := 3) (F₂ := 6) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
       (by decide) (by decide) (by decide) ?_ ?_ (hpar_p a) hz'
     · intro t ht; fin_cases t <;> simp at ht <;> assumption
@@ -481,7 +481,7 @@ theorem isRupert_tail_cell35 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       · right; exact ⟨fun s hs1 hs2 => neg_lt_neg (h1 s hs1 hs2), fun s hs1 hs2 => neg_lt_neg (h2 s hs1 hs2)⟩
       · left; exact ⟨fun s hs1 hs2 => neg_lt_neg (h1 s hs1 hs2), fun s hs1 hs2 => neg_lt_neg (h2 s hs1 hs2)⟩
     refine tail_lift_rupert (k := 4) (by norm_num) F c35m inj_c35m {7, 8} {0, 1, 2, 3, 4, 5, 6}
-      hcyc (p := 5) (J := 3) (v₁ := 2) (v₂ := 1) (by decide) (by decide)
+      hcyc (p := 5) (J := 3) (v₁ := 2) (v₂ := 1) (by decide)
       (F₁ := 3) (F₂ := 6) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
       (by decide) (by decide) (by decide) ?_ ?_ (hpar_m a) hz'
     · intro t ht; fin_cases t <;> simp at ht <;>
@@ -683,7 +683,7 @@ theorem isRupert_tail_cell34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         ext i; fin_cases i <;> rfl
       rw [heq]; exact ha
     refine tail_lift_rupert (k := 5) (by norm_num) F c34p inj_c34p {0, 1, 2, 4, 5} {3, 6, 7, 8}
-      hcyc (p := 3) (J := 4) (v₁ := 6) (v₂ := 1) (by decide) (by decide)
+      hcyc (p := 3) (J := 4) (v₁ := 6) (v₂ := 1) (by decide)
       (F₁ := 3) (F₂ := 8) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
       (by decide) (by decide) (by decide) ?_ ?_ (hpar_p a) hz'
     · intro t ht; fin_cases t <;> simp at ht <;> assumption
@@ -705,7 +705,7 @@ theorem isRupert_tail_cell34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       · right; exact ⟨fun s hs1 hs2 => neg_lt_neg (h1 s hs1 hs2), fun s hs1 hs2 => neg_lt_neg (h2 s hs1 hs2)⟩
       · left; exact ⟨fun s hs1 hs2 => neg_lt_neg (h1 s hs1 hs2), fun s hs1 hs2 => neg_lt_neg (h2 s hs1 hs2)⟩
     refine tail_lift_rupert (k := 4) (by norm_num) F c34m inj_c34m {6, 7} {0, 1, 2, 3, 4, 5, 8}
-      hcyc (p := 4) (J := 3) (v₁ := 6) (v₂ := 1) (by decide) (by decide)
+      hcyc (p := 4) (J := 3) (v₁ := 6) (v₂ := 1) (by decide)
       (F₁ := 3) (F₂ := 8) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
       (by decide) (by decide) (by decide) ?_ ?_ (hpar_m a) hz'
     · intro t ht; fin_cases t <;> simp at ht <;>

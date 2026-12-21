@@ -53,7 +53,6 @@ private lemma Nx0W_pos
     let g := 1 + c - k
     let A := a / h
     let D := A - 1
-    let Z := (k * a - h * c) / h
     let L := (h * c + a * (1 - k)) / h
     let R := e / (g + e)
     let B := (1 - R) * b / h
@@ -63,7 +62,8 @@ private lemma Nx0W_pos
     let lam := 1 - s / A
     let x0 := (T - W) / lam
     0 < L * ((x0 + A * R) * (k * B + (g - 1) * R) + A * R * R) - c * d * (B - x0) := by
-  intro g A D Z L R B d W T lam x0
+  intro g A D L R B d W T lam x0
+  let Z := (k * a - h * c) / h
   have hk : 0 < k := by linarith only [hk1]
   have he : 0 < e := by linarith only [hc, hek]
   have hg_ge : 1 ≤ g := by dsimp [g]; linarith only [hck]
@@ -342,7 +342,6 @@ private lemma N_eq_orig {a b h c e k ν v : ℝ}
     let g := 1 + c - k
     let A := a / h
     let D := A - 1
-    let Z := (k * a - h * c) / h
     let L := (h * c + a * (1 - k)) / h
     let R := e / (g + e)
     let B := (1 - R) * b / h
@@ -355,11 +354,11 @@ private lemma N_eq_orig {a b h c e k ν v : ℝ}
         (h * h / ((1 - R) * (1 - R))) =
       a * ((k * b + h * e - (k * a - h * c) * ν) * (e + c * ν + (1 - k) * v)) -
         (c * ((1 - b - h * v + a * ν) * (b - a * ν)) + a * (h * c + a * (1 - k)) * (ν * (e + c * ν - k * v))) := by
-  intro g A D Z L R B d Y X x y
+  intro g A D L R B d Y X x y
   have h1R : 1 - R = g / (g + e) := by
     have hge' : g + e ≠ 0 := hge
     dsimp [R]; field_simp [hge']; ring
-  dsimp [x, y, A, Y, B, Z, R, L, X, d, D]
+  dsimp [x, y, A, Y, B, R, L, X, d, D]
   rw [h1R]
   have hg' : g ≠ 0 := hg
   have hge' : g + e ≠ 0 := hge

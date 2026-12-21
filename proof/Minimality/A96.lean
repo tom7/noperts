@@ -1096,7 +1096,7 @@ theorem ZT_rep96' (F : S0xFac 9 s0x_S24 x) (y xs : ℝ) :
 
 /-- scalar core of (16)+(17) for `z3`: from the three Gram identities of `Z T*` in the frame `W, I, E` -/
 theorem d3s (p m h θ lam d0 R0 DD l xs e g3 QQ PP : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h)
-    (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hDD : 0 < DD) (hl : 0 < l)
+    (hθ0 : 0 < θ) (hd0 : 0 < d0) (hl : 0 < l)
     (hml : m = lam - p * l) (hc1 : (1 - θ) * d0 ≤ m) (he : 0 < e)
     (h14 : h * (1 - θ) - p * R0 ≤ lam * (m / d0 - (1 - θ)))
     (hQQ : QQ = p * d0 * PP) (hPP : PP = (R0 + θ * (1 - θ)) * DD)
@@ -1193,14 +1193,14 @@ theorem d3x_96 (c : Ctx x F s t)
   have hθ : WallEdges.chi x = (sdOf x).θ * DD x := hch
   have hth : th x = (sdOf x).θ := rfl
   rw [hdl, hθ, hth] at gB gG gE
-  exact d3s (xs := xs0) (QQ := QQ x) (PP := PP x) (DD := DD x) _ _ _ _ _ _ _ _ _ _ a.hp a.hm a.hh a.hθ0 a.hθ1 a.hd0 hDD hl
+  exact d3s (xs := xs0) (QQ := QQ x) (PP := PP x) (DD := DD x) _ _ _ _ _ _ _ _ _ _ a.hp a.hm a.hh a.hθ0 a.hd0 hl
     (by linarith) c8.c1 he hDb hQd hPP (by linear_combination gB) (by linear_combination gG)
     (by linear_combination gE)
 
-theorem d3_96 (c : Ctx x F s t) (h1t : 1 ≤ t)
+theorem d3_96 (c : Ctx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96 x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
-    {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96 x) (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
+    {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
     (hz2 : ⟪x 2 - x 1, Tp x (l96 x, xs0)⟫ = 0) : 0 < ⟪x 3 - x 2, Tp x (l96 x, xs0)⟫ :=
   (d3x_96 c hQ hDb hBC hz2).1
 
@@ -1389,7 +1389,7 @@ theorem tang96 (c : Ctx x F s t) : (sdOf x).p * ((1 - (sdOf x).θ) * (sdOf x).v0
   linarith
 
 /-- the fallback scalar lemma at the wall point -/
-theorem fb_of (c : Ctx x F s t) (h1t : 1 ≤ t)
+theorem fb_of (c : Ctx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96 x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
     (hK : (sdOf x).p * ((sdOf x).R - (sdOf x).lam) < (sdOf x).D4 * ((sdOf x).h + (sdOf x).lam)) :
@@ -1421,10 +1421,10 @@ theorem fb_of (c : Ctx x F s t) (h1t : 1 ≤ t)
   exact fb96 (sdOf x).p (sdOf x).m (sdOf x).h (sdOf x).θ (sdOf x).lam (sdOf x).d0 (sdOf x).R0 (sdOf x).u
     (sdOf x).v0 (sdOf x).R (sdOf x).D4 (sdOf x).Q (D96 x) a.hp a.hθ0 a.hθ1 a.hl1 a.hmL a.hd0 a.hR0
     a.hhη b.hηu b.hu1 b.hv01 (by linarith [b.hv0v, a.eR, a.hκ0]) eu b.hpv0 (tang96 c) eQ hQ c8.c2 k.k3 k.k4 k12
-    (Qmu_alg a k) rfl hc hD4p (D4_le_d0 c h1t hQ) hK
+    (Qmu_alg a k) rfl hc hD4p (D4_le_d0 c hQ) hK
 
 /-- `D4 h < p R` (A99 3d) at the wall point -/
-theorem D4h_of (c : Ctx x F s t) (h1t : 1 ≤ t)
+theorem D4h_of (c : Ctx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
     (sdOf x).D4 * (sdOf x).h < (sdOf x).p * (sdOf x).R := by
   have a := scA_of c
@@ -1435,7 +1435,7 @@ theorem D4h_of (c : Ctx x F s t) (h1t : 1 ≤ t)
     rw [a.eQ, a.eP]
   exact D4h96 (sdOf x).p (sdOf x).m (sdOf x).h (sdOf x).θ (sdOf x).lam (sdOf x).d0 (sdOf x).R0 (sdOf x).R
     (sdOf x).D4 (sdOf x).Q a.hp a.hm a.hh a.hθ0 a.hθ1 a.hmL a.hd0 a.hR0 a.hhη
-    (by linarith [b.hv01, b.hv0v, a.eR, a.hκ0]) k.k1 eQ hQ c8.c2 k.k4 (D4_le_d0 c h1t hQ)
+    (by linarith [b.hv01, b.hv0v, a.eR, a.hκ0]) k.k1 eQ hQ c8.c2 k.k4 (D4_le_d0 c hQ)
 
 
 /-- scalar core of `z4 > z2`: `p g4 = F4 [(p + D4) g3 + e (p (R - lam) - D4 (h + lam))]` -/
@@ -1456,10 +1456,10 @@ theorem d4s (W0 i0 e g3 g4 F4 L4 K4 p h lam D4 R : ℝ) (hF4 : 0 < F4) (hD4 : D4
   exact (mul_pos_iff_of_pos_left hp).1 this
 
 /-- (17), `z4 > z2`: `(p + D4) w + p R - D4 h > 0`; from `w > -lam` (d3) and `D4 (h + lam) <= p (R - lam)` -/
-theorem d4_96 (c : Ctx x F s t) (h1t : 1 ≤ t)
+theorem d4_96 (c : Ctx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96 x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
-    {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96 x) (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
+    {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
     (hz2 : ⟪x 2 - x 1, Tp x (l96 x, xs0)⟫ = 0) : 0 < ⟪x 4 - x 2, Tp x (l96 x, xs0)⟫ := by
   have a := scA_of c
   have W := A54.wd_of A54.psiPos c.N
@@ -1499,28 +1499,28 @@ theorem d4_96 (c : Ctx x F s t) (h1t : 1 ≤ t)
     by_cases hK : (sdOf x).D4 * ((sdOf x).h + (sdOf x).lam) ≤ (sdOf x).p * ((sdOf x).R - (sdOf x).lam)
     · exact add_pos_of_pos_of_nonneg (mul_pos (by linarith [a.hp]) hg3) (mul_nonneg he.le (by linarith))
     · push Not at hK
-      have hfb := fb_of c h1t hQ hDb hK
+      have hfb := fb_of c hQ hDb hK
       have hlt : D96 x < l96 x * ((sdOf x).p * (sdOf x).θ + (sdOf x).h) := by
         have : l96 x * ((sdOf x).p * (sdOf x).θ + (sdOf x).h) =
             ((sdOf x).lam - (sdOf x).m) * ((sdOf x).p * (sdOf x).θ + (sdOf x).h) / (sdOf x).p := by
           unfold l96; ring
         rw [this, lt_div_iff₀ a.hp]; linarith
       have hw := hd3.2 hlt
-      have hDh := D4h_of c h1t hQ
+      have hDh := D4h_of c hQ
       have e1 := mul_pos (show 0 < (sdOf x).p + (sdOf x).D4 by linarith [a.hp]) (sub_pos.2 hw)
       have e2 := mul_pos he (sub_pos.2 hDh)
       nlinarith [e1, e2]
   exact d4s _ _ _ _ _ (WallEdges.F4 x) (WallEdges.L4 x) (WallEdges.K4 x) (sdOf x).p (sdOf x).h (sdOf x).lam
     (sdOf x).D4 (sdOf x).R hF4 hD4 hR hW hg4' a.hp hpos hg3'
 
-theorem depths96 (c : Ctx x F s t) (h1t : 1 ≤ t)
+theorem depths96 (c : Ctx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96 x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
-    {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96 x) (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
+    {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
     (hz2 : ⟪x 2 - x 1, Tp x (l96 x, xs0)⟫ = 0) :
     0 < ⟪x 3 - x 2, Tp x (l96 x, xs0)⟫ ∧ 0 < ⟪x 4 - x 2, Tp x (l96 x, xs0)⟫ ∧
       0 < ⟪x 6 - x 2, Tp x (l96 x, xs0)⟫ :=
-  ⟨d3_96 c h1t hQ hDb h0 h1 hBC hz2, d4_96 c h1t hQ hDb h0 h1 hBC hz2, d6_96 c hQ hBC hz2⟩
+  ⟨d3_96 c hQ hDb hBC hz2, d4_96 c hQ hDb hBC hz2, d6_96 c hQ hBC hz2⟩
 
 /-- 3a: finish for `V > U` -/
 theorem finish96 (c : Ctx x F s t) (h1t : 1 ≤ t)
@@ -1530,7 +1530,7 @@ theorem finish96 (c : Ctx x F s t) (h1t : 1 ≤ t)
   obtain ⟨xs0, h0, h1, hz2⟩ := exists_xs0_96 c hQ hz
   have hBC := bc_neg96 c hQ hz
   obtain ⟨n2, n3, n4, n6⟩ := signs96 c h1t hQ h0 h1
-  obtain ⟨d3, d4, d6⟩ := depths96 c h1t hQ hDb h0 h1 hBC hz2
+  obtain ⟨d3, d4, d6⟩ := depths96 c hQ hDb hBC hz2
   exact split_of_tstar96 c hQ h0 hBC hz2 n2 n3 n4 n6 d3 d4 d6
 
 theorem z2Nonpos : A90.Z2Nonpos := by

@@ -69,7 +69,7 @@ theorem tail_cover_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : Cb
   · exact tailCert_02_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB
       q0_3 s0_3 q0_412 s0_412 hS0 (fun h => htie (Or.inl ⟨0, h⟩))
   · exact tailCert_j3_of_T F hC hg5 0
-  · exact tailCert_10_of_TH F hC hs ht hx3 hg1 q0_319 s0_319 hS319
+  · exact tailCert_10_of_TH F hs ht hx3 hg1 q0_319 s0_319 hS319
       (fun h => htie (Or.inl ⟨1, h⟩))
   · exact tailCert_240_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB
       (fun h => htie (Or.inr ⟨1, h⟩)) 1
