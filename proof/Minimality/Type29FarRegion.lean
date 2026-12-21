@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type29TieS1b
 public import Minimality.Type29Far
+public import Minimality.Type29TieM1Wire
 
 /-!
 # Type 29: the region of the far pentagon (`m < 1`)
@@ -54,6 +55,31 @@ structure RegionFar (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s 
       (k - 1) * (a - h) * ((1 - t) * (k * a - h * c) - s * (h * (1 + e) - k * (1 - b))) <
         (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) * (h * c + a * (1 - k)))
 
+/-- `RegionFar` with `m1 ≥ 0` (at `m1 = 0` the rows of `TieM1Wire`, Hydrogen HT480d/f). -/
+structure RegionFar0 (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
+  hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
+  hm : 0 ≤ (1 + c - k) * (1 - b) - e * (a - h)
+  hq : a * (1 - k) - c * (1 - h) ≤ 0
+  h1 : h ≤ 1
+  hne : t * c ≠ s * e
+  hx : (1 - t) * (k * a - h * c) ≤ s * (h * (1 + e) - k * (1 - b)) →
+    (k < 1 ∧ k * (a - h) * ((h * c + a * (1 - k)) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)) +
+        (1 - k) * (k * a - h * c) * ((1 + c - k) * (1 - b) - e * (a - h))) <
+      h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)))) ∨
+    (1 ≤ k ∧ (a - h) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)) <
+      ((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)))
+  hμ : s * (h * (1 + e) - k * (1 - b)) ≤ (1 - t) * (k * a - h * c) →
+    (k < 1 ∧ k * (a - h) * ((k * a - h * c) * (s * (1 - k) * ((1 + c - k) * (1 - b) - e * (a - h)) + (h * c + a * (1 - k)) * ((1 + c - k) * (1 - t) + s * e))) <
+      s * (h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))))) ∨
+    (1 ≤ k ∧ (a - h) * ((k * a - h * c) * ((1 + c - k) * (1 - t) + s * e)) <
+        s * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))) ∧
+      (k - 1) * (a - h) * ((1 - t) * (k * a - h * c) - s * (h * (1 + e) - k * (1 - b))) <
+        (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) * (h * c + a * (1 - k)))
+
+/-- `RegionFar` is the part `m1 > 0` of `RegionFar0`. -/
+theorem RegionFar.toF0 {a b h c e k s t : ℝ} (R : RegionFar a b h c e k s t) : RegionFar0 a b h c e k s t :=
+  { R.toGuardT with hL := R.hL, hm := R.hm.le, hq := R.hq, h1 := R.h1, hne := R.hne, hx := R.hx, hμ := R.hμ }
+
 end scalar
 
 section geom
@@ -80,9 +106,13 @@ theorem hg_x2 (N : NF29 x) (L : Lt N a b h c e k s t) : (h * (1 + c - k)) • (x
 
 /-- **`x2` is below `x3` at `Q`** in the region. -/
 theorem belowF (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFar a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFar0 a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
   have G := R.toGuardT
-  obtain ⟨-, h5, h34⟩ := rowsT' N hN ha2 hb0 L H G (by linarith [R.hm])
+  obtain ⟨-, h5, h34⟩ : ⟪x 4 - x 1, TT x a h c e k⟫ ≤ 0 ∧ ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫ := by
+    rcases R.hm.lt_or_eq with hm' | hm'
+    · exact rowsT' N hN ha2 hb0 L H G (by linarith)
+    · obtain ⟨r1, r2, r3⟩ := TieM1Wire.rowsT_m1_eq_zero N hN ha2 hb0 L H G (by linarith)
+      exact ⟨r1, r2.le, r3⟩
   have hqP := qP_pos N hN hOB L H G R.hL h34
   have hs1 := sub_pos.2 G.hs
   have hK := H.x0F4
@@ -242,7 +272,7 @@ theorem belowF (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : 
       linarith [mul_pos hhg main]
     have h05 : 0 < ⟪x 0 - x 5, D⟫ := by
       refine pos_of_mul_pos_right (a := g) ?_ hg.le
-      rw [a0 D]; linarith [mul_pos hm hdY]
+      rw [a0 D]; linarith [mul_nonneg hm hdY.le]
     have := Far.row_D N hN L hg (by linarith) hk1 hBD hCD h05
     rw [e24] at this
     linarith
@@ -286,16 +316,21 @@ theorem belowF (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : 
       linarith [mul_pos hhg main, congrArg (fun z => (k * a - h * (1 + c)) * z) j0]
     have h05 : 0 < ⟪x 0 - x 5, Rn⟫ := by
       refine pos_of_mul_pos_right (a := g) ?_ hg.le
-      rw [a0 Rn, aR Yv]; linarith [mul_pos hm hdY, mul_nonneg hm.le (mul_nonneg hk0 hYP.le)]
+      rw [a0 Rn, aR Yv]; linarith [mul_nonneg hm hdY.le, mul_nonneg hm (mul_nonneg hk0 hYP.le)]
     have := Far.row_R N hN L H G.ht1 hg R.h1 hk1 hBR hCR h05
     rw [e24] at this
     linarith
 
 /-- **No Nopert in the region `RegionFar`.** -/
+theorem far0_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFar0 a b h c e k s t) : False :=
+  endgame N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
+    R.ht1 R.hg R.hhk R.hL (belowF N hN hOB ha2 hb0 L H R) (Or.inr ⟨R.hne, hF0_of H R.h1 R.hhk R.hq⟩)
+
 theorem far_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFar a b h c e k s t) : False :=
   endgame N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
-    R.ht1 R.hg R.hhk R.hL (belowF N hN hOB ha2 hb0 L H R) (Or.inr ⟨R.hne, hF0_of H R.h1 R.hhk R.hq⟩)
+    R.ht1 R.hg R.hhk R.hL (belowF N hN hOB ha2 hb0 L H R.toF0) (Or.inr ⟨R.hne, hF0_of H R.h1 R.hhk R.hq⟩)
 
 /-- `RegionFar` in the letters of the normal form. -/
 def RegionFarN (N : NF29 x) : Prop := RegionFar (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t

@@ -626,6 +626,81 @@ theorem pos_of_kge1 (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (he : 0 < e)
   · have : v = vhi := le_antisymm hv_le (by linarith only [hUY, heq])
     rw [this]; exact hF_hi
 
+/-- **`HT480f`: at `m1 = 0`, `FarFails` implies `h < K = k * a - h * c` strictly**
+    for `1 ≤ k`, **without** assuming `h4` (`h * (1 + c) ≤ k * a`). -/
+theorem hK_of_m1_eq_zero_kge1 (hh : 0 < h) (he : 0 < e) (hk : 1 ≤ k) (hhk : h < k)
+    (hg : 0 < 1 + c - k) (hm1 : (1 + c - k) * (1 - b) = e * (a - h))
+    (hfar : ((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)) ≤
+      (a - h) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c))) :
+    h < k * a - h * c := by
+  by_contra hle
+  push Not at hle
+  set g : ℝ := 1 + c - k
+  have hk_pos : 0 < k := by linarith only [hk]
+  have h1 : g * (k * b + h * e) + e * (k * a - h * c) = k * g + e * h := by
+    have hb_eq : g * b = g - e * (a - h) := by linarith only [hm1]
+    calc g * (k * b + h * e) + e * (k * a - h * c)
+        = k * (g * b) + g * h * e + e * (k * a - h * c) := by ring
+      _ = k * (g - e * (a - h)) + g * h * e + e * (k * a - h * c) := by rw [hb_eq]
+      _ = k * g + e * h := by dsimp only [g]; ring
+  have h2 : g * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c) = h * (g + e) := by
+    calc g * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)
+        = g * h * (1 + e) - k * (g * (1 - b)) + e * (k * a - h * c) := by ring
+      _ = g * h * (1 + e) - k * (e * (a - h)) + e * (k * a - h * c) := by rw [hm1]
+      _ = h * (g + e) := by dsimp only [g]; ring
+  rw [h1, h2] at hfar
+  have hkah : k * (a - h) ≤ h * g := by dsimp only [g]; linarith only [hle]
+  have hkal : h * g ≤ k * (h * c + a * (1 - k)) := by
+    have hid : k * (h * c + a * (1 - k)) = h * g + (k - 1) * (h - (k * a - h * c)) := by
+      dsimp only [g]; ring
+    linarith only [hid, mul_nonneg (by linarith only [hk] : 0 ≤ k - 1) (by linarith only [hle] : 0 ≤ h - (k * a - h * c))]
+  have hpos_kg : 0 < k * g + e * h := add_pos (mul_pos hk_pos hg) (mul_pos he hh)
+  have hstrict : h * (g + e) < k * g + e * h := by
+    have : (k * g + e * h) - h * (g + e) = (k - h) * g := by ring
+    linarith only [this, mul_pos (by linarith only [hhk] : 0 < k - h) hg]
+  have i1 : (k * g + e * h) * (h * g) ≤ (k * g + e * h) * (k * (h * c + a * (1 - k))) :=
+    mul_le_mul_of_nonneg_left hkal hpos_kg.le
+  have i2 : h * (g + e) * (k * (a - h)) ≤ h * (g + e) * (h * g) :=
+    mul_le_mul_of_nonneg_left hkah (mul_pos hh (add_pos hg he)).le
+  have i3 : h * (g + e) * (h * g) < (k * g + e * h) * (h * g) :=
+    mul_lt_mul_of_pos_right hstrict (mul_pos hh hg)
+  have hfar_k : (k * g + e * h) * (k * (h * c + a * (1 - k))) ≤ h * (g + e) * (k * (a - h)) := by
+    have := mul_le_mul_of_nonneg_left hfar hk_pos.le
+    linarith only [this]
+  linarith only [i1, i2, i3, hfar_k]
+
+/-- **`HT480f` (bonus): at `m1 = 0`, `FarFails` also implies `h < K` strictly for `k < 1`**,
+    without assuming `h4`. -/
+theorem hK_of_m1_eq_zero_klt1 (hh : 0 < h) (he : 0 < e) (hhk : h < k)
+    (hg : 0 < 1 + c - k) (hal : 0 < h * c + a * (1 - k))
+    (hm1 : (1 + c - k) * (1 - b) = e * (a - h))
+    (hfar : h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))) ≤
+      k * (a - h) * ((h * c + a * (1 - k)) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)))) :
+    h < k * a - h * c := by
+  set g : ℝ := 1 + c - k
+  have h1 : g * (k * b + h * e) + e * (k * a - h * c) = k * g + e * h := by
+    have hb_eq : g * b = g - e * (a - h) := by linarith only [hm1]
+    calc g * (k * b + h * e) + e * (k * a - h * c)
+        = k * (g * b) + g * h * e + e * (k * a - h * c) := by ring
+      _ = k * (g - e * (a - h)) + g * h * e + e * (k * a - h * c) := by rw [hb_eq]
+      _ = k * g + e * h := by dsimp only [g]; ring
+  have h2 : g * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c) = h * (g + e) := by
+    calc g * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)
+        = g * h * (1 + e) - k * (g * (1 - b)) + e * (k * a - h * c) := by ring
+      _ = g * h * (1 + e) - k * (e * (a - h)) + e * (k * a - h * c) := by rw [hm1]
+      _ = h * (g + e) := by dsimp only [g]; ring
+  rw [h1, h2] at hfar
+  have hcancel : h * g * (k * g + e * h) ≤ k * (a - h) * (h * (g + e)) :=
+    le_of_mul_le_mul_right (by linarith only [hfar]) hal
+  have hdiff : h * g ^ 2 * (k - h) ≤ h * (g + e) * (k * a - h * c - h) := by
+    have hid : h * (g + e) * (k * a - h * c - h) - h * g ^ 2 * (k - h) =
+        k * (a - h) * (h * (g + e)) - h * g * (k * g + e * h) := by dsimp only [g]; ring
+    linarith only [hid, hcancel]
+  have hpos : 0 < h * g ^ 2 * (k - h) :=
+    mul_pos (mul_pos hh (sq_pos_of_pos hg)) (by linarith only [hhk])
+  have hpos2 : 0 < h * (g + e) * (k * a - h * c - h) := lt_of_lt_of_le hpos hdiff
+  linarith [pos_of_mul_pos_right hpos2 (mul_pos hh (add_pos hg he)).le]
+
 end lemmas
 
 end Minimality.H29.TieM1
