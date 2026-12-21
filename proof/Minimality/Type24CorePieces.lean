@@ -240,7 +240,7 @@ theorem not_wallE_0164_of_P2a (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
       rcases lt_or_gt_of_ne hE0 with hlt | hgt
       · refine not_wallE_of_germ_E1 F cell0164 (wall_cell0164_t0_02_12 F) _ hfac0
           (Or.inl ⟨1, 3, fun j => ?_⟩)
-        fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+        fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
         · left; change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
         · left; change 0 < ⟪x 6 - x 1, r2⟫; exact hz6
         · left; change 0 < ⟪x 4 - x 6, r2⟫
@@ -252,7 +252,7 @@ theorem not_wallE_0164_of_P2a (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
             rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_left]; linarith
       · refine not_wallE_of_germ_E1 F cell0164 (wall_cell0164_t0_02_12 F) _ hfac0
           (Or.inl ⟨1, 2, fun j => ?_⟩)
-        fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+        fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
         · left; change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
         · left; change 0 < ⟪x 6 - x 1, r2⟫; exact hz6
         · left; change 0 < ⟪x 4 - x 6, r2⟫
@@ -263,7 +263,7 @@ theorem not_wallE_0164_of_P2a (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
       rcases lt_or_gt_of_ne hE1 with hlt | hgt
       · refine not_wallE_of_germ_E0 F cell0164 (wall_cell0164_t5_12_62 F) _ hfac5
           (Or.inl ⟨1, 3, fun j => ?_⟩)
-        fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+        fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
         · left; change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
         · left; change 0 < ⟪x 6 - x 1, r2⟫; exact hz6
         · left; change 0 < ⟪x 4 - x 6, r2⟫
@@ -275,7 +275,7 @@ theorem not_wallE_0164_of_P2a (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
             rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_left]; linarith
       · refine not_wallE_of_germ_E0 F cell0164 (wall_cell0164_t5_12_62 F) _ hfac5
           (Or.inl ⟨1, 2, fun j => ?_⟩)
-        fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+        fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
         · left; change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
         · left; change 0 < ⟪x 6 - x 1, r2⟫; exact hz6
         · left; change 0 < ⟪x 4 - x 6, r2⟫
@@ -296,7 +296,7 @@ theorem not_wallE_0164_of_P2a (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
         rcases lt_or_gt_of_ne hE0 with hlt | hgt
         · refine not_wallE_of_germ_E1 F cell0164 (wall_cell0164_t0_02_12 F) _ hfac0
             (Or.inl ⟨1, 1, fun j => ?_⟩)
-          fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+          fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
           · left; change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
           · left; change 0 < ⟪x 6 - x 1, r2⟫; exact hz6
           · right; refine ⟨?_, ?_⟩
@@ -308,7 +308,7 @@ theorem not_wallE_0164_of_P2a (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
             rw [show x 4 - x 0 = (x 4 - x 1) - (x 0 - x 1) by abel, inner_sub_left]; linarith
         · refine not_wallE_of_germ_E1 F cell0164 (wall_cell0164_t0_02_12 F) _ hfac0
             (Or.inl ⟨1, 2, fun j => ?_⟩)
-          fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+          fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
           · left; change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
           · left; change 0 < ⟪x 6 - x 1, r2⟫; exact hz6
           · right; exact ⟨h46_r2, hgt⟩
@@ -319,7 +319,7 @@ theorem not_wallE_0164_of_P2a (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
         rcases lt_or_gt_of_ne hE1 with hlt | hgt
         · refine not_wallE_of_germ_E0 F cell0164 (wall_cell0164_t5_12_62 F) _ hfac5
             (Or.inl ⟨1, 1, fun j => ?_⟩)
-          fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+          fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
           · left; change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
           · left; change 0 < ⟪x 6 - x 1, r2⟫; exact hz6
           · right; refine ⟨?_, ?_⟩
@@ -331,7 +331,7 @@ theorem not_wallE_0164_of_P2a (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
             rw [show x 4 - x 0 = (x 4 - x 1) - (x 0 - x 1) by abel, inner_sub_left]; linarith
         · refine not_wallE_of_germ_E0 F cell0164 (wall_cell0164_t5_12_62 F) _ hfac5
             (Or.inl ⟨1, 2, fun j => ?_⟩)
-          fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+          fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
           · left; change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
           · left; change 0 < ⟪x 6 - x 1, r2⟫; exact hz6
           · right; exact ⟨h46_r2, hgt⟩
@@ -346,7 +346,7 @@ theorem not_wallE_0164_of_P2a (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
           · exact absurd h04 (not_lt.mpr h40.le)
           · exact h64
         refine kill_t0_strict 1 3 (fun j => ?_)
-        fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+        fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
         · change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
         · change 0 < ⟪x 6 - x 1, r2⟫; exact hz6
         · change 0 < ⟪x 4 - x 6, r2⟫
@@ -356,7 +356,7 @@ theorem not_wallE_0164_of_P2a (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
       · rcases lt_or_gt_of_ne hne6 with h46 | h64
         · -- z0 < z4 < z6
           refine kill_t0_strict 1 1 (fun j => ?_)
-          fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+          fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
           · change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
           · change 0 < ⟪x 6 - x 1, r2⟫; exact hz6
           · change 0 < ⟪x 6 - x 4, r2⟫
@@ -365,7 +365,7 @@ theorem not_wallE_0164_of_P2a (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
             rw [show x 4 - x 0 = (x 4 - x 1) - (x 0 - x 1) by abel, inner_sub_left]; linarith
         · -- max z0 z6 < z4
           refine kill_t0_strict 1 2 (fun j => ?_)
-          fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+          fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
           · change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
           · change 0 < ⟪x 6 - x 1, r2⟫; exact hz6
           · change 0 < ⟪x 4 - x 6, r2⟫
@@ -417,7 +417,7 @@ theorem not_wallE_0164_of_P2a_branch2 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
   · -- z4 < 0 < z0 : (i0 = 3, L = 1)
     refine not_wallE_of_germ_E1 F cell0164 (wall_cell0164_t0_02_12 F) _ hfac0
       (Or.inl ⟨3, 1, fun j => ?_⟩)
-    fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+    fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
     · left; change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
     · right; exact ⟨hj1_E1, hj1_E0⟩
     · left; change 0 < ⟪x 6 - x 4, r2⟫
@@ -428,7 +428,7 @@ theorem not_wallE_0164_of_P2a_branch2 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     · -- 0 < z4 < z0 : (i0 = 2, L = 2)
       refine not_wallE_of_germ_E1 F cell0164 (wall_cell0164_t0_02_12 F) _ hfac0
         (Or.inl ⟨2, 2, fun j => ?_⟩)
-      fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+      fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
       · left; change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
       · right; exact ⟨hj1_E1, hj1_E0⟩
       · left; change 0 < ⟪x 4 - x 6, r2⟫
@@ -438,7 +438,7 @@ theorem not_wallE_0164_of_P2a_branch2 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     · -- 0 < z0 < z4 : (i0 = 2, L = 1)
       refine not_wallE_of_germ_E1 F cell0164 (wall_cell0164_t0_02_12 F) _ hfac0
         (Or.inl ⟨2, 1, fun j => ?_⟩)
-      fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+      fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
       · left; change 0 < ⟪x 0 - x 1, r2⟫; exact hz0
       · right; exact ⟨hj1_E1, hj1_E0⟩
       · left; change 0 < ⟪x 4 - x 6, r2⟫
@@ -548,7 +548,7 @@ theorem not_wallE_0164t3_of_P2b (F : S0xFac 9 s0x_S24 x)
           · rw [max_eq_right h06] at h4lt; exact absurd (h.trans h4lt) (lt_irrefl _)
         have hz46 : z4 < z6 := by rwa [max_eq_right h06] at h4lt
         refine kill 1 1 (fun j => ?_)
-        fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+        fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
         · change 0 < ⟪x 0 - x 1, E1⟫; exact hz0
         · change 0 < ⟪x 6 - x 1, E1⟫; exact hz6
         · change 0 < ⟪x 6 - x 4, E1⟫
@@ -561,7 +561,7 @@ theorem not_wallE_0164t3_of_P2b (F : S0xFac 9 s0x_S24 x)
           · exact h
         have hz40 : z4 < z0 := by rwa [max_eq_left h60.le] at h4lt
         refine kill 1 3 (fun j => ?_)
-        fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+        fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
         · change 0 < ⟪x 0 - x 1, E1⟫; exact hz0
         · change 0 < ⟪x 6 - x 1, E1⟫; exact hz6
         · change 0 < ⟪x 4 - x 6, E1⟫
@@ -572,7 +572,7 @@ theorem not_wallE_0164t3_of_P2b (F : S0xFac 9 s0x_S24 x)
       have hz04 : z0 < z4 := lt_of_le_of_lt (le_max_left _ _) h4gt
       have hz64 : z6 < z4 := lt_of_le_of_lt (le_max_right _ _) h4gt
       refine kill 1 2 (fun j => ?_)
-      fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+      fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
       · change 0 < ⟪x 0 - x 1, E1⟫; exact hz0
       · change 0 < ⟪x 6 - x 1, E1⟫; exact hz6
       · change 0 < ⟪x 4 - x 6, E1⟫
@@ -584,7 +584,7 @@ theorem not_wallE_0164t3_of_P2b (F : S0xFac 9 s0x_S24 x)
     · -- z6 < 0 < z0
       rcases lt_or_gt_of_ne hz4z6 with h46 | h64
       · refine kill 3 1 (fun j => ?_)
-        fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+        fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
         · change 0 < ⟪x 0 - x 1, E1⟫; exact hz0
         · change 0 < ⟪x 1 - x 6, E1⟫
           rw [show x 1 - x 6 = -(x 6 - x 1) by abel, inner_neg_left]; linarith
@@ -594,7 +594,7 @@ theorem not_wallE_0164t3_of_P2b (F : S0xFac 9 s0x_S24 x)
           rw [show x 0 - x 4 = (x 0 - x 1) - (x 4 - x 1) by abel, inner_sub_left]; linarith
       · rcases lt_or_gt_of_ne hz4z0 with h40 | h04
         · refine kill 2 2 (fun j => ?_)
-          fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+          fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
           · change 0 < ⟪x 0 - x 1, E1⟫; exact hz0
           · change 0 < ⟪x 1 - x 6, E1⟫
             rw [show x 1 - x 6 = -(x 6 - x 1) by abel, inner_neg_left]; linarith
@@ -603,7 +603,7 @@ theorem not_wallE_0164t3_of_P2b (F : S0xFac 9 s0x_S24 x)
           · change 0 < ⟪x 0 - x 4, E1⟫
             rw [show x 0 - x 4 = (x 0 - x 1) - (x 4 - x 1) by abel, inner_sub_left]; linarith
         · refine kill 2 1 (fun j => ?_)
-          fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+          fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
           · change 0 < ⟪x 0 - x 1, E1⟫; exact hz0
           · change 0 < ⟪x 1 - x 6, E1⟫
             rw [show x 1 - x 6 = -(x 6 - x 1) by abel, inner_neg_left]; linarith
@@ -614,7 +614,7 @@ theorem not_wallE_0164t3_of_P2b (F : S0xFac 9 s0x_S24 x)
     · -- z0 < 0 < z6
       rcases lt_or_gt_of_ne hz4z0 with h40 | h04
       · refine kill 3 3 (fun j => ?_)
-        fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+        fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
         · change 0 < ⟪x 1 - x 0, E1⟫
           rw [show x 1 - x 0 = -(x 0 - x 1) by abel, inner_neg_left]; linarith
         · change 0 < ⟪x 6 - x 1, E1⟫; exact hz6
@@ -624,7 +624,7 @@ theorem not_wallE_0164t3_of_P2b (F : S0xFac 9 s0x_S24 x)
           rw [show x 0 - x 4 = (x 0 - x 1) - (x 4 - x 1) by abel, inner_sub_left]; linarith
       · rcases lt_or_gt_of_ne hz4z6 with h46 | h64
         · refine kill 0 2 (fun j => ?_)
-          fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+          fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
           · change 0 < ⟪x 1 - x 0, E1⟫
             rw [show x 1 - x 0 = -(x 0 - x 1) by abel, inner_neg_left]; linarith
           · change 0 < ⟪x 6 - x 1, E1⟫; exact hz6
@@ -633,7 +633,7 @@ theorem not_wallE_0164t3_of_P2b (F : S0xFac 9 s0x_S24 x)
           · change 0 < ⟪x 4 - x 0, E1⟫
             rw [show x 4 - x 0 = (x 4 - x 1) - (x 0 - x 1) by abel, inner_sub_left]; linarith
         · refine kill 0 3 (fun j => ?_)
-          fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+          fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
           · change 0 < ⟪x 1 - x 0, E1⟫
             rw [show x 1 - x 0 = -(x 0 - x 1) by abel, inner_neg_left]; linarith
           · change 0 < ⟪x 6 - x 1, E1⟫; exact hz6
@@ -647,7 +647,7 @@ theorem not_wallE_0164t3_of_P2b (F : S0xFac 9 s0x_S24 x)
       have hz40 : z4 < z0 := lt_of_lt_of_le h4lt (min_le_left _ _)
       have hz46 : z4 < z6 := lt_of_lt_of_le h4lt (min_le_right _ _)
       refine kill 3 2 (fun j => ?_)
-      fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+      fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
       · change 0 < ⟪x 1 - x 0, E1⟫
         rw [show x 1 - x 0 = -(x 0 - x 1) by abel, inner_neg_left]; linarith
       · change 0 < ⟪x 1 - x 6, E1⟫
@@ -660,7 +660,7 @@ theorem not_wallE_0164t3_of_P2b (F : S0xFac 9 s0x_S24 x)
       · have hz04 : z0 < z4 := by rwa [min_eq_left h06] at h4gt
         have hz46 : z4 < z6 := by rwa [max_eq_right h06] at hz4max
         refine kill 0 1 (fun j => ?_)
-        fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+        fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
         · change 0 < ⟪x 1 - x 0, E1⟫
           rw [show x 1 - x 0 = -(x 0 - x 1) by abel, inner_neg_left]; linarith
         · change 0 < ⟪x 1 - x 6, E1⟫
@@ -672,7 +672,7 @@ theorem not_wallE_0164t3_of_P2b (F : S0xFac 9 s0x_S24 x)
       · have hz64 : z6 < z4 := by rwa [min_eq_right h60.le] at h4gt
         have hz40 : z4 < z0 := by rwa [max_eq_left h60.le] at hz4max
         refine kill 2 3 (fun j => ?_)
-        fin_cases j <;> dsimp only <;> (try (simp only [rForm]; split_ifs with hlt <;> try (exfalso; revert hlt; decide)))
+        fin_cases j <;> simp (disch := decide) only [rForm, ite_eq_left, ite_eq_right]
         · change 0 < ⟪x 1 - x 0, E1⟫
           rw [show x 1 - x 0 = -(x 0 - x 1) by abel, inner_neg_left]; linarith
         · change 0 < ⟪x 1 - x 6, E1⟫

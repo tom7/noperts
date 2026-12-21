@@ -69,8 +69,8 @@ def Z16Id (G : Matrix (Fin 3) (Fin 3) ℝ) (P3 P4 P5 : Fin 3 → ℝ) (s t : ℝ
       + P4 1 * (-D0f P3 P4 P5 s t) * ((G *ᵥ (P4 - P3)) ⬝ᵥ (P4 - P3))
 
 /-- `z1 < z6` at view `x4 - x3`: `<e6, u'>_G > 0`. `hLE` (`LE > 0`) is the named open literal. -/
-theorem tailK1_z16 (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ}
-    (hx : Hx3 P3 P4 P5 s t) (hid : Z16Id G P3 P4 P5 s t) (ht : 0 < t) (hs1 : s < 1)
+theorem tailK1_z16 (G : Matrix (Fin 3) (Fin 3) ℝ) {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ}
+    (hid : Z16Id G P3 P4 P5 s t) (ht : 0 < t) (hs1 : s < 1)
     (ha6 : 0 < a6f P4 P5)
     (hlam : 0 < lamf P3 P4) (hPq : 0 < Pqf P3 P4) (hA1 : 0 < A1f P3 P4 P5)
     (hLE : 0 < LEf P3 P4 P5 s t) (hd4 : 0 < d4f P3 P4) (hkW : 0 < kWf P3 P4) (hb : 0 < P4 1)
@@ -119,7 +119,7 @@ theorem z34_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   linarith
 
 theorem z16_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) (hid : Z16Id G (Y 3) (Y 4) (Y 5) s t) (hs1 : s < 1)
+    (G : Matrix (Fin 3) (Fin 3) ℝ) (hid : Z16Id G (Y 3) (Y 4) (Y 5) s t) (hs1 : s < 1)
     (hlam : 0 < lamf (Y 3) (Y 4)) (hA1 : 0 < A1f (Y 3) (Y 4) (Y 5)) (hkW : 0 < kWf (Y 3) (Y 4))
     (hLE : 0 < LEf (Y 3) (Y 4) (Y 5) s t) (hbq : Y 4 1 < Y 3 1) (hpa : Y 3 0 < Y 4 0)
     (hD0 : D0f (Y 3) (Y 4) (Y 5) s t < 0)
@@ -135,7 +135,7 @@ theorem z16_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   rw [H.hY6] at hE1
   have hPq : 0 < Pqf (Y 3) (Y 4) := by
     unfold Pqf; nlinarith [mul_pos H.p40 (sub_pos.2 hbq), mul_pos H.p41 (sub_pos.2 hpa)]
-  have h := tailK1_z16 G hGs (facts_hxx H) hid H.ht hs1 (facts_a6x H) hlam hPq hA1 hLE (facts_d4x H)
+  have h := tailK1_z16 G hid H.ht hs1 (facts_a6x H) hlam hPq hA1 hLE (facts_d4x H)
     hkW H.p41 hD0 hR3A hR3Q hE1 hpd hpd'
   have e : (![0, 0, 1] : Fin 3 → ℝ) - ![0, 0, 0] = e6 := by
     ext i; fin_cases i <;> simp [e6]
@@ -484,7 +484,7 @@ theorem cyc34 : S0xCycUD s0x_S24 cJ34 ({1, 4} : Finset (Fin 9))
 theorem shp_C_l : InstShape (mkJ 1 0) 0 {1} {6, 4} := by
   have hv : ((mkJ 1 0).a - (mkJ 1 0).b).val = 1 := by decide
   refine ⟨by decide, Or.inl ⟨?_, ?_⟩⟩
-  · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
+  · intro s h0 h1; rw [hv] at h1; interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 4 := h1
     interval_cases s <;> first | omega | decide
@@ -492,7 +492,7 @@ theorem shp_C_l : InstShape (mkJ 1 0) 0 {1} {6, 4} := by
 theorem shp_C_r : InstShape (mkJ 1 0) 0 {6, 4} {1} := by
   have hv : ((mkJ 1 0).a - (mkJ 1 0).b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
-  · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
+  · intro s h0 h1; rw [hv] at h1; interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 4 := h1
     interval_cases s <;> first | omega | decide
@@ -503,7 +503,7 @@ theorem shp_D1_l : InstShape (mkJ 1 3) 4 {0, 1} {6} := by
   · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 4 := h1
-    interval_cases s <;> first | omega | decide
+    interval_cases s ; first | omega | decide
 
 theorem shp_D1_r : InstShape (mkJ 1 3) 4 {6} {0, 1} := by
   have hv : ((mkJ 1 3).a - (mkJ 1 3).b).val = 2 := by decide
@@ -511,12 +511,12 @@ theorem shp_D1_r : InstShape (mkJ 1 3) 4 {6} {0, 1} := by
   · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 4 := h1
-    interval_cases s <;> first | omega | decide
+    interval_cases s ; first | omega | decide
 
 theorem shp_D2_l : InstShape (mkJ 3 2) 6 {4} {0, 1} := by
   have hv : ((mkJ 3 2).a - (mkJ 3 2).b).val = 1 := by decide
   refine ⟨by decide, Or.inl ⟨?_, ?_⟩⟩
-  · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
+  · intro s h0 h1; rw [hv] at h1; interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 4 := h1
     interval_cases s <;> first | omega | decide
@@ -524,7 +524,7 @@ theorem shp_D2_l : InstShape (mkJ 3 2) 6 {4} {0, 1} := by
 theorem shp_D2_r : InstShape (mkJ 3 2) 6 {0, 1} {4} := by
   have hv : ((mkJ 3 2).a - (mkJ 3 2).b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
-  · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
+  · intro s h0 h1; rw [hv] at h1; interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 4 := h1
     interval_cases s <;> first | omega | decide
@@ -532,7 +532,7 @@ theorem shp_D2_r : InstShape (mkJ 3 2) 6 {0, 1} {4} := by
 theorem shp_XA_l : InstShape (mkJ 2 1) 1 {6} {4, 0} := by
   have hv : ((mkJ 2 1).a - (mkJ 2 1).b).val = 1 := by decide
   refine ⟨by decide, Or.inl ⟨?_, ?_⟩⟩
-  · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
+  · intro s h0 h1; rw [hv] at h1; interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 4 := h1
     interval_cases s <;> first | omega | decide
@@ -540,7 +540,7 @@ theorem shp_XA_l : InstShape (mkJ 2 1) 1 {6} {4, 0} := by
 theorem shp_XA_r : InstShape (mkJ 2 1) 1 {4, 0} {6} := by
   have hv : ((mkJ 2 1).a - (mkJ 2 1).b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
-  · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
+  · intro s h0 h1; rw [hv] at h1; interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 4 := h1
     interval_cases s <;> first | omega | decide
@@ -548,7 +548,7 @@ theorem shp_XA_r : InstShape (mkJ 2 1) 1 {4, 0} {6} := by
 theorem shp_XB_l : InstShape (mkJ 0 3) 4 {0} {1, 6} := by
   have hv : ((mkJ 0 3).a - (mkJ 0 3).b).val = 1 := by decide
   refine ⟨by decide, Or.inl ⟨?_, ?_⟩⟩
-  · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
+  · intro s h0 h1; rw [hv] at h1; interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 4 := h1
     interval_cases s <;> first | omega | decide
@@ -556,7 +556,7 @@ theorem shp_XB_l : InstShape (mkJ 0 3) 4 {0} {1, 6} := by
 theorem shp_XB_r : InstShape (mkJ 0 3) 4 {1, 6} {0} := by
   have hv : ((mkJ 0 3).a - (mkJ 0 3).b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
-  · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
+  · intro s h0 h1; rw [hv] at h1; interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 4 := h1
     interval_cases s <;> first | omega | decide
@@ -567,7 +567,7 @@ theorem shp_E1_l : InstShape (mkJ 3 1) 1 {6, 4} {0} := by
   · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 4 := h1
-    interval_cases s <;> first | omega | decide
+    interval_cases s ; first | omega | decide
 
 theorem shp_E1_r : InstShape (mkJ 3 1) 1 {0} {6, 4} := by
   have hv : ((mkJ 3 1).a - (mkJ 3 1).b).val = 2 := by decide
@@ -575,7 +575,7 @@ theorem shp_E1_r : InstShape (mkJ 3 1) 1 {0} {6, 4} := by
   · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 4 := h1
-    interval_cases s <;> first | omega | decide
+    interval_cases s ; first | omega | decide
 
 set_option hygiene false in
 macro "tryJ " "(" a:term ")" "(" b:term ")" sh:term : tactic => `(tactic|
@@ -871,7 +871,7 @@ theorem isRupert_tailK1a {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
   have e1 := Minimality.TailRowsE.e1_of_not_rupert H L.hpa hbq L.hrc E hEp hnotE
   rw [hG, ← Gm_eqS] at r3a r3q e1
   have z04 := z34_Y H (Gm x) hGs L.hs1 hlam L.hA1 L.hkW L.hD0 r3a r3q e1 hpd
-  have z16 := z16_Y H (Gm x) hGs hid L.hs1 hlam L.hA1 L.hkW L.hLE hbq L.hpa L.hD0 r3a r3q e1 hpd hpd'
+  have z16 := z16_Y H (Gm x) hid L.hs1 hlam L.hA1 L.hkW L.hLE hbq L.hpa L.hD0 r3a r3q e1 hpd hpd'
   have z64 := z64_Y (Gm x) hGs e1
   have i04 : 0 < ⟪x 4 - x 0, x 4 - x 3⟫ := by rw [inner_G hE]; exact z04
   have i16 : 0 < ⟪x 6 - x 1, x 4 - x 3⟫ := by rw [inner_G hE]; exact z16
@@ -911,6 +911,6 @@ theorem z34_ex : 0 < (Gsh *ᵥ (Ysh 4 - Ysh 3)) ⬝ᵥ (Ysh 4 - Ysh 0) := by
   refine z34_Y facts_sh Gsh Gsh_symm ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> ex2
 
 theorem z16_ex : 0 < (Gsh *ᵥ (Ysh 4 - Ysh 3)) ⬝ᵥ (Ysh 6 - Ysh 1) := by
-  refine z16_Y facts_sh Gsh Gsh_symm ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> (try unfold Z16Id) <;> ex2
+  refine z16_Y facts_sh Gsh ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> (try unfold Z16Id) <;> ex2
 
 end Minimality.TailK1aClose

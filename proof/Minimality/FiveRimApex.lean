@@ -719,15 +719,15 @@ theorem apexPat_nonEdge (R : ZMod 5 → ℝ³) (u : ℝ³) (ρ : ℝ) (a ε : ZM
       have ha : ∀ k : ZMod 5, k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 := by decide
       rcases hε with rfl | rfl <;> rcases ha a with rfl | rfl | rfl | rfl | rfl <;>
         simp only [show (0 + 1 : ZMod 5) = 1 from rfl, show (0 + 2 : ZMod 5) = 2 from rfl,
-          show (0 + 3 : ZMod 5) = 3 from rfl, show (0 + 4 : ZMod 5) = 4 from rfl,
+          show (0 + 3 : ZMod 5) = 3 from rfl,
           show (1 + 1 : ZMod 5) = 2 from rfl, show (1 + 2 : ZMod 5) = 3 from rfl,
-          show (1 + 3 : ZMod 5) = 4 from rfl, show (1 + 4 : ZMod 5) = 0 from rfl,
+          show (1 + 3 : ZMod 5) = 4 from rfl,
           show (2 + 1 : ZMod 5) = 3 from rfl, show (2 + 2 : ZMod 5) = 4 from rfl,
-          show (2 + 3 : ZMod 5) = 0 from rfl, show (2 + 4 : ZMod 5) = 1 from rfl,
+          show (2 + 3 : ZMod 5) = 0 from rfl,
           show (3 + 1 : ZMod 5) = 4 from rfl, show (3 + 2 : ZMod 5) = 0 from rfl,
-          show (3 + 3 : ZMod 5) = 1 from rfl, show (3 + 4 : ZMod 5) = 2 from rfl,
+          show (3 + 3 : ZMod 5) = 1 from rfl,
           show (4 + 1 : ZMod 5) = 0 from rfl, show (4 + 2 : ZMod 5) = 1 from rfl,
-          show (4 + 3 : ZMod 5) = 2 from rfl, show (4 + 4 : ZMod 5) = 3 from rfl,
+          show (4 + 3 : ZMod 5) = 2 from rfl,
           show (0 - 1 : ZMod 5) = 4 from rfl, show (1 - 1 : ZMod 5) = 0 from rfl,
           show (2 - 1 : ZMod 5) = 1 from rfl, show (3 - 1 : ZMod 5) = 2 from rfl,
           show (4 - 1 : ZMod 5) = 3 from rfl, show (0 + (-1 : ZMod 5)) = 4 from rfl,
@@ -755,15 +755,15 @@ theorem apexPat_nonEdge (R : ZMod 5 → ℝ³) (u : ℝ³) (ρ : ℝ) (a ε : ZM
       have ha : ∀ k : ZMod 5, k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 := by decide
       rcases hε with rfl | rfl <;> rcases ha a with rfl | rfl | rfl | rfl | rfl <;>
         simp only [show (0 + 1 : ZMod 5) = 1 from rfl, show (0 + 2 : ZMod 5) = 2 from rfl,
-          show (0 + 3 : ZMod 5) = 3 from rfl, show (0 + 4 : ZMod 5) = 4 from rfl,
+          show (0 + 3 : ZMod 5) = 3 from rfl,
           show (1 + 1 : ZMod 5) = 2 from rfl, show (1 + 2 : ZMod 5) = 3 from rfl,
-          show (1 + 3 : ZMod 5) = 4 from rfl, show (1 + 4 : ZMod 5) = 0 from rfl,
+          show (1 + 3 : ZMod 5) = 4 from rfl,
           show (2 + 1 : ZMod 5) = 3 from rfl, show (2 + 2 : ZMod 5) = 4 from rfl,
-          show (2 + 3 : ZMod 5) = 0 from rfl, show (2 + 4 : ZMod 5) = 1 from rfl,
+          show (2 + 3 : ZMod 5) = 0 from rfl,
           show (3 + 1 : ZMod 5) = 4 from rfl, show (3 + 2 : ZMod 5) = 0 from rfl,
-          show (3 + 3 : ZMod 5) = 1 from rfl, show (3 + 4 : ZMod 5) = 2 from rfl,
+          show (3 + 3 : ZMod 5) = 1 from rfl,
           show (4 + 1 : ZMod 5) = 0 from rfl, show (4 + 2 : ZMod 5) = 1 from rfl,
-          show (4 + 3 : ZMod 5) = 2 from rfl, show (4 + 4 : ZMod 5) = 3 from rfl,
+          show (4 + 3 : ZMod 5) = 2 from rfl,
           show (0 - 1 : ZMod 5) = 4 from rfl, show (1 - 1 : ZMod 5) = 0 from rfl,
           show (2 - 1 : ZMod 5) = 1 from rfl, show (3 - 1 : ZMod 5) = 2 from rfl,
           show (4 - 1 : ZMod 5) = 3 from rfl, show (0 + (-1 : ZMod 5)) = 4 from rfl,
@@ -1106,16 +1106,13 @@ theorem a5_two_peaked (R : ZMod 5 → ℝ³) (u : ℝ³) (ρ : ℝ) (a ε : ZMod
     · exfalso; rw [show (0 - 1 : ZMod 5) = 4 from rfl] at hl; rw [zero_add] at hr; linarith
     · simp only [QuadEvenBelowOdd, sq0, sq1, sq2, sq3, zero_add, max_lt_iff, lt_min_iff] at heven
       rw [zero_add] at hl; rw [show (0 - 1 : ZMod 5) = 4 from rfl] at hr
-      refine ⟨he0', ?_, ?_, ?_, ?_⟩ <;> dsimp [e] <;>
-        (try rw [Nat.cast_one]) <;>
-        (try rw [show ((2 : ℕ) : ZMod 5) = 2 from rfl]) <;>
-        (try rw [show ((3 : ℕ) : ZMod 5) = 3 from rfl]) <;>
-        (try rw [show ((4 : ℕ) : ZMod 5) = 4 from rfl]) <;>
-        (try rw [show (5 : ZMod 5) = 0 from rfl])
-      · push Not; linarith [heven.1.1]
+      refine ⟨he0', ?_, ?_, ?_, ?_⟩ <;> dsimp [e]
+      · rw [Nat.cast_one]
+        push Not; linarith [heven.1.1]
       · linarith [heven.2.1]
       · push Not; linarith [heven.2.2]
-      · linarith [hr]
+      · rw [show (5 : ZMod 5) = 0 from rfl]
+        linarith [hr]
   · right; right; right; right
     rcases halt with ⟨hl, hr, _⟩ | ⟨hl, hr, heven⟩
     · exfalso; rw [show (1 - 1 : ZMod 5) = 0 from rfl] at hl; linarith
@@ -1123,32 +1120,26 @@ theorem a5_two_peaked (R : ZMod 5 → ℝ³) (u : ℝ³) (ρ : ℝ) (a ε : ZMod
         show (1 + 1 : ZMod 5) = 2 from rfl, show (1 + 2 : ZMod 5) = 3 from rfl,
         show (1 + 3 : ZMod 5) = 4 from rfl, show (1 + 4 : ZMod 5) = 0 from rfl] at heven
       rw [show (1 + 1 : ZMod 5) = 2 from rfl] at hl
-      refine ⟨he0', ?_, ?_, ?_, ?_⟩ <;> dsimp [e] <;>
-        (try rw [Nat.cast_one]) <;>
-        (try rw [show ((2 : ℕ) : ZMod 5) = 2 from rfl]) <;>
-        (try rw [show ((3 : ℕ) : ZMod 5) = 3 from rfl]) <;>
-        (try rw [show ((4 : ℕ) : ZMod 5) = 4 from rfl]) <;>
-        (try rw [show (5 : ZMod 5) = 0 from rfl])
-      · linarith [hl]
+      refine ⟨he0', ?_, ?_, ?_, ?_⟩ <;> dsimp [e]
+      · rw [Nat.cast_one]
+        linarith [hl]
       · push Not; linarith [heven.1.1]
       · linarith [heven.2.1]
-      · push Not; linarith [heven.2.2]
+      · rw [show (5 : ZMod 5) = 0 from rfl]
+        push Not; linarith [heven.2.2]
   · right; right; right; left
     rcases halt with ⟨hl, hr, hodd⟩ | ⟨_, _, heven⟩
     · simp only [QuadOddBelowEven, sq0, sq1, sq2, sq3, max_lt_iff, lt_min_iff,
         show (2 + 1 : ZMod 5) = 3 from rfl, show (2 + 2 : ZMod 5) = 4 from rfl,
         show (2 + 3 : ZMod 5) = 0 from rfl, show (2 + 4 : ZMod 5) = 1 from rfl] at hodd
       rw [show (2 - 1 : ZMod 5) = 1 from rfl] at hl; rw [show (2 + 1 : ZMod 5) = 3 from rfl] at hr
-      refine ⟨he0', ?_, ?_, ?_, ?_⟩ <;> dsimp [e] <;>
-        (try rw [Nat.cast_one]) <;>
-        (try rw [show ((2 : ℕ) : ZMod 5) = 2 from rfl]) <;>
-        (try rw [show ((3 : ℕ) : ZMod 5) = 3 from rfl]) <;>
-        (try rw [show ((4 : ℕ) : ZMod 5) = 4 from rfl]) <;>
-        (try rw [show (5 : ZMod 5) = 0 from rfl])
-      · push Not; linarith [hl]
+      refine ⟨he0', ?_, ?_, ?_, ?_⟩ <;> dsimp [e]
+      · rw [Nat.cast_one]
+        push Not; linarith [hl]
       · push Not; linarith [hr]
       · linarith [hodd.1.1]
-      · push Not; linarith [hodd.1.2]
+      · rw [show (5 : ZMod 5) = 0 from rfl]
+        push Not; linarith [hodd.1.2]
     · exfalso
       simp only [QuadEvenBelowOdd, sq0, sq1, sq2, sq3, max_lt_iff, lt_min_iff,
         show (2 + 1 : ZMod 5) = 3 from rfl, show (2 + 2 : ZMod 5) = 4 from rfl,
@@ -1165,32 +1156,26 @@ theorem a5_two_peaked (R : ZMod 5 → ℝ³) (u : ℝ³) (ρ : ℝ) (a ε : ZMod
         show (3 + 1 : ZMod 5) = 4 from rfl, show (3 + 2 : ZMod 5) = 0 from rfl,
         show (3 + 3 : ZMod 5) = 1 from rfl, show (3 + 4 : ZMod 5) = 2 from rfl] at heven
       rw [show (3 + 1 : ZMod 5) = 4 from rfl] at hl; rw [show (3 - 1 : ZMod 5) = 2 from rfl] at hr
-      refine ⟨he0', ?_, ?_, ?_, ?_⟩ <;> dsimp [e] <;>
-        (try rw [Nat.cast_one]) <;>
-        (try rw [show ((2 : ℕ) : ZMod 5) = 2 from rfl]) <;>
-        (try rw [show ((3 : ℕ) : ZMod 5) = 3 from rfl]) <;>
-        (try rw [show ((4 : ℕ) : ZMod 5) = 4 from rfl]) <;>
-        (try rw [show (5 : ZMod 5) = 0 from rfl])
-      · push Not; linarith [heven.1.1]
+      refine ⟨he0', ?_, ?_, ?_, ?_⟩ <;> dsimp [e]
+      · rw [Nat.cast_one]
+        push Not; linarith [heven.1.1]
       · linarith [hl]
       · linarith [hr]
-      · push Not; linarith [heven.2.1]
+      · rw [show (5 : ZMod 5) = 0 from rfl]
+        push Not; linarith [heven.2.1]
   · right; left
     rcases halt with ⟨hl, hr, hodd⟩ | ⟨_, _, heven⟩
     · simp only [QuadOddBelowEven, sq0, sq1, sq2, sq3, max_lt_iff, lt_min_iff,
         show (4 + 1 : ZMod 5) = 0 from rfl, show (4 + 2 : ZMod 5) = 1 from rfl,
         show (4 + 3 : ZMod 5) = 2 from rfl, show (4 + 4 : ZMod 5) = 3 from rfl] at hodd
       rw [show (4 - 1 : ZMod 5) = 3 from rfl] at hl; rw [show (4 + 1 : ZMod 5) = 0 from rfl] at hr
-      refine ⟨he0', ?_, ?_, ?_, ?_⟩ <;> dsimp [e] <;>
-        (try rw [Nat.cast_one]) <;>
-        (try rw [show ((2 : ℕ) : ZMod 5) = 2 from rfl]) <;>
-        (try rw [show ((3 : ℕ) : ZMod 5) = 3 from rfl]) <;>
-        (try rw [show ((4 : ℕ) : ZMod 5) = 4 from rfl]) <;>
-        (try rw [show (5 : ZMod 5) = 0 from rfl])
-      · push Not; linarith [hodd.1.1]
+      refine ⟨he0', ?_, ?_, ?_, ?_⟩ <;> dsimp [e]
+      · rw [Nat.cast_one]
+        push Not; linarith [hodd.1.1]
       · linarith [hodd.2.1]
       · push Not; linarith [hl]
-      · push Not; linarith [hr]
+      · rw [show (5 : ZMod 5) = 0 from rfl]
+        push Not; linarith [hr]
     · exfalso
       simp only [QuadEvenBelowOdd, sq0, sq1, sq2, sq3, max_lt_iff, lt_min_iff,
         show (4 + 1 : ZMod 5) = 0 from rfl, show (4 + 2 : ZMod 5) = 1 from rfl,

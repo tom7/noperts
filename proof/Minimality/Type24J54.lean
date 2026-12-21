@@ -684,9 +684,8 @@ private theorem det3_perp_plane {N3 Nt a c u : ℝ³} (hN3 : N3 ≠ 0) (ha : a �
 private theorem cross_cross_eq (a b c : ℝ³) :
     cross a (cross b c) = ⟪a, c⟫ • b - ⟪a, b⟫ • c := by
   ext i
-  simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, inner3,
-    cross_apply_zero, cross_apply_one, cross_apply_two]
-  fin_cases i <;> simp [cross_apply_zero, cross_apply_one, cross_apply_two] <;> ring
+  simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, inner3]
+  fin_cases i <;> simp <;> ring
 
 private theorem det3_smul1 (s : ℝ) (a b c : ℝ³) : det3 (s • a) b c = s * det3 a b c := by
   simp only [det3_expand', PiLp.smul_apply, smul_eq_mul]; ring
@@ -716,7 +715,7 @@ private theorem edge_det3_same_sign (F : S0xFac 9 s0x_S24 x) {t1 t2 : Fin 9} {A 
       rw [F.inner_sub, F.zero t2 q hq.1, F.zero t2 A hAB2.1, sub_self]
     have hd := det3_cross_eq (F.N t1) (F.N t2) (x p - x A) (x q - x A)
     rw [h0, det3_expand'] at hd
-    simp only [PiLp.zero_apply, zero_mul, sub_self, mul_zero, add_zero] at hd
+    simp only [PiLp.zero_apply, zero_mul, add_zero] at hd
     rw [h1p, h2q, zero_mul, zero_sub] at hd
     have hmul : ⟪F.N t2, x p - x A⟫ * ⟪F.N t1, x q - x A⟫ > 0 := mul_pos_of_neg_of_neg h2p h1q
     linarith
@@ -734,8 +733,7 @@ private theorem edge_det3_same_sign (F : S0xFac 9 s0x_S24 x) {t1 t2 : Fin 9} {A 
       have hc2' : ⟪x B - x A, F.N t1⟫ = ⟪F.N t1, x B - x A⟫ := real_inner_comm _ _
       rw [hc1, hc2']
       ext i
-      simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, cross_apply_zero,
-        cross_apply_one, cross_apply_two]
+      simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
       fin_cases i <;> simp <;> ring
     rw [← hcc, hce, hlin]
   have hcol : ⟪c, c⟫ • (x B - x A) = ⟪x B - x A, c⟫ • c := by
@@ -792,7 +790,7 @@ private theorem u_seg_strict (F : S0xFac 9 s0x_S24 x) (hne : 0 < caL x ∨ 0 < c
   · have h1 := hL.2.1 t ht
     have h2 := hR.2.1 t ht
     have hm := hUm t ht
-    simp only [inner_add_right, real_inner_smul_right] at hm
+    simp only [inner_add_right] at hm
     have hor : 0 < ⟪F.N t, WL x⟫ ∨ 0 < ⟪F.N t, WR x⟫ := by
       by_contra h; push Not at h; linarith
     simp only [u, inner_add_right, real_inner_smul_right]
@@ -800,7 +798,7 @@ private theorem u_seg_strict (F : S0xFac 9 s0x_S24 x) (hne : 0 < caL x ∨ 0 < c
   · have h1 := hL.2.2 t ht
     have h2 := hR.2.2 t ht
     have hm := hDm t ht
-    simp only [inner_add_right, real_inner_smul_right] at hm
+    simp only [inner_add_right] at hm
     have hor : ⟪F.N t, WL x⟫ < 0 ∨ ⟪F.N t, WR x⟫ < 0 := by
       by_contra h; push Not at h; linarith
     simp only [u, inner_add_right, real_inner_smul_right]
@@ -1023,8 +1021,7 @@ private theorem det3_perp_ne {N3 Nt a c : ℝ³} (hN3 : N3 ≠ 0) (ha : a ≠ 0)
     have hid : ⟪N3, N3⟫ • cross a c =
         det3 a c N3 • N3 + ⟪N3, a⟫ • cross N3 c - ⟪N3, c⟫ • cross N3 a := by
       ext i
-      simp only [det3_expand', PiLp.smul_apply, PiLp.add_apply, PiLp.sub_apply, smul_eq_mul, inner3,
-        cross_apply_zero, cross_apply_one, cross_apply_two]
+      simp only [det3_expand', PiLp.smul_apply, PiLp.add_apply, PiLp.sub_apply, smul_eq_mul, inner3]
       fin_cases i <;> simp <;> ring
     rw [h0, h3a, h3c, zero_smul, zero_smul, zero_smul, add_zero, sub_zero] at hid
     exact (smul_eq_zero.mp hid).resolve_left hN3_2
@@ -1032,7 +1029,7 @@ private theorem det3_perp_ne {N3 Nt a c : ℝ³} (hN3 : N3 ≠ 0) (ha : a ≠ 0)
     have hid : ⟪a, a⟫ • c - ⟪a, c⟫ • a = -cross a (cross a c) := by
       rw [cross_cross_eq]; module
     have hcz : cross a (0 : ℝ³) = 0 := by
-      ext i; fin_cases i <;> simp [cross_apply_zero, cross_apply_one, cross_apply_two]
+      ext i; fin_cases i <;> simp
     rw [hcross, hcz, neg_zero] at hid
     exact sub_eq_zero.mp hid
   have hnt := congrArg (fun w => ⟪Nt, w⟫) hcol
@@ -1076,8 +1073,7 @@ private theorem cJ_hmid (F : S0xFac 9 s0x_S24 x) {u : ℝ³}
           ⟪F.N 3, x q - x 5⟫ • cross (x 4 - x 5) u + ⟪F.N 3, x 4 - x 5⟫ • cross u (x q - x 5) +
           ⟪F.N 3, u⟫ • cross (x q - x 5) (x 4 - x 5) := by
         ext i
-        simp only [D, det3_expand', PiLp.smul_apply, PiLp.add_apply, PiLp.sub_apply, smul_eq_mul, inner3,
-          cross_apply_zero, cross_apply_one, cross_apply_two]
+        simp only [D, det3_expand', PiLp.smul_apply, PiLp.add_apply, PiLp.sub_apply, smul_eq_mul, inner3]
         fin_cases i <;> simp <;> ring
       rw [h3q, h345, h3, zero_smul, zero_smul, zero_smul, add_zero, add_zero] at hid
       exact sub_eq_zero.mp hid
@@ -1237,7 +1233,7 @@ private theorem det3_ortho_sq {u w n : ℝ³}
   rw [hwu, hwn, hnu] at hid; linarith
 
 private theorem det3_ortho_frame {u w n a b : ℝ³} (hu : u ≠ 0)
-    (hau : ⟪a, u⟫ = 0) (hbu : ⟪b, u⟫ = 0) (hwu : ⟪w, u⟫ = 0)
+    (hwu : ⟪w, u⟫ = 0)
     (hwn : ⟪w, n⟫ = 0) (hnu : ⟪n, u⟫ = 0) :
     ⟪w, w⟫ * ⟪n, n⟫ * det3 a b u =
       (⟪a, w⟫ * ⟪b, n⟫ - ⟪b, w⟫ * ⟪a, n⟫) * det3 w n u := by
@@ -1557,7 +1553,7 @@ theorem faceChordView_J54 (F : S0xFac 9 s0x_S24 x) (hne : 0 < caL x ∨ 0 < caR 
         have hdet_u0 : ∀ a b : ℝ³, ⟪a, u₀⟫ = 0 → ⟪b, u₀⟫ = 0 →
             ⟪w, w⟫ * ⟪F.N 3, F.N 3⟫ * det3 a b u₀ =
               (⟪a, w⟫ * ⟪b, F.N 3⟫ - ⟪b, w⟫ * ⟪a, F.N 3⟫) * det3 w (F.N 3) u₀ :=
-          fun a b hau hbu => det3_ortho_frame hu0_ne hau hbu hwu0 hwN3 h3u0
+          fun _ _ _ _ => det3_ortho_frame hu0_ne hwu0 hwN3 h3u0
         have hK_ne : det3 w (F.N 3) u₀ ≠ 0 := by
           intro h0
           have hsq := det3_ortho_sq hwu0 hwN3 h3u0

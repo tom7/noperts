@@ -103,13 +103,13 @@ theorem isRupert_edgeOn_closedTie' (F : S0xFac m S x) (hx : Function.Injective x
   have hOne' : O.Nonempty := ⟨d₀, hd₀Z, hpp'⟩
   have hWne : ∀ I ∈ T, Wv (x (I.c (I.a + 1)) - x (I.c I.a)) (x (I.c I.b) - x (I.c I.a)) ≠ 0 :=
     fun I hI => by
-      haveI : NeZero I.k := inferInstance
+      have : NeZero I.k := inferInstance
       obtain ⟨ε, hε⟩ := (ev_parPairFO (hpp' I hI)).exists
       exact wv_aux I.hk hε
   set V : Set ℝ³ := (Set.range fun q : Fin n × Fin n => x q.2 - x q.1) \ {0} ∪
     (fun I : EdgeInst m n S =>
       Wv (x (I.c (I.a + 1)) - x (I.c I.a)) (x (I.c I.b) - x (I.c I.a))) '' T with hV
-  have hVfin : V.Finite := ((Set.finite_range _).diff).union (hT.image _)
+  have hVfin : V.Finite := ((Set.finite_range _).sdiff).union (hT.image _)
   have hVne : ∀ v ∈ V, v ≠ 0 := by
     rintro v (⟨-, hv⟩ | ⟨I, hI, rfl⟩)
     · exact hv
@@ -142,7 +142,7 @@ theorem isRupert_edgeOn_closedTie' (F : S0xFac m S x) (hx : Function.Injective x
     have := B.2 (by linarith)
     exact hd (by linarith)
   obtain ⟨I, hIT, hIz⟩ := hcov _ hw1 hw2
-  haveI : NeZero I.k := inferInstance
+  have : NeZero I.k := inferInstance
   have hds : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       DepthSepAt (fun i => x (I.c i)) (u + ε • d) I.a I.b := by
     have hpe := ev_parPairFO (hdO.2 I hIT)
@@ -223,17 +223,17 @@ theorem lit1_g0 (C : Coord x B A s t) (hA : 0 < A) (hs : 0 < s) (ht1 : 1 ≤ t) 
 theorem lit1_g1 (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 5 - x 2) (x 0 - x 6) (x 2 - x 3) = 0 := by
   rw [det_vb C 5 2 0 6 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  subst ht; simp [cfx]; (try simp)
+  subst ht; simp [cfx]
 
 theorem lit1_g2 (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 5 - x 2) (x 4 - x 6) (x 2 - x 3) = 0 := by
   rw [det_vb C 5 2 4 6 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  subst ht; simp [cfx]; (try simp)
+  subst ht; simp [cfx]
 
 theorem lit1_h1 (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 5 - x 2) (x 0 - x 6) (x 4 - x 2) = Dv x * (-(1 - s * B)) := by
   rw [det_vb C 5 2 0 6 4 2 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  subst ht; simp [cfx]; (try ring)
+  subst ht; simp [cfx]
 
 theorem lit1_h2 (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 5 - x 2) (x 4 - x 6) (x 4 - x 2) = Dv x * (-(1 - A - s * B)) := by
@@ -257,7 +257,7 @@ theorem lit1_g1c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 0 < t) (hD : 0 < Dv 
 theorem lit1_g2c (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 6 - x 4) (x 5 - x 2) (x 2 - x 3) = 0 := by
   rw [det_vb C 6 4 5 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  subst ht; simp [cfx]; (try simp)
+  subst ht; simp [cfx]
 
 theorem lit1_h2c (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 6 - x 4) (x 5 - x 2) (x 4 - x 2) = Dv x * (-(1 - A - s * B)) := by
@@ -281,12 +281,12 @@ theorem lit1_g1d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 0 < t) (hD : 0 < Dv 
 theorem lit1_g2d (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 4 - x 0) (x 5 - x 2) (x 2 - x 3) = 0 := by
   rw [det_vb C 4 0 5 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  subst ht; simp [cfx]; (try simp)
+  subst ht; simp [cfx]
 
 theorem lit1_h2d (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 4 - x 0) (x 5 - x 2) (x 4 - x 2) = Dv x * (-A) := by
   rw [det_vb C 4 0 5 2 4 2 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  subst ht; simp [cfx]; (try ring)
+  subst ht; simp [cfx]; ring
 
 end lits
 
@@ -325,9 +325,11 @@ theorem pp32c' {x : Fin 7 → ℝ³} {d : ℝ³}
     (h2 : det3 (x 6 - x 4) (x 5 - x 2) d < 0) :
     ParPairFO (fun i => x (I32c.c i)) (x 2 - x 3) d I32c.a I32c.b := by
   have n1 : det3 (x 6 - x 4) (x 4 - x 2) (x 2 - x 3) = - det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) := by
-    simp only [det3_expand, PiLp.sub_apply]; try ring
+    simp only [det3_expand, PiLp.sub_apply]
+    ring
   have n2 : det3 (x 6 - x 4) (x 6 - x 2) (x 2 - x 3) = - det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) := by
-    simp only [det3_expand, PiLp.sub_apply]; try ring
+    simp only [det3_expand, PiLp.sub_apply]
+    ring
   intro j hj
   rcases (by decide : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4) j with
     rfl | rfl | rfl | rfl | rfl
@@ -352,9 +354,11 @@ theorem pp32d' {x : Fin 7 → ℝ³} {d : ℝ³}
     (h2 : det3 (x 4 - x 0) (x 5 - x 2) d < 0) :
     ParPairFO (fun i => x (I32d.c i)) (x 2 - x 3) d I32d.a I32d.b := by
   have n0 : det3 (x 4 - x 0) (x 0 - x 2) (x 2 - x 3) = - det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) := by
-    simp only [det3_expand, PiLp.sub_apply]; try ring
+    simp only [det3_expand, PiLp.sub_apply]
+    ring
   have n1 : det3 (x 4 - x 0) (x 4 - x 2) (x 2 - x 3) = - det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) := by
-    simp only [det3_expand, PiLp.sub_apply]; try ring
+    simp only [det3_expand, PiLp.sub_apply]
+    ring
   intro j hj
   rcases (by decide : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4) j with
     rfl | rfl | rfl | rfl | rfl

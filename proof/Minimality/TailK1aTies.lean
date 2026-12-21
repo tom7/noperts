@@ -433,7 +433,7 @@ theorem isRupert_tailK1a_core' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s
   have e1 := Minimality.TailRowsE.e1_of_not_rupert H L.hpa hbq L.hrc E hEp hnotE
   rw [hG, ← Gm_eqS] at r3a r3q e1
   have z04 := z34_Y H (Gm x) hGs L.hs1 hlam L.hA1 L.hkW L.hD0 r3a r3q e1 hpd
-  have z16 := z16_Y H (Gm x) hGs hid L.hs1 hlam L.hA1 L.hkW L.hLE hbq L.hpa L.hD0 r3a r3q e1 hpd hpd'
+  have z16 := z16_Y H (Gm x) hid L.hs1 hlam L.hA1 L.hkW L.hLE hbq L.hpa L.hD0 r3a r3q e1 hpd hpd'
   have z64 := z64_Y (Gm x) hGs e1
   have i04 : 0 < ⟪x 4 - x 0, x 4 - x 3⟫ := by rw [inner_G hE]; exact z04
   have i16 : 0 < ⟪x 6 - x 1, x 4 - x 3⟫ := by rw [inner_G hE]; exact z16

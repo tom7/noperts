@@ -127,7 +127,10 @@ theorem a2t7V3_eq_pt7W (F : S0xFac 9 s0x_S24 x) :
         (F.f 3 (x 2) / F.f 3 (x 6)) • (x 6 - x 2)) := by
   have hf36 : F.f 3 (x 6) ≠ 0 := (F.neg 3 6 (by decide)).ne
   rw [a2t7V3_eq_segment F, smul_add, smul_smul, smul_smul]
-  congr 2 <;> (field_simp [hf36]; try ring)
+  congr 2
+  · field_simp [hf36]
+    ring
+  · field_simp [hf36]
 
 theorem a2t7V3_mem_ker3_ker7 (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 3, a2t7V3 F⟫ = 0 ∧ ⟪F.N 7, a2t7V3 F⟫ = 0 := by
@@ -282,19 +285,19 @@ theorem f7_x4_gt_x0_counterexample :
       (try (exfalso; revert hv; decide)) <;>
       (norm_num [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three])
   have hdet : det24 x = 1 := by
-    simp [det24, vol3, det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    simp [det24, vol3, x]
   have ha3 : oblX0 x 3 = 2 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX0, vol3, hdet]; simp [x]
   have hb3 : oblX2 x 3 = 4 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX2, vol3, hdet]; simp [x]
   have hc3 : oblX6 x 3 = 1 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX6, vol3, hdet]; simp [x]
   have ha4 : oblX0 x 4 = 3 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX0, vol3, hdet]; simp [x]
   have hb4 : oblX2 x 4 = 1 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX2, vol3, hdet]; simp [x]
   have hc4 : oblX6 x 4 = 2 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX6, vol3, hdet]; simp [x]
   have ha5 : oblX0 x 5 = 3/2 := by
     rw [oblX0, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb5 : oblX2 x 5 = 5/2 := by
@@ -367,15 +370,15 @@ example :
       (try (exfalso; revert hv; decide)) <;>
       (norm_num [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three])
   have hdet : det24 x = 1 := by
-    simp [det24, vol3, det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    simp [det24, vol3, x]
   have ha3 : oblX0 x 3 = 1/4 := by
     rw [oblX0, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb3 : oblX2 x 3 = 5/2 := by
     rw [oblX2, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc3 : oblX6 x 3 = 1 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX6, vol3, hdet]; simp [x]
   have ha4 : oblX0 x 4 = 1 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX0, vol3, hdet]; simp [x]
   have hb4 : oblX2 x 4 = 1/2 := by
     rw [oblX2, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc4 : oblX6 x 4 = 1/2 := by

@@ -1503,7 +1503,7 @@ theorem frameY_Yp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   funext v c
   fin_cases v <;> fin_cases c <;>
     simp [Yp, pa3, pb3, pc3, frameY_0 hE, frameY_1, frameY_2 hE, frameY_6 hE] <;>
-    first | linarith | skip
+    linarith
 
 theorem y3_eqs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -1595,64 +1595,14 @@ theorem ma_of_F {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {
   rw [h3b] at hb3
   rw [h3c] at hc3
   rw [h3a] at ha3
-  try dsimp only at d1
-  rw [hYY] at d1
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at d1
-  try dsimp only at d2
-  rw [hYY] at d2
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at d2
-  try dsimp only at d6
-  rw [hYY] at d6
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at d6
-  try dsimp only at q4
-  rw [hYY] at q4
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at q4
-  try dsimp only at q5
-  rw [hYY] at q5
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at q5
-  try dsimp only at p2
-  rw [hYY] at p2
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at p2
-  try dsimp only at p3
-  rw [hYY] at p3
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at p3
-  try dsimp only at p5
-  rw [hYY] at p5
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at p5
-  try dsimp only at e3
-  rw [hYY] at e3
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at e3
-  try dsimp only at e4
-  rw [hYY] at e4
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at e4
-  try dsimp only at e6
-  rw [hYY] at e6
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at e6
-  try dsimp only at k0
-  rw [hYY] at k0
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at k0
-  try dsimp only at k1
-  rw [hYY] at k1
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at k1
-  try dsimp only at k2
-  rw [hYY] at k2
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at k2
-  try dsimp only at k5
-  rw [hYY] at k5
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at k5
-  try dsimp only at g1
-  rw [hYY] at g1
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at g1
-  try dsimp only at g5
-  rw [hYY] at g5
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at g5
+  dsimp only at d1 d2 d6 q4 q5 p2 p3 p5 e3 e4 e6 k0 k1 k2 k5 g1 g5
+  rw [hYY] at d1 d2 d6 q4 q5 p2 p3 p5 e3 e4 e6 k0 k1 k2 k5 g1 g5
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at d1 d2 d6 q4 q5 p2 p3 p5 e3 e4 e6 k0 k1 k2 k5 g1 g5
   simp only [PhiA, PhiB] at pA pB
-  try dsimp only at pA
-  rw [hYY] at pA
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at pA
-  try dsimp only at pB
-  rw [hYY] at pB
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at pB
+  rw [hYY] at pA pB
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Yp, pa3, pb3, pc3] at pA pB
   exact
     { q_s := hs, q_t := ht, q_a4 := ha4, q_b4 := hb4, q_c4 := hc4, q_a5 := ha5, q_b5 := hb5,
       q_c5 := hc5, q_a3 := by linarith, q_bet := by linarith, q_gam := by linarith,

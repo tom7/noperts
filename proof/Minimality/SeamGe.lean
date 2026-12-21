@@ -47,7 +47,7 @@ theorem IA1_sh1 : InstShape IA1 3 {1, 4, 6} {2} := by
     interval_cases s <;> decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
-    interval_cases s <;> first | omega | decide
+    interval_cases s; first | omega | decide
 
 theorem IA1_sh2 : InstShape IA1 3 {2} {1, 4, 6} := by
   have hv : (IA1.a - IA1.b).val = 3 := by decide
@@ -56,7 +56,7 @@ theorem IA1_sh2 : InstShape IA1 3 {2} {1, 4, 6} := by
     interval_cases s <;> decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
-    interval_cases s <;> first | omega | decide
+    interval_cases s; first | omega | decide
 
 def IA2 : EdgeInst 9 7 s0x_S24 where
   k := 5
@@ -104,7 +104,7 @@ theorem IA3_sh1 : InstShape IA3 2 {3} {1, 4, 6} := by
   have hv : (IA3.a - IA3.b).val = 1 := by decide
   refine ⟨by decide, Or.inl ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
-    interval_cases s <;> decide
+    interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
     interval_cases s <;> first | omega | decide
@@ -113,7 +113,7 @@ theorem IA3_sh2 : InstShape IA3 2 {1, 4, 6} {3} := by
   have hv : (IA3.a - IA3.b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
-    interval_cases s <;> decide
+    interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
     interval_cases s <;> first | omega | decide
@@ -215,8 +215,6 @@ theorem coverA {x : Fin 7 → ℝ³} (u : ℝ³) (T : Set (EdgeInst 9 7 s0x_S24)
     | (refine ⟨IA2, h_IA2, depthSepZ_of_shape IA2 IA2_sh1 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
     | (refine ⟨IA2, h_IA2, depthSepZ_of_shape IA2 IA2_sh2 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
     | (refine ⟨IA3, h_IA3, depthSepZ_of_shape IA3 IA3_sh1 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
-    | (refine ⟨IA3, h_IA3, depthSepZ_of_shape IA3 IA3_sh2 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
-    | (exfalso; linarith)
 
 /-- Case A at view `04` (`u = x 4 - x 0`, edge `04 = D ∩ E`): instances `3:2|146`, `3:12|46`, `2:3|146`. Hypotheses: facings F up, G down, H up as determinant literals (A, B, C, I forced), nine ParPair literals, depth facts `3<4`, `3<6`, `1<4`, `1<6` and `2<1 ∨ 2<3` at `u`. -/
 theorem isRupert_seamGeA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -359,7 +357,7 @@ theorem JE3_sh1 : InstShape JE3 2 {3} {1, 4, 6} := by
   have hv : (JE3.a - JE3.b).val = 1 := by decide
   refine ⟨by decide, Or.inl ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
-    interval_cases s <;> decide
+    interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
     interval_cases s <;> first | omega | decide
@@ -368,7 +366,7 @@ theorem JE3_sh2 : InstShape JE3 2 {1, 4, 6} {3} := by
   have hv : (JE3.a - JE3.b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
-    interval_cases s <;> decide
+    interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
     interval_cases s <;> first | omega | decide
@@ -451,7 +449,6 @@ theorem coverE1 {x : Fin 7 → ℝ³} (u : ℝ³) (T : Set (EdgeInst 9 7 s0x_S24
     | (refine ⟨JE2, h_JE2, depthSepZ_of_shape JE2 JE2_sh2 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
     | (refine ⟨JE3, h_JE3, depthSepZ_of_shape JE3 JE3_sh1 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
     | (refine ⟨JE3, h_JE3, depthSepZ_of_shape JE3 JE3_sh2 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
-    | (exfalso; linarith)
 
 /-- E1, three instances `6:12|34`, `2:16|34`, `2:146|3` at view 53: facts `6<3, 6<4, 1<3, 2<3` and `1<6 ∨ 1<2`
 (`1<6 ∨ 1<2` holds on 94 of the 122 sampled non-empty E1 shapes; the other 28 need the closed-chain refinement). -/
@@ -530,7 +527,7 @@ theorem EI2_sh1 : InstShape EI2 5 {2} {0, 4, 6} := by
   have hv : (EI2.a - EI2.b).val = 1 := by decide
   refine ⟨by decide, Or.inl ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
-    interval_cases s <;> decide
+    interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
     interval_cases s <;> first | omega | decide
@@ -539,7 +536,7 @@ theorem EI2_sh2 : InstShape EI2 5 {0, 4, 6} {2} := by
   have hv : (EI2.a - EI2.b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
-    interval_cases s <;> decide
+    interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
     interval_cases s <;> first | omega | decide
@@ -653,7 +650,7 @@ theorem EIb1_sh1 : InstShape EIb1 6 {0, 4, 5} {2} := by
     interval_cases s <;> decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
-    interval_cases s <;> first | omega | decide
+    interval_cases s; first | omega | decide
 
 theorem EIb1_sh2 : InstShape EIb1 6 {2} {0, 4, 5} := by
   have hv : (EIb1.a - EIb1.b).val = 3 := by decide
@@ -662,7 +659,7 @@ theorem EIb1_sh2 : InstShape EIb1 6 {2} {0, 4, 5} := by
     interval_cases s <;> decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
-    interval_cases s <;> first | omega | decide
+    interval_cases s; first | omega | decide
 
 def EIb3 : EdgeInst 9 7 s0x_S24 where
   k := 5
@@ -680,7 +677,7 @@ theorem EIb3_sh1 : InstShape EIb3 2 {6} {0, 4, 5} := by
   have hv : (EIb3.a - EIb3.b).val = 1 := by decide
   refine ⟨by decide, Or.inl ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
-    interval_cases s <;> decide
+    interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
     interval_cases s <;> first | omega | decide
@@ -689,7 +686,7 @@ theorem EIb3_sh2 : InstShape EIb3 2 {0, 4, 5} {6} := by
   have hv : (EIb3.a - EIb3.b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
-    interval_cases s <;> decide
+    interval_cases s; decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
     interval_cases s <;> first | omega | decide
@@ -818,7 +815,6 @@ theorem coverE0a {x : Fin 7 → ℝ³} (u : ℝ³) (T : Set (EdgeInst 9 7 s0x_S2
     | (refine ⟨EIa1, h_EIa1, depthSepZ_of_shape EIa1 EIa1_sh2 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
     | (refine ⟨EIa3, h_EIa3, depthSepZ_of_shape EIa3 EIa3_sh1 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
     | (refine ⟨EIa3, h_EIa3, depthSepZ_of_shape EIa3 EIa3_sh2 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
-    | (exfalso; linarith)
 
 /-- E0 (facet F = 126 down at u), ParPair group a: instances EI2, EI4, EIa1, EIa3 at the face-circle view 03+. -/
 theorem isRupert_seamGeE0a {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -1011,7 +1007,6 @@ theorem coverE0b {x : Fin 7 → ℝ³} (u : ℝ³) (T : Set (EdgeInst 9 7 s0x_S2
     | (refine ⟨EIb1, h_EIb1, depthSepZ_of_shape EIb1 EIb1_sh2 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
     | (refine ⟨EIb3, h_EIb3, depthSepZ_of_shape EIb3 EIb3_sh1 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
     | (refine ⟨EIb3, h_EIb3, depthSepZ_of_shape EIb3 EIb3_sh2 (fun v => ⟪x v, w⟫) ?_ ?_⟩ <;> memlin)
-    | (exfalso; linarith)
 
 /-- E0 (facet F = 126 down at u), ParPair group b: instances EI2, EI4, EIb1, EIb3 at the face-circle view 03+. -/
 theorem isRupert_seamGeE0b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)

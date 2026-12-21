@@ -99,15 +99,15 @@ def sigR3 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
 /-! ### 1. Step 1: Pure cofactor identity `tmh_planar` -/
 
 /-- Cofactor multiplier `λ₁ = C₂₀₀ C₃₀₁ - C₃₀₀ C₂₀₁`. -/
-def tmhLam1 (C1 C2 C3 : Fin 3 → Fin 3 → ℝ) : ℝ :=
+def tmhLam1 (C2 C3 : Fin 3 → Fin 3 → ℝ) : ℝ :=
   C2 0 0 * C3 0 1 - C3 0 0 * C2 0 1
 
 /-- Cofactor multiplier `λ₂ = C₃₀₀ C₁₀₁ - C₁₀₀ C₃₀₁`. -/
-def tmhLam2 (C1 C2 C3 : Fin 3 → Fin 3 → ℝ) : ℝ :=
+def tmhLam2 (C1 C3 : Fin 3 → Fin 3 → ℝ) : ℝ :=
   C3 0 0 * C1 0 1 - C1 0 0 * C3 0 1
 
 /-- Cofactor multiplier `λ₃ = C₁₀₀ C₂₀₁ - C₂₀₀ C₁₀₁`. -/
-def tmhLam3 (C1 C2 C3 : Fin 3 → Fin 3 → ℝ) : ℝ :=
+def tmhLam3 (C1 C2 : Fin 3 → Fin 3 → ℝ) : ℝ :=
   C1 0 0 * C2 0 1 - C2 0 0 * C1 0 1
 
 /-- Cofactor combination `M = λ₁ C₁ + λ₂ C₂ + λ₃ C₃`. -/
@@ -116,9 +116,9 @@ noncomputable def tmhMat (rho1 rho2 rho3 sigma1 sigma3 : Fin 3 → ℝ) (kappa :
   let C1 := pivC rho1 sigma1
   let C2 := pivC rho2 (kappa • sigma1)
   let C3 := pivC rho3 sigma3
-  let l1 := tmhLam1 C1 C2 C3
-  let l2 := tmhLam2 C1 C2 C3
-  let l3 := tmhLam3 C1 C2 C3
+  let l1 := tmhLam1 C2 C3
+  let l2 := tmhLam2 C1 C3
+  let l3 := tmhLam3 C1 C2
   fun a b => l1 * C1 a b + l2 * C2 a b + l3 * C3 a b
 
 /-- **Step 1 (`tmh_planar`):** when `σ₁`, `σ₃`, and `ρ₃` lie in plane `{y = 0}` (index `1` = 0)
@@ -200,9 +200,9 @@ theorem tmhCert_A_of_signs {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det �
       let C1 := pivC rho1 sigma1
       let C2 := pivC rho2 (kappa • sigma1)
       let C3 := pivC rho3 sigma3
-      let l1 := tmhLam1 C1 C2 C3
-      let l2 := tmhLam2 C1 C2 C3
-      let l3 := tmhLam3 C1 C2 C3
+      let l1 := tmhLam1 C2 C3
+      let l2 := tmhLam2 C1 C3
+      let l3 := tmhLam3 C1 C2
       let M := tmhMat rho1 rho2 rho3 sigma1 sigma3 kappa
       (0 ≤ l1 ∧ 0 ≤ l2 ∧ 0 ≤ l3 ∧ 0 < M 2 2 ∧ M 0 2 ≤ 0) ∨
       (l1 ≤ 0 ∧ l2 ≤ 0 ∧ l3 ≤ 0 ∧ M 2 2 < 0 ∧ 0 ≤ M 0 2)) :
@@ -228,20 +228,20 @@ theorem tmhCert_A_of_signs {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det �
         hρ3v hq03 hσ3v hs03
   · intro _
     rcases hsigns with ⟨hl1, hl2, hl3, hM22, hM02⟩ | ⟨hl1, hl2, hl3, hM22, hM02⟩
-    · refine ⟨![tmhLam1 C1 C2 C3, tmhLam2 C1 C2 C3, tmhLam3 C1 C2 C3],
+    · refine ⟨![tmhLam1 C2 C3, tmhLam2 C1 C3, tmhLam3 C1 C2],
         fun j => j.elim, fun i => i.elim, ?_, fun j => j.elim, fun i => i.elim, ?_⟩
       · intro t; fin_cases t <;> assumption
       · have hD := dualOK_of_tmh M 1 hpl.1 hpl.2.1 hpl.2.2.1 hpl.2.2.2.1 hpl.2.2.2.2.1
           hpl.2.2.2.2.2 h20 (by linarith) (by linarith)
         simpa [M, tmhMat, Fin.sum_univ_three] using hD
-    · refine ⟨![-tmhLam1 C1 C2 C3, -tmhLam2 C1 C2 C3, -tmhLam3 C1 C2 C3],
+    · refine ⟨![-tmhLam1 C2 C3, -tmhLam2 C1 C3, -tmhLam3 C1 C2],
         fun j => j.elim, fun i => i.elim, ?_, fun j => j.elim, fun i => i.elim, ?_⟩
       · intro t; fin_cases t <;> [exact neg_nonneg.mpr hl1; exact neg_nonneg.mpr hl2; exact neg_nonneg.mpr hl3]
       · have hD := dualOK_of_tmh M (-1) hpl.1 hpl.2.1 hpl.2.2.1 hpl.2.2.2.1 hpl.2.2.2.2.1
           hpl.2.2.2.2.2 h20 (by linarith) (by linarith)
         convert hD using 1
         ext a b
-        simp only [Fin.sum_univ_three, Fin.isEmpty, Fintype.sum_empty, add_zero, sub_zero,
+        simp only [Fin.sum_univ_three, Fintype.sum_empty, add_zero, sub_zero,
           Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, M, tmhMat, C1, C2, C3]
         ring
 
@@ -350,7 +350,7 @@ theorem R1_r23v6_eq {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0)
   have h32 : Y 3 2 = s * Y 4 2 + t * Y 5 2 := by
     have h := congrFun hy3 2; rw [Y0] at h
     simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-      Matrix.cons_val_one, Matrix.cons_val] at h
+      Matrix.cons_val] at h
     linarith
   dsimp only [Y] at h30 h31 h32
   dsimp only [Y, PhiA, rhoR1, nrm, cross3]
@@ -452,9 +452,9 @@ theorem tmh_A1_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
     let C1 := pivC (rhoR1 Y) (sigR1 Y)
     let C2 := pivC (rhoR2 Y) ((-1 : ℝ) • sigR1 Y)
     let C3 := pivC (rhoR3 Y) (sigR3 Y)
-    let l1 := tmhLam1 C1 C2 C3
-    let l2 := tmhLam2 C1 C2 C3
-    let l3 := tmhLam3 C1 C2 C3
+    let l1 := tmhLam1 C2 C3
+    let l2 := tmhLam2 C1 C3
+    let l3 := tmhLam3 C1 C2
     let M := tmhMat (rhoR1 Y) (rhoR2 Y) (rhoR3 Y) (sigR1 Y) (sigR3 Y) (-1)
     l1 ≤ 0 ∧ l2 ≤ 0 ∧ l3 ≤ 0 ∧ M 2 2 < 0 ∧ 0 ≤ M 0 2 := by
   intro Y C1 C2 C3 l1 l2 l3 M
@@ -477,7 +477,7 @@ theorem tmh_A1_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
   have h32 : Y 3 2 = s * Y 4 2 + t * Y 5 2 := by
     have h := congrFun hy3 2; rw [Y0] at h
     simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-      Matrix.cons_val_one, Matrix.cons_val] at h
+      Matrix.cons_val] at h
     linarith
   have ha3 : 0 < Y 3 0 := coord_pos_2 F 3 (Or.inl rfl)
   have hb3 : 1 < Y 3 1 := by
@@ -528,18 +528,18 @@ theorem tmh_A1_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
     nlinarith
   have hl1_eq : l1 = Y 5 1 * t ^ 2 * qd * (-d2) * (Y 3 0 + Y 3 1 - 1) * r3f / 2 := by
     dsimp only [l1, tmhLam1, C1, C2, C3, pivC, Pi.smul_apply, smul_eq_mul, d2, qd, r3f, Y]
-    simp only [hv.1, hv.2.1, hv.2.2.1, hv.2.2.2.1, hv.2.2.2.2.2, h30, h31, h32,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    simp only [hv.2.1, hv.2.2.1, hv.2.2.2.1, hv.2.2.2.2.2, h30, h31, h32,
+      Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
   have hl2_eq : l2 = t ^ 2 * (-d1) * qd * (Y 3 0 + Y 3 1 - 1) * r3f / 2 := by
     dsimp only [l2, tmhLam2, C1, C2, C3, pivC, Pi.smul_apply, smul_eq_mul, d1, qd, r3f, Y]
-    simp only [hv.1, hv.2.1, hv.2.2.1, hv.2.2.2.1, hv.2.2.2.2.2, h30, h31, h32,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    simp only [hv.1, hv.2.1, hv.2.2.2.1, hv.2.2.2.2.2, h30, h31, h32,
+      Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
   have hl3_eq : l3 = -Y 5 2 * t ^ 2 * qd * (-d2) * (Y 3 0 + Y 3 1 - 1) ^ 2 / 2 := by
     dsimp only [l3, tmhLam3, C1, C2, C3, pivC, Pi.smul_apply, smul_eq_mul, d2, qd, Y]
-    simp only [hv.1, hv.2.1, hv.2.2.1, hv.2.2.2.1, hv.2.2.2.2.2, h30, h31, h32,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    simp only [hv.1, hv.2.1, hv.2.2.1, h30, h31, h32,
+      Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
   have hM22_eq : M 2 2 =
       -Y 5 2 * s * t ^ 3 * (-d1) * (Y 3 1 - 1) * qd * (-d2) ^ 2 * (Y 3 0 + Y 3 1 - 1) / 2 := by
@@ -679,9 +679,9 @@ theorem tmh_A2_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
     let C1 := pivC (rhoR1 Y) (sigR1 Y)
     let C2 := pivC (rhoR2 Y) ((-1 : ℝ) • sigR1 Y)
     let C3 := pivC (rhoR3p Y) (sigR3 Y)
-    let l1 := tmhLam1 C1 C2 C3
-    let l2 := tmhLam2 C1 C2 C3
-    let l3 := tmhLam3 C1 C2 C3
+    let l1 := tmhLam1 C2 C3
+    let l2 := tmhLam2 C1 C3
+    let l3 := tmhLam3 C1 C2
     let M := tmhMat (rhoR1 Y) (rhoR2 Y) (rhoR3p Y) (sigR1 Y) (sigR3 Y) (-1)
     l1 ≤ 0 ∧ l2 ≤ 0 ∧ l3 ≤ 0 ∧ M 2 2 < 0 ∧ 0 ≤ M 0 2 := by
   intro Y C1 C2 C3 l1 l2 l3 M
@@ -704,7 +704,7 @@ theorem tmh_A2_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
   have h32 : Y 3 2 = s * Y 4 2 + t * Y 5 2 := by
     have h := congrFun hy3 2; rw [Y0] at h
     simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-      Matrix.cons_val_one, Matrix.cons_val] at h
+      Matrix.cons_val] at h
     linarith
   have ha3 : 0 < Y 3 0 := coord_pos_2 F 3 (Or.inl rfl)
   have hb3 : 1 < Y 3 1 := by
@@ -753,18 +753,18 @@ theorem tmh_A2_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
     nlinarith
   have hl1_eq : l1 = -Y 5 1 * t ^ 2 * (-qd) * d2 * (Y 3 0 + Y 3 1 - 1) * (Y 5 0 + Y 5 1 - 1) / 2 := by
     dsimp only [l1, tmhLam1, C1, C2, C3, pivC, Pi.smul_apply, smul_eq_mul, d2, qd, Y]
-    simp only [hv.1, hv.2.1, hv.2.2.1, hv.2.2.2.2.1, hv.2.2.2.2.2, h30, h31, h32,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    simp only [hv.2.1, hv.2.2.1, hv.2.2.2.2.1, hv.2.2.2.2.2, h30, h31, h32,
+      Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
   have hl2_eq : l2 = -t ^ 2 * d1 * (-qd) * (Y 3 0 + Y 3 1 - 1) * (Y 5 0 + Y 5 1 - 1) / 2 := by
     dsimp only [l2, tmhLam2, C1, C2, C3, pivC, Pi.smul_apply, smul_eq_mul, d1, qd, Y]
-    simp only [hv.1, hv.2.1, hv.2.2.1, hv.2.2.2.2.1, hv.2.2.2.2.2, h30, h31, h32,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    simp only [hv.1, hv.2.1, hv.2.2.2.2.1, hv.2.2.2.2.2, h30, h31, h32,
+      Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
   have hl3_eq : l3 = -Y 5 2 * t ^ 2 * (-qd) * d2 * (Y 3 0 + Y 3 1 - 1) ^ 2 / 2 := by
     dsimp only [l3, tmhLam3, C1, C2, C3, pivC, Pi.smul_apply, smul_eq_mul, d2, qd, Y]
-    simp only [hv.1, hv.2.1, hv.2.2.1, hv.2.2.2.2.1, hv.2.2.2.2.2, h30, h31, h32,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    simp only [hv.1, hv.2.1, hv.2.2.1, h30, h31, h32,
+      Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
   have hM22_eq : M 2 2 = -Y 5 2 * s * t ^ 3 * d1 * (-qd) * d2 ^ 2 * (Y 3 0 + Y 3 1 - 1) / 2 := by
     dsimp only [M, tmhMat, tmhLam1, tmhLam2, tmhLam3, pivC, Pi.smul_apply, smul_eq_mul, d1, d2, qd, Y]

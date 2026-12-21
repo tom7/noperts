@@ -208,7 +208,7 @@ theorem k0g1f_hoff_gen (N e0 e3 e6 : ℝ³) (h03 : ⟪e0, e3⟫ = 0) (h06 : ⟪e
 
 /-- Five-cycle strict unimodality, minimum at index 3. -/
 theorem k0g1f_su5a (z0 z1 z2 z3 z4 : ℝ) (h32 : z3 < z2) (h21 : z2 < z1) (h34 : z3 < z4)
-    (h30 : z3 < z0) (hv : z4 < z0 ∨ z1 < z0) (h01 : z0 ≠ z1) (h40 : z4 ≠ z0) :
+    (hv : z4 < z0 ∨ z1 < z0) (h01 : z0 ≠ z1) (h40 : z4 ≠ z0) :
     StrictUnimodal (k0fc_v5 z0 z1 z2 z3 z4) := by
   refine ⟨?_, ?_⟩
   · intro i; rcases k0fc_zcases5 i with rfl | rfl | rfl | rfl | rfl
@@ -304,13 +304,15 @@ theorem k0g1_L36 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x)
   have dq : ∀ w : Fin 7, ⟪x w, u⟫ = c + A * k0fc_cA a1 (mu * p) p w * p
       + B * k0fc_cB b1 (mu * q) q w * (q - e) + C * k0fc_cC c1 1 w * e := by
     intro w; rw [hc, ← hA, ← hB, ← hC]; exact k0r4m_depth _ _ _ hv h3' _ _ _ u hu' w
-  have d0 : ⟪x 0, u⟫ = c + A * p := by rw [dq 0]; simp [k0fc_cA, k0fc_cB, k0fc_cC] <;> ring
+  have d0 : ⟪x 0, u⟫ = c + A * p := by rw [dq 0]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
   have d5 : ⟪x 5, u⟫ = c + (A * p * p + B * q * (q - e)) := by
-    rw [dq 5]; simp [k0fc_cA, k0fc_cB, k0fc_cC] <;> ring
-  have d3 : ⟪x 3, u⟫ = c + B * (q - e) := by rw [dq 3]; simp [k0fc_cA, k0fc_cB, k0fc_cC] <;> ring
-  have d6 : ⟪x 6, u⟫ = c + C * e := by rw [dq 6]; simp [k0fc_cA, k0fc_cB, k0fc_cC] <;> ring
+    rw [dq 5]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
+    ring
+  have d3 : ⟪x 3, u⟫ = c + B * (q - e) := by rw [dq 3]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
+  have d6 : ⟪x 6, u⟫ = c + C * e := by rw [dq 6]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
   have d1 : ⟪x 1, u⟫ = c + (A * a1 * p + B * b1 * (q - e) + C * c1 * e) := by
-    rw [dq 1]; simp [k0fc_cA, k0fc_cB, k0fc_cC] <;> ring
+    rw [dq 1]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
+    ring
   have hfun : (fun i => ⟪x (k0g1f_rimA i), u⟫) =
       k0fc_v5 ⟪x 0, u⟫ ⟪x 5, u⟫ ⟪x 3, u⟫ ⟪x 6, u⟫ ⟪x 1, u⟫ := by
     funext i; rcases k0fc_zcases5 i with rfl | rfl | rfl | rfl | rfl <;> rfl
@@ -333,7 +335,7 @@ theorem k0g1_L36 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x)
       | exact absurd (by decide) hj2
       | (refine key _ _ _ ?_
          simp [k0g1f_rimA, k0g1f_W, k0fc_cA, k0fc_cB, k0fc_cC]
-         first | linarith | nlinarith)
+         linarith)
   · intro q' hqS hqr i
     have h4 : q' = 4 := by
       fin_cases q' <;> first
@@ -341,24 +343,19 @@ theorem k0g1_L36 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x)
         | exact absurd (by decide) hqS
         | exact (hqr 0 rfl).elim
         | exact (hqr 1 rfl).elim
-        | exact (hqr 2 rfl).elim
-        | exact (hqr 3 rfl).elim
         | exact (hqr 4 rfl).elim
     subst h4
     rcases k0fc_zcases5 i with rfl | rfl | rfl | rfl | rfl <;>
       (refine key _ _ _ ?_
        simp [k0g1f_rimA, k0g1f_W, k0fc_cA, k0fc_cB, k0fc_cC]
-       first | linarith | nlinarith)
+       linarith)
   · intro q' hqS hqr
     have h2' : q' = 2 := by
       fin_cases q' <;> first
         | rfl
         | exact absurd hqS (by decide)
-        | exact (hqr 0 rfl).elim
-        | exact (hqr 1 rfl).elim
         | exact (hqr 2 rfl).elim
         | exact (hqr 3 rfl).elim
-        | exact (hqr 4 rfl).elim
     subst h2'
     have e2 : k0g1f_rimA 2 = 3 := by decide
     have e3 : k0g1f_rimA (2 + 1) = 6 := by decide
@@ -374,12 +371,10 @@ theorem k0g1_L36 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x)
       | exact hD01 (by linarith)
       | exact hD51 (by linarith)
       | exact hD31 (by linarith)
-      | linarith
-      | nlinarith
   · left
     show StrictUnimodal (fun i => ⟪x (k0g1f_rimA i), u⟫)
     rw [hfun, d0, d5, d3, d6, d1]
-    refine k0g1f_su5a _ _ _ _ _ (by linarith) (by linarith) (by linarith) (by linarith) ?_
+    refine k0g1f_su5a _ _ _ _ _ (by linarith) (by linarith) (by linarith) ?_
       (by intro hh; apply hD05; linarith) (by intro hh; apply hD01; linarith)
     rcases huni with h | h
     · left; linarith
@@ -474,13 +469,15 @@ theorem k0g1_L23 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x)
   have dq : ∀ w : Fin 7, ⟪x w, u⟫ = c + A * k0fc_cA a1 (mu * p) p w * p
       + B * k0fc_cB b1 (mu * q) q w * (q - e) + C * k0fc_cC c1 1 w * e := by
     intro w; rw [hc, ← hA, ← hB, ← hC]; exact k0r4m_depth _ _ _ hv h3' _ _ _ u hu' w
-  have d0 : ⟪x 0, u⟫ = c + A * p := by rw [dq 0]; simp [k0fc_cA, k0fc_cB, k0fc_cC] <;> ring
+  have d0 : ⟪x 0, u⟫ = c + A * p := by rw [dq 0]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
   have d2 : ⟪x 2, u⟫ = c + (A * (mu * p) * p + B * (mu * q) * (q - e) + C * e) := by
-    rw [dq 2]; simp [k0fc_cA, k0fc_cB, k0fc_cC] <;> ring
-  have d3 : ⟪x 3, u⟫ = c + B * (q - e) := by rw [dq 3]; simp [k0fc_cA, k0fc_cB, k0fc_cC] <;> ring
+    rw [dq 2]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
+    ring
+  have d3 : ⟪x 3, u⟫ = c + B * (q - e) := by rw [dq 3]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
   have d4 : ⟪x 4, u⟫ = c := hc.symm
   have d1 : ⟪x 1, u⟫ = c + (A * a1 * p + B * b1 * (q - e) + C * c1 * e) := by
-    rw [dq 1]; simp [k0fc_cA, k0fc_cB, k0fc_cC] <;> ring
+    rw [dq 1]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
+    ring
   have hfun : (fun i => ⟪x (k0g1f_rimB i), u⟫) =
       k0fc_v5 ⟪x 0, u⟫ ⟪x 1, u⟫ ⟪x 2, u⟫ ⟪x 3, u⟫ ⟪x 4, u⟫ := by
     funext i; rcases k0fc_zcases5 i with rfl | rfl | rfl | rfl | rfl <;> rfl
@@ -511,7 +508,7 @@ theorem k0g1_L23 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x)
       | exact absurd (by decide) hj2
       | (refine key _ _ _ ?_
          simp [k0g1f_rimB, k0g1f_W, k0fc_cA, k0fc_cB, k0fc_cC]
-         first | linarith | nlinarith)
+         linarith)
   · intro q' hqS hqr i
     have h4 : q' = 5 := by
       fin_cases q' <;> first
@@ -519,24 +516,19 @@ theorem k0g1_L23 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x)
         | exact absurd (by decide) hqS
         | exact (hqr 0 rfl).elim
         | exact (hqr 1 rfl).elim
-        | exact (hqr 2 rfl).elim
-        | exact (hqr 3 rfl).elim
         | exact (hqr 4 rfl).elim
     subst h4
     rcases k0fc_zcases5 i with rfl | rfl | rfl | rfl | rfl <;>
       (refine key _ _ _ ?_
        simp [k0g1f_rimB, k0g1f_W, k0fc_cA, k0fc_cB, k0fc_cC]
-       first | linarith | nlinarith)
+       linarith)
   · intro q' hqS hqr
     have h6' : q' = 6 := by
       fin_cases q' <;> first
         | rfl
         | exact absurd hqS (by decide)
-        | exact (hqr 0 rfl).elim
-        | exact (hqr 1 rfl).elim
         | exact (hqr 2 rfl).elim
         | exact (hqr 3 rfl).elim
-        | exact (hqr 4 rfl).elim
     subst h6'
     have e2 : k0g1f_rimB 2 = 2 := by decide
     have e3 : k0g1f_rimB (2 + 1) = 3 := by decide
@@ -563,8 +555,6 @@ theorem k0g1_L23 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x)
       | exact hD03 (by linarith)
       | exact hD12 (by linarith)
       | exact hD13 (by linarith)
-      | linarith
-      | nlinarith
   · left
     show StrictUnimodal (fun i => ⟪x (k0g1f_rimB i), u⟫)
     rw [hfun, d0, d1, d2, d3, d4]
@@ -656,7 +646,7 @@ theorem k0g1f_choose36 {a1 b1 c1 p q mu A B C : ℝ} (hA : 0 < A) (hB : 0 < B) (
     (ha1 : 0 < a1) (hb1 : 0 < b1) (hc1 : 0 < c1) (hp : 0 < p) (hq : 0 < q) (hq1 : 1 < q)
     (hH : 0 < q * (a1 + c1 - 1) - b1 * p) (hKB : 0 < a1 * q - b1 * p)
     (hcase : 0 < A * p * (1 - a1) - B * b1 * q ∨
-      (A * p * (1 - a1) - B * b1 * q = 0 ∧ C * c1 < B * b1)) (hmu : 0 < mu) :
+      (A * p * (1 - a1) - B * b1 * q = 0 ∧ C * c1 < B * b1)) :
     ∃ e : ℝ, 0 < e ∧ mu * e < 1 ∧
     0 < c1 * q + (-a1 * q + b1 * p - b1 + c1 * p - c1 + q) * e ∧
     0 < c1 * p + (a1 * q - a1 - b1 * p - c1 * p + p) * e ∧
@@ -770,7 +760,7 @@ theorem k0g1f_choose36 {a1 b1 c1 p q mu A B C : ℝ} (hA : 0 < A) (hB : 0 < B) (
     fun h => n2 (by linarith), fun h => n3 (by linarith), fun h => n4 (by linarith),
     fun h => n5 (by linarith)⟩
 
-theorem k0g1f_choose23 {a1 b1 c1 p q mu A B C : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C)
+theorem k0g1f_choose23 {a1 b1 c1 p q mu A B C : ℝ} (hA : 0 < A) (hB : 0 < B)
     (ha1 : 0 < a1) (hb1 : 0 < b1) (hc1 : 0 < c1) (hp : 0 < p) (hq : 0 < q) (hq1 : 1 < q)
     (hmu1 : 1 ≤ mu) (hH : 0 < q * (a1 + c1 - 1) - b1 * p) (hKB : 0 < a1 * q - b1 * p)
     (hP : A * p * (1 - a1) - B * b1 * q < 0)
@@ -945,7 +935,7 @@ theorem k0G1_g1_res {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 
   · -- P01 < 0: the letter L23 at small e < 0
     obtain ⟨hT3a, hT3b, hT3c⟩ := hT3 hP mu ha2 hb2
     obtain ⟨e, he, g012, g013, g015, g124, g125, h1p, h32, huni, hD01, hD02, hD03, hD12, hD13⟩ :=
-      k0g1f_choose23 hAp hBp hCp ha1 hb1 hc1 hp hq hq1 hmu1 hH hKB hP hT3a hT3b hT3c
+      k0g1f_choose23 hAp hBp ha1 hb1 hc1 hp hq hq1 hmu1 hH hKB hP hT3a hT3b hT3c
     exact k0g1_L23 F h3 (A := vmA x) (B := vmB x) (C := vmC x) rfl rfl rfl hx1 hx5 h2 he g012 g013
       g015 g124 g125 hw (hT2 hP mu ha2 hb2) h1p h32 huni hD01 hD02 hD03 hD12 hD13
   · have hlt : vmC x * c1 < vmB x * b1 := by
@@ -954,13 +944,13 @@ theorem k0G1_g1_res {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 
       · exact h
     obtain ⟨e, he, hme, h051, h531, h610, h615, h614, h104, hm0, hm1, hm3, h35, huni, hD05, hD03,
       hD01, hD51, hD31⟩ :=
-      k0g1f_choose36 hAp hBp hCp ha1 hb1 hc1 hp hq hq1 hH hKB (Or.inr ⟨hP, hlt⟩) hmu
+      k0g1f_choose36 (mu := mu) hAp hBp hCp ha1 hb1 hc1 hp hq hq1 hH hKB (Or.inr ⟨hP, hlt⟩)
     exact k0g1_L36 F h3 (A := vmA x) (B := vmB x) (C := vmC x) rfl rfl rfl hx1 hx5 h2 he hme h051
       h531 h610 h615 h614 h104 hw (k0g1_hoff36 hAp hBp.le hCp hp hwall') hm0 hm1 hm3 h35 huni hD05
       hD03 hD01 hD51 hD31
   · obtain ⟨e, he, hme, h051, h531, h610, h615, h614, h104, hm0, hm1, hm3, h35, huni, hD05, hD03,
       hD01, hD51, hD31⟩ :=
-      k0g1f_choose36 hAp hBp hCp ha1 hb1 hc1 hp hq hq1 hH hKB (Or.inl hP) hmu
+      k0g1f_choose36 (mu := mu) hAp hBp hCp ha1 hb1 hc1 hp hq hq1 hH hKB (Or.inl hP)
     exact k0g1_L36 F h3 (A := vmA x) (B := vmB x) (C := vmC x) rfl rfl rfl hx1 hx5 h2 he hme h051
       h531 h610 h615 h614 h104 hw (k0g1_hoff36 hAp hBp.le hCp hp hwall') hm0 hm1 hm3 h35 huni hD05
       hD03 hD01 hD51 hD31

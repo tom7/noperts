@@ -168,9 +168,9 @@ lemma hForm_046125_3_5_iff (s : ℝ) (w : ℝ³) :
       exact h2
   · rintro ⟨h0, h4, h6⟩ ⟨j, hj3, hj4, hj5⟩
     fin_cases j
-    · simp only [hForm, real_inner_smul_left, ← Split.det3_eq_inner, hr4, hr3, hr5, hr0]; exact h0
-    · simp only [hForm, real_inner_smul_left, ← Split.det3_eq_inner, hr4, hr3, hr5, hr1]; exact h4
-    · simp only [hForm, real_inner_smul_left, ← Split.det3_eq_inner, hr4, hr3, hr5, hr2]; exact h6
+    · simp only [hForm, real_inner_smul_left, ← Split.det3_eq_inner, hr4, hr3, hr5]; exact h0
+    · simp only [hForm, real_inner_smul_left, ← Split.det3_eq_inner, hr4, hr3, hr5]; exact h4
+    · simp only [hForm, real_inner_smul_left, ← Split.det3_eq_inner, hr4, hr3, hr5]; exact h6
     · exact absurd rfl hj3
     · exact absurd rfl hj4
     · exact absurd rfl hj5
@@ -631,7 +631,7 @@ example :
       (try (exfalso; revert hv; decide)) <;>
       (norm_num [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three])
   have hdet : det24 x = 1 := by
-    simp [det24, vol3, det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    simp [det24, vol3, x]
   have ha3 : oblX0 x 3 = 1/4 := by
     rw [oblX0, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb3 : oblX2 x 3 = 5/2 := by
@@ -716,15 +716,15 @@ example :
       (try (exfalso; revert hv; decide)) <;>
       (norm_num [f, N, x, c, PiLp.inner_apply, Fin.sum_univ_three])
   have hdet : det24 x = 1 := by
-    simp [det24, vol3, det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    simp [det24, vol3, x]
   have ha3 : oblX0 x 3 = 1/4 := by
     rw [oblX0, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb3 : oblX2 x 3 = 5/2 := by
     rw [oblX2, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc3 : oblX6 x 3 = 1 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX6, vol3, hdet]; simp [x]
   have ha4 : oblX0 x 4 = 1 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX0, vol3, hdet]; simp [x]
   have hb4 : oblX2 x 4 = 1/2 := by
     rw [oblX2, vol3, hdet]; norm_num [det3, cross, x, PiLp.inner_apply, Fin.sum_univ_three]
   have hc4 : oblX6 x 4 = 1/2 := by
