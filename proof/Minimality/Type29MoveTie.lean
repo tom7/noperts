@@ -625,13 +625,14 @@ private lemma affine_nonpos_of_left {c0 c1 l0 : ℝ} (hl0 : 0 < l0)
   have heq : c0 - (l0 - eps) * c1 = d + eps * c1 := by dsimp only [d]; ring
   linarith only [h1, h2, h3, hd, heq]
 
-/-- **A182 §1 ((2), (3), (5))**: On the tie `c = s * (k + d), e = t * (k + d)` (`0 ≤ d`),
-    assuming `⟪D, Q⟫ < 0`, `⟪C, P⟫ ≤ 0`, `0 < ⟪X, P⟫`, `0 < ⟪Y, P⟫`, and `⟪Y, T⟫ ≤ 0`,
-    returns the projection constant `p0 ∈ [0, d / k]` and all sign facts `(5)` needed by
-    `tie_kge1_false`, `tie_klt1_eq10_false`, and `tie_klt1_false`. -/
+/-- **A182 §1 ((2), (3), (5)) + HT481e (`0 ≤ d` derived!)**: On the tie `c = s * (k + d), e = t * (k + d)`
+    (no `0 ≤ d` hypothesis required — only `0 < 1 + c - k`!), assuming `⟪D, Q⟫ < 0`, `⟪C, P⟫ ≤ 0`,
+    `0 < ⟪X, P⟫`, `0 < ⟪Y, P⟫`, and `⟪Y, T⟫ ≤ 0`, derives `0 ≤ d` AND returns `p0 ∈ [0, d / k]`
+    plus all sign facts `(5)` needed by `tie_kge1_false`, `tie_klt1_eq10_false`, and `tie_klt1_false`. -/
 theorem tie_proj_of_DQ_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
-    (hc_eq : c = s * (k + d)) (he_eq : e = t * (k + d)) (hd : 0 ≤ d)
+    (hc_eq : c = s * (k + d)) (he_eq : e = t * (k + d))
+    (hg : 0 < 1 + c - k)
     (ht1 : t < 1) (hs1 : 1 < s) (hh1 : h ≤ 1) (hha : h < a) (hhk : h < k)
     (hq : a * (1 - k) - c * (1 - h) ≤ 0)
     (hal : 0 < h * c + a * (1 - k))
@@ -643,6 +644,7 @@ theorem tie_proj_of_DQ_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB
     (hYT : ⟪x 5 - x 1, (h * (1 + c - k)) • (x 3 - x 4) -
       (a - h) • ((1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1))⟫ ≤ 0) :
     ∃ p0 : ℝ,
+      0 ≤ d ∧
       0 ≤ p0 ∧ k * p0 ≤ d ∧
       0 < ⟪x 6 - x 1, x 4 - x 1⟫ ∧
       0 < ⟪x 6 - x 1, x 5 - x 1⟫ ∧
@@ -675,7 +677,6 @@ theorem tie_proj_of_DQ_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB
   have hH : 0 < Hval := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)
   have hNpos : 0 < Nval := add_pos (mul_pos H.ht hK) (mul_pos (sub_pos.2 hs1) hH)
   have hS : 0 < S := by dsimp only [S]; linarith only [hs1, H.ht]
-  have hg : 0 < g := by dsimp only [g]; rw [hc_eq]; nlinarith [hs1, H.hk, hd]
   have hQ_eq : S • QQ x h k = Nval • C - Lval • B := by
     rw [hC_def, hB_def, hS_def, hN_def, hL_def, hK_def, hH_def]
     unfold QQ
@@ -850,37 +851,34 @@ theorem tie_proj_of_DQ_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB
   have hUC_proj : ⟪U, C⟫ = p0 * ⟪R, C⟫ := by
     rw [hC_eq, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
       real_inner_smul_right, real_inner_smul_right, hUX, hUY]; ring
-  have hRC_neg : ⟪R, C⟫ < 0 := by
-    have hRC_le : ⟪R, C⟫ ≤ 0 := by
-      by_contra hpos; push Not at hpos
-      have hAC_eq : ⟪A, C⟫ = k * ⟪U, C⟫ - d * ⟪R, C⟫ := by
-        rw [hA_tie, inner_sub_left, real_inner_smul_left, real_inner_smul_left]
-      have hUC0 : ⟪U, C⟫ = 0 := by
-        nlinarith only [hAC_nn, hAC_eq, H.hk, hOB.2.1, hd, hpos]
-      have hd0 : d = 0 := by
-        nlinarith only [hAC_nn, hAC_eq, H.hk, hUC0, hd, hpos]
-      have hDC_eq : ⟪D, C⟫ = (k - 1) * ⟪U, C⟫ - (1 + d) * ⟪R, C⟫ := by
-        rw [hD_tie, inner_sub_left, real_inner_smul_left, real_inner_smul_left]
-      rw [hUC0, hd0] at hDC_eq; linarith only [hDC_nn, hDC_eq, hpos]
-    rcases hRC_le.lt_or_eq with hlt | h0
-    · exact hlt
-    · exfalso
-      have hUC0 : ⟪U, C⟫ = 0 := by rw [hUC_proj, h0, mul_zero]
-      have hBC0 : ⟪B, C⟫ = 0 := by
-        have h1 : ⟪C, P⟫ = ⟪U, C⟫ - ⟪B, C⟫ := by
-          rw [hP_def, show x 3 - x 4 = U - B by rw [hU_def, hB_def]; module,
-            inner_sub_right, real_inner_comm C U, real_inner_comm C B]
-        linarith only [hCP, h1, hUC0, hOB.2.2]
-      have hSRC : S * ⟪R, C⟫ = -s * ⟪B, C⟫ - t * ⟪C, C⟫ := by
-        rw [← real_inner_smul_left, hSR_eq, inner_add_left, real_inner_smul_left, real_inner_smul_left]
-        ring
-      have hC_ne : C ≠ 0 := sub_ne_zero.2 (N.inj.ne (by decide))
-      rw [h0, hBC0] at hSRC
-      linarith only [hSRC, mul_pos H.ht (real_inner_self_pos.2 hC_ne)]
+  -- HT481e: derive ⟪R, B⟫ < 0, k * p0 ≤ d, and 0 ≤ d directly from W(l0) and midpoint l1 > l0!
+  have hRB_neg : ⟪R, B⟫ < 0 := by
+    have h1 : S * ⟪R, R⟫ = -s * ⟪R, B⟫ - t * ⟪R, C⟫ := by
+      rw [← real_inner_smul_right, hSR_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right]
+      ring
+    have h2 : ⟪R, C⟫ = l0 * ⟪R, B⟫ := by
+      have := hRW0; rw [hW_inner] at this; linarith only [this]
+    have h3 : det * (-⟪R, B⟫) = S * ⟪R, R⟫ := by rw [h1, h2, hdet_def]; ring
+    exact neg_of_mul_neg_right (by linarith only [h3, mul_pos hS hRR]) hdet.le
   have hkp0_le : k * p0 ≤ d := by
-    have hAC_eq : ⟪A, C⟫ = (k * p0 - d) * ⟪R, C⟫ := by
-      rw [hA_tie, inner_sub_left, real_inner_smul_left, real_inner_smul_left, hUC_proj]; ring
-    nlinarith only [hAC_nn, hAC_eq, hRC_neg]
+    set l1 : ℝ := (l0 + Lval / Nval) / 2 with hl1_def
+    have hl1_gt : l0 < l1 := by dsimp only [l1]; linarith only [hl0_lt]
+    have hl1_lt : l1 < Lval / Nval := by dsimp only [l1]; linarith only [hl0_lt]
+    have hl1_pos : 0 < l1 := lt_of_le_of_lt hl0_nn hl1_gt
+    have hl1_mul : l1 * Nval < Lval := (lt_div_iff₀ hNpos).1 hl1_lt
+    have hD1 : ⟪D, WW x l1⟫ < 0 := by rw [hD_sign]; exact mul_neg_of_neg_of_pos (by linarith) hDB_pos
+    have hA1 : ⟪A, WW x l1⟫ ≤ 0 := (hmov_all l1 hl1_pos hl1_mul).2 hD1 |>.2
+    have hR1 : 0 < ⟪R, WW x l1⟫ := by
+      have h0 : ⟪R, C⟫ = l0 * ⟪R, B⟫ := by
+        have := hRW0; rw [hW_inner] at this; linarith only [this]
+      rw [hW_inner, h0]
+      nlinarith only [hl1_gt, hRB_neg]
+    have hU1 : ⟪U, WW x l1⟫ = p0 * ⟪R, WW x l1⟫ := by
+      rw [hW_inner, hW_inner, hUC_proj, hUB_proj]; ring
+    have hA1_eq : ⟪A, WW x l1⟫ = (k * p0 - d) * ⟪R, WW x l1⟫ := by
+      rw [hA_tie, inner_sub_left, real_inner_smul_left, real_inner_smul_left, hU1]; ring
+    nlinarith only [hA1, hA1_eq, hR1]
+  have hd : 0 ≤ d := le_trans (mul_nonneg H.hk.le hp0_nn) hkp0_le
   -- Sign facts (5)
   have hRX_pos : 0 < ⟪R, X⟫ := by
     have hXP_eq : ⟪X, P⟫ = (1 + p0) * ⟪R, X⟫ - ⟪X, X⟫ := by
@@ -904,15 +902,28 @@ theorem tie_proj_of_DQ_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB
       nlinarith only [hYT, hal, hYP, hha]
     rw [hDY_eq] at hYD_neg
     exact pos_of_mul_pos_right (by linarith only [hYD_neg]) hlam.le
-  have hRB_neg : ⟪R, B⟫ < 0 := by
-    have : s * ⟪R, B⟫ = -(s - 1) * ⟪R, R⟫ - t * ⟪R, Yv⟫ := by
-      have h1 : s • B = -(s - 1) • R - t • Yv := by
-        rw [hB_def, hR_def, hYv_def, N.x1, N.x4, N.x5, N.x6]; simp only [nfP]
-        rw [← L.hs, ← L.ht]; module
-      rw [← real_inner_smul_right, h1, inner_sub_right, real_inner_smul_right, real_inner_smul_right]
-    exact neg_of_mul_neg_right (by nlinarith only [this, hs1, hRR, H.ht, hRY_pos]) H.hs.le
+  have hRC_neg : ⟪R, C⟫ < 0 := by
+    have hRC_le : ⟪R, C⟫ ≤ 0 := by
+      have h2 : ⟪R, C⟫ = l0 * ⟪R, B⟫ := by
+        have := hRW0; rw [hW_inner] at this; linarith only [this]
+      rw [h2]; exact mul_nonpos_of_nonneg_of_nonpos hl0_nn hRB_neg.le
+    rcases hRC_le.lt_or_eq with hlt | h0
+    · exact hlt
+    · exfalso
+      have hUC0 : ⟪U, C⟫ = 0 := by rw [hUC_proj, h0, mul_zero]
+      have hBC0 : ⟪B, C⟫ = 0 := by
+        have h1 : ⟪C, P⟫ = ⟪U, C⟫ - ⟪B, C⟫ := by
+          rw [hP_def, show x 3 - x 4 = U - B by rw [hU_def, hB_def]; module,
+            inner_sub_right, real_inner_comm C U, real_inner_comm C B]
+        linarith only [hCP, h1, hUC0, hOB.2.2]
+      have hSRC : S * ⟪R, C⟫ = -s * ⟪B, C⟫ - t * ⟪C, C⟫ := by
+        rw [← real_inner_smul_left, hSR_eq, inner_add_left, real_inner_smul_left, real_inner_smul_left]
+        ring
+      have hC_ne : C ≠ 0 := sub_ne_zero.2 (N.inj.ne (by decide))
+      rw [h0, hBC0] at hSRC
+      linarith only [hSRC, mul_pos H.ht (real_inner_self_pos.2 hC_ne)]
   have hδ : 0 ≤ d - k * p0 := by linarith only [hkp0_le]
-  refine ⟨p0, hp0_nn, hkp0_le, hRX_pos, hRY_pos, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨p0, hd, hp0_nn, hkp0_le, hRX_pos, hRY_pos, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [real_inner_comm, hD_tie, inner_sub_left, real_inner_smul_left, real_inner_smul_left, hUX]
     dsimp only [lam] at hlam ⊢; nlinarith only [hlam, hRX_pos]
   · rw [hDY_eq]; exact neg_neg_of_pos (mul_pos hlam hRY_pos)
@@ -934,7 +945,8 @@ theorem tie_proj_of_DQ_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB
     yields `False`. Wire directly after `MoveRegion.belowM` (with `hne` removed). -/
 theorem tie_endgame_union_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
-    (hc_eq : c = s * (k + d)) (he_eq : e = t * (k + d)) (hd : 0 ≤ d)
+    (hc_eq : c = s * (k + d)) (he_eq : e = t * (k + d))
+    (hg : 0 < 1 + c - k)
     (ht1 : t < 1) (hs1 : 1 < s) (hh1 : h ≤ 1) (hha : h < a) (hhk : h < k)
     (hHM : k * b + h * e < a * e + b * c)
     (hq : a * (1 - k) - c * (1 - h) ≤ 0)
@@ -969,8 +981,8 @@ theorem tie_endgame_union_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB
   obtain ⟨hCP, hXP_ge, hYP, hAP⟩ := exchange_of_tie N hN hOB L H hhk hs1 hha hHM hord hQP
   have hXP : 0 < ⟪x 4 - x 1, x 3 - x 4⟫ :=
     pos_of_mul_pos_right (lt_of_lt_of_le (mul_pos (sub_pos.2 ht1) hYP) hXP_ge) H.hs.le
-  obtain ⟨_, _, _, _, _, hDX, hDY, hDB, hDC, hAX, hAY⟩ :=
-    tie_proj_of_DQ_neg N hN hOB L H hc_eq he_eq hd ht1 hs1 hh1 hha hhk hq hal hL hDQ hCP hXP hYP hYT
+  obtain ⟨_, hd, _, _, _, _, hDX, hDY, hDB, hDC, hAX, hAY⟩ :=
+    tie_proj_of_DQ_neg N hN hOB L H hc_eq he_eq hg ht1 hs1 hh1 hha hhk hq hal hL hDQ hCP hXP hYP hYT
   have hBP : ⟪x 4 - x 6, x 3 - x 4⟫ < 0 := by
     have hB_ne : x 4 - x 6 ≠ 0 := sub_ne_zero.2 (N.inj.ne (by decide))
     have : ⟪x 4 - x 6, x 3 - x 4⟫ = ⟪x 3 - x 6, x 4 - x 6⟫ - ⟪x 4 - x 6, x 4 - x 6⟫ := by
@@ -1011,8 +1023,7 @@ theorem tie_endgame_union_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB
       linarith only [ha1, ha2, ha3]
     · exact h20_np
   rcases hunion with ⟨hk1, hL_le⟩ | ⟨hk1, hm1, heq10⟩ | ⟨hk1, hm1, hZ3, hneg⟩
-  · have hg : 0 < 1 + c - k := by rw [hc_eq]; nlinarith [hs1, H.hk, hd]
-    have hF_eq : -((1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1)) =
+  · have hF_eq : -((1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1)) =
         (x 2 - x 3) - (k - 1) • (x 3 - x 4) := by
       rw [N.x1, N.x2, N.x3, N.x4, N.x5]; simp only [nfP]
       rw [show N.a2 = -c by linarith [L.hc], show N.b2 = -e by linarith [L.he], ← L.hk]; module
@@ -1051,10 +1062,9 @@ section region
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 /-- **Move on the tie `t c = s e`** (Astra A182): the fields of `RegionMove` without its guard `t c ≠ s e`, on the tie, with
-`k s ≤ c` (`d ≥ 0` in `c = s (k + d)`) and `h ≤ K`. -/
+and `h ≤ K` (`d ≥ 0` in `c = s (k + d)` comes out of the argument, HT481e). -/
 structure RegionMoveTie (a b h c e k s t : ℝ) : Prop extends MoveRegion.RegionMove0 a b h c e k s t where
   htie : t * c = s * e
-  hks : k * s ≤ c
   hKh : h ≤ k * a - h * c
 
 /-- **No Nopert in `RegionMoveTie`**: `MoveRegion.belowM` gives `DQ < 0`; then `tie_endgame_union_false`. -/
@@ -1070,9 +1080,7 @@ theorem moveTie_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) 
     have := R.htie
     field_simp
     linarith
-  have hd : 0 ≤ c / s - k := by
-    rw [sub_nonneg, le_div_iff₀ hs0]; linarith [R.hks]
-  refine tie_endgame_union_false N hN hOB L H hc_eq he_eq hd G.ht1 G.hs R.h1 G.hah G.hhk G.hHM R.hq (by linarith [G.hal]) R.hKh
+  refine tie_endgame_union_false N hN hOB L H hc_eq he_eq G.hg G.ht1 G.hs R.h1 G.hah G.hhk G.hHM R.hq (by linarith [G.hal]) R.hKh
     G.hal R.hL R.hor hQP (by
       have e : (h * (1 + c - k)) • (x 3 - x 4) - (a - h) • ((1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1)) = TT x a h c e k := by
         simp only [TT]; module
