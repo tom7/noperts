@@ -95,87 +95,76 @@ theorem cell_y1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1
   intro i v hv h1 h2
   rcases Finset.mem_image.mp hv with ⟨w', _, rfl⟩
   rcases zq4 i with rfl | rfl | rfl | rfl <;> rcases fc7 w' with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-    first | exact absurd rfl h1 | exact absurd rfl h2 | skip
+    try (first | exact absurd rfl h1 | exact absurd rfl h2)
   · show RowOK (Y 0) (Y 5) (Y 1) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 5 - Y 0, Y 1 - Y 0, Y 4 - Y 0]).det = 1 * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos one_pos H.a1
   · show RowOK (Y 0) (Y 5) (Y 2) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, Y 4 - Y 0]).det = 1 * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos one_pos H.a2
   · show RowOK (Y 0) (Y 5) (Y 3) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     right; right
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 5 - Y 0, Y 3 - Y 0, (Y 0 - Y 1)]).det = s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.hs H.a1
   · show RowOK (Y 0) (Y 5) (Y 4) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     right; right
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, (Y 0 - Y 1)]).det = 1 * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos one_pos H.a1
   · show RowOK (Y 0) (Y 5) (Y 6) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 5 - Y 0, Y 6 - Y 0, Y 4 - Y 0]).det = 1 * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos one_pos H.a6
   · show RowOK (Y 5) (Y 3) (Y 0) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     right; right
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 3 - Y 5, Y 0 - Y 5, (Y 0 - Y 1)]).det = s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.hs H.a1
   · show RowOK (Y 5) (Y 3) (Y 1) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, Y 4 - Y 0]).det = (t - 1) * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos (sub_pos.mpr ht1) H.a1
   · show RowOK (Y 5) (Y 3) (Y 2) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 3 - Y 5, Y 2 - Y 5, Y 4 - Y 0]).det = (t - 1) * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos (sub_pos.mpr ht1) H.a2
   · show RowOK (Y 5) (Y 3) (Y 4) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     right; right
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 3 - Y 5, Y 4 - Y 5, (Y 0 - Y 1)]).det = (s + t - 1) * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.hst H.a1
   · show RowOK (Y 5) (Y 3) (Y 6) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, Y 4 - Y 0]).det = (t - 1) * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos (sub_pos.mpr ht1) H.a6
   · show RowOK (Y 3) (Y 6) (Y 0) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 6 - Y 3, Y 0 - Y 3, Y 4 - Y 0]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.ht H.a6
   · show RowOK (Y 3) (Y 6) (Y 1) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
@@ -189,51 +178,44 @@ theorem cell_y1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1
     unfold RowOK
     left
     have e : (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, Y 4 - Y 0]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.ht H.a6
   · show RowOK (Y 3) (Y 6) (Y 5) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 6 - Y 3, Y 5 - Y 3, Y 4 - Y 0]).det = (t - 1) * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos (sub_pos.mpr ht1) H.a6
   · show RowOK (Y 6) (Y 0) (Y 1) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 0 - Y 6, Y 1 - Y 6, Y 4 - Y 0]).det = -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact neg_pos.mpr H.b1
   · show RowOK (Y 6) (Y 0) (Y 2) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 0 - Y 6, Y 2 - Y 6, Y 4 - Y 0]).det = -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 2 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact neg_pos.mpr H.b2
   · show RowOK (Y 6) (Y 0) (Y 3) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 0 - Y 6, Y 3 - Y 6, Y 4 - Y 0]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.ht H.a6
   · show RowOK (Y 6) (Y 0) (Y 4) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     right; left
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 0 - Y 6, Y 4 - Y 6, Y 5 - Y 0]).det = -(Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; linarith [H.a6]
   · show RowOK (Y 6) (Y 0) (Y 5) (Y 4 - Y 0) (Y 5 - Y 0) (Y 0 - Y 1)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 0 - Y 6, Y 5 - Y 6, Y 4 - Y 0]).det = 1 * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos one_pos H.a6
 
 theorem cell_y2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1 : 1 < t)
@@ -246,90 +228,79 @@ theorem cell_y2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1
   intro i v hv h1 h2
   rcases Finset.mem_image.mp hv with ⟨w', _, rfl⟩
   rcases zq4 i with rfl | rfl | rfl | rfl <;> rcases fc7 w' with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-    first | exact absurd rfl h1 | exact absurd rfl h2 | skip
+    try (first | exact absurd rfl h1 | exact absurd rfl h2)
   · show RowOK (Y 0) (Y 4) (Y 1) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     right; left
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 4 - Y 0, Y 1 - Y 0, Y 5 - Y 0]).det = -(Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; linarith [H.a1]
   · show RowOK (Y 0) (Y 4) (Y 2) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     right; left
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 4 - Y 0, Y 2 - Y 0, Y 5 - Y 0]).det = -(Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; linarith [H.a2]
   · show RowOK (Y 0) (Y 4) (Y 3) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     right; right
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 4 - Y 0, Y 3 - Y 0, (Y 1 - Y 0)]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.ht H.a1
   · show RowOK (Y 0) (Y 4) (Y 5) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     right; right
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, (Y 1 - Y 0)]).det = 1 * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos one_pos H.a1
   · show RowOK (Y 0) (Y 4) (Y 6) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     right; left
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 5 - Y 0]).det = -(Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; linarith [H.a6]
   · show RowOK (Y 4) (Y 3) (Y 0) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     right; right
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 3 - Y 4, Y 0 - Y 4, (Y 1 - Y 0)]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.ht H.a1
   · show RowOK (Y 4) (Y 3) (Y 1) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 3 - Y 4, Y 1 - Y 4, Y 4 - Y 0]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.ht H.a1
   · show RowOK (Y 4) (Y 3) (Y 2) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 3 - Y 4, Y 2 - Y 4, Y 4 - Y 0]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.ht H.a2
   · show RowOK (Y 4) (Y 3) (Y 5) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     right; right
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 3 - Y 4, Y 5 - Y 4, (Y 1 - Y 0)]).det = (s + t - 1) * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.hst H.a1
   · show RowOK (Y 4) (Y 3) (Y 6) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 3 - Y 4, Y 6 - Y 4, Y 4 - Y 0]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.ht H.a6
   · show RowOK (Y 3) (Y 6) (Y 0) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 6 - Y 3, Y 0 - Y 3, Y 4 - Y 0]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.ht H.a6
   · show RowOK (Y 3) (Y 6) (Y 1) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
@@ -343,51 +314,44 @@ theorem cell_y2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1
     unfold RowOK
     left
     have e : (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, Y 4 - Y 0]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.ht H.a6
   · show RowOK (Y 3) (Y 6) (Y 5) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 6 - Y 3, Y 5 - Y 3, Y 4 - Y 0]).det = (t - 1) * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos (sub_pos.mpr ht1) H.a6
   · show RowOK (Y 6) (Y 0) (Y 1) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 0 - Y 6, Y 1 - Y 6, Y 4 - Y 0]).det = -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 1 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact neg_pos.mpr H.b1
   · show RowOK (Y 6) (Y 0) (Y 2) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 0 - Y 6, Y 2 - Y 6, Y 4 - Y 0]).det = -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 2 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact neg_pos.mpr H.b2
   · show RowOK (Y 6) (Y 0) (Y 3) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 0 - Y 6, Y 3 - Y 6, Y 4 - Y 0]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos H.ht H.a6
   · show RowOK (Y 6) (Y 0) (Y 4) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     right; left
-    refine ⟨by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
+    refine ⟨by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring, ?_⟩
     have e : (Matrix.of ![Y 0 - Y 6, Y 4 - Y 6, Y 5 - Y 0]).det = -(Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; linarith [H.a6]
   · show RowOK (Y 6) (Y 0) (Y 5) (Y 4 - Y 0) (Y 5 - Y 0) (Y 1 - Y 0)
     unfold RowOK
     left
     have e : (Matrix.of ![Y 0 - Y 6, Y 5 - Y 6, Y 4 - Y 0]).det = 1 * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact mul_pos one_pos H.a6
 
 theorem conv_y1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
@@ -398,21 +362,19 @@ theorem conv_y1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
   · show 0 ≤ omega (Y 0 - Y 6) (Y 5 - Y 0) (Y 3 - Y 0)
     unfold omega
     have e : (Matrix.of ![Y 5 - Y 0, Y 3 - Y 0, Y 0 - Y 6]).det = s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact (mul_pos H.hs H.a6).le
   · show 0 ≤ omega (Y 0 - Y 6) (Y 3 - Y 5) (Y 6 - Y 5)
     unfold omega
     have e : (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, Y 0 - Y 6]).det = s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact (mul_pos H.hs H.a6).le
   · show 0 ≤ omega (Y 0 - Y 6) (Y 6 - Y 3) (Y 0 - Y 3)
     unfold omega
-    exact le_of_eq (by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring)
+    exact le_of_eq (by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring)
   · show 0 ≤ omega (Y 0 - Y 6) (Y 0 - Y 6) (Y 5 - Y 6)
     unfold omega
-    exact le_of_eq (by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring)
+    exact le_of_eq (by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring)
 
 theorem conv_y2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     ∀ i : ZMod 4, 0 ≤ omega (-(Y 0 - Y 6)) (y2 Y (i + 1) - y2 Y i) (y2 Y (i + 2) - y2 Y i) := by
@@ -422,21 +384,19 @@ theorem conv_y2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
   · show 0 ≤ omega (-(Y 0 - Y 6)) (Y 4 - Y 0) (Y 3 - Y 0)
     unfold omega
     have e : (Matrix.of ![Y 4 - Y 0, Y 3 - Y 0, -(Y 0 - Y 6)]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact (mul_pos H.ht H.a6).le
   · show 0 ≤ omega (-(Y 0 - Y 6)) (Y 3 - Y 4) (Y 6 - Y 4)
     unfold omega
     have e : (Matrix.of ![Y 3 - Y 4, Y 6 - Y 4, -(Y 0 - Y 6)]).det = t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
-      try rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
+      simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring
     rw [e]; exact (mul_pos H.ht H.a6).le
   · show 0 ≤ omega (-(Y 0 - Y 6)) (Y 6 - Y 3) (Y 0 - Y 3)
     unfold omega
-    exact le_of_eq (by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring)
+    exact le_of_eq (by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring)
   · show 0 ≤ omega (-(Y 0 - Y 6)) (Y 0 - Y 6) (Y 4 - Y 6)
     unfold omega
-    exact le_of_eq (by (try rw [h3]); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring)
+    exact le_of_eq (by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring)
 
 theorem eo_core_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1 : 1 < t)
     (hTI : 0 < (Matrix.of ![Y 6 - Y 3, Y 2 - Y 3, Y 4 - Y 0]).det)
@@ -478,7 +438,7 @@ theorem t_gt_one_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul,
       H.hY0, H.hY1, H.hY2, H.hY6]
-    first | ring | (simp; ring)
+    ring
   by_contra hle
   push Not at hle
   nlinarith [mul_nonneg (sub_nonneg.mpr hle) H.d0.le, mul_pos H.ht hC1,

@@ -71,7 +71,7 @@ theorem j0asm_II (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hbe : 0 < vmBe x := j0la_beta_pos F hc hR hd
   have hal : s + t - 1 < t * vmAl x := j0asm_tal ht0 hst hD htb1
   by_cases hB3 : 1 < vmBe x ∧ 1 ≤ oblX2 x 3
-  · exact Or.inl (a133_D23m F hRA hd hs ht0 hst hs1 ht1 hB3.1 hal hB3.2)
+  · exact Or.inl (a133_D23m F hRA hd ht0 hs1 ht1 hB3.1 hal hB3.2)
   have hpk : vmBe x ≤ 1 ∨ oblX2 x 3 < 1 := by
     rcases not_and_or.1 hB3 with h | h
     · exact Or.inl (not_lt.1 h)

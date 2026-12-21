@@ -363,7 +363,7 @@ private theorem lexAny_len4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       · exact Or.inr (Or.inr (Or.inl rfl))
       · exact Or.inr (Or.inr (Or.inr rfl))
     rcases hB with rfl | rfl | rfl | rfl <;>
-      (try simp only [Nat.cast_one, Nat.cast_ofNat, zero_add, add_zero,
+      (simp only [Nat.cast_one, Nat.cast_ofNat, zero_add,
         show (1 : ZMod 4) + 1 = 2 from rfl, show (1 : ZMod 4) + 2 = 3 from rfl,
         show (1 : ZMod 4) + 3 = 0 from rfl, show (2 : ZMod 4) + 1 = 3 from rfl,
         show (2 : ZMod 4) + 2 = 0 from rfl, show (2 : ZMod 4) + 3 = 1 from rfl,
@@ -397,7 +397,7 @@ private theorem lexAny_len4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       · exact Or.inr (Or.inr (Or.inl rfl))
       · exact Or.inr (Or.inr (Or.inr rfl))
     rcases hB with rfl | rfl | rfl | rfl <;>
-      (try simp only [Nat.cast_one, Nat.cast_ofNat, zero_add, add_zero,
+      (simp only [Nat.cast_one, Nat.cast_ofNat, zero_add,
         show (1 : ZMod 4) + 1 = 2 from rfl, show (1 : ZMod 4) + 2 = 3 from rfl,
         show (1 : ZMod 4) + 3 = 0 from rfl, show (2 : ZMod 4) + 1 = 3 from rfl,
         show (2 : ZMod 4) + 2 = 0 from rfl, show (2 : ZMod 4) + 3 = 1 from rfl,
@@ -506,7 +506,7 @@ private theorem lexAny_len5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       · exact Or.inr (Or.inr (Or.inr (Or.inr rfl)))
     rcases hB with rfl | rfl | rfl | rfl | rfl <;>
       rcases htri with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
-      (try simp only [Nat.cast_one, Nat.cast_ofNat, zero_add, add_zero,
+      (simp only [Nat.cast_one, Nat.cast_ofNat, zero_add,
         show (1 : ZMod 5) + 1 = 2 from rfl, show (1 : ZMod 5) + 2 = 3 from rfl,
         show (1 : ZMod 5) + 3 = 4 from rfl, show (1 : ZMod 5) + 4 = 0 from rfl,
         show (2 : ZMod 5) + 1 = 3 from rfl, show (2 : ZMod 5) + 2 = 4 from rfl,
@@ -577,7 +577,7 @@ private theorem lexAny_len5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       · exact Or.inr (Or.inr (Or.inr (Or.inr rfl)))
     rcases hB with rfl | rfl | rfl | rfl | rfl <;>
       rcases htri with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
-      (try simp only [Nat.cast_one, Nat.cast_ofNat, zero_add, add_zero,
+      (simp only [Nat.cast_one, Nat.cast_ofNat, zero_add,
         show (1 : ZMod 5) + 1 = 2 from rfl, show (1 : ZMod 5) + 2 = 3 from rfl,
         show (1 : ZMod 5) + 3 = 4 from rfl, show (1 : ZMod 5) + 4 = 0 from rfl,
         show (2 : ZMod 5) + 1 = 3 from rfl, show (2 : ZMod 5) + 2 = 4 from rfl,
@@ -793,10 +793,10 @@ public theorem v012PatternBridgeCore
         · rcases lt_trichotomy ⟪F.N 8, V012 x⟫ 0 with f8n | f8z | f8p
           · exact absurd (m0_contra F hFC h2V f3n f6n h0V) id -- m0
           · exact absurd f8z hn8
-          · exact absurd (not_facetCell_of_v012 F hFC 8 (V012 x) f8p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb, Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact f3n | exact f4n | exact f7n)) id -- m16
+          · exact absurd (not_facetCell_of_v012 F hFC 8 (V012 x) f8p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb] at hq <;> first | contradiction | exact f3n | exact f4n | exact f7n)) id -- m16
         · exact absurd f7z hn7
         · rcases lt_trichotomy ⟪F.N 8, V012 x⟫ 0 with f8n | f8z | f8p
-          · exact absurd (not_facetCell_of_v012 F hFC 7 (V012 x) f7p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb, Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h5V | exact f6n | exact f8n)) id -- m8
+          · exact absurd (not_facetCell_of_v012 F hFC 7 (V012 x) f7p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb] at hq <;> first | contradiction | exact h5V | exact f6n | exact f8n)) id -- m8
           · exact absurd f8z hn8
           · exact absurd ⟨f3n, f4n, f6n, f7p, f8p⟩ (fun h => (hUnr x F hO).2.2.1 h) -- m24
       · exact absurd f6z hn6
@@ -806,12 +806,12 @@ public theorem v012PatternBridgeCore
             exfalso; apply hL
             exact lexAny_len4 F hH hMpos inj_c0235' cyc_m4' rfl rfl
               (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f6p)
-              (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f3n | exact f4n | exact f7n | exact f8n) h0V
+              (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f3n | exact f4n | exact f7n | exact f8n) h0V
               (hne 3 5 (by decide) (by decide) (by decide))
               (by rw [← h2eq]; exact hne 3 2 (by decide) (by decide) (by decide))
               (by rw [← h2eq]; exact hne 5 2 (by decide) (by decide) (by decide))
           · exact absurd f8z hn8
-          · exact absurd (not_facetCell_of_v012 F hFC 8 (V012 x) f8p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb, Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact f3n | exact f4n | exact f7n)) id -- m20
+          · exact absurd (not_facetCell_of_v012 F hFC 8 (V012 x) f8p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb] at hq <;> first | contradiction | exact f3n | exact f4n | exact f7n)) id -- m20
         · exact absurd f7z hn7
         · rcases lt_trichotomy ⟪F.N 8, V012 x⟫ 0 with f8n | f8z | f8p
           · -- m12: c02635
@@ -820,7 +820,7 @@ public theorem v012PatternBridgeCore
             · exfalso; apply hL
               exact lexAny_len5 F hH hMpos inj_c02635' cyc_m12' rfl rfl
                 (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f6p | exact f7p)
-                (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f3n | exact f4n | exact f8n) h0V
+                (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f3n | exact f4n | exact f8n) h0V
                 (fun i j hi hj hij => hne _ _ (by fin_cases i <;> first | contradiction | decide) (by fin_cases j <;> first | contradiction | decide) (by intro e; exact hij (inj_c02635' e)))
                 hA
           · exact absurd f8z hn8
@@ -838,7 +838,7 @@ public theorem v012PatternBridgeCore
                     · exfalso; apply hL
                       exact hLen6 F inj_c026435' cyc_m28' rfl rfl
                         (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f6p | exact f7p | exact f8p)
-                        (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f3n | exact f4n) h0V
+                        (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f3n | exact f4n) h0V
                         (fun i j hi hj hij => hne _ _ (by fin_cases i <;> first | contradiction | decide) (by fin_cases j <;> first | contradiction | decide) (by intro e; exact hij (inj_c026435' e)))
                         (fun h => h4 (by change AltQuad (h012 x 2) (h012 x 6) (h012 x 4) (h012 x 3) at h; exact altQuad_rot (altQuad_rot (altQuad_rot (altQuad_rev h)))))
                         (fun h => h3 (by change AltQuad (h012 x 2) (h012 x 6) (h012 x 4) (h012 x 5) at h; exact altQuad_rot (altQuad_rot (altQuad_rot (altQuad_rev h)))))
@@ -850,23 +850,23 @@ public theorem v012PatternBridgeCore
       rcases lt_trichotomy ⟪F.N 6, V012 x⟫ 0 with f6n | f6z | f6p
       · rcases lt_trichotomy ⟪F.N 7, V012 x⟫ 0 with f7n | f7z | f7p
         · rcases lt_trichotomy ⟪F.N 8, V012 x⟫ 0 with f8n | f8z | f8p
-          · exact absurd (not_facetCell_of_v012 F hFC 4 (V012 x) f4p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb, Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact f3n | exact f8n)) id -- m2
+          · exact absurd (not_facetCell_of_v012 F hFC 4 (V012 x) f4p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb] at hq <;> first | contradiction | exact h1V | exact f3n | exact f8n)) id -- m2
           · exact absurd f8z hn8
           · exact absurd ⟨f3n, f4p, f6n, f7n, f8p⟩ (fun h => (hUnr x F hO).1 h) -- m18
         · exact absurd f7z hn7
         · rcases lt_trichotomy ⟪F.N 8, V012 x⟫ 0 with f8n | f8z | f8p
-          · exact absurd (not_facetCell_of_v012 F hFC 4 (V012 x) f4p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb, Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact f3n | exact f8n)) id -- m10
+          · exact absurd (not_facetCell_of_v012 F hFC 4 (V012 x) f4p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb] at hq <;> first | contradiction | exact h1V | exact f3n | exact f8n)) id -- m10
           · exact absurd f8z hn8
           · exact absurd ⟨f3n, f4p, f6n, f7p, f8p⟩ (fun h => (hUnr x F hO).2.2.2.1 h) -- m26
       · exact absurd f6z hn6
       · rcases lt_trichotomy ⟪F.N 7, V012 x⟫ 0 with f7n | f7z | f7p
         · rcases lt_trichotomy ⟪F.N 8, V012 x⟫ 0 with f8n | f8z | f8p
-          · exact absurd (not_facetCell_of_v012 F hFC 4 (V012 x) f4p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb, Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact f3n | exact f8n)) id -- m6
+          · exact absurd (not_facetCell_of_v012 F hFC 4 (V012 x) f4p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb] at hq <;> first | contradiction | exact h1V | exact f3n | exact f8n)) id -- m6
           · exact absurd f8z hn8
           · exact absurd ⟨f3n, f4p, f6p, f7n, f8p⟩ (fun h => (hUnr x F hO).2.1 h) -- m22
         · exact absurd f7z hn7
         · rcases lt_trichotomy ⟪F.N 8, V012 x⟫ 0 with f8n | f8z | f8p
-          · exact absurd (not_facetCell_of_v012 F hFC 4 (V012 x) f4p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb, Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact f3n | exact f8n)) id -- m14
+          · exact absurd (not_facetCell_of_v012 F hFC 4 (V012 x) f4p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb] at hq <;> first | contradiction | exact h1V | exact f3n | exact f8n)) id -- m14
           · exact absurd f8z hn8
           · exact absurd ⟨f3n, f4p, f6p, f7p, f8p⟩ (fun h => (hUnr x F hO).2.2.2.2.2 h) -- m30
   · exact absurd f3z hn3
@@ -879,7 +879,7 @@ public theorem v012PatternBridgeCore
             exfalso; apply hL
             exact lexAny_len5 F hH hMpos inj_c02534' cyc_m1' rfl rfl
               (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f3p)
-              (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f4n | exact f6n | exact f7n | exact f8n) h0V
+              (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f4n | exact f6n | exact f7n | exact f8n) h0V
               (fun i j hi hj hij => hne _ _ (by fin_cases i <;> first | contradiction | decide) (by fin_cases j <;> first | contradiction | decide) (by intro e; exact hij (inj_c02534' e)))
               (altQuad_2534_contra h2eq hs ht hst hL_eq)
           · exact absurd f8z hn8
@@ -893,19 +893,19 @@ public theorem v012PatternBridgeCore
                 · exfalso; apply hL
                   exact hLen6 F inj_c025364' cyc_m17' rfl rfl
                     (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f3p | exact f8p)
-                    (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f4n | exact f6n | exact f7n) h0V
+                    (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f4n | exact f6n | exact f7n) h0V
                     (fun i j hi hj hij => hne _ _ (by fin_cases i <;> first | contradiction | decide) (by fin_cases j <;> first | contradiction | decide) (by intro e; exact hij (inj_c025364' e)))
                     h2 (altQuad_2534_contra h2eq hs ht hst hL_eq)
                     (fun h => h3 (altQuad_2564_imp_2364 h2eq h6le hs ht hst hL_eq h)) h3 h1
         · exact absurd f7z hn7
         · rcases lt_trichotomy ⟪F.N 8, V012 x⟫ 0 with f8n | f8z | f8p
-          · exact absurd (not_facetCell_of_v012 F hFC 7 (V012 x) f7p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb, Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h5V | exact f6n | exact f8n)) id -- m9
+          · exact absurd (not_facetCell_of_v012 F hFC 7 (V012 x) f7p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb] at hq <;> first | contradiction | exact h5V | exact f6n | exact f8n)) id -- m9
           · exact absurd f8z hn8
           · -- m25: c0264
             exfalso; apply hL
             exact lexAny_len4 F hH hMpos inj_c0264' cyc_m25' rfl rfl
               (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f3p | exact f7p | exact f8p)
-              (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f4n | exact f6n) h0V
+              (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f4n | exact f6n) h0V
               (hne 6 4 (by decide) (by decide) (by decide))
               (by rw [← h2eq]; exact hne 6 2 (by decide) (by decide) (by decide))
               (by rw [← h2eq]; exact hne 4 2 (by decide) (by decide) (by decide))
@@ -916,7 +916,7 @@ public theorem v012PatternBridgeCore
             exfalso; apply hL
             exact lexAny_len4 F hH hMpos inj_c0234' cyc_m5' rfl rfl
               (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f3p | exact f6p)
-              (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f4n | exact f7n | exact f8n) h0V
+              (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f4n | exact f7n | exact f8n) h0V
               (hne 3 4 (by decide) (by decide) (by decide))
               (by rw [← h2eq]; exact hne 3 2 (by decide) (by decide) (by decide))
               (by rw [← h2eq]; exact hne 4 2 (by decide) (by decide) (by decide))
@@ -927,7 +927,7 @@ public theorem v012PatternBridgeCore
             · exfalso; apply hL
               exact lexAny_len5 F hH hMpos inj_c02364' cyc_m21' rfl rfl
                 (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f3p | exact f6p | exact f8p)
-                (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f4n | exact f7n) h0V
+                (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f4n | exact f7n) h0V
                 (fun i j hi hj hij => hne _ _ (by fin_cases i <;> first | contradiction | decide) (by fin_cases j <;> first | contradiction | decide) (by intro e; exact hij (inj_c02364' e)))
                 hA
         · exact absurd f7z hn7
@@ -938,7 +938,7 @@ public theorem v012PatternBridgeCore
             · exfalso; apply hL
               exact lexAny_len5 F hH hMpos inj_c02634' cyc_m13' rfl rfl
                 (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f3p | exact f6p | exact f7p)
-                (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f4n | exact f8n) h0V
+                (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f4n | exact f8n) h0V
                 (fun i j hi hj hij => hne _ _ (by fin_cases i <;> first | contradiction | decide) (by fin_cases j <;> first | contradiction | decide) (by intro e; exact hij (inj_c02634' e)))
                 hA
           · exact absurd f8z hn8
@@ -962,7 +962,7 @@ public theorem v012PatternBridgeCore
                     · exfalso; apply hL
                       exact hLen6 F inj_c025346' cyc_m3' rfl rfl
                         (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f3p | exact f4p)
-                        (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f6n | exact f7n | exact f8n) h0V
+                        (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f6n | exact f7n | exact f8n) h0V
                         (fun i j hi hj hij => hne _ _ (by fin_cases i <;> first | contradiction | decide) (by fin_cases j <;> first | contradiction | decide) (by intro e; exact hij (inj_c025346' e)))
                         h1 h2 h3 h4 h5
           · exact absurd f8z hn8
@@ -972,15 +972,15 @@ public theorem v012PatternBridgeCore
             · exfalso; apply hL
               exact lexAny_len5 F hH hMpos inj_c02536' cyc_m19' rfl rfl
                 (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f3p | exact f4p | exact f8p)
-                (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f6n | exact f7n) h0V
+                (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f6n | exact f7n) h0V
                 (fun i j hi hj hij => hne _ _ (by fin_cases i <;> first | contradiction | decide) (by fin_cases j <;> first | contradiction | decide) (by intro e; exact hij (inj_c02536' e)))
                 hA
         · exact absurd f7z hn7
         · rcases lt_trichotomy ⟪F.N 8, V012 x⟫ 0 with f8n | f8z | f8p
-          · exact absurd (not_facetCell_of_v012 F hFC 7 (V012 x) f7p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb, Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h5V | exact f6n | exact f8n)) id -- m11
+          · exact absurd (not_facetCell_of_v012 F hFC 7 (V012 x) f7p (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb] at hq <;> first | contradiction | exact h5V | exact f6n | exact f8n)) id -- m11
           · exact absurd f8z hn8
           · exact absurd (not_facetCell_of_v012 F hFC 6 (-V012 x) (by rw [inner_neg_right]; exact neg_pos.mpr f6n)
-              (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb, Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | (rw [inner_neg_right]; exact neg_lt_zero.mpr (by first | exact h2V | exact f3p | exact f7p)))) id -- m27
+              (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb] at hq <;> first | contradiction | (rw [inner_neg_right]; exact neg_lt_zero.mpr (by first | exact h2V | exact f3p | exact f7p)))) id -- m27
       · exact absurd f6z hn6
       · rcases lt_trichotomy ⟪F.N 7, V012 x⟫ 0 with f7n | f7z | f7p
         · rcases lt_trichotomy ⟪F.N 8, V012 x⟫ 0 with f8n | f8z | f8p
@@ -990,7 +990,7 @@ public theorem v012PatternBridgeCore
             · exfalso; apply hL
               exact lexAny_len5 F hH hMpos inj_c02346' cyc_m7' rfl rfl
                 (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f3p | exact f4p | exact f6p)
-                (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f7n | exact f8n) h0V
+                (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f7n | exact f8n) h0V
                 (fun i j hi hj hij => hne _ _ (by fin_cases i <;> first | contradiction | decide) (by fin_cases j <;> first | contradiction | decide) (by intro e; exact hij (inj_c02346' e)))
                 hA
           · exact absurd f8z hn8
@@ -998,14 +998,14 @@ public theorem v012PatternBridgeCore
             exfalso; apply hL
             exact lexAny_len4 F hH hMpos inj_c0236' cyc_m23' rfl rfl
               (fun q hq => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h2V | exact f3p | exact f4p | exact f6p | exact f8p)
-              (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact absurd rfl hq0 | exact h1V | exact h5V | exact f7n) h0V
+              (fun q hq hq0 => by fin_cases q <;> simp only [Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | exact h1V | exact h5V | exact f7n) h0V
               (hne 3 6 (by decide) (by decide) (by decide))
               (by rw [← h2eq]; exact hne 3 2 (by decide) (by decide) (by decide))
               (by rw [← h2eq]; exact hne 6 2 (by decide) (by decide) (by decide))
         · exact absurd f7z hn7
         · rcases lt_trichotomy ⟪F.N 8, V012 x⟫ 0 with f8n | f8z | f8p
           · exact absurd (not_facetCell_of_v012 F hFC 8 (-V012 x) (by rw [inner_neg_right]; exact neg_pos.mpr f8n)
-              (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb, Finset.mem_insert, Finset.mem_singleton] at hq <;> first | contradiction | (rw [inner_neg_right]; exact neg_lt_zero.mpr (by first | exact f3p | exact f4p | exact f7p)))) id -- m15
+              (by intro q hq; fin_cases q <;> simp only [Minimality.T24.Z0.nb] at hq <;> first | contradiction | (rw [inner_neg_right]; exact neg_lt_zero.mpr (by first | exact f3p | exact f4p | exact f7p)))) id -- m15
           · exact absurd f8z hn8
           · exact absurd (hM31 x F hO f3p f4p f6p f7p f8p) hLT -- m31
 

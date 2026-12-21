@@ -63,8 +63,7 @@ theorem v126_pos_of_ob1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : OB1
           Minimality.Split.det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) := frame_det x 1 0 2 6
       apply frameE_det_ne_of_fac F
       rw [hdet, hc]
-      simp only [Minimality.Split.det3, Matrix.det_fin_three, Matrix.of_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, PiLp.smul_apply, smul_eq_mul]
+      simp only [Minimality.Split.det3, PiLp.smul_apply, smul_eq_mul]
       ring
     let u := x 2 - x 1
     let v := x 6 - x 1
@@ -229,14 +228,14 @@ private theorem isCyclicUnimodal_two {z : ZMod 2 → ℝ} (hinj : Function.Injec
         ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,
           show z (1 - 1) < z 1 from h01, show z (1 + 1) < z 1 from h01⟩, ?_⟩⟩
     intro i hi; rw [Finset.mem_filter] at hi; fin_cases i
-    · exact absurd hi.2.1 (by simp only [zero_sub]; exact not_lt_of_gt h01)
+    · exact absurd hi.2.1 (not_lt_of_gt h01)
     · rfl
   · refine ⟨0, Finset.eq_singleton_iff_unique_mem.mpr
         ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,
           show z (0 - 1) < z 0 from h10, show z (0 + 1) < z 0 from h10⟩, ?_⟩⟩
     intro i hi; rw [Finset.mem_filter] at hi; fin_cases i
     · rfl
-    · exact absurd hi.2.1 (by simp only [show (1 : ZMod 2) - 1 = 0 from rfl]; exact not_lt_of_gt h10)
+    · exact absurd hi.2.1 (not_lt_of_gt h10)
 
 def AltQuad126 (a b c d : ℝ) : Prop :=
   (a < b ∧ c < b ∧ c < d ∧ a < d) ∨ (b < a ∧ b < c ∧ d < c ∧ d < a)
@@ -353,7 +352,7 @@ private theorem det3_edge_same_sign_of_cyc_126 {N : ℕ} (hN : 2 ≤ N) {x : Fin
     (hq2a : q2 ≠ c i) (hq2b : q2 ≠ c (i + 1)) :
     0 < det3 (x (c (i + 1)) - x (c i)) (x q1 - x (c i)) (V126 x) *
         det3 (x (c (i + 1)) - x (c i)) (x q2 - x (c i)) (V126 x) := by
-  haveI : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
+  have : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
   obtain ⟨tU, htU, tD, htD, hciU, hciD, hci1U, hci1D, hsep⟩ := hcyc i
   have htD5 : tD ≠ 5 := hi0 tD htD hciD hci1D
   have hx := Minimality.H24.SAT.inj_of_fac F
@@ -489,7 +488,7 @@ theorem lcTriAny_of_v126_cyc {N : ℕ} (hN : 2 ≤ N) [NeZero N]
     (h5V : ⟪F.N 5, V126 x⟫ = 0)
     (hUni : IsCyclicUnimodal (skipAt (m := N) (fun i => ⟪x (c i), footVec (x 2) (x 6) (x 1)⟫) 0)) :
     LCTriAny F := by
-  haveI : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
+  have : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
   refine ⟨5, 2, 6, 1, by decide, by decide, by decide, ?_⟩
   obtain ⟨hm_eq, hm0, hκ⟩ := footVec_261_eq F hM
   let m := footVec (x 2) (x 6) (x 1)
@@ -675,7 +674,7 @@ theorem lcTriAny_of_v126_cyc {N : ℕ} (hN : 2 ≤ N) [NeZero N]
       | succ k ih =>
         by_cases hk0 : k = 0
         · subst hk0
-          simp only [Nat.cast_zero, zero_add, zero_sub, Nat.cast_one,
+          simp only [zero_add, Nat.cast_one,
             show (1 : ZMod (N + 1)) + 1 = 2 from by ring,
             show (1 : ZMod (N + 1)) - 1 = 0 from by ring]
           exact hσ_pos
@@ -768,8 +767,7 @@ private theorem skipAt3_inj_126 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (
   fin_cases i <;> fin_cases j <;> try rfl
   all_goals
     exfalso
-    simp only [skipAt, Fin.succAbove, Fin.val_zero, Fin.val_one, Fin.val_two,
-      Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at hij
+    simp only [skipAt] at hij
     rw [inner_m126_eq_iff F hM] at hij
     first | exact h12 hij | exact h12 hij.symm | exact h13 hij | exact h13 hij.symm
           | exact h23 hij | exact h23 hij.symm
@@ -782,8 +780,7 @@ private theorem skipAt4_inj_126 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (
   fin_cases i <;> fin_cases j <;> try rfl
   all_goals
     exfalso
-    simp only [skipAt, Fin.succAbove, Fin.val_zero, Fin.val_one, Fin.val_two,
-      Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at hij
+    simp only [skipAt] at hij
     rw [inner_m126_eq_iff F hM] at hij
     exact hinj _ _ (by decide) (by decide) (by decide) hij
 
@@ -795,8 +792,7 @@ private theorem skipAt5_inj_126 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (
   fin_cases i <;> fin_cases j <;> try rfl
   all_goals
     exfalso
-    simp only [skipAt, Fin.succAbove, Fin.val_zero, Fin.val_one, Fin.val_two,
-      Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at hij
+    simp only [skipAt] at hij
     rw [inner_m126_eq_iff F hM] at hij
     exact hinj _ _ (by decide) (by decide) (by decide) hij
 
@@ -811,7 +807,7 @@ private theorem not_altQuad_m126 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) 
 /-! #### A314 Identities C1, C2, C3 (I4), C4 -/
 
 private theorem c1_126_contra {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    {s t : ℝ} (H : Facts (Yf x) s t) (hA : 0 < A126 x) (hB : 0 < B126 x)
+    {s t : ℝ} (H : Facts (Yf x) s t) (hB : 0 < B126 x)
     (hf2 : 0 ≤ ⟪F.N 2, V126 x⟫) (hf6 : ⟪F.N 6, V126 x⟫ ≤ 0) : False := by
   have k2 : 0 < -F.f 2 (x 1) := neg_pos.mpr (F.neg 2 1 (by decide))
   have k6 : 0 < -F.f 6 (x 1) := neg_pos.mpr (F.neg 6 1 (by decide))
@@ -857,7 +853,7 @@ private theorem c1_126_contra {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   nlinarith
 
 private theorem c2_126_contra {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    {s t : ℝ} (H : Facts (Yf x) s t) (hA : 0 < A126 x) (hB : 0 < B126 x)
+    {s t : ℝ} (H : Facts (Yf x) s t) (hA : 0 < A126 x)
     (hf4 : 0 ≤ ⟪F.N 4, V126 x⟫) (hf8 : ⟪F.N 8, V126 x⟫ ≤ 0) : False := by
   have k4 : 0 < -F.f 4 (x 1) := neg_pos.mpr (F.neg 4 1 (by decide))
   have k8 : 0 < -F.f 8 (x 1) := neg_pos.mpr (F.neg 8 1 (by decide))
@@ -1138,7 +1134,7 @@ private theorem run3_126 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     fin_cases i <;> fin_cases j <;> try rfl
     all_goals
       exfalso
-      simp only [skipAt, Fin.succAbove, Fin.val_zero, Fin.val_one, Nat.cast_zero, Nat.cast_one] at hij
+      simp only [skipAt] at hij
       rw [inner_m126_eq_iff F hMpos] at hij
       exact hne _ (hmem _ (by decide)) _ (hmem _ (by decide)) (fun h => absurd (hc h) (by decide)) hij)
 
@@ -1273,14 +1269,14 @@ theorem lc126_or_fail_core
             (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h7V | exact hf6 | exact hf8)
             (fun q hq hq5 => by fin_cases q <;> dsimp only at hq hq5 <;> first | exact absurd rfl hq5 | exact absurd hq (by decide) | exact h0V | exact h1V | exact hf2 | exact hf3 | exact hf4)
             (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) hA1 -- #7 (D,D,D,U,U)
-      · exfalso; exact c2_126_contra F H hA hB hf4.le hf8.le -- (D,D,U,D,D)
+      · exfalso; exact c2_126_contra F H hA hf4.le hf8.le -- (D,D,U,D,D)
       · by_cases hA1 : AltQuad126 (h126 x 6) (h126 x 0) (h126 x 4) (h126 x 3)
         · exact Or.inr (Or.inr (Or.inl ⟨hf2, hf3, hf4, hf6, hf8, hA1⟩))
         · exfalso; exact run5_126 F hMpos hLT h5V hne inj_r26043 cyc_r9 rfl rfl (by intro i; fin_cases i <;> decide)
             (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h7V | exact hf4 | exact hf8)
             (fun q hq hq5 => by fin_cases q <;> dsimp only at hq hq5 <;> first | exact absurd rfl hq5 | exact absurd hq (by decide) | exact h0V | exact h1V | exact hf2 | exact hf3 | exact hf6)
             (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) hA1 -- #9 (D,D,U,D,U)
-      · exfalso; exact c2_126_contra F H hA hB hf4.le hf8.le -- (D,D,U,U,D)
+      · exfalso; exact c2_126_contra F H hA hf4.le hf8.le -- (D,D,U,U,D)
       · by_cases h1 : AltQuad126 (h126 x 6) (h126 x 0) (h126 x 4) (h126 x 3)
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf2, hf3, hf4, hf6, hf8, Or.inl h1⟩))))))
         · by_cases h2 : AltQuad126 (h126 x 6) (h126 x 0) (h126 x 4) (h126 x 5)
@@ -1336,20 +1332,20 @@ theorem lc126_or_fail_core
             (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h7V | exact hf3 | exact hf6 | exact hf8)
             (fun q hq hq5 => by fin_cases q <;> dsimp only at hq hq5 <;> first | exact absurd rfl hq5 | exact absurd hq (by decide) | exact h0V | exact h1V | exact hf2 | exact hf4)
             (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) hA1 -- #8 (D,U,D,U,U)
-      · exfalso; exact c2_126_contra F H hA hB hf4.le hf8.le -- (D,U,U,D,D)
+      · exfalso; exact c2_126_contra F H hA hf4.le hf8.le -- (D,U,U,D,D)
       · by_cases hA1 : AltQuad126 (h126 x 6) (h126 x 0) (h126 x 5) (h126 x 3)
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf2, hf3, hf4, hf6, hf8, hA1⟩)))))
         · exfalso; exact run5_126 F hMpos hLT h5V hne inj_r26053 cyc_r12 rfl rfl (by intro i; fin_cases i <;> decide)
             (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h7V | exact hf3 | exact hf4 | exact hf8)
             (fun q hq hq5 => by fin_cases q <;> dsimp only at hq hq5 <;> first | exact absurd rfl hq5 | exact absurd hq (by decide) | exact h0V | exact h1V | exact hf2 | exact hf6)
             (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) hA1 -- #12 (D,U,U,D,U)
-      · exfalso; exact c2_126_contra F H hA hB hf4.le hf8.le -- (D,U,U,U,D)
+      · exfalso; exact c2_126_contra F H hA hf4.le hf8.le -- (D,U,U,U,D)
       · exfalso; exact run4_126 F hMpos hLT h5V hne inj_r2605 cyc_r6 rfl rfl (by intro i; fin_cases i <;> decide)
           (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h7V | exact hf3 | exact hf4 | exact hf6 | exact hf8)
           (fun q hq hq5 => by fin_cases q <;> dsimp only at hq hq5 <;> first | exact absurd rfl hq5 | exact absurd hq (by decide) | exact h0V | exact h1V | exact hf2)
           (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) -- #6 (D,U,U,U,U)
-      · exfalso; exact c1_126_contra F H hA hB hf2.le hf6.le -- (U,D,D,D,D)
-      · exfalso; exact c1_126_contra F H hA hB hf2.le hf6.le -- (U,D,D,D,U)
+      · exfalso; exact c1_126_contra F H hB hf2.le hf6.le -- (U,D,D,D,D)
+      · exfalso; exact c1_126_contra F H hB hf2.le hf6.le -- (U,D,D,D,U)
       · by_cases hA1 : AltQuad126 (h126 x 6) (h126 x 3) (h126 x 5) (h126 x 0)
         · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hf2, hf3, hf4, hf6, hf8, hA1⟩)))
         · exfalso; exact run5_126 F hMpos hLT h5V hne inj_r26350 cyc_r10 rfl rfl (by intro i; fin_cases i <;> decide)
@@ -1372,12 +1368,12 @@ theorem lc126_or_fail_core
                     (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide)
                     (by simpa [r264350] using h1) (by simpa [r264350] using h2) (by simpa [r264350] using h3)
                     (by simpa [r264350] using h4) (by simpa [r264350] using h5) -- #14 (U,D,D,U,U)
-      · exfalso; exact c1_126_contra F H hA hB hf2.le hf6.le -- (U,D,U,D,D)
-      · exfalso; exact c1_126_contra F H hA hB hf2.le hf6.le -- (U,D,U,D,U)
-      · exfalso; exact c2_126_contra F H hA hB hf4.le hf8.le -- (U,D,U,U,D)
+      · exfalso; exact c1_126_contra F H hB hf2.le hf6.le -- (U,D,U,D,D)
+      · exfalso; exact c1_126_contra F H hB hf2.le hf6.le -- (U,D,U,D,U)
+      · exfalso; exact c2_126_contra F H hA hf4.le hf8.le -- (U,D,U,U,D)
       · exfalso; exact c4_126_contra F H hA hB hf2 hf4 hf3.le -- (U,D,U,U,U)
-      · exfalso; exact c1_126_contra F H hA hB hf2.le hf6.le -- (U,U,D,D,D)
-      · exfalso; exact c1_126_contra F H hA hB hf2.le hf6.le -- (U,U,D,D,U)
+      · exfalso; exact c1_126_contra F H hB hf2.le hf6.le -- (U,U,D,D,D)
+      · exfalso; exact c1_126_contra F H hB hf2.le hf6.le -- (U,U,D,D,U)
       · by_cases hA1 : AltQuad126 (h126 x 6) (h126 x 3) (h126 x 4) (h126 x 0)
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf2, hf3, hf4, hf6, hf8, hA1⟩))))
         · exfalso; exact run5_126 F hMpos hLT h5V hne inj_r26340 cyc_r11 rfl rfl (by intro i; fin_cases i <;> decide)
@@ -1388,9 +1384,9 @@ theorem lc126_or_fail_core
           (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h7V | exact hf2 | exact hf3 | exact hf6 | exact hf8)
           (fun q hq hq5 => by fin_cases q <;> dsimp only at hq hq5 <;> first | exact absurd rfl hq5 | exact absurd hq (by decide) | exact h0V | exact h1V | exact hf4)
           (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) -- #5 (U,U,D,U,U)
-      · exfalso; exact c1_126_contra F H hA hB hf2.le hf6.le -- (U,U,U,D,D)
-      · exfalso; exact c1_126_contra F H hA hB hf2.le hf6.le -- (U,U,U,D,U)
-      · exfalso; exact c2_126_contra F H hA hB hf4.le hf8.le -- (U,U,U,U,D)
+      · exfalso; exact c1_126_contra F H hB hf2.le hf6.le -- (U,U,U,D,D)
+      · exfalso; exact c1_126_contra F H hB hf2.le hf6.le -- (U,U,U,D,U)
+      · exfalso; exact c2_126_contra F H hA hf4.le hf8.le -- (U,U,U,U,D)
       · exfalso; exact run3_126 F hMpos hLT h5V hne inj_r260 cyc_r1 rfl rfl (by intro i; fin_cases i <;> decide)
           (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h7V | exact hf2 | exact hf3 | exact hf4 | exact hf6 | exact hf8)
           (fun q hq hq5 => by fin_cases q <;> dsimp only at hq hq5 <;> first | exact absurd rfl hq5 | exact absurd hq (by decide) | exact h0V | exact h1V)

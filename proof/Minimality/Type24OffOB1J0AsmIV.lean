@@ -105,7 +105,7 @@ theorem j0asm_IV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   by_cases h2 : a131nC6 x s t < (t - 1) * vmGa x ∧ vmC x * vmGa x < vmAl x * vmA x ∧
      (1 < a131Al1 x - vmC x / vmA x * a131Ga1 x ∨
       vmAl x - vmC x / vmA x * vmGa x < a131Al1 x - vmC x / vmA x * a131Ga1 x)
-  · exact Or.inl (a133_D06m F hRA hd hs ht0 hst h2.1 h2.2.1 h2.2.2)
+  · exact Or.inl (a133_D06m F hRA hd hst h2.1 h2.2.1 h2.2.2)
   by_cases h3 : (1 < oblX0 x 4 ∨ 1 < oblX0 x 5) ∧ a131nC6 x s t < 0 ∧
      (s + t - 1) * vmAl x * vmA x < (t - 1) * vmBe x * vmB x
   · exact Or.inl (a132_D35p_w F hRA hd hs ht0 hst h4 h5 h3.1 ht1 h3.2.1 h3.2.2)
@@ -116,7 +116,7 @@ theorem j0asm_IV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       (j0asm_band F hRA hd hs ht0 hst) (fun _ => h4'.2.2))
   by_cases h5' : 1 < oblX0 x 3 ∧ s ≤ 1 ∧ vmB x * vmBe x < vmAl x * vmA x ∧
      (t * vmAl x - (s + t - 1)) * vmA x < vmB x * (t * vmBe x - 1)
-  · exact Or.inl (a133_D03m F hRA hd hs ht0 hst h5'.1 h5'.2.1 h5'.2.2.1 h5'.2.2.2)
+  · exact Or.inl (a133_D03m F hRA hd ht0 h5'.1 h5'.2.1 h5'.2.2.1 h5'.2.2.2)
   by_cases h6 : 1 < s ∧ 1 < oblX0 x 4 ∧ 1 < oblX0 x 5 ∧ ⟪F.N 7, x 5 - x 0⟫ ≤ 0 ∧
      (⟪x 5, -F.N 4⟫ ≤ ⟪x 3, -F.N 4⟫ ∧ ⟪x 5, -F.N 4⟫ ≤ ⟪x 2, -F.N 4⟫) ∧
      (⟪x 2, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫ ∨ ⟪x 3, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫) ∧
@@ -134,9 +134,9 @@ theorem j0asm_IV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       h8.2.2.2.2.1 h8.2.2.2.2.2)
   by_cases h9 : a131nC2 x s < (1 - s) * vmGa x ∧ 1 ≤ oblX6 x 3 ∧
      (vmBe x * vmB x < vmC x * vmGa x ∨ (vmC x * vmGa x = vmBe x * vmB x ∧ 1 < vmAl x))
-  · exact Or.inl (a133_D36m F hRA hd hs ht0 hst hbg h9.1 h9.2.1 h9.2.2)
+  · exact Or.inl (a133_D36m F hRA hd hbg h9.1 h9.2.1 h9.2.2)
   by_cases h10 : a131nC2 x s < (1 - s) * vmGa x ∧ 1 < oblX6 x 3 ∧ vmC x * vmGa x < vmBe x * vmB x
-  · exact Or.inl (a133_D36p F hRA hd hs ht0 hst hbg h10.1 h10.2.1 h10.2.2)
+  · exact Or.inl (a133_D36p F hRA hd hbg h10.1 h10.2.1 h10.2.2)
   by_cases h11 : t * a131Be1 x < 1 ∧ s + t - 1 < t * a131Al1 x ∧ ⟪F.N 7, x 1 - x 5⟫ < 0 ∧
      ⟪x 4, x 1 - x 5⟫ < ⟪x 0, x 1 - x 5⟫ ∧ ⟪x 4, x 1 - x 5⟫ < ⟪x 6, x 1 - x 5⟫ ∧
      ⟪x 4, x 1 - x 5⟫ < ⟪x 2, x 1 - x 5⟫ ∧
@@ -154,10 +154,10 @@ theorem j0asm_IV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
      ((s + t - 1) * vmAl x * vmA x < (t - 1) * (vmBe x - 1) * vmB x ∨
       vmB x * (vmBe x - 1) < (1 - s) * vmAl x * vmA x ∨
       vmC x * vmGa x < vmAl x * vmA x ∨ vmC x * vmGa x < (vmBe x - 1) * vmB x)
-  · exact Or.inl (a133_D23p F hRA hd hs ht0 hst h13.1 ht1 h13.2.1 h13.2.2.1 h13.2.2.2)
+  · exact Or.inl (a133_D23p F hRA hd hs ht0 ht1 h13.2.1 h13.2.2.1 h13.2.2.2)
   by_cases h14 : 1 < oblX0 x 3 ∧ vmAl x * vmA x < vmB x * vmBe x ∧
      vmB x * (t * vmBe x - 1) < (t * vmAl x - (s + t - 1)) * vmA x
-  · exact Or.inl (a133_D03p F hRA hd hs ht0 hst h14.1 ht1.le h14.2.1 h14.2.2)
+  · exact Or.inl (a133_D03p F hRA hd ht0 hst h14.1 ht1.le h14.2.1 h14.2.2)
   by_cases h15 : 1 < s ∧ a131nC2 x s ≤ 0 ∧ 1 ≤ t * vmBe x ∧
      (oblX6 x 4 - 1) * vmB x < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4) ∧
      oblX2 x 4 * vmB x < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4) ∧

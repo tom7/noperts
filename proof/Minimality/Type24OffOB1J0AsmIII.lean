@@ -118,8 +118,8 @@ theorem j0asm_III (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   · obtain ⟨hnt, h⟩ := hL34
     have hn2 : a131nC2 x s < (1 - s) * vmGa x := j0asm3_n2 hs1 ht0 htb hga hal hnt
     rcases h with h | h
-    · exact Or.inl (a133_D36p F hRA hd hs ht0 hst hbg hn2 h.1 h.2)
-    · exact Or.inl (a133_D36m F hRA hd hs ht0 hst hbg hn2 h.1 h.2)
+    · exact Or.inl (a133_D36p F hRA hd hbg hn2 h.1 h.2)
+    · exact Or.inl (a133_D36m F hRA hd hbg hn2 h.1 h.2)
   by_cases hs1lt : s < 1
   · by_cases hW : (0 < oblX6 x 4 ∧ (1 - oblX6 x 4) * vmA x < oblX6 x 4 * vmC x) ∧
         (a131nC2 x s < 0 → -a131nC2 x s * vmA x < vmGa x * vmC x) ∧

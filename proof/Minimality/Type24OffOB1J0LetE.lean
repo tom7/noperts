@@ -69,16 +69,16 @@ theorem a133_D23m_v5 {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 3 - x 4 = (1 - s - t) • (x 0 - x 4) + t • (x 5 - x 4) := v4063_vec1 hd
 
-theorem a133_D23m_p5 (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+theorem a133_D23m_p5  {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (y : ℝ³) :
     ⟪x 3 - x 4, y⟫ = (1 - s - t) * ⟪x 0 - x 4, y⟫ + t * ⟪x 5 - x 4, y⟫ := by
   rw [a133_D23m_v5 hd, inner_add_left, real_inner_smul_left, real_inner_smul_left]
 
-theorem a133_D23m_q5A (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+theorem a133_D23m_q5A
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) :
     ⟪x 5 - x 4, x 0 - x 4⟫ = (s + t - 1) / t * vmA x := by
-  have h := a133_D23m_p5 hRA hd (x 0 - x 4)
+  have h := a133_D23m_p5 hd (x 0 - x 4)
   have hRA3 : ⟪x 3 - x 4, x 0 - x 4⟫ = 0 := by rw [real_inner_comm]; exact hRA
   have e0 : ⟪x 0 - x 4, x 0 - x 4⟫ = vmA x := rfl
   have h1 : t * ⟪x 5 - x 4, x 0 - x 4⟫ = (s + t - 1) * vmA x := by
@@ -86,22 +86,22 @@ theorem a133_D23m_q5A (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   rw [div_mul_eq_mul_div, eq_div_iff ht0.ne']
   linear_combination h1
 
-theorem a133_D23m_q5B (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+theorem a133_D23m_q5B
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) :
     ⟪x 5 - x 4, x 3 - x 4⟫ = 1 / t * vmB x := by
-  have h := a133_D23m_p5 hRA hd (x 3 - x 4)
+  have h := a133_D23m_p5 hd (x 3 - x 4)
   have e3 : ⟪x 3 - x 4, x 3 - x 4⟫ = vmB x := rfl
   have h1 : t * ⟪x 5 - x 4, x 3 - x 4⟫ = vmB x := by
     linear_combination -h + e3 - (1 - s - t) * hRA
   rw [one_div_mul_eq_div, eq_div_iff ht0.ne']
   linear_combination h1
 
-theorem a133_D23m_q5C (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+theorem a133_D23m_q5C  (hc : K0Ch64 x)
+     {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) :
     ⟪x 5 - x 4, x 6 - x 4⟫ = 0 := by
-  have h := a133_D23m_p5 hRA hd (x 6 - x 4)
+  have h := a133_D23m_p5 hd (x 6 - x 4)
   have hCB : ⟪x 3 - x 4, x 6 - x 4⟫ = 0 := by
     rw [real_inner_comm]; exact (vm_orth hc hd).2
   have hCA : ⟪x 0 - x 4, x 6 - x 4⟫ = 0 := by
@@ -149,10 +149,7 @@ theorem a133_D23m_d52 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     p2A, q5A, p2B, q5B, p2C, q5C]
   ring
 
-theorem a133_D23m_f0 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb3 : 1 ≤ oblX2 x 3)
-    (hbe : 1 < vmBe x) (hal0 : 0 < vmAl x) :
+theorem a133_D23m_f0 (F : S0xFac 9 s0x_S24 x):
     LexPos3 ⟪F.N 0, x 2 - x 3⟫ ⟪F.N 0, x 0 - x 2⟫ ⟪F.N 0, x 0 - x 1⟫ := by
   simp only [LexPos3, F.inner_sub]
   have h2 := F.zero 0 2 (by decide)
@@ -160,10 +157,8 @@ theorem a133_D23m_f0 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   left
   linarith
 
-theorem a133_D23m_f1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb3 : 1 ≤ oblX2 x 3)
-    (hbe : 1 < vmBe x) (hal0 : 0 < vmAl x) :
+theorem a133_D23m_f1 (F : S0xFac 9 s0x_S24 x)
+    (hb3 : 1 ≤ oblX2 x 3):
     LexPos3 ⟪F.N 1, x 2 - x 3⟫ ⟪F.N 1, x 0 - x 2⟫ ⟪F.N 1, x 0 - x 1⟫ := by
   simp only [LexPos3, F.inner_sub]
   have e := fac_eval F 1 3
@@ -180,10 +175,7 @@ theorem a133_D23m_f1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   · left
     exact h
 
-theorem a133_D23m_f2 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb3 : 1 ≤ oblX2 x 3)
-    (hbe : 1 < vmBe x) (hal0 : 0 < vmAl x) :
+theorem a133_D23m_f2 (F : S0xFac 9 s0x_S24 x):
     LexPos3 ⟪F.N 2, x 2 - x 3⟫ ⟪F.N 2, x 0 - x 2⟫ ⟪F.N 2, x 0 - x 1⟫ := by
   simp only [LexPos3, F.inner_sub]
   have h2 := F.zero 2 2 (by decide)
@@ -191,10 +183,7 @@ theorem a133_D23m_f2 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   left
   linarith
 
-theorem a133_D23m_f3 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb3 : 1 ≤ oblX2 x 3)
-    (hbe : 1 < vmBe x) (hal0 : 0 < vmAl x) :
+theorem a133_D23m_f3 (F : S0xFac 9 s0x_S24 x):
     LexPos3 (-⟪F.N 3, x 2 - x 3⟫) (-⟪F.N 3, x 0 - x 2⟫) (-⟪F.N 3, x 0 - x 1⟫) := by
   simp only [LexPos3, F.inner_sub]
   have h3 := F.zero 3 3 (by decide)
@@ -204,8 +193,8 @@ theorem a133_D23m_f3 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
 
 theorem a133_D23m_f4 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb3 : 1 ≤ oblX2 x 3)
-    (hbe : 1 < vmBe x) (hal0 : 0 < vmAl x) :
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hbe : 1 < vmBe x) :
     LexPos3 (-⟪F.N 4, x 2 - x 3⟫) (-⟪F.N 4, x 0 - x 2⟫) (-⟪F.N 4, x 0 - x 1⟫) := by
   simp only [LexPos3, F.inner_sub]
   have e := a133_D23m_e2 F hc hRA hd 4
@@ -214,10 +203,7 @@ theorem a133_D23m_f4 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   left
   nlinarith [mul_pos (sub_pos.2 hbe) (neg_pos.2 h3)]
 
-theorem a133_D23m_f5 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb3 : 1 ≤ oblX2 x 3)
-    (hbe : 1 < vmBe x) (hal0 : 0 < vmAl x) :
+theorem a133_D23m_f5 (F : S0xFac 9 s0x_S24 x):
     LexPos3 ⟪F.N 5, x 2 - x 3⟫ ⟪F.N 5, x 0 - x 2⟫ ⟪F.N 5, x 0 - x 1⟫ := by
   simp only [LexPos3, F.inner_sub]
   have h2 := F.zero 5 2 (by decide)
@@ -225,10 +211,7 @@ theorem a133_D23m_f5 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   left
   linarith
 
-theorem a133_D23m_f6 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb3 : 1 ≤ oblX2 x 3)
-    (hbe : 1 < vmBe x) (hal0 : 0 < vmAl x) :
+theorem a133_D23m_f6 (F : S0xFac 9 s0x_S24 x):
     LexPos3 (-⟪F.N 6, x 2 - x 3⟫) (-⟪F.N 6, x 0 - x 2⟫) (-⟪F.N 6, x 0 - x 1⟫) := by
   simp only [LexPos3, F.inner_sub]
   have z2 := F.zero 6 2 (by decide)
@@ -237,10 +220,7 @@ theorem a133_D23m_f6 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   right
   exact ⟨by linarith, Or.inl (by linarith)⟩
 
-theorem a133_D23m_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb3 : 1 ≤ oblX2 x 3)
-    (hbe : 1 < vmBe x) (hal0 : 0 < vmAl x) :
+theorem a133_D23m_f7 (F : S0xFac 9 s0x_S24 x):
     LexPos3 (-⟪F.N 7, x 2 - x 3⟫) (-⟪F.N 7, x 0 - x 2⟫) (-⟪F.N 7, x 0 - x 1⟫) := by
   simp only [LexPos3, F.inner_sub]
   have z2 := F.zero 7 2 (by decide)
@@ -251,8 +231,8 @@ theorem a133_D23m_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
 
 theorem a133_D23m_f8 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb3 : 1 ≤ oblX2 x 3)
-    (hbe : 1 < vmBe x) (hal0 : 0 < vmAl x) :
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hal0 : 0 < vmAl x) :
     LexPos3 (-⟪F.N 8, x 2 - x 3⟫) (-⟪F.N 8, x 0 - x 2⟫) (-⟪F.N 8, x 0 - x 1⟫) := by
   simp only [LexPos3, F.inner_sub]
   have e := a133_D23m_e2 F hc hRA hd 8
@@ -266,7 +246,7 @@ theorem a133_D23m_f8 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   nlinarith [mul_pos hal0 (neg_pos.2 n0)]
 
 theorem a133_D23m (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hs1 : 1 < s) (ht1 : 1 < t) (hbe : 1 < vmBe x) (hal : s + t - 1 < t * vmAl x) (hb3 : 1 ≤ oblX2 x 3) : Gen.LexAny F := by
   have hc : K0Ch64 x := ⟨hRA.1, hRA.2.1⟩
   have hR : ⟪x 0 - x 4, x 3 - x 4⟫ = 0 := hRA.2.2
@@ -277,9 +257,9 @@ theorem a133_D23m (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hq : 1 < (s + t - 1) / t := (one_lt_div ht0).2 (by linarith)
   have hinv : 1 / t < 1 := (div_lt_one ht0).2 ht1
   have hinvpos : 0 < 1 / t := one_div_pos.2 ht0
-  have q5A := a133_D23m_q5A F hc hR hd ht0
-  have q5B := a133_D23m_q5B F hc hR hd ht0
-  have q5C := a133_D23m_q5C F hc hR hd ht0
+  have q5A := a133_D23m_q5A hR hd ht0
+  have q5B := a133_D23m_q5B hR hd ht0
+  have q5C := a133_D23m_q5C hc hd ht0
   have p0A : ⟪x 0 - x 4, x 0 - x 4⟫ = vmA x := rfl
   have p0B : ⟪x 0 - x 4, x 3 - x 4⟫ = 0 := hR
   have p0C : ⟪x 0 - x 4, x 6 - x 4⟫ = 0 := by
@@ -305,15 +285,15 @@ theorem a133_D23m (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have k3 : 0 ≤ vmGa x * (vmGa x * vmC x) := by
     rw [← mul_assoc]; exact mul_nonneg (mul_self_nonneg _) hC.le
   have h52 : ⟪x 5, x 2 - x 3⟫ < ⟪x 2, x 2 - x 3⟫ := by linarith
-  have f0 := a133_D23m_f0 F hc hR hd hb3 hbe hal0
-  have f1 := a133_D23m_f1 F hc hR hd hb3 hbe hal0
-  have f2 := a133_D23m_f2 F hc hR hd hb3 hbe hal0
-  have f3 := a133_D23m_f3 F hc hR hd hb3 hbe hal0
-  have f4 := a133_D23m_f4 F hc hR hd hb3 hbe hal0
-  have f5 := a133_D23m_f5 F hc hR hd hb3 hbe hal0
-  have f6 := a133_D23m_f6 F hc hR hd hb3 hbe hal0
-  have f7 := a133_D23m_f7 F hc hR hd hb3 hbe hal0
-  have f8 := a133_D23m_f8 F hc hR hd hb3 hbe hal0
+  have f0 := a133_D23m_f0 F
+  have f1 := a133_D23m_f1 F hb3
+  have f2 := a133_D23m_f2 F
+  have f3 := a133_D23m_f3 F
+  have f4 := a133_D23m_f4 F hc hR hd hbe
+  have f5 := a133_D23m_f5 F
+  have f6 := a133_D23m_f6 F
+  have f7 := a133_D23m_f7 F
+  have f8 := a133_D23m_f8 F hc hR hd hal0
   exact lexAny_of_view F a133_D23mL (![0, 0, 0] : Fin 3 → ℝ³) a133_D23mRim
     ({0, 1, 2, 5} : Finset (Fin 9)) ({3, 4, 6, 7, 8} : Finset (Fin 9)) [] trivial
     [[(0, 5, 0, SignType.neg)], [(5, 2, 0, SignType.neg)]] ⟨h05, h52⟩
@@ -440,7 +420,7 @@ theorem a133_D36p_lex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   exact ⟨l40, l02, l03⟩
 
 theorem a133_D36p (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbg : 1 < vmBe x + vmGa x) (hn2 : a131nC2 x s < (1 - s) * vmGa x) (hc3 : 1 < oblX6 x 3)
     (hy : vmC x * vmGa x < vmBe x * vmB x) : Gen.LexAny F := by
   obtain ⟨l40, l02, l03⟩ := a133_D36p_lex F hRA hd hy
@@ -603,7 +583,7 @@ theorem a133_D36m_f7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   rw [F.inner_sub]; exact h7
 
 theorem a133_D36m (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbg : 1 < vmBe x + vmGa x) (hn2 : a131nC2 x s < (1 - s) * vmGa x) (hc3 : 1 ≤ oblX6 x 3)
     (hy : vmBe x * vmB x < vmC x * vmGa x ∨ (vmC x * vmGa x = vmBe x * vmB x ∧ 1 < vmAl x)) : Gen.LexAny F
  := by
@@ -771,7 +751,7 @@ theorem a133_D06m_rim (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   exact ⟨a43, a32, a40, a01⟩
 
 theorem a133_D06m (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hst : 1 < s + t)
     (hn6 : a131nC6 x s t < (t - 1) * vmGa x) (hx : vmC x * vmGa x < vmAl x * vmA x)
     (h1 : 1 < a131Al1 x - vmC x / vmA x * a131Ga1 x ∨
       vmAl x - vmC x / vmA x * vmGa x < a131Al1 x - vmC x / vmA x * a131Ga1 x) : Gen.LexAny F := by
@@ -932,7 +912,7 @@ theorem a133_D03m_l50 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : a133_D03m_JIp x 
   nlinarith [e, mul_nonneg (sub_nonneg.2 hs1) hA.le, hB]
 
 theorem a133_D03m (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (ha3 : 1 < oblX0 x 3) (hs1 : s ≤ 1) (hz1 : vmB x * vmBe x < vmAl x * vmA x)
     (hz2 : (t * vmAl x - (s + t - 1)) * vmA x < vmB x * (t * vmBe x - 1)) : Gen.LexAny F := by
   have hc : K0Ch64 x := ⟨hRA.1, hRA.2.1⟩
@@ -1030,7 +1010,7 @@ theorem a133_D23p_realB (s t Q0 Q3 Q5 : ℝ) (hs : 0 < s) (ht0 : 0 < t) (ht1 : 1
     push Not at h
     nlinarith [mul_le_mul_of_nonneg_left h ht0.le]
 
-theorem a133_D23p_realCD (s t Q0 Q3 Q5 : ℝ) (hs : 0 < s) (ht0 : 0 < t) (ht1 : 1 < t)
+theorem a133_D23p_realCD (s t Q0 Q3 Q5 : ℝ) (ht0 : 0 < t)
     (hK : t * Q5 = Q3 + (s + t - 1) * Q0) (ha : ¬ ((s + t - 1) * Q0 < (t - 1) * Q3))
     (ha' : (s + t - 1) * Q0 ≠ (t - 1) * Q3) (hb : ¬ (Q3 < (1 - s) * Q0)) (hb' : Q3 ≠ (1 - s) * Q0) :
     Q0 < Q5 ∧ Q3 < Q5 := by
@@ -1133,8 +1113,8 @@ theorem a133_D23p_notAB (s t Q0 Q3 Q5 : ℝ) (hs : 0 < s) (ht0 : 0 < t) (hQ0 : 0
     nlinarith [mul_pos hs hQ0]
 
 theorem a133_D23p (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hs1 : s ≤ 1) (ht1 : 1 < t) (hbe : 1 < vmBe x) (hb3 : 1 < oblX2 x 3)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
+    (ht1 : 1 < t) (hbe : 1 < vmBe x) (hb3 : 1 < oblX2 x 3)
     (hreg : (s + t - 1) * vmAl x * vmA x < (t - 1) * (vmBe x - 1) * vmB x ∨
       vmB x * (vmBe x - 1) < (1 - s) * vmAl x * vmA x ∨
       vmC x * vmGa x < vmAl x * vmA x ∨ vmC x * vmGa x < (vmBe x - 1) * vmB x) : Gen.LexAny F := by
@@ -1308,7 +1288,7 @@ theorem a133_D03p_c64 (F : S0xFac 9 s0x_S24 x) (hC : 0 < vmC x)
   exact hC
 
 theorem a133_D03p (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (ha3 : 1 < oblX0 x 3) (ht1 : 1 ≤ t) (hz1 : vmAl x * vmA x < vmB x * vmBe x)
     (hz2 : vmB x * (t * vmBe x - 1) < (t * vmAl x - (s + t - 1)) * vmA x) : Gen.LexAny F := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F

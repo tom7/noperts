@@ -377,7 +377,7 @@ def J0cD03p (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
 theorem j0close_D03p (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (h : J0cD03p x s t) : Gen.LexAny F :=
-  a133_D03p F hRA hd hs ht0 hst h.1 h.2.1 h.2.2.1 h.2.2.2
+  a133_D03p F hRA hd ht0 hst h.1 h.2.1 h.2.2.1 h.2.2.2
 
 
 end Minimality.T24.OSpec

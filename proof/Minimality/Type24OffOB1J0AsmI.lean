@@ -111,10 +111,10 @@ theorem j0asm_I (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   by_cases hK : a131nC6 x s t < (t - 1) * vmGa x ∧ vmC x * vmGa x < vmAl x * vmA x ∧
       (1 < a131Al1 x - vmC x / vmA x * a131Ga1 x ∨
         vmAl x - vmC x / vmA x * vmGa x < a131Al1 x - vmC x / vmA x * a131Ga1 x)
-  · exact Or.inl (a133_D06m F hRA hd hs ht0 hst hK.1 hK.2.1 hK.2.2)
+  · exact Or.inl (a133_D06m F hRA hd hst hK.1 hK.2.1 hK.2.2)
   by_cases hL : 1 < oblX0 x 3 ∧ 1 ≤ t ∧ vmAl x * vmA x < vmB x * vmBe x ∧
       vmB x * (t * vmBe x - 1) < (t * vmAl x - (s + t - 1)) * vmA x
-  · exact Or.inl (a133_D03p F hRA hd hs ht0 hst hL.1 hL.2.1 hL.2.2.1 hL.2.2.2)
+  · exact Or.inl (a133_D03p F hRA hd ht0 hst hL.1 hL.2.1 hL.2.2.1 hL.2.2.2)
   by_cases hM : t ≤ 1 ∧ (oblX6 x 4 - 1) * vmB x < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4) ∧
       oblX2 x 4 * vmB x < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4) ∧
       oblX0 x 4 * vmB x < vmC x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) ∧
@@ -124,10 +124,10 @@ theorem j0asm_I (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     exact Or.inl (j0ld_VBCp_core F hRA hd hs ht0 hst m1 m2 m3 m4 m5 m6)
   by_cases hN : 1 < vmBe x + vmGa x ∧ a131nC2 x s < (1 - s) * vmGa x ∧ 1 < oblX6 x 3 ∧
       vmC x * vmGa x < vmBe x * vmB x
-  · exact Or.inl (a133_D36p F hRA hd hs ht0 hst hN.1 hN.2.1 hN.2.2.1 hN.2.2.2)
+  · exact Or.inl (a133_D36p F hRA hd hN.1 hN.2.1 hN.2.2.1 hN.2.2.2)
   by_cases hO : 1 < vmBe x + vmGa x ∧ a131nC2 x s < (1 - s) * vmGa x ∧ 1 ≤ oblX6 x 3 ∧
       (vmBe x * vmB x < vmC x * vmGa x ∨ (vmC x * vmGa x = vmBe x * vmB x ∧ 1 < vmAl x))
-  · exact Or.inl (a133_D36m F hRA hd hs ht0 hst hO.1 hO.2.1 hO.2.2.1 hO.2.2.2)
+  · exact Or.inl (a133_D36m F hRA hd hO.1 hO.2.1 hO.2.2.1 hO.2.2.2)
   by_cases hP : vmC x * (vmBe x + vmGa x - 1) < vmAl x * vmA x ∧ vmGa x * vmC x + vmA x * a131nC2 x s < 0 ∧
       (t - 1) * vmGa x * vmC x + vmA x * a131nC6 x s t < 0 ∧
       (0 < oblX6 x 4 * vmC x + (oblX6 x 4 - 1) * vmA x ∨ oblX2 x 4 ≤ s * oblX2 x 4 + t * oblX2 x 5)

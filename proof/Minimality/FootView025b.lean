@@ -163,7 +163,7 @@ private theorem det3_edge_same_sign_of_cyc_025b
     (hq2a : q2 ≠ c i) (hq2b : q2 ≠ c (i + 1)) :
     0 < det3 (x (c (i + 1)) - x (c i)) (x q1 - x (c i)) (V025b x) *
         det3 (x (c (i + 1)) - x (c i)) (x q2 - x (c i)) (V025b x) := by
-  haveI : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
+  have : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
   have hx := Minimality.H24.SAT.inj_of_fac F
   have h10 : (1 : ZMod (N + 1)) ≠ 0 := by
     intro h
@@ -257,7 +257,7 @@ theorem lcTriAny_of_v025b_cyc
     (hUni : IsCyclicUnimodal (skipAt (fun i => h025b x (c i)) 0)) :
     LCTriAny F := by
   refine ⟨2, 0, 5, 2, by decide, by decide, by decide, ?_⟩
-  haveI : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
+  have : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
   obtain ⟨_, hN2, hD⟩ := v025b_fixed_05 F
   let m := footVec (x 0) (x 5) (x 2)
   have hm_eq : m = V025b x := rfl
@@ -956,15 +956,16 @@ private theorem run5_025b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
          show (4 : ZMod 5) + 1 = 0 from by decide, show (4 : ZMod 5) + 2 = 1 from by decide,
          show (4 : ZMod 5) + 3 = 2 from by decide, show (4 : ZMod 5) + 4 = 3 from by decide]
        first
-       | exact Or.inl hlt05
        | exact Or.inr (Or.inl hlt05)
        | exact Or.inr (Or.inr (Or.inl hlt05))
-       | exact Or.inr (Or.inr (Or.inr hlt05))
        | (refine lexClause_of_v025b_strict F hD _ ?_
           rintro ⟨h1, h2, h3, h4⟩; simp only [hc0, hc1, h205.2.1, h205.2.2] at h1 h2 h3 h4 hno
           first
           | linarith
-          | exact hno (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption)⟩)))
+          | exact hno (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+              by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+              lt_of_le_of_ne (by assumption) (by assumption),
+              lt_of_le_of_ne (by assumption) (by assumption)⟩)))
   · refine lexAny_of_v025b_clauses (by decide) F hc hcyc hU hD_fac hN2 (x 5 - x 0) ?_
     intro B b' c' d' hb hc' hd hdk
     have hb_ub : b' ≤ 4 := by omega
@@ -986,14 +987,15 @@ private theorem run5_025b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
          show (4 : ZMod 5) + 3 = 2 from by decide, show (4 : ZMod 5) + 4 = 3 from by decide]
        first
        | exact Or.inl hlt50
-       | exact Or.inr (Or.inl hlt50)
-       | exact Or.inr (Or.inr (Or.inl hlt50))
        | exact Or.inr (Or.inr (Or.inr hlt50))
        | (refine lexClause_of_v025b_strict F hD _ ?_
           rintro ⟨h1, h2, h3, h4⟩; simp only [hc0, hc1, h205.2.1, h205.2.2] at h1 h2 h3 h4 hno
           first
           | linarith
-          | exact hno (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt⟩)))
+          | exact hno (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+              lt_of_le_of_ne (by assumption) (by assumption),
+              by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+              lt_of_le_of_ne (by assumption) (by assumption)⟩)))
 
 set_option maxHeartbeats 2000000 in
 private theorem run6_025b_lt_half {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -1033,25 +1035,28 @@ private theorem run6_025b_lt_half {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
        show (1 : ZMod 6) + 5 = 0 from by decide,
        show (2 : ZMod 6) + 1 = 3 from by decide, show (2 : ZMod 6) + 2 = 4 from by decide,
        show (2 : ZMod 6) + 3 = 5 from by decide, show (2 : ZMod 6) + 4 = 0 from by decide,
-       show (2 : ZMod 6) + 5 = 1 from by decide,
-       show (5 : ZMod 6) + 5 = 4 from by decide]
+       show (2 : ZMod 6) + 5 = 1 from by decide]
      first
-     | exact Or.inl hlt05
-     | exact Or.inr (Or.inl hlt05)
      | exact Or.inr (Or.inr (Or.inl hlt05))
-     | exact Or.inr (Or.inr (Or.inr hlt05))
      | (refine lexClause_of_v025b_strict F hD _ ?_
         rintro ⟨h1, h2, h3, h4⟩
         simp only [hc0, hc1, h205.2.1, h205.2.2] at h1 h2 h3 h4 h1234 h1235 h1245 h1345 h2345
         first
         | linarith
-        | exact h1234 (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption)⟩)
-        | exact h1235 (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption)⟩)
-        | exact h1245 (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption)⟩)
+        | exact h1234 (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+            by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+            lt_of_le_of_ne (by assumption) (by assumption),
+            lt_of_le_of_ne (by assumption) (by assumption)⟩)
+        | exact h1235 (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+            by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+            lt_of_le_of_ne (by assumption) (by assumption),
+            lt_of_le_of_ne (by assumption) (by assumption)⟩)
+        | exact h1245 (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+            by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+            lt_of_le_of_ne (by assumption) (by assumption),
+            lt_of_le_of_ne (by assumption) (by assumption)⟩)
         | exact h1345 (Or.inl ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)
-        | exact h1345 (Or.inr ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)
-        | exact h2345 (Or.inl ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)
-        | exact h2345 (Or.inr ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)))
+        | exact h2345 (Or.inl ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)))
 
 set_option maxHeartbeats 2000000 in
 private theorem run6_025b_lt_half2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -1096,18 +1101,24 @@ private theorem run6_025b_lt_half2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
        show (5 : ZMod 6) + 3 = 2 from by decide, show (5 : ZMod 6) + 4 = 3 from by decide,
        show (5 : ZMod 6) + 5 = 4 from by decide]
      first
-     | exact Or.inl hlt05
      | exact Or.inr (Or.inl hlt05)
-     | exact Or.inr (Or.inr (Or.inl hlt05))
-     | exact Or.inr (Or.inr (Or.inr hlt05))
      | (refine lexClause_of_v025b_strict F hD _ ?_
         rintro ⟨h1, h2, h3, h4⟩
         simp only [hc0, hc1, h205.2.1, h205.2.2] at h1 h2 h3 h4 h1234 h1235 h1245 h1345 h2345
         first
         | linarith
-        | exact h1234 (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption)⟩)
-        | exact h1235 (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption)⟩)
-        | exact h1245 (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption), by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption)⟩)
+        | exact h1234 (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+            by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+            lt_of_le_of_ne (by assumption) (by assumption),
+            lt_of_le_of_ne (by assumption) (by assumption)⟩)
+        | exact h1235 (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+            by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+            lt_of_le_of_ne (by assumption) (by assumption),
+            lt_of_le_of_ne (by assumption) (by assumption)⟩)
+        | exact h1245 (Or.inl ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+            by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact h2lt.trans_le (by assumption),
+            lt_of_le_of_ne (by assumption) (by assumption),
+            lt_of_le_of_ne (by assumption) (by assumption)⟩)
         | exact h1345 (Or.inl ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)
         | exact h1345 (Or.inr ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)
         | exact h2345 (Or.inl ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)
@@ -1180,24 +1191,28 @@ private theorem run6_025b_gt_half {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
        show (1 : ZMod 6) + 5 = 0 from by decide,
        show (2 : ZMod 6) + 1 = 3 from by decide, show (2 : ZMod 6) + 2 = 4 from by decide,
        show (2 : ZMod 6) + 3 = 5 from by decide, show (2 : ZMod 6) + 4 = 0 from by decide,
-       show (2 : ZMod 6) + 5 = 1 from by decide,
-       show (5 : ZMod 6) + 5 = 4 from by decide]
+       show (2 : ZMod 6) + 5 = 1 from by decide]
      first
      | exact Or.inl hlt50
-     | exact Or.inr (Or.inl hlt50)
-     | exact Or.inr (Or.inr (Or.inl hlt50))
      | exact Or.inr (Or.inr (Or.inr hlt50))
      | (refine lexClause_of_v025b_strict F hD _ ?_
         rintro ⟨h1, h2, h3, h4⟩
         simp only [hc0, hc1, h205.2.1, h205.2.2] at h1 h2 h3 h4 h1234 h1235 h1245 h1345 h2345
         first
         | linarith
-        | exact h1234 (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt⟩)
-        | exact h1235 (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt⟩)
-        | exact h1245 (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt⟩)
-        | exact h1345 (Or.inr ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)
+        | exact h1234 (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+            lt_of_le_of_ne (by assumption) (by assumption),
+            by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+            lt_of_le_of_ne (by assumption) (by assumption)⟩)
+        | exact h1235 (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+            lt_of_le_of_ne (by assumption) (by assumption),
+            by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+            lt_of_le_of_ne (by assumption) (by assumption)⟩)
+        | exact h1245 (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+            lt_of_le_of_ne (by assumption) (by assumption),
+            by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+            lt_of_le_of_ne (by assumption) (by assumption)⟩)
         | exact h1345 (Or.inl ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)
-        | exact h2345 (Or.inr ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)
         | exact h2345 (Or.inl ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)))
 
 set_option maxHeartbeats 2000000 in
@@ -1243,18 +1258,24 @@ private theorem run6_025b_gt_half2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
        show (5 : ZMod 6) + 3 = 2 from by decide, show (5 : ZMod 6) + 4 = 3 from by decide,
        show (5 : ZMod 6) + 5 = 4 from by decide]
      first
-     | exact Or.inl hlt50
-     | exact Or.inr (Or.inl hlt50)
-     | exact Or.inr (Or.inr (Or.inl hlt50))
      | exact Or.inr (Or.inr (Or.inr hlt50))
      | (refine lexClause_of_v025b_strict F hD _ ?_
         rintro ⟨h1, h2, h3, h4⟩
         simp only [hc0, hc1, h205.2.1, h205.2.2] at h1 h2 h3 h4 h1234 h1235 h1245 h1345 h2345
         first
         | linarith
-        | exact h1234 (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt⟩)
-        | exact h1235 (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt⟩)
-        | exact h1245 (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt, by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt⟩)
+        | exact h1234 (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+            lt_of_le_of_ne (by assumption) (by assumption),
+            by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+            lt_of_le_of_ne (by assumption) (by assumption)⟩)
+        | exact h1235 (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+            lt_of_le_of_ne (by assumption) (by assumption),
+            by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+            lt_of_le_of_ne (by assumption) (by assumption)⟩)
+        | exact h1245 (Or.inr ⟨by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+            lt_of_le_of_ne (by assumption) (by assumption),
+            by first | exact lt_of_le_of_ne (by assumption) (by assumption) | exact lt_of_le_of_lt (by assumption) h2gt,
+            lt_of_le_of_ne (by assumption) (by assumption)⟩)
         | exact h1345 (Or.inr ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)
         | exact h1345 (Or.inl ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)
         | exact h2345 (Or.inr ⟨lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption), lt_of_le_of_ne (by assumption) (by assumption)⟩)
