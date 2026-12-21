@@ -85,7 +85,7 @@ lemma Y_ge_B {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)
     linarith
   · refine le_trans ?_ (Y_ge_d k θ z)
     apply mul_le_mul_of_nonneg_left _ hk0.le
-    unfold U; push_neg at hθ; nlinarith
+    unfold U; push Not at hθ; nlinarith
 
 lemma Y_pos {k θ z : ℝ} (hk0 : 0 < k) (hθ1 : θ < 13 / 20) : 0 < Y k θ z :=
   lt_of_lt_of_le (mul_pos hk0 (U_pos hθ1)) (Y_ge_d k θ z)
@@ -146,7 +146,7 @@ lemma core_alg (n k θ z U P S Y G T : ℝ) (hk : 0 < k) (hθ : 0 < θ) (hz : 0 
       nlinarith [this, mul_pos hk hθ]
   have hX : 0 < S / (θ * (k * P)) - 1 := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have h2 : G * (S / (θ * (k * P)) - 1) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hG.le hc
     have h3 : S ^ 2 / z ≤ 1 / T := by
       rw [div_le_div_iff₀ hz hT]; rw [le_div_iff₀ (by positivity)] at hT1; nlinarith
@@ -181,7 +181,7 @@ lemma core_alg (n k θ z U P S Y G T : ℝ) (hk : 0 < k) (hθ : 0 < θ) (hz : 0 
   refine ⟨?_, ?_, ha⟩
   · have hS2 : 0 < S ^ 2 := by positivity
     have : (n * P - z * U) * S ^ 2 < 0 := by nlinarith
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith [mul_nonneg (sub_nonneg.2 hc) hS2.le]
   · have hTT2 : 1 / (k * θ * z * P / (S ^ 2 * Y)) ≤ 1 / T :=
       one_div_le_one_div_of_le hT hT2
@@ -212,7 +212,7 @@ lemma core_alg (n k θ z U P S Y G T : ℝ) (hk : 0 < k) (hθ : 0 < θ) (hz : 0 
       exact mul_le_mul_of_nonneg_right this hS2.le
     have h8 : k * U * S ^ 2 * (n - θ * z) < 0 := by nlinarith
     have h9 : 0 < k * U * S ^ 2 := by positivity
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     exact absurd h8 (not_lt.2 (mul_nonneg h9.le (sub_nonneg.2 hc)))
 
 /-- Wall18 consequences (A204 section 1c, (7) and the `F₀` inequality). -/

@@ -254,7 +254,7 @@ theorem openP1_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
     have hqP := qP_pos N hN hD.hOB L H G hL hPT
     have := below N L G hqP (qT_of N L H G h0T hXT hPT)
     linarith
-  have hCP := WallGN.CP_nonpos N hN hD.hOB L H hs ht hhk hha hHM hord
+  have hCP := WallGN.CP_nonpos N hN hD.hOB L H hs hhk hha hHM hord
   obtain ⟨hAC, -⟩ := rowsC N hN hD.ha2 hD.hb0 L H ht hg hL hF0
   have hUC := WallGN.UC_neg N hN hD.hOB hD.hZ L H ht hg hL hF0 hCP hAC
   have hGpos := WallGN.G_pos N L H ht hck.le hD.hOB.2.2 hUC hCP hAC

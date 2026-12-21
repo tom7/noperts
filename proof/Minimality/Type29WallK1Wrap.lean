@@ -400,7 +400,7 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
     have := hMH hs1.le (by linarith) hhk; linarith [mul_comm b k]
   have hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h) := by
     have := hOS hs1.le hq hJ; linarith
-  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs1 ht hhk hha hHM hordS
+  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs1 hhk hha hHM hordS
   obtain ⟨hgn1, hgn2⟩ := hGN hs1 hq hJ
   have hK_gt_h : h < k * a - h * c := (hK2S hs1 hq hJ htcse hm1ne).1
   have hSZ : k * a - h * c < h * s := hSZS hs1 hq hJ htcse hm1ne hk_ge

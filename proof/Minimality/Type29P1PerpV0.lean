@@ -467,7 +467,7 @@ theorem perpV0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
         hf4_ge.lt_or_eq.imp id fun heq => ⟨heq.symm, by
           rw [Fq2 4, ffp_4]; exact mul_pos hD (by linarith [H.hk])⟩
       exact hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj
-        (rim1235 N hf0 hf1 hf1' hf1'' hf2 hf3 hf4 hf5 hf6 hf7 hf8 z21 z31 z51 z51'))
+        (rim1235 N hf0 hf1 hf1' hf1'' hf2 hf3 hf4 hf5 hf6 hf7 hf8 z21 z31 z51))
   -- Step 6: v ≤ b/a via PRows.exchange2
   have hEP : 0 ≤ ⟪x 0 - x 5, x 3 - x 4⟫ := by
     have h1 : N.h0 < -N.a0 := by linarith [L.ha, L.hh]

@@ -10,7 +10,7 @@ namespace G10.P_S7b
 
 theorem sq_le_of (a b : ℝ) (hb : 0 ≤ b) (h : a ^ 2 ≤ b ^ 2) : a ≤ b := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   nlinarith
 
 /-- case (a): upper support t0, lower support t0 nu. -/
@@ -102,7 +102,7 @@ theorem L_sig (r y l k : ℝ) (hr0 : 0 ≤ r) (hy : 469 / 1000 < y) (hl : 0 < l)
   have hk0 : 0 < k := by linarith
   have h1 : r * (k * (1 + l) ^ 2 * y) ≤ l := (le_div_iff₀ (by positivity)).1 hr
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hu : 0 ≤ r * (1 + l) ^ 2 := by positivity
   have h2 : (1065 / 10000) * k < (r * (1 + l) ^ 2) * k := by nlinarith
   have h3 : (r * (1 + l) ^ 2) * k * y ≤ l := by nlinarith
@@ -116,12 +116,12 @@ theorem L_h (r y l h : ℝ) (hr0 : 0 ≤ r) (hy : 469 / 1000 < y) (hy1 : y < 1) 
   by_cases hc : 1 / 2 ≤ h
   · have h2 := hh hc
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hu : 0 ≤ h ^ 2 * r := by positivity
     have : 1296 / 10000 * y * (3 * (1 + l)) < h ^ 2 * r * (3 * (1 + l)) :=
       mul_lt_mul_of_pos_right hcon (by linarith)
     nlinarith
-  · push_neg at hc
+  · push Not at hc
     have hr1 : r ≤ 1065 / 10000 := by nlinarith [sq_nonneg l]
     have hh2 : h ^ 2 ≤ 1 / 4 := by nlinarith
     nlinarith [mul_le_mul hh2 hr1 hr0 (by norm_num : (0:ℝ) ≤ 1 / 4)]
@@ -134,7 +134,7 @@ theorem L_Bt (B0 δ f x w T ζ q k l z y t0 : ℝ) (hB0 : 0 < B0) (hδ : 0 < δ)
     B0 * t0 ≤ 513 / 1000 * (1 + l) ∧ B0 * t0 ≤ 531 / 1000 := by
   have hζ0 : 0 ≤ ζ := by linarith
   have hζ : ζ ≤ 21323 / 10000 := by
-    by_contra hc; push_neg at hc; nlinarith
+    by_contra hc; push Not at hc; nlinarith
   have hw0 : 0 ≤ w := by rw [hw]; positivity
   have hx0 : 0 ≤ x := by rw [hx]; positivity
   have hT1 : T ≤ 564 / 10000 := by linarith
@@ -176,7 +176,7 @@ theorem L_delta (δ h τ B0 α l B1 y η p ζ : ℝ) (hτ : τ = δ / h) (h0 : 0
     have h3 : (1 + l) * τ / B0 * B0 = (1 + l) * τ := by field_simp
     nlinarith [(div_le_iff₀ hB0).1 (le_trans hα (by linarith : α ≤ l * B1))]
   have hB1p : 0 ≤ B1 := by
-    by_contra hc; push_neg at hc; nlinarith [mul_neg_of_neg_of_pos hc hy0]
+    by_contra hc; push Not at hc; nlinarith [mul_neg_of_neg_of_pos hc hy0]
   have h4 : l * B1 ≤ 101 / 1000 * (1 - y) := by nlinarith
   nlinarith [mul_le_mul_of_nonneg_left h4 hB0.le]
 
@@ -216,7 +216,7 @@ theorem L_rYp (N M x w l r f J : ℝ) (hx : 0 < x) (hw : 0 < w) (hl : 0 < l) (hr
   have h1 : r * (l + r) * (N - x ^ 2) ≤ (r * x + J) * (1 + f - J - (l + r) * x) := by nlinarith
   have hE : 0 < 1 + f - J - (l + r) * x := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have h3 : 0 < r * (l + r) * (N - x ^ 2) := by positivity
     nlinarith [mul_nonneg (by positivity : (0:ℝ) ≤ r * x + J) (neg_nonneg.2 hc)]
   have h2 : w * (1 + f - J - (l + r) * x) ≤ (l + r) * (M - x * w) := by nlinarith
@@ -257,7 +257,7 @@ theorem L_q (m z q : ℝ) (hq : q = m * (1 - z)) (hm : 36 / 100 < m) (hz : z ≤
 
 theorem L_Mx (M N x w : ℝ) (hx : 0 < x) (h1 : (M - x * w) * N ≤ M * (N - x ^ 2)) : M * x ≤ w * N := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith [mul_lt_mul_of_pos_left hc hx]
 
 theorem L_lz (l y ζ : ℝ) (hy : 0 < y) (hζ0 : 0 ≤ ζ) (hly : l ≤ 101 / 1000 * y) (hyζ : y * ζ ≤ 1) :
@@ -267,7 +267,7 @@ theorem L_sS (σ s y : ℝ) (hy : 469 / 1000 < y) (hX : σ ^ 2 * s ^ 2 * y ≤ 1
     σ * s ≤ 4766 / 10000 := by
   apply sq_le_of _ _ (by norm_num)
   by_contra hc
-  push_neg at hc
+  push Not at hc
   have e : (σ * s) ^ 2 = σ ^ 2 * s ^ 2 := by ring
   nlinarith [mul_lt_mul_of_pos_right hc (show 0 < y by linarith)]
 
@@ -276,7 +276,7 @@ variable {P : Par}
 
 theorem L_B1 (B1 y : ℝ) (h : B1 * y = 1 - y) (hy : 469 / 1000 < y) (hy1 : y < 1) : B1 ≤ 1133 / 1000 := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith [mul_lt_mul_of_pos_right hc (show 0 < y by linarith)]
 
 theorem Ivec_le (hl0 : 0 < P.l) (ht0p : 0 < P.t0) (hYp0 : 0 < P.Yp) (hYp1 : P.Yp < 1) (hh0 : 0 < P.h)

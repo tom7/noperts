@@ -45,7 +45,7 @@ lemma red_h4 {Y Yl w q : ℝ} (hYl : 0 < Yl) (hY : Yl ≤ Y) (hw : 0 ≤ w)
       le_trans (mul_le_mul_of_nonneg_right hY (by linarith)) h
     have : 1 - q ≤ w / Yl := by rw [le_div_iff₀ hYl]; linarith
     linarith
-  · push_neg at hq
+  · push Not at hq
     have : 0 ≤ w / Yl := div_nonneg hw hYl.le
     linarith
 
@@ -88,7 +88,7 @@ lemma red_h3 {Y Yl w K T S2 z l B V k : ℝ} (hYl : 0 < Yl) (hY : Yl ≤ Y) (hw 
     have : 1 - w / Yl ≤ K * (1 + z / B) / V := by
       rw [le_div_iff₀ hVpos]; linarith
     linarith
-  · push_neg at hwY
+  · push Not at hwY
     have : 1 < w / Yl := by
       rw [lt_div_iff₀ hYl]; linarith
     linarith
@@ -101,7 +101,7 @@ lemma Y45_aux {k θ z Y : ℝ} (hk0 : 0 < k) (hθ0 : 0 < θ) (hB : 837 / 1000 �
   · have h1 : 45 / 100 ≤ 1 - θ := by nlinarith [mul_nonneg hθ0.le (sub_nonneg.2 hB)]
     nlinarith
   · have h1 : 45 / 100 ≤ θ * B := by
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       nlinarith [mul_nonneg (sub_nonneg.2 h) (show 0 ≤ B by linarith)]
     nlinarith
 
@@ -506,7 +506,7 @@ lemma gl_mid {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k 
     obtain ⟨b1, b2, b3, b4⟩ := h8
     by_cases h64 : 16 / 25 ≤ z
     · have := b4 h64; unfold n at this; exact this
-    · push_neg at h64
+    · push Not at h64
       have := b3 (by linarith) h64.le; unfold n at this; nlinarith
   have hGa := gl_end hk hz0 hz1 hn
   have hGb : Gl k (1 / (2 - (1 - k) * z)) z < 1 := by
@@ -816,7 +816,7 @@ lemma fr_low5 {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k
   by_cases h : z ≤ 1 / 5
   · have := b1 hz0 h; unfold n at this
     exact fr_core hk hk1 this.le (by norm_num) (by norm_num) hθ5 hθ1 hz0 hz1 (hu44 hz0 h)
-  · push_neg at h
+  · push Not at h
     have := b2 h.le hz1; unfold n at this
     exact fr_core hk hk1 this.le (by norm_num) (by norm_num) hθ5 hθ1 hz0 hz1 (hu46 h.le hz1)
 
@@ -826,7 +826,7 @@ lemma fr_low {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k 
   have hz : 0 < z := by linarith
   have hC : 0 < 2 - (1 - k) * z := by nlinarith
   have hθp : 0 < θ := by
-    by_contra h; push_neg at h
+    by_contra h; push Not at h
     nlinarith [mul_nonpos_of_nonpos_of_nonneg h hC.le]
   have hθ5 : 1 / 2 ≤ θ := by nlinarith [mul_nonneg (sub_nonneg.2 hk1.le) hz.le]
   exact fr_low5 hk hk1 h8 hθ5 hθ1 hz0 hz1
@@ -1331,7 +1331,7 @@ theorem sec3_false {k θ z : ℝ} (hk1 : k < 1) (hk62 : 62 / 100 ≤ k)
     unfold Gl at hg
     have e : (S k θ z + z) = S k θ z + z := rfl
     linarith
-  · push_neg at hz8
+  · push Not at hz8
     by_cases hz58 : 58 / 100 ≤ z
     · -- 3b
       rcases le_total (θ * (2 - (1 - k) * z)) 1 with hθc | hθc
@@ -1349,7 +1349,7 @@ theorem sec3_false {k θ z : ℝ} (hk1 : k < 1) (hk62 : 62 / 100 ≤ k)
         unfold Gr at hg
         linarith
     · -- 3a
-      push_neg at hz58
+      push Not at hz58
       have hn484 := n_bound484 h8 hz0 hz58.le
       have hB837 : 837 / 1000 ≤ 1 - (1 - k) * z := by nlinarith
       have hY45 := Y45_aux hk0 hθ hB837 hYU hYB
@@ -1360,7 +1360,7 @@ theorem sec3_false {k θ z : ℝ} (hk1 : k < 1) (hk62 : 62 / 100 ≤ k)
         by_cases hzh : z ≤ 1 / 2
         · refine ⟨(1 - θ + 2 * θ * z) ^ 2 / 4, ?_, fun _ => rfl, fun h => absurd h (not_lt.2 hzh)⟩
           unfold sig1; rw [if_pos hzh]; unfold U; exact le_refl _
-        · push_neg at hzh
+        · push Not at hzh
           exact ⟨z ^ 2, (sig1_bounds hk0 hk1 hθ hθk hzh hz1).1, fun h => absurd h (not_le.2 hzh),
             fun _ => rfl⟩
       obtain ⟨σ, hσle, hσ1, hσ2⟩ := hσ
@@ -1370,7 +1370,7 @@ theorem sec3_false {k θ z : ℝ} (hk1 : k < 1) (hk62 : 62 / 100 ≤ k)
         have hr' : 1 ≤ Fl k θ z σ := by unfold Fl; exact hr
         by_cases hzh : z ≤ 1 / 2
         · rw [hσ1 hzh] at hr'; exact absurd hr' (not_le.2 (fl_low hk62 hk1 h8 hθ0.le hθc hz0 hzh))
-        · push_neg at hzh
+        · push Not at hzh
           rw [hσ2 hzh] at hr'
           exact absurd hr' (not_le.2 (fl_mid hk62 hk1 h8 hθ0.le hθc hzh hz58.le))
       · have hYl : 0 < k * (θ * (1 - (1 - k) * z)) := by positivity
@@ -1382,7 +1382,7 @@ theorem sec3_false {k θ z : ℝ} (hk1 : k < 1) (hk62 : 62 / 100 ≤ k)
         by_cases hzh : z ≤ 1 / 2
         · rw [hσ1 hzh] at hr'
           exact absurd hr' (not_le.2 (fr_low hk62 hk1 h8 hθ1.le hθc hz0 hzh))
-        · push_neg at hzh
+        · push Not at hzh
           rw [hσ2 hzh] at hr'
           exact absurd hr' (not_le.2 (fr_mid hk62 hk1 h8 hθ1.le hθc hzh hz58.le))
 

@@ -653,7 +653,7 @@ theorem fld_hτ (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N
   have hg0 := hg.ne'
   have hh := N.hh0
   have hh0 := hh.ne'
-  have hid : vDG3 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t =
+  have hid : vDG3 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 =
       (1 + -N.a2 - N.h2) * N.h0 * (1 + (parOf N).f - (parOf N).tau) := by
     simp only [vDG3, Par.tau, pδ, pf, ph]; field_simp; ring
   rw [hid] at hv

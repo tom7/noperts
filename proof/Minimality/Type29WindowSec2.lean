@@ -62,7 +62,7 @@ lemma core2 (n k θ z U P S Y G T : ℝ) (hk : 0 < k) (hθ : 0 < θ) (hz : 0 < z
       nlinarith [this, mul_pos hk hθ]
   have hX : 0 < S / (θ * (k * P)) - 1 := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have h2 : G * (S / (θ * (k * P)) - 1) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hG.le hc
     have h3 : S ^ 2 / z ≤ 1 / T := by
       rw [div_le_div_iff₀ hz hT]; rw [le_div_iff₀ (by positivity)] at hT1; nlinarith
@@ -624,13 +624,13 @@ theorem bounds8_of {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hk62 : 62 / 100 �
     have := red_theta0 hk62 hk1 hθ0 hθ1 hz0 hz1 E1 E2
     rw [hk']; exact this
   refine ⟨fun a b => ?_, fun a b => ?_, fun a b => ?_, fun a => ?_⟩
-  · by_contra hc; push_neg at hc
+  · by_contra hc; push Not at hc
     have := num1 (n k) z a b hc hN1; linarith
-  · by_contra hc; push_neg at hc
+  · by_contra hc; push Not at hc
     have := num2 (n k) z a b hc hN1; linarith
-  · by_contra hc; push_neg at hc
+  · by_contra hc; push Not at hc
     have := num3 (n k) z a b hc hN1; linarith
-  · by_contra hc; push_neg at hc
+  · by_contra hc; push Not at hc
     obtain ⟨t, ht0', rfl⟩ : ∃ t, 0 ≤ t ∧ z = t ^ 2 :=
       ⟨Real.sqrt z, Real.sqrt_nonneg _, (Real.sq_sqrt (by linarith)).symm⟩
     have ht0 : 4 / 5 ≤ t := by nlinarith
