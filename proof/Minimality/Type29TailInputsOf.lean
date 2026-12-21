@@ -25,7 +25,7 @@ namespace Minimality.H29.TailInputsOf
 
 open Minimality.H29.ThetaTails
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 500000 in
 /-- The A202 §1b / A203 §1a chain on ratio rows. -/
 theorem chain {k m l h τ f r T v y j ζ α : ℝ}
     (hh : 0 < h) (hhk : h < k) (hk1 : k < 1) (hl : 0 < l) (hlm : l < m) (hmk : m < k)
@@ -349,7 +349,6 @@ lemma cK (hk : 0 < k) (hm : 0 < m) :
 
 end conv
 
-set_option maxHeartbeats 1000000 in
 theorem tail_of_explicit {k m l h T v y ζ r : ℝ}
     (hh : 0 < h) (hhk : h < k) (hk1 : k < 1) (hm : 0 < m) (hmk : m < k) (hl : 0 < l) (hlm : l < m)
     (hT : 0 < T) (hv : 0 < v) (hy : 0 < y) (hy1 : y < 1) (hζ1 : 1 ≤ ζ) (hζk : m * ζ < k)
@@ -425,7 +424,6 @@ theorem tail_of_explicit {k m l h T v y ζ r : ℝ}
 Metric atoms (all divided by `YY`): `x = F.Y`, `w = R.Y`, `N = F.F`, `M = F.R`, `L = R.R` with
 `F = (X + fY)/l`, `R = Z - X`.  `B = 1 - hτ + f` is `B0`.  The rows are the A202 §1a metric inputs. -/
 
-set_option maxHeartbeats 8000000 in
 theorem tail_raw {k m l h τ f r J μ x w N M L : ℝ}
     (hh : 0 < h) (hhk : h < k) (hk1 : k < 1) (hl : 0 < l) (hlm : l < m) (hmk : m < k)
     (hf : 0 < f) (hτ : 0 < τ) (hr0 : 0 < r) (hr1 : r < 1) (hrz : r < 1 - l / m)
@@ -656,7 +654,7 @@ lemma ti_norm {A B YY : ℝ} (hY : 0 < YY) (h : A * YY ≤ B * YY) : A ≤ B := 
 
 variable {x : Fin 7 → ℝ³}
 
-set_option maxHeartbeats 8000000 in
+set_option maxHeartbeats 350000 in
 /-- **`tailInputs_of`**: on the main side, off both ties, with `1 < s` and `k < 1`, the A203 §1a reduced inputs
 hold with `θ = g l / k`, `z = 1/g` (`g = 1+c-k`, `l = h/(a-h)`), `r = (s-1) l`. -/
 theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)

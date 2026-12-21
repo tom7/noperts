@@ -43,9 +43,11 @@ lemma fac0 (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk 
       u * ((k * a - h * c) * (b * (1 + c - k) + (a - h) * e)) := by
     rw [ffp_0]; unfold V1 V2; ring
   have p1 : 0 < (h * (1 + c - k) - u) * ((a - h) * ((1 + c - k) * (k * b + h * e) + e * (k * a - h * c))) :=
-    mul_pos (by linarith) (mul_pos (by linarith) (by nlinarith [mul_pos hg (mul_pos hk hb), mul_pos hg (mul_pos hh he), mul_pos he (by linarith : 0 < k * a - h * c)]))
+    mul_pos (sub_pos.mpr hu1) (mul_pos (sub_pos.mpr hha)
+      (add_pos (mul_pos hg (add_pos (mul_pos hk hb) (mul_pos hh he)))
+        (mul_pos he (hh.trans hK))))
   have p2 : 0 < u * ((k * a - h * c) * (b * (1 + c - k) + (a - h) * e)) :=
-    mul_pos hu0 (mul_pos (by linarith) (by nlinarith [mul_pos hb hg, mul_pos (by linarith : 0 < a - h) he]))
+    mul_pos hu0 (mul_pos (hh.trans hK) (add_pos (mul_pos hb hg) (mul_pos (sub_pos.mpr hha) he)))
   have : 0 < h * (1 + c - k) * (-(ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 0)) := by rw [hid]; linarith
   have := pos_of_mul_pos_right this (mul_pos hh hg).le
   linarith
@@ -131,7 +133,6 @@ def WallTauN {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
 
 variable {x : Fin 7 → ℝ³}
 
-set_option maxHeartbeats 1600000 in
 theorem wallTau_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
@@ -165,9 +166,9 @@ theorem wallTau_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
   have hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h) := by
     have := hOS hs.le hq hJ; linarith
   have hLpos : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c) := by
-    nlinarith [mul_pos H.hs (sub_pos.2 hhk)]
+    linarith only [hordS, mul_pos H.hs (sub_pos.2 hhk)]
   have h4' : h * (1 + c) ≤ k * a := by linarith only [hK, H.hh]
-  have hal : 0 < h * c + a * (1 - k) := by nlinarith [mul_pos H.hh H.hc, mul_pos H.ha (sub_pos.2 hk1)]
+  have hal : 0 < h * c + a * (1 - k) := add_pos (mul_pos H.hh H.hc) (mul_pos H.ha (sub_pos.2 hk1))
   have hJ' : a * (k - 1) - h * c < 0 := by linarith only [hJ]
   have hG : GuardT a b h c e k s t := ⟨hs, ht, hg, hhk, hha, hHM, hck.le, h4', hal, hUU'⟩
   have hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
@@ -190,16 +191,14 @@ theorem wallTau_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
     have hs0 : 0 < s := H.hs
     have h1t : 0 < 1 - t := sub_pos.2 ht
     have key : 0 < s * ((1 + c - k) * xP + e * yP) := by
-      nlinarith [mul_nonneg hg.le (by linarith only [hcp] : 0 ≤ s * xP - (1 - t) * yP),
+      linarith only [mul_nonneg hg.le (by linarith only [hcp] : 0 ≤ s * xP - (1 - t) * yP),
         mul_pos (mul_pos hg h1t) hYP, mul_pos (mul_pos hs0 H.he) hYP]
     exact pos_of_mul_pos_right key hs0.le
   obtain ⟨u, hu0, hu1, hfin⟩ := pick_u (m := (a - h) * ((1 + c - k) * xP + e * yP)) (d := h * (1 + c - k))
     (L := ⟪x 3 - x 4, x 3 - x 4⟫) (mul_pos (by linarith only [hha]) hMc) (mul_pos H.hh hg) real_inner_self_nonneg
   have hb1 : 0 < 1 - b - h + a := by have := N.t345_0; simp only [a, b, h]; linarith
   -- the view
-  have hh1 : h < 1 := by
-    have := Edge34.hk_of H h1 hq; rcases lt_or_eq_of_le h1 with h' | h'; exact h'
-    exfalso; have hk1' := hk1; subst_vars; linarith
+  have hh1 : h < 1 := hhk.trans hk1
   have hrows := rows1435 N hN (v1 := V1 a h c k u) (v2 := V2 a h e) (v3 := u) (x 1 - x 3) hu0
     (Dn_of_p LtN (Or.inl (fac0 H.ha H.hb H.hh H.hc H.he H.hk hha hg hK hu0 hu1)))
     (Dn_of_p LtN (Or.inl (fac1 H.hh hha hu1)))

@@ -165,7 +165,7 @@ private lemma expand_in_frame {e1 e2 e3 : ℝ³} {so : ℝ}
     · exact (mul_eq_zero.1 h2).resolve_left hso_ne
   exact sub_eq_zero.1 hu0
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 500000 in
 /-- A206 section 2 in an orthonormal frame `(e1, e2, e3)` (orientation `so ∈ {1, -1}`) scaled by `Rlen > 0` around `o`.
 Also handles the referee's gap at `p = 1, v > 1, B * (v - 1) ≥ j`: choosing `B` to avoid equality
 puts `J` strictly inside triangle `(I, F, V)` when `B * (v - 1) > j`, and keeps it a strict corner
@@ -654,7 +654,9 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
           filter_upwards with ε; rw [hdet_n]
           have e : (-u - v - ε * (0 - 0)) * (0 - j - ε * B * (0 - 0)) -
               (w - j - ε * B * (0 - 0)) * (1 - v - ε * (0 - 0)) = (u + 1) * j + (v - 1) * w := by ring
-          rw [e]; nlinarith
+          rw [e]
+          exact add_pos_of_pos_of_nonneg (mul_pos (by linarith only [hu]) hj)
+            (mul_nonneg (sub_nonneg.mpr hv) (hj.le.trans hwj))
         filter_upwards [e0, hV_VT, hV_JV] with ε h0 h1 h2
         exact hcorner ε v j 0 1 0 0 (-u) w 0 (by simpa [pt] using hJ) (by simpa [pt] using hT) h0 h1 h2
       filter_upwards [ev_F, ev_J, ev_V] with ε hF' hJ' hV'
@@ -723,7 +725,8 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
           exact sub_pos.1 (pos_of_mul_pos_right this hj.le)
       have hTVO : 0 < (u + v) * (j - oy) + (w - j) * (v - ox) := by
         rcases hoyj.lt_or_eq with hylt | hyeq
-        · nlinarith [sub_pos.2 hylt, sub_nonneg.2 hwj, sub_pos.2 hox_lt_v]
+        · exact add_pos_of_pos_of_nonneg (mul_pos (by linarith only [hu, hv]) (sub_pos.mpr hylt))
+            (mul_nonneg (sub_nonneg.mpr hwj) (sub_pos.mpr hox_lt_v).le)
         · have hwl : j < w := lt_of_le_of_lt (hyeq ▸ le_refl _) hoyw
           rw [hyeq]; simp only [sub_self, mul_zero, zero_add]
           exact mul_pos (sub_pos.2 hwl) (sub_pos.2 hox_lt_v)
@@ -732,7 +735,9 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
         filter_upwards with ε; rw [hdet_n]
         have e : (v - 1 - ε * (0 - 0)) * (w - 0 - ε * B * (0 - 0)) -
             (j - 0 - ε * B * (0 - 0)) * (-u - 1 - ε * (0 - 0)) = (v - 1) * w + (u + 1) * j := by ring
-        rw [e]; nlinarith
+        rw [e]
+        exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr hv) (hj.le.trans hwj))
+          (mul_pos (by linarith only [hu]) hj)
       have t1 : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
           0 < det3 (vec (v - 1) (j - 0) (0 - 0)) (vec (ox - 1) (oy - 0) (oz - 0)) (so • vec ε (ε * B) 1) := by
         have h := eventually_pos_affine (A := j * (1 - ox) + (v - 1) * oy)
@@ -771,7 +776,7 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
 
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 500000 in
 /-- A206 sections 1-2: `Transport.endgame` on the tie `t c = s e` with `0 < F0`. -/
 theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e))
@@ -1243,7 +1248,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
       (u := uu) (v := vv) (w := k * jj) (j := jj)
       (p := ry) (q := rx) (z := zy) (z' := t * zy / s)
       (ox := ro) (oy := h * jj) (oz := zO)
-      huu0 hvv1 (by have := mul_le_mul_of_nonneg_right hk1 hjj.le; linarith) hjj
+      huu0 hvv1 (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hk1 hjj.le) hjj
       hry_pos hry_le1 hrx_pos.le hrx_lt1
       hzy (div_pos (mul_pos H.ht hzy) H.hs)
       (mul_pos H.hh hjj)
@@ -1297,13 +1302,14 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
       (u := vv - 1) (v := 1 + uu) (w := jj) (j := k * jj)
       (p := 1 - rx) (q := 1 - ry) (z := t * zy / s) (z' := zy)
       (ox := 1 - ro) (oy := h * jj) (oz := -zO)
-      (by linarith) (by linarith)
-      (by have := mul_lt_mul_of_pos_right hk1 hjj; linarith) (mul_pos H.hk hjj)
-      (by linarith) (by linarith) (by linarith) (by linarith)
+      (sub_nonneg.mpr hvv1) (by linarith only [huu0])
+      (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hk1.le hjj.le) (mul_pos H.hk hjj)
+      (sub_pos.mpr hrx_lt1) (by linarith only [hrx_pos]) (sub_nonneg.mpr hry_le1)
+      (by linarith only [hry_pos])
       (div_pos (mul_pos H.ht hzy) H.hs) hzy
       (mul_pos H.hh hjj)
       (mul_le_mul_of_nonneg_right hhk.le hjj.le)
-      (by have : h * jj < 1 * jj := mul_lt_mul_of_pos_right (lt_trans hhk hk1) hjj; linarith)
+      (by simpa only [one_mul] using mul_lt_mul_of_pos_right (hhk.trans hk1) hjj)
       (by have e : (vv - 1) * (h * jj) + jj * (1 - ro) = jj * (1 + h * (vv - 1) - ro) := by ring
           rw [e]; exact mul_pos hjj hO_63)
       (by have e : k * jj * (1 - (1 - ro)) + (1 + uu - 1) * (h * jj) = jj * (k * ro + h * uu) := by ring

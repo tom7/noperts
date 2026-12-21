@@ -45,7 +45,6 @@ private lemma key_not_rev {q q2 q3 u v : ℝ³}
     exact Or.inl h2
   exact not_lt_of_ge hle hlt
 
-set_option maxHeartbeats 800000 in
 /-- **Rim `051463`** (`A185` §1, `j < 0`): outward signs `U = {0,1,2,4,6,7}`, `Dn = {3,5,8}`,
     and negated depths `z5 < z1`, `z5 < z6`, `z0 < z3 = z6`, `z3 < z6` at `q2`,
     plus either `z1 < z4` or `z6 < z4`. -/
@@ -207,7 +206,9 @@ theorem tieHK_gt_lex (N : NF29 x) (hOB : OB6 x)
         rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm (x 4 - x 1)]
       linarith
     have hlt_mul : a * ⟪x 3 - x 1, x 5 - x 1⟫ < a * ⟪x 5 - x 1, x 5 - x 1⟫ := by
-      nlinarith [mul_pos h356 hYY, H.hs]
+      have hj' := mul_nonpos_of_nonneg_of_nonpos H.hs.le hj
+      have hd' := congrArg (a * ·) hd
+      linarith only [hj', hd', mul_pos h356 hYY]
     exact lt_of_mul_lt_mul_left hlt_mul H.ha.le
   rcases hDv.lt_or_eq with hj_lt | hj_eq
   · -- Case j < 0: view (-Y, -X, Z) on rim 051463.
@@ -243,7 +244,7 @@ theorem tieHK_gt_lex (N : NF29 x) (hOB : OB6 x)
         have hd := congrArg (fun w => ⟪w, x 5 - x 1⟫) h6_eq
         simp only [inner_add_left, real_inner_smul_left] at hd
         have : ⟪x 4 - x 1, x 5 - x 1⟫ < ⟪x 6 - x 1, x 5 - x 1⟫ := by
-          nlinarith [mul_pos H.ht hYY, mul_nonneg (sub_pos.2 hs1).le hu]
+          linarith only [hd, mul_pos H.ht hYY, mul_nonneg (sub_pos.2 hs1).le hu]
         simp only [inner_neg_right, inner_sub_left] at this ⊢; linarith
     refine hn (rim051463 N (q := -(x 5 - x 1)) (q2 := -(x 4 - x 1)) (q3 := x 3 - x 1)
       ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)

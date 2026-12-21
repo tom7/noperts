@@ -882,6 +882,8 @@ private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNope
   have hy_pos : 0 < y := lt_of_lt_of_le zero_lt_one hy_ge1
   have hy_lt326 : y < (326 : ℝ) / 100 := lt_of_le_of_lt hy_le_R hR_lt
   have hK_lo : 1 ≤ K := by rw [hK_def]; exact le_max_left 1 k
+  have hy_le_Ky : y ≤ K * y := le_mul_of_one_le_left hy_pos.le hK_lo
+  have hKy_ge : 1 ≤ K * y := hy_ge1.trans hy_le_Ky
   have hd_nn : 0 ≤ d := by rcases hcase with ⟨_, _, rfl, _⟩ | ⟨_, _, rfl, _⟩ <;> norm_num
   have hcy_ge : 1 - v ≤ 1 - ((1 + ε) * x_ + J - ε * E) := by
     have hnu_eq : nu = ε * (x_ - E) := by
@@ -949,8 +951,9 @@ private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNope
                hHY, hYH, show ⟪Y_v, Y_v⟫ = YY from rfl]
     field_simp [hYY_pos.ne']; ring
   have hLn_pos : 0 < Ln := lt_of_lt_of_le (mul_pos (lt_trans zero_lt_one hR1) hDn_pos) hRD_le_L
-  have hL_le_p : Ln ≤ pn := by nlinarith only [hLn_eq_p, sq_nonneg w]
-  have hD_le_L : Dn ≤ Ln := by nlinarith only [hRD_le_L, hR1, hDn_pos]
+  have hL_le_p : Ln ≤ pn := by linarith only [hLn_eq_p, sq_nonneg w]
+  have hD_le_L : Dn ≤ Ln := by
+    exact (le_mul_of_one_le_left hDn_pos.le hR1.le).trans hRD_le_L
   -- Frame scaling
   have hNn_old : Nn_old = u ^ 2 * Nn := by rw [hNn_eq]; field_simp [hu_pos.ne']
   have hDn_old : Dn_old = u * Dn := by rw [hDn_eq]; field_simp [hu_pos.ne']
@@ -1050,14 +1053,14 @@ private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNope
           linarith only [h1, h2, h3, hlo1, hneg1]
         · have h1 : h * (y - R) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hh_pos.le (by linarith only [hy_le_R])
           have h2 : lam0 * z ≤ lam0 := by nlinarith only [hz_le_1d, hδ_nn, hlam0_pos]
-          have h3 : 1 ≤ K * y := by nlinarith only [hK_lo, hy_ge1]
+          have h3 : 1 ≤ K * y := hKy_ge
           have h4 : 0 ≤ lam0 / a := div_nonneg hlam0_pos.le ha_pos.le
           dsimp only [lam0] at h2 ⊢; linarith only [h1, h2, h3, h4]
       · -- i = 1 (0): 0
         change _ ≤ WallNeedle.Ival a b h c e k s t lam x_old w (Dn_old / Nn_old) 1 / (1 / u) ∧
                WallNeedle.Ival a b h c e k s t lam x_old w (Dn_old / Nn_old) 1 / (1 / u) ≤ _
         dsimp only [WallNeedle.Ival]; simp only [zero_div]
-        exact ⟨by linarith only [hlo_nn], by nlinarith only [hK_lo, hy_ge1, hε_pos, div_nonneg hlam0_pos.le ha_pos.le]⟩
+        exact ⟨by linarith only [hlo_nn], by linarith only [hKy_ge, hε_pos, div_nonneg hlam0_pos.le ha_pos.le]⟩
       · -- i = 2 (A): k * y - C + lam0 * Ay
         have heq : WallNeedle.Ival a b h c e k s t lam x_old w (Dn_old / Nn_old) 2 / (1 / u) =
             k * y - C + lam0 * Ay := by
@@ -1108,7 +1111,7 @@ private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNope
           have h1 : -(1 + ε) * ε ≤ lam0 * v := by dsimp only [lam0]; nlinarith only [hv_lb, hε_pos]
           have h2 : ε ^ 2 ≤ lo := le_trans (le_max_left _ _) (le_max_right _ _)
           linarith only [h1, h2, hy_ge1]
-        · have h1 : y ≤ K * y := by nlinarith only [hK_lo, hy_pos]
+        · have h1 : y ≤ K * y := hy_le_Ky
           linarith only [h1, hlam0_a]
       · -- i = 4 (X): ε + lam0 * ν
         have heq : WallNeedle.Ival a b h c e k s t lam x_old w (Dn_old / Nn_old) 4 / (1 / u) =
@@ -1123,7 +1126,7 @@ private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNope
           have hlo2 : ε ^ 2 ≤ lo := le_trans (le_max_left _ _) (le_max_right _ _)
           linarith only [h1, hlo2]
         · have hnu_ub : nu ≤ v := by linarith only [hw_def, hw_pos]
-          have h1 : 1 ≤ K * y := by nlinarith only [hK_lo, hy_ge1]
+          have h1 : 1 ≤ K * y := hKy_ge
           have h2 : lam0 * nu ≤ lam0 / a := le_trans (mul_le_mul_of_nonneg_left hnu_ub hlam0_pos.le) hlam0_a
           linarith only [h1, h2]
       · -- i = 5 (Y): lam0 = 1 + ε
@@ -1133,7 +1136,7 @@ private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNope
                WallNeedle.Ival a b h c e k s t lam x_old w (Dn_old / Nn_old) 5 / (1 / u) ≤ _
         rw [heq]; dsimp only [lam0]
         exact ⟨by linarith only [hε_pos, hlo_nn],
-               by nlinarith only [hK_lo, hy_ge1, div_nonneg hlam0_pos.le ha_pos.le]⟩
+               by linarith only [hKy_ge, div_nonneg hlam0_pos.le ha_pos.le]⟩
       · -- i = 6 (Q): 1 + ε + lam0 * (s * ν + t)
         have heq : WallNeedle.Ival a b h c e k s t lam x_old w (Dn_old / Nn_old) 6 / (1 / u) =
             1 + ε + lam0 * (s * nu + t) := by
@@ -1150,7 +1153,7 @@ private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNope
           have h1 : -ε ^ 2 ≤ 1 + ε + lam0 * (s * nu + t) := by dsimp only [lam0]; nlinarith only [hQ_lb, hε_pos]
           have hlo2 : ε ^ 2 ≤ lo := le_trans (le_max_left _ _) (le_max_right _ _)
           linarith only [h1, hlo2]
-        · have h1 : 1 ≤ K * y := by nlinarith only [hK_lo, hy_ge1]
+        · have h1 : 1 ≤ K * y := hKy_ge
           have h2 : lam0 * (s * nu + t) ≤ lam0 / a :=
             le_trans (mul_le_mul_of_nonneg_left hUY_raw hlam0_pos.le) hlam0_a
           linarith only [h1, h2]
@@ -2054,6 +2057,18 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       have := mul_le_mul_of_nonneg_right hby_le_w hcy_nn
       linarith only [this])
   -- Case split: k < 1 vs 1 ≤ k
+  have hYT_norm : w ≤ R * x_ := by rwa [hR_eq_sc] at hYT_sc
+  have close (hR_lt : R < (326 : ℝ) / 100) (hkR_lt_u1 : 1 ≤ k → k * R < u + 1) :=
+    a28_needle_close N hN LtN hge H.hh h1 H.hk H.he hs hhk hck hYY_pos
+      rfl rfl rfl rfl rfl rfl rfl rfl rfl hNn_pos hDn_pos hpn_pos hN_le_D hN_le_w
+      hD_lb_945 hD_lb_ex hN_cy_le_w hw_pos hw_ub hv_ub_a hx_pos hx_le_w
+      hUY_raw_sc (by convert hz_le_1d using 1)
+      hr_h hε_lt hR1 hR_lt hkR_lt_u1 hD_le_RN hRD_le_L hL_le_Rstar
+      hE_lt1 hJ_pos hYT_norm hXP_pos hAC_sc
+      (by simpa only [show (a - h) * (1 / (s - 1)) / h = R by rfl,
+                      show (a - h) * (1 / (s - 1)) = r by rfl,
+                      show (c - k) * (1 / (s - 1)) = C by rfl,
+                      show e / ((1 + c - k) * (1 / (s - 1))) = E by rfl] using hOA_sc)
   rcases lt_or_ge k 1 with hk1 | hk1
   · -- Branch 1: k < 1
     obtain ⟨-, hca⟩ := (hK2S hs hq hJ htcse hm1ne).2 hk1
@@ -2135,10 +2150,10 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       linarith only [h1', h2', h4']
     have hOA_bd : (k * R - C) * ((1 - v) / (1 + ε)) ≤ 1 + ε := by
       have hzA_ub : (1 - δ - r * x_ + h * w) - (k * w - C * x_ - ε * E) ≤ 1 + ε := by
-        have : 0 ≤ (k - h) * w := mul_nonneg (by linarith only [hhk]) hw_pos.le
-        have : 0 ≤ (r - C) * x_ := mul_nonneg (by linarith only [hCr]) hx_pos.le
-        have : ε * E ≤ ε := by nlinarith only [hε_pos, hE_lt1]
-        linarith only [hδ_nn, ‹0 ≤ (k - h) * w›, ‹0 ≤ (r - C) * x_›, ‹ε * E ≤ ε›]
+        have hkw := mul_nonneg (sub_nonneg.mpr hhk.le) hw_pos.le
+        have hrx := mul_nonneg (sub_nonneg.mpr hCr.le) hx_pos.le
+        have hεE := mul_le_of_le_one_right hε_pos.le hE_lt1.le
+        linarith only [hδ_nn, hkw, hrx, hεE]
       have hstep : (k * R - C) * Dn ≤ (1 + ε) * w := by
         have h1' : 0 ≤ (k - h) * (Ln - R * Dn) := mul_nonneg (by linarith only [hhk]) (by linarith only [hRD_le_L])
         have h2' := mul_le_mul_of_nonneg_right hzA_ub hw_pos.le
@@ -2220,23 +2235,13 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
           (k * w - u * x_) * ((k - 1) * w - u * x_) ≤ 0 := by
         by_contra hc; push Not at hc; linarith only [hflt_raw hk1, mul_pos (sub_pos.2 hc) hYY_pos]
       have hsq : -(k * w - u * x_) * ((k - 1) * w - u * x_) ≤ w ^ 2 / 4 := by
-        nlinarith only [sq_nonneg (u * x_ - (2 * k - 1) * w / 2)]
+        linarith only [sq_nonneg (u * x_ - (2 * k - 1) * w / 2)]
       linarith only [hle, hsq]
     have hexc := a28_excursion_lt hge H.hh h1 hk_gt hk1 hhk hR1 hR_lt
       (by dsimp only [R]; field_simp [H.hh.ne']) (by dsimp only [r, ε]) hC_eq hCr hr_lt hu_pos hε_pos hε_lt
       hkR_C hdenom hw_pos hw_ub hNn_pos hN_le_w hD_lb hN_le_D hD_le_RN hL_le_Rstar rfl
       (by rwa [hR_eq_sc] at hYT_sc) hW18_x hfar_lt_sc
-    exact a28_needle_close N hN LtN hge H.hh h1 H.hk H.he hs hhk hck hYY_pos
-      rfl rfl rfl rfl rfl rfl rfl rfl rfl hNn_pos hDn_pos hpn_pos hN_le_D hN_le_w
-      hD_lb_945 hD_lb_ex hN_cy_le_w hw_pos hw_ub hv_ub_a hx_pos hx_le_w
-      hUY_raw_sc (by convert hz_le_1d using 1)
-      hr_h hε_lt hR1 hR_lt (fun h => absurd h (not_le_of_gt hk1)) hD_le_RN hRD_le_L hL_le_Rstar
-      hE_lt1 hJ_pos (by convert hYT_sc using 1; dsimp only [x_, nu, E, u, g, ε]; ring)
-      hXP_pos hAC_sc
-      (by simpa only [show (a - h) * (1 / (s - 1)) / h = R by rfl,
-                      show (a - h) * (1 / (s - 1)) = r by rfl,
-                      show (c - k) * (1 / (s - 1)) = C by rfl,
-                      show e / ((1 + c - k) * (1 / (s - 1))) = E by rfl] using hOA_sc)
+    exact close hR_lt (fun h => absurd h (not_le_of_gt hk1))
       1 ((79 : ℝ) / 1000) ((201 : ℝ) / 1000) (max_eq_left hk1.le).symm hk_gt hδ_nn hexc
       (Or.inl ⟨hk1, rfl, rfl, rfl⟩)
   · -- Branch 2: 1 ≤ k
@@ -2285,21 +2290,11 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       have hle : u ^ 2 * Nn - k * u * Dn + u * x_ * (u * x_ - k * w) ≤ 0 := by
         by_contra hc; push Not at hc; linarith only [hraw, mul_pos (sub_pos.2 hc) hYY_pos]
       have hsq : -u * x_ * (u * x_ - k * w) ≤ k ^ 2 * w ^ 2 / 4 := by
-        nlinarith only [sq_nonneg (u * x_ - k * w / 2)]
+        linarith only [sq_nonneg (u * x_ - k * w / 2)]
       linarith only [hle, hsq]
     have hC_eq : C = u - ε := by dsimp only [C, u, g]; ring
     have hexc := a28_excursion_ge hge hk1 hk_lt hε_pos hC_eq hw_pos hw_ub hD_lb hNn_pos rfl hfar_ge_sc
-    exact a28_needle_close N hN LtN hge H.hh h1 H.hk H.he hs hhk hck hYY_pos
-      rfl rfl rfl rfl rfl rfl rfl rfl rfl hNn_pos hDn_pos hpn_pos hN_le_D hN_le_w
-      hD_lb_945 hD_lb_ex hN_cy_le_w hw_pos hw_ub hv_ub_a hx_pos hx_le_w
-      hUY_raw_sc (by convert hz_le_1d using 1)
-      hr_h hε_lt hR1 hR_lt (fun _ => hkR_lt_u1) hD_le_RN hRD_le_L hL_le_Rstar
-      hE_lt1 hJ_pos (by convert hYT_sc using 1; dsimp only [x_, nu, E, u, g, ε]; ring)
-      hXP_pos hAC_sc
-      (by simpa only [show (a - h) * (1 / (s - 1)) / h = R by rfl,
-                      show (a - h) * (1 / (s - 1)) = r by rfl,
-                      show (c - k) * (1 / (s - 1)) = C by rfl,
-                      show e / ((1 + c - k) * (1 / (s - 1))) = E by rfl] using hOA_sc)
+    exact close hR_lt (fun _ => hkR_lt_u1)
       k ((11 : ℝ) / 1000) ((160 : ℝ) / 1000) (max_eq_right hk1).symm (by linarith only [hk1]) hδ_nn hexc
       (Or.inr ⟨hk1, hk_lt.le, rfl, rfl⟩)
 
