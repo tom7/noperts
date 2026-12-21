@@ -9,12 +9,13 @@ public import Minimality.Type29WallG10
 public import Minimality.Type29WallS1J
 public import Minimality.Type29WallP1
 public import Minimality.Type29M1Q0
+public import Minimality.Type29WallP1b
 
 /-!
 # Type 29: the final assembly of the open statement `WallQ75.StageGOpen29Q75`
 
 A case split through the root walls:
-* `q > 0` is excluded (`WallsN.hq`, `WallQ1N`); `q = 0` is piece P1 (`WallP1.openP1_of`, with three open sub-cases inside);
+* `q > 0` is excluded (`WallsN.hq`, `WallQ1N`); `q = 0` is piece P1, closed uniformly by `P1A205.openP1_full` (Astra A205 section 3, using `EndgameTie.dq_nonneg`);
 * `J >= 0`: `s < 1` is closed by `WallS1J.openP2b_of`; `s >= 1` leaves only the tie `t c = s e` (`WallJN`), closed by `WallJTieN`;
 * `J < 0` forces `s > 1` (`WallsN.hs`); the tie `t c = s e` is piece P3 (open);
   the tie `m1 = 0` is closed by `WallM1KN` (`k >= 1`) and `WallM1LowN` (`k < 1`);
@@ -91,8 +92,7 @@ theorem stageGOpen29Q75_proof : WallQ75.StageGOpen29Q75 := by
     · exact hWs.hq hs1
   rcases hqle.lt_or_eq with hqlt | hq0
   swap
-  · exact WallP1.openP1_of N hI hD ht hq0 hWs hWM hWA hHKC hWB hWD1
-      (fun hs hhk hk1 htie hm1 => M1Q0.m1q0_false N hI hD ht hq0 hm1 hs hhk hk1 htie hWM hWA hWG)
+  · exact P1A205.openP1_full N hI hD ht hq0 hWs hWM hWA hHKC hWG hP2 hC
   have hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 := by linarith only [hqlt]
   have hhk : N.h0 < N.h2 := Edge34.hk_of H h1 hq
   by_cases hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2
