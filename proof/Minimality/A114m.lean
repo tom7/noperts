@@ -45,7 +45,7 @@ theorem uR_eta (hu : 0 < u) (hv0 : 0 < v0) (e1 : (1 - lam) / u + lam / v0 = 1)
 
 set_option maxHeartbeats 3200000 in
 /-- the three depth gaps at `M` in scalar form for `p < v` (A114 2c; (10) as hypothesis `h10`) -/
-theorem gaps_114m (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hκm : κ < m) (hmL : m ≤ lam)
+theorem gaps_114m (hp : 0 < p) (hm : 0 < m) (hκ0 : 0 ≤ κ) (hκm : κ < m) (hmL : m ≤ lam)
     (hhη : h ≤ 1 - lam) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hR0 : 0 ≤ R0)
     (hv : 0 < v) (hpv : p < v) (hu1 : 1 ≤ u) (hl1 : lam < 1)
     (hv0 : 0 < v0) (hv01 : v0 ≤ 1) (hvv0 : v ≤ v0)
@@ -65,10 +65,10 @@ theorem gaps_114m (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hκm
   have hσ : 0 < 1 - θ := by linarith
   have hPpos : 0 < P := by rw [eP]; exact add_pos_of_nonneg_of_pos hR0 (mul_pos hθ0 hσ)
   have hQpos : 0 < Q := by rw [eQ]; positivity
-  obtain ⟨-, hK⟩ := Minimality.A114a.sc_K hp hm hh hκ0 hθ0 hθ1 hd0 hv hpv eR k4 c2
+  obtain ⟨-, hK⟩ := Minimality.A114a.sc_K hp hκ0 hθ0 hd0 hv hpv eR k4 c2
   rw [← eL] at hK
-  have hdK0 := Minimality.A114a.sc_dK hp hm hh hκ0 hmL hθ0 hθ1 hd0 hR0 hκm hl1 hhη hu1 hv0 hv01 hv e1 e2
-    eP eQ eB0 eR k1 k3 k4 c2 c3 q1 q2 hpv
+  have hdK0 := Minimality.A114a.sc_dK hp hm hκ0 hmL hθ0 hθ1 hd0 hR0 hκm hl1 hhη hu1 hv0 e1 e2
+    eP eQ eB0 eR k1 k3 k4 c2 c3 q1 q2
   have hid : p * (Q - d0 * L) = p * d0 * θ * B0 - (v - p) * Q := by
     rw [eL, eB0, eQ, eP]; ring
   have hdK : d0 * L < Q := by
@@ -79,9 +79,9 @@ theorem gaps_114m (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hκm
   have hD5L : D5 * L ≤ d0 * L := mul_le_mul_of_nonneg_right hD5d hK.le
   have g1 : 0 < Q - D5 * L := by linarith
   have hH : u - p ≤ 1 - lam := by linarith
-  have hS := Minimality.A114a.sc_gq (D5 := D5) (D4 := D4) hp hm hh hκ0 hmL hθ0 hθ1 hd0 hκm hl1 hhη hu1 hv0 hv01 hv hvv0
-    e1 e2 (P := P) eP eQ eB0 eR k1 k2 k4 c2 c3 q2 hpv hQpos (by rw [← eL]; exact hK) (by rw [← eL]; exact hdK)
-    hD5 hD4 hD4d h10 hH
+  have hS := Minimality.A114a.sc_gq (D5 := D5) (D4 := D4) hp hm hκ0 hmL hθ0 hθ1 hd0 hl1 hhη hu1 hv0 hv01 hv hvv0
+    e1 e2 (P := P) eP eQ eB0 eR k1 k2 k4 c3 q2 hpv hQpos (by rw [← eL]; exact hK) (by rw [← eL]; exact hdK)
+    hD5 hD4d h10 hH
   rw [← eL] at hS
   have hE := uR_eta hu hv0 e1 e2 eR
   refine ⟨g1, ?_, ?_⟩

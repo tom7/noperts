@@ -52,7 +52,7 @@ theorem raw_gaps_114m (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (
   have hF := DD_pos F
   have hl0 : 0 < (sdOf x).lam := lt_of_lt_of_le a.hm a.hmL
   have hpv : (sdOf x).p < (sdOf x).v := by nlinarith [mul_pos hl0 b.hv]
-  obtain ⟨c1, c2', c3'⟩ := gaps_114m a.hp a.hm a.hh a.hκ0 a.hκm a.hmL a.hhη a.hθ0 a.hθ1 a.hd0 a.hR0 b.hv hpv
+  obtain ⟨c1, c2', c3'⟩ := gaps_114m a.hp a.hm a.hκ0 a.hκm a.hmL a.hhη a.hθ0 a.hθ1 a.hd0 a.hR0 b.hv hpv
     b.hu1 a.hl1 b.hv0 b.hv01 b.hv0v b.e1 b.e2 a.eP a.eQ a.eR a.eB0 a.eL q1 q2 k1 k2 k3 k4 cc2 c3
     d.d5 d.d5d d.d4 d.d4d h10
   have W := A54.wd_of A54.psiPos c2.N
@@ -79,7 +79,7 @@ theorem R0pos_114n (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (sdO
   have cc2 : (sdOf x).θ * (sdOf x).d0 ≤ (sdOf x).h := sc_θd_101b c2
   have hl0 : 0 < (sdOf x).lam := lt_of_lt_of_le a.hm a.hmL
   have hpv : (sdOf x).p < (sdOf x).v := by nlinarith [mul_pos hl0 b.hv]
-  obtain ⟨-, hK⟩ := Minimality.A114a.sc_K a.hp a.hm a.hh a.hκ0 a.hθ0 a.hθ1 a.hd0 b.hv hpv a.eR k4 cc2
+  obtain ⟨-, hK⟩ := Minimality.A114a.sc_K a.hp a.hκ0 a.hθ0 a.hd0 b.hv hpv a.eR k4 cc2
   by_contra hc; push Not at hc
   nlinarith [mul_nonneg b.hv.le (neg_nonneg.2 hc), mul_nonneg a.hκ0 a.hθ0.le]
 

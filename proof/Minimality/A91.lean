@@ -140,9 +140,9 @@ theorem g_nonneg {Ω : Set (ℝ × ℝ)} (hO : IsOpen Ω) (hC : Convex ℝ Ω) {
   have hkey : ∀ r ∈ V, g r = c * f r := by
     intro r hr; rw [hc]; field_simp; linarith [hprop r hr]
   have mem1 : (q'.1 + δ, q'.2) ∈ V := by
-    apply hb2; simp [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, abs_of_pos hδ1, hδ]; linarith
+    apply hb2; simp [Metric.mem_ball, Prod.dist_eq, abs_of_pos hδ1, hδ]; linarith
   have mem2 : (q'.1, q'.2 + δ) ∈ V := by
-    apply hb2; simp [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, abs_of_pos hδ1, hδ]; linarith
+    apply hb2; simp [Metric.mem_ball, Prod.dist_eq, abs_of_pos hδ1, hδ]; linarith
   have hk : IsAff (fun r => g r - c * f r) := by
     obtain ⟨a, b, c', hf'⟩ := hf
     obtain ⟨a2, b2, c2, hg'⟩ := hg
@@ -680,11 +680,13 @@ theorem region_b (c : Ctx x F s t) (hs1 : 1 ≤ s) (hG : (sdOf x).Q ≤ (1 - (sd
   obtain ⟨R1, R2, e1, e3, e2, e6, e7⟩ := gram_data c
   have hz6I := z6I c h15
   rw [z6_gram] at hz6I
-  have hbc : q83BC x < 0 := by simp only [mul_one, mul_zero, add_zero] at hz6I ⊢; show _ < 0; linarith
+  dsimp only at hz6I
+  norm_num at hz6I
+  have hbc : q83BC x < 0 := by linarith only [hz6I, hac]
   have hX : q83AC x / q83BC x * q83BC x = q83AC x := div_mul_cancel₀ _ hbc.ne
   set X := q83AC x / q83BC x with hXdef
   have hX0 : 0 ≤ X := div_nonneg_of_nonpos hac hbc.le
-  have hX1 : X < 1 := (div_lt_one_of_neg hbc).2 (by simp only [mul_one, mul_zero, add_zero] at hz6I; linarith)
+  have hX1 : X < 1 := (div_lt_one_of_neg hbc).2 (by linarith only [hz6I])
   have hη : 0 < 1 - (sdOf x).lam := by linarith [a1.hl1]
   have hmt := mt_pos c h15
   have he4 : (sdOf x).θ * DD x = WallEdges.chi x := by
@@ -704,9 +706,7 @@ theorem region_b (c : Ctx x F s t) (hs1 : 1 ≤ s) (hG : (sdOf x).Q ≤ (1 - (sd
       (1 - (sdOf x).lam) X a1.hp a1.hm a1.hh hη a1.hd0 hb (DD_pos F) (PP_pos' c) hab hX0 hX1 hX
       R1 R2 e1 e2 e3 he4 rfl e6 e7 (sc_θd c) hh15
     rw [B3_gram F]
-    simp only [mul_zero, add_zero]
-    show _ < 0
-    linarith only [this]
+    simpa only [Prod.fst, Prod.snd, zero_mul, add_zero] using this
   have hγ : Continuous fun e : ℝ => (X + e, e ^ 2) := by fun_prop
   have hpos : ∀ᶠ e in nhdsWithin (0:ℝ) (Set.Ioi 0), e ∈ Set.Ioi (0:ℝ) := eventually_mem_nhdsWithin
   have eL : ∀ᶠ e in nhdsWithin (0:ℝ) (Set.Ioi 0), e ^ 2 - (1 - (sdOf x).lam - (sdOf x).h) / (sdOf x).p < 0 :=
@@ -758,7 +758,7 @@ theorem region_data (c : Ctx x F s t) (hs1 : 1 ≤ s) (hG : (sdOf x).Q ≤ (1 - 
 
 /-- no coincidence: `B3` is not a nonzero multiple of `n6` on the plane (else `x3 - C` is proportional to the normal
 of facet 235, so `(x3-C).(x3-B) = 0`, and `(x3-A).(x3-C) = (B-A).(x3-C) = ηθ > 0`, contradicting (11) = `hg`). -/
-theorem no_coincide (c : Ctx x F s t) (hg : ¬ (0 < ⟪x 3 - x 2, x 3 - x 6⟫ ∨ A59.Guard x)) :
+theorem no_coincide (hg : ¬ (0 < ⟪x 3 - x 2, x 3 - x 6⟫ ∨ A59.Guard x)) :
     ∀ k : ℝ, k ≠ 0 → ∃ q : ℝ × ℝ, B3p x q ≠ k * n6V F q := by
   intro k hk
   by_contra hall
@@ -819,7 +819,7 @@ theorem z6_pos91 (c : Ctx x F s t) (_ht : t < 1) (hs1 : 1 ≤ s)
   obtain ⟨⟨p0, hp0, h6, hB⟩, P, hP, hBP⟩ := region_data c hs1 hG h15
   have hprod := sign_prod91 c hL
   have hnn := g_nonneg (Omega_open F) (Omega_convex F) (inner_Tp_aff (F.N 6) x) (inner_Tp_aff (x 3 - x 6) x)
-    hprod hp0 h6 hB (no_coincide c hg)
+    hprod hp0 h6 hB (no_coincide hg)
   have hcl : closure (Omega F) ⊆ {q | 0 ≤ B3p x q} :=
     closure_minimal (fun q hq => hnn q hq) (isClosed_le continuous_const (inner_Tp_aff (x 3 - x 6) x).cont)
   have := hcl hP

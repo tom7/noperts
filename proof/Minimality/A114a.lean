@@ -13,8 +13,8 @@ section Scalars
 variable {p m h κ u v R lam θ d0 Q B0 v0 R0 P U V D4 D5 : ℝ}
 
 /-- (9) of A114 2a: `θ η H0 n <= (η - H0) Q` with `H0 = u - p`, `n = m - κ`. -/
-theorem sc9 (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0)
-    (hR0 : 0 ≤ R0) (hκ : κ < m) (hl1 : lam < 1) (hhη : h ≤ 1 - lam) (hR : 0 ≤ R)
+theorem sc9 (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1)
+    (hl1 : lam < 1) (hR : 0 ≤ R)
     (hH0 : 0 < u - p)
     (eP : P = R0 + θ * (1 - θ)) (eQ : Q = p * d0 * P) (eB0 : B0 = v * (1 - θ) + κ) (eR : R = v + κ)
     (k2 : u ≤ p + h) (k3 : m * u ≤ p * d0 * (R0 + (1 - θ))) (k4 : h * R ≤ p * d0 * (R0 + θ))
@@ -40,7 +40,7 @@ set_option maxHeartbeats 1600000 in
 /-- `V > 0` for `p < η v` (A114 2a). -/
 theorem sc_Vpos (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : m ≤ lam)
     (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0)
-    (hR0 : 0 ≤ R0) (hκ : κ < m) (hl1 : lam < 1) (hhη : h ≤ 1 - lam)
+    (hR0 : 0 ≤ R0) (hκ : κ < m) (hl1 : lam < 1)
     (hu1 : 1 ≤ u) (hv0 : 0 < v0) (hv01 : v0 ≤ 1) (hv : 0 < v) (hvv0 : v ≤ v0)
     (e1 : (1 - lam) / u + lam / v0 = 1) (e2 : R = v0 * (1 + κ / u))
     (eP : P = R0 + θ * (1 - θ)) (eQ : Q = p * d0 * P) (eB0 : B0 = v * (1 - θ) + κ) (eR : R = v + κ)
@@ -63,7 +63,7 @@ theorem sc_Vpos (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : 
   have hQpos : 0 < Q := by
     rw [eQ, eP]; have : 0 < R0 + θ * (1 - θ) := by exact add_pos_of_nonneg_of_pos hR0 (mul_pos hθ0 hσ)
     positivity
-  have key := sc9 hp hm hh hθ0 hθ1 hd0 hR0 hκ hl1 hhη hR hH0 eP eQ eB0 eR k2 k3 k4 c1 q2
+  have key := sc9 hp hθ0 hθ1 hl1 hR hH0 eP eQ eB0 eR k2 k3 k4 c1 q2
   have hn : 0 < m - κ := by linarith
   have hlhs : 0 < θ * (1 - lam) * (u - p) * (m - κ) := by positivity
   have hηH : 0 < (1 - lam) - (u - p) := by
@@ -109,7 +109,7 @@ theorem sc_Vpos (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : 
   linarith only [h6, h7]
 
 /-- (14) and (6): `K = v R0 - κ θ > 0`, `θ (R - p) <= p R0`. -/
-theorem sc_K (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hθ0 : 0 < θ) (hθ1 : θ < 1)
+theorem sc_K (hp : 0 < p) (hκ0 : 0 ≤ κ) (hθ0 : 0 < θ)
     (hd0 : 0 < d0) (hv : 0 < v) (hpv : p < v) (eR : R = v + κ)
     (k4 : h * R ≤ p * d0 * (R0 + θ)) (c2 : θ * d0 ≤ h) :
     θ * (R - p) ≤ p * R0 ∧ 0 < v * R0 - κ * θ := by
@@ -131,16 +131,15 @@ theorem sc_K (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hθ0 : 0 
 
 set_option maxHeartbeats 1600000 in
 /-- strict `d0 K < Q` (A114 2c): `δ Q < p d0 θ B0` with `δ = v - p`. -/
-theorem sc_dK (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : m ≤ lam)
+theorem sc_dK (hp : 0 < p) (hm : 0 < m) (hκ0 : 0 ≤ κ) (hmL : m ≤ lam)
     (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0)
     (hR0 : 0 ≤ R0) (hκ : κ < m) (hl1 : lam < 1) (hhη : h ≤ 1 - lam)
-    (hu1 : 1 ≤ u) (hv0 : 0 < v0) (hv01 : v0 ≤ 1) (hv : 0 < v)
+    (hu1 : 1 ≤ u) (hv0 : 0 < v0)
     (e1 : (1 - lam) / u + lam / v0 = 1) (e2 : R = v0 * (1 + κ / u))
     (eP : P = R0 + θ * (1 - θ)) (eQ : Q = p * d0 * P) (eB0 : B0 = v * (1 - θ) + κ) (eR : R = v + κ)
     (k1 : R ≤ p + m) (k3 : m * u ≤ p * d0 * (R0 + (1 - θ)))
     (k4 : h * R ≤ p * d0 * (R0 + θ))
-    (c2 : θ * d0 ≤ h) (c3 : p * d0 * R0 ≤ m * h) (q1 : Q ≤ u * lam * θ) (q2 : Q ≤ (1 - lam) * B0)
-    (hpv : p < v) :
+    (c2 : θ * d0 ≤ h) (c3 : p * d0 * R0 ≤ m * h) (q1 : Q ≤ u * lam * θ) (q2 : Q ≤ (1 - lam) * B0) :
     (v - p) * Q < p * d0 * θ * B0 := by
   have hl0 : 0 < lam := lt_of_lt_of_le hm hmL
   have hu : 0 < u := by linarith
@@ -237,15 +236,15 @@ theorem sc_dK (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : m 
 
 set_option maxHeartbeats 3200000 in
 /-- the cross-multiplied depth gap `z4 - z5 > 0` at `M` for `p < η v` (A114 2c, (16)-(19)). -/
-theorem sc_gq (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : m ≤ lam)
-    (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hκ : κ < m) (hl1 : lam < 1) (hhη : h ≤ 1 - lam)
+theorem sc_gq (hp : 0 < p) (hm : 0 < m) (hκ0 : 0 ≤ κ) (hmL : m ≤ lam)
+    (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hl1 : lam < 1) (hhη : h ≤ 1 - lam)
     (hu1 : 1 ≤ u) (hv0 : 0 < v0) (hv01 : v0 ≤ 1) (hv : 0 < v) (hvv0 : v ≤ v0)
     (e1 : (1 - lam) / u + lam / v0 = 1) (e2 : R = v0 * (1 + κ / u))
     (eP : P = R0 + θ * (1 - θ)) (eQ : Q = p * d0 * P) (eB0 : B0 = v * (1 - θ) + κ) (eR : R = v + κ)
     (k1 : R ≤ p + m) (k2 : u ≤ p + h) (k4 : h * R ≤ p * d0 * (R0 + θ))
-    (c2 : θ * d0 ≤ h) (c3 : p * d0 * R0 ≤ m * h) (q2 : Q ≤ (1 - lam) * B0)
+    (c3 : p * d0 * R0 ≤ m * h) (q2 : Q ≤ (1 - lam) * B0)
     (hpv : p < v) (hQpos : 0 < Q) (hK : 0 < v * R0 - κ * θ) (hdK : d0 * (v * R0 - κ * θ) < Q)
-    (hD5 : 0 < D5) (hD4 : 0 < D4) (hD4d : D4 ≤ d0)
+    (hD5 : 0 < D5) (hD4d : D4 ≤ d0)
     (h10 : m ≤ D4 → p * d0 * (1 - θ) - u * (lam - m) ≤ p * D5) (hH : u - p ≤ 1 - lam) :
     0 < Q * (u + κ) - D4 * ((1 - lam) * Q + (1 - lam) * u * (v * R0 - κ * θ)) +
       D5 * (Q * ((1 - lam) + R) + (1 - lam) * v * (v * R0 - κ * θ)) := by

@@ -650,7 +650,15 @@ theorem nf_inj6 {o E₁ E₂ E₃ : ℝ³} (hE : det3 E₁ E₂ E₃ ≠ 0) {θ 
   by_contra hne
   have key := nfinj08 hE (θ := θ) i.castSucc j.castSucc h
   have h0 := key 0; have h1 := key 1; have h2 := key 2
-  fin_cases i <;> fin_cases j <;> first | exact hne rfl | (revert h0 h1 h2; norm_num [cp08]; try (intros; linarith))
+  fin_cases i <;> fin_cases j <;>
+    first
+    | exact hne rfl
+    | revert h0 h1 h2
+      first
+      | solve | norm_num [cp08]
+      | norm_num [cp08]
+        intros
+        linarith
 
 /-- **Gale data of the normal form** (PLAN): the dependency space of the six octahedron points is spanned
 by `l, m` with `(l a', l b', l c') = (ν_b, -ν_a, 0)`, `(m a', m b', m c') = (0, ν_c, -ν_b)`
@@ -790,28 +798,10 @@ theorem norm08_of_nf {o E₁ E₂ E₃ : ℝ³} (hE : det3 E₁ E₂ E₃ ≠ 0)
       (nfShape08 o E₁ E₂ E₃ θ 6)) := by
   set x := nfShape08 o E₁ E₂ E₃ θ with hx
   obtain ⟨G, g1, g2, g3, g4⟩ := gale_of_nf08 (o := o) hE hθ
-  have hinj := fun i j (h : x i = x j) => nfinj08 hE (θ := θ) i j h
-  have p0 := hθ 0; have p1 := hθ 1; have p2 := hθ 2; have p3 := hθ 3; have p4 := hθ 4; have p5 := hθ 5
-  simp only [ineq08, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at p0 p1 p2 p3 p4 p5
-  have n01 : x 0 ≠ x 1 := fun h => by have := hinj 0 1 h 0; simp [cp08] at this
-  have n02 : x 0 ≠ x 2 := fun h => by have := hinj 0 2 h 0; simp [cp08] at this
-  have n03 : x 0 ≠ x 3 := fun h => by have := hinj 0 3 h 2; simp [cp08] at this; try linarith
-  have n04 : x 0 ≠ x 4 := fun h => by have := hinj 0 4 h 0; simp [cp08] at this
-  have n05 : x 0 ≠ x 5 := fun h => by have := hinj 0 5 h 1; simp [cp08] at this; try linarith
-  have n12 : x 1 ≠ x 2 := fun h => by have := hinj 1 2 h 2; simp [cp08] at this; try linarith
-  have n13 : x 1 ≠ x 3 := fun h => by have := hinj 1 3 h 0; simp [cp08] at this; try linarith
-  have n14 : x 1 ≠ x 4 := fun h => by have := hinj 1 4 h 1; simp [cp08] at this; try linarith
-  have n15 : x 1 ≠ x 5 := fun h => by have := hinj 1 5 h 0; simp [cp08] at this; try linarith
-  have n23 : x 2 ≠ x 3 := fun h => by have := hinj 2 3 h 0; simp [cp08] at this; try linarith
-  have n24 : x 2 ≠ x 4 := fun h => by have := hinj 2 4 h 1; simp [cp08] at this
-  have n25 : x 2 ≠ x 5 := fun h => by have := hinj 2 5 h 0; simp [cp08] at this; try linarith
-  have n34 : x 3 ≠ x 4 := fun h => by have := hinj 3 4 h 0; simp [cp08] at this; try linarith
-  have n35 : x 3 ≠ x 5 := fun h => by have := hinj 3 5 h 1; simp [cp08] at this; try linarith
-  have n45 : x 4 ≠ x 5 := fun h => by have := hinj 4 5 h 0; simp [cp08] at this; try linarith
   obtain ⟨fp1, fp2, fp3, fp4, fp5, fp6, fp7, fp8⟩ := fpos08 θ hθ
   have nd : [x 0, x 1, x 2, x 3, x 4, x 5].Nodup := by
-    simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, List.nodup_nil, and_true]
-    exact ⟨⟨n01, n02, n03, n04, n05⟩, ⟨n12.symm.symm, n13, n14, n15⟩, ⟨n23, n24, n25⟩, ⟨n34, n35⟩, n45, not_false⟩
+    have indices : ([0, 1, 2, 3, 4, 5] : List (Fin 6)).Nodup := by decide
+    exact indices.map (nf_inj6 (o := o) hE hθ)
   let F : OctFacets (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) := ⟨nd,
       (mkF08 _ (x 0) (x 2) (x 4) (x 1) (hneg08 hE 0 2 4 1 ({1, 3, 5} : Finset (Fin 7)) fp1 (by decide) (by decide))),
       (mkF08 _ (x 0) (x 2) (x 5) (x 1) (hneg08 hE 0 2 5 1 ({1, 3, 4} : Finset (Fin 7)) fp2 (by decide) (by decide))),
@@ -970,16 +960,15 @@ theorem crimA1 (θ : Fin 6 → ℝ) (hθ : ∀ k, 0 < ineq08 θ k) (h6 : 1 < θ 
     f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12
   constructor
   · intro i j hi hj
-    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
-      try (first | exact absurd rfl hi | exact absurd (by decide) hj)
-    all_goals
-      norm_num [fc08, cdet, cp08]
-      try linarith
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
+      first
+      | exact absurd rfl hi
+      | exact absurd (by decide) hj
+      | norm_num [fc08, cdet, cp08]; linarith
   · intro m i
-    fin_cases m <;> rcases zmod4_cases i with rfl | rfl | rfl | rfl
-    all_goals
-      norm_num [fc08, cdet, cp08]
-      try linarith
+    fin_cases m <;> rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      norm_num [fc08, cdet, cp08] <;> linarith
 
 set_option maxHeartbeats 4000000 in
 theorem crimA2 (θ : Fin 6 → ℝ) (hθ : ∀ k, 0 < ineq08 θ k) (h6 : 1 < θ 5) :
@@ -994,16 +983,15 @@ theorem crimA2 (θ : Fin 6 → ℝ) (hθ : ∀ k, 0 < ineq08 θ k) (h6 : 1 < θ 
     f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12
   constructor
   · intro i j hi hj
-    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
-      try (first | exact absurd rfl hi | exact absurd (by decide) hj)
-    all_goals
-      norm_num [fc08, cdet, cp08]
-      try linarith
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
+      first
+      | exact absurd rfl hi
+      | exact absurd (by decide) hj
+      | norm_num [fc08, cdet, cp08]; linarith
   · intro m i
-    fin_cases m <;> rcases zmod4_cases i with rfl | rfl | rfl | rfl
-    all_goals
-      norm_num [fc08, cdet, cp08]
-      try linarith
+    fin_cases m <;> rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      norm_num [fc08, cdet, cp08] <;> linarith
 
 set_option maxHeartbeats 4000000 in
 theorem crimB1 (θ : Fin 6 → ℝ) (hθ : ∀ k, 0 < ineq08 θ k) (h6 : θ 5 < 1) (h0 : 1 < θ 0) :
@@ -1017,16 +1005,15 @@ theorem crimB1 (θ : Fin 6 → ℝ) (hθ : ∀ k, 0 < ineq08 θ k) (h6 : θ 5 < 
     f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12
   constructor
   · intro i j hi hj
-    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
-      try (first | exact absurd rfl hi | exact absurd (by decide) hj)
-    all_goals
-      norm_num [fc08, cdet, cp08]
-      try linarith
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
+      first
+      | exact absurd rfl hi
+      | exact absurd (by decide) hj
+      | norm_num [fc08, cdet, cp08]; linarith
   · intro m i
-    fin_cases m <;> rcases zmod4_cases i with rfl | rfl | rfl | rfl
-    all_goals
-      norm_num [fc08, cdet, cp08]
-      try linarith
+    fin_cases m <;> rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      norm_num [fc08, cdet, cp08] <;> linarith
 
 set_option maxHeartbeats 4000000 in
 theorem crimB2 (θ : Fin 6 → ℝ) (hθ : ∀ k, 0 < ineq08 θ k) (h6 : θ 5 < 1) (h0 : 1 < θ 0) :
@@ -1040,16 +1027,15 @@ theorem crimB2 (θ : Fin 6 → ℝ) (hθ : ∀ k, 0 < ineq08 θ k) (h6 : θ 5 < 
     f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12
   constructor
   · intro i j hi hj
-    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
-      try (first | exact absurd rfl hi | exact absurd (by decide) hj)
-    all_goals
-      norm_num [fc08, cdet, cp08]
-      try linarith
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
+      first
+      | exact absurd rfl hi
+      | exact absurd (by decide) hj
+      | norm_num [fc08, cdet, cp08]; linarith
   · intro m i
-    fin_cases m <;> rcases zmod4_cases i with rfl | rfl | rfl | rfl
-    all_goals
-      norm_num [fc08, cdet, cp08]
-      try linarith
+    fin_cases m <;> rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      norm_num [fc08, cdet, cp08] <;> linarith
 
 set_option maxHeartbeats 4000000 in
 theorem crimC1 (θ : Fin 6 → ℝ) (hθ : ∀ k, 0 < ineq08 θ k) (h6 : θ 5 < 1) (h0 : θ 0 < 1) :
@@ -1063,16 +1049,16 @@ theorem crimC1 (θ : Fin 6 → ℝ) (hθ : ∀ k, 0 < ineq08 θ k) (h6 : θ 5 < 
     f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12
   constructor
   · intro i j hi hj
-    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
-      try (first | exact absurd rfl hi | exact absurd (by decide) hj)
-    all_goals
-      norm_num [fc08, cdet, cp08]
-      try linarith
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
+      first
+      | exact absurd rfl hi
+      | exact absurd (by decide) hj
+      | solve | norm_num [fc08, cdet, cp08]
+      | norm_num [fc08, cdet, cp08]; linarith
   · intro m i
-    fin_cases m <;> rcases zmod4_cases i with rfl | rfl | rfl | rfl
-    all_goals
-      norm_num [fc08, cdet, cp08]
-      try linarith
+    fin_cases m <;> rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      norm_num [fc08, cdet, cp08] <;> linarith
 
 /-! ### From coordinates to `RimGeom` -/
 

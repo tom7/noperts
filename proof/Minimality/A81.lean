@@ -69,28 +69,26 @@ theorem shiftSplitLex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain
   · exact ⟨1, Or.inl (by simp [rim6, inner_sub_left] at z5 ⊢; linarith), Or.inl (by show 0 < _ * 1 * det3 (x 3 - x 5) (x 2 - x 1) R; linarith)⟩
   · exact ⟨1, Or.inl (by simp [rim6, inner_sub_left] at z3 ⊢; linarith), Or.inl (by show 0 < _ * 1 * det3 (x 3 - x 5) (x 2 - x 1) R; linarith)⟩
   · refine ⟨1, Or.inl (by simp [rim6, inner_sub_left] at z3 ⊢; linarith), lex_cong g34 ?_ ?_ ?_⟩ <;>
-      simp only [a80r0, a80r1, a80r2, a80r3, a80r4, a80r5, a80s0, a80s1, a80s2, a80s3, a80s4, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> first | rfl | ring
+      simp only [a80r0, a80r3, a80s0, a80s3, det3_z] <;> ring
   · exact ⟨-1, Or.inl (by simp [rim6, inner_sub_left] at z6 ⊢; linarith), Or.inl (by show 0 < _ * -1 * det3 (x 6 - x 4) (x 2 - x 1) R; linarith)⟩
   · exact ⟨-1, Or.inl (by simp [rim6, inner_sub_left] at z6 ⊢; linarith), Or.inl (by show 0 < _ * -1 * det3 (x 1 - x 6) (x 2 - x 1) R; linarith)⟩
   · exact ⟨-1, Or.inl (by simp [rim6, inner_sub_left] at z1 ⊢; linarith), Or.inl (by show 0 < _ * -1 * det3 (x 1 - x 6) (x 2 - x 1) R; linarith)⟩
 
 /-! ## Stage 2 -/
 
-theorem pure_ineqs {p q r G X i j k w : ℝ} (hp : 0 < p) (hr1 : r ≤ 1) (hi : 0 ≤ i) (hj : 0 ≤ j)
-    (hpw : p * w = q + r - 1) (h1 : w * i < G) (h2 : G + i ≤ w * (X + i))
-    (h3 : j < X + i) :
+theorem pure_ineqs {p q r G X i j k w : ℝ} (hp : 0 < p) (hr1 : r ≤ 1) (hj : 0 ≤ j)
+    (hpw : p * w = q + r - 1) (h1 : w * i < G) (h2 : G + i ≤ w * (X + i)) :
     i < w * X ∧ (1 - r) * (X + k) < q * X - p * i + (1 - r) * k ∧
       -((1 - r) * i) < p * G - q * i + (1 - r) * j ∧
       (1 - r) * (X + i + k - j) ≤
         (q * X - p * i + (1 - r) * k) - (p * G - q * i + (1 - r) * j) := by
-  have hH : 0 ≤ 1 - r := by linarith
-  have a : i < w * X := by nlinarith
+  have a : i < w * X := by linarith only [h1, h2]
   have e : p * w * X = (q - (1 - r)) * X := by rw [hpw]; ring
+  have ei : p * w * i = (q - (1 - r)) * i := by rw [hpw]; ring
   refine ⟨a, ?_, ?_, ?_⟩
-  · nlinarith [mul_lt_mul_of_pos_left a hp]
-  · nlinarith [mul_lt_mul_of_pos_left h1 hp]
-  · have := mul_le_mul_of_nonneg_left h2 hp.le
-    nlinarith [mul_nonneg hH (show 0 ≤ X + i - j by linarith)]
+  · linarith only [mul_lt_mul_of_pos_left a hp, e]
+  · linarith only [mul_lt_mul_of_pos_left h1 hp, ei, mul_nonneg (sub_nonneg.mpr hr1) hj]
+  · linarith only [mul_le_mul_of_nonneg_left h2 hp.le, e, ei]
 
 /-! ## Ingredients from `CoreRestDomain` -/
 

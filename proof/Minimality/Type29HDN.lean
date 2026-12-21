@@ -106,7 +106,7 @@ theorem IsRobustUnimodal.reflect {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUn
     simp only [ea, eb, ec, ed] at e ⊢
     have := hz.noLevelRun (-B - (d : ZMod k)) 0 (d - c) (d - b) (d - a) (by omega) (by omega)
       (by omega) (by omega) e.symm
-    try simp only [Nat.cast_zero, add_zero] at this
+    simp only [Nat.cast_zero, add_zero] at this
     exact ⟨fun h => this.2 ⟨h.2, h.1⟩, fun h => this.1 ⟨h.2, h.1⟩⟩
 
 /-! ### The region facts at the limit -/

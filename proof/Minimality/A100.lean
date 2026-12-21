@@ -50,7 +50,7 @@ noncomputable def vQ (x : Fin 7 → ℝ³) : ℝ :=
 noncomputable def Qv (x : Fin 7 → ℝ³) : ℝ³ :=
   (x 6 - x 1) + uQ x • (x 0 - x 1) + vQ x • (x 2 - x 1)
 
-theorem uQ_vQ_mu (hD : 0 < Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2) : uQ x + vQ x = mu012 x := by
+theorem uQ_vQ_mu : uQ x + vQ x = mu012 x := by
   rw [mu012_eq, uQ, vQ, ← add_div]; congr 1; ring
 
 theorem Q_perp (hD : 0 < Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2) :
@@ -238,7 +238,7 @@ theorem n7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hy := TailK1aClose.yf_obl F 3
   have hp : 0 < Yf x 3 0 := by rw [hy.1]; exact (M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have hr0 : 0 ≤ Yf x 3 2 := by rw [hy.2.2]; exact ((M4.type24OfFac F).X6_pos (v := 3) (by decide)).le
-  have uvmu : uQ x + vQ x = mu012 x := uQ_vQ_mu hD
+  have uvmu : uQ x + vQ x = mu012 x := uQ_vQ_mu
   have c7 : 0 < -F.f 7 (x 1) := neg_pos.2 (F.neg 7 1 (by decide))
   have i2 := F.inner_sub 7 2 1
   have i6 := F.inner_sub 7 6 1
@@ -345,7 +345,7 @@ theorem n8_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
   obtain ⟨hbox, h4, h3, -⟩ := A8.pkg2 hCR hr
   have hM22 : M22_012 x ≠ 0 := hM.ne'
   rw [h012_eq F hM22] at h3 h4
-  have uvmu : uQ x + vQ x = mu012 x := uQ_vQ_mu hD
+  have uvmu : uQ x + vQ x = mu012 x := uQ_vQ_mu
   obtain ⟨hp0, hq0, hr0⟩ := yf3_pos (F := F)
   obtain ⟨ha0, hb0, hc0⟩ := yf4_pos (F := F)
   have hb1 : Yf x 4 1 ≤ 1 := (b_le_q hCR).trans hq

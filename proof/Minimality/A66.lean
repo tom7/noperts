@@ -79,7 +79,7 @@ theorem spin_par {k : ℕ} (X : ZMod k → ℝ³) (w : ℝ³) (a i : ZMod k) (κ
   have h1 : ⟪Y + κ • d, w⟫ / ⟪d, w⟫ = ⟪Y, w⟫ / ⟪d, w⟫ + κ := by
     rw [inner_add_left, real_inner_smul_left]; field_simp
   rw [h1]
-  simp only [det3, inner3, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, cross_0, cross_1, cross_2,
+  simp only [det3, inner3, PiLp.add_apply, PiLp.smul_apply, cross_0, cross_1, cross_2,
     smul_eq_mul]
   ring
 
@@ -677,7 +677,7 @@ theorem holeRows_MN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   refine ⟨omega3 x, hw, by rw [hω]; linarith, ?_, ?_⟩
   · obtain ⟨a0, a1, a2⟩ := A583.a583_yf_obl F 4
     rw [a0, a1, a2, ha] at r2
-    simp only [g00, g11, g22, g01, g02, g12] at r2
+    simp only [g00, g11, g01, g02, g12] at r2
     rw [ad1_M F ha]
     simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
     simp only [real_inner_comm (x 0 - x 1) (x 2 - x 1), real_inner_comm (x 0 - x 1) (x 6 - x 1),
@@ -685,11 +685,10 @@ theorem holeRows_MN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
     nlinarith [r2]
   · obtain ⟨a0, a1, a2⟩ := A583.a583_yf_obl F 5
     rw [a0, a1, a2, hd] at r5
-    simp only [g00, g11, g22, g01, g02, g12] at r5
+    simp only [g00, g22, g01, g02, g12] at r5
     rw [ad1_N F hd]
     simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
-    simp only [real_inner_comm (x 0 - x 1) (x 2 - x 1), real_inner_comm (x 0 - x 1) (x 6 - x 1),
-      real_inner_comm (x 2 - x 1) (x 6 - x 1)] at r5 ⊢
+    simp only [real_inner_comm (x 0 - x 1) (x 2 - x 1), real_inner_comm (x 0 - x 1) (x 6 - x 1)] at r5 ⊢
     nlinarith [r5]
 
 /-! ## Six-rim closers with one lex tie (A65 2e, `b0 ≠ 0`) -/
@@ -1525,7 +1524,7 @@ theorem not_both_flat (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain
   have hac : ⟪x 6 - x 1, x 0 - x 1⟫ = ⟪x 0 - x 1, x 6 - x 1⟫ := real_inner_comm _ _
   have hbc : ⟪x 6 - x 1, x 2 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫ := real_inner_comm _ _
   simp only [hab, hac, hbc, hcc] at r2
-  simp only [hab, hac, hbc, hee, hff] at r5
+  simp only [hab, hac, hee, hff] at r5
   exact flat_alg (oblX2 x 4) v w _ _ _ _ _ hb' (by rw [← hff]; exact hf') hw hw1 hBB o1 o2 o3 gAB gAC
     (by linarith [r2]) (by linarith [r5])
 
@@ -1874,7 +1873,7 @@ theorem singleEq4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
     have hac : ⟪x 6 - x 1, x 0 - x 1⟫ = ⟪x 0 - x 1, x 6 - x 1⟫ := real_inner_comm _ _
     have hbc : ⟪x 6 - x 1, x 2 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫ := real_inner_comm _ _
     simp only [hab, hac, hbc, hcc] at r2
-    simp only [hab, hac, hbc] at r5
+    simp only [hab, hac] at r5
     have hf0 : 0 < oblX6 x 5 + v :=
       f0_alg (oblX2 x 4) v (oblX2 x 5) (oblX6 x 5) w _ _ _ _ _ hb' hf' hX hY hw hw1 o1 o2 o3 gAB gAC
         (by linarith) (by linarith [r2]) (by linarith [r5])
@@ -1937,7 +1936,7 @@ theorem singleEq4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
     have hbq : oblX2 x 4 < oblX2 x 3 := by linarith
     have hfr : oblX6 x 5 < oblX6 x 3 := by
       have aq' := A585.aqbp_pos (Sym.sym24 F)
-      simp only [Sym.oblX0_comp_pi24, Sym.oblX2_comp_pi24, Sym.oblX6_comp_pi24, Sym.pi24_3,
+      simp only [Sym.oblX0_comp_pi24, Sym.oblX2_comp_pi24, Sym.pi24_3,
         Sym.pi24_4] at aq'
       rw [hd, hp] at aq'
       linarith
@@ -2076,7 +2075,7 @@ theorem singleEq5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
       linarith [mul_pos hst hm, mul_pos ht (sub_pos.2 hz5)]
     have hfr : oblX6 x 5 < oblX6 x 3 := by
       have aq' := A585.aqbp_pos (Sym.sym24 F)
-      simp only [Sym.oblX0_comp_pi24, Sym.oblX2_comp_pi24, Sym.oblX6_comp_pi24, Sym.pi24_3,
+      simp only [Sym.oblX0_comp_pi24, Sym.oblX2_comp_pi24, Sym.pi24_3,
         Sym.pi24_4] at aq'
       rw [hd, hp] at aq'
       linarith
@@ -2108,8 +2107,7 @@ theorem singleEq5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
 theorem singleEq_closed (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hP4 : P4 x ≤ 0) (hP5 : P5 x ≤ 0)
     (hJ : 0 ≤ A59.J8 F) (hJ' : 0 ≤ A59.J8 (Sym.sym24 F)) (hs1 : s < 1) (ht1 : t < 1)
-    (hOA : ¬ EdgeOrbitMirror.OrientA x s) (hOB : ¬ EdgeOrbitMirror.OrientB x t)
-    (hm : oblX0 x 3 ≤ max (oblX0 x 4) (oblX0 x 5)) (hSE : SingleEq x) : False := by
+    (hSE : SingleEq x) : False := by
   have hLx : ¬ Gen.LexAny F := hCR.2.1.1.2.2.2.1
   have hSp : ¬ Gen.SplitAny F := A48b.noSplit_of_dom F hCR
   have hFr : ¬ Gen.FreeAny x := hCR.2.2.2.1
@@ -2137,6 +2135,6 @@ theorem leafBRest''_of (h : LeafBRestP1) : LeafBRest'' := by
   intro x F s t hCR hq hr hR hP4 hP5 hJ hJ' hs1 ht1 hA hB hm hrest
   rcases hrest with hp | hse
   · exact h x F s t hCR hq hr hR hP4 hP5 hJ hJ' hs1 ht1 hA hB hm hp
-  · exact singleEq_closed x F s t hCR hq hr hR hP4 hP5 hJ hJ' hs1 ht1 hA hB hm hse
+  · exact singleEq_closed x F s t hCR hq hr hR hP4 hP5 hJ hJ' hs1 ht1 hse
 
 end Minimality.A66

@@ -217,9 +217,7 @@ theorem clusterRadius_pos {R : Matrix (Fin 3) (Fin 3) ℝ} {x₀ x₁ x₂ : ℝ
 theorem ne_of_cross_pos {R : Matrix (Fin 3) (Fin 3) ℝ} {x₀ x₁ x₂ : ℝ³}
     (hD : 0 < cross2 (viewPt R x₁ - viewPt R x₀) (viewPt R x₂ - viewPt R x₀)) :
     x₀ ≠ x₁ ∧ x₁ ≠ x₂ ∧ x₀ ≠ x₂ := by
-  refine ⟨?_, ?_, ?_⟩ <;> intro h <;> subst h <;>
-    simp [cross2] at hD
-  all_goals nlinarith [hD]
+  refine ⟨?_, ?_, ?_⟩ <;> intro h <;> subst h <;> simp [cross2, mul_comm] at hD
 
 /-- **Lemma CL at a given view.**  Let `R` be a view with `R (g - p) = r e_z`, so that `π`
 is the projection along `u = g - p`, and let the projected triangle `π x₀ π x₁ π x₂` be

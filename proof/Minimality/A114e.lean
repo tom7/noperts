@@ -158,7 +158,7 @@ theorem Vpos_114e (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (sdOf
   obtain ⟨U, V, hVd, hU, hδ⟩ := bridge_UV_114e c
   have := Minimality.A114a.sc_Vpos (U := U) (V := V) (P := (sdOf x).P) (Q := (sdOf x).Q)
     (B0 := (sdOf x).B0) (R0 := (sdOf x).R0) (R := (sdOf x).R) (v0 := (sdOf x).v0)
-    a.hp a.hm a.hh a.hκ0 a.hmL a.hθ0 a.hθ1 a.hd0 a.hR0 a.hκm a.hl1 a.hhη b.hu1 b.hv0 b.hv01 b.hv b.hv0v
+    a.hp a.hm a.hh a.hκ0 a.hmL a.hθ0 a.hθ1 a.hd0 a.hR0 a.hκm a.hl1 b.hu1 b.hv0 b.hv01 b.hv b.hv0v
     b.e1 b.e2 a.eP a.eQ a.eB0 a.eR k2 k3 k4 c1 q1 q2 hp hU hδ
   rw [hVd] at this
   exact (div_pos_iff_of_pos_right hα).1 this
