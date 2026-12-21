@@ -334,6 +334,7 @@ public import Minimality.Type29WallQ72
 public import Minimality.Type29WallQ73
 public import Minimality.Type29WallQ74
 public import Minimality.Type29WallQ75
+public import Minimality.Type29Final
 public import Minimality.Type29SixSigns
 
 /-!
@@ -1088,8 +1089,8 @@ The walls `P1456N` (`c ≤ k s` gives `s e ≤ t c`) and `P356N` (12-20): views 
 `WallGNN`, `WallHKCN`, `Wall14NN` (12-20, Astra A185, Lean by Hydrogen HT484a/b): `G = t (c - k) - (s - 1) e > 0` and `h s < a` on the main side; no `h = k = 1`; the quadratic wall (14) on `c ≤ k s`.
 It follows from the cleaner target `Minimality.H29.StageGClean29` (no upstream residual hypotheses) by
 `Minimality.H29.stageGOpen29T_of_clean`. -/
-private theorem type29_stageG_open : Minimality.H29.WallQ75.StageGOpen29Q75 := by
-  sorry
+private theorem type29_stageG_open : Minimality.H29.WallQ75.StageGOpen29Q75 :=
+  Minimality.H29.Final.stageGOpen29Q75_proof
 
 /-- The outstanding Type 29 case in its canonical corner labeling. -/
 private theorem type29_remaining_false {x : Fin 7 → ℝ³} {N : Minimality.NF29 x}
