@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29MoveRegion
+public import Minimality.Type29TieM1Wire
 
 /-!
 # Type 29: the planar region (`m < 1`)
@@ -70,6 +71,24 @@ structure RegionPlanar (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k
   neg : ∀ ν v : ℝ, ν ≤ 0 → s * ν + t ≤ v → (1 + c - k) * h * v ≤ (1 + c - k) * a * ν + e * (a - h) →
     c * ((1 - b - h * v + a * ν) * (b - a * ν)) + a * (h * c + a * (1 - k)) * (ν * (e + c * ν - k * v)) <
       a * ((k * b + h * e - (k * a - h * c) * ν) * (e + c * ν + (1 - k) * v))
+
+/-- `RegionPlanar` with `m1 ≥ 0` (the case `m1 = 0` uses Hydrogen's `TieM1Wire` lemmas, HT480d). -/
+structure RegionPlanar0 (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
+  hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
+  hm : 0 ≤ (1 + c - k) * (1 - b) - e * (a - h)
+  hq : a * (1 - k) - c * (1 - h) < 0
+  h1 : h ≤ 1
+  hne : t * c ≠ s * e
+  hka : 0 < h * (1 + e) - k * (1 - b)
+  pos : ∀ ν v : ℝ, 0 ≤ ν → a * ν < b → s * ν + t ≤ v → (1 + c - k) * h * v ≤ (1 + c - k) * a * ν + e * (a - h) →
+    c * ((1 - b - h * v + a * ν) * (b - a * ν)) < a * ((k * b + h * e - (k * a - h * c) * ν) * (e + c * ν + (1 - k) * v))
+  neg : ∀ ν v : ℝ, ν ≤ 0 → s * ν + t ≤ v → (1 + c - k) * h * v ≤ (1 + c - k) * a * ν + e * (a - h) →
+    c * ((1 - b - h * v + a * ν) * (b - a * ν)) + a * (h * c + a * (1 - k)) * (ν * (e + c * ν - k * v)) <
+      a * ((k * b + h * e - (k * a - h * c) * ν) * (e + c * ν + (1 - k) * v))
+
+/-- `RegionPlanar` is the part `m1 > 0` of `RegionPlanar0`. -/
+theorem RegionPlanar.toP0 {a b h c e k s t : ℝ} (R : RegionPlanar a b h c e k s t) : RegionPlanar0 a b h c e k s t :=
+  { R.toGuardT with hL := R.hL, hm := R.hm.le, hq := R.hq, h1 := R.h1, hne := R.hne, hka := R.hka, pos := R.pos, neg := R.neg }
 
 end scalar
 
@@ -209,9 +228,13 @@ theorem rowUY (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k 
 set_option maxHeartbeats 800000 in
 /-- **`x2` is below `x3` at `Q`** in the region. -/
 theorem belowP (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionPlanar a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionPlanar0 a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
   have G := R.toGuardT
-  obtain ⟨-, h5, h34⟩ := rowsT' N hN ha2 hb0 L H G (by linarith [R.hm])
+  obtain ⟨-, h5, h34⟩ : ⟪x 4 - x 1, TT x a h c e k⟫ ≤ 0 ∧ ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫ := by
+    rcases R.hm.lt_or_eq with hm' | hm'
+    · exact rowsT' N hN ha2 hb0 L H G (by linarith)
+    · obtain ⟨r1, r2, r3⟩ := TieM1Wire.rowsT_m1_eq_zero N hN ha2 hb0 L H G (by linarith)
+      exact ⟨r1, r2.le, r3⟩
   have hqP := qP_pos N hN hOB L H G R.hL h34
   have hs1 := sub_pos.2 G.hs
   have hK := H.x0F4
@@ -398,24 +421,41 @@ theorem belowP (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : 
     refine sc ?_
     have e6 : x 3 - x 6 = Z - s • X - t • Yv := by rw [hZd, hX, hYv, L.hs, L.ht, N.x1, N.x3, N.x4, N.x5, N.x6]; simp only [nfP]; module
     rw [e6, inner_sub_left, inner_sub_left, real_inner_smul_left, real_inner_smul_left, hv, hν, ← hyyd] at uy; linarith
-  have hy1 : 0 < 1 - b - h * v + a * ν := pos_of_mul_pos_right (a := 1 + c - k) (by linarith) hg.le
+  have hy1 : 0 ≤ 1 - b - h * v + a * ν := nonneg_of_mul_nonneg_right (a := 1 + c - k) (by linarith) hg
   -- the view at `x0 - x5`
   have E : a * (a * ξ - h * A) ≤ (1 - b - h * v + a * ν) * (b - a * ν) := by
     have e05 : x 0 - x 5 = h • Z - a • X - (1 - b) • Yv := by
       rw [hZd, hX, hYv, L.ha, L.hb, L.hh, N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
     have e01 : x 0 - x 1 = (x 0 - x 5) + Yv := by rw [hYv]; abel
     have e30 : x 3 - x 0 = Z - (x 0 - x 5) - Yv := by rw [hZd, hYv]; abel
-    have g4 : h * e < k * (1 - b) := by
-      refine lt_of_mul_lt_mul_left (a := g) ?_ hg.le
-      linarith [mul_pos H.hk hm, mul_nonneg H.he.le (sub_nonneg.2 G.h4)]
     have wX : ⟪X, x 0 - x 5⟫ = yy * (h * (ν * v + A) - a * (ν ^ 2 + ξ) - (1 - b) * ν) := by
       rw [e05, inner_sub_right, inner_sub_right, real_inner_smul_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm Z X, hzx, hxx, hν]; ring
     have wY : ⟪Yv, x 0 - x 5⟫ = -(yy * (1 - b - h * v + a * ν)) := by
       rw [e05, inner_sub_right, inner_sub_right, real_inner_smul_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm Z Yv, hv, hν', ← hyyd]; ring
-    have r := rowE N hN L hs1.le H.ht g4 R.hm (by rw [← hYv, wY]; linarith [mul_pos hyy hy1])
+    have r : 0 ≤ ⟪x 4 - x 1, x 0 - x 5⟫ ∨ ⟪x 0 - x 1, x 0 - x 5⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 0, x 0 - x 5⟫ := by
+      rcases hm.lt_or_eq with hm' | hm'
+      · have g4 : h * e < k * (1 - b) := by
+          refine lt_of_mul_lt_mul_left (a := g) ?_ hg.le
+          linarith [mul_pos H.hk hm', mul_nonneg H.he.le (sub_nonneg.2 G.h4)]
+        have hy1s : 0 < 1 - b - h * v + a * ν := pos_of_mul_pos_right (a := 1 + c - k) (by linarith) hg.le
+        exact rowE N hN L hs1.le H.ht g4 hm' (by rw [← hYv, wY]; linarith [mul_pos hyy hy1s])
+      · have hgb : g * (1 - b) = e * (a - h) := by linarith
+        have id4 : g * (k * (1 - b) - h * e) = k * (g * (1 - b) - e * (a - h)) + e * (k * a - h * (1 + c)) := by
+          rw [hgd]; ring
+        have g4 : h * e ≤ k * (1 - b) := by
+          have h0 : 0 ≤ g * (k * (1 - b) - h * e) := by
+            rw [id4, hgb, sub_self, mul_zero, zero_add]; exact mul_nonneg H.he.le (sub_nonneg.2 G.h4)
+          linarith [nonneg_of_mul_nonneg_right h0 hg]
+        have k7 : (s - 1) * e < t * g := by rw [hgd]; linarith [H.x2F7]
+        have g7 : (s - 1) * (1 - b) < t * (a - h) := by
+          have i1 : (s - 1) * (1 - b) * g = (s - 1) * e * (a - h) := by rw [mul_assoc (s - 1), mul_comm (1 - b), hgb]; ring
+          have i2 := mul_lt_mul_of_pos_right k7 (sub_pos.2 G.hah)
+          have i3 : (s - 1) * (1 - b) * g < t * (a - h) * g := by rw [i1]; linarith
+          exact lt_of_mul_lt_mul_right i3 hg.le
+        exact TieM1Wire.rowE_m1_eq_zero N hN L g4 hm g7
     have key : 0 ≤ a * ⟪X, x 0 - x 5⟫ - b * ⟪Yv, x 0 - x 5⟫ := by
       rcases r with r | ⟨r1, r2⟩
-      · rw [wY]; linarith [mul_nonneg H.ha.le r, mul_nonneg H.hb.le (mul_pos hyy hy1).le]
+      · rw [wY]; linarith [mul_nonneg H.ha.le r, mul_nonneg H.hb.le (mul_nonneg hyy.le hy1)]
       · have e' := congrArg (fun y => ⟪y, x 0 - x 5⟫) e05
         simp only [inner_sub_left (_ • _) (_ • _), inner_sub_left (_ - _) (_ • _), real_inner_smul_left] at e'
         rw [e01, inner_add_left] at r1
@@ -453,13 +493,21 @@ theorem belowP (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : 
       (by rw [aW, hzx]; linarith [mul_pos hyy hξ0, mul_nonneg hyy.le (sq_nonneg ν)])
     rw [a21, aW, aW, aW, hzx, hxx, hν'] at this
     refine sc ?_; linarith
-  exact planar H.ha H.hh H.hc H.hk G.hg H.x0F4 G.hal R.hm hξ0 E DQ S1 S2 UY YT R.pos R.neg
+  rcases R.hm.lt_or_eq with hm' | hm'
+  · exact planar H.ha H.hh H.hc H.hk G.hg H.x0F4 G.hal hm' hξ0 E DQ S1 S2 UY YT R.pos R.neg
+  · exact TieM1Wire.planar_m1_eq_zero H.ha H.hh H.hc H.hk G.hg H.x0F4 G.hal (by linarith) hξ0 E DQ S1 S2 UY YT R.pos R.neg
+
+/-- **No Nopert in the region `RegionPlanar`.** -/
+theorem planar0_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionPlanar0 a b h c e k s t) : False :=
+  endgame N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
+    R.ht1 R.hg R.hhk R.hL (belowP N hN hOB ha2 hb0 L H R) (Or.inr ⟨R.hne, hF0_of H R.h1 R.hhk R.hq.le⟩)
 
 /-- **No Nopert in the region `RegionPlanar`.** -/
 theorem planar_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionPlanar a b h c e k s t) : False :=
   endgame N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
-    R.ht1 R.hg R.hhk R.hL (belowP N hN hOB ha2 hb0 L H R) (Or.inr ⟨R.hne, hF0_of H R.h1 R.hhk R.hq.le⟩)
+    R.ht1 R.hg R.hhk R.hL (belowP N hN hOB ha2 hb0 L H R.toP0) (Or.inr ⟨R.hne, hF0_of H R.h1 R.hhk R.hq.le⟩)
 
 /-- `RegionPlanar` in the letters of the normal form. -/
 def RegionPlanarN (N : NF29 x) : Prop := RegionPlanar (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
