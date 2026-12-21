@@ -355,7 +355,9 @@ theorem zdata_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam
     rcases mul_eq_zero.1 (show lam * yJ = 0 by linarith) with h1 | h1
     · linarith
     · exact h1
-  have hm : 0 < -NJ := by nlinarith [mul_pos hS hnn0, mul_pos hs hlam]
+  have hm : 0 < -NJ := by
+    apply pos_of_mul_pos_right (a := s * lam) _ (mul_pos hs hlam).le
+    linarith only [uN', mul_pos hS hnn0]
   have hk : 0 < (s + t - 1) * NJ + s * lam * L := by
     have e : ((s + t - 1) * NJ + s * lam * L) * nn = s * lam * (nn * L - NJ ^ 2) := by
       linear_combination NJ * uN'
@@ -373,7 +375,7 @@ theorem zdata_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam
     linear_combination -1 * hhm
   have hNu : ⟪x 5 - x 0, x 3 - x 5⟫ = 0 := by rw [real_inner_comm]; exact uN
   have hNZ : 0 < ⟪x 5 - x 0, (x 3 - x 5) + h • (x 5 - x 0)⟫ := by
-    rw [inner_add_right, real_inner_smul_right, hNu, gnn]; nlinarith [mul_pos hh hnn0]
+    rw [inner_add_right, real_inner_smul_right, hNu, gnn, zero_add]; exact mul_pos hh hnn0
   have huZ : 0 < ⟪x 3 - x 5, (x 3 - x 5) + h • (x 5 - x 0)⟫ := by
     rw [inner_add_right, real_inner_smul_right, uN]; linarith
   have hy2 : 0 < ⟪x 2 - x 5, x 6 - x 5⟫ := by
@@ -385,7 +387,8 @@ theorem zdata_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam
     exact n8_closer F (h38_hnl hF) (sweepSigns_pge F C hh) h8 hyZ hJZ huZ hy2 hJ2
   · rw [eM]
     simp only [inner_add_left, real_inner_smul_left, gJN, gnn]
-    nlinarith [mul_nonneg (sub_nonneg.2 ht1) hnn0.le]
+    apply nonpos_of_mul_nonpos_right (a := s) _ hs
+    linarith only [uN', mul_nonneg (sub_nonneg.2 ht1) hnn0.le]
   · rw [real_inner_comm]; exact hDN
 
 /-- sec. 1: the data (3), (4) on both branches. -/
@@ -485,32 +488,32 @@ theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : �
   have zJ : S * NJ + s * lam * L + h * NJ = 0 := by
     have := hZJ
     simp only [inner_add_right, real_inner_smul_right, R3', gJN, gL] at this
-    linarith
+    linarith only [this]
   have zy : S * yN + s * lam * yJ + h * yN = 0 := by
     have := hZy
     simp only [inner_add_right, real_inner_smul_right, R3', gyN, gyJ] at this
-    linarith
+    linarith only [this]
   have zN : 0 < S * nn + s * lam * NJ + h * nn := by
     have := hZN
     simp only [inner_add_right, real_inner_smul_right, R3', gnn, gNJ] at this
-    linarith
+    linarith only [this]
   have e8 : S * n8N + s * lam * n8J' = lam * n8J' := by
     have h1 : ⟪F.N 8, x 3 - x 5⟫ = ⟪F.N 8, x 4 - x 5⟫ := by
       rw [F.inner_sub, F.inner_sub, F.zero 8 3 (by decide), F.zero 8 4 (by decide)]
     rw [R3', e4, real_inner_smul_right, g8N, g8J] at h1
-    linarith
+    exact h1
   have z8 : 0 ≤ lam * n8J' + h * n8N := by
     have := hZ8
     simp only [inner_add_right, real_inner_smul_right, R3', g8N, g8J] at this
-    linarith
+    linarith only [this, e8]
   have mN : lam * NJ + nn ≤ 0 := by
     rw [RS 4 0] at hMN
     simp only [R4, R0, gJN, gnn] at hMN
-    linarith
+    linarith only [hMN]
   have dN : 0 < lam * NJ - (yN + NJ) := by
     rw [RS 4 6] at hDN
     simp only [R4, R6, gJN, gyN] at hDN
-    linarith
+    linarith only [hDN]
   rw [gyN] at hyN0
   obtain ⟨hm, hmL, hyJ, hkL, h64, hyNL⟩ := core (m := -NJ) (yJ := yJ) (yN := yN) (nn := nn) hL0 hS hs hlam hh
     (by linear_combination -zJ) (by linear_combination zy) (by linarith) (by linarith) (by linarith)
@@ -585,7 +588,7 @@ theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : �
     simp only [S0xFac.inner_sub] at k5 h5N h5u
     rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at k5
     by_contra hc; push Not at hc
-    linarith [mul_nonneg (sub_nonneg.2 hc) (neg_pos.2 f50).le]
+    linarith only [k5, h5N, h5u, mul_nonneg (sub_nonneg.2 hc) (neg_pos.2 f50).le]
   have n3B : ⟪F.N 3, x 2 - x 1⟫ < 0 := by
     have k3 := keyL (F.N 3)
     have n3J' := n3J
@@ -594,7 +597,7 @@ theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : �
     have e : (1 + Yf x 3 2) * (F.f 3 (x 2) - F.f 3 (x 1)) = (Yf x 3 0 - 1) * F.f 3 (x 1) := by
       linear_combination -k3 - Yf x 3 2 * n3J'
     by_contra hc; push Not at hc
-    linarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + Yf x 3 2) hc,
+    linarith only [e, mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + Yf x 3 2) hc,
       mul_pos (by linarith : (0 : ℝ) < Yf x 3 0 - 1) (neg_pos.2 f31)]
   have n3C : ⟪F.N 3, x 6 - x 1⟫ < 0 := by
     rw [show x 6 - x 1 = (x 2 - x 1) + (x 6 - x 2) by abel, inner_add_right, n3J]; linarith

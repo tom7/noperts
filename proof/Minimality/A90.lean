@@ -227,7 +227,7 @@ theorem core04625 (c : Ctx x F s t) (hR0 : 0 < (sdOf x).R0)
   have hDD := DD_pos F
   set X := (sdOf x).D4 * (sdOf x).R0 + (sdOf x).κ * (sdOf x).θ with hXdef
   have hP : 0 < (sdOf x).P := by
-    rw [a.eP]; nlinarith [mul_pos a.hθ0 (sub_pos.2 a.hθ1)]
+    rw [a.eP]; exact add_pos_of_nonneg_of_pos a.hR0 (mul_pos a.hθ0 (sub_pos.2 a.hθ1))
   have hQpos : 0 < (sdOf x).Q := by rw [a.eQ]; exact mul_pos (mul_pos a.hp a.hd0) hP
   set y := (sdOf x).Q / X with hy
   have hy0 : 0 < y := div_pos hQpos hX
@@ -282,10 +282,8 @@ theorem core04625 (c : Ctx x F s t) (hR0 : 0 < (sdOf x).R0)
     have := mul_pos hy0 hχ
     linarith
   have z05 : ⟪x 0, WallEdges.Wv x - y • (x 0 - x 2)⟫ < ⟪x 5, WallEdges.Wv x - y • (x 0 - x 2)⟫ := by
-    have := d50; rw [inner_sub_left] at this
-    have := mul_pos (mul_pos hy0 hL5) hHq
-    have := mul_nonneg hF5.le hQQ
-    nlinarith
+    rw [inner_sub_left] at d50
+    linarith only [d50, mul_pos (mul_pos hy0 hL5) hHq, mul_nonneg hF5.le hQQ]
   have hd46 : ⟪x 4, x 2 - x 0⟫ < ⟪x 6, x 2 - x 0⟫ := by
     have h : ⟪x 4 - x 6, x 2 - x 0⟫ = -⟪x 4 - x 6, x 0 - x 2⟫ := by
       rw [← inner_neg_right]; congr 1; abel
@@ -1091,19 +1089,19 @@ theorem split12346 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
         have : ⟪x 1 - x 2, R⟫ = -⟪x 2 - x 1, R⟫ := by
           rw [show x 1 - x 2 = -(x 2 - x 1) by abel, inner_neg_left]
         rw [this]; linarith)) (Or.inl ?_)
-    rw [hbase, d12R, hσ]; nlinarith [mul_pos hx hΔ2]
+    rw [hbase, d12R, hσ]; linarith only [mul_pos hx hΔ2]
   · refine A50.row_mk3 _ _ _ _ σ 1 (dep := x 3 - x 2) (E := x 3 - x 2) (Or.inl (by linarith)) ?_
     refine A50.lex_nn2 _ _ _ ?_ ?_
-    · rw [hbase, d23R, hσ]; nlinarith [mul_nonneg (neg_nonneg.2 r23) hΔ2.le]
-    · rw [hbase, d23d, hσ]; nlinarith [mul_pos (sub_pos.2 hq) hΔ2]
+    · rw [hbase, d23R, hσ]; linarith only [mul_nonneg (neg_nonneg.2 r23) hΔ2.le]
+    · rw [hbase, d23d, hσ]; linarith only [mul_pos (sub_pos.2 hq) hΔ2]
   · refine A50.row_mk3 _ _ _ _ σ 1 (dep := x 3 - x 2) (E := x 4 - x 3) (Or.inl (by linarith)) (Or.inl ?_)
-    rw [hbase, d34R, hσ]; linarith [mul_pos (neg_pos.2 r34) hΔ2]
+    rw [hbase, d34R, hσ]; linarith only [mul_pos (neg_pos.2 r34) hΔ2]
   · refine A50.row_mk3 _ _ _ _ σ 1 (dep := x 4 - x 2) (E := x 4 - x 3) (Or.inl (by linarith)) (Or.inl ?_)
-    rw [hbase, d34R, hσ]; linarith [mul_pos (neg_pos.2 r34) hΔ2]
+    rw [hbase, d34R, hσ]; linarith only [mul_pos (neg_pos.2 r34) hΔ2]
   · refine A50.row_mk3 _ _ _ _ σ 1 (dep := x 4 - x 2) (E := x 6 - x 4) (Or.inl (by linarith)) (Or.inl ?_)
-    rw [hbase, d46R, hσ]; nlinarith [mul_pos (add_pos (mul_pos ha hy) (mul_pos hb hx)) hΔ2]
+    rw [hbase, d46R, hσ]; linarith only [mul_pos (add_pos (mul_pos ha hy) (mul_pos hb hx)) hΔ2]
   · refine A50.row_mk3 _ _ _ _ σ 1 (dep := x 6 - x 2) (E := x 6 - x 4) (Or.inl (by linarith)) (Or.inl ?_)
-    rw [hbase, d46R, hσ]; nlinarith [mul_pos (add_pos (mul_pos ha hy) (mul_pos hb hx)) hΔ2]
+    rw [hbase, d46R, hσ]; linarith only [mul_pos (add_pos (mul_pos ha hy) (mul_pos hb hx)) hΔ2]
 
 /-- the third rise: `F4 (m-κ)(1 + D4 L) < 1 - p L` -/
 theorem r34_alg (p m κ lam v D4 L F4 : ℝ) (hp : 0 < p) (hmκ : κ < m) (hμ : κ < lam) (hD4 : 0 < D4)
