@@ -290,8 +290,3 @@ theorem fam36_sound (F : S0xFac 9 s0x_S24 x) {t f kind s s2 : Nat} {σ : ℝ} (h
 end Minimality.H24T.SAT
 
 end
-
-#print axioms Minimality.H24T.SAT.fam36_sound
-#print axioms Minimality.H24T.SAT.zero_facet_antipar
-#print axioms Minimality.H24T.SAT.at_most_one_antipar
-#print axioms Minimality.H24T.SAT.antipar_disjoint

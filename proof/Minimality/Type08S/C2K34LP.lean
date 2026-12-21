@@ -232,8 +232,6 @@ theorem k32h_LpLz {a a' b b' c c' d : ℝ³} {α1 β1 γ6 : ℝ}
       simp only [lexgRow, List.map_cons, List.map_nil, lexk_inner_F, lxe0, lxe1, lxe2, lxe3, lxf0, lxf1, lxf2, lxf3, hY0, hY1, hY2, hY3, inner_sub_left]
       lexk_row
 
-#print axioms k32h_LpLz
-
 end C2
 end Type08Sp
 end Minimality

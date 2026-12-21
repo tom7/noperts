@@ -92,5 +92,3 @@ def CoT'2 (a _a' b b' c _c' d : ℝ³) : Prop :=
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.thm08Tp_frame

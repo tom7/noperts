@@ -452,6 +452,3 @@ theorem high_false {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ
 end
 
 end Minimality.H29.ThetaTails
-
-#print axioms Minimality.H29.ThetaTails.high_false
-#print axioms Minimality.H29.ThetaTails.n_lt_z

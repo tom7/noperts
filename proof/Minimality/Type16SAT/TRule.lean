@@ -514,10 +514,3 @@ theorem fam36_rhoW {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hG : GeoOK (g
   · exact ⟨_, by simp [lits36, hk], h1⟩
 
 end Minimality.H16T.SAT
-
-#print axioms Minimality.H16T.SAT.tie_ctx
-#print axioms Minimality.H16T.SAT.tie_core
-#print axioms Minimality.H16T.SAT.tieOK_sound
-#print axioms Minimality.H16T.SAT.fam38_sound
-#print axioms Minimality.H16T.SAT.fam39_sound
-#print axioms Minimality.H16T.SAT.fam36_rhoW

@@ -133,6 +133,3 @@ example :
     norm_num at h01
 
 end Minimality.T24.Corner
-
-#print axioms Minimality.T24.Corner.coreRest_of_corner_t3
-#print axioms Minimality.T24.Corner.open24Rupert_of_corner_t3

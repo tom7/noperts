@@ -44,5 +44,3 @@ theorem Minimality.T24.isRupert_offOB1_zpmmm {x : Fin 7 → EuclideanSpace ℝ (
       rw [← mir_sub, ← mir_sub, ← mir_sub, mir_det3]; linarith
     · show det3 (mir (x 4) - mir (x 2)) (mir (x 5) - mir (x 2)) (mir (x 6) - mir (x 2)) < 0
       rw [← mir_sub, ← mir_sub, ← mir_sub, mir_det3]; linarith
-
-#print axioms Minimality.T24.isRupert_offOB1_zpmmm

@@ -221,5 +221,3 @@ theorem existsTetrahedronViewsIndependent : ExistsTetrahedronViewsIndependent :=
   ⟨TX, tx_noncoplanar, WA, WB, WC, rimA, rigidA, rimB, freeB, rimC, rigidC⟩
 
 end MinimalityExtra
-
-#print axioms MinimalityExtra.existsTetrahedronViewsIndependent

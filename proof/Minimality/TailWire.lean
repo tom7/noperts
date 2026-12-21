@@ -303,14 +303,3 @@ theorem isRupert_tail_T32_g0 {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
           exact F.neg 8 2 (by decide))
 
 end Minimality.TailWire
-
-#print axioms Minimality.TailWire.gap36_of_D32_nonpos
-#print axioms Minimality.TailWire.tail_split
-#print axioms Minimality.TailWire.a4c4_gt_one
-#print axioms Minimality.TailWire.tail_b3_of_g
-#print axioms Minimality.TailWire.facB_iff
-#print axioms Minimality.TailWire.facE_iff
-#print axioms Minimality.TailWire.facE_eq_zero_iff
-#print axioms Minimality.TailWire.facC_iff
-#print axioms Minimality.TailWire.facA_iff
-#print axioms Minimality.TailWire.isRupert_tail_T32_g0

@@ -338,16 +338,3 @@ theorem matInner_sym_eq {ι : Type*} [Fintype ι] {G M : Matrix ι ι ℝ} (hG :
   ring
 
 end Minimality.ObtuseDual
-
-#print axioms Minimality.ObtuseDual.matInner_eq_quad_sub
-#print axioms Minimality.ObtuseDual.quad_le_matInner_of_obtuse
-#print axioms Minimality.ObtuseDual.pos_matInner_of_obtuse_lt
-#print axioms Minimality.ObtuseDual.matInner_sub_offDiag_le_quad
-#print axioms Minimality.ObtuseDual.quad_le_matInner_add_diag
-#print axioms Minimality.ObtuseDual.obtusePD_dual
-#print axioms Minimality.ObtuseDual.obtusePD_dual_pos
-#print axioms Minimality.ObtuseDual.obtusePD_dual_necessity_diag
-#print axioms Minimality.ObtuseDual.obtusePD_dual_necessity_offDiag
-#print axioms Minimality.ObtuseDual.obtusePD_dual_necessity
-#print axioms Minimality.ObtuseDual.sum_dotProduct_mulVec_eq_matInner
-#print axioms Minimality.ObtuseDual.matInner_sym_eq

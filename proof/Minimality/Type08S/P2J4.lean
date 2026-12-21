@@ -60,4 +60,3 @@ theorem Tp_level_hid {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c c' d) (h
 
 end Type08Sp
 end Minimality
-#print axioms Minimality.Type08Sp.Tp_level_hid

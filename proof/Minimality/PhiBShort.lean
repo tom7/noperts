@@ -572,20 +572,3 @@ example :
   · norm_num [Phi_36_S1]
 
 end Minimality.PhiBShort
-
-#print axioms Minimality.PhiBShort.id_1
-#print axioms Minimality.PhiBShort.id_2
-#print axioms Minimality.PhiBShort.id_3
-#print axioms Minimality.PhiBShort.res_identity
-#print axioms Minimality.PhiBShort.det_corr_factor
-#print axioms Minimality.PhiBShort.id_all_corr_poly
-#print axioms Minimality.PhiBShort.id_all_corr
-#print axioms Minimality.PhiBShort.mu2_corr_at_deltaStar
-#print axioms Minimality.PhiBShort.id_upper_delta
-#print axioms Minimality.PhiBShort.comp_1
-#print axioms Minimality.PhiBShort.comp_2
-#print axioms Minimality.PhiBShort.comp_pos_or
-#print axioms Minimality.PhiBShort.phi36_on_phi32_tie
-#print axioms Minimality.PhiBShort.comp_1_exact
-#print axioms Minimality.PhiBShort.comp_2_exact
-#print axioms Minimality.PhiBShort.comp_exact_pos_or

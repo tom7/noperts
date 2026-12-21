@@ -69,5 +69,3 @@ theorem resid08FinalK_imp_K2 {a a' b b' c c' d : ℝ³} (h : Resid08FinalK a a' 
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.resid08FinalK_imp_K2

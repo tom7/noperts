@@ -318,8 +318,3 @@ theorem splitAny_of_orthoFrame {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : F
     positivity
 
 end Minimality.Gen
-
-#print axioms Minimality.Gen.splitAny_of_orthoFrame
-#print axioms Minimality.Gen.facet_axis_pos
-#print axioms Minimality.Gen.facet_axis_neg
-#print axioms Minimality.Gen.edgeInst_splitAny

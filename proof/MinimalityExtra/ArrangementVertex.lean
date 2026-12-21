@@ -210,8 +210,3 @@ theorem chamberNeedsRank : ChamberNeedsRank := by
   simp [dotProduct, Fin.sum_univ_three]
 
 end MinimalityExtra
-
-#print axioms MinimalityExtra.arrangementVerticesSuffice
-#print axioms MinimalityExtra.arrangementVerticesSufficeSpan
-#print axioms MinimalityExtra.arrangementVerticesSufficeLex
-#print axioms MinimalityExtra.chamberNeedsRank

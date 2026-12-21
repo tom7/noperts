@@ -592,6 +592,3 @@ theorem isRupert_head_axle40_after {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
   · exact c2_of_framePos F hEpos hs ht ht1 hst hx3 h13 hx1_1 ha4 hpp1 hz5 hz2 hz6
 
 end Minimality.HeadAxleK
-
-#print axioms Minimality.HeadAxleK.isRupert_head_axle05_5
-#print axioms Minimality.HeadAxleK.isRupert_head_axle40_after

@@ -23,5 +23,3 @@ theorem Minimality.NF29.isRupert_V0 {x : Fin 7 → EuclideanSpace ℝ (Fin 3)} (
   Minimality.H29.SAT.nf29_V0_of_core
     (fun F h0 h1 => Minimality.H29.SAT.rupert_of_coreV0 Minimality.H29.SAT.coreUnsatV0 F h0 h1)
     N hV
-
-#print axioms Minimality.NF29.isRupert_V0

@@ -547,15 +547,3 @@ example :
       norm_num [Matrix.mulVec]
 
 end Minimality.SliceAffine
-
-#print axioms Minimality.SliceAffine.slice_affine_3circuit
-#print axioms Minimality.SliceAffine.slice_affine_mgon
-#print axioms Minimality.SliceAffine.slice_affine_mgon_pos
-#print axioms Minimality.SliceAffine.slice_affine_blend
-#print axioms Minimality.SliceAffine.posDef_of_stieltjes_depth_pos
-#print axioms Minimality.SliceAffine.slice_form_B52
-#print axioms Minimality.SliceAffine.slice_form_B64
-#print axioms Minimality.SliceAffine.slice_form_absS3
-#print axioms Minimality.SliceAffine.slice_form_S1
-#print axioms Minimality.SliceAffine.slice_form_S56
-#print axioms Minimality.SliceAffine.slice_form_B52_64

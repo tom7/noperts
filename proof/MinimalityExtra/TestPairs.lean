@@ -424,11 +424,4 @@ theorem twoInteriorCornersNeverMetricFree : TwoInteriorCornersNeverMetricFree :=
     · intro hh; apply c2; linear_combination hh
     · intro hh; apply c1; linear_combination hh
 
-#print axioms angleLemma
-#print axioms twoInteriorCornersNeverMetricFree
-#print axioms invisibilitySign
-#print axioms invisibilitySignPair
-#print axioms invisibilityEdge
-#print axioms invisibilityFlat
-
 end MinimalityExtra

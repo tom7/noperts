@@ -116,6 +116,3 @@ theorem splitAny_ev0_461 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · intro i hi j hj hjc
     obtain ⟨s, h1, h2⟩ := hrows i hi j hj hjc
     exact ⟨s, by simp only [one_mul]; exact h1, by simp only [one_mul]; exact h2⟩
-
-#print axioms splitAny_of_edgeView
-#print axioms splitAny_ev0_461

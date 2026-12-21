@@ -75,6 +75,4 @@ theorem strict7SeptIsRupert : Strict7SeptIsRupert := by
   · intro j; fin_cases j <;> norm_num [SM, Fin.sum_univ_succ]
   · intro j; fin_cases j <;> (ext i; fin_cases i <;> norm_num [SM, SX, SR1, SR2, SO, proj_xy, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_three])
 
-#print axioms strict7SeptIsRupert
-
 end MinimalityExtra

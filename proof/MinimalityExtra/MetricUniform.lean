@@ -322,8 +322,3 @@ theorem twoPeakedDepthsAtSomeMetric : TwoPeakedDepthsAtSomeMetric := by
   · exact fin L h hpk
 
 end MinimalityExtra
-
-#print axioms MinimalityExtra.existsMetricWithPrescribedDepth
-#print axioms MinimalityExtra.twoPeakedDepthsAtSomeMetric
-#print axioms MinimalityExtra.coplanarRimDepthUnimodal
-#print axioms MinimalityExtra.coplanarConvexQuadrilateralNeverTwoPeaked

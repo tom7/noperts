@@ -81,9 +81,3 @@ theorem tail_dichotomy_pos {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
   linarith
 
 end Minimality.HeadTie
-
-#print axioms Minimality.HeadTie.piv253
-#print axioms Minimality.HeadTie.phi0_nonpos
-#print axioms Minimality.HeadTie.phi0_neg
-#print axioms Minimality.HeadTie.tail_dichotomy
-#print axioms Minimality.HeadTie.tail_dichotomy_pos

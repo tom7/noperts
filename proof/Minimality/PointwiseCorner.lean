@@ -567,17 +567,3 @@ example :
   norm_num
 
 end Minimality.PointwiseCorner
-
-#print axioms Minimality.PointwiseCorner.rimRow_neg_sigma_eq_neg_row3D
-#print axioms Minimality.PointwiseCorner.frameLexTiltCert_of_rim_strict
-#print axioms Minimality.PointwiseCorner.edge_endpoint_frameLexDet_at_v1
-#print axioms Minimality.PointwiseCorner.frameLexTiltCert_of_circuit_pos
-#print axioms Minimality.PointwiseCorner.cornerFree_of_circuit_pos
-#print axioms Minimality.PointwiseCorner.a189_w_two_term
-#print axioms Minimality.PointwiseCorner.a189_det_pn
-#print axioms Minimality.PointwiseCorner.a189_det3_c_e64_e52
-#print axioms Minimality.PointwiseCorner.a189_sigma_L_star
-#print axioms Minimality.PointwiseCorner.a189_B52_eq_adjugate
-#print axioms Minimality.PointwiseCorner.a189_D_L_star_factor
-#print axioms Minimality.PointwiseCorner.a189_B64_eq_adjugate
-#print axioms Minimality.PointwiseCorner.a189_psi_Ta_factor

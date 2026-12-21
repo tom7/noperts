@@ -104,5 +104,3 @@ theorem isRupert_of_motionCert2 (V : Finset ℝ³) (u₀ d ω₀ ω₁ τ₀ τ�
   exact isRupert_of_tiltCert V _ h2 _ _ h1
 
 end Minimality
-
-#print axioms Minimality.isRupert_of_motionCert2

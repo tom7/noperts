@@ -361,12 +361,3 @@ example :
   exact ⟨ha3, hal, hbe, hga, hphb, hpha, p0_rows_neg G σ n52 n26 n64 hal hbe hga hphb hpha⟩
 
 end Minimality.Corner23Exact
-
-#print axioms Minimality.Corner23Exact.cramer_3d
-#print axioms Minimality.Corner23Exact.phi_ex
-#print axioms Minimality.Corner23Exact.pha_ex
-#print axioms Minimality.Corner23Exact.row_2_52
-#print axioms Minimality.Corner23Exact.row_6_64
-#print axioms Minimality.Corner23Exact.row_6_26
-#print axioms Minimality.Corner23Exact.row_2_26
-#print axioms Minimality.Corner23Exact.p0_rows_neg

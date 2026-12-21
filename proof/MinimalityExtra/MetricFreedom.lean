@@ -137,5 +137,3 @@ theorem existsMetricChangingFreedom : ExistsMetricChangingFreedom := by
   · rw [hf, AM_WB]; exact rigidY
 
 end MinimalityExtra
-
-#print axioms MinimalityExtra.existsMetricChangingFreedom

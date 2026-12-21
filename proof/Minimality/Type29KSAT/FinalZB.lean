@@ -106,6 +106,3 @@ theorem Minimality.NF29.isRupert_K2b_Z1_caseB_residue {x : Fin 7 → EuclideanSp
     (by exact hB) (key (fun p => inner ℝ (x p - x 1) (x 4 - x 1) ≤ 0) hR1)
     (key (fun q => inner ℝ (x q - x 4) (x 1 - x 4) ≤ 0) hR2)
   rwa [image_sigma29] at this
-
-#print axioms Minimality.NF29.isRupert_K2a_Z1_caseB_residue
-#print axioms Minimality.NF29.isRupert_K2b_Z1_caseB_residue

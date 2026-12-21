@@ -132,5 +132,3 @@ theorem isRupert_rimTilt_withMiddles_torque (V M : Finset ℝ³) {k : ℕ} [NeZe
   exact isRupert_rimTilt_torque V hk p hpV hu0 hpp hz hcyc_ev hrest_ev hW
 
 end Minimality.EdgeTiltMiddle
-
-#print axioms Minimality.EdgeTiltMiddle.isRupert_rimTilt_withMiddles_torque

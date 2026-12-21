@@ -77,9 +77,6 @@ theorem Minimality.NF29.isRupert_K2b_offZ1 {x : Fin 7 → EuclideanSpace ℝ (Fi
   have := N.sigma.isRupert_K2a_offZ1 (by exact hb0) (by exact ha2) (by linarith) (by exact hZ)
   rwa [image_sigma29] at this
 
-#print axioms Minimality.NF29.isRupert_K2a_offZ1
-#print axioms Minimality.NF29.isRupert_K2b_offZ1
-
 /-- **Class K2 is closed off `Z1`** (all three signs of `V`): every type 29 normal form with `a2 < 0`, `b0 < 0` is Rupert
 unless it is in the residual set `{V < 0, s = t = 1, a0 + h0 = 0} ∪ {0 < V, t = s = 1, b2 + h2 = 0}` (`V = 0` is the class
 boundary, `NF29.isRupert_boundary`). -/
@@ -91,5 +88,3 @@ theorem Minimality.NF29.isRupert_K2_offZ1 {x : Fin 7 → EuclideanSpace ℝ (Fin
   · exact N.isRupert_K2a_offZ1 ha2 hb0 hV (fun h => hZ (Or.inl ⟨hV, h⟩))
   · exact N.isRupert_boundary (Or.inr (Or.inr hV))
   · exact N.isRupert_K2b_offZ1 ha2 hb0 hV (fun h => hZ (Or.inr ⟨hV, h⟩))
-
-#print axioms Minimality.NF29.isRupert_K2_offZ1

@@ -177,5 +177,3 @@ theorem close_Tp_R4h_hdn {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c c' d
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.close_Tp_R4h_hdn

@@ -523,6 +523,3 @@ theorem quadEdgeLemma : QuadEdgeLemma := QE.quadEdgeLemma
 theorem quadEdgeLemmaStrict : QuadEdgeLemmaStrict := QE.quadEdgeLemmaStrict
 
 end MinimalityExtra
-
-#print axioms MinimalityExtra.quadEdgeLemma
-#print axioms MinimalityExtra.quadEdgeLemmaStrict

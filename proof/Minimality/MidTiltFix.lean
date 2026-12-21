@@ -226,11 +226,6 @@ theorem isRupert_mid_quad_s2_zero_of_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s
     (s2Tilt_of_facts F hs ht hx3 hs2)
     (hpierce_of_facts F hs ht hx3) hdist
 
-#print axioms s1Tilt_of_facts
-#print axioms s2Tilt_of_facts
-#print axioms isRupert_mid_quad_s1_zero_of_facts
-#print axioms isRupert_mid_quad_s2_zero_of_facts
-
 /-! ### Part 2: Fixed (non-vacuous) `g = 0` leaf (`isRupert_mid_quad_g0_fixed`) -/
 
 /-- Pentagon rim at view `32` (`u' = x 2 - x 3`) when `g = 0` and facet `E = 4 = {0,4,6}`
@@ -724,11 +719,5 @@ theorem isRupert_mid_quad_g0_fixed {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
       · right; exact ⟨fun s hs1 hs2 => neg_lt_neg (h1 s hs1 hs2), fun s hs1 hs2 => neg_lt_neg (h2 s hs1 hs2)⟩
       · left; exact ⟨fun s hs1 hs2 => neg_lt_neg (h1 s hs1 hs2), fun s hs1 hs2 => neg_lt_neg (h2 s hs1 hs2)⟩
     exact isRupert_mid_g0_32 F hB' hE0 hpp1 hpp2 hz'
-
-#print axioms s1Tilt_of_facts
-#print axioms s2Tilt_of_facts
-#print axioms isRupert_mid_quad_s1_zero_of_facts
-#print axioms isRupert_mid_quad_s2_zero_of_facts
-#print axioms isRupert_mid_quad_g0_fixed
 
 end Minimality.MidTiltFix

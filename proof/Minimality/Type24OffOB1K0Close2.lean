@@ -55,5 +55,3 @@ theorem resK0K_close_v2 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr r))))
 
 end Minimality.T24.OSpec
-
-#print axioms Minimality.T24.OSpec.resK0K_close_v2

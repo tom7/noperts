@@ -253,10 +253,3 @@ theorem q1_at_g0_neg {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   exact ⟨h1 ▸ H.b2, h2 ▸ H.b2⟩
 
 end Minimality.T24.ResidueRows
-
-#print axioms Minimality.T24.ResidueRows.rho_0_4_1_lt_of_le
-#print axioms Minimality.T24.ResidueRows.rho_4_6_1_lt_of_le
-#print axioms Minimality.T24.ResidueRows.rho_4_6_5_lt_of_le
-#print axioms Minimality.T24.ResidueRows.strictCM_extra_of_literals_weak
-#print axioms Minimality.T24.ResidueRows.depthM40_weak
-#print axioms Minimality.T24.ResidueRows.q1_at_g0_neg

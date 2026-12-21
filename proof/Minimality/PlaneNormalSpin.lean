@@ -253,16 +253,3 @@ example :
   linarith [h.1, h.2.1, h.2.2.1, h.2.2.2]
 
 end Minimality.PlaneNormalSpin
-
-#print axioms Minimality.PlaneNormalSpin.sigmaL_dot_w1
-#print axioms Minimality.PlaneNormalSpin.sigmaL_dot_w2
-#print axioms Minimality.PlaneNormalSpin.sigmaL_dot_w3
-#print axioms Minimality.PlaneNormalSpin.sigmaL_dot_comb
-#print axioms Minimality.PlaneNormalSpin.sigmaL_dot_general
-#print axioms Minimality.PlaneNormalSpin.sigmaL_pos_family
-#print axioms Minimality.PlaneNormalSpin.symm_cross_cross
-#print axioms Minimality.PlaneNormalSpin.torqueVec_decomp
-#print axioms Minimality.PlaneNormalSpin.det3_torqueVec_four_term
-#print axioms Minimality.PlaneNormalSpin.cross3_mulVec_eq_adjugate
-#print axioms Minimality.PlaneNormalSpin.adj_v_steps
-#print axioms Minimality.PlaneNormalSpin.adj_v_sign_counterexample

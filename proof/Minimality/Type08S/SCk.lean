@@ -59,5 +59,3 @@ theorem frame_ex_pos {w u v : ℝ³} (hdet : det3 w u v ≠ 0) :
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.frame_ex_pos

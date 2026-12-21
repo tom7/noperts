@@ -153,6 +153,4 @@ theorem isRobustUnimodal_iff {k : ℕ} (hk : 4 ≤ k) (z : ZMod k → ℝ) :
 theorem robustUnimodalIffNoAlternation : RobustUnimodalIffNoAlternation :=
   fun _ _ hk z => isRobustUnimodal_iff hk z
 
-#print axioms robustUnimodalIffNoAlternation
-
 end MinimalityExtra

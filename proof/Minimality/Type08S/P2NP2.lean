@@ -39,5 +39,3 @@ theorem extra_Kb {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c c' d) (hreg 
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.extra_Kb

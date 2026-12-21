@@ -347,8 +347,3 @@ theorem splitAny_V2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (splitAny_V1 (Sym.sym24 F) hn2 h046 h025 h346 h236 h235 hr hd0 hd1 hd5)
 
 end Minimality.T24.FacetCap
-
-#print axioms Minimality.T24.FacetCap.lexAny_V1
-#print axioms Minimality.T24.FacetCap.splitAny_V1
-#print axioms Minimality.T24.FacetCap.lexAny_V2
-#print axioms Minimality.T24.FacetCap.splitAny_V2

@@ -53,5 +53,3 @@ example : (∀ i j : Fin 3, i ≠ j → ⟪(EuclideanSpace.single i (1 : ℝ) : 
   · simp
 
 end Minimality.H29.OrthoFrameProbe
-
-#print axioms Minimality.H29.OrthoFrameProbe.splitAny_cornerFrame29

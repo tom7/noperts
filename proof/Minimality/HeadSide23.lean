@@ -251,10 +251,3 @@ theorem headSide_nonneg_offdiag_counterexamples :
   · norm_num [dotProduct, Matrix.mulVec, Fin.sum_univ_three]
 
 end Minimality.HeadSide23
-
-#print axioms Minimality.HeadSide23.headSide_dets
-#print axioms Minimality.HeadSide23.bary_proj
-#print axioms Minimality.HeadSide23.headSide_D1_D2_D3
-#print axioms Minimality.HeadSide23.headSide_pos_cor
-#print axioms Minimality.HeadSide23.headSide_satisfiable
-#print axioms Minimality.HeadSide23.headSide_nonneg_offdiag_counterexamples

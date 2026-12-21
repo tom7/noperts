@@ -84,6 +84,3 @@ theorem Minimality.NF29.isRupert_K2b_Z1_caseA {x : Fin 7 → EuclideanSpace ℝ 
   have hv : N.sigma.V = -N.V := by simp only [NF29.sigma, NF29.V]; ring
   have := N.sigma.isRupert_K2a_Z1_caseA (by exact hb0) (by exact ha2) (by linarith) (by exact hZ) (by exact hA)
   rwa [image_sigma29] at this
-
-#print axioms Minimality.NF29.isRupert_K2a_Z1_caseA
-#print axioms Minimality.NF29.isRupert_K2b_Z1_caseA

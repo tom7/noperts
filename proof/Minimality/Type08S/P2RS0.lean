@@ -57,5 +57,3 @@ theorem IsRobustUnimodal.refine {k : ℕ} [NeZero k] {z z' : ZMod k → ℝ} (hz
         (Or.inr ⟨hw _ _ h1, hw _ _ h2⟩)
 
 end Minimality
-
-#print axioms Minimality.IsRobustUnimodal.refine

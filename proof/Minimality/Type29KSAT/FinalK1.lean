@@ -39,5 +39,3 @@ theorem Minimality.NF29.isRupert_K1_Z {x : Fin 7 → EuclideanSpace ℝ (Fin 3)}
   Minimality.H29K1.nf29_K1_Z_of_core
     (fun F h0 h1 h2 h3 hz => Minimality.H29K.SAT.rupert_of_coreK1aL Minimality.H29K.SAT.coreUnsatK1aL F h0 h1 h2 h3 hz)
     N hK1 hZ
-
-#print axioms Minimality.NF29.isRupert_K1_Z

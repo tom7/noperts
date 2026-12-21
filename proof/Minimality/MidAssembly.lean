@@ -175,5 +175,3 @@ theorem middle_rupert {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     · exact oT x F s t hM' hgp hd hT
 
 end Minimality.MidAssembly
-
-#print axioms Minimality.MidAssembly.middle_rupert

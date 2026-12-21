@@ -319,13 +319,3 @@ theorem chord_volume_satisfiability_and_z4z0_counterexample :
     norm_num at h0
 
 end Minimality.ChordVolume
-
-#print axioms Minimality.ChordVolume.cross3_plane_chord
-#print axioms Minimality.ChordVolume.row_z4z6_B
-#print axioms Minimality.ChordVolume.row_z4z6_A
-#print axioms Minimality.ChordVolume.row_m40
-#print axioms Minimality.ChordVolume.row_neg_r64
-#print axioms Minimality.ChordVolume.row_z4z0
-#print axioms Minimality.ChordVolume.pairG_pivC_smul
-#print axioms Minimality.ChordVolume.pairG_pivC_z4z6_B
-#print axioms Minimality.ChordVolume.chord_volume_satisfiability_and_z4z0_counterexample

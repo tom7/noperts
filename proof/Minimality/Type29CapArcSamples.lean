@@ -152,8 +152,6 @@ theorem lexSilhouette_affineSamples {n m k : ℕ} [NeZero k]
       · exact Or.inr ⟨neg_eq_zero.mpr (hz (neg_eq_zero.mp hh)), hv⟩
   · simpa only [inner_add_right, real_inner_smul_right, mul_comm s] using hr.mpr hd
 
-#print axioms lexSilhouette_affineSamples
-
 end Minimality.H21
 
 open Filter
@@ -201,10 +199,6 @@ theorem robUni_eventually_quadratic {k : ℕ} [NeZero k]
   intro B d e f hd hde hef hf ⟨h1,h2,h3,h4⟩
   exact href B d e f hd hde hef hf ⟨hc _ _ h1, hc _ _ h2, hc _ _ h3, hc _ _ h4⟩
 
-#print axioms robUni_eventually_quadratic
-
-#print axioms eventually_pos_quadratic_of_leading
-
 end Minimality.H21
 
 namespace Minimality.H29
@@ -239,7 +233,5 @@ theorem facet023_twoCharts {x : Fin 7 → ℝ³} {a b : ℝ} (hab : a ≠ 0 ∨ 
       exact h
     refine ⟨a/b, abs_le.mp hs, b, hb, Or.inr ?_⟩
     rw [smul_add, smul_smul, mul_comm b (a/b), div_mul_cancel₀ _ hb, add_comm]
-
-#print axioms facet023_twoCharts
 
 end Minimality.H29

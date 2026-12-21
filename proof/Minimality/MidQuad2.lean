@@ -1142,11 +1142,3 @@ theorem isRupert_mid_quad_g0 {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
         (ev_det3_sign_of_neg hs2_32_neg).and (ev_det3_sign_of_neg hs2_32_neg)⟩
 
 end Minimality.MidQuad2
-
-#print axioms Minimality.MidQuad2.pierce_of_facts
-#print axioms Minimality.MidQuad2.pierce_affine_of_det
-#print axioms Minimality.MidQuad2.hpierce_of_facts
-#print axioms Minimality.MidQuad2.isRupert_mid_quad_ev
-#print axioms Minimality.MidQuad2.isRupert_mid_quad_s1_zero
-#print axioms Minimality.MidQuad2.isRupert_mid_quad_s2_zero
-#print axioms Minimality.MidQuad2.isRupert_mid_quad_g0

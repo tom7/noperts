@@ -68,5 +68,3 @@ theorem lemmaSCX_rend (hF : Fr e1 e2 e3) (o : ℝ³) (E : Finset ℝ³)
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.lemmaSCX_rend

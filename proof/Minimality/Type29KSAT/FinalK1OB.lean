@@ -28,5 +28,3 @@ theorem Minimality.NF29.isRupert_K1_offOB6 {x : Fin 7 → EuclideanSpace ℝ (Fi
   Minimality.H29K1.nf29_K1_offOB_of_core
     (fun F h0 h1 h2 h3 hz => Minimality.H29K.SAT.rupert_of_coreK1aOB Minimality.H29K.SAT.coreUnsatK1aOB F h0 h1 h2 h3 hz)
     N hK1 hO
-
-#print axioms Minimality.NF29.isRupert_K1_offOB6

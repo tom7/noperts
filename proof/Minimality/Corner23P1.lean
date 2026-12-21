@@ -559,22 +559,3 @@ example :
     (by norm_num) (by norm_num) (by norm_num)).2
 
 end Minimality.Corner23P1
-
-#print axioms Minimality.Corner23P1.cramer_3d_40
-#print axioms Minimality.Corner23P1.cramer_3d_05
-#print axioms Minimality.Corner23P1.cramer_3d_40_det3
-#print axioms Minimality.Corner23P1.cramer_3d_05_det3
-#print axioms Minimality.Corner23P1.p1_464
-#print axioms Minimality.Corner23P1.p1_552
-#print axioms Minimality.Corner23P1.p1_440
-#print axioms Minimality.Corner23P1.p1_040
-#print axioms Minimality.Corner23P1.p1_005
-#print axioms Minimality.Corner23P1.p1_505
-#print axioms Minimality.Corner23P1.f52_chord_4
-#print axioms Minimality.Corner23P1.f64_chord_0
-#print axioms Minimality.Corner23P1.f52_chord_0
-#print axioms Minimality.Corner23P1.f64_chord_5
-#print axioms Minimality.Corner23P1.hs1_eq_farkas_one_term
-#print axioms Minimality.Corner23P1.hs1_pure_tilt_factor
-#print axioms Minimality.Corner23P1.z2_neg_of_ob1
-#print axioms Minimality.Corner23P1.z6_neg_of_ob1

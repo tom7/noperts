@@ -58,4 +58,3 @@ theorem Tp_other_noHDN {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c c' d)
 
 end Type08Sp
 end Minimality
-#print axioms Minimality.Type08Sp.Tp_other_noHDN

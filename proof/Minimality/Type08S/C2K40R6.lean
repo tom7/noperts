@@ -419,8 +419,6 @@ theorem k28b2_R16 {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
       simp only [lexgRow, List.map_cons, List.map_nil, lexk_inner_F, lxe0, lxe1, lxe2, lxe3, lxe4, lxe5, lxf0, lxf1, lxf2, lxf3, lxf4, lxf5, hY0, hY1, hY2, hY3, hY4, hY5, inner_sub_left]
       first | (exact lexkPos_head (by linarith))
 
-#print axioms k28b2_R16
-
 end C2
 end Type08Sp
 end Minimality

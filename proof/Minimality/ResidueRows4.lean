@@ -1091,10 +1091,3 @@ theorem depthM40 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs 
   nlinarith [mul_pos hk (neg_pos.mpr hneg)]
 
 end Minimality.T24.ResidueRows
-
-#print axioms Minimality.T24.ResidueRows.pivValid_cB
-#print axioms Minimality.T24.ResidueRows.depthZ46B
-#print axioms Minimality.T24.ResidueRows.pivValid_cA
-#print axioms Minimality.T24.ResidueRows.depthZ46A
-#print axioms Minimality.T24.ResidueRows.pivValid_cM
-#print axioms Minimality.T24.ResidueRows.depthM40

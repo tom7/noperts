@@ -489,15 +489,3 @@ example :
   simp [mul_assoc]
 
 end Minimality.AdjAnchor
-
-#print axioms Minimality.AdjAnchor.adj_anchor
-#print axioms Minimality.AdjAnchor.a195_b64_anchor
-#print axioms Minimality.AdjAnchor.a195_b64_cb
-#print axioms Minimality.AdjAnchor.a195_del_g4_det
-#print axioms Minimality.AdjAnchor.a195_del_g4_ex
-#print axioms Minimality.AdjAnchor.a195_d_l64
-#print axioms Minimality.AdjAnchor.a195_l64_parallel_edges
-#print axioms Minimality.AdjAnchor.a195_b64_anchor_family
-#print axioms Minimality.AdjAnchor.gap4_mpd_diag_trace_pos
-#print axioms Minimality.AdjAnchor.gap4_mpd_adj00_trace_pos
-#print axioms Minimality.AdjAnchor.gap4_pos_of_posDef

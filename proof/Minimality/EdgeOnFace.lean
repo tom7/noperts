@@ -32,5 +32,3 @@ theorem isRupert_or_pair_eq_zero {k1 k2 : ℕ} [NeZero k1] [NeZero k2] (hk1 : 3 
   linarith
 
 end Minimality.RimCell
-
-#print axioms Minimality.RimCell.isRupert_or_pair_eq_zero

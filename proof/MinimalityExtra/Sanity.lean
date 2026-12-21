@@ -76,6 +76,3 @@ theorem exists_hasUnimodalView : ∃ x : Fin 7 → ℝ³, HasUnimodalView x := b
       rcases all3 i with rfl | rfl | rfl <;>
         norm_num [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, e01, e12, e20, f0, f1, f2] <;> decide
 end MinimalityExtra
-
-#print axioms MinimalityExtra.NoUni.exists_strictRim
-#print axioms MinimalityExtra.exists_hasUnimodalView

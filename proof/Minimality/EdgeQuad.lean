@@ -845,7 +845,4 @@ theorem isRupert_band_of_edgeQuad {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0
     · exact absurd rfl h7
     · exact absurd rfl h8
 
-#print axioms isRupert_edgeQuad
-#print axioms isRupert_band_of_edgeQuad
-
 end Minimality.EdgeQuad

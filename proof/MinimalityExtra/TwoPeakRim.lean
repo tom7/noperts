@@ -366,5 +366,3 @@ theorem twoPeakedRimOpenSetOfMetrics : TwoPeakedRimOpenSetOfMetrics := by
 
 
 end MinimalityExtra
-
-#print axioms MinimalityExtra.twoPeakedRimOpenSetOfMetrics

@@ -538,8 +538,3 @@ theorem slide_walls {n : ℕ} (x : Fin n → ℝ³) (a b a' b' p q : Fin n) (e g
     · rw [hg1, he1]; abel
 
 end Minimality.Split.Slide
-
-#print axioms Minimality.Split.Slide.slide_core_rupert
-#print axioms Minimality.Split.Slide.slide_tab
-#print axioms Minimality.Split.Slide.kdich
-#print axioms Minimality.Split.Slide.slide_walls

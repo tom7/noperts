@@ -708,7 +708,3 @@ theorem thinAlpha_seven : thinAlpha 7 = 1 / 39050880000 := by
 end Minimality
 
 end
-
-#print axioms Minimality.boxApplies_of_thin
-#print axioms Minimality.boxApplies_of_thin_fin
-#print axioms Minimality.thinAlpha_seven

@@ -1042,5 +1042,3 @@ theorem caseC20Rest_reduce {x : Fin 7 → ℝ³} (hx : Function.Injective x)
 
 end Minimality.CaseC20
 end
-
-#print axioms Minimality.CaseC20.caseC20Rest_reduce

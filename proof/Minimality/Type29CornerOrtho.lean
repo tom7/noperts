@@ -800,7 +800,3 @@ theorem isRupert_of_corner34_35_quad {x : Fin 7 → ℝ³} (N : NF29 x) (hb0 : 0
         linarith only [hA, hB, hlin]
 
 end Minimality.H29
-
-#print axioms Minimality.H29.isRupert_of_corner34_35_pent
-#print axioms Minimality.H29.isRupert_of_corner34_35_pent_OB6
-#print axioms Minimality.H29.isRupert_of_corner34_35_quad

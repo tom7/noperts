@@ -213,10 +213,3 @@ example :
   refine ⟨id_ax hG n x, hnorm, s1_corner05_id1 G a5 b5 c5 k hnorm⟩
 
 end Minimality.AxisSpin
-
-#print axioms Minimality.AxisSpin.rimRow_neg_eq_bacCab
-#print axioms Minimality.AxisSpin.row_identity
-#print axioms Minimality.AxisSpin.id_ax
-#print axioms Minimality.AxisSpin.s1_corner05_id1
-#print axioms Minimality.AxisSpin.det_e1e1T_add
-#print axioms Minimality.AxisSpin.det_e1e1T_add_smul

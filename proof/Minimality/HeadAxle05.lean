@@ -327,6 +327,3 @@ theorem isRupert_head_axle05 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · exact axle05_of_framePos F hEpos hs hs1 ht hst hx3 h13 ha5 hx1_2 hpp3 hz2 hz6 hz4
 
 end Minimality.HeadAxle05
-
-#print axioms Minimality.HeadAxle05.isRupert_head_axle05_raw
-#print axioms Minimality.HeadAxle05.isRupert_head_axle05

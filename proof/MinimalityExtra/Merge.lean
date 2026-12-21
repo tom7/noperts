@@ -354,6 +354,4 @@ theorem mergeLemma : MergeLemma := by
       exact key lam (by linarith) (by linarith) (by linarith)
         ⟨fun _ => (R lam h1).1 hp, fun h => absurd h hc2⟩
 
-#print axioms mergeLemma
-
 end MinimalityExtra

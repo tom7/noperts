@@ -146,6 +146,3 @@ theorem splitAny_of_covectorView {m n : ℕ} {S : Fin m → Finset (Fin n)} {x :
     exact ⟨s, by simpa only [key] using h1, h2⟩
 
 end Minimality.Gen
-
-#print axioms Minimality.Gen.splitAny_of_lex3
-#print axioms Minimality.Gen.splitAny_of_covectorView

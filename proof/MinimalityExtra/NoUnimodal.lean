@@ -231,5 +231,3 @@ theorem existsFirstOrderPassageWithoutUnimodalView :
   exact NoUni.no_unimodal u k lab h3 hinj hrim hz
 
 end MinimalityExtra
-
-#print axioms MinimalityExtra.existsFirstOrderPassageWithoutUnimodalView

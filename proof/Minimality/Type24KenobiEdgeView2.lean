@@ -172,8 +172,4 @@ theorem splitAny_ev0_541 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     · simp only [one_mul, neg_one_mul, mul_neg] at h1 ⊢; exact h1
     · simp only [one_mul, neg_one_mul, mul_neg] at h2 ⊢; exact h2
 
-#print axioms splitAny_ev2_501
-#print axioms splitAny_ev3_642
-#print axioms splitAny_ev0_541
-
 end Minimality.T24.A8

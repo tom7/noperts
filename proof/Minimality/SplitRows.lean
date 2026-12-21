@@ -686,7 +686,3 @@ theorem FreeAt.isRupert {V : Finset ℝ³} {w : ℝ³} (hw : w ≠ 0) (h : FreeA
   exact Minimality.isRupert_of_tiltCert V w hw ω τ fun y hy => (tiltCert_iff V w ω τ y).1 (hc y hy)
 
 end Minimality.Split
-
-#print axioms Minimality.Split.freeAt_of_splitRows
-#print axioms Minimality.Split.freeAt_of_pivot
-#print axioms Minimality.Split.FreeAt.isRupert

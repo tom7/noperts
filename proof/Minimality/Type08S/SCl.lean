@@ -421,7 +421,3 @@ theorem SCcl2_of_ClassCt {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c c' d
 
 end Type08Sp
 end Minimality
-#print axioms Minimality.Type08Sp.SCfT4_Kb_of_cls
-#print axioms Minimality.Type08Sp.SCfT4_K2_of_cls
-#print axioms Minimality.Type08Sp.SCfN2_of_cls
-#print axioms Minimality.Type08Sp.det_ne08

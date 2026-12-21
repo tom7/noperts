@@ -318,10 +318,3 @@ theorem tie_t_levels (n D : ℝ³) : Lf n n D = 0 ∧ Kf n n D = 0 := by
 end Minimality.H16T.SAT
 
 end
-
-#print axioms Minimality.H16T.SAT.fam36_sound
-#print axioms Minimality.H16T.SAT.zero_facet_antipar
-#print axioms Minimality.H16T.SAT.at_most_one_antipar
-#print axioms Minimality.H16T.SAT.antipar_disjoint
-#print axioms Minimality.H16T.SAT.antipar_pairs
-#print axioms Minimality.H16T.SAT.zero_facet_pair

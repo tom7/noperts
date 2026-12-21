@@ -190,7 +190,3 @@ theorem isRupert_T056_acute_of_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
   exact isRupert_T056_acute F hB hE hT5 hT6 hz3 hL
 
 end Minimality.T056Acute
-
-#print axioms Minimality.T056Acute.isRupert_mid_tilt0536
-#print axioms Minimality.T056Acute.isRupert_T056_acute
-#print axioms Minimality.T056Acute.isRupert_T056_acute_of_facts

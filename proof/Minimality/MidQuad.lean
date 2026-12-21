@@ -1355,7 +1355,3 @@ theorem isRupert_mid_quad {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
 
 end Minimality.MidQuad
 
-#print axioms Minimality.MidQuad.isRupert_mid_23
-#print axioms Minimality.MidQuad.isRupert_mid_32
-#print axioms Minimality.MidQuad.isRupert_mid_quad
-

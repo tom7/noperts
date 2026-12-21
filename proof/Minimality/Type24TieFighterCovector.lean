@@ -47,5 +47,3 @@ theorem splitAny_of_covectorView {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   Gen.splitAny_of_covectorView F φ1 φ2 φ3 hk c hc pat hcyc hfac a cc hca hca1 σ hrows
 
 end Minimality.T24.TieFighter
-
-#print axioms Minimality.T24.TieFighter.splitAny_of_covectorView

@@ -97,8 +97,6 @@ theorem CapSandwichHole29.no_lexTilt {x : Fin 7 → ℝ³} {N : NF29 x}
       CapLexTilt ((univ.erase 6).image x) (capArcView (x 3-f) (x j-f) s) (x j-f) ω τ y) :=
   fun ht => h.2 (capSandwichClosedFree29_of_lexTilt hf j hj hs ht)
 
-#print axioms CapSandwichHole29.no_lexTilt
-
 /-- One-sided product sign for one split row, with fixed orientation. -/
 def CapLexSplitRow (D P E u v : ℝ³) (positive : Bool) : Prop :=
   let a := ⟪D,u⟫

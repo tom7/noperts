@@ -111,7 +111,3 @@ theorem close_T_H1 {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c c' d)
         · exact key hx1 hy2 hX nX
       · exact key hx2 hy1 h2 n2
     · exact key hx1 hy1 h1 n1
-
-#print axioms Minimality.Type08Sp.close_T_H1
-#print axioms Minimality.Type08Sp.classD1_hdn
-#print axioms Minimality.Type08Sp.poly_rupert_H1

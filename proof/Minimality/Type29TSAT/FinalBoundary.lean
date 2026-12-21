@@ -30,5 +30,3 @@ theorem Minimality.NF29.isRupert_boundary {x : Fin 7 → EuclideanSpace ℝ (Fin
     rwa [image_sigma29] at this
   · exact N.isRupert_B0 h
   · exact N.isRupert_V0 h
-
-#print axioms Minimality.NF29.isRupert_boundary

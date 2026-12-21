@@ -715,6 +715,3 @@ theorem isRupert_tail_cell34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         (rwa [show x 3 - x 4 = -(x 4 - x 3) by abel, inner_neg_right, neg_lt_zero])
 
 end Minimality.TailCells
-
-#print axioms Minimality.TailCells.isRupert_tail_cell35
-#print axioms Minimality.TailCells.isRupert_tail_cell34

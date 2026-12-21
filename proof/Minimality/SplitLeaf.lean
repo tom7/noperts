@@ -483,12 +483,3 @@ theorem split_lex2_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function
 end Leaf
 
 end Minimality.Split
-
-#print axioms Minimality.Split.split_core
-#print axioms Minimality.Split.split_strict_rupert
-#print axioms Minimality.Split.split_tope_rupert'
-#print axioms Minimality.Split.split_lex2_rupert
-#print axioms Minimality.Split.noBetween_of_fac
-
-#print axioms Minimality.Split.split_tope_rupert
-#print axioms Minimality.Split.hidden_of_rim

@@ -297,8 +297,3 @@ theorem tie_t_levels (n D : ℝ³) : Lf n n D = 0 ∧ Kf n n D = 0 := by
 end Minimality.H29T.SAT
 
 end
-
-#print axioms Minimality.H29T.SAT.fam36_sound
-#print axioms Minimality.H29T.SAT.zero_facet_antipar
-#print axioms Minimality.H29T.SAT.at_most_one_antipar
-#print axioms Minimality.H29T.SAT.antipar_disjoint

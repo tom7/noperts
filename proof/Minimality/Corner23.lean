@@ -254,13 +254,3 @@ example :
     hneg.1, hneg.2.1, hneg.2.2, corner23_t0_neg_R2a hal hbe hga hph hR2⟩
 
 end Minimality.Corner23
-
-#print axioms Minimality.Corner23.cramer_normals
-#print axioms Minimality.Corner23.alpha_phi_factorization
-#print axioms Minimality.Corner23.n52_t0_sub_R1
-#print axioms Minimality.Corner23.n64_t0_sub_R3
-#print axioms Minimality.Corner23.n26_t0_sub_R2b
-#print axioms Minimality.Corner23.corner23_t0_neg
-#print axioms Minimality.Corner23.corner23_t0_neg_R2a
-#print axioms Minimality.Corner23.n64_t1can
-#print axioms Minimality.Corner23.n52_t1can

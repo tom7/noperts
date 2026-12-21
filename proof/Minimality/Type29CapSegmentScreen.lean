@@ -92,8 +92,6 @@ theorem Chamber29Remaining.segment05_1235_alternates {x : Fin 7 → ℝ³} {N : 
   · exact h29g_robUni_tr capSegment1235Pattern (k := 4) (by decide) ![1,2,3,5]
       (by intro i; fin_cases i <;> decide) w hu
 
-#print axioms Chamber29Remaining.segment05_1235_alternates
-
 theorem Chamber29Remaining.segment02_1235_obstruction {x : Fin 7 → ℝ³} {N : NF29 x}
     (h : Chamber29Remaining N)
     (hdepth : RobUni (fun i : ZMod 4 => ⟪x ((![1,2,3,5] : ZMod 4 → Fin 7) i),x 2-x 0⟫)) :
@@ -248,8 +246,6 @@ theorem capSegment05_facings_iff {x : Fin 7 → ℝ³} (N : NF29 x) :
       mul_pos hD⟩
   simp only [e4, e6, e7, hs]
 
-#print axioms capSegment05_facings_iff
-
 /-- If 25 is the high diagonal at 05, the affine balance forces a
 positive depth gap proportional to the squared length of 05. -/
 theorem Chamber29Remaining.segment05_1235_depth_gap {x : Fin 7 → ℝ³} {N : NF29 x}
@@ -294,8 +290,6 @@ theorem Chamber29Remaining.segment05_1235_depth_gap {x : Fin 7 → ℝ³} {N : N
   have hs := congrArg (fun a : ℝ => a*z 2) hsum
   nlinarith only [heq,h3,h1,hs]
 
-#print axioms Chamber29Remaining.segment05_1235_depth_gap
-
 /-- When the coefficient of vertex 5 in the affine balance is at least
 one, the 05 view forces 25 to be the low diagonal. -/
 theorem Chamber29Remaining.segment05_1235_low25 {x : Fin 7 → ℝ³} {N : NF29 x}
@@ -314,8 +308,6 @@ theorem Chamber29Remaining.segment05_1235_low25 {x : Fin 7 → ℝ³} {N : NF29 
     exact real_inner_self_pos.mpr (sub_ne_zero.mpr (N.inj.ne (by decide)))
   exact (mul_pos (neg_pos.mpr h.1.1) hpos).not_ge
     (hgap.trans (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hcoeff) (sub_nonneg.mpr h25.le)))
-
-#print axioms Chamber29Remaining.segment05_1235_low25
 
 /-- In the high-25 branch at segment 05 the angle at vertex 0 in
 triangle 025 is strictly obtuse. The affine balance bounds its dot
@@ -356,8 +348,6 @@ theorem Chamber29Remaining.segment05_1235_low25_or_obtuse {x : Fin 7 → ℝ³} 
     (mul_neg_of_neg_of_pos (neg_neg_of_pos hC) hw).not_ge
       ((mul_nonneg (sub_nonneg.mpr hCA.le) hp).trans hb))⟩
 
-#print axioms Chamber29Remaining.segment05_1235_low25_or_obtuse
-
 /-- The high 25 diagonal at 05 requires a chord longer than the
 Pythagorean length of the two sides meeting at vertex 0. -/
 theorem Chamber29Remaining.segment05_1235_low25_or_longChord {x : Fin 7 → ℝ³} {N : NF29 x}
@@ -377,8 +367,6 @@ theorem Chamber29Remaining.segment05_1235_low25_or_longChord {x : Fin 7 → ℝ�
     change ‖u‖^2 + ‖v‖^2 < ‖u-v‖^2
     simp only [← real_inner_self_eq_norm_sq, inner_sub_left, inner_sub_right, real_inner_comm u v]
     linarith only [show ⟪u,v⟫ < 0 from ho]
-
-#print axioms Chamber29Remaining.segment05_1235_low25_or_longChord
 
 /-- The free 02 facings can be read from three shape inequalities. -/
 theorem capSegment02_facings {x : Fin 7 → ℝ³} (N : NF29 x)
@@ -563,10 +551,6 @@ theorem Chamber29Remaining.segment02_05_excludes_intermediate_chord {x : Fin 7 �
   · exact hlong.not_ge (segment02_05_chord25_of_depth h hh h346 h356 h51 h53 hj)
   · exact ht.not_ge hshort
 
-#print axioms Chamber29Remaining.segment02_05_excludes_intermediate_chord
-
-#print axioms Chamber29Remaining.segment02_05_chord25_bound
-
 /-- Opposite depth orders at 02 and 05 make the angles 125 and 325
 nonacute. In the high-25 branch those angles transfer the strict lower
 bound on chord 25 to chords 15 and 35. -/
@@ -611,8 +595,6 @@ theorem Chamber29Remaining.segment02_05_low25_or_longSides {x : Fin 7 → ℝ³}
   have hlongv : ‖x 2 - x 0‖^2 + ‖x 5 - x 0‖^2 < ‖v‖^2 := hlong
   linarith only [hlongv, hside]
 
-#print axioms Chamber29Remaining.segment02_05_low25_or_longSides
-
 /-- A violation of either corrected diameter bound can survive the
 joint 02/05 facing region only if both side chords are long.
 Either side chord at or below its threshold excludes the shape. -/
@@ -632,8 +614,6 @@ theorem Chamber29Remaining.segment02_05_excludes_short_side {x : Fin 7 → ℝ³
     ⟨_, h51, _, h53⟩ | hside
   · exact hlong.not_ge (segment02_05_chord25_of_depth h hh h346 h356 h51 h53 hj)
   · exact (hside k hk).not_ge hshort
-
-#print axioms Chamber29Remaining.segment02_05_excludes_short_side
 
 /-- At segment 35 the pentagon 01465 has only two free facings.
 Their strict signs are affine, leaving a metric depth obstruction. -/
@@ -675,8 +655,6 @@ theorem Chamber29Remaining.segment35_01465_depth_failure {x : Fin 7 → ℝ³} {
   · exact h29g_robUni_tr pat (k := 5) (by decide) ![0,1,4,6,5]
       (by intro i; fin_cases i <;> decide) (x 5 - x 3) hu
 
-#print axioms Chamber29Remaining.segment35_01465_depth_failure
-
 /-- The five cyclic quartets and their two polarities exhaust the
 segment 35 depth obstruction, including all weak ties. -/
 theorem Chamber29Remaining.segment35_01465_alternating_quartet {x : Fin 7 → ℝ³} {N : NF29 x}
@@ -714,8 +692,6 @@ theorem Chamber29Remaining.segment35_01465_alternating_quartet {x : Fin 7 → �
   · exact ⟨2, true, H.2.1,H.1,H.2.2.2,H.2.2.1⟩
   · exact ⟨3, true, H.2.1,H.1,H.2.2.2,H.2.2.1⟩
   · exact ⟨4, true, H.2.1,H.1,H.2.2.2,H.2.2.1⟩
-
-#print axioms Chamber29Remaining.segment35_01465_alternating_quartet
 
 /-- The 0143 pattern on the interior of the 023 facet circle. -/
 def facet023Rim0143Pattern : Fin 9 → Bool :=
@@ -905,8 +881,6 @@ theorem isRupert_of_facet023_rim0143_cross346 {x : Fin 7 → ℝ³} (N : NF29 x)
     rw [F.inner_sub, F.zero 2 2 (by decide), F.zero 2 3 (by decide), sub_self]
   exact isRupert_of_facet023_rim0143_endpoints N _ _ h32 (facet023Cross346_faces N).1 hf hab
 
-#print axioms isRupert_of_facet023_rim0143_cross346
-
 /-- If both depth comparisons hold at the 346 endpoint, they hold
 together slightly inside the facing arc. No depth determinant is needed. -/
 theorem isRupert_of_facet023_rim0143_cross346_strict_row {x : Fin 7 → ℝ³} (N : NF29 x) (q : Fin 3)
@@ -944,8 +918,6 @@ theorem isRupert_of_facet023_rim0143_cross346_strict {x : Fin 7 → ℝ³} (N : 
     IsRupert (Finset.univ.image x) :=
   isRupert_of_facet023_rim0143_cross346_strict_row N 0 hf h01 h34
 
-#print axioms isRupert_of_facet023_rim0143_cross346_strict
-
 /-- The 02 low-diagonal constraint transfers the weak 01 order at
 segment 32 into a strict 01 order at the 346 crossing. -/
 theorem Chamber29Remaining.facet023Cross346_depth01 {x : Fin 7 → ℝ³} {N : NF29 x}
@@ -970,8 +942,6 @@ theorem Chamber29Remaining.facet023Cross346_depth01 {x : Fin 7 → ℝ³} {N : N
   rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right]
   exact sub_neg.mpr ((mul_nonpos_of_nonneg_of_nonpos hpos.le h32).trans_lt
     (mul_pos_of_neg_of_neg hneg hd))
-
-#print axioms Chamber29Remaining.facet023Cross346_depth01
 
 /-- On the 32-to-346 arc, the 34 comparison is decided by the
 relative contributions from 32 and 02. A weak order at 32 and a
@@ -1008,8 +978,6 @@ theorem Chamber29Remaining.rupert_of_facet023_cross346_orders {x : Fin 7 → ℝ
   isRupert_of_facet023_rim0143_cross346_strict N hf
     (h.facet023Cross346_depth01 hh h346 h356 h01)
     (facet023Cross346_depth34 N (capSegment02_facings N hh h346 h356).2.1 h34 h34')
-
-#print axioms Chamber29Remaining.rupert_of_facet023_cross346_orders
 
 /-- For the 32-to-346 arc, incidence forces all the signed facings
 apart from three comparisons on facets 015, 1456 and 356. -/
@@ -1138,8 +1106,6 @@ theorem facet023_cross346_endpoint_facings {x : Fin 7 → ℝ³} (N : NF29 x)
       (0 < face (x 2-x 3) i ∨ 0 < face (facet023Cross346 N) i) :=
   (facet023_cross346_endpoint_facings_aux N h5 h7 h1 h5' h8).1
 
-#print axioms facet023_cross346_endpoint_facings
-
 /-- The joint order certificate with the three remaining affine
 facing comparisons exposed. -/
 theorem Chamber29Remaining.rupert_of_facet023_cross346_three_facings
@@ -1156,8 +1122,6 @@ theorem Chamber29Remaining.rupert_of_facet023_cross346_three_facings
   obtain ⟨hp5,hp7,_⟩ := capSegment02_facings N hh h346 h356
   exact h.rupert_of_facet023_cross346_orders hh h346 h356
     (facet023_cross346_endpoint_facings N hp5 hp7 h1 h5 h8) h01 h34 h34'
-
-#print axioms Chamber29Remaining.rupert_of_facet023_cross346_three_facings
 
 /-- Exact affine inequalities for the three remaining facings of the
 32-to-346 arc. The common positive frame factors cancel. -/
@@ -1247,8 +1211,6 @@ theorem facet023_cross346_three_facings_iff {x : Fin 7 → ℝ³} (N : NF29 x) :
       mul_nonpos_of_nonneg_of_nonpos hp.le⟩
   simp only [e1,e5,e8,cancel hD,cancel hD4]
 
-#print axioms facet023_cross346_three_facings_iff
-
 /-- In the existing shape invariants, the 356 crossing condition is a
 product comparison, and the 1456 condition compares the height excesses. -/
 theorem facet023_cross346_three_facings_invariants {x : Fin 7 → ℝ³} (N : NF29 x) :
@@ -1267,8 +1229,6 @@ theorem facet023_cross346_three_facings_invariants {x : Fin 7 → ℝ³} (N : NF
   constructor <;> rintro ⟨h1,h5,h8⟩
   · exact ⟨by nlinarith only [h1], by nlinarith only [h5], by nlinarith only [h8]⟩
   · exact ⟨by nlinarith only [h1], by nlinarith only [h5], by nlinarith only [h8]⟩
-
-#print axioms facet023_cross346_three_facings_invariants
 
 /-- The forward fourth-edge branch supplies the 1456 guard. The
 sign of the weighted 02 shape coordinates suffices for the 356 guard. -/
@@ -1326,10 +1286,6 @@ theorem Chamber29Remaining.rupert_of_facet023_forward {x : Fin 7 → ℝ³}
     IsRupert (Finset.univ.image x) := by
   obtain ⟨h1,h5,h8⟩ := h.facet023_cross346_forward_guards hs h012 h346 hcoord h015
   exact h.rupert_of_facet023_cross346_three_facings hh h346 h356 h1 h5 h8 h01 h34 h34'
-
-#print axioms Chamber29Remaining.rupert_of_facet023_forward
-
-#print axioms Chamber29Remaining.facet023_cross346_forward_guards
 
 /-- For depth tests on the 346 crossing, the frame scale cancels.
 The coefficients of segments 32 and 02 are respectively P0 - D234 and D234. -/
@@ -1398,9 +1354,6 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_weighted {x : Fin 7 → �
     IsRupert (Finset.univ.image x) :=
   h.rupert_of_facet023_forward_weighted_row hh hs 0 h012 h346 h356 hcoord h015 h01 h34
 
-#print axioms Chamber29Remaining.rupert_of_facet023_forward_weighted_row
-#print axioms Chamber29Remaining.rupert_of_facet023_forward_weighted
-
 /-- In the forward sector the chamber obstruction at 346 has a
 single possible polarity. The 01 order is strict even on its 32 tie. -/
 theorem Chamber29Remaining.facet023_forward_cross346_low04 {x : Fin 7 → ℝ³}
@@ -1428,8 +1381,6 @@ theorem Chamber29Remaining.facet023_forward_cross346_low04 {x : Fin 7 → ℝ³}
   change 0 ≤ ⟪x 1-x 4,facet023Cross346 N⟫ at h2
   simp only [inner_sub_left, sub_nonneg,sub_neg] at hstrict h0 h1 h2
   exact ⟨hstrict,h1,h2,h0⟩
-
-#print axioms Chamber29Remaining.facet023_forward_cross346_low04
 
 /-- Express the 346 crossing in the two edges from vertex 6.
 Multiplication by t avoids divisions in both shape coefficients. -/
@@ -1486,8 +1437,6 @@ theorem facet023Cross346_corner_depth34_eq {x : Fin 7 → ℝ³} (N : NF29 x) :
   rw [he, hu, inner_sub_left u v u, inner_sub_left u v v,hcomm]
   ring
 
-#print axioms facet023Cross346_corner_depth34_eq
-
 /-- If the crossing weights the longer fourth edge at least as
 strongly as the third edge, the 34 comparison is strict. -/
 theorem Chamber29Remaining.facet023Cross346_depth34_of_corner {x : Fin 7 → ℝ³}
@@ -1523,8 +1472,6 @@ theorem Chamber29Remaining.facet023Cross346_depth34_of_corner {x : Fin 7 → ℝ
   exact (mul_neg_of_pos_of_neg (sq_pos_of_ne_zero N.hD) (sub_neg.mpr hp)).not_ge
     (he ▸ mul_nonneg N.ht.le hn)
 
-#print axioms Chamber29Remaining.facet023Cross346_depth34_of_corner
-
 /-- Above the t-wall, a positive fourth-edge depth gives the 14
 comparison whenever the crossing lies in the corner cone. -/
 theorem facet023Cross346_depth14_of_corner {x : Fin 7 → ℝ³} (N : NF29 x)
@@ -1555,8 +1502,6 @@ theorem facet023Cross346_depth14_of_corner {x : Fin 7 → ℝ³} (N : NF29 x)
     exact add_neg_of_neg_of_nonpos (mul_neg_of_neg_of_pos (sub_neg.mpr ht) h4)
       (mul_nonpos_of_nonneg_of_nonpos N.ht.le hn5)
   exact lt_of_not_ge fun hp => hn.not_ge (mul_nonneg (sub_nonneg.mpr N.hst.le) hp)
-
-#print axioms facet023Cross346_depth14_of_corner
 
 /-- At and above the t-wall, a nonnegative fourth-edge projection
 and a positive third-edge coefficient force either strict depth 14
@@ -1595,8 +1540,6 @@ theorem facet023Cross346_wall_depth14_or_orthogonal {x : Fin 7 → ℝ³} (N : N
         (mul_neg_of_pos_of_neg N.ht h5)
     exact lt_of_not_ge fun hp => hstrict.not_ge (mul_nonneg (sub_nonneg.mpr N.hst.le) hp)
   · exact Or.inr hu
-
-#print axioms facet023Cross346_wall_depth14_or_orthogonal
 
 /-- Above the wall, a nonpositive 34 row in the corner cone forces
 the 14 order. A nonzero crossing cannot have both generating edges
@@ -1656,8 +1599,6 @@ theorem Chamber29Remaining.facet023Cross346_depth43_strict {x : Fin 7 → ℝ³}
   exact hn (isRupert_of_facet023_rim0143_cross346_strict_row N 2 hf hs
     (facet023Cross346_depth14_of_nonpositive34 N hOB ht hw hcone h34))
 
-#print axioms Chamber29Remaining.facet023Cross346_depth43_strict
-
 /-- Above the wall, the joint 02/346 sector is covered when the
 fourth edge is at least as long and receives at least as much weight
 as the third. Both equalities are allowed. -/
@@ -1702,8 +1643,6 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_corner {x : Fin 7 → ℝ�
   exact (mul_pos N.ht hrev).not_ge
     (he.symm ▸ mul_nonpos_of_nonneg_of_nonpos (sq_nonneg N.D) (sub_nonpos.mpr hp))
 
-#print axioms Chamber29Remaining.rupert_of_facet023_forward_corner
-
 /-- The corner crossing has positive fourth-edge depth when the
 weighted length of edge 46 dominates the weighted length of edge 36.
 This includes equality and permits either unweighted length ordering. -/
@@ -1745,8 +1684,6 @@ theorem facet023Cross346_depth46_of_weighted_length {x : Fin 7 → ℝ³} (N : N
   rw [← hrep v] at hpos
   exact lt_of_not_ge fun hn => hpos.not_ge (mul_nonpos_of_nonneg_of_nonpos N.ht.le hn)
 
-#print axioms facet023Cross346_depth46_of_weighted_length
-
 /-- The weighted length condition supplies the 14 certificate in
 the forward chamber, also when one of the separate corner orders fails. -/
 theorem Chamber29Remaining.rupert_of_facet023_forward_weighted_length
@@ -1781,8 +1718,6 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_weighted_length
   exact isRupert_of_facet023_rim0143_cross346_strict_row N 2 hf hstrict
     (facet023Cross346_depth14_of_corner N hOB ht ⟨hT.le,hmetric.1⟩
       (facet023Cross346_depth46_of_weighted_length N hw hmetric))
-
-#print axioms Chamber29Remaining.rupert_of_facet023_forward_weighted_length
 
 /-- The weak 41 order bounds the 30 depth gap through the affine
 relations for vertices 1 and 0. -/
@@ -1821,8 +1756,6 @@ theorem facet023_depth30_bound_of_depth41 {x : Fin 7 → ℝ³} (N : NF29 x)
   have hr' := congrArg (fun r : ℝ => N.t*r) hr
   change N.t*(N.h0-1)*(z 3-z 4)-N.b0*z 4 ≤ N.t*(z 0-z 3)
   nlinarith only [hq,hq',he',hr']
-
-#print axioms facet023_depth30_bound_of_depth41
 
 /-- With the third edge at positive depth and the fourth at
 nonpositive depth, the weak 41 order forces 0 above 3. -/
@@ -1880,8 +1813,6 @@ theorem facet023Cross346_not_low04_of_corner {x : Fin 7 → ℝ³} (N : NF29 x)
     exact hn.not_gt (mul_pos N.ht (real_inner_self_pos.mpr hw))
   exact facet023_depth30_of_corner_signs N hh hb w h41 h3 h4
 
-#print axioms facet023Cross346_not_low04_of_corner
-
 /-- The forward sector above the wall is Rupert whenever the crossing
 lies in the corner cone. No corner length ordering is required. -/
 theorem Chamber29Remaining.rupert_of_facet023_forward_cone
@@ -1910,8 +1841,6 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_cone
       ((mul_nonneg_of_nonpos_of_nonpos N.ha0.le (sub_nonpos.mpr h2)).trans h015)
   exact (not_lt_of_ge h03)
     (facet023Cross346_not_low04_of_corner N hOB ht (hh2.trans hh) h.1.2.1 hw hcone h41)
-
-#print axioms Chamber29Remaining.rupert_of_facet023_forward_cone
 
 /-- A nonpositive fourth-edge weight gives the depth signs directly
 from obtuseness. This branch works on either side of the wall. -/
@@ -1982,8 +1911,6 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_signed_weights
     exact h.rupert_of_facet023_forward_cone hh hs hOB ht h012 h346 h356 hcoord h015 h01
       ⟨hT.le, le_of_lt (lt_of_not_ge hL)⟩
 
-#print axioms Chamber29Remaining.rupert_of_facet023_forward_signed_weights
-
 /-- On the remaining forward corner branch, the fourth-edge depth
 is positive and the 34 gap is bounded by that depth. -/
 theorem Chamber29Remaining.facet023_forward_corner_depth_window
@@ -2052,8 +1979,6 @@ theorem Chamber29Remaining.facet023_forward_corner_depth_window
   rw [← hi] at hnp
   exact (mul_pos N.ht (real_inner_self_pos.mpr hw)).not_ge hnp
 
-#print axioms Chamber29Remaining.facet023_forward_corner_depth_window
-
 /-- The remaining forward branch near the wall forces small
 coupling to edge 56. This bounds the combined obtuse couplings by
 a factor proportional to the distance from the t-wall. -/
@@ -2115,8 +2040,6 @@ theorem Chamber29Remaining.facet023_forward_corner_coupling_bound
   rw [real_inner_comm u q,real_inner_comm v q] at hd
   change N.t*(T*(-⟪u,q⟫)+L*(-⟪v,q⟫)) ≤ (1-N.t)*L*⟪v,v⟫
   nlinarith only [hd,hneg]
-
-#print axioms Chamber29Remaining.facet023_forward_corner_coupling_bound
 
 /-- The 02 low diagonal places segment 32 strictly on the successful
 side of the 30 row. Otherwise both angles at 2 and 3 of triangle 023
@@ -2197,8 +2120,6 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_depth01
   exact h.rupert_of_facet023_cross346_of_depth01 hh h346 h356
     (facet023_cross346_endpoint_facings N hp5 hp7 hf1 hf5 hf8) h01
 
-#print axioms Chamber29Remaining.rupert_of_facet023_forward_depth01
-
 /-- The order of the two depth thresholds depends only on the
 two segment directions. The component of the crossing along 32
 cancels from the determinant. -/
@@ -2236,8 +2157,6 @@ theorem facet023Cross346_depth_determinant_iff {x : Fin 7 → ℝ³} (N : NF29 x
     rw [he]
     exact mul_pos (neg_pos.mpr hn) (sub_pos.mpr h)
 
-#print axioms facet023Cross346_depth_determinant_iff
-
 /-- The common obtuse coupling contributes equally to the two
 30 depth magnitudes. Thus the determinant is positive if the 01
 gain dominates the loss both absolutely and per squared length. -/
@@ -2272,8 +2191,6 @@ theorem Chamber29Remaining.facet023_depth_determinant_of_length
   rw [hb, inner_sub_left w u w, inner_sub_left w u u, ← he]
   have hp := mul_nonneg (sub_nonneg.mpr hgain) hc
   nlinarith only [hp,hlength]
-
-#print axioms Chamber29Remaining.facet023_depth_determinant_of_length
 
 /-- A reversed 01 order is covered if 01 becomes strict at the crossing
 before 30 ceases to be strict. The determinant compares the two zero
@@ -2317,8 +2234,6 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_reversed01
     · exact ha1.not_ge hi
     · exact ha1.not_ge hi
 
-#print axioms Chamber29Remaining.rupert_of_facet023_forward_reversed01
-
 theorem Chamber29Remaining.rupert_of_facet023_forward_of_depth_length
     {x : Fin 7 → ℝ³} {N : NF29 x} (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
     (hs : N.s < 1)
@@ -2334,8 +2249,6 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_of_depth_length
     IsRupert (Finset.univ.image x) :=
   h.rupert_of_facet023_forward_reversed01 hh hs h012 h346 h356 hcoord h015 hb01
     (h.facet023_depth_determinant_of_length hh h346 h356 hgain hlength)
-
-#print axioms Chamber29Remaining.rupert_of_facet023_forward_of_depth_length
 
 /-- At the crossing, a weak 34 order suffices in the obtuse corner
 cone above the wall. The 14 row supplies the strict comparison
@@ -2365,8 +2278,6 @@ theorem Chamber29Remaining.rupert_of_facet023_forward_cross_depth34
   exact isRupert_of_facet023_rim0143_cross346_strict_row N 2
     (facet023_cross346_endpoint_facings N hp5 hp7 hf1 hf5 hf8) h01
     (facet023Cross346_depth14_of_nonpositive34 N hOB ht hw hcone h34)
-
-#print axioms Chamber29Remaining.rupert_of_facet023_forward_cross_depth34
 
 /-- After 01 changes sign, any opposite row that is strictly
 negative at the 01 tie stays negative just beyond the tie. -/
@@ -2506,8 +2417,6 @@ theorem Chamber29Remaining.forwardArcResidual29 {x : Fin 7 → ℝ³} {N : NF29 
   exact hn (isRupert_of_facet023_rim0143_cross346_strict_row N 2 hf hb01
     (facet023Cross346_depth14_of_corner N hOB ht hcone h46))
 
-#print axioms Chamber29Remaining.forwardArcResidual29
-
 /-- The forward wall residue inherits the right-angle restrictions
 directly from failure of the 14 row. -/
 theorem ForwardArcResidual29.wall_orthogonal {x : Fin 7 → ℝ³} {N : NF29 x}
@@ -2529,8 +2438,6 @@ theorem ForwardArcResidual29.wall_orthogonal {x : Fin 7 → ℝ³} {N : NF29 x}
       (0 < L → ⟪x 4-x 6,x 5-x 6⟫ = 0) :=
   facet023Cross346_wall_orthogonal_of_depth14 N hOB ht
     (((h hh hs h012 h346 h356 hcoord h015).2 h01).2.1 2)
-
-#print axioms ForwardArcResidual29.wall_orthogonal
 
 /-- At the right-angle wall, a tilt toward the 346-forward side
 also makes 14 strict. Adding edge 36 to the tilt turns 023 forward
@@ -2634,8 +2541,6 @@ theorem facet023_wall_adjacent_tilt {x : Fin 7 → ℝ³} (N : NF29 x)
   obtain ⟨e,he⟩ := hfinal.exists
   exact ⟨ray e,he⟩
 
-#print axioms facet023_wall_adjacent_tilt
-
 private def wallAdjacentCycle29 : ZMod 5 → Fin 7 := ![0,1,4,6,3]
 
 private theorem wallAdjacent_robUni (z : Fin 7 → ℝ)
@@ -2725,8 +2630,6 @@ theorem isRupert_of_facet023_wall_adjacent {x : Fin 7 → ℝ³} (N : NF29 x)
   exact isRupert_of_closedCell (by decide) F N.inj
     (c := wallAdjacentCycle29) (by decide) (by decide) hcell hcell.cellLe hrob
 
-#print axioms isRupert_of_facet023_wall_adjacent
-
 /-- With the adjacent pentagon's facing guards, a surviving wall
 shape cannot have 6 strictly beyond vertex 4. -/
 def WallAdjacentResidual29 {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
@@ -2750,8 +2653,6 @@ theorem wallAdjacentResidual29 {x : Fin 7 → ℝ³} (N : NF29 x)
   refine ⟨hle,fun ho' hc => lt_of_le_of_ne hle ?_⟩
   intro he
   exact hn (isRupert_of_facet023_wall_adjacent N ht ho hf hf8 h01 h14 (Or.inr ⟨he.symm,ho',hc⟩))
-
-#print axioms wallAdjacentResidual29
 
 /-- In the forward wall cone, incidence and the tilt give the
 adjacent pentagon facings. Zero weight on 46 is possible only
@@ -2835,7 +2736,5 @@ theorem WallAdjacentResidual29.reverse46_of_cone
   rw [hz,zero_mul,add_zero] at hrep
   exact (hrep.trans_lt (mul_neg_of_pos_of_neg (sq_pos_of_ne_zero N.hD)
     (mul_neg_of_pos_of_neg hT hneg))).not_ge (mul_nonneg N.ht.le hn)
-
-#print axioms WallAdjacentResidual29.reverse46_of_cone
 
 end Minimality.H29

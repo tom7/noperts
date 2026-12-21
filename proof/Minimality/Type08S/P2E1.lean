@@ -394,6 +394,3 @@ theorem r2t_star {n : ℕ} (y : Fin n → ℝ³) (u : (Fin n → ℝ³) → ℝ�
         · exact Or.inl (IsCyclicUnimodal.neg' (show 2 ≤ 4 by norm_num) h)
 
 end Minimality
-
-#print axioms Minimality.r2t_kill_c
-#print axioms Minimality.r2t_star

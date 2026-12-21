@@ -374,8 +374,6 @@ theorem CapSandwichHole29.rimTorque_small_obstruction {x : Fin 7 → ℝ³} {N :
   rw [image_capBase29] at hfree
   exact h.2 ⟨f, hf, c, hc, hfree⟩
 
-#print axioms CapSandwichHole29.rimTorque_small_obstruction
-
 /-- A cap-arc certificate with no unknown translation or rotation.
 Only the view, its rim, and the chosen spin sign enter the test. -/
 theorem isRupert_of_capArcAngular {x : Fin 7 → ℝ³} (N : NF29 x) (ho : OB6 x)

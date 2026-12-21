@@ -102,5 +102,3 @@ theorem close_T'_sig4G (N : Norm08 a a' b b' c c' d) (hT' : IsT' a b c' d) :
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.close_T'_sig4G

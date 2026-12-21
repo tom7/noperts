@@ -287,9 +287,4 @@ theorem inwardMotionHasSpin : InwardMotionHasSpin := by
   have k2 := key (-1) j (fun l => by have := hj l (Finset.mem_univ _); linarith) (by norm_num)
   linarith
 
-#print axioms thmFBijection
-#print axioms anchorCore
-#print axioms anchorWidth
-#print axioms inwardMotionHasSpin
-
 end MinimalityExtra

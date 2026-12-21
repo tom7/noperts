@@ -274,7 +274,3 @@ theorem isRupert_head_tieTilt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s 
       dsimp; rw [hc6_val.1, hc6_val.2.2.2.2.2]; linarith
 
 end Minimality.HeadTieTilt
-
-#print axioms Minimality.HeadTieTilt.robUniLex_six
-#print axioms Minimality.HeadTieTilt.facF_iff
-#print axioms Minimality.HeadTieTilt.isRupert_head_tieTilt

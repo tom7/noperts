@@ -57,6 +57,3 @@ theorem isRupert_type08_limit_hdnC {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.isRupert_type08_limit_hdnC
-#print axioms Minimality.Type08Sp.SCcl2_of_ClassCt

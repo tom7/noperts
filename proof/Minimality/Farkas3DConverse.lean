@@ -1048,10 +1048,3 @@ example :
     linarith
 
 end Minimality.Farkas3DConverse
-
-#print axioms Minimality.Farkas3DConverse.exists_tau_of_strict_halfplane
-#print axioms Minimality.Farkas3DConverse.exists_y_1d
-#print axioms Minimality.Farkas3DConverse.farkas_2d_converse
-#print axioms Minimality.Farkas3DConverse.farkas_3d_converse
-#print axioms Minimality.Farkas3DConverse.farkas_3d_row_converse
-#print axioms Minimality.Farkas3DConverse.pointwise_planeNormal_leaf

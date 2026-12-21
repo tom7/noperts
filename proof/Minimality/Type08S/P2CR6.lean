@@ -80,6 +80,3 @@ end classify2
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.rim_k_eq_4
-#print axioms Minimality.Type08Sp.rim_orient4

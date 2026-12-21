@@ -174,6 +174,4 @@ theorem not_capBaseFreeAt_depthTie01 {x : Fin 7 → ℝ³} {u v : ℝ³}
     obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hy
     exact hmax i
 
-#print axioms not_capBaseFreeAt_depthTie01
-
 end Minimality.H29

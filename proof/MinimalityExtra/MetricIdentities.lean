@@ -42,9 +42,6 @@ theorem singleViewFarkas : SingleViewFarkas := by
   rw [neg_dotProduct] at h1
   linarith
 
-#print axioms hdnEquation
-#print axioms singleViewFarkas
-
 theorem circleReduction : CircleReduction := by
   intro G n d m v r _ _ hd _ _ hnr
   have key : r ⬝ᵥ G *ᵥ d = 0 := by

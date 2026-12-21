@@ -535,19 +535,3 @@ example :
     0 (Finset.mem_univ 0) (by norm_num)
 
 end Minimality.AdjMag
-
-#print axioms Minimality.AdjMag.cauchy_binet_3d
-#print axioms Minimality.AdjMag.adj_mag
-#print axioms Minimality.AdjMag.a193_s3_pos
-#print axioms Minimality.AdjMag.a193_s1_z0
-#print axioms Minimality.AdjMag.a193_s1_mag
-#print axioms Minimality.AdjMag.a193_3d_05b
-#print axioms Minimality.AdjMag.a193_s56_eq
-#print axioms Minimality.AdjMag.a193_psi_g4_2
-#print axioms Minimality.AdjMag.a193_psi_g4_1
-#print axioms Minimality.AdjMag.a193_psi_g4_3
-#print axioms Minimality.AdjMag.newell_5gon_insert
-#print axioms Minimality.AdjMag.sigmaL2_pos_eq
-#print axioms Minimality.AdjMag.a193_b52_adj_mag
-#print axioms Minimality.AdjMag.a193_b64_adj_mag
-#print axioms Minimality.AdjMag.sum_mul_pos_of_nonneg_pos

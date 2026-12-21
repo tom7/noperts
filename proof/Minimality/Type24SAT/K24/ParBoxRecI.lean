@@ -164,4 +164,3 @@ theorem rec_I {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6)
   exact recI_core hL hc hy6 hy hxi hlo hr hdl' hdl2 hM hM6 hM0 hM2
 
 end Minimality.T24.Par
-#print axioms Minimality.T24.Par.rec_I

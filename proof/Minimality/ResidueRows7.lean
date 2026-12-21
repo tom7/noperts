@@ -620,8 +620,3 @@ theorem b2_gap {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 
   linarith
 
 end Minimality.T24.ResidueRows
-
-#print axioms Minimality.T24.ResidueRows.b1_sigma_pos
-#print axioms Minimality.T24.ResidueRows.b1_gap
-#print axioms Minimality.T24.ResidueRows.b2_sigma_pos
-#print axioms Minimality.T24.ResidueRows.b2_gap

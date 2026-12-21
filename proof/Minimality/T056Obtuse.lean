@@ -494,10 +494,3 @@ theorem isRupert_T056_obtuse {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · exact isRupert_T056_bStar_gt F hal2 hgt hga2_neg hga2_gt hP1 hP2 huF huG huH huI
 
 end Minimality.T056Obtuse
-
-#print axioms Minimality.T056Obtuse.isRupert_T056_view56p
-#print axioms Minimality.T056Obtuse.isRupert_T056_view56m
-#print axioms Minimality.T056Obtuse.isRupert_T056_bStar_gt
-#print axioms Minimality.T056Obtuse.isRupert_T056_bStar_lt
-#print axioms Minimality.T056Obtuse.isRupert_T056_bStar_eq1
-#print axioms Minimality.T056Obtuse.isRupert_T056_obtuse

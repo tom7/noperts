@@ -559,8 +559,6 @@ theorem needle_inner (H : Hyp P) (hz : P.z ≤ 1 / 10) :
 
 
 
-#print axioms G10.P_S7b.needle_inner
-
 end G10.P_S7b
 
 alias G10.Stub2.needle_inner := G10.P_S7b.needle_inner

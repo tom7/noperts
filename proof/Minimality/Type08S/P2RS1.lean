@@ -114,5 +114,3 @@ theorem isRupert_of_slide_robust (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ : 
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.isRupert_of_slide_robust

@@ -77,7 +77,4 @@ theorem edgePlaneFreedom : EdgePlaneFreedom :=
   fun _ _ _ hk x w lab hinj hrim hhid a s α μ hD hrows =>
     freeAt_of_edgePlane hk x w lab hinj hrim hhid a s α μ hD hrows
 
-#print axioms edgePlaneFreedom
-#print axioms freeAt_of_edgePlane_vertex
-
 end MinimalityExtra

@@ -784,7 +784,3 @@ theorem isRupert_of_edgeView_axleRim_of_k (V M : Finset ℝ³) (u : ℝ³) (hu :
     · simpa using hz3
 
 end Minimality.AxleRimK
-
-#print axioms Minimality.AxleRimK.isRupert_of_edgeView_axleRim_k
-#print axioms Minimality.AxleRimK.isRupert_of_edgeView_axleRim_k_after
-#print axioms Minimality.AxleRimK.isRupert_of_edgeView_axleRim_of_k

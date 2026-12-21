@@ -1819,3 +1819,9 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
       exact hnR (N.isRupert_K4b_closed ha2 hb0 hV)
 
 end
+
+/--
+info: 'anySevenVertexNopertIsSimplicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms anySevenVertexNopertIsSimplicial

@@ -667,20 +667,3 @@ example :
 end Geometry26405
 
 end Minimality.LabelL1
-
-#print axioms Minimality.LabelL1.a191_norm26_cramer_52_26_64
-#print axioms Minimality.LabelL1.a191_norm26_n40_decomp
-#print axioms Minimality.LabelL1.a191_norm26_cramer_40_52_26
-#print axioms Minimality.LabelL1.a191_norm26_alpha_sub_alpha''
-#print axioms Minimality.LabelL1.a191_norm26_div
-#print axioms Minimality.LabelL1.a191_sigmaL1_dot_v52
-#print axioms Minimality.LabelL1.a191_sig_l1_ex
-#print axioms Minimality.LabelL1.a191_blk52
-#print axioms Minimality.LabelL1.a191_blk40
-#print axioms Minimality.LabelL1.a191_blk_all
-#print axioms Minimality.LabelL1.a191_p52_invariance
-#print axioms Minimality.LabelL1.a191_group1_C2
-#print axioms Minimality.LabelL1.a191_group2_Ta
-#print axioms Minimality.LabelL1.a191_psi_l1_ta_beta_counterexample
-#print axioms Minimality.LabelL1.a191_group2_022_eq_Ta
-#print axioms Minimality.LabelL1.a191_group3_T64

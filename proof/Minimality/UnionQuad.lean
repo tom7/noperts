@@ -102,5 +102,3 @@ theorem band_hpierce_of_det {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   linear_combination hm + (hasum - hmsum) * x 1 c
 
 end Minimality.UnionQuad
-
-#print axioms Minimality.UnionQuad.band_hpierce_of_det

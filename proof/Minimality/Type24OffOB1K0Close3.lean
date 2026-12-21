@@ -110,5 +110,3 @@ theorem resK0K_close_v3 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.
   · exact Or.inl (a3_tieE_sym F hkJ hdec hs ht hst r)
 
 end Minimality.T24.OSpec
-
-#print axioms Minimality.T24.OSpec.resK0K_close_v3

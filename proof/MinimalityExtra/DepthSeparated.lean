@@ -204,11 +204,4 @@ theorem freeAt_of_pivot {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : Fin n → ℝ
     FreeAt (univ.image x) w :=
   Minimality.Split.freeAt_of_pivot hk x w lab hinj hrim hhid c σ hrows
 
-#print axioms depthSeparatedViewIsFree
-#print axioms freeAt_of_pivot
-
 end MinimalityExtra
-
-#print axioms MinimalityExtra.freeAt_of_splitRows
-#print axioms MinimalityExtra.freeAt_of_pivot
-#print axioms MinimalityExtra.depthSeparatedViewIsFree

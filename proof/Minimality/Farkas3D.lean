@@ -376,16 +376,3 @@ example :
   simp [cross3]
 
 end Minimality.Farkas3D
-
-#print axioms Minimality.Farkas3D.cramer_3d_perp
-#print axioms Minimality.Farkas3D.cramer_3d_edges
-#print axioms Minimality.Farkas3D.dotProduct_c_tau3D
-#print axioms Minimality.Farkas3D.dotProduct_ni_tau3D
-#print axioms Minimality.Farkas3D.dotProduct_nl_tau3D
-#print axioms Minimality.Farkas3D.dotProduct_nk_tau3D
-#print axioms Minimality.Farkas3D.row3D_tau3D
-#print axioms Minimality.Farkas3D.farkas_two_term
-#print axioms Minimality.Farkas3D.farkas_one_term
-#print axioms Minimality.Farkas3D.farkas_antiparallel
-#print axioms Minimality.Farkas3D.feasible_implies_farkas
-#print axioms Minimality.Farkas3D.counterexample_converse_without_antiparallel

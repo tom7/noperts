@@ -824,5 +824,3 @@ theorem caseC20Special''_isRupert {x : Fin 7 → ℝ³} (hx : Function.Injective
 end Minimality.CaseC20
 
 end
-
-#print axioms Minimality.CaseC20.caseC20Special''_isRupert

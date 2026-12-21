@@ -137,10 +137,3 @@ theorem residue_literals_satisfiability :
     exact hc2_norm_nonpos (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 end Minimality.ResidueLiterals
-
-#print axioms Minimality.ResidueLiterals.hc3_t
-#print axioms Minimality.ResidueLiterals.hc3_t_iff
-#print axioms Minimality.ResidueLiterals.hc2_norm
-#print axioms Minimality.ResidueLiterals.hc2_norm_nonpos
-#print axioms Minimality.ResidueLiterals.hg1_norm
-#print axioms Minimality.ResidueLiterals.residue_literals_satisfiability

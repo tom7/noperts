@@ -341,8 +341,6 @@ theorem k32h_LzLq {a a' b b' c c' d : ℝ³} {α1 β1 γ6 : ℝ}
       lexk_row
     · exact absurd rfl h1
 
-#print axioms k32h_LzLq
-
 end C2
 end Type08Sp
 end Minimality

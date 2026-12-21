@@ -301,8 +301,3 @@ theorem isRupert_type08_limit_hdnR' {a a' b b' c c' d : ℝ³} (N : Norm08 a a' 
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.r2t08
-#print axioms Minimality.Type08Sp.wstraddle_N2
-#print axioms Minimality.Type08Sp.wstraddle_T4
-#print axioms Minimality.Type08Sp.isRupert_type08_limit_hdnR'

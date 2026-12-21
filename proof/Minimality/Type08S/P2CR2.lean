@@ -84,5 +84,3 @@ theorem core_hcyc (hF : Fr e1 e2 e3) (O : ℝ³) {κ κv L zf Xr Yr zr Xg Yg zg 
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.core_hcyc

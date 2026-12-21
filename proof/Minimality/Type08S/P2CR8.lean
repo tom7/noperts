@@ -71,5 +71,3 @@ theorem close_core (hF : Fr e1 e2 e3) (O w : ℝ³)
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.close_core

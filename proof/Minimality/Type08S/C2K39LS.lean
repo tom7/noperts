@@ -169,5 +169,3 @@ theorem k34lw_Sq {a a' b b' c c' d : ℝ³} {α1 β1 γ6 : ℝ}
 end C2
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.C2.k34lw_Sq

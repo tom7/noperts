@@ -34,6 +34,3 @@ theorem comb4' : ∀ τ : ZMod 4 → ZMod 4, (∀ i j : ZMod 4, j ≠ i → j �
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.comb4
-#print axioms Minimality.Type08Sp.comb3

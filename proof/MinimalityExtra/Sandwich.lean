@@ -61,7 +61,4 @@ theorem cylinderExtension : CylinderExtension := by
   rintro x ⟨p, hp, rfl⟩
   exact interior_mono hO' (hconvH hp)
 
-#print axioms rupertSandwich
-#print axioms cylinderExtension
-
 end MinimalityExtra

@@ -328,8 +328,6 @@ theorem k34lw_N {a a' b b' c c' d : ℝ³} {α1 β1 γ6 : ℝ}
       lexk_row
     · exact absurd rfl h1
 
-#print axioms k34lw_N
-
 end C2
 end Type08Sp
 end Minimality

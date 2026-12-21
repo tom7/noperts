@@ -77,5 +77,3 @@ theorem chirotopeDoesNotDetermineSilhouette : ChirotopeDoesNotDetermineSilhouett
     norm_num [tripleProduct, chiWitnessY] at this
 
 end MinimalityExtra
-
-#print axioms MinimalityExtra.chirotopeDoesNotDetermineSilhouette

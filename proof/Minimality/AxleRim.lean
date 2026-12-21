@@ -38,5 +38,3 @@ theorem isRupert_of_edgeView_axleRim (V M : Finset ℝ³) (u : ℝ³) (hu : u �
   isRupert_of_edgeView_axleRim_of_k V M u hu p h hh hwV hpV hcyc hrest hM hpp hz1 hz2 hz3
 
 end Minimality.AxleRim
-
-#print axioms Minimality.AxleRim.isRupert_of_edgeView_axleRim

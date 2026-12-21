@@ -206,6 +206,3 @@ theorem isRupert_sZ1_caseB_slide (N : NF29 x) (hZ : N.t = 1 ∧ N.s = 1 ∧ N.b2
   rwa [image_sigma29] at this
 
 end Minimality.NF29
-
-#print axioms Minimality.NF29.isRupert_Z1_caseB_slide
-#print axioms Minimality.NF29.isRupert_sZ1_caseB_slide

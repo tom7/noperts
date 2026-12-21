@@ -130,6 +130,3 @@ theorem l2K_hasLexCell {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c c' d) 
 end C2
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.C2.p3Tpii_hasLexCell
-#print axioms Minimality.Type08Sp.C2.l2K_hasLexCell

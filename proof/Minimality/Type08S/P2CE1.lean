@@ -242,5 +242,3 @@ theorem ce_frame (hF : Fr e1 e2 e3) (O : ℝ³) (E : Finset ℝ³) {κ L zf Xr Y
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.ce_frame

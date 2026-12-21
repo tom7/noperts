@@ -201,14 +201,6 @@ theorem b53_plus_counterexample :
   · simp [x6perp]
     norm_num
 
-#print axioms b53_diff_eq_neg_adj
-#print axioms b53_diff_eq_geom
-#print axioms b53_diff_eq_zero_imp_x6perp_orth
-#print axioms adjugate_eq_zero_of_outer
-#print axioms adjugate_eq_zero_of_rank_le_one
-#print axioms adj_form_eq_zero_of_rank_le_one
-#print axioms b53_plus_counterexample
-
 end B53
 
 end Minimality

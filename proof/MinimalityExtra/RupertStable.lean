@@ -168,9 +168,6 @@ theorem exists_clearance {W : Finset ℝ³} (h : IsRupert W) : ∃ δ > 0, Minim
 
 end RupertStab
 
-#print axioms RupertStab.clearanceStable
-#print axioms RupertStab.exists_clearance
-
 
 
 
@@ -341,8 +338,6 @@ theorem rupertNearFewPoints : RupertNearFewPoints := by
 
 end RupertStab
 
-#print axioms RupertStab.rupertNearFewPoints
-
 
 
 
@@ -451,17 +446,10 @@ theorem closeVerticesRupert : CloseVerticesRupert := by
 
 end RupertStab
 
-#print axioms RupertStab.closeVerticesRupert
-
 namespace MinimalityExtra
 
 theorem clearanceStable' : ClearanceStable := fun _ _ _ _ _ h h1 h2 he => RupertStab.clearanceStable h h1 h2 he
 
 theorem rupertHasClearance : RupertHasClearance := fun _ h => RupertStab.exists_clearance h
-
-#print axioms clearanceStable'
-#print axioms rupertHasClearance
-#print axioms RupertStab.rupertNearFewPoints
-#print axioms RupertStab.closeVerticesRupert
 
 end MinimalityExtra

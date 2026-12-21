@@ -406,14 +406,3 @@ example :
   · norm_num [Matrix.trace]
 
 end Minimality.CellCert
-
-#print axioms Minimality.CellCert.adjugate_entries_of_symm
-#print axioms Minimality.CellCert.adjugate_diag_pos_of_stieltjes
-#print axioms Minimality.CellCert.adjugate_nonneg_of_stieltjes
-#print axioms Minimality.CellCert.a190_B52_mag
-#print axioms Minimality.CellCert.a190_B64_mag
-#print axioms Minimality.CellCert.a190_B52_adj
-#print axioms Minimality.CellCert.a190_B52_adj_alpha_counterexample
-#print axioms Minimality.CellCert.bernsteinTerm_nonneg
-#print axioms Minimality.CellCert.cellCert_pos
-#print axioms Minimality.CellCert.concrete_cellCert_example

@@ -658,9 +658,3 @@ example :
     norm_num
 
 end Minimality.SliceVertex
-
-#print axioms Minimality.SliceVertex.slice_vertex_lemma
-#print axioms Minimality.SliceVertex.slice_vertex_unbounded_counterexample
-#print axioms Minimality.SliceVertex.a197_del64_c2
-#print axioms Minimality.SliceVertex.a197_b52_anchor_family
-#print axioms Minimality.SliceVertex.a197_v52_obstruction

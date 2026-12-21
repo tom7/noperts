@@ -340,10 +340,3 @@ theorem tail_b3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   (tail_b3_iff H hg).2.2.2.mpr ha4c4
 
 end Minimality.T24.ResidueRows
-
-#print axioms Minimality.T24.ResidueRows.strictCA_extra_of_two
-#print axioms Minimality.T24.ResidueRows.depthZ46A'
-#print axioms Minimality.T24.ResidueRows.strictCM_extra_of_literals
-#print axioms Minimality.T24.ResidueRows.depthM40'
-#print axioms Minimality.T24.ResidueRows.tail_b3_iff
-#print axioms Minimality.T24.ResidueRows.tail_b3

@@ -56,4 +56,3 @@ theorem boxApplies_of_thin_gram {k : ℕ} (X : Fin k → Fin 3 → ℝ) (E : Mat
       _ = ‖N‖ * (A * ‖emb E kv‖) := by ring
 
 end Minimality
-#print axioms Minimality.boxApplies_of_thin_gram

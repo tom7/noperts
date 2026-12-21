@@ -298,12 +298,3 @@ theorem isRupert_of_edgeView_depthSeparated_rim_torque (V M : Finset ℝ³) (u :
   exact cross2_proj_rot_pos hR hρ hRu (hrest v hv hvM hvw hvp i)
 
 end Minimality.TailEVT
-
-#print axioms Minimality.TailEVT.cyc_cLink3
-#print axioms Minimality.TailEVT.isRupert_tail_T36
-#print axioms Minimality.TailEVT.isRupert_tail_T32
-#print axioms Minimality.TailEVT.isRupert_of_edgeChords_depthSeparated_torque
-#print axioms Minimality.TailEVT.isRupert_of_edgeView_depthSeparated_rim_torque
-#print axioms Minimality.TailEVT.cyc_c63
-#print axioms Minimality.TailEVT.isRupert_tail_T63
-#print axioms Minimality.TailEVT.isRupert_tail_T32_tilt

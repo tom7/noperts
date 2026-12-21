@@ -59,6 +59,3 @@ theorem noPersist_smul' {k : ℕ} {x : ZMod k → ℝ³} {u e : ℝ³} (h : NoPe
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.noPersist_of_reflect
-#print axioms Minimality.Type08Sp.robust_of_reflect

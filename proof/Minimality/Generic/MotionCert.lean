@@ -52,5 +52,3 @@ theorem isRupert_of_motionCert (V : Finset ℝ³) (u₀ d ω τ : ℝ³) (hu : u
     ((eventually_all_finset V).2 fun x hx => (h x hx).eventually)
 
 end Minimality
-
-#print axioms Minimality.isRupert_of_motionCert

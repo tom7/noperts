@@ -237,6 +237,3 @@ theorem gramExtensionOneView : GramExtensionOneView := by
   · exact one_view_sufficient u w hu
 
 end MinimalityExtra
-
-#print axioms MinimalityExtra.gramExtensionTwoViews
-#print axioms MinimalityExtra.gramExtensionOneView

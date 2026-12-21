@@ -84,5 +84,3 @@ theorem noPersist_of_noHDNRim {k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : ZMod k �
 
 end Type08Sp
 end Minimality
-
-#print axioms Minimality.Type08Sp.noPersist_of_noHDNRim
