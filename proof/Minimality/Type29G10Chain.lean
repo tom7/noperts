@@ -881,7 +881,7 @@ lemma sig_cases (H : Hyp P) :
     have h2g : 2 ≤ P.g := by
       rw [div_le_div_iff₀ hg0 (by norm_num)] at hz'; linarith
     refine ⟨by rw [hm]; nlinarith, ?_⟩
-    rw [if_pos hz]
+    rw [ite_eq_left hz]
     simp only [Par.th, Par.z, Par.m]
     field_simp
   · right
@@ -890,7 +890,7 @@ lemma sig_cases (H : Hyp P) :
     have h2g : P.g < 2 := by
       rw [div_lt_div_iff₀ (by norm_num) hg0] at hz'; linarith
     refine ⟨by rw [hm]; nlinarith, ?_⟩
-    rw [if_neg hz]
+    rw [ite_eq_right hz]
     simp only [Par.z, Par.m]
     field_simp
     norm_num
@@ -1811,7 +1811,7 @@ theorem a_th (H : Hyp P) (hz : P.z ≤ 1 / 10) : 38 / 100 < P.th := by
     have : P.k * (1 - P.th * (1 - P.z)) = P.k - (P.k * P.th) * (1 - P.z) := by ring
     rw [this, hkθ]; unfold Par.D Par.d; rw [hl]; ring
   have hSig : P.Sig = (1 - P.th + 2 * P.th * P.z) ^ 2 / 4 := by
-    unfold Par.Sig; rw [if_pos (by linarith)]
+    unfold Par.Sig; rw [ite_eq_left (by linarith)]
   have hSg0 : 0 ≤ P.Sig := by rw [hSig]; positivity
   have hS1 : 1 ≤ P.S := by unfold Par.S; linarith
   have hE : max P.v P.y ≤ P.S := max_le (Stub.v_le_S H) (by linarith)

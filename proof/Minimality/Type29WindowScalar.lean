@@ -246,7 +246,7 @@ lemma sig1_bounds {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 0 < θ)
   have hden : 0 < k * (1 + θ * z) := by positivity
   have hsig : sig1 k θ z =
       (1 + (2 * z - 1) * (1 - n k * θ * z / (k * (1 + θ * z)))) ^ 2 / 4 := by
-    unfold sig1; rw [if_neg (by linarith)]
+    unfold sig1; rw [ite_eq_right (by linarith)]
   set x := n k * θ * z / (k * (1 + θ * z)) with hxdef
   have hn : 0 < n k := n_pos hk1
   have hx0 : 0 ≤ x := by positivity

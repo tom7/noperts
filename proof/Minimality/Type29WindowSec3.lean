@@ -1359,7 +1359,7 @@ theorem sec3_false {k θ z : ℝ} (hk1 : k < 1) (hk62 : 62 / 100 ≤ k)
           (1 / 2 < z → σ = z ^ 2) := by
         by_cases hzh : z ≤ 1 / 2
         · refine ⟨(1 - θ + 2 * θ * z) ^ 2 / 4, ?_, fun _ => rfl, fun h => absurd h (not_lt.2 hzh)⟩
-          unfold sig1; rw [if_pos hzh]; unfold U; exact le_refl _
+          unfold sig1; rw [ite_eq_left hzh]; unfold U; exact le_refl _
         · push Not at hzh
           exact ⟨z ^ 2, (sig1_bounds hk0 hk1 hθ hθk hzh hz1).1, fun h => absurd h (not_le.2 hzh),
             fun _ => rfl⟩
