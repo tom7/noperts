@@ -89,17 +89,17 @@ theorem splitC1 (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
   rcases rowsC1 i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
     ⟨rfl, rfl⟩
   · refine ⟨-1, lex_cong z0 ?_ ?_ ?_, lex_cong g0 ?_ ?_ ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rs0, rs1, rs2, rs3, rs4, inner_sub_left] <;> ring
+      simp only [rc0, rc3, rc4, rs0, rs4, inner_sub_left] <;> ring
   · refine ⟨-1, lex_cong z5 ?_ ?_ ?_, lex_cong g0 ?_ ?_ ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rs0, rs1, rs2, rs3, rs4, inner_sub_left] <;> ring
+      simp only [rc0, rc1, rc3, rc4, rs0, rs4, inner_sub_left] <;> ring
   · refine ⟨-1, lex_cong z5 ?_ ?_ ?_, lex_cong g1 ?_ ?_ ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rs0, rs1, rs2, rs3, rs4, inner_sub_left] <;> ring
+      simp only [rc1, rc3, rc4, rs1, rs4, inner_sub_left] <;> ring
   · refine ⟨-1, lex_cong z2 ?_ ?_ ?_, lex_cong g1 ?_ ?_ ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rs0, rs1, rs2, rs3, rs4, inner_sub_left] <;> ring
+      simp only [rc1, rc2, rc3, rc4, rs1, rs4, inner_sub_left] <;> ring
   · refine ⟨-1, lex_cong z2 ?_ ?_ ?_, lex_cong g2 ?_ ?_ ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rs0, rs1, rs2, rs3, rs4, inner_sub_left] <;> ring
+      simp only [rc2, rc3, rc4, rs2, rs4, inner_sub_left] <;> ring
   · refine ⟨1, lex_cong z4 ?_ ?_ ?_, lex_cong g3 ?_ ?_ ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rs0, rs1, rs2, rs3, rs4, inner_sub_left] <;> ring
+      simp only [rc3, rc4, rs3, rs4, inner_sub_left] <;> ring
 
 /-- Rim `0-5-2-6-4`, base `26` (edge 2->6), corner `4`.
 Depth rows `z6 > z4 > z0, z5, z2`; determinant rows over base `26`. -/
@@ -126,17 +126,17 @@ theorem splitC2 (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
   rcases rowsC2 i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
     ⟨rfl, rfl⟩
   · refine ⟨-1, lex_cong z0 ?_ ?_ ?_, lex_cong g0 ?_ ?_ ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rs0, rs1, rs2, rs3, rs4, inner_sub_left] <;> ring
+      simp only [rc0, rc2, rc4, rs0, rs2, inner_sub_left] <;> ring
   · refine ⟨-1, lex_cong z5 ?_ ?_ ?_, lex_cong g0 ?_ ?_ ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rs0, rs1, rs2, rs3, rs4, inner_sub_left] <;> ring
+      simp only [rc0, rc1, rc2, rc4, rs0, rs2, inner_sub_left] <;> ring
   · refine ⟨-1, lex_cong z5 ?_ ?_ ?_, lex_cong g1 ?_ ?_ ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rs0, rs1, rs2, rs3, rs4, inner_sub_left] <;> ring
+      simp only [rc1, rc2, rc4, rs1, rs2, inner_sub_left] <;> ring
   · refine ⟨-1, lex_cong z2 ?_ ?_ ?_, lex_cong g1 ?_ ?_ ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rs0, rs1, rs2, rs3, rs4, inner_sub_left] <;> ring
+      simp only [rc1, rc2, rc4, rs1, rs2, inner_sub_left] <;> ring
   · refine ⟨1, lex_cong z6 ?_ ?_ ?_, lex_cong g3 ?_ ?_ ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rs0, rs1, rs2, rs3, rs4, inner_sub_left] <;> ring
+      simp only [rc2, rc3, rc4, rs2, rs3, inner_sub_left] <;> ring
   · refine ⟨-1, lex_cong z0 ?_ ?_ ?_, lex_cong g4 ?_ ?_ ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rs0, rs1, rs2, rs3, rs4, inner_sub_left] <;> ring
+      simp only [rc0, rc2, rc4, rs2, rs4, inner_sub_left] <;> ring
 
 
 /-! ## Part 2: pure scalar algebra of the depth gaps (Astra A89 sec. 1c), regime `V <= U`, `p > v` -/
@@ -160,26 +160,26 @@ theorem sc_I1 (hu : 0 < u) (hv0 : 0 < v0) (e1 : (1 - lam) / u + lam / v0 = 1)
   exact mul_left_cancel₀ hu.ne' this
 
 /-- `Q <= u θ B0` (13) -/
-theorem sc_13 (hu1 : 1 ≤ u) (hv0 : 0 < v0) (hv01 : v0 ≤ 1) (hθ0 : 0 < θ) (hθ1 : θ < 1)
-    (hl0 : 0 < lam) (hl1 : lam < 1) (hκ : 0 ≤ κ)
+theorem sc_13 (hu1 : 1 ≤ u) (hv0 : 0 < v0) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hκ : 0 ≤ κ)
     (e1 : (1 - lam) / u + lam / v0 = 1) (e2 : R = v0 * (1 + κ / u)) (eB0 : B0 = R * (1 - θ) + κ * θ)
     (q1 : Q ≤ u * lam * θ) (q2 : Q ≤ (1 - lam) * B0) : Q ≤ u * θ * B0 := by
-  have hu : 0 < u := by linarith
+  have hu : 0 < u := zero_lt_one.trans_le hu1
+  have hσ : 0 < 1 - θ := sub_pos.mpr hθ1
   have hRv : v0 ≤ R := by
-    rw [e2]; have : 0 ≤ κ / u := div_nonneg hκ hu.le
-    nlinarith
-  have hB0 : v0 * (1 - θ) ≤ B0 := by rw [eB0]; nlinarith [mul_nonneg hκ hθ0.le]
-  have hB0p : 0 < B0 := by nlinarith [mul_pos hv0 (sub_pos.2 hθ1)]
+    rw [e2]
+    exact le_mul_of_one_le_right hv0.le (le_add_of_nonneg_right (div_nonneg hκ hu.le))
+  have hB0 : v0 * (1 - θ) ≤ B0 := by
+    rw [eB0]
+    exact (mul_le_mul_of_nonneg_right hRv hσ.le).trans
+      (le_add_of_nonneg_right (mul_nonneg hκ hθ0.le))
   by_cases hc : 1 - lam ≤ u * θ
-  · nlinarith [mul_le_mul_of_nonneg_right hc hB0p.le]
-  · push Not at hc
-    have e1' : (1 - lam) * v0 + lam * u = u * v0 := by field_simp at e1; linarith
-    -- σ > 1 - η/u, i.e. u σ > u - η = ... so v0 σ > λ
-    have h1 : lam < v0 * (1 - θ) := by
-      have : (u - (1 - lam)) < u * (1 - θ) := by nlinarith
-      nlinarith [mul_lt_mul_of_pos_left this hv0, e1']
-    have : lam < B0 := by linarith
-    nlinarith [mul_le_mul_of_nonneg_left this.le (mul_pos hu hθ0).le]
+  · exact q2.trans (mul_le_mul_of_nonneg_right hc ((mul_pos hv0 hσ).le.trans hB0))
+  · have e1' : (1 - lam) * v0 + lam * u = u * v0 := by field_simp at e1; linarith only [e1]
+    have hgap : u - (1 - lam) < u * (1 - θ) := by linarith only [lt_of_not_ge hc]
+    have hscaled : u * lam < u * (v0 * (1 - θ)) := by
+      linarith only [mul_lt_mul_of_pos_left hgap hv0, e1']
+    have hlam := lt_of_mul_lt_mul_left hscaled hu.le
+    linarith only [q1, mul_le_mul_of_nonneg_left (hlam.le.trans hB0) (mul_pos hu hθ0).le]
 
 
 /-- (11): `Q - D L > 0` on `(0, d0]` when `v < p` -/
@@ -253,8 +253,8 @@ set_option maxHeartbeats 800000 in
 (in units of `F4 DD`). -/
 theorem gaps_vu (D5 D4 : ℝ) (hp : 0 < p) (hm : 0 < m) (hκ : 0 ≤ κ) (hκm : κ < m) (hmL : m ≤ lam)
     (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hR0 : 0 ≤ R0)
-    (hv : 0 < v) (hvp : v < p) (hu1 : 1 ≤ u) (hvu : v ≤ u) (hl1 : lam < 1)
-    (hv0 : 0 < v0) (hv01 : v0 ≤ 1)
+    (hv : 0 < v) (hvp : v < p) (hu1 : 1 ≤ u) (hvu : v ≤ u)
+    (hv0 : 0 < v0)
     (e1 : (1 - lam) / u + lam / v0 = 1) (e2 : R = v0 * (1 + κ / u))
     (eP : P = R0 + θ * (1 - θ)) (eQ : Q = p * d0 * P) (eR : R = v + κ)
     (eB0 : B0 = v * (1 - θ) + κ) (eL : L = v * R0 - κ * θ)
@@ -266,7 +266,7 @@ theorem gaps_vu (D5 D4 : ℝ) (hp : 0 < p) (hm : 0 < m) (hκ : 0 ≤ κ) (hκm :
   have hl0 : 0 < lam := lt_of_lt_of_le hm hmL
   have hu : 0 < u := by linarith
   have I1 := sc_I1 hu hv0 e1 e2 eR
-  have h13 := sc_13 hu1 hv0 hv01 hθ0 hθ1 hl0 hl1 hκ e1 e2 (by rw [eB0, eR]; ring) q1 q2
+  have h13 := sc_13 hu1 hv0 hθ0 hθ1 hκ e1 e2 (by rw [eB0, eR]; ring) q1 q2
   have hP : 0 < P := by rw [eP]; exact add_pos_of_nonneg_of_pos hR0 (mul_pos hθ0 (sub_pos.2 hθ1))
   have hQ : 0 < Q := by rw [eQ]; positivity
   have hB : 0 < B0 := by rw [eB0]; exact add_pos_of_pos_of_nonneg (mul_pos hv (sub_pos.2 hθ1)) hκ
@@ -680,7 +680,6 @@ theorem sc_q2 (c : Ctx2 x F s t) : QQ x / DD x ≤ enU x * lam x * th x ∧
   have iWE : ⟪WallEdges.Wv x, x 6 - x 2⟫ = 0 := WallEdges.hWE F
   have iEW : ⟪x 6 - x 2, WallEdges.Wv x⟫ = 0 := WallEdges.hWE' F
   have iIW : ⟪x 0 - x 2, WallEdges.Wv x⟫ = 0 := by rw [WallEdges.haW x, hdl]; simp
-  have iWI : ⟪WallEdges.Wv x, x 0 - x 2⟫ = 0 := by rw [real_inner_comm]; exact iIW
   have iIE : ⟪x 0 - x 2, x 6 - x 2⟫ = th x * DD x := by rw [real_inner_comm, WallEdges.haE x, hc]
   have iEE : ⟪x 6 - x 2, x 6 - x 2⟫ = DD x := rfl
   have iWW : ⟪WallEdges.Wv x, WallEdges.Wv x⟫ = QQ x := rfl
@@ -691,7 +690,7 @@ theorem sc_q2 (c : Ctx2 x F s t) : QQ x / DD x ≤ enU x * lam x * th x ∧
   have hκ0 : 0 ≤ enKa x := a.hκ0
   refine ⟨?_, ?_⟩
   · rw [vecN2 W, hx32] at h5
-    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, iWE, iEW, iIW, iWI,
+    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, iWE, iIW,
       iIE, iWW, e5] at h5
     rw [div_le_iff₀ hD]
     have : F5 x * (QQ x - enU x * lam x * th x * DD x) ≤ 0 := by nlinarith [h5]
@@ -700,7 +699,7 @@ theorem sc_q2 (c : Ctx2 x F s t) : QQ x / DD x ≤ enU x * lam x * th x ∧
   · rcases h6 with h6 | ⟨h6, -⟩
     · rw [vecM2 W, hx36] at h6
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-        iWE, iEW, iIW, iWI, iIE, iEE, iWW, e4a, e4b] at h6
+        iWE, iEW, iIW, iIE, iEE, iWW, e4a, e4b] at h6
       rw [div_le_iff₀ hD]
       have : F4 x * (QQ x - (1 - lam x) * (enV4 x * (1 - th x) + enKa x) * DD x) ≤ 0 := by
         have hR : enRR x = enV4 x + enKa x := rfl
@@ -709,7 +708,7 @@ theorem sc_q2 (c : Ctx2 x F s t) : QQ x / DD x ≤ enU x * lam x * th x ∧
       nlinarith [mul_pos hF4 (sub_pos.2 hcon)]
     · exfalso
       rw [vecM2 W] at h6
-      simp only [inner_add_left, real_inner_smul_left, iEW, iIE, iEE, e4a, e4b] at h6
+      simp only [inner_add_left, real_inner_smul_left, iIE, iEE, e4a, e4b] at h6
       have hR : enRR x = enV4 x + enKa x := rfl
       rw [hR] at h6
       have : 0 < F4 x * DD x * (enKa x + enV4 x * (1 - th x)) := by
@@ -915,7 +914,7 @@ theorem raw_gaps2 (c : Ctx2 x F s t) :
   have hvp := v_lt_p c
   have hF := DD_pos F
   obtain ⟨c1, c2, c3⟩ := gaps_vu (sdOf x).D5 (sdOf x).D4 a.hp a.hm a.hκ0 a.hκm a.hmL a.hθ0 a.hθ1 a.hd0 a.hR0
-    b.hv hvp b.hu1 (b.hv0v.trans (b.hv01.trans b.hu1)) a.hl1 b.hv0 b.hv01 b.e1 b.e2 a.eP a.eQ a.eR a.eB0 a.eL q1 q2
+    b.hv hvp b.hu1 (b.hv0v.trans (b.hv01.trans b.hu1)) b.hv0 b.e1 b.e2 a.eP a.eQ a.eR a.eB0 a.eL q1 q2
     k3 d.d5 d.d5d d.d4 d.d4d
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
@@ -1032,7 +1031,7 @@ theorem vu_strict (c : Ctx2 x F s t) : ⟪F.N 3, x 6 - x 2⟫ < 0 := by
   have hys : ys F = 1 := by
     unfold ys s3 Jv sJ
     rw [inner_sub_right, real_inner_smul_right, hom, he]
-    simp only [mul_zero, zero_mul, sub_zero]
+    simp only [mul_zero, sub_zero]
     exact div_self ha.ne'
   have hp1 : pp x ≤ 1 := by rw [← hys]; exact c.R.1
   have hvp := v_lt_p c

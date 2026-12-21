@@ -198,7 +198,7 @@ private theorem isCyclicUnimodal_two {z : ZMod 2 → ℝ} (hinj : Function.Injec
     intro i hi
     rw [Finset.mem_filter] at hi
     fin_cases i
-    · exact absurd hi.2.1 (by simp only [zero_sub]; exact not_lt_of_gt h01)
+    · exact absurd hi.2.1 (not_lt_of_gt h01)
     · rfl
   · refine ⟨0, Finset.eq_singleton_iff_unique_mem.mpr
         ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,
@@ -207,7 +207,7 @@ private theorem isCyclicUnimodal_two {z : ZMod 2 → ℝ} (hinj : Function.Injec
     rw [Finset.mem_filter] at hi
     fin_cases i
     · rfl
-    · exact absurd hi.2.1 (by simp only [show (1 : ZMod 2) - 1 = 0 from rfl]; exact not_lt_of_gt h10)
+    · exact absurd hi.2.1 (not_lt_of_gt h10)
 
 private def AltQuad' (a b c d : ℝ) : Prop :=
   (a < b ∧ c < b ∧ c < d ∧ a < d) ∨ (b < a ∧ b < c ∧ d < c ∧ d < a)
@@ -337,7 +337,7 @@ private theorem det3_edge_same_sign_of_cyc {N : ℕ} (hN : 2 ≤ N) {x : Fin 7 �
     (hq2a : q2 ≠ c i) (hq2b : q2 ≠ c (i + 1)) :
     0 < det3 (x (c (i + 1)) - x (c i)) (x q1 - x (c i)) (V012 x) *
         det3 (x (c (i + 1)) - x (c i)) (x q2 - x (c i)) (V012 x) := by
-  haveI : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
+  have : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
   obtain ⟨tU, htU, tD, htD, hciU, hciD, hci1U, hci1D, hsep⟩ := hcyc i
   have htD0 : tD ≠ 0 := hi0 tD htD hciD hci1D
   have hx := Minimality.H24.SAT.inj_of_fac F
@@ -480,7 +480,7 @@ private theorem lcTriAny_of_v012_cyc {N : ℕ} (hN : 2 ≤ N) [NeZero N]
     (h0V : ⟪F.N 0, V012 x⟫ = 0)
     (hUni : IsCyclicUnimodal (skipAt (m := N) (fun i => ⟪x (c i), footVec (x 0) (x 2) (x 1)⟫) 0)) :
     LCTriAny F := by
-  haveI : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
+  have : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
   refine lcTriAny_of_012_02 F ?_
   obtain ⟨hm_eq, hm0, hκ⟩ := footVec_021_eq F hM
   let m := footVec (x 0) (x 2) (x 1)
@@ -670,7 +670,7 @@ private theorem lcTriAny_of_v012_cyc {N : ℕ} (hN : 2 ≤ N) [NeZero N]
       | succ k ih =>
         by_cases hk0 : k = 0
         · subst hk0
-          simp only [Nat.cast_zero, zero_add, zero_sub, Nat.cast_one,
+          simp only [zero_add, Nat.cast_one,
             show (1 : ZMod (N + 1)) + 1 = 2 from by ring,
             show (1 : ZMod (N + 1)) - 1 = 0 from by ring]
           exact hσ_pos
@@ -765,11 +765,7 @@ public theorem m31TriRupert_proof {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       fin_cases i <;> fin_cases j <;> try rfl
       all_goals
         exfalso
-        simp only [skipAt, Fin.succAbove, c026'', Fin.val_zero, Fin.val_one, Nat.cast_zero,
-          Nat.cast_one, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.tail_cons] at hij
-        have h26m : ⟪x 6, footVec (x 0) (x 2) (x 1)⟫ < ⟪x 2, footVec (x 0) (x 2) (x 1)⟫ :=
-          (inner_m_lt_iff F hMpos 6 2).mpr h26_lt
+        simp only [skipAt, c026''] at hij
         rw [inner_m_eq_iff F hMpos] at hij
         first | exact h26_lt.ne hij | exact h26_lt.ne hij.symm))
 
@@ -824,8 +820,7 @@ private theorem skipAt3_inj {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hM :
   fin_cases i <;> fin_cases j <;> try rfl
   all_goals
     exfalso
-    simp only [skipAt, Fin.succAbove, Fin.val_zero, Fin.val_one, Fin.val_two,
-      Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at hij
+    simp only [skipAt] at hij
     rw [inner_m_eq_iff F hM] at hij
     first | exact h12 hij | exact h12 hij.symm | exact h13 hij | exact h13 hij.symm
           | exact h23 hij | exact h23 hij.symm
@@ -838,8 +833,7 @@ private theorem skipAt4_inj {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hM :
   fin_cases i <;> fin_cases j <;> try rfl
   all_goals
     exfalso
-    simp only [skipAt, Fin.succAbove, Fin.val_zero, Fin.val_one, Fin.val_two,
-      Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at hij
+    simp only [skipAt] at hij
     rw [inner_m_eq_iff F hM] at hij
     exact hinj _ _ (by decide) (by decide) (by decide) hij
 
@@ -851,8 +845,7 @@ private theorem skipAt5_inj {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hM :
   fin_cases i <;> fin_cases j <;> try rfl
   all_goals
     exfalso
-    simp only [skipAt, Fin.succAbove, Fin.val_zero, Fin.val_one, Fin.val_two,
-      Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at hij
+    simp only [skipAt] at hij
     rw [inner_m_eq_iff F hM] at hij
     exact hinj _ _ (by decide) (by decide) (by decide) hij
 
@@ -1016,18 +1009,18 @@ public theorem v012PatternBridgeCore'
   · exact absurd (m0_contra' F hFC h2V hf3 hf6 h0V) id -- m24
   · exfalso; exact run4_contra F hMpos hLT h0V hne23456 inj_c0235'' cyc_m4'' rfl rfl
       (by intro i; fin_cases i <;> decide)
-      (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-      (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+      (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+      (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
       (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) -- m4
   · exact absurd (not_facetCell_of_v012' F hFC 8 (V012 x) hf8
-      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7)) id -- m20
+      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | assumption)) id -- m20
   · -- m12: c02635
     by_cases hA : AltQuad' (h012 x 2) (h012 x 6) (h012 x 3) (h012 x 5)
     · exact Or.inr (Or.inl ⟨hf3, hf4, hf6, hf7, hf8, hA⟩)
     · exfalso; exact run5_contra F hMpos hLT h0V hne23456 inj_c02635'' cyc_m12'' rfl rfl
         (by intro i; fin_cases i <;> decide)
-        (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-        (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+        (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+        (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
         (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) hA
   · -- m28: c026435
     by_cases h1 : AltQuad' (h012 x 2) (h012 x 5) (h012 x 3) (h012 x 4)
@@ -1042,8 +1035,8 @@ public theorem v012PatternBridgeCore'
             · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf3, hf4, hf6, hf7, hf8, Or.inr (Or.inr (Or.inr (Or.inr h5)))⟩))))))
             · exfalso; exact run6_contra F hMpos hLT h0V hne23456 inj_c026435'' cyc_m28'' rfl rfl
                 (by intro i; fin_cases i <;> decide)
-                (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-                (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+                (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+                (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
                 (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide)
                 (by change ¬ AltQuad' (h012 x 2) (h012 x 6) (h012 x 4) (h012 x 3)
                     rintro (⟨a, b, c, d⟩ | ⟨a, b, c, d⟩) <;> [exact h4 (Or.inl ⟨d, c, b, a⟩); exact h4 (Or.inr ⟨d, c, b, a⟩)])
@@ -1056,21 +1049,21 @@ public theorem v012PatternBridgeCore'
                 (by change ¬ AltQuad' (h012 x 6) (h012 x 4) (h012 x 3) (h012 x 5)
                     rintro (⟨a, b, c, d⟩ | ⟨a, b, c, d⟩) <;> [exact h5 (Or.inr ⟨c, b, a, d⟩); exact h5 (Or.inl ⟨c, b, a, d⟩)])
   · exact absurd (not_facetCell_of_v012' F hFC 4 (V012 x) hf4
-      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf6 | exact hf7 | exact hf8)) id -- m2
+      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | assumption)) id -- m2
   · exact absurd (m0_contra' F hFC h2V hf3 hf6 h0V) id -- m18
   · exact absurd (not_facetCell_of_v012' F hFC 4 (V012 x) hf4
-      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf6 | exact hf7 | exact hf8)) id -- m10
+      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | assumption)) id -- m10
   · exact absurd (m0_contra' F hFC h2V hf3 hf6 h0V) id -- m26
   · exact absurd (not_facetCell_of_v012' F hFC 4 (V012 x) hf4
-      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf6 | exact hf7 | exact hf8)) id -- m6
+      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | assumption)) id -- m6
   · exact absurd (m3_contra' F hFC h2V hf3 hf4 hf6 hf8 h0V) id -- m22
   · exact absurd (not_facetCell_of_v012' F hFC 4 (V012 x) hf4
-      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf6 | exact hf7 | exact hf8)) id -- m14
+      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | assumption)) id -- m14
   · exact absurd (m3_contra' F hFC h2V hf3 hf4 hf6 hf8 h0V) id -- m30
   · exfalso; exact run5_contra F hMpos hLT h0V hne23456 inj_c02534'' cyc_m1'' rfl rfl
       (by intro i; fin_cases i <;> decide)
-      (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-      (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+      (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+      (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
       (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) hno_2534 -- m1
   · -- m17: c025364
     by_cases h1 : AltQuad' (h012 x 5) (h012 x 3) (h012 x 6) (h012 x 4)
@@ -1081,8 +1074,8 @@ public theorem v012PatternBridgeCore'
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf3, hf4, hf6, hf7, hf8, Or.inr (Or.inr h3)⟩)))))
         · exfalso; exact run6_contra F hMpos hLT h0V hne23456 inj_c025364'' cyc_m17'' rfl rfl
             (by intro i; fin_cases i <;> decide)
-            (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-            (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+            (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+            (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
             (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide)
             (by simpa [c025364''] using h2)
             (by simpa [c025364''] using hno_2534)
@@ -1090,37 +1083,37 @@ public theorem v012PatternBridgeCore'
             (by simpa [c025364''] using h3)
             (by simpa [c025364''] using h1)
   · exact absurd (not_facetCell_of_v012' F hFC 7 (V012 x) hf7
-      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf8)) id -- m9
+      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | assumption)) id -- m9
   · exfalso; exact run4_contra F hMpos hLT h0V hne23456 inj_c0264'' cyc_m25'' rfl rfl
       (by intro i; fin_cases i <;> decide)
-      (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-      (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+      (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+      (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
       (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) -- m25
   · exfalso; exact run4_contra F hMpos hLT h0V hne23456 inj_c0234'' cyc_m5'' rfl rfl
       (by intro i; fin_cases i <;> decide)
-      (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-      (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+      (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+      (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
       (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) -- m5
   · -- m21: c02364
     by_cases hA : AltQuad' (h012 x 2) (h012 x 3) (h012 x 6) (h012 x 4)
     · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf3, hf4, hf6, hf7, hf8, hA⟩))))
     · exfalso; exact run5_contra F hMpos hLT h0V hne23456 inj_c02364'' cyc_m21'' rfl rfl
         (by intro i; fin_cases i <;> decide)
-        (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-        (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+        (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+        (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
         (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) hA
   · -- m13: c02634
     by_cases hA : AltQuad' (h012 x 2) (h012 x 6) (h012 x 3) (h012 x 4)
     · exact Or.inr (Or.inr (Or.inl ⟨hf3, hf4, hf6, hf7, hf8, hA⟩))
     · exfalso; exact run5_contra F hMpos hLT h0V hne23456 inj_c02634'' cyc_m13'' rfl rfl
         (by intro i; fin_cases i <;> decide)
-        (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-        (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+        (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+        (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
         (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) hA
   · exfalso; exact run4_contra F hMpos hLT h0V hne23456 inj_c0264'' cyc_m29'' rfl rfl
       (by intro i; fin_cases i <;> decide)
-      (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-      (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+      (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+      (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
       (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) -- m29 (realizable!)
   · -- m3: c025346
     by_cases h1 : AltQuad' (h012 x 2) (h012 x 5) (h012 x 3) (h012 x 6)
@@ -1133,8 +1126,8 @@ public theorem v012PatternBridgeCore'
           · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf3, hf4, hf6, hf7, hf8, Or.inr (Or.inr (Or.inr (Or.inr h3)))⟩))))))
           · exfalso; exact run6_contra F hMpos hLT h0V hne23456 inj_c025346'' cyc_m3'' rfl rfl
               (by intro i; fin_cases i <;> decide)
-              (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-              (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+              (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+              (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
               (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide)
               hno_2534 h1 h2' h2 h3
   · -- m19: c02536
@@ -1142,28 +1135,28 @@ public theorem v012PatternBridgeCore'
     · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hf3, hf4, hf6, hf7, hf8, hA⟩)))
     · exfalso; exact run5_contra F hMpos hLT h0V hne23456 inj_c02536'' cyc_m19'' rfl rfl
         (by intro i; fin_cases i <;> decide)
-        (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-        (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+        (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+        (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
         (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) hA
   · exact absurd (not_facetCell_of_v012' F hFC 7 (V012 x) hf7
-      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf8)) id -- m11
+      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | assumption)) id -- m11
   · exact absurd (not_facetCell_of_v012' F hFC 6 (-V012 x) (by rw [inner_neg_right]; exact neg_pos.mpr hf6)
-      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | (rw [inner_neg_right, neg_lt_zero]; first | exact h2V | exact hf3 | exact hf4 | exact hf7 | exact hf8))) id -- m27
+      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | (rw [inner_neg_right, neg_lt_zero]; assumption))) id -- m27
   · -- m7: c02346
     by_cases hA : AltQuad' (h012 x 2) (h012 x 3) (h012 x 4) (h012 x 6)
     · exact Or.inl ⟨hf3, hf4, hf6, hf7, hf8, hA⟩
     · exfalso; exact run5_contra F hMpos hLT h0V hne23456 inj_c02346'' cyc_m7'' rfl rfl
         (by intro i; fin_cases i <;> decide)
-        (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-        (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+        (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+        (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
         (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) hA
   · exfalso; exact run4_contra F hMpos hLT h0V hne23456 inj_c0236'' cyc_m23'' rfl rfl
       (by intro i; fin_cases i <;> decide)
-      (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
-      (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | exact h1V | exact h5V | exact hf3 | exact hf4 | exact hf6 | exact hf7 | exact hf8)
+      (fun q hq => by fin_cases q <;> first | exact absurd hq (by decide) | assumption)
+      (fun q hq hq0 => by fin_cases q <;> dsimp only at hq hq0 ⊢ <;> first | exact absurd rfl hq0 | exact absurd hq (by decide) | assumption)
       (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) -- m23
   · exact absurd (not_facetCell_of_v012' F hFC 8 (-V012 x) (by rw [inner_neg_right]; exact neg_pos.mpr hf8)
-      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | (rw [inner_neg_right, neg_lt_zero]; first | exact h2V | exact hf3 | exact hf4 | exact hf6 | exact hf7))) id -- m15
+      (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | (rw [inner_neg_right, neg_lt_zero]; assumption))) id -- m15
   · exact absurd (m31TriRupert_proof F hO hf3 hf4 hf6 hf7 hf8) hLT -- m31
 
 private theorem yf_pi24_42' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :

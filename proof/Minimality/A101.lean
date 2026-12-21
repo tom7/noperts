@@ -211,7 +211,7 @@ set_option maxHeartbeats 800000 in
 theorem gaps_eta (D5 D4 : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ : 0 ≤ κ) (hκm : κ < m) (hmL : m ≤ lam)
     (hhη : h ≤ 1 - lam) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hR0 : 0 ≤ R0)
     (hv : 0 < v) (hpη : (1 - lam) * v ≤ p) (hu1 : 1 ≤ u) (hvu : v ≤ u) (hl1 : lam < 1)
-    (hv0 : 0 < v0) (hv01 : v0 ≤ 1)
+    (hv0 : 0 < v0)
     (e1 : (1 - lam) / u + lam / v0 = 1) (e2 : R = v0 * (1 + κ / u))
     (eP : P = R0 + θ * (1 - θ)) (eQ : Q = p * d0 * P) (eR : R = v + κ)
     (eB0 : B0 = v * (1 - θ) + κ) (eL : L = v * R0 - κ * θ)
@@ -224,7 +224,7 @@ theorem gaps_eta (D5 D4 : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ : 0 �
   have hl0 : 0 < lam := lt_of_lt_of_le hm hmL
   have hu : 0 < u := by linarith
   have I1 := A92.sc_I1 hu hv0 e1 e2 eR
-  have h13 := A92.sc_13 hu1 hv0 hv01 hθ0 hθ1 hl0 hl1 hκ e1 e2 (by rw [eB0, eR]; ring) q1 q2
+  have h13 := A92.sc_13 hu1 hv0 hθ0 hθ1 hκ e1 e2 (by rw [eB0, eR]; ring) q1 q2
   have hP : 0 < P := by rw [eP]; exact add_pos_of_nonneg_of_pos hR0 (mul_pos hθ0 (sub_pos.2 hθ1))
   have hQ : 0 < Q := by rw [eQ]; positivity
   have hB : 0 < B0 := by rw [eB0]; exact add_pos_of_pos_of_nonneg (mul_pos hv (sub_pos.2 hθ1)) hκ
@@ -6140,7 +6140,7 @@ theorem raw_gaps_101b (c : Ctx2b101b x F s t) (hp : (1 - (sdOf x).lam) * (sdOf x
   have c3 : (sdOf x).p * (sdOf x).d0 * (sdOf x).R0 ≤ (sdOf x).m * (sdOf x).h := (sc_c13_101b c).2
   have hF := DD_pos F
   obtain ⟨c1, c2, c3'⟩ := gaps_eta (sdOf x).D5 (sdOf x).D4 a.hp a.hm a.hh a.hκ0 a.hκm a.hmL a.hhη a.hθ0 a.hθ1
-    a.hd0 a.hR0 b.hv hp b.hu1 (b.hv0v.trans (b.hv01.trans b.hu1)) a.hl1 b.hv0 b.hv01 b.e1 b.e2 a.eP a.eQ a.eR
+    a.hd0 a.hR0 b.hv hp b.hu1 (b.hv0v.trans (b.hv01.trans b.hu1)) a.hl1 b.hv0 b.e1 b.e2 a.eP a.eQ a.eR
     a.eB0 a.eL q1 q2 k1 k3 k4 c3 d.d5 d.d5d d.d4 d.d4d
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
@@ -6834,27 +6834,7 @@ theorem splitMA_101d (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
     rcases d12.lt_or_eq with h | h
     · exact Or.inl h
     · exact Or.inr ⟨h.symm, Or.inl (det12_second_101d F)⟩
-  refine Gen.splitAny_of_lex3 F (by norm_num) rim6 rim6_inj patU rim6_patU (x 4 - x 0) (-(x 0 - x 1)) 0 hfac
-    5 2 (by decide) (by decide) (-det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)) ?_
-  intro i hi j hj hjc
-  rcases rowsK5 i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
-    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  · refine ⟨-1, A80.lex_cong z1 ?_ ?_ ?_, A80.lex_cong d12L ?_ ?_ ?_⟩ <;>
-      simp only [A80.a80r0, A80.a80r1, A80.a80r2, A80.a80r3, A80.a80r4, A80.a80r5, A80.a80s0, A80.a80s1, A80.a80s2, A80.a80s3, A80.a80s4, A80.a80s5, inner_sub_left, inner_zero_right, A80.det3_z] <;> first | rfl | ring
-  · refine ⟨-1, A80.lex_cong z2 ?_ ?_ ?_, A80.lex_cong d12L ?_ ?_ ?_⟩ <;>
-      simp only [A80.a80r0, A80.a80r1, A80.a80r2, A80.a80r3, A80.a80r4, A80.a80r5, A80.a80s0, A80.a80s1, A80.a80s2, A80.a80s3, A80.a80s4, A80.a80s5, inner_sub_left, inner_zero_right, A80.det3_z] <;> first | rfl | ring
-  · refine ⟨-1, A80.lex_cong z2 ?_ ?_ ?_, A80.lex_cong g25 ?_ ?_ ?_⟩ <;>
-      simp only [A80.a80r0, A80.a80r1, A80.a80r2, A80.a80r3, A80.a80r4, A80.a80r5, A80.a80s0, A80.a80s1, A80.a80s2, A80.a80s3, A80.a80s4, A80.a80s5, inner_sub_left, inner_zero_right, A80.det3_z] <;> first | rfl | ring
-  · refine ⟨1, A80.lex_cong z3 ?_ ?_ ?_, A80.lex_cong g53 ?_ ?_ ?_⟩ <;>
-      simp only [A80.a80r0, A80.a80r1, A80.a80r2, A80.a80r3, A80.a80r4, A80.a80r5, A80.a80s0, A80.a80s1, A80.a80s2, A80.a80s3, A80.a80s4, A80.a80s5, inner_sub_left, inner_zero_right, A80.det3_z] <;> first | rfl | ring
-  · refine ⟨1, A80.lex_cong z3 ?_ ?_ ?_, A80.lex_cong g34 ?_ ?_ ?_⟩ <;>
-      simp only [A80.a80r0, A80.a80r1, A80.a80r2, A80.a80r3, A80.a80r4, A80.a80r5, A80.a80s0, A80.a80s1, A80.a80s2, A80.a80s3, A80.a80s4, A80.a80s5, inner_sub_left, inner_zero_right, A80.det3_z] <;> first | rfl | ring
-  · refine ⟨1, A80.lex_cong z4 ?_ ?_ ?_, A80.lex_cong g34 ?_ ?_ ?_⟩ <;>
-      simp only [A80.a80r0, A80.a80r1, A80.a80r2, A80.a80r3, A80.a80r4, A80.a80r5, A80.a80s0, A80.a80s1, A80.a80s2, A80.a80s3, A80.a80s4, A80.a80s5, inner_sub_left, inner_zero_right, A80.det3_z] <;> first | rfl | ring
-  · refine ⟨1, A80.lex_cong z4 ?_ ?_ ?_, A80.lex_cong g46 ?_ ?_ ?_⟩ <;>
-      simp only [A80.a80r0, A80.a80r1, A80.a80r2, A80.a80r3, A80.a80r4, A80.a80r5, A80.a80s0, A80.a80s1, A80.a80s2, A80.a80s3, A80.a80s4, A80.a80s5, inner_sub_left, inner_zero_right, A80.det3_z] <;> first | rfl | ring
-  · refine ⟨1, A80.lex_cong z6 ?_ ?_ ?_, A80.lex_cong g46 ?_ ?_ ?_⟩ <;>
-      simp only [A80.a80r0, A80.a80r1, A80.a80r2, A80.a80r3, A80.a80r4, A80.a80r5, A80.a80s0, A80.a80s1, A80.a80s2, A80.a80s3, A80.a80s4, A80.a80s5, inner_sub_left, inner_zero_right, A80.det3_z] <;> first | rfl | ring
+  exact A80.splitMA_of_lex F (x 4 - x 0) hfac d12L g25 g53 g34 g46 z1 z2 z3 z4 z6
 
 /-- `V > 0` with `V <= U` (also `V = U`): the `125346/16/5` split (A89 2b (i), A92 3a) -/
 theorem split_Vpos_101d (c : W3w101d x F s t) (hp : (1 - (sdOf x).lam) * (sdOf x).v ≤ (sdOf x).p)

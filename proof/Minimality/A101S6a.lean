@@ -109,20 +109,18 @@ theorem split12536L3_101q (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
   have e2 : A79.rimN12536 2 = 5 := by decide
   have e3 : A79.rimN12536 3 = 3 := by decide
   have e4 : A79.rimN12536 4 = 6 := by decide
-  have a0 : (0:ZMod 5) + 1 = 1 := by decide
-  have a1 : (1:ZMod 5) + 1 = 2 := by decide
-  have a2 : (2:ZMod 5) + 1 = 3 := by decide
-  have a3 : (3:ZMod 5) + 1 = 4 := by decide
-  have a4 : (4:ZMod 5) + 1 = 0 := by decide
+  have s0 : A79.rimN12536 (0 + 1) = 2 := by decide
+  have s2 : A79.rimN12536 (2 + 1) = 3 := by decide
+  have s3 : A79.rimN12536 (3 + 1) = 6 := by decide
   intro i hi j hj hjc
   rcases A79.rows12536 i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
     ⟨rfl, rfl⟩
-  · exact ⟨1, lex_cong z2 (by simp [e0, e1, e2, e3, e4]) (by simp [e0, e1, e2, e3, e4]) (by simp [e0, e1, e2, e3, e4]), Or.inl (by show 0 < _ * 1 * det3 (x 5 - x 2) (x 2 - x 1) R; linarith)⟩
-  · exact ⟨1, lex_cong z5 (by simp [e0, e1, e2, e3, e4]) (by simp [e0, e1, e2, e3, e4]) (by simp [e0, e1, e2, e3, e4]), Or.inl (by show 0 < _ * 1 * det3 (x 5 - x 2) (x 2 - x 1) R; linarith)⟩
-  · exact ⟨1, lex_cong z5 (by simp [e0, e1, e2, e3, e4]) (by simp [e0, e1, e2, e3, e4]) (by simp [e0, e1, e2, e3, e4]), lex_cong g53 (by simp only [e0, e1, e2, e3, e4, a1, a2, a3, a4, a0]; ring) (by simp only [e0, e1, e2, e3, e4, a1, a2, a3, a4, a0]; ring) (by simp only [e0, e1, e2, e3, e4, a1, a2, a3, a4, a0]; ring)⟩
-  · exact ⟨1, lex_cong z3 (by simp [e0, e1, e2, e3, e4]) (by simp [e0, e1, e2, e3, e4]) (by simp [e0, e1, e2, e3, e4]), lex_cong g53 (by simp only [e0, e1, e2, e3, e4, a1, a2, a3, a4, a0]; ring) (by simp only [e0, e1, e2, e3, e4, a1, a2, a3, a4, a0]; ring) (by simp only [e0, e1, e2, e3, e4, a1, a2, a3, a4, a0]; ring)⟩
-  · exact ⟨1, lex_cong z3 (by simp [e0, e1, e2, e3, e4]) (by simp [e0, e1, e2, e3, e4]) (by simp [e0, e1, e2, e3, e4]), lex_cong g36 (by simp only [e0, e1, e2, e3, e4, a1, a2, a3, a4, a0]; ring) (by simp only [e0, e1, e2, e3, e4, a1, a2, a3, a4, a0]; ring) (by simp only [e0, e1, e2, e3, e4, a1, a2, a3, a4, a0]; ring)⟩
-  · exact ⟨-1, lex_cong z1 (by simp [e0, e1, e2, e3, e4, inner_sub_left]) (by simp [e0, e1, e2, e3, e4, inner_sub_left]) (by simp [e0, e1, e2, e3, e4, inner_sub_left]), Or.inl (by show 0 < _ * -1 * det3 (x 1 - x 6) (x 2 - x 1) R; linarith)⟩
+  · exact ⟨1, (by simpa only [e1, e4, one_mul] using z2), Or.inl (by show 0 < _ * 1 * det3 (x 5 - x 2) (x 2 - x 1) R; linarith)⟩
+  · exact ⟨1, (by simpa only [e2, e4, one_mul] using z5), Or.inl (by show 0 < _ * 1 * det3 (x 5 - x 2) (x 2 - x 1) R; linarith)⟩
+  · exact ⟨1, (by simpa only [e2, e4, one_mul] using z5), (by simpa only [s2, e2, s0, e0, mul_one] using g53)⟩
+  · exact ⟨1, (by simpa only [e3, e4, one_mul] using z3), (by simpa only [s2, e2, s0, e0, mul_one] using g53)⟩
+  · exact ⟨1, (by simpa only [e3, e4, one_mul] using z3), (by simpa only [s3, e3, s0, e0, mul_one] using g36)⟩
+  · exact ⟨-1, (by apply lex_cong z1 <;> simp only [e0, e4, inner_sub_left] <;> ring), Or.inl (by show 0 < _ * -1 * det3 (x 1 - x 6) (x 2 - x 1) R; linarith)⟩
 
 
 end Minimality.A101q

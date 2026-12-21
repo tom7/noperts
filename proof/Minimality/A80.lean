@@ -72,6 +72,49 @@ theorem a80r3 : rim6 3 = 3 := by decide
 theorem a80r4 : rim6 4 = 4 := by decide
 theorem a80r5 : rim6 5 = 6 := by decide
 
+/-- The rim row argument for a split with tilt direction `-(x 0 - x 1)` and base direction `R`. -/
+theorem splitMA_of_lex (F : S0xFac 9 s0x_S24 x) (R : ℝ³)
+    (hfac : ∀ t : Fin 9,
+      LexPos3 (if patU t then ⟪F.N t, R⟫ else -⟪F.N t, R⟫)
+        (if patU t then ⟪F.N t, -(x 0 - x 1)⟫ else -⟪F.N t, -(x 0 - x 1)⟫)
+        (if patU t then ⟪F.N t, (0 : ℝ³)⟫ else -⟪F.N t, (0 : ℝ³)⟫))
+    (d12 : LexPos3 (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 2 - x 1) (x 1 - x 6) R)
+      (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 2 - x 1) (x 1 - x 6) (-(x 0 - x 1))) 0)
+    (g25 : LexPos3 (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 5 - x 2) (x 1 - x 6) R)
+      (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 5 - x 2) (x 1 - x 6) (-(x 0 - x 1))) 0)
+    (g53 : LexPos3 (-(det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 3 - x 5) (x 1 - x 6) R))
+      (-(det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 3 - x 5) (x 1 - x 6) (-(x 0 - x 1)))) 0)
+    (g34 : LexPos3 (-(det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 4 - x 3) (x 1 - x 6) R))
+      (-(det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 4 - x 3) (x 1 - x 6) (-(x 0 - x 1)))) 0)
+    (g46 : LexPos3 (-(det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 6 - x 4) (x 1 - x 6) R))
+      (-(det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 6 - x 4) (x 1 - x 6) (-(x 0 - x 1)))) 0)
+    (z1 : LexPos3 ⟪x 5 - x 1, R⟫ ⟪x 5 - x 1, -(x 0 - x 1)⟫ 0)
+    (z2 : LexPos3 ⟪x 5 - x 2, R⟫ ⟪x 5 - x 2, -(x 0 - x 1)⟫ 0)
+    (z3 : LexPos3 ⟪x 3 - x 5, R⟫ ⟪x 3 - x 5, -(x 0 - x 1)⟫ 0)
+    (z4 : LexPos3 ⟪x 4 - x 5, R⟫ ⟪x 4 - x 5, -(x 0 - x 1)⟫ 0)
+    (z6 : LexPos3 ⟪x 6 - x 5, R⟫ ⟪x 6 - x 5, -(x 0 - x 1)⟫ 0) : Gen.SplitAny F := by
+  refine Gen.splitAny_of_lex3 F (by norm_num) rim6 rim6_inj patU rim6_patU R (-(x 0 - x 1)) 0 hfac
+    5 2 (by decide) (by decide) (-det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)) ?_
+  intro i hi j hj hjc
+  rcases rowsK5 i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · refine ⟨-1, lex_cong z1 ?_ ?_ ?_, lex_cong d12 ?_ ?_ ?_⟩ <;>
+      simp only [a80r0, a80r2, a80r5, a80s0, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> ring
+  · refine ⟨-1, lex_cong z2 ?_ ?_ ?_, lex_cong d12 ?_ ?_ ?_⟩ <;>
+      simp only [a80r0, a80r1, a80r2, a80r5, a80s0, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> ring
+  · refine ⟨-1, lex_cong z2 ?_ ?_ ?_, lex_cong g25 ?_ ?_ ?_⟩ <;>
+      simp only [a80r1, a80r2, a80r5, a80s1, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> ring
+  · refine ⟨1, lex_cong z3 ?_ ?_ ?_, lex_cong g53 ?_ ?_ ?_⟩ <;>
+      simp only [a80r2, a80r3, a80r5, a80s2, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> ring
+  · refine ⟨1, lex_cong z3 ?_ ?_ ?_, lex_cong g34 ?_ ?_ ?_⟩ <;>
+      simp only [a80r2, a80r3, a80r5, a80s3, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> ring
+  · refine ⟨1, lex_cong z4 ?_ ?_ ?_, lex_cong g34 ?_ ?_ ?_⟩ <;>
+      simp only [a80r2, a80r3, a80r4, a80r5, a80s3, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> ring
+  · refine ⟨1, lex_cong z4 ?_ ?_ ?_, lex_cong g46 ?_ ?_ ?_⟩ <;>
+      simp only [a80r2, a80r4, a80r5, a80s4, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> ring
+  · refine ⟨1, lex_cong z6 ?_ ?_ ?_, lex_cong g46 ?_ ?_ ?_⟩ <;>
+      simp only [a80r2, a80r4, a80r5, a80s4, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> ring
+
 theorem splitMA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) {xs y f : ℝ}
     (hx : 0 < xs) (hy : 0 < y) (hf : 0 < f)
     (hM : x 4 - x 0 = -xs • (x 0 - x 1) + y • (x 2 - x 1) + f • (x 6 - x 1))
@@ -95,26 +138,6 @@ theorem splitMA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   have d12L : LexPos3 (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 2 - x 1) (x 1 - x 6) (x 4 - x 0))
       (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 2 - x 1) (x 1 - x 6) (-(x 0 - x 1))) 0 :=
     Or.inl d12
-  refine Gen.splitAny_of_lex3 F (by norm_num) rim6 rim6_inj patU rim6_patU (x 4 - x 0) (-(x 0 - x 1)) 0 hfac
-    5 2 (by decide) (by decide) (-det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)) ?_
-  intro i hi j hj hjc
-  rcases rowsK5 i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
-    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  · refine ⟨-1, lex_cong z1 ?_ ?_ ?_, lex_cong d12L ?_ ?_ ?_⟩ <;>
-      simp only [a80r0, a80r1, a80r2, a80r3, a80r4, a80r5, a80s0, a80s1, a80s2, a80s3, a80s4, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> first | rfl | ring
-  · refine ⟨-1, lex_cong z2 ?_ ?_ ?_, lex_cong d12L ?_ ?_ ?_⟩ <;>
-      simp only [a80r0, a80r1, a80r2, a80r3, a80r4, a80r5, a80s0, a80s1, a80s2, a80s3, a80s4, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> first | rfl | ring
-  · refine ⟨-1, lex_cong z2 ?_ ?_ ?_, lex_cong g25 ?_ ?_ ?_⟩ <;>
-      simp only [a80r0, a80r1, a80r2, a80r3, a80r4, a80r5, a80s0, a80s1, a80s2, a80s3, a80s4, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> first | rfl | ring
-  · refine ⟨1, lex_cong z3 ?_ ?_ ?_, lex_cong g53 ?_ ?_ ?_⟩ <;>
-      simp only [a80r0, a80r1, a80r2, a80r3, a80r4, a80r5, a80s0, a80s1, a80s2, a80s3, a80s4, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> first | rfl | ring
-  · refine ⟨1, lex_cong z3 ?_ ?_ ?_, lex_cong g34 ?_ ?_ ?_⟩ <;>
-      simp only [a80r0, a80r1, a80r2, a80r3, a80r4, a80r5, a80s0, a80s1, a80s2, a80s3, a80s4, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> first | rfl | ring
-  · refine ⟨1, lex_cong z4 ?_ ?_ ?_, lex_cong g34 ?_ ?_ ?_⟩ <;>
-      simp only [a80r0, a80r1, a80r2, a80r3, a80r4, a80r5, a80s0, a80s1, a80s2, a80s3, a80s4, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> first | rfl | ring
-  · refine ⟨1, lex_cong z4 ?_ ?_ ?_, lex_cong g46 ?_ ?_ ?_⟩ <;>
-      simp only [a80r0, a80r1, a80r2, a80r3, a80r4, a80r5, a80s0, a80s1, a80s2, a80s3, a80s4, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> first | rfl | ring
-  · refine ⟨1, lex_cong z6 ?_ ?_ ?_, lex_cong g46 ?_ ?_ ?_⟩ <;>
-      simp only [a80r0, a80r1, a80r2, a80r3, a80r4, a80r5, a80s0, a80s1, a80s2, a80s3, a80s4, a80s5, inner_sub_left, inner_zero_right, det3_z] <;> first | rfl | ring
+  exact splitMA_of_lex F (x 4 - x 0) hfac d12L g25 g53 g34 g46 z1 z2 z3 z4 z6
 
 end Minimality.A80
