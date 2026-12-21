@@ -10,6 +10,7 @@ public import Minimality.Type29WallS1J
 public import Minimality.Type29WallP1
 public import Minimality.Type29M1Q0
 public import Minimality.Type29WallP1b
+public import Minimality.Type29WallP3
 
 /-!
 # Type 29: the final assembly of the open statement `WallQ75.StageGOpen29Q75`
@@ -17,7 +18,7 @@ public import Minimality.Type29WallP1b
 A case split through the root walls:
 * `q > 0` is excluded (`WallsN.hq`, `WallQ1N`); `q = 0` is piece P1, closed uniformly by `P1A205.openP1_full` (Astra A205 section 3, using `EndgameTie.dq_nonneg`);
 * `J >= 0`: `s < 1` is closed by `WallS1J.openP2b_of`; `s >= 1` leaves only the tie `t c = s e` (`WallJN`), closed by `WallJTieN`;
-* `J < 0` forces `s > 1` (`WallsN.hs`); the tie `t c = s e` is piece P3 (open);
+* `J < 0` forces `s > 1` (`WallsN.hs`); the tie `t c = s e` is piece P3, closed by `P3R.openP3_full` (the main-side walls without the tie guard, via `EndgameTie.dq_nonneg`, Astra A206 section 3);
   the tie `m1 = 0` is closed by `WallM1KN` (`k >= 1`) and `WallM1LowN` (`k < 1`);
 * main side, off ties: `k >= 1` by `WallK1N`; `k < 1` by `WallGBigN` (`g > 10`) against A202's wall `g < 10` (`WallG10N`).
 -/
@@ -74,12 +75,6 @@ theorem wallK1_root (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
       rw [div_lt_iff₀ hg]; linarith only [hm]
     linarith only [e1, e2]
 
-/-- OPEN PIECE P3: the tie `t c = s e` on the main side. -/
-theorem openP3 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
-    (hs : 1 < N.s) (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0) (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
-    (htie : N.t * -N.a2 = N.s * -N.b2) : False := by
-  sorry
-
 theorem stageGOpen29Q75_proof : WallQ75.StageGOpen29Q75 := by
   intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9 hE36 hE56 hW10 hP1 hP2 hW11 hW12 hW13 hW14 hW15 hJ23 hWs hWM hWA hWS hWG hTr hWB hWJ hWT hFR hMR hPl hKC hOr hQ1 hWMm hWH4 hWU hWF hWC hWHK hWK2 hWEC hWSP hWSZ hWE01 hWD1 hWOS hWH4S hCU hCF hCK2 hCEC hCSP hCSZ hH4U hUU hMT hPM1 hM1K hGN hHKC h14 h18 hPV hBK1 h17 h16 hCR hUYT hEC hPVE hXL hWBx hWNd hWN2 hF1 hF2 hAK hA64 hA28 hTh hWN2f hF1b hTh2 hTau
   have hD := hS.1.1.stageGDomain
@@ -118,7 +113,7 @@ theorem stageGOpen29Q75_proof : WallQ75.StageGOpen29Q75 := by
     · exact hWM (le_of_not_gt hs1) hqle hhk
   have hs : 1 < N.s := hWs.hs hha hMM (by linarith only [hJ]) hqle
   by_cases htie : N.t * -N.a2 = N.s * -N.b2
-  · exact openP3 N hI hD ht hs hq hJ htie
+  · exact P3R.openP3_full N hI hD ht hs hq hJ htie hWM hWA hWG hWOS hWC hGN h14 hH4U hUU hWE01
   by_cases hm1 : (1 - N.b0) * (1 + -N.a2 - N.h2) = (-N.a0 - N.h0) * -N.b2
   · by_cases hk : N.h2 < 1
     · exact WallM1Low.wallM1Low_of N hI hD ht hWM hWA hWG hWOS hWC hH4U hUU hs hq hJ htie hm1 hk
