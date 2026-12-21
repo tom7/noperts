@@ -6,13 +6,14 @@ public import Minimality.Type29WallM1Low
 public import Minimality.Type29WallGBig
 public import Minimality.Type29WallJTie
 public import Minimality.Type29WallG10
+public import Minimality.Type29WallS1J
 
 /-!
 # Type 29: the final assembly of the open statement `WallQ75.StageGOpen29Q75`
 
 A case split through the root walls:
 * `q > 0` is excluded (`WallsN.hq`, `WallQ1N`); `q = 0` is piece P1 (open);
-* `J >= 0`: `s < 1` is piece P2b (open); `s >= 1` leaves only the tie `t c = s e` (`WallJN`), closed by `WallJTieN`;
+* `J >= 0`: `s < 1` is closed by `WallS1J.openP2b_of`; `s >= 1` leaves only the tie `t c = s e` (`WallJN`), closed by `WallJTieN`;
 * `J < 0` forces `s > 1` (`WallsN.hs`); the tie `t c = s e` is piece P3 (open);
   the tie `m1 = 0` is closed by `WallM1KN` (`k >= 1`) and `WallM1LowN` (`k < 1`);
 * main side, off ties: `k >= 1` by `WallK1N`; `k < 1` by `WallGBigN` (`g > 10`) against A202's wall `g < 10` (`WallG10N`).
@@ -75,11 +76,6 @@ theorem openP1 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (hq : -N.a0 * (1 - N.h2) = -N.a2 * (1 - N.h0)) : False := by
   sorry
 
-/-- OPEN PIECE P2b: `s < 1` with `J >= 0`. -/
-theorem openP2b (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
-    (hs : N.s < 1) (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0) (hJ : N.h0 * -N.a2 ≤ -N.a0 * (N.h2 - 1)) : False := by
-  sorry
-
 /-- OPEN PIECE P3: the tie `t c = s e` on the main side. -/
 theorem openP3 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hs : 1 < N.s) (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0) (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
@@ -106,7 +102,7 @@ theorem stageGOpen29Q75_proof : WallQ75.StageGOpen29Q75 := by
   · -- J >= 0
     push Not at hJ
     by_cases hs1 : N.s < 1
-    · exact openP2b N hI hD ht hs1 hq hJ
+    · exact WallS1J.openP2b_of N hI hD ht hs1 hq hJ hWs hWA hWJ
     push Not at hs1
     rcases hWJ hqle hhk hJ with htie | ⟨hs', _⟩ | hNj
     · exact WallJTie.wallJTie_of N hI hD ht hWM hs1 hJ htie
