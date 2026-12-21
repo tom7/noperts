@@ -94,7 +94,7 @@ theorem frT (x : Fin 7 → ℝ³) :
 
 /-- **Row (13)** (A205 3b): `(A - X) D ≤ 0`, via `Far.row_D`. -/
 theorem row13_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
-    (hg : 0 < 1 + c - k) (hJ : a * (k - 1) - h * c < 0) (hk1 : k < 1) (ht1 : t < 1) (hs1 : 1 < s)
+    (hg : 0 < 1 + c - k) (hJ : a * (k - 1) - h * c < 0) (hk1 : k < 1) (hs1 : 1 < s)
     (hKh : h ≤ k * a - h * c) (hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     (hDQ : 0 ≤ ⟪x 2 - x 3, QQ x h k⟫) (hDY : ⟪x 2 - x 3, x 5 - x 1⟫ < 0) :
@@ -238,7 +238,7 @@ theorem openP1_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
   have hg : 0 < 1 + c - k := by linarith
   have hal : 0 < h * c + a * (1 - k) := by nlinarith [H.hc]
   have G : GuardT a b h c e k s t := ⟨hs, ht, hg, hhk, hha, hHM, hck.le, h4, hal, hu⟩
-  have hord := ordS0 N hN hD.hOB hD.ha2 hD.hb0 L H hs hq0 hk1 hhk hha hF4 ht hHM (by linarith)
+  have hord := ordS0 N hN hD.hOB hD.ha2 hD.hb0 L H hs hq0 hk1 hhk hha hF4 /- ht -/ hHM (by linarith)
   have hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c) := by nlinarith [mul_pos H.hs (sub_pos.2 hhk)]
   have hF0 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
     rw [hq0, sub_self, mul_zero, sub_zero]
@@ -272,7 +272,7 @@ theorem openP1_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
   have r14 := (PerpV0.perpV0 N hN hD.hOB L H hs hh1 hhk hha hg hHM hord hDQ hm1 hg4 hGpos hJ' hahs hCP hYP hCY hUY hYT hQP).2.2.2
   have r12 := row12_0 N hN hD.hOB L H hs ht hhk hk1 hq0 hUY hUB hUC
   obtain ⟨-, h20, -⟩ := caseB0_rows N hN hD.hOB hD.ha2 hD.hb0 L H hs hq0 hk1 hhk hha hF4 hHM
-  have r13 := row13_0 N hN L H hg hJ' hk1 ht hs hKh hm1 hL hDQ hDY
+  have r13 := row13_0 N hN L H hg hJ' hk1 hs hKh hm1 hL hDQ hDY
   have hYY : 0 < ⟪x 5 - x 1, x 5 - x 1⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   rw [fr24 N L, fr23 N L] at r13
   rw [← neg_sub (x 0) (x 2), inner_neg_left, fr02 N L] at h20

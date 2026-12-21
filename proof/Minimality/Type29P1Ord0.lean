@@ -315,7 +315,7 @@ theorem ordS0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs1 : 1 < s) (hq0 : a * (1 - k) = c * (1 - h)) (hk1 : k < 1) (hhk : h < k) (hha : h < a)
-    (hF4 : k * b + h * e - k + h < k * a - h * c) (ht1 : t < 1)
+    (hF4 : k * b + h * e - k + h < k * a - h * c) /- (ht1 : t < 1) -/
     (hHM : k * b + h * e < a * e + b * c)
     (h7 : 0 ≤ (s - 1) * (k * b + h * e - k + h) + t * (k * a - h * c)) :
     (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h) := by
