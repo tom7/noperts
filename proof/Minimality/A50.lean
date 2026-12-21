@@ -433,7 +433,7 @@ theorem splitAny_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
   have E4b : (-F.f 4 (x 1)) * (1 - Yf x 4 0 - Yf x 4 2) = Yf x 4 1 * (F.f 4 (x 2) - F.f 4 (x 1)) := by
     linear_combination e44
   have F3 : (Yf x 3 0 + Yf x 3 2 - 1) * (-F.f 4 (x 1)) + Yf x 3 1 * (F.f 4 (x 2) - F.f 4 (x 1)) < 0 := by
-    have := F.neg 4 3 (by decide); nlinarith [e43]
+    linarith only [F.neg 4 3 (by decide), e43]
   have hℓ : 0 < F.f 6 (x 0) - F.f 6 (x 1) := by linarith
   have S1 := dt_S1 _ _ _ _ _ _ _ _ _ hden hℓ hκ hb4 hc4 hp3 hr3 E3 E4
   have S2 := dt_S2 _ _ _ _ _ _ _ _ _ _ _ hden (by linarith) hκ (by linarith) hbe ha E3 E4 E4b F3
@@ -472,21 +472,29 @@ theorem splitAny_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
     have z := fun (t : Fin 9) (i : Fin 7) (h : i ∈ s0x_S24 t) => F.zero t i h
     have n := fun (t : Fin 9) (i : Fin 7) (h : i ∉ s0x_S24 t) => F.neg t i h
     fin_cases t
-    · have := n 0 4 (by decide); have := z 0 0 (by decide)
-      refine Or.inl ?_; simp [pat12346, nvv' F]; linarith
-    · have := n 1 4 (by decide); have := z 1 0 (by decide)
-      refine Or.inl ?_; simp [pat12346, nvv' F]; linarith
-    · have := n 2 4 (by decide); have := z 2 0 (by decide)
-      refine Or.inl ?_; simp [pat12346, nvv' F]; linarith
-    · have := n 3 1 (by decide); have := z 3 0 (by decide); have := z 3 4 (by decide)
-      refine Or.inr ⟨?_, Or.inl ?_⟩ <;> simp [pat12346, nvv' F] <;> linarith
-    · have := n 4 1 (by decide); have := z 4 0 (by decide); have := z 4 4 (by decide)
-      refine Or.inr ⟨?_, Or.inl ?_⟩ <;> simp [pat12346, nvv' F] <;> linarith
+    · have hneg := n 0 4 (by decide); have hzero := z 0 0 (by decide)
+      refine Or.inl ?_; simp [pat12346, nvv' F]; linarith only [hneg, hzero]
+    · have hneg := n 1 4 (by decide); have hzero := z 1 0 (by decide)
+      refine Or.inl ?_; simp [pat12346, nvv' F]; linarith only [hneg, hzero]
+    · have hneg := n 2 4 (by decide); have hzero := z 2 0 (by decide)
+      refine Or.inl ?_; simp [pat12346, nvv' F]; linarith only [hneg, hzero]
+    · have hneg := n 3 1 (by decide)
+      have hzero0 := z 3 0 (by decide)
+      have hzero4 := z 3 4 (by decide)
+      refine Or.inr ⟨?_, Or.inl ?_⟩
+      · simp [pat12346, nvv' F, hzero0, hzero4]
+      · simp [pat12346, nvv' F, hzero0, hneg]
+    · have hneg := n 4 1 (by decide)
+      have hzero0 := z 4 0 (by decide)
+      have hzero4 := z 4 4 (by decide)
+      refine Or.inr ⟨?_, Or.inl ?_⟩
+      · simp [pat12346, nvv' F, hzero0, hzero4]
+      · simp [pat12346, nvv' F, hzero0, hneg]
     · have e := f_expand F 5 4
       rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e
       have := F.neg 5 0 (by decide)
       refine Or.inl ?_; simp [pat12346, nvv' F]
-      nlinarith [mul_pos (sub_pos.2 ha) (neg_pos.2 this)]
+      linarith only [e, mul_pos (sub_pos.2 ha) (neg_pos.2 this)]
     · have := n 6 1 (by decide)
       refine Or.inr ⟨?_, Or.inl ?_⟩
       · simp [pat12346]; exact hN6M
@@ -494,17 +502,18 @@ theorem splitAny_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
     · have e := f_expand F 7 4
       rw [F.zero 7 2 (by decide), F.zero 7 6 (by decide)] at e
       have c7 := cA7_eq F
+      rw [c7] at e
       have h1 := F.neg 7 1 (by decide)
       refine Or.inl ?_; simp [pat12346, nvv' F]
-      nlinarith [mul_pos (neg_pos.2 h1) (mul_pos (sub_pos.2 ha) hw), mul_pos (neg_pos.2 h1) hb4,
+      linarith only [e, c7, mul_pos (neg_pos.2 h1) (mul_pos (sub_pos.2 ha) hw), mul_pos (neg_pos.2 h1) hb4,
         mul_pos (neg_pos.2 h1) hc4]
     · have := n 8 0 (by decide); have := z 8 4 (by decide)
       refine Or.inl ?_; simp [pat12346, nvv' F]; linarith
   -- depth rows
   have dv3 : 0 < ⟪x 3 - x 2, x 4 - x 0⟫ := hRM
   have dv4 : 0 < ⟪x 4 - x 2, x 4 - x 0⟫ := by
-    rw [show x 4 - x 2 = (x 3 - x 2) - (x 3 - x 4) by abel, inner_sub_left (x 3 - x 2) (x 3 - x 4), hvM]
-    linarith
+    rw [show x 4 - x 2 = (x 3 - x 2) - (x 3 - x 4) by abel, inner_sub_left (x 3 - x 2) (x 3 - x 4), hvM, sub_zero]
+    exact dv3
   have dv6 : 0 < ⟪x 6 - x 2, x 4 - x 0⟫ := by
     rw [show x 6 - x 2 = (x 4 - x 2) - (x 4 - x 6) by abel, inner_sub_left (x 4 - x 2) (x 4 - x 6), hDM]
     linarith
@@ -519,17 +528,17 @@ theorem splitAny_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
     ⟨rfl, rfl⟩
   · refine row_mk3 _ _ _ _ σ (-1) (dep := x 1 - x 2) (E := x 2 - x 1) (Or.inl dv1) (Or.inl ?_)
     rw [hbase, dM2, hσ]; convert mul_pos (sub_pos.2 ha) hΔ2 using 1; ring
-  · refine row_mk3 _ _ _ _ σ 1 (dep := x 3 - x 2) (E := x 3 - x 2) (Or.inl (by linarith)) ?_
+  · refine row_mk3 _ _ _ _ σ 1 (dep := x 3 - x 2) (E := x 3 - x 2) (Or.inl (by simpa only [one_mul] using dv3)) ?_
     refine lex_nn2 _ _ _ ?_ ?_
     · rw [hbase, ed1, det3_sub_l, dM3, dM2, hσ]; convert mul_nonneg S1 hΔ2.le using 1; ring
     · rw [hbase, ed1, det3_sub_l, dN3, dN2, hσ]; convert mul_pos (sub_pos.2 hq) hΔ2 using 1; ring
-  · refine row_mk3 _ _ _ _ σ 1 (dep := x 3 - x 2) (E := x 4 - x 3) (Or.inl (by linarith)) (Or.inl ?_)
+  · refine row_mk3 _ _ _ _ σ 1 (dep := x 3 - x 2) (E := x 4 - x 3) (Or.inl (by simpa only [one_mul] using dv3)) (Or.inl ?_)
     rw [hbase, ed2, det3_sub_l, dM4, dM3, hσ]; convert mul_pos S2 hΔ2 using 1; ring
-  · refine row_mk3 _ _ _ _ σ 1 (dep := x 4 - x 2) (E := x 4 - x 3) (Or.inl (by linarith)) (Or.inl ?_)
+  · refine row_mk3 _ _ _ _ σ 1 (dep := x 4 - x 2) (E := x 4 - x 3) (Or.inl (by simpa only [one_mul] using dv4)) (Or.inl ?_)
     rw [hbase, ed2, det3_sub_l, dM4, dM3, hσ]; convert mul_pos S2 hΔ2 using 1; ring
-  · refine row_mk3 _ _ _ _ σ 1 (dep := x 4 - x 2) (E := x 6 - x 4) (Or.inl (by linarith)) (Or.inl ?_)
+  · refine row_mk3 _ _ _ _ σ 1 (dep := x 4 - x 2) (E := x 6 - x 4) (Or.inl (by simpa only [one_mul] using dv4)) (Or.inl ?_)
     rw [hbase, ed3, det3_sub_l, dM6, dM4, hσ]; convert mul_pos hb4 hΔ2 using 1; ring
-  · refine row_mk3 _ _ _ _ σ 1 (dep := x 6 - x 2) (E := x 6 - x 4) (Or.inl (by linarith)) (Or.inl ?_)
+  · refine row_mk3 _ _ _ _ σ 1 (dep := x 6 - x 2) (E := x 6 - x 4) (Or.inl (by simpa only [one_mul] using dv6)) (Or.inl ?_)
     rw [hbase, ed3, det3_sub_l, dM6, dM4, hσ]; convert mul_pos hb4 hΔ2 using 1; ring
 
 

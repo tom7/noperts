@@ -207,21 +207,21 @@ theorem sc_14 (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hR0 :
     (I1 : v * (u - (1 - lam)) = lam * u - κ * (u - 1))
     (h13 : Q ≤ u * θ * B0) (q2 : Q ≤ (1 - lam) * B0) (hD0 : 0 ≤ D) (hDd : D ≤ d0) :
     Q * (v + D) ≤ u * (Q - D * L + R * B0) := by
-  have hP : 0 < P := by rw [eP]; nlinarith [mul_pos hθ0 (sub_pos.2 hθ1)]
+  have hP : 0 < P := by rw [eP]; exact add_pos_of_nonneg_of_pos hR0 (mul_pos hθ0 (sub_pos.2 hθ1))
   have hQ : 0 < Q := by rw [eQ]; positivity
-  have hB : 0 < B0 := by rw [eB0]; nlinarith [mul_pos hv (sub_pos.2 hθ1)]
+  have hB : 0 < B0 := by rw [eB0]; exact add_pos_of_pos_of_nonneg (mul_pos hv (sub_pos.2 hθ1)) hκ
   have hL : L = v * P - θ * B0 := by rw [eL, eP, eB0]; ring
   have hR : 0 < R := by rw [eR]; linarith
-  have f0 : Q * v ≤ u * (Q + R * B0) := by nlinarith [mul_nonneg (sub_nonneg.2 hvu) hQ.le, mul_nonneg (by linarith : (0:ℝ) ≤ u) (mul_pos hR hB).le]
+  have f0 : Q * v ≤ u * (Q + R * B0) := by linarith only [mul_nonneg (sub_nonneg.2 hvu) hQ.le, mul_nonneg (by linarith : (0:ℝ) ≤ u) (mul_pos hR hB).le]
   have fd : Q * (v + d0) ≤ u * (Q - d0 * L + R * B0) := by
     -- multiply by p
     have key : p * (u * (Q - d0 * L + R * B0) - Q * (v + d0)) =
         u * p * R * B0 + (u * p * d0 * θ * B0 - p * d0 * Q) + Q * (u * p - u * v - p * v) := by
       rw [hL, eQ]; ring
-    have t1 : p * d0 * Q ≤ u * p * d0 * θ * B0 := by nlinarith [mul_le_mul_of_nonneg_left h13 (mul_pos hp hd0).le]
+    have t1 : p * d0 * Q ≤ u * p * d0 * θ * B0 := by linarith only [mul_le_mul_of_nonneg_left h13 (mul_pos hp hd0).le]
     have t2 : 0 ≤ u * p * R * B0 + Q * (u * p - u * v - p * v) := by
       by_cases hc : 0 ≤ u * p - u * v - p * v
-      · nlinarith [mul_pos (mul_pos (by linarith : (0:ℝ) < u) hp) (mul_pos hR hB), mul_nonneg hQ.le hc]
+      · linarith only [mul_pos (mul_pos (by linarith : (0:ℝ) < u) hp) (mul_pos hR hB), mul_nonneg hQ.le hc]
       · push Not at hc
         have a1 : (1 - lam) * B0 * (u * p - u * v - p * v) ≤ Q * (u * p - u * v - p * v) :=
           mul_le_mul_of_nonpos_right q2 hc.le
@@ -230,19 +230,20 @@ theorem sc_14 (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hR0 :
             rw [eR]; ring
           have h0 : p * (v * (u - (1 - lam)) + κ * (u - 1) - lam * u) = 0 := by rw [I1]; ring
           linarith
-        have w : 0 < p - (1 - lam) * v := by nlinarith [mul_pos hv hl0]
+        have w : 0 < p - (1 - lam) * v := by linarith only [hvp, mul_pos hv hl0]
         have a3 : 0 ≤ p * κ + u * (p - (1 - lam) * v) :=
           add_nonneg (mul_nonneg hp.le hκ) (mul_nonneg (by linarith : (0:ℝ) ≤ u) w.le)
         have a4 := mul_nonneg hB.le a3
         rw [← a2] at a4
-        linarith [mul_nonneg hQ.le hQ.le]
-    have : 0 ≤ p * (u * (Q - d0 * L + R * B0) - Q * (v + d0)) := by rw [key]; linarith
+        linarith only [a1, a4]
+    have : 0 ≤ p * (u * (Q - d0 * L + R * B0) - Q * (v + d0)) := by rw [key]; linarith only [t1, t2]
     have := nonneg_of_mul_nonneg_right this hp
     linarith
   have : d0 * (u * (Q - D * L + R * B0) - Q * (v + D)) =
       (d0 - D) * (u * (Q + R * B0) - Q * v) + D * (u * (Q - d0 * L + R * B0) - Q * (v + d0)) := by ring
   have h2 : 0 ≤ d0 * (u * (Q - D * L + R * B0) - Q * (v + D)) := by
-    rw [this]; nlinarith [mul_nonneg (sub_nonneg.2 hDd) (sub_nonneg.2 f0), mul_nonneg hD0 (sub_nonneg.2 fd)]
+    rw [this]
+    exact add_nonneg (mul_nonneg (sub_nonneg.2 hDd) (sub_nonneg.2 f0)) (mul_nonneg hD0 (sub_nonneg.2 fd))
   have := nonneg_of_mul_nonneg_right h2 hd0
   linarith
 
@@ -266,19 +267,19 @@ theorem gaps_vu (D5 D4 : ℝ) (hp : 0 < p) (hm : 0 < m) (hκ : 0 ≤ κ) (hκm :
   have hu : 0 < u := by linarith
   have I1 := sc_I1 hu hv0 e1 e2 eR
   have h13 := sc_13 hu1 hv0 hv01 hθ0 hθ1 hl0 hl1 hκ e1 e2 (by rw [eB0, eR]; ring) q1 q2
-  have hP : 0 < P := by rw [eP]; nlinarith [mul_pos hθ0 (sub_pos.2 hθ1)]
+  have hP : 0 < P := by rw [eP]; exact add_pos_of_nonneg_of_pos hR0 (mul_pos hθ0 (sub_pos.2 hθ1))
   have hQ : 0 < Q := by rw [eQ]; positivity
-  have hB : 0 < B0 := by rw [eB0]; nlinarith [mul_pos hv (sub_pos.2 hθ1)]
+  have hB : 0 < B0 := by rw [eB0]; exact add_pos_of_pos_of_nonneg (mul_pos hv (sub_pos.2 hθ1)) hκ
   have g1 := sc_11 hp hθ0 hθ1 hd0 hR0 hκ hv hvp eP eQ eB0 eL hD5 hD5d
   have g4 := sc_14 hp hθ0 hθ1 hd0 hR0 hκ hv hvp hu1 hvu hl0 eP eQ eR eB0 eL I1 h13 q2 hD4.le hD4d
   -- (7): Q >= m u θ
   have h7 : m * u * θ ≤ Q := by
     rw [eQ, eP]
     have := mul_le_mul_of_nonneg_right k3 hθ0.le
-    nlinarith [mul_nonneg (mul_pos hp hd0).le (mul_nonneg hR0 hθ0.le)]
+    linarith only [this, mul_nonneg (mul_pos hp hd0).le (mul_nonneg hR0 (sub_pos.2 hθ1).le)]
   have hQuL : 0 < Q + u * L := by
     rw [eL]
-    nlinarith [mul_nonneg (mul_nonneg hu.le hv.le) hR0, mul_pos (mul_pos hu hθ0) (sub_pos.2 hκm)]
+    linarith only [h7, mul_nonneg (mul_nonneg hu.le hv.le) hR0, mul_pos (mul_pos hu hθ0) (sub_pos.2 hκm)]
   have hu5 : 0 < u + D5 := by linarith
   have hv4 : 0 < v + D4 := by linarith
   have c5Q : (Q - D5 * L) / (u + D5) < Q / u := by
@@ -287,8 +288,8 @@ theorem gaps_vu (D5 D4 : ℝ) (hp : 0 < p) (hm : 0 < m) (hκ : 0 ≤ κ) (hκm :
     rw [div_le_div_iff₀ hu hv4]; linarith [g4]
   have cB : Q / u < B0 := by
     rw [div_lt_iff₀ hu]
-    have hη1 : (1 - lam) * B0 < B0 := by nlinarith
-    nlinarith [mul_le_mul_of_nonneg_right hu1 hB.le]
+    have hη1 : (1 - lam) * B0 < B0 := by linarith only [mul_pos hl0 hB]
+    linarith only [q2, hη1, mul_le_mul_of_nonneg_right hu1 hB.le]
   exact ⟨g1, c5Q.trans cB, c5Q.trans_le cQ⟩
 
 end Scalars
