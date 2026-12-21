@@ -87,7 +87,6 @@ theorem moving {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) 
     have e7 : (θ*(1+k*θ*z+z)*(y-θ*(1-z)))*z ≤ (sg*y)*z := by linarith [e5, e6]
     exact le_of_mul_le_mul_right e7 hz0
 
-set_option maxHeartbeats 1000000 in
 /-- A203 (8) and (9), cleared: `(1-k)·E < k z (1-θ)(1+θz)` with
 `E = U(1-z)+θz+kθzP`. -/
 theorem wall9 {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) :
@@ -200,8 +199,8 @@ theorem n_lt_z {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) 
   have hz1 := I.hz1
   have hk1 := I.hk1
   have hU0 : 0 < 1 - θ := by linarith
-  have hP0 : 0 < 1-θ+θ*z := by nlinarith [mul_pos hθ0 hz0]
-  have hUθ : 0 < (1-θ)*(1+θ*z) := mul_pos hU0 (by nlinarith [mul_pos hθ0 hz0])
+  have hP0 : 0 < 1-θ+θ*z := add_pos hU0 (mul_pos hθ0 hz0)
+  have hUθ : 0 < (1-θ)*(1+θ*z) := mul_pos hU0 (add_pos zero_lt_one (mul_pos hθ0 hz0))
   have e1 : (1-θ)*(1-z)*(1+θ*z) ≤ (1-θ)*(1-z)+θ*z+k*θ*z*(1-θ+θ*z) := by
     nlinarith [mul_nonneg (mul_nonneg hθ0.le hz0.le) (mul_nonneg hU0.le (show 0 ≤ 1 - z by linarith)),
       mul_nonneg hz0.le (mul_nonneg (mul_nonneg hk0.le hθ0.le) hP0.le),
@@ -222,11 +221,11 @@ theorem tail11 {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ : 13/20 ≤ θ) (
   have hn0 : 0 < 1-k := by linarith
   have hU0 : 0 < 1-θ := by linarith
   have hθ0 : 0 < θ := by linarith
-  have hP0 : 0 < 1-θ+θ*z := by nlinarith [mul_pos hθ0 hz0]
+  have hP0 : 0 < 1-θ+θ*z := add_pos hU0 (mul_pos hθ0 hz0)
   have hq1 : 0 ≤ θ^2+θ-1 := by nlinarith
-  have hUθ : 0 < (1-θ)*(1+θ*z) := mul_pos hU0 (by nlinarith [mul_pos hθ0 hz0])
+  have hUθ : 0 < (1-θ)*(1+θ*z) := mul_pos hU0 (add_pos zero_lt_one (mul_pos hθ0 hz0))
   have e1 : (1-θ)*(1+θ*z) ≤ (1-θ)*(1-z)+θ*z+k*θ*z*(1-θ+θ*z) := by
-    nlinarith [mul_nonneg hz0.le hq1,
+    linarith only [mul_nonneg hz0.le hq1,
       mul_nonneg hz0.le (mul_nonneg (mul_nonneg hk0.le hθ0.le) hP0.le)]
   have e2 : 1-k < k*z := by
     by_contra hc; push Not at hc
@@ -238,13 +237,13 @@ theorem tail11 {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ : 13/20 ≤ θ) (
       mul_nonneg hk0.le (mul_nonneg hz0.le (show 0 ≤ θ-(1-θ) by linarith))]
   have e4 : (1+θ*z)*(1+z/2)*(1-θ) ≤ (1-θ)*(1-z)+θ*z+k*θ*z*(1-θ+θ*z) := by
     have a : θ*z*(1-θ) ≤ k*θ*z*(1-θ+θ*z) := by
-      nlinarith [mul_nonneg (mul_nonneg hθ0.le hz0.le) (sub_nonneg.2 e3)]
+      linarith only [mul_nonneg (mul_nonneg hθ0.le hz0.le) (sub_nonneg.2 e3)]
     have b : 0 ≤ θ - 3/2*(1-θ) - 1/2*(1-θ)*θ*z := by
       nlinarith [mul_nonneg (mul_nonneg hU0.le hθ0.le) (sub_nonneg.2 hz1.le),
         mul_nonneg (sub_nonneg.2 hθ) (sub_nonneg.2 hθ)]
-    nlinarith [mul_nonneg hz0.le b]
+    linarith only [a, mul_nonneg hz0.le b]
   by_contra hc; push Not at hc
-  nlinarith [mul_le_mul_of_nonneg_left e4 hn0.le, mul_nonneg hUθ.le (sub_nonneg.2 hc)]
+  linarith only [h9, mul_le_mul_of_nonneg_left e4 hn0.le, mul_nonneg hUθ.le (sub_nonneg.2 hc)]
 
 /-- A203 (12), cleared (multiplied by `θ`), with `t = t1 k`. -/
 theorem far {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) :
@@ -256,7 +255,6 @@ theorem far {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) :
   have : θ*(t1 k*((1-θ)/θ)*y) = t1 k*(1-θ)*y := by field_simp
   nlinarith [e, this]
 
-set_option maxHeartbeats 1000000 in
 /-- case `1/10 ≤ z ≤ 1/2`: numerics after (6). -/
 theorem caseA {θ z n t y : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 0 < z) (hz2 : z ≤ 1/2)
     (hn0 : 0 < n) (ht0 : 0 < t) (hn : n*(1+3/2*z) < z) (ht : t*(1+z/2) < z)
@@ -276,7 +274,7 @@ theorem caseA {θ z n t y : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 0 < 
     hfar.trans (mul_le_mul_of_nonneg_left hy hC0)
   have e2 : θ*(θ - n*z) ≤
       θ*((θ + t*(1-θ) - n*z*θ)*(1-z) + 152/125*(37/100*(72/125))*z) := by
-    nlinarith [mul_le_mul_of_nonneg_right hC1 (show 0 ≤ 37/100*(72/125)*z by positivity)]
+    linarith only [e1, mul_le_mul_of_nonneg_right hC1 (show 0 ≤ 37/100*(72/125)*z by positivity)]
   have e3 := le_of_mul_le_mul_left e2 hθ0
   have hZ1 : 0 < 1+z/2 := by linarith
   have hZ2 : 0 < 1+3/2*z := by linarith
@@ -289,18 +287,18 @@ theorem caseA {θ z n t y : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 0 < 
       (show 0 ≤ 7/20*(1-z)*(1+3/2*z) by positivity)
     have hp : 0 ≤ z^2*(7/40 - 3/80*z - 13/40*z^2) := by
       apply mul_nonneg (sq_nonneg z); nlinarith
-    nlinarith [a1, a2, hp]
+    linarith only [a1, a2, hp]
   have nu2 := le_of_mul_le_mul_right nu1 (mul_pos hZ1 hZ2)
   have e5 : z*n*(1-θ+θ*z) ≤ z*n*(7/20+13/20*z) := by
     nlinarith [mul_nonneg (mul_nonneg hz.le hn0.le)
       (mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1-z by linarith))]
   have e6 : t*(1-θ)*(1-z) ≤ 7/20*t*(1-z) := by
     nlinarith [mul_nonneg (mul_nonneg ht0.le (show 0 ≤ 1-z by linarith)) (sub_nonneg.2 hθ)]
-  have e7 : z*θ ≤ z*(61/100) := by nlinarith [e3, e5, e6, nu2]
+  have e7 : z*θ ≤ z*(61/100) := by linarith only [e3, e5, e6, nu2, hz]
   have := le_of_mul_le_mul_left e7 hz
   linarith
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 650000 in
 /-- case `1/2 ≤ z < 1`: numerics after (7), (14). `s = S + z`. -/
 theorem caseB {θ z n q y s : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 1/2 ≤ z) (hz1 : z < 1)
     (hn0 : 0 < n) (hq0 : 0 ≤ q) (hn : n*(1+3/2*z) < z) (hq : q*(1+z/2) < 1)
@@ -316,15 +314,15 @@ theorem caseB {θ z n q y s : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 1/
   have hC0 : 0 ≤ θ + q*z*(1-θ) - n*z*θ := by
     nlinarith [mul_nonneg (mul_nonneg hq0 hz0.le) (show 0 ≤ 1-θ by linarith),
       mul_nonneg hθ0.le (show 0 ≤ 1 - n*z by nlinarith)]
-  have m7' : y*(θ*s - z^2) ≤ θ^2*s*(1-z) := by nlinarith [hm7]
+  have m7' : y*(θ*s - z^2) ≤ θ^2*s*(1-z) := by linarith only [hm7]
   have f1 : θ*(θ - n*z)*(θ*s - z^2) ≤ (θ + q*z*(1-θ) - n*z*θ)*(θ^2*s*(1-z)) := by
-    nlinarith [mul_le_mul_of_nonneg_right hfar hΦ.le, mul_le_mul_of_nonneg_left m7' hC0]
+    linarith only [mul_le_mul_of_nonneg_right hfar hΦ.le, mul_le_mul_of_nonneg_left m7' hC0]
   have f2 : (θ - n*z)*(θ*s - z^2) ≤ (θ + q*z*(1-θ) - n*z*θ)*(θ*s*(1-z)) := by
     have : θ*((θ - n*z)*(θ*s - z^2)) ≤ θ*((θ + q*z*(1-θ) - n*z*θ)*(θ*s*(1-z))) := by
-      nlinarith [f1]
+      linarith only [f1]
     exact le_of_mul_le_mul_left this hθ0
   have f3 : θ*s*(θ - n*(1-θ+θ*z) - q*(1-θ)*(1-z)) ≤ z*(θ - n*z) := by
-    have : z*(θ*s*(θ - n*(1-θ+θ*z) - q*(1-θ)*(1-z))) ≤ z*(z*(θ - n*z)) := by nlinarith [f2]
+    have : z*(θ*s*(θ - n*(1-θ+θ*z) - q*(1-θ)*(1-z))) ≤ z*(z*(θ - n*z)) := by linarith only [f2]
     exact le_of_mul_le_mul_left this hz0
   have hRc : n*(7/20+13/20*z) + 7/20*(1-z)*q ≤ 23/40 := by
     nlinarith [mul_nonneg hn0.le (show 0 ≤ 1 - (7/20+13/20*z) by linarith),
@@ -342,14 +340,14 @@ theorem caseB {θ z n q y s : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 1/
       nlinarith [mul_nonneg (sub_nonneg.2 hs)
           (show 0 ≤ θ - n*(1-θ+θ*z) - q*(1-θ)*(1-z) by linarith),
         mul_nonneg (show (0:ℝ) ≤ 1+27/20*z by linarith) (sub_nonneg.2 hXY)]
-    nlinarith [mul_le_mul_of_nonneg_left this hθ0.le, f3]
+    linarith only [mul_le_mul_of_nonneg_left this hθ0.le, f3]
   have hin : 0 ≤ (1+27/20*z)*(θ + 13/20 - (n*(7/20+13/20*z) + 7/20*(1-z)*q)) - z := by
     nlinarith [mul_nonneg (show (0:ℝ) ≤ 1+27/20*z by linarith)
       (show 0 ≤ θ + 13/20 - (n*(7/20+13/20*z) + 7/20*(1-z)*q) - 29/40 by linarith)]
   have hf0 : 13/20*((1+27/20*z)*(13/20 - (n*(7/20+13/20*z) + 7/20*(1-z)*q)) - z) + n*z^2 ≤ 0 := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hθ) hin, f4]
+    linarith only [mul_nonneg (sub_nonneg.2 hθ) hin, f4]
   have hf : (1+27/20*z)*(13/20 - (n*(7/20+13/20*z) + 7/20*(1-z)*q)) - z + 3/2*n*z^2 ≤ 0 := by
-    nlinarith [hf0, mul_nonneg hn0.le (sq_nonneg z)]
+    linarith only [hf0, mul_nonneg hn0.le (sq_nonneg z)]
   have hc0 : 0 ≤ (1+27/20*z)*(7/20+13/20*z) - 3/2*z^2 := by nlinarith
   have hnZ : n*(1+3/2*z) ≤ z := hn.le
   have hqZ : q*(1+z/2) ≤ 1 := hq.le
@@ -364,9 +362,9 @@ theorem caseB {θ z n q y s : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 1/
       mul_nonneg (sq_nonneg z) (show 0 ≤ z - 1/2 by linarith), sq_nonneg z, pow_pos hz0 4]
   have hmul := mul_le_mul_of_nonneg_right hf
     (show 0 ≤ (1+z/2)*(1+3/2*z) by positivity)
-  nlinarith [a1, a2, hmul, hpoly]
+  linarith only [a1, a2, hmul, hpoly]
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 450000 in
 /-- A203 section 1d: the high-θ tail, `13/20 ≤ θ`, `1/10 ≤ z`, contradicts `TailInputs`. -/
 theorem high_false {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r)
     (hθ : 13/20 ≤ θ) (hz : 1/10 ≤ z) : False := by
@@ -401,7 +399,7 @@ theorem high_false {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ
   rcases le_total z (1/2) with hzh | hzh
   · -- 1/10 ≤ z ≤ 1/2
     have hf0 : 0 ≤ 1 + (2*z-1)*θ*ζ := by
-      nlinarith [mul_nonneg (show 0 ≤ 1-2*z by linarith) (show 0 ≤ 1 - θ*ζ by linarith)]
+      linarith only [hz0, mul_nonneg (show 0 ≤ 1-2*z by linarith only [hzh]) (sub_nonneg.mpr hζθ'.le)]
     have hfg : 1 + (2*z-1)*θ*ζ ≤ 1 - θ + 2*θ*z := by
       nlinarith [mul_nonneg (show 0 ≤ 1-2*z by linarith)
         (mul_nonneg hθ0.le (show 0 ≤ ζ - 1 by linarith))]
@@ -410,22 +408,22 @@ theorem high_false {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ
       linarith
     have m6 := (moving I _ hsg).1
     have hg1 : 1-θ+2*θ*z ≤ 7/20 + 13/10*z := by
-      nlinarith [mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1-2*z by linarith)]
+      linarith only [mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1-2*z by linarith only [hzh])]
     have hg0 : 0 ≤ 1-θ+2*θ*z := by nlinarith [mul_pos hθ0 hz0]
     have hsg1 : (1-θ+2*θ*z)^2/4 ≤ 72/125*z := by
       have h1 : (1-θ+2*θ*z)^2 ≤ (7/20 + 13/10*z)^2 := pow_le_pow_left₀ hg0 hg1 2
-      nlinarith [mul_nonneg (show 0 ≤ z - 1/10 by linarith) (show 0 ≤ 1/2 - z by linarith)]
+      linarith only [h1, mul_nonneg (sub_nonneg.mpr hz) (sub_nonneg.mpr hzh), hz]
     have hP0 : 0 < 1-θ+θ*z := by nlinarith [mul_pos hθ0 hz0]
     have hkP : k*(1-θ+θ*z) ≤ 37/100*(1+k*θ*z+z) := by
       have hB1 : 0 ≤ 1 - θ + 63/100*θ*z := by nlinarith [mul_pos hθ0 hz0]
       have hB2 : 1 - θ + 63/100*θ*z ≤ 7/20 + 4095/10000*z := by
         nlinarith [mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1 - 63/100*z by linarith)]
-      nlinarith [mul_nonneg (sub_nonneg.2 hk1.le) hB1]
+      linarith only [hB2, hzh, mul_nonneg (sub_nonneg.2 hk1.le) hB1]
     have hy : y ≤ θ*(1-z) + 37/100*(72/125)*z := by
       have e1 : ((1-θ+2*θ*z)^2/4) * (k*(1-θ+θ*z)) ≤ (72/125*z) * (37/100*(1+k*θ*z+z)) :=
         mul_le_mul hsg1 hkP (mul_pos hk0 hP0).le (by linarith)
       have e2 : (y - θ*(1-z))*(1+k*θ*z+z) ≤ (37/100*(72/125)*z)*(1+k*θ*z+z) := by
-        nlinarith [m6, e1]
+        linarith only [m6, e1]
       have := le_of_mul_le_mul_right e2 (by linarith)
       linarith
     exact caseA hθ hθ1 hz0 hzh hn0 ht0 hnz htz hfar hy
@@ -433,7 +431,7 @@ theorem high_false {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ
     have hf0 : 0 ≤ 1 + (2*z-1)*θ*ζ := by
       nlinarith [mul_nonneg (show 0 ≤ 2*z-1 by linarith) (mul_pos hθ0 (show 0 < ζ by linarith)).le]
     have hfg : 1 + (2*z-1)*θ*ζ ≤ 2*z := by
-      nlinarith [mul_nonneg (show 0 ≤ 2*z-1 by linarith) (show 0 ≤ 1 - θ*ζ by linarith)]
+      linarith only [mul_nonneg (show 0 ≤ 2*z-1 by linarith only [hzh]) (sub_nonneg.mpr hζθ'.le)]
     have hsg : (1 + (2*z-1)*θ*ζ)^2 ≤ 4*(z^2) := by
       have := pow_le_pow_left₀ hf0 hfg 2
       linarith
@@ -445,7 +443,7 @@ theorem high_false {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ
     have hqz : q*(1+z/2) < 1 := by
       by_contra hc; push Not at hc
       rw [hq] at htz
-      nlinarith [mul_le_mul_of_nonneg_left hc hz0.le]
+      linarith only [htz, mul_le_mul_of_nonneg_left hc hz0.le]
     rw [hq] at hfar
     have hs : 1 + 27/20*z ≤ 1 + k*θ*z + z := by
       nlinarith [mul_le_mul hk6 hθ (by norm_num) hk0.le, hz0]

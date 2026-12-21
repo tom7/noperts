@@ -299,7 +299,7 @@ theorem needle_scalar {a b h c e k s t nu v w x_ N D L n d p : ℝ}
   -- (11): Dual upper bounds C1, C2
   have hC2_bd : N ≤ C2_of a b h c e k s * D := by
     set z := J + σ * x_
-    have hzw : z * (w - z) ≤ w ^ 2 / 4 := by nlinarith only [sq_nonneg (z - w / 2)]
+    have hzw : z * (w - z) ≤ w ^ 2 / 4 := by linarith only [sq_nonneg (z - w / 2)]
     have h1 : σ ^ 2 * N - σ * D ≤ w ^ 2 / 4 := le_trans hZR.le hzw
     have h2 : w ^ 2 ≤ τ * D := by
       have := (div_le_iff₀ hD_pos).mp hw2_D_le_τ; exact this
@@ -326,7 +326,7 @@ theorem needle_scalar {a b h c e k s t nu v w x_ N D L n d p : ℝ}
       have := mul_le_mul_of_nonneg_left hp_ub hβ_nn
       rw [hn_def, hd_def] at hn_le; linarith only [hn_le, this]
     have hsq : α * x_ * w - x_ ^ 2 ≤ α ^ 2 / 4 * w ^ 2 := by
-      nlinarith only [sq_nonneg (x_ - α * w / 2)]
+      linarith only [sq_nonneg (x_ - α * w / 2)]
     have h2 : (1 - β * M * f) * N ≤ (α + β * (M - f)) * D + (α ^ 2 / 4 + β) * w ^ 2 := by
       linarith only [h1, hsq]
     have hcoef_nn : 0 ≤ α ^ 2 / 4 + β := by positivity
@@ -1302,17 +1302,17 @@ private theorem needle_core_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert
     rw [show (e + (1 - t) / S_of c k s) * w = (S * e + (1 - t)) * w / S by
       dsimp only [S, S_of]; field_simp [hg_ne, hs_pos.ne']]
     rw [div_le_iff₀ hS_pos]; linarith
+  have eO : x 0 - x 1 = h • H_v + (-m) • B + (1 - δ + h * w - m * x_) • Y := by
+    have eO' : x 0 - x 1 = (-a) • X + b • Y + h • Z := by
+      dsimp only [X, Y, Z]; rw [N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
+    rw [eO', hX_BH, hZ_BH]
+    have h1' : (-a + h) * f = -m := by dsimp only [m, m_of, f, f_of, g]; field_simp [hg_ne]; ring
+    have h2' : -a * nu + b + h * v = 1 - δ + h * w - m * x_ := by
+      dsimp only [δ, δ_of, m, m_of, w, x_, g]; field_simp [hg_ne]; ring
+    calc (-a) • (f • B + nu • Y) + b • Y + h • (H_v + f • B + v • Y)
+        = h • H_v + ((-a + h) * f) • B + (-a * nu + b + h * v) • Y := by module
+      _ = h • H_v + (-m) • B + (1 - δ + h * w - m * x_) • Y := by rw [h1', h2']
   have hEP_sc : M * dn + (δ / h) * w ≤ pn := by
-    have eO : x 0 - x 1 = h • H_v + (-m) • B + (1 - δ + h * w - m * x_) • Y := by
-      have eO' : x 0 - x 1 = (-a) • X + b • Y + h • Z := by
-        dsimp only [X, Y, Z]; rw [N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
-      rw [eO', hX_BH, hZ_BH]
-      have h1' : (-a + h) * f = -m := by dsimp only [m, m_of, f, f_of, g]; field_simp [hg_ne]; ring
-      have h2' : -a * nu + b + h * v = 1 - δ + h * w - m * x_ := by
-        dsimp only [δ, δ_of, m, m_of, w, x_, g]; field_simp [hg_ne]; ring
-      calc (-a) • (f • B + nu • Y) + b • Y + h • (H_v + f • B + v • Y)
-          = h • H_v + ((-a + h) * f) • B + (-a * nu + b + h * v) • Y := by module
-        _ = h • H_v + (-m) • B + (1 - δ + h * w - m * x_) • Y := by rw [h1', h2']
     have heval : ⟪x 0 - x 5, P⟫ = (h * pn - m * dn - δ * w) * YY := by
       have hsub : x 0 - x 5 = (x 0 - x 1) - Y := by dsimp only [Y]; module
       rw [hsub, inner_sub_left, eO, hH_eq]
@@ -1356,16 +1356,6 @@ private theorem needle_core_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert
     linarith
   have hZV_sc : Ln ≤ (M - f) * Dn + M * f * Nn := by
     set z_v := ⟪x 0 - x 1, Y⟫ / YY
-    have eO : x 0 - x 1 = h • H_v + (-m) • B + (1 - δ + h * w - m * x_) • Y := by
-      have eO' : x 0 - x 1 = (-a) • X + b • Y + h • Z := by
-        dsimp only [X, Y, Z]; rw [N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
-      rw [eO', hX_BH, hZ_BH]
-      have h1' : (-a + h) * f = -m := by dsimp only [m, m_of, f, f_of, g]; field_simp [hg_ne]; ring
-      have h2' : -a * nu + b + h * v = 1 - δ + h * w - m * x_ := by
-        dsimp only [δ, δ_of, m, m_of, w, x_, g]; field_simp [hg_ne]; ring
-      calc (-a) • (f • B + nu • Y) + b • Y + h • (H_v + f • B + v • Y)
-          = h • H_v + ((-a + h) * f) • B + (-a * nu + b + h * v) • Y := by module
-        _ = h • H_v + (-m) • B + (1 - δ + h * w - m * x_) • Y := by rw [h1', h2']
     have hz_eq : z_v = 1 - δ + h * w - m * x_ := by
       dsimp only [z_v]; rw [eO, inner_add_left, inner_add_left,
         real_inner_smul_left, real_inner_smul_left, real_inner_smul_left,
@@ -1673,9 +1663,8 @@ private theorem needle_core_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert
   -- (17): outer extent bound E₀
   have hP0_pos : 0 < P0_of a b h c e k s t := by
     dsimp only [P0_of, rm_of]
-    have : 0 < (1 - t) / S_of c k s := div_pos (by linarith only [ht1]) hS_pos
-    have : 0 ≤ δ_of a b h c e k / h := div_nonneg hδ_nn hh.le
-    nlinarith only [hM_pos, he, ‹0 < (1 - t) / S_of c k s›, ‹0 ≤ δ_of a b h c e k / h›]
+    have hdiv := div_pos (sub_pos.mpr ht1) hS_pos
+    exact add_pos_of_pos_of_nonneg (mul_pos hM_pos (add_pos he hdiv)) (div_nonneg hδ_nn hh.le)
   have hE0_ge1 : 1 ≤ E0 := by
     dsimp only [E0, E0_of]
     have h1' : 0 ≤ max (-qm_of a b h c e k) 0 / P0_of a b h c e k s t :=

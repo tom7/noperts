@@ -1682,6 +1682,16 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
     have hpos : 0 < (1 - t) * w * YY := mul_pos (mul_pos (by linarith only [ht]) hw_pos) hYY_pos
     have : 0 < s * ⟪X, P⟫ := by linarith only [hCP_raw, hpos]
     exact div_pos (pos_of_mul_pos_right this H.hs.le) hYY_pos
+  have hYT_norm : w ≤ R * x_ := by
+    have hR_eq : R = (a - h) / (s - 1) / h := by dsimp only [R, r, ε]; ring
+    rwa [hR_eq]
+  have close (hR_lt : R < (29 : ℝ) / 10)
+      (hkR_lt_u1 : 1 ≤ k → k * R < u + 1) (hC_lt : C < (217 : ℝ) / 100) :=
+    a64_needle_close N hN LtN H.hh h1 H.hk H.he hs hck hYY_pos
+      rfl rfl rfl (by rw [hx_eq_alt])
+      rfl rfl rfl rfl rfl hNn_pos hDn_pos hpn_pos hN_le_D hN_le_w hD_lb hD_lb_ex
+      hw_pos hw_64 hv_64 hx_pos hx_le_w hUY_raw_sc hz_le1 hr_h hε_lt hR1 hR_lt
+      hkR_lt_u1 hC_lt hD_le_RN hRD_le_L hL_le_Rstar hE_lt1 hJ_pos hYT_norm hXP_pos
   -- Case split: k < 1 vs 1 ≤ k
   rcases hbranch with hk1 | ⟨hk1, hSZS_raw, hFar_raw, hAK_raw⟩
   · -- Branch 1: k < 1
@@ -1817,18 +1827,11 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
         by_contra hc; push Not at hc
         linarith only [hflt_raw hk1, mul_pos hc hYY_pos]
       have hsq : -(k * w - u * x_) * ((k - 1) * w - u * x_) ≤ w ^ 2 / 4 := by
-        nlinarith only [sq_nonneg (u * x_ - (2 * k - 1) * w / 2)]
+        linarith only [sq_nonneg (u * x_ - (2 * k - 1) * w / 2)]
       linarith only [hle, hsq]
     have hexc := a64_excursion_lt hk_gt hk1 hε_pos (by dsimp only [C, u, g]; ring)
       hR1 hR_lt rfl hkR_lt hε_lt hL_le_Rstar hw_64 hw_pos hD_lb hNn_pos rfl hfar_lt_sc
-    exact a64_needle_close N hN LtN H.hh h1 H.hk H.he hs hck hYY_pos
-      rfl rfl rfl (by rw [hx_eq_alt])
-      rfl rfl rfl rfl rfl hNn_pos hDn_pos hpn_pos hN_le_D hN_le_w hD_lb hD_lb_ex
-      hw_pos hw_64 hv_64 hx_pos hx_le_w hUY_raw_sc hz_le1 hr_h hε_lt hR1 hR_lt
-      hkR_lt_u1 hC_lt hD_le_RN hRD_le_L hL_le_Rstar hE_lt1 hJ_pos
-      (by have : (a - h) * (1 / (s - 1)) / h = (a - h) / (s - 1) / h := by ring
-          rwa [this])
-      hXP_pos
+    exact close hR_lt hkR_lt_u1 hC_lt
       1 ((18 : ℝ) / 100) (max_eq_left hk1.le).symm hexc (Or.inl ⟨rfl, rfl⟩)
   · -- Branch 2: 1 ≤ k
     have hkR_gt_u : u < k * R := by
@@ -1884,19 +1887,11 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
         by_contra hc; push Not at hc
         linarith only [hraw, mul_pos (sub_pos.2 hc) hYY_pos]
       have hsq : -u * x_ * (u * x_ - k * w) ≤ k ^ 2 * w ^ 2 / 4 := by
-        nlinarith only [sq_nonneg (u * x_ - k * w / 2)]
+        linarith only [sq_nonneg (u * x_ - k * w / 2)]
       linarith only [hle, hsq]
     have hexc := a64_excursion_ge hk1 hk_lt hε_pos hC_eq
       hw_64 hw_pos hD_lb hNn_pos rfl hfar_ge_sc
-    have hC_lt' : (c - k) * (1 / (s - 1)) < (217 : ℝ) / 100 := hC_lt
-    exact a64_needle_close N hN LtN H.hh h1 H.hk H.he hs hck hYY_pos
-      rfl rfl rfl (by rw [hx_eq_alt])
-      rfl rfl rfl rfl rfl hNn_pos hDn_pos hpn_pos hN_le_D hN_le_w hD_lb hD_lb_ex
-      hw_pos hw_64 hv_64 hx_pos hx_le_w hUY_raw_sc hz_le1 hr_h hε_lt hR1 hR_lt
-      (fun _ => hkR_lt_u1) hC_lt' hD_le_RN hRD_le_L hL_le_Rstar hE_lt1 hJ_pos
-      (by have : (a - h) * (1 / (s - 1)) / h = (a - h) / (s - 1) / h := by ring
-          rwa [this])
-      hXP_pos
+    exact close hR_lt (fun _ => hkR_lt_u1) hC_lt
       k ((5 : ℝ) / 1000) (max_eq_right hk1).symm hexc (Or.inr ⟨hk_lt.le, rfl⟩)
 
 /-- **`wallA64Lt_of`** (`HT498a`, `k < 1` half — needs NO `WallAKN`). -/

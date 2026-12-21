@@ -142,7 +142,7 @@ lemma sign_ids_lt1 {a h c k : ℝ}
     rw [hid3]; exact div_pos (mul_pos hW (add_pos (mul_pos hk hC) hgd)) hggd
   exact ⟨hg, hz, hB, hδ, hK, hC, hid1, hid2, hid3, hΔ_ge, hΔ_pos, hgMz, hCMB⟩
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 300000 in
 /-- **Lemma 1 (`ProjectRows`, `A188` §1)**:
     From `CoreRowsN`'s rows and the shape signs, there exist normalized coordinates
     `(x_, y_)` satisfying `(36)`, `y_ ≤ β`, `0 < y_`, `0 < x_ < y_`, and `(41)`:
@@ -256,13 +256,16 @@ theorem projectRows (N : NF29 x)
       exact nonneg_of_mul_nonneg_left this hYY
     dsimp only [w_] at hnn; linarith
   have hy_pos : 0 < y_ := by
-    have h1' : (a - h * s) * y_ ≥ a * j := by nlinarith
+    have h1' : (a - h * s) * y_ ≥ a * j := by
+      linarith only [mul_le_mul_of_nonneg_left h36b ha.le,
+        mul_le_mul_of_nonneg_left h36a (show 0 ≤ s by linarith only [hs])]
     have h2' : 0 < a * j := mul_pos ha hj_pos
     exact pos_of_mul_pos_right (by linarith : 0 < (a - h * s) * y_) (by linarith : 0 ≤ a - h * s)
   have hx_pos : 0 < x_ := by
     have : 0 < h * y_ := mul_pos hh hy_pos
     exact pos_of_mul_pos_right (by linarith : 0 < a * x_) ha.le
-  have hx_lt_y : x_ < y_ := by nlinarith
+  have hx_lt_y : x_ < y_ := by
+    linarith only [h36b, hj_pos, mul_pos (sub_pos.mpr hs) hx_pos]
   have hy_le_β : y_ ≤ β := by
     dsimp only [y_, v, β]
     have : ⟪Z, Y⟫ / YY ≤ b / a := by rw [div_le_div_iff₀ hYY ha]; linarith
@@ -695,7 +698,6 @@ lemma coeff_signs {a b h c e k : ℝ}
 
 /-! ## Lemmas 2 & 3: `moveNegative` and `movePositive` (`A188` §3) -/
 
-set_option maxHeartbeats 600000 in
 /-- **Lemma 2 (`MoveNegative`, `A188` §3)**:
     Any feasible `(x_, y_)` on the negative branch (`x_ ≤ f`) moves to `y* = min(β, a * f / h)`. -/
 theorem moveNegative {a b h c e k s t x_ y_ : ℝ}
@@ -739,7 +741,7 @@ theorem moveNegative {a b h c e k s t x_ y_ : ℝ}
     intro y hy1 hyu'
     rw [pD_u_neg_eq hyu', pD_u_neg_eq (by linarith [hyu, hneg])]
     have hinv : f / y ≤ f / y_ := div_le_div_of_nonneg_left hf.le hy_pos hy1
-    nlinarith [mul_nonneg hmD.le hf.le]
+    linarith only [mul_le_mul_of_nonneg_left hinv (mul_nonneg hmD.le hf.le)]
   have hmono_E : k < 1 → ∀ y, y_ ≤ y → y * u ≤ f → pE_u a b h c e k u y ≤ pE_u a b h c e k u y_ := by
     intro hk1 y hy1 hyu'
     obtain ⟨hl, hmE, -⟩ := hposE hk1
@@ -747,7 +749,8 @@ theorem moveNegative {a b h c e k s t x_ y_ : ℝ}
     have hinvN : Ntrue_of a b h c e k / y ≤ Ntrue_of a b h c e k / y_ :=
       div_le_div_of_nonneg_left hNtrue.le hy_pos hy1
     have hinvf : f / y ≤ f / y_ := div_le_div_of_nonneg_left hf.le hy_pos hy1
-    nlinarith [mul_nonneg hmE.le hf.le]
+    linarith only [mul_le_mul_of_nonneg_left hinvN hl.le,
+      mul_le_mul_of_nonneg_left hinvf (mul_nonneg hmE.le hf.le)]
   have hu1_mono : ∀ y, y_ ≤ y → (1 - j / y_) / s ≤ (1 - j / y) / s := by
     intro y hy1
     have : j / y ≤ j / y_ := div_le_div_of_nonneg_left hj.le hy_pos hy1
@@ -793,7 +796,10 @@ theorem moveNegative {a b h c e k s t x_ y_ : ℝ}
           change f / y1 = u
           rw [show y1 = f / u from rfl, div_div_eq_mul_div, mul_div_cancel_left₀ _ hf.ne']
         rw [hf1, hf2]
-        nlinarith [mul_pos hc hρ, mul_nonneg (mul_nonneg hmD.le hf.le) hc.le, mul_nonneg hn2D.le hI_nn]
+        have hcoef := add_pos_of_pos_of_nonneg
+          (add_pos_of_pos_of_nonneg (mul_pos hc hρ) (mul_nonneg (mul_nonneg hmD.le hf.le) hc.le))
+          (mul_nonneg hn2D.le hI_nn)
+        linarith only [mul_le_mul_of_nonneg_left hu'_le_u hcoef.le]
       exact le_trans hDdiff hD1
     · intro hk1
       obtain ⟨hl, hmE, hn2E⟩ := hposE hk1
@@ -811,12 +817,16 @@ theorem moveNegative {a b h c e k s t x_ y_ : ℝ}
           dsimp only [y1]; rw [div_div_eq_mul_div]; ring
         rw [hf1, hf2, hN1, hN2]
         have hNf_gt : a < Ntrue_of a b h c e k / f := by
-          rw [lt_div_iff₀ hf]; unfold Ntrue_of; nlinarith
-        nlinarith [mul_nonneg hl.le (sub_pos.2 hNf_gt).le,
-                   mul_nonneg (mul_nonneg hmE.le hf.le) hc.le, mul_nonneg hn2E.le hI_nn]
+          rw [lt_div_iff₀ hf]
+          unfold Ntrue_of
+          linarith only [hb, mul_nonneg (sub_nonneg.mpr h1) hf.le]
+        have hcoef := add_nonneg
+          (add_nonneg (mul_nonneg hl.le (sub_nonneg.mpr hNf_gt.le))
+            (mul_nonneg (mul_nonneg hmE.le hf.le) hc.le))
+          (mul_nonneg hn2E.le hI_nn)
+        linarith only [mul_le_mul_of_nonneg_left hu'_le_u (add_nonneg hNtrue.le hcoef)]
       exact le_trans hEdiff hE1
 
-set_option maxHeartbeats 600000 in
 /-- **Lemma 3 (`MovePositive`, `A188` §3, `k < 1`)**:
     First prove `(45)` `u < k / c` from `p_D ≤ 0`, then increase `y` to `y* = β` by monotonicity. -/
 theorem movePositive {a b h c e k s t x_ y_ : ℝ}
@@ -909,7 +919,10 @@ theorem movePositive {a b h c e k s t x_ y_ : ℝ}
         have heq : (c * k * z * Ntrue_of a b h c e k / Dstar) * (r / c) =
             r * k * z * Ntrue_of a b h c e k / Dstar := by field_simp [hc.ne', hDstar_pos.ne']
         linarith
-      nlinarith [mul_nonneg (mul_nonneg hmD.le (mul_pos hy_pos hu_pos).le) (sub_nonneg.2 hk_le_cu)]
+      have hρ' := mul_le_mul_of_nonneg_right hk_le_cu hρ.le
+      have hquad := mul_le_mul_of_nonneg_left hk_le_cu
+        (mul_nonneg hmD.le (mul_pos hy_pos hu_pos).le)
+      linarith only [h3', hρ', hquad]
     have hK_rho : K * rho_of a b h c e k = k * Ntrue_of a b h c e k - δ * f := by
       have hge : e = g * f := by
         dsimp only [f]; unfold f_of; rw [show 1 + c - k = g by dsimp only [g, r]; ring]
@@ -944,15 +957,16 @@ theorem movePositive {a b h c e k s t x_ y_ : ℝ}
   have hkcu : 0 < k - c * u := by
     have : c * u < k := by rwa [lt_div_iff₀ hc, mul_comm] at hu_lt_kc
     linarith
-  have hβ_ge : f ≤ β * u := by nlinarith
+  have hβ_ge : f ≤ β * u := hfy_le.trans (mul_le_mul_of_nonneg_right hy_le hu_pos.le)
   have hPD_β : pD_u a b h c e k u β ≤ pD_u a b h c e k u y_ := by
     rw [pD_u_pos_eq hβ_pos hβ_ge, pD_u_pos_eq hy_pos hfy_le]
-    nlinarith [mul_pos hmD (mul_pos hu_pos hkcu)]
+    linarith only [mul_le_mul_of_nonneg_left hy_le (mul_pos hmD (mul_pos hu_pos hkcu)).le]
   have hPE_β : pE_u a b h c e k u β ≤ pE_u a b h c e k u y_ := by
     rw [pE_u_pos_eq hβ_pos hβ_ge, pE_u_pos_eq hy_pos hfy_le]
     have hinvN : Ntrue_of a b h c e k / β ≤ Ntrue_of a b h c e k / y_ :=
       div_le_div_of_nonneg_left hNtrue.le hy_pos hy_le
-    nlinarith [mul_pos hmE (mul_pos hu_pos hkcu)]
+    linarith only [mul_le_mul_of_nonneg_left hy_le (mul_pos hmE (mul_pos hu_pos hkcu)).le,
+      mul_le_mul_of_nonneg_left hinvN hl.le]
   have hu1_β : u ≤ (1 - j / β) / s := by
     have : j / β ≤ j / y_ := div_le_div_of_nonneg_left hj.le hy_pos hy_le
     exact le_trans hu1 (div_le_div_of_nonneg_right (by linarith) (by linarith))
@@ -1183,7 +1197,6 @@ def WallECN (N : NF29 x) : Prop :=
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
     ¬ EndpointCondition (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
-set_option maxHeartbeats 800000 in
 /-- **`wallEC_of`**: proves `WallECN` from `Q61`/`Q58` antecedents + `CoreRows.coreRows_of` + `BranchK1`. -/
 theorem wallEC_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
