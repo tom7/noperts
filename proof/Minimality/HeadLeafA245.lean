@@ -178,7 +178,7 @@ theorem l245_instance :
        Y 3 2 * Y 5 2 * l260W (Y 3 1) (Y 3 2) *
         l260D (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 1) (Y 4 0 + Y 4 2 - 1) (dA2 Y) (dA6 Y)) := by
   refine ⟨l245Y, _, _, l245_facts, ⟨?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-  all_goals (simp [l245Y, l260W, l260B2, l260K4, l260g, l260d0, l260R, l260Lam, l260Lam2, l260D,
+  all_goals (simp [l245Y, l260W, l260B2, l260K4, l260d0, l260R, l260Lam, l260D,
     dA2, dA6, dH0, dH4, dH5, Matrix.det_fin_three])
   all_goals norm_num
 

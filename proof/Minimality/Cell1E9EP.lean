@@ -40,51 +40,51 @@ section vals
 variable (p q r a b c d e f o3 Z : ℝ)
 
 theorem v026 : cr p q r a b c d e f 1 (o3 - Z) Z 0 2 6 = 1 + o3 := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v024 : cr p q r a b c d e f 1 (o3 - Z) Z 0 2 4 = c * (1 + o3) - Z * (a + b + c - 1) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v025 : cr p q r a b c d e f 1 (o3 - Z) Z 0 2 5 = f * (1 + o3) - Z * (d + e + f - 1) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v023 : cr p q r a b c d e f 1 (o3 - Z) Z 0 2 3 = r * (1 + o3) - Z * (p + q + r - 1) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v021 : cr p q r a b c d e f 1 (o3 - Z) Z 0 2 1 = Z := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]
 theorem v260 : cr p q r a b c d e f 1 (o3 - Z) Z 2 6 0 = 1 + o3 := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v261 : cr p q r a b c d e f 1 (o3 - Z) Z 2 6 1 = 1 := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]
 theorem v264 : cr p q r a b c d e f 1 (o3 - Z) Z 2 6 4 = a * o3 - (b + c - 1) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v265 : cr p q r a b c d e f 1 (o3 - Z) Z 2 6 5 = d * o3 - (e + f - 1) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v263 : cr p q r a b c d e f 1 (o3 - Z) Z 2 6 3 = p * o3 - (q + r - 1) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v640 : cr p q r a b c d e f 1 (o3 - Z) Z 6 4 0 = (o3 - Z) * (a + c - 1) - b * (1 + Z) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v642 : cr p q r a b c d e f 1 (o3 - Z) Z 6 4 2 = a * o3 - (b + c - 1) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v641 : cr p q r a b c d e f 1 (o3 - Z) Z 6 4 1 = a * (o3 - Z) - b := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v645 : cr p q r a b c d e f 1 (o3 - Z) Z 6 4 5 =
     b * (f - 1) - (c - 1) * e + (o3 - Z) * ((c - 1) * d - a * (f - 1)) + Z * (a * e - b * d) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v643 : cr p q r a b c d e f 1 (o3 - Z) Z 6 4 3 =
     b * (r - 1) - (c - 1) * q + (o3 - Z) * ((c - 1) * p - a * (r - 1)) + Z * (a * q - b * p) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v402 : cr p q r a b c d e f 1 (o3 - Z) Z 4 0 2 = c * (1 + o3) - Z * (a + b + c - 1) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v406 : cr p q r a b c d e f 1 (o3 - Z) Z 4 0 6 = (o3 - Z) * (a + c - 1) - b * (1 + Z) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v401 : cr p q r a b c d e f 1 (o3 - Z) Z 4 0 1 = c * o3 - Z * (b + c) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v405 : cr p q r a b c d e f 1 (o3 - Z) Z 4 0 5 =
     (c * e - b * f) + (o3 - Z) * (-c * (d - a) - (1 - a) * (f - c)) +
       Z * ((1 - a) * (e - b) + b * (d - a)) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v403 : cr p q r a b c d e f 1 (o3 - Z) Z 4 0 3 =
     (c * q - b * r) + (o3 - Z) * (-c * (p - a) - (1 - a) * (r - c)) +
       Z * ((1 - a) * (q - b) + b * (p - a)) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 end vals
 
 
@@ -159,9 +159,9 @@ theorem strict_c0 (p q r a b c d e f o3 Z s t : ℝ) (ho3 : 0 < o3) (hs : 0 < s)
 
 
 theorem v021d (p q r a b c d e f w1 w2 : ℝ) : cr p q r a b c d e f 0 w1 w2 0 2 1 = w2 := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]
 theorem v263d (p q r a b c d e f w1 w2 : ℝ) : cr p q r a b c d e f 0 w1 w2 2 6 3 = p * (w1 + w2) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem cr_Z (p q r a b c d e f o3 Z : ℝ) (A B m : Fin 7) :
     cr p q r a b c d e f 1 (o3 - Z) Z A B m =
       cr p q r a b c d e f 1 o3 0 A B m + Z * cr p q r a b c d e f 0 (-1) 1 A B m := by
@@ -242,15 +242,15 @@ noncomputable def crow (x : Fin 7 → ℝ³) (A B m : Fin 7) : ℝ :=
 theorem crow_V2 (x : Fin 7 → ℝ³) : crow x 6 4 0 =
     (omega3 x * (oblX0 x 4 + oblX6 x 4 - 1) - oblX2 x 4) * Dd x
       - (oblX0 x 4 + oblX2 x 4 + oblX6 x 4 - 1) * F1a x := by
-  simp [crow, cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [crow, cr, crimF, cd3, xi0, xi1, xi2]; ring
 
 theorem crow_T4 (x : Fin 7 → ℝ³) : crow x 0 2 4 =
     oblX6 x 4 * (1 + omega3 x) * Dd x - (oblX0 x 4 + oblX2 x 4 + oblX6 x 4 - 1) * F1a x := by
-  simp [crow, cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [crow, cr, crimF, cd3, xi0, xi1, xi2]; ring
 
 theorem crow_T5 (x : Fin 7 → ℝ³) : crow x 0 2 5 =
     oblX6 x 5 * (1 + omega3 x) * Dd x - (oblX0 x 5 + oblX2 x 5 + oblX6 x 5 - 1) * F1a x := by
-  simp [crow, cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [crow, cr, crimF, cd3, xi0, xi1, xi2]; ring
 
 theorem row_pos {x : Fin 7 → ℝ³} (hD : 0 < Dd x) (A B m : Fin 7) (hr : 0 < crow x A B m) :
     0 < cr (oblX0 x 3) (oblX2 x 3) (oblX6 x 3) (oblX0 x 4) (oblX2 x 4) (oblX6 x 4)

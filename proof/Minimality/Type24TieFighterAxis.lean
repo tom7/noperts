@@ -65,7 +65,7 @@ theorem fr_orth {x : Fin 7 → ℝ³} (h01 : ⟪x 0 - x 1, x 2 - x 1⟫ = 0) (h0
     (h12 : ⟪x 2 - x 1, x 6 - x 1⟫ = 0) : ∀ i j, i ≠ j → ⟪fr x i, fr x j⟫ = 0 := by
   intro i j hij
   fin_cases i <;> fin_cases j <;> try exact absurd rfl hij
-  all_goals simp only [fr, Matrix.cons_val_one, Matrix.cons_val]
+  all_goals simp only [fr]
   all_goals first | exact h01 | exact h02 | exact h12 | (rw [real_inner_comm]; first | exact h01 | exact h02 | exact h12)
 
 theorem fr_norm_pos {x : Fin 7 → ℝ³} (hx : Function.Injective x) (c : Fin 3) : 0 < ⟪fr x c, fr x c⟫ := by

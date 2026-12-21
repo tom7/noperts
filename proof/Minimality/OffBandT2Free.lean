@@ -140,7 +140,7 @@ theorem p4iii_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs
   have key : s * (-(Matrix.of ![Y 2 - Y 1, Y 5 - Y 1, Y 3 - Y 4]).det) =
       (s-1) * (-((Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 1 - Y 2]).det * (-1)) * (-1)) + (s+t-1) * Y 5 2 := by
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6, e30, e31, e32]
+      Matrix.cons_val, Pi.sub_apply, hY1, hY2, e30, e31, e32]
     ring
   have hs0 : 0 < s := by linarith
   have h1 : 0 < s * (-(Matrix.of ![Y 2 - Y 1, Y 5 - Y 1, Y 3 - Y 4]).det) := by
@@ -157,7 +157,7 @@ theorem p4iv_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1
   have key : -(Matrix.of ![Y 2 - Y 1, Y 3 - Y 1, Y 3 - Y 4]).det =
       Y 4 0 * (Y 3 2 - Y 4 2) + Y 4 2 * (Y 4 0 - Y 3 0) := by
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6]
+      Matrix.cons_val, Pi.sub_apply, hY1, hY2]
     ring
   rw [key]
   have h1 : 0 < Y 3 2 - Y 4 2 := by
@@ -171,7 +171,7 @@ theorem p4v_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 
   have key : -(Matrix.of ![Y 5 - Y 1, Y 6 - Y 1, Y 3 - Y 4]).det =
       Y 5 0 * (Y 3 1 - Y 4 1) + Y 5 1 * (Y 4 0 - Y 3 0) := by
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6]
+      Matrix.cons_val, Pi.sub_apply, hY1, hY6]
     ring
   rw [key]
   have h1 : 0 < Y 3 1 - Y 4 1 := by
@@ -359,7 +359,7 @@ theorem l8_Y' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hA4 :
   have hF : 0 < Y 3 2 * Y 5 0 - Y 3 0 * Y 5 2 := by
     have f1 := H.f1
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at f1
+      Matrix.cons_val, Pi.sub_apply, hY1, hY2] at f1
     linarith
   obtain ⟨M, hM1, hM2⟩ := exists_M598 (A := Y 4 0 + Y 4 2 - 1) (F := Y 3 2 * Y 5 0 - Y 3 0 * Y 5 2)
     (b := Y 4 1) (g := Y 3 0 * (Y 5 1 - 1) - (Y 3 1 - 1) * Y 5 0) hA4' hF H.p41
@@ -564,7 +564,7 @@ theorem l5_of_T2_le (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ La
     have f1 := H.f1
     have hY0 := H.hY0; have hY1 := H.hY1; have hY2 := H.hY2; have hY6 := H.hY6
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at f1
+      Matrix.cons_val, Pi.sub_apply, hY1, hY2] at f1
     linarith
   have hvec : (Y 4 0 + Y 4 2 - 1) • rayS5 Y = (Y 5 0 * Y 3 2 - Y 5 2 * Y 3 0) •
       ![Y 4 0 + Y 4 2 - 1, Y 4 1, 0] := by

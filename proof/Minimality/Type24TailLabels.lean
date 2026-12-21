@@ -232,7 +232,7 @@ private theorem det3_AB_x0x2_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) 
     have h1 : x 1 - x 0 = -(x 0 - x 1) := by abel
     rw [h4, h5, h1, det3_neg_right]
     simp only [det3_add_left, det3_add_mid, det3_smul_left, det3_smul_mid, det3_self_left,
-      det3_self_right, det3_self_mid_right, mul_zero, zero_mul, neg_zero, add_zero, zero_add]
+      det3_self_right, det3_self_mid_right, mul_zero, add_zero, zero_add]
     have h23 : det3 (x 2 - x 1) (x 6 - x 1) (x 0 - x 1) = det24 x := by
       rw [det24, vol3_eq_det3, det3_cyc, det3_cyc]
     have h32 : det3 (x 6 - x 1) (x 2 - x 1) (x 0 - x 1) = -det24 x := by
@@ -289,7 +289,7 @@ private theorem det3_235_x0x2_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       -s * det3 (x 4 - x 0) (x 5 - x 0) (x 0 - x 2) := by
     rw [h52, h32]
     simp only [det3_add_left, det3_add_mid, det3_smul_mid, det3_self_mid_right,
-      det3_self_left, det3_self_right, mul_zero, add_zero, zero_add]
+      det3_self_left, det3_self_right, mul_zero, add_zero]
     rw [det3_swap12 (x 5 - x 0) (x 4 - x 0) (x 0 - x 2)]
     ring
   rw [hdet]
@@ -454,7 +454,7 @@ theorem edgeLeaf_L1_of_tail {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC :
       have hdet : det3 (x 4 - x 0) (x 5 - x 2) (x 3 - x 2) =
           (1 - t) * det3 (x 4 - x 0) (x 5 - x 0) (x 0 - x 2) := by
         rw [h52, h32]
-        simp only [det3_add_mid, det3_add_right, det3_smul_right', det3_self_left,
+        simp only [det3_add_mid, det3_add_right, det3_smul_right',
           det3_self_right, det3_self_mid_right, mul_zero, add_zero, zero_add]
         rw [det3_swap23 (x 4 - x 0) (x 0 - x 2) (x 5 - x 0)]
         ring
@@ -529,7 +529,7 @@ theorem edgeLeaf_L1_of_tail {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC :
         have h7_64 : 0 < ⟪F.N 7, x 6 - x 4⟫ := by
           rw [F.inner_sub, F.zero 7 6 (by decide), zero_sub, neg_pos]; exact F.neg 7 4 (by decide)
         have h8_52 : 0 < ⟪F.N 8, x 5 - x 2⟫ := by rw [F.inner_sub]; linarith
-        simp only [hdet0, h7_32, h8_64, mul_zero, zero_mul, sub_zero, zero_sub] at hlin
+        simp only [hdet0, h7_32, h8_64, mul_zero, zero_mul, sub_zero] at hlin
         have hden : ⟪F.N 7, x 5 - x 2⟫ * ⟪F.N 8, x 3 - x 2⟫ < 0 := mul_neg_of_neg_of_pos h7_52 h8_32
         have hnum : 0 < ⟪F.N 7, x 6 - x 4⟫ * ⟪F.N 8, x 5 - x 2⟫ := mul_pos h7_64 h8_52
         have hmul_pos : (-(det24 x * det3 (x 6 - x 4) (x 5 - x 2) (x 0 - x 2))) *

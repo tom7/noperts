@@ -77,9 +77,9 @@ theorem qa_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     intro y; unfold qU; rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]; ring
   refine ⟨?_, ?_, ?_, ?_, hC', hBC⟩
   · rw [key, hRA, hAC]; ring
-  · rw [key, hB', hBC]; field_simp <;> ring
-  · rw [key, hCB, hC']; field_simp <;> ring
-  · rw [key, ← hb, ← hg]; field_simp <;> ring
+  · rw [key, hB', hBC]; field_simp; ring
+  · rw [key, hCB, hC']; field_simp; ring
+  · rw [key, ← hb, ← hg]; field_simp; ring
 
 theorem qa_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))

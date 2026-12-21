@@ -22,13 +22,13 @@ theorem cutRow_pi24 (x : Fin 7 → ℝ³) (z : ℝ) : cutRow (x ∘ pi24) z = cu
 
 theorem rows9pa_pi24 (h : Rows9a x) : Rows9pa (x ∘ pi24) := by
   obtain ⟨r1, r2, r3, r4⟩ := h
-  simp only [Rows9pa, oblX0_comp_pi24, oblX2_comp_pi24, oblX6_comp_pi24, pi24_4, pi24_5,
+  simp only [Rows9pa, oblX0_comp_pi24, oblX2_comp_pi24, oblX6_comp_pi24, pi24_4,
     G00_pi24, G11_pi24, h01_pi24, h02_pi24, h12_pi24, omega3_comp_pi24]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
 theorem rows9a_pi24 (h : Rows9pa x) : Rows9a (x ∘ pi24) := by
   obtain ⟨r1, r2, r3, r4⟩ := h
-  simp only [Rows9a, oblX0_comp_pi24, oblX2_comp_pi24, oblX6_comp_pi24, pi24_4, pi24_5,
+  simp only [Rows9a, oblX0_comp_pi24, oblX2_comp_pi24, oblX6_comp_pi24, pi24_5,
     G00_pi24, G22_pi24, h01_pi24, h02_pi24, h12_pi24, omega3_comp_pi24]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 

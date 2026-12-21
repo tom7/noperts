@@ -206,7 +206,7 @@ theorem isRupert_seamGe_E1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       intro t ht htf; simp only [Finset.mem_insert, Finset.mem_singleton] at ht
       rcases ht with rfl | rfl | rfl
       exacts [h5, h7, h8]) ?_
-  · simp only [uE, inner_add_right, inner_sub_right]
+  · simp only [uE, inner_sub_right]
     linarith [inner_eq_of_mem F (f := 3) (a := 0) (b := 3) (by decide) (by decide),
       inner_eq_of_mem F (f := 3) (a := 4) (b := 5) (by decide) (by decide)]
   · simp only [inner_sub_left] at f16 f23 f64

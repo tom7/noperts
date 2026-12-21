@@ -361,7 +361,7 @@ theorem concrete_cellCert_example
   · intro b; fin_cases b <;> norm_num [d]
   · intro j; fin_cases j <;> simpa [rho] using ‹_›
   · simp only [Psi, B, rho, alpha, c, d, Fin.sum_univ_two, Fin.prod_univ_two,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
 
 /-! ### 4. Satisfiability examples -/

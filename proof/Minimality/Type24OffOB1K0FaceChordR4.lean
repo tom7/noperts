@@ -67,8 +67,8 @@ theorem k0r4l_depth {x : Fin 7 → ℝ³} (cA cB cC : Fin 7 → ℝ)
       = ⟪x 4, (x 6 - x 4) + m • (x 0 - x 4)⟫ + ⟪x q - x 4, (x 6 - x 4) + m • (x 0 - x 4)⟫ := by
     rw [← inner_add_left]; congr 1; abel
   rw [e1, hv q]
-  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, h03, h06,
-    h36, h30, h60, h63]
+  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, h06,
+    h36, h30, h60]
   ring
 
 theorem k0r4l_hoff (N e0 e3 e6 : ℝ³) (h03 : ⟪e0, e3⟫ = 0) (h06 : ⟪e0, e6⟫ = 0) (h36 : ⟪e3, e6⟫ = 0)
@@ -82,7 +82,7 @@ theorem k0r4l_hoff (N e0 e3 e6 : ℝ³) (h03 : ⟪e0, e3⟫ = 0) (h06 : ⟪e0, e
   have h30 : ⟪e3, e0⟫ = 0 := by rw [real_inner_comm]; exact h03
   have h60 : ⟪e6, e0⟫ = 0 := by rw [real_inner_comm]; exact h06
   have h63 : ⟪e6, e3⟫ = 0 := by rw [real_inner_comm]; exact h36
-  simp only [inner_add_right, inner_sub_right, real_inner_smul_right, h03, h06, h36, h30, h60,
+  simp only [inner_sub_right, h03, h06, h60,
     h63] at h
   have : ⟪N, e3⟫ * (⟪e0, e0⟫ * ⟪e6, e6⟫) = 0 := by linear_combination -h
   rcases mul_eq_zero.mp this with h1 | h1

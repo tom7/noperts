@@ -490,8 +490,7 @@ theorem parseval3 {W E N : ℝ³} (hW : 0 < ⟪W, W⟫) (hE : 0 < ⟪E, E⟫) (h
     have hN1 : ⟪N, E⟫ = 0 := by rw [real_inner_comm]; exact hEN
     intro i j
     fin_cases i <;> fin_cases j <;>
-      simp [hv, inner_smul_left, inner_smul_right, hWE, hWN, hEN, hE0, hN0, hN1,
-        real_inner_self_eq_norm_sq] <;> (left; rw [norm_smul]; simp [hW'.ne', hE'.ne', hN'.ne'])
+      simp [hv, inner_smul_left, inner_smul_right, hWE, hWN, hEN, hE0, hN0, hN1] <;> (left; rw [norm_smul]; simp [hW'.ne', hE'.ne', hN'.ne'])
   obtain ⟨b, hb⟩ := Orthonormal.exists_orthonormalBasis_extension_of_card_eq
     (ι := Fin 3) (v := v) (s := Set.univ) (by simp)
     (hon.comp _ Subtype.val_injective)

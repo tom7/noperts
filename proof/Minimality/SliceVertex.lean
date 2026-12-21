@@ -92,7 +92,7 @@ lemma slice_support_step {n : ℕ} (V : Fin n → Matrix (Fin 3) (Fin 3) ℝ)
           simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, ← smul_smul,
             ← Finset.smul_sum] }
     have hfin_lt : Module.finrank ℝ (Fin 3 → ℝ) < Module.finrank ℝ (S → ℝ) := by
-      simp only [Module.finrank_fin_fun, Module.finrank_fintype_fun_eq_card, Fintype.card_coe]
+      simp only [Module.finrank_fintype_fun_eq_card, Fintype.card_coe]
       exact hS
     have hker : LinearMap.ker φ ≠ ⊥ := by
       intro hbot
@@ -371,8 +371,8 @@ theorem slice_vertex_unbounded_counterexample :
       have hk0 := hcomp 0; have hk1 := hcomp 1; have hk2 := hcomp 2
       dsimp only [V, c] at hk0 hk1 hk2
       simp only [Fin.sum_univ_four,
-        Matrix.mulVec, dotProduct_fin3, Pi.smul_apply, smul_eq_mul,
-        Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+        Matrix.mulVec, dotProduct_fin3,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
         Fin.isValue] at hk0 hk1 hk2
       norm_num at hk0 hk1 hk2
       have heq0 : nu 0 = nu 3 := by linarith
@@ -393,7 +393,7 @@ theorem slice_vertex_unbounded_counterexample :
     norm_num
   · have h0 : (∑ i, (1 : ℝ) • V i) *ᵥ c = 0 := by
       ext k; fin_cases k <;>
-        simp [V, c, Fin.sum_univ_four, Matrix.mulVec, dotProduct_fin3,
+        simp [V, c, Fin.sum_univ_four, Matrix.mulVec,
           Matrix.vecHead, Matrix.vecTail]
     dsimp only [Psi]
     rw [ite_eq_left h0]
@@ -488,21 +488,21 @@ theorem a197_del64_c2 {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
       lu4 a₃ b₃ c₃ a₄ b₄ c₄ := by
     rw [hlu4]
     simp only [Farkas3D.det3_eq, vn64, vn40, ve64, ve40, vc, vx0, vx4, vx6,
-      cross3_apply_0, cross3_apply_1, cross3_apply_2,
+      cross3_apply_1, cross3_apply_2,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     ring
   have hd2 : a₃ * Farkas3D.det3 (ve52 a₅ b₅ c₅) (vc a₃ b₃ c₃) (ve40 a₄ b₄ c₄) =
       lu1 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ := by
     rw [hlu1]
     simp only [Farkas3D.det3_eq, vn40, vn52, ve40, ve52, vc, vx0, vx2, vx4, vx5,
-      cross3_apply_0, cross3_apply_1, cross3_apply_2,
+      cross3_apply_1, cross3_apply_2,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     ring
   have hd3 : a₃ * Farkas3D.det3 (ve52 a₅ b₅ c₅) (ve64 a₄ b₄ c₄) (vc a₃ b₃ c₃) =
       -(lbeta a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅) := by
     rw [hlbeta]
     simp only [Farkas3D.det3_eq, vn64, vn52, ve64, ve52, vc, vx2, vx4, vx5, vx6,
-      cross3_apply_0, cross3_apply_1, cross3_apply_2,
+      cross3_apply_1, cross3_apply_2,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     ring
   rw [hu1_exp, hu2_exp, hu3_exp]

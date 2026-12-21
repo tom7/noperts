@@ -106,7 +106,7 @@ theorem d3x_113b (c : WCtx x F s t)
     rw [this]; module)
   have hx3 := x3_rep96J (x := x)
   have hdl := dlt_zero_c c
-  have hch := hcDD_g c
+  have hch := hcDD_g F
   have gB := gI F 1 (-(sdOf x).p) (-(sdOf x).h) (l96J x + xs0 - 1)
     (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (l96J x + xs0 - 1) * (sdOf x).p))
     (((sdOf x).p + (sdOf x).m + (sdOf x).h) * xs0 - (l96J x + xs0 - 1) * (sdOf x).h)

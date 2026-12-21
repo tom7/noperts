@@ -172,13 +172,13 @@ theorem hdir_core (e0 e1 e2 N : ℝ³) (hD : vol3 e0 e1 e2 ≠ 0) (h0 : ⟪N, e0
   have key : det3 N (e2 - e0) (U • e0 + (0 : ℝ) • e1 + V • e2) * vol3 e0 e1 e2 =
       ⟪N, e1⟫ * ⟪U • e0 + (0 : ℝ) • e1 + V • e2, U • e0 + (0 : ℝ) • e1 + V • e2⟫ := by
     rw [det3_eq_vol3, cb]
-    simp only [inner_sub_left, inner_add_left, inner_add_right, inner_sub_right,
+    simp only [inner_sub_left, inner_add_left, inner_add_right,
       real_inner_smul_left, real_inner_smul_right, h0, h2, real_inner_comm e0 e1,
       real_inner_comm e0 e2, real_inner_comm e1 e2]
     rw [hU, hV]
-    simp only [inner_sub_left, inner_add_left, inner_add_right, inner_sub_right,
-      real_inner_smul_left, real_inner_smul_right, real_inner_comm e0 e1,
-      real_inner_comm e0 e2, real_inner_comm e1 e2]
+    simp only [inner_sub_right,
+
+      real_inner_comm e0 e2]
     ring
   rw [key]
   exact mul_neg_of_neg_of_pos hT hpos

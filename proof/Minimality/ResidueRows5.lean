@@ -72,7 +72,7 @@ theorem strictCA_extra_of_two {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fac
         (Matrix.of ![Y 6 - Y 4, Y 2 - Y 4, Y 6 - Y 3]).det *
           ((Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 1 - Y 2]).det * (-1)) := by
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY1, H.hY2, H.hY6]
+        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY1, H.hY2, H.hY6]
       simp; ring
     have hpos : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 5 - Y 2]).det *
         (-(Matrix.of ![Y 2 - Y 3, Y 1 - Y 3, Y 4 - Y 6]).det) := by

@@ -188,8 +188,7 @@ theorem frow_su4 {z : ZMod 4 → ℝ} (hinj : Function.Injective z)
     rcases lt_or_gt_of_ne d01 with h01 | h01 <;> rcases lt_or_gt_of_ne d02 with h02 | h02 <;>
     rcases lt_or_gt_of_ne d03 with h03 | h03 <;> rcases lt_or_gt_of_ne d12 with h12 | h12 <;>
     rcases lt_or_gt_of_ne d13 with h13 | h13 <;> rcases lt_or_gt_of_ne d23 with h23 | h23 <;>
-    simp [h01, h02, h03, h12, h13, h23, not_lt_of_gt, not_lt_of_ge, h01.le, h02.le, h03.le, h12.le,
-      h13.le, h23.le] <;> first | omega |
+    simp [h01, h03, h12, h23, not_lt_of_gt] <;> first | omega |
       (exfalso; rcases hn with h | h | h | h <;> linarith) |
       (exfalso; rcases hp with h | h | h | h <;> linarith)
 

@@ -55,19 +55,19 @@ theorem eta236_basis (hdet : det24 x ≠ 0) :
     eta236 x (x 2 - x 1) = 1 ∧
     eta236 x (x 6 - x 1) = 1 := by
   have hvol : ∀ a b c : ℝ³, ⟪cross a b, c⟫ = vol3 a b c := fun a b c => by
-    simp [vol3, det3, cross, PiLp.inner_apply, Fin.sum_univ_three]
+    simp [vol3, cross, PiLp.inner_apply, Fin.sum_univ_three]
     ring
   have hcyc1 : vol3 (x 2 - x 1) (x 6 - x 1) (x 0 - x 1) = det24 x := by
-    simp only [det24, vol3, det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
+    simp only [det24, vol3]; ring
   have hcyc2 : vol3 (x 6 - x 1) (x 0 - x 1) (x 2 - x 1) = det24 x := by
-    simp only [det24, vol3, det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
+    simp only [det24, vol3]; ring
   have hzero : ∀ a b : ℝ³, vol3 a b a = 0 ∧ vol3 a b b = 0 := fun a b => by
-    constructor <;> (simp only [vol3, det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring)
+    constructor <;> (simp only [vol3]; ring)
   have hzero1 : ∀ a b : ℝ³, vol3 b a a = 0 := fun a b => by
-    simp only [vol3, det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
+    simp only [vol3]; ring
   refine ⟨?_, ?_, ?_⟩
   · simp only [eta236, eta236Vec, real_inner_smul_left, inner_add_left, hvol,
-      hcyc1, (hzero _ _).1, (hzero _ _).2, mul_zero, add_zero]
+      hcyc1, (hzero _ _).1, (hzero _ _).2, add_zero]
     field_simp [hdet]
   · simp only [eta236, eta236Vec, real_inner_smul_left, inner_add_left, hvol,
       hcyc2, (hzero _ _).1, (hzero _ _).2, mul_zero, zero_add, add_zero]
@@ -90,12 +90,12 @@ theorem oblX_basis (hdet : det24 x ≠ 0) :
   have hz : ∀ a b : ℝ³, vol3 a b a = 0 ∧ vol3 a b b = 0 ∧ vol3 a a b = 0 ∧
       vol3 0 a b = 0 ∧ vol3 a 0 b = 0 ∧ vol3 a b 0 = 0 := fun a b => by
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    · simp only [vol3, det3, cross, PiLp.inner_apply, Fin.sum_univ_three,
-        PiLp.zero_apply, RCLike.inner_apply, conj_trivial]; ring
+    · simp only [vol3,
+        PiLp.zero_apply]; ring
   have hd : vol3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) = det24 x := rfl
   simp only [oblX0, oblX2, oblX6, sub_self,
     (hz _ _).1, (hz _ _).2.1, (hz _ _).2.2.1, (hz _ _).2.2.2.1, (hz _ _).2.2.2.2.1,
-    (hz _ _).2.2.2.2.2, zero_div, hd, div_self hdet, and_self, true_and, and_true]
+    (hz _ _).2.2.2.2.2, zero_div, hd, div_self hdet, and_self]
 
 theorem h236_vals (T : Type24 x) :
     h236 x 1 = 1 ∧ h236 x 0 = 1 + omega3 x ∧ h236 x 2 = 0 ∧ h236 x 6 = 0 ∧ h236 x 3 = 0 := by
@@ -264,7 +264,7 @@ private lemma vol3_stretch (u a b c : ℝ³) (hu : ⟪u, u⟫ = 1) (t : ℝ) :
   have hu' : u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 = 1 := by
     simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial] at hu
     linarith
-  simp only [vol3, det3, cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply,
+  simp only [vol3, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply,
     conj_trivial, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
   linear_combination (t - 1) *
     (a 0 * b 1 * c 2 - a 0 * b 2 * c 1 - a 1 * b 0 * c 2 +
@@ -423,7 +423,7 @@ example :
       eta236 x (x 3 - x 2) = 0 ∧ eta236 x (x 3 - x 6) = 0 := by
   have T : Type24 ex236_x := type24OfFac ex236_F
   have hdet : det24 ex236_x = 1 := by
-    simp [det24, vol3, det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]
+    simp [det24, vol3, ex236_x]
   have ha3 : oblX0 ex236_x 3 = 1 := by
     rw [oblX0, vol3, hdet]; norm_num [det3, cross, ex236_x, PiLp.inner_apply, Fin.sum_univ_three]
   have hb3 : oblX2 ex236_x 3 = 9/10 := by

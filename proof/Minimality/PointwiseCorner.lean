@@ -250,7 +250,7 @@ theorem a189_w_two_term {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G)
   rcases hk with rfl | rfl | rfl <;>
     simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
       cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3,
-      Matrix.mulVec, Fin.sum_univ_three] <;>
+      Matrix.mulVec] <;>
     rw [hG10, hG20, hG21]
   · linear_combination
       (G 0 1 * x₁ 0 + G 1 1 * x₁ 1 + G 1 2 * x₁ 2) * h2 -
@@ -301,7 +301,7 @@ theorem a189_det3_c_e64_e52 :
     Farkas3D.det3 (vc a₃ b₃ c₃) (ve64 a₄ b₄ c₄) (ve52 a₅ b₅ c₅) * a₃ =
       beta264 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ := by
   simp only [beta264, det2_12, vn64, vn52, ve64, ve52, vc, vx2, vx4, vx5, vx6,
-    Farkas3D.det3_eq, cross3_apply_0, cross3_apply_1, cross3_apply_2,
+    Farkas3D.det3_eq, cross3_apply_1, cross3_apply_2,
     Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
@@ -388,8 +388,7 @@ theorem a189_B52_eq_adjugate {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
   simp only [B52, depthZ, vn52, ve52, vc, vx2, vx5, vx6,
     Matrix.adjugate_fin_three, Matrix.mulVec, dotProduct_fin3,
     cross3_apply_0, cross3_apply_1, cross3_apply_2,
-    Pi.sub_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-    Fin.sum_univ_three]
+    Pi.sub_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   rw [hG10, hG20, hG21]
   ring
 
@@ -440,9 +439,9 @@ theorem a189_D_L_star_factor {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
     alpha264 a₃ b₃ c₃ a₄ b₄ c₄ •
       (((vx6 - vx2) ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) • vc a₃ b₃ c₃ -
        (depthZ G (vc a₃ b₃ c₃) vx6 - depthZ G (vc a₃ b₃ c₃) vx2) • ve52 a₅ b₅ c₅) from rfl]
-  simp only [dotProduct_add, add_dotProduct, dotProduct_sub, sub_dotProduct,
+  simp only [add_dotProduct, dotProduct_sub, sub_dotProduct,
     dotProduct_smul, smul_dotProduct, smul_eq_mul,
-    hn52_c, hn64_c, hn52_e52, hn64_e52, he_c, he_e52, mul_zero, sub_zero, zero_sub]
+    hn52_c, hn64_c, hn52_e52, hn64_e52, he_c, he_e52, mul_zero]
   have hdet := a189_det3_c_e64_e52 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅
   rw [← hdet]
   simp only [B52, sub_dotProduct]
@@ -466,8 +465,7 @@ theorem a189_B64_eq_adjugate {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
   simp only [B64, depthZ, vn64, ve64, vc, vx2, vx4, vx6,
     Matrix.adjugate_fin_three, Matrix.mulVec, dotProduct_fin3,
     cross3_apply_0, cross3_apply_1, cross3_apply_2,
-    Pi.sub_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-    Fin.sum_univ_three]
+    Pi.sub_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   rw [hG10, hG20, hG21]
   ring
 
@@ -507,9 +505,9 @@ theorem a189_psi_Ta_factor {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
     gamma264 a₃ b₃ c₃ a₅ b₅ c₅ •
       (((vx2 - vx6) ⬝ᵥ (G *ᵥ ve64 a₄ b₄ c₄)) • vc a₃ b₃ c₃ -
        (depthZ G (vc a₃ b₃ c₃) vx2 - depthZ G (vc a₃ b₃ c₃) vx6) • ve64 a₄ b₄ c₄) from rfl]
-  simp only [dotProduct_add, add_dotProduct, dotProduct_sub, sub_dotProduct,
+  simp only [add_dotProduct, dotProduct_sub, sub_dotProduct,
     dotProduct_smul, smul_dotProduct, smul_eq_mul,
-    hn52_c, hn64_c, hn64_e64, hn52_e64, he_c, he_e64, hv26_neg, mul_zero, sub_zero, zero_sub]
+    hn52_c, hn64_c, hn64_e64, hn52_e64, he_c, he_e64, hv26_neg, mul_zero]
   have hdet := a189_det3_c_e64_e52 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅
   rw [← hdet]
   simp only [B64, sub_dotProduct]

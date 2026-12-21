@@ -310,7 +310,7 @@ theorem isRupert_head_axle05 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
           exact Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hE))
       have hx_eq : (x' i).ofLp - (x' 1).ofLp = -((x i).ofLp - (x 1).ofLp) := by
         ext k; simp [x']; ring
-      simp only [hE', hinv, WithLp.ofLp_sub, hx_eq, Matrix.neg_mulVec, Matrix.mulVec_neg, neg_neg]
+      simp only [hE', hinv, hx_eq, Matrix.neg_mulVec, Matrix.mulVec_neg, neg_neg]
     have hx3' : x' 3 - x' 0 = s • (x' 4 - x' 0) + t • (x' 5 - x' 0) := by
       dsimp [x']
       have h3 : -x 3 - -x 0 = -(x 3 - x 0) := by abel

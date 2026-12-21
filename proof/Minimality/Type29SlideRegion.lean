@@ -232,9 +232,9 @@ theorem rowsQ (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t A J :
     (f3 : ffp a b h c e k s t (-A) (-J) 1 3 < 0) (f4 : ffp a b h c e k s t (-A) (-J) 1 4 < 0)
     (f7 : 0 < ffp a b h c e k s t (-A) (-J) 1 7) (f8 : 0 < ffp a b h c e k s t (-A) (-J) 1 8) :
     ⟪x 5 - x 1, Vf N A J⟫ ≤ 0 := by
-  have h3 : 0 < vBG3 a b h c e k s t := by unfold vBG3; exact mul_pos hh (by linarith)
+  have h3 : 0 < vBG3 h c k := by unfold vBG3; exact mul_pos hh (by linarith)
   obtain ⟨t1, t6⟩ := BG_tilt N L h3
-  have := rows1435 N hN (v1 := -A) (v2 := -J) (v3 := 1) (wBG N a b h c e k s t) one_pos
+  have := rows1435 N hN (v1 := -A) (v2 := -J) (v3 := 1) (wBG N c e k) one_pos
     (Dn_of_p L (Or.inl f0)) (Dn_edge (by rw [ff_eq L]; exact e1) t1) (Dn_of_p L (Or.inl f2))
     (Dn_of_p L (Or.inl f3)) (Dn_of_p L (Or.inl f4)) (Dn_edge (by rw [ff_eq L]; exact e6) t6)
     (Up_of_p L (Or.inl f7)) (Up_of_p L (Or.inl f8))

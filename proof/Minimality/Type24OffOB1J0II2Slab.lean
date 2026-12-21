@@ -135,7 +135,7 @@ theorem jc_ds_core (z : ZMod 4 → ℝ³) (o a b c : ℝ³) (al be ga q r : ℝ)
     nlinarith [mul_pos hb hr])
   have i1 := jc_ev_inner (z 1) (z 2) a b (by
     rw [hz1, hz2]
-    simp only [inner_add_left, real_inner_smul_left, hcb]
+    simp only [inner_add_left, real_inner_smul_left]
     nlinarith [mul_pos hb hr])
   filter_upwards [q0, q1, q3, i3, i0, i1] with ε hq0 hq1 hq3 hi3 hi0 hi1
   have h31 : (3 : ZMod 4) + 1 = 0 := by decide

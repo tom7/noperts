@@ -373,7 +373,7 @@ theorem seam_route' (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
 
 theorem frameE_xe : frameE xe 1 0 2 6 = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [frameE, xe, Matrix.one_apply]
+  fin_cases i <;> fin_cases j <;> simp [frameE, xe]
 
 theorem hx3_xe : xe 3 - xe 0 = (26 / 25 : ℝ) • (xe 4 - xe 0) + (56 / 25 : ℝ) • (xe 5 - xe 0) := by
   ext i; fin_cases i <;> norm_num [xe]

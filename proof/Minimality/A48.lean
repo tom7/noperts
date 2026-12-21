@@ -125,7 +125,7 @@ theorem rowP_00 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
   subst hdep hE hT
   refine rowOK_first zNp z3 zz 1 (-1) (Or.inl ?_) ?_
   · simp only [inner_neg_left, inner_add_left, AZ, NZ]; linarith
-  · simp only [inner_neg_left, inner_add_left, inner_sub_left, AP, NP, A3, N3', y3, G3, yP, GP]
+  · simp only [inner_add_left, inner_sub_left, AP, NP, A3, N3', y3, G3, yP, GP]
     nlinarith [mul_pos (neg_pos.2 hAq) hP]
 
 theorem rowP_12 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
@@ -147,7 +147,7 @@ theorem rowP_33 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
   refine rowOK_first zNp z3 zz 1 (-1) (Or.inr ⟨?_, Or.inl ?_⟩) ?_
   · simp only [inner_sub_left, yZ, AZ]; ring
   · simp only [inner_sub_left, real_inner_smul_right, AP, yP]; nlinarith
-  · simp only [inner_neg_left, inner_sub_left, AP, GP, A3, G3, y3, yP]
+  · simp only [inner_neg_left, inner_sub_left, GP, G3, y3, yP]
     nlinarith [mul_pos ha hd, mul_pos hb (sub_pos.2 hG), mul_pos ha hP]
 
 theorem rowP_34 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
@@ -158,7 +158,7 @@ theorem rowP_34 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
   refine rowOK_first zNp z3 zz 1 (-1) (Or.inr ⟨?_, Or.inl ?_⟩) ?_
   · simp only [inner_neg_left, AZ]; ring
   · simp only [inner_neg_left, real_inner_smul_right, AP]; nlinarith
-  · simp only [inner_neg_left, inner_sub_left, AP, GP, A3, G3, y3, yP]
+  · simp only [inner_neg_left, inner_sub_left, GP, G3, y3, yP]
     nlinarith [mul_pos ha hd, mul_pos hb (sub_pos.2 hG), mul_pos ha hP]
 
 theorem rowP_44 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
@@ -190,7 +190,7 @@ theorem rowN_00 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < b - d)
   subst hdep hE hT
   refine rowOK_first zNp z3 zz (-1) (-1) (Or.inl ?_) ?_
   · simp only [inner_neg_left, NZ]; linarith
-  · simp only [inner_neg_left, inner_add_left, inner_sub_left, AP, NP, A3, N3', y3, G3, yP, GP]
+  · simp only [inner_add_left, inner_sub_left, AP, NP, A3, N3', y3, G3, yP, GP]
     nlinarith [mul_pos (neg_pos.2 hAq) hP]
 
 theorem rowN_01 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < b - d)
@@ -234,7 +234,7 @@ theorem rowN_33 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
   refine rowOK_first zNp z3 zz (-1) 1 (Or.inr ⟨?_, Or.inl ?_⟩) ?_
   · simp only [yZ]; ring
   · simp only [real_inner_smul_right, yP]; nlinarith
-  · simp only [inner_neg_left, inner_sub_left, AP, GP, A3, G3, y3, yP]
+  · simp only [inner_neg_left, inner_sub_left, GP, G3, y3, yP]
     nlinarith [mul_pos ha hd, mul_pos hb (neg_pos.2 (show G1 < 0 by linarith))]
 
 theorem rowN_40 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < b - d)

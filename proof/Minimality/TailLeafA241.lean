@@ -155,7 +155,7 @@ lemma rho3_coords (H : Facts Y s t) :
   have h6 := dF6_eq H
   have hb := dBk2_eq H
   refine ⟨?_, ?_, ?_⟩ <;>
-  simp [Minimality.TailRowsEG.rho3, Minimality.TailRowsEG.A4, r3x, r3y, r3z, h1, h0, h6, hb,
+  simp [Minimality.TailRowsEG.rho3, Minimality.TailRowsEG.A4, r3x, r3y, r3z, h1, h0, h6,
     show Minimality.TailRowsEG.dBk Y 2 = -(Y 4 0 + Y 4 1 + Y 4 2 - 1) by linarith]
 
 end Ylayer
@@ -216,10 +216,10 @@ theorem tail_ob1_rupert_A241 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fact
   refine core268 (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2)
     _ _ _ _ _ _ m1 m2 m3 m4 hN22 hN01 hN02 ?_ ?_ ?_ ?_
     (gram_diag_pos E hE 0) (gram_diag_pos E hE 1) (gram_diag_pos E hE 2) o01 o02 o12
-  · convert ra using 2 <;> simp [rowk, sgm, rhm, row, H.hY2] <;> ring
-  · convert rb using 2 <;> simp [rowk, sgm, rhm, row, H.hY0, H.hY2] <;> ring
-  · convert rc using 2 <;> simp [rowk, sgm, rhm, row, H.hY0, H.hY6, q0, q1, q2] <;> ring
-  · convert rd using 2 <;> simp [rowk, sgm, rhm, row, Minimality.TailRowsB.rhoT3, d1, d0] <;> ring
+  · convert ra using 2; simp [rowk, sgm, rhm, row, H.hY2] <;> ring
+  · convert rb using 2; simp [rowk, sgm, rhm, row, H.hY0, H.hY2] <;> ring
+  · convert rc using 2; simp [rowk, sgm, rhm, row, H.hY0, H.hY6, q0, q1, q2] <;> ring
+  · convert rd using 2; simp [rowk, sgm, rhm, row, Minimality.TailRowsB.rhoT3, d1, d0] <;> ring
 
 
 /-! ## Satisfiability: the exact shape `s205B205_001401` (closers.shapes) -/
@@ -290,12 +290,12 @@ variable (p q r a b c d e f : ℝ)
 
 lemma id_mu1 : f * (q - b) ^ 2 * mu1 p q r a b c d e f =
     (q + r - 1) * (r - c) * mu2 p q r a b c d e f + (q - b) * r3y p q r a b c d e f * mu3 p q r a b c d e f := by
-  simp only [mu1, mu2, mu3, r3x, r3y, r3z, F0r, F1r, F6r]; ring
+  simp only [mu1, mu2, mu3, r3x, r3y, F0r, F1r, F6r]; ring
 
 lemma id_mu4 : f * (q - b) ^ 2 * (F0r p q r a b c d e f - F1r p q r a b c d e f) * mu4 p q r a b c d e f =
     (q + r - 1) * ((r - c) * (e - 1) + f * (q - b)) * mu2 p q r a b c d e f
       + (e - 1) * (q - b) * r3y p q r a b c d e f * mu3 p q r a b c d e f := by
-  simp only [mu1, mu2, mu3, mu4, r3x, r3y, r3z, F0r, F1r, F6r]; ring
+  simp only [mu2, mu3, mu4, r3x, r3y, F0r, F1r, F6r]; ring
 
 lemma id_r3 : r3x p q r a b c d e f * (F0r p q r a b c d e f - F1r p q r a b c d e f)
     - r3y p q r a b c d e f * (F1r p q r a b c d e f - F6r p q r a b c d e f)
@@ -413,7 +413,7 @@ theorem tail_ob1_rupert_A241' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fac
       = (1 - t) * Minimality.HeadRowsC0234.dA2 Y := by
     simp only [Minimality.TailRowsEG.dF, Minimality.HeadRowsC0234.dA2, Matrix.det_fin_three,
       Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply,
-      H.hY0, H.hY1, H.hY2, H.hY6]
+      H.hY0, H.hY2]
     rw [e30, e31, e32]; ring
   have d1 := dF1_eq H
   have d0 := dF0_eq H

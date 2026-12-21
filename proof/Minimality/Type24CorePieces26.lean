@@ -327,8 +327,8 @@ private lemma hl_n3_twin_a236E : A236E (hl_n3_x ∘ Sym.pi24) (Sym.sym24 hl_n3_F
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_n3_F) _ (Sum.inr 0) <;>
       (dsimp only [Sum.elim, Matrix.cons_val_zero]
        rw [inner_a236Q]
-       simp [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_n3_F, hl_n3_N, hl_n3_x,
-         det24, vol3, Split.det3, PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+       simp [Sym.pi24, hl_n3_x,
+         det24, vol3, Split.det3]; try norm_num)
 
 private lemma hl_n3_faceV3Crown : FaceV3Crown hl_n3_x hl_n3_F := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩

@@ -478,7 +478,7 @@ theorem lac_zero (F : S0xFac 9 s0x_S24 x) {N : ℝ³} (h : vmC x * ⟪N, x 0 - x
 theorem lac_g0 (F : S0xFac 9 s0x_S24 x) : F.f 0 (x 4) = oblX6 x 4 * F.f 0 (x 6) := by
   have e := fac_eval F 0 4
   rw [F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)] at e
-  simp only [sub_self, mul_zero, add_zero, zero_add, sub_zero, zero_sub] at e
+  simp only [sub_self, mul_zero, add_zero, zero_add, sub_zero] at e
   linarith
 
 theorem lac_c4pos (F : S0xFac 9 s0x_S24 x) : 0 < oblX6 x 4 := by
@@ -774,14 +774,14 @@ theorem lac_b21 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   have b4pos : 0 < oblX2 x 4 := by
     have q := fac_eval F 1 4
     rw [F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide)] at q
-    simp only [sub_self, mul_zero, add_zero, zero_add, sub_zero, zero_sub] at q
+    simp only [sub_self, mul_zero, add_zero, zero_add, sub_zero] at q
     have g4 : F.f 1 (x 4) < 0 := F.neg 1 4 (by decide)
     have g2 : F.f 1 (x 2) < 0 := F.neg 1 2 (by decide)
     by_contra hn
     nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (neg_nonneg.2 g2.le)]
   have c4 := lac_c4pos F
   have f1 : F.f 4 (x 1) < 0 := F.neg 4 1 (by decide)
-  simp only [sub_self, mul_zero, add_zero, zero_add, sub_zero, zero_sub] at q4
+  simp only [zero_sub] at q4
   have hlt : F.f 4 (x 2) < F.f 4 (x 1) := by
     by_contra hn
     nlinarith [mul_nonneg b4pos.le (sub_nonneg.2 (not_lt.1 hn)), mul_pos (neg_pos.2 f1) (by linarith : 0 < oblX0 x 4 + oblX6 x 4 - 1)]

@@ -600,9 +600,9 @@ theorem lex_cell_c16432 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2) (hV0 : 0 
     · exact lp0_103 (neg_pos.2 s4)
     · exact lp0_103 (neg_pos.2 s6)
   · exact robUniLex_of_cnf _ [[(3, 4)], [(4, 0)], [(0, 1)]]
-      ⟨Or.inl (by simp only [c16432, Nat.cast_ofNat, Nat.cast_zero, Nat.cast_one, Matrix.cons_val]; linarith),
-       Or.inl (by simp only [c16432, Nat.cast_ofNat, Nat.cast_zero, Nat.cast_one, Matrix.cons_val]; linarith),
-       Or.inl (by simp only [c16432, Nat.cast_ofNat, Nat.cast_zero, Nat.cast_one, Matrix.cons_val]; linarith)⟩ (by decide)
+      ⟨Or.inl (by simp only [c16432, Nat.cast_ofNat, Matrix.cons_val]; linarith),
+       Or.inl (by simp only [c16432, Nat.cast_ofNat, Nat.cast_zero, Matrix.cons_val]; linarith),
+       Or.inl (by simp only [c16432, Nat.cast_zero, Nat.cast_one, Matrix.cons_val]; linarith)⟩ (by decide)
 
 set_option maxHeartbeats 1000000 in
 /-- facet 6 at `-A + x0 C`: `x0 c6 < a6` when `e <= q`, `e < 1` -/
@@ -1027,9 +1027,9 @@ theorem lex126 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2) (hV0 : 0 < Vq103 F
     · exact lp0_103 (neg_pos.2 s7)
     · exact lp0_103 (neg_pos.2 s8)
   · exact robUniLex_of_cnf _ [[(3, 4)], [(4, 0)], [(0, 1)]]
-      ⟨Or.inl (by simp only [c25061, Nat.cast_ofNat, Nat.cast_zero, Nat.cast_one, Matrix.cons_val]; linarith),
-       Or.inl (by simp only [c25061, Nat.cast_ofNat, Nat.cast_zero, Nat.cast_one, Matrix.cons_val]; linarith),
-       Or.inl (by simp only [c25061, Nat.cast_ofNat, Nat.cast_zero, Nat.cast_one, Matrix.cons_val]; linarith)⟩ (by decide)
+      ⟨Or.inl (by simp only [c25061, Nat.cast_ofNat, Matrix.cons_val]; linarith),
+       Or.inl (by simp only [c25061, Nat.cast_ofNat, Nat.cast_zero, Matrix.cons_val]; linarith),
+       Or.inl (by simp only [c25061, Nat.cast_zero, Nat.cast_one, Matrix.cons_val]; linarith)⟩ (by decide)
 
 set_option maxHeartbeats 8000000 in
 /-- `e = q = 1` is closed (Astra A126: `i < k`, then the five-cycle `2-5-0-6-1` of the view `(VA - C, -x5)`). -/

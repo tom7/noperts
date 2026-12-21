@@ -971,7 +971,7 @@ theorem line_neg96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf 
   have hX := xV_pos96 c hQ
   have hl1' : 0 < 1 - l96 x := sub_pos.2 hl1
   have v0 : ⟪F.N k, Tp x (l96 x, 0)⟫ < 0 := by
-    rw [tp_inner]; simp only [mul_zero, add_zero]
+    rw [tp_inner]
     rw [F.inner_sub k 0 1, F.inner_sub k 2 1]
     have n1 := F.neg k 1 (by rcases hk with rfl | rfl | rfl <;> decide)
     rcases hk with rfl | rfl | rfl

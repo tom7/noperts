@@ -129,7 +129,7 @@ lemma gram_diag_pos (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) (i : Fin 3
   have e1 : E 1 i = 0 := by nlinarith [sq_nonneg (E 0 i), sq_nonneg (E 1 i), sq_nonneg (E 2 i)]
   have e2 : E 2 i = 0 := by nlinarith [sq_nonneg (E 0 i), sq_nonneg (E 1 i), sq_nonneg (E 2 i)]
   rw [Matrix.det_fin_three] at hE
-  fin_cases i <;> simp [e0, e1, e2] at hE ⊢ <;> simp_all
+  fin_cases i <;> simp [] at hE ⊢ <;> simp_all
 
 lemma rowa_eq (H : Facts Y s t) (G : Matrix (Fin 3) (Fin 3) ℝ) (hs : ∀ i j, G i j = G j i) :
     (G *ᵥ (Y 0 - Y 2)) ⬝ᵥ ![Y 3 0, Y 3 1 + Y 3 2 - 1, 0] =

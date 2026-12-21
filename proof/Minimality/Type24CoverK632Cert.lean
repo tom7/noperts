@@ -333,7 +333,7 @@ theorem goal_triv (e : Fin 3 → Fin 4) (dd : Fin 3 → ℕ) (hd : dd 0 = 2) : G
   · intro j l _; fin_cases j <;> fin_cases l <;> simp
   · have h0 : ∀ o a b, Mm 0 o 2 a b = 0 := by
       intro o a b; simp [Mm, symOuter, uR, lvG]
-    refine closedOK_of_sq _ (fun a => ?_) (fun a b _ => Or.inl ?_) <;> simp [Fin.sum_univ_succ, h0, Fin.forall_fin_succ]
+    refine closedOK_of_sq _ (fun a => ?_) (fun a b _ => Or.inl ?_) <;> simp [Fin.sum_univ_succ, h0]
 
 /-- **hcert** of `ob1_frame_cover_lex` for the data of this shape -/
 theorem hcert (e : Fin 3 → Fin 4) (dd : Fin 3 → ℕ) (hdd : ∀ j, dd j ≤ 3) : Goal e dd := by

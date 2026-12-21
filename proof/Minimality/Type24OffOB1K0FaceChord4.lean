@@ -54,8 +54,8 @@ theorem k0fc4_depth_eq {x : Fin 7 → ℝ³} (lam : ℝ) (k0fc_cA k0fc_cB k0fc_c
       + ⟪x q - x 4, (x 0 - x 4) + (lam * ⟪x 0 - x 4, x 0 - x 4⟫ / ⟪x 3 - x 4, x 3 - x 4⟫) • (x 3 - x 4)⟫ := by
     rw [← inner_add_left]; congr 1; abel
   rw [e1, hv q]
-  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, h03, h06,
-    h36, h30, h60, h63]
+  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, h03,
+    h30, h60, h63]
   field_simp
   ring
 

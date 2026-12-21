@@ -462,7 +462,7 @@ theorem l260_instance_A :
         l260g (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 0 + Y 4 2 - 1) (Y 4 1)) *
         l260R (Y 3 0) (Y 3 1) (Y 3 2) (Y 5 0) (Y 5 1)) := by
   refine ⟨l260YA, _, _, l260_facts_YA, ⟨?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
-  all_goals (simp [l260YA, l260W, l260B2, l260K4, l260g, l260d0, l260R, l260Lam, l260Lam2, l260D,
+  all_goals (simp [l260YA, l260W, l260B2, l260K4, l260g, l260d0, l260R, l260Lam, l260D,
     dA2, dA6, dH0, dH4, dH5, Matrix.det_fin_three])
   all_goals norm_num
 
@@ -496,7 +496,7 @@ theorem l260_instance_A0 :
         Y 3 0 * Y 5 2 * (l260K4 (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 0 + Y 4 2 - 1) (Y 4 1) -
         (1 - Y 3 1) * l260B2 (Y 4 0 + Y 4 2 - 1) (Y 4 1))) := by
   refine ⟨l260YA0, _, _, l260_facts_YA0, ⟨?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_⟩
-  all_goals (simp [l260YA0, l260W, l260B2, l260K4, l260g, l260d0, l260R, l260Lam, l260Lam2, l260D,
+  all_goals (simp [l260YA0, l260B2, l260K4, l260g, l260R,
     dA2, dA6, dH0, dH4, dH5, Matrix.det_fin_three])
   all_goals norm_num
 

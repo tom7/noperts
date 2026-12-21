@@ -171,13 +171,13 @@ theorem seam_route''' (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
   · simp only [x']; linear_combination (norm := module) -hx3
   · unfold b3; rw [hY]; exact hb
   · unfold gdet; rw [hY]; exact hg
-  · simp only [x', i1, i2] at h5 ⊢; exact h5
-  · simp only [x', i1, i2] at h60 ⊢; exact h60
-  · simp only [x', i1, i2] at ha5 ⊢; exact ha5
-  · simp only [x', i1, i2] at ha56 ⊢; exact ha56
-  · simp only [x', i1, i2] at h30 ⊢; exact h30
-  · simp only [x', i1, i2] at h43 ⊢; exact h43
-  · simp only [x', i1, i2] at h40' ⊢; exact h40'
+  · simp only [x', i1] at h5 ⊢; exact h5
+  · simp only [x', i1] at h60 ⊢; exact h60
+  · simp only [x', i2] at ha5 ⊢; exact ha5
+  · simp only [x', i2] at ha56 ⊢; exact ha56
+  · simp only [x', i1] at h30 ⊢; exact h30
+  · simp only [x', i1] at h43 ⊢; exact h43
+  · simp only [x', i1] at h40' ⊢; exact h40'
   · rw [hY]; exact hd
   · exact hs1
   · rw [show x' = fun i => -x i from rfl, Delta_neg]; linarith
@@ -185,14 +185,14 @@ theorem seam_route''' (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
   · intro h; exact hQ (q45_neg F s t h)
   · intro h
     have h' : ⟪x 5, x 4 - x 3⟫ < ⟪x 4, x 4 - x 3⟫ := by
-      simp only [x', i1, i2] at h; exact h
+      simp only [x', i1] at h; exact h
     have L := LA h'
     refine ⟨fun α β hq => ?_, fun α β hq => ?_⟩
     · rw [e53]; exact L.p1 α β (hq_of α β hq)
     · rw [e53]; exact L.p1mu α β (hq_of α β hq)
   · intro h
     have h' : ⟪x 4, x 4 - x 3⟫ ≤ ⟪x 5, x 4 - x 3⟫ := by
-      simp only [x', i1, i2] at h; exact h
+      simp only [x', i1] at h; exact h
     have L := LB h'
     refine ⟨?_, fun α β hq => ?_, fun α β hq => ?_, fun α β hq => ?_, fun α β hq => ?_⟩
     · have := L.fF53
@@ -203,7 +203,7 @@ theorem seam_route''' (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
     · rw [e53]; exact L.p4 α β (hq_of α β hq)
   · rintro ⟨a, b⟩
     apply hC
-    simp only [x', i1, i2] at a b
+    simp only [x', i1] at a b
     exact ⟨a, b⟩
 
 end Minimality.SeamRoute4

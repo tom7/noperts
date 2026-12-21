@@ -515,8 +515,7 @@ theorem splitAny24_of_lex3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   obtain ⟨ε, ⟨hfac_ε, hrows_ε⟩, _⟩ := ((hev_fac.and hev_rows).and self_mem_nhdsWithin).exists
   have hdet_eq : ∀ u v w : ℝ³, Minimality.Split.det3 u v w = Minimality.det3 u v w := by
     intro u v w
-    simp [Minimality.Split.det3, Minimality.det3_expand, Minimality.Split.inner3,
-      PiLp.inner_apply, Fin.sum_univ_three]
+    simp [Minimality.Split.det3, Minimality.det3_expand]
   refine ⟨k, inferInstance, c, pat, b + ε • d1 + ε ^ 2 • d2, 0, a, cc, σ, hk, hc, hcyc, ?_,
     hca, hca1, fun i j hia hj hjc => by
       simpa only [hdet_eq] using hrows_ε i j hia hj hjc⟩

@@ -237,8 +237,8 @@ theorem cf_split (A B sD sM sL tD tM tL Z V : Fin 3 → ℝ) (lD lM lL s t P X m
   have e3 : sL = fun i => s * A i + (t - 1) * B i := funext hL
   have e4 : Z = fun i => P * A i + X * B i := funext hZ
   subst e1 e2 e3 e4
-  fin_cases j <;> simp only [cfG, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ,
-      Matrix.cons_val, Matrix.head_cons, Fin.succ_zero_eq_one, Fin.succ_one_eq_two,
+  fin_cases j <;> simp only [cfG, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val,
       Fin.reduceFinMk, Fin.zero_eta, Fin.mk_one, Fin.isValue]
   · linear_combination A 0 * hA 0 + B 0 * hB 0
   · linear_combination A 1 * hA 1 + B 1 * hB 1
@@ -284,8 +284,8 @@ theorem id627 (a b c d E f w : ℝ) (j : Fin 6) :
       · simpa [V632] using sB1 a b c d E f w
       · simpa [V632] using sB2 a b c d E f w)
     j
-  fin_cases j <;> simp only [cfG, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ,
-      Matrix.cons_val, Matrix.head_cons, Fin.succ_zero_eq_one, Fin.succ_one_eq_two,
+  fin_cases j <;> simp only [cfG, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val,
       Fin.reduceFinMk, Fin.zero_eta, Fin.mk_one, Fin.isValue, V632, Zv, WW, f1, bep] at h ⊢ <;>
     linear_combination h
 
@@ -309,7 +309,7 @@ theorem mOf627 (a b c d E f w : ℝ) :
   fin_cases k <;>
   · simp only [mOf, Fin.sum_univ_succ, Fin.sum_univ_zero, t2S9, t2R9, lam627, shp, cfG,
       hpa, hqb, hrc, Zv, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ,
-      Matrix.cons_val, Matrix.head_cons, Fin.succ_zero_eq_one, Fin.succ_one_eq_two,
+      Matrix.cons_val,
       Fin.reduceFinMk, Fin.zero_eta, Fin.mk_one, Fin.isValue] at h ⊢
     linear_combination w * h
 

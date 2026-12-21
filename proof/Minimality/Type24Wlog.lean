@@ -96,8 +96,7 @@ theorem q45HalfHyp_of_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : 
     (h : Q45HalfHyp (sym24 F) t s) : Q45HalfHyp F s t := by
   unfold Q45HalfHyp at h ⊢
   simp only [q45_det_comp_pi24, q45_chi_comp_pi24] at h
-  simp only [sym24_N, sig24_5, Function.comp_apply, pi24_0, pi24_1, pi24_2, pi24_3, pi24_4, pi24_5,
-    pi24_6] at h
+  simp only [sym24_N, sig24_5, Function.comp_apply, pi24_0, pi24_3, pi24_4, pi24_5] at h
   obtain ⟨h1, h2, h3⟩ := h
   refine ⟨fun hP => ?_, fun hP => ?_, fun hP => ?_⟩
   · have := h2 (by nlinarith)

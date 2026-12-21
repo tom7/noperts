@@ -44,7 +44,7 @@ theorem f_lin {x : Fin 7 → ℝ³} {m : ℕ} {S : Fin m → Finset (Fin 7)} (F 
   rw [h1] at e
   simp only [emb, PiLp.inner_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three, frameE,
     Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, PiLp.sub_apply,
-    WithLp.ofLp_toLp, RCLike.inner_apply] at e ep eq' er
+    RCLike.inner_apply] at e ep eq' er
   linear_combination (-1 : ℝ) * e + frameY x v p q r i 0 * ep + frameY x v p q r i 1 * eq'
     + frameY x v p q r i 2 * er
 

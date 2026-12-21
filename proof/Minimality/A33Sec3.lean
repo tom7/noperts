@@ -59,7 +59,7 @@ theorem ru4g {α : Type*} [LinearOrder α] {v0 v1 v2 v3 : α}
   have hc : c < 4 := by omega
   interval_cases b <;> interval_cases c <;> interval_cases d
   rcases hB with rfl | rfl | rfl | rfl
-  all_goals (simp only [Nat.cast_one, Nat.cast_ofNat, Matrix.cons_val_zero, Matrix.cons_val, show (0 : ZMod 4) + (1 : ZMod 4) = 1 from by decide, show (0 : ZMod 4) + (2 : ZMod 4) = 2 from by decide, show (0 : ZMod 4) + (3 : ZMod 4) = 3 from by decide, show (1 : ZMod 4) + (1 : ZMod 4) = 2 from by decide, show (1 : ZMod 4) + (2 : ZMod 4) = 3 from by decide, show (1 : ZMod 4) + (3 : ZMod 4) = 0 from by decide, show (2 : ZMod 4) + (1 : ZMod 4) = 3 from by decide, show (2 : ZMod 4) + (2 : ZMod 4) = 0 from by decide, show (2 : ZMod 4) + (3 : ZMod 4) = 1 from by decide, show (3 : ZMod 4) + (1 : ZMod 4) = 0 from by decide, show (3 : ZMod 4) + (2 : ZMod 4) = 1 from by decide, show (3 : ZMod 4) + (3 : ZMod 4) = 2 from by decide] at hh)
+  all_goals (simp only [Nat.cast_one, Nat.cast_ofNat, Matrix.cons_val, show (0 : ZMod 4) + (1 : ZMod 4) = 1 from by decide, show (0 : ZMod 4) + (2 : ZMod 4) = 2 from by decide, show (0 : ZMod 4) + (3 : ZMod 4) = 3 from by decide, show (1 : ZMod 4) + (1 : ZMod 4) = 2 from by decide, show (1 : ZMod 4) + (2 : ZMod 4) = 3 from by decide, show (1 : ZMod 4) + (3 : ZMod 4) = 0 from by decide, show (2 : ZMod 4) + (1 : ZMod 4) = 3 from by decide, show (2 : ZMod 4) + (2 : ZMod 4) = 0 from by decide, show (2 : ZMod 4) + (3 : ZMod 4) = 1 from by decide, show (3 : ZMod 4) + (1 : ZMod 4) = 0 from by decide, show (3 : ZMod 4) + (2 : ZMod 4) = 1 from by decide, show (3 : ZMod 4) + (3 : ZMod 4) = 2 from by decide] at hh)
   all_goals (first
     | exact H.1 hh
     | exact H.2.1 hh

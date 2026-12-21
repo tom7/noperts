@@ -106,7 +106,7 @@ theorem v53_rim (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have i5 : ⟪x 5 - x 4, x 5 - x 3⟫ = (s + t - 1) / t * ((s + t - 1) / t * vmA x) + 1 / t * ((1 / t - 1) * vmB x) := by
     rw [hw, h5]; simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hAA, hBB, hab, hba]; ring
   have i2 : ⟪x 2 - x 4, x 5 - x 3⟫ = vmAl x * ((s + t - 1) / t * vmA x) + vmBe x * ((1 / t - 1) * vmB x) := by
-    rw [hw, h2]; simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hAA, hBB, hab, hba, hac, hca, hbc, hcb]; ring
+    rw [hw, h2]; simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hAA, hBB, hab, hba, hca, hcb]; ring
   have i6 : ⟪x 6 - x 4, x 5 - x 3⟫ = 0 := by
     rw [hw]; simp only [inner_add_right, real_inner_smul_right, hca, hcb]; ring
   have j6 : ⟪x 6 - x 4, x 6 - x 5⟫ = vmC x := by

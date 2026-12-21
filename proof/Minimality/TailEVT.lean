@@ -78,7 +78,7 @@ theorem isRupert_tail_T36 {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
       · simpa only [show cLink3 (3 + 1) = 5 by decide, show cLink3 3 = 2 by decide] using hz5
       · simpa only [show cLink3 (3 + 2) = 0 by decide, show cLink3 3 = 2 by decide] using hz0
       · simpa only [show cLink3 (3 + 3) = 4 by decide, show cLink3 3 = 2 by decide] using hz4
-    · interval_cases s <;> push_cast
+    · interval_cases s; push_cast
       · simpa only [show cLink3 (3 + 4) = 6 by decide, show cLink3 3 = 2 by decide] using hz6
   refine isRupert_edgeView_link_torque F (EdgeViewLink.inj_of_fac24 F) (by norm_num)
     inj_cLink3 cyc_cLink3 (F₁ := 7) (F₂ := 8) (p := 3) (J := 6) (v₁ := 4) (v₂ := 2)
@@ -114,7 +114,7 @@ theorem isRupert_tail_T32 {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
     have hval : ((3 - 2 : ZMod 5).val) = 1 := by decide
     rw [hval]
     refine ⟨fun s hs0 hs1 => ?_, fun s hs1 hs5 => ?_⟩
-    · interval_cases s <;> push_cast
+    · interval_cases s; push_cast
       · simpa only [show cLink3 (2 + 1) = 2 by decide, show cLink3 2 = 6 by decide] using hz2
     · interval_cases s <;> push_cast
       · simpa only [show cLink3 (2 + 2) = 5 by decide, show cLink3 2 = 6 by decide] using hz5
@@ -165,7 +165,7 @@ theorem isRupert_tail_T63 {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
     have hval : ((3 - 2 : ZMod 5).val) = 1 := by decide
     rw [hval]
     refine ⟨fun s hs0 hs1 => ?_, fun s hs1 hs5 => ?_⟩
-    · interval_cases s <;> push_cast
+    · interval_cases s; push_cast
       · simpa only [show c63 (2 + 1) = 3 by decide, show c63 2 = 2 by decide] using hz3
     · interval_cases s <;> push_cast
       · simpa only [show c63 (2 + 2) = 4 by decide, show c63 2 = 2 by decide] using hz4

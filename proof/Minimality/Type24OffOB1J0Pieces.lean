@@ -143,7 +143,7 @@ theorem jr_ds_c (z : ZMod 4 → ℝ³) (o a b c D : ℝ³) (al be ga q r : ℝ)
     simp only [inner_neg_right, inner_add_left, real_inner_smul_left, hba, hca]
     nlinarith [mul_pos ha hq]
   · rw [hz1, hz2]
-    simp only [inner_neg_right, inner_add_left, real_inner_smul_left, hba, hca]
+    simp only [inner_neg_right, inner_add_left, real_inner_smul_left, hba]
     nlinarith [mul_pos ha hq]
 
 theorem j0r3_ga (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}

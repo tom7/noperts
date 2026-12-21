@@ -1176,7 +1176,7 @@ theorem edge_01235_12_0m_at62p4p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     · exact absurd rfl hj
     · show LexPos3 ((((-1:ℤ):ℤ):ℝ) * (1 * ⟪x 1 - x 0, x 2 - x 6⟫)) ((((-1:ℤ):ℤ):ℝ) * (1 * ⟪x 1 - x 0, x 4 - x 6⟫)) ((((-1:ℤ):ℤ):ℝ) * (0 * ⟪x 1 - x 0, x 6 - x 6⟫))
       have ht : ⟪x 1 - x 0, x 2 - x 6⟫ = 0 := by
-        simp only [inner_sub_left, inner_sub_right, real_inner_comm] at h01 h02 ⊢; linarith
+        simp only [inner_sub_left, inner_sub_right] at h01 h02 ⊢; linarith
       exact tf_lex3 (Or.inr (Or.inl ⟨by rw [ht]; ring, (by push_cast; linarith [hD1])⟩))
     · show LexPos3 ((((1:ℤ):ℤ):ℝ) * (1 * ⟪x 2 - x 0, x 2 - x 6⟫)) ((((1:ℤ):ℤ):ℝ) * (1 * ⟪x 2 - x 0, x 4 - x 6⟫)) ((((1:ℤ):ℤ):ℝ) * (0 * ⟪x 2 - x 0, x 6 - x 6⟫))
       exact tf_lex3 (Or.inl (by push_cast; linarith [hD2]))
@@ -2128,7 +2128,7 @@ theorem edge_01634_16_0p_at26p5p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     · exact absurd rfl hj
     · show LexPos3 ((((-1:ℤ):ℤ):ℝ) * (1 * ⟪x 1 - x 0, x 6 - x 2⟫)) ((((-1:ℤ):ℤ):ℝ) * (1 * ⟪x 1 - x 0, x 5 - x 2⟫)) ((((-1:ℤ):ℤ):ℝ) * (0 * ⟪x 1 - x 0, x 2 - x 2⟫))
       have ht : ⟪x 1 - x 0, x 6 - x 2⟫ = 0 := by
-        simp only [inner_sub_left, inner_sub_right, real_inner_comm] at h01 h02 ⊢; linarith
+        simp only [inner_sub_left, inner_sub_right] at h01 h02 ⊢; linarith
       exact tf_lex3 (Or.inr (Or.inl ⟨by rw [ht]; ring, (by push_cast; linarith [hD1])⟩))
     · show LexPos3 ((((1:ℤ):ℤ):ℝ) * (1 * ⟪x 6 - x 0, x 6 - x 2⟫)) ((((1:ℤ):ℤ):ℝ) * (1 * ⟪x 6 - x 0, x 5 - x 2⟫)) ((((1:ℤ):ℤ):ℝ) * (0 * ⟪x 6 - x 0, x 2 - x 2⟫))
       exact tf_lex3 (Or.inl (by push_cast; linarith [hD6]))

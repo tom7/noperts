@@ -4890,7 +4890,7 @@ private theorem saturation01463Witness_facings (N : NF29 x) (hw : Saturation0146
       (-((37:ℝ)/59)-1/256)*(F.f i (x 3)-F.f i (x 6))+
         (-1+1/256)*(F.f i (x 4)-F.f i (x 6))+(1/256)*(F.f i (x 5)-F.f i (x 6)) := by
     simp only [chamberCornerVector,Matrix.cons_val,Fin.isValue,inner_add_right,
-      real_inner_smul_right,one_mul,← F.hN]
+      real_inner_smul_right,← F.hN]
   have hsquare : 0 < N.D^2 := sq_pos_of_ne_zero N.hD
   constructor <;> intro i hi
   · simp only [Finset.mem_insert,Finset.mem_singleton] at hi
@@ -8574,7 +8574,7 @@ theorem Chamber29Remaining.saturationRayPoint_of_edge12 (N : NF29 x)
   have hvec (a : ℝ) : chamberCornerVector x (ray a) = S • (x 2-x 1)+a • (x 3-x 5) := by
     change _ = NF29.S_sp N.s N.t • (x 2-x 1)+a • (x 3-x 5)
     rw [← scaledEdge_vec N 2 1]
-    simp [chamberCornerVector,ray,q,tilt,Matrix.cons_val,add_smul,mul_smul,neg_smul]
+    simp [chamberCornerVector,ray,q,tilt,Matrix.cons_val,add_smul,neg_smul]
     module
   have hg₀ : 0 < gap 0 := by
     have hq : ray 0 = q := by funext i; simp [ray]

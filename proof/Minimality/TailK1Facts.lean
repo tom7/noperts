@@ -77,7 +77,7 @@ theorem hx3_coords {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t
   have h1 := congrFun hx 1
   have h2 := congrFun hx 2
   simp only [e0, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val] at h0 h1 h2
+    Matrix.cons_val_one, Matrix.cons_val] at h0 h1 h2
   refine ⟨by linarith, by linarith, by linarith⟩
 
 /-- the Cramer identity in basis `(vA, w, u)`, for arbitrary vectors. -/
@@ -341,7 +341,7 @@ theorem tailK1_I2 (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) (P3 P4 : Fin
 
 theorem det_eq_dt (x y z : Fin 3 → ℝ) : (Matrix.of ![x, y, z]).det = dt x y z := by
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.cons_val, dt]
+    Matrix.cons_val, dt]
   ring
 
 theorem d4_eq (P3 P4 : Fin 3 → ℝ) : dt (P3 - e2) (e6 - e2) (P4 - e2) = d4f P3 P4 := by

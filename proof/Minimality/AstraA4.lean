@@ -166,21 +166,21 @@ def crow (p q r a b c d e f o Dd F1a : ℝ) (A B m : Fin 7) : ℝ :=
 section vals
 variable (p q r a b c d e f o Z : ℝ)
 theorem v024 : cr p q r a b c d e f 1 (o - Z) Z 0 2 4 = c * (1 + o) - Z * (a + b + c - 1) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v025 : cr p q r a b c d e f 1 (o - Z) Z 0 2 5 = f * (1 + o) - Z * (d + e + f - 1) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v640 : cr p q r a b c d e f 1 (o - Z) Z 6 4 0 = (o - Z) * (a + c - 1) - b * (1 + Z) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v645 : cr p q r a b c d e f 1 (o - Z) Z 6 4 5 =
     b * (f - 1) - (c - 1) * e + (o - Z) * ((c - 1) * d - a * (f - 1)) + Z * (a * e - b * d) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v643 : cr p q r a b c d e f 1 (o - Z) Z 6 4 3 =
     b * (r - 1) - (c - 1) * q + (o - Z) * ((c - 1) * p - a * (r - 1)) + Z * (a * q - b * p) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 theorem v405 : cr p q r a b c d e f 1 (o - Z) Z 4 0 5 =
     (c * e - b * f) + (o - Z) * (-c * (d - a) - (1 - a) * (f - c)) +
       Z * ((1 - a) * (e - b) + b * (d - a)) := by
-  simp [cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [cr, crimF, cd3, xi0, xi1, xi2]; ring
 end vals
 
 /-- the row at `Z = F1a/Dd`, cleared by `Dd`. -/

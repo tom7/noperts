@@ -125,7 +125,7 @@ theorem vstar_cone6 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < �
   have n15 := F.neg 1 5 (by decide)
   have e1 := congrArg (fun v => ⟪F.N 1, v⟫) h
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub, F.zero 1 0 (by decide),
-    F.zero 1 6 (by decide), sub_zero, mul_zero, add_zero, zero_sub] at e1
+    F.zero 1 6 (by decide), sub_zero] at e1
   have hg : γ < 0 := by
     by_contra hn; push Not at hn
     nlinarith [mul_pos hα (neg_pos.2 n12), mul_pos hβ (neg_pos.2 n14), mul_nonneg hn (neg_pos.2 n15).le]

@@ -184,11 +184,11 @@ theorem foot_sign {E R Nn T W : ℝ³} (hE : E ≠ 0) (hRE : ⟪R, E⟫ = 0) (hR
   set b : ℝ := ⟪T, Np⟫ / ⟪Np, Np⟫ with hb
   have hu : T - a • R - b • Np = 0 := by
     refine orth3_zero hR0 hNp0 hE hRNp hRE hNpE ?_ ?_ ?_
-    · simp only [inner_sub_left, real_inner_smul_left, real_inner_comm R Np, hRNp, hRR.ne', ha,
+    · simp only [inner_sub_left, real_inner_smul_left, real_inner_comm R Np, hRNp, ha,
         real_inner_comm R T]
       field_simp; ring
-    · simp only [inner_sub_left, real_inner_smul_left, hRNp, real_inner_comm Np R, hb]
-      field_simp; simp [hRNp, real_inner_comm Np R]
+    · simp only [inner_sub_left, real_inner_smul_left, hRNp, hb]
+      field_simp; simp []
     · simp only [inner_sub_left, real_inner_smul_left, hTE, hRE, hNpE]; ring
   have hT : T = a • R + b • Np := by
     have h := hu; rw [sub_sub, sub_eq_zero] at h; exact h

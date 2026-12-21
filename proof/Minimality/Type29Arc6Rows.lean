@@ -30,95 +30,95 @@ namespace QuadView
 `vSeg`: the edge `x1 x4` (facets 124, 1456 edge-on), `vBD`: the edge `x0 x5` (facets 015, 035 edge-on), `vDE`: line 035/124.
 -/
 
-def vSeg1 (a b h c e k s t : ℝ) : ℝ := (-1)
-def vSeg2 (a b h c e k s t : ℝ) : ℝ := (0)
-def vSeg3 (a b h c e k s t : ℝ) : ℝ := (0)
-noncomputable def YSeg (N : NF29 x) (a b h c e k s t : ℝ) : ℝ³ := Y N (vSeg1 a b h c e k s t) (vSeg2 a b h c e k s t) (vSeg3 a b h c e k s t)
+def vSeg1 : ℝ := (-1)
+def vSeg2 : ℝ := (0)
+def vSeg3 : ℝ := (0)
+noncomputable def YSeg (N : NF29 x) : ℝ³ := Y N (vSeg1) (vSeg2) (vSeg3)
 
-def vBD1 (a b h c e k s t : ℝ) : ℝ := (-a)
-def vBD2 (a b h c e k s t : ℝ) : ℝ := (b - 1)
-def vBD3 (a b h c e k s t : ℝ) : ℝ := (h)
-noncomputable def YBD (N : NF29 x) (a b h c e k s t : ℝ) : ℝ³ := Y N (vBD1 a b h c e k s t) (vBD2 a b h c e k s t) (vBD3 a b h c e k s t)
+def vBD1 (a : ℝ) : ℝ := (-a)
+def vBD2 (b : ℝ) : ℝ := (b - 1)
+def vBD3 (h : ℝ) : ℝ := (h)
+noncomputable def YBD (N : NF29 x) (a b h : ℝ) : ℝ³ := Y N (vBD1 a) (vBD2 b) (vBD3 h)
 
-def vDE1 (a b h c e k s t : ℝ) : ℝ := (a*(e - k))
-def vDE2 (a b h c e k s t : ℝ) : ℝ := (-e*(b + h - 1))
-def vDE3 (a b h c e k s t : ℝ) : ℝ := (k*(b + h - 1))
-noncomputable def YDE (N : NF29 x) (a b h c e k s t : ℝ) : ℝ³ := Y N (vDE1 a b h c e k s t) (vDE2 a b h c e k s t) (vDE3 a b h c e k s t)
+def vDE1 (a e k : ℝ) : ℝ := (a*(e - k))
+def vDE2 (b h e : ℝ) : ℝ := (-e*(b + h - 1))
+def vDE3 (b h k : ℝ) : ℝ := (k*(b + h - 1))
+noncomputable def YDE (N : NF29 x) (a b h e k : ℝ) : ℝ³ := Y N (vDE1 a e k) (vDE2 b h e) (vDE3 b h k)
 
 /-! ### Rows -/
 
 /-- **Rows at the view along `x1 x4`** (rim 1235; for `b + h ≤ 1`, where facet 035 is down or edge-on).  Facets 124 and 1456 are edge-on and
 turned up by the tilt `w = x1 - x0`; facets 015, 234 are decided by `h > 0`, `e > 0`; facet 035 by `b + h ≤ 1`. -/
 theorem rows_seg14 (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (hbh : b + h ≤ 1)
-    (f0 : dnF (ffp a b h c e k s t (vSeg1 a b h c e k s t) (vSeg2 a b h c e k s t) (vSeg3 a b h c e k s t) 0) (tl N (x 1 - x 0) 0))
-    (f2 : dnF (ffp a b h c e k s t (vSeg1 a b h c e k s t) (vSeg2 a b h c e k s t) (vSeg3 a b h c e k s t) 2) (tl N (x 1 - x 0) 2))
-    (f7 : upF (ffp a b h c e k s t (vSeg1 a b h c e k s t) (vSeg2 a b h c e k s t) (vSeg3 a b h c e k s t) 7) (tl N (x 1 - x 0) 7))
-    (f8 : upF (ffp a b h c e k s t (vSeg1 a b h c e k s t) (vSeg2 a b h c e k s t) (vSeg3 a b h c e k s t) 8) (tl N (x 1 - x 0) 8)) :
-    ⟪x 2, YSeg N a b h c e k s t⟫ ≤ ⟪x 1, YSeg N a b h c e k s t⟫ ∧ ⟪x 2, YSeg N a b h c e k s t⟫ ≤ ⟪x 3, YSeg N a b h c e k s t⟫ ∧ ⟪x 5, YSeg N a b h c e k s t⟫ ≤ ⟪x 1, YSeg N a b h c e k s t⟫ ∧ ⟪x 5, YSeg N a b h c e k s t⟫ ≤ ⟪x 3, YSeg N a b h c e k s t⟫ := by
+    (f0 : dnF (ffp a b h c e k s t (vSeg1) (vSeg2) (vSeg3) 0) (tl N (x 1 - x 0) 0))
+    (f2 : dnF (ffp a b h c e k s t (vSeg1) (vSeg2) (vSeg3) 2) (tl N (x 1 - x 0) 2))
+    (f7 : upF (ffp a b h c e k s t (vSeg1) (vSeg2) (vSeg3) 7) (tl N (x 1 - x 0) 7))
+    (f8 : upF (ffp a b h c e k s t (vSeg1) (vSeg2) (vSeg3) 8) (tl N (x 1 - x 0) 8)) :
+    ⟪x 2, YSeg N⟫ ≤ ⟪x 1, YSeg N⟫ ∧ ⟪x 2, YSeg N⟫ ≤ ⟪x 3, YSeg N⟫ ∧ ⟪x 5, YSeg N⟫ ≤ ⟪x 1, YSeg N⟫ ∧ ⟪x 5, YSeg N⟫ ≤ ⟪x 3, YSeg N⟫ := by
   have hh : 0 < h := by rw [L.hh]; exact N.hh0
   have he : 0 < e := by rw [L.he]; linarith [N.hb2]
-  have e4 : ff N (vSeg1 a b h c e k s t) (vSeg2 a b h c e k s t) (vSeg3 a b h c e k s t) 4 = 0 := by
-    rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3] <;> ring
+  have e4 : ff N (vSeg1) (vSeg2) (vSeg3) 4 = 0 := by
+    rw [ff_eq L]; simp only [ffp_4, vSeg1, vSeg2, vSeg3]; ring
   have t4 : 0 < tl N (x 1 - x 0) 4 := facet_gt (by decide) (by decide)
-  have e5 : ff N (vSeg1 a b h c e k s t) (vSeg2 a b h c e k s t) (vSeg3 a b h c e k s t) 5 = 0 := by
+  have e5 : ff N (vSeg1) (vSeg2) (vSeg3) 5 = 0 := by
     rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3] <;> ring
   have t5 : 0 < tl N (x 1 - x 0) 5 := facet_gt (by decide) (by decide)
   have t3 : tl N (x 1 - x 0) 3 < 0 := facet_lt (by decide) (by decide)
-  have f1 : Dn N (vSeg1 a b h c e k s t) (vSeg2 a b h c e k s t) (vSeg3 a b h c e k s t) (x 1 - x 0) 1 := Or.inl (by rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3]; linarith)
-  have f3 : Dn N (vSeg1 a b h c e k s t) (vSeg2 a b h c e k s t) (vSeg3 a b h c e k s t) (x 1 - x 0) 3 := by
+  have f1 : Dn N (vSeg1) (vSeg2) (vSeg3) (x 1 - x 0) 1 := Or.inl (by rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3]; linarith)
+  have f3 : Dn N (vSeg1) (vSeg2) (vSeg3) (x 1 - x 0) 3 := by
     rcases lt_or_eq_of_le hbh with hlt | heq
     · exact Or.inl (by rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3]; linarith)
     · exact Or.inr ⟨by rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3]; linarith, t3⟩
-  have f6 : Up N (vSeg1 a b h c e k s t) (vSeg2 a b h c e k s t) (vSeg3 a b h c e k s t) (x 1 - x 0) 6 := Or.inl (by rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3]; linarith)
-  have hne : ff N (vSeg1 a b h c e k s t) (vSeg2 a b h c e k s t) (vSeg3 a b h c e k s t) 1 ≠ 0 := by
+  have f6 : Up N (vSeg1) (vSeg2) (vSeg3) (x 1 - x 0) 6 := Or.inl (by rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3]; linarith)
+  have hne : ff N (vSeg1) (vSeg2) (vSeg3) 1 ≠ 0 := by
     rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3]; intro hz; linarith
-  have h3 : 0 ≤ vSeg3 a b h c e k s t := le_of_eq (by simp only [vSeg3])
-  exact rows1235G N hN ha2 (v1 := vSeg1 a b h c e k s t) (v2 := vSeg2 a b h c e k s t) (v3 := vSeg3 a b h c e k s t) (x 1 - x 0) h3 hne (Up_edge e5 t5)
+  have h3 : 0 ≤ vSeg3 := le_of_eq (by simp only [vSeg3])
+  exact rows1235G N hN ha2 (v1 := vSeg1) (v2 := vSeg2) (v3 := vSeg3) (x 1 - x 0) h3 hne (Up_edge e5 t5)
     (Dn_of_p L f0) f1 (Dn_of_p L f2) f3 (Up_edge e4 t4) f6 (Up_of_p L f7) (Up_of_p L f8)
 
 /-- **Rows at the view BD** (rim 0143, the edge `x0 x5`).  Facets 015 and 035 are edge-on and turned up by the tilt `w = x5 - x2`. -/
 theorem rows_BD (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (hb0 : 0 < b)
-    (f0 : dnF (ffp a b h c e k s t (vBD1 a b h c e k s t) (vBD2 a b h c e k s t) (vBD3 a b h c e k s t) 0) (tl N (x 5 - x 2) 0))
-    (f2 : dnF (ffp a b h c e k s t (vBD1 a b h c e k s t) (vBD2 a b h c e k s t) (vBD3 a b h c e k s t) 2) (tl N (x 5 - x 2) 2))
-    (f4 : dnF (ffp a b h c e k s t (vBD1 a b h c e k s t) (vBD2 a b h c e k s t) (vBD3 a b h c e k s t) 4) (tl N (x 5 - x 2) 4))
-    (f6 : dnF (ffp a b h c e k s t (vBD1 a b h c e k s t) (vBD2 a b h c e k s t) (vBD3 a b h c e k s t) 6) (tl N (x 5 - x 2) 6))
-    (f7 : upF (ffp a b h c e k s t (vBD1 a b h c e k s t) (vBD2 a b h c e k s t) (vBD3 a b h c e k s t) 7) (tl N (x 5 - x 2) 7))
-    (f8 : upF (ffp a b h c e k s t (vBD1 a b h c e k s t) (vBD2 a b h c e k s t) (vBD3 a b h c e k s t) 8) (tl N (x 5 - x 2) 8)) :
-    ⟪x 1, YBD N a b h c e k s t⟫ ≤ ⟪x 0, YBD N a b h c e k s t⟫ ∧ ⟪x 1, YBD N a b h c e k s t⟫ ≤ ⟪x 4, YBD N a b h c e k s t⟫ ∧ ⟪x 3, YBD N a b h c e k s t⟫ ≤ ⟪x 0, YBD N a b h c e k s t⟫ ∧ ⟪x 3, YBD N a b h c e k s t⟫ ≤ ⟪x 4, YBD N a b h c e k s t⟫ := by
+    (f0 : dnF (ffp a b h c e k s t (vBD1 a) (vBD2 b) (vBD3 h) 0) (tl N (x 5 - x 2) 0))
+    (f2 : dnF (ffp a b h c e k s t (vBD1 a) (vBD2 b) (vBD3 h) 2) (tl N (x 5 - x 2) 2))
+    (f4 : dnF (ffp a b h c e k s t (vBD1 a) (vBD2 b) (vBD3 h) 4) (tl N (x 5 - x 2) 4))
+    (f6 : dnF (ffp a b h c e k s t (vBD1 a) (vBD2 b) (vBD3 h) 6) (tl N (x 5 - x 2) 6))
+    (f7 : upF (ffp a b h c e k s t (vBD1 a) (vBD2 b) (vBD3 h) 7) (tl N (x 5 - x 2) 7))
+    (f8 : upF (ffp a b h c e k s t (vBD1 a) (vBD2 b) (vBD3 h) 8) (tl N (x 5 - x 2) 8)) :
+    ⟪x 1, YBD N a b h⟫ ≤ ⟪x 0, YBD N a b h⟫ ∧ ⟪x 1, YBD N a b h⟫ ≤ ⟪x 4, YBD N a b h⟫ ∧ ⟪x 3, YBD N a b h⟫ ≤ ⟪x 0, YBD N a b h⟫ ∧ ⟪x 3, YBD N a b h⟫ ≤ ⟪x 4, YBD N a b h⟫ := by
   have hb0' : 0 < N.b0 := by rw [← L.hb]; exact hb0
-  have e1 : ff N (vBD1 a b h c e k s t) (vBD2 a b h c e k s t) (vBD3 a b h c e k s t) 1 = 0 := by
-    rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vBD1, vBD2, vBD3] <;> ring
+  have e1 : ff N (vBD1 a) (vBD2 b) (vBD3 h) 1 = 0 := by
+    rw [ff_eq L]; simp only [ffp_1, vBD1, vBD2, vBD3]; ring
   have t1 : 0 < tl N (x 5 - x 2) 1 := facet_gt (by decide) (by decide)
-  have e3 : ff N (vBD1 a b h c e k s t) (vBD2 a b h c e k s t) (vBD3 a b h c e k s t) 3 = 0 := by
-    rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vBD1, vBD2, vBD3] <;> ring
+  have e3 : ff N (vBD1 a) (vBD2 b) (vBD3 h) 3 = 0 := by
+    rw [ff_eq L]; simp only [ffp_3, vBD1, vBD2, vBD3]; ring
   have t3 : 0 < tl N (x 5 - x 2) 3 := facet_gt (by decide) (by decide)
-  have h3 : 0 < vBD3 a b h c e k s t := by simp only [vBD3]; rw [L.hh]; exact N.hh0
-  exact rows0143 N hN hb0' (v1 := vBD1 a b h c e k s t) (v2 := vBD2 a b h c e k s t) (v3 := vBD3 a b h c e k s t) (x 5 - x 2) h3
+  have h3 : 0 < vBD3 h := by simp only [vBD3]; rw [L.hh]; exact N.hh0
+  exact rows0143 N hN hb0' (v1 := vBD1 a) (v2 := vBD2 b) (v3 := vBD3 h) (x 5 - x 2) h3
     (Dn_of_p L f0) (Up_edge e1 t1) (Dn_of_p L f2) (Up_edge e3 t3) (Dn_of_p L f4) (Dn_of_p L f6) (Up_of_p L f7) (Up_of_p L f8)
 
 /-- **Rows at the view DE** (rim 1235, line 035/124, for `b + h > 1`).  Facets 035 (down) and 124 (up) are edge-on and handled by the tilt `w = x1 - x0`. -/
-theorem rows_DE (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (h3 : 0 < vDE3 a b h c e k s t)
-    (f0 : dnF (ffp a b h c e k s t (vDE1 a b h c e k s t) (vDE2 a b h c e k s t) (vDE3 a b h c e k s t) 0) (tl N (x 1 - x 0) 0))
-    (f1 : dnF (ffp a b h c e k s t (vDE1 a b h c e k s t) (vDE2 a b h c e k s t) (vDE3 a b h c e k s t) 1) (tl N (x 1 - x 0) 1))
-    (f2 : dnF (ffp a b h c e k s t (vDE1 a b h c e k s t) (vDE2 a b h c e k s t) (vDE3 a b h c e k s t) 2) (tl N (x 1 - x 0) 2))
-    (f6 : upF (ffp a b h c e k s t (vDE1 a b h c e k s t) (vDE2 a b h c e k s t) (vDE3 a b h c e k s t) 6) (tl N (x 1 - x 0) 6))
-    (f7 : upF (ffp a b h c e k s t (vDE1 a b h c e k s t) (vDE2 a b h c e k s t) (vDE3 a b h c e k s t) 7) (tl N (x 1 - x 0) 7))
-    (f8 : upF (ffp a b h c e k s t (vDE1 a b h c e k s t) (vDE2 a b h c e k s t) (vDE3 a b h c e k s t) 8) (tl N (x 1 - x 0) 8)) :
-    ⟪x 2, YDE N a b h c e k s t⟫ ≤ ⟪x 1, YDE N a b h c e k s t⟫ ∧ ⟪x 2, YDE N a b h c e k s t⟫ ≤ ⟪x 3, YDE N a b h c e k s t⟫ ∧ ⟪x 5, YDE N a b h c e k s t⟫ ≤ ⟪x 1, YDE N a b h c e k s t⟫ ∧ ⟪x 5, YDE N a b h c e k s t⟫ ≤ ⟪x 3, YDE N a b h c e k s t⟫ := by
-  have e3 : ff N (vDE1 a b h c e k s t) (vDE2 a b h c e k s t) (vDE3 a b h c e k s t) 3 = 0 := by
-    rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vDE1, vDE2, vDE3] <;> ring
+theorem rows_DE (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (h3 : 0 < vDE3 b h k)
+    (f0 : dnF (ffp a b h c e k s t (vDE1 a e k) (vDE2 b h e) (vDE3 b h k) 0) (tl N (x 1 - x 0) 0))
+    (f1 : dnF (ffp a b h c e k s t (vDE1 a e k) (vDE2 b h e) (vDE3 b h k) 1) (tl N (x 1 - x 0) 1))
+    (f2 : dnF (ffp a b h c e k s t (vDE1 a e k) (vDE2 b h e) (vDE3 b h k) 2) (tl N (x 1 - x 0) 2))
+    (f6 : upF (ffp a b h c e k s t (vDE1 a e k) (vDE2 b h e) (vDE3 b h k) 6) (tl N (x 1 - x 0) 6))
+    (f7 : upF (ffp a b h c e k s t (vDE1 a e k) (vDE2 b h e) (vDE3 b h k) 7) (tl N (x 1 - x 0) 7))
+    (f8 : upF (ffp a b h c e k s t (vDE1 a e k) (vDE2 b h e) (vDE3 b h k) 8) (tl N (x 1 - x 0) 8)) :
+    ⟪x 2, YDE N a b h e k⟫ ≤ ⟪x 1, YDE N a b h e k⟫ ∧ ⟪x 2, YDE N a b h e k⟫ ≤ ⟪x 3, YDE N a b h e k⟫ ∧ ⟪x 5, YDE N a b h e k⟫ ≤ ⟪x 1, YDE N a b h e k⟫ ∧ ⟪x 5, YDE N a b h e k⟫ ≤ ⟪x 3, YDE N a b h e k⟫ := by
+  have e3 : ff N (vDE1 a e k) (vDE2 b h e) (vDE3 b h k) 3 = 0 := by
+    rw [ff_eq L]; simp only [ffp_3, vDE1, vDE2, vDE3]; ring
   have t3 : tl N (x 1 - x 0) 3 < 0 := facet_lt (by decide) (by decide)
-  have e4 : ff N (vDE1 a b h c e k s t) (vDE2 a b h c e k s t) (vDE3 a b h c e k s t) 4 = 0 := by
-    rw [ff_eq L]; simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vDE1, vDE2, vDE3] <;> ring
+  have e4 : ff N (vDE1 a e k) (vDE2 b h e) (vDE3 b h k) 4 = 0 := by
+    rw [ff_eq L]; simp only [ffp_4, vDE1, vDE2, vDE3]; ring
   have t4 : 0 < tl N (x 1 - x 0) 4 := facet_gt (by decide) (by decide)
-  exact rows1235 N hN ha2 (v1 := vDE1 a b h c e k s t) (v2 := vDE2 a b h c e k s t) (v3 := vDE3 a b h c e k s t) (x 1 - x 0) h3
+  exact rows1235 N hN ha2 (v1 := vDE1 a e k) (v2 := vDE2 b h e) (v3 := vDE3 b h k) (x 1 - x 0) h3
     (Dn_of_p L f0) (Dn_of_p L f1) (Dn_of_p L f2) (Dn_edge e3 t3) (Up_edge e4 t4) (Up_of_p L f6) (Up_of_p L f7) (Up_of_p L f8)
 
 /-! ### Rows as linear forms (`form_V_ij`: `z_i ≤ z_j` at the view `V`) -/
 
 /-- Row `z2 ≤ z1` at the view along `x1 x4`, as a linear form. -/
 theorem form_seg14_21 (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {UU BB CC UB UC BC : ℝ} (G : GramEq N UU BB CC UB UC BC)
-    (hz : ⟪x 2, YSeg N a b h c e k s t⟫ ≤ ⟪x 1, YSeg N a b h c e k s t⟫) :
+    (hz : ⟪x 2, YSeg N⟫ ≤ ⟪x 1, YSeg N⟫) :
     lfrm (-k*(s + t - 1)) (c*t - c - e*s + k*s) (-c*t + e*s - e + k*t)
       (0) (1 - t) (t) UU BB CC UB UC BC ≤ 0 := by
   have := row_frame N (m := N.s + N.t - 1) (by linarith [N.hst]) hz (α := (-k*(s + t - 1))) (β := (c*t - c - e*s + k*s)) (γ := (-c*t + e*s - e + k*t)) (u := (0)) (q := (1 - t)) (r := (t))
@@ -129,7 +129,7 @@ theorem form_seg14_21 (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k
 
 /-- Row `z1 ≤ z0` at the view BD, as a linear form. -/
 theorem form_BD_10 (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {UU BB CC UB UC BC : ℝ} (G : GramEq N UU BB CC UB UC BC)
-    (hz : ⟪x 1, YBD N a b h c e k s t⟫ ≤ ⟪x 0, YBD N a b h c e k s t⟫) :
+    (hz : ⟪x 1, YBD N a b h⟫ ≤ ⟪x 0, YBD N a b h⟫) :
     lfrm (h*(s + t - 1)) (-a*t + a - b*s - h*s) (a*t + b*s - b - h*t)
       (h*(s + t - 1)) (-a*t + a - b*s - h*s + s) (a*t + b*s - b - h*t - s + 1) UU BB CC UB UC BC ≤ 0 := by
   have := row_frame N (m := N.s + N.t - 1) (by linarith [N.hst]) hz (α := (h*(s + t - 1))) (β := (-a*t + a - b*s - h*s)) (γ := (a*t + b*s - b - h*t)) (u := (h*(s + t - 1))) (q := (-a*t + a - b*s - h*s + s)) (r := (a*t + b*s - b - h*t - s + 1))
@@ -140,7 +140,7 @@ theorem form_BD_10 (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s 
 
 /-- Row `z1 ≤ z4` at the view BD, as a linear form. -/
 theorem form_BD_14 (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {UU BB CC UB UC BC : ℝ} (G : GramEq N UU BB CC UB UC BC)
-    (hz : ⟪x 1, YBD N a b h c e k s t⟫ ≤ ⟪x 4, YBD N a b h c e k s t⟫) :
+    (hz : ⟪x 1, YBD N a b h⟫ ≤ ⟪x 4, YBD N a b h⟫) :
     lfrm (0) (t - 1) (-t)
       (h*(s + t - 1)) (-a*t + a - b*s - h*s + s) (a*t + b*s - b - h*t - s + 1) UU BB CC UB UC BC ≤ 0 := by
   have := row_frame N (m := N.s + N.t - 1) (by linarith [N.hst]) hz (α := (0)) (β := (t - 1)) (γ := (-t)) (u := (h*(s + t - 1))) (q := (-a*t + a - b*s - h*s + s)) (r := (a*t + b*s - b - h*t - s + 1))
@@ -151,7 +151,7 @@ theorem form_BD_14 (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s 
 
 /-- Row `z3 ≤ z0` at the view BD, as a linear form. -/
 theorem form_BD_30 (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {UU BB CC UB UC BC : ℝ} (G : GramEq N UU BB CC UB UC BC)
-    (hz : ⟪x 3, YBD N a b h c e k s t⟫ ≤ ⟪x 0, YBD N a b h c e k s t⟫) :
+    (hz : ⟪x 3, YBD N a b h⟫ ≤ ⟪x 0, YBD N a b h⟫) :
     lfrm ((h - 1)*(s + t - 1)) (-a*t + a - b*s - h*s + s) (a*t + b*s - b - h*t + t)
       (h*(s + t - 1)) (-a*t + a - b*s - h*s + s) (a*t + b*s - b - h*t - s + 1) UU BB CC UB UC BC ≤ 0 := by
   have := row_frame N (m := N.s + N.t - 1) (by linarith [N.hst]) hz (α := ((h - 1)*(s + t - 1))) (β := (-a*t + a - b*s - h*s + s)) (γ := (a*t + b*s - b - h*t + t)) (u := (h*(s + t - 1))) (q := (-a*t + a - b*s - h*s + s)) (r := (a*t + b*s - b - h*t - s + 1))
@@ -162,7 +162,7 @@ theorem form_BD_30 (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s 
 
 /-- Row `z3 ≤ z4` at the view BD, as a linear form. -/
 theorem form_BD_34 (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {UU BB CC UB UC BC : ℝ} (G : GramEq N UU BB CC UB UC BC)
-    (hz : ⟪x 3, YBD N a b h c e k s t⟫ ≤ ⟪x 4, YBD N a b h c e k s t⟫) :
+    (hz : ⟪x 3, YBD N a b h⟫ ≤ ⟪x 4, YBD N a b h⟫) :
     lfrm (-s - t + 1) (s + t - 1) (0)
       (h*(s + t - 1)) (-a*t + a - b*s - h*s + s) (a*t + b*s - b - h*t - s + 1) UU BB CC UB UC BC ≤ 0 := by
   have := row_frame N (m := N.s + N.t - 1) (by linarith [N.hst]) hz (α := (-s - t + 1)) (β := (s + t - 1)) (γ := (0)) (u := (h*(s + t - 1))) (q := (-a*t + a - b*s - h*s + s)) (r := (a*t + b*s - b - h*t - s + 1))
@@ -173,7 +173,7 @@ theorem form_BD_34 (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s 
 
 /-- Row `z5 ≤ z1` at the view DE, as a linear form. -/
 theorem form_DE_51 (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {UU BB CC UB UC BC : ℝ} (G : GramEq N UU BB CC UB UC BC)
-    (hz : ⟪x 5, YDE N a b h c e k s t⟫ ≤ ⟪x 1, YDE N a b h c e k s t⟫) :
+    (hz : ⟪x 5, YDE N a b h e k⟫ ≤ ⟪x 1, YDE N a b h e k⟫) :
     lfrm (0) (s) (1 - s)
       (k*(b + h - 1)*(s + t - 1)) ((e - k)*(a*t - a + b*s + h*s - s)) (-a*e*t + a*k*t - b*e*s + b*e - b*k*t - e*h*s + e*h + e*s - e - h*k*t + k*t) UU BB CC UB UC BC ≤ 0 := by
   have := row_frame N (m := N.s + N.t - 1) (by linarith [N.hst]) hz (α := (0)) (β := (s)) (γ := (1 - s)) (u := (k*(b + h - 1)*(s + t - 1))) (q := ((e - k)*(a*t - a + b*s + h*s - s))) (r := (-a*e*t + a*k*t - b*e*s + b*e - b*k*t - e*h*s + e*h + e*s - e - h*k*t + k*t))
@@ -185,12 +185,12 @@ theorem form_DE_51 (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s 
 /-! ### The BG tilt exists (no parameter `w`) -/
 
 /-- The explicit tilt at the view BG: `Y` at `(0, -(e+1)/(c-k+1), -1)`. -/
-noncomputable def wBG (N : NF29 x) (a b h c e k s t : ℝ) : ℝ³ := Y N 0 (-((e + 1) / (c - k + 1))) (-1)
+noncomputable def wBG (N : NF29 x) (c e k : ℝ) : ℝ³ := Y N 0 (-((e + 1) / (c - k + 1))) (-1)
 
 /-- **Tilt at BG.**  If `vBG3 = h (c - k + 1) > 0` (the normals of 015 and 234 are not parallel), `wBG` turns both edge-on facets
 015 and 234 down: `⟨N015, w⟩ < 0` and `⟨N234, w⟩ < 0`. -/
-theorem BG_tilt (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (h3 : 0 < vBG3 a b h c e k s t) :
-    tl N (wBG N a b h c e k s t) 1 < 0 ∧ tl N (wBG N a b h c e k s t) 6 < 0 := by
+theorem BG_tilt (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (h3 : 0 < vBG3 h c k) :
+    tl N (wBG N c e k) 1 < 0 ∧ tl N (wBG N c e k) 6 < 0 := by
   have hh : 0 < h := by rw [L.hh]; exact N.hh0
   have ha : 0 < a := by rw [L.ha]; linarith [N.ha0]
   have hck : 0 < c - k + 1 := by
@@ -209,17 +209,17 @@ theorem BG_tilt (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) 
     rw [this]; nlinarith [hM]
 
 /-- **Rows at the view BG, without a tilt parameter.**  As `rows_BG`, with the tie-breaking tilt the explicit `wBG`. -/
-theorem rows_BG' (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (h3 : 0 < vBG3 a b h c e k s t)
-    (f0 : dnF (ffp a b h c e k s t (vBG1 a b h c e k s t) (vBG2 a b h c e k s t) (vBG3 a b h c e k s t) 0) (tl N (wBG N a b h c e k s t) 0))
-    (f2 : dnF (ffp a b h c e k s t (vBG1 a b h c e k s t) (vBG2 a b h c e k s t) (vBG3 a b h c e k s t) 2) (tl N (wBG N a b h c e k s t) 2))
-    (f3 : dnF (ffp a b h c e k s t (vBG1 a b h c e k s t) (vBG2 a b h c e k s t) (vBG3 a b h c e k s t) 3) (tl N (wBG N a b h c e k s t) 3))
-    (f4 : dnF (ffp a b h c e k s t (vBG1 a b h c e k s t) (vBG2 a b h c e k s t) (vBG3 a b h c e k s t) 4) (tl N (wBG N a b h c e k s t) 4))
-    (f7 : upF (ffp a b h c e k s t (vBG1 a b h c e k s t) (vBG2 a b h c e k s t) (vBG3 a b h c e k s t) 7) (tl N (wBG N a b h c e k s t) 7))
-    (f8 : upF (ffp a b h c e k s t (vBG1 a b h c e k s t) (vBG2 a b h c e k s t) (vBG3 a b h c e k s t) 8) (tl N (wBG N a b h c e k s t) 8)) :
-    ⟪x 1, YBG N a b h c e k s t⟫ ≤ ⟪x 4, YBG N a b h c e k s t⟫ ∧ ⟪x 1, YBG N a b h c e k s t⟫ ≤ ⟪x 5, YBG N a b h c e k s t⟫ ∧
-      ⟪x 3, YBG N a b h c e k s t⟫ ≤ ⟪x 4, YBG N a b h c e k s t⟫ ∧ ⟪x 3, YBG N a b h c e k s t⟫ ≤ ⟪x 5, YBG N a b h c e k s t⟫ := by
+theorem rows_BG' (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (h3 : 0 < vBG3 h c k)
+    (f0 : dnF (ffp a b h c e k s t (vBG1 a c k) (vBG2 a h e) (vBG3 h c k) 0) (tl N (wBG N c e k) 0))
+    (f2 : dnF (ffp a b h c e k s t (vBG1 a c k) (vBG2 a h e) (vBG3 h c k) 2) (tl N (wBG N c e k) 2))
+    (f3 : dnF (ffp a b h c e k s t (vBG1 a c k) (vBG2 a h e) (vBG3 h c k) 3) (tl N (wBG N c e k) 3))
+    (f4 : dnF (ffp a b h c e k s t (vBG1 a c k) (vBG2 a h e) (vBG3 h c k) 4) (tl N (wBG N c e k) 4))
+    (f7 : upF (ffp a b h c e k s t (vBG1 a c k) (vBG2 a h e) (vBG3 h c k) 7) (tl N (wBG N c e k) 7))
+    (f8 : upF (ffp a b h c e k s t (vBG1 a c k) (vBG2 a h e) (vBG3 h c k) 8) (tl N (wBG N c e k) 8)) :
+    ⟪x 1, YBG N a h c e k⟫ ≤ ⟪x 4, YBG N a h c e k⟫ ∧ ⟪x 1, YBG N a h c e k⟫ ≤ ⟪x 5, YBG N a h c e k⟫ ∧
+      ⟪x 3, YBG N a h c e k⟫ ≤ ⟪x 4, YBG N a h c e k⟫ ∧ ⟪x 3, YBG N a h c e k⟫ ≤ ⟪x 5, YBG N a h c e k⟫ := by
   obtain ⟨t1, t6⟩ := BG_tilt N L h3
-  exact rows_BG N hN L (wBG N a b h c e k s t) t1 t6 h3 f0 f2 f3 f4 f7 f8
+  exact rows_BG N hN L (wBG N c e k) t1 t6 h3 f0 f2 f3 f4 f7 f8
 
 /-! ### The certificate lemma (pure algebra) -/
 
@@ -289,7 +289,7 @@ theorem cert_general_le {ι : Type*} (s : Finset ι) (c : ι → Fin 6 → ℝ) 
 /-! ### The instance: `z3 ≤ z1` at the arc end `Q` -/
 
 /-- Coefficients of the mode `z3 ≤ z1` at `Q` (`mode_Q_31`). -/
-def cQ31 (a b h c e k s t : ℝ) : Fin 6 → ℝ :=
+def cQ31 (a h c e k s t : ℝ) : Fin 6 → ℝ :=
   lfc (-s - t + 1) (s) (t) (-h*(c - k + 1)*(s + t - 1))
     (a*c*t - a*c - a*e*s - a*k*t + a*k + a*t - a + c*h*s + e*h*s - h*k*s + h*s) ((a - h)*(-c*t + e*s - e + k*t - t))
 /-- Coefficients of the row `z3 ≤ z4` at DG (`form_DG_34`). -/
@@ -316,26 +316,26 @@ and the signs of the three multipliers and of the `UU, BB, UB, UC` coefficients 
 coefficients cancel identically). -/
 theorem no_z31_Q (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {UU BB CC UB UC BC : ℝ} (G : GramEq N UU BB CC UB UC BC)
     (hUU : 0 < UU) (hBB : 0 ≤ BB) (hUB : UB ≤ 0) (hUC : UC ≤ 0)
-    (m1 : 0 ≤ mu3a (cQ31 a b h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t))
-    (m2 : 0 ≤ mu3b (cQ31 a b h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t))
-    (m3 : 0 ≤ mu3c (cQ31 a b h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t))
-    (d0 : 0 < cmb3 (cQ31 a b h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t) 0)
-    (d1 : 0 ≤ cmb3 (cQ31 a b h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t) 1)
-    (d3 : cmb3 (cQ31 a b h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t) 3 ≤ 0)
-    (d4 : cmb3 (cQ31 a b h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t) 4 ≤ 0)
-    (hz31 : ⟪x 3, YQend N a b h c e k s t⟫ ≤ ⟪x 1, YQend N a b h c e k s t⟫)
-    (hz34 : ⟪x 3, YDG N a b h c e k s t⟫ ≤ ⟪x 4, YDG N a b h c e k s t⟫)
-    (hz35 : ⟪x 3, YDG N a b h c e k s t⟫ ≤ ⟪x 5, YDG N a b h c e k s t⟫) : False := by
+    (m1 : 0 ≤ mu3a (cQ31 a h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t))
+    (m2 : 0 ≤ mu3b (cQ31 a h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t))
+    (m3 : 0 ≤ mu3c (cQ31 a h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t))
+    (d0 : 0 < cmb3 (cQ31 a h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t) 0)
+    (d1 : 0 ≤ cmb3 (cQ31 a h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t) 1)
+    (d3 : cmb3 (cQ31 a h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t) 3 ≤ 0)
+    (d4 : cmb3 (cQ31 a h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t) 4 ≤ 0)
+    (hz31 : ⟪x 3, YQend N a h c e k⟫ ≤ ⟪x 1, YQend N a h c e k⟫)
+    (hz34 : ⟪x 3, YDG N a b h c e k⟫ ≤ ⟪x 4, YDG N a b h c e k⟫)
+    (hz35 : ⟪x 3, YDG N a b h c e k⟫ ≤ ⟪x 5, YDG N a b h c e k⟫) : False := by
   have f1 := mode_Q_31 N L G hz31
   have f2 := form_DG_34 N L G hz34
   have f3 := form_DG_35 N L G hz35
   rw [lfrm_eq_lin6] at f1 f2 f3
-  obtain ⟨k2, k5⟩ := cmb3_cancel (cQ31 a b h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t)
-  have hl1 : lin6 (cQ31 a b h c e k s t) UU BB CC UB UC BC ≤ 0 := f1
+  obtain ⟨k2, k5⟩ := cmb3_cancel (cQ31 a h c e k s t) (cDG34 a b h c e k s t) (cDG35 a b h c e k s t)
+  have hl1 : lin6 (cQ31 a h c e k s t) UU BB CC UB UC BC ≤ 0 := f1
   have hl2 : lin6 (cDG34 a b h c e k s t) UU BB CC UB UC BC ≤ 0 := f2
   have hl3 : lin6 (cDG35 a b h c e k s t) UU BB CC UB UC BC ≤ 0 := f3
   clear f1 f2 f3
-  generalize cQ31 a b h c e k s t = c1 at *
+  generalize cQ31 a h c e k s t = c1 at *
   generalize cDG34 a b h c e k s t = c2 at *
   generalize cDG35 a b h c e k s t = c3 at *
   have key : mu3a c1 c2 c3 * lin6 c1 UU BB CC UB UC BC + mu3b c1 c2 c3 * lin6 c2 UU BB CC UB UC BC +
@@ -359,10 +359,10 @@ theorem no_z31_Q (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t)
 theorem sat_seg14 : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧
     a2 < 0 ∧
     b0 + h0 ≤ 1 ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vSeg1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vSeg2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vSeg3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 0) < 0 ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vSeg1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vSeg2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vSeg3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 2) < 0 ∧
-    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vSeg1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vSeg2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vSeg3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 7) ∧
-    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vSeg1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vSeg2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vSeg3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 8) := by
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vSeg1) (vSeg2) (vSeg3) 0) < 0 ∧
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vSeg1) (vSeg2) (vSeg3) 2) < 0 ∧
+    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vSeg1) (vSeg2) (vSeg3) 7) ∧
+    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vSeg1) (vSeg2) (vSeg3) 8) := by
   refine ⟨-4917/1000, 473/1000, 423/1000, -2079/500, -383/1000, 231/250, 4309/1000, 451/1000, ?_⟩
   unfold NFShape
   simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3, vBD1, vBD2, vBD3, vDE1, vDE2, vDE3, vBG1, vBG2, vBG3]
@@ -371,12 +371,12 @@ theorem sat_seg14 : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s
 /-- `rows_BD` hypotheses (second line of `F.txt`, rounded; `b + h > 1`). -/
 theorem sat_BD : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧
     0 < b0 ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBD1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBD2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBD3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 0) < 0 ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBD1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBD2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBD3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 2) < 0 ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBD1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBD2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBD3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 4) < 0 ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBD1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBD2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBD3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 6) < 0 ∧
-    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBD1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBD2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBD3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 7) ∧
-    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBD1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBD2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBD3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 8) := by
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBD1 (-a0)) (vBD2 b0) (vBD3 h0) 0) < 0 ∧
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBD1 (-a0)) (vBD2 b0) (vBD3 h0) 2) < 0 ∧
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBD1 (-a0)) (vBD2 b0) (vBD3 h0) 4) < 0 ∧
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBD1 (-a0)) (vBD2 b0) (vBD3 h0) 6) < 0 ∧
+    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBD1 (-a0)) (vBD2 b0) (vBD3 h0) 7) ∧
+    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBD1 (-a0)) (vBD2 b0) (vBD3 h0) 8) := by
   refine ⟨-1033/200, 143/200, 74/125, -1883/500, -13/100, 122/125, 453/125, 1/5, ?_⟩
   unfold NFShape
   simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3, vBD1, vBD2, vBD3, vDE1, vDE2, vDE3, vBG1, vBG2, vBG3]
@@ -385,13 +385,13 @@ theorem sat_BD : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t 
 /-- `rows_DE` hypotheses (same shape as `sat_BD`). -/
 theorem sat_DE : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧
     a2 < 0 ∧
-    0 < vDE3 (-a0) b0 h0 (-a2) (-b2) h2 s t ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vDE1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vDE2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vDE3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 0) < 0 ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vDE1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vDE2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vDE3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 1) < 0 ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vDE1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vDE2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vDE3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 2) < 0 ∧
-    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vDE1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vDE2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vDE3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 6) ∧
-    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vDE1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vDE2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vDE3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 7) ∧
-    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vDE1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vDE2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vDE3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 8) := by
+    0 < vDE3 b0 h0 h2 ∧
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vDE1 (-a0) (-b2) h2) (vDE2 b0 h0 (-b2)) (vDE3 b0 h0 h2) 0) < 0 ∧
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vDE1 (-a0) (-b2) h2) (vDE2 b0 h0 (-b2)) (vDE3 b0 h0 h2) 1) < 0 ∧
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vDE1 (-a0) (-b2) h2) (vDE2 b0 h0 (-b2)) (vDE3 b0 h0 h2) 2) < 0 ∧
+    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vDE1 (-a0) (-b2) h2) (vDE2 b0 h0 (-b2)) (vDE3 b0 h0 h2) 6) ∧
+    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vDE1 (-a0) (-b2) h2) (vDE2 b0 h0 (-b2)) (vDE3 b0 h0 h2) 7) ∧
+    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vDE1 (-a0) (-b2) h2) (vDE2 b0 h0 (-b2)) (vDE3 b0 h0 h2) 8) := by
   refine ⟨-1033/200, 143/200, 74/125, -1883/500, -13/100, 122/125, 453/125, 1/5, ?_⟩
   unfold NFShape
   simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3, vBD1, vBD2, vBD3, vDE1, vDE2, vDE3, vBG1, vBG2, vBG3]
@@ -399,13 +399,13 @@ theorem sat_DE : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t 
 
 /-- `rows_BG'` hypotheses (same shape). -/
 theorem sat_BG_tilt : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧
-    0 < vBG3 (-a0) b0 h0 (-a2) (-b2) h2 s t ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBG1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBG2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBG3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 0) < 0 ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBG1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBG2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBG3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 2) < 0 ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBG1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBG2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBG3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 3) < 0 ∧
-    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBG1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBG2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBG3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 4) < 0 ∧
-    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBG1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBG2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBG3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 7) ∧
-    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBG1 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBG2 (-a0) b0 h0 (-a2) (-b2) h2 s t) (vBG3 (-a0) b0 h0 (-a2) (-b2) h2 s t) 8) := by
+    0 < vBG3 h0 (-a2) h2 ∧
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBG1 (-a0) (-a2) h2) (vBG2 (-a0) h0 (-b2)) (vBG3 h0 (-a2) h2) 0) < 0 ∧
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBG1 (-a0) (-a2) h2) (vBG2 (-a0) h0 (-b2)) (vBG3 h0 (-a2) h2) 2) < 0 ∧
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBG1 (-a0) (-a2) h2) (vBG2 (-a0) h0 (-b2)) (vBG3 h0 (-a2) h2) 3) < 0 ∧
+    (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBG1 (-a0) (-a2) h2) (vBG2 (-a0) h0 (-b2)) (vBG3 h0 (-a2) h2) 4) < 0 ∧
+    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBG1 (-a0) (-a2) h2) (vBG2 (-a0) h0 (-b2)) (vBG3 h0 (-a2) h2) 7) ∧
+    0 < (ffp (-a0) b0 h0 (-a2) (-b2) h2 s t (vBG1 (-a0) (-a2) h2) (vBG2 (-a0) h0 (-b2)) (vBG3 h0 (-a2) h2) 8) := by
   refine ⟨-1033/200, 143/200, 74/125, -1883/500, -13/100, 122/125, 453/125, 1/5, ?_⟩
   unfold NFShape
   simp only [ffp_0, ffp_1, ffp_2, ffp_3, ffp_4, ffp_5, ffp_6, ffp_7, ffp_8, vSeg1, vSeg2, vSeg3, vBD1, vBD2, vBD3, vDE1, vDE2, vDE3, vBG1, vBG2, vBG3]
@@ -414,10 +414,10 @@ theorem sat_BG_tilt : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0
 /-- The sign hypotheses of `no_z31_Q` on one exact shape (`b + h < 1`, as `sat_seg14`).  (The Gram and `z`-hypotheses are the
 ones to be refuted, so they are not part of this check.) -/
 theorem sat_no_z31_Q : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧
-    0 ≤ mu3a (cQ31 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) ∧ 0 ≤ mu3b (cQ31 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) ∧
-    0 ≤ mu3c (cQ31 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) ∧
-    0 < cmb3 (cQ31 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) 0 ∧ 0 ≤ cmb3 (cQ31 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) 1 ∧
-    cmb3 (cQ31 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) 3 ≤ 0 ∧ cmb3 (cQ31 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) 4 ≤ 0 := by
+    0 ≤ mu3a (cQ31 (-a0) h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) ∧ 0 ≤ mu3b (cQ31 (-a0) h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) ∧
+    0 ≤ mu3c (cQ31 (-a0) h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) ∧
+    0 < cmb3 (cQ31 (-a0) h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) 0 ∧ 0 ≤ cmb3 (cQ31 (-a0) h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) 1 ∧
+    cmb3 (cQ31 (-a0) h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) 3 ≤ 0 ∧ cmb3 (cQ31 (-a0) h0 (-a2) (-b2) h2 s t) (cDG34 (-a0) b0 h0 (-a2) (-b2) h2 s t) (cDG35 (-a0) b0 h0 (-a2) (-b2) h2 s t) 4 ≤ 0 := by
   refine ⟨-4917/1000, 473/1000, 423/1000, -2079/500, -383/1000, 231/250, 4309/1000, 451/1000, ?_⟩
   unfold NFShape
   norm_num [mu3a, mu3b, mu3c, cmb3, cQ31, cDG34, cDG35, lfc]

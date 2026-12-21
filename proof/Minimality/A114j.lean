@@ -69,7 +69,7 @@ theorem n6Tw_le_114j (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sd
   have eq : ⟪F.N 6, Tw x (L0' (sdOf x))⟫ = -(1 - (sdOf x).p * L0' (sdOf x)) * ⟪F.N 6, x 0 - x 1⟫ +
       (((sdOf x).m - (sdOf x).κ) * L0' (sdOf x)) * ⟪F.N 6, x 2 - x 1⟫ +
       (1 + ((sdOf x).h + (sdOf x).κ) * L0' (sdOf x)) * ⟪F.N 6, x 6 - x 1⟫ := by
-    rw [Tw_frame_g c]
+    rw [Tw_frame_g F]
     simp only [inner_add_right, real_inner_smul_right]
   have hK : 0 ≤ (1 - (sdOf x).p * L0' (sdOf x)) * ((sdOf x).lam + (sdOf x).h) +
       (sdOf x).p * (1 + ((sdOf x).h + (sdOf x).κ) * L0' (sdOf x)) := by
@@ -195,7 +195,7 @@ theorem d3xa_j (c : WCtx x F s t)
     rw [this]; module)
   have hx3 := x3_rep96J (x := x)
   have hdl := dlt_zero_c c
-  have hch := hcDD_g c
+  have hch := hcDD_g F
   have gB := gI F 1 (-(sdOf x).p) (-(sdOf x).h) (l96J x + xs0 - 1)
     (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (l96J x + xs0 - 1) * (sdOf x).p))
     (((sdOf x).p + (sdOf x).m + (sdOf x).h) * xs0 - (l96J x + xs0 - 1) * (sdOf x).h)
@@ -308,7 +308,7 @@ theorem d3xb_j (c : WCtx x F s t)
     rw [this]; module)
   have hx3 := x3_rep96J (x := x)
   have hdl := dlt_zero_c c
-  have hch := hcDD_g c
+  have hch := hcDD_g F
   have gB := gI F 1 (-(sdOf x).p) (-(sdOf x).h) (l96J x + xs0 - 1)
     (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (l96J x + xs0 - 1) * (sdOf x).p))
     (((sdOf x).p + (sdOf x).m + (sdOf x).h) * xs0 - (l96J x + xs0 - 1) * (sdOf x).h)
@@ -622,7 +622,7 @@ theorem D_bound_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) (hL : �
     rw [this]; module)
   have hx3 := x3_rep96J (x := x)
   have hdl := dlt_zero_c c
-  have hch := hcDD_g c
+  have hch := hcDD_g F
   have gB := gI F 1 (-(sdOf x).p) (-(sdOf x).h) (r - 1)
     (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (r - 1) * (sdOf x).p))
     (((sdOf x).p + (sdOf x).m + (sdOf x).h) * r - (r - 1) * (sdOf x).h)

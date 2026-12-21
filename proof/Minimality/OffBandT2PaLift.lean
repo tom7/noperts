@@ -38,11 +38,11 @@ theorem obDual_target (Z1 Z2 f rho1 D : ℝ) (hf : 0 < f) (hρ : 0 < rho1) (h1 :
   have hfr : 0 < f * rho1 := mul_pos hf hρ
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simp
-  · simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons]
+  · simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     nlinarith [mul_self_nonneg Z1]
-  · simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons]
+  · simp only [Matrix.cons_val]
     nlinarith [mul_self_nonneg Z2]
-  · simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons]
+  · simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     right
     rcases hZ with h | h
     · left
@@ -51,11 +51,11 @@ theorem obDual_target (Z1 Z2 f rho1 D : ℝ) (hf : 0 < f) (hρ : 0 < rho1) (h1 :
     · right
       have : 0 < Z2 * Z2 := mul_self_pos.2 h
       nlinarith
-  · left; simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons]
+  · left; simp only [Matrix.cons_val]
     positivity
-  · left; simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons]
+  · left; simp only [Matrix.cons_val]
     positivity
-  · right; simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons]
+  · right; simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     nlinarith
 
 /-! ## (3) the lift, generic label -/
@@ -98,7 +98,7 @@ theorem lift_core (x : Sh) (hpa : x.p = x.a) (hqb : 0 ≤ x.q - x.b) (hrc : 0 �
       have := mul_nonneg hΓ0 (h0 7)
       linarith
     · by_cases hi : i = lab
-      · subst hi; simp only [h7, if_false, if_true, zero_add]; linarith
+      · subst hi; simp only [h7, if_false, if_true]; linarith
       · simp only [h7, hi, if_false, add_zero]; exact mul_nonneg hΓ0 (h0 i)
   · intro i h7 hi; simp only [hlam, h7, hi, if_false, add_zero]
   · have hlin : ∀ k, mOf (t2S9 x) (t2R9 x) lam k =
@@ -116,7 +116,6 @@ theorem lift_core (x : Sh) (hpa : x.p = x.a) (hqb : 0 ≤ x.q - x.b) (hrc : 0 �
       intro k
       rw [hlin, hS7, hR7, hlabS, hlabR, hm]
       have := identB Z1 Z2 x.d x.e x.f rho0 rho1 k
-      simp only []
       linear_combination this
     have hD : 0 ≤ Γ * κ + δ := by linarith
     have key := obDual_target Z1 Z2 x.f rho1 (Γ * κ + δ) hf hρ hZ1' hZ2'
@@ -186,13 +185,11 @@ theorem certOK9_C1_pa (x : Sh) (hx : T2F x) (hc : 0 < x.c) (hf : 0 < x.f) (hpa :
   · intro hg
     have hbe := bep_pos x hx hg
     simp only [lamC1, hg, ↓reduceIte, lamC1N]
-    simp only [Matrix.cons_val, Matrix.cons_val_succ, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons]
+    simp only [Matrix.cons_val]
     positivity
   · intro hg
     simp only [lamC1, not_le.2 hg, ↓reduceIte, lamC1P]
-    simp only [Matrix.cons_val, Matrix.cons_val_succ, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons]
+    simp only [Matrix.cons_val]
     positivity
   · exact mOf_C1 x htie
 

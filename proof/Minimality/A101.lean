@@ -718,7 +718,7 @@ theorem sc_q2_c (c : WCtx x F s t) : QQ x / DD x ≤ enU x * lam x * th x ∧
   have hκ0 : 0 ≤ enKa x := a.hκ0
   refine ⟨?_, ?_⟩
   · rw [vecN2 W, hx32] at h5
-    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, iWE, iEW, iIW, iWI,
+    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, iWE, iIW,
       iIE, iWW, e5] at h5
     rw [div_le_iff₀ hD]
     have : F5 x * (QQ x - enU x * lam x * th x * DD x) ≤ 0 := by nlinarith [h5]
@@ -727,7 +727,7 @@ theorem sc_q2_c (c : WCtx x F s t) : QQ x / DD x ≤ enU x * lam x * th x ∧
   · rcases h6 with h6 | ⟨h6, -⟩
     · rw [vecM2 W, hx36] at h6
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-        iWE, iEW, iIW, iWI, iIE, iEE, iWW, e4a, e4b] at h6
+        iWE, iEW, iIW, iIE, iEE, iWW, e4a, e4b] at h6
       rw [div_le_iff₀ hD]
       have : F4 x * (QQ x - (1 - lam x) * (enV4 x * (1 - th x) + enKa x) * DD x) ≤ 0 := by
         have hR : enRR x = enV4 x + enKa x := rfl
@@ -736,7 +736,7 @@ theorem sc_q2_c (c : WCtx x F s t) : QQ x / DD x ≤ enU x * lam x * th x ∧
       nlinarith [mul_pos hF4 (sub_pos.2 hcon)]
     · exfalso
       rw [vecM2 W] at h6
-      simp only [inner_add_left, real_inner_smul_left, iEW, iIE, iEE, e4a, e4b] at h6
+      simp only [inner_add_left, real_inner_smul_left, iIE, iEE, e4a, e4b] at h6
       have hR : enRR x = enV4 x + enKa x := rfl
       rw [hR] at h6
       have : 0 < F4 x * DD x * (enKa x + enV4 x * (1 - th x)) := by
@@ -1940,7 +1940,7 @@ theorem D5_le_101k (c : WCtx x F s t) (ht : t < 1) : 0 < (sdOf x).D5 ∧ (sdOf x
   · show D5 x ≤ enD0 x
     rw [hd0, le_div_iff₀ (mul_pos hp0 hP)]; nlinarith [g5]
 
-theorem Tv_frame_101k (c : WCtx x F s t) (L : ℝ) :
+theorem Tv_frame_101k (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
     A89.Tv x L = -(1 - (sdOf x).p * L) • (x 0 - x 1) + (1 + (sdOf x).m * L) • (x 2 - x 1) +
       ((sdOf x).h * L) • (x 6 - x 1) := by
   unfold A89.Tv
@@ -1965,7 +1965,7 @@ theorem Tn4_101k (c : WCtx x F s t) (L : ℝ) (hL : 0 < L) : ⟪F.N 4, A89.Tv x 
   rw [inner_sub_right, real_inner_smul_right]
   nlinarith [mul_nonneg hL.le (neg_nonneg.2 h1)]
 
-theorem Tn8_101k (c : WCtx x F s t) (L : ℝ)
+theorem Tn8_101k (F : S0xFac 9 s0x_S24 x) (L : ℝ)
     (hL : oblX0 x 3 * L * (1 - WallEdges.lam x) = (1 - WallEdges.lam x) - WallEdges.hh x) :
     oblX0 x 3 * ⟪F.N 8, A89.Tv x L⟫ =
       (oblX0 x 3 + WallEdges.mm x + WallEdges.hh x) * ⟪F.N 8, x 2 - x 1⟫ := by
@@ -2028,7 +2028,7 @@ theorem Tdet53_101k (c : WCtx x F s t) (L : ℝ) :
   have E53 : x 3 - x 5 = (oblX0 x 3 - oblX0 x 5) • (x 0 - x 1) + (oblX2 x 3 - oblX2 x 5) • (x 2 - x 1) +
       (oblX6 x 3 - oblX6 x 5) • (x 6 - x 1) := by
     rw [show x 3 - x 5 = (x 3 - x 1) - (x 5 - x 1) by abel, coord_eq F 3, coord_eq F 5]; module
-  rw [det3_cc E53 hB (Tv_frame_101k c L)]
+  rw [det3_cc E53 hB (Tv_frame_101k F L)]
   simp only [sdOf, pp]; ring
 
 theorem Tdet36_101k (c : WCtx x F s t) (L : ℝ) :
@@ -2039,10 +2039,10 @@ theorem Tdet36_101k (c : WCtx x F s t) (L : ℝ) :
   have E36 : x 6 - x 3 = (-oblX0 x 3) • (x 0 - x 1) + (-oblX2 x 3) • (x 2 - x 1) +
       (1 - oblX6 x 3) • (x 6 - x 1) := by
     rw [show x 6 - x 3 = (x 6 - x 1) - (x 3 - x 1) by abel, coord_eq F 3]; module
-  rw [det3_cc E36 hB (Tv_frame_101k c L)]
+  rw [det3_cc E36 hB (Tv_frame_101k F L)]
   simp only [sdOf, pp]; ring
 
-theorem Tdet36A_101k (c : WCtx x F s t) :
+theorem Tdet36A_101k (F : S0xFac 9 s0x_S24 x) :
     0 < det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 6 - x 3) (x 2 - x 1) (-(x 0 - x 1)) ↔
       0 < (1 - oblX6 x 3) := by
   have hB : x 2 - x 1 = (0 : ℝ) • (x 0 - x 1) + (1 : ℝ) • (x 2 - x 1) + (0 : ℝ) • (x 6 - x 1) := by module
@@ -2194,7 +2194,7 @@ theorem split_z6posS101f (c : WCtx x F s t) (hs : 1 ≤ s) (hz : 0 < z6endS101f 
   have n4 := Tn4_101k c (L0S101f x) hL0
   have n6 := Tn6_101i c (L0S101f x) hL0.le
   have n8 : ⟪F.N 8, A89.Tv x (L0S101f x)⟫ < 0 := by
-    have h := Tn8_101k c _ hLe
+    have h := Tn8_101k F _ hLe
     have hb := (A59.j8_neg_iff F).1 (J8neg_101i c hs)
     have hZ : 0 < oblX0 x 3 + WallEdges.mm x + WallEdges.hh x := by
       have := a.hp; have := a.hm; have := a.hh
@@ -2228,13 +2228,13 @@ theorem split_z6posS101f (c : WCtx x F s t) (hs : 1 ≤ s) (hz : 0 < z6endS101f 
       mul_pos hD hz
     rw [← h] at h2
     exact pos_of_mul_pos_right h2 hZ.le
-  refine A86.shiftSplitLex12536 F c.N.1 hxs hy hf (Tv_frame_101k c (L0S101f x)) ?_ n3 n4 n6
+  refine A86.shiftSplitLex12536 F c.N.1 hxs hy hf (Tv_frame_101k F (L0S101f x)) ?_ n3 n4 n6
     (Or.inl (neg_pos.2 n8)) g53 (Or.inr ⟨g36, Or.inl ?_⟩) z2 z5 z3 z1
   · refine Or.inr ⟨?_, Or.inl ?_⟩
     · rw [n2]; simp
     · rw [inner_neg_right, F.inner_sub, F.zero 2 0 (by decide)]
       linarith [F.neg 2 1 (by decide)]
-  · refine (Tdet36A_101k c).2 ?_
+  · refine (Tdet36A_101k F).2 ?_
     have hs' : oblX6 x 3 = WallEdges.hh x + WallEdges.lam x := by unfold WallEdges.hh; ring
     rw [hs']
     have := hhη
@@ -2297,7 +2297,7 @@ theorem lam_sub_m_lt_p_g (c : WCtx x F s t) : (sdOf x).lam - (sdOf x).m < (sdOf 
   have e3 : oblX2 x 3 = Yf x 3 1 := by simp [Yf, hob]
   rw [e1, e2, e3]; linarith
 
-theorem Tw_frame_g (c : WCtx x F s t) (L : ℝ) :
+theorem Tw_frame_g (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
     Tw x L = -(1 - (sdOf x).p * L) • (x 0 - x 1) + (((sdOf x).m - (sdOf x).κ) * L) • (x 2 - x 1) +
       (1 + ((sdOf x).h + (sdOf x).κ) * L) • (x 6 - x 1) := by
   unfold Tw
@@ -2392,14 +2392,14 @@ theorem n6Tw_g (c : WCtx x F s t) (h1t : 1 ≤ t) {L : ℝ} (hL : L * (sdOf x).v
   rw [nTw]
   exact A90.n6_alg _ _ _ _ _ _ _ _ hε hW6 hMq' a.eR hv hL hμ
 
-theorem hcDD_g (c : WCtx x F s t) : WallEdges.chi x = th x * DD x := by
+theorem hcDD_g (F : S0xFac 9 s0x_S24 x) : WallEdges.chi x = th x * DD x := by
   have hD := (DD_pos F).ne'
   unfold th; field_simp
 
 theorem d6Tw_g (c : WCtx x F s t) (L : ℝ) :
     ⟪x 6 - x 2, Tw x L⟫ = DD x * (1 + L * (sdOf x).κ - (sdOf x).θ) := by
   have hv : x 6 - x 2 = (0:ℝ) • WallEdges.Wv x + (0:ℝ) • (x 0 - x 2) + (1:ℝ) • (x 6 - x 2) := by module
-  rw [hv, Tw_eq, gI F, dlt_zero_c c, hcDD_g c]
+  rw [hv, Tw_eq, gI F, dlt_zero_c c, hcDD_g F]
   simp only [sdOf]; ring
 
 theorem d3Tw_g (c : WCtx x F s t) (L : ℝ) :
@@ -2408,7 +2408,7 @@ theorem d3Tw_g (c : WCtx x F s t) (L : ℝ) :
     unfold WallEdges.Wv; module
   have hD := (DD_pos F).ne'
   have hQ : QQ x = (sdOf x).Q * DD x := by simp only [sdOf]; field_simp
-  rw [hv, Tw_eq, gI F, dlt_zero_c c, hcDD_g c, hQ]
+  rw [hv, Tw_eq, gI F, dlt_zero_c c, hcDD_g F, hQ]
   simp only [sdOf]; ring
 
 theorem d4Tw_g (c : WCtx x F s t) (L : ℝ) :
@@ -2431,7 +2431,7 @@ theorem d4Tw_g (c : WCtx x F s t) (L : ℝ) :
     show _ = enKa x * _; unfold enKa; field_simp
   have hRv : (sdOf x).R = (sdOf x).v + (sdOf x).κ := rfl
   have hR0 : (sdOf x).R0 = (sdOf x).H - (sdOf x).θ := rfl
-  rw [vec4_c c, Tw_eq, gI F, dlt_zero_c c, hH, hQ, hcDD_g c, hL4, hK4, hRv, hR0]
+  rw [vec4_c c, Tw_eq, gI F, dlt_zero_c c, hH, hQ, hcDD_g F, hL4, hK4, hRv, hR0]
   have hθ : th x = (sdOf x).θ := rfl
   rw [hθ]
   linear_combination (-(1 - (sdOf x).θ + L * (sdOf x).κ) * DD x) * hFv
@@ -2560,7 +2560,7 @@ theorem split_z2pos_g (c : WCtx x F s t) (h1t : 1 ≤ t)
     have := R_gt_lam_c a b; have := a.eR; linarith
   have key := A90.r34_alg (sdOf x).p (sdOf x).m (sdOf x).κ (sdOf x).lam (sdOf x).v (sdOf x).D4
     (L0' (sdOf x)) (WallEdges.F4 x) a.hp a.hκm hμ hD4 hFv hLc hRl (lam_sub_m_lt_p_g c) hvD
-  refine A90.split12346 F c.N.1 hxs hy hf (Tw_frame_g c _) hn2 hn3 hn4 hn6 hn8 hz hd3 hd4 hd6 ?_ ?_ ?_
+  refine A90.split12346 F c.N.1 hxs hy hf (Tw_frame_g F _) hn2 hn3 hn4 hn6 hn8 hz hd3 hd4 hd6 ?_ ?_ ?_
   · rw [hp3, hq3]; apply le_of_eq; linear_combination hLc
   · rw [hq3]; linarith
   · rw [ha4, hb4, hp3, hq3]
@@ -2581,7 +2581,7 @@ theorem z2Tw_g (c : WCtx x F s t) (L : ℝ) :
   have hQ : QQ x = (sdOf x).Q * DD x := by simp only [sdOf]; field_simp
   have hH : PP x + th x * WallEdges.chi x = (sdOf x).H * DD x := by
     rw [← en_AA F]; simp only [sdOf]; field_simp
-  rw [← real_inner_smul_left, hv, Tw_eq, gI F, dlt_zero_c c, hH, hQ, hcDD_g c]
+  rw [← real_inner_smul_left, hv, Tw_eq, gI F, dlt_zero_c c, hH, hQ, hcDD_g F]
   have hR0 : (sdOf x).R0 = (sdOf x).H - (sdOf x).θ := rfl
   have hθ : th x = (sdOf x).θ := rfl
   rw [hR0, hθ]; ring
@@ -3241,7 +3241,7 @@ theorem z2TwJ (c : WCtx x F s t) (L : ℝ) :
   have hQ : QQ x = (sdOf x).Q * DD x := by simp only [sdOf]; field_simp
   have hH : PP x + th x * WallEdges.chi x = (sdOf x).H * DD x := by
     rw [← en_AA F]; simp only [sdOf]; field_simp
-  rw [← real_inner_smul_left, hv, Tw_eq, gI F, dlt_zero_c c, hH, hQ, hcDD_g c]
+  rw [← real_inner_smul_left, hv, Tw_eq, gI F, dlt_zero_c c, hH, hQ, hcDD_g F]
   have hR0 : (sdOf x).R0 = (sdOf x).H - (sdOf x).θ := rfl
   have hθ : th x = (sdOf x).θ := rfl
   rw [hR0, hθ]; ring
@@ -3323,7 +3323,7 @@ theorem n4B_neg96J (c : WCtx x F s t) : ⟪F.N 4, x 2 - x 1⟫ < 0 := by
   have a := scA_of_c c
   have e0 := n4Tw_g c 0
   have e1 := n4Tw_g c 1
-  rw [Tw_frame_g c] at e0 e1
+  rw [Tw_frame_g F] at e0 e1
   simp only [inner_add_right, real_inner_smul_right] at e0 e1
   have hA := n4A_pos F
   have hC : ⟪F.N 4, x 6 - x 1⟫ = ⟪F.N 4, x 0 - x 1⟫ := by linarith
@@ -3582,7 +3582,7 @@ theorem D_bound96J (c : WCtx x F s t) (h1t : 1 ≤ t) (hL : ¬ Gen.LexAny F)
     rw [this]; module)
   have hx3 := x3_rep96J (x := x)
   have hdl := dlt_zero_c c
-  have hch := hcDD_g c
+  have hch := hcDD_g F
   have gB := gI F 1 (-(sdOf x).p) (-(sdOf x).h) (r - 1)
     (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (r - 1) * (sdOf x).p))
     (((sdOf x).p + (sdOf x).m + (sdOf x).h) * r - (r - 1) * (sdOf x).h)
@@ -4079,7 +4079,7 @@ theorem Tw_Tp96J (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x
   have e2 : (1 - (sdOf x).p * L0' (sdOf x)) * xV96J x =
       1 + ((sdOf x).h + (sdOf x).κ) * L0' (sdOf x) := by
     unfold xV96J; field_simp
-  rw [Tw_frame_g c, ← e1, ← e2]; unfold Tp; module
+  rw [Tw_frame_g F, ← e1, ← e2]; unfold Tp; module
 
 theorem inner_Tw_Tp96J (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (v : ℝ³) : ⟪v, Tw x (L0' (sdOf x))⟫ = (1 - (sdOf x).p * L0' (sdOf x)) * ⟪v, Tp x (l96J x, xV96J x)⟫ := by
@@ -4154,7 +4154,7 @@ theorem line_neg96J (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdO
   have hX := xV_pos96J c hQ
   have hl1' : 0 < 1 - l96J x := sub_pos.2 hl1
   have v0 : ⟪F.N k, Tp x (l96J x, 0)⟫ < 0 := by
-    rw [tp_inner]; simp only [mul_zero, add_zero]
+    rw [tp_inner]
     rw [F.inner_sub k 0 1, F.inner_sub k 2 1]
     have n1 := F.neg k 1 (by rcases hk with rfl | rfl | rfl <;> decide)
     rcases hk with rfl | rfl | rfl
@@ -4349,7 +4349,7 @@ theorem d3x_96J (c : WCtx x F s t) (h1t : 1 ≤ t)
     rw [this]; module)
   have hx3 := x3_rep96J (x := x)
   have hdl := dlt_zero_c c
-  have hch := hcDD_g c
+  have hch := hcDD_g F
   have gB := gI F 1 (-(sdOf x).p) (-(sdOf x).h) (l96J x + xs0 - 1)
     (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (l96J x + xs0 - 1) * (sdOf x).p))
     (((sdOf x).p + (sdOf x).m + (sdOf x).h) * xs0 - (l96J x + xs0 - 1) * (sdOf x).h)
@@ -4528,7 +4528,6 @@ theorem kpos_101q (c : WCtx x F s t) (hD : 0 < DS101f x) : 0 < -q83BC x := by
   have h := z6I_101i c hD
   rw [A91.z6_gram] at h
   have := (gm_pos83_c c).2.2.2.1
-  simp only [mul_one, mul_zero, add_zero] at h
   linarith
 
 theorem lpos_lt1_101q (c : WCtx x F s t) (hs : 1 ≤ s) : 0 < lS101f x ∧ lS101f x < 1 := by
@@ -4562,7 +4561,7 @@ theorem Tq_decomp_101q (c : WCtx x F s t) (hs : 1 ≤ s) :
   have e2 : (1 - (sdOf x).lam) / (sdOf x).h * ((sdOf x).h * L0S101f x) = lS101f x := by
     have := hη.ne'
     unfold lS101f L0S101f; field_simp
-  rw [Tv_frame_101k c]
+  rw [Tv_frame_101k F]
   have h3 : ((1 - (sdOf x).lam) / (sdOf x).h) • (-(1 - (sdOf x).p * L0S101f x) • (x 0 - x 1) +
       (1 + (sdOf x).m * L0S101f x) • (x 2 - x 1) + ((sdOf x).h * L0S101f x) • (x 6 - x 1)) +
       (xTq101q x - xVq101q x) • (x 2 - x 1) =
@@ -4574,7 +4573,6 @@ theorem Tq_decomp_101q (c : WCtx x F s t) (hs : 1 ≤ s) :
       = xTq101q x := by unfold xVq101q; ring
   rw [e3]
   unfold Tq101q Tp
-  simp only [one_smul]
   module
 
 theorem inner_Tq_101q (c : WCtx x F s t) (hs : 1 ≤ s) (v : ℝ³) :
@@ -5130,7 +5128,7 @@ theorem g36Tq_101q (c : WCtx x F s t) (hs : 1 ≤ s) :
     linear_combination (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)) *
       (-(hpl))
   · rw [det3_cc E36 hB hnB]; ring
-  · refine (Tdet36A_101k c).2 ?_
+  · refine (Tdet36A_101k F).2 ?_
     rw [hs']
     have := hhη
     simp only [sdOf] at this
@@ -5610,7 +5608,7 @@ theorem sc_q2_101b (c : Ctx2b101b x F s t) : QQ x / DD x ≤ enU x * lam x * th 
   have hκ0 : 0 ≤ enKa x := a.hκ0
   refine ⟨?_, ?_⟩
   · rw [vecN2 W, hx32] at h5
-    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, iWE, iEW, iIW, iWI,
+    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, iWE, iIW,
       iIE, iWW, e5] at h5
     rw [div_le_iff₀ hD]
     have : F5 x * (QQ x - enU x * lam x * th x * DD x) ≤ 0 := by nlinarith [h5]
@@ -5619,7 +5617,7 @@ theorem sc_q2_101b (c : Ctx2b101b x F s t) : QQ x / DD x ≤ enU x * lam x * th 
   · rcases h6 with h6 | ⟨h6, -⟩
     · rw [vecM2 W, hx36] at h6
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-        iWE, iEW, iIW, iWI, iIE, iEE, iWW, e4a, e4b] at h6
+        iWE, iEW, iIW, iIE, iEE, iWW, e4a, e4b] at h6
       rw [div_le_iff₀ hD]
       have : F4 x * (QQ x - (1 - lam x) * (enV4 x * (1 - th x) + enKa x) * DD x) ≤ 0 := by
         have hR : enRR x = enV4 x + enKa x := rfl
@@ -5628,7 +5626,7 @@ theorem sc_q2_101b (c : Ctx2b101b x F s t) : QQ x / DD x ≤ enU x * lam x * th 
       nlinarith [mul_pos hF4 (sub_pos.2 hcon)]
     · exfalso
       rw [vecM2 W] at h6
-      simp only [inner_add_left, real_inner_smul_left, iEW, iIE, iEE, e4a, e4b] at h6
+      simp only [inner_add_left, real_inner_smul_left, iIE, iEE, e4a, e4b] at h6
       have hR : enRR x = enV4 x + enKa x := rfl
       rw [hR] at h6
       have : 0 < F4 x * DD x * (enKa x + enV4 x * (1 - th x)) := by
@@ -7033,28 +7031,28 @@ theorem split125046_101e (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
   rcases rows125046 i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
     ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   · refine ⟨-1, lexc_101e z1 ?_ ?_ ?_, lexc_101e g0 ?_ ?_ ?_⟩ <;>
-      simp only [q0_101e, q1_101e, q2_101e, q3_101e, q4_101e, q5_101e, r0_101e, r1_101e, r2_101e, r3_101e,
-        r4_101e, r5_101e, inner_sub_left] <;> ring
+      simp only [q0_101e, q4_101e, q5_101e, r0_101e,
+        r5_101e, inner_sub_left] <;> ring
   · refine ⟨-1, lexc_101e z2 ?_ ?_ ?_, lexc_101e g0 ?_ ?_ ?_⟩ <;>
-      simp only [q0_101e, q1_101e, q2_101e, q3_101e, q4_101e, q5_101e, r0_101e, r1_101e, r2_101e, r3_101e,
-        r4_101e, r5_101e, inner_sub_left] <;> ring
+      simp only [q0_101e, q1_101e, q4_101e, q5_101e, r0_101e,
+        r5_101e, inner_sub_left] <;> ring
   · refine ⟨-1, lexc_101e z2 ?_ ?_ ?_, lexc_101e g1 ?_ ?_ ?_⟩ <;>
-      simp only [q0_101e, q1_101e, q2_101e, q3_101e, q4_101e, q5_101e, r0_101e, r1_101e, r2_101e, r3_101e,
-        r4_101e, r5_101e, inner_sub_left] <;> ring
+      simp only [q1_101e, q4_101e, q5_101e, r1_101e,
+        r5_101e, inner_sub_left] <;> ring
   · refine ⟨-1, lexc_101e z5 ?_ ?_ ?_, lexc_101e g1 ?_ ?_ ?_⟩ <;>
-      simp only [q0_101e, q1_101e, q2_101e, q3_101e, q4_101e, q5_101e, r0_101e, r1_101e, r2_101e, r3_101e,
-        r4_101e, r5_101e, inner_sub_left] <;> ring
+      simp only [q1_101e, q2_101e, q4_101e, q5_101e, r1_101e,
+        r5_101e, inner_sub_left] <;> ring
   · refine ⟨-1, lexc_101e z5 ?_ ?_ ?_, lexc_101e g2 ?_ ?_ ?_⟩ <;>
-      simp only [q0_101e, q1_101e, q2_101e, q3_101e, q4_101e, q5_101e, r0_101e, r1_101e, r2_101e, r3_101e,
-        r4_101e, r5_101e, inner_sub_left] <;> ring
+      simp only [q2_101e, q4_101e, q5_101e, r2_101e,
+        r5_101e, inner_sub_left] <;> ring
   · refine ⟨-1, lexc_101e z0 ?_ ?_ ?_, lexc_101e g2 ?_ ?_ ?_⟩ <;>
-      simp only [q0_101e, q1_101e, q2_101e, q3_101e, q4_101e, q5_101e, r0_101e, r1_101e, r2_101e, r3_101e,
-        r4_101e, r5_101e, inner_sub_left] <;> ring
+      simp only [q2_101e, q3_101e, q4_101e, q5_101e, r2_101e,
+        r5_101e, inner_sub_left] <;> ring
   · refine ⟨-1, lexc_101e z0 ?_ ?_ ?_, lexc_101e g3 ?_ ?_ ?_⟩ <;>
-      simp only [q0_101e, q1_101e, q2_101e, q3_101e, q4_101e, q5_101e, r0_101e, r1_101e, r2_101e, r3_101e,
-        r4_101e, r5_101e, inner_sub_left] <;> ring
+      simp only [q3_101e, q4_101e, q5_101e, r3_101e,
+        r5_101e, inner_sub_left] <;> ring
   · refine ⟨1, lexc_101e z6 ?_ ?_ ?_, lexc_101e g4 ?_ ?_ ?_⟩ <;>
-      simp only [q0_101e, q1_101e, q2_101e, q3_101e, q4_101e, q5_101e, r0_101e, r1_101e, r2_101e, r3_101e,
+      simp only [q4_101e, q5_101e,
         r4_101e, r5_101e, inner_sub_left] <;> ring
 
 /-- facet table for `pat125046`, abstract in the three lex vectors. -/
@@ -7448,7 +7446,7 @@ theorem z3le6_101e (c : Ctx2b101b x F s t) : ⟪x 3 - x 6, x 4 - x 0⟫ ≤ 0 :=
   · rw [real_inner_comm]; exact h6
   · exfalso
     rw [vecM2 W] at h6
-    simp only [inner_add_left, real_inner_smul_left, iEW, iIE, iEE, e4a, e4b] at h6
+    simp only [inner_add_left, real_inner_smul_left, iIE, iEE, e4a, e4b] at h6
     have hR : enRR x = enV4 x + enKa x := rfl
     rw [hR] at h6
     have : 0 < F4 x * DD x * (enKa x + enV4 x * (1 - th x)) := by
@@ -7579,7 +7577,7 @@ theorem z63_101l (F : S0xFac 9 s0x_S24 x) :
       hWW, hEE]
     ring
   · rw [e]
-    simp only [inner_sub_left, real_inner_smul_left, hWE, hEW, hEE]
+    simp only [inner_sub_left, real_inner_smul_left, hWE, hEE]
     ring
 
 theorem lex_mul_101l {k a0 a1 a2 b0 b1 b2 : ℝ} (hk : 0 < k) (h : LexPos3 a0 a1 a2)
@@ -8142,8 +8140,8 @@ theorem n6Tw_le_101s (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sd
   have hL1 : L0' (sdOf x) ≤ 1 := by
     have : 0 < (sdOf x).m - (sdOf x).κ := sub_pos.2 a.hκm
     nlinarith [sub_pos.2 hμ]
-  rw [Tw_frame_g c, hp]
-  simp only [inner_add_right, real_inner_smul_right, inner_neg_right, ← neg_smul, real_inner_smul_right]
+  rw [Tw_frame_g F, hp]
+  simp only [inner_add_right, real_inner_smul_right, real_inner_smul_right]
   have hK : 0 ≤ (1 - L0' (sdOf x)) * ((sdOf x).lam + (sdOf x).h) + 1 +
       ((sdOf x).h + (sdOf x).κ) * L0' (sdOf x) := by
     have := a.hh; have := a.hκ0
@@ -8238,7 +8236,7 @@ theorem split_z2pos_101s (c : WCtx x F s t) (hn6le : ⟪F.N 6, Tw x (L0' (sdOf x
     have := R_gt_lam_c a b; have := a.eR; linarith
   have key := A90.r34_alg (sdOf x).p (sdOf x).m (sdOf x).κ (sdOf x).lam (sdOf x).v (sdOf x).D4
     (L0' (sdOf x)) (WallEdges.F4 x) a.hp a.hκm hμ hD4 hFv hLc hRl (lam_sub_m_lt_p_g c) hvD
-  refine split12346n_le_101s F c.N.1 hA4 hA6 hxs hy hf (Tw_frame_g c _) hn2 hn3 hn4.le hn6 hn8 hz hd3 hd4 hd6 ?_ ?_ ?_
+  refine split12346n_le_101s F c.N.1 hA4 hA6 hxs hy hf (Tw_frame_g F _) hn2 hn3 hn4.le hn6 hn8 hz hd3 hd4 hd6 ?_ ?_ ?_
   · rw [hp3, hq3]; apply le_of_eq; linear_combination hLc
   · rw [hq3]; linarith
   · rw [ha4, hb4, hp3, hq3]
@@ -8563,7 +8561,7 @@ theorem G2_pos_101u (c : WCtx x F s t) : 0 < ⟪x 3 - x 2, x 6 - x 1⟫ := by
     unfold WallEdges.Wv; module
   have hZ : ((sdOf x).p + (sdOf x).m + (sdOf x).h) * ⟪x 3 - x 2, x 6 - x 1⟫ =
       QQ x + WallEdges.lam x * DD x * ((sdOf x).p * (1 - th x) + (sdOf x).m) := by
-    rw [← real_inner_smul_right, hC, hx32, gI F, dlt_zero_c c, hcDD_g c]
+    rw [← real_inner_smul_right, hC, hx32, gI F, dlt_zero_c c, hcDD_g F]
     simp only [sdOf, pp]
     ring
   have hD := DD_pos F
@@ -9217,35 +9215,35 @@ theorem claim5_101h (c : W3 x F s t) (hp : (1 - (sdOf x).lam) * (sdOf x).v ≤ (
   rcases rowsC i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
     ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   · refine ⟨-1, ?_, ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rc5, rs0, rs1, rs2, rs3, rs4, rs5]
+      simp only [rc0, rc3, rc5, rs0, rs3]
     · exact Or.inl (by linarith)
     · exact lexN_101h _ _ _ _ _ _ (by linarith)
   · refine ⟨-1, ?_, ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rc5, rs0, rs1, rs2, rs3, rs4, rs5]
+      simp only [rc0, rc1, rc3, rc5, rs0, rs3]
     · exact Or.inl (by linarith)
     · exact lexN_101h _ _ _ _ _ _ (by linarith)
   · refine ⟨-1, ?_, ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rc5, rs0, rs1, rs2, rs3, rs4, rs5]
+      simp only [rc1, rc3, rc5, rs1, rs3]
     · exact Or.inl (by linarith)
     · exact lexN_101h _ _ _ _ _ _ (by linarith)
   · refine ⟨-1, ?_, ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rc5, rs0, rs1, rs2, rs3, rs4, rs5]
+      simp only [rc1, rc2, rc3, rc5, rs1, rs3]
     · exact Or.inl (by linarith)
     · exact lexN_101h _ _ _ _ _ _ (by linarith)
   · refine ⟨-1, ?_, ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rc5, rs0, rs1, rs2, rs3, rs4, rs5]
+      simp only [rc2, rc3, rc5, rs2, rs3]
     · exact Or.inl (by linarith)
     · exact lexA_101h _ _ _ _ _ _ (by rw [dz]; ring) (by linarith)
   · refine ⟨-1, ?_, ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rc5, rs0, rs1, rs2, rs3, rs4, rs5]
+      simp only [rc2, rc3, rc5, rs2, rs3]
     · exact Or.inl (by linarith)
     · exact lexA_101h _ _ _ _ _ _ (by rw [dz]; ring) (by linarith)
   · refine ⟨1, ?_, ?_⟩ <;>
-      simp only [rc0, rc1, rc2, rc3, rc4, rc5, rs0, rs1, rs2, rs3, rs4, rs5]
+      simp only [rc3, rc4, rc5, rs3, rs4]
     · exact Or.inr ⟨by rw [hwM]; ring, Or.inr ⟨by rw [hN]; ring, by linarith⟩⟩
     · exact lexN_101h _ _ _ _ _ _ (by linarith)
   · refine ⟨-1, ?_, ?_⟩ <;>
-      simp only [rc0, rc1, rc3, rc5, rs1, rs3, rs5]
+      simp only [rc0, rc3, rc5, rs3, rs5]
     · exact Or.inl (by linarith)
     · exact lexN_101h _ _ _ _ _ _ (by linarith)
 

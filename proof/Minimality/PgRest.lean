@@ -402,8 +402,8 @@ theorem Tneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
   -- scalar facts
   have hNR := C.hNP
   rw [hRP, real_inner_smul_right, hNN] at hNR
-  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, eAA, eBB, eCC, eAB, eAC,
-    eBC, eBA, eCA, eCB] at hNR
+  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, eAA, eCC, eAC,
+    eBC, eBA, eCA] at hNR
   have hNR' : Yf x 5 1 * (gI x + w * gK x) = (p - 1) * (gG x - w * gJ x) + Yf x 5 2 * (w * gY x - gJ x) := by
     have hd : Yf x 5 0 = p := by linarith
     rw [hd] at hNR
@@ -416,8 +416,8 @@ theorem Tneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
     have := hRH
     rw [hRP, real_inner_smul_left] at this
     exact nonneg_of_mul_nonneg_right this hp
-  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, eAA, eBB, eCC, eAB, eAC,
-    eBC, eBA, eCA, eCB] at hRH2
+  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, eAA, eAB,
+    eCA, eCB] at hRH2
   have hz2 := hz6
   rw [hRP, real_inner_smul_right] at hz2
   have hz3 : 0 < ⟪x 6 - x 1, (x 0 - x 1) + w • (x 6 - x 1)⟫ := pos_of_mul_pos_right hz2 hp.le

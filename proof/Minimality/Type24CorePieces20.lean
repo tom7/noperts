@@ -395,25 +395,25 @@ example :
       ¬ WallE_cell0164_t3_03_43 x F := by
   have T : Type24 ex20_x := type24OfFac ex20_F
   have hdet : det24 ex20_x = 1 := by
-    simp [det24, vol3, det3, cross, ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
+    simp [det24, vol3, ex20_x]
   have ha3 : oblX0 ex20_x 3 = 1 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX0, vol3, hdet]; simp [ex20_x]
   have hb3 : oblX2 ex20_x 3 = 3/4 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX2, vol3, hdet]; simp [ex20_x]
   have hc3 : oblX6 ex20_x 3 = 15/16 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX6, vol3, hdet]; simp [ex20_x]
   have ha4 : oblX0 ex20_x 4 = 5/4 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX0, vol3, hdet]; simp [ex20_x]
   have hb4 : oblX2 ex20_x 4 = 1/4 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX2, vol3, hdet]; simp [ex20_x]
   have hc4 : oblX6 ex20_x 4 = 1 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX6, vol3, hdet]; simp [ex20_x]
   have ha5 : oblX0 ex20_x 5 = 25/44 := by
-    rw [oblX0, vol3, hdet]; simp [det3, cross, ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX0, vol3, hdet]; simp [ex20_x]
   have hb5 : oblX2 ex20_x 5 = 1 := by
-    rw [oblX2, vol3, hdet]; simp [det3, cross, ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX2, vol3, hdet]; simp [ex20_x]
   have hc5 : oblX6 ex20_x 5 = 1/16 := by
-    rw [oblX6, vol3, hdet]; simp [det3, cross, ex20_x, PiLp.inner_apply, Fin.sum_univ_three]
+    rw [oblX6, vol3, hdet]; simp [ex20_x]
   have hw3 : omega3 ex20_x = 11/16 := by norm_num [omega3, ha3, hb3, hc3]
   have hw4 : omega4 ex20_x = 5 := by simp [omega4, ha4, hb4, hc4]
   have hw5 : omega5 ex20_x = 100/11 := by norm_num [omega5, ha5, hb5, hc5]

@@ -36,30 +36,30 @@ theorem z_of_div {α s : ℝ} (hs : 0 < s) : (α / s) * s = α := div_mul_cancel
 
 theorem crow_C4a (x : Fin 7 → ℝ³) : crow x 4 0 5 =
     ((-(oblX2 x 4)*(oblX6 x 5) + (oblX6 x 4)*(oblX2 x 5)) + (omega3 x)*(-(oblX6 x 4)*(oblX0 x 5) - (oblX6 x 5) + (oblX6 x 4) + (oblX0 x 4)*(oblX6 x 5))) * Dd x + (-(-((oblX6 x 4)*(oblX0 x 5) + (oblX6 x 5) - (oblX6 x 4) - (oblX0 x 4)*(oblX6 x 5) + (oblX2 x 5) - (oblX2 x 4) - (oblX0 x 4)*(oblX2 x 5) + (oblX2 x 4)*(oblX0 x 5)))) * F1a x := by
-  simp [crow, cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [crow, cr, crimF, cd3, xi0, xi1, xi2]; ring
 
 theorem crow_C6a (x : Fin 7 → ℝ³) : crow x 6 4 5 =
     (((oblX2 x 4)*((oblX6 x 5)-1) - ((oblX6 x 4)-1)*(oblX2 x 5)) + (omega3 x)*(((oblX6 x 4)-1)*(oblX0 x 5) - (oblX0 x 4)*((oblX6 x 5)-1))) * Dd x + (-(-(-((oblX6 x 4)-1)*(oblX0 x 5) + (oblX0 x 4)*((oblX6 x 5)-1) + (oblX0 x 4)*(oblX2 x 5) - (oblX2 x 4)*(oblX0 x 5)))) * F1a x := by
-  simp [crow, cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [crow, cr, crimF, cd3, xi0, xi1, xi2]; ring
 
 theorem crow_C6b (x : Fin 7 → ℝ³) : crow x 6 4 3 =
     (((oblX2 x 4)*((oblX6 x 3)-1) - ((oblX6 x 4)-1)*(oblX2 x 3)) + (omega3 x)*(((oblX6 x 4)-1)*(oblX0 x 3) - (oblX0 x 4)*((oblX6 x 3)-1))) * Dd x + (-(-(-((oblX6 x 4)-1)*(oblX0 x 3) + (oblX0 x 4)*((oblX6 x 3)-1) + (oblX0 x 4)*(oblX2 x 3) - (oblX2 x 4)*(oblX0 x 3)))) * F1a x := by
-  simp [crow, cr, crimF, cd3, xi0, xi1, xi2] <;> ring
+  simp [crow, cr, crimF, cd3, xi0, xi1, xi2]; ring
 
 /-- crow 6 4 0 ≤ 0 gives the cut at `z = α/s` (needs `s > 0`; the hypothesis is the positive-slope case). -/
 theorem cut_V2 (x : Fin 7 → ℝ³) (hs : 0 < ((oblX0 x 4)+(oblX2 x 4)+(oblX6 x 4)-1)) (h : crow x 6 4 0 ≤ 0) :
     0 ≤ cutRow x ((((omega3 x)*((oblX0 x 4)+(oblX6 x 4)-1) - (oblX2 x 4))) / ((oblX0 x 4)+(oblX2 x 4)+(oblX6 x 4)-1)) :=
-  cut_of_crow (s := ((oblX0 x 4)+(oblX2 x 4)+(oblX6 x 4)-1)) (by rw [crow_V2] <;> ring) hs (z_of_div hs) h
+  cut_of_crow (s := ((oblX0 x 4)+(oblX2 x 4)+(oblX6 x 4)-1)) (by rw [crow_V2]; ring) hs (z_of_div hs) h
 
 /-- crow 0 2 4 ≤ 0 gives the cut at `z = α/s` (needs `s > 0`; the hypothesis is the positive-slope case). -/
 theorem cut_T4 (x : Fin 7 → ℝ³) (hs : 0 < ((oblX0 x 4)+(oblX2 x 4)+(oblX6 x 4)-1)) (h : crow x 0 2 4 ≤ 0) :
     0 ≤ cutRow x ((((oblX6 x 4)*(1+(omega3 x)))) / ((oblX0 x 4)+(oblX2 x 4)+(oblX6 x 4)-1)) :=
-  cut_of_crow (s := ((oblX0 x 4)+(oblX2 x 4)+(oblX6 x 4)-1)) (by rw [crow_T4] <;> ring) hs (z_of_div hs) h
+  cut_of_crow (s := ((oblX0 x 4)+(oblX2 x 4)+(oblX6 x 4)-1)) (by rw [crow_T4]; ring) hs (z_of_div hs) h
 
 /-- crow 0 2 5 ≤ 0 gives the cut at `z = α/s` (needs `s > 0`; the hypothesis is the positive-slope case). -/
 theorem cut_T5 (x : Fin 7 → ℝ³) (hs : 0 < ((oblX0 x 5)+(oblX2 x 5)+(oblX6 x 5)-1)) (h : crow x 0 2 5 ≤ 0) :
     0 ≤ cutRow x ((((oblX6 x 5)*(1+(omega3 x)))) / ((oblX0 x 5)+(oblX2 x 5)+(oblX6 x 5)-1)) :=
-  cut_of_crow (s := ((oblX0 x 5)+(oblX2 x 5)+(oblX6 x 5)-1)) (by rw [crow_T5] <;> ring) hs (z_of_div hs) h
+  cut_of_crow (s := ((oblX0 x 5)+(oblX2 x 5)+(oblX6 x 5)-1)) (by rw [crow_T5]; ring) hs (z_of_div hs) h
 
 /-- crow 4 0 5 ≤ 0 gives the cut at `z = α/s` (needs `s > 0`; the hypothesis is the positive-slope case). -/
 theorem cut_C4a (x : Fin 7 → ℝ³) (hs : 0 < -((oblX6 x 4)*(oblX0 x 5) + (oblX6 x 5) - (oblX6 x 4) - (oblX0 x 4)*(oblX6 x 5) + (oblX2 x 5) - (oblX2 x 4) - (oblX0 x 4)*(oblX2 x 5) + (oblX2 x 4)*(oblX0 x 5))) (h : crow x 4 0 5 ≤ 0) :

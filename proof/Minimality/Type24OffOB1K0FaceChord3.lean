@@ -56,8 +56,7 @@ theorem k0fc_hoff_lem (N e0 e3 e6 : ℝ³) (h03 : ⟪e0, e3⟫ = 0) (h06 : ⟪e0
   have h30 : ⟪e3, e0⟫ = 0 := by rw [real_inner_comm]; exact h03
   have h60 : ⟪e6, e0⟫ = 0 := by rw [real_inner_comm]; exact h06
   have h63 : ⟪e6, e3⟫ = 0 := by rw [real_inner_comm]; exact h36
-  simp only [inner_add_right, inner_sub_right, real_inner_smul_right, h03, h06, h36, h30, h60,
-    h63] at h
+  simp only [inner_add_right, inner_sub_right, real_inner_smul_right, h03, h06, h36, h30] at h
   have : ⟪N, e6⟫ * (⟪e0, e0⟫ * ⟪e3, e3⟫ * (A + B)) = 0 := by linear_combination -h
   rcases mul_eq_zero.mp this with h1 | h1
   · exact hφ h1
@@ -137,8 +136,8 @@ theorem k0fc_depth_eq {x : Fin 7 → ℝ³} (k0fc_cA k0fc_cB k0fc_cC : Fin 7 →
       + ⟪x q - x 4, (x 0 - x 4) + (⟪x 0 - x 4, x 0 - x 4⟫ / (2 * ⟪x 3 - x 4, x 3 - x 4⟫)) • (x 3 - x 4)⟫ := by
     rw [← inner_add_left]; congr 1; abel
   rw [e1, hv q]
-  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, h03, h06,
-    h36, h30, h60, h63]
+  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, h03,
+    h30, h60, h63]
   field_simp
   ring
 

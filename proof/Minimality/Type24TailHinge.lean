@@ -1091,7 +1091,7 @@ theorem q0_TH_strict {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
     have h0 : lqDet Y 2 3 (qBase Y) = 0 := by
       simp only [lqDet, qBase, zmod5_add1'', c04625_eval', rho240_eq_smul Y, rho418_eq_smul Y,
         Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val, Pi.add_apply, Pi.smul_apply, Pi.sub_apply, Pi.neg_apply, smul_eq_mul]; ring
+        Matrix.cons_val, Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
     have hd : lqDet Y 2 3 (Y 0 - Y 6) = (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det := by
       simp only [lqDet, zmod5_add1'', c04625_eval', Matrix.det_fin_three, Matrix.of_apply,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring

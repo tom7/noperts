@@ -374,7 +374,7 @@ theorem shape4_rupert (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
 theorem id_frame : (0 : ℝ) < (1 : Matrix (Fin 3) (Fin 3) ℝ).det ∧
     ∀ a b : Fin 3, a ≠ b → ((1 : Matrix (Fin 3) (Fin 3) ℝ)ᵀ * 1 : Matrix (Fin 3) (Fin 3) ℝ) a b ≤ 0 := by
   refine ⟨by simp, fun a b hab => ?_⟩
-  simp [Matrix.one_apply, hab]
+  simp [hab]
 
 theorem shape4_rupert_id : IsRupert (Y.image (emb (1 : Matrix (Fin 3) (Fin 3) ℝ))) :=
   shape4_rupert 1 id_frame.1 id_frame.2

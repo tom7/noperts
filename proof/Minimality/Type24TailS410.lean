@@ -561,7 +561,7 @@ theorem r34v1_pos_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : Cba
       Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0, Y1, Y2, Y6]; ring
   have hc34 : 0 < Y 3 2 - Y 4 2 := by
     have h0 : Y 3 2 - Y 4 2 = (s - 1) * Y 4 2 + t * Y 5 2 := by
-      have := h3c 2; rw [Y0] at this; simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
+      have := h3c 2; rw [Y0] at this; simp only [
         Matrix.cons_val] at this; linarith
     rw [h0]
     exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) hc4.le) (mul_pos ht hc5)

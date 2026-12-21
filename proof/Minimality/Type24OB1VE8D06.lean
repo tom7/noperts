@@ -60,8 +60,8 @@ theorem ve8_D06_piece (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hC : CbarI
 theorem ve8_D06_ip (y0 y2 y6 : ℝ³) (a b d : ℝ) :
     ⟪y0 - y6, a • y0 + b • y2 + d • y6⟫ = a * ⟪y0, y0⟫ + b * ⟪y0, y2⟫ + d * ⟪y0, y6⟫
       - a * ⟪y0, y6⟫ - b * ⟪y2, y6⟫ - d * ⟪y6, y6⟫ := by
-  simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
-    real_inner_smul_left, real_inner_smul_right]
+  simp only [inner_add_right, inner_sub_left,
+    real_inner_smul_right]
   rw [real_inner_comm y0 y6, real_inner_comm y2 y6]
   ring
 

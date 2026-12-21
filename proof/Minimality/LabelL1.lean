@@ -122,7 +122,7 @@ theorem a191_norm26_alpha_sub_alpha'' :
       lgamma a₃ b₃ c₃ a₅ b₅ c₅ * lu4 a₃ b₃ c₃ a₄ b₄ c₄ := by
   simp only [lalpha, lalpha_raw, lbeta, lgamma, lu1, lu4, det2_12,
     ln26, ln40, ln52, ln64, le26, le40, le52, le64, lc, lx0, lx2, lx4, lx5, lx6,
-    cross3_apply_0, cross3_apply_1, cross3_apply_2, Pi.sub_apply,
+    cross3_apply_1, cross3_apply_2, Pi.sub_apply,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
@@ -209,7 +209,7 @@ lemma a191_det3_e40_e52_c :
     Farkas3D.det3 (le40 a₄ b₄ c₄) (le52 a₅ b₅ c₅) (lc a₃ b₃ c₃) * a₃ =
       lu1 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ := by
   simp only [lu1, det2_12, ln40, ln52, le40, le52, lc, lx0, lx2, lx4, lx5,
-    Farkas3D.det3_eq, cross3_apply_0, cross3_apply_1, cross3_apply_2,
+    Farkas3D.det3_eq, cross3_apply_1, cross3_apply_2,
     Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
@@ -402,7 +402,7 @@ theorem a191_blk_all (σ G_d : Fin 3 → ℝ) :
     ext k
     have hk : k = 0 ∨ k = 1 ∨ k = 2 := by fin_cases k <;> simp
     rcases hk with rfl | rfl | rfl <;>
-      simp only [lbeta, lv4, lv1, det2_12, ln05, ln52, ln64, ln40, le05, le52, le64, le40,
+      simp only [lbeta, lv4, lv1, det2_12, ln05, ln52, ln64, le05, le52, le64,
         lc, lx0, lx2, lx4, lx5, lx6, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
         cross3_apply_0, cross3_apply_1, cross3_apply_2,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;>

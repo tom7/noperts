@@ -144,8 +144,7 @@ theorem spa5_cramer {e4 e5 e6 v : ℝ³} (hK : det3 e4 e5 e6 ≠ 0) :
   ext i
   have key : det3 e4 e5 e6 * v i = det3 v e5 e6 * e4 i + det3 e4 v e6 * e5 i + det3 e4 e5 v * e6 i := by
     fin_cases i <;>
-    · simp only [det3_expand, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial,
-        cross, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+    · simp only [det3_expand]
       simp
       ring
   simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]

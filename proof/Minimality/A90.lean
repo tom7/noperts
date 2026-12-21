@@ -409,8 +409,8 @@ theorem ipB (W E a : ℝ³) (l k : ℝ) (hWE : ⟪W, E⟫ = 0) (haW : ⟪a, W⟫
 theorem ipC (W E a : ℝ³) (k : ℝ) (hWE : ⟪W, E⟫ = 0) (haW : ⟪a, W⟫ = 0) :
     ⟪E - a, W + k • E⟫ = k * ⟪E, E⟫ - k * ⟪a, E⟫ := by
   have hEW : ⟪E, W⟫ = 0 := by rw [real_inner_comm]; exact hWE
-  simp only [inner_add_left, inner_sub_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-    hWE, hEW, haW]
+  simp only [inner_sub_left, inner_add_right, real_inner_smul_right,
+    hEW, haW]
   ring
 
 theorem ipA (W E a d : ℝ³) (q r k : ℝ) (hWE : ⟪W, E⟫ = 0) (haW : ⟪a, W⟫ = 0) :
@@ -418,7 +418,7 @@ theorem ipA (W E a d : ℝ³) (q r k : ℝ) (hWE : ⟪W, E⟫ = 0) (haW : ⟪a, 
       q * (k * ⟪a, E⟫) + r * (k * ⟪a, E⟫ - k * ⟪E, E⟫) + ⟪d, W + k • E⟫ := by
   have hEW : ⟪E, W⟫ = 0 := by rw [real_inner_comm]; exact hWE
   simp only [inner_add_left, inner_sub_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-    hWE, hEW, haW]
+    hEW, haW]
   ring
 
 theorem z_facts (c : Ctx x F s t) (k : ℝ) :
