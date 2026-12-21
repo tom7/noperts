@@ -220,11 +220,15 @@ theorem tri234_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
   have hSA : 0 < (s + t - 1) * A := mul_pos hS hA0
   -- coefficient facts
   have c0 : 0 < t * R * (1 + lam * f) - (s + t - 1) * A * f := by
-    nlinarith [mul_lt_mul_of_pos_left hρ hf, mul_pos hK (by linarith : (0 : ℝ) < d + f),
-      mul_pos hK (mul_pos hl hf)]
+    have h : 0 < d * (t * R * (1 + lam * f) - (s + t - 1) * A * f) := by
+      linarith only [mul_lt_mul_of_pos_left hρ hf, mul_pos hK (add_pos hd hf)]
+    exact pos_of_mul_pos_right h hd.le
   have c1 : 0 < t * R * lam - (s + t - 1) * A := by
-    nlinarith [mul_pos hd hSA]
-  have c5 : 0 < t * R * (lam * d - 1) - d * ((s + t - 1) * A) := by nlinarith
+    have h : 0 < d * (t * R * lam - (s + t - 1) * A) := by
+      linarith only [hρ, hK]
+    exact pos_of_mul_pos_right h hd.le
+  have c5 : 0 < t * R * (lam * d - 1) - d * ((s + t - 1) * A) := by
+    linarith only [hρ]
   -- facet signs
   have f0 : 0 < ⟪F.N 0, frT x s t A R⟫ := by
     obtain ⟨-, -, h5, R6, -⟩ := OffBandT2X0Final.v5_rel F h6 h1 hx3 0
@@ -254,10 +258,8 @@ theorem tri234_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
     obtain ⟨-, -, -, R6, -⟩ := OffBandT2X0Final.v5_rel F h6 h1 hx3 4
     rw [F.zero 4 4 (by decide), F.zero 4 6 (by decide)] at R6
     have e52 : F.f 4 (x 5) = F.f 4 (x 2) := by
-      have : lam * (F.f 4 (x 5) - F.f 4 (x 2)) = 0 := by linarith
-      rcases mul_eq_zero.1 this with h | h
-      · exact absurd h hl.ne'
-      · linarith
+      have h : lam * (F.f 4 (x 5) - F.f 4 (x 2)) = 0 := by linarith only [R6]
+      exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hl.ne')
     rw [frT_inner, F.zero 4 0 (by decide), F.zero 4 4 (by decide), e52]; ring
   have f4' : 0 < ⟪F.N 4, x 0 - x 1⟫ := by
     rw [F.inner_sub, F.zero 4 0 (by decide)]; linarith [F.neg 4 1 (by decide)]
@@ -287,15 +289,13 @@ theorem tri234_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
       linear_combination (-(t * R * (t - 1))) * R6 + t * R * R3
     have : (s + t - 1) * ⟪F.N 7, frT x s t A R⟫ < 0 := by
       rw [hv]; exact mul_neg_of_pos_of_neg h7 (F.neg 7 5 (by decide))
-    by_contra hc; push Not at hc; nlinarith
+    exact neg_of_mul_neg_right this hS.le
   have f8 : ⟪F.N 8, frT x s t A R⟫ < 0 := by
     obtain ⟨-, -, -, R6, R3⟩ := OffBandT2X0Final.v5_rel F h6 h1 hx3 8
     simp only [F.zero 8 3 (by decide), F.zero 8 4 (by decide), F.zero 8 6 (by decide)] at R6 R3
     have e52 : F.f 8 (x 5) = F.f 8 (x 2) := by
-      have : lam * (F.f 8 (x 5) - F.f 8 (x 2)) = 0 := by linarith
-      rcases mul_eq_zero.1 this with h | h
-      · exact absurd h hl.ne'
-      · linarith
+      have h : lam * (F.f 8 (x 5) - F.f 8 (x 2)) = 0 := by linarith only [R6]
+      exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hl.ne')
     have hv : ⟪F.N 8, frT x s t A R⟫ = t * R * F.f 8 (x 0) := by
       rw [frT_inner, F.zero 8 4 (by decide), e52]; ring
     rw [hv]; exact mul_neg_of_pos_of_neg hK (F.neg 8 0 (by decide))
@@ -322,11 +322,12 @@ theorem tri234_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
     have hneg : f * (t - 1) * (s + t - 1) * A - t * (t - 1) * (e + lam * f) * R < 0 := by
       have k1 : f * ((s + t - 1) * A) < t * R * (e + lam * f) := by
         have kd : d * (f * ((s + t - 1) * A)) < d * (t * R * (e + lam * f)) := by
-          nlinarith [mul_lt_mul_of_pos_left hρ hf, mul_pos hK (by nlinarith : (0 : ℝ) < d * e + f)]
+          have hde : 0 < d * e := mul_pos hd (zero_lt_one.trans he)
+          linarith only [mul_lt_mul_of_pos_left hρ hf, mul_pos hK (add_pos hde hf)]
         exact lt_of_mul_lt_mul_left kd hd.le
-      nlinarith [mul_lt_mul_of_pos_left k1 (by linarith : (0 : ℝ) < t - 1)]
+      linarith only [mul_lt_mul_of_pos_left k1 (sub_pos.2 ht)]
     have htw : 0 < t * (t - 1) * (d + e + f - 1) := mul_pos (mul_pos (by linarith) (by linarith)) hW
-    by_contra hc; push Not at hc; nlinarith [mul_nonneg htw.le hc]
+    exact neg_of_mul_neg_right (hid.symm ▸ (hneg)) htw.le
   have k34 : ⟪x 3 - x 4, x 0 - x 1⟫ < 0 := by
     have hid : t * (t - 1) * (d + e + f - 1) * ⟪x 3 - x 4, x 0 - x 1⟫ =
         -((e - 1) * (s - 1) * (s + t - 1) * A) := by
@@ -335,7 +336,7 @@ theorem tri234_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
     have hpos : 0 < (e - 1) * (s - 1) * (s + t - 1) * A :=
       mul_pos (mul_pos (mul_pos (by linarith) (by linarith)) hS) hA0
     have htw : 0 < t * (t - 1) * (d + e + f - 1) := mul_pos (mul_pos (by linarith) (by linarith)) hW
-    by_contra hc; push Not at hc; nlinarith [mul_nonneg htw.le hc]
+    exact neg_of_mul_neg_right (hid.symm ▸ (neg_neg_of_pos hpos)) htw.le
   have k23' := cmp_lt k23
   have k34' := cmp_lt k34
   exact lexAny_of_t234 F s t A R f0 f1 f2 f3 f4 f4' f5 f6 f7 f8 h23 h34 (h23.trans h34)
@@ -373,13 +374,16 @@ theorem tri356_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
     by_contra hc; push Not at hc
     have k1 : lam * R * t * (t - 1) * (d - 1) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hM.le (by linarith)
     have k2 : 0 < d * ((s - 1) * (s + t - 1) * A) := mul_pos hd0 hN
-    linarith
-  have hMN : (s - 1) * (s + t - 1) * A < lam * R * t * (t - 1) := by nlinarith
+    linarith only [hρ, k1, k2]
+  have hMN : (s - 1) * (s + t - 1) * A < lam * R * t * (t - 1) := by
+    have h : d * ((s - 1) * (s + t - 1) * A) < d * (lam * R * t * (t - 1)) := by
+      linarith only [hρ, hM]
+    exact lt_of_mul_lt_mul_left h hd0.le
   -- branch 1: `lam (1 - lam) R t (t-1) < (s-1) S A`
   have hb1 : t * (t - 1) * lam * (1 - lam) * R < (s - 1) * (s + t - 1) * A := by
     have h26 : ⟪x 2 - x 6, x 6 - x 3⟫ < 0 := by rw [inner_sub_left]; linarith
     have htt : 0 < t * (t - 1) := mul_pos (by linarith) (by linarith)
-    nlinarith [mul_neg_of_pos_of_neg htt h26]
+    linarith only [hz, mul_neg_of_pos_of_neg htt h26]
   have c7 : 0 < (s + t - 1) * ((s - 1) * (s + t - 1) * A) +
       lam * R * t * (t - 1) * (s * lam - s + 1) := by
     rcases le_or_gt lam 1 with hl1 | hl1
@@ -388,9 +392,12 @@ theorem tri356_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
           (s + t - 1) * ((s - 1) * (s + t - 1) * A - t * (t - 1) * lam * (1 - lam) * R) +
             lam * R * t * (t - 1) * (t - lam * (t - 1)) := by ring
       rw [e1]
-      have : 0 < t - lam * (t - 1) := by nlinarith
-      nlinarith [mul_pos hS (sub_pos.2 hb1), mul_pos hM this]
-    · nlinarith [mul_pos hM (by nlinarith : (0 : ℝ) < s * lam - s + 1), mul_pos hS hN]
+      have h : 0 < t - lam * (t - 1) := by
+        linarith only [mul_le_mul_of_nonneg_right hl1 (sub_nonneg.2 ht.le)]
+      exact add_pos (mul_pos hS (sub_pos.2 hb1)) (mul_pos hM h)
+    · have h : 0 < s * lam - s + 1 := by
+        linarith only [mul_pos (zero_lt_one.trans hs) (sub_pos.2 hl1)]
+      exact add_pos (mul_pos hS hN) (mul_pos hM h)
   -- facet signs
   have f0 : ⟪F.N 0, frS x s t lam A R⟫ < 0 := by
     obtain ⟨-, -, h5, -, -⟩ := OffBandT2X0Final.v5_rel F h6 h1 hx3 0
@@ -409,7 +416,7 @@ theorem tri356_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
       linear_combination (lam * R * t * (t - 1) - (s - 1) * (s + t - 1) * A) * h5
     rw [hv]
     have : 0 < lam * R * t * (t - 1) * e - (s - 1) * (s + t - 1) * A * (e - 1) := by
-      nlinarith [mul_pos (sub_pos.2 hMN) (by linarith : (0 : ℝ) < e)]
+      linarith only [hM, mul_pos (sub_pos.2 hMN) (sub_pos.2 he)]
     exact mul_neg_of_pos_of_neg this (F.neg 1 2 (by decide))
   have f2 : ⟪F.N 2, frS x s t lam A R⟫ = 0 := by
     rw [frS_inner, F.zero 2 0 (by decide), F.zero 2 2 (by decide), F.zero 2 5 (by decide)]; ring
@@ -423,10 +430,8 @@ theorem tri356_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
     obtain ⟨-, -, -, R6, -⟩ := OffBandT2X0Final.v5_rel F h6 h1 hx3 4
     rw [F.zero 4 4 (by decide), F.zero 4 6 (by decide)] at R6
     have e52 : F.f 4 (x 5) = F.f 4 (x 2) := by
-      have : lam * (F.f 4 (x 5) - F.f 4 (x 2)) = 0 := by linarith
-      rcases mul_eq_zero.1 this with h | h
-      · exact absurd h hl.ne'
-      · linarith
+      have h : lam * (F.f 4 (x 5) - F.f 4 (x 2)) = 0 := by linarith only [R6]
+      exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hl.ne')
     have hv : ⟪F.N 4, frS x s t lam A R⟫ = lam * R * t * (t - 1) * F.f 4 (x 5) := by
       rw [frS_inner, F.zero 4 0 (by decide), e52]; ring
     rw [hv]; exact mul_neg_of_pos_of_neg hM (F.neg 4 5 (by decide))
@@ -438,8 +443,7 @@ theorem tri356_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
       rw [frS_inner, F.zero 5 2 (by decide)]
       linear_combination (lam * R * t * (t - 1) - (s - 1) * (s + t - 1) * A) * h5
     rw [hv]
-    have := mul_pos (sub_pos.2 hρ) (neg_pos.2 (F.neg 5 0 (by decide)))
-    linarith
+    linarith only [mul_pos (sub_pos.2 hρ) (neg_pos.2 (F.neg 5 0 (by decide)))]
   have f6 : 0 < ⟪F.N 6, frS x s t lam A R⟫ := by
     have hv : ⟪F.N 6, frS x s t lam A R⟫ = lam * R * t * (t - 1) * (-F.f 6 (x 0)) := by
       rw [frS_inner, F.zero 6 2 (by decide), F.zero 6 5 (by decide)]; ring
@@ -459,17 +463,15 @@ theorem tri356_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
     obtain ⟨-, -, -, R6, R3⟩ := OffBandT2X0Final.v5_rel F h6 h1 hx3 8
     simp only [F.zero 8 3 (by decide), F.zero 8 4 (by decide), F.zero 8 6 (by decide)] at R6 R3
     have e52 : F.f 8 (x 5) = F.f 8 (x 2) := by
-      have : lam * (F.f 8 (x 5) - F.f 8 (x 2)) = 0 := by linarith
-      rcases mul_eq_zero.1 this with h | h
-      · exact absurd h hl.ne'
-      · linarith
+      have h : lam * (F.f 8 (x 5) - F.f 8 (x 2)) = 0 := by linarith only [R6]
+      exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hl.ne')
     have hv : (s + t - 1) * ⟪F.N 8, frS x s t lam A R⟫ =
         lam * R * t * (t - 1) * (s - 1) * F.f 8 (x 5) := by
       rw [frS_inner, e52]
       linear_combination (-(lam * R * t * (t - 1))) * R3 - (lam * R * t * (t - 1) * t) * e52
     have : (s + t - 1) * ⟪F.N 8, frS x s t lam A R⟫ < 0 := by
       rw [hv]; exact mul_neg_of_pos_of_neg (mul_pos hM (by linarith)) (F.neg 8 5 (by decide))
-    by_contra hc; push Not at hc; nlinarith
+    exact neg_of_mul_neg_right this hS.le
   -- level-0 depths
   have hfr : frS x s t lam A R =
       (0 : ℝ) • (x 4 - x 0) + (lam * R * t * (t - 1)) • (x 5 - x 0) +
@@ -494,7 +496,7 @@ theorem tri356_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
       rw [mul_assoc (t * (t - 1)), ← real_inner_smul_right, v10 h1, v53 hx3, gramPin3 P1 P2, hA, hR]
       linear_combination (-(t * (t - 1) * (e - 1))) * P4 - (f * (t - 1) ^ 2) * P3
     have hpos : 0 < (t - 1) * f * (s + t - 1) * A := mul_pos (mul_pos (mul_pos (by linarith) hf) hS) hA0
-    by_contra hc; push Not at hc; nlinarith [mul_nonneg htw.le hc]
+    exact neg_of_mul_neg_right (hid.symm ▸ (neg_neg_of_pos hpos)) htw.le
   have k36 : ⟪x 3 - x 6, x 1 - x 0⟫ < 0 := by
     have hid : t * (t - 1) * (d + e + f - 1) * ⟪x 3 - x 6, x 1 - x 0⟫ =
         (e - 1) * ((s - 1) * (s + t - 1) * A) - lam * (e + lam * f) * R * t * (t - 1) := by
@@ -503,10 +505,14 @@ theorem tri356_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
     have hneg : (e - 1) * ((s - 1) * (s + t - 1) * A) < lam * (e + lam * f) * R * t * (t - 1) := by
       -- d (e - 1) N < (e - 1) M (d - 1) <= d (e + lam f) M
       have k1 := mul_lt_mul_of_pos_left hρ (by linarith : (0 : ℝ) < e - 1)
-      have k2 : (e - 1) * (d - 1) ≤ d * (e + lam * f) := by nlinarith [mul_pos hl hf]
+      have k2 : (e - 1) * (d - 1) ≤ d * (e + lam * f) := by
+        linarith only [he, hd0, mul_pos hd0 (mul_pos hl hf)]
       have k3 := mul_le_mul_of_nonneg_left k2 hM.le
-      nlinarith
-    by_contra hc; push Not at hc; nlinarith [mul_nonneg htw.le hc]
+      have h : d * ((e - 1) * ((s - 1) * (s + t - 1) * A)) <
+          d * (lam * (e + lam * f) * R * t * (t - 1)) := by
+        linarith only [k1, k3]
+      exact lt_of_mul_lt_mul_left h hd0.le
+    exact neg_of_mul_neg_right (hid.symm ▸ (sub_neg.2 hneg)) htw.le
   have k53' := cmp_lt k53
   have k36' := cmp_lt k36
   exact lexAny_of_t356 F s t lam A R f0 f1 f2 f2' f3 f4 f5 f6 f7 f8 h35 h56 (h35.trans h56)

@@ -690,19 +690,19 @@ theorem split12346n (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
         have : ⟪x 1 - x 2, R⟫ = -⟪x 2 - x 1, R⟫ := by
           rw [show x 1 - x 2 = -(x 2 - x 1) by abel, inner_neg_left]
         rw [this]; linarith)) (Or.inl ?_)
-    rw [hbase, d12R, hσ]; nlinarith [mul_pos hx hΔ2]
+    rw [hbase, d12R, hσ]; linarith only [mul_pos hx hΔ2]
   · refine A50.row_mk3 _ _ _ _ σ 1 (dep := x 3 - x 2) (E := x 3 - x 2) (Or.inl (by linarith)) ?_
     refine A50.lex_nn2 _ _ _ ?_ ?_
-    · rw [hbase, d23R, hσ]; nlinarith [mul_nonneg (neg_nonneg.2 r23) hΔ2.le]
-    · rw [hbase, d23d, hσ]; nlinarith [mul_pos (sub_pos.2 hq) hΔ2]
+    · rw [hbase, d23R, hσ]; linarith only [mul_nonneg (neg_nonneg.2 r23) hΔ2.le]
+    · rw [hbase, d23d, hσ]; linarith only [mul_pos (sub_pos.2 hq) hΔ2]
   · refine A50.row_mk3 _ _ _ _ σ 1 (dep := x 3 - x 2) (E := x 4 - x 3) (Or.inl (by linarith)) (Or.inl ?_)
-    rw [hbase, d34R, hσ]; linarith [mul_pos (neg_pos.2 r34) hΔ2]
+    rw [hbase, d34R, hσ]; linarith only [mul_pos (neg_pos.2 r34) hΔ2]
   · refine A50.row_mk3 _ _ _ _ σ 1 (dep := x 4 - x 2) (E := x 4 - x 3) (Or.inl (by linarith)) (Or.inl ?_)
-    rw [hbase, d34R, hσ]; linarith [mul_pos (neg_pos.2 r34) hΔ2]
+    rw [hbase, d34R, hσ]; linarith only [mul_pos (neg_pos.2 r34) hΔ2]
   · refine A50.row_mk3 _ _ _ _ σ 1 (dep := x 4 - x 2) (E := x 6 - x 4) (Or.inl (by linarith)) (Or.inl ?_)
-    rw [hbase, d46R, hσ]; nlinarith [mul_pos (add_pos (mul_pos ha hy) (mul_pos hb hx)) hΔ2]
+    rw [hbase, d46R, hσ]; linarith only [mul_pos (add_pos (mul_pos ha hy) (mul_pos hb hx)) hΔ2]
   · refine A50.row_mk3 _ _ _ _ σ 1 (dep := x 6 - x 2) (E := x 6 - x 4) (Or.inl (by linarith)) (Or.inl ?_)
-    rw [hbase, d46R, hσ]; nlinarith [mul_pos (add_pos (mul_pos ha hy) (mul_pos hb hx)) hΔ2]
+    rw [hbase, d46R, hσ]; linarith only [mul_pos (add_pos (mul_pos ha hy) (mul_pos hb hx)) hΔ2]
 
 
 /-! ## 3c: from strict depths at `T*` to a split -/
@@ -1257,17 +1257,17 @@ theorem fb5 (m θ lam u v0 R Q : ℝ) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hl0 : 0 <
     (hQ : Q ≤ lam * (θ - lam)) (hmu : m * u * θ ≤ Q) : lam ^ 2 ≤ R * (lam - m) := by
   have hσ : 0 < 1 - θ := by linarith
   have h5a : u * θ * (lam - m) ≥ lam * θ * (u - (1 - lam)) := by
-    nlinarith [hmu, hQ, mul_pos hl0 hl0, mul_pos hl0 hσ]
+    linarith only [hmu, hQ, mul_nonneg (mul_pos hl0 hl0).le hσ.le]
   have h5b : v0 * (u * θ * (lam - m)) ≥ lam * θ * (lam * u) := by
     have := mul_le_mul_of_nonneg_left h5a hv0.le
     have e : v0 * (lam * θ * (u - (1 - lam))) = lam * θ * (lam * u) := by
       linear_combination (-(lam * θ)) * eu
-    nlinarith [this, e]
+    linarith only [this, e]
   have h5c : lam ^ 2 ≤ v0 * (lam - m) := by
     have huθ : 0 < u * θ := mul_pos hu0 hθ0
-    have : (u * θ) * lam ^ 2 ≤ (u * θ) * (v0 * (lam - m)) := by nlinarith [h5b]
+    have : (u * θ) * lam ^ 2 ≤ (u * θ) * (v0 * (lam - m)) := by linarith only [h5b]
     exact le_of_mul_le_mul_left this huθ
-  nlinarith [mul_le_mul_of_nonneg_right hvR (sub_nonneg.2 hmL)]
+  exact h5c.trans (mul_le_mul_of_nonneg_right hvR (sub_nonneg.2 hmL))
 
 /-- (6)+(7): from `K < lam`: `2 p θ < (u + 2 lam)(p θ + h)` -/
 theorem fb7 (p h θ lam d0 u R D4 : ℝ) (hp : 0 < p) (hθ0 : 0 < θ) (hl0 : 0 < lam) (hl1 : lam < 1)
@@ -1275,16 +1275,18 @@ theorem fb7 (p h θ lam d0 u R D4 : ℝ) (hp : 0 < p) (hθ0 : 0 < θ) (hl0 : 0 <
     (hD4 : 0 < D4) (hD4d : D4 ≤ d0) (hK : p * (R - lam) < D4 * (h + lam)) :
     2 * (p * θ) < (u + 2 * lam) * (p * θ + h) := by
   have h6a : p * (R - lam) < d0 := by
-    have : D4 * (h + lam) ≤ d0 := by nlinarith
-    linarith
+    have hD := mul_le_of_le_one_right hD4.le (show h + lam ≤ 1 by linarith only [hhη])
+    exact hK.trans_le (hD.trans hD4d)
   have hpθ : 0 < p * θ := mul_pos hp hθ0
   have h6 : p * θ * (1 - lam) < h := by
     have h1 := mul_lt_mul_of_pos_left h6a hθ0
-    have h2 : p * θ * (1 - lam) < p * θ * (R - lam) := by nlinarith
-    nlinarith
-  have e1 : p * θ * (2 - lam) < p * θ + h := by nlinarith
-  have e2 : 2 < (u + 2 * lam) * (2 - lam) := by nlinarith
-  nlinarith [mul_pos hpθ (sub_pos.2 e2), mul_lt_mul_of_pos_left e1 (show 0 < u + 2 * lam by linarith)]
+    have h2 : p * θ * (1 - lam) < p * θ * (R - lam) := by linarith only [mul_pos hpθ (sub_pos.2 hR1)]
+    linarith only [h1, h2, c2]
+  have e1 : p * θ * (2 - lam) < p * θ + h := by linarith only [h6]
+  have e2 : 2 < (u + 2 * lam) * (2 - lam) := by
+    have h := mul_lt_mul_of_pos_right hηu (show 0 < 2 - lam by linarith only [hl1])
+    linarith only [h, mul_pos hl0 (sub_pos.2 hl1)]
+  linarith only [mul_pos hpθ (sub_pos.2 e2), mul_lt_mul_of_pos_left e1 (show 0 < u + 2 * lam by linarith)]
 
 /-- 3a-3c combined: `p D < (lam - m)(p θ + h)` -/
 theorem fb96 (p m h θ lam d0 R0 u v0 R D4 Q D : ℝ) (hp : 0 < p)
@@ -1311,10 +1313,10 @@ theorem fb96 (p m h θ lam d0 R0 u v0 R D4 Q D : ℝ) (hp : 0 < p)
   have hcR : 0 < u + 2 * lam := by linarith
   have hRlm : 0 < R * (lam - m) := lt_of_lt_of_le (by positivity) h5
   have f1 : (u + 2 * lam) * (R * D) * p < 2 * lam ^ 2 * θ * p := mul_lt_mul_of_pos_right h4' hp
-  have f2 : 2 * lam ^ 2 * θ * p ≤ 2 * (p * θ) * (R * (lam - m)) := by nlinarith [mul_pos hp hθ0]
+  have f2 : 2 * lam ^ 2 * θ * p ≤ 2 * (p * θ) * (R * (lam - m)) := by linarith only [mul_le_mul_of_nonneg_right h5 (mul_pos hp hθ0).le]
   have f3 : 2 * (p * θ) * (R * (lam - m)) < (u + 2 * lam) * (p * θ + h) * (R * (lam - m)) :=
     mul_lt_mul_of_pos_right h7 hRlm
-  have f4 : ((u + 2 * lam) * R) * (p * D) < ((u + 2 * lam) * R) * ((lam - m) * (p * θ + h)) := by nlinarith
+  have f4 : ((u + 2 * lam) * R) * (p * D) < ((u + 2 * lam) * R) * ((lam - m) * (p * θ + h)) := by linarith only [f1, f2, f3]
   exact lt_of_mul_lt_mul_left f4 (mul_pos hcR hR0').le
 
 /-- `D4 h < p R` independently of `Kge96` (A99 3d) -/

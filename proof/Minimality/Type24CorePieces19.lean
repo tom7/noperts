@@ -160,15 +160,15 @@ lemma dForm_B0_0_4_neg (w : ℝ³) :
     have hj5 : ¬ (((5 : ZMod cellB0.k) - 0 - 1).val < ((4 : ZMod cellB0.k) - 0 - 1).val) := by decide
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
     · have h0 := h 0 (by decide)
-      rw [if_neg hj0] at h0; change 0 < -1 * (⟪x 1, w⟫ - ⟪x 4, w⟫) at h0; linarith
+      rw [ite_eq_right hj0] at h0; change 0 < -1 * (⟪x 1, w⟫ - ⟪x 4, w⟫) at h0; linarith
     · have h5 := h 5 (by decide)
-      rw [if_neg hj5] at h5; change 0 < -1 * (⟪x 6, w⟫ - ⟪x 4, w⟫) at h5; linarith
+      rw [ite_eq_right hj5] at h5; change 0 < -1 * (⟪x 6, w⟫ - ⟪x 4, w⟫) at h5; linarith
     · have h1 := h 1 (by decide)
-      rw [if_pos hj1] at h1; change 0 < -1 * (⟪x 4, w⟫ - ⟪x 2, w⟫) at h1; linarith
+      rw [ite_eq_left hj1] at h1; change 0 < -1 * (⟪x 4, w⟫ - ⟪x 2, w⟫) at h1; linarith
     · have h3 := h 3 (by decide)
-      rw [if_pos hj3] at h3; change 0 < -1 * (⟪x 4, w⟫ - ⟪x 3, w⟫) at h3; linarith
+      rw [ite_eq_left hj3] at h3; change 0 < -1 * (⟪x 4, w⟫ - ⟪x 3, w⟫) at h3; linarith
     · have h2 := h 2 (by decide)
-      rw [if_pos hj2] at h2; change 0 < -1 * (⟪x 4, w⟫ - ⟪x 5, w⟫) at h2; linarith
+      rw [ite_eq_left hj2] at h2; change 0 < -1 * (⟪x 4, w⟫ - ⟪x 5, w⟫) at h2; linarith
   · rintro ⟨h14, h64, h42, h43, h45⟩ j hj
     fin_cases j <;> simp only [cellB0] <;>
       (split_ifs with hlt <;> try (exfalso; revert hlt; decide))

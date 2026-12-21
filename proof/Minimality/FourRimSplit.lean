@@ -44,7 +44,7 @@ theorem fourRim_unimodal_of_not_alt (z : ZMod 4 → ℝ) (hinj : Function.Inject
   rcases lt_or_gt_of_ne n01 with a | a <;> rcases lt_or_gt_of_ne n02 with b | b <;>
   rcases lt_or_gt_of_ne n03 with c | c <;> rcases lt_or_gt_of_ne n12 with d | d <;>
   rcases lt_or_gt_of_ne n13 with e | e <;> rcases lt_or_gt_of_ne n23 with f | f <;>
-  simp_all [not_lt_of_gt] <;> (try (exfalso; linarith))
+  simp_all [not_lt_of_gt] <;> (exfalso; linarith)
 
 
 /-- **Lemma A (4-rim).** On a 4-rim with injective depths, a depth-separated pair whose
@@ -61,11 +61,17 @@ theorem fourRim_unimodal_of_depthSeparated (p : ZMod 4 → ℝ²) (z : ZMod 4 �
   | (intro hca; exact absurd rfl hca)
   | (intro _ hca1; exact False.elim (hca1 (by decide)))
   | (intro _ _ h
+     -- The two cyclic neighbors lie on opposite chains.
      rcases h with ⟨hA, hB⟩ | ⟨hA, hB⟩ <;>
-     (try have a1 := hA 1 (by decide) (by decide)) <;> (try have a2 := hA 2 (by decide) (by decide)) <;>
-     (try have b2 := hB 2 (by decide) (by decide)) <;>
-     (try have b3 := hB 3 (by decide) (by decide)) <;>
-     simp only [Nat.cast_ofNat, Nat.cast_one, show ((0:ZMod 4)+1)=1 from by decide, show ((0:ZMod 4)+2)=2 from by decide, show ((0:ZMod 4)+3)=3 from by decide, show ((1:ZMod 4)+1)=2 from by decide, show ((1:ZMod 4)+2)=3 from by decide, show ((1:ZMod 4)+3)=0 from by decide, show ((2:ZMod 4)+1)=3 from by decide, show ((2:ZMod 4)+2)=0 from by decide, show ((2:ZMod 4)+3)=1 from by decide, show ((3:ZMod 4)+1)=0 from by decide, show ((3:ZMod 4)+2)=1 from by decide, show ((3:ZMod 4)+3)=2 from by decide] at * <;> linarith)
+       have a1 := hA 1 (by decide) (by decide) <;>
+       have b3 := hB 3 (by decide) (by decide) <;>
+       simp only [Nat.cast_ofNat, Nat.cast_one,
+         show ((0 : ZMod 4) + 1) = 1 from by decide, show ((0 : ZMod 4) + 3) = 3 from by decide,
+         show ((1 : ZMod 4) + 1) = 2 from by decide, show ((1 : ZMod 4) + 3) = 0 from by decide,
+         show ((2 : ZMod 4) + 1) = 3 from by decide, show ((2 : ZMod 4) + 3) = 1 from by decide,
+         show ((3 : ZMod 4) + 1) = 0 from by decide, show ((3 : ZMod 4) + 3) = 2 from by decide]
+         at a1 b3 <;>
+       linarith only [a1, b3, q1, q2, q3, q4])
 
 
 /-- In a ccw polygon a depth-separated pair `(a, c)` has `c` not an end of the edge `[a, a+1]`:

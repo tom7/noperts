@@ -267,13 +267,12 @@ theorem n7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
       have : 0 ≤ κ7 * (uQ x * (1 - Yf x 3 1) + vQ x * (Yf x 3 0 + Yf x 3 2)) :=
         mul_nonneg c7.le (add_nonneg (mul_nonneg hu (sub_nonneg.2 hq)) (mul_nonneg hv (by linarith)))
       linarith
-    have : 0 < κ7 * (Yf x 3 0 - Yf x 3 2 * mu012 x) :=
-      mul_pos c7 (by linarith)
-    by_contra hh; push Not at hh
-    nlinarith [mul_nonneg hp.le (neg_nonneg.2 hh)]
+    have hpos : 0 < κ7 * (Yf x 3 0 - Yf x 3 2 * mu012 x) :=
+      mul_pos c7 (by linarith only [h3, hq])
+    exact pos_of_mul_pos_right (hpos.trans_le key) hp.le
   have hcoef : 0 ≤ -F.f 2 (x 1) / M22_012 x := div_nonneg (neg_pos.2 (F.neg 2 1 (by decide))).le hM.le
   have := mul_nonpos_of_nonneg_of_nonpos hcoef hb
-  nlinarith [mul_pos hν hS]
+  linarith only [this, mul_pos hν hS]
 
 /-- pure real core of Astra A97 (5) -/
 theorem n8_core (p q r a b c u v U V I J x y : ℝ) (hp1 : p < 1) (hr0 : 0 < r)
@@ -284,30 +283,32 @@ theorem n8_core (p q r a b c u v U V I J x y : ℝ) (hp1 : p < 1) (hr0 : 0 < r)
     (e2 : a * I + b * J = 1 - c) : I * x + J * y < 1 := by
   have hJy : J * y ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hJ0 hy0
   rcases le_or_gt 0 x with hx0 | hx0
-  · have hrv : r * v < q := by nlinarith [mul_nonneg hr0.le hu]
-    have hry : 0 < q + r * y := by nlinarith
+  · have hrv : r * v < q := by linarith only [h2a, hp1, mul_nonneg hr0.le hu]
+    have hry : 0 < q + r * y := by linarith only [hrv, mul_lt_mul_of_pos_left hy hr0]
     have hx1 : x < 1 := by
       rcases le_or_gt U 0 with hU | hU
-      · nlinarith [mul_nonneg_of_nonpos_of_nonpos hU hy0]
+      · linarith only [h3, hV1, mul_nonneg_of_nonpos_of_nonpos hU hy0]
       · have := mul_le_mul_of_nonneg_left h3 hr0.le
-        nlinarith [mul_pos hU hry]
-    nlinarith [mul_nonneg (sub_nonneg.2 hI.le) hx0]
+        exact lt_of_mul_lt_mul_left (by linarith only [hV, hpr, this, mul_pos hU hry]) hr0.le
+    linarith only [hx1, hJy, mul_nonneg (sub_nonneg.2 hI.le) hx0]
   · set k := -x with hk
     have hk0 : 0 < k := by linarith
     have hku : k < u := by linarith
     by_cases hI0 : 0 ≤ I
-    · nlinarith [mul_nonneg hI0 hk0.le]
+    · exact (add_nonpos (mul_nonpos_of_nonneg_of_nonpos hI0 hx0.le) hJy).trans_lt zero_lt_one
     · push Not at hI0
-      have h1 : -I * a < c := by nlinarith [mul_nonneg hJ0 (sub_nonneg.2 hb1)]
-      have h2 : k * c < a := by nlinarith [mul_pos hc (sub_pos.2 hku), mul_nonneg hc.le hv]
+      have h1 : -I * a < c := by linarith only [e2, hJ1, mul_nonneg hJ0 (sub_nonneg.2 hb1)]
+      have h2 : k * c < a := by linarith only [h2b, hb1, mul_pos hc (sub_pos.2 hku), mul_nonneg hc.le hv]
       have h3' : (-I * a) * (k * c) < c * a := by
         have := mul_lt_mul_of_pos_right h1 (mul_pos hk0 hc)
-        have := mul_lt_mul_of_pos_left h2 hc
-        nlinarith
+        have hB := mul_lt_mul_of_pos_left h2 hc
+        linarith only [this, hB]
       have h4 : -I * k < 1 := by
-        have : (-I * k) * (a * c) < 1 * (a * c) := by nlinarith
+        have : (-I * k) * (a * c) < 1 * (a * c) := by linarith only [h3']
         exact lt_of_mul_lt_mul_right this (mul_pos ha hc).le
-      nlinarith
+      rw [hk] at h4
+      linarith only [h4, hJy]
+
 
 theorem b_le_q {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) :
     Yf x 4 1 ≤ Yf x 3 1 := by
@@ -364,9 +365,9 @@ theorem n8_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
     rw [h k]
     linear_combination (-⟪F.N k, x 0 - x 1⟫) * hxx + (-⟪F.N k, x 2 - x 1⟫) * hyy
   have hx : -uQ x < xx := by
-    by_contra hh; push Not at hh; nlinarith [mul_le_mul_of_nonneg_left hh hν.le]
+    by_contra hh; push Not at hh; linarith only [hxx, hα0, mul_le_mul_of_nonneg_left hh hν.le]
   have hy : -vQ x < yy := by
-    by_contra hh; push Not at hh; nlinarith [mul_le_mul_of_nonneg_left hh hν.le]
+    by_contra hh; push Not at hh; linarith only [hyy, hβ0, mul_le_mul_of_nonneg_left hh hν.le]
   -- facet 1
   have hy0 : yy ≤ 0 := by
     have i0 := F.inner_sub 1 0 1
@@ -378,7 +379,7 @@ theorem n8_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
     rw [F.zero 1 1 (by decide), sub_zero] at i2
     rw [hkey 1, i0, i6, i2] at hn1
     by_contra hh; push Not at hh
-    nlinarith [mul_pos hν hh]
+    linarith only [hn1, mul_neg_of_pos_of_neg (mul_pos hν hh) n2]
   -- facet 3
   have hκ3 : 0 < -F.f 3 (x 1) := neg_pos.2 (F.neg 3 1 (by decide))
   set κ3 := -F.f 3 (x 1) with hκ3d

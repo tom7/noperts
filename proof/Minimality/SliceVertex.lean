@@ -103,7 +103,7 @@ lemma slice_support_step {n : ℕ} (V : Fin n → Matrix (Fin 3) (Fin 3) ℝ)
     have hδS_ker : φ δS.1 = 0 := LinearMap.mem_ker.mp δS.2
     have hδS_nonzero : δS.1 ≠ 0 := fun h => hδS_ne (Subtype.ext h)
     let δ : Fin n → ℝ := fun i => if h : i ∈ S then δS.1 ⟨i, h⟩ else 0
-    have hδ_supp : ∀ i, i ∉ S → δ i = 0 := fun i hi => dif_neg hi
+    have hδ_supp : ∀ i, i ∉ S → δ i = 0 := fun i hi => dite_eq_right hi
     have hδ_sum : ∑ i, δ i • (V i *ᵥ c) = 0 := by
       have h1 : (∑ i, δ i • (V i *ᵥ c)) = ∑ i ∈ S, δ i • (V i *ᵥ c) := by
         symm
@@ -111,7 +111,7 @@ lemma slice_support_step {n : ℕ} (V : Fin n → Matrix (Fin 3) (Fin 3) ℝ)
       have h2 : (∑ i ∈ S, δ i • (V i *ᵥ c)) = ∑ i : S, δS.1 i • (V i.1 *ᵥ c) := by
         rw [← Finset.sum_coe_sort S]
         refine Finset.sum_congr rfl (fun i _ => ?_)
-        simp only [δ, dif_pos i.2]
+        simp only [δ, dite_eq_left i.2]
       rw [h1, h2]
       exact hδS_ker
     have hδ_exists : ∃ i ∈ S, δ i ≠ 0 := by
@@ -120,7 +120,7 @@ lemma slice_support_step {n : ℕ} (V : Fin n → Matrix (Fin 3) (Fin 3) ℝ)
       apply hδS_nonzero
       ext i
       have := hall i.1 i.2
-      simp only [δ, dif_pos i.2] at this
+      simp only [δ, dite_eq_left i.2] at this
       exact this
     have hpos_ex : ∃ i_pos ∈ S, 0 < δ i_pos := by
       by_contra hnp
@@ -357,12 +357,12 @@ theorem slice_vertex_unbounded_counterexample :
     by_cases h0 : G *ᵥ c = 0
     · have h0' : G' *ᵥ c = 0 := hGG'.symm.trans h0
       have h0t : ((1 - t) • G + t • G') *ᵥ c = 0 := hGt.trans h0
-      simp only [Psi, if_pos h0, if_pos h0', if_pos h0t,
+      simp only [Psi, ite_eq_left h0, ite_eq_left h0', ite_eq_left h0t,
         Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
       ring
     · have h0' : G' *ᵥ c ≠ 0 := fun h => h0 (hGG'.trans h)
       have h0t : ((1 - t) • G + t • G') *ᵥ c ≠ 0 := fun h => h0 (hGt.symm.trans h)
-      simp only [Psi, if_neg h0, if_neg h0', if_neg h0t]
+      simp only [Psi, ite_eq_right h0, ite_eq_right h0', ite_eq_right h0t]
       ring
   · intro S hS nu hnu_nn hnu_supp ⟨i₀, hi₀, hnu₀⟩
     have hne0 : (∑ i, nu i • V i) *ᵥ c ≠ 0 := by
@@ -389,14 +389,14 @@ theorem slice_vertex_unbounded_counterexample :
       have h4 : S.card = 4 := by
         rw [Finset.eq_univ_iff_forall.mpr hmem, Finset.card_univ, Fintype.card_fin]
       omega
-    simp only [Psi, if_neg hne0]
+    simp only [Psi, ite_eq_right hne0]
     norm_num
   · have h0 : (∑ i, (1 : ℝ) • V i) *ᵥ c = 0 := by
       ext k; fin_cases k <;>
         simp [V, c, Fin.sum_univ_four, Matrix.mulVec, dotProduct_fin3,
           Matrix.vecHead, Matrix.vecTail]
     dsimp only [Psi]
-    rw [if_pos h0]
+    rw [ite_eq_left h0]
     simp [Fin.sum_univ_four, V]
 
 /-! ### 2. `(A197 DEL-64-C2)` -/

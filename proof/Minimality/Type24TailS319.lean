@@ -983,7 +983,7 @@ private theorem s319_hq0 (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ)
         rcases hg1t with hpos | ht1
         · exfalso; linarith
         · exact ht1
-      dsimp only [q0_319_TH]; rw [if_pos hg1z]
+      dsimp only [q0_319_TH]; rw [ite_eq_left hg1z]
       let u1 := strictPerturb qPairs6' qPairs6'_ne f6 (rho319 Y) (Y 0 - Y 6)
       have hu1_pos' : ∀ p ∈ qPairs6', 0 < f6 p u1 := by
         refine strictPerturb_pos qPairs6' qPairs6'_ne f6 hlin6 (rho319 Y) (Y 0 - Y 6)
@@ -1086,7 +1086,7 @@ private theorem s319_hq0 (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ)
           · exact absurd hz (ne_of_gt (hu1_pos' p (Finset.mem_filter.mpr ⟨hp, h0⟩))))
         (i, w) hmem
   ·
-      dsimp only [q0_319_TH]; rw [if_neg hg1z]
+      dsimp only [q0_319_TH]; rw [ite_eq_right hg1z]
       refine strictPerturb_pos qPairs6 qPairs6_ne f6 hlin6 (rho319 Y) (Y 0 - Y 2)
         (fun p hp => by
           simp only [qPairs6, Finset.mem_filter, Finset.mem_univ, true_and] at hp

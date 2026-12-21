@@ -716,14 +716,14 @@ private theorem isCyclicUnimodal_two {z : ZMod 2 → ℝ} (hinj : Function.Injec
         ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,
           show z (1 - 1) < z 1 from h01, show z (1 + 1) < z 1 from h01⟩, ?_⟩⟩
     intro i hi; rw [Finset.mem_filter] at hi; fin_cases i
-    · exact absurd hi.2.1 (by simp only [zero_sub]; exact not_lt_of_gt h01)
+    · exact absurd hi.2.1 (not_lt_of_gt h01)
     · rfl
   · refine ⟨0, Finset.eq_singleton_iff_unique_mem.mpr
         ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,
           show z (0 - 1) < z 0 from h10, show z (0 + 1) < z 0 from h10⟩, ?_⟩⟩
     intro i hi; rw [Finset.mem_filter] at hi; fin_cases i
     · rfl
-    · exact absurd hi.2.1 (by simp only [show (1 : ZMod 2) - 1 = 0 from rfl]; exact not_lt_of_gt h10)
+    · exact absurd hi.2.1 (not_lt_of_gt h10)
 
 /-- **A317 `C4` certificate for `LC025_02`**: kills all 8 masks with `(0345 U, 046 D)` when `012, 016 U`. -/
 private theorem c4_025_contra {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -1484,7 +1484,7 @@ private theorem skipAt3_inj_025 {x : Fin 7 → ℝ³}
   fin_cases i <;> fin_cases j <;> try rfl
   all_goals
     exfalso
-    simp [skipAt, Fin.succAbove] at hij
+    simp [skipAt] at hij
     first | exact h12 hij | exact h12 hij.symm | exact h13 hij | exact h13 hij.symm
           | exact h23 hij | exact h23 hij.symm
 
@@ -1498,7 +1498,7 @@ private theorem skipAt4_inj_025 {x : Fin 7 → ℝ³}
   fin_cases i <;> fin_cases j <;> try rfl
   all_goals
     exfalso
-    simp [skipAt, Fin.succAbove] at hij
+    simp [skipAt] at hij
     first | exact h12 hij | exact h12 hij.symm | exact h13 hij | exact h13 hij.symm
           | exact h14 hij | exact h14 hij.symm | exact h23 hij | exact h23 hij.symm
           | exact h24 hij | exact h24 hij.symm | exact h34 hij | exact h34 hij.symm
@@ -1566,7 +1566,7 @@ private theorem run4_025 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     have hb1 : b' = 1 ∧ c' = 2 ∧ d' = 3 := by omega
     rcases hb1 with ⟨rfl, rfl, rfl⟩
     rcases (show B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 by fin_cases B <;> tauto) with rfl | rfl | rfl | rfl <;>
-      simp only [Nat.cast_one, Nat.cast_ofNat, zero_add, add_zero,
+      simp only [Nat.cast_one, Nat.cast_ofNat, zero_add,
         show (1 : ZMod 4) + 1 = 2 from by decide, show (1 : ZMod 4) + 2 = 3 from by decide,
         show (1 : ZMod 4) + 3 = 0 from by decide, show (2 : ZMod 4) + 1 = 3 from by decide,
         show (2 : ZMod 4) + 2 = 0 from by decide, show (2 : ZMod 4) + 3 = 1 from by decide,
@@ -1583,7 +1583,7 @@ private theorem run4_025 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     have hb1 : b' = 1 ∧ c' = 2 ∧ d' = 3 := by omega
     rcases hb1 with ⟨rfl, rfl, rfl⟩
     rcases (show B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 by fin_cases B <;> tauto) with rfl | rfl | rfl | rfl <;>
-      simp only [Nat.cast_one, Nat.cast_ofNat, zero_add, add_zero,
+      simp only [Nat.cast_one, Nat.cast_ofNat, zero_add,
         show (1 : ZMod 4) + 1 = 2 from by decide, show (1 : ZMod 4) + 2 = 3 from by decide,
         show (1 : ZMod 4) + 3 = 0 from by decide, show (2 : ZMod 4) + 1 = 3 from by decide,
         show (2 : ZMod 4) + 2 = 0 from by decide, show (2 : ZMod 4) + 3 = 1 from by decide,
@@ -1673,10 +1673,10 @@ private theorem run5_025 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
           first
           | linarith
           | exact hno (Or.inr ⟨
-              lt_of_le_of_ne (by linarith) (by first | exact h12 | exact h12.symm | exact h13 | exact h13.symm | exact h14 | exact h14.symm | exact h23 | exact h23.symm | exact h24 | exact h24.symm | exact h34 | exact h34.symm),
-              lt_of_le_of_ne (by linarith) (by first | exact h12 | exact h12.symm | exact h13 | exact h13.symm | exact h14 | exact h14.symm | exact h23 | exact h23.symm | exact h24 | exact h24.symm | exact h34 | exact h34.symm),
-              lt_of_le_of_ne (by linarith) (by first | exact h12 | exact h12.symm | exact h13 | exact h13.symm | exact h14 | exact h14.symm | exact h23 | exact h23.symm | exact h24 | exact h24.symm | exact h34 | exact h34.symm),
-              lt_of_le_of_ne (by linarith) (by first | exact h12 | exact h12.symm | exact h13 | exact h13.symm | exact h14 | exact h14.symm | exact h23 | exact h23.symm | exact h24 | exact h24.symm | exact h34 | exact h34.symm)⟩)))
+              lt_of_le_of_ne (by linarith) (by first | assumption | exact Ne.symm (by assumption)),
+              lt_of_le_of_ne (by linarith) (by first | assumption | exact Ne.symm (by assumption)),
+              lt_of_le_of_ne (by linarith) (by first | assumption | exact Ne.symm (by assumption)),
+              lt_of_le_of_ne (by linarith) (by first | assumption | exact Ne.symm (by assumption))⟩)))
   · refine lexAny_of_v025_clauses (by decide) F hc hcyc hU hD_fac hN2 (x 2 - x 0) ?_
     intro B b' c' d' hb hc' hd hdk
     have hb_ub : b' ≤ 4 := by omega
@@ -1706,10 +1706,10 @@ private theorem run5_025 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
           first
           | linarith
           | exact hno (Or.inl ⟨
-              lt_of_le_of_ne (by linarith) (by first | exact h12 | exact h12.symm | exact h13 | exact h13.symm | exact h14 | exact h14.symm | exact h23 | exact h23.symm | exact h24 | exact h24.symm | exact h34 | exact h34.symm),
-              lt_of_le_of_ne (by linarith) (by first | exact h12 | exact h12.symm | exact h13 | exact h13.symm | exact h14 | exact h14.symm | exact h23 | exact h23.symm | exact h24 | exact h24.symm | exact h34 | exact h34.symm),
-              lt_of_le_of_ne (by linarith) (by first | exact h12 | exact h12.symm | exact h13 | exact h13.symm | exact h14 | exact h14.symm | exact h23 | exact h23.symm | exact h24 | exact h24.symm | exact h34 | exact h34.symm),
-              lt_of_le_of_ne (by linarith) (by first | exact h12 | exact h12.symm | exact h13 | exact h13.symm | exact h14 | exact h14.symm | exact h23 | exact h23.symm | exact h24 | exact h24.symm | exact h34 | exact h34.symm)⟩)))
+              lt_of_le_of_ne (by linarith) (by first | assumption | exact Ne.symm (by assumption)),
+              lt_of_le_of_ne (by linarith) (by first | assumption | exact Ne.symm (by assumption)),
+              lt_of_le_of_ne (by linarith) (by first | assumption | exact Ne.symm (by assumption)),
+              lt_of_le_of_ne (by linarith) (by first | assumption | exact Ne.symm (by assumption))⟩)))
 
 set_option maxHeartbeats 800000 in
 private theorem run6_025_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)

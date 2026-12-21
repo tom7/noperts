@@ -870,7 +870,7 @@ private theorem run4_025b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     have hb1 : b' = 1 ∧ c' = 2 ∧ d' = 3 := by omega
     rcases hb1 with ⟨rfl, rfl, rfl⟩
     rcases (show B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 by fin_cases B <;> tauto) with rfl | rfl | rfl | rfl <;>
-      simp only [Nat.cast_one, Nat.cast_ofNat, zero_add, add_zero,
+      simp only [Nat.cast_one, Nat.cast_ofNat, zero_add,
         show (1 : ZMod 4) + 1 = 2 from by decide, show (1 : ZMod 4) + 2 = 3 from by decide,
         show (1 : ZMod 4) + 3 = 0 from by decide, show (2 : ZMod 4) + 1 = 3 from by decide,
         show (2 : ZMod 4) + 2 = 0 from by decide, show (2 : ZMod 4) + 3 = 1 from by decide,
@@ -887,7 +887,7 @@ private theorem run4_025b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     have hb1 : b' = 1 ∧ c' = 2 ∧ d' = 3 := by omega
     rcases hb1 with ⟨rfl, rfl, rfl⟩
     rcases (show B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 by fin_cases B <;> tauto) with rfl | rfl | rfl | rfl <;>
-      simp only [Nat.cast_one, Nat.cast_ofNat, zero_add, add_zero,
+      simp only [Nat.cast_one, Nat.cast_ofNat, zero_add,
         show (1 : ZMod 4) + 1 = 2 from by decide, show (1 : ZMod 4) + 2 = 3 from by decide,
         show (1 : ZMod 4) + 3 = 0 from by decide, show (2 : ZMod 4) + 1 = 3 from by decide,
         show (2 : ZMod 4) + 2 = 0 from by decide, show (2 : ZMod 4) + 3 = 1 from by decide,
@@ -997,12 +997,8 @@ private theorem run5_025b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 set_option maxHeartbeats 2000000 in
 private theorem run6_025b_lt_half {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hD : 0 < Den025b x) (hN2 : ⟪F.N 2, V025b x⟫ = 0)
-    {c : ZMod 6 → Fin 7} (hc : Function.Injective c)
-    {U Dn : Finset (Fin 9)} (hcyc : S0xCycUD s0x_S24 c U Dn)
+    (hD : 0 < Den025b x) {c : ZMod 6 → Fin 7}
     (hc0 : c 0 = 0) (hc1 : c 1 = 5)
-    (hU : ∀ t ∈ U, 0 < ⟪F.N t, V025b x⟫)
-    (hD_fac : ∀ t ∈ Dn, t ≠ 2 → ⟪F.N t, V025b x⟫ < 0)
     (h12 : 1 ≠ h025b x (c 2)) (h13 : 1 ≠ h025b x (c 3)) (h14 : 1 ≠ h025b x (c 4)) (h15 : 1 ≠ h025b x (c 5))
     (h23 : h025b x (c 2) ≠ h025b x (c 3)) (h24 : h025b x (c 2) ≠ h025b x (c 4)) (h25 : h025b x (c 2) ≠ h025b x (c 5))
     (h34 : h025b x (c 3) ≠ h025b x (c 4)) (h35 : h025b x (c 3) ≠ h025b x (c 5)) (h45 : h025b x (c 4) ≠ h025b x (c 5))
@@ -1038,14 +1034,6 @@ private theorem run6_025b_lt_half {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
        show (2 : ZMod 6) + 1 = 3 from by decide, show (2 : ZMod 6) + 2 = 4 from by decide,
        show (2 : ZMod 6) + 3 = 5 from by decide, show (2 : ZMod 6) + 4 = 0 from by decide,
        show (2 : ZMod 6) + 5 = 1 from by decide,
-       show (3 : ZMod 6) + 1 = 4 from by decide, show (3 : ZMod 6) + 2 = 5 from by decide,
-       show (3 : ZMod 6) + 3 = 0 from by decide, show (3 : ZMod 6) + 4 = 1 from by decide,
-       show (3 : ZMod 6) + 5 = 2 from by decide,
-       show (4 : ZMod 6) + 1 = 5 from by decide, show (4 : ZMod 6) + 2 = 0 from by decide,
-       show (4 : ZMod 6) + 3 = 1 from by decide, show (4 : ZMod 6) + 4 = 2 from by decide,
-       show (4 : ZMod 6) + 5 = 3 from by decide,
-       show (5 : ZMod 6) + 1 = 0 from by decide, show (5 : ZMod 6) + 2 = 1 from by decide,
-       show (5 : ZMod 6) + 3 = 2 from by decide, show (5 : ZMod 6) + 4 = 3 from by decide,
        show (5 : ZMod 6) + 5 = 4 from by decide]
      first
      | exact Or.inl hlt05
@@ -1067,12 +1055,8 @@ private theorem run6_025b_lt_half {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 set_option maxHeartbeats 2000000 in
 private theorem run6_025b_lt_half2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hD : 0 < Den025b x) (hN2 : ⟪F.N 2, V025b x⟫ = 0)
-    {c : ZMod 6 → Fin 7} (hc : Function.Injective c)
-    {U Dn : Finset (Fin 9)} (hcyc : S0xCycUD s0x_S24 c U Dn)
+    (hD : 0 < Den025b x) {c : ZMod 6 → Fin 7}
     (hc0 : c 0 = 0) (hc1 : c 1 = 5)
-    (hU : ∀ t ∈ U, 0 < ⟪F.N t, V025b x⟫)
-    (hD_fac : ∀ t ∈ Dn, t ≠ 2 → ⟪F.N t, V025b x⟫ < 0)
     (h12 : 1 ≠ h025b x (c 2)) (h13 : 1 ≠ h025b x (c 3)) (h14 : 1 ≠ h025b x (c 4)) (h15 : 1 ≠ h025b x (c 5))
     (h23 : h025b x (c 2) ≠ h025b x (c 3)) (h24 : h025b x (c 2) ≠ h025b x (c 4)) (h25 : h025b x (c 2) ≠ h025b x (c 5))
     (h34 : h025b x (c 3) ≠ h025b x (c 4)) (h35 : h025b x (c 3) ≠ h025b x (c 5)) (h45 : h025b x (c 4) ≠ h025b x (c 5))
@@ -1101,13 +1085,7 @@ private theorem run6_025b_lt_half2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
   have hd_ub : d' ≤ 5 := by omega
   rcases hB with rfl | rfl | rfl <;>
   interval_cases b' <;> interval_cases c' <;> interval_cases d' <;>
-    (simp only [Nat.cast_one, Nat.cast_ofNat, zero_add,
-       show (1 : ZMod 6) + 1 = 2 from by decide, show (1 : ZMod 6) + 2 = 3 from by decide,
-       show (1 : ZMod 6) + 3 = 4 from by decide, show (1 : ZMod 6) + 4 = 5 from by decide,
-       show (1 : ZMod 6) + 5 = 0 from by decide,
-       show (2 : ZMod 6) + 1 = 3 from by decide, show (2 : ZMod 6) + 2 = 4 from by decide,
-       show (2 : ZMod 6) + 3 = 5 from by decide, show (2 : ZMod 6) + 4 = 0 from by decide,
-       show (2 : ZMod 6) + 5 = 1 from by decide,
+    (simp only [Nat.cast_one, Nat.cast_ofNat,
        show (3 : ZMod 6) + 1 = 4 from by decide, show (3 : ZMod 6) + 2 = 5 from by decide,
        show (3 : ZMod 6) + 3 = 0 from by decide, show (3 : ZMod 6) + 4 = 1 from by decide,
        show (3 : ZMod 6) + 5 = 2 from by decide,
@@ -1157,21 +1135,17 @@ private theorem run6_025b_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   refine lexAny_of_v025b_clauses (by decide) F hc hcyc hU hD_fac hN2 (x 0 - x 5) ?_
   intro B b' c' d' hb hc' hd hdk
   fin_cases B
-  · exact run6_025b_lt_half F hD hN2 hc hcyc hc0 hc1 hU hD_fac h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2lt h1234 h1235 h1245 h1345 h2345 0 (Or.inl rfl) b' c' d' hb hc' hd hdk
-  · exact run6_025b_lt_half F hD hN2 hc hcyc hc0 hc1 hU hD_fac h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2lt h1234 h1235 h1245 h1345 h2345 1 (Or.inr (Or.inl rfl)) b' c' d' hb hc' hd hdk
-  · exact run6_025b_lt_half F hD hN2 hc hcyc hc0 hc1 hU hD_fac h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2lt h1234 h1235 h1245 h1345 h2345 2 (Or.inr (Or.inr rfl)) b' c' d' hb hc' hd hdk
-  · exact run6_025b_lt_half2 F hD hN2 hc hcyc hc0 hc1 hU hD_fac h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2lt h1234 h1235 h1245 h1345 h2345 3 (Or.inl rfl) b' c' d' hb hc' hd hdk
-  · exact run6_025b_lt_half2 F hD hN2 hc hcyc hc0 hc1 hU hD_fac h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2lt h1234 h1235 h1245 h1345 h2345 4 (Or.inr (Or.inl rfl)) b' c' d' hb hc' hd hdk
-  · exact run6_025b_lt_half2 F hD hN2 hc hcyc hc0 hc1 hU hD_fac h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2lt h1234 h1235 h1245 h1345 h2345 5 (Or.inr (Or.inr rfl)) b' c' d' hb hc' hd hdk
+  · exact run6_025b_lt_half F hD hc0 hc1 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2lt h1234 h1235 h1245 h1345 h2345 0 (Or.inl rfl) b' c' d' hb hc' hd hdk
+  · exact run6_025b_lt_half F hD hc0 hc1 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2lt h1234 h1235 h1245 h1345 h2345 1 (Or.inr (Or.inl rfl)) b' c' d' hb hc' hd hdk
+  · exact run6_025b_lt_half F hD hc0 hc1 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2lt h1234 h1235 h1245 h1345 h2345 2 (Or.inr (Or.inr rfl)) b' c' d' hb hc' hd hdk
+  · exact run6_025b_lt_half2 F hD hc0 hc1 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2lt h1234 h1235 h1245 h1345 h2345 3 (Or.inl rfl) b' c' d' hb hc' hd hdk
+  · exact run6_025b_lt_half2 F hD hc0 hc1 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2lt h1234 h1235 h1245 h1345 h2345 4 (Or.inr (Or.inl rfl)) b' c' d' hb hc' hd hdk
+  · exact run6_025b_lt_half2 F hD hc0 hc1 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2lt h1234 h1235 h1245 h1345 h2345 5 (Or.inr (Or.inr rfl)) b' c' d' hb hc' hd hdk
 
 set_option maxHeartbeats 2000000 in
 private theorem run6_025b_gt_half {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hD : 0 < Den025b x) (hN2 : ⟪F.N 2, V025b x⟫ = 0)
-    {c : ZMod 6 → Fin 7} (hc : Function.Injective c)
-    {U Dn : Finset (Fin 9)} (hcyc : S0xCycUD s0x_S24 c U Dn)
+    (hD : 0 < Den025b x) {c : ZMod 6 → Fin 7}
     (hc0 : c 0 = 0) (hc1 : c 1 = 5)
-    (hU : ∀ t ∈ U, 0 < ⟪F.N t, V025b x⟫)
-    (hD_fac : ∀ t ∈ Dn, t ≠ 2 → ⟪F.N t, V025b x⟫ < 0)
     (h12 : 1 ≠ h025b x (c 2)) (h13 : 1 ≠ h025b x (c 3)) (h14 : 1 ≠ h025b x (c 4)) (h15 : 1 ≠ h025b x (c 5))
     (h23 : h025b x (c 2) ≠ h025b x (c 3)) (h24 : h025b x (c 2) ≠ h025b x (c 4)) (h25 : h025b x (c 2) ≠ h025b x (c 5))
     (h34 : h025b x (c 3) ≠ h025b x (c 4)) (h35 : h025b x (c 3) ≠ h025b x (c 5)) (h45 : h025b x (c 4) ≠ h025b x (c 5))
@@ -1207,14 +1181,6 @@ private theorem run6_025b_gt_half {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
        show (2 : ZMod 6) + 1 = 3 from by decide, show (2 : ZMod 6) + 2 = 4 from by decide,
        show (2 : ZMod 6) + 3 = 5 from by decide, show (2 : ZMod 6) + 4 = 0 from by decide,
        show (2 : ZMod 6) + 5 = 1 from by decide,
-       show (3 : ZMod 6) + 1 = 4 from by decide, show (3 : ZMod 6) + 2 = 5 from by decide,
-       show (3 : ZMod 6) + 3 = 0 from by decide, show (3 : ZMod 6) + 4 = 1 from by decide,
-       show (3 : ZMod 6) + 5 = 2 from by decide,
-       show (4 : ZMod 6) + 1 = 5 from by decide, show (4 : ZMod 6) + 2 = 0 from by decide,
-       show (4 : ZMod 6) + 3 = 1 from by decide, show (4 : ZMod 6) + 4 = 2 from by decide,
-       show (4 : ZMod 6) + 5 = 3 from by decide,
-       show (5 : ZMod 6) + 1 = 0 from by decide, show (5 : ZMod 6) + 2 = 1 from by decide,
-       show (5 : ZMod 6) + 3 = 2 from by decide, show (5 : ZMod 6) + 4 = 3 from by decide,
        show (5 : ZMod 6) + 5 = 4 from by decide]
      first
      | exact Or.inl hlt50
@@ -1236,12 +1202,8 @@ private theorem run6_025b_gt_half {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 set_option maxHeartbeats 2000000 in
 private theorem run6_025b_gt_half2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hD : 0 < Den025b x) (hN2 : ⟪F.N 2, V025b x⟫ = 0)
-    {c : ZMod 6 → Fin 7} (hc : Function.Injective c)
-    {U Dn : Finset (Fin 9)} (hcyc : S0xCycUD s0x_S24 c U Dn)
+    (hD : 0 < Den025b x) {c : ZMod 6 → Fin 7}
     (hc0 : c 0 = 0) (hc1 : c 1 = 5)
-    (hU : ∀ t ∈ U, 0 < ⟪F.N t, V025b x⟫)
-    (hD_fac : ∀ t ∈ Dn, t ≠ 2 → ⟪F.N t, V025b x⟫ < 0)
     (h12 : 1 ≠ h025b x (c 2)) (h13 : 1 ≠ h025b x (c 3)) (h14 : 1 ≠ h025b x (c 4)) (h15 : 1 ≠ h025b x (c 5))
     (h23 : h025b x (c 2) ≠ h025b x (c 3)) (h24 : h025b x (c 2) ≠ h025b x (c 4)) (h25 : h025b x (c 2) ≠ h025b x (c 5))
     (h34 : h025b x (c 3) ≠ h025b x (c 4)) (h35 : h025b x (c 3) ≠ h025b x (c 5)) (h45 : h025b x (c 4) ≠ h025b x (c 5))
@@ -1270,13 +1232,7 @@ private theorem run6_025b_gt_half2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
   have hd_ub : d' ≤ 5 := by omega
   rcases hB with rfl | rfl | rfl <;>
   interval_cases b' <;> interval_cases c' <;> interval_cases d' <;>
-    (simp only [Nat.cast_one, Nat.cast_ofNat, zero_add,
-       show (1 : ZMod 6) + 1 = 2 from by decide, show (1 : ZMod 6) + 2 = 3 from by decide,
-       show (1 : ZMod 6) + 3 = 4 from by decide, show (1 : ZMod 6) + 4 = 5 from by decide,
-       show (1 : ZMod 6) + 5 = 0 from by decide,
-       show (2 : ZMod 6) + 1 = 3 from by decide, show (2 : ZMod 6) + 2 = 4 from by decide,
-       show (2 : ZMod 6) + 3 = 5 from by decide, show (2 : ZMod 6) + 4 = 0 from by decide,
-       show (2 : ZMod 6) + 5 = 1 from by decide,
+    (simp only [Nat.cast_one, Nat.cast_ofNat,
        show (3 : ZMod 6) + 1 = 4 from by decide, show (3 : ZMod 6) + 2 = 5 from by decide,
        show (3 : ZMod 6) + 3 = 0 from by decide, show (3 : ZMod 6) + 4 = 1 from by decide,
        show (3 : ZMod 6) + 5 = 2 from by decide,
@@ -1326,12 +1282,12 @@ private theorem run6_025b_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   refine lexAny_of_v025b_clauses (by decide) F hc hcyc hU hD_fac hN2 (x 5 - x 0) ?_
   intro B b' c' d' hb hc' hd hdk
   fin_cases B
-  · exact run6_025b_gt_half F hD hN2 hc hcyc hc0 hc1 hU hD_fac h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2gt h1234 h1235 h1245 h1345 h2345 0 (Or.inl rfl) b' c' d' hb hc' hd hdk
-  · exact run6_025b_gt_half F hD hN2 hc hcyc hc0 hc1 hU hD_fac h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2gt h1234 h1235 h1245 h1345 h2345 1 (Or.inr (Or.inl rfl)) b' c' d' hb hc' hd hdk
-  · exact run6_025b_gt_half F hD hN2 hc hcyc hc0 hc1 hU hD_fac h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2gt h1234 h1235 h1245 h1345 h2345 2 (Or.inr (Or.inr rfl)) b' c' d' hb hc' hd hdk
-  · exact run6_025b_gt_half2 F hD hN2 hc hcyc hc0 hc1 hU hD_fac h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2gt h1234 h1235 h1245 h1345 h2345 3 (Or.inl rfl) b' c' d' hb hc' hd hdk
-  · exact run6_025b_gt_half2 F hD hN2 hc hcyc hc0 hc1 hU hD_fac h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2gt h1234 h1235 h1245 h1345 h2345 4 (Or.inr (Or.inl rfl)) b' c' d' hb hc' hd hdk
-  · exact run6_025b_gt_half2 F hD hN2 hc hcyc hc0 hc1 hU hD_fac h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2gt h1234 h1235 h1245 h1345 h2345 5 (Or.inr (Or.inr rfl)) b' c' d' hb hc' hd hdk
+  · exact run6_025b_gt_half F hD hc0 hc1 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2gt h1234 h1235 h1245 h1345 h2345 0 (Or.inl rfl) b' c' d' hb hc' hd hdk
+  · exact run6_025b_gt_half F hD hc0 hc1 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2gt h1234 h1235 h1245 h1345 h2345 1 (Or.inr (Or.inl rfl)) b' c' d' hb hc' hd hdk
+  · exact run6_025b_gt_half F hD hc0 hc1 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2gt h1234 h1235 h1245 h1345 h2345 2 (Or.inr (Or.inr rfl)) b' c' d' hb hc' hd hdk
+  · exact run6_025b_gt_half2 F hD hc0 hc1 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2gt h1234 h1235 h1245 h1345 h2345 3 (Or.inl rfl) b' c' d' hb hc' hd hdk
+  · exact run6_025b_gt_half2 F hD hc0 hc1 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2gt h1234 h1235 h1245 h1345 h2345 4 (Or.inr (Or.inl rfl)) b' c' d' hb hc' hd hdk
+  · exact run6_025b_gt_half2 F hD hc0 hc1 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45 h2gt h1234 h1235 h1245 h1345 h2345 5 (Or.inr (Or.inr rfl)) b' c' d' hb hc' hd hdk
 
 private theorem run6_025b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hD : 0 < Den025b x) (hN2 : ⟪F.N 2, V025b x⟫ = 0)

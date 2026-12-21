@@ -319,67 +319,68 @@ theorem jpos16 {p q r a b c w I J eta Y k : ℝ} (hp : 0 < p) (hq : 0 < q) (ha :
   have hb1 : b < 1 := by linarith
   have j1 : J * (c - b) < c - 1 := by
     have e : p * (I + w * J) = (1 - r) * (1 - J) := by linear_combination e8a + J * hwp
-    have h : p * (I + w * J) < 0 := by rw [e]; nlinarith
+    have h : p * (I + w * J) < 0 := by rw [e]; exact mul_neg_of_neg_of_pos (sub_neg.2 hr) (sub_pos.2 hJ1)
     have hI : I + w * J < 0 := by
-      by_contra hc; push Not at hc; nlinarith [mul_nonneg hp.le hc]
-    nlinarith [mul_le_mul_of_nonneg_right hw hJ0.le, mul_lt_mul_of_pos_left hI ha]
+      exact neg_of_mul_neg_right h hp.le
+    linarith only [e8b, mul_le_mul_of_nonneg_right hw hJ0.le, mul_lt_mul_of_pos_left hI ha]
   have j2 : a * (r - 1) = p * (c - 1) - J * (a * q - b * p) := by linear_combination a * e8a - p * e8b
-  have j2' : a * (r - 1) < p * (c - 1) := by rw [j2]; nlinarith [mul_pos hJ0 (sub_pos.2 hbp)]
-  have j3 : p < a * q := by nlinarith [mul_le_mul_of_nonneg_right hw hp.le]
+  have j2' : a * (r - 1) < p * (c - 1) := by rw [j2]; linarith only [mul_pos hJ0 (sub_pos.2 hbp)]
+  have j3 : p < a * q := by linarith only [j2', congrArg (a * ·) hwp, mul_le_mul_of_nonneg_right hw hp.le]
   have j3' : r - 1 < q * (c - 1) := by
-    have : a * (r - 1) < a * (q * (c - 1)) := by nlinarith [mul_lt_mul_of_pos_right j3 (by linarith : (0:ℝ) < c - 1)]
+    have : a * (r - 1) < a * (q * (c - 1)) := by linarith only [j2', mul_lt_mul_of_pos_right j3 (by linarith : (0:ℝ) < c - 1)]
     exact lt_of_mul_lt_mul_left this ha.le
   have j4 : eta < c - 1 := by
-    have : eta * (p + q) < (c - 1) * (p + q) := by nlinarith
+    have : eta * (p + q) < (c - 1) * (p + q) := by linarith only [heta, j3', mul_pos hp (sub_pos.2 hc1)]
     exact lt_of_mul_lt_mul_right this (by linarith)
   have hD1 : c - 1 < 1 := by linarith
   have hck : c * k ≤ a * (c - 1) ^ 2 * Y := by
     have := hkY (by linarith)
-    nlinarith [mul_le_mul_of_nonneg_left (mul_self_le_mul_self heta0.le j4.le) (mul_pos ha hY).le]
+    linarith only [this, mul_le_mul_of_nonneg_left (mul_self_le_mul_self heta0.le j4.le) (mul_pos ha hY).le]
   -- c (M0 (c - a D) - b B0 c) < a b (a + c) D^2
   have j6 : c * ((a + c - 1) * (c - a * (c - 1)) - b * (1 - b) * c) < a * b * (a + c) * (c - 1) ^ 2 := by
     have h1 : ((a + c - 1) * (c - a * (c - 1)) - b * (1 - b) * c) * Y <
         ((a + c - 1) * (c - a * eta) - b * (1 - b) * (1 + eta)) * Y := by
       have : (a + c - 1) * (c - a * (c - 1)) - b * (1 - b) * c <
           (a + c - 1) * (c - a * eta) - b * (1 - b) * (1 + eta) := by
-        nlinarith [mul_pos (mul_pos (by linarith : (0:ℝ) < a + c - 1) ha) (sub_pos.2 j4),
+        linarith only [mul_pos (mul_pos (by linarith : (0:ℝ) < a + c - 1) ha) (sub_pos.2 j4),
           mul_pos (mul_pos hb (sub_pos.2 hb1)) (sub_pos.2 j4)]
       exact mul_lt_mul_of_pos_right this hY
     have h2 : c * (b * (a + c) * k) ≤ a * b * (a + c) * (c - 1) ^ 2 * Y := by
-      nlinarith [mul_le_mul_of_nonneg_left hck (mul_pos hb (by linarith : (0:ℝ) < a + c)).le]
+      linarith only [mul_le_mul_of_nonneg_left hck (mul_pos hb (by linarith : (0:ℝ) < a + c)).le]
     have h3 : c * (((a + c - 1) * (c - a * (c - 1)) - b * (1 - b) * c) * Y) <
         a * b * (a + c) * (c - 1) ^ 2 * Y := by
-      linarith [mul_lt_mul_of_pos_left (h1.trans hsl) (by linarith : (0:ℝ) < c)]
+      linarith only [h2, mul_lt_mul_of_pos_left (h1.trans hsl) (by linarith : (0:ℝ) < c)]
     have : (c * ((a + c - 1) * (c - a * (c - 1)) - b * (1 - b) * c)) * Y < (a * b * (a + c) * (c - 1) ^ 2) * Y := by
       rw [mul_assoc]; exact h3
     exact lt_of_mul_lt_mul_right this hY.le
   -- M0 + 2 b D < c
   have j7a : (a + c - 1) + 2 * b * (c - 1) < c := by
     rcases le_or_gt b (1 / 2) with hb2 | hb2
-    · linarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 - 2 * b) (by linarith : (0:ℝ) ≤ c - 1)]
-    · linarith [mul_lt_mul_of_pos_left (by linarith : c - 1 < a + c - 1) (by linarith : (0:ℝ) < 2 * b - 1),
+    · linarith only [hM0, hb, hc1, mul_nonneg (by linarith : (0:ℝ) ≤ 1 - 2 * b) (by linarith : (0:ℝ) ≤ c - 1)]
+    · linarith only [hM0, hb2, mul_lt_mul_of_pos_left (by linarith : c - 1 < a + c - 1) (by linarith : (0:ℝ) < 2 * b - 1),
         mul_lt_mul_of_pos_left hM0 (by linarith : (0:ℝ) < 2 * b), sq_nonneg (b - 1 / 2)]
   have j7 : a + c - 1 < b * (1 - b) + a * (c - 1) := by
     have h1 : c * (a + c - 1) + b * (a + c) * (c - 1) < c * c := by
-      nlinarith [mul_lt_mul_of_pos_left (by linarith : a < c) (mul_pos hb (by linarith : (0:ℝ) < c - 1))]
+      linarith only [mul_lt_mul_of_pos_left j7a (show 0 < c by linarith), mul_lt_mul_of_pos_left (by linarith : a < c) (mul_pos hb (by linarith : (0:ℝ) < c - 1))]
     have h2 : c ^ 2 * ((a + c - 1) - b * (1 - b)) < a * (c - 1) * c ^ 2 := by
-      nlinarith [mul_lt_mul_of_pos_left h1 (mul_pos ha (by linarith : (0:ℝ) < c - 1))]
-    have := lt_of_mul_lt_mul_left (by nlinarith : c ^ 2 * ((a + c - 1) - b * (1 - b)) < c ^ 2 * (a * (c - 1)))
+      linarith only [j6, mul_lt_mul_of_pos_left h1 (mul_pos ha (by linarith : (0:ℝ) < c - 1))]
+    have := lt_of_mul_lt_mul_left (by linarith only [h2] : c ^ 2 * ((a + c - 1) - b * (1 - b)) < c ^ 2 * (a * (c - 1)))
       (by positivity : (0:ℝ) ≤ c ^ 2)
     linarith
-  have j8 : c - 1 < b * (1 - b) := by nlinarith [mul_pos ha (by linarith : (0:ℝ) < 1 - (c - 1))]
+  have j8 : c - 1 < b * (1 - b) := by linarith only [j7, mul_pos ha (sub_pos.2 hD1)]
   have j9 : a + c - 1 < 1 / 3 := by
-    have hb4 : b * (1 - b) ≤ 1 / 4 := by nlinarith [sq_nonneg (b - 1 / 2)]
-    have h4 : 4 * (a * (c - 1)) ≤ (a + c - 1) ^ 2 := by nlinarith [sq_nonneg (a - (c - 1))]
+    have hb4 : b * (1 - b) ≤ 1 / 4 := by linarith only [sq_nonneg (b - 1 / 2)]
+    have h4 : 4 * (a * (c - 1)) ≤ (a + c - 1) ^ 2 := by linarith only [sq_nonneg (a - (c - 1))]
     by_contra hc; push Not at hc
-    nlinarith
+    linarith only [j7, hb4, h4, hc, mul_nonneg (show 0 ≤ a + c - 1 by linarith)
+      (show 0 ≤ 1 - (a + c - 1) by linarith)]
   have j10 : a * w * eta < c * (c - 1) := by
-    have h1 : a * eta * (p + q) < p * (c - 1) := by nlinarith
-    have h2 : w * p < q * c := by nlinarith
+    have h1 : a * eta * (p + q) < p * (c - 1) := by linarith only [j2', mul_lt_mul_of_pos_left heta ha]
+    have h2 : w * p < q * c := by linarith only [hwp, j3']
     have h3 : a * w * eta * (p + q) < c * (c - 1) * (p + q) := by
       have hw0 : 0 < w := by
-        by_contra hc; push Not at hc; nlinarith [mul_nonneg (neg_nonneg.2 hc) ha.le]
-      nlinarith [mul_lt_mul_of_pos_left h1 hw0, mul_lt_mul_of_pos_right h2 (by linarith : (0:ℝ) < c - 1)]
+        exact pos_of_mul_pos_right ((show 0 < c by linarith).trans_le hw) ha.le
+      linarith only [mul_pos (mul_pos hp (show 0 < c by linarith)) (sub_pos.2 hc1), mul_lt_mul_of_pos_left h1 hw0, mul_lt_mul_of_pos_right h2 (by linarith : (0:ℝ) < c - 1)]
     exact lt_of_mul_lt_mul_right h3 (by linarith)
   exact ⟨j4, j1, j8, j9, j10⟩
 

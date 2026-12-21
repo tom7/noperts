@@ -63,11 +63,11 @@ theorem gaps_114m (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hκm
   have hu : 0 < u := by linarith
   have hη : 0 < 1 - lam := by linarith
   have hσ : 0 < 1 - θ := by linarith
-  have hPpos : 0 < P := by rw [eP]; nlinarith [mul_pos hθ0 hσ]
+  have hPpos : 0 < P := by rw [eP]; exact add_pos_of_nonneg_of_pos hR0 (mul_pos hθ0 hσ)
   have hQpos : 0 < Q := by rw [eQ]; positivity
   obtain ⟨-, hK⟩ := Minimality.A114a.sc_K hp hm hh hκ0 hθ0 hθ1 hd0 hv hpv eR k4 c2
   rw [← eL] at hK
-  have hdK0 := Minimality.A114a.sc_dK hp hm hh hκ0 hmL hθ0 hθ1 hd0 hR0 hκm hl1 hhη hu1 hv0 hv01 hv hvv0 e1 e2
+  have hdK0 := Minimality.A114a.sc_dK hp hm hh hκ0 hmL hθ0 hθ1 hd0 hR0 hκm hl1 hhη hu1 hv0 hv01 hv e1 e2
     eP eQ eB0 eR k1 k3 k4 c2 c3 q1 q2 hpv
   have hid : p * (Q - d0 * L) = p * d0 * θ * B0 - (v - p) * Q := by
     rw [eL, eB0, eQ, eP]; ring
@@ -75,7 +75,7 @@ theorem gaps_114m (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hκm
     have : 0 < p * (Q - d0 * L) := by rw [hid]; linarith
     have := pos_of_mul_pos_right this hp.le
     linarith
-  have hB0 : 0 < B0 := by rw [eB0]; nlinarith
+  have hB0 : 0 < B0 := by rw [eB0]; exact add_pos_of_pos_of_nonneg (mul_pos hv hσ) hκ0
   have hD5L : D5 * L ≤ d0 * L := mul_le_mul_of_nonneg_right hD5d hK.le
   have g1 : 0 < Q - D5 * L := by linarith
   have hH : u - p ≤ 1 - lam := by linarith
@@ -86,7 +86,7 @@ theorem gaps_114m (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hκm
   have hE := uR_eta hu hv0 e1 e2 eR
   refine ⟨g1, ?_, ?_⟩
   · rw [div_lt_iff₀ (by linarith)]
-    nlinarith [mul_le_mul_of_nonneg_left hu1 hB0.le, mul_pos hB0 hD5, mul_le_mul_of_nonneg_right hη.le hB0.le]
+    linarith only [q2, mul_le_mul_of_nonneg_right hu1 hB0.le, mul_pos hB0 hD5, mul_nonneg hD5.le hK.le, mul_pos hl0 hB0]
   · rw [div_lt_div_iff₀ (by linarith) (by linarith)]
     have hRp : 0 ≤ R := by rw [eR]; linarith
     have id : (1 - lam) * ((Q - D4 * L + R * B0) * (u + D5) - (Q - D5 * L) * (v + D4)) =
@@ -94,7 +94,8 @@ theorem gaps_114m (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hκm
           D5 * (Q * ((1 - lam) + R) + (1 - lam) * v * L)) + R * (u + D5) * ((1 - lam) * B0 - Q) := by
       linear_combination Q * hE
     have : 0 < (1 - lam) * ((Q - D4 * L + R * B0) * (u + D5) - (Q - D5 * L) * (v + D4)) := by
-      rw [id]; nlinarith [mul_nonneg (mul_nonneg hRp (by linarith : (0:ℝ) ≤ u + D5)) (sub_nonneg.2 q2)]
+      rw [id]
+      exact add_pos_of_pos_of_nonneg hS (mul_nonneg (mul_nonneg hRp (add_pos hu hD5).le) (sub_nonneg.2 q2))
     have := pos_of_mul_pos_right this hη.le
     linarith
 
@@ -113,13 +114,12 @@ theorem h8_scalar {F4 I8 J8 : ℝ} (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 
   have hden : 0 < (1 - F4 * (v - p)) * (m + (1 - lam)) - p * (F4 * (m - κ)) := by
     have : (1 - F4 * (v - p)) * (m + (1 - lam)) - p * (F4 * (m - κ)) =
         (m + (1 - lam)) * (1 - F4 * v) + F4 * p * ((1 - lam) + κ) := by ring
-    rw [this]; nlinarith [mul_pos hF4 hp, mul_pos (mul_pos hF4 hp) hη, mul_nonneg (mul_nonneg hF4.le hp.le) hκ0]
+    rw [this]; exact add_pos (mul_pos (add_pos hm hη) (hFm.trans_le hw))
+      (mul_pos (mul_pos hF4 hp) (add_pos_of_pos_of_nonneg hη hκ0))
   have hnum : 0 < (m + (1 - lam)) * (1 - F4 * v) * (p + h) - F4 * m * p * ((1 - lam) + κ) := by
     have h1 : (m + (1 - lam)) * (F4 * m) * (p + h) ≤ (m + (1 - lam)) * (1 - F4 * v) * (p + h) := by
-      have := mul_le_mul_of_nonneg_left hw (show 0 ≤ (m + (1 - lam)) * (p + h) by positivity)
-      nlinarith
-    nlinarith [mul_pos hFm hp, mul_pos (mul_pos hFm hp) (sub_pos.2 hκm), mul_pos (mul_pos hFm hh) (add_pos hm hη),
-      mul_pos (mul_pos hFm hp) hm, mul_pos (mul_pos hFm hp) hη, mul_pos (mul_pos hFm hh) hm]
+      linarith only [mul_le_mul_of_nonneg_left hw (show 0 ≤ (m + (1 - lam)) * (p + h) by positivity)]
+    linarith only [h1, mul_pos (mul_pos hFm hp) (sub_pos.2 hκm), mul_pos (mul_pos hFm hh) (add_pos hm hη)]
   rw [← key] at hnum
   exact pos_of_mul_pos_right hnum hden.le
 

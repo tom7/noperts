@@ -230,40 +230,40 @@ theorem gaps14_scalar {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S)
   have hv0 : 1 < S.v0 := b.hv01
   have hR1 : 1 < S.R := by
     rw [b.e2]
-    have : 0 ≤ S.κ / S.u := div_nonneg a.hκ0 hu.le
-    nlinarith
+    exact hv0.trans_le (le_mul_of_one_le_right (zero_lt_one.trans hv0).le
+      (by linarith only [div_nonneg a.hκ0 hu.le]))
   have hRv : S.v0 ≤ S.R := by
     rw [b.e2]
-    have : 0 ≤ S.κ / S.u := div_nonneg a.hκ0 hu.le
-    nlinarith
+    exact le_mul_of_one_le_right (zero_lt_one.trans hv0).le
+      (by linarith only [div_nonneg a.hκ0 hu.le])
   have hQ0 := sc_Q_nn a
   have h8 : (1 - S.θ) * S.h * S.R ≤ S.Q := by
     have hk4 := k.k4
     have e1 : (1 - S.θ) * (S.h * S.R) ≤ (1 - S.θ) * (S.p * S.d0 * (S.R0 + S.θ)) :=
       mul_le_mul_of_nonneg_left hk4 hσ.le
     rw [a.eQ, a.eP]
-    nlinarith [mul_nonneg (mul_pos hp hd0).le (mul_nonneg a.hθ0.le a.hR0)]
+    linarith only [e1, mul_nonneg (mul_pos hp hd0).le (mul_nonneg a.hθ0.le a.hR0)]
   have hRlt : S.h * S.R < 1 - S.lam := by
     have h1 : (1 - S.θ) * (S.h * S.R) < (1 - S.θ) * (1 - S.lam) := by
-      nlinarith [mul_pos hη hη]
+      linarith only [h8, hG, mul_pos hη hη]
     exact lt_of_mul_lt_mul_left h1 hσ.le
   -- K1
   have hmu : S.m * S.u ≤ S.Q + S.p * S.d0 * (1 - S.θ) ^ 2 := by
     have := k.k3
-    rw [a.eQ, a.eP]; nlinarith
+    rw [a.eQ, a.eP]; linarith only [this]
   have K1 : (1 - S.θ) * (S.u * S.R - (1 - S.lam)) ≤ (1 - S.θ) * (S.p * (S.u + S.d0 * (1 - S.θ))) := by
     have hk1 := k.k1
     have e1 : S.u * S.R ≤ S.u * (S.p + S.m) := mul_le_mul_of_nonneg_left hk1 hu.le
     have e2 : (1 - S.θ) * (S.u * S.R) ≤ (1 - S.θ) * (S.u * (S.p + S.m)) :=
       mul_le_mul_of_nonneg_left e1 hσ.le
-    have e3 : S.Q ≤ (1 - S.lam) * (1 - S.θ) := by nlinarith [mul_pos hη hη]
+    have e3 : S.Q ≤ (1 - S.lam) * (1 - S.θ) := by linarith only [hG, mul_pos hη hη]
     have e4 : S.m * S.u * (1 - S.θ) ≤ S.m * S.u := by
       have : 0 ≤ S.m * S.u * S.θ := by have := a.hm; positivity
-      nlinarith
-    nlinarith
+      linarith only [this]
+    linarith only [e2, e3, e4, hmu]
   have K2 : S.u * S.lam ≤ S.v0 * (S.u * S.R - (1 - S.lam)) := by
     have := sc_s2 a b
-    nlinarith [mul_nonneg (mul_pos (show 0 < S.v0 by linarith) hu).le (sub_nonneg.2 hR1.le)]
+    linarith only [this, mul_nonneg (mul_pos (show 0 < S.v0 by linarith) hu).le (sub_nonneg.2 hR1.le)]
   have K3 : S.u * S.lam ≤ S.R * (S.p * (S.u + S.d0 * (1 - S.θ))) := by
     have hpos : 0 < S.p * (S.u + S.d0 * (1 - S.θ)) := by positivity
     have e1 : (1 - S.θ) * (S.u * S.lam) ≤ (1 - S.θ) * (S.R * (S.p * (S.u + S.d0 * (1 - S.θ)))) := by
@@ -271,7 +271,7 @@ theorem gaps14_scalar {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S)
         mul_le_mul_of_nonneg_left K1 (by linarith)
       have e5 : S.v0 * (S.p * (S.u + S.d0 * (1 - S.θ))) ≤ S.R * (S.p * (S.u + S.d0 * (1 - S.θ))) :=
         mul_le_mul_of_nonneg_right hRv hpos.le
-      nlinarith [mul_le_mul_of_nonneg_left K2 hσ.le, mul_le_mul_of_nonneg_left e5 hσ.le]
+      linarith only [this, mul_le_mul_of_nonneg_left K2 hσ.le, mul_le_mul_of_nonneg_left e5 hσ.le]
     exact le_of_mul_le_mul_left e1 hσ
   have hQ1 := g.q1
   -- main
@@ -281,12 +281,12 @@ theorem gaps14_scalar {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S)
   have hD : S.D5 * S.R0 ≤ S.d0 * S.R0 := mul_le_mul_of_nonneg_right d5d a.hR0
   have hmain : 0 < (1 - S.lam) * S.p * S.θ * (S.u + S.d0 * (1 - S.θ)) - S.h * S.Q := by
     have hX : S.h * S.u * S.lam < (1 - S.lam) * (S.p * (S.u + S.d0 * (1 - S.θ))) := by
-      have hl : 0 < S.u * S.lam := mul_pos hu hlam
-      nlinarith [mul_lt_mul_of_pos_right hRlt hl, mul_le_mul_of_nonneg_left K3 hη.le]
+      have hpos : 0 < S.p * (S.u + S.d0 * (1 - S.θ)) := by positivity
+      linarith only [mul_lt_mul_of_pos_right hRlt hpos, mul_le_mul_of_nonneg_left K3 hh.le]
     have hX' : S.h * S.u * S.lam * S.θ < (1 - S.lam) * (S.p * (S.u + S.d0 * (1 - S.θ))) * S.θ :=
       mul_lt_mul_of_pos_right hX hθ
     have : S.h * S.Q ≤ S.h * (S.u * S.lam * S.θ) := mul_le_mul_of_nonneg_left hQ1 hh.le
-    nlinarith
+    linarith only [this, hX']
   have hsum : 0 < S.p * (1 - S.lam) * (L0 S * S.Q + S.u * S.θ - S.d0 * S.R0) := by
     have e : S.p * (1 - S.lam) * (L0 S * S.Q + S.u * S.θ - S.d0 * S.R0) =
         (1 - S.lam) * S.p * S.θ * (S.u + S.d0 * (1 - S.θ)) - S.h * S.Q := by
@@ -627,41 +627,40 @@ theorem z6_alg {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S)
   have hR0 := a.hR0
   have hR1 : 1 < S.R := by
     rw [b.e2]
-    have : 0 ≤ S.κ / S.u := div_nonneg a.hκ0 hu.le
-    have := b.hv01
-    nlinarith
+    exact b.hv01.trans_le (le_mul_of_one_le_right (zero_lt_one.trans b.hv01).le
+      (by linarith only [div_nonneg a.hκ0 hu.le]))
   have hRv : S.v0 ≤ S.R := by
     rw [b.e2]
-    have : 0 ≤ S.κ / S.u := div_nonneg a.hκ0 hu.le
-    nlinarith [b.hv01]
+    exact le_mul_of_one_le_right (zero_lt_one.trans b.hv01).le
+      (by linarith only [div_nonneg a.hκ0 hu.le])
   have hRp : S.p < S.R := lt_of_lt_of_le b.hpv0 hRv
   have hL0 := (L0_facts a b k hG).2.1
   have hLe := L0_eq a
   have hQmu : S.θ * (S.m * S.u) ≤ S.Q := by
     have k3 := k.k3
     rw [a.eQ, a.eP]
-    nlinarith [mul_le_mul_of_nonneg_left k3 hθ.le, mul_nonneg (mul_pos hp hd0).le (mul_nonneg hR0 (sub_nonneg.2 a.hθ1.le))]
+    linarith only [mul_le_mul_of_nonneg_left k3 hθ.le, mul_nonneg (mul_pos hp hd0).le (mul_nonneg hR0 (sub_nonneg.2 a.hθ1.le))]
   have hQpos : 0 < S.Q := by
     rw [a.eQ, a.eP]
-    exact mul_pos (mul_pos hp hd0) (by nlinarith [mul_pos hθ hσ])
+    exact mul_pos (mul_pos hp hd0) (add_pos_of_nonneg_of_pos hR0 (mul_pos hθ hσ))
   have h8 : (1 - S.θ) * (S.h * S.R) ≤ S.Q := by
     have e1 : (1 - S.θ) * (S.h * S.R) ≤ (1 - S.θ) * (S.p * S.d0 * (S.R0 + S.θ)) :=
       mul_le_mul_of_nonneg_left k.k4 hσ.le
     rw [a.eQ, a.eP]
-    nlinarith [mul_nonneg (mul_pos hp hd0).le (mul_nonneg a.hθ0.le a.hR0)]
-  have s1 : (1 - S.θ) * S.h * S.R ≤ (1 - S.lam) * ((1 - S.θ) - (1 - S.lam)) := by nlinarith
+    linarith only [e1, mul_nonneg (mul_pos hp hd0).le (mul_nonneg a.hθ0.le a.hR0)]
+  have s1 : (1 - S.θ) * S.h * S.R ≤ (1 - S.lam) * ((1 - S.θ) - (1 - S.lam)) := by linarith only [h8, hG]
   have s2 : (1 - S.lam) * ((1 - S.θ) * S.R - (1 - S.θ) + (1 - S.lam)) ≤ (1 - S.θ) * ((1 - S.lam) - S.h) * S.R := by
-    nlinarith
+    linarith only [s1]
   have hση : 0 ≤ (1 - S.θ) * (S.R - 1) := mul_nonneg hσ.le (by linarith)
   have s3 : S.p * (1 - S.θ) * (1 - S.lam) ^ 2 ≤ (1 - S.θ) * ((1 - S.lam) - S.h) * S.R * S.u := by
     have t1 := mul_le_mul_of_nonneg_right s2 hu.le
     have t2 : (1 - S.lam) * S.u * (1 - S.lam) ≤ (1 - S.lam) * S.u * ((1 - S.θ) * S.R - (1 - S.θ) + (1 - S.lam)) := by
       apply mul_le_mul_of_nonneg_left _ (mul_pos hη hu).le
-      nlinarith
+      linarith only [hση]
     have t3 := mul_le_mul_of_nonneg_right hps (mul_pos hη hη).le
-    nlinarith
+    linarith only [t1, t2, t3]
   have s4 : S.p * (1 - S.lam) ^ 2 ≤ ((1 - S.lam) - S.h) * S.R * S.u := by
-    have : (1 - S.θ) * (S.p * (1 - S.lam) ^ 2) ≤ (1 - S.θ) * (((1 - S.lam) - S.h) * S.R * S.u) := by nlinarith
+    have : (1 - S.θ) * (S.p * (1 - S.lam) ^ 2) ≤ (1 - S.θ) * (((1 - S.lam) - S.h) * S.R * S.u) := by linarith only [s3]
     exact le_of_mul_le_mul_left this hσ
   have hC : 1 - S.lam ≤ L0 S * (S.u * S.R) := by
     have hpη : 0 < S.p * (1 - S.lam) := mul_pos hp hη
@@ -672,11 +671,11 @@ theorem z6_alg {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S)
     exact le_of_mul_le_mul_left this hpη
   have hR : 0 < S.R := by linarith
   rcases le_or_gt (S.m * S.θ - S.p * S.R0) 0 with hD | hD
-  · nlinarith [mul_pos hL0 hQpos]
+  · linarith only [hD, mul_pos hL0 hQpos]
   · have hX : (S.h / S.d0) * S.d0 = S.h := div_mul_cancel₀ _ hd0.ne'
     have hXR : (S.h / S.d0) * S.R ≤ S.p * (S.R0 + S.θ) := by
       have : (S.h / S.d0) * S.R * S.d0 ≤ S.p * (S.R0 + S.θ) * S.d0 := by
-        have := k.k4; nlinarith
+        linarith only [congrArg (S.R * ·) hX, k.k4]
       exact le_of_mul_le_mul_right this hd0
     have hD2 : (S.m * S.θ - S.p * S.R0) * S.R ≤ (1 - S.lam) * (S.p * S.R0) := by
       have t1 := mul_le_mul_of_nonneg_right h15 hR.le

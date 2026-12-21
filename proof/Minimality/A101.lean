@@ -54,8 +54,8 @@ theorem sc_11v (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hθ0 : 0 < θ) (hθ1 : θ
   have e1' : (1 - lam) * v0 + lam * u = u * v0 := by field_simp at e1; linarith
   have e2' : u * R = v0 * (u + κ) := by rw [e2]; field_simp
   have hRv : v0 ≤ R := by
-    rw [e2]; have : 0 ≤ κ / u := div_nonneg hκ hu.le
-    nlinarith
+    rw [e2]
+    exact le_mul_of_one_le_right hv0.le (by linarith only [div_nonneg hκ hu.le])
   have hQe : Q = p * d0 * (R0 + θ * (1 - θ)) := by rw [eQ, eP]
   have hB0 : B0 = R * (1 - θ) + κ * θ := by rw [eB0, eR]; ring
   have hul : u * lam = v0 * (u - (1 - lam)) := by linarith
@@ -85,15 +85,15 @@ theorem sc_11v (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hθ0 : 0 < θ) (hθ1 : θ
     rw [hB0]
     rw [hv]
     linear_combination (-(m - κ) * θ) * hul
-  have hsum : p * d0 * θ * B0 - (v - p) * Q ≤ 0 := by linarith
+  have hsum : p * d0 * θ * B0 - (v - p) * Q ≤ 0 := sub_nonpos.2 hcon
   -- all slacks vanish
-  have z2 : (p + m - R) * (u * lam * θ) = 0 := by linarith
+  have z2 : (p + m - R) * (u * lam * θ) = 0 := by linarith only [key, hsum, T1, T2, T3, T4, T5]
   have hR : R = p + m := by
     have := mul_eq_zero.1 z2
     rcases this with h0 | h0
     · linarith
     · exact absurd h0 hulpos.ne'
-  have z3 : v0 * θ * (m * (1 - lam - h) + κ * (u - (1 - lam))) = 0 := by linarith
+  have z3 : v0 * θ * (m * (1 - lam - h) + κ * (u - (1 - lam))) = 0 := by linarith only [key, hsum, T1, T2, T3, T4, T5]
   have hvθ : 0 < v0 * θ := mul_pos hv0 hθ0
   have z3' : m * (1 - lam - h) + κ * (u - (1 - lam)) = 0 := by
     rcases mul_eq_zero.1 z3 with h0 | h0
@@ -109,7 +109,7 @@ theorem sc_11v (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hθ0 : 0 < θ) (hθ1 : θ
     rcases mul_eq_zero.1 this with h0 | h0
     · exact h0
     · linarith
-  have z4 : v0 * θ * ((p * d0 * (R0 + (1 - θ)) - m * u) + (m * h - p * d0 * R0)) = 0 := by linarith
+  have z4 : v0 * θ * ((p * d0 * (R0 + (1 - θ)) - m * u) + (m * h - p * d0 * R0)) = 0 := by linarith only [key, hsum, T1, T2, T3, T4, T5]
   have z4' : (p * d0 * (R0 + (1 - θ)) - m * u) + (m * h - p * d0 * R0) = 0 := by
     rcases mul_eq_zero.1 z4 with h0 | h0
     · exact absurd h0 hvθ.ne'
@@ -126,10 +126,10 @@ theorem sc_11v (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hθ0 : 0 < θ) (hθ1 : θ
     have := mul_le_mul_of_nonneg_left hhd (mul_nonneg hp.le hσ.le)
     have e3 : p * d0 * (R0 + θ * (1 - θ)) = p * d0 * R0 + p * (1 - θ) * (d0 * θ) := by ring
     rw [hQe, e3]
-    nlinarith [hc3, this]
+    linarith only [hc3, this]
   have hB : B0 = (p + m) * (1 - θ) := by rw [hB0, hR, hκ0]; ring
   rw [hB, ← hh'] at q2
-  nlinarith [mul_pos (mul_pos hm hh) hθ0]
+  linarith only [hQ, q2, mul_pos (mul_pos hm hh) hθ0]
 
 /-- (14) with the hypothesis `p >= η v` (instead of `v < p`) -/
 theorem sc_14' (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hR0 : 0 ≤ R0) (hκ : 0 ≤ κ)
@@ -225,18 +225,18 @@ theorem gaps_eta (D5 D4 : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ : 0 �
   have hu : 0 < u := by linarith
   have I1 := A92.sc_I1 hu hv0 e1 e2 eR
   have h13 := A92.sc_13 hu1 hv0 hv01 hθ0 hθ1 hl0 hl1 hκ e1 e2 (by rw [eB0, eR]; ring) q1 q2
-  have hP : 0 < P := by rw [eP]; nlinarith [mul_pos hθ0 (sub_pos.2 hθ1)]
+  have hP : 0 < P := by rw [eP]; exact add_pos_of_nonneg_of_pos hR0 (mul_pos hθ0 (sub_pos.2 hθ1))
   have hQ : 0 < Q := by rw [eQ]; positivity
-  have hB : 0 < B0 := by rw [eB0]; nlinarith [mul_pos hv (sub_pos.2 hθ1)]
+  have hB : 0 < B0 := by rw [eB0]; exact add_pos_of_pos_of_nonneg (mul_pos hv (sub_pos.2 hθ1)) hκ
   have g1 := sc_11e hp hm hh hθ0 hθ1 hd0 hR0 hκ hl1 hl0 hhη hu1 hv0 hv e1 e2 eR eP eQ eB0 eL k1 k3 k4 c3 q1 q2 hD5 hD5d
   have g4 := sc_14' hp hθ0 hθ1 hd0 hR0 hκ hv hpη hu1 hvu eP eQ eR eB0 eL I1 h13 q2 hD4.le hD4d
   have h7 : m * u * θ ≤ Q := by
     rw [eQ, eP]
     have := mul_le_mul_of_nonneg_right k3 hθ0.le
-    nlinarith [mul_nonneg (mul_pos hp hd0).le (mul_nonneg hR0 hθ0.le)]
+    linarith only [this, mul_nonneg (mul_pos hp hd0).le (mul_nonneg hR0 (sub_pos.2 hθ1).le)]
   have hQuL : 0 < Q + u * L := by
     rw [eL]
-    nlinarith [mul_nonneg (mul_nonneg hu.le hv.le) hR0, mul_pos (mul_pos hu hθ0) (sub_pos.2 hκm)]
+    linarith only [h7, mul_nonneg (mul_nonneg hu.le hv.le) hR0, mul_pos (mul_pos hu hθ0) (sub_pos.2 hκm)]
   have hu5 : 0 < u + D5 := by linarith
   have hv4 : 0 < v + D4 := by linarith
   have c5Q : (Q - D5 * L) / (u + D5) < Q / u := by
@@ -245,8 +245,8 @@ theorem gaps_eta (D5 D4 : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ : 0 �
     rw [div_le_div_iff₀ hu hv4]; linarith [g4]
   have cB : Q / u < B0 := by
     rw [div_lt_iff₀ hu]
-    have hη1 : (1 - lam) * B0 < B0 := by nlinarith
-    nlinarith [mul_le_mul_of_nonneg_right hu1 hB.le]
+    have hη1 : (1 - lam) * B0 < B0 := by linarith only [mul_pos hl0 hB]
+    linarith only [q2, hη1, mul_le_mul_of_nonneg_right hu1 hB.le]
   exact ⟨g1, c5Q.trans cB, c5Q.trans_le cQ⟩
 
 
@@ -3680,28 +3680,28 @@ theorem fb21_g {p m h θ lam d0 R0 u v0 R Q D : ℝ} (hp : 0 < p) (hm : 0 < m) (
   have hmu : 0 < m * u * θ := by positivity
   have hml : m < lam := by
     by_contra hge; push Not at hge
-    nlinarith [mul_nonneg hθ0.le (sub_nonneg.2 hge), mul_nonneg (mul_nonneg hθ0.le hm.le) (sub_nonneg.2 hu1)]
+    linarith only [Qmu, hQ, mul_pos hl0 hl0, mul_nonneg hθ0.le (sub_nonneg.2 hge), mul_nonneg (mul_nonneg hθ0.le hm.le) (sub_nonneg.2 hu1)]
   -- (A) (u + lam) D <= lam h sigma
   have hDd : D * d0 ≤ lam * (m - (1 - θ) * d0) := by
     have := mul_le_mul_of_nonneg_right hDb hd0.le
     have e : lam * (m / d0 - (1 - θ)) * d0 = lam * (m - (1 - θ) * d0) := by field_simp
     linarith
   have s1 : u * (m - (1 - θ) * d0) ≤ p * d0 * R0 := by
-    nlinarith [mul_nonneg (mul_nonneg hσ.le hd0.le) (sub_nonneg.2 hpu)]
+    linarith only [k3, mul_nonneg (mul_nonneg hσ.le hd0.le) (sub_nonneg.2 hpu)]
   have s2 : u * D ≤ lam * (p * R0) := by
     have h1 : d0 * (u * D) ≤ d0 * (lam * (p * R0)) := by
-      nlinarith [mul_le_mul_of_nonneg_left hDd hu0.le, mul_le_mul_of_nonneg_left s1 hl0.le]
+      linarith only [mul_le_mul_of_nonneg_left hDd hu0.le, mul_le_mul_of_nonneg_left s1 hl0.le]
     exact le_of_mul_le_mul_left h1 hd0
   have sA : (u + lam) * D ≤ lam * (h * (1 - θ)) := by
     have : p * R0 = h * (1 - θ) - D := by rw [hD]; ring
-    rw [this] at s2; nlinarith [s2]
+    rw [this] at s2; linarith only [s2]
   -- (C)
   have sC : (u + lam) * D * R ≤ lam * (lam * (θ - lam)) := by
     have h1 := mul_le_mul_of_nonneg_right sA hR0.le
-    nlinarith [mul_le_mul_of_nonneg_left Qh hl0.le, mul_le_mul_of_nonneg_left hQ hl0.le]
+    linarith only [h1, mul_le_mul_of_nonneg_left Qh hl0.le, mul_le_mul_of_nonneg_left hQ hl0.le]
   have sB : lam * u ≤ R * (u - (1 - lam)) := by
-    nlinarith [mul_le_mul_of_nonneg_right hRv hη.le]
-  have hmain : u * (lam - m) * θ ≥ lam * (θ * (u - 1) + lam) := by nlinarith [Qmu, hQ]
+    linarith only [e1', mul_le_mul_of_nonneg_right hRv hη.le]
+  have hmain : u * (lam - m) * θ ≥ lam * (θ * (u - 1) + lam) := by linarith only [Qmu, hQ]
   have hkey : (θ - lam) * (u - (1 - lam)) < (u + lam) * (θ * (u - 1) + lam) := by
     have e : (u + lam) * (θ * (u - 1) + lam) - (θ - lam) * (u - (1 - lam)) =
         θ * (u - 1) ^ 2 + 2 * lam * (u - 1) + lam * θ * (u - 1) + lam * (1 - θ) + 2 * lam ^ 2 := by ring
@@ -3715,18 +3715,18 @@ theorem fb21_g {p m h θ lam d0 R0 u v0 R Q D : ℝ} (hp : 0 < p) (hm : 0 < m) (
   · linarith [mul_pos (sub_pos.2 hml) hθ0]
   · have h2 : (u + lam) * D * (R * (u - (1 - lam))) ≤ lam * (lam * (θ - lam)) * (u - (1 - lam)) := by
       have := mul_le_mul_of_nonneg_right sC hη.le
-      nlinarith [this]
+      linarith only [this]
     have hUD : 0 < (u + lam) * D := mul_pos (by linarith) hD0
     have h3 : (u + lam) * D * (lam * u) ≤ (u + lam) * D * (R * (u - (1 - lam))) :=
       mul_le_mul_of_nonneg_left sB hUD.le
     have h4 : (u + lam) * D * u ≤ lam * ((θ - lam) * (u - (1 - lam))) := by
-      have h5 : lam * ((u + lam) * D * u) ≤ lam * (lam * ((θ - lam) * (u - (1 - lam)))) := by nlinarith [h2, h3]
+      have h5 : lam * ((u + lam) * D * u) ≤ lam * (lam * ((θ - lam) * (u - (1 - lam)))) := by linarith only [h2, h3]
       exact le_of_mul_le_mul_left h5 hl0
     have h6 : (u + lam) * (D * u) < (u + lam) * (lam * (θ * (u - 1) + lam)) := by
       have := mul_lt_mul_of_pos_left hkey hl0
-      nlinarith [this, h4]
+      linarith only [this, h4]
     have h7 : D * u < lam * (θ * (u - 1) + lam) := lt_of_mul_lt_mul_left h6 (by linarith)
-    have h8 : D * u < u * ((lam - m) * θ) := by nlinarith [hmain]
+    have h8 : D * u < u * ((lam - m) * θ) := by linarith only [h7, hmain]
     exact lt_of_mul_lt_mul_left (by linarith [h8] : u * D < u * ((lam - m) * θ)) hu0.le
 
 /-- tangent bound `p <= y*` in the form `p ((1 - θ) v0 + θ u) <= u v0` (`V <= U` version of `A96.tang96`) -/
@@ -4771,11 +4771,9 @@ theorem c5core_101r {p m h lam θ d0 D Q L0 Kk ζ R0 H u D5 F5 L5 : ℝ} (hp : 0
   have hη : 0 < 1 - lam := by linarith
   have hu0 : 0 < u := by linarith
   have hF5p : 0 < F5 := by
-    by_contra hn; push Not at hn
-    nlinarith [mul_nonneg (neg_nonneg.2 hn) (show (0:ℝ) ≤ u + D5 by linarith)]
+    exact pos_of_mul_pos_left (hF5.symm ▸ (zero_lt_one : (0 : ℝ) < 1)) (add_pos hu0 hD5).le
   have hY : 0 < θ * (p * (1 - θ) + m) - D := by
-    by_contra hn; push Not at hn
-    nlinarith [mul_nonneg hd0.le (neg_nonneg.2 hn)]
+    exact pos_of_mul_pos_right (eQ ▸ hQ) hd0.le
   have hL0 : L0 = ((1 - lam) - h) / (p * (1 - lam)) := by
     field_simp; linarith
   have hl : 0 < ((1 - lam) - h) / p := div_pos (by linarith) hp
@@ -4791,16 +4789,16 @@ theorem c5core_101r {p m h lam θ d0 D Q L0 Kk ζ R0 H u D5 F5 L5 : ℝ} (hp : 0
     ring
   have hΘ2 : 0 < d0 * (l - θ) + (1 - lam) := by
     have e : d0 * (l - θ) + (1 - lam) = d0 * l - θ * d0 + (1 - lam) := by ring
-    rw [e]; linarith [mul_pos hd0 hl]
+    rw [e]; linarith only [mul_pos hd0 hl, hc2, hhη]
   have hs : 0 < p * (1 - θ) + m + (1 - lam) := by
-    have := mul_pos hp (sub_pos.2 hθ1); nlinarith
+    exact add_pos (add_pos (mul_pos hp (sub_pos.2 hθ1)) hm) hη
   have hΘ3 : 0 < d0 * (l * (p * (1 - θ) + m + (1 - lam)) - D - (1 - lam) * θ) + (1 - lam) ^ 2 := by
     have e : d0 * (l * (p * (1 - θ) + m + (1 - lam)) - D - (1 - lam) * θ) + (1 - lam) ^ 2 =
         d0 * (l * (p * (1 - θ) + m + (1 - lam))) - D * d0 - (1 - lam) * θ * d0 + (1 - lam) ^ 2 := by ring
     rw [e]
     have := mul_pos hd0 (mul_pos hl hs)
     have h2 := mul_pos hη (sub_pos.2 hhη)
-    nlinarith [h13]
+    linarith only [this, h2, h13]
   have hbr : 0 < (p * u - D5 * m) * (d0 * (l - θ) + (1 - lam)) +
         (p + D5) * d0 * (l * (p * (1 - θ) + m) - D) := by
     by_cases hb : D5 * ((1 - lam) + m) ≤ p * (u - (1 - lam))

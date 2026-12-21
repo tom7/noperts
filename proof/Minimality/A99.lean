@@ -351,26 +351,26 @@ theorem eq4_of_kj (c : Ctx F s t) (hkj : Gm x 1 2 = Gm x 0 2) :
   have key := A79.split12536 F c.hCR (xs := 1) (y := 1) (f := z) one_pos one_pos hz
     (W := (-1 : ℝ) • (x 0 - x 1) + (1 : ℝ) • (x 2 - x 1) + z • (x 6 - x 1)) rfl
     (by rw [nW99, F.zero 2 0 (by decide), F.zero 2 2 (by decide)]
-        nlinarith [mul_pos hz (neg_pos.2 n2')])
-    (by rw [nW99, F.zero 3 0 (by decide)]; linarith)
-    (by rw [nW99, F.zero 4 0 (by decide), F.zero 4 6 (by decide)]; linarith)
-    (by rw [nW99, F.zero 6 2 (by decide)]; linarith)
-    (by rw [nW99, F.zero 8 6 (by decide)]; linarith)
-    (by rw [det3_cc (x3_eq F) eB rfl]; nlinarith [mul_pos h5 hΔ])
-    (by rw [det3_cc (x6x3_eq F) eB rfl]; nlinarith [mul_pos h6 hΔ])
+        linarith only [mul_pos hz (neg_pos.2 n2')])
+    (by rw [nW99, F.zero 3 0 (by decide)]; linarith only [h1])
+    (by rw [nW99, F.zero 4 0 (by decide), F.zero 4 6 (by decide)]; linarith only [h2])
+    (by rw [nW99, F.zero 6 2 (by decide)]; linarith only [h3])
+    (by rw [nW99, F.zero 8 6 (by decide)]; linarith only [h4'])
+    (by rw [det3_cc (x3_eq F) eB rfl]; linarith only [mul_pos h5 hΔ])
+    (by rw [det3_cc (x6x3_eq F) eB rfl]; linarith only [mul_pos h6 hΔ])
     (by
       rw [show x 2 - x 6 = (0 : ℝ) • (x 0 - x 1) + (1 : ℝ) • (x 2 - x 1) + (-1 : ℝ) • (x 6 - x 1) by
         module, ipc, hkj]
-      nlinarith)
-    (by rw [x5_eq F, ipc, hkj]; nlinarith)
-    (by rw [u_eq F, ipc, hkj]; nlinarith)
+      linarith only [h7])
+    (by rw [x5_eq F, ipc, hkj]; linarith only [h8])
+    (by rw [u_eq F, ipc, hkj]; linarith only [h9])
     (by
       have e := ipc x 0 0 1 (-1) 1 z
       have e0 : (0 : ℝ) • (x 0 - x 1) + (0 : ℝ) • (x 2 - x 1) + (1 : ℝ) • (x 6 - x 1) = x 6 - x 1 := by
         module
       rw [e0] at e
       rw [e, hkj]
-      nlinarith [mul_pos hz g22])
+      linarith only [mul_pos hz g22])
   exact A48b.noSplit_of_dom F c.hCR key
 
 /-! ### ineq5 helpers (suffix 5) -/
@@ -636,16 +636,16 @@ theorem P0_5 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) :
   obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := hall0'
   have p0mem : ((1 : ℝ), z0) ∈ Omega5 F := by
     refine mem5 F _ (by norm_num) hz0 ?_ ?_ ?_ ?_ ?_ ?_
-    · rw [facv5, z20, z22]; dsimp only; nlinarith [mul_pos hz0 (neg_pos.2 n2C)]
-    · rw [facv5, z30]; dsimp only; nlinarith
-    · rw [facv5, z40, z46]; dsimp only; nlinarith
-    · rw [facv5, z86]; dsimp only; nlinarith
-    · rw [z6g5]; dsimp only; nlinarith
-    · rw [z2g5]; dsimp only; nlinarith
+    · rw [facv5, z20, z22]; dsimp only; linarith only [mul_pos hz0 (neg_pos.2 n2C)]
+    · rw [facv5, z30]; dsimp only; linarith only [h3]
+    · rw [facv5, z40, z46]; dsimp only; linarith only [h4]
+    · rw [facv5, z86]; dsimp only; linarith only [h5]
+    · rw [z6g5]; dsimp only; linarith only [h1]
+    · rw [z2g5]; dsimp only; linarith only [h2]
   have p0f : 0 < ⟪F.N 6, A91.Tp x ((1 : ℝ), z0)⟫ := by
-    rw [facv5, z62]; dsimp only; nlinarith
+    rw [facv5, z62]; dsimp only; linarith only [h6]
   have p0g : 0 < ⟪x 3 - x 6, A91.Tp x ((1 : ℝ), z0)⟫ := by
-    rw [uTg5 F]; dsimp only; linarith
+    rw [uTg5 F]; dsimp only; linarith only [h7]
   exact ⟨_, p0mem, p0f, p0g⟩
 
 set_option maxHeartbeats 4000000 in
@@ -691,7 +691,7 @@ theorem nearP5 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) (ℓ : ℝ × ℝ → 
     rw [hμ]; field_simp; ring
   have hcoef : 0 < Gm x 1 1 + μ * Gm x 1 2 := by
     by_contra h; push Not at h
-    nlinarith [mul_pos g11 g22, mul_nonneg (neg_nonneg.2 h) (by linarith : (0:ℝ) ≤ 2 * Gm x 2 2)]
+    linarith only [cs, hμg2, mul_pos g11 g22, mul_nonneg (neg_nonneg.2 h) (by linarith : (0:ℝ) ≤ 2 * Gm x 2 2)]
   rw [hl] at hneg
   obtain ⟨e, he, halle⟩ := small_list
     [(-((1 - a) * F.f 3 (x 1) + a * F.f 3 (x 2)),
@@ -705,26 +705,26 @@ theorem nearP5 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) (ℓ : ℝ × ℝ → 
       intro ab hab
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hab
       rcases hab with rfl | rfl | rfl | rfl | rfl <;> dsimp only
-      · linarith [mul_pos (sub_pos.2 ha1) (neg_pos.2 f31), mul_nonneg ha0 (neg_nonneg.2 f32.le)]
-      · linarith [mul_pos (sub_pos.2 ha1) (neg_pos.2 f41), mul_nonneg ha0 (neg_nonneg.2 f42.le)]
-      · linarith [mul_nonneg ha0 (neg_nonneg.2 B8.le)]
-      · linarith
-      · linarith)
+      · linarith only [mul_pos (sub_pos.2 ha1) (neg_pos.2 f31), mul_nonneg ha0 (neg_nonneg.2 f32.le)]
+      · linarith only [mul_pos (sub_pos.2 ha1) (neg_pos.2 f41), mul_nonneg ha0 (neg_nonneg.2 f42.le)]
+      · linarith only [A8, mul_nonneg ha0 (neg_nonneg.2 B8.le)]
+      · linarith only [hneg]
+      · exact sub_pos.2 ha1)
   have hq' := halle e he le_rfl
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hq'
   obtain ⟨k3, k4, k8, kg, ke⟩ := hq'
   have hμe : μ * e * Gm x 2 2 = -Gm x 1 2 * e / 2 := by linear_combination e * hμg
   have qmem : (a + e, μ * e) ∈ Omega5 F := by
-    refine mem5 F _ (by dsimp only; linarith) (by dsimp only; positivity) ?_ ?_ ?_ ?_ ?_ ?_
+    refine mem5 F _ (by dsimp only; exact add_pos_of_nonneg_of_pos ha0 he) (by dsimp only; positivity) ?_ ?_ ?_ ?_ ?_ ?_
     · rw [facv5, z20, z22]; dsimp only
-      linarith [mul_pos (by linarith : 0 < 1 - (a + e)) (neg_pos.2 f21), mul_pos (mul_pos hμ0 he) (neg_pos.2 n2C)]
-    · rw [facv5, z30]; dsimp only; linarith
-    · rw [facv5, z40, z46]; dsimp only; linarith
-    · rw [facv5, z86]; dsimp only; linarith
-    · rw [z6g5]; dsimp only; linarith [mul_pos he (neg_pos.2 g12n)]
+      linarith only [mul_pos (by linarith only [ke] : 0 < 1 - (a + e)) (neg_pos.2 f21), mul_pos (mul_pos hμ0 he) (neg_pos.2 n2C)]
+    · rw [facv5, z30]; dsimp only; linarith only [k3]
+    · rw [facv5, z40, z46]; dsimp only; linarith only [k4]
+    · rw [facv5, z86]; dsimp only; linarith only [k8]
+    · rw [z6g5]; dsimp only; linarith only [hμe, hag, mul_pos he (neg_pos.2 g12n)]
     · rw [z2g5]; dsimp only
-      linarith [mul_nonneg ha0 g11.le, mul_pos he hcoef]
-  exact ⟨(a + e, μ * e), qmem, by rw [hl]; dsimp only; nlinarith [kg]⟩
+      linarith only [g01, mul_nonneg ha0 g11.le, mul_pos he hcoef]
+  exact ⟨(a + e, μ * e), qmem, by rw [hl]; dsimp only; linarith only [kg]⟩
 
 set_option maxHeartbeats 4000000 in
 /-- k > j: inequality (5), `p (g k + i j) <= q (i k + j X)` (A93 1c, open-sector LexAny + closure). -/

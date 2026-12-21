@@ -1295,7 +1295,8 @@ theorem resA_P (T : TS x F) (hP : 0 < ⟪F.N 3, x 6 - x 2⟫) : Gen.LexAny F ∨
     rw [h5Y] at key
     have : F4 x * (F5 x * (1 - L4 x + K4 x) / (2 * F4 x)) = F5 x * (1 - L4 x + K4 x) / 2 := by
       field_simp
-    nlinarith [mul_pos hF5 hB4]
+    apply neg_of_mul_neg_right (a := F5 x) _ hF5.le
+    linarith only [key, this, mul_pos hF5 hB4]
   have z52 := ts_z52 T
   have z46 := ts_z46 T
   have z26 := d26 F (ys F)
@@ -1338,22 +1339,22 @@ theorem resA_P (T : TS x F) (hP : 0 < ⟪F.N 3, x 6 - x 2⟫) : Gen.LexAny F ∨
     rcases rowsZ i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
       ⟨rfl, rfl⟩
     · refine splitRow (dep := x 5 - x 2) (e := x 2 - x 5) (N := x 5 - x 0) 1 ?_ hN3 hN2 hT3
-        (Or.inl (by nlinarith [mul_pos ν (mul_pos (neg_pos.2 r25) (neg_pos.2 hT2))]))
+        (Or.inl (by linarith only [mul_pos ν (mul_pos (neg_pos.2 r25) (neg_pos.2 hT2))]))
       refine Or.inr ⟨by rw [inner_sub_left, z52]; ring, Or.inl (by rw [h5Y]; linarith)⟩
     · refine splitRow (dep := x 6 - x 2) (e := x 6 - x 2) (N := x 5 - x 0) (-1) ?_ hN3 hN2 hT3
-        (Or.inl (by nlinarith [mul_pos ν (mul_pos r62 (neg_pos.2 hT2))]))
+        (Or.inl (by linarith only [mul_pos ν (mul_pos r62 (neg_pos.2 hT2))]))
       refine Or.inr ⟨by rw [inner_sub_left, z26]; ring, Or.inl (by rw [hEY]; norm_num)⟩
     · refine splitRow (dep := x 6 - x 2) (e := x 4 - x 6) (N := x 5 - x 0) (-1) ?_ hN3 hN2 hT3
-        (Or.inl (by nlinarith [mul_pos ν (mul_pos r46 (neg_pos.2 hT2))]))
+        (Or.inl (by linarith only [mul_pos ν (mul_pos r46 (neg_pos.2 hT2))]))
       refine Or.inr ⟨by rw [inner_sub_left, z26]; ring, Or.inl (by rw [hEY]; norm_num)⟩
     · refine splitRow (dep := x 4 - x 2) (e := x 4 - x 6) (N := x 5 - x 0) (-1) ?_ hN3 hN2 hT3
-        (Or.inl (by nlinarith [mul_pos ν (mul_pos r46 (neg_pos.2 hT2))]))
+        (Or.inl (by linarith only [mul_pos ν (mul_pos r46 (neg_pos.2 hT2))]))
       refine Or.inr ⟨by rw [inner_sub_left, z46, z26]; ring, Or.inl (by linarith)⟩
     · refine splitRow (dep := x 4 - x 2) (e := x 0 - x 4) (N := x 5 - x 0) (-1) ?_ hN3 hN2 hT3
-        (Or.inr ⟨r04, by nlinarith [mul_pos ν (mul_pos r04' hY')]⟩)
+        (Or.inr ⟨r04, by linarith only [mul_pos ν (mul_pos r04' hY')]⟩)
       refine Or.inr ⟨by rw [inner_sub_left, z46, z26]; ring, Or.inl (by linarith)⟩
     · refine splitRow (dep := x 0 - x 2) (e := x 0 - x 4) (N := x 5 - x 0) (-1) ?_ hN3 hN2 hT3
-        (Or.inr ⟨r04, by nlinarith [mul_pos ν (mul_pos r04' hY')]⟩)
+        (Or.inr ⟨r04, by linarith only [mul_pos ν (mul_pos r04' hY')]⟩)
       exact Or.inl (by rw [inner_sub_left]; linarith)
 
 set_option maxHeartbeats 1000000 in
@@ -1366,7 +1367,7 @@ theorem resA_N (T : TS x F) (hN : ⟪F.N 3, x 6 - x 2⟫ < 0) : Gen.LexAny F ∨
   have hB5 := B5_pos F W.H.hS W.H.hhp W.H.hwall
   have hK4 := K4_nonneg F W.H.hO W.H.hR W.H.hC W.H.h4
   have hd0 := ts_d0 T
-  have hc : 0 < F5 x * K4 x + F4 x * (1 - L5 x) := by nlinarith [mul_nonneg hF5.le hK4, mul_pos hF4 hB5]
+  have hc : 0 < F5 x * K4 x + F4 x * (1 - L5 x) := by exact add_pos_of_nonneg_of_pos (mul_nonneg hF5.le hK4) (mul_pos hF4 hB5)
   have li : LinearIndependent ℝ ![x 6 - x 2, x 4 - x 6] := by
     refine li_of (n := F.N 8) (m := F.N 5) ?_ ?_ ?_ ?_
     · rw [F.inner_sub 8 6 2, F.zero 8 6 (by decide)]; linarith [F.neg 8 2 (by decide)]
@@ -1391,7 +1392,8 @@ theorem resA_N (T : TS x F) (hN : ⟪F.N 3, x 6 - x 2⟫ < 0) : Gen.LexAny F ∨
     rw [h4Y] at key
     have : F5 x * ((F5 x * K4 x + F4 x * (1 - L5 x)) / (2 * F5 x)) = (F5 x * K4 x + F4 x * (1 - L5 x)) / 2 := by
       field_simp
-    nlinarith
+    apply neg_of_mul_neg_right (a := F4 x) _ hF4.le
+    linarith only [key, this, hc]
   have z52 := ts_z52 T
   have z46 := ts_z46 T
   have z26 := d26 F (ys F)
@@ -1434,24 +1436,24 @@ theorem resA_N (T : TS x F) (hN : ⟪F.N 3, x 6 - x 2⟫ < 0) : Gen.LexAny F ∨
     rcases rowsZ i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
       ⟨rfl, rfl⟩
     · refine splitRow (dep := x 4 - x 6) (e := x 6 - x 4) (N := x 4 - x 0) 1 ?_ hN3 hN4 hT3
-        (Or.inl (by nlinarith [mul_pos ν (mul_pos (neg_pos.2 r64) (neg_pos.2 hT4))]))
+        (Or.inl (by linarith only [mul_pos ν (mul_pos (neg_pos.2 r64) (neg_pos.2 hT4))]))
       refine Or.inr ⟨by rw [inner_sub_left, z46]; ring, Or.inl (by rw [h4Y]; linarith)⟩
     · refine splitRow (dep := x 2 - x 6) (e := x 2 - x 6) (N := x 4 - x 0) (-1) ?_ hN3 hN4 hT3
-        (Or.inl (by nlinarith [mul_pos ν (mul_pos r26 (neg_pos.2 hT4))]))
+        (Or.inl (by linarith only [mul_pos ν (mul_pos r26 (neg_pos.2 hT4))]))
       refine Or.inr ⟨by rw [inner_sub_left, z26]; ring, Or.inl ?_⟩
       rw [show x 2 - x 6 = -(x 6 - x 2) by abel, inner_neg_left, hEY]; norm_num
     · refine splitRow (dep := x 2 - x 6) (e := x 5 - x 2) (N := x 4 - x 0) (-1) ?_ hN3 hN4 hT3
-        (Or.inl (by nlinarith [mul_pos ν (mul_pos r52 (neg_pos.2 hT4))]))
+        (Or.inl (by linarith only [mul_pos ν (mul_pos r52 (neg_pos.2 hT4))]))
       refine Or.inr ⟨by rw [inner_sub_left, z26]; ring, Or.inl ?_⟩
       rw [show x 2 - x 6 = -(x 6 - x 2) by abel, inner_neg_left, hEY]; norm_num
     · refine splitRow (dep := x 5 - x 6) (e := x 5 - x 2) (N := x 4 - x 0) (-1) ?_ hN3 hN4 hT3
-        (Or.inl (by nlinarith [mul_pos ν (mul_pos r52 (neg_pos.2 hT4))]))
+        (Or.inl (by linarith only [mul_pos ν (mul_pos r52 (neg_pos.2 hT4))]))
       refine Or.inr ⟨by rw [inner_sub_left, z52, z26]; ring, Or.inl (by linarith)⟩
     · refine splitRow (dep := x 5 - x 6) (e := x 0 - x 5) (N := x 4 - x 0) (-1) ?_ hN3 hN4 hT3
-        (Or.inr ⟨r05, by nlinarith [mul_pos ν (mul_pos r05' hY')]⟩)
+        (Or.inr ⟨r05, by linarith only [mul_pos ν (mul_pos r05' hY')]⟩)
       refine Or.inr ⟨by rw [inner_sub_left, z52, z26]; ring, Or.inl (by linarith)⟩
     · refine splitRow (dep := x 0 - x 6) (e := x 0 - x 5) (N := x 4 - x 0) (-1) ?_ hN3 hN4 hT3
-        (Or.inr ⟨r05, by nlinarith [mul_pos ν (mul_pos r05' hY')]⟩)
+        (Or.inr ⟨r05, by linarith only [mul_pos ν (mul_pos r05' hY')]⟩)
       exact Or.inl (by rw [inner_sub_left]; linarith)
 
 /-! ## (3) residue (a), the case `α = β` (`n3(x6 - x2) = 0`, A54 sec. 2b) -/

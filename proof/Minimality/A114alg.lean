@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Linarith
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 @[expose] public section
 

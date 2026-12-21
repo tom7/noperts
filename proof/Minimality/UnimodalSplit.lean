@@ -1715,7 +1715,7 @@ theorem example_unimodal_edgePlane : Gen.EdgePlaneAny exU5 := by
       (try rw [show (0 + 1 : ZMod 5) = 1 from by decide] at hp2 ⊢) <;>
       fin_cases p <;>
       simp_all [exULab5, exU5, w, det3, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
-      try norm_num
+      norm_num
   have hhid : HiddenInTriangles exU5 w exULab5 := by
     intro m hm
     have hm5 : m = 5 := by

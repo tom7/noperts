@@ -65,6 +65,7 @@ theorem lexpos_of_lt {a b c : ℝ} (h : 0 < a) : LexPos3 a b c := Or.inl h
 
 /-! ### 1. Pure unimodality lemmas -/
 
+-- These tactics are also used by downstream rim proofs.
 macro "unitry4" f:term : tactic => `(tactic| first
   | (refine uniC4_of $f 0 ?_ ?_ ?_ ?_ <;> cl)
   | (refine uniC4_of $f 1 ?_ ?_ ?_ ?_ <;> cl)
@@ -86,85 +87,124 @@ macro "unitry6" f:term : tactic => `(tactic| first
   | (refine uniC6_of $f 4 ?_ ?_ ?_ ?_ ?_ ?_ <;> cl)
   | (refine uniC6_of $f 5 ?_ ?_ ?_ ?_ ?_ ?_ <;> cl))
 
+-- Record the direction of each edge. A peak is where an ascending edge is
+-- followed by a descending one, so the finite checks need only Boolean data.
+private def edgeUp {k : ℕ} {α : Type*} [LinearOrder α] (f : ZMod k → α) (i : ZMod k) : Bool :=
+  decide (f i < f (i + 1))
+
+private theorem edge_rises {k : ℕ} {α : Type*} [LinearOrder α]
+    (f : ZMod k → α) (i : ZMod k) : edgeUp f i = true ↔ f i < f (i + 1) := by
+  simp [edgeUp]
+
+private theorem edge_falls {k : ℕ} {α : Type*} [LinearOrder α]
+    (f : ZMod k → α) (hf : Function.Injective f) (h1 : (1 : ZMod k) ≠ 0) (i : ZMod k) :
+    edgeUp f i = false ↔ f (i + 1) < f i := by
+  have hne : f (i + 1) ≠ f i := hf.ne (by
+    intro h
+    exact h1 (add_left_cancel (h.trans (add_zero i).symm)))
+  simp only [edgeUp, decide_eq_false_iff_not, not_lt]
+  exact ⟨fun h => lt_of_le_of_ne h hne, le_of_lt⟩
+
+private abbrev OnePeak {k : ℕ} (up : ZMod k → Bool) : Prop :=
+  ∃ p, ∀ i, i ≠ p → up (i - 1) = false ∨ up i = true
+
+private theorem uniC_of_edgeUp {k : ℕ} {α : Type*} [LinearOrder α]
+    (f : ZMod k → α) (hf : Function.Injective f) (h1 : (1 : ZMod k) ≠ 0) (h : OnePeak (edgeUp f)) : UniC f := by
+  obtain ⟨p, hp⟩ := h
+  refine ⟨p, fun i hi => ?_⟩
+  rcases hp i hi with h | h
+  · exact Or.inl (by simpa only [sub_add_cancel] using (edge_falls f hf h1 (i - 1)).1 h)
+  · exact Or.inr ((edge_rises f i).1 h)
+
 /-- Rim `0-2-6-4` at the flipped view: `z2 < z0`, `z6 < z2`. -/
 theorem uniP1 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function.Injective f)
     (h10 : f 1 < f 0) (h21 : f 2 < f 1) : UniC f := by
-  have n03 : f 0 ≠ f 3 := fun e => absurd (hf e) (by decide)
-  have n23 : f 2 ≠ f 3 := fun e => absurd (hf e) (by decide)
-  rcases lt_or_gt_of_ne n03 with a | a <;> rcases lt_or_gt_of_ne n23 with b | b <;> unitry4 f
+  have check : ∀ up : ZMod 4 → Bool, up 0 = false → up 1 = false →
+      OnePeak up := by decide
+  refine uniC_of_edgeUp f hf (by decide) (check _ ?_ ?_)
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h10
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h21
 
-set_option maxHeartbeats 8000000 in
 /-- Rim `0-2-6-3-5` at the flipped view. -/
 theorem uniP2 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
     (h10 : f 1 < f 0) (h21 : f 2 < f 1) (hL : f 0 < f 4 ∨ f 3 < f 4) : UniC f := by
-  have n34 : f 3 ≠ f 4 := fun e => absurd (hf e) (by decide)
-  have n04 : f 0 ≠ f 4 := fun e => absurd (hf e) (by decide)
-  have n23 : f 2 ≠ f 3 := fun e => absurd (hf e) (by decide)
-  rcases hL with hL | hL <;> rcases lt_or_gt_of_ne n34 with a | a <;>
-    rcases lt_or_gt_of_ne n04 with b | b <;> rcases lt_or_gt_of_ne n23 with c | c <;> unitry5 f
+  have check : ∀ up : ZMod 5 → Bool, up 0 = false → up 1 = false →
+      (up 4 = false ∨ up 3 = true) → OnePeak up := by decide
+  refine uniC_of_edgeUp f hf (by decide) (check _ ?_ ?_ ?_)
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h10
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h21
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact hL
 
-set_option maxHeartbeats 8000000 in
 /-- Rim `0-2-6-3-4` at the flipped view: two maxima force `z4 < z0`, `z4 < z3`, `z6 < z3`. -/
 theorem uniP3 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
     (h10 : f 1 < f 0) (h21 : f 2 < f 1) (hnot : ¬ (f 4 < f 0 ∧ f 4 < f 3 ∧ f 2 < f 3)) : UniC f := by
-  have n34 : f 3 ≠ f 4 := fun e => absurd (hf e) (by decide)
-  have n04 : f 0 ≠ f 4 := fun e => absurd (hf e) (by decide)
-  have n23 : f 2 ≠ f 3 := fun e => absurd (hf e) (by decide)
-  have h' : f 0 < f 4 ∨ f 3 < f 4 ∨ f 3 < f 2 := by
-    by_contra hc; push Not at hc
-    obtain ⟨c1, c2, c3⟩ := hc
-    exact hnot ⟨lt_of_le_of_ne c1 (fun e => n04 e.symm), lt_of_le_of_ne c2 (fun e => n34 e.symm),
-      lt_of_le_of_ne c3 (fun e => n23 e)⟩
-  rcases h' with h' | h' | h' <;> rcases lt_or_gt_of_ne n34 with a | a <;>
-    rcases lt_or_gt_of_ne n04 with b | b <;> rcases lt_or_gt_of_ne n23 with c | c <;> unitry5 f
+  have check : ∀ up : ZMod 5 → Bool, up 0 = false → up 1 = false →
+      ¬ (up 4 = true ∧ up 3 = false ∧ up 2 = true) → OnePeak up := by decide
+  refine uniC_of_edgeUp f hf (by decide) (check _ ?_ ?_ ?_)
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h10
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h21
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact hnot
 
-set_option maxHeartbeats 8000000 in
 /-- Rim `0-2-6-4-3-5` at the flipped view: two maxima force `z3 < z4`, `z6 < z4`, `z3 < z5`. -/
 theorem uniP4 {α : Type*} [LinearOrder α] (f : ZMod 6 → α) (hf : Function.Injective f)
     (h10 : f 1 < f 0) (h21 : f 2 < f 1) (hL : f 0 < f 5 ∨ f 4 < f 5)
     (hnot : ¬ (f 4 < f 3 ∧ f 2 < f 3 ∧ f 4 < f 5)) : UniC f := by
-  have n23 : f 2 ≠ f 3 := fun e => absurd (hf e) (by decide)
-  have n34 : f 3 ≠ f 4 := fun e => absurd (hf e) (by decide)
-  have n45 : f 4 ≠ f 5 := fun e => absurd (hf e) (by decide)
-  have n05 : f 0 ≠ f 5 := fun e => absurd (hf e) (by decide)
-  have h' : f 3 < f 4 ∨ f 3 < f 2 ∨ f 5 < f 4 := by
-    by_contra hc; push Not at hc
-    obtain ⟨c1, c2, c3⟩ := hc
-    exact hnot ⟨lt_of_le_of_ne c1 (fun e => n34 e.symm), lt_of_le_of_ne c2 (fun e => n23 e),
-      lt_of_le_of_ne c3 n45⟩
-  rcases hL with hL | hL <;> rcases h' with h' | h' | h' <;> rcases lt_or_gt_of_ne n23 with a | a <;>
-    rcases lt_or_gt_of_ne n34 with b | b <;> rcases lt_or_gt_of_ne n45 with c | c <;>
-    rcases lt_or_gt_of_ne n05 with d | d <;> unitry6 f
+  have check : ∀ up : ZMod 6 → Bool, up 0 = false → up 1 = false →
+      (up 5 = false ∨ up 4 = true) → ¬ (up 3 = false ∧ up 2 = true ∧ up 4 = true) → OnePeak up := by decide
+  refine uniC_of_edgeUp f hf (by decide) (check _ ?_ ?_ ?_ ?_)
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h10
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h21
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact hL
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact hnot
 
-set_option maxHeartbeats 8000000 in
 /-- Rim `0-2-5-3-4` at the unflipped view: `z0 < z2 < z5`, `3` not a valley. -/
 theorem uniP6 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
     (h01 : f 0 < f 1) (h12 : f 1 < f 2) (hm : f 2 < f 3 ∨ f 4 < f 3) : UniC f := by
-  have n23 : f 2 ≠ f 3 := fun e => absurd (hf e) (by decide)
-  have n34 : f 3 ≠ f 4 := fun e => absurd (hf e) (by decide)
-  have n04 : f 0 ≠ f 4 := fun e => absurd (hf e) (by decide)
-  rcases hm with hm | hm <;> rcases lt_or_gt_of_ne n23 with a | a <;>
-    rcases lt_or_gt_of_ne n34 with b | b <;> rcases lt_or_gt_of_ne n04 with c | c <;> unitry5 f
+  have check : ∀ up : ZMod 5 → Bool, up 0 = true → up 1 = true →
+      (up 2 = true ∨ up 3 = false) → OnePeak up := by decide
+  refine uniC_of_edgeUp f hf (by decide) (check _ ?_ ?_ ?_)
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h01
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h12
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact hm
 
-set_option maxHeartbeats 8000000 in
 /-- Rim `0-2-3-4` at the flipped view: `z2 < z0 < z4`. -/
 theorem uniP7 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function.Injective f)
     (h10 : f 1 < f 0) (h03 : f 0 < f 3) : UniC f := by
-  have n23 : f 2 ≠ f 3 := fun e => absurd (hf e) (by decide)
-  have n02 : f 0 ≠ f 2 := fun e => absurd (hf e) (by decide)
-  rcases lt_or_gt_of_ne n23 with a | a <;> rcases lt_or_gt_of_ne n02 with b | b <;> unitry4 f
+  have check : ∀ up : ZMod 4 → Bool, up 0 = false → up 3 = false →
+      OnePeak up := by decide
+  refine uniC_of_edgeUp f hf (by decide) (check _ ?_ ?_)
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h10
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h03
 
-set_option maxHeartbeats 8000000 in
 /-- Rim `0-2-5-3-4` at the flipped view: `z2 < z0 < z4`, `3` not a valley. -/
 theorem uniP8 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
     (h10 : f 1 < f 0) (h04 : f 0 < f 4) (hm : f 2 < f 3 ∨ f 4 < f 3) : UniC f := by
-  have n23 : f 2 ≠ f 3 := fun e => absurd (hf e) (by decide)
-  have n34 : f 3 ≠ f 4 := fun e => absurd (hf e) (by decide)
-  have n12 : f 1 ≠ f 2 := fun e => absurd (hf e) (by decide)
-  have n02 : f 0 ≠ f 2 := fun e => absurd (hf e) (by decide)
-  rcases hm with hm | hm <;> rcases lt_or_gt_of_ne n23 with a | a <;>
-    rcases lt_or_gt_of_ne n34 with b | b <;> rcases lt_or_gt_of_ne n12 with c | c <;>
-    rcases lt_or_gt_of_ne n02 with d | d <;> unitry5 f
+  have check : ∀ up : ZMod 5 → Bool, up 0 = false → up 4 = false →
+      (up 2 = true ∨ up 3 = false) → OnePeak up := by decide
+  refine uniC_of_edgeUp f hf (by decide) (check _ ?_ ?_ ?_)
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h10
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact h04
+  · norm_num only [edge_falls f hf (by decide), edge_rises]
+    exact hm
 
 /-- A pure real fact: no valley for `h3 > 1` in the chamber relation. -/
 theorem no_valley_h {s t h3 h4 h5 : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (h31 : 1 < h3)

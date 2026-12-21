@@ -411,11 +411,11 @@ theorem b3_alg (a ab ac b bc c p m h θ d0 R0 DD chi II PP η X : ℝ)
       rw [← e6]; positivity
     exact pos_of_mul_pos_right h1 (by linarith)
   have hw : (X - 1) * (p * ab + m * b + h * bc) < 0 := mul_neg_of_neg_of_pos (by linarith) hWB
-  have hz2 : 0 ≤ X * b - ab := by nlinarith [mul_nonneg hX0 hb.le]
+  have hz2 : 0 ≤ X * b - ab := by linarith only [hab, mul_nonneg hX0 hb.le]
   have hg : 0 ≤ h - θ * d0 := by linarith
   have h15' : η * (h - θ * d0) < d0 * (m * θ - p * R0) := by
     have e : η * (h / d0 - θ) * d0 = η * (h - θ * d0) := by field_simp
-    nlinarith [mul_lt_mul_of_pos_right h15 hd0]
+    linarith only [e, mul_lt_mul_of_pos_right h15 hd0]
   have hid : p * (-a + X * ab) + (m + η) * (-ab + X * b) + (h - η) * (-(X * bc) + X * bc) =
       (X - 1) * (p * ab + m * b + h * bc) + η * (X * b - ab) := by
     linear_combination (-1) * R2
@@ -424,7 +424,7 @@ theorem b3_alg (a ab ac b bc c p m h θ d0 R0 DD chi II PP η X : ℝ)
   · rw [← h0]; linarith
   · by_contra hge
     push Not at hge
-    nlinarith [mul_nonneg hg hge, mul_pos (sub_pos.2 h15') h0]
+    linarith only [hrel, mul_nonneg hg hge, mul_pos (sub_pos.2 h15') h0]
 
 /-! ## the plane dictionary at `(1, 0)` (the view `-I = x2 - x0`) and along `Y = 0` -/
 
@@ -695,7 +695,7 @@ theorem region_b (c : Ctx x F s t) (hs1 : 1 ≤ s) (hG : (sdOf x).Q ≤ (1 - (sd
   have hP4 : ⟪F.N 4, Tp x (X, 0)⟫ < 0 := facet_P _ x hX0 hX1 (n4A_pos F) (nI4).le
   have hP8 : ⟪F.N 8, Tp x (X, 0)⟫ < 0 := facet_P _ x hX0 hX1 (n8A_pos c hs1) (nI8 c hs1).le
   have hP2 : ⟪F.N 2, Tp x (X, 0)⟫ < 0 := facet_P _ x hX0 hX1 (n2A_pos F) (by rw [Tp_one_zero, Tn2 c 0])
-  have hz2P : 0 ≤ X * q83B x - q83AB x := by nlinarith [mul_nonneg hX0 hb.le]
+  have hz2P : 0 ≤ X * q83B x - q83AB x := by linarith only [hab, mul_nonneg hX0 hb.le]
   have hB3P : B3p x (X, 0) < 0 := by
     have hh15 := h15
     push Not at hh15
@@ -706,7 +706,7 @@ theorem region_b (c : Ctx x F s t) (hs1 : 1 ≤ s) (hG : (sdOf x).Q ≤ (1 - (sd
     rw [B3_gram F]
     simp only [mul_zero, add_zero]
     show _ < 0
-    linarith
+    linarith only [this]
   have hγ : Continuous fun e : ℝ => (X + e, e ^ 2) := by fun_prop
   have hpos : ∀ᶠ e in nhdsWithin (0:ℝ) (Set.Ioi 0), e ∈ Set.Ioi (0:ℝ) := eventually_mem_nhdsWithin
   have eL : ∀ᶠ e in nhdsWithin (0:ℝ) (Set.Ioi 0), e ^ 2 - (1 - (sdOf x).lam - (sdOf x).h) / (sdOf x).p < 0 :=
@@ -733,18 +733,18 @@ theorem region_b (c : Ctx x F s t) (hs1 : 1 ≤ s) (hG : (sdOf x).Q ≤ (1 - (sd
       have : -q83AC x + (X + e) * q83BC x + e ^ 2 * q83C x = e * (q83BC x + e * q83C x) := by
         linear_combination hX
       show -q83AC x + (X + e) * q83BC x + e ^ 2 * q83C x < 0
-      rw [this]; exact mul_neg_of_pos_of_neg he' (by linarith)
+      rw [this]; exact mul_neg_of_pos_of_neg he' (by linarith only [hA'])
     have z2e : -⟪x 2 - x 1, Tp x (X + e, e ^ 2)⟫ < 0 := by
       rw [z2_gram]
       have : -q83AB x + (X + e) * q83B x + e ^ 2 * q83BC x = (X * q83B x - q83AB x) + e * (q83B x + e * q83BC x) := by
         ring
       show -(-q83AB x + (X + e) * q83B x + e ^ 2 * q83BC x) < 0
       rw [this]
-      have := mul_pos he' (show 0 < q83B x + e * q83BC x by linarith)
-      linarith
+      have := mul_pos he' (show 0 < q83B x + e * q83BC x by linarith only [hB'])
+      linarith only [this, hz2P]
     refine ⟨⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, hL⟩, h2⟩, h3⟩, h4⟩, h8⟩, z6e⟩, z2e⟩
     · show -(X + e) < 0; linarith
-    · show -(e ^ 2) < 0; nlinarith [pow_pos he' 2]
+    · show -(e ^ 2) < 0; exact neg_lt_zero.2 (pow_pos he' 2)
   have htend : Filter.Tendsto (fun e : ℝ => (X + e, e ^ 2)) (nhdsWithin (0:ℝ) (Set.Ioi 0)) (nhds (X, 0)) := by
     have h := (hγ.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0:ℝ)))
     simpa using h

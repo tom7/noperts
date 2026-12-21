@@ -179,22 +179,22 @@ theorem split_A (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
     ⟨rfl, rfl⟩
 
   · refine ⟨-1, lexc_e05 z0 ?_ ?_ ?_, lexc_e05 g0 ?_ ?_ ?_⟩ <;>
-      simp only [cv_A_0, cw_A_0, cv_A_1, cw_A_1, cv_A_2, cw_A_2, cv_A_3, cw_A_3, cv_A_4, cw_A_4, inner_sub_left] <;> ring
+      simp only [cv_A_0, cw_A_0, cv_A_1, cv_A_2, cw_A_2, inner_sub_left] <;> ring
 
   · refine ⟨1, lexc_e05 z2 ?_ ?_ ?_, lexc_e05 g1 ?_ ?_ ?_⟩ <;>
-      simp only [cv_A_0, cw_A_0, cv_A_1, cw_A_1, cv_A_2, cw_A_2, cv_A_3, cw_A_3, cv_A_4, cw_A_4, inner_sub_left] <;> ring
+      simp only [cv_A_1, cw_A_1, cv_A_2, cw_A_2, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z6 ?_ ?_ ?_, lexc_e05 g3 ?_ ?_ ?_⟩ <;>
-      simp only [cv_A_0, cw_A_0, cv_A_1, cw_A_1, cv_A_2, cw_A_2, cv_A_3, cw_A_3, cv_A_4, cw_A_4, inner_sub_left] <;> ring
+      simp only [cv_A_1, cv_A_2, cw_A_2, cv_A_3, cw_A_3, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z4 ?_ ?_ ?_, lexc_e05 g3 ?_ ?_ ?_⟩ <;>
-      simp only [cv_A_0, cw_A_0, cv_A_1, cw_A_1, cv_A_2, cw_A_2, cv_A_3, cw_A_3, cv_A_4, cw_A_4, inner_sub_left] <;> ring
+      simp only [cv_A_1, cv_A_2, cw_A_2, cv_A_3, cw_A_3, cv_A_4, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z4 ?_ ?_ ?_, lexc_e05 g4 ?_ ?_ ?_⟩ <;>
-      simp only [cv_A_0, cw_A_0, cv_A_1, cw_A_1, cv_A_2, cw_A_2, cv_A_3, cw_A_3, cv_A_4, cw_A_4, inner_sub_left] <;> ring
+      simp only [cv_A_1, cv_A_2, cw_A_2, cv_A_4, cw_A_4, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z0 ?_ ?_ ?_, lexc_e05 g4 ?_ ?_ ?_⟩ <;>
-      simp only [cv_A_0, cw_A_0, cv_A_1, cw_A_1, cv_A_2, cw_A_2, cv_A_3, cw_A_3, cv_A_4, cw_A_4, inner_sub_left] <;> ring
+      simp only [cv_A_0, cv_A_1, cv_A_2, cw_A_2, cv_A_4, cw_A_4, inner_sub_left] <;> ring
 theorem cv_B_0 : rim125046 0 = 1 := by decide
 theorem cw_B_0 : rim125046 (0 + 1) = 2 := by decide
 theorem cv_B_1 : rim125046 1 = 2 := by decide
@@ -242,28 +242,28 @@ theorem split_B (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
     ⟨rfl, rfl⟩
 
   · refine ⟨1, lexc_e05 z2 ?_ ?_ ?_, lexc_e05 g1 ?_ ?_ ?_⟩ <;>
-      simp only [cv_B_0, cw_B_0, cv_B_1, cw_B_1, cv_B_2, cw_B_2, cv_B_3, cw_B_3, cv_B_4, cw_B_4, cv_B_5, cw_B_5, inner_sub_left] <;> ring
+      simp only [cv_B_0, cw_B_0, cv_B_1, cw_B_1, cv_B_2, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z0 ?_ ?_ ?_, lexc_e05 g2 ?_ ?_ ?_⟩ <;>
-      simp only [cv_B_0, cw_B_0, cv_B_1, cw_B_1, cv_B_2, cw_B_2, cv_B_3, cw_B_3, cv_B_4, cw_B_4, cv_B_5, cw_B_5, inner_sub_left] <;> ring
+      simp only [cv_B_0, cw_B_0, cv_B_2, cw_B_2, cv_B_3, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z0 ?_ ?_ ?_, lexc_e05 g3 ?_ ?_ ?_⟩ <;>
-      simp only [cv_B_0, cw_B_0, cv_B_1, cw_B_1, cv_B_2, cw_B_2, cv_B_3, cw_B_3, cv_B_4, cw_B_4, cv_B_5, cw_B_5, inner_sub_left] <;> ring
+      simp only [cv_B_0, cw_B_0, cv_B_2, cv_B_3, cw_B_3, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z4 ?_ ?_ ?_, lexc_e05 g3 ?_ ?_ ?_⟩ <;>
-      simp only [cv_B_0, cw_B_0, cv_B_1, cw_B_1, cv_B_2, cw_B_2, cv_B_3, cw_B_3, cv_B_4, cw_B_4, cv_B_5, cw_B_5, inner_sub_left] <;> ring
+      simp only [cv_B_0, cw_B_0, cv_B_2, cv_B_3, cw_B_3, cv_B_4, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z4 ?_ ?_ ?_, lexc_e05 g4 ?_ ?_ ?_⟩ <;>
-      simp only [cv_B_0, cw_B_0, cv_B_1, cw_B_1, cv_B_2, cw_B_2, cv_B_3, cw_B_3, cv_B_4, cw_B_4, cv_B_5, cw_B_5, inner_sub_left] <;> ring
+      simp only [cv_B_0, cw_B_0, cv_B_2, cv_B_4, cw_B_4, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z6 ?_ ?_ ?_, lexc_e05 g4 ?_ ?_ ?_⟩ <;>
-      simp only [cv_B_0, cw_B_0, cv_B_1, cw_B_1, cv_B_2, cw_B_2, cv_B_3, cw_B_3, cv_B_4, cw_B_4, cv_B_5, cw_B_5, inner_sub_left] <;> ring
+      simp only [cv_B_0, cw_B_0, cv_B_2, cv_B_4, cw_B_4, cv_B_5, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z6 ?_ ?_ ?_, lexc_e05 g5 ?_ ?_ ?_⟩ <;>
-      simp only [cv_B_0, cw_B_0, cv_B_1, cw_B_1, cv_B_2, cw_B_2, cv_B_3, cw_B_3, cv_B_4, cw_B_4, cv_B_5, cw_B_5, inner_sub_left] <;> ring
+      simp only [cv_B_0, cw_B_0, cv_B_2, cv_B_5, cw_B_5, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z1 ?_ ?_ ?_, lexc_e05 g5 ?_ ?_ ?_⟩ <;>
-      simp only [cv_B_0, cw_B_0, cv_B_1, cw_B_1, cv_B_2, cw_B_2, cv_B_3, cw_B_3, cv_B_4, cw_B_4, cv_B_5, cw_B_5, inner_sub_left] <;> ring
+      simp only [cv_B_0, cw_B_0, cv_B_2, cv_B_5, cw_B_5, inner_sub_left] <;> ring
 theorem cv_C_0 : rimP 0 = 0 := by decide
 theorem cw_C_0 : rimP (0 + 1) = 5 := by decide
 theorem cv_C_1 : rimP 1 = 5 := by decide
@@ -305,22 +305,22 @@ theorem split_C (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
     ⟨rfl, rfl⟩
 
   · refine ⟨1, lexc_e05 z5 ?_ ?_ ?_, lexc_e05 g1 ?_ ?_ ?_⟩ <;>
-      simp only [cv_C_0, cw_C_0, cv_C_1, cw_C_1, cv_C_2, cw_C_2, cv_C_3, cw_C_3, cv_C_4, cw_C_4, inner_sub_left] <;> ring
+      simp only [cv_C_0, cw_C_0, cv_C_1, cw_C_1, cv_C_2, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z6 ?_ ?_ ?_, lexc_e05 g2 ?_ ?_ ?_⟩ <;>
-      simp only [cv_C_0, cw_C_0, cv_C_1, cw_C_1, cv_C_2, cw_C_2, cv_C_3, cw_C_3, cv_C_4, cw_C_4, inner_sub_left] <;> ring
+      simp only [cv_C_0, cw_C_0, cv_C_2, cw_C_2, cv_C_3, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z6 ?_ ?_ ?_, lexc_e05 g3 ?_ ?_ ?_⟩ <;>
-      simp only [cv_C_0, cw_C_0, cv_C_1, cw_C_1, cv_C_2, cw_C_2, cv_C_3, cw_C_3, cv_C_4, cw_C_4, inner_sub_left] <;> ring
+      simp only [cv_C_0, cw_C_0, cv_C_2, cv_C_3, cw_C_3, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z4 ?_ ?_ ?_, lexc_e05 g3 ?_ ?_ ?_⟩ <;>
-      simp only [cv_C_0, cw_C_0, cv_C_1, cw_C_1, cv_C_2, cw_C_2, cv_C_3, cw_C_3, cv_C_4, cw_C_4, inner_sub_left] <;> ring
+      simp only [cv_C_0, cw_C_0, cv_C_2, cv_C_3, cw_C_3, cv_C_4, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z4 ?_ ?_ ?_, lexc_e05 g4 ?_ ?_ ?_⟩ <;>
-      simp only [cv_C_0, cw_C_0, cv_C_1, cw_C_1, cv_C_2, cw_C_2, cv_C_3, cw_C_3, cv_C_4, cw_C_4, inner_sub_left] <;> ring
+      simp only [cv_C_0, cw_C_0, cv_C_2, cv_C_4, cw_C_4, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z0 ?_ ?_ ?_, lexc_e05 g4 ?_ ?_ ?_⟩ <;>
-      simp only [cv_C_0, cw_C_0, cv_C_1, cw_C_1, cv_C_2, cw_C_2, cv_C_3, cw_C_3, cv_C_4, cw_C_4, inner_sub_left] <;> ring
+      simp only [cv_C_0, cw_C_0, cv_C_2, cv_C_4, cw_C_4, inner_sub_left] <;> ring
 theorem cv_D_0 : rim125046 0 = 1 := by decide
 theorem cw_D_0 : rim125046 (0 + 1) = 2 := by decide
 theorem cv_D_1 : rim125046 1 = 2 := by decide
@@ -368,28 +368,28 @@ theorem split_D (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
     ⟨rfl, rfl⟩
 
   · refine ⟨-1, lexc_e05 z1 ?_ ?_ ?_, lexc_e05 g0 ?_ ?_ ?_⟩ <;>
-      simp only [cv_D_0, cw_D_0, cv_D_1, cw_D_1, cv_D_2, cw_D_2, cv_D_3, cw_D_3, cv_D_4, cw_D_4, cv_D_5, cw_D_5, inner_sub_left] <;> ring
+      simp only [cv_D_0, cw_D_0, cv_D_1, cv_D_2, cw_D_2, inner_sub_left] <;> ring
 
   · refine ⟨1, lexc_e05 z5 ?_ ?_ ?_, lexc_e05 g1 ?_ ?_ ?_⟩ <;>
-      simp only [cv_D_0, cw_D_0, cv_D_1, cw_D_1, cv_D_2, cw_D_2, cv_D_3, cw_D_3, cv_D_4, cw_D_4, cv_D_5, cw_D_5, inner_sub_left] <;> ring
+      simp only [cv_D_1, cw_D_1, cv_D_2, cw_D_2, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z0 ?_ ?_ ?_, lexc_e05 g3 ?_ ?_ ?_⟩ <;>
-      simp only [cv_D_0, cw_D_0, cv_D_1, cw_D_1, cv_D_2, cw_D_2, cv_D_3, cw_D_3, cv_D_4, cw_D_4, cv_D_5, cw_D_5, inner_sub_left] <;> ring
+      simp only [cv_D_1, cv_D_2, cw_D_2, cv_D_3, cw_D_3, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z4 ?_ ?_ ?_, lexc_e05 g3 ?_ ?_ ?_⟩ <;>
-      simp only [cv_D_0, cw_D_0, cv_D_1, cw_D_1, cv_D_2, cw_D_2, cv_D_3, cw_D_3, cv_D_4, cw_D_4, cv_D_5, cw_D_5, inner_sub_left] <;> ring
+      simp only [cv_D_1, cv_D_2, cw_D_2, cv_D_3, cw_D_3, cv_D_4, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z4 ?_ ?_ ?_, lexc_e05 g4 ?_ ?_ ?_⟩ <;>
-      simp only [cv_D_0, cw_D_0, cv_D_1, cw_D_1, cv_D_2, cw_D_2, cv_D_3, cw_D_3, cv_D_4, cw_D_4, cv_D_5, cw_D_5, inner_sub_left] <;> ring
+      simp only [cv_D_1, cv_D_2, cw_D_2, cv_D_4, cw_D_4, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z6 ?_ ?_ ?_, lexc_e05 g4 ?_ ?_ ?_⟩ <;>
-      simp only [cv_D_0, cw_D_0, cv_D_1, cw_D_1, cv_D_2, cw_D_2, cv_D_3, cw_D_3, cv_D_4, cw_D_4, cv_D_5, cw_D_5, inner_sub_left] <;> ring
+      simp only [cv_D_1, cv_D_2, cw_D_2, cv_D_4, cw_D_4, cv_D_5, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z6 ?_ ?_ ?_, lexc_e05 g5 ?_ ?_ ?_⟩ <;>
-      simp only [cv_D_0, cw_D_0, cv_D_1, cw_D_1, cv_D_2, cw_D_2, cv_D_3, cw_D_3, cv_D_4, cw_D_4, cv_D_5, cw_D_5, inner_sub_left] <;> ring
+      simp only [cv_D_1, cv_D_2, cw_D_2, cv_D_5, cw_D_5, inner_sub_left] <;> ring
 
   · refine ⟨-1, lexc_e05 z1 ?_ ?_ ?_, lexc_e05 g5 ?_ ?_ ?_⟩ <;>
-      simp only [cv_D_0, cw_D_0, cv_D_1, cw_D_1, cv_D_2, cw_D_2, cv_D_3, cw_D_3, cv_D_4, cw_D_4, cv_D_5, cw_D_5, inner_sub_left] <;> ring
+      simp only [cv_D_0, cv_D_1, cv_D_2, cw_D_2, cv_D_5, cw_D_5, inner_sub_left] <;> ring
 
 section Dets
 open Minimality.LeafB.Rows Minimality.C2E36 Minimality.LeafB
@@ -474,7 +474,7 @@ theorem Kval (F : S0xFac 9 s0x_S24 x) :
       -(oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5) * det24 x := by
   obtain ⟨v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12⟩ := obl_vals05 F
   rw [D3 F 4 0 5 0 0 1]
-  simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12]; ring
+  simp only [v1, v2, v3, v4, v5, v6]; ring
 
 theorem phi_sign (F : S0xFac 9 s0x_S24 x) (hM : ⟪F.N 3, x 4 - x 0⟫ = 0) (hN : ⟪F.N 3, x 5 - x 0⟫ = 0)
     (u : ℝ³) :
@@ -556,13 +556,13 @@ theorem det_A (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
     nlinarith [mul_pos hd1 (sub_pos.2 h1), mul_pos ha (show 0 < oblX2 x 5 + oblX6 x 5 - (oblX0 x 5 - 1) * omega3 x by linarith)]
   refine ⟨det24 x, ?_, ?_, ?_, ?_⟩
   · -- g0
-    exact lex2 (Or.inr ⟨(by rw [D3 F 5 0 6 2 5 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12]; ring), rowpos hD2 (show (0:ℝ) < ((oblX2 x 4)+(oblX6 x 4))*((oblX0 x 5)-1) + (1-(oblX0 x 4))*((oblX2 x 5)+(oblX6 x 5)) from by nlinarith [mul_pos (add_pos hb hc) hd1, mul_pos hα' (add_pos he hf)]) (by rw [D3 F 5 0 6 2 4 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12]; ring)⟩)
+    exact lex2 (Or.inr ⟨(by rw [D3 F 5 0 6 2 5 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring), rowpos hD2 (show (0:ℝ) < ((oblX2 x 4)+(oblX6 x 4))*((oblX0 x 5)-1) + (1-(oblX0 x 4))*((oblX2 x 5)+(oblX6 x 5)) from by nlinarith [mul_pos (add_pos hb hc) hd1, mul_pos hα' (add_pos he hf)]) (by rw [D3 F 5 0 6 2 4 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring)⟩)
   · -- g1
-    exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < ((oblX2 x 5)+(oblX6 x 5)) + (oblX0 x 5) - 1 from by linarith) (by rw [D3 F 2 5 6 2 5 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12]; ring)))
+    exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < ((oblX2 x 5)+(oblX6 x 5)) + (oblX0 x 5) - 1 from by linarith) (by rw [D3 F 2 5 6 2 5 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring)))
   · -- g3
-    exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < ((oblX2 x 5)+(oblX6 x 5))*(oblX0 x 4) - ((oblX0 x 5)-1)*((oblX2 x 4)+(oblX6 x 4)-1) from by linarith [A4]) (by rw [D3 F 4 6 6 2 5 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12]; ring)))
+    exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < ((oblX2 x 5)+(oblX6 x 5))*(oblX0 x 4) - ((oblX0 x 5)-1)*((oblX2 x 4)+(oblX6 x 4)-1) from by linarith [A4]) (by rw [D3 F 4 6 6 2 5 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring)))
   · -- g4
-    exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < (1-(oblX0 x 4))*((oblX2 x 5)+(oblX6 x 5)) + ((oblX0 x 5)-1)*((oblX2 x 4)+(oblX6 x 4)) from by nlinarith [mul_pos (add_pos hb hc) hd1, mul_pos hα' (add_pos he hf)]) (by rw [D3 F 0 4 6 2 5 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12]; ring)))
+    exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < (1-(oblX0 x 4))*((oblX2 x 5)+(oblX6 x 5)) + ((oblX0 x 5)-1)*((oblX2 x 4)+(oblX6 x 4)) from by nlinarith [mul_pos (add_pos hb hc) hd1, mul_pos hα' (add_pos he hf)]) (by rw [D3 F 0 4 6 2 5 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring)))
 
 theorem det_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
     (hd : oblX0 x 5 ≤ 1) (e : ℝ³) :
@@ -586,11 +586,11 @@ theorem det_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
       nlinarith [mul_pos hW (sub_pos.2 h1), mul_pos (sub_pos.2 hcα) hf, mul_nonneg hc.le (neg_nonneg.2 hneg)]
   refine ⟨det24 x, ?_, ?_, ?_, ?_, ?_⟩
   · -- g1
-    exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < (oblX6 x 5) from hf) (by rw [D3 F 5 2 2 1 5 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12]; ring)))
+    exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < (oblX6 x 5) from hf) (by rw [D3 F 5 2 2 1 5 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9]; ring)))
   · -- g2
-    exact lex2 (Or.inr ⟨(by rw [D3 F 0 5 2 1 5 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12]; ring), rowpos hD2 (show (0:ℝ) < (1-(oblX0 x 4))*(oblX6 x 5) - (1-(oblX0 x 5))*(oblX6 x 4) from hW) (by rw [D3 F 0 5 2 1 4 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12]; ring)⟩)
+    exact lex2 (Or.inr ⟨(by rw [D3 F 0 5 2 1 5 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9]; ring), rowpos hD2 (show (0:ℝ) < (1-(oblX0 x 4))*(oblX6 x 5) - (1-(oblX0 x 5))*(oblX6 x 4) from hW) (by rw [D3 F 0 5 2 1 4 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9]; ring)⟩)
   · -- g3
-    exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < (1-(oblX0 x 4))*(oblX6 x 5) - (1-(oblX0 x 5))*(oblX6 x 4) from hW) (by rw [D3 F 4 0 2 1 5 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12]; ring)))
+    exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < (1-(oblX0 x 4))*(oblX6 x 5) - (1-(oblX0 x 5))*(oblX6 x 4) from hW) (by rw [D3 F 4 0 2 1 5 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9]; ring)))
   · -- g4
     exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < (oblX0 x 4)*(oblX6 x 5) - (1-(oblX0 x 5))*(1-(oblX6 x 4)) from B4) (by rw [D3 F 6 4 2 1 5 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12]; ring)))
   · -- g5

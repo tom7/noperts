@@ -72,9 +72,10 @@ theorem tailK1b_identity (P : Pt) (g00 g11 g22 g01 g02 g12 : ℝ) :
     P.CC * bil g00 g11 g22 g01 g02 g12 1 0 0 P.v0 P.v1 P.v2 +
     P.C2 * (g22 - g12) + P.CB * (-(P.p * g02 + P.W * g12)) +
     P.CM * bil g00 g11 g22 g01 g02 g12 P.p P.W 0 P.p P.W 0 = 0 := by
-  obtain ⟨p, q, r, a, b, c, d, e, f⟩ := P
-  simp only [Pt.CA, Pt.CQ, Pt.CC, Pt.C2, Pt.CB, Pt.CM, Pt.W, Pt.sg4, Pt.D, Pt.Dl, Pt.Gam, Pt.mk4,
+  -- The certificate only uses the sum W, so normalize with W as a single variable.
+  simp only [Pt.CA, Pt.CQ, Pt.CC, Pt.C2, Pt.CB, Pt.CM, Pt.sg4, Pt.D, Pt.Dl, Pt.Gam, Pt.mk4,
     Pt.n0, Pt.n1, Pt.n2, Pt.rho40, Pt.rho41, Pt.rho42, Pt.v0, Pt.v1, Pt.v2, Pt.mv2, bil]
+  generalize P.W = W
   ring
 
 /-- Frame level contradiction: the six-term certificate. -/

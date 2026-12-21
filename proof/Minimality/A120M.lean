@@ -311,36 +311,36 @@ theorem Zgt (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 
   have hA := S.hA; have hp := S.hp0; have hi := S.hi; have hj := S.hj
   have hr0 := S.hr0; have hr1 := S.hr1; have hq1 := S.hq1; have he := S.he0
   have h0 : 0 ≤ (k - j) * δ := mul_nonneg (sub_nonneg.2 S.hkj.le) hδ0.le
-  have hAK : (1 + i) * δ ≤ (1 + i) * (q + r - 1) - p * (g + i) := by nlinarith
+  have hAK : (1 + i) * δ ≤ (1 + i) * (q + r - 1) - p * (g + i) := by linarith only [hA, h0]
   have key1 : (1 - r) * ((r * y - p * g + (1 - q) * (k - i) + (r - p) * j) - q) ≥
       (q + r - 1) * (p + (q + r - 1) - 1) + ((1 - r) ^ 2 - p * (p - (1 - q))) * i -
       r * (p * j + (q + r - 1) * k) + (1 - r) ^ 2 * (k - j) +
       (1 - p + (1 - r)) * ((1 + i) * (q + r - 1) - p * (g + i)) := by
-    nlinarith [S.hG]
+    linarith only [S.hG]
   have hQ : p * j + (q + r - 1) * k ≤ μ * ((q + r - 1) - p * i) := by
     have e : (g - i ^ 2) * (μ * ((q + r - 1) - p * i) - (p * j + (q + r - 1) * k)) =
         (j + i * k) * ((1 + i) * (q + r - 1) - p * (g + i)) := by
       linear_combination ((q + r - 1) - p * i) * S.hμ
     have : 0 ≤ (g - i ^ 2) * (μ * ((q + r - 1) - p * i) - (p * j + (q + r - 1) * k)) := by
-      rw [e]; apply mul_nonneg (by positivity) (by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ0.le])
+      rw [e]; apply mul_nonneg (by positivity) (by linarith only [hAK, mul_nonneg (by linarith only [hi] : (0:ℝ) ≤ 1 + i) hδ0.le])
     have := nonneg_of_mul_nonneg_right this S.hW
     linarith
   have s3 : r * (p * j + (q + r - 1) * k) < (p + (q + r - 1) - 1) * ((q + r - 1) - p * i) := by
-    nlinarith [mul_le_mul_of_nonneg_left hQ hr0.le, mul_lt_mul_of_pos_right hrμ (sub_pos.2 hpi)]
+    linarith only [mul_le_mul_of_nonneg_left hQ hr0.le, mul_lt_mul_of_pos_right hrμ (sub_pos.2 hpi)]
   have s4 : (1 - r) * ((r * y - p * g + (1 - q) * (k - i) + (r - p) * j) - q) >
       -((1 - r) * (p - (1 - r)) * i) + (1 - p + (1 - r)) * ((1 + i) * δ) := by
     have a1 := mul_le_mul_of_nonneg_left hAK (by linarith : (0:ℝ) ≤ 1 - p + (1 - r))
     have a2 : 0 ≤ (1 - r) ^ 2 * (k - j) := mul_nonneg (sq_nonneg _) (sub_nonneg.2 S.hkj.le)
-    nlinarith
+    linarith only [key1, s3, a1, a2]
   -- positivity of the right side, multiplied by 1 + X
   obtain ⟨X, hX⟩ : ∃ X, X = F - w := ⟨_, rfl⟩
   rw [← hX] at hδX hg1
-  have hX0 : 0 < X := by rw [hX, hwz]; nlinarith
+  have hX0 : 0 < X := by rw [hX, hwz]; linarith only [mul_pos hF0 (sub_pos.2 hz1)]
   have hXF : X ≤ F := by rw [hX]; linarith
   have hnu : e * (u0 + v0) ≤ e * X := by
     have := S.cap2
     have e1 : e * X = f - (1 - d) := by rw [hX]; linear_combination hF - hw
-    nlinarith
+    linarith only [this, e1]
   have hnuX : u0 + v0 ≤ X := le_of_mul_le_mul_left hnu he
   have hiX : i ≤ g * X := by
     have h1 : i ≤ g * u0 := by linarith [hu', mul_nonneg hj hv.le]
@@ -355,8 +355,8 @@ theorem Zgt (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 
       have : 0 ≤ (1 + i) * δ * X := by positivity
       have b2 : (1 + i) * (q + r - 1) * X ≤ (1 + i) * (q + r - 1) * F :=
         mul_le_mul_of_nonneg_left hXF (by have := hK; positivity)
-      linarith
-    linarith
+      linarith only [this, b2]
+    linarith only [a2, a3, a4]
   have hfin : (1 - r) * (p - (1 - r)) * i ≤ (1 - p + (1 - r)) * ((1 + i) * δ) := by
     have b1 : (1 - r) * (p - (1 - r)) * i * (1 + X) ≤ (1 - r) * (1 + i) * (q + r - 1) * F := by
       have : (1 - r) * (p - (1 - r)) * i * (1 + X) ≤ (1 - r) * (p * i * (1 + X)) := by
@@ -364,21 +364,21 @@ theorem Zgt (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 
           have : 0 ≤ 1 - r := by linarith
           positivity
         linarith
-      linarith [mul_le_mul_of_nonneg_left h1 (by linarith : (0:ℝ) ≤ 1 - r)]
+      linarith only [this, mul_le_mul_of_nonneg_left h1 (by linarith : (0:ℝ) ≤ 1 - r)]
     have b2 : (1 - p + (1 - r)) * ((1 + i) * δ) * (1 + X) =
         (1 - p + (1 - r)) * (1 + i) * ((p + (q + r - 1)) * F) := by
       rw [← hδX]; ring
     have b3 : (1 - r) * (1 + i) * (q + r - 1) * F ≤ (1 - p + (1 - r)) * (1 + i) * ((p + (q + r - 1)) * F) := by
       have c1 : 0 ≤ (1 + i) * F := by positivity
       have c2 : (1 - r) * (q + r - 1) ≤ (1 - p + (1 - r)) * (p + (q + r - 1)) := by
-        nlinarith [mul_pos hp hK, mul_nonneg (sub_nonneg.2 S.hp1.le) hK.le, mul_nonneg (sub_nonneg.2 hr1.le) hp.le, mul_nonneg (sub_nonneg.2 S.hp1.le) hp.le]
-      linarith [mul_le_mul_of_nonneg_right c2 c1]
-    have := le_of_mul_le_mul_right (by linarith : (1 - r) * (p - (1 - r)) * i * (1 + X) ≤
+        linarith only [mul_nonneg (sub_nonneg.2 S.hp1.le) hK.le, mul_nonneg (sub_nonneg.2 hr1.le) hp.le, mul_nonneg (sub_nonneg.2 S.hp1.le) hp.le]
+      linarith only [mul_le_mul_of_nonneg_right c2 c1]
+    have := le_of_mul_le_mul_right (by linarith only [b1, b2, b3] : (1 - r) * (p - (1 - r)) * i * (1 + X) ≤
       (1 - p + (1 - r)) * ((1 + i) * δ) * (1 + X)) (by linarith : (0:ℝ) < 1 + X)
     exact this
-  have : 0 < (1 - r) * ((r * y - p * g + (1 - q) * (k - i) + (r - p) * j) - q) := by linarith
-  have := pos_of_mul_pos_right this (by linarith)
-  linarith
+  have hpos : 0 < (1 - r) * ((r * y - p * g + (1 - q) * (k - i) + (r - p) * j) - q) := by
+    linarith only [s4, hfin]
+  exact sub_pos.1 (pos_of_mul_pos_right hpos (sub_nonneg.2 hr1.le))
 
 theorem wZ (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
     w * (r * y - p * g + (1 - q) * (k - i) + (r - p) * j) ≤ 1 - q := by
@@ -522,79 +522,77 @@ theorem h13 (F z w c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e =
     have e2 : δ * (d + e + f - 1) = (p + (q + r - 1)) * (F * e) := by rw [S.hδ, hF]
     have : F * ((p + (q + r - 1)) - δ) * (d + e + f - 1) ≤ δ * (d + e + f - 1) := by
       rw [e1, e2]
-      nlinarith [mul_nonneg (mul_pos hF0 hn0).le (sub_nonneg.2 S.hd1.le)]
+      linarith only [mul_nonneg (mul_pos hF0 hn0).le (sub_nonneg.2 S.hd1.le)]
     exact le_of_mul_le_mul_right this hD
   have hXn : X * ((p + (q + r - 1)) - δ) ≤ p * z := by
     have := mul_le_mul_of_nonneg_right hFn (by linarith : (0:ℝ) ≤ 1 - z)
-    rw [hXe]; nlinarith
+    rw [hXe]; linarith only [this, H12]
   have hnδ : 0 < (p + (q + r - 1)) - δ := by linarith
   have a2 : (g + i) * X * ((p + (q + r - 1)) - δ) ≤ (1 + i) * ((q + r - 1) - δ) * z := by
     have b1 : p * ((g + i) * X * ((p + (q + r - 1)) - δ)) ≤
         (1 + i) * ((q + r - 1) - δ) * (X * ((p + (q + r - 1)) - δ)) := by
       have := mul_le_mul_of_nonneg_right hAd (by positivity : 0 ≤ X * ((p + (q + r - 1)) - δ))
-      nlinarith
+      linarith only [this]
     have b2 : (1 + i) * ((q + r - 1) - δ) * (X * ((p + (q + r - 1)) - δ)) ≤
         (1 + i) * ((q + r - 1) - δ) * (p * z) :=
       mul_le_mul_of_nonneg_left hXn (by have : 0 ≤ (q + r - 1) - δ := by linarith
                                         positivity)
     have : p * ((g + i) * X * ((p + (q + r - 1)) - δ)) ≤ p * ((1 + i) * ((q + r - 1) - δ) * z) := by
-      nlinarith
+      linarith only [b1, b2]
     exact le_of_mul_le_mul_left this hp
   have a3 : (g + i) * X * (p + (q + r - 1)) ≤ (1 + i) * (q + r - 1) := by
     have t1 := mul_le_mul_of_nonneg_left a2 hn0.le
     have t2 : (p + (q + r - 1)) * ((1 + i) * ((q + r - 1) - δ)) ≤ (1 + i) * (q + r - 1) * ((p + (q + r - 1)) - δ) := by
-      nlinarith [mul_nonneg (mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ0.le) hp.le]
+      linarith only [mul_nonneg (mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ0.le) hp.le]
     have t3 := mul_le_mul_of_nonneg_right t2 hz0.le
     have t4 : (1 + i) * (q + r - 1) * ((p + (q + r - 1)) - δ) * z ≤ (1 + i) * (q + r - 1) * ((p + (q + r - 1)) - δ) :=
       mul_le_of_le_one_right (by positivity) hz1.le
     have : (g + i) * X * (p + (q + r - 1)) * ((p + (q + r - 1)) - δ) ≤ (1 + i) * (q + r - 1) * ((p + (q + r - 1)) - δ) := by
-      nlinarith
+      linarith only [t1, t3, t4]
     exact le_of_mul_le_mul_right this hnδ
   have hgX : g * X ≤ (q - p * i) + i := by
     have c1 : (1 + i) * (q + r - 1) ≤ (p + (q + r - 1)) * ((q - p * i) + i) := by
-      nlinarith [mul_nonneg hb0.le (sub_nonneg.2 hn1.le), S.hr1]
+      linarith only [mul_nonneg hb0.le (sub_nonneg.2 hn1.le), hr1]
     have : g * X * (p + (q + r - 1)) ≤ ((q - p * i) + i) * (p + (q + r - 1)) := by
-      nlinarith [mul_nonneg (mul_nonneg hi hX0.le) hn0.le]
+      linarith only [a3, c1, mul_nonneg (mul_nonneg hi hX0.le) hn0.le]
     exact le_of_mul_le_mul_right this hn0
   have hv0le : v0 * ((q - p * i) + i) ≤ X * (q - p * i) := by
     have h1 : i ≤ g * u0 := by linarith [hu', mul_nonneg hj hv.le]
     have h2 : i * X ≤ u0 * ((q - p * i) + i) := by
       have := mul_le_mul_of_nonneg_right h1 hX0.le
-      nlinarith [mul_le_mul_of_nonneg_left hgX hu]
-    nlinarith
+      linarith only [this, mul_le_mul_of_nonneg_left hgX hu]
+    linarith only [h2, mul_le_mul_of_nonneg_right hnuX (add_nonneg hb0.le hi)]
   have hT : p * g + (1 - q) * i + (p - r) * j - (1 - q) * k ≤ (q - p * i) + i := by
     have a1 : p * g ≤ q + (q - p) * i := by
       have := mul_le_mul_of_nonneg_left (by linarith : (q + r - 1) - δ ≤ q) (by linarith : (0:ℝ) ≤ 1 + i)
-      nlinarith
-    have : (p - r) * j ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) hj
-    have : 0 ≤ (1 - q) * k := mul_nonneg (by linarith) hk.le
-    nlinarith
+      linarith only [hAd, this]
+    have hpr : (p - r) * j ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) hj
+    have hqk : 0 ≤ (1 - q) * k := mul_nonneg (by linarith) hk.le
+    linarith only [a1, hpr, hqk]
   obtain ⟨Z, hZd⟩ : ∃ Z, Z = r * y - p * g + (1 - q) * (k - i) + (r - p) * j := ⟨_, rfl⟩
   rw [← hZd] at hwZ
   obtain ⟨M, hM⟩ : ∃ M, M = (q - p * i) + i := ⟨_, rfl⟩
   rw [← hM] at hgX hv0le hT
-  have hM0 : q ≤ M := by rw [hM]; nlinarith [mul_nonneg (sub_nonneg.2 S.hp1.le) hi]
+  have hM0 : q ≤ M := by rw [hM]; linarith only [mul_nonneg (sub_nonneg.2 S.hp1.le) hi]
   have hMpos : 0 < M := by linarith
   have e1 : r * y = Z + (p * g + (1 - q) * i + (p - r) * j - (1 - q) * k) := by rw [hZd]; ring
-  have hyv : k ≤ y * v0 := by nlinarith [mul_nonneg hj hu]
+  have hyv : k ≤ y * v0 := by linarith only [hy', mul_nonneg hj hu]
   have s1 : r * k * w ≤ r * (y * v0) * w := by
     have := mul_le_mul_of_nonneg_left hyv hr0.le
     exact mul_le_mul_of_nonneg_right this hw0.le
   have s2 : r * (y * v0) * w ≤ v0 * ((1 - q) + M * w) := by
     have : r * y * w ≤ (1 - q) + M * w := by
       rw [e1]
-      nlinarith [mul_le_mul_of_nonneg_right hT hw0.le]
-    nlinarith [mul_le_mul_of_nonneg_left this hv.le]
+      linarith only [hwZ, mul_le_mul_of_nonneg_right hT hw0.le]
+    linarith only [mul_le_mul_of_nonneg_left this hv.le]
   have s3 : M * (r * k * w) ≤ X * (q - p * i) * ((1 - q) + M * w) := by
     have hpos : 0 ≤ (1 - q) + M * w := by positivity
-    have := mul_le_mul_of_nonneg_left (s1.trans s2) hMpos.le
-    have := mul_le_mul_of_nonneg_right hv0le hpos
-    nlinarith
+    linarith only [mul_le_mul_of_nonneg_left (s1.trans s2) hMpos.le, mul_le_mul_of_nonneg_right hv0le hpos]
   have s4 : M * (q * (r * k * w)) ≤ M * (X * (q - p * i) * (q * w + (1 - q))) := by
     have := mul_le_mul_of_nonneg_left s3 hq0.le
     have h5 : 0 ≤ X * (q - p * i) * ((M - q) * (1 - q)) :=
       mul_nonneg (mul_nonneg hX0.le hb0.le) (mul_nonneg (by linarith) (by linarith))
-    nlinarith
+    linarith only [this, h5]
   have s5 := le_of_mul_le_mul_left s4 hMpos
   have s6 : q * c0 * w * (q - p * i) ≤ X * (q - p * i) * (q * w + (1 - q)) := by
     have : q * c0 * w * (q - p * i) = q * (r * k * w) := by rw [← hc0]; ring
@@ -607,7 +605,7 @@ theorem h13 (F z w c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e =
 theorem ineq10_scalar (F z w u c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d)
     (hu : u * (d + e + f - 1) = f) (hc0 : c0 * (q - p * i) = r * k) :
     (q - (1 - c0) * ((1 - r) + δ)) * (r - q * F) * (1 + u * z) < q * (r - δ) := by
-  obtain ⟨hc00, hc01, h5, hnc⟩ := c0_facts S c0 hc0
+  obtain ⟨hc00, hc01, h5, -⟩ := c0_facts S c0 hc0
   obtain ⟨hF0, hz0, hz1, hw0, hwz⟩ := zF S F z w hF hz hw
   obtain ⟨hn1, -⟩ := n_gt_one S
   obtain ⟨hg, hy, hk, hD, hK, hδ0, -⟩ := basic S
@@ -616,7 +614,7 @@ theorem ineq10_scalar (F z w u c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (
     exact pos_of_mul_pos_left this hD.le
   obtain ⟨hα, -⟩ := alpha_rel S F z u hF hz hu
   exact Minimality.A120L.ineq10 (n := p + (q + r - 1)) (by ring) S.hp0 (pK S F z w hF hz hw) S.hq1 S.hr1 hz0 hz1
-    hF0 hu0 (delta_eq S u hu) hα hn1 hc00 hc01 h5 hnc (wbound S F z w hF hz hw) (h13 S F z w c0 hF hz hw hc0)
+    hF0 hu0 (delta_eq S u hu) hα hn1 hc00 hc01 h5 (wbound S F z w hF hz hw) (h13 S F z w c0 hF hz hw hc0)
     (hPalpha S F z w u c0 hF hz hw hu hc0) (delta_lt_r S)
 
 end

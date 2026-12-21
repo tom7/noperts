@@ -540,12 +540,15 @@ theorem AD0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) (δ : �
   obtain ⟨α, hα⟩ : ∃ α : ℝ, α = (1 - δ) * Yf x 4 0 + δ * Yf x 3 0 := ⟨_, rfl⟩
   obtain ⟨β, hβ⟩ : ∃ β : ℝ, β = (1 - δ) * Yf x 4 1 + δ * Yf x 3 1 := ⟨_, rfl⟩
   obtain ⟨γ, hγ⟩ : ∃ γ : ℝ, γ = (1 - δ) * (Yf x 4 2 - 1) + δ * (Yf x 3 2 - 1) := ⟨_, rfl⟩
-  have αp : 0 < α := by rw [hα]; nlinarith [mul_pos (sub_pos.2 h1) a0]
+  have αp : 0 < α := by rw [hα]; linarith only [mul_pos (sub_pos.2 h1) a0, mul_nonneg h0 p0.le]
   -- `gamma <= 0`
   have e0 := nD0 F 0 δ
   rw [F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide), ← hα, ← hβ, ← hγ] at e0
   have f06 : F.f 0 (x 6) < 0 := F.neg 0 6 (by decide)
-  have γn : γ ≤ 0 := by simp only [sub_zero] at e0; nlinarith
+  have γn : γ ≤ 0 := by
+    simp only [sub_zero, mul_zero, zero_add] at e0
+    have hγf : 0 ≤ γ * F.f 0 (x 6) := by linarith only [e0, hn0]
+    exact nonpos_of_mul_nonneg_left hγf f06
   -- facet 7: `beta + gamma < w alpha`
   have e7 := nD0 F 7 δ
   rw [F.zero 7 2 (by decide), F.zero 7 6 (by decide), f7_d F, ← hα, ← hβ, ← hγ] at e7
@@ -555,7 +558,7 @@ theorem AD0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) (δ : �
       have : ⟪F.N 7, (x 4 - x 6) + δ • (x 3 - x 4)⟫ = (-F.f 7 (x 1)) * (β + γ - omega3 x * α) := by
         rw [e7]; ring
       rw [← this]; exact hn7
-    by_contra hc; push Not at hc; nlinarith [mul_nonneg c7.le hc]
+    exact neg_of_mul_neg_right this c7.le
   -- facet 8: `p beta < alpha`
   have e8 := nD0 F 8 δ
   rw [F.zero 8 6 (by decide), ← hα, ← hβ, ← hγ, hn8] at e8
@@ -569,7 +572,7 @@ theorem AD0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) (δ : �
     linear_combination -e83 - F.f 8 (x 1) * hwp
   have Qp : 0 < (F.f 8 (x 0) - F.f 8 (x 1)) + omega3 x * (-F.f 8 (x 1)) := by
     have : 0 < Yf x 3 0 * ((F.f 8 (x 0) - F.f 8 (x 1)) + omega3 x * (-F.f 8 (x 1))) := by
-      rw [hQ]; linarith
+      rw [hQ]; exact neg_pos.2 f82
     exact pos_of_mul_pos_right this p0.le
   have pβ : Yf x 3 0 * β < α := by
     have k1 : (-F.f 8 (x 1)) * (β + γ - omega3 x * α) < 0 := mul_neg_of_pos_of_neg c8 h7'
@@ -578,7 +581,7 @@ theorem AD0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) (δ : �
           (-F.f 8 (x 1)) * (β + γ - omega3 x * α) := by
         linear_combination β * hQ + e8
       rw [this]; exact k1
-    by_contra hc; push Not at hc; nlinarith [mul_nonneg Qp.le (sub_nonneg.2 hc)]
+    exact sub_neg.1 (neg_of_mul_neg_right k2 Qp.le)
   -- the vector `D0 = alpha A + beta B + gamma C`
   have hv : (x 4 - x 6) + δ • (x 3 - x 4) =
       α • (x 0 - x 1) + β • (x 2 - x 1) + γ • (x 6 - x 1) := by
@@ -587,7 +590,7 @@ theorem AD0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) (δ : �
     module
   -- the crown `R.b' >= 0`
   have hcr := (A11.crown_data_of_rgt1 hCR hr).2.2.2.1.2.1
-  have hR : 0 ≤ ⟪x 3 - x 2, C2E9.bE9 x⟫ := by rw [inner_sub_left]; linarith
+  have hR : 0 ≤ ⟪x 3 - x 2, C2E9.bE9 x⟫ := by rw [inner_sub_left]; linarith only [hcr]
   have hR' : x 3 - x 2 = Yf x 3 0 • (x 0 - x 1) + Yf x 3 2 • (x 6 - x 1) := by
     rw [show x 3 - x 2 = (x 3 - x 1) - (x 2 - x 1) by abel, hxY F 3, hq1]; module
   have hb' : C2E9.bE9 x = (x 0 - x 1) + omega3 x • (x 2 - x 1) := by
@@ -605,13 +608,14 @@ theorem AD0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) (δ : �
   rw [cAB, cCA, cCB, cAA] at hR
   -- `p G >= r i`, then `r (p G - i) >= (r - 1) p G > 0`
   have hpG : Yf x 3 2 * gI x ≤ Yf x 3 0 * gG x := by
-    nlinarith [mul_nonneg r0.le hj, mul_nonneg (mul_nonneg r0.le hw.le) hk]
+    linarith only [hR, congrArg ((gI x) * ·) hwp, mul_nonneg r0.le hj, mul_nonneg (mul_nonneg r0.le hw.le) hk]
   have s1 : 0 < Yf x 3 0 * gG x - gI x := by
-    nlinarith [mul_pos (sub_pos.2 hr) (mul_pos p0 hG)]
+    apply pos_of_mul_pos_right (a := Yf x 3 2) _ r0.le
+    linarith only [hpG, mul_pos (sub_pos.2 hr) (mul_pos p0 hG)]
   have s2 : Yf x 3 0 * (α * gG x - β * gI x) > 0 := by
-    nlinarith [mul_pos αp s1, mul_nonneg hi (sub_nonneg.2 pβ.le)]
+    linarith only [mul_pos αp s1, mul_nonneg hi (sub_nonneg.2 pβ.le)]
   have s3 : 0 < α * gG x - β * gI x := pos_of_mul_pos_right s2 p0.le
-  nlinarith [mul_nonneg_of_nonpos_of_nonpos γn (neg_nonpos.2 hj)]
+  linarith only [s3, mul_nonneg_of_nonpos_of_nonpos γn (neg_nonpos.2 hj)]
 
 set_option maxHeartbeats 2000000 in
 /-- **sec. 2, the foot argument**: on the `n8(Z) = 0` endpoint, `D.T > 0`.  Proof: `Z` is a positive
@@ -630,7 +634,7 @@ theorem n8zero_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
   have ht1 := C.ht1
   have hx3 := h38_hx3 C.hF
   have huZ : 0 < ⟪x 3 - x 5, (x 3 - x 5) + h • (x 5 - x 0)⟫ := by
-    have := hS.2.1 h hh; rw [inner_sub_left]; linarith
+    have := hS.2.1 h hh; rw [inner_sub_left]; linarith only [this]
   have h8u : 0 < ⟪F.N 8, x 3 - x 5⟫ := A52.fp F 8 3 5 (by decide) (by decide)
   have h8M : 0 < ⟪F.N 8, x 4 - x 0⟫ := A52.fp F 8 4 0 (by decide) (by decide)
   have h8v : ⟪F.N 8, x 3 - x 4⟫ = 0 := A52.fz F 8 3 4 (by decide) (by decide)
@@ -638,7 +642,7 @@ theorem n8zero_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
     have e : ⟪F.N 8, (x 3 - x 5) + h • (x 5 - x 0)⟫ =
         ⟪F.N 8, x 3 - x 5⟫ + h * ⟪F.N 8, x 5 - x 0⟫ := by
       rw [inner_add_right, real_inner_smul_right]
-    have : h * ⟪F.N 8, x 5 - x 0⟫ < 0 := by linarith
+    have : h * ⟪F.N 8, x 5 - x 0⟫ < 0 := by linarith only [e, h8Z, h8u]
     exact neg_of_mul_neg_right this hh.le
   have ev : x 3 - x 4 = (s - 1) • (x 4 - x 0) + t • (x 5 - x 0) := by
     rw [show x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) by abel, hx3]; module
@@ -654,20 +658,20 @@ theorem n8zero_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
   have e2 := iZ (F.N 8); rw [h8Z] at e2
   have hs1 : 1 < s := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.2 hc) h8M.le, mul_pos (show (0:ℝ) < t by linarith) (neg_pos.2 h8N)]
+    linarith only [e1, mul_nonneg (sub_nonneg.2 hc) h8M.le, mul_pos (show (0:ℝ) < t by linarith) (neg_pos.2 h8N)]
   have key : ((t - 1 + h) * (s - 1) - s * t) * ⟪F.N 8, x 5 - x 0⟫ = 0 := by
     linear_combination s * e1 - (s - 1) * e2
   have key2 : (t - 1 + h) * (s - 1) = s * t := by
-    rcases mul_eq_zero.1 key with h0 | h0
-    · linarith
-    · linarith
+    exact sub_eq_zero.1 ((mul_eq_zero.1 key).resolve_right h8N.ne)
   have hZv : ∀ w : ℝ³, (s - 1) * ⟪w, (x 3 - x 5) + h • (x 5 - x 0)⟫ = s * ⟪w, x 3 - x 4⟫ := by
     intro w; rw [iZ, iv]; linear_combination ⟪w, x 5 - x 0⟫ * key2
   have hs10 : 0 < s - 1 := by linarith
   -- signs along `v`
   have Dv : ⟪x 4 - x 6, x 3 - x 4⟫ ≤ 0 := by
     have := hZv (x 4 - x 6)
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hs10.le hDZ]
+    apply nonpos_of_mul_nonpos_right _ hs
+    rw [← this]
+    exact mul_nonpos_of_nonneg_of_nonpos hs10.le hDZ
   have uv : 0 < ⟪x 3 - x 5, x 3 - x 4⟫ := by
     have := hZv (x 3 - x 5)
     have : 0 < s * ⟪x 3 - x 5, x 3 - x 4⟫ := by rw [← this]; exact mul_pos hs10 huZ
@@ -709,12 +713,12 @@ theorem n8zero_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
   have ND0 : 0 < ⟪x 5 - x 0, D0⟫ := by
     rw [hD0, inner_add_right, real_inner_smul_right]
     have c1 : ⟪x 5 - x 0, x 4 - x 6⟫ = ⟪x 4 - x 6, x 5 - x 0⟫ := real_inner_comm _ _
-    rw [c1]; nlinarith [mul_nonneg hδ0 Nv.le]
+    rw [c1]; exact add_pos_of_pos_of_nonneg hDN (mul_nonneg hδ0 Nv.le)
   have MD0 : ⟪x 4 - x 0, D0⟫ < 0 := by
     have e := iv D0
     rw [real_inner_comm (x 3 - x 4) D0, vD0, real_inner_comm (x 4 - x 0) D0,
       real_inner_comm (x 5 - x 0) D0] at e
-    have : (s - 1) * ⟪x 4 - x 0, D0⟫ < 0 := by nlinarith
+    have : (s - 1) * ⟪x 4 - x 0, D0⟫ < 0 := by linarith only [e, mul_pos (show 0 < t by linarith only [ht1]) ND0]
     exact neg_of_mul_neg_right this hs10.le
   have D0D0 : 0 < ⟪D0, D0⟫ := real_inner_self_pos.2 (by
     intro h0; rw [h0, inner_zero_right] at ND0; linarith)
@@ -724,27 +728,31 @@ theorem n8zero_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
     rw [← inner_sub_left, e, inner_add_left, real_inner_smul_left, vD0, hD0, inner_add_right,
       real_inner_smul_right, Tv, real_inner_comm]; ring
   by_contra hDT; push Not at hDT
-  have RD0 : 0 < ⟪x 3 - x 2, D0⟫ := by linarith
+  have RD0 : 0 < ⟪x 3 - x 2, D0⟫ := by linarith only [eDT, hDT, D0D0]
   -- the facet values at `D0`
   have g1 : ⟪F.N 1, D0⟫ < 0 := by
-    rw [fD0]; have := A52.fn F 1 4 6 (by decide) (by decide)
-    have := A52.fn F 1 3 6 (by decide) (by decide)
-    nlinarith [mul_pos (sub_pos.2 hδ1) (neg_pos.2 this)]
+    rw [fD0]
+    exact add_neg_of_neg_of_nonpos
+      (mul_neg_of_pos_of_neg (sub_pos.2 hδ1) (A52.fn F 1 4 6 (by decide) (by decide)))
+      (mul_nonpos_of_nonneg_of_nonpos hδ0 (A52.fn F 1 3 6 (by decide) (by decide)).le)
   have g5 : ⟪F.N 5, D0⟫ < 0 := by
-    rw [fD0]; have := A52.fn F 5 4 6 (by decide) (by decide)
-    have := A52.fn F 5 3 6 (by decide) (by decide)
-    nlinarith [mul_pos (sub_pos.2 hδ1) (neg_pos.2 this)]
+    rw [fD0]
+    exact add_neg_of_neg_of_nonpos
+      (mul_neg_of_pos_of_neg (sub_pos.2 hδ1) (A52.fn F 5 4 6 (by decide) (by decide)))
+      (mul_nonpos_of_nonneg_of_nonpos hδ0 (A52.fn F 5 3 6 (by decide) (by decide)).le)
   have g7 : ⟪F.N 7, D0⟫ < 0 := by
     rw [fD0, A52.fz F 7 3 6 (by decide) (by decide)]
-    have := A52.fn F 7 4 6 (by decide) (by decide)
-    nlinarith [mul_pos (sub_pos.2 hδ1) (neg_pos.2 this)]
+    simp only [mul_zero, add_zero]
+    exact mul_neg_of_pos_of_neg (sub_pos.2 hδ1) (A52.fn F 7 4 6 (by decide) (by decide))
   have g3 : 0 < ⟪F.N 3, D0⟫ := by
-    rw [fD0]; have := A52.fp F 3 4 6 (by decide) (by decide)
-    have := A52.fp F 3 3 6 (by decide) (by decide)
-    nlinarith [mul_pos (sub_pos.2 hδ1) this]
+    rw [fD0]
+    exact add_pos_of_pos_of_nonneg
+      (mul_pos (sub_pos.2 hδ1) (A52.fp F 3 4 6 (by decide) (by decide)))
+      (mul_nonneg hδ0 (A52.fp F 3 3 6 (by decide) (by decide)).le)
   have g6 : 0 < ⟪F.N 6, D0⟫ := by
-    rw [fD0]; have := A52.fp F 6 3 6 (by decide) (by decide)
-    nlinarith [mul_pos (sub_pos.2 hδ1) n6D]
+    rw [fD0]
+    exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.2 hδ1) n6D)
+      (mul_nonneg hδ0 (A52.fp F 6 3 6 (by decide) (by decide)).le)
   have g8 : ⟪F.N 8, D0⟫ = 0 := by
     rw [fD0, A52.fz F 8 4 6 (by decide) (by decide), A52.fz F 8 3 6 (by decide) (by decide)]; ring
   have g4 : ⟪F.N 4, D0⟫ = δ * ⟪F.N 4, x 3 - x 6⟫ := by
@@ -775,8 +783,8 @@ theorem n8zero_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
     have Q8ne : 0 < ⟪F.N 8, F.N 8⟫ := real_inner_self_pos.2 (by
       intro h0; rw [h0, inner_zero_left] at h8M; linarith)
     refine foot_close F hL (b := D0) (d1 := -(F.N 8 + (x 3 - x 4))) (d2 := -M')
-      (lp1 (by linarith)) (lp1 (by rw [g4]; nlinarith [mul_pos hδp (neg_pos.2 n4S)]))
-      (lp1 (by linarith)) (lp1 (by linarith)) (lp2 (by rw [g8, neg_zero]) ?_) (lp1 g3) (lp1 g6)
+      (lp1 (neg_pos.2 g1)) (lp1 (by rw [g4]; linarith only [mul_pos hδp (neg_pos.2 n4S)]))
+      (lp1 (neg_pos.2 g5)) (lp1 (neg_pos.2 g7)) (lp2 (by rw [g8, neg_zero]) ?_) (lp1 g3) (lp1 g6)
       ?_ ?_ h02' (l23 _ _) ?_ (l40 _ _) (l05 _ _) (fun h0 => A52.llG (Or.inl (hA' h0)))
     · rw [inner_neg_right, neg_neg, inner_add_right, h8v]; linarith
     · by_cases h0 : ⟪F.N 0, D0⟫ = 0
@@ -805,8 +813,8 @@ theorem n8zero_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
         real_inner_comm (x 2 - x 6), Tv, real_inner_comm (x 5 - x 0)]
       linarith
     refine foot_close F hL (b := D0) (d1 := -M') (d2 := -F.N 4)
-      (lp1 (by linarith)) (lp3 (by rw [g4', neg_zero]) ?_ ?_)
-      (lp1 (by linarith)) (lp1 (by linarith)) (lp2 (by rw [g8, neg_zero]) ?_) (lp1 g3) (lp1 g6)
+      (lp1 (neg_pos.2 g1)) (lp3 (by rw [g4', neg_zero]) ?_ ?_)
+      (lp1 (neg_pos.2 g5)) (lp1 (neg_pos.2 g7)) (lp2 (by rw [g8, neg_zero]) ?_) (lp1 g3) (lp1 g6)
       ?_ ?_ h02' (l23 _ _) ?_ (l40 _ _) (l05 _ _) (fun h0 => A52.llG (Or.inl (hA' h0)))
     · rw [inner_neg_right, neg_neg, fM, n4M, g4']; ring
     · rw [inner_neg_right, neg_neg]; exact Q4ne

@@ -160,17 +160,17 @@ theorem part11b_proof : Part11b_Walls := by
   have e0 : 0 < oblX2 x 5 := Tt.X2_pos (v := 5) (by decide)
   have hcf : oblX6 x 5 < oblX6 x 4 := by
     by_contra hle; push Not at hle
-    nlinarith [mul_pos (sub_pos.2 hst) f0, mul_nonneg (sub_nonneg.2 hs1.le) (sub_nonneg.2 hle)]
+    linarith only [hrc, hq3, mul_pos (sub_pos.2 hst) f0, mul_nonneg (sub_nonneg.2 hs1.le) (sub_nonneg.2 hle)]
   have hrf : oblX6 x 5 < oblX6 x 3 := by
-    nlinarith [mul_pos hs (sub_pos.2 hcf), mul_pos (sub_pos.2 hst) f0]
-  have hβ : 0 < 1 - oblX0 x 5 := by rw [hd]; nlinarith [mul_pos hV0 f0]
+    linarith only [hq3, mul_pos hs (sub_pos.2 hcf), mul_pos (sub_pos.2 hst) f0]
+  have hβ : 0 < 1 - oblX0 x 5 := by rw [hd]; linarith only [mul_pos hV0 f0]
   have hDD := wall_Dpos hCR hLH.q1 hLH.r1 hβ
   have hD1 : 0 < ⟪x 4 - x 1, x 5 - x 0⟫ := by
     have e : x 4 - x 1 = (x 4 - x 6) + (x 6 - x 1) := by abel
-    rw [e, inner_add_left]; unfold Dg4 at hD; linarith
+    rw [e, inner_add_left]; unfold Dg4 at hD; linarith only [hDD, hD]
   have hN' : 0 < ⟪x 5 - x 4, x 5 - x 0⟫ := by
     have e : x 5 - x 4 = (x 5 - x 0) - (x 4 - x 0) := by abel
-    rw [e, inner_sub_left]; unfold Ng2 Pg at hN; linarith
+    rw [e, inner_sub_left]; unfold Ng2 Pg at hN; linarith only [hN]
   have hD' : 0 < ⟪x 4 - x 6, x 5 - x 0⟫ := hD
   have n8N : 0 < ⟪F.N 8, x 5 - x 0⟫ := by
     have hq := hx3
@@ -180,7 +180,7 @@ theorem part11b_proof : Part11b_Walls := by
     have h80 := F.neg 8 0 (by decide)
     by_contra hle; push Not at hle
     rw [F.inner_sub] at hle
-    nlinarith [mul_nonneg ht.le (neg_nonneg.2 hle), mul_pos (sub_pos.2 hs1) (neg_pos.2 h80)]
+    linarith only [c, mul_nonneg ht.le (neg_nonneg.2 hle), mul_pos (sub_pos.2 hs1) (neg_pos.2 h80)]
   -- small eta
   have hS46 : 0 < oblX6 x 5 * (1 - V) := mul_pos f0 (sub_pos.2 hV1)
   obtain ⟨η, hη, e1, e2, e3, e4, e5⟩ : ∃ η : ℝ, 0 < η ∧
@@ -202,8 +202,8 @@ theorem part11b_proof : Part11b_Walls := by
     · exact min_le_right _ _
   obtain ⟨R, hRN⟩ : ∃ R : ℝ³, R = (x 5 - x 0) + η • (x 2 - x 0) := ⟨_, rfl⟩
   obtain ⟨xs, hxs⟩ : ∃ xs : ℝ, xs = (1 - oblX0 x 5) + η := ⟨_, rfl⟩
-  have xs0 : 0 < xs := by rw [hxs]; linarith
-  have hy : 0 < oblX2 x 5 + η := by linarith
+  have xs0 : 0 < xs := by rw [hxs]; exact add_pos hβ hη
+  have hy := add_pos e0 hη
   have hR : R = -xs • (x 0 - x 1) + (oblX2 x 5 + η) • (x 2 - x 1) + oblX6 x 5 • (x 6 - x 1) := by
     rw [hRN, hxs, show x 5 - x 0 = (x 5 - x 1) - (x 0 - x 1) by abel,
       show x 2 - x 0 = (x 2 - x 1) - (x 0 - x 1) by abel, coord_eq F 5]
@@ -213,20 +213,20 @@ theorem part11b_proof : Part11b_Walls := by
   obtain ⟨n0, n1, n5, n7⟩ := auto_facets F xs0 hy f0 (A581.n7_tilt F (B17Bridge.w_pos hCR)) hR
   have n3 : ⟪F.N 3, R⟫ < 0 := by
     rw [iR, F.inner_sub, F.inner_sub, F.zero 3 5 (by decide), F.zero 3 0 (by decide)]
-    linarith [mul_pos hη (neg_pos.2 (F.neg 3 2 (by decide)))]
+    linarith only [mul_pos hη (neg_pos.2 (F.neg 3 2 (by decide)))]
   have n4 : ⟪F.N 4, R⟫ < 0 := by
     rw [iR, F.inner_sub, F.inner_sub, F.zero 4 0 (by decide)]
-    linarith [mul_pos hη (neg_pos.2 (F.neg 4 2 (by decide))), F.neg 4 5 (by decide)]
+    linarith only [mul_pos hη (neg_pos.2 (F.neg 4 2 (by decide))), F.neg 4 5 (by decide)]
   have n6 : 0 < ⟪F.N 6, R⟫ := by
     rw [iR, F.inner_sub, F.inner_sub, F.zero 6 5 (by decide), F.zero 6 2 (by decide)]
-    linarith [F.neg 6 0 (by decide), mul_pos hη (neg_pos.2 (F.neg 6 0 (by decide)))]
+    linarith only [F.neg 6 0 (by decide), mul_pos hη (neg_pos.2 (F.neg 6 0 (by decide)))]
   have n8 : 0 < ⟪F.N 8, R⟫ := by rw [iR]; exact wall_small1 _ hη e1
   have n2 : LexPos3 (-⟪F.N 2, R⟫) (-⟪F.N 2, -(x 0 - x 1)⟫) 0 := by
     refine Or.inr ⟨?_, Or.inl ?_⟩
     · rw [iR, F.inner_sub, F.inner_sub, F.zero 2 5 (by decide), F.zero 2 2 (by decide),
         F.zero 2 0 (by decide)]; ring
     · rw [inner_neg_right, F.inner_sub, F.zero 2 0 (by decide)]
-      linarith [F.neg 2 1 (by decide)]
+      linarith only [F.neg 2 1 (by decide)]
   have z6 : 0 < ⟪x 4 - x 6, R⟫ := by rw [iR]; exact wall_small1 _ hη e2
   have z1 : 0 < ⟪x 4 - x 1, R⟫ := by rw [iR]; exact wall_small1 _ hη e3
   have z5 : 0 < ⟪x 5 - x 4, R⟫ := by rw [iR]; exact wall_small1 _ hη e4
@@ -239,10 +239,10 @@ theorem part11b_proof : Part11b_Walls := by
       have := hLH.p5
       unfold Res236K.P5 at this
       rwa [real_inner_comm] at this
-    nlinarith [mul_pos hη (neg_pos.2 key)]
+    linarith only [hP5, mul_pos hη (neg_pos.2 key)]
   have z2 : 0 < ⟪x 2 - x 4, R⟫ := by
     have : x 2 - x 4 = -(x 3 - x 2) + (x 3 - x 4) := by abel
-    rw [this, inner_add_left, inner_neg_left]; linarith
+    rw [this, inner_add_left, inner_neg_left]; exact add_pos (neg_pos.2 z32) z3
   -- determinant data
   have hB : x 2 - x 1 = (0 : ℝ) • (x 0 - x 1) + (1 : ℝ) • (x 2 - x 1) + (0 : ℝ) • (x 6 - x 1) := by module
   have hdd := det3_e026_ne F
@@ -270,17 +270,17 @@ theorem part11b_proof : Part11b_Walls := by
     exact this
   have g53 : 0 < dd * det3 (x 3 - x 5) (x 2 - x 1) R := by
     rw [det3_cc E53 hB hR, ee]
-    exact mul_pos (by nlinarith [S53, mul_pos (sub_pos.2 hrf) hη]) hdd2
+    exact mul_pos (by linarith only [S53, mul_pos (sub_pos.2 hrf) hη]) hdd2
   have g46 : dd * det3 (x 6 - x 4) (x 2 - x 1) R < 0 := by
     rw [det3_cc E46 hB hR, ee]
-    exact mul_neg_of_neg_of_pos (by nlinarith [S46, S46n]) hdd2
+    exact mul_neg_of_neg_of_pos (by linarith only [S46, S46n]) hdd2
   rcases hrc.lt_or_eq with hlt | heq
   · -- strict: the shifted split
     have g34 : LexPos3 (dd * det3 (x 4 - x 3) (x 2 - x 1) R)
         (dd * det3 (x 4 - x 3) (x 2 - x 1) (-(x 0 - x 1))) 0 := by
       refine Or.inl ?_
       rw [det3_cc E34 hB hR, ee]
-      exact mul_pos (by nlinarith [S34, mul_pos (sub_pos.2 hlt) hη]) hdd2
+      exact mul_pos (by linarith only [S34, mul_pos (sub_pos.2 hlt) hη]) hdd2
     have hsp := A81.shiftSplitLex F hCR xs0 hy f0 hR n2 n3 n4 n6 n8 g53 g34 g46 z6 z1 z2 z5
     exact A48b.noSplit_of_dom F hCR hsp
   · -- c = r: parallel edge `34`, edge-plane view
@@ -290,15 +290,15 @@ theorem part11b_proof : Part11b_Walls := by
           (if patU t then ⟪F.N t, (0 : ℝ³)⟫ else -⟪F.N t, (0 : ℝ³)⟫) := by
       intro t
       fin_cases t
-      · exact Or.inl (by simp [patU]; linarith)
-      · exact Or.inl (by simp [patU]; linarith)
+      · exact Or.inl (by simp [patU]; linarith only [n0])
+      · exact Or.inl (by simp [patU]; linarith only [n1])
       · simpa [patU] using n2
-      · exact Or.inl (by simp [patU]; linarith)
-      · exact Or.inl (by simp [patU]; linarith)
-      · exact Or.inl (by simp [patU]; linarith)
-      · exact Or.inl (by simp [patU]; linarith)
-      · exact Or.inl (by simp [patU]; linarith)
-      · exact Or.inl (by simp [patU]; linarith)
+      · exact Or.inl (by simp [patU]; linarith only [n3])
+      · exact Or.inl (by simp [patU]; linarith only [n4])
+      · exact Or.inl (by simp [patU]; linarith only [n5])
+      · exact Or.inl (by simp [patU]; linarith only [n6])
+      · exact Or.inl (by simp [patU]; linarith only [n7])
+      · exact Or.inl (by simp [patU]; linarith only [n8])
     obtain ⟨d25, d61⟩ := auto_dets F xs0 f0 hR
     have dep2 : LexPos3 (1 * ⟪x 2 - x 4, R⟫) (1 * ⟪x 2 - x 4, -(x 0 - x 1)⟫) (1 * ⟪x 2 - x 4, (0 : ℝ³)⟫) :=
       Or.inl (by rw [one_mul]; exact z2)
@@ -309,11 +309,11 @@ theorem part11b_proof : Part11b_Walls := by
     have dep6 : LexPos3 (-1 * ⟪x 6 - x 4, R⟫) (-1 * ⟪x 6 - x 4, -(x 0 - x 1)⟫) (-1 * ⟪x 6 - x 4, (0 : ℝ³)⟫) :=
       Or.inl (by
         have : ⟪x 6 - x 4, R⟫ = -⟪x 4 - x 6, R⟫ := by rw [← inner_neg_left, neg_sub]
-        rw [this]; linarith)
+        rw [this]; linarith only [z6])
     have dep1 : LexPos3 (-1 * ⟪x 1 - x 4, R⟫) (-1 * ⟪x 1 - x 4, -(x 0 - x 1)⟫) (-1 * ⟪x 1 - x 4, (0 : ℝ³)⟫) :=
       Or.inl (by
         have : ⟪x 1 - x 4, R⟫ = -⟪x 4 - x 1, R⟫ := by rw [← inner_neg_left, neg_sub]
-        rw [this]; linarith)
+        rw [this]; linarith only [z1])
     have det25 : LexPos3 (dd * 1 * det3 (x 5 - x 2) (x 2 - x 1) R)
         (dd * 1 * det3 (x 5 - x 2) (x 2 - x 1) (-(x 0 - x 1))) (dd * 1 * det3 (x 5 - x 2) (x 2 - x 1) (0 : ℝ³)) :=
       Or.inl (by rw [mul_one]; exact d25)
@@ -322,7 +322,7 @@ theorem part11b_proof : Part11b_Walls := by
       Or.inl (by rw [mul_one]; exact g53)
     have det46 : LexPos3 (dd * -1 * det3 (x 6 - x 4) (x 2 - x 1) R)
         (dd * -1 * det3 (x 6 - x 4) (x 2 - x 1) (-(x 0 - x 1))) (dd * -1 * det3 (x 6 - x 4) (x 2 - x 1) (0 : ℝ³)) :=
-      Or.inl (by linarith [g46])
+      Or.inl (by linarith only [g46])
     have det61 : LexPos3 (dd * -1 * det3 (x 1 - x 6) (x 2 - x 1) R)
         (dd * -1 * det3 (x 1 - x 6) (x 2 - x 1) (-(x 0 - x 1))) (dd * -1 * det3 (x 1 - x 6) (x 2 - x 1) (0 : ℝ³)) :=
       Or.inl d61

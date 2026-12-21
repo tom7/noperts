@@ -260,36 +260,35 @@ theorem eq5_scalar (w p e f g i j k X Y H L K : ℝ) (hw : 0 < w) (hp : 1 ≤ p)
   have hL0 : 0 ≤ L := by rw [hL]; positivity
   have hH0 : 0 ≤ H := le_trans (mul_nonneg hw.le hL0) hHL
   have hLpos : 0 < L := by
-    have : 0 < e * L := by nlinarith [mul_nonneg (sub_nonneg.2 hp) hH0, mul_pos hf hK0]
+    have : 0 < e * L := by linarith only [h3, mul_nonneg (sub_nonneg.2 hp) hH0, mul_pos hf hK0]
     exact pos_of_mul_pos_right this he.le
   have hYk : 0 < Y + k := by linarith
   have hXk : 0 < X + k := by linarith
-  have hm : w * (X - Y) ≤ (1 - w) * (i - j) := by nlinarith
+  have hm : w * (X - Y) ≤ (1 - w) * (i - j) := by linarith only [m1, m2]
   rcases le_or_gt 1 w with hw1 | hw1
   · -- w >= 1
     have hfe : f ≤ e := by
-      have a1 : f * K ≤ e * L := by nlinarith [mul_nonneg (sub_nonneg.2 hp) hH0]
+      have a1 : f * K ≤ e * L := by linarith only [h3, mul_nonneg (sub_nonneg.2 hp) hH0]
       have a2 : f * (w * L) ≤ f * K := mul_le_mul_of_nonneg_left (le_trans hHL hKH) hf.le
-      have a3 : f * L ≤ f * (w * L) := by nlinarith [mul_nonneg (mul_nonneg hf.le hL0) (sub_nonneg.2 hw1)]
-      by_contra hc; push Not at hc
-      nlinarith [mul_pos (sub_pos.2 hc) hLpos]
+      have a3 : f * L ≤ f * (w * L) := by linarith only [mul_nonneg (mul_nonneg hf.le hL0) (sub_nonneg.2 hw1)]
+      exact le_of_mul_le_mul_right (a3.trans (a2.trans a1)) hLpos
     have hrf : w * (1 - e) < w * p - f := by
       rcases hw1.lt_or_eq with h | h
-      · nlinarith [mul_nonneg hw.le (sub_nonneg.2 hp), mul_pos he (sub_pos.2 h)]
-      · subst h; nlinarith
+      · linarith only [hfe, mul_nonneg hw.le (sub_nonneg.2 hp), mul_pos he (sub_pos.2 h)]
+      · subst h; linarith only [hr, hfe]
     have hXY : X ≤ w * Y := by
       have b1 : j < w * Y := by rw [hK] at hK0; linarith
-      have : w * (X - w * Y) ≤ 0 := by nlinarith [mul_nonneg (sub_nonneg.2 hw1) hi, mul_nonneg (sub_nonneg.2 hw1) (sub_nonneg.2 b1.le)]
-      by_contra hc; push Not at hc
-      nlinarith [mul_pos hw (sub_pos.2 hc)]
-    have hXk' : X + k ≤ w * (Y + k) := by nlinarith
-    nlinarith [mul_le_mul_of_nonneg_left hXk' (sub_nonneg.2 he1.le), mul_lt_mul_of_pos_right hrf hYk]
+      have : w * (X - w * Y) ≤ 0 := by linarith only [hm, mul_nonneg (sub_nonneg.2 hw1) hi, mul_nonneg (sub_nonneg.2 hw1) (sub_nonneg.2 b1.le)]
+      exact sub_nonpos.1 (nonpos_of_mul_nonpos_right this hw)
+    have hXk' : X + k ≤ w * (Y + k) := by
+      linarith only [hXY, mul_nonneg hk (sub_nonneg.2 hw1)]
+    linarith only [mul_le_mul_of_nonneg_left hXk' (sub_nonneg.2 he1.le), mul_lt_mul_of_pos_right hrf hYk]
   · -- 0 < w < 1
     have hHpos : 0 < H := lt_of_lt_of_le (mul_pos hw hLpos) hHL
     have s1 : w * (e * L) = w * (p - 1) * H + w * f * K := by rw [h3]; ring
     have s2 : w * f * H ≤ w * f * K := mul_le_mul_of_nonneg_left hKH (mul_nonneg hw.le hf.le)
     have s3 : (1 - w + w * f) * H < w * (e * L) := by
-      nlinarith [mul_pos (sub_pos.2 hr) hHpos]
+      linarith only [s1, s2, mul_pos (sub_pos.2 hr) hHpos]
     have s4 : (1 - w + w * f) * (w * L) ≤ (1 - w + w * f) * H :=
       mul_le_mul_of_nonneg_left hHL (by have := mul_pos hw hf; linarith)
     have hlt : 1 - w + w * f < e := by
@@ -305,20 +304,20 @@ theorem eq5_scalar (w p e f g i j k X Y H L K : ℝ) (hw : 0 < w) (hp : 1 ≤ p)
       linarith
     have h5 : (i - j) * L ≤ H * (X + k) := by
       rcases le_or_gt i (w * X) with hc | hc
-      · nlinarith [mul_nonneg hj hL0, mul_nonneg (sub_nonneg.2 hc) hL0, mul_nonneg hX.le (sub_nonneg.2 hHL),
+      · linarith only [mul_nonneg hj hL0, mul_nonneg (sub_nonneg.2 hc) hL0, mul_nonneg hX.le (sub_nonneg.2 hHL),
           mul_nonneg hH0 hk]
       · have hg' : 0 ≤ g - w * i := by
           rw [hH, hL] at hHL
-          nlinarith [mul_nonneg hw.le hj, mul_nonneg (mul_nonneg hw.le hw.le) hk]
+          linarith only [hHL, mul_nonneg hw.le hj, mul_nonneg (mul_nonneg hw.le hw.le) hk]
         have idn : H * (X + k) - (i - j) * L = (g * X - i ^ 2) + k * (g - w * i) + j * (i - w * X) := by
           rw [hH, hL]; ring
-        nlinarith [mul_nonneg hk hg', mul_nonneg hj (sub_nonneg.2 hc.le)]
+        linarith only [idn, hgi, mul_nonneg hk hg', mul_nonneg hj (sub_nonneg.2 hc.le)]
     have c1 := mul_lt_mul_of_pos_right h6 hXk
     have c2 := mul_le_mul_of_nonneg_left h5 (mul_nonneg (sub_nonneg.2 hw1.le) (sub_nonneg.2 hf1.le))
     have c3 := mul_le_mul_of_nonneg_left hm (mul_nonneg (sub_nonneg.2 hf1.le) hL0)
-    have key : (w * L) * ((1 - f) * (X - Y)) < (w * L) * ((e - f) * (X + k)) := by nlinarith
+    have key : (w * L) * ((1 - f) * (X - Y)) < (w * L) * ((e - f) * (X + k)) := by linarith only [c1, c2, c3]
     have key2 := lt_of_mul_lt_mul_left key (mul_nonneg hw.le hL0)
-    nlinarith [mul_lt_mul_of_pos_right (show 1 < w * p - f + f by linarith) hYk]
+    linarith only [key2, mul_lt_mul_of_pos_right hr hYk]
 
 set_option maxHeartbeats 800000 in
 theorem Tneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
@@ -386,7 +385,7 @@ theorem Tneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
     rw [A42ge.n5_N F] at h
     have hf5 := F.neg 5 0 (by decide)
     by_contra hc; push Not at hc
-    nlinarith [mul_pos (sub_pos.2 hc) (neg_pos.2 hf5)]
+    linarith only [h, mul_pos (sub_pos.2 hc) (neg_pos.2 hf5)]
   have hu2 : x 3 - x 5 = (1 - Yf x 5 1) • (x 2 - x 1) + (omega3 x * Yf x 3 0 - Yf x 5 2) • (x 6 - x 1) := by
     rw [hu, cA, hq1, hr2]; module
   have hp1 : 1 ≤ Yf x 3 0 := by linarith
@@ -395,7 +394,7 @@ theorem Tneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
   have he1 : Yf x 5 1 < 1 := by
     have e1 : t * Yf x 5 1 = Yf x 3 1 - s * Yf x 4 1 := (TailTauPos.frame_eqs F hs ht0 hx3).2.1
     rw [hq1] at e1
-    nlinarith [mul_pos hs hb4, mul_le_mul_of_nonneg_right C.ht1 he.le]
+    linarith only [e1, mul_pos hs hb4, mul_le_mul_of_nonneg_right C.ht1 he.le]
   have hNN : x 5 - x 0 = (Yf x 5 0 - 1) • (x 0 - x 1) + Yf x 5 1 • (x 2 - x 1) + Yf x 5 2 • (x 6 - x 1) := by
     rw [show x 5 - x 0 = (x 5 - x 1) - (x 0 - x 1) by abel, hxY F 5]; module
   set w := omega3 x with hwdef
@@ -425,13 +424,13 @@ theorem Tneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
   simp only [inner_add_right, real_inner_smul_right, eCA, eCC] at hz3
   have hsc := eq5_scalar w p (Yf x 5 1) (Yf x 5 2) (gG x) (gI x) (gJ x) (gK x) (gX x) (gY x)
     (gG x - w * gJ x) (gI x + w * gK x) (w * gY x - gJ x) hw hp1 he he1 hf (by rw [← hr2]; exact hr) hI hJ hK hX hY hgi
-    m1 m2 rfl rfl rfl (by nlinarith) (by nlinarith) hNR'
+    m1 m2 rfl rfl rfl (by linarith only [hRH2]) (by linarith only [hz3]) hNR'
   have hd : Yf x 5 0 = p := by linarith
   have hT : x 2 - x 6 = (x 2 - x 1) - (x 6 - x 1) := by abel
   rw [hT, hu2]
   rw [inner_sub_left]
   simp only [inner_add_right, real_inner_smul_right, eBB, eCC, eBC, eCB]
-  nlinarith [hsc]
+  linarith only [hsc]
 
 /-- (2) `PgEq5` (Astra A45 sec. 2): at `p = d` the supplied `T.u >= 0` is contradictory.  The hypotheses
 `1 < t`, `0 < y.N`, `0 <= y.u`, `D.u >= 0` are not used. -/

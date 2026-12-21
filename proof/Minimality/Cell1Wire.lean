@@ -7,7 +7,6 @@ import Minimality.Type24WallFoot126
 import Minimality.Type24WallFoot
 import Minimality.Type24CornerOpen
 
-
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace

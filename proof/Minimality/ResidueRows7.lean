@@ -229,7 +229,7 @@ private lemma pivValid_cB1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts 
   have hAB : ∀ k : Fin 28, 0 < A k ∨ 0 < B k := by
     intro k; dsimp only [A, B]
     by_cases hne : wOf k ≠ cB1 (iOf k) ∧ wOf k ≠ cB1 (iOf k + 1)
-    · rw [if_pos hne, if_pos hne]
+    · rw [ite_eq_left hne, ite_eq_left hne]
       rcases zmod4_cases (iOf k) with hi | hi | hi | hi <;>
         simp only [hi, show cB1 (0 + 1) = 4 by decide, show cB1 0 = 0 by decide,
           show cB1 (1 + 1) = 3 by decide, show cB1 1 = 4 by decide,
@@ -303,7 +303,7 @@ private lemma pivValid_cB1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts 
       · left; have hdet : (Matrix.of ![Y 0 - Y 2, Y 6 - Y 2, Y 2 - Y 5]).det =
             -(Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by simp [Matrix.det_fin_three]; ring
         rw [hdet]; exact neg_pos.mpr H.c6
-    · rw [if_neg hne]; left; exact one_pos
+    · rw [ite_eq_right hne]; left; exact one_pos
   obtain ⟨ε, hε, hstep⟩ := exists_pos_pert7 A B hA_nonneg hAB
   refine ⟨(Y 2 - Y 5) + ε • q1, Y 6 - Y 3, hρ_nonneg, ?_, fun i => (b1_sigma_pos H i).le,
     b1_sigma_pos H⟩
@@ -317,7 +317,7 @@ private lemma pivValid_cB1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts 
   have hne : wOf k ≠ cB1 (iOf k) ∧ wOf k ≠ cB1 (iOf k + 1) := by rw [hik, hwk]; exact ⟨h1, h2⟩
   have hpos := hstep k
   dsimp only [A, B] at hpos
-  rw [if_pos hne, if_pos hne, hik, hwk] at hpos
+  rw [ite_eq_left hne, ite_eq_left hne, hik, hwk] at hpos
   rw [det_add_right7, det_smul37]
   exact hpos
 
@@ -493,7 +493,7 @@ private lemma pivValid_cB2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts 
   have hAB : ∀ k : Fin 28, 0 < A k ∨ 0 < B k := by
     intro k; dsimp only [A, B]
     by_cases hne : wOf k ≠ cB2 (iOf k) ∧ wOf k ≠ cB2 (iOf k + 1)
-    · rw [if_pos hne, if_pos hne]
+    · rw [ite_eq_left hne, ite_eq_left hne]
       rcases zmod4_cases (iOf k) with hi | hi | hi | hi <;>
         simp only [hi, show cB2 (0 + 1) = 6 by decide, show cB2 0 = 0 by decide,
           show cB2 (1 + 1) = 3 by decide, show cB2 1 = 6 by decide,
@@ -565,7 +565,7 @@ private lemma pivValid_cB2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts 
       · left; have hdet : (Matrix.of ![Y 0 - Y 5, Y 6 - Y 5, Y 6 - Y 4]).det =
             -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 5 - Y 0]).det := by simp [Matrix.det_fin_three]; ring
         rw [hdet]; exact neg_pos.mpr H.b5
-    · rw [if_neg hne]; left; exact one_pos
+    · rw [ite_eq_right hne]; left; exact one_pos
   obtain ⟨ε, hε, hstep⟩ := exists_pos_pert7 A B hA_nonneg hAB
   refine ⟨(Y 6 - Y 4) + ε • q1, Y 2 - Y 3, hρ_nonneg, ?_, fun i => (b2_sigma_pos H i).le,
     b2_sigma_pos H⟩
@@ -579,7 +579,7 @@ private lemma pivValid_cB2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts 
   have hne : wOf k ≠ cB2 (iOf k) ∧ wOf k ≠ cB2 (iOf k + 1) := by rw [hik, hwk]; exact ⟨h1, h2⟩
   have hpos := hstep k
   dsimp only [A, B] at hpos
-  rw [if_pos hne, if_pos hne, hik, hwk] at hpos
+  rw [ite_eq_left hne, ite_eq_left hne, hik, hwk] at hpos
   rw [det_add_right7, det_smul37]
   exact hpos
 

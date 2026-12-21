@@ -317,7 +317,7 @@ theorem strictQ_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     have hne : wOf k ≠ c6 (iOf k) ∧ wOf k ≠ c6 (iOf k + 1) := by
       rcases hk with ⟨hi, hw⟩ | ⟨hi, hw⟩ <;> rw [hi, hw] <;> decide
     dsimp only [A1, B1]
-    rw [if_pos hne, if_pos hne]
+    rw [ite_eq_left hne, ite_eq_left hne]
     rcases hk with ⟨hi, hw⟩ | ⟨hi, hw⟩
     · rw [hi, hw]
       simp only [z6a1, c6_eval, qBase, q1, Matrix.det_fin_three, Matrix.of_apply,
@@ -331,7 +331,7 @@ theorem strictQ_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     intro k
     dsimp only [A1, B1', B1]
     by_cases hne : wOf k ≠ c6 (iOf k) ∧ wOf k ≠ c6 (iOf k + 1)
-    · rw [if_pos hne, if_pos hne]
+    · rw [ite_eq_left hne, ite_eq_left hne]
       rcases zmod6_cases (iOf k) with hi | hi | hi | hi | hi | hi <;>
         simp only [hi, z6a1, c6_eval] at hne ⊢ <;>
         revert hne <;> generalize wOf k = w <;> intro hne <;> fin_cases w
@@ -387,7 +387,7 @@ theorem strictQ_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
       · left; rw [show qBase = -(Y 3 - Y 2) from rfl, det_neg_right, neg_pos]; exact rho_5_0_4_lt H
       · exact absurd rfl hne.1
       · left; rw [show qBase = -(Y 3 - Y 2) from rfl, det_neg_right, neg_pos]; exact rho_5_0_6_lt H
-    · rw [if_neg hne]; left; exact one_pos
+    · rw [ite_eq_right hne]; left; exact one_pos
   obtain ⟨ε₁, hε₁, hstep1⟩ := exists_pos_pert A1 B1' hA1_nonneg h1_or
   let A2 (k : Fin 42) : ℝ := A1 k + ε₁ * B1 k
   let B2 (k : Fin 42) : ℝ :=
@@ -410,7 +410,7 @@ theorem strictQ_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
       have hne : wOf k ≠ c6 (iOf k) ∧ wOf k ≠ c6 (iOf k + 1) := by
         rcases hk with ⟨hi, hw⟩ | ⟨hi, hw⟩ <;> rw [hi, hw] <;> decide
       dsimp only [B2]
-      rw [if_pos hne]
+      rw [ite_eq_left hne]
       rcases hk with ⟨hi, hw⟩ | ⟨hi, hw⟩
       · rw [hi, hw]
         simp only [z6a1, c6_eval]
@@ -446,7 +446,7 @@ theorem strictQ_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     rw [hik, hwk]; exact ⟨h1, h2⟩
   have hpos := hstep2 k
   dsimp only [A2, A1, B1, B2] at hpos
-  rw [if_pos hne, if_pos hne, if_pos hne, hik, hwk] at hpos
+  rw [ite_eq_left hne, ite_eq_left hne, ite_eq_left hne, hik, hwk] at hpos
   rw [det_add_right, det_add_right, det_smul_right, det_smul_right]
   exact hpos
 
@@ -493,7 +493,7 @@ theorem strictS_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
       simp only [Fin.isValue, Nat.cast_ofNat, z6a1, z6a2, c6_eval]
       rw [show sBase = -(Y 4 - Y 0) from rfl, det_neg_right, neg_pos]
       exact hc3
-    · right; dsimp only [B1', B1]; rw [if_neg (by decide)]
+    · right; dsimp only [B1', B1]; rw [ite_eq_right (by decide)]
       simp only [Fin.isValue, Nat.cast_ofNat, z6a1, z6a2, c6_eval]
       have hdet : (Matrix.of ![Y 5 - Y 3, Y 0 - Y 3, Y 6 - Y 0]).det =
           s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
@@ -502,7 +502,7 @@ theorem strictS_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
         simp [Matrix.det_fin_three]; ring
       rw [show s1 = Y 6 - Y 0 from rfl, hdet]
       exact mul_pos H.hs H.a6
-    · right; dsimp only [B1', B1]; rw [if_neg (by decide)]
+    · right; dsimp only [B1', B1]; rw [ite_eq_right (by decide)]
       simp only [Fin.isValue, Nat.cast_ofNat, z6a1, z6a2, c6_eval]
       have hdet : (Matrix.of ![Y 0 - Y 5, Y 4 - Y 5, Y 6 - Y 0]).det =
           (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := by
@@ -518,7 +518,7 @@ theorem strictS_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     intro i
     by_cases hi : i = 0
     · subst hi; simp [A2, hB1_0.1, hB1_0.2]
-    · have hb : B1' i = B1 i := if_neg hi
+    · have hb : B1' i = B1 i := ite_eq_right hi
       have hpos := hstep1 i
       rw [hb] at hpos
       exact hpos.le
@@ -530,7 +530,7 @@ theorem strictS_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
       rw [show s2 = -(Y 2 - Y 0) from rfl, det_neg_right, neg_pos]
       exact H.b2
     · left
-      have hb : B1' i = B1 i := if_neg hi
+      have hb : B1' i = B1 i := ite_eq_right hi
       have hpos := hstep1 i
       rw [hb] at hpos
       exact hpos

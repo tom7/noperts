@@ -44,7 +44,7 @@ theorem sc_Vpos (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : 
     (hu1 : 1 ≤ u) (hv0 : 0 < v0) (hv01 : v0 ≤ 1) (hv : 0 < v) (hvv0 : v ≤ v0)
     (e1 : (1 - lam) / u + lam / v0 = 1) (e2 : R = v0 * (1 + κ / u))
     (eP : P = R0 + θ * (1 - θ)) (eQ : Q = p * d0 * P) (eB0 : B0 = v * (1 - θ) + κ) (eR : R = v + κ)
-    (k1 : R ≤ p + m) (k2 : u ≤ p + h) (k3 : m * u ≤ p * d0 * (R0 + (1 - θ)))
+    (k2 : u ≤ p + h) (k3 : m * u ≤ p * d0 * (R0 + (1 - θ)))
     (k4 : h * R ≤ p * d0 * (R0 + θ))
     (c1 : (1 - θ) * d0 ≤ m) (q1 : Q ≤ u * lam * θ) (q2 : Q ≤ (1 - lam) * B0)
     (hpη : p < (1 - lam) * v)
@@ -56,12 +56,12 @@ theorem sc_Vpos (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : 
   have e1' : (1 - lam) * v0 + lam * u = u * v0 := by field_simp at e1; linarith
   have hul : u * lam = v0 * (u - (1 - lam)) := by linarith
   have hκu : 0 ≤ κ / u := div_nonneg hκ0 hu.le
-  have hRv0 : v0 ≤ R := by rw [e2]; nlinarith
+  have hRv0 : v0 ≤ R := by rw [e2]; exact le_mul_of_one_le_right hv0.le (by linarith only [hκu])
   have hR : 0 ≤ R := by linarith
-  have hpv : p < v := by nlinarith
+  have hpv : p < v := by linarith only [hpη, mul_pos hl0 hv]
   have hH0 : 0 < u - p := by linarith
   have hQpos : 0 < Q := by
-    rw [eQ, eP]; have : 0 < R0 + θ * (1 - θ) := by nlinarith [mul_pos hθ0 hσ]
+    rw [eQ, eP]; have : 0 < R0 + θ * (1 - θ) := by exact add_pos_of_nonneg_of_pos hR0 (mul_pos hθ0 hσ)
     positivity
   have key := sc9 hp hm hh hθ0 hθ1 hd0 hR0 hκ hl1 hhη hR hH0 eP eQ eB0 eR k2 k3 k4 c1 q2
   have hn : 0 < m - κ := by linarith
@@ -78,23 +78,18 @@ theorem sc_Vpos (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : 
       linarith
     exact le_of_mul_le_mul_left this hθ0
   by_contra hV; push Not at hV
-  have hUu : U * u ≤ u - v0 := by nlinarith
+  have hUu : U * u ≤ u - v0 := by linarith only [hU, mul_nonpos_of_nonpos_of_nonneg hV hv0.le]
   have hδu : (v - p) * u ≤ (m - κ) * (u - v0) := by
     have : (v - p) * u ≤ U * u * (m - κ) := by
-      rw [hδ]; nlinarith [mul_nonpos_of_nonpos_of_nonneg hV (mul_nonneg (by linarith) hu.le : (0:ℝ) ≤ (h + R) * u)]
-    nlinarith [mul_le_mul_of_nonneg_right hUu hn.le]
-  have hδl : lam * v ≤ v - p := by nlinarith
-  have h2 : lam * v * u ≤ (m - κ) * (u - v0) := by nlinarith [mul_le_mul_of_nonneg_right hδl hu.le]
-  have huv0 : 0 < u - v0 := by
-    have : v0 < u ∨ v0 = u := lt_or_eq_of_le (by linarith)
-    rcases this with h | h
-    · linarith
-    · exfalso
-      have : u * lam = u * (u - (1 - lam)) := by rw [hul, h]
-      nlinarith
+      rw [hδ]; linarith only [mul_nonpos_of_nonpos_of_nonneg hV (mul_nonneg (by linarith) hu.le : (0:ℝ) ≤ (h + R) * u)]
+    linarith only [this, mul_le_mul_of_nonneg_right hUu hn.le]
+  have hδl : lam * v ≤ v - p := by linarith only [hpη]
+  have h2 : lam * v * u ≤ (m - κ) * (u - v0) := by linarith only [hδu, mul_le_mul_of_nonneg_right hδl hu.le]
+  have huv0 : 0 < u - v0 :=
+    pos_of_mul_pos_right ((mul_pos (sub_pos.2 hpv) hu).trans_le hδu) hn.le
   have h3 : (1 - lam) * (u - p) * lam * v * u ≤ ((1 - lam) - (u - p)) * (u * lam) * (u - v0) := by
     have := mul_le_mul_of_nonneg_left h2 (mul_pos hη hH0).le
-    nlinarith [mul_le_mul_of_nonneg_right k9 huv0.le]
+    linarith only [this, mul_le_mul_of_nonneg_right k9 huv0.le]
   have h4 : (1 - lam) * (u - p) * v ≤ ((1 - lam) - (u - p)) * (u - v0) := by
     have hul0 : 0 < u * lam := by positivity
     have : (u * lam) * ((1 - lam) * (u - p) * v) ≤ (u * lam) * (((1 - lam) - (u - p)) * (u - v0)) := by
@@ -104,7 +99,7 @@ theorem sc_Vpos (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : 
     have := mul_le_mul_of_nonneg_left (sub_le_sub_left hvv0 u) hηH.le
     linarith only [h4, this]
   have h6 : (u - (1 - lam) * v) * (u - lam * v) ≤ (1 - lam) * (u - v) := by
-    have : 0 < u - lam * v := by nlinarith
+    have : 0 < u - lam * v := by linarith only [mul_pos hη hv, hvv0, hv01, hu1]
     have := mul_le_mul_of_nonneg_right (by linarith : u - (1 - lam) * v ≤ u - p) this.le
     linarith only [this, h5]
   have h7 : 0 < (u - (1 - lam)) * (u - v) + (1 - lam) * lam * v ^ 2 := by
@@ -139,7 +134,7 @@ set_option maxHeartbeats 1600000 in
 theorem sc_dK (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : m ≤ lam)
     (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0)
     (hR0 : 0 ≤ R0) (hκ : κ < m) (hl1 : lam < 1) (hhη : h ≤ 1 - lam)
-    (hu1 : 1 ≤ u) (hv0 : 0 < v0) (hv01 : v0 ≤ 1) (hv : 0 < v) (hvv0 : v ≤ v0)
+    (hu1 : 1 ≤ u) (hv0 : 0 < v0) (hv01 : v0 ≤ 1) (hv : 0 < v)
     (e1 : (1 - lam) / u + lam / v0 = 1) (e2 : R = v0 * (1 + κ / u))
     (eP : P = R0 + θ * (1 - θ)) (eQ : Q = p * d0 * P) (eB0 : B0 = v * (1 - θ) + κ) (eR : R = v + κ)
     (k1 : R ≤ p + m) (k3 : m * u ≤ p * d0 * (R0 + (1 - θ)))
@@ -154,21 +149,21 @@ theorem sc_dK (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : m 
   have e1' : (1 - lam) * v0 + lam * u = u * v0 := by field_simp at e1; linarith
   have hul : u * lam = v0 * (u - (1 - lam)) := by linarith
   have hκu : 0 ≤ κ / u := div_nonneg hκ0 hu.le
-  have hRv0 : v0 ≤ R := by rw [e2]; nlinarith
+  have hRv0 : v0 ≤ R := by rw [e2]; exact le_mul_of_one_le_right hv0.le (by linarith only [hκu])
   have hQe : Q = p * d0 * (R0 + θ * (1 - θ)) := by rw [eQ, eP]
   have hQpos : 0 < Q := by
-    rw [hQe]; have : 0 < R0 + θ * (1 - θ) := by nlinarith [mul_pos hθ0 hσ]
+    rw [hQe]; have : 0 < R0 + θ * (1 - θ) := by exact add_pos_of_nonneg_of_pos hR0 (mul_pos hθ0 hσ)
     positivity
   have hn : 0 < m - κ := by linarith
   have huη : 0 < u - (1 - lam) := by linarith
   have hB0 : B0 = R * (1 - θ) + κ * θ := by rw [eB0, eR]; ring
   -- slack decomposition
   have s1 : 0 ≤ p * d0 * θ * (B0 - v0 * (1 - θ)) := by
-    have : 0 ≤ B0 - v0 * (1 - θ) := by rw [hB0]; nlinarith [mul_nonneg hκ0 hθ0.le]
+    have : 0 ≤ B0 - v0 * (1 - θ) := by rw [hB0]; linarith only [mul_nonneg hκ0 hθ0.le, mul_le_mul_of_nonneg_right hRv0 hσ.le]
     positivity
-  have hs3 : m * u - m * h ≤ p * d0 * (1 - θ) := by nlinarith
+  have hs3 : m * u - m * h ≤ p * d0 * (1 - θ) := by linarith only [k3, c3]
   have s2 : 0 ≤ θ * v0 * (p * d0 * (1 - θ) - m * (u - h)) := by
-    have : 0 ≤ p * d0 * (1 - θ) - m * (u - h) := by nlinarith
+    have : 0 ≤ p * d0 * (1 - θ) - m * (u - h) := by linarith only [hs3]
     positivity
   have s3 : 0 ≤ θ * v0 * (κ * (u - (1 - lam)) + m * ((1 - lam) - h)) := by
     have : 0 ≤ κ * (u - (1 - lam)) + m * ((1 - lam) - h) := by
@@ -186,17 +181,16 @@ theorem sc_dK (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : m 
       rw [show u * lam * θ = (u * lam) * θ by ring, hul]
     have : (v - p) = (m - κ) - (p + m - R) := by rw [eR]; ring
     rw [this]
-    nlinarith [hnu]
+    linarith only [hnu]
   by_contra hcon; push Not at hcon
   have hsum : 0 ≤ p * d0 * θ * B0 - (v - p) * Q := by rw [iden]; positivity
   have hX : p * d0 * θ * B0 - (v - p) * Q = 0 := by linarith
-  have hzero : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a + b = 0 → a = 0 := fun a b ha hb h => by linarith
   have z5 : (p + m - R) * Q = 0 := by
-    rw [iden] at hX; nlinarith [s1, s2, s3, s4, s5]
+    rw [iden] at hX; linarith only [hX, s1, s2, s3, s4, s5]
   have z3 : θ * v0 * (κ * (u - (1 - lam)) + m * ((1 - lam) - h)) = 0 := by
-    rw [iden] at hX; nlinarith [s1, s2, s3, s4, s5]
+    rw [iden] at hX; linarith only [hX, s1, s2, s3, s4, s5]
   have z2 : θ * v0 * (p * d0 * (1 - θ) - m * (u - h)) = 0 := by
-    rw [iden] at hX; nlinarith [s1, s2, s3, s4, s5]
+    rw [iden] at hX; linarith only [hX, s1, s2, s3, s4, s5]
   have hR' : R = p + m := by
     rcases mul_eq_zero.1 z5 with h | h
     · linarith
@@ -261,7 +255,7 @@ theorem sc_gq (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : m 
   have e1' : (1 - lam) * v0 + lam * u = u * v0 := by field_simp at e1; linarith
   have hul : u * lam = v0 * (u - (1 - lam)) := by linarith
   have hκu : 0 ≤ κ / u := div_nonneg hκ0 hu.le
-  have hRv0 : v0 ≤ R := by rw [e2]; nlinarith
+  have hRv0 : v0 ≤ R := by rw [e2]; exact le_mul_of_one_le_right hv0.le (by linarith only [hκu])
   have hQe : Q = p * d0 * (R0 + θ * (1 - θ)) := by rw [eQ, eP]
   have hB0 : B0 = R * (1 - θ) + κ * θ := by rw [eB0, eR]; ring
   generalize hKd : v * R0 - κ * θ = K at *
@@ -279,7 +273,7 @@ theorem sc_gq (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : m 
       mul_le_mul_of_nonneg_left hdK.le (by positivity)
     have X4 : 0 < Q * (lam * u + κ - m * (1 - lam)) := by
       apply mul_pos hQpos
-      nlinarith [mul_pos hm hl0, mul_nonneg hl0.le (sub_nonneg.2 hu1), mul_pos hm hη]
+      linarith only [hmL, hκ0, mul_pos hm hl0, mul_nonneg hl0.le (sub_nonneg.2 hu1), mul_pos hm hη]
     linarith only [X1, X2, X3, X4, hX5]
   · have h10' := h10 hc
     have hpR : p < R := by linarith
@@ -292,17 +286,17 @@ theorem sc_gq (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : m 
       have h2 := mul_le_mul_of_nonneg_right (by linarith only [k2] : u - p ≤ h) hRm
       linarith only [h1, h2]
     have hvl : (1 - lam) * v0 ≤ u * p := by
-      have : v0 ≤ p + lam := by linarith
-      nlinarith
+      have hle : v0 ≤ p + lam := by linarith only [hRv0, k1, hmL]
+      linarith only [e1', mul_le_mul_of_nonneg_left hle hu.le]
     have hetal : (1 - lam) * lam ≤ p * (u - (1 - lam)) := by
       have h1 : v0 * ((1 - lam) * lam) ≤ v0 * (p * (u - (1 - lam))) := by
         have := mul_le_mul_of_nonneg_right hvl hl0.le
-        nlinarith
+        linarith only [this, congrArg (p * ·) hul]
       exact le_of_mul_le_mul_left h1 hv0
     have huη : 0 ≤ u - (1 - lam) := by linarith
     have hb : (u - (1 - lam)) * (u - p) ≤ (1 - lam) * u := by
       have := mul_le_mul_of_nonneg_left hH huη
-      nlinarith [mul_nonneg hη.le hη.le]
+      linarith only [this, mul_nonneg hη.le hη.le]
     have G1 := mul_le_mul_of_nonneg_left hphp huη
     have G2 := mul_le_mul_of_nonneg_right hb hnd
     have G3 := mul_le_mul_of_nonneg_right hetal (by linarith : 0 ≤ lam + (u - p))
@@ -327,7 +321,7 @@ theorem sc_gq (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hmL : m 
         D5 * (Q * ((1 - lam) + R) + (1 - lam) * v * K)) := by
       have a1' := congrArg (fun z => (1 - lam) * u * z) a1
       have := mul_le_mul_of_nonneg_left a2 hp.le
-      nlinarith [a1', a3, a4, this]
+      linarith only [a1', a3, a4, this]
     have := mul_pos hQpos hE
     by_contra hneg; push Not at hneg
     have := mul_nonpos_of_nonneg_of_nonpos hp.le hneg

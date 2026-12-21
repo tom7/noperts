@@ -214,9 +214,9 @@ theorem lc016_four (F : S0xFac 9 s0x_S24 x) (hq1 : 1 ≤ oblX2 x 3) (hu : 0 < Uu
     · left; simp [σ, h]
   have hσD : σ * det24 x < 0 := by
     by_cases h : 0 < det24 x
-    · simp only [σ, if_pos h]; linarith
+    · simp only [σ, ite_eq_left h]; linarith
     · have : det24 x < 0 := lt_of_le_of_ne (not_lt.1 h) hD
-      simp only [σ, if_neg h]; linarith
+      simp only [σ, ite_eq_right h]; linarith
   have hσsq : σ * σ = 1 := by rcases hσ with h | h <;> rw [h] <;> norm_num
   -- rim rows
   have key : ∀ a b c : Fin 7, crC x a b c < 0 →

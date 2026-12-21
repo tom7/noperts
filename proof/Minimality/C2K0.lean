@@ -725,8 +725,7 @@ theorem c_depths (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 �
       rcases mul_eq_zero.1 kD with h | h
       · linarith
       · linarith
-    by_contra hn; push Not at hn
-    nlinarith [mul_pos hf hD0, mul_nonpos_of_nonneg_of_nonpos (by linarith : (0 : ℝ) ≤ oblX6 x 3) hn]
+    exact pos_of_mul_pos_right (h1.symm ▸ mul_pos hf hD0) (zero_lt_one.trans hr).le
   -- Q = <H, w> > 0
   have kH := key_k0 F hk (C2E9.bE9 x)
   rw [real_inner_comm (C2E9.bE9 x) (x 3 - x 0), hHD] at kH
@@ -735,8 +734,8 @@ theorem c_depths (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 �
     have : 0 < omega3 x * (oblX6 x 3 * ⟪x 5 - x 0, C2E9.bE9 x⟫ - oblX6 x 5 * 0) := by
       rw [kH]; exact mul_pos hR hH0
     have h2 := pos_of_mul_pos_right this ho.le
-    by_contra hn; push Not at hn
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos (by linarith : (0 : ℝ) ≤ oblX6 x 3) hn]
+    simp only [mul_zero, sub_zero] at h2
+    exact pos_of_mul_pos_right h2 (zero_lt_one.trans hr).le
   -- u2 = 0
   have kE := key_k0 F hk (x 2 - x 0)
   rw [hu, hHE] at kE
@@ -769,28 +768,28 @@ theorem c_depths (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 �
   have hq3 : 0 < oblX0 x 3 * ⟪C2E9.bE9 x, x 5 - x 0⟫ := mul_pos hp hQ
   have hu43 : ⟪x 4 - x 0, x 5 - x 0⟫ < ⟪x 3 - x 0, x 5 - x 0⟫ := by
     by_contra hn; push Not at hn
-    nlinarith [mul_pos ht hQ, mul_pos (sub_pos.2 hcr) hP,
+    linarith only [k4, mul_pos ht hQ,
       mul_le_mul_of_nonneg_left hn (mul_nonneg ho.le (by linarith : (0 : ℝ) ≤ oblX6 x 3)),
       mul_pos ho (mul_pos (sub_pos.2 hcr) hP)]
   have hu63 : ⟪x 6 - x 0, x 5 - x 0⟫ < ⟪x 3 - x 0, x 5 - x 0⟫ := by
     have e6 : oblX6 x 3 * ⟪x 6 - x 0, x 5 - x 0⟫ =
         ⟪x 3 - x 0, x 5 - x 0⟫ - oblX0 x 3 * ⟪C2E9.bE9 x, x 5 - x 0⟫ := by rw [k6]; ring
     have : oblX6 x 3 * ⟪x 6 - x 0, x 5 - x 0⟫ < oblX6 x 3 * ⟪x 3 - x 0, x 5 - x 0⟫ := by
-      rw [e6]; nlinarith [mul_pos (by linarith : (0 : ℝ) < oblX6 x 3 - 1) hP]
+      rw [e6]; linarith only [hq3, mul_pos (sub_pos.2 hr) hP]
     exact lt_of_mul_lt_mul_left this (by linarith)
   have hu64 : ⟪x 4 - x 0, x 5 - x 0⟫ ≤ 0 → ⟪x 6 - x 0, x 5 - x 0⟫ < ⟪x 4 - x 0, x 5 - x 0⟫ := by
     intro h4
     -- t Q >= o c P, and o p - t > 0
     have hTQ : omega3 x * oblX6 x 4 * ⟪x 3 - x 0, x 5 - x 0⟫ ≤
         (oblX6 x 4 * oblX2 x 3 - oblX2 x 4 * oblX6 x 3) * ⟪C2E9.bE9 x, x 5 - x 0⟫ := by
-      nlinarith [mul_nonpos_of_nonneg_of_nonpos (mul_nonneg ho.le (by linarith : (0 : ℝ) ≤ oblX6 x 3)) h4]
+      linarith only [k4, mul_nonpos_of_nonneg_of_nonpos (mul_nonneg ho.le (by linarith : (0 : ℝ) ≤ oblX6 x 3)) h4]
     have hpt : 0 < omega3 x * oblX0 x 3 - (oblX6 x 4 * oblX2 x 3 - oblX2 x 4 * oblX6 x 3) := by
       rw [hop]
       rcases le_or_gt (oblX6 x 4) 1 with hc1 | hc1
-      · nlinarith [mul_nonneg hq0.le (sub_nonneg.2 hc1), mul_pos hb (by linarith : (0 : ℝ) < oblX6 x 3)]
-      · nlinarith [mul_nonneg (sub_nonneg.2 hq) (sub_pos.2 hc1).le, mul_pos hb (by linarith : (0 : ℝ) < oblX6 x 3)]
+      · linarith only [hr, mul_nonneg hq0.le (sub_nonneg.2 hc1), mul_pos hb (by linarith : (0 : ℝ) < oblX6 x 3)]
+      · linarith only [hcr, mul_nonneg (sub_nonneg.2 hq) (sub_pos.2 hc1).le, mul_pos hb (by linarith : (0 : ℝ) < oblX6 x 3)]
     have hrb : 0 < oblX6 x 4 * (oblX6 x 3 - 1) + oblX2 x 4 * oblX6 x 3 := by
-      nlinarith [mul_pos hc (by linarith : (0 : ℝ) < oblX6 x 3 - 1), mul_pos hb (by linarith : (0 : ℝ) < oblX6 x 3)]
+      exact add_pos (mul_pos hc (sub_pos.2 hr)) (mul_pos hb (zero_lt_one.trans hr))
     have hX : 0 < omega3 x * (oblX6 x 4 - 1) * ⟪x 3 - x 0, x 5 - x 0⟫ +
         (omega3 x * oblX0 x 3 - (oblX6 x 4 * oblX2 x 3 - oblX2 x 4 * oblX6 x 3)) * ⟪C2E9.bE9 x, x 5 - x 0⟫ := by
       have e2 : (oblX6 x 4 * oblX2 x 3 - oblX2 x 4 * oblX6 x 3) * (omega3 x * (oblX6 x 4 - 1) * ⟪x 3 - x 0, x 5 - x 0⟫ +
@@ -802,7 +801,9 @@ theorem c_depths (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 �
         linear_combination (omega3 x * ⟪x 3 - x 0, x 5 - x 0⟫ * oblX6 x 4) * hop
       have : 0 < (oblX6 x 4 * oblX2 x 3 - oblX2 x 4 * oblX6 x 3) * (omega3 x * (oblX6 x 4 - 1) * ⟪x 3 - x 0, x 5 - x 0⟫ +
           (omega3 x * oblX0 x 3 - (oblX6 x 4 * oblX2 x 3 - oblX2 x 4 * oblX6 x 3)) * ⟪C2E9.bE9 x, x 5 - x 0⟫) := by
-        rw [e2]; nlinarith [mul_nonneg hpt.le (sub_nonneg.2 hTQ), mul_pos (mul_pos ho hP) hrb]
+        rw [e2]
+        exact add_pos_of_nonneg_of_pos (mul_nonneg hpt.le (sub_nonneg.2 hTQ))
+          (mul_pos (mul_pos ho hP) hrb)
       exact pos_of_mul_pos_right this ht.le
     have key : 0 < omega3 x * oblX6 x 3 * (⟪x 4 - x 0, x 5 - x 0⟫ - ⟪x 6 - x 0, x 5 - x 0⟫) := by
       have e : omega3 x * oblX6 x 3 * (⟪x 4 - x 0, x 5 - x 0⟫ - ⟪x 6 - x 0, x 5 - x 0⟫) =

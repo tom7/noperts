@@ -85,7 +85,7 @@ theorem recipSplitW (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
     by_contra hle; push Not at hle
     have e : A61.zstar x - (1 - oblX6 x 3) / oblX0 x 3 = 0 := le_antisymm (by linarith) (by linarith)
     rw [e, zero_mul, add_zero] at h
-    nlinarith [mul_pos (one_div_pos.2 p0) hLu]
+    linarith only [h, mul_pos (one_div_pos.2 p0) hLu]
   have zs0 : 0 < A61.zstar x := lt_of_le_of_lt h0 hzh
   have cr : 0 < oblX6 x 4 - oblX6 x 3 := by rw [← hcross]; exact mul_pos (sub_pos.2 hpa) zs0
   set xs := oblX6 x 5 / A61.zstar x with hxs
@@ -96,8 +96,8 @@ theorem recipSplitW (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   have hη : 0 < etaS x := by
     have : (etaS x) * (oblX6 x 4 - oblX6 x 3) = (1 - s) * ((1 - oblX0 x 4) * oblX6 x 5 - (1 - oblX0 x 5) * oblX6 x 4) := hηe
     by_contra hle; push Not at hle
-    nlinarith [mul_nonneg (neg_nonneg.2 hle) cr.le, mul_pos (sub_pos.2 hs1) hW]
-  have hy : 0 < oblX2 x 5 + etaS x := by linarith
+    linarith only [this, mul_nonneg (neg_nonneg.2 hle) cr.le, mul_pos (sub_pos.2 hs1) hW]
+  have hy := add_pos e0 hη
   have hR := Rst_coord F
   -- the K8 sign (strict)
   have hK8 : oblX0 x 3 * (1 - oblX6 x 4) - oblX0 x 4 * (1 - oblX6 x 3) < 0 := by
@@ -106,17 +106,17 @@ theorem recipSplitW (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
     have h2 := mul_lt_mul_of_pos_left h1 (sub_pos.2 hpa)
     have e2 : (oblX0 x 3 - oblX0 x 4) * (oblX0 x 3 * A61.zstar x) = oblX0 x 3 * (oblX6 x 4 - oblX6 x 3) := by
       rw [← hcross]; ring
-    nlinarith
+    linarith only [h2, e2]
   -- facets
   have n3 : ⟪F.N 3, Rst x⟫ < 0 := by
     rw [inner_Rst, F.zero 3 5 (by decide), F.zero 3 0 (by decide)]
-    linarith [mul_pos hη (neg_pos.2 (F.neg 3 2 (by decide)))]
+    linarith only [mul_pos hη (neg_pos.2 (F.neg 3 2 (by decide)))]
   have n4 : ⟪F.N 4, Rst x⟫ < 0 := by
     rw [inner_Rst, F.zero 4 0 (by decide)]
-    linarith [mul_pos hη (neg_pos.2 (F.neg 4 2 (by decide))), F.neg 4 5 (by decide)]
+    linarith only [mul_pos hη (neg_pos.2 (F.neg 4 2 (by decide))), F.neg 4 5 (by decide)]
   have n6 : 0 < ⟪F.N 6, Rst x⟫ := by
     rw [inner_Rst, F.zero 6 5 (by decide), F.zero 6 2 (by decide)]
-    linarith [F.neg 6 0 (by decide), mul_pos hη (neg_pos.2 (F.neg 6 0 (by decide)))]
+    linarith only [F.neg 6 0 (by decide), mul_pos hη (neg_pos.2 (F.neg 6 0 (by decide)))]
   have hxz : xs * A61.zstar x = oblX6 x 5 := by rw [hxs]; field_simp
   have n8 : 0 < ⟪F.N 8, Rst x⟫ := by
     have hκ : 0 < -F.f 8 (x 1) := neg_pos.2 (F.neg 8 1 (by decide))
@@ -137,13 +137,13 @@ theorem recipSplitW (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
       by_contra hge; push Not at hge
       have q0 : 0 < oblX2 x 3 := by
         have := Tt.X2_pos (v := 3) (by decide); exact this
-      nlinarith [mul_nonneg q0.le hB8, mul_pos hκ (sub_pos.2 h1), mul_nonneg p0.le (sub_nonneg.2 hge)]
-    nlinarith [mul_lt_mul_of_pos_left hα xs0, mul_nonneg hy.le hB8]
+      linarith only [c3, mul_nonneg q0.le hB8, mul_pos hκ (sub_pos.2 h1), mul_nonneg p0.le (sub_nonneg.2 hge)]
+    linarith only [congrArg ((-F.f 8 (x 1)) * ·) hxz, mul_lt_mul_of_pos_left hα xs0, mul_nonneg hy.le hB8]
   have n2 : LexPos3 (-⟪F.N 2, Rst x⟫) (-⟪F.N 2, -(x 0 - x 1)⟫) 0 := by
     refine Or.inr ⟨?_, Or.inl ?_⟩
     · rw [inner_Rst, F.zero 2 5 (by decide), F.zero 2 2 (by decide), F.zero 2 0 (by decide)]; ring
     · rw [inner_neg_right, F.inner_sub, F.zero 2 0 (by decide)]
-      linarith [F.neg 2 1 (by decide)]
+      linarith only [F.neg 2 1 (by decide)]
   -- determinant rises
   have hB : x 2 - x 1 = (0 : ℝ) • (x 0 - x 1) + (1 : ℝ) • (x 2 - x 1) + (0 : ℝ) • (x 6 - x 1) := by module
   have hdd := det3_e026_ne F
@@ -168,7 +168,7 @@ theorem recipSplitW (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
         oblX6 x 5 * ((s + t - 1) * ((1 - oblX0 x 4) * oblX6 x 5 - (1 - oblX0 x 5) * oblX6 x 4)) := by
       linear_combination (oblX6 x 3 - oblX6 x 5) * hxc + oblX6 x 5 * p53
     by_contra hle; push Not at hle
-    nlinarith [mul_nonneg (neg_nonneg.2 hle) cr.le, mul_pos f0 (mul_pos (sub_pos.2 hst) hW)]
+    linarith only [this, mul_nonneg (neg_nonneg.2 hle) cr.le, mul_pos f0 (mul_pos (sub_pos.2 hst) hW)]
   have S34 : (oblX0 x 4 - oblX0 x 3) * oblX6 x 5 + (oblX6 x 4 - oblX6 x 3) * xs = 0 := by
     linear_combination hxc
   have S46 : -oblX0 x 4 * oblX6 x 5 + (1 - oblX6 x 4) * xs < 0 := by
@@ -178,14 +178,14 @@ theorem recipSplitW (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
     by_contra hle; push Not at hle
     have h1 := mul_nonneg hle cr.le
     rw [this] at h1
-    linarith [mul_pos f0 (neg_pos.2 hK8)]
+    linarith only [h1, mul_pos f0 (neg_pos.2 hK8)]
   have ee : ∀ X : ℝ, dd * (X * dd) = X * (dd * dd) := fun X => by ring
   have g53 : 0 < dd * det3 (x 3 - x 5) (x 2 - x 1) (Rst x) := by
     rw [det3_cc E53 hB hRc, ee]
-    exact mul_pos (by linarith [S53]) hdd2
+    exact mul_pos (by linarith only [S53]) hdd2
   have g46 : dd * det3 (x 6 - x 4) (x 2 - x 1) (Rst x) < 0 := by
     rw [det3_cc E46 hB hRc, ee]
-    exact mul_neg_of_neg_of_pos (by linarith [S46]) hdd2
+    exact mul_neg_of_neg_of_pos (by linarith only [S46]) hdd2
   have g34 : LexPos3 (dd * det3 (x 4 - x 3) (x 2 - x 1) (Rst x))
       (dd * det3 (x 4 - x 3) (x 2 - x 1) (-(x 0 - x 1))) 0 := by
     refine Or.inr ⟨?_, Or.inl ?_⟩

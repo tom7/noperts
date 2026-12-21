@@ -47,8 +47,7 @@ theorem T_signs0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
       rw [F.inner_sub, F.zero 6 5 (by decide)]; ring
     linarith
   have h6M : 0 < ⟪F.N 6, x 4 - x 0⟫ := by
-    by_contra h; push Not at h
-    nlinarith [mul_nonneg hs.le (neg_nonneg.2 h), mul_pos (sub_pos.2 ht1) h6N]
+    exact pos_of_mul_pos_right (e6.symm ▸ mul_pos (sub_pos.2 ht1) h6N) hs.le
   have m0 : ⟪F.N 0, x 4 - x 0⟫ < 0 := by
     rw [F.inner_sub, F.zero 0 0 (by decide)]; linarith [F.neg 0 4 (by decide)]
   have n0 : ⟪F.N 0, x 5 - x 0⟫ < 0 := by
@@ -71,13 +70,13 @@ theorem T_signs0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
     rw [F.inner_sub, F.zero 4 0 (by decide)]; linarith [F.neg 4 5 (by decide)]
   obtain ⟨h7M, h7N⟩ := HB.hB_of_core hCR hq hr
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [NT]; nlinarith [mul_pos hν (neg_pos.2 m0), mul_pos hρ (neg_pos.2 n0)]
-  · rw [NT]; nlinarith [mul_pos hν (neg_pos.2 m1), mul_pos hρ (neg_pos.2 n1)]
-  · rw [NT, n2]; nlinarith [mul_pos hν (neg_pos.2 m2)]
+  · rw [NT]; exact add_neg (mul_neg_of_pos_of_neg hν m0) (mul_neg_of_pos_of_neg hρ n0)
+  · rw [NT]; exact add_neg (mul_neg_of_pos_of_neg hν m1) (mul_neg_of_pos_of_neg hρ n1)
+  · rw [NT, n2, mul_zero, add_zero]; exact mul_neg_of_pos_of_neg hν m2
   · rw [NT, m3, n3]; ring
-  · rw [NT, m4]; nlinarith [mul_pos hρ (neg_pos.2 n4)]
-  · rw [NT]; nlinarith [mul_pos hν h6M, mul_pos hρ h6N]
-  · rw [NT]; nlinarith [mul_pos hν h7M, mul_pos hρ h7N]
+  · rw [NT, m4, mul_zero, zero_add]; exact mul_neg_of_pos_of_neg hρ n4
+  · rw [NT]; exact add_pos (mul_pos hν h6M) (mul_pos hρ h6N)
+  · rw [NT]; exact add_pos (mul_pos hν h7M) (mul_pos hρ h7N)
 
 theorem T_signsX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1) :
@@ -786,7 +785,7 @@ theorem UV_R0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t
     have := Minimality.A50.gamma_pos (x 3 - x 0) (Tv x) (x 6 - x 2) hTE hLE.ne'
       (real_inner_self_pos.2 hT0)
     rw [← real_inner_comm (x 3 - x 0) (Tv x)] at this
-    nlinarith [this]
+    linarith only [this]
   obtain ⟨-, -, -, w3, -, -, -, -, -⟩ := A84.W_signs F hCR hq hr hR
   have uW' : 0 < ⟪x 5 - x 2, A65.Wv x⟫ := by
     have := A95.uW_pos F hCR hR; rwa [← A84.Wv_eq] at this
@@ -818,7 +817,7 @@ theorem UV_R0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t
     have := Minimality.A50.gamma_pos (x 3 - x 2) (x 5 - x 2) (Tv x)
       (by rw [real_inner_comm]; exact h5T) hv0 hF0
     rw [real_inner_comm (x 3 - x 2) (x 5 - x 2)]
-    nlinarith [this]
+    linarith only [this]
   obtain ⟨μ', hμ', hNμ⟩ := par_pos (F.N 6) (x 5 - x 0) (x 5 - x 2) (x 3 - x 2) (x 5 - x 0) n6F n6v hNF
     hNv hG2 h6N (real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide))))
   have hNC : 0 ≤ ⟪x 5 - x 0, x 6 - x 1⟫ := by
@@ -832,7 +831,7 @@ theorem UV_R0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t
     rw [this, inner_sub_left]; linarith
   have hC : 0 ≤ ⟪F.N 3, x 6 - x 1⟫ := by
     rw [hFμ, real_inner_smul_left] at hFC
-    by_contra h; push Not at h; nlinarith [mul_neg_of_pos_of_neg hμ h]
+    exact nonneg_of_mul_nonneg_right hFC hμ
   have := n3B_neg F hCR hq hr hR hτ hC
   linarith
 
@@ -952,7 +951,7 @@ theorem dep4_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
     obtain ⟨m4, m5⟩ := MW_pos F hCR hR
     have hTW : 0 < ⟪Tv x, A65.Wv x⟫ := by
       unfold Tv; rw [inner_add_left, real_inner_smul_left, real_inner_smul_left]
-      nlinarith [mul_pos hν m4, mul_pos hρ m5]
+      exact add_pos (mul_pos hν m4) (mul_pos hρ m5)
     have hTD := T_perpD (x := x)
     have eW : ⟪Tv x, A65.Wv x⟫ = ⟪x 3 - x 2, Tv x⟫ := by
       have : A65.Wv x = (x 3 - x 2) + Kenobi.footLam (x 2) (x 6) (x 3) • (x 2 - x 6) := by
@@ -970,7 +969,7 @@ theorem dep4_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
       unfold omega3 at ho; exact (div_pos_iff_of_pos_right hp).1 ho
     rw [eW, e32, d3, z6H] at hTW
     by_contra h; push Not at h
-    nlinarith [mul_pos hp (sub_pos.2 hh),
+    linarith only [hTW, mul_pos hp (sub_pos.2 hh),
       mul_nonneg (show 0 ≤ oblX0 x 3 + oblX2 x 3 + oblX6 x 3 - 1 by linarith) (neg_nonneg.2 h)]
   have Tt := Minimality.T24.M4.type24OfFac F
   have hd : 0 < oblX0 x 5 := Tt.X0_pos (v := 5) (by decide)
@@ -1016,7 +1015,7 @@ theorem dep4_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
       (oblX6 x 4 * oblX0 x 5 - oblX6 x 5 * oblX0 x 4) *
         (⟪x 6 - x 1, x 3 - x 0⟫ - ⟪x 2 - x 1, x 3 - x 0⟫) := by
     linear_combination (oblX0 x 4) * hR0 + ⟪x 2 - x 1, x 3 - x 0⟫ * hI
-  nlinarith [mul_nonneg hd.le (neg_nonneg.2 hn), mul_pos (sub_pos.2 hcd) hLE]
+  linarith only [key, mul_nonneg hd.le (neg_nonneg.2 hn), mul_pos (sub_pos.2 hcd) hLE]
 
 theorem tie_R0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (ht1 : t < 1)
