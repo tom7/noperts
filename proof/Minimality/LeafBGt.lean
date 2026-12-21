@@ -119,11 +119,11 @@ theorem gt_shape_core {l h μ E B v s t f S C V U D z m1 b α c C4 : ℝ}
     have e6 : μ * C4 = μ * (E - B + 1) * C := by rw [hC4]; ring
     have e7 : 0 < (1 + μ) * α := mul_pos (by linarith) hα
     rw [hNd]
-    nlinarith [e5, e6, hb1, e7]
+    linarith only [e5, e6, hb1, e7]
   have e5' : t * f * (1 + μ) * ((1 + l) * E - z) ≤ s * (1 + l) * C * N := by
     have a1 := mul_le_mul_of_nonneg_left e3 (by linarith : (0 : ℝ) ≤ 1 + μ)
     have a2 := mul_le_mul_of_nonneg_left e4 (by positivity : (0 : ℝ) ≤ s * (1 + l))
-    nlinarith [a1, a2]
+    linarith only [a1, a2]
   have hLEz : (1 + l) * E - z = l * (E - B) - h := by rw [hz]; ring
   rw [hLEz] at e5'
   have hlM : l * (E - B - μ) ≤ l * (E - B) - h := by linarith
@@ -138,14 +138,14 @@ theorem gt_shape_core {l h μ E B v s t f S C V U D z m1 b α c C4 : ℝ}
   have hsmall : μ * ((E - B) + 2) < E - B := by linarith [hN, hNd]
   refine ⟨hsmall, ?_⟩
   have hUp : 0 < U := by
-    have : U = V + (1 - h) * v := by rw [hU, hV]; ring
-    nlinarith [mul_pos (sub_pos.2 hh1) (by linarith : (0 : ℝ) < v)]
+    have he : U = V + (1 - h) * v := by rw [hU, hV]; ring
+    linarith only [he, hVp, mul_pos (sub_pos.2 hh1) (by linarith : (0 : ℝ) < v)]
   have hDp : 0 < D := by
-    have : D = V + (1 - h) + (1 + l) * (v - 1) := by rw [hD, hV]; ring
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + l) (sub_nonneg.2 hv1)]
+    have he : D = V + (1 - h) + (1 + l) * (v - 1) := by rw [hD, hV]; ring
+    linarith only [he, hVp, hh1, mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + l) (sub_nonneg.2 hv1)]
   have hzL : 0 < z - (1 + l) := by
-    have : z - (1 + l) = V + (1 + l) * (v - 1) := by rw [hV]; ring
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + l) (sub_nonneg.2 hv1)]
+    have he : z - (1 + l) = V + (1 + l) * (v - 1) := by rw [hV]; ring
+    linarith only [he, hVp, mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + l) (sub_nonneg.2 hv1)]
   have hz0 : 0 < z := by linarith
   have e6 : s * ((1 + l) * C * U) ≤ s * (D * S) :=
     mul_le_mul_of_nonneg_left (by linarith [hb]) hs.le
@@ -154,7 +154,7 @@ theorem gt_shape_core {l h μ E B v s t f S C V U D z m1 b α c C4 : ℝ}
   have e8 : t * f * (1 + μ) * (l * (E - B) - h) * U ≤ t * f * N * V * D := by
     have a1 := mul_le_mul_of_nonneg_right e5' hUp.le
     have a2 := mul_le_mul_of_nonneg_left e67 hN.le
-    nlinarith [a1, a2]
+    linarith only [a1, a2]
   have e9 : (1 + μ) * (l * (E - B) - h) * U ≤ N * V * D :=
     le_of_mul_le_mul_left (by linarith [e8]) hτ0
   have e10 : V * D ≤ (z - (1 + l)) * U := by
@@ -165,26 +165,26 @@ theorem gt_shape_core {l h μ E B v s t f S C V U D z m1 b α c C4 : ℝ}
     linarith
   have e11 : (1 + μ) * (l * (E - B) - h) ≤ N * (z - (1 + l)) := by
     have : (1 + μ) * (l * (E - B) - h) * U ≤ (N * (z - (1 + l))) * U := by
-      nlinarith [mul_le_mul_of_nonneg_left e10 hN.le]
+      linarith only [e9, mul_le_mul_of_nonneg_left e10 hN.le]
     exact le_of_mul_le_mul_right this hUp
   have e12 : l * (1 + μ) * (E - B - μ) ≤ N * (z - (1 + l)) := by
     have := mul_le_mul_of_nonneg_left hlM (by linarith : (0 : ℝ) ≤ 1 + μ)
-    nlinarith [this, e11]
+    linarith only [this, e11]
   have e13 : N = (E - B - μ) * (1 - μ) - μ * (1 + μ) := by rw [hNd]; ring
   have e14 : l * (1 + μ) < (1 - μ) * (z - (1 + l)) := by
     have : (E - B - μ) * (l * (1 + μ)) < (E - B - μ) * ((1 - μ) * (z - (1 + l))) := by
       rw [e13] at e12
-      nlinarith [e12, mul_pos (mul_pos hμ0 (by linarith : (0 : ℝ) < 1 + μ)) hzL]
+      linarith only [e12, mul_pos (mul_pos hμ0 (by linarith : (0 : ℝ) < 1 + μ)) hzL]
     exact lt_of_mul_lt_mul_left this (by linarith)
   have hμ1 : μ < 1 := by
     by_contra hh; push Not at hh
-    nlinarith [mul_le_mul_of_nonneg_right hh (by linarith : (0 : ℝ) ≤ (E - B) + 2)]
-  have e15 : 2 * l * μ < (1 - μ) * (z - (1 + l) - l) := by nlinarith [e14]
+    linarith only [hsmall, mul_le_mul_of_nonneg_right hh (by linarith : (0 : ℝ) ≤ (E - B) + 2)]
+  have e15 : 2 * l * μ < (1 - μ) * (z - (1 + l) - l) := by linarith only [e14]
   have e16 : 2 * h < z - (1 + l) - l := by
     have hX0 : 0 < z - (1 + l) - l := by
       by_contra hx; push Not at hx
-      nlinarith [mul_nonpos_of_nonneg_of_nonpos (by linarith : (0 : ℝ) ≤ 1 - μ) hx]
-    nlinarith [mul_pos hμ0 hX0]
+      linarith only [e15, mul_pos hl hμ0, mul_nonpos_of_nonneg_of_nonpos (by linarith : (0 : ℝ) ≤ 1 - μ) hx]
+    linarith only [e15, hlμ, mul_pos hμ0 hX0]
   rw [hz] at e16
   linarith
 

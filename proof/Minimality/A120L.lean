@@ -65,8 +65,7 @@ theorem ineq17 {p q r δ c0 F u z n : ℝ}
   have hq0 : 0 < q := by linarith
   have hl0 : 0 ≤ 1 - q := by linarith
   have hα0 : 0 < 1 - u * (1 - z) := by
-    by_contra hh; push Not at hh
-    nlinarith [mul_nonneg hF.le (neg_nonneg.2 hh)]
+    exact pos_of_mul_pos_right (hα.symm ▸ hu0) hF.le
   have hδ0 : 0 < δ := by rw [hδ]; positivity
   have hnpos : 0 < n := by linarith
   obtain ⟨E, hE⟩ : ∃ E, E * (p + δ) = p * δ := ⟨p * δ / (p + δ), by field_simp⟩
@@ -74,75 +73,85 @@ theorem ineq17 {p q r δ c0 F u z n : ℝ}
     have : 0 < E * (p + δ) := by rw [hE]; positivity
     exact pos_of_mul_pos_left this (by positivity) |> fun h => by simpa using h
   have c1 : n * c0 + (1 - q) + E < p := by
-    have : (p + δ) * (n * c0 + (1 - q) + E) < (p + δ) * p := by nlinarith
+    have : (p + δ) * (n * c0 + (1 - q) + E) < (p + δ) * p := by linarith only [h5, hE]
     exact lt_of_mul_lt_mul_left this (by positivity)
   have hnn : 0 ≤ p * u * z * (q + (1 - z)) := by
     have : 0 < q + (1 - z) := by linarith
     positivity
   have hKl : 0 ≤ K * (1 - q) := mul_nonneg (by linarith) hl0
-  have hpL : p * (1 - z) < p - E := by nlinarith
+  have hpL : p * (1 - z) < p - E := by linarith only [c1, H2, hnn, hKl, hl0]
   have hLp : (1 - z) * (p + δ) < p := by
-    have : p * ((1 - z) * (p + δ)) < p * p := by nlinarith
+    have : p * ((1 - z) * (p + δ)) < p * p := by linarith only [mul_lt_mul_of_pos_right hpL (add_pos hp0 hδ0), hE]
     exact lt_of_mul_lt_mul_left this hp0.le
-  have hδLp : δ * (1 - z) < p * z := by nlinarith
+  have hδLp : δ * (1 - z) < p * z := by linarith only [hLp]
   have hδLE : δ * (1 - z) < E := by
     have h0 := mul_lt_mul_of_pos_left hLp hδ0
     have : δ * (1 - z) * (p + δ) < E * (p + δ) := by rw [hE]; linarith [h0]
     exact lt_of_mul_lt_mul_right this (by positivity)
   have hc := h13 hδLp
   obtain ⟨ρ, hρ⟩ : ∃ ρ, ρ * q = 1 - q := ⟨(1 - q) / q, by field_simp⟩
-  have hρ0 : 0 ≤ ρ := by nlinarith
+  have hρ0 : 0 ≤ ρ := nonneg_of_mul_nonneg_left (hρ.symm ▸ hl0) hq0
   have hc' : c0 * z ≤ (1 - z) * (ρ + F * z) := by
-    have : q * (c0 * z) ≤ q * ((1 - z) * (ρ + F * z)) := by nlinarith
+    have : q * (c0 * z) ≤ q * ((1 - z) * (ρ + F * z)) := by linarith only [hc, congrArg ((1 - z) * ·) hρ]
     exact le_of_mul_le_mul_left this hq0
   -- (18)
-  have h18 : (1 + K) * (1 - q) + E < p * z := by nlinarith
-  have hl2 : 2 * (1 - q) < z := by nlinarith
+  have h18 : (1 + K) * (1 - q) + E < p * z := by linarith only [c1, H2, hnn]
+  have hl2 : 2 * (1 - q) < z := by
+    apply lt_of_mul_lt_mul_left (a := K) _ (by linarith only [hK2] : 0 ≤ K)
+    linarith only [h18, hE0, mul_nonneg (sub_nonneg.2 hK1.le) hl0,
+      mul_lt_mul_of_pos_right hpK hz0]
   have hpn : 2 * p < n := by linarith
   have huL : 2 * (u * (1 - z)) < z := by
-    have : n * (u * (1 - z)) < p * z := by rw [hδ] at hδLp; nlinarith
-    nlinarith
+    have hnu : n * (u * (1 - z)) < p * z := by
+      rw [hδ] at hδLp
+      simpa only [mul_assoc] using hδLp
+    have hpu := mul_lt_mul_of_pos_right hpn (mul_pos hu0 (sub_pos.2 hz1))
+    exact lt_of_mul_lt_mul_left (by linarith only [hnu, hpu]) hp0.le
   have hq19 : 1 - z / 2 < q := by linarith
   have hα19 : 1 - z / 2 < 1 - u * (1 - z) := by linarith
   -- B
   obtain ⟨B, hB⟩ : ∃ B, q * B = q * K - (n - q) * (1 - z) := ⟨(q * K - (n - q) * (1 - z)) / q, by field_simp⟩
   have hB1 : K * z * (K + z) < B * (1 + K) := by
     have hqB : q * (K * z - (1 - q) * (1 - z)) ≤ q * B := by
-      rw [hB]
+      rw [hB, hnK]
       have : 0 ≤ (1 - z) * ((2 - q) * (q - K)) := by
         apply mul_nonneg (by linarith); apply mul_nonneg (by linarith) (by linarith)
-      nlinarith
+      linarith only [this, mul_nonneg (sub_nonneg.2 hz1.le) (sub_nonneg.2 hpK.le)]
     have hB2 : K * z - (1 - q) * (1 - z) ≤ B := le_of_mul_le_mul_left hqB hq0
-    have hlz : (1 - q) * (1 + K) < K * z := by nlinarith
-    nlinarith [mul_pos (by linarith : (0:ℝ) < 1 - z) (sub_pos.2 hlz)]
+    have hlz : (1 - q) * (1 + K) < K * z := by linarith only [h18, hE0, mul_lt_mul_of_pos_right hpK hz0]
+    linarith only [mul_le_mul_of_nonneg_right hB2 (by linarith only [hK2] : 0 ≤ 1 + K), mul_pos (sub_pos.2 hz1) (sub_pos.2 hlz)]
   have hB0 : 0 < B := by
     have : 0 < B * (1 + K) := lt_trans (by positivity) hB1
     exact pos_of_mul_pos_left this (by linarith) |> fun h => by simpa using h
   have h23 : n * (1 - z) * z ≤ n * (1 - u * (1 - z)) * (1 - z) ^ 2 + p * (1 - u * (1 - z)) * z * (q + (1 - z)) + q * B * z := by
     have hK' := part23 (K := K) (q := q) (α := 1 - u * (1 - z)) (z := z) (L := 1 - z) hK2 hK1 hz0 hz1 hq19 hα19 B hB1
     have hp' : p * (1 - z) * z ≤ p * (1 - u * (1 - z)) * z * (q + (1 - z)) := by
-      have : (1 - z) ≤ (1 - u * (1 - z)) * (q + (1 - z)) := by nlinarith
-      nlinarith [mul_le_mul_of_nonneg_left this (mul_nonneg hp0.le hz0.le)]
+      have hz2 : 0 ≤ 1 - z / 2 := by linarith only [hz1]
+      have hprod := mul_le_mul hα19.le (by linarith only [hq19, hz1] : 1 - z / 2 ≤ q + (1 - z))
+        hz2 hα0.le
+      have hle : (1 - z) ≤ (1 - u * (1 - z)) * (q + (1 - z)) := by
+        linarith only [hprod, sq_nonneg z]
+      linarith only [mul_le_mul_of_nonneg_left hle (mul_nonneg hp0.le hz0.le)]
     have hp2 : 0 ≤ p * (1 - u * (1 - z)) * (1 - z) ^ 2 := by positivity
-    rw [hnK]; nlinarith
+    rw [hnK]; linarith only [hK', hp', hp2]
   have h22 : n * (1 - z) * (F * z) ≤ δ * (1 - z) ^ 2 + p * u * z * (q + (1 - z)) + B * (1 - q) := by
     have := mul_le_mul_of_nonneg_left h23 hF.le
     have e1 : F * (n * (1 - u * (1 - z)) * (1 - z) ^ 2) = δ * (1 - z) ^ 2 := by rw [hδ]; linear_combination (n * (1 - z) ^ 2) * hα
     have e2 : F * (p * (1 - u * (1 - z)) * z * (q + (1 - z))) = p * u * z * (q + (1 - z)) := by linear_combination (p * z * (q + (1 - z))) * hα
     have e3 : F * (q * B * z) = B * (q * (F * z)) := by ring
     have e4 : B * (q * (F * z)) ≤ B * (1 - q) := mul_le_mul_of_nonneg_left hqw hB0.le
-    nlinarith
+    linarith only [this, e1, e2, e3, e4]
   have h20 : n * c0 < p * (1 - z) + (1 - z) * ρ * (n - q) + n * (1 - z) * (F * z) - δ * (1 - z) ^ 2 := by
     have hL0 : 0 < 1 - z := by linarith
     have t1 : n * c0 * (1 - z) < (p - (1 - q) - E) * (1 - z) := mul_lt_mul_of_pos_right (by linarith) hL0
     have t2 : n * (c0 * z) ≤ n * ((1 - z) * (ρ + F * z)) := mul_le_mul_of_nonneg_left hc' hnpos.le
     have t3 : δ * (1 - z) * (1 - z) < E * (1 - z) := mul_lt_mul_of_pos_right hδLE hL0
     have hl : (1 - q) = ρ * q := hρ.symm
-    nlinarith
+    linarith only [t1, t2, t3, congrArg ((1 - z) * ·) hl]
   have hBl : B * (1 - q) = K * (1 - q) - (n - q) * (1 - z) * ρ := by
     have : B * (1 - q) = ρ * (q * B) := by rw [← hρ]; ring
     rw [this, hB, ← hρ]; ring
-  nlinarith
+  linarith only [H2, h20, h22, hBl]
 
 set_option maxHeartbeats 2000000 in
 /-- A120 2b: braces positive when `Q ≥ 0` -/
@@ -170,7 +179,7 @@ theorem brace_neg {p q r δ c0 F u z n : ℝ}
     (hn : n = p + q + r - 1) (hp0 : 0 < p) (hpK : p < q + r - 1) (hq1 : q ≤ 1) (hr1 : r < 1)
     (hz0 : 0 < z) (hz1 : z < 1) (hF : 0 < F) (hu0 : 0 < u) (hδ : δ = n * u)
     (hn1 : 1 < n)
-    (h5 : (p + δ) * (n * c0 + (1 - q)) < p ^ 2) (hnc : n * c0 < n - 1)
+    (h5 : (p + δ) * (n * c0 + (1 - q)) < p ^ 2)
     (hP : q - (1 - c0) * ((1 - r) + δ) ≤ q)
     (h13 : δ * (1 - z) < p * z → q * c0 * z ≤ (1 - z) * ((1 - q) + q * (F * z)))
     (hQ : q * (1 + F) - r * z < 0)
@@ -178,35 +187,42 @@ theorem brace_neg {p q r δ c0 F u z n : ℝ}
   have hq0 : 0 < q := by linarith
   have hnpos : 0 < n := by linarith
   have hδ0 : 0 < δ := by rw [hδ]; positivity
-  have hzq : q * (1 + F) < z := by nlinarith
+  have hzq : q * (1 + F) < z := by linarith only [hQ, mul_pos (sub_pos.2 hr1) hz0]
   have h1 : q * ((1 - z) - (1 - q) + q * F) ≤ (q - (1 - c0) * ((1 - r) + δ)) * (q * (1 + F) - r * z) := by
     have : q * (q * (1 + F) - r * z) ≤ (q - (1 - c0) * ((1 - r) + δ)) * (q * (1 + F) - r * z) :=
       mul_le_mul_of_nonpos_right hP hQ.le
-    nlinarith [mul_nonneg hq0.le (sub_nonneg.2 (le_of_lt hz1) : (0:ℝ) ≤ 1 - z), mul_pos hq0 hz0]
-  have h2 : n * c0 ≥ q * ((1 - z) + q * F) + (n - q) * (1 - q) := by nlinarith
-  have hLl : (1 - z) + q * F ≤ 1 - q := by nlinarith
+    linarith only [this, mul_nonneg hq0.le (mul_pos (sub_pos.2 hr1) hz0).le]
+  have h2 : n * c0 ≥ q * ((1 - z) + q * F) + (n - q) * (1 - q) := by linarith only [h1, hbr]
+  have hLl : (1 - z) + q * F ≤ 1 - q := by linarith only [hzq]
   have hnq : 0 < n - q := by linarith
-  have h3 : n * c0 ≥ n * ((1 - z) + q * F) := by nlinarith
+  have h3 : n * c0 ≥ n * ((1 - z) + q * F) := by linarith only [h2, mul_le_mul_of_nonneg_left hLl hnq.le]
   have hc3 : c0 ≥ (1 - z) + q * F := le_of_mul_le_mul_left (by linarith) hnpos
   have hLp : (1 - z) * (p + δ) < p := by
     have hh : (p + δ) * (n * (1 - z)) ≤ (p + δ) * (n * c0) :=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-        (by nlinarith [mul_nonneg hq0.le hF.le]) hnpos.le) (by positivity)
+        (by linarith only [hc3, mul_nonneg hq0.le hF.le]) hnpos.le) (by positivity)
     have h6 : 0 ≤ (p + δ) * (1 - q) := by positivity
-    have h7 : n * ((1 - z) * (p + δ)) < n * p := by nlinarith
+    have h7 : n * ((1 - z) * (p + δ)) < n * p := by linarith only [hh, h6, h5, mul_pos hp0 (show 0 < n - p by linarith only [hn, hpK, hp0])]
     exact lt_of_mul_lt_mul_left h7 hnpos.le
-  have hδL : δ * (1 - z) < p * z := by nlinarith
+  have hδL : δ * (1 - z) < p * z := by linarith only [hLp]
   have hc := h13 hδL
-  have hL0 : 0 < 1 - z := by
-    have : 1 - z ≤ 1 - q := by nlinarith
-    by_contra hh; push Not at hh; linarith
+  have hL0 : 0 < 1 - z := sub_pos.2 hz1
   have hqz : q * z ≤ 1 - q := by
-    have hk : q * ((1 - z) + q * F) * z ≤ q * c0 * z := by nlinarith [mul_pos hq0 hz0]
+    have hk : q * ((1 - z) + q * F) * z ≤ q * c0 * z := by
+      linarith only [mul_le_mul_of_nonneg_right hc3 (mul_nonneg hq0.le hz0.le)]
     have hk2 : 0 ≤ F * z * (q - (1 - z)) := by
-      apply mul_nonneg (by positivity); nlinarith
-    have : q * (1 - z) * z ≤ (1 - z) * (1 - q) := by nlinarith
-    nlinarith
-  nlinarith
+      apply mul_nonneg (by positivity)
+      linarith only [hn, hn1, hpK, hr1, hzq, mul_nonneg hq0.le hF.le]
+    have : q * (1 - z) * z ≤ (1 - z) * (1 - q) := by
+      linarith only [hc, hk, mul_nonneg hq0.le hk2]
+    exact le_of_mul_le_mul_left (by linarith only [this]) hL0
+  have hcap : n * c0 + (1 - q) < p := by
+    apply lt_of_mul_lt_mul_left _ (add_pos hp0 hδ0).le
+    linarith only [h5, mul_pos hδ0 hp0]
+  have hnq' : p ≤ n := by linarith only [hn, hpK, hp0]
+  linarith only [h2, hqz, hcap, mul_nonneg hq0.le (mul_nonneg hq0.le hF.le),
+    mul_le_mul_of_nonneg_right hnq' (sub_nonneg.2 hq1),
+    mul_lt_mul_of_pos_right (show p < q by linarith only [hpK, hr1]) hq0]
 
 set_option maxHeartbeats 2000000 in
 /-- A120 (10)/(A119 (11)): the scalar inequality on `d < 1`, from the abstract inputs -/
@@ -214,7 +230,7 @@ theorem ineq10 {p q r δ c0 F u z n : ℝ}
     (hn : n = p + q + r - 1) (hp0 : 0 < p) (hpK : p < q + r - 1) (hq1 : q ≤ 1) (hr1 : r < 1)
     (hz0 : 0 < z) (hz1 : z < 1) (hF : 0 < F) (hu0 : 0 < u) (hδ : δ = n * u)
     (hα : F * (1 - u * (1 - z)) = u) (hn1 : 1 < n) (hc0 : 0 < c0) (hc1 : c0 < 1)
-    (h5 : (p + δ) * (n * c0 + (1 - q)) < p ^ 2) (hnc : n * c0 < n - 1)
+    (h5 : (p + δ) * (n * c0 + (1 - q)) < p ^ 2)
     (hqw : q * (F * z) ≤ 1 - q)
     (h13 : δ * (1 - z) < p * z → q * c0 * z ≤ (1 - z) * ((1 - q) + q * (F * z)))
     (hPα : p * (1 - u * (1 - z)) < q - (1 - c0) * ((1 - r) + δ))
@@ -228,7 +244,7 @@ theorem ineq10 {p q r δ c0 F u z n : ℝ}
       by_contra hh; push Not at hh
       have hδ0 : 0 < δ := by rw [hδ]; have : 0 < n := by linarith
                              positivity
-      exact brace_neg hn hp0 hpK hq1 hr1 hz0 hz1 hF hu0 hδ hn1 h5 hnc
+      exact brace_neg hn hp0 hpK hq1 hr1 hz0 hz1 hF hu0 hδ hn1 h5
         (by nlinarith) h13 hQ hh
   have hid := expand_11 (p := p) (q := q) (r := r) (c0 := c0) (F := F) (u := u) (z := z) hδ hα
   have h1 : 0 ≤ (1 - c0) * (1 - r) * (r - δ) :=

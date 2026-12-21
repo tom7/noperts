@@ -67,7 +67,7 @@ theorem gaps_114m (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hκm
   have hQpos : 0 < Q := by rw [eQ]; positivity
   obtain ⟨-, hK⟩ := Minimality.A114a.sc_K hp hm hh hκ0 hθ0 hθ1 hd0 hv hpv eR k4 c2
   rw [← eL] at hK
-  have hdK0 := Minimality.A114a.sc_dK hp hm hh hκ0 hmL hθ0 hθ1 hd0 hR0 hκm hl1 hhη hu1 hv0 hv01 hv hvv0 e1 e2
+  have hdK0 := Minimality.A114a.sc_dK hp hm hh hκ0 hmL hθ0 hθ1 hd0 hR0 hκm hl1 hhη hu1 hv0 hv01 hv e1 e2
     eP eQ eB0 eR k1 k3 k4 c2 c3 q1 q2 hpv
   have hid : p * (Q - d0 * L) = p * d0 * θ * B0 - (v - p) * Q := by
     rw [eL, eB0, eQ, eP]; ring
