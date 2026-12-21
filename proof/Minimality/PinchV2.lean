@@ -331,7 +331,7 @@ theorem pinch_Vneg_freeAny' {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 theorem ob1_comp_pi24 (hO : OB1 x) : OB1 (x ∘ Minimality.T24.Sym.pi24) := by
   obtain ⟨h1, h2, h3⟩ := hO
   have c := real_inner_comm (x 2 - x 1) (x 6 - x 1)
-  refine ⟨?_, ?_, ?_⟩ <;> simp [Minimality.T24.Sym.pi24] <;> first | exact h1 | exact h2 | (rw [c]; exact h3) | exact h3
+  refine ⟨?_, ?_, ?_⟩ <;> simp [Minimality.T24.Sym.pi24] <;> first | exact h1 | exact h2 | (rw [c]; exact h3)
 
 /-- **Mirror orientation** with the shrunken named inputs (all in the `x ∘ pi24` frame). -/
 theorem pinch_Vneg_freeAny_mir' {F : S0xFac 9 s0x_S24 x} {s t : ℝ}

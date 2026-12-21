@@ -268,7 +268,7 @@ theorem j0lb_d05_ip {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5
   simpa only [real_inner_smul_right, inner_sub_right] using this
 
 theorem j0lb_d05_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hm : 0 < s + t - 1) (hs1 : s < 1)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hs1 : s < 1)
     (h5 : 1 ≤ oblX0 x 5) (hn2 : a131nC2 x s < 0)
     (hn7 : (1 - s) * (1 - vmBe x - vmGa x) < vmAl x) :
     ⟪F.N 2, x 6 - x 4⟫ < 0 ∧ ⟪F.N 8, x 0 - x 5⟫ < 0 ∧ ⟪F.N 7, x 0 - x 5⟫ < 0 ∧
@@ -403,7 +403,7 @@ theorem a131_D05 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hs1 : s < 1) (hn2 : a131nC2 x s < 0) (hn7 : (1 - s) * (1 - vmBe x - vmGa x) < vmAl x)
     (hz : vmBe x * vmB x < (1 - s) * vmAl x * vmA x) : Gen.LexAny F := by
   have hm0 : 0 < s + t - 1 := by linarith
-  obtain ⟨g2, g8, g7, g5⟩ := j0lb_d05_facets F hRA hd ht0 hm0 hs1 h5 hn2 hn7
+  obtain ⟨g2, g8, g7, g5⟩ := j0lb_d05_facets F hRA hd ht0 hs1 h5 hn2 hn7
   obtain ⟨c40, c46, c62⟩ := j0lb_d05_lex F hRA hd ht0 hs1 hz
   refine lexAny_of_view F j0lbL05 (j0lbFr0 x) j0lbRimD ({0, 1, 4, 5} : Finset (Fin 9))
     ({2, 3, 6, 7, 8} : Finset (Fin 9)) [(2, 1, .neg), (8, 0, .neg), (7, 0, .neg)]
@@ -415,7 +415,7 @@ theorem a131_D05 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 def j0lbL15 : Fin 3 → Lev := ![.pair 1 5, .pair 0 4, .pair 3 4]
 
 theorem j0lb_d15_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hm : 0 < s + t - 1)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hb : t * a131Be1 x < 1) (ha : s + t - 1 < t * a131Al1 x) :
     0 < ⟪F.N 4, x 1 - x 5⟫ ∧ ⟪F.N 8, x 1 - x 5⟫ < 0 := by
   obtain ⟨h1, h2, h3⟩ := hRA
@@ -456,7 +456,7 @@ theorem a131_D15 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (h42 : ⟪x 4, x 1 - x 5⟫ < ⟪x 2, x 1 - x 5⟫)
     (h2 : ⟪x 0, x 1 - x 5⟫ < ⟪x 2, x 1 - x 5⟫ ∨ ⟪x 6, x 1 - x 5⟫ < ⟪x 2, x 1 - x 5⟫) : Gen.LexAny F := by
   have hm0 : 0 < s + t - 1 := by linarith
-  obtain ⟨g4, g8⟩ := j0lb_d15_facets F hRA hd ht0 hm0 hb ha
+  obtain ⟨g4, g8⟩ := j0lb_d15_facets F hRA hd ht0 hb ha
   have lt : ∀ a b : Fin 7, ⟪x a, x 1 - x 5⟫ < ⟪x b, x 1 - x 5⟫ →
       LexLt3 (lexZ F j0lbL15 (j0lbFr0 x) a) (lexZ F j0lbL15 (j0lbFr0 x) b) := by
     intro a b h
@@ -509,7 +509,7 @@ theorem j0lb_f6nC {P α β γ s t nA nC : ℝ}
 
 set_option maxHeartbeats 4000000 in
 theorem j0lb_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hm : 0 < s + t - 1)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1)
     (hs1 : 1 < s) (hn2 : a131nC2 x s ≤ 0)
     (hc0 : (oblX6 x 4 - 1) * vmB x < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4))
     (hb1 : oblX2 x 4 * vmB x < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4))
@@ -718,7 +718,7 @@ theorem a131_VBCm_4rim (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hf6 : -a131nC6 x s t * vmB x < vmC x * (s + t - 1) * vmGa x) : Gen.LexAny F := by
   have hm0 : 0 < s + t - 1 := by linarith
   obtain ⟨g0, g1, g2, g3, g4, g5, g6, g7, g8⟩ :=
-    j0lb_vfacets F hRA hd ht0 hm0 hs1 hn2 hc0 hb1 ha5 hf6
+    j0lb_vfacets F hRA hd hm0 hs1 hn2 hc0 hb1 ha5 hf6
   obtain ⟨l52, l53, l36⟩ := j0lb_vlex F hRA hd ht1 hbe
   refine lexAny_of_view F j0lbLV (j0lbFrV x) j0lbRimV ({6, 7} : Finset (Fin 9))
     ({0, 1, 2, 3, 4, 5, 8} : Finset (Fin 9))

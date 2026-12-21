@@ -2107,7 +2107,7 @@ theorem Chamber29Remaining.facet023_forward_corner_coupling_bound
   have hc : 0 ≤ N.D^2*((1-N.t)*(T*⟪v,u⟫+L*⟪v,v⟫)+N.t*(T*⟪q,u⟫+L*⟪q,v⟫)) := by
     rw [show N.D^2*((1-N.t)*(T*⟪v,u⟫+L*⟪v,v⟫)+N.t*(T*⟪q,u⟫+L*⟪q,v⟫)) =
         (1-N.t)*(N.t*⟪v,w⟫)+N.t*(N.t*⟪q,w⟫) by rw [hf v,hf q]; ring]
-    convert hb using 1 <;> ring
+    convert hb using 1; ring
   have hd := nonneg_of_mul_nonneg_right hc (sq_pos_of_ne_zero N.hD)
   have hv : ⟪v,u⟫ ≤ 0 := by rw [real_inner_comm]; exact hOB.1
   have hneg := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hwall)

@@ -635,7 +635,7 @@ private theorem rho319_id_356 (Y : Fin 7 → Fin 3 → ℝ) :
     Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
 
 private theorem s319_hr_pos_of_ne (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ)
-    (hs : 0 < s) (ht : 0 < t)
+    (hs : 0 < s)
     (h3c : ∀ k : Fin 3, Y 3 k = Y 0 k + s * (Y 4 k - Y 0 k) + t * (Y 5 k - Y 0 k))
     (hcutC : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det -
       (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 4 - Y 2]).det)
@@ -928,7 +928,7 @@ private theorem s319_hr_nonneg (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ)
       · rw [hdet_rho]; simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
           Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; exact le_rfl
     · rw [rho319_id_352 Y]; exact mul_nonneg hg1' hd236_5.le
-  · exact (s319_hr_pos_of_ne Y s t hs ht h3c hcutC hd046_1 hd046_2 hd046_3 hd046_5
+  · exact (s319_hr_pos_of_ne Y s t hs h3c hcutC hd046_1 hd046_2 hd046_3 hd046_5
       hd236_0 hd236_1 hd236_4 hd236_5 hst1 hsamp j u h1 h2 hspec).le
 
 private theorem s319_hq0 (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ)
@@ -961,7 +961,7 @@ private theorem s319_hq0 (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ)
       Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
   have hr_nonneg := s319_hr_nonneg Y s t hs ht h3c hcutC hd046_1 hd046_2 hd046_3 hd046_5
     hd236_0 hd236_1 hd236_4 hd236_5 hst1 hg1' hsamp
-  have hr_pos_of_ne := s319_hr_pos_of_ne Y s t hs ht h3c hcutC hd046_1 hd046_2 hd046_3 hd046_5
+  have hr_pos_of_ne := s319_hr_pos_of_ne Y s t hs h3c hcutC hd046_1 hd046_2 hd046_3 hd046_5
     hd236_0 hd236_1 hd236_4 hd236_5 hst1 hsamp
   classical
   intro i w hw0 hw1

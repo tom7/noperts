@@ -696,7 +696,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ## pure algebra -/
 
 theorem alg17 {s t b4 b5 h n : ℝ} (hs : 0 < s) (hs1 : s < 1) (ht : 0 < t) (ht1 : t < 1) (hst : 1 < s + t)
-    (hb4 : 0 < b4) (hb5 : 0 < b5) (hb : s * b4 + t * b5 < b5) (hh : h ≤ 0) (hn : n ≤ 0)
+    (hb4 : 0 < b4) (hb5 : 0 < b5) (hb : s * b4 + t * b5 < b5) (hh : h ≤ 0)
     (hF : 0 ≤ (s - 1) * h + t * n) : b5 * h - b4 * n ≤ 0 := by
   have h45 : b4 < b5 := by
     by_contra hc; push Not at hc
@@ -709,8 +709,8 @@ theorem alg17 {s t b4 b5 h n : ℝ} (hs : 0 < s) (hs1 : s < 1) (ht : 0 < t) (ht1
   by_contra hc; push Not at hc
   nlinarith [mul_pos ht hc]
 
-theorem algA {a b c d e f A0 B0 C0 : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 1 < c) (hd : d ≤ 1) (he : 0 < e)
-    (hf : 0 < f) (hec : b * f < e * (c - 1)) (hN : (d - 1) * A0 + e * B0 + f * C0 = 0)
+theorem algA {a b c d e f A0 B0 C0 : ℝ} (ha : 0 < a) (hb : 0 < b) (hd : d ≤ 1) (he : 0 < e)
+    (hec : b * f < e * (c - 1)) (hN : (d - 1) * A0 + e * B0 + f * C0 = 0)
     (hDT : a * A0 + b * B0 + (c - 1) * C0 ≤ 0) (hMT : 0 < (a - 1) * A0 + b * B0 + c * C0) : A0 < 0 := by
   by_contra hA; push Not at hA
   have hCA : 0 < C0 - A0 := by nlinarith
@@ -770,7 +770,7 @@ theorem algC {g i j k w Y α β γ A0 C0 : ℝ} (hg : 0 < g) (hY : 0 < Y) (hw : 
   have : 0 < g * C0 := by rw [e]; exact hmain
   exact pos_of_mul_pos_right this hg.le
 
-theorem algGam {s t b4 b5 c f r : ℝ} (hs : 0 < s) (hb5 : 0 < b5) (hf : 0 < f) (hb4 : 0 < b4) (hb : s * b4 + t * b5 < b5)
+theorem algGam {s t b4 b5 c f r : ℝ} (hs : 0 < s) (hb5 : 0 < b5) (hf : 0 < f) (hb : s * b4 + t * b5 < b5)
     (hrf : f ≤ r) (hr : r = s * c + t * f) : 0 < b5 * c - b4 * f := by
   have h1 : (1 - t) * f ≤ s * c := by linarith
   have h2 : 0 < f * ((1 - t) * b5 - s * b4) := mul_pos hf (by linarith)
@@ -778,7 +778,7 @@ theorem algGam {s t b4 b5 c f r : ℝ} (hs : 0 < s) (hb5 : 0 < b5) (hf : 0 < f) 
     nlinarith [mul_le_mul_of_nonneg_left h1 hb5.le]
   exact pos_of_mul_pos_right this hs.le
 
-theorem algBeta {w a b c e f b4 b5 : ℝ} (hw : 0 < w) (ha : a < 1) (hc : 1 < c) (he : 0 < e) (hf : 0 < f)
+theorem algBeta {w a b c e f b4 b5 : ℝ} (hw : 0 < w) (ha : a < 1) (hc : 1 < c) (he : 0 < e)
     (hb4 : 0 < b4) (hec : b * f < e * (c - 1)) (hb7 : b < w * a - (c - 1)) (hγ : 0 < b5 * c - b4 * f) :
     b5 * b - b4 * e < w * (b5 * c - b4 * f) := by
   have hbw : b < w * c := by nlinarith
@@ -830,7 +830,7 @@ theorem core (A B C M N D T : ℝ³) {a b c d e f p q r w s t b4 b5 : ℝ}
   have hDT : ⟪D, T⟫ = b5 * ⟪M, D⟫ - b4 * ⟪N, D⟫ := by
     rw [hT, inner_sub_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm M D,
       real_inner_comm N D]
-  have hDTle : ⟪D, T⟫ ≤ 0 := by rw [hDT]; exact alg17 hs hs1 ht ht1 hst hb4 hb5 hb hh hn hF34
+  have hDTle : ⟪D, T⟫ ≤ 0 := by rw [hDT]; exact alg17 hs hs1 ht ht1 hst hb4 hb5 hb hh hF34
   -- coordinates of T
   have hTc : T = (b5 * (a - 1) - b4 * (d - 1)) • A + (b5 * b - b4 * e) • B + (b5 * c - b4 * f) • C := by
     rw [hT, hM, hN]; module
@@ -854,7 +854,7 @@ theorem core (A B C M N D T : ℝ³) {a b c d e f p q r w s t b4 b5 : ℝ}
     conv_lhs => rw [hM]
     simp only [inner_add_left, real_inner_smul_left]
   have hA : ⟪A, T⟫ < 0 :=
-    algA ha hb0 hc hd he hf hec (by rw [← hNr]; exact hNT) (by rw [← hDr]; exact hDTle) (by rw [← hMr]; exact hMT)
+    algA ha hb0 hd he hec (by rw [← hNr]; exact hNT) (by rw [← hDr]; exact hDTle) (by rw [← hMr]; exact hMT)
   -- Gram inequalities
   have hH2 : 0 ≤ ⟪A, A⟫ + 2 * w * ⟪A, B⟫ + w ^ 2 * ⟪B, B⟫ := by
     have := real_inner_self_nonneg (x := A + w • B)
@@ -869,8 +869,8 @@ theorem core (A B C M N D T : ℝ³) {a b c d e f p q r w s t b4 b5 : ℝ}
   have hGa := algGa hr hq hw hwp hRH' hH2
   have hK := algK (g := ⟪A, A⟫) (i := -⟪A, B⟫) (j := -⟪A, C⟫) (k := -⟪B, C⟫) (w := w) (Y := ⟪C, C⟫) hg hw
     (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
-  have hγ := algGam hs hb5 hf hb4 hb hrf hr3
-  have hβ := algBeta hw ha1 hc he hf hb4 hec hb7 hγ
+  have hγ := algGam hs hb5 hf hb hrf hr3
+  have hβ := algBeta hw ha1 hc he hb4 hec hb7 hγ
   have hC := algC (g := ⟪A, A⟫) (i := -⟪A, B⟫) (j := -⟪A, C⟫) (k := -⟪B, C⟫) (w := w) (Y := ⟪C, C⟫)
     (α := b5 * (a - 1) - b4 * (d - 1)) (β := b5 * b - b4 * e) (γ := b5 * c - b4 * f)
     (A0 := ⟪A, T⟫) (C0 := ⟪C, T⟫) hg hY hw (by linarith) (by linarith) (by linarith) hK hγ hβ
@@ -1002,7 +1002,7 @@ theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd :
   obtain ⟨k1, k2, k3, k4, k5⟩ := key
   refine ⟨k1, k2, k3, k4, k5, ?_⟩
   -- facet 0
-  have hγ := algGam hs hb5 hf hb4 hb hrf hr3
+  have hγ := algGam hs hb5 hf hb hrf hr3
   have e4 := b17_frep F 0 4
   have e5 := b17_frep F 0 5
   rw [F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)] at e4 e5

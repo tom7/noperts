@@ -338,7 +338,7 @@ private lemma P_eq_orig {a b h c e k ν v : ℝ}
 
 /-- Standalone polynomial identity relating `N(x, y)` to the `neg` margin of `RegionPlanar`. -/
 private lemma N_eq_orig {a b h c e k ν v : ℝ}
-    (ha : a ≠ 0) (hh : h ≠ 0) (hg : 1 + c - k ≠ 0) (hge : 1 + c - k + e ≠ 0) :
+    (hh : h ≠ 0) (hg : 1 + c - k ≠ 0) (hge : 1 + c - k + e ≠ 0) :
     let g := 1 + c - k
     let A := a / h
     let D := A - 1
@@ -363,7 +363,7 @@ private lemma N_eq_orig {a b h c e k ν v : ℝ}
   rw [h1R]
   have hg' : g ≠ 0 := hg
   have hge' : g + e ≠ 0 := hge
-  field_simp [hh, hg', hge', ha]
+  field_simp [hh, hg', hge']
   dsimp [g]; ring
 
 /-- Standalone helper: positivity of `P(x, y)` on the strip `[0, B) × [T - λx, W]`. -/
@@ -835,7 +835,7 @@ theorem neg_of_kge1_ece {a b h c e k s t : ℝ}
   have hN_eq : N x y * (h * h / ((1 - R) * (1 - R))) =
       a * ((k * b + h * e - (k * a - h * c) * ν) * (e + c * ν + (1 - k) * v)) -
         (c * ((1 - b - h * v + a * ν) * (b - a * ν)) + a * (h * c + a * (1 - k)) * (ν * (e + c * ν - k * v))) :=
-    N_eq_orig ha.ne' hh.ne' hg.ne' hge.ne'
+    N_eq_orig hh.ne' hg.ne' hge.ne'
   have hN_pos : 0 < N x y :=
     N_pos_of_tri hlam hT_lt_W hx0_def
       (by simpa [N] using hN_0T) (by simpa [N] using hN_0W) (by simpa [N] using hN_x0W)

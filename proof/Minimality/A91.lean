@@ -844,7 +844,7 @@ theorem wall_s_ge' (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s) : Gen.SplitAny
       · rw [n2]; simp
       · rw [inner_neg_right, F.inner_sub, F.zero 2 0 (by decide)]
         linarith [F.neg 2 1 (by decide)]
-    · exact (Tdet36A c).2 (by obtain ⟨h1, -⟩ := L0_facts a.1 a.2.1 a.2.2.2 hG; simp only [sdOf] at h1 ⊢; unfold WallEdges.hh at h1; linarith)
+    · exact (Tdet36A F).2 (by obtain ⟨h1, -⟩ := L0_facts a.1 a.2.1 a.2.2.2 hG; simp only [sdOf] at h1 ⊢; unfold WallEdges.hh at h1; linarith)
 
 
 /-- `A89.resRefl3_of` without `A89.Trans15`: the `s >= 1` branch is `wall_s_ge'` (z6 > 0 from ¬LexAny). -/

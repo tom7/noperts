@@ -272,7 +272,7 @@ example : ∃ (x : Fin 7 → ℝ³) (s t : ℝ), x 5 ≠ x 0 ∧ 1 < s ∧ 0 < t
     norm_num at this
   · norm_num
   · norm_num
-  · ext i; fin_cases i <;> simp <;> norm_num
+  · ext i; fin_cases i <;> simp; norm_num
   · simp []
   · simp [PiLp.inner_apply, Fin.sum_univ_three]
 

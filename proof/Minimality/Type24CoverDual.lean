@@ -81,7 +81,7 @@ private theorem pairVec_off_nonpos {a b : Fin 3} (hab : a ≠ b) {u w : ℝ} (hu
     pairVec a b u w i * pairVec a b u w j ≤ 0 := by
   fin_cases a <;> fin_cases b <;> first | exact absurd rfl hab |
     (fin_cases i <;> fin_cases j <;> first | exact absurd rfl hij |
-      (simp [pairVec] <;> nlinarith))
+      (simp [pairVec, mul_nonneg hu hw, mul_nonneg hw hu]))
 
 private theorem pairVec_ne_zero {a b : Fin 3} (hab : a ≠ b) {u w : ℝ} (hpos : 0 < u ∨ 0 < w) :
     rankOne (pairVec a b u w) ≠ 0 := by

@@ -17,11 +17,12 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
 /-- Pure algebra of fact `z5 < z0` at view 34.  `a = |p|^2`, `P = <p, x4 - x0>`, `p = x5 - x0`,
 `R = <p, x6 - x0>`, `T = <p, x5 - x3>`; `u = x4 - x3` has `<p,u> = (1-s) P - t a`,
 and `T = (1-t) a - s P` (when `<p, x3 - x2> = 0`). -/
-theorem core50 (a P R s t α : ℝ) (ha : 0 < a) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
+theorem core50 (a P R s t α : ℝ) (ha : 0 < a) (hs : 0 < s) (hst : 1 < s + t)
     (hT : (1 - t) * a - s * P ≤ 0) (hα : 0 ≤ α) (hR : R ≤ 0) (hP : P = α * R) :
     (1 - s) * P - t * a < 0 := by
   rcases le_or_gt s 1 with h | h
   · have : P ≤ 0 := by rw [hP]; exact mul_nonpos_of_nonneg_of_nonpos hα hR
+    have ht : 0 < t := by nlinarith [mul_nonneg hs.le (neg_nonneg.2 this)]
     nlinarith [mul_nonneg (sub_nonneg.2 h) (neg_nonneg.2 this), mul_pos ht ha]
   · -- s (F) = (1-s) sP - s t a <= (1-s)(1-t) a - s t a = (1 - s - t) a < 0
     have h1 : (1 - s) * (s * P) ≤ (1 - s) * ((1 - t) * a) := by
@@ -75,7 +76,7 @@ theorem seam34_z5_lt_z0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : �
     rw [e3, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right]
   have k4 : ⟪x 5 - x 0, x 4 - x 0⟫ = α * ⟪x 5 - x 0, x 6 - x 0⟫ := by
     rw [hq, inner_add_right, inner_smul_right, inner_smul_right, hw]; ring
-  have := core50 _ _ _ s t α ha hs ht hst (by linarith) hα ha56 k4
+  have := core50 _ _ _ s t α ha hs hst (by linarith) hα ha56 k4
   rw [← sub_neg, ← inner_sub_left, k1]; exact this
 
 /-- **Fact `z5 < z6` at view 34**: `z5 < z0` and `z0 ≤ z6` (seam hyp `h43`). -/

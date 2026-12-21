@@ -85,7 +85,7 @@ theorem allOKPMZS : ∀ ch ∈ rowsPMZS, ∀ n ∈ ch, allDPMZS n = true := by
 variable {x : Fin 7 → ℝ³}
 
 /-- The class literals of core PMZS are true when the four class brackets have the signs `+---`. -/
-theorem unitsPMZS_true (F : S0xFac 8 V2.fIdx x) (h0 : 0 < det3 (x 1 - x 0) (x 2 - x 0) (x 6 - x 0)) (h1 : det3 (x 1 - x 0) (x 3 - x 0) (x 4 - x 0) < 0) (h2 : det3 (x 2 - x 1) (x 3 - x 1) (x 4 - x 1) < 0) (h3 : det3 (x 3 - x 2) (x 4 - x 2) (x 6 - x 2) < 0) :
+theorem unitsPMZS_true (F : S0xFac 8 V2.fIdx x) (h0 : 0 < det3 (x 1 - x 0) (x 2 - x 0) (x 6 - x 0)) (h1 : det3 (x 1 - x 0) (x 3 - x 0) (x 4 - x 0) < 0) (h3 : det3 (x 3 - x 2) (x 4 - x 2) (x 6 - x 2) < 0) :
     ∀ l ∈ unitsPMZS, evalW (rhoW (geoF F)) l = true := by
   intro l hl
   have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
@@ -181,7 +181,6 @@ theorem clausePMZS_true (F : S0xFac 8 V2.fIdx x) (h : ¬ ZShape16 x F) : HoldsW 
 theorem rupert_of_core_dataPMZS (hU : CoreUnsat rowsPMZS) : Core16Z 1 (-1) (-1) (-1) := by
   intro y F hC h1 h2 h3 h4 hA
   exact caseSKX_of_unsat chunksPMZS rowsPMZS unitsPMZS clausePMZS hU allOKPMZS F hC
-    (unitsPMZS_true F (by simp only [br16] at h1 h2 h3 h4; linarith) (by simp only [br16] at h1 h2 h3 h4; linarith)
-      (by simp only [br16] at h1 h2 h3 h4; linarith) (by simp only [br16] at h1 h2 h3 h4; linarith)) (clausePMZS_true F hA)
+    (unitsPMZS_true F (by simp only [br16] at h1 h2 h3 h4; linarith) (by simp only [br16] at h1 h2 h3 h4; linarith) (by simp only [br16] at h1 h2 h3 h4; linarith)) (clausePMZS_true F hA)
 
 end Minimality.H16K.SAT

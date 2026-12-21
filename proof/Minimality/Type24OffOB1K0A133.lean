@@ -290,8 +290,8 @@ theorem a133_Q57_tie_qa_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x
   have hC0 := hC.ne'
   have hAC : ⟪x 0 - x 4, x 6 - x 4⟫ = 0 := by rw [real_inner_comm]; exact hCA
   have hBC : ⟪x 3 - x 4, x 6 - x 4⟫ = 0 := by rw [real_inner_comm]; exact hCB
-  have hb : vmBe x * vmB x = ⟪x 2 - x 4, x 3 - x 4⟫ := by unfold vmBe; field_simp <;> ring
-  have hg : vmGa x * vmC x = ⟪x 2 - x 4, x 6 - x 4⟫ := by unfold vmGa; field_simp <;> ring
+  have hb : vmBe x * vmB x = ⟪x 2 - x 4, x 3 - x 4⟫ := by unfold vmBe; field_simp
+  have hg : vmGa x * vmC x = ⟪x 2 - x 4, x 6 - x 4⟫ := by unfold vmGa; field_simp
   have hB' : ⟪x 3 - x 4, x 3 - x 4⟫ = vmB x := rfl
   have hC' : ⟪x 6 - x 4, x 6 - x 4⟫ = vmC x := rfl
   have key : ∀ y, ⟪y, qU x⟫ = -(1 / vmB x) * ⟪y, x 3 - x 4⟫ - (1 / vmC x) * ⟪y, x 6 - x 4⟫ := by
@@ -620,7 +620,7 @@ theorem a133_V05m_alg (a eA eB c p : ℝ³) (α β γ t m : ℝ) (hB : t • a =
 theorem a133_V05m_kaff (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (ht : t ≠ 0) : vmAl x = (s + t - 1) * vmBe x := by
+    : vmAl x = (s + t - 1) * vmBe x := by
   obtain ⟨hCA, hCB⟩ := vm_orth hc hdec
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
   have hp := vm_span F hc hRA hdec (x 2 - x 4)
@@ -639,7 +639,7 @@ theorem a133_V05m_D1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     t ^ 2 * ⟪x 5 - x 2, x 0 - x 5⟫ = (1 - t * vmBe x) * ((1 - s) * ((s + t - 1) * vmA x) - vmB x) := by
   have hA := (vm_ABC_pos F).1
   have hB := (vm_ABC_pos F).2.1
-  have kaff := a133_V05m_kaff F hkJ hc hRA hdec ht
+  have kaff := a133_V05m_kaff F hkJ hc hRA hdec
   have hB' := a133_V05m_dvec hdec
   have eX : t * ⟪x 5 - x 4, x 0 - x 4⟫ = (s + t - 1) * vmA x :=
     a133_V05m_tA _ _ _ t (s + t - 1) hB' ((real_inner_comm _ _).trans hRA)
@@ -660,7 +660,7 @@ theorem a133_V05m_D1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 
 /-- `⟪x5 - x2, x4 - x6⟫ = vmGa * vmC`. -/
 theorem a133_V05m_D2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 5 - x 2, x 4 - x 6⟫ = vmGa x * vmC x := by
   obtain ⟨hCA, -⟩ := vm_orth hc hdec
   have hac : ⟪x 6 - x 4, x 5 - x 4⟫ = 0 := by
@@ -717,7 +717,7 @@ theorem a133_V05m_z25 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have ht : t ≠ 0 := ht0.ne'
   have hq := a133_V05m_qb F hkJ hc hRA hdec ht0 hDK
   have hD := a133_V05m_D1 F hkJ hc hRA hdec ht
-  have hD2 := a133_V05m_D2 F hc hRA hdec
+  have hD2 := a133_V05m_D2 F hc hdec
   have hgam := vm_gamma_pos F hc hRA hdec
   have hC := (vm_ABC_pos F).2.2
   have hBp := (vm_ABC_pos F).2.1
@@ -881,7 +881,7 @@ theorem a133_V25346_tau_lt {ρ τ tlo thi a4 k6 : ℝ} (h4 : 1 < a4) (hτ : τ =
 /-! ### K2-B window, facets 2, 6, 7, rim -/
 
 theorem a133_V25346_win {s t a4 k A B ρ τ rmin rmax tlo thi : ℝ}
-    (hs : 0 < s) (hs1 : s < 1) (ht1 : t < 1) (hst : 1 < s + t) (h4 : 1 < a4) (hk : 0 < k)
+    (hs1 : s < 1) (ht1 : t < 1) (hst : 1 < s + t) (h4 : 1 < a4) (hk : 0 < k)
     (hA : 0 < A) (hB : 0 < B)
     (hrmin : rmin = (1 - s) / (1 + ((a4 - 1) / a4) * k)) (hrmax : rmax = (1 - t) * B / ((s + t - 1) * A))
     (hρ : ρ = (rmin + rmax) / 2) (htlo : tlo = (1 - s - ρ) / k)
@@ -929,7 +929,7 @@ theorem a133_V25346_hal (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - 
     by_contra hn
     nlinarith [mul_nonneg hc2.le (sub_nonneg.2 (not_lt.1 hn))]
 
-theorem a133_V25346_kC (F : S0xFac 9 s0x_S24 x) (k : Fin 9) {t m k6 : ℝ} {α β γ f0 f3 f4 f6 nA : ℝ}
+theorem a133_V25346_kC {t m k6 : ℝ} {α β γ f0 f3 f4 f6 nA : ℝ}
     (hga : 0 < γ) (hal : α = m * β) (hk : k6 * γ = t * β - 1) (e2 : -f4 = α * nA + β * (f3 - f4) + γ * (f6 - f4))
     (h3 : m * nA = (1 - t) * f4 ∧ f3 = 0) : f6 - f4 = f4 * k6 := by
   obtain ⟨hnA, hf3⟩ := h3
@@ -1042,7 +1042,7 @@ theorem a133_V25346_vals (F : S0xFac 9 s0x_S24 x) {s t ρ τ : ℝ} (hc : K0Ch64
 /-- The rim atoms (first coordinate) of the K2-B view. -/
 theorem a133_V25346_rim (F : S0xFac 9 s0x_S24 x) {s t ρ τ : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (ht0 : 0 < t) (hm : 0 < s + t - 1) (hga : 0 < vmGa x) (hal : vmAl x = (s + t - 1) * vmBe x)
+    (ht0 : 0 < t) (hga : 0 < vmGa x) (hal : vmAl x = (s + t - 1) * vmBe x)
     (hbe : 1 < t * vmBe x) (hτ0 : 0 < τ) (hrm : ρ * ((s + t - 1) * vmA x) < (1 - t) * vmB x) :
     LexLt3 (lexZ F a2L ![ρ • (x 0 - x 4) - (x 3 - x 4) - τ • (x 6 - x 4), 0, 0] 2)
       (lexZ F a2L ![ρ • (x 0 - x 4) - (x 3 - x 4) - τ • (x 6 - x 4), 0, 0] 5) ∧
@@ -1092,10 +1092,10 @@ theorem a133_V25346 (F : S0xFac 9 s0x_S24 x)
   have hga := vm_gamma_pos F hc hRA hdec
   obtain ⟨hal, hbe⟩ := a133_V25346_hal F hkJ hc hRA hdec ht0 hB3 hDK
   have hk6 : 0 < wKap6 x t := div_pos (by linarith) hga
-  obtain ⟨hρ0, hρ1, hrm, hτ0, hτk, hwin⟩ := a133_V25346_win hs hs1 ht1 hst h4 hk6 hA hB hrmin hrmax hρ htlo
+  obtain ⟨hρ0, hρ1, hrm, hτ0, hτk, hwin⟩ := a133_V25346_win hs1 ht1 hst h4 hk6 hA hB hrmin hrmax hρ htlo
     hthi hτ hw1 hw2 hw3
   have hta := a133_V25346_tau_lt h4 hτ hw3 hthi
-  obtain ⟨l25, l53, l34, l64⟩ := a133_V25346_rim F hc hRA hdec ht0 hm hga hal hbe hτ0 hrm
+  obtain ⟨l25, l53, l34, l64⟩ := a133_V25346_rim F hc hRA hdec ht0 hga hal hbe hτ0 hrm
   refine lexAny_of_view F a2L ![ρ • (x 0 - x 4) - (x 3 - x 4) - τ • (x 6 - x 4), 0, 0] a133c a2U a2Dn a2ff
     ⟨a133_V25346_s0 F hf0, a133_V25346_s1 F hf1, a133_V25346_s2 F hc hRA hdec hga hal hwin,
       a133_V25346_s3 F hτ0, a133_V25346_s4 F, a133_V25346_s5 F h34 hta,

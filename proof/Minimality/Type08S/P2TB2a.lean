@@ -60,7 +60,7 @@ theorem pic_K2T {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c c' d) (hT : I
     refine kD_pos hκ (L := ⟪(nfShape08 d E₁ E₂ E₃ θ 5) - (nfShape08 d E₁ E₂ E₃ θ 2), e1⟫) (Y := ⟪(nfShape08 d E₁ E₂ E₃ θ 3) - (nfShape08 d E₁ E₂ E₃ θ 2), e2⟫) (P := θ 0 * θ 3) ?_ hL hr
       (mul_pos p0 p3)
     linear_combination h2 - h1
-  have T1 := tgt_nf d E₁ E₂ E₃ θ hF hκ hkD hu ((nfShape08 d E₁ E₂ E₃ θ 2)) 3 4 3 5 _ (by simp [ddet, cp08]; try ring) t3
+  have T1 := tgt_nf d E₁ E₂ E₃ θ hF hκ hkD hu ((nfShape08 d E₁ E₂ E₃ θ 2)) 3 4 3 5 _ (by simp [ddet, cp08]; ring) t3
   have T2 := tgt_nf d E₁ E₂ E₃ θ hF hκ hkD hu ((nfShape08 d E₁ E₂ E₃ θ 2)) 2 3 2 4 _ (by simp [ddet, cp08]) t6
   have T3 := tgt_eq d E₁ E₂ E₃ θ hF hu ((nfShape08 d E₁ E₂ E₃ θ 2)) 2 5 2 1 (θ 0 * θ 5) (by simp [ddet, cp08])
   have T4 := tgt_eq d E₁ E₂ E₃ θ hF hu ((nfShape08 d E₁ E₂ E₃ θ 2)) 2 5 2 4 (θ 0) (by simp [ddet, cp08])

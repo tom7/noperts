@@ -183,9 +183,9 @@ theorem j0ld_W_case2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 /-- W extended to `t = 1` (`s < 1`): `x > max(x0, x2, x7)`, and `n_{C,6} >= 0` or `alpha_2 + gamma_2 > m`. -/
 theorem a132_W_t1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
-    (hs1 : s < 1) (ht1 : t = 1) (hbg : 1 < vmBe x + vmGa x)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (h4 : 1 ≤ oblX0 x 4)
+    (hs1 : s < 1) (ht1 : t = 1)
     (hx0 : 0 < oblX6 x 4 ∧ (1 - oblX6 x 4) * vmA x < oblX6 x 4 * vmC x)
     (hx2 : a131nC2 x s < 0 → -a131nC2 x s * vmA x < vmGa x * vmC x)
     (hx7 : vmAl x * vmA x < vmC x * (vmBe x + vmGa x - 1))
@@ -198,7 +198,7 @@ theorem a132_W_t1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 set_option maxHeartbeats 4000000 in
 theorem j0ld_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hm : 0 < s + t - 1)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1)
     (hf2 : vmC x * vmGa x * (1 - s) + vmB x * a131nC2 x s < 0)
     (hc0 : (oblX6 x 4 - 1) * vmB x < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4))
     (hb1 : oblX2 x 4 * vmB x < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4))
@@ -337,7 +337,7 @@ theorem j0ld_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 
 theorem j0ld_bg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (ht1 : t ≤ 1) : 1 < vmBe x + vmGa x := by
   obtain ⟨h1, h2, h3⟩ := hRA
   have hc : K0Ch64 x := ⟨h1, h2⟩
@@ -367,7 +367,7 @@ theorem j0ld_vlex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     LexLt3 (lexZ F j0ldL (j0ldFr x) 6) (lexZ F j0ldL (j0ldFr x) 3) ∧
     LexLt3 (lexZ F j0ldL (j0ldFr x) 3) (lexZ F j0ldL (j0ldFr x) 5) ∧
     LexLt3 (lexZ F j0ldL (j0ldFr x) 6) (lexZ F j0ldL (j0ldFr x) 2) := by
-  have hbg := j0ld_bg F hRA hd hs ht0 hst ht1
+  have hbg := j0ld_bg F hRA hd ht0 hst ht1
   obtain ⟨h1, h2, h3⟩ := hRA
   have hc : K0Ch64 x := ⟨h1, h2⟩
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
@@ -449,7 +449,7 @@ theorem j0ld_VBCp_core (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hf2 : vmC x * vmGa x * (1 - s) + vmB x * a131nC2 x s < 0) : Gen.LexAny F := by
   have hm0 : 0 < s + t - 1 := by linarith
   obtain ⟨g0, g1, g2, g3, g4, g5, g6, g7, g8⟩ :=
-    j0ld_vfacets F hRA hd ht0 hm0 hf2 hc0 hb1 ha5 hf6
+    j0ld_vfacets F hRA hd hm0 hf2 hc0 hb1 ha5 hf6
   obtain ⟨l63, l35, l62⟩ := j0ld_vlex F hRA hd hs ht0 hst ht1
   refine lexAny_of_view F j0ldL (j0ldFr x) j0lbRimV ({6, 7} : Finset (Fin 9))
     ({0, 1, 2, 3, 4, 5, 8} : Finset (Fin 9))
@@ -462,7 +462,7 @@ theorem j0ld_VBCp_core (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 (facet 2 edge-on, lex-up at the second level, so the cycle changes to `0 2 6 3 5`, which is not unimodal) is excluded. -/
 theorem a132_VBCp_ext_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (ht1 : t ≤ 1)
+    (ht1 : t ≤ 1)
     (hc0 : (oblX6 x 4 - 1) * vmB x < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4))
     (hb1 : oblX2 x 4 * vmB x < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4))
     (ha5 : oblX0 x 4 * vmB x < vmC x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)))
@@ -538,7 +538,7 @@ theorem j0ld_z1w (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   have hn' : a131Al1 x + a131Ga1 x < 1 := not_le.1 hn
   nlinarith [mul_pos (neg_pos.2 g4) (sub_pos.2 hn'), mul_nonneg hbp.le (neg_nonneg.2 nB)]
 
-theorem j0ld_lex01w (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+theorem j0ld_lex01w (F : S0xFac 9 s0x_S24 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x) (hC : 0 < vmC x)
     (hF : 0 < a131Be1 x) (ht0 : 0 < t) (h : 1 ≤ ⟪x 1 - x 4, lacU x⟫) :
     LexLt3 (lexZ F lacL (lacFr x) 0) (lexZ F lacL (lacFr x) 1) := by
@@ -589,7 +589,7 @@ theorem j0ld_lac_core (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
           [[(3, 6)], [(6, 0)], [(3, 2)]] ⟨l36, l60, l32⟩ (by decide)
   have hR1 : ∀ (_ : LexPos3 (-⟪F.N 0, lacU x⟫) (-⟪F.N 0, x 3 - x 4⟫) (-⟪F.N 0, x 0 - x 4⟫)),
       oblX2 x 4 ≤ s * oblX2 x 4 + t * oblX2 x 5 → Gen.LexAny F := fun l0 hb => by
-    have l01 := j0ld_lex01w F hc hRA' I hA hB hC (lac_b1pos F hc hRA' hd) ht0 (j0ld_z1w F hc hRA' hd hb)
+    have l01 := j0ld_lex01w F hRA' I hA hB hC (lac_b1pos F hc hRA' hd) ht0 (j0ld_z1w F hc hRA' hd hb)
     exact lexAny_of_view F lacL (lacFr x) lacR1
         ({1, 5, 7} : Finset (Fin 9)) ({0, 2, 3, 4, 6, 8} : Finset (Fin 9))
         [(1, 0, SignType.pos), (3, 0, SignType.neg), (5, 0, SignType.pos), (7, 0, SignType.pos),
@@ -619,11 +619,11 @@ theorem j0ld_lac_core (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 /-- L_AC Subcase A extended to `s < 1`. -/
 theorem a132_LAC_A (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hs1 : s < 1)
-    (hn6 : a131nC6 x s t < 0) (hn2 : a131nC2 x s < 0) (hx2 : vmC x * vmGa x < -a131nC2 x s * vmA x)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (h4 : 1 ≤ oblX0 x 4)
+    (hn6 : a131nC6 x s t < 0) (hx2 : vmC x * vmGa x < -a131nC2 x s * vmA x)
     (hx6 : 1 < t → vmC x * ((t - 1) * vmGa x) < -a131nC6 x s t * vmA x)
-    (hx7 : vmC x * (vmBe x + vmGa x - 1) < vmAl x * vmA x) (hag : 1 ≤ vmAl x + vmGa x)
+    (hx7 : vmC x * (vmBe x + vmGa x - 1) < vmAl x * vmA x)
     (hf : 0 < oblX6 x 4 * vmC x + (oblX6 x 4 - 1) * vmA x ∨ oblX2 x 4 ≤ s * oblX2 x 4 + t * oblX2 x 5) : Gen.LexAny F := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
   have hga : 0 < vmGa x := by
@@ -637,9 +637,8 @@ theorem a132_LAC_A (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 /-- L_AC Subcase C extended to `s < 1`. -/
 theorem a132_LAC_C (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hs1 : s < 1) (ht1 : 1 < t)
-    (hn6 : a131nC6 x s t < 0) (hbg : 1 < vmBe x + vmGa x)
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
+    (h4 : 1 ≤ oblX0 x 4) (ht1 : 1 < t)
     (hx0 : 0 < oblX6 x 4 ∧ (1 - oblX6 x 4) * vmA x < oblX6 x 4 * vmC x)
     (hx2 : a131nC2 x s < 0 → -a131nC2 x s * vmA x < vmGa x * vmC x)
     (hx6 : -a131nC6 x s t * vmA x < (t - 1) * vmGa x * vmC x)

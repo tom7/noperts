@@ -126,7 +126,7 @@ theorem extra_K2T {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c c' d) (hT :
     have hn := det3_nfd d E₁ E₂ E₃ θ 4 6 4 1 2 3
     have hq : ddet (fun k => cp08 θ 6 k - cp08 θ 4 k) (fun k => cp08 θ 1 k - cp08 θ 4 k)
         (fun k => cp08 θ 3 k - cp08 θ 2 k) = θ 2 * θ 4 := by
-      simp [ddet, cp08]; try ring
+      simp [ddet, cp08]; ring
     rw [hq] at hn
     simp only [h66] at hn
     rw [hdet] at hn

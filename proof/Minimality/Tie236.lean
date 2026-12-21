@@ -642,13 +642,19 @@ theorem wallA_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN2 : ⟪F.N 2,
   rcases h with h | h | h
   · exact gen_closer F c4b (by norm_num) c4b_inj _ _ hcyc _ _ _ hU hD [(0, 1), (3, 0)]
       (by intro p hp; simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
-          rcases hp with rfl | rfl; exact ll26 F; exact h) (by decide)
+          rcases hp with rfl | rfl
+          · exact ll26 F
+          · exact h) (by decide)
   · exact gen_closer F c4b (by norm_num) c4b_inj _ _ hcyc _ _ _ hU hD [(0, 1), (1, 2)]
       (by intro p hp; simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
-          rcases hp with rfl | rfl; exact ll26 F; exact h) (by decide)
+          rcases hp with rfl | rfl
+          · exact ll26 F
+          · exact h) (by decide)
   · exact gen_closer F c4b (by norm_num) c4b_inj _ _ hcyc _ _ _ hU hD [(0, 1), (3, 2)]
       (by intro p hp; simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
-          rcases hp with rfl | rfl; exact ll26 F; exact h) (by decide)
+          rcases hp with rfl | rfl
+          · exact ll26 F
+          · exact h) (by decide)
 
 /-- **Wall `N4 = 0`, `N2 >= 0`, rim `2 - 6 - 0 - 5`, view `(V236, x2 - x6, -N7)`**. -/
 theorem wallB_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN4 : ⟪F.N 4, Vv x⟫ = 0)
@@ -690,13 +696,19 @@ theorem wallB_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN4 : ⟪F.N 4,
   rcases h with h | h | h
   · exact gen_closer F c4a (by norm_num) c4a_inj _ _ hcyc _ _ _ hU hD [(1, 0), (0, 3)]
       (by intro p hp; simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
-          rcases hp with rfl | rfl; exact ll62 F; exact h) (by decide)
+          rcases hp with rfl | rfl
+          · exact ll62 F
+          · exact h) (by decide)
   · exact gen_closer F c4a (by norm_num) c4a_inj _ _ hcyc _ _ _ hU hD [(1, 0), (2, 1)]
       (by intro p hp; simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
-          rcases hp with rfl | rfl; exact ll62 F; exact h) (by decide)
+          rcases hp with rfl | rfl
+          · exact ll62 F
+          · exact h) (by decide)
   · exact gen_closer F c4a (by norm_num) c4a_inj _ _ hcyc _ _ _ hU hD [(1, 0), (2, 3)]
       (by intro p hp; simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
-          rcases hp with rfl | rfl; exact ll62 F; exact h) (by decide)
+          rcases hp with rfl | rfl
+          · exact ll62 F
+          · exact h) (by decide)
 
 /-- **Wall `N2 = 0`, `N4 >= 0`, view `(V236, x0 - x2, x6 - x2)`** (Astra A24: `O > P`, `(x0 - x2).E < 0`):
 rim `2 - 6 - 4 - 0` with `6 < 2` at level 2 and `2 < 0` by depth. -/
@@ -743,7 +755,9 @@ theorem wallC_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN2 : ⟪F.N 2,
       linarith)
   exact gen_closer F c4b (by norm_num) c4b_inj _ _ hcyc _ _ _ hU hD [(1, 0), (0, 3)]
     (by intro p hp; simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
-        rcases hp with rfl | rfl; exact l62; exact ll_of_lt hPO) (by decide)
+        rcases hp with rfl | rfl
+        · exact l62
+        · exact ll_of_lt hPO) (by decide)
 
 /-- **Wall `N4 = 0`, `N2 >= 0`, view `(V236, x0 - x6, x2 - x6)`**: the mirror of `wallC_close`. -/
 theorem wallD_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN4 : ⟪F.N 4, Vv x⟫ = 0)
@@ -795,7 +809,9 @@ theorem wallD_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN4 : ⟪F.N 4,
   have l60 : LL x (Vv x) (x 0 - x 6) (x 2 - x 6) 6 0 := ll_of_lt (by linarith)
   exact gen_closer F c4a (by norm_num) c4a_inj _ _ hcyc _ _ _ hU hD [(0, 1), (1, 2)]
     (by intro p hp; simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
-        rcases hp with rfl | rfl; exact l26; exact l60) (by decide)
+        rcases hp with rfl | rfl
+        · exact l26
+        · exact l60) (by decide)
 
 /-! ## the residues and the leaf -/
 

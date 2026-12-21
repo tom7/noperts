@@ -188,7 +188,7 @@ lemma rho1_closure_lam0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s
   have N5 : cr3 (y (2 + 1) - y 2) (Y 2 - y 2) = (1:ℝ) • n5 := by
     rw [hy2, hy21]; funext i; fin_cases i <;> simp [cr3, n5, w, p, q, r, H.hY2, H.hY6] <;> ring
   have N6 : cr3 (y (3 + 1) - y 3) (Y 1 - y 3) = (1:ℝ) • n6 := by
-    rw [hy3, hy31]; funext i; fin_cases i <;> simp [cr3, n6, H.hY0, H.hY1, H.hY6] <;> ring
+    rw [hy3, hy31]; funext i; fin_cases i <;> simp [cr3, n6, H.hY0, H.hY1, H.hY6]
   have hd5 : dotp n5 ρ = 0 := by simp only [dotp, n5, ρ, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; simp; ring
   have hd6 : dotp n6 ρ = 0 := by simp only [dotp, n6, ρ, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; simp
   have hcones : ∀ (a b : Fin 3 → ℝ), 0 < (Matrix.of ![a, b, ρ]).det →

@@ -363,7 +363,7 @@ theorem split_Vpos_114n (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) *
     (hV : 0 < Minimality.A101.V3 x F) : Gen.SplitAny F := by
   obtain ⟨ha, hDN⟩ := Vpos_core_101b c hV
   obtain ⟨hx, hy, hf, n2, n6, n8⟩ := wallM_facings_101b c.c.N ha c.ht
-  obtain ⟨g25, g53, g34, g46⟩ := wallM_dets_101b c.c.N ha hDN c.ht
+  obtain ⟨g25, g53, g34, g46⟩ := wallM_dets_101b c.c.N hDN c.ht
   obtain ⟨h25, h56, h54, h53⟩ := M_gaps_114n c hp
   have h21 := z21_nonneg_101b c
   simp only [zM] at h25 h56 h54 h53

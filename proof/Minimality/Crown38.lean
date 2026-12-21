@@ -733,7 +733,7 @@ theorem T_all_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (
   obtain ⟨k1, k2, k3, k4, k5⟩ := key
   refine ⟨k1, k2, k3, k4, k5, ?_⟩
   -- facet 0
-  have hγ := algGam hs hb5 hf hb4 hb hrf hr3
+  have hγ := algGam hs hb5 hf hb hrf hr3
   have e4 := b17_frep F 0 4
   have e5 := b17_frep F 0 5
   rw [F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)] at e4 e5
@@ -846,7 +846,7 @@ theorem m62_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (h9
   rw [real_inner_comm] at e
   nlinarith [mul_pos hβ h8]
 
-theorem a_lt_one_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1)
+theorem a_lt_one_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t)
     (hs1 : s < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0) (hn : ⟪x 5 - x 0, x 4 - x 6⟫ ≤ 0)
     (hF34 : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫) : Yf x 4 0 < 1 := by
@@ -922,7 +922,7 @@ theorem d1res_open38_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F
     have e : x 4 - x 6 = (x 4 - x 0) - (x 6 - x 0) := by abel
     rw [e, inner_sub_right, real_inner_comm (x 4 - x 0) (x 5 - x 0), real_inner_comm (x 6 - x 0) (x 5 - x 0)]
     linarith
-  have ha1 := a_lt_one_c hF hd hs1 hb4 ht1 hh hn hF34
+  have ha1 := a_lt_one_c hF hs1 hb4 ht1 hh hn hF34
   obtain ⟨hA, hB, hC, -, -⟩ := T_signs_c hF hd hs1 ha1 hb4 ht1 hb53 hh hn hF34
   have hN0 := T_n0_c hF hd hs1 ha1 hb4 ht1 hb53 hh hn hF34
   have eT : Tstar x = A35T.Tv x := rfl

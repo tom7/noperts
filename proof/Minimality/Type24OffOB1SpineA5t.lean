@@ -301,15 +301,15 @@ theorem spa5b_S3f {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
         rw [w4]; nlinarith [mul_pos (neg_pos.2 hα) hg0, mul_pos hβ (neg_pos.2 hc)]
       nlinarith [mul_pos (sub_pos.2 hP) (neg_pos.2 h4n), mul_pos (sub_pos.2 hb1) hwB]
   -- facets
-  obtain ⟨k1, hk1, e1⟩ := spa5b_N1_eq hd hdec ht hx1 C
-  obtain ⟨k4, hk4, e4⟩ := spa5b_N4_eq hd hdec ht hx1 C
-  obtain ⟨k2, hk2, e2⟩ := spa5b_N2_eq hd hdec ht hx1 C
-  have f7 := spa5b_N7_neg hd hdec ht hx1 C
-  have f5 := (spa5b_N5_iff hd hdec ht hx1 C hc1lt.le).1.2 hc1lt
+  obtain ⟨k1, hk1, e1⟩ := spa5b_N1_eq hd hdec hx1 C
+  obtain ⟨k4, hk4, e4⟩ := spa5b_N4_eq hd hdec C
+  obtain ⟨k2, hk2, e2⟩ := spa5b_N2_eq hd hdec C
+  have f7 := spa5b_N7_neg hd hdec ht C
+  have f5 := (spa5b_N5_iff hd hdec hx1 C hc1lt.le).1.2 hc1lt
   have f3 := spa5r_N3MD x (F.N 3)
   have f2 : 0 < ⟪F.N 2, spa5r_MD x (F.N 3)⟫ := by rw [e2]; exact mul_pos hk2 hwB
   have f0 : 0 < ⟪F.N 0, spa5r_MD x (F.N 3)⟫ := by
-    have e0 := spa5b_N0_eq hd hdec ht hx1 C
+    have e0 := spa5b_N0_eq hd hdec hx1 C
     have hY0 := spa5r_negg F 0 4 0 (by decide) (by decide)
     have hYH : 0 < ⟪F.N 0, x 4 - x 0⟫ * ⟪F.N 3, x 6 - x 0⟫ := mul_pos_of_neg_of_neg hY0 hN
     have hpr : 0 < (⟪F.N 0, x 4 - x 0⟫ * ⟪F.N 3, x 6 - x 0⟫) *
@@ -318,7 +318,7 @@ theorem spa5b_S3f {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
     rw [← e0] at hpr
     exact pos_of_mul_pos_right (by rwa [mul_comm] at hpr) (by linarith)
   have f8 : ⟪F.N 8, spa5r_MD x (F.N 3)⟫ < 0 := by
-    have e8 := spa5b_N8 hd hdec ht hx1 C
+    have e8 := spa5b_N8 hd hdec C
     have hY := spa5r_negg F 8 0 3 (by decide) (by decide)
     have L7 : ⟪x 4 - x 3, x 2 - x 6⟫ < 0 := by
       have : ⟪x 4 - x 3, x 2 - x 6⟫ = -⟪x 2 - x 6, x 3 - x 4⟫ := by

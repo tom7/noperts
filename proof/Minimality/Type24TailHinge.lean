@@ -569,7 +569,7 @@ theorem s240_samp_and_cutE {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 
 
 /-! ### 4. Discharging the 9 `SAMP` `ρ`-literals and `CUT F` of `S418Open` -/
 
-theorem s418_samp_and_cutF {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+theorem s418_samp_and_cutF {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2))
     (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) :
@@ -839,7 +839,7 @@ theorem q0_TH_strict {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
       0 < (Matrix.of ![Y (c04625 (i + 1)) - Y (c04625 i), Y w - Y (c04625 i), q0_TH Y]).det := by
   intro Y
   have hs240 := s240_samp_and_cutE F hC hs ht hx3 hg5 hPhiB
-  have hs418 := s418_samp_and_cutF F hC hs ht hx3 hg1 hPhiA
+  have hs418 := s418_samp_and_cutF F hs ht hx3 hg1 hPhiA
   rcases hs240 with ⟨hr01_2, hr02_2, hr05_2, hr21_2, hr24_2, hr51_2, hr53_2, hr54_2, hr56_2, _⟩
   rcases hs418 with ⟨hr01_4, hr02_4, hr03_4, hr05_4, hr11_4, hr15_4, hr51_4, hr54_4, hr56_4, _⟩
   have hdr2 := dr240_pos F hC ht hx3
@@ -1123,7 +1123,7 @@ theorem s0_TH_strict {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
       (Y (c04625 (i + 2)) - Y (c04625 i)) := by
   intro Y
   have hs240 := s240_samp_and_cutE F hC hs ht hx3 hg5 hPhiB
-  have hs418 := s418_samp_and_cutF F hC hs ht hx3 hg1 hPhiA
+  have hs418 := s418_samp_and_cutF F hs ht hx3 hg1 hPhiA
   rcases hs240 with ⟨_, _, _, _, _, _, _, _, _, hg2_2⟩
   rcases hs418 with ⟨_, _, _, _, _, _, _, _, _, hg1_4⟩
   have hbase_pos : ∀ i ∈ sIndices, 0 < lsOm Y i (sBase Y) := by
@@ -1252,7 +1252,7 @@ theorem s418Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : Cbar
     (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6)) :
     let Y := frameY x 1 0 2 6
     S418Open Y (q0_TH Y) (s0_TH Y) := by
-  have hs418 := s418_samp_and_cutF F hC hs ht hx3 hg1 hPhiA
+  have hs418 := s418_samp_and_cutF F hs ht hx3 hg1 hPhiA
   rcases hs418 with ⟨hr01, hr02, hr03, hr05, hr11, hr15, hr51, hr54, hr56, hg1'⟩
   exact ⟨hr01.le, hr02.le, hr03.le, hr05.le, hr11.le, hr15.le, hr51.le, hr54.le, hr56.le,
     hg1'.le, q0_TH_strict F hC hs ht hx3 hg1 hg5 hPhiA hPhiB,

@@ -836,18 +836,18 @@ theorem boxApplies_of_gram {x : Fin 7 → ℝ³} (N : NF29 x)
         (by rw [hZ_eq, hZ_BH]; simp only [inner_add_right, real_inner_smul_right, hjB, hjY]; dsimp only [Q]; ring)
         ⟨hQ_nn, le_trans (by have := le_max_left (1 : ℝ) k; nlinarith only [this, hQ_nn]) hW_max⟩
     · exact hbox_rel 4 (1 / g + sh * nu) 0
-        (by rw [hX_eq, hX_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBH_eq, hBY, hYB_eq, hYH_eq, show ⟪Y, Y⟫ = YY from rfl]
+        (by rw [hX_eq, hX_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBY, hYB_eq, show ⟪Y, Y⟫ = YY from rfl]
             field_simp [hNn_pos.ne', hYY_ne]; ring)
         hIX
         (by rw [hX_eq, hX_BH]; simp only [inner_add_right, real_inner_smul_right, hjB, hjY]; ring)
         ⟨le_rfl, by positivity⟩
     · exact hbox_rel 5 sh 0
-        (by rw [hY_eq]; simp only [hBY, hYB_eq, show ⟪Y, Y⟫ = YY from rfl]; field_simp [hYY_ne]; ring)
+        (by rw [hY_eq]; simp only [hBY, show ⟪Y, Y⟫ = YY from rfl]; field_simp [hYY_ne]; ring)
         hIY
         (by rw [hY_eq, hjY])
         ⟨le_rfl, by positivity⟩
     · exact hbox_rel 6 (S + sh * RY) 0
-        (by rw [hR_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBH_eq, hBY, hYB_eq, hYH_eq, show ⟪Y, Y⟫ = YY from rfl]
+        (by rw [hR_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBY, hYB_eq, show ⟪Y, Y⟫ = YY from rfl]
             field_simp [hNn_pos.ne', hYY_ne]; ring)
         hIR
         (by rw [hR_BH]; simp only [inner_add_right, real_inner_smul_right, hjB, hjY]; ring)
@@ -1195,7 +1195,7 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       have hsub : x 0 - x 5 = (x 0 - x 1) - Y := by dsimp only [Y]; module
       rw [hsub, inner_sub_left, eO, hH_eq]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-          hHH_eq, hHB_eq, hBH_eq, hHY, hBY, hYH, hYB, show ⟪Y, Y⟫ = YY from rfl]
+          hHH_eq, hBH_eq, hHY, hBY, hYH, show ⟪Y, Y⟫ = YY from rfl]
       dsimp only [δ]; ring
     rw [heval] at hEP_raw
     have hnn : 0 ≤ h * Ln - m * Dn - (m * x_ - h * w + δ) * w := by
@@ -1234,7 +1234,7 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
         (Ln - m / h * Dn - (m / h * Nn - Dn) / g) * YY := by
       rw [eV, hZ_BH]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-        hHH_eq, hHB_eq, hBH_eq, hBB_eq, hHY, hBY, hYH, hYB]
+        hHH_eq, hHB_eq, hBH_eq, hBB_eq, hYH, hYB]
       field_simp [hg_pos.ne']; ring
     rw [heval] at hZV_raw
     have : Ln - m / h * Dn - (m / h * Nn - Dn) / g ≤ 0 := by
@@ -1258,7 +1258,7 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
         (k * Dn - (1 - 1 / g) * Nn + (x_ - e) * (k * w - (1 - 1 / g) * x_ - e / g)) * YY / g := by
       rw [eA, hX_BH]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-        hHB_eq, hBH_eq, hBB_eq, hHY, hBY, hYH, hYB, show ⟪Y, Y⟫ = YY from rfl]
+        hHB_eq, hBB_eq, hHY, hBY, hYB, show ⟪Y, Y⟫ = YY from rfl]
       dsimp only [x_]; field_simp [hg_pos.ne']; ring
     rw [heval] at hraw
     have hpos : 0 < YY / g := div_pos hYY_pos hg_pos

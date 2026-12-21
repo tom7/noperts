@@ -356,8 +356,7 @@ theorem tail_AL_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s 
       (-(d4 - Y 3 0 * (Y 3 1 - Y 4 1))) • (Y 0 - Y 6) := by
     rw [hd0e, hd4e]
     funext i; fin_cases i <;>
-    · simp [hρ1, H.hY0, H.hY1, H.hY2, H.hY6, Matrix.vecHead, Matrix.vecTail, Pi.smul_apply, Pi.sub_apply]
-      try ring
+    · simp [hρ1, H.hY0, H.hY1, H.hY2, H.hY6, Matrix.vecHead, Matrix.vecTail, Pi.smul_apply, Pi.sub_apply] <;> ring
   have key := congrArg (fun w => (G *ᵥ w) ⬝ᵥ (Y 0 - Y 6)) hvec
   simp only [Matrix.mulVec_add, Matrix.mulVec_smul, add_dotProduct, smul_dotProduct,
     smul_eq_mul] at key

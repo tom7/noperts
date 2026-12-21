@@ -216,10 +216,10 @@ theorem tail_ob1_rupert_A241 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fact
   refine core268 (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2)
     _ _ _ _ _ _ m1 m2 m3 m4 hN22 hN01 hN02 ?_ ?_ ?_ ?_
     (gram_diag_pos E hE 0) (gram_diag_pos E hE 1) (gram_diag_pos E hE 2) o01 o02 o12
-  · convert ra using 2; simp [rowk, sgm, rhm, row, H.hY2] <;> ring
-  · convert rb using 2; simp [rowk, sgm, rhm, row, H.hY0, H.hY2] <;> ring
-  · convert rc using 2; simp [rowk, sgm, rhm, row, H.hY0, H.hY6, q0, q1, q2] <;> ring
-  · convert rd using 2; simp [rowk, sgm, rhm, row, Minimality.TailRowsB.rhoT3, d1, d0] <;> ring
+  · convert ra using 2; simp [rowk, sgm, rhm, row, H.hY2]
+  · convert rb using 2; simp [rowk, sgm, rhm, row, H.hY0, H.hY2]
+  · convert rc using 2; simp [rowk, sgm, rhm, row, H.hY0, H.hY6, q0, q1, q2]
+  · convert rd using 2; simp [rowk, sgm, rhm, row, Minimality.TailRowsB.rhoT3, d1, d0]
 
 
 /-! ## Satisfiability: the exact shape `s205B205_001401` (closers.shapes) -/
@@ -280,7 +280,7 @@ theorem tail_A241_hyps_instance :
     Minimality.TailRow2346.dg, Minimality.TailRow2346.dA6, Minimality.TailRowsEG.dF,
     Minimality.TailRowsEG.dBk, Minimality.TailRowsEG.A4, Matrix.det_fin_three,
     mu1, mu2, mu3, mu4, Nd, No, mus, sgm, rhm, r3x, r3y, r3z, F0r, F1r, F6r, Fin.sum_univ_four]) <;>
-  (try norm_num)
+  (norm_num)
 
 
 /-! ## Corollary: mu1, mu2, mu4 follow from mu3 -/

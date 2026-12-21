@@ -1270,7 +1270,9 @@ private lemma hr_N2_wK_pos_of_h4_lt_h0 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     calc Fibre236.h236 x 4 • (x 4 - x 0) + (Fibre236.h236 x 0 - Fibre236.h236 x 4) • (x 4 - x 6)
         = (Fibre236.h236 x 0 * (1 - (Fibre236.h236 x 0 - Fibre236.h236 x 4) / Fibre236.h236 x 0)) • (x 4 - x 0) +
           (Fibre236.h236 x 0 * ((Fibre236.h236 x 0 - Fibre236.h236 x 4) / Fibre236.h236 x 0)) • (x 4 - x 6) := by
-          congr 1; field_simp [h0ne]; ring; congr 1; field_simp [h0ne]
+          congr 1
+          · field_simp [h0ne]; ring
+          · congr 1; field_simp [h0ne]
       _ = Fibre236.h236 x 0 • ((1 - lK) • (x 4 - x 0) + lK • (x 4 - x 6)) := by
           dsimp [lK]; rw [smul_add, smul_smul, smul_smul]
   have h2_E0 : 0 < ⟪-F.N 2, x 4 - x 0⟫ := by
@@ -1341,7 +1343,9 @@ private lemma hr_not_wallE_t4_of_wK_germ (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x
     calc Fibre236.h236 x 4 • (x 4 - x 0) + (Fibre236.h236 x 0 - Fibre236.h236 x 4) • (x 4 - x 6)
         = (Fibre236.h236 x 0 * (1 - (Fibre236.h236 x 0 - Fibre236.h236 x 4) / Fibre236.h236 x 0)) • (x 4 - x 0) +
           (Fibre236.h236 x 0 * ((Fibre236.h236 x 0 - Fibre236.h236 x 4) / Fibre236.h236 x 0)) • (x 4 - x 6) := by
-          congr 1; field_simp [h0ne]; ring; congr 1; field_simp [h0ne]
+          congr 1
+          · field_simp [h0ne]; ring
+          · congr 1; field_simp [h0ne]
       _ = Fibre236.h236 x 0 • ((1 - lK) • (x 4 - x 0) + lK • (x 4 - x 6)) := by
           dsimp [lK]; rw [smul_add, smul_smul, smul_smul]
   have hfac_lK : ∀ i : Fin 4, 0 < ⟪![-F.N 0, -F.N 2, -F.N 5, -F.N 6] i,

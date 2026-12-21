@@ -357,7 +357,7 @@ theorem Tn6 (c : Ctx x F s t) (L : ℝ) (hL : 0 < L) : 0 < ⟪F.N 6, Tv x L⟫ :
       L * ⟪F.N 6, WallEdges.Wv x⟫ + WallEdges.F5 x * ⟪F.N 6, WallEdges.Wv x⟫ / WallEdges.L5 x := by ring
   rw [this]; positivity
 
-theorem Tn8 (c : Ctx x F s t) (L : ℝ)
+theorem Tn8 (F : S0xFac 9 s0x_S24 x) (L : ℝ)
     (hL : oblX0 x 3 * L * (1 - WallEdges.lam x) = (1 - WallEdges.lam x) - WallEdges.hh x) :
     oblX0 x 3 * ⟪F.N 8, Tv x L⟫ =
       (oblX0 x 3 + WallEdges.mm x + WallEdges.hh x) * ⟪F.N 8, x 2 - x 1⟫ := by
@@ -481,7 +481,7 @@ theorem Tdet36 (c : Ctx x F s t) (L : ℝ) :
   rw [det3_cc E36 hB (Tv_frame c L)]
   simp only [sdOf, pp]; ring
 
-theorem Tdet36A (c : Ctx x F s t) :
+theorem Tdet36A (F : S0xFac 9 s0x_S24 x) :
     0 < det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 6 - x 3) (x 2 - x 1) (-(x 0 - x 1)) ↔
       0 < (1 - oblX6 x 3) := by
   have hB : x 2 - x 1 = (0 : ℝ) • (x 0 - x 1) + (1 : ℝ) • (x 2 - x 1) + (0 : ℝ) • (x 6 - x 1) := by module
@@ -526,7 +526,7 @@ theorem T0_strict (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s)
   have hLe' : oblX0 x 3 * L0 (sdOf x) * (1 - WallEdges.lam x) = (1 - WallEdges.lam x) - WallEdges.hh x := hLe
   refine ⟨by linarith, hL0, Tn2 c _, Tn3 c _ ((lt_div_iff₀ hu).1 hLu), Tn4 c _ hL0,
     Tn6 c _ hL0, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · have h := Tn8 c _ hLe'
+  · have h := Tn8 F _ hLe'
     have hb := (A59.j8_neg_iff F).1 (J8_neg c hs1)
     have hZ : 0 < oblX0 x 3 + WallEdges.mm x + WallEdges.hh x := by
       have := hp; have := hm; have := hh
@@ -612,7 +612,7 @@ theorem p_sigma_le_u (c : Ctx x F s t) : (sdOf x).p * (1 - (sdOf x).θ) ≤ (sdO
   rw [hu, le_div_iff₀ ha]
   nlinarith [mul_nonneg hp0.le (mul_nonneg hth0.le (sub_nonneg.2 hae.le))]
 
-theorem z6_alg {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S)
+theorem z6_alg {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S)
     (hG : S.Q ≤ (1 - S.lam) * ((1 - S.θ) - (1 - S.lam))) (hps : S.p * (1 - S.θ) ≤ S.u)
     (h15 : S.m * S.θ - S.p * S.R0 ≤ (1 - S.lam) * (S.h / S.d0 - S.θ)) :
     0 < L0 S * S.Q + S.p * S.R0 - S.m * S.θ := by
@@ -702,7 +702,7 @@ theorem z6_of_trans15 (c : Ctx x F s t)
       (1 - (sdOf x).lam) * ((sdOf x).h / (sdOf x).d0 - (sdOf x).θ)) :
     0 < L0 (sdOf x) * (sdOf x).Q + (sdOf x).p * (sdOf x).R0 - (sdOf x).m * (sdOf x).θ := by
   obtain ⟨a1, a2, a3, a4⟩ := scalarsG c
-  exact z6_alg a1 a2 a3 a4 hG (p_sigma_le_u c) h15
+  exact z6_alg a1 a2 a4 hG (p_sigma_le_u c) h15
 
 /-- **the wall branch `1 <= s`** (uses `trans15`) -/
 theorem wall_s_ge (h15 : Trans15) (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s) : Gen.SplitAny F := by
@@ -722,7 +722,7 @@ theorem wall_s_ge (h15 : Trans15) (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s)
       · rw [n2]; simp
       · rw [inner_neg_right, F.inner_sub, F.zero 2 0 (by decide)]
         linarith [F.neg 2 1 (by decide)]
-    · exact (Tdet36A c).2 (by obtain ⟨h1, -⟩ := L0_facts a.1 a.2.1 a.2.2.2 hG; simp only [sdOf] at h1 ⊢; unfold WallEdges.hh at h1; linarith)
+    · exact (Tdet36A F).2 (by obtain ⟨h1, -⟩ := L0_facts a.1 a.2.1 a.2.2.2 hG; simp only [sdOf] at h1 ⊢; unfold WallEdges.hh at h1; linarith)
 
 
 /-- **The wall remainder** after A89: `V <= U` or `t >= 1` (the `s >= 1` branch with `V > U`, `t < 1` is

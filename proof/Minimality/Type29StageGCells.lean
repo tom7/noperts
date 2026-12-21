@@ -621,7 +621,7 @@ theorem cellII_leaf (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
       have e : -N.a0 * (1 + -N.a2 + -N.b2 - N.h2) - -N.a2 * d N = J5 N := by
         unfold J5 M g5 d; ring
       linarith) hUX
-    (by rcases hg with h | h; exact Or.inl h; exact Or.inr ⟨h.1, h.2⟩) hfail
+    (by rcases hg with h | h <;> first | exact Or.inl h | exact Or.inr ⟨h.1, h.2⟩) hfail
 
 /-! ### The cells are empty in the remaining chamber -/
 

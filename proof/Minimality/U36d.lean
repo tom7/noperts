@@ -164,7 +164,7 @@ theorem step2_abs {p f A B D4 N4 : ℝ} (hp : 0 < p) (hf : 0 < f) (hA : 0 < A) (
 theorem step2_poly {p q r d e f : ℝ} (hp : 0 < p) (hf : 0 < f) (hu : p < d) (hd : d ≤ 1)
     (hqe : q < e) (hpq : 1 < p + q) (hqr : 1 < q + r)
     (hAB : p * f < (q + r - 1) * (d + e - 1))
-    (hr0 : 0 < r) (hq0 : 0 < q)
+    (hq0 : 0 < q)
     (hsub : p * e < f * (q + r - 1))
     (hDel : (f * (q + r - 1) + p * (d + e - 1) + 2 * p * f) * (e * (1 - p) - q * (1 - d)) ≤
       ((q + r - 1) * (d + e - 1) - p * f) *
@@ -173,9 +173,8 @@ theorem step2_poly {p q r d e f : ℝ} (hp : 0 < p) (hf : 0 < f) (hu : p < d) (h
     2 * p * (e * (1 - p) - q * (1 - d)) <
       ((q + r - 1) - p) * ((p + r - 1) * (d + e - 1) - (p + q - 1) * (d + f - 1)) := by
   have hAp : 0 < q + r - 1 := by linarith
-  have hBp : 0 < d + e - 1 := by
-    by_contra h; rw [not_lt] at h
-    nlinarith [mul_nonneg hr0.le (neg_nonneg.2 h), mul_pos hf (show 0 < p + q - 1 by linarith)]
+  have hBp : 0 < d + e - 1 :=
+    pos_of_mul_pos_right ((mul_pos hp hf).trans hAB) hAp.le
   have hD : 0 < e * (1 - p) - q * (1 - d) := by
     have : 0 < 1 - p := by linarith
     nlinarith [mul_pos (sub_pos.2 hqe) this, mul_pos hq0 (sub_pos.2 hu)]
@@ -237,7 +236,7 @@ theorem b2_fin {p q r d e f : ℝ} (hp : 0 < p) (hf : 0 < f) (hu : p < d)
 set_option maxHeartbeats 1000000 in
 /-- Pure polynomial core of the B2 case (Carbon A604). -/
 theorem b2_core {p q r d e f : ℝ} (hp : 0 < p) (hf : 0 < f) (hu : p < d) (hd : d ≤ 1)
-    (hq1 : q ≤ 1) (hqe : q < e) (hr : r < 1) (hpr : 1 ≤ p + r) (hX : d + f < p + r)
+    (hq1 : q ≤ 1) (hqe : q < e) (hr : r < 1) (hX : d + f < p + r)
     (hpq : 1 < p + q) (hqr : 1 < q + r)
     (hAB : p * f < (q + r - 1) * (d + e - 1))
     (hDel : (f * (q + r - 1) + p * (d + e - 1) + 2 * p * f) * (e * (1 - p) - q * (1 - d)) ≤
@@ -260,7 +259,7 @@ theorem b2_core {p q r d e f : ℝ} (hp : 0 < p) (hf : 0 < f) (hu : p < d) (hd :
       positivity
     linarith
   · rw [not_le] at hs
-    obtain ⟨hN, h2⟩ := step2_poly hp hf hu hd hqe hpq hqr hAB hr0 hq0 hs hDel
+    obtain ⟨hN, h2⟩ := step2_poly hp hf hu hd hqe hpq hqr hAB hq0 hs hDel
     have hAp : p < q + r - 1 := by
       by_contra h; rw [not_lt] at h
       have hD : 0 < e * (1 - p) - q * (1 - d) := by
@@ -274,8 +273,7 @@ theorem b2_core {p q r d e f : ℝ} (hp : 0 < p) (hf : 0 < f) (hu : p < d) (hd :
     have key : p * (p + q) * (d - p) < (q + r - 1 - p) * (p + q - 1) * (p + r - d - f) := by
       rw [hD4] at h2; rw [hN4] at h2
       have u1 : (q + r - 1 - p) * (p + r - 1) < p * (q - p) := by
-        nlinarith [mul_nonneg (show (0:ℝ) ≤ p + r - 1 by linarith) (show (0:ℝ) ≤ q - (q + r - 1) by linarith),
-          mul_pos hp (show (0:ℝ) < q + r - 1 - p by linarith)]
+        nlinarith [mul_pos (sub_pos.2 hr) hA]
       nlinarith [mul_pos (show (0:ℝ) < (d - p) + (e - q) by linarith) (show (0:ℝ) < p * (q - p) - (q + r - 1 - p) * (p + r - 1) by linarith),
         mul_pos (show 0 < p * (2 - p - q) by nlinarith) (show 0 < e - q by linarith)]
     exact b2_fin hp hf hu hqe hr hpq hqr hf' hs hAp key
@@ -439,7 +437,7 @@ theorem s22_core {p q r a b c d e f s t o3 o4 o5 : ℝ} (hs : 0 < s) (ht : 0 < t
       M1 M2 M3 e3 e4 e5 hΔ h236 h1
     have hfr : f < r := by linarith
     have hDel := del_poly hp hf e3 e5 hΔ hD4 hAB hoD
-    have hpos := b2_core hp hf hdp hd hq1 hqe hr1 hpr (by linarith) hpq hqr hAB hDel
+    have hpos := b2_core hp hf hdp hd hq1 hqe hr1 (by linarith) hpq hqr hAB hDel
     rw [hl1]
     refine s22_pick (s22B1 hr0 e3 hq1 hdp hw) ?_ ?_
     · refine s22B2 hp he e3 ?_ hpos

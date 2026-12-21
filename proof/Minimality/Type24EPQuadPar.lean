@@ -952,7 +952,7 @@ theorem example_quad_par_edgePlane : Gen.EdgePlaneAny exPar4 := by
       (try rw [show (0 + 1 : ZMod 4) = 1 from rfl] at hp2 ⊢) <;>
       fin_cases p <;>
       simp_all [exParLab4, exPar4, exPar4Z, w₀, Split.det3, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
-      try norm_num
+      norm_num
   refine edgePlaneAny_of_strictRim4_par0 exPar4 hseg hx exParLab4 hinj w₀ hR 1 1
     one_pos one_pos (by norm_num) ?_ ?_
   · ext i; fin_cases i <;> norm_num [exParLab4, exPar4, exPar4Z]

@@ -707,7 +707,7 @@ example :
     · simp only [oblX0, oblX2, oblX6, det24, vol3, hx0, hx2, hx6, hu, e0, e2, e6,
         PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_two]
-      norm_num; try ring
+      norm_num <;> ring
   have h3 := hlin 3 (9/10) (7/5) (7/5) hx3
   have h4 := hlin 4 (19/20) (1/5) (6/5) hx4
   have h5 := hlin 5 (19/20) (6/5) (1/5) hx5
@@ -759,7 +759,7 @@ example :
     · simp only [oblX0, oblX2, oblX6, det24, vol3, hx0, hx2, hx6, hu, e0, e2, e6,
         PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_two]
-      norm_num; try ring
+      norm_num <;> ring
   have h3 := hlin 3 1 (7/5) (7/5) hx3
   have h4 := hlin 4 1 (1/5) (6/5) hx4
   have h5 := hlin 5 1 (6/5) (1/5) hx5

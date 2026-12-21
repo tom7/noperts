@@ -164,8 +164,8 @@ theorem tail_ob1_rupert_A243 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fact
     (gram_diag_pos E hE 0) (gram_diag_pos E hE 1) (gram_diag_pos E hE 2) o01 o02 o12
   · convert ra using 2; simp [a243rowk, a243sgm, a243rhm, a243row, H.hY0, H.hY6]
   · convert rb using 2; simp [a243rowk, a243sgm, a243rhm, a243row, a243B2, a243K4, a243d0, H.hY0]; ring
-  · convert rc using 2 <;> simp [a243rowk, a243sgm, a243rhm, a243row, H.hY6]
-  · convert rd using 2 <;> simp [a243rowk, a243sgm, a243rhm, a243row]
+  · convert rc using 2; simp [a243rowk, a243sgm, a243rhm, a243row, H.hY6]
+  · convert rd using 2; simp [a243rowk, a243sgm, a243rhm, a243row]
 
 
 /-! ## Corollary A243': lam2, lam4 >= 0 are automatic from q > b -/
@@ -392,10 +392,10 @@ theorem tail_A243_hyps_instance :
        0 ≤ a243No (Y 3 0) (Y 3 1) (Y 3 2) (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) 0 2) := by
   refine ⟨a243Y0, _, _, a243_facts_Y0, ⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩,
     ⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;>
-  (try simp [a243Y0, dg, dB2, dB5, dE0, Matrix.det_fin_three,
+  (simp [a243Y0, dg, dB2, dB5, dE0, Matrix.det_fin_three,
     a243l1, a243l2, a243l3, a243l4, a243M3, a243K4, a243d0, a243A4, a243B2, a243Nd, a243No,
     a243mus, a243sgm, a243rhm, Fin.sum_univ_four]) <;>
-  (try norm_num)
+  (norm_num)
 
 end Minimality.TailLeafA243
 

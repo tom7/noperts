@@ -151,7 +151,7 @@ theorem det3_eq_vol3 (a b c : ℝ³) : det3 a b c = vol3 a b c := by
 /-- Orientation of the chord row: `det3 N (e2 - e0) W * vol3 e0 e1 e2 = <N, e1> |W|^2 < 0`. -/
 theorem hdir_core (e0 e1 e2 N : ℝ³) (hD : vol3 e0 e1 e2 ≠ 0) (h0 : ⟪N, e0⟫ = 0) (h2 : ⟪N, e2⟫ = 0)
     (hT : ⟪N, e1⟫ < 0) (U V : ℝ) (hU : U = ⟪e2, e2 - e0⟫) (hV : V = ⟪e0, e0 - e2⟫)
-    (hUp : 0 < U) (hVp : 0 < V) :
+    (hVp : 0 < V) :
     det3 N (e2 - e0) (U • e0 + (0 : ℝ) • e1 + V • e2) * vol3 e0 e1 e2 < 0 := by
   have cb := vol3_mul_inner N (e2 - e0) (U • e0 + (0 : ℝ) • e1 + V • e2) e0 e1 e2
   have hW : ⟪U • e0 + (0 : ℝ) • e1 + V • e2, U • e0 + (0 : ℝ) • e1 + V • e2⟫ ≠ 0 := by
@@ -183,7 +183,7 @@ theorem hdir_core (e0 e1 e2 N : ℝ³) (hD : vol3 e0 e1 e2 ≠ 0) (h0 : ⟪N, e0
   rw [key]
   exact mul_neg_of_neg_of_pos hT hpos
 
-theorem det3_cyc_W (A B N e0 e1 e2 : ℝ³) (U V : ℝ) :
+theorem det3_cyc_W (N e0 e1 e2: ℝ³) (U V : ℝ) :
     det3 N (e2 - e0) (U • e0 + (0 : ℝ) • e1 + V • e2) =
       -(U + V) * det3 (e2 - e0) (-e0) N := by
   simp only [det3_expand, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, PiLp.neg_apply,
@@ -235,8 +235,7 @@ theorem lc016_four (F : S0xFac 9 s0x_S24 x) (hq1 : 1 ≤ oblX2 x 3) (hu : 0 < Uu
   have hp0 : ⟪F.N 1, x 0 - x 1⟫ = 0 := kfacet_perp F (by decide) (by decide)
   have hp6 : ⟪F.N 1, x 6 - x 1⟫ = 0 := kfacet_perp F (by decide) (by decide)
   have hcore := hdir_core (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) (F.N 1) hD hp0 hp6 hT (Uu x) (Vv x)
-    (by unfold Uu; rw [sub_sub_sub_cancel_right]) (by unfold Vv; rw [sub_sub_sub_cancel_right])
-    hu hv
+    (by unfold Uu; rw [sub_sub_sub_cancel_right]) (by unfold Vv; rw [sub_sub_sub_cancel_right]) hv
   have hA : x 6 - x 0 = (x 6 - x 1) - (x 0 - x 1) := by abel
   have hX : det3 (F.N 1) (x 6 - x 0) (WvC x) * det24 x < 0 := by
     rw [hA, WvC, capView]; exact hcore
@@ -254,7 +253,7 @@ theorem lc016_four (F : S0xFac 9 s0x_S24 x) (hq1 : 1 ≤ oblX2 x 3) (hu : 0 < Uu
   -- facet row
   have hnz : det3 (x 6 - x 0) (x 1 - x 0) (F.N 1) ≠ 0 := by
     intro h0
-    have hcyc := det3_cyc_W (x 6 - x 0) (x 1 - x 0) (F.N 1) (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)
+    have hcyc := det3_cyc_W (F.N 1) (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)
       (Uu x) (Vv x)
     rw [sub_sub_sub_cancel_right, neg_sub, h0, mul_zero] at hcyc
     have hX0 : det3 (F.N 1) (x 6 - x 0) (WvC x) = 0 := by

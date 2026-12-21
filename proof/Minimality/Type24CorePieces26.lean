@@ -310,25 +310,25 @@ private lemma hl_n3_a236E : A236E hl_n3_x hl_n3_F := by
 private lemma hl_n3_twin_a236E : A236E (hl_n3_x ∘ Sym.pi24) (Sym.sym24 hl_n3_F) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_n3_F) _ (Sum.inr 0) <;>
-      (simp [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_n3_F, hl_n3_N, hl_n3_x,
-        PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      norm_num [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_n3_F, hl_n3_N, hl_n3_x,
+        PiLp.inner_apply, Fin.sum_univ_three]
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_n3_F) _ (Sum.inr 0) <;>
-      (simp [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_n3_F, hl_n3_N, hl_n3_x,
-        PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      norm_num [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_n3_F, hl_n3_N, hl_n3_x,
+        PiLp.inner_apply, Fin.sum_univ_three]
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_n3_F) _ (Sum.inr 0) <;>
-      (simp [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_n3_F, hl_n3_N, hl_n3_x,
-        PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      norm_num [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_n3_F, hl_n3_N, hl_n3_x,
+        PiLp.inner_apply, Fin.sum_univ_three]
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_n3_F) _ (Sum.inr 1) <;>
-      (simp [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_n3_F, hl_n3_N, hl_n3_x,
-        PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      norm_num [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_n3_F, hl_n3_N, hl_n3_x,
+        PiLp.inner_apply, Fin.sum_univ_three]
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_n3_F) _ (Sum.inr 0) <;>
-      (simp [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_n3_F, hl_n3_N, hl_n3_x,
-        PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      norm_num [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_n3_F, hl_n3_N, hl_n3_x,
+        PiLp.inner_apply, Fin.sum_univ_three]
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_n3_F) _ (Sum.inr 0) <;>
       (dsimp only [Sum.elim, Matrix.cons_val_zero]
        rw [inner_a236Q]
-       simp [Sym.pi24, hl_n3_x,
-         det24, vol3, Split.det3]; try norm_num)
+       norm_num [Sym.pi24, hl_n3_x,
+         det24, vol3, Split.det3])
 
 private lemma hl_n3_faceV3Crown : FaceV3Crown hl_n3_x hl_n3_F := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -368,7 +368,7 @@ private lemma hl_n3_faceE0Crown : FaceE0Crown (hl_n3_x ∘ Sym.pi24) (Sym.sym24 
   · left; norm_num [Sym.pi24, hl_n3_x, PiLp.inner_apply, Fin.sum_univ_three]
   · right; norm_num [Sym.pi24, hl_n3_x, PiLp.inner_apply, Fin.sum_univ_three]
   · left; norm_num [Sym.pi24, hl_n3_x, PiLp.inner_apply, Fin.sum_univ_three]
-  · left; try rw [inner_a236Q]; norm_num [det24, vol3, Split.det3, Sym.pi24, hl_n3_x]
+  · left; rw [inner_a236Q]; norm_num [det24, vol3, Split.det3, Sym.pi24, hl_n3_x]
   · intro hcp
     have h05 : ⟪(hl_n3_x ∘ Sym.pi24) 0, cp_wL (hl_n3_x ∘ Sym.pi24)⟫ <
         ⟪(hl_n3_x ∘ Sym.pi24) 5, cp_wL (hl_n3_x ∘ Sym.pi24)⟫ := by
@@ -572,20 +572,20 @@ private lemma hl_p2_a236E : A236E hl_p2_x hl_p2_F := by
 private lemma hl_p2_twin_a236E : A236E (hl_p2_x ∘ Sym.pi24) (Sym.sym24 hl_p2_F) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_p2_F) _ (Sum.inr 0) <;>
-      (simp [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_p2_F, hl_p2_N, hl_p2_x,
-        PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      norm_num [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_p2_F, hl_p2_N, hl_p2_x,
+        PiLp.inner_apply, Fin.sum_univ_three]
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_p2_F) _ (Sum.inr 0) <;>
-      (simp [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_p2_F, hl_p2_N, hl_p2_x,
-        PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      norm_num [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_p2_F, hl_p2_N, hl_p2_x,
+        PiLp.inner_apply, Fin.sum_univ_three]
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_p2_F) _ (Sum.inr 0) <;>
-      (simp [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_p2_F, hl_p2_N, hl_p2_x,
-        PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      norm_num [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_p2_F, hl_p2_N, hl_p2_x,
+        PiLp.inner_apply, Fin.sum_univ_three]
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_p2_F) _ (Sum.inr 1) <;>
-      (simp [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_p2_F, hl_p2_N, hl_p2_x,
-        PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      norm_num [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_p2_F, hl_p2_N, hl_p2_x,
+        PiLp.inner_apply, Fin.sum_univ_three]
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_p2_F) _ (Sum.inr 0) <;>
-      (simp [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_p2_F, hl_p2_N, hl_p2_x,
-        PiLp.inner_apply, Fin.sum_univ_three]; try norm_num)
+      norm_num [a236Fac, Sym.sym24, Sym.sig24, Sym.pi24, hl_p2_F, hl_p2_N, hl_p2_x,
+        PiLp.inner_apply, Fin.sum_univ_three]
   · apply hl_not_segLet_of_both_le (Sym.sym24 hl_p2_F) _ (Sum.inr 0) <;>
       (dsimp only [Sum.elim, Matrix.cons_val_zero]
        rw [inner_a236Q]
@@ -629,7 +629,7 @@ private lemma hl_p2_faceE0Crown : FaceE0Crown (hl_p2_x ∘ Sym.pi24) (Sym.sym24 
   · left; norm_num [Sym.pi24, hl_p2_x, PiLp.inner_apply, Fin.sum_univ_three]
   · right; norm_num [Sym.pi24, hl_p2_x, PiLp.inner_apply, Fin.sum_univ_three]
   · left; norm_num [Sym.pi24, hl_p2_x, PiLp.inner_apply, Fin.sum_univ_three]
-  · left; try rw [inner_a236Q]; norm_num [det24, vol3, Split.det3, Sym.pi24, hl_p2_x]
+  · left; rw [inner_a236Q]; norm_num [det24, vol3, Split.det3, Sym.pi24, hl_p2_x]
   · intro hcp
     have h05 : ⟪(hl_p2_x ∘ Sym.pi24) 0, cp_wL (hl_p2_x ∘ Sym.pi24)⟫ <
         ⟪(hl_p2_x ∘ Sym.pi24) 5, cp_wL (hl_p2_x ∘ Sym.pi24)⟫ := by

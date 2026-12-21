@@ -145,7 +145,7 @@ theorem Pbound_120 {g i j k p q r δ c0 : ℝ} (hk0 : 0 ≤ k)
   nlinarith [mul_nonneg (sub_nonneg.2 hc1.le) (sub_nonneg.2 hA)]
 
 /-- `n c0 < n - 1` from the shape inequality -/
-theorem hnc_120 {g i j k p q r μ c0 : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^ 2) (hp0 : 0 < p)
+theorem hnc_120 {g i j k p q r μ c0 : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^ 2)
     (hr0 : 0 < r) (hr1 : r < 1) (hb0 : 0 < q - p * i)
     (hjk : j ≤ k) (hj : 0 ≤ j)
     (hμ : μ * (g - i ^ 2) = (1 + i) * j + (g + i) * k)
@@ -161,7 +161,7 @@ theorem hnc_120 {g i j k p q r μ c0 : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^ 2) 
     have : (q - p * i) * μ * (g - i ^ 2) = (q - p * i) * ((1 + i) * j + (g + i) * k) := by
       rw [mul_assoc, hμ]
     rw [this, e1]
-    nlinarith [mul_le_mul_of_nonneg_left hS' (by linarith : (0:ℝ) ≤ 1 + i), mul_pos hW hp0]
+    nlinarith [mul_le_mul_of_nonneg_left hS' (by linarith : (0:ℝ) ≤ 1 + i)]
   have h4 : (p + q) * k ≤ (q - p * i) * μ := le_of_mul_le_mul_right h3 hW
   have hc00 : 0 ≤ c0 := by
     by_contra hh; push Not at hh
@@ -213,7 +213,7 @@ theorem key1_120 {p q r d e f U V δ c0 : ℝ} (hq0 : 0 < q) (hr0 : 0 < r) (hf0 
   exact lt_of_mul_lt_mul_right h2 hre.le
 
 /-- the `d >= 1` key (valid for all `d`): `P D < q (1-U) e` -/
-theorem key2_120 {p q r d e f U V δ c0 : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (hq1 : q ≤ 1) (hr0 : 0 < r)
+theorem key2_120 {p q r d e f U V δ c0 : ℝ} (hq0 : 0 < q) (hq1 : q ≤ 1) (hr0 : 0 < r)
     (hr1 : r < 1) (hf0 : 0 < f) (he0 : 0 < e) (hfr : f < r) (hqe : q < e)
     (hD : 0 < d + e + f - 1) (hδr : δ < r)
     (hδ : δ * (d + e + f - 1) = (p + (q + r - 1)) * f)
@@ -237,7 +237,7 @@ theorem key2_120 {p q r d e f U V δ c0 : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (hq1 
     exact pos_of_mul_pos_left this hD.le
   have hn0 : 0 < p + q + r - 1 := by
     by_contra hh; push Not at hh
-    nlinarith [mul_pos hp0 hq0]
+    nlinarith [mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 hc1.le) hh]
   have hδu : δ = (p + q + r - 1) * u := by
     have : (δ - (p + q + r - 1) * u) * D = 0 := by linear_combination hδ - (p + q + r - 1) * hu
     have := (mul_eq_zero.1 this).resolve_right hD.ne'
@@ -318,7 +318,7 @@ theorem hE_scalar {g i j k y p q r d e f U V δ m h μ : ℝ}
     have : (1 + i) * (q - p * i) > 0 := by linarith [mul_pos hp0 hW, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ0.le, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) (by linarith : (0:ℝ) ≤ 1 - r)]
     exact pos_of_mul_pos_right this (by linarith)
   obtain ⟨c0, hc0⟩ : ∃ c0, c0 * (q - p * i) = r * k := ⟨r * k / (q - p * i), div_mul_cancel₀ _ hb0.ne'⟩
-  have hnc := hnc_120 hi hW hp0 hr0 hr1 hb0 hjk.le hj hμ hc0 hS hsh
+  have hnc := hnc_120 hi hW hr0 hr1 hb0 hjk.le hj hμ hc0 hS hsh
   have hn0 : 0 < p + q + r - 1 := by linarith
   have hc1 : c0 < 1 := by
     by_contra hh'; push Not at hh'
@@ -353,7 +353,7 @@ theorem hE_scalar {g i j k y p q r d e f U V δ m h μ : ℝ}
       exact lt_of_mul_lt_mul_right this (by linarith)
     · have hf1 : f < 1 := lt_trans hfr hr1
       have hDA := DA_ge_120 hi hj hjk.le hf0 hf1 hY2 hd0 hde hd1 hfa hB5 hA108
-      have hk2 := key2_120 hp0 hq0 hq1 hr0 hr1 hf0 he0 hfr hqe hD hδr hδ inc3 inc5 hc1 hnc
+      have hk2 := key2_120 hq0 hq1 hr0 hr1 hf0 he0 hfr hqe hD hδr hδ inc3 inc5 hc1 hnc
         (by rw [← hP]; exact hPe)
       rw [← hP] at hk2
       have : (1 + i) * P * (d + e + f - 1) <

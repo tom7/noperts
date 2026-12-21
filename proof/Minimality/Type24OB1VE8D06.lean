@@ -102,7 +102,6 @@ theorem ve8_D06 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (
   have hr3 : x 3 - x 1 = oblX0 x 3 • (x 0 - x 1) + oblX2 x 3 • (x 2 - x 1)
       + oblX6 x 3 • (x 6 - x 1) := by
     first
-    | exact (M4.type24OfFac F).rep 3
     | (rw [(M4.type24OfFac F).rep 3]; abel)
   obtain ⟨-, hJ, hB⟩ := hO
   have hy0 : x 0 - x 1 ≠ 0 := by

@@ -95,9 +95,7 @@ theorem rim12364 (N : NF29 x) {q q2 q3 : ℝ³}
     · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
       first
       | (have h' := key_base m1; simp at h'; linarith)
-      | (have h' := key_base m2; simp at h'; linarith)
       | (have h' := key_base m3; simp at h'; linarith)
-      | (have h' := key_base m4; simp at h'; linarith)
       | (simp at m1 m2 m3 m4; exact key_not_rev z46 z46' m4)
 
 /-- **`C.P ≤ 0`** (`A185` (4)), via `PRows.exchange2` + `(1 - t) * K < s * κ`. -/

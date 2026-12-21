@@ -25,7 +25,7 @@ open Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.ResidueR
 
 /-! ## Step 1: pure real identities -/
 
-theorem id_Lpos (a b c d e f s t : ℝ) :
+theorem id_Lpos (a b c d e f: ℝ) :
     (d + e + f - 1) * (a*(e-1) - b*d) =
       (d + e - 1) * ((e-1)*(a+c-1) - b*(d+f)) +
         (e-1) * (-(c*(d+e-1) - f*(a+b-1) - (d+e+f-1))) := by ring
@@ -37,7 +37,7 @@ theorem id_P4ii (a b c d e f s t : ℝ) :
       ((a*(e-1) - b*d) + (s-1)*((a-1)*(e-1) - b*d)) *
         ((s-1)*((e-1)*(a+c-1) - b*(d+f)) + t*(c*(d+e-1) - f*(a+b-1) - (d+e+f-1))) := by ring
 
-theorem id_P4ii0 (a b c d e f s t : ℝ) :
+theorem id_P4ii0 (a b d e s t: ℝ) :
     (s*b+t*e)*d - (1+s*(a-1)+t*(d-1))*(e-1) =
       t*d + (s+t-1)*(e-1) - s*(a*(e-1) - b*d) := by ring
 
@@ -96,9 +96,9 @@ theorem p4ii_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1
     have : (s-1)*X + t*Yy = (s-1)*((e-1)*(a+c-1) - b*(d+f)) +
       t*((c-1)*(d+e-1) - f*(a+b)) := by rw [hXdef, hYdef]; ring
     rw [this]; linarith
-  have hL := id_Lpos a b c d e f s t
+  have hL := id_Lpos a b c d e f
   have hP := id_P4ii a b c d e f s t
-  have hP0 := id_P4ii0 a b c d e f s t
+  have hP0 := id_P4ii0 a b d e s t
   rw [← hXdef, ← hYdef] at hL hP
   rcases hX.lt_or_eq with hXp | hX0
   · have hYneg : Yy < 0 := by

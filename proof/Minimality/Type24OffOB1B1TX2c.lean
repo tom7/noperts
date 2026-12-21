@@ -601,7 +601,7 @@ theorem b1tx2fc5_viewC (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
       simp only at hij
       rcases c5 i with rfl | rfl | rfl | rfl | rfl <;> rcases c5 j with rfl | rfl | rfl | rfl | rfl
       all_goals simp only [r0, r1, r2, r3, r4] at hij
-      all_goals first | rfl | (exfalso; linarith) | exact absurd hij n10 | exact absurd hij.symm n10 |
+      all_goals first | rfl | (exfalso; linarith)  | exact absurd hij.symm n10 |
         exact absurd hij n13 | exact absurd hij.symm n13 | exact absurd hij n16 |
         exact absurd hij.symm n16 | exact absurd hij n63 | exact absurd hij.symm n63 |
         exact absurd hij n60 | exact absurd hij.symm n60 | exact absurd hij n15 |

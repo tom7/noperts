@@ -228,7 +228,7 @@ lemma bStar_common_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 lemma bStar_H_e5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {al2 be2 ga2 : ℝ} {P : ℝ³}
-    (hal2 : 0 < al2)
+
     (hP1 : P = x 0 + al2 • (x 5 - x 0) + be2 • (x 6 - x 0))
     (hP2 : P = x 2 - ga2 • (x 3 - x 2))
     (huH : ⟪F.N 7, x 3 - x 2⟫ = 0) :
@@ -280,7 +280,7 @@ theorem isRupert_T056_bStar_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have hH_d2 : 0 < ⟪F.N 7, d2⟫ := by
     dsimp [d2]
     rw [inner_neg_right]
-    have heq := bStar_H_e5 F hal2 hP1 hP2 huH
+    have heq := bStar_H_e5 F hP1 hP2 huH
     have hpos : 0 < (be2 - 1) * (-F.f 7 (x 0)) :=
       mul_pos (by linarith) (neg_pos.mpr (F.neg 7 0 (by decide)))
     nlinarith
@@ -355,7 +355,7 @@ theorem isRupert_T056_bStar_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     exact mul_neg_of_pos_of_neg (by linarith) (F.neg 3 6 (by decide))
   have hH_d2 : 0 < ⟪F.N 7, d2⟫ := by
     dsimp [d2]
-    have heq := bStar_H_e5 F hal2 hP1 hP2 huH
+    have heq := bStar_H_e5 F hP1 hP2 huH
     have hpos : 0 < (1 - be2) * (-F.f 7 (x 0)) :=
       mul_pos (by linarith) (neg_pos.mpr (F.neg 7 0 (by decide)))
     nlinarith

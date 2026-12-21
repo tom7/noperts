@@ -240,7 +240,7 @@ theorem j0res_lac_x6 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     have hR1 : ∀ (_ : LexPos3 (-⟪F.N 0, lacU x⟫) (-⟪F.N 0, x 3 - x 4⟫) (-⟪F.N 0, x 0 - x 4⟫)),
         Gen.LexAny F := fun l0 =>
       j0r2_cellDD F h4 l0 l2 l6 l7 l60 l36 l35
-        (j0ld_lex01w F hc hRA' I hA hB hC (lac_b1pos F hc hRA' hd) ht0 (j0ld_z1w F hc hRA' hd hb)) l52
+        (j0ld_lex01w F hRA' I hA hB hC (lac_b1pos F hc hRA' hd) ht0 (j0ld_z1w F hc hRA' hd hb)) l52
     have hup : ∀ (_ : LexPos3 ⟪F.N 0, lacU x⟫ ⟪F.N 0, x 3 - x 4⟫ ⟪F.N 0, x 0 - x 4⟫), Gen.LexAny F :=
       fun l0 => j0r2_cellUD F h4 l0 l2 l6 l7 l60 l36 l35 l52
     rcases lt_trichotomy (oblX6 x 4 * (vmA x + vmC x) - vmA x) 0 with h | h | h

@@ -426,10 +426,8 @@ theorem k0fcG1_R1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x
       fin_cases q' <;> first
         | rfl
         | exact absurd (by decide) hqS
-        | exact (hqr 0 rfl).elim
         | exact (hqr 1 rfl).elim
         | exact (hqr 2 rfl).elim
-        | exact (hqr 3 rfl).elim
     subst h6
     rcases k0fc_zcases4 i with rfl | rfl | rfl | rfl <;>
       (refine key _ _ _ ?_; simp [k0fc_rimR1, k0fc_cA, k0fc_cB, k0fc_cC]; linarith)
@@ -440,8 +438,6 @@ theorem k0fcG1_R1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x
         | exact Or.inr rfl
         | exact absurd hqS (by decide)
         | exact (hqr 0 rfl).elim
-        | exact (hqr 1 rfl).elim
-        | exact (hqr 2 rfl).elim
         | exact (hqr 3 rfl).elim
     obtain ⟨m4, m5⟩ := k0fc_mid_pair a1 b1 c1 a2 b2 g p q α β hv hβ hα hpq W5a W5b
     rcases h45 with rfl | rfl
@@ -583,7 +579,6 @@ theorem k0fcG1_R2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x
     exfalso
     fin_cases q' <;> first
       | exact absurd (by decide) hqS
-      | exact (hqr 0 rfl).elim
       | exact (hqr 1 rfl).elim
       | exact (hqr 2 rfl).elim
       | exact (hqr 3 rfl).elim
@@ -594,9 +589,6 @@ theorem k0fcG1_R2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x
         | exact Or.inr rfl
         | exact absurd hqS (by decide)
         | exact (hqr 0 rfl).elim
-        | exact (hqr 1 rfl).elim
-        | exact (hqr 2 rfl).elim
-        | exact (hqr 3 rfl).elim
         | exact (hqr 4 rfl).elim
     obtain ⟨m4, m5⟩ := k0fc_mid_pair a1 b1 c1 a2 b2 g p q α β hv hβ hα hpq W5a W5b
     rcases h45 with rfl | rfl

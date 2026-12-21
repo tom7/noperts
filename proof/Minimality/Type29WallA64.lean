@@ -1552,7 +1552,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
         (Ln - (R - ε) * Dn - R * ε * Nn) * YY := by
       rw [eV, hZ_BH]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-                 hHH, hHB, hBH, hBB, hHY, hBY, hYH, hYB]
+                 hHH, hHB, hBH, hBB, hYH, hYB]
       dsimp only [u, ε]; field_simp [hs1_pos.ne', hg_pos.ne']; ring
     rw [hdot] at hZV_raw
     have hle : Ln - (R - ε) * Dn - R * ε * Nn ≤ 0 := by
@@ -1583,7 +1583,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
         ε * (k * Dn - C * Nn + (x_ - E) * (k * w - C * x_ - ε * E)) * YY := by
       rw [eA, hX_BH']
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-                 hHY, hYH, hBY, hYB, hHB, hBB, show ⟪Y_v, Y_v⟫ = YY from rfl]
+                 hHY, hBY, hYB, hHB, hBB, show ⟪Y_v, Y_v⟫ = YY from rfl]
       field_simp [hu_pos.ne']; ring
     rw [hdot] at hAX'
     have hle : k * Dn - C * Nn + (x_ - E) * (k * w - C * x_ - ε * E) ≤ 0 := by
@@ -1616,7 +1616,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
         have h1g : (1 : ℝ) / g = ε / u := by dsimp only [u, ε]; field_simp [hs1_pos.ne', hg_pos.ne']
         rw [h1g]; module
       rw [eA, hperp]
-      simp only [inner_add_left, real_inner_smul_left, real_inner_smul_right, hHY, hHB, hBB, hYB]
+      simp only [inner_add_left, real_inner_smul_left, real_inner_smul_right, hHB, hBB, hYB]
       field_simp [hu_pos.ne']; ring
     have hAX'' : 0 ≤ YY * ⟪x 2 - x 1, nu • Y_v - X⟫ := by
       have heq : ⟪x 4 - x 1, x 5 - x 1⟫ • (x 5 - x 1) - YY • (x 4 - x 1) = YY • (nu • Y_v - X) := by
@@ -1712,7 +1712,7 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
           ε * ((x_ + lam18 / ε - E) * (1 - δ - r * x_ + h * w - v) - (r + ε) * Nn - (1 - h) * Dn) * YY := by
         rw [eOZ, eXlam]
         simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-                   hHY, hYH, hBY, hYB, hHB, hBB, show ⟪Y_v, Y_v⟫ = YY from rfl]
+                   hHY, hBY, hYB, hHB, hBB, show ⟪Y_v, Y_v⟫ = YY from rfl]
         field_simp [hu_pos.ne']; ring
       rw [hdot] at hW18'
       have hle : (x_ + lam18 / ε - E) * (1 - δ - r * x_ + h * w - v) - (r + ε) * Nn - (1 - h) * Dn ≤ 0 := by

@@ -371,7 +371,7 @@ theorem final117 {g i j k y p q r d e f δ μ u0 v0 I8 : ℝ}
   have hy0 : 0 < y := by linarith only [hY, sq_nonneg k]
   have hv0' : y * v0 = k * (1 + j0 * u0) := by
     have : (y * v0 - k * (1 + j0 * u0)) * (g * y - (j0 * k) ^ 2) = 0 := by
-      linear_combination y * hv0 - k * j0 * hu0 - k * (g * y - (j0 * k) ^ 2)
+      linear_combination y * hv0 - k * j0 * hu0
     have := (mul_eq_zero.1 this).resolve_right hΔ.ne'
     linarith
   have hu00 : 0 ≤ u0 := by
@@ -413,7 +413,7 @@ theorem scal126 {g i j k y p q r d e f δ μ u0 v0 V U : ℝ}
     (hu0 : u0 * (g * y - j ^ 2) = i * y + j * k) (hv0 : v0 * (g * y - j ^ 2) = g * k + i * j)
     (h1 : p * (g * k + i * j) ≤ q * (i * k + j))
     (hA108 : e * (1 + i) < d * (g + i))
-    (hq : q = 1) (he : e = 1) (hV0 : 0 < V) (hV1 : V < 1)
+    (hq : q = 1) (he : e = 1) (hV0 : 0 < V)
     (hI3 : p + q * U + r * V = 1) (hI5 : d + e * U + f * V = 1) :
     i < k ∧ 0 < V * (d * g - f * j) + d * j - f * y := by
   have hd2 : 0 < d + e + f - 1 := by linarith
@@ -1178,7 +1178,7 @@ theorem eq_q_one_closed (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < G
   have hI5 := inc_103 F 5 (Or.inr rfl)
   obtain ⟨hik, h10⟩ := scal126 hg0 hi0 hj0 hjk hW hY2 hΔ c.hp hp1 c.hq0 c.hq hr0 c.hr1 c.hf c.hd c.he
     (by rw [hq1e, he1e]) hn hμ hsh hA hδ c.hde hB5' hG hA0 hP5 (by linarith only [hcap2]) hu0 hv0 h1
-    hA108' hq1e he1e hV hV1 hI3 hI5
+    hA108' hq1e he1e hV hI3 hI5
   have e61 : x 6 - x 1 = V3_103 x 0 0 1 := by unfold V3_103; module
   have e21 : x 2 - x 1 = V3_103 x 0 1 0 := by unfold V3_103; module
   have e52 : x 5 - x 2 = V3_103 x (Yf x 5 0) (Yf x 5 1 - 1) (Yf x 5 2) := by

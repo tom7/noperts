@@ -1153,7 +1153,9 @@ private lemma hs_N2_wK_pos_of_h4_lt_h0 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     calc Fibre236.h236 x 4 • (x 4 - x 0) + (Fibre236.h236 x 0 - Fibre236.h236 x 4) • (x 4 - x 6)
         = (Fibre236.h236 x 0 * (1 - (Fibre236.h236 x 0 - Fibre236.h236 x 4) / Fibre236.h236 x 0)) • (x 4 - x 0) +
           (Fibre236.h236 x 0 * ((Fibre236.h236 x 0 - Fibre236.h236 x 4) / Fibre236.h236 x 0)) • (x 4 - x 6) := by
-          congr 1; field_simp [h0ne]; ring; congr 1; field_simp [h0ne]
+          congr 1
+          · field_simp [h0ne]; ring
+          · congr 1; field_simp [h0ne]
       _ = Fibre236.h236 x 0 • ((1 - lK) • (x 4 - x 0) + lK • (x 4 - x 6)) := by
           dsimp [lK]; rw [smul_add, smul_smul, smul_smul]
   have h2_E0 : 0 < ⟪-F.N 2, x 4 - x 0⟫ := by
@@ -1224,7 +1226,9 @@ private lemma hs_not_wallE_t4_of_wK_germ (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x
     calc Fibre236.h236 x 4 • (x 4 - x 0) + (Fibre236.h236 x 0 - Fibre236.h236 x 4) • (x 4 - x 6)
         = (Fibre236.h236 x 0 * (1 - (Fibre236.h236 x 0 - Fibre236.h236 x 4) / Fibre236.h236 x 0)) • (x 4 - x 0) +
           (Fibre236.h236 x 0 * ((Fibre236.h236 x 0 - Fibre236.h236 x 4) / Fibre236.h236 x 0)) • (x 4 - x 6) := by
-          congr 1; field_simp [h0ne]; ring; congr 1; field_simp [h0ne]
+          congr 1
+          · field_simp [h0ne]; ring
+          · congr 1; field_simp [h0ne]
       _ = Fibre236.h236 x 0 • ((1 - lK) • (x 4 - x 0) + lK • (x 4 - x 6)) := by
           dsimp [lK]; rw [smul_add, smul_smul, smul_smul]
   have hfac_lK : ∀ i : Fin 4, 0 < ⟪![-F.N 0, -F.N 2, -F.N 5, -F.N 6] i,
@@ -1900,7 +1904,9 @@ private lemma hs_not_wallE_t4_of_K0_ties (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x
     calc Fibre236.h236 x 4 • (x 4 - x 0) + (Fibre236.h236 x 0 - Fibre236.h236 x 4) • (x 4 - x 6)
         = (Fibre236.h236 x 0 * (1 - (Fibre236.h236 x 0 - Fibre236.h236 x 4) / Fibre236.h236 x 0)) • (x 4 - x 0) +
           (Fibre236.h236 x 0 * ((Fibre236.h236 x 0 - Fibre236.h236 x 4) / Fibre236.h236 x 0)) • (x 4 - x 6) := by
-          congr 1; field_simp [h0ne]; ring; congr 1; field_simp [h0ne]
+          congr 1
+          · field_simp [h0ne]; ring
+          · congr 1; field_simp [h0ne]
       _ = Fibre236.h236 x 0 • ((1 - lK) • (x 4 - x 0) + lK • (x 4 - x 6)) := by
           dsimp [lK]; rw [smul_add, smul_smul, smul_smul]
   have hpos_lK : ∀ v : ℝ³, 0 < ⟪v, hs_wK x⟫ → 0 < ⟪v, wK0⟫ := by
@@ -2226,7 +2232,7 @@ theorem hs_triplePt (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     refine ⟨⟪a2w4 x F, cross (F.N 4) (F.N 7)⟫ / ⟪a2w4 x F, a2w4 x F⟫, ?_, ?_⟩
     · intro h0
       have hnum : ⟪a2w4 x F, cross (F.N 4) (F.N 7)⟫ = 0 := by
-        rcases div_eq_zero_iff.mp h0 with h | h; exact h; exact absurd h hself
+        rcases div_eq_zero_iff.mp h0 with h | h <;> first | exact h | exact absurd h hself
       rw [hnum, zero_smul] at heq
       exact hcr47_ne ((smul_eq_zero.mp heq).resolve_left hself)
     · rw [div_eq_inv_mul, ← smul_smul, ← heq, smul_smul, inv_mul_cancel₀ hself, one_smul]
@@ -2238,7 +2244,7 @@ theorem hs_triplePt (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     refine ⟨⟪hs_wK x, cross (F.N 4) (F.N 7)⟫ / ⟪hs_wK x, hs_wK x⟫, ?_, ?_⟩
     · intro h0
       have hnum : ⟪hs_wK x, cross (F.N 4) (F.N 7)⟫ = 0 := by
-        rcases div_eq_zero_iff.mp h0 with h | h; exact h; exact absurd h hself
+        rcases div_eq_zero_iff.mp h0 with h | h <;> first | exact h | exact absurd h hself
       rw [hnum, zero_smul] at heq
       exact hcr47_ne ((smul_eq_zero.mp heq).resolve_left hself)
     · rw [div_eq_inv_mul, ← smul_smul, ← heq, smul_smul, inv_mul_cancel₀ hself, one_smul]

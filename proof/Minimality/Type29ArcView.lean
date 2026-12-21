@@ -118,9 +118,9 @@ theorem arc_lexAny {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ
   obtain ⟨hBD0, hBD1, hBDs⟩ := hBD
   obtain ⟨τ, t0, t1, hf, hg⟩ := arc_core (⟪x (c 2), p⟫ - ⟪x (c 3), p⟫) (⟪x (c 2), q⟫ - ⟪x (c 3), q⟫)
     (⟪x (c 2), p⟫ - ⟪x (c 1), p⟫) (⟪x (c 2), q⟫ - ⟪x (c 1), q⟫)
-    (by linarith) (by linarith) (by rcases hBDs with h | h; exact Or.inl (by linarith); exact Or.inr (by linarith))
-    (by rcases hCD with h | h; exact Or.inl (by linarith); exact Or.inr (by linarith))
-    (by rcases hBC with h | h; exact Or.inl (by linarith); exact Or.inr (by linarith))
+    (by linarith) (by linarith) (hBDs.imp (fun h => by linarith) (fun h => by linarith))
+    (hCD.imp (fun h => by linarith) (fun h => by linarith))
+    (hBC.imp (fun h => by linarith) (fun h => by linarith))
   set b : ℝ³ := (1 - τ) • p + τ • q with hb
   have ib : ∀ w, ⟪w, b⟫ = (1 - τ) * ⟪w, p⟫ + τ * ⟪w, q⟫ := fun w => inner_arc w p q τ
   have u : 0 < 1 - τ := by linarith
@@ -148,7 +148,7 @@ theorem arc_lexAny {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ
     obtain ⟨a0, a1, a2⟩ := hD t ht
     rw [ib, neg_pos]
     have := pos_mid (a0 := -⟪F.N t, p⟫) (a1 := -⟪F.N t, q⟫) (τ := τ) (by linarith) (by linarith)
-      (by rcases a2 with h | h; exact Or.inl (by linarith); exact Or.inr (by linarith)) t0 t1
+      (a2.imp (fun h => by linarith) (fun h => by linarith)) t0 t1
     linarith
   refine ⟨5, inferInstance, c, U, Dn, b, F.N e, 0, by norm_num, hc, hcyc, hx0, hx1, ?_⟩
   have L : ∀ (a a' : ℝ) (r r' s s' : ℝ), a < a' → LexLt3 (a, r, s) (a', r', s') :=

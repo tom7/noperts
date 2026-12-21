@@ -72,7 +72,7 @@ theorem j0r3_EA11 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hm : 0 < s + t - 1 := by rw [hs, ht]; norm_num
   have I := j0la_ip F hc hRA' hd ht0
   have hf5 := ea_f5lex F h4
-  obtain ⟨l60, l62, l36, l32, l35⟩ := ea_lex F I hA hB hC hal ht0 hm
+  obtain ⟨l60, l62, l36, l32, l35⟩ := ea_lex F I hA hC hal ht0 hm
   have cl : LexLt3 (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 0) (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 5) ∨
     LexLt3 (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 2) (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 5) := by
     subst hs ht

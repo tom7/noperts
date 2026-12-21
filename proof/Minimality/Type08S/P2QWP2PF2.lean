@@ -67,8 +67,8 @@ theorem pic_Kb {a a' b b' c c' d : ℝ³} (N : Norm08w a a' b b' c c' d) (hreg :
     simp only [sub_self, inner_zero_left, sub_zero, hf2, zero_mul] at h1
     refine kD_pos hκ (L := ⟪(nfShape08 d E₁ E₂ E₃ θ 4) - d, e1⟫) (Y := ⟪(nfShape08 d E₁ E₂ E₃ θ 3) - d, e2⟫) (P := θ 2) ?_ hL hr p2
     linear_combination h2 - h1
-  have T1 := tgt_nf d E₁ E₂ E₃ θ hF hκ hkD hu d 3 5 3 4 _ (by simp [ddet, cp08]; try ring) t3
-  have T2 := tgt_nf d E₁ E₂ E₃ θ hF hκ hkD hu d 6 3 6 5 _ (by simp [ddet, cp08]; try ring) t0
+  have T1 := tgt_nf d E₁ E₂ E₃ θ hF hκ hkD hu d 3 5 3 4 _ (by simp [ddet, cp08]; ring) t3
+  have T2 := tgt_nf d E₁ E₂ E₃ θ hF hκ hkD hu d 6 3 6 5 _ (by simp [ddet, cp08]; ring) t0
   have T3 := tgt_eq d E₁ E₂ E₃ θ hF hu d 6 4 6 0 1 (by simp [ddet, cp08])
   have T4 := tgt_eq d E₁ E₂ E₃ θ hF hu d 6 4 6 5 (θ 0) (by simp [ddet, cp08])
   simp only [h66, sub_self, inner_zero_left, sub_zero, hf2, zero_mul] at T1 T2 T3 T4

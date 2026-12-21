@@ -130,7 +130,7 @@ theorem j0asm_III (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
         exact Or.inl (a131_W_tlt1 F hRA hd hs ht0 hst h4 h5 hs1lt htl hbg h6 hW.1 hW.2.1 hW.2.2 hm)
       · have hm : 0 ≤ a131nC6 x s t ∨ (s + t - 1) < vmAl x + vmGa x :=
           Or.inr (by rw [hte] at hal ⊢; linarith)
-        exact Or.inl (a132_W_t1 F hRA hd hs ht0 hst h4 h5 hs1lt hte hbg hW.1 hW.2.1 hW.2.2 hm)
+        exact Or.inl (a132_W_t1 F hRA hd ht0 hst h4 hs1lt hte hW.1 hW.2.1 hW.2.2 hm)
     by_cases hL7 : vmC x * (vmBe x + vmGa x - 1) < vmAl x * vmA x ∧
         vmGa x * vmC x + vmA x * a131nC2 x s < 0 ∧
         (0 < oblX6 x 4 * vmC x + (oblX6 x 4 - 1) * vmA x ∨ oblX2 x 4 ≤ s * oblX2 x 4 + t * oblX2 x 5)

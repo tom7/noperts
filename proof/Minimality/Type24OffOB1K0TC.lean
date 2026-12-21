@@ -360,7 +360,7 @@ theorem tw_X (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 -
 
 /-- Tie version of `w_k6real_g` (`DK <= 0`): strict `X > 0` and the equality `A alpha = C (beta + gamma - 1)`. -/
 theorem tw_k6_g {A C α β γ m t a4 a5 c2 c6 DK : ℝ} (hA : 0 < A) (hC : 0 < C) (ht : 0 < t)
-    (hα0 : 0 < α) (hγ : 0 < γ) (hα : c2 * α * t = a4 * m) (hβ : c2 * β * t = a4)
+    (hα0 : 0 < α) (hα : c2 * α * t = a4 * m) (hβ : c2 * β * t = a4)
     (hγ' : c2 * γ = c6) (hc2 : 0 < c2) (hc2d : c2 = a4 + DK) (hc6 : c6 = c2 + a5 - a4) (hDK : DK ≤ 0)
     (hX : 0 < c6 * m * a4 + DK * ((1 - t) * a4 + t * a5)) (hreg : A * α = C * (β + γ - 1)) :
     α = m * β ∧ 1 ≤ t * β ∧ 0 < β + γ - 1 ∧ A * (t * β - 1) < C * γ := by
@@ -452,7 +452,7 @@ theorem lexAny_of_Wtie_g (F : S0xFac 9 s0x_S24 x)
   have hc2d : k0c2 x = oblX0 x 4 + k0DK x := by unfold k0c2 k0DK; ring
   have hc6 : k0c6 x = k0c2 x + oblX0 x 5 - oblX0 x 4 := by
     have := k0_R2 x; have hk := k0_Kaff_zero F hkJ; linarith
-  obtain ⟨h_al, h_tb, h_bg, hk6⟩ := tw_k6_g hA hC ht0 hal0 hga r1 r2 r3 hc2 hc2d hc6 hDK hX hreg
+  obtain ⟨h_al, h_tb, h_bg, hk6⟩ := tw_k6_g hA hC ht0 hal0 r1 r2 r3 hc2 hc2d hc6 hDK hX hreg
   have e1 : k0c2 x * (t * vmBe x - 1) = -k0DK x := by linear_combination r2 - hc2d
   have hDKC : vmA x * (-k0DK x) < vmC x * k0c6 x := by
     have h := mul_lt_mul_of_pos_left hk6 hc2

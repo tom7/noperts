@@ -349,7 +349,7 @@ noncomputable def YS : Fin 7 → Fin 3 → ℝ :=
 lemma facts_exS : Facts YS (11297/100000) (1231073/1000000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [YS] <;> (try norm_num))
+  | (funext i; fin_cases i <;> simp [YS] <;> norm_num)
   | (norm_num [YS, Matrix.det_fin_three])
 
 lemma lits3_exS :

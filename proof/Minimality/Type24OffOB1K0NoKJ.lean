@@ -88,7 +88,7 @@ theorem lexAny_of_vbc5_nokJ_g
 
 theorem nkj_idB1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) :
     vmAl x * vsGa1 x < vsAl1 x * vmGa x := by
   have T := Minimality.T24.M4.type24OfFac F
@@ -157,7 +157,7 @@ theorem nkj_vacstar_w_g
   have d43 := vs_dep43 F hc hRA hdec
   have d32 := vs_dep32 F hc hRA hdec hmhi
   have d30 := vs_dep30 F hc hRA hdec
-  have d21 := vs_dep21 F hmhi hE
+  have d21 := vs_dep21 F hE
   have d40 := vs_dep40 F hc hdec
   have l4 : LexPos3 (-⟪F.N 4, vsU x⟫) (-⟪F.N 4, x 3 - x 4⟫) (-⟪F.N 4, x 0 - x 4⟫) :=
     Or.inr ⟨by rw [f4]; ring, Or.inl (by linarith)⟩
@@ -190,6 +190,6 @@ theorem lexAny_of_vacstar_nokJ_g
     : Gen.LexAny F := by
   have hU : vacU x = vsU x := rfl
   rw [hU] at h2 h6
-  exact nkj_vacstar_w_g F hc hRA hdec h7 hreg (nkj_idB1 F hc hRA hdec hs ht0 hB1) h2 h6
+  exact nkj_vacstar_w_g F hc hRA hdec h7 hreg (nkj_idB1 F hc hRA hdec ht0 hB1) h2 h6
 
 end Minimality.T24.OSpec

@@ -157,8 +157,8 @@ theorem eam_lt (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) :
         (⟪x w - x 4, x 6 - x 4⟫ - ⟪x v - x 4, x 6 - x 4⟫) :=
   j0la_lexLt F eamL _ v w
 
-theorem eam_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x)
-    (hC : 0 < vmC x) (hal : 0 < vmAl x) (ht0 : 0 < t) (hm : 0 < s + t - 1)
+theorem eam_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x)
+    (hC : 0 < vmC x) (hal : 0 < vmAl x) (ht0 : 0 < t)
     (hcl : vmAl x * t < s + t - 1 ∨ 1 < s) :
     LexLt3 (lexZ F eamL (![0, 0, 0] : Fin 3 → ℝ³) 4) (lexZ F eamL (![0, 0, 0] : Fin 3 → ℝ³) 6) ∧
     LexLt3 (lexZ F eamL (![0, 0, 0] : Fin 3 → ℝ³) 6) (lexZ F eamL (![0, 0, 0] : Fin 3 → ℝ³) 0) ∧
@@ -215,7 +215,7 @@ theorem a132_EAm (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have I := j0la_ip F hc hRA' hd ht0
   have hm : 0 < s + t - 1 := by linarith
   have h7 := a132_bg F hRA hd hs ht0 hst hal ht1
-  obtain ⟨l46, l60, l62, cl⟩ := eam_lex F I hA hB hC hal ht0 hm hr
+  obtain ⟨l46, l60, l62, cl⟩ := eam_lex F I hA hC hal ht0 hr
   have f0 : 0 < ⟪F.N 0, x 0 - x 4⟫ := by
     rw [F.inner_sub, F.zero 0 0 (by decide)]; linarith [F.neg 0 4 (by decide)]
   have f1 : 0 < ⟪F.N 1, x 0 - x 4⟫ := by
@@ -280,7 +280,7 @@ theorem j0lc_t35 {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - 
   linear_combination e
 
 theorem d35_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x)
+    (I : JIp x s t) (hB : 0 < vmB x)
     (hC : 0 < vmC x) (ht1 : 1 < t)
     (hz : (s + t - 1) * vmAl x * vmA x < (t - 1) * vmBe x * vmB x) :
     LexLt3 (lexZ F d35L (![0, 0, 0] : Fin 3 → ℝ³) 4) (lexZ F d35L (![0, 0, 0] : Fin 3 → ℝ³) 6) ∧
@@ -342,7 +342,7 @@ theorem a132_D35p_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
   have I := j0la_ip F hc hRA' hd ht0
   have hm : 0 < s + t - 1 := by linarith
-  obtain ⟨l46, l43, l62⟩ := d35_lex F hd I hA hB hC ht1 hz
+  obtain ⟨l46, l43, l62⟩ := d35_lex F hd I hB hC ht1 hz
   have L : ∀ k : Fin 9, ⟪F.N k, x 3 - x 5⟫ =
       -(s + t - 1) * F.f k (x 0) + s * F.f k (x 4) + (t - 1) * F.f k (x 5) := by
     intro k

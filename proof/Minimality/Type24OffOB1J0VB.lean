@@ -498,7 +498,7 @@ theorem vb_keys (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     LexRimFacts F j0ldL (j0ldFr x) vblr := by
   obtain ⟨l63, l35, l62⟩ := j0ld_vlex F hRA hd hs ht0 hst ht1
   obtain ⟨v3, v6, v2, v0, v5, v1⟩ := vb_ips F hRA hd
-  have hbg := j0ld_bg F hRA hd hs ht0 hst ht1
+  have hbg := j0ld_bg F hRA hd ht0 hst ht1
   have hc : K0Ch64 x := ⟨hRA.1, hRA.2.1⟩
   have hq := lac_b1pos F hc hRA.2.2 hd
   have hr := j0vb_g1pos F hRA hd

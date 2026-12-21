@@ -84,7 +84,7 @@ def Bval (b3 c3 : ℝ) : ℝ := b3 + c3 - 1
 
 lemma N236_eq (a3 b3 c3 : ℝ) :
     N236 a3 b3 c3 = ![-Bval b3 c3, a3, a3] := by
-  ext k; fin_cases k <;> (simp [N236, cross3, pt, x2, x6, Bval]; try ring)
+  ext k; fin_cases k <;> (simp [N236, cross3, pt, x2, x6, Bval] <;> ring)
 
 /-- Rim edge normal `n₅₂ := (x₂ - x₅) × (x₃ - x₂)` for view `c = x₃ - x₂`. -/
 def n52 (a3 b3 c3 a5 b5 c5 : ℝ) : Fin 3 → ℝ :=

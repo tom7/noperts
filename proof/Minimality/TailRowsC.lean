@@ -635,19 +635,19 @@ noncomputable def YSeam : Fin 7 → Fin 3 → ℝ :=
 lemma facts_T1 : Facts YT1 (326199/1000000) (1284641/1000000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [YT1] <;> (try norm_num))
+  | (funext i; fin_cases i <;> simp [YT1] <;> norm_num)
   | (norm_num [YT1, Matrix.det_fin_three])
 
 lemma facts_T2 : Facts YT2 (302361/500000) (705161/250000) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [YT2] <;> (try norm_num))
+  | (funext i; fin_cases i <;> simp [YT2] <;> norm_num)
   | (norm_num [YT2, Matrix.det_fin_three])
 
 lemma facts_Seam : Facts YSeam (4941/40000) (520676500000/344291592887) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [YSeam] <;> (try norm_num))
+  | (funext i; fin_cases i <;> simp [YSeam] <;> norm_num)
   | (norm_num [YSeam, Matrix.det_fin_three])
 
 lemma g_Seam : (Matrix.of ![YSeam 4 - YSeam 0, YSeam 6 - YSeam 0, YSeam 3 - YSeam 2]).det = 0 := by

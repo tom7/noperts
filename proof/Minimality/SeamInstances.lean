@@ -127,7 +127,7 @@ theorem shape34a : InstShape I34a 5 {2} {0, 4, 6} := by
     interval_cases s <;> decide
   · intro s h0 h1; rw [hv] at h0
     have h1' : s < 5 := h1
-    interval_cases s <;> first | omega | decide
+    interval_cases s; first | omega | decide
 
 theorem shape34b : InstShape I34b 2 {5} {0, 4, 6} := by
   have hv : (I34b.a - I34b.b).val = 1 := by decide

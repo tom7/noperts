@@ -51,7 +51,7 @@ noncomputable def hn_beta5 (x : Fin 7 → ℝ³) : ℝ :=
 noncomputable def hn_beta6 (x : Fin 7 → ℝ³) : ℝ :=
   (oblX0 x 5 + oblX2 x 5 - 1) * oblX6 x 3 - (oblX0 x 3 + oblX2 x 3 - 1) * oblX6 x 5
 
-private lemma hn_alpha0_pos (F : S0xFac 9 s0x_S24 x) (h3 : 0 < omega3 x) :
+private lemma hn_alpha0_pos (F : S0xFac 9 s0x_S24 x) :
     0 < hn_alpha0 x := by
   let T := type24OfFac F
   have ha3 : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)
@@ -203,7 +203,7 @@ theorem hn_radon_023_56 (F : S0xFac 9 s0x_S24 x) (h3 : 0 < omega3 x) (h5 : 0 < o
     hn_alpha0 x • x 0 + hn_alpha2 x • x 2 + hn_alpha3 x • x 3 =
       hn_beta5 x • x 5 + hn_beta6 x • x 6 := by
   let T := type24OfFac F
-  have ha0 : 0 < hn_alpha0 x := hn_alpha0_pos F h3
+  have ha0 : 0 < hn_alpha0 x := hn_alpha0_pos F
   have ha2 : 0 < hn_alpha2 x := hn_alpha2_pos F
   have ha3 : 0 < hn_alpha3 x := by
     have hc5 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)

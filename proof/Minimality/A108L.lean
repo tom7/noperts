@@ -118,9 +118,9 @@ theorem b4_108 {f1 f2 a b c : ℝ} (hf1 : f1 < 0) (hb : 0 < b) (hac : 1 < a + c)
   nlinarith [mul_nonneg hb.le hn]
 
 /-- facet 4: `n4(R) < 0` -/
-theorem n4_108 {f1 f2 y z : ℝ} (hf1 : f1 < 0) (hb4 : f2 - f1 < 0) (hz : 0 < z) (hz1 : z < 1)
+theorem n4_108 {f1 f2 y z : ℝ} (hf1 : f1 < 0) (hb4 : f2 - f1 < 0) (hz1 : z < 1)
     (hy : 0 < y) : -1 * (0 - f1) + y * (f2 - f1) + z * (0 - f1) < 0 := by
-  nlinarith [mul_pos hy (neg_pos.2 hb4), mul_pos hz (neg_pos.2 hf1)]
+  nlinarith [mul_pos hy (neg_pos.2 hb4), mul_pos (sub_pos.2 hz1) (neg_pos.2 hf1)]
 
 /-- facet 6 (235): `n6(R) > 0` -/
 theorem n6_108 {f0 f1 f6 μ z : ℝ} (hf0 : f0 < 0) (hf1 : f1 < 0) (hj6 : 0 ≤ f6 - f1) (hμ : 0 ≤ μ)
@@ -328,7 +328,7 @@ theorem a108_kj (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < Gm x 0 2)
       linarith only [h5a, h5b, h1', h2']
     have hb4 := b4_108 (F.neg 4 1 (by decide)) hb hac E
     rw [nW99, F.zero 4 0 (by decide), F.zero 4 6 (by decide)]
-    exact n4_108 (F.neg 4 1 (by decide)) hb4 hz0 hz1 hyR
+    exact n4_108 (F.neg 4 1 (by decide)) hb4 hz1 hyR
   have n6s : 0 < ⟪F.N 6, (-1:ℝ) • (x 0 - x 1) + (1 + mu012 x * z) • (x 2 - x 1) + z • (x 6 - x 1)⟫ := by
     have j6 : 0 ≤ F.f 6 (x 6) - F.f 6 (x 1) := by
       have := j6_of_j8mirror F c.hJ'; rwa [F.inner_sub] at this

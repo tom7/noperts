@@ -269,10 +269,10 @@ theorem id627 (a b c d E f w : ℝ) (j : Fin 6) :
     ![pp a b c d E f w, WW a b c d E f w, 0] ![d + E, 0, f] (Zv a b c d E f) (V632 a b c d E f w)
     (lD4 a b c d E f w) (lM4 a b c d E f w) (lL2 a b c d E f w) (1 + w * Pp a b c d E f)
     (w * Xx a b c d E f) (Pp a b c d E f) (Xx a b c d E f) (mu632 a b c d E f w)
-    (by intro i; fin_cases i <;> simp <;> ring)
+    (by intro i; fin_cases i <;> simp)
     (by intro i; fin_cases i <;> simp)
     (by intro i; fin_cases i <;> simp [pp, qq, rr, Z0, Z1, Z2] <;> ring)
-    (by intro i; fin_cases i <;> simp [Zv, Z0, Z1, Z2] <;> ring)
+    (by intro i; fin_cases i <;> simp [Zv, Z0, Z1, Z2])
     (by
       intro i; fin_cases i
       · simpa [V632] using sA0 a b c d E f w

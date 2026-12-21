@@ -165,7 +165,7 @@ private lemma s6m_not_wallE (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {x0 : ℝ} 
     have hdet := det24_sq_pos F
     rcases j with ⟨j, hj0, hj1, hj4⟩
     have hj : j = 2 ∨ j = 3 := by revert hj0 hj1 hj4; revert j; decide
-    rcases hj with rfl | rfl <;> (try rw [show cellA0.r 2 = 5 from rfl]) <;> (try rw [show cellA0.r 3 = 3 from rfl]) <;> (try rw [show cellA0.r 4 = 6 from rfl])
+    rcases hj with rfl | rfl <;> simp only [show cellA0.r 2 = 5 from rfl, show cellA0.r 3 = 3 from rfl, show cellA0.r 4 = 6 from rfl]
     · have : Hh x x0 ((1 - x0) / omega5 x) 6 = x0 := Hh_six F _ _
       nlinarith
     · have : Hh x x0 ((1 - x0) / omega5 x) 6 = x0 := Hh_six F _ _
@@ -212,7 +212,7 @@ private lemma s3m_not_wallE (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {x0 : ℝ} 
     have hdet := det24_sq_pos F
     rcases j with ⟨j, hj0, hj1, hj3⟩
     have hj : j = 2 ∨ j = 4 := by revert hj0 hj1 hj3; revert j; decide
-    rcases hj with rfl | rfl <;> (try rw [show cellA0.r 2 = 5 from rfl]) <;> (try rw [show cellA0.r 3 = 3 from rfl]) <;> (try rw [show cellA0.r 4 = 6 from rfl])
+    rcases hj with rfl | rfl <;> simp only [show cellA0.r 2 = 5 from rfl, show cellA0.r 3 = 3 from rfl, show cellA0.r 4 = 6 from rfl]
     · have h0 : Hh x x0 ((1 - x0) / omega5 x) (cellA0.r 2) < Hh x x0 ((1 - x0) / omega5 x) (cellA0.r 3) := hH5
       nlinarith
     · have h4 : Hh x x0 ((1 - x0) / omega5 x) 6 = x0 := Hh_six F _ _
@@ -259,7 +259,7 @@ private lemma s6p_not_wallE (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {x0 : ℝ} 
     have hdet := det24_sq_pos F
     rcases j with ⟨j, hj0, hj1, hj5⟩
     have hj : j = 2 ∨ j = 3 ∨ j = 4 := by revert hj0 hj1 hj5; revert j; decide
-    rcases hj with rfl | rfl | rfl <;> (try rw [show cellB0.r 2 = 5 from rfl]) <;> (try rw [show cellB0.r 3 = 3 from rfl]) <;> (try rw [show cellB0.r 4 = 4 from rfl]) <;> (try rw [show cellB0.r 5 = 6 from rfl])
+    rcases hj with rfl | rfl | rfl <;> simp only [show cellB0.r 2 = 5 from rfl, show cellB0.r 3 = 3 from rfl, show cellB0.r 4 = 4 from rfl, show cellB0.r 5 = 6 from rfl]
     · have h5 : Hh x x0 ((1 - x0) / omega5 x) 6 = x0 := Hh_six F _ _
       nlinarith
     · have h5 : Hh x x0 ((1 - x0) / omega5 x) 6 = x0 := Hh_six F _ _
@@ -313,7 +313,7 @@ private lemma s4p_not_wallE (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {x0 : ℝ} 
     have hdet := det24_sq_pos F
     rcases j with ⟨j, hj0, hj1, hj4⟩
     have hj : j = 2 ∨ j = 3 ∨ j = 5 := by revert hj0 hj1 hj4; revert j; decide
-    rcases hj with rfl | rfl | rfl <;> (try rw [show cellB0.r 2 = 5 from rfl]) <;> (try rw [show cellB0.r 3 = 3 from rfl]) <;> (try rw [show cellB0.r 4 = 4 from rfl]) <;> (try rw [show cellB0.r 5 = 6 from rfl])
+    rcases hj with rfl | rfl | rfl <;> simp only [show cellB0.r 2 = 5 from rfl, show cellB0.r 3 = 3 from rfl, show cellB0.r 4 = 4 from rfl, show cellB0.r 5 = 6 from rfl]
     · nlinarith
     · nlinarith
     · have h5 : Hh x x0 ((1 - x0) / omega5 x) 6 = x0 := Hh_six F _ _
@@ -365,7 +365,7 @@ private lemma s3p_not_wallE (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {x0 : ℝ} 
     have hdet := det24_sq_pos F
     rcases j with ⟨j, hj0, hj1, hj3⟩
     have hj : j = 2 ∨ j = 4 ∨ j = 5 := by revert hj0 hj1 hj3; revert j; decide
-    rcases hj with rfl | rfl | rfl <;> (try rw [show cellB0.r 2 = 5 from rfl]) <;> (try rw [show cellB0.r 3 = 3 from rfl]) <;> (try rw [show cellB0.r 4 = 4 from rfl]) <;> (try rw [show cellB0.r 5 = 6 from rfl])
+    rcases hj with rfl | rfl | rfl <;> simp only [show cellB0.r 2 = 5 from rfl, show cellB0.r 3 = 3 from rfl, show cellB0.r 4 = 4 from rfl, show cellB0.r 5 = 6 from rfl]
     · nlinarith
     · nlinarith
     · have h5 : Hh x x0 ((1 - x0) / omega5 x) 6 = x0 := Hh_six F _ _

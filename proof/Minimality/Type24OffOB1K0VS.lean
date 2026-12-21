@@ -425,7 +425,7 @@ theorem vs_dep40 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   left
   linarith
 
-theorem vs_dep21 (F : S0xFac 9 s0x_S24 x) (hmhi : vsMu x * vmGa x < vmAl x)
+theorem vs_dep21 (F : S0xFac 9 s0x_S24 x)
     (hE : 0 < vsAl1 x - vmAl x + vsMu x * (vmGa x - vsGa1 x)) :
     LexLt3 (lexZ F vsL (vsFr x) 2) (lexZ F vsL (vsFr x) 1) := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
@@ -479,7 +479,7 @@ theorem lexAny_of_vacstar_w_g (F : S0xFac 9 s0x_S24 x)
   have d43 := vs_dep43 F hc hRA hdec
   have d32 := vs_dep32 F hc hRA hdec hmhi
   have d30 := vs_dep30 F hc hRA hdec
-  have d21 := vs_dep21 F hmhi hE
+  have d21 := vs_dep21 F hE
   have d40 := vs_dep40 F hc hdec
   have l4 : LexPos3 (-⟪F.N 4, vsU x⟫) (-⟪F.N 4, x 3 - x 4⟫) (-⟪F.N 4, x 0 - x 4⟫) :=
     Or.inr ⟨by rw [f4]; ring, Or.inl (by linarith)⟩

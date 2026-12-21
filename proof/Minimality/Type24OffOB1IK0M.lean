@@ -399,7 +399,7 @@ theorem k0m_cell (F : S0xFac 9 s0x_S24 x) (q p : ℝ³)
         t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 ∨ t = 5) t ht with rfl | rfl | rfl | rfl | rfl | rfl
     · exact dn 0 (Or.inl f0)
     · exact dn 1 (Or.inl f1)
-    · exact dn 2 (by rcases f2 with h | h; exact Or.inl h; exact Or.inr (Or.inl h))
+    · exact dn 2 (by rcases f2 with h | h <;> first | exact Or.inl h | exact Or.inr (Or.inl h))
     · exact dn 3 (Or.inr (Or.inr ⟨f3, f3p, hn⟩))
     · exact dn 4 (Or.inl f4)
     · exact dn 5 (Or.inl f5)

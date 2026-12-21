@@ -87,14 +87,14 @@ theorem k0g1_lcsl (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   · intro i
     rw [(I i).2.2, (I i).2.1]
     refine ⟨mul_nonneg ?_ hγ.le, mul_nonneg ?_ hβ.le⟩
-    · fin_cases i <;> simp [k0fc_cC, hg] <;> linarith
+    · fin_cases i <;> simp [k0fc_cC, hg]; linarith
     · fin_cases i <;> simp [k0fc_cB] <;> linarith
   · rw [(I 2).2.2]; simp [k0fc_cC, hg]
   · rw [(I 2).2.1]; exact mul_pos (by simpa [k0fc_cB] using pb2) hβ
   · intro i hiJ hiP
     rw [(I i).2.2]
     refine mul_lt_of_lt_one_left hγ ?_
-    fin_cases i <;> simp [k0fc_cC] at hiJ hiP ⊢ <;> linarith
+    fin_cases i <;> simp [k0fc_cC] at hiJ hiP ⊢; linarith
   · rw [(I 5).2.2]; simp [k0fc_cC]
   · rw [(I 5).2.1]
     have : k0fc_cB b1 b2 q 5 = q := by simp [k0fc_cB]

@@ -169,24 +169,21 @@ theorem not_wallE_c0536t7_apex31_dval0 (x : Fin 7 → ℝ³) :
   unfold dForm
   split_ifs with h <;> first
     | exact absurd h (by decide)
-    | exact absurd (by decide) h
-    | (simp [cell0536, Cell0234.c0536] <;> abel)
+    | (simp [cell0536, Cell0234.c0536])
 
 theorem not_wallE_c0536t7_apex31_dval2 (x : Fin 7 → ℝ³) :
     dForm (fun i => x (cell0536.r i)) 3 1 (-1) ⟨2, by decide⟩ = x 6 - x 3 := by
   unfold dForm
   split_ifs with h <;> first
     | exact absurd h (by decide)
-    | exact absurd (by decide) h
-    | (simp [cell0536, Cell0234.c0536] <;> abel)
+    | (simp [cell0536, Cell0234.c0536])
 
 theorem not_wallE_c0536t7_apex31_dval3 (x : Fin 7 → ℝ³) :
     dForm (fun i => x (cell0536.r i)) 3 1 (-1) ⟨3, by decide⟩ = x 6 - x 5 := by
   unfold dForm
   split_ifs with h <;> first
     | exact absurd h (by decide)
-    | exact absurd (by decide) h
-    | (simp [cell0536, Cell0234.c0536] <;> abel)
+    | (simp [cell0536, Cell0234.c0536])
 
 theorem not_wallE_c0536t7_apex31_w (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) :
     a2v3 x F = (x 3 - x 2) - l3 F • (x 3 - x 6) := by

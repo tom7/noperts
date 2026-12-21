@@ -456,7 +456,6 @@ theorem step2a (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x
       · linarith
       · first
           | linarith
-          | (have ht := key_tilt m3 (by simp; linarith); simp at ht; linarith)
           | (have ht := key_tilt m4 (by simp; linarith); simp at ht; linarith)
   by_cases hbranch : ⟪P, D⟫ < 0 ∨ ⟪P, D⟫ < ⟪Q, D⟫
   · refine rim0143 (v1 := Q) (v2 := 0) (Or.inl (by linarith only [n1Q]))
@@ -913,9 +912,6 @@ theorem step3_le (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6
         first
           | linarith
           | (have ht := key_tilt m1 (by simp; linarith); simp at ht; linarith)
-          | (have ht := key_tilt m2 (by simp; linarith); simp at ht; linarith)
-          | (have ht := key_tilt m3 (by simp; linarith); simp at ht; linarith)
-          | (have ht := key_tilt m4 (by simp; linarith); simp at ht; linarith)
   · -- w = 0: x2.P = x2.D = 0, so U.P = U.W = (c - s) |W|^2 < 0
     have hx2P : ⟪x 2 - x 1, P⟫ = 0 := by
       have hv_eq := hx2v
@@ -1120,9 +1116,7 @@ private lemma rim021465_U_contra (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.fac
       simp at h1 h2 h3 h4
       first
         | linarith
-        | (have ht := key_tilt m1 (by simp; linarith); simp at ht; linarith)
         | (have ht := key_tilt m2 (by simp; linarith); simp at ht; linarith)
-        | (have ht := key_tilt m3 (by simp; linarith); simp at ht; linarith)
         | (have ht := key_tilt m4 (by simp; linarith); simp at ht; linarith)
 
 private lemma rim01465_U_contra (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
@@ -1160,9 +1154,7 @@ private lemma rim01465_U_contra (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.face
       simp at h1 h2 h3 h4
       first
         | linarith
-        | (have ht := key_tilt m1 (by simp; linarith); simp at ht; linarith)
         | (have ht := key_tilt m2 (by simp; linarith); simp at ht; linarith)
-        | (have ht := key_tilt m3 (by simp; linarith); simp at ht; linarith)
         | (have ht := key_tilt m4 (by simp; linarith); simp at ht; linarith)
 
 /-- **T3 Step 3 (`1 < s`, `s < a`)**: with `⟪U, D⟫ = 0` and `⟪B, C⟫ < 0`,
@@ -1339,9 +1331,6 @@ theorem step3_gt (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6
         simp at h1 h2 h3 h4
         first
           | linarith
-          | (have ht := key_tilt m1 (by simp; linarith); simp at ht; linarith)
-          | (have ht := key_tilt m2 (by simp; linarith); simp at ht; linarith)
-          | (have ht := key_tilt m3 (by simp; linarith); simp at ht; linarith)
           | (have ht := key_tilt m4 (by simp; linarith); simp at ht; linarith)
   · push Not at he_ge
     have n4U : ⟪F.N 4, -U⟫ < 0 := by rw [h4U]; exact mul_neg_of_pos_of_neg hD2 (sub_neg.2 he_ge)

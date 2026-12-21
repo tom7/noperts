@@ -88,7 +88,7 @@ def CloseCond (a b h c e k s t θ : ℝ) : Prop :=
 
 /-- The scalar contradiction (`A196` §1b `(6)–(7)` + two-branch refinement). -/
 theorem theta_scalar {a b h c e k s t θ N D L x_ w : ℝ}
-    (hs1 : 1 < s) (hh : 0 < h) (hk : 0 < k) (hhk : h < k) (hk1 : k < 1)
+    (hs1 : 1 < s) (hk : 0 < k) (hhk : h < k) (hk1 : k < 1)
     (hck : k < c)
     (hR1 : 1 < R_of a h s) (hJ : 0 < J_of c e k s t)
     (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1)
@@ -311,7 +311,7 @@ theorem wallTheta_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.ima
     rw [hx6]
     dsimp only [B, J, J_of]
     ext i
-    simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
+    simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
     ring
   have hXQ : x 4 - x 6 = -B - J • Y := by
     have : x 4 - x 6 = X - (x 6 - x 1) := by dsimp only [X]; module
@@ -475,7 +475,7 @@ theorem wallTheta_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.ima
     have hsimp_l : p * ⟪P, Y⟫ / YY = p * w_ := by dsimp only [w_]; ring
     rwa [hsimp_l] at hdiv
   -- Apply theta_scalar
-  exact theta_scalar hs1 hh_pos hk_pos hhk hk1 hck hR1 hJ_pos hθ0 hθ1
+  exact theta_scalar hs1 hk_pos hhk hk1 hck hR1 hJ_pos hθ0 hθ1
     hw_lo hw_hi hD_ge hr3_raw hr_oap hr_far hr5 hclose
 
 /-! ## `HT502a`: dropping `k < c`, `R > 1`, `J > 0`, and `b ≤ a t` (`A197` §2b) -/
@@ -601,7 +601,7 @@ theorem wallTheta2_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.im
     field_simp [hs1_pos.ne']; ring
   have hQ_eq : x 6 - x 1 = X + B + J • Y := by
     rw [hx6]; dsimp only [B, J, J_of]
-    ext i; simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
+    ext i; simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
   have hXQ : x 4 - x 6 = -B - J • Y := by
     have : x 4 - x 6 = X - (x 6 - x 1) := by dsimp only [X]; module
     rw [this, hQ_eq]; module
@@ -730,7 +730,7 @@ theorem wallTheta2_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.im
           k * D_ - C * N_ - E * k * w_ + E * (C - ε) * x_ + E * f := by
         dsimp only [D_, N_, w_, x_]; field_simp [hYY_ne]
       rwa [hsimp] at hdiv
-    exact theta_scalar hs1 H.hh H.hk hhk hk1 hck hR1 hJ_pos hθ0 hθ1
+    exact theta_scalar hs1 H.hk hhk hk1 hck hR1 hJ_pos hθ0 hθ1
       hw_lo hw_hi hD_ge hr3_raw hr_oap hr_far hr5 hclose
   · -- Positive branch (A197 §2b): ν > 0 → c > k * s ∧ 4 * q ≤ m^2 * B
     set N' := N_ - x_ ^ 2
@@ -743,7 +743,7 @@ theorem wallTheta2_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.im
         have hXY_eq : ⟪X, Y⟫ = ε * ⟪B, Y⟫ - f * YY := by
           rw [hX_eq, inner_sub_left, real_inner_smul_left, real_inner_smul_left]
         rw [hXY_eq, hX_eq, hxB, hf_eq_εE]
-        ext i; simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
+        ext i; simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
       rw [hperp, real_inner_smul_right, hA_eq] at hax
       simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right] at hax
       have hPB : ⟪P, B⟫ = ⟪B, P⟫ := real_inner_comm B P

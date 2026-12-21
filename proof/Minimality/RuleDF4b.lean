@@ -276,9 +276,9 @@ theorem altsum_f4_ij (F : S0xFac 9 s0x_S24 x) (i j : Fin 7)
   have r3 : (⟪x i, footVec (x 0) (x 4) (x 6)⟫ - ⟪x j, footVec (x 0) (x 4) (x 6)⟫) / ⟪footVec (x 0) (x 4) (x 6), footVec (x 0) (x 4) (x 6)⟫ = 0 := by linarith
   rw [div_eq_zero_iff] at r1 r2 r3
   refine ⟨?_, ?_, ?_⟩
-  · rcases r1 with h | h; linarith; linarith
-  · rcases r3 with h | h; linarith; linarith
-  · rcases r2 with h | h; linarith; linarith
+  · rcases r1 with h | h <;> linarith
+  · rcases r3 with h | h <;> linarith
+  · rcases r2 with h | h <;> linarith
 
 /-! ### 7. Rule D on facet 4, all three catalogue patterns -/
 

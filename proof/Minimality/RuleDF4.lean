@@ -337,9 +337,9 @@ theorem altsum_f4_23 (F : S0xFac 9 s0x_S24 x)
       ⟪footVec (x 0) (x 4) (x 6), footVec (x 0) (x 4) (x 6)⟫ = 0 := by linarith
   rw [div_eq_zero_iff] at r1 r2 r3
   refine ⟨?_, ?_, ?_⟩
-  · rcases r1 with h | h; linarith; linarith
-  · rcases r3 with h | h; linarith; linarith
-  · rcases r2 with h | h; linarith; linarith
+  · rcases r1 with h | h <;> linarith
+  · rcases r3 with h | h <;> linarith
+  · rcases r2 with h | h <;> linarith
 
 /-- **[THEOREM-RULE-D-F4]** (A437), Lean sign.  `hV`: Carbon's `z2(m4) <= z3(m4)` (`m4 = -V`).  `hstr`: one of the
 three `z3 vs z2` comparisons is strict (needed: with all three ties the AltSum identity gives no contradiction). -/

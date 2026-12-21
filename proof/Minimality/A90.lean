@@ -790,7 +790,7 @@ theorem nTw (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (L : ℝ) : ⟪F.N k, Tw x L⟫
   rw [Tw_eq, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
     real_inner_smul_right]; ring
 
-theorem Tw_frame (c : Ctx x F s t) (L : ℝ) :
+theorem Tw_frame (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
     Tw x L = -(1 - (sdOf x).p * L) • (x 0 - x 1) + (((sdOf x).m - (sdOf x).κ) * L) • (x 2 - x 1) +
       (1 + ((sdOf x).h + (sdOf x).κ) * L) • (x 6 - x 1) := by
   unfold Tw
@@ -920,14 +920,14 @@ theorem n6Tw (c : Ctx x F s t) (h1t : 1 ≤ t) {L : ℝ} (hL : L * (sdOf x).v < 
   rw [nTw]
   exact n6_alg _ _ _ _ _ _ _ _ hε hW6 hMq' a.eR hv hL hμ
 
-theorem hcDD (c : Ctx x F s t) : WallEdges.chi x = th x * DD x := by
+theorem hcDD (F : S0xFac 9 s0x_S24 x) : WallEdges.chi x = th x * DD x := by
   have hD := (DD_pos F).ne'
   unfold th; field_simp
 
 theorem d6Tw (c : Ctx x F s t) (L : ℝ) :
     ⟪x 6 - x 2, Tw x L⟫ = DD x * (1 + L * (sdOf x).κ - (sdOf x).θ) := by
   have hv : x 6 - x 2 = (0:ℝ) • WallEdges.Wv x + (0:ℝ) • (x 0 - x 2) + (1:ℝ) • (x 6 - x 2) := by module
-  rw [hv, Tw_eq, gI F, dlt_zero c, hcDD c]
+  rw [hv, Tw_eq, gI F, dlt_zero c, hcDD F]
   simp only [sdOf]; ring
 
 theorem d3Tw (c : Ctx x F s t) (L : ℝ) :
@@ -936,7 +936,7 @@ theorem d3Tw (c : Ctx x F s t) (L : ℝ) :
     unfold WallEdges.Wv; module
   have hD := (DD_pos F).ne'
   have hQ : QQ x = (sdOf x).Q * DD x := by simp only [sdOf]; field_simp
-  rw [hv, Tw_eq, gI F, dlt_zero c, hcDD c, hQ]
+  rw [hv, Tw_eq, gI F, dlt_zero c, hcDD F, hQ]
   simp only [sdOf]; ring
 
 theorem d4Tw (c : Ctx x F s t) (L : ℝ) :
@@ -959,7 +959,7 @@ theorem d4Tw (c : Ctx x F s t) (L : ℝ) :
     show _ = enKa x * _; unfold enKa; field_simp
   have hRv : (sdOf x).R = (sdOf x).v + (sdOf x).κ := rfl
   have hR0 : (sdOf x).R0 = (sdOf x).H - (sdOf x).θ := rfl
-  rw [vec4 c, Tw_eq, gI F, dlt_zero c, hH, hQ, hcDD c, hL4, hK4, hRv, hR0]
+  rw [vec4 c, Tw_eq, gI F, dlt_zero c, hH, hQ, hcDD F, hL4, hK4, hRv, hR0]
   have hθ : th x = (sdOf x).θ := rfl
   rw [hθ]
   linear_combination (-(1 - (sdOf x).θ + L * (sdOf x).κ) * DD x) * hFv
@@ -1173,7 +1173,7 @@ theorem split_z2pos (c : Ctx x F s t) (h1t : 1 ≤ t)
     have := b.hv01; have := b.hv0v; have := a.hκ0; have := a.hl1; linarith
   have key := r34_alg (sdOf x).p (sdOf x).m (sdOf x).κ (sdOf x).lam (sdOf x).v (sdOf x).D4
     (L0' (sdOf x)) (WallEdges.F4 x) a.hp a.hκm hμ hD4 hFv hLc hRl (lam_sub_m_lt_p c) hvD
-  refine split12346 F c.N.1 hxs hy hf (Tw_frame c _) hn2 hn3 hn4 hn6 hn8 hz hd3 hd4 hd6 ?_ ?_ ?_
+  refine split12346 F c.N.1 hxs hy hf (Tw_frame F _) hn2 hn3 hn4 hn6 hn8 hz hd3 hd4 hd6 ?_ ?_ ?_
   · rw [hp3, hq3]; apply le_of_eq; linear_combination hLc
   · rw [hq3]; linarith
   · rw [ha4, hb4, hp3, hq3]

@@ -35,7 +35,7 @@ theorem case_le {p t h n B1 u Z1 R5 θ : ℝ} (hp : 0 < p) (hpn : p < n) (hn : 1
   nlinarith [mul_pos hB (sub_pos.2 hpn), mul_lt_mul_of_pos_left hT (by linarith : (0:ℝ) < n), mul_pos hp (sub_pos.2 hn)]
 
 /-- d>1, i>j, `p u < h (n-1)` -/
-theorem case_gt1 {p t h n B1 u Z1 R5 θ K : ℝ} (hp : 0 < p) (hp1 : p < 1) (hn : 1 < n) (hh : 0 < h) (h1h : h < 1)
+theorem case_gt1 {p t h n B1 u Z1 R5 θ K : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh : 0 < h)
     (ht : 0 < t) (hB : 0 < B1) (hu : 0 ≤ u)
     (hθ : p * h + (1 - h) * t * B1 < p * θ)
     (hneg : θ + B1 * u ≤ R5) (h19 : R5 < h * Z1) (hnK : n = p + K) (hK : 0 < K - p * u)
@@ -144,7 +144,7 @@ theorem assemble_gt1 {p t h n B1 u Z1 R5 θ K m C5 e x J : ℝ} (hp : 0 < p) (hp
         rw [he]; nlinarith
       nlinarith [mul_lt_mul_of_pos_left this ht]
     rcases lt_or_ge (p * u) (h * (n - 1)) with hs | hs
-    · exact case_gt1 hp hp1 hn hh h1h ht hB hu hθ hneg h19 hnK hKu h20 h26 hs
+    · exact case_gt1 hp hp1 hh ht hB hu hθ hneg h19 hnK hKu h20 h26 hs
     · exact case_gt2 hp hn hh h1h ht hB hu hθ hneg h19 hKu h20 h26 hs
 
 /-! ### d > 1: scalar steps (homogeneous variables; `xh = X + k`, `Jh = X + i - j + k`, `S = X + Y + 2k`) -/
@@ -286,7 +286,7 @@ theorem lem23 {p q r a b c d e f s t n h m : ℝ} (hs : 0 < s) (ht : 0 < t) (hr1
 
 /-- `m f < h e` for `d > 1` (A138 (11)) -/
 theorem lem_mf {p q r a b d e f s t n h m B1 : ℝ} (hp : 0 < p) (ha0 : 0 < a) (hap : a < p) (hb : 0 < b)
-    (hs : 0 < s) (hs1 : s < 1) (ht : 0 < t) (hh : 0 < h) (hm : 0 < m) (he : 0 < e) (hf : 0 < f) (hr1 : r ≤ 1)
+    (hs1 : s < 1) (hh : 0 < h) (hm : 0 < m) (he : 0 < e) (hr1 : r ≤ 1)
     (hp1 : p < 1) (hB1p : 0 < B1) (hB1 : B1 = d - 1)
     (hqp : p = 1 + s * (a - 1) + t * (d - 1)) (hqq : q = s * b + t * e)
     (hmh : m + h = q + r - 1) (hn : n = p + (q + r - 1))
@@ -373,8 +373,8 @@ theorem alpha_b {g X i j k a b c : ℝ} (hc0 : 0 < c) (hg : 0 < g) (hi : 0 ≤ i
   nlinarith [mul_pos (sub_pos.2 hneg) (sub_pos.2 hgX)]
 
 /-- the cap `(Y + j) F0 ≤ (g + j) D` from (9) -/
-theorem lem_cap {g Y j k e f d i E D F0 X : ℝ}
-    (hE : E = e * X + (1 - d) * i - f * k) (hD : D = f * Y + (1 - d) * j - e * k)
+theorem lem_cap {g Y j k e f d i D F0 : ℝ}
+    (hD : D = f * Y + (1 - d) * j - e * k)
     (hF : F0 = (1 - d) * g + e * i + f * j)
     (c1f : e * ((Y + j) * i + (g + j) * k) ≤ (f - (1 - d)) * (g * Y - j ^ 2)) :
     (Y + j) * F0 ≤ (g + j) * D := by
@@ -430,7 +430,7 @@ theorem upper3_pure_gt1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
   have hf1 : f ≤ 1 := by linarith
   have hYj : 0 < Y + j := by linarith
   have hmf : m * f < h * e :=
-    lem_mf hp ha0 hap hb hs hs1 ht hh0 hm he hf hr1 hp1 hB1p rfl hqp hqq hmh (by rw [hK]) hnf hpb
+    lem_mf hp ha0 hap hb hs1 hh0 hm he hr1 hp1 hB1p rfl hqp hqq hmh (by rw [hK]) hnf hpb
   have hc0 : 0 < c := by linarith
   have hbm : b < m := by
     have : p * b < p * m := by have := mul_lt_mul_of_pos_left hap hm; linarith
@@ -444,7 +444,7 @@ theorem upper3_pure_gt1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
   have heb : b < e := by
     have := mul_le_mul_of_nonneg_right hK1 he.le
     linarith
-  have cap := lem_cap hE hD hF c1f
+  have cap := lem_cap hD hF c1f
   have hF0 : F0 = (u + v) * D + u * (E - D) + (1 - d) * g0 := by
     rw [hF, hE, hD, hg0]; linear_combination (-e) * hu + (-f) * hv
   by_cases hD0 : D ≤ 0

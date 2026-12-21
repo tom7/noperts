@@ -251,7 +251,7 @@ theorem gaps_eta (D5 D4 : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ : 0 �
 
 
 /-- `Q + u L > 0` (A89 1c, last display of (12)): `z5 - z0 = F4 DD F5 (Q + u L)`. -/
-theorem QuL_pos101b (hp : 0 < p) (hm : 0 < m) (hκm : κ < m) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0)
+theorem QuL_pos101b (hp : 0 < p) (hκm : κ < m) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0)
     (hR0 : 0 ≤ R0) (hv : 0 < v) (hu : 0 < u)
     (eP : P = R0 + θ * (1 - θ)) (eQ : Q = p * d0 * P) (eL : L = v * R0 - κ * θ)
     (k3 : m * u ≤ p * d0 * (R0 + (1 - θ))) : 0 < Q + u * L := by
@@ -637,7 +637,7 @@ theorem gram_data_c (c : WCtx x F s t) :
   · show _ = _; unfold q83AC q83BC q83C q83AB q83B; rw [hWC, hWB, hcb]
   · unfold q83A q83AB q83AC q83B q83BC; rw [hWA2, hWB, hcb]
   · rw [hQ]; rw [hWB, hcb] at hQP; unfold q83AB q83B q83BC; linarith [hQP]
-  
+
 theorem sc10_k3_c (c : WCtx x F s t) :
     (sdOf x).m * (sdOf x).u ≤ (sdOf x).p * (sdOf x).d0 * ((sdOf x).R0 + (1 - (sdOf x).θ)) := by
   have W := A54.wd_of A54.psiPos c.N
@@ -2019,7 +2019,7 @@ theorem Tz5_101k (c : WCtx x F s t) (L : ℝ) :
   rw [hH, hQ, hc, hR0]
   linear_combination ((-(sdOf x).H + (sdOf x).θ) * DD x) * hLD + (-(sdOf x).θ * DD x) * hFu
 
-theorem Tdet53_101k (c : WCtx x F s t) (L : ℝ) :
+theorem Tdet53_101k (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
     det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 3 - x 5) (x 2 - x 1) (A89.Tv x L) =
       (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)) *
         ((oblX0 x 3 - oblX0 x 5) * (WallEdges.hh x * L) +
@@ -2031,7 +2031,7 @@ theorem Tdet53_101k (c : WCtx x F s t) (L : ℝ) :
   rw [det3_cc E53 hB (Tv_frame_101k F L)]
   simp only [sdOf, pp]; ring
 
-theorem Tdet36_101k (c : WCtx x F s t) (L : ℝ) :
+theorem Tdet36_101k (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
     det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 6 - x 3) (x 2 - x 1) (A89.Tv x L) =
       (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)) *
         ((-oblX0 x 3) * (WallEdges.hh x * L) + (1 - oblX6 x 3) * (1 - oblX0 x 3 * L)) := by
@@ -2135,7 +2135,7 @@ theorem g53_101k (c : WCtx x F s t) (hs : 1 ≤ s) (hD5 : 0 < (sdOf x).D5) :
     exact this
   have hdd2 : 0 < det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) :=
     mul_self_pos.2 (det3_e026_ne F)
-  rw [Tdet53_101k c]
+  rw [Tdet53_101k F]
   apply mul_pos hdd2
   have hF5 := WallEdges.F5_pos F W.H.hhp
   have hX05 : oblX0 x 5 = WallEdges.L5 x + oblX0 x 3 * WallEdges.F5 x := by unfold WallEdges.L5; ring
@@ -2204,7 +2204,7 @@ theorem split_z6posS101f (c : WCtx x F s t) (hs : 1 ≤ s) (hz : 0 < z6endS101f 
     nlinarith [mul_nonneg hp'.le hn, mul_neg_of_pos_of_neg hZ hb]
   have g53 := g53_101k c hs hD5
   have g36 : det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 6 - x 3) (x 2 - x 1) (A89.Tv x (L0S101f x)) = 0 := by
-    rw [Tdet36_101k c, show (-oblX0 x 3) * (WallEdges.hh x * L0S101f x) +
+    rw [Tdet36_101k F, show (-oblX0 x 3) * (WallEdges.hh x * L0S101f x) +
         (1 - oblX6 x 3) * (1 - oblX0 x 3 * L0S101f x) = 0 from ?_]
     · ring
     · have hs' : oblX6 x 3 = WallEdges.hh x + WallEdges.lam x := by unfold WallEdges.hh; ring
@@ -2917,7 +2917,7 @@ theorem branch_t_pos (c : WCtx x F s t) (ht : 1 ≤ t) (hz : 0 < z2end (sdOf x))
     Gen.SplitAny F := split_z2pos_g c ht (hQ_of_t_ge_g c ht) hG (z2end_pos_g c hz)
 
 /-- (2) holds when `p >= η` (A92 2d; the 05264 LexAny exclusion). -/
-theorem G4_of_p_ge (c : WCtx x F s t) (ht : 1 ≤ t) (hz : 0 < z2end (sdOf x))
+theorem G4_of_p_ge (c : WCtx x F s t) (ht : 1 ≤ t)
     (hp : 1 - (sdOf x).lam ≤ (sdOf x).p) : 0 < G4 (sdOf x) := G4_pos_of_p_ge_g c ht hp
 
 /-- `t >= 1`, nonpositive endpoint, `D4 h <= p R` so that (3) holds (A94 sec. 2-3). -/
@@ -3770,7 +3770,7 @@ theorem tang_g (c : WCtx x F s t) : (sdOf x).p * ((1 - (sdOf x).θ) * (sdOf x).v
     div_nonneg (mul_nonneg hae2.le (by linarith)) (mul_pos ha hae').le
   linarith
 
-theorem hlt_g (c : WCtx x F s t) (h1t : 1 ≤ t)
+theorem hlt_g (c : WCtx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ))) :
     D96J x < l96J x * ((sdOf x).p * (sdOf x).θ + (sdOf x).h) := by
@@ -4327,10 +4327,10 @@ theorem d3sJ (p m h θ lam d0 R0 DD l xs e g3 QQ PP : ℝ) (hp : 0 < p) (hm : 0 
 
 
 /-- (16)+(17), `z3 > z2`: `w > -lam` at `T*`; zero-depth line monotonicity, `D4 h < p R`, (14), (18) -/
-theorem d3x_96J (c : WCtx x F s t) (h1t : 1 ≤ t)
+theorem d3x_96J (c : WCtx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
-    {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96J x) (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
+    {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
     (hz2 : ⟪x 2 - x 1, Tp x (l96J x, xs0)⟫ = 0) : 0 < ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ ∧
       (D96J x < l96J x * ((sdOf x).p * (sdOf x).θ + (sdOf x).h) →
         (sdOf x).lam * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ < ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫) := by
@@ -4385,7 +4385,7 @@ theorem d3_96J (c : WCtx x F s t) (h1t : 1 ≤ t)
     (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
     {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96J x) (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
     (hz2 : ⟪x 2 - x 1, Tp x (l96J x, xs0)⟫ = 0) : 0 < ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ :=
-  (d3x_96J c h1t hQ hDb h0 h1 hBC hz2).1
+  (d3x_96J c hQ hDb hBC hz2).1
 
 /-- scalar core of `z4 > z2`: `p g4 = F4 [(p + D4) g3 + e (p (R - lam) - D4 (h + lam))]` -/
 theorem d4sJ (W0 i0 e g3 g4 F4 L4 K4 p h lam D4 R : ℝ) (hF4 : 0 < F4) (hD4 : D4 = L4 / F4)
@@ -4400,7 +4400,7 @@ theorem d4sJ (W0 i0 e g3 g4 F4 L4 K4 p h lam D4 R : ℝ) (hF4 : 0 < F4) (hD4 : D
     have : p * (F4 * W0 + L4 * i0 + (K4 - L4 + 1) * e) = F4 * W0 * p + L4 * (p * i0) + p * (K4 - L4 + 1) * e := by ring
     rw [this, e1]
     have e2 : p * (K4 - L4 + 1) = p * (R * F4) := by rw [hRF]; ring
-    linear_combination (-(e * 1)) * 0 + (e) * e2 + (W0 - h * e - 0) * hL
+    linear_combination e * e2 + (W0 - h * e) * hL
   have : 0 < p * g4 := by rw [key]; exact mul_pos hF4 hpos
   exact (mul_pos_iff_of_pos_left hp).1 this
 
@@ -4414,7 +4414,7 @@ theorem d4_96J (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).D4 * (sdOf x).h
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
   have hL4 := WallEdges.L4_pos F W.H.hO W.H.hR
-  have hd3 := d3x_96J c h1t hQ hDb h0 h1 hBC hz2
+  have hd3 := d3x_96J c hQ hDb hBC hz2
   have hg3 := hd3.1
   have he := d6_96J c hQ hBC hz2
   have hB := (show ((sdOf x).p + (sdOf x).m + (sdOf x).h) • (x 2 - x 1) =
@@ -4448,7 +4448,7 @@ theorem d4_96J (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).D4 * (sdOf x).h
     by_cases hK : (sdOf x).D4 * ((sdOf x).h + (sdOf x).lam) ≤ (sdOf x).p * ((sdOf x).R - (sdOf x).lam)
     · exact add_pos_of_pos_of_nonneg (mul_pos (by linarith [a.hp]) hg3) (mul_nonneg he.le (by linarith))
     · push Not at hK
-      have hlt := hlt_g c h1t hQ hDb
+      have hlt := hlt_g c hQ hDb
       have hw := hd3.2 hlt
       have hDh := hD
       have e1 := mul_pos (show 0 < (sdOf x).p + (sdOf x).D4 by linarith [a.hp]) (sub_pos.2 hw)
@@ -4540,7 +4540,7 @@ theorem lpos_lt1_101q (c : WCtx x F s t) (hs : 1 ≤ s) : 0 < lS101f x ∧ lS101
   rw [div_lt_one a.hp]
   linarith [a.hh]
 
-theorem L0eq_101q (c : WCtx x F s t) (hs : 1 ≤ s) :
+theorem L0eq_101q (c : WCtx x F s t) :
     (sdOf x).p * L0S101f x * (1 - (sdOf x).lam) = (1 - (sdOf x).lam) - (sdOf x).h := by
   have a := scA_of_c c
   have hη : 0 < 1 - (sdOf x).lam := by linarith [a.hl1]
@@ -4555,7 +4555,7 @@ theorem Tq_decomp_101q (c : WCtx x F s t) (hs : 1 ≤ s) :
   have hη : 0 < 1 - (sdOf x).lam := by linarith [a.hl1]
   have hh := a.hh.ne'
   have hp := a.hp.ne'
-  have hL := L0eq_101q c hs
+  have hL := L0eq_101q c
   have e1 : (1 - (sdOf x).lam) / (sdOf x).h * (1 - (sdOf x).p * L0S101f x) = 1 := by
     rw [div_mul_eq_mul_div, div_eq_one_iff_eq hh]; linear_combination (-1 : ℝ) * hL
   have e2 : (1 - (sdOf x).lam) / (sdOf x).h * ((sdOf x).h * L0S101f x) = lS101f x := by
@@ -5019,7 +5019,7 @@ theorem z3Tq_101q (c : WCtx x F s t) (hs : 1 ≤ s) (hD : 0 < DS101f x)
   have key := zgen_101r c hs hD 1 0 ((sdOf x).lam - 1) _ hv3
   have hK := Kkpos_101r c hD
   have hC := c3core_101r (H := (sdOf x).H) a.hp a.hh (h_lt_etaS_101f c hs) a.hl1 a.hθ1 a.hm a.hd0
-    (Dd0_101r c h13) (Qpos_101f c) (L0eq_101q c hs) (eQ_101r c) (eK_101r c)
+    (Dd0_101r c h13) (Qpos_101f c) (L0eq_101q c) (eQ_101r c) (eK_101r c)
     (show z6endS101f x = L0S101f x * (sdOf x).Q - DS101f x by unfold z6endS101f DS101f; ring)
   have hDD := DD_pos F
   have hη : 0 < 1 - (sdOf x).lam := by linarith [a.hl1]
@@ -5051,7 +5051,7 @@ theorem z5Tq_101q (c : WCtx x F s t) (hs : 1 ≤ s) (hD : 0 < DS101f x)
   have hC := c5core_101r (lam := (sdOf x).lam) (R0 := (sdOf x).R0) (H := (sdOf x).H)
     (u := (sdOf x).u) (D5 := (sdOf x).D5) (F5 := WallEdges.F5 x) (L5 := WallEdges.L5 x)
     a.hp a.hm a.hmL a.hh (h_lt_etaS_101f c hs) a.hl1 a.hθ0 a.hθ1 a.hd0 (Dd0_101r c h13)
-    (Qpos_101f c) (L0eq_101q c hs)
+    (Qpos_101f c) (L0eq_101q c)
     (show (sdOf x).p * (sdOf x).R0 = (sdOf x).m * (sdOf x).θ - DS101f x by unfold DS101f; ring)
     (by linarith [a.eR0]) a.hR0 (eQ_101r c) (eK_101r c)
     (show z6endS101f x = L0S101f x * (sdOf x).Q - DS101f x by unfold z6endS101f DS101f; ring)
@@ -5077,10 +5077,10 @@ theorem g53Tq_101q (c : WCtx x F s t) (hs : 1 ≤ s) :
   have ht := t_lt_of_s_ge c hs
   obtain ⟨hD5, -⟩ := D5_le_101k c ht
   have hη : 0 < 1 - (sdOf x).lam := by linarith [a.hl1]
-  have hL := L0eq_101q c hs
+  have hL := L0eq_101q c
   have hL0 := L0S_pos_101f c hs
   have hg := g53_101k c hs hD5
-  rw [Tdet53_101k c] at hg
+  rw [Tdet53_101k F] at hg
   have hdd2 : 0 < det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) :=
     mul_self_pos.2 (det3_e026_ne F)
   have hcv := pos_of_mul_pos_right hg hdd2.le
@@ -5527,7 +5527,7 @@ theorem gram_data_2_101b (c : Ctx2b101b x F s t) :
   · show _ = _; unfold q83AC q83BC q83C q83AB q83B; rw [hWC, hWB, hcb]
   · unfold q83A q83AB q83AC q83B q83BC; rw [hWA2, hWB, hcb]
   · rw [hQ]; rw [hWB, hcb] at hQP; unfold q83AB q83B q83BC; linarith [hQP]
-  
+
 theorem sc10_k3_2_101b (c : Ctx2b101b x F s t) :
     (sdOf x).m * (sdOf x).u ≤ (sdOf x).p * (sdOf x).d0 * ((sdOf x).R0 + (1 - (sdOf x).θ)) := by
   have W := A54.wd_of A54.psiPos c.N
@@ -6112,7 +6112,7 @@ theorem a_le_one_iff (c : WCtx x F s t) (ha : oblX0 x 4 ≤ 1) : A57.enV4 x ≥ 
   nlinarith [mul_pos hF4 (sub_pos.2 hc)]
 
 /-- the `V = U` stratum is only reached with `p <= 1` (A92 3a/3b: `p < 1`, `p = 1`). -/
-theorem vu_p_le_one (c : WCtx x F s t) (hs : s < 1) (ht : t < 1) (ha : oblX0 x 4 ≤ 1)
+theorem vu_p_le_one (c : WCtx x F s t) (ha : oblX0 x 4 ≤ 1)
     (hVU : ⟪F.N 3, x 6 - x 2⟫ = 0) : (sdOf x).p ≤ 1 := by
   have h := a_le_one_iff c ha
   have := (vu_uv1 c hVU).2
@@ -6192,7 +6192,7 @@ theorem z50_pos_101b (c : Ctx2b101b x F s t) : 0 < ⟪x 5 - x 0, x 4 - x 0⟫ :=
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
   have hF5 := WallEdges.F5_pos F W.H.hhp
-  have hQ := QuL_pos101b a.hp a.hm a.hκm a.hθ0 a.hθ1 a.hd0 a.hR0 b.hv (by linarith [b.hu1] : 0 < (sdOf x).u)
+  have hQ := QuL_pos101b a.hp a.hκm a.hθ0 a.hθ1 a.hd0 a.hR0 b.hv (by linarith [b.hu1] : 0 < (sdOf x).u)
     a.eP a.eQ a.eL k3
   have e : ⟪x 5 - x 0, x 4 - x 0⟫ = ⟪x 5 - x 2, x 4 - x 0⟫ + ⟪x 2 - x 0, x 4 - x 0⟫ := by
     rw [← inner_add_left]; congr 1; abel
@@ -6311,7 +6311,7 @@ theorem wallM_facings_101b (h : A54.N2Hyp x F s t) (ha : oblX0 x 4 < 1) (ht1 : t
 
 
 /-- **Stage 1b**: the four determinant rows `g25, g53, g34, g46` at `M`, in the form `splitMA` needs. -/
-theorem wallM_dets_101b (h : A54.N2Hyp x F s t) (ha : oblX0 x 4 < 1)
+theorem wallM_dets_101b (h : A54.N2Hyp x F s t)
     (hDN : 0 < oblX2 x 4 * (oblX0 x 5 - 1) + (1 - oblX0 x 4) * oblX2 x 5) (ht1 : t < 1) :
     LexPos3 (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 5 - x 2) (x 1 - x 6) (x 4 - x 0))
       (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 5 - x 2) (x 1 - x 6) (-(x 0 - x 1))) 0 ∧
@@ -6455,7 +6455,7 @@ theorem split_Vpos (c : W3 x F s t) (hp : (1 - (sdOf x).lam) * (sdOf x).v ≤ (s
     (hV : 0 < V3 x F) : Gen.SplitAny F := by
   obtain ⟨ha, hDN⟩ := Vpos_core_101b c hV
   obtain ⟨hx, hy, hf, n2, n6, n8⟩ := wallM_facings_101b c.c.N ha c.ht
-  obtain ⟨g25, g53, g34, g46⟩ := wallM_dets_101b c.c.N ha hDN c.ht
+  obtain ⟨g25, g53, g34, g46⟩ := wallM_dets_101b c.c.N hDN c.ht
   obtain ⟨h25, h56, h54, h53⟩ := M_gaps c hp
   have h21 := z21_nonneg_101b c
   simp only [zM] at h25 h56 h54 h53
@@ -6839,7 +6839,7 @@ theorem split_Vpos_101d (c : W3w101d x F s t) (hp : (1 - (sdOf x).lam) * (sdOf x
     (hV : 0 < V3 x F) : Gen.SplitAny F := by
   obtain ⟨ha, hDN⟩ := Vpos_core_101d (ctx2b_of_w3w_101d c) hV
   obtain ⟨hx, hy, hf, n2, n6, n8⟩ := wallM_facings_101b c.c.N ha c.ht
-  obtain ⟨g25, g53, g34, g46⟩ := wallM_dets_101b c.c.N ha hDN c.ht
+  obtain ⟨g25, g53, g34, g46⟩ := wallM_dets_101b c.c.N hDN c.ht
   obtain ⟨h25, h56, h54, h53⟩ := M_gaps_101d c hp
   have h21 := z21_nonneg_101d c
   simp only [zM] at h25 h56 h54 h53
@@ -7921,7 +7921,7 @@ theorem gap3_101l (c : WCtx x F s t) (hVU : ⟪F.N 3, x 6 - x 2⟫ = 0) (hp : (s
       exact hFr (Gen.freeAny_of_edgePlaneAny (ep3b_101l F hq1 hp1 h4 h5 heq hfr hA7 zg02
         (by linarith) (by linarith) (by rw [inner_sub_left] at hz63; linarith)))
 
-theorem vu_p_one_le_Q_g (c : WCtx x F s t) (hs : s < 1) (ht : t < 1) (ha : oblX0 x 4 ≤ 1)
+theorem vu_p_one_le_Q_g (c : WCtx x F s t)
     (hVU : ⟪F.N 3, x 6 - x 2⟫ = 0) (hp : (sdOf x).p = 1) (he : oblX2 x 5 ≤ oblX2 x 3) :
     (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam) := by
   by_contra hQ; push Not at hQ
@@ -8855,7 +8855,7 @@ theorem vu_z2nonpos_101s (c : WCtx x F s t) (hVU : ⟪F.N 3, x 6 - x 2⟫ = 0) (
 (`D4 h <= d0 h <= h <= η < 1 <= R = p R`), then `finish_g`/`D_bound_g`.  The ported `split_z2pos_g`/`finish_g` take
 `1 <= t` only through `M6_nonpos_g : n6 (x4 - x0) <= 0` (inside `n6Tw_g`); for `V = U, p = 1` this must be replaced by
 the sign of `n6 (M) = b + J6 c` (A92 2c: "inside, n6 < 0").  Open: `hM6`. -/
-theorem vu_p_one_le_core_g (c : WCtx x F s t) (hs : s < 1) (ht : t < 1) (ha : oblX0 x 4 ≤ 1)
+theorem vu_p_one_le_core_g (c : WCtx x F s t)
     (hVU : ⟪F.N 3, x 6 - x 2⟫ = 0) (hp : (sdOf x).p = 1) (he : oblX2 x 5 ≤ oblX2 x 3)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) : Gen.SplitAny F := by
   by_cases hz : 0 < z2end (sdOf x)
@@ -8866,8 +8866,8 @@ theorem vu_p_one_le_core_g (c : WCtx x F s t) (hs : s < 1) (ht : t < 1) (ha : ob
 theorem vu_p_one_le (c : WCtx x F s t) (hs : s < 1) (ht : t < 1) (ha : oblX0 x 4 ≤ 1)
     (hVU : ⟪F.N 3, x 6 - x 2⟫ = 0) (hp : (sdOf x).p = 1) (he : oblX2 x 5 ≤ oblX2 x 3) :
     Gen.SplitAny F := by
-  have hQ := vu_p_one_le_Q_g c hs ht ha hVU hp he
-  exact vu_p_one_le_core_g c hs ht ha hVU hp he hQ
+  have hQ := vu_p_one_le_Q_g c hVU hp he
+  exact vu_p_one_le_core_g c hVU hp he hQ
 /-! ## The residue -/
 
 /-- the `[hypothesis]` residue of A98 sec. 3 (not proved): five claims, all of the form "`SplitAny F` at the
@@ -8912,7 +8912,7 @@ theorem w3_split (h : ResRefl7) (c : W3 x F s t) : Gen.SplitAny F := by
 /-- `V = U`, `a <= 1` stratum -/
 theorem vu_split (c : WCtx x F s t) (hs : s < 1) (ht : t < 1) (ha : oblX0 x 4 ≤ 1)
     (hVU : ⟪F.N 3, x 6 - x 2⟫ = 0) : Gen.SplitAny F := by
-  have hp := vu_p_le_one c hs ht ha hVU
+  have hp := vu_p_le_one c ha hVU
   rcases hp.lt_or_eq with hp | hp
   · exact vu_p_lt c hs ht ha hVU hp
   · by_cases he : oblX2 x 5 ≤ oblX2 x 3
@@ -8932,7 +8932,7 @@ theorem resRefl6_of (h : ResRefl7) : A92.ResRefl6 := by
       by_cases hz : 0 < z2end (sdOf x)
       · refine branch_t_pos c ht hz ?_
         by_cases hp : 1 - (sdOf x).lam ≤ (sdOf x).p
-        · exact G4_of_p_ge c ht hz hp
+        · exact G4_of_p_ge c ht hp
         · exact h.1 x F s t c ht hz (not_le.1 hp)
       · push Not at hz
         by_cases hD : (sdOf x).D4 * (sdOf x).h ≤ (sdOf x).p * (sdOf x).R
@@ -9087,7 +9087,7 @@ theorem dets_101h (c : W3 x F s t) (hV : V3 x F < 0) :
 theorem dz_101h : det3 (x 0 - x 5) (x 4 - x 0) (x 5 - x 0) = 0 := by
   simp only [det3_expand, PiLp.sub_apply]; ring
 
-theorem wA_pos_101h (c : W3 x F s t) (hV : V3 x F < 0) (hz : zM x 4 = zM x 6)
+theorem wA_pos_101h (c : W3 x F s t) (hz : zM x 4 = zM x 6)
     (hN : ⟪x 4 - x 6, x 5 - x 0⟫ = 0) : 0 < ⟪x 4 - x 6, x 0 - x 1⟫ := by
   have hM3 : ⟪F.N 3, x 4 - x 0⟫ = 0 := A80.nM3 F
   have hN3 := n3N_101h F
@@ -9204,7 +9204,7 @@ theorem claim5_101h (c : W3 x F s t) (hp : (1 - (sdOf x).lam) * (sdOf x).v ≤ (
     (hV : V3 x F < 0) (hz : zM x 4 = zM x 6) (hN : ⟪x 4 - x 6, x 5 - x 0⟫ = 0) : Gen.SplitAny F := by
   obtain ⟨d1, d2, d5, d0⟩ := depth_101h c hp
   obtain ⟨e21, e52, e16, e64, e05⟩ := dets_101h c hV
-  have hA := wA_pos_101h c hV hz hN
+  have hA := wA_pos_101h c hz hN
   have hwM : ⟪x 4 - x 6, x 4 - x 0⟫ = 0 := by
     simp only [zM] at hz; rw [inner_sub_left]; linarith
   have dz := dz_101h (x := x)

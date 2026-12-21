@@ -213,7 +213,7 @@ theorem k0g2_G01s (F : S0xFac 9 s0x_S24 x)
     ⟪x 0 - x 1, x 2 - x 1⟫ < 0 := by
   obtain ⟨p, q, r, ⟨hpd, -, hrd⟩, hspan, -, hp, hq, hr, hr1, hrg, hqb, hpm, hY, hZ, -, -⟩ :=
     k0g2_lin F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
-  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hst hDK h4 hs1
+  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hDK h4 hs1
   have hg := vm_gamma_pos F hc hRA hdec
   have hx2 : x 2 - x 4 = vmAl x • (x 0 - x 4) + vmBe x • (x 3 - x 4) + vmGa x • (x 6 - x 4) :=
     vm_span F hc hRA hdec (x 2 - x 4)
@@ -221,8 +221,8 @@ theorem k0g2_G01s (F : S0xFac 9 s0x_S24 x)
   have hx2' := hx2
   rw [hal] at hx2'
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
-  obtain ⟨-, v2, v0, -⟩ := k0g2_vecs ht0 p q r (vmBe x) (vmGa x) hspan hx2'
-  rw [v2, v0, k0g2_inner F hc hRA hdec]
+  obtain ⟨-, v2, v0, -⟩ := k0g2_vecs p q r (vmBe x) (vmGa x) hspan hx2'
+  rw [v2, v0, k0g2_inner hc hRA hdec]
   have hψ' := k0g2_psi F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1 hW hU hM p r hpd hrd
   have hW' : vmA x * vmAl x ≤ (vmBe x + vmGa x - 1) * vmC x := by
     have := hW; unfold wKap7 at this
@@ -295,7 +295,7 @@ theorem k0g2_U3 (F : S0xFac 9 s0x_S24 x)
   intro hD
   obtain ⟨p, q, r, ⟨hpd, -, hrd⟩, hspan, -, hp, hq, hr, hr1, hrg, hqb, hpm, hY, hZ, C15, -, E1, P3, L⟩ :=
     k0g2d_lin2 F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
-  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hst hDK h4 hs1
+  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hDK h4 hs1
   have hg := vm_gamma_pos F hc hRA hdec
   have hx2 : x 2 - x 4 = vmAl x • (x 0 - x 4) + vmBe x • (x 3 - x 4) + vmGa x • (x 6 - x 4) :=
     vm_span F hc hRA hdec (x 2 - x 4)
@@ -316,7 +316,7 @@ theorem k0g2_U3 (F : S0xFac 9 s0x_S24 x)
   have h5 := w_t5 hdec
   have hD' : vmA x * ((s + t - 1) * vmBe x) * p ≤ vmB x * (1 - vmBe x) * q + vmC x * vmGa x * (1 - r) := by
     have e : ⟪x 3 - x 2, x 1 - x 6⟫ = vmB x * (1 - vmBe x) * q + vmC x * vmGa x * (1 - r) - vmA x * ((s + t - 1) * vmBe x) * p := by
-      rw [hy, hz, k0g2_inner F hc hRA hdec]; ring
+      rw [hy, hz, k0g2_inner hc hRA hdec]; ring
     have e' : ⟪x 3, x 1 - x 6⟫ - ⟪x 2, x 1 - x 6⟫ = ⟪x 3 - x 2, x 1 - x 6⟫ := by rw [inner_sub_left]
     linarith
   have hU := Minimality.T24.K0G2R.k0g2g_U3 (vmA x) (vmB x) (vmC x) p q r (vmBe x) (vmGa x) s t (s + t - 1) (oblX0 x 4) rfl hA hB hbe hg hs1 ht1
@@ -327,7 +327,7 @@ theorem k0g2_U3 (F : S0xFac 9 s0x_S24 x)
     linear_combination (norm := module) h5
   have e2 : ⟪(s + t - 1) • (x 0 - x 4) + (1 - t) • (x 3 - x 4), x 1 - x 2⟫ =
       (s + t - 1) * (p - (s + t - 1) * vmBe x) * vmA x + (1 - t) * (q - vmBe x) * vmB x := by
-    have := k0g2_inner F hc hRA hdec (s + t - 1) (1 - t) 0 (p - (s + t - 1) * vmBe x) (q - vmBe x) (r - vmGa x)
+    have := k0g2_inner hc hRA hdec (s + t - 1) (1 - t) 0 (p - (s + t - 1) * vmBe x) (q - vmBe x) (r - vmGa x)
     have e0 : (s + t - 1) • (x 0 - x 4) + (1 - t) • (x 3 - x 4) = (s + t - 1) • (x 0 - x 4) + (1 - t) • (x 3 - x 4) + (0 : ℝ) • (x 6 - x 4) := by module
     rw [hw, e0, this]; ring
   have : 0 < t * (⟪x 5, x 1 - x 2⟫ - ⟪x 3, x 1 - x 2⟫) := by

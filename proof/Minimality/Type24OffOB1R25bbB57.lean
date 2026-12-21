@@ -727,7 +727,7 @@ theorem r25bbl_fcv_B7_at (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hnu : ⟪F.N 7, u
     · exact ⟨h4, h3⟩
   · intro q hq hqr
     have hq1 : q = 3 := by
-      fin_cases q <;> first | rfl | exact absurd hq (by decide) | exact (hqr 0 rfl).elim | exact (hqr 1 rfl).elim | exact (hqr 2 rfl).elim | exact (hqr 3 rfl).elim
+      fin_cases q <;> first | rfl | exact absurd hq (by decide)  | exact (hqr 1 rfl).elim | exact (hqr 2 rfl).elim
     subst hq1
     exact hmid
   · refine r25bbl_su4 hinj ⟨3, ?_, ?_, ?_⟩

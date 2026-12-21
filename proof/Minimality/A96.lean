@@ -209,7 +209,7 @@ theorem z2Tw (c : Ctx x F s t) (L : ℝ) :
   have hQ : QQ x = (sdOf x).Q * DD x := by simp only [sdOf]; field_simp
   have hH : PP x + th x * WallEdges.chi x = (sdOf x).H * DD x := by
     rw [← en_AA F]; simp only [sdOf]; field_simp
-  rw [← real_inner_smul_left, hv, Tw_eq, gI F, dlt_zero c, hH, hQ, hcDD c]
+  rw [← real_inner_smul_left, hv, Tw_eq, gI F, dlt_zero c, hH, hQ, hcDD F]
   have hR0 : (sdOf x).R0 = (sdOf x).H - (sdOf x).θ := rfl
   have hθ : th x = (sdOf x).θ := rfl
   rw [hR0, hθ]; ring
@@ -291,7 +291,7 @@ theorem n4B_neg96 (c : Ctx x F s t) : ⟪F.N 4, x 2 - x 1⟫ < 0 := by
   have a := scA_of c
   have e0 := n4Tw c 0
   have e1 := n4Tw c 1
-  rw [Tw_frame c] at e0 e1
+  rw [Tw_frame F] at e0 e1
   simp only [inner_add_right, real_inner_smul_right] at e0 e1
   have hA := n4A_pos F
   have hC : ⟪F.N 4, x 6 - x 1⟫ = ⟪F.N 4, x 0 - x 1⟫ := by linarith
@@ -550,7 +550,7 @@ theorem D_bound96 (c : Ctx x F s t) (h1t : 1 ≤ t) (hL : ¬ Gen.LexAny F)
     rw [this]; module)
   have hx3 := x3_rep96 (x := x)
   have hdl := dlt_zero c
-  have hch := hcDD c
+  have hch := hcDD F
   have gB := gI F 1 (-(sdOf x).p) (-(sdOf x).h) (r - 1)
     (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (r - 1) * (sdOf x).p))
     (((sdOf x).p + (sdOf x).m + (sdOf x).h) * r - (r - 1) * (sdOf x).h)
@@ -896,7 +896,7 @@ theorem Tw_Tp96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).
   have e2 : (1 - (sdOf x).p * L0' (sdOf x)) * xV96 x =
       1 + ((sdOf x).h + (sdOf x).κ) * L0' (sdOf x) := by
     unfold xV96; field_simp
-  rw [Tw_frame c, ← e1, ← e2]; unfold Tp; module
+  rw [Tw_frame F, ← e1, ← e2]; unfold Tp; module
 
 theorem inner_Tw_Tp96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (v : ℝ³) : ⟪v, Tw x (L0' (sdOf x))⟫ = (1 - (sdOf x).p * L0' (sdOf x)) * ⟪v, Tp x (l96 x, xV96 x)⟫ := by
@@ -1144,10 +1144,10 @@ theorem d3s (p m h θ lam d0 R0 DD l xs e g3 QQ PP : ℝ) (hp : 0 < p) (hm : 0 <
 
 
 /-- (16)+(17), `z3 > z2`: `w > -lam` at `T*`; zero-depth line monotonicity, `D4 h < p R`, (14), (18) -/
-theorem d3x_96 (c : Ctx x F s t) (h1t : 1 ≤ t)
+theorem d3x_96 (c : Ctx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96 x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
-    {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96 x) (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
+    {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
     (hz2 : ⟪x 2 - x 1, Tp x (l96 x, xs0)⟫ = 0) : 0 < ⟪x 3 - x 2, Tp x (l96 x, xs0)⟫ ∧
       (D96 x < l96 x * ((sdOf x).p * (sdOf x).θ + (sdOf x).h) →
         (sdOf x).lam * ⟪x 6 - x 2, Tp x (l96 x, xs0)⟫ < ⟪x 3 - x 2, Tp x (l96 x, xs0)⟫) := by
@@ -1166,7 +1166,7 @@ theorem d3x_96 (c : Ctx x F s t) (h1t : 1 ≤ t)
     rw [this]; module)
   have hx3 := x3_rep96 (x := x)
   have hdl := dlt_zero c
-  have hch := hcDD c
+  have hch := hcDD F
   have gB := gI F 1 (-(sdOf x).p) (-(sdOf x).h) (l96 x + xs0 - 1)
     (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (l96 x + xs0 - 1) * (sdOf x).p))
     (((sdOf x).p + (sdOf x).m + (sdOf x).h) * xs0 - (l96 x + xs0 - 1) * (sdOf x).h)
@@ -1202,7 +1202,7 @@ theorem d3_96 (c : Ctx x F s t) (h1t : 1 ≤ t)
     (hDb : D96 x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
     {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96 x) (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
     (hz2 : ⟪x 2 - x 1, Tp x (l96 x, xs0)⟫ = 0) : 0 < ⟪x 3 - x 2, Tp x (l96 x, xs0)⟫ :=
-  (d3x_96 c h1t hQ hDb h0 h1 hBC hz2).1
+  (d3x_96 c hQ hDb hBC hz2).1
 
 /-- 3a: `(u + 2 lam) D <= 2 lam h σ` (from the tangent bound `p <= y*`, caps `k3`, `k12`, and (14)) -/
 theorem fb3a (p m h θ lam d0 R0 u v0 R D : ℝ) (hl1 : lam < 1)
@@ -1451,7 +1451,7 @@ theorem d4s (W0 i0 e g3 g4 F4 L4 K4 p h lam D4 R : ℝ) (hF4 : 0 < F4) (hD4 : D4
     have : p * (F4 * W0 + L4 * i0 + (K4 - L4 + 1) * e) = F4 * W0 * p + L4 * (p * i0) + p * (K4 - L4 + 1) * e := by ring
     rw [this, e1]
     have e2 : p * (K4 - L4 + 1) = p * (R * F4) := by rw [hRF]; ring
-    linear_combination (-(e * 1)) * 0 + (e) * e2 + (W0 - h * e - 0) * hL
+    linear_combination e * e2 + (W0 - h * e) * hL
   have : 0 < p * g4 := by rw [key]; exact mul_pos hF4 hpos
   exact (mul_pos_iff_of_pos_left hp).1 this
 
@@ -1465,7 +1465,7 @@ theorem d4_96 (c : Ctx x F s t) (h1t : 1 ≤ t)
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
   have hL4 := WallEdges.L4_pos F W.H.hO W.H.hR
-  have hd3 := d3x_96 c h1t hQ hDb h0 h1 hBC hz2
+  have hd3 := d3x_96 c hQ hDb hBC hz2
   have hg3 := hd3.1
   have he := d6_96 c hQ hBC hz2
   have hB := (show ((sdOf x).p + (sdOf x).m + (sdOf x).h) • (x 2 - x 1) =

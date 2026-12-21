@@ -78,7 +78,7 @@ theorem allOKZZMPU : ∀ ch ∈ rowsZZMPU, ∀ n ∈ ch, allDZZMPU n = true := b
 variable {x : Fin 7 → ℝ³}
 
 /-- The class literals of core ZZMPU are true when the four class brackets have the signs `00-+`. -/
-theorem unitsZZMPU_true (F : S0xFac 8 V2.fIdx x) (h0 : det3 (x 1 - x 0) (x 2 - x 0) (x 6 - x 0) = 0) (h1 : det3 (x 1 - x 0) (x 3 - x 0) (x 4 - x 0) = 0) (h2 : det3 (x 2 - x 1) (x 3 - x 1) (x 4 - x 1) < 0) (h3 : 0 < det3 (x 3 - x 2) (x 4 - x 2) (x 6 - x 2)) :
+theorem unitsZZMPU_true (F : S0xFac 8 V2.fIdx x) (h0 : det3 (x 1 - x 0) (x 2 - x 0) (x 6 - x 0) = 0) (h1 : det3 (x 1 - x 0) (x 3 - x 0) (x 4 - x 0) = 0) (h3 : 0 < det3 (x 3 - x 2) (x 4 - x 2) (x 6 - x 2)) :
     ∀ l ∈ unitsZZMPU, evalW (rhoW (geoF F)) l = true := by
   intro l hl
   have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
@@ -130,7 +130,6 @@ theorem clauseZZMPU_true (F : S0xFac 8 V2.fIdx x) (h : CaseT16 x) : HoldsW (rhoW
 theorem rupert_of_core_dataZZMPU (hU : CoreUnsat rowsZZMPU) : Core16TW 0 0 (-1) 1 := by
   intro y F hC h1 h2 h3 h4 hA
   exact caseSK_of_unsat chunksZZMPU rowsZZMPU unitsZZMPU clauseZZMPU hU allOKZZMPU F hC
-    (unitsZZMPU_true F (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith) (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith)
-      (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith) (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith)) (clauseZZMPU_true F hA)
+    (unitsZZMPU_true F (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith) (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith) (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith)) (clauseZZMPU_true F hA)
 
 end Minimality.H16K.SAT

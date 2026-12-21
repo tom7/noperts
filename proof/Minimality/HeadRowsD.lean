@@ -71,7 +71,7 @@ lemma hrho1a {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
   funext i
   fin_cases i <;>
     simp [cr244, aD, Matrix.det_fin_three, H.hY0, H.hY1, H.hY2, H.hY6, Matrix.vecHead, Matrix.vecTail,
-      Fin.succ_zero_eq_one, Fin.succ_one_eq_two] <;> ring
+      Fin.succ_zero_eq_one, Fin.succ_one_eq_two]; ring
 
 lemma hrho2a {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     cr244 (nB2 Y) (nA2 Y) = rho2a Y := by
@@ -79,7 +79,7 @@ lemma hrho2a {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
   funext i
   fin_cases i <;>
     simp [cr244, H.hY0, H.hY1, H.hY2, H.hY6, Matrix.vecHead, Matrix.vecTail,
-      Fin.succ_zero_eq_one, Fin.succ_one_eq_two] <;> ring
+      Fin.succ_zero_eq_one, Fin.succ_one_eq_two]; ring
 
 lemma hrho4m {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     cr244 (nB4 Y) (nA4 Y) = rho4m Y := by

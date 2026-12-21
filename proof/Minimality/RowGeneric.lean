@@ -149,7 +149,7 @@ lemma y4_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
 lemma rhoA_eval {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     rhoA.eval Y = ![Y 3 0, Y 3 1 + Y 3 2 - 1, 0] := by
   funext j; fin_cases j <;>
-  simp [rhoA, VT.eval, cr, H.hY0, H.hY1, H.hY2, H.hY6] <;> ring
+  simp [rhoA, VT.eval, cr, H.hY0, H.hY1, H.hY2, H.hY6]; ring
 
 set_option maxHeartbeats 4000000 in
 /-- Same statement as `HeadRowsC0234.c0234a_of_not_rupert`, through `row4_of_lits`. -/

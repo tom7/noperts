@@ -201,7 +201,7 @@ theorem cert0 : DualOK (fun a b => ∑ t : Fin 10, (![0, 367/1000000000000, 29/2
   · exact ⟨0, by norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]⟩
   · intro a b hab
     fin_cases a <;> fin_cases b <;> simp at hab <;>
-      (first | (left; norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]; done) | (right; norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]; done))
+      norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]
 
 theorem cert1 : DualOK (fun a b => ∑ t : Fin 10, (![263/500000000000, 0, 0, 0, 0, 0, 0, 123/10000000000, 0, 101/1000] : Fin 10 → ℝ) t * Cm t a b +
     ∑ _j : Unit, (223/500 : ℝ) * Mrow 1 a b) := by
@@ -210,7 +210,7 @@ theorem cert1 : DualOK (fun a b => ∑ t : Fin 10, (![263/500000000000, 0, 0, 0,
   · exact ⟨0, by norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]⟩
   · intro a b hab
     fin_cases a <;> fin_cases b <;> simp at hab <;>
-      (first | (left; norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]; done) | (right; norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]; done))
+      norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]
 
 theorem cert2 : DualOK (fun a b => ∑ t : Fin 10, (![781/1000000000000, 0, 7/200000000, 0, 87/2500000000000, 0, 399/500000000000, 0, 229/5000000000000000, 0] : Fin 10 → ℝ) t * Cm t a b +
     ∑ _j : Unit, (113/2000 : ℝ) * Mrow 2 a b) := by
@@ -219,7 +219,7 @@ theorem cert2 : DualOK (fun a b => ∑ t : Fin 10, (![781/1000000000000, 0, 7/20
   · exact ⟨0, by norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]⟩
   · intro a b hab
     fin_cases a <;> fin_cases b <;> simp at hab <;>
-      (first | (left; norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]; done) | (right; norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]; done))
+      norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]
 
 theorem cert3 : DualOK (fun a b => ∑ t : Fin 10, (![23/31250000000, 0, 253/10000000000, 0, 0, 21/625000000000, 971/1000000000000, 0, 461/10000000000000000, 0] : Fin 10 → ℝ) t * Cm t a b +
     ∑ _j : Unit, (229/5000 : ℝ) * Mrow 3 a b) := by
@@ -228,7 +228,7 @@ theorem cert3 : DualOK (fun a b => ∑ t : Fin 10, (![23/31250000000, 0, 253/100
   · exact ⟨0, by norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]⟩
   · intro a b hab
     fin_cases a <;> fin_cases b <;> simp at hab <;>
-      (first | (left; norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]; done) | (right; norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]; done))
+      norm_num [Fin.sum_univ_succ, Cm, Rho, Sig, pivC, Mrow, symOuter, Yd]
 
 /-! ### The theorem -/
 

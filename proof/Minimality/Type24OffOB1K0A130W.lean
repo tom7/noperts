@@ -385,7 +385,7 @@ theorem a130w_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
 /-- Common facts of W_neg: facet signs and the rim chain. -/
 theorem a130w_facts (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (h4 : 1 ≤ oblX0 x 4) (hs1 : 1 < s) (hk7 : 0 < wKap7 x) (hxW : vmC x * wKap7 x < vmA x)
     (hk6 : vmA x * (t * vmBe x - 1) < vmC x * vmGa x) :
@@ -420,7 +420,7 @@ theorem a130w_facts (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6)
     a130w_f7 F hc hRA hdec hal0 hreg, w_f8 F, Or.inr ⟨f4, Or.inr ⟨f4a, f4b⟩⟩, ?_⟩
   exact a130w_lex F hc hRA hdec ht0 hs1 hal hga hbe1
 
-theorem a130w_f6L1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
+theorem a130w_f6L1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     s * ⟪F.N 6, x 0 - x 4⟫ = (t - 1) * (-F.f 6 (x 0)) := by
   have hv := v4063_vec5 (x := x) hdec
@@ -453,7 +453,7 @@ theorem a130_Wneg_nolow_w (F : S0xFac 9 s0x_S24 x)
   have hga := vm_gamma_pos F hc hRA hdec
   obtain ⟨hal, hbe1, e1, r3, hc2pos⟩ := a130w_base F hkJ hc hRA hdec ht0 hB3 hDK
   obtain ⟨f0, f1, f2, f3, f4, f5, f7, f8, lf4, l50, l06, l63, l25⟩ :=
-    a130w_facts F hkJ hc hRA hdec ht0 hst hDK hB3 h4 hs1 hk7 hxW hk6
+    a130w_facts F hkJ hc hRA hdec ht0 hDK hB3 h4 hs1 hk7 hxW hk6
   have hu : 0 ≤ (s + t - 1) * (t * vmBe x - 1) * vmA x :=
     mul_nonneg (mul_nonneg hm.le (by linarith)) hA.le
   rcases lt_trichotomy ((s + t - 1) * (t * vmBe x - 1) * vmA x - (t - 1) * vmC x * vmGa x) 0 with hQ | hQ | hQ
@@ -465,7 +465,7 @@ theorem a130_Wneg_nolow_w (F : S0xFac 9 s0x_S24 x)
       ⟨f1, f3, f4, f8, f5, f6, f7, f2, f0⟩
       [] trivial [(4, true)] lf4 [[(5, 0)], [(0, 6)], [(6, 3)]] ⟨l50, l06, l63⟩ (by decide)
   · have f6 := a130w_f6zero F hc hRA hdec hm hal hga hQ
-    have key := a130w_f6L1 F hs hdec
+    have key := a130w_f6L1 F hdec
     have f0x : F.f 6 (x 0) < 0 := F.neg 6 0 (by decide)
     have lf6 : LexPos3 (-⟪F.N 6, wV1 x⟫) (-⟪F.N 6, x 4 - x 0⟫) (-⟪F.N 6, x 4 - x 3⟫) := by
       rcases lt_trichotomy t 1 with h | h | h

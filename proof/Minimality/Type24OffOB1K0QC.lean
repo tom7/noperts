@@ -28,7 +28,7 @@ def qRim057 : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 2]
 def qRim02567 : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
 def qRim0567 : ZMod 6 → Fin 7 := ![0, 1, 6, 3, 5, 2]
 
-theorem qc_key (F : S0xFac 9 s0x_S24 x) (y : ℝ³) :
+theorem qc_key (y : ℝ³) :
     ⟪y, qU x⟫ = -(⟪y, x 3 - x 4⟫ / vmB x) - ⟪y, x 6 - x 4⟫ / vmC x := by
   unfold qU; rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]; ring
 
@@ -43,12 +43,12 @@ theorem qc_vals (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   have hBC : ⟪x 3 - x 4, x 6 - x 4⟫ = 0 := by rw [real_inner_comm]; exact hCB
   have hB' : ⟪x 3 - x 4, x 3 - x 4⟫ = vmB x := rfl
   have hC' : ⟪x 6 - x 4, x 6 - x 4⟫ = vmC x := rfl
-  have v0 : ⟪x 0 - x 4, qU x⟫ = 0 := by rw [qc_key F, hRA, hAC]; simp
-  have v3 : ⟪x 3 - x 4, qU x⟫ = -1 := by rw [qc_key F, hB', hBC]; field_simp; simp
-  have v6 : ⟪x 6 - x 4, qU x⟫ = -1 := by rw [qc_key F, hCB, hC']; field_simp; simp
+  have v0 : ⟪x 0 - x 4, qU x⟫ = 0 := by rw [qc_key, hRA, hAC]; simp
+  have v3 : ⟪x 3 - x 4, qU x⟫ = -1 := by rw [qc_key, hB', hBC]; field_simp; simp
+  have v6 : ⟪x 6 - x 4, qU x⟫ = -1 := by rw [qc_key, hCB, hC']; field_simp; simp
   refine ⟨v0, v3, v6, ?_, ?_, ?_⟩
-  · rw [qc_key F]; unfold vmBe vmGa; ring
-  · rw [qc_key F]; unfold qBG; ring
+  · rw [qc_key]; unfold vmBe vmGa; ring
+  · rw [qc_key]; unfold qBG; ring
   · have e := congrArg (fun w => ⟪w, qU x⟫) (w_t5 hdec)
     simp only [inner_add_left, real_inner_smul_left] at e
     rw [v3, v0] at e; linarith

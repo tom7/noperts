@@ -43,7 +43,7 @@ theorem allOKMZMZT : ∀ ch ∈ rowsMZMZT, ∀ n ∈ ch, allDMZMZT n = true := b
 variable {x : Fin 7 → ℝ³}
 
 /-- The class literals of core MZMZT are true when the four class brackets have the signs `-0-0`. -/
-theorem unitsMZMZT_true (F : S0xFac 8 V2.fIdx x) (h0 : det3 (x 1 - x 0) (x 2 - x 0) (x 6 - x 0) < 0) (h1 : det3 (x 1 - x 0) (x 3 - x 0) (x 4 - x 0) = 0) (h2 : det3 (x 2 - x 1) (x 3 - x 1) (x 4 - x 1) < 0) (h3 : det3 (x 3 - x 2) (x 4 - x 2) (x 6 - x 2) = 0) (hz : ZShape16 x F) :
+theorem unitsMZMZT_true (F : S0xFac 8 V2.fIdx x) (h0 : det3 (x 1 - x 0) (x 2 - x 0) (x 6 - x 0) < 0) (h1 : det3 (x 1 - x 0) (x 3 - x 0) (x 4 - x 0) = 0) (h3 : det3 (x 3 - x 2) (x 4 - x 2) (x 6 - x 2) = 0) (hz : ZShape16 x F) :
     ∀ l ∈ unitsMZMZT, evalW (rhoW (geoF F)) l = true := by
   intro l hl
   have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
@@ -115,7 +115,6 @@ theorem clauseMZMZT_true (F : S0xFac 8 V2.fIdx x) (h : CaseT16 x) : HoldsW (rhoW
 theorem rupert_of_core_dataMZMZT (hU : CoreUnsat rowsMZMZT) : Core16ZTW (-1) 0 (-1) 0 := by
   intro y F hC h1 h2 h3 h4 hz hA
   exact caseSK_of_unsat chunksMZMZT rowsMZMZT unitsMZMZT clauseMZMZT hU allOKMZMZT F hC
-    (unitsMZMZT_true F (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith) (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith)
-      (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith) (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith) hz) (clauseMZMZT_true F hA)
+    (unitsMZMZT_true F (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith) (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith) (by simp only [br16, SgnP] at h1 h2 h3 h4; norm_num at h1 h2 h3 h4; linarith) hz) (clauseMZMZT_true F hA)
 
 end Minimality.H16K.SAT

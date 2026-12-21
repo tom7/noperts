@@ -838,13 +838,10 @@ theorem robUni5_caseB (z : Fin 7 → ℝ) (d1 d2 : Fin 7 → ℝ)
       show (4 : ZMod 5) + 3 = 2 from rfl, show (4 : ZMod 5) + 4 = 3 from rfl]
   all_goals first
     | exact Or.inl h25
-    | exact Or.inr (Or.inl h25)
-    | exact Or.inr (Or.inr (Or.inl h25))
     | exact Or.inr (Or.inr (Or.inr h25))
     | exact Or.inl (Or.inl (by linarith))
     | exact Or.inr (Or.inl (Or.inl (by linarith)))
     | exact Or.inr (Or.inr (Or.inl (Or.inl (by linarith))))
-    | exact Or.inr (Or.inr (Or.inr (Or.inl (by linarith))))
 
 theorem robUni5_unimodal (z : ZMod 5 → ℝ) (d1 : ZMod 5 → ℝ)
     (h01 : z 0 < z 1) (h12 : z 1 < z 2) (h23 : z 2 < z 3) (h43 : z 4 < z 3) (h04 : z 0 < z 4) :

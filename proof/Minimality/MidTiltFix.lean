@@ -248,7 +248,7 @@ theorem inj_cPent32 : Function.Injective cPent32 := by
 
 theorem cyc_cPent32 : S0xCycUD s0x_S24 cPent32 U32' Dn32' := by decide
 
-private lemma exists_tilt_Wv_ne_two {W u v₁ v₂ : ℝ³} (hW : W ≠ 0)
+private lemma exists_tilt_Wv_ne_two {W u v₁ v₂ : ℝ³}
     (hbasis : ⟪W, u⟫ = 0 → ⟪W, v₁⟫ = 0 → ⟪W, v₂⟫ = 0 → False)
     {l₁ l₂ : ℝ} (hl : l₁ ≠ l₂) :
     ⟪W, u⟫ ≠ 0 ∨ ⟪W, l₁ • v₁ + v₂⟫ ≠ 0 ∨ ⟪W, l₂ • v₁ + v₂⟫ ≠ 0 := by
@@ -307,7 +307,7 @@ private lemma isRupert_mid_g0_23 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have hW0 : Wv (x (cQuad23 (a + 1)) - x (cQuad23 a)) (x (cQuad23 b) - x (cQuad23 a)) ≠ 0 := by
     obtain ⟨ε₁, hpp₁, _⟩ := ((hpp l1 hl1).and self_mem_nhdsWithin).exists
     exact @Wv_ne_zero_of_parPairAt 4 _ (by omega) (fun i => x (cQuad23 i)) _ a b hpp₁
-  have hW := exists_tilt_Wv_ne_two hW0 (fun hu hv1 hv2 =>
+  have hW := exists_tilt_Wv_ne_two (fun hu hv1 hv2 =>
     hW0 (eq_zero_of_perp_edgeFrame F hJp (F₁ := 6) (F₂ := 7) (v₁ := 6) (v₂ := 5)
       (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
       hu hv1 hv2)) h12

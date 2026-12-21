@@ -91,7 +91,7 @@ example : ∃ (x0 x2 x3 x4 x6 : ℝ³) (B A : ℝ), x4 - x0 = B • (x3 - x2) - 
     0 < B ∧ B < 1 ∧ A < 1 ∧ ⟪x4, x0 - x6⟫ ≤ ⟪x3, x0 - x6⟫ ∧ ⟪x2, x4 - x3⟫ < ⟪x4, x4 - x3⟫ := by
   refine ⟨0, 0, !₂[0, 1, 0], !₂[-1/2, 1/4, 0], !₂[-1, 0, 0], 1/4, 1/2, ?_, by norm_num,
     by norm_num, by norm_num, ?_, ?_⟩
-  · ext i; fin_cases i <;> simp <;> norm_num
+  · ext i; fin_cases i <;> simp; norm_num
   · norm_num [PiLp.inner_apply, Fin.sum_univ_three]
   · norm_num [PiLp.inner_apply, Fin.sum_univ_three]
 

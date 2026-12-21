@@ -77,7 +77,7 @@ theorem k0g2r_g2F6 (p q r b g s t u w0 w6 f1 : ℝ) (hm : 0 < s + t - 1) (hg : 0
   linarith
 
 /-- The assembly: from the facet inequalities to the linear facts. -/
-theorem k0g2r_lin (p q r b g s t : ℝ) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)
+theorem k0g2r_lin (p q r b g s t : ℝ) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t) (hp : 0 < p) (hq : 0 < q)
     (htb : 1 ≤ t * b) (hmb : 1 ≤ (s + t - 1) * b)
     (E1 : q * ((s + t - 1) * b + g - 1) + b * (1 - p - r) < 0)
     (c2 : 0 < g - g * p + (s - 1) * g * q + (t * b - 1) * r)
@@ -107,7 +107,7 @@ theorem k0g2r_lin (p q r b g s t : ℝ) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) 
   have hrg : r < g := by nlinarith
   refine ⟨hr1, by linarith, by linarith, hrg, ?_, ?_⟩
   · by_contra h; push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 hmb) hr.le, mul_nonneg (sub_nonneg.2 hmb) (sub_nonneg.2 hrg.le)]
+    nlinarith [mul_nonneg (sub_nonneg.2 hmb) (sub_nonneg.2 hrg.le)]
   · by_contra h; push Not at h
     nlinarith [mul_nonneg hb.le (sub_nonneg.2 hrg.le), mul_nonneg hg.le (sub_nonneg.2 h)]
 
@@ -157,7 +157,7 @@ theorem k0g2r_g2_pos (a w v : ℝ) (hw : w < 0) (hv : v < 0) (h : v = a * w) : 0
 theorem k0g2_al2 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hDK : k0DK x ≤ 0) (h4 : 1 ≤ oblX0 x 4) (hs1 : 1 < s) :
     (1 ≤ vmAl x ∧ 0 < vmBe x ∧ vmAl x = (s + t - 1) * vmBe x ∧ 1 ≤ t * vmBe x) := by
   have hm : 0 < s + t - 1 := by linarith
@@ -213,7 +213,7 @@ theorem k0g2_lin (F : S0xFac 9 s0x_S24 x)
       0 < p + r - 1 - (s - 1) * q ∧
       (F.f 2 (x 6) < F.f 2 (x 1) ∧ F.f 3 (x 6) < F.f 3 (x 1) ∧ F.f 6 (x 6) < F.f 6 (x 1)) := by
   have hm : 0 < s + t - 1 := by linarith
-  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hst hDK h4 hs1
+  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hDK h4 hs1
   have hg := vm_gamma_pos F hc hRA hdec
   obtain ⟨p, q, r, hdefs, hspan, hf⟩ := k0g2_pqr F hc hRA hdec
   have hx2 : x 2 - x 4 = vmAl x • (x 0 - x 4) + vmBe x • (x 3 - x 4) + vmGa x • (x 6 - x 4) :=
@@ -278,7 +278,7 @@ theorem k0g2_lin (F : S0xFac 9 s0x_S24 x)
     · exact h1
     · linarith
   have hmb : 1 ≤ (s + t - 1) * b := by rw [hal] at hal1; exact hal1
-  obtain ⟨hr1, Y, Z, hrg, hpm, hqb⟩ := Minimality.T24.K0G2R.k0g2r_lin p q r b g s t hbe hg hs1 ht1 hp hq hr htb hmb E1 c2 P3 L
+  obtain ⟨hr1, Y, Z, hrg, hpm, hqb⟩ := Minimality.T24.K0G2R.k0g2r_lin p q r b g s t hbe hg hs1 ht1 hp hq htb hmb E1 c2 P3 L
   -- the three facet comparisons
   have f3 : F.f 3 (x 6) < F.f 3 (x 1) := by
     have e := hf 3; have z0 := F.zero 3 0 (by decide); have z3 := F.zero 3 3 (by decide)
@@ -362,7 +362,7 @@ theorem k0g2r_g2_G01 (A B C p q r b g M : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0
     nlinarith [mul_pos hM hn]
 
 /-- Metric on the orthogonal frame at `x 4`. -/
-theorem k0g2_inner (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+theorem k0g2_inner {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (a0 a1 a2 c0 c1 c2 : ℝ) :
     ⟪a0 • (x 0 - x 4) + a1 • (x 3 - x 4) + a2 • (x 6 - x 4),
@@ -373,7 +373,7 @@ theorem k0g2_inner (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   have hBC : ⟪x 3 - x 4, x 6 - x 4⟫ = 0 := by rw [real_inner_comm]; exact hCB
   exact k0s1_frame_inner (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) hRA hAC hBC a0 a1 a2 c0 c1 c2
 
-theorem k0g2_vecs {s t : ℝ} (ht0 : 0 < t) (p q r b g : ℝ)
+theorem k0g2_vecs {s t : ℝ} (p q r b g : ℝ)
     (hspan : x 1 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4) + r • (x 6 - x 4))
     (hx2 : x 2 - x 4 = ((s + t - 1) * b) • (x 0 - x 4) + b • (x 3 - x 4) + g • (x 6 - x 4)) :
     x 6 - x 1 = (-p) • (x 0 - x 4) + (-q) • (x 3 - x 4) + (1 - r) • (x 6 - x 4) ∧
@@ -398,16 +398,16 @@ theorem k0g2_h16 (F : S0xFac 9 s0x_S24 x)
     ⟪x 1, x 2 - x 0⟫ < ⟪x 6, x 2 - x 0⟫ := by
   obtain ⟨p, q, r, -, hspan, -, hp, hq, hr, hr1, hrg, hqb, hpm, hY, hZ, -, -⟩ :=
     k0g2_lin F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
-  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hst hDK h4 hs1
+  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hDK h4 hs1
   have hx2 : x 2 - x 4 = vmAl x • (x 0 - x 4) + vmBe x • (x 3 - x 4) + vmGa x • (x 6 - x 4) :=
     vm_span F hc hRA hdec (x 2 - x 4)
   rw [hal] at hx2
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
-  obtain ⟨v6, v2, -, v20⟩ := k0g2_vecs ht0 p q r (vmBe x) (vmGa x) hspan hx2
-  rw [v2, v6, k0g2_inner F hc hRA hdec] at hG26
+  obtain ⟨v6, v2, -, v20⟩ := k0g2_vecs p q r (vmBe x) (vmGa x) hspan hx2
+  rw [v2, v6, k0g2_inner hc hRA hdec] at hG26
   have e : ⟪x 6, x 2 - x 0⟫ - ⟪x 1, x 2 - x 0⟫ = ⟪x 6 - x 1, x 2 - x 0⟫ := by rw [inner_sub_left]
   have e2 : ⟪x 6 - x 1, x 2 - x 0⟫ = -(vmA x * p * ((s + t - 1) * vmBe x - 1) + vmB x * q * vmBe x - vmC x * vmGa x * (1 - r)) := by
-    rw [v6, v20, k0g2_inner F hc hRA hdec]; ring
+    rw [v6, v20, k0g2_inner hc hRA hdec]; ring
   have := k0g2r_g2_h16 (vmA x) (vmB x) (vmC x) p q r (vmBe x) (vmGa x) ((s + t - 1) * vmBe x) hA hB (vm_gamma_pos F hc hRA hdec) hp hq hrg
     (by rw [← hal]; exact hY) hZ (by linarith)
   linarith
@@ -427,7 +427,7 @@ theorem k0g2_G01_of_psi (F : S0xFac 9 s0x_S24 x)
     ⟪x 0 - x 1, x 2 - x 1⟫ ≤ 0 := by
   obtain ⟨p, q, r, ⟨hpd, -, hrd⟩, hspan, -, hp, hq, hr, hr1, hrg, hqb, hpm, hY, hZ, -, -⟩ :=
     k0g2_lin F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
-  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hst hDK h4 hs1
+  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hDK h4 hs1
   have hg := vm_gamma_pos F hc hRA hdec
   have hx2 : x 2 - x 4 = vmAl x • (x 0 - x 4) + vmBe x • (x 3 - x 4) + vmGa x • (x 6 - x 4) :=
     vm_span F hc hRA hdec (x 2 - x 4)
@@ -435,8 +435,8 @@ theorem k0g2_G01_of_psi (F : S0xFac 9 s0x_S24 x)
   have hx2' := hx2
   rw [hal] at hx2'
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
-  obtain ⟨-, v2, v0, -⟩ := k0g2_vecs ht0 p q r (vmBe x) (vmGa x) hspan hx2'
-  rw [v2, v0, k0g2_inner F hc hRA hdec]
+  obtain ⟨-, v2, v0, -⟩ := k0g2_vecs p q r (vmBe x) (vmGa x) hspan hx2'
+  rw [v2, v0, k0g2_inner hc hRA hdec]
   have hψ' := hψ p r hpd hrd
   have hW' : vmA x * vmAl x ≤ (vmBe x + vmGa x - 1) * vmC x := by
     have := hW; unfold wKap7 at this

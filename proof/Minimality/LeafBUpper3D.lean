@@ -421,7 +421,7 @@ theorem shape_le1 {p K m h a b c d f r s t : ℝ} (hp : 0 < p) (hp1 : p < 1) (hm
   nlinarith [mul_le_mul_of_nonneg_left hr1 hm.le]
 
 /-- `f < e` and `(p+m) f < h e` from the foot row (A138 (11), `β >= 0`). -/
-theorem mf_le1 {p K m h d e f : ℝ} (hp : 0 < p) (hm : 0 < m) (hh0 : 0 < h) (hf : 0 < f) (hd1 : d ≤ 1)
+theorem mf_le1 {p K m h d e f : ℝ} (hm : 0 < m) (hh0 : 0 < h) (hf : 0 < f) (hd1 : d ≤ 1)
     (hmhK : m + h = K) (hhp : h < p) (hnf : (p + K) * f < h * (e + f - (1 - d))) :
     (p + m) * f < h * e ∧ f < e := by
   have hKf : K * f = m * f + h * f := by rw [← hmhK]; ring
@@ -429,7 +429,7 @@ theorem mf_le1 {p K m h d e f : ℝ} (hp : 0 < p) (hm : 0 < m) (hh0 : 0 < h) (hf
   have h1 : (p + m) * f < h * e := by nlinarith [mul_nonneg hh0.le hβ]
   refine ⟨h1, ?_⟩
   by_contra hneg; push Not at hneg
-  nlinarith [mul_le_mul_of_nonneg_left hneg hh0.le, mul_pos hp hf, mul_pos hm hf, mul_pos (sub_pos.2 hhp) hf]
+  nlinarith [mul_le_mul_of_nonneg_left hneg hh0.le, mul_pos hm hf, mul_pos (sub_pos.2 hhp) hf]
 
 /-- (10) from the cleared row `h4a`. -/
 theorem a20_le1 {g X i j k w f C5 : ℝ} (hX : 0 < X) (hi : 0 ≤ i) (hf : 0 < f) (hw : 0 < w)
@@ -514,7 +514,7 @@ theorem upper3_pure_le1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
     by_contra hneg; push Not at hneg
     have : p * (p + K - 1) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hp.le (by linarith)
     linarith
-  obtain ⟨hmf', hfe'⟩ := mf_le1 hp hm hh0 hf hd1 hmhK hhp hnf
+  obtain ⟨hmf', hfe'⟩ := mf_le1 hm hh0 hf hd1 hmhK hhp hnf
   have hmf : m * f < h * e := by linarith only [hmf', mul_pos hp hf]
   have hc0 : 0 < c := by linarith
   have hbm : b < m := by
@@ -529,7 +529,7 @@ theorem upper3_pure_le1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
   have heb : b < e := by
     have := mul_le_mul_of_nonneg_right hK1 he.le
     linarith
-  have cap := Upper3S.lem_cap hE hD hF c1f
+  have cap := Upper3S.lem_cap hD hF c1f
   have hF0 : F0 = (u + v) * D + u * (E - D) + (1 - d) * g0 := by
     rw [hF, hE, hD, hg0]; linear_combination (-e) * hu + (-f) * hv
   by_cases hD0 : D ≤ 0

@@ -276,7 +276,7 @@ theorem projectRows (N : NF29 x)
       rw [show g = 1 + r from rfl]; module
     unfold Rm; simp only [hg_eq]
     by_cases hxf : x_ ≤ f
-    · rw [if_pos hxf]
+    · rw [ite_eq_left hxf]
       have hν_le : ⟪X, Y⟫ ≤ 0 := by
         have : ν ≤ 0 := by dsimp only [x_] at hxf; linarith
         rw [hXY]; exact mul_nonpos_of_nonpos_of_nonneg this hYY.le
@@ -290,7 +290,7 @@ theorem projectRows (N : NF29 x)
         dsimp only [r, w_]; ring
       have hle : (k * d - r * n - f * (k * y_ - (c - 1) * x_ - f)) * YY ≤ 0 := by rw [← hd]; exact hax
       linarith [nonpos_of_mul_nonpos_left hle hYY]
-    · rw [if_neg hxf]
+    · rw [ite_eq_right hxf]
       have hν_nn : 0 ≤ ⟪X, Y⟫ := by
         have : 0 ≤ ν := by dsimp only [x_] at hxf; linarith
         rw [hXY]; exact mul_nonneg this hYY.le
@@ -410,7 +410,7 @@ theorem projectRows (N : NF29 x)
       set I := k * z * Ntrue / (g ^ 2 * δ)
       set Δ := k - r * M
       have h38 : n - M * d - I * w_ ≤ 0 := h38_lt1 hk1
-      unfold P_D; simp only [if_pos hk1]
+      unfold P_D; simp only [ite_eq_left hk1]
       set b1 := (g * M + z) / Δ
       set b2 := c / Δ
       have hb1 : 0 ≤ b1 := (div_pos hgMz_pos hΔ_pos).le
@@ -440,7 +440,7 @@ theorem projectRows (N : NF29 x)
           exact nonpos_of_mul_nonpos_right (nonpos_of_mul_nonpos_left this hYY) hg
         have : (1 / g) * (g * n - k * d) = n - (k / g) * d := by field_simp [hg.ne']
         rw [← this]; exact mul_nonpos_of_nonneg_of_nonpos (div_pos one_pos hg).le hraw
-      unfold P_D; simp only [if_neg hk1]
+      unfold P_D; simp only [ite_eq_right hk1]
       set M := k / g
       set Δ := k - r * M
       have hΔ_eq : Δ = k / g := by dsimp only [Δ, M, g, r]; field_simp [hg.ne']; ring
@@ -569,19 +569,19 @@ lemma pD_u_mul {a b h c e k u y : ℝ} (hy : 0 < y) :
   unfold pD_u P_D Vm Rm rho_of mD_of n2D_of Δ_of
   have h1 : (1 + (c - k)) = (1 + c - k) := h1c
   by_cases hle : y * u ≤ f_of c e k
-  · rw [if_pos hle, if_pos (show y * u ≤ e / (1 + c - k) from hle),
+  · rw [ite_eq_left hle, ite_eq_left (show y * u ≤ e / (1 + c - k) from hle),
         show e / (1 + c - k) = f_of c e k from rfl, hM, hI, mul_sub, mul_sub, hV]
     unfold Ntrue_of f_of
     simp only [h1c]
     by_cases hk1 : k < 1
-    · simp only [if_pos hk1]; ring
-    · simp only [if_neg hk1]; ring
-  · rw [if_neg hle, if_neg (show ¬ (y * u ≤ e / (1 + c - k)) from hle), hM, hI]
+    · simp only [ite_eq_left hk1]; ring
+    · simp only [ite_eq_right hk1]; ring
+  · rw [ite_eq_right hle, ite_eq_right (show ¬ (y * u ≤ e / (1 + c - k)) from hle), hM, hI]
     unfold Ntrue_of f_of
     simp only [h1c]
     by_cases hk1 : k < 1
-    · simp only [if_pos hk1]; ring
-    · simp only [if_neg hk1]; ring
+    · simp only [ite_eq_left hk1]; ring
+    · simp only [ite_eq_right hk1]; ring
 
 lemma pE_u_mul {a b h c e k u y : ℝ} (hk1 : k < 1) (hy : 0 < y) :
     y * pE_u a b h c e k u y = P_E a b h c e k (y * u) y := by
@@ -593,18 +593,18 @@ lemma pE_u_mul {a b h c e k u y : ℝ} (hk1 : k < 1) (hy : 0 < y) :
   have h1c : 1 + (c - k) = 1 + c - k := (add_sub_assoc 1 c k).symm
   have hM : M_of a h c k =
       (2 * k - 1) / (1 + c - k) + k * (1 - k) * (c - a - (k - h)) / ((1 + c - k) ^ 2 * (k - h)) := by
-    unfold M_of; rw [if_pos hk1]
+    unfold M_of; rw [ite_eq_left hk1]
   have hI : I_of a b h c e k =
       k * (1 - k) * Ntrue_of a b h c e k / ((1 + c - k) ^ 2 * (k - h)) := by
-    unfold I_of; rw [if_pos hk1]
+    unfold I_of; rw [ite_eq_left hk1]
   have hN : Ntrue_of a b h c e k = b + (a + (1 - h)) * (e / (1 + c - k)) := rfl
   unfold pE_u P_E Vm Rm l_of mE_of n2E_of Δ_of
   by_cases hle : y * u ≤ f_of c e k
-  · rw [if_pos hle, if_pos (show y * u ≤ e / (1 + c - k) from hle),
+  · rw [ite_eq_left hle, ite_eq_left (show y * u ≤ e / (1 + c - k) from hle),
         show e / (1 + c - k) = f_of c e k from rfl, hM, hI, mul_sub, mul_sub, mul_add, hL, hV,
         hN]
     simp only [h1c]; ring
-  · rw [if_neg hle, if_neg (show ¬ (y * u ≤ e / (1 + c - k)) from hle),
+  · rw [ite_eq_right hle, ite_eq_right (show ¬ (y * u ≤ e / (1 + c - k)) from hle),
         hM, hI, mul_sub, mul_sub, mul_add, hL, hN]
     simp only [h1c]; ring
 
@@ -613,7 +613,7 @@ lemma pD_u_neg_eq {a b h c e k u y : ℝ} (hle : y * u ≤ f_of c e k) :
       (c * rho_of a b h c e k + mD_of a h c k * f_of c e k * (c - 1) + n2D_of a h c k * I_of a b h c e k) * u +
       ((1 - k) * rho_of a b h c e k - mD_of a h c k * f_of c e k * (k - f_of c e k / y) -
         n2D_of a h c k * I_of a b h c e k) := by
-  unfold pD_u Vm; simp only [if_pos hle]; ring
+  unfold pD_u Vm; simp only [ite_eq_left hle]; ring
 
 lemma pE_u_neg_eq {a b h c e k u y : ℝ} (hle : y * u ≤ f_of c e k) :
     pE_u a b h c e k u y =
@@ -622,7 +622,7 @@ lemma pE_u_neg_eq {a b h c e k u y : ℝ} (hle : y * u ≤ f_of c e k) :
       (l_of a b h c e k * (Ntrue_of a b h c e k / y - (1 - h)) -
         mE_of a h c k * f_of c e k * (k - f_of c e k / y) -
         n2E_of a h c k * I_of a b h c e k) := by
-  unfold pE_u Vm; simp only [if_pos hle]; ring
+  unfold pE_u Vm; simp only [ite_eq_left hle]; ring
 
 lemma pD_u_pos_eq {a b h c e k u y : ℝ} (hy : 0 < y) (hge : f_of c e k ≤ y * u) :
     pD_u a b h c e k u y =
@@ -632,9 +632,9 @@ lemma pD_u_pos_eq {a b h c e k u y : ℝ} (hy : 0 < y) (hge : f_of c e k ≤ y *
   unfold pD_u Vm
   by_cases hle : y * u ≤ f_of c e k
   · have heq : y * u = f_of c e k := le_antisymm hle hge
-    simp only [if_pos hle]
+    simp only [ite_eq_left hle]
     rw [show f_of c e k / y = u by rw [← heq]; field_simp [hy.ne'], ← heq]; ring
-  · simp only [if_neg hle]; ring
+  · simp only [ite_eq_right hle]; ring
 
 lemma pE_u_pos_eq {a b h c e k u y : ℝ} (hy : 0 < y) (hge : f_of c e k ≤ y * u) :
     pE_u a b h c e k u y =
@@ -644,9 +644,9 @@ lemma pE_u_pos_eq {a b h c e k u y : ℝ} (hy : 0 < y) (hge : f_of c e k ≤ y *
   unfold pE_u Vm
   by_cases hle : y * u ≤ f_of c e k
   · have heq : y * u = f_of c e k := le_antisymm hle hge
-    simp only [if_pos hle]
+    simp only [ite_eq_left hle]
     rw [show f_of c e k / y = u by rw [← heq]; field_simp [hy.ne'], ← heq]; ring
-  · simp only [if_neg hle]; ring
+  · simp only [ite_eq_right hle]; ring
 
 /-- Helper: positive signs for all named projected coefficients. -/
 lemma coeff_signs {a b h c e k : ℝ}
@@ -667,30 +667,30 @@ lemma coeff_signs {a b h c e k : ℝ}
   · obtain ⟨-, hz, hB', hδ, -, -, -, -, -, -, hΔ_pos, hgMz_pos, hCMB_pos⟩ :=
       sign_ids_lt1 (b := b) (e := e) ha hh hk hhk h1 hk1 hr hKh hW
     have hΔ' : 0 < Δ_of a h c k := by
-      unfold Δ_of M_of; simp only [if_pos hk1, show 1 + (c - k) = 1 + c - k by ring] at hΔ_pos ⊢; exact hΔ_pos
+      unfold Δ_of M_of; simp only [ite_eq_left hk1, show 1 + (c - k) = 1 + c - k by ring] at hΔ_pos ⊢; exact hΔ_pos
     have hmD' : 0 < mD_of a h c k := by
       refine div_pos ?_ hΔ'
-      unfold M_of; simp only [if_pos hk1, show 1 + (c - k) = 1 + c - k by ring] at hgMz_pos ⊢; exact hgMz_pos
+      unfold M_of; simp only [ite_eq_left hk1, show 1 + (c - k) = 1 + c - k by ring] at hgMz_pos ⊢; exact hgMz_pos
     have hn2D' : 0 < n2D_of a h c k := div_pos hc hΔ'
     have hI' : 0 ≤ I_of a b h c e k := by
-      unfold I_of; simp only [if_pos hk1]
+      unfold I_of; simp only [ite_eq_left hk1]
       exact (div_pos (mul_pos (mul_pos hk hz) hNtrue) (mul_pos (sq_pos_of_pos hg) hδ)).le
     refine ⟨hf, hNtrue, hρ, hΔ', hmD', hn2D', hI', fun _ => ?_⟩
     have hl' : 0 < l_of a b h c e k := div_pos (mul_pos hz hNtrue) hW
     have hmE' : 0 < mE_of a h c k := by
       refine div_pos ?_ hΔ'
-      unfold M_of; simp only [if_pos hk1, show 1 + (c - k) = 1 + c - k by ring] at hCMB_pos ⊢; exact hCMB_pos
+      unfold M_of; simp only [ite_eq_left hk1, show 1 + (c - k) = 1 + c - k by ring] at hCMB_pos ⊢; exact hCMB_pos
     have hn2E' : 0 < n2E_of a h c k :=
       div_pos (add_pos (mul_pos hk (by linarith)) (mul_pos hr hB')) hΔ'
     exact ⟨hl', hmE', hn2E'⟩
   · have hΔ_eq : Δ_of a h c k = k / (1 + c - k) := by
-      unfold Δ_of M_of; simp only [if_neg hk1]; field_simp [hg.ne']; ring
+      unfold Δ_of M_of; simp only [ite_eq_right hk1]; field_simp [hg.ne']; ring
     have hΔ' : 0 < Δ_of a h c k := by rw [hΔ_eq]; exact div_pos hk hg
     have hmD_eq : mD_of a h c k = 1 / Δ_of a h c k := by
-      unfold mD_of M_of; simp only [if_neg hk1]; congr 1; field_simp [hg.ne']; ring
+      unfold mD_of M_of; simp only [ite_eq_right hk1]; congr 1; field_simp [hg.ne']; ring
     have hmD' : 0 < mD_of a h c k := by rw [hmD_eq]; exact div_pos one_pos hΔ'
     have hn2D' : 0 < n2D_of a h c k := div_pos hc hΔ'
-    have hI' : 0 ≤ I_of a b h c e k := by unfold I_of; simp only [if_neg hk1]; exact le_rfl
+    have hI' : 0 ≤ I_of a b h c e k := by unfold I_of; simp only [ite_eq_right hk1]; exact le_rfl
     exact ⟨hf, hNtrue, hρ, hΔ', hmD', hn2D', hI', fun h => absurd h hk1⟩
 
 /-! ## Lemmas 2 & 3: `moveNegative` and `movePositive` (`A188` §3) -/
@@ -881,7 +881,7 @@ theorem movePositive {a b h c e k s t x_ y_ : ℝ}
       have hM_sub : g ^ 2 * δ * (k / g - M_of a h c k) = z * (K + δ) := by
         have hM_id : k / g - M_of a h c k = z * (K + δ) / (g ^ 2 * δ) := by
           have hg1 : 1 + (c - k) = 1 + c - k := by ring
-          unfold M_of; simp only [if_pos hk1]
+          unfold M_of; simp only [ite_eq_left hk1]
           simpa only [hg1, g, r, z, δ, K] using hid1
         rw [hM_id]; exact mul_div_cancel₀ _ (mul_pos (sq_pos_of_pos hg) hδ).ne'
       have hfac : g ^ 2 * δ * Δ_of a h c k = k * g * δ + r * (g ^ 2 * δ * (k / g - M_of a h c k)) := by
@@ -895,7 +895,7 @@ theorem movePositive {a b h c e k s t x_ y_ : ℝ}
       rw [hfac, hM_sub]; dsimp only [Dstar]; ring
     have h_n2DI : n2D_of a h c k * I_of a b h c e k = c * k * z * Ntrue_of a b h c e k / Dstar := by
       unfold n2D_of I_of
-      simp only [if_pos hk1]
+      simp only [ite_eq_left hk1]
       rw [show 1 + c - k = g by dsimp only [g, r]; ring, ← hDstar_eq]
       rw [div_mul_div_comm, show Δ_of a h c k * (g ^ 2 * δ) = g ^ 2 * δ * Δ_of a h c k by ring,
           show c * (k * z * Ntrue_of a b h c e k) = c * k * z * Ntrue_of a b h c e k by ring]
@@ -1163,15 +1163,15 @@ theorem endpointConflictPos {a b h c e k s t u : ℝ}
          else 0 < quadMin (c * β) q1E q0E lo hi) → False := by
       intro lo hi hlo hhi hif
       by_cases hs0 : 0 ≤ (q1D - q1E) * ((lo + hi) / 2) + (q0D - q0E)
-      · rw [if_pos hs0] at hif; linarith [quadMin_le hA hlo hhi (D1 := q1D) (D0 := q0D)]
-      · rw [if_neg hs0] at hif; linarith [quadMin_le hA hlo hhi (D1 := q1E) (D0 := q0E)]
+      · rw [ite_eq_left hs0] at hif; linarith [quadMin_le hA hlo hhi (D1 := q1D) (D0 := q0D)]
+      · rw [ite_eq_right hs0] at hif; linarith [quadMin_le hA hlo hhi (D1 := q1E) (D0 := q0E)]
     set d1 := q1D - q1E; set d0 := q0D - q0E
     by_cases hsp : d1 ≠ 0 ∧ max (h / a) (f_of c e k / β) < -d0 / d1 ∧ -d0 / d1 < (1 - (t - (s - 1) * f_of c e k) / β) / s
-    · rw [if_pos hsp] at hmix
+    · rw [ite_eq_left hsp] at hmix
       rcases le_or_gt u (-d0 / d1) with hle | hgt
       · exact hsub_false (max (h / a) (f_of c e k / β)) (-d0 / d1) hL0 hle hmix.1
       · exact hsub_false (-d0 / d1) ((1 - (t - (s - 1) * f_of c e k) / β) / s) hgt.le hu1 hmix.2
-    · rw [if_neg hsp] at hmix
+    · rw [ite_eq_right hsp] at hmix
       exact hsub_false (max (h / a) (f_of c e k / β)) ((1 - (t - (s - 1) * f_of c e k) / β) / s) hL0 hu1 hmix
 
 /-- **`WallECN`**: the shape-only endpoint wall (`A188` §3, `HT488a`). -/

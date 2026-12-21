@@ -34,7 +34,7 @@ local macro "cls_tac" : tactic =>
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     first | (left; linarith) | (right; left; linarith) | (right; right; left; linarith) | (right; right; right; linarith)))
 
-theorem rim1_A (h23 : d 2 ≤ d 3) (h34 : d 3 < d 4) (h21 : d 2 < d 1) (h10 : d 1 < d 0) : Cls d := by cls_tac
+theorem rim1_A (h34 : d 3 < d 4) (h21 : d 2 < d 1) (h10 : d 1 < d 0) : Cls d := by cls_tac
 theorem rim1_A' (h23 : d 2 < d 3) (h34 : d 3 < d 4) (h21 : d 2 ≤ d 1) (h10 : d 1 < d 0) : Cls d := by cls_tac
 theorem rim2_B (h32 : d 3 < d 2) (h43 : d 4 < d 3) (h21 : d 2 < d 1) : Cls d := by cls_tac
 end orders
@@ -107,8 +107,7 @@ theorem exchange2 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     · have h20 : ⟪x 2, x 3 - x 4⟫ < ⟪x 0, x 3 - x 4⟫ := by
         by_contra hc
         exact hA ⟨by linarith, by linarith, by linarith [not_lt.1 hc]⟩
-      refine R1 (rim1_A _ ?_ ?_ ?_ ?_)
-      · rw [e2, e3]; linarith
+      refine R1 (rim1_A _ ?_ ?_ ?_)
       · rw [e3, e4]; linarith
       · rw [e2, e1]; linarith
       · rw [e1, e0]; linarith

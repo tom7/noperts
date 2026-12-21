@@ -183,7 +183,7 @@ theorem wallPVE_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
   have hCPe : ⟪x 5 - x 6, x 3 - x 4⟫ = (1 - N.t) * (⟪Z, Y⟫ - ⟪X, Y⟫) - N.s * (⟪X, Z⟫ - ⟪X, X⟫) := by
     rw [eC, eP]
     simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-      real_inner_comm X Y, real_inner_comm X Z, real_inner_comm Z Y]
+      real_inner_comm X Y, real_inner_comm Z Y]
     ring
   have hUYe : ⟪x 3 - x 6, Y⟫ = ⟪Z, Y⟫ - N.s * ⟪X, Y⟫ - N.t * ⟪Y, Y⟫ := by
     rw [eU]; simp only [inner_add_left, real_inner_smul_left]; ring

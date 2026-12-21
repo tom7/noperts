@@ -600,7 +600,7 @@ theorem fifthEdge_mixed_wall_depths (N : NF29 x) (ht : N.t = 1)
       (div_le_one hk).mpr (by dsimp [k]; linarith [N.hb2]), div_nonneg hk2 hk.le,
       (div_le_one hk).mpr (by linarith [N.hh2]), div_pos (div_pos he N.hs) hk, ?_⟩
     have h1 : 1 - 1/k = (k-1)/k := by field_simp
-    have h2 : 1 - (k-N.h2)/k = N.h2/k := by field_simp <;> ring
+    have h2 : 1 - (k-N.h2)/k = N.h2/k := by field_simp; ring
     rw [h1, h2]
     calc
       _ = (1/k) • (x 2 + (k - 1) • x 5) := by module

@@ -40,10 +40,10 @@ theorem tilt_obl {x : Fin 7 → ℝ³} (ε : ℝ) {p : Fin 7} (hp : p ≠ 2) :
   have hD' := det24_xs x ε
   have e : ∀ q : Fin 7, q ≠ 2 → xs x (dd x) ε q = x q := fun q hq => xs_ne _ _ _ hq
   refine ⟨?_, ?_, ?_⟩ <;>
-  · simp only [oblX0, oblX2, oblX6]
-    simp only [hD', e p hp, e 0 (by decide), e 1 (by decide), e 6 (by decide), xs_two]
-    try simp only [dd, vol3, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, PiLp.neg_apply, smul_eq_mul]
-    try ring
+    simp only [oblX0, oblX2, oblX6] <;>
+    simp only [hD', e p hp, e 0 (by decide), e 1 (by decide), e 6 (by decide), xs_two] <;>
+    simp only [dd, vol3, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply,
+      PiLp.neg_apply, smul_eq_mul] <;> ring
 
 theorem tiltFac_f_unmoved {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d : ℝ³) (ε : ℝ) {hden hneg} {t : Fin 9}
     (ht : (2 : Fin 7) ∉ s0x_S24 t) (y : ℝ³) : (tiltFac F d ε hden hneg).f t y = F.f t y := by

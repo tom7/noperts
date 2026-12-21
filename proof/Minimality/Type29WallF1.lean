@@ -190,7 +190,7 @@ theorem wallF1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
         s ^ 2 * i + s * (2 * t - 1) * nu - s * j0 + (1 - t) * v - t * (1 - t) * YY := by
       rw [eU, eC]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-        hZX, hYX, hYZ]; ring
+        hZX, hYX]; ring
     linarith only [hUC_raw, hev]
   have hy1 : s * i - (1 - t) * nu - s * j0 + (1 - t) * v ≤ 0 := by
     have hev : ⟪x 5 - x 6, x 3 - x 4⟫ = s * i - (1 - t) * nu - s * j0 + (1 - t) * v := by
@@ -347,7 +347,7 @@ theorem wallF1_noBT_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.i
         s ^ 2 * i + s * (2 * t - 1) * nu - s * j0 + (1 - t) * v - t * (1 - t) * YY := by
       rw [eU, eC]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-        hZX, hYX, hYZ]; ring
+        hZX, hYX]; ring
     linarith only [hUC_raw, hev]
   have hy1 : s * i - (1 - t) * nu - s * j0 + (1 - t) * v ≤ 0 := by
     have hev : ⟪x 5 - x 6, x 3 - x 4⟫ = s * i - (1 - t) * nu - s * j0 + (1 - t) * v := by

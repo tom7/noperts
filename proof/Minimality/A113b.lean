@@ -277,7 +277,7 @@ theorem d4_113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x).R
       ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ * ((sdOf x).p * ((sdOf x).R - (sdOf x).lam) -
         (sdOf x).D4 * ((sdOf x).h + (sdOf x).lam)) := by
     obtain ⟨-, hw, hEq⟩ := hd3
-    have hlt := hlt_g c h1t hQ hDb
+    have hlt := hlt_g c hQ hDb
     have hw' := hw hlt
     have hl := l96_posJ c hQ
     have hpl : (sdOf x).p * l96J x = (sdOf x).lam - (sdOf x).m := by

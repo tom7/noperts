@@ -122,10 +122,7 @@ theorem rim14235 (N : NF29 x) {q q2 q3 : ℝ³}
       simp at b1 b2 b3 b4 m1 m2 m3 m4
       first
       | linarith
-      | exact key_not_rev z51 z51' m1
       | exact key_not_rev z51 z51' m2
-      | exact key_not_rev z51 z51' m3
-      | exact key_not_rev z51 z51' m4
 
 /-- **Rim `1235`** (4-cycle): `U = {4, 5, 6, 7, 8}`, `Dn = {0, 1, 2, 3}`,
     depths `z2 < z1 = z5`, `z3 < z1`, and `z5 < z1` at `q2`. -/
@@ -184,7 +181,6 @@ theorem rim1235 (N : NF29 x) {q q2 q3 : ℝ³}
     simp at b1 b2 b3 b4 m1 m2 m3 m4
     first
     | linarith
-    | exact key_not_rev z51 z51' m4
 
 /-- **`rimM0143`** (4-cycle): `U = {0, 2, 4, 6}`, `Dn = {1, 3, 5, 7, 8}`. -/
 private theorem rimM0143_local (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}

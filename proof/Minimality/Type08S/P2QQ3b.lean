@@ -112,13 +112,11 @@ theorem crimA2 (θ : Fin 6 → ℝ) (hθ : Ineq08w θ) (h6 : 1 < θ 5) :
     rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
       try (first | exact absurd rfl hi | exact absurd (by decide) hj)
     all_goals
-      norm_num [fc08, cdet, cp08]
-      try linarith
+      norm_num [fc08, cdet, cp08] <;> linarith
   · intro m i
     fin_cases m <;> rcases zmod4_cases i with rfl | rfl | rfl | rfl
     all_goals
-      norm_num [fc08, cdet, cp08]
-      try linarith
+      norm_num [fc08, cdet, cp08] <;> linarith
 
 theorem impQ_N2 {o E₁ E₂ E₃ : ℝ³} (hE : det3 E₁ E₂ E₃ ≠ 0) {θ : Fin 6 → ℝ}
     (hθ : Ineq08w θ) (h6 : 1 < θ 5) (s j : Bool) {k' : ℕ} [NeZero k']

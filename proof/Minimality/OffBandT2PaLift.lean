@@ -98,15 +98,15 @@ theorem lift_core (x : Sh) (hpa : x.p = x.a) (hqb : 0 ≤ x.q - x.b) (hrc : 0 �
       have := mul_nonneg hΓ0 (h0 7)
       linarith
     · by_cases hi : i = lab
-      · subst hi; simp only [h7, if_false, if_true]; linarith
-      · simp only [h7, hi, if_false, add_zero]; exact mul_nonneg hΓ0 (h0 i)
-  · intro i h7 hi; simp only [hlam, h7, hi, if_false, add_zero]
+      · subst hi; simp only [h7, ite_false, ite_true]; linarith
+      · simp only [h7, hi, ite_false, add_zero]; exact mul_nonneg hΓ0 (h0 i)
+  · intro i h7 hi; simp only [hlam, h7, hi, ite_false, add_zero]
   · have hlin : ∀ k, mOf (t2S9 x) (t2R9 x) lam k =
         Γ * mOf (t2S9 x) (t2R9 x) lam0 k + Z2 * rho1 * cfG (t2S9 x 7) (t2R9 x 7) k +
           β * cfG (t2S9 x lab) (t2R9 x lab) k := by
       intro k
       simp only [mOf, hlam, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul,
-        Finset.sum_ite_eq', Finset.mem_univ, if_true, mul_assoc, ← Finset.mul_sum]
+        Finset.sum_ite_eq', Finset.mem_univ, ite_true, mul_assoc, ← Finset.mul_sum]
     have hS7 : t2S9 x 7 = ![-x.d, 1 - x.e, -x.f] := by simp [t2S9]
     have hR7 : t2R9 x 7 = ![0, Z1, Z2] := by
       simp only [t2R9, hZ1, hZ2]; simp [hz0]
@@ -146,7 +146,7 @@ theorem certOK9_pa_lift (x : Sh) (hpa : x.p = x.a) (hqb : 0 ≤ x.q - x.b) (hrc 
   by_cases hg : gam x ≤ 0
   · have hS : t2S9 x 5 = ![x.p - x.a, x.q - x.b, x.r - x.c] := by simp [t2S9]
     have hR : t2R9 x 5 = ![x.d * x.r - x.f * x.p, bepG x, 0] := by
-      funext k; fin_cases k <;> simp [t2R9, bepG] <;> ring
+      funext k; fin_cases k <;> simp [t2R9, bepG]; ring
     obtain ⟨Γ, lam, -, hl, hrest, hob⟩ := lift_core x hpa hqb hrc hZ hf 5 _ _ (by decide) hS hR
       (hbep hg) lam0 h0 κ hκ (hLab.1 hg) hm
     refine ⟨lam, hl, fun _ => ?_, fun h => absurd hg (not_le.2 h), hob⟩

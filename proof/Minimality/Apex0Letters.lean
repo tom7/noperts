@@ -201,15 +201,15 @@ theorem case460 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {N : ℕ} [NeZero
     have := hW ht
     simp only [Finset.mem_insert, Finset.mem_singleton] at this
     rcases this with rfl | rfl | rfl
-    · rcases h5 with h | h; exact h.2; exact absurd ht h.1
-    · rcases h6 with h | h; exact h.2; exact absurd ht h.1
-    · rcases h7 with h | h; exact h.2; exact absurd ht h.1
+    · exact h5.elim And.right (fun h => absurd ht h.1)
+    · exact h6.elim And.right (fun h => absurd ht h.1)
+    · exact h7.elim And.right (fun h => absurd ht h.1)
   · intro t ht hnot
     simp only [Finset.mem_insert, Finset.mem_singleton] at ht
     rcases ht with rfl | rfl | rfl
-    · rcases h5 with h | h; exact absurd h.1 hnot; exact h.2
-    · rcases h6 with h | h; exact absurd h.1 hnot; exact h.2
-    · rcases h7 with h | h; exact absurd h.1 hnot; exact h.2
+    · exact h5.elim (fun h => absurd h.1 hnot) And.right
+    · exact h6.elim (fun h => absurd h.1 hnot) And.right
+    · exact h7.elim (fun h => absurd h.1 hnot) And.right
 
 /-- Letter 460 residue in file sign, free facets `N5, N6` (`N7` is derived from `¬FacetCellF`).
 (N5<0, N6<0) = Carbon (+,+): the 4-rim 4-6-2-3 needs only distinct heights of 6, 2, 3 (no order).
@@ -380,15 +380,15 @@ theorem case250 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {N : ℕ} [NeZero
     have := hW ht
     simp only [Finset.mem_insert, Finset.mem_singleton] at this
     rcases this with rfl | rfl | rfl
-    · rcases h5 with h | h; exact h.2; exact absurd ht h.1
-    · rcases h7 with h | h; exact h.2; exact absurd ht h.1
-    · rcases h8 with h | h; exact h.2; exact absurd ht h.1
+    · exact h5.elim And.right (fun h => absurd ht h.1)
+    · exact h7.elim And.right (fun h => absurd ht h.1)
+    · exact h8.elim And.right (fun h => absurd ht h.1)
   · intro t ht hnot
     simp only [Finset.mem_insert, Finset.mem_singleton] at ht
     rcases ht with rfl | rfl | rfl
-    · rcases h5 with h | h; exact absurd h.1 hnot; exact h.2
-    · rcases h7 with h | h; exact absurd h.1 hnot; exact h.2
-    · rcases h8 with h | h; exact absurd h.1 hnot; exact h.2
+    · exact h5.elim (fun h => absurd h.1 hnot) And.right
+    · exact h7.elim (fun h => absurd h.1 hnot) And.right
+    · exact h8.elim (fun h => absurd h.1 hnot) And.right
 
 /-- Letter 250 residue (file sign), free facets `N5, N8`.  (N5<0, N8<0): 4-rim 2-5-3-6, distinct heights of
 5, 3, 6 only.  (N5<0, N8>0): 5-rim 2-5-3-4-6.  (N5>0, N8<0): 5-rim 2-5-3-6-1.  (N5>0, N8>0): 6-rim 2-5-3-4-6-1. -/

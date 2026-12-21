@@ -148,7 +148,7 @@ theorem j0asm_I (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
         (a131nC2 x s < 0 → -a131nC2 x s * vmA x < vmGa x * vmC x) ∧
         vmAl x * vmA x < vmC x * (vmBe x + vmGa x - 1)
     · obtain ⟨g1, g2, g3, g4, g5⟩ := hH
-      exact Or.inl (a132_W_t1 F hRA hd hs ht0 hst h4 h5 hslt g1 g2 g3 g4 g5
+      exact Or.inl (a132_W_t1 F hRA hd ht0 hst h4 hslt g1 g3 g4 g5
         (Or.inr (by
           have h6 := pa g1.le
           rw [g1, mul_one] at h6

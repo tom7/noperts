@@ -979,7 +979,7 @@ theorem boxApplies_of_needle_gram {x : Fin 7 → ℝ³} (N : NF29 x)
         ⟨hQ_nn, le_trans (by have := le_max_left (1 : ℝ) k; nlinarith only [this, hQ_nn]) hW_max⟩
     · exact hbox_rel 4 0
         (by change ⟪B, X⟫ / (Nn * YY) + lam * (⟪Y, X⟫ / YY) = _
-            rw [hX_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBH_eq, hBY, hYB, hYH, show ⟪Y, Y⟫ = YY from rfl]
+            rw [hX_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBY, hYB, show ⟪Y, Y⟫ = YY from rfl]
             dsimp only [I_fn, Ival, f, f_of, g, g_of, x_, nu]; field_simp [hNn_pos.ne', hYY_ne, hg_pos.ne']; ring)
         (by change ⟪j_vec, X⟫ = 0; rw [hX_BH]; simp only [inner_add_right, real_inner_smul_right, hjB, hjY]; ring)
         ⟨le_rfl, by positivity⟩
@@ -989,7 +989,7 @@ theorem boxApplies_of_needle_gram {x : Fin 7 → ℝ³} (N : NF29 x)
         (by change ⟪j_vec, Y⟫ = 0; exact hjY)
         ⟨le_rfl, by positivity⟩
     · exact hbox_rel 6 0
-        (by rw [hR_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBH_eq, hBY, hYB, hYH, show ⟪Y, Y⟫ = YY from rfl]
+        (by rw [hR_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBY, hYB, show ⟪Y, Y⟫ = YY from rfl]
             dsimp only [I_fn, Ival, S, S_of, g, g_of, RY]; field_simp [hNn_pos.ne', hYY_ne]; ring)
         (by rw [hR_BH]; simp only [inner_add_right, real_inner_smul_right, hjB, hjY]; ring)
         ⟨le_rfl, by positivity⟩
@@ -1316,7 +1316,7 @@ private theorem needle_core_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert
       have hsub : x 0 - x 5 = (x 0 - x 1) - Y := by dsimp only [Y]; module
       rw [hsub, inner_sub_left, eO, hH_eq]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-          hHH_eq, hHB_eq, hBH_eq, hHY, hBY, hYH, hYB, show ⟪Y, Y⟫ = YY from rfl]
+          hHH_eq, hBH_eq, hHY, hBY, hYH, show ⟪Y, Y⟫ = YY from rfl]
       rw [hp_def, hd_def]; ring
     rw [heval] at hEP_raw
     have hnn : 0 ≤ h * pn - m * dn - δ * w := by
@@ -1381,7 +1381,7 @@ private theorem needle_core_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert
         (Ln - (M - f) * Dn - M * f * Nn) * YY := by
       rw [eV, hZ_BH]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-        hHH_eq, hHB_eq, hBH_eq, hBB_eq, hHY, hBY, hYH, hYB]; ring
+        hHH_eq, hHB_eq, hBH_eq, hBB_eq, hYH, hYB]; ring
     rw [heval] at hZV_raw
     have : Ln - (M - f) * Dn - M * f * Nn ≤ 0 := by
       by_contra hc; push Not at hc; linarith [mul_pos hc hYY_pos]
@@ -1404,7 +1404,7 @@ private theorem needle_core_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert
         (k * Dn - l * Nn + (x_ - e) * (k * w - l * x_ - e * f)) * (YY / g) := by
       rw [hA_BH, hX_BH]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-        hHB_eq, hBB_eq, hHY, hBY, hYH, hYB, show ⟪Y, Y⟫ = YY from rfl]
+        hHB_eq, hBB_eq, hHY, hBY, hYB, show ⟪Y, Y⟫ = YY from rfl]
       dsimp only [f, f_of, x_, g]; field_simp [hg_ne]; ring
     rw [heval] at hraw
     by_contra hc; push Not at hc; linarith [mul_pos hc (div_pos hYY_pos hg_pos)]
@@ -1446,7 +1446,7 @@ private theorem needle_core_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert
     have heval : ⟪x 3 - x 6, x 4 - x 6⟫ = (σ ^ 2 * Nn - σ * Dn - (J + σ * x_) * (w - (J + σ * x_))) * YY := by
       rw [eZR, eXR]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-        hHB_eq, hBB_eq, hHY, hBY, hYH, hYB, show ⟪Y, Y⟫ = YY from rfl]; ring
+        hHB_eq, hBB_eq, hHY, hBY, hYB, show ⟪Y, Y⟫ = YY from rfl]; ring
     rw [heval] at hZR_raw
     by_contra hc; push Not at hc
     have hnn : 0 ≤ (σ ^ 2 * Nn - σ * Dn - (J + σ * x_) * (w - (J + σ * x_))) * YY :=

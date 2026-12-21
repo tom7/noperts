@@ -752,7 +752,7 @@ theorem crs_par (K N u : ℝ³) (h : crs K N = 0) : ⟪N, N⟫ * ⟪K, u⟫ = �
   linear_combination (u 0 * N 1 - u 1 * N 0) * h2 + (-(u 0) * N 2 + u 2 * N 0) * h1 +
     (u 1 * N 2 - u 2 * N 1) * h0
 
-theorem inner_crs_cap (F : S0xFac 9 s0x_S24 x) (a1 b1 c1 a2 b2 c2 a3 b3 c3 : ℝ) :
+theorem inner_crs_cap (a1 b1 c1 a2 b2 c2 a3 b3 c3 : ℝ) :
     ⟪crs (capView x a1 b1 c1) (capView x a2 b2 c2), capView x a3 b3 c3⟫ =
       det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) *
         (a1 * (b2 * c3 - b3 * c2) - b1 * (a2 * c3 - a3 * c2) + c1 * (a2 * b3 - a3 * b2)) := by

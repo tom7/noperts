@@ -227,7 +227,7 @@ noncomputable def idx (y : Fin 3 → ℝ) : Fin 7 :=
 
 theorem idx_pt (j : Fin 7) : idx (pt j) = j := by
   have h : ∃ i, pt i = pt j := ⟨j, rfl⟩
-  rw [idx, dite_cond_eq_true (eq_true h)]
+  rw [idx, dite_eq_left_of_eq_true (eq_true h)]
   exact pt_inj h.choose_spec
 
 noncomputable def y0R (_ : Fin 1) (y : Fin 3 → ℝ) : Fin 3 → ℝ := pt (f0 (idx y))
@@ -306,7 +306,7 @@ theorem spinS_cast (α : Fin 23 → ℚ) (ρ σ : Fin 23 → Fin 3 → ℚ) (μ 
       ((spinSQ α ρ σ μ (spinMQ sg A v p y) a b : ℚ) : ℝ) := by
   simp only [spinS, pivM, spinSQ, spinM, spinMQ, cross_cst, Fin.sum_univ_one]
   fin_cases a <;> fin_cases b <;>
-    simp [cst, crossQ, Fin.sum_univ_three] <;> push_cast <;> ring
+    simp [cst, crossQ, Fin.sum_univ_three] <;> push_cast
 
 theorem rowP_cst (y0 y1 y : Fin 3 → ℚ) (b : Bool) :
     rowP (cst y0) (cst y1) (cst y) b = cst (rowPQ y0 y1 y b) := by

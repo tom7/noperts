@@ -322,7 +322,7 @@ theorem gramColumns_cramer_complete {ι : Type*} [Fintype ι] (row : ι → Fin 
   have hcard : Fintype.card T = 6 := by
     have hh := finrank_span_eq_card hT'
     change Module.finrank ℝ (span ℝ (Set.range (T.domRestrict row))) = _ at hh
-    rw [Set.range_restrict, hspanT, finrank_top, Module.finrank_pi] at hh
+    rw [Set.range_domRestrict, hspanT, finrank_top, Module.finrank_pi] at hh
     simpa using hh.symm
   let e := (Fintype.equivFinOfCardEq hcard).symm
   let A : Matrix (Fin 6) (Fin 6) ℝ := fun k i => row (e i : ι) k

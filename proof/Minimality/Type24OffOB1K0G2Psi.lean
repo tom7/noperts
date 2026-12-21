@@ -332,7 +332,7 @@ theorem k0g2d_lin2 (F : S0xFac 9 s0x_S24 x)
       0 < vmGa x * p - (s + t - 1) * vmBe x * r ∧
       (t - 1) * p + (s + t - 1) * q + (s + t - 1) * r - (s + t - 1) < 0 := by
   have hm : 0 < s + t - 1 := by linarith
-  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hst hDK h4 hs1
+  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hDK h4 hs1
   have hg := vm_gamma_pos F hc hRA hdec
   obtain ⟨p, q, r, hdefs, hspan, hf⟩ := k0g2_pqr F hc hRA hdec
   have hx2 : x 2 - x 4 = vmAl x • (x 0 - x 4) + vmBe x • (x 3 - x 4) + vmGa x • (x 6 - x 4) :=
@@ -397,7 +397,7 @@ theorem k0g2d_lin2 (F : S0xFac 9 s0x_S24 x)
     · exact h1
     · linarith
   have hmb : 1 ≤ (s + t - 1) * b := by rw [hal] at hal1; exact hal1
-  obtain ⟨hr1, Y, Z, hrg, hpm, hqb⟩ := Minimality.T24.K0G2R.k0g2r_lin p q r b g s t hbe hg hs1 ht1 hp hq hr htb hmb E1 c2 P3 L
+  obtain ⟨hr1, Y, Z, hrg, hpm, hqb⟩ := Minimality.T24.K0G2R.k0g2r_lin p q r b g s t hbe hg hs1 ht1 hp hq htb hmb E1 c2 P3 L
   -- the three facet comparisons
   have f3 : F.f 3 (x 6) < F.f 3 (x 1) := by
     have e := hf 3; have z0 := F.zero 3 0 (by decide); have z3 := F.zero 3 3 (by decide)
@@ -486,7 +486,7 @@ theorem k0g2d_psi (F : S0xFac 9 s0x_S24 x)
     k0g2d_lin2 F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1
   rw [← hpd] at hp0; rw [← hrd] at hr0
   rw [hp0, hr0]
-  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hst hDK h4 hs1
+  obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hDK h4 hs1
   have hg := vm_gamma_pos F hc hRA hdec
   have hx2 : x 2 - x 4 = vmAl x • (x 0 - x 4) + vmBe x • (x 3 - x 4) + vmGa x • (x 6 - x 4) :=
     vm_span F hc hRA hdec (x 2 - x 4)

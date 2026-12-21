@@ -70,7 +70,7 @@ theorem extra_N2 {a a' b b' c c' d : ℝ³} (N : Norm08w a a' b b' c c' d) (hreg
   have hs : 0 < θ 4 + θ 5 - 1 := e3'
   -- Y_g > 0
   have T1 := tgt_nf d E₁ E₂ E₃ θ hF hκ hkD hu ((nfShape08 d E₁ E₂ E₃ θ 1)) 1 2 1 3 (θ 2 * (θ 4 + θ 5 - 1))
-    (by simp [ddet, cp08]; try ring) (mul_pos p2 hs)
+    (by simp [ddet, cp08]; ring) (mul_pos p2 hs)
   simp only [sub_self, inner_zero_left, sub_zero, hb2, zero_mul, mul_zero] at T1
   have hYg : 0 < ⟪(nfShape08 d E₁ E₂ E₃ θ 3) - (nfShape08 d E₁ E₂ E₃ θ 1), e2⟫ := pos_of_mul_pos_right (by linarith) hL.le
   -- Y_d = 0

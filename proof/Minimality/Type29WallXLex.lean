@@ -94,10 +94,7 @@ theorem rim0512 (N : NF29 x) {q q2 q3 : ℝ³}
     have b1 := key_base m1; have b2 := key_base m2; have b3 := key_base m3; have b4 := key_base m4
     simp at b1 b2 b3 b4 m1 m2 m3 m4
     first
-    | exact absurd z51 (not_lt.2 m1)
-    | exact absurd z51 (not_lt.2 m2)
     | exact absurd z51 (not_lt.2 m3)
-    | exact absurd z51 (not_lt.2 m4)
     | linarith
 
 /-- Scalar part: `w = Z.Y - X.Y > 0` from `Y.T ≤ 0`, `U.Y ≥ 0` and the letters. -/

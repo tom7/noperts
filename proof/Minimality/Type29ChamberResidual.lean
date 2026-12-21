@@ -4466,13 +4466,13 @@ def Saturation0123Witness (N : NF29 x) : Prop :=
 private def saturation01463Cycle : ZMod 5 → Fin 7 := ![0,1,4,6,3]
 
 private theorem saturation01463_robUni (z : Fin 7 → ℝ)
-    (h01 : z 0 < z 1) (h14 : z 1 < z 4) (h46 : z 4 < z 6) (h34 : z 3 < z 4) :
+    (h01 : z 0 < z 1) (h14 : z 1 < z 4) (h46 : z 4 < z 6) :
     RobUni (fun i => z (saturation01463Cycle i)) := by
   apply robUni_of_no_fifthAlternates
   intro i flip hi
   fin_cases i <;> cases flip <;>
     simp [FifthAlternates,fifthPentagonQuartet,saturation01463Cycle,Matrix.cons_val] at hi <;>
-    obtain ⟨ha,hb,hc,hd⟩ := hi <;> linarith only [h01,h14,h46,h34,ha,hb,hc,hd]
+    obtain ⟨ha,hb,hc,hd⟩ := hi <;> linarith only [h01,h14,h46,ha,hb,hc,hd]
 
 /-- Move off the upper axial ray with the specified third- and
 fourth-edge tilt and unit fifth-edge component. -/
@@ -4523,7 +4523,7 @@ private theorem saturation01463Score_affine (N : NF29 x) (a b e : ℝ)
       e*(saturation01463Score N a b 1 i-saturation01463Score N a b 0 i) := by
   rcases i with i | ⟨i,j⟩
   · by_cases hi : i ∈ ({1,3,5,8} : Finset (Fin 9)) <;>
-      simp only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,hi,if_true,if_false,
+      simp only [saturation01463Score,saturation01463RayScore,Sum.elim_inl,hi,ite_true,ite_false,
         saturation01463Ray,chamberCornerVector,Matrix.cons_val,
         inner_add_right,real_inner_smul_right] <;> ring
   · fin_cases j <;>
@@ -4629,7 +4629,6 @@ theorem Chamber29Remaining.rupert_of_chamber01463SaturationCover (N : NF29 x)
     (sub_pos.mp (by rw [← inner_sub_left]; exact hd 1 0 (hzero _ h01)))
     (sub_pos.mp (by rw [← inner_sub_left]; exact hd 4 1 (hzero _ h14)))
     (sub_pos.mp (by rw [← inner_sub_left]; exact hd 6 4 (hzero _ h46)))
-    (sub_pos.mp (by rw [← inner_sub_left]; exact hd 4 3 (hzero _ h34)))
   exact isRupert_of_closedCell (by decide) (s0x_fac29 N.facets) N.inj
     (c := saturation01463Cycle) (by decide) (by decide) hface hface.cellLe hr
 
@@ -4643,7 +4642,7 @@ private theorem saturation01463RayScore_smul (N : NF29 x) (q : Fin 3 → ℝ) (c
     saturation01463RayScore N (c • q) none i = c*saturation01463RayScore N q none i := by
   rcases i with i | ⟨i,j⟩
   · by_cases hi : i ∈ ({1,3,5,8} : Finset (Fin 9)) <;>
-      simp only [saturation01463RayScore,Sum.elim_inl,hi,if_true,if_false,
+      simp only [saturation01463RayScore,Sum.elim_inl,hi,ite_true,ite_false,
         chamberCornerVector,Pi.smul_apply,smul_eq_mul,inner_add_right,real_inner_smul_right] <;> ring
   · fin_cases j <;>
       simp [saturation01463RayScore,chamberGramRow,Matrix.cons_val] <;> ring
@@ -4655,7 +4654,7 @@ private theorem saturation01463RayScore_plane (N : NF29 x) (a b : ℝ) (shift : 
   cases shift <;> rcases i with i | ⟨i,j⟩
   all_goals first
   | by_cases hi : i ∈ ({1,3,5,8} : Finset (Fin 9)) <;>
-      simp only [saturation01463RayScore,Sum.elim_inl,hi,if_true,if_false,
+      simp only [saturation01463RayScore,Sum.elim_inl,hi,ite_true,ite_false,
         chamberCornerVector,Matrix.cons_val,inner_add_right,real_inner_smul_right] <;> ring
   | fin_cases j <;> simp [saturation01463RayScore,chamberGramRow,Matrix.cons_val] <;> ring
 
@@ -4684,7 +4683,7 @@ theorem chamber01463SaturationTiltCover_iff_plane (N : NF29 x) :
     refine ⟨a+fourth0143UpperSlope N,b+1,1,zero_lt_one,fun i => ?_⟩
     have heq : saturation01463Ray N (a+fourth0143UpperSlope N) (b+1) 1 = ![a,b,1] := by
       funext j
-      fin_cases j <;> simp [saturation01463Ray] <;> ring
+      fin_cases j <;> simp [saturation01463Ray]
     simpa only [saturation01463Score,heq] using h i
 
 theorem Chamber29Remaining.rupert_of_chamber01463SaturationTiltCover (N : NF29 x)
@@ -4751,7 +4750,6 @@ theorem Chamber29Remaining.rupert_of_chamber01463TrimmedPlane (N : NF29 x)
     (sub_pos.mp (by rw [← inner_sub_left]; exact hdepth 0))
     (sub_pos.mp (by rw [← inner_sub_left]; exact hdepth 1))
     (sub_pos.mp (by rw [← inner_sub_left]; exact hdepth 2))
-    (sub_pos.mp (by rw [← inner_sub_left]; exact hdepth 3))
   exact isRupert_of_closedCell (by decide) (s0x_fac29 N.facets) N.inj
     (c := saturation01463Cycle) (by decide) (by decide) hface hface.cellLe hrob
 
@@ -5082,14 +5080,14 @@ def saturationCovector01465Cycle : ZMod 5 → Fin 7 := ![0,1,4,6,5]
 def saturationCovector02465Cycle : ZMod 5 → Fin 7 := ![0,2,4,6,5]
 
 /-- The coupling strip between two quadratic length boundaries. -/
-def SaturationCovectorMetricBand (N : NF29 x) (eLo eHi : ℝ) (a b : Fin 3 → ℝ) : Prop :=
+def SaturationCovectorMetricBand (x : Fin 7 → ℝ³) (eLo eHi : ℝ) (a b : Fin 3 → ℝ) : Prop :=
   let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
   e ∈ Set.Icc eLo eHi ∧
     ⟪x 5-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫ ∈
       Set.Ioc (saturationLengthCurve a e) (saturationLengthCurve b e)
 
 def ChamberSaturationCovectorCover (N : NF29 x) : Prop :=
-  ∃ (eLo eHi : ℝ) (a b : Fin 3 → ℝ), SaturationCovectorMetricBand N eLo eHi a b ∧
+  ∃ (eLo eHi : ℝ) (a b : Fin 3 → ℝ), SaturationCovectorMetricBand x eLo eHi a b ∧
     (ChamberSaturationCovector N saturationCovector01465Cycle {0,2,3,4,6,7,8} {1,5} eLo eHi a b ∨
       ChamberSaturationCovector N saturationCovector02465Cycle {2,3,6,7,8} {0,1,4,5} eLo eHi a b)
 
@@ -5606,7 +5604,7 @@ private theorem Chamber29Remaining.rupert_of_saturationCovector (N : NF29 x)
     (hp : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t < N.t) (hf : Fourth0143LowerFacings N)
     (he : (N.t*(N.h0-1)+NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t)*
       (fourth0143UpperSlope N-fourth0143LowerSlope N) = fourth0143LowerSlope N*N.b0)
-    (eLo eHi : ℝ) (a b : Fin 3 → ℝ) (hm : SaturationCovectorMetricBand N eLo eHi a b)
+    (eLo eHi : ℝ) (a b : Fin 3 → ℝ) (hm : SaturationCovectorMetricBand x eLo eHi a b)
     (cycle : ZMod 5 → Fin 7) (up down : Finset (Fin 9))
     (hinj : Function.Injective cycle) (hcycle : S0xCycUD s0x_S29 cycle up down)
     (hcover : ChamberSaturationCovector N cycle up down eLo eHi a b) :
@@ -7930,7 +7928,7 @@ theorem Chamber29Remaining.rupert_of_saturationPlaneCover (N : NF29 x)
 open Chamber234Cert in
 private theorem saturationCovectorBand_to_rayPoint (N : NF29 x)
     (hl : 0 < fourth0143LowerSlope N) (hm : SaturationCovectorMetricDomain N)
-    (eLo eHi : ℝ) (a b : Fin 3 → ℝ) (hb : SaturationCovectorMetricBand N eLo eHi a b)
+    (eLo eHi : ℝ) (a b : Fin 3 → ℝ) (hb : SaturationCovectorMetricBand x eLo eHi a b)
     (cycle : ZMod 5 → Fin 7) (up down : Finset (Fin 9))
     (hv : ChamberSaturationCovector N cycle up down eLo eHi a b) :
     let e := -⟪x 3-x 6,x 5-x 6⟫/⟪x 4-x 6,x 4-x 6⟫
@@ -8682,7 +8680,7 @@ theorem Chamber29Remaining.saturationRayPoint_of_edgePairShape (N : NF29 x)
     nlinarith only [hcap]
   have h14 : N.t*(e+L e) = -(1-N.t)*W e := by
     dsimp only [L]
-    field_simp [N.ht.ne'] <;> ring
+    field_simp [N.ht.ne']; ring
   by_cases hCL : C < L e
   · exact h.saturationRayPoint_of_edge35 N hc hs hp hf he
       (Or.inl (by nlinarith only [h14,mul_lt_mul_of_pos_left hCL N.ht]))
@@ -9090,7 +9088,7 @@ theorem Chamber29Remaining.saturationRayPoint_of_closedPairShape (N : NF29 x)
     nlinarith only [hcap]
   have h14 : N.t*(e+L e) = -(1-N.t)*W e := by
     dsimp only [L]
-    field_simp [N.ht.ne'] <;> ring
+    field_simp [N.ht.ne']; ring
   by_cases hCL : C < L e
   · exact h.saturationRayPoint_of_edge35 N hc hs hp hf he
       (Or.inl (by nlinarith only [h14,mul_lt_mul_of_pos_left hCL N.ht]))
@@ -9819,12 +9817,12 @@ theorem saturationEdge01_tie05 (N : NF29 x) (e C : ℝ)
     dsimp only [K,X,D,S,v,NF29.D035_sp]
     rw [htie,ha]
     dsimp only [S,v]
-    field_simp [N.ht.ne'] <;> ring
+    field_simp [N.ht.ne']; ring
   have htilt : N.s*K-N.t*X = S*(K+N.b0) := by
     dsimp only [K,X,S]
     rw [htie,ha]
     dsimp only [S,v]
-    field_simp [N.ht.ne'] <;> ring
+    field_simp [N.ht.ne']; ring
   have hb' : S*N.h0*(S*N.h0/l)+D*(D-N.s+d*v)=0 := by
     let U := S*N.h0/l
     have herr : K*(r-l) = l*N.b0 := he
@@ -10459,12 +10457,12 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieDepth (N : NF29 x
     nlinarith only [hdv,mul_nonneg (mul_nonneg hr.le
       (h.saturationCovector_metric_domain N hc hs hp hf he).1) hv]
   have h46v : z 6-z 4 = S*(W*v+1) := by
-    norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp,S] <;> ring
+    norm_num [z,saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,NF29.S_sp,S]; ring
   have h05v : z 5-z 0 = NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t*(1-d*v) := by
     have heq := saturationRayDepth_05_on_tie N e C ![0,-1,-v] h035 htie
     change z 5-z 0 = _ at heq
     rw [heq]
-    norm_num [Matrix.cons_val] <;> ring
+    norm_num [Matrix.cons_val]; ring
   have h05 : z 0 < z 5 := sub_pos.mp (h05v.symm ▸ mul_pos N.d035 (sub_pos.mpr hdv))
   have h46 : z 4 < z 6 := sub_pos.mp (h46v.symm ▸ mul_pos hS ha)
   have horders : SaturationLower46Orders (fun i j => z i < z j) := by
@@ -10604,7 +10602,7 @@ theorem Chamber29Remaining.saturationRayPoint_of_lowerLimit_tieMixed (N : NF29 x
       (saturationRayDepth N e W C₁ ![0,-1,-v] 4-saturationRayDepth N e W C₁ ![0,-1,-v] 2) -
       (saturationRayDepth N e W C₂ ![0,-1,-v] 4-saturationRayDepth N e W C₂ ![0,-1,-v] 2) =
       (C₁-C₂)*v*N.D234 := by
-    norm_num [saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val] <;> ring
+    norm_num [saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val]; ring
   have hdelta' : z 4-z 2-saturationLimit24On03 N v e = (C-lo)*v*N.D234 := hdelta C lo
   let Q := r^2+fourth0143LowerSlope N
   let tangent := d^2-Q*u^2+(2*Q*u-2*d*r)*e
@@ -11404,7 +11402,7 @@ noncomputable def saturationLimit20On01 (N : NF29 x) (v e : ℝ) : ℝ :=
 /-- The coincident facings eliminate the mixed shape coefficients
 from both affine length bounds on the double tie. -/
 theorem saturation_double_tie_length_lines (N : NF29 x) (e : ℝ)
-    (hs : N.s < 1)
+
     (h035 : fourth0143UpperSlope N*NF29.D035_sp N.a0 N.b0 N.h0 N.s N.t =
       (1-N.s)*(1-N.b0-N.h0)-N.t*N.a0)
     (htie : NF29.P0_sp N.a0 N.b0 N.h0 N.s N.t = N.s+N.t-1) :
@@ -11653,7 +11651,7 @@ theorem saturationLimit20On01_015_slope (N : NF29 x) (e : ℝ)
   let U (u : ℝ) := ((N.s-D)*d-N.s*r*u)/(1-N.s)
   let z (u : ℝ) := saturationRayDepth N u (W u) (U u) ![0,-1,-v]
   have hu (u : ℝ) : saturationLimit20On01 N v u = z u 0-z u 2 := by
-    have he := (saturation_double_tie_length_lines N u hs h035 htie).2
+    have he := (saturation_double_tie_length_lines N u h035 htie).2
     simp only [saturationLimit20On01]
     rw [he]
   have hA : r*D = S*N.h0 := by
@@ -11699,7 +11697,7 @@ theorem saturationLimit20On01_double_tie_rate (N : NF29 x) (v e : ℝ)
   let U (u : ℝ) := ((N.s-D)*d-N.s*r*u)/(1-N.s)
   let z (u : ℝ) := saturationRayDepth N u (W u) (U u) ![0,-1,-v]
   have hu (u : ℝ) : saturationLimit20On01 N v u = z u 0-z u 2 := by
-    have he := (saturation_double_tie_length_lines N u hs h035 htie).2
+    have he := (saturation_double_tie_length_lines N u h035 htie).2
     simp only [saturationLimit20On01]
     rw [he]
   have hA : r*D = S*N.h0 := by
@@ -11804,7 +11802,7 @@ theorem saturationLimit40On01_rate (N : NF29 x) (v e : ℝ)
   let U (u : ℝ) := ((N.s-D)*d-N.s*r*u)/(1-N.s)
   let z (u : ℝ) := saturationRayDepth N u (W u) (U u) ![0,-1,-v]
   have hcap (u : ℝ) : saturationLimit40On01 N v u = z u 0-z u 4 := by
-    have he := (saturation_double_tie_length_lines N u hs h035 htie).2
+    have he := (saturation_double_tie_length_lines N u h035 htie).2
     simp only [saturationLimit40On01]
     rw [he]
   have he : z e 0-z e 4-(z 0 0-z 0 4) =
@@ -11843,7 +11841,7 @@ theorem saturationLimit40On01_zero (N : NF29 x) (v : ℝ)
     mul_div_cancel₀ _ (sub_pos.mpr hs).ne'
   have hz : saturationLimit40On01 N v 0 =
       (D-S)*(-1+d*v)+S*(d-U*v) := by
-    have he := (saturation_double_tie_length_lines N 0 hs h035 htie).2
+    have he := (saturation_double_tie_length_lines N 0 h035 htie).2
     simp only [saturationLimit40On01]
     rw [he]
     norm_num [saturationRayDepth,scaledEdge,scaledVertex,Pi.sub_apply,Matrix.cons_val,
@@ -12511,7 +12509,7 @@ theorem chamberTriangle015Cell_of_012035 (N : NF29 x)
 
 /-- A negative chart denominator puts the 012/035 ray on the
 down-facing side of each of the three facets through vertex 6. -/
-theorem saturation012035Ray_base_down (N : NF29 x) (hs : N.s < 1)
+theorem saturation012035Ray_base_down (N : NF29 x)
     (hr : 0 < fourth0143UpperSlope N) (hD : N.D02 < N.P5) (hP : N.P5 < N.P4)
     (hZ : saturation012035Slope N < 0) :
     ∀ i ∈ ({5,7,8} : Finset (Fin 9)),
@@ -12601,7 +12599,7 @@ theorem chamberTriangle015Cell_of_012035_negative_chart (N : NF29 x)
   have hsplit : i ∈ ({2,4,6} : Finset (Fin 9)) ∨ i ∈ ({5,7,8} : Finset (Fin 9)) := by
     simp only [Finset.mem_insert,Finset.mem_singleton] at hi ⊢
     tauto
-  exact hsplit.elim (hcell.2 i) (saturation012035Ray_base_down N hs hr hD hP hZ i)
+  exact hsplit.elim (hcell.2 i) (saturation012035Ray_base_down N hr hD hP hZ i)
 
 /-- Four scalar comparisons suffice for the 015 triangular
 silhouette on the negative side of the chart. -/

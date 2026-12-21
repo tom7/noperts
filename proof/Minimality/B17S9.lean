@@ -195,7 +195,7 @@ theorem ru4_of {v0 v1 v2 v3 : ℝ}
   have hb1 : b < 4 := by omega
   have hc : c < 4 := by omega
   interval_cases b <;> interval_cases c <;> interval_cases d
-  all_goals (rcases hB with rfl | rfl | rfl | rfl)
+  (rcases hB with rfl | rfl | rfl | rfl)
   all_goals (simp only [Nat.cast_one, Nat.cast_ofNat, Matrix.cons_val, show (0 : ZMod 4) + (1 : ZMod 4) = 1 from by decide, show (0 : ZMod 4) + (2 : ZMod 4) = 2 from by decide, show (0 : ZMod 4) + (3 : ZMod 4) = 3 from by decide, show (1 : ZMod 4) + (1 : ZMod 4) = 2 from by decide, show (1 : ZMod 4) + (2 : ZMod 4) = 3 from by decide, show (1 : ZMod 4) + (3 : ZMod 4) = 0 from by decide, show (2 : ZMod 4) + (1 : ZMod 4) = 3 from by decide, show (2 : ZMod 4) + (2 : ZMod 4) = 0 from by decide, show (2 : ZMod 4) + (3 : ZMod 4) = 1 from by decide, show (3 : ZMod 4) + (1 : ZMod 4) = 0 from by decide, show (3 : ZMod 4) + (2 : ZMod 4) = 1 from by decide, show (3 : ZMod 4) + (3 : ZMod 4) = 2 from by decide] at hh)
   all_goals (first
     | exact H.1 hh

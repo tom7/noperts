@@ -69,8 +69,8 @@ theorem qa_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   have hC0 := hC.ne'
   have hAC : ⟪x 0 - x 4, x 6 - x 4⟫ = 0 := by rw [real_inner_comm]; exact hCA
   have hBC : ⟪x 3 - x 4, x 6 - x 4⟫ = 0 := by rw [real_inner_comm]; exact hCB
-  have hb : vmBe x * vmB x = ⟪x 2 - x 4, x 3 - x 4⟫ := by unfold vmBe; field_simp <;> ring
-  have hg : vmGa x * vmC x = ⟪x 2 - x 4, x 6 - x 4⟫ := by unfold vmGa; field_simp <;> ring
+  have hb : vmBe x * vmB x = ⟪x 2 - x 4, x 3 - x 4⟫ := by unfold vmBe; field_simp
+  have hg : vmGa x * vmC x = ⟪x 2 - x 4, x 6 - x 4⟫ := by unfold vmGa; field_simp
   have hB' : ⟪x 3 - x 4, x 3 - x 4⟫ = vmB x := rfl
   have hC' : ⟪x 6 - x 4, x 6 - x 4⟫ = vmC x := rfl
   have key : ∀ y, ⟪y, qU x⟫ = -(1 / vmB x) * ⟪y, x 3 - x 4⟫ - (1 / vmC x) * ⟪y, x 6 - x 4⟫ := by

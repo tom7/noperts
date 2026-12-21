@@ -286,7 +286,7 @@ theorem rho3_closure_c04635 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts
   · -- E04 v6
     have h0 : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, rho3 Y]).det = 0 := by chk2
     have hc : cr3 (Y 4 - Y 0) (Y 6 - Y 0) = nG Y := by
-      funext i; fin_cases i <;> simp [cr3, nE, nG] <;> ring
+      funext i; fin_cases i <;> simp [cr3, nE, nG]
     exact Or.inr ⟨h0, lt_of_lt_of_eq hdd (zdirG H _ _ hc).symm⟩
   · -- E46 v0
     have h0 : (Matrix.of ![Y 6 - Y 4, Y 0 - Y 4, rho3 Y]).det = 0 := by chk2
@@ -497,13 +497,13 @@ noncomputable def Yex4 : Fin 7 → Fin 3 → ℝ :=
 lemma facts_ex3 : Facts Yex3 2 (1/2) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [Yex3] <;> (try norm_num))
+  | (funext i; fin_cases i <;> simp [Yex3] <;> norm_num)
   | (norm_num [Yex3, Matrix.det_fin_three])
 
 lemma facts_ex4 : Facts Yex4 1 (3/2) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
-  | (funext i; fin_cases i <;> simp [Yex4] <;> (try norm_num))
+  | (funext i; fin_cases i <;> simp [Yex4] <;> norm_num)
   | (norm_num [Yex4, Matrix.det_fin_three])
 
 lemma lits_ex3 : (1/2 : ℝ) < 1 ∧ dg Yex3 < 0 ∧ dF Yex3 6 < dF Yex3 4 ∧

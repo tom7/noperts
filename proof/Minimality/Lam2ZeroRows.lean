@@ -247,7 +247,7 @@ private lemma lam2_ge_core {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts 
     exact closure_mono (by rintro _ ⟨q, hq, rfl⟩; exact convSet_pi24_sg q hq) h1
   have hρ_mem : rho2 Y ∈ closure (cellSet (Finset.univ.image Y) (y0234 Y)) := by
     have heq : sgEquiv ![Y' 3 0, 0, Y' 3 1 + Y' 3 2 - 1] = rho2 Y := by
-      funext c; fin_cases c <;> simp [sgEquiv, Y', rho2, pi24, sg, Equiv.swap_apply_def] <;> ring
+      funext c; fin_cases c <;> simp [sgEquiv, Y', rho2, pi24, sg, Equiv.swap_apply_def]; ring
     rw [← heq]
     have h1 := image_closure_subset_closure_image sgEquiv_cont
       (Set.mem_image_of_mem (sgEquiv : (Fin 3 → ℝ) → (Fin 3 → ℝ)) hρ')

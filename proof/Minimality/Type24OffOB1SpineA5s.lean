@@ -143,7 +143,7 @@ theorem spa5b_Tq_geom {F : S0xFac 9 s0x_S24 x} {α β : ℝ}
 
 theorem spa5b_N1_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) {a b c1 : ℝ}
     (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (C : JbCtx F α β s t a b c1) :
     ∃ k : ℝ, 0 < k ∧ ⟪F.N 1, spa5r_MD x (F.N 3)⟫ = k * (a * ⟪x 4 - x 0, x 2 - x 6⟫ + b * ⟪x 5 - x 0, x 2 - x 6⟫) := by
   obtain ⟨hq, hG, hα, hβ, hc1p, hs0, hP, hb1, hAB⟩ := C
@@ -176,8 +176,8 @@ theorem spa5b_N1_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
 
 theorem spa5b_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (C : JbCtx F α β s t a b c1) :
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) {a b c1 : ℝ}
+    (C : JbCtx F α β s t a b c1) :
     ∃ k : ℝ, 0 < k ∧ ⟪F.N 4, spa5r_MD x (F.N 3)⟫ = k * (-⟪x 4 - x 0, x 2 - x 6⟫) := by
   obtain ⟨hq, hG, hα, hβ, hc1p, hs0, hP, hb1, hAB⟩ := C
   obtain ⟨h4, h5, hN⟩ := spa5r_N3facts F
@@ -208,8 +208,8 @@ theorem spa5b_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
 
 theorem spa5b_N6_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (C : JbCtx F α β s t a b c1) :
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) {a b c1 : ℝ}
+    (C : JbCtx F α β s t a b c1) :
     ∃ k : ℝ, 0 < k ∧ ⟪F.N 6, spa5r_MD x (F.N 3)⟫ = k * ⟪x 3 - x 5, x 2 - x 6⟫ := by
   obtain ⟨hq, hG, hα, hβ, hc1p, hs0, hP, hb1, hAB⟩ := C
   obtain ⟨h4, h5, hN⟩ := spa5r_N3facts F
@@ -253,7 +253,7 @@ theorem spa5b_N6_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
 theorem spa5b_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (C : JbCtx F α β s t a b c1) :
+    (C : JbCtx F α β s t a b c1) :
     ⟪F.N 7, spa5r_MD x (F.N 3)⟫ < 0 := by
   obtain ⟨hq, hG, hα, hβ, hc1p, hs0, hP, hb1, hAB⟩ := C
   obtain ⟨h4, h5, hN⟩ := spa5r_N3facts F
@@ -291,7 +291,7 @@ theorem spa5b_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
 
 theorem spa5b_N5_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) {a b c1 : ℝ}
     (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (C : JbCtx F α β s t a b c1) (hc1 : c1 ≤ 1) :
     (0 < ⟪F.N 5, spa5r_MD x (F.N 3)⟫ ↔ c1 < 1) ∧ (⟪F.N 5, spa5r_MD x (F.N 3)⟫ = 0 ↔ c1 = 1) := by
   obtain ⟨hq, hG, hα, hβ, hc1p, hs0, hP, hb1, hAB⟩ := C
@@ -330,8 +330,8 @@ theorem spa5b_N5_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
 
 theorem spa5b_N2_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (C : JbCtx F α β s t a b c1) :
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) {a b c1 : ℝ}
+    (C : JbCtx F α β s t a b c1) :
     ∃ k : ℝ, 0 < k ∧ ⟪F.N 2, spa5r_MD x (F.N 3)⟫ = k * ⟪x 5 - x 0, x 2 - x 6⟫ := by
   obtain ⟨hq, hG, hα, hβ, hc1p, hs0, hP, hb1, hAB⟩ := C
   obtain ⟨h4, h5, hN⟩ := spa5r_N3facts F
@@ -362,7 +362,7 @@ theorem spa5b_N2_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
 
 theorem spa5b_N0_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) {a b c1 : ℝ}
     (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (C : JbCtx F α β s t a b c1) :
     ⟪F.N 0, spa5r_MD x (F.N 3)⟫ * (β * c1 - b) = (⟪F.N 0, x 4 - x 0⟫ * ⟪F.N 3, x 6 - x 0⟫) *
       (-((a - α * c1) * ⟪x 4 - x 0, x 2 - x 6⟫ + (b - β * c1) * ⟪x 5 - x 0, x 2 - x 6⟫)) := by
@@ -395,8 +395,8 @@ theorem spa5b_N0_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
 
 theorem spa5b_N8 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (C : JbCtx F α β s t a b c1) :
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) {a b c1 : ℝ}
+    (C : JbCtx F α β s t a b c1) :
     ⟪F.N 8, spa5r_MD x (F.N 3)⟫ * t = (⟪F.N 8, x 0 - x 3⟫ * ⟪F.N 3, x 6 - x 0⟫) * ⟪x 4 - x 3, x 2 - x 6⟫ := by
   obtain ⟨hq, hG, hα, hβ, hc1p, hs0, hP, hb1, hAB⟩ := C
   obtain ⟨h4, h5, hN⟩ := spa5r_N3facts F
@@ -601,14 +601,14 @@ theorem spa5b_S3r {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
       rw [e, inner_neg_left, real_inner_comm]
     rw [this]; linarith
   -- facets
-  obtain ⟨k1, hk1, e1⟩ := spa5b_N1_eq hd hdec ht hx1 C
-  obtain ⟨k4, hk4, e4⟩ := spa5b_N4_eq hd hdec ht hx1 C
-  obtain ⟨k6, hk6, e6⟩ := spa5b_N6_eq hd hdec ht hx1 C
-  have f7 := spa5b_N7_neg hd hdec ht hx1 C
-  have f5 := spa5b_N5_iff hd hdec ht hx1 C hc1lt.le
+  obtain ⟨k1, hk1, e1⟩ := spa5b_N1_eq hd hdec hx1 C
+  obtain ⟨k4, hk4, e4⟩ := spa5b_N4_eq hd hdec C
+  obtain ⟨k6, hk6, e6⟩ := spa5b_N6_eq hd hdec C
+  have f7 := spa5b_N7_neg hd hdec ht C
+  have f5 := spa5b_N5_iff hd hdec hx1 C hc1lt.le
   have f3 := spa5r_N3MD x (F.N 3)
   have f8 : 0 < ⟪F.N 8, spa5r_MD x (F.N 3)⟫ := by
-    have e8 := spa5b_N8 hd hdec ht hx1 C
+    have e8 := spa5b_N8 hd hdec C
     have hY := spa5r_negg F 8 0 3 (by decide) (by decide)
     have : 0 < (⟪F.N 8, x 0 - x 3⟫ * ⟪F.N 3, x 6 - x 0⟫) * ⟪x 4 - x 3, x 2 - x 6⟫ :=
       mul_pos (mul_pos_of_neg_of_neg hY hN) L7
@@ -632,7 +632,7 @@ theorem spa5b_S3r {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
     · exact Or.inr h
   have x012 : ¬ (FacLex F levDm ![MD, 0, 0] 0 false ∧ FacLex F levDm ![MD, 0, 0] 2 true) := by
     rintro ⟨h0, h2⟩
-    obtain ⟨k2, hk2, e2⟩ := spa5b_N2_eq hd hdec ht hx1 C
+    obtain ⟨k2, hk2, e2⟩ := spa5b_N2_eq hd hdec C
     have hX2 : 0 ≤ ⟪F.N 2, MD⟫ := by
       have h2' : LexPos3 ⟪F.N 2, MD⟫ ⟪F.N 2, x 2 - x 6⟫ ⟪F.N 2, F.N 3⟫ := h2
       rcases h2' with p | ⟨p, -⟩
@@ -642,7 +642,7 @@ theorem spa5b_S3r {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
       rw [e2] at hX2
       by_contra hc; push Not at hc
       nlinarith [mul_pos hk2 (neg_pos.2 hc)]
-    have e0 := spa5b_N0_eq hd hdec ht hx1 C
+    have e0 := spa5b_N0_eq hd hdec hx1 C
     have hY0 := spa5r_negg F 0 4 0 (by decide) (by decide)
     have hYH : 0 < ⟪F.N 0, x 4 - x 0⟫ * ⟪F.N 3, x 6 - x 0⟫ := mul_pos_of_neg_of_neg hY0 hN
     have Qneg : (a - α * c1) * ⟪x 4 - x 0, x 2 - x 6⟫ + (b - β * c1) * ⟪x 5 - x 0, x 2 - x 6⟫ < 0 := by

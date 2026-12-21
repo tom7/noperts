@@ -1842,7 +1842,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
         ((1 - ((1 + ε) * x_ + J - ε * E)) * (k * w - C * x_ - ε * E) - (1 + ε) * (k * Dn - C * Nn)) * YY := by
       rw [eA, eC]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-                 hHY, hBY, hYB, hHB, hBH, hBB, show ⟪Y_v, Y_v⟫ = YY from rfl]
+                 hHY, hBY, hYB, hHB, hBB, show ⟪Y_v, Y_v⟫ = YY from rfl]
       field_simp [hu_pos.ne']; ring
     rw [hdot] at hAC_raw
     by_contra hc; push Not at hc
@@ -1898,7 +1898,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
     have hdot : ⟪Z, (1 / h) • ((x 0 - x 1) - z_v • Y_v)⟫ = (Ln - (R - ε) * Dn - R * ε * Nn) * YY := by
       rw [eV, hZ_BH]
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-                 hHH, hHB, hBH, hBB, hHY, hBY, hYH, hYB]
+                 hHH, hHB, hBH, hBB, hYH, hYB]
       dsimp only [u, ε]; field_simp [hs1_ne, hne_g]; ring
     rw [hdot] at hZV_raw
     have hle : Ln - (R - ε) * Dn - R * ε * Nn ≤ 0 := by
@@ -1911,7 +1911,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
     have hdot : ⟪x 2 - x 1, X⟫ = ε * (k * Dn - C * Nn + (x_ - E) * (k * w - C * x_ - ε * E)) * YY := by
       rw [eA, hX_BH']
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-                 hHY, hYH, hBY, hYB, hHB, hBB, show ⟪Y_v, Y_v⟫ = YY from rfl]
+                 hHY, hBY, hYB, hHB, hBB, show ⟪Y_v, Y_v⟫ = YY from rfl]
       field_simp [hu_pos.ne']; ring
     rw [hdot] at hAX'
     have hle : k * Dn - C * Nn + (x_ - E) * (k * w - C * x_ - ε * E) ≤ 0 := by
@@ -2229,7 +2229,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
     exact a28_needle_close N hN LtN hge H.hh h1 H.hk H.he hs ht hhk hck hYY_pos
       rfl rfl rfl rfl rfl rfl rfl rfl rfl hNn_pos hDn_pos hpn_pos hN_le_D hN_le_w
       hD_lb_945 hD_lb_ex hN_cy_le_w hw_pos hw_ub hv_ub_a hx_pos hx_le_w
-      hUY_raw_sc (by convert hz_le_1d using 1 <;> (try dsimp only [r, u, E, ε]) <;> ring)
+      hUY_raw_sc (by convert hz_le_1d using 1)
       hr_h hε_lt hR1 hR_lt (fun h => absurd h (not_le_of_gt hk1)) hD_le_RN hRD_le_L hL_le_Rstar
       hE_lt1 hJ_pos (by convert hYT_sc using 1; dsimp only [x_, nu, E, u, g, ε]; ring)
       hXP_pos hAC_sc
@@ -2292,7 +2292,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
     exact a28_needle_close N hN LtN hge H.hh h1 H.hk H.he hs ht hhk hck hYY_pos
       rfl rfl rfl rfl rfl rfl rfl rfl rfl hNn_pos hDn_pos hpn_pos hN_le_D hN_le_w
       hD_lb_945 hD_lb_ex hN_cy_le_w hw_pos hw_ub hv_ub_a hx_pos hx_le_w
-      hUY_raw_sc (by convert hz_le_1d using 1 <;> (try dsimp only [r, u, E, ε]) <;> ring)
+      hUY_raw_sc (by convert hz_le_1d using 1)
       hr_h hε_lt hR1 hR_lt (fun _ => hkR_lt_u1) hD_le_RN hRD_le_L hL_le_Rstar
       hE_lt1 hJ_pos (by convert hYT_sc using 1; dsimp only [x_, nu, E, u, g, ε]; ring)
       hXP_pos hAC_sc

@@ -68,9 +68,9 @@ theorem close_core_g (hF : Fr e1 e2 e3) (O w : ℝ³)
     rw [hsm] at h'
     rcases lt_or_gt_of_ne hκv with hn | hp
     · obtain ⟨c, hc⟩ := hneg hn
-      exact noPersist_of_reflect c (by convert h' using 2 with i; rw [hc i]; try rfl)
+      exact noPersist_of_reflect c (by convert h' using 2 with i; rw [hc i]; rfl)
     · obtain ⟨c, hc⟩ := hpos hp
-      exact noPersist_of_shift c (by convert h' using 2 with i; rw [hc i]; try rfl)
+      exact noPersist_of_shift c (by convert h' using 2 with i; rw [hc i]; rfl)
 
 end Type08Sp
 end Minimality

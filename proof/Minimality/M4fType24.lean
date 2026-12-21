@@ -473,7 +473,7 @@ theorem five_E34_lin {α : Type*} [LinearOrder α] (z : ZMod 5 → α)
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
   have hbcd : (b = 1 ∧ c = 2 ∧ d = 3) ∨ (b = 1 ∧ c = 2 ∧ d = 4) ∨
       (b = 1 ∧ c = 3 ∧ d = 4) ∨ (b = 2 ∧ c = 3 ∧ d = 4) := by omega
-  all_goals rcases hB with rfl | rfl | rfl | rfl | rfl <;>
+  rcases hB with rfl | rfl | rfl | rfl | rfl <;>
     rcases hbcd with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
     simp only [Nat.cast_one, Nat.cast_ofNat,
       show (0 : ZMod 5) + 1 = 1 from rfl, show (0 : ZMod 5) + 2 = 2 from rfl,

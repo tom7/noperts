@@ -126,7 +126,7 @@ theorem extra_Kb {a a' b b' c c' d : ℝ³} (N : Norm08w a a' b b' c c' d) (hreg
     have hn := det3_nfd d E₁ E₂ E₃ θ 2 4 2 1 2 3
     have hq : ddet (fun k => cp08 θ 4 k - cp08 θ 2 k) (fun k => cp08 θ 1 k - cp08 θ 2 k)
         (fun k => cp08 θ 3 k - cp08 θ 2 k) = - (θ 2 * (θ 4 + θ 5 - 1)) := by
-      simp [ddet, cp08]; try ring
+      simp [ddet, cp08]; ring
     rw [hq, hdet] at hn
     simp only [hb1, hb2, hb3, hf2, hYp, sub_zero, zero_sub, mul_zero, zero_mul, sub_self, add_zero] at hn
     have hz0 : ((⟪(nfShape08 d E₁ E₂ E₃ θ 4) - d, e3⟫ - κ) * ⟪nfShape08 d E₁ E₂ E₃ θ 1 - d, e1⟫ -
@@ -142,7 +142,7 @@ theorem extra_Kb {a a' b b' c c' d : ℝ³} (N : Norm08w a a' b b' c c' d) (hreg
     have hn := det3_nfd d E₁ E₂ E₃ θ 5 2 5 0 6 3
     have hq : ddet (fun k => cp08 θ 2 k - cp08 θ 5 k) (fun k => cp08 θ 0 k - cp08 θ 5 k)
         (fun k => cp08 θ 3 k - cp08 θ 6 k) = θ 3 * (θ 0 + θ 1 - 1) := by
-      simp [ddet, cp08]; try ring
+      simp [ddet, cp08]; ring
     rw [hq] at hn
     simp only [h66] at hn
     rw [hdet] at hn

@@ -153,7 +153,7 @@ theorem u236_inner_self (hdet : det24 x ≠ 0) : ⟪u236 x, u236 x⟫ = 1 := by
   rw [u236, real_inner_smul_left, real_inner_smul_right, real_inner_self_eq_norm_sq]
   field_simp [hne]
 
-theorem u236_inner (hdet : det24 x ≠ 0) (v : ℝ³) :
+theorem u236_inner (v : ℝ³) :
     ⟪u236 x, v⟫ = ‖eta236Vec x‖⁻¹ * eta236 x v := by
   simp [u236, eta236, real_inner_smul_left]
 
@@ -215,10 +215,10 @@ theorem stretch236_inner (hdet : det24 x ≠ 0) (t : ℝ) (y z : ℝ³) :
   have hnorm : ‖eta236Vec x‖ ≠ 0 := norm_ne_zero_iff.mpr (eta236Vec_ne_zero hdet)
   simp only [stretch236, inner_add_left, inner_add_right, real_inner_smul_left,
     real_inner_smul_right, hu, mul_one]
-  have hy1 : ⟪u236 x, y⟫ = ‖eta236Vec x‖⁻¹ * eta236 x y := u236_inner hdet y
+  have hy1 : ⟪u236 x, y⟫ = ‖eta236Vec x‖⁻¹ * eta236 x y := u236_inner y
   have hy2 : ⟪y, u236 x⟫ = ‖eta236Vec x‖⁻¹ * eta236 x y := by
     rw [real_inner_comm]; exact hy1
-  have hz : ⟪u236 x, z⟫ = ‖eta236Vec x‖⁻¹ * eta236 x z := u236_inner hdet z
+  have hz : ⟪u236 x, z⟫ = ‖eta236Vec x‖⁻¹ * eta236 x z := u236_inner z
   rw [hy1, hy2, hz]
   simp only [sOfT]
   field_simp [hnorm]
@@ -333,7 +333,7 @@ theorem fibre236_arc236_const (T : Type24 x) (t : ℝ) (i j : Fin 7) (l : ℝ) :
     stretch236 x t v = v ∧ ⟪fibre236 x t i - fibre236 x t j, v⟫ = ⟪x i - x j, v⟫ := by
   intro v
   have heta : eta236 x v = 0 := eta236_arc236 T l
-  have huv : ⟪u236 x, v⟫ = 0 := by rw [u236_inner T.det_ne v, heta, mul_zero]
+  have huv : ⟪u236 x, v⟫ = 0 := by rw [u236_inner v, heta, mul_zero]
   have hfix : stretch236 x t v = v := by
     change v + (t - 1) • (⟪u236 x, v⟫ • u236 x) = v
     rw [huv]; simp

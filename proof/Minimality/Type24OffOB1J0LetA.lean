@@ -210,7 +210,7 @@ theorem ea_lt (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) :
         (⟪x w - x 4, x 3 - x 4⟫ - ⟪x v - x 4, x 3 - x 4⟫) :=
   j0la_lexLt F eaL _ v w
 
-theorem ea_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x)
+theorem ea_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x)
     (hC : 0 < vmC x) (hal : 0 < vmAl x) (ht0 : 0 < t) (hm : 0 < s + t - 1) :
     LexLt3 (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 6) (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 0) ∧
     LexLt3 (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 6) (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 2) ∧
@@ -226,7 +226,7 @@ theorem ea_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vm
   · rw [ea_lt]; ips I; left; nlinarith [mul_pos hmt hA]
 
 theorem ea_clause (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x)
-    (hC : 0 < vmC x) (ht0 : 0 < t) (hm : 0 < s + t - 1) (ht1 : t < 1)
+    (ht0 : 0 < t)
     (hcl : 1 ≤ s ∨ vmAl x * t < s + t - 1) :
     LexLt3 (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 0) (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 5) ∨
     LexLt3 (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 2) (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 5) := by
@@ -305,10 +305,10 @@ theorem a131_EA (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have I := j0la_ip F hc hRA' hd ht0
   have hm : 0 < s + t - 1 := by linarith
   have hf5 := ea_f5lex F h4
-  obtain ⟨l60, l62, l36, l32, l35⟩ := ea_lex F I hA hB hC hal ht0 hm
+  obtain ⟨l60, l62, l36, l32, l35⟩ := ea_lex F I hA hC hal ht0 hm
   rcases hr with ⟨ht1, hcl⟩ | ⟨ht1, hb⟩
   · have f6 := ea_f6neg F hd hm ht1
-    have cl := ea_clause F I hA hB hC ht0 hm ht1 hcl
+    have cl := ea_clause F I hA hB ht0 hcl
     by_cases h7 : 1 < vmBe x + vmGa x
     · exact lexAny_of_view F eaL (![0, 0, 0] : Fin 3 → ℝ³) eaRim4
         ({0, 1, 2, 5} : Finset (Fin 9)) ({3, 4, 6, 7, 8} : Finset (Fin 9))
@@ -339,7 +339,7 @@ theorem eb_lt (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) :
   j0la_lexLt F ebL _ v w
 
 theorem eb_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x)
-    (hC : 0 < vmC x) (hbe : 0 < vmBe x) (ht0 : 0 < t) (hm : 0 < s + t - 1)
+    (hbe : 0 < vmBe x) (ht0 : 0 < t) (hm : 0 < s + t - 1)
     (hr : t ≤ 1 ∨ t * vmBe x < 1) :
     LexLt3 (lexZ F ebL (![0, 0, 0] : Fin 3 → ℝ³) 6) (lexZ F ebL (![0, 0, 0] : Fin 3 → ℝ³) 2) ∧
     LexLt3 (lexZ F ebL (![0, 0, 0] : Fin 3 → ℝ³) 6) (lexZ F ebL (![0, 0, 0] : Fin 3 → ℝ³) 3) ∧
@@ -395,7 +395,7 @@ theorem a131_EB (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hbe := j0la_beta_pos F hc hRA' hd
   have I := j0la_ip F hc hRA' hd ht0
   have hm : 0 < s + t - 1 := by linarith
-  obtain ⟨l62, l63, cl⟩ := eb_lex F I hA hB hC hbe ht0 hm hr
+  obtain ⟨l62, l63, cl⟩ := eb_lex F I hA hB hbe ht0 hm hr
   have f0 := eb_neg0 F hd ht0 hs1 0 (F.zero 0 0 (by decide)) (F.neg 0 4 (by decide)) (F.neg 0 5 (by decide)).le
   have f1 := eb_neg0 F hd ht0 hs1 1 (F.zero 1 0 (by decide)) (F.neg 1 4 (by decide)) (F.neg 1 5 (by decide)).le
   have f2 := eb_neg0 F hd ht0 hs1 2 (F.zero 2 0 (by decide)) (F.neg 2 4 (by decide)) (F.zero 2 5 (by decide)).le
@@ -437,11 +437,11 @@ theorem lac_z {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hC : 0 < vmC x) (ht0
     ⟪x 0 - x 4, lacU x⟫ = 1 ∧ ⟪x 3 - x 4, lacU x⟫ = 0 ∧ ⟪x 4 - x 4, lacU x⟫ = 0 ∧
     ⟪x 5 - x 4, lacU x⟫ = (s + t - 1) / t ∧ ⟪x 6 - x 4, lacU x⟫ = 1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · rw [lac_ipu]; ips I; field_simp; try ring
-  · rw [lac_ipu]; ips I; field_simp; try ring
-  · rw [lac_ipu]; ips I; field_simp; try ring
-  · rw [lac_ipu]; ips I; field_simp; try ring
-  · rw [lac_ipu]; ips I; field_simp; try ring
+  · rw [lac_ipu]; ips I; field_simp; ring
+  · rw [lac_ipu]; ips I; field_simp; ring
+  · rw [lac_ipu]; ips I; field_simp; ring
+  · rw [lac_ipu]; ips I; field_simp; ring
+  · rw [lac_ipu]; ips I; field_simp; ring
 
 theorem lac_z2 : ⟪x 2 - x 4, lacU x⟫ = vmAl x + vmGa x := lac_ipu 2
 
@@ -498,7 +498,7 @@ theorem lac_nB (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4
 
 theorem lac_nC2neg (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (ht0 : 0 < t) (hs1 : 1 ≤ s) (hc4 : oblX6 x 4 < 1) : a131nC2 x s < 0 := by
+    (ht0 : 0 < t) (hc4 : oblX6 x 4 < 1) : a131nC2 x s < 0 := by
   have e : F.f 0 (x 2) - F.f 0 (x 4) = vmAl x * (F.f 0 (x 0) - F.f 0 (x 4)) +
       vmBe x * (F.f 0 (x 3) - F.f 0 (x 4)) + vmGa x * (F.f 0 (x 6) - F.f 0 (x 4)) := vm_expand F hc hRA hd 0 2
   rw [F.zero 0 2 (by decide), F.zero 0 0 (by decide)] at e
@@ -529,7 +529,7 @@ theorem lac_K1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
   have hc4 := lac_c4pos F
   have hc41 : oblX6 x 4 < 1 := by nlinarith
-  have hn := lac_nC2neg F hc hRA hd ht0 hs1 hc41
+  have hn := lac_nC2neg F hc hRA hd ht0 hc41
   by_contra h
   exact hband ⟨hn, hc4, hc41, by nlinarith, by nlinarith⟩
 
@@ -964,7 +964,7 @@ theorem a131_LAC (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
           · exact h'
         · exact absurd (Or.inl h) h2U
       have l2 := lac_lf2D F hc hRA' hd h2D
-      have l02 := lac_lex02 F I hA hC ht0 (lac_alpha1 F hc hRA' hd hs1 (by rcases h2D with h | h; exact h.le; exact h.1.le))
+      have l02 := lac_lex02 F I hA hC ht0 (lac_alpha1 F hc hRA' hd hs1 (by rcases h2D with h | h <;> first | exact h.le | exact h.1.le))
       by_cases h6U : 0 ≤ (t - 1) * vmGa x * vmC x + vmA x * a131nC6 x s t
       · exact lexAny_of_view F lacL (lacFr x) lacR4
           ({0, 1, 5, 6, 7} : Finset (Fin 9)) ({2, 3, 4, 8} : Finset (Fin 9))

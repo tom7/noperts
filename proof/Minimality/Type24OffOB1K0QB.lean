@@ -150,7 +150,7 @@ theorem qb_vals (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   · rw [k2, hCA]; ring
   · rw [key, hb2, hg2]; (field_simp ; ring)
   · rw [k2, ha2]
-  · rw [key, i5b, i5c]; (field_simp <;> ring)
+  · rw [key, i5b, i5c]; (field_simp; ring)
   · rw [k2, i5a]
 
 theorem qb_lex_chain (F : S0xFac 9 s0x_S24 x)
