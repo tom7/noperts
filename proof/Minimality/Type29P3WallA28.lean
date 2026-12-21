@@ -893,7 +893,7 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
     have := hMH hs.le (by linarith) hhk; linarith [mul_comm b k]
   have hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h) := by
     have := hOS hs.le hq hJ; linarith
-  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs ht hhk hha hHM hordS
+  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs hhk hha hHM hordS
   have hgn := hGN hs hq hJ
   have hck : k < c := by
     have : 0 < (s - 1) * e := mul_pos (by linarith) H.he
@@ -1196,7 +1196,7 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
   obtain ⟨hx_pos, hx_le_w, hw_ub, hv_ub, hz_pos, hz_le1,
           hN_le_w, hN_le_D, hD_lb_ex, hD_le_RN, -, hRD_le_L, hL_le_Rstar_old,
           -, hD_Ckw⟩ :=
-    WallA64.a64_basic H.ha H.hb H.hc H.he H.hh H.hk hs H.ht ht h1 hhk hba hδ_nn' hJ_pos' hR1' hck
+    WallA64.a64_basic H.ha H.hb H.he H.hh H.hk hs ht hba hδ_nn' hJ_pos' hR1' hck
       rfl (by rw [hE_eq_u]) hYT_sc hUY_sc hv_le hOB_sc hCP_sc hEP_sc hZV_sc hAX_neg_sc hAX_pos_sc hNn_pos
   have hw_pos : 0 < w := lt_of_lt_of_le hx_pos hx_le_w
   have hDn_pos : 0 < Dn := lt_of_lt_of_le hNn_pos hN_le_D
@@ -1223,8 +1223,8 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
     rw [h1', show (a - h) / (s - 1) = r by dsimp only [r, ε]; ring]; exact hz_le1
   -- Apply a28_scale (11)–(13)
   obtain ⟨hr_h, hε_lt, hrh_lt, hr_lt, hδ_lt, hD_lb, hzv_gt, hzv_ge_aw, hdenom, hv_ub_a, _, _, hz_le_1d⟩ :=
-    a28_scale hge H.hb H.he H.hh h1 hs hck hδ_nn' hE_pos' hE_lt1' rfl (by rw [hE_eq_u])
-      hUY_raw_sc (hE01 hs hq hJ hm1ne) hw_pos hw_ub hv_ub hx_pos hx_le_w hD_lb_ex hYT_sc hδ_imp' hz_le1' hR1'
+    a28_scale hge H.hb H.hh h1 hs hδ_nn' hE_pos' hE_lt1' rfl (by rw [hE_eq_u])
+      hUY_raw_sc (hE01 hs hq hJ hm1ne) hw_pos hw_ub hv_ub hx_le_w hD_lb_ex hYT_sc hδ_imp' hz_le1' hR1'
   -- Stronger D > 0.8931 w (from 27/28 / 1.0785 = 0.8941 > 0.8931)
   have hD_lb_945 : (8931 : ℝ) / 10000 * w < Dn := by
     have h1' : s ≥ (756 : ℝ) / 55 := by
@@ -1412,9 +1412,9 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
       have heq : (k * R - C) * ((1 - v) * w / (1 + ε)) = (k * R - C) * ((1 - v) / (1 + ε)) * w := by ring
       exact le_of_mul_le_mul_right (by linarith only [hD_mul, hstep, heq]) hw_pos
     have hv_28 : v ≤ (1 : ℝ) / 28 := le_trans hv_ub_a (one_div_le_one_div_of_le (by norm_num) hge)
-    obtain ⟨hkR_C, hR_lt, hk_gt⟩ := a28_rate_lt (z := 0) hge H.hh h1 H.hk hk1 hhk hR1
-      (by dsimp only [R]; field_simp [H.hh.ne']) (by dsimp only [r, ε]) hCr (by dsimp only [u, C, g])
-      hε_pos hε_lt hδ_nn hδ_lt hv_28 hrh_lt hr_lt hdenom hw_pos hNn_pos.le hN_le_w hDn_pos.le hD_le_RN hD_Ckw hOA_bd hW18_base
+    obtain ⟨hkR_C, hR_lt, hk_gt⟩ := a28_rate_lt hge H.hh h1 H.hk hk1 hR1
+      (by dsimp only [R]; field_simp [H.hh.ne']) (by dsimp only [r, ε]) hCr
+      hε_pos hε_lt hv_28 hrh_lt hdenom hw_pos hNn_pos.le hN_le_w hDn_pos.le hD_le_RN hD_Ckw hOA_bd hW18_base
     have hW18_x : (1 - k) * (1 - δ) * (a - 1 - ε) * w ≤
         u * (1 - h) * ((r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100) := by
       have hden_ub : ε * (c * (1 - h) - a * (1 - k)) ≤ u * (1 - h) := by
@@ -1480,7 +1480,7 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
         nlinarith only [sq_nonneg (u * x_ - (2 * k - 1) * w / 2)]
       linarith only [hle, hsq]
     have hexc := a28_excursion_lt hge H.hh h1 hk_gt hk1 hhk hR1 hR_lt
-      (by dsimp only [R]; field_simp [H.hh.ne']) (by dsimp only [r, ε]) hC_eq hCr hr_lt hu_pos hε_pos hε_lt hδ_nn
+      (by dsimp only [R]; field_simp [H.hh.ne']) (by dsimp only [r, ε]) hC_eq hCr hr_lt hu_pos hε_pos hε_lt
       hkR_C hdenom hw_pos hw_ub hNn_pos hN_le_w hD_lb hN_le_D hD_le_RN hL_le_Rstar rfl
       (by rwa [hR_eq_sc] at hYT_sc) hW18_x hfar_lt_sc
     exact a28_needle_closeT N hN LtN hge H.hh h1 H.hk H.he hs ht hhk hck hYY_pos
@@ -1526,7 +1526,7 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
           r * (1 - k * δ / h + ε * E) := by
         rw [← hf3]; dsimp only [r]; field_simp [hg_pos.ne', H.hh.ne', hε_pos.ne']
       rw [← hLHS_id, ← hRHS_id]; exact h1'
-    obtain ⟨hk_lt, hR_lt⟩ := a28_rate_ge hge H.hh h1 hk1 hε_pos hε_lt hE_pos hE_lt1 hδ_nn
+    obtain ⟨hk_lt, hR_lt⟩ := a28_rate_ge hge H.hh hk1 hε_pos hε_lt hE_pos hE_lt1 hδ_nn
       hR1 hrh_lt hkR_gt_u hkR_lt_u1 (hAK hs hq hJ hm1ne hk1).2 hfar_wall_sc
     have hfar_ge_sc : u ^ 2 * Nn ≤ k * u * Dn + k ^ 2 * w ^ 2 / 4 := by
       have hF_eq' : F = B_old + (u * x_) • Y_v := by

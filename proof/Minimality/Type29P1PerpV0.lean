@@ -141,7 +141,8 @@ theorem perpV0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
           _ = (g * H' + e * K) * fY - K * ⟪F, F⟫ := by
               rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, hFY']
       rw [real_inner_comm (QQ x h k) (x 3 - x 4)] at hdD
-      nlinarith [mul_nonneg hg.le hDQ]
+      have hdDg := congrArg (g * ·) hdD
+      linarith only [hdDg, hdFQ, mul_nonneg hg.le hDQ]
     have hFP_lt : K * ⟪F, x 3 - x 4⟫ < (g * H' + e * K) * wY := by
       have hd : g * ⟪QQ x h k, x 3 - x 4⟫ = (g * H' + e * K) * wY - K * ⟪F, x 3 - x 4⟫ := by
         calc g * ⟪QQ x h k, x 3 - x 4⟫
@@ -302,8 +303,8 @@ theorem perpV0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     rw [hXE, hYE] at hrowE; linarith
   have hnu_lt : a * nu < b * YY := by
     have : 0 < (1 - z) * (b * YY - a * nu) := by
-      nlinarith [mul_pos (mul_pos H.ha H.hh) (neg_pos.2 hXV_neg)]
-    linarith [pos_of_mul_pos_right this h1mz_pos.le]
+      exact (mul_pos (mul_pos H.ha H.hh) (neg_pos.2 hXV_neg)).trans_le heq7
+    exact sub_pos.mp (pos_of_mul_pos_right this h1mz_pos.le)
   have hz_pos : 0 < z := by
     have : 0 < z * YY := by
       rw [hz_mul]
@@ -473,9 +474,9 @@ theorem perpV0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     have h1 : N.h0 < -N.a0 := by linarith [L.ha, L.hh]
     have h2 : N.h2 * N.b0 - N.h0 * N.b2 < N.a0 * N.b2 - N.a2 * N.b0 := by
       have : N.h2 * N.b0 - N.h0 * N.b2 - (N.a0 * N.b2 - N.a2 * N.b0) = H' - M := by
-        rw [show N.a0 = -a by linarith [L.ha], show N.b0 = b by exact L.hb.symm,
-            show N.h0 = h by exact L.hh.symm, show N.a2 = -c by linarith [L.hc],
-            show N.b2 = -e by linarith [L.he], show N.h2 = k by exact L.hk.symm]
+        rw [show N.a0 = -a by linarith only [L.ha], show N.b0 = b by exact L.hb.symm,
+            show N.h0 = h by exact L.hh.symm, show N.a2 = -c by linarith only [L.hc],
+            show N.b2 = -e by linarith only [L.he], show N.h2 = k by exact L.hk.symm]
         dsimp only [H', M]; ring
       linarith
     rcases PRows.exchange2 N hN hOB h1 h2 with ⟨hcp, h05, h02⟩ | ⟨-, -, h50⟩

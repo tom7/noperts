@@ -393,19 +393,19 @@ theorem m1q0_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
     rw [v4, v3] at r
     simp only [inner_add_left, inner_add_right, inner_sub_left, inner_neg_left, inner_neg_right,
       real_inner_smul_left, real_inner_smul_right] at r
-    rw [c1] at r; linarith
+    rw [c1] at r; linarith only [r]
   have F1 : 0 ≤ a * ((1 + c - k) * h * ⟪G, x 3 - x 4⟫ - (a - h) * ⟪G, G⟫ -
       e * ((1 + c - k) * h * ⟪x 3 - x 4, x 5 - x 1⟫ - (a - h) * ⟪G, x 5 - x 1⟫)) -
       b * (1 + c - k) * ((1 + c - k) * h * ⟪x 3 - x 4, x 5 - x 1⟫ - (a - h) * ⟪G, x 5 - x 1⟫) := by
     have r : 0 ≤ a * ⟪(1 + c - k) • (x 4 - x 1), (1 + c - k) • (x 0 - x 5)⟫ -
         b * (1 + c - k) * ⟪Yv, (1 + c - k) • (x 0 - x 5)⟫ := by
       simp only [real_inner_smul_left, real_inner_smul_right]
-      nlinarith [mul_nonneg (mul_self_nonneg (1 + c - k)) hrowE]
+      linarith only [mul_nonneg (mul_self_nonneg (1 + c - k)) hrowE]
     rw [v1, v2] at r
     simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right] at r
     rw [c2, c3] at r
     simp only [← hPdef, ← hYdef] at r ⊢
-    linarith
+    linarith only [r]
   have hW : 0 < ⟪x 3 - x 4, x 5 - x 1⟫ := by rw [← c3]; exact hYP
   exact tie_alg H.ha hha H.hh H.he H.hc hk1 hhk hg H.x0F4 hm1' hW F1 FD F3 F4 F5
 

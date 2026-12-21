@@ -683,7 +683,7 @@ theorem fld_hτ (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N
   have hg0 := hg.ne'
   have hh := N.hh0
   have hh0 := hh.ne'
-  have hid : vDG3 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t =
+  have hid : vDG3 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 =
       (1 + -N.a2 - N.h2) * N.h0 * (1 + (parOf N).f - (parOf N).tau) := by
     simp only [vDG3, Par.tau, pδ, pf, ph]; field_simp; ring
   rw [hid] at hv
@@ -1094,7 +1094,7 @@ theorem wallG10_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
   have hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 := by
     have LtN : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t :=
       ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-    exact WallGN.CP_nonpos N hN hD.hOB LtN H (by linarith only [hs1]) ht hhk hha hHM hordS
+    exact WallGN.CP_nonpos N hN hD.hOB LtN H (by linarith only [hs1]) hhk hha hHM hordS
   have hK2S' : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
         N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧

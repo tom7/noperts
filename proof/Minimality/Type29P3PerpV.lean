@@ -515,7 +515,7 @@ theorem perpVT (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
         hf4_ge.lt_or_eq.imp id fun heq => ⟨heq.symm, by
           rw [Fq2 4, ffp_4]; exact mul_pos hD (by linarith [H.hk])⟩
       exact hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj
-        (rim1235 N hf0 hf1 hf1' hf1'' hf2 hf3 hf4 hf5 hf6 hf7 hf8 z21 z31 z51 z51'))
+        (rim1235 N hf0 hf1 hf1' hf1'' hf2 hf3 hf4 hf5 hf6 hf7 hf8 z21 z31 z51))
   -- Step 6: v ≤ b/a via PRows.exchange2
   have hEP : 0 ≤ ⟪x 0 - x 5, x 3 - x 4⟫ := by
     have h1 : N.h0 < -N.a0 := by linarith [L.ha, L.hh]
@@ -630,7 +630,7 @@ theorem wallPerpV_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDo
   have hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
     have := Edge34.F8_aux H ht h1 hq; linarith
   have hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 :=
-    WallGN.CP_nonpos N hN hD.hOB L H hs ht hhk hha hHM hordS
+    WallGN.CP_nonpos N hN hD.hOB L H hs hhk hha hHM hordS
   obtain ⟨hAC, -⟩ := Transport.rowsC N hN hD.ha2 hD.hb0 L H ht hg hLpos hF8
   have hUC : ⟪x 3 - x 6, x 5 - x 6⟫ < 0 :=
     WallGN.UC_neg N hN hD.hOB hD.hZ L H ht hg hLpos hF8 hCP hAC

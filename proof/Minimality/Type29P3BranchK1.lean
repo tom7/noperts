@@ -257,7 +257,7 @@ theorem wallBranchK1_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : Stage
   have hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
     have := Edge34.F8_aux H ht h1 hq; linarith
   have hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 :=
-    WallGN.CP_nonpos N hN hD.hOB L H hs ht hhk hha hHM hordS
+    WallGN.CP_nonpos N hN hD.hOB L H hs hhk hha hHM hordS
   obtain ⟨hAC, -⟩ := Transport.rowsC N hN hD.ha2 hD.hb0 L H ht hg hLpos hF8
   have hUC : ⟪x 3 - x 6, x 5 - x 6⟫ < 0 :=
     WallGN.UC_neg N hN hD.hOB hD.hZ L H ht hg hLpos hF8 hCP hAC

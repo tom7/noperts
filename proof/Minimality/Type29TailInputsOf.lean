@@ -451,56 +451,50 @@ theorem tail_raw {k m l h τ f r J μ x w N M L : ℝ}
     (r15 : -(h + l) * l * N - (1 - h) * l * M + (1 - h * τ + f) * l * x +
       μ * ((1 - h * τ + f) - (h + l) * x - (1 - h) * w) ≤ 0) :
     ∃ T v y ζ, TailInputs k (m / k) (l / m) h T v y ζ r := by
-  have hk : 0 < k := by linarith
-  have hn : 0 < 1 - k := by linarith
-  have hm : 0 < m := by linarith
-  have hδ1 : 0 < 1 - h * τ := by
-    by_contra hc; push Not at hc
-    linarith [mul_nonpos_iff.2 (Or.inl ⟨hl.le, hc⟩), mul_pos hh hf]
-  have hB : 0 < 1 - h * τ + f := by linarith
+  have hk : 0 < k := hh.trans hhk
+  have hn : 0 < 1 - k := sub_pos.mpr hk1
+  have hm : 0 < m := hl.trans hlm
+  have hδ1 : 0 < 1 - h * τ :=
+    pos_of_mul_pos_right ((mul_pos hh hf).trans hb) hl.le
+  have hB : 0 < 1 - h * τ + f := add_pos hδ1 hf
   set B := 1 - h * τ + f with hBdef
   set G := m * (1 + l) - (1 - (k - m)) * (h + l) with hGdef
   -- positivity of the metric atoms
   have hx : 0 < x := by
-    by_contra hc; push Not at hc
-    linarith [mul_nonpos_iff.2 (Or.inl ⟨(by linarith : (0:ℝ) ≤ 1 - r), hc⟩)]
-  have hw : 0 < w := by linarith [mul_pos hr0 hx]
-  have hM : 0 < M := by
-    by_contra hc; push Not at hc
-    linarith [mul_pos (by linarith : (0:ℝ) < 1 + f - J) hw,
-      mul_nonpos_iff.2 (Or.inl ⟨(by linarith : (0:ℝ) ≤ l + r), hc⟩)]
+    have hx' : 0 < (1 - r) * x := by linarith only [r1, r2, hJ0]
+    exact pos_of_mul_pos_right hx' (sub_nonneg.mpr hr1.le)
+  have hw : 0 < w := (add_pos (mul_pos hr0 hx) hJ0).trans_le r1
+  have hM : 0 < M :=
+    pos_of_mul_pos_right ((mul_pos (by linarith only [hJ1]) hw).trans_le r6)
+      (add_pos hl hr0).le
   have hNM : M < N := by
-    by_contra hc; push Not at hc
-    linarith [mul_pos hτ hw, mul_nonneg (by linarith : (0:ℝ) ≤ x - w) hw.le,
-      mul_nonneg (by linarith : (0:ℝ) ≤ x - w) hx.le, mul_nonneg hl.le (by linarith : (0:ℝ) ≤ M - N),
-      mul_nonneg hl.le (mul_nonneg (by linarith : (0:ℝ) ≤ x - w) hx.le)]
-  have hN : 0 < N := by linarith
+    have hxw := sub_nonneg.mpr r2
+    have hgap : 0 < l * (N - M) := by
+      linarith only [r4, r8, mul_pos hτ hw, mul_nonneg hxw hw.le,
+        mul_nonneg hl.le (mul_nonneg hxw hx.le)]
+    exact sub_pos.mp (pos_of_mul_pos_right hgap hl.le)
+  have hN : 0 < N := hM.trans hNM
   -- ratio variables
   obtain ⟨ζ, rfl⟩ : ∃ ζ, x = ζ * w := ⟨x / w, by field_simp⟩
   obtain ⟨j, rfl⟩ : ∃ j, N = j * M := ⟨N / M, by field_simp⟩
   obtain ⟨α, rfl⟩ : ∃ α, L = (1 + α) * M := ⟨L / M - 1, by field_simp; ring⟩
   obtain ⟨T, rfl⟩ : ∃ T, w = T * B := ⟨w / B, by field_simp⟩
   obtain ⟨v, hvM⟩ : ∃ v, v * M = B * (T * B) := ⟨B * (T * B) / M, by field_simp⟩
-  have hT : 0 < T := by
-    by_contra hc; push Not at hc
-    linarith [mul_nonpos_iff.2 (Or.inr ⟨hc, hB.le⟩)]
+  have hT : 0 < T := pos_of_mul_pos_left hw hB.le
   have hW := hw
-  have hv : 0 < v := by
-    by_contra hc; push Not at hc
-    linarith [mul_nonpos_iff.2 (Or.inr ⟨hc, hM.le⟩), mul_pos hB hW]
+  have hv : 0 < v := pos_of_mul_pos_left (hvM ▸ mul_pos hB hW) hM.le
   have hj : 1 < j := by
-    by_contra hc; push Not at hc
-    linarith [mul_le_mul_of_nonneg_right hc hM.le]
+    apply lt_of_mul_lt_mul_right _ hM.le
+    simpa only [one_mul] using hNM
   obtain ⟨y, hyj⟩ : ∃ y, y * j = 1 := ⟨1 / j, by field_simp⟩
-  have hy : 0 < y := by
-    by_contra hc; push Not at hc
-    linarith [mul_nonpos_iff.2 (Or.inr ⟨hc, (by linarith : (0:ℝ) ≤ j)⟩)]
+  have hj0 : 0 < j := zero_lt_one.trans hj
+  have hy : 0 < y := pos_of_mul_pos_left (hyj.symm ▸ zero_lt_one) hj0.le
   have hζ : 1 ≤ ζ := by
-    by_contra hc; push Not at hc
-    linarith [mul_lt_mul_of_pos_right hc hW]
+    apply le_of_mul_le_mul_right _ hW
+    simpa only [one_mul] using r2
   have hα : 0 < α := by
-    by_contra hc; push Not at hc
-    linarith [mul_nonpos_iff.2 (Or.inr ⟨hc, hM.le⟩), mul_pos hτ hW]
+    have hmul : 0 < α * M := by linarith only [r4, mul_pos hτ hW]
+    exact pos_of_mul_pos_left hmul hM.le
   have hTv : 0 < T * v := mul_pos hT hv
   -- the ratio rows
   have R1 : (k - m + l) + (k - h) * α ≤ v := by
@@ -856,7 +850,7 @@ theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDo
     rw [show x 0 - x 3 = (x 0 - x 1) - (x 3 - x 1) by abel, v0, v3, tiC_sub]
   -- the rows
   rw [d36, ti_inner_Y, hxn, hwn] at c2
-  have r1 : (s - 1) * l * xn + (t - (s - 1) * f) ≤ wn := ti_norm hYY (by linarith [c2])
+  have r1 : (s - 1) * l * xn + (t - (s - 1) * f) ≤ wn := ti_norm hYY (by linarith only [c2])
   have hTT : TT x a h c e k = tiC F R (x 5 - x 1) (-(h * (1 + c - k))) (h * (1 + c - k)) 0 := by
     unfold TT; ext i
     simp only [tiC, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
@@ -870,7 +864,7 @@ theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDo
     linarith [mul_pos (mul_pos H.hh hg) (sub_pos.2 hc)]
   rw [v3, ti_inner_Y, hxn, hwn] at c12
   have r3 : h * (1 + l) * (wn + l * xn) ≤ l * (1 - h * τ + h * f) := by
-    have q3 : a * (l * xn + 1 * wn + -f) ≤ b := ti_norm hYY (by linarith [c12])
+    have q3 : a * (l * xn + 1 * wn + -f) ≤ b := ti_norm hYY (by linarith only [c12])
     have q := mul_le_mul_of_nonneg_left q3 hl0.le
     have e1 : l * (a * (l * xn + 1 * wn + -f)) = h * (1 + l) * (l * xn + 1 * wn + -f) := by
       rw [← eal]; ring
@@ -883,13 +877,13 @@ theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDo
     exact le_of_mul_le_mul_left (ti_norm hYY q) H.hh
   rw [d02, d34, ti_inner, hNn, hMn, hLn, hxn, hwn] at c4
   have r5 : (k - (1 + c - k) * l + l) * Mn + (k - h) * (Ln - Mn) ≤ (1 - h * τ + f) * wn :=
-    ti_norm hYY (by linarith [c4])
+    ti_norm hYY (by linarith only [c4])
   rw [d56, d34, ti_inner, hNn, hMn, hLn, hxn, hwn] at hCP
-  have r6 : (1 + f - (t - (s - 1) * f)) * wn ≤ (l + (s - 1) * l) * Mn := ti_norm hYY (by linarith [hCP])
+  have r6 : (1 + f - (t - (s - 1) * f)) * wn ≤ (l + (s - 1) * l) * Mn := ti_norm hYY (by linarith only [hCP])
   rw [d46, d56, ti_inner, hNn, hMn, hLn, hxn, hwn] at hOB
   have r7 : (s - 1) * l * (l + (s - 1) * l) * Nn - (s - 1) * l * (1 + f - (t - (s - 1) * f)) * xn +
       (t - (s - 1) * f) * (l + (s - 1) * l) * xn - (t - (s - 1) * f) * (1 + f - (t - (s - 1) * f)) ≤ 0 :=
-    ti_norm hYY (by linarith [hOB])
+    ti_norm hYY (by linarith only [hOB])
   have hz : ⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ = -h * xn + h * wn + (1 - h * τ) := by
     rw [v0, ti_inner_Y, hxn, hwn]; field_simp
   have hV : (1 / h) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1)) =
@@ -898,11 +892,11 @@ theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDo
     simp only [tiC, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
     field_simp; ring
   rw [hV, v3, ti_inner, hNn, hMn, hLn, hxn, hwn] at c11
-  have r8 : Ln - Mn + (xn - wn) * wn + l * (Mn - Nn + (xn - wn) * xn) ≤ 0 := ti_norm hYY (by linarith [c11])
+  have r8 : Ln - Mn + (xn - wn) * wn + l * (Mn - Nn + (xn - wn) * xn) ≤ 0 := ti_norm hYY (by linarith only [c11])
   rw [hV, hz, v4, ti_inner, ti_inner_Y, hNn, hMn, hLn, hxn, hwn] at p2
   have r9 : h * (1 + l) * (Nn - Mn) ≤ (1 - h * τ + h * f) * (xn - wn + τ) - h * (1 + l) * xn * τ := by
     have q : a * h * (-(l * (Mn - Nn + (xn - wn) * xn))) ≤ h * (xn - wn + τ) * (b - a * (l * xn - f)) :=
-      ti_norm hYY (by linarith [p2])
+      ti_norm hYY (by linarith only [p2])
     have e1 : a * h * (-(l * (Mn - Nn + (xn - wn) * xn))) = -(h * (h * (1 + l) * (Mn - Nn + (xn - wn) * xn))) := by
       rw [← eal]; ring
     have e2 : b - a * (l * xn - f) = (1 - h * τ + h * f) - h * (1 + l) * xn := by
@@ -915,11 +909,11 @@ theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDo
   rw [d23] at c9; unfold QQ at c9
   rw [v0, v2, tiC_lin, ti_inner, hNn, hMn, hLn, hxn, hwn] at c9
   have r10 : (k * (1 - h * τ) + h * f) * ((1 + c - k) * l * xn + (1 - k) * wn) ≤
-      h * (k - (1 + c - k) * l + l) * ((1 + c - k) * l * Nn + (1 - k) * Mn) := ti_norm hYY (by linarith [c9])
+      h * (k - (1 + c - k) * l + l) * ((1 + c - k) * l * Nn + (1 - k) * Mn) := ti_norm hYY (by linarith only [c9])
   have c13' := c13 hk1
   rw [d24, d23, ti_inner, hNn, hMn, hLn, hxn, hwn] at c13'
   have r11 : ((1 + c - k) * l) ^ 2 * Nn + ((1 + c - k) * l * (1 - k) - k * ((1 + c - k) * l)) * Mn -
-      k * (1 - k) * Ln ≤ 0 := ti_norm hYY (by linarith [c13'])
+      k * (1 - k) * Ln ≤ 0 := ti_norm hYY (by linarith only [c13'])
   have hnu : ⟪x 4 - x 1, x 5 - x 1⟫ = (l * xn - f) * ⟪x 5 - x 1, x 5 - x 1⟫ := by
     rw [v4, ti_inner_Y, hxn, hwn]; ring
   have r12n : l * xn - f ≤ 0 → l * (k * Mn - ((1 + c - k) * l - l) * Nn) ≤
@@ -967,7 +961,7 @@ theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDo
   have c8' := c8 hk1
   rw [d03, v4, tiC_add_Y, ti_inner, hNn, hMn, hLn, hxn, hwn] at c8'
   have r15 : -(h + l) * l * Nn - (1 - h) * l * Mn + (1 - h * τ + f) * l * xn +
-      (lam - f) * ((1 - h * τ + f) - (h + l) * xn - (1 - h) * wn) ≤ 0 := ti_norm hYY (by linarith [c8'])
+      (lam - f) * ((1 - h * τ + f) - (h + l) * xn - (1 - h) * wn) ≤ 0 := ti_norm hYY (by linarith only [c8'])
   obtain ⟨T, v, y, ζ, hTI⟩ := tail_raw (k := k) (m := (1 + c - k) * l) (l := l) (h := h) (τ := τ) (f := f)
     (r := (s - 1) * l) (J := t - (s - 1) * f) (μ := lam - f) (x := xn) (w := wn) (N := Nn) (M := Mn) (L := Ln)
     H.hh hhk hk1 hl0 hlm hmk hf0 hτ0 hr0 hr1 hrz hb' hG hJ0 hJ1 hbaA hμ r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11

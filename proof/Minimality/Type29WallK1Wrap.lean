@@ -104,7 +104,7 @@ lemma k1_eq29_of_eq28 {ε k R Δ b1 cA cL cR : ℝ}
           Real.log_mul (mul_pos hf1_p (sq_pos_of_pos hf2_p)).ne' hf3_p.ne',
           Real.log_mul hf1_p.ne' (sq_pos_of_pos hf2_p).ne', Real.log_pow,
           show Δ + ε = ε + Δ by ring]
-      norm_num at *; linarith only [hl1, hl2, hl3]
+      norm_num; linarith only [hl1, hl2, hl3]
     have hmin_log : Real.log (min ((1 + Δ / k) * (1 + ε + Δ / k) ^ 2 * ε) ((1 + ε) ^ 2 * (Δ + ε))) ≤
         Real.log (f1 * f2 ^ 2 * f3) := by
       have hm1 := Real.log_le_log (lt_min hA hB) (min_le_left _ _)
@@ -488,14 +488,15 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
     linarith only [this]
   have hT_pos : 0 < T := by dsimp only [T]; linarith only [hR_lb, hΔ_lt1]
   have hM_pos : 0 < M := by dsimp only [M, C]; linarith only [hΔ_pos, hε_pos]
-  have hτ_lt : τ < 1 + f := by
+  have hOS_scaled : 0 < 1 - Δ * E - k * τ := by
     have h1 : 0 < h * (1 + e) - k * (1 - b) :=
       pos_of_mul_pos_right (lt_of_le_of_lt (mul_nonneg (by linarith only [ht]) (by linarith only [hK_gt_h, H.hh])) hOS') H.hs.le
     have h2 : h * (1 + e) - k * (1 - b) = h * (1 - Δ * E - k * τ) := by
       dsimp only [Δ, R, r, u, g, ε, E, τ, δ, R_of, r_of, u_of, g_of, eps_of, E_of, tau_of, del_of]
       field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
-    have h3 : 0 < 1 - Δ * E - k * τ := pos_of_mul_pos_right (by linarith only [h1, h2]) H.hh.le
-    have h4 : k * τ < 1 := by linarith only [h3, mul_pos hΔ_pos hE_pos]
+    exact pos_of_mul_pos_right (by linarith only [h1, h2]) H.hh.le
+  have hτ_lt : τ < 1 + f := by
+    have h4 : k * τ < 1 := by linarith only [hOS_scaled, mul_pos hΔ_pos hE_pos]
     have h5 : τ < 1 := by nlinarith only [h4, hk_ge, hτ_pos]
     linarith only [h5, hf_pos]
   have hS_pos : 0 < S := div_pos (by linarith only [hR_pos, hε_pos]) (by linarith only [hτ_lt])
@@ -623,11 +624,11 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
     calc s • (ε • F - f • Y_v) + t • Y_v
         = (s * ε) • F + (-s * f + t) • Y_v := by module
       _ = lam1 • F + (t - E - f) • Y_v := by rw [hsF, hsY]
+  have hz_eq : ⟪x 0 - x 1, Y_v⟫ / YY = z_val := by
+    rw [hO_eq, inner_add_left, inner_sub_left, real_inner_smul_left, real_inner_smul_left,
+        real_inner_smul_left, hPY, hFY, show ⟪Y_v, Y_v⟫ = YY from rfl]
+    dsimp only [z_val, σ, R, r, R_of, r_of]; field_simp [hYY_ne, H.hh.ne']; ring
   have hV_eq : (1 / h) • ((x 0 - x 1) - (⟪x 0 - x 1, Y_v⟫ / YY) • Y_v) = P - R • F + σ • Y_v := by
-    have hz_eq : ⟪x 0 - x 1, Y_v⟫ / YY = z_val := by
-      rw [hO_eq, inner_add_left, inner_sub_left, real_inner_smul_left, real_inner_smul_left,
-          real_inner_smul_left, hPY, hFY, show ⟪Y_v, Y_v⟫ = YY from rfl]
-      dsimp only [z_val, σ, R, r, R_of, r_of]; field_simp [hYY_ne, H.hh.ne']; ring
     rw [hz_eq, hO_eq]
     have h1 : r / h = R := rfl
     ext i; simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, z_val]
@@ -782,22 +783,21 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
   have hN0_pos : 0 < N0 := by rw [hN0_eq]; exact add_pos_of_pos_of_nonneg hN_pos (sq_nonneg x_)
   have hN0_le_D0 : N0 ≤ D0 := hN0_le.trans hF_Y_raw
   have hD0_le_p0 : D0 ≥ p0 * w := hF_Y_raw
+  have hF_lin : ∀ α β γ : ℝ, ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY := by
+    intro α β γ
+    rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
+        real_inner_smul_right, hFY]; ring
+  have hY_lin : ∀ α β γ : ℝ, ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY := by
+    intro α β γ
+    have hYF : ⟪Y_v, F⟫ = x_ * YY := by rw [real_inner_comm]; exact hFY
+    rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
+        real_inner_smul_right, hYP, hYF, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
   -- Z.V ≤ 0 and (O - Y).P ≥ 0 give L bounds (5)
   have hL_ub : L_ ≤ R * D_ + ε * (R * N_ - D_) := by
-    have hYF : ⟪Y_v, F⟫ = x_ * YY := by rw [real_inner_comm]; exact hFY
-    have hF_lin : ∀ α β γ : ℝ, ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY := by
-      intro α β γ
-      rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-          real_inner_smul_right, hFY]; ring
     have hP_lin : ∀ α β γ : ℝ, ⟪P, α • P + β • F + γ • Y_v⟫ = α * ⟪P, P⟫ + β * ⟪F, P⟫ + γ * w * YY := by
       intro α β γ
       rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
           real_inner_smul_right, real_inner_comm P F, hPY]; ring
-    have hY_lin : ∀ α β γ : ℝ, ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY := by
-      intro α β γ
-      have hYF : ⟪Y_v, F⟫ = x_ * YY := by rw [real_inner_comm]; exact hFY
-      rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-          real_inner_smul_right, hYP, hYF, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
     have h1 : ⟪Z, (1 : ℝ) • P + (-R) • F + σ • Y_v⟫ ≤ 0 := by
       have : (1 : ℝ) • P + (-R) • F + σ • Y_v = P - R • F + σ • Y_v := by module
       rw [this, ← hV_eq]; exact hZV_raw
@@ -844,19 +844,18 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
     have : 0 ≤ ε * (R * N_ - D_) := by linarith only [hL_lb, hL_ub, mul_nonneg (by linarith only [hσ_nn, hτ_pos] : 0 ≤ σ + τ) hw_pos.le]
     have : 0 ≤ R * N_ - D_ := nonneg_of_mul_nonneg_right this hε_pos
     linarith only [this]
+  have hXQ' : x 4 - x 6 = -B + (-(x_ + (t - E))) • Y_v := by
+    have : x 4 - x 6 = X - (x 6 - x 1) := by dsimp only [X]; module
+    rw [this, hX_eq, hQ_eq, hF_eq]
+    have h1' : ε - lam1 = -1 := by dsimp only [lam1]; ring
+    have h2' : -f - (t - E - f) = -(t - E) := by ring
+    calc ε • (B + x_ • Y_v) - f • Y_v - (lam1 • (B + x_ • Y_v) + (t - E - f) • Y_v)
+        = (ε - lam1) • B + ((ε - lam1) * x_ + (-f - (t - E - f))) • Y_v := by module
+      _ = -B + (-(x_ + (t - E))) • Y_v := by rw [h1', h2']; module
   have hRN0_D0_pos : 0 < R * N0 - D0 := by
     have h1 : ⟪X, (1 : ℝ) • P + (-R) • F + σ • Y_v⟫ < 0 := by
       have : (1 : ℝ) • P + (-R) • F + σ • Y_v = P - R • F + σ • Y_v := by module
       rw [this, ← hV_eq]; exact hXV_raw
-    have hF_lin : ∀ α β γ : ℝ, ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY := by
-      intro α β γ
-      rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-          real_inner_smul_right, hFY]; ring
-    have hY_lin : ∀ α β γ : ℝ, ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY := by
-      intro α β γ
-      have hYF : ⟪Y_v, F⟫ = x_ * YY := by rw [real_inner_comm]; exact hFY
-      rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-          real_inner_smul_right, hYP, hYF, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
     have hexp : ⟪X, (1 : ℝ) • P + (-R) • F + σ • Y_v⟫ =
         ε * (⟪F, P⟫ - R * ⟪F, F⟫ + σ * x_ * YY) := by
       rw [hX_eq, inner_sub_left, real_inner_smul_left, real_inner_smul_left, hF_lin, hY_lin]
@@ -900,14 +899,6 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
         rw [hQ_eq, hF_eq, inner_add_left, real_inner_smul_left, real_inner_smul_left,
             inner_add_left, real_inner_smul_left, hBY, show ⟪Y_v, Y_v⟫ = YY from rfl]
         field_simp [hYY_ne]; ring
-      have hXQ' : x 4 - x 6 = -B + (-(x_ + (t - E))) • Y_v := by
-        have : x 4 - x 6 = X - (x 6 - x 1) := by dsimp only [X]; module
-        rw [this, hX_eq, hQ_eq, hF_eq]
-        have h1' : ε - lam1 = -1 := by dsimp only [lam1]; ring
-        have h2' : -f - (t - E - f) = -(t - E) := by ring
-        calc ε • (B + x_ • Y_v) - f • Y_v - (lam1 • (B + x_ • Y_v) + (t - E - f) • Y_v)
-            = (ε - lam1) • B + ((ε - lam1) * x_ + (-f - (t - E - f))) • Y_v := by module
-          _ = -B + (-(x_ + (t - E))) • Y_v := by rw [h1', h2']; module
       have hYQ' : x 5 - x 6 = (-lam1) • B + (1 - ⟪x 6 - x 1, Y_v⟫ / YY) • Y_v := by
         have : x 5 - x 6 = Y_v - (x 6 - x 1) := by dsimp only [Y_v]; module
         rw [this, hQY_eq, hQ_eq, hF_eq]; module
@@ -1259,28 +1250,22 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
     linarith only [hdiv, hL, hRr]
   have h20a : k * (1 - Δ / R) ≤ h * (1 + ε / R) := by
     have hfΔ_le : f * Δ ≤ ε := by
-      have h1 : 0 < h * (1 + e) - k * (1 - b) :=
-        pos_of_mul_pos_right (lt_of_le_of_lt (mul_nonneg (by linarith only [ht]) (by linarith only [hK_gt_h, H.hh])) hOS') H.hs.le
-      have h2 : h * (1 + e) - k * (1 - b) = h * (1 - Δ * E - k * τ) := by
-        dsimp only [Δ, R, r, u, g, ε, E, τ, δ, R_of, r_of, u_of, g_of, eps_of, E_of, tau_of, del_of]
-        field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
-      have h3 : 0 < 1 - Δ * E - k * τ := pos_of_mul_pos_right (by linarith only [h1, h2]) H.hh.le
-      have hΔE : Δ * E < 1 := by linarith only [h3, mul_pos H.hk hτ_pos]
+      have hΔE : Δ * E < 1 := by linarith only [hOS_scaled, mul_pos H.hk hτ_pos]
       rw [hf_eq]; nlinarith only [hΔE, hε_pos]
     have h1 : h * f * (Δ / R) ≤ h * (ε / R) := by
       have h2 : f * (Δ / R) ≤ ε / R := by
         rw [← mul_div_assoc]; exact div_le_div_of_nonneg_right hfΔ_le hR_pos.le
-      nlinarith only [h2, H.hh]
+      linarith only [mul_le_mul_of_nonneg_left h2 H.hh.le]
     linarith only [h20_raw, h1]
+  have hb_scaled : 1 - δ - h * R * E = b := by
+    dsimp only [δ, R, r, E, ε, u, del_of, R_of, r_of, E_of, u_of, g_of, eps_of]
+    field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
+  have hhf_le : h * f ≤ ε / R := by
+    have h2 : h * R * E < 1 := by linarith only [H.hb, hδ_pos, hb_scaled]
+    rw [hf_eq, le_div_iff₀ hR_pos]
+    have : h * (ε * E) * R = ε * (h * R * E) := by ring
+    rw [this]; simpa only [mul_one] using mul_le_mul_of_nonneg_left h2.le hε_pos.le
   have h20b : k * (1 - Δ / R) ≤ h + (ε / R) * (Δ / R) := by
-    have hhf_le : h * f ≤ ε / R := by
-      have h1 : 1 - δ - h * R * E = b := by
-        dsimp only [δ, R, r, E, ε, u, del_of, R_of, r_of, E_of, u_of, g_of, eps_of]
-        field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
-      have h2 : h * R * E < 1 := by linarith only [H.hb, hδ_pos, h1]
-      rw [hf_eq, le_div_iff₀ hR_pos]
-      have : h * (ε * E) * R = ε * (h * R * E) := by ring
-      rw [this]; nlinarith only [h2, hε_pos]
     have h1 : h * f * (Δ / R) ≤ (ε / R) * (Δ / R) :=
       mul_le_mul_of_nonneg_right hhf_le (div_nonneg hΔ_pos.le hR_pos.le)
     linarith only [h20_raw, h1]
@@ -1349,14 +1334,6 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
     rw [le_div_iff₀ (mul_pos hR_pos (by dsimp only [lam1]; linarith only [hε_pos]))]
     dsimp only [lam1]; linarith only [h4]
   have hδ_lt_ε : δ < ε := by
-    have hhf_le : h * f ≤ ε / R := by
-      have h1 : 1 - δ - h * R * E = b := by
-        dsimp only [δ, R, r, E, ε, u, del_of, R_of, r_of, E_of, u_of, g_of, eps_of]
-        field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
-      have h2 : h * R * E < 1 := by linarith only [H.hb, hδ_pos, h1]
-      rw [hf_eq, le_div_iff₀ hR_pos]
-      have : h * (ε * E) * R = ε * (h * R * E) := by ring
-      rw [this]; nlinarith only [h2, hε_pos]
     have hδ_eq : δ = h * τ := by dsimp only [τ, tau_of, δ, del_of]; field_simp [H.hh.ne']
     have hlam_p : 0 < R * lam1 := mul_pos hR_pos (by dsimp only [lam1]; linarith only [hε_pos])
     have h1 : δ * (R * lam1) ≤ ε * (R - 1) * (h + h * f) := by
@@ -1377,16 +1354,65 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
         nlinarith only [hε_pos, hlam1_p]
       linarith only [hL, hRr]
     exact lt_of_mul_lt_mul_right (by linarith only [h1, h3]) hlam_p.le
+  have hj0_p : 0 < j0 := lt_min one_pos (div_pos H.hk hu_pos)
+  have huj0n_p : 0 < u * j0 + n := by
+    rcases le_or_gt u k with huk | hku
+    · have hj : j0 = 1 := min_eq_left ((one_le_div hu_pos).mpr huk)
+      rw [hj]; dsimp only [n]
+      have h1' : k * R - u < 1 := hΔ_lt1
+      have hkR := mul_lt_mul_of_pos_left hR_lb H.hk
+      linarith only [h1', hkR]
+    · have hj : j0 = k / u := min_eq_right ((div_le_one hu_pos).mpr hku.le)
+      rw [hj]; dsimp only [n]; field_simp [hu_pos.ne']; norm_num
+  have hDQ_p0 : Hk * T * j0 ≤ h * M * (u * j0 + n) * p0 * R := by
+    have h1 : u * N0 + n * D0 ≤ (u * j0 + n) * p0 * w / j0 := by
+      have hN0_le_j0D0 : N0 ≤ j0 * D0 := (div_le_iff₀ hD0_pos).mp hj_le_j0
+      have hn_np : n ≤ 0 := by dsimp only [n]; linarith only [hk_ge]
+      have h_j0 : j0 * (u * N0 + n * D0) ≤ (u * j0 + n) * N0 := by
+        nlinarith only [hN0_le_j0D0, hn_np]
+      have h_w : (u * j0 + n) * N0 ≤ (u * j0 + n) * (p0 * w) :=
+        mul_le_mul_of_nonneg_left hN0_le huj0n_p.le
+      rw [le_div_iff₀ hj0_p]; linarith only [h_j0, h_w]
+    have h2 : Hk * (u * (w / R) + n * w) ≤ Hk * (u * x_ + n * w) :=
+      mul_le_mul_of_nonneg_left (by nlinarith only [hx_lb, hu_pos]) hHk_pos.le
+    have h3 : u * (w / R) + n * w = T * w / R := by dsimp only [T, Δ, n]; field_simp [hR_pos.ne']; ring
+    have h4 : h * M * (u * N0 + n * D0) ≤ h * M * ((u * j0 + n) * p0 * w / j0) :=
+      mul_le_mul_of_nonneg_left h1 (mul_pos H.hh hM_pos).le
+    have h5 : Hk * (T * w / R) ≤ h * M * ((u * j0 + n) * p0 * w / j0) := by
+      rw [h3] at h2; linarith only [h2, hDQ, h4]
+    have h6 : w * (Hk * T * j0) ≤ w * (h * M * (u * j0 + n) * p0 * R) := by
+      have hmul := mul_le_mul_of_nonneg_right h5 (mul_pos hR_pos hj0_p).le
+      have hL : Hk * (T * w / R) * (R * j0) = w * (Hk * T * j0) := by
+        calc Hk * (T * w / R) * (R * j0)
+            = Hk * j0 * ((T * w / R) * R) := by ring
+          _ = Hk * j0 * (T * w) := by rw [div_mul_cancel₀ _ hR_pos.ne']
+          _ = w * (Hk * T * j0) := by ring
+      have hRr : h * M * ((u * j0 + n) * p0 * w / j0) * (R * j0) = w * (h * M * (u * j0 + n) * p0 * R) := by
+        calc h * M * ((u * j0 + n) * p0 * w / j0) * (R * j0)
+            = h * M * R * (((u * j0 + n) * p0 * w / j0) * j0) := by ring
+          _ = h * M * R * ((u * j0 + n) * p0 * w) := by rw [div_mul_cancel₀ _ hj0_p.ne']
+          _ = w * (h * M * (u * j0 + n) * p0 * R) := by ring
+      linarith only [hmul, hL, hRr]
+    exact le_of_mul_le_mul_left h6 hw_pos
+  have hHk_ratio : Hk / (k * Hsc) ≤ Hk * T * j0 / (Hsc * (u * j0 + n)) := by
+    have hle := hlam17.2
+    have hHk_eq : k * (1 - δ + h * f - h * f) + h * f = Hk := by dsimp only [Hk]; ring
+    change (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ≤
+      (k * (1 - δ + h * f - h * f) + h * f) * (R - (k * R - u)) * min 1 (k / u) /
+        (Hsc * (u * min 1 (k / u) + (1 - k))) at hle
+    rwa [hHk_eq] at hle
+  have hlam17_1 : Hk * (u * j0 + n) ≤ Hk * (k * T * j0) := by
+    have hle := (div_le_div_iff₀ (mul_pos H.hk hH_pos) (mul_pos hH_pos huj0n_p)).mp hHk_ratio
+    exact le_of_mul_le_mul_left (by linarith only [hle]) hH_pos
+  have h1δ_le : 1 - δ ≤ h * M * p0 * R := by
+    have h1 : Hk * (u * j0 + n) ≤ k * (h * M * (u * j0 + n) * p0 * R) := by
+      have hmul := mul_le_mul_of_nonneg_left hDQ_p0 H.hk.le
+      linarith only [hlam17_1, hmul]
+    have h2 : Hk ≤ k * (h * M * p0 * R) :=
+      le_of_mul_le_mul_right (by linarith only [h1]) huj0n_p
+    have h3 : k * (1 - δ) ≤ Hk := by dsimp only [Hk]; linarith only [mul_pos H.hh hf_pos]
+    exact le_of_mul_le_mul_left (by linarith only [h3, h2]) H.hk
   have h27 : (1 - ε) / (1 + ε) < a * ε := by
-    have hj0_p : 0 < j0 := lt_min one_pos (div_pos H.hk hu_pos)
-    have huj0n_p : 0 < u * j0 + n := by
-      rcases le_or_gt u k with huk | hku
-      · have hj : j0 = 1 := min_eq_left ((one_le_div hu_pos).mpr huk)
-        rw [hj]; dsimp only [n]
-        have h1' : k * R - u < 1 := by dsimp only [Δ] at hΔ_lt1; linarith only [hΔ_lt1]
-        nlinarith only [h1', hR_lb, hk_ge]
-      · have hj : j0 = k / u := min_eq_right ((div_le_one hu_pos).mpr hku.le)
-        rw [hj]; dsimp only [n]; field_simp [hu_pos.ne']; norm_num
     have hf_lt_ε : f < ε := by
       have hE_lt1 : E < 1 := by linarith only [hJ_pos, ht]
       rw [hf_eq]; nlinarith only [hE_lt1, hε_pos]
@@ -1395,53 +1421,6 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
       dsimp only [p0, lam1]
       rw [div_lt_one (by linarith only [hε_pos])]
       linarith only [hf_lt_ε, hJ_pos]
-    have hDQ_p0 : Hk * T * j0 ≤ h * M * (u * j0 + n) * p0 * R := by
-      have h1 : u * N0 + n * D0 ≤ (u * j0 + n) * p0 * w / j0 := by
-        have hN0_le_j0D0 : N0 ≤ j0 * D0 := (div_le_iff₀ hD0_pos).mp hj_le_j0
-        have hn_np : n ≤ 0 := by dsimp only [n]; linarith only [hk_ge]
-        have h_j0 : j0 * (u * N0 + n * D0) ≤ (u * j0 + n) * N0 := by
-          nlinarith only [hN0_le_j0D0, hn_np]
-        have h_w : (u * j0 + n) * N0 ≤ (u * j0 + n) * (p0 * w) :=
-          mul_le_mul_of_nonneg_left hN0_le huj0n_p.le
-        rw [le_div_iff₀ hj0_p]; linarith only [h_j0, h_w]
-      have h2 : Hk * (u * (w / R) + n * w) ≤ Hk * (u * x_ + n * w) :=
-        mul_le_mul_of_nonneg_left (by nlinarith only [hx_lb, hu_pos]) hHk_pos.le
-      have h3 : u * (w / R) + n * w = T * w / R := by dsimp only [T, Δ, n]; field_simp [hR_pos.ne']; ring
-      have h4 : h * M * (u * N0 + n * D0) ≤ h * M * ((u * j0 + n) * p0 * w / j0) :=
-        mul_le_mul_of_nonneg_left h1 (mul_pos H.hh hM_pos).le
-      have h5 : Hk * (T * w / R) ≤ h * M * ((u * j0 + n) * p0 * w / j0) := by
-        rw [h3] at h2; linarith only [h2, hDQ, h4]
-      have h6 : w * (Hk * T * j0) ≤ w * (h * M * (u * j0 + n) * p0 * R) := by
-        have hmul := mul_le_mul_of_nonneg_right h5 (mul_pos hR_pos hj0_p).le
-        have hL : Hk * (T * w / R) * (R * j0) = w * (Hk * T * j0) := by
-          calc Hk * (T * w / R) * (R * j0)
-              = Hk * j0 * ((T * w / R) * R) := by ring
-            _ = Hk * j0 * (T * w) := by rw [div_mul_cancel₀ _ hR_pos.ne']
-            _ = w * (Hk * T * j0) := by ring
-        have hRr : h * M * ((u * j0 + n) * p0 * w / j0) * (R * j0) = w * (h * M * (u * j0 + n) * p0 * R) := by
-          calc h * M * ((u * j0 + n) * p0 * w / j0) * (R * j0)
-              = h * M * R * (((u * j0 + n) * p0 * w / j0) * j0) := by ring
-            _ = h * M * R * ((u * j0 + n) * p0 * w) := by rw [div_mul_cancel₀ _ hj0_p.ne']
-            _ = w * (h * M * (u * j0 + n) * p0 * R) := by ring
-        linarith only [hmul, hL, hRr]
-      exact le_of_mul_le_mul_left h6 hw_pos
-    have hlam17_1 : Hk * (u * j0 + n) ≤ Hk * (k * T * j0) := by
-      have h1 := hlam17.2
-      have hHk_eq : k * (1 - δ + h * f - h * f) + h * f = Hk := by dsimp only [Hk]; ring
-      change (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ≤
-        (k * (1 - δ + h * f - h * f) + h * f) * (R - (k * R - u)) * min 1 (k / u) /
-          (Hsc * (u * min 1 (k / u) + (1 - k))) at h1
-      rw [hHk_eq] at h1
-      rw [div_le_div_iff₀ (mul_pos H.hk hH_pos) (mul_pos hH_pos huj0n_p)] at h1
-      exact le_of_mul_le_mul_left (by dsimp only [T, n, j0]; linarith only [h1]) hH_pos
-    have h1δ_le : 1 - δ ≤ h * M * p0 * R := by
-      have h1 : Hk * (u * j0 + n) ≤ k * (h * M * (u * j0 + n) * p0 * R) := by
-        have hmul := mul_le_mul_of_nonneg_left hDQ_p0 H.hk.le
-        linarith only [hlam17_1, hmul]
-      have h2 : Hk ≤ k * (h * M * p0 * R) :=
-        le_of_mul_le_mul_right (by linarith only [h1]) huj0n_p
-      have h3 : k * (1 - δ) ≤ Hk := by dsimp only [Hk]; linarith only [mul_pos H.hh hf_pos]
-      exact le_of_mul_le_mul_left (by linarith only [h3, h2]) H.hk
     have h_ae_lb : (1 - δ) * (R + ε) ≤ a * ε * M * p0 * R := by
       rw [hR_eq]
       have := mul_le_mul_of_nonneg_right h1δ_le (by linarith only [hR_pos, hε_pos] : 0 ≤ R + ε)
@@ -1468,23 +1447,7 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
       linarith only [hnum, h_ae_lb, h1]
     exact lt_of_mul_lt_mul_right hfin hR_pos.le
   -- Step 2: (14) + (17) → (28) → (29) → k1_bootstrap → (30) → k1_needle_close
-  have hj0_p : 0 < j0 := lt_min one_pos (div_pos H.hk hu_pos)
-  have huj0n_p : 0 < u * j0 + n := by
-    rcases le_or_gt u k with huk | hku
-    · have hj : j0 = 1 := min_eq_left ((one_le_div hu_pos).mpr huk)
-      rw [hj]; dsimp only [n]
-      have h1' : k * R - u < 1 := by dsimp only [Δ] at hΔ_lt1; linarith only [hΔ_lt1]
-      nlinarith only [h1', hR_lb, hk_ge]
-    · have hj : j0 = k / u := min_eq_right ((div_le_one hu_pos).mpr hku.le)
-      rw [hj]; dsimp only [n]; field_simp [hu_pos.ne']; norm_num
   have hΛ_ge : 1 - (k - 1) * ε / k ≤ Hk * T * j0 / (Hsc * (u * j0 + n)) := by
-    have h1 : Hk / (k * Hsc) ≤ Hk * T * j0 / (Hsc * (u * j0 + n)) := by
-      have hlt := hlam17.2
-      have hHk_eq : k * (1 - δ + h * f - h * f) + h * f = Hk := by dsimp only [Hk]; ring
-      change (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ≤
-        (k * (1 - δ + h * f - h * f) + h * f) * (R - (k * R - u)) * min 1 (k / u) /
-          (Hsc * (u * min 1 (k / u) + (1 - k))) at hlt
-      rwa [hHk_eq] at hlt
     have h2 : 1 - (k - 1) * ε / k ≤ Hk / (k * Hsc) := by
       have hhf_le_eps : h * f / Hsc ≤ ε := by
         have h6' : h * R * f / ε ≤ Hsc := by linarith only [hH_lb, mul_pos H.hh hf_pos]
@@ -1497,7 +1460,7 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
       have h3' : (k - 1) * (h * f / Hsc) / k ≤ (k - 1) * ε / k :=
         div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hhf_le_eps (by linarith only [hk_ge])) H.hk.le
       linarith only [h3']
-    exact h2.trans h1
+    exact h2.trans hHk_ratio
   have h14_raw : 4 * R * (R + ε) ^ 2 * (ε + b1) * (1 - (t - E) / (1 + f)) *
       (Hk * T * j0 / (Hsc * (u * j0 + n))) ≤ lam1 * (Δ + ε) * (Δ + 2 * ε) ^ 2 := by
     have hlam1_p : 0 < lam1 := by dsimp only [lam1]; linarith only [hε_pos]
@@ -1596,19 +1559,6 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
         ((R * (x_ / w) - 1) / (R * (N0 / D0) - 1)) * (S * (D0 / w) - 1 - ε / R) ≤ ε * (D0 / w) / w := by
       -- From hperp_raw: a * ε * (R * N0 - D0) ≤ Hsc * (σ + τ)
       have hperp_sc : a * ε * (R * N0 - D0) ≤ Hsc * (σ + τ) := by
-        have hz_eq : ⟪x 0 - x 1, Y_v⟫ / YY = z_val := by
-          rw [hO_eq, inner_add_left, inner_sub_left, real_inner_smul_left, real_inner_smul_left,
-              real_inner_smul_left, hPY, hFY, show ⟪Y_v, Y_v⟫ = YY from rfl]
-          dsimp only [z_val, σ, R, r, R_of, r_of]; field_simp [hYY_ne, H.hh.ne']; ring
-        have hF_lin : ∀ α β γ : ℝ, ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY := by
-          intro α β γ
-          rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-              real_inner_smul_right, hFY]; ring
-        have hY_lin : ∀ α β γ : ℝ, ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY := by
-          intro α β γ
-          have hYF : ⟪Y_v, F⟫ = x_ * YY := by rw [real_inner_comm]; exact hFY
-          rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-              real_inner_smul_right, hYP, hYF, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
         have hXV_eq : -⟪X, (1 / h) • ((x 0 - x 1) - (⟪x 0 - x 1, Y_v⟫ / YY) • Y_v)⟫ =
             ε * (R * N0 - D0 - σ * x_) * YY := by
           rw [hV_eq, show P - R • F + σ • Y_v = (1 : ℝ) • P + (-R) • F + σ • Y_v by module,
@@ -1688,9 +1638,9 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
     have hden_p : 0 < Hsc * (u * j0 + n) := mul_pos hH_pos huj0n_p
     have hlam1_p : 0 < lam1 := by dsimp only [lam1]; linarith only [hε_pos]
     have hSp0 : S * p0 = (R + ε) * ((1 + f - (t - E)) / (lam1 * (1 + f - τ))) := by
-      have hlam_eq : lam1 = 1 + ε := rfl
-      rw [hlam_eq]; dsimp only [S, p0]
-      field_simp [(by linarith only [hε_pos] : 1 + ε ≠ 0), (by linarith only [hτ_lt] : 1 + f - τ ≠ 0)]
+      dsimp only [S, p0, lam1]
+      simp only [div_eq_mul_inv, mul_inv_rev]
+      ring
     have hSp0_lb : (R + ε) * (1 - (t - E) / (1 + f)) / lam1 ≤ S * p0 := by
       rw [hSp0]
       have h1f_p : 0 < 1 + f := by linarith only [hf_pos]
@@ -1757,71 +1707,23 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
     have hE_lt1 : E < 1 := by linarith only [hJ_pos, ht]
     rw [hf_eq]; nlinarith only [hE_lt1, hε_pos]
   have hδ_le_b : δ ≤ h * ε * (1 - 1 / R) := by
-    have hδ_eq : δ = h * τ := by dsimp only [τ, tau_of, δ, del_of]; field_simp [H.hh.ne']
+    have hδ_eq : δ = h * τ := by
+      dsimp only [τ, tau_of, δ, del_of]
+      field_simp [H.hh.ne']
     have hlam1_p : 0 < lam1 := by dsimp only [lam1]; linarith only [hε_pos]
-    have hlam_p : 0 < R * lam1 := mul_pos hR_pos hlam1_p
-    have h1 : δ * (R * lam1) ≤ ε * (R - 1) * (h + h * f) := by
-      rw [hδ_eq]
-      have hmul := mul_le_mul_of_nonneg_left hτ_ub H.hh.le
-      have hmul2 := mul_le_mul_of_nonneg_right hmul hlam_p.le
-      have hRr : h * (ε * (R - 1) * (1 + f) / (R * lam1)) * (R * lam1) = ε * (R - 1) * (h + h * f) := by
-        rw [mul_assoc, mul_comm (ε * (R - 1) * (1 + f) / (R * lam1)) (R * lam1), mul_div_cancel₀ _ hlam_p.ne']; ring
-      linarith only [hmul2, hRr]
-    have h3 : δ * (R * lam1) ≤ ε * (R - 1) * (h * lam1) :=
-      h1.trans (mul_le_mul_of_nonneg_left (by dsimp only [lam1]; nlinarith only [hf_le_ε_b, H.hh])
-        (mul_pos hε_pos (by linarith only [hR_lb])).le)
-    have hδR : δ * R ≤ h * ε * (R - 1) :=
-      le_of_mul_le_mul_left (calc
-        lam1 * (δ * R) = δ * (R * lam1) := by ring
-        _ ≤ ε * (R - 1) * (h * lam1) := h3
-        _ = lam1 * (h * ε * (R - 1)) := by ring) hlam1_p
-    have hdiv := (le_div_iff₀ hR_pos).mpr hδR
-    rwa [show h * ε * (R - 1) / R = h * ε * (1 - 1 / R) by field_simp [hR_pos.ne']] at hdiv
+    have hnum : 0 ≤ ε * (R - 1) := mul_nonneg hε_pos.le (sub_nonneg.mpr hR_lb.le)
+    have hfrac : ε * (R - 1) * (1 + f) / (R * lam1) ≤ ε * (R - 1) / R := by
+      apply (div_le_div_iff₀ (mul_pos hR_pos hlam1_p) hR_pos).mpr
+      have hle : 1 + f ≤ lam1 := by dsimp only [lam1]; linarith only [hf_le_ε_b]
+      linarith only [mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hle hnum) hR_pos.le]
+    have hbound := mul_le_mul_of_nonneg_left (hτ_ub.trans hfrac) H.hh.le
+    rw [hδ_eq]
+    convert hbound using 1
+    field_simp [hR_pos.ne']
   have h1δ_ae_b : (1 - δ) * (R + ε) ≤ a * ε * (1 + f) * R := by
     have hM_le : M ≤ lam1 := by dsimp only [M, C, Δ, lam1]; linarith only [hΔ_lt1]
     have hp0_le : p0 ≤ (1 + f) / lam1 := by
       dsimp only [p0, lam1]; exact div_le_div_of_nonneg_right (by linarith only [hJ_pos]) (by linarith only [hε_pos])
-    have h1δ_le : 1 - δ ≤ h * M * p0 * R := by
-      have h1 : u * N0 + n * D0 ≤ (u * j0 + n) * p0 * w / j0 := by
-        have hN0_le_j0D0 : N0 ≤ j0 * D0 := (div_le_iff₀ hD0_pos).mp hj_le_j0
-        have hn_np : n ≤ 0 := by dsimp only [n]; linarith only [hk_ge]
-        have h_j0 : j0 * (u * N0 + n * D0) ≤ (u * j0 + n) * N0 := by nlinarith only [hN0_le_j0D0, hn_np]
-        have h_w : (u * j0 + n) * N0 ≤ (u * j0 + n) * (p0 * w) := mul_le_mul_of_nonneg_left hN0_le huj0n_p.le
-        rw [le_div_iff₀ hj0_p]; linarith only [h_j0, h_w]
-      have h2 : Hk * (u * (w / R) + n * w) ≤ Hk * (u * x_ + n * w) :=
-        mul_le_mul_of_nonneg_left (by nlinarith only [hx_lb, hu_pos]) hHk_pos.le
-      have h3 : u * (w / R) + n * w = T * w / R := by dsimp only [T, Δ, n]; field_simp [hR_pos.ne']; ring
-      have h4 : h * M * (u * N0 + n * D0) ≤ h * M * ((u * j0 + n) * p0 * w / j0) :=
-        mul_le_mul_of_nonneg_left h1 (mul_pos H.hh hM_pos).le
-      have h5 : Hk * (T * w / R) ≤ h * M * ((u * j0 + n) * p0 * w / j0) := by
-        rw [h3] at h2; linarith only [h2, hDQ, h4]
-      have h6 : w * (Hk * T * j0) ≤ w * (h * M * (u * j0 + n) * p0 * R) := by
-        have hmul := mul_le_mul_of_nonneg_right h5 (mul_pos hR_pos hj0_p).le
-        have hL : Hk * (T * w / R) * (R * j0) = w * (Hk * T * j0) := by
-          calc Hk * (T * w / R) * (R * j0)
-              = Hk * j0 * ((T * w / R) * R) := by ring
-            _ = Hk * j0 * (T * w) := by rw [div_mul_cancel₀ _ hR_pos.ne']
-            _ = w * (Hk * T * j0) := by ring
-        have hRr : h * M * ((u * j0 + n) * p0 * w / j0) * (R * j0) = w * (h * M * (u * j0 + n) * p0 * R) := by
-          calc h * M * ((u * j0 + n) * p0 * w / j0) * (R * j0)
-              = h * M * R * (((u * j0 + n) * p0 * w / j0) * j0) := by ring
-            _ = h * M * R * ((u * j0 + n) * p0 * w) := by rw [div_mul_cancel₀ _ hj0_p.ne']
-            _ = w * (h * M * (u * j0 + n) * p0 * R) := by ring
-        linarith only [hmul, hL, hRr]
-      have hDQ_p0 := le_of_mul_le_mul_left h6 hw_pos
-      have hlam17_1 : Hk * (u * j0 + n) ≤ Hk * (k * T * j0) := by
-        have h1' := hlam17.2
-        have hHk_eq : k * (1 - δ + h * f - h * f) + h * f = Hk := by dsimp only [Hk]; ring
-        change (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ≤
-          (k * (1 - δ + h * f - h * f) + h * f) * (R - (k * R - u)) * min 1 (k / u) /
-            (Hsc * (u * min 1 (k / u) + (1 - k))) at h1'
-        rw [hHk_eq] at h1'
-        rw [div_le_div_iff₀ (mul_pos H.hk hH_pos) (mul_pos hH_pos huj0n_p)] at h1'
-        exact le_of_mul_le_mul_left (by dsimp only [T, n, j0]; linarith only [h1']) hH_pos
-      have h1' : Hk * (u * j0 + n) ≤ k * (h * M * (u * j0 + n) * p0 * R) := by
-        linarith only [hlam17_1, mul_le_mul_of_nonneg_left hDQ_p0 H.hk.le]
-      have h2' : Hk ≤ k * (h * M * p0 * R) := le_of_mul_le_mul_right (by linarith only [h1']) huj0n_p
-      exact le_of_mul_le_mul_left (by dsimp only [Hk] at h2'; linarith only [h2', mul_pos H.hh hf_pos]) H.hk
     have hMp0 : M * p0 ≤ 1 + f := by
       calc M * p0 ≤ lam1 * ((1 + f) / lam1) := mul_le_mul hM_le hp0_le hp0_pos.le (by dsimp only [lam1]; linarith only [hε_pos])
         _ = 1 + f := mul_div_cancel₀ _ (by dsimp only [lam1]; linarith only [hε_pos])
@@ -1876,14 +1778,6 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
     exact h3.trans_le h2
   have hN_le_D_b : N_ ≤ D_ := by
     have hYB : ⟪Y_v, B⟫ = 0 := by rw [real_inner_comm]; exact hBY
-    have hXQ' : x 4 - x 6 = -B + (-(x_ + (t - E))) • Y_v := by
-      have : x 4 - x 6 = X - (x 6 - x 1) := by dsimp only [X]; module
-      rw [this, hX_eq, hQ_eq, hF_eq]
-      have h1' : ε - lam1 = -1 := by dsimp only [lam1]; ring
-      have h2' : -f - (t - E - f) = -(t - E) := by ring
-      calc ε • (B + x_ • Y_v) - f • Y_v - (lam1 • (B + x_ • Y_v) + (t - E - f) • Y_v)
-          = (ε - lam1) • B + ((ε - lam1) * x_ + (-f - (t - E - f))) • Y_v := by module
-        _ = -B + (-(x_ + (t - E))) • Y_v := by rw [h1', h2']; module
     have hYQ' : x 5 - x 6 = (-lam1) • B + (1 - (s * ν + t)) • Y_v := by
       have h1 : x 5 - x 6 = Y_v - (x 6 - x 1) := by dsimp only [Y_v]; module
       have h2 : lam1 * x_ + (t - E - f) = s * ν + t := by

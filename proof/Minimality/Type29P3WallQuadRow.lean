@@ -87,11 +87,11 @@ theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
       field_simp [hs1_pos.ne']; ring
     rw [this, lt_div_iff₀ hs1_pos]; linarith only [hgn1, H.ht]
   -- vDG3 = g * h * (1 + f - τ) > 0
-  have hv3_eq : vDG3 a b h c e k s t =
+  have hv3_eq : vDG3 a b h c e k =
       g_of c k * h * (1 + f_of c e k - tau_of a b h c e k) := by
     unfold vDG3; dsimp only [g_of, f_of, tau_of, del_of]
     field_simp [H.hh.ne', hgn]; ring
-  have hv3_pos : 0 < vDG3 a b h c e k s t := by
+  have hv3_pos : 0 < vDG3 a b h c e k := by
     rw [hv3_eq]; exact mul_pos (mul_pos hg_pos H.hh) (by linarith only [htau_lt])
   have hRstar_gt_R : R_of a h s < Rstar_of a b h c e k s := by
     have hden_pos : 0 < 1 + f_of c e k - tau_of a b h c e k := by linarith only [htau_lt]
@@ -99,8 +99,8 @@ theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
     have htau_pos : 0 < tau_of a b h c e k := div_pos hδp H.hh
     nlinarith only [hR_gt1, hε_pos, htau_pos]
   -- Common factor: vDG3 * (1 + R*/ε) = -vDG1, vDG3 * R* * E = -vDG2
-  have hv1_eq : vDG1 a b h c e k s t =
-      -(vDG3 a b h c e k s t * (1 + Rstar_of a b h c e k s / eps_of s)) := by
+  have hv1_eq : vDG1 a c e k =
+      -(vDG3 a b h c e k * (1 + Rstar_of a b h c e k s / eps_of s)) := by
     have hden_pos : 0 < 1 + f_of c e k - tau_of a b h c e k := by linarith only [htau_lt]
     have h1 : (1 + f_of c e k - tau_of a b h c e k) * (1 + Rstar_of a b h c e k s / eps_of s) =
         (1 + f_of c e k) * (1 + R_of a h s / eps_of s) := by
@@ -110,8 +110,8 @@ theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
       dsimp only [g_of, f_of, R_of, r_of, eps_of]
       field_simp [H.hh.ne', hgn, hs1_pos.ne']; ring
     rw [hv3_eq, mul_assoc, h1, ← mul_assoc, h2]; unfold vDG1; ring
-  have hv2_eq : vDG2 a b h c e k s t =
-      -(vDG3 a b h c e k s t * (Rstar_of a b h c e k s * E_of c e k s)) := by
+  have hv2_eq : vDG2 a b h e =
+      -(vDG3 a b h c e k * (Rstar_of a b h c e k s * E_of c e k s)) := by
     have hden_pos : 0 < 1 + f_of c e k - tau_of a b h c e k := by linarith only [htau_lt]
     have h1 : (1 + f_of c e k - tau_of a b h c e k) * (Rstar_of a b h c e k s * E_of c e k s) =
         (R_of a h s * (1 + f_of c e k) + eps_of s * tau_of a b h c e k) * E_of c e k s := by
@@ -122,18 +122,18 @@ theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
       field_simp [H.hh.ne', hgn, hs1_pos.ne']; ring
     rw [hv3_eq, mul_assoc, h1, h2]; unfold vDG2; ring
   -- Check the 6 strict facing signs for rows_DG
-  have hf1 : ffp a b h c e k s t (vDG1 a b h c e k s t) (vDG2 a b h c e k s t) (vDG3 a b h c e k s t) 1 < 0 := by
+  have hf1 : ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 1 < 0 := by
     rw [ffp_1, hv1_eq]
-    have h1' : vDG3 a b h c e k s t * (a - h * (1 + Rstar_of a b h c e k s / eps_of s)) < 0 := by
+    have h1' : vDG3 a b h c e k * (a - h * (1 + Rstar_of a b h c e k s / eps_of s)) < 0 := by
       have h2' : a - h * (1 + Rstar_of a b h c e k s / eps_of s) =
           -(h / eps_of s * (Rstar_of a b h c e k s - R_of a h s)) := by
         dsimp only [R_of, r_of, eps_of]; field_simp [H.hh.ne', hs1_pos.ne']; ring
       rw [h2']
-      have hpos : 0 < vDG3 a b h c e k s t * (h / eps_of s * (Rstar_of a b h c e k s - R_of a h s)) :=
+      have hpos : 0 < vDG3 a b h c e k * (h / eps_of s * (Rstar_of a b h c e k s - R_of a h s)) :=
         mul_pos hv3_pos (mul_pos (div_pos H.hh hε_pos) (by linarith only [hRstar_gt_R]))
       linarith only [hpos]
     linarith only [h1']
-  have hf4 : ffp a b h c e k s t (vDG1 a b h c e k s t) (vDG2 a b h c e k s t) (vDG3 a b h c e k s t) 4 < 0 := by
+  have hf4 : ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 4 < 0 := by
     rw [ffp_4, hv2_eq]
     have h1' : e - k * Rstar_of a b h c e k s * E_of c e k s =
         -E_of c e k s * (k * Rstar_of a b h c e k s - u_of c k s) := by
@@ -147,25 +147,25 @@ theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
         pos_of_mul_pos_right (pos_of_mul_pos_right hp1 H.hh.le) hg_pos.le
       have hu_lt_kR : u_of c k s < k * R_of a h s := (one_lt_div hu_pos).mp (by linarith only [hp2])
       nlinarith only [hu_lt_kR, hRstar_gt_R, H.hk]
-    have hpos : 0 < vDG3 a b h c e k s t * (E_of c e k s * (k * Rstar_of a b h c e k s - u_of c k s)) :=
+    have hpos : 0 < vDG3 a b h c e k * (E_of c e k s * (k * Rstar_of a b h c e k s - u_of c k s)) :=
       mul_pos hv3_pos (mul_pos hE_pos (by linarith only [hku]))
-    calc -(vDG3 a b h c e k s t * (Rstar_of a b h c e k s * E_of c e k s)) * k -
-          vDG3 a b h c e k s t * -e
-        = vDG3 a b h c e k s t * (e - k * Rstar_of a b h c e k s * E_of c e k s) := by ring
-      _ = -(vDG3 a b h c e k s t * (E_of c e k s * (k * Rstar_of a b h c e k s - u_of c k s))) := by
+    calc -(vDG3 a b h c e k * (Rstar_of a b h c e k s * E_of c e k s)) * k -
+          vDG3 a b h c e k * -e
+        = vDG3 a b h c e k * (e - k * Rstar_of a b h c e k s * E_of c e k s) := by ring
+      _ = -(vDG3 a b h c e k * (E_of c e k s * (k * Rstar_of a b h c e k s - u_of c k s))) := by
           rw [h1']; ring
       _ < 0 := by linarith only [hpos]
-  have hf7 : 0 < ffp a b h c e k s t (vDG1 a b h c e k s t) (vDG2 a b h c e k s t) (vDG3 a b h c e k s t) 7 := by
+  have hf7 : 0 < ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 7 := by
     rw [ffp_7, hv1_eq, hv2_eq]
-    have heq : -(vDG3 a b h c e k s t * (Rstar_of a b h c e k s * E_of c e k s)) * (s - 1) -
-        (-(vDG3 a b h c e k s t * (1 + Rstar_of a b h c e k s / eps_of s)) +
-          vDG3 a b h c e k s t) * t =
-        vDG3 a b h c e k s t * (Rstar_of a b h c e k s / eps_of s * (t - E_of c e k s)) := by
+    have heq : -(vDG3 a b h c e k * (Rstar_of a b h c e k s * E_of c e k s)) * (s - 1) -
+        (-(vDG3 a b h c e k * (1 + Rstar_of a b h c e k s / eps_of s)) +
+          vDG3 a b h c e k) * t =
+        vDG3 a b h c e k * (Rstar_of a b h c e k s / eps_of s * (t - E_of c e k s)) := by
       dsimp only [eps_of]; field_simp [hs1_pos.ne']; ring
-    have hpos : 0 < vDG3 a b h c e k s t * (Rstar_of a b h c e k s / eps_of s * (t - E_of c e k s)) :=
+    have hpos : 0 < vDG3 a b h c e k * (Rstar_of a b h c e k s / eps_of s * (t - E_of c e k s)) :=
       mul_pos hv3_pos (mul_pos (div_pos (by linarith only [hR_gt1, hRstar_gt_R]) hε_pos) hJ_pos)
     rw [heq]; exact hpos
-  have hf0 : ffp a b h c e k s t (vDG1 a b h c e k s t) (vDG2 a b h c e k s t) (vDG3 a b h c e k s t) 0 < 0 := by
+  have hf0 : ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 0 < 0 := by
     rw [ffp_0, hv1_eq, hv2_eq]
     have hval_at_R : (k * b + h * e) * (1 + R_of a h s / eps_of s) +
         (k * a - h * c) * (R_of a h s * E_of c e k s) - (a * e + b * c) =
@@ -195,10 +195,10 @@ theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
             (Rstar_of a b h c e k s - R_of a h s) := by ring
       linarith only [hsplit, hval_at_R, hbase_pos, hdiff]
     nlinarith only [hv3_pos, hbig]
-  have hf2 : ffp a b h c e k s t (vDG1 a b h c e k s t) (vDG2 a b h c e k s t) (vDG3 a b h c e k s t) 2 < 0 := by
-    have hid : -(ffp a b h c e k s t (vDG1 a b h c e k s t) (vDG2 a b h c e k s t) (vDG3 a b h c e k s t) 2) =
+  have hf2 : ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 2 < 0 := by
+    have hid : -(ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 2) =
         (1 - h) * (a * e + a * (1 - k) - c * (1 - b - h)) * (c + e - k + 1) +
-        vDG3 a b h c e k s t * (a * e + b * c + a * (1 - k) - c * (1 - h)) := by
+        vDG3 a b h c e k * (a * e + b * c + a * (1 - k) - c * (1 - h)) := by
       rw [ffp_2]; unfold vDG1 vDG2 vDG3; ring
     have hbr1 : 0 < a * e + a * (1 - k) - c * (1 - b - h) := by
       have := N.hE35; linarith [this]
@@ -206,10 +206,10 @@ theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
       have := N.hDG5; linarith [this]
     have hpos1 : 0 < (1 - h) * (a * e + a * (1 - k) - c * (1 - b - h)) * (c + e - k + 1) :=
       mul_pos (mul_pos (by linarith only [hh1]) hbr1) (by dsimp only [g_of] at hg_pos; linarith only [H.he, hg_pos])
-    have hpos2 : 0 < vDG3 a b h c e k s t * (a * e + b * c + a * (1 - k) - c * (1 - h)) :=
+    have hpos2 : 0 < vDG3 a b h c e k * (a * e + b * c + a * (1 - k) - c * (1 - h)) :=
       mul_pos hv3_pos hbr2
     linarith only [hid, hpos1, hpos2]
-  have hf8 : 0 < ffp a b h c e k s t (vDG1 a b h c e k s t) (vDG2 a b h c e k s t) (vDG3 a b h c e k s t) 8 := by
+  have hf8 : 0 < ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 8 := by
     have hbase_nn : 0 ≤ (1 - t) * (1 + R_of a h s / eps_of s) + s * (R_of a h s * E_of c e k s - 1) := by
       have hid : (1 - t) * (1 + R_of a h s / eps_of s) + s * (R_of a h s * E_of c e k s - 1) =
           ((1 - t) * (a * (1 + c - k)) + s * (e * (a - h) - h * (1 + c - k))) / (h * (1 + c - k)) := by
@@ -220,8 +220,8 @@ theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
       have h1' : 0 < (1 - t) / eps_of s := div_pos (by linarith only [ht]) hε_pos
       have h2' : 0 < s * E_of c e k s := mul_pos (by linarith only [hs1]) hE_pos
       linarith only [h1', h2']
-    have heq : ffp a b h c e k s t (vDG1 a b h c e k s t) (vDG2 a b h c e k s t) (vDG3 a b h c e k s t) 8 =
-        vDG3 a b h c e k s t * ((1 - t) * (1 + Rstar_of a b h c e k s / eps_of s) +
+    have heq : ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 8 =
+        vDG3 a b h c e k * ((1 - t) * (1 + Rstar_of a b h c e k s / eps_of s) +
           s * (Rstar_of a b h c e k s * E_of c e k s - 1)) := by
       rw [ffp_8, hv1_eq, hv2_eq]; ring
     have hbig : 0 < (1 - t) * (1 + Rstar_of a b h c e k s / eps_of s) +
@@ -239,15 +239,15 @@ theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
   -- Express YDG = vDG3 • (R* • F - P)
   set F : ℝ³ := (s - 1) • (x 4 - x 1) + E_of c e k s • (x 5 - x 1)
   set P : ℝ³ := x 3 - x 4
-  have hYDG_eq : YDG N a b h c e k s t =
-      vDG3 a b h c e k s t • (Rstar_of a b h c e k s • F - P) := by
+  have hYDG_eq : YDG N a b h c e k =
+      vDG3 a b h c e k • (Rstar_of a b h c e k s • F - P) := by
     unfold YDG Y
     rw [hv1_eq, hv2_eq]
     dsimp only [F, P, eps_of]
     ext i
     simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, PiLp.neg_apply, smul_eq_mul]
     field_simp [hs1_pos.ne']; ring
-  have hraw : ⟪P, YDG N a b h c e k s t⟫ ≤ 0 := by
+  have hraw : ⟪P, YDG N a b h c e k⟫ ≤ 0 := by
     dsimp only [P]; rw [show x 3 - x 4 = -(x 4 - x 3) by module, inner_neg_left, inner_sub_left]
     linarith only [h34]
   rw [hYDG_eq, real_inner_smul_right, inner_sub_right, real_inner_smul_right,

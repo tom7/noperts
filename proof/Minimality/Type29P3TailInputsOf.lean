@@ -68,7 +68,7 @@ theorem tailInputs_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGD
     have := hMH hs.le (by linarith only [hq]) hhk; linarith [mul_comm b k]
   have hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h) := by
     have := hOS hs.le hq hJ; linarith
-  have hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 := WallGN.CP_nonpos N hN hD.hOB LtN H hs ht hhk hha hHM hordS
+  have hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 := WallGN.CP_nonpos N hN hD.hOB LtN H hs hhk hha hHM hordS
   have h4' : h * (1 + c) ≤ k * a := by linarith only [hK, H.hh]
   have hδ := hWM hs hq hJ hm1ne hck.le h4' (hUU hs hq hJ)
   have hba : b < a := by

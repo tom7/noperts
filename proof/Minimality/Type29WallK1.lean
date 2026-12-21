@@ -1355,6 +1355,10 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
     have : 0 ≤ L_ := div_nonneg (real_inner_self_nonneg) hYY_pos.le
     rw [hp_eq]; positivity
   -- ρ bound: ρ ≥ 1 / √(1 + 1 / (0.916 * a)) > 0.975
+  have hL_ge_D : D_ ≤ L_ := by
+    simpa only [one_mul] using
+      (mul_le_mul_of_nonneg_right hR_lb.le hD_pos.le).trans hRD_le_L
+  have hL_pos : 0 < L_ := hD_pos.trans_le hL_ge_D
   have hρ_bd : ρ_lo ≤ √(⟪(Y - X) - (⟪Y - X, P⟫ / ⟪P, P⟫) • P,
       (Y - X) - (⟪Y - X, P⟫ / ⟪P, P⟫) • P⟫ / YY) := by
     have hPP_pos : 0 < ⟪P, P⟫ := by
@@ -1418,11 +1422,7 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
         mul_nonneg (by linarith only [hnu_neg]) (div_nonneg (sq_nonneg w) hQ_pos.le)
       linarith only [hdiff, hnn]
     have h1ν_nn : 0 ≤ 1 - ν := by linarith only [hnu_neg]
-    have hLp_pos : 0 < L_ / p_ := by
-      have hL_pos : 0 < L_ := by
-        have h1 : 0 < D_ := hD_pos
-        linarith only [hRD_le_L, mul_pos hR_pos h1]
-      exact div_pos hL_pos hQ_pos
+    have hLp_pos : 0 < L_ / p_ := div_pos hL_pos hQ_pos
     have hterm_nn : 0 ≤ (w / p_) * (⟪X, P⟫ / YY) :=
       mul_nonneg (div_nonneg hw_pos.le hQ_pos.le) hXP.1.le
     have hsq_lb : ((1 - ν) * (L_ / p_)) ^ 2 ≤ ((1 - ν) - (w / p_) * q_) ^ 2 :=
@@ -1437,16 +1437,19 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
         linarith only [h1, show ((1 - ν) * (L_ / p_)) ^ 2 = (L_ / p_) * ((1 - ν) ^ 2 * (L_ / p_)) by ring]
       exact le_of_mul_le_mul_left h2 hLp_pos
     -- Finally (1 - ν)^2 * (L_ / p_) ≥ 1 * (L_ / p_) ≥ 1 / (1 + w^2 / L_) ≥ 1 / (1 + 1 / (0.916 * a)) > 0.975^2!
-    have h1ν_ge1 : 1 ≤ (1 - ν) ^ 2 := by nlinarith only [hnu_neg]
+    have h1ν_ge1 : 1 ≤ (1 - ν) ^ 2 := by
+      simpa only [one_pow] using
+        pow_le_pow_left₀ (show (0 : ℝ) ≤ 1 from zero_le_one)
+          (show (1 : ℝ) ≤ 1 - ν by linarith only [hnu_neg]) 2
     have hwp_le : w ^ 2 / L_ ≤ 1 / ((916 : ℝ) / 1000 * a) := by
-      have hL_ge_D : D_ ≤ L_ := by nlinarith only [hRD_le_L, hR_lb, hD_pos]
-      have hL_pos : 0 < L_ := lt_of_lt_of_le hD_pos hL_ge_D
       have hDw : (916 : ℝ) / 1000 * w < D_ := (lt_div_iff₀ hw_pos).mp hDw_lb
-      have hwa : w * a ≤ 1 := (le_div_iff₀ ha_pos).mp hw_ub'
-      rw [div_le_div_iff₀ hL_pos (by positivity)]
-      nlinarith only [hL_ge_D, hDw, hwa, hw_pos, ha_pos]
+      have hden : 0 < (916 : ℝ) / 1000 * w := mul_pos (by norm_num) hw_pos
+      calc w ^ 2 / L_ ≤ w ^ 2 / ((916 : ℝ) / 1000 * w) :=
+            div_le_div_of_nonneg_left (sq_nonneg w) hden (hDw.le.trans hL_ge_D)
+        _ = w / ((916 : ℝ) / 1000) := by field_simp [hw_pos.ne']
+        _ ≤ (1 / a) / ((916 : ℝ) / 1000) := div_le_div_of_nonneg_right hw_ub' (by norm_num)
+        _ = 1 / ((916 : ℝ) / 1000 * a) := by rw [div_div, mul_comm a]
     have hLp_ge : ρ_lo ^ 2 ≤ L_ / p_ := by
-      have hL_pos : 0 < L_ := by nlinarith only [hRD_le_L, hR_lb, hD_pos]
       rw [hp_eq]
       have h1 : 1 / (1 + w ^ 2 / L_) = L_ / (L_ + w ^ 2) := by field_simp [hL_pos.ne']
       rw [← h1]
@@ -1459,7 +1462,7 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
     have hfin : ρ_lo ^ 2 ≤
         ⟪(Y - X) - (⟪Y - X, P⟫ / ⟪P, P⟫) • P,
           (Y - X) - (⟪Y - X, P⟫ / ⟪P, P⟫) • P⟫ / YY := by
-      nlinarith only [hρ2_lb, h1ν_ge1, hLp_pos, hLp_ge]
+      exact hLp_ge.trans ((le_mul_of_one_le_left hLp_pos.le h1ν_ge1).trans hρ2_lb)
     exact Real.le_sqrt_of_sq_le hfin
   have hq_eq_wXP : q_ = w - ⟪X, P⟫ / YY := by
     have hP : P = Z - X := by dsimp only [P, Z, X]; module
@@ -1485,9 +1488,8 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
     have hq_lt_w : q_ < w := by linarith only [hq_eq_wXP, hXP.1]
     have hp_ge : (916 : ℝ) / 1000 * w < p_ := by
       rw [hp_eq]
-      have hL_ge_D : D_ ≤ L_ := by nlinarith only [hRD_le_L, hR_lb, hD_pos]
       have hDw : (916 : ℝ) / 1000 * w < D_ := (lt_div_iff₀ hw_pos).mp hDw_lb
-      nlinarith only [hL_ge_D, hDw, sq_nonneg w]
+      linarith only [hL_ge_D, hDw, sq_nonneg w]
     rw [div_le_div_iff₀ hQ_pos (by norm_num)]; linarith only [hq_lt_w, hp_ge]
   -- Scaling between WallQuadRow (F) and WallNeedle (g X + e Y = u_g F):
   set B_WN := (g • X + e • Y) - (g * ν + e) • Y
@@ -1632,12 +1634,12 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
         have hmul := mul_lt_mul_of_pos_right h1lt hz_pos
         linarith only [hmul, hz_lb.1]
       linarith only [h1, h2, h3, sq_nonneg ε]
-    · nlinarith only [sq_nonneg ε]
+    · linarith only [sq_nonneg ε]
     · have : 0 ≤ k * y - C + lam1 * (k * w - C * x_ - f) := by
         have h1 : 0 ≤ k * y - C := by linarith only [hC_le_ky]
         have h2 : 0 ≤ lam1 * (k * w - C * x_ - f) := mul_nonneg (by dsimp only [lam1]; linarith only [hε_pos]) hAY_nn
         linarith only [h1, h2]
-      nlinarith only [this, sq_nonneg ε]
+      linarith only [this, sq_nonneg ε]
     · have hv_lb : -ε ≤ v := by
         have hw_eq : w = v - ν := rfl
         linarith only [hw_pos, hν_lb, hw_eq]
@@ -1647,14 +1649,14 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
       have h1 : lam1 * ε = ε + ε ^ 2 := by dsimp only [lam1]; ring
       linarith only [hy_ge1, hlam_v, h1]
     · dsimp only [lam1]; nlinarith only [hν_lb, hε_pos]
-    · nlinarith only [hε_pos, sq_nonneg ε]
+    · linarith only [hε_pos, sq_nonneg ε]
     · have hQY_lb : -ε ≤ s * ν + t := by
         have h1 : s * ν + t = (t - E) + x_ + ν := by dsimp only [x_]; ring
         have hx_nn : 0 ≤ x_ := by nlinarith only [hw_pos, hR_pos, hax1.2]
         linarith only [h1, hJ_pos, hx_nn, hν_lb]
       have : 0 ≤ lam1 * (1 + (s * ν + t)) :=
         mul_nonneg (by dsimp only [lam1]; linarith only [hε_pos]) (by linarith only [hQY_lb, hε_ub])
-      nlinarith only [this, sq_nonneg ε]
+      linarith only [this, sq_nonneg ε]
   -- Common upper bound on all 7 scaled I0 values:
   have hI0_ub_aux : ∀ {c_k : ℝ}, 1 ≤ c_k → k * y - C ≤ c_k * y → ∀ i : Fin 7,
       (match i with
@@ -1808,7 +1810,7 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
       have hpl : (L_ - y * D_) + l ^ 2 * w ≤ p_ := by
         rw [hp_eq]
         have h1 : y * D_ = l ^ 2 * w := by rw [hl_sq]; field_simp [hw_pos.ne']
-        nlinarith only [h1, sq_nonneg w]
+        linarith only [h1, sq_nonneg w]
       have hk2_mono : k ^ 2 * ((1042 : ℝ) / 1000 / ((1042 : ℝ) / 1000 + k * l ^ 2)) ≤ w_fac ^ 2 := by
         have hw_sq : w_fac ^ 2 = ((1031 : ℝ) / 1000) ^ 2 * ((1042 : ℝ) / 1000) /
             ((1042 : ℝ) / 1000 + (1031 : ℝ) / 1000 * l ^ 2) := by
@@ -1874,7 +1876,7 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
         have hmul := mul_le_mul_of_nonneg_left hinv (show 0 ≤ l + (91 : ℝ) / 1000 by linarith only [hl_lb])
         linarith only [hmul]
       have hlt1 : w_fac + μ_fac / ρ_lo < 1 := by
-        dsimp only [w_fac] at *; linarith only [hkg, hμ_le]
+        dsimp only [w_fac] at hkg ⊢; linarith only [hkg, hμ_le]
       have hρ_p : 0 < ρ_lo := by norm_num
       have := mul_lt_mul_of_pos_right hlt1 hρ_p
       rw [add_mul, div_mul_cancel₀ _ hρ_p.ne', one_mul] at this
@@ -1906,7 +1908,7 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
         have : D_ ≤ y * D_ := by nlinarith only [hy_ge1, hD_pos]
         have h2 : L_ / ((1105 : ℝ) / 1000) < D_ := (div_lt_iff₀ (by norm_num)).mpr (by linarith only [hL_lt])
         linarith only [this, h2, show (1 - 1 / ((1105 : ℝ) / 1000)) * L_ = L_ - L_ / ((1105 : ℝ) / 1000) by ring]
-      have hL_le_p : L_ ≤ p_ := by rw [hp_eq]; nlinarith only [sq_nonneg w]
+      have hL_le_p : L_ ≤ p_ := by rw [hp_eq]; linarith only [sq_nonneg w]
       have h1 : k ^ 2 ≤ ((1031 : ℝ) / 1000) ^ 2 := by nlinarith only [hk_lb, hk_ub]
       have h2 : w_fac ^ 2 = ((1031 : ℝ) / 1000) ^ 2 * (1 - 1 / ((1105 : ℝ) / 1000)) := by
         dsimp only [w_fac]; rw [mul_pow, Real.sq_sqrt (by norm_num)]
@@ -1944,7 +1946,7 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
           (by norm_num : (0 : ℝ) ≤ ((1031 : ℝ) / 1000 * ((11 : ℝ) / 10) + (91 : ℝ) / 1000) / ((916 : ℝ) / 1000))
         linarith only [hmul]
       have hlt1 : w_fac + μ_fac * E_fac / ρ_lo < 1 := by
-        dsimp only [w_fac] at *; linarith only [hkg, hμ_le]
+        dsimp only [w_fac] at hkg ⊢; linarith only [hkg, hμ_le]
       have hρ_p : 0 < ρ_lo := by norm_num
       have := mul_lt_mul_of_pos_right hlt1 hρ_p
       rw [add_mul, div_mul_cancel₀ _ hρ_p.ne', one_mul] at this
