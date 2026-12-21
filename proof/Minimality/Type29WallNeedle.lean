@@ -1125,17 +1125,22 @@ def WallNeedleN {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
     ¬ NeedlePhi (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
 set_option maxHeartbeats 600000 in
-/-- **Step 3 (`wallNeedle_of`)**: proves `WallNeedleN` from `Q58`/`Q64` antecedents via
-    `CoreRows.CoreRowsN` + `WallGN.CP_nonpos` → `needle_scalar` → `inner_length_bound` →
-    outer bounds (16)–(17) → `boxApplies_of_needle_gram` → `Minimality.isRupert_of_boxApplies`. -/
-theorem wallNeedle_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+/-- Core engine returning both `ym ≤ yp` (A191 `(12)`) and `¬ NeedlePhi` (A191 `(18)`). -/
+private theorem needle_core_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hCR : CoreRows.CoreRowsN N) :
-    WallNeedleN N := by
-  intro hs hq hJ htcse hm1ne hG hPhi
+    (hCR : CoreRows.CoreRowsN N)
+    (hs : 1 < N.s)
+    (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0)
+    (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
+    (htcse : N.t * -N.a2 ≠ N.s * -N.b2)
+    (hm1ne : (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2)
+    (hG : Guards (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t) :
+    ym_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s ≤
+      yp_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t ∧
+    ¬ NeedlePhi (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := by
   set a := -N.a0; set b := N.b0; set h := N.h0
   set c := -N.a2; set e := -N.b2; set k := N.h2
   set s := N.s; set t := N.t
@@ -1723,7 +1728,9 @@ theorem wallNeedle_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.im
           exact le_trans hqp_bd hstep
         exact le_trans (by linarith only [h1']) (le_max_left _ _)
     dsimp only [E0, E0_of]; linarith only [hneg_bd, hpos_bd]
-  -- (18): NeedlePhi → √A₀ + √B₁ < 1 → strict gap
+  -- (12) + (18): both `ym ≤ yp` and `¬ NeedlePhi`
+  refine ⟨le_trans hym_le hy_le_yp, ?_⟩
+  intro hPhi
   have hB1_eq : B1 = (E0 / ρ0 * μ_fac) ^ 2 := by
     dsimp only [B1, B1_of, E0, ρ0, μ_fac]
     rw [mul_pow, div_pow, Real.sq_sqrt hmu2_nn]
@@ -1745,5 +1752,224 @@ theorem wallNeedle_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.im
       hQ_bd hμ_bd hρ_bd hE_bd hgap_n
   exact hN.2 (Minimality.isRupert_of_boxApplies (univ.image x)
     ((not_coplanar_iff_interior_convexHull_nonempty _).mp hN.1) hBA)
+
+/-- **Step 3 (`wallNeedle_of`)**: proves `WallNeedleN` from `Q58`/`Q64` antecedents via
+    `CoreRows.CoreRowsN` + `WallGN.CP_nonpos` → `needle_scalar` → `inner_length_bound` →
+    outer bounds (16)–(17) → `boxApplies_of_needle_gram` → `Minimality.isRupert_of_boxApplies`. -/
+theorem wallNeedle_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+    (ht : N.t < 1)
+    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
+    (hCR : CoreRows.CoreRowsN N) :
+    WallNeedleN N := fun hs hq hJ htcse hm1ne hG =>
+  (needle_core_of N hN hD ht hMH hA hOS hCR hs hq hJ htcse hm1ne hG).2
+
+/-- **`wallNeedleRow_of`** (`HT494a`, `A191` `(12)`): under `Guards`, `yp < ym` is impossible. -/
+theorem wallNeedleRow_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+    (ht : N.t < 1)
+    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
+    (hCR : CoreRows.CoreRowsN N)
+    (hs : 1 < N.s)
+    (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0)
+    (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
+    (htcse : N.t * -N.a2 ≠ N.s * -N.b2)
+    (hm1ne : (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2)
+    (hG : Guards (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t) :
+    ¬ (yp_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t <
+       ym_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s) :=
+  not_lt_of_ge (needle_core_of N hN hD ht hMH hA hOS hCR hs hq hJ htcse hm1ne hG).1
+
+/-! ## Unconditional wall `WallNeedle2N` via `guards_of_walls` (`A192` §1, `HT494a`) -/
+
+/-- **`guards_of_walls`** (`A192` §1): derives every conjunct of `Guards` (`A191` `(3)`)
+    from the landed Q66 scalar walls on the main side, off the two ties. -/
+theorem guards_of_walls {a b h c e k s t : ℝ}
+    (H : Cvx a b h c e k s t) (h1 : h ≤ 1) (ht : t < 1)
+    (hs : 1 < s) (hq : a * (1 - k) - c * (1 - h) < 0)
+    (hGN : 0 < t * (c - k) - (s - 1) * e ∧ h * s < a)
+    (hδ_pos : 0 < 1 - b - (a - h) / (1 + c - k) * e)
+    (hK2S : h < k * a - h * c ∧ (k < 1 → k * b + h * e < k * a - h * c ∧ c < a))
+    (hSZS : 1 ≤ k → k * a - h * c < h * s)
+    (hFar : 1 ≤ k →
+      ((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)) ≤
+        (a - h) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)))
+    (h_t_lt_Me : 1 ≤ k → t < M_of a h c k * e) :
+    Guards a b h c e k s t := by
+  have ha : 0 < a := H.ha
+  have hb : 0 < b := H.hb
+  have hc : 0 < c := H.hc
+  have he : 0 < e := H.he
+  have hh : 0 < h := H.hh
+  have hk : 0 < k := H.hk
+  have hs_pos : 0 < s := H.hs
+  have ht_pos : 0 < t := H.ht
+  have hhk : h < k := Edge34.hk_of H h1 hq
+  -- c > k and g > 1 from WallGNN
+  have hck_pos : 0 < c - k := by
+    have : 0 < (s - 1) * e := mul_pos (by linarith only [hs]) he
+    have : 0 < t * (c - k) := by linarith only [hGN.1, this]
+    exact pos_of_mul_pos_right this ht_pos.le
+  set g := g_of c k
+  have hg1 : 1 < g := by dsimp only [g, g_of]; linarith only [hck_pos]
+  have hg_pos : 0 < g := by linarith only [hg1]
+  have hg_ne : g_of c k ≠ 0 := hg_pos.ne'
+  -- J > 0 from t(c - k) > (s - 1)e and t > 0
+  have hJ_pos : 0 < J_of c e k s t := by
+    dsimp only [J_of, σ_of, S_of, f_of]
+    have h1' : (s - 1) * e < t * g := by
+      dsimp only [g, g_of]; linarith only [hGN.1, ht_pos]
+    have h2' : (s / g_of c k - 1 / g_of c k) * e = (s - 1) * e / g_of c k := by ring
+    rw [h2', sub_pos, div_lt_iff₀ hg_pos]
+    exact h1'
+  -- σ < M from a > h * s
+  have hσM : σ_of c k s < M_of a h c k := by
+    dsimp only [σ_of, S_of, f_of, M_of, m_of]
+    have h1' : (s - 1) * h < a - h := by linarith only [hGN.2]
+    have h2' : s / g_of c k - 1 / g_of c k = (s - 1) / g_of c k := by ring
+    rw [h2', div_div, div_lt_div_iff₀ hg_pos (mul_pos hg_pos hh)]
+    nlinarith only [h1', hg_pos]
+  -- 1 < k * M from K > h (since K/h = 1 + g(kM - 1))
+  have hkM : 1 < k * M_of a h c k := by
+    have hK_eq : k * a - h * c = h * (1 + g * (k * M_of a h c k - 1)) := by
+      dsimp only [M_of, m_of, g]; field_simp [hh.ne', hg_ne]; dsimp only [g_of]; ring
+    have : 0 < h * (g * (k * M_of a h c k - 1)) := by linarith only [hK2S.1, hK_eq]
+    have : 0 < k * M_of a h c k - 1 := pos_of_mul_pos_right (pos_of_mul_pos_right this hh.le) hg_pos.le
+    linarith only [this]
+  -- δ ≥ 0 from hδ_pos
+  have hδ_nn : 0 ≤ δ_of a b h c e k := by
+    dsimp only [δ_of, m_of, g_of]; linarith only [hδ_pos]
+  -- b < a: split on k < 1 vs 1 ≤ k (A192 §1 (3)–(4))
+  have hba : b < a := by
+    rcases lt_or_ge k 1 with hk1 | hkge
+    · obtain ⟨hHK, hca⟩ := hK2S.2 hk1
+      have h1' : k * b < k * a := by
+        have hhe : 0 < h * e := mul_pos hh he
+        have hhc : 0 < h * c := mul_pos hh hc
+        linarith only [hHK, hhe, hhc]
+      exact lt_of_mul_lt_mul_left h1' hk.le
+    · -- A192 (4): D0 = (a-h)/h, Z0 = K/h < s, L = a/h - Z0 > M, kL > kM > 1
+      set D0 := (a - h) / h
+      set K := k * a - h * c
+      set L := (h * c + a * (1 - k)) / h
+      have hD0_eq : D0 = g * M_of a h c k := by
+        dsimp only [D0, M_of, m_of, g]; field_simp [hh.ne', hg_ne]
+      have hL_gt_M : M_of a h c k < L := by
+        have hK_lt_hs : K < h * s := hSZS hkge
+        have hL_eq : L = a / h - K / h := by dsimp only [L, K]; field_simp [hh.ne']; ring
+        have h2' : K / h < s := by rw [div_lt_iff₀ hh]; linarith only [hK_lt_hs]
+        have h3' : a / h - s < L := by linarith only [hL_eq, h2']
+        -- (s-1)*e < t*(g-1) < M*e*(g-1)  =>  s - 1 < M*(g - 1)  =>  a/h - s = 1 + g*M - s > M
+        have hsm1 : s - 1 < M_of a h c k * (g - 1) := by
+          have h1'' : (s - 1) * e < t * (g - 1) := by dsimp only [g, g_of]; linarith only [hGN.1]
+          have h2'' : t * (g - 1) < (M_of a h c k * e) * (g - 1) :=
+            mul_lt_mul_of_pos_right (h_t_lt_Me hkge) (by linarith only [hg1])
+          have h3'' : (s - 1) * e < (M_of a h c k * (g - 1)) * e := by linarith only [h1'', h2'']
+          exact lt_of_mul_lt_mul_right h3'' he.le
+        have h4' : M_of a h c k < a / h - s := by
+          have hah : a / h = 1 + g * M_of a h c k := by
+            dsimp only [M_of, m_of, g]; field_simp [hh.ne', hg_ne]; ring
+          linarith only [hah, hsm1]
+        linarith only [h3', h4']
+      have hkL_gt1 : 1 < k * L := by
+        have := mul_lt_mul_of_pos_left hL_gt_M hk
+        linarith only [this, hkM]
+      have hfar := hFar hkge
+      -- Exact identities from A192 §1:
+      have hL_pos : 0 < L := lt_trans (by
+        have := mul_pos hk (by
+          have : 0 < M_of a h c k := pos_of_mul_pos_right (lt_trans zero_lt_one hkM) hk.le
+          exact this)
+        exact pos_of_mul_pos_right (lt_trans zero_lt_one hkM) hk.le) hL_gt_M
+      have hD0_pos : 0 < D0 := by
+        rw [hD0_eq]
+        exact mul_pos hg_pos (pos_of_mul_pos_right (lt_trans zero_lt_one hkM) hk.le)
+      have hLHS_id : (g * (k * b + h * e) + e * K) / h =
+          g * k * b / h + e * (k * D0 + 1) := by
+        dsimp only [K, D0, g, g_of]; field_simp [hh.ne']; ring
+      have hRHS_id : (g * (h * (1 + e) - k * (1 - b)) + e * K) / h =
+          g + e - g * k * δ_of a b h c e k / h := by
+        dsimp only [δ_of, m_of, K, g]; field_simp [hh.ne', hg_ne]; dsimp only [g_of]; ring
+      have hdiv : ((g * (k * b + h * e) + e * K) / h) * L ≤
+          D0 * ((g * (h * (1 + e) - k * (1 - b)) + e * K) / h) := by
+        have h1' : ((1 + c - k) * (k * b + h * e) + e * K) * (h * c + a * (1 - k)) / h ^ 2 ≤
+            (a - h) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * K) / h ^ 2 :=
+          div_le_div_of_nonneg_right hfar (sq_pos_of_pos hh).le
+        have hL_eq : (g * (k * b + h * e) + e * K) * (h * c + a * (1 - k)) / h ^ 2 =
+            ((g * (k * b + h * e) + e * K) / h) * L := by dsimp only [L]; ring
+        have hR_eq : (a - h) * (g * (h * (1 + e) - k * (1 - b)) + e * K) / h ^ 2 =
+            D0 * ((g * (h * (1 + e) - k * (1 - b)) + e * K) / h) := by dsimp only [D0]; ring
+        rw [← hL_eq, ← hR_eq]; exact h1'
+      have hkey : g * k * L * b / h ≤ g * D0 + e * (D0 - L * (k * D0 + 1)) - g * k * D0 * δ_of a b h c e k / h := by
+        rw [hLHS_id, hRHS_id] at hdiv; linear_combination hdiv
+      have hneg_e : D0 - L * (k * D0 + 1) < 0 := by
+        have : 1 * D0 < (k * L) * D0 := mul_lt_mul_of_pos_right hkL_gt1 hD0_pos
+        linarith only [this, hL_pos]
+      have hδ_term : 0 ≤ g * k * D0 * δ_of a b h c e k / h :=
+        div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hg_pos.le hk.le) hD0_pos.le) hδ_nn) hh.le
+      have hbd : g * k * L * b / h < g * D0 := by
+        nlinarith only [hkey, he, hneg_e, hδ_term]
+      have hbh : b / h < D0 := by
+        have h1' : g * (k * L * (b / h)) < g * D0 := by
+          have : g * (k * L * (b / h)) = g * k * L * b / h := by ring
+          linarith only [hbd, this]
+        have h2' : k * L * (b / h) < D0 := lt_of_mul_lt_mul_left h1' hg_pos.le
+        have h3' : 1 * (b / h) < k * L * (b / h) := mul_lt_mul_of_pos_right hkL_gt1 (div_pos hb hh)
+        linarith only [h2', h3']
+      have : b < a - h := by
+        dsimp only [D0] at hbh; rwa [div_lt_div_iff_of_pos_right hh] at hbh
+      linarith only [this, hh]
+  exact ⟨ha, hb, hc, he, hh, hk, hs_pos, ht_pos, hs, ht, hg1, h1, hhk, hδ_nn, hJ_pos, hσM, hkM, hba⟩
+
+/-- **Unconditional parametric needle-region wall (`WallNeedle2N`, `HT494a`)**:
+    Main side, off the two ties → `¬ NeedlePhi ∧ ¬ (yp < ym)`. -/
+def WallNeedle2N {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
+  1 < N.s →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  N.t * -N.a2 ≠ N.s * -N.b2 →
+  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+    ¬ NeedlePhi (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t ∧
+    ¬ (yp_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t <
+       ym_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s)
+
+/-- **`wallNeedle2_of`**: closes `WallNeedle2N` using `guards_of_walls` + `needle_core_of`. -/
+theorem wallNeedle2_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+    (ht : N.t < 1)
+    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
+    (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsN N)
+    (hδ_of : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        0 < 1 - N.b0 - (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2)
+    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
+          (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0))
+    (hSZS : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s)
+    (hFar : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        1 ≤ N.h2 → ((1 + -N.a2 - N.h2) * (N.h2 * N.b0 + N.h0 * -N.b2) + -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)) *
+            (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) ≤
+          (-N.a0 - N.h0) * ((1 + -N.a2 - N.h2) * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)) +
+            -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)))
+    (h_t_lt_Me : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        1 ≤ N.h2 → N.t < M_of (-N.a0) N.h0 (-N.a2) N.h2 * -N.b2) :
+    WallNeedle2N N := by
+  intro hs hq hJ htcse hm1ne
+  have H := cvx_of N hD.ha2 hD.hb0
+  have h1 := Minimality.SlabH0.h0_le_one N hN hD
+  have hG := guards_of_walls H h1 ht hs hq (hGN hs hq hJ)
+    (hδ_of hs hq hJ htcse hm1ne) (hK2S hs hq hJ htcse hm1ne)
+    (hSZS hs hq hJ htcse hm1ne) (hFar hs hq hJ htcse hm1ne)
+    (h_t_lt_Me hs hq hJ htcse hm1ne)
+  have ⟨hym, hphi⟩ := needle_core_of N hN hD ht hMH hA hOS hCR hs hq hJ htcse hm1ne hG
+  exact ⟨hphi, not_lt_of_ge hym⟩
 
 end Minimality.H29.WallNeedle
