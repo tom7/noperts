@@ -8,6 +8,7 @@ public import Minimality.Type29WallJTie
 public import Minimality.Type29WallG10
 public import Minimality.Type29WallS1J
 public import Minimality.Type29WallP1
+public import Minimality.Type29M1Q0
 
 /-!
 # Type 29: the final assembly of the open statement `WallQ75.StageGOpen29Q75`
@@ -91,6 +92,7 @@ theorem stageGOpen29Q75_proof : WallQ75.StageGOpen29Q75 := by
   rcases hqle.lt_or_eq with hqlt | hq0
   swap
   · exact WallP1.openP1_of N hI hD ht hq0 hWs hWM hWA hHKC hWB hWD1
+      (fun hs hhk hk1 htie hm1 => M1Q0.m1q0_false N hI hD ht hq0 hm1 hs hhk hk1 htie hWM hWA hWG)
   have hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 := by linarith only [hqlt]
   have hhk : N.h0 < N.h2 := Edge34.hk_of H h1 hq
   by_cases hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2

@@ -433,7 +433,9 @@ theorem m1_nonneg {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (hs1 : 1 < s
 theorem openP1_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hq : -N.a0 * (1 - N.h2) = -N.a2 * (1 - N.h0))
     (hWs : Chamber.WallsN N) (hWM : ChamberMH.WallMHN N) (hWA : ChamberHA.WallHAN N) (hHKC : WallA185.WallHKCN N)
-    (hWB : ChamberB.WallBN N) (hD1 : TieD1.WallD1N N) :
+    (hWB : ChamberB.WallBN N) (hD1 : TieD1.WallD1N N)
+    (hM1Q0 : 1 < N.s → N.h0 < N.h2 → N.h2 < 1 → N.t * -N.a2 ≠ N.s * -N.b2 →
+      (1 - N.b0) * (1 + -N.a2 - N.h2) = (-N.a0 - N.h0) * -N.b2 → False) :
     False := by
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have H := cvx_of N hD.ha2 hD.hb0
@@ -481,8 +483,10 @@ theorem openP1_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
         have hWB' := hWB hs hqle hhk (by nlinarith [mul_pos H.hh H.hc, mul_pos H.ha (sub_pos.2 hk1)]) htie
         have hm0 := m1_nonneg H hs hk1 hV hWB'.2
         rcases hm0.eq_or_lt with hz | hpos
-        · -- OPEN: the exact tie `m1 = 0` (`WallBN` is silent; `RegionP1A` fails: `F1(v36) = a m1 = 0`)
-          sorry
+        · -- the exact tie `m1 = 0`: `M1Q0.m1q0_false` (supplied by the caller as `hM1Q0`)
+          refine hM1Q0 hs hhk hk1 htie ?_
+          unfold m1d at hz
+          linarith only [hz]
         · exact hRA (p1A_lam H hs hk1 hhk hha hq' hV hA1 hDD hpos)
   · by_cases hRB : ∃ lam mu, RegionP1B (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t lam mu
     · obtain ⟨lam, mu, R⟩ := hRB
