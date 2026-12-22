@@ -154,15 +154,10 @@ theorem runSeq_localMax {K L c : ℕ} [NeZero K] {s : ℝ} {z : ZMod K → ℝ}
     (fun l h1 h2 => min_lt_iff.mpr ((h.2 l (Finset.mem_Ioo.mpr ⟨by omega, h2⟩)).imp id id))
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T, general sectors and the tie.** As `isRupert_triShadow_tilt`, with
-the tilt `(-t α, s β)`: `t = s` is a mixed sector (as there), `t = -s` a
-same-sign sector (`C2` then lies on the other side of its ray). Instead of
-`s z_B < s z_A` it takes one of four modes, each with a run for
-`localMax_unique_of_run`: strict (`t = s`, `s z_B < s z_A`); `C1` rises
-strictly in `s z` to `A` (`t = s`); `C2` reversed rises strictly from `B`
-to the apex (any `t`); `C1` falls strictly from the apex (`t = -s`). The last
-three allow `z_A = z_B` ("Lemma T at the tie", cases (b) and (c)). -/
-theorem isRupert_triShadow_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+/-- Shared prefix of `isRupert_triShadow_gen` and `isRupert_triShadow_lex`: all the
+structure of the triangle shadow, up to the depth sequence `Z` and its concavity facts; the
+run condition is supplied by the continuation `hfin`. -/
+theorem triShadow_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) (t : ℝ) (ht : t = 1 ∨ t = -1) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hdz0 : dz 0 = cz 0)
     (hca : ∀ l, l < m → ca l < ca (l + 1)) (hcb : ∀ l, l < n → cb l < cb (l + 1))
@@ -178,8 +173,24 @@ theorem isRupert_triShadow_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n :
       (a = 0 → ∀ l, l < n → y ≠ oblPt O r1 r2 0 (cb (l + 1)) (dz (l + 1)) →
         y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
         t * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
-    (hmode : (t = s ∧ s * dz n < s * cz m) ∨ (t = s ∧ ∀ l, l < m → s * cz l < s * cz (l + 1)) ∨
-      (∀ j, j < n → s * dz (j + 1) < s * dz j) ∨ (t = -s ∧ ∀ l, l < m → s * cz (l + 1) < s * cz l)) :
+    (hfin : ∀ (v : ℝ³), v = oblPt 0 r1 r2 (-t * α) (s * β) 0 → ∀ (x : ZMod (m + n + 1) → ℝ³) (Z : ZMod (m + n + 1) → ℝ),
+      x = (fun i => triPt O r1 r2 m n ca cz cb dz i.val) →
+      Z = (fun i => triZ m n cz dz i.val) →
+      (∀ v : ℕ, v < m + n + 1 → ((v : ZMod (m + n + 1))).val = v) →
+      (∀ i, x i ∈ V) →
+      (∀ i j : ZMod (m + n + 1), j ≠ i → j ≠ i + 1 →
+        TiltSign (x (i + 1) - x i) (x j - x i) ez v) →
+      (∀ y ∈ V, (∀ j, y ≠ x j) → ∀ i, TiltSign (x (i + 1) - x i) (y - x i) ez v) →
+      (∀ i : ZMod (m + n + 1), ⟪x i, ez⟫ = Z i) →
+      (∀ l, l ≤ m → Z (l : ZMod (m + n + 1)) = cz l) →
+      (∀ l, m + 1 ≤ l → l ≤ m + n → Z (l : ZMod (m + n + 1)) = dz (m + n + 1 - l)) →
+      Z ((m + n + 1 : ℕ) : ZMod (m + n + 1)) = dz 0 →
+      (∀ l : ℕ, 1 ≤ l → l < m → min (s * Z ((l - 1 : ℕ) : ZMod (m + n + 1)))
+        (s * Z ((l + 1 : ℕ) : ZMod (m + n + 1))) < s * Z (l : ZMod (m + n + 1))) →
+      (∀ l : ℕ, m + 2 ≤ l → l ≤ m + (n) → t * Z (l : ZMod (m + n + 1)) <
+        max (t * Z ((l - 1 : ℕ) : ZMod (m + n + 1))) (t * Z ((l + 1 : ℕ) : ZMod (m + n + 1)))) →
+      (∀ v : ℕ, ((m + n + 1 + v : ℕ) : ZMod (m + n + 1)) = (v : ZMod (m + n + 1))) →
+      (ez : ℝ³) ≠ 0 → IsRupert V) :
     IsRupert V := by
   have hNZ : NeZero (m + n + 1) := ⟨by omega⟩
   have hval : ∀ v : ℕ, v < m + n + 1 → ((v : ZMod (m + n + 1))).val = v := fun v hv => by
@@ -410,6 +421,38 @@ theorem isRupert_triShadow_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n :
     intro v; rw [Nat.cast_add, ZMod.natCast_self, zero_add]
   have hez : (ez : ℝ³) ≠ 0 := by
     intro h; have := congrArg (fun x : ℝ³ => x 2) h; simp [ez] at this
+  exact hfin v hv x Z hx hZ hval hxV hcyc hrest (fun i => by rw [hdepth i, hZ]) hZ1 hZ2 hZk hconcZ hconvZ hw hez
+
+set_option maxHeartbeats 4000000 in
+/-- **Lemma T, general sectors and the tie.** As `isRupert_triShadow_tilt`, with
+the tilt `(-t α, s β)`: `t = s` is a mixed sector (as there), `t = -s` a
+same-sign sector (`C2` then lies on the other side of its ray). Instead of
+`s z_B < s z_A` it takes one of four modes, each with a run for
+`localMax_unique_of_run`: strict (`t = s`, `s z_B < s z_A`); `C1` rises
+strictly in `s z` to `A` (`t = s`); `C2` reversed rises strictly from `B`
+to the apex (any `t`); `C1` falls strictly from the apex (`t = -s`). The last
+three allow `z_A = z_B` ("Lemma T at the tie", cases (b) and (c)). -/
+theorem isRupert_triShadow_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+    (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) (t : ℝ) (ht : t = 1 ∨ t = -1) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
+    (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hdz0 : dz 0 = cz 0)
+    (hca : ∀ l, l < m → ca l < ca (l + 1)) (hcb : ∀ l, l < n → cb l < cb (l + 1))
+    (V : Finset ℝ³)
+    (hC1V : ∀ l, l ≤ m → oblPt O r1 r2 (ca l) 0 (cz l) ∈ V)
+    (hC2V : ∀ l, l ≤ n → oblPt O r1 r2 0 (cb l) (dz l) ∈ V)
+    (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧ 0 ≤ a ∧ 0 ≤ b ∧
+      (TiltOK (ca m) 0 (cz m) 0 (cb n) (dz n) a b z (-t * α) (s * β) ∨
+        y = oblPt O r1 r2 (ca m) 0 (cz m) ∨ y = oblPt O r1 r2 0 (cb n) (dz n)) ∧
+      (b = 0 → ∀ l, l < m → y ≠ oblPt O r1 r2 (ca l) 0 (cz l) →
+        y ≠ oblPt O r1 r2 (ca (l + 1)) 0 (cz (l + 1)) →
+        s * ((ca (l + 1) - ca l) * (z - cz l) - (cz (l + 1) - cz l) * (a - ca l)) < 0) ∧
+      (a = 0 → ∀ l, l < n → y ≠ oblPt O r1 r2 0 (cb (l + 1)) (dz (l + 1)) →
+        y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
+        t * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
+    (hmode : (t = s ∧ s * dz n < s * cz m) ∨ (t = s ∧ ∀ l, l < m → s * cz l < s * cz (l + 1)) ∨
+      (∀ j, j < n → s * dz (j + 1) < s * dz j) ∨ (t = -s ∧ ∀ l, l < m → s * cz (l + 1) < s * cz l)) :
+    IsRupert V := by
+  refine triShadow_core O r1 r2 hρ hm hn s hs t ht hα hβ ca cz cb dz hca0 hcb0 hdz0 hca hcb V hC1V hC2V hVc ?_
+  intro v hv x Z hx hZ hval hxV hcyc hrest hdepth hZ1 hZ2 hZk hconcZ hconvZ hw hez
   -- the run of the sequence lemma, by the mode
   have hrun : ∃ L c : ℕ, L < m + n + 1 ∧ RunSeq (m + n + 1) L c s Z := by
     rcases hmode with ⟨hts, hAB⟩ | ⟨hts, hinc⟩ | hFB | ⟨hts, hdec⟩
