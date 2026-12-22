@@ -54,18 +54,7 @@ local macro "rh " h:term : term =>
 theorem Frame20.ra4_tBR {x : Fin 7 → ℝ³} (F : Frame20 x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hCr : 0 < -F.S.hp*F.S.sm - F.S.km*F.S.tp + F.S.km)   :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.rFrame.dep F.rFrame.S.u_tB 0 < F.rFrame.dep F.rFrame.S.u_tB 1 ∨ F.rFrame.dep F.rFrame.S.u_tB 0 < F.rFrame.dep F.rFrame.S.u_tB 2 ∨ F.rFrame.dep F.rFrame.S.u_tB 6 < F.rFrame.dep F.rFrame.S.u_tB 1 ∨ F.rFrame.dep F.rFrame.S.u_tB 6 < F.rFrame.dep F.rFrame.S.u_tB 2) ∧ (F.rFrame.dep F.rFrame.S.u_tB 1 < F.rFrame.dep F.rFrame.S.u_tB 0 ∨ F.rFrame.dep F.rFrame.S.u_tB 2 < F.rFrame.dep F.rFrame.S.u_tB 0 ∨ F.rFrame.dep F.rFrame.S.u_tB 1 < F.rFrame.dep F.rFrame.S.u_tB 6 ∨ F.rFrame.dep F.rFrame.S.u_tB 2 < F.rFrame.dep F.rFrame.S.u_tB 6)
   · exact rupert_of_r (F.rFrame.tB (by simp only [rFrame_S, Shape20.swap]; refine pos_of_mul_pos_pos ?_ htp1; linarith only [(mul_pos hsp1 hCr), (mul_pos F.S.sm_pos rp)]) (by simp only [rFrame_S, Shape20.swap]; linarith only [hCr]) o0.1 o0.2)
   exfalso
@@ -82,18 +71,7 @@ theorem Frame20.ra4_tBR {x : Fin 7 → ℝ³} (F : Frame20 x)
 theorem Frame20.om1p {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injective x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1r : 0 < -F.S.hm*F.S.tp + F.S.hm - F.S.hp*F.S.tm) (htt : 0 ≤ F.S.tm - F.S.tp) (hom : 0 < (F.S.sm*F.S.tp - F.S.sm - F.S.tp + 1) * F.a12 + (-F.S.hp*F.S.km) * F.gg) :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 3 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 3) ∧ (F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 4 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 4)
   · exact F.tANR_any hx (by linarith only [hA1r]) o0.1 o0.2
   by_cases o1 : (F.dep F.S.u_tP 1 < F.dep F.S.u_tP 3 ∨ F.dep F.S.u_tP 1 < F.dep F.S.u_tP 6 ∨ F.dep F.S.u_tP 4 < F.dep F.S.u_tP 3 ∨ F.dep F.S.u_tP 4 < F.dep F.S.u_tP 6) ∧ (F.dep F.S.u_tP 3 < F.dep F.S.u_tP 1 ∨ F.dep F.S.u_tP 6 < F.dep F.S.u_tP 1 ∨ F.dep F.S.u_tP 3 < F.dep F.S.u_tP 4 ∨ F.dep F.S.u_tP 6 < F.dep F.S.u_tP 4)
@@ -116,18 +94,7 @@ theorem Frame20.om1p {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Inject
 theorem Frame20.om1n {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injective x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1r : 0 < -F.S.hm*F.S.tp + F.S.hm - F.S.hp*F.S.tm) (htt : 0 ≤ F.S.tm - F.S.tp) (hom : 0 < (-F.S.sm*F.S.tp + F.S.sm + F.S.tp - 1) * F.a12 + (F.S.hp*F.S.km) * F.gg) :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 3 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 3) ∧ (F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 4 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 4)
   · exact F.tANR_any hx (by linarith only [hA1r]) o0.1 o0.2
   by_cases o1 : (F.dep F.S.u_tP 1 < F.dep F.S.u_tP 3 ∨ F.dep F.S.u_tP 1 < F.dep F.S.u_tP 6 ∨ F.dep F.S.u_tP 4 < F.dep F.S.u_tP 3 ∨ F.dep F.S.u_tP 4 < F.dep F.S.u_tP 6) ∧ (F.dep F.S.u_tP 3 < F.dep F.S.u_tP 1 ∨ F.dep F.S.u_tP 6 < F.dep F.S.u_tP 1 ∨ F.dep F.S.u_tP 3 < F.dep F.S.u_tP 4 ∨ F.dep F.S.u_tP 6 < F.dep F.S.u_tP 4)
@@ -150,18 +117,7 @@ theorem Frame20.om1n {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Inject
 theorem Frame20.om1z1 {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injective x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1r : 0 < -F.S.hm*F.S.tp + F.S.hm - F.S.hp*F.S.tm) (htt : 0 ≤ F.S.tm - F.S.tp) (hom1 : 0 ≤ (F.S.sm*F.S.tp - F.S.sm - F.S.tp + 1) * F.a12 + (-F.S.hp*F.S.km) * F.gg) (hl : 0 < (F.S.km*F.S.tm) * (F.a11 - F.a12) + (-F.S.hm*F.S.sm + F.S.hm + F.S.km*F.S.tm - F.S.km) * F.a12) :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 3 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 3) ∧ (F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 4 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 4)
   · exact F.tANR_any hx (by linarith only [hA1r]) o0.1 o0.2
   by_cases o1 : (F.dep F.S.u_tP 1 < F.dep F.S.u_tP 3 ∨ F.dep F.S.u_tP 1 < F.dep F.S.u_tP 6 ∨ F.dep F.S.u_tP 4 < F.dep F.S.u_tP 3 ∨ F.dep F.S.u_tP 4 < F.dep F.S.u_tP 6) ∧ (F.dep F.S.u_tP 3 < F.dep F.S.u_tP 1 ∨ F.dep F.S.u_tP 6 < F.dep F.S.u_tP 1 ∨ F.dep F.S.u_tP 3 < F.dep F.S.u_tP 4 ∨ F.dep F.S.u_tP 6 < F.dep F.S.u_tP 4)
@@ -184,18 +140,7 @@ theorem Frame20.om1z1 {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injec
 theorem Frame20.om1z2 {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injective x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1r : 0 < -F.S.hm*F.S.tp + F.S.hm - F.S.hp*F.S.tm) (htt : 0 ≤ F.S.tm - F.S.tp) (hl : 0 < (-F.S.km*F.S.tm) * (F.a11 - F.a12) + (F.S.hm*F.S.sm - F.S.hm - F.S.km*F.S.tm + F.S.km) * F.a12) :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 3 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 3) ∧ (F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 4 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 4)
   · exact F.tANR_any hx (by linarith only [hA1r]) o0.1 o0.2
   by_cases o1 : (F.dep F.S.u_tP 1 < F.dep F.S.u_tP 3 ∨ F.dep F.S.u_tP 1 < F.dep F.S.u_tP 6 ∨ F.dep F.S.u_tP 4 < F.dep F.S.u_tP 3 ∨ F.dep F.S.u_tP 4 < F.dep F.S.u_tP 6) ∧ (F.dep F.S.u_tP 3 < F.dep F.S.u_tP 1 ∨ F.dep F.S.u_tP 6 < F.dep F.S.u_tP 1 ∨ F.dep F.S.u_tP 3 < F.dep F.S.u_tP 4 ∨ F.dep F.S.u_tP 6 < F.dep F.S.u_tP 4)
@@ -218,18 +163,7 @@ theorem Frame20.om1z2 {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injec
 theorem Frame20.om2a {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injective x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1 : 0 < F.S.hm*F.S.tp - F.S.hm + F.S.hp*F.S.tm) (hVp : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.tm - F.S.kp*F.S.tm) (hVW : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.sp + F.S.hp*F.S.tm - F.S.hp - F.S.kp*F.S.tm + F.S.kp) (hWp : 0 ≤ -F.S.hp*F.S.sp + F.S.hp - F.S.kp) :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_tA 0 < F.dep F.S.u_tA 6 ∨ F.dep F.S.u_tA 0 < F.dep F.S.u_tA 5 ∨ F.dep F.S.u_tA 4 < F.dep F.S.u_tA 6 ∨ F.dep F.S.u_tA 4 < F.dep F.S.u_tA 5) ∧ (F.dep F.S.u_tA 6 < F.dep F.S.u_tA 0 ∨ F.dep F.S.u_tA 5 < F.dep F.S.u_tA 0 ∨ F.dep F.S.u_tA 6 < F.dep F.S.u_tA 4 ∨ F.dep F.S.u_tA 5 < F.dep F.S.u_tA 4)
   · exact F.tA (by linarith only [hA1]) o0.1 o0.2
   by_cases o1 : (F.dep F.S.u_vN4 0 < F.dep F.S.u_vN4 3 ∨ F.dep F.S.u_vN4 0 < F.dep F.S.u_vN4 6 ∨ F.dep F.S.u_vN4 4 < F.dep F.S.u_vN4 3 ∨ F.dep F.S.u_vN4 4 < F.dep F.S.u_vN4 6) ∧ (F.dep F.S.u_vN4 3 < F.dep F.S.u_vN4 0 ∨ F.dep F.S.u_vN4 6 < F.dep F.S.u_vN4 0 ∨ F.dep F.S.u_vN4 3 < F.dep F.S.u_vN4 4 ∨ F.dep F.S.u_vN4 6 < F.dep F.S.u_vN4 4)
@@ -252,18 +186,7 @@ theorem Frame20.om2a {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Inject
 theorem Frame20.om2b {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injective x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1 : 0 < F.S.hm*F.S.tp - F.S.hm + F.S.hp*F.S.tm) (hVp : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.tm - F.S.kp*F.S.tm) (hVW : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.sp + F.S.hp*F.S.tm - F.S.hp - F.S.kp*F.S.tm + F.S.kp) (htt : 0 ≤ F.S.tm - F.S.tp) :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_tA 0 < F.dep F.S.u_tA 6 ∨ F.dep F.S.u_tA 0 < F.dep F.S.u_tA 5 ∨ F.dep F.S.u_tA 4 < F.dep F.S.u_tA 6 ∨ F.dep F.S.u_tA 4 < F.dep F.S.u_tA 5) ∧ (F.dep F.S.u_tA 6 < F.dep F.S.u_tA 0 ∨ F.dep F.S.u_tA 5 < F.dep F.S.u_tA 0 ∨ F.dep F.S.u_tA 6 < F.dep F.S.u_tA 4 ∨ F.dep F.S.u_tA 5 < F.dep F.S.u_tA 4)
   · exact F.tA (by linarith only [hA1]) o0.1 o0.2
   by_cases o1 : (F.dep F.S.u_vN4 0 < F.dep F.S.u_vN4 3 ∨ F.dep F.S.u_vN4 0 < F.dep F.S.u_vN4 6 ∨ F.dep F.S.u_vN4 4 < F.dep F.S.u_vN4 3 ∨ F.dep F.S.u_vN4 4 < F.dep F.S.u_vN4 6) ∧ (F.dep F.S.u_vN4 3 < F.dep F.S.u_vN4 0 ∨ F.dep F.S.u_vN4 6 < F.dep F.S.u_vN4 0 ∨ F.dep F.S.u_vN4 3 < F.dep F.S.u_vN4 4 ∨ F.dep F.S.u_vN4 6 < F.dep F.S.u_vN4 4)
@@ -286,18 +209,7 @@ theorem Frame20.om2b {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Inject
 theorem Frame20.om3p {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injective x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1r : 0 < -F.S.hm*F.S.tp + F.S.hm - F.S.hp*F.S.tm) (hVp : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.tm - F.S.kp*F.S.tm) (hVW : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.sp + F.S.hp*F.S.tm - F.S.hp - F.S.kp*F.S.tm + F.S.kp) (hWp : 0 ≤ -F.S.hp*F.S.sp + F.S.hp - F.S.kp) (hom : 0 < (F.S.sm*F.S.tp - F.S.sm - F.S.tp + 1) * F.a12 + (-F.S.hp*F.S.km) * F.gg)  :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 3 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 3) ∧ (F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 4 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 4)
   · exact F.tANR_any hx (by linarith only [hA1r]) o0.1 o0.2
   by_cases o1 : (F.dep F.S.u_vN4 0 < F.dep F.S.u_vN4 3 ∨ F.dep F.S.u_vN4 0 < F.dep F.S.u_vN4 6 ∨ F.dep F.S.u_vN4 4 < F.dep F.S.u_vN4 3 ∨ F.dep F.S.u_vN4 4 < F.dep F.S.u_vN4 6) ∧ (F.dep F.S.u_vN4 3 < F.dep F.S.u_vN4 0 ∨ F.dep F.S.u_vN4 6 < F.dep F.S.u_vN4 0 ∨ F.dep F.S.u_vN4 3 < F.dep F.S.u_vN4 4 ∨ F.dep F.S.u_vN4 6 < F.dep F.S.u_vN4 4)
@@ -329,18 +241,7 @@ theorem Frame20.om3p {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Inject
 theorem Frame20.om3n {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injective x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1r : 0 < -F.S.hm*F.S.tp + F.S.hm - F.S.hp*F.S.tm) (hVp : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.tm - F.S.kp*F.S.tm) (hVW : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.sp + F.S.hp*F.S.tm - F.S.hp - F.S.kp*F.S.tm + F.S.kp) (hWp : 0 ≤ -F.S.hp*F.S.sp + F.S.hp - F.S.kp) (hom : 0 < (-F.S.sm*F.S.tp + F.S.sm + F.S.tp - 1) * F.a12 + (F.S.hp*F.S.km) * F.gg)  :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 3 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 3) ∧ (F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 4 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 4)
   · exact F.tANR_any hx (by linarith only [hA1r]) o0.1 o0.2
   by_cases o1 : (F.dep F.S.u_vN4 0 < F.dep F.S.u_vN4 3 ∨ F.dep F.S.u_vN4 0 < F.dep F.S.u_vN4 6 ∨ F.dep F.S.u_vN4 4 < F.dep F.S.u_vN4 3 ∨ F.dep F.S.u_vN4 4 < F.dep F.S.u_vN4 6) ∧ (F.dep F.S.u_vN4 3 < F.dep F.S.u_vN4 0 ∨ F.dep F.S.u_vN4 6 < F.dep F.S.u_vN4 0 ∨ F.dep F.S.u_vN4 3 < F.dep F.S.u_vN4 4 ∨ F.dep F.S.u_vN4 6 < F.dep F.S.u_vN4 4)
@@ -372,18 +273,7 @@ theorem Frame20.om3n {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Inject
 theorem Frame20.om3z1 {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injective x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1r : 0 < -F.S.hm*F.S.tp + F.S.hm - F.S.hp*F.S.tm) (hVp : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.tm - F.S.kp*F.S.tm) (hVW : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.sp + F.S.hp*F.S.tm - F.S.hp - F.S.kp*F.S.tm + F.S.kp) (hWp : 0 ≤ -F.S.hp*F.S.sp + F.S.hp - F.S.kp) (hom1 : 0 ≤ (F.S.sm*F.S.tp - F.S.sm - F.S.tp + 1) * F.a12 + (-F.S.hp*F.S.km) * F.gg) (hl : 0 < (F.S.km*F.S.tm) * (F.a11 - F.a12) + (-F.S.hm*F.S.sm + F.S.hm + F.S.km*F.S.tm - F.S.km) * F.a12)  :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 3 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 3) ∧ (F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 4 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 4)
   · exact F.tANR_any hx (by linarith only [hA1r]) o0.1 o0.2
   by_cases o1 : (F.dep F.S.u_vN4 0 < F.dep F.S.u_vN4 3 ∨ F.dep F.S.u_vN4 0 < F.dep F.S.u_vN4 6 ∨ F.dep F.S.u_vN4 4 < F.dep F.S.u_vN4 3 ∨ F.dep F.S.u_vN4 4 < F.dep F.S.u_vN4 6) ∧ (F.dep F.S.u_vN4 3 < F.dep F.S.u_vN4 0 ∨ F.dep F.S.u_vN4 6 < F.dep F.S.u_vN4 0 ∨ F.dep F.S.u_vN4 3 < F.dep F.S.u_vN4 4 ∨ F.dep F.S.u_vN4 6 < F.dep F.S.u_vN4 4)
@@ -415,18 +305,7 @@ theorem Frame20.om3z1 {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injec
 theorem Frame20.om3z2 {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injective x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1r : 0 < -F.S.hm*F.S.tp + F.S.hm - F.S.hp*F.S.tm) (hVp : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.tm - F.S.kp*F.S.tm) (hVW : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.sp + F.S.hp*F.S.tm - F.S.hp - F.S.kp*F.S.tm + F.S.kp) (hWp : 0 ≤ -F.S.hp*F.S.sp + F.S.hp - F.S.kp) (hl : 0 < (-F.S.km*F.S.tm) * (F.a11 - F.a12) + (F.S.hm*F.S.sm - F.S.hm - F.S.km*F.S.tm + F.S.km) * F.a12)  :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 3 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 6 ∨ F.dep F.S.u_tANR 4 < F.dep F.S.u_tANR 3) ∧ (F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 0 ∨ F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 4 ∨ F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 4)
   · exact F.tANR_any hx (by linarith only [hA1r]) o0.1 o0.2
   by_cases o1 : (F.dep F.S.u_vN4 0 < F.dep F.S.u_vN4 3 ∨ F.dep F.S.u_vN4 0 < F.dep F.S.u_vN4 6 ∨ F.dep F.S.u_vN4 4 < F.dep F.S.u_vN4 3 ∨ F.dep F.S.u_vN4 4 < F.dep F.S.u_vN4 6) ∧ (F.dep F.S.u_vN4 3 < F.dep F.S.u_vN4 0 ∨ F.dep F.S.u_vN4 6 < F.dep F.S.u_vN4 0 ∨ F.dep F.S.u_vN4 3 < F.dep F.S.u_vN4 4 ∨ F.dep F.S.u_vN4 6 < F.dep F.S.u_vN4 4)
@@ -458,18 +337,7 @@ theorem Frame20.om3z2 {x : Fin 7 → ℝ³} (F : Frame20 x) (hx : Function.Injec
 theorem Frame20.famA1 {x : Fin 7 → ℝ³} (F : Frame20 x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1 : 0 < F.S.hm*F.S.tp - F.S.hm + F.S.hp*F.S.tm) (hg : 0 < (F.S.tp^2 - F.S.tp) * (F.a11 - F.a12) + (F.S.tp^2 - 2*F.S.tp + 1) * F.a12 + (F.S.hp^2) * F.gg)   :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_tA 0 < F.dep F.S.u_tA 6 ∨ F.dep F.S.u_tA 0 < F.dep F.S.u_tA 5 ∨ F.dep F.S.u_tA 4 < F.dep F.S.u_tA 6 ∨ F.dep F.S.u_tA 4 < F.dep F.S.u_tA 5) ∧ (F.dep F.S.u_tA 6 < F.dep F.S.u_tA 0 ∨ F.dep F.S.u_tA 5 < F.dep F.S.u_tA 0 ∨ F.dep F.S.u_tA 6 < F.dep F.S.u_tA 4 ∨ F.dep F.S.u_tA 5 < F.dep F.S.u_tA 4)
   · exact F.tA (by linarith only [hA1]) o0.1 o0.2
   exfalso
@@ -485,18 +353,7 @@ theorem Frame20.famA1 {x : Fin 7 → ℝ³} (F : Frame20 x)
 theorem Frame20.famA2 {x : Fin 7 → ℝ³} (F : Frame20 x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1 : 0 < F.S.hm*F.S.tp - F.S.hm + F.S.hp*F.S.tm) (hA2 : 0 < F.S.hm*F.S.sm*F.S.tp + F.S.hp*F.S.sm*F.S.tm - F.S.km*F.S.tm) (hA3 : 0 < -F.S.hm*F.S.sm*F.S.tp + F.S.hm - F.S.hp*F.S.sm*F.S.tm + F.S.hp*F.S.sm + F.S.km*F.S.tm - F.S.km) (hg : 0 ≤ (-F.S.tp^2 + F.S.tp) * (F.a11 - F.a12) + (-F.S.tp^2 + 2*F.S.tp - 1) * F.a12 + (-F.S.hp^2) * F.gg)   :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_yT2 1 < F.dep F.S.u_yT2 3 ∨ F.dep F.S.u_yT2 1 < F.dep F.S.u_yT2 0 ∨ F.dep F.S.u_yT2 2 < F.dep F.S.u_yT2 0 ∨ F.dep F.S.u_yT2 2 < F.dep F.S.u_yT2 5) ∧ (F.dep F.S.u_yT2 0 < F.dep F.S.u_yT2 1 ∨ F.dep F.S.u_yT2 0 < F.dep F.S.u_yT2 2 ∨ F.dep F.S.u_yT2 5 < F.dep F.S.u_yT2 2 ∨ F.dep F.S.u_yT2 5 < F.dep F.S.u_yT2 3) ∧ (F.dep F.S.u_yT2 2 < F.dep F.S.u_yT2 0 ∨ F.dep F.S.u_yT2 2 < F.dep F.S.u_yT2 5 ∨ F.dep F.S.u_yT2 3 < F.dep F.S.u_yT2 5 ∨ F.dep F.S.u_yT2 3 < F.dep F.S.u_yT2 1) ∧ (F.dep F.S.u_yT2 5 < F.dep F.S.u_yT2 2 ∨ F.dep F.S.u_yT2 5 < F.dep F.S.u_yT2 3 ∨ F.dep F.S.u_yT2 1 < F.dep F.S.u_yT2 3 ∨ F.dep F.S.u_yT2 1 < F.dep F.S.u_yT2 0) ∧ (F.dep F.S.u_yT2 3 < F.dep F.S.u_yT2 5 ∨ F.dep F.S.u_yT2 3 < F.dep F.S.u_yT2 1 ∨ F.dep F.S.u_yT2 0 < F.dep F.S.u_yT2 1 ∨ F.dep F.S.u_yT2 0 < F.dep F.S.u_yT2 2)
   · exact F.yT2 (by linarith only [hA2]) (by linarith only [hA3]) o0.1 o0.2.1 o0.2.2.1 o0.2.2.2.1 o0.2.2.2.2
   exfalso
@@ -515,18 +372,7 @@ theorem Frame20.famA2 {x : Fin 7 → ℝ³} (F : Frame20 x)
 theorem Frame20.famE {x : Fin 7 → ℝ³} (F : Frame20 x)
     (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (hA1 : 0 < F.S.hm*F.S.tp - F.S.hm + F.S.hp*F.S.tm) (hA1R : 0 < F.S.km*F.S.sp + F.S.kp*F.S.sm - F.S.kp) (hA2f : 0 ≤ -F.S.hm*F.S.sm*F.S.tp - F.S.hp*F.S.sm*F.S.tm + F.S.km*F.S.tm) (hA2Rf : 0 ≤ F.S.hp*F.S.sp - F.S.km*F.S.sp*F.S.tp - F.S.kp*F.S.sm*F.S.tp)   :
     IsRupert (Finset.univ.image x) := by
-  have hal : 0 < F.a11 - F.a12 := sub_pos.2 hα
-  have hbe : 0 < F.a22 - F.a12 := sub_pos.2 hβ
-  have hga : 0 < F.a12 := F.A12_pos
-  have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨hal, hbe, hga, hde, htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.pos_facts hα hβ
   by_cases o0 : (F.dep F.S.u_eXb 0 < F.dep F.S.u_eXb 5 ∨ F.dep F.S.u_eXb 0 < F.dep F.S.u_eXb 6 ∨ F.dep F.S.u_eXb 4 < F.dep F.S.u_eXb 5 ∨ F.dep F.S.u_eXb 4 < F.dep F.S.u_eXb 6) ∧ (F.dep F.S.u_eXb 5 < F.dep F.S.u_eXb 0 ∨ F.dep F.S.u_eXb 6 < F.dep F.S.u_eXb 0 ∨ F.dep F.S.u_eXb 5 < F.dep F.S.u_eXb 4 ∨ F.dep F.S.u_eXb 6 < F.dep F.S.u_eXb 4)
   · exact F.eXb (by linarith only [hA2Rf, (mul_pos F.S.tp_pos hA1R)]) (by linarith only [hA2f, (mul_pos F.S.sm_pos hA1)]) o0.1 o0.2
   exfalso

@@ -3,6 +3,7 @@ module
 public import Minimality.CaseC20Bridge
 public import Minimality.CaseC20ST
 public import Minimality.CaseC20NR
+public import Minimality.CaseC20Pos
 
 @[expose] public section
 
@@ -47,14 +48,7 @@ end Shape20
 
 theorem tA_cyc (S : Shape20) :
     Cyc4 1 S.u_tA S.w_tA (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 0, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_tA]; left; linarith [(mul_pos htp1 S.km_pos), (mul_pos hsm1 S.hp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_tA]; left; linarith [S.hp_pos]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_tA]; left; linarith [(mul_pos htp1 S.km_pos)]),
@@ -66,14 +60,7 @@ theorem tA_cyc (S : Shape20) :
 
 theorem tA_rest1 (S : Shape20) :
     Rest4 1 S.u_tA S.w_tA (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_tA]; right; refine ⟨by ring, ?_⟩; linarith [S.hp_pos]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_tA]; left; linarith [(mul_pos htp1 S.km_pos), (mul_pos hsm1 S.hp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_tA]; left; linarith [(mul_pos S.sm_pos S.hp_pos)]),
@@ -81,14 +68,7 @@ theorem tA_rest1 (S : Shape20) :
 
 theorem tA_rest2 (S : Shape20) :
     Rest4 1 S.u_tA S.w_tA (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 0, 0⟩ ⟨0, S.sp, S.kp⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_tA]; left; linarith [rp]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_tA]; left; linarith [(mul_pos (mul_pos htp1 hsp1) S.km_pos), (mul_pos (mul_pos htp1 hsm1) S.kp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_tA]; left; linarith [(mul_pos (mul_pos htp1 S.sp_pos) S.km_pos), (mul_pos (mul_pos htp1 S.sm_pos) S.kp_pos)]),
@@ -96,14 +76,7 @@ theorem tA_rest2 (S : Shape20) :
 
 theorem tA_rest3 (S : Shape20) (hA1 : 0 < S.hm*S.tp - S.hm + S.hp*S.tm) :
     Rest4 1 S.u_tA S.w_tA (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 0, 0⟩ ⟨S.tm, 0, -S.hm⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_tA]; left; linarith [(mul_pos htp1 S.hm_pos), (mul_pos htm1 S.hp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_tA]; left; linarith [(mul_pos htp1 S.km_pos), (mul_pos hsm1 hA1)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_tA]; left; linarith [(mul_pos S.sm_pos hA1)]),
@@ -113,14 +86,7 @@ theorem tA_rest3 (S : Shape20) (hA1 : 0 < S.hm*S.tp - S.hm + S.hp*S.tm) :
 theorem Frame20.tA {x : Fin 7 → ℝ³} (F : Frame20 x) (hA1 : 0 < F.S.hm*F.S.tp - F.S.hm + F.S.hp*F.S.tm)
     (hA : F.dep F.S.u_tA 0 < F.dep F.S.u_tA 6 ∨ F.dep F.S.u_tA 0 < F.dep F.S.u_tA 5 ∨ F.dep F.S.u_tA 4 < F.dep F.S.u_tA 6 ∨ F.dep F.S.u_tA 4 < F.dep F.S.u_tA 5) (hB : F.dep F.S.u_tA 6 < F.dep F.S.u_tA 0 ∨ F.dep F.S.u_tA 5 < F.dep F.S.u_tA 0 ∨ F.dep F.S.u_tA 6 < F.dep F.S.u_tA 4 ∨ F.dep F.S.u_tA 5 < F.dep F.S.u_tA 4) :
     IsRupert (Finset.univ.image x) := by
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.S.pos_facts
   refine F.toFrame7.rim4 0 6 4 5 _ _ _ _ (F.ptC_0) (F.ptC_6) (F.ptC_4) (F.ptC_5) 1 F.S.u_tA F.S.w_tA (Or.inl (by simp only [Shape20.u_tA]; intro h0; linarith [htp1, h0]))
     (tA_cyc F.S) ?_ ?_ ?_
   · intro j' h0 h1 h2 h3
@@ -148,14 +114,7 @@ end Shape20
 
 theorem tP_cyc (S : Shape20) (hA1 : 0 < -S.hm*S.tp + S.hm - S.hp*S.tm) :
     Cyc4 (-1) S.u_tP S.w_tP (⟨1, 0, 0⟩ : C3) ⟨S.tm, 0, -S.hm⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tP, Shape20.w_tP]; left; linarith [(mul_pos S.sm_pos S.hp_pos), (mul_pos S.sm_pos hA1)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tP, Shape20.w_tP]; left; linarith [S.hp_pos, hA1]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tP, Shape20.w_tP]; left; linarith [(mul_pos htp1 rm), (mul_pos (mul_pos htp1 S.tm_pos) S.km_pos), (mul_pos (mul_pos S.tm_pos hsm1) S.hp_pos)]),
@@ -167,14 +126,7 @@ theorem tP_cyc (S : Shape20) (hA1 : 0 < -S.hm*S.tp + S.hm - S.hp*S.tm) :
 
 theorem tP_rest0 (S : Shape20) (hA1 : 0 < -S.hm*S.tp + S.hm - S.hp*S.tm) :
     Rest4 (-1) S.u_tP S.w_tP (⟨1, 0, 0⟩ : C3) ⟨S.tm, 0, -S.hm⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ ⟨S.tp, 0, S.hp⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tP, Shape20.w_tP]; right; refine ⟨by ring, ?_⟩; linarith [S.hp_pos, hA1]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tP, Shape20.w_tP]; left; linarith [(mul_pos S.sm_pos S.hp_pos), (mul_pos S.sm_pos hA1)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tP, Shape20.w_tP]; left; linarith [(mul_pos htp1 S.km_pos), (mul_pos hsm1 S.hp_pos)]),
@@ -182,14 +134,7 @@ theorem tP_rest0 (S : Shape20) (hA1 : 0 < -S.hm*S.tp + S.hm - S.hp*S.tm) :
 
 theorem tP_rest2 (S : Shape20) (hA1 : 0 < -S.hm*S.tp + S.hm - S.hp*S.tm) :
     Rest4 (-1) S.u_tP S.w_tP (⟨1, 0, 0⟩ : C3) ⟨S.tm, 0, -S.hm⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ ⟨0, S.sp, S.kp⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tP, Shape20.w_tP]; left; linarith [(mul_pos (mul_pos htp1 S.sp_pos) S.hm_pos), (mul_pos (mul_pos htm1 S.sp_pos) S.hp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tP, Shape20.w_tP]; left; linarith [(mul_pos (mul_pos htp1 S.sp_pos) rm), (mul_pos (mul_pos htp1 S.sm_pos) S.kp_pos), (mul_pos (mul_pos hsp1 S.sm_pos) hA1), (mul_pos (mul_pos (mul_pos htp1 S.tm_pos) S.sp_pos) S.km_pos), (mul_pos (mul_pos (mul_pos S.tm_pos S.sp_pos) hsm1) S.hp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tP, Shape20.w_tP]; left; linarith [(mul_pos (mul_pos htp1 hsp1) S.km_pos), (mul_pos (mul_pos htp1 hsm1) S.kp_pos)]),
@@ -197,14 +142,7 @@ theorem tP_rest2 (S : Shape20) (hA1 : 0 < -S.hm*S.tp + S.hm - S.hp*S.tm) :
 
 theorem tP_rest5 (S : Shape20) (hA1 : 0 < -S.hm*S.tp + S.hm - S.hp*S.tm) :
     Rest4 (-1) S.u_tP S.w_tP (⟨1, 0, 0⟩ : C3) ⟨S.tm, 0, -S.hm⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ ⟨0, 0, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tP, Shape20.w_tP]; right; refine ⟨by ring, ?_⟩; linarith [S.hm_pos]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tP, Shape20.w_tP]; left; linarith [(mul_pos S.sm_pos hA1)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tP, Shape20.w_tP]; left; linarith [(mul_pos htp1 S.km_pos)]),
@@ -214,14 +152,7 @@ theorem tP_rest5 (S : Shape20) (hA1 : 0 < -S.hm*S.tp + S.hm - S.hp*S.tm) :
 theorem Frame20.tP {x : Fin 7 → ℝ³} (F : Frame20 x) (hA1 : 0 < -F.S.hm*F.S.tp + F.S.hm - F.S.hp*F.S.tm)
     (hA : F.dep F.S.u_tP 1 < F.dep F.S.u_tP 3 ∨ F.dep F.S.u_tP 1 < F.dep F.S.u_tP 6 ∨ F.dep F.S.u_tP 4 < F.dep F.S.u_tP 3 ∨ F.dep F.S.u_tP 4 < F.dep F.S.u_tP 6) (hB : F.dep F.S.u_tP 3 < F.dep F.S.u_tP 1 ∨ F.dep F.S.u_tP 6 < F.dep F.S.u_tP 1 ∨ F.dep F.S.u_tP 3 < F.dep F.S.u_tP 4 ∨ F.dep F.S.u_tP 6 < F.dep F.S.u_tP 4) :
     IsRupert (Finset.univ.image x) := by
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.S.pos_facts
   refine F.toFrame7.rim4 1 3 4 6 _ _ _ _ (F.ptC_1) (F.ptC_3) (F.ptC_4) (F.ptC_6) (-1) F.S.u_tP F.S.w_tP (Or.inl (by simp only [Shape20.u_tP]; intro h0; linarith [htp1, h0]))
     (tP_cyc F.S hA1) ?_ ?_ ?_
   · intro j' h0 h1 h2 h3
@@ -249,70 +180,35 @@ end Shape20
 
 theorem vTri_cyc (S : Shape20) (_hW : 0 < -S.hp*S.sp + S.hp - S.kp) (_hQ : 0 < S.hm*S.sp*S.tp - S.hm*S.tp + S.hp*S.sp*S.tm - S.hp*S.sp - S.hp*S.tm + S.hp + S.kp*S.tm - S.kp) (_hD : 0 < S.hp*S.sm*S.sp - S.hp*S.sm - S.hp*S.sp + S.hp + S.km*S.sp*S.tp - S.km*S.tp + S.kp*S.sm - S.kp) :
     Cyc3 (-1) S.u_vTri S.w_vTri (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨1, 0, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; left; linarith [rp]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; left; linarith [rp]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; left; linarith [rp])⟩
 
 theorem vTri_rest4 (S : Shape20) (_hW : 0 < -S.hp*S.sp + S.hp - S.kp) (_hQ : 0 < S.hm*S.sp*S.tp - S.hm*S.tp + S.hp*S.sp*S.tm - S.hp*S.sp - S.hp*S.tm + S.hp + S.kp*S.tm - S.kp) (hD : 0 < S.hp*S.sm*S.sp - S.hp*S.sm - S.hp*S.sp + S.hp + S.km*S.sp*S.tp - S.km*S.tp + S.kp*S.sm - S.kp) :
     Rest3 (-1) S.u_vTri S.w_vTri (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨1, 0, 0⟩ ⟨0, S.sm, -S.km⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; left; linarith [(mul_pos (mul_pos S.tp_pos hsp1) S.km_pos), (mul_pos (mul_pos S.tp_pos hsm1) S.kp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; left; linarith [hD]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; left; linarith [(mul_pos S.sm_pos rp)])⟩
 
 theorem vTri_rest5 (S : Shape20) (hW : 0 < -S.hp*S.sp + S.hp - S.kp) (_hQ : 0 < S.hm*S.sp*S.tp - S.hm*S.tp + S.hp*S.sp*S.tm - S.hp*S.sp - S.hp*S.tm + S.hp + S.kp*S.tm - S.kp) (_hD : 0 < S.hp*S.sm*S.sp - S.hp*S.sm - S.hp*S.sp + S.hp + S.km*S.sp*S.tp - S.km*S.tp + S.kp*S.sm - S.kp) :
     Rest3 (-1) S.u_vTri S.w_vTri (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨1, 0, 0⟩ ⟨0, 0, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; left; linarith [(mul_pos S.tp_pos S.kp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; left; linarith [hW]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; right; refine ⟨by ring, ?_⟩; linarith [S.hp_pos])⟩
 
 theorem vTri_rest3 (S : Shape20) (hW : 0 < -S.hp*S.sp + S.hp - S.kp) (hQ : 0 < S.hm*S.sp*S.tp - S.hm*S.tp + S.hp*S.sp*S.tm - S.hp*S.sp - S.hp*S.tm + S.hp + S.kp*S.tm - S.kp) :
     Rest3 (-1) S.u_vTri S.w_vTri (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨1, 0, 0⟩ ⟨S.tm, 0, -S.hm⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; left; linarith [(mul_pos S.tp_pos S.kp_pos), (mul_pos S.tm_pos hW), (mul_pos (mul_pos S.tp_pos hsp1) S.hm_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; left; linarith [hQ]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; right; refine ⟨by ring, ?_⟩; linarith [(mul_pos htp1 S.hm_pos), (mul_pos htm1 S.hp_pos)])⟩
 
 theorem vTri_rest2 (S : Shape20) (_hW : 0 < -S.hp*S.sp + S.hp - S.kp) (_hQ : 0 < S.hm*S.sp*S.tp - S.hm*S.tp + S.hp*S.sp*S.tm - S.hp*S.sp - S.hp*S.tm + S.hp + S.kp*S.tm - S.kp) (_hD : 0 < S.hp*S.sm*S.sp - S.hp*S.sm - S.hp*S.sp + S.hp + S.km*S.sp*S.tp - S.km*S.tp + S.kp*S.sm - S.kp) :
     Rest3 (-1) S.u_vTri S.w_vTri (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨1, 0, 0⟩ ⟨0, S.sp, S.kp⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; right; refine ⟨by ring, ?_⟩; linarith [(mul_pos S.tp_pos S.kp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; left; linarith [(mul_pos hsp1 rp)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vTri, Shape20.w_vTri]; left; linarith [(mul_pos S.sp_pos rp)])⟩
@@ -321,14 +217,7 @@ theorem vTri_rest2 (S : Shape20) (_hW : 0 < -S.hp*S.sp + S.hp - S.kp) (_hQ : 0 <
 theorem Frame20.vTri {x : Fin 7 → ℝ³} (F : Frame20 x) (hW : 0 < -F.S.hp*F.S.sp + F.S.hp - F.S.kp) (hQ : 0 < F.S.hm*F.S.sp*F.S.tp - F.S.hm*F.S.tp + F.S.hp*F.S.sp*F.S.tm - F.S.hp*F.S.sp - F.S.hp*F.S.tm + F.S.hp + F.S.kp*F.S.tm - F.S.kp) (hD : 0 < F.S.hp*F.S.sm*F.S.sp - F.S.hp*F.S.sm - F.S.hp*F.S.sp + F.S.hp + F.S.km*F.S.sp*F.S.tp - F.S.km*F.S.tp + F.S.kp*F.S.sm - F.S.kp)
      :
     IsRupert (Finset.univ.image x) := by
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.S.pos_facts
   refine F.toFrame7.rim3 0 6 1 _ _ _ (F.ptC_0) (F.ptC_6) (F.ptC_1) (-1) F.S.u_vTri F.S.w_vTri (Or.inl (by simp only [Shape20.u_vTri]; intro h0; linarith [(mul_pos F.S.tp_pos hsp1), h0]))
     (vTri_cyc F.S hW hQ hD) ?_ 
   · intro j' h0 h1 h2
@@ -365,14 +254,7 @@ end Shape20
 
 theorem vRv_cyc (S : Shape20) (hW : 0 < S.hp*S.sp - S.hp + S.kp) :
     Cyc4 (-1) S.u_vRv S.w_vRv (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 0, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vRv, Shape20.w_vRv]; left; linarith [(mul_pos (mul_pos S.tp_pos hsp1) S.km_pos), (mul_pos (mul_pos S.tp_pos hsm1) S.kp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vRv, Shape20.w_vRv]; left; linarith [(mul_pos S.tp_pos S.kp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vRv, Shape20.w_vRv]; left; linarith [(mul_pos (mul_pos S.tp_pos hsp1) S.km_pos)]),
@@ -384,14 +266,7 @@ theorem vRv_cyc (S : Shape20) (hW : 0 < S.hp*S.sp - S.hp + S.kp) :
 
 theorem vRv_rest1 (S : Shape20) (hW : 0 < S.hp*S.sp - S.hp + S.kp) :
     Rest4 (-1) S.u_vRv S.w_vRv (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vRv, Shape20.w_vRv]; left; linarith [rp]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vRv, Shape20.w_vRv]; left; linarith [(mul_pos hsm1 hW), (mul_pos (mul_pos S.tp_pos hsp1) S.km_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vRv, Shape20.w_vRv]; left; linarith [(mul_pos S.sm_pos hW)]),
@@ -399,14 +274,7 @@ theorem vRv_rest1 (S : Shape20) (hW : 0 < S.hp*S.sp - S.hp + S.kp) :
 
 theorem vRv_rest3 (S : Shape20) (hW : 0 < S.hp*S.sp - S.hp + S.kp) (hV : 0 < S.hm*S.sp*S.tp - S.hm*S.tp + S.hp*S.sp*S.tm - S.hp*S.tm + S.kp*S.tm) :
     Rest4 (-1) S.u_vRv S.w_vRv (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 0, 0⟩ ⟨S.tm, 0, -S.hm⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vRv, Shape20.w_vRv]; left; linarith [rp, (mul_pos htm1 hW), (mul_pos (mul_pos S.tp_pos hsp1) S.hm_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vRv, Shape20.w_vRv]; left; linarith [(mul_pos hsm1 hV), (mul_pos (mul_pos S.tp_pos hsp1) S.km_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vRv, Shape20.w_vRv]; left; linarith [(mul_pos S.sm_pos hV)]),
@@ -414,14 +282,7 @@ theorem vRv_rest3 (S : Shape20) (hW : 0 < S.hp*S.sp - S.hp + S.kp) (hV : 0 < S.h
 
 theorem vRv_rest2 (S : Shape20) (hW : 0 < S.hp*S.sp - S.hp + S.kp) :
     Rest4 (-1) S.u_vRv S.w_vRv (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 0, 0⟩ ⟨0, S.sp, S.kp⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vRv, Shape20.w_vRv]; right; refine ⟨by ring, ?_⟩; linarith [(mul_pos S.tp_pos S.kp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vRv, Shape20.w_vRv]; left; linarith [(mul_pos (mul_pos (mul_pos S.tp_pos hsp1) hsp1) S.km_pos), (mul_pos (mul_pos (mul_pos S.tp_pos hsp1) hsm1) S.kp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_vRv, Shape20.w_vRv]; left; linarith [(mul_pos (mul_pos (mul_pos S.tp_pos S.sp_pos) hsp1) S.km_pos), (mul_pos (mul_pos (mul_pos S.tp_pos hsp1) S.sm_pos) S.kp_pos)]),
@@ -431,14 +292,7 @@ theorem vRv_rest2 (S : Shape20) (hW : 0 < S.hp*S.sp - S.hp + S.kp) :
 theorem Frame20.vRv {x : Fin 7 → ℝ³} (F : Frame20 x) (hW : 0 < F.S.hp*F.S.sp - F.S.hp + F.S.kp) (hV : 0 < F.S.hm*F.S.sp*F.S.tp - F.S.hm*F.S.tp + F.S.hp*F.S.sp*F.S.tm - F.S.hp*F.S.tm + F.S.kp*F.S.tm)
     (hA : F.dep F.S.u_vRv 0 < F.dep F.S.u_vRv 6 ∨ F.dep F.S.u_vRv 0 < F.dep F.S.u_vRv 5 ∨ F.dep F.S.u_vRv 4 < F.dep F.S.u_vRv 6 ∨ F.dep F.S.u_vRv 4 < F.dep F.S.u_vRv 5) (hB : F.dep F.S.u_vRv 6 < F.dep F.S.u_vRv 0 ∨ F.dep F.S.u_vRv 5 < F.dep F.S.u_vRv 0 ∨ F.dep F.S.u_vRv 6 < F.dep F.S.u_vRv 4 ∨ F.dep F.S.u_vRv 5 < F.dep F.S.u_vRv 4) :
     IsRupert (Finset.univ.image x) := by
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.S.pos_facts
   refine F.toFrame7.rim4 0 6 4 5 _ _ _ _ (F.ptC_0) (F.ptC_6) (F.ptC_4) (F.ptC_5) (-1) F.S.u_vRv F.S.w_vRv (Or.inl (by simp only [Shape20.u_vRv]; intro h0; linarith [(mul_pos F.S.tp_pos hsp1), h0]))
     (vRv_cyc F.S hW) ?_ ?_ ?_
   · intro j' h0 h1 h2 h3
@@ -466,14 +320,7 @@ end Shape20
 
 theorem tB_cyc (S : Shape20) (_hB2 : 0 < -S.hm*S.tp - S.hp*S.tm + S.hp) (_hB3 : 0 < -S.hp*S.sm + S.hp - S.km*S.tp) :
     Cyc4 1 S.u_tB S.w_tB (⟨S.tp, 0, S.hp⟩ : C3) ⟨1, 0, 0⟩ ⟨0, 1, 0⟩ ⟨0, S.sp, S.kp⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tB, Shape20.w_tB]; left; linarith [S.hp_pos]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tB, Shape20.w_tB]; left; linarith [(mul_pos S.sp_pos S.hp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tB, Shape20.w_tB]; left; linarith [(mul_pos S.tp_pos S.kp_pos), (mul_pos hsp1 S.hp_pos)]),
@@ -485,14 +332,7 @@ theorem tB_cyc (S : Shape20) (_hB2 : 0 < -S.hm*S.tp - S.hp*S.tm + S.hp) (_hB3 : 
 
 theorem tB_rest4 (S : Shape20) (hB3 : 0 < -S.hp*S.sm + S.hp - S.km*S.tp) :
     Rest4 1 S.u_tB S.w_tB (⟨S.tp, 0, S.hp⟩ : C3) ⟨1, 0, 0⟩ ⟨0, 1, 0⟩ ⟨0, S.sp, S.kp⟩ ⟨0, S.sm, -S.km⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tB, Shape20.w_tB]; left; linarith [(mul_pos S.sm_pos S.hp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tB, Shape20.w_tB]; left; linarith [hB3]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tB, Shape20.w_tB]; left; linarith [(mul_pos (mul_pos S.tp_pos hsp1) S.km_pos), (mul_pos (mul_pos S.tp_pos hsm1) S.kp_pos)]),
@@ -500,14 +340,7 @@ theorem tB_rest4 (S : Shape20) (hB3 : 0 < -S.hp*S.sm + S.hp - S.km*S.tp) :
 
 theorem tB_rest5 (S : Shape20) (_hB2 : 0 < -S.hm*S.tp - S.hp*S.tm + S.hp) (_hB3 : 0 < -S.hp*S.sm + S.hp - S.km*S.tp) :
     Rest4 1 S.u_tB S.w_tB (⟨S.tp, 0, S.hp⟩ : C3) ⟨1, 0, 0⟩ ⟨0, 1, 0⟩ ⟨0, S.sp, S.kp⟩ ⟨0, 0, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tB, Shape20.w_tB]; right; refine ⟨by ring, ?_⟩; linarith [S.hp_pos]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tB, Shape20.w_tB]; left; linarith [S.hp_pos]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tB, Shape20.w_tB]; left; linarith [(mul_pos S.tp_pos S.kp_pos)]),
@@ -515,14 +348,7 @@ theorem tB_rest5 (S : Shape20) (_hB2 : 0 < -S.hm*S.tp - S.hp*S.tm + S.hp) (_hB3 
 
 theorem tB_rest3 (S : Shape20) (hB2 : 0 < -S.hm*S.tp - S.hp*S.tm + S.hp) :
     Rest4 1 S.u_tB S.w_tB (⟨S.tp, 0, S.hp⟩ : C3) ⟨1, 0, 0⟩ ⟨0, 1, 0⟩ ⟨0, S.sp, S.kp⟩ ⟨S.tm, 0, -S.hm⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tB, Shape20.w_tB]; right; refine ⟨by ring, ?_⟩; linarith [(mul_pos htp1 S.hm_pos), (mul_pos htm1 S.hp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tB, Shape20.w_tB]; left; linarith [hB2]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tB, Shape20.w_tB]; left; linarith [(mul_pos S.tp_pos S.kp_pos), (mul_pos (mul_pos S.tp_pos hsp1) S.hm_pos), (mul_pos (mul_pos S.tm_pos hsp1) S.hp_pos)]),
@@ -532,14 +358,7 @@ theorem tB_rest3 (S : Shape20) (hB2 : 0 < -S.hm*S.tp - S.hp*S.tm + S.hp) :
 theorem Frame20.tB {x : Fin 7 → ℝ³} (F : Frame20 x) (hB2 : 0 < -F.S.hm*F.S.tp - F.S.hp*F.S.tm + F.S.hp) (hB3 : 0 < -F.S.hp*F.S.sm + F.S.hp - F.S.km*F.S.tp)
     (hA : F.dep F.S.u_tB 0 < F.dep F.S.u_tB 1 ∨ F.dep F.S.u_tB 0 < F.dep F.S.u_tB 2 ∨ F.dep F.S.u_tB 6 < F.dep F.S.u_tB 1 ∨ F.dep F.S.u_tB 6 < F.dep F.S.u_tB 2) (hB : F.dep F.S.u_tB 1 < F.dep F.S.u_tB 0 ∨ F.dep F.S.u_tB 2 < F.dep F.S.u_tB 0 ∨ F.dep F.S.u_tB 1 < F.dep F.S.u_tB 6 ∨ F.dep F.S.u_tB 2 < F.dep F.S.u_tB 6) :
     IsRupert (Finset.univ.image x) := by
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.S.pos_facts
   refine F.toFrame7.rim4 0 1 6 2 _ _ _ _ (F.ptC_0) (F.ptC_1) (F.ptC_6) (F.ptC_2) 1 F.S.u_tB F.S.w_tB (Or.inl (by simp only [Shape20.u_tB]; intro h0; linarith [F.S.tp_pos, h0]))
     (tB_cyc F.S hB2 hB3) ?_ ?_ ?_
   · intro j' h0 h1 h2 h3
@@ -586,14 +405,7 @@ end Shape20
 
 theorem yT2_cyc (S : Shape20) (_hA2 : 0 < S.hm*S.sm*S.tp + S.hp*S.sm*S.tm - S.km*S.tm) (_hA3 : 0 < -S.hm*S.sm*S.tp + S.hm - S.hp*S.sm*S.tm + S.hp*S.sm + S.km*S.tm - S.km) :
     Cyc5 1 S.u_yT2 S.w_yT2 (⟨1, 0, 0⟩ : C3) ⟨S.tp, 0, S.hp⟩ ⟨0, S.sp, S.kp⟩ ⟨0, 0, 0⟩ ⟨S.tm, 0, -S.hm⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_yT2, Shape20.w_yT2]; left; linarith [rp]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_yT2, Shape20.w_yT2]; left; linarith [S.hp_pos]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_yT2, Shape20.w_yT2]; left; linarith [(mul_pos htp1 S.hm_pos), (mul_pos htm1 S.hp_pos)]),
@@ -612,14 +424,7 @@ theorem yT2_cyc (S : Shape20) (_hA2 : 0 < S.hm*S.sm*S.tp + S.hp*S.sm*S.tm - S.km
 
 theorem yT2_rest6 (S : Shape20) (_hA2 : 0 < S.hm*S.sm*S.tp + S.hp*S.sm*S.tm - S.km*S.tm) (_hA3 : 0 < -S.hm*S.sm*S.tp + S.hm - S.hp*S.sm*S.tm + S.hp*S.sm + S.km*S.tm - S.km) :
     Rest5 1 S.u_yT2 S.w_yT2 (⟨1, 0, 0⟩ : C3) ⟨S.tp, 0, S.hp⟩ ⟨0, S.sp, S.kp⟩ ⟨0, 0, 0⟩ ⟨S.tm, 0, -S.hm⟩ ⟨0, 1, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_yT2, Shape20.w_yT2]; right; refine ⟨by ring, ?_⟩; linarith [S.hp_pos]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_yT2, Shape20.w_yT2]; right; refine ⟨by ring, ?_⟩; linarith [(mul_pos S.tp_pos S.kp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_yT2, Shape20.w_yT2]; left; linarith [(mul_pos S.tp_pos S.kp_pos)]),
@@ -628,14 +433,7 @@ theorem yT2_rest6 (S : Shape20) (_hA2 : 0 < S.hm*S.sm*S.tp + S.hp*S.sm*S.tm - S.
 
 theorem yT2_rest4 (S : Shape20) (hA2 : 0 < S.hm*S.sm*S.tp + S.hp*S.sm*S.tm - S.km*S.tm) (hA3 : 0 < -S.hm*S.sm*S.tp + S.hm - S.hp*S.sm*S.tm + S.hp*S.sm + S.km*S.tm - S.km) :
     Rest5 1 S.u_yT2 S.w_yT2 (⟨1, 0, 0⟩ : C3) ⟨S.tp, 0, S.hp⟩ ⟨0, S.sp, S.kp⟩ ⟨0, 0, 0⟩ ⟨S.tm, 0, -S.hm⟩ ⟨0, S.sm, -S.km⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_yT2, Shape20.w_yT2]; left; linarith [(mul_pos htp1 S.km_pos), (mul_pos hsm1 S.hp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_yT2, Shape20.w_yT2]; left; linarith [(mul_pos (mul_pos S.tp_pos hsp1) S.km_pos), (mul_pos (mul_pos S.tp_pos hsm1) S.kp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_yT2, Shape20.w_yT2]; left; linarith [(mul_pos (mul_pos S.tp_pos S.sp_pos) S.km_pos), (mul_pos (mul_pos S.tp_pos S.sm_pos) S.kp_pos)]),
@@ -646,14 +444,7 @@ theorem yT2_rest4 (S : Shape20) (hA2 : 0 < S.hm*S.sm*S.tp + S.hp*S.sm*S.tm - S.k
 theorem Frame20.yT2 {x : Fin 7 → ℝ³} (F : Frame20 x) (hA2 : 0 < F.S.hm*F.S.sm*F.S.tp + F.S.hp*F.S.sm*F.S.tm - F.S.km*F.S.tm) (hA3 : 0 < -F.S.hm*F.S.sm*F.S.tp + F.S.hm - F.S.hp*F.S.sm*F.S.tm + F.S.hp*F.S.sm + F.S.km*F.S.tm - F.S.km)
     (h0 : F.dep F.S.u_yT2 1 < F.dep F.S.u_yT2 3 ∨ F.dep F.S.u_yT2 1 < F.dep F.S.u_yT2 0 ∨ F.dep F.S.u_yT2 2 < F.dep F.S.u_yT2 0 ∨ F.dep F.S.u_yT2 2 < F.dep F.S.u_yT2 5) (h1 : F.dep F.S.u_yT2 0 < F.dep F.S.u_yT2 1 ∨ F.dep F.S.u_yT2 0 < F.dep F.S.u_yT2 2 ∨ F.dep F.S.u_yT2 5 < F.dep F.S.u_yT2 2 ∨ F.dep F.S.u_yT2 5 < F.dep F.S.u_yT2 3) (h2 : F.dep F.S.u_yT2 2 < F.dep F.S.u_yT2 0 ∨ F.dep F.S.u_yT2 2 < F.dep F.S.u_yT2 5 ∨ F.dep F.S.u_yT2 3 < F.dep F.S.u_yT2 5 ∨ F.dep F.S.u_yT2 3 < F.dep F.S.u_yT2 1) (h3 : F.dep F.S.u_yT2 5 < F.dep F.S.u_yT2 2 ∨ F.dep F.S.u_yT2 5 < F.dep F.S.u_yT2 3 ∨ F.dep F.S.u_yT2 1 < F.dep F.S.u_yT2 3 ∨ F.dep F.S.u_yT2 1 < F.dep F.S.u_yT2 0) (h4 : F.dep F.S.u_yT2 3 < F.dep F.S.u_yT2 5 ∨ F.dep F.S.u_yT2 3 < F.dep F.S.u_yT2 1 ∨ F.dep F.S.u_yT2 0 < F.dep F.S.u_yT2 1 ∨ F.dep F.S.u_yT2 0 < F.dep F.S.u_yT2 2) :
     IsRupert (Finset.univ.image x) := by
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.S.pos_facts
   refine F.toFrame7.rim5p 1 0 2 5 3 _ _ _ _ _ (F.ptC_1) (F.ptC_0) (F.ptC_2) (F.ptC_5) (F.ptC_3) 1 F.S.u_yT2 F.S.w_yT2 (Or.inl (by simp only [Shape20.u_yT2]; intro h0; linarith [F.S.tp_pos, h0]))
     (yT2_cyc F.S hA2 hA3) ?_ ?_ ?_ ?_ ?_ ?_
   · intro j' h0 h1 h2 h3 h4
@@ -684,14 +475,7 @@ end Shape20
 
 theorem eXb_cyc (S : Shape20) (hEa : 0 < S.hp*S.sp - S.kp*S.tp) (hEb : 0 < -S.hm*S.sm + S.km*S.tm) :
     Cyc4 1 S.u_eXb S.w_eXb (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 0, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_eXb, Shape20.w_eXb]; left; linarith [(mul_pos S.tp_pos S.km_pos), (mul_pos S.sm_pos S.hp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_eXb, Shape20.w_eXb]; left; linarith [S.hp_pos]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_eXb, Shape20.w_eXb]; left; linarith [S.km_pos]),
@@ -703,14 +487,7 @@ theorem eXb_cyc (S : Shape20) (hEa : 0 < S.hp*S.sp - S.kp*S.tp) (hEb : 0 < -S.hm
 
 theorem eXb_rest1 (S : Shape20) (hEa : 0 < S.hp*S.sp - S.kp*S.tp) (hEb : 0 < -S.hm*S.sm + S.km*S.tm) :
     Rest4 1 S.u_eXb S.w_eXb (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 0, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ ⟨1, 0, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_eXb, Shape20.w_eXb]; left; linarith [S.hp_pos]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_eXb, Shape20.w_eXb]; left; linarith [S.km_pos]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_eXb, Shape20.w_eXb]; right; refine ⟨by ring, ?_⟩; linarith [S.km_pos]),
@@ -718,14 +495,7 @@ theorem eXb_rest1 (S : Shape20) (hEa : 0 < S.hp*S.sp - S.kp*S.tp) (hEb : 0 < -S.
 
 theorem eXb_rest2 (S : Shape20) (hEa : 0 < S.hp*S.sp - S.kp*S.tp) :
     Rest4 1 S.u_eXb S.w_eXb (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 0, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ ⟨0, S.sp, S.kp⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_eXb, Shape20.w_eXb]; left; linarith [hEa]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_eXb, Shape20.w_eXb]; left; linarith [(mul_pos S.sp_pos S.km_pos), (mul_pos S.sm_pos S.kp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_eXb, Shape20.w_eXb]; left; linarith [(mul_pos hsp1 S.km_pos), (mul_pos hsm1 S.kp_pos)]),
@@ -733,14 +503,7 @@ theorem eXb_rest2 (S : Shape20) (hEa : 0 < S.hp*S.sp - S.kp*S.tp) :
 
 theorem eXb_rest3 (S : Shape20) (hEb : 0 < -S.hm*S.sm + S.km*S.tm) :
     Rest4 1 S.u_eXb S.w_eXb (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 0, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ ⟨S.tm, 0, -S.hm⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨(by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_eXb, Shape20.w_eXb]; left; linarith [(mul_pos S.tp_pos S.hm_pos), (mul_pos S.tm_pos S.hp_pos)]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_eXb, Shape20.w_eXb]; left; linarith [hEb]),
     (by simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_eXb, Shape20.w_eXb]; left; linarith [rm]),
@@ -750,14 +513,7 @@ theorem eXb_rest3 (S : Shape20) (hEb : 0 < -S.hm*S.sm + S.km*S.tm) :
 theorem Frame20.eXb {x : Fin 7 → ℝ³} (F : Frame20 x) (hEa : 0 < F.S.hp*F.S.sp - F.S.kp*F.S.tp) (hEb : 0 < -F.S.hm*F.S.sm + F.S.km*F.S.tm)
     (hA : F.dep F.S.u_eXb 0 < F.dep F.S.u_eXb 5 ∨ F.dep F.S.u_eXb 0 < F.dep F.S.u_eXb 6 ∨ F.dep F.S.u_eXb 4 < F.dep F.S.u_eXb 5 ∨ F.dep F.S.u_eXb 4 < F.dep F.S.u_eXb 6) (hB : F.dep F.S.u_eXb 5 < F.dep F.S.u_eXb 0 ∨ F.dep F.S.u_eXb 6 < F.dep F.S.u_eXb 0 ∨ F.dep F.S.u_eXb 5 < F.dep F.S.u_eXb 4 ∨ F.dep F.S.u_eXb 6 < F.dep F.S.u_eXb 4) :
     IsRupert (Finset.univ.image x) := by
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsp1 : 0 < 1 - F.S.sp := sub_pos.2 F.S.sp_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rp : 0 < F.S.hp * (1 - F.S.sp) - F.S.kp * (1 - F.S.tp) := sub_pos.2 F.S.roof_p'
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.S.pos_facts
   refine F.toFrame7.rim4 0 5 4 6 _ _ _ _ (F.ptC_0) (F.ptC_5) (F.ptC_4) (F.ptC_6) 1 F.S.u_eXb F.S.w_eXb (Or.inl (by simp only [Shape20.u_eXb]; intro h0; linarith [F.S.tp_pos, htp1, h0]))
     (eXb_cyc F.S hEa hEb) ?_ ?_ ?_
   · intro j' h0 h1 h2 h3

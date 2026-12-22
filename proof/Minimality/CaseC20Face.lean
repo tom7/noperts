@@ -22,14 +22,7 @@ end Shape20
 theorem pent1_cyc (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ) (hθ2 : θ * S.km < S.sm)
     (hA : S.hm*S.tp - S.hm + S.hp*S.tm ≤ 0) :
     Cyc5 (-1) S.u_tA (S.w_T1 θ) (⟨0, 0, 0⟩ : C3) ⟨S.tm, 0, -S.hm⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ ⟨S.tp, 0, S.hp⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   have hw : 0 < S.tm * (S.sm - θ * S.km) := mul_pos htm (by linarith)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_T1]
@@ -72,12 +65,7 @@ theorem pent1_cyc (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ) (hθ2 : θ * S.km < S
 theorem pent1_rest1 (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ) (hθ1 : θ * S.hp < 1 - S.tp) :
     Rest5 (-1) S.u_tA (S.w_T1 θ) (⟨0, 0, 0⟩ : C3) ⟨S.tm, 0, -S.hm⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ ⟨S.tp, 0, S.hp⟩
       ⟨1, 0, 0⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_T1]
     right; refine ⟨by ring, ?_⟩; linarith [mul_pos hθ0 hhm]
@@ -94,14 +82,7 @@ theorem pent1_rest2 (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ)
     (hA : S.hm*S.tp - S.hm + S.hp*S.tm ≤ 0) :
     Rest5 (-1) S.u_tA (S.w_T1 θ) (⟨0, 0, 0⟩ : C3) ⟨S.tm, 0, -S.hm⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ ⟨S.tp, 0, S.hp⟩
       ⟨0, S.sp, S.kp⟩ := by
-  have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
-  have hhp := S.hp_pos; have hhm := S.hm_pos; have hkp := S.kp_pos; have hkm := S.km_pos
-  have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
-  have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
-  have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
-  have hsm1 : 0 < 1 - S.sm := sub_pos.2 S.sm_lt
-  have rp : 0 < S.hp * (1 - S.sp) - S.kp * (1 - S.tp) := sub_pos.2 S.roof_p'
-  have rm : 0 < S.km * (1 - S.tm) - S.hm * (1 - S.sm) := sub_pos.2 S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_T1]
     rcases hA.lt_or_eq with h | h
@@ -184,12 +165,7 @@ theorem Frame20.faceA11 {x : Fin 7 → ℝ³} (F : Frame20 x) (h : F.a12 = F.a11
         (1 - F.S.tp)*(1 - F.S.sm)*F.a12 - F.gg*F.S.hp*F.S.km)) :
     IsRupert (Finset.univ.image x) := by
   have hga : 0 < F.a12 := F.A12_pos; have hde : 0 < F.gg := F.g_pos
-  have htp := F.S.tp_pos; have htm := F.S.tm_pos; have hsp := F.S.sp_pos; have hsm := F.S.sm_pos
-  have hhp := F.S.hp_pos; have hhm := F.S.hm_pos; have hkp := F.S.kp_pos; have hkm := F.S.km_pos
-  have htp1 : 0 < 1 - F.S.tp := sub_pos.2 F.S.tp_lt
-  have htm1 : 0 < 1 - F.S.tm := sub_pos.2 F.S.tm_lt
-  have hsm1 : 0 < 1 - F.S.sm := sub_pos.2 F.S.sm_lt
-  have rm : 0 < F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm) := sub_pos.2 F.S.roof_m'
+  obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := F.S.pos_facts
   have d0 : F.dep F.S.u_tA 0 = -(1 - F.S.tp)*F.a12*F.S.tp + F.gg*F.S.hp*F.S.hp := by
     simp only [Frame20.dep, Frame20.GG_eq, F.ptC_0, Shape20.u_tA, ← h]; ring
   have d1 : F.dep F.S.u_tA 1 = -(1 - F.S.tp)*F.a12 := by
