@@ -2,6 +2,8 @@ module
 
 public import Minimality.Type29Pair
 
+import Minimality.Type29TriChecks
+
 @[expose] public section
 
 /-!
@@ -433,8 +435,9 @@ def tri6_RC : List (SVC.Rim 9 7) :=
 def tri6_EC : List (List (Fin 7 × Fin 7)) :=
   [[(5, 6)],
    triDec tri6_swC 4 1 6 7 4]
-def tri6_Bv : List (List (Fin 7)) :=
-  [[1, 0, 2, 4, 6, 3, 5],
+def tri6_BvByFirst : Fin 7 → List (List (Fin 7))
+  | 0 => []
+  | 1 => [[1, 0, 2, 4, 6, 3, 5],
    [1, 0, 2, 4, 6, 5, 3],
    [1, 0, 4, 2, 6, 3, 5],
    [1, 0, 4, 2, 6, 5, 3],
@@ -465,8 +468,8 @@ def tri6_Bv : List (List (Fin 7)) :=
    [1, 4, 6, 2, 5, 0, 3],
    [1, 4, 6, 2, 5, 3, 0],
    [1, 4, 6, 5, 2, 0, 3],
-   [1, 4, 6, 5, 2, 3, 0],
-   [2, 1, 0, 4, 6, 3, 5],
+   [1, 4, 6, 5, 2, 3, 0]]
+  | 2 => [[2, 1, 0, 4, 6, 3, 5],
    [2, 1, 0, 4, 6, 5, 3],
    [2, 1, 4, 0, 6, 3, 5],
    [2, 1, 4, 0, 6, 5, 3],
@@ -483,8 +486,9 @@ def tri6_Bv : List (List (Fin 7)) :=
    [2, 4, 1, 6, 3, 0, 5],
    [2, 4, 1, 6, 3, 5, 0],
    [2, 4, 1, 6, 5, 0, 3],
-   [2, 4, 1, 6, 5, 3, 0],
-   [4, 1, 0, 2, 6, 3, 5],
+   [2, 4, 1, 6, 5, 3, 0]]
+  | 3 => []
+  | 4 => [[4, 1, 0, 2, 6, 3, 5],
    [4, 1, 0, 2, 6, 5, 3],
    [4, 1, 2, 0, 6, 3, 5],
    [4, 1, 2, 0, 6, 5, 3],
@@ -517,8 +521,9 @@ def tri6_Bv : List (List (Fin 7)) :=
    [4, 6, 1, 2, 5, 0, 3],
    [4, 6, 1, 2, 5, 3, 0],
    [4, 6, 1, 5, 2, 0, 3],
-   [4, 6, 1, 5, 2, 3, 0],
-   [6, 4, 1, 2, 0, 3, 5],
+   [4, 6, 1, 5, 2, 3, 0]]
+  | 5 => []
+  | 6 => [[6, 4, 1, 2, 0, 3, 5],
    [6, 4, 1, 2, 0, 5, 3],
    [6, 4, 1, 2, 3, 0, 5],
    [6, 4, 1, 2, 3, 5, 0],
@@ -526,15 +531,20 @@ def tri6_Bv : List (List (Fin 7)) :=
    [6, 4, 1, 2, 5, 3, 0],
    [6, 4, 1, 5, 2, 0, 3],
    [6, 4, 1, 5, 2, 3, 0]]
-def tri6_Bw : List (List (Fin 7)) :=
-  [[1, 4, 3, 2, 0, 6, 5],
+
+def tri6_Bv : List (List (Fin 7)) := (List.finRange 7).flatMap tri6_BvByFirst
+
+def tri6_BwByFirst : Fin 7 → List (List (Fin 7))
+  | 0 => []
+  | 1 => [[1, 4, 3, 2, 0, 6, 5],
    [1, 4, 3, 2, 6, 0, 5],
    [1, 4, 3, 2, 6, 5, 0],
    [1, 4, 3, 6, 2, 0, 5],
    [1, 4, 3, 6, 2, 5, 0],
    [1, 4, 3, 6, 5, 0, 2],
-   [1, 4, 3, 6, 5, 2, 0],
-   [3, 4, 1, 2, 0, 6, 5],
+   [1, 4, 3, 6, 5, 2, 0]]
+  | 2 => []
+  | 3 => [[3, 4, 1, 2, 0, 6, 5],
    [3, 4, 1, 2, 6, 0, 5],
    [3, 4, 1, 2, 6, 5, 0],
    [3, 4, 1, 6, 2, 0, 5],
@@ -544,8 +554,8 @@ def tri6_Bw : List (List (Fin 7)) :=
    [3, 4, 6, 1, 2, 0, 5],
    [3, 4, 6, 1, 2, 5, 0],
    [3, 4, 6, 1, 5, 0, 2],
-   [3, 4, 6, 1, 5, 2, 0],
-   [4, 1, 3, 2, 0, 6, 5],
+   [3, 4, 6, 1, 5, 2, 0]]
+  | 4 => [[4, 1, 3, 2, 0, 6, 5],
    [4, 1, 3, 2, 6, 0, 5],
    [4, 1, 3, 2, 6, 5, 0],
    [4, 1, 3, 6, 2, 0, 5],
@@ -562,43 +572,65 @@ def tri6_Bw : List (List (Fin 7)) :=
    [4, 3, 6, 1, 2, 0, 5],
    [4, 3, 6, 1, 2, 5, 0],
    [4, 3, 6, 1, 5, 0, 2],
-   [4, 3, 6, 1, 5, 2, 0],
-   [6, 5, 0, 2, 3, 4, 1]]
+   [4, 3, 6, 1, 5, 2, 0]]
+  | 5 => []
+  | 6 => [[6, 5, 0, 2, 3, 4, 1]]
+
+def tri6_Bw : List (List (Fin 7)) := (List.finRange 7).flatMap tri6_BwByFirst
+
+private def tri6_vEvidence : TriEvidence :=
+  [((false, true), (true, false)), ((true, true), (true, false))]
+
+private theorem tri6_vEvidence_eq :
+    triEvidence tri6_EA tri6_EC tri6_Bv = tri6_vEvidence := by decide +kernel
+
+private def tri6_wEvidence : TriEvidence :=
+  [((false, true), (true, false)), ((true, false), (false, true))]
+
+private theorem tri6_wEvidence_eq :
+    triEvidence tri6_EA tri6_EB tri6_Bw = tri6_wEvidence := by decide +kernel
 
 theorem tri6_ct_0 : (((List.finRange 7).erase 0).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EA (0 :: L) || tri6_RA.any (fun ρ => SVC.rimOK ρ (0 :: L)) ||
       triOK tri6_EA tri6_EB tri6_EC tri6_Bv tri6_Bw (0 :: L)) = true := by
-  decide +kernel
+  exact triOuterCheck_sound 0 tri6_D tri6_RA tri6_vEvidence_eq tri6_wEvidence_eq
+    (by decide +kernel)
 
 theorem tri6_ct_1 : (((List.finRange 7).erase 1).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EA (1 :: L) || tri6_RA.any (fun ρ => SVC.rimOK ρ (1 :: L)) ||
       triOK tri6_EA tri6_EB tri6_EC tri6_Bv tri6_Bw (1 :: L)) = true := by
-  decide +kernel
+  exact triOuterCheck_sound 1 tri6_D tri6_RA tri6_vEvidence_eq tri6_wEvidence_eq
+    (by decide +kernel)
 
 theorem tri6_ct_2 : (((List.finRange 7).erase 2).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EA (2 :: L) || tri6_RA.any (fun ρ => SVC.rimOK ρ (2 :: L)) ||
       triOK tri6_EA tri6_EB tri6_EC tri6_Bv tri6_Bw (2 :: L)) = true := by
-  decide +kernel
+  exact triOuterCheck_sound 2 tri6_D tri6_RA tri6_vEvidence_eq tri6_wEvidence_eq
+    (by decide +kernel)
 
 theorem tri6_ct_3 : (((List.finRange 7).erase 3).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EA (3 :: L) || tri6_RA.any (fun ρ => SVC.rimOK ρ (3 :: L)) ||
       triOK tri6_EA tri6_EB tri6_EC tri6_Bv tri6_Bw (3 :: L)) = true := by
-  decide +kernel
+  exact triOuterCheck_sound 3 tri6_D tri6_RA tri6_vEvidence_eq tri6_wEvidence_eq
+    (by decide +kernel)
 
 theorem tri6_ct_4 : (((List.finRange 7).erase 4).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EA (4 :: L) || tri6_RA.any (fun ρ => SVC.rimOK ρ (4 :: L)) ||
       triOK tri6_EA tri6_EB tri6_EC tri6_Bv tri6_Bw (4 :: L)) = true := by
-  decide +kernel
+  exact triOuterCheck_sound 4 tri6_D tri6_RA tri6_vEvidence_eq tri6_wEvidence_eq
+    (by decide +kernel)
 
 theorem tri6_ct_5 : (((List.finRange 7).erase 5).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EA (5 :: L) || tri6_RA.any (fun ρ => SVC.rimOK ρ (5 :: L)) ||
       triOK tri6_EA tri6_EB tri6_EC tri6_Bv tri6_Bw (5 :: L)) = true := by
-  decide +kernel
+  exact triOuterCheck_sound 5 tri6_D tri6_RA tri6_vEvidence_eq tri6_wEvidence_eq
+    (by decide +kernel)
 
 theorem tri6_ct_6 : (((List.finRange 7).erase 6).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EA (6 :: L) || tri6_RA.any (fun ρ => SVC.rimOK ρ (6 :: L)) ||
       triOK tri6_EA tri6_EB tri6_EC tri6_Bv tri6_Bw (6 :: L)) = true := by
-  decide +kernel
+  exact triOuterCheck_sound 6 tri6_D tri6_RA tri6_vEvidence_eq tri6_wEvidence_eq
+    (by decide +kernel)
 
 theorem tri6_checkT : checkT s0x_S29 tri6_P tri6_swA [] tri6_D tri6_EA tri6_EB tri6_EC tri6_RA tri6_Bv tri6_Bw = true := by
   simp only [checkT, Bool.and_eq_true]
@@ -615,37 +647,44 @@ theorem tri6_checkT : checkT s0x_S29 tri6_P tri6_swA [] tri6_D tri6_EA tri6_EB t
 theorem tri6_cv_0 : (((List.finRange 7).erase 0).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EB (0 :: L) || tri6_RB.any (fun ρ => SVC.rimOK ρ (0 :: L)) ||
       tri6_Bv.contains (0 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 0 tri6_D tri6_EB tri6_RB tri6_BvByFirst
+    (by decide +kernel)
 
 theorem tri6_cv_1 : (((List.finRange 7).erase 1).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EB (1 :: L) || tri6_RB.any (fun ρ => SVC.rimOK ρ (1 :: L)) ||
       tri6_Bv.contains (1 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 1 tri6_D tri6_EB tri6_RB tri6_BvByFirst
+    (by decide +kernel)
 
 theorem tri6_cv_2 : (((List.finRange 7).erase 2).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EB (2 :: L) || tri6_RB.any (fun ρ => SVC.rimOK ρ (2 :: L)) ||
       tri6_Bv.contains (2 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 2 tri6_D tri6_EB tri6_RB tri6_BvByFirst
+    (by decide +kernel)
 
 theorem tri6_cv_3 : (((List.finRange 7).erase 3).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EB (3 :: L) || tri6_RB.any (fun ρ => SVC.rimOK ρ (3 :: L)) ||
       tri6_Bv.contains (3 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 3 tri6_D tri6_EB tri6_RB tri6_BvByFirst
+    (by decide +kernel)
 
 theorem tri6_cv_4 : (((List.finRange 7).erase 4).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EB (4 :: L) || tri6_RB.any (fun ρ => SVC.rimOK ρ (4 :: L)) ||
       tri6_Bv.contains (4 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 4 tri6_D tri6_EB tri6_RB tri6_BvByFirst
+    (by decide +kernel)
 
 theorem tri6_cv_5 : (((List.finRange 7).erase 5).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EB (5 :: L) || tri6_RB.any (fun ρ => SVC.rimOK ρ (5 :: L)) ||
       tri6_Bv.contains (5 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 5 tri6_D tri6_EB tri6_RB tri6_BvByFirst
+    (by decide +kernel)
 
 theorem tri6_cv_6 : (((List.finRange 7).erase 6).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EB (6 :: L) || tri6_RB.any (fun ρ => SVC.rimOK ρ (6 :: L)) ||
       tri6_Bv.contains (6 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 6 tri6_D tri6_EB tri6_RB tri6_BvByFirst
+    (by decide +kernel)
 
 theorem tri6_checkv : check2 s0x_S29 tri6_P tri6_swB [] tri6_D tri6_EB tri6_RB tri6_Bv = true := by
   simp only [check2, Bool.and_eq_true]
@@ -662,37 +701,44 @@ theorem tri6_checkv : check2 s0x_S29 tri6_P tri6_swB [] tri6_D tri6_EB tri6_RB t
 theorem tri6_cw_0 : (((List.finRange 7).erase 0).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EC (0 :: L) || tri6_RC.any (fun ρ => SVC.rimOK ρ (0 :: L)) ||
       tri6_Bw.contains (0 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 0 tri6_D tri6_EC tri6_RC tri6_BwByFirst
+    (by decide +kernel)
 
 theorem tri6_cw_1 : (((List.finRange 7).erase 1).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EC (1 :: L) || tri6_RC.any (fun ρ => SVC.rimOK ρ (1 :: L)) ||
       tri6_Bw.contains (1 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 1 tri6_D tri6_EC tri6_RC tri6_BwByFirst
+    (by decide +kernel)
 
 theorem tri6_cw_2 : (((List.finRange 7).erase 2).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EC (2 :: L) || tri6_RC.any (fun ρ => SVC.rimOK ρ (2 :: L)) ||
       tri6_Bw.contains (2 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 2 tri6_D tri6_EC tri6_RC tri6_BwByFirst
+    (by decide +kernel)
 
 theorem tri6_cw_3 : (((List.finRange 7).erase 3).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EC (3 :: L) || tri6_RC.any (fun ρ => SVC.rimOK ρ (3 :: L)) ||
       tri6_Bw.contains (3 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 3 tri6_D tri6_EC tri6_RC tri6_BwByFirst
+    (by decide +kernel)
 
 theorem tri6_cw_4 : (((List.finRange 7).erase 4).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EC (4 :: L) || tri6_RC.any (fun ρ => SVC.rimOK ρ (4 :: L)) ||
       tri6_Bw.contains (4 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 4 tri6_D tri6_EC tri6_RC tri6_BwByFirst
+    (by decide +kernel)
 
 theorem tri6_cw_5 : (((List.finRange 7).erase 5).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EC (5 :: L) || tri6_RC.any (fun ρ => SVC.rimOK ρ (5 :: L)) ||
       tri6_Bw.contains (5 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 5 tri6_D tri6_EC tri6_RC tri6_BwByFirst
+    (by decide +kernel)
 
 theorem tri6_cw_6 : (((List.finRange 7).erase 6).permutations'.all fun L =>
     exclOK [] tri6_D tri6_EC (6 :: L) || tri6_RC.any (fun ρ => SVC.rimOK ρ (6 :: L)) ||
       tri6_Bw.contains (6 :: L)) = true := by
-  decide +kernel
+  exact triInnerCheck_sound 6 tri6_D tri6_EC tri6_RC tri6_BwByFirst
+    (by decide +kernel)
 
 theorem tri6_checkw : check2 s0x_S29 tri6_P tri6_swC [] tri6_D tri6_EC tri6_RC tri6_Bw = true := by
   simp only [check2, Bool.and_eq_true]
