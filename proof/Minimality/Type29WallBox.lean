@@ -88,13 +88,13 @@ theorem scalar_est {a b h c e k s t nu v w x_ N D L n d p : ℝ}
   set S := s / g
   set δ := 1 - b - m * e
   set J := t - (s - 1) * e / g
-  have hg_pos : 0 < g := by linarith
-  have hh_pos : 0 < h := by linarith
-  have hk_pos : 0 < k := by linarith
-  have hm_pos : 0 < m := by linarith
-  have hS_pos : 0 < S := by linarith
+  have hg_pos : 0 < g := by linarith only [hg30]
+  have hh_pos : 0 < h := by linarith only [hh_lo]
+  have hk_pos : 0 < k := by linarith only [hk_lo]
+  have hm_pos : 0 < m := by linarith only [hm_lo]
+  have hS_pos : 0 < S := by linarith only [hS_lo]
   have hM_lo : (170 : ℝ) / 100 ≤ m / h := by
-    rw [le_div_iff₀ hh_pos]; nlinarith only [hm_lo, hh_hi]
+    rw [le_div_iff₀ hh_pos]; linarith only [hm_lo, hh_hi]
   have hM_hi : m / h ≤ (210 : ℝ) / 100 := by
     rw [div_le_iff₀ hh_pos]; linarith only [hm_hi]
   -- m > h * (S - 1/g) since m >= 1.70 and h * S <= 1.06
@@ -152,7 +152,7 @@ theorem scalar_est {a b h c e k s t nu v w x_ N D L n d p : ℝ}
     have hv_ub : v ≤ b / a := by rw [le_div_iff₀ ha_pos]; linarith only [hv_le]
     have hba : b / a < (83 : ℝ) / 100 / ((170 : ℝ) / 100 * 30) := by
       rw [div_lt_div_iff₀ ha_pos (by norm_num : (0 : ℝ) < (170 : ℝ) / 100 * 30)]
-      nlinarith only [hb_hi, ha_lo, hg30]
+      linarith only [hb_hi, ha_lo, hg30]
     have heg : e / g ≤ (95 : ℝ) / 1000 / 30 :=
       div_le_div₀ (by norm_num) he_hi (by norm_num) hg30
     have hnum : (83 : ℝ) / 100 / ((170 : ℝ) / 100 * 30) + (95 : ℝ) / 1000 / 30 < (195 : ℝ) / 10000 := by
@@ -173,7 +173,7 @@ theorem scalar_est {a b h c e k s t nu v w x_ N D L n d p : ℝ}
     have hnum : (1 : ℝ) < (1154 : ℝ) / 1000 * ((26 : ℝ) / 30) := by norm_num
     have h2 : (1154 : ℝ) / 1000 * ((26 : ℝ) / 30 * x_) < (1154 : ℝ) / 1000 * w :=
       mul_lt_mul_of_pos_left (lt_of_le_of_lt h1 hmul) (by norm_num)
-    nlinarith only [h2, hnum, hx_pos]
+    linarith only [h2, hnum, hx_pos]
   have hx_ub : x_ < (23 : ℝ) / 1000 := by
     have hnum : (1154 : ℝ) / 1000 * ((195 : ℝ) / 10000) < (23 : ℝ) / 1000 := by norm_num
     have h1 : (1154 : ℝ) / 1000 * w < (1154 : ℝ) / 1000 * ((195 : ℝ) / 10000) :=
@@ -251,7 +251,7 @@ theorem scalar_est {a b h c e k s t nu v w x_ N D L n d p : ℝ}
         linarith only [hp_def, hZV_ub, hD_le_d, hN_le_n, hw2_le]
       have hsub1 : (2 * k - 1) * d ≤ d := by nlinarith only [hk1, hD_pos, hD_le_d]
       have hsub2 : k * (1 - k) * p ≤ (1 : ℝ) / 1000 * p := mul_le_mul_of_nonneg_right hk1k hp_pos.le
-      nlinarith only [hfl, hsub1, hsub2, hp_ub, hD_pos, hD_le_d, hN_nn, hN_le_n]
+      linarith only [hfl, hsub1, hsub2, hp_ub, hD_pos, hD_le_d, hN_nn, hN_le_n]
     · have hfg := hfar_ge hkge
       have := mul_le_mul_of_nonneg_right hk_hi (by linarith only [hD_pos, hD_le_d] : 0 ≤ d)
       linarith only [hfg, this]
@@ -296,7 +296,7 @@ theorem scalar_est {a b h c e k s t nu v w x_ N D L n d p : ℝ}
       linarith only [this]
     have h4 : (1 : ℝ) ≤ (112 : ℝ) / 100 * ((999 : ℝ) / 1000 * (1 - (95 : ℝ) / 1000 / ((920 : ℝ) / 1000))) := by
       norm_num
-    nlinarith only [h1, hkey, h2, h3, h4, hD_pos, hN_nn]
+    linarith only [h1, hkey, h2, h3, h4, hD_pos, hN_nn]
   have hN_pos : 0 < N := by linarith only [hD_le_N, hD_pos]
   exact ⟨hw_pos, hx_pos, hnu_neg, hw_ub, hx_ub, hD_lb, hd_ub, hL_ge, hL_ub,
          hN_le, hD_le_N, hN_ub, hD_pos, hN_pos, hL_pos, hp_pos⟩
@@ -353,12 +353,12 @@ theorem inner_bounds {a b h c e k s t nu v w x_ N D L p : ℝ}
   have ha_lo : (170 : ℝ) / 100 * g < a := by
     have heq : m * g = a - h := div_mul_cancel₀ _ hg_pos.ne'
     nlinarith only [hm_lo, hg_pos, heq, hh_lo]
-  have ha_pos : 0 < a := by nlinarith only [ha_lo, hg_pos]
+  have ha_pos : 0 < a := by linarith only [ha_lo, hg_pos]
   have hv_ub : v ≤ (83 : ℝ) / 100 / ((170 : ℝ) / 100 * 30) := by
     have h1 : v ≤ b / a := by rw [le_div_iff₀ ha_pos]; linarith only [hv_le]
     have h2 : b / a < (83 : ℝ) / 100 / ((170 : ℝ) / 100 * 30) := by
       rw [div_lt_div_iff₀ ha_pos (by norm_num : (0 : ℝ) < (170 : ℝ) / 100 * 30)]
-      nlinarith only [hb_hi, ha_lo, hg30]
+      linarith only [hb_hi, ha_lo, hg30]
     linarith only [h1, h2]
   have hv_lb : -(95 : ℝ) / 1000 / 30 < v := by linarith only [hw_def, hw_pos, hnu_lb]
   have hAY_lb : -(27 : ℝ) / 1000 < AY := by
@@ -404,7 +404,7 @@ theorem inner_bounds {a b h c e k s t nu v w x_ N D L p : ℝ}
     have hnum : -(8 : ℝ) / 100 < (1 : ℝ) / ((1044 : ℝ) / 1000) - (210 : ℝ) / 100 +
         sh * ((80 : ℝ) / 100 + (170 : ℝ) / 100 * ((90 : ℝ) / 1000) - (210 : ℝ) / 100 * ((23 : ℝ) / 1000)) := by
       dsimp only [sh]; norm_num
-    nlinarith only [hhm, hOY_lb, hnum]
+    linarith only [hhm, hOY_lb, hnum]
   · -- I(O) upper: hy - m + 1.19 OY <= 1.19
     have h1 : h * y - m ≤ 0 := by nlinarith only [hh_lo, hh_hi, hy_lo, hy_hi, hm_lo]
     have h2 : sh * OY ≤ sh := by
@@ -416,35 +416,35 @@ theorem inner_bounds {a b h c e k s t nu v w x_ N D L p : ℝ}
     have hky : (999 : ℝ) / 1000 / ((1044 : ℝ) / 1000) ≤ k * y := by nlinarith only [hk_lo, hy_lo]
     have hnum : -(8 : ℝ) / 100 < (999 : ℝ) / 1000 / ((1044 : ℝ) / 1000) - 1 + sh * (-(27 : ℝ) / 1000) := by
       dsimp only [sh]; norm_num
-    nlinarith only [hky, h1g_pos, hAY_lb, hnum]
+    linarith only [hky, h1g_pos, hAY_lb, hnum]
   · -- I(A) upper
     have hky : k * y ≤ (1017 : ℝ) / 1000 * ((112 : ℝ) / 100) := by nlinarith only [hk_hi, hy_hi, hy_lo]
     have hnum : (1017 : ℝ) / 1000 * ((112 : ℝ) / 100) - 1 + (1 : ℝ) / 30 +
         sh * ((1017 : ℝ) / 1000 * ((195 : ℝ) / 10000)) ≤ sh := by dsimp only [sh]; norm_num
-    nlinarith only [hky, h1g_ub, hAY_ub, hnum]
+    linarith only [hky, h1g_ub, hAY_ub, hnum]
   · -- I(Z) lower
     have hnum : -(8 : ℝ) / 100 ≤ sh * (-(95 : ℝ) / 1000 / 30) := by dsimp only [sh]; norm_num
-    nlinarith only [hy_lo, h1g_pos, hv_lb, hnum]
+    linarith only [hy_lo, h1g_pos, hv_lb, hnum]
   · -- I(Z) upper
     have hnum : (112 : ℝ) / 100 + (1 : ℝ) / 30 + sh * ((83 : ℝ) / 100 / ((170 : ℝ) / 100 * 30)) ≤ sh := by
       dsimp only [sh]; norm_num
-    nlinarith only [hy_hi, h1g_ub, hv_ub, hnum]
+    linarith only [hy_hi, h1g_ub, hv_ub, hnum]
   · -- I(X) lower
     have hnum : -(8 : ℝ) / 100 ≤ sh * (-(95 : ℝ) / 1000 / 30) := by dsimp only [sh]; norm_num
-    nlinarith only [h1g_pos, hnu_lb, hnum]
+    linarith only [h1g_pos, hnu_lb, hnum]
   · -- I(X) upper
     have hnum : (1 : ℝ) / 30 ≤ sh := by dsimp only [sh]; norm_num
-    nlinarith only [h1g_ub, hnu_neg, hnum]
+    linarith only [h1g_ub, hnu_neg, hnum]
   · -- I(R) lower
     have hnum : -(8 : ℝ) / 100 ≤ (90 : ℝ) / 100 + sh * (-(11 : ℝ) / 1000) := by dsimp only [sh]; norm_num
-    nlinarith only [hS_lo, hRY_lb, hnum]
+    linarith only [hS_lo, hRY_lb, hnum]
   · -- I(R) upper
     have hnum : (106 : ℝ) / 100 + sh * ((83 : ℝ) / 100 / ((170 : ℝ) / 100 * 30)) ≤ sh := by
       dsimp only [sh]; norm_num
-    nlinarith only [hS_hi, hRY_ub, hv_ub, hnum]
+    linarith only [hS_hi, hRY_ub, hv_ub, hnum]
   · -- (10): max(1, k)^2 * (L - D^2 / N) < 0.765^2 * p
     have hDN : D ≤ (1044 : ℝ) / 1000 * (N * (D / N)) := by
-      rw [mul_div_cancel₀ _ hN_pos.ne']; nlinarith only [hD_pos]
+      rw [mul_div_cancel₀ _ hN_pos.ne']; linarith only [hD_pos]
     have hD2N : D / ((2174 : ℝ) / 1000 * ((1044 : ℝ) / 1000)) ≤ D ^ 2 / N := by
       rw [div_le_div_iff₀ (by norm_num) hN_pos]
       have hL1 : D ≤ (1044 : ℝ) / 1000 * D := by linarith only [hD_pos]
@@ -469,7 +469,7 @@ theorem inner_bounds {a b h c e k s t nu v w x_ N D L p : ℝ}
     have h1 : (max (1 : ℝ) k) ^ 2 * (L - D ^ 2 / N) ≤
         ((1017 : ℝ) / 1000) ^ 2 * ((1 - 1 / ((2174 : ℝ) / 1000 * ((1044 : ℝ) / 1000))) * L) :=
       le_trans (mul_le_mul_of_nonneg_right hmk_sq hQ2_nn) (mul_le_mul_of_nonneg_left hQ2 (by norm_num))
-    nlinarith only [h1, hcoef, hL_pos, hL_le_p]
+    linarith only [h1, hcoef, hL_pos, hL_le_p]
 
 /-- **Step 3 (`outer_bounds`, `A190` §1c (12)–(13))**:
     `0 < q < p`, `ρ > 0.98`, and the box-fit gap `W * ρ + μ * √p < √p * ρ`. -/
@@ -504,7 +504,7 @@ theorem outer_bounds {w d p nu N : ℝ}
       rw [div_lt_iff₀ hp_pos]
       have h1 : q * w ≤ w ^ 2 := by nlinarith only [hq_le_w, hw_pos]
       have h2 : w ^ 2 < (195 : ℝ) / 10000 * w := by nlinarith only [hw_ub, hw_pos]
-      nlinarith only [h1, h2, hp_lb, hw_pos]
+      linarith only [h1, h2, hp_lb, hw_pos]
     have hnum : (98 : ℝ) / 100 < 1 - (195 : ℝ) / 10000 / ((170 : ℝ) / 100 * ((920 : ℝ) / 1000)) := by norm_num
     linarith only [hρ_lb, hnu_neg, hqw, hnum]
   have hgap : ((765 : ℝ) / 1000 * √p) * ρ + ((127 : ℝ) / 100 * √N) * √p < √p * ρ := by
@@ -514,7 +514,7 @@ theorem outer_bounds {w d p nu N : ℝ}
       exact Real.sqrt_lt_sqrt hN_pos.le hN_ub
     have h1 : (127 : ℝ) / 100 * √N < (235 : ℝ) / 1000 * ρ := by
       have : (127 : ℝ) / 100 * ((17 : ℝ) / 100) < (235 : ℝ) / 1000 * ((98 : ℝ) / 100) := by norm_num
-      nlinarith only [hsr, hρ_gt, this]
+      linarith only [hsr, hρ_gt, this]
     nlinarith only [hsp, h1]
   exact ⟨hq_pos, hq_lt_p, hρ_gt, hgap⟩
 
@@ -1110,7 +1110,7 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       dsimp only [w, x_, g]; ring
     rw [heval] at hYT_raw
     have hneg : h * g * w - (a - h) * x_ ≤ 0 := by
-      by_contra hc; push Not at hc; linarith [mul_pos hc hYY_pos]
+      exact nonpos_of_mul_nonpos_left hYT_raw hYY_pos
     have hdiv : h * w ≤ (a - h) / g * x_ := by
       rw [div_mul_eq_mul_div, le_div_iff₀ hg_pos]; linarith
     exact hdiv
@@ -1123,11 +1123,11 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       dsimp only [w, J, S, x_, g]; field_simp [hg_pos.ne']; ring
     rw [heval] at hUY_raw
     have : 0 ≤ w - J - (S - 1 / g) * x_ := by
-      by_contra hc; push Not at hc; linarith [mul_neg_of_neg_of_pos hc hYY_pos]
+      exact nonneg_of_mul_nonneg_left hUY_raw hYY_pos
     linarith
   have hv_le : a * v ≤ b := by
     rw [show ⟪x 3 - x 1, x 5 - x 1⟫ = v * YY from hZY_eq] at hv_raw
-    by_contra hc; push Not at hc; linarith [mul_lt_mul_of_pos_right hc hYY_pos]
+    exact le_of_mul_le_mul_right (by simpa only [mul_assoc] using hv_raw) hYY_pos
   have hCP_sc : (e + (1 - t) / S) * w ≤ dn := by
     have eC : x 5 - x 6 = (-s) • X + (1 - t) • Y := by
       dsimp only [X, Y]; rw [N.x1, N.x4, N.x5, N.x6]; simp only [nfP]; module
@@ -1140,7 +1140,7 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       rw [hXP]; dsimp only [S]; field_simp [hg_pos.ne']; ring
     rw [heval] at hCP_raw
     have hneg : -S * dn + (S * e + (1 - t)) * w ≤ 0 := by
-      by_contra hc; push Not at hc; linarith [mul_pos hc hYY_pos]
+      exact nonpos_of_mul_nonpos_left hCP_raw hYY_pos
     rw [show (e + (1 - t) / S) * w = (S * e + (1 - t)) * w / S by field_simp [hS_pos.ne']]
     rw [div_le_iff₀ hS_pos]; linarith
   have hOAP_sc : (m - 1 + 1 / g) * dn + (k - h) * pn ≤ (1 - δ + e / g) * w := by
@@ -1175,7 +1175,7 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
           real_inner_smul_left, hPP_eq, hFP_eq, hYP_eq]; ring
     rw [heval] at hOAP_raw
     have : 0 ≤ (h - k) * pn - (m - 1 + 1 / g) * dn + (1 - δ + e / g) * w := by
-      by_contra hc; push Not at hc; linarith [mul_neg_of_neg_of_pos hc hYY_pos]
+      exact nonneg_of_mul_nonneg_left hOAP_raw hYY_pos
     linarith
   have hEP_sc : m / h * Dn + (m / h * x_ - w + δ / h) * w ≤ Ln := by
     have eO : x 0 - x 1 = h • H_v + (-m) • B + (b + m * e + h * w - m * x_) • Y := by
@@ -1197,7 +1197,7 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       dsimp only [δ]; ring
     rw [heval] at hEP_raw
     have hnn : 0 ≤ h * Ln - m * Dn - (m * x_ - h * w + δ) * w := by
-      by_contra hc; push Not at hc; linarith [mul_neg_of_neg_of_pos hc hYY_pos]
+      exact nonneg_of_mul_nonneg_left hEP_raw hYY_pos
     have := div_le_div_of_nonneg_right (show m * Dn + (m * x_ - h * w + δ) * w ≤ h * Ln by linarith) hh_pos.le
     calc m / h * Dn + (m / h * x_ - w + δ / h) * w
         = (m * Dn + (m * x_ - h * w + δ) * w) / h := by field_simp [hh_pos.ne']
@@ -1236,7 +1236,7 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       field_simp [hg_pos.ne']; ring
     rw [heval] at hZV_raw
     have : Ln - m / h * Dn - (m / h * Nn - Dn) / g ≤ 0 := by
-      by_contra hc; push Not at hc; linarith [mul_pos hc hYY_pos]
+      exact nonpos_of_mul_nonpos_left hZV_raw hYY_pos
     linarith
   have hAX_sc : nu ≤ 0 →
       k * Dn - (1 - 1 / g) * Nn + (x_ - e) * (k * w - (1 - 1 / g) * x_ - e / g) ≤ 0 := by
@@ -1282,13 +1282,13 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
         hPF_eq, hPP_eq, hFP_eq, hFF_eq]; ring
     rw [heval] at hraw
     have : nn - (2 * k - 1) * dn - k * (1 - k) * pn ≤ 0 := by
-      by_contra hc; push Not at hc; linarith [mul_pos hc hYY_pos]
+      exact nonpos_of_mul_nonpos_left hraw hYY_pos
     linarith
   have hfar_ge : 1 ≤ k → nn ≤ k * dn := by
     intro hkge
     have hraw := hfge_raw hkge
     rw [show ⟪F, F⟫ = nn * YY from hFF_eq, show ⟪F, P⟫ = dn * YY from hFP_eq] at hraw
-    by_contra hc; push Not at hc; linarith [mul_lt_mul_of_pos_right hc hYY_pos]
+    exact le_of_mul_le_mul_right (by simpa only [mul_assoc] using hraw) hYY_pos
   have hNn_nn : 0 ≤ Nn := div_nonneg real_inner_self_nonneg hYY_pos.le
   -- Call scalar_est (5)–(9)
   obtain ⟨hw_pos, hx_pos, hnu_neg, hw_ub, hx_ub, hD_lb, hd_ub, hL_ge, hL_ub,
@@ -1304,7 +1304,7 @@ theorem wallBox_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       field_simp [hN_pos.ne']; ring
     rw [hexp] at hnn_vec
     have : 0 ≤ Ln - Dn ^ 2 / Nn := by
-      by_contra hc; push Not at hc; linarith [mul_neg_of_neg_of_pos hc hYY_pos]
+      exact nonneg_of_mul_nonneg_left hnn_vec hYY_pos
     rw [sub_nonneg, div_le_iff₀ hN_pos] at this; linarith
   -- Call inner_bounds (10)–(11)
   obtain ⟨hIO, hI1, hIA, hIZ, hIX, hIY, hIR, hQ_lt⟩ :=

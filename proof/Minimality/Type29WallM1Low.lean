@@ -158,7 +158,7 @@ theorem rowE_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e
     · right; constructor
       · rw [F 4, ffp_4]; have : (1 - b) * k - -h * -e = 0 := by linarith
         rw [this, mul_zero]
-      · rw [F' 4, ffp_4]; exact mul_pos hD (by nlinarith [mul_pos H.hb H.hk, mul_pos H.hh H.he])
+      · rw [F' 4, ffp_4]; exact mul_pos hD (by nlinarith only [mul_pos H.hb H.hk, mul_pos H.hh H.he])
   have q6 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 0 - x 5⟫ ∨
       ⟪(s0x_fac29 N.facets).N 6, x 0 - x 5⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N 6, x 4 - x 0⟫ := by
     rcases g6.lt_or_eq with g | g
@@ -174,7 +174,7 @@ theorem rowE_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e
   have hz : ⟪x 1, x 0 - x 5⟫ < ⟪x 0, x 0 - x 5⟫ ∨ ⟪x 3, x 0 - x 5⟫ < ⟪x 0, x 0 - x 5⟫ := by
     simp only [inner_sub_left (x _) (x _) (x 0 - x 5)] at h03
     rcases le_or_gt ⟪x 0, x 0 - x 5⟫ ⟪x 1, x 0 - x 5⟫ with h' | h'
-    · right; linarith [h03 (by linarith)]
+    · right; linarith only [h03 (by linarith)]
     · exact Or.inl h'
   rcases lt_or_ge ⟪(s0x_fac29 N.facets).N 7, x 0 - x 5⟫ 0 with n7 | p7
   · exact rimM0143_tie N hn (v0 := x 0 - x 5) (v1 := x 4 - x 0)
@@ -281,9 +281,9 @@ theorem wallM1Low_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
     have h1' : N.h0 < -N.a0 := by linarith [LtN.ha, LtN.hh]
     have h2' : N.h2 * N.b0 - N.h0 * N.b2 < N.a0 * N.b2 - N.a2 * N.b0 := by
       have : N.h2 * N.b0 - N.h0 * N.b2 - (N.a0 * N.b2 - N.a2 * N.b0) = (k * b + h * e) - (a * e + b * c) := by
-        rw [show N.a0 = -a by linarith [LtN.ha], show N.b0 = b by exact LtN.hb.symm,
-            show N.h0 = h by exact LtN.hh.symm, show N.a2 = -c by linarith [LtN.hc],
-            show N.b2 = -e by linarith [LtN.he], show N.h2 = k by exact LtN.hk.symm]
+        rw [show N.a0 = -a by linarith only [LtN.ha], show N.b0 = b by exact LtN.hb.symm,
+            show N.h0 = h by exact LtN.hh.symm, show N.a2 = -c by linarith only [LtN.hc],
+            show N.b2 = -e by linarith only [LtN.he], show N.h2 = k by exact LtN.hk.symm]
         ring
       linarith
     rcases PRows.exchange2 N hN hD.hOB h1' h2' with ⟨hcp, h05, h02⟩ | ⟨-, h20, h50⟩
@@ -303,7 +303,7 @@ theorem wallM1Low_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
         rw [← real_inner_smul_left, ← real_inner_smul_left, ← inner_add_left, hK_eq, inner_add_left,
           real_inner_smul_left, real_inner_smul_left]
       have hlhs : (k - h) * ⟪x 0 - x 5, x 3 - x 4⟫ + h * ⟪x 0 - x 2, x 3 - x 4⟫ ≤ 0 := by
-        linarith [mul_nonpos_of_nonneg_of_nonpos (sub_pos.2 hhk).le h05,
+        linarith only [mul_nonpos_of_nonneg_of_nonpos (sub_pos.2 hhk).le h05,
                   mul_nonpos_of_nonneg_of_nonpos H.hh.le h02]
       have hKx : (k * b + h * e - k + h) * wY ≤ (k * a - h * c) * ⟪x 4 - x 1, x 3 - x 4⟫ := by linarith
       have hc1 : s * (k * b + h * e - k + h) * wY ≤ (k * a - h * c) * (s * ⟪x 4 - x 1, x 3 - x 4⟫) := by
@@ -418,7 +418,7 @@ theorem wallM1Low_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
     have r : 0 ≤ a * ⟪(1 + c - k) • (x 4 - x 1), (1 + c - k) • (x 0 - x 5)⟫ -
         b * (1 + c - k) * ⟪Yv, (1 + c - k) • (x 0 - x 5)⟫ := by
       simp only [real_inner_smul_left, real_inner_smul_right]
-      nlinarith [mul_nonneg (mul_self_nonneg (1 + c - k)) hrowE]
+      nlinarith only [mul_nonneg (mul_self_nonneg (1 + c - k)) hrowE]
     rw [v1, v2] at r
     simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right] at r
     rw [c2, c3] at r

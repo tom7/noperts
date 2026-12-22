@@ -219,7 +219,7 @@ theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
   have hsa : h * s < a := hgn.2
   have hck_pos : 0 < c - k := by
     have : 0 < (s - 1) * e := mul_pos (by linarith) H.he
-    exact pos_of_mul_pos_right (by linarith [hgn.1, this]) H.ht.le
+    exact pos_of_mul_pos_right (by linarith only [hgn.1, this]) H.ht.le
   set g := 1 + c - k
   have hg1 : 1 < g := by dsimp only [g]; linarith
   have hg_pos : 0 < g := by linarith
@@ -285,13 +285,13 @@ theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
     have h2' : (a - h * s) * x_ ≥ h * (g * t - (s - 1) * e) := by
       have : h * g * (t + (s - 1) * nu) = h * (g * t - (s - 1) * e) + h * (s - 1) * x_ := by
         dsimp only [x_]; ring
-      linarith [h1', this]
-    have hJ_pos : 0 < g * t - (s - 1) * e := by dsimp only [g]; linarith [hgn.1, H.ht]
-    exact pos_of_mul_pos_right (lt_of_lt_of_le (mul_pos H.hh hJ_pos) h2') (by linarith [hsa])
+      linarith only [h1', this]
+    have hJ_pos : 0 < g * t - (s - 1) * e := by dsimp only [g]; linarith only [hgn.1, H.ht]
+    exact pos_of_mul_pos_right (lt_of_lt_of_le (mul_pos H.hh hJ_pos) h2') (by linarith only [hsa])
   have hw_pos : 0 < w := by
     have h1' : (a - h * s) * w ≥ (a - h) * (t - (s - 1) * e / g) := by
       have h2' : g * (a - h * s) * w ≥ (a - h) * (g * t - (s - 1) * e) := by
-        have h3' := mul_le_mul_of_nonneg_left hUY_sc (by linarith [hha] : 0 ≤ a - h)
+        have h3' := mul_le_mul_of_nonneg_left hUY_sc (by linarith only [hha] : 0 ≤ a - h)
         have h4' : (a - h) * g * nu = (a - h) * (x_ - e) := by dsimp only [x_]; ring
         have h5' : (s - 1) * (h * g * w) ≤ (s - 1) * ((a - h) * x_) :=
           mul_le_mul_of_nonneg_left hYT_sc (by linarith)
@@ -300,10 +300,10 @@ theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
       have hl : g * (a - h * s) * w / g = (a - h * s) * w := by field_simp [hg_pos.ne']
       have hr : (a - h) * (g * t - (s - 1) * e) / g = (a - h) * (t - (s - 1) * e / g) := by
         field_simp [hg_pos.ne']
-      linarith [this, hl, hr]
+      linarith only [this, hl, hr]
     have hJ_pos : 0 < t - (s - 1) * e / g := by
-      rw [sub_pos, div_lt_iff₀ hg_pos]; dsimp only [g]; linarith [hgn.1, H.ht]
-    exact pos_of_mul_pos_right (lt_of_lt_of_le (mul_pos (by linarith [hha]) hJ_pos) h1') (by linarith [hsa])
+      rw [sub_pos, div_lt_iff₀ hg_pos]; dsimp only [g]; linarith only [hgn.1, H.ht]
+    exact pos_of_mul_pos_right (lt_of_lt_of_le (mul_pos (by linarith only [hha]) hJ_pos) h1') (by linarith only [hsa])
   -- (7): kw - x_ > 0 from F.F ≤ k F.P and A.X ≤ 0
   have hAX_raw : ⟪x 2 - x 1, X⟫ ≤ 0 :=
     hAXb_raw (by have : ⟪X, Y_v⟫ = nu * YY := (div_mul_cancel₀ _ hYY_ne).symm; rw [this]; exact mul_nonpos_of_nonpos_of_nonneg hnu_neg.le hYY_pos.le)
@@ -336,7 +336,7 @@ theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
     have hAX_strict : ⟪X, x 2 - x 4⟫ < 0 := by
       rw [show x 2 - x 4 = (x 2 - x 1) - X by dsimp only [X]; module, inner_sub_right, real_inner_comm (x 2 - x 1) X]
       have hXX : 0 < ⟪X, X⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-      linarith [hAX_raw, hXX]
+      linarith only [hAX_raw, hXX]
     have hFA_exp : ⟪g • X + e • Y_v, x 2 - x 4⟫ =
         g * ⟪X, x 2 - x 4⟫ + e * ((k * w - x_) * YY) := by
       rw [inner_add_left, real_inner_smul_left, real_inner_smul_left]
@@ -361,17 +361,17 @@ theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
     by_contra hfail
     push Not at hfail
     set r := -nu
-    have hr_pos : 0 < r := by linarith [hnu_neg]
-    have h8a : p0 + q0 * r < 0 := by linarith [hfail]
+    have hr_pos : 0 < r := by linarith only [hnu_neg]
+    have h8a : p0 + q0 * r < 0 := by linarith only [hfail]
     have h8b : r < e / g := by
       have : 0 < g * nu + e := hx_pos
       rw [lt_div_iff₀ hg_pos]; dsimp only [r]; linarith
     have h8c : r < t / (s - 1) := by
       rw [lt_div_iff₀ (by linarith : 0 < s - 1)]
-      have h1' : (s - 1) * e < t * g := by dsimp only [g]; linarith [hgn.1, H.ht]
+      have h1' : (s - 1) * e < t * g := by dsimp only [g]; linarith only [hgn.1, H.ht]
       have h2' : (s - 1) * r < (s - 1) * (e / g) := mul_lt_mul_of_pos_left h8b (by linarith)
       have h3' : (s - 1) * (e / g) < t := by
-        rw [mul_div_assoc', div_lt_iff₀ hg_pos]; linarith [h1']
+        rw [mul_div_assoc', div_lt_iff₀ hg_pos]; linarith only [h1']
       linarith
     -- (9): 1 - b - h - a * r < 0
     have h9 : 1 - b - h - a * r < 0 := by
@@ -380,7 +380,7 @@ theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
       · set n := 1 - b - h
         have hn_pos : 0 < n := by linarith
         have hκ' : k * n < h * (e - k + 1) := by
-          dsimp only [n]; linarith [hκ_pos]
+          dsimp only [n]; linarith only [hκ_pos]
         have hid : a * p0 + n * q0 = (1 - h) * (a * (e - k + 1) - c * n) := by
           dsimp only [p0, q0, n]; ring
         have hpos_r : 0 < a * (e - k + 1) - c * n := by
@@ -433,13 +433,13 @@ theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
         nlinarith only [mul_pos H.hk H.hb, mul_pos H.hh H.he, mul_pos hK_pos hr_pos]
       dsimp only [a, b, h, c, e, k] at h1'; linarith only [h1']
     have f1 : ⟪(s0x_fac29 N.facets).N 1, W⟫ < 0 := by
-      rw [FW 1, ffp_1]; exact mul_neg_of_pos_of_neg (stageG_D2pos N) (by linarith [H.hh])
+      rw [FW 1, ffp_1]; exact mul_neg_of_pos_of_neg (stageG_D2pos N) (by linarith only [H.hh])
     have f2 : 0 < ⟪(s0x_fac29 N.facets).N 2, W⟫ := by
       rw [FW 2, ffp_2]; exact mul_pos (stageG_D2pos N) (by dsimp only [p0, q0] at h8a; linarith)
     have f3 : 0 < ⟪(s0x_fac29 N.facets).N 3, W⟫ := by
-      rw [FW 3, ffp_3]; exact mul_pos (stageG_D2pos N) (by linarith [h9])
+      rw [FW 3, ffp_3]; exact mul_pos (stageG_D2pos N) (by linarith only [h9])
     have f4 : ⟪(s0x_fac29 N.facets).N 4, W⟫ < 0 := by
-      rw [FW 4, ffp_4]; exact mul_neg_of_pos_of_neg (stageG_D2pos N) (by nlinarith [H.hk, hr_pos])
+      rw [FW 4, ffp_4]; exact mul_neg_of_pos_of_neg (stageG_D2pos N) (by nlinarith only [H.hk, hr_pos])
     have f5 : ⟪(s0x_fac29 N.facets).N 5, W⟫ = 0 := by rw [FW 5, ffp_5]; simp
     have f5' : ⟪(s0x_fac29 N.facets).N 5, -Y_v⟫ = 0 := by rw [F2 5, ffp_5]; simp
     have f6 : 0 < ⟪(s0x_fac29 N.facets).N 6, W⟫ := by
@@ -531,7 +531,7 @@ theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
       exact hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj
         (rim05142 N f0 f1 f2 f3 f4 f5 f5' f5'' f6 f7 f8 z05 z51 z14 hz42))
   -- (10): p₀ > 0 and a(k - 1) < k(1 - h)
-  have hp0_pos : 0 < p0 := lt_of_lt_of_le (mul_pos (by linarith [hq0_neg]) (by linarith [hnu_neg])) h5
+  have hp0_pos : 0 < p0 := lt_of_lt_of_le (mul_pos (by linarith only [hq0_neg]) (by linarith only [hnu_neg])) h5
   have h10 : a * (k - 1) < k * (1 - h) := by
     have hd_nn : 0 ≤ k - 1 := by linarith only [hk1]
     have h1' : (k - 1) * (b - a * nu) ≤ (1 - h) * (e + c * nu) := by

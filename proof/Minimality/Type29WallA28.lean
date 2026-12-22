@@ -40,7 +40,7 @@ namespace Minimality.H29.WallA28
 private lemma sqrt_div_le_of_quad {l b L : ℝ} (hb : 0 < b) (hL : 0 ≤ L)
     (hq : 0 ≤ (l ^ 2 + b) * L ^ 2 - b) :
     √(b / (l ^ 2 + b)) ≤ L := by
-  have hd : 0 < l ^ 2 + b := by nlinarith only [sq_nonneg l, hb]
+  have hd : 0 < l ^ 2 + b := by linarith only [sq_nonneg l, hb]
   have hle : b / (l ^ 2 + b) ≤ L ^ 2 := by rw [div_le_iff₀ hd]; linarith only [hq]
   exact Real.sqrt_le_iff.mpr ⟨hL, hle⟩
 
@@ -58,7 +58,7 @@ lemma sqrt_bound_a28_hi {l : ℝ} (hl1 : (28 : ℝ) / 10 ≤ l) (hl2 : l ≤ (32
   set rhs := (381 : ℝ) / 1000 - (40 : ℝ) / 100 * (l - (28 : ℝ) / 10)
   by_cases hr : 0 ≤ rhs
   · refine Real.sqrt_le_iff.mpr ⟨hr, ?_⟩
-    dsimp only [rhs]; nlinarith only [sq_nonneg (l - (28 : ℝ) / 10), hl1, hl2]
+    dsimp only [rhs]; linarith only [sq_nonneg (l - (28 : ℝ) / 10), hl1, hl2]
   · -- Note: rhs becomes negative only when l > 3.7525, impossible since l ≤ 3.274!
     exfalso; dsimp only [rhs] at hr; linarith only [hl2, hr]
 
@@ -68,7 +68,7 @@ lemma a28_gap_smallR {l : ℝ} (hl : l ≤ (112 : ℝ) / 100) :
       (112 : ℝ) / 100 * ((194 : ℝ) / 1000) * ((1038 : ℝ) / 1000 * l + (201 : ℝ) / 1000) < 1 := by
   have hs : √(1 - 1 / ((113 : ℝ) / 100)) ≤ (35 : ℝ) / 100 := by
     refine Real.sqrt_le_iff.mpr ⟨by norm_num, by norm_num⟩
-  nlinarith only [hs, hl]
+  linarith only [hs, hl]
 
 /-- **`a28_gap_lt`** (`A194` §1e, `k < 1`): strict gap on `0.945 ≤ l ≤ 3.274` with `K = 1`. -/
 theorem a28_gap_lt {l : ℝ} (hl1 : (945 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (3274 : ℝ) / 1000) :
@@ -285,7 +285,7 @@ theorem a28_scale {a b h c e k s t nu v w x_ D : ℝ}
   have hD_lb : (893 : ℝ) / 1000 * w < D := by
     have h1 : (893 : ℝ) / 1000 < (1 - v) / (1 + ε) := by
       rw [lt_div_iff₀ (by linarith only [hε_pos])]
-      nlinarith only [hv_28, hε_lt]
+      linarith only [hv_28, hε_lt]
     have h2 : (1 - v) / (1 + ε) * w = (1 - v) * w / (1 + ε) := by ring
     exact lt_of_lt_of_le (by linarith only [mul_lt_mul_of_pos_right h1 hw_pos, h2]) hD_lb_ex
   have hv_le_1εw : v ≤ (1 + ε) * w := by
@@ -317,7 +317,7 @@ theorem a28_scale {a b h c e k s t nu v w x_ D : ℝ}
     have h1 : (1 - (1 + ε) / a) ≥ 1 - ((1 + (79 : ℝ) / 1000) / 28) := by
       have : (1 + ε) / a ≤ (1 + (79 : ℝ) / 1000) / 28 := by
         rw [div_le_div_iff₀ ha_pos (by norm_num : (0 : ℝ) < 28)]
-        nlinarith only [ha28, hε_lt, hε_pos]
+        linarith only [ha28, hε_lt, hε_pos]
       linarith only [this]
     have h2 : (1 - (1 + ε) / a) * (1 - δ) * a = (a - 1 - ε) * (1 - δ) := by field_simp [ha_pos.ne']; ring
     rw [← h2]
@@ -376,7 +376,7 @@ theorem a28_rate_lt {a h r R C k ε δ v w N D : ℝ}
     linarith only [this, hr_def]
   have hB0_nn : 0 ≤ 1 - h := by linarith only [hh1]
   have hdenom245 : (245 : ℝ) / 10 ≤ (a - 1 - ε) * (1 - δ) := by
-    nlinarith only [hdenom, ha28]
+    linarith only [hdenom, ha28]
   -- (17): n < 0.17, i.e., k > 0.83
   have hn_lt17 : 1 - k < (17 : ℝ) / 100 := by
     have hkh : k - h ≤ k * (1 - h) := by nlinarith only [hh, hk1]
@@ -470,7 +470,7 @@ theorem a28_rate_lt {a h r R C k ε δ v w N D : ℝ}
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right haε_le hB0_nn) (by linarith only [hR1, hε_pos])
     exact (le_div_iff₀ (by norm_num : (0 : ℝ) < 245 / 10)).mpr (le_trans h2 h4)
   have hrε_1h : (r + ε) * (1 - h) ≤ (28 : ℝ) / 27 * R / 4 := by
-    have h1 : h * (1 - h) ≤ 1 / 4 := by nlinarith only [sq_nonneg (h - 1 / 2)]
+    have h1 : h * (1 - h) ≤ 1 / 4 := by linarith only [sq_nonneg (h - 1 / 2)]
     have h2 : r * (1 - h) ≤ R / 4 := by rw [hr_eq]; nlinarith only [h1, hR1]
     have h3 : ε * (1 - h) ≤ r * (1 - h) / 27 := by
       have := mul_le_mul_of_nonneg_right hε_le_r27 hB0_nn
@@ -592,7 +592,7 @@ theorem a28_excursion_ge {a u C k ε y w D N : ℝ}
         have hsq : k * w ^ 2 = (k * w) * w := by ring
         rw [hsq]; exact mul_lt_mul_of_pos_right hkw hw_pos
       have h5 : (1038 : ℝ) / 28000 * w < (11 : ℝ) / 1000 * (4 * ((893 : ℝ) / 1000 * w)) := by
-        nlinarith only [hw_pos]
+        linarith only [hw_pos]
       linarith only [h4, h5, hD_lb]
     linarith only [h2, h3, hC_eq, hε_pos]
 
@@ -638,7 +638,7 @@ theorem a28_excursion_lt {a h r R C u k ε δ y w x_ N D L : ℝ}
         have h3 : (1 - h) * (r / k) = (1 - h) * r / k := by ring
         have h4 : R / 4 / k < (326 : ℝ) / 100 / 4 / ((884 : ℝ) / 1000) := by
           rw [div_lt_div_iff₀ hk_pos (by norm_num : (0 : ℝ) < 884 / 1000)]
-          nlinarith only [hR_lt, hk_gt, hR1]
+          linarith only [hR_lt, hk_gt, hR1]
         have h5 : (1 - h) * r / k ≤ R / 4 / k := div_le_div_of_nonneg_right h2 hk_pos.le
         linarith only [h1, h3, h4, h5]
     -- (21): n / u ≤ (1 - h) * (r + ε + (1 - h) * y - 0.25) / ((24.5 / 28) * a)
@@ -732,7 +732,7 @@ theorem a28_excursion_lt {a h r R C u k ε δ y w x_ N D L : ℝ}
         have heq : (131 : ℝ) / 100 * (((923 : ℝ) / 1000) * (r + (752 : ℝ) / 1000) / ((245 : ℝ) / 280 * a)) =
             (28 / a) * ((131 : ℝ) / 100 * ((923 : ℝ) / 1000) * (r + (752 : ℝ) / 1000) / ((245 : ℝ) / 10)) := by
           field_simp [ha_pos.ne']; ring
-        nlinarith only [hny, hhy', hdiv, heq]
+        linarith only [hny, hhy', hdiv, heq]
       have ht2 : w ^ 2 / (4 * (u / y) * D) ≤ (28 / a) * ((114 : ℝ) / 10000) := by
         have hden : 4 * ((884 : ℝ) / 1000) * ((893 : ℝ) / 1000 * w) ≤ 4 * (u / y) * D := by
           have h1' : (884 : ℝ) / 1000 < u / y := lt_trans hk_gt huy
@@ -1788,7 +1788,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
           real_inner_smul_right, hYZ, hYX, show ⟪Y_v, Y_v⟫ = YY from rfl]; dsimp only [w, g]; ring
     rw [hev] at hYT_raw
     have hle : h * g * w ≤ (a - h) * (g * nu + e) := by
-      by_contra hc; push Not at hc; linarith only [hYT_raw, mul_pos (sub_pos.2 hc) hYY_pos]
+      exact sub_nonpos.mp (nonpos_of_mul_nonpos_left hYT_raw hYY_pos)
     have hx_m : g * nu + e = u * x_ := by dsimp only [x_, u, E, ε]; field_simp [hs1_ne, hne_g]
     rw [hx_m] at hle
     calc w = h * g * w / (h * g) := by field_simp [H.hh.ne', hg_pos.ne']
@@ -1808,7 +1808,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
     rw [heq]; dsimp only [w]; linarith only [hUY_raw_sc]
   have hv_le : a * v ≤ b := by
     change a * ⟪Z, Y_v⟫ ≤ b * YY at hv_raw; rw [hZY] at hv_raw
-    by_contra hc; push Not at hc; linarith only [hv_raw, mul_lt_mul_of_pos_right hc hYY_pos]
+    exact le_of_mul_le_mul_right (by simpa only [mul_assoc] using hv_raw) hYY_pos
   have hOB_sc : (1 + ε) * Nn ≤ (t + (s - 1) * nu) * (1 - ((1 + ε) * x_ + (t - e / (g / (s - 1))) - ε * (e / (g / (s - 1))))) := by
     have eB : x 4 - x 6 = (-1 / u) • B_old + (-(t + (s - 1) * nu)) • Y_v := by
       have h1' : x 4 - x 6 = X - (x 6 - x 1) := by dsimp only [X]; module
@@ -1827,7 +1827,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       field_simp [hu_pos.ne']; ring
     rw [hdot] at hBC_raw
     have hle : (1 + ε) * Nn ≤ (t + (s - 1) * nu) * (1 - ((1 + ε) * x_ + J - ε * E)) := by
-      by_contra hc; push Not at hc; linarith only [hBC_raw, mul_pos (sub_pos.2 hc) hYY_pos]
+      exact sub_nonpos.mp (nonpos_of_mul_nonpos_left hBC_raw hYY_pos)
     rwa [hE_eq_u]
   have hCP_sc : w * (1 - ((1 + ε) * x_ + (t - e / (g / (s - 1))) - ε * (e / (g / (s - 1))))) ≤ (1 + ε) * Dn := by
     have hdot : ⟪x 5 - x 6, P⟫ = (w * (1 - ((1 + ε) * x_ + J - ε * E)) - (1 + ε) * Dn) * YY := by
@@ -1837,7 +1837,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       field_simp [hu_pos.ne']; ring
     rw [hdot] at hCP_raw
     have hle : w * (1 - ((1 + ε) * x_ + J - ε * E)) ≤ (1 + ε) * Dn := by
-      by_contra hc; push Not at hc; linarith only [hCP_raw, mul_pos (sub_pos.2 hc) hYY_pos]
+      exact sub_nonpos.mp (nonpos_of_mul_nonpos_left hCP_raw hYY_pos)
     rwa [hE_eq_u]
   have hAC_sc : (1 - ((1 + ε) * x_ + J - ε * E)) * (k * w - C * x_ - ε * E) ≥ (1 + ε) * (k * Dn - C * Nn) := by
     have hdot : ⟪x 2 - x 1, x 5 - x 6⟫ =
@@ -1868,7 +1868,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       field_simp [hu_pos.ne']; ring
     rw [hdot] at hEP_raw
     have hge : 0 ≤ h * Ln - r * Dn + (h * w - r * x_ - δ) * w := by
-      by_contra hc; push Not at hc; linarith only [hEP_raw, mul_neg_of_neg_of_pos hc hYY_pos]
+      exact nonneg_of_mul_nonneg_left hEP_raw hYY_pos
     calc (a - h) / (s - 1) / h * Dn +
             ((a - h) / (s - 1) / h * x_ - w + (1 - b - (a - h) / (s - 1) * (e / (g / (s - 1)))) / h) * w
         = (r * Dn + (r * x_ - h * w + δ) * w) / h := by
@@ -1904,7 +1904,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       dsimp only [u, ε]; field_simp [hs1_ne, hne_g]; ring
     rw [hdot] at hZV_raw
     have hle : Ln - (R - ε) * Dn - R * ε * Nn ≤ 0 := by
-      by_contra hc; push Not at hc; linarith only [hZV_raw, mul_pos hc hYY_pos]
+      exact nonpos_of_mul_nonpos_left hZV_raw hYY_pos
     rw [show (a - h) / (s - 1) / h = R by dsimp only [R, r, ε]; ring]; linarith only [hle]
   have hAX_neg_sc : nu ≤ 0 →
       k * Dn - (c - k) / (s - 1) * Nn + (x_ - e / (g / (s - 1))) * (k * w - (c - k) / (s - 1) * x_ - ε * (e / (g / (s - 1)))) ≤ 0 := by
@@ -1917,7 +1917,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       field_simp [hu_pos.ne']; ring
     rw [hdot] at hAX'
     have hle : k * Dn - C * Nn + (x_ - E) * (k * w - C * x_ - ε * E) ≤ 0 := by
-      by_contra hc; push Not at hc; linarith only [hAX', mul_pos (mul_pos hε_pos hc) hYY_pos]
+      exact nonpos_of_mul_nonpos_right (nonpos_of_mul_nonpos_left hAX' hYY_pos) hε_pos
     rw [show (c - k) / (s - 1) = C by dsimp only [C, ε]; ring, hE_eq_u]; exact hle
   have hAX_pos_sc : 0 ≤ nu → k * Dn - (c - k) / (s - 1) * Nn ≤ 0 := by
     intro hnu
@@ -2027,7 +2027,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       field_simp [hu_pos.ne']; ring
     rw [hdot] at hOAP_raw
     have hge' : 0 ≤ (C - r) * Dn + (h - k) * Ln + ((1 - δ - r * x_ + h * w) - (k * w - C * x_ - ε * E)) * w := by
-      by_contra hc; push Not at hc; linarith only [hOAP_raw, mul_neg_of_neg_of_pos hc hYY_pos]
+      exact nonneg_of_mul_nonneg_left hOAP_raw hYY_pos
     have hr_eq : r = h * R := by dsimp only [R]; field_simp [H.hh.ne']
     have hid : (k * R - C) * Dn + (k - h) * (Ln - R * Dn) = -((C - r) * Dn + (h - k) * Ln) := by
       rw [hr_eq]; ring
@@ -2232,7 +2232,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       rw [hdot] at hflt_raw
       have hle : u ^ 2 * Nn - (2 * k - 1) * u * Dn + k * (k - 1) * Ln +
           (k * w - u * x_) * ((k - 1) * w - u * x_) ≤ 0 := by
-        by_contra hc; push Not at hc; linarith only [hflt_raw hk1, mul_pos (sub_pos.2 hc) hYY_pos]
+        exact nonpos_of_mul_nonpos_left (hflt_raw hk1) hYY_pos
       have hsq : -(k * w - u * x_) * ((k - 1) * w - u * x_) ≤ w ^ 2 / 4 := by
         linarith only [sq_nonneg (u * x_ - (2 * k - 1) * w / 2)]
       linarith only [hle, hsq]
@@ -2287,7 +2287,7 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       have hraw : ⟪F, F⟫ - k * ⟪F, P⟫ ≤ 0 := by linarith only [hfge_raw hk1]
       rw [hdot] at hraw
       have hle : u ^ 2 * Nn - k * u * Dn + u * x_ * (u * x_ - k * w) ≤ 0 := by
-        by_contra hc; push Not at hc; linarith only [hraw, mul_pos (sub_pos.2 hc) hYY_pos]
+        exact nonpos_of_mul_nonpos_left hraw hYY_pos
       have hsq : -u * x_ * (u * x_ - k * w) ≤ k ^ 2 * w ^ 2 / 4 := by
         linarith only [sq_nonneg (u * x_ - k * w / 2)]
       linarith only [hle, hsq]

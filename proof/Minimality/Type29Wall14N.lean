@@ -146,25 +146,25 @@ private theorem rowW0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b 
   have p0 : 0 < ⟪(s0x_fac29 N.facets).N 0, W⟫ := by
     rw [F 0]; refine mul_pos hD ?_; simp [ffp]
     have : 0 < s * ((k * b + h * e) * a' - (k * a - h * c) * b') := by
-      linarith [mul_pos hL ha, mul_pos hK (sub_pos.2 hab)]
-    linarith [pos_of_mul_pos_right this H.hs.le]
+      linarith only [mul_pos hL ha, mul_pos hK (sub_pos.2 hab)]
+    linarith only [pos_of_mul_pos_right this H.hs.le]
   have p1 : 0 < ⟪(s0x_fac29 N.facets).N 1, W⟫ := by
-    rw [F 1]; refine mul_pos hD ?_; simp [ffp]; linarith [mul_pos H.hh ha]
+    rw [F 1]; refine mul_pos hD ?_; simp [ffp]; linarith only [mul_pos H.hh ha]
   have n4 : ⟪(s0x_fac29 N.facets).N 4, W⟫ < 0 := by
-    rw [F 4]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith [mul_pos H.hk hb]
+    rw [F 4]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith only [mul_pos H.hk hb]
   have n5 : ⟪(s0x_fac29 N.facets).N 5, W⟫ = 0 := by rw [F 5]; simp [ffp]
   have n5' : ⟪(s0x_fac29 N.facets).N 5, x 3 - x 1⟫ < 0 := by
     rw [G 5]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]
   have n6 : ⟪(s0x_fac29 N.facets).N 6, W⟫ < 0 := by
-    rw [F 6]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith [mul_pos H.he ha, mul_pos hg hb]
+    rw [F 6]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith only [mul_pos H.he ha, mul_pos hg hb]
   have n7 : ⟪(s0x_fac29 N.facets).N 7, W⟫ < 0 := by
-    rw [F 7]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith [mul_pos H.ht ha, mul_pos hs1 hb]
+    rw [F 7]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith only [mul_pos H.ht ha, mul_pos hs1 hb]
   have n8 : ⟪(s0x_fac29 N.facets).N 8, W⟫ < 0 := by
     rw [F 8]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith
   have p2' : 0 < ⟪(s0x_fac29 N.facets).N 2, x 3 - x 1⟫ := by
     rw [G 2]; refine mul_pos hD ?_; simp [ffp]; linarith
   have p3' : 0 < ⟪(s0x_fac29 N.facets).N 3, x 3 - x 1⟫ := by
-    rw [G 3]; refine mul_pos hD ?_; simp [ffp]; linarith [H.ha]
+    rw [G 3]; refine mul_pos hD ?_; simp [ffp]; linarith only [H.ha]
   have lnk : 0 ≤ a * ⟪(s0x_fac29 N.facets).N 2, W⟫ + (a * (1 - k) - c * (1 - h)) * ⟪(s0x_fac29 N.facets).N 3, W⟫ := by
     rw [F 2, F 3]
     have : 0 ≤ N.D ^ 2 * (a' * ((1 - h) * ((a * e + b * c) + (a * (1 - k) - c * (1 - h))))) :=
@@ -246,7 +246,7 @@ theorem rowW (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s
   have l4 : ε ≤ d4 := (min_le_right _ _).trans (min_le_right _ _)
   have eW : (b' + ε) • (x 5 - x 1) - a' • (x 4 - x 1) =
       (b' • (x 5 - x 1) - a' • (x 4 - x 1)) + ε • (x 5 - x 1) := by module
-  refine rowW0 N hN L H hs hg h1 hq hL ha (b' := b' + ε) (by linarith) (by linarith [k4 ε h0 l4])
+  refine rowW0 N hN L H hs hg h1 hq hL ha (b' := b' + ε) (by linarith) (by linarith only [k4 ε h0 l4])
     ?_ ?_ ?_ ?_ <;> rw [eW, inner_add_right, real_inner_smul_right]
   · linarith [mul_pos h0 hyy]
   · exact k1 ε h0 l1
@@ -276,7 +276,7 @@ theorem XY_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
       have hnv : ν * ⟪x 5 - x 1, x 5 - x 1⟫ = ⟪x 4 - x 1, x 5 - x 1⟫ := div_mul_cancel₀ _ hYY.ne'
       have h1' : s * (ν * ⟪x 5 - x 1, x 5 - x 1⟫) = s * ⟪x 4 - x 1, x 5 - x 1⟫ := by rw [hnv]
       linarith
-    linarith [pos_of_mul_pos_left this hYY.le]
+    linarith only [pos_of_mul_pos_left this hYY.le]
   set W := ν • (x 5 - x 1) - (1 : ℝ) • (x 4 - x 1)
   have hYW : ⟪x 5 - x 1, W⟫ = 0 := by
     dsimp [W]
@@ -301,7 +301,7 @@ theorem XY_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
       have h1' : ⟪ν • (x 5 - x 1) - (1 : ℝ) • (x 4 - x 1), W⟫ = -⟪x 4 - x 1, W⟫ := by
         rw [inner_sub_left, real_inner_smul_left, real_inner_smul_left, hYW]; ring
       exact h1'
-    linarith [hWW, hWW_eq]
+    linarith only [hWW, hWW_eq]
   have hUW : ⟪x 3 - x 6, W⟫ < 0 := by
     have hC_eq : x 5 - x 6 = (-s) • (x 4 - x 1) + (1 - t) • (x 5 - x 1) := by
       rw [N.x1, N.x4, N.x5, N.x6]; simp only [nfP]; rw [← L.hs, ← L.ht]; module
@@ -316,7 +316,7 @@ theorem XY_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
         have h := congrArg (fun v => ⟪x 3 - x 6, v⟫) hWeq
         rw [real_inner_smul_right, inner_sub_right (x 3 - x 6) (x 5 - x 6), real_inner_smul_right] at h
         exact h
-      linarith [h0, hUW_neg, hUC]
+      linarith only [h0, hUW_neg, hUC]
     exact neg_of_mul_neg_right h1' H.hs.le
   have hZW : ⟪x 3 - x 1, W⟫ < 0 := by
     have hZ_eq : x 3 - x 1 = (x 3 - x 6) + s • (x 4 - x 1) + t • (x 5 - x 1) := by
@@ -368,14 +368,14 @@ theorem wall14 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
     have hd := congrArg (fun v => ⟪x 3 - x 6, v⟫) hXeq
     simp only [inner_add_right, real_inner_smul_right] at hd
     exact pos_of_mul_pos_right (a := s + t - 1) (by
-      have h1' : 0 < -(1 - t) * ⟪x 3 - x 6, x 4 - x 6⟫ := by nlinarith [ht0, hUB]
-      have h2' : 0 < -t * ⟪x 3 - x 6, x 5 - x 6⟫ := by nlinarith [H.ht, hUC]
+      have h1' : 0 < -(1 - t) * ⟪x 3 - x 6, x 4 - x 6⟫ := by nlinarith only [ht0, hUB]
+      have h2' : 0 < -t * ⟪x 3 - x 6, x 5 - x 6⟫ := by nlinarith only [H.ht, hUC]
       have h0 : (s + t - 1) * ⟪x 3 - x 6, x 4 - x 1⟫ =
           -(1 - t) * ⟪x 3 - x 6, x 4 - x 6⟫ + -t * ⟪x 3 - x 6, x 5 - x 6⟫ := by
         have := congrArg (fun v => ⟪x 3 - x 6, v⟫) hXeq
         rw [real_inner_smul_right, inner_add_right, real_inner_smul_right, real_inner_smul_right] at this
         exact this
-      linarith [h0, h1', h2']) (by linarith [H.hst])
+      linarith only [h0, h1', h2']) (by linarith only [H.hst])
   have hu_pos : 0 < u := div_pos hUX hYY
   -- (11) A.X ≤ 0 from rowW with a' = 1, b' = 0.
   have hZX : 0 < ⟪x 3 - x 1, x 4 - x 1⟫ := by
@@ -389,11 +389,11 @@ theorem wall14 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
         linarith [hd, hCP]
       exact nonneg_of_mul_nonneg_right hmul H.hs
     have : x 3 - x 1 = (x 3 - x 4) + (x 4 - x 1) := by module
-    rw [this, inner_add_left, real_inner_comm (x 4 - x 1) (x 3 - x 4)]; linarith [hXX, hXP]
+    rw [this, inner_add_left, real_inner_comm (x 4 - x 1) (x 3 - x 4)]; linarith only [hXX, hXP]
   have hAX_ge := rowW N hN L H hs hg h1 hq hL one_pos le_rfl (by linarith)
-    (by simp only [zero_smul, one_smul, zero_sub, inner_neg_right]; rw [real_inner_comm]; linarith [hXY])
-    (by simp only [zero_smul, one_smul, zero_sub, inner_neg_right]; linarith [hXX])
-    (by simp only [zero_smul, one_smul, zero_sub, inner_neg_right]; linarith [hZX])
+    (by simp only [zero_smul, one_smul, zero_sub, inner_neg_right]; rw [real_inner_comm]; linarith only [hXY])
+    (by simp only [zero_smul, one_smul, zero_sub, inner_neg_right]; linarith only [hXX])
+    (by simp only [zero_smul, one_smul, zero_sub, inner_neg_right]; linarith only [hZX])
   simp only [zero_smul, one_smul, zero_sub, inner_neg_right] at hAX_ge
   have hAX : ⟪x 2 - x 1, x 4 - x 1⟫ ≤ 0 := by linarith
   set r := k * s - c
@@ -403,7 +403,7 @@ theorem wall14 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
   have hf_id : (s - 1) * f = G + t * r := by dsimp [f, G, r]; ring
   have hr_nn : 0 ≤ r := sub_nonneg.2 hcks
   have hck_pos : 0 < c - k := by
-    have : 0 < t * (c - k) := by linarith [mul_pos hs1 H.he, hG]
+    have : 0 < t * (c - k) := by linarith only [mul_pos hs1 H.he, hG]
     exact pos_of_mul_pos_right this H.ht.le
   -- (12a): g(a - hs)z ≤ e(a - h) - htg
   have h12a : g * (a - h * s) * z ≤ e * (a - h) - h * t * g := by
@@ -431,10 +431,10 @@ theorem wall14 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
           -(g * (a - h * s)) * ⟪x 4 - x 1, x 5 - x 1⟫ +
           (h * t * g - e * (a - h)) * ⟪x 5 - x 1, x 5 - x 1⟫ := by
         rw [hd, hc1, hc2]
-      linarith [hYT, hd', hterm1, hterm2]
-    linarith [nonpos_of_mul_nonpos_left hmul hYY]
+      linarith only [hYT, hd', hterm1, hterm2]
+    linarith only [nonpos_of_mul_nonpos_left hmul hYY]
   have hbr_pos : 0 < e * (a - h) - h * t * g := by
-    linarith [mul_pos (mul_pos hg hahs_pos) hz_pos, h12a]
+    linarith only [mul_pos (mul_pos hg hahs_pos) hz_pos, h12a]
   -- (12b): ku + rx ≤ fz
   have h12b : k * u + r * xv ≤ f * z := by
     have hA_eq : x 2 - x 1 = k • (x 3 - x 6) + r • (x 4 - x 1) + f • (x 5 - x 1) := by
@@ -453,8 +453,8 @@ theorem wall14 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
         rw [show (k * u + r * xv - f * z) * ⟪x 5 - x 1, x 5 - x 1⟫ =
           k * (u * ⟪x 5 - x 1, x 5 - x 1⟫) + r * (xv * ⟪x 5 - x 1, x 5 - x 1⟫) -
           f * (z * ⟪x 5 - x 1, x 5 - x 1⟫) by ring, h1', h2', h3', hc1]; ring
-      linarith [hAX, hd, hsum]
-    linarith [nonpos_of_mul_nonpos_left hmul hYY]
+      linarith only [hAX, hd, hsum]
+    linarith only [nonpos_of_mul_nonpos_left hmul hYY]
   -- (13): s G z > r (1 - t) (t - (s - 1) z)
   have h13 : r * (1 - t) * (t - (s - 1) * z) < s * G * z := by
     have hXP_eq : ⟪x 4 - x 1, x 3 - x 4⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ = u + (s - 1) * xv - t * z := by
@@ -486,7 +486,7 @@ theorem wall14 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
           t * ⟪x 5 - x 1, x 5 - x 1⟫ - (s - 1) * (z * ⟪x 5 - x 1, x 5 - x 1⟫) by ring, hzz]
         have hd' : ⟪x 5 - x 1, x 3 - x 4⟫ = ⟪x 3 - x 6, x 5 - x 1⟫ + (s - 1) * ⟪x 4 - x 1, x 5 - x 1⟫ + t * ⟪x 5 - x 1, x 5 - x 1⟫ := by
           rw [hd, hc1, hc2]
-        linarith [hd', hUY]
+        linarith only [hd', hUY]
       exact (le_div_iff₀ hYY).2 hmul
     have hCP_norm : (1 - t) * (⟪x 5 - x 1, x 3 - x 4⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) ≤
         s * (⟪x 4 - x 1, x 3 - x 4⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) := by
@@ -501,8 +501,8 @@ theorem wall14 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
     have hrXP : r * (⟪x 4 - x 1, x 3 - x 4⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) < G * z := by
       rw [hXP_eq]
       have hrid : r - k * (s - 1) = -(c - k) := by dsimp [r]; ring
-      have hfid : (s - 1) * f - r * t = G := by linarith [hf_id]
-      nlinarith [mul_nonneg hs1.le (sub_nonneg.2 h12b), mul_pos hck_pos hu_pos]
+      have hfid : (s - 1) * f - r * t = G := by linarith only [hf_id]
+      nlinarith only [mul_nonneg hs1.le (sub_nonneg.2 h12b), mul_pos hck_pos hu_pos]
     have h_l : r * (1 - t) * (t - (s - 1) * z) ≤
         r * ((1 - t) * (⟪x 5 - x 1, x 3 - x 4⟫ / ⟪x 5 - x 1, x 5 - x 1⟫)) := by
       rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hYP_lb ht0.le) hr_nn
@@ -516,7 +516,7 @@ theorem wall14 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
   have h14 : r * (1 - t) * (a - h) * (t * g - (s - 1) * e) <
       s * G * (e * (a - h) - h * t * g) := by
     have hcoeff : 0 < s * G + r * (1 - t) * (s - 1) := by
-      nlinarith [mul_pos H.hs hG, mul_nonneg hr_nn (mul_pos ht0 hs1).le]
+      nlinarith only [mul_pos H.hs hG, mul_nonneg hr_nn (mul_pos ht0 hs1).le]
     have hstep1 : r * (1 - t) * t < (s * G + r * (1 - t) * (s - 1)) * z := by linarith
     have hstep2 : g * (a - h * s) * (r * (1 - t) * t) <
         (s * G + r * (1 - t) * (s - 1)) * (e * (a - h) - h * t * g) := by
