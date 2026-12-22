@@ -86,59 +86,23 @@ theorem depthSepAt_quint {x : ZMod 5 → ℝ³} {u : ℝ³} {a' c' : ZMod 5}
     · obtain ⟨hne, hv⟩ := hval s (by omega) hs5
       exact h2 _ hne (by rw [hv]; exact hs)
 
-namespace EdgeConf
-
-variable {V : Finset ℝ³} {u v w a b c : ℝ³} {h : ℝ} {Na Nb : ℝ³} {κa κb : ℝ}
-  {Ma Mb : Finset ℝ³}
-
-theorem quint_inj_of_dist (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³}
-    (hm : m ∈ Ma) (hdist : ∀ y ∈ V, ∀ y' ∈ V, y ≠ y' → ⟪y, u⟫ ≠ ⟪y', u⟫) :
-    Function.Injective (fun i => ⟪quint v m a c b i, u⟫) := by
-  intro i j hij
-  by_contra hne
-  have hmem := E.quint_mem hm
-  have hinjq : Function.Injective (quint v m a c b) := by
-    obtain ⟨hmv, hmw, hma⟩ := E.hMa' m hm
-    have hcm : c ≠ m := fun e => E.hcA.2.2.2 (e ▸ hm)
-    have hbm : b ≠ m := fun e => E.hbA.2.2.2 (e ▸ hm)
-    have hav : a ≠ v := E.haB.1
-    have hcv : c ≠ v := E.hcA.1
-    have hbv : b ≠ v := E.hbA.1
-    have hca : c ≠ a := E.hcA.2.2.1
-    have hba : b ≠ a := E.hbA.2.2.1
-    have hcb : c ≠ b := E.hcB.1
-    intro i j hij
-    rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
-      rcases zmod5_cases j with rfl | rfl | rfl | rfl | rfl <;>
-      simp only [quint_0, quint_1, quint_2, quint_3, quint_4] at hij <;>
-      first | rfl | (exfalso; simp_all)
-  exact hdist _ (hmem i) _ (hmem j) (hinjq.ne hne) hij
-
-/-- **Lemma 22.4 (class `c` is never an exception).**  Let `F_a` have the single middle `m` on
-the far side of the chord (`OppA`), all depths at `u` distinct, `K_v` without a weak saddle, and
-at most one direction of horizontal double normals at `u`.  A horizontal double normal
-`F − Z ∥ N_a` from the open side `(v, a)` to a far corner `F` strictly farthest from `F_a` makes
-the set Rupert (the slide rim `v m a c b` on `F_b`'s circle has a depth-separated pair). -/
-theorem isRupert_classC (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³}
-    (hMa : Ma = {m}) (hopp : OppA v w a m)
-    (hdist : ∀ y ∈ V, ∀ y' ∈ V, y ≠ y' → ⟪y, u⟫ ≠ ⟪y', u⟫)
-    (hz : NWS4 (quad ⟪v, u⟫ ⟪a, u⟫ ⟪c, u⟫ ⟪b, u⟫)) (hone : OneHDNDir V u)
+/-- **The depth-separated pair of the slide rim `v m a c b`** (shared core of Lemma 22.4 at an
+edge view and at a vertex view).  `m = v + s (a − v) + δ u` pokes out over the side `(v, a)`;
+`F − Z ∥ N_a` for `Z` on the open side `(v, a)` and `F ∈ {c, b}` strictly farthest from `F_a`. -/
+theorem classC_core {u v a c b m Na : ℝ³} {s δ : ℝ} (hs0 : 0 < s) (hs1 : s < 1)
+    (hmeq : m = v + s • (a - v) + δ • u)
+    (hinj : Function.Injective (fun i => ⟪quint v m a c b i, u⟫))
+    (hz : NWS4 (quad ⟪v, u⟫ ⟪a, u⟫ ⟪c, u⟫ ⟪b, u⟫)) (hNau : ⟪Na, u⟫ = 0)
+    (hva : ⟪v, u⟫ ≠ ⟪a, u⟫) (hmc : ⟪m, u⟫ ≠ ⟪c, u⟫) (hmb : ⟪m, u⟫ ≠ ⟪b, u⟫)
+    (hPc : 0 < det3 (a - v) (c - v) u) (hPb : 0 < det3 (a - v) (b - v) u)
+    (hrel : ∀ X, det3 (a - v) X u * ⟪Na, b - v⟫ = det3 (a - v) (b - v) u * ⟪Na, X⟫)
+    (hD : ⟪Na, b - v⟫ < 0) (hdab : 0 < det3 (a - v) (b - v) u)
     {Z F : ℝ³} (hZ : Z ∈ segment ℝ v a) (hZv : Z ≠ v) (hZa : Z ≠ a)
     (hF : (F = c ∧ ⟪Na, c⟫ < ⟪Na, b⟫) ∨ (F = b ∧ ⟪Na, b⟫ < ⟪Na, c⟫))
-    {r : ℝ} (hFZ : F - Z = r • Na) {ℓ₀ : ℝ³} (hdir : HDNDir V u ℓ₀) (hℓa : cross ℓ₀ Na = 0) :
-    IsRupert V := by
+    {r : ℝ} (hFZ : F - Z = r • Na) :
+    ∃ a' c' : ZMod 5, DepthSepAt (quint v m a c b) u a' c' := by
   classical
-  have hm : m ∈ Ma := by rw [hMa]; exact mem_singleton_self m
-  obtain ⟨s, δ, hs0, hs1, hδh, hmeq⟩ := E.opp_coords hm hopp
-  have hinj := E.quint_inj_of_dist hm hdist
   obtain ⟨b0, b1, b2, b3, b4⟩ := zmod5_add_one
-  -- no persistent double normal on `F_b`'s circle
-  have hbad : NoPersistHDN (quint v m a c b) u (h • (v - b)) := by
-    refine noPersist_of_one _ (E.quint_mem hm) (fun z hz => suppIn_quint (E.supp z hz)) hone
-      hdir (N := Na) hℓa ?_
-    rw [real_inner_smul_right, show v - b = -(b - v) by abel, inner_neg_right]
-    exact mul_ne_zero E.hh (neg_ne_zero.mpr E.Na_bv.ne)
-  refine E.isRupert_slide5 hMa hopp hinj (Or.inr ?_) hbad
   -- the depths
   obtain ⟨p₁, p₂, hq₁, hq₂, hp₁₂, hZeq⟩ := hZ
   have hp₂0 : 0 < p₂ := by
@@ -150,39 +114,27 @@ theorem isRupert_classC (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : 
     · exfalso; apply hZa; rw [← hZeq, ← h0, show p₂ = 1 by linarith]; simp
     · exact h0
   have hFu : ⟪F, u⟫ = p₁ * ⟪v, u⟫ + p₂ * ⟪a, u⟫ := by
-    have h1 : ⟪F - Z, u⟫ = 0 := by rw [hFZ, real_inner_smul_left, E.Na_u]; ring
+    have h1 : ⟪F - Z, u⟫ = 0 := by rw [hFZ, real_inner_smul_left, hNau]; ring
     rw [inner_sub_left, ← hZeq, inner_add_left, real_inner_smul_left,
       real_inner_smul_left] at h1
     linarith
-  have hmu : ⟪m, u⟫ = ⟪v, u⟫ + s * (⟪a, u⟫ - ⟪v, u⟫) + δ * ⟪u, u⟫ := by
-    rw [hmeq]; simp only [inner_add_left, inner_sub_left, real_inner_smul_left]
-  have hFV : F ∈ V := by
-    rcases hF with ⟨e, -⟩ | ⟨e, -⟩
-    · rw [e]; exact E.hc
-    · rw [e]; exact E.hb
   have hmF : ⟪m, u⟫ ≠ ⟪F, u⟫ := by
-    refine hdist m (E.hMa hm) F hFV ?_
-    rintro rfl; rcases hF with ⟨e, -⟩ | ⟨e, -⟩
-    · exact E.hcA.2.2.2 (e ▸ hm)
-    · exact E.hbA.2.2.2 (e ▸ hm)
-  have hva : ⟪v, u⟫ ≠ ⟪a, u⟫ := hdist v E.hv a E.ha E.haB.1.symm
+    rcases hF with ⟨e, -⟩ | ⟨e, -⟩ <;> rw [e]
+    exacts [hmc, hmb]
   obtain ⟨hz1, hz2⟩ := hz
   simp only [quad_0, quad_1, quad_2, quad_3] at hz1 hz2
-  have dcb : ⟪c, u⟫ ≠ ⟪b, u⟫ := hdist c E.hc b E.hb E.hcB.1
   -- the screen tests along the chain: multiples of the test along `v a`
   have hP : 0 < det3 (a - v) (F - v) u := by
     rcases hF with ⟨rfl, -⟩ | ⟨rfl, -⟩
-    · exact E.det_a_pos E.hc E.hcA.1 E.hcA.2.1 E.hcA.2.2.1 E.hcA.2.2.2
-    · exact E.det_a_pos E.hb E.hbA.1 E.hbA.2.1 E.hbA.2.2.1 E.hbA.2.2.2
+    · exact hPc
+    · exact hPb
   have hG : ∀ G, (G = c ∨ G = b) → G ≠ F → det3 (a - v) (G - v) u < det3 (a - v) (F - v) u := by
     intro G hG hGF
-    have key1 := E.det_a_rel (G - v)
-    have key2 := E.det_a_rel (F - v)
+    have key1 := hrel (G - v)
+    have key2 := hrel (F - v)
     have hlt : ⟪Na, F⟫ < ⟪Na, G⟫ := by
       rcases hF with ⟨rfl, h1⟩ | ⟨rfl, h1⟩ <;> rcases hG with rfl | rfl
       exacts [absurd rfl hGF, h1, h1, absurd rfl hGF]
-    have hD := E.Na_bv
-    have hdab := E.dab_pos
     have hdiff : (det3 (a - v) (G - v) u - det3 (a - v) (F - v) u) * ⟪Na, b - v⟫ =
         det3 (a - v) (b - v) u * (⟪Na, G⟫ - ⟪Na, F⟫) := by
       have k1 : det3 (a - v) (G - v) u * ⟪Na, b - v⟫ =
@@ -348,6 +300,69 @@ theorem isRupert_classC (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : 
         simp only [quint_0, quint_1, quint_2, quint_3, quint_4, v4.1, v4.2.1, v4.2.2.1,
           v4.2.2.2] at hv hj' ⊢ <;>
         first | exact absurd rfl hj' | omega
+
+
+namespace EdgeConf
+
+variable {V : Finset ℝ³} {u v w a b c : ℝ³} {h : ℝ} {Na Nb : ℝ³} {κa κb : ℝ}
+  {Ma Mb : Finset ℝ³}
+
+theorem quint_inj_of_dist (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³}
+    (hm : m ∈ Ma) (hdist : ∀ y ∈ V, ∀ y' ∈ V, y ≠ y' → ⟪y, u⟫ ≠ ⟪y', u⟫) :
+    Function.Injective (fun i => ⟪quint v m a c b i, u⟫) := by
+  intro i j hij
+  by_contra hne
+  have hmem := E.quint_mem hm
+  have hinjq : Function.Injective (quint v m a c b) := by
+    obtain ⟨hmv, hmw, hma⟩ := E.hMa' m hm
+    have hcm : c ≠ m := fun e => E.hcA.2.2.2 (e ▸ hm)
+    have hbm : b ≠ m := fun e => E.hbA.2.2.2 (e ▸ hm)
+    have hav : a ≠ v := E.haB.1
+    have hcv : c ≠ v := E.hcA.1
+    have hbv : b ≠ v := E.hbA.1
+    have hca : c ≠ a := E.hcA.2.2.1
+    have hba : b ≠ a := E.hbA.2.2.1
+    have hcb : c ≠ b := E.hcB.1
+    intro i j hij
+    rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
+      rcases zmod5_cases j with rfl | rfl | rfl | rfl | rfl <;>
+      simp only [quint_0, quint_1, quint_2, quint_3, quint_4] at hij <;>
+      first | rfl | (exfalso; simp_all)
+  exact hdist _ (hmem i) _ (hmem j) (hinjq.ne hne) hij
+
+/-- **Lemma 22.4 (class `c` is never an exception).**  Let `F_a` have the single middle `m` on
+the far side of the chord (`OppA`), all depths at `u` distinct, `K_v` without a weak saddle, and
+at most one direction of horizontal double normals at `u`.  A horizontal double normal
+`F − Z ∥ N_a` from the open side `(v, a)` to a far corner `F` strictly farthest from `F_a` makes
+the set Rupert (the slide rim `v m a c b` on `F_b`'s circle has a depth-separated pair). -/
+theorem isRupert_classC (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³}
+    (hMa : Ma = {m}) (hopp : OppA v w a m)
+    (hdist : ∀ y ∈ V, ∀ y' ∈ V, y ≠ y' → ⟪y, u⟫ ≠ ⟪y', u⟫)
+    (hz : NWS4 (quad ⟪v, u⟫ ⟪a, u⟫ ⟪c, u⟫ ⟪b, u⟫)) (hone : OneHDNDir V u)
+    {Z F : ℝ³} (hZ : Z ∈ segment ℝ v a) (hZv : Z ≠ v) (hZa : Z ≠ a)
+    (hF : (F = c ∧ ⟪Na, c⟫ < ⟪Na, b⟫) ∨ (F = b ∧ ⟪Na, b⟫ < ⟪Na, c⟫))
+    {r : ℝ} (hFZ : F - Z = r • Na) {ℓ₀ : ℝ³} (hdir : HDNDir V u ℓ₀) (hℓa : cross ℓ₀ Na = 0) :
+    IsRupert V := by
+  classical
+  have hm : m ∈ Ma := by rw [hMa]; exact mem_singleton_self m
+  obtain ⟨s, δ, hs0, hs1, hδh, hmeq⟩ := E.opp_coords hm hopp
+  have hinj := E.quint_inj_of_dist hm hdist
+  obtain ⟨b0, b1, b2, b3, b4⟩ := zmod5_add_one
+  -- no persistent double normal on `F_b`'s circle
+  have hbad : NoPersistHDN (quint v m a c b) u (h • (v - b)) := by
+    refine noPersist_of_one _ (E.quint_mem hm) (fun z hz => suppIn_quint (E.supp z hz)) hone
+      hdir (N := Na) hℓa ?_
+    rw [real_inner_smul_right, show v - b = -(b - v) by abel, inner_neg_right]
+    exact mul_ne_zero E.hh (neg_ne_zero.mpr E.Na_bv.ne)
+  refine E.isRupert_slide5 hMa hopp hinj (Or.inr ?_) hbad
+  have hcm : c ≠ m := fun e => E.hcA.2.2.2 (e ▸ hm)
+  have hbm : b ≠ m := fun e => E.hbA.2.2.2 (e ▸ hm)
+  exact classC_core hs0 hs1 hmeq hinj hz E.Na_u
+    (hdist v E.hv a E.ha E.haB.1.symm)
+    (hdist m (E.hMa hm) c E.hc hcm.symm) (hdist m (E.hMa hm) b E.hb hbm.symm)
+    (E.det_a_pos E.hc E.hcA.1 E.hcA.2.1 E.hcA.2.2.1 E.hcA.2.2.2)
+    (E.det_a_pos E.hb E.hbA.1 E.hbA.2.1 E.hbA.2.2.1 E.hbA.2.2.2)
+    E.det_a_rel E.Na_bv E.dab_pos hZ hZv hZa hF hFZ
 
 end EdgeConf
 

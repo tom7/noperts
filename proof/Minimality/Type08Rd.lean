@@ -214,8 +214,72 @@ macro "rd_unfold" : tactic =>
   `(tactic| (simp only [hu₀, hu₁, hω₀, hω₁, hτ₀, hτ₁, hv_def, hm_def, hf_def, hgf_def,
     hgv_def] ; rd_simp))
 
+/-- `RdHidden` with the triangle's orientation reversed. -/
+theorem rdHidden_of_neg {V : Finset ℝ³} {w x a b c : ℝ³} (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
+    (h0 : det3 (b - a) (c - a) w < 0) (h1 : det3 (b - a) (x - a) w < 0)
+    (h2 : det3 (c - b) (x - b) w < 0) (h3 : det3 (a - c) (x - c) w < 0) : RdHidden V w x := by
+  refine ⟨a, ha, c, hc, b, hb, ?_, ?_, ?_, ?_⟩
+  · have : det3 (c - a) (b - a) w = -det3 (b - a) (c - a) w := by
+      simp only [det3_expand, PiLp.sub_apply]; ring
+    linarith
+  · have : det3 (c - a) (x - a) w = -det3 (a - c) (x - c) w := by
+      simp only [det3_expand, PiLp.sub_apply]; ring
+    linarith
+  · have : det3 (b - c) (x - c) w = -det3 (c - b) (x - b) w := by
+      simp only [det3_expand, PiLp.sub_apply]; ring
+    linarith
+  · have : det3 (a - b) (x - b) w = -det3 (b - a) (x - a) w := by
+      simp only [det3_expand, PiLp.sub_apply]; ring
+    linarith
+
+/-- A triangle test of either orientation `ρ`: if the four tests all have the sign of `ρ`,
+`x` is strictly hidden. -/
+theorem rdHidden_of_sign {V : Finset ℝ³} {w x a b c : ℝ³} {ρ : ℝ} (ha : a ∈ V) (hb : b ∈ V)
+    (hc : c ∈ V) (h0 : 0 < ρ * det3 (b - a) (c - a) w) (h1 : 0 < ρ * det3 (b - a) (x - a) w)
+    (h2 : 0 < ρ * det3 (c - b) (x - b) w) (h3 : 0 < ρ * det3 (a - c) (x - c) w) :
+    RdHidden V w x := by
+  rcases lt_trichotomy ρ 0 with hρ | rfl | hρ
+  · exact rdHidden_of_neg ha hb hc (neg_of_mul_pos_right h0 hρ.le)
+      (neg_of_mul_pos_right h1 hρ.le) (neg_of_mul_pos_right h2 hρ.le)
+      (neg_of_mul_pos_right h3 hρ.le)
+  · simp at h0
+  · exact ⟨a, ha, b, hb, c, hc, pos_of_mul_pos_right h0 hρ.le, pos_of_mul_pos_right h1 hρ.le,
+      pos_of_mul_pos_right h2 hρ.le, pos_of_mul_pos_right h3 hρ.le⟩
+
+
+/-- `x` is hidden at first order along the tilt `T + κ U` (`κ → 0⁺`): inside a triangle of
+points of `V` at every small tilt, from tests that are strict at `T` or vanish there with a
+positive derivative along `U` (either orientation `ρ`). -/
+def RdSlideHidden (V : Finset ℝ³) (T U x : ℝ³) : Prop :=
+  ∃ ρ : ℝ, ρ ≠ 0 ∧ ∃ a ∈ V, ∃ b ∈ V, ∃ c ∈ V, SlideTest ρ (b - a) (c - a) T U ∧
+    SlideTest ρ (b - a) (x - a) T U ∧ SlideTest ρ (c - b) (x - b) T U ∧
+    SlideTest ρ (a - c) (x - c) T U
+
+theorem RdSlideHidden.eventually {V : Finset ℝ³} {T U x : ℝ³} (h : RdSlideHidden V T U x) :
+    ∀ᶠ κ in 𝓝[>] (0 : ℝ), RdHidden V (T + κ • U) x := by
+  obtain ⟨ρ, -, a, ha, b, hb, c, hc, h0, h1, h2, h3⟩ := h
+  filter_upwards [eventually_det3_slide h0, eventually_det3_slide h1, eventually_det3_slide h2,
+    eventually_det3_slide h3] with κ e0 e1 e2 e3
+  exact rdHidden_of_sign ha hb hc e0 e1 e2 e3
+
+theorem SlideTest.sub_smul {ρ : ℝ} {X Y T U : ℝ³} (h : SlideTest ρ X Y T U) (t : ℝ) :
+    SlideTest ρ X Y T (U - t • T) := by
+  rcases h with h | ⟨h0, h1⟩
+  · exact Or.inl h
+  · refine Or.inr ⟨h0, ?_⟩
+    have : det3 X Y (U - t • T) = det3 X Y U - t * det3 X Y T := by
+      simp only [det3_expand, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
+    rw [this, h0, mul_zero, sub_zero]; exact h1
+
+theorem RdSlideHidden.sub_smul {V : Finset ℝ³} {T U x : ℝ³} (h : RdSlideHidden V T U x)
+    (t : ℝ) : RdSlideHidden V T (U - t • T) x := by
+  obtain ⟨ρ, hρ, a, ha, b, hb, c, hc, h0, h1, h2, h3⟩ := h
+  exact ⟨ρ, hρ, a, ha, b, hb, c, hc, h0.sub_smul t, h1.sub_smul t, h2.sub_smul t, h3.sub_smul t⟩
+
 set_option maxHeartbeats 1000000 in
-/-- **Theorem R of A.10 (`R_d` is Rupert), in coordinates.**  The five-corner rim
+/-- **Theorem R of A.10 from a certificate, in coordinates** (as `isRupert_rd_std`, with the
+slot weights of the limit system given (`W1`–`W9`, for `rd_limit_cert` or `rd_limit_cert0`) and
+with points hidden at first order along the tilt allowed (`RdSlideHidden`)).  As before:  The five-corner rim
 `v m f g_f g_v` with `v = 0`, `m = (s_m, t_m, 0)`, `f = (s_f, t_f, 0)`,
 `g_f = (s₂, t₂, −h)`, `g_v = (s₁, t₁, −h)` (depth `t`, the face `F_j` in `ν = 0`, the far
 edge `g` parallel to it) at the view `u₀ = (0, 1, 0)` along the axle, with (H1)
@@ -228,25 +292,29 @@ and `q < 0` (the other end `w` of the axle).  Every other point is strictly hidd
 for small `κ > 0`, the motion built from Lemma R2's certificate is strictly inward at all
 ten slots of the rim, and `F_k`'s middles lie over its side `[g_v, v]`
 (`isRupert_of_chords`). -/
-theorem isRupert_rd_std (V M : Finset ℝ³) {sm tm sf tf s1 t1 s2 t2 h : ℝ}
+theorem isRupert_rdG_std (V M : Finset ℝ³) {sm tm sf tf s1 t1 s2 t2 h ρ θ M' : ℝ}
     (hv : pt 0 0 0 ∈ V) (hm : pt sm tm 0 ∈ V) (hf : pt sf tf 0 ∈ V)
     (hgf : pt s2 t2 (-h) ∈ V) (hgv : pt s1 t1 (-h) ∈ V)
     (hh : 0 < h) (hsm : 0 < sm) (hmf : sm < sf) (h12 : s1 < s2)
     (htm : 0 < tm) (ht1 : 0 < t1) (htf : tf < 0) (ht2 : t2 < 0)
-    (hH2 : (tf - tm) * (s2 - s1) < (t2 - t1) * (sf - sm))
-    (hDv : 0 < s1 * t2 - s2 * t1)
-    (hDf : (s2 - s1) * (tf - t1) < (t2 - t1) * (sf - s1))
+    (hρ : ρ * (t2 - t1) = s2 - s1)
+    (W1 : 0 < sm * (-(s1 - ρ * t1) - θ) + M' * θ * (sm - ρ * tm))
+    (W2 : 0 < sm * ((sm - (s1 - ρ * t1) - ρ * tm) - θ) + M' * (tm + θ) * (sm - ρ * tm))
+    (W3 : 0 < (sf - sm) * ((sm - (s1 - ρ * t1) - ρ * tm) - θ) +
+        M' * (tm + θ) * ((sf - sm) - ρ * (tf - tm)))
+    (W4 : 0 < (sf - sm) * ((sf - (s1 - ρ * t1) - ρ * tf) - θ) +
+        M' * (tf + θ) * ((sf - sm) - ρ * (tf - tm)))
+    (W5 : 0 < (s2 - s1) * θ)
+    (W6 : 0 < -ρ * M' * (0 + θ)) (W7 : 0 < -ρ * M' * (t1 + θ))
+    (W8 : 0 < ρ * M' * (tf + θ)) (W9 : 0 < ρ * M' * (t2 + θ))
     (hM : ∀ x ∈ M, ∃ p q : ℝ, x = pt (p * s1) (p * t1 + q) (-(p * h)) ∧ q ≠ 0 ∧
       ((0 < p ∧ p < 1) ∨ (p = 0 ∧ q < 0)))
     (hrest : ∀ x ∈ V, x ∉ M → x = pt 0 0 0 ∨ x = pt sm tm 0 ∨ x = pt sf tf 0 ∨
-      x = pt s2 t2 (-h) ∨ x = pt s1 t1 (-h) ∨ RdHidden V (pt 0 1 0) x) :
+      x = pt s2 t2 (-h) ∨ x = pt s1 t1 (-h) ∨ RdHidden V (pt 0 1 0) x ∨
+      RdSlideHidden V (pt 0 1 0) (pt s1 t1 (-h)) x) :
     IsRupert V := by
   classical
   have ht12 : 0 < t1 - t2 := by linarith
-  obtain ⟨ρ, hρ⟩ : ∃ ρ : ℝ, ρ * (t2 - t1) = s2 - s1 :=
-    ⟨(s2 - s1) / (t2 - t1), div_mul_cancel₀ _ (by linarith)⟩
-  obtain ⟨θ, M', hθ, hM', W1, W2, W3, W4, W5, W6, W7, W8, W9⟩ :=
-    rd_limit_cert (s0 := s1 - ρ * t1) hsm hmf h12 htm ht1 htf ht2 hH2 hDv hDf hρ rfl
   -- the view, the motion, the rim
   set u₀ : ℝ³ := pt 0 1 0 with hu₀
   set u₁ : ℝ³ := pt s1 0 (-h) with hu₁
@@ -301,7 +369,7 @@ theorem isRupert_rd_std (V M : Finset ℝ³) {sm tm sf tf s1 t1 s2 t2 h : ℝ}
   set u := fun κ : ℝ => u₀ + κ • u₁
   have hrim : ∀ x ∈ V, x ∉ M → ∀ᶠ κ in 𝓝[>] (0 : ℝ), TiltCert V (u κ) (ω κ) (τ κ) x := by
     intro x hx hxM
-    rcases hrest x hx hxM with rfl | rfl | rfl | rfl | rfl | hid
+    rcases hrest x hx hxM with rfl | rfl | rfl | rfl | rfl | hid | hsl
     · filter_upwards [cv, sT1v, sLv] with κ e0 e1 e2
       exact Or.inl ⟨gv, hgv, m, hm, e0, e1, e2⟩
     · filter_upwards [cm, sT2m, sT1m] with κ e0 e1 e2
@@ -313,6 +381,12 @@ theorem isRupert_rd_std (V M : Finset ℝ³) {sm tm sf tf s1 t1 s2 t2 h : ℝ}
     · filter_upwards [cgv, sLgv, sBgv] with κ e0 e1 e2
       exact Or.inl ⟨gf, hgf, v, hv, e0, e1, e2⟩
     · filter_upwards [hid.eventually_tilt u₁] with κ hk
+      exact Or.inr hk
+    · have e1 : pt s1 t1 (-h) - t1 • pt 0 1 0 = u₁ := by
+        rw [hu₁]; ext i; fin_cases i <;> simp [pt]
+      have := (hsl.sub_smul t1).eventually
+      rw [e1] at this
+      filter_upwards [this] with κ hk
       exact Or.inr hk
   -- the middles of `F_k` over its side `[g_v, v]`
   have hmid : ∀ x ∈ M, ∀ᶠ κ in 𝓝[>] (0 : ℝ), ChordMiddle V (u κ) (ω κ) (τ κ) x := by
@@ -356,7 +430,42 @@ theorem isRupert_rd_std (V M : Finset ℝ³) {sm tm sf tf s1 t1 s2 t2 h : ℝ}
   obtain ⟨κ, hK, hMk⟩ := hall.exists
   exact isRupert_of_chords V M (u κ) (ω κ) (τ κ) (hne κ) hK hMk
 
-/-! ### Frame-free form -/
+set_option maxHeartbeats 1000000 in
+/-- **Theorem R of A.10 (`R_d` is Rupert), in coordinates.**  The five-corner rim
+`v m f g_f g_v` with `v = 0`, `m = (s_m, t_m, 0)`, `f = (s_f, t_f, 0)`,
+`g_f = (s₂, t₂, −h)`, `g_v = (s₁, t₁, −h)` (depth `t`, the face `F_j` in `ν = 0`, the far
+edge `g` parallel to it) at the view `u₀ = (0, 1, 0)` along the axle, with (H1)
+`t_m, t₁ > 0 > t_f, t₂`, (H2) `σ_mf < σ_g` and (H4) `D(v) > 0 > D(f)` (in the
+division-free forms below; `s_m < s_f` since `m` is a middle of `F_j`, `s₁ < s₂` since the
+rim of `K_v` is `v f g_f g_v`).  The middles `M` of `F_k` lie in the plane of `F_k`
+(through the axle and `g_v`): `x = p g_v + q u₀` with `q ≠ 0` and `0 < p < 1`, or `p = 0`
+and `q < 0` (the other end `w` of the axle).  Every other point is strictly hidden at
+`u₀`.  Then the point set is Rupert: at the views `u₀ + κ (s₁, 0, −h)` of `F_k`'s circle,
+for small `κ > 0`, the motion built from Lemma R2's certificate is strictly inward at all
+ten slots of the rim, and `F_k`'s middles lie over its side `[g_v, v]`
+(`isRupert_of_chords`). -/
+theorem isRupert_rd_std (V M : Finset ℝ³) {sm tm sf tf s1 t1 s2 t2 h : ℝ}
+    (hv : pt 0 0 0 ∈ V) (hm : pt sm tm 0 ∈ V) (hf : pt sf tf 0 ∈ V)
+    (hgf : pt s2 t2 (-h) ∈ V) (hgv : pt s1 t1 (-h) ∈ V)
+    (hh : 0 < h) (hsm : 0 < sm) (hmf : sm < sf) (h12 : s1 < s2)
+    (htm : 0 < tm) (ht1 : 0 < t1) (htf : tf < 0) (ht2 : t2 < 0)
+    (hH2 : (tf - tm) * (s2 - s1) < (t2 - t1) * (sf - sm))
+    (hDv : 0 < s1 * t2 - s2 * t1)
+    (hDf : (s2 - s1) * (tf - t1) < (t2 - t1) * (sf - s1))
+    (hM : ∀ x ∈ M, ∃ p q : ℝ, x = pt (p * s1) (p * t1 + q) (-(p * h)) ∧ q ≠ 0 ∧
+      ((0 < p ∧ p < 1) ∨ (p = 0 ∧ q < 0)))
+    (hrest : ∀ x ∈ V, x ∉ M → x = pt 0 0 0 ∨ x = pt sm tm 0 ∨ x = pt sf tf 0 ∨
+      x = pt s2 t2 (-h) ∨ x = pt s1 t1 (-h) ∨ RdHidden V (pt 0 1 0) x) :
+    IsRupert V := by
+  classical
+  have ht12 : 0 < t1 - t2 := by linarith
+  obtain ⟨ρ, hρ⟩ : ∃ ρ : ℝ, ρ * (t2 - t1) = s2 - s1 :=
+    ⟨(s2 - s1) / (t2 - t1), div_mul_cancel₀ _ (by linarith)⟩
+  obtain ⟨θ, M', hθ, hM', W1, W2, W3, W4, W5, W6, W7, W8, W9⟩ :=
+    rd_limit_cert (s0 := s1 - ρ * t1) hsm hmf h12 htm ht1 htf ht2 hH2 hDv hDf hρ rfl
+  exact isRupert_rdG_std V M hv hm hf hgf hgv hh hsm hmf h12 htm ht1 htf ht2 hρ W1 W2 W3 W4 W5
+    W6 W7 W8 W9 hM fun x hx hxM => by have := hrest x hx hxM; tauto
+
 
 /-- An orthonormal frame `S, T, N` (any orientation). -/
 def IsFrame (S T N : ℝ³) : Prop :=
@@ -418,24 +527,6 @@ theorem det3_frameCoords (S T N a b c : ℝ³) :
       det3 S T N * det3 a b c := by
   simp only [det3_expand, pt_zero, pt_one, pt_two, PiLp.inner_apply, Fin.sum_univ_three,
     RCLike.inner_apply, conj_trivial]; ring
-
-/-- `RdHidden` with the triangle's orientation reversed. -/
-theorem rdHidden_of_neg {V : Finset ℝ³} {w x a b c : ℝ³} (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
-    (h0 : det3 (b - a) (c - a) w < 0) (h1 : det3 (b - a) (x - a) w < 0)
-    (h2 : det3 (c - b) (x - b) w < 0) (h3 : det3 (a - c) (x - c) w < 0) : RdHidden V w x := by
-  refine ⟨a, ha, c, hc, b, hb, ?_, ?_, ?_, ?_⟩
-  · have : det3 (c - a) (b - a) w = -det3 (b - a) (c - a) w := by
-      simp only [det3_expand, PiLp.sub_apply]; ring
-    linarith
-  · have : det3 (c - a) (x - a) w = -det3 (a - c) (x - c) w := by
-      simp only [det3_expand, PiLp.sub_apply]; ring
-    linarith
-  · have : det3 (b - c) (x - c) w = -det3 (c - b) (x - b) w := by
-      simp only [det3_expand, PiLp.sub_apply]; ring
-    linarith
-  · have : det3 (a - b) (x - b) w = -det3 (b - a) (x - a) w := by
-      simp only [det3_expand, PiLp.sub_apply]; ring
-    linarith
 
 /-- Hidden points stay hidden in frame coordinates (either orientation of the frame). -/
 theorem RdHidden.frame {V : Finset ℝ³} {v S T N x : ℝ³} (hF : IsFrame S T N)
@@ -576,20 +667,6 @@ theorem isRupert_of_rdRim (V M : Finset ℝ³) {v m f gf gv e : ℝ³} (hR : RdR
     · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
     · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
     · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (h.smul (inv_pos.mpr hn))))))
-
-/-- A triangle test of either orientation `ρ`: if the four tests all have the sign of `ρ`,
-`x` is strictly hidden. -/
-theorem rdHidden_of_sign {V : Finset ℝ³} {w x a b c : ℝ³} {ρ : ℝ} (ha : a ∈ V) (hb : b ∈ V)
-    (hc : c ∈ V) (h0 : 0 < ρ * det3 (b - a) (c - a) w) (h1 : 0 < ρ * det3 (b - a) (x - a) w)
-    (h2 : 0 < ρ * det3 (c - b) (x - b) w) (h3 : 0 < ρ * det3 (a - c) (x - c) w) :
-    RdHidden V w x := by
-  rcases lt_trichotomy ρ 0 with hρ | rfl | hρ
-  · exact rdHidden_of_neg ha hb hc (neg_of_mul_pos_right h0 hρ.le)
-      (neg_of_mul_pos_right h1 hρ.le) (neg_of_mul_pos_right h2 hρ.le)
-      (neg_of_mul_pos_right h3 hρ.le)
-  · simp at h0
-  · exact ⟨a, ha, b, hb, c, hc, pos_of_mul_pos_right h0 hρ.le, pos_of_mul_pos_right h1 hρ.le,
-      pos_of_mul_pos_right h2 hρ.le, pos_of_mul_pos_right h3 hρ.le⟩
 
 /-- At a quad edge `x → y` of an octahedron (`x'` hidden in the quadrilateral `y p y' p'`
 at the view along `y − x`), `x'` lies strictly inside one of the triangles `y p y'`,

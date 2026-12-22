@@ -28,11 +28,12 @@ Pure statements about finite real and planar sequences, indexed by `ℕ`
   midpoint of the first edge, have strict opposite signs on the two arcs
   between the midpoints of edges `0` and `T` (Step 4(i)).
 * `abel_identity`: summation by parts (Step 2).
-* `deg_lemma`: the degenerate case where the separating line contains an edge
-  (Step 4(ii)).
-* `forces_parallel`: Steps 2–4: forces with zero sum and zero depth moment,
-  at depths rising from `0` to `T` and falling back, with the sign-switch
-  properties of an angularly sorted sequence, are all parallel.
+* `deg_lemma_weak`: the degenerate case where the separating line contains an edge
+  (Step 4(ii)), with weights that may vanish.
+* `forces_parallel_weak`: Steps 2–4 with weakly monotone depth runs (Theorem 18.3): forces
+  with zero sum and zero depth moment, with the sign-switch properties of an angularly sorted
+  sequence, are all parallel.
+* `forces_parallel`: the strictly monotone case of `forces_parallel_weak`.
 -/
 
 namespace Minimality
@@ -256,21 +257,25 @@ theorem sum_range_rotate {M : Type*} [AddCommMonoid M] (f : ℕ → M) (m T : �
       rw [show T + (m - T + s) = s + m by omega, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
   rw [e1, e2, add_comm, sum_range_add_sum_Ico _ hT.le]
 
-/-- **Step 4(ii), the degenerate case.**  If the line of the first force
-edge also passes through the midpoint of edge `T`, then (the line being a
-supporting line of the force polygon, and the depth weights having opposite
-strict signs on the two arcs) every force is parallel to the first. -/
-theorem deg_lemma (g : ℕ → ℝ²) (m T : ℕ) (hT0 : 0 < T) (hTm : T < m)
+/-! ### Steps 2–4 with weakly monotone runs -/
+
+/-- **Step 4 (ii) with zero weights.**  Step 4 (ii), the degenerate case (the line of the first force edge also passes through the midpoint of edge `T`), with weights that may vanish at forced
+corners.  Either every force is parallel to the first, or the force polygon leaves the
+separating line along a stretch `(α, β)` of one arc that carries no weight, with forced corners
+at both ends `α`, `β − 1`. -/
+theorem deg_lemma_weak (g : ℕ → ℝ²) (m T : ℕ) (hT0 : 0 < T) (hTm : T < m)
     (h1 : ∑ s ∈ range m, g s = 0) (w : ℕ → ℝ)
     (hw : ((∀ n, 1 ≤ n → n ≤ T → 0 ≤ w n) ∧ (∀ n, T < n → n ≤ m → w n ≤ 0)) ∨
       ((∀ n, 1 ≤ n → n ≤ T → w n ≤ 0) ∧ (∀ n, T < n → n ≤ m → 0 ≤ w n)))
-    (hwne : ∀ n, 1 ≤ n → n < m → g n ≠ 0 → w n ≠ 0)
     (hOr : ∃ j, j ≤ m ∧ (∀ s, 0 < s → s < j → 0 ≤ cross2 (g 0) (g s)) ∧
       (∀ s, j ≤ s → s < m → cross2 (g 0) (g s) ≤ 0))
     (hAbel : ∑ n ∈ Ico 1 (m + 1), w n *
       cross2 (g 0) (∑ s ∈ range n, g s - (1 / 2 : ℝ) • g 0) = 0)
     (hmid : cross2 (g 0) (∑ s ∈ range T, g s + (1 / 2 : ℝ) • g T - (1 / 2 : ℝ) • g 0) = 0) :
-    ∀ s < m, cross2 (g 0) (g s) = 0 := by
+    (∀ s < m, cross2 (g 0) (g s) = 0) ∨
+      ∃ α β, 1 ≤ α ∧ α + 1 < β ∧ β ≤ m ∧ (β ≤ T ∨ T < α) ∧ g α ≠ 0 ∧ g (β - 1) ≠ 0 ∧
+        ∀ n, α < n → n < β → w n = 0 := by
+  classical
   set y : ℕ → ℝ := fun s => cross2 (g 0) (g s) with hy
   have hy0 : y 0 = 0 := cross2_self _
   set Ψ : ℕ → ℝ := fun n => ∑ s ∈ range n, y s with hΨ
@@ -287,6 +292,7 @@ theorem deg_lemma (g : ℕ → ℝ²) (m T : ℕ) (hT0 : 0 < T) (hTm : T < m)
       cross2_smul_right, cross2_self] at hmid
     simp only [hΨ, hy]; linarith
   have hΨT1 : Ψ (T + 1) = Ψ T + y T := by simp [hΨ, sum_range_succ]
+  have hstep : ∀ n, Ψ (n + 1) = Ψ n + y n := fun n => by simp [hΨ, sum_range_succ]
   obtain ⟨j, hjm, hjpos, hjneg⟩ := hOr
   have hnonneg : ∀ n, 1 ≤ n → n ≤ m → 0 ≤ Ψ n := by
     intro n hn1 hnm
@@ -299,7 +305,6 @@ theorem deg_lemma (g : ℕ → ℝ²) (m T : ℕ) (hT0 : 0 < T) (hTm : T < m)
   have hT1' := hnonneg (T + 1) (by omega) (by omega)
   have hΨT : Ψ T = 0 := by linarith
   have hΨT1' : Ψ (T + 1) = 0 := by linarith
-  -- one of the two arcs is on the line
   have hzero_part : (∀ n, 1 ≤ n → n ≤ T → Ψ n = 0) ∨ (∀ n, T < n → n ≤ m → Ψ n = 0) := by
     rcases le_total T j with hTj | hTj
     · left
@@ -312,91 +317,109 @@ theorem deg_lemma (g : ℕ → ℝ²) (m T : ℕ) (hT0 : 0 < T) (hTm : T < m)
       have := psum_anti hn1 (fun r hr1 hr2 => hjneg r (by omega) (by omega))
       simp only [hΨ] at hΨT1' ⊢
       linarith [hnonneg n (by omega) hnm]
-  -- the depth balance forces the supported points of the other arc onto the line
   have hsplit : ∑ n ∈ Ico 1 (m + 1), w n * Ψ n =
       ∑ n ∈ Ico 1 (T + 1), w n * Ψ n + ∑ n ∈ Ico (T + 1) (m + 1), w n * Ψ n :=
     (sum_Ico_consecutive _ (by omega) (by omega)).symm
-  have hsupp : ∀ n, 1 ≤ n → n < m → g n ≠ 0 → Ψ n = 0 := by
+  -- the other arc `[L, R]`: zero at its ends, every term `w n Ψ n` zero on it
+  obtain ⟨L, R, hL1, hLR, hRm, harc, hΨL, hΨR, hout, hterm⟩ : ∃ L R, 1 ≤ L ∧ L ≤ R ∧ R ≤ m ∧
+      (R ≤ T ∨ T < L) ∧ Ψ L = 0 ∧ Ψ R = 0 ∧
+      (∀ n, 1 ≤ n → n ≤ m → (n < L ∨ R < n) → Ψ n = 0) ∧
+      ∀ n, L ≤ n → n ≤ R → w n * Ψ n = 0 := by
     rcases hzero_part with hz | hz
     · have hfirst : ∑ n ∈ Ico 1 (T + 1), w n * Ψ n = 0 :=
         sum_eq_zero fun n hn => by rw [mem_Ico] at hn; rw [hz n hn.1 (by omega), mul_zero]
       rw [hsplit, hfirst, zero_add] at hAbel
-      intro n hn1 hnm hgn
-      by_cases hnT : n ≤ T
-      · exact hz n hn1 hnT
+      refine ⟨T + 1, m, by omega, by omega, le_rfl, Or.inr (by omega), hΨT1', hΨm,
+        fun n h1 h2 h3 => hz n h1 (by omega), fun n h1 h2 => ?_⟩
       have hn : n ∈ Ico (T + 1) (m + 1) := mem_Ico.mpr ⟨by omega, by omega⟩
-      have hterm : w n * Ψ n = 0 := by
-        rcases hw with ⟨_, hw2⟩ | ⟨_, hw2⟩
-        · exact (sum_eq_zero_iff_of_nonpos fun r hr => by
-            rw [mem_Ico] at hr
-            exact mul_nonpos_of_nonpos_of_nonneg (hw2 r (by omega) (by omega))
-              (hnonneg r (by omega) (by omega))).mp hAbel n hn
-        · exact (sum_eq_zero_iff_of_nonneg fun r hr => by
-            rw [mem_Ico] at hr
-            exact mul_nonneg (hw2 r (by omega) (by omega))
-              (hnonneg r (by omega) (by omega))).mp hAbel n hn
-      exact (mul_eq_zero.mp hterm).resolve_left (hwne n hn1 hnm hgn)
+      rcases hw with ⟨_, hw2⟩ | ⟨_, hw2⟩
+      · exact (sum_eq_zero_iff_of_nonpos fun r hr => by
+          rw [mem_Ico] at hr
+          exact mul_nonpos_of_nonpos_of_nonneg (hw2 r (by omega) (by omega))
+            (hnonneg r (by omega) (by omega))).mp hAbel n hn
+      · exact (sum_eq_zero_iff_of_nonneg fun r hr => by
+          rw [mem_Ico] at hr
+          exact mul_nonneg (hw2 r (by omega) (by omega))
+            (hnonneg r (by omega) (by omega))).mp hAbel n hn
     · have hsecond : ∑ n ∈ Ico (T + 1) (m + 1), w n * Ψ n = 0 :=
         sum_eq_zero fun n hn => by rw [mem_Ico] at hn; rw [hz n (by omega) (by omega), mul_zero]
       rw [hsplit, hsecond, add_zero] at hAbel
-      intro n hn1 hnm hgn
-      by_cases hnT : T < n
-      · exact hz n hnT hnm.le
-      have hn : n ∈ Ico 1 (T + 1) := mem_Ico.mpr ⟨hn1, by omega⟩
-      have hterm : w n * Ψ n = 0 := by
-        rcases hw with ⟨hw1, _⟩ | ⟨hw1, _⟩
-        · exact (sum_eq_zero_iff_of_nonneg fun r hr => by
-            rw [mem_Ico] at hr
-            exact mul_nonneg (hw1 r hr.1 (by omega)) (hnonneg r hr.1 (by omega))).mp hAbel n hn
-        · exact (sum_eq_zero_iff_of_nonpos fun r hr => by
-            rw [mem_Ico] at hr
-            exact mul_nonpos_of_nonpos_of_nonneg (hw1 r hr.1 (by omega))
-              (hnonneg r hr.1 (by omega))).mp hAbel n hn
-      exact (mul_eq_zero.mp hterm).resolve_left (hwne n hn1 hnm hgn)
-  -- `Ψ` is constant across forces equal to zero
-  have hstretch : ∀ a b, a ≤ b → (∀ r, a ≤ r → r < b → g r = 0) → Ψ b = Ψ a := by
-    intro a b hab h
-    have h1' := psum_mono hab (x := y) (fun r h1 h2 => by simp [hy, h r h1 h2, cross2])
-    have h2' := psum_anti hab (x := y) (fun r h1 h2 => by simp [hy, h r h1 h2, cross2])
-    simp only [hΨ]; linarith
-  intro s hs
-  by_cases hgs : g s = 0
-  · show y s = 0
-    simp [hy, hgs, cross2]
-  rcases Nat.eq_zero_or_pos s with rfl | hs0
-  · exact hy0
-  have hΨs : Ψ s = 0 := hsupp s hs0 hs hgs
-  have hΨs1 : Ψ (s + 1) = 0 := by
-    have hex : ∃ j, s + 1 ≤ j ∧ (j = m ∨ (j < m ∧ g j ≠ 0)) := ⟨m, by omega, Or.inl rfl⟩
-    set s' := Nat.find hex with hs'
-    obtain ⟨hs'1, hs'2⟩ := Nat.find_spec hex
-    have hle : s' ≤ m := Nat.find_min' hex ⟨by omega, Or.inl rfl⟩
-    have hconst : Ψ s' = Ψ (s + 1) := hstretch (s + 1) s' hs'1 (fun r hr1 hr2 => by
-      by_contra hgr
-      have := Nat.find_min hex hr2
-      exact this ⟨hr1, Or.inr ⟨by omega, hgr⟩⟩)
-    rw [← hconst]
-    rcases hs'2 with h | ⟨h1', h2'⟩
-    · have : s' = m := h
-      rw [this]; exact hΨm
-    · exact hsupp s' (by omega) h1' h2'
-  have : Ψ (s + 1) = Ψ s + y s := by simp [hΨ, sum_range_succ]
-  show y s = 0
-  linarith
+      refine ⟨1, T, le_rfl, hT0, hTm.le, Or.inl le_rfl, hΨ1, hΨT,
+        fun n h1 h2 h3 => hz n (by omega) h2, fun n h1 h2 => ?_⟩
+      have hn : n ∈ Ico 1 (T + 1) := mem_Ico.mpr ⟨h1, by omega⟩
+      rcases hw with ⟨hw1, _⟩ | ⟨hw1, _⟩
+      · exact (sum_eq_zero_iff_of_nonneg fun r hr => by
+          rw [mem_Ico] at hr
+          exact mul_nonneg (hw1 r hr.1 (by omega)) (hnonneg r hr.1 (by omega))).mp hAbel n hn
+      · exact (sum_eq_zero_iff_of_nonpos fun r hr => by
+          rw [mem_Ico] at hr
+          exact mul_nonpos_of_nonpos_of_nonneg (hw1 r hr.1 (by omega))
+            (hnonneg r hr.1 (by omega))).mp hAbel n hn
+  by_cases hall : ∀ n, L ≤ n → n ≤ R → Ψ n = 0
+  · left
+    have hΨ0 : ∀ n, 1 ≤ n → n ≤ m → Ψ n = 0 := fun n h1 h2 => by
+      by_cases h : n < L ∨ R < n
+      · exact hout n h1 h2 h
+      · exact hall n (by omega) (by omega)
+    intro s hs
+    show y s = 0
+    rcases Nat.eq_zero_or_pos s with rfl | hs0
+    · exact hy0
+    have := hstep s
+    rw [hΨ0 s hs0 hs.le, hΨ0 (s + 1) (by omega) (by omega)] at this
+    linarith
+  right
+  push Not at hall
+  obtain ⟨n0, hLn0, hn0R, hΨn0⟩ := hall
+  have hn0L : L < n0 := lt_of_le_of_ne hLn0 (fun h => hΨn0 (h ▸ hΨL))
+  have hn0R' : n0 < R := lt_of_le_of_ne hn0R (fun h => hΨn0 (h ▸ hΨR))
+  -- the last zero before `n0` and the first zero after it
+  set P : ℕ → Prop := fun n => L ≤ n ∧ Ψ n = 0 with hP
+  set α := Nat.findGreatest P n0 with hα
+  have hPα : P α := Nat.findGreatest_spec (P := P) hLn0 ⟨le_rfl, hΨL⟩
+  have hαn0 : α < n0 := lt_of_le_of_ne (Nat.findGreatest_le n0) (fun h => hΨn0 (h ▸ hPα.2))
+  have hex : ∃ n, n0 ≤ n ∧ Ψ n = 0 := ⟨R, hn0R, hΨR⟩
+  set β := Nat.find hex with hβ
+  have hβspec := Nat.find_spec hex
+  have hβR : β ≤ R := Nat.find_min' hex ⟨hn0R, hΨR⟩
+  have hn0β : n0 < β := lt_of_le_of_ne hβspec.1 (fun h => hΨn0 (h ▸ hβspec.2))
+  have hpos : ∀ n, α < n → n < β → Ψ n ≠ 0 := by
+    intro n h1 h2 h0
+    rcases le_or_gt n n0 with hn | hn
+    · exact Nat.findGreatest_is_greatest h1 hn ⟨by have := hPα.1; omega, h0⟩
+    · exact Nat.find_min hex h2 ⟨hn.le, h0⟩
+  refine ⟨α, β, by have := hPα.1; omega, by omega, by omega, ?_, ?_, ?_, ?_⟩
+  · rcases harc with h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (by have := hPα.1; omega)
+  · intro hg
+    have := hstep α
+    rw [hPα.2, show y α = 0 by simp [hy, hg, cross2]] at this
+    exact hpos (α + 1) (by omega) (by omega) (by linarith)
+  · intro hg
+    have := hstep (β - 1)
+    rw [show β - 1 + 1 = β by omega, hβspec.2, show y (β - 1) = 0 by simp [hy, hg, cross2]] at this
+    exact hpos (β - 1) (by omega) (by omega) (by linarith)
+  · intro n h1 h2
+    have := hterm n (by have := hPα.1; omega) (by omega)
+    exact (mul_eq_zero.mp this).resolve_right (hpos n h1 h2)
 
-/-- **Theorem 7.3, Steps 2–4.**  Forces `g 0, …, g (m-1)` (the corner forces in
-cyclic order, starting at the deepest corner `0` carrying a force; forces may
-vanish) with zero sum and zero depth moment, whose depths along the nonzero
-forces rise strictly from `0` to `T` and fall strictly back, and whose
-directions have the sign-switch properties of an angularly sorted sequence
-(`hSS`, and the orientation at the extreme forces `hOr0`, `hOrT`), are all
-parallel. -/
-theorem forces_parallel (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 : 0 < T) (hTm : T < m)
+/-- **Theorem 7.3, Steps 2–4, with ties (Theorem 18.3).**  As `forces_parallel`, with the
+depths of the forced corners only weakly rising from `0` to `T` and weakly falling back
+(`ζ 0 < ζ T`), no three of them equal (`hR2`, (R2)), and no two equal ones strictly between a
+lower and a higher one in cyclic order (`hR3`, (R3); the fourth position `d = m` is `0`). -/
+theorem forces_parallel_weak (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 : 0 < T) (hTm : T < m)
     (hg0 : g 0 ≠ 0) (hgT : g T ≠ 0)
     (h1 : ∑ s ∈ range m, g s = 0) (h2 : ∑ s ∈ range m, ζ s • g s = 0)
-    (hrise : ∀ a b, a < b → b ≤ T → g a ≠ 0 → g b ≠ 0 → ζ a < ζ b)
-    (hfall : ∀ a b, T ≤ a → a < b → b < m → g a ≠ 0 → g b ≠ 0 → ζ b < ζ a)
-    (hbot : ∀ a, 0 < a → a < m → g a ≠ 0 → ζ 0 < ζ a)
+    (hrise : ∀ a b, a < b → b ≤ T → g a ≠ 0 → g b ≠ 0 → ζ a ≤ ζ b)
+    (hfall : ∀ a b, T ≤ a → a < b → b < m → g a ≠ 0 → g b ≠ 0 → ζ b ≤ ζ a)
+    (hbot : ∀ a, 0 < a → a < m → g a ≠ 0 → ζ 0 ≤ ζ a)
+    (h0T : ζ 0 < ζ T)
+    (hR2 : ∀ a b c, a < b → b < c → c < m → g a ≠ 0 → g b ≠ 0 → g c ≠ 0 →
+      ζ a = ζ b → ζ b = ζ c → False)
+    (hR3 : ∀ a b c d, a < b → b < c → c < d → d ≤ m → g a ≠ 0 → g b ≠ 0 → g c ≠ 0 →
+      g (d % m) ≠ 0 → ζ b = ζ c →
+      ¬ (ζ a < ζ b ∧ ζ c < ζ (d % m)) ∧ ¬ (ζ b < ζ a ∧ ζ (d % m) < ζ c))
     (hSS : ∀ D, SSlin (fun s => cross2 D (g s)) m)
     (hOr0 : ∃ j, j ≤ m ∧ (∀ s, 0 < s → s < j → 0 ≤ cross2 (g 0) (g s)) ∧
       (∀ s, j ≤ s → s < m → cross2 (g 0) (g s) ≤ 0))
@@ -416,6 +439,8 @@ theorem forces_parallel (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 
     Nat.le_findGreatest hj hg
   have hfg_step : ∀ n, g (n + 1) = 0 → Nat.findGreatest P (n + 1) = Nat.findGreatest P n :=
     fun n h => Nat.findGreatest_of_not (by simpa [hP] using h)
+  have e0 : Nat.findGreatest P 0 = 0 := Nat.findGreatest_eq hg0
+  have hζf0 : ζf 0 = ζ 0 := by simp only [hζf, e0]
   have h2f : ∑ s ∈ range m, ζf s • g s = 0 := by
     rw [← h2]
     exact sum_congr rfl fun s _ => by
@@ -423,17 +448,16 @@ theorem forces_parallel (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 
       · simp [hgs]
       · simp only [hζf, hfg_self s hgs]
   set w : ℕ → ℝ := fun n => (if n = m then ζf 0 else ζf n) - ζf (n - 1) with hw
-  -- the weights: `≥ 0` before `T`, `≤ 0` after, nonzero at forced corners
   have hwval : ∀ n, 1 ≤ n → n < m → w n = ζf n - ζf (n - 1) := fun n h1 h2 => by
     simp only [hw, ite_eq_right (show n ≠ m by omega)]
+  have hw_supp : ∀ n, 1 ≤ n → n < m → g n ≠ 0 →
+      w n = ζ n - ζ (Nat.findGreatest P (n - 1)) := fun n h1 h2 hg => by
+    rw [hwval n h1 h2]; simp only [hζf, hfg_self n hg]
   have hw_zero : ∀ n, 1 ≤ n → n < m → g n = 0 → w n = 0 := fun n h1 h2 hg => by
     rw [hwval n h1 h2]
     simp only [hζf]
     obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by omega⟩
     rw [hfg_step n' hg, show n' + 1 - 1 = n' by omega, sub_self]
-  have hw_supp : ∀ n, 1 ≤ n → n < m → g n ≠ 0 →
-      w n = ζ n - ζ (Nat.findGreatest P (n - 1)) := fun n h1 h2 hg => by
-    rw [hwval n h1 h2]; simp only [hζf, hfg_self n hg]
   have hw1 : ∀ n, 1 ≤ n → n ≤ T → 0 ≤ w n := by
     intro n h1 h2
     by_cases hg : g n = 0
@@ -442,17 +466,10 @@ theorem forces_parallel (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 
       have := hrise (Nat.findGreatest P (n - 1)) n (by have := hfg_le (n - 1); omega) h2
         (hfg_spec _) hg
       linarith
-  have hwT : 0 < w T := by
-    rw [hw_supp T hT0 hTm hgT]
-    have := hrise (Nat.findGreatest P (T - 1)) T (by have := hfg_le (T - 1); omega) le_rfl
-      (hfg_spec _) hgT
-    linarith
-  have hwm : w m < 0 := by
-    have e0 : Nat.findGreatest P 0 = 0 := Nat.findGreatest_eq hg0
+  have hwm : w m ≤ 0 := by
     have : w m = ζ 0 - ζ (Nat.findGreatest P (m - 1)) := by
       show (if m = m then ζf 0 else ζf m) - ζf (m - 1) = _
-      rw [ite_eq_left rfl]
-      simp only [hζf, e0]
+      rw [ite_eq_left rfl, hζf0]
     rw [this]
     have hge := hfg_ge (m - 1) T (by omega) hgT
     have := hbot (Nat.findGreatest P (m - 1)) (by omega) (by have := hfg_le (m - 1); omega)
@@ -461,7 +478,7 @@ theorem forces_parallel (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 
   have hw2 : ∀ n, T < n → n ≤ m → w n ≤ 0 := by
     intro n h1 h2
     rcases eq_or_lt_of_le h2 with h2 | h2
-    · rw [h2]; exact hwm.le
+    · rw [h2]; exact hwm
     · by_cases hg : g n = 0
       · rw [hw_zero n (by omega) h2 hg]
       · rw [hw_supp n (by omega) h2 hg]
@@ -469,21 +486,110 @@ theorem forces_parallel (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 
         have := hfall (Nat.findGreatest P (n - 1)) n hge (by have := hfg_le (n - 1); omega) h2
           (hfg_spec _) hg
         linarith
-  have hwne : ∀ n, 1 ≤ n → n < m → g n ≠ 0 → w n ≠ 0 := by
-    intro n h1 h2 hg
-    rw [hw_supp n h1 h2 hg]
-    have hq := hfg_le (n - 1)
-    by_cases hnT : n ≤ T
-    · have := hrise (Nat.findGreatest P (n - 1)) n (by omega) hnT (hfg_spec _) hg; linarith
-    · have hge := hfg_ge (n - 1) T (by omega) hgT
-      have := hfall (Nat.findGreatest P (n - 1)) n hge (by omega) h2 (hfg_spec _) hg; linarith
+  -- some weight on the rising run is positive (the run rises from `ζ 0` to `ζ T`)
+  have hwpos : ∃ n, 1 ≤ n ∧ n ≤ T ∧ 0 < w n := by
+    by_contra hcon
+    push Not at hcon
+    have hc : ∀ n, n ≤ T → ζf n = ζf 0 := by
+      intro n hn
+      induction n with
+      | zero => rfl
+      | succ n ih =>
+        have h0 : w (n + 1) = 0 := le_antisymm (hcon (n + 1) (by omega) hn) (hw1 _ (by omega) hn)
+        rw [hwval (n + 1) (by omega) (by omega), Nat.add_sub_cancel] at h0
+        rw [← ih (by omega)]; linarith
+    have := hc T le_rfl
+    simp only [hζf, hfg_self T hgT, e0] at this
+    linarith
+  -- a weightless stretch with forced ends is impossible
+  have hstretch : ∀ α β, 1 ≤ α → α + 1 < β → β ≤ m → (β ≤ T ∨ T < α) → g α ≠ 0 →
+      g (β - 1) ≠ 0 → (∀ n, α < n → n < β → w n = 0) → False := by
+    intro α β hα1 hαβ hβm harc hgα hgβ hw0
+    have hconst : ∀ n, α ≤ n → n ≤ β - 1 → ζf n = ζf α := by
+      intro n hn1 hn2
+      induction n with
+      | zero => omega
+      | succ n ih =>
+        rcases eq_or_lt_of_le hn1 with h | h
+        · rw [h]
+        · have h0 := hw0 (n + 1) (by omega) (by omega)
+          rw [hwval (n + 1) (by omega) (by omega), Nat.add_sub_cancel] at h0
+          rw [← ih (by omega) (by omega)]; linarith
+    have hζαβ : ζ α = ζ (β - 1) := by
+      have := hconst (β - 1) (by omega) le_rfl
+      simp only [hζf] at this
+      rw [hfg_self _ hgβ, hfg_self _ hgα] at this
+      exact this.symm
+    -- the previous forced corner `p`
+    set p := Nat.findGreatest P (α - 1) with hpdef
+    have hpα : p < α := by have := hfg_le (α - 1); omega
+    have hgp : g p ≠ 0 := hfg_spec (α - 1)
+    have hwα : w α = ζ α - ζ p := hw_supp α hα1 (by omega) hgα
+    -- the next forced corner `q` (`q = m` stands for `0`)
+    have hex : ∃ n, β ≤ n ∧ (n = m ∨ (n < m ∧ g n ≠ 0)) := ⟨m, hβm, Or.inl rfl⟩
+    have hfm := Nat.find_min' hex ⟨hβm, Or.inl rfl⟩
+    obtain ⟨q, ⟨hqβ, hq⟩, hfree⟩ : ∃ q, (β ≤ q ∧ (q = m ∨ (q < m ∧ g q ≠ 0))) ∧
+        ∀ n, β ≤ n → n < q → g n = 0 :=
+      ⟨Nat.find hex, Nat.find_spec hex, fun n h1 h2 => by
+        by_contra hg; exact Nat.find_min hex h2 ⟨h1, Or.inr ⟨by omega, hg⟩⟩⟩
+    have hqm : q ≤ m := by rcases hq with hq | hq <;> omega
+    have hζfq : ζf (q - 1) = ζ (β - 1) := by
+      have hc : ∀ n, β - 1 ≤ n → n ≤ q - 1 → ζf n = ζf (β - 1) := by
+        intro n h1 h2
+        induction n with
+        | zero => omega
+        | succ n ih =>
+          rcases eq_or_lt_of_le h1 with h | h
+          · rw [h]
+          · have : ζf (n + 1) = ζf n := by
+              simp only [hζf]; rw [hfg_step n (hfree (n + 1) (by omega) (by omega))]
+            rw [this]; exact ih (by omega) (by omega)
+      rw [hc (q - 1) (by omega) le_rfl]; simp only [hζf, hfg_self _ hgβ]
+    have hgq : g (q % m) ≠ 0 := by
+      rcases hq with hq | ⟨hqm', hgq⟩
+      · rw [hq, Nat.mod_self]; exact hg0
+      · rwa [Nat.mod_eq_of_lt hqm']
+    have hwq : w q = ζ (q % m) - ζ (β - 1) := by
+      rcases hq with hq | ⟨hqm', hgq'⟩
+      · show (if q = m then ζf 0 else ζf q) - ζf (q - 1) = _
+        rw [ite_eq_left hq, hζfq, hζf0, hq, Nat.mod_self]
+      · rw [hwval q (by omega) hqm', hζfq, Nat.mod_eq_of_lt hqm']
+        simp only [hζf, hfg_self q hgq']
+    rcases harc with harc | harc
+    · -- on the rising run
+      have hqT : q ≤ T := by
+        by_contra hc; exact hgT (hfree T (by omega) (by omega))
+      have hqm' : q % m = q := Nat.mod_eq_of_lt (by omega)
+      rw [hqm'] at hwq hgq
+      rcases eq_or_lt_of_le (hw1 α hα1 (by omega)) with h | h
+      · exact hR2 p α (β - 1) hpα (by omega) (by omega) hgp hgα hgβ (by linarith) hζαβ
+      rcases eq_or_lt_of_le (hw1 q (by omega) hqT) with h' | h'
+      · exact hR2 α (β - 1) q (by omega) (by omega) (by omega) hgα hgβ hgq hζαβ (by linarith)
+      exact (hR3 p α (β - 1) q hpα (by omega) (by omega) hqm hgp hgα hgβ
+        (by rwa [hqm']) hζαβ).1 ⟨by linarith, by rw [hqm']; linarith⟩
+    · -- on the falling run
+      rcases eq_or_lt_of_le (hw2 α harc (by omega)) with h | h
+      · exact hR2 p α (β - 1) hpα (by omega) (by omega) hgp hgα hgβ (by linarith) hζαβ
+      rcases eq_or_lt_of_le (hw2 q (by omega) hqm) with h' | h'
+      · rcases hq with hq | ⟨hqm', -⟩
+        · subst hq
+          rw [Nat.mod_self] at hwq
+          exact hR2 0 α (β - 1) (by omega) (by omega) (by omega) hg0 hgα hgβ (by linarith)
+            hζαβ
+        · rw [Nat.mod_eq_of_lt hqm'] at hwq hgq
+          exact hR2 α (β - 1) q (by omega) (by omega) hqm' hgα hgβ hgq hζαβ (by linarith)
+      exact (hR3 p α (β - 1) q hpα (by omega) (by omega) hqm hgp hgα hgβ hgq hζαβ).2
+        ⟨by linarith, by linarith⟩
   set V : ℕ → ℝ² := fun n => ∑ s ∈ range n, g s with hV
   set D := V T + (1 / 2 : ℝ) • g T - (1 / 2 : ℝ) • g 0 with hD
   by_cases ha : cross2 D (g 0) = 0
   · -- the separating line contains force edge `0`
-    refine deg_lemma g m T hT0 hTm h1 w (Or.inl ⟨hw1, hw2⟩) hwne hOr0 ?_ ?_
-    · exact abel_identity g ζf m hm h1 h2f (g 0) ((1 / 2 : ℝ) • g 0)
-    · rw [cross2_comm]; simpa [hD, hV] using ha
+    rcases deg_lemma_weak g m T hT0 hTm h1 w (Or.inl ⟨hw1, hw2⟩) hOr0
+      (abel_identity g ζf m hm h1 h2f (g 0) ((1 / 2 : ℝ) • g 0))
+      (by rw [cross2_comm]; simpa [hD, hV] using ha) with
+      h | ⟨α, β, h1', h2', h3', h4', h5', h6', h7'⟩
+    · exact h
+    · exact (hstretch α β h1' h2' h3' h4' h5' h6' h7').elim
   by_cases hb : cross2 D (g T) = 0
   · -- the separating line contains force edge `T`: rotate `T` to the front
     set g' : ℕ → ℝ² := fun s => g ((T + s) % m) with hg'
@@ -529,7 +635,8 @@ theorem forces_parallel (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 
             have e2 : (T + (n - 1)) % m = m - 1 := by
               rw [Nat.mod_eq_of_lt (by omega)]; omega
             simp only [hw', hζ', hw]
-            rw [ite_eq_right (by omega), ite_eq_right hlt, ite_eq_left heq, ite_eq_left rfl, e1, e2]
+            rw [ite_eq_right (by omega), ite_eq_right hlt, ite_eq_left heq, ite_eq_left rfl, e1,
+              e2]
           · have e1 : (T + n) % m = T + n - m := by
               rw [show T + n = (T + n - m) + m by omega, Nat.add_mod_right,
                 Nat.mod_eq_of_lt (by omega)]; omega
@@ -537,13 +644,14 @@ theorem forces_parallel (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 
               rw [show T + (n - 1) = (T + n - m - 1) + m by omega, Nat.add_mod_right,
                 Nat.mod_eq_of_lt (by omega)]
             simp only [hw', hζ', hw]
-            rw [ite_eq_right (by omega), ite_eq_right hlt, ite_eq_right heq, ite_eq_right (by omega), e1, e2]
+            rw [ite_eq_right (by omega), ite_eq_right hlt, ite_eq_right heq,
+              ite_eq_right (by omega), e1, e2]
     have hwr1 : ∀ n, 1 ≤ n → n ≤ m - T → w' n ≤ 0 := by
       intro n h1 h2
       rw [hw'eq n h1 (by omega)]
       split_ifs with ha hb'
       · exact hw2 _ (by omega) (by omega)
-      · exact hwm.le
+      · exact hwm
       · omega
     have hwr2 : ∀ n, m - T < n → n ≤ m → 0 ≤ w' n := by
       intro n h1 h2
@@ -552,36 +660,52 @@ theorem forces_parallel (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 
       · omega
       · omega
       · exact hw1 _ (by omega) (by omega)
-    have hwr_ne : ∀ n, 1 ≤ n → n < m → g' n ≠ 0 → w' n ≠ 0 := by
-      intro n h1 h2 hgn
-      rw [hw'eq n h1 h2.le]
-      split_ifs with ha hb'
-      · refine hwne _ (by omega) ha ?_
-        simpa [hg', Nat.mod_eq_of_lt ha] using hgn
-      · exact hwm.ne
-      · refine hwne _ (by omega) (by omega) ?_
-        have : (T + n) % m = T + n - m := by
-          rw [show T + n = (T + n - m) + m by omega, Nat.add_mod_right,
-            Nat.mod_eq_of_lt (by omega)]; omega
-        simpa [hg', this] using hgn
-    have hdeg := deg_lemma g' m (m - T) (by omega) (by omega) h1' w'
-      (Or.inr ⟨hwr1, hwr2⟩) hwr_ne (by simpa [hg'0] using hOrT)
+    rcases deg_lemma_weak g' m (m - T) (by omega) (by omega) h1' w'
+      (Or.inr ⟨hwr1, hwr2⟩) (by simpa [hg'0] using hOrT)
       (abel_identity g' ζ' m hm h1' h2' (g' 0) ((1 / 2 : ℝ) • g' 0))
       (by
         rw [hV', hg'T, hg'0]
         have : -V T + (1 / 2 : ℝ) • g 0 - (1 / 2 : ℝ) • g T = -D := by
           simp only [hD]; abel
         rw [this, cross2_neg_right, cross2_comm, neg_neg]
-        simpa using hb)
-    have hall : ∀ r < m, cross2 (g T) (g r) = 0 := by
+        simpa using hb) with hdeg | ⟨α, β, hα1, hαβ, hβm, harc, hgα, hgβ, hw0⟩
+    · have hall : ∀ r < m, cross2 (g T) (g r) = 0 := by
+        intro r hr
+        have := hdeg ((r + (m - T)) % m) (Nat.mod_lt _ hm)
+        rw [hg'0] at this
+        simp only [hg'] at this
+        rwa [Nat.add_mod_mod, show T + (r + (m - T)) = r + m by omega, Nat.add_mod_right,
+          Nat.mod_eq_of_lt hr] at this
       intro r hr
-      have := hdeg ((r + (m - T)) % m) (Nat.mod_lt _ hm)
-      rw [hg'0] at this
-      simp only [hg'] at this
-      rwa [Nat.add_mod_mod, show T + (r + (m - T)) = r + m by omega, Nat.add_mod_right,
-        Nat.mod_eq_of_lt hr] at this
-    intro r hr
-    exact cross2_trans hgT (hall 0 hm) (hall r hr)
+      exact cross2_trans hgT (hall 0 hm) (hall r hr)
+    · -- translate the rotated stretch back
+      exfalso
+      rcases harc with harc | harc
+      · refine hstretch (T + α) (T + β) (by omega) (by omega) (by omega) (Or.inr (by omega))
+          ?_ ?_ fun n h1 h2 => ?_
+        · simpa [hg', Nat.mod_eq_of_lt (show T + α < m by omega)] using hgα
+        · have e : (T + (β - 1)) % m = T + β - 1 := by rw [Nat.mod_eq_of_lt (by omega)]; omega
+          simpa [hg', e] using hgβ
+        · have := hw0 (n - T) (by omega) (by omega)
+          rw [hw'eq (n - T) (by omega) (by omega)] at this
+          split_ifs at this with h3 h4
+          · rwa [show T + (n - T) = n by omega] at this
+          · rwa [show n = m by omega]
+          · omega
+      · refine hstretch (T + α - m) (T + β - m) (by omega) (by omega) (by omega)
+          (Or.inl (by omega)) ?_ ?_ fun n h1 h2 => ?_
+        · have e : (T + α) % m = T + α - m := by
+            rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
+          simpa [hg', e] using hgα
+        · have e : (T + (β - 1)) % m = T + β - m - 1 := by
+            rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]; omega
+          simpa [hg', e] using hgβ
+        · have := hw0 (n + m - T) (by omega) (by omega)
+          rw [hw'eq (n + m - T) (by omega) (by omega)] at this
+          split_ifs at this with h3 h4
+          · omega
+          · omega
+          · rwa [show T + (n + m - T) - m = n by omega] at this
   -- generic case: strict separation, contradicting the depth balance
   exfalso
   set x : ℕ → ℝ := fun s => cross2 D (g s) with hx
@@ -608,12 +732,13 @@ theorem forces_parallel (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 
   obtain ⟨hpos, hneg⟩ := sign_lemma x m T hT0 hTm (hSS D) hsum hmid ha hb
   have habel := abel_identity g ζf m hm h1 h2f D ((1 / 2 : ℝ) • g 0)
   simp only [hY] at habel
+  obtain ⟨n₁, hn₁1, hn₁T, hwn₁⟩ := hwpos
   have : 0 < ∑ n ∈ Ico 1 (m + 1), w n * (x 0 * (∑ r ∈ range n, x r - x 0 / 2)) := by
     rw [← sum_Ico_consecutive _ (show 1 ≤ T + 1 by omega) (show T + 1 ≤ m + 1 by omega)]
     have hA : 0 < ∑ n ∈ Ico 1 (T + 1), w n * (x 0 * (∑ r ∈ range n, x r - x 0 / 2)) := by
-      rw [← add_sum_erase _ _ (mem_Ico.mpr ⟨hT0, by omega⟩ : T ∈ Ico 1 (T + 1))]
-      have hTterm := mul_pos hwT (hpos T hT0 le_rfl)
-      have hrest : 0 ≤ ∑ n ∈ (Ico 1 (T + 1)).erase T,
+      rw [← add_sum_erase _ _ (mem_Ico.mpr ⟨hn₁1, by omega⟩ : n₁ ∈ Ico 1 (T + 1))]
+      have hTterm := mul_pos hwn₁ (hpos n₁ hn₁1 hn₁T)
+      have hrest : 0 ≤ ∑ n ∈ (Ico 1 (T + 1)).erase n₁,
           w n * (x 0 * (∑ r ∈ range n, x r - x 0 / 2)) := sum_nonneg fun n hn => by
         have hn' := mem_Ico.mp (mem_of_mem_erase hn)
         exact mul_nonneg (hw1 n hn'.1 (by omega)) (hpos n hn'.1 (by omega)).le
@@ -630,6 +755,55 @@ theorem forces_parallel (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 
       rw [mul_sum]; exact sum_congr rfl fun n _ => by ring
     rw [this, habel, mul_zero]
   linarith
+
+/-- **Theorem 7.3, Steps 2–4.**  Forces `g 0, …, g (m-1)` (the corner forces in
+cyclic order, starting at the deepest corner `0` carrying a force; forces may
+vanish) with zero sum and zero depth moment, whose depths along the nonzero
+forces rise strictly from `0` to `T` and fall strictly back, and whose
+directions have the sign-switch properties of an angularly sorted sequence
+(`hSS`, and the orientation at the extreme forces `hOr0`, `hOrT`), are all
+parallel.  (The strict case of `forces_parallel_weak`.) -/
+theorem forces_parallel (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) (hT0 : 0 < T) (hTm : T < m)
+    (hg0 : g 0 ≠ 0) (hgT : g T ≠ 0)
+    (h1 : ∑ s ∈ range m, g s = 0) (h2 : ∑ s ∈ range m, ζ s • g s = 0)
+    (hrise : ∀ a b, a < b → b ≤ T → g a ≠ 0 → g b ≠ 0 → ζ a < ζ b)
+    (hfall : ∀ a b, T ≤ a → a < b → b < m → g a ≠ 0 → g b ≠ 0 → ζ b < ζ a)
+    (hbot : ∀ a, 0 < a → a < m → g a ≠ 0 → ζ 0 < ζ a)
+    (hSS : ∀ D, SSlin (fun s => cross2 D (g s)) m)
+    (hOr0 : ∃ j, j ≤ m ∧ (∀ s, 0 < s → s < j → 0 ≤ cross2 (g 0) (g s)) ∧
+      (∀ s, j ≤ s → s < m → cross2 (g 0) (g s) ≤ 0))
+    (hOrT : ∃ j, j ≤ m ∧ (∀ s, 0 < s → s < j → 0 ≤ cross2 (g T) (g ((T + s) % m))) ∧
+      (∀ s, j ≤ s → s < m → cross2 (g T) (g ((T + s) % m)) ≤ 0)) :
+    ∀ s < m, cross2 (g 0) (g s) = 0 := by
+  have hR2 : ∀ a b c, a < b → b < c → c < m → g a ≠ 0 → g b ≠ 0 → g c ≠ 0 →
+      ζ a = ζ b → ζ b = ζ c → False := by
+    intro a b c hab hbc hcm ha hb hc e1 e2
+    rcases le_or_gt b T with hbT | hbT
+    · exact (hrise a b hab hbT ha hb).ne e1
+    · exact (hfall b c hbT.le hbc hcm hb hc).ne e2.symm
+  have hR3 : ∀ a b c d, a < b → b < c → c < d → d ≤ m → g a ≠ 0 → g b ≠ 0 → g c ≠ 0 →
+      g (d % m) ≠ 0 → ζ b = ζ c →
+      ¬ (ζ a < ζ b ∧ ζ c < ζ (d % m)) ∧ ¬ (ζ b < ζ a ∧ ζ (d % m) < ζ c) := by
+    intro a b c d hab hbc hcd hdm ha hb hc hd e
+    have hbT : b < T := by
+      by_contra hcon
+      exact (hfall b c (not_lt.mp hcon) hbc (by omega) hb hc).ne e.symm
+    have hTc : T < c := by
+      by_contra hcon
+      exact (hrise b c hbc (not_lt.mp hcon) hb hc).ne e
+    have hab' := hrise a b hab hbT.le ha hb
+    refine ⟨fun ⟨_, h⟩ => ?_, fun ⟨h, _⟩ => absurd h (not_lt.mpr hab'.le)⟩
+    rcases Nat.lt_or_ge d m with hdm' | hdm'
+    · rw [Nat.mod_eq_of_lt hdm'] at h hd
+      exact absurd h (not_lt.mpr (hfall c d hTc.le hcd hdm' hc hd).le)
+    · have : d = m := le_antisymm hdm hdm'
+      rw [this, Nat.mod_self] at h
+      exact absurd h (not_lt.mpr (hbot c (by omega) (by omega) hc).le)
+  exact forces_parallel_weak g ζ m T hT0 hTm hg0 hgT h1 h2
+    (fun a b hab hbT ha hb => (hrise a b hab hbT ha hb).le)
+    (fun a b hTa hab hbm ha hb => (hfall a b hTa hab hbm ha hb).le)
+    (fun a ha ham hga => (hbot a ha ham hga).le)
+    (hrise 0 T hT0 le_rfl hg0 hgT) hR2 hR3 hSS hOr0 hOrT
 
 end Minimality
 
