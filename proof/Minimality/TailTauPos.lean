@@ -1,7 +1,14 @@
 module
 
-public import Minimality.ChamberRes
 public import Minimality.TailFacetTieIds
+public import Minimality.Chamber24
+public import Minimality.OffBandShape
+public import Minimality.HeadMirrorMid
+public import Minimality.SeamT1Closed
+public import Minimality.TailLam2Split
+public import Minimality.TailK2Wire
+public import Minimality.Type24Chamber
+public import Minimality.ChamberRes
 public import Minimality.ResidueRWindow
 
 @[expose] public section

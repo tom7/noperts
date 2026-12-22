@@ -2,9 +2,13 @@ module
 
 public import Minimality.G10Core5
 public import Minimality.ChainTails9
-public import Minimality.ChainTails19
 public import Minimality.G10DUWire
 public import Minimality.BoxV012
+public import Minimality.ViewP
+public import Minimality.Sym24Transport
+public import Minimality.ChainTails16
+public import Minimality.EdgeOrient24
+public import Minimality.ChainTails19
 
 @[expose] public section
 

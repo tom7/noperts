@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type24A2Lam
 public import Minimality.Type24BSharp
+public import Mathlib
 public import Minimality.LemmaCA
 
 @[expose] public section

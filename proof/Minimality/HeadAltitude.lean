@@ -1,6 +1,11 @@
 module
 
 public import Minimality.LexCell
+public import Minimality.TailLam2Split
+public import Minimality.TailClassALits
+public import Minimality.TailK1cTies
+public import Minimality.RimCellClosed
+public import Minimality.TailR0Cells
 public import Minimality.TailR0Walls
 
 @[expose] public section

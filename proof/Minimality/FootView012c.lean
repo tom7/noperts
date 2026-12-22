@@ -1,6 +1,9 @@
 module
 
 public import Minimality.FootView012b
+public import Minimality.HeadMirrorMid
+public import Minimality.TailR0Cells
+public import Minimality.GenQuad
 public import Minimality.HeadDiagW
 
 namespace Minimality.FootView012c

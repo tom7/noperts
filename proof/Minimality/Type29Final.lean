@@ -7,10 +7,9 @@ public import Minimality.Type29WallGBig
 public import Minimality.Type29WallJTie
 public import Minimality.Type29WallG10
 public import Minimality.Type29WallS1J
-public import Minimality.Type29WallP1
-public import Minimality.Type29M1Q0
 public import Minimality.Type29WallP1b
 public import Minimality.Type29WallP3
+public import Minimality.Type29WallP1
 
 /-!
 # Type 29: the final assembly of the open statement `WallQ75.StageGOpen29Q75`

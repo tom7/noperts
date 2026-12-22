@@ -1,8 +1,12 @@
 module
 
-public import Minimality.HeadCE1Proof
 public import Minimality.GenQuad
 public import Minimality.TailR0Cells
+public import Minimality.HeadMirrorMid
+public import Minimality.Type24Kenobi
+public import Minimality.TailK2Close
+public import Minimality.L8T3
+public import Minimality.HeadCE1Proof
 
 namespace Minimality.FootView012
 

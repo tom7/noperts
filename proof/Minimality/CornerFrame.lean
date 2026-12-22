@@ -1,7 +1,9 @@
 module
 
-public import Minimality.PivotOB1
 public import Minimality.Type24SAT.K24.CornerOB1
+public import Mathlib
+public import Minimality.CornerEQCert
+public import Minimality.PivotOB1
 
 @[expose] public section
 set_option autoImplicit false

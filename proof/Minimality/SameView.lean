@@ -1,7 +1,13 @@
 module
 
-public import Minimality.Type24Circle
 public import Minimality.RobustEdge
+public import Mathlib
+public import Minimality.Type24Corner
+public import Minimality.Prism
+public import Minimality.SlideDS
+public import Minimality.RimHDN
+public import Minimality.Type24DS
+public import Minimality.Type24Circle
 
 @[expose] public section
 

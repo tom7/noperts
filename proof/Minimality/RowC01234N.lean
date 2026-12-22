@@ -1,6 +1,8 @@
 module
 
 public import Minimality.TailALFlip
+public import Minimality.K02General
+public import Minimality.TailLam2Neg
 public import Minimality.NotFacetBundle
 
 @[expose] public section

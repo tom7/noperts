@@ -1,7 +1,10 @@
 module
 
-public import Minimality.G11bCells2
 public import Minimality.G13Letter635
+public import Minimality.ChainTails12
+public import Minimality.G10Core3
+public import Minimality.G10DUWire
+public import Minimality.G11bCells2
 
 @[expose] public section
 

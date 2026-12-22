@@ -1,6 +1,7 @@
 module
-
+public import Minimality.OffBandT2Pa
 public import Minimality.OffBandT2Res3
+
 
 @[expose] public section
 

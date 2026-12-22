@@ -6,7 +6,7 @@ public import Minimality.Type08S.P2FinalF
 
 set_option relaxedAutoImplicit true
 /-!
-# pkP / PTDefs: definitions for package P1 (the case at `T`).  No sorry.  Compile with `leanchk PTDefs.lean -o`.
+# pkP / PTDefs: definitions for package P1 (the case at `T`).  Compile with `leanchk PTDefs.lean -o`.
 -/
 
 set_option autoImplicit true

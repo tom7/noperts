@@ -1,6 +1,8 @@
 module
-
+public import Minimality.G10Core5
+public import Minimality.TriView246
 public import Minimality.G10T246
+
 
 @[expose] public section
 

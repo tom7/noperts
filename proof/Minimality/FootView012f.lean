@@ -1,6 +1,7 @@
 module
-
+public import Minimality.FootView012c
 public import Minimality.FootView012e
+
 
 /-!
 # FootView012f: closing `HeadSelfOpen2` to `hR5` and `h3`

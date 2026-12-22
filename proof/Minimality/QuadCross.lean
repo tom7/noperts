@@ -1,9 +1,10 @@
 module
 
-public import Minimality.OrthoView2
 public import Minimality.SilS0XC
 public import Minimality.Type24SAT.Facets24
 public import Minimality.HiddenCap
+public import Minimality.RimCellClosed
+public import Minimality.OrthoView2
 
 @[expose] public section
 

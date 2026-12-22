@@ -12,7 +12,6 @@ follow from elementary pure real algebra!
 
 * `slidePerp_fields_of`: proves `h3 → RegionSlidePerpL a b h c e k s t`.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

@@ -14,7 +14,6 @@ For `k < 1` on the main side, let `p = b(1-k) + e(1-h)`, `q = a(1-k) - c(1-h) < 
 
 This yields the N-level wall `Wall18N` / `wall18_of` using only `Q58` antecedents.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

@@ -141,7 +141,7 @@ theorem not_hole24_of_open8 {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[�
       (TailLam2Split.tailDclsZeroCorner_of hC0))
     (TailLam2Split.tailResidueR_of hR) (TailLam2Split.tailQ45_of hQ)
   obtain ⟨_, _, _, h4⟩ := OpenSeven.seamCells_of h1
-  exact main_sorry_of_open24Rupert
+  exact main_of_open24Rupert
     (Minimality.T24.ChamberAssembly.open24Rupert_of_coreRest
       (coreRest_of_headRupert
         (seamT1R6'_of_res (OpenSeven.seamCells_of h1).1 (OpenSeven.seamCells_of h1).2.1

@@ -1,6 +1,9 @@
 module
-
+public import Minimality.A70
+public import Minimality.R16Lex
+public import Minimality.ChainTails3
 public import Minimality.A71
+
 
 @[expose] public section
 

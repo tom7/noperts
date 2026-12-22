@@ -1,6 +1,10 @@
 module
-
+public import Minimality.OpenSeven
+public import Minimality.TailMirror
+public import Minimality.MidQuad2
+public import Minimality.TailSplit
 public import Minimality.HeadMirror
+
 
 @[expose] public section
 

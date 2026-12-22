@@ -1,9 +1,10 @@
 module
 
-public import Minimality.TailK1Facts
 public import Minimality.TailK2Wire
 public import Minimality.TailRowsE
 public import Minimality.RowC01234N
+public import Minimality.TailK2Facts
+public import Minimality.TailK1Facts
 
 @[expose] public section
 

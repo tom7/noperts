@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type16Vtx
 public import Minimality.Type16Seg35
 
 @[expose] public section

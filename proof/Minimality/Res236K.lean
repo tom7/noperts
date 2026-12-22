@@ -4,6 +4,11 @@ public import Minimality.A20Orbit
 public import Minimality.B17S5
 public import Minimality.Type24VVFree
 public import Minimality.Type08Lemmas
+public import Minimality.Type24HoleAtlas
+public import Minimality.Type24HiddenCone
+public import Minimality.MonoCorner
+public import Minimality.Q4Lex
+public import Minimality.Sym24Transport
 public import Minimality.Type24RayQuad
 
 @[expose] public section

@@ -1,9 +1,13 @@
 module
 
-public import Minimality.SweepIds
 public import Minimality.G13ViewA2
 public import Minimality.EdgeOrient24
 public import Minimality.RimBridge24
+public import Minimality.W7Circle
+public import Minimality.ChainTails13
+public import Minimality.Circle012Lex
+public import Minimality.L8T3
+public import Minimality.SweepIds
 
 @[expose] public section
 

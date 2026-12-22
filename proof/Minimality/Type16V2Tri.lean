@@ -1,6 +1,9 @@
 module
-
+public import Minimality.Type16
+public import Minimality.Type08S.C2K3C
+public import Minimality.Type08S.P2RFinalJ
 public import Minimality.Type16V2Core
+
 
 @[expose] public section
 

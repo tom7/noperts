@@ -1,8 +1,9 @@
 module
 
 public import Minimality.Type24Z0
-public import Minimality.Cell0435
 public import Minimality.RimCellClosed
+public import Minimality.Crossing
+public import Minimality.Cell0435
 
 @[expose] public section
 

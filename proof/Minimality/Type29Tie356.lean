@@ -27,7 +27,6 @@ Hence `⟪B, Y⟫ ≤ 0` immediately from `OB6`. Both weak failure orders on `1 
   `⟪U, B⟫ = 0`, `⟪B, C⟫ = 0`, and `z4 = z1` at level 1. Then `key_tilt` requires `⟪x 4 - x 1, T⟫ ≤ 0`,
   contradicting `S * ⟪x 4 - x 1, -C⟫ = (1 - t) * ⟪B, C⟫ + t * ⟪C, C⟫ = t * ⟪C, C⟫ > 0`.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

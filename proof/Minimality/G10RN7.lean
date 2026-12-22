@@ -2,9 +2,11 @@ module
 
 public import Minimality.G10Corner
 public import Minimality.G12Letter
-public import Minimality.G10T246
 public import Minimality.G13Corner4
 public import Minimality.G13Corner5
+public import Minimality.G10Core5
+public import Minimality.TriView246
+public import Minimality.G10T246
 
 @[expose] public section
 

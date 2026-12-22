@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type24OffOB1K0FaceChordR4b
 public import Minimality.Type24OffOB1K0G1Split
+public import Minimality.Type24OffOB1K0FaceChordR4
+public import Minimality.Type24OffOB1K0FaceChordR4b
 
 /-!
 # Type24OffOB1K0R4Window

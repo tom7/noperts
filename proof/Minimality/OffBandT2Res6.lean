@@ -1,9 +1,11 @@
 module
 
 public import Minimality.OffBandT2Res5
-public import Minimality.TailQ45Close
 public import Minimality.Type24OffOB1SpineA5t
 public import Minimality.Type24LexRc
+public import Minimality.TailQ45Loci
+public import Minimality.Type24OffOB1Res
+public import Minimality.TailQ45Close
 
 @[expose] public section
 

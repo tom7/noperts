@@ -13,7 +13,6 @@ we prove that `1 ≤ k` and `0 ≤ ⟪x 4 - x 1, x 5 - x 1⟫` is impossible.
 
 Packaged as the N-level wall `WallBranchK1N` / `wallBranchK1_of` using only `Q58` antecedents.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

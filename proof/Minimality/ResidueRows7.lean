@@ -1,5 +1,6 @@
 module
 
+public import Minimality.ResidueRows5
 public import Minimality.ResidueRows6
 
 @[expose] public section

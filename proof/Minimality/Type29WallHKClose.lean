@@ -15,7 +15,6 @@ using the two lex views from `A185` §1:
 Combined with `TieHK.tieHK_lex`, this gives `wallHK_lex` (no `hUP` hypothesis!) and
 `wallHK_false` (under `IsNopert`).
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

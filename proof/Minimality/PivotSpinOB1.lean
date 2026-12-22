@@ -1,9 +1,10 @@
 module
 
 public import Mathlib
-public import Minimality.PivotOB1
 public import Minimality.Tilt
 public import Minimality.RimCellConv
+public import Minimality.CornerEQCert
+public import Minimality.PivotOB1
 
 /-!
 # Lemma PIV-DC + Spin-DC: pivot triples plus linear-motion tilt items, uniform over the OB1 cone

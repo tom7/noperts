@@ -1,7 +1,9 @@
 module
-
+public import Minimality.Type24OffOB1Res34
+public import Minimality.Type24OffOB1J0AsmI
 public import Minimality.Type24OffOB1Res35
 public import Minimality.Type24OffOB1J0LetH
+
 
 /-!
 # Type24OffOB1J0II2Slab

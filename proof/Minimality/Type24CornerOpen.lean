@@ -5,8 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Minimality.Type24ChamberAssembly
-public import Minimality.GLTLeaf
 public import Minimality.RCell24
+public import Minimality.HiddenEnd
+public import Minimality.CornerFrame
+public import Minimality.Type24CoverOB1
+public import Minimality.GLTLeaf
 
 @[expose] public section
 
@@ -27,7 +30,7 @@ open conditions matching the numerical / census picture:
    (`Gen.SplitAny F`) holds.
 
 3. **Main theorem (`coreRest_of_corner_t3`, `open24Rupert_of_corner_t3`):**
-   `CornerOpen → T3Open → ChamberAssembly.CoreRest` (and hence `Open24Rupert`), with zero `sorry`.
+   `CornerOpen → T3Open → ChamberAssembly.CoreRest` (and hence `Open24Rupert`).
 -/
 
 set_option autoImplicit false

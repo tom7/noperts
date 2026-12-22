@@ -1,7 +1,23 @@
 module
 
-public import Minimality.TailAssembly
 public import Minimality.TailTies
+public import Minimality.TailSplit
+public import Minimality.TailK1cTies
+public import Minimality.TailK2Facts
+public import Minimality.TailK2Wire
+public import Minimality.RowC01234N
+public import Minimality.TailLamPos
+public import Minimality.TailRowsC
+public import Minimality.TailK1aClose
+public import Minimality.SeamT1Pos
+public import Minimality.HeadLeafR
+public import Minimality.RDispatch24
+public import Minimality.Type24Regions
+public import Minimality.TailK2Closed
+public import Minimality.TailLam2Neg
+public import Minimality.TailClassALits
+public import Minimality.HeadOpen
+public import Minimality.TailAssembly
 
 @[expose] public section
 

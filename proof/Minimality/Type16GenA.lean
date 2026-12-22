@@ -1,7 +1,10 @@
 module
 
-public import Minimality.Type16Arc3B
 public import Minimality.SilS0XC
+public import Minimality.Type16UW
+public import Minimality.Type21SilD
+public import Minimality.SilS0XB
+public import Minimality.Type16Arc3B
 
 @[expose] public section
 

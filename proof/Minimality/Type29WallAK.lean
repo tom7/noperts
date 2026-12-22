@@ -16,7 +16,6 @@ On the main side, off the two ties, with `1 ≤ k` (and `nu < 0`, `X.V < 0`):
 - Then deduces the purely letter wall `(10)`: `a (k - 1) < k (1 - h)`.
 
 Follows `Type29WallXLex.lean` (`rim` + `exists_sep` + `lexKey` + `LexAny29`).
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

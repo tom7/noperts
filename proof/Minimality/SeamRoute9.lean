@@ -1,6 +1,7 @@
 module
-
+public import Minimality.SeamCaseB7
 public import Minimality.SeamRoute8
+
 
 @[expose] public section
 

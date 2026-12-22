@@ -2,8 +2,11 @@ module
 
 public import Minimality.Generic.TwoTie
 public import Minimality.ManyTies
-public import Minimality.Type16Metric
 public import Minimality.Slide
+public import Minimality.Type16Limit
+public import Minimality.MetricBridge
+public import Minimality.Type29HDN
+public import Minimality.Type16Metric
 
 @[expose] public section
 

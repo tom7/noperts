@@ -1,6 +1,5 @@
 module
 
-public import Minimality.Type29WallP1
 public import Minimality.Type29EndgameTie
 public import Minimality.Type29P1Alg
 public import Minimality.Type29P1Ord0
@@ -10,6 +9,8 @@ public import Minimality.Type29P1PerpV0
 public import Minimality.Type29Far
 public import Minimality.Type29WallH4U
 public import Minimality.Type29WallOrd
+public import Minimality.Type29WallQ75
+public import Minimality.Type29WallP1
 
 /-!
 # Type 29, piece P1 (`q = 0`) closed by Astra A205 section 3

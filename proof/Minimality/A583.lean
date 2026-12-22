@@ -1,7 +1,9 @@
 module
 
-public import Minimality.R13Kill
 public import Minimality.Type24ViewGen
+public import Minimality.A581
+public import Minimality.A8
+public import Minimality.R13Kill
 
 /-!
 # A583: `R13` / `R14` on `CoreRestDomain` via a lex view at `V025`

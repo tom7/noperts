@@ -8,8 +8,7 @@ public import Minimality.ThinCases
 /-!
 # The type-24 hole as one open problem
 
-Companion of nopert229 notes/TYPE24-HOLE-STATEMENT.md.  This module is NOT imported by the main proof and has no
-`sorry`: the open problem is stated as `def ... : Prop` (statements, nothing proved).  `Hole24`, `HoleLeaf`,
+Companion of nopert229 notes/TYPE24-HOLE-STATEMENT.md.  The open problem (closed 2026-12-18) is stated as `def ... : Prop` (statements, nothing proved).  `Hole24`, `HoleLeaf`,
 `Hole24Lemmas`, `Region24` are defined in Type24HoleReduce.lean.
 
 Markers used in the docstrings:
@@ -38,8 +37,8 @@ namespace Minimality.T24.Stmt
 /-! ## 1. The open statement -/
 
 /-- [OPEN] **Emptiness form.** No type-24 configuration (seven points `x`, nine facet functionals `fs` with the
-type-24 incidences `hh`) lies in the hole.  This is what `Minimality.lean`'s type-24 `sorry` asks for, up to the
-extra hypotheses available there (see `main_sorry_of_open24Rupert`). -/
+type-24 incidences `hh`) lies in the hole.  This is what `Minimality.lean`'s type-24 case asked for, up to the
+extra hypotheses available there (see `main_of_open24Rupert`). -/
 def Open24 : Prop :=
   ∀ (x : Fin 7 → ℝ³) (fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ)
     (hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0)),
@@ -56,10 +55,10 @@ def Open24Rupert : Prop :=
 /-- [PROVED] Emptiness implies the Rupert form. -/
 theorem open24Rupert_of_open24 (h : Open24) : Open24Rupert := fun x fs hh hH => (h x fs hh hH).elim
 
-/-- [PROVED] What the main theorem's type-24 `sorry` needs: from the Rupert form, a hole point is not a nopert.
-(In `Minimality.lean` the `sorry` also has "no face has an admissible view" (`byThm5Faces`) and injectivity of
+/-- [PROVED] What the main theorem's type-24 case needs: from the Rupert form, a hole point is not a nopert.
+(In `Minimality.lean` the type-24 case also has "no face has an admissible view" (`byThm5Faces`) and injectivity of
 `x` as hypotheses; an attempt may use them, this statement does not need them.) -/
-theorem main_sorry_of_open24Rupert (h : Open24Rupert) {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ}
+theorem main_of_open24Rupert (h : Open24Rupert) {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ}
     {hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0)}
     (hN : IsNopert (univ.image x)) (hH : Hole24 x (mkFac24 fs hh)) : False :=
   ((isNopert_iff _).1 hN).2 (h x fs hh hH)
@@ -96,8 +95,8 @@ theorem open24RupertS_iff_allRupert24 : Open24RupertS ↔ AllRupert24 := by
 theorem open24RupertS_of_open24Rupert (h : Open24Rupert) : Open24RupertS :=
   fun x _ fs hh hH => h x fs hh hH
 
-/-- [PROVED] The main theorem's type-24 `sorry` from the weakest form. -/
-theorem main_sorry_of_open24RupertS (h : Open24RupertS) {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ}
+/-- [PROVED] The main theorem's type-24 case from the weakest form. -/
+theorem main_of_open24RupertS (h : Open24RupertS) {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ}
     {hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0)}
     (hN : IsNopert (univ.image x)) (hH : Hole24 x (mkFac24 fs hh)) : False :=
   ((isNopert_iff _).1 hN).2 (h x hN.interior_nonempty fs hh hH)

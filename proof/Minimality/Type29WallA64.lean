@@ -17,7 +17,6 @@ Split into committed steps:
 2. `WallA64LtN` / `wallA64Lt_of` (`k < 1` half — needs no `WallAKN`).
 3. `WallA64N` / `wallA64_of` (full `a < 64`, adding `k ≥ 1` via `WallAK.WallAKN`).
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

@@ -1,10 +1,10 @@
 module
 
-public import Minimality.M4eType24
 public import Minimality.M4dType24
 public import Minimality.M4cType24
 public import Minimality.M4bType24
 public import Minimality.M4Sym24
+public import Minimality.M4eType24
 
 @[expose] public section
 

@@ -1,11 +1,15 @@
 module
 
-public import Minimality.Type24RayQuad
 public import Minimality.SplitApex
 public import Minimality.Type24Corner
 public import Minimality.EdgeViewLink
 public import Minimality.M4Sym24
 public import Minimality.Type24HoleAtlas
+public import Minimality.Type24HiddenCone
+public import Minimality.MonoCorner
+public import Minimality.Q4Lex
+public import Minimality.Sym24Transport
+public import Minimality.Type24RayQuad
 
 @[expose] public section
 

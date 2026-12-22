@@ -2,8 +2,12 @@ module
 
 public import Minimality.SeamT1Pos
 public import Minimality.SeamRouteFrame
-public import Minimality.SeamAFull
 public import Minimality.SeamCovers
+public import Minimality.SeamRoute9
+public import Minimality.FaceTieBridge
+public import Minimality.SeamGeBase
+public import Minimality.EdgeViewLink
+public import Minimality.SeamAFull
 
 @[expose] public section
 

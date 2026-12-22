@@ -29,8 +29,6 @@ public import Minimality.Type08S.C2K14P
 public import Minimality.Type08S.C2K47ZA
 public import Minimality.Type08S.C2FC1
 public import Minimality.Type16UW
-public import Minimality.Type16VW
-public import Minimality.Type16Arc3B
 public import Minimality.Type16GenA
 public import Minimality.Type16SAT.Main16
 public import Minimality.Type16SAT.FinalW
@@ -52,74 +50,15 @@ public import Minimality.Type24Adj
 public import Minimality.Type24Face
 public import Minimality.Type24Hole
 public import Minimality.Type24HoleReduce
-public import Minimality.Type24Wire
-public import Minimality.Type24Wire2
 public import Minimality.SeamT1Wire
 public import Minimality.TailSplit
-public import Minimality.OpenTwentyOne
-public import Minimality.OpenTwentyTwo
-public import Minimality.OpenTwentyThree
-public import Minimality.OpenTwentyFour
-public import Minimality.OpenTwentyFive
-public import Minimality.OpenTwentySix
-public import Minimality.OpenTwentySeven
-public import Minimality.OpenTwentyEight
-public import Minimality.OpenTwentyNine
-public import Minimality.OpenThirty
-public import Minimality.OpenThirtyOne
-public import Minimality.OpenThirtyTwo
-public import Minimality.OpenThirtyThree
-public import Minimality.OpenThirtyFour
-public import Minimality.OpenThirtyFive
-public import Minimality.OpenThirtySix
-public import Minimality.OpenThirtySeven
-public import Minimality.OpenThirtyEight
-public import Minimality.OpenThirtyNine
-public import Minimality.OpenForty
-public import Minimality.OpenFortyOne
-public import Minimality.OpenFortyTwo
-public import Minimality.OpenFortyThree
-public import Minimality.OpenFortyFour
-public import Minimality.OpenFortyFive
-public import Minimality.OpenFortySix
-public import Minimality.OpenFortySeven
-public import Minimality.OpenFortyEight
-public import Minimality.OpenFortyNine
-public import Minimality.OpenFifty
-public import Minimality.OpenFiftyOne
-public import Minimality.OpenFiftyTwo
-public import Minimality.OpenFiftyThree
-public import Minimality.OpenFiftyFour
-public import Minimality.OpenFiftyFive
-public import Minimality.OpenFiftySix
 public import Minimality.OpenFiftySeven
 public import Minimality.OpenFiftyEight
 public import Minimality.Type29ChamberResidual
-public import Minimality.Type29SaturationThreePiece
 public import Minimality.Type29CapSandwich
-public import Minimality.Type29CapArc
-public import Minimality.Type29CapArcSamples
-public import Minimality.Type29CapCircuits
-public import Minimality.Type29CapAngular
-public import Minimality.Type29CapSplitSamples
-public import Minimality.Type29CapSplitCone
-public import Minimality.Type29CapConeHelly
-public import Minimality.Type29CapSplitTies
-public import Minimality.Type29Cap1532
-public import Minimality.Type29Cap0341
-public import Minimality.Type29CapLexNormal
-public import Minimality.Type29CapDepthAnchor
 public import Minimality.Type29CapSegmentScreen
-public import Minimality.Type29CapSegment01
-public import Minimality.Type29CapSegment01Depth
-public import Minimality.Type29Cap0153Cover
-public import Minimality.Type29CornerOrtho
-public import Minimality.Type29CellII
-public import Minimality.Type29CellII41
 public import Minimality.Type29CellII42
 public import Minimality.Type29CellII44
-public import Minimality.Type29CellII45
-public import Minimality.Type29CellII46
 public import Minimality.SilS0XD
 public import Minimality.Type20IMA
 public import Minimality.Type20IV
@@ -217,7 +156,6 @@ public import Minimality.A89
 public import Minimality.A90
 public import Minimality.A91
 public import Minimality.A92
-public import Minimality.A94
 public import Minimality.A95
 public import Minimality.A97
 public import Minimality.A96
@@ -335,6 +273,163 @@ public import Minimality.Type29WallQ73
 public import Minimality.Type29WallQ74
 public import Minimality.Type29WallQ75
 public import Minimality.Type29Final
+public import Minimality.Type21SilD
+public import Minimality.SilS0XB
+public import Minimality.Type24CornerOpen
+public import Minimality.Type24HoleStatement
+public import Minimality.Type24SeamCarve
+public import Minimality.SeamUniform
+public import Minimality.MidG0SeamS
+public import Minimality.MidG0SeamT1H
+public import Minimality.HeadMirrorMid
+public import Minimality.MidQuad2
+public import Minimality.OpenSeven
+public import Minimality.EdgeTiltBD
+public import Minimality.OffBandSeamTie
+public import Minimality.SeamT1Closed
+public import Minimality.OffBandTies
+public import Minimality.TailLam2Split
+public import Minimality.TailClassALits
+public import Minimality.TailK1cTies
+public import Minimality.OffBandT2Res4
+public import Minimality.OffBandT2Res5
+public import Minimality.OffBandT2Res6
+public import Minimality.OffBandT2Res7
+public import Minimality.OffBandT2Res8
+public import Minimality.OffBandT2Res9
+public import Minimality.OffBandT2Res10
+public import Minimality.OffBandT2Res11
+public import Minimality.OffBandT2Res12
+public import Minimality.TailFacetTieWeak
+public import Minimality.OffBandT2Res13
+public import Minimality.TailFacetTieE04
+public import Minimality.OffBandT2X0Corner
+public import Minimality.Type24Cell
+public import Minimality.Type24OffOB1Res
+public import Minimality.Type24OffOB1T234N
+public import Minimality.DepthSeparated
+public import Minimality.MonoCorner
+public import Minimality.Type24WDCell
+public import Minimality.HiddenCapFree
+public import Minimality.EdgePlane
+public import Minimality.Type24BeltCell
+public import Minimality.SplitEdgePlane
+public import Minimality.EdgePlaneHidden
+public import Minimality.Type24SplitFamily
+public import Minimality.Type24LexEP
+public import Minimality.SameView
+public import Minimality.Type24WallFoot126
+public import Minimality.TieMerge
+public import Minimality.RobustUnimodal
+public import Mathlib
+public import Minimality.Type24OffOB1DW
+public import Minimality.Chamber24
+public import Minimality.TailR0Cells
+public import Minimality.OffBandDepths
+public import Minimality.TailLamPos
+public import Minimality.TailFacetTieIds
+public import Minimality.OffBandShape
+public import Minimality.HeadLeafR
+public import Minimality.TailTauPos
+public import Minimality.OffBandT2Cert
+public import Minimality.TriView246
+public import Minimality.Type24SAT.K24.CornerOB1
+public import Minimality.TailK2Wire
+public import Minimality.Type24Chamber
+public import Minimality.RimCellClosed
+public import Minimality.Type24LexRc
+public import Minimality.OffBandT2Rows
+public import Minimality.TailK2Facts
+public import Minimality.RowC01234N
+public import Minimality.TailRowsC
+public import Minimality.TailK1aClose
+public import Minimality.SeamT1Pos
+public import Minimality.RDispatch24
+public import Minimality.Type24Regions
+public import Minimality.TailK2Closed
+public import Minimality.TailLam2Neg
+public import Minimality.TailQ45Loci
+public import Minimality.Type24ViewGen
+public import Minimality.FootView012f
+public import Minimality.ChainAssembly
+public import Minimality.Type24ChamberAssembly
+public import Minimality.ChainTails
+public import Minimality.ChainTails3
+public import Minimality.ChainTails4
+public import Minimality.ChainTails6
+public import Minimality.ChainTails8
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Order.Interval.Set.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.Convex.Radon
+public import Minimality.GenericAffineFeas
+public import Minimality.SplitRows
+public import Minimality.Type29Hole
+public import Minimality.Tilt
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Minimality.Type29SubPencil
+public import Minimality.Type29Exact
+public import Minimality.Chi29
+public import Minimality.Type29HoleReduce
+public import Minimality.G13Assembly2
+public import Minimality.G10DUWire
+public import Minimality.Type29NF
+public import Minimality.Type16VW
+public import Minimality.Type16Arc3B
+public import Minimality.Type29SaturationThreePiece
+public import Minimality.Type29CapArc
+public import Minimality.Type29CapArcSamples
+public import Minimality.Type29CapCircuits
+public import Minimality.Type29CapAngular
+public import Minimality.Type29CapSplitSamples
+public import Minimality.Type29CellII
+public import Minimality.Type29CellII41
+public import Minimality.Type29CellII45
+public import Minimality.Type29CellII46
+public import Minimality.A94
+public import Minimality.OpenTwentyOne
+public import Minimality.OpenTwentyTwo
+public import Minimality.OpenTwentyThree
+public import Minimality.OpenTwentyFour
+public import Minimality.OpenTwentyFive
+public import Minimality.OpenTwentySix
+public import Minimality.OpenTwentySeven
+public import Minimality.OpenTwentyEight
+public import Minimality.OpenTwentyNine
+public import Minimality.OpenThirty
+public import Minimality.OpenThirtyOne
+public import Minimality.OpenThirtyTwo
+public import Minimality.OpenThirtyThree
+public import Minimality.OpenThirtyFour
+public import Minimality.OpenThirtyFive
+public import Minimality.OpenThirtySix
+public import Minimality.OpenThirtySeven
+public import Minimality.OpenThirtyEight
+public import Minimality.OpenThirtyNine
+public import Minimality.OpenForty
+public import Minimality.OpenFortyOne
+public import Minimality.OpenFortyTwo
+public import Minimality.OpenFortyThree
+public import Minimality.OpenFortyFour
+public import Minimality.OpenFortyFive
+public import Minimality.OpenFortySix
+public import Minimality.OpenFortySeven
+public import Minimality.OpenFortyEight
+public import Minimality.OpenFortyNine
+public import Minimality.OpenFifty
+public import Minimality.OpenFiftyOne
+public import Minimality.OpenFiftyTwo
+public import Minimality.OpenFiftyThree
+public import Minimality.OpenFiftyFour
+public import Minimality.OpenFiftyFive
+public import Minimality.OpenFiftySix
 public import Minimality.Type29SixSigns
 
 /-!
@@ -364,14 +459,13 @@ modules (see `Minimality/README.md` for an overview).
   (`not_isRupert_of_collinear`). Hence `isRupert_iff_of_card_le_six`:
   at most 6 points are Rupert exactly when they are not all on one line (or
   there are none at all).
-* `anySevenVertexNopertIsSimplicial` (skeleton, contains `sorry`): every
-  7-vertex nopert is simplicial (`AnySevenVertexNopertIsSimplicial`,
-  `MainTheorem.lean`), split into the 29 non-simplicial types; the per-type
-  theorems are in `Minimality/Cases.lean`, the types in
-  `Minimality/SevenTypes.lean`. (Experimental branch: Still open!)
+* `anySevenVertexNopertIsSimplicial`: every 7-vertex nopert is simplicial
+  (`AnySevenVertexNopertIsSimplicial`, `MainTheorem.lean`), split into the 29
+  non-simplicial types; the per-type theorems are in `Minimality/Cases.lean`,
+  the types in `Minimality/SevenTypes.lean`.
 
-All results except `anySevenVertexNopertIsSimplicial` depend only on the three
-standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+All results depend only on the three standard axioms `propext`,
+`Classical.choice` and `Quot.sound` (checked at the end of this file).
 -/
 
 @[expose] public section
@@ -617,40 +711,34 @@ theorem isRupert_iff_of_card_le_six (V : Finset ℝ³) (hV : V.card ≤ 6) :
 
 
 
-/-! ### Every 7-vertex nopert is simplicial: the case split (skeleton)
+/-! ### Every 7-vertex nopert is simplicial: the case split
 
 `anySevenVertexNopertIsSimplicial` proves `AnySevenVertexNopertIsSimplicial` (`MainTheorem.lean`)
-down to the combinatorial types. Proved steps: at most 6 points (`isRupert_of_card_le_six`), a
+down to the combinatorial types. General steps: at most 6 points (`isRupert_of_card_le_six`), a
 point inside the hull of the others (`isRupert_of_mem_convexHull_erase`), faces of 5 or more
-vertices (Theorem A, `facet_card_le_four_of_isNopert`), and that a 2-dimensional extreme face is
-a facet (`Minimality.exists_facet_of_isExtreme`, `Minimality/FaceBridge.lean`), and the
-classification into the 29 types (`Minimality.exists_sevenType`, `Minimality/Classify.lean`: a
-sign-vector certificate checked in the kernel). Type 24 is fully formalized (12-18): `Minimality.T24.Hole24` is closed through `Minimality.OpenFiftySeven.not_hole24_of_open57` and the wiring chain of `type24_open58small`, whose last leaf is `Minimality.LeafB.Final.leafBRestP1T_proof'` (leaf b; outline in nopert229 notes LEAF-B-OUTLINE.md; open-statement history v59-v121 in TYPE24-ROOT-HISTORY.md)
-(`HoleLeaf`: inside `C̄` with no facet cell, face-chord view, lex cell, split cell, no Edge-Plane view `Gen.EdgePlaneAny`, and `¬ BoxApplies`; together with the proved-lemma flags `Hole24Lemmas`, `Resid24` and the region tag `Region24`, i.e. `Q45Special'` or the twelve `R1` pieces; the box exclusion (box-lemma exclusion, covers the plate rule and every glob rule; BoxLemma.lean); outside `C̄` is closed by `isRupert_type24_outside_Cbar'` (window triangle or Lemma CV; no Σ_B)
-and `Q45-Half` off `Q45Special` by `isRupert_q45_half`, while off-`OB1` outside `mpppz`/`mpppp`/`mpppm` is closed by
-`Minimality.T24.rupert_or_resid24`, `Minimality/Type24SAT/K24`).  Not formalized (`sorry`): type 29, now only the two ties `Minimality.H29.Final.openP1` (q = 0) and `Minimality.H29.Final.openP3` (t c = s e on the main side) inside the final assembly `Minimality.H29.Final.stageGOpen29Q75_proof` of the Prop `Minimality.H29.WallQ75.StageGOpen29Q75` (12-21; 12-20: cap-sandwich residue minus the Stage G cells `CellI` .. `CellV`) inside `Minimality.H29.Hole29` (split by
-the class of its octahedron, `Minimality.type29_cap`, `Minimality.NF29.classes`, class K1 on `OB6` off `Z`, under
-`H29GenResid N.facets` and off `AnyFaceChord29`, `LexAny29`, `SplitAny29`;
-(K2 is closed, on the strata `Z1 ∪ σ(Z1)` by a metric case split and the Slide Lemma at a right
-dihedral, `NF29.isRupert_K2a_Z1_caseB`); type 16 is closed (every bracket sign vector,
-`Minimality.H16.SAT.cls16_exhaust`, by the sign-matrix SAT route and the Slide Lemma on its
-special positions, `Minimality/Type16SAT`);
-and for every other type except 02, 05, 07, 08, 09, 12, 13, 14, 17, 18, 19, 20, 22, 23,
-25, 26, 27, 28 (type 08: `not_type08_closed`, the chain `Type08S/C2K*ZA` ending in `C2K47ZA`; the others closed completely: each of their views pairs a triangle with another facet,
-so `TriGenPar`
-or `TriGenFarP` always holds, `Minimality.triGenPar_or_farP_idx`, and `EdgePar` or `EdgeFarP` at the
-edge views of 23, 25, 26, 27, `Minimality.edgePar_or_farP_idx`; types 13 and 19 are closed too: at
-their edge of two quadrilaterals the only residual is the edge rectangle `Minimality.EdgeRect`,
-refuted by a triangle facet, `Minimality.not_edgeRect_type13`, `…type19`; type 10 is closed except
-a right triangular prism (`Minimality.type10_rightPrism`: the rectangle at `14` and, by the cyclic
-relabelling, at `25`, `36`); for 07 and 14, two quadrilaterals,
-the residual position `QuadTripleRect` is refuted from the facets,
-`Minimality.not_quadTripleRect_type07`, `…type14`; type 02 is closed by the case-(c) frame `Minimality/Type02*.lean` (sector theorems, assembly `Type02Assemble.lean`) and `QuadRect02.lean`; type 18 is closed by the normal-form frame
-analysis, `Minimality/CaseC18*.lean`, PROOFS §§27, 35-38, ending in `CaseC18Special'.isRupert`; type 20 likewise: the normal-form frame `CaseC20*.lean`, the special positions closed by the covering items of `Type20IMA`, `Type20IMC*`, `Type20IV`, `Type20IA*`, `Type20IQ` (`caseC20Special''_isRupert`); type 09 likewise: the frame analysis `CaseC09*.lean` with the special positions of `CaseC09Close.lean` (`CaseC09Special.isRupert`) and the residual `QuadTripleRect` of `QuadRect09.lean`, PROOFS §§34, 39-40), and for K3 and K4, the special
-positions: each type's theorem in `Minimality/Cases.lean` closes the case under its general-position
-hypotheses (`byGen1`, …), and the `sorry` that remains has exactly their negation as hypothesis.
-Every remaining `sorry` also assumes that no face of the type has an admissible view, i.e.
-Theorem 5 (`byThm5Faces`) does not apply to any face. -/
+vertices (Theorem A, `facet_card_le_four_of_isNopert`), a 2-dimensional extreme face is a facet
+(`Minimality.exists_facet_of_isExtreme`, `Minimality/FaceBridge.lean`), and the classification into
+the 29 non-simplicial types (`Minimality.exists_sevenType`, `Minimality/Classify.lean`: a sign-vector
+certificate checked in the kernel). Each type's theorem in `Minimality/Cases.lean` closes it under
+general-position hypotheses (`byGen1`, …); the special positions are closed below, type by type.
+
+Where the hard types are closed (each proof is complete; the notes named are in nopert229):
+* Types 01, 03, 04, 06, 11, 15: Theorem A.
+* Types 13, 19 (`Minimality.not_edgeRect_type13`, `…type19`), 07, 14 (`QuadTripleRect`), 10
+  (`Minimality.type10_rightPrism`) and the other triangle-pair types (`Minimality.triGenPar_or_farP_idx`,
+  `Minimality.edgePar_or_farP_idx`): residual special positions refuted from the facets.
+* Types 02, 09, 18, 20: normal-form frames (`Minimality/Type02*.lean`, `CaseC09*.lean`, `CaseC18*.lean`,
+  `CaseC20*.lean`, PROOFS §§27, 34-40) with their special positions.
+* Type 08: `not_type08_closed` (the chain `Type08S/C2K*ZA` ending in `C2K47ZA`).
+* Type 16: every bracket sign vector (`Minimality.H16.SAT.cls16_exhaust`; sign-matrix SAT route and
+  the Slide Lemma).
+* Type 21: the sign-matrix SAT route.
+* Type 24 (12-18): `not_type24_closed`; `Minimality.T24.Hole24` is closed through
+  `Minimality.OpenFiftySeven.not_hole24_of_open57` and the chain of `type24_open58small`, ending in
+  `Minimality.LeafB.Final.leafBRestP1T_proof'` (notes LEAF-B-OUTLINE.md, TYPE24-CASE-STUDY.md).
+* Type 29 (12-21): classes K2, K3, K4 and the class boundaries by the SAT route and the Slide Lemma;
+  class K1 on the obtuse corner `OB6` by the final assembly `Minimality.H29.Final.stageGOpen29Q75_proof`
+  of `Minimality.H29.WallQ75.StageGOpen29Q75` (notes TYPE29-CASE-STUDY.md). -/
 
 /-- A realized type with a face of 5 or 6 vertices is not a nopert (Theorem A). -/
 theorem not_isNopert_of_realizes_big_face {x : Fin 7 → ℝ³} (hx : Function.Injective x)
@@ -873,7 +961,7 @@ theorem fourQuad {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     ((Finset.image_injective hx).comp hi)
 
 /-- Theorem 5 on the faces of a realized type: if some face has an admissible view, the
-points are Rupert. Used to narrow the special-position branches of the skeleton. -/
+points are Rupert. Used to narrow the special-position branches of the case split. -/
 theorem byThm5Faces {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     (hN : IsNopert (Finset.univ.image x)) (fs : List (Finset (Fin 7)))
     (hfs : ∀ f ∈ fs, 3 ≤ f.card)
@@ -1181,7 +1269,7 @@ private theorem type29_remaining_false {x : Fin 7 → ℝ³} {N : Minimality.NF2
 /-- **Type 24 is closed** (12-18): no 7-point Nopert realizes the faces of type 24 (general and special
 positions).  SAT + region lemmas leave `Minimality.T24.Hole24` (`T24.type24_rupert_or_hole`), which
 `OpenFiftySeven.not_hole24_of_open57` closes from `type24_open`; its last leaf is leaf b
-(`LeafB.Final.leafBRestP1T_proof'`).  Separate from the skeleton so that its axioms can be checked
+(`LeafB.Final.leafBRestP1T_proof'`).  Separate from the case split so that its axioms can be checked
 (`Tests/Axioms.lean`). -/
 theorem not_type24_closed {x : Fin 7 → ℝ³}
     (hN : IsNopert (Finset.univ.image x))
@@ -1201,7 +1289,7 @@ theorem not_type24_closed {x : Fin 7 → ℝ³}
   · exact Minimality.OpenFiftySeven.not_hole24_of_open57 type24_open hN hHole
 
 /-- **Type 08 is closed**: no 7-point Nopert realizes the faces of type 08 (general and special positions).
-Separate from the skeleton so that its axioms can be checked (`Tests/Axioms.lean`). -/
+Separate from the case split so that its axioms can be checked (`Tests/Axioms.lean`). -/
 theorem not_type08_closed {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     (hN : IsNopert (Finset.univ.image x))
     (hR : Minimality.RealizesFaces x (Minimality.sevenTypeFaces 7)) : False := by
@@ -1337,8 +1425,8 @@ theorem not_type08_closed {x : Fin 7 → ℝ³} (hx : Function.Injective x)
       Minimality.Type08Sp.resid08FinalK46_false
         (fun h => hN.2 (by rw [(Minimality.image_seven x).2]; exact h)) _hresK46)
 
-/-- **Every 7-vertex nopert is simplicial** (skeleton: the case split into the 29 non-simplicial
-types is complete; the `sorry`s are listed in the section comment). -/
+/-- **Every 7-vertex nopert is simplicial**: the case split into the 29 non-simplicial types
+(section comment above). -/
 theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := by
   classical
   intro V hcard hsol hnR face ⟨hext, hdim, hconv⟩
@@ -1365,7 +1453,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
   have h3 := h3 k
   fin_cases k
   · exact big {1, 2, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 01: Theorem A
-  · -- type 02: closed, no `sorry`. `quadPairPar02` (Cor. T1 at the quadrilaterals 0235, 1246, sharing
+  · -- type 02: closed. `quadPairPar02` (Cor. T1 at the quadrilaterals 0235, 1246, sharing
     -- vertex 2) leaves the acute case-(c) triple tie (`TriGenPar` but not `TriGenTieO`, vertex 2) or
     -- `QuadTripleRect` there; neither needs any other general position (no `Type02EdgeGen''`, no
     -- `GenPos`). `QuadTripleRect` is `Minimality.isRupert_of_quadTripleRect02` (`QuadRect02.lean`); the
@@ -1406,7 +1494,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     have hgen := noThreeCollinear_seven x hN hx
     exact quadPairPar07 hx hN rfl hR (Minimality.not_quadTripleRect_type07 hx hgen hR)
   · /-
-     type 08: closed, no `sorry` (`not_type08_closed`; history below). The far triple tie
+     type 08: closed (`not_type08_closed`; history below). The far triple tie
      (touching) of the named closings N2, T4 is no longer excluded in `Type08Gen`: with `c'`
      (resp. `b'`) not beyond it is closed by the sector tilt at the view (Proposition 29.3),
      with it beyond by the horizontal end of a face circle (Proposition 30.4);
@@ -1429,7 +1517,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
 
   · /-
      type 09: Cor. T1 at the quadrilaterals 0134, 0256 (sharing vertex 0); general position
-     asked; type 09 is fully closed (no `sorry`). `quadPairPar09` (as `quadPairPar02`):
+     asked; type 09 is fully closed. `quadPairPar09` (as `quadPairPar02`):
      `TriGenFarP` and `TriGenPar ∧ TriGenTieO` are closed by `quadPair`; the acute case-(c)
      triple tie at 0134, 0256 (`TriGenPar` but not `TriGenTieO`, vertex 0) is closed by the
      normal-form frame `frame09` and `Frame09.isRupert_of_not_special` (Theorem 27.58 with the
@@ -1547,7 +1635,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     -- W, C, R' and F, and E* by the first-order bridge, `CaseC18Fo`/`CaseC18E`, assembled as
     -- `CaseC18Special'.isRupert`.)  The old section 35 assembly (V's own view slid along
     -- F1's circle, `CaseC18VSlide`/`CaseC18Step4`/`CaseC18Level`) is no longer used by the type-18
-    -- skeleton. Type 18 is thus fully closed, no `sorry`: the chain is `CaseC18Sp` (PROOFS 35),
+    -- proof. Type 18 is thus fully closed: the chain is `CaseC18Sp` (PROOFS 35),
     -- `CaseC18M` (PROOFS 36) and `CaseC18E` (PROOFS 37-38).
     have hQ := quadPairPar18 hx hN rfl hR
     exact byGen1 (quadPair hx hN hR {0, 3, 5, 6} {1, 2, 4, 5} 5 (by decide) (by decide) (by decide) (by decide)
@@ -1586,7 +1674,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     -- `ℓ1`, `ℓν` of the covering; the hyperplanes `ClassH`, `ClassHR` of the persistent horizontal double
     -- normals of `V`, `T_A` and their `R`-images are no longer special: Step 4 slides along `Δ`'s resp. `016`'s
     -- circle there, `CaseC20Step4`).
-    -- Type 20 is closed, no `sorry`: the reduced special positions `CaseC20Special''` are Rupert
+    -- Type 20 is closed: the reduced special positions `CaseC20Special''` are Rupert
     -- (`caseC20Special''_isRupert`, `Type20IA2`: the items I_MA, I_MC, I_V, I_A, I_Q of the covering notes,
     -- `Type20IMA`, `Type20IMC*`, `Type20IV`, `Type20IA*`, `Type20IQ`), and off them `isRupert_of_not_special''`.
     have hQ := quadPairPar20 hx hN rfl hR
@@ -1631,7 +1719,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
       (fun _ => (Minimality.triGenPar_or_farP_idx hx hgen {0, 3, 4, 5} {1, 2, 5} 5
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
-  · -- type 24: closed, no `sorry` (`not_type24_closed`, 12-18)
+  · -- type 24: closed (`not_type24_closed`, 12-18)
     exact not_type24_closed hN hR
   · -- type 25: `not_type25_of_isNopert`; its general position (3 hypotheses) holds always: the
     -- edge view `13` has two triangles (`edgePar_or_farP_idx`), the vertex views a triangle

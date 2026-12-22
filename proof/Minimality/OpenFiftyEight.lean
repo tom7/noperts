@@ -5,8 +5,6 @@ Released under Apache 2.0 license.
 module
 
 public import Minimality.G10RN7
-public import Minimality.G10Cells2
-public import Minimality.G11bCells2
 public import Minimality.G11bT3Small
 public import Minimality.G12CellLetters
 public import Minimality.G13Letter635
@@ -14,12 +12,19 @@ public import Minimality.G13Corner9
 public import Minimality.G12CellCSmall
 public import Minimality.G12CellASplit
 public import Minimality.G10RN7Kill
-public import Minimality.G12CellBSplit
 public import Minimality.G11bN3Close
-public import Minimality.G11bN3Tie
 public import Minimality.G13MixLetterOK
 public import Minimality.G12CellSplitW
 public import Minimality.G12CellCApex0
+public import Minimality.G10Core5
+public import Minimality.TriView246
+public import Minimality.ChainTails12
+public import Minimality.G10Core3
+public import Minimality.G10DUWire
+public import Minimality.G10Cells2
+public import Minimality.G11bCells2
+public import Minimality.G12CellBSplit
+public import Minimality.G11bN3Tie
 
 @[expose] public section
 

@@ -3,8 +3,11 @@ Copyright (c) 2026 The Nopert Project Authors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
-
+public import Minimality.Type24TailEmpty
+public import Minimality.Type24TailHinge
+public import Minimality.Type24TailS0S60
 public import Minimality.Type24TailCoverTH
+
 
 @[expose] public section
 

@@ -4,7 +4,6 @@ public import Nopert
 public import Minimality.SixClass
 public import Minimality.Planar
 public import Minimality.FaceFive
-public import Minimality.QuadFacets
 public import Minimality.TriBridge
 public import Minimality.TriFacetsEdge
 public import Minimality.Type19
@@ -24,8 +23,6 @@ public import Minimality.Type29
 public import Minimality.Type16M
 public import Minimality.OctAxis
 public import Minimality.EdgePair
-public import Minimality.Type16Metric
-public import Minimality.Type21Metric
 public import Minimality.Forces
 public import Minimality.TieForces
 public import Minimality.TieRobust
@@ -43,6 +40,36 @@ public import Minimality.ParallelFacets
 public import Minimality.Type24
 public import Minimality.Type24OutsideCbar
 public import Minimality.Type24Corner
+public import Minimality.Type21Limit
+public import Minimality.RobustEdge
+public import Minimality.Type16Limit
+public import Minimality.Type29Facets
+public import Minimality.ParallelEdge
+public import Minimality.SameView
+public import Minimality.Type21Ridge
+public import Minimality.SpecialTypes
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Minimality.EdgeView
+public import Minimality.MetricBridge
+public import Minimality.Type29HDN
+public import Minimality.Prism
+public import Minimality.SlideDS
+public import Minimality.RimHDN
+public import Mathlib
+public import Minimality.Type24DS
+public import Minimality.RimCert
+public import Minimality.Type21Lemmas
+public import Minimality.RobustAxis
+public import Minimality.Type21Switch
+public import Minimality.Type21Pattern
+public import Minimality.Type16NF
+public import Minimality.Sector
+public import Minimality.EdgeClassD
+public import Minimality.VtxMain
+public import Minimality.QuadFacets
+public import Minimality.Type16Metric
+public import Minimality.Type21Metric
 public import Minimality.Type24WP
 public import Minimality.Type24Chain
 public import Minimality.Type24Lambda
@@ -50,20 +77,10 @@ public import Minimality.Type24Circle236
 public import Minimality.Type24Circle
 public import Minimality.Type21Entry
 public import Minimality.Type21Facets
-public import Minimality.Type21Limit
 public import Minimality.Type16Main
-public import Minimality.RobustEdge
-public import Minimality.Type16Limit
 public import Minimality.Type21Sector
-public import Minimality.Type29Facets
-public import Minimality.ParallelEdge
 public import Minimality.Type16Edge2
-public import Minimality.SameView
-public import Minimality.Type21Ridge
 public import Minimality.Type21Vtx
-public import Minimality.SpecialTypes
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
 # The non-simplicial 7-vertex types, case by case

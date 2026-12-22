@@ -6,7 +6,7 @@ public import Minimality.Type08S.P2QFinalI
 
 set_option relaxedAutoImplicit true
 /-!
-# pkR / PRDefs2 (R5a copy of R4a/PRDefs2 with the added P3Tpii leftover): definitions for the endgame of type 08 (the special-position residual).  No sorry.
+# pkR / PRDefs2 (R5a copy of R4a/PRDefs2 with the added P3Tpii leftover): definitions for the endgame of type 08 (the special-position residual).
 Compile with `leanchk PRDefs.lean -o`.
 
 **Mechanism (map.md §2).**  Theorem 24.1 in lexicographic form (`LexCell`): at a base view `u₀` and a tilt `v`,

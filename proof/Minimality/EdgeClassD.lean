@@ -1,7 +1,9 @@
 module
-
+public import Minimality.EdgeHDN
+public import Minimality.Type08R0
 public import Minimality.EdgeClassC
 public import Minimality.EdgeRd
+
 
 @[expose] public section
 

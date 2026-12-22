@@ -1,6 +1,9 @@
 module
-
+public import Minimality.Type24HoleStatement
+public import Minimality.HiddenCapFree
+public import Minimality.EdgePlane
 public import Minimality.Type24DeepC
+
 
 /-!
 # Hidden-vertex transfer for `EdgePlaneAt` (`FJ1` & `FJ2`)

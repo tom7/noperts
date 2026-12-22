@@ -1,6 +1,7 @@
 module
-
+public import Minimality.TailRowsE
 public import Minimality.TailRow2346
+
 
 @[expose] public section
 

@@ -26,7 +26,7 @@ theorem not_hole24_of_open57 {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[
       (ChainTails9.ChainTailG12_12a_rem6 ∧ ChainTails9.ChainTailG12_12b_rem4) ∧ ChainTails6.ChainTailG13_leaf2)
     (hN : IsNopert (Finset.univ.image x)) (hH : Hole24 x (mkFac24 fs hh)) : False := by
   obtain ⟨h10, h11, h12, h13⟩ := hopen
-  exact main_sorry_of_open24Rupert
+  exact main_of_open24Rupert
     (ChamberAssembly.open24Rupert_of_coreRest
       (ChainTails10.coreRest_of_tails10 h10 (ChainTails12.chainTailG11b_rem6_of_rem7 h11) h12.1 h12.2 h13)) hN hH
 

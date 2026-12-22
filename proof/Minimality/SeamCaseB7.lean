@@ -1,6 +1,13 @@
 module
-
+public import Minimality.SeamRouteFrame
+public import Minimality.Type24A1Tie
+public import Minimality.MidG0SeamS
+public import Minimality.SeamInstances
+public import Minimality.TailRowsE
+public import Minimality.TailFlipFacet
+public import Minimality.TailLam2Neg
 public import Minimality.SeamRoute6
+
 
 @[expose] public section
 

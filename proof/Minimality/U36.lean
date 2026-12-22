@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Cell2Up025
+public import Minimality.A585
 public import Minimality.A589
 
 @[expose] public section

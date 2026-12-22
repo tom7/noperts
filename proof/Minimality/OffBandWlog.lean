@@ -1,8 +1,9 @@
 module
 
-public import Minimality.HeadSelf
 public import Minimality.OpenSeven
 public import Minimality.TailLam2Neg
+public import Minimality.HeadMirrorMid
+public import Minimality.HeadSelf
 
 @[expose] public section
 

@@ -1,9 +1,11 @@
 module
 
-public import Minimality.CircleH
 public import Minimality.GenQuad
 public import Minimality.Sym24Transport
 public import Minimality.E1Endpoint
+public import Minimality.Type24SAT.Geo.Top
+public import Minimality.EdgeViewLink
+public import Minimality.CircleH
 
 @[expose] public section
 

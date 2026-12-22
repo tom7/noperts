@@ -1,10 +1,15 @@
 module
 
-public import Minimality.A582
 public import Minimality.Type24SplitFamily
-public import Minimality.TieZ53
 public import Minimality.TailK1aClose
 public import Minimality.ResidueRows
+public import Minimality.LCCell
+public import Minimality.R16Lex
+public import Minimality.HEnd
+public import Minimality.Type24OffOB1J64
+public import Minimality.G13Letter635
+public import Minimality.A582
+public import Minimality.TieZ53
 
 /-!
 # AxM: the `Ax.m` SplitAny closer at `u4 = x4 - x0` (module port of `Cell1E2V.e2v_fail'`)

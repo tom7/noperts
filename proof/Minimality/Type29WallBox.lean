@@ -18,7 +18,6 @@ Split into four committed steps:
 3. `outer_bounds` : `A190` §1c equations `(12)–(13)` (added next commit).
 4. `WallBoxN` / `wallBox_of` : N-level wall (added next commit).
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

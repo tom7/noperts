@@ -419,7 +419,7 @@ theorem open24_of_split_R (h1 : OpenOB1) (h2 : OpenSpecialR) : Open24 := by
   left only in the corner sub-branch (`h6hi` / `h2hi`), at `a4 = a5 = 1`, or where the J0 chord fails (`J0Fail`).
 Both conclusions are `IsRupert` (the far-pair chord is not a `HoleLeaf` leaf), so the new open Prop `OpenSpecialE`
 is in the Rupert form (`HoleFull → IsRupert`); it assembles to `Open24Rupert`, the form the main theorem uses
-(`main_sorry_of_open24Rupert`). -/
+(`main_of_open24Rupert`). -/
 
 /-- What is left of a `J0` piece: its S2 locus, or the projected far segment meets the chord. -/
 def J0Left {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (S2 : Prop) : Prop := S2 ∨ ¬ J0PairOff F

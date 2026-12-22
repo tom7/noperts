@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import Minimality.CornerFibre
 public import Minimality.CornerFibreGen
 
 /-!

@@ -1,6 +1,7 @@
 module
 
 public import Minimality.ViewA
+public import Minimality.Circle012Lex
 public import Minimality.Circle236Lex
 public import Minimality.Circle236TieLex
 

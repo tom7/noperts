@@ -1,6 +1,11 @@
 module
-
+public import Minimality.Type24Cell
+public import Minimality.Type24OffOB1Res
+public import Minimality.Type24OffOB1T234N
+public import Minimality.DepthSeparated
+public import Minimality.MonoCorner
 public import Minimality.Type24Cells28
+
 
 @[expose] public section
 

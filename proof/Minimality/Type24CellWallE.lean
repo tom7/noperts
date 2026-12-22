@@ -17,7 +17,7 @@ open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Stmt
 
 `Cell.not_hole24_of_cellCoverEmpty_R` (Type24CellWall.lean) with `OSpec.OpenSpecialE` (Type24OffOB1Res.lean, weaker
 than `OpenSpecialR`, Rupert form) in place of `OpenSpecialR`: every `Hole24` point is Rupert, so `Open24Rupert`, the
-form the main theorem uses (`main_sorry_of_open24Rupert`).
+form the main theorem uses (`main_of_open24Rupert`).
 -/
 
 namespace Minimality.T24.Cell

@@ -2,6 +2,7 @@ module
 
 public import Minimality.ViewP
 public import Minimality.RimBridge
+public import Minimality.Sym24Transport
 public import Minimality.CircleViews2
 
 @[expose] public section

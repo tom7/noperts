@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type29K3
 public import Minimality.Type21Switch
+public import Minimality.Type29K4
+public import Minimality.Type29K3
 
 @[expose] public section
 

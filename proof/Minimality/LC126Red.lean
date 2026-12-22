@@ -1,9 +1,39 @@
 module
 
 public import Minimality.FootView126
+public import Minimality.ChainTails3
+public import Minimality.G10Core1
+public import Minimality.TriView246
+public import Minimality.Type24SAT.K24.CornerOB1
+public import Minimality.TailLam2Split
+public import Minimality.Type24Cell
+public import Minimality.Type24OffOB1Res
+public import Minimality.Type24OffOB1T234N
+public import Minimality.DepthSeparated
+public import Minimality.MonoCorner
+public import Minimality.Type24WDCell
+public import Minimality.Type24HoleStatement
+public import Minimality.HiddenCapFree
+public import Minimality.EdgePlane
+public import Minimality.Type24BeltCell
+public import Minimality.SplitEdgePlane
+public import Minimality.EdgePlaneHidden
+public import Minimality.Type24SplitFamily
+public import Minimality.Type24LexEP
+public import Minimality.SameView
+public import Minimality.Type24WallFoot126
+public import Minimality.TieMerge
+public import Minimality.RobustUnimodal
+public import Mathlib
+public import Minimality.Type24OffOB1DW
+public import Minimality.Chamber24
+public import Minimality.TailR0Cells
+public import Minimality.OffBandDepths
+public import Minimality.TailLamPos
+public import Minimality.TailK2Wire
+public import Minimality.Type24Chamber
 public import Minimality.Cell1Pinch
 public import Minimality.Mu126O3
-public import Minimality.ChainTails3
 
 /-!
 # LC126Red: `LC126Fail` on Cell 1 with `a, d ≤ 1` reduces to the pinch (+ named residues)

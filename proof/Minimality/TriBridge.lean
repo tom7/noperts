@@ -1,6 +1,7 @@
 module
 
 public import Minimality.TriQuad
+public import Minimality.EdgeView
 public import Minimality.QuadFacets
 
 @[expose] public section

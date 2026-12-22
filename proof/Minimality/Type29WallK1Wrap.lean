@@ -13,7 +13,6 @@ from the root-level hypotheses, connecting `WallQuadRow.wallQuadRow_of`,
 `WallUU`, `WallK2S`, `WallSZS`, `WallFar`, and `WallM` to
 `WallK1.k1_eps_lt_01` → `WallK1.k1_bootstrap` → `WallK1.k1_needle_close`.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

@@ -4,9 +4,10 @@ public import Minimality.MuReciprocal
 public import Minimality.FootView012
 public import Minimality.FootView126
 public import Minimality.FootView025
-public import Minimality.FootView025b
 public import Minimality.Sym24Transport
 public import Minimality.Type24Kenobi
+public import Minimality.FootView012f
+public import Minimality.FootView025b
 
 /-!
 # HT230 (`A320`): Glue Chain `G1`, `G2`, `G4`, `G5`, `G7`, `G12a`, `G9` + `LCTriAny` symmetry

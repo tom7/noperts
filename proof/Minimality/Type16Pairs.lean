@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type16Cover
+public import Minimality.Type16NF
 public import Minimality.Type16Rims
 
 @[expose] public section

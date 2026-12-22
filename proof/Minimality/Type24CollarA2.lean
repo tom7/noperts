@@ -3,8 +3,9 @@ Copyright (c) 2026 The Nopert Project Authors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
-
+public import Minimality.Type24CollarI1T
 public import Minimality.Type24CollarI2
+
 
 @[expose] public section
 

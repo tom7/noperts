@@ -1,6 +1,7 @@
 module
-
+public import Minimality.U36
 public import Minimality.U36e
+
 
 @[expose] public section
 

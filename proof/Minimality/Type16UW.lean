@@ -1,7 +1,12 @@
 module
 
-public import Minimality.Type16UM
 public import Minimality.Cases
+public import Minimality.ZModLemmas
+public import Minimality.Type08S.C2K3C
+public import Minimality.Type08S.P2RFinalJ
+public import Minimality.Type16V2Tri
+public import Minimality.Type16NF
+public import Minimality.Type16UM
 
 @[expose] public section
 

@@ -15,7 +15,6 @@ Uses the exact `(z, w)` coordinates of `A180.txt` §1 (5)–(8).
 Note: in (6) we prove the sharp bound `k * A * (c * z / A + (1 - k) * w) - c * (z - w) ≥ k * L * p`
 directly by splitting on the sign of `c - k * A * (k - 1)`, avoiding the typo
 `c * (k - 1) * z + L * w` in `A180.txt` line 154.
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

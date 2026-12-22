@@ -1,8 +1,10 @@
 module
 
-public import Minimality.SeamRoute10
 public import Minimality.SeamView32
 public import Minimality.SeamGeBase
+public import Minimality.SeamRoute9
+public import Minimality.FaceTieBridge
+public import Minimality.SeamRoute10
 
 @[expose] public section
 

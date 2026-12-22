@@ -1,6 +1,8 @@
 module
-
+public import Minimality.Type24OffOB1R25z
+public import Minimality.Type24OffOB1All12
 public import Minimality.Type24OffOB1R25zCx
+
 
 /-!
 # Type 24 off-`OB1`: tie-breaking the `R25z` equation strata (job TIEBRK)

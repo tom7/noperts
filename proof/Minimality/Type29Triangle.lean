@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29Edge34C
+public import Minimality.Type29NF
 public import Minimality.Type29SixSigns
 
 /-!

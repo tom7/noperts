@@ -1,6 +1,18 @@
 module
-
+public import Minimality.RimCert
+public import Minimality.Type21Lemmas
+public import Minimality.EdgePair
+public import Minimality.RobustAxis
+public import Minimality.Type21Switch
+public import Minimality.Type08
+public import Minimality.OctAxis
+public import Minimality.Type16NF
+public import Minimality.Type16Limit
+public import Minimality.Generic.TwoTie
+public import Minimality.Generic.PairR2T
+public import Minimality.Generic.LimitSeq
 public import Minimality.Type21F2Case
+
 
 @[expose] public section
 

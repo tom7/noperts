@@ -2,8 +2,11 @@ module
 
 public import Minimality.ChainTails3
 public import Minimality.Tilt
-public import Minimality.FrameMotionRows
 public import Minimality.RimCellView
+public import Minimality.HiddenEnd
+public import Minimality.CornerFrame
+public import Minimality.Type24CoverOB1
+public import Minimality.FrameMotionRows
 
 @[expose] public section
 

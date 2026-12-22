@@ -34,17 +34,22 @@ public import Minimality.G13Kill
 public import Minimality.G13MixLetterOK
 public import Minimality.G13Corner4
 public import Minimality.G13Corner6
-public import Minimality.ResidueRWindow
 public import Minimality.W7Circle
 public import Minimality.W7Mid
 public import Minimality.G10Core2
-public import Minimality.G10Cells2
 public import Minimality.TailLam2Neg
 public import Minimality.TailSplit
 public import Minimality.TailWire
 public import Minimality.TailK2Wire
 public import Minimality.TailClassALits
 public import Minimality.TailTies
+public import Minimality.Type24Chamber
+public import Minimality.TriView246
+public import Minimality.Type24ViewCell
+public import Minimality.RCell24
+public import Minimality.ViewP
+public import Minimality.ResidueRWindow
+public import Minimality.G10Cells2
 public import Minimality.G12CellC
 public import Minimality.G12CellC2
 

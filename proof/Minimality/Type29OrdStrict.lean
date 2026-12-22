@@ -16,7 +16,6 @@ Proves the three pieces of `A181.txt` with zero exceptions (including `m1 = 0` a
   subcase via `g * ((s - 1) * κ + t * K) = (s - 1) * h * (g + e) + K * (t * g - (s - 1) * e) > 0`).
 * `ordStrict_of`: turns weak `(1 - t) * K ≤ s * κ` into strict `(1 - t) * K < s * κ`.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

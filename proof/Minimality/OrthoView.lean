@@ -1,5 +1,6 @@
 module
 
+public import Minimality.RimCellClosed
 public import Minimality.DominanceCell
 
 @[expose] public section

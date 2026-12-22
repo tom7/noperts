@@ -1,9 +1,10 @@
 module
 
-public import Minimality.LongestEdge
 public import Minimality.G11bT3Small
 public import Minimality.G12CellLetters
 public import Minimality.OffBandT2Signs
+public import Minimality.G13Letter635
+public import Minimality.LongestEdge
 
 @[expose] public section
 

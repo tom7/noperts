@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type24EdgeInst
 public import Minimality.Type24FacetCapView
+public import Minimality.Type24TieFighterAxis
+public import Minimality.Type24EdgeInst
 
 /-!
 # Type24EdgeInstLex

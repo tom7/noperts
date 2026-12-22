@@ -1,6 +1,7 @@
 module
-
+public import Minimality.Type08
 public import Minimality.Type29Lift
+
 
 @[expose] public section
 

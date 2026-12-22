@@ -21,7 +21,6 @@ Formalizes sections 1–3 of `A182.txt` on the tie `c = s * (k + d)`, `e = t * (
   `xy_nonpos_of_tie` + `Far.row_D` + `neg_lt` gives `False`.
 * `tie_endgame_union_false`: combines all three under `⟪x 2 - x 3, Q⟫ < 0`.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

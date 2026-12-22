@@ -1,13 +1,14 @@
 module
 
 public import Minimality.TailK2Close
-public import Minimality.TailK1Facts
 public import Minimality.TailSplit
 public import Minimality.TailRowsE
 public import Minimality.TailRowsC
 public import Minimality.TailLamPos
 public import Minimality.TailFlipFacet
 public import Minimality.RowC01234N
+public import Minimality.TailK2Facts
+public import Minimality.TailK1Facts
 
 @[expose] public section
 

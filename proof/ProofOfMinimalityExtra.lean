@@ -195,9 +195,25 @@ theorem unimodalViewIsRupert : UnimodalViewIsRupert := by
     have b : z (i+1) < z i ↔ z0 (i+1) < z0 i := (key i).2
     exact and_congr a b
 
+/--
+info: 'MinimalityExtra.unimodalViewIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms unimodalViewIsRupert
+/--
+info: 'MinimalityExtra.coplanarSilhouetteIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms coplanarSilhouetteIsRupert
+/--
+info: 'MinimalityExtra.triangleShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms triangleShadowIsRupert
+/--
+info: 'MinimalityExtra.FreeAt.isRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms FreeAt.isRupert
 
 end Core
@@ -212,24 +228,92 @@ theorem type29Faces_agree :
     List.ofFn (fun f => (type29Faces f).toFinset) = Minimality.sevenTypeFaces 28 := by
   decide +kernel
 
+/--
+info: 'MinimalityExtra.silhouetteCodeCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms silhouetteCodeCounts
+/--
+info: 'MinimalityExtra.type24Faces_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms type24Faces_agree
+/--
+info: 'MinimalityExtra.type29Faces_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms type29Faces_agree
 
+/--
+info: 'MinimalityExtra.acuteEdgeLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms acuteEdgeLemma
+/--
+info: 'MinimalityExtra.slideLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms slideLemma
+/--
+info: 'MinimalityExtra.slideLemmaTriangularWalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms slideLemmaTriangularWalls
+/--
+info: 'MinimalityExtra.cornerSlideLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms cornerSlideLemma
+/--
+info: 'MinimalityExtra.levelCornerSlideLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms levelCornerSlideLemma
+/--
+info: 'MinimalityExtra.hiddenEndLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms hiddenEndLemma
+/--
+info: 'MinimalityExtra.hiddenCapLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms hiddenCapLemma
+/--
+info: 'MinimalityExtra.clusterLimitLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms clusterLimitLemma
+/--
+info: 'MinimalityExtra.wallViewLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms wallViewLemma
+/--
+info: 'MinimalityExtra.rimCellUnimodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms rimCellUnimodal
+/--
+info: 'MinimalityExtra.rimCellRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms rimCellRupert
+/--
+info: 'MinimalityExtra.closedCellQ4' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms closedCellQ4
 
 end MinimalityExtra
 
+/--
+info: 'MinimalityExtra.HasFirstOrderPassage.isRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms MinimalityExtra.HasFirstOrderPassage.isRupert
+/--
+info: 'MinimalityExtra.stieltjesDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
 #print axioms MinimalityExtra.stieltjesDecomposition

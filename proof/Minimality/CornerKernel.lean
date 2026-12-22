@@ -2,6 +2,11 @@ module
 
 public import Mathlib
 public import Minimality.CornerEQCert
+public import Minimality.RimCellConv
+public import Minimality.HiddenCapFree
+public import Minimality.Type08S.P2RR0
+public import Minimality.Type21SilA
+public import Minimality.RimCellPerp
 public import Minimality.CornerTransferEQ
 public import Minimality.CornerRSI
 

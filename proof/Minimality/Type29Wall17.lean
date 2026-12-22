@@ -18,7 +18,6 @@ We prove that a Nopert cannot satisfy all of:
 
 Packaged as the N-level wall `Wall17N` / `wall17_of` using only `Q58` antecedents.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

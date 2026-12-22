@@ -15,7 +15,6 @@ On the main side, off the two ties, `1 ≤ k` is impossible:
    `k1_bootstrap` (`A198` §2b `(30)`: `ε < 0.042`, `22.4 < a`, `R < 2.2`, `1 ≤ k < 1.031`, `0.944 < a * ε`).
 3. Direct needle passage `wallK1_of : ... → WallK1N N` (`A198` §2c, via `WallNeedle.boxApplies_of_needle_gram`).
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

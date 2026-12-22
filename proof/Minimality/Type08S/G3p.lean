@@ -6,10 +6,13 @@ public import Minimality.Type08S.G5a
 public import Minimality.Type08S.G6Z
 public import Minimality.Generic.LimitSeq
 public import Minimality.Generic.TwoTie
-public import Minimality.Type16Metric
 public import Minimality.CaseC18M
 public import Minimality.EdgeClassD
 public import Minimality.Generic.PairR2T
+public import Minimality.Type16Limit
+public import Minimality.MetricBridge
+public import Minimality.Type29HDN
+public import Minimality.Type16Metric
 
 @[expose] public section
 

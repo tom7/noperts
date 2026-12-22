@@ -1,7 +1,10 @@
 module
-
-public import Minimality.CornerOrthant
+public import Minimality.SameView
+public import Minimality.RimCellClosed
+public import Mathlib
 public import Minimality.CornerScaling
+public import Minimality.CornerOrthant
+
 
 /-!
 # Lemma LH (Laplacian homothety) and the scaling normal form of a metric

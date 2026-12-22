@@ -21,7 +21,6 @@ contradicting `x_ > 0`, `w > 0`, `x_ + J ≤ w ≤ R x_` under the two-branch cl
 comparisons (which strictly generalize `(7)`).
 
 State `WallThetaN` with `θ ∈ [0, 1]` universally quantified (per `HT500a` addendum).
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

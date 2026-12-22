@@ -24,7 +24,6 @@ antecedents (main side, off both ties `tc = se` and `m1 = 0`):
 10. `Z.V ≤ 0 ∧ a * Z.Y ≤ b * YY` (row `(19)` and `v ≤ b/a`)
 11. `(k < 1 → (A - X) . D ≤ 0) ∧ (1 ≤ k → ⟪F, F⟫ ≤ k * ⟪F, P⟫)` (row `(10)`)
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

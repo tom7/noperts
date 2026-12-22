@@ -1,8 +1,10 @@
 module
 
-public import Minimality.LongestEdge
 public import Minimality.Chamber24
 public import Minimality.HEnd
+public import Minimality.G12CellLetters
+public import Minimality.G13Letter635
+public import Minimality.LongestEdge
 
 @[expose] public section
 

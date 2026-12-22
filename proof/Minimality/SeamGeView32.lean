@@ -1,6 +1,11 @@
 module
-
+public import Minimality.SeamView32One
+public import Minimality.SeamRoute9
+public import Minimality.FaceTieBridge
+public import Minimality.SeamGeBase
+public import Minimality.EdgeViewLink
 public import Minimality.SeamRoute11F
+
 
 @[expose] public section
 

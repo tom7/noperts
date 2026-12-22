@@ -1,6 +1,7 @@
 module
 
 public import Minimality.OffBandT2Free
+public import Minimality.OffBandT2Cert
 public import Minimality.OffBandT2Lin
 
 @[expose] public section

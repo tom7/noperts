@@ -1,7 +1,14 @@
 module
-
+public import Minimality.ResidueRows
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Minimality.Type24CoverOB1
 public import Minimality.ResidueRows4
 public import Minimality.ResidueLiterals
+
 
 @[expose] public section
 

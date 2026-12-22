@@ -5,7 +5,7 @@ public import Minimality.Type24OffOB1K0Regime
 /-!
 # Type24OffOB1K0TieGap
 
-ResK0K assembly leaf M7: lexAny_of_v4036_tiegap. View 4:036 = lex(x0-x4, x3-x4, x6-x4), rim (0,5,2,6) at level 1 only. Facets: 0,1,2,3,4,8 by membership; 5, 6, 7 explicit: facet 5 from a4 > 1 and f5(x0) < 0; facet 6 from hdec and f6(x3) = f6(x5) = 0; facet 7 from the oblique rep of x3 with f7(x3) = 0 and K_aff = 0 (linear_combination). Rim z0>z5 from (1+s-t)(z0-z5) = (w3-w5) + s|x0-x4|^2 + (1-t)|x5-x0|^2; z0>z6 and z2<z5 from the decomposition (k0_dec2 and K0DecK) with B = <x0-x4,x5-x4> < 0. Compiles, exit 0, no sorry, axioms propext, Classical.choice, Quot.sound. (workflow k0-leaves-haiku-escalation, haiku:PARTIAL).
+ResK0K assembly leaf M7: lexAny_of_v4036_tiegap. View 4:036 = lex(x0-x4, x3-x4, x6-x4), rim (0,5,2,6) at level 1 only. Facets: 0,1,2,3,4,8 by membership; 5, 6, 7 explicit: facet 5 from a4 > 1 and f5(x0) < 0; facet 6 from hdec and f6(x3) = f6(x5) = 0; facet 7 from the oblique rep of x3 with f7(x3) = 0 and K_aff = 0 (linear_combination). Rim z0>z5 from (1+s-t)(z0-z5) = (w3-w5) + s|x0-x4|^2 + (1-t)|x5-x0|^2; z0>z6 and z2<z5 from the decomposition (k0_dec2 and K0DecK) with B = <x0-x4,x5-x4> < 0. Compiles, exit 0, axioms propext, Classical.choice, Quot.sound. (workflow k0-leaves-haiku-escalation, haiku:PARTIAL).
 -/
 
 @[expose] public section

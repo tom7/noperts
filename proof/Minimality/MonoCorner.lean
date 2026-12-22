@@ -1,6 +1,11 @@
 module
-
+public import Minimality.GenericLeaves
+public import Minimality.RimCellClosed
+public import Minimality.SlideDS
+public import Minimality.Type24SAT.Facets24
+public import Minimality.Sym24Transport
 public import Minimality.EdgeLeaf
+
 
 /-!
 # Monotone corners give `RobUni` (Carbon A58 Lemma 1.1(a), generalised)

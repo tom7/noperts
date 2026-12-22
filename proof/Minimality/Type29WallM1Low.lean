@@ -20,7 +20,7 @@ entries `G.G, G.P, G.Y, P.Y, P.P`, and the exact identity (`tie_alg`)
   `K F1 + a(a-h) F5 + a(gh+(a-h)(1-k)) (h F4 + (k-h) F3) - h(ae(1-k)+cg+hce) FD
      = -g a (k-h)(hc + a(1-k)) P.Y + m1 Z`
 
-with `P.Y > 0` gives the contradiction.  No `sorry`, no `native_decide`.
+with `P.Y > 0` gives the contradiction.
 -/
 
 @[expose] public section

@@ -1,6 +1,14 @@
 module
-
+public import Minimality.Type24HoleStatement
+public import Minimality.HiddenCapFree
+public import Minimality.EdgePlane
+public import Minimality.Type24BeltCell
+public import Minimality.SplitEdgePlane
+public import Minimality.EdgePlaneHidden
+public import Minimality.Type24SplitFamily
+public import Minimality.Type24LexEP
 public import Minimality.Type24FamSlope
+
 
 /-!
 # `w_D` cell (`rD = ![0, 1, 2, 3, 6]`, vertices `4, 5` hidden, Carbon A84 Section 1)

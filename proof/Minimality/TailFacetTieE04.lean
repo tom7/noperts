@@ -3,6 +3,9 @@ module
 public import Minimality.TailFacetTieWeak
 public import Minimality.Type24ViewCell
 public import Minimality.Chamber24
+public import Minimality.K02General
+public import Minimality.TailLam2Neg
+public import Minimality.TailFlipFacet
 public import Minimality.FacetCell236
 
 @[expose] public section

@@ -1,7 +1,11 @@
 module
-
+public import Minimality.EdgeClassD
+public import Minimality.Type16NF
+public import Minimality.EdgeHDN
+public import Minimality.Type08R0
 public import Minimality.VtxClassD
 public import Minimality.EdgeMain
+
 
 @[expose] public section
 

@@ -1,6 +1,9 @@
 module
-
+public import Minimality.FaceTieBridge
+public import Minimality.ResidueRows
+public import Minimality.FaceCircleClosed
 public import Minimality.SeamGeFCC
+
 
 @[expose] public section
 

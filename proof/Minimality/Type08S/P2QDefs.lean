@@ -8,7 +8,7 @@ public import Minimality.Type08S.P2QParEnd
 
 set_option relaxedAutoImplicit true
 /-!
-# pkQ / PQDefs: definitions for package P5 (planar equators, `κ = 0`).  No sorry.
+# pkQ / PQDefs: definitions for package P5 (planar equators, `κ = 0`).
 Compile with `leanchk PQDefs.lean -o`.
 
 The weak labelling is the tree's `Norm08w` (`P2Defs`: `κ_a, κ_b ≥ 0`, `[b c] ≤ 0`, no condition on `κ_c`).

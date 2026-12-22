@@ -1,6 +1,13 @@
 module
 
 public import Minimality.FaceChordLeaf
+public import Minimality.FaceCircleClosed
+public import Minimality.SlideE
+public import Minimality.EdgeSlide
+public import Minimality.Octahedron
+public import Minimality.OctaTools
+public import Minimality.BadViews
+public import Minimality.Type24SAT.Facets24
 public import Minimality.Quad05Leaf
 
 @[expose] public section

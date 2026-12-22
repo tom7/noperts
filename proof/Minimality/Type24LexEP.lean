@@ -1,9 +1,23 @@
 module
-
+public import Minimality.Type24HoleAtlas
+public import Minimality.Type24HoleReduce
+public import Minimality.SplitEdgePlane
+public import Minimality.EdgeViewLink
+public import Minimality.SplitApex
+public import Minimality.Type24HoleStatement
+public import Mathlib
+public import Minimality.Type24Corner
+public import Minimality.Prism
+public import Minimality.SlideDS
+public import Minimality.RimHDN
+public import Minimality.Type24DS
+public import Minimality.SplitLeaf
+public import Minimality.Type24SAT.K24.Wire24
 public import Minimality.Type24HoleCore3
 public import Minimality.UnimodalSplit
 public import Minimality.Type24NoCoplanar
 public import Minimality.LexTiltSplit
+
 
 /-!
 # Task FG / FH2: `LexAny → EdgePlaneAny` for type 24 (unconditional)

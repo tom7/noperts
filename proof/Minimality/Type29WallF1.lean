@@ -19,7 +19,6 @@ The weighted sum cancels all four Gram entries `(X.X, X.Y, X.Z, Z.Y)` identicall
 leaving `Sigma1 * YY ≤ 0`.
 
 Excludes **1,485 / 1,485** `k ≥ 1` lines of `s40.txt` (`hkfar/REPORT.md`).
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

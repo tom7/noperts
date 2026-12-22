@@ -1,7 +1,12 @@
 module
-
+public import Minimality.GenericLeaves
+public import Minimality.RimCellClosed
+public import Minimality.SlideDS
+public import Minimality.Type24SAT.Facets24
+public import Minimality.Sym24Transport
 public import Minimality.EdgeLeaf
 public import Minimality.Q4Leaf
+
 
 /-! Item 1 of GENREV24-HOLE: the Q4, edge-cone and closed-cell leaves all give `Gen.LexAny`.
 `Q4Any` and `EdgeAny` therefore imply `LexAny`, so the negated conjuncts `¬ Q4Any`, `¬ EdgeAny` of `Hole24` are

@@ -14,7 +14,6 @@ On the main side with `c ≤ k * s`:
                   s * (t * (c - k) - (s - 1) * e) * (e * (a - h) - h * t * (1 + c - k))` (`A185` (14)).
 5. `wall16`    : `A0 > D0 ∧ (A0 - D0)^2 > 4 * D0` (`A185` (16), eliminating `e` completely).
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

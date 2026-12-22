@@ -13,7 +13,6 @@ hold on the entire strip:
 
 Uses the exact elimination of `A179.txt` §2 (`N` affine in `(x, y)`, `U` concave,
 `Q` Bernstein expansion on `[0, B]`) and the `Z ≥ C` / `Z < C` split of §3 (11)–(13).
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

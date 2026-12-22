@@ -1,8 +1,12 @@
 module
 
+public import Minimality.NoCell24
+public import Minimality.ViewSOS
+public import Minimality.Type24Z0
+public import Minimality.ResidueRows
+public import Minimality.Type24TailCerts
 public import Minimality.TailFlip
 public import Minimality.TailQNonpos
-public import Minimality.NoCell24
 
 @[expose] public section
 

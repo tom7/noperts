@@ -2,11 +2,12 @@ module
 
 public import Minimality.Type21F2
 public import Minimality.OctAxis
-public import Minimality.Type16Rims
+public import Minimality.Type16NF
 public import Minimality.Type16Limit
 public import Minimality.Generic.TwoTie
 public import Minimality.Generic.PairR2T
 public import Minimality.Generic.NamedViews
+public import Minimality.Type16Rims
 
 @[expose] public section
 

@@ -1,9 +1,10 @@
 module
 
-public import Minimality.SeamRoute11T
 public import Minimality.Type24CornerOpen
 public import Minimality.MidG0SeamS
 public import Minimality.MidG0SeamT1H
+public import Minimality.SeamGeView32
+public import Minimality.SeamRoute11T
 
 @[expose] public section
 

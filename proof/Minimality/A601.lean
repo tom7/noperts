@@ -1,6 +1,7 @@
 module
-
+public import Minimality.A590
 public import Minimality.A599
+
 
 /-!
 # A601: `RegionA583` discharged on `R13` / `R14` (Carbon A601, w727/A601.md)

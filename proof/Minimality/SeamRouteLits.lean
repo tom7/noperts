@@ -1,6 +1,8 @@
 module
-
+public import Minimality.SeamInstances
+public import Minimality.MidG0SeamS
 public import Minimality.SeamRoute
+
 
 @[expose] public section
 

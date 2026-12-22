@@ -1,6 +1,8 @@
 module
-
+public import Minimality.Type24OffOB1Res30
+public import Minimality.Type24OffOB1K0AsmDisp
 public import Minimality.Type24OffOB1Res31
+
 
 /-!
 # Type24OffOB1Res32

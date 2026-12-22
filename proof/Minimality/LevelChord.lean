@@ -1,7 +1,9 @@
 module
 
-public import Minimality.FaceCircleW
 public import Minimality.TieMerge
+public import Minimality.Generic.PV.SK
+public import Minimality.Generic.PV.FaceCircle
+public import Minimality.FaceCircleW
 
 @[expose] public section
 

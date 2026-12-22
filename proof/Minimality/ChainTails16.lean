@@ -1,6 +1,10 @@
 module
-
+public import Minimality.ViewP
+public import Minimality.RimBridge
+public import Minimality.Sym24Transport
+public import Minimality.ChainTails13
 public import Minimality.ChainTails15
+
 
 @[expose] public section
 

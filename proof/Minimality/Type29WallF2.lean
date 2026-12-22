@@ -19,7 +19,6 @@ with explicit compact chain-form polynomial multipliers `L1, L2, L3, L7, Lo, Ly`
 identically, leaving `Sigma2 * YY ≤ 0`.
 
 Excludes **12,697 / 13,182** `k < 1` lines of `s40.txt` (`hkfar/REPORT.md`).
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

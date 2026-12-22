@@ -1,6 +1,7 @@
 module
-
+public import Minimality.Type29FrontProjection
 public import Minimality.Type29FrontDisk
+
 
 @[expose] public section
 

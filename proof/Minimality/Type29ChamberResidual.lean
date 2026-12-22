@@ -13,6 +13,10 @@ public import Minimality.Type29ChamberFifthCollar
 public import Minimality.Type29ChamberFifthRayFormula
 public import Minimality.Type29ChamberFifthPentagon
 public import Minimality.GenericAffineFeas
+public import Minimality.Type29SubPencil
+public import Minimality.Type29Exact
+public import Minimality.Chi29
+public import Minimality.Type29HoleReduce
 public import Minimality.Type29CellII41
 
 @[expose] public section

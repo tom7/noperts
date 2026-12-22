@@ -25,7 +25,6 @@ contradict `0 < ⟪Y, Y⟫`:
   together with `0 < cB ⟪B, Y⟫ + cC ⟪C, Y⟫` give `S e ⟪C, Y⟫ < 0` ⇒ `⟪C, Y⟫ < 0`
   ⇒ `⟪B, Y⟫ < 0` ⇒ `⟪Y, Y⟫ < 0`.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

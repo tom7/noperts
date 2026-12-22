@@ -12,7 +12,7 @@ set_option autoImplicit false
 /-!
 # wire60: the type-24 root `A8.Open58Small` wired down to named leaf Props (Tom 12-17)
 
-Split (every leaf below is a `def ... : Prop`; `open58Small_of_wire` is proved from them, no sorry):
+Split (every leaf below is a `def ... : Prop`; `open58Small_of_wire` is proved from them):
 
 * `A11.open58Small_of`: `CrownARgt1Empty`, `P10SmallQR`, `P13MixLQR`, `P13TieTieQR`.
 * Cell 1 (`q, r ≤ 1`, box `B` = `L1a ∧ R1a` / `L1b ∧ R1a` / `L1b ∧ R1b`; on `q, r ≤ 1` these are

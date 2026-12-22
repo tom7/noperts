@@ -17,7 +17,7 @@ Whenever `τ < 1 + f` (automatic on `1 ≤ k` from `WallOrdSN` and `h ≤ 1`), w
 
   `R* * ⟪F, P⟫ ≤ ⟪P, P⟫`   (`(3)`)
 
-Reusable on both `k < 1` and `1 ≤ k`. No `sorry`, no `native_decide`.
+Reusable on both `k < 1` and `1 ≤ k`.
 -/
 
 @[expose] public section

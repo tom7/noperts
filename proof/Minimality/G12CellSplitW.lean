@@ -1,6 +1,10 @@
 module
 
 public import Minimality.G12A1Tie
+public import Minimality.G12CellASplit
+public import Minimality.ChainTails12
+public import Minimality.G10Core3
+public import Minimality.G10DUWire
 public import Minimality.G12CellBSplit
 
 @[expose] public section

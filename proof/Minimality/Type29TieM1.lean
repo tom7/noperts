@@ -17,7 +17,6 @@ with `g = 1 + c - k`), using `x6F7 : (s - 1) * e < t * g`:
   for all `0 ≤ t ≤ E` (hence `neg_of_kge1` proves `RegionPlanar.neg` unconditionally for `1 ≤ k`).
 * `pos_of_concave`: for `c ≤ k * s` (and `t < E → 0 < F(0, t)`), proves `RegionPlanar.pos` **in full**.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

@@ -2,12 +2,15 @@ module
 
 public import Mathlib
 public import Minimality.RimCellClosed
-public import Minimality.OrthoView
-public import Minimality.OrthoView2
-public import Minimality.OrthoView3
 public import Minimality.QuadCross
 public import Minimality.Type24SAT.Facets24
 public import Minimality.Type24SAT.Geo.Top
+public import Minimality.SilS0XA
+public import Minimality.Tilt
+public import Minimality.Type24SAT.K24.ParEdge
+public import Minimality.OrthoView
+public import Minimality.OrthoView2
+public import Minimality.OrthoView3
 
 @[expose] public section
 

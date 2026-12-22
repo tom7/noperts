@@ -79,7 +79,7 @@ theorem not_hole24_of_open4 {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[�
     (hopen : (SeamT1KappaZero ∧ SeamT1SOne ∧ SeamT1GeNeg ∧ SeamT1AeqB) ∧
       TailRupert ∧ CornerOpenOffSeamTail ∧ T3OpenOffSeamTail)
     (hN : IsNopert (Finset.univ.image x)) (hH : Hole24 x (mkFac24 fs hh)) : False :=
-  main_sorry_of_open24Rupert
+  main_of_open24Rupert
     (Minimality.T24.ChamberAssembly.open24Rupert_of_coreRest
       (coreRest_of_tail_res hopen.1.1 hopen.1.2.1 hopen.1.2.2.1 hopen.1.2.2.2 hopen.2.1
         hopen.2.2.1 hopen.2.2.2))

@@ -1,7 +1,17 @@
 module
 
-public import Minimality.Type24NamedCover
 public import Minimality.Type24ROffTie
+public import Minimality.Type24WDCell
+public import Minimality.Type24HoleStatement
+public import Minimality.HiddenCapFree
+public import Minimality.EdgePlane
+public import Minimality.Type24BeltCell
+public import Minimality.SplitEdgePlane
+public import Minimality.EdgePlaneHidden
+public import Minimality.Type24SplitFamily
+public import Minimality.Type24LexEP
+public import Minimality.SameView
+public import Minimality.Type24NamedCover
 
 @[expose] public section
 

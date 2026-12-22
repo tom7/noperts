@@ -20,7 +20,6 @@ We prove:
 
 Packaged as the N-level wall `WallPerpVN` / `wallPerpV_of` using only `Q58` antecedents.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

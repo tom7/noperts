@@ -1,6 +1,7 @@
 module
-
+public import Minimality.Type21Sl2C
 public import Minimality.Type21Sl2D
+
 
 @[expose] public section
 

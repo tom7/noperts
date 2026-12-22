@@ -8,7 +8,7 @@ public import Minimality.CaseC18Fo
 /-!
 # Type 18, acute case (c): PROOFS sections 37-38 (Theorems E, E2, W, C, R', F and E*)
 
-All theorems are PROVED (no `sorry`), and so is the final assembly `CaseC18Special'.isRupert`:
+All theorems are PROVED, and so is the final assembly `CaseC18Special'.isRupert`:
 type 18 has no special position left.
 Paper: `FEWER-FACES-PROOFS.md` "## 37." (Theorems E, E1, E2, W, C, R', F) and "## 38." (E*);
 the referee's fixes at the top of each section override the text.

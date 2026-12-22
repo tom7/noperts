@@ -21,7 +21,6 @@ Proves the exact three pieces where `PlanarRegion.planar_false`
 Also note: `g4 : h * e ≤ k * (1 - b)` follows immediately from `m1 = 0` and
 `h4 : h * (1 + c) ≤ k * a`, since `g * (k * (1 - b) - h * e) = e * (k * a - h * (1 + c))`.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

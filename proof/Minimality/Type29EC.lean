@@ -18,7 +18,6 @@ Note: we use the exact algebraic quantity `Ntrue = b + (a + B) * f = b + C * f`
 `b + a * f`, while `-(O - A).P = δ * p - (c - a - δ) * d - Ntrue * w`,
 `O - Z = -C * F - B * P + Ntrue * Y`, and `l = λ - f = z * Ntrue / W`.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

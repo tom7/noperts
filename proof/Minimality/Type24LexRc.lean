@@ -4,8 +4,15 @@ public import Minimality.Type24HiddenCone
 public import Minimality.RimCellClosed
 public import Minimality.LexCell
 public import Minimality.GenericLeaves
-public import Minimality.GenRev24
 public import Minimality.Type24SAT.Geo.Top
+public import Minimality.SlideDS
+public import Minimality.RCell24
+public import Minimality.SplitRows
+public import Minimality.SilS0XA
+public import Minimality.RimOrder
+public import Minimality.MonoCorner
+public import Minimality.Type21SAT.Lex2
+public import Minimality.GenRev24
 
 @[expose] public section
 

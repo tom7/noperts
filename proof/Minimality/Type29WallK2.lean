@@ -15,7 +15,7 @@ On the main cell with `FarFails` (`WallFar.FarFails`), proves in the original le
 * `far_H_lt_K_and_c_lt_a`: combines the two.
 
 Internally uses `A179.txt` §1's exact normalization `(A, D, Z, L, R, B, d, m, Y)`.
-Every proof is pure real algebra; no `sorry`, no `native_decide`.
+Every proof is pure real algebra.
 -/
 
 @[expose] public section

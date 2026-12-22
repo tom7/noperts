@@ -1,8 +1,9 @@
 module
 
-public import Minimality.Type24KenobiEdgeView
 public import Minimality.CSLCorner
 public import Minimality.GenericOrthoFrame
+public import Minimality.M4cType24
+public import Minimality.Type24KenobiEdgeView
 
 /-!
 # Type24TieFighterAxis

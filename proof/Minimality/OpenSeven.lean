@@ -1,9 +1,11 @@
 module
 
 public import Minimality.TailLam2Split
-public import Minimality.TailBand
 public import Minimality.SeamT1Strata
 public import Minimality.HeadOpen
+public import Minimality.MidQuad2
+public import Minimality.TailSplit
+public import Minimality.TailBand
 
 @[expose] public section
 

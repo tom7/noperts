@@ -116,7 +116,7 @@ theorem stageG_fval (N : NF29 x) (t : Fin 9) (i : Fin 7) :
 theorem stageG_D2pos (N : NF29 x) : 0 < N.D ^ 2 :=
   lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 N.hD))
 
-/-! ### Slack evaluations (sorry'd helpers SLK-*) -/
+/-! ### Slack evaluations (helpers SLK-*) -/
 
 theorem slk_012 (N : NF29 x) (i : Fin 7) :
     slk N 0 i = 1 * (![0, 0, 0, N.a0 * N.b2 + -(N.a2 * N.b0), N.b0 * N.h2 + -(N.b2 * N.h0), -(N.a0 * N.h2) + N.a2 * N.h0, -(N.a0 * N.h2 * N.t) + N.a2 * N.h0 * N.t + N.b0 * N.h2 * N.s + -(N.b2 * N.h0 * N.s)] : Fin 7 → ℝ) i := by

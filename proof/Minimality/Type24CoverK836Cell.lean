@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type24CoverLeaves
 public import Minimality.Type24CoverCell
+public import Minimality.Type24CoverOB1
 public import Minimality.Type24CoverCircuit
 public import Minimality.Type24CoverK836
 

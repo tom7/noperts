@@ -18,7 +18,6 @@ Split into three committed steps:
 2. `inner_rect` (14)–(15), `outer_tri` (16)–(17), and `boxApplies_of_needle_gram`.
 3. `WallNeedleN` and `wallNeedle_of`.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

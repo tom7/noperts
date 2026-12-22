@@ -1,9 +1,13 @@
 module
 
 public import Minimality.A97
-public import Minimality.A94
 public import Minimality.A86
 public import Minimality.O38Pencil
+public import Minimality.A92
+public import Minimality.A76
+public import Minimality.G13Assembly2
+public import Minimality.G10DUWire
+public import Minimality.A94
 
 @[expose] public section
 
@@ -12,7 +16,7 @@ set_option autoImplicit false
 /-!
 # A100: leaf b, the weakened facet-025 normal certificate `Sig36` (Astra A97 sec. 1)
 Layers: (1) generic tertiary direction, lex-sign dichotomies; (2) six rims 0125, 01625, 06125, 046125, 0625, 04625
-(`cnfRU` with all unknown depth orders as clauses); (3) the view `(N2, tilt)`; (4) geometry inputs (sorry) and assembly.
+(`cnfRU` with all unknown depth orders as clauses); (3) the view `(N2, tilt)`; (4) geometry inputs and assembly.
 -/
 
 namespace Minimality.A100g

@@ -1,10 +1,13 @@
 module
 
 public import Minimality.OctAxis
-public import Minimality.Type16Rims
+public import Minimality.Generic.TwoTie
+public import Minimality.Type16NF
+public import Minimality.Type29K4
+public import Minimality.RimCert
 public import Minimality.Type29K3
 public import Minimality.RimCertLift
-public import Minimality.Generic.TwoTie
+public import Minimality.Type16Rims
 
 @[expose] public section
 

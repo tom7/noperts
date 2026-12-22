@@ -1285,7 +1285,7 @@ lemma fl_mid {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k 
     lt_of_lt_of_le h1 hch
   exact pos_of_mul_pos_right h3 (by linarith) |>.trans_le le_rfl
 
-/-! ### Sorry'd analytic steps (convexity chords and the `θ₀` checks) -/
+/-! ### Analytic steps (convexity chords and the `θ₀` checks) -/
 
 
 

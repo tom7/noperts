@@ -1,7 +1,11 @@
 module
 
-public import Minimality.Type29Limit
+public import Minimality.Type29Cert
+public import Minimality.Type21F2Weak
+public import Minimality.Type29Bridge
+public import Minimality.Type16Limit
 public import Minimality.Type16Sector
+public import Minimality.Type29Limit
 
 @[expose] public section
 

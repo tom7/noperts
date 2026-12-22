@@ -14,7 +14,6 @@ On the main side off `tc = se` and `m1 = 0`, for `k ≥ 1`:
 
 Packaged as the N-level wall `Wall16KN` / `wall16K_of` using only `Q59` / `Q58` antecedents.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

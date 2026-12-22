@@ -4,9 +4,11 @@ public import Minimality.TorqueLeaves
 public import Minimality.RimCellClosed
 public import Minimality.Type21Sl2C
 public import Minimality.Forces
-public import Minimality.FrontDiag
 public import Minimality.TheoremP24
 public import Minimality.EdgeViewLink
+public import Minimality.Cell0234
+public import Minimality.OctaTools
+public import Minimality.FrontDiag
 
 @[expose] public section
 

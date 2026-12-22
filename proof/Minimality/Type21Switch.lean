@@ -1,7 +1,10 @@
 module
 
-public import Minimality.Type21Cover
 public import Minimality.UniformTilt
+public import Minimality.RimCert
+public import Minimality.Type21Lemmas
+public import Minimality.EdgePair
+public import Minimality.Type21Cover
 
 @[expose] public section
 

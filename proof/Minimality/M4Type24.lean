@@ -7,6 +7,8 @@ public import Minimality.SameView
 public import Minimality.LexCell
 public import Minimality.SplitLeaf
 public import Minimality.RimFromSigns
+public import Minimality.Cell0234
+public import Minimality.OctaTools
 public import Minimality.FrontDiag
 
 @[expose] public section

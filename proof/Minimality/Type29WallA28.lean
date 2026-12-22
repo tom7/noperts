@@ -19,7 +19,6 @@ Split into committed steps:
 2. `WallA28N` / `wallA28_of` reusing `WallA64.a64_basic` and
    `WallNeedle.boxApplies_of_needle_gram`.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

@@ -1,6 +1,10 @@
 module
 
 public import Minimality.Type24OffOB1K0Pencil
+public import Minimality.Type24OffOB1J0II2Slab
+public import Minimality.Type24OffOB1J0II2GL
+public import Minimality.Type24OffOB1J0II2Strata
+public import Minimality.Type24OffOB1J0AsmIII
 public import Minimality.Type24OffOB1J0VB
 
 /-!

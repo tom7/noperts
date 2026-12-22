@@ -4,8 +4,11 @@ Released under Apache 2.0 license.
 -/
 module
 
-public import Minimality.TailR0Wedge
 public import Minimality.RimCellClosed
+public import Minimality.TailLam2Split
+public import Minimality.TailClassALits
+public import Minimality.TailK1cTies
+public import Minimality.TailR0Wedge
 public import Minimality.Q4Conic
 
 @[expose] public section

@@ -1,7 +1,9 @@
 module
 
-public import Minimality.TailK1cClose2
 public import Minimality.SeamT1Pos
+public import Minimality.TailK1cClose
+public import Minimality.Type24TieSigma
+public import Minimality.TailK1cClose2
 
 @[expose] public section
 

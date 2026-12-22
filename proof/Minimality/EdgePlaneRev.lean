@@ -1,6 +1,7 @@
 module
-
+public import Minimality.SplitEdgePlane
 public import Minimality.EdgePlaneLWrap
+
 
 /-!
 # Cycle reversal for strict rims and L-Wrap at edge `a - 1`

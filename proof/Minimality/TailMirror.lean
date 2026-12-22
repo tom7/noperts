@@ -1,10 +1,22 @@
 module
 
 public import Minimality.TailSplit
-public import Minimality.TailClassC
 public import Minimality.TailLam2Neg
 public import Minimality.Sym24Transport
 public import Minimality.M4Sym24
+public import Minimality.TailK1cTies
+public import Minimality.TailK2Facts
+public import Minimality.TailK2Wire
+public import Minimality.RowC01234N
+public import Minimality.TailLamPos
+public import Minimality.TailRowsC
+public import Minimality.TailK1aClose
+public import Minimality.SeamT1Pos
+public import Minimality.HeadLeafR
+public import Minimality.RDispatch24
+public import Minimality.Type24Regions
+public import Minimality.TailK2Closed
+public import Minimality.TailClassC
 
 @[expose] public section
 

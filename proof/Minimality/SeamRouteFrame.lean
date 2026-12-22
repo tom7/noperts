@@ -2,6 +2,8 @@ module
 
 public import Minimality.SeamRouteLits
 public import Minimality.HeadLeafR
+public import Minimality.K02General
+public import Minimality.TailLam2Neg
 public import Minimality.NotFacetBundle
 
 @[expose] public section

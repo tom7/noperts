@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type21Facets
 public import Minimality.Type16Limit
+public import Minimality.Type21Pattern
+public import Minimality.Type21Facets
 
 @[expose] public section
 

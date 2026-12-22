@@ -9,8 +9,8 @@ set_option autoImplicit false
 /-!
 # A83: the five depth rows of `A82.wall_split_st` (Astra A80 sec. 2)
 
-Skeleton.  Normalised scalars (`|E|^2 = 1`, `E = x6 - x2`) are collected in `SD`; the geometric facts
-(6)-(13) are `sorry` lemmas `sc*_of`; the pure real algebra (14), (16), (17) is `depth_gaps`.
+Normalised scalars (`|E|^2 = 1`, `E = x6 - x2`) are collected in `SD`; the geometric facts
+(6)-(13) are the lemmas `sc*_of`; the pure real algebra (14), (16), (17) is `depth_gaps`.
 -/
 
 namespace Minimality.A83
@@ -125,7 +125,7 @@ structure ScD (S : SD) : Prop where
   d5d : S.D5 ≤ S.d0
   d4d : S.D4 ≤ S.d0
 
-/-! ## geometric facts (sorry) -/
+/-! ## geometric facts -/
 
 /-- the wall context: ResRefl2's hypotheses, `V > U`, `s, t < 1` -/
 structure Ctx (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop where
@@ -1208,7 +1208,7 @@ theorem depth_gaps {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) (d 
         mul_nonneg (mul_nonneg (sub_nonneg.2 d.d4d) hv.le) hR]
     linarith
 
-/-! ## raw depth bridges (sorry) -/
+/-! ## raw depth bridges -/
 
 /-- Gram expansion in the frame `W, I = x0 - x2, E = x6 - x2` -/
 theorem gI (F : S0xFac 9 s0x_S24 x) (a b c a' b' c' : ℝ) :

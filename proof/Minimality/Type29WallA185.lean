@@ -22,7 +22,6 @@ Every wall antecedent (`WallMHN`, `WallHAN`, `WallGAN`, and the verbatim `Prop` 
 of `OrdStrict.WallOrdSN`, `WallCK.WallCKN`, `WallH4U.WallH4UN`, `WallH4U.WallUUN`)
 is already present in `WallM1K.StageGOpen29Q57`.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

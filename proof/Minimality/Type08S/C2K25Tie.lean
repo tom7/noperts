@@ -11,7 +11,7 @@ public import Minimality.Type08S.C2K19C
 A `k18_cone_cell` whose depth comparisons are WEAK (`z s ≤ z t`) and whose ties are broken on the cone by the pair's
 tie functional `m(s,t) = (⟪X t - X s, p⟫, ⟪X t - X s, q⟫)` (`w t - w s = m · v`, `k18_wdiff`).  Same for the tilt
 tests: first-order term `≥ 0`, and at `= 0` the linear tilt term is positive on the cone.
-STATUS: compiles (leanchk exit 0, no sorry); scratch, not yet in the tree.
+STATUS: compiles (leanchk exit 0); scratch, not yet in the tree.
 -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit true

@@ -13,7 +13,6 @@ Proves on the main side (with **no** `t * c = s * e` or `m1 = 0` exception):
 3. `G_pos`     : `0 < t * (c - k) - (s - 1) * e` (**WallGN**, closing shelved `A3`).
 4. `wallGN_signs` : `Y.P > 0`, `C.Y > 0`, `D.Y < 0`, `U.Y ≥ 0`, `U.B < 0`, `a > h * s`.
 
-No `sorry`, no `native_decide`.
 -/
 
 @[expose] public section

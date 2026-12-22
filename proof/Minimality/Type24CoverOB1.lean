@@ -2,8 +2,9 @@ module
 
 public import Minimality.CornerFrame
 public import Minimality.PivotSpinOB1
-public import Minimality.Type24EdgeInst
 public import Minimality.Type24ViewGen
+public import Minimality.Type24TieFighterAxis
+public import Minimality.Type24EdgeInst
 
 /-!
 # OB1 cover certificates: a per-shape closure statement

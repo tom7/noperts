@@ -1,8 +1,10 @@
 module
 
 public import Minimality.Type16SAT.KRel
-public import Minimality.Type16SAT.WitA
 public import Minimality.Type16SAT.RuleA
+public import Minimality.Type16SAT.WitRow
+public import Minimality.Type16SAT.Dec
+public import Minimality.Type16SAT.WitA
 
 @[expose] public section
 

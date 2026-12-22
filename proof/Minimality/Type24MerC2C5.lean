@@ -1,6 +1,11 @@
 module
-
+public import Minimality.FaceChordFac
+public import Minimality.Sym24Transport
+public import Minimality.SlideDS
+public import Minimality.RimFromSigns
+public import Minimality.Q45Signs
 public import Minimality.Type24MerC1
+
 
 @[expose] public section
 
