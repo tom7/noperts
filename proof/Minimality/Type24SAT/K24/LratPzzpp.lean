@@ -1274,7 +1274,6 @@ def PzzppS12 : List Step := [
 (5103,[268],[5085,4853,1676]),
 (5123,[],[5100,5103,4996,5043,4953,4853,4848])
 ]
-def PzzppSteps : List Step := PzzppS0 ++ PzzppS1 ++ PzzppS2 ++ PzzppS3 ++ PzzppS4 ++ PzzppS5 ++ PzzppS6 ++ PzzppS7 ++ PzzppS8 ++ PzzppS9 ++ PzzppS10 ++ PzzppS11 ++ PzzppS12
 def PzzppCnf : List Cl := [
 [7,9],
 [3,6],

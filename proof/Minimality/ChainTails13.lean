@@ -345,26 +345,6 @@ theorem a341_g1_c_gt_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : �
   have h34_pos := (a341_id_h34 F ht hx3).2
   linarith
 
-/-- **`[A341 G1]` (`pi24` mirror):** `e > 1` (`1 < Yf x 5 1`) strictly! -/
-theorem a341_g1_e_gt_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hfr : Yf x 5 2 ≤ Yf x 3 2) (hO : OB1 x)
-    (hf2 : 0 < ⟪(sym24 F).N 4, V012 (x ∘ pi24)⟫) (hf6 : ⟪(sym24 F).N 8, V012 (x ∘ pi24)⟫ < 0)
-    (hh32 : h012 (x ∘ pi24) 3 < 1) (hh35 : h012 (x ∘ pi24) 3 < h012 (x ∘ pi24) 4) :
-    1 < Yf x 5 1 := by
-  have hO' : OB1 (x ∘ pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
-  have hx3' : (x ∘ pi24) 3 - (x ∘ pi24) 0 = t • ((x ∘ pi24) 4 - (x ∘ pi24) 0) +
-      s • ((x ∘ pi24) 5 - (x ∘ pi24) 0) := by
-    change x 3 - x 0 = t • (x 5 - x 0) + s • (x 4 - x 0)
-    rw [hx3]; abel
-  have h3 := yf_pi24_swap F 3 3 rfl
-  have h4 := yf_pi24_swap F 4 5 rfl
-  have hbq' : Yf (x ∘ pi24) 4 1 ≤ Yf (x ∘ pi24) 3 1 := by
-    rw [h4.2.1, h3.2.1]; exact hfr
-  have hgt := a341_g1_c_gt_one (sym24 F) hs hx3' hbq' hO' hf2 hf6 hh32 hh35
-  rw [h4.2.2] at hgt
-  exact hgt
-
 /-! ### 2. A342 (`[BOX-PD]`, `[ID-Z06]`, `[ID-Z02]`) -/
 
 /-- **`[A342 BOX-PD]` (left):** on `BoxL2 ∧ OB1 ∧ CbarIn`, `0 < Gm x 0 0 + omega3 x * Gm x 0 1`. -/
@@ -387,32 +367,6 @@ theorem a342_box_pd_L {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have h3 : omega3 x * ((-Gm x 0 1) * (Gm x 0 0 - Gm x 0 1)) < Gm x 0 0 * (Gm x 0 0 - Gm x 0 1) :=
     lt_trans (mul_lt_mul_of_pos_left h2 ho3) h1
   have hpos : 0 < Gm x 0 0 - Gm x 0 1 := by linarith
-  nlinarith
-
-/-- **`[A342 BOX-PD]` (right):** on `BoxR2 ∧ OB1 ∧ CbarIn`, `0 < Gm x 0 0 + omega3 x * Gm x 0 2`. -/
-theorem a342_box_pd_R {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hR2 : BoxR2 x F) (hO : OB1 x) (hC : CbarIn x) :
-    0 < Gm x 0 0 + omega3 x * Gm x 0 2 := by
-  have hO' : OB1 (x ∘ pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
-  obtain ⟨_hA', hB', hM22', _hmu'⟩ := v012_pos_of_ob1 (sym24 F) hO'
-  have hx01 : x 0 - x 1 ≠ 0 := sub_ne_zero.mpr ((Minimality.H24.SAT.inj_of_fac F).ne (by decide))
-  have hg02_le : Gm x 0 2 ≤ 0 := hO.2.1
-  have hg00 : 0 < Gm x 0 0 := by
-    simpa [Gm, frameGram] using
-      lt_of_le_of_ne (real_inner_self_nonneg (x := x 0 - x 1)) (inner_self_ne_zero.mpr hx01).symm
-  have hlt := boxR2_lt_omega3 F hR2
-  have ho3 : 0 < omega3 x := hC.1
-  have hM22'' : 0 < Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2 := by
-    simpa [show Gm (x ∘ pi24) 0 0 = Gm x 0 0 from rfl,
-      show Gm (x ∘ pi24) 1 1 = Gm x 2 2 from rfl,
-      show Gm (x ∘ pi24) 0 1 = Gm x 0 2 from rfl] using hM22'
-  have h1 : omega3 x * (Gm x 0 0 * (Gm x 2 2 - Gm x 0 2)) < Gm x 0 0 * (Gm x 0 0 - Gm x 0 2) := by
-    nlinarith
-  have h2 : (-Gm x 0 2) * (Gm x 0 0 - Gm x 0 2) < Gm x 0 0 * (Gm x 2 2 - Gm x 0 2) := by
-    nlinarith [hM22'']
-  have h3 : omega3 x * ((-Gm x 0 2) * (Gm x 0 0 - Gm x 0 2)) < Gm x 0 0 * (Gm x 0 0 - Gm x 0 2) :=
-    lt_trans (mul_lt_mul_of_pos_left h2 ho3) h1
-  have hpos : 0 < Gm x 0 0 - Gm x 0 2 := by linarith
   nlinarith
 
 private theorem z0_eq {x : Fin 7 → ℝ³} :
@@ -447,61 +401,9 @@ private theorem z6_eq {x : Fin 7 → ℝ³} :
     (omega3 x * omega4 x - 1) * Gm x 2 2 = _
   rw [hs02, hs12]
 
-/-- **`[A342 ID-Z06]`:** exact 1-line ring identity for `ω₃ * (z₀ - z₆)`. -/
-theorem a342_id_z06 (x : Fin 7 → ℝ³) :
-    omega3 x * (⟪x 0 - x 1, uViewP x⟫ - ⟪x 6 - x 1, uViewP x⟫) =
-      (omega3 x * omega4 x - 1) * ((Gm x 0 0 - Gm x 0 2) - omega3 x * (Gm x 2 2 - Gm x 0 2)) +
-      (1 + omega3 x) * (Gm x 0 0 + omega3 x * Gm x 0 1) +
-      (1 + omega3 x) * (-Gm x 0 2 - omega3 x * Gm x 1 2) := by
-  rw [z0_eq, z6_eq]; ring
-
-/-- **`[A342 ID-Z02]`:** exact 1-line ring identity for `ω₃ * (z₀ - z₂)`. -/
-theorem a342_id_z02 (x : Fin 7 → ℝ³) :
-    omega3 x * (⟪x 0 - x 1, uViewP x⟫ - ⟪x 2 - x 1, uViewP x⟫) =
-      (1 + omega3 x) * ((Gm x 0 0 - Gm x 0 1) - omega3 x * (Gm x 1 1 - Gm x 0 1)) +
-      (omega3 x * omega4 x - 1) * (Gm x 0 0 + omega3 x * Gm x 0 2) +
-      (omega3 x * omega4 x - 1) * (-Gm x 0 1 - omega3 x * Gm x 1 2) := by
-  rw [z0_eq, z2_eq]; ring
-
 private theorem omega34_gt_one {x : Fin 7 → ℝ³} (hC : CbarIn x) : 1 < omega3 x * omega4 x := by
   have ho3 := hC.1; have ho4 := hC.2.1; have ho5 := hC.2.2.1; have hD := hC.2.2.2
   dsimp only [Delta24] at hD
   nlinarith [mul_pos ho3 ho4]
-
-/-- **`[A342]`:** `z₆ < z₀` unconditionally on `BoxL2 ∧ BoxR2 ∧ OB1 ∧ CbarIn`. -/
-theorem a342_z6_lt_z0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hL2 : BoxL2 x F) (hR2 : BoxR2 x F) (hO : OB1 x) (hC : CbarIn x) :
-    ⟪x 6 - x 1, uViewP x⟫ < ⟪x 0 - x 1, uViewP x⟫ := by
-  have h1 : 0 < omega3 x * omega4 x - 1 := sub_pos.mpr (omega34_gt_one hC)
-  have h2 : 0 < (Gm x 0 0 - Gm x 0 2) - omega3 x * (Gm x 2 2 - Gm x 0 2) :=
-    sub_pos.mpr (boxR2_lt_omega3 F hR2)
-  have h3 : 0 < Gm x 0 0 + omega3 x * Gm x 0 1 := a342_box_pd_L F hL2 hO hC
-  have hg02 : Gm x 0 2 ≤ 0 := hO.2.1
-  have hg12 : Gm x 1 2 ≤ 0 := hO.2.2
-  have h4 : 0 ≤ -Gm x 0 2 - omega3 x * Gm x 1 2 := by nlinarith [hC.1]
-  have hmul : 0 < omega3 x * (⟪x 0 - x 1, uViewP x⟫ - ⟪x 6 - x 1, uViewP x⟫) := by
-    rw [a342_id_z06 x]
-    nlinarith [mul_pos h1 h2, mul_pos (by linarith [hC.1] : 0 < 1 + omega3 x) h3]
-  have hdiff : 0 < ⟪x 0 - x 1, uViewP x⟫ - ⟪x 6 - x 1, uViewP x⟫ :=
-    pos_of_mul_pos_right hmul hC.1.le
-  linarith
-
-/-- **`[A342]`:** `z₂ < z₀` unconditionally on `BoxL2 ∧ BoxR2 ∧ OB1 ∧ CbarIn`. -/
-theorem a342_z2_lt_z0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hL2 : BoxL2 x F) (hR2 : BoxR2 x F) (hO : OB1 x) (hC : CbarIn x) :
-    ⟪x 2 - x 1, uViewP x⟫ < ⟪x 0 - x 1, uViewP x⟫ := by
-  have h1 : 0 < omega3 x * omega4 x - 1 := sub_pos.mpr (omega34_gt_one hC)
-  have h2 : 0 < (Gm x 0 0 - Gm x 0 1) - omega3 x * (Gm x 1 1 - Gm x 0 1) :=
-    sub_pos.mpr (boxL2_lt_omega3 F hL2)
-  have h3 : 0 < Gm x 0 0 + omega3 x * Gm x 0 2 := a342_box_pd_R F hR2 hO hC
-  have hg01 : Gm x 0 1 ≤ 0 := hO.1
-  have hg12 : Gm x 1 2 ≤ 0 := hO.2.2
-  have h4 : 0 ≤ -Gm x 0 1 - omega3 x * Gm x 1 2 := by nlinarith [hC.1]
-  have hmul : 0 < omega3 x * (⟪x 0 - x 1, uViewP x⟫ - ⟪x 2 - x 1, uViewP x⟫) := by
-    rw [a342_id_z02 x]
-    nlinarith [mul_pos (by linarith [hC.1] : 0 < 1 + omega3 x) h2, mul_pos h1 h3]
-  have hdiff : 0 < ⟪x 0 - x 1, uViewP x⟫ - ⟪x 2 - x 1, uViewP x⟫ :=
-    pos_of_mul_pos_right hmul hC.1.le
-  linarith
 
 end Minimality.ChainTails13

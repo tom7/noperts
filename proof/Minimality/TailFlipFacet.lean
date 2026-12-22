@@ -5,8 +5,6 @@ public import Minimality.ViewSOS
 public import Minimality.Type24Z0
 public import Minimality.ResidueRows
 public import Minimality.Type24TailCerts
-public import Minimality.TailFlip
-public import Minimality.TailQNonpos
 
 @[expose] public section
 
@@ -16,8 +14,7 @@ namespace Minimality.TailFlipFacet
 
 open scoped RealInnerProductSpace Matrix
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Z0
-  Minimality.T24.ResidueRows Minimality.T24.TailCerts Minimality.Frame Minimality.TailQNonpos
-  Minimality.RimCell
+  Minimality.T24.ResidueRows Minimality.T24.TailCerts Minimality.Frame Minimality.RimCell
 
 /-- determinants of the tail frame -/
 noncomputable def aD (Y : Fin 7 → Fin 3 → ℝ) (i : Fin 7) : ℝ :=
@@ -64,17 +61,6 @@ theorem F4_of_lam {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (h
   have hc6 := H.c6
   nlinarith [mul_pos H.hs h62]
 
-/-- Q = d0 - d4 -/
-theorem dD_sub_Q {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
-    dD Y 0 - dD Y 4 = Qval Y t := by
-  have h3 : Y 3 = s • (Y 4 - Y 0) + t • (Y 5 - Y 0) + Y 0 := eq_add_of_sub_eq H.hx3
-  unfold dD Qval
-  rw [h3]
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul,
-    H.hY0, H.hY1, H.hY2, H.hY6]
-  ring
-
 /-- Transfer of linear relations among frame coordinates to the `f k` values. -/
 theorem rel_f {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (c : Fin 7 → ℝ)
     (hc : ∑ i, c i • frameY x 1 0 2 6 i = 0) (k : Fin 9) :
@@ -98,21 +84,6 @@ theorem rel_f {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (c : Fin 7 → ℝ)
   have h := congrArg (fun v => ⟪F.N k, v⟫) h0
   simp only [inner_sum, real_inner_smul_right, F.inner_sub, inner_zero_right] at h
   exact h
-
-theorem small_eps (c1 c2 k1 k2 : ℝ) (h1 : 0 < c1) (h2 : 0 < c2) :
-    ∃ ε : ℝ, 0 < ε ∧ 0 < c1 + ε * k1 ∧ 0 < c2 + ε * k2 := by
-  have hden : 0 < 2 * (1 + |k1| + |k2|) := by positivity
-  have hmp : 0 < min c1 c2 := lt_min h1 h2
-  obtain ⟨ε, hε⟩ : ∃ ε, ε = min c1 c2 / (2 * (1 + |k1| + |k2|)) := ⟨_, rfl⟩
-  have hεpos : 0 < ε := hε ▸ div_pos hmp hden
-  have hE : ε * (2 * (1 + |k1| + |k2|)) = min c1 c2 := by rw [hε]; field_simp
-  have hm1 : min c1 c2 ≤ c1 := min_le_left _ _
-  have hm2 : min c1 c2 ≤ c2 := min_le_right _ _
-  have e1 := mul_le_mul_of_nonneg_left (neg_abs_le k1) hεpos.le
-  have e2 := mul_le_mul_of_nonneg_left (neg_abs_le k2) hεpos.le
-  have a1 := mul_nonneg hεpos.le (abs_nonneg k1)
-  have a2 := mul_nonneg hεpos.le (abs_nonneg k2)
-  refine ⟨ε, hεpos, ?_, ?_⟩ <;> nlinarith
 
 /-- (3) F2: `q < b` gives a facet cell at facet `E = 046` (index 4), corollary of `NoCell24`. -/
 theorem facetCellF_of_q_lt_b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -155,35 +126,5 @@ theorem facetCellF_of_d0_lt_d4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       H.hY0, H.hY1, H.hY2, H.hY6]
     ring
   linarith
-
-theorem flip_abs {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hLam : LamD Y < 0)
-    (h2 : Y 4 1 < Y 3 1) (h3 : dD Y 4 < dD Y 0)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) :
-    IsRupert ((Finset.univ.image Y).image (emb E)) :=
-  Minimality.TailFlip.tail_flip_rupert H hLam (F1_of_lam H hLam) h2 h3 (F4_of_lam H hLam) E hE
-
-/-- (5) assembly -/
-theorem tail_flip_or_facet {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hLam : LamD (frameY x 1 0 2 6) < 0)
-    (hbq : frameY x 1 0 2 6 4 1 ≠ frameY x 1 0 2 6 3 1)
-    (hdd : dD (frameY x 1 0 2 6) 0 ≠ dD (frameY x 1 0 2 6) 4)
-    (hno : ¬ FacetCellF F)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) :
-    IsRupert ((Finset.univ.image (frameY x 1 0 2 6)).image (emb E)) := by
-  have H := facts_of_fac F hs ht hx3
-  have hA := facetCellF_of_q_lt_b F hs ht hx3
-  have hB := facetCellF_of_d0_lt_d4 F hs ht hx3
-  generalize frameY x 1 0 2 6 = Y at *
-  have h2 : Y 4 1 < Y 3 1 := by
-    rcases lt_or_gt_of_ne hbq with h | h
-    · exact h
-    · exact absurd (hA h) hno
-  have h3 : dD Y 4 < dD Y 0 := by
-    rcases lt_or_gt_of_ne hdd with h | h
-    · exact absurd (hB h) hno
-    · exact h
-  exact flip_abs H hLam h2 h3 E hE
 
 end Minimality.TailFlipFacet

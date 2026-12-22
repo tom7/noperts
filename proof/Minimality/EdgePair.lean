@@ -113,52 +113,6 @@ def SegMeetsTri (a b v w c : ℝ³) : Prop :=
   ∃ t α β γ : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ α ∧ 0 ≤ β ∧ 0 ≤ γ ∧ α + β + γ = 1 ∧
     a + t • (b - a) = α • v + β • w + γ • c
 
-/-- **Lemma E, (ii) ⟺ (iii)** (weak form): if the projections of `[v, c]` and `[a, b]` meet
-along `u = w − v` and `u` is not parallel to the plane `abc`, the segment `[a, b]` meets the
-closed triangle `(v, w, c)` iff `[a b c v] [a b c w] ≤ 0`. -/
-theorem edgePair_tri_iff {v w a b c : ℝ³} (hm : SegMeet v c a b (w - v))
-    (hL : det3 (b - a) (c - a) (w - v) ≠ 0) :
-    SegMeetsTri a b v w c ↔
-      det3 (b - a) (c - a) (v - a) * det3 (b - a) (c - a) (w - a) ≤ 0 := by
-  constructor
-  · rintro ⟨t, α, β, γ, ht0, ht1, hα, hβ, hγ, hsum, he⟩
-    by_contra hpos
-    push Not at hpos
-    set Fv := det3 (b - a) (c - a) (v - a)
-    set Fw := det3 (b - a) (c - a) (w - a)
-    have key : α * Fv + β * Fw = 0 := by
-      have e := congrArg (fun x => det3 (b - a) (c - a) (x - a)) he
-      have hγ' : γ = 1 - α - β := by linarith
-      subst hγ'
-      simp only [Fv, Fw, det3_expand, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply,
-        smul_eq_mul] at e ⊢
-      linear_combination -e
-    -- `α = β = 0`, so `e = c` lies on `[a, b]` and `c − a ∥ b − a`
-    have hab : α = 0 ∧ β = 0 := by
-      have hFv0 : Fv ≠ 0 := by
-        rintro h0; rw [h0, zero_mul] at hpos; exact lt_irrefl _ hpos
-      rcases lt_or_gt_of_ne hFv0 with hv | hv
-      · have hw : Fw < 0 := by nlinarith
-        constructor <;> nlinarith [mul_nonneg hα (neg_nonneg.mpr hv.le),
-          mul_nonneg hβ (neg_nonneg.mpr hw.le)]
-      · have hw : 0 < Fw := by nlinarith
-        constructor <;> nlinarith [mul_nonneg hα hv.le, mul_nonneg hβ hw.le]
-    obtain ⟨rfl, rfl⟩ := hab
-    have hγ1 : γ = 1 := by linarith
-    subst hγ1
-    apply hL
-    have hc : c - a = t • (b - a) := by
-      rw [zero_smul, zero_smul, zero_add, zero_add, one_smul] at he
-      rw [← he]; abel
-    rw [hc]
-    simp only [det3_expand, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]; ring
-  · intro hE
-    obtain ⟨s, t, μ, hs0, hs1, ht0, ht1, h⟩ := hm
-    obtain ⟨hμ0, hμ1⟩ := edgePair_param hs1 h hL hE
-    refine ⟨t, 1 - s - μ, μ, s, ht0, ht1, by linarith, hμ0, hs0, by ring, ?_⟩
-    rw [sub_eq_iff_eq_add] at h
-    rw [h]; module
-
 /-! ### The converse, at the level of depth functionals -/
 
 /-! ### Corollary 14.1: the Rupert form -/

@@ -94,56 +94,6 @@ theorem e2_real {f1 q a4 b4 c4 b5 c5 : ℝ} (hf1 : f1 < 0) (hbc : b5 + c5 ≠ 0)
 example : (1:ℝ) = 1 := e2_real (f1 := -1) (q := -1) (a4 := 1) (b4 := 1) (c4 := 1) (b5 := 1) (c5 := 1)
   (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- A functional of an `S0xFac` in oblique coordinates at `1` (needs only `det24 ≠ 0`). -/
-theorem facet_eval_obl {S : Fin 9 → Finset (Fin 7)} (F : S0xFac 9 S x) (t : Fin 9) (hD : det24 x ≠ 0)
-    (v : Fin 7) :
-    F.f t (x v) = F.f t (x 1) + oblX0 x v * (F.f t (x 0) - F.f t (x 1)) +
-      oblX2 x v * (F.f t (x 2) - F.f t (x 1)) + oblX6 x v * (F.f t (x 6) - F.f t (x 1)) := by
-  have h := cramer_vec (x 1) (x 0) (x 2) (x 6) (x v) hD
-  have e : x v - x 1 = oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
-    conv_lhs => rw [h]
-    simp only [oblX0, oblX2, oblX6, det24]; abel
-  have h1 := F.hN t (x v) (x 1)
-  rw [e, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right, inner_smul_right] at h1
-  have g0 := F.hN t (x 0) (x 1)
-  have g2 := F.hN t (x 2) (x 1)
-  have g6 := F.hN t (x 6) (x 1)
-  rw [← g0, ← g2, ← g6] at h1
-  linarith
-
-/-- E2, geometric: on `a5 = 1` the tie `f3(x2) = f3(x6)` of the facet `0345` forces `a4 = 1`. -/
-theorem e2_geom (F : S0xFac 9 s0x_S24 x) (h5 : oblX0 x 5 = 1) (hS3 : F.f 3 (x 2) = F.f 3 (x 6))
-    (hbc : oblX2 x 5 + oblX6 x 5 ≠ 0) : oblX0 x 4 = 1 := by
-  have hD := det24_ne_of_oblX0_eq_one h5
-  have z0 : F.f 3 (x 0) = 0 := F.zero 3 0 (by decide)
-  have z4 : F.f 3 (x 4) = 0 := F.zero 3 4 (by decide)
-  have z5 : F.f 3 (x 5) = 0 := F.zero 3 5 (by decide)
-  have n1 : F.f 3 (x 1) < 0 := F.neg 3 1 (by decide)
-  have e4 := facet_eval_obl F 3 hD 4
-  have e5 := facet_eval_obl F 3 hD 5
-  rw [z4, z0, hS3] at e4
-  rw [z5, z0, hS3, h5] at e5
-  exact e2_real (f1 := F.f 3 (x 1)) (q := F.f 3 (x 6)) (a4 := oblX0 x 4) (b4 := oblX2 x 4)
-    (c4 := oblX6 x 4) (b5 := oblX2 x 5) (c5 := oblX6 x 5) n1 hbc (by linarith) (by linarith)
-
-/-- Corollary: the S3 clause of `J0FailT` is empty on `a5 = 1` (with `NoWall45`). -/
-theorem j0failT_s3_empty (F : S0xFac 9 s0x_S24 x) (h5 : oblX0 x 5 = 1)
-    (hbc : oblX2 x 5 + oblX6 x 5 ≠ 0) (hNW : ¬ (oblX0 x 4 = 1 ∧ oblX0 x 5 = 1))
-    {S2 Mid : Prop} (h : ¬ S2 ∧ F.f 3 (x 2) = F.f 3 (x 6) ∧ ¬ Q45S4LocusJ0 F ∧ ¬ J0PairOff F ∧ Mid) :
-    False :=
-  hNW ⟨e2_geom F h5 h.2.1 hbc, h5⟩
-
-/-- On `a5 = 1`, with `NoWall45` (in the form `a4 = 1 -> a5 = 1 -> False`), `J0FailT` is its adjacent-pair clause. -/
-theorem j0failT_iff_adj (F : S0xFac 9 s0x_S24 x) (hNW : NoWall45 x) (h5 : oblX0 x 5 = 1)
-    (hbc : oblX2 x 5 + oblX6 x 5 ≠ 0) {S2 S2adj Mid : Prop} (h : J0FailT F S2 S2adj Mid) : S2adj := by
-  rcases h with h | h
-  · exact h
-  · exact (hNW (e2_geom F h5 h.2.1 hbc) h5).elim
-
-/-- The `a4 = 1` clause of the wall (a) is empty on `a5 = 1` with `NoWall45`. -/
-theorem wall_a4_empty (hNW : NoWall45 x) (h5 : oblX0 x 5 = 1) (h4 : oblX0 x 4 = 1) : False :=
-  hNW h4 h5
-
 /-- The `s = 1` clause of the wall (a) is empty (E1 in the form the chain uses). -/
 theorem wall_s1_empty {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (h5 : oblX0 x 5 = 1) (hs : s = 1) (ht : 0 < t) (h4 : 1 ≤ oblX0 x 4) (hc5 : 0 < oblX6 x 5)
@@ -151,30 +101,5 @@ theorem wall_s1_empty {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • 
   e1_geom hdec h5 hs ht h4 hc5 b1
 
 /-! ## E3 -/
-
-/-- E3, pure: `x4 - x5` orthogonal to `e4 = x4 - x0` and `e5 = x5 - x0` forces `x4 = x5`. -/
-theorem e3_core (hne : x 4 ≠ x 5) (h1 : ⟪x 4 - x 5, x 4 - x 0⟫ = 0) (h2 : ⟪x 4 - x 5, x 5 - x 0⟫ = 0) : False := by
-  apply hne
-  have : ⟪x 4 - x 5, x 4 - x 5⟫ = 0 := by
-    have e : ⟪x 4 - x 5, x 4 - x 5⟫ = ⟪x 4 - x 5, x 4 - x 0⟫ - ⟪x 4 - x 5, x 5 - x 0⟫ := by
-      rw [← inner_sub_right]; congr 1; abel
-    rw [e, h1, h2]; simp
-  have := inner_self_eq_zero.mp this
-  exact sub_eq_zero.mp this
-
-/-- The adjacent pair `4-5` of `Q45S2AdjJ0` is impossible: only the pairs `6-4`, `5-2`, `2-6` remain. -/
-theorem q45s2adj_ne45 {B D : ℝ³} (hne : x 4 ≠ x 5)
-    (hBD : (B = x 5 - x 0 ∧ D = x 4 - x 0) ∨ (B = x 4 - x 0 ∧ D = x 5 - x 0))
-    (h : Q45S2AdjJ0 x B D) :
-    ∃ i : ZMod 4, i ≠ 1 ∧ ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) (i + 1), B⟫ = 0 ∧
-      ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) (i + 1), D⟫ = 0 := by
-  obtain ⟨i, h1, h2⟩ := h
-  refine ⟨i, ?_, h1, h2⟩
-  rintro rfl
-  have h1' : ⟪x 4 - x 5, B⟫ = 0 := h1
-  have h2' : ⟪x 4 - x 5, D⟫ = 0 := h2
-  rcases hBD with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  · exact e3_core hne h2' h1'
-  · exact e3_core hne h1' h2'
 
 end Minimality.T24.OSpec

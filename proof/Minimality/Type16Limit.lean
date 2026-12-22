@@ -168,46 +168,6 @@ theorem tendsto_namedView {k : ℕ} (vtx : Fin k → (Fin 7 × Fin 7 × Fin 7) �
   · exact (hK j).sub (hK i)
   · exact tendsto_planeLine (hK _) (hK _) (hK _) (hK _) (hK _) (hK _)
 
-theorem tendsto_view16 {ι : Type*} {l : Filter ι} {K : ι → Fin 7 → ℝ³} {x : Fin 7 → ℝ³}
-    (hK : ∀ m, Tendsto (fun n => K n m) l (𝓝 (x m))) (v : (Fin 7 × Fin 7) ⊕ Fin 6) :
-    Tendsto (fun n => view16 (K n) v) l (𝓝 (view16 x v)) := by
-  rcases v with ⟨i, j⟩ | t
-  · exact tendsto_namedView vtx16 hK (.inl (i, j))
-  · exact tendsto_namedView vtx16 hK (.inr t)
-
-/-- **The named views of a type-16 shape are nonzero** (except the degenerate segments). -/
-theorem Type16.view16_ne_zero {x : Fin 7 → ℝ³} (T : Type16 x) (v : (Fin 7 × Fin 7) ⊕ Fin 6)
-    (hv : ∀ i, v ≠ .inl (i, i)) : view16 x v ≠ 0 := by
-  have vtx : ∀ {y : Fin 7 → ℝ³} (N : NF16 y), ∀ t : Fin 3, vtxView16 y t.castSucc.castSucc.castSucc ≠ 0 := by
-    intro y N t
-    have hD : -N.D ≠ 0 := neg_ne_zero.mpr N.hD
-    fin_cases t
-    · show vtxView16 y 0 ≠ 0
-      rw [NF16.vtxView16_vT2, smul_ne_zero_iff]
-      refine ⟨hD, ?_⟩
-      simp only [NF16.vT2]
-      by_cases hf : N.f15 = 0
-      · refine nfV_ne_zero N.hD (Or.inr (Or.inr ?_))
-        rw [hf]; have := mul_pos N.t0146 N.hd; simp only [NF16.t0146v]; nlinarith
-      · exact nfV_ne_zero N.hD (Or.inl (mul_ne_zero (neg_ne_zero.mpr hf) N.hp.ne'))
-    · show vtxView16 y 1 ≠ 0
-      rw [NF16.vtxView16_vA, smul_ne_zero_iff]
-      exact ⟨hD, nfV_ne_zero N.hD (Or.inl (mul_pos N.hg N.hp).ne')⟩
-    · show vtxView16 y 2 ≠ 0
-      rw [NF16.vtxView16_uA, smul_ne_zero_iff]
-      exact ⟨hD, nfV_ne_zero N.hD (Or.inr (Or.inl N.hq.ne'))⟩
-  rcases v with ⟨i, j⟩ | t
-  · have hij : i ≠ j := fun h => hv i (by rw [h])
-    exact sub_ne_zero.mpr (T.inj.ne hij.symm)
-  · show vtxView16 x t ≠ 0
-    fin_cases t
-    · exact vtx T.toNF 0
-    · exact vtx T.toNF 1
-    · exact vtx T.toNF 2
-    · have := vtx T.sigma.toNF 0; rwa [vtxView16_sigma] at this
-    · have := vtx T.sigma.toNF 1; rwa [vtxView16_sigma] at this
-    · have := vtx T.sigma.toNF 2; rwa [vtxView16_sigma] at this
-
 /-! ### Ties at named views (generic over the vertex-line index type) -/
 
 theorem inner_coords (a b : ℝ³) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b 2 := by

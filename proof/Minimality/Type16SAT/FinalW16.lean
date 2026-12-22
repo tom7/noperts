@@ -67,14 +67,6 @@ theorem isRupert_wall0_of {e1 e3 e4 : ℝ} (hT : Core16TW e1 0 e3 e4) (hZ : Core
     exact N.isRupert_PL_slide_le hg hd hq hA.1 hA.2 hr.le (Or.inr hc)
   · exact rupert_of_core_bothZW hZ F hne h hz
 
-/-- The `sigma16` image of `isRupert_wall0_of`: the wall `(-e1) e4 e3 0`. -/
-theorem isRupert_wall0_sigma_of {e1 e3 e4 : ℝ} (hT : Core16TW e1 0 e3 e4) (hZ : Core16ZW e1 0 e3 e4)
-    {x : Fin 7 → ℝ³} (T : Type16 x) (h : Vec16 (-e1) e4 e3 0 x)
-    (hc : ⟪(x ∘ sigma16) 0 - (x ∘ sigma16) 3, (x ∘ sigma16) 6 - (x ∘ sigma16) 3⟫ ≠ 0) :
-    IsRupert (univ.image x) := by
-  have := isRupert_wall0_of hT hZ T.sigma (vec16_sigma h) hc
-  rwa [Minimality.image_sigma16] at this
-
 /-- The four wall vectors `+0-+`, `-0-+` (`C [0134] = 0`) and their `sigma16` images `-+-0`, `++-0` (`C [2346] = 0`). -/
 def Cls16WallR (x : Fin 7 → ℝ³) : Prop :=
   Vec16 1 0 (-1) 1 x ∨ Vec16 (-1) 0 (-1) 1 x ∨ Vec16 (-1) 1 (-1) 0 x ∨ Vec16 1 1 (-1) 0 x

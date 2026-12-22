@@ -1121,7 +1121,6 @@ def ZpmpmS10 : List Step := [
 (4798,[4403],[4777,4780,4746,1544]),
 (4799,[],[4798,4779,4650,1542])
 ]
-def ZpmpmSteps : List Step := ZpmpmS0 ++ ZpmpmS1 ++ ZpmpmS2 ++ ZpmpmS3 ++ ZpmpmS4 ++ ZpmpmS5 ++ ZpmpmS6 ++ ZpmpmS7 ++ ZpmpmS8 ++ ZpmpmS9 ++ ZpmpmS10
 def ZpmpmCnf : List Cl := [
 [7,9],
 [3,6],

@@ -5,7 +5,6 @@ public import Minimality.Type16NF
 
 @[expose] public section
 
-
 /-!
 # U1 bridge: type 16 in its normal form, with the facet functions and view depths in the parameters
 
@@ -28,20 +27,6 @@ open V2
 
 variable {x : Fin 7 → ℝ³}
 
-theorem ff_nf (T : Type16 x) (i : Fin 8) {v : ℝ³} {α β γ : ℝ}
-    (h : v = nfP (x 3) (x 0 - x 3) (x 5 - x 3) (x 6 - x 3) α β γ) :
-    T.ff i v = T.ff i (x 3) + α * (T.ff i (x 0) - T.ff i (x 3)) + β * (T.ff i (x 5) - T.ff i (x 3)) +
-      γ * (T.ff i (x 6) - T.ff i (x 3)) := by
-  fin_cases i
-  · exact face_nf T.q0235 h
-  · exact face_nf T.q1356 h
-  · exact face_nf T.t024 h
-  · exact face_nf T.t036 h
-  · exact face_nf T.t046 h
-  · exact face_nf T.t145 h
-  · exact face_nf T.t146 h
-  · exact face_nf T.t245 h
-
 /-- The type-16 data in the normal form frame. -/
 structure Par (T : Type16 x) where
   N : NF16 x
@@ -62,42 +47,6 @@ structure Par (T : Type16 x) where
   h3 : ℝ
   hh3 : h3 < 0
   eH : (T.ff 7 (x 6) - T.ff 7 (x 0)) * (N.a * N.r) = -h3 * ((N.b - 1) * (N.p + N.r) - N.a * (N.q - 1))
-
-theorem exists_par (T : Type16 x) : Nonempty (Par T) := by
-  let N := T.toNF
-  have hq : 0 < N.q := N.hq
-  have h0 : T.ff 4 (x 0) = 0 := ff_zero T 4 0 (by decide)
-  have h6 : T.ff 4 (x 6) = 0 := ff_zero T 4 6 (by decide)
-  have h4 : T.ff 4 (x 4) = 0 := ff_zero T 4 4 (by decide)
-  have n3 : T.ff 4 (x 3) < 0 := ff_neg T 4 3 (by decide)
-  have f4 := ff_nf T 4 N.x4
-  have f1 := ff_nf T 4 N.x1
-  have f2 := ff_nf T 4 N.x2
-  rw [h4, h0, h6] at f4
-  rw [h0, h6] at f1 f2
-  have e5 : T.ff 4 (x 5) = T.ff 4 (x 3) * (1 + (N.p + N.r - 1) / N.q) := by
-    field_simp
-    linear_combination (-1 : ℝ) * f4
-  refine ⟨⟨N, T.ff 4 (x 3), n3, rfl, e5, ?_, ?_, T.ff 1 (x 0), ff_neg T 1 0 (by decide), rfl, ?_, ?_,
-    T.ff 5 (x 3), ff_neg T 5 3 (by decide), ?_, T.ff 7 (x 3), ff_neg T 7 3 (by decide), ?_⟩⟩
-  · rw [f1, e5]; field_simp; ring
-  · rw [f2, e5]; field_simp; ring
-  · have := ff_nf T 1 N.x4
-    rw [ff_zero T 1 3 (by decide), ff_zero T 1 5 (by decide), ff_zero T 1 6 (by decide)] at this
-    rw [this]; ring
-  · have := ff_nf T 1 N.x2
-    rw [ff_zero T 1 3 (by decide), ff_zero T 1 5 (by decide), ff_zero T 1 6 (by decide)] at this
-    rw [this]; ring
-  · have g1 := ff_nf T 5 N.x1
-    have g4 := ff_nf T 5 N.x4
-    rw [ff_zero T 5 1 (by decide), ff_zero T 5 5 (by decide)] at g1
-    rw [ff_zero T 5 4 (by decide), ff_zero T 5 5 (by decide)] at g4
-    linear_combination (-(N.p + N.r)) * g1 + N.d * g4
-  · have g2 := ff_nf T 7 N.x2
-    have g4 := ff_nf T 7 N.x4
-    rw [ff_zero T 7 2 (by decide), ff_zero T 7 5 (by decide)] at g2
-    rw [ff_zero T 7 4 (by decide), ff_zero T 7 5 (by decide)] at g4
-    linear_combination (-N.a) * g4 + (N.p + N.r) * g2
 
 end H16U
 end Minimality

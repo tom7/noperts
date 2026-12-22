@@ -14,7 +14,6 @@ and the tie `2 ~ 6` along `x5 - x0` alone (any `F : S0xFac 9 s0x_S24 x`, no metr
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -185,28 +184,5 @@ theorem t26r_false (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (h62 : ⟪x 6, x 5 - x 0⟫ = ⟪x 2, x 5 - x 0⟫) (hn : ¬ J64T42Let F) : False :=
   hn (t26r_letters F h4 h5 hra h62)
-
-/-- `J64JL` without its third disjunct (`T26R`). -/
-theorem j64JL_two (F : S0xFac 9 s0x_S24 x) (hJ : J64JL F) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
-    (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
-    (ha4 : 1 ≤ oblX0 x 4) (ha5 : 1 ≤ oblX0 x 5)
-    (hw1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (hw2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) :
-    (oblX0 x 4 = 1 ∧ oblX0 x 5 = 1 ∧ 0 < ⟪x 4 - x 0, x 5 - x 0⟫ ∧ ⟪x 0, x 2 - x 6⟫ = ⟪x 1, x 2 - x 6⟫ ∧
-      ¬ (⟪F.N 2, x 4 - x 6⟫ < 0 ∧ ⟪F.N 6, x 4 - x 6⟫ < 0) ∧ ¬ J64EaLet F) ∨
-    ((1 < oblX0 x 4 ∨ 1 < oblX0 x 5) ∧
-      ((⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫ ∧ ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫) ∨
-       (¬ (⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫ ∧ ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫) ∧
-         ⟪x 4 - x 0, x 5 - x 0⟫ ≤ 0 ∧
-         (⟪x 4 - x 0, x 5 - x 0⟫ = 0 ∨ ⟪F.N 7, x 5 - x 0⟫ = 0 ∨
-           (⟪x 2, x 5 - x 0⟫ = ⟪x 3, x 5 - x 0⟫ ∧ ⟪x 0, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫ ∧
-             ⟪x 3, x 5 - x 0⟫ ≤ ⟪x 5, x 5 - x 0⟫))))) := by
-  have hJ' : J64JL F := hJ
-  have key := hJ' h4 h5 hra ha4 ha5 hw1 hw2
-  rcases key with h | ⟨hoff, hA | hB | hC⟩
-  · exact Or.inl h
-  · exact Or.inr ⟨hoff, Or.inl hA⟩
-  · exact Or.inr ⟨hoff, Or.inr hB⟩
-  · exact (t26r_false F h4 h5 hra hC.2.2.1 hC.2.2.2.2).elim
 
 end Minimality.T24.OSpec

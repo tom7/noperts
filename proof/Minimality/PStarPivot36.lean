@@ -52,20 +52,4 @@ theorem sigma36_mem_closure_convSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H
       Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3k] at key ⊢
     nlinarith [key]
 
-theorem pstar36_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hw : 0 < Y 3 1 + Y 3 2 - 1) (hq1 : 1 < Y 3 1)
-    (hXi : 0 < (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
-    (hLam : 0 < (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
-    (hOm1 : 0 < (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
-    0 ≤ ((Eᵀ * E) *ᵥ (Y 3 - Y 6)) ⬝ᵥ ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1] := by
-  let y : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 3, Y 6]
-  obtain ⟨hy_inj, hyY, ⟨_, hq₀⟩, hρ_mem⟩ := Minimality.PStarPivot.rho1_mem_closure_cellSet H hw hq1 hXi hLam hOm1
-  have hσ_mem := sigma36_mem_closure_convSet H rfl rfl rfl rfl hy_inj hyY hq₀
-  by_contra hlt
-  push Not at hlt
-  exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE y hy_inj
-    (Finset.univ.image Y) hyY hρ_mem hσ_mem hlt)
-
 end Minimality.PStarPivot36

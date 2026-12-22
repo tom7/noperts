@@ -8,68 +8,6 @@ set_option autoImplicit false
 
 namespace Minimality.LeafB.SingleJK
 
-/-- A148 1b: strict n4 support at 3 and strict n7 support at 4 give `a q > p b`.
-`PW = p + q + r - 1 = p W`, `C4 = b + c - α > 0`. -/
-theorem aq_pb_pos {a b p q PW C4 : ℝ} (ha : 0 < a) (hb : 0 < b) (hC4 : 0 < C4)
-    (h1 : b * PW < q * C4) (h2 : C4 * p < a * PW) : p * b < a * q := by
-  have h3 : b * (C4 * p) < b * (a * PW) := mul_lt_mul_of_pos_left h2 hb
-  have h4 : a * (b * PW) < a * (q * C4) := mul_lt_mul_of_pos_left h1 ha
-  have : C4 * (p * b) < C4 * (a * q) := by nlinarith
-  exact lt_of_mul_lt_mul_left this hC4.le
-
-/-- A148 1b (9): `f ≤ u` where `u = (1-s)/t` (written `1 - s = t u`). -/
-theorem u_ge_f {a b c d f s t u p q r J8 I8 : ℝ} (ha : 0 < a)
-    (hs : 0 < s) (ht : 0 < t) (hca : 1 - a < c) (hfb : 1 - d ≤ f)
-    (hu : 1 - s = t * u)
-    (hp : p = 1 - s * (1 - a) - t * (1 - d)) (hr : r = s * c + t * f)
-    (hr1 : r ≤ 1) (hJ8 : 0 ≤ J8)
-    (inc1 : p * I8 + q * J8 = 1 - r) (inc2 : a * I8 + b * J8 = 1 - c)
-    (hapb : 0 < a * q - p * b) : f ≤ u := by
-  by_contra hlt
-  push Not at hlt
-  have hfu : 0 < f - u := by linarith
-  -- (aq - pb) J8 = a(1-r) - p(1-c)
-  have e1 : (a * q - p * b) * J8 = a * (1 - r) - p * (1 - c) := by
-    linear_combination a * inc1 - p * inc2
-  have e2 : a * (1 - r) - p * (1 - c)
-      = t * (a * (u - f) + ((1 - d) - u) * (1 - c)) := by
-    have hs' : s = 1 - t * u := by linarith
-    subst hp hr; rw [hs']; ring
-  have h0 : 0 ≤ a * (u - f) + ((1 - d) - u) * (1 - c) := by
-    have : 0 ≤ t * (a * (u - f) + ((1 - d) - u) * (1 - c)) := by
-      rw [← e2, ← e1]; exact mul_nonneg hapb.le hJ8
-    exact nonneg_of_mul_nonneg_right this ht
-  -- 1 - r = s(1-c) + t(u - f) ≥ 0
-  have e3 : 1 - r = s * (1 - c) + t * (u - f) := by
-    have hs' : s = 1 - t * u := by linarith
-    rw [hr, hs']; ring
-  have hc1 : 0 < 1 - c := by
-    by_contra hh; push Not at hh
-    have : s * (1 - c) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hs.le hh
-    nlinarith [mul_pos ht hfu]
-  have hb1 : 0 < (1 - d) - u := by
-    by_contra hh; push Not at hh
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hc1.le hh, mul_pos ha hfu]
-  have : a * (f - u) ≤ (f - u) * (1 - c) := by
-    nlinarith [mul_le_mul_of_nonneg_right hfb hc1.le, mul_pos hb1 hc1]
-  have : a ≤ 1 - c := le_of_mul_le_mul_right (by rwa [mul_comm (f - u) (1 - c)] at this) hfu
-  linarith
-
-/-- A148 1b: `B0 ≥ 0` and `A0 ≥ 0` from (1), (2), facet-8 incidence at 4, `0 ≤ J8 < 1`. -/
-theorem B0_A0 {a b c l I8 J8 : ℝ} (ha : 0 < a) (hl : 0 < l) (hJ0 : 0 ≤ J8) (hJ1 : J8 < 1)
-    (h1 : 0 ≤ I8 + l * J8) (h2 : b ≤ l * (c - (1 - a)))
-    (inc2 : a * I8 + b * J8 = 1 - c) :
-    0 ≤ a * l - b ∧ 0 ≤ a * l - b - (c - 1) := by
-  have hC0 : c - 1 = (a * l - b) * J8 - a * (I8 + l * J8) := by linear_combination inc2
-  have hB : 0 ≤ a * l - b := by
-    by_contra hh; push Not at hh
-    have hle : c - 1 ≤ (a * l - b) * J8 := by nlinarith [mul_nonneg ha.le h1]
-    have : (a * l - b) + l * (c - 1) ≥ 0 := by nlinarith
-    nlinarith [mul_nonneg hl.le hJ0, mul_neg_of_neg_of_pos hh (show 0 < 1 + l * J8 by positivity)]
-  refine ⟨hB, ?_⟩
-  have hle : c - 1 ≤ (a * l - b) * J8 := by nlinarith [mul_nonneg ha.le h1]
-  nlinarith [mul_nonneg hB (sub_nonneg.2 hJ1.le)]
-
 /-- A148 (10): `t (n - L u) ≥ s S` from row (4) multiplied by `p`.
 Variables: `y C5 = f`, `p w = q + r - 1`, `W = 1 + w`, `n = e + l β + f h`, `J = 1 - h`. -/
 theorem t_n_Lu {a b c d e f l h s t u p q r w y : ℝ}
@@ -141,7 +79,6 @@ theorem ineq24 {l E B M0 δ D A1 B1 : ℝ} (hl : 0 < l) (hB : 0 < B) (hB1 : B �
   have t2 : 0 < B * ((1 + l) * E / M0 - l * (l + 2) / (M0 + 1)) :=
     mul_pos hB (by linarith)
   linarith
-
 
 /-! ## Elimination (A150 interface): derive the scaled premises -/
 
@@ -255,8 +192,6 @@ theorem S12 {n Q f u L J T0 C0 A0 S y C4 : ℝ} (hL : 0 ≤ L) (hJ : 0 ≤ J) (h
   subst hA hS hLQJ
   nlinarith
 
-
-
 /-- A148 (13): `S ≥ L (1 - c + y C4)`. -/
 theorem S13 {Q J L T0 C0 A0 S y C4 c : ℝ} (hLQJ : L = Q + J) (hC0 : C0 = c - 1)
     (hA : A0 = T0 - L * C0) (hS : S = A0 + J * y * C4) (hT : Q * y * C4 ≤ T0) :
@@ -345,7 +280,6 @@ theorem scaled_21 {M0 μ D V z Q J L l h v : ℝ} (hzD : z = D + Q) (hL : L = Q 
   have : (M0 - μ) * (l * (1 + μ)) < (M0 - μ) * (D - J) := by nlinarith
   exact lt_of_mul_lt_mul_left this hM0.le
 
-
 /-- Scaling of (16). -/
 theorem scale16 {e β u f E B v l h μ : ℝ} (hf : 0 < f) (hE : e = f * E) (hB : β = f * B)
     (hv : u = f * v)
@@ -385,7 +319,6 @@ theorem gram_pos_el {l i j k Y e β f E B R Δ μ det : ℝ} (hf : 0 < f) (hE : 
   subst hE hB hR
   have := mul_pos (pow_pos hf 2) hpos
   nlinarith [this]
-
 
 /-- Scaling of (15c): `L P1 ≤ t f W`. -/
 theorem scale15 {e β u f E B v l h μ s t : ℝ} (hf : 0 < f) (hE : e = f * E) (hB : β = f * B)

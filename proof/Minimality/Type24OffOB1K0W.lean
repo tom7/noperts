@@ -13,7 +13,6 @@ Right-angle chord-64 residue of ResK0K: the view W = lex(-(e_A/A + e_C/C), x0 - 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -63,45 +62,6 @@ theorem w_bridge {a3 b3 c3 a4 b4 c4 a5 b5 c5 s t : ℝ}
         (a4 * (b5 - 1) - a5 * b4) * ((1 - t) * a4 + t * a5)) := by
     rw [← key]; exact mul_nonneg (sq_nonneg _) hP
   exact (mul_nonneg_iff_of_pos_left (by positivity)).1 h2
-
-theorem w_k6real {A C α β γ m t a4 a5 c2 c6 DK : ℝ} (hA : 0 < A) (hC : 0 < C) (ht : 0 < t)
-    (hα0 : 0 < α) (hγ : 0 < γ) (hα : c2 * α * t = a4 * m) (hβ : c2 * β * t = a4)
-    (hγ' : c2 * γ = c6) (hc2 : 0 < c2) (hc2d : c2 = a4 + DK) (hc6 : c6 = c2 + a5 - a4) (hDK : DK < 0)
-    (hX : 0 ≤ c6 * m * a4 + DK * ((1 - t) * a4 + t * a5)) (hreg : A * α < C * (β + γ - 1)) :
-    α = m * β ∧ 1 < t * β ∧ 0 < β + γ - 1 ∧ A * (t * β - 1) < C * γ := by
-  have hct : 0 < c2 * t := mul_pos hc2 ht
-  have h1 : α = m * β := by
-    apply mul_left_cancel₀ hct.ne'
-    linear_combination hα - m * hβ
-  have h2 : 1 < t * β := by
-    have : c2 * (t * β - 1) = -DK := by linear_combination hβ - hc2d
-    by_contra hn
-    nlinarith [mul_nonneg hc2.le (sub_nonneg.2 (not_lt.1 hn))]
-  have h3 : 0 < β + γ - 1 := by
-    have : 0 < A * α := mul_pos hA hα0
-    by_contra hn
-    nlinarith [mul_nonneg hC.le (neg_nonneg.2 (not_lt.1 hn))]
-  refine ⟨h1, h2, h3, ?_⟩
-  have hβ' : β = a4 / (t * c2) := by field_simp; linarith
-  have hγ'' : γ = c6 / c2 := by field_simp; linarith
-  have hα' : α = m * a4 / (t * c2) := by field_simp; linarith
-  have G : t * c2 ^ 2 * (γ * α - (t * β - 1) * (β + γ - 1)) =
-      c6 * m * a4 + DK * ((1 - t) * a4 + t * a5) := by
-    rw [hβ', hγ'', hα']
-    have hc6' : c6 = a5 + DK := by linarith
-    have hc2' : c2 = a4 + DK := hc2d
-    field_simp
-    rw [hc6']
-    rw [hc2'] at *
-    ring
-  have G1 : (t * β - 1) * (β + γ - 1) ≤ γ * α := by
-    have : 0 ≤ t * c2 ^ 2 * (γ * α - (t * β - 1) * (β + γ - 1)) := by rw [G]; exact hX
-    have := (mul_nonneg_iff_of_pos_left (by positivity)).1 this
-    linarith
-  by_contra hn
-  have hn' := not_lt.1 hn
-  nlinarith [mul_nonneg h3.le (sub_nonneg.2 hn'), mul_le_mul_of_nonneg_left G1 hA.le,
-    mul_lt_mul_of_pos_left hreg hγ]
 
 theorem wr_f2 {A C m t α β γ P nB nC : ℝ} (hγ : 0 < γ)
     (hP : 0 < P) (hα : α = m * β) (hk : A * (t * β - 1) < C * γ) (e5 : t * P = nB + m * P)
@@ -480,7 +440,6 @@ theorem w_k6real_g {A C α β γ m t a4 a5 c2 c6 DK : ℝ} (hA : 0 < A) (hC : 0 
   nlinarith [mul_nonneg h3.le (sub_nonneg.2 hn'), mul_le_mul_of_nonneg_left G1 hA.le,
     mul_lt_mul_of_pos_left hreg hγ]
 
-
 theorem wr_f6_g {A C m t α β γ P nA nC : ℝ} (hA : 0 < A) (hC : 0 < C) (hm : 0 < m) (hγ : 0 < γ)
     (hP : 0 < P) (hβ : 1 ≤ t * β) (hα : α = m * β)
     (hf : (t ≤ 1 ∧ (t < 1 ∨ 1 < t * β)) ∨ (t - 1) * C * γ < m * (t * β - 1) * A) (e5 : t * P = P + m * nA)
@@ -498,7 +457,6 @@ theorem wr_f6_g {A C m t α β γ P nA nC : ℝ} (hA : 0 < A) (hC : 0 < C) (hm :
     · linarith
   have : 0 < m * γ * (-(C * nA) - A * nC) := by rw [hkey]; exact mul_pos hP hpos
   exact (mul_pos_iff_of_pos_left (mul_pos hm hγ)).1 this
-
 
 theorem w_core_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
@@ -527,7 +485,6 @@ theorem w_core_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x
   have := mul_lt_mul_of_pos_left q4 hc2
   nlinarith [this]
 
-
 theorem w_f6_g (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1)
     (hga : 0 < vmGa x) (hal : vmAl x = (s + t - 1) * vmBe x) (hbe : 1 ≤ t * vmBe x)
@@ -544,7 +501,6 @@ theorem w_f6_g (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3
     (γ := vmGa x) (P := -F.f 6 (x 4)) (nA := F.f 6 (x 0) - F.f 6 (x 4)) (nC := F.f 6 (x 6) - F.f 6 (x 4))
     hA hC hm hga (neg_pos.2 f4) hbe hal hf (by linear_combination e5) (by linear_combination e2)
   exact this
-
 
 theorem w_lex_g (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -581,7 +537,6 @@ theorem w_lex_g (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     dsimp only
     left
     exact m0
-
 
 /-! ### Main theorem -/
 
@@ -628,36 +583,5 @@ theorem lexAny_of_W_g (F : S0xFac 9 s0x_S24 x)
     [] trivial [(4, true)] ?_ [[(6, 0)], [(2, 5)]] ⟨l60, l25⟩ (by decide)
   show LexPos3 ⟪F.N 4, wV1 x⟫ ⟪F.N 4, x 0 - x 4⟫ ⟪F.N 4, x 4 - x 3⟫
   exact Or.inr ⟨f4, Or.inr ⟨f4a, f4b⟩⟩
-
-theorem lexAny_of_W (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hΔ : 0 ≤ Delta24 x) (h4 : 1 ≤ oblX0 x 4)
-    (hreg : vmA x < wKap7 x * vmC x)
-    (ht : t ≤ 1 ∨ (t - 1) * vmC x < (s + t - 1) * wKap6 x t * vmA x) : Gen.LexAny F :=
-  lexAny_of_W_g F hkJ hc hRA hdec ht0 hst hDK.le hΔ h4 hreg (by
-    rcases ht with h | h
-    · exact Or.inl ⟨h, Or.inr hDK⟩
-    · exact Or.inr h)
-
-/-- `lexAny_of_W` with `CbarIn` (only `Delta24 >= 0` is used). -/
-theorem lexAny_of_W_cbar (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hDK : k0DK x < 0) (hCbar : Minimality.T24.CbarIn x) (h4 : 1 ≤ oblX0 x 4)
-    (hreg : vmA x < wKap7 x * vmC x)
-    (ht : t ≤ 1 ∨ (t - 1) * vmC x < (s + t - 1) * wKap6 x t * vmA x) : Gen.LexAny F :=
-  lexAny_of_W F hkJ hc hRA hdec ht0 hst hDK hCbar.2.2.2 h4 hreg ht
-
-/-- The `t <= 1` case: no `kappa_6` hypothesis. -/
-theorem lexAny_of_W_t1 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
-    (ht1 : t ≤ 1) (hDK : k0DK x < 0) (hCbar : Minimality.T24.CbarIn x) (h4 : 1 ≤ oblX0 x 4)
-    (hreg : vmA x < wKap7 x * vmC x) : Gen.LexAny F :=
-  lexAny_of_W_cbar F hkJ hc hRA hdec ht0 hst hDK hCbar h4 hreg (Or.inl ht1)
 
 end Minimality.T24.OSpec

@@ -16,7 +16,6 @@ nopert229 notes/OFFOB1-STATE-1130.md.  `Q45ResWAll15` is `Q45ResWAll14` with
 
 @[expose] public section
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19
@@ -76,26 +75,5 @@ theorem all15_q45_to_all14 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll15 F) : Q45Re
   refine ⟨hA, o1, o2, g1, g2, ?_⟩
   intro s t hs ht hst hd a4 a5 b1 b2 b3 b4 hh
   exact (hj s t hs ht hst hd a4 a5 b1 b2 b3 b4 hh).1
-
-def OpenSpecialAll15 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWAll15 F → HoleFull x F → IsRupert (univ.image x)
-
-theorem openSpecialAll15_iff_All14 : OpenSpecialAll15 ↔ OpenSpecialAll14 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (all15_q45_of_all14 hr hF) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (all15_q45_to_all14 hr) hF⟩
-
-theorem openSpecialAll15_iff_R2U : OpenSpecialAll15 ↔ OpenSpecialR2U :=
-  openSpecialAll15_iff_All14.trans openSpecialAll14_iff_R2U
-
-theorem openSpecialQU_of_All15 (h : OpenSpecialAll15) : OpenSpecialQU :=
-  openSpecialQU_of_All14 (openSpecialAll15_iff_All14.1 h)
-
-theorem open24Rupert_of_split_All15 (h1 : OpenOB1) (h2 : OpenSpecialAll15) : Open24Rupert :=
-  open24Rupert_of_split_All14 h1 (openSpecialAll15_iff_All14.1 h2)
 
 end Minimality.T24.OSpec

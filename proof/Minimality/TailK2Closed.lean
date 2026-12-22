@@ -225,24 +225,4 @@ theorem tailK2_closed' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ
     IsRupert (Finset.univ.image x) :=
   tailK2_final C hC hK fun hL => eoRows_of' C (t_gt_one C hK) hL
 
-/-- SATISFIABILITY: exact K2 shape (w434/S1.k2, line 3) with `Lam < 0`: the hypotheses of
-`eo_core_Y'` (Facts, `1 < t`, `1 < q`, `b ≤ q`, `Lam < 0`) hold. -/
-noncomputable def Ysat : Fin 7 → Fin 3 → ℝ :=
-  ![![1, 0, 0], ![0, 0, 0], ![0, 1, 0],
-    ![72226163747/250000000000, 689652676953/200000000000, 159078245971/250000000000],
-    ![196427/200000, 293213/200000, 6367/10000],
-    ![798993/1000000, 73933/100000, 9243/125000], ![0, 0, 1]]
-
-theorem sat_hyps :
-    Facts Ysat (594679/1000000) (3484811/1000000) ∧ (1 : ℝ) < 3484811/1000000 ∧ 1 < Ysat 3 1 ∧
-      Ysat 4 1 ≤ Ysat 3 1 ∧ LamY Ysat < 0 := by
-  refine ⟨?_, by norm_num, ?_, ?_, ?_⟩
-  · constructor <;>
-      first
-      | (ext i; fin_cases i <;> norm_num [Ysat])
-      | norm_num [Ysat, Matrix.det_fin_three]
-  · norm_num [Ysat]
-  · norm_num [Ysat]
-  · norm_num [LamY, Ysat, Matrix.det_fin_three]
-
 end Minimality.TailK2Closed

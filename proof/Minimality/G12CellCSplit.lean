@@ -4,7 +4,6 @@ public import Minimality.Chamber24
 public import Minimality.HEnd
 public import Minimality.G12CellLetters
 public import Minimality.G13Letter635
-public import Minimality.LongestEdge
 
 @[expose] public section
 
@@ -34,9 +33,10 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.RimBridge Minimality.EdgeOrient24 Minimality.G13ViewA Minimality.G13ViewA2
   Minimality.W7Circle Minimality.SweepIds Minimality.W7Mid Minimality.W7Line Minimality.W6Circle
   Minimality.W6Views Minimality.G10DUWire Minimality.G10Core1 Minimality.G10Core2
-  Minimality.G10Core3 Minimality.G11bCells Minimality.G11bCells2 Minimality.G13Letter635 Minimality.G11bT3Letter
-  Minimality.G12Letter Minimality.G12Dichotomy Minimality.MirrorSym Minimality.ChainTails13
-  Minimality.G13Assembly2 Minimality.G13Corner7Proof Minimality.G12CellLetters Minimality.LongestEdge Minimality.TailR0Cells
+  Minimality.G10Core3 Minimality.G11bCells Minimality.G11bCells2 Minimality.G13Letter635
+  Minimality.G11bT3Letter Minimality.G12Letter Minimality.G12Dichotomy Minimality.MirrorSym
+  Minimality.ChainTails13 Minimality.G13Assembly2 Minimality.G13Corner7Proof
+  Minimality.G12CellLetters Minimality.TailR0Cells
 open Minimality.T24.Kenobi Minimality.T24.Z0 Minimality.T24.ChamberAssembly
 open Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain
 open Minimality.ChainTails Minimality.ChainTails2 Minimality.ChainTails3 Minimality.ChainTails4
@@ -59,7 +59,6 @@ theorem quad_identity {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ 
 def cv3 (a b c : ℝ) : ZMod 3 → ℝ := ![a, b, c]
 /-- Four heights as a `ZMod 4` cycle. -/
 def cv4 (a b c d : ℝ) : ZMod 4 → ℝ := ![a, b, c, d]
-
 
 theorem cinj3 {z : ZMod 3 → ℝ} (h01 : z 0 ≠ z 1) (h02 : z 0 ≠ z 2) (h12 : z 1 ≠ z 2) :
     Function.Injective z := by
@@ -179,35 +178,6 @@ theorem resC1_of_facts {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ
 
 /-! ### Letter C2 -/
 
-theorem resC2_of_facts {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
-    (h0 : 0 < footLam (x 3) (x 4) (x 6)) (h1 : footLam (x 3) (x 4) (x 6) < 1)
-    (n0 : 0 < ⟪F.N 0, footVec (x 3) (x 4) (x 6)⟫) (n2 : 0 < ⟪F.N 2, footVec (x 3) (x 4) (x 6)⟫)
-    (n6 : 0 < ⟪F.N 6, footVec (x 3) (x 4) (x 6)⟫)
-    (z12 : ⟪x 1, footVec (x 3) (x 4) (x 6)⟫ < ⟪x 2, footVec (x 3) (x 4) (x 6)⟫)
-    (z24 : ⟪x 2, footVec (x 3) (x 4) (x 6)⟫ < ⟪x 4, footVec (x 3) (x 4) (x 6)⟫)
-    (z40 : ⟪x 4, footVec (x 3) (x 4) (x 6)⟫ < ⟪x 0, footVec (x 3) (x 4) (x 6)⟫) :
-    ResC2 F := by
-  unfold ResC2 CaseRes
-  generalize footVec (x 3) (x 4) (x 6) = m at *
-  refine ⟨h0, h1, {0, 2, 6}, by decide, by decide, ?_, ?_, ?_⟩
-  · intro t' ht'
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht'
-    rcases ht' with rfl | rfl | rfl
-    · exact n0
-    · exact n2
-    · exact n6
-  · intro t' ht' hn
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at ht' hn
-    rcases ht' with rfl | rfl | rfl
-    · exact absurd rfl hn.1
-    · exact absurd rfl hn.2.1
-    · exact absurd rfl hn.2.2
-  · have hz : skipAt (fun i => ⟪x (rimC2_1 i), m⟫) 0 = cv4 ⟪x 4, m⟫ ⟪x 0, m⟫ ⟪x 1, m⟫ ⟪x 2, m⟫ := by
-      funext j; fin_cases j <;> rfl
-    rw [hz]
-    exact cuni4_top1 z40 (by linarith) (Or.inr (by linarith)) (by linarith) (by linarith) (by linarith)
-      (by linarith)
-
 /-! ### The split -/
 
 /-- The residual facts of letter C1 (tree sign convention, view `m1`). -/
@@ -218,32 +188,5 @@ def C1Facts (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   ⟪x 3, footVec (x 3) (x 6) (x 2)⟫ < ⟪x 0, footVec (x 3) (x 6) (x 2)⟫ ∧
   (⟪F.N 4, footVec (x 3) (x 6) (x 2)⟫ < 0 →
     ⟪x 4, footVec (x 3) (x 6) (x 2)⟫ ≠ ⟪x 0, footVec (x 3) (x 6) (x 2)⟫)
-
-/-- The residual facts of letter C2 (view `m2`), for the obtuse branch. -/
-def C2Facts (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  0 < footLam (x 3) (x 4) (x 6) ∧ footLam (x 3) (x 4) (x 6) < 1 ∧
-  0 < ⟪F.N 0, footVec (x 3) (x 4) (x 6)⟫ ∧ 0 < ⟪F.N 2, footVec (x 3) (x 4) (x 6)⟫ ∧
-  0 < ⟪F.N 6, footVec (x 3) (x 4) (x 6)⟫ ∧
-  ⟪x 1, footVec (x 3) (x 4) (x 6)⟫ < ⟪x 2, footVec (x 3) (x 4) (x 6)⟫ ∧
-  ⟪x 2, footVec (x 3) (x 4) (x 6)⟫ < ⟪x 4, footVec (x 3) (x 4) (x 6)⟫ ∧
-  ⟪x 4, footVec (x 3) (x 4) (x 6)⟫ < ⟪x 0, footVec (x 3) (x 4) (x 6)⟫
-
-/-- **Cell C, split form.**  Either the main letter `f7(3,6,2)` applies (foot of apex 2 inside chord 3-6 and the
-`C1Facts`), or the letter `f8(3,4,6)` does (`C2Facts`).  SAMPLED (Hydrogen HT304 / HT305, exact, 343 walk points):
-the first disjunct on 322 acute points; the second on the 18 obtuse points (`lam1 <= 0`) and on the 3 acute points
-where `C1Facts` fails (`N1` of the wrong sign). -/
-def G12CellC_split : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s τ : ℝ), G12Ctx x F s τ →
-    ¬ LetterOK x F → ¬ LetterOK (x ∘ pi24) (sym24 F) → omega3 x ≤ 1 → H3_num (x ∘ pi24) ≤ 0 →
-    (0 < footLam (x 3) (x 6) (x 2) ∧ footLam (x 3) (x 6) (x 2) < 1 ∧ C1Facts x F) ∨ C2Facts x F
-
-theorem g12CellC_of_split (h : G12CellC_split) : G12RemCellC := by
-  intro x F s τ hG h1 h2 ho hH
-  obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hG.1
-  rcases h x F s τ hG h1 h2 ho hH with
-    ⟨hl, hlt, n1, n3, n4, z53, z30, z40⟩ | ⟨l0, l1, n0, n2, n6, z12, z24, z40⟩
-  · exact rupert_of_resC1
-      (resC1_of_facts hs ht.le (chamber24_of_hole hG.1).hst hx3 hl hlt n1 n3 n4 z53 z30 z40)
-  · exact rupert_of_resC2 (resC2_of_facts l0 l1 n0 n2 n6 z12 z24 z40)
 
 end Minimality.G12CellCSplit

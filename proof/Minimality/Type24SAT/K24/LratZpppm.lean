@@ -791,7 +791,6 @@ def ZpppmS7 : List Step := [
 (2805,[53],[2798,2753,2625,2685,2513]),
 (2806,[],[2798,2805,2732,2625,2753,2512])
 ]
-def ZpppmSteps : List Step := ZpppmS0 ++ ZpppmS1 ++ ZpppmS2 ++ ZpppmS3 ++ ZpppmS4 ++ ZpppmS5 ++ ZpppmS6 ++ ZpppmS7
 def ZpppmCnf : List Cl := [
 [5,7],
 [3,4],

@@ -104,10 +104,6 @@ def Z53Cert (p q r d e f o3 : ℝ) : Prop :=
     0 ≤ -((p - d) * r + (r - f) * p + (q - e) * r + (r - f) * (q - 1)) + l1 * (1 - o3) +
       l4 * ((d - 1) * o3 + f + e * o3)
 
-/-- `Z53Cert` at `x`. SAMPLED (named hypothesis). -/
-def Z53Shape (x : Fin 7 → ℝ³) : Prop :=
-  Z53Cert (oblX0 x 3) (oblX2 x 3) (oblX6 x 3) (oblX0 x 5) (oblX2 x 5) (oblX6 x 5) (omega3 x)
-
 private theorem hv7_of (h7 : Cell2LC.Vv x < Cell2LC.Uu x * omega3 x) :
     ⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ <
       omega3 x * (⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫) := by
@@ -117,100 +113,5 @@ private theorem hv7_of (h7 : Cell2LC.Vv x < Cell2LC.Uu x * omega3 x) :
     rw [Cell2LC.Uu, show x 6 - x 0 = (x 6 - x 1) - (x 0 - x 1) by abel, inner_sub_right,
       real_inner_comm (x 0 - x 1) (x 6 - x 1)]
   rw [hV, hU] at h7; linarith
-
-/-- **`z1 < z6` at `b = x3 - x2`**, unconditionally on the R16 tie (no `n8row`, no shape sign). -/
-theorem z16_b (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
-    (htie : ⟪x 0 - x 1, x 6 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫) (hq : oblX2 x 3 ≤ 1)
-    (hpr : 1 ≤ oblX0 x 3 + oblX6 x 3) (h7 : Cell2LC.Vv x < Cell2LC.Uu x * omega3 x) :
-    ⟪x 1, x 3 - x 2⟫ < ⟪x 6, x 3 - x 2⟫ := by
-  have T := T24.M4.type24OfFac F
-  have hr : 0 < oblX6 x 3 := T.X6_pos (v := 3) (by decide)
-  have hp : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)
-  have hq0 : 0 < oblX2 x 3 := T.X2_pos (v := 3) (by decide)
-  have hx := Minimality.H24.SAT.inj_of_fac F
-  have hG22 : 0 < ⟪x 6 - x 1, x 6 - x 1⟫ :=
-    real_inner_self_pos.mpr (sub_ne_zero.mpr (hx.ne (show (6 : Fin 7) ≠ 1 by decide)))
-  have h3 := Minimality.Cell2LC.hrep x F 3
-  set e0 := x 0 - x 1; set e2 := x 2 - x 1; set e6 := x 6 - x 1
-  have eb : x 3 - x 2 = oblX0 x 3 • e0 + (oblX2 x 3 - 1) • e2 + oblX6 x 3 • e6 := by
-    rw [show x 3 - x 2 = (x 3 - x 1) - e2 by simp only [e2]; abel, h3]; module
-  have ho3 : oblX0 x 3 * omega3 x = oblX2 x 3 + oblX6 x 3 - 1 := by
-    unfold omega3; field_simp
-  have key := z61_uncond (G00 := ⟪e0, e0⟫) (G22 := ⟪e6, e6⟫) (h02 := -⟪e0, e6⟫) hG22
-    (neg_nonneg.2 hO.2.1) hp hq hr (by linarith) ho3 (by nlinarith [real_inner_mul_inner_self_le e0 e6])
-    (by have := hv7_of h7; linarith)
-  have e : ⟪e6, x 3 - x 2⟫ = oblX0 x 3 * ⟪e0, e6⟫ + (oblX2 x 3 - 1) * ⟪e2, e6⟫ + oblX6 x 3 * ⟪e6, e6⟫ := by
-    rw [eb]
-    simp only [inner_add_right, real_inner_smul_right, real_inner_comm e0 e6, real_inner_comm e2 e6]
-  have : ⟪x 6 - x 1, x 3 - x 2⟫ = ⟪x 6, x 3 - x 2⟫ - ⟪x 1, x 3 - x 2⟫ := inner_sub_left _ _ _
-  rw [← htie] at e
-  nlinarith
-
-/-- **`z5 < z3` at `b = x3 - x2`** on the R16 tie (`h7`, `hole4`, `Z53Shape`; no `n8row`). -/
-theorem z53_b (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x)
-    (htie : ⟪x 0 - x 1, x 6 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫)
-    (h7 : Cell2LC.Vv x < Cell2LC.Uu x * omega3 x) (hS : Z53Shape x) :
-    ⟪x 5, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ := by
-  obtain ⟨-, hG00, hG11, hG22, h01, h02⟩ := A585.slice_data F hO
-  obtain ⟨c11, l1, l4, hl1, hl4, c00, c22, c01, c02⟩ := hS
-  have hv7 := hv7_of h7
-  have h3 := Minimality.Cell2LC.hrep x F 3
-  have h5 := Minimality.Cell2LC.hrep x F 5
-  set e0 := x 0 - x 1; set e2 := x 2 - x 1; set e6 := x 6 - x 1
-  set p := oblX0 x 3; set q := oblX2 x 3; set r := oblX6 x 3
-  set d := oblX0 x 5; set e := oblX2 x 5; set f := oblX6 x 5
-  have eb : x 3 - x 2 = p • e0 + (q - 1) • e2 + r • e6 := by
-    rw [show x 3 - x 2 = (x 3 - x 1) - e2 by simp only [e2]; abel, h3]; module
-  have e35 : x 3 - x 5 = (p - d) • e0 + (q - e) • e2 + (r - f) • e6 := by
-    rw [show x 3 - x 5 = (x 3 - x 1) - (x 5 - x 1) by abel, h3, h5]; module
-  have hv7' : ⟪e0, e0⟫ - ⟪e0, e6⟫ < omega3 x * (⟪e6, e6⟫ - ⟪e0, e6⟫) := hv7
-  have key := z53_core0 (p := p) (q := q) (r := r) (d := d) (e := e) (f := f) (G02 := ⟪e0, e6⟫) hG00 hG11 hG22 h01
-    (htie ▸ h02) hv7' (by have := A585.hole5_frame F hR; rw [htie] at this ⊢; exact this) hl1 hl4 c00 c11 c22 c01 c02
-  have ip : ⟪x 3 - x 5, x 3 - x 2⟫ = (p - d) * p * ⟪e0, e0⟫ + ((p - d) * (q - 1) + (q - e) * p) * ⟪e0, e2⟫ +
-      (q - e) * (q - 1) * ⟪e2, e2⟫ + ((p - d) * r + (r - f) * p) * ⟪e0, e6⟫ +
-      ((q - e) * r + (r - f) * (q - 1)) * ⟪e2, e6⟫ + (r - f) * r * ⟪e6, e6⟫ := by
-    rw [e35, eb]
-    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-      real_inner_comm e0 e2, real_inner_comm e0 e6, real_inner_comm e2 e6]
-    ring
-  have : ⟪x 3 - x 5, x 3 - x 2⟫ = ⟪x 3, x 3 - x 2⟫ - ⟪x 5, x 3 - x 2⟫ := inner_sub_left _ _ _
-  rw [← htie] at ip
-  linarith
-
-/-- **`slice_u36'`**: as `U36.slice_u36` with `S2`, `n8row` and the `z1 < z6` shape sign removed; the shape
-hypothesis is only `Z53Shape` (for `z5 < z3`). -/
-theorem slice_u36 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x)
-    (htie : ⟪x 0 - x 1, x 6 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫)
-    (h7 : Cell2LC.Vv x < Cell2LC.Uu x * omega3 x) (hq : oblX2 x 3 ≤ 1) (hpr : 1 ≤ oblX0 x 3 + oblX6 x 3)
-    (hS : Z53Shape x) (h05 : 0 < ⟪x 5 - x 0, x 3 - x 2⟫) : Gen.LexAny F := by
-  rw [inner_sub_left] at h05
-  exact U36.e23_lexAny F hq (by linarith) (z53_b F hO hR htie h7 hS) (z16_b F hO htie hq hpr h7)
-
-/-- **`sig6neg_rupert6`**: `U36.sig6neg_rupert5` with `U36Shape` replaced by `Z53Shape`. -/
-theorem sig6neg_rupert6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hO : OB1 x) (hC : T24.CbarIn x)
-    (hR : LC126Red.HoleRows x) (hq : TailK2Close.Yf x 3 1 ≤ 1) (hr : TailK2Close.Yf x 3 2 < 1)
-    (hpr : 1 ≤ TailK2Close.Yf x 3 0 + TailK2Close.Yf x 3 2)
-    (htie : ⟪x 0 - x 1, x 6 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫)
-    (hR16 : LC126Red.R16 ⟪F.N 2, FootView126.V126 x⟫ ⟪F.N 3, FootView126.V126 x⟫
-      ⟪F.N 4, FootView126.V126 x⟫ ⟪F.N 6, FootView126.V126 x⟫ ⟪F.N 8, FootView126.V126 x⟫
-      (FootView126.h126 x 5))
-    (hσ : ⟪F.N 6, x 0 - x 6⟫ < 0) (ha : oblX0 x 4 < 1) (hab : 1 ≤ oblX0 x 4 + oblX2 x 4)
-    (h2 : Cell2LC.Uu x < omega5 x * Cell2LC.Vv x) (h7 : Cell2LC.Vv x < Cell2LC.Uu x * omega3 x)
-    (hS : A585.A585Shape x) (hS' : Z53Shape x)
-    (hsplit : AxM.LC016Rows F ∨ 0 < ⟪x 5 - x 2, x 4 - x 0⟫ ∨ A589.L235Rows F ∨ A589.L235Rows5 F ∨
-      0 < ⟪x 5 - x 0, x 3 - x 2⟫) :
-    Gen.LexAny F ∨ Gen.SplitAny F ∨ LCTriAny F := by
-  rcases hsplit with h | h | h | h | h05
-  · exact A589.sig6neg_rupert4 F hs ht hx3 hO hC hR hq hr hpr htie hR16 hσ ha hab h2 h7 hS (Or.inl h)
-  · exact A589.sig6neg_rupert4 F hs ht hx3 hO hC hR hq hr hpr htie hR16 hσ ha hab h2 h7 hS (Or.inr (Or.inl h))
-  · exact A589.sig6neg_rupert4 F hs ht hx3 hO hC hR hq hr hpr htie hR16 hσ ha hab h2 h7 hS
-      (Or.inr (Or.inr (Or.inl h)))
-  · exact A589.sig6neg_rupert4 F hs ht hx3 hO hC hR hq hr hpr htie hR16 hσ ha hab h2 h7 hS
-      (Or.inr (Or.inr (Or.inr h)))
-  · have hy := TailK1aClose.yf_obl F 3
-    have hq' : oblX2 x 3 ≤ 1 := by rw [← hy.2.1]; exact hq
-    have hpr' : 1 ≤ oblX0 x 3 + oblX6 x 3 := by rw [← hy.1, ← hy.2.2]; exact hpr
-    exact Or.inl (slice_u36 F hO hR htie h7 hq' hpr' hS' h05)
 
 end Minimality.U36b

@@ -130,55 +130,6 @@ structure K1cLits' (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ) : Prop where
   hQq : 0 < (Y 4 0 + Y 4 1 + Y 4 2 - 1) -
     t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2))
 
-/-- **K1c closer, `hl3` derived.**  `hQ` = `not Q45HalfPred F` (named; to be supplied from the tail
-context).  `hY1`, `hY2` (cell boundaries) are still hypotheses. -/
-theorem isRupert_tailK1c' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (C : TailCtx x F s t) (hC : ClassC x F) (L : K1cLits' (Yf x) s t)
-    (hQ : ¬ Q45HalfPred F)
-    (hY1 : Yf x 4 1 * (1 - Yf x 3 2) - Yf x 3 1 * (1 - Yf x 4 2) ≠ 0)
-    (hY2 : (1 - Yf x 4 0) * (1 - Yf x 3 2) - Yf x 4 2 * Yf x 3 0 ≠ 0)
-    (hf2 : 0 < ⟪F.N 2, x 3 - x 6⟫) : IsRupert (Finset.univ.image x) := by
-  have hE := frameE_det_ne_of_fac F
-  have H : Facts (Yf x) s t := C.facts
-  have hr1 := r_lt_one_of_classC hC
-  have hd4 := facts_d4x H
-  have hd0 := facts_d0x H
-  have hb2 := facts_b2x H
-  have hgdet : (Matrix.of ![Yf x 4 - Yf x 0, Yf x 6 - Yf x 0, Yf x 3 - Yf x 2]).det < 0 := C.hg
-  have hg : gf (Yf x 3) (Yf x 4) < 0 := by
-    have h := hgdet
-    rw [det_eq_dt, H.hY0, H.hY2, H.hY6] at h
-    exact h
-  have hkW : 0 < kWf (Yf x 3) (Yf x 4) := by
-    rw [kW_eq]; nlinarith [mul_pos H.p32 (neg_pos.2 hb2)]
-  have hLamDf : 0 ≤ LamDf (Yf x 3) (Yf x 4) (Yf x 5) := by
-    have h := L.hLamD
-    unfold LamD aD at h
-    rw [det_eq_dt, det_eq_dt, H.hY0, H.hY2, H.hY6] at h
-    exact h
-  obtain ⟨_, hlam⟩ := lam_pos (facts_hxx H) hd0 hd4 H.p41 H.p31 H.ht hLamDf
-  have hs1 : s < 1 := K1c_s_lt_one (facts_hxx H) L.hD0 hkW hlam hr1 hd4
-  have hrc : Yf x 3 2 < Yf x 4 2 := by
-    by_contra hn; push Not at hn
-    nlinarith [mul_pos H.p42 (sub_pos.2 L.hpa), mul_nonneg H.p40.le (sub_nonneg.2 hn),
-      L.hA]
-  have hl3 := l3_pos hE H C.hx3 hs1 hQ L.hpa hrc
-  exact isRupert_tailK1c C hC
-    ⟨L.hA, L.hpa, L.hD0, L.hLamD, hl3, hY1, hY2, L.hLam2, L.h1, L.h2, L.h3, L.h4, L.hQq⟩ hf2
-
 /-! ### Satisfiability: the exact K1c witness `YS461` of `TailK1cClose` -/
-
-theorem K1cLits'_YS : K1cLits' YS461 (4077/25000) (1542/625) := by
-  have h := K1cLits_YS
-  exact ⟨h.hA, h.hpa, h.hD0, h.hLamD, h.hLam2, h.h1, h.h2, h.h3, h.h4, h.hQq⟩
-
-theorem YS461_ne :
-    YS461 4 1 * (1 - YS461 3 2) - YS461 3 1 * (1 - YS461 4 2) ≠ 0 ∧
-    (1 - YS461 4 0) * (1 - YS461 3 2) - YS461 4 2 * YS461 3 0 ≠ 0 :=
-  ⟨K1cLits_YS.hY1, K1cLits_YS.hY2⟩
-
-/-- the real-level `l3`, `s < 1` facts hold at the witness: `s = 4077/25000 < 1`, `l3 > 0`. -/
-theorem YS461_l3 : 0 < l3f (YS461 3) (YS461 4) ∧ (4077/25000 : ℝ) < 1 :=
-  ⟨K1cLits_YS.hl3, by norm_num⟩
 
 end Minimality.TailK1cClose2

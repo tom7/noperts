@@ -891,11 +891,6 @@ theorem cover11 (W : WD x F) (hcl : ¬ Closes F) : Cover11 (B5 x) (B4 x) (pp x) 
     exact hcl (genIII W (by linarith [le_max_left (pp x) (ys F)]) (by linarith [le_max_right (pp x) (ys F)])
       g hn.1 hn.2)
 
-theorem cover11_or (W : WD x F) : Closes F ∨ Cover11 (B5 x) (B4 x) (pp x) (ys F) := by
-  by_cases h : Closes F
-  · exact Or.inl h
-  · exact Or.inr (cover11 W h)
-
 /-! ## (4) the wrapper -/
 
 /-- the `WallN2Edges` hypotheses, as a predicate -/

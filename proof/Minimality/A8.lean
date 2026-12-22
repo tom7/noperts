@@ -49,9 +49,7 @@ public import Minimality.Type24ViewCell
 public import Minimality.RCell24
 public import Minimality.ViewP
 public import Minimality.ResidueRWindow
-public import Minimality.G10Cells2
 public import Minimality.G12CellC
-public import Minimality.G12CellC2
 
 @[expose] public section
 
@@ -362,11 +360,6 @@ theorem boxL2_boxR2_false {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDo
     (hL2 : BoxL2 x F) (hR2 : BoxR2 x F) : False :=
   n7_pos_pos_false hCR hL2.2 hR2.2
 
-/-- **`P11bT3Small` is proved.** -/
-theorem p11bT3Small : OpenFiftyEight.P11bT3Small := by
-  intro x F s t hCR _ hL2 hR2
-  exact (boxL2_boxR2_false hCR hL2 hR2).elim
-
 /-- **`ChainTailG11b_rem7` is proved** (no G11b residue). -/
 theorem g11b_closed : ChainTails12.ChainTailG11b_rem7 := by
   intro x F s t hCR _ hL2 hR2
@@ -391,10 +384,6 @@ theorem type24_open_of_open58NoG11b (h : Open58NoG11b) :
         (Minimality.G11bN3Close.g10RN7Rem3_of_rem4 a1))) a2,
     g11b_closed, g12,
     Minimality.G13Corner9Proof.chainTailG13_leaf2_of_props13' g12.1 g12.2 g13.1 g13.2.1 g13.2.2⟩
-
-/-- `Open58` implies the new statement (it is weaker). -/
-theorem open58NoG11b_of_open58 (h : OpenFiftyEight.Open58) : Open58NoG11b :=
-  ⟨h.1, h.2.2.1, h.2.2.2⟩
 
 /-! ### Package (2): `C → r ≤ 1 → L1 ∧ 1 ≤ h4 ∧ 1 < h3 ∧ 1 < h5` -/
 
@@ -840,28 +829,6 @@ theorem boxL1a_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
     nlinarith [mul_pos hs (show 0 < Yf x 4 0 + Yf x 4 1 - 1 by linarith),
       mul_pos ht (show 0 < Yf x 5 0 + Yf x 5 1 - 1 by linarith)]
 
-/-- Mirror: `BoxR1a ↔ ⟪N7', V012'⟫ ≤ 0 ∧ d + f > 1`. -/
-theorem boxR1a_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) :
-    BoxR1a x F ↔ ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫ ≤ 0 ∧ 1 < Yf x 5 0 + Yf x 5 2 := by
-  have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
-  obtain ⟨y40, y41, -⟩ := G13Q.yf_pi24_swapQ F 4 5 rfl
-  unfold BoxR1a
-  rw [boxL1a_iff hCR', y40, y41]
-
-/-- On `C ∧ r ≤ 1`: `BoxL1a ↔ a + b > 1`. -/
-theorem boxL1a_iff_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hr : Yf x 3 2 ≤ 1) : BoxL1a x F ↔ 1 < Yf x 4 0 + Yf x 4 1 := by
-  rw [boxL1a_iff hCR]
-  exact ⟨fun h => h.2, fun h => ⟨n7V_nonpos hCR hr, h⟩⟩
-
-/-- On `C ∧ q ≤ 1`: `BoxR1a ↔ d + f > 1`. -/
-theorem boxR1a_iff_of_q_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hq : Yf x 3 1 ≤ 1) : BoxR1a x F ↔ 1 < Yf x 5 0 + Yf x 5 2 := by
-  have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
-  obtain ⟨-, -, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
-  rw [boxR1a_iff hCR]
-  exact ⟨fun h => h.2, fun h => ⟨n7V_nonpos hCR' (by rw [y32]; exact hq), h⟩⟩
-
 end Box
 
 /-! ### A8 (5): `C ∧ L1b → (r > 1 ∧ RN7) ∨ (r ≤ 1 ∧ FlatL)` -/
@@ -927,27 +894,6 @@ theorem flat5 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t
     exact hR' (cell_core_weak (sym24 F) hCR' P'.1 hR1' (by rw [y31]; exact hr) (by rw [y50]; exact ha)
       P'.2.2.2 h4)
 
-/-- **A8 corollary of (5)**: `C ∧ L1b ∧ R1b → FlatL ∨ FlatR`. -/
-theorem flatL_or_flatR {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL : BoxL1b x F) (hRb : BoxR1b x F) : FlatL x ∨ FlatR x := by
-  have hCR' := coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
-  obtain ⟨-, -, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
-  rcases flat5 hCR hL with ⟨hr, -⟩ | ⟨-, hf⟩
-  · rcases flat5 hCR' hRb with ⟨hq, -⟩ | ⟨-, hf'⟩
-    · rw [y32] at hq
-      rcases Cell3.coreRest_q_le_or_r_le hCR with h | h
-      · exact absurd h (not_le.2 hq)
-      · exact absurd h (not_le.2 hr)
-    · exact Or.inr ((flatR_iff_mirror F).1 hf')
-  · exact Or.inl hf
-
-/-- In particular the tie-tie corner needs `G12 = 0` and (`G02 = 0` or `G01 = 0`). -/
-theorem tieTie_gram_zero {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL : BoxL1b x F) (hRb : BoxR1b x F) : Gm x 1 2 = 0 ∧ (Gm x 0 2 = 0 ∨ Gm x 0 1 = 0) := by
-  rcases flatL_or_flatR hCR hL hRb with h | h
-  · exact ⟨h.2.2, Or.inl h.2.1⟩
-  · exact ⟨h.2.2, Or.inr h.2.1⟩
-
 end Flat
 
 /-! ### A8 §4: sign cuts -/
@@ -965,51 +911,6 @@ theorem gdet'_neg_of_r {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomai
     (hr : 1 < Yf x 3 2) : MidAssembly.gdet (x ∘ pi24) < 0 := by
   by_contra h
   exact G10DUWire.notRupert_of_coreRest hCR (Cell3.piece2 hCR hr (not_lt.1 h))
-
-/-- `gdet x = b (p + r) - (q - 1)(a + c - 1)`. -/
-theorem gdet_yf (F : S0xFac 9 s0x_S24 x) :
-    MidAssembly.gdet x = Yf x 4 1 * (Yf x 3 0 + Yf x 3 2) - (Yf x 3 1 - 1) * (Yf x 4 0 - 1 + Yf x 4 2) := by
-  have hE := T24.TailCerts.frameE_det_ne_of_fac F
-  exact ResidueRWindow.gdet_unfold ⟨T24.TailCerts.frameY_0 hE, T24.TailCerts.frameY_1,
-    T24.TailCerts.frameY_2 hE, T24.TailCerts.frameY_6 hE⟩
-
-/-- **A8 §4**: `C ∧ q > 1 ⟹ t4 < t6` (equivalent to `gdet x < 0`). -/
-theorem t4_lt_t6 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hq : 1 < Yf x 3 1) : W7Circle.t4 x < W7Circle.t6 x := by
-  have hg := gdet_neg_of_q hCR hq
-  rw [gdet_yf F] at hg
-  have hC := ChainTails3.cbarIn_of_coreRestDomain hCR
-  have hE := T24.TailCerts.frameE_det_ne_of_fac F
-  have hob3 := T24.TailCerts.frameY_eq_obl hE 3
-  have hob4 := T24.TailCerts.frameY_eq_obl hE 4
-  have hp : 0 < Yf x 3 0 := G11bN3Close.n3c_p3_pos F
-  have hb : 0 < Yf x 4 1 := by
-    rw [show Yf x 4 1 = oblX2 x 4 by simp [Yf, hob4]]
-    exact (T24.M4.type24OfFac F).X2_pos (v := 4) (by decide)
-  have ho3 : omega3 x = (Yf x 3 1 + Yf x 3 2 - 1) / Yf x 3 0 := by simp [omega3, Yf, hob3]
-  have ho4 : omega4 x = (Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1 := by simp [omega4, Yf, hob4]
-  have e3 : Yf x 3 0 * omega3 x = Yf x 3 1 + Yf x 3 2 - 1 := by rw [ho3]; field_simp
-  have e4 : Yf x 4 1 * omega4 x = Yf x 4 0 + Yf x 4 2 - 1 := by rw [ho4]; field_simp
-  have h4 : 0 < 1 + omega4 x := by linarith [hC.2.1]
-  rw [W7Circle.t4, W7Circle.t6, div_lt_div_iff₀ h4 hp]
-  have key : Yf x 4 1 * ((Yf x 3 1 - 1) * (1 + omega4 x) - (1 + omega3 x) * Yf x 3 0) =
-      -(Yf x 4 1 * (Yf x 3 0 + Yf x 3 2) - (Yf x 3 1 - 1) * (Yf x 4 0 - 1 + Yf x 4 2)) := by
-    linear_combination (Yf x 3 1 - 1) * e4 - Yf x 4 1 * e3
-  have : 0 < Yf x 4 1 * ((Yf x 3 1 - 1) * (1 + omega4 x) - (1 + omega3 x) * Yf x 3 0) := by
-    rw [key]; linarith
-  have := pos_of_mul_pos_right this hb.le
-  linarith
-
-/-- **A8 §4**: `C ∧ q > 1 ⟹ tstar = t4` and `(x5 - x0)·w7(t4) ≤ 0` (`cell_dgt1_rupert`). -/
-theorem z5_le_z0_of_q {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hq : 1 < Yf x 3 1) :
-    G10Core2.tstar x = W7Circle.t4 x ∧ W7Mid.zt x (W7Circle.t4 x) 5 ≤ W7Mid.zt x (W7Circle.t4 x) 0 := by
-  have ht : G10Core2.tstar x = W7Circle.t4 x := min_eq_left (t4_lt_t6 hCR hq).le
-  refine ⟨ht, ?_⟩
-  rw [← ht]
-  by_contra h
-  exact G10DUWire.notRupert_of_coreRest hCR
-    (G10Core5.cell_dgt1_rupert F hCR hq (G10Cells2.hpos_of_hole F hCR) (not_le.1 h))
 
 /-- **A8 §4**: `λ = LamD (Yf) ≥ 0` on all of `CoreRestDomain` (`TailLam2Neg.tail_lam_neg_rupert'`). -/
 theorem lamD_nonneg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) :
@@ -1051,36 +952,8 @@ end Tail
 
 section G12Sub
 
-/-- **A8 §3**: on `C ∧ R2`, the mirror signs `N3'·u' > 0` and `(y3 - y2)·u' < 0` (`u' = wvec y`, `y = x ∘ pi24`)
-are incompatible (`G12CellC2.rupert_of_condsB` at the mirror; no `w ≤ 1`, no `H3'` hypothesis). -/
-theorem g12_sub_closed {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hR2 : BoxR2 x F)
-    (h3 : 0 < ⟪(sym24 F).N 3, G12CellC.wvec (x ∘ pi24)⟫)
-    (h32 : ⟪(x ∘ pi24) 3, G12CellC.wvec (x ∘ pi24)⟫ < ⟪(x ∘ pi24) 2, G12CellC.wvec (x ∘ pi24)⟫) : False := by
-  have hR := G10DUWire.notRupert_of_coreRest hCR
-  have hCR' := G13Assembly2.coreRest_mirror hCR hR
-  have hq := q_gt_of_n7'_pos hCR hR2.2
-  obtain ⟨-, -, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
-  have hS := G12CellC.inner_x3_x2 (sym24 F)
-  have hc : G12CellC2.CellCCondsB (x ∘ pi24) (sym24 F) :=
-    ⟨by linarith, Or.inl ⟨by rw [y32]; exact hq, h3⟩⟩
-  exact G10DUWire.notRupert_of_coreRest hCR' (G12CellC2.rupert_of_condsB (sym24 F)
-    (T24.chamber24_of_hole hCR') hCR'.1 (ChainTails3.cbarIn_of_coreRestDomain hCR') hR2 hc)
-
 end G12Sub
 
 /-! ### `P10Rem2` without the `N7'` half of `R1a` -/
-
-/-- `P10Rem2Small` with `BoxR1a` replaced by `d + f > 1`. -/
-def P10Rem2Smaller : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxL1a x F → 1 < Yf x 5 0 + Yf x 5 2 → 1 < Yf x 3 2 → Yf x 4 0 ≤ 1 → False
-
-theorem p10Rem2Small_iff : P10Rem2Small ↔ P10Rem2Smaller := by
-  constructor
-  · intro h x F s t hCR hL hdf hr ha
-    have hq : Yf x 3 1 ≤ 1 := (Cell3.coreRest_q_le_or_r_le hCR).resolve_right (not_le.2 hr)
-    exact h x F s t hCR hL ((boxR1a_iff_of_q_le hCR hq).2 hdf) hr ha
-  · intro h x F s t hCR hL hR hr ha
-    exact h x F s t hCR hL ((boxR1a_iff hCR).1 hR).2 hr ha
 
 end Minimality.A8

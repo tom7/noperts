@@ -17,7 +17,6 @@ Carbon A133 vertex-difference letters on the J0 pieces: D23^- (metric-free on it
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -25,7 +24,6 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
-
 
 /-! A133 CHECK J: Carbon's vertex-difference letters D23^-, D23^+, D36^+, D36^-, D06^-, D03^-, D03^+ (A133 CHECK J).
 Common hypotheses = the J0 sampler's: nine facets strict, `J64RA64w`, decomposition `x3 - x0 = s (x4 - x0) + t (x5 - x0)`, `0 < s`, `0 < t`, `1 < s + t`.
@@ -954,7 +952,6 @@ theorem a133_D03m (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     ⟨hf0, hf1, hf2, hf4, hf5, hf6, hf7, hf8⟩ [] trivial [(3, false)] hl3
     [[(4, 6)], [(6, 2)], [(2, 5)], [(5, 0)]] ⟨l46, l62, l25, l50⟩ (by decide)
 
-
 def a133_D23p_L : Fin 3 → Lev := ![Lev.pair 2 3, Lev.pair 2 0, Lev.pair 0 1]
 def a133_D23p_Rim : ZMod 4 → Fin 7 := ![0, 5, 3, 6]
 
@@ -1009,20 +1006,6 @@ theorem a133_D23p_realB (s t Q0 Q3 Q5 : ℝ) (hs : 0 < s) (ht0 : 0 < t) (ht1 : 1
   · by_contra h
     push Not at h
     nlinarith [mul_le_mul_of_nonneg_left h ht0.le]
-
-theorem a133_D23p_realCD (s t Q0 Q3 Q5 : ℝ) (ht0 : 0 < t)
-    (hK : t * Q5 = Q3 + (s + t - 1) * Q0) (ha : ¬ ((s + t - 1) * Q0 < (t - 1) * Q3))
-    (ha' : (s + t - 1) * Q0 ≠ (t - 1) * Q3) (hb : ¬ (Q3 < (1 - s) * Q0)) (hb' : Q3 ≠ (1 - s) * Q0) :
-    Q0 < Q5 ∧ Q3 < Q5 := by
-  constructor
-  · by_contra h
-    push Not at h
-    have h1 : Q3 ≤ (1 - s) * Q0 := by nlinarith [mul_le_mul_of_nonneg_left h ht0.le]
-    exact absurd (le_antisymm h1 (not_lt.1 hb)) hb'
-  · by_contra h
-    push Not at h
-    have h1 : (s + t - 1) * Q0 ≤ (t - 1) * Q3 := by nlinarith [mul_le_mul_of_nonneg_left h ht0.le]
-    exact absurd (le_antisymm h1 (not_lt.1 ha)) ha'
 
 theorem a133_D23p_f1 (F : S0xFac 9 s0x_S24 x) (hb3 : 1 < oblX2 x 3) : 0 < ⟪F.N 1, x 2 - x 3⟫ := by
   have T := type24OfFac F
@@ -1301,6 +1284,5 @@ theorem a133_D03p (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
      a133_D03p_c52 F ht0 hz2 i2A i2B i5A i5B,
      a133_D03p_c26 F hz1 i2A i2B i6A i6B,
      a133_D03p_c64 F hC i6A i6B i6C⟩ (by decide)
-
 
 end Minimality.T24.OSpec

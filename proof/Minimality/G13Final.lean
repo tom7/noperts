@@ -144,18 +144,6 @@ theorem r_gt_c_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
 
 /-! ### 3. The slivers are empty -/
 
-theorem g13WeakNoAltSliver_proof : G13WeakNoAltSliver := by
-  intro x F s t hh hb _ hrc _ _
-  have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
-  exact absurd (r_gt_c_of_b1 F hh.1 hR hb).2 (not_lt.mpr hrc.le)
-
-theorem g13WeakNoAltSliver'_proof : G13WeakNoAltSliver' := by
-  intro x F s t hh hb _ hrc _ _
-  have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
-  have hCRm := coreRest_mirror hh.1 hR
-  have hR' : ¬ IsRupert (univ.image (x ∘ pi24)) := fun h => hR (isRupert_of_comp_pi24 h)
-  exact absurd (r_gt_c_of_b1 (sym24 F) hCRm hR' hb).2 (not_lt.mpr hrc.le)
-
 /-! ### 4. NoTwoMax5 -/
 
 /-- Case I of A371 sec. 1 without the hypothesis `W3 ≤ W2` (needs `c ≤ r`). -/
@@ -344,15 +332,5 @@ theorem g13Props_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
   ⟨g13WeakNoAlt_of_b1 F hCR hR hb, g13NoTwoMax5_of_b1 F hCR hR hb⟩
 
 /-! ### 6. Assembly -/
-
-theorem chainTailG13_leaf2_of_props6 (hL : G13TieB1L_open2) (hR : G13TieB1R_open2) :
-    ChainTailG13_leaf2 := by
-  refine chainTailG13_leaf2_of_props4 ?_ ?_ hL hR
-  · intro x F s t hh hb _
-    exact g13Props_of_b1 F hh.1 (fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)) hb
-  · intro x F s t hh hb _
-    have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
-    exact g13Props_of_b1 (sym24 F) (coreRest_mirror hh.1 hR)
-      (fun h => hR (isRupert_of_comp_pi24 h)) hb
 
 end Minimality.G13FinalProof

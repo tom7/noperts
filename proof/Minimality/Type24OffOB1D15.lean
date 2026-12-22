@@ -233,11 +233,6 @@ theorem q45_resG_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTS F s t
   · exact Or.inl (lexAny_of_d02View_sym F hD)
   exact Or.inr ⟨h, hA, hB, hC, hD⟩
 
-/-- `Q45ResWG ⊆ Q45ResWS`. -/
-theorem q45ResWS_of_G {F : S0xFac 9 s0x_S24 x} (h : Q45ResWG F) : Q45ResWS F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  exact ⟨s, t, hs, ht, hst, hd, h.1⟩
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWG`. -/
 theorem q45_resG (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWG F := by
@@ -248,40 +243,6 @@ theorem q45_resG (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
   · rcases q45_resG_local F h with h | h
     · exact Or.inl h
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the diagonal views, Rupert form**: `OpenSpecialS` with `Q45ResWG` in place of
-`Q45ResWS`. -/
-def OpenSpecialG : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWG F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialS → OpenSpecialG` (`q45ResWS_of_G`). -/
-theorem openSpecialG_of_openSpecialS (h : OpenSpecialS) : OpenSpecialG :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWS_of_G hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialG`. -/
-theorem hole24_offOB1_G {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialG) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resG F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (after the diagonal views) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_G (h1 : OpenOB1) (h2 : OpenSpecialG) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_G hH hO h2
 
 end D15
 

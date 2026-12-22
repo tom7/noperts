@@ -439,7 +439,6 @@ theorem bs1Res2_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 <
     have h60 := bs1_h60_of F hs0 ht hdec hT hc h4
     exact hL (lexAny_of_bsView F (bsViewOK_of F hs0 ht0 hdec (bsCond_of_t1 F hs0 ht hdec hc h60 ha)))
 
-
 /-! ### The diagonal views `(x 0 - x 3, x 4 - x 5, ±N3)` on `kJ = 0` (the obtuse corner) -/
 
 /-- Rim `2 5 0 4 6` (facets `012 016 025 046 126` up, `0345 235 236 346` down). -/
@@ -574,22 +573,6 @@ theorem lexAny_of_diagB (F : S0xFac 9 s0x_S24 x) (hA : K0Aff x) (h4 : 1 ≤ oblX
       [(5, 0, .pos)] f5 [] trivial [] trivial
       [[(4, 0)], [(5, 0)], [(5, 4)], [(6, 4)], [(2, 5), (2, 6), (4, 6)]] ⟨l40, l50, q, l64, C.2 q⟩ (by decide)
 
-/-- On the obtuse corner the side conditions of both diagonal views hold: an angle `0 4 3` that is not acute puts
-`4` strictly between `3` and `0` along the diagonal `x 0 - x 3`. -/
-theorem diag_sides_of_obtuse (F : S0xFac 9 s0x_S24 x) (a : Fin 7) (ha3 : a ≠ 3) (ha0 : a ≠ 0)
-    (h : ⟪x 0 - x a, x 3 - x a⟫ ≤ 0) : 0 < ⟪x a - x 3, x 0 - x 3⟫ ∧ 0 < ⟪x 0 - x a, x 0 - x 3⟫ := by
-  have inj := (M4.type24OfFac F).inj
-  have n3 : x a - x 3 ≠ 0 := sub_ne_zero.2 (fun e => ha3 (inj e))
-  have n0 : x 0 - x a ≠ 0 := sub_ne_zero.2 (fun e => ha0 (inj e).symm)
-  have p3 := real_inner_self_pos.2 n3
-  have p0 := real_inner_self_pos.2 n0
-  have e1 : ⟪x a - x 3, x 0 - x 3⟫ = ⟪x a - x 3, x a - x 3⟫ - ⟪x 0 - x a, x 3 - x a⟫ := by
-    rw [show x 0 - x 3 = (x 0 - x a) + (x a - x 3) by abel, inner_add_right,
-      show x 3 - x a = -(x a - x 3) by abel, inner_neg_right, real_inner_comm (x 0 - x a)]; ring
-  have e2 : ⟪x 0 - x a, x 0 - x 3⟫ = ⟪x 0 - x a, x 0 - x a⟫ - ⟪x 0 - x a, x 3 - x a⟫ := by
-    rw [show x 0 - x 3 = (x 0 - x a) - (x 3 - x a) by abel, inner_sub_right]
-  exact ⟨by rw [e1]; linarith, by rw [e2]; linarith⟩
-
 /-- What a residue point satisfies on `kJ = 0` off the double wall: per diagonal view whose side condition holds,
 its quad letter fails (the lower, resp. higher, of `4, 5` along `x 0 - x 3` is not beyond its other quad
 neighbour). -/
@@ -636,49 +619,10 @@ theorem q45ResWR6_of_R3 {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4) (h5 : 1 
   exact ⟨h, s, t, hs, ht, hst, hd, k0Res2_of F h4 h5 b3 b4 hs ht hst hd (fun hK => hL (lexAny_of_k0View F hK))
     (fun hK => hL (lexAny_of_k0View_sym F hK)), bs1Res2_of F hs ht hd hL, k0DiagRes_of F h4 h5 b3 b4 hs ht hd hL⟩
 
-/-- [OPEN] **The special piece after OSPEC30, Rupert form**: `OpenSpecialR3` with `Q45ResWR6` in place of
-`Q45ResWR3` (equivalent to it: `openSpecialR6_iff_R3`). -/
-def OpenSpecialR6 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR6 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR6 ↔ OpenSpecialR3` (`q45ResWR6_of_R3` with `¬ LexAny` from `HoleFull`). -/
-theorem openSpecialR6_iff_R3 : OpenSpecialR6 ↔ OpenSpecialR3 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF =>
-      h x F hO h4 h5 b1 b2 b3 b4 (q45ResWR6_of_R3 h4 h5 b3 b4 hF.1.2.2.2.1 hr) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] `OpenSpecialR6 → OpenSpecialQU`. -/
-theorem openSpecialQU_of_R6 (h : OpenSpecialR6) : OpenSpecialQU :=
-  openSpecialQU_of_R3 (openSpecialR6_iff_R3.1 h)
-
-/-- [PROVED] Generic + special (after OSPEC30) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_R6 (h1 : OpenOB1) (h2 : OpenSpecialR6) : Open24Rupert :=
-  open24Rupert_of_split_R3 h1 (openSpecialR6_iff_R3.1 h2)
-
 end K0B
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialR6` (OSPEC30). -/
-theorem open24Rupert_of_cellCoverEmpty28_R6 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialR6) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_R3 hN (OSpec.openSpecialR6_iff_R3.1 hS)
-
-/-- [PROVED] The `E4` cell chain with `OSpec.OpenSpecialR6`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_R6 (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialR6) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_R3 hN (OSpec.openSpecialR6_iff_R3.1 hS)
-
-/-- [PROVED] The `E10` cell chain with `OSpec.OpenSpecialR6`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_R6 (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialR6) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_R3 hN (OSpec.openSpecialR6_iff_R3.1 hS)
 
 end Minimality.T24.Cell

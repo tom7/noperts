@@ -73,34 +73,9 @@ def beta (b3 b4 b5 c3 c4 c5 : ℝ) : ℝ :=
 
 /-! ### 1. Cramer & Pairing Identities -/
 
-/-- **Cramer identity:** `α • n52 + β • n26 + γ • n64 = 0`. -/
-theorem cramer_normals (b3 b4 b5 c3 c4 c5 : ℝ) :
-    alpha b3 b4 c3 c4 • n52 b3 b5 c3 c5 +
-      beta b3 b4 b5 c3 c4 c5 • n26 +
-      gamma b3 b5 c3 c5 • n64 b3 b4 c3 c4 = 0 := by
-  have z2 : ∀ c : Fin 2, c = 0 ∨ c = 1 := fun c => by fin_cases c <;> simp
-  ext i
-  rcases z2 i with rfl | rfl <;>
-    simp only [alpha, beta, gamma, n52, n26, n64, rotNormal, dq52, dq26, dq64,
-      Pi.add_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul,
-      Matrix.cons_val_zero, Matrix.cons_val_one] <;>
-    ring
-
-theorem n64_dot_dq52 (b3 b4 b5 c3 c4 c5 : ℝ) :
-    n64 b3 b4 c3 c4 ⬝ᵥ dq52 b3 b5 c3 c5 = -beta b3 b4 b5 c3 c4 c5 := by
-  simp only [n64, rotNormal, dq64, dq52, beta, dotProduct, Fin.sum_univ_two,
-    Matrix.cons_val_zero, Matrix.cons_val_one]
-  ring
-
 theorem n52_dot_dq64 (b3 b4 b5 c3 c4 c5 : ℝ) :
     n52 b3 b5 c3 c5 ⬝ᵥ dq64 b3 b4 c3 c4 = beta b3 b4 b5 c3 c4 c5 := by
   simp only [n52, rotNormal, dq52, dq64, beta, dotProduct, Fin.sum_univ_two,
-    Matrix.cons_val_zero, Matrix.cons_val_one]
-  ring
-
-theorem n64_dot_dq64 (b3 b4 c3 c4 : ℝ) :
-    n64 b3 b4 c3 c4 ⬝ᵥ dq64 b3 b4 c3 c4 = 0 := by
-  simp only [n64, rotNormal, dq64, dotProduct, Fin.sum_univ_two,
     Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
@@ -118,15 +93,6 @@ def R2a (h22 h23 : ℝ) : ℝ := h22 - h23
 def R3 (b3 b4 c3 c4 h23 h33 : ℝ) : ℝ := (b3 - b4 - 1) * h23 + (c3 - c4 + 1) * h33
 def Phi (b3 b5 c3 c5 h22 h23 h33 : ℝ) : ℝ :=
   -(b3 - b5) * h22 + ((b3 - b5) - (c3 - c5)) * h23 + (c3 - c5) * h33
-
-/-- **Exact factorization:** `α * R1 + β * R2b + γ * R3 = α * Φ`. -/
-theorem alpha_phi_factorization (b3 b4 b5 c3 c4 c5 h22 h23 h33 : ℝ) :
-    alpha b3 b4 c3 c4 * R1 b3 b5 c3 c5 h22 h23 +
-      beta b3 b4 b5 c3 c4 c5 * R2b h23 h33 +
-      gamma b3 b5 c3 c5 * R3 b3 b4 c3 c4 h23 h33 =
-      alpha b3 b4 c3 c4 * Phi b3 b5 c3 c5 h22 h23 h33 := by
-  simp only [alpha, beta, gamma, R1, R2b, R3, Phi]
-  ring
 
 /-! ### 3. Explicit `t0` Solution -/
 
@@ -202,21 +168,6 @@ theorem corner23_t0_neg_R2a {b3 b4 b5 c3 c4 c5 h22 h23 h33 : ℝ}
   linarith
 
 /-! ### 5. Canonical `t1can` Identity -/
-
-def t1can (b3 b4 b5 c3 c4 c5 : ℝ) : Fin 2 → ℝ :=
-  dq52 b3 b5 c3 c5 - dq64 b3 b4 c3 c4
-
-theorem n64_t1can (b3 b4 b5 c3 c4 c5 : ℝ) :
-    n64 b3 b4 c3 c4 ⬝ᵥ t1can b3 b4 b5 c3 c4 c5 = -beta b3 b4 b5 c3 c4 c5 := by
-  simp only [t1can, n64, rotNormal, dq64, dq52, beta, dotProduct, Fin.sum_univ_two,
-    Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
-  ring
-
-theorem n52_t1can (b3 b4 b5 c3 c4 c5 : ℝ) :
-    n52 b3 b5 c3 c5 ⬝ᵥ t1can b3 b4 b5 c3 c4 c5 = -beta b3 b4 b5 c3 c4 c5 := by
-  simp only [t1can, n52, rotNormal, dq52, dq64, beta, dotProduct, Fin.sum_univ_two,
-    Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
-  ring
 
 /-! ### 6. Concrete Satisfiability Check (`thin1`-like rationals) -/
 

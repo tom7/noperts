@@ -20,47 +20,6 @@ def rimN : ZMod 5 → Fin 7 := ![0, 4, 6, 2, 5]
 theorem rimN_inj : Function.Injective rimN := by decide
 theorem rimN_cyc : S0xCycUD s0x_S24 rimN {3, 6, 7, 8} {0, 1, 2, 4, 5} := by decide +kernel
 
-theorem key_rimN (w : ℝ³) (i : ZMod 5) :
-    ![0, ⟪x 4 - x 0, w⟫, ⟪x 6 - x 0, w⟫, ⟪x 2 - x 0, w⟫, ⟪x 5 - x 0, w⟫] i =
-      ⟪x (rimN i), w⟫ - ⟪x 0, w⟫ := by
-  rcases cases5 i with rfl | rfl | rfl | rfl | rfl <;> simp [rimN, inner_sub_left]
-
-/-- pure order lemma: (6a) or (6b) with `b5 > 0` gives strict unimodality of `0, b4, b6, b2, b5`. -/
-theorem robUni05 {b2 b4 b5 b6 : ℝ} (hb5 : 0 < b5) (h46 : b4 < b6)
-    (h : b6 < b2 ∨ b5 < b2) : RobUni (fun i : ZMod 5 => ![0, b4, b6, b2, b5] i) := by
-  apply ru5_of
-  rcases h with h | h <;> rcases lt_or_ge b4 0 with h4 | h4 <;>
-    rcases lt_or_ge b5 b2 with h5 | h5 <;> rcases lt_or_ge b6 b2 with h6 | h6 <;>
-    (repeat' apply And.intro) <;> (rintro ⟨e1, e2, e3, e4⟩; linarith)
-
-theorem sector05_lexAny (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hs : s ≤ 1)
-    (h5 : ⟪F.N 5, x 5 - x 0⟫ < 0) (h7 : 0 < ⟪F.N 7, x 5 - x 0⟫)
-    (h46 : ⟪x 4 - x 0, x 5 - x 0⟫ < ⟪x 6 - x 0, x 5 - x 0⟫)
-    (h : ⟪x 6 - x 0, x 5 - x 0⟫ < ⟪x 2 - x 0, x 5 - x 0⟫ ∨
-      ⟪x 5 - x 0, x 5 - x 0⟫ < ⟪x 2 - x 0, x 5 - x 0⟫) : Gen.LexAny F := by
-  refine VVFree.lexAny_of_lexView F (by norm_num) rimN_inj rimN_cyc (x 5 - x 0) (x 4 - x 0)
-    (-(x 2 - x 0)) ?_ ?_ (robUni_rel _ _ (fun i => key_rimN _ i) (robUni05 (inner_F5_pos F) h46 h))
-  · intro t' ht'
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht'
-    rcases ht' with rfl | rfl | rfl | rfl
-    · exact lp_tie2 (f5_n3 F) (f4_n3 F) (by rw [inner_neg_right]; linarith [C2Up025.e_n3 F])
-    · exact lp_pos (f5_n6 F)
-    · exact lp_pos h7
-    · obtain ⟨-, h2, h3⟩ := n8_F5_sign F hx3 ht
-      rcases hs.lt_or_eq with h' | h'
-      · exact lp_pos (h2 h')
-      · exact lp_tie (h3 h') (n8_F4_pos F)
-  · intro t' ht'
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht'
-    rcases ht' with rfl | rfl | rfl | rfl | rfl
-    · exact lp_neg (f5_n0 F)
-    · exact lp_neg (f5_n1 F)
-    · exact Or.inr ⟨by rw [f5_n2 F, neg_zero], Or.inl (neg_pos.2 (f4_n2 F))⟩
-    · exact lp_neg (f5_n4 F)
-    · exact lp_neg h5
-
-
 /-! ## 2. gate (23): `i > k ∧ K <= L => LexAny` via (B6, -B), rim 01234 -/
 
 /-- scalar core.  `aa=<A,A>, ab=<A,B>, ac=<A,C>, bb, bc, cc` with `A=x0-x1, B=x2-x1, C=x6-x1`
@@ -173,7 +132,6 @@ theorem gate23_lexAny (F : S0xFac 9 s0x_S24 x) (p q r w : ℝ)
     · simp only [c1, c2]; exact ll_of_lt (by linarith)
     · simp only [c2, c3]; exact ll_of_le_tie (by linarith) (by linarith)
 
-
 /-! ## 3. sector 125 with tilts (N, E, M) -/
 
 def rimW : ZMod 5 → Fin 7 := ![1, 2, 5, 3, 6]
@@ -252,7 +210,6 @@ theorem sector125346_closer (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
         · exact lp_tie2 (h3 h') h''.symm (n8_F4_pos F)
   · intro t' ht'
     exact fac_NEM_dn F t' ht'
-
 
 theorem b3_gt_min {s t b3 b4 b5 : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (h3 : b3 = s * b4 + t * b5)
     (h4 : 0 < b4) (h5 : 0 < b5) (h34 : b3 ≤ b4) (h35 : b3 ≤ b5) : False := by
@@ -350,7 +307,6 @@ theorem d1_le_open38 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     · simp only [c3, c2]; exact llb x hB
     · simp only [c4, c3]; exact llb x h43
     · simp only [c5, c4]; exact llb x hb64
-
 
 /-! ## 4. ResS1 reduction (s = 1, d > 1) -/
 

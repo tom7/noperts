@@ -353,14 +353,6 @@ theorem k0Q0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
   · exact ⟨hz5, hT, h.1, h.2.1, h.2.2⟩
   · exact absurd (k0q_rim2 F hkJ hS3 h4 hbr hb1 h01 hs ht hst hdec hC h.1) h.2
 
-/-- **The K0 tie piece is empty given `K0V1Rim`** (the `K0V2Rim2` hypothesis of `k0_tie_empty_of_rim` is now a
-theorem). -/
-theorem k0_tie_empty_of_v1 (F : S0xFac 9 s0x_S24 x) (hQ : K0Q0Res F) (h1 : K0V1Rim F) :
-    ¬ (det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0 ∧ F.f 3 (x 2) = F.f 3 (x 6) ∧
-      ⟪x 0 - x 1, x 2 - x 6⟫ = 0) := by
-  rintro ⟨hkJ, hS3, h01⟩
-  exact (hQ hkJ hS3 h01).2.2.2.2 h1
-
 /-- `Q45ResWR45` with the K0RIM leftover. -/
 def Q45ResWR47 (F : S0xFac 9 s0x_S24 x) : Prop := Q45ResWR45 F ∧ K0Q0Res F
 
@@ -372,49 +364,10 @@ theorem q45ResWR47_of_R45 {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4)
   obtain ⟨s, t, hs, ht, hst, hd, -⟩ := h.1.1.1.1.1.1.1.1.1.1.1.1.1.1.2
   exact ⟨h, k0Q0Res_of F h4 hbr hb1 hs ht hst hd hC h.2⟩
 
-/-- [OPEN] **The special piece after K0RIM, Rupert form**: `OpenSpecialR45` with `Q45ResWR47` in place of
-`Q45ResWR45` (equivalent to it: `openSpecialR47_iff_R45`; the number 46 is unused). -/
-def OpenSpecialR47 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR47 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR47 ↔ OpenSpecialR45` (`q45ResWR47_of_R45` with `CbarIn` from `HoleFull`). -/
-theorem openSpecialR47_iff_R45 : OpenSpecialR47 ↔ OpenSpecialR45 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF =>
-      h x F hO h4 h5 b1 b2 b3 b4 (q45ResWR47_of_R45 h4 b3 b1 hF.1.1 hr) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] `OpenSpecialR47 → OpenSpecialQU`. -/
-theorem openSpecialQU_of_R47 (h : OpenSpecialR47) : OpenSpecialQU :=
-  openSpecialQU_of_R45 (openSpecialR47_iff_R45.1 h)
-
-/-- [PROVED] Generic + special (after K0RIM) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_R47 (h1 : OpenOB1) (h2 : OpenSpecialR47) : Open24Rupert :=
-  open24Rupert_of_split_R45 h1 (openSpecialR47_iff_R45.1 h2)
-
 end IK0Q
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialR47` (K0RIM). -/
-theorem open24Rupert_of_cellCoverEmpty28_R47 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialR47) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_R45 hN (OSpec.openSpecialR47_iff_R45.1 hS)
-
-/-- [PROVED] The `E4` cell chain with `OSpec.OpenSpecialR47`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_R47 (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialR47) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_R45 hN (OSpec.openSpecialR47_iff_R45.1 hS)
-
-/-- [PROVED] The `E10` cell chain with `OSpec.OpenSpecialR47`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_R47 (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialR47) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_R45 hN (OSpec.openSpecialR47_iff_R45.1 hS)
 
 end Minimality.T24.Cell

@@ -101,7 +101,6 @@ theorem k0_K2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 
     show k0c2 x - oblX0 x 4 - k0DK x = 0 by linarith, zero_smul, zero_smul] at this
   simpa using sub_eq_zero.1 (by simpa using this)
 
-
 /-- (K3) `c6 f3(x6) = c2 f3(x2)`. -/
 theorem k0_K3 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) :
     k0c6 x * F.f 3 (x 6) = k0c2 x * F.f 3 (x 2) := by
@@ -155,19 +154,6 @@ theorem k0_S48_4 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x
   unfold k0Kaff at hk
   linear_combination (oblX0 x 5) * e4 - oblX0 x 4 * e5 - F.f 4 (x 1) * hk
 
-/-- (S48, `k = 8`) `a4 <N8, x2 - x5> = Delta_K (-f8(x2))`. -/
-theorem k0_S48_8 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) :
-    oblX0 x 4 * ⟪F.N 8, x 2 - x 5⟫ = k0DK x * (-F.f 8 (x 2)) := by
-  have hk := k0_Kaff_zero F hkJ
-  have e4 := fac_eval F 8 4
-  have e5 := fac_eval F 8 5
-  rw [F.zero 8 4 (by decide), F.zero 8 6 (by decide)] at e4
-  rw [F.zero 8 6 (by decide)] at e5
-  rw [F.inner_sub]
-  unfold k0DK
-  unfold k0Kaff at hk
-  linear_combination (oblX0 x 5) * e4 - oblX0 x 4 * e5 - F.f 8 (x 1) * hk
-
 /-- (S48, `k = 2`, pi-image of `k = 4`) `a5 <N2, x6 - x4> = Delta_K (-f2(x6))`. -/
 theorem k0_S48_2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) :
     oblX0 x 5 * ⟪F.N 2, x 6 - x 4⟫ = k0DK x * (-F.f 2 (x 6)) := by
@@ -193,7 +179,6 @@ theorem k0_S48_6 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x
   rw [F.inner_sub, hD]
   unfold k0Kaff at hk
   linear_combination (-oblX0 x 5) * e4 + oblX0 x 4 * e5 + F.f 6 (x 1) * hk
-
 
 /-! ### (b) Facet letters of the view `4:603` = lex `(x6 - x4, x4 - x0, x4 - x3)` -/
 
@@ -280,7 +265,6 @@ theorem k0_mixed {z0 z3 z4 z5 : ℝ × ℝ × ℝ} {s t : ℝ} (hs : 0 < s) (ht 
     · exact Or.inl (lexPos3_congr (by ring) (by ring) (by ring) h)
     · exact Or.inr (Or.inr (Or.inr (lexPos3_congr (by ring) (by ring) (by ring) h)))
     · exact Or.inr (Or.inr (Or.inl (lexPos3_congr (by ring) (by ring) (by ring) h)))
-
 
 def k0Rim0534 : ZMod 4 → Fin 7 := ![0, 5, 3, 4]
 def k0U4 : Finset (Fin 9) := {0, 1, 2, 4, 5, 6, 7, 8}

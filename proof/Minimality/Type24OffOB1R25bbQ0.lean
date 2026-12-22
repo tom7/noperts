@@ -16,7 +16,6 @@ stratum P, closed by `Minimality.T24.Par.isRupert_box_of_facets`.
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -113,20 +112,6 @@ theorem r25bb_q0_box (F : S0xFac 9 s0x_S24 x)
     IsRupert (univ.image x) := by
   obtain ⟨hP, hE, hw, hs, h2, h6⟩ := r25bb_q0_hyps F h4 h5 hra hb he hr5 hQ
   exact Minimality.T24.Par.isRupert_box_of_facets F hP hE hw hs h2 h6
-
-/-- Dispatcher form: R25bb piece, split on the sign of `Q`; the `Q = 0` branch closes, the others are
-handed to the given closers. -/
-theorem r25bb_q0_or (F : S0xFac 9 s0x_S24 x)
-    (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
-    (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫)
-    (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) (hr5 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0)
-    (hpos : 0 < ⟪x 3 - x 4, x 3 - x 5⟫ → IsRupert (univ.image x))
-    (hneg : ⟪x 3 - x 4, x 3 - x 5⟫ < 0 → IsRupert (univ.image x)) :
-    IsRupert (univ.image x) := by
-  rcases lt_trichotomy ⟪x 3 - x 4, x 3 - x 5⟫ 0 with h | h | h
-  · exact hneg h
-  · exact r25bb_q0_box F h4 h5 hra hb he hr5 h
-  · exact hpos h
 
 end Minimality.T24.OSpec
 

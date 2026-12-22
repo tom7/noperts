@@ -1305,7 +1305,6 @@ def PppppNotPS12 : List Step := [
 (4793,[372],[4774,563]),
 (4800,[],[4791,4793,4516,604])
 ]
-def PppppNotPSteps : List Step := PppppNotPS0 ++ PppppNotPS1 ++ PppppNotPS2 ++ PppppNotPS3 ++ PppppNotPS4 ++ PppppNotPS5 ++ PppppNotPS6 ++ PppppNotPS7 ++ PppppNotPS8 ++ PppppNotPS9 ++ PppppNotPS10 ++ PppppNotPS11 ++ PppppNotPS12
 def PppppNotPCnf : List Cl := [
 [5,8],
 [9,4],

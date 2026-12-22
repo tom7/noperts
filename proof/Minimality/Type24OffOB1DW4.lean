@@ -22,7 +22,6 @@ public import Minimality.TieMerge
 public import Minimality.RobustUnimodal
 public import Mathlib
 public import Minimality.Type24OffOB1DW
-public import Minimality.Type24Wall5Cover
 
 @[expose] public section
 
@@ -514,16 +513,6 @@ def Q45ResWQU (F : S0xFac 9 s0x_S24 x) : Prop :=
   Q45ResWQT F ∧ (oblX0 x 4 = 1 → oblX0 x 5 = 1 →
     ⟪x 0 - x 1, x 6 - x 1⟫ ≤ 0 ∧ ⟪x 2 - x 5, x 1 - x 6⟫ = 0 ∧ ⟪x 6 - x 4, x 1 - x 2⟫ = 0)
 
-/-- [OPEN] **The special piece with the double wall reduced to the codim-4 tie stratum, Rupert form**:
-`OpenSpecialQT` with `Q45ResWQU` in place of `Q45ResWQT` (equivalent to it: `openSpecialQU_iff_QT`). -/
-def OpenSpecialQU : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWQU F → HoleFull x F → IsRupert (univ.image x)
-
 /-- **On the hole, `Q45ResWQT ⊆ Q45ResWQU`** (`dw5_tau0`; `LexAny` is excluded by `HoleFull`). -/
 theorem q45ResWQU_of_QT {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
@@ -540,23 +529,6 @@ theorem q45ResWQU_of_QT {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x)
   · exact (hF.1.2.2.2.1 hL).elim
   · exact h
 
-/-- [PROVED] `OpenSpecialQU ↔ OpenSpecialQT` (`q45ResWQU_of_QT`). -/
-theorem openSpecialQU_iff_QT : OpenSpecialQU ↔ OpenSpecialQT :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWQU_of_QT hO b1 b2 b3 b4 hr hF) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] Generic + special (double wall reduced to the tie stratum) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_QU (h1 : OpenOB1) (h2 : OpenSpecialQU) : Open24Rupert :=
-  open24Rupert_of_split_QT h1 (openSpecialQU_iff_QT.1 h2)
-
-/-- [PROVED] `OpenSpecialQU → OpenSpecialQ` (for chains that take `OpenSpecialQ`, e.g. the `E10` cell chain). -/
-theorem openSpecialQ_of_QU (h : OpenSpecialQU) : OpenSpecialQ :=
-  openSpecialQT_iff_Q.1 (openSpecialQU_iff_QT.1 h)
-
-/-- [PROVED] `OpenSpecialQU → OpenSpecialO`, for the cell chains that take `OpenSpecialO`. -/
-theorem openSpecialO_of_QU (h : OpenSpecialQU) : OpenSpecialO :=
-  openSpecialO_of_QT (openSpecialQU_iff_QT.1 h)
-
 /-! ### Combined with OSPEC25 (`Q45ResWR2`: the s = 1 / t = 1 tie letters explicit) -/
 
 /-- `Q45ResWR2` (OSPEC25) with the double-wall piece of `Q45ResWQU`. -/
@@ -564,75 +536,10 @@ def Q45ResWR2U (F : S0xFac 9 s0x_S24 x) : Prop :=
   Q45ResWR2 F ∧ (oblX0 x 4 = 1 → oblX0 x 5 = 1 →
     ⟪x 0 - x 1, x 6 - x 1⟫ ≤ 0 ∧ ⟪x 2 - x 5, x 1 - x 6⟫ = 0 ∧ ⟪x 6 - x 4, x 1 - x 2⟫ = 0)
 
-/-- [OPEN] **The off-`OB1` Prop after OSPEC24 and OSPEC25**: `OpenSpecialR2` with `Q45ResWR2U` in place of
-`Q45ResWR2` (equivalent: `openSpecialR2U_iff_R2`). -/
-def OpenSpecialR2U : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR2U F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR2U ↔ OpenSpecialR2` (`q45ResWQU_of_QT` on the `Q45ResWQT` part). -/
-theorem openSpecialR2U_iff_R2 : OpenSpecialR2U ↔ OpenSpecialR2 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF =>
-      h x F hO h4 h5 b1 b2 b3 b4 ⟨hr, (q45ResWQU_of_QT hO b1 b2 b3 b4 hr.1 hF).2⟩ hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] `OpenSpecialR2U → OpenSpecialQU`. -/
-theorem openSpecialQU_of_R2U (h : OpenSpecialR2U) : OpenSpecialQU :=
-  openSpecialQU_iff_QT.2 (openSpecialR2_iff_QT.1 (openSpecialR2U_iff_R2.1 h))
-
 end DwTau0
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] `CellCoverEmpty L` and `OSpec.OpenSpecialQU` give `Stmt.Open24Rupert` (OSPEC24). -/
-theorem open24Rupert_of_cellCoverEmpty_QU {L : List Cell24} (hN : CellCoverEmpty L) (hS : OSpec.OpenSpecialQU) :
-    Open24Rupert :=
-  OSpec.open24Rupert_of_split_QU (openOB1_of_cellCoverEmpty hN) hS
-
-/-- [PROVED] Headline chain with `cells28` after OSPEC24. -/
-theorem open24Rupert_of_cellCoverEmpty28_QU (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialQU) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty_QU hN hS
-
-/-- [PROVED] The `E` cell chain with `OSpec.OpenSpecialQU` (OSPEC24). -/
-theorem open24Rupert_of_cellCoverEmptyE28_QU (hN : CellCoverEmptyE cells28) (hS : OSpec.OpenSpecialQU) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE28_O hN (OSpec.openSpecialO_of_QU hS)
-
-/-- [PROVED] The `EP` cell chain with `OSpec.OpenSpecialQU` (OSPEC24). -/
-theorem open24Rupert_of_cellCoverEmptyEP28_QU (hN : CellCoverEmptyEP cells28) (hS : OSpec.OpenSpecialQU) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyEP28_O hN (OSpec.openSpecialO_of_QU hS)
-
-/-- [PROVED] Headline chain after WALL3 and OSPEC24: `CellCoverEmptyE4 cells28` and `OSpec.OpenSpecialQU`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_QU (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialQU) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_O hN (OSpec.openSpecialO_of_QU hS)
-
-/-- [PROVED] Headline chain after WALL5 and OSPEC24: `CellCoverEmptyE10 cells28` and `OSpec.OpenSpecialQU`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_QU (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialQU) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_Q hN (OSpec.openSpecialQ_of_QU hS)
-
-/-- [PROVED] Headline chain with the combined off-`OB1` Prop (OSPEC24 + OSPEC25). -/
-theorem open24Rupert_of_cellCoverEmpty28_R2U (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialR2U) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_QU hN (OSpec.openSpecialQU_of_R2U hS)
-
-/-- [PROVED] The `E4` cell chain with `OSpec.OpenSpecialR2U`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_R2U (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialR2U) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_QU hN (OSpec.openSpecialQU_of_R2U hS)
-
-/-- [PROVED] The `E10` cell chain with `OSpec.OpenSpecialR2U`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_R2U (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialR2U) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_QU hN (OSpec.openSpecialQU_of_R2U hS)
 
 end Minimality.T24.Cell

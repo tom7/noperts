@@ -155,7 +155,6 @@ theorem label5_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fact
   exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (yS5 Y)
     (yS5_inj H) (Finset.univ.image Y) yS5_mem hρ hσ hlt)
 
-
 /-! ## Label 6: cycle 63521 -/
 
 lemma yS6_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) : Function.Injective (yS6 Y) := by
@@ -279,8 +278,6 @@ theorem label6_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fact
   exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 5) E hE (yS6 Y)
     (yS6_inj H) (Finset.univ.image Y) yS6_mem hρ hσ hlt)
 
-
-
 /-! ## P4 with its three trivial guards derived from `1 < s` -/
 
 /-- Row P4 `<Y2 - Y5, Y3 - Y4>_G >= 0` (cycle C12536, ray `Y3 - Y4`): the guards `hx1 (s > 1)`,
@@ -339,17 +336,5 @@ theorem y_nonpos_T2 {a b c d e f s t : ℝ} (ht : 0 < t) (hs1 : 1 < s)
   by_contra h
   push Not at h
   nlinarith [mul_nonneg (sub_pos.2 hs1).le hX, mul_pos ht h]
-
-/-- Partial `s > 1`: if `c <= 1` (and `1 <= d + e`) then `s > 1` on T2. -/
-theorem s_gt_one_of_c_le_one_T2 {a b c d e f s t : ℝ} (ha : 0 < a) (hb : 0 < b) (hf : 0 < f)
-    (ht : 0 < t) (hc : c ≤ 1) (hde : 1 ≤ d + e)
-    (hX : 0 ≤ (e - 1) * (a + c - 1) - b * (d + f))
-    (hσ : (s - 1) * ((e - 1) * (a + c - 1) - b * (d + f)) +
-      t * (c * (d + e - 1) - f * (a + b - 1) - (d + e + f - 1)) = 0) : 1 < s := by
-  by_contra h
-  push Not at h
-  have hY : c * (d + e - 1) - f * (a + b - 1) - (d + e + f - 1) < 0 := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hc) (sub_nonneg.2 hde), mul_pos hf (add_pos ha hb)]
-  nlinarith [mul_nonneg (sub_nonneg.2 h) hX, mul_neg_of_pos_of_neg ht hY]
 
 end Minimality.OffBandT2Rows

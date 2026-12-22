@@ -14,7 +14,6 @@ frame letters `b1`, `b4`); `spa5b_G_ne` excludes the gate tie `G = 0` under `J0M
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -55,11 +54,6 @@ theorem jb_lam {u v α β lam : ℝ} (hS : α + β < 0) (h : lam * (α + β) = 1
     by_contra hc; push Not at hc
     nlinarith [mul_pos hS2 (neg_pos.2 hc)]
   constructor <;> nlinarith
-
-theorem jb_triv (n a : ℝ³) : ⟪n, cross a n⟫ = 0 := by
-  simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, cross]
-  simp
-  ring
 
 theorem jb_triv2 (n a : ℝ³) (h : ℝ) : ⟪n, cross a (h • n)⟫ = 0 := by
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, cross,
@@ -496,7 +490,6 @@ theorem spa5b_S3f {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
       rw [inner_sub_left] at hY3
       linarith
 
-
 /-- **The J0b crossing letters, derived**: on `ResJ0bT` off adjacent S2 the S3 locus holds, `x 2 - x 6` is in the
 plane `span(e4, e5)`, `x 1` has a frame, and the N3-offset crossing `hX` holds with `lam, mu ∈ [0, 1]`
 (`lam` from the near pair `4 5` against the segment `6 2`, `mu` from the line `6 2` against the chord). -/
@@ -582,26 +575,6 @@ theorem spa5b_letters_v {F : S0xFac 9 s0x_S24 x} (hk : kOm x < 0) (hnP : ¬ J0Pa
   have : (1 - mu) = u + lam * α := by linarith
   rw [this, ← c2]
   module
-
-/-- `spa5b_letters_v` from `ResJ0bT`. -/
-theorem spa5b_letters {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0bT F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0)) :
-    (∃ α β : ℝ, x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) ∧
-    (∃ a b c1 : ℝ, x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) ∧
-    ∀ {α β : ℝ}, x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0) →
-      ∃ lam mu h : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧ 0 ≤ mu ∧ mu ≤ 1 ∧
-        x 6 - x 0 + lam • (x 2 - x 6) = (1 - mu) • (x 4 - x 0) + mu • (x 5 - x 0) + h • F.N 3 := by
-  obtain ⟨hS2, hnP, hnS4, -⟩ : ¬ Q45S2LocusJ0_e34 x ∧ ¬ J0PairOff F ∧ ¬ Q45S4LocusJ0 F ∧
-      J0MidLex x (x 3 - x 4) (x 4 - x 0) := by
-    rcases hT.2 with h | h
-    · exact absurd h hn
-    · exact h
-  have hS3 : F.f 3 (x 2) = F.f 3 (x 6) := by
-    rcases hT.1.2.2.2 with h | h | h
-    · exact h
-    · exact absurd h hnS4
-    · exact absurd h hS2
-  exact spa5b_letters_v hT.1.1 hnP hS3
 
 /-- **J0b S3 cell, weak form** (`spa5b_cell'` with `hv` for the `¬ Q45S4LocusJ0 F` conjunct and S3 explicit). -/
 theorem spa5b_cell_v {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1 < s)

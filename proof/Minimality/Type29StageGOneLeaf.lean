@@ -450,29 +450,4 @@ theorem not_cellIV_of_genResid (N : NF29 x) (hOB : OB6 x) (hres : H29GenResid N.
 
 /-! ### Satisfiability (raw shape coordinates; `NF29` numeric fields and the cell inequalities) -/
 
-/-- The numeric `NF29` shape hypotheses. -/
-def NFShape (h0 h2 a0 b2 a2 b0 s t : ℝ) : Prop :=
-  0 < h0 ∧ 0 < h2 ∧ a0 < 0 ∧ b2 < 0 ∧ a0 + b0 + h0 < 1 ∧ a2 + b2 + h2 < 1 ∧
-    0 < h2 * b0 - h0 * b2 ∧ 0 < h0 * a2 - h2 * a0 ∧ 0 < a0 * b2 - a2 * b0 ∧
-    0 < a0 * b2 - a2 * b0 + (b0 * (1 - h2) - b2 * (1 - h0)) ∧
-    0 < a0 * b2 - a2 * b0 + (a2 * (1 - h0) - a0 * (1 - h2)) ∧
-    (b0 - 1 + h0) * a2 - a0 * b2 + a0 * (1 - h2) < 0 ∧
-    0 < a0 * b2 + (1 - h2 - a2) * b0 - b2 * (1 - h0) ∧ 0 < s ∧ 0 < t ∧ 1 < s + t ∧
-    0 < a0 * b2 - a2 * b0 + s * (b0 * (1 - h2) - b2 * (1 - h0)) +
-      t * (a2 * (1 - h0) - a0 * (1 - h2)) ∧
-    0 < -((b0 - 1 + h0) * s - a0 * t + a0) ∧ 0 < b2 * s + (1 - h2 - a2) * t - b2
-
-theorem sat_cellIII : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧
-    0 < (1 - t) * (1 - a2 - h2) + s * (-b2) ∧ 0 < 1 - a2 - h2 ∧ h2 < 1 ∧
-      0 < (1 - a2 - h2) * (1 - b0 - h0) - a0 * b2 :=
-  ⟨-41/2048, 171/512, 5/1024, -41/4096, -5/1024, 411/2048, 3071/4096, 3081/4096, by
-    unfold NFShape; norm_num⟩
-
-theorem sat_cellIV : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧
-    a2 < 0 ∧ -a2 < s * h2 ∧ -a2 * t < s * (-b2) ∧ 0 ≤ s * (1 - h2) - a2 ∧ t < 1 ∧
-      0 < (t - 1) * (h0 * a2 - h2 * a0) + s * (h2 * b0 - h0 * b2) ∧
-      0 < (t - 1) * (a2 * (1 - h0) - a0 * (1 - h2)) + s * (b0 * (1 - h2) - b2 * (1 - h0)) :=
-  ⟨-1081/2048, 11252999/16777216, 441/1024, -3457/4096, -1191/2048, 39/32, 23431357/16777216,
-    1511/4096, by unfold NFShape; norm_num⟩
-
 end Minimality.H29

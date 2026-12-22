@@ -85,32 +85,6 @@ theorem v2A_inner {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, v2A x⟫ = F.f t (x 6) - F.f t (x 1) := by
   simp [v2A, F.inner_sub]
 
-/-- Target 1: `u0 = (x4 - x0 - c (x6 - x0)) / b` (vector form). -/
-theorem uA_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    frameY x 1 0 2 6 4 1 • uViewA x = (x 4 - x 0) - frameY x 1 0 2 6 4 2 • (x 6 - x 0) := by
-  have hE := frameE_det_ne_of_fac F
-  have hx_emb : emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 4) = x 4 - x 1 := by
-    ext k
-    simp only [emb, frameY, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ (Ne.isUnit hE),
-      Matrix.one_mulVec, PiLp.sub_apply]
-  have e : emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 4) =
-      frameY x 1 0 2 6 4 0 • (x 0 - x 1) + frameY x 1 0 2 6 4 1 • (x 2 - x 1) +
-      frameY x 1 0 2 6 4 2 • (x 6 - x 1) := by
-    ext k
-    simp [emb, frameE, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
-    ring
-  rw [e] at hx_emb
-  have hω := omega4_mul_b F
-  have : frameY x 1 0 2 6 4 1 • uViewA x =
-      (omega4 x * frameY x 1 0 2 6 4 1) • (x 0 - x 1) + frameY x 1 0 2 6 4 1 • (x 2 - x 1) := by
-    simp only [uViewA, smul_add, smul_smul]; rw [mul_comm (frameY x 1 0 2 6 4 1)]
-  rw [this, hω]
-  have h1 : x 4 - x 0 - frameY x 1 0 2 6 4 2 • (x 6 - x 0) =
-      (x 4 - x 1) - (x 0 - x 1) - frameY x 1 0 2 6 4 2 • ((x 6 - x 1) - (x 0 - x 1)) := by
-    simp
-  rw [h1, ← hx_emb]
-  module
-
 /-- **Target 1 (generic facing identity)**: `b * <N_t, u0> = [f_t(x4) - f_t(x0)] - c [f_t(x6) - f_t(x0)]`,
 `b = Yf x 4 1`, `c = Yf x 4 2`, `f_t = F.f t`, `N_t = F.N t`. -/
 theorem facing_identity {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
@@ -143,11 +117,6 @@ theorem N0_v2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   rw [v2A_inner, z F 0 1 (by decide)]
   exact ⟨by ring, ng F 0 6 (by decide)⟩
 
-theorem N1_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 1, uViewA x⟫ = F.f 1 (x 2) ∧ F.f 1 (x 2) < 0 := by
-  rw [uA_inner, z F 1 0 (by decide), z F 1 1 (by decide)]
-  exact ⟨by ring, ng F 1 2 (by decide)⟩
-
 theorem N2_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 2, uViewA x⟫ = (omega4 x + 1) * (-F.f 2 (x 1)) ∧ 0 < -F.f 2 (x 1) := by
   rw [uA_inner, z F 2 0 (by decide), z F 2 2 (by decide)]
@@ -175,11 +144,6 @@ theorem N4_v1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   refine ⟨e, ?_⟩
   rw [e]; exact mul_neg_of_neg_of_pos hn (by positivity)
 
-theorem N5_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 5, uViewA x⟫ = omega4 x * F.f 5 (x 0) ∧ F.f 5 (x 0) < 0 := by
-  rw [uA_inner, z F 5 1 (by decide), z F 5 2 (by decide)]
-  exact ⟨by ring, ng F 5 0 (by decide)⟩
-
 theorem N7_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     frameY x 1 0 2 6 4 1 * ⟪F.N 7, uViewA x⟫ =
       F.f 7 (x 4) + (frameY x 1 0 2 6 4 2 - 1) * F.f 7 (x 0) := by
@@ -189,12 +153,6 @@ theorem N8_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     frameY x 1 0 2 6 4 1 * ⟪F.N 8, uViewA x⟫ = (frameY x 1 0 2 6 4 2 - 1) * F.f 8 (x 0) := by
   rw [facing_identity, z F 8 4 (by decide), z F 8 6 (by decide)]; ring
 
-theorem N6_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    frameY x 1 0 2 6 4 1 * ⟪F.N 6, uViewA x⟫ =
-      F.f 6 (x 4) + (frameY x 1 0 2 6 4 2 - 1) * F.f 6 (x 0) -
-        frameY x 1 0 2 6 4 2 * F.f 6 (x 6) := by
-  rw [facing_identity]; ring
-
 /-! ### Target 3: heights at `V012` (A = g11 - g01, B = g00 - g01, Delta = M22_012 = g00 g11 - g01^2) -/
 
 private theorem Gm_inner (x : Fin 7 → ℝ³) (i j : Fin 3) :
@@ -203,58 +161,5 @@ private theorem Gm_inner (x : Fin 7 → ℝ³) (i j : Fin 3) :
 
 private theorem Gm_comm (x : Fin 7 → ℝ³) (i j : Fin 3) : Gm x i j = Gm x j i := by
   simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) j) i)
-
-/-- `<E0, V012> = Delta`, `<E1, V012> = Delta`, `<E2, V012> = Theta = A g02 + B g12`. -/
-theorem V012_inner_E (x : Fin 7 → ℝ³) :
-    ⟪x 0 - x 1, V012 x⟫ = Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2 ∧
-    ⟪x 2 - x 1, V012 x⟫ = Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2 ∧
-    ⟪x 6 - x 1, V012 x⟫ =
-      (Gm x 1 1 - Gm x 0 1) * Gm x 0 2 + (Gm x 0 0 - Gm x 0 1) * Gm x 1 2 := by
-  have g00 := Gm_inner x 0 0
-  have g01 := Gm_inner x 0 1
-  have g02 := Gm_inner x 0 2
-  have g11 := Gm_inner x 1 1
-  have g12 := Gm_inner x 1 2
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at g00 g01 g02 g11 g12
-  have hV : ∀ w : ℝ³, ⟪w, V012 x⟫ =
-      (Gm x 1 1 - Gm x 0 1) * ⟪w, x 0 - x 1⟫ + (Gm x 0 0 - Gm x 0 1) * ⟪w, x 2 - x 1⟫ := by
-    intro w; rw [V012_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right]
-  have c01 := Gm_comm x 1 0
-  have h10 : ⟪x 2 - x 1, x 0 - x 1⟫ = Gm x 0 1 := by rw [real_inner_comm, g01]
-  have h20 : ⟪x 6 - x 1, x 0 - x 1⟫ = Gm x 0 2 := by rw [real_inner_comm, g02]
-  have h21 : ⟪x 6 - x 1, x 2 - x 1⟫ = Gm x 1 2 := by rw [real_inner_comm, g12]
-  refine ⟨?_, ?_, ?_⟩
-  · rw [hV, ← g00, ← g01]; ring
-  · rw [hV, h10, ← g11]; ring
-  · rw [hV, h20, h21]
-
-/-- Heights in frame coordinates: `Delta * h_i = Delta * (Y_i0 + Y_i1) + Theta * Y_i2`. -/
-theorem h012_frame {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hM : M22_012 x ≠ 0) (i : Fin 7) :
-    M22_012 x * h012 x i =
-      M22_012 x * (Yf x i 0 + Yf x i 1) +
-        ((Gm x 1 1 - Gm x 0 1) * Gm x 0 2 + (Gm x 0 0 - Gm x 0 1) * Gm x 1 2) * Yf x i 2 := by
-  have hM' : Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2 ≠ 0 := by rw [← M22_012_eq]; exact hM
-  rw [h012_eq F hM i, mu012_eq, M22_012_eq]
-  field_simp
-  ring
-
-/-- `Theta <= 0` under OB1. -/
-theorem theta_nonpos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) :
-    (Gm x 1 1 - Gm x 0 1) * Gm x 0 2 + (Gm x 0 0 - Gm x 0 1) * Gm x 1 2 ≤ 0 := by
-  obtain ⟨hA, hB, _, _⟩ := v012_pos_of_ob1 F hO
-  have h02 : Gm x 0 2 ≤ 0 := by simpa [Gm, frameGram] using hO.2.1
-  have h12 : Gm x 1 2 ≤ 0 := by simpa [Gm, frameGram] using hO.2.2
-  nlinarith [mul_nonneg hA.le (neg_nonneg.mpr h02), mul_nonneg hB.le (neg_nonneg.mpr h12)]
-
-/-- Under OB1, `h012 x 2 < h012 x 6` is impossible (indeed `h012 x 6 <= 0 < 1 = h012 x 2`). -/
-theorem not_h2_lt_h6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) :
-    ¬ h012 x 2 < h012 x 6 := by
-  obtain ⟨_, _, hM, hmu⟩ := v012_pos_of_ob1 F hO
-  have hM' : M22_012 x ≠ 0 := by rw [M22_012_eq]; exact hM.ne'
-  have h := h012_026 F hM'
-  have : 0 ≤ mu012 x := by rw [mu012_eq]; exact hmu
-  intro hlt
-  rw [h.2.1, h.2.2] at hlt
-  linarith
 
 end Minimality.ViewA

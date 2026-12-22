@@ -59,10 +59,4 @@ theorem z16Id_holds (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) {P3 P4 P5 
   refine Z16Id_add (Z16Id_add (Z16Id_add (Z16Id_add (Z16Id_add ?_ ?_) ?_) ?_) ?_) ?_ <;>
     exact Z16Id_smul _ (by first | exact c00 .. | exact c11 .. | exact c22 .. | exact c01 .. | exact c02 .. | exact c12 ..)
 
-
-/-- `isRupert_tailK1a` without the named identity hypothesis. -/
-theorem isRupert_tailK1a' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (C : TailCtx x F s t) (L : K1aLits (Yf x) s t) : IsRupert (Finset.univ.image x) :=
-  isRupert_tailK1a C L (z16Id_holds (Gm x) (Gm_symm x) (facts_hxx C.facts))
-
 end Minimality.TailK1aZ16

@@ -455,26 +455,6 @@ theorem q45ResWR33_of_R27 {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4) (h5 : 
   obtain ⟨s, t, hs, ht, hst, hd, hE⟩ := h.2
   exact ⟨s, t, hs, ht, hst, hd, e26M28Res_of F hs ht hd h4 h5 hE hL⟩
 
-/-- [OPEN] **The special piece with all of `E26M` closed (EDGE26GEN), Rupert form**: `OpenSpecialR27` with
-`Q45ResWR33` in place of `Q45ResWR27` (equivalent: `openSpecialR33_iff_R27`). -/
-def OpenSpecialR33 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR33 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR33 ↔ OpenSpecialR27`. -/
-theorem openSpecialR33_iff_R27 : OpenSpecialR33 ↔ OpenSpecialR27 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF =>
-      h x F hO h4 h5 b1 b2 b3 b4 (q45ResWR33_of_R27 h4 h5 hr hF.1.2.2.2.1) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] Generic + special (EDGE26GEN, E26 lineage) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_R33 (h1 : OpenOB1) (h2 : OpenSpecialR33) : Open24Rupert :=
-  open24Rupert_of_split_R27 h1 (openSpecialR33_iff_R27.1 h2)
-
 /-! ### Bs1 lineage: `Bs1Res3` off both edge-`26` views -/
 
 /-- The `s = 1` side of `Bs1Res3` off `lexAny_of_e26EdgeAll`: `D < 0` or `τ = 0`. -/
@@ -518,26 +498,6 @@ theorem q45ResWR34_of_R14 {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : Q
   refine ⟨h, ?_⟩
   obtain ⟨s, t, hs, ht, hst, hd, -⟩ := h.2
   exact ⟨s, t, hs, ht, hst, hd, bs1Res4_of F hs ht hd hL⟩
-
-/-- [OPEN] **The Bs1 lineage after EDGE26GEN, Rupert form**: `OpenSpecialR14` with `Q45ResWR34` in place of
-`Q45ResWR14` (equivalent: `openSpecialR34_iff_R14`). -/
-def OpenSpecialR34 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR34 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR34 ↔ OpenSpecialR14`. -/
-theorem openSpecialR34_iff_R14 : OpenSpecialR34 ↔ OpenSpecialR14 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF =>
-      h x F hO h4 h5 b1 b2 b3 b4 (q45ResWR34_of_R14 hF.1.2.2.2.1 hr) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] Generic + special (EDGE26GEN, Bs1 lineage) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_R34 (h1 : OpenOB1) (h2 : OpenSpecialR34) : Open24Rupert :=
-  open24Rupert_of_split_R14 h1 (openSpecialR34_iff_R14.1 h2)
 
 end Edge
 

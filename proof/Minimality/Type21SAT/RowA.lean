@@ -45,9 +45,6 @@ def nmA (i : Nat) : Lit :=
 /-- The literal of a code. -/
 def litOfA (c : Nat) : Lit := if c % 2 == 0 then nmA (c / 2) else (nmA (c / 2)).neg
 
-/-- The clause of a packed row. -/
-def clauseA (n : Nat) : List Lit := (decRow n).2.2.map litOfA
-
 /-- A row passes the check, or is a rule (17), witness (19) or case clause (30) row. -/
 def rowD (n : Nat) : Bool :=
   let r := decRow n
@@ -94,6 +91,5 @@ theorem chunk12 : (rowsA12.all rowD) = true := by decide +kernel
 
 /-- Chunk 13 of core A passes the non-rule check. -/
 theorem chunk13 : (rowsA13.all rowD) = true := by decide +kernel
-
 
 end Minimality.H21.SAT

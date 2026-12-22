@@ -92,15 +92,6 @@ theorem ib0_n5 (F : S0xFac 9 s0x_S24 x) (ha : 1 < oblX0 x 5 ∨ (oblX0 x 5 = 1 �
     · rw [F.inner_sub 5 0 4, bs_f5_obl F 4, h4]; ring
     · rw [inner_neg_right]; linarith [bs_n53_neg F h4 h5]
 
-/-- **The flipped mirror Bs view, rim supplied** (`Bs1Flip`): on `s = 1` with `126` up the view
-`(x 0 - x 5, x 0 - x 4, -N3)` is a lex cell as soon as its rim `0 4 6 2 5` is `RobUniLex`. -/
-theorem lexAny_of_bs1Flip_R (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (ha : 1 < oblX0 x 5 ∨ (oblX0 x 5 = 1 ∧ oblX0 x 4 = 1))
-    (hR : RobUniLex fun i => lexZ F levFl 0 (rimFl i)) : Gen.LexAny F :=
-  lexAny_of_view_R F levFl 0 rimFl UFl DnFl [(7, 0, .neg), (8, 0, .zero)]
-    ⟨ib0_n7 F hs ht0 hdec, ib0_n8 F hs ht0 hdec⟩ [(5, true)] (ib0_n5 F ha) (by decide) hR
-
 /-- **The flipped mirror Bs view from two signs** (`Bs1Flip`): on `s = 1`, `TBs1`, `126` up, with `6` below `4`
 and below `5` along `-e5` (`⟪x 6 - x 4, e5⟫ > 0`, `⟪x 6 - x 5, e5⟫ > 0`) the view `(x 0 - x 5, x 0 - x 4, -N3)`
 is a lex cell (rim `0 4 6 2 5`: the pair `6, 2` lies below `0, 4, 5` at level 1). -/
@@ -266,26 +257,6 @@ theorem q45ResWR14_of_R6 {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : Q4
   obtain ⟨s, t, hs, ht, hst, hd, -⟩ := h.2
   exact ⟨h, s, t, hs, ht, hst, hd, bs1Res3_of F hs ht hd hL⟩
 
-/-- [OPEN] **The special piece after IMPB0, Rupert form**: `OpenSpecialR6` with `Q45ResWR14` in place of
-`Q45ResWR6` (equivalent to it: `openSpecialR14_iff_R6`). -/
-def OpenSpecialR14 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR14 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR14 ↔ OpenSpecialR6` (`q45ResWR14_of_R6` with `¬ LexAny` from `HoleFull`). -/
-theorem openSpecialR14_iff_R6 : OpenSpecialR14 ↔ OpenSpecialR6 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF =>
-      h x F hO h4 h5 b1 b2 b3 b4 (q45ResWR14_of_R6 hF.1.2.2.2.1 hr) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] Generic + special (after IMPB0) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_R14 (h1 : OpenOB1) (h2 : OpenSpecialR14) : Open24Rupert :=
-  open24Rupert_of_split_R6 h1 (openSpecialR14_iff_R6.1 h2)
-
 /-! ### The B2 branch letters (`B2CLet`, OSPEC28) narrowed -/
 
 /-- **`012` is up at level 2 of the T234 view on `T234Br`**: `⟪N0, x 4 - x 3⟫ = (1 - s) f0(x 4) - t f0(x 5) > 0`. -/
@@ -393,59 +364,10 @@ def Q45ResWR15 (F : S0xFac 9 s0x_S24 x) : Prop :=
 theorem q45ResWR15_of_R4 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWR4 F) : Q45ResWR15 F :=
   ⟨h, fun hB => b2cLet2_of F hB (h.2.1 hB), fun hB => b2cLet2_of (Sym.sym24 F) hB (h.2.2 hB)⟩
 
-/-- [OPEN] **The special piece after IMPB0 on the B2 lineage, Rupert form**: `OpenSpecialR4` with `Q45ResWR15` in
-place of `Q45ResWR4` (equivalent to it: `openSpecialR15_iff_R4`). -/
-def OpenSpecialR15 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR15 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR15 ↔ OpenSpecialR4`. -/
-theorem openSpecialR15_iff_R4 : OpenSpecialR15 ↔ OpenSpecialR4 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWR15_of_R4 hr) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] Generic + special (B2 lineage after IMPB0) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_R15 (h1 : OpenOB1) (h2 : OpenSpecialR15) : Open24Rupert :=
-  open24Rupert_of_split_R4 h1 (openSpecialR15_iff_R4.1 h2)
-
 end IB0
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialR14` (IMPB0). -/
-theorem open24Rupert_of_cellCoverEmpty28_R14 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialR14) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_R6 hN (OSpec.openSpecialR14_iff_R6.1 hS)
-
-/-- [PROVED] The `E4` cell chain with `OSpec.OpenSpecialR14`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_R14 (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialR14) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_R6 hN (OSpec.openSpecialR14_iff_R6.1 hS)
-
-/-- [PROVED] The `E10` cell chain with `OSpec.OpenSpecialR14`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_R14 (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialR14) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_R6 hN (OSpec.openSpecialR14_iff_R6.1 hS)
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialR15` (IMPB0). -/
-theorem open24Rupert_of_cellCoverEmpty28_R15 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialR15) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_R4 hN (OSpec.openSpecialR15_iff_R4.1 hS)
-
-/-- [PROVED] The `E4` cell chain with `OSpec.OpenSpecialR15`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_R15 (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialR15) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_R4 hN (OSpec.openSpecialR15_iff_R4.1 hS)
-
-/-- [PROVED] The `E10` cell chain with `OSpec.OpenSpecialR15`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_R15 (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialR15) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_R4 hN (OSpec.openSpecialR15_iff_R4.1 hS)
 
 end Minimality.T24.Cell

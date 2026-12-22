@@ -12,7 +12,6 @@ views (`m025_anyFaceChord3`, `bbm_anyFaceChord`), so `MBCut` holds on the hole o
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -43,29 +42,5 @@ theorem all17_q45_of_all16 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll16 F) (hF : H
   ⟨h, (mbCut_of_hole hF).1, (mbCut_of_hole hF).2⟩
 
 theorem all17_q45_to_all16 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll17 F) : Q45ResWAll16 F := h.1
-
-def OpenSpecialAll17 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWAll17 F → HoleFull x F → IsRupert (univ.image x)
-
-theorem openSpecialAll17_iff_All16 : OpenSpecialAll17 ↔ OpenSpecialAll16 := by
-  constructor
-  · intro h x F hO h4 h5 b1 b2 b3 b4 hr hF
-    exact h x F hO h4 h5 b1 b2 b3 b4 (all17_q45_of_all16 hr hF) hF
-  · intro h x F hO h4 h5 b1 b2 b3 b4 hr hF
-    exact h x F hO h4 h5 b1 b2 b3 b4 (all17_q45_to_all16 hr) hF
-
-theorem openSpecialAll17_iff_R2U : OpenSpecialAll17 ↔ OpenSpecialR2U :=
-  openSpecialAll17_iff_All16.trans openSpecialAll16_iff_R2U
-
-theorem openSpecialQU_of_All17 (h : OpenSpecialAll17) : OpenSpecialQU :=
-  openSpecialQU_of_All16 (openSpecialAll17_iff_All16.1 h)
-
-theorem open24Rupert_of_split_All17 (h1 : OpenOB1) (h2 : OpenSpecialAll17) : Open24Rupert :=
-  open24Rupert_of_split_All16 h1 (openSpecialAll17_iff_All16.1 h2)
 
 end Minimality.T24.OSpec

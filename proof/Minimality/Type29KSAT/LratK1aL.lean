@@ -821,7 +821,6 @@ def K1aLS7 : List Step := [
 (2559,[1319],[2537,1684,2457,2458,2027,2538,1685,2536,1686,2456,1503]),
 (2563,[],[2546,2559,2478,2509,2409])
 ]
-def K1aLSteps : List Step := K1aLS0 ++ K1aLS1 ++ K1aLS2 ++ K1aLS3 ++ K1aLS4 ++ K1aLS5 ++ K1aLS6 ++ K1aLS7
 def K1aLCnf : List Cl := [
 [5,20],
 [3,18],

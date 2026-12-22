@@ -36,38 +36,6 @@ open Minimality.PlaneNormalSpin
 
 /-! ### 1. Strict separating half-plane (non-spanning case) -/
 
-/-- If `e ∈ c^⊥` strictly separates all `n k` (`n k ⬝ᵥ e < 0`), then `τ = R • e` works
-for any `A` with no positivity hypotheses. -/
-theorem exists_tau_of_strict_halfplane {m : ℕ} (c e : Fin 3 → ℝ)
-    (hc : c ⬝ᵥ e = 0) (n : Fin m → Fin 3 → ℝ) (A : Fin m → ℝ)
-    (hsep : ∀ k : Fin m, n k ⬝ᵥ e < 0) :
-    ∃ τ : Fin 3 → ℝ, c ⬝ᵥ τ = 0 ∧ ∀ k : Fin m, n k ⬝ᵥ τ < A k := by
-  by_cases hm : m = 0
-  · subst hm
-    exact ⟨0, by simp, fun k => Fin.elim0 k⟩
-  · have hne : (Finset.univ : Finset (Fin m)).Nonempty :=
-      ⟨⟨0, Nat.pos_of_ne_zero hm⟩, Finset.mem_univ _⟩
-    let R : ℝ := 1 + Finset.sup' Finset.univ hne (fun k => max 0 (-A k / (-(n k ⬝ᵥ e))))
-    refine ⟨R • e, ?_, ?_⟩
-    · rw [dotProduct_smul, smul_eq_mul, hc, mul_zero]
-    · intro k
-      have hk_neg : n k ⬝ᵥ e < 0 := hsep k
-      have hk_pos : 0 < -(n k ⬝ᵥ e) := neg_pos.mpr hk_neg
-      have hsup : max 0 (-A k / (-(n k ⬝ᵥ e))) ≤
-          Finset.sup' Finset.univ hne (fun j => max 0 (-A j / (-(n j ⬝ᵥ e)))) :=
-        Finset.le_sup' (fun j => max 0 (-A j / (-(n j ⬝ᵥ e)))) (Finset.mem_univ k)
-      have hR : -A k / (-(n k ⬝ᵥ e)) < R := by
-        dsimp only [R]
-        have := le_max_right (0 : ℝ) (-A k / (-(n k ⬝ᵥ e)))
-        linarith
-      rw [dotProduct_smul, smul_eq_mul]
-      have hmul : (-A k / (-(n k ⬝ᵥ e))) * (-(n k ⬝ᵥ e)) < R * (-(n k ⬝ᵥ e)) :=
-        mul_lt_mul_of_pos_right hR hk_pos
-      have hdiv : (-A k / (-(n k ⬝ᵥ e))) * (-(n k ⬝ᵥ e)) = -A k :=
-        div_mul_cancel₀ (-A k) hk_pos.ne'
-      rw [hdiv] at hmul
-      linarith
-
 /-! ### 2. Elementary 1D strict inequality lemma -/
 
 /-- A finite 1D system `c_r * y < d_r` has a solution `y : ℝ` iff every `c_r = 0` has
@@ -890,107 +858,7 @@ theorem farkas_3d_converse {m : ℕ} (c : Fin 3 → ℝ) (hc : c ≠ 0)
     rw [hdot]
     exact hxy k
 
-/-- **Exact converse of `Farkas3D.feasible_implies_farkas` in `row3D` form:** -/
-theorem farkas_3d_row_converse {m : ℕ} (c : Fin 3 → ℝ) (hc : c ≠ 0)
-    (n x_p : Fin m → Fin 3 → ℝ) (σ : Fin 3 → ℝ) (G : Matrix (Fin 3) (Fin 3) ℝ)
-    (hn_orth : ∀ k : Fin m, c ⬝ᵥ n k = 0)
-    (hn_ne : ∀ k : Fin m, n k ≠ 0)
-    (htri : ∀ i j l : Fin m,
-      0 < det3 (n j) (n l) c → 0 < det3 (n l) (n i) c → 0 < det3 (n i) (n j) c →
-      0 < det3 (n j) (n l) c * rotRHS σ G (x_p i) (n i) +
-          det3 (n l) (n i) c * rotRHS σ G (x_p j) (n j) +
-          det3 (n i) (n j) c * rotRHS σ G (x_p l) (n l))
-    (hanti : ∀ i j : Fin m, ∀ lam : ℝ, 0 < lam → n i + lam • n j = 0 →
-      0 < rotRHS σ G (x_p i) (n i) + lam * rotRHS σ G (x_p j) (n j)) :
-    ∃ τ : Fin 3 → ℝ, c ⬝ᵥ τ = 0 ∧ ∀ k : Fin m, row3D σ G (x_p k) (n k) τ < 0 := by
-  obtain ⟨τ, hcτ, hlt⟩ :=
-    farkas_3d_converse c hc n (fun k => rotRHS σ G (x_p k) (n k)) hn_orth hn_ne htri hanti
-  refine ⟨τ, hcτ, fun k => ?_⟩
-  rw [row3D_eq_sub_rotRHS]
-  linarith [hlt k]
-
 /-! ### 5. Pointwise plane-normal leaf -/
-
-/-- **Pointwise Plane-Normal Leaf:**
-Given a finite rim `n : Fin m → (Fin 3 → ℝ)` orthogonal to `c ≠ 0` (`n k ≠ 0`) with
-endpoints `x_minus, x_plus : Fin m → (Fin 3 → ℝ)` and spin `σ_L` (e.g. `sigmaL` of `PlaneNormalSpin`),
-if `0 < σ_L ⬝ᵥ w_T` for every positively spanning triple's 2-term torque vector and every
-antiparallel pair's torque vector across endpoint choices, then there exists `τ ∈ c^⊥`
-making all `2m` rim rows `row3D σ_L G (x_minus k) (n k) τ < 0` and `row3D σ_L G (x_plus k) (n k) τ < 0`
-strictly negative! -/
-theorem pointwise_planeNormal_leaf {m : ℕ} (c : Fin 3 → ℝ) (hc : c ≠ 0)
-    (n x_minus x_plus : Fin m → Fin 3 → ℝ) (σ_L : Fin 3 → ℝ) (G : Matrix (Fin 3) (Fin 3) ℝ)
-    (hn_orth : ∀ k : Fin m, c ⬝ᵥ n k = 0)
-    (hn_ne : ∀ k : Fin m, n k ≠ 0)
-    (htri_torq : ∀ i j l : Fin m,
-      0 < det3 (n j) (n l) c → 0 < det3 (n l) (n i) c → 0 < det3 (n i) (n j) c →
-      ∀ pi ∈ ({x_minus i, x_plus i} : Set (Fin 3 → ℝ)),
-      ∀ pj ∈ ({x_minus j, x_plus j} : Set (Fin 3 → ℝ)),
-      ∀ pl ∈ ({x_minus l, x_plus l} : Set (Fin 3 → ℝ)),
-      0 < σ_L ⬝ᵥ (det3 (n j) (n l) c • cross3 (G *ᵥ (pi - pl)) (n i) +
-                  det3 (n l) (n i) c • cross3 (G *ᵥ (pj - pl)) (n j)))
-    (hanti_torq : ∀ i j : Fin m, ∀ lam : ℝ, 0 < lam → n i + lam • n j = 0 →
-      ∀ pi ∈ ({x_minus i, x_plus i} : Set (Fin 3 → ℝ)),
-      ∀ pj ∈ ({x_minus j, x_plus j} : Set (Fin 3 → ℝ)),
-      0 < σ_L ⬝ᵥ cross3 (n i) (G *ᵥ (pj - pi))) :
-    ∃ τ : Fin 3 → ℝ, c ⬝ᵥ τ = 0 ∧
-      ∀ k : Fin m, row3D σ_L G (x_minus k) (n k) τ < 0 ∧
-                   row3D σ_L G (x_plus k) (n k) τ < 0 := by
-  let A : Fin m → ℝ := fun k => min (rotRHS σ_L G (x_minus k) (n k)) (rotRHS σ_L G (x_plus k) (n k))
-  have hswap_neg : ∀ u v : Fin 3 → ℝ, -(cross3 σ_L u ⬝ᵥ v) = σ_L ⬝ᵥ cross3 v u := by
-    intro u v
-    simp only [cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3]
-    ring
-  have hswap_pos : ∀ u v : Fin 3 → ℝ, cross3 σ_L u ⬝ᵥ v = σ_L ⬝ᵥ cross3 u v := by
-    intro u v
-    simp only [cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3]
-    ring
-  let pick (k : Fin m) : Fin 3 → ℝ :=
-    if rotRHS σ_L G (x_minus k) (n k) ≤ rotRHS σ_L G (x_plus k) (n k)
-    then x_minus k else x_plus k
-  have hpick_mem : ∀ k : Fin m, pick k ∈ ({x_minus k, x_plus k} : Set (Fin 3 → ℝ)) := by
-    intro k
-    dsimp only [pick]
-    split_ifs <;> simp
-  have hpick_eq : ∀ k : Fin m, A k = rotRHS σ_L G (pick k) (n k) := by
-    intro k
-    dsimp only [A, pick]
-    split_ifs with h
-    · exact min_eq_left h
-    · exact min_eq_right (le_of_not_ge h)
-  have htriA : ∀ i j l : Fin m,
-      0 < det3 (n j) (n l) c → 0 < det3 (n l) (n i) c → 0 < det3 (n i) (n j) c →
-      0 < det3 (n j) (n l) c * A i + det3 (n l) (n i) c * A j + det3 (n i) (n j) c * A l := by
-    intro i j l h1 h2 h3
-    rw [hpick_eq i, hpick_eq j, hpick_eq l]
-    have hf := farkas_two_term c (n i) (n j) (n l) (hn_orth i) (hn_orth j) (hn_orth l)
-      σ_L G (pick i) (pick j) (pick l)
-    dsimp only at hf
-    rw [hf]
-    have hrhs : -det3 (n j) (n l) c * (cross3 σ_L (n i) ⬝ᵥ G *ᵥ (pick i - pick l)) -
-        det3 (n l) (n i) c * (cross3 σ_L (n j) ⬝ᵥ G *ᵥ (pick j - pick l)) =
-        σ_L ⬝ᵥ (det3 (n j) (n l) c • cross3 (G *ᵥ (pick i - pick l)) (n i) +
-                det3 (n l) (n i) c • cross3 (G *ᵥ (pick j - pick l)) (n j)) := by
-      simp only [dotProduct_add, dotProduct_smul, smul_eq_mul, ← hswap_neg]
-      ring
-    rw [hrhs]
-    exact htri_torq i j l h1 h2 h3 (pick i) (hpick_mem i) (pick j) (hpick_mem j) (pick l) (hpick_mem l)
-  have hantiA : ∀ i j : Fin m, ∀ lam : ℝ, 0 < lam → n i + lam • n j = 0 →
-      0 < A i + lam * A j := by
-    intro i j lam hlam hanti
-    rw [hpick_eq i, hpick_eq j,
-      farkas_antiparallel (n i) (n j) lam hanti σ_L G (pick i) (pick j), hswap_pos]
-    exact hanti_torq i j lam hlam hanti (pick i) (hpick_mem i) (pick j) (hpick_mem j)
-  obtain ⟨τ, hcτ, hlt⟩ := farkas_3d_converse c hc n A hn_orth hn_ne htriA hantiA
-  refine ⟨τ, hcτ, fun k => ⟨?_, ?_⟩⟩
-  · have hk := hlt k
-    have hmin : A k ≤ rotRHS σ_L G (x_minus k) (n k) := min_le_left _ _
-    rw [row3D_eq_sub_rotRHS]
-    linarith
-  · have hk := hlt k
-    have hmin : A k ≤ rotRHS σ_L G (x_plus k) (n k) := min_le_right _ _
-    rw [row3D_eq_sub_rotRHS]
-    linarith
 
 /-! ### 6. Satisfiability examples -/
 

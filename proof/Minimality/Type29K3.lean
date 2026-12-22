@@ -59,10 +59,6 @@ theorem not_both_depthSep_gen {d₀ d₁ e₀ e₁ f₀ f₁ g₀ g₁ u v : ℝ
 
 variable {x : Fin 7 → ℝ³}
 
-/-- The view of `T2 = 1456/234`: `u2 = (κ, B2, 0)`, `κ = 1 − h2 − a2`, along `aff 234 ∩ H`. -/
-noncomputable def NF29.vT2 (N : NF29 x) : ℝ³ :=
-  nfV N.E₁ N.E₂ N.E₃ (1 - N.h2 - N.a2) (-N.b2) 0
-
 end Minimality
 
 end

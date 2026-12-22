@@ -66,66 +66,6 @@ private lemma dn_of_mem_not_mem {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_
   rw [F.inner_sub, F.zero t p hp, sub_zero]
   exact F.neg t J hJ
 
-/-- **Part A (view `23`)**: plain `isRupert_edgeView_link_torque` on `cQuad23 = ![0, 5, 3, 6]`
-at `u₀ = x 3 - x 2` for any depth-separated parallel pair `(a, b)`. -/
-theorem isRupert_mid_23 {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
-    (hB' : ⟪F.N 1, x 3 - x 2⟫ < 0)
-    (hE' : 0 < ⟪F.N 4, x 3 - x 2⟫)
-    {a b : ZMod 4}
-    (hpp : ParPairAt (fun i => x (cQuad23 i)) (x 3 - x 2) a b)
-    (hz : DepthSepZ (fun i => ⟪x (cQuad23 i), x 3 - x 2⟫) a b) :
-    IsRupert (univ.image x) := by
-  refine isRupert_edgeView_link_torque F (EdgeViewLink.inj_of_fac24 F) (by norm_num)
-    inj_cQuad23 cyc_cQuad23 (F₁ := 6) (F₂ := 7) (p := 2) (J := 3) (v₁ := 6) (v₂ := 5)
-    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    (fun t ht => ?_) (fun t ht h6 h7 => ?_) hpp hz
-  · simp only [U23, Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl
-    · exact up_of_mem_not_mem F 3 (by decide) (by decide)
-    · exact hE'
-    · exact up_of_mem_not_mem F 8 (by decide) (by decide)
-  · simp only [Dn23, Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl | rfl
-    · exact dn_of_mem_not_mem F 0 (by decide) (by decide)
-    · exact hB'
-    · exact dn_of_mem_not_mem F 2 (by decide) (by decide)
-    · exact dn_of_mem_not_mem F 5 (by decide) (by decide)
-    · exact absurd rfl h6
-    · exact absurd rfl h7
-
-/-- **Part A (view `32`)**: plain `isRupert_edgeView_link_torque` on `cQuad32 = ![0, 5, 2, 6]`
-at `u₀ = x 2 - x 3` for any depth-separated parallel pair `(a, b)`. -/
-theorem isRupert_mid_32 {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
-    (hB' : ⟪F.N 1, x 3 - x 2⟫ < 0)
-    (hE' : 0 < ⟪F.N 4, x 3 - x 2⟫)
-    {a b : ZMod 4}
-    (hpp : ParPairAt (fun i => x (cQuad32 i)) (x 2 - x 3) a b)
-    (hz : DepthSepZ (fun i => ⟪x (cQuad32 i), x 2 - x 3⟫) a b) :
-    IsRupert (univ.image x) := by
-  have hB32 : 0 < ⟪F.N 1, x 2 - x 3⟫ := by
-    have : x 2 - x 3 = -(x 3 - x 2) := by abel
-    rw [this, inner_neg_right]; exact neg_pos.mpr hB'
-  have hE32 : ⟪F.N 4, x 2 - x 3⟫ < 0 := by
-    have : x 2 - x 3 = -(x 3 - x 2) := by abel
-    rw [this, inner_neg_right]; exact neg_lt_zero.mpr hE'
-  refine isRupert_edgeView_link_torque F (EdgeViewLink.inj_of_fac24 F) (by norm_num)
-    inj_cQuad32 cyc_cQuad32 (F₁ := 6) (F₂ := 7) (p := 3) (J := 2) (v₁ := 6) (v₂ := 0)
-    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    (fun t ht => ?_) (fun t ht h6 h7 => ?_) hpp hz
-  · simp only [U32, Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl
-    · exact up_of_mem_not_mem F 0 (by decide) (by decide)
-    · exact hB32
-    · exact up_of_mem_not_mem F 2 (by decide) (by decide)
-    · exact up_of_mem_not_mem F 5 (by decide) (by decide)
-  · simp only [Dn32, Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl
-    · exact dn_of_mem_not_mem F 3 (by decide) (by decide)
-    · exact hE32
-    · exact absurd rfl h6
-    · exact absurd rfl h7
-    · exact dn_of_mem_not_mem F 8 (by decide) (by decide)
-
 /-! ### Part B: Tilt-based `CellAt` wrapper, piercing contradiction, and quad rule -/
 
 lemma ev_det3_sign_of_pos {a b u d : ℝ³} (h : 0 < det3 a b u) :

@@ -360,7 +360,6 @@ theorem b2vD (F : S0xFac 9 s0x_S24 x) (u v : Fin 7) :
     x u - x v = b2vec x (oblX0 x u - oblX0 x v) (oblX2 x u - oblX2 x v) (oblX6 x u - oblX6 x v) := by
   unfold b2vec
   rw [show x u - x v = (x u - x 1) - (x v - x 1) by abel, A66.coord_eq F u, A66.coord_eq F v]; module
-theorem b2v26 (x : Fin 7 → ℝ³) : x 2 - x 6 = b2vec x 0 1 (-1) := by unfold b2vec; module
 
 theorem b2gm_sym (x : Fin 7 → ℝ³) :
     Gm x 1 0 = Gm x 0 1 ∧ Gm x 2 0 = Gm x 0 2 ∧ Gm x 2 1 = Gm x 1 2 := by

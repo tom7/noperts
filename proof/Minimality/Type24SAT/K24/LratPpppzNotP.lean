@@ -1673,7 +1673,6 @@ def PpppzNotPS16 : List Step := [
 (5346,[136],[5319,5179,5100,5282,5306,5303,5009,5245,5193,4092]),
 (5360,[],[5346,5339,5297,4310])
 ]
-def PpppzNotPSteps : List Step := PpppzNotPS0 ++ PpppzNotPS1 ++ PpppzNotPS2 ++ PpppzNotPS3 ++ PpppzNotPS4 ++ PpppzNotPS5 ++ PpppzNotPS6 ++ PpppzNotPS7 ++ PpppzNotPS8 ++ PpppzNotPS9 ++ PpppzNotPS10 ++ PpppzNotPS11 ++ PpppzNotPS12 ++ PpppzNotPS13 ++ PpppzNotPS14 ++ PpppzNotPS15 ++ PpppzNotPS16
 def PpppzNotPCnf : List Cl := [
 [3,6],
 [9,4],

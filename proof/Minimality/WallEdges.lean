@@ -70,41 +70,12 @@ theorem hw3 (F : S0xFac 9 s0x_S24 x) : omega3 x * oblX0 x 3 = oblX2 x 3 + oblX6 
   have hp : 0 < oblX0 x 3 := T.X0_pos (by decide)
   unfold omega3; field_simp
 
-theorem mh_eq (F : S0xFac 9 s0x_S24 x) : mm x + hh x = oblX0 x 3 * omega3 x := by
-  have := hw3 F; unfold mm hh; linarith
-
 /-- the wall `N2 = 0` as `p + m = v h` -/
 theorem wall2_eq (F : S0xFac 9 s0x_S24 x) (h2 : ⟪F.N 2, Tie236.Vv x⟫ = 0) :
     oblX0 x 3 + mm x = omega5 x * hh x := by
   rw [Tie236.n2_eq] at h2
   have f2 : F.f 2 (x 1) < 0 := F.neg 2 1 (by decide)
   have := (mul_eq_zero.1 h2).resolve_left f2.ne
-  unfold mm hh lam; linarith
-
-/-- `N4(V) >= 0` as `p + h <= l m` -/
-theorem wall4_le (F : S0xFac 9 s0x_S24 x) (h4 : 0 ≤ ⟪F.N 4, Tie236.Vv x⟫) :
-    oblX0 x 3 + hh x ≤ omega4 x * mm x := by
-  rw [Tie236.n4_eq] at h4
-  have f4 : F.f 4 (x 1) < 0 := F.neg 4 1 (by decide)
-  have : (oblX0 x 3 + (oblX6 x 3 - footLam (x 2) (x 6) (x 3)) -
-      (oblX2 x 3 - 1 + footLam (x 2) (x 6) (x 3)) * omega4 x) ≤ 0 := by
-    by_contra hn; push Not at hn; nlinarith [mul_neg_of_neg_of_pos f4 hn]
-  unfold mm hh lam; linarith
-
-theorem wall4_lt (F : S0xFac 9 s0x_S24 x) (h4 : 0 < ⟪F.N 4, Tie236.Vv x⟫) :
-    oblX0 x 3 + hh x < omega4 x * mm x := by
-  rw [Tie236.n4_eq] at h4
-  have f4 : F.f 4 (x 1) < 0 := F.neg 4 1 (by decide)
-  have : (oblX0 x 3 + (oblX6 x 3 - footLam (x 2) (x 6) (x 3)) -
-      (oblX2 x 3 - 1 + footLam (x 2) (x 6) (x 3)) * omega4 x) < 0 := by
-    by_contra hn; push Not at hn; nlinarith [mul_nonneg_of_nonpos_of_nonpos f4.le (neg_nonpos.2 hn)]
-  unfold mm hh lam; linarith
-
-theorem wall4_eq (F : S0xFac 9 s0x_S24 x) (h4 : ⟪F.N 4, Tie236.Vv x⟫ = 0) :
-    oblX0 x 3 + hh x = omega4 x * mm x := by
-  rw [Tie236.n4_eq] at h4
-  have f4 : F.f 4 (x 1) < 0 := F.neg 4 1 (by decide)
-  have := (mul_eq_zero.1 h4).resolve_left f4.ne
   unfold mm hh lam; linarith
 
 /-! ## the exact wall decompositions (3), (4) -/
@@ -239,8 +210,6 @@ theorem nU1 (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1) : 0 ≤ ⟪F.N 1, x 
   rw [U36.n1_eq]; exact mul_nonneg (by linarith) (by linarith [F.neg 1 2 (by decide)])
 theorem nU6 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 6, x 3 - x 2⟫ = 0 := by
   rw [F.inner_sub, F.zero 6 3 (by decide), F.zero 6 2 (by decide)]; ring
-theorem nU7 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 7, x 3 - x 2⟫ = 0 := by
-  rw [F.inner_sub, F.zero 7 3 (by decide), F.zero 7 2 (by decide)]; ring
 
 theorem nW_eq (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, Wv x⟫ = ⟪F.N t, x 3 - x 2⟫ - lam x * ⟪F.N t, x 6 - x 2⟫ := by
@@ -428,9 +397,6 @@ theorem B4K4_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x
   by_contra hn; push Not at hn
   nlinarith [mul_nonneg_of_nonpos_of_nonpos (by linarith : 1 - L4 x + K4 x ≤ 0) b.le]
 
-theorem n3E_split (F : S0xFac 9 s0x_S24 x) :
-    -F.f 3 (x 6) > 0 := by linarith [F.neg 3 6 (by decide)]
-
 /-! ## the physical numbers -/
 
 theorem P5_eq (F : S0xFac 9 s0x_S24 x) (hhp : 0 < hh x) (hwall : oblX0 x 3 + mm x = omega5 x * hh x) :
@@ -451,13 +417,6 @@ theorem G5_eq (F : S0xFac 9 s0x_S24 x) (hhp : 0 < hh x) (hwall : oblX0 x 3 + mm 
       _ = _ := by rw [id3 F hhp hwall]; unfold Wv; module
   have h2 : x 3 - x 2 = (1 : ℝ) • Wv x + lam x • (x 6 - x 2) := by unfold Wv; module
   rw [h1, h2, gram5 (Wv x) (x 6 - x 2) (x 0 - x 2) _ _ _ _ rfl rfl (hWE F) (haW x) (haE x)]
-  ring
-
-theorem P4_eq (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x) :
-    ⟪x 4 - x 0, x 3 - x 6⟫ = F4 x * ⟪Wv x, Wv x⟫ + (1 - L4 x) * dlt x -
-      (1 - lam x) * (K4 x * ⟪x 6 - x 2, x 6 - x 2⟫ + (1 - L4 x) * (⟪x 6 - x 2, x 6 - x 2⟫ - chi x)) := by
-  have h2 : x 3 - x 6 = (1 : ℝ) • Wv x + (lam x - 1) • (x 6 - x 2) := by unfold Wv; module
-  rw [x40_eq F hO hR, h2, gram5 (Wv x) (x 6 - x 2) (x 0 - x 2) _ _ _ _ rfl rfl (hWE F) (haW x) (haE x)]
   ring
 
 theorem G4_eq (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x) :
@@ -517,7 +476,6 @@ theorem n2N7_nonpos {W E N y P : ℝ³} (hW : 0 < ⟪W, W⟫) (hE : 0 < ⟪E, E�
     div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hc hyN) hN
   simp only [zero_mul, zero_div, zero_add] at h
   linarith
-
 
 theorem n2N7_neg {W E N y P : ℝ³} (hW : 0 < ⟪W, W⟫) (hE : 0 < ⟪E, E⟫) (hN : 0 < ⟪N, N⟫)
     (hWE : ⟪W, E⟫ = 0) (hWN : ⟪W, N⟫ = 0) (hEN : ⟪E, N⟫ = 0)

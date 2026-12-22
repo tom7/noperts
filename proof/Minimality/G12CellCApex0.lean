@@ -24,9 +24,10 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.RimBridge Minimality.EdgeOrient24 Minimality.G13ViewA Minimality.G13ViewA2
   Minimality.W7Circle Minimality.SweepIds Minimality.W7Mid Minimality.W7Line Minimality.W6Circle
   Minimality.W6Views Minimality.G10DUWire Minimality.G10Core1 Minimality.G10Core2
-  Minimality.G10Core3 Minimality.G11bCells Minimality.G11bCells2 Minimality.G13Letter635 Minimality.G11bT3Letter
-  Minimality.G12Letter Minimality.G12Dichotomy Minimality.MirrorSym Minimality.ChainTails13
-  Minimality.G13Assembly2 Minimality.G13Corner7Proof Minimality.G12CellLetters Minimality.LongestEdge Minimality.TailR0Cells
+  Minimality.G10Core3 Minimality.G11bCells Minimality.G11bCells2 Minimality.G13Letter635
+  Minimality.G11bT3Letter Minimality.G12Letter Minimality.G12Dichotomy Minimality.MirrorSym
+  Minimality.ChainTails13 Minimality.G13Assembly2 Minimality.G13Corner7Proof
+  Minimality.G12CellLetters Minimality.TailR0Cells
 open Minimality.T24.Kenobi Minimality.T24.Z0 Minimality.T24.ChamberAssembly
 open Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain
 open Minimality.ChainTails Minimality.ChainTails2 Minimality.ChainTails3 Minimality.ChainTails4
@@ -44,9 +45,6 @@ def G12CellC_split3 : Prop :=
     (0 < footLam (x 2) (x 5) (x 0) ∧ footLam (x 2) (x 5) (x 0) < 1 ∧ Res250 F) ∨
     (0 < footLam (x 3) (x 6) (x 2) ∧ (1 < Yf x 3 2 → footLam (x 3) (x 6) (x 2) < 1) ∧ C1Facts x F) ∨
       C2Facts' x F
-
-theorem g12CellC_split3_of_old (h : G12CellC_split') : G12CellC_split3 :=
-  fun x F s τ hG h1 h2 ho hH => Or.inr (Or.inr (h x F s τ hG h1 h2 ho hH))
 
 theorem g12CellC_of_split3 (h : G12CellC_split3) : G12RemCellC := by
   intro x F s τ hG h1 h2 ho hH

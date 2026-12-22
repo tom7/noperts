@@ -300,13 +300,6 @@ theorem gaps14_scalar {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S)
   have : 0 < L0 S * S.Q + S.u * S.θ - S.d0 * S.R0 := pos_of_mul_pos_right hsum hpη.le
   linarith
 
-/-- (15) transition lemma 2b: `mθ - p R0 <= η (h/d0 - θ)` on a survivor (uses `¬ LexAny` and the open convex
-region argument in the plane `n2 = 0`) -- GEOMETRIC, the hard step. -/
-def Trans15 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), Ctx x F s t → t < 1 → 1 ≤ s →
-    (sdOf x).Q ≤ (1 - (sdOf x).lam) * ((1 - (sdOf x).θ) - (1 - (sdOf x).lam)) →
-    (sdOf x).m * (sdOf x).θ - (sdOf x).p * (sdOf x).R0 ≤
-      (1 - (sdOf x).lam) * ((sdOf x).h / (sdOf x).d0 - (sdOf x).θ)
-
 /-! ## Step D: the view and the split -/
 
 /-- the view `T(L) = L W - I` -/
@@ -704,27 +697,6 @@ theorem z6_of_trans15 (c : Ctx x F s t)
   obtain ⟨a1, a2, a3, a4⟩ := scalarsG c
   exact z6_alg a1 a2 a4 hG (p_sigma_le_u c) h15
 
-/-- **the wall branch `1 <= s`** (uses `trans15`) -/
-theorem wall_s_ge (h15 : Trans15) (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s) : Gen.SplitAny F := by
-  have a := scalarsG c
-  by_cases hg : 0 < ⟪x 3 - x 2, x 3 - x 6⟫ ∨ A59.Guard x
-  · exact j8_split' F c.N.1 c.N.2.1 c.N.2.2.1 (h02_wall c) (P4_le c) (J8_neg c hs1) hg
-  · have hG := G11_of c hg
-    have hz6 := z6_of_trans15 c hG (h15 x F s t c ht hs1 hG)
-    obtain ⟨hxs, hL, n2, n3, n4, n6, n8, g53, g36, z2, z5, z3, z1⟩ := T0_strict c ht hs1 hG hz6
-    have hy : 0 < 1 + (sdOf x).m * L0 (sdOf x) := by
-      have := a.1.hm; positivity
-    have hf : 0 < (sdOf x).h * L0 (sdOf x) := by
-      have := a.1.hh; positivity
-    refine A86.shiftSplitLex12536 F c.N.1 hxs hy hf (Tv_frame F _) ?_ n3 n4 n6 (Or.inl (neg_pos.2 n8)) g53
-      (Or.inr ⟨g36, Or.inl ?_⟩) z2 z5 z3 z1
-    · refine Or.inr ⟨?_, Or.inl ?_⟩
-      · rw [n2]; simp
-      · rw [inner_neg_right, F.inner_sub, F.zero 2 0 (by decide)]
-        linarith [F.neg 2 1 (by decide)]
-    · exact (Tdet36A F).2 (by obtain ⟨h1, -⟩ := L0_facts a.1 a.2.1 a.2.2.2 hG; simp only [sdOf] at h1 ⊢; unfold WallEdges.hh at h1; linarith)
-
-
 /-- **The wall remainder** after A89: `V <= U` or `t >= 1` (the `s >= 1` branch with `V > U`, `t < 1` is
 `wall_s_ge`, modulo the transition lemma `Trans15`). -/
 def ResRefl4 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), N2Hyp x F s t →
@@ -733,16 +705,5 @@ def ResRefl4 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t :
   ¬ StrictTan x F → ⟪x 0, Tie236.Vv x⟫ = ⟪x 2, Tie236.Vv x⟫ →
   WallEdges.chi x ≤ ⟪x 0 - x 2, x 0 - x 2⟫ →
   (⟪F.N 3, x 6 - x 2⟫ ≤ 0 ∨ 1 ≤ t) → False
-
-theorem resRefl3_of (h4 : ResRefl4) (h15 : Trans15) : A87.ResRefl3 := by
-  intro x F s t hN hC h12 hS hd hχ hor
-  by_cases hV : 0 < ⟪F.N 3, x 6 - x 2⟫
-  · by_cases ht : t < 1
-    · rcases hor with h | h | h
-      · linarith
-      · exact A48b.noSplit_of_dom F hN.1 (wall_s_ge h15 ⟨hN, hC, h12, hd, hχ, hV⟩ ht h)
-      · linarith
-    · exact h4 x F s t hN hC h12 hS hd hχ (Or.inr (not_lt.1 ht))
-  · exact h4 x F s t hN hC h12 hS hd hχ (Or.inl (not_lt.1 hV))
 
 end Minimality.A89

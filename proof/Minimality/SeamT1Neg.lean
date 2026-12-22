@@ -7,7 +7,6 @@ public import Minimality.SeamRoute9
 public import Minimality.FaceTieBridge
 public import Minimality.SeamGeBase
 public import Minimality.EdgeViewLink
-public import Minimality.SeamAFull
 
 @[expose] public section
 
@@ -20,19 +19,17 @@ set_option linter.unusedSectionVars false
 namespace Minimality.SeamT1Neg
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0
-  Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame
-  Minimality.T24.M4 Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297
-  Minimality.EdgeTieBridge Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute
-  Minimality.SeamRoute2 Minimality.T24.ResidueRows Minimality.TailFlipFacet Minimality.SeamRoute3
-  Minimality.SeamRoute4 Minimality.Seam311 Minimality.Seam316 Minimality.T24.A1
-  Minimality.Seam321 Minimality.Seam333 Minimality.Seam336 Minimality.SeamRoute5
-  Minimality.SeamRoute6 Minimality.Seam341 Minimality.Seam353 Minimality.Seam356
-  Minimality.Seam330 Minimality.Seam337 Minimality.Seam358 Minimality.SeamGeCert
-  Minimality.SeamGeBase Minimality.SeamView32 Minimality.SeamView32Frame
-  Minimality.SeamView32One Minimality.SeamGeView32 Minimality.SeamUniform Minimality.SeamAFull
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
+  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
+  Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0 Minimality.MidG0Seam
+  Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
+  Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.EdgeTieBridge
+  Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
+  Minimality.TailFlipFacet Minimality.SeamRoute3 Minimality.Seam311 Minimality.Seam316
+  Minimality.T24.A1 Minimality.Seam321 Minimality.Seam333 Minimality.Seam336 Minimality.Seam341
+  Minimality.Seam353 Minimality.Seam356 Minimality.Seam337 Minimality.SeamGeCert
+  Minimality.SeamGeBase Minimality.SeamView32 Minimality.SeamView32Frame Minimality.SeamView32One
+  Minimality.SeamGeView32 Minimality.SeamUniform
 
 set_option hygiene false in
 macro "gsimp" : tactic => `(tactic| (

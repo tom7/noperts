@@ -113,7 +113,6 @@ example : True := by
     (by norm_num) (by norm_num)
   trivial
 
-
 /-! ### Geometric forms (plane frame `e4 = x4 - x0`, `e5 = x5 - x0`, `w = x2 - x6 = α e4 + β e5`) -/
 
 /-- Context: `u v` of `spa5_u_geom`, Mid facts, Gram positivity, `α < -1`, `1 ≤ β`. -/
@@ -146,30 +145,6 @@ theorem spa5n_ctx {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
 theorem spa5n_inner_w {e4 e5 y : ℝ³} {α β : ℝ} :
     ⟪y, α • e4 + β • e5⟫ = α * ⟪y, e4⟫ + β * ⟪y, e5⟫ := by
   rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
-
-/-- Atom `6 < 5` of E: `⟪x6, w⟫ < ⟪x5, w⟫` for `w = x2 - x6` (strict `wB > 0`). -/
-theorem spa5n_w65_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hwB : 0 < ⟪x 5 - x 0, x 2 - x 6⟫) : ⟪x 6, x 2 - x 6⟫ < ⟪x 5, x 2 - x 6⟫ := by
-  obtain ⟨u, v, hu, ha, hb, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
-  rw [← sub_pos, ← inner_sub_left, show x 5 - x 6 = (x 5 - x 0) - (x 6 - x 0) by abel, hd]
-  rw [hd] at hwB
-  generalize x 4 - x 0 = e4 at *
-  generalize x 5 - x 0 = e5 at *
-  generalize x 6 - x 0 = e6 at *
-  have c1 := real_inner_comm e4 e5
-  have c2 := real_inner_comm e4 e6
-  have c3 := real_inner_comm e5 e6
-  have e : ⟪e5 - e6, α • e4 + β • e5⟫ = α * (⟪e4, e5⟫ - (u * ⟪e4, e4⟫ + v * ⟪e4, e5⟫))
-      + β * (⟪e5, e5⟫ - (u * ⟪e4, e5⟫ + v * ⟪e5, e5⟫)) := by
-    rw [spa5n_inner_w, inner_sub_left, inner_sub_left, c1, c2, c3, ha, hb]
-  rw [spa5n_inner_w, c1] at hwB
-  rw [e]
-  have key := spa5n_w65 (g := ⟪e4, e4⟫) (c := ⟪e4, e5⟫) (q := ⟪e5, e5⟫)
-    (u := u) (v := v) (A := -α) (be := β) (by linarith) (by linarith) (by nlinarith) hq
-    (by rw [hb] at h1; nlinarith) (by nlinarith)
-  nlinarith [key]
 
 /-- Atom `3 < 4` of Em: `⟪x4, w⟫ < ⟪x3, w⟫`. -/
 theorem spa5n_w34_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
@@ -235,38 +210,6 @@ theorem spa5n_Tq_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
   obtain ⟨e1, e2⟩ := spa5n_cross_vec ha hb h4 h5 hG hX
   exact spa5n_Tq hm hm1 (by linarith) (by nlinarith [e1, e2])
 
-/-- Atom `2 < 0` of Em: `⟪x0, w⟫ < ⟪x2, w⟫` (needs the crossing and strict `wB > 0`). -/
-theorem spa5n_w20_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) {lam mu h : ℝ}
-    (hm : 0 ≤ mu) (hm1 : mu ≤ 1)
-    (hX : x 6 - x 0 + lam • (x 2 - x 6) = (1 - mu) • (x 4 - x 0) + mu • (x 5 - x 0) + h • F.N 3)
-    (hwB : 0 < ⟪x 5 - x 0, x 2 - x 6⟫) : ⟪x 0, x 2 - x 6⟫ < ⟪x 2, x 2 - x 6⟫ := by
-  obtain ⟨u, v, hu, ha, hb, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
-  obtain ⟨hT1, hT2⟩ := spa5n_Tq_geom hT hn hNT hd ha hb hm hm1 hX
-  have hq5 : ⟪x 2 - x 0, x 5 - x 0⟫ = ⟪x 2 - x 5, x 5 - x 0⟫ + ⟪x 5 - x 0, x 5 - x 0⟫ := by
-    rw [← inner_add_left]; congr 1; abel
-  have e20 : x 2 - x 0 = (x 6 - x 0) + (α • (x 4 - x 0) + β • (x 5 - x 0)) := by rw [← hd]; abel
-  rw [← sub_pos, ← inner_sub_left, e20, hd]
-  rw [hd] at hwB
-  rw [e20, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left] at hq5
-  generalize x 4 - x 0 = e4 at *
-  generalize x 5 - x 0 = e5 at *
-  generalize x 6 - x 0 = e6 at *
-  have c1 := real_inner_comm e4 e5
-  have c2 := real_inner_comm e4 e6
-  have c3 := real_inner_comm e5 e6
-  rw [spa5n_inner_w, c1] at hwB
-  rw [c3, hb] at hq5
-  have hm3 : 0 < (u - -α) * ⟪e4, e5⟫ + (v + β) * ⟪e5, e5⟫ := by nlinarith
-  have hu2 := spa5n_u_le (c := ⟪e4, e5⟫) (q := ⟪e5, e5⟫) (u := u) (v := v) (A := -α) (be := β) (by linarith) hq
-    hT2 (by nlinarith) (by nlinarith)
-  have key := spa5n_w20 (g := ⟪e4, e4⟫) (c := ⟪e4, e5⟫) (q := ⟪e5, e5⟫) (u := u) (v := v) (A := -α) (be := β)
-    (by linarith) (by nlinarith) hq hu2 hm3 (by nlinarith)
-  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, c1, c2, c3, ha, hb]
-  nlinarith [key]
-
-
 /-! ### Dihedral letters (D6): vector algebra -/
 
 /-- `N ⊥ a, b`: `⟪a × b, y⟫ N = ⟪N, y⟫ (a × b)`, in inner-product form with a second such pair. -/
@@ -290,7 +233,6 @@ theorem spa5n_par {a b y N a' b' y' N' : ℝ³} (h1 : ⟪N, a⟫ = 0) (h2 : ⟪N
   simp only [real_inner_smul_left, real_inner_smul_right] at e
   unfold det3 at e ⊢
   linarith [e]
-
 
 theorem spa5n_binet (y w e4 e5 : ℝ³) :
     ⟪cross y w, cross e4 e5⟫ = ⟪y, e4⟫ * ⟪w, e5⟫ - ⟪y, e5⟫ * ⟪w, e4⟫ := by
@@ -319,7 +261,6 @@ theorem spa5n_dih_id {e4 e5 e6 N N3 : ℝ³} {α β a b k u v : ℝ}
   have c3 := real_inner_comm e5 e6
   simp only [inner_add_left, real_inner_smul_left, c1, c2, c3, ha, hb] at P
   linear_combination P
-
 
 /-- The frame `x1 - x0 = a e4 + b e5 + c1 e6` and its sign facts (the `spa5_abc` block of `spa5_v1_up_geom'`). -/
 theorem spa5n_frame1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
@@ -370,7 +311,6 @@ theorem spa5n_frame1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (F.neg 7 0 (by decide)) (F.neg 7 1 (by decide))
     (by linarith) (by linarith) (by linarith)
   exact ⟨sg.1, sg.2.1, sg.2.2.1, sg.2.2.2.1, sg.2.2.2.2.1⟩
-
 
 /-- Dihedral letters (D6), common part: `⟪N, N3⟫ * (-(a β - b α) * D²) = ⟪N, x0 - x6⟫ ⟪N3, x6 - x0⟫ Gm (...)`
 for a facet `N ∋ x6, x2, y` with `y - x6 = a e4 + b e5 + k e6`. -/
@@ -435,47 +375,6 @@ theorem spa5n_N126_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
   push Not at hcon
   nlinarith [mul_nonneg hcon hL.le]
 
-set_option maxHeartbeats 1000000 in
-/-- Dihedral letter `⟪N236, N3⟫ < 0` (facet 7).  Extra hypotheses: the in-plane crossing of `[4,5]` and `[6,2]`. -/
-theorem spa5n_N236_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
-    {lam mu h : ℝ} (hm : 0 ≤ mu) (hm1 : mu ≤ 1)
-    (hX : x 6 - x 0 + lam • (x 2 - x 6) = (1 - mu) • (x 4 - x 0) + mu • (x 5 - x 0) + h • F.N 3) :
-    ⟪F.N 7, F.N 3⟫ < 0 := by
-  obtain ⟨u, v, hu, ha, hb, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
-  obtain ⟨hT1, hT2⟩ := spa5n_Tq_geom hT hn hNT hd ha hb hm hm1 hX
-  obtain ⟨hs, -⟩ := spa5m_facets F ht (by linarith) (by linarith) hd hdec
-  have hF := spa5m_F235_geom F hs hd hdec
-  have hlt := spa5n_Tq_lt (Tq := u * β + v * (-α)) (A := -α) (be := β) (s := s) (t := t) hT2 (by linarith)
-  have hpos := spa5_Om_D_pos F
-  have hD : det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) ≠ 0 := fun h => by rw [h, mul_zero] at hpos; exact lt_irrefl _ hpos
-  have hy : x 3 - x 6 = s • (x 4 - x 0) + t • (x 5 - x 0) + (-1 : ℝ) • (x 6 - x 0) := by
-    rw [neg_smul, one_smul, ← sub_eq_add_neg, ← hdec]; abel
-  have key := spa5n_dih_geom (F := F) (i := 7) (y := x 3 - x 6) (a := s) (b := t) (k := -1) (u := u) (v := v) hd hy
-    (F.zero 7 2 (by decide)) (F.zero 7 6 (by decide))
-    (by rw [F.inner_sub, F.zero 7 3 (by decide), F.zero 7 6 (by decide)]; ring) ha hb
-  have n0 : ⟪F.N 7, x 0 - x 6⟫ < 0 := by
-    rw [F.inner_sub, F.zero 7 6 (by decide)]; linarith [F.neg 7 0 (by decide)]
-  have n6 : ⟪F.N 3, x 6 - x 0⟫ < 0 := by
-    rw [F.inner_sub, F.zero 3 0 (by decide)]; linarith [F.neg 3 6 (by decide)]
-  have hGm : 0 < ⟪x 4 - x 0, x 4 - x 0⟫ * ⟪x 5 - x 0, x 5 - x 0⟫ - ⟪x 4 - x 0, x 5 - x 0⟫ ^ 2 := by nlinarith
-  have hD2 : 0 < det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) * det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) :=
-    mul_self_pos.2 hD
-  have hbr : 0 < (s * β - t * α) + (-1) * (u * β - v * α) := by nlinarith
-  have hL : -(s * β - t * α) * (det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) *
-      det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0)) < 0 :=
-    mul_neg_of_neg_of_pos (by nlinarith) hD2
-  have hR : 0 < ⟪F.N 7, x 0 - x 6⟫ * ⟪F.N 3, x 6 - x 0⟫ * ((⟪x 4 - x 0, x 4 - x 0⟫ * ⟪x 5 - x 0, x 5 - x 0⟫ -
-      ⟪x 4 - x 0, x 5 - x 0⟫ ^ 2) * ((s * β - t * α) + (-1) * (u * β - v * α))) :=
-    mul_pos (mul_pos_of_neg_of_neg n0 n6) (mul_pos hGm hbr)
-  rw [← key] at hR
-  by_contra hcon
-  push Not at hcon
-  nlinarith [mul_nonneg hcon (neg_nonneg.2 hL.le)]
-
-
 /-- `u ≤ A = -α` in geometric form (D7), for the `u v` of `spa5_u_geom`. -/
 theorem spa5n_ule_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
@@ -503,62 +402,11 @@ theorem spa5n_ule_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
   exact spa5n_u_le (c := ⟪e4, e5⟫) (q := ⟪e5, e5⟫) (u := u) (v := v) (A := -α) (be := β) (by linarith) hq
     hT2 (by nlinarith) (by nlinarith)
 
-/-- Atom `2 < 1` of Em (D9): `⟪x1, w⟫ < ⟪x2, w⟫` from `z21e5 = ⟪x2 - x1, e5⟫ > 0`, `c1 ≤ 1`, `x1` frame. -/
-theorem spa5n_w21_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (hc1 : c1 ≤ 1)
-    {lam mu h : ℝ} (hm : 0 ≤ mu) (hm1 : mu ≤ 1)
-    (hX : x 6 - x 0 + lam • (x 2 - x 6) = (1 - mu) • (x 4 - x 0) + mu • (x 5 - x 0) + h • F.N 3)
-    (hwB : 0 < ⟪x 5 - x 0, x 2 - x 6⟫) (hz : 0 < ⟪x 2 - x 1, x 5 - x 0⟫) :
-    ⟪x 1, x 2 - x 6⟫ < ⟪x 2, x 2 - x 6⟫ := by
-  obtain ⟨u, v, hu, ha, hb, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
-  have hule := spa5n_ule_geom hT hn hNT hd ha hb hm hm1 hX hwB
-  obtain ⟨hc1p, hs0, hP, hb1, hAB⟩ := spa5n_frame1 hT hn hNT hd hdec ht hx1
-  have e21 : x 2 - x 1 = (α - a) • (x 4 - x 0) + (β - b) • (x 5 - x 0) + (1 - c1) • (x 6 - x 0) := by
-    have : x 2 - x 1 = (x 2 - x 6) + (x 6 - x 0) - (x 1 - x 0) := by abel
-    rw [this, hd, hx1]; simp only [sub_smul, one_smul]; abel
-  rw [← sub_pos, ← inner_sub_left, e21, hd]
-  rw [e21] at hz
-  rw [hd] at hwB
-  have hbr : 0 < (a - α * c1) + (1 - c1) * (-α - u) := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hc1) (sub_nonneg.2 hule)]
-  generalize x 4 - x 0 = e4 at *
-  generalize x 5 - x 0 = e5 at *
-  generalize x 6 - x 0 = e6 at *
-  have k1 := real_inner_comm e4 e5
-  have k2 := real_inner_comm e4 e6
-  have k3 := real_inner_comm e5 e6
-  rw [spa5n_inner_w, k1] at hwB
-  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, k1, k2, k3, ha, hb]
-    at hz ⊢
-  have hGm : 0 < ⟪e4, e4⟫ * ⟪e5, e5⟫ - ⟪e4, e5⟫ ^ 2 := by nlinarith
-  refine pos_of_mul_pos_right (a := ⟪e5, e5⟫) ?_ hq.le
-  nlinarith [mul_pos (mul_pos (show 0 < -α by linarith) hGm) hbr, mul_pos hwB hz]
-
-
 /-! ### The cells E (T < 0) and Em (T > 0) -/
 
 open Minimality.LexCell Minimality.T24.ViewGen
 
-/-- E = (x2 - x6, -N3, x0 - x4), rim 0 1 6 3 5. -/
-def levE : Fin 3 → Lev := ![.pair 2 6, .nrm 3 false, .pair 0 4]
 def rimE : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
-def UE : Finset (Fin 9) := {0, 2, 5, 6, 7}
-def DnE : Finset (Fin 9) := {1, 3, 4, 8}
-/-- Em = (x6 - x2, -N3, x0 - x5), rim 0 1 2 3 4. -/
-def levEm : Fin 3 → Lev := ![.pair 6 2, .nrm 3 false, .pair 0 5]
-def rimEm : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
-def UEm : Finset (Fin 9) := {1, 4, 5, 7, 8}
-def DnEm : Finset (Fin 9) := {0, 2, 3, 6}
-
-theorem okE : viewOK levE rimE UE DnE [(3, 0, .zero), (5, 1, .pos), (7, 1, .pos)]
-    [[(1, 0, 0, .neg)], [(1, 5, 0, .neg)], [(0, 5, 0, .neg)], [(6, 3, 0, .neg)]] [] [] = true := by decide
-
-theorem okEm : viewOK levEm rimEm UEm DnEm [(3, 0, .zero), (5, 1, .pos), (7, 1, .pos)]
-    [[(1, 0, 0, .neg)], [(2, 0, 0, .neg)], [(3, 4, 0, .neg)], [(2, 1, 0, .neg)]] [] [] = true := by decide
-
 
 theorem spa5n_S3 {F : S0xFac 9 s0x_S24 x} {α β : ℝ} (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) :
     ⟪F.N 3, x 2 - x 6⟫ = 0 := by
@@ -567,67 +415,5 @@ theorem spa5n_S3 {F : S0xFac 9 s0x_S24 x} {α β : ℝ} (hd : x 2 - x 6 = α •
   have h5 : ⟪F.N 3, x 5 - x 0⟫ = 0 := by
     rw [F.inner_sub, F.zero 3 5 (by decide), F.zero 3 0 (by decide)]; ring
   rw [hd, spa5n_inner_w, h4, h5]; ring
-
-set_option maxHeartbeats 1000000 in
-/-- **E cell** (`T < 0`): `Gen.LexAny F` by the view `E = (x2 - x6, -N3, x0 - x4)`, rim `0 1 6 3 5`.
-Extra hypotheses beyond `spa5_v1_up_geom''` (minus `hUP`, `hL`): the frame `a b c1` of `x1`, `c1 ≤ 1` (D5),
-the in-plane crossing, strict `wB > 0`, `T < 0`. -/
-theorem spa5_E_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t) {a b c1 : ℝ}
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (hc1 : c1 ≤ 1)
-    {lam mu h : ℝ} (hm : 0 ≤ mu) (hm1 : mu ≤ 1)
-    (hX : x 6 - x 0 + lam • (x 2 - x 6) = (1 - mu) • (x 4 - x 0) + mu • (x 5 - x 0) + h • F.N 3)
-    (hwB : 0 < ⟪x 5 - x 0, x 2 - x 6⟫)
-    (hTn : ⟪x 1 - x 0, x 2 - x 6⟫ < 0) : Gen.LexAny F := by
-  obtain ⟨u, v, hu, ha, hb, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
-  have n126 := spa5n_N126_geom hT hn hNT hd hdec ht hx1 hc1 hm hm1 hX
-  have n236 := spa5n_N236_geom hT hn hNT hd hdec ht hm hm1 hX
-  have hw63 := spa5_w_geom hT hn hd hdec (by linarith) ht hst
-  rw [← sub_pos, ← inner_sub_left, real_inner_comm] at hw63
-  rw [inner_sub_left] at hw63 hTn hwB
-  have h10 : ⟪x 1, x 2 - x 6⟫ < ⟪x 0, x 2 - x 6⟫ := by linarith
-  have h15 : ⟪x 1, x 2 - x 6⟫ < ⟪x 5, x 2 - x 6⟫ := by linarith
-  have h05 : ⟪x 0, x 2 - x 6⟫ < ⟪x 5, x 2 - x 6⟫ := by linarith
-  have h63 : ⟪x 6, x 2 - x 6⟫ < ⟪x 3, x 2 - x 6⟫ := by linarith
-  exact lexAny_of_view F levE (fun _ => 0) rimE UE DnE [(3, 0, .zero), (5, 1, .pos), (7, 1, .pos)]
-    ⟨spa5n_S3 hd, by show 0 < ⟪F.N 5, -F.N 3⟫; rw [inner_neg_right]; linarith,
-      by show 0 < ⟪F.N 7, -F.N 3⟫; rw [inner_neg_right]; linarith⟩
-    [[(1, 0, 0, .neg)], [(1, 5, 0, .neg)], [(0, 5, 0, .neg)], [(6, 3, 0, .neg)]] ⟨h10, h15, h05, h63⟩ [] trivial
-    [] trivial okE
-
-set_option maxHeartbeats 1000000 in
-/-- **Em cell** (`T > 0`): view `Em = (x6 - x2, -N3, x0 - x5)`, rim `0 1 2 3 4`.  Extra: as `spa5_E_cell` with `T > 0`
-and the open letter `z21e5 = ⟪x2 - x1, e5⟫ > 0`. -/
-theorem spa5_Em_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t) {a b c1 : ℝ}
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (hc1 : c1 ≤ 1)
-    {lam mu h : ℝ} (hm : 0 ≤ mu) (hm1 : mu ≤ 1)
-    (hX : x 6 - x 0 + lam • (x 2 - x 6) = (1 - mu) • (x 4 - x 0) + mu • (x 5 - x 0) + h • F.N 3)
-    (hwB : 0 < ⟪x 5 - x 0, x 2 - x 6⟫)
-    (hTp : 0 < ⟪x 1 - x 0, x 2 - x 6⟫) (hz : 0 < ⟪x 2 - x 1, x 5 - x 0⟫) : Gen.LexAny F := by
-  obtain ⟨u, v, hu, ha, hb, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
-  have n126 := spa5n_N126_geom hT hn hNT hd hdec ht hx1 hc1 hm hm1 hX
-  have n236 := spa5n_N236_geom hT hn hNT hd hdec ht hm hm1 hX
-  have w20 := spa5n_w20_geom hT hn hNT hd hm hm1 hX hwB
-  have w34 := spa5n_w34_geom hT hn hNT hd hdec hst hwB
-  have w21 := spa5n_w21_geom hT hn hNT hd hdec ht hx1 hc1 hm hm1 hX hwB hz
-  have hv : ∀ v, ⟪x v, x 6 - x 2⟫ = -⟪x v, x 2 - x 6⟫ := by
-    intro v; rw [← inner_neg_right]; congr 1; abel
-  have hS3 : ⟪F.N 3, x 6 - x 2⟫ = 0 := by
-    rw [← neg_sub, inner_neg_right, spa5n_S3 hd]; ring
-  rw [inner_sub_left] at hTp
-  have h10 : ⟪x 1, x 6 - x 2⟫ < ⟪x 0, x 6 - x 2⟫ := by rw [hv, hv]; linarith
-  have h20 : ⟪x 2, x 6 - x 2⟫ < ⟪x 0, x 6 - x 2⟫ := by rw [hv, hv]; linarith
-  have h34 : ⟪x 3, x 6 - x 2⟫ < ⟪x 4, x 6 - x 2⟫ := by rw [hv, hv]; linarith
-  have h21 : ⟪x 2, x 6 - x 2⟫ < ⟪x 1, x 6 - x 2⟫ := by rw [hv, hv]; linarith
-  exact lexAny_of_view F levEm (fun _ => 0) rimEm UEm DnEm [(3, 0, .zero), (5, 1, .pos), (7, 1, .pos)]
-    ⟨hS3, by show 0 < ⟪F.N 5, -F.N 3⟫; rw [inner_neg_right]; linarith,
-      by show 0 < ⟪F.N 7, -F.N 3⟫; rw [inner_neg_right]; linarith⟩
-    [[(1, 0, 0, .neg)], [(2, 0, 0, .neg)], [(3, 4, 0, .neg)], [(2, 1, 0, .neg)]] ⟨h10, h20, h34, h21⟩ [] trivial
-    [] trivial okEm
 
 end Minimality.T24.OSpec

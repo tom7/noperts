@@ -138,8 +138,6 @@ theorem l2_strict (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hMne : M22_012 x ≠ 0)
   exact l2_pure (d := Yf x 5 0) (e := Yf x 5 1) (f := Yf x 5 2) (o5 := omega5 x) (p := Yf x 3 0)
     (q := Yf x 3 1) (r := Yf x 3 2) hc.pc5 hfr hc.e5 hc.l025_3 (h012_eq F hMne 3) (h012_eq F hMne 5)
 
-
-
 /-! ### 3. Lex-view tools -/
 
 theorem zv_zero {u v1 v2 w : ℝ³} (hd : Minimality.det3 u v1 v2 ≠ 0) (h0 : ⟪w, u⟫ = 0)
@@ -294,8 +292,6 @@ theorem v012_rim5 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     · exact hN8
     · exact hN4
 
-
-
 /-! ### 5. Case 1 of A368 with `N8.V012 > 0` -/
 
 theorem inner_diff_h (hMne : M22_012 x ≠ 0) (i j : Fin 7) :
@@ -338,131 +334,5 @@ theorem v012_facings' (F : S0xFac 9 s0x_S24 x) (hA : 0 < Gm x 1 1 - Gm x 0 1)
     exact add_pos (mul_pos hA f20) (mul_pos hB f22)
   · simp only [inner_add_right, real_inner_smul_right, f52, mul_zero, add_zero]
     exact mul_neg_of_pos_of_neg hA f50
-
-/-- **Case 1 (strict part).** On `G13b1`, `N8.V012 > 0` already gives `IsRupert`
-(view `V012`, `v1 = (x2 - x0) - N0`, `v2 = V012 × v1`; rim `0-2-3-6` or `0-2-5-3-6` according to
-the lex sign of `N6`). -/
-theorem case1_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hb : G13b1 x F) (h8 : 0 < ⟪F.N 8, V012 x⟫) : IsRupert (univ.image x) := by
-  have hch := chamber24_of_hole hCR
-  obtain ⟨hO, _, _, _, hs, ht, hx3, _⟩ := hCR
-  have hfr : Yf x 5 2 ≤ Yf x 3 2 := by
-    have := hch.noCell.1.2.2.2.2.1
-    have hq := hch.cham.qc
-    simp only [Minimality.NoCell24.cfgY, Minimality.NoCell24.Cfg.r] at this
-    simp only [Yf]; linarith
-  obtain ⟨hA, hB, hM22, hmu⟩ := v012_pos_of_ob1 F hO
-  have hMpos : 0 < M22_012 x := by rw [M22_012_eq]; exact hM22
-  have hMne : M22_012 x ≠ 0 := hMpos.ne'
-  have hmu_nn : 0 ≤ mu012 x := by rw [mu012_eq]; exact hmu
-  obtain ⟨hf0, hf1, hf2, hf5⟩ := v012_facings' F hA hB
-  have hN3 := l1_n3_pos F hO hb.1.le
-  obtain ⟨h0, h2, h6⟩ := h012_026 F hMne
-  have hL2 := l2_strict F hMne hch hfr
-  have hVne : V012 x ≠ 0 := by
-    intro h; rw [h, inner_zero_right] at hf2; exact lt_irrefl _ hf2
-  have hinj := Minimality.H24.SAT.inj_of_fac F
-  have hN0sq : 0 < ⟪F.N 0, F.N 0⟫ := by
-    apply real_inner_self_pos.mpr
-    intro h0'
-    have h1 := F.inner_sub 0 3 0
-    rw [h0', inner_zero_left, F.zero 0 0 (by decide)] at h1
-    have := F.neg 0 3 (by decide)
-    linarith
-  have hP0 : ⟪F.N 0, x 2 - x 0⟫ = 0 := by
-    rw [F.inner_sub, F.zero 0 2 (by decide), F.zero 0 0 (by decide), sub_self]
-  have hPpos : 0 < ⟪x 2 - x 0, x 2 - x 0⟫ :=
-    real_inner_self_pos.mpr (sub_ne_zero.mpr (hinj.ne (by decide)))
-  set V := V012 x with hV
-  set v1 : ℝ³ := (x 2 - x 0) - F.N 0 with hv1
-  set v2 : ℝ³ := Minimality.cross V v1 with hv2
-  have hN0v1 : ⟪F.N 0, v1⟫ = -⟪F.N 0, F.N 0⟫ := by
-    rw [hv1, inner_sub_right, hP0]; ring
-  have hcr : v2 ≠ 0 := by
-    intro hz
-    have h1 := inner_cross_cross' V v1 V (F.N 0)
-    have hVN : ⟪V, F.N 0⟫ = 0 := by rw [real_inner_comm]; exact hf0
-    have hvN : ⟪v1, F.N 0⟫ = -⟪F.N 0, F.N 0⟫ := by rw [real_inner_comm]; exact hN0v1
-    rw [← hv2, hz, inner_zero_left, hVN, hvN] at h1
-    have : 0 < ⟪V, V⟫ := real_inner_self_pos.mpr hVne
-    nlinarith
-  have hd : Minimality.det3 V v1 v2 ≠ 0 := by
-    have : Minimality.det3 V v1 v2 = ⟪v2, v2⟫ := rfl
-    rw [this]; exact (real_inner_self_pos.mpr hcr).ne'
-  have hzinj : ∀ i j : Fin 7, zl V v1 v2 (x i) = zl V v1 v2 (x j) → i = j :=
-    fun i j h => hinj (zl_inj' hd h)
-  -- facings
-  have fN0 : LexPos3 (-⟪F.N 0, V⟫) (-⟪F.N 0, v1⟫) (-⟪F.N 0, v2⟫) :=
-    Or.inr ⟨by rw [hf0]; simp, Or.inl (by rw [hN0v1]; linarith)⟩
-  have fN7 : LexPos3 (-⟪F.N 7, V⟫) (-⟪F.N 7, v1⟫) (-⟪F.N 7, v2⟫) := Or.inl (by linarith [hb.2])
-  have fN1 : LexPos3 (-⟪F.N 1, V⟫) (-⟪F.N 1, v1⟫) (-⟪F.N 1, v2⟫) := Or.inl (by linarith)
-  have fN2 : LexPos3 ⟪F.N 2, V⟫ ⟪F.N 2, v1⟫ ⟪F.N 2, v2⟫ := Or.inl hf2
-  have fN3 : LexPos3 ⟪F.N 3, V⟫ ⟪F.N 3, v1⟫ ⟪F.N 3, v2⟫ := Or.inl hN3
-  have fN4 : LexPos3 ⟪F.N 4, V⟫ ⟪F.N 4, v1⟫ ⟪F.N 4, v2⟫ := Or.inl hb.1
-  have fN8 : LexPos3 ⟪F.N 8, V⟫ ⟪F.N 8, v1⟫ ⟪F.N 8, v2⟫ := Or.inl h8
-  -- order facts
-  have o20 : zl V v1 v2 (x 0) < zl V v1 v2 (x 2) := by
-    rw [← LPv_iff_lt]
-    refine Or.inr ⟨?_, Or.inl ?_⟩
-    · rw [inner_diff_h hMne, h0, h2]; ring
-    · show 0 < ⟪x 2 - x 0, v1⟫
-      have hP0' : ⟪x 2 - x 0, F.N 0⟫ = 0 := by rw [real_inner_comm]; exact hP0
-      rw [hv1, inner_sub_right, hP0']; linarith
-  have o06 : zl V v1 v2 (x 6) < zl V v1 v2 (x 0) := by
-    rw [← LPv_iff_lt]
-    refine Or.inl ?_
-    show 0 < ⟪x 0 - x 6, V⟫
-    rw [inner_diff_h hMne, h0, h6]
-    nlinarith
-  have hN6ne : F.N 6 ≠ 0 := by
-    intro h6'
-    have h1 := F.inner_sub 6 1 2
-    rw [h6', inner_zero_left, F.zero 6 2 (by decide)] at h1
-    have := F.neg 6 1 (by decide)
-    linarith
-  rcases LPv_trich V v1 v2 (F.N 6) with h | h | h
-  · -- 4-rim
-    refine v012_rim4 F V v1 v2 hVne fN0 fN7 fN1 fN2 h fN8 fN4 ?_
-    obtain ⟨p, hp⟩ := uni4_pure (fun i : ZMod 4 => zl V v1 v2 (x ((![0, 2, 3, 6] : ZMod 4 → Fin 7) i)))
-      o06 o20 (fun e => absurd (hzinj _ _ e) (by decide))
-    refine ⟨p, fun i hi => ?_⟩
-    rcases hp i hi with h' | h'
-    · exact Or.inl ((LPv_iff_lt _ _ _ _ _).mpr h')
-    · exact Or.inr ((LPv_iff_lt _ _ _ _ _).mpr h')
-  · -- 5-rim
-    have hN6 : LexPos3 (-⟪F.N 6, V⟫) (-⟪F.N 6, v1⟫) (-⟪F.N 6, v2⟫) := by
-      have h' := h
-      unfold LPv at h'
-      simpa only [inner_neg_left] using h'
-    refine v012_rim5 F V v1 v2 hVne fN0 hN6 fN7 fN1 fN2 fN3 fN8 fN4 ?_
-    have hLz : zl V v1 v2 (x 2) < zl V v1 v2 (x 5) ∨ zl V v1 v2 (x 3) < zl V v1 v2 (x 5) := by
-      rcases hL2 with h' | h'
-      · left; rw [← LPv_iff_lt]; refine Or.inl ?_
-        show 0 < ⟪x 5 - x 2, V⟫
-        rw [inner_diff_h hMne]; exact mul_pos hMpos (by linarith)
-      · right; rw [← LPv_iff_lt]; refine Or.inl ?_
-        show 0 < ⟪x 5 - x 3, V⟫
-        rw [inner_diff_h hMne]; exact mul_pos hMpos (by linarith)
-    obtain ⟨p, hp⟩ := uni5_pure
-      (fun i : ZMod 5 => zl V v1 v2 (x ((![0, 2, 5, 3, 6] : ZMod 5 → Fin 7) i)))
-      o06 o20 (fun e => absurd (hzinj _ _ e) (by decide)) (fun e => absurd (hzinj _ _ e) (by decide))
-      hLz
-    refine ⟨p, fun i hi => ?_⟩
-    rcases hp i hi with h' | h'
-    · exact Or.inl ((LPv_iff_lt _ _ _ _ _).mpr h')
-    · exact Or.inr ((LPv_iff_lt _ _ _ _ _).mpr h')
-  · exfalso
-    exact hN6ne (zv_zero hd h.1 h.2.1 h.2.2)
-
-
-
-/-- **Partial `g13b1_N8_neg`.** On `G13Hyp ∧ G13b1`, `N8.V012 ≤ 0` (the strict `N8.V012 < 0` of A368 needs the
-`N8.V012 = 0` sub-case, see REPORT). -/
-theorem g13b1_N8_le (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hh : G13Hyp x F s t) (hb : G13b1 x F) :
-    ⟪F.N 8, V012 x⟫ ≤ 0 := by
-  by_contra h
-  push Not at h
-  have hR : ¬ IsRupert (univ.image x) := fun h' => hh.1.2.2.2.2.2.2.2 (Or.inl h')
-  exact hR (case1_pos F hh.1 hb h)
 
 end Minimality.G13TieProof

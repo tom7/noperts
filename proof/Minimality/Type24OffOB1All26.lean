@@ -79,28 +79,4 @@ theorem all26_q45_of_all25 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll25 F) (hF : H
 
 theorem all26_q45_to_all25 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll26 F) : Q45ResWAll25 F := h.1
 
-def OpenSpecialAll26 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWAll26 F → HoleFull x F → IsRupert (univ.image x)
-
-theorem openSpecialAll26_iff_All25 : OpenSpecialAll26 ↔ OpenSpecialAll25 := by
-  constructor
-  · intro h x F hO h4 h5 b1 b2 b3 b4 hr hF
-    exact h x F hO h4 h5 b1 b2 b3 b4 (all26_q45_of_all25 hr hF) hF
-  · intro h x F hO h4 h5 b1 b2 b3 b4 hr hF
-    exact h x F hO h4 h5 b1 b2 b3 b4 (all26_q45_to_all25 hr) hF
-
-theorem openSpecialAll26_iff_R2U : OpenSpecialAll26 ↔ OpenSpecialR2U :=
-  openSpecialAll26_iff_All25.trans openSpecialAll25_iff_R2U
-
-theorem openSpecialQU_of_All26 (h : OpenSpecialAll26) : OpenSpecialQU :=
-  openSpecialQU_of_All25 (openSpecialAll26_iff_All25.1 h)
-
-theorem open24Rupert_of_split_All26 (h1 : OpenOB1) (h2 : OpenSpecialAll26) : Open24Rupert :=
-  open24Rupert_of_split_All25 h1 (openSpecialAll26_iff_All25.1 h2)
-
 end Minimality.T24.OSpec

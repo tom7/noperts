@@ -64,16 +64,6 @@ theorem g12a_of_rem (hRem : G12Rem) : ChainTailG12_12a_rem6 := g12a_of_L (g12a_L
 
 theorem g12b_of_rem (hRem : G12Rem) : ChainTailG12_12b_rem4 := g12b_of_L (g12b_L_of_rem hRem)
 
-/-- With `N1, N5 > 0` at `V025`, `LetterOK` is exactly "no tie and no failure pattern". -/
-theorem letterOK_iff {F : S0xFac 9 s0x_S24 x} (h1 : 0 < ⟪F.N 1, V025 x⟫) (h5 : 0 < ⟪F.N 5, V025 x⟫) :
-    LetterOK x F ↔ ¬ (LC025Tie x F ∨ LC025Fail x F) := by
-  constructor
-  · rintro ⟨-, -, ht, hf⟩ (h | h)
-    · exact ht h
-    · exact hf h
-  · intro h
-    exact ⟨h1, h5, fun ht => h (Or.inl ht), fun hf => h (Or.inr hf)⟩
-
 /-! ### The three cells of `G12Rem` (sampled; U63 / U70) -/
 
 /-- **Cell A**: `o3 > 1` (sampled: closed by view U63; 102 of 102 train, 417 of 417 held out). -/

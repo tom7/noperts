@@ -142,7 +142,6 @@ theorem sweepD (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     · exact h26
     · exact h43
 
-
 /-! ## (1b) sweep sign rules (8), (9) -/
 
 theorem li38 (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![F.N 3, F.N 8] := by
@@ -234,7 +233,6 @@ theorem rule9 (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (V : ℝ³) (hS : 
     rw [inner_sub_left] at hn
     exact hL (sweepC F V d d g0 g1 g2 g4 g5 f3 u6 u7 (lp_pos h8) h05' h52 (Or.inl (ll_of_lt (by linarith))))
 
-
 /-! ## (1c) the endpoint of the sweep (sec. 3d), pure real algebra -/
 
 theorem aff_nonneg_of_small (c k δ : ℝ) (hδ : 0 < δ) (H : ∀ h : ℝ, 0 < h → h < δ → 0 ≤ c + k * h) :
@@ -291,7 +289,6 @@ theorem endpoint_real (yu B n8u n8N Du DN Tu TN : ℝ) (hB : 0 < B) (hyu : yu < 
     refine ⟨by linarith, Or.inl (by linarith)⟩
   · have := Htie he.symm
     refine ⟨by linarith, Or.inr he.symm⟩
-
 
 /-! ## (2) the strata and the physical endpoint -/
 
@@ -384,28 +381,6 @@ theorem strata_of_Z (F : S0xFac 9 s0x_S24 x) {Z : ℝ³} (hZ : Z ≠ 0) (h3 : �
         real_inner_comm (F.N 8), z3, z8]; ring
     exact ⟨key _ hy, key _ hT⟩
 
-
 /-! ## (3) the reduction -/
-
-/-- the hand-proved residue (Astra A41 sec. 2-3c): on `FEnd`, `Orth235` or the sweep facts. -/
-def FEndSweep : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), C2Asm.C2Ctx x F s t →
-    0 < ⟪F.N 3, C2E9.bE9 x⟫ → C2CrownA.Cell2TieRes x → A38.FEnd x F t →
-      A36b.Orth235 x F ∨ SweepFacts x F
-
-theorem fend_reduce (hR : FEndSweep) (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
-    (C : C2Asm.C2Ctx x F s t) (hk : 0 < ⟪F.N 3, C2E9.bE9 x⟫) (hres : C2CrownA.Cell2TieRes x)
-    (hE : A38.FEnd x F t) : A36b.Orth235 x F ∨ Copl2456 x ∨ Perp34_256 x := by
-  rcases hR x F s t C hk hres hE with h | hS
-  · exact Or.inl h
-  · have hL : ¬ Gen.LexAny F := C.1.2.1.1.2.2.2.1
-    obtain ⟨Z, hZ, h3, hy, hT, -, -, hor⟩ := sweep_endpoint F hL hS
-    exact Or.inr (strata_of_Z F hZ h3 hy hT hor)
-
-theorem fEndEmpty_of (hR : FEndSweep)
-    (hS : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), C2Asm.C2Ctx x F s t →
-      0 < ⟪F.N 3, C2E9.bE9 x⟫ → C2CrownA.Cell2TieRes x → A38.FEnd x F t →
-      A36b.Orth235 x F ∨ Copl2456 x ∨ Perp34_256 x → False) : A38.FEndEmpty :=
-  fun x F s t C hk hres hE => hS x F s t C hk hres hE (fend_reduce hR x F s t C hk hres hE)
 
 end Minimality.A41f

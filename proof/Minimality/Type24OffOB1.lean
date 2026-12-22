@@ -11,7 +11,7 @@ public import Minimality.EdgePlaneHidden
 public import Minimality.Type24SplitFamily
 public import Minimality.Type24LexEP
 public import Minimality.SameView
-public import Minimality.Type24NamedCover
+public import Minimality.Type24T0Interior
 
 @[expose] public section
 
@@ -79,37 +79,5 @@ theorem offWall_of_hole24 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : Ho
     (hO : ¬ H24K.SAT.OB1 x) : Reg.OffWall x := by
   obtain ⟨h1, h2, h3⟩ := resid24_frame_signs h.2.2.1 hO
   exact ⟨hO, offWall_of_brackets F h.1.1 hO h1 h2 h3 (resid24_b1245 h.2.2.1 hO) h.1.2.2.2.1⟩
-
-/-- [OPEN] The special piece, restricted: off `OB1`, on `OffWall` (`a4, a5 ≥ 1`), with the four frame brackets of
-`Resid24` (`resid24_frame_signs`, `resid24_b1245`), on a wall or on `Q45Special'`, `HoleFull` fails. -/
-def OpenSpecialW : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  ((oblX0 x 4 = 1 ∨ oblX0 x 5 = 1) ∨ Q45.Q45Special' F) → ¬ HoleFull x F
-
-/-- [PROVED] `OpenSpecial → OpenSpecialW` (more hypotheses). -/
-theorem openSpecialW_of_openSpecial (h : OpenSpecial) : OpenSpecialW :=
-  fun x F hO _ _ _ _ _ _ hw => h x F hO hw
-
-/-- Every `Hole24` point off `OB1` meets the hypotheses of `OpenSpecialW`. -/
-theorem hole24_offOB1 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialW) : False := by
-  obtain ⟨h1, h2, h3⟩ := resid24_frame_signs h.2.2.1 hO
-  have h6 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  rcases hole24_ob1_or_special h with hO' | ⟨-, hw⟩ | hq
-  · exact hO hO'
-  · exact hS x F hO h4 h5 h1 h2 h3 h6 (Or.inl hw) (holeFull_of_hole24 h)
-  · exact hS x F hO h4 h5 h1 h2 h3 h6 (Or.inr hq) (holeFull_of_hole24 h)
-
-/-- [PROVED] Generic + restricted special assemble to `Open24`. -/
-theorem open24_of_split_W (h1 : OpenOB1) (h2 : OpenSpecialW) : Open24 := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact h1 x _ hO (holeFull_of_hole24 hH)
-  · exact hole24_offOB1 hH hO h2
 
 end Minimality.T24.OSpec

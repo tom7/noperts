@@ -112,7 +112,6 @@ theorem Y4_lt_p1_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
     have h2 : (1 + D4 * L) * Q ≤ Q + L * Q := by nlinarith [mul_nonneg c.hL0.le hQ.le, mul_nonneg (sub_nonneg.2 hD4L) (mul_nonneg c.hL0.le hQ.le)]
     nlinarith [mul_nonneg c.hL0.le hQ.le]
 
-
 theorem K_gt_one4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
     (hK : K * v0 = (u - h) * v0 + h * u) : 1 < K := by
   have : v0 < K * v0 := by nlinarith [c.hh, c.hu, c.hv0, c.hv01]
@@ -154,7 +153,6 @@ theorem final28 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
   have : v0 * (h * ((1 - lam) * (1 - p * L) - p)) < v0 * (p * θ * (K - (1 - lam))) := by
     nlinarith
   exact lt_of_mul_lt_mul_left this c.hv0.le
-
 
 /-- (26) -/
 theorem eq26_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
@@ -254,7 +252,6 @@ theorem YK4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
     nlinarith
   · exact YK_big4 c hK (not_le.1 hv) hG
 
-
 /-- (29): `(1+dL) T' > b0 A0` -/
 theorem eq29_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
     (hD : h * (1 - θ) - p * R0 < L * (Q - κ * (p * θ + h))) :
@@ -270,25 +267,6 @@ theorem cap30_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) :
   have hσ : 0 < 1 - θ := sub_pos.2 c.hθ1
   have := mul_le_mul_of_nonneg_left c.k4 hσ.le
   have e := c.eQ
-  nlinarith
-
-/-- `p <= η (1 - pL)` when `b0 >= 0` -/
-theorem p_le_eta4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
-    (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) (hb : 0 ≤ d * (1 - θ) - κ) :
-    p ≤ (1 - lam) * (1 - p * L) := by
-  have h26 := eq26_4 c hG
-  have hR : 0 < R := lt_of_lt_of_le c.hv0 c.hRv
-  have hσ : 0 < 1 - θ := sub_pos.2 c.hθ1
-  have hη : 0 < 1 - lam := sub_pos.2 c.hl1
-  have hQ := Q_pos4 c
-  have hS : 0 < R + d * θ := by nlinarith [mul_pos c.hd c.hθ0]
-  have hBS : R * (1 - θ) + κ * θ ≤ (1 - θ) * (R + d * θ) := by nlinarith [mul_nonneg c.hθ0.le hb]
-  have h1 : p * (1 - θ) * (R + d * θ) ≤ (1 - p * L) * ((1 - lam) * ((1 - θ) * (R + d * θ))) := by
-    have := c.hQη
-    have h2 : 0 ≤ p * L * κ * (R + d * θ) := by
-      exact mul_nonneg (mul_nonneg (mul_nonneg c.hp.le c.hL0.le) c.hκ0) hS.le
-    nlinarith [mul_le_mul_of_nonneg_left (le_trans c.hQη (mul_le_mul_of_nonneg_left hBS hη.le)) (sub_nonneg.2 c.hpL1.le)]
-  have h3 : 0 < (1 - θ) * (R + d * θ) := mul_pos hσ hS
   nlinarith
 
 /-- A118 sec. 2 (7): the lower bound `hlow : B'(1+dL) <= θ h (1-pL)` of 3c.

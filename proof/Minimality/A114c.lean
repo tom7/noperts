@@ -24,13 +24,6 @@ variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-! ## Part 1: pure-real scalar chain (A114 sec. 3b, (23)) -/
 
-theorem l_pos_114c {p m lam : ℝ} (hp : 0 < p) (hml : m < lam) : 0 < (lam - m) / p :=
-  div_pos (by linarith) hp
-
-/-- `l < 1` from `p + q > 1`, i.e. `lam < p + m` (since `q = m + 1 - lam`) -/
-theorem l_lt_one_114c {p m lam : ℝ} (hp : 0 < p) (hpm : lam < p + m) : (lam - m) / p < 1 := by
-  rw [div_lt_one hp]; linarith
-
 theorem pL_lt_one_114c {p m lam κ : ℝ} (hp : 0 < p) (hκm : κ < m) (hml : m < lam) :
     p * ((lam - m) / (p * (lam - κ))) < 1 := by
   have h1 : 0 < lam - κ := by linarith
@@ -46,15 +39,6 @@ theorem pL_ge_114c {p m lam κ v0 : ℝ} (hp : 0 < p) (hκ0 : 0 ≤ κ) (hml : m
     div_le_div_iff₀ hv0 h1]
   nlinarith [mul_nonneg hκ0 (show 0 ≤ lam - m by linarith), mul_nonneg hκ0 hv0.le]
 
-/-- `L < 1 / v`: `v (lam - m) - p (lam - κ) = (m - κ)(U - 1)` -/
-theorem L_lt_inv_v_114c {p m lam κ U q v : ℝ} (hp : 0 < p) (hv : 0 < v) (hpU : p = 1 - U * q)
-    (hq : q = m + 1 - lam) (hvv : v = p + U * (m - κ)) (hU1 : U < 1) (hκm : κ < m) (hκl : κ < lam) :
-    (lam - m) / (p * (lam - κ)) < 1 / v := by
-  rw [div_lt_div_iff₀ (mul_pos hp (by linarith)) hv]
-  have e : p * (lam - κ) - (lam - m) * v = (m - κ) * (1 - U) := by
-    subst hq; rw [hvv, hpU]; ring
-  nlinarith [mul_pos (sub_pos.2 hκm) (sub_pos.2 hU1)]
-
 /-- (20): `p = v0 - U m` from `U = 1 - v0/u`, `v0 (u - eta) = lam u`, `p = 1 - U q` -/
 theorem p_eq_v0_114c {p m lam u v0 U : ℝ} (hu : u ≠ 0) (hv0 : v0 * (u - (1 - lam)) = lam * u)
     (hU : U = 1 - v0 / u) (hp : p = 1 - U * (m + 1 - lam)) : p = v0 - U * m := by
@@ -66,56 +50,6 @@ theorem p_eq_v0_114c {p m lam u v0 U : ℝ} (hu : u ≠ 0) (hv0 : v0 * (u - (1 -
 /-! (24): depths of `Tw = C - A + L (W + κ E)`; Gram variables as in `A114alg`; `Zq := p+m+h`. -/
 section T24
 variable {g i j X Y k p m h L κ Q : ℝ}
-
-/-- `z6 - z2 = σ + κ L` -/
-theorem tw_z6z2 (hE : X + Y + 2 * k = 1) (hWE : p * (i - j) - m * (X + k) + h * (Y + k) = 0) :
-    (-(-1 + p * L) * j - L * (m - κ) * k + (1 + L * (h + κ)) * Y)
-      - (-(-1 + p * L) * i + L * (m - κ) * X - (1 + L * (h + κ)) * k)
-      = (1 - (i - j + k + X)) + κ * L := by
-  linear_combination (1 + L * κ) * hE + L * hWE
-
-/-- `W . Tw = L Q` -/
-theorem tw_W (hWE : p * (i - j) - m * (X + k) + h * (Y + k) = 0)
-    (hWI : p * (g + i) - m * (i + X) + h * (k - j) = 0)
-    (hQ : Q = p * (p * g - m * i - h * j) + m * (-p * i + m * X - h * k) + h * (-p * j - m * k + h * Y)) :
-    (-1 + p * L) * (p * g - m * i - h * j) + L * (m - κ) * (-p * i + m * X - h * k)
-      + (1 + L * (h + κ)) * (-p * j - m * k + h * Y) = L * Q := by
-  linear_combination (-1) * hWI + (1 + L * κ) * hWE + (-L) * hQ
-
-/-- `I . Tw = -R0 + L κ θ` -/
-theorem tw_I (hWI : p * (g + i) - m * (i + X) + h * (k - j) = 0) :
-    ((-1 + p * L) * (g + i) + L * (m - κ) * (-(i + X)) + (1 + L * (h + κ)) * (k - j))
-      = -(g + i + j - k) + L * κ * (i - j + k + X) := by
-  linear_combination L * hWI
-
-/-- `Z z2 = -D + L (Q - κ A0)` -/
-theorem tw_z2 (hE : X + Y + 2 * k = 1) (hWE : p * (i - j) - m * (X + k) + h * (Y + k) = 0)
-    (hWI : p * (g + i) - m * (i + X) + h * (k - j) = 0)
-    (hQ : Q = p * (p * g - m * i - h * j) + m * (-p * i + m * X - h * k) + h * (-p * j - m * k + h * Y)) :
-    (p + m + h) * (-(-1 + p * L) * i + L * (m - κ) * X - (1 + L * (h + κ)) * k)
-      = -(h * (1 - (i - j + k + X)) - p * (g + i + j - k))
-        + L * (Q - κ * (p * (i - j + k + X) + h)) := by
-  have e1 := A114b.dict_ki hE hWE hWI
-  have e2 := A114b.dict_Xk hE hWE
-  linear_combination (-1) * e1 - L * p * hWI - L * h * hWE - L * κ * e2 - L * hQ
-
-/-- `z3 - z2 = L Q + lam (σ + κ L)` with `q = m + 1 - lam`, `r = h + lam` -/
-theorem tw_z3z2 {lam : ℝ} (hE : X + Y + 2 * k = 1) (hWE : p * (i - j) - m * (X + k) + h * (Y + k) = 0)
-    (hWI : p * (g + i) - m * (i + X) + h * (k - j) = 0)
-    (hQ : Q = p * (p * g - m * i - h * j) + m * (-p * i + m * X - h * k) + h * (-p * j - m * k + h * Y)) :
-    (p * ((-1 + p * L) * g - L * (m - κ) * i - (1 + L * (h + κ)) * j)
-        + (m - lam) * (-(-1 + p * L) * i + L * (m - κ) * X - (1 + L * (h + κ)) * k)
-        + (h + lam) * (-(-1 + p * L) * j - L * (m - κ) * k + (1 + L * (h + κ)) * Y))
-      = L * Q + lam * ((1 - (i - j + k + X)) + κ * L) := by
-  have a := tw_W (L := L) (κ := κ) hWE hWI hQ
-  have b := tw_z6z2 (L := L) (κ := κ) hE hWE
-  linear_combination a + lam * b
-
-/-- `(z4 - z2)/F4 = G4` from the three dot products -/
-theorem tw_G4 {R D4 θ R0 σ Wt It Et : ℝ} (hW : Wt = L * Q) (hI : It = -R0 + L * κ * θ)
-    (hE : Et = σ + κ * L) :
-    Wt + D4 * It + R * Et = R * σ - D4 * R0 + L * (Q + κ * (R + D4 * θ)) := by
-  rw [hW, hI, hE]; ring
 
 end T24
 
@@ -486,17 +420,6 @@ theorem refl_guard_114c (c : W3 x F s t) (hV : A101.V3 x F = 0) (he : oblX2 x 5 
       rw [lt_div_iff₀ hDD] at hQ'
       exact hFr (Gen.freeAny_of_edgePlaneAny (ep3b_114c F hq1 hn4 hd5 heq hpq hfr hA7 zg02
         (by linarith) (by linarith) (by rw [inner_sub_left] at hz63; linarith)))
-
-/-- `Q > 0`, hence `lam < theta` after the guard (22) -/
-theorem lam_lt_theta_114c (c : WCtx x F s t)
-    (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) : (sdOf x).lam < (sdOf x).θ := by
-  have a := scA_of_c c
-  have hP : 0 < (sdOf x).P := by
-    rw [a.eP]; nlinarith [mul_pos a.hθ0 (sub_pos.2 a.hθ1), a.hR0]
-  have hQ0 : 0 < (sdOf x).Q := by rw [a.eQ]; exact mul_pos (mul_pos a.hp a.hd0) hP
-  have hl : 0 < (sdOf x).lam := by linarith [a.hm, a.hmL]
-  by_contra hc; push Not at hc
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos hl.le (sub_nonpos.2 hc)]
 
 /-- `D4 <= d` in the `WCtx` frame (copied via `A113b.D4_le_d0_113b`, needs `s < 1`) -/
 theorem D4_le_d_114c (c : W3 x F s t) : (sdOf x).D4 ≤ (sdOf x).d0 :=

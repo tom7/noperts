@@ -518,14 +518,6 @@ theorem tri356_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
   exact lexAny_of_t356 F s t lam A R f0 f1 f2 f2' f3 f4 f5 f6 f7 f8 h35 h56 (h35.trans h56)
     h32 (by linarith) (by linarith) k53' k36' (k53'.trans k36')
 
-/-- The facet-236 letter of V234 holds whenever `lam (t - 1) <= t`. -/
-theorem letter7_of_lam {s t lam A R : ℝ} (hs : 1 < s) (ht : 1 < t) (hA : 0 < A) (hR : 0 < R)
-    (hl : lam * (t - 1) ≤ t) : 0 < (s + t - 1) ^ 2 * A + t * (t - lam * (t - 1)) * R := by
-  have h1 : 0 ≤ t * (t - lam * (t - 1)) * R :=
-    mul_nonneg (mul_nonneg (by linarith) (by linarith)) hR.le
-  have h2 : 0 < (s + t - 1) ^ 2 * A := mul_pos (pow_pos (by linarith) 2) hA
-  linarith
-
 /-! ## Wiring on the `OffBandT2Residual12` hypotheses -/
 
 section Wire

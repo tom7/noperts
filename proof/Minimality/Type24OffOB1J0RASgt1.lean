@@ -14,7 +14,6 @@ J0 right-angle pieces, s > 1 off the valley (Carbon A127 item 1, exact-checked i
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -23,10 +22,6 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
-/-- Rim of the 5:023 views: the cycle 0, 2, 3, 5. -/
-def j0sRim : ZMod 4 → Fin 7 := ![0, 2, 3, 5]
-/-- Rim 0, 2, 3, 4. -/
-def j0sRim5 : ZMod 5 → Fin 7 := ![0, 2, 6, 3, 5]
 /-- Rim 0, 2, 3, 4. -/
 def j0sRim4 : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
 
@@ -54,7 +49,6 @@ theorem j0s_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   by_contra hc
   push Not at hc
   nlinarith [mul_nonneg ht.le (neg_nonneg.2 hc)]
-
 
 /-- `0 - 5` direction in the orthogonal frame at `x4`. -/
 theorem j0s_e {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -170,63 +164,5 @@ theorem j0ra_sgt1_nv_ppp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
       [(5, 0, .pos), (7, 0, .zero), (8, 0, .pos)] hff
       [[(4,0,0,.pos)],[(4,2,0,.pos)],[(4,3,0,.pos)],[(2,0,0,.neg),(2,3,0,.neg)]] hrf
       [] hlf [] hlr (by decide)
-
-
-/-- Weakened `j0ra_sgt1_nv_pmp` (hz dropped, ht weakened to 0 < t, hx added): view `5:023:+-+` = lex(x0-x5, x5-x2, x3-x5).  Extra hypothesis `hx`
-excludes exactly the boundary points `z0 = z2` with (`<N7,e5> = 0` or `z3 = z2`). -/
-theorem j0ra_sgt1_nv_pmp_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 1 < s) (ht : 0 < t)
-    (h5 : 1 < oblX0 x 5)
-    (hE3 : ⟪F.N 7, x 5 - x 0⟫ ≤ 0)
-    (hx : ⟪x 0, x 0 - x 5⟫ < ⟪x 2, x 0 - x 5⟫ ∨
-      (⟪F.N 7, x 5 - x 0⟫ < 0 ∧ ⟪x 3, x 0 - x 5⟫ < ⟪x 2, x 0 - x 5⟫)) : Gen.LexAny F := by
-  have f5 : 0 < ⟪F.N 5, x 0 - x 5⟫ := x10_n5 F h5
-  have f8 : 0 < ⟪F.N 8, x 0 - x 5⟫ := j0s_n8 F hd hs (by linarith)
-  obtain ⟨z0, z2, z3, z6⟩ := j0s_z F hRA hd hs (by linarith)
-  have hlf : LexFacFacts F ![Lev.pair 0 5, Lev.pair 5 2, Lev.pair 3 5] ![0, 0, 0] [] := by
-    unfold LexFacFacts AllP; trivial
-  have hlr : LexRimFacts F ![Lev.pair 0 5, Lev.pair 5 2, Lev.pair 3 5] ![0, 0, 0] [] := by
-    unfold LexRimFacts CnfP AllP; trivial
-  have e7 : ⟪F.N 7, x 0 - x 5⟫ = -⟪F.N 7, x 5 - x 0⟫ := by
-    rw [← inner_neg_right]; congr 1; abel
-  rcases lt_or_eq_of_le hE3 with h7 | h7
-  · have f7 : 0 < ⟪F.N 7, x 0 - x 5⟫ := by rw [e7]; linarith
-    have hff : FacFacts F ![Lev.pair 0 5, Lev.pair 5 2, Lev.pair 3 5] ![0, 0, 0]
-        [(5, 0, .pos), (7, 0, .pos), (8, 0, .pos)] := by
-      unfold FacFacts AllP
-      exact ⟨f5, f7, f8⟩
-    have hrf : RimFacts F ![Lev.pair 0 5, Lev.pair 5 2, Lev.pair 3 5] ![0, 0, 0]
-        [[(0,2,0,.neg),(3,2,0,.neg)]] := by
-      unfold RimFacts CnfP AllP AnyP
-      rcases hx with h | ⟨-, h⟩
-      · exact Or.inl h
-      · exact Or.inr h
-    exact lexAny_of_view F ![Lev.pair 0 5, Lev.pair 5 2, Lev.pair 3 5] ![0, 0, 0] j0sRim
-      ({0, 1, 3, 4, 5, 7, 8} : Finset (Fin 9)) ({2, 6} : Finset (Fin 9))
-      [(5, 0, .pos), (7, 0, .pos), (8, 0, .pos)] hff
-      [[(0,2,0,.neg),(3,2,0,.neg)]] hrf [] hlf [] hlr (by decide)
-  · have f7 : ⟪F.N 7, x 0 - x 5⟫ = 0 := by rw [e7, h7]; simp
-    have hlt : ⟪x 0, x 0 - x 5⟫ < ⟪x 2, x 0 - x 5⟫ := by
-      rcases hx with h | ⟨h, -⟩
-      · exact h
-      · exact absurd h (by rw [h7]; exact lt_irrefl _)
-    have hff : FacFacts F ![Lev.pair 0 5, Lev.pair 5 2, Lev.pair 3 5] ![0, 0, 0]
-        [(5, 0, .pos), (7, 0, .zero), (8, 0, .pos)] := by
-      unfold FacFacts AllP
-      exact ⟨f5, f7, f8⟩
-    have hrf : RimFacts F ![Lev.pair 0 5, Lev.pair 5 2, Lev.pair 3 5] ![0, 0, 0]
-        [[(6,0,0,.pos)],[(6,2,0,.pos)],[(6,3,0,.pos)],[(0,2,0,.neg)]] := by
-      unfold RimFacts CnfP AllP AnyP
-      refine ⟨?_, ?_, ?_, hlt⟩
-      · show ⟪x 0, x 0 - x 5⟫ < ⟪x 6, x 0 - x 5⟫
-        linarith
-      · show ⟪x 2, x 0 - x 5⟫ < ⟪x 6, x 0 - x 5⟫
-        linarith
-      · show ⟪x 3, x 0 - x 5⟫ < ⟪x 6, x 0 - x 5⟫
-        linarith
-    exact lexAny_of_view F ![Lev.pair 0 5, Lev.pair 5 2, Lev.pair 3 5] ![0, 0, 0] j0sRim5
-      ({0, 1, 3, 4, 5, 8} : Finset (Fin 9)) ({2, 6, 7} : Finset (Fin 9))
-      [(5, 0, .pos), (7, 0, .zero), (8, 0, .pos)] hff
-      [[(6,0,0,.pos)],[(6,2,0,.pos)],[(6,3,0,.pos)],[(0,2,0,.neg)]] hrf [] hlf [] hlr (by decide)
 
 end Minimality.T24.OSpec

@@ -65,8 +65,6 @@ theorem mmL_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     · simp only [c3, c4]; exact h
     · simp only [c4, c0]; exact h62
 
-theorem inner_sub0 (v w : Fin 7) (N : ℝ³) : ⟪x v - x w, N⟫ = ⟪x v, N⟫ - ⟪x w, N⟫ := inner_sub_left _ _ _
-
 /-- the view `(N, -A, D)`: facet signs -/
 theorem p9_view_facets (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hs : s < 1)
@@ -79,7 +77,6 @@ theorem p9_view_facets (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     rw [F.inner_sub, F.zero 2 0 (by decide)]; linarith [F.neg 2 1 (by decide)]
   · refine lp_tie (by rw [f5_n3 F, neg_zero]) ?_
     rw [F.inner_sub, F.zero 3 0 (by decide)]; linarith [F.neg 3 1 (by decide)]
-
 
 theorem inner_D_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ := by
   have hx := Minimality.H24.SAT.inj_of_fac F
@@ -117,7 +114,6 @@ theorem p9_open38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (
       refine ll3 hb.symm h.symm ?_
       have := inner_sub_left (x 4) (x 6) (x 4 - x 6) (𝕜 := ℝ); linarith
     · exact Or.inl (ll_of_eq_lt hb.symm h)
-
 
 /-! ## cm facts, b4 positivity at n = 0, R.D > 0 -/
 
@@ -235,7 +231,6 @@ theorem RD_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hs 
   rw [eR] at hH hC ⊢
   rw [eD]
   exact RD_alg _ _ _ _ _ _ _ _ _ _ hq hp hr ha hO.1 hO.2.2 hH hC hb hc
-
 
 /-! ## the D view -/
 
@@ -390,7 +385,6 @@ theorem dclose (F : S0xFac 9 s0x_S24 x) (hc : 1 < Yf x 4 2)
       · simp only [d2, d1]; exact l34
       · simp only [d3, d0]; exact l50
 
-
 theorem ipv (v w : Fin 7) (b : ℝ³) : ⟪x v - x w, b⟫ = ⟪x v, b⟫ - ⟪x w, b⟫ := inner_sub_left _ _ _
 
 theorem e34v {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -464,7 +458,6 @@ theorem dview_main {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) 
   push Not at hh
   nlinarith [mul_pos (sub_pos.2 hs1) hh, mul_nonneg ht.le (neg_nonneg.2 hn), key.1]
 
-
 /-- **A35 (12)**: from `Surv35`: `b4 > 0` and `t < 1` -/
 theorem b4_t1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hs1 : s < 1)
     (hF34 : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫) (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0)
@@ -502,7 +495,6 @@ theorem b4_t1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hs1 
   by_contra h
   push Not at h
   nlinarith [mul_pos hs0 hb4, mul_le_mul_of_nonneg_right h h55.le]
-
 
 /-! ## the final closers at `(T, -N, D)` -/
 
@@ -686,7 +678,6 @@ theorem final_closer {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t
       · simp only [r43, r40]; exact l50
       · simp only [r40, r41]; exact l01
 
-
 end Minimality.A35
 
 namespace Minimality.A35T
@@ -788,7 +779,6 @@ theorem algBeta {w a b c e f b4 b5 : ℝ} (hw : 0 < w) (ha : a < 1) (hc : 1 < c)
   have : c * (b5 * b - b4 * e) < c * (w * (b5 * c - b4 * f)) := by linarith
   exact lt_of_mul_lt_mul_left this (by linarith)
 
-
 /-! ## abstract-vector core -/
 
 theorem ipf (A B C : ℝ³) (p q r u v z : ℝ) :
@@ -885,7 +875,6 @@ theorem core (A B C M N D T : ℝ³) {a b c d e f p q r w s t b4 b5 : ℝ}
       linarith
     exact neg_of_mul_neg_right h2 he.le
   exact ⟨hA, hB, hC, hNT, hMT⟩
-
 
 /-! ## geometry -/
 
@@ -1212,7 +1201,6 @@ theorem m52 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
   have c1 := real_inner_comm (x 4 - x 0) (x 5 - x 0)
   have c2 := real_inner_comm (x 4 - x 0) (x 2 - x 0)
   nlinarith [mul_nonneg hκ0.le (neg_nonneg.2 hM), mul_pos (sub_pos.2 hl1) hME]
-
 
 theorem m62 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (h9 : P9 x) :
     ⟪x 2 - x 0, x 4 - x 0⟫ < ⟪x 6 - x 0, x 4 - x 0⟫ := by

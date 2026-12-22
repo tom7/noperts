@@ -154,10 +154,6 @@ theorem tmhSq_dualOK (q : Fin 3 → ℝ) (hq : q 2 ≠ 0) (c : ℝ) (hc : 0 < c)
     right
     nlinarith [sq_nonneg (q a * q b)]
 
-/-- `pivC q (-q) = q q^T` -/
-theorem pivC_neg_self (q : Fin 3 → ℝ) (a b : Fin 3) : pivC q (-q) a b = q a * q b := by
-  simp only [pivC, Pi.neg_apply]; ring
-
 /-- **Step 2.** Three pivot leaves whose positive combination is a positive multiple of
 `q q^T` (`q 2 ≠ 0`) give `IsRupert`, with no other hypothesis on the metric than OB1. -/
 theorem tmhSq_cover {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0)
@@ -187,7 +183,6 @@ theorem tmhSq_cover {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0)
       simp only [Fin.sum_univ_three, Fin.isEmpty, Fintype.sum_empty, add_zero, sub_zero,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
       exact hid a b
-
 
 set_option linter.unusedVariables false in
 noncomputable def Dl8 (a4 b4 c4 a5 b5 c5 s t : ℝ) : ℝ := c4*b5 - b4*c5
@@ -721,22 +716,6 @@ theorem leaf_R3p {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (hinj
     0 < pairG (frameGram x 1 0 2 6) (pivC (rhoR3pc a4 b4 c4 a5 b5 c5 s t) (sigR3c a4 b4 c4 a5 b5 c5 s t)) → IsRupert (univ.image x) :=
   leaf_gen hE hinj (by norm_num) cR3 cR3_inj (Pc8 a4 b4 c4 a5 b5 c5 s t) hY _ _ (dqR3c a4 b4 c4 a5 b5 c5 s t) (s0e1 a4 b4 c4 a5 b5 c5 s t)
     (R3p_rho h d hbr) (R3p_sig h d) (R3p_s0 h d)
-
-
-
-theorem g3_det_nonpos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4)) :
-    let Y := frameY x 1 0 2 6
-    (Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 6 - Y 4]).det ≤ 0 := by
-  intro Y
-  have hE := frameE_det_ne_of_fac F
-  have hcr := facet_inner_det_eq F hE Y (fun _ => rfl) 6 2 3 5 1 6 4
-    (by decide) (by decide) (by decide)
-  have hd1 : 0 < (Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 1 - Y 2]).det * (-1) :=
-    d235_pos_of_r418 F 1 (by decide)
-  have hf1 : F.f 6 (x 1) < 0 := F.neg 6 1 (by decide)
-  have h64 : ⟪F.N 6, x 6 - x 4⟫ ≤ 0 := by rw [F.inner_sub]; linarith
-  nlinarith
 
 theorem g6_det_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5)) :

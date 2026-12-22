@@ -46,47 +46,6 @@ private lemma trG_vecMulVec (G : Matrix (Fin 3) (Fin 3) ℝ) (u v : Fin 3 → �
   simp only [trG, Matrix.vecMulVec_apply, dotProduct, Matrix.mulVec, Finset.sum_mul]
   refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
 
-/-- **Multi-view SOS certificate** (`fable213_REPORT213.md`, §4):
-if `∑ i ∈ s, lam i • (vecMulVec (ρ i) (a i) + vecMulVec (a i) (ρ i)) = -(2 : ℝ) • ∑ j ∈ t, vecMulVec (w j) (w j)`
-with `PPRow Y (ρ i) (a i)`, `0 ≤ lam i`, and some `w j ≠ 0` (`j ∈ t`),
-then `Y.image (emb E)` is Rupert for every `E` with `0 < E.det`. -/
-theorem isRupert_of_views_sos {ι κ : Type*} (s : Finset ι) (ρ a : ι → Fin 3 → ℝ)
-    (lam : ι → ℝ) (t : Finset κ) (w : κ → Fin 3 → ℝ)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) (Y : Finset (Fin 3 → ℝ))
-    (hrow : ∀ i ∈ s, PPRow Y (ρ i) (a i))
-    (hlam : ∀ i ∈ s, 0 ≤ lam i)
-    (hsos : ∑ i ∈ s, lam i • (Matrix.vecMulVec (ρ i) (a i) + Matrix.vecMulVec (a i) (ρ i)) =
-      -(2 : ℝ) • ∑ j ∈ t, Matrix.vecMulVec (w j) (w j))
-    (hw : ∃ j ∈ t, w j ≠ 0) : IsRupert (Y.image (emb E)) := by
-  by_contra hnot
-  let G : Matrix (Fin 3) (Fin 3) ℝ := Eᵀ * E
-  have hG : Gᵀ = G := by simp [G, Matrix.transpose_mul]
-  have hlhs_nonneg : 0 ≤ trG G (∑ i ∈ s, lam i •
-      (Matrix.vecMulVec (ρ i) (a i) + Matrix.vecMulVec (a i) (ρ i))) := by
-    rw [trG_sum]
-    refine Finset.sum_nonneg fun i hi => ?_
-    rw [trG_smul, trG_add, trG_vecMulVec, trG_vecMulVec, pairing_symm G hG (ρ i) (a i)]
-    have hpair : 0 ≤ (G *ᵥ a i) ⬝ᵥ ρ i := by
-      by_contra hlt
-      push Not at hlt
-      exact hnot (isRupert_of_PPRow E hE Y (hrow i hi) hlt)
-    exact mul_nonneg (hlam i hi) (by linarith)
-  have hrhs_neg : trG G (-(2 : ℝ) • ∑ j ∈ t, Matrix.vecMulVec (w j) (w j)) < 0 := by
-    rw [trG_smul, trG_sum]
-    have hsum_pos : 0 < ∑ j ∈ t, trG G (Matrix.vecMulVec (w j) (w j)) := by
-      obtain ⟨j₀, hj₀, hw₀⟩ := hw
-      refine Finset.sum_pos' ?_ ⟨j₀, hj₀, ?_⟩
-      · intro j _
-        rw [trG_vecMulVec]
-        by_cases hj : w j = 0
-        · simp [hj]
-        · exact (pairing_pos E hE hj).le
-      · rw [trG_vecMulVec]
-        exact pairing_pos E hE hw₀
-    linarith
-  rw [hsos] at hlhs_nonneg
-  linarith
-
 /-- **Rank-1 two-view flip** (`fable213_REPORT213.md`, §3–4):
 if `w = -(α • ρ₁) + β • ρ₂` with `0 < α`, `0 < β`, `w ≠ 0`,
 `w` is a nonnegative combination of `PPRow` vectors at `ρ₁`, and

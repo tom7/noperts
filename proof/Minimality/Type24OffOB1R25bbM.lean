@@ -14,7 +14,6 @@ nopert229 notes/R25BBL-SPEC.md, sections 14-15b.
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -111,7 +110,6 @@ theorem r25bbl_base5 (F : S0xFac 9 s0x_S24 x)
     rw [q8 y, real_inner_comm, show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_left]; ring
   · intro y
     rw [q2 y, show x 3 - x 5 = -(x 5 - x 3) by abel, inner_neg_right, real_inner_comm]; ring
-
 
 /-- The letter `L20` of the spec (14.3 / 15b): `N7`-value of the M025 view `nm`, up to the factor `ρ > 0`. -/
 noncomputable def r25bbl_L20 (F : S0xFac 9 s0x_S24 x) : ℝ :=
@@ -221,7 +219,6 @@ theorem r25bbl_nm_literals (F : S0xFac 9 s0x_S24 x)
     rw [i1, i2, F.zero 7 2 (by decide), F.zero 7 6 (by decide)]
     linear_combination (-(ρ ^ 2 * W)) * a
 
-
 /-- **Imp 1**: on `R25bb` with `Q > 0` (prem is not needed) and `L20 < 0`, `M025Let3` holds
 (second alternative of `M025Let2`: rim `0 2 3 4`). -/
 theorem r25bbl_M025Let3_of_L20 (F : S0xFac 9 s0x_S24 x)
@@ -232,105 +229,5 @@ theorem r25bbl_M025Let3_of_L20 (F : S0xFac 9 s0x_S24 x)
   obtain ⟨d3, d6, a4, a8, h03, h40, f34, ρ, hρ, h7⟩ := r25bbl_nm_literals F h4 h5 hra hb he hr5 hQ
   have a7 : ⟪F.N 7, m025_n x⟫ < 0 := by rw [h7]; exact mul_neg_of_pos_of_neg hρ hL
   exact Or.inl (Or.inr ⟨⟨d3, d6⟩, Or.inr ⟨a7, a8, a4, h03, h40, f34⟩⟩)
-
-/-- Pure-real core of **Imp 2 (C1)**.  `u0 = -f7(x0)`, `u4 = -f7(x4)`, `x1 - x0 = α g8 + β g6 + γ w`.
-`hL` is `L20 ≥ 0`, `hA` the affine residual. -/
-theorem r25bbl_C1_core {ρ W m R s t α β γ u0 u4 : ℝ} (hρ : 0 < ρ) (hW : 0 < W) (hm : m < 0) (hR : 0 < R)
-    (hs : 0 < s) (hu4 : 0 < u4) (E2 : (1 - t) * R = s * m)
-    (hL : 0 ≤ ρ * W * u0 - (R + ρ ^ 2 * W) * u4)
-    (hA : s * u4 * (ρ * β - γ) + max α 0 * ((t - 1) * (u0 - ρ * u4)) < 0) :
-    ρ * W * (ρ * β - γ) - α * m < 0 := by
-  have ht1 : 0 < t - 1 := by
-    by_contra hc; push Not at hc
-    nlinarith [mul_pos hs (neg_pos.mpr hm), mul_nonneg hR.le (neg_nonneg.mpr hc)]
-  have hsm : R * (t - 1) = -(s * m) := by linarith
-  have hρW : 0 < ρ * W := mul_pos hρ hW
-  have hsu : 0 < s * u4 := mul_pos hs hu4
-  rcases le_or_gt 0 α with ha | ha
-  · rw [max_eq_left ha] at hA
-    have h1 : R * u4 ≤ ρ * W * (u0 - ρ * u4) := by nlinarith
-    have h2 : α * (t - 1) * (R * u4) ≤ α * (t - 1) * (ρ * W * (u0 - ρ * u4)) :=
-      mul_le_mul_of_nonneg_left h1 (mul_nonneg ha ht1.le)
-    have h3 : s * u4 * (ρ * W * (ρ * β - γ) - α * m) < 0 := by
-      have : s * u4 * (ρ * W * (ρ * β - γ) - α * m) ≤ ρ * W * (s * u4 * (ρ * β - γ) +
-          α * ((t - 1) * (u0 - ρ * u4))) := by
-        have e : s * u4 * (ρ * W * (ρ * β - γ) - α * m) =
-            ρ * W * (s * u4 * (ρ * β - γ)) + α * (t - 1) * (R * u4) := by
-          linear_combination (-(α * u4)) * hsm
-        rw [e]; nlinarith [h2]
-      have h4 := mul_neg_of_pos_of_neg hρW hA
-      linarith
-    by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hsu.le hc]
-  · rw [max_eq_right ha.le] at hA
-    have : ρ * β - γ < 0 := by
-      by_contra hc; push Not at hc
-      nlinarith [mul_nonneg hsu.le hc]
-    nlinarith [mul_pos hρW (neg_pos.mpr this), mul_pos_of_neg_of_neg ha hm]
-
-
-set_option maxHeartbeats 1600000 in
-/-- **Imp 2 (C1), reduction.**  `R25bb`, `Q > 0`, `L20 ≥ 0` give `N4 > 0` for the b3 view `bn` (the facet-046
-letter of `b3`) from the affine residual `hA` (`x1 - x0 = α g8 + β g6 + γ w`, `u0 = -f7(x0)`, `u4 = -f7(x4)`):
-`s u4 (ρβ - γ) + max(α,0) (t-1)(u0 - ρ u4) < 0`.  `prem` enters only through `hA` (not derived here). -/
-theorem r25bbl_C1 (F : S0xFac 9 s0x_S24 x)
-    (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
-    (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫)
-    (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) (hr5 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0)
-    (hQ : 0 < ⟪x 3 - x 4, x 3 - x 5⟫) (hL : 0 ≤ r25bbl_L20 F) (α β γ : ℝ)
-    (hx1 : x 1 - x 0 = α • (x 4 - x 0) + β • (x 5 - x 0) + γ • (x 6 - x 4))
-    (hA : ∀ ρ s t : ℝ, x 2 - x 5 = ρ • (x 6 - x 4) →
-      x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) →
-      s * (-F.f 7 (x 4)) * (ρ * β - γ) +
-        max α 0 * ((t - 1) * ((-F.f 7 (x 0)) - ρ * (-F.f 7 (x 4)))) < 0) :
-    0 < (F.f 4 (x 1) - F.f 4 (x 0)) * ⟪x 2 - x 0, x 2 - x 0⟫ -
-      (F.f 4 (x 2) - F.f 4 (x 0)) * ⟪x 1 - x 0, x 2 - x 0⟫ := by
-  obtain ⟨ρ, s, t, c8, c2, hρ, e25, hs, ht, hdec, hm, E2, hc8, q8, hc2, q2⟩ :=
-    r25bbl_base5 F h4 h5 hra hb he hr5 hQ
-  have hA' := hA ρ s t e25 hdec
-  have pos : ∀ a b : Fin 7, a ≠ b → 0 < ⟪x a - x b, x a - x b⟫ := fun a b h =>
-    real_inner_self_pos.mpr (ViewGen.sub_ne_zero_of_ne F h)
-  have hW := pos 6 4 (by decide)
-  have hR := pos 5 0 (by decide)
-  have hg8w : ⟪x 4 - x 0, x 6 - x 4⟫ = 0 := by rw [real_inner_comm]; exact h4
-  have hg6w : ⟪x 5 - x 0, x 6 - x 4⟫ = 0 := by rw [real_inner_comm]; exact h5
-  have hex : x 2 - x 0 = (x 5 - x 0) + ρ • (x 6 - x 4) := by rw [← e25]; abel
-  have hee : ⟪x 2 - x 0, x 2 - x 0⟫ = ⟪x 5 - x 0, x 5 - x 0⟫ + ρ ^ 2 * ⟪x 6 - x 4, x 6 - x 4⟫ := by
-    rw [hex, inner_add_left, inner_add_right, inner_add_right, real_inner_smul_left,
-      real_inner_smul_right, real_inner_smul_left, real_inner_smul_right, hg6w, h5]
-    ring
-  have hew : ⟪x 2 - x 0, x 6 - x 4⟫ = ρ * ⟪x 6 - x 4, x 6 - x 4⟫ := by
-    rw [hex, inner_add_left, real_inner_smul_left, hg6w]; ring
-  have hme : ⟪x 1 - x 0, x 2 - x 0⟫ = α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫ +
-      γ * (ρ * ⟪x 6 - x 4, x 6 - x 4⟫) := by
-    rw [hx1, hex]
-    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
-    rw [hg6w, hg8w, real_inner_comm (x 5 - x 0) (x 4 - x 0), h5]
-    ring
-  have hf1 : F.f 4 (x 1) - F.f 4 (x 0) = β * F.f 4 (x 5) := by
-    rw [← F.inner_sub 4 1 0, hx1]
-    simp only [inner_add_right, real_inner_smul_right, F.inner_sub 4 4 0, F.inner_sub 4 5 0,
-      F.inner_sub 4 6 4]
-    rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)]; ring
-  have hf2 : F.f 4 (x 2) - F.f 4 (x 0) = F.f 4 (x 5) := by
-    have := (r25bbl_frel F hdec e25 4).2
-    rw [F.zero 4 6 (by decide), F.zero 4 4 (by decide), F.zero 4 0 (by decide)] at *
-    linarith
-  have hL20 : r25bbl_L20 F = ρ * ⟪x 6 - x 4, x 6 - x 4⟫ * (-F.f 7 (x 0)) -
-      (⟪x 5 - x 0, x 5 - x 0⟫ + ρ ^ 2 * ⟪x 6 - x 4, x 6 - x 4⟫) * (-F.f 7 (x 4)) := by
-    have i1 : ⟪x 0 - x 2, x 2 - x 0⟫ = -(⟪x 5 - x 0, x 5 - x 0⟫ + ρ ^ 2 * ⟪x 6 - x 4, x 6 - x 4⟫) := by
-      rw [show x 0 - x 2 = -(x 2 - x 0) by abel, inner_neg_left, hee]
-    have i2 : ⟪x 0 - x 2, x 6 - x 4⟫ = -(ρ * ⟪x 6 - x 4, x 6 - x 4⟫) := by
-      rw [show x 0 - x 2 = -(x 2 - x 0) by abel, inner_neg_left, hew]
-    unfold r25bbl_L20
-    rw [i1, i2, F.zero 7 2 (by decide)]
-    ring
-  have core := r25bbl_C1_core (ρ := ρ) (W := ⟪x 6 - x 4, x 6 - x 4⟫) (m := ⟪x 4 - x 0, x 5 - x 0⟫)
-    (R := ⟪x 5 - x 0, x 5 - x 0⟫) (s := s) (t := t) (α := α) (β := β) (γ := γ)
-    (u0 := -F.f 7 (x 0)) (u4 := -F.f 7 (x 4)) hρ hW hm hR hs
-    (by linarith [F.neg 7 4 (by decide)]) E2 (by rw [← hL20]; exact hL) hA'
-  rw [hf1, hf2, hme, hee]
-  have := mul_pos_of_neg_of_neg (F.neg 4 5 (by decide)) core
-  nlinarith [this]
 
 end Minimality.T24.OSpec

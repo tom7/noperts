@@ -13,7 +13,6 @@ Right-angle chord-64 residue of ResK0K (Carbon A126 items 1-2, exact-checked in 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -112,7 +111,6 @@ theorem vs_D4_pos (F : S0xFac 9 s0x_S24 x) :
       oblX2 x 4 * (omega4 x * oblX2 x 5 - (oblX0 x 5 + oblX6 x 5 - 1)) := by
     linear_combination (-oblX2 x 5) * e4'
   rw [h7]; exact h6
-
 
 theorem vs_idB1 (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)
@@ -260,10 +258,6 @@ theorem vs_f2_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
   rw [vs_inner, F.inner_sub 2 0 4, F.inner_sub 2 6 4, F.zero 2 0 (by decide)]
   nlinarith [mul_pos hC (neg_pos.2 f4), mul_nonneg (mul_pos hmu0 hA).le (neg_nonneg.2 hcn)]
 
-theorem vs_f2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (hDK : k0DK x < 0) (hmu0 : 0 < vsMu x) (hA : 0 < vmA x) (hC : 0 < vmC x) :
-    0 < ⟪F.N 2, vsU x⟫ := vs_f2_g F hkJ hDK.le hmu0 hA hC
-
 theorem vs_f3 (F : S0xFac 9 s0x_S24 x) (hmu0 : 0 < vsMu x) (hA : 0 < vmA x) :
     0 < ⟪F.N 3, vsU x⟫ := by
   have f6 : F.f 3 (x 6) < 0 := F.neg 3 6 (by decide)
@@ -324,11 +318,6 @@ theorem vs_f6_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
       by_contra hn
       nlinarith [mul_nonneg (vm_a5_pos F).le (not_lt.1 hn), mul_pos (neg_pos.2 h1) (neg_pos.2 f6)]
     nlinarith [mul_nonneg hC.le hge, mul_pos (mul_pos hmu0 hA) (neg_pos.2 hcn')]
-
-theorem vs_f6 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    {s t : ℝ} (hs : 0 < s) (ht1 : 1 ≤ t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hDK : k0DK x < 0) (hmu0 : 0 < vsMu x) (hA : 0 < vmA x) (hC : 0 < vmC x) :
-    0 < ⟪F.N 6, vsU x⟫ := vs_f6_g F hkJ hs ht1 hdec hDK.le (Or.inr hDK) hmu0 hA hC
 
 theorem vs_f7 (F : S0xFac 9 s0x_S24 x) (h7 : F.f 7 (x 0) < F.f 7 (x 4)) (hmuA0 : 0 < vsMu x * vmA x)
     (hC : 0 < vmC x) : ⟪F.N 7, vsU x⟫ < 0 := by
@@ -557,6 +546,5 @@ theorem lexAny_of_vbc5_g (F : S0xFac 9 s0x_S24 x)
   rcases lt_or_gt_of_ne hne with h | h
   · exact lexAny_of_vbc5_lt_g F hc hRA hdec h0 h1 h5 h2 h6 h
   · exact lexAny_of_vbc5_gt_g F hc hRA hdec h0 h1 h5 h2 h6 h
-
 
 end Minimality.T24.OSpec

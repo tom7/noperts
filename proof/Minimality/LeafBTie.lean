@@ -34,149 +34,10 @@ theorem rm0236_inj : Function.Injective rm0236 := by decide
 theorem rm0236_cyc : S0xCycUD s0x_S24 rm0236 ({2, 3, 4, 6, 8} : Finset (Fin 9)) {0, 1, 5, 7} := by decide +kernel
 theorem rm0236_ok : cnfRU 4 [[(0,1)], [(1,2)]] = true := by decide +kernel
 
-
-/-- rim `02346` (depth comparisons as two-level `DL`, ties allowed at the primary): depths `z6 < z0 < z2 < z3`, `z6 < z4`; positive facets `{2,3,4,6}`. -/
-theorem rim02346_false (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (cr : CoreRestDomain x F s t) (b d : ℝ³)
-    (f2 : Q2a ⟪F.N 2, b⟫ ⟪F.N 2, d⟫)
-    (f3 : Q2a ⟪F.N 3, b⟫ ⟪F.N 3, d⟫)
-    (f4 : Q2a ⟪F.N 4, b⟫ ⟪F.N 4, d⟫)
-    (f6 : Q2a ⟪F.N 6, b⟫ ⟪F.N 6, d⟫)
-    (g0 : Q2a (-⟪F.N 0, b⟫) (-⟪F.N 0, d⟫))
-    (g1 : Q2a (-⟪F.N 1, b⟫) (-⟪F.N 1, d⟫))
-    (g5 : Q2a (-⟪F.N 5, b⟫) (-⟪F.N 5, d⟫))
-    (g7 : Q2a (-⟪F.N 7, b⟫) (-⟪F.N 7, d⟫))
-    (g8 : Q2a (-⟪F.N 8, b⟫) (-⟪F.N 8, d⟫))
-    (z60 : DL x b d 6 0)
-    (z02 : DL x b d 0 2)
-    (z23 : DL x b d 2 3)
-    (z64 : DL x b d 6 4)
-    : False := by
-  have hLex : ¬ Gen.LexAny F := cr.2.1.1.2.2.2.1
-  obtain ⟨e, he, hxe⟩ := generic_e F
-  apply hLex
-  have hU : ∀ t ∈ ({2, 3, 4, 6} : Finset (Fin 9)), LP F b d e t := by
-    intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl
-    exacts [Q2a.lex _ f2, Q2a.lex _ f3, Q2a.lex _ f4, Q2a.lex _ f6]
-  have hD : ∀ t ∈ ({0, 1, 5, 7, 8} : Finset (Fin 9)), LN F b d e t := by
-    intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl
-    exacts [Q2a.lex _ g0, Q2a.lex _ g1, Q2a.lex _ g5, Q2a.lex _ g7, Q2a.lex _ g8]
-  exact lexAny_core (k := 5) F b d e rm02346 (by norm_num) rm02346_inj _ _ rm02346_cyc hU hD
-    [[(4,0)], [(0,1)], [(1,2)], [(4,3)]]
-    (by
-      simp only [CnfP, AllP, AnyP]
-      exact ⟨DL.zl e z60, DL.zl e z02, DL.zl e z23, DL.zl e z64⟩)
-    rm02346_ok
-
-/-- rim `0234`: depths `z0 < z2 < z3`, `z0 < z4`; positive facets `{2,3,6}`. -/
-theorem rim0234_false (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (cr : CoreRestDomain x F s t) (b d : ℝ³)
-    (f2 : Q2a ⟪F.N 2, b⟫ ⟪F.N 2, d⟫)
-    (f3 : Q2a ⟪F.N 3, b⟫ ⟪F.N 3, d⟫)
-    (f6 : Q2a ⟪F.N 6, b⟫ ⟪F.N 6, d⟫)
-    (g0 : Q2a (-⟪F.N 0, b⟫) (-⟪F.N 0, d⟫))
-    (g1 : Q2a (-⟪F.N 1, b⟫) (-⟪F.N 1, d⟫))
-    (g4 : Q2a (-⟪F.N 4, b⟫) (-⟪F.N 4, d⟫))
-    (g5 : Q2a (-⟪F.N 5, b⟫) (-⟪F.N 5, d⟫))
-    (g7 : Q2a (-⟪F.N 7, b⟫) (-⟪F.N 7, d⟫))
-    (g8 : Q2a (-⟪F.N 8, b⟫) (-⟪F.N 8, d⟫))
-    (z02 : DL x b d 0 2)
-    (z23 : DL x b d 2 3)
-    (z04 : DL x b d 0 4)
-    : False := by
-  have hLex : ¬ Gen.LexAny F := cr.2.1.1.2.2.2.1
-  obtain ⟨e, he, hxe⟩ := generic_e F
-  apply hLex
-  have hU : ∀ t ∈ ({2, 3, 6} : Finset (Fin 9)), LP F b d e t := by
-    intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl
-    exacts [Q2a.lex _ f2, Q2a.lex _ f3, Q2a.lex _ f6]
-  have hD : ∀ t ∈ ({0, 1, 4, 5, 7, 8} : Finset (Fin 9)), LN F b d e t := by
-    intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl | rfl
-    exacts [Q2a.lex _ g0, Q2a.lex _ g1, Q2a.lex _ g4, Q2a.lex _ g5, Q2a.lex _ g7, Q2a.lex _ g8]
-  exact lexAny_core (k := 4) F b d e rm0234 (by norm_num) rm0234_inj _ _ rm0234_cyc hU hD
-    [[(0,1)], [(1,2)], [(0,3)]]
-    (by
-      simp only [CnfP, AllP, AnyP]
-      exact ⟨DL.zl e z02, DL.zl e z23, DL.zl e z04⟩)
-    rm0234_ok
-
-/-- rim `0236`: depths `z0 < z2 < z3`; positive facets `{2,3,4,6,8}`. -/
-theorem rim0236_false (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (cr : CoreRestDomain x F s t) (b d : ℝ³)
-    (f2 : Q2a ⟪F.N 2, b⟫ ⟪F.N 2, d⟫)
-    (f3 : Q2a ⟪F.N 3, b⟫ ⟪F.N 3, d⟫)
-    (f4 : Q2a ⟪F.N 4, b⟫ ⟪F.N 4, d⟫)
-    (f6 : Q2a ⟪F.N 6, b⟫ ⟪F.N 6, d⟫)
-    (f8 : Q2a ⟪F.N 8, b⟫ ⟪F.N 8, d⟫)
-    (g0 : Q2a (-⟪F.N 0, b⟫) (-⟪F.N 0, d⟫))
-    (g1 : Q2a (-⟪F.N 1, b⟫) (-⟪F.N 1, d⟫))
-    (g5 : Q2a (-⟪F.N 5, b⟫) (-⟪F.N 5, d⟫))
-    (g7 : Q2a (-⟪F.N 7, b⟫) (-⟪F.N 7, d⟫))
-    (z02 : DL x b d 0 2)
-    (z23 : DL x b d 2 3)
-    : False := by
-  have hLex : ¬ Gen.LexAny F := cr.2.1.1.2.2.2.1
-  obtain ⟨e, he, hxe⟩ := generic_e F
-  apply hLex
-  have hU : ∀ t ∈ ({2, 3, 4, 6, 8} : Finset (Fin 9)), LP F b d e t := by
-    intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl
-    exacts [Q2a.lex _ f2, Q2a.lex _ f3, Q2a.lex _ f4, Q2a.lex _ f6, Q2a.lex _ f8]
-  have hD : ∀ t ∈ ({0, 1, 5, 7} : Finset (Fin 9)), LN F b d e t := by
-    intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl
-    exacts [Q2a.lex _ g0, Q2a.lex _ g1, Q2a.lex _ g5, Q2a.lex _ g7]
-  exact lexAny_core (k := 4) F b d e rm0236 (by norm_num) rm0236_inj _ _ rm0236_cyc hU hD
-    [[(0,1)], [(1,2)]]
-    (by
-      simp only [CnfP, AllP, AnyP]
-      exact ⟨DL.zl e z02, DL.zl e z23⟩)
-    rm0236_ok
-
 /-! ### the easy facets on the tie line: primary `l A + u B` (C coefficient 0), secondary `a A + b B + C`
 
 Facets `0, 1, 2, 3, 5` have a fixed sign at every primary direction `l A + u B`, `l, u > 0` (`n0` ties and is
 resolved by the C coefficient of the secondary). -/
-
-theorem tie_g0 (F : S0xFac 9 s0x_S24 x) (l u a b : ℝ) :
-    Q2a (-⟪F.N 0, dirv x l u 0⟫) (-⟪F.N 0, dirv x a b 1⟫) := by
-  right
-  rw [fdir, fdir, F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)]
-  refine ⟨by ring, ?_⟩
-  linarith [F.neg 0 6 (by decide)]
-
-theorem tie_g1 (F : S0xFac 9 s0x_S24 x) {l u : ℝ} (hu : 0 < u) (a b : ℝ) :
-    Q2a (-⟪F.N 1, dirv x l u 0⟫) (-⟪F.N 1, dirv x a b 1⟫) := by
-  left
-  rw [fdir, F.zero 1 0 (by decide), F.zero 1 1 (by decide)]
-  nlinarith [mul_pos hu (neg_pos.2 (F.neg 1 2 (by decide)))]
-
-theorem tie_f2 (F : S0xFac 9 s0x_S24 x) {l u : ℝ} (hl : 0 < l) (hu : 0 < u) (a b : ℝ) :
-    Q2a ⟪F.N 2, dirv x l u 0⟫ ⟪F.N 2, dirv x a b 1⟫ := by
-  left
-  rw [fdir, F.zero 2 0 (by decide), F.zero 2 2 (by decide)]
-  nlinarith [mul_pos (add_pos hl hu) (neg_pos.2 (F.neg 2 1 (by decide)))]
-
-theorem tie_f3 (F : S0xFac 9 s0x_S24 x) {l u : ℝ} (hl : 0 < l) (hu : 0 ≤ u) (hU : 0 ≤ Uq F) (a b : ℝ) :
-    Q2a ⟪F.N 3, dirv x l u 0⟫ ⟪F.N 3, dirv x a b 1⟫ := by
-  left
-  have hfa := fa3_pos F; have hUe := Uq_eq F
-  have hfb : 0 ≤ fb F 3 := by rw [← hUe]; exact mul_nonneg hU hfa.le
-  rw [fdir]; simp only [UV10.fa, UV10.fb] at hfa hfb
-  nlinarith [mul_pos hl hfa, mul_nonneg hu hfb]
-
-theorem tie_g5 (F : S0xFac 9 s0x_S24 x) {l : ℝ} (hl : 0 < l) (u a b : ℝ) :
-    Q2a (-⟪F.N 5, dirv x l u 0⟫) (-⟪F.N 5, dirv x a b 1⟫) := by
-  left
-  rw [fdir, F.zero 5 1 (by decide), F.zero 5 2 (by decide)]
-  nlinarith [mul_pos hl (neg_pos.2 (F.neg 5 0 (by decide)))]
 
 /-! ### values on the tie line (Gram form) -/
 
@@ -190,12 +51,6 @@ theorem tie_zdiff {g X i l u : ℝ} (hl : l = (X + i) / (g + X + 2 * i)) (hu : u
   subst hl hu
   field_simp
   ring
-
-theorem tie_l_pos {g X i : ℝ} (hX : 0 < X) (hi : 0 ≤ i) (hL : 0 < g + X + 2 * i) : 0 < (X + i) / (g + X + 2 * i) :=
-  div_pos (by linarith) hL
-
-theorem tie_u_pos {g X i : ℝ} (hg : 0 < g) (hi : 0 ≤ i) (hL : 0 < g + X + 2 * i) : 0 < (g + i) / (g + X + 2 * i) :=
-  div_pos (by linarith) hL
 
 /-! ### the tie primary `W0 = l0 A + u0 B` -/
 
@@ -269,16 +124,6 @@ theorem W0_z3 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) : 0 < ⟪x 
 theorem W0_n7 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 7, W0 x⟫ = F.f 7 (x 1) * (omega3 x * l0 x - u0 x) := by
   unfold W0; rw [fdir, p3_fac7, F.zero 7 2 (by decide)]; ring
 
-theorem W0_n7_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) : ⟪F.N 7, W0 x⟫ ≤ 0 := by
-  have hL0 := L0_pos hL
-  obtain ⟨hp, hr0, g11, g00, i0, j0, k0, e3, hwi, hrow1, hj, hiY, hpq⟩ := A81.ingredients F hL.cr hL.q1 hL.r1
-  rw [W0_n7]
-  have hn := F.neg 7 1 (by decide)
-  have : 0 ≤ omega3 x * l0 x - u0 x := by
-    unfold l0 u0; rw [← mul_div_assoc, ← sub_div]
-    exact div_nonneg (by linarith) hL0.le
-  nlinarith
-
 /-- `z6 < z0` at `W0` -/
 theorem W0_z6_lt {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) : ⟪x 0 - x 6, W0 x⟫ > 0 := by
   have hL0 := L0_pos hL
@@ -309,11 +154,7 @@ theorem W0_z4 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) : 0 ≤ ⟪
   rw [key]
   exact div_nonneg (by linarith) hL0.le
 
-
 /-! ### lbTie2: strict `n7(W0) < 0` and the row (1) in the `n4 > 0` rim `02346` -/
-
-theorem inner_sub_eq (x : Fin 7 → ℝ³) (v w : Fin 7) (T : ℝ³) : ⟪x w, T⟫ - ⟪x v, T⟫ = ⟪x w - x v, T⟫ := by
-  rw [inner_sub_left]
 
 /-- strict `n7(W0) < 0` from the A20 row (slack `(1+w) f J / C5`, `J = X + i - j + k > 0`). -/
 theorem W0_n7_lt {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) : ⟪F.N 7, W0 x⟫ < 0 := by
@@ -340,129 +181,6 @@ theorem W0_n7_lt {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) : ⟪F.N
 /-- the secondary `d = B' B + C` with `B' = (X + i + k + j)/(X + i)`, so that `Z.d = X + i + 2 j > 0` -/
 noncomputable def bb (x : Fin 7 → ℝ³) : ℝ := (Gm x 1 1 - Gm x 0 1 - Gm x 1 2 - Gm x 0 2) / (Gm x 1 1 - Gm x 0 1)
 noncomputable def dd (x : Fin 7 → ℝ³) : ℝ³ := dirv x 0 (bb x) 1
-
-theorem bb_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) : 0 < bb x := by
-  obtain ⟨hp, hr0, g11, g00, i0, j0, k0, e3, hwi, hrow1, hj, hiY, hpq⟩ := A81.ingredients F hL.cr hL.q1 hL.r1
-  unfold bb
-  exact div_pos (by linarith) (by linarith)
-
-theorem dd_z02 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) : 0 < ⟪x 2 - x 0, dd x⟫ := by
-  obtain ⟨hp, hr0, g11, g00, i0, j0, k0, e3, hwi, hrow1, hj, hiY, hpq⟩ := A81.ingredients F hL.cr hL.q1 hL.r1
-  have hX : 0 < Gm x 1 1 - Gm x 0 1 := by linarith
-  unfold dd; rw [dsub, gA, gB]
-  have : bb x * (Gm x 1 1 - Gm x 0 1) = Gm x 1 1 - Gm x 0 1 - Gm x 1 2 - Gm x 0 2 := by
-    unfold bb; field_simp
-  nlinarith
-
-theorem W0_n6_dd {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) : 0 < ⟪F.N 6, dd x⟫ := by
-  have h1 : 0 < ⟪F.N 6, x 2 - x 1⟫ := by
-    rw [F.inner_sub, F.zero 6 2 (by decide)]; linarith [F.neg 6 1 (by decide)]
-  have h2 : 0 ≤ ⟪F.N 6, x 6 - x 1⟫ := hL.j6
-  have hb := bb_pos hL
-  have e : ⟪F.N 6, dd x⟫ = 0 * ⟪F.N 6, x 0 - x 1⟫ + bb x * ⟪F.N 6, x 2 - x 1⟫ + 1 * ⟪F.N 6, x 6 - x 1⟫ := by
-    unfold dd dirv
-    simp only [inner_add_right, real_inner_smul_right]
-  rw [e]; nlinarith
-
-theorem row1_rim02346 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU : 0 ≤ Uq F)
-    (h6 : 0 ≤ ⟪F.N 6, W0 x⟫) (h4 : Q2a ⟪F.N 4, W0 x⟫ ⟪F.N 4, dd x⟫) : 0 ≤ ⟪F.N 8, W0 x⟫ := by
-  by_contra hn8
-  push Not at hn8
-  have hl := l0_pos hL
-  have hu := u0_pos hL
-  have z4 := W0_z4 hL
-  have z6 := W0_z6_lt hL
-  have z3 := W0_z3 hL
-  have e64 : ⟪x 4 - x 6, W0 x⟫ = ⟪x 4 - x 0, W0 x⟫ + ⟪x 0 - x 6, W0 x⟫ := by
-    rw [← inner_add_left]; congr 1; abel
-  refine rim02346_false F hL.cr (W0 x) (dd x) ?_ ?_ h4 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · exact tie_f2 F hl hu 0 (bb x)
-  · exact tie_f3 F hl hu.le hU 0 (bb x)
-  · rcases h6.lt_or_eq with h | h
-    · exact Or.inl h
-    · exact Or.inr ⟨h.symm, W0_n6_dd hL⟩
-  · exact tie_g0 F _ _ 0 (bb x)
-  · exact tie_g1 F hu _ _
-  · exact tie_g5 F hl _ 0 (bb x)
-  · exact Or.inl (by linarith [W0_n7_lt hL])
-  · exact Or.inl (by linarith)
-  · left; rw [inner_sub_eq]; exact z6
-  · right; refine ⟨?_, ?_⟩
-    · rw [inner_sub_eq]; exact W0_tie hL
-    · rw [inner_sub_eq]; exact dd_z02 hL
-  · left; rw [inner_sub_eq]; exact z3
-  · left; rw [inner_sub_eq]; linarith
-
-
-theorem W0_n8_dd {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) : 0 < ⟪F.N 8, dd x⟫ := by
-  have h1 : 0 ≤ ⟪F.N 8, x 2 - x 1⟫ := hL.j8
-  have h2 : 0 < ⟪F.N 8, x 6 - x 1⟫ := by
-    rw [F.inner_sub, F.zero 8 6 (by decide)]; linarith [F.neg 8 1 (by decide)]
-  have hb := bb_pos hL
-  have e : ⟪F.N 8, dd x⟫ = 0 * ⟪F.N 8, x 0 - x 1⟫ + bb x * ⟪F.N 8, x 2 - x 1⟫ + 1 * ⟪F.N 8, x 6 - x 1⟫ := by
-    unfold dd dirv
-    simp only [inner_add_right, real_inner_smul_right]
-  rw [e]; nlinarith
-
-/-- row (1) in the `n4 < 0` rim `0234` (conditional on the facet-4 secondary sign and `z4 > z0` at `W0` or its
-secondary) -/
-theorem row1_rim0234 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU : 0 ≤ Uq F)
-    (h6 : 0 ≤ ⟪F.N 6, W0 x⟫) (h4 : Q2a (-⟪F.N 4, W0 x⟫) (-⟪F.N 4, dd x⟫))
-    (hz : ⟪x 4 - x 0, W0 x⟫ = 0 → 0 < ⟪x 4 - x 0, dd x⟫) : 0 ≤ ⟪F.N 8, W0 x⟫ := by
-  by_contra hn8
-  push Not at hn8
-  have hl := l0_pos hL
-  have hu := u0_pos hL
-  have z4 := W0_z4 hL
-  have z3 := W0_z3 hL
-  refine rim0234_false F hL.cr (W0 x) (dd x) ?_ ?_ ?_ ?_ ?_ h4 ?_ ?_ ?_ ?_ ?_ ?_
-  · exact tie_f2 F hl hu 0 (bb x)
-  · exact tie_f3 F hl hu.le hU 0 (bb x)
-  · rcases h6.lt_or_eq with h | h
-    · exact Or.inl h
-    · exact Or.inr ⟨h.symm, W0_n6_dd hL⟩
-  · exact tie_g0 F _ _ 0 (bb x)
-  · exact tie_g1 F hu _ _
-  · exact tie_g5 F hl _ 0 (bb x)
-  · exact Or.inl (by linarith [W0_n7_lt hL])
-  · exact Or.inl (by linarith)
-  · right; refine ⟨?_, ?_⟩
-    · rw [inner_sub_eq]; exact W0_tie hL
-    · rw [inner_sub_eq]; exact dd_z02 hL
-  · left; rw [inner_sub_eq]; exact z3
-  · unfold DL; rw [inner_sub_eq, inner_sub_eq]
-    rcases z4.lt_or_eq with h | h
-    · exact Or.inl h
-    · exact Or.inr ⟨h.symm, hz h.symm⟩
-
-/-- row (2) `n4(W0) <= 0` (conditional only on `n6(W0) >= 0`): if `n4 > 0` then row (1) gives `n8 >= 0`, and the rim
-`0236` (positive `{2,3,4,6,8}`) excludes it -/
-theorem row2_cond {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU : 0 ≤ Uq F)
-    (h6 : 0 ≤ ⟪F.N 6, W0 x⟫) : ⟪F.N 4, W0 x⟫ ≤ 0 := by
-  by_contra h4
-  push Not at h4
-  have hn8 : 0 ≤ ⟪F.N 8, W0 x⟫ := row1_rim02346 hL hU h6 (Or.inl h4)
-  have hl := l0_pos hL
-  have hu := u0_pos hL
-  have z3 := W0_z3 hL
-  refine rim0236_false F hL.cr (W0 x) (dd x) ?_ ?_ (Or.inl h4) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · exact tie_f2 F hl hu 0 (bb x)
-  · exact tie_f3 F hl hu.le hU 0 (bb x)
-  · rcases h6.lt_or_eq with h | h
-    · exact Or.inl h
-    · exact Or.inr ⟨h.symm, W0_n6_dd hL⟩
-  · rcases hn8.lt_or_eq with h | h
-    · exact Or.inl h
-    · exact Or.inr ⟨h.symm, W0_n8_dd hL⟩
-  · exact tie_g0 F _ _ 0 (bb x)
-  · exact tie_g1 F hu _ _
-  · exact tie_g5 F hl _ 0 (bb x)
-  · exact Or.inl (by linarith [W0_n7_lt hL])
-  · right; refine ⟨?_, ?_⟩
-    · rw [inner_sub_eq]; exact W0_tie hL
-    · rw [inner_sub_eq]; exact dd_z02 hL
-  · left; rw [inner_sub_eq]; exact z3
-
 
 /-! ### lbTie3: Gram helpers -/
 
@@ -494,8 +212,6 @@ theorem xv_sub2 (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
 
 theorem z_sub0 (x : Fin 7 → ℝ³) : x 2 - x 0 = dirv x (-1) 1 0 := by unfold dirv; module
 theorem A_dirv (x : Fin 7 → ℝ³) : x 0 - x 1 = dirv x 1 0 0 := by unfold dirv; module
-theorem B_dirv (x : Fin 7 → ℝ³) : x 2 - x 1 = dirv x 0 1 0 := by unfold dirv; module
-theorem C_dirv (x : Fin 7 → ℝ³) : x 6 - x 1 = dirv x 0 0 1 := by unfold dirv; module
 
 theorem inner_dirv_right (x : Fin 7 → ℝ³) (T : ℝ³) (a b c : ℝ) :
     ⟪T, dirv x a b c⟫ = a * ⟪T, x 0 - x 1⟫ + b * ⟪T, x 2 - x 1⟫ + c * ⟪T, x 6 - x 1⟫ := by
@@ -535,10 +251,6 @@ theorem f4_dirv (F : S0xFac 9 s0x_S24 x) (a b c : ℝ) :
 theorem f8_dirv (F : S0xFac 9 s0x_S24 x) (a b c : ℝ) :
     ⟪F.N 8, dirv x a b c⟫ = a * (F.f 8 (x 0) - F.f 8 (x 1)) + b * (F.f 8 (x 2) - F.f 8 (x 1)) + c * (-F.f 8 (x 1)) := by
   rw [fdir, F.zero 8 6 (by decide)]; ring
-
-theorem f6_dirv (F : S0xFac 9 s0x_S24 x) (a b c : ℝ) :
-    ⟪F.N 6, dirv x a b c⟫ = a * (F.f 6 (x 0) - F.f 6 (x 1)) + b * (-F.f 6 (x 1)) + c * (F.f 6 (x 6) - F.f 6 (x 1)) := by
-  rw [fdir, F.zero 6 2 (by decide)]; ring
 
 theorem f3_dirv (F : S0xFac 9 s0x_S24 x) (a b c : ℝ) :
     ⟪F.N 3, dirv x a b c⟫ = UV10.fa F 3 * (a + b * Uq F + c * Vq F) := by
@@ -755,7 +467,6 @@ theorem rim0236_false3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (cr : CoreRestDomain
       exact ⟨lt3_of z02, lt3_of z23⟩)
     rm0236_ok)
 
-
 /-! ### W0 facet signs -/
 
 theorem W0_def (x : Fin 7 → ℝ³) : W0 x = dirv x (l0 x) (u0 x) 0 := rfl
@@ -847,46 +558,6 @@ theorem row1_W0 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU : 0 �
       · exact Or.inl h
       · exact Or.inr ⟨h.symm, Or.inl (by rw [mdot]; linarith)⟩
     exact rim0234_false3 F hL.cr (W0 x) (dirv x 0 1 0) (dirv x 0 0 1) f2 f3 f6 g0 g1 g4 g5 g7 g8 z02 z23 z04
-
-/-- row (2): `n4(W0) <= 0` -/
-theorem row2_W0 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU : 0 ≤ Uq F) (hV : 0 ≤ Vq F)
-    (hD5 : Dg5 x ≤ 0) : ⟪F.N 4, W0 x⟫ ≤ 0 := by
-  by_contra h4
-  push Not at h4
-  have hn8 := row1_W0 hL hU hV hD5
-  have hl := l0_pos hL
-  have hu := u0_pos hL
-  have h6 := W0_n6_pos hL hU hV hD5
-  have z3 := W0_z3 hL
-  have n7 := W0_n7_lt hL
-  obtain ⟨hp, hr0, g11, g00, i0, j0, k0, e3, hwi, hrow1, hj, hiY, hpq⟩ := A81.ingredients F hL.cr hL.q1 hL.r1
-  have f2 : LexPos3 ⟪F.N 2, W0 x⟫ ⟪F.N 2, dirv x 0 1 0⟫ ⟪F.N 2, dirv x 0 0 1⟫ := Or.inl (W0_P2 hL)
-  have f3 : LexPos3 ⟪F.N 3, W0 x⟫ ⟪F.N 3, dirv x 0 1 0⟫ ⟪F.N 3, dirv x 0 0 1⟫ := Or.inl (W0_P3 hL hU)
-  have f4 : LexPos3 ⟪F.N 4, W0 x⟫ ⟪F.N 4, dirv x 0 1 0⟫ ⟪F.N 4, dirv x 0 0 1⟫ := Or.inl h4
-  have f6 : LexPos3 ⟪F.N 6, W0 x⟫ ⟪F.N 6, dirv x 0 1 0⟫ ⟪F.N 6, dirv x 0 0 1⟫ := Or.inl h6
-  have hb8 : 0 ≤ F.f 8 (x 2) - F.f 8 (x 1) := by have := hL.j8; rw [F.inner_sub] at this; exact this
-  have f8 : LexPos3 ⟪F.N 8, W0 x⟫ ⟪F.N 8, dirv x 0 1 0⟫ ⟪F.N 8, dirv x 0 0 1⟫ := by
-    rcases hn8.lt_or_eq with h | h
-    · exact Or.inl h
-    · refine Or.inr ⟨h.symm, ?_⟩
-      rcases hb8.lt_or_eq with h2 | h2
-      · exact Or.inl (by rw [f8_dirv]; linarith)
-      · exact Or.inr ⟨by rw [f8_dirv]; linarith, by rw [f8_dirv]; linarith [F.neg 8 1 (by decide)]⟩
-  have g0 : LexPos3 (-⟪F.N 0, W0 x⟫) (-⟪F.N 0, dirv x 0 1 0⟫) (-⟪F.N 0, dirv x 0 0 1⟫) := by
-    refine Or.inr ⟨?_, Or.inr ⟨?_, ?_⟩⟩
-    · rw [W0_def, f0_dirv]; ring
-    · rw [f0_dirv]; ring
-    · rw [f0_dirv]; linarith [F.neg 0 6 (by decide)]
-  have g1 : LexPos3 (-⟪F.N 1, W0 x⟫) (-⟪F.N 1, dirv x 0 1 0⟫) (-⟪F.N 1, dirv x 0 0 1⟫) :=
-    Or.inl (neg_pos.2 (W0_N1 hL))
-  have g5 : LexPos3 (-⟪F.N 5, W0 x⟫) (-⟪F.N 5, dirv x 0 1 0⟫) (-⟪F.N 5, dirv x 0 0 1⟫) :=
-    Or.inl (neg_pos.2 (W0_N5 hL))
-  have g7 : LexPos3 (-⟪F.N 7, W0 x⟫) (-⟪F.N 7, dirv x 0 1 0⟫) (-⟪F.N 7, dirv x 0 0 1⟫) :=
-    Or.inl (neg_pos.2 n7)
-  have z02 : LexPos3 ⟪x 2 - x 0, W0 x⟫ ⟪x 2 - x 0, dirv x 0 1 0⟫ ⟪x 2 - x 0, dirv x 0 0 1⟫ :=
-    Or.inr ⟨W0_tie hL, Or.inl (by rw [Z_B]; linarith)⟩
-  have z23 : LexPos3 ⟪x 3 - x 2, W0 x⟫ ⟪x 3 - x 2, dirv x 0 1 0⟫ ⟪x 3 - x 2, dirv x 0 0 1⟫ := Or.inl z3
-  exact rim0236_false3 F hL.cr (W0 x) (dirv x 0 1 0) (dirv x 0 0 1) f2 f3 f4 f6 f8 g0 g1 g5 g7 z02 z23
 
 /-! ### the foot `R*` of the facet-2 normal on the `012` plane -/
 
@@ -989,7 +660,6 @@ theorem Rs_M_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU : 0 
   by_contra hh2
   push Not at hh2
   nlinarith [mul_nonneg hh.le (neg_nonneg.2 hh2)]
-
 
 /-! ### row (3): `n4(R*) <= 0` -/
 
@@ -1127,118 +797,14 @@ theorem row3_Rs {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU : 0 �
 
 /-! ### row (3c): strict `n4(W0) < 0` -/
 
-theorem c_le_bh {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) :
-    oblX6 x 4 * (-Gm x 1 2) ≤ (oblX2 x 4 - (1 - oblX0 x 4)) * (Gm x 1 1 + -Gm x 0 1) := by
-  have hc := LeafB.JE.cap4v hL.cr hL.r1
-  have Tt := M4.type24OfFac F
-  have hc4 : 0 < oblX6 x 4 := Tt.X6_pos (v := 4) (by decide)
-  obtain ⟨hp, hr0, g11, g00, i0, j0, k0, e3, hwi, hrow1, hj, hiY, hpq⟩ := A81.ingredients F hL.cr hL.q1 hL.r1
-  have hgX := (FootView012b.v012_pos_of_ob1 F hL.cr.1).2.2.1
-  have hl : 0 < Gm x 0 0 + -Gm x 0 1 := by linarith
-  have hh : 0 < Gm x 1 1 + -Gm x 0 1 := by linarith
-  have hΔ : Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2 ≤ (Gm x 0 0 + -Gm x 0 1) * (Gm x 1 1 + -Gm x 0 1) := by
-    nlinarith [mul_nonneg i0 (show 0 ≤ Gm x 0 0 + Gm x 1 1 + 2 * (-Gm x 0 1) by linarith)]
-  have hnn : 0 ≤ oblX6 x 4 * ((Gm x 1 1 - Gm x 0 1) * (-Gm x 0 2) + (Gm x 0 0 - Gm x 0 1) * (-Gm x 1 2)) :=
-    mul_nonneg hc4.le (add_nonneg (mul_nonneg (by linarith) j0) (mul_nonneg (by linarith) k0))
-  have hba : 0 ≤ oblX2 x 4 - (1 - oblX0 x 4) := by
-    by_contra hh2
-    push Not at hh2
-    nlinarith [mul_pos (neg_pos.2 hh2) hgX]
-  have A2 := mul_le_mul_of_nonneg_left hΔ hba
-  have A1 : 0 ≤ oblX6 x 4 * ((Gm x 1 1 + -Gm x 0 1) * (-Gm x 0 2)) :=
-    mul_nonneg hc4.le (mul_nonneg hh.le j0)
-  by_contra hcon
-  push Not at hcon
-  nlinarith [mul_pos hl (sub_pos.2 hcon)]
-
-theorem n4D_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU : 0 ≤ Uq F) (hV : 0 ≤ Vq F)
-    (hD5 : Dg5 x ≤ 0) :
-    0 < (Gm x 1 1 + -Gm x 0 1) * (-F.f 4 (x 1)) + (-Gm x 1 2 - -Gm x 0 2) * (F.f 4 (x 2) - F.f 4 (x 1)) := by
-  have hα := alpha_pos hL hU hV
-  have Tt := M4.type24OfFac F
-  have hb : 0 < oblX2 x 4 := Tt.X2_pos (v := 4) (by decide)
-  have hcap := c_le_bh hL
-  have hl := l0_pos hL
-  have hu := u0_pos hL
-  have hk4 : 0 < -F.f 4 (x 1) := by linarith [F.neg 4 1 (by decide)]
-  have h2 := row2_W0 hL hU hV hD5
-  rw [W0_def, f4_dirv] at h2
-  have hnB : F.f 4 (x 2) - F.f 4 (x 1) < 0 := by
-    by_contra hh; push Not at hh
-    nlinarith [mul_pos hl hk4, mul_nonneg hu.le hh]
-  have R4 := facet_rel F 4 4 (by decide)
-  simp only [UV10.fa, UV10.fb, UV10.fc, F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at R4
-  obtain ⟨hp, hr0, g11, g00, i0, j0, k0, e3, hwi, hrow1, hj, hiY, hpq⟩ := A81.ingredients F hL.cr hL.q1 hL.r1
-  have hgs := (A46b.gram_strict F hL.cr hL.q1 hL.r1).1
-  have hh : 0 < Gm x 1 1 + -Gm x 0 1 := by linarith
-  have hca : 0 < oblX6 x 4 - (1 - oblX0 x 4) := by
-    by_contra hh2; push Not at hh2
-    nlinarith [mul_nonneg hk4.le (neg_nonneg.2 hh2), mul_pos hb (neg_pos.2 hnB)]
-  have key : oblX2 x 4 * ((Gm x 1 1 + -Gm x 0 1) * (-F.f 4 (x 1)) +
-      (-Gm x 1 2 - -Gm x 0 2) * (F.f 4 (x 2) - F.f 4 (x 1))) =
-      (-F.f 4 (x 1)) * (oblX2 x 4 * (Gm x 1 1 + -Gm x 0 1) - (-Gm x 1 2) * oblX6 x 4 +
-        (-Gm x 1 2) * (1 - oblX0 x 4) + (-Gm x 0 2) * (oblX6 x 4 - (1 - oblX0 x 4))) := by
-    linear_combination (Gm x 1 2 - Gm x 0 2) * R4
-  have pos : 0 < oblX2 x 4 * ((Gm x 1 1 + -Gm x 0 1) * (-F.f 4 (x 1)) +
-      (-Gm x 1 2 - -Gm x 0 2) * (F.f 4 (x 2) - F.f 4 (x 1))) := by
-    rw [key]
-    apply mul_pos hk4
-    nlinarith [mul_nonneg j0 hca.le, mul_nonneg k0 hα.le, mul_pos hα hh]
-  by_contra hh2
-  push Not at hh2
-  nlinarith [mul_nonneg hb.le (neg_nonneg.2 hh2)]
-
-theorem n4_W0_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU : 0 ≤ Uq F) (hV : 0 ≤ Vq F)
-    (hD5 : Dg5 x ≤ 0) : ⟪F.N 4, W0 x⟫ < 0 := by
-  have hL0 := L0_pos hL
-  obtain ⟨huu, hvv⟩ := Rs_uv hL
-  have hf : 0 < oblX6 x 5 := (M4.type24OfFac F).X6_pos (v := 5) (by decide)
-  have h3 := row3_Rs hL hU hV hD5
-  rw [Rs_dirv F, f4_dirv] at h3
-  have hD := n4D_pos hL hU hV hD5
-  have htie := Rs_tie_gram hL
-  have hh : 0 < Gm x 1 1 + -Gm x 0 1 := by
-    obtain ⟨hp, hr0, g11, g00, i0, j0, k0, e3, hwi, hrow1, hj, hiY, hpq⟩ := A81.ingredients F hL.cr hL.q1 hL.r1
-    linarith
-  have e1 : l0 x * L0 x = Gm x 1 1 + -Gm x 0 1 := by unfold l0; exact div_mul_cancel₀ _ hL0.ne'
-  have e2 : u0 x * L0 x = Gm x 0 0 + -Gm x 0 1 := by unfold u0; exact div_mul_cancel₀ _ hL0.ne'
-  have key : (Gm x 1 1 + -Gm x 0 1) * ((oblX0 x 5 - 1 + lam x + oblX6 x 5) * (-F.f 4 (x 1)) +
-      (oblX2 x 5 - lam x) * (F.f 4 (x 2) - F.f 4 (x 1))) =
-      (oblX0 x 5 - 1 + lam x) * ((Gm x 1 1 + -Gm x 0 1) * (-F.f 4 (x 1)) +
-        (Gm x 0 0 + -Gm x 0 1) * (F.f 4 (x 2) - F.f 4 (x 1))) +
-      oblX6 x 5 * ((Gm x 1 1 + -Gm x 0 1) * (-F.f 4 (x 1)) +
-        (-Gm x 1 2 - -Gm x 0 2) * (F.f 4 (x 2) - F.f 4 (x 1))) := by
-    linear_combination (F.f 4 (x 2) - F.f 4 (x 1)) * htie
-  have e3 : (Gm x 1 1 + -Gm x 0 1) * (-F.f 4 (x 1)) + (Gm x 0 0 + -Gm x 0 1) * (F.f 4 (x 2) - F.f 4 (x 1)) =
-      L0 x * ((l0 x + 0) * (-F.f 4 (x 1)) + u0 x * (F.f 4 (x 2) - F.f 4 (x 1))) := by
-    rw [← e1, ← e2]; ring
-  have hle : (Gm x 1 1 + -Gm x 0 1) * ((oblX0 x 5 - 1 + lam x + oblX6 x 5) * (-F.f 4 (x 1)) +
-      (oblX2 x 5 - lam x) * (F.f 4 (x 2) - F.f 4 (x 1))) ≤ 0 :=
-    mul_nonpos_of_nonneg_of_nonpos hh.le h3
-  rw [key, e3] at hle
-  rw [W0_def, f4_dirv]
-  by_contra hh2
-  push Not at hh2
-  have := mul_nonneg huu.le (mul_nonneg hL0.le hh2)
-  linarith [mul_pos hf hD]
-
-
 /-! ### the four rows on `UVCtx` (each needs only `Dg5 <= 0`; no `Dg4 > 0`, no `Ng2 <= Pg`) -/
 
 /-- row (1): `n8(W0) >= 0` (`hI8 + lJ8 >= 0`) -/
 theorem row1_uv {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) (hD5 : Dg5 x ≤ 0) :
     0 ≤ ⟪F.N 8, W0 x⟫ := row1_W0 h.1 h.2.2.2.1 h.2.2.2.2 hD5
 
-/-- row (2): `n4(W0) <= 0` -/
-theorem row2_uv {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) (hD5 : Dg5 x ≤ 0) :
-    ⟪F.N 4, W0 x⟫ ≤ 0 := row2_W0 h.1 h.2.2.2.1 h.2.2.2.2 hD5
-
 /-- row (3): `n4(R*) <= 0` -/
 theorem row3_uv {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) (hD5 : Dg5 x ≤ 0) :
     ⟪F.N 4, Rs x⟫ ≤ 0 := row3_Rs h.1 h.2.2.2.1 h.2.2.2.2 hD5
-
-/-- strict row (2) via row (3) (A147 3c): `n4(W0) < 0` -/
-theorem row2s_uv {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) (hD5 : Dg5 x ≤ 0) :
-    ⟪F.N 4, W0 x⟫ < 0 := n4_W0_neg h.1 h.2.2.2.1 h.2.2.2.2 hD5
 
 end Minimality.LeafB.Tie

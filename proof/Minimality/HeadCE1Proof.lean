@@ -1,6 +1,6 @@
 module
 
-public import Minimality.HeadCE1
+public import Minimality.HeadMirrorMid
 public import Minimality.L8T3
 
 namespace Minimality.HeadCE1Proof
@@ -8,7 +8,7 @@ namespace Minimality.HeadCE1Proof
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Stmt
 open Minimality.T24.Corner Minimality.T24.Kenobi Minimality.T24.Sym
-open Minimality.HeadSelf2 Minimality.TailK2Close Minimality.MidAssembly Minimality.HeadCE1
+open Minimality.TailK2Close Minimality.MidAssembly
 
 /-- Exact ring identity for A307 Lemma 1 (`346` strictly UP whenever `236` is UP). -/
 public theorem lemma1_346_id (o3 p q r a b c : ℝ) (he3 : o3 * p - q = r - 1) :
@@ -137,24 +137,5 @@ public theorem thm1_quad5 {h2 h3 h4 h5 h6 s t : ℝ}
         have : (1 - s) * (h2 - h4) ≥ 0 := mul_nonneg (by linarith) (by linarith)
         have : t * (h5 - h2) > 0 := mul_pos ht (by linarith)
         linarith
-
-/-- The remaining `HeadCE1LCTri` exception cell: where `LC012_02` and `LC016_06` both fail
-(on `0-2-3-6-4` / `0-2-5-3-6-4` and their `pi24` mirrors) and `LCTriAny` is still open. -/
-public def HeadCE1ExcOpen : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → b3 x ≤ 1 → b3 (x ∘ pi24) ≤ 1 → t ≤ s →
-    1 ≤ Yf x 4 2 → 1 ≤ Yf x 5 1 → ¬ LC012_02 F → ¬ LCRows F 1 0 6 1 → LCTriAny F
-
-/-- Reduction of the `HeadCE1LCTri` obligation to `HeadCE1ExcOpen`. -/
-public theorem headCE1LCTri_of_exc (hE : HeadCE1ExcOpen) :
-    ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-      CoreRestDomain x F s t → b3 x ≤ 1 → b3 (x ∘ pi24) ≤ 1 → t ≤ s →
-      1 ≤ Yf x 4 2 → 1 ≤ Yf x 5 1 → LCTriAny F := by
-  intro x F s t hCR hb hb24 hts hc he
-  by_cases h0 : LC012_02 F
-  · exact lcTriAny_of_012_02 F h0
-  · by_cases h1 : LCRows F 1 0 6 1
-    · exact lcTriAny_of_016_06 F h1
-    · exact hE x F s t hCR hb hb24 hts hc he h0 h1
 
 end Minimality.HeadCE1Proof

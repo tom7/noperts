@@ -194,21 +194,6 @@ private theorem det3_346_x0x3_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-! ### 2. Depth identity `d346(x2) - d346(x0)` -/
 
-/-- Exact collar identity `d346(x2) - d346(x0) = g6 + ((s - 1)/(s + t - 1)) * d346(x5)`
-in `F.f 8` (`= -d346`) form. -/
-theorem d346_x2_sub_x0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    {s t : ℝ} (hu : 0 < s + t - 1)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
-    F.f 8 (x 0) - F.f 8 (x 2) =
-      (F.f 8 (x 5) - F.f 8 (x 2)) + ((s - 1) / (s + t - 1)) * (-F.f 8 (x 5)) := by
-  have hdot : ⟪F.N 8, x 3 - x 0⟫ = s * ⟪F.N 8, x 4 - x 0⟫ + t * ⟪F.N 8, x 5 - x 0⟫ := by
-    rw [hx3, inner_add_right, inner_smul_right, inner_smul_right]
-  rw [F.inner_sub 8 3 0, F.inner_sub 8 4 0, F.inner_sub 8 5 0,
-    F.zero 8 3 (by decide), F.zero 8 4 (by decide)] at hdot
-  have hne : s + t - 1 ≠ 0 := hu.ne'
-  field_simp [hne]
-  linear_combination hdot
-
 /-! ### 3. Lex row matrices for `V1` and `V2` -/
 
 /-- Lex depth rows for `V1 = 12536/25/3-@02-6-`:

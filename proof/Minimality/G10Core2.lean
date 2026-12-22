@@ -33,29 +33,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 1. `w6(0) = p * w7(t6)` and `N4 . w6(0) <= 0 <-> t4 <= t6` -/
 
-theorem w6_zero_eq_p_w7 (F : S0xFac 9 s0x_S24 x) : w6 x 0 = Yf x 3 0 • w7 x (t6 x) := by
-  rw [w6_zero_eq']; exact x3_sub_x2 F
-
-theorem n4_w6_zero_eq_w7 (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 4, w6 x 0⟫ = Yf x 3 0 * ⟪F.N 4, w7 x (t6 x)⟫ := by
-  rw [w6_zero_eq_p_w7 F, real_inner_smul_right]
-
-theorem n4_w6_zero_pos_iff_t (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) :
-    0 < ⟪F.N 4, w6 x 0⟫ ↔ t6 x < t4 x := by
-  have hp := yf3_0_pos' F
-  have hk : 0 < -F.f 4 (x 1) := neg_pos.2 (F.neg 4 1 (by decide))
-  have h4 : (0 : ℝ) < 1 + omega4 x := by linarith [hC.2.1]
-  have hK : 0 < Yf x 3 0 * ((-F.f 4 (x 1)) * (1 + omega4 x)) := mul_pos hp (mul_pos hk h4)
-  rw [n4_w6_zero_eq_w7 F, w7_f4_eq F hC]
-  have e : Yf x 3 0 * ((-F.f 4 (x 1)) * (1 + omega4 x) * (t4 x - t6 x)) =
-      (Yf x 3 0 * ((-F.f 4 (x 1)) * (1 + omega4 x))) * (t4 x - t6 x) := by ring
-  rw [e, mul_pos_iff_of_pos_left hK]
-  constructor <;> intro h <;> linarith
-
-theorem n4_w6_zero_nonpos_iff_t (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) :
-    ⟪F.N 4, w6 x 0⟫ ≤ 0 ↔ t4 x ≤ t6 x := by
-  rw [← not_lt, ← not_lt, n4_w6_zero_pos_iff_t F hC]
-
 /-! ### 2. [GRAND-MIRACLE-W7] -/
 
 /-- Pure real core: `T0 + t T1 + (o3 - t) T2 > 0` for every `t` in `[0, o3]`. -/
@@ -88,34 +65,6 @@ theorem gm7_real {A B A' B' o3 t T0 T1 T2 P P' : ℝ} (hB : 0 < B) (hB' : 0 < B'
       mul_nonneg_of_nonpos_of_nonpos hT0 hK
     linarith
   exact (mul_pos_iff_of_pos_left (mul_pos hB hB')).1 hpos
-
-/-- `C(t) >= 0`, pure real form. -/
-theorem w7_C_nonneg {A B A' B' o3 t : ℝ} (hB : 0 < B) (hB' : 0 < B') (ho : 0 < o3)
-    (hbox : B ≤ o3 * A) (hbox' : B' ≤ o3 * A') (ht0 : 0 ≤ t) (ht1 : t ≤ o3) :
-    0 ≤ t * (A / B) + (o3 - t) * (A' / B') - 1 := by
-  have h1 : 1 / o3 ≤ A / B := by rw [div_le_div_iff₀ ho hB]; linarith
-  have h2 : 1 / o3 ≤ A' / B' := by rw [div_le_div_iff₀ ho hB']; linarith
-  have e : t * (1 / o3) + (o3 - t) * (1 / o3) = 1 := by field_simp; ring
-  nlinarith [mul_le_mul_of_nonneg_left h1 ht0, mul_le_mul_of_nonneg_left h2 (sub_nonneg.2 ht1)]
-
-/-- The three-term decomposition of `w7(t)` (A381, [GRAND-MIRACLE-W7]):
-`w7(t) = (t/B) V012 + ((o3 - t)/B') V016 - C(t) E0`. -/
-theorem w7_decomp (t : ℝ) (hB : Gm x 0 0 - Gm x 0 1 ≠ 0) (hB' : Gm x 0 0 - Gm x 0 2 ≠ 0) :
-    w7 x t = (t / (Gm x 0 0 - Gm x 0 1)) • V012 x +
-      ((omega3 x - t) / (Gm x 0 0 - Gm x 0 2)) • V012 (x ∘ pi24) -
-      (t * ((Gm x 1 1 - Gm x 0 1) / (Gm x 0 0 - Gm x 0 1)) +
-        (omega3 x - t) * ((Gm x 2 2 - Gm x 0 2) / (Gm x 0 0 - Gm x 0 2)) - 1) • (x 0 - x 1) := by
-  have hV : V012 x = (Gm x 1 1 - Gm x 0 1) • (x 0 - x 1) + (Gm x 0 0 - Gm x 0 1) • (x 2 - x 1) :=
-    V012_eq x
-  have hV' : V012 (x ∘ pi24) =
-      (Gm x 2 2 - Gm x 0 2) • (x 0 - x 1) + (Gm x 0 0 - Gm x 0 2) • (x 6 - x 1) := by
-    rw [V012_eq]; rfl
-  rw [hV, hV']
-  unfold w7
-  ext k
-  simp only [PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
-  field_simp
-  ring
 
 /-- **[GRAND-MIRACLE-W7].** On `BoxL1 /\ BoxR1`, `d <= 1`, `h012 x 5 > 1`, `h012 (x o pi24) 4 > 1`:
 `z0(w7(t)) < z5(w7(t))` for every `t` in `[0, o3]` (no `q > 1`, no `U8Signs`, no `Alt62`). -/
@@ -299,20 +248,10 @@ theorem isRupert_rim0536_w7 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ
 /-- `t* = min (t4, t6)`. -/
 noncomputable def tstar (x : Fin 7 → ℝ³) : ℝ := min (t4 x) (t6 x)
 
-/-- Pattern II at `w7(t*)` (A381; verbatim, strict). -/
-def PatII7 (x : Fin 7 → ℝ³) : Prop :=
-  zt x (tstar x) 3 < zt x (tstar x) 5 ∧ zt x (tstar x) 3 < zt x (tstar x) 6
-
 /-- Weak pattern II at `w7(t*)` (what the lex-tilted rim actually produces; equals `PatII7` without level-0
 ties `z3 = z5` or `z3 = z6`). -/
 def PatII7w (x : Fin 7 → ℝ³) : Prop :=
   zt x (tstar x) 3 ≤ zt x (tstar x) 5 ∧ zt x (tstar x) 3 ≤ zt x (tstar x) 6
-
-theorem patII7_of_w (h : PatII7w x) (h5 : zt x (tstar x) 3 ≠ zt x (tstar x) 5)
-    (h6 : zt x (tstar x) 3 ≠ zt x (tstar x) 6) : PatII7 x :=
-  ⟨lt_of_le_of_ne h.1 h5, lt_of_le_of_ne h.2 h6⟩
-
-theorem patII7w_of_strict (h : PatII7 x) : PatII7w x := ⟨h.1.le, h.2.le⟩
 
 theorem t6_pos (F : S0xFac 9 s0x_S24 x) (hq : 1 < Yf x 3 1) : 0 < t6 x :=
   div_pos (by linarith) (yf3_0_pos' F)
@@ -322,24 +261,6 @@ theorem tstar_pos (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hq : 1 < Yf x 3 1) :
 
 theorem tstar_le_o3 (hC : CbarIn x) : tstar x ≤ omega3 x :=
   le_trans (min_le_left _ _) (le_trans (t4_le_t2 hC) (t2_lt_o3 hC).le)
-
-/-- **Dispatch at `t*`.**  With `q > 1`, `z0 < z5` at `w7(t*)` and `N3 > 0` at `w7(t4)` when `t4 < t6`
-(automatic when `t6 <= t4`): Rupert or weak pattern II at `w7(t*)`.  No `U8Signs`, `Alt62`, `G1FailN4`. -/
-theorem isRupert_or_patII7 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hq : 1 < Yf x 3 1)
-    (hz : zt x (tstar x) 0 < zt x (tstar x) 5)
-    (hN3 : t4 x < t6 x → 0 < ⟪F.N 3, w7 x (t4 x)⟫) :
-    IsRupert (univ.image x) ∨ PatII7w x := by
-  by_cases hII : PatII7w x
-  · exact Or.inr hII
-  · left
-    have hN3' : 0 < ⟪F.N 3, w7 x (tstar x)⟫ := by
-      rcases le_or_gt (t6 x) (t4 x) with h | h
-      · have e : tstar x = t6 x := min_eq_right h
-        rw [e]; exact w7_f3_pos F le_rfl (t6_lt_t8 F).le
-      · have e : tstar x = t4 x := min_eq_left h.le
-        rw [e]; exact hN3 h
-    exact isRupert_rim0536_w7 F hC (ε := -1) (by norm_num) (tstar_pos F hC hq)
-      (min_le_left _ _) (min_le_right _ _) hN3' hz hII
 
 /-! ### 5. `N3 . w7(t4)` in frame coordinates (correction to A381: `N3 > 0` is NOT free for `t4 < t6`) -/
 
@@ -371,73 +292,8 @@ theorem n3_w7_t4_mul (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) :
   have key := n3_t4_real (h := 0 - F.f 3 (x 1)) (f2 := F.f 3 (x 2)) (f6 := F.f 3 (x 6)) hT ho4 R4
   linear_combination key
 
-
-/-- `N3 . w7(t4) > 0 <-> b4 + c4 + o3 (1 - a4) > 0` (frame coordinates of `x4`). -/
-theorem n3_w7_t4_pos_iff (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) :
-    0 < ⟪F.N 3, w7 x (t4 x)⟫ ↔ 0 < Yf x 4 1 + Yf x 4 2 + omega3 x * (1 - Yf x 4 0) := by
-  have hb : 0 < Yf x 4 1 := ViewA.b4_pos F
-  have ho4 : omega4 x * Yf x 4 1 = Yf x 4 0 + Yf x 4 2 - 1 := ViewA.omega4_mul_b F
-  have hS : 0 < Yf x 4 0 + Yf x 4 1 + Yf x 4 2 - 1 := by nlinarith [hC.2.1]
-  have h6 : 0 < -F.f 3 (x 6) := neg_pos.2 (F.neg 3 6 (by decide))
-  have hm := n3_w7_t4_mul F hC
-  constructor
-  · intro h
-    have : 0 < -F.f 3 (x 6) * (Yf x 4 1 + Yf x 4 2 + omega3 x * (1 - Yf x 4 0)) := by
-      rw [← hm]; exact mul_pos h hS
-    exact (mul_pos_iff_of_pos_left h6).1 this
-  · intro h
-    have : 0 < ⟪F.N 3, w7 x (t4 x)⟫ * (Yf x 4 0 + Yf x 4 1 + Yf x 4 2 - 1) := by
-      rw [hm]; exact mul_pos h6 h
-    exact (mul_pos_iff_of_pos_right hS).1 this
-
 /-! ### 6. [MIRACLE-U8-Q-GT-E] -/
 
-/-- **[MIRACLE-U8-Q-GT-E].**  `U8Signs` and `q > 1` give `e < q` and `f < r` (indeed `f < u f < r`). -/
-theorem miracle_u8_q_gt_e (F : S0xFac 9 s0x_S24 x) {u : ℝ} (hU : U8Signs F u)
-    (hq : 1 < Yf x 3 1) : Yf x 5 1 < Yf x 3 1 ∧ Yf x 5 2 < Yf x 3 2 := by
-  obtain ⟨hu, -, hN0, hN1, -⟩ := hU
-  have h0 := (n0_w6_neg_iff F u).1 hN0
-  have h1 := (n1_w6_neg_iff F u).1 hN1
-  have hf := yf5_2_pos' F
-  refine ⟨?_, ?_⟩
-  · rcases le_or_gt (Yf x 5 1) 1 with h | h
-    · linarith
-    · nlinarith [mul_nonneg (sub_nonneg.2 hu.le) (sub_nonneg.2 h.le)]
-  · nlinarith [mul_pos (sub_pos.2 hu) hf]
-
 /-! ### 7. The cell theorems -/
-
-/-- **CELL THEOREM (A381).**  First disjunct of `G10DUCore` (`S5_num > 0`), `q > 1`, `d <= 1`; no `U8Signs`,
-no `G1FailN4`, no injectivity hypothesis: Rupert or (weak) pattern II at `w7(t*)`.  The only extra input
-is `N3 > 0` at `w7(t4)` when `t4 < t6` (see `n3_w7_t4_pos_iff`). -/
-theorem cell_w7_star (hC : G10DUCornerL) (F : S0xFac 9 s0x_S24 x) {s τ : ℝ}
-    (hCR : CoreRestDomain x F s τ) (hL : BoxL1a x F) (hR : BoxR1a x F)
-    (hS5 : 0 < Minimality.ChainTails3.S5_num x) (hq : 1 < Yf x 3 1) (hd : Yf x 5 0 ≤ 1)
-    (hN3 : t4 x < t6 x → 0 < ⟪F.N 3, w7 x (t4 x)⟫) :
-    IsRupert (univ.image x) ∨ PatII7w x := by
-  by_cases hnot : IsRupert (univ.image x)
-  · exact Or.inl hnot
-  · have hCb : CbarIn x := Minimality.ChainTails3.cbarIn_of_coreRestDomain hCR
-    have h5 := h5_of_S5 F (Minimality.G13TieCProof.base_of_ob1 F hCR.1).hMpos hS5
-    have h5' := h5'_of_cornerL hC hCR hnot hR
-    have hz := grand_miracle_w7 F hCR hnot hL.1 (show BoxR1 x F from hR.1) hd h5 h5'
-      (tstar_pos F hCb hq).le (tstar_le_o3 hCb)
-    exact isRupert_or_patII7 F hCb hq hz hN3
-
-/-- The same with `G1` (view `u8`) as a second view: Rupert, or pattern II at `w7(t*)` together with
-the `(2, 6)` alternation at `u8`. -/
-theorem cell_w7_star_g1 (hC : G10DUCornerL) (F : S0xFac 9 s0x_S24 x) {s τ : ℝ}
-    (hCR : CoreRestDomain x F s τ) (hL : BoxL1a x F) (hR : BoxR1a x F)
-    (hS5 : 0 < Minimality.ChainTails3.S5_num x) {u : ℝ} (hU : U8Signs F u)
-    (hq : 1 < Yf x 3 1) (hd : Yf x 5 0 ≤ 1) (hN3 : t4 x < t6 x → 0 < ⟪F.N 3, w7 x (t4 x)⟫)
-    (hinj8 : Function.Injective
-      (fun i : ZMod 4 => zv x u ((![1, 6, 3, 2] : ZMod 4 → Fin 7) i))) :
-    IsRupert (univ.image x) ∨ (PatII7w x ∧ Alt62 x u) := by
-  by_cases hA : Alt62 x u
-  · rcases cell_w7_star hC F hCR hL hR hS5 hq hd hN3 with h | h
-    · exact Or.inl h
-    · exact Or.inr ⟨h, hA⟩
-  · obtain ⟨hu, hN8, hN0, hN1, hN5⟩ := hU
-    exact Or.inl (isRupert_G1_of_not_alt62 F hCR.1 u hu hN8 hN0 hN1 hN5 hinj8 hA)
 
 end Minimality.G10Core2

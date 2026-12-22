@@ -335,48 +335,7 @@ theorem A1WBaseM.toSym {s t : ℝ} (L : A1WBaseM x s t) : A1WBase (x ∘ pi24) t
     have := L.b3
     linarith
 
-/-- **Mirror wall closer** (`a4 = 1 < a5`), via `sym24` and `lexAny_sym`. -/
-theorem a1w_lexAny_mirror {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1WBaseM x s t) (hO : ¬ H24K.SAT.OB1 x) :
-    Gen.LexAny F :=
-  lexAny_sym F (a1w_lexAny (sym24 F) L.toSym (fun h => hO ((ob1_comp_pi24 x).1 h)))
-
 /-! ### The wall disjuncts of `ResWallZ` -/
-
-/-- Every `a5 = 1` or `a4 = 1` disjunct of `ResWallZ` is closed off `OB1` (the double wall `a4 = a5 = 1` stays outside:
-`hnd`): the wall data are `B1`-`B4`, the decomposition, `s, t > 0`, `s + t > 1`. -/
-theorem resWallZ_single_lexAny {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hnd : ¬ (oblX0 x 4 = 1 ∧ oblX0 x 5 = 1))
-    (hs0 : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
-    (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5)
-    (h : ResWallZ F s t) : Gen.LexAny F := by
-  have hw : oblX0 x 5 = 1 ∨ oblX0 x 4 = 1 := by
-    obtain ⟨hU, -, -⟩ := h
-    rcases hU with ⟨-, -, hw, -⟩ | ⟨-, -, hw, -⟩ | ⟨-, hw | hw⟩ | ⟨hw, -⟩
-    · exact Or.inl hw
-    · exact Or.inr hw
-    · exact Or.inr hw
-    · exact Or.inl hw
-    · exact Or.inr hw
-  rcases hw with hw | hw
-  · have h4' : 1 < oblX0 x 4 := lt_of_le_of_ne h4 (fun e => hnd ⟨e.symm, hw⟩)
-    exact a1w_lexAny F ⟨hdec, hs0, ht0, hst, hw, h4', b1, b3, b4⟩ hO
-  · have h5' : 1 < oblX0 x 5 := lt_of_le_of_ne h5 (fun e => hnd ⟨hw, e.symm⟩)
-    exact a1w_lexAny_mirror F ⟨hdec, hs0, ht0, hst, hw, h5', b2, b3, b4⟩ hO
-
-theorem resWallZ_single_false {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hA : ¬ Gen.LexAny F) (hO : ¬ H24K.SAT.OB1 x)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hnd : ¬ (oblX0 x 4 = 1 ∧ oblX0 x 5 = 1))
-    (hs0 : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
-    (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5)
-    (h : ResWallZ F s t) : False :=
-  hA (resWallZ_single_lexAny F hO h4 h5 hnd hs0 ht0 hst hdec b1 b2 b3 b4 h)
 
 /-! ### Satisfiable instances of the pure lemmas (`s = 1/2`, `t = 3/4`, `a4 = 2`, `b4 = 1`, `c4 = 4`, `b5 = 2`, `c5 = 1`) -/
 

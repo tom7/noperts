@@ -17,7 +17,6 @@ relation `(s+t-1) w0 + w3 = s w4 + t w5` (`w_u = <x_u, e45>`).  Proofs by Haiku 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.ViewGen Minimality.T24.M4 Minimality.T24.Sym Minimality.LexCell
@@ -130,17 +129,6 @@ theorem k0p2_diff_comm (x : Fin 7 → ℝ³) (u : Fin 7) :
   rw [show x u - x 2 = (x u - x 4) - (x 2 - x 4) by abel, inner_sub_left,
     ← real_inner_comm (x u - x 4) (x 6 - x 4), ← real_inner_comm (x 2 - x 4) (x 6 - x 4)]
 
-/-- Vector identity `L ⟨N,N⟩ w = ⟨w,e⟩⟨N,N⟩ e + L f3(x6) N` dotted with `v`. -/
-theorem k0p2_decomp_inner (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (h4 : ⟪x 6 - x 2, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 2, x 5 - x 0⟫ = 0) (v : ℝ³) :
-    ‖x 5 - x 4‖ ^ 2 * ⟪F.N 3, F.N 3⟫ * ⟪x 6 - x 4, v⟫ =
-      ⟪x 6 - x 4, x 5 - x 4⟫ * ⟪F.N 3, F.N 3⟫ * ⟪x 5 - x 4, v⟫
-        + ‖x 5 - x 4‖ ^ 2 * F.f 3 (x 6) * ⟪F.N 3, v⟫ := by
-  have h := congrArg (fun y => ⟪y, v⟫) (k0_decomp62 F hkJ h4 h5)
-  simp only [inner_add_left, real_inner_smul_left] at h
-  linarith
-
 theorem k0p2_facet3_zero (F : S0xFac 9 s0x_S24 x) (u : Fin 7) (hu : u = 0 ∨ u = 3) :
     ⟪F.N 3, x u - x 4⟫ = 0 := by
   rcases hu with rfl | rfl <;> rw [← F.hN, F.zero 3 _ (by decide), F.zero 3 4 (by decide), sub_zero]
@@ -159,102 +147,5 @@ theorem k0p2_NN_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, F.N 3⟫ :=
     have := k0p2_facet3_two_neg F
     rw [← k0p2_facet3_two_eq F, h, inner_zero_left] at this
     exact lt_irrefl _ this)
-
-theorem k0p2_pos_a (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (h4 : ⟪x 6 - x 2, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 2, x 5 - x 0⟫ = 0)
-    (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫) (u : Fin 7) (hu : u = 0 ∨ u = 3)
-    (hb : 0 < ⟪x 5 - x 4, x u - x 4⟫) : 0 < ⟪x 6 - x 4, x u - x 4⟫ := by
-  have h := k0p2_decomp_inner F hkJ h4 h5 (x u - x 4)
-  rw [k0p2_facet3_zero F u hu, mul_zero, add_zero] at h
-  have hL := k0p2_L_pos x hth6
-  have hNN := k0p2_NN_pos F
-  by_contra hc
-  push Not at hc
-  nlinarith [mul_le_mul_of_nonneg_left hc (mul_pos hL hNN).le, mul_pos (mul_pos hth6 hNN) hb]
-
-theorem k0p2_a_lt_c (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (h4 : ⟪x 6 - x 2, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 2, x 5 - x 0⟫ = 0)
-    (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫) (u : Fin 7) (hu : u = 0 ∨ u = 3)
-    (hb : ⟪x 5 - x 4, x u - x 4⟫ < ‖x 5 - x 4‖ ^ 2) :
-    ⟪x 6 - x 4, x u - x 4⟫ < ⟪x 6 - x 4, x 5 - x 4⟫ := by
-  have h := k0p2_decomp_inner F hkJ h4 h5 (x u - x 4)
-  rw [k0p2_facet3_zero F u hu, mul_zero, add_zero] at h
-  have hL := k0p2_L_pos x hth6
-  have hNN := k0p2_NN_pos F
-  by_contra hc
-  push Not at hc
-  nlinarith [mul_le_mul_of_nonneg_left hc (mul_pos hL hNN).le,
-    mul_lt_mul_of_pos_left hb (mul_pos hth6 hNN)]
-
-theorem k0p2_c_lt_a2 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (h4 : ⟪x 6 - x 2, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 2, x 5 - x 0⟫ = 0)
-    (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫)
-    (hth2 : ‖x 5 - x 4‖ ^ 2 < ⟪x 2 - x 4, x 5 - x 4⟫) :
-    ⟪x 6 - x 4, x 5 - x 4⟫ < ⟪x 6 - x 4, x 2 - x 4⟫ := by
-  have hth2' : ‖x 5 - x 4‖ ^ 2 < ⟪x 5 - x 4, x 2 - x 4⟫ := by
-    rw [real_inner_comm (x 2 - x 4) (x 5 - x 4)]; exact hth2
-  have h := k0p2_decomp_inner F hkJ h4 h5 (x 2 - x 4)
-  rw [k0p2_facet3_two_eq F] at h
-  have hL := k0p2_L_pos x hth6
-  have hNN := k0p2_NN_pos F
-  have hf := mul_pos_of_neg_of_neg (k0p2_facet3_six_neg F) (k0p2_facet3_two_neg F)
-  by_contra hc
-  push Not at hc
-  nlinarith [mul_le_mul_of_nonneg_left hc (mul_pos hL hNN).le,
-    mul_lt_mul_of_pos_left hth2' (mul_pos hth6 hNN), mul_pos hL hf]
-
-theorem k0p2_hA0_lem (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (h4 : ⟪x 6 - x 2, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 2, x 5 - x 0⟫ = 0)
-    (s t : ℝ) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫)
-    (hth2 : ‖x 5 - x 4‖ ^ 2 < ⟪x 2 - x 4, x 5 - x 4⟫) :
-    ⟪x 0 - x 2, x 6 - x 4⟫ < 0 ∨ ⟪x 3 - x 2, x 6 - x 4⟫ < 0 := by
-  have hr := k0p2_radon_e x s t hdec (x 5 - x 4)
-  have hp := (k0p2_radon_real s t _ _ _ _ hs ht hst hr (k0p2_e_lt x hth6)).1
-  have hc := k0p2_c_lt_a2 F hkJ h4 h5 hth6 hth2
-  rcases hp with h | h
-  · left
-    have ha := k0p2_a_lt_c F hkJ h4 h5 hth6 0 (Or.inl rfl)
-      (by rw [k0p2_b_form]; linarith [k0p2_e_eq x])
-    rw [k0p2_diff_comm]; linarith
-  · right
-    have ha := k0p2_a_lt_c F hkJ h4 h5 hth6 3 (Or.inr rfl)
-      (by rw [k0p2_b_form]; linarith [k0p2_e_eq x])
-    rw [k0p2_diff_comm]; linarith
-
-theorem k0p2_hB0_lem (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (h4 : ⟪x 6 - x 2, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 2, x 5 - x 0⟫ = 0)
-    (s t : ℝ) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫) :
-    0 < ⟪x 0 - x 4, x 6 - x 4⟫ ∨ 0 < ⟪x 3 - x 4, x 6 - x 4⟫ := by
-  have hr := k0p2_radon_e x s t hdec (x 5 - x 4)
-  have hp := (k0p2_radon_real s t _ _ _ _ hs ht hst hr (k0p2_e_lt x hth6)).2
-  rcases hp with h | h
-  · left
-    rw [← real_inner_comm]
-    exact k0p2_pos_a F hkJ h4 h5 hth6 0 (Or.inl rfl) (by rw [k0p2_b_form]; linarith)
-  · right
-    rw [← real_inner_comm]
-    exact k0p2_pos_a F hkJ h4 h5 hth6 3 (Or.inr rfl) (by rw [k0p2_b_form]; linarith)
-
-/-- **Main (letters derived)**: `lexAny_of_v4603_2a62` with `hA0`, `hB0` proved from Radon and decomposition. -/
-theorem lexAny_of_v4603_2a62' (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (h4 : ⟪x 6 - x 2, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 2, x 5 - x 0⟫ = 0)
-    (s t : ℝ) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hD : k0DK x < 0) (hc4 : 1 < oblX6 x 4)
-    (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫)
-    (hth2 : ‖x 5 - x 4‖ ^ 2 < ⟪x 2 - x 4, x 5 - x 4⟫) : Gen.LexAny F :=
-  lexAny_of_v4603_2a62 F hkJ hD hc4
-    (k0p2_hA0_lem F hkJ h4 h5 s t hs ht hst hdec hth6 hth2)
-    (k0p2_hB0_lem F hkJ h4 h5 s t hs ht hst hdec hth6)
 
 end Minimality.T24.OSpec

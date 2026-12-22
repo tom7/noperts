@@ -3,7 +3,6 @@ module
 public import Minimality.Type24A2Lam
 public import Minimality.Type24BSharp
 public import Mathlib
-public import Minimality.LemmaCA
 
 @[expose] public section
 
@@ -50,143 +49,6 @@ theorem w63_syzygy {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   rw [hw, hb3]
   dsimp only [u27, u07]
   module
-
-/-- **2a. `U07-AlphaBound` identity**: `(om3 B - al)(B + al) = B * U07_20 + (A B - al^2)`
-with `al = -⟪x 0 - x 1, x 2 - x 1⟫`. -/
-theorem u07_alphaBound_id (x : Fin 7 → ℝ³) :
-    let A := ⟪x 0 - x 1, x 0 - x 1⟫
-    let B := ⟪x 2 - x 1, x 2 - x 1⟫
-    let al := -⟪x 0 - x 1, x 2 - x 1⟫
-    (omega3 x * B - al) * (B + al) = B * ⟪x 2 - x 0, u07 x⟫ + (A * B - al ^ 2) := by
-  have h20 : x 2 - x 0 = (x 2 - x 1) - (x 0 - x 1) := by abel
-  have eu07 : ⟪x 2 - x 0, u07 x⟫ =
-      (⟪x 2 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 0 - x 1⟫) +
-        omega3 x * (⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 0 - x 1, x 2 - x 1⟫) := by
-    dsimp only [u07]
-    rw [h20, inner_add_right, real_inner_smul_right,
-      inner_sub_left (x 2 - x 1) (x 0 - x 1) (x 0 - x 1),
-      inner_sub_left (x 2 - x 1) (x 0 - x 1) (x 2 - x 1)]
-  rw [eu07, real_inner_comm (x 2 - x 1) (x 0 - x 1)]
-  ring
-
-/-- **2b. `z2(w63)` formula**: `z2(w63) = a3 (om3 B - al) + t3 (B + ga)`
-with `al = -⟪x 0 - x 1, x 2 - x 1⟫` and `ga = -⟪x 2 - x 1, x 6 - x 1⟫`. -/
-theorem z2_w63_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪x 2 - x 1, x 3 - x 6⟫ =
-      oblX0 x 3 * (omega3 x * ⟪x 2 - x 1, x 2 - x 1⟫ - (-⟪x 0 - x 1, x 2 - x 1⟫)) +
-        (1 - oblX6 x 3) * (⟪x 2 - x 1, x 2 - x 1⟫ + (-⟪x 2 - x 1, x 6 - x 1⟫)) := by
-  have h36 : x 3 - x 6 = (x 3 - x 1) - (x 6 - x 1) := by abel
-  have e32 : ⟪x 2 - x 1, x 3 - x 6⟫ = ⟪x 3 - x 1, x 2 - x 1⟫ - ⟪x 6 - x 1, x 2 - x 1⟫ := by
-    rw [h36, inner_sub_right, real_inner_comm (x 2 - x 1) (x 3 - x 1),
-      real_inner_comm (x 2 - x 1) (x 6 - x 1)]
-  rw [e32, inner_rep F 3 (x 2 - x 1), real_inner_comm (x 6 - x 1) (x 2 - x 1)]
-  have hb3 : oblX2 x 3 = oblX0 x 3 * omega3 x + (1 - oblX6 x 3) := by linarith [eq3 F]
-  rw [hb3]
-  ring
-
-/-- **2c. `W63-Z2gtZ0` identity**:
-`z0(w63) - z2(w63) + a3 U07_20 + t3 z6(x 0 - x 2) = -t3 (B + al)`
-with `al = -⟪x 0 - x 1, x 2 - x 1⟫`. -/
-theorem w63_z2gtz0_id {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪x 0 - x 1, x 3 - x 6⟫ - ⟪x 2 - x 1, x 3 - x 6⟫ +
-      oblX0 x 3 * ⟪x 2 - x 0, u07 x⟫ + (1 - oblX6 x 3) * ⟪x 6 - x 1, x 0 - x 2⟫ =
-      -(1 - oblX6 x 3) * (⟪x 2 - x 1, x 2 - x 1⟫ + (-⟪x 0 - x 1, x 2 - x 1⟫)) := by
-  have h36 : x 3 - x 6 = (x 3 - x 1) - (x 6 - x 1) := by abel
-  have h20 : x 2 - x 0 = (x 2 - x 1) - (x 0 - x 1) := by abel
-  have h02 : x 0 - x 2 = (x 0 - x 1) - (x 2 - x 1) := by abel
-  have e30 : ⟪x 0 - x 1, x 3 - x 6⟫ = ⟪x 3 - x 1, x 0 - x 1⟫ - ⟪x 6 - x 1, x 0 - x 1⟫ := by
-    rw [h36, inner_sub_right, real_inner_comm (x 0 - x 1) (x 3 - x 1),
-      real_inner_comm (x 0 - x 1) (x 6 - x 1)]
-  have e32 : ⟪x 2 - x 1, x 3 - x 6⟫ = ⟪x 3 - x 1, x 2 - x 1⟫ - ⟪x 6 - x 1, x 2 - x 1⟫ := by
-    rw [h36, inner_sub_right, real_inner_comm (x 2 - x 1) (x 3 - x 1),
-      real_inner_comm (x 2 - x 1) (x 6 - x 1)]
-  have e602 : ⟪x 6 - x 1, x 0 - x 2⟫ = ⟪x 6 - x 1, x 0 - x 1⟫ - ⟪x 6 - x 1, x 2 - x 1⟫ := by
-    rw [h02, inner_sub_right]
-  have eu07 : ⟪x 2 - x 0, u07 x⟫ =
-      (⟪x 2 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 0 - x 1⟫) +
-        omega3 x * (⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 0 - x 1, x 2 - x 1⟫) := by
-    dsimp only [u07]
-    rw [h20, inner_add_right, real_inner_smul_right,
-      inner_sub_left (x 2 - x 1) (x 0 - x 1) (x 0 - x 1),
-      inner_sub_left (x 2 - x 1) (x 0 - x 1) (x 2 - x 1)]
-  rw [e30, e32, e602, eu07, inner_rep F 3 (x 0 - x 1), inner_rep F 3 (x 2 - x 1)]
-  rw [real_inner_comm (x 2 - x 1) (x 0 - x 1)]
-  have hb3 : oblX2 x 3 = oblX0 x 3 * omega3 x + (1 - oblX6 x 3) := by linarith [eq3 F]
-  rw [hb3]
-  ring
-
-/-- **3a. `z2(w63) > 0`** on `OB1` from `u07_bound` and Cauchy–Schwarz (`A B - al^2 > 0`). -/
-theorem z2_pos_w63 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : CbarIn x) (hc3 : oblX6 x 3 < 1) (hL : ¬ LexAny F)
-    (hab : ⟪x 0 - x 1, x 2 - x 1⟫ ≤ 0)
-    (hbc : ⟪x 2 - x 1, x 6 - x 1⟫ ≤ 0) :
-    0 < ⟪x 2 - x 1, x 3 - x 6⟫ := by
-  have T := type24OfFac F
-  have ha3 : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)
-  have ht3 : 0 < 1 - oblX6 x 3 := sub_pos.mpr hc3
-  have hu07 : 0 ≤ ⟪x 2 - x 0, u07 x⟫ := by
-    have := u07_bound F hC hc3 hL
-    have e : ⟪x 2 - x 0, u07 x⟫ =
-        omega3 x * ⟪x 2 - x 1, x 2 - x 0⟫ - (-⟪x 0 - x 1, x 2 - x 0⟫) := by
-      dsimp [u07]
-      rw [inner_add_right, real_inner_smul_right,
-        real_inner_comm (x 2 - x 0) (x 0 - x 1), real_inner_comm (x 2 - x 0) (x 2 - x 1)]
-      ring
-    linarith
-  have hB : 0 < ⟪x 2 - x 1, x 2 - x 1⟫ :=
-    real_inner_self_pos.mpr (sub_ne_zero.mpr fun h => absurd (T.inj h) (by decide))
-  have hBal : 0 < ⟪x 2 - x 1, x 2 - x 1⟫ + (-⟪x 0 - x 1, x 2 - x 1⟫) := by linarith
-  have hBga : 0 < ⟪x 2 - x 1, x 2 - x 1⟫ + (-⟪x 2 - x 1, x 6 - x 1⟫) := by linarith
-  have hCS : 0 < ⟪x 0 - x 1, x 0 - x 1⟫ * ⟪x 2 - x 1, x 2 - x 1⟫ -
-      (-⟪x 0 - x 1, x 2 - x 1⟫) ^ 2 := by
-    have hlin : LinearIndependent ℝ ![x 0 - x 1, x 2 - x 1] := by
-      rw [LinearIndependent.pair_iff]
-      intro a b hab
-      have h03 : a * ⟪F.N 5, x 0 - x 1⟫ + b * ⟪F.N 5, x 2 - x 1⟫ = 0 := by
-        have hN := congrArg (fun w => ⟪F.N 5, w⟫) hab
-        simpa only [inner_add_right, real_inner_smul_right, inner_zero_right] using hN
-      rw [← F.hN 5 (x 0) (x 1), ← F.hN 5 (x 2) (x 1), F.zero 5 1 (by decide),
-        F.zero 5 2 (by decide), sub_zero, sub_self, mul_zero, add_zero] at h03
-      have ha0 : a = 0 := (mul_eq_zero.mp h03).resolve_right (F.neg 5 0 (by decide)).ne
-      subst ha0
-      rw [zero_smul, zero_add] at hab
-      have h2ne : x 2 - x 1 ≠ 0 := sub_ne_zero.mpr (fun h => absurd (T.inj h) (by decide))
-      exact ⟨rfl, (smul_eq_zero.mp hab).resolve_right h2ne⟩
-    have hlt := LemmaCA.inner_sq_lt hlin
-    nlinarith
-  have hid := u07_alphaBound_id x
-  dsimp only at hid
-  have hprod : 0 < (omega3 x * ⟪x 2 - x 1, x 2 - x 1⟫ - (-⟪x 0 - x 1, x 2 - x 1⟫)) *
-      (⟪x 2 - x 1, x 2 - x 1⟫ + (-⟪x 0 - x 1, x 2 - x 1⟫)) := by
-    nlinarith
-  have homB : 0 < omega3 x * ⟪x 2 - x 1, x 2 - x 1⟫ - (-⟪x 0 - x 1, x 2 - x 1⟫) :=
-    pos_of_mul_pos_left hprod hBal.le
-  rw [z2_w63_eq F]
-  nlinarith
-
-/-- **3b. `z2(w63) > z0(w63)`** on `OB1` from `u07_bound` and `0 ≤ z6(x 0 - x 2)`. -/
-theorem z2_gt_z0_w63 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : CbarIn x) (hc3 : oblX6 x 3 < 1) (hL : ¬ LexAny F)
-    (hab : ⟪x 0 - x 1, x 2 - x 1⟫ ≤ 0)
-    (hz6 : 0 ≤ ⟪x 6 - x 1, x 0 - x 2⟫) :
-    ⟪x 0 - x 1, x 3 - x 6⟫ < ⟪x 2 - x 1, x 3 - x 6⟫ := by
-  have T := type24OfFac F
-  have ha3 : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)
-  have ht3 : 0 < 1 - oblX6 x 3 := sub_pos.mpr hc3
-  have hB : 0 < ⟪x 2 - x 1, x 2 - x 1⟫ :=
-    real_inner_self_pos.mpr (sub_ne_zero.mpr fun h => absurd (T.inj h) (by decide))
-  have hBal : 0 < ⟪x 2 - x 1, x 2 - x 1⟫ + (-⟪x 0 - x 1, x 2 - x 1⟫) := by linarith
-  have hu07 : 0 ≤ ⟪x 2 - x 0, u07 x⟫ := by
-    have := u07_bound F hC hc3 hL
-    have e : ⟪x 2 - x 0, u07 x⟫ =
-        omega3 x * ⟪x 2 - x 1, x 2 - x 0⟫ - (-⟪x 0 - x 1, x 2 - x 0⟫) := by
-      dsimp [u07]
-      rw [inner_add_right, real_inner_smul_right,
-        real_inner_comm (x 2 - x 0) (x 0 - x 1), real_inner_comm (x 2 - x 0) (x 2 - x 1)]
-      ring
-    linarith
-  have hid := w63_z2gtz0_id F
-  nlinarith
 
 /-- **4a. Unconditional facet signs at `w63 = x 3 - x 6`** on `{CbarIn x, c3 < 1}`:
 `Up = {0, 2, 3, 6}`, `Dn = {1, 4, 5}`, on-line `{7, 8}`. -/
@@ -311,45 +173,5 @@ private theorem w63_lex_of_tilt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · exact hcl_gt 1 4 3 0 (Or.inl (by rw [sub_self, inner_zero_left]; exact hz3))
   · exact Minimality.GenQuad.lexClause_of_frontOf hw_ne hF3024
   · exact hcl_gt 2 4 3 0 (Or.inl (by linarith))
-
-/-- **4b. `z0(w63) < 0` half of `W63-SharpCollapse`** (no tilt-direction hypothesis needed;
-uses `d1 = x 0 - x 6`). -/
-theorem w63_collapse_z0_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : CbarIn x) (hc3 : oblX6 x 3 < 1)
-    (hz2 : 0 < ⟪x 2 - x 1, x 3 - x 6⟫)
-    (hz0 : ⟪x 0 - x 1, x 3 - x 6⟫ < 0)
-    (hF3014 : GenQuad.FrontOf (x 3) (x 0) (x 1) (x 4) (x 3 - x 6))
-    (hF3024 : GenQuad.FrontOf (x 3) (x 0) (x 2) (x 4) (x 3 - x 6))
-    (hL : ¬ LexAny F) :
-    0 ≤ max ⟪x 3 - x 1, x 3 - x 6⟫ ⟪x 4 - x 1, x 3 - x 6⟫ := by
-  by_contra hneg
-  push Not at hneg
-  rw [max_lt_iff] at hneg
-  have hd7 : ⟪F.N 7, x 0 - x 6⟫ < 0 := by
-    rw [← F.hN 7 (x 0) (x 6), F.zero 7 6 (by decide), sub_zero]
-    exact F.neg 7 0 (by decide)
-  have hd8 : ⟪F.N 8, x 0 - x 6⟫ < 0 := by
-    rw [← F.hN 8 (x 0) (x 6), F.zero 8 6 (by decide), sub_zero]
-    exact F.neg 8 0 (by decide)
-  exact hL (w63_lex_of_tilt F hC hc3 hz2 hneg.1 hneg.2 hz0.le hF3014 hF3024 (x 0 - x 6) hd7 hd8
-    (fun heq => absurd heq hz0.ne))
-
-/-- **4c. `z0(w63) ≤ 0` half of `W63-SharpCollapse`** (with a `{236-, 346-}` tilt `d1` for
-the `z0 = 0` boundary). -/
-theorem w63_collapse_z0_nonpos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : CbarIn x) (hc3 : oblX6 x 3 < 1)
-    (hz2 : 0 < ⟪x 2 - x 1, x 3 - x 6⟫)
-    (hz0 : ⟪x 0 - x 1, x 3 - x 6⟫ ≤ 0)
-    (hF3014 : GenQuad.FrontOf (x 3) (x 0) (x 1) (x 4) (x 3 - x 6))
-    (hF3024 : GenQuad.FrontOf (x 3) (x 0) (x 2) (x 4) (x 3 - x 6))
-    (hd1 : ∃ d1 : ℝ³, ⟪F.N 7, d1⟫ < 0 ∧ ⟪F.N 8, d1⟫ < 0 ∧
-      (⟪x 0 - x 1, x 3 - x 6⟫ = 0 → ⟪x 0 - x 1, d1⟫ < 0))
-    (hL : ¬ LexAny F) :
-    0 ≤ max ⟪x 3 - x 1, x 3 - x 6⟫ ⟪x 4 - x 1, x 3 - x 6⟫ := by
-  by_contra hneg
-  push Not at hneg
-  rw [max_lt_iff] at hneg
-  rcases hd1 with ⟨d1, hd7, hd8, hd0⟩
-  exact hL (w63_lex_of_tilt F hC hc3 hz2 hneg.1 hneg.2 hz0 hF3014 hF3024 d1 hd7 hd8 hd0)
 
 end Minimality.T24.A20

@@ -430,56 +430,6 @@ end geom12
 
 /-! ### The old certificate is a special case -/
 
-theorem rimSgn12_cast (m : Fin 3) : rimSgn12 (Fin.castAdd 9 m) = rimSgn m := by
-  fin_cases m <;> rfl
-
-theorem rimPair12_cast (m : Fin 3) : rimPair12 (Fin.castAdd 9 m) = rimPair m := by
-  fin_cases m <;> rfl
-
-theorem rimRowC_zero (a b h c e k s t : ℝ) (pr : Fin 7 × Fin 7) (j : Fin 6) :
-    rimRowC a b h c e k s t pr (0 : Fin 3 → ℝ) j = 0 := by
-  fin_cases j <;> simp [rimRowC, lfc, fU, fB, fC]
-
-theorem fin12_cases (P : Fin 12 → Prop) (h1 : ∀ m : Fin 3, P (Fin.castAdd 9 m))
-    (h2 : ∀ m : Fin 9, P (Fin.natAdd 3 m)) : ∀ m, P m :=
-  fun m => Fin.addCases (motive := fun m : Fin (3 + 9) => P m) h1 h2 m
-
-theorem RimCertL12_of_RimCertL {a b h c e k s t : ℝ} (R : RimCertL a b h c e k s t) :
-    RimCertL12 a b h c e k s t := by
-  obtain ⟨V, I, hVc, hI, d0, d1, d2, hd, o3, o4, o5⟩ := R
-  let V' : Fin 12 → Fin 4 → Fin 3 → ℝ := fun m =>
-    Fin.addCases (m := 3) (n := 9) (fun m => V m) (fun _ => fun _ => 0) m
-  let I' : Fin 12 → Fin 3 → ℝ := fun m =>
-    Fin.addCases (m := 3) (n := 9) (fun m => I m) (fun _ => 0) m
-  have hV'l : ∀ m : Fin 3, V' (Fin.castAdd 9 m) = V m := fun m => by simp [V']
-  have hV'r : ∀ m : Fin 9, V' (Fin.natAdd 3 m) = fun _ => 0 := fun m => by simp [V']
-  have hI'l : ∀ m : Fin 3, I' (Fin.castAdd 9 m) = I m := fun m => by simp [I']
-  have hsum : ∀ j, rimSum12 a b h c e k s t V' j = rimSum a b h c e k s t V j := by
-    intro j
-    unfold rimSum12 rimSum
-    have := Fin.sum_univ_add (a := 3) (b := 9)
-      (fun m : Fin (3 + 9) => ∑ i : Fin 4, rimRowC a b h c e k s t (rimPair12 m i) (V' m i) j)
-    refine this.trans ?_
-    simp only [hV'l, hV'r, rimPair12_cast, rimRowC_zero]
-    simp
-  refine ⟨V', I', ?_, ?_, ?_⟩
-  · refine fin12_cases (fun m => ∀ i, ConeW (rimSgn12 m) a b h c e k s t (V' m i)) ?_ ?_
-    · intro m i
-      rw [hV'l, rimSgn12_cast]; exact hVc m i
-    · intro m i
-      rw [hV'r]
-      intro j
-      fin_cases j <;> simp [ffp]
-  · refine fin12_cases (fun m => ConeS (rimSgn12 m) a b h c e k s t (I' m) ∨ ∀ i, V' m i = 0) ?_ ?_
-    · intro m
-      rw [hI'l, rimSgn12_cast, hV'l]; exact hI m
-    · intro m
-      right
-      intro i
-      rw [hV'r]
-  · simp only [hsum]
-    exact ⟨d0, d1, d2, hd, o3, o4, o5⟩
-
 /-! ### Step 4: wiring -/
 
 /-- The certificate of `RimCertL12` for a solid. -/

@@ -840,7 +840,6 @@ def PpmmmS8 : List Step := [
 (4017,[2085],[4003,2484]),
 (4024,[],[4006,4005,3850,3851,3812,4017,3793,3852,3964,4015,4016,2489])
 ]
-def PpmmmSteps : List Step := PpmmmS0 ++ PpmmmS1 ++ PpmmmS2 ++ PpmmmS3 ++ PpmmmS4 ++ PpmmmS5 ++ PpmmmS6 ++ PpmmmS7 ++ PpmmmS8
 def PpmmmCnf : List Cl := [
 [3,5],
 [5,8],

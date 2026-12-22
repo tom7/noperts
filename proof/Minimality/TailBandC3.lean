@@ -10,7 +10,7 @@ set_option maxHeartbeats 1000000
 namespace Minimality.TailBandC3
 
 open scoped RealInnerProductSpace Topology
-open Finset Filter Minimality Minimality.MidQuad Minimality.MidQuad2 Minimality.T24 Minimality.T24.TailCerts Minimality.T24.ResidueRows Minimality.TailSplit Minimality.T24.Corner Minimality.TailLam2Split Minimality.TailBandTies Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.Frame Minimality.T24.SAT Minimality.UnionQuad Minimality.TailBand Minimality.TailBandTriple Minimality.T24.Z0
+open Finset Filter Minimality Minimality.MidQuad Minimality.MidQuad2 Minimality.T24 Minimality.T24.TailCerts Minimality.T24.ResidueRows Minimality.TailSplit Minimality.T24.Corner Minimality.TailLam2Split Minimality.TailBandTies Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.Frame Minimality.T24.SAT Minimality.TailBandTriple Minimality.T24.Z0
 
 theorem inner3 (A y : ℝ³) : ⟪A, y⟫ = A 0 * y 0 + A 1 * y 1 + A 2 * y 2 := by
   simp [PiLp.inner_apply, Fin.sum_univ_three]
@@ -55,78 +55,6 @@ theorem fn (t : Fin 9) (i : Fin 7) (h : i ∉ s0x_S24 t := by decide) : F.f t (x
 
 /-- The lex view of the band triple cell. -/
 noncomputable def bb : ℝ³ := F.f 7 (x 4) • (x 0 - x 6) - F.f 7 (x 0) • (x 4 - x 6)
-/-- The companion vector `b'` (parallel to `-b`). -/
-noncomputable def bb' : ℝ³ := F.f 4 (x 2) • (x 3 - x 6) - F.f 4 (x 3) • (x 2 - x 6)
-
-theorem inner_bb (t : Fin 9) : ⟪F.N t, bb F⟫ =
-    F.f 7 (x 4) * (F.f t (x 0) - F.f t (x 6)) - F.f 7 (x 0) * (F.f t (x 4) - F.f t (x 6)) := by
-  unfold bb; rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
-
-theorem inner_bb' (t : Fin 9) : ⟪F.N t, bb' F⟫ =
-    F.f 4 (x 2) * (F.f t (x 3) - F.f t (x 6)) - F.f 4 (x 3) * (F.f t (x 2) - F.f t (x 6)) := by
-  unfold bb'; rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
-
-/-- **L1 (PAR)**: `b` and `b'` are parallel: both are orthogonal to the independent normals `N4`, `N7`. -/
-theorem par_bb (m : ℝ³) :
-    ⟪m, bb F⟫ * ⟪F.N 8, bb' F⟫ = ⟪m, bb' F⟫ * ⟪F.N 8, bb F⟫ := by
-  have hw : ⟪F.N 8, bb' F⟫ • bb F - ⟪F.N 8, bb F⟫ • bb' F = 0 := by
-    have z40 := fz F 4 0; have z44 := fz F 4 4; have z46 := fz F 4 6
-    have z73 := fz F 7 3; have z72 := fz F 7 2; have z76 := fz F 7 6
-    have z83 := fz F 8 3; have z84 := fz F 8 4; have z86 := fz F 8 6
-    refine zero_of_orth3 (A := F.N 4) (B := F.N 7) (C := F.N 8) (y1 := x 3 - x 6) (y2 := x 4 - x 6)
-      (y3 := x 0 - x 6) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · rw [F.inner_sub, z73, z76]; ring
-    · rw [F.inner_sub, z83, z86]; ring
-    · rw [F.inner_sub, z84, z86]; ring
-    · rw [F.inner_sub, z46, sub_zero]; exact (fn F 4 3).ne
-    · rw [F.inner_sub, z76, sub_zero]; exact (fn F 7 4).ne
-    · rw [F.inner_sub, z86, sub_zero]; exact (fn F 8 0).ne
-    · simp only [inner_sub_right, real_inner_smul_right, inner_bb, inner_bb', z40, z44, z46]; ring
-    · simp only [inner_sub_right, real_inner_smul_right, inner_bb, inner_bb', z73, z72, z76]; ring
-    · rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right]; ring
-  have := congrArg (fun v => ⟪m, v⟫) hw
-  simp only [inner_sub_right, real_inner_smul_right, inner_zero_right] at this
-  linarith
-
-theorem n8_bb : ⟪F.N 8, bb F⟫ = F.f 7 (x 4) * F.f 8 (x 0) := by
-  rw [inner_bb, fz F 8 4, fz F 8 6]; ring
-
-theorem n8_bb' : ⟪F.N 8, bb' F⟫ = -(F.f 4 (x 3) * F.f 8 (x 2)) := by
-  rw [inner_bb', fz F 8 3, fz F 8 6]; ring
-
-theorem n8_bb_pos : 0 < ⟪F.N 8, bb F⟫ := by
-  rw [n8_bb]; exact mul_pos_of_neg_of_neg (fn F 7 4) (fn F 8 0)
-
-theorem n8_bb'_neg : ⟪F.N 8, bb' F⟫ < 0 := by
-  rw [n8_bb']; have := mul_pos_of_neg_of_neg (fn F 4 3) (fn F 8 2); linarith
-
-theorem n1_bb_neg : ⟪F.N 1, bb F⟫ < 0 := by
-  rw [inner_bb, fz F 1 0, fz F 1 6]
-  have := mul_pos_of_neg_of_neg (fn F 7 0) (fn F 1 4); nlinarith
-
-theorem n3_bb : ⟪F.N 3, bb F⟫ = F.f 3 (x 6) * (F.f 7 (x 0) - F.f 7 (x 4)) := by
-  rw [inner_bb, fz F 3 0, fz F 3 4]; ring
-
-theorem n4_bb : ⟪F.N 4, bb F⟫ = 0 := by
-  rw [inner_bb, fz F 4 0, fz F 4 4, fz F 4 6]; ring
-
-theorem n7_bb : ⟪F.N 7, bb F⟫ = 0 := by
-  rw [inner_bb, fz F 7 6]; ring
-
-/-- **L2 (F2)**: `⟪N2, b'⟫ > 0` from the tail condition `hE`. -/
-theorem f2_bb' (hE : 0 < ⟪F.N 4, x 2 - x 3⟫) : 0 < ⟪F.N 2, bb' F⟫ := by
-  rw [F.inner_sub] at hE
-  rw [inner_bb', fz F 2 2]
-  have h1 := mul_pos_of_neg_of_neg (fn F 4 2) (fn F 2 3)
-  have h2 := mul_neg_of_neg_of_pos (fn F 2 6) hE
-  nlinarith
-
-/-- **L3 (F6)**: `⟪N6, b'⟫ > 0` from the tail condition `hE`. -/
-theorem f6_bb' (hE : 0 < ⟪F.N 4, x 2 - x 3⟫) : 0 < ⟪F.N 6, bb' F⟫ := by
-  rw [F.inner_sub] at hE
-  rw [inner_bb', fz F 6 3, fz F 6 2]
-  have h2 := mul_neg_of_neg_of_pos (fn F 6 6) hE
-  nlinarith
 
 theorem exists_M {p q c1 c2 : ℝ} (hp : 0 < p) (hq : q < 0) : ∃ M : ℝ, 0 < M * p + c1 ∧ M * q + c2 < 0 := by
   refine ⟨|c1| / p + |c2| / (-q) + 1, ?_, ?_⟩
@@ -136,28 +64,6 @@ theorem exists_M {p q c1 c2 : ℝ} (hp : 0 < p) (hq : q < 0) : ∃ M : ℝ, 0 < 
   · have h1 : |c2| / (-q) * (-q) = |c2| := div_mul_cancel₀ _ (by linarith)
     have h2 : 0 ≤ |c1| / p := div_nonneg (abs_nonneg _) hp.le
     nlinarith [abs_nonneg c2, le_abs_self c2, mul_nonneg h2 (show 0 ≤ -q by linarith)]
-
-/-- **L4 (C3 weak)**: from `¬ FacetCellF` (facet 8 has no cell), `f7 (x 0) ≤ f7 (x 4)`. -/
-theorem c3_weak (hnf : ¬ FacetCellF F) : F.f 7 (x 0) ≤ F.f 7 (x 4) := by
-  by_contra hlt
-  push Not at hlt
-  have hq : ⟪F.N 3, bb F⟫ < 0 := by
-    rw [n3_bb]; exact mul_neg_of_neg_of_pos (fn F 3 6) (by linarith)
-  obtain ⟨M, hM1, hM2⟩ := exists_M (c1 := F.f 8 (x 1) - F.f 8 (x 6)) (c2 := F.f 3 (x 1) - F.f 3 (x 6))
-    (n8_bb_pos F) hq
-  apply hnf
-  refine ⟨8, M • bb F + (x 1 - x 6), ?_, ?_⟩
-  · rw [inner_add_right, real_inner_smul_right, F.inner_sub]; linarith
-  · intro s hs
-    have hnb : nb 8 = {3, 4, 7} := by decide
-    rw [hnb] at hs
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hs
-    rcases hs with rfl | rfl | rfl
-    · rw [inner_add_right, real_inner_smul_right, F.inner_sub]; linarith
-    · rw [inner_add_right, real_inner_smul_right, n4_bb, F.inner_sub, fz F 4 6]
-      have := fn F 4 1; linarith
-    · rw [inner_add_right, real_inner_smul_right, n7_bb, F.inner_sub, fz F 7 6]
-      have := fn F 7 1; linarith
 
 /-! ### Cramer identities -/
 
@@ -283,19 +189,6 @@ theorem h_pos (T1 : ⟪x 0 - x 2, x 6 - x 3⟫ = 0) (T2 : ⟪x 0 - x 4, x 6 - x 
   have := mul_nonpos_of_nonneg_of_nonpos hK.le hn
   linarith
 
-/-- **D1**: `⟪x 3 - x 6, b⟫ = (f7 x4 - f7 x0) * h`. -/
-theorem d1_eq (T2 : ⟪x 0 - x 4, x 6 - x 3⟫ = 0) :
-    ⟪x 3 - x 6, bb F⟫ = (F.f 7 (x 4) - F.f 7 (x 0)) * ⟪x 6 - x 3, x 6 - x 0⟫ := by
-  have e0 : ⟪x 4 - x 0, x 6 - x 3⟫ = 0 := tie_neg T2
-  have e1 : x 3 - x 6 = -(x 6 - x 3) := by abel
-  have e2 : x 0 - x 6 = -(x 6 - x 0) := by abel
-  have e3 : x 4 - x 6 = (x 4 - x 0) - (x 6 - x 0) := by abel
-  have e4 : ⟪x 6 - x 3, x 4 - x 0⟫ = 0 := inner_swap_zero e0
-  unfold bb
-  rw [e1, e2, e3]
-  simp only [inner_neg_left, inner_sub_right, real_inner_smul_right, inner_neg_right, e4]
-  ring
-
 theorem hb_expand : bb F = (-(F.f 7 (x 4) - F.f 7 (x 0))) • (x 3 - x 0) - (F.f 7 (x 4) - F.f 7 (x 0)) • (x 6 - x 3)
     - F.f 7 (x 0) • (x 4 - x 0) := by
   unfold bb; module
@@ -418,79 +311,6 @@ theorem d2_pos {s t : ℝ} (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t
 /-- The silhouette cycle of the band triple cell. -/
 def cyc4 : ZMod 4 → Fin 7 := ![0, 5, 3, 6]
 
-theorem cyc4_inj : Function.Injective cyc4 := by decide +kernel
-
-theorem cyc4_ud : S0xCycUD s0x_S24 cyc4 ({3, 4, 8} : Finset (Fin 9)) ({1, 2, 6, 7} : Finset (Fin 9)) := by
-  decide +kernel
-
-/-- **The BandTriple lex cell** (strict C3): view `b`, cycle `0 5 3 6`, up `{3,4,8}`, down `{1,2,6,7}`,
-tiebreak `x 0 - x 2`. -/
-theorem lexAny_bandTriple_C3 {s t : ℝ} (C : TailCtx x F s t) (hC : ⟪F.N 2, x 6 - x 3⟫ < 0)
-    (hb : BandTriple x) (hc3 : F.f 7 (x 0) < F.f 7 (x 4)) : Minimality.T24.RCell.LexAny F := by
-  obtain ⟨T1, T2, -, BT1, -, BT3⟩ := hb
-  have hD2 := d2_pos F C.ht C.hx3 T1 T2 BT1 BT3 hC hc3
-  have hh := h_pos F T1 T2
-  have hD1 : 0 < ⟪x 3 - x 6, bb F⟫ := by
-    rw [d1_eq F T2]; exact mul_pos (by linarith) hh
-  have hf2 := f2_bb' F C.hE
-  have hf6 := f6_bb' F C.hE
-  have hn2 : ⟪F.N 2, bb F⟫ < 0 := by
-    have hp := par_bb F (F.N 2)
-    by_contra hn
-    push Not at hn
-    have h1 := mul_nonpos_of_nonneg_of_nonpos hn (n8_bb'_neg F).le
-    have h2 := mul_pos hf2 (n8_bb_pos F)
-    linarith
-  have hn6 : ⟪F.N 6, bb F⟫ < 0 := by
-    have hp := par_bb F (F.N 6)
-    by_contra hn
-    push Not at hn
-    have h1 := mul_nonpos_of_nonneg_of_nonpos hn (n8_bb'_neg F).le
-    have h2 := mul_pos hf6 (n8_bb_pos F)
-    linarith
-  refine ⟨4, inferInstance, cyc4, {3, 4, 8}, {1, 2, 6, 7}, bb F, x 0 - x 2, 0, le_refl _,
-    cyc4_inj, cyc4_ud, ?_, ?_, ?_⟩
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl
-    · exact Or.inl (by rw [n3_bb]; exact mul_pos_of_neg_of_neg (fn F 3 6) (by linarith))
-    · exact Or.inr ⟨n4_bb F, Or.inl (by rw [F.inner_sub, fz F 4 0]; linarith [fn F 4 2])⟩
-    · exact Or.inl (n8_bb_pos F)
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl
-    · exact Or.inl (neg_pos.2 (n1_bb_neg F))
-    · exact Or.inl (neg_pos.2 hn2)
-    · exact Or.inl (neg_pos.2 hn6)
-    · exact Or.inr ⟨by rw [n7_bb]; simp,
-        Or.inl (by rw [F.inner_sub, fz F 7 2]; linarith [fn F 7 0])⟩
-  · refine Minimality.LexCell.robUniLex_four_of_mixed ⟨(0, 1), by decide, ?_⟩ ⟨(2, 3), by decide, ?_⟩
-    · exact Or.inl (by
-        show 0 < ⟪x 5, bb F⟫ - ⟪x 0, bb F⟫
-        rw [← inner_sub_left]; exact hD2)
-    · exact Or.inl (by
-        show 0 < ⟪x 3, bb F⟫ - ⟪x 6, bb F⟫
-        rw [← inner_sub_left]; exact hD1)
-
-/-- **Strict C3 closer**: on the band triple tie with `f7 (x 0) < f7 (x 4)`, `x` is Rupert. -/
-theorem isRupert_bandTriple_C3 {s t : ℝ} (C : TailCtx x F s t) (hC : ⟪F.N 2, x 6 - x 3⟫ < 0)
-    (hb : BandTriple x) (hc3 : F.f 7 (x 0) < F.f 7 (x 4)) : IsRupert (univ.image x) :=
-  Minimality.T24.RCell.lexAny_isRupert F (lexAny_bandTriple_C3 F C hC hb hc3)
-
 end facets
-
-/-- `TailBandTripleOpen` restricted to the C3 tie `f7 (x 0) = f7 (x 4)`. -/
-def TailBandTripleC3TieOpen : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      ⟪F.N 2, x 6 - x 3⟫ < 0 → BandTriple x → F.f 7 (x 0) = F.f 7 (x 4) →
-        IsRupert (univ.image x)
-
-theorem tailBandTriple_of (h : TailBandTripleC3TieOpen) : TailBandTripleOpen := by
-  intro x F s t hdom hT hr hL hC hb
-  have C := tailCtx_of hdom hT
-  rcases lt_or_eq_of_le (c3_weak F C.hnf) with hlt | heq
-  · exact isRupert_bandTriple_C3 F C hC hb hlt
-  · exact h x F s t hdom hT hr hL hC hb heq
 
 end Minimality.TailBandC3

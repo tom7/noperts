@@ -135,28 +135,6 @@ theorem lexAny_of_peak2 (F : S0xFac 9 s0x_S24 x) (h : Peak2 F) : Gen.LexAny F :=
 
 /-! ### The main letters from the angles at `4` and `5` -/
 
-/-- On the obtuse corner the letter `4 < 0` along `x 6 - x 3` follows from the angle `0 4 6` being acute. -/
-theorem peak6_a2_of (h43 : ⟪x 0 - x 4, x 3 - x 4⟫ ≤ 0) (h46 : 0 < ⟪x 0 - x 4, x 6 - x 4⟫) :
-    0 < ⟪x 0 - x 4, x 6 - x 3⟫ := by
-  rw [show x 6 - x 3 = (x 6 - x 4) - (x 3 - x 4) by abel, inner_sub_right]; linarith
-
-/-- Mirror: the letter `5 < 0` along `x 2 - x 3` from the angle `0 5 2` being acute. -/
-theorem peak2_b2_of (h53 : ⟪x 0 - x 5, x 3 - x 5⟫ ≤ 0) (h52 : 0 < ⟪x 0 - x 5, x 2 - x 5⟫) :
-    0 < ⟪x 0 - x 5, x 2 - x 3⟫ := by
-  rw [show x 2 - x 3 = (x 2 - x 5) - (x 3 - x 5) by abel, inner_sub_right]; linarith
-
-/-- The 6-peak letters on the obtuse corner, with the angle `0 4 6` in place of the main letter. -/
-theorem peak6_of_corner (F : S0xFac 9 s0x_S24 x) (h43 : ⟪x 0 - x 4, x 3 - x 4⟫ ≤ 0)
-    (h1 : ⟪F.N 2, x 6 - x 3⟫ < 0) (h46 : 0 < ⟪x 0 - x 4, x 6 - x 4⟫) (h3 : 0 < ⟪x 2 - x 3, x 6 - x 3⟫)
-    (h4 : 0 < ⟪x 1 - x 0, x 6 - x 3⟫ ∨ 0 < ⟪x 1 - x 2, x 6 - x 3⟫) (h5 : ⟪x 4 - x 3, x 6 - x 3⟫ ≠ 0) : Peak6 F :=
-  ⟨h1, peak6_a2_of h43 h46, h3, h4, h5⟩
-
-/-- The 2-peak letters on the obtuse corner, with the angle `0 5 2` in place of the main letter. -/
-theorem peak2_of_corner (F : S0xFac 9 s0x_S24 x) (h53 : ⟪x 0 - x 5, x 3 - x 5⟫ ≤ 0)
-    (h1 : ⟪F.N 4, x 2 - x 3⟫ < 0) (h52 : 0 < ⟪x 0 - x 5, x 2 - x 5⟫) (h3 : 0 < ⟪x 6 - x 3, x 2 - x 3⟫)
-    (h4 : 0 < ⟪x 1 - x 0, x 2 - x 3⟫ ∨ 0 < ⟪x 1 - x 6, x 2 - x 3⟫) (h5 : ⟪x 5 - x 3, x 2 - x 3⟫ ≠ 0) : Peak2 F :=
-  ⟨h1, peak2_b2_of h53 h52, h3, h4, h5⟩
-
 /-! ### The residue -/
 
 /-- Off the lex cells both peak views' letters fail. -/
@@ -168,49 +146,10 @@ theorem k0PeakRes_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) : K0PeakRes
 /-- `Q45ResWR6` with the peak-view letters failing. -/
 def Q45ResWR9 (F : S0xFac 9 s0x_S24 x) : Prop := Q45ResWR6 F ∧ K0PeakRes F
 
-/-- [OPEN] **The special piece after OSPEC34, Rupert form**: `OpenSpecialR6` with `Q45ResWR9` in place of
-`Q45ResWR6` (equivalent to it: `openSpecialR9_iff_R6`). -/
-def OpenSpecialR9 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR9 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR9 ↔ OpenSpecialR6` (`k0PeakRes_of` with `¬ LexAny` from `HoleFull`). -/
-theorem openSpecialR9_iff_R6 : OpenSpecialR9 ↔ OpenSpecialR6 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF =>
-      h x F hO h4 h5 b1 b2 b3 b4 ⟨hr, k0PeakRes_of F hF.1.2.2.2.1⟩ hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] `OpenSpecialR9 → OpenSpecialQU`. -/
-theorem openSpecialQU_of_R9 (h : OpenSpecialR9) : OpenSpecialQU :=
-  openSpecialQU_of_R6 (openSpecialR9_iff_R6.1 h)
-
-/-- [PROVED] Generic + special (after OSPEC34) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_R9 (h1 : OpenOB1) (h2 : OpenSpecialR9) : Open24Rupert :=
-  open24Rupert_of_split_R6 h1 (openSpecialR9_iff_R6.1 h2)
-
 end K0C
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialR9` (OSPEC34). -/
-theorem open24Rupert_of_cellCoverEmpty28_R9 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialR9) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_R6 hN (OSpec.openSpecialR9_iff_R6.1 hS)
-
-/-- [PROVED] The `E4` cell chain with `OSpec.OpenSpecialR9`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_R9 (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialR9) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_R6 hN (OSpec.openSpecialR9_iff_R6.1 hS)
-
-/-- [PROVED] The `E10` cell chain with `OSpec.OpenSpecialR9`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_R9 (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialR9) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_R6 hN (OSpec.openSpecialR9_iff_R6.1 hS)
 
 end Minimality.T24.Cell

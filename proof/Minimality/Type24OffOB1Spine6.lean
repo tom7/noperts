@@ -79,7 +79,6 @@ theorem sp6_fcv_k4_far1 (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hN3 : ⟪F.N 3, u�
       · exact absurd rfl hm
     · rw [r3]; exact hfar
 
-
 /-- **`B1TLet''`**: what remains of `B1TLet'` after SPINE6.  Rim `0 3 6` (`016` down), or rim `0 3 6 1` (`016` up,
 `012`, `126` down) with the ties `f1 = f6` and `z1 = z0, z3, z6` excluded, and, only when `1` is the far vertex
 (`f1 < f6`), the foot of `x 1` off the line `03`.  The far-vertex order `f6 < f1` is no longer a letter. -/
@@ -128,18 +127,5 @@ theorem sp6_faceChordView (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   · rcases lt_or_gt_of_ne hne with hf | hf
     · exact sp4_fcv_k4 F (sp4U x) hN3 hN1 hN0 hN5 hN7 hN8 hN4 hmid h03 h36 h10 h13 h16 hf hcr
     · exact sp6_fcv_k4_far1 F (sp4U x) hN3 hN1 hN0 hN5 hN7 hN8 hN4 hmid h03 h36 h10 h13 h16 hf (hfoot hf)
-
-/-- **`B1TCut''`**: the letters `B1TLet''` fail on `B1T` with `X6`. -/
-def B1TCut'' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∀ s t : ℝ, x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) → s < 1 → ¬ HlexB1 x → Q45TieLocusB1 x →
-    F.f 3 (x 6) < F.f 3 (x 2) → ¬ B1TLet'' F
-
-/-- **On the hole, `B1TCut''` holds on both sides.** -/
-theorem b1tCut''_of_hole {F : S0xFac 9 s0x_S24 x} (hF : Minimality.T24.Stmt.HoleFull x F) :
-    B1TCut'' F ∧ B1TCut'' (Sym.sym24 F) := by
-  have hA : ¬ Gen.AnyFaceChord F := hF.1.2.2.1
-  refine ⟨fun s t hd hs hnH hT hX hL => hA ⟨3, sp6_faceChordView F hd hs hnH hT hX hL⟩, ?_⟩
-  intro s t hd hs hnH hT hX hL
-  exact hA ⟨_, faceChordView_sym F (sp6_faceChordView (Sym.sym24 F) hd hs hnH hT hX hL)⟩
 
 end Minimality.T24.OSpec

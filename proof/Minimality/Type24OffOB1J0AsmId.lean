@@ -21,7 +21,6 @@ J0 assembly identities (regime II case tree): n_C2 = 1 - t beta_2 - Delta_2, t a
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -50,15 +49,6 @@ theorem j0asm_tal {s t : ℝ} (ht0 : 0 < t) (hst : 1 < s + t)
   nlinarith [h1, h2]
 
 -- from h_j0asm_mid_1.lean
-theorem j0asm_mid {s t : ℝ} (ht0 : 0 < t) (hst : 1 < s + t)
-    (hD : (s + t - 1) * vmBe x < vmAl x) (htb : 1 ≤ t * vmBe x) (hga : 0 < vmGa x) :
-    s + t - 1 ≤ t * (vmAl x + vmGa x) := by
-  have hm : 0 < s + t - 1 := by linarith
-  have hsub : 0 < vmAl x - (s + t - 1) * vmBe x := by linarith
-  have h1 : 0 < t * (vmAl x - (s + t - 1) * vmBe x) := mul_pos ht0 hsub
-  have h2 : 0 ≤ (s + t - 1) * (t * vmBe x - 1) := mul_nonneg hm.le (by linarith)
-  have h3 : 0 < t * vmGa x := mul_pos ht0 hga
-  nlinarith [h1, h2, h3]
 
 -- from h_j0asm_E_neg_1.lean
 theorem j0asm_E_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}

@@ -15,7 +15,6 @@ decomposes `x2 - x4` first and transfers through `kJ = 0`.  Corollaries: Branche
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -156,46 +155,5 @@ theorem k0_decK_of_S4 (F : S0xFac 9 s0x_S24 x)
         exact hA
       rw [k0p6_perm, hy, neg_zero]
   exact k0p3_dec F (F.N 3) hn0 hqa hqb hD
-
-theorem lexAny_of_v4603_2aS4 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (hS4 : Q45S4LocusJ0 F)
-    (s t : ℝ) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hD : k0DK x < 0) (hc4 : 1 < oblX6 x 4)
-    (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫)
-    (hth2 : ‖x 5 - x 4‖ ^ 2 < ⟪x 2 - x 4, x 5 - x 4⟫) : Gen.LexAny F :=
-  lexAny_of_v4603_2a_dec F hkJ (k0_decK_of_S4 F hkJ hS4) s t hdec hs ht hst hD hc4 hth6 hth2
-
-theorem lexAny_of_v4603_2b1AS4 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (hS4 : Q45S4LocusJ0 F)
-    (s t : ℝ) (ht : 0 < t) (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hD : k0DK x < 0) (hc4 : oblX6 x 4 < 1)
-    (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫) (hw0 : ⟪x 0 - x 4, x 5 - x 4⟫ ≤ 0)
-    (hth2 : ‖x 5 - x 4‖ ^ 2 < ⟪x 2 - x 4, x 5 - x 4⟫)
-    (hw3 : ⟪x 3, x 5 - x 4⟫ ≤ ⟪x 5, x 5 - x 4⟫) : Gen.LexAny F :=
-  lexAny_of_v4603_2b1A_dec' F hkJ (k0_decK_of_S4 F hkJ hS4) s t ht hst hdec hD hc4 hth6 hw0 hth2 hw3
-
-theorem lexAny_of_v4603_2b1BS4 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (hS4 : Q45S4LocusJ0 F)
-    (hD : k0DK x < 0) (hc4 : oblX6 x 4 < 1)
-    (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫) (hw : 0 < ⟪x 0 - x 4, x 5 - x 4⟫)
-    (hth2 : ‖x 5 - x 4‖ ^ 2 < ⟪x 2 - x 4, x 5 - x 4⟫)
-    (hw3 : ⟪x 3, x 5 - x 4⟫ ≤ ⟪x 5, x 5 - x 4⟫)
-    (hw0 : ⟪x 0, x 5 - x 4⟫ ≤ ⟪x 5, x 5 - x 4⟫)
-    (h4 : 1 ≤ oblX0 x 4) : Gen.LexAny F :=
-  lexAny_of_v4603_2b1B_dec' F hkJ (k0_decK_of_S4 F hkJ hS4) hD hc4 hth6 hw hth2 hw3 hw0 h4
-
-theorem lexAny_of_v5203_2b2S4 {s t : ℝ} (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (hS4 : Q45S4LocusJ0 F)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (hst : 1 < s + t)
-    (hD : k0DK x < 0) (hb5 : 1 < oblX2 x 5)
-    (hth2 : ‖x 5 - x 4‖ ^ 2 < ⟪x 2 - x 4, x 5 - x 4⟫)
-    (hmax : ⟪x 5, x 5 - x 4⟫ < ⟪x 0, x 5 - x 4⟫ ∨ ⟪x 5, x 5 - x 4⟫ < ⟪x 3, x 5 - x 4⟫) :
-    Gen.LexAny F :=
-  lexAny_of_v5203_2b2 F hkJ (k0_decK_of_S4 F hkJ hS4) hdec hs hst hD hb5 hth2 hmax
 
 end Minimality.T24.OSpec

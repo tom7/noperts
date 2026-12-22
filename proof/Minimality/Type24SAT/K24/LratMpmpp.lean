@@ -1292,7 +1292,6 @@ def MpmppS12 : List Step := [
 (5159,[79],[5139,4906,5090,4991,4865,5067,4879,4843,4711,4695,4785,4629]),
 (5167,[],[5148,5159,481])
 ]
-def MpmppSteps : List Step := MpmppS0 ++ MpmppS1 ++ MpmppS2 ++ MpmppS3 ++ MpmppS4 ++ MpmppS5 ++ MpmppS6 ++ MpmppS7 ++ MpmppS8 ++ MpmppS9 ++ MpmppS10 ++ MpmppS11 ++ MpmppS12
 def MpmppCnf : List Cl := [
 [3,5],
 [5,8],

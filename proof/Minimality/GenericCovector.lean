@@ -109,40 +109,4 @@ theorem splitAny_of_lex3 {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n �
   · intro hpt; simp only [hpt, ↓reduceIte] at ht; exact Or.inl ht
   · intro hpt; simp only [hpt, Bool.false_eq_true, ↓reduceIte] at ht; exact Or.inl ht
 
-
-/-- Covector view: the lex view vectors are the Riesz representatives of three functionals. -/
-theorem splitAny_of_covectorView {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
-    (F : S0xFac m S x)
-    (φ1 φ2 φ3 : StrongDual ℝ ℝ³)
-    {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → Fin n) (hc : Function.Injective c)
-    (pat : Fin m → Bool) (hcyc : S0xCycOK S c pat)
-    (hfac : ∀ t : Fin m,
-      LexPos3 (if pat t then φ1 (F.N t) else -φ1 (F.N t))
-              (if pat t then φ2 (F.N t) else -φ2 (F.N t))
-              (if pat t then φ3 (F.N t) else -φ3 (F.N t)))
-    (a cc : ZMod k) (hca : cc ≠ a) (hca1 : cc ≠ a + 1) (σ : ℝ)
-    (hrows : ∀ i : ZMod k, i ≠ a → ∀ j : ZMod k, (j = i ∨ j = i + 1) → j ≠ cc →
-      ∃ s : ℝ,
-        LexPos3 (s * φ1 (x (c j) - x (c cc))) (s * φ2 (x (c j) - x (c cc)))
-                (s * φ3 (x (c j) - x (c cc))) ∧
-        LexPos3 (σ * s * Minimality.det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a))
-                  ((InnerProductSpace.toDual ℝ ℝ³).symm φ1))
-                (σ * s * Minimality.det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a))
-                  ((InnerProductSpace.toDual ℝ ℝ³).symm φ2))
-                (σ * s * Minimality.det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a))
-                  ((InnerProductSpace.toDual ℝ ℝ³).symm φ3))) :
-    SplitAny F := by
-  have key : ∀ (φ : StrongDual ℝ ℝ³) (d : ℝ³),
-      ⟪d, (InnerProductSpace.toDual ℝ ℝ³).symm φ⟫ = φ d := by
-    intro φ d
-    rw [real_inner_comm]; exact InnerProductSpace.toDual_symm_apply
-  refine splitAny_of_lex3 F hk c hc pat hcyc
-    ((InnerProductSpace.toDual ℝ ℝ³).symm φ1) ((InnerProductSpace.toDual ℝ ℝ³).symm φ2)
-    ((InnerProductSpace.toDual ℝ ℝ³).symm φ3) ?_ a cc hca hca1 σ ?_
-  · intro t
-    simpa only [key] using hfac t
-  · intro i hi j hj hjc
-    obtain ⟨s, h1, h2⟩ := hrows i hi j hj hjc
-    exact ⟨s, by simpa only [key] using h1, h2⟩
-
 end Minimality.Gen

@@ -3,7 +3,6 @@ module
 public import Minimality.Type24Circle
 public import Minimality.HDNRim24
 public import Minimality.LinkRim24
-public import Minimality.LaplacianNH
 public import Minimality.LinkDSP24
 
 @[expose] public section
@@ -13,7 +12,6 @@ set_option relaxedAutoImplicit true
 open scoped RealInnerProductSpace
 
 namespace Minimality
-open HDNApex
 
 /-- **Theorem 8.10 on a rim at a generic view (no vertex behind a rim vertex).**  The rim `p`
 passes all triple tests at `u`, every other point of `V` is strictly inside, the rim has a
@@ -44,19 +42,6 @@ namespace LeafB24
 
 /-- The rim `0 4 6 2 5`. -/
 def rimB : ZMod 5 → Fin 7 := ![0, 4, 6, 2, 5]
-
-
-
-theorem foot_above {L s zc zi zj : ℝ} (h0 : 0 < s) (h1 : s < L) (hi : zi < zc) (hj : zj < zc) :
-    L * zc ≠ (L - s) * zi + s * zj := by
-  intro h
-  nlinarith [mul_pos (sub_pos.mpr h1) (sub_pos.mpr hi), mul_pos h0 (sub_pos.mpr hj)]
-
-theorem foot_below {L s zc zi zj : ℝ} (h0 : 0 < s) (h1 : s < L) (hi : zc < zi) (hj : zc < zj) :
-    L * zc ≠ (L - s) * zi + s * zj := by
-  intro h
-  nlinarith [mul_pos (sub_pos.mpr h1) (sub_pos.mpr hi), mul_pos h0 (sub_pos.mpr hj)]
-
 
 end LeafB24
 end Minimality

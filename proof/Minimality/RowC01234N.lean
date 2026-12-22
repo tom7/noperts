@@ -3,7 +3,6 @@ module
 public import Minimality.TailALFlip
 public import Minimality.K02General
 public import Minimality.TailLam2Neg
-public import Minimality.NotFacetBundle
 
 @[expose] public section
 
@@ -53,22 +52,6 @@ theorem dD2z : dD Y 2 = 0 := by unfold dD; dt2
 theorem dD3z : dD Y 3 = 0 := by unfold dD; dt2
 theorem dD6z : dD Y 6 = 0 := by unfold dD; dt2
 
-/-- rho components -/
-theorem rho_x (H : Facts Y s t) : rho244 Y 0 = Y 3 0 * (aD Y 2 - aD Y 6) := by
-  unfold rho244 cr244 aD
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY1, H.hY2, H.hY6]; ring
-
-theorem rho_y (H : Facts Y s t) : rho244 Y 1 = Lam244 Y := by
-  unfold rho244 cr244 Lam244 aD dD
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY1, H.hY2, H.hY6]; ring
-
-theorem rho_z (H : Facts Y s t) : rho244 Y 2 = - Lam2_244 Y := by
-  unfold rho244 cr244 Lam2_244 aD dD
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY1, H.hY2, H.hY6]; ring
-
 theorem id40 (H : Facts Y s t) :
     aD Y 1 * (dD Y 0 - dD Y 4) = Y 4 2 * Lam244 Y + Y 4 1 * Lam2_244 Y := by
   unfold Lam244 Lam2_244 aD dD
@@ -94,12 +77,6 @@ theorem id125 (H : Facts Y s t) :
   unfold Lam2_244 aD dD
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY1, H.hY2, H.hY6]; ring
-
-theorem d1_eq (H : Facts Y s t) : dD Y 1 = Y 3 0 := by
-  unfold dD
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY1, H.hY2, H.hY6]; ring
-
 
 /-- the perturbation direction -/
 def dvec (Y : Fin 7 → Fin 3 → ℝ) (m : ℝ) : Fin 3 → ℝ :=
@@ -324,41 +301,7 @@ theorem c01234n_A_of_not_rupert (H : Facts Y s t)
   exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 5) E hE (y01234 Y)
     (y01234_inj H) (Finset.univ.image Y) y01234_mem hρ hσ hlt)
 
-theorem c01234n_B_of_not_rupert (H : Facts Y s t)
-    (hLam : 0 < Lam244 Y) (hLam2 : 0 < Lam2_244 Y) (ha : aD Y 6 ≤ aD Y 2)
-    (hL1 : Y 3 2 ≤ Y 4 2) (hL2 : Y 4 0 * Y 3 2 ≤ Y 4 2 * Y 3 0) (hqb : Y 4 1 ≤ Y 3 1)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
-    0 ≤ ((Eᵀ * E) *ᵥ (Y 3 - Y 4)) ⬝ᵥ rho244 Y := by
-  obtain ⟨hq₀, hρ⟩ := rho_mem_closure_cellSet_244 H hLam hLam2 ha
-  have hσ := sigma_mem_closure_convSet_01234 H hq₀ hL1 hL2 hqb
-  by_contra hlt
-  push Not at hlt
-  exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 5) E hE (y01234 Y)
-    (y01234_inj H) (Finset.univ.image Y) y01234_mem hρ hσ hlt)
-
-
 /-! ### Satisfiability: exact point with g = 0 (seam), all hypotheses of both rows. -/
-
-noncomputable def Yex : Fin 7 → Fin 3 → ℝ :=
-  ![![1, 0, 0], ![0, 0, 0], ![0, 1, 0], ![99559/44400, 8593/5550, 18473/11100],
-    ![33/20, 2/5, 11/5], ![11/4, 11/4, 1/2], ![0, 0, 1]]
-
-theorem Yex_facts : Facts Yex (13/20) (52/111) := by
-  refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
-    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · funext i; fin_cases i <;> norm_num [Yex]
-  all_goals (norm_num [Yex, Matrix.det_fin_three])
-
-theorem Yex_g0 : (Matrix.of ![Yex 4 - Yex 0, Yex 6 - Yex 0, Yex 3 - Yex 2]).det = 0 := by
-  norm_num [Yex, Matrix.det_fin_three]
-
-theorem Yex_hyps :
-    0 < Lam244 Yex ∧ 0 < Lam2_244 Yex ∧ aD Yex 6 ≤ aD Yex 2 ∧
-    0 ≤ (Yex 3 1 - 1) * (Yex 4 2 - Yex 3 2) - Yex 3 2 * (Yex 4 1 - Yex 3 1) ∧
-    Yex 3 2 ≤ Yex 4 2 ∧ Yex 4 0 * Yex 3 2 ≤ Yex 4 2 * Yex 3 0 ∧ Yex 4 1 ≤ Yex 3 1 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    norm_num [Lam244, Lam2_244, aD, dD, Yex, Matrix.det_fin_three]
 
 end tab
 end Minimality.RowC01234N

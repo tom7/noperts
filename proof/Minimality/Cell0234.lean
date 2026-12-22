@@ -3,7 +3,6 @@ module
 public import Minimality.Type24Z0
 public import Minimality.RimCellClosed
 public import Minimality.Crossing
-public import Minimality.Cell0435
 
 @[expose] public section
 
@@ -35,43 +34,5 @@ private theorem inj0234 : Function.Injective c0234 := by
   intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
 private theorem inj0536 : Function.Injective c0536 := by
   intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
-
-/-- **Q4 on the cell 0234**: strict point `a`, closed-cell points `g, g'`, one negative and one positive
-diagonal form of the cycle `0 2 3 4`. -/
-theorem isRupert_of_cell0234 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hx : Function.Injective x)
-    {a g g' : ℝ³} (ha : CellAt F U0234 Dn0234 a) (hg : CellLe F U0234 Dn0234 g)
-    (hg' : CellLe F U0234 Dn0234 g')
-    (hn : ∃ p ∈ diagPairs, ⟪x (c0234 p.1) - x (c0234 p.2), g⟫ < 0)
-    (hp : ∃ p ∈ diagPairs, 0 < ⟪x (c0234 p.1) - x (c0234 p.2), g'⟫) :
-    IsRupert (Finset.univ.image x) :=
-  isRupert_of_closedCell_q4 F hx inj0234 cyc0234 ha hg hg' hn hp
-
-/-- **Lemma CW form on 0234**: one closed-cell point `g` with `x 2 · g < x 3 · g` and `x 0 · g < x 4 · g`
-(`g = g'`). -/
-theorem isRupert_q4_0234_of_cevian {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hx : Function.Injective x) {a g : ℝ³} (ha : CellAt F U0234 Dn0234 a)
-    (hg : CellLe F U0234 Dn0234 g) (h3 : ⟪x 2, g⟫ < ⟪x 3, g⟫) (h4 : ⟪x 0, g⟫ < ⟪x 4, g⟫) :
-    IsRupert (Finset.univ.image x) :=
-  isRupert_of_cell0234 F hx ha hg hg
-    ⟨(0, 3), by decide, by simp only [c0234, Matrix.cons_val, inner_sub_left]; linarith⟩
-    ⟨(2, 1), by decide, by simp only [c0234, Matrix.cons_val, inner_sub_left]; linarith⟩
-
-/-- **Q4 on the mirror cell 0536** (cycle `0 6 3 5`). -/
-theorem isRupert_of_cell0536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hx : Function.Injective x)
-    {a g g' : ℝ³} (ha : CellAt F U0536 Dn0536 a) (hg : CellLe F U0536 Dn0536 g)
-    (hg' : CellLe F U0536 Dn0536 g')
-    (hn : ∃ p ∈ diagPairs, ⟪x (c0536 p.1) - x (c0536 p.2), g⟫ < 0)
-    (hp : ∃ p ∈ diagPairs, 0 < ⟪x (c0536 p.1) - x (c0536 p.2), g'⟫) :
-    IsRupert (Finset.univ.image x) :=
-  isRupert_of_closedCell_q4 F hx inj0536 cyc0536 ha hg hg' hn hp
-
-/-- **Lemma CW form on 0536**: `x 6 · g < x 3 · g` and `x 0 · g < x 5 · g`. -/
-theorem isRupert_q4_0536_of_cevian {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hx : Function.Injective x) {a g : ℝ³} (ha : CellAt F U0536 Dn0536 a)
-    (hg : CellLe F U0536 Dn0536 g) (h3 : ⟪x 6, g⟫ < ⟪x 3, g⟫) (h4 : ⟪x 0, g⟫ < ⟪x 5, g⟫) :
-    IsRupert (Finset.univ.image x) :=
-  isRupert_of_cell0536 F hx ha hg hg
-    ⟨(0, 3), by decide, by simp only [c0536, Matrix.cons_val, inner_sub_left]; linarith⟩
-    ⟨(2, 1), by decide, by simp only [c0536, Matrix.cons_val, inner_sub_left]; linarith⟩
 
 end Minimality.T24.Cell0234

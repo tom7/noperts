@@ -29,7 +29,6 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.Gen Minimality.G13Corner5Proof
   Minimality.G13Corner6Proof Minimality.G13Corner7Proof Minimality.FootView012b Minimality.FootView025 Minimality.T24.Kenobi
 
-
 variable {x : Fin 7 → ℝ³}
 
 /-! ### 1. `h5 > 1` from `h3 >= 1` -/
@@ -190,23 +189,6 @@ theorem letterOK_of_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain
 
 /-! ### 4. The mirror `W'` (A390 section 1) -/
 
-/-- **Mirror facts (A390 section 1, automatic part).**  At the mirror `(x o pi24, sym24 F)`, `h'_3 >= 1` gives
-`h'_5 > 1` (`h012 (x o pi24) 5` is the height of `x4` over `V016`), hence `tau' > 0` and, at
-`W' = V025v (x o pi24) (sym24 F)` (`= V016 + tau' (-N1)`), in `x`-labels (`sig24`: `N0 <-> N1`, `N2 <-> N4`):
-`N1.W' < 0`, `N4.W' = 0`, `N5.W' < 0`. -/
-theorem mirror_W_facts (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (h3 : 1 ≤ h012 (x ∘ pi24) 3) :
-    1 < h012 (x ∘ pi24) 5 ∧
-    0 < ⟪F.N 4, V012 (x ∘ pi24)⟫ / (-⟪F.N 4, -F.N 1⟫) ∧
-    ⟪F.N 1, V025v (x ∘ pi24) (sym24 F)⟫ < 0 ∧ ⟪F.N 4, V025v (x ∘ pi24) (sym24 F)⟫ = 0 ∧
-    ⟪F.N 5, V025v (x ∘ pi24) (sym24 F)⟫ < 0 := by
-  have hC := coreRest_mirror hCR hR
-  have hh5 := h5_gt_of_h3 (sym24 F) hC h3
-  have hch := chamber24_of_hole hC
-  have hO := hC.1
-  exact ⟨hh5, tau025_pos (sym24 F) hch hO hh5, n0_W (sym24 F) hch hO hh5, n2_W (sym24 F) hch hO hh5,
-    n5_W (sym24 F) hch hO hh5⟩
-
 /-- **`MirrorW`**: the checkable mirror signs of A390 section 1 (in the `sym24` labels of the mirror point;
 `x`-labels: `N0.W' < 0, N2.W' < 0, N3.W' > 0, N7.W' > 0, N8.W' > 0` and `N6.W' > 0`, or `N6.W' < 0` with the
 alternating quad failing; depths `z6, z3, z5, z4, z2` pairwise distinct at `W'`). -/
@@ -275,87 +257,11 @@ theorem chainTailG13_leaf2_of_props12 (hL : G13TieB1L_open8) (hR : G13TieB1R_ope
     ChainTailG13_leaf2 :=
   chainTailG13_leaf2_of_props11 (open7_of_open8L hL) (open7_of_open8R hR)
 
-
 /-! ### 6. RH4: the denominator-free view `w35` (A390 section 2) -/
 
 /-- `w35 = <a,a> b - <a,b> a`, `a = x3 - x5`, `b = x5 - x2` (Euclidean inner products; the frame Gram
 matrix is the Euclidean one in `R^3`). -/
 noncomputable def w35 (x : Fin 7 → ℝ³) : ℝ³ :=
   ⟪x 3 - x 5, x 3 - x 5⟫ • (x 5 - x 2) - ⟪x 3 - x 5, x 5 - x 2⟫ • (x 3 - x 5)
-
-/-- Identity 1: `N6.w35 = 0 = N6.(x3 - x5)` (facet 6 = `{2,3,5}`). -/
-theorem w35_n6 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 6, w35 x⟫ = 0 ∧ ⟪F.N 6, x 3 - x 5⟫ = 0 := by
-  have ha : ⟪F.N 6, x 3 - x 5⟫ = 0 := by
-    rw [F.inner_sub, F.zero 6 3 (by decide), F.zero 6 5 (by decide)]; ring
-  have hb : ⟪F.N 6, x 5 - x 2⟫ = 0 := by
-    rw [F.inner_sub, F.zero 6 5 (by decide), F.zero 6 2 (by decide)]; ring
-  refine ⟨?_, ha⟩
-  unfold w35
-  rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, ha, hb]; ring
-
-/-- Identity 2: `z3(w35) = z5(w35)` identically. -/
-theorem w35_z35 (x : Fin 7 → ℝ³) : ⟪x 3 - x 5, w35 x⟫ = 0 := by
-  unfold w35
-  rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right]; ring
-
-/-- Identity 3: `z5(w35) - z2(w35) > 0` strictly (Cauchy-Schwarz; `x2, x3, x5` not collinear). -/
-theorem w35_z52 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 5 - x 2, w35 x⟫ := by
-  have hb3 : 0 < -F.f 3 (x 2) := by have := F.neg 3 2 (by decide); linarith
-  have hinj := Minimality.H24.SAT.inj_of_fac F
-  have ha0 : x 3 - x 5 ≠ 0 := sub_ne_zero.mpr (hinj.ne (by decide))
-  have ha : ⟪F.N 3, x 3 - x 5⟫ = 0 := by
-    rw [F.inner_sub, F.zero 3 3 (by decide), F.zero 3 5 (by decide)]; ring
-  have hb : ⟪F.N 3, x 5 - x 2⟫ = -F.f 3 (x 2) := by
-    rw [F.inner_sub, F.zero 3 5 (by decide)]; ring
-  have hcr : Minimality.cross (x 3 - x 5) (x 5 - x 2) ≠ 0 := by
-    intro hz
-    have h := cross_cross_eq (x 3 - x 5) (x 5 - x 2) (F.N 3)
-    rw [hz, cross_zero_left', real_inner_comm, ha, zero_smul, zero_sub] at h
-    have h2 : ⟪x 5 - x 2, F.N 3⟫ • (x 3 - x 5) = 0 := by
-      have := h.symm; rwa [neg_eq_zero] at this
-    rcases smul_eq_zero.mp h2 with h3 | h3
-    · rw [real_inner_comm, hb] at h3; linarith
-    · exact ha0 h3
-  have h1 := inner_cross_cross' (x 3 - x 5) (x 5 - x 2) (x 3 - x 5) (x 5 - x 2)
-  have hpos := real_inner_self_pos.mpr hcr
-  have hba : ⟪x 5 - x 2, x 3 - x 5⟫ = ⟪x 3 - x 5, x 5 - x 2⟫ := real_inner_comm _ _
-  unfold w35
-  rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, hba]
-  rw [hba] at h1
-  nlinarith [h1, hpos]
-
-/-- Identity 4: `N3.w35 = <a,a> (-f3(x2)) > 0` (`f3(x3) = f3(x5) = 0`, `f3(x2) < 0`), always. -/
-theorem w35_n3 (F : S0xFac 9 s0x_S24 x) (hne : x 3 ≠ x 5) :
-    ⟪F.N 3, w35 x⟫ = ⟪x 3 - x 5, x 3 - x 5⟫ * (-F.f 3 (x 2)) ∧ 0 < ⟪F.N 3, w35 x⟫ := by
-  have ha : ⟪F.N 3, x 3 - x 5⟫ = 0 := by
-    rw [F.inner_sub, F.zero 3 3 (by decide), F.zero 3 5 (by decide)]; ring
-  have hb : ⟪F.N 3, x 5 - x 2⟫ = -F.f 3 (x 2) := by
-    rw [F.inner_sub, F.zero 3 5 (by decide)]; ring
-  have e : ⟪F.N 3, w35 x⟫ = ⟪x 3 - x 5, x 3 - x 5⟫ * (-F.f 3 (x 2)) := by
-    unfold w35
-    rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, ha, hb]; ring
-  refine ⟨e, ?_⟩
-  rw [e]
-  exact mul_pos (real_inner_self_pos.mpr (sub_ne_zero.mpr hne)) (by have := F.neg 3 2 (by decide); linarith)
-
-/-- Identity 5: `N2.w35 = -<a,b> f2(x3)` and `N7.w35 = <x3 - x5, x3 - x2> f7(x5)`. -/
-theorem w35_n2_n7 (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 2, w35 x⟫ = -⟪x 3 - x 5, x 5 - x 2⟫ * F.f 2 (x 3) ∧
-    ⟪F.N 7, w35 x⟫ = ⟪x 3 - x 5, x 3 - x 2⟫ * F.f 7 (x 5) := by
-  constructor
-  · have ha : ⟪F.N 2, x 3 - x 5⟫ = F.f 2 (x 3) := by
-      rw [F.inner_sub, F.zero 2 5 (by decide)]; ring
-    have hb : ⟪F.N 2, x 5 - x 2⟫ = 0 := by
-      rw [F.inner_sub, F.zero 2 5 (by decide), F.zero 2 2 (by decide)]; ring
-    unfold w35
-    rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, ha, hb]; ring
-  · have ha : ⟪F.N 7, x 3 - x 5⟫ = -F.f 7 (x 5) := by
-      rw [F.inner_sub, F.zero 7 3 (by decide)]; ring
-    have hb : ⟪F.N 7, x 5 - x 2⟫ = F.f 7 (x 5) := by
-      rw [F.inner_sub, F.zero 7 2 (by decide)]; ring
-    have hc : ⟪x 3 - x 5, x 3 - x 2⟫ = ⟪x 3 - x 5, x 3 - x 5⟫ + ⟪x 3 - x 5, x 5 - x 2⟫ := by
-      rw [← inner_add_right]; congr 1; abel
-    unfold w35
-    rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, ha, hb, hc]; ring
 
 end Minimality.G13Corner8Proof

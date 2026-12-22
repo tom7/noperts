@@ -619,9 +619,4 @@ theorem c1_leaf (h2 : N8ZeroSplit) (h3 : OrthSplitPar) (hres : ParRes) (F : S0xF
     (h11 : ¬ (Yf x 3 0 = 1 ∧ Yf x 5 0 = 1)) (hns : ¬ Gen.SplitAny F) : False :=
   pg_false h2 h3 hres F (PgAsm.pgCtxOf x F s t h hpd h11) hns
 
-/-- root leaf (f): `FCtx ∧ strata`. -/
-theorem f_leaf (h2 : N8ZeroSplit) (h3 : OrthSplitPar) (hres : ParRes) (F : S0xFac 9 s0x_S24 x)
-    {s t : ℝ} (C : A41f2.FCtx x F s t) (hns : ¬ Gen.SplitAny F) : False :=
-  pg_false h2 h3 hres F (FEndPg.pgCtx_of_fctx F C (SwOpen.swOpen38 x F s t C)) hns
-
 end Minimality.A48

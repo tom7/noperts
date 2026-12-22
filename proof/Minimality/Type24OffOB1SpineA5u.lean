@@ -14,7 +14,6 @@ which on S3 is a different locus (x6 vs x2); `spa5b_S3f` needs the mirror of `hv
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -45,18 +44,6 @@ theorem tilt_mirror' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (B D : ℝ³
     refine robUniLex_reflect' 4 ?_
     convert hc using 2 with i
     simp only [Function.comp_apply, hr3, n3]
-
-/-- Adjacent S2 pair for the mirrored shape gives one for the original (same test vectors). -/
-theorem adj_mirror' (x : Fin 7 → ℝ³) (B D : ℝ³) (h : Q45S2AdjJ0 (x ∘ pi24) B D) : Q45S2AdjJ0 x B D := by
-  obtain ⟨i, h1, h2⟩ := h
-  have e : (2 - i) + 1 = 3 - i := by ring
-  have e2 : 3 - (i + 1) = 2 - i := by ring
-  rw [q_comp, q_comp, e2] at h1 h2
-  have k : ∀ (a b B : ℝ³), ⟪a - b, B⟫ = -⟪b - a, B⟫ := fun a b B => by
-    rw [← inner_neg_left, neg_sub]
-  refine ⟨2 - i, ?_, ?_⟩
-  · rw [e, k, h1, neg_zero]
-  · rw [e, k, h2, neg_zero]
 
 /-- `¬ S2` locus mirror, direction pair `(B, D)` fixed. -/
 theorem s2_mirror' (x : Fin 7 → ℝ³) (B D : ℝ³)
@@ -126,7 +113,6 @@ theorem spa5d_resJ0dF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0dF F t)
     Q45S2AdjJ0 x (x 3 - x 5) (x 5 - x 0) ∨ Gen.LexAny F :=
   spa5d_resJ0dU hF.1.1 hv' hdec hs h4 h5 hω b1 b4
 
-
 /-- **`x2` directly over `x5` along `N3` is the adjacent S2 pair `52`** (job J0D-HV): the rim difference `x5 - x2` is a
 multiple of `N3`, which is orthogonal to the face plane `0345`. -/
 theorem s2adj52_of_N3 (F : S0xFac 9 s0x_S24 x) {h : ℝ} (hh : x 2 - x 5 = h • F.N 3) :
@@ -140,19 +126,6 @@ theorem s2adj52_of_N3 (F : S0xFac 9 s0x_S24 x) {h : ℝ} (hh : x 2 - x 5 = h •
   · have : x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) := by abel
     rw [this, inner_sub_right, c3, c5]; ring
   · rw [c5]; ring
-
-/-- **`x6` directly over `x4` along `N3` is the adjacent S2 pair `64`** (mirror of `s2adj52_of_N3`). -/
-theorem s2adj64_of_N3 (F : S0xFac 9 s0x_S24 x) {h : ℝ} (hh : x 6 - x 4 = h • F.N 3) :
-    Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) := by
-  obtain ⟨c3, c4, c5⟩ := type24_quad_coplanar F
-  have e : quad (x 6) (x 4) (x 5) (x 2) 0 - quad (x 6) (x 4) (x 5) (x 2) (0 + 1) = h • F.N 3 := by
-    have q0 : quad (x 6) (x 4) (x 5) (x 2) 0 = x 6 := rfl
-    have q1 : quad (x 6) (x 4) (x 5) (x 2) (0 + 1) = x 4 := rfl
-    rw [q0, q1, hh]
-  refine ⟨0, ?_, ?_⟩ <;> rw [e, real_inner_smul_left]
-  · have : x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) := by abel
-    rw [this, inner_sub_right, c3, c4]; ring
-  · rw [c4]; ring
 
 /-- **The `J0d` residue without the special-position hypothesis**: `spa5d_resJ0dF`, with `x2` over `x5` along `N3`
 sent to the adjacent pair `52` (`s2adj52_of_N3`). -/

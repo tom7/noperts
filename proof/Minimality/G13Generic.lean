@@ -85,33 +85,4 @@ theorem tieNoAlt_of_weak {x : Fin 7 → ℝ³} (h : G13WeakNoAlt x) : G13TieNoAl
     unfold zA; rw [inner_sub_left] at this; linarith
   exact h ⟨key _ _ a, key _ _ b, key _ _ c⟩
 
-/-- Target 3: the generic part of `ChainTailG13_leaf2`: branch b1 with `LC012Fail x`. -/
-theorem g13_generic {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hCR : CoreRestDomain x F s t)
-    (hf4 : 0 < ⟪F.N 4, V012 x⟫) (hf7 : ⟪F.N 7, V012 x⟫ < 0)
-    (hfail : LC012Fail x F)
-    (hN8 : G13N8b1 x F) (hW : G13WeakNoAlt x) (hM : G13NoTwoMax5Hyp x F) :
-    IsRupert (univ.image x) := by
-  have hC : CbarIn x := cbarIn_of_coreRestDomain hCR
-  have hch := chamber24_of_hole hCR
-  obtain ⟨hO, _, _, _, hs, ht, hx3, _⟩ := hCR
-  have hbq : Yf x 4 1 ≤ Yf x 3 1 := by
-    have := hch.noCell.1.2.2.2.1
-    have hq := hch.cham.qb
-    simp only [Minimality.NoCell24.cfgY, Minimality.NoCell24.Cfg.q] at this
-    simp only [Yf]; linarith
-  have hfr : Yf x 5 2 ≤ Yf x 3 2 := by
-    have := hch.noCell.1.2.2.2.2.1
-    have hq := hch.cham.qc
-    simp only [Minimality.NoCell24.cfgY, Minimality.NoCell24.Cfg.r] at this
-    simp only [Yf]; linarith
-  have hc := c_gt_one_of_b1_fail F hs ht hch.hst hx3 hbq hfr hO hf4 hf7 hfail hN8
-  have hF2 := g13F2_of_b1 F hf4
-  have h02 : LPA x (x 2 - x 0) := by
-    refine Or.inl ?_
-    have : ⟪x 0 - x 2, uViewA x⟫ < 0 := hF2
-    rw [inner_sub_left] at this ⊢; linarith
-  refine g13_viewA_rupert_all' F hC hc hF2 (fun _ => noAlt_of_weak hW) (tieNoAlt_of_weak hW)
-    (fun h => a349_noTwoMax5 ht hch.hst hx3 h02 (hM h).1 (hM h).2)
-
 end Minimality.G13Generic

@@ -219,14 +219,6 @@ theorem e26ViewOK_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 
       (lexLt3_of_thd l50 (f2 5 0 (by decide) (by decide)) k50)
       (lexLt3_of_fst (by show ⟪x 3, x 2 - x 6⟫ < ⟪x 0, x 2 - x 6⟫; linarith))
 
-/-- **The mirror form** (the e26 view of `π24 x` on `t = 1` and the mirror tie `⟪x 6 - x 2, e4⟫ = 0`). -/
-theorem e26ViewOK_sym_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : t = 1) (hs0 : 0 < s)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 (x ∘ Sym.pi24))
-    (h : E26Cond (Sym.sym24 F)) : E26ViewOK (Sym.sym24 F) := by
-  refine e26ViewOK_of (Sym.sym24 F) (s := t) (t := s) ht hs0 ?_ hT h
-  simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_3, Sym.pi24_4, Sym.pi24_5]
-  rw [hdec]; abel
-
 /-! ### The residue after the e26 views -/
 
 /-- `Q45ResSTD` where neither e26 view applies. -/
@@ -246,20 +238,6 @@ theorem q45_resS_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTD F s t
   · exact Or.inl (lexAny_of_e26View_sym F hB)
   exact Or.inr ⟨h, hA, hB⟩
 
-/-- **What is left on `s = 1`, `TBs1`**: a residue point there fails one of the e26 sign conditions (`e26ViewOK_of`);
-mirror: on `t = 1` and the mirror tie, the mirror conditions fail. -/
-theorem not_e26Cond_of_resS (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : Q45ResSTS F s t) :
-    (s = 1 → Q45TieLocusBs1 x → ¬ E26Cond F) ∧
-      (t = 1 → Q45TieLocusBs1 (x ∘ Sym.pi24) → ¬ E26Cond (Sym.sym24 F)) :=
-  ⟨fun hs hT hC => h.2.1 (e26ViewOK_of F hs ht0 hdec hT hC),
-    fun ht hT hC => h.2.2 (e26ViewOK_sym_of F ht hs0 hdec hT hC)⟩
-
-/-- `Q45ResWS ⊆ Q45ResWD`. -/
-theorem q45ResWD_of_S {F : S0xFac 9 s0x_S24 x} (h : Q45ResWS F) : Q45ResWD F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  exact ⟨s, t, hs, ht, hst, hd, h.1⟩
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWS`. -/
 theorem q45_resS (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWS F := by
@@ -270,40 +248,6 @@ theorem q45_resS (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
   · rcases q45_resS_local F h with h | h
     · exact Or.inl h
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the e26 views, Rupert form**: `OpenSpecialD` with `Q45ResWS` in place of
-`Q45ResWD`. -/
-def OpenSpecialS : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWS F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialD → OpenSpecialS` (`q45ResWD_of_S`). -/
-theorem openSpecialS_of_openSpecialD (h : OpenSpecialD) : OpenSpecialS :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWD_of_S hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialS`. -/
-theorem hole24_offOB1_S {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialS) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resS F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (after the e26 views) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_S (h1 : OpenOB1) (h2 : OpenSpecialS) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_S hH hO h2
 
 end E26
 

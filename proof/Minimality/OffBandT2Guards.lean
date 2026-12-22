@@ -24,38 +24,16 @@ open Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.ResidueR
   Minimality.T24.TailCerts Minimality.T24.Sym Minimality.TailSplit Minimality.TailK2Close
   Minimality.TailK2Wire Minimality.TailLam2Split Minimality.TailFlipFacet Minimality.OffBandWlog
   Minimality.CoverOB1 Minimality.HeadMirrorMid Minimality.T24.Corner Minimality.Frame Minimality.H21
-  Minimality.T24.Stmt Minimality.TailWire Minimality.T24.ChamberAssembly
-  Minimality.EdgeTilt Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.TailMirror Minimality.OpenSeven
-  Minimality.TailAssembly Minimality.T24.M4 Minimality.TailEVT
-  Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape Minimality.OffBandTies
+  Minimality.T24.Stmt Minimality.TailWire Minimality.T24.ChamberAssembly Minimality.EdgeTilt
+  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
+  Minimality.MidAssembly Minimality.TailMirror Minimality.OpenSeven Minimality.T24.M4
+  Minimality.TailEVT Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape
+  Minimality.OffBandTies
 
 /-! ## (1) A291 identities (all ring) -/
 
 section ids
 variable (a b c d e f s t : ℝ)
-
-/-- (I-s1): `(1 - s) n7(x5) + s sig = (s + t - 1) gdet_mirror`. -/
-theorem id_s1 :
-    let p := 1 + s*(a-1) + t*(d-1); let q := s*b + t*e; let r := s*c + t*f
-    (1 - s) * (-(q + r - 1) * d + p * (e + f - 1)) +
-      s * ((s-1)*((e-1)*(a+c-1) - b*(d+f)) + t*((c-1)*(d+e-1) - f*(a+b))) =
-      (s + t - 1) * ((r - 1) * (d + e - 1) - f * (p + q)) := by
-  intro p q r; simp only [p, q, r]; ring
-
-/-- `Gamma_46 = -r X + f gdet_tail`. -/
-theorem id_gam :
-    let p := 1 + s*(a-1) + t*(d-1); let q := s*b + t*e; let r := s*c + t*f
-    b * (d*r - f*p) + (a+c-1) * (r*(1-e) - f*(1-q)) =
-      -r * ((e-1)*(a+c-1) - b*(d+f)) + f * ((q-1)*(a+c-1) - b*(p+r)) := by
-  intro p q r; simp only [p, q, r]; ring
-
-/-- (I-R5b): `W f1 + p be = r d5`. -/
-theorem id_r5b :
-    let p := 1 + s*(a-1) + t*(d-1); let q := s*b + t*e; let r := s*c + t*f
-    (q + r - 1) * (d*r - f*p) + p * (r*(1-e) - f*(1-q)) =
-      r * ((d*r - f*p) - (p*(e-1) - d*(q-1))) := by
-  intro p q r; simp only [p, q, r]; ring
 
 /-- (I-R5c) with `sigma = 0` not yet used. -/
 theorem id_r5c :
@@ -66,43 +44,9 @@ theorem id_r5c :
           f * (a*q - b*p - (a*(1-r) - p*(1-c)))) := by
   intro p q r; simp only [p, q, r]; ring
 
-/-- (I-H54), vector form: `(-be)(Y2 - Y5) + (e - 1) R5 = f (-g6, 0, be)`, so
-`(-be) P4 + (e-1) L5 = f <Y3 - Y4, (-g6, 0, be)>_G` for every `G`. -/
-theorem id_h54 :
-    let p := 1 + s*(a-1) + t*(d-1); let q := s*b + t*e; let r := s*c + t*f
-    let be := r*(1-e) - f*(1-q); let f1 := d*r - f*p; let g6 := p*(e-1) - d*(q-1)
-    (-be) * (0 - d) + (e-1) * f1 = f * (-g6) ∧ (-be) * (1 - e) + (e-1) * (-be) = 0 ∧
-      (-be) * (0 - f) + (e-1) * 0 = f * be := by
-  intro p q r be f1 g6; simp only [p, q, r, be, f1, g6]; refine ⟨by ring, by ring, by ring⟩
-
-/-- The four `g6` factorizations of A291 1A. -/
-theorem id_w0 :
-    let p := 1 + s*(a-1) + t*(d-1); let q := s*b + t*e; let r := s*c + t*f
-    let be := r*(1-e) - f*(1-q); let f1 := d*r - f*p; let g6 := p*(e-1) - d*(q-1)
-    p*(q-e) - (q-1)*(p-d) = -g6 ∧ f1*(e-1) + d*be = -f*g6 ∧ -p*be - (q-1)*f1 = r*g6 := by
-  intro p q r be f1 g6; simp only [p, q, r, be, f1, g6]; refine ⟨by ring, by ring, by ring⟩
-
-/-- A291 3B(ii): `(s-1)(q d - p(e-1)) + s sig = (s c - 1)(t d + (s+t-1)(e-1)) - s f((s+t-1) b + t a)`. -/
-theorem id_qd :
-    let p := 1 + s*(a-1) + t*(d-1); let q := s*b + t*e
-    (s-1)*(q*d - p*(e-1)) + s*((s-1)*((e-1)*(a+c-1) - b*(d+f)) + t*((c-1)*(d+e-1) - f*(a+b))) =
-      (s*c - 1)*(t*d + (s+t-1)*(e-1)) - s*f*((s+t-1)*b + t*a) := by
-  intro p q; simp only [p, q]; ring
-
 end ids
 
 /-! ## (2) `s > 1` on T2 -/
-
-/-- Pure form of A291 Cor. 2.2: `n7(x5) < 0`, `gdet_mirror > 0`, `sig = 0` give `s > 1`. -/
-theorem s_gt_one_alg {a b c d e f s t : ℝ} (hst : 0 < s + t - 1)
-    (hn7 : -((s*b + t*e) + (s*c + t*f) - 1) * d + (1 + s*(a-1) + t*(d-1)) * (e + f - 1) < 0)
-    (hgm : 0 < ((s*c + t*f) - 1) * (d + e - 1) - f * ((1 + s*(a-1) + t*(d-1)) + (s*b + t*e)))
-    (hσ : (s-1)*((e-1)*(a+c-1) - b*(d+f)) + t*((c-1)*(d+e-1) - f*(a+b)) = 0) : 1 < s := by
-  have h := id_s1 a b c d e f s t
-  simp only at h
-  rw [hσ, mul_zero, add_zero] at h
-  by_contra hn; push Not at hn
-  linarith only [h, mul_nonneg (sub_nonneg.2 hn) (neg_nonneg.2 hn7.le), mul_pos hst hgm]
 
 /-- Lean-wired: `s > 1` on T2 (from `tie_data`; strict `<N2, x6 - x3> > 0` from `g' < 0`). -/
 theorem s_gt_one_T2 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
@@ -219,23 +163,5 @@ theorem l5_guards (hb : 0 < b) (hf : 0 < f) (hr : 0 < s*c + t*f)
 end l5
 
 /-! ## (5) Gap -/
-
-/-- `OffBandETieLow` with the derived `1 < s` as an extra hypothesis. -/
-def OffBandETieLowS1 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) < 0 →
-      sigma542 F ≤ tau542 F → sigma542 F = 0 → F.f 4 (x 5) ≤ F.f 4 (x 2) →
-      ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ → ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ →
-      ⟪x 5, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ → ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ →
-      ((⟪x 4, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 2, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) ∨
-        (⟪x 5, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ ∧ ⟪x 6, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) ∨
-        (⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫ ∧ ⟪x 4, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫ ∧
-          ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫)) → 1 < s →
-      IsRupert (univ.image x)
-
-theorem offBandETieLow_of_s1 (h : OffBandETieLowS1) : OffBandTies.OffBandETieLow := by
-  intro x F s t hdom hT h0 hL hC hLD hg' hst hσ hb h02 h46 h52 h06 hpat
-  exact h x F s t hdom hT h0 hL hC hLD hg' hst hσ hb h02 h46 h52 h06 hpat (s_gt_one_T2 hdom hT hg' hσ)
 
 end Minimality.OffBandT2Guards

@@ -4,7 +4,6 @@ public import Minimality.G11bT3Small
 public import Minimality.G12CellLetters
 public import Minimality.OffBandT2Signs
 public import Minimality.G13Letter635
-public import Minimality.LongestEdge
 
 @[expose] public section
 
@@ -31,82 +30,9 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.T24.Corner Minimality.T24.Kenobi Minimality.T24.Z0 Minimality.RimCell
   Minimality.G11bT3Letter Minimality.G11bT3Small Minimality.G12CellLetters Minimality.G13Letter635
-  Minimality.LongestEdge Minimality.OffBandT2Signs
+  Minimality.OffBandT2Signs
 
 /-! ### 3. Foot-inside from the obtuse angle at 0, and the V046 / V025 bridge -/
-
-theorem lam460_of_obtuse {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (h : ⟪x 4 - x 0, x 6 - x 0⟫ ≤ 0) :
-    0 < footLam (x 4) (x 6) (x 0) ∧ footLam (x 4) (x 6) (x 0) < 1 := by
-  have hinj := Minimality.H24.SAT.inj_of_fac F
-  exact lam_of_obtuse_apex h (hinj.ne (by decide)) (hinj.ne (by decide))
-
-theorem lam250_of_obtuse {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (h : ⟪x 2 - x 0, x 5 - x 0⟫ ≤ 0) :
-    0 < footLam (x 2) (x 5) (x 0) ∧ footLam (x 2) (x 5) (x 0) < 1 := by
-  have hinj := Minimality.H24.SAT.inj_of_fac F
-  exact lam_of_obtuse_apex h (hinj.ne (by decide)) (hinj.ne (by decide))
-
-/-- `<N3, V046> = lam * f3(x6)` with `V046 = footVec (x 0) (x 6) (x 4)` (the mirror of `V025`). -/
-theorem n3_v046 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 3, footVec (x 0) (x 6) (x 4)⟫ = footLam (x 0) (x 6) (x 4) * F.f 3 (x 6) := by
-  rw [innerFoot_gen, F.zero 3 0 (by decide), F.zero 3 4 (by decide)]; ring
-
-theorem n3_v025 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 3, footVec (x 0) (x 2) (x 5)⟫ = footLam (x 0) (x 2) (x 5) * F.f 3 (x 2) := by
-  rw [innerFoot_gen, F.zero 3 0 (by decide), F.zero 3 5 (by decide)]; ring
-
-/-- **Bridge (A418)**: `N3 . V046 > 0` iff the angle at 0 of the triangle 0-4-6 is obtuse. -/
-theorem n3_v046_pos_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    0 < ⟪F.N 3, footVec (x 0) (x 6) (x 4)⟫ ↔ ⟪x 0 - x 4, x 0 - x 6⟫ < 0 := by
-  have hinj := Minimality.H24.SAT.inj_of_fac F
-  have hD : 0 < ⟪x 0 - x 6, x 0 - x 6⟫ :=
-    real_inner_self_pos.2 (sub_ne_zero.2 (hinj.ne (by decide)))
-  have hf : F.f 3 (x 6) < 0 := F.neg 3 6 (by decide)
-  rw [n3_v046, footLam]
-  constructor
-  · intro h
-    by_contra hc; push Not at hc
-    have : 0 ≤ ⟪x 0 - x 4, x 0 - x 6⟫ / ⟪x 0 - x 6, x 0 - x 6⟫ := div_nonneg hc hD.le
-    nlinarith
-  · intro h
-    have : ⟪x 0 - x 4, x 0 - x 6⟫ / ⟪x 0 - x 6, x 0 - x 6⟫ < 0 := div_neg_of_neg_of_pos h hD
-    nlinarith
-
-theorem n3_v025_pos_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    0 < ⟪F.N 3, footVec (x 0) (x 2) (x 5)⟫ ↔ ⟪x 0 - x 5, x 0 - x 2⟫ < 0 := by
-  have hinj := Minimality.H24.SAT.inj_of_fac F
-  have hD : 0 < ⟪x 0 - x 2, x 0 - x 2⟫ :=
-    real_inner_self_pos.2 (sub_ne_zero.2 (hinj.ne (by decide)))
-  have hf : F.f 3 (x 2) < 0 := F.neg 3 2 (by decide)
-  rw [n3_v025, footLam]
-  constructor
-  · intro h
-    by_contra hc; push Not at hc
-    have : 0 ≤ ⟪x 0 - x 5, x 0 - x 2⟫ / ⟪x 0 - x 2, x 0 - x 2⟫ := div_nonneg hc hD.le
-    nlinarith
-  · intro h
-    have : ⟪x 0 - x 5, x 0 - x 2⟫ / ⟪x 0 - x 2, x 0 - x 2⟫ < 0 := div_neg_of_neg_of_pos h hD
-    nlinarith
-
-/-- Obtuse at 0 in 0-4-6 (strict) gives the letter's foot-inside. -/
-theorem lam460_of_n3_v046 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (h : 0 < ⟪F.N 3, footVec (x 0) (x 6) (x 4)⟫) :
-    0 < footLam (x 4) (x 6) (x 0) ∧ footLam (x 4) (x 6) (x 0) < 1 := by
-  refine lam460_of_obtuse F ?_
-  have := (n3_v046_pos_iff F).1 h
-  have e : ⟪x 4 - x 0, x 6 - x 0⟫ = ⟪x 0 - x 4, x 0 - x 6⟫ := by
-    rw [← inner_neg_neg]; simp
-  linarith
-
-theorem lam250_of_n3_v025 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (h : 0 < ⟪F.N 3, footVec (x 0) (x 2) (x 5)⟫) :
-    0 < footLam (x 2) (x 5) (x 0) ∧ footLam (x 2) (x 5) (x 0) < 1 := by
-  refine lam250_of_obtuse F ?_
-  have := (n3_v025_pos_iff F).1 h
-  have e : ⟪x 2 - x 0, x 5 - x 0⟫ = ⟪x 0 - x 5, x 0 - x 2⟫ := by
-    rw [← inner_neg_neg]; simp [real_inner_comm]
-  linarith
 
 /-! ### 1. Automatic signs of f4(4,6,0) -/
 
@@ -142,41 +68,6 @@ theorem n7_pos460 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hFC : ¬ Facet
   · refine Or.inr ⟨hn, ?_⟩
     rw [F.inner_sub, F.zero 7 6 (by decide)]
     have := F.neg 7 1 (by decide); linarith
-
-/-- `[N5 identity]`: `<N5, m> = D5(0) (1 - (1-lam) a)` with `D5(0) = -f5(x0) > 0`, `a = Yf x 4 0`. -/
-theorem n5_460_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 5, footVec (x 4) (x 6) (x 0)⟫ =
-      (-F.f 5 (x 0)) * (1 - (1 - footLam (x 4) (x 6) (x 0)) * Yf x 4 0) := by
-  have hE := frameE_det_ne_of_fac F
-  rw [innerFoot_gen, F.zero 5 6 (by decide), f5_frame F hE 4]
-  ring
-
-theorem n5_460_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (h0 : 0 < footLam (x 4) (x 6) (x 0)) (h1 : footLam (x 4) (x 6) (x 0) < 1)
-    (ha : Yf x 4 0 ≤ 1) : 0 < ⟪F.N 5, footVec (x 4) (x 6) (x 0)⟫ := by
-  rw [n5_460_eq]
-  have hD : 0 < -F.f 5 (x 0) := by have := F.neg 5 0 (by decide); linarith
-  refine mul_pos hD ?_
-  nlinarith
-
-/-- Depth ties: `z4 = z6` and `z0 = z6 - |m|^2`. -/
-theorem z4_eq_z6 {x : Fin 7 → ℝ³}
-    (h0 : 0 < footLam (x 4) (x 6) (x 0)) :
-    ⟪x 4, footVec (x 4) (x 6) (x 0)⟫ = ⟪x 6, footVec (x 4) (x 6) (x 0)⟫ := by
-  have : x 4 ≠ x 6 := by
-    intro h; rw [h] at h0; simp [footLam] at h0
-  exact footVec_tie this
-
-theorem z0_eq_460 {x : Fin 7 → ℝ³}
-    (h0 : 0 < footLam (x 4) (x 6) (x 0)) :
-    ⟪x 0, footVec (x 4) (x 6) (x 0)⟫ =
-      ⟪x 6, footVec (x 4) (x 6) (x 0)⟫ - ⟪footVec (x 4) (x 6) (x 0), footVec (x 4) (x 6) (x 0)⟫ := by
-  have e : x 0 - x 6 = -(footVec (x 4) (x 6) (x 0)) + (1 - footLam (x 4) (x 6) (x 0)) • (x 4 - x 6) := by
-    rw [footVec_eq]; module
-  have h46 := z4_eq_z6 h0
-  have := congrArg (fun v => ⟪v, footVec (x 4) (x 6) (x 0)⟫) e
-  simp only [inner_sub_left, inner_add_left, inner_neg_left, real_inner_smul_left] at this
-  nlinarith [this]
 
 /-! ### 2. Closer for f4(4,6,0) -/
 
@@ -257,37 +148,6 @@ theorem rupert_f4_460 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hFC : ¬ F
     (h : Res460 F) : IsRupert (univ.image x) :=
   isRupert_of_LCRows F (by decide) (by decide) (by decide) (lcRows_f4_460 F hFC h0 h1 h)
 
-/-- Under `a = Yf x 4 0 <= 1`, `N5 > 0` is automatic: only the two `N5 > 0` cases remain. -/
-theorem lcRows_f4_460_a_le_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hFC : ¬ FacetCellF F)
-    (h0 : 0 < footLam (x 4) (x 6) (x 0)) (h1 : footLam (x 4) (x 6) (x 0) < 1)
-    (ha : Yf x 4 0 ≤ 1)
-    (h : (⟪F.N 6, footVec (x 4) (x 6) (x 0)⟫ < 0 ∧
-        IsCyclicUnimodal (skipAt (fun i => ⟪x (rim2_2 i), footVec (x 4) (x 6) (x 0)⟫) 0)) ∨
-      (0 < ⟪F.N 6, footVec (x 4) (x 6) (x 0)⟫ ∧
-        IsCyclicUnimodal (skipAt (fun i => ⟪x (rim2_4 i), footVec (x 4) (x 6) (x 0)⟫) 0))) :
-    LCRows F 4 4 6 0 := by
-  have n5 := n5_460_pos F h0 h1 ha
-  refine lcRows_f4_460 F hFC h0 h1 ?_
-  rcases h with ⟨n6, hu⟩ | ⟨n6, hu⟩
-  · exact Or.inr (Or.inr (Or.inl ⟨n5, n6, hu⟩))
-  · exact Or.inr (Or.inr (Or.inr ⟨n5, n6, hu⟩))
-
-/-- The new residue implies the existing `ResL2` of `G11bT3Letter`. -/
-theorem resL2_of_res460 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hFC : ¬ FacetCellF F)
-    (h0 : 0 < footLam (x 4) (x 6) (x 0)) (h1 : footLam (x 4) (x 6) (x 0) < 1)
-    (h : Res460 F) : ResL2 F := by
-  have n7 := n7_pos460 F hFC h0 h1
-  refine ⟨h0, h1, ?_⟩
-  rcases h with ⟨n5, n6, d1, d2, d3⟩ | ⟨n5, n6, hu⟩ | ⟨n5, n6, hu⟩ | ⟨n5, n6, hu⟩
-  · exact Or.inl (case460 F {7} (by decide) cyc460_pp
-      (Or.inr ⟨by decide, n5⟩) (Or.inr ⟨by decide, n6⟩) (Or.inl ⟨by decide, n7⟩) (uni3 _ d1 d2 d3))
-  · exact Or.inr (Or.inr (Or.inl (case460 F {6, 7} (by decide) cyc460_pm
-      (Or.inr ⟨by decide, n5⟩) (Or.inl ⟨by decide, n6⟩) (Or.inl ⟨by decide, n7⟩) hu)))
-  · exact Or.inr (Or.inl (case460 F {5, 7} (by decide) cyc460_mp
-      (Or.inl ⟨by decide, n5⟩) (Or.inr ⟨by decide, n6⟩) (Or.inl ⟨by decide, n7⟩) hu))
-  · exact Or.inr (Or.inr (Or.inr (case460 F {5, 6, 7} (by decide) cyc460_mm
-      (Or.inl ⟨by decide, n5⟩) (Or.inl ⟨by decide, n6⟩) (Or.inl ⟨by decide, n7⟩) hu)))
-
 /-! ### Mirror letter f2(2,5,0): facet 2 = {0,2,5}, chord 2-5, apex 0 -/
 
 def rimA2_3 : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]
@@ -327,38 +187,6 @@ theorem n7_pos250 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hFC : ¬ Facet
   · refine Or.inr ⟨n2.le, ?_⟩
     rw [F.inner_sub, F.zero 2 2 (by decide)]
     have := F.neg 2 1 (by decide); linarith
-
-/-- `<N5, m> = D5(0) (1 - lam d)` with `d = Yf x 5 0`. -/
-theorem n5_250_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 5, footVec (x 2) (x 5) (x 0)⟫ =
-      (-F.f 5 (x 0)) * (1 - footLam (x 2) (x 5) (x 0) * Yf x 5 0) := by
-  have hE := frameE_det_ne_of_fac F
-  rw [innerFoot_gen, F.zero 5 2 (by decide), f5_frame F hE 5]
-  ring
-
-theorem n5_250_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (h0 : 0 < footLam (x 2) (x 5) (x 0)) (h1 : footLam (x 2) (x 5) (x 0) < 1)
-    (hd : Yf x 5 0 ≤ 1) : 0 < ⟪F.N 5, footVec (x 2) (x 5) (x 0)⟫ := by
-  rw [n5_250_eq]
-  have hD : 0 < -F.f 5 (x 0) := by have := F.neg 5 0 (by decide); linarith
-  refine mul_pos hD ?_
-  nlinarith
-
-theorem z2_eq_z5 {x : Fin 7 → ℝ³} (h0 : 0 < footLam (x 2) (x 5) (x 0)) :
-    ⟪x 2, footVec (x 2) (x 5) (x 0)⟫ = ⟪x 5, footVec (x 2) (x 5) (x 0)⟫ := by
-  have : x 2 ≠ x 5 := by
-    intro h; rw [h] at h0; simp [footLam] at h0
-  exact footVec_tie this
-
-theorem z0_eq_250 {x : Fin 7 → ℝ³} (h0 : 0 < footLam (x 2) (x 5) (x 0)) :
-    ⟪x 0, footVec (x 2) (x 5) (x 0)⟫ =
-      ⟪x 5, footVec (x 2) (x 5) (x 0)⟫ - ⟪footVec (x 2) (x 5) (x 0), footVec (x 2) (x 5) (x 0)⟫ := by
-  have e : x 0 - x 5 = -(footVec (x 2) (x 5) (x 0)) + (1 - footLam (x 2) (x 5) (x 0)) • (x 2 - x 5) := by
-    rw [footVec_eq]; module
-  have h25 := z2_eq_z5 h0
-  have := congrArg (fun v => ⟪v, footVec (x 2) (x 5) (x 0)⟫) e
-  simp only [inner_sub_left, inner_add_left, inner_neg_left, real_inner_smul_left] at this
-  nlinarith [this]
 
 theorem cyc250_pp : S0xCycUD s0x_S24 rimA2_1 ({6} ∪ {7}) (Finset.univ \ ({6} ∪ {7})) := by decide
 theorem cyc250_pm : S0xCycUD s0x_S24 rimA2_3 ({6} ∪ {7, 8}) (Finset.univ \ ({6} ∪ {7, 8})) := by decide
@@ -434,32 +262,6 @@ theorem rupert_f2_250 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hFC : ¬ F
     (h0 : 0 < footLam (x 2) (x 5) (x 0)) (h1 : footLam (x 2) (x 5) (x 0) < 1)
     (h : Res250 F) : IsRupert (univ.image x) :=
   isRupert_of_LCRows F (by decide) (by decide) (by decide) (lcRows_f2_250 F hFC h0 h1 h)
-
-/-- Under `d = Yf x 5 0 <= 1`, `N5 > 0` is automatic. -/
-theorem lcRows_f2_250_d_le_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hFC : ¬ FacetCellF F)
-    (h0 : 0 < footLam (x 2) (x 5) (x 0)) (h1 : footLam (x 2) (x 5) (x 0) < 1)
-    (hd : Yf x 5 0 ≤ 1)
-    (h : (⟪F.N 8, footVec (x 2) (x 5) (x 0)⟫ < 0 ∧
-        IsCyclicUnimodal (skipAt (fun i => ⟪x (rimA2_2 i), footVec (x 2) (x 5) (x 0)⟫) 0)) ∨
-      (0 < ⟪F.N 8, footVec (x 2) (x 5) (x 0)⟫ ∧
-        IsCyclicUnimodal (skipAt (fun i => ⟪x (rimA2_4 i), footVec (x 2) (x 5) (x 0)⟫) 0))) :
-    LCRows F 2 2 5 0 := by
-  have n5 := n5_250_pos F h0 h1 hd
-  refine lcRows_f2_250 F hFC h0 h1 ?_
-  rcases h with ⟨n8, hu⟩ | ⟨n8, hu⟩
-  · exact Or.inr (Or.inr (Or.inl ⟨n5, n8, hu⟩))
-  · exact Or.inr (Or.inr (Or.inr ⟨n5, n8, hu⟩))
-
-/-- The mirror residue implies the existing `ResA2` (two of its rims) when `N5, N8` are in the two cases of it. -/
-theorem resA2_of_res250_pp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hFC : ¬ FacetCellF F)
-    (h0 : 0 < footLam (x 2) (x 5) (x 0)) (h1 : footLam (x 2) (x 5) (x 0) < 1)
-    (n5 : ⟪F.N 5, footVec (x 2) (x 5) (x 0)⟫ < 0) (n8 : ⟪F.N 8, footVec (x 2) (x 5) (x 0)⟫ < 0)
-    (d1 : ⟪x 5, footVec (x 2) (x 5) (x 0)⟫ ≠ ⟪x 3, footVec (x 2) (x 5) (x 0)⟫)
-    (d2 : ⟪x 5, footVec (x 2) (x 5) (x 0)⟫ ≠ ⟪x 6, footVec (x 2) (x 5) (x 0)⟫)
-    (d3 : ⟪x 3, footVec (x 2) (x 5) (x 0)⟫ ≠ ⟪x 6, footVec (x 2) (x 5) (x 0)⟫) : ResA2 F := by
-  have n7 := n7_pos250 F hFC h0 h1
-  exact ⟨h0, h1, Or.inl (case250 F {7} (by decide) cyc250_pp
-      (Or.inr ⟨by decide, n5⟩) (Or.inl ⟨by decide, n7⟩) (Or.inr ⟨by decide, n8⟩) (uni3 _ d1 d2 d3))⟩
 
 /-! ### Wrappers under `CoreRestDomain` -/
 

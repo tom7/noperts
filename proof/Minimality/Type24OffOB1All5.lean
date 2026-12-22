@@ -171,7 +171,6 @@ theorem lexAny_of_offzZ2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     [[(0, 1, 0, .neg)], [(1, 6, 0, .neg)], [(3, 6, 0, .neg)], [(5, 3, 0, .neg)], [(5, 0, 0, .neg)]]
     ⟨r01, r16, h36, g.1, h50⟩ [] trivial [] trivial (by decide)
 
-
 /-! ## `J64GL4`: the `R25z` corner without the two view classes -/
 
 /-- **`J64GL3` with `R25z` narrowed** (premises as `J64GL`): on `R25z` (`2 ~ 5` and `2 ~ 6` along `u0`) neither
@@ -200,15 +199,6 @@ theorem offz_GL4_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL3 
   · exact Or.inr (Or.inl h2)
   · exact Or.inr (Or.inr h3)
 
-/-- [PROVED] `J64GL4 ⊆ J64GL3` (no hypotheses). -/
-theorem offz_GL3_of4 {F : S0xFac 9 s0x_S24 x} (h : J64GL4 F) : J64GL3 F := by
-  intro h4 h5 hra ha4 ha5 hw hv2 hv3
-  rcases h h4 h5 hra ha4 ha5 hw hv2 hv3 with ⟨h25, hb | ⟨hz, -, -⟩⟩ | h2 | h3
-  · exact Or.inl ⟨h25, Or.inl hb⟩
-  · exact Or.inl ⟨h25, Or.inr hz⟩
-  · exact Or.inr (Or.inl h2)
-  · exact Or.inr (Or.inr h3)
-
 /-- `J64GL4` on both sides (the `64` tie and, through `π24`, the `52` tie). -/
 def J64RightG4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL4 F ∧ J64GL4 (Sym.sym24 F)
@@ -216,10 +206,6 @@ def J64RightG4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 /-- [PROVED] **Without a lex cell, `J64RightG3 ⊆ J64RightG4`**. -/
 theorem offz_rightG4_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG3 F) : J64RightG4 F :=
   ⟨offz_GL4_of hL h.1, offz_GL4_of (fun h' => hL (Sym.lexAny_sym F h')) h.2⟩
-
-/-- [PROVED] `J64RightG4 ⊆ J64RightG3`. -/
-theorem offz_rightG3_of4 {F : S0xFac 9 s0x_S24 x} (h : J64RightG4 F) : J64RightG3 F :=
-  ⟨offz_GL3_of4 h.1, offz_GL3_of4 h.2⟩
 
 end OFFZ
 
@@ -239,11 +225,6 @@ theorem q45ResWAll6_of_all5 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll5 F) (hF : H
   obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
   exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, offz_rightG4_of hF.1.2.2.2.1 hG, hJ, hJs⟩, hK⟩
 
-/-- [PROVED] `Q45ResWAll6 ⊆ Q45ResWAll5` (no hypotheses). -/
-theorem q45ResWAll5_of_all6 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll6 F) : Q45ResWAll5 F := by
-  obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
-  exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, offz_rightG3_of4 hG, hJ, hJs⟩, hK⟩
-
 /-- [PROVED] Under the frame signs, `¬ OB1 x` and `HoleFull x F`, every `Q45ResWR2U` point lies in `Q45ResWAll6`. -/
 theorem q45ResWAll6_of_R2U {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
@@ -254,47 +235,8 @@ theorem q45ResWAll6_of_R2U {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x)
     (hr : Q45ResWR2U F) (hF : HoleFull x F) : Q45ResWAll6 F :=
   q45ResWAll6_of_all5 (q45ResWAll5_of_R2U hO h4 h5 b1 b2 b3 b4 hr hF) hF
 
-/-- [OPEN] **The combined off-`OB1` Prop at `Q45ResWAll6`** (equivalent: `openSpecialAll6_iff_All5`). -/
-def OpenSpecialAll6 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWAll6 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialAll6 ↔ OpenSpecialAll5`. -/
-theorem openSpecialAll6_iff_All5 : OpenSpecialAll6 ↔ OpenSpecialAll5 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWAll6_of_all5 hr hF) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWAll5_of_all6 hr) hF⟩
-
-/-- [PROVED] `OpenSpecialAll6 ↔ OpenSpecialR2U`. -/
-theorem openSpecialAll6_iff_R2U : OpenSpecialAll6 ↔ OpenSpecialR2U :=
-  openSpecialAll6_iff_All5.trans openSpecialAll5_iff_R2U
-
-/-- [PROVED] `OpenSpecialAll6 → OpenSpecialQU`. -/
-theorem openSpecialQU_of_All6 (h : OpenSpecialAll6) : OpenSpecialQU :=
-  openSpecialQU_of_All5 (openSpecialAll6_iff_All5.1 h)
-
-/-- [PROVED] Generic + combined special (`OpenSpecialAll6`) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_All6 (h1 : OpenOB1) (h2 : OpenSpecialAll6) : Open24Rupert :=
-  open24Rupert_of_split_All5 h1 (openSpecialAll6_iff_All5.1 h2)
-
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialAll6`. -/
-theorem open24Rupert_of_cellCoverEmpty28_All6 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialAll6) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_All5 hN (OSpec.openSpecialAll6_iff_All5.1 hS)
-
-/-- [PROVED] `OB1HoleCore` + `OSpec.OpenSpecialAll6` assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_ob1HoleCore_All6 (h1 : OB1HoleCore) (h2 : OSpec.OpenSpecialAll6) : Open24Rupert :=
-  open24Rupert_of_ob1HoleCore_All5 h1 (OSpec.openSpecialAll6_iff_All5.1 h2)
-
-/-- [PROVED] `OB1OpenEmpty` + `OSpec.OpenSpecialAll6` assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_ob1OpenEmpty_All6 (h1 : OB1OpenEmpty) (h2 : OSpec.OpenSpecialAll6) : Open24Rupert :=
-  open24Rupert_of_ob1OpenEmpty_All5 h1 (OSpec.openSpecialAll6_iff_All5.1 h2)
 
 end Minimality.T24.Cell

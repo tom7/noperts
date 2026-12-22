@@ -33,44 +33,9 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
 
 open Minimality.RimBridge24
 
-
-
 variable {x : Fin 7 → ℝ³}
 
 /-! ### 1. `[ID-W7-0/02/06]` and facings from `N7 . V012 > 0` -/
-
-/-- `BoxL2` from its `n_7` half (the `n_4` half is automatic under `OB1`, `CbarIn`). -/
-theorem boxL2_of_n7 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (h : 0 < ⟪F.N 7, V012 x⟫) : BoxL2 x F := by
-  refine (boxL2_iff_omega3 F hO hC).mpr ?_
-  have hk7 : 0 < -F.f 7 (x 1) := neg_pos.mpr (F.neg 7 1 (by decide))
-  rw [n7_v012_eq F] at h
-  have := pos_of_mul_pos_right h hk7.le
-  linarith
-
-/-- Mirror: `BoxR2` from `0 < (sym24 F).N 7 . V012 (x ∘ pi24)`. -/
-theorem boxR2_of_n7 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (h : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) : BoxR2 x F :=
-  boxL2_of_n7 (sym24 F) ((Minimality.T24.A19.ob1_comp_pi24 x).2 hO)
-    ((Minimality.T24.Sym.cbarIn_comp_pi24 x).2 hC) h
-
-/-- `[ID-W7-0]` for all `t` in `[0, o3]` from `N7 . V012 > 0` and its mirror. -/
-theorem w7_z0_pos_n7 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (hL : 0 < ⟪F.N 7, V012 x⟫) (hR : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) {t : ℝ}
-    (ht0 : 0 ≤ t) (htk : t ≤ omega3 x) : 0 < ⟪x 0 - x 1, w7 x t⟫ :=
-  w7_z0_pos F (boxL2_of_n7 F hO hC hL) (boxR2_of_n7 F hO hC hR) hO hC ht0 htk
-
-/-- `[ID-W7-02]`. -/
-theorem w7_z02_pos_n7 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (hL : 0 < ⟪F.N 7, V012 x⟫) (hR : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) {t : ℝ}
-    (ht0 : 0 ≤ t) (htk : t ≤ omega3 x) : ⟪x 2 - x 1, w7 x t⟫ < ⟪x 0 - x 1, w7 x t⟫ :=
-  w7_z02_pos F (boxL2_of_n7 F hO hC hL) (boxR2_of_n7 F hO hC hR) hO hC ht0 htk
-
-/-- `[ID-W7-06]`. -/
-theorem w7_z06_pos_n7 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (hL : 0 < ⟪F.N 7, V012 x⟫) (hR : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) {t : ℝ}
-    (ht0 : 0 ≤ t) (htk : t ≤ omega3 x) : ⟪x 6 - x 1, w7 x t⟫ < ⟪x 0 - x 1, w7 x t⟫ :=
-  w7_z06_pos F (boxL2_of_n7 F hO hC hL) (boxR2_of_n7 F hO hC hR) hO hC ht0 htk
 
 private theorem p3_pos' (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
   have hE := frameE_det_ne_of_fac F
@@ -271,68 +236,6 @@ theorem zlw_ne (F : S0xFac 9 s0x_S24 x) {ε : ℝ} (hε : ε ≠ 0) (t : ℝ) {i
 
 /-! ### 3. Cyclic order lemmas (any linear order) -/
 
-theorem noTwoMax5 {α : Type*} [LinearOrder α] (f : ZMod 5 → α)
-    (U1 : f 2 < f 1) (U2 : f 3 < f 4) (U3 : f 1 < f 0 ∨ f 4 < f 0) :
-    ∀ i j : ZMod 5, (f (i - 1) < f i ∧ f (i + 1) < f i) → (f (j - 1) < f j ∧ f (j + 1) < f j) →
-      j = i ∨ j = i + 1 ∨ j = i - 1 := by
-  have t : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by decide
-  have e0 : (0 : ZMod 5) - 1 = 4 := by decide
-  have e1 : (1 : ZMod 5) - 1 = 0 := by decide
-  have e2 : (2 : ZMod 5) - 1 = 1 := by decide
-  have e3 : (3 : ZMod 5) - 1 = 2 := by decide
-  have e4 : (4 : ZMod 5) - 1 = 3 := by decide
-  have f0 : (0 : ZMod 5) + 1 = 1 := by decide
-  have f1 : (1 : ZMod 5) + 1 = 2 := by decide
-  have f2 : (2 : ZMod 5) + 1 = 3 := by decide
-  have f3 : (3 : ZMod 5) + 1 = 4 := by decide
-  have f4 : (4 : ZMod 5) + 1 = 0 := by decide
-  intro i j hi hj
-  rcases t i with rfl | rfl | rfl | rfl | rfl <;> rcases t j with rfl | rfl | rfl | rfl | rfl <;>
-    simp only [e0, e1, e2, e3, e4, f0, f1, f2, f3, f4] at hi hj ⊢ <;>
-    first
-    | decide
-    | (exfalso; obtain ⟨a1, a2⟩ := hi; obtain ⟨b1, b2⟩ := hj; rcases U3 with u | u <;> order)
-
-/-- 4-cycle `0 1 2 3`: `f 1 < f 0` and `f 2 < f 3` leave only the adjacent maxima `0, 3`. -/
-theorem noTwoMax4L {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (A : f 1 < f 0) (B : f 2 < f 3) :
-    ∀ i j : ZMod 4, (f (i - 1) < f i ∧ f (i + 1) < f i) → (f (j - 1) < f j ∧ f (j + 1) < f j) →
-      j = i ∨ j = i + 1 ∨ j = i - 1 := by
-  have t : ∀ i : ZMod 4, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by decide
-  have e0 : (0 : ZMod 4) - 1 = 3 := by decide
-  have e1 : (1 : ZMod 4) - 1 = 0 := by decide
-  have e2 : (2 : ZMod 4) - 1 = 1 := by decide
-  have e3 : (3 : ZMod 4) - 1 = 2 := by decide
-  have f0 : (0 : ZMod 4) + 1 = 1 := by decide
-  have f1 : (1 : ZMod 4) + 1 = 2 := by decide
-  have f2 : (2 : ZMod 4) + 1 = 3 := by decide
-  have f3 : (3 : ZMod 4) + 1 = 0 := by decide
-  intro i j hi hj
-  rcases t i with rfl | rfl | rfl | rfl <;> rcases t j with rfl | rfl | rfl | rfl <;>
-    simp only [e0, e1, e2, e3, f0, f1, f2, f3] at hi hj ⊢ <;>
-    first
-    | decide
-    | (exfalso; obtain ⟨a1, a2⟩ := hi; obtain ⟨b1, b2⟩ := hj; order)
-
-/-- 4-cycle `0 1 2 3`: `f 2 < f 1` and `f 3 < f 0` leave only the adjacent maxima `0, 1`. -/
-theorem noTwoMax4R {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (A : f 2 < f 1) (B : f 3 < f 0) :
-    ∀ i j : ZMod 4, (f (i - 1) < f i ∧ f (i + 1) < f i) → (f (j - 1) < f j ∧ f (j + 1) < f j) →
-      j = i ∨ j = i + 1 ∨ j = i - 1 := by
-  have t : ∀ i : ZMod 4, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by decide
-  have e0 : (0 : ZMod 4) - 1 = 3 := by decide
-  have e1 : (1 : ZMod 4) - 1 = 0 := by decide
-  have e2 : (2 : ZMod 4) - 1 = 1 := by decide
-  have e3 : (3 : ZMod 4) - 1 = 2 := by decide
-  have f0 : (0 : ZMod 4) + 1 = 1 := by decide
-  have f1 : (1 : ZMod 4) + 1 = 2 := by decide
-  have f2 : (2 : ZMod 4) + 1 = 3 := by decide
-  have f3 : (3 : ZMod 4) + 1 = 0 := by decide
-  intro i j hi hj
-  rcases t i with rfl | rfl | rfl | rfl <;> rcases t j with rfl | rfl | rfl | rfl <;>
-    simp only [e0, e1, e2, e3, f0, f1, f2, f3] at hi hj ⊢ <;>
-    first
-    | decide
-    | (exfalso; obtain ⟨a1, a2⟩ := hi; obtain ⟨b1, b2⟩ := hj; order)
-
 /-! ### 4. Rim data -/
 
 private theorem r04625_inj : Function.Injective (![0, 4, 6, 2, 5] : ZMod 5 → Fin 7) := by decide
@@ -435,38 +338,7 @@ theorem isRupert_rim04625 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ}
     · exact Or.inl ((LPv_iff_lt _ _ _ _ _).mpr h)
     · exact Or.inr ((LPv_iff_lt _ _ _ _ _).mpr h)
 
-theorem zt_ids (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (hL : 0 < ⟪F.N 7, V012 x⟫) (hR : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) {t : ℝ}
-    (ht0 : 0 ≤ t) (htk : t ≤ omega3 x) : zt x t 2 < zt x t 0 ∧ zt x t 6 < zt x t 0 :=
-  ⟨w7_z02_pos_n7 F hO hC hL hR ht0 htk, w7_z06_pos_n7 F hO hC hL hR ht0 htk⟩
-
 /-! ### 5. THE MAIN LEMMA on `I_mid` -/
-
-/-- **Main lemma (lex form).**  `t` in `I_mid = (max t4 t6, min t2 t8)`: the rim `0-4-6-2-5` at the lex view
-`(w7 t, eps (E1 - E2), E1 + E2)` is Rupert as soon as `z6 < z4`, `z2 < z5`, `z4 < z0 or z5 < z0` hold in the
-lex order.  No `OB1` and no `N7 . V012` hypothesis is needed here (they only supply `z2, z6 < z0` for the callers). -/
-theorem isRupert_of_w7_mid_lex (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ}
-    (hε : ε ≠ 0) (ht4 : t4 x < t) (ht6 : t6 x < t) (ht2 : t < t2 x) (ht8 : t < t8 x)
-    (U1 : zlw x ε t 6 < zlw x ε t 4) (U2 : zlw x ε t 2 < zlw x ε t 5)
-    (U3 : zlw x ε t 4 < zlw x ε t 0 ∨ zlw x ε t 5 < zlw x ε t 0) :
-    IsRupert (univ.image x) := by
-  set f : ZMod 5 → Lex (ℝ × Lex (ℝ × ℝ)) :=
-    fun i => zlw x ε t ((![0, 4, 6, 2, 5] : ZMod 5 → Fin 7) i) with hf
-  have hinj : Function.Injective f := fun i j hij => by
-    by_contra hne
-    exact zlw_ne F hε t (fun h => hne (r04625_inj h)) hij
-  obtain ⟨p, hp⟩ := uni_of_noTwoMax (by decide) f hinj (noTwoMax5 f U1 U2 U3)
-  exact isRupert_rim04625 F hC ht4 ht6 ht2 ht8 ⟨p, hp⟩
-
-/-- **Main lemma (level-0 form).** -/
-theorem isRupert_of_w7_mid (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ}
-    (ht4 : t4 x < t) (ht6 : t6 x < t) (ht2 : t < t2 x) (ht8 : t < t8 x)
-    (U1 : zt x t 6 < zt x t 4) (U2 : zt x t 2 < zt x t 5)
-    (U3 : zt x t 4 < zt x t 0 ∨ zt x t 5 < zt x t 0) :
-    IsRupert (univ.image x) :=
-  isRupert_of_w7_mid_lex F hC (ε := 1) one_ne_zero ht4 ht6 ht2 ht8
-    (zlw_lt_of_zt_lt 1 t U1) (zlw_lt_of_zt_lt 1 t U2)
-    (U3.imp (zlw_lt_of_zt_lt 1 t) (zlw_lt_of_zt_lt 1 t))
 
 /-! ### 6. T04 / T05 on `I_mid` (Lemma 1) -/
 
@@ -479,40 +351,6 @@ theorem zlw_eq0_lt1 {ε t : ℝ} {i j : Fin 7} (h0 : zt x t i = zt x t j)
       rw [w7v1, real_inner_smul_right]
     rw [inner_sub_left] at e
     linarith
-
-theorem exists_sign_eps {D : ℝ} (hD : D ≠ 0) : ∃ ε : ℝ, ε ≠ 0 ∧ ε * D < 0 := by
-  rcases lt_or_gt_of_ne hD with h | h
-  · exact ⟨1, one_ne_zero, by linarith⟩
-  · exact ⟨-1, by norm_num, by linarith⟩
-
-/-- **Lemma 1 (T04).**  `t` in `I_mid`, `z4(t) = z0(t)`, slope `<x4 - x0, E1 - E2> ≠ 0`, `z2 < z5`
-at `t`: Rupert (level-1 tilt puts `z4` below `z0`). -/
-theorem isRupert_of_T04_mid (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (hL : 0 < ⟪F.N 7, V012 x⟫) (hR : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) {t : ℝ}
-    (ht4 : t4 x < t) (ht6 : t6 x < t) (ht2 : t < t2 x) (ht8 : t < t8 x)
-    (h04 : zt x t 4 = zt x t 0) (hD : ⟪x 4 - x 0, x 2 - x 6⟫ ≠ 0)
-    (U2 : zt x t 2 < zt x t 5) : IsRupert (univ.image x) := by
-  have ht0 : 0 ≤ t := by linarith [t4_pos hC]
-  have htk : t ≤ omega3 x := by linarith [t2_lt_o3 hC]
-  obtain ⟨_, h06⟩ := zt_ids F hO hC hL hR ht0 htk
-  obtain ⟨ε, hε, hεD⟩ := exists_sign_eps hD
-  exact isRupert_of_w7_mid_lex F hC hε ht4 ht6 ht2 ht8
-    (zlw_lt_of_zt_lt ε t (by rw [h04]; exact h06)) (zlw_lt_of_zt_lt ε t U2)
-    (Or.inl (zlw_eq0_lt1 h04 hεD))
-
-/-- **Lemma 1' (T05, mirror).**  `z5(t) = z0(t)`, slope `<x5 - x0, E1 - E2> ≠ 0`, `z6 < z4` at `t`. -/
-theorem isRupert_of_T05_mid (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (hL : 0 < ⟪F.N 7, V012 x⟫) (hR : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) {t : ℝ}
-    (ht4 : t4 x < t) (ht6 : t6 x < t) (ht2 : t < t2 x) (ht8 : t < t8 x)
-    (h05 : zt x t 5 = zt x t 0) (hD : ⟪x 5 - x 0, x 2 - x 6⟫ ≠ 0)
-    (U1 : zt x t 6 < zt x t 4) : IsRupert (univ.image x) := by
-  have ht0 : 0 ≤ t := by linarith [t4_pos hC]
-  have htk : t ≤ omega3 x := by linarith [t2_lt_o3 hC]
-  obtain ⟨h02, _⟩ := zt_ids F hO hC hL hR ht0 htk
-  obtain ⟨ε, hε, hεD⟩ := exists_sign_eps hD
-  exact isRupert_of_w7_mid_lex F hC hε ht4 ht6 ht2 ht8
-    (zlw_lt_of_zt_lt ε t U1) (zlw_lt_of_zt_lt ε t (by rw [h05]; exact h02))
-    (Or.inr (zlw_eq0_lt1 h05 hεD))
 
 /-! ### 7. Outer regimes (Lemma 2): 4-rims -/
 
@@ -563,33 +401,6 @@ theorem isRupert_rim0625 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ}
     · exact Or.inl ((LPv_iff_lt _ _ _ _ _).mpr h)
     · exact Or.inr ((LPv_iff_lt _ _ _ _ _).mpr h)
 
-/-- **Lemma 2 (left outer regime, no depth hypothesis besides `z2 < z5`).**  `t` in
-`(max(0, t6), min(t4, t8))`: rim `0-6-2-5` at the lex view; `z2(t) < z5(t)` holds in particular
-at `t = t05` (`z5 = z0`, `[ID-W7-02]`). -/
-theorem isRupert_of_w7_left (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (hL : 0 < ⟪F.N 7, V012 x⟫) (hR : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) {t : ℝ}
-    (ht0 : 0 < t) (ht6 : t6 x < t) (ht4 : t < t4 x) (ht8 : t < t8 x)
-    (U : zt x t 2 < zt x t 5) : IsRupert (univ.image x) := by
-  have htk : t ≤ omega3 x := by linarith [t4_le_t2 hC, t2_lt_o3 hC]
-  obtain ⟨_, h06⟩ := zt_ids F hO hC hL hR ht0.le htk
-  set f : ZMod 4 → Lex (ℝ × Lex (ℝ × ℝ)) :=
-    fun i => zlw x 1 t ((![0, 6, 2, 5] : ZMod 4 → Fin 7) i) with hf
-  have hinj : Function.Injective f := fun i j hij => by
-    by_contra hne
-    exact zlw_ne F one_ne_zero t (fun h => hne (r0625_inj h)) hij
-  obtain ⟨p, hp⟩ := uni_of_noTwoMax (by decide) f hinj
-    (noTwoMax4L f (zlw_lt_of_zt_lt 1 t h06) (zlw_lt_of_zt_lt 1 t U))
-  exact isRupert_rim0625 F hC ht0 ht6 ht4 ht8 ⟨p, hp⟩
-
-/-- Corollary: T05 in the left outer regime, unconditionally Rupert. -/
-theorem isRupert_of_T05_left (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (hL : 0 < ⟪F.N 7, V012 x⟫) (hR : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) {t : ℝ}
-    (ht0 : 0 < t) (ht6 : t6 x < t) (ht4 : t < t4 x) (ht8 : t < t8 x)
-    (h05 : zt x t 5 = zt x t 0) : IsRupert (univ.image x) := by
-  have htk : t ≤ omega3 x := by linarith [t4_le_t2 hC, t2_lt_o3 hC]
-  obtain ⟨h02, _⟩ := zt_ids F hO hC hL hR ht0.le htk
-  exact isRupert_of_w7_left F hO hC hL hR ht0 ht6 ht4 ht8 (by rw [h05]; exact h02)
-
 /-- Right outer regime rim `0-4-6-2`. -/
 theorem isRupert_rim0462 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ}
     (ht2 : t2 x < t) (ht6 : t6 x < t) (hto : t < omega3 x) (ht8 : t < t8 x)
@@ -637,32 +448,6 @@ theorem isRupert_rim0462 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ}
     · exact Or.inl ((LPv_iff_lt _ _ _ _ _).mpr h)
     · exact Or.inr ((LPv_iff_lt _ _ _ _ _).mpr h)
 
-/-- **Lemma 2 mirror (right outer regime).**  `t` in `(max(t2, t6), min(o3, t8))`, `z6(t) < z4(t)`
-(holds at `t = t04`, `z4 = z0`). -/
-theorem isRupert_of_w7_right (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (hL : 0 < ⟪F.N 7, V012 x⟫) (hR : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) {t : ℝ}
-    (ht2 : t2 x < t) (ht6 : t6 x < t) (hto : t < omega3 x) (ht8 : t < t8 x)
-    (U : zt x t 6 < zt x t 4) : IsRupert (univ.image x) := by
-  have ht0 : 0 ≤ t := by linarith [t4_pos hC, t4_le_t2 hC]
-  obtain ⟨h02, _⟩ := zt_ids F hO hC hL hR ht0 hto.le
-  set f : ZMod 4 → Lex (ℝ × Lex (ℝ × ℝ)) :=
-    fun i => zlw x 1 t ((![0, 4, 6, 2] : ZMod 4 → Fin 7) i) with hf
-  have hinj : Function.Injective f := fun i j hij => by
-    by_contra hne
-    exact zlw_ne F one_ne_zero t (fun h => hne (r0462_inj h)) hij
-  obtain ⟨p, hp⟩ := uni_of_noTwoMax (by decide) f hinj
-    (noTwoMax4R f (zlw_lt_of_zt_lt 1 t U) (zlw_lt_of_zt_lt 1 t h02))
-  exact isRupert_rim0462 F hC ht2 ht6 hto ht8 ⟨p, hp⟩
-
-/-- Corollary: T04 in the right outer regime, unconditionally Rupert. -/
-theorem isRupert_of_T04_right (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (hL : 0 < ⟪F.N 7, V012 x⟫) (hR : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) {t : ℝ}
-    (ht2 : t2 x < t) (ht6 : t6 x < t) (hto : t < omega3 x) (ht8 : t < t8 x)
-    (h04 : zt x t 4 = zt x t 0) : IsRupert (univ.image x) := by
-  have ht0 : 0 ≤ t := by linarith [t4_pos hC, t4_le_t2 hC]
-  obtain ⟨_, h06⟩ := zt_ids F hO hC hL hR ht0 hto.le
-  exact isRupert_of_w7_right F hO hC hL hR ht2 ht6 hto ht8 (by rw [h04]; exact h06)
-
 /-! ### 8. `[ID-W7-04]`, `[ID-T04-RIGHT]` -/
 
 private theorem w7_inner_g (u : ℝ³) (t : ℝ) :
@@ -692,62 +477,5 @@ private theorem z6_g (t : ℝ) :
   rw [w7_inner_g]
   change Gm x 2 0 + t * Gm x 2 1 + (omega3 x - t) * Gm x 2 2 = _
   rw [hs02, hs12]
-
-/-- `[ID-W7-04]`: `z4 - z0 = b (o4 z0 + z2) - c (z0 - z6)`, `x4 = (a, b, c)` in the frame. -/
-theorem id_w7_04 (F : S0xFac 9 s0x_S24 x) (t : ℝ) :
-    zt x t 4 - zt x t 0 =
-      Yf x 4 1 * (omega4 x * zt x t 0 + zt x t 2) - Yf x 4 2 * (zt x t 0 - zt x t 6) := by
-  have ho : omega4 x * Yf x 4 1 = Yf x 4 0 + Yf x 4 2 - 1 := ViewA.omega4_mul_b F
-  unfold zt
-  rw [frame_vec F 4]
-  simp only [inner_add_left, real_inner_smul_left]
-  linear_combination (-⟪x 0 - x 1, w7 x t⟫) * ho
-
-/-- `[ID-T04-RIGHT]`: at `t = o3`,
-`z4 - z0 = (a + b - 1) z0 - b s1 + c (g02 + o3 g12)`, `s1 = (g00 - g01) - o3 (g11 - g01)`. -/
-theorem id_t04_right (F : S0xFac 9 s0x_S24 x) :
-    zt x (omega3 x) 4 - zt x (omega3 x) 0 =
-      (Yf x 4 0 + Yf x 4 1 - 1) * zt x (omega3 x) 0 -
-        Yf x 4 1 * ((Gm x 0 0 - Gm x 0 1) - omega3 x * (Gm x 1 1 - Gm x 0 1)) +
-        Yf x 4 2 * (Gm x 0 2 + omega3 x * Gm x 1 2) := by
-  have ho : omega4 x * Yf x 4 1 = Yf x 4 0 + Yf x 4 2 - 1 := ViewA.omega4_mul_b F
-  have h := id_w7_04 F (omega3 x)
-  have e0 : zt x (omega3 x) 0 = Gm x 0 0 + omega3 x * Gm x 0 1 := by
-    unfold zt; rw [z0_g]; ring
-  have e2 : zt x (omega3 x) 2 = Gm x 0 1 + omega3 x * Gm x 1 1 := by
-    unfold zt; rw [z2_g]; ring
-  have e6 : zt x (omega3 x) 6 = Gm x 0 2 + omega3 x * Gm x 1 2 := by
-    unfold zt; rw [z6_g]; ring
-  rw [e0, e2, e6] at h
-  rw [e0]
-  linear_combination h + (Gm x 0 0 + omega3 x * Gm x 0 1) * ho
-
-/-- **Consequence (i).**  `a + b <= 1` gives `z4(o3) < z0(o3)` (needs `N7 . V012 > 0`, `OB1`, `CbarIn`). -/
-theorem z4_lt_z0_at_o3 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (hL : 0 < ⟪F.N 7, V012 x⟫) (hab : Yf x 4 0 + Yf x 4 1 ≤ 1) :
-    zt x (omega3 x) 4 < zt x (omega3 x) 0 := by
-  have hZ : 0 < Gm x 0 0 + omega3 x * Gm x 0 1 :=
-    ChainTails13.a342_box_pd_L F (boxL2_of_n7 F hO hC hL) hO hC
-  have hk7 : 0 < -F.f 7 (x 1) := neg_pos.mpr (F.neg 7 1 (by decide))
-  have hs1 : 0 < (Gm x 0 0 - Gm x 0 1) - omega3 x * (Gm x 1 1 - Gm x 0 1) := by
-    have h := hL
-    rw [n7_v012_eq F] at h
-    exact pos_of_mul_pos_right h hk7.le
-  have hb : 0 < Yf x 4 1 := ViewA.b4_pos F
-  have hc : 0 < Yf x 4 2 := c4_pos' F
-  have hk := hC.1
-  have hg02 : Gm x 0 2 ≤ 0 := hO.2.1
-  have hg12 : Gm x 1 2 ≤ 0 := hO.2.2
-  have e0 : zt x (omega3 x) 0 = Gm x 0 0 + omega3 x * Gm x 0 1 := by
-    unfold zt; rw [z0_g]; ring
-  have h := id_t04_right F
-  rw [e0] at h ⊢
-  have t1 : (Yf x 4 0 + Yf x 4 1 - 1) * (Gm x 0 0 + omega3 x * Gm x 0 1) ≤ 0 :=
-    mul_nonpos_of_nonpos_of_nonneg (by linarith) hZ.le
-  have t2 : 0 < Yf x 4 1 * ((Gm x 0 0 - Gm x 0 1) - omega3 x * (Gm x 1 1 - Gm x 0 1)) :=
-    mul_pos hb hs1
-  have t3 : Yf x 4 2 * (Gm x 0 2 + omega3 x * Gm x 1 2) ≤ 0 :=
-    mul_nonpos_of_nonneg_of_nonpos hc.le (by nlinarith)
-  linarith
 
 end Minimality.W7Mid

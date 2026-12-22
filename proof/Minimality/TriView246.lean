@@ -234,49 +234,9 @@ theorem lexAny_of_t246 (F : S0xFac 9 s0x_S24 x) (b : ℝ³) (hb4 : ⟪x 4 - x 2,
 
 /-! ## The 16 patterns of REPORT686 -/
 
-/-- Heights of the R0 piece: `0, 1` above plane 246, `3, 5` below. -/
-def etaR0 : Fin 7 → Bool := ![true, true, false, false, false, false, false]
-
-def sigOf (s2 s3 s4 s6 : Bool) : Fin 9 → Bool := ![true, true, s2, s3, s4, true, s6, false, false]
-
-/-- The 5 patterns of facets `025, 0345, 046, 235` with no valid T246 rim (`025` down in all; rims `0 2 6` of
-length 3 for `0345` up / down with `046, 235` down, and non-cycles otherwise). -/
-def T246Bad (F : S0xFac 9 s0x_S24 x) (b : ℝ³) : Prop :=
-  ⟪F.N 2, b⟫ < 0 ∧
-    ((0 < ⟪F.N 3, b⟫ ∧ 0 < ⟪F.N 4, b⟫ ∧ 0 < ⟪F.N 6, b⟫) ∨
-     (0 < ⟪F.N 3, b⟫ ∧ ⟪F.N 4, b⟫ < 0 ∧ ⟪F.N 6, b⟫ < 0) ∨
-     (⟪F.N 3, b⟫ < 0 ∧ 0 < ⟪F.N 4, b⟫ ∧ 0 < ⟪F.N 6, b⟫) ∨
-     (⟪F.N 3, b⟫ < 0 ∧ ⟪F.N 4, b⟫ < 0 ∧ 0 < ⟪F.N 6, b⟫) ∨
-     (⟪F.N 3, b⟫ < 0 ∧ ⟪F.N 4, b⟫ < 0 ∧ ⟪F.N 6, b⟫ < 0))
-
 theorem sgn246_of_ne {r : ℝ} (h : r ≠ 0) : ∃ s : Bool, SgnRel (sg246 s) r := by
   rcases h.lt_or_gt with h | h
   · exact ⟨false, h⟩
   · exact ⟨true, h⟩
-
-/-- **T246 on the REPORT686 patterns**: `012, 016, 126` facing, `236, 346` not, facets `025, 0345, 046, 235` not
-edge-on: `LexAny` (11 patterns) or the residual `T246Bad` (5 patterns). -/
-theorem t246_of_letters (F : S0xFac 9 s0x_S24 x) (b : ℝ³) (hb4 : ⟪x 4 - x 2, b⟫ = 0)
-    (hb6 : ⟪x 6 - x 2, b⟫ = 0) (h0 : 0 < ⟪x 0 - x 2, b⟫) (h1 : 0 < ⟪x 1 - x 2, b⟫)
-    (h3 : ⟪x 3 - x 2, b⟫ < 0) (h5 : ⟪x 5 - x 2, b⟫ < 0)
-    (f0 : 0 < ⟪F.N 0, b⟫) (f1 : 0 < ⟪F.N 1, b⟫) (f5 : 0 < ⟪F.N 5, b⟫) (f7 : ⟪F.N 7, b⟫ < 0)
-    (f8 : ⟪F.N 8, b⟫ < 0) (g2 : ⟪F.N 2, b⟫ ≠ 0) (g3 : ⟪F.N 3, b⟫ ≠ 0) (g4 : ⟪F.N 4, b⟫ ≠ 0)
-    (g6 : ⟪F.N 6, b⟫ ≠ 0) : Gen.LexAny F ∨ T246Bad F b := by
-  obtain ⟨s2, f2⟩ := sgn246_of_ne g2
-  obtain ⟨s3, f3⟩ := sgn246_of_ne g3
-  obtain ⟨s4, f4⟩ := sgn246_of_ne g4
-  obtain ⟨s6, f6⟩ := sgn246_of_ne g6
-  have hη : ∀ v ∈ offs, SgnRel (sg246 (etaR0 v)) ⟪x v - x 2, b⟫ := by
-    intro v hv
-    simp only [offs, List.mem_cons, List.not_mem_nil, or_false] at hv
-    rcases hv with rfl | rfl | rfl | rfl
-    exacts [h0, h1, h3, h5]
-  have key : t246OK etaR0 (sigOf s2 s3 s4 s6) = true → Gen.LexAny F := fun hok =>
-    lexAny_of_t246 F b hb4 hb6 etaR0 hη (sigOf s2 s3 s4 s6)
-      (by intro t; fin_cases t <;> assumption) hok
-  cases s2 <;> cases s3 <;> cases s4 <;> cases s6 <;>
-    first
-    | exact Or.inl (key (by decide))
-    | exact Or.inr (by simp only [sg246, SgnRel, T246Bad] at f2 f3 f4 f6 ⊢; tauto)
 
 end Minimality.TriView246

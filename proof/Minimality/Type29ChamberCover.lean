@@ -165,71 +165,10 @@ theorem lexAny_of_chamberHandover (N : NF29 x) (hc : GramCutoffCell N)
   · exact add_pos_of_pos_of_nonneg (mul_pos hs hbs) (mul_nonneg ht.le hcc)
   · exact add_pos_of_nonneg_of_pos (mul_nonneg hs.le hb) (mul_pos ht hcs)
 
-/-- In particular the wedge test is automatic on the transverse right-angle
-wall when the Q direction has positive corner-plane coordinates. -/
-theorem chamberHandover_of_transverse_right (N : NF29 x)
-    (h21 : 1 < N.h2) (h02 : N.h0 ≤ N.h2) (hcell : ChamberQCell N)
-    (hw : ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ chamberTransverse N = s • (x 4 - x 6) + t • (x 5 - x 6))
-    (hv : ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ chamberQView N = s • (x 4 - x 6) + t • (x 5 - x 6))
-    (h45 : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) : ChamberHandover N := by
-  obtain ⟨s, t, hs, ht, he⟩ := hv
-  have h4 : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ :=
-    real_inner_self_pos.mpr (sub_ne_zero.mpr (fun h => absurd (N.inj h) (by decide)))
-  have h5 : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ :=
-    real_inner_self_pos.mpr (sub_ne_zero.mpr (fun h => absurd (N.inj h) (by decide)))
-  have h54 : ⟪x 5 - x 6, x 4 - x 6⟫ = 0 := by rwa [real_inner_comm]
-  have hb : 0 < ⟪chamberQView N, x 4 - x 6⟫ := by
-    simp only [he, inner_add_left, real_inner_smul_left, h54, mul_zero, add_zero]
-    exact mul_pos hs h4
-  have hc : 0 < ⟪chamberQView N, x 5 - x 6⟫ := by
-    simp only [he, inner_add_left, real_inner_smul_left, h45, mul_zero, zero_add]
-    exact mul_pos ht h5
-  exact ⟨h21, h02, hcell, hw, hb.le, hc.le, Or.inl hb⟩
-
 /-- Residue after excluding the two-view handover subregion. -/
 def Hole29R13 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
   Hole29R12 x N ∧ (GramCutoffCell N → FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x) →
     ¬ ChamberHandover N)
-
-/-- After the wedge is closed, on the common shape subregion exactly one of
-the two transverse edge depths is negative. -/
-theorem chamber_residual_sectors (N : NF29 x) (h : Hole29R13 x N)
-    (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
-    (h21 : 1 < N.h2) (h02 : N.h0 ≤ N.h2) (hcell : ChamberQCell N)
-    (hw : ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ chamberTransverse N = s • (x 4 - x 6) + t • (x 5 - x 6))
-    (hv : ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ chamberQView N = s • (x 4 - x 6) + t • (x 5 - x 6)) :
-    let A := ⟪chamberQView N, x 4 - x 6⟫
-    let B := ⟪chamberQView N, x 5 - x 6⟫
-    (A < 0 ∧ 0 < B) ∨ (0 < A ∧ B < 0) := by
-  let v := chamberQView N
-  let A := ⟪v, x 4 - x 6⟫
-  let B := ⟪v, x 5 - x 6⟫
-  change (A < 0 ∧ 0 < B) ∨ (0 < A ∧ B < 0)
-  have hnonzero : v ≠ 0 := by
-    intro he
-    have hp : 0 < ⟪(s0x_fac29 N.facets).N 1, v⟫ := hcell.1 1 (by decide)
-    rw [he, inner_zero_right] at hp
-    exact (lt_irrefl 0) hp
-  obtain ⟨s, t, hs, ht, hcoord⟩ := hv
-  have hsum : 0 < s * A + t * B := by
-    have hp := real_inner_self_pos.mpr hnonzero
-    have he : ⟪v, v⟫ = s * A + t * B := by
-      change ⟪v, v⟫ = s * ⟪v, x 4 - x 6⟫ + t * ⟪v, x 5 - x 6⟫
-      calc
-        ⟪v, v⟫ = ⟪v, s • (x 4 - x 6) + t • (x 5 - x 6)⟫ :=
-          congrArg (fun z : ℝ³ => ⟪v, z⟫) hcoord
-        _ = _ := by rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
-    rwa [he] at hp
-  have hone : 0 < A ∨ 0 < B := by
-    by_contra hbad
-    exact (not_lt_of_ge (add_nonpos
-      (mul_nonpos_of_nonneg_of_nonpos hs.le (le_of_not_gt (fun ha => hbad (Or.inl ha))))
-      (mul_nonpos_of_nonneg_of_nonpos ht.le (le_of_not_gt (fun hb => hbad (Or.inr hb)))))) hsum
-  have hnot (ha : 0 ≤ A) (hb : 0 ≤ B) : False :=
-    h.2 hc hf ⟨h21, h02, hcell, hw, ha, hb, hone⟩
-  rcases hone with ha | hb
-  · exact Or.inr ⟨ha, lt_of_not_ge (hnot ha.le)⟩
-  · exact Or.inl ⟨lt_of_not_ge (fun ha => hnot ha hb.le), hb⟩
 
 theorem type29_rupert_or_holeR13 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
     IsRupert (univ.image x) ∨ Hole29R13 x N :=

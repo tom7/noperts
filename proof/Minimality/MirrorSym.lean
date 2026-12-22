@@ -144,7 +144,6 @@ theorem h126_two_six (x : Fin 7 → ℝ³) : h126 x 2 = h126 x 6 := by
   unfold h126
   rw [e2, e6]
 
-
 /-- facet-normal atoms at the mirror. -/
 theorem lc126_atoms (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪(sym24 F).N t, V126 (x ∘ pi24)⟫ = ⟪F.N (sig24 t), V126 x⟫ := by
@@ -425,7 +424,6 @@ theorem g13Hyp_mirror {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hh : G13Hyp x F s t)
   · exact h012'
   · exact (mirror_mirror_iff (fun y G => LC012Fail y G ∨ LC012Tie y G) F).2 h012
 
-
 /-! ### 4. Corner Props -/
 
 theorem mm_inner (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (f : (Fin 7 → ℝ³) → ℝ³) (R : ℝ → Prop) :
@@ -454,10 +452,6 @@ theorem g13TieTie_open9_of_L (hT : G13TieTie_open9_L) : G13TieTie_open9 := by
   · exact hT (x ∘ pi24) (sym24 F) t s (g13Hyp_mirror hh) hbR
       ((mirror_mirror_iff (fun y G => BoxL1b y G) F).2 hbL) hcR
       ((mirror_mirror_iff (fun y G => B1LCorner8 y G) F).2 hcL) hd
-
-theorem g13_leaf2_of_L (hG12 : ChainTailG12) (hML : G13MixL_open9) (hT : G13TieTie_open9_L) :
-    ChainTailG13_leaf2 :=
-  chainTailG13_leaf2_of_props13 hG12 hML (g13MixR_open9_of_L hML) (g13TieTie_open9_of_L hT)
 
 /-! ### 5. G12 pieces, first disjunct -/
 
@@ -495,23 +489,6 @@ def ChainTailG12_12b_rem4L : Prop :=
         ((c1_025 (x ∘ pi24) < 0 ∧ 0 < S4'_num x) ∨
          (c2_025 (x ∘ pi24) < 0 ∧ 0 < S5_num x) ∨
          LC025Tie (x ∘ pi24) (sym24 F))))) → False
-
-def ChainTailG11b_rem7L : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → ¬ FacetCellF (sym24 F) →
-    BoxL2 x F → BoxR2 x F →
-    (LC012Tie x F ∨ LC012BoxL2Fail x F) →
-    (LC012Tie (x ∘ pi24) (sym24 F) ∨ LC012BoxL2Fail (x ∘ pi24) (sym24 F)) →
-    (LC126Fail x F ∨ LC126Tie x F) →
-    (⟪F.N 7, V025 x⟫ < 0 ∨ ⟪(sym24 F).N 7, V025 (x ∘ pi24)⟫ < 0) →
-    Yf x 4 1 * Yf x 5 2 < (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 5 0 + Yf x 5 1 - 1) →
-    (0 < ⟪F.N 5, V025 x⟫ ∨ 0 < ⟪(sym24 F).N 5, V025 (x ∘ pi24)⟫) →
-    (0 < ⟪F.N 1, V025 x⟫ ∧ 0 < ⟪F.N 5, V025 x⟫ ∧ ⟪F.N 7, V025 x⟫ < 0 ∧
-      (LC025Tie x F ∨ (0 < ⟪F.N 4, V025 x⟫ ∧ ⟪F.N 6, V025 x⟫ < 0 ∧ LC025Down7Fail x F)) ∧
-      ((c1_025 x < 0 ∧ 0 < S5_num x ∧ (LC012Tie x F ∨ LC012BoxL2Fail_noM12 x F)) ∨
-       (c2_025 x < 0 ∧ 0 < S4'_num x ∧
-         (LC012Tie (x ∘ pi24) (sym24 F) ∨ LC012BoxL2Fail_noM12 (x ∘ pi24) (sym24 F))) ∨
-       LC025Tie x F)) → False
 
 theorem g12a_of_L (hL : ChainTailG12_12a_rem6L) : ChainTailG12_12a_rem6 := by
   intro x F s t hCR hFC h012 h012' h126 hd
@@ -558,31 +535,5 @@ theorem g12b_of_L (hL : ChainTailG12_12b_rem4L) : ChainTailG12_12b_rem4 := by
         · rw [comp_pi24_pi24']; exact c1
         · rw [s5_mirror F]; exact d1
       · exact Or.inr (Or.inr ((mirror_mirror_iff (fun y G => LC025Tie y G) F).2 e1))
-
-theorem g11b_of_L (hL : ChainTailG11b_rem7L) : ChainTailG11b_rem7 := by
-  intro x F s t hCR hFC bl2 br2 h012 h012' h126 h7 hY h5 hd
-  rcases hd with A | B
-  · exact hL x F s t hCR hFC bl2 br2 h012 h012' h126 h7 hY h5 A
-  · have hCRm := coreRest_mirror hCR (hR_of_hyp hCR)
-    refine hL (x ∘ pi24) (sym24 F) t s hCRm
-      (Minimality.TailMirror.not_facetCellF_sym (sym24 F) hFC) br2
-      ((mirror_mirror_iff (fun y G => BoxL2 y G) F).2 bl2) h012'
-      ((mirror_mirror_iff (fun y G => LC012Tie y G ∨ LC012BoxL2Fail y G) F).2 h012)
-      (lc126_mirror F h126) ?_ ((yf_mirror_ineq F).2 hY) ?_ ?_
-    · rcases h7 with h | h
-      · exact Or.inr ((mm_inner F 7 V025 (fun r => r < 0)).2 h)
-      · exact Or.inl h
-    · rcases h5 with h | h
-      · exact Or.inr ((mm_inner F 5 V025 (fun r => 0 < r)).2 h)
-      · exact Or.inl h
-    · obtain ⟨b1, b2, b3, b4, b5⟩ := B
-      refine ⟨b1, b2, b3, b4, ?_⟩
-      rcases b5 with ⟨c, d, e⟩ | ⟨c, d, e⟩ | e
-      · refine Or.inl ⟨c, ?_, e⟩
-        rw [s5_mirror F]; exact d
-      · refine Or.inr (Or.inl ⟨c, ?_, ?_⟩)
-        · rw [s4p_mirror F]; exact d
-        · exact (mirror_mirror_iff (fun y G => LC012Tie y G ∨ LC012BoxL2Fail_noM12 y G) F).2 e
-      · exact Or.inr (Or.inr e)
 
 end Minimality.MirrorSym

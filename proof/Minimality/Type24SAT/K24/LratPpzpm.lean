@@ -1205,7 +1205,6 @@ def PpzpmS11 : List Step := [
 (4454,[1843],[4436,2195]),
 (4474,[],[4453,4452,4284,4348,4454,4087,4278,4239,4223,4306,4069,4235,4061])
 ]
-def PpzpmSteps : List Step := PpzpmS0 ++ PpzpmS1 ++ PpzpmS2 ++ PpzpmS3 ++ PpzpmS4 ++ PpzpmS5 ++ PpzpmS6 ++ PpzpmS7 ++ PpzpmS8 ++ PpzpmS9 ++ PpzpmS10 ++ PpzpmS11
 def PpzpmCnf : List Cl := [
 [13,15],
 [13,10],

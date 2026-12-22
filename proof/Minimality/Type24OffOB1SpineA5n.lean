@@ -15,7 +15,6 @@ nopert229 notes/SPINEA5-SPEC.md, section SPINEA5R.  The letters of the two-view 
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -78,7 +77,6 @@ theorem spa5r_BC (e4 e5 e6 N3 w : ℝ³) (pa pb pk ra rb rk : ℝ) (h4 : ⟪N3, 
     real_inner_comm w e5]
   ring
 
-
 /-- The general identity (i): for a facet normal `N ⊥ P, R` (`P R Y` in the frame `e4 e5 e6`),
 `⟪N, MD⟫ * rho = ⟪N, Y⟫ * BC`, with `rho` the coefficient determinant and `BC` the `2 x 2` determinant. -/
 theorem spa5r_facet_id {e4 e5 e6 N N3 w P R Y : ℝ³} {pa pb pk ra rb rk ya yb yk : ℝ}
@@ -118,7 +116,6 @@ theorem spa5r_depth_vec {e4 e5 e6 N3 : ℝ³} {pa pb pk α β u v : ℝ} (h4 : �
   rw [e, b]
   ring
 
-
 /-! ### Pure real forms -/
 
 /-- (ii) facet 012: `Q012 < 0` (`A = -al`, `be = β`; `c1 <= 1` and the sign of `T` are not used). -/
@@ -142,13 +139,6 @@ theorem spa5r_Q012 {a b c1 A be g c q : ℝ} (hq : 0 < q) (hbe : 0 < be) (hA : 0
 theorem spa5r_sel {a b w4 wB : ℝ} (ha : a < 0) (hb : 0 < b) (hw : w4 ≤ 0) (hB : 0 < wB) :
     0 < a * w4 + b * wB := by
   nlinarith [mul_nonneg (neg_nonneg.2 ha.le) (neg_nonneg.2 hw), mul_pos hb hB]
-
-/-- The `Tq = be` identity (pure form): `A <x4 - x6, w> = (u-1) |w|^2 - wB (Tq - be)`;
-`w4 = be c - A g`, `wB = be q - A c`, `<x6, w>`-part `u w4 + v wB`, `Tq = u be + v A`. -/
-theorem spa5r_Tq_id {g c q u v A be : ℝ} :
-    A * ((be * c - A * g) - (u * (be * c - A * g) + v * (be * q - A * c))) =
-      (u - 1) * (-A * (be * c - A * g) + be * (be * q - A * c)) -
-        (be * q - A * c) * ((u * be + v * A) - be) := by ring
 
 /-- (126) the common factor: `c1 <= 1` and `|w|^2 > 0`. -/
 theorem spa5r_N5_sign {X d K c1 : ℝ} (hd : 0 < d) (hK : 0 < K) (hc1 : c1 ≤ 1) (h : X * d = K * (1 - c1)) :
@@ -177,12 +167,8 @@ theorem spa5r_N5_sign {X d K c1 : ℝ} (hd : 0 < d) (hK : 0 < K) (hc1 : c1 ≤ 1
 
 theorem spa5r_pos_of_neg_neg {X r R : ℝ} (hr : r < 0) (hR : R < 0) (h : X * r = R) : 0 < X := by
   by_contra hX; push Not at hX; nlinarith [mul_nonneg_of_nonpos_of_nonpos hX hr.le]
-theorem spa5r_pos_of_pos_pos {X r R : ℝ} (hr : 0 < r) (hR : 0 < R) (h : X * r = R) : 0 < X := by
-  by_contra hX; push Not at hX; nlinarith [mul_nonneg (neg_nonneg.2 hX) hr.le]
 theorem spa5r_neg_of_pos_neg {X r R : ℝ} (hr : 0 < r) (hR : R < 0) (h : X * r = R) : X < 0 := by
   by_contra hX; push Not at hX; nlinarith [mul_nonneg hX hr.le]
-theorem spa5r_neg_of_neg_pos {X r R : ℝ} (hr : r < 0) (hR : 0 < R) (h : X * r = R) : X < 0 := by
-  by_contra hX; push Not at hX; nlinarith [mul_nonneg_of_nonpos_of_nonpos (neg_nonpos.2 hX) hr.le]
 /-- Selector form: `X * r = K * Z`, `0 < K * r` gives `X = k * Z` with `k > 0`. -/
 theorem spa5r_scale {X r K Z : ℝ} (hKr : 0 < K * r) (h : X * r = K * Z) : ∃ k : ℝ, 0 < k ∧ X = k * Z := by
   have hr : r ≠ 0 := by rintro rfl; simp at hKr
@@ -226,7 +212,6 @@ theorem spa5r_c_nonneg {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
   · simp only [inner_sub_left] at hc ⊢; linarith
   · simp only [inner_sub_left] at hq ⊢; linarith
 
-
 /-- Facet 012 is `+` at level 1: `0 < ⟪N012, MD⟫`. -/
 theorem spa5r_N0_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
@@ -263,8 +248,6 @@ theorem spa5r_N0_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
         (b - c1 * β) * (β * ⟪x 5 - x 0, x 5 - x 0⟫ - -α * ⟪x 4 - x 0, x 5 - x 0⟫))) := by
     linear_combination id
   exact spa5r_pos_of_neg_neg (by linarith) (mul_neg_of_neg_of_pos hY (mul_pos_of_neg_of_neg hN Q)) key
-
-
 
 theorem spa5r_N2_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
@@ -372,53 +355,6 @@ theorem spa5r_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     linear_combination (-1 : ℝ) * id
   exact spa5r_scale (by nlinarith [mul_pos_of_neg_of_neg hY hN]) key
 
-theorem spa5r_N6_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) :
-    ∃ k : ℝ, 0 < k ∧ ⟪F.N 6, spa5r_MD x (F.N 3)⟫ = k * ⟪x 3 - x 5, x 2 - x 6⟫ := by
-  obtain ⟨u, v, hu, ha, hb, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
-  obtain ⟨hc1p, hs0, hP, hb1, hAB⟩ := spa5n_frame1 hT hn hNT hd hdec ht hx1
-  have hwB := spa5o_wB_geom hT hn hNT hd
-  obtain ⟨h4, h5, hN⟩ := spa5r_N3facts F
-  have e2 : x 2 - x 0 = α • (x 4 - x 0) + β • (x 5 - x 0) + (1 : ℝ) • (x 6 - x 0) := by
-    rw [one_smul, ← hd]; abel
-  have e3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) + (0 : ℝ) • (x 6 - x 0) := by rw [hdec]; simp
-  have w4 : ⟪x 4 - x 0, x 2 - x 6⟫ = α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫ := by
-    rw [hd, spa5n_inner_w]
-  have wB : ⟪x 5 - x 0, x 2 - x 6⟫ = α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫ := by
-    rw [hd, spa5n_inner_w, real_inner_comm (x 4 - x 0)]
-  have hww : 0 < α * ⟪x 4 - x 0, x 2 - x 6⟫ + β * ⟪x 5 - x 0, x 2 - x 6⟫ := by
-    rw [w4, wB]
-    have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
-        β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      nlinarith [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
-    exact pos_of_mul_pos_right this hq.le
-  unfold spa5r_MD
-  have hz : ⟪x 3 - x 5, x 2 - x 6⟫ = s * ⟪x 4 - x 0, x 2 - x 6⟫ + (t - 1) * ⟪x 5 - x 0, x 2 - x 6⟫ := by
-    have : x 3 - x 5 = s • (x 4 - x 0) + (t - 1) • (x 5 - x 0) := by
-      have h : x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) := by abel
-      rw [h, hdec]; module
-    rw [this, inner_add_left, real_inner_smul_left, real_inner_smul_left]
-  have id := spa5r_facet_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N 6)
-    (N3 := F.N 3) (w := x 2 - x 6) (P := x 3 - x 2) (R := x 5 - x 2) (Y := x 0 - x 2)
-    (pa := s - α) (pb := t - β) (pk := -1) (ra := -α) (rb := 1 - β) (rk := -1) (ya := -α) (yb := -β) (yk := -1)
-    (by have h : x 3 - x 2 = (x 3 - x 0) - (x 2 - x 0) := by abel
-        rw [h, e3, e2]; module)
-    (by have h : x 5 - x 2 = (x 5 - x 0) - (x 2 - x 0) := by abel
-        rw [h, e2]; module)
-    (by have h : x 0 - x 2 = -(x 2 - x 0) := by abel
-        rw [h, e2]; module)
-    h4 h5 (spa5r_ort F 6 3 2 (by decide) (by decide)) (spa5r_ort F 6 5 2 (by decide) (by decide))
-  have hY := spa5r_negg F 6 0 2 (by decide) (by decide)
-  generalize ⟪F.N 6, det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) • cross (x 2 - x 6) (F.N 3)⟫ = X at id ⊢
-  rw [hz]
-  have key : X * s = (⟪F.N 6, x 0 - x 2⟫ * ⟪F.N 3, x 6 - x 0⟫) *
-      (s * ⟪x 4 - x 0, x 2 - x 6⟫ + (t - 1) * ⟪x 5 - x 0, x 2 - x 6⟫) := by
-    linear_combination (-1 : ℝ) * id
-  exact spa5r_scale (by nlinarith [mul_pos_of_neg_of_neg hY hN]) key
-
 theorem spa5r_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
@@ -459,7 +395,6 @@ theorem spa5r_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
       (-(α * ⟪x 4 - x 0, x 2 - x 6⟫ + β * ⟪x 5 - x 0, x 2 - x 6⟫))) := by
     linear_combination id
   exact spa5r_neg_of_pos_neg (by nlinarith) (mul_neg_of_neg_of_pos hY (mul_pos_of_neg_of_neg hN (by linarith))) key
-
 
 theorem spa5r_N8_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
@@ -549,7 +484,6 @@ theorem spa5r_N5_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
       (α * ⟪x 4 - x 0, x 2 - x 6⟫ + β * ⟪x 5 - x 0, x 2 - x 6⟫)) * (1 - c1) := by
     linear_combination id
   exact spa5r_N5_sign (by nlinarith) (mul_pos (mul_pos_of_neg_of_neg hY hN) hww) hc1 key
-
 
 /-- `a < 0` and `0 < b` (facets 016 and 046 rows of `x1 - x0 = a e4 + b e5 + c1 e6`). -/
 theorem spa5r_ab {F : S0xFac 9 s0x_S24 x} {a b c1 : ℝ}
@@ -657,7 +591,6 @@ theorem spa5r_lex_tri {a b c : ℝ} (h : ¬ (a = 0 ∧ b = 0 ∧ c = 0)) :
       · left; exact Or.inr ⟨ha, Or.inr ⟨hb, hc⟩⟩
     · left; exact Or.inr ⟨ha, Or.inl hb⟩
   · left; left; exact ha
-
 
 theorem spa5r_cmp {K p q : ℝ} (hK : K < 0) (h : p < q) : K * q < K * p := by nlinarith
 theorem spa5r_cmp_le {K p q : ℝ} (hK : K < 0) (h : p ≤ q) : K * q ≤ K * p := by nlinarith
@@ -892,7 +825,6 @@ theorem spa5r_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     · rw [hneg, hneg]
       rw [inner_sub_left, inner_sub_left] at hY3
       linarith
-
 
 /-! Satisfiable instances of the pure lemmas. -/
 example : True := by

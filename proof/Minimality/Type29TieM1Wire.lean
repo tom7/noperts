@@ -109,18 +109,6 @@ theorem rowsT_m1_eq_zero {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
     linarith [h01, hT_pos]
   exact ⟨h41, h51, h34⟩
 
-/-- At `m1 = 0`, `h * e ≤ k * (1 - b)` follows from `h4 : h * (1 + c) ≤ k * a`. -/
-lemma g4_of_m1_eq_zero {a b h c e k : ℝ}
-    (he : 0 < e) (hg : 0 < 1 + c - k)
-    (hm0 : (1 + c - k) * (1 - b) = e * (a - h))
-    (h4 : h * (1 + c) ≤ k * a) :
-    h * e ≤ k * (1 - b) := by
-  have hid : (1 + c - k) * (k * (1 - b) - h * e) = e * (k * a - h * (1 + c)) := by
-    linear_combination k * hm0
-  have hnn : 0 ≤ (1 + c - k) * (k * (1 - b) - h * e) := by
-    rw [hid]; exact mul_nonneg he.le (by linarith only [h4])
-  linarith [nonneg_of_mul_nonneg_right hnn hg]
-
 /-- The rim 0143 with `x4` below `x1`, and `x1` or `x3` below `x0`
     (verbatim copy of `PlanarRegion.rimM0143` for standalone verification). -/
 private theorem rimM0143 {x : Fin 7 → ℝ³} (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))

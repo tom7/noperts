@@ -193,17 +193,6 @@ theorem collarFact_b0341 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
   rw [hY] at hd
   exact collarPosOf ht hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
 
-theorem collarFact_b0342 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < a3*c4 - a4*c3 + b3*c4 - b4*c3 + c3 - c4 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d0345_pos F 2 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf ht hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
 theorem collarFact_b0346 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
     {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
     0 < -a3*b4 + a4*b3 + b3*c4 - b3 - b4*c3 + b4 := by
@@ -222,17 +211,6 @@ theorem collarFact_b0451 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
   have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
   have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
   have hd := d0345_pos F 1 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf ht hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_b0452 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < a3*c4 - a4*c3 + b3*c4 - b4*c3 + c3 - c4 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d0345_pos F 2 (by decide)
   simp only at hd
   rw [hY] at hd
   exact collarPosOf ht hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
@@ -259,72 +237,6 @@ theorem collarFact_b0351 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
   rw [hY] at hd
   exact collarPosOf (mul_pos hs ht) hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
 
-theorem collarFact_b0352 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < a3*c4*s - a4*c3*s + b3*c4*s - b4*c3*s + c3*s - c4*s := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d0345_pos F 2 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf (mul_pos hs ht) hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_b0356 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < -a3*b4*s + a4*b3*s + b3*c4*s - b3*s - b4*c3*s + b4*s := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d0345_pos F 6 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf (mul_pos hs ht) hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_b3451 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < b3*c4*s + b3*c4*t - b3*c4 - b4*c3*s - b4*c3*t + b4*c3 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d0345_pos F 1 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf (mul_pos ht hst) hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_b3452 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < a3*c4*s + a3*c4*t - a3*c4 - a4*c3*s - a4*c3*t + a4*c3 + b3*c4*s + b3*c4*t - b3*c4 - b4*c3*s - b4*c3*t + b4*c3 + c3*s + c3*t - c3 - c4*s - c4*t + c4 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d0345_pos F 2 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf (mul_pos ht hst) hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_b3456 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < -a3*b4*s - a3*b4*t + a3*b4 + a4*b3*s + a4*b3*t - a4*b3 + b3*c4*s + b3*c4*t - b3*c4 - b3*s - b3*t + b3 - b4*c3*s - b4*c3*t + b4*c3 + b4*s + b4*t - b4 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d0345_pos F 6 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf (mul_pos ht hst) hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_b0461 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < b4 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d046_neg F 1 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf one_pos (neg_pos.2 hd) (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
 theorem collarFact_b0462 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
     {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
     0 < a4 + b4 + c4 - 1 := by
@@ -336,39 +248,6 @@ theorem collarFact_b0462 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
   rw [hY] at hd
   exact collarPosOf one_pos (neg_pos.2 hd) (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
 
-theorem collarFact_b0463 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < -a3*b4 + a4*b3 + b3*c4 - b3 - b4*c3 + b4 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d046_neg F 3 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf one_pos (neg_pos.2 hd) (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_b0465 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < -a3*b4 + a4*b3 + b3*c4 - b3 - b4*c3 + b4 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d046_neg F 5 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf ht (neg_pos.2 hd) (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_b2350 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < a3*c4*s - a4*c3*s + b3*c4*s - b4*c3*s + c3*s - c4*s := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d235_pos_of_r418 F 0 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf ht hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
 theorem collarFact_b2351 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
     {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
     0 < a3*c4*s - a4*c3*s + c3*s + c3*t - c3 := by
@@ -376,17 +255,6 @@ theorem collarFact_b2351 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
   have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
   have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
   have hd := d235_pos_of_r418 F 1 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf ht hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_b2354 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < a3*c4*s + a3*c4*t - a3*c4 - a4*c3*s - a4*c3*t + a4*c3 + b3*c4*s + b3*c4*t - b3*c4 - b4*c3*s - b4*c3*t + b4*c3 + c3*s + c3*t - c3 - c4*s - c4*t + c4 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d235_pos_of_r418 F 4 (by decide)
   simp only at hd
   rw [hY] at hd
   exact collarPosOf ht hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
@@ -435,28 +303,6 @@ theorem collarFact_b2364 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
   rw [hY] at hd
   exact collarPosOf one_pos hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
 
-theorem collarFact_b2365 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < a3*b4*s + a3*c4*s + a3*t - a3 - a4*b3*s - a4*c3*s + a4*s + b3*s + b3*t - b3 + c3*s + c3*t - c3 - s - t + 1 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d236_pos F 5 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf ht hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_b3460 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < -a3*b4 + a4*b3 + b3*c4 - b3 - b4*c3 + b4 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d346_pos F 0 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf one_pos hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
 theorem collarFact_b3461 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
     {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
     0 < -a3*b4 + a4*b3 := by
@@ -467,28 +313,6 @@ theorem collarFact_b3461 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
   simp only at hd
   rw [hY] at hd
   exact collarPosOf one_pos hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_b3462 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < -a3*b4 - a3*c4 + a3 + a4*b3 + a4*c3 - a4 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d346_pos F 2 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf one_pos hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_b3465 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 < -a3*b4*s - a3*b4*t + a3*b4 + a4*b3*s + a4*b3*t - a4*b3 + b3*c4*s + b3*c4*t - b3*c4 - b3*s - b3*t + b3 - b4*c3*s - b4*c3*t + b4*c3 + b4*s + b4*t - b4 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  have hd := d346_pos F 5 (by decide)
-  simp only at hd
-  rw [hY] at hd
-  exact collarPosOf ht hd (by simp only [collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
 
 theorem collarFact_b0123 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
     {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
@@ -713,15 +537,6 @@ theorem collarFact_PhiA {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
   have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
   rw [hY] at hPhiA
   exact collarNonnegOf ht hPhiA (by simp only [PhiA, collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
-
-theorem collarFact_PhiB {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
-    {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) :
-    0 ≤ a3*b3*b4 + a3*b3*c4 - a3*b4 - a4*b3^2 - a4*b3*c3 + a4*b3 + b3^2 - b3*b4 + b3*c3 - b3 - b4*c3 + b4 := by
-  obtain ⟨hCb, hs, ht, hx3, hg1, hg3, hg5, hg6, hPhiA, hPhiB⟩ := h
-  have hst : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hY' : ∀ i, frameY x 1 0 2 6 i = collarPt a3 b3 c3 a4 b4 c4 s t i := fun i => by rw [hY]
-  rw [hY] at hPhiB
-  exact collarNonnegOf ht hPhiB (by simp only [PhiB, collarPt, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; field_simp; ring)
 
 theorem collarFact_a3Z_sub_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CollarPre' F s t)
     {a3 b3 c3 a4 b4 c4 : ℝ} (hY : frameY x 1 0 2 6 = collarPt a3 b3 c3 a4 b4 c4 s t) (hJ : F.f 3 (x 2) < F.f 3 (x 6)) :

@@ -226,7 +226,6 @@ theorem bbm_fcv_of_let_b1 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b1 F) : FaceChor
   obtain ⟨hdp, hn1, hp1, hn2, hp2, hn3, hp3, hl0, he0, he1, hf0⟩ := hL
   exact bbm_fcv_b1 hdp hn1 hp1 hn2 hp2 hn3 hp3 hl0 he0 he1 hf0
 
-
 /-! ## Branch b2: facet 1, chord 06, rim 0 6 2 5 -/
 
 def bbmRim_b2 : ZMod 4 → Fin 7 := ![0, 6, 2, 5]
@@ -310,7 +309,6 @@ theorem bbm_fcv_of_let_b2 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b2 F) : FaceChor
   obtain ⟨hdp, hn1, hp1, hn2, hp2, hn3, hp3, hl0, he0, he1, hf0⟩ := hL
   exact bbm_fcv_b2 hdp hn1 hp1 hn2 hp2 hn3 hp3 hl0 he0 he1 hf0
 
-
 /-! ## Branch b3: facet 0, chord 02, rim 0 2 3 4 -/
 
 def bbmRim_b3 : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
@@ -393,7 +391,6 @@ def BBMLet_b3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 theorem bbm_fcv_of_let_b3 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b3 F) : FaceChordView F 0 := by
   obtain ⟨hdp, hn1, hp1, hn2, hp2, hn3, hp3, hl0, he0, he1, hf0⟩ := hL
   exact bbm_fcv_b3 hdp hn1 hp1 hn2 hp2 hn3 hp3 hl0 he0 he1 hf0
-
 
 /-! ## Branch b4: facet 5, chord 16, rim 1 6 3 5 0 -/
 
@@ -500,7 +497,6 @@ theorem bbm_fcv_of_let_b4 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b4 F) : FaceChor
   obtain ⟨hdp, hn1, hp1, hn2, hp2, hn3, hp3, hn4, hp4, hc0, hc1, hc2, hf0, hf1, hf2⟩ := hL
   exact bbm_fcv_b4 hdp hn1 hp1 hn2 hp2 hn3 hp3 hn4 hp4 hc0 hc1 hc2 hf0 hf1 hf2
 
-
 /-! ## Branch b5: facet 5, chord 12, rim 1 2 3 4 0 -/
 
 def bbmRim_b5 : ZMod 5 → Fin 7 := ![1, 2, 3, 4, 0]
@@ -605,7 +601,6 @@ def BBMLet_b5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 theorem bbm_fcv_of_let_b5 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b5 F) : FaceChordView F 5 := by
   obtain ⟨hdp, hn1, hp1, hn2, hp2, hn3, hp3, hn4, hp4, hc0, hc1, hc2, hf0, hf1, hf2⟩ := hL
   exact bbm_fcv_b5 hdp hn1 hp1 hn2 hp2 hn3 hp3 hn4 hp4 hc0 hc1 hc2 hf0 hf1 hf2
-
 
 /-! ## Branch b6: facet 6, chord 23, rim 2 3 4 0 1 -/
 
@@ -733,15 +728,4 @@ theorem bbm_anyFaceChord (F : S0xFac 9 s0x_S24 x) (hL : BBMLet F) : Gen.AnyFaceC
   · exact ⟨5, bbm_fcv_of_let_b5 F hL⟩
   · exact ⟨6, bbm_fcv_of_let_b6 F hL⟩
 
-/-- **`BBMCut`**: the six branch letters fail. -/
-def BBMCut {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop := ¬ BBMLet F
-
-/-- [PROVED] **On the hole, `BBMCut` holds on both sides** (`F` and `sym24 F`). -/
-theorem bbmCut_of_hole {F : S0xFac 9 s0x_S24 x} (hF : Minimality.T24.Stmt.HoleFull x F) :
-    BBMCut F ∧ BBMCut (Sym.sym24 F) := by
-  have hA : ¬ Gen.AnyFaceChord F := hF.1.2.2.1
-  refine ⟨fun hL => hA (bbm_anyFaceChord F hL), ?_⟩
-  intro hL
-  obtain ⟨T, hT⟩ := bbm_anyFaceChord _ hL
-  exact hA ⟨_, faceChordView_sym F hT⟩
 end Minimality.T24.OSpec

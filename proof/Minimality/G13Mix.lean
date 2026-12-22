@@ -41,36 +41,4 @@ theorem rupert_of_letterEither (F : S0xFac 9 s0x_S24 x) {f : Fin 9} {a b c : Fin
   · exact isRupert_of_LCRows F ha hb hc h
   · exact isRupert_of_comp_pi24 (isRupert_of_LCRows (sym24 F) ha hb hc h)
 
-/-- **Open letter Prop (mixed corner).** -/
-def G13MixL_letter (f : Fin 9) (a b c : Fin 7) : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    BoxL1b x F → (H3_num x ≤ 0 ∨ H4_num x ≤ 0) → LC012Tie x F → B1LCorner8 x F →
-    BoxR1a x F → LetterEither F f a b c
-
-theorem g13MixL_of_letter {f : Fin 9} {a b c : Fin 7} (ha : a ∈ s0x_S24 f) (hb : b ∈ s0x_S24 f)
-    (hc : c ∈ s0x_S24 f) (hL : G13MixL_letter f a b c) : G13MixL_open9 := by
-  intro x F s t hh h1 h2 h3 h4 h5
-  exact hh.1.2.2.2.2.2.2.2 (Or.inl (rupert_of_letterEither F ha hb hc (hL x F s t hh h1 h2 h3 h4 h5)))
-
-/-- **Open letter Prop (tie-tie corner, left disjunct).** -/
-def G13TieTie_letter (f : Fin 9) (a b c : Fin 7) : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    BoxL1b x F → BoxR1b x F → B1LCorner8 x F → B1LCorner8 (x ∘ pi24) (sym24 F) →
-    ((H3_num x ≤ 0 ∨ H4_num x ≤ 0) ∧ LC012Tie x F) → LetterEither F f a b c
-
-theorem g13TieTie_L_of_letter {f : Fin 9} {a b c : Fin 7} (ha : a ∈ s0x_S24 f)
-    (hb : b ∈ s0x_S24 f) (hc : c ∈ s0x_S24 f) (hL : G13TieTie_letter f a b c) :
-    G13TieTie_open9_L := by
-  intro x F s t hh h1 h2 h3 h4 h5
-  exact hh.1.2.2.2.2.2.2.2 (Or.inl (rupert_of_letterEither F ha hb hc (hL x F s t hh h1 h2 h3 h4 h5)))
-
-/-- Both corner Props from the two letter Props (f6 a3 b5 c2 is the sampled candidate). -/
-theorem g13_corners_of_letters {f f' : Fin 9} {a b c a' b' c' : Fin 7}
-    (ha : a ∈ s0x_S24 f) (hb : b ∈ s0x_S24 f) (hc : c ∈ s0x_S24 f)
-    (ha' : a' ∈ s0x_S24 f') (hb' : b' ∈ s0x_S24 f') (hc' : c' ∈ s0x_S24 f')
-    (hM : G13MixL_letter f a b c) (hT : G13TieTie_letter f' a' b' c') :
-    G13MixL_open9 ∧ G13MixR_open9 ∧ G13TieTie_open9 :=
-  have hML := g13MixL_of_letter ha hb hc hM
-  ⟨hML, g13MixR_open9_of_L hML, g13TieTie_open9_of_L (g13TieTie_L_of_letter ha' hb' hc' hT)⟩
-
 end Minimality.G13Mix

@@ -245,50 +245,6 @@ theorem sigma_mem_closure_convSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H :
         Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY1, H.hY2, H.hY6]; ring
     rw [h]
 
-theorem c12346_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hA4 : 0 < Y 4 0 + Y 4 2 - 1)
-    (S1 : Fk Y 0 < Fk Y 1) (S2 : Y 5 2 < Y 3 2)
-    (S3 : Fk Y 4 < Y 4 2 * Fk Y 6)
-    (S4 : 0 < (Y 4 2 - Y 3 2) * Fk Y 6 + Fk Y 4 * (Y 3 2 - 1))
-    (S5 : 0 < (Y 4 2 - Y 3 2) * Fk Y 1 + Y 3 2 * Fk Y 4)
-    (S6 : Y 3 0 * (Y 4 1 - 1) ≤ Y 4 0 * (Y 3 1 - 1))
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
-    0 ≤ ((Eᵀ * E) *ᵥ ![0, 0, -1]) ⬝ᵥ rho12346 Y := by
-  obtain ⟨hq₀, hρ⟩ := rho_mem_closure_cellSet H hA4 S1 S2 S3 S4 S5
-  have hσ := sigma_mem_closure_convSet H hq₀ S6
-  by_contra hlt
-  push Not at hlt
-  exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 5) E hE (y12346 Y)
-    (y12346_inj H) (Finset.univ.image Y) y12346_mem hρ hσ hlt)
-
-
 /-! ### Satisfiability: exact point with g = 0, q > 1, a5 > 1. -/
-
-/-- exact rational point (g = 0). -/
-noncomputable def Yex : Fin 7 → Fin 3 → ℝ :=
-  ![![1, 0, 0], ![0, 0, 0], ![0, 1, 0], ![1801/324, 18179/6075, 1225/324],
-    ![9/4, 4/5, 5/2], ![5/2, 1, 3/20], ![0, 0, 1]]
-
-theorem Yex_facts : Facts Yex (7/5) (455/243) := by
-  refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
-    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · funext i; fin_cases i <;> norm_num [Yex]
-  all_goals (norm_num [Yex, Matrix.det_fin_three])
-
-theorem Yex_g0 : (Matrix.of ![Yex 4 - Yex 0, Yex 6 - Yex 0, Yex 3 - Yex 2]).det = 0 := by
-  norm_num [Yex, Matrix.det_fin_three]
-
-theorem Yex_q1 : 1 < Yex 3 1 := by norm_num [Yex]
-theorem Yex_a5 : 1 < Yex 5 0 := by norm_num [Yex]
-
-theorem Yex_hyps :
-    0 < Yex 4 0 + Yex 4 2 - 1 ∧ Fk Yex 0 < Fk Yex 1 ∧ Yex 5 2 < Yex 3 2 ∧
-    Fk Yex 4 < Yex 4 2 * Fk Yex 6 ∧
-    0 < (Yex 4 2 - Yex 3 2) * Fk Yex 6 + Fk Yex 4 * (Yex 3 2 - 1) ∧
-    0 < (Yex 4 2 - Yex 3 2) * Fk Yex 1 + Yex 3 2 * Fk Yex 4 ∧
-    Yex 3 0 * (Yex 4 1 - 1) ≤ Yex 4 0 * (Yex 3 1 - 1) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    norm_num [Yex, Fk, Matrix.det_fin_three]
 
 end Minimality.SeamRowC12346

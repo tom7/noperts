@@ -361,19 +361,6 @@ theorem corner_status (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain
         exact hnB ⟨hN4, h7, hb0, n3_pos_of_r_le_one F hch hO h7 hr1, h6, h8, hr1, h3gt, h4ge,
           h5_gt_one_of_h3 F hCR h3gt.le⟩
 
-/-- **(2)** `G10DUN7Corner` from the two residues, stated verbatim. -/
-theorem g10duN7Corner_of_resid
-    (hA : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-      BoxL1a x F → RN7 x F → IsRupert (univ.image x))
-    (hB : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-      BoxL1a x F → N7B x F → IsRupert (univ.image x)) : G10DUN7Corner := by
-  intro x F s t hCR hL hK
-  rcases corner_status F hCR hL with h | h | h | h
-  · exact h
-  · exact absurd h hK
-  · exact hA x F s t hCR hL h
-  · exact hB x F s t hCR hL h
-
 /-! ### 6. The w7 route on the residues, and the leaf-2 summary -/
 
 /-- Heights needed by the cells, from the status. -/
@@ -384,13 +371,6 @@ theorem h5_of_status (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
   · exact h5_gt_one_of_K7 F hCR hR hL.1.1 hK
   · exact h5_gt_one_of_h3 F hCR hN.2.2.2.2.2.2.2.1
   · exact hB.2.2.2.2.2.2.2.2.2
-
-theorem h4_of_status (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hL : BoxL1a x F) (h : K7 x F ∨ N7B x F) :
-    1 ≤ h012 x 4 := by
-  rcases h with hK | hB
-  · exact h4_ge_one F hCR hR hL.1.1 hK
-  · exact hB.2.2.2.2.2.2.2.2.1
 
 /-- Mirror cell with the two heights as hypotheses (`cell_mirror_rupert` without `K7`). -/
 theorem cell_mirror_gen (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDomain x F s τ)

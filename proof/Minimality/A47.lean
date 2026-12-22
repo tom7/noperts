@@ -62,77 +62,6 @@ theorem chi_psi_pos {g X Y i j k p q r w μ μ' : ℝ} (hg : 0 < g) (hX : 0 < X)
   have b := j_lt_Xi (g := g) (X := Y) (i := j) (j := i) (k := k) (p := p) (q := r) (r := q) (w := w) (μ := μ') hg hdY hY hj hi hk hp hw hμ' (by linarith) hr h3' hd2
   constructor <;> linarith
 
-/-- Shape constraint (6), first half: `M/F4 = W - v4 A2 + R E` has nonneg depth at the 012 view
-(depths `1, 1, -μ` on `A, B, C`), whence `R (1 + μ) <= p + m - h μ`. -/
-theorem R_le {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    {A B C W M τ : V} {p m h μ F4 v4 R : ℝ}
-    (hW : W = p • A + m • B + h • C) (hM : M = F4 • (W - v4 • (A - B) + R • (C - B)))
-    (hF : 0 < F4) (hA : ⟪τ, A⟫ = 1) (hB : ⟪τ, B⟫ = 1) (hC : ⟪τ, C⟫ = -μ) (hdep : 0 ≤ ⟪τ, M⟫) :
-    R * (1 + μ) ≤ p + m - h * μ := by
-  have : ⟪τ, M⟫ = F4 * (p + m - h * μ - R * (1 + μ)) := by
-    rw [hM, hW]
-    simp only [inner_smul_right, inner_add_right, inner_sub_right, hA, hB, hC]
-    ring
-  rw [this] at hdep
-  have := nonneg_of_mul_nonneg_right hdep hF
-  linarith
-
-/-- Shape constraint (6), second half (reflected): `N/F5 = W - u A2` has depths `1, -μ', 1`. -/
-theorem u_le {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    {A B C W N τ : V} {p m h μ' F5 u : ℝ}
-    (hW : W = p • A + m • B + h • C) (hN : N = F5 • (W - u • (A - B)))
-    (hF : 0 < F5) (hA : ⟪τ, A⟫ = 1) (hB : ⟪τ, B⟫ = -μ') (hC : ⟪τ, C⟫ = 1) (hdep : 0 ≤ ⟪τ, N⟫) :
-    u * (1 + μ') ≤ p + h - m * μ' := by
-  have : ⟪τ, N⟫ = F5 * (p + h - m * μ' - u * (1 + μ')) := by
-    rw [hN, hW]
-    simp only [inner_smul_right, inner_add_right, inner_sub_right, hA, hB, hC]
-    ring
-  rw [this] at hdep
-  have := nonneg_of_mul_nonneg_right hdep hF
-  linarith
-
-/-- `W, E, A2` independent (A47 sec. 1b: `n7` vanishes on `W, E`, `n7(A2) != 0`, `W ⟂ E`). -/
-theorem indep3 {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    {W E A2 n : V} (hW : W ≠ 0) (hE : E ≠ 0) (hWE : ⟪W, E⟫ = 0)
-    (nW : ⟪n, W⟫ = 0) (nE : ⟪n, E⟫ = 0) (nA : ⟪n, A2⟫ ≠ 0)
-    {a b c : ℝ} (h : a • W + b • E + c • A2 = 0) : a = 0 ∧ b = 0 ∧ c = 0 := by
-  have hc : c = 0 := by
-    have := congrArg (fun v => ⟪n, v⟫) h
-    simp only [inner_add_right, inner_smul_right, nW, nE, inner_zero_right] at this
-    have : c * ⟪n, A2⟫ = 0 := by linarith
-    exact (mul_eq_zero.1 this).resolve_right nA
-  subst hc
-  have hEW : ⟪E, W⟫ = 0 := by rw [real_inner_comm]; exact hWE
-  have ha : a = 0 := by
-    have := congrArg (fun v => ⟪W, v⟫) h
-    simp only [inner_add_right, inner_smul_right, hWE, inner_zero_right, zero_smul, add_zero, mul_zero] at this
-    have hp : ⟪W, W⟫ ≠ 0 := by simpa using hW
-    exact (mul_eq_zero.1 this).resolve_right hp
-  subst ha
-  have hb : b = 0 := by
-    have := congrArg (fun v => ⟪E, v⟫) h
-    simp only [inner_smul_right, inner_zero_right, zero_smul, add_zero, zero_add] at this
-    have hp : ⟪E, E⟫ ≠ 0 := by simpa using hE
-    exact (mul_eq_zero.1 this).resolve_right hp
-  exact ⟨rfl, hb, rfl⟩
-
-/-- Coefficient comparison in the quad equation (A47 sec. 1b):
-`x3 - x0 = W + λ E - A2 = s (x4-x0) + t (x5-x0)` with `x4-x0 = F4 (W - v4 A2 + R E)`,
-`x5 - x0 = F5 (W - u A2)` gives `s F4 + t F5 = 1`, `s F4 R = λ`, `s F4 v4 + t F5 u = 1`. -/
-theorem quad_coeffs {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    {W E A2 n : V} (hW : W ≠ 0) (hE : E ≠ 0) (hWE : ⟪W, E⟫ = 0)
-    (nW : ⟪n, W⟫ = 0) (nE : ⟪n, E⟫ = 0) (nA : ⟪n, A2⟫ ≠ 0)
-    {lam s t F4 F5 v4 R u : ℝ}
-    (h : W + lam • E - A2 = s • (F4 • (W - v4 • A2 + R • E)) + t • (F5 • (W - u • A2))) :
-    s * F4 + t * F5 = 1 ∧ s * F4 * R = lam ∧ s * F4 * v4 + t * F5 * u = 1 := by
-  have h' : (1 - s * F4 - t * F5) • W + (lam - s * F4 * R) • E +
-      (-1 + s * F4 * v4 + t * F5 * u) • A2 = 0 := by
-    have : (W + lam • E - A2) - (s • (F4 • (W - v4 • A2 + R • E)) + t • (F5 • (W - u • A2))) = 0 := by
-      rw [h]; simp
-    rw [← this]; module
-  obtain ⟨a, b, c⟩ := indep3 hW hE hWE nW nE nA h'
-  refine ⟨by linarith, by linarith, by linarith⟩
-
 /-- (7): `λ v4 + (R - λ) u = R`, and `R > λ`, from the three coefficient identities
 (`s, t, F4, F5 > 0`, `R > 0`). -/
 theorem eq7 {lam s t F4 F5 v4 R u : ℝ} (hs : 0 < s) (ht : 0 < t) (h4 : 0 < F4) (h5 : 0 < F5)
@@ -201,24 +130,6 @@ theorem Gram.W_T (G : Gram W E A2 Q D δ χ θ) (y : ℝ) :
     ⟪W, sT W A2 E θ y⟫ = Q + y * δ := by
   simp only [sT, inner_sub_right, real_inner_smul_right, G.hW, G.W_J]; ring
 
-/-- `Q P > δ²` when `W, J0` are independent. -/
-theorem Gram.QP_gt (G : Gram W E A2 Q D δ χ θ) (hQ : 0 < Q)
-    (hind : ∀ a b : ℝ, a • sJ A2 E θ + b • W = 0 → a = 0) :
-    δ ^ 2 < Q * ⟪sJ A2 E θ, sJ A2 E θ⟫ := by
-  have hZ : Q • sJ A2 E θ + δ • W ≠ 0 := by
-    intro h
-    have := hind Q δ h
-    linarith
-  have hpos : 0 < ⟪Q • sJ A2 E θ + δ • W, Q • sJ A2 E θ + δ • W⟫ := real_inner_self_pos.2 hZ
-  have e : ⟪Q • sJ A2 E θ + δ • W, Q • sJ A2 E θ + δ • W⟫ =
-      Q * (Q * ⟪sJ A2 E θ, sJ A2 E θ⟫ - δ ^ 2) := by
-    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, G.hW,
-      G.J_W, G.W_J]
-    ring
-  rw [e] at hpos
-  have := pos_of_mul_pos_right hpos hQ.le
-  linarith
-
 /-- (9) `z5 - z2 = F5 G5(y)`, `G5 = H - D5 B0` with `D5 = L5/F5`. -/
 theorem Gram.z5 (G : Gram W E A2 Q D δ χ θ) {F L : ℝ} (hF : F ≠ 0) (y : ℝ) :
     ⟪F • W + L • A2, sT W A2 E θ y⟫ =
@@ -236,20 +147,10 @@ theorem Gram.z4 (G : Gram W E A2 Q D δ χ θ) {F K L : ℝ} (hF : F ≠ 0) (y :
   field_simp
   ring
 
-/-- facet `n7`: `n7(T y) = y (1 + w) > 0`. -/
-theorem n7_T {n : V} {w : ℝ} (nW : ⟪n, W⟫ = 0) (nE : ⟪n, E⟫ = 0)
-    (nA : ⟪n, A2⟫ = -(1 + w)) (y : ℝ) : ⟪n, sT W A2 E θ y⟫ = y * (1 + w) := by
-  simp only [sT, sJ, inner_sub_right, real_inner_smul_right, nW, nE, nA]; ring
-
 /-- affine form of a facet functional along the sweep. -/
 theorem sT_inner (n : V) (y : ℝ) :
     ⟪n, sT W A2 E θ y⟫ = ⟪n, W⟫ - y * (⟪n, A2⟫ - θ * ⟪n, E⟫) := by
   simp only [sT, sJ, inner_sub_right, real_inner_smul_right]
-
-/-- (8) the strictly negative facets `n0, n1, n2, n4` along the open ray. -/
-theorem nT_neg (n : V) (hW : ⟪n, W⟫ ≤ 0) (hJ : 0 < ⟪n, A2⟫ - θ * ⟪n, E⟫) {y : ℝ} (hy : 0 < y) :
-    ⟪n, sT W A2 E θ y⟫ < 0 := by
-  rw [sT_inner]; nlinarith [mul_pos hy hJ]
 
 /-- facet 6: `n6(T y) = (1-K) C5(y)`, `C5 = λ + (λ/D5 - θ) y`, `D5 = L5/F5`. -/
 theorem n6_T (n : V) {K lam F L : ℝ} (hL : L ≠ 0)
@@ -274,52 +175,7 @@ theorem n8_T (n : V) {J η F K L : ℝ} (hF : F ≠ 0) (hL : L ≠ 0)
   field_simp
   ring
 
-/-- facet 3: `n3(T y) = n3(W) - y ((1-θ) α + θ β)`, so `sign n3(T y) = sign (y* - y)`. -/
-theorem n3_T (n : V) {α β : ℝ} (hA : ⟪n, A2⟫ = α) (hE : ⟪n, E⟫ = α - β) (y : ℝ) :
-    ⟪n, sT W A2 E θ y⟫ = ⟪n, W⟫ - y * ((1 - θ) * α + θ * β) := by
-  rw [sT_inner, hA, hE]; ring
-
 end Sweep
-
-/-- coordinates of the sweep: `T(y) = (p - y) A + (m + (1-θ) y) B + (h + θ y) C`. -/
-theorem Tv_coords {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    {A B C W : V} {p m h θ : ℝ} (hW : W = p • A + m • B + h • C) (y : ℝ) :
-    sT W (A - B) (C - B) θ y = (p - y) • A + (m + (1 - θ) * y) • B + (h + θ * y) • C := by
-  simp only [sT, sJ, hW]; module
-
-/-- `T(p)` is a positive multiple of the 126 foot `V126 = (Y+k) B + (X+k) C` (Gram `X, Y, -k`). -/
-theorem Tp_prop {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    {A B C W : V} {p m h θ Q D δ χ X Y k : ℝ}
-    (G : Gram W (C - B) (A - B) Q D δ χ θ) (hW : W = p • A + m • B + h • C)
-    (hBB : ⟪B, B⟫ = X) (hCC : ⟪C, C⟫ = Y) (hBC : ⟪B, C⟫ = -k)
-    (hβ : 0 < m + (1 - θ) * p) (hY : 0 < Y + k) :
-    ∃ c : ℝ, 0 < c ∧ sT W (A - B) (C - B) θ p = c • ((Y + k) • B + (X + k) • C) := by
-  have hCB : ⟪C, B⟫ = -k := by rw [real_inner_comm]; exact hBC
-  have hT := Tv_coords (θ := θ) hW p
-  have hE := G.T_E p
-  rw [hT] at hE
-  simp only [inner_sub_right, inner_add_left, real_inner_smul_left, inner_sub_right, hBB, hCC, hBC,
-    hCB] at hE
-  have key : (m + (1 - θ) * p) * (X + k) = (h + θ * p) * (Y + k) := by linarith
-  refine ⟨(m + (1 - θ) * p) / (Y + k), div_pos hβ hY, ?_⟩
-  rw [hT]
-  have e1 : (m + (1 - θ) * p) / (Y + k) * (Y + k) = m + (1 - θ) * p := by field_simp
-  have e2 : (m + (1 - θ) * p) / (Y + k) * (X + k) = h + θ * p := by
-    field_simp; linarith
-  rw [sub_self, zero_smul, zero_add, smul_add, smul_smul, smul_smul, e1, e2]
-
-/-- sign of `n3` at `V126` iff `y* < p` (`y* = n3(W)/s`, `s > 0`, `V126 ∝ T(p)`). -/
-theorem n3_V126_neg_iff {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    {W A2 E v n : V} {θ s ys p c : ℝ} (hs : 0 < s) (hc : 0 < c) (hy : ys * s = ⟪n, W⟫)
-    (hn : ∀ y, ⟪n, sT W A2 E θ y⟫ = ⟪n, W⟫ - y * s) (hv : sT W A2 E θ p = c • v) :
-    ⟪n, v⟫ < 0 ↔ ys < p := by
-  have h1 : ⟪n, sT W A2 E θ p⟫ = c * ⟪n, v⟫ := by rw [hv, real_inner_smul_right]
-  rw [hn] at h1
-  constructor
-  · intro h; nlinarith [mul_neg_of_pos_of_neg hc h]
-  · intro h
-    have : c * ⟪n, v⟫ < 0 := by rw [← h1]; nlinarith
-    by_contra hh; push Not at hh; nlinarith [mul_nonneg hc.le hh]
 
 /-! ## (2a) the bad intervals -/
 
@@ -327,40 +183,6 @@ theorem n3_V126_neg_iff {V : Type*} [NormedAddCommGroup V] [InnerProductSpace �
 (`i = 5`: `c = λ`, `e = θ - λ/D5`; `i = 4`: `c = η`, `e = (1-θ) - (η+κ)/D4`; `Q' = Q - D δ`,
 `S = D P - δ`). -/
 def Bad (c e Q' S y : ℝ) : Prop := 0 < c - y * e ∧ Q' - y * S < 0
-
-/-- `I_i` is an interval: `(Q'/S, c/e)` (open, possibly empty or unbounded). -/
-theorem bad_iff_interval {c e Q' S y : ℝ} (hQ : 0 < Q') (hc : 0 < c) (hy : 0 < y) :
-    Bad c e Q' S y ↔ (0 < S ∧ Q' / S < y) ∧ (e ≤ 0 ∨ y < c / e) := by
-  unfold Bad
-  constructor
-  · rintro ⟨h1, h2⟩
-    have hS : 0 < S := by
-      by_contra h; push Not at h; nlinarith
-    refine ⟨⟨hS, (div_lt_iff₀ hS).2 (by linarith)⟩, ?_⟩
-    rcases le_or_gt e 0 with he | he
-    · exact Or.inl he
-    · exact Or.inr ((lt_div_iff₀ he).2 (by linarith))
-  · rintro ⟨⟨hS, h2⟩, h3⟩
-    refine ⟨?_, by have := (div_lt_iff₀ hS).1 h2; linarith⟩
-    rcases h3 with he | h3
-    · nlinarith [mul_nonneg hy.le (neg_nonneg.2 he)]
-    · rcases le_or_gt e 0 with he | he
-      · nlinarith [mul_nonneg hy.le (neg_nonneg.2 he)]
-      · have := (lt_div_iff₀ he).1 h3; linarith
-
-/-- `R0(y) = (Q + yδ)/(δ + yP)` is strictly decreasing for `QP > δ²`, `P > 0`, `Q > 0`, `δ >= 0`. -/
-theorem R0_strictAnti {Q δ P y1 y2 : ℝ} (hP : 0 < P) (hδ : 0 ≤ δ) (hQP : δ ^ 2 < Q * P)
-    (h1 : 0 < y1) (h12 : y1 < y2) :
-    (Q + y2 * δ) / (δ + y2 * P) < (Q + y1 * δ) / (δ + y1 * P) := by
-  have d1 : 0 < δ + y1 * P := by nlinarith [mul_nonneg h1.le hP.le]
-  have d2 : 0 < δ + y2 * P := by nlinarith [mul_nonneg h1.le hP.le]
-  rw [div_lt_div_iff₀ d2 d1]
-  nlinarith [mul_pos (sub_pos.2 h12) (sub_pos.2 hQP)]
-
-/-- `G(y) = H - D B0 <= 0` iff `D >= R0(y)`. -/
-theorem G_nonpos_iff {Q δ P D y : ℝ} (hd : 0 < δ + y * P) :
-    (Q + y * δ) - D * (δ + y * P) ≤ 0 ↔ (Q + y * δ) / (δ + y * P) ≤ D := by
-  rw [div_le_iff₀ hd]; constructor <;> intro h <;> linarith
 
 /-! ## (2b) the covering requirements (11) and their consequences (2c) -/
 
@@ -534,92 +356,5 @@ theorem residue12_of_cover {Q δ P p ys D5 c5 e5 D4 c4 e4 : ℝ}
       linarith
 
 /-! ## (3) the N3.V126 < 0 branch -/
-
-open Minimality.H21 Minimality.T24.SAT Minimality.T24 in
-/-- **(3), reduction** (A47 2c): on the wall, with `y* < p` (i.e. `N3.V126 < 0`), the covering
-requirements (11) force `D4 = D5 = R0(y*)`, `N3.T(y*) = 0`, equal depths `z2 = z4 = z5 = z6` at
-`T = T(y*) != 0`, hence `Copl2456`.  (The requirements (11) themselves come from the sweep rim
-closers, unformalized: see the wrapper `wall_V126_neg`.) -/
-theorem copl_of_cover {x : Fin 7 → ℝ³} {W A2 N3 : ℝ³} {Q D δ χ θ lam F5 L5 F4 K4 L4 p ys : ℝ}
-    (G : Gram W (x 6 - x 2) A2 Q D δ χ θ)
-    (h5 : x 5 - x 2 = F5 • W + L5 • A2)
-    (h4 : x 4 - x 6 = F4 • W + K4 • (x 6 - x 2) + L4 • (A2 - (x 6 - x 2)))
-    (hF5 : 0 < F5) (hF4 : 0 < F4) (hQ : 0 < Q) (hδ : 0 ≤ δ)
-    (g5 : 0 < ⟪x 5 - x 2, W⟫) (g4 : 0 < ⟪x 4 - x 6, W⟫) (hlam : 0 < lam) (hlam1 : lam < 1)
-    (hys : 0 < ys) (hlt : ys < p) (hn3 : ⟪N3, sT W A2 (x 6 - x 2) θ ys⟫ = 0)
-    (hC : Cover11
-      (Bad lam (θ - lam / (L5 / F5)) (Q - L5 / F5 * δ) (L5 / F5 * ⟪sJ A2 (x 6 - x 2) θ, sJ A2 (x 6 - x 2) θ⟫ - δ))
-      (Bad (1 - lam) ((1 - θ) - ((1 - lam) + K4 / F4) / (L4 / F4)) (Q - L4 / F4 * δ)
-        (L4 / F4 * ⟪sJ A2 (x 6 - x 2) θ, sJ A2 (x 6 - x 2) θ⟫ - δ)) p ys) :
-    Minimality.A41f.Copl2456 x ∧ ⟪N3, sT W A2 (x 6 - x 2) θ ys⟫ = 0 ∧
-      ⟪sT W A2 (x 6 - x 2) θ ys, x 2⟫ = ⟪sT W A2 (x 6 - x 2) θ ys, x 6⟫ ∧
-      ⟪sT W A2 (x 6 - x 2) θ ys, x 2⟫ = ⟪sT W A2 (x 6 - x 2) θ ys, x 5⟫ ∧
-      ⟪sT W A2 (x 6 - x 2) θ ys, x 2⟫ = ⟪sT W A2 (x 6 - x 2) θ ys, x 4⟫ := by
-  set E := x 6 - x 2 with hE
-  set P := ⟪sJ A2 E θ, sJ A2 E θ⟫ with hP
-  set T := sT W A2 E θ ys with hT
-  have hF5' := hF5.ne'
-  have hF4' := hF4.ne'
-  have hQ5 : 0 < Q - L5 / F5 * δ := by
-    have e : ⟪x 5 - x 2, W⟫ = F5 * (Q - L5 / F5 * δ) := by
-      rw [h5]; simp only [inner_add_left, real_inner_smul_left, G.hW, G.hAW]; field_simp; ring
-    rw [e] at g5; exact pos_of_mul_pos_right g5 hF5.le
-  have hQ4 : 0 < Q - L4 / F4 * δ := by
-    have e : ⟪x 4 - x 6, W⟫ = F4 * (Q - L4 / F4 * δ) := by
-      rw [h4]
-      simp only [inner_add_left, inner_sub_left, real_inner_smul_left, G.hW, G.hAW, G.hEW]
-      field_simp; ring
-    rw [e] at g4; exact pos_of_mul_pos_right g4 hF4.le
-  obtain ⟨s5, -⟩ := star_lt hQ5 hlam hys hlt
-    (fun y hy hyl => (hC.avoid y hy (hyl.trans hlt) hyl).1) (fun y a b => (hC.mid hlt y a b).1)
-  obtain ⟨s4, -⟩ := star_lt hQ4 (by linarith : 0 < 1 - lam) hys hlt
-    (fun y hy hyl => (hC.avoid y hy (hyl.trans hlt) hyl).2) (fun y a b => (hC.mid hlt y a b).2)
-  have z5 : ⟪x 5 - x 2, T⟫ = 0 := by
-    rw [h5, hT, G.z5 hF5']
-    have : (Q + ys * δ) - L5 / F5 * (δ + ys * P) = 0 := by linarith
-    rw [this]; ring
-  have z4 : ⟪x 4 - x 6, T⟫ = 0 := by
-    rw [h4, hT, G.z4 hF4']
-    have : (Q + ys * δ) - L4 / F4 * (δ + ys * P) = 0 := by linarith
-    rw [this]; ring
-  have z6 : ⟪x 6 - x 2, T⟫ = 0 := by rw [real_inner_comm]; exact G.T_E ys
-  have hT0 : T ≠ 0 := by
-    intro h0
-    have := G.W_T ys
-    rw [← hT, h0, inner_zero_right] at this
-    nlinarith [mul_nonneg hys.le hδ]
-  have c6 : ⟪T, x 6⟫ = ⟪T, x 2⟫ := by
-    rw [real_inner_comm (x 6) T, real_inner_comm (x 2) T]; simp only [inner_sub_left] at z6; linarith
-  have c5 : ⟪T, x 5⟫ = ⟪T, x 2⟫ := by
-    rw [real_inner_comm (x 5) T, real_inner_comm (x 2) T]; simp only [inner_sub_left] at z5; linarith
-  have c4 : ⟪T, x 4⟫ = ⟪T, x 2⟫ := by
-    rw [real_inner_comm (x 4) T, real_inner_comm (x 2) T]
-    simp only [inner_sub_left] at z4 z6; linarith
-  exact ⟨⟨T, ⟪T, x 2⟫, hT0, rfl, c4, c5, c6⟩, hn3, c6.symm, c5.symm, c4.symm⟩
-
-open Minimality.H21 Minimality.T24.SAT Minimality.T24 in
-/-- **(3) wrapper**: given the rim dichotomy of the sweep (each failure of (11) is a `LexAny` or
-`FacetCellF` leaf: sec. 2b, NOT formalized), the `N3.V126 < 0` branch ends in
-`LexAny ∨ FacetCellF ∨ (Copl2456 ∧ N3.T = 0 ∧ z2 = z4 = z5 = z6)`. -/
-theorem wall_V126_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {W A2 N3 : ℝ³}
-    {Q D δ χ θ lam F5 L5 F4 K4 L4 p ys : ℝ}
-    (G : Gram W (x 6 - x 2) A2 Q D δ χ θ)
-    (h5 : x 5 - x 2 = F5 • W + L5 • A2)
-    (h4 : x 4 - x 6 = F4 • W + K4 • (x 6 - x 2) + L4 • (A2 - (x 6 - x 2)))
-    (hF5 : 0 < F5) (hF4 : 0 < F4) (hQ : 0 < Q) (hδ : 0 ≤ δ)
-    (g5 : 0 < ⟪x 5 - x 2, W⟫) (g4 : 0 < ⟪x 4 - x 6, W⟫) (hlam : 0 < lam) (hlam1 : lam < 1)
-    (hys : 0 < ys) (hlt : ys < p) (hn3 : ⟪N3, sT W A2 (x 6 - x 2) θ ys⟫ = 0)
-    (hrim : Minimality.Gen.LexAny F ∨ Minimality.T24.Z0.FacetCellF F ∨
-      Cover11
-      (Bad lam (θ - lam / (L5 / F5)) (Q - L5 / F5 * δ) (L5 / F5 * ⟪sJ A2 (x 6 - x 2) θ, sJ A2 (x 6 - x 2) θ⟫ - δ))
-      (Bad (1 - lam) ((1 - θ) - ((1 - lam) + K4 / F4) / (L4 / F4)) (Q - L4 / F4 * δ)
-        (L4 / F4 * ⟪sJ A2 (x 6 - x 2) θ, sJ A2 (x 6 - x 2) θ⟫ - δ)) p ys) :
-    Minimality.Gen.LexAny F ∨ Minimality.T24.Z0.FacetCellF F ∨
-      (Minimality.A41f.Copl2456 x ∧ ⟪N3, sT W A2 (x 6 - x 2) θ ys⟫ = 0) := by
-  rcases hrim with h | h | h
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · obtain ⟨c, hn, -⟩ := copl_of_cover G h5 h4 hF5 hF4 hQ hδ g5 g4 hlam hlam1 hys hlt hn3 h
-    exact Or.inr (Or.inr ⟨c, hn⟩)
 
 end Minimality.A47

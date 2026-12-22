@@ -1,6 +1,6 @@
 module
 
-public import Minimality.TailFacetTieW63A
+public import Minimality.TailFacetTieIds
 
 @[expose] public section
 
@@ -325,61 +325,6 @@ theorem l7_view_Z_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 
       · exact Or.inl g8)
     hA hB
 
-/-- **L688b `l7_view_Z`** (`1 ≤ t` form of `l7_view_Z_gen`). -/
-theorem l7_view_Z (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht1 : 1 ≤ t)
-    (hq : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h0 : ⟪F.N 0, x 3 - x 6⟫ = 0)
-    (h16 : ⟪x 6, x 3 - x 6⟫ ≤ ⟪x 1, x 3 - x 6⟫) (h02 : ⟪x 0, x 3 - x 6⟫ = ⟪x 2, x 3 - x 6⟫)
-    (h04 : ⟪x 0, x 3 - x 6⟫ = ⟪x 4, x 3 - x 6⟫)
-    (h7 : 0 ≤ ⟪F.N 7, x 4 - x 0⟫) (hW : 0 ≤ ⟪x 2 - x 0, l7 F⟫) (hN1 : ⟪F.N 1, l7 F⟫ < 0) :
-    Gen.LexAny F :=
-  l7_view_Z_gen F hs (by linarith) (Or.inl ht1) hq h0 h16 h02 h04 h7 hW hN1
-
 /-! ### The reduced Prop -/
-
-/-- `TailFacetTieW63Open'''` with its `z0 = z2` disjunct cut to what `w_view_Z` / `l7_view_Z` leave:
-`Wexpr ≥ 0` and (`⟪N1, v7⟫ ≤ 0`, or `t < 1` with `z5 ≤ z3` along `v7 = -l7`, i.e.
-`s ⟪d, l7⟫ ≤ (1 - t) ⟪x6 - x0, l7⟫`). -/
-def TailFacetTieW63Open'''' : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    Minimality.T24.Corner.CoreRestDomain x F s t → Minimality.TailSplit.Tail x →
-    ⟪F.N 0, x 3 - x 6⟫ = 0 →
-    ⟪x 0, x 3 - x 6⟫ = ⟪x 4, x 3 - x 6⟫ → ⟪x 1, x 3 - x 6⟫ ≤ ⟪x 0, x 3 - x 6⟫ →
-    ⟪x 0, x 3 - x 6⟫ ≤ ⟪x 2, x 3 - x 6⟫ →
-    (¬ ∃ d1 : ℝ³, ⟪F.N 0, d1⟫ < 0 ∧ 0 < ⟪F.N 8, d1⟫ ∧ ⟪x 4 - x 0, d1⟫ < 0 ∧
-        (0 < ⟪F.N 7, d1⟫ ∨ ⟪x 0, x 3 - x 6⟫ < ⟪x 2, x 3 - x 6⟫)) →
-    ((⟪x 0, x 3 - x 6⟫ = ⟪x 2, x 3 - x 6⟫ ∧ 0 ≤ ⟪x 2 - x 0, l7 F⟫ ∧
-        (0 ≤ ⟪F.N 1, l7 F⟫ ∨
-          (t < 1 ∧ s * ⟪x 4 - x 0, l7 F⟫ ≤ (1 - t) * ⟪x 6 - x 0, l7 F⟫))) ∨ F.f 0 (x 6) ≤ F.f 0 (x 4) ∨
-      (∃ be : ℝ, 0 ≤ be ∧ x 4 - x 0 = be • F.N 8 ∧
-        (F.f 0 (x 6) ≤ F.f 0 (x 4) ∨ ⟪x 0, x 3 - x 6⟫ = ⟪x 2, x 3 - x 6⟫)) ∨
-      ⟪F.N 7, x 4 - x 0⟫ = 0 ∨
-      ⟪F.N 5, x 4 - x 0⟫ = 0 ∨ ⟪F.N 6, x 4 - x 0⟫ = 0 ∨
-      (0 < ⟪F.N 6, x 4 - x 0⟫ ∧ F.f 8 (x 5) < F.f 8 (x 2))) →
-      IsRupert (univ.image x)
-
-theorem W63Open'''_of (h : TailFacetTieW63Open'''') :
-    Minimality.TailFacetTieW63A.TailFacetTieW63Open''' := by
-  intro x F s t hdom hT h0 h04 h10 h02 hns hX
-  have hnl : ¬ Gen.LexAny F := hdom.2.1.1.2.2.2.1
-  have hno : ¬ Minimality.T24.Z0.FacetCellF F := hdom.2.1.1.2.1
-  have hc3 := Minimality.TailTies.obl_eq_one_of_N0 F h0
-  have h16 := h16_of_ob1 F hdom.1 hc3
-  have hdom0 := hdom
-  obtain ⟨_, _, _, _, hs, ht, hq, _⟩ := hdom
-  have h7 := Minimality.TailFacetTieE04.n7_nonneg F hs ht hq hno h0
-  refine h x F s t hdom0 hT h0 h04 h10 h02 hns ?_
-  rcases hX with hz | hX'
-  · left
-    have hW : 0 ≤ ⟪x 2 - x 0, l7 F⟫ := by
-      by_contra hn; push Not at hn; exact hnl (w_view_Z F h0 h16 hz h7 hn)
-    refine ⟨hz, hW, ?_⟩
-    by_contra hn
-    push Not at hn
-    obtain ⟨hn1, hn2⟩ := hn
-    refine hnl (l7_view_Z_gen F hs ht ?_ hq h0 h16 hz h04 h7 hW hn1)
-    by_cases ht1 : 1 ≤ t
-    · exact Or.inl ht1
-    · exact Or.inr (hn2 (lt_of_not_ge ht1))
-  · exact Or.inr hX'
 
 end Minimality.TailFacetTieZ

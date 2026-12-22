@@ -99,11 +99,6 @@ theorem h29g_rule_isRupert (T : Facets29 x) (h : ¬ H29GenResid T) : IsRupert (u
     obtain ⟨i, j, pat, hs⟩ := hs
     exact h29g_seg_isRupert T hs
 
-/-- **Type 29 generic silhouette rule**: a nopert realizing type 29 lies in the residual. -/
-theorem h29g_rule_false (hN : IsNopert (Finset.univ.image x)) (T : Facets29 x)
-    (h : ¬ H29GenResid T) : False :=
-  hN.2 (h29g_rule_isRupert T h)
-
 /-- Transport of `RobUni` from an explicit cycle to the computed one. -/
 theorem h29g_robUni_tr (pat : Fin 9 → Bool) {k : ℕ} (hk : h29g_k pat = k) (c : ZMod k → Fin 7)
     (hc : ∀ a : ZMod k, c a = (h29g_cyc pat).getD a.val 0) (u : ℝ³)

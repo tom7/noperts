@@ -14,7 +14,6 @@ K0 G1 metric tie r = 1 and g = 1 cone: tcb_ge1 (TC2 at 1 <= vmAl), k0_tcU_of_con
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.OSpec Minimality.T24.K0fc
@@ -194,33 +193,5 @@ theorem k0G1_tie (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
       have ha2g := k0_a2_gt1_of_c4 F hD a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 ha1 hc4
       exact k0g1t_core F hc hRA hdec hs ht ht1 hs1 hkJ h4 hDK hB3 hcorner hS a1 b1 c1 a2 b2 g p q
         hx1 hx2 hx5 (Or.inr ⟨hc4, hP.1⟩) ha2g.le
-
-theorem k0G1_g1_cone (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hs : 0 < s) (ht : 0 < t) (ht1 : t < 1) (hs1 : s ≤ 1) (hst : 1 < s + t)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (h4 : 1 ≤ oblX0 x 4) (hDK : k0DK x ≤ 0)
-    (hB1 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5)
-    (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hcorner : ¬ K0CornerOK x) (hS : ¬ (s = 1 ∧ k0DK x = 0))
-    (a1 b1 c1 a2 b2 g p q : ℝ)
-    (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
-    (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
-    (hx5 : x 5 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4))
-    (ha2 : 1 ≤ a2)
-    (hnw : ¬ (1 ≤ a1 ∧ (oblX6 x 3 ≤ oblX6 x 4 ∨ oblX6 x 5 < oblX6 x 3))) :
-    Gen.LexAny F := by
-  have h3 := k0Orth3_of_frame hc hRA hdec
-  obtain ⟨hα, hβ, hD⟩ := k0fc_frame_facts F h3
-  by_cases ha1 : a1 < 1
-  · exact k0g1t_core F hc hRA hdec hs ht ht1 hs1 hkJ h4 hDK hB3 hcorner hS a1 b1 c1 a2 b2 g p q
-      hx1 hx2 hx5 (Or.inl ⟨ha1, ha2⟩) ha2
-  · push Not at ha1
-    have hP : ¬ (oblX6 x 3 ≤ oblX6 x 4 ∨ oblX6 x 5 < oblX6 x 3) := fun h => hnw ⟨ha1, h⟩
-    push Not at hP
-    have hc4 := k0_c4_gt1_of_c5 F hdec hkJ ht1 hst hB1 hB3 hP.2
-    exact k0g1t_core F hc hRA hdec hs ht ht1 hs1 hkJ h4 hDK hB3 hcorner hS a1 b1 c1 a2 b2 g p q
-      hx1 hx2 hx5 (Or.inr ⟨hc4, hP.1⟩) ha2
 
 end Minimality.T24.K0fc

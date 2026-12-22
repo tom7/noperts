@@ -102,11 +102,6 @@ theorem J4 (a b c d e f s t : ℝ) :
       Echf d e f * tieF a b c d e f s t := by
   simp only [kJYf, hgNf, hd5F, Echf, tieF, Xf, Pf, p3, q3, r3]; ring
 
-/-- `(p - a) = ...` relation `N = (a-1)P + (d-1)X` (the `Z0` form). -/
-theorem NN_eq (a b c d e f : ℝ) :
-    NN a b c d e f = (a - 1) * Pf a b c d e f + (d - 1) * Xf a b c d e f := by
-  simp only [NN, a6f, a2f, Pf, Xf]; ring
-
 /-! ## (2) Sign lemmas (pure) -/
 
 theorem x_pos_of_tau {a b c d e f s t : ℝ} (ht : 0 < t) (hst : 0 < s + t - 1)
@@ -158,29 +153,10 @@ theorem t_le_one_iff_lsel5 {a b c d e f s t : ℝ} (hb : 0 < b) (hf : 0 < f)
   · intro h; nlinarith
   · intro h; by_contra hc; push Not at hc; nlinarith
 
-theorem t_lt_one_iff_lsel5 {a b c d e f s t : ℝ} (hb : 0 < b) (hf : 0 < f)
-    (ha2 : 0 < a2f a b c d e f) :
-    t < 1 ↔ F1f b c e f * gamF a b c d e f (p3 a d s t) (q3 b e s t) (r3 c f s t) +
-      c * bepF e f (q3 b e s t) (r3 c f s t) * Xf a b c d e f < 0 := by
-  rw [I3]
-  have : 0 < b * f * a2f a b c d e f := mul_pos (mul_pos hb hf) ha2
-  constructor
-  · intro h; nlinarith
-  · intro h; by_contra hc; push Not at hc; nlinarith
-
-/-- gam - cY = (1-t) a2: so `t ≤ 1` and `Y ≤ 0` give `gam ≥ 0`-side comparison etc. -/
-theorem gam_le_of_t {a b c d e f s t : ℝ} (ha2 : 0 < a2f a b c d e f)
-    (ht1 : t ≤ 1) :
-    c * Yv d e f (p3 a d s t) (q3 b e s t) (r3 c f s t) ≤
-      gamF a b c d e f (p3 a d s t) (q3 b e s t) (r3 c f s t) := by
-  have := I1 a b c d e f s t
-  nlinarith [mul_nonneg (sub_nonneg.2 ht1) ha2.le]
-
 /-! ## Non-vacuity: a point with `tie = 0`, `tau > 0`, `s > 1` (exact, not a full hole point) -/
 example : tieF 1 1 1 1 5 1 2 1 = 0 ∧ 0 < tauF 1 1 1 1 5 1 2 1 ∧ 0 < Xf 1 1 1 1 5 1 ∧
     0 < Pf 1 1 1 1 5 1 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [tieF, tauF, Xf, Pf]
-
 
 /-! ## (2b) Facts-level versions -/
 

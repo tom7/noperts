@@ -103,11 +103,4 @@ theorem type29_rupert_or_holeR19 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (h
     IsRupert (univ.image x) ∨ Hole29R19 x N :=
   (type29_rupert_or_holeR18 N hK1 hZ hOB).imp id (fun h => ⟨h, chamberQ_axial_orthogonality_of_hole N hOB h⟩)
 
-/-- The remaining orthogonal-axial stratum has just one strictly obtuse pair,
-since the trirectangular corner was already handled. -/
-theorem chamber_transverse_neg_of_axial_orthogonal (hOB : OB6 x) (hZ : ¬ Z29 x)
-    (h : ⟪x 3 - x 6, x 4 - x 6⟫ = 0 ∧ ⟪x 3 - x 6, x 5 - x 6⟫ = 0) :
-    ⟪x 4 - x 6, x 5 - x 6⟫ < 0 :=
-  lt_of_le_of_ne hOB.2.2 (fun hz => hZ ⟨h.1, h.2, hz⟩)
-
 end Minimality.H29

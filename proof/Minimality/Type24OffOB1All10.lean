@@ -168,7 +168,6 @@ theorem offt_lexAny_D (F : S0xFac 9 s0x_S24 x) (h : OfftD F) : Gen.LexAny F := b
     [(0, 0, .pos), (1, 0, .pos), (2, 0, .pos), (3, 0, .neg), (4, 0, .neg), (5, 0, .pos), (6, 0, .pos), (7, 0, .pos), (8, 0, .neg)] ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial
     [[(3, 6)], [(6, 0)], [(0, 5)]] ⟨lexLt3_of_lt (by show ⟪x 3, offtW3 x⟫ < ⟪x 6, offtW3 x⟫; exact r0), lexLt3_of_lt (by show ⟪x 6, offtW3 x⟫ < ⟪x 0, offtW3 x⟫; exact r1), lexLt3_of_lt (by show ⟪x 0, offtW3 x⟫ < ⟪x 5, offtW3 x⟫; exact r2)⟩ (by decide)
 
-
 /-- None of the four classes of OFFT. -/
 def OfftNone {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ¬ OfftA F ∧ ¬ OfftB F ∧ ¬ OfftC F ∧ ¬ OfftD F
@@ -185,9 +184,6 @@ theorem offt_GL9_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL8 
   ⟨h, ⟨fun hA => hL (offt_lexAny_A F hA), fun hB => hL (offt_lexAny_B F hB),
     fun hC => hL (offt_lexAny_C F hC), fun hD => hL (offt_lexAny_D F hD)⟩⟩
 
-/-- [PROVED] `J64GL9 ⊆ J64GL8` (no hypotheses). -/
-theorem offt_GL8_of9 {F : S0xFac 9 s0x_S24 x} (h : J64GL9 F) : J64GL8 F := h.1
-
 /-- `J64GL9` on both sides (the `64` tie and, through `π24`, the `52` tie). -/
 def J64RightG9 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL9 F ∧ J64GL9 (Sym.sym24 F)
@@ -195,10 +191,6 @@ def J64RightG9 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 /-- [PROVED] **Without a lex cell, `J64RightG8 ⊆ J64RightG9`**. -/
 theorem offt_rightG9_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG8 F) : J64RightG9 F :=
   ⟨offt_GL9_of hL h.1, offt_GL9_of (fun h' => hL (Sym.lexAny_sym F h')) h.2⟩
-
-/-- [PROVED] `J64RightG9 ⊆ J64RightG8`. -/
-theorem offt_rightG8_of9 {F : S0xFac 9 s0x_S24 x} (h : J64RightG9 F) : J64RightG8 F :=
-  ⟨offt_GL8_of9 h.1, offt_GL8_of9 h.2⟩
 
 end OFFT
 
@@ -217,11 +209,6 @@ theorem q45ResWAll11_of_all10 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll10 F) (hF 
   obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
   exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, offt_rightG9_of hF.1.2.2.2.1 hG, hJ, hJs⟩, hK⟩
 
-/-- [PROVED] `Q45ResWAll11 ⊆ Q45ResWAll10` (no hypotheses). -/
-theorem q45ResWAll10_of_all11 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll11 F) : Q45ResWAll10 F := by
-  obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
-  exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, offt_rightG8_of9 hG, hJ, hJs⟩, hK⟩
-
 /-- [PROVED] Under the frame signs, `¬ OB1 x` and `HoleFull x F`, every `Q45ResWR2U` point lies in `Q45ResWAll11`. -/
 theorem q45ResWAll11_of_R2U {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
@@ -232,47 +219,8 @@ theorem q45ResWAll11_of_R2U {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x)
     (hr : Q45ResWR2U F) (hF : HoleFull x F) : Q45ResWAll11 F :=
   q45ResWAll11_of_all10 (q45ResWAll10_of_R2U hO h4 h5 b1 b2 b3 b4 hr hF) hF
 
-/-- [OPEN] **The combined off-`OB1` Prop at `Q45ResWAll11`** (equivalent: `openSpecialAll11_iff_All10`). -/
-def OpenSpecialAll11 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWAll11 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialAll11 ↔ OpenSpecialAll10`. -/
-theorem openSpecialAll11_iff_All10 : OpenSpecialAll11 ↔ OpenSpecialAll10 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWAll11_of_all10 hr hF) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWAll10_of_all11 hr) hF⟩
-
-/-- [PROVED] `OpenSpecialAll11 ↔ OpenSpecialR2U`. -/
-theorem openSpecialAll11_iff_R2U : OpenSpecialAll11 ↔ OpenSpecialR2U :=
-  openSpecialAll11_iff_All10.trans openSpecialAll10_iff_R2U
-
-/-- [PROVED] `OpenSpecialAll11 → OpenSpecialQU`. -/
-theorem openSpecialQU_of_All11 (h : OpenSpecialAll11) : OpenSpecialQU :=
-  openSpecialQU_of_All10 (openSpecialAll11_iff_All10.1 h)
-
-/-- [PROVED] Generic + combined special (`OpenSpecialAll11`) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_All11 (h1 : OpenOB1) (h2 : OpenSpecialAll11) : Open24Rupert :=
-  open24Rupert_of_split_All10 h1 (openSpecialAll11_iff_All10.1 h2)
-
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialAll11`. -/
-theorem open24Rupert_of_cellCoverEmpty28_All11 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialAll11) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_All10 hN (OSpec.openSpecialAll11_iff_All10.1 hS)
-
-/-- [PROVED] `OB1HoleCore` + `OSpec.OpenSpecialAll11` assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_ob1HoleCore_All11 (h1 : OB1HoleCore) (h2 : OSpec.OpenSpecialAll11) : Open24Rupert :=
-  open24Rupert_of_ob1HoleCore_All10 h1 (OSpec.openSpecialAll11_iff_All10.1 h2)
-
-/-- [PROVED] `OB1OpenEmpty` + `OSpec.OpenSpecialAll11` assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_ob1OpenEmpty_All11 (h1 : OB1OpenEmpty) (h2 : OSpec.OpenSpecialAll11) : Open24Rupert :=
-  open24Rupert_of_ob1OpenEmpty_All10 h1 (OSpec.openSpecialAll11_iff_All10.1 h2)
 
 end Minimality.T24.Cell

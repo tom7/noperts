@@ -605,7 +605,6 @@ def ZpzppS5 : List Step := [
 (2370,[1920],[2345,2204,514]),
 (2381,[],[2370,2348,511])
 ]
-def ZpzppSteps : List Step := ZpzppS0 ++ ZpzppS1 ++ ZpzppS2 ++ ZpzppS3 ++ ZpzppS4 ++ ZpzppS5
 def ZpzppCnf : List Cl := [
 [7,9],
 [5,8],

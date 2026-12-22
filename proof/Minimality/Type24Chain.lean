@@ -147,48 +147,6 @@ theorem wpChain_after {x : Fin 7 → ℝ³} {b c q : Fin 7} (hd : ∀ t, wpView 
       mul_pos (by linarith) (by linarith)
     nlinarith
 
-/-- **The view `t3` of circle `b` perpendicular to the edge `0 b`**:
-`t3 = (g_a − h_ab)/(g_b − h_ab)` has `z0 = z_b` (at the corner `t3 = g_a / g_b = 1/κ`). -/
-theorem wpView_t3 (x : Fin 7 → ℝ³) (b : Fin 7)
-    (hslope : ⟪x 0 - x 1, x b - x 1⟫ < ⟪x b - x 1, x b - x 1⟫) :
-    ⟪x 0, wpView x b ((⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x b - x 1⟫) /
-        (⟪x b - x 1, x b - x 1⟫ - ⟪x 0 - x 1, x b - x 1⟫))⟫ =
-      ⟪x b, wpView x b ((⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x b - x 1⟫) /
-        (⟪x b - x 1, x b - x 1⟫ - ⟪x 0 - x 1, x b - x 1⟫))⟫ := by
-  have hB : ⟪x b - x 1, x b - x 1⟫ - ⟪x 0 - x 1, x b - x 1⟫ ≠ 0 := by linarith
-  have hc := real_inner_comm (x 0 - x 1) (x b - x 1)
-  have e : ∀ w : ℝ³, ⟪x b, w⟫ - ⟪x 0, w⟫ = ⟪x b - x 1, w⟫ - ⟪x 0 - x 1, w⟫ := by
-    intro w; simp only [inner_sub_left]; ring
-  rw [← sub_eq_zero, ← neg_sub, e, inner_wpView, inner_wpView, hc]
-  field_simp
-  ring
-
-/-- **Lemma 20.3 on arc 2, Rupert form.**  If `B`'s rim is WP_2's pentagon on `(lo, hi)` (off
-a finite set `S` of views), `z0 = z2` at a view `t3 ∈ [lo, hi)`, `lo ≥ 0`, `h_ab < g_b`,
-`u_c(t3) ≤ 0`, `a4 + b4 < 1` and (L), then `K` is Rupert. -/
-theorem isRupert_wp2_after {x : Fin 7 → ℝ³} (T : Type24 x) {lo hi t3 : ℝ} (hlo : 0 ≤ lo)
-    (hl3 : lo ≤ t3) (h3h : t3 < hi) (S : Finset ℝ)
-    (hWP : ∀ t, lo < t → t < hi → t ∉ S → WPItem x 2 6 4 5 t)
-    (h02 : ⟪x 0, wpView x 2 t3⟫ = ⟪x 2, wpView x 2 t3⟫)
-    (hslope : ⟪x 0 - x 1, x 2 - x 1⟫ < ⟪x 2 - x 1, x 2 - x 1⟫)
-    (huc : ⟪x 6 - x 1, wpView x 2 t3⟫ ≤ 0) (hr : oblX0 x 4 + oblX2 x 4 < 1)
-    (hL : oblX6 x 4 ≤ 1 ∨ ⟪x 6, wpView x 2 t3⟫ < ⟪x 4, wpView x 2 t3⟫) :
-    IsRupert (univ.image x) := by
-  have hd : ∀ t, wpView x 2 t ≠ 0 := by
-    intro t h
-    have e : x 0 - x 1 = -t • (x 2 - x 1) := by
-      rw [neg_smul, eq_neg_iff_add_eq_zero]; exact h
-    apply T.det_ne
-    rw [det24, e]
-    simp only [vol3, PiLp.smul_apply, smul_eq_mul]; ring
-  obtain ⟨ε, hε, hch⟩ := wpChain_after hd (T.rep 4) (T.X0_pos (by decide)) (T.X2_pos (by decide))
-    (T.X6_pos (by decide)) hr (by linarith) h02 hslope huc hL
-  have hlt : t3 < min (t3 + ε) hi := lt_min (by linarith) h3h
-  obtain ⟨t, ⟨ht1, ht2⟩, htS⟩ := ((Set.Ioo_infinite hlt).sdiff S.finite_toSet).nonempty
-  have ht2' := lt_of_lt_of_le ht2 (min_le_left _ _)
-  have ht2'' := lt_of_lt_of_le ht2 (min_le_right _ _)
-  exact isRupert_wp2 T (by linarith) (hWP t (by linarith) ht2'' htS) (hch t ht1 ht2')
-
 /-! ### Theorem 20.4: the window chain -/
 
 /-- **Theorem 20.4 (the window chain), every metric.**  In the frame `x 1; e_a, e_b, e_c`
@@ -441,23 +399,6 @@ theorem isRupert_windowChain_octant {x : Fin 7 → ℝ³} (T : Type24 x)
       nlinarith [mul_nonpos_of_nonneg_of_nonpos ht hbc]
     exact isRupert_windowChain6 T W (hS _ (by linarith [W.hlo, W.hlol]))
       (hS _ (by linarith [W.hlo, W.hloh])) (by linarith)
-
-/-- **Theorem 20.9 (a uniform statement on an explicit region of classes).**  Let `K` be type 24
-with two acute-safe cap edges (`Type24.TwoSafe`, e.g. two cap edges with a single far corner,
-`Type24.safeE2_of_four`) and the window chain on arc 2 or on arc 6 (`WindowChain`: the affine
-hypotheses of 20.4 with `c4 ≤ 1` or (H⁺), resp. the mirror).  Then `K` is Rupert, whatever its
-face angles and edge lengths at `1`: if some face angle at `1` is acute, by Theorem 20.8;
-otherwise by Corollary 20.5.  The exclusions (ties of the items, horizontal double normals) are
-carried by the data. -/
-theorem isRupert_type24_uniform {x : Fin 7 → ℝ³} (T : Type24 x) (hsafe : Type24.TwoSafe x)
-    (hW : Nonempty (WindowChain x 2 6 4 5 (oblX0 x) (oblX2 x) (oblX6 x)) ∨
-      Nonempty (WindowChain x 6 2 5 4 (oblX0 x) (oblX6 x) (oblX2 x))) :
-    IsRupert (univ.image x) := by
-  by_cases h : 0 < ⟪x 0 - x 1, x 2 - x 1⟫ ∨ 0 < ⟪x 0 - x 1, x 6 - x 1⟫ ∨
-      0 < ⟪x 2 - x 1, x 6 - x 1⟫
-  · exact isRupert_type24_two_safe T hsafe h
-  · simp only [not_or, not_lt] at h
-    exact isRupert_windowChain_octant T hW h.1 h.2.1 h.2.2
 
 end Minimality
 

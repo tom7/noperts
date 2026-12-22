@@ -673,7 +673,6 @@ def PppppPqS6 : List Step := [
 (2486,[1730],[2467,2357,222]),
 (2489,[],[2486,2469,2365,2404,292])
 ]
-def PppppPqSteps : List Step := PppppPqS0 ++ PppppPqS1 ++ PppppPqS2 ++ PppppPqS3 ++ PppppPqS4 ++ PppppPqS5 ++ PppppPqS6
 def PppppPqCnf : List Cl := [
 [7,2],
 [9,4],

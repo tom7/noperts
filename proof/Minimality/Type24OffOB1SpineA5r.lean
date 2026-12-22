@@ -13,7 +13,6 @@ Abstract in `MD`; the letters are supplied by the J0b letter lemmas.
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -92,13 +91,5 @@ theorem spa5b_Dm_of_letters {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDm
   · exact absurd ⟨h0, h2⟩ L.x012
   · exact lexAny_of_view F levDm ![MD, 0, 0] rimM3 {1, 3, 4, 5, 8} {0, 2, 6, 7} ffDm fm rfDm fr
       [(0, false), (2, false)] ⟨h0, h2⟩ [] trivial okM3
-
-/-- Cover: gate `G` (the sign of `<w, B>`, `G < 0` = S3r) decides between Dm and the SPINEA5R pair. -/
-theorem spa5b_cover {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (G Bq : Prop)
-    (hDm : G → LettersDm F MD) (hDp : ¬ G → ¬ Bq → LettersDp F MD) (hD : ¬ G → Bq → LettersD F MD) :
-    Gen.LexAny F := by
-  by_cases hG : G
-  · exact spa5b_Dm_of_letters (hDm hG)
-  · exact spa5r_cover Bq (hDp hG) (hD hG)
 
 end Minimality.T24.OSpec

@@ -1616,7 +1616,6 @@ def ZpmmmS15 : List Step := [
 (6143,[135],[6117,5683,137]),
 (6151,[],[6133,6143,24])
 ]
-def ZpmmmSteps : List Step := ZpmmmS0 ++ ZpmmmS1 ++ ZpmmmS2 ++ ZpmmmS3 ++ ZpmmmS4 ++ ZpmmmS5 ++ ZpmmmS6 ++ ZpmmmS7 ++ ZpmmmS8 ++ ZpmmmS9 ++ ZpmmmS10 ++ ZpmmmS11 ++ ZpmmmS12 ++ ZpmmmS13 ++ ZpmmmS14 ++ ZpmmmS15
 def ZpmmmCnf : List Cl := [
 [7,9],
 [5,8],

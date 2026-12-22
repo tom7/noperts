@@ -8,9 +8,6 @@ public import Minimality.Type24SAT.Geo.Top
 public import Minimality.SilS0XA
 public import Minimality.Tilt
 public import Minimality.Type24SAT.K24.ParEdge
-public import Minimality.OrthoView
-public import Minimality.OrthoView2
-public import Minimality.OrthoView3
 
 @[expose] public section
 
@@ -23,19 +20,6 @@ open Minimality Minimality.H21 Minimality.T24.SAT
 namespace Minimality.T24.TheoremP
 
 variable {x : Fin 7 → ℝ³}
-
-/-- Whether a vertex of Type 24 is one of the three ends `0, 2, 6` of the obtuse corner at `1`. -/
-def isEnd (v : Fin 7) : Bool :=
-  v == 0 || v == 2 || v == 6
-
-
-/-- Number of transitions from non-end to end along a cycle `c : ZMod k → Fin 7`. -/
-def countEndTransitions {k : ℕ} [NeZero k] (c : ZMod k → Fin 7) : ℕ :=
-  (Finset.univ : Finset (ZMod k)).filter (fun i => !isEnd (c i) && isEnd (c (i + 1))) |>.card
-
-/-- The ends are contiguous along the rim cycle `c` (at most one transition from non-end to end). -/
-def isContiguousEnds {k : ℕ} [NeZero k] (c : ZMod k → Fin 7) : Bool :=
-  countEndTransitions c ≤ 1
 
 -- ----------------------------------------------------------------------------
 -- Derivation of Depth Ordering from Facet Data (Task B)
@@ -294,108 +278,36 @@ theorem type24_sigma_gt_one (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 → 
   have ⟨e0, e2, e6⟩ := type24_sigma_ends F p v y hxy hp hv0 hv1 hv2
   exact ⟨h3, h4, h5, e0, e2, e6⟩
 
-
 -- ----------------------------------------------------------------------------
 -- Canonical Rim Cycles in C (the Orthocentre Silhouette Chamber)
 -- ----------------------------------------------------------------------------
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 -- ----------------------------------------------------------------------------
 -- S0xCycUD Certificates and Injective Rims (All by kernel decision)
 -- ----------------------------------------------------------------------------
 
-
-
 -- ----------------------------------------------------------------------------
 -- Reversed Rim Cycles for Lemma S Branching
 -- ----------------------------------------------------------------------------
-
-
-
-
-
-
-
-
 
 -- ----------------------------------------------------------------------------
 -- Contiguous Ends Verification
 -- ----------------------------------------------------------------------------
 
-
 -- ----------------------------------------------------------------------------
 -- Feasible Cell Enumeration in C
 -- ----------------------------------------------------------------------------
-
-
 
 -- ----------------------------------------------------------------------------
 -- The Dispatches: Per-Cell Leaves of Theorem P
 -- ----------------------------------------------------------------------------
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /-- Rim 0526 (EEEV, rotation of 0265). -/
 def c0526 : ZMod 4 → Fin 7 := ![0, 5, 2, 6]
 def U0526 : Finset (Fin 9) := {3, 4, 6, 7, 8}
-def D0526 : Finset (Fin 9) := {0, 1, 2, 5}
-theorem cyc0526 : S0xCycUD s0x_S24 c0526 U0526 D0526 := by decide
-theorem inj_c0526 : Function.Injective c0526 := by decide
-
-/-- Rim 6402 (EEEV, rotation of 0264). -/
-def c6402 : ZMod 4 → Fin 7 := ![6, 4, 0, 2]
-def U6402 : Finset (Fin 9) := {2, 3, 6, 7, 8}
-def D6402 : Finset (Fin 9) := {0, 1, 4, 5}
-theorem cyc6402 : S0xCycUD s0x_S24 c6402 U6402 D6402 := by decide
-theorem inj_c6402 : Function.Injective c6402 := by decide
 
 -- ----------------------------------------------------------------------------
 -- Theorem P (Type 24 End-to-End Dispatch)
 -- ----------------------------------------------------------------------------
-
-
-
-
 
 end Minimality.T24.TheoremP

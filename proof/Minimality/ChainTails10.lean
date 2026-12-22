@@ -71,17 +71,6 @@ public theorem g0a_boxL2_facings {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
     · exact Or.inr (Or.inr (Or.inr h))
   · exact Or.inl hTie
 
-/-- Every `LC012BoxL2Fail x F` satisfies `⟪F.N 4, V012 x⟫ < 0`, `0 < ⟪F.N 6, V012 x⟫`,
-and `⟪F.N 3, V012 x⟫ < 0 ∨ ⟪F.N 8, V012 x⟫ < 0`. -/
-public theorem lc012BoxL2Fail_facings {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
-    (h : LC012BoxL2Fail x F) :
-    ⟪F.N 4, V012 x⟫ < 0 ∧ 0 < ⟪F.N 6, V012 x⟫ ∧
-      (⟪F.N 3, V012 x⟫ < 0 ∨ ⟪F.N 8, V012 x⟫ < 0) := by
-  rcases h with h12 | h13 | h28
-  · exact ⟨h12.2.1, h12.2.2.1, Or.inl h12.1⟩
-  · exact ⟨h13.2.1, h13.2.2.1, Or.inr h13.2.2.2.2.1⟩
-  · exact ⟨h28.2.1, h28.2.2.1, Or.inl h28.1⟩
-
 /-- The 3 `LC025Fail` disjuncts compatible with `⟪F.N 7, V025 x⟫ < 0`:
 `#9 (0-2-6-3-5)`, `#11 (0-2-6-3-4)`, and `#14 (0-2-6-4-3-5)`. -/
 @[expose] public def LC025Down7Fail (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
@@ -131,34 +120,6 @@ public theorem lc025Down7Fail_facings {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S2
   · exact ⟨h9.2.1, h9.2.2.1, Or.inl h9.1⟩
   · exact ⟨h11.2.1, h11.2.2.1, Or.inr h11.2.2.2.2.1⟩
   · exact ⟨h14.2.1, h14.2.2.1, Or.inl h14.1⟩
-
-/-- **`[A328 ID-V5]` rim-6 consequence:** when `0 < ⟪F.N 3, V025 x⟫ ∨ 0 < ⟪F.N 8, V025 x⟫`,
-the corresponding `ID-V5` right-hand side is strictly negative. -/
-public theorem id_v5_rim6_ineq {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
-    (hf : Yf x 5 2 ≠ 0) (hpos : 0 < ⟪F.N 3, V025 x⟫ ∨ 0 < ⟪F.N 8, V025 x⟫) :
-    ((Yf x 5 0 + Yf x 5 1 - 1) * ⟪F.N 3, V012 x⟫ +
-      Yf x 5 2 * (⟪F.N 3, x 0 - x 1⟫ - ⟪F.N 3, x 2 - x 1⟫) * delta012 x +
-      Yf x 5 2 * (A025 x + B025 x) * ⟪F.N 3, x 6 - x 1⟫ < 0) ∨
-    ((Yf x 5 0 + Yf x 5 1 - 1) * ⟪F.N 8, V012 x⟫ +
-      Yf x 5 2 * (⟪F.N 8, x 0 - x 1⟫ - ⟪F.N 8, x 2 - x 1⟫) * delta012 x +
-      Yf x 5 2 * (A025 x + B025 x) * ⟪F.N 8, x 6 - x 1⟫ < 0) := by
-  rcases hpos with h3 | h8
-  · exact Or.inl (by rw [← id_v5 (F.N 3) hf]; linarith)
-  · exact Or.inr (by rw [← id_v5 (F.N 8) hf]; linarith)
-
-/-- **`[A328 ID-V4]` rim-6 consequence:** `pi24` mirror of `id_v5_rim6_ineq`. -/
-public theorem id_v4_rim6_ineq {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
-    (hf' : Yf (x ∘ pi24) 5 2 ≠ 0)
-    (hpos : 0 < ⟪(sym24 F).N 3, V025 (x ∘ pi24)⟫ ∨ 0 < ⟪(sym24 F).N 8, V025 (x ∘ pi24)⟫) :
-    ((Yf (x ∘ pi24) 5 0 + Yf (x ∘ pi24) 5 1 - 1) * ⟪(sym24 F).N 3, V012 (x ∘ pi24)⟫ +
-      Yf (x ∘ pi24) 5 2 * (⟪(sym24 F).N 3, x 0 - x 1⟫ - ⟪(sym24 F).N 3, x 6 - x 1⟫) * delta012 (x ∘ pi24) +
-      Yf (x ∘ pi24) 5 2 * (A025 (x ∘ pi24) + B025 (x ∘ pi24)) * ⟪(sym24 F).N 3, x 2 - x 1⟫ < 0) ∨
-    ((Yf (x ∘ pi24) 5 0 + Yf (x ∘ pi24) 5 1 - 1) * ⟪(sym24 F).N 8, V012 (x ∘ pi24)⟫ +
-      Yf (x ∘ pi24) 5 2 * (⟪(sym24 F).N 8, x 0 - x 1⟫ - ⟪(sym24 F).N 8, x 6 - x 1⟫) * delta012 (x ∘ pi24) +
-      Yf (x ∘ pi24) 5 2 * (A025 (x ∘ pi24) + B025 (x ∘ pi24)) * ⟪(sym24 F).N 8, x 2 - x 1⟫ < 0) := by
-  rcases hpos with h3 | h8
-  · exact Or.inl (by rw [← id_v4 ((sym24 F).N 3) hf']; linarith)
-  · exact Or.inr (by rw [← id_v4 ((sym24 F).N 8) hf']; linarith)
 
 /-- Narrowed `ChainTailG11b_rem5`: replaces `LC012Fail` by `LC012BoxL2Fail` (`m12, m13, m28`)
 on `BoxL2` (and `pi24` mirror on `BoxR2`), and exposes `LC025Tie ∨ (0 < n4.V025 ∧ n6.V025 < 0 ∧ LC025Down7Fail)`

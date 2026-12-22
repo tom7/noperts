@@ -44,31 +44,7 @@ open Minimality.Farkas3DConverse
 lemma frame_cross3_eq (a b : Fin 3 → ℝ) :
     FrameMotionRows.cross3 a b = cross3 a b := rfl
 
-lemma frame_rimRow_eq (G : Matrix (Fin 3) (Fin 3) ℝ) (σ τ y n : Fin 3 → ℝ) :
-    FrameMotionRows.rimRow G σ τ y n =
-      (∑ a : Fin 3, ∑ b : Fin 3, y a * G a b * cross3 σ n b) - n ⬝ᵥ τ := rfl
-
 /-! ### 1. Sign relation between `rimRow` and `row3D` -/
-
-/-- For symmetric `G` (`Gᵀ = G`), `rimRow G (-σ) τ y n = - row3D σ G y n τ`.
-In particular, `row3D σ G y n τ < 0 ↔ 0 < rimRow G (-σ) τ y n`. -/
-theorem rimRow_neg_sigma_eq_neg_row3D {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G)
-    (σ τ y n : Fin 3 → ℝ) :
-    FrameMotionRows.rimRow G (-σ) τ y n = - row3D σ G y n τ := by
-  have hG10 : G 1 0 = G 0 1 := by simpa using congrFun (congrFun hG 0) 1
-  have hG20 : G 2 0 = G 0 2 := by simpa using congrFun (congrFun hG 0) 2
-  have hG21 : G 2 1 = G 1 2 := by simpa using congrFun (congrFun hG 1) 2
-  simp only [FrameMotionRows.rimRow, FrameMotionRows.cross3, row3D, cross3, dotProduct,
-    Matrix.mulVec, Fin.sum_univ_three, Pi.neg_apply,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  rw [hG10, hG20, hG21]
-  ring
-
-theorem rimRow_pos_iff_row3D_neg {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G)
-    (σ τ y n : Fin 3 → ℝ) :
-    0 < FrameMotionRows.rimRow G (-σ) τ y n ↔ row3D σ G y n τ < 0 := by
-  rw [rimRow_neg_sigma_eq_neg_row3D hG]
-  constructor <;> intro h <;> linarith
 
 /-! ### 2. Metric-free bridge from strict rim rows to `FrameLexTiltCert` -/
 
@@ -100,176 +76,9 @@ theorem frameLexTiltCert_of_rim_strict {n : ℕ} (Y : Fin n → Fin 3 → ℝ)
     · exact Or.inl (by rw [frame_cross3_eq]; exact (hrim_rows i hi).2)
   · exact Or.inr (hhidden i hi)
 
-def HiddenTrianglesLexHyp {n : ℕ} (Y : Fin n → Fin 3 → ℝ) (u v₁ v₂ : Fin 3 → ℝ)
-    (isRim : Fin n → Prop) : Prop :=
-  ∀ i : Fin n, ¬ isRim i →
-    ∃ a b c : Fin n,
-      FrameMotionRows.FrameLexDet (Y b - Y a) (Y c - Y a) u v₁ v₂ ∧
-      FrameMotionRows.FrameLexDet (Y b - Y a) (Y i - Y a) u v₁ v₂ ∧
-      FrameMotionRows.FrameLexDet (Y c - Y b) (Y i - Y b) u v₁ v₂ ∧
-      FrameMotionRows.FrameLexDet (Y a - Y c) (Y i - Y c) u v₁ v₂
-
-/-- Demonstration that for `u = Y p₂ - Y p₁`, if `a = p₁`, then the `u`-component of
-`FrameLexDet (Y b - Y a) (Y p₂ - Y a) u v₁ v₂` vanishes identically, so `0 < det3 (Y b - Y p₁) u v₁`
-suffices to decide `FrameLexDet` at level `v₁`. -/
-theorem edge_endpoint_frameLexDet_at_v1 {n : ℕ} (Y : Fin n → Fin 3 → ℝ)
-    (p₁ p₂ b : Fin n) (v₁ v₂ : Fin 3 → ℝ)
-    (hv₁ : 0 < Farkas3D.det3 (Y b - Y p₁) (Y p₂ - Y p₁) v₁) :
-    FrameMotionRows.FrameLexDet (Y b - Y p₁) (Y p₂ - Y p₁) (Y p₂ - Y p₁) v₁ v₂ := by
-  refine Or.inr ⟨?_, Or.inl ?_⟩
-  · simp only [Pi.sub_apply]
-    ring
-  · simp only [Farkas3D.det3_eq] at hv₁
-    convert hv₁ using 1
-    ring
-
 /-! ### 3. Main Bridge: `pointwise_planeNormal_leaf` -> `FrameLexTiltCert` & `CornerFree` -/
 
-/-- Composing `Farkas3DConverse.pointwise_planeNormal_leaf` with `frameLexTiltCert_of_rim_strict`:
-given symmetric `G`, view direction `u ≠ 0`, `m` rim edges `e k` with endpoints `(x_minus k, x_plus k)`
-and normals `n k = cross3 (e k) u`, if every circuit torque functional at `σ` is positive, then
-there exists `τ` (`u ⬝ᵥ τ = 0`) such that `FrameLexTiltCert Y G u v₁ v₂ (-σ) τ (Y i)` holds at
-every vertex `i : Fin n`. -/
-theorem frameLexTiltCert_of_circuit_pos {nv m : ℕ} (Y : Fin nv → Fin 3 → ℝ)
-    (G : Matrix (Fin 3) (Fin 3) ℝ) (hG : Gᵀ = G)
-    (u v₁ v₂ σ : Fin 3 → ℝ) (hu : u ≠ 0)
-    (x_minus x_plus n : Fin m → Fin 3 → ℝ)
-    (hn_orth : ∀ k : Fin m, u ⬝ᵥ n k = 0)
-    (hn_ne : ∀ k : Fin m, n k ≠ 0)
-    (htri_torq : ∀ i j l : Fin m,
-      0 < Farkas3D.det3 (n j) (n l) u → 0 < Farkas3D.det3 (n l) (n i) u → 0 < Farkas3D.det3 (n i) (n j) u →
-      ∀ pi ∈ ({x_minus i, x_plus i} : Set (Fin 3 → ℝ)),
-      ∀ pj ∈ ({x_minus j, x_plus j} : Set (Fin 3 → ℝ)),
-      ∀ pl ∈ ({x_minus l, x_plus l} : Set (Fin 3 → ℝ)),
-      0 < σ ⬝ᵥ (Farkas3D.det3 (n j) (n l) u • cross3 (G *ᵥ (pi - pl)) (n i) +
-                Farkas3D.det3 (n l) (n i) u • cross3 (G *ᵥ (pj - pl)) (n j)))
-    (hanti_torq : ∀ i j : Fin m, ∀ lam : ℝ, 0 < lam → n i + lam • n j = 0 →
-      ∀ pi ∈ ({x_minus i, x_plus i} : Set (Fin 3 → ℝ)),
-      ∀ pj ∈ ({x_minus j, x_plus j} : Set (Fin 3 → ℝ)),
-      0 < σ ⬝ᵥ cross3 (n i) (G *ᵥ (pj - pi)))
-    (isRim : Fin nv → Prop) (j₀ j₁ : Fin nv → Fin nv)
-    (hrim_det : ∀ i : Fin nv, isRim i →
-      FrameMotionRows.FrameLexDet (Y (j₁ i) - Y i) (Y (j₀ i) - Y i) u v₁ v₂)
-    (hrim_match : ∀ i : Fin nv, isRim i →
-      (∃ k₁ : Fin m, cross3 (Y (j₁ i) - Y i) u = n k₁ ∧
-        (Y i = x_minus k₁ ∨ Y i = x_plus k₁)) ∧
-      (∃ k₀ : Fin m, cross3 (Y i - Y (j₀ i)) u = n k₀ ∧
-        (Y i = x_minus k₀ ∨ Y i = x_plus k₀)))
-    (hhidden : HiddenTrianglesLexHyp Y u v₁ v₂ isRim) :
-    ∃ τ : Fin 3 → ℝ, u ⬝ᵥ τ = 0 ∧
-      ∀ i : Fin nv, FrameMotionRows.FrameLexTiltCert Y G u v₁ v₂ (-σ) τ (Y i) := by
-  obtain ⟨τ, huτ, hrows⟩ :=
-    pointwise_planeNormal_leaf u hu n x_minus x_plus σ G hn_orth hn_ne htri_torq hanti_torq
-  refine ⟨τ, huτ, frameLexTiltCert_of_rim_strict Y G u v₁ v₂ (-σ) τ isRim j₀ j₁ hrim_det ?_ hhidden⟩
-  intro i hi
-  obtain ⟨⟨k₁, hk₁_n, hk₁_y⟩, ⟨k₀, hk₀_n, hk₀_y⟩⟩ := hrim_match i hi
-  constructor
-  · rw [hk₁_n, rimRow_pos_iff_row3D_neg hG]
-    rcases hk₁_y with h | h <;> rw [h]
-    · exact (hrows k₁).1
-    · exact (hrows k₁).2
-  · rw [hk₀_n, rimRow_pos_iff_row3D_neg hG]
-    rcases hk₀_y with h | h <;> rw [h]
-    · exact (hrows k₀).1
-    · exact (hrows k₀).2
-
-/-- Packaging `frameLexTiltCert_of_circuit_pos` into `Type24CornerOpen.CornerFree x` for an
-edge `p ∈ cornerEdges` with `u = frameY x 1 0 2 6 p.2 - frameY x 1 0 2 6 p.1`. -/
-theorem cornerFree_of_circuit_pos {m : ℕ} (x : Fin 7 → ℝ³)
-    (p : Fin 7 × Fin 7) (hp : p ∈ T24.Corner.cornerEdges)
-    (v₁ v₂ σ : Fin 3 → ℝ)
-    (hG : (Matrix.of (CoverOB1.frameGram x 1 0 2 6))ᵀ = Matrix.of (CoverOB1.frameGram x 1 0 2 6))
-    (hu : Frame.frameY x 1 0 2 6 p.2 - Frame.frameY x 1 0 2 6 p.1 ≠ 0)
-    (x_minus x_plus n : Fin m → Fin 3 → ℝ)
-    (hn_orth : ∀ k : Fin m, (Frame.frameY x 1 0 2 6 p.2 - Frame.frameY x 1 0 2 6 p.1) ⬝ᵥ n k = 0)
-    (hn_ne : ∀ k : Fin m, n k ≠ 0)
-    (htri_torq : ∀ i j l : Fin m,
-      0 < Farkas3D.det3 (n j) (n l) (Frame.frameY x 1 0 2 6 p.2 - Frame.frameY x 1 0 2 6 p.1) →
-      0 < Farkas3D.det3 (n l) (n i) (Frame.frameY x 1 0 2 6 p.2 - Frame.frameY x 1 0 2 6 p.1) →
-      0 < Farkas3D.det3 (n i) (n j) (Frame.frameY x 1 0 2 6 p.2 - Frame.frameY x 1 0 2 6 p.1) →
-      ∀ pi ∈ ({x_minus i, x_plus i} : Set (Fin 3 → ℝ)),
-      ∀ pj ∈ ({x_minus j, x_plus j} : Set (Fin 3 → ℝ)),
-      ∀ pl ∈ ({x_minus l, x_plus l} : Set (Fin 3 → ℝ)),
-      0 < σ ⬝ᵥ (Farkas3D.det3 (n j) (n l) (Frame.frameY x 1 0 2 6 p.2 - Frame.frameY x 1 0 2 6 p.1) •
-                  cross3 (Matrix.of (CoverOB1.frameGram x 1 0 2 6) *ᵥ (pi - pl)) (n i) +
-                Farkas3D.det3 (n l) (n i) (Frame.frameY x 1 0 2 6 p.2 - Frame.frameY x 1 0 2 6 p.1) •
-                  cross3 (Matrix.of (CoverOB1.frameGram x 1 0 2 6) *ᵥ (pj - pl)) (n j)))
-    (hanti_torq : ∀ i j : Fin m, ∀ lam : ℝ, 0 < lam → n i + lam • n j = 0 →
-      ∀ pi ∈ ({x_minus i, x_plus i} : Set (Fin 3 → ℝ)),
-      ∀ pj ∈ ({x_minus j, x_plus j} : Set (Fin 3 → ℝ)),
-      0 < σ ⬝ᵥ cross3 (n i) (Matrix.of (CoverOB1.frameGram x 1 0 2 6) *ᵥ (pj - pi)))
-    (isRim : Fin 7 → Prop) (j₀ j₁ : Fin 7 → Fin 7)
-    (hrim_det : ∀ i : Fin 7, isRim i →
-      FrameMotionRows.FrameLexDet
-        (Frame.frameY x 1 0 2 6 (j₁ i) - Frame.frameY x 1 0 2 6 i)
-        (Frame.frameY x 1 0 2 6 (j₀ i) - Frame.frameY x 1 0 2 6 i)
-        (Frame.frameY x 1 0 2 6 p.2 - Frame.frameY x 1 0 2 6 p.1) v₁ v₂)
-    (hrim_match : ∀ i : Fin 7, isRim i →
-      (∃ k₁ : Fin m, cross3 (Frame.frameY x 1 0 2 6 (j₁ i) - Frame.frameY x 1 0 2 6 i)
-          (Frame.frameY x 1 0 2 6 p.2 - Frame.frameY x 1 0 2 6 p.1) = n k₁ ∧
-        (Frame.frameY x 1 0 2 6 i = x_minus k₁ ∨ Frame.frameY x 1 0 2 6 i = x_plus k₁)) ∧
-      (∃ k₀ : Fin m, cross3 (Frame.frameY x 1 0 2 6 i - Frame.frameY x 1 0 2 6 (j₀ i))
-          (Frame.frameY x 1 0 2 6 p.2 - Frame.frameY x 1 0 2 6 p.1) = n k₀ ∧
-        (Frame.frameY x 1 0 2 6 i = x_minus k₀ ∨ Frame.frameY x 1 0 2 6 i = x_plus k₀)))
-    (hhidden : HiddenTrianglesLexHyp (Frame.frameY x 1 0 2 6)
-      (Frame.frameY x 1 0 2 6 p.2 - Frame.frameY x 1 0 2 6 p.1) v₁ v₂ isRim) :
-    T24.Corner.CornerFree x := by
-  obtain ⟨τ, -, hcert⟩ := frameLexTiltCert_of_circuit_pos (Frame.frameY x 1 0 2 6)
-    (Matrix.of (CoverOB1.frameGram x 1 0 2 6)) hG
-    (Frame.frameY x 1 0 2 6 p.2 - Frame.frameY x 1 0 2 6 p.1)
-    v₁ v₂ σ hu x_minus x_plus n hn_orth hn_ne htri_torq hanti_torq
-    isRim j₀ j₁ hrim_det hrim_match hhidden
-  exact ⟨p, hp, v₁, v₂, -σ, τ, hcert⟩
-
 /-! ### 4. Carbon A189 Part (A) Exact Polynomial Identities -/
-
-/-- General 2-term torque vector `(W-2TERM)` with `n_i = cross3 e_i c`:
-if `w₁ • cross3 e₁ c + w₂ • cross3 e₂ c + w₃ • cross3 e₃ c = 0` and `Gᵀ = G`, then
-`w₁ • cross3 (G *ᵥ x₁) (cross3 e₁ c) + w₂ • cross3 (G *ᵥ x₂) (cross3 e₂ c) + w₃ • cross3 (G *ᵥ x₃) (cross3 e₃ c)`
-equals
-`w₂ • (((x₁ - x₂) ⬝ᵥ (G *ᵥ e₂)) • c - ((x₁ - x₂) ⬝ᵥ (G *ᵥ c)) • e₂) +`
-`w₃ • (((x₁ - x₃) ⬝ᵥ (G *ᵥ e₃)) • c - ((x₁ - x₃) ⬝ᵥ (G *ᵥ c)) • e₃)`. -/
-theorem a189_w_two_term {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G)
-    (c e₁ e₂ e₃ x₁ x₂ x₃ : Fin 3 → ℝ) (w₁ w₂ w₃ : ℝ)
-    (hdep : w₁ • cross3 e₁ c + w₂ • cross3 e₂ c + w₃ • cross3 e₃ c = 0) :
-    w₁ • cross3 (G *ᵥ x₁) (cross3 e₁ c) +
-    w₂ • cross3 (G *ᵥ x₂) (cross3 e₂ c) +
-    w₃ • cross3 (G *ᵥ x₃) (cross3 e₃ c) =
-      w₂ • (((x₁ - x₂) ⬝ᵥ (G *ᵥ e₂)) • c - ((x₁ - x₂) ⬝ᵥ (G *ᵥ c)) • e₂) +
-      w₃ • (((x₁ - x₃) ⬝ᵥ (G *ᵥ e₃)) • c - ((x₁ - x₃) ⬝ᵥ (G *ᵥ c)) • e₃) := by
-  have hG10 : G 1 0 = G 0 1 := by simpa using congrFun (congrFun hG 0) 1
-  have hG20 : G 2 0 = G 0 2 := by simpa using congrFun (congrFun hG 0) 2
-  have hG21 : G 2 1 = G 1 2 := by simpa using congrFun (congrFun hG 1) 2
-  have h0 := congrFun hdep 0
-  have h1 := congrFun hdep 1
-  have h2 := congrFun hdep 2
-  simp only [Pi.add_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul,
-    cross3_apply_0, cross3_apply_1, cross3_apply_2] at h0 h1 h2
-  ext k
-  have hk : k = 0 ∨ k = 1 ∨ k = 2 := by fin_cases k <;> simp
-  rcases hk with rfl | rfl | rfl <;>
-    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
-      cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3,
-      Matrix.mulVec] <;>
-    rw [hG10, hG20, hG21]
-  · linear_combination
-      (G 0 1 * x₁ 0 + G 1 1 * x₁ 1 + G 1 2 * x₁ 2) * h2 -
-      (G 0 2 * x₁ 0 + G 1 2 * x₁ 1 + G 2 2 * x₁ 2) * h1
-  · linear_combination
-      (G 0 2 * x₁ 0 + G 1 2 * x₁ 1 + G 2 2 * x₁ 2) * h0 -
-      (G 0 0 * x₁ 0 + G 0 1 * x₁ 1 + G 0 2 * x₁ 2) * h2
-  · linear_combination
-      (G 0 0 * x₁ 0 + G 0 1 * x₁ 1 + G 0 2 * x₁ 2) * h1 -
-      (G 0 1 * x₁ 0 + G 1 1 * x₁ 1 + G 1 2 * x₁ 2) * h0
-
-/-- Universal determinant formula `(DET-PN)` for `w_k = α_k • c - δ_k`:
-`det3 (α₁ • c - δ₁) (α₂ • c - δ₂) (α₃ • c - δ₃) = α₁ det3 c δ₂ δ₃ - α₂ det3 c δ₁ δ₃ + α₃ det3 c δ₁ δ₂ - det3 δ₁ δ₂ δ₃`. -/
-theorem a189_det_pn (c δ₁ δ₂ δ₃ : Fin 3 → ℝ) (α₁ α₂ α₃ : ℝ) :
-    Farkas3D.det3 (α₁ • c - δ₁) (α₂ • c - δ₂) (α₃ • c - δ₃) =
-      α₁ * Farkas3D.det3 c δ₂ δ₃ - α₂ * Farkas3D.det3 c δ₁ δ₃ +
-        α₃ * Farkas3D.det3 c δ₁ δ₂ - Farkas3D.det3 δ₁ δ₂ δ₃ := by
-  simp only [Farkas3D.det3_eq, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-  ring
 
 section Shape26405
 
@@ -282,93 +91,14 @@ def vx4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
 def vx5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
 
 def ve52 : Fin 3 → ℝ := vx2 - vx5 a₅ b₅ c₅
-def ve26 : Fin 3 → ℝ := vx6 - vx2
 def ve64 : Fin 3 → ℝ := vx4 a₄ b₄ c₄ - vx6
 
-def vn52 : Fin 3 → ℝ := cross3 (ve52 a₅ b₅ c₅) (vc a₃ b₃ c₃)
-def vn26 : Fin 3 → ℝ := cross3 ve26 (vc a₃ b₃ c₃)
-def vn64 : Fin 3 → ℝ := cross3 (ve64 a₄ b₄ c₄) (vc a₃ b₃ c₃)
-
 def det2_12 (u v : Fin 3 → ℝ) : ℝ := u 1 * v 2 - u 2 * v 1
-
-def alpha264 : ℝ := det2_12 (vn26 a₃ b₃ c₃) (vn64 a₃ b₃ c₃ a₄ b₄ c₄)
-def beta264 : ℝ := det2_12 (vn64 a₃ b₃ c₃ a₄ b₄ c₄) (vn52 a₃ b₃ c₃ a₅ b₅ c₅)
-def gamma264 : ℝ := det2_12 (vn52 a₃ b₃ c₃ a₅ b₅ c₅) (vn26 a₃ b₃ c₃)
-
-/-- Key geometric identity of A189 Part (A) §4:
-`det3 c e₆₄ e₅₂ * a₃ = β`, where `β = det2_12 n₆₄ n₅₂`. -/
-theorem a189_det3_c_e64_e52 :
-    Farkas3D.det3 (vc a₃ b₃ c₃) (ve64 a₄ b₄ c₄) (ve52 a₅ b₅ c₅) * a₃ =
-      beta264 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ := by
-  simp only [beta264, det2_12, vn64, vn52, ve64, ve52, vc, vx2, vx4, vx5, vx6,
-    Farkas3D.det3_eq, cross3_apply_1, cross3_apply_2,
-    Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  ring
 
 /-- The 2-term torque vectors `w_{T_b}, w_{T_{64}}, w_{T_{52}}, w_{T_a}` on `(52, 26, 64)`
 with symmetric `G` (`Gᵀ = G`). -/
 def depthZ (G : Matrix (Fin 3) (Fin 3) ℝ) (c x : Fin 3 → ℝ) : ℝ :=
   x ⬝ᵥ (G *ᵥ c)
-
-def wTb (G : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → ℝ :=
-  alpha264 a₃ b₃ c₃ a₄ b₄ c₄ •
-    (((vx6 - vx2) ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) • vc a₃ b₃ c₃ -
-     (depthZ G (vc a₃ b₃ c₃) vx6 - depthZ G (vc a₃ b₃ c₃) vx2) • ve52 a₅ b₅ c₅)
-
-def wT64 (G : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → ℝ :=
-  wTb a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G +
-  gamma264 a₃ b₃ c₃ a₅ b₅ c₅ •
-    ((-(ve64 a₄ b₄ c₄ ⬝ᵥ (G *ᵥ ve64 a₄ b₄ c₄))) • vc a₃ b₃ c₃ +
-     (depthZ G (vc a₃ b₃ c₃) (vx4 a₄ b₄ c₄) - depthZ G (vc a₃ b₃ c₃) vx6) • ve64 a₄ b₄ c₄)
-
-def wT52 (G : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → ℝ :=
-  wTb a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G +
-  alpha264 a₃ b₃ c₃ a₄ b₄ c₄ •
-    ((ve52 a₅ b₅ c₅ ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) • vc a₃ b₃ c₃ +
-     (depthZ G (vc a₃ b₃ c₃) (vx5 a₅ b₅ c₅) - depthZ G (vc a₃ b₃ c₃) vx2) • ve52 a₅ b₅ c₅)
-
-def wTa (G : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → ℝ :=
-  gamma264 a₃ b₃ c₃ a₅ b₅ c₅ •
-    (((vx2 - vx6) ⬝ᵥ (G *ᵥ ve64 a₄ b₄ c₄)) • vc a₃ b₃ c₃ -
-     (depthZ G (vc a₃ b₃ c₃) vx2 - depthZ G (vc a₃ b₃ c₃) vx6) • ve64 a₄ b₄ c₄)
-
-/-- Exact formula `(SIG-L*)` for `σ_{L_*} = (w_{T_{64}} - w_{T_b}) × (w_{T_{52}} - w_{T_b})`. -/
-theorem a189_sigma_L_star {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
-    cross3 (wT64 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G - wTb a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G)
-           (wT52 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G - wTb a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G) =
-      (alpha264 a₃ b₃ c₃ a₄ b₄ c₄ * gamma264 a₃ b₃ c₃ a₅ b₅ c₅) •
-        (((ve64 a₄ b₄ c₄ ⬝ᵥ (G *ᵥ ve64 a₄ b₄ c₄)) *
-          (depthZ G (vc a₃ b₃ c₃) (vx5 a₅ b₅ c₅) - depthZ G (vc a₃ b₃ c₃) vx2)) •
-            vn52 a₃ b₃ c₃ a₅ b₅ c₅ +
-         ((ve52 a₅ b₅ c₅ ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) *
-          (depthZ G (vc a₃ b₃ c₃) (vx4 a₄ b₄ c₄) - depthZ G (vc a₃ b₃ c₃) vx6)) •
-            vn64 a₃ b₃ c₃ a₄ b₄ c₄ +
-         ((depthZ G (vc a₃ b₃ c₃) (vx4 a₄ b₄ c₄) - depthZ G (vc a₃ b₃ c₃) vx6) *
-          (depthZ G (vc a₃ b₃ c₃) (vx5 a₅ b₅ c₅) - depthZ G (vc a₃ b₃ c₃) vx2)) •
-            cross3 (ve64 a₄ b₄ c₄) (ve52 a₅ b₅ c₅)) := by
-  have hG10 : G 1 0 = G 0 1 := by simpa using congrFun (congrFun hG 0) 1
-  have hG20 : G 2 0 = G 0 2 := by simpa using congrFun (congrFun hG 0) 2
-  have hG21 : G 2 1 = G 1 2 := by simpa using congrFun (congrFun hG 1) 2
-  have hsub64 : wT64 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G - wTb a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G =
-      gamma264 a₃ b₃ c₃ a₅ b₅ c₅ •
-        ((-(ve64 a₄ b₄ c₄ ⬝ᵥ (G *ᵥ ve64 a₄ b₄ c₄))) • vc a₃ b₃ c₃ +
-         (depthZ G (vc a₃ b₃ c₃) (vx4 a₄ b₄ c₄) - depthZ G (vc a₃ b₃ c₃) vx6) • ve64 a₄ b₄ c₄) := by
-    dsimp only [wT64]; exact add_sub_cancel_left _ _
-  have hsub52 : wT52 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G - wTb a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G =
-      alpha264 a₃ b₃ c₃ a₄ b₄ c₄ •
-        ((ve52 a₅ b₅ c₅ ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) • vc a₃ b₃ c₃ +
-         (depthZ G (vc a₃ b₃ c₃) (vx5 a₅ b₅ c₅) - depthZ G (vc a₃ b₃ c₃) vx2) • ve52 a₅ b₅ c₅) := by
-    dsimp only [wT52]; exact add_sub_cancel_left _ _
-  rw [hsub64, hsub52]
-  ext k
-  have hk : k = 0 ∨ k = 1 ∨ k = 2 := by fin_cases k <;> simp
-  rcases hk with rfl | rfl | rfl <;>
-    simp only [depthZ, vn52, vn64, ve64, ve52, vc, vx2, vx4, vx5, vx6,
-      Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
-      cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3,
-      Matrix.mulVec, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;>
-    rw [hG10, hG20, hG21] <;>
-    ring
 
 /-- Definition of `B_{52}(G)` and its adjugate identity `B_{52}(G) = N_{256}^T (adj G) n_{52}`
 with `N_{256} = e_{52} × (x_6 - x_2)`. -/
@@ -378,75 +108,6 @@ def B52 (G : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
   ((vx6 - vx2) ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) *
     (depthZ G (vc a₃ b₃ c₃) (vx5 a₅ b₅ c₅) - depthZ G (vc a₃ b₃ c₃) vx2)
 
-theorem a189_B52_eq_adjugate {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
-    B52 a₃ b₃ c₃ a₅ b₅ c₅ G =
-      cross3 (ve52 a₅ b₅ c₅) (vx6 - vx2) ⬝ᵥ
-        (G.adjugate *ᵥ vn52 a₃ b₃ c₃ a₅ b₅ c₅) := by
-  have hG10 : G 1 0 = G 0 1 := by simpa using congrFun (congrFun hG 0) 1
-  have hG20 : G 2 0 = G 0 2 := by simpa using congrFun (congrFun hG 0) 2
-  have hG21 : G 2 1 = G 1 2 := by simpa using congrFun (congrFun hG 1) 2
-  simp only [B52, depthZ, vn52, ve52, vc, vx2, vx5, vx6,
-    Matrix.adjugate_fin_three, Matrix.mulVec, dotProduct_fin3,
-    cross3_apply_0, cross3_apply_1, cross3_apply_2,
-    Pi.sub_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  rw [hG10, hG20, hG21]
-  ring
-
-lemma det3_eq_cross3_sub (w1 w2 w3 : Fin 3 → ℝ) :
-    Farkas3D.det3 w1 w2 w3 = cross3 (w2 - w1) (w3 - w1) ⬝ᵥ w1 := by
-  simp only [Farkas3D.det3_eq, cross3_apply_0, cross3_apply_1, cross3_apply_2,
-    dotProduct_fin3, Pi.sub_apply]
-  ring
-
-lemma sigmaL_eq_cross3_sub (w1 w2 w3 : Fin 3 → ℝ) :
-    sigmaL w1 w2 w3 = cross3 (w2 - w1) (w3 - w1) := by
-  ext k
-  have hk : k = 0 ∨ k = 1 ∨ k = 2 := by fin_cases k <;> simp
-  rcases hk with rfl | rfl | rfl <;>
-    simp only [sigmaL, Pi.add_apply, Pi.sub_apply,
-      cross3_apply_0, cross3_apply_1, cross3_apply_2] <;>
-    ring
-
-/-- Exact factorization `(D-L*)`:
-`D_{L_*}(G) * a₃ = α² * β * γ * (z₄ - z₆) * B₅₂(G)`. -/
-theorem a189_D_L_star_factor {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
-    Farkas3D.det3 (wTb a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G)
-         (wT64 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G)
-         (wT52 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G) * a₃ =
-      (alpha264 a₃ b₃ c₃ a₄ b₄ c₄ ^ 2 *
-       beta264 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ *
-       gamma264 a₃ b₃ c₃ a₅ b₅ c₅) *
-      (depthZ G (vc a₃ b₃ c₃) (vx4 a₄ b₄ c₄) - depthZ G (vc a₃ b₃ c₃) vx6) *
-      B52 a₃ b₃ c₃ a₅ b₅ c₅ G := by
-  rw [det3_eq_cross3_sub, a189_sigma_L_star a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ hG]
-  have hn52_c : vn52 a₃ b₃ c₃ a₅ b₅ c₅ ⬝ᵥ vc a₃ b₃ c₃ = 0 := by
-    simp only [vn52, cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3]; ring
-  have hn64_c : vn64 a₃ b₃ c₃ a₄ b₄ c₄ ⬝ᵥ vc a₃ b₃ c₃ = 0 := by
-    simp only [vn64, cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3]; ring
-  have hn52_e52 : vn52 a₃ b₃ c₃ a₅ b₅ c₅ ⬝ᵥ ve52 a₅ b₅ c₅ = 0 := by
-    simp only [vn52, cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3]; ring
-  have hn64_e52 : vn64 a₃ b₃ c₃ a₄ b₄ c₄ ⬝ᵥ ve52 a₅ b₅ c₅ =
-      - Farkas3D.det3 (vc a₃ b₃ c₃) (ve64 a₄ b₄ c₄) (ve52 a₅ b₅ c₅) := by
-    simp only [vn64, Farkas3D.det3_eq, cross3_apply_0, cross3_apply_1, cross3_apply_2,
-      dotProduct_fin3]; ring
-  have he_c : cross3 (ve64 a₄ b₄ c₄) (ve52 a₅ b₅ c₅) ⬝ᵥ vc a₃ b₃ c₃ =
-      Farkas3D.det3 (vc a₃ b₃ c₃) (ve64 a₄ b₄ c₄) (ve52 a₅ b₅ c₅) := by
-    simp only [Farkas3D.det3_eq, cross3_apply_0, cross3_apply_1, cross3_apply_2,
-      dotProduct_fin3]; ring
-  have he_e52 : cross3 (ve64 a₄ b₄ c₄) (ve52 a₅ b₅ c₅) ⬝ᵥ ve52 a₅ b₅ c₅ = 0 := by
-    simp only [cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3]; ring
-  rw [show wTb a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G =
-    alpha264 a₃ b₃ c₃ a₄ b₄ c₄ •
-      (((vx6 - vx2) ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) • vc a₃ b₃ c₃ -
-       (depthZ G (vc a₃ b₃ c₃) vx6 - depthZ G (vc a₃ b₃ c₃) vx2) • ve52 a₅ b₅ c₅) from rfl]
-  simp only [add_dotProduct, dotProduct_sub, sub_dotProduct,
-    dotProduct_smul, smul_dotProduct, smul_eq_mul,
-    hn52_c, hn64_c, hn52_e52, hn64_e52, he_c, he_e52, mul_zero]
-  have hdet := a189_det3_c_e64_e52 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅
-  rw [← hdet]
-  simp only [B52, sub_dotProduct]
-  ring
-
 /-- Definition of `B_{64}(G)` and its adjugate identity `B_{64}(G) = N_{264}^T (adj G) n_{64}`
 with `N_{264} = e_{64} × (x_6 - x_2)`. -/
 def B64 (G : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
@@ -454,64 +115,6 @@ def B64 (G : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
     (depthZ G (vc a₃ b₃ c₃) vx6 - depthZ G (vc a₃ b₃ c₃) vx2) -
   ((vx6 - vx2) ⬝ᵥ (G *ᵥ ve64 a₄ b₄ c₄)) *
     (depthZ G (vc a₃ b₃ c₃) (vx4 a₄ b₄ c₄) - depthZ G (vc a₃ b₃ c₃) vx6)
-
-theorem a189_B64_eq_adjugate {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
-    B64 a₃ b₃ c₃ a₄ b₄ c₄ G =
-      cross3 (ve64 a₄ b₄ c₄) (vx6 - vx2) ⬝ᵥ
-        (G.adjugate *ᵥ vn64 a₃ b₃ c₃ a₄ b₄ c₄) := by
-  have hG10 : G 1 0 = G 0 1 := by simpa using congrFun (congrFun hG 0) 1
-  have hG20 : G 2 0 = G 0 2 := by simpa using congrFun (congrFun hG 0) 2
-  have hG21 : G 2 1 = G 1 2 := by simpa using congrFun (congrFun hG 1) 2
-  simp only [B64, depthZ, vn64, ve64, vc, vx2, vx4, vx6,
-    Matrix.adjugate_fin_three, Matrix.mulVec, dotProduct_fin3,
-    cross3_apply_0, cross3_apply_1, cross3_apply_2,
-    Pi.sub_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  rw [hG10, hG20, hG21]
-  ring
-
-/-- Exact factorization `(PSI-TA)`:
-`Psi_{L_*, T_a}(G) * a₃ = α * β * γ² * (z₅ - z₂) * B₆₄(G)`. -/
-theorem a189_psi_Ta_factor {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
-    sigmaL (wTb a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G)
-           (wT64 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G)
-           (wT52 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G) ⬝ᵥ
-      wTa a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G * a₃ =
-      (alpha264 a₃ b₃ c₃ a₄ b₄ c₄ *
-       beta264 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ *
-       gamma264 a₃ b₃ c₃ a₅ b₅ c₅ ^ 2) *
-      (depthZ G (vc a₃ b₃ c₃) (vx5 a₅ b₅ c₅) - depthZ G (vc a₃ b₃ c₃) vx2) *
-      B64 a₃ b₃ c₃ a₄ b₄ c₄ G := by
-  rw [sigmaL_eq_cross3_sub, a189_sigma_L_star a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ hG]
-  have hn52_c : vn52 a₃ b₃ c₃ a₅ b₅ c₅ ⬝ᵥ vc a₃ b₃ c₃ = 0 := by
-    simp only [vn52, cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3]; ring
-  have hn64_c : vn64 a₃ b₃ c₃ a₄ b₄ c₄ ⬝ᵥ vc a₃ b₃ c₃ = 0 := by
-    simp only [vn64, cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3]; ring
-  have hn64_e64 : vn64 a₃ b₃ c₃ a₄ b₄ c₄ ⬝ᵥ ve64 a₄ b₄ c₄ = 0 := by
-    simp only [vn64, cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3]; ring
-  have hn52_e64 : vn52 a₃ b₃ c₃ a₅ b₅ c₅ ⬝ᵥ ve64 a₄ b₄ c₄ =
-      Farkas3D.det3 (vc a₃ b₃ c₃) (ve64 a₄ b₄ c₄) (ve52 a₅ b₅ c₅) := by
-    simp only [vn52, Farkas3D.det3_eq, cross3_apply_0, cross3_apply_1, cross3_apply_2,
-      dotProduct_fin3]; ring
-  have he_c : cross3 (ve64 a₄ b₄ c₄) (ve52 a₅ b₅ c₅) ⬝ᵥ vc a₃ b₃ c₃ =
-      Farkas3D.det3 (vc a₃ b₃ c₃) (ve64 a₄ b₄ c₄) (ve52 a₅ b₅ c₅) := by
-    simp only [Farkas3D.det3_eq, cross3_apply_0, cross3_apply_1, cross3_apply_2,
-      dotProduct_fin3]; ring
-  have he_e64 : cross3 (ve64 a₄ b₄ c₄) (ve52 a₅ b₅ c₅) ⬝ᵥ ve64 a₄ b₄ c₄ = 0 := by
-    simp only [cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3]; ring
-  have hv26_neg : (vx2 - vx6) ⬝ᵥ (G *ᵥ ve64 a₄ b₄ c₄) =
-      -((vx6 - vx2) ⬝ᵥ (G *ᵥ ve64 a₄ b₄ c₄)) := by
-    simp only [dotProduct_fin3, Pi.sub_apply]; ring
-  rw [show wTa a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ G =
-    gamma264 a₃ b₃ c₃ a₅ b₅ c₅ •
-      (((vx2 - vx6) ⬝ᵥ (G *ᵥ ve64 a₄ b₄ c₄)) • vc a₃ b₃ c₃ -
-       (depthZ G (vc a₃ b₃ c₃) vx2 - depthZ G (vc a₃ b₃ c₃) vx6) • ve64 a₄ b₄ c₄) from rfl]
-  simp only [add_dotProduct, dotProduct_sub, sub_dotProduct,
-    dotProduct_smul, smul_dotProduct, smul_eq_mul,
-    hn52_c, hn64_c, hn64_e64, hn52_e64, he_c, he_e64, hv26_neg, mul_zero]
-  have hdet := a189_det3_c_e64_e52 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅
-  rw [← hdet]
-  simp only [B64, sub_dotProduct]
-  ring
 
 end Shape26405
 

@@ -1166,7 +1166,6 @@ def MpmpmNotPS11 : List Step := [
 (4927,[44],[4885,4493,4802,4722,4313,4314,4379,4198]),
 (4928,[],[4886,4885,4927,4641,4196])
 ]
-def MpmpmNotPSteps : List Step := MpmpmNotPS0 ++ MpmpmNotPS1 ++ MpmpmNotPS2 ++ MpmpmNotPS3 ++ MpmpmNotPS4 ++ MpmpmNotPS5 ++ MpmpmNotPS6 ++ MpmpmNotPS7 ++ MpmpmNotPS8 ++ MpmpmNotPS9 ++ MpmpmNotPS10 ++ MpmpmNotPS11
 def MpmpmNotPCnf : List Cl := [
 [15,17],
 [17,10],

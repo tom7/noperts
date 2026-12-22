@@ -5,7 +5,6 @@ public import Minimality.RimHDN
 
 @[expose] public section
 
-
 /-!
 # The Arc Lemma and arc certificates (`FEWER-FACES-PROOFS.md` §33)
 
@@ -66,11 +65,6 @@ theorem det3_cone (a b da db : ℝ³) (s t : ℝ) :
 theorem det3_cone_mid (a da db n : ℝ³) (s t : ℝ) :
     det3 a (s • da + t • db) n = s * det3 a da n + t * det3 a db n := by
   simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
-
-/-- Depths are linear in the view. -/
-theorem inner_cone (x da db : ℝ³) (s t : ℝ) :
-    ⟪x, s • da + t • db⟫ = s * ⟪x, da⟫ + t * ⟪x, db⟫ := by
-  simp only [inner_add_right, real_inner_smul_right]
 
 /-! ### Middles over a side -/
 
@@ -303,40 +297,5 @@ theorem Arc.row_nonneg {V : Finset ℝ³} (A : Arc V) (hnd : A.NoHDNNearEnds)
     (hV : ¬ IsRupert V) (r : Fin 2 × Fin 2 × Fin 2) : 0 ≤ A.row r := by
   by_contra h
   exact hV (A.isRupert_of_row_neg hnd ⟨r, not_le.mp h⟩)
-
-/-- **Corollary 33.2 (arc certificates), linear form (`μ = 0`).**  Arcs `A k`, weights
-`lam k r ≥ 0` on their rows (not all zero) and `nu t ≥ 0` on the sign constraints, where
-`w t = s_ij G_ij ≥ 0` is the signed Gram entry of the realization on the region.  If
-`Σ λ row = - Σ ν w`, then `V` is Rupert, or every row with `λ > 0` vanishes (the tie
-hyperplanes) and every `w` with `ν > 0` vanishes.  Arcs with a positive weight need (E2). -/
-theorem arc_certificate {V : Finset ℝ³} {ι τ : Type*} [Fintype ι] [Fintype τ]
-    (A : ι → Arc V) (lam : ι → Fin 2 × Fin 2 × Fin 2 → ℝ) (nu w : τ → ℝ)
-    (hlam : ∀ k r, 0 ≤ lam k r) (_hlam0 : 0 < ∑ k, ∑ r, lam k r)
-    (hnu : ∀ t, 0 ≤ nu t) (hw : ∀ t, 0 ≤ w t)
-    (hcert : ∑ k, ∑ r, lam k r * (A k).row r = -∑ t, nu t * w t)
-    (hnd : ∀ k, (∃ r, 0 < lam k r) → (A k).NoHDNNearEnds) :
-    IsRupert V ∨ ((∀ k r, 0 < lam k r → (A k).row r = 0) ∧ ∀ t, 0 < nu t → w t = 0) := by
-  by_cases hV : IsRupert V
-  · exact Or.inl hV
-  right
-  have hterm : ∀ k r, 0 ≤ lam k r * (A k).row r := by
-    intro k r
-    rcases (hlam k r).eq_or_lt with h | h
-    · rw [← h]; simp
-    · exact mul_nonneg (hlam k r) ((A k).row_nonneg (hnd k ⟨r, h⟩) hV r)
-  have hs1 : 0 ≤ ∑ k, ∑ r, lam k r * (A k).row r :=
-    sum_nonneg fun k _ => sum_nonneg fun r _ => hterm k r
-  have hs2 : 0 ≤ ∑ t, nu t * w t := sum_nonneg fun t _ => mul_nonneg (hnu t) (hw t)
-  have h1 : ∑ k, ∑ r, lam k r * (A k).row r = 0 := by linarith
-  have h2 : ∑ t, nu t * w t = 0 := by linarith
-  constructor
-  · intro k r hk
-    have hk0 := (sum_eq_zero_iff_of_nonneg fun k _ => sum_nonneg fun r _ => hterm k r).mp h1 k
-      (mem_univ k)
-    have := (sum_eq_zero_iff_of_nonneg fun r _ => hterm k r).mp hk0 r (mem_univ r)
-    exact (mul_eq_zero.mp this).resolve_left hk.ne'
-  · intro t ht
-    have := (sum_eq_zero_iff_of_nonneg fun t _ => mul_nonneg (hnu t) (hw t)).mp h2 t (mem_univ t)
-    exact (mul_eq_zero.mp this).resolve_left ht.ne'
 
 end Minimality

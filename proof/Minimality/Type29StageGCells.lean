@@ -208,7 +208,6 @@ theorem slk_356 (N : NF29 x) (i : Fin 7) :
   have hD : N.D ≠ 0 := N.hD
   field_simp
 
-
 -- The needed slack differences, as computed from `Type29Faces` (checked numerically, factor 1).
 theorem slk_C_41 (N : NF29 x) : slk N 2 4 - slk N 2 1 = g4 N := by
   rw [slk_023, slk_023]
@@ -643,26 +642,6 @@ theorem Chamber29Remaining.ob6 {N : NF29 x} (h : Chamber29Remaining N) : OB6 x :
   have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
   exact (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.1
 
-theorem not_cells_of_chamber29Remaining {N : NF29 x} (h : Chamber29Remaining N) :
-    ¬ CellI N ∧ ¬ CellII N :=
-  not_cells_of_genResid N h.1.1 h.1.2.1 h.ob6 h.genResid
-
-theorem not_cells_of_capSandwichHole29 {N : NF29 x} (h : CapSandwichHole29 N) :
-    ¬ CellI N ∧ ¬ CellII N :=
-  not_cells_of_chamber29Remaining h.1.1
-
 /-! ### Root Prop (proposed) -/
-
-/-- **Stage G open obligation** for the type-29 root: the old open case, with the two A163 cells
-removed. -/
-def StageGOpen29 : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
-    ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ CellI N → ¬ CellII N → False
-
-/-- The root's `type29_remaining_false` from `StageGOpen29`. -/
-theorem type29_remaining_false_of_stageG (hG : StageGOpen29) {N : NF29 x}
-    (hN : IsNopert (univ.image x)) (h : CapSandwichHole29 N) (hArc : ForwardArcResidual29 N)
-    (hWall : WallAdjacentResidual29 N) : False :=
-  hG hN h hArc hWall (not_cells_of_capSandwichHole29 h).1 (not_cells_of_capSandwichHole29 h).2
 
 end Minimality.H29

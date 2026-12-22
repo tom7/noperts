@@ -295,13 +295,6 @@ theorem j8b (F : S0xFac 9 s0x_S24 x) (hω3 : 0 < omega3 x) (hω5 : 0 < omega5 x)
 Frame `x1 = 0`, `A, B, C` with Gram `diag(.9, 1, 1)`, `x3 = (.806, .97, .97)`, `x4 = (.9, .1, .9)`: `K8 > 0` (so `J8 < 0`),
 `P4 = -.00254 <= 0`, `u . v > 0` (case 1a), `z2 - z0 = (B - A) . u > 0`, `r <= 1`, `w = .94/.806 > 0`, hole row
 `-g + w X + (w - 1) i >= 0`.  (Not a CoreRestDomain point, Astra A59 sec. 2.) -/
-theorem inst_sec2 :
-    let p : ℚ := 806 / 1000; let q : ℚ := 97 / 100; let r : ℚ := 97 / 100
-    let a : ℚ := 9 / 10; let b : ℚ := 1 / 10; let c : ℚ := 9 / 10; let g : ℚ := 9 / 10
-    let w : ℚ := (q + r - 1) / p
-    0 < p * (1 - c) - a * (1 - r) ∧ g * (a - 1) * p + b * q + c * (r - 1) ≤ 0 ∧
-      0 < g * p * p + (q - 1) * q + r * (r - 1) ∧ 0 < q - g * p ∧ r ≤ 1 ∧ 0 < w ∧ 0 ≤ -g + w := by
-  norm_num
 
 /-! ## The bare Res236W context -/
 
@@ -459,65 +452,11 @@ def LeafB : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
     Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 → U36g.Residue236 F → P4 x ≤ 0 → P5 x ≤ 0 → False
 
-/-- **Gap (named)**: the 1b depth guards on the bare context with `J8 < 0` and `z3 <= z2` at `u`
-(12-17 g1bnum, SAMPLED: without `¬OrientA ∧ ¬OrientB` the row `z0 < z3` fails on 28/547 sampled points, 21 of them
-excluded only by Orient -- hence those hypotheses, which `leafB_of` derives.)  (`z0 < z3`: A60 sec. 1b's proof drops the term `q Z2 <= 0` -- the true identity is
-`(x3 - x0) . v = (p - 1) Z0 + q Z2 + r Z6`, not `... - (1 - q) Z2` -- so it is open here; `z1 < z3`: not in A59/A60). -/
-def Guard1b : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 →
-    ¬ ⟪x 2, A20.a20View F⟫ < ⟪x 0, A20.a20View F⟫ →
-    ¬ ⟪x 6, A20Mirror.a20ViewMirror F⟫ < ⟪x 0, A20Mirror.a20ViewMirror F⟫ →
-    P4 x ≤ 0 → J8 F < 0 → ⟪x 3 - x 2, x 3 - x 6⟫ ≤ 0 →
-    ¬ EdgeOrbitMirror.OrientA x s → ¬ EdgeOrbitMirror.OrientB x t → Guard x
-
 /-- **The remainder** (Astra A60): both `J` coefficients nonnegative. -/
 def LeafBRest : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
     Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 → U36g.Residue236 F → P4 x ≤ 0 → P5 x ≤ 0 →
     0 ≤ J8 F → 0 ≤ J8 (Sym.sym24 F) → s < 1 → t < 1 →
     ¬ EdgeOrbitMirror.OrientA x s → ¬ EdgeOrbitMirror.OrientB x t → False
-
-theorem leafB_of (hG : Guard1b) (h : LeafBRest) : LeafB := by
-  intro x F s t hCR hq hr hR hP4 hP5
-  have hO : OB1 x := hCR.1
-  have hHR := Wire60.holeRows_of_qr hCR hq hr
-  have hLx : ¬ Gen.LexAny F := hCR.2.1.1.2.2.2.1
-  have ho : 0 < omega3 x := (ChainTails3.cbarIn_of_coreRestDomain hCR).1
-  have hq' : oblX2 x 3 ≤ 1 := by rw [← Wire60.yq F]; exact hq
-  have hr' : oblX6 x 3 ≤ 1 := by rw [← Wire60.yr F]; exact hr
-  have e3 : ¬ ⟪x 2, A20.a20View F⟫ < ⟪x 0, A20.a20View F⟫ :=
-    fun e => hLx (A20.a20_lexAny F hO hHR hr' ho hR.1 hR.2.1 e)
-  have e4 : ¬ ⟪x 6, A20Mirror.a20ViewMirror F⟫ < ⟪x 0, A20Mirror.a20ViewMirror F⟫ :=
-    fun e => hLx (A20Mirror.a20_lexAny_mirror' F hO hHR hq' ho hR.1 hR.2.1 e)
-  have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
-  obtain ⟨-, y31, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
-  have nOr : ∀ {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}, CoreRestDomain x F s t →
-      ¬ EdgeOrbitMirror.OrientA x s ∧ ¬ EdgeOrbitMirror.OrientB x t := by
-    intro x F s t hCR
-    have hLx : ¬ Gen.LexAny F := hCR.2.1.1.2.2.2.1
-    have hst := Minimality.T24.TailHinge.s_add_t_gt_one F hCR.2.2.2.2.2.2.1
-    have hor := fun (ho : EdgeOrbitMirror.OrientA x s ∨ EdgeOrbitMirror.OrientB x t) =>
-      (EdgeOrbitMirror.cell1_edge_orbit F hCR.1 (ChainTails3.cbarIn_of_coreRestDomain hCR) hCR.2.2.2.2.1
-        hCR.2.2.2.2.2.1 (by linarith) hCR.2.2.2.2.2.2.1 ho).elim hLx (A48b.noSplit_of_dom F hCR)
-    exact ⟨fun ho => hor (Or.inl ho), fun ho => hor (Or.inr ho)⟩
-  by_cases hJ : J8 F < 0
-  · refine A48b.noSplit_of_dom F hCR (j8_split F hCR hq hr e3 hP4 hJ ?_)
-    by_cases huv : 0 < ⟪x 3 - x 2, x 3 - x 6⟫
-    · exact Or.inl huv
-    · exact Or.inr (hG x F s t hCR hq hr e3 e4 hP4 hJ (not_lt.1 huv) (nOr F hCR).1 (nOr F hCR).2)
-  by_cases hJ' : J8 (Sym.sym24 F) < 0
-  · refine A48b.noSplit_of_dom (Sym.sym24 F) hCR' (j8_split_mirror F hCR hq hr e4 hP5 hJ' ?_)
-    by_cases huv : 0 < ⟪x 3 - x 6, x 3 - x 2⟫
-    · exact Or.inl huv
-    · exact Or.inr (hG (x ∘ Sym.pi24) (Sym.sym24 F) t s hCR' (by rw [y31]; exact hr)
-        (by rw [y32]; exact hq) e4 e3 hP5 hJ' (not_lt.1 huv) (nOr _ hCR').1 (nOr _ hCR').2)
-  have hst := Minimality.T24.TailHinge.s_add_t_gt_one F hCR.2.2.2.2.2.2.1
-  have hor := fun (ho : EdgeOrbitMirror.OrientA x s ∨ EdgeOrbitMirror.OrientB x t) =>
-    (EdgeOrbitMirror.cell1_edge_orbit F hO (ChainTails3.cbarIn_of_coreRestDomain hCR) hCR.2.2.2.2.1
-      hCR.2.2.2.2.2.1 (by linarith) hCR.2.2.2.2.2.2.1 ho).elim hLx (A48b.noSplit_of_dom F hCR)
-  exact h x F s t hCR hq hr hR hP4 hP5 (not_lt.1 hJ) (not_lt.1 hJ')
-    (s_lt_one F hCR hq hr (not_lt.1 hJ)) (t_lt_one' F hCR hq hr (not_lt.1 hJ')) (fun ho => hor (Or.inl ho))
-    (fun ho => hor (Or.inr ho))
 
 end Minimality.A59

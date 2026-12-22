@@ -15,7 +15,6 @@ Named hypotheses still SAMPLED: B5 `L31`, `L36`, depth distinctness, rim shape, 
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -798,32 +797,5 @@ theorem r25bbl_B7_anchor (F : S0xFac 9 s0x_S24 x)
     exact ⟨hε, hN7, e0', e1', hN2, e3', e4', e5', e6', e8', e04, e24, e20, m02, m06, m26, hz64, hf, hoff⟩
   obtain ⟨ε, hε⟩ := hev.exists
   exact ⟨ε, hε⟩
-
-/-- **R25bb closer.**  On the R25bb literals, `Q > 0` is closed by the B5 cell (facet 012) and `Q < 0` by the
-B7 cell (facet 236) from the named SAMPLED letters, `Q = 0` by the box corner (`r25bb_q0_box`). -/
-theorem r25bb_close (F : S0xFac 9 s0x_S24 x)
-    (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
-    (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫)
-    (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) (hr5 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0)
-    (P5 : 0 < ⟪x 3 - x 4, x 3 - x 5⟫ →
-      0 < ⟪x 1 - x 3, x 2 - x 0⟫ ∧ 0 < ⟪x 6 - x 3, x 2 - x 0⟫ ∧
-      ⟪x 1, x 2 - x 0⟫ ≠ ⟪x 2, x 2 - x 0⟫ ∧ ⟪x 1, x 2 - x 0⟫ ≠ ⟪x 6, x 2 - x 0⟫ ∧
-      ⟪x 2, x 2 - x 0⟫ ≠ ⟪x 6, x 2 - x 0⟫ ∧
-      (¬(⟪x 1, x 2 - x 0⟫ < ⟪x 2, x 2 - x 0⟫ ∧ ⟪x 1, x 2 - x 0⟫ < ⟪x 6, x 2 - x 0⟫) ∨
-        ∃ a c : ZMod 5, DepthSepAt (fun i => x (rimB5 i)) (x 2 - x 0) a c) ∧
-      r25bbl_hoff F 0 1 2 3)
-    (P7 : ⟪x 3 - x 4, x 3 - x 5⟫ < 0 →
-      ⟪x 2, r25bbl_w7 F⟫ < ⟪x 4, r25bbl_w7 F⟫ ∧
-      (⟪x 2, r25bbl_w7 F⟫ < ⟪x 0, r25bbl_w7 F⟫ ∨ ⟪x 2, r25bbl_w7 F⟫ < ⟪x 6, r25bbl_w7 F⟫) ∧
-      ⟪x 0, r25bbl_w7 F⟫ ≠ ⟪x 2, r25bbl_w7 F⟫ ∧ ⟪x 0, r25bbl_w7 F⟫ ≠ ⟪x 6, r25bbl_w7 F⟫ ∧
-      ⟪x 2, r25bbl_w7 F⟫ ≠ ⟪x 6, r25bbl_w7 F⟫ ∧ r25bbl_hoff F 7 2 6 0) :
-    IsRupert (univ.image x) := by
-  refine r25bb_q0_or F h4 h5 hra hb he hr5 (fun hQ => ?_) (fun hQ => ?_)
-  · obtain ⟨L31, L36, d12, d16, d26, hU, hoff⟩ := P5 hQ
-    obtain ⟨ε, -, hnu, hL⟩ := r25bbl_B5_anchor F h4 h5 hra hb he hr5 hQ L31 L36 d12 d16 d26 hU hoff
-    exact isRupert_of_faceChordView F (r25bbl_fcv_B5_at F _ hnu hL)
-  · obtain ⟨L24, L20, d02, d06, d26, hoff⟩ := P7 hQ
-    obtain ⟨ε, -, hnu, hL⟩ := r25bbl_B7_anchor F h4 h5 hra hb he hr5 hQ L24 L20 d02 d06 d26 hoff
-    exact isRupert_of_faceChordView F (r25bbl_fcv_B7_at F _ hnu hL)
 
 end Minimality.T24.OSpec

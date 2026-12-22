@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type16Vtx
+public import Minimality.Type16Edge
+public import Minimality.VtxLimit
 
 @[expose] public section
 

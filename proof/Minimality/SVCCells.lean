@@ -117,89 +117,6 @@ def step (S : Fin m → Finset (Fin n)) (P : Fin p → Fin n) (s : Fin p → Sig
 def Inv (mu : Fin p → ℝ) (s : Fin p → SignType) (σ : SignType) (K : Finset (Fin p)) : Prop :=
   ∀ k ∈ K, SignType.sign (mu k) = s k * σ
 
-theorem step_inv (F : S0xFac m S x) (P : Fin p → Fin n) (mu : Fin p → ℝ)
-    (hsum : ∑ i, mu i = 0) (hdep : ∑ i, mu i • x (P i) = 0) (s : Fin p → SignType)
-    (σ : SignType) (K : Finset (Fin p)) (hK : Inv mu s σ K) (e : Fin m × Fin p × Fin p) :
-    Inv mu s σ (step S P s K e) := by
-  obtain ⟨t, i, j⟩ := e
-  unfold step
-  simp only
-  by_cases hok : relOK S P s K t i j = true
-  · rw [ite_eq_left hok]
-    simp only [relOK, decide_eq_true_eq] at hok
-    obtain ⟨hi, hj, hon, hsg⟩ := hok
-    have hon' : ∀ l, l ≠ i → l ≠ j → P l ∈ S t ∨ mu l = 0 := by
-      intro l h1 h2
-      rcases hon l h1 h2 with h | ⟨hl, h0⟩
-      · exact Or.inl h
-      · right; have := hK l hl; rw [h0, zero_mul] at this; exact sign_eq_zero_iff.mp this
-    by_cases hij : i = j
-    · subst hij
-      rw [ite_eq_left rfl]
-      rw [ite_eq_left rfl] at hsg
-      have h0 : mu i = 0 := facet_zero F P mu hsum hdep t hi (fun l hl => hon' l hl hl)
-      intro k hk
-      rcases Finset.mem_insert.mp hk with rfl | hk
-      · rw [h0, sign_zero, hsg, zero_mul]
-      · exact hK k hk
-    · rw [ite_eq_right hij] at hsg ⊢
-      have hp := facet_pair F P mu hsum hdep t hij hi hj hon'
-      by_cases hiK : i ∈ K
-      · rw [ite_eq_left hiK]
-        intro k hk
-        rcases Finset.mem_insert.mp hk with rfl | hk
-        · have := hK i hiK
-          rw [hsg] at this
-          rw [show SignType.sign (mu k) = -SignType.sign (mu i) by rw [hp, neg_neg], this,
-            neg_mul, neg_neg]
-        · exact hK k hk
-      · rw [ite_eq_right hiK]
-        by_cases hjK : j ∈ K
-        · rw [ite_eq_left hjK]
-          intro k hk
-          rcases Finset.mem_insert.mp hk with rfl | hk
-          · rw [hp, hK j hjK, hsg, neg_mul]
-          · exact hK k hk
-        · rw [ite_eq_right hjK]; exact hK
-  · rw [ite_eq_right hok]; exact hK
-
-theorem foldl_inv (F : S0xFac m S x) (P : Fin p → Fin n) (mu : Fin p → ℝ)
-    (hsum : ∑ i, mu i = 0) (hdep : ∑ i, mu i • x (P i) = 0) (s : Fin p → SignType)
-    (σ : SignType) (l : List (Fin m × Fin p × Fin p)) :
-    ∀ K, Inv mu s σ K → Inv mu s σ (l.foldl (step S P s) K) := by
-  induction l with
-  | nil => intro K hK; exact hK
-  | cons e l ih => intro K hK; exact ih _ (step_inv F P mu hsum hdep s σ K hK e)
-
-/-- **Signed dependency from a chain of facet relations.** `Q` (at least 5 points) is the
-support, `r` the root (`s r = 1`), `s` vanishes off `Q`, and the chain reaches every index. -/
-theorem dep_of_chain (F : S0xFac m S x) (P : Fin p → Fin n)
-    (hP : Function.Injective (fun i => x (P i))) (Q : Finset (Fin p)) (hQ : 5 ≤ Q.card)
-    (s : Fin p → SignType) (r : Fin p) (hr : s r = 1) (hQs : ∀ l, l ∉ Q → s l = 0)
-    (chain : List (Fin m × Fin p × Fin p))
-    (hch : ∀ k, k ∈ chain.foldl (step S P s) (insert r Qᶜ)) :
-    ∃ mu : Fin p → ℝ, ∑ i, mu i = 0 ∧ ∑ i, mu i • x (P i) = 0 ∧
-      ∀ i, SignType.sign (mu i) = s i := by
-  obtain ⟨mu, hQ0, hsum, hdep, i0, hi0⟩ := exists_dep P hP Q hQ
-  set σ := SignType.sign (mu r)
-  have h0 : Inv mu s σ (insert r Qᶜ) := by
-    intro k hk
-    rcases Finset.mem_insert.mp hk with rfl | hk
-    · rw [hr, one_mul]
-    · have hk' : k ∉ Q := Finset.mem_compl.mp hk
-      rw [hQ0 k hk', sign_zero, hQs k hk', zero_mul]
-  have hall := foldl_inv F P mu hsum hdep s σ chain _ h0
-  have hall' : ∀ k, SignType.sign (mu k) = s k * σ := fun k => hall k (hch k)
-  rcases hσ : σ with _ | _ | _
-  · exfalso; apply hi0; have h := hall' i0; rw [hσ] at h
-    have h' : SignType.sign (mu i0) = 0 := by rw [h]; cases s i0 <;> rfl
-    exact sign_eq_zero_iff.mp h'
-  · refine ⟨fun i => -mu i, by rw [Finset.sum_neg_distrib, hsum, neg_zero], ?_, fun i => ?_⟩
-    · simp only [neg_smul, Finset.sum_neg_distrib, hdep, neg_zero]
-    · rw [Left.sign_neg, hall' i, hσ]; cases s i <;> rfl
-  · refine ⟨mu, hsum, hdep, fun i => ?_⟩
-    rw [hall' i, hσ]; cases s i <;> rfl
-
 /-! ### Tilts for two edge-on facets -/
 
 theorem sign_neg_mul_of_neg {a : ℝ} (ha : a < 0) (σ : SignType) (hσ : σ ≠ 0) :
@@ -242,7 +159,6 @@ theorem hR_two (F : S0xFac m S x) (sw : Fin m → SignType) (R : List (SVC.Rim m
   rcases hz t ht with rfl | rfl
   · exact hd1
   · exact hd2
-
 
 theorem sign_coe_self (σ : SignType) : SignType.sign (σ : ℝ) = σ := by
   rcases σ with _ | _ | _
@@ -313,61 +229,5 @@ end Minimality.SVCC
 namespace Minimality.SVCC
 
 open Minimality Minimality.H21
-
-/-- `SVC.single_view_closure` with the facings needed only on the rim facets (`U ∪ Dn` of each
-rim): a facet that bounds no rim edge of any tope need not have a known sign at the view. -/
-theorem svc_local {m n p : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
-    (F : S0xFac m S x) (P : Fin p → Fin n) (w : ℝ³) (sw : Fin m → SignType)
-    (R : List (SVC.Rim m p))
-    (hsw : ∀ ρ ∈ R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn → SignType.sign ⟪F.N t, w⟫ = sw t)
-    (hR : ∀ ρ ∈ R, ∃ d1 : ℝ³, ∀ t, sw t = 0 → SignType.sign ⟪F.N t, d1⟫ = ρ.sd t)
-    (forced : List (Fin p × Fin p))
-    (hforced : ∀ ij ∈ forced, ⟪x (P ij.2), w⟫ < ⟪x (P ij.1), w⟫)
-    (deps : List (Fin p → SignType))
-    (hdeps : ∀ s ∈ deps, ∃ mu : Fin p → ℝ, ∑ i, mu i = 0 ∧ ∑ i, mu i • x (P i) = 0 ∧
-      ∀ i, SignType.sign (mu i) = s i)
-    (hgen : ∀ i j, i ≠ j → ⟪x (P i), w⟫ ≠ ⟪x (P j), w⟫)
-    (hcheck : SVC.check S P sw forced deps R = true) : Minimality.Gen.LexAny F := by
-  classical
-  set z : Fin p → ℝ := fun i => ⟪x (P i), w⟫ with hzdef
-  have hzinj : Function.Injective z := fun i j h => by
-    by_contra hne; exact hgen i j hne h
-  obtain ⟨L, hL, hrk⟩ := SVC.exists_order z hzinj
-  simp only [SVC.check, Bool.and_eq_true, List.all_eq_true] at hcheck
-  obtain ⟨hval, hperm⟩ := hcheck
-  have hL' := hperm L hL
-  simp only [Bool.or_eq_true, List.any_eq_true] at hL'
-  rcases hL' with (⟨ij, hij, hlt⟩ | ⟨s, hs, hsep⟩) | ⟨ρ, hρ, hok⟩
-  · rw [Nat.blt_eq] at hlt
-    exact absurd (hforced ij hij) (not_lt.mpr (hrk _ _ hlt).le)
-  · exfalso
-    obtain ⟨mu, hsum, hdep, hsg⟩ := hdeps s hs
-    have hz : ∑ i, mu i * z i = 0 := SVC.dep_depth mu (fun i => x (P i)) hdep w
-    rcases hsep with h | h
-    · exact SVC.sepR_sound hrk hsg hsum hz h
-    · refine SVC.sepR_sound (mu := fun i => -mu i) hrk (fun i => ?_) ?_ ?_ h
-      · rw [Left.sign_neg, hsg]
-      · rw [Finset.sum_neg_distrib, hsum, neg_zero]
-      · simp only [neg_mul, Finset.sum_neg_distrib, hz, neg_zero]
-  · have hv := hval ρ hρ
-    simp only [SVC.rimValid, Bool.and_eq_true, decide_eq_true_eq] at hv
-    obtain ⟨⟨⟨⟨hk, hinj⟩, hcyc⟩, hU⟩, hD⟩ := hv
-    obtain ⟨d1, hd1⟩ := hR ρ hρ
-    refine Minimality.GenQuad.lexAny_of_clauses F hk hinj hcyc w d1 0 ?_ ?_ ?_
-    · intro t ht
-      have hs := hsw ρ hρ t (Or.inl ht)
-      rw [inner_zero_right]
-      rcases hU t ht with h | ⟨h0, h1⟩
-      · exact Or.inl (sign_eq_one_iff.mp (hs.trans h))
-      · refine Or.inr ⟨sign_eq_zero_iff.mp (hs.trans h0), Or.inl ?_⟩
-        exact sign_eq_one_iff.mp ((hd1 t h0).trans h1)
-    · intro t ht
-      have hs := hsw ρ hρ t (Or.inr ht)
-      rw [inner_zero_right, neg_zero]
-      rcases hD t ht with h | ⟨h0, h1⟩
-      · exact Or.inl (neg_pos.mpr (sign_eq_neg_one_iff.mp (hs.trans h)))
-      · refine Or.inr ⟨neg_eq_zero.mpr (sign_eq_zero_iff.mp (hs.trans h0)), Or.inl ?_⟩
-        exact neg_pos.mpr (sign_eq_neg_one_iff.mp ((hd1 t h0).trans h1))
-    · exact SVC.rimOK_sound hrk (y := fun i => x (P i)) (fun i => rfl) ρ hok
 
 end Minimality.SVCC

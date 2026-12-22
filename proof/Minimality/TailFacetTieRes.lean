@@ -1,7 +1,8 @@
 module
 
 public import Minimality.TailFacetTieZ
-public import Minimality.ChamberRes
+public import Minimality.OffBandShape
+public import Minimality.SeamT1Closed
 public import Minimality.HeadLeafR
 
 @[expose] public section
@@ -141,45 +142,6 @@ theorem n7_coords (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
   constructor
   · linear_combination a73
   · linear_combination frameY x 1 0 2 6 3 0 * a74 + (1 - frameY x 1 0 2 6 4 0) * a73
-
-/-- **L699a `n7_pos_of_lamD`.**  On `r = 1`, `0 ≤ LamD` (field `lamD` of `ChamberRes24`) gives `⟪N7, x4 - x0⟫ > 0`:
-`t LamD = q B - b (p + q)` and `p ⟪N7, d⟫ = -f7(x1) B`, `B = p (b + c) - q (a - 1)`. -/
-theorem n7_pos_of_lamD (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hq : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h0 : ⟪F.N 0, x 3 - x 6⟫ = 0)
-    (hL : 0 ≤ Minimality.TailFlipFacet.LamD (frameY x 1 0 2 6)) :
-    0 < ⟪F.N 7, x 4 - x 0⟫ := by
-  have H := Minimality.T24.ResidueRows.facts_of_fac F hs ht hq
-  have hr := Minimality.TailFacetTieIds.r_one F hs ht hq h0
-  obtain ⟨e30, e31, e32⟩ := Minimality.TailFacetTieIds.frameCoords F hs ht hq
-  rw [hr] at e32
-  have n7d := (n7_coords F hs ht hq h0).2
-  have tL : t * Minimality.TailFlipFacet.LamD (frameY x 1 0 2 6) =
-      frameY x 1 0 2 6 3 1 * (frameY x 1 0 2 6 3 0 * (frameY x 1 0 2 6 4 1 + frameY x 1 0 2 6 4 2)
-          - frameY x 1 0 2 6 3 1 * (frameY x 1 0 2 6 4 0 - 1))
-        - frameY x 1 0 2 6 4 1 * (frameY x 1 0 2 6 3 0 + frameY x 1 0 2 6 3 1) := by
-    unfold Minimality.TailFlipFacet.LamD Minimality.TailFlipFacet.aD
-    simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY2, H.hY6]
-    set p := frameY x 1 0 2 6 3 0
-    set q := frameY x 1 0 2 6 3 1
-    set a := frameY x 1 0 2 6 4 0
-    set b := frameY x 1 0 2 6 4 1
-    set c := frameY x 1 0 2 6 4 2
-    linear_combination (-(q * c - (1 - q) * b)) * e30 + (-((1 - q) * (a - 1) + c)) * e31
-      + (b + q * (a - 1)) * e32
-  have hB : 0 < frameY x 1 0 2 6 3 0 * (frameY x 1 0 2 6 4 1 + frameY x 1 0 2 6 4 2)
-      - frameY x 1 0 2 6 3 1 * (frameY x 1 0 2 6 4 0 - 1) := by
-    have h1 : 0 ≤ t * Minimality.TailFlipFacet.LamD (frameY x 1 0 2 6) := mul_nonneg ht.le hL
-    rw [tL] at h1
-    have h2 : 0 < frameY x 1 0 2 6 4 1 * (frameY x 1 0 2 6 3 0 + frameY x 1 0 2 6 3 1) :=
-      mul_pos H.p41 (add_pos H.p30 H.p31)
-    by_contra hn
-    push Not at hn
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos H.p31.le hn]
-  have hm := F.neg 7 1 (by decide)
-  have : 0 < frameY x 1 0 2 6 3 0 * ⟪F.N 7, x 4 - x 0⟫ := by
-    rw [n7d]; exact mul_pos (neg_pos.2 hm) hB
-  exact pos_of_mul_pos_right this H.p30.le
 
 /-- **L699b `z_corner`** (contains `z_wexpr_le_of_n1`).  Stratum Z (`r = 1`, `z0 = z2 = z4` at `w = x3 - x6`),
 OB1 and `⟪N1, l7⟫ ≥ 0`: `Wexpr = ⟪x2 - x0, l7⟫ ≤ 0`, and `Wexpr ≥ 0` forces the OB1 corner
@@ -379,99 +341,6 @@ theorem z_tlt1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
 
 /-! ### L699d / L699e: `e04_rim` with the `a = 1` and `t = 1` ties -/
 
-/-- **L699d / L699e `e04_rim'`.**  `e04_rim` without `⟪N5, d⟫ ≠ 0` (at `a = 1` the tie-break
-`⟪N5, x1 - x0⟫ = -f5(x0) > 0` decides facet 5) and without `⟪N6, d⟫ ≠ 0` (at `t = 1` the level-1 sign of
-`⟪N6, x1 - x0⟫`, or level 2 `⟪N6, x2 - x0⟫ = -f6(x0) > 0`, decides facet 6), given `f8 x2 ≤ f8 x5` when
-`⟪N6, d⟫ ≥ 0`. -/
-theorem e04_rim' (F : S0xFac 9 s0x_S24 x) {al be s t : ℝ}
-    (hrep : x 4 - x 0 = al • (-F.N 0) + be • F.N 8) (hal : 0 < al) (hbe : 0 ≤ be)
-    (hq : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 ≤ s) (ht : 0 < t)
-    (hst : 1 < s + t)
-    (hc3 : F.f 0 (x 4) < F.f 0 (x 3)) (hc6 : F.f 0 (x 4) < F.f 0 (x 6))
-    (h7 : 0 < ⟪F.N 7, x 4 - x 0⟫)
-    (h52 : 0 ≤ ⟪F.N 6, x 4 - x 0⟫ → F.f 8 (x 2) ≤ F.f 8 (x 5)) :
-    Gen.LexAny F := by
-  have key := e04_dz F hrep
-  have a3 := F.neg 0 3 (by decide)
-  have a5 := F.neg 0 5 (by decide)
-  have a6 := F.neg 0 6 (by decide)
-  have b0 := F.neg 8 0 (by decide)
-  have b1 := F.neg 8 1 (by decide)
-  have b2 := F.neg 8 2 (by decide)
-  have k16 := key 1 6
-  rw [F.zero 0 1 (by decide), F.zero 8 6 (by decide)] at k16
-  have r16 : ⟪x 1, x 4 - x 0⟫ < ⟪x 6, x 4 - x 0⟫ := by
-    nlinarith [mul_pos hal (neg_pos.2 a6), mul_nonneg hbe (neg_nonneg.2 b1.le)]
-  have k23 := key 2 3
-  rw [F.zero 0 2 (by decide), F.zero 8 3 (by decide)] at k23
-  have r23 : ⟪x 2, x 4 - x 0⟫ < ⟪x 3, x 4 - x 0⟫ := by
-    nlinarith [mul_pos hal (neg_pos.2 a3), mul_nonneg hbe (neg_nonneg.2 b2.le)]
-  have k26 := key 2 6
-  rw [F.zero 0 2 (by decide), F.zero 8 6 (by decide)] at k26
-  have r26 : ⟪x 2, x 4 - x 0⟫ < ⟪x 6, x 4 - x 0⟫ := by
-    nlinarith [mul_pos hal (neg_pos.2 a6), mul_nonneg hbe (neg_nonneg.2 b2.le)]
-  have k34 := key 3 4
-  rw [F.zero 8 3 (by decide), F.zero 8 4 (by decide)] at k34
-  have r34 : ⟪x 3, x 4 - x 0⟫ < ⟪x 4, x 4 - x 0⟫ := by
-    nlinarith [mul_pos hal (sub_pos.2 hc3)]
-  have k64 := key 6 4
-  rw [F.zero 8 6 (by decide), F.zero 8 4 (by decide)] at k64
-  have r64 : ⟪x 6, x 4 - x 0⟫ < ⟪x 4, x 4 - x 0⟫ := by
-    nlinarith [mul_pos hal (sub_pos.2 hc6)]
-  have k03 := key 0 3
-  rw [F.zero 0 0 (by decide), F.zero 8 3 (by decide)] at k03
-  have r03 : ⟪x 0, x 4 - x 0⟫ < ⟪x 3, x 4 - x 0⟫ := by
-    nlinarith [mul_pos hal (neg_pos.2 a3), mul_nonneg hbe (neg_nonneg.2 b0.le)]
-  have hq' : ⟪x 3, x 4 - x 0⟫ - ⟪x 0, x 4 - x 0⟫ =
-      s * (⟪x 4, x 4 - x 0⟫ - ⟪x 0, x 4 - x 0⟫) + t * (⟪x 5, x 4 - x 0⟫ - ⟪x 0, x 4 - x 0⟫) := by
-    rw [← inner_sub_left, hq, inner_add_left, real_inner_smul_left, real_inner_smul_left,
-      inner_sub_left, inner_sub_left]
-  have r53 : ⟪x 5, x 4 - x 0⟫ < ⟪x 3, x 4 - x 0⟫ := by
-    by_contra hc
-    push Not at hc
-    nlinarith [mul_nonneg ht.le (sub_nonneg.2 hc), mul_nonneg hs (sub_pos.2 r34).le,
-      mul_pos (sub_pos.2 hst) (sub_pos.2 r03)]
-  have lr12 : LexRimFacts F levE04 ![0, 0, 0] [[(1, 2), (2, 1)]] := e04_lex12 F _
-  have h51 : 0 < ⟪F.N 5, x 1 - x 0⟫ := by
-    rw [F.inner_sub, F.zero 5 1 (by decide)]; linarith [F.neg 5 0 (by decide)]
-  have h62 : 0 < ⟪F.N 6, x 2 - x 0⟫ := by
-    rw [F.inner_sub, F.zero 6 2 (by decide)]; linarith [F.neg 6 0 (by decide)]
-  rcases lt_or_ge ⟪F.N 6, x 4 - x 0⟫ 0 with h6n | h6p
-  · exact lexAny_of_cells F levE04 ![0, 0, 0]
-      [[[(7, 0, .pos)]], [[(5, 0, .pos)], [(5, 0, .neg)], [(5, 0, .zero), (5, 1, .pos)]],
-        [[(6, 0, .neg)]]]
-      ⟨h7, by
-        rcases lt_trichotomy ⟪F.N 5, x 4 - x 0⟫ 0 with h | h | h
-        · exact Or.inr (Or.inl h)
-        · exact Or.inr (Or.inr (And.intro h h51))
-        · exact Or.inl h, h6n⟩
-      [[(1, 6, 0, .neg)], [(2, 3, 0, .neg)], [(3, 4, 0, .neg)], [(6, 4, 0, .neg)], [(2, 6, 0, .neg)],
-        [(5, 3, 0, .neg)]]
-      ⟨r16, r23, r34, r64, r26, r53⟩ [] trivial [[(1, 2), (2, 1)]] lr12 (by decide)
-  · have k25 := key 2 5
-    rw [F.zero 0 2 (by decide)] at k25
-    have hf := h52 h6p
-    have r25 : ⟪x 2, x 4 - x 0⟫ < ⟪x 5, x 4 - x 0⟫ := by
-      nlinarith [mul_pos hal (neg_pos.2 a5), mul_nonneg hbe (sub_nonneg.2 hf)]
-    exact lexAny_of_cells F levE04 ![0, 0, 0]
-      [[[(7, 0, .pos)]], [[(5, 0, .pos)], [(5, 0, .neg)], [(5, 0, .zero), (5, 1, .pos)]],
-        [[(6, 0, .pos)], [(6, 0, .zero), (6, 1, .pos)], [(6, 0, .zero), (6, 1, .neg)],
-          [(6, 0, .zero), (6, 1, .zero), (6, 2, .pos)]]]
-      ⟨h7, by
-        rcases lt_trichotomy ⟪F.N 5, x 4 - x 0⟫ 0 with h | h | h
-        · exact Or.inr (Or.inl h)
-        · exact Or.inr (Or.inr (And.intro h h51))
-        · exact Or.inl h, by
-        rcases h6p.lt_or_eq with h | h
-        · exact Or.inl h
-        · rcases lt_trichotomy ⟪F.N 6, x 1 - x 0⟫ 0 with h' | h' | h'
-          · exact Or.inr (Or.inr (Or.inl (And.intro h.symm h')))
-          · exact Or.inr (Or.inr (Or.inr (And.intro h.symm (And.intro h' h62))))
-          · exact Or.inr (Or.inl (And.intro h.symm h'))⟩
-      [[(1, 6, 0, .neg)], [(2, 3, 0, .neg)], [(3, 4, 0, .neg)], [(6, 4, 0, .neg)], [(2, 6, 0, .neg)],
-        [(5, 3, 0, .neg)], [(2, 5, 0, .neg)]]
-      ⟨r16, r23, r34, r64, r26, r53, r25⟩ [] trivial [[(1, 2), (2, 1)]] lr12 (by decide)
-
 /-! ### The Z stratum -/
 
 /-- On Z (`z0 = z2`), what `w_view_Z`, `l7_view_Z_gen`, `z_corner`, `z_tlt1` leave: `Wexpr ≥ 0` and either the
@@ -506,113 +375,5 @@ theorem zcase (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     exact Or.inr ⟨ht1, hf, hW0, hd⟩
 
 /-! ### The reduced Props -/
-
-/-- Minimal form: everything off the narrowed Z piece, `c ≤ 1`, and `0 ≤ ⟪N6, d⟫ ∧ f8 x5 < f8 x2` is closed. -/
-def TailFacetTieW63Open6 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    Minimality.T24.Corner.CoreRestDomain x F s t → Minimality.TailSplit.Tail x →
-    ⟪F.N 0, x 3 - x 6⟫ = 0 →
-    ⟪x 0, x 3 - x 6⟫ = ⟪x 4, x 3 - x 6⟫ → ⟪x 1, x 3 - x 6⟫ ≤ ⟪x 0, x 3 - x 6⟫ →
-    ⟪x 0, x 3 - x 6⟫ ≤ ⟪x 2, x 3 - x 6⟫ →
-    (¬ ∃ d1 : ℝ³, ⟪F.N 0, d1⟫ < 0 ∧ 0 < ⟪F.N 8, d1⟫ ∧ ⟪x 4 - x 0, d1⟫ < 0 ∧
-        (0 < ⟪F.N 7, d1⟫ ∨ ⟪x 0, x 3 - x 6⟫ < ⟪x 2, x 3 - x 6⟫)) →
-    ((⟪x 0, x 3 - x 6⟫ = ⟪x 2, x 3 - x 6⟫ ∧ 0 ≤ ⟪x 2 - x 0, l7 F⟫ ∧
-        ((⟪F.N 1, l7 F⟫ = 0 ∧ ⟪x 0 - x 1, x 2 - x 1⟫ = 0 ∧ ⟪x 2 - x 1, x 6 - x 1⟫ = 0 ∧
-            ⟪x 2 - x 0, l7 F⟫ = 0) ∨
-          (t < 1 ∧ frameY x 1 0 2 6 5 2 = 1 ∧ ⟪x 2 - x 0, l7 F⟫ = 0 ∧
-            s * ⟪x 4 - x 0, l7 F⟫ ≤ (1 - t) * ⟪x 6 - x 0, l7 F⟫))) ∨
-      F.f 0 (x 6) ≤ F.f 0 (x 4) ∨
-      (0 ≤ ⟪F.N 6, x 4 - x 0⟫ ∧ F.f 8 (x 5) < F.f 8 (x 2))) →
-      IsRupert (univ.image x)
-
-/-- Spec form (s704 brief): `TailFacetTieW63Open''''` with the `N7·d = 0` disjunct deleted, the Z piece narrowed to
-the OB1 corner (plus the `c5 = 1` tie left by L699c), and the `N5·d = 0` / `N6·d = 0` disjuncts narrowed. -/
-def TailFacetTieW63Open5 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    Minimality.T24.Corner.CoreRestDomain x F s t → Minimality.TailSplit.Tail x →
-    ⟪F.N 0, x 3 - x 6⟫ = 0 →
-    ⟪x 0, x 3 - x 6⟫ = ⟪x 4, x 3 - x 6⟫ → ⟪x 1, x 3 - x 6⟫ ≤ ⟪x 0, x 3 - x 6⟫ →
-    ⟪x 0, x 3 - x 6⟫ ≤ ⟪x 2, x 3 - x 6⟫ →
-    (¬ ∃ d1 : ℝ³, ⟪F.N 0, d1⟫ < 0 ∧ 0 < ⟪F.N 8, d1⟫ ∧ ⟪x 4 - x 0, d1⟫ < 0 ∧
-        (0 < ⟪F.N 7, d1⟫ ∨ ⟪x 0, x 3 - x 6⟫ < ⟪x 2, x 3 - x 6⟫)) →
-    ((⟪x 0, x 3 - x 6⟫ = ⟪x 2, x 3 - x 6⟫ ∧ 0 ≤ ⟪x 2 - x 0, l7 F⟫ ∧
-        ((⟪F.N 1, l7 F⟫ = 0 ∧ ⟪x 0 - x 1, x 2 - x 1⟫ = 0 ∧ ⟪x 2 - x 1, x 6 - x 1⟫ = 0 ∧
-            ⟪x 2 - x 0, l7 F⟫ = 0) ∨
-          (t < 1 ∧ frameY x 1 0 2 6 5 2 = 1 ∧ ⟪x 2 - x 0, l7 F⟫ = 0 ∧
-            s * ⟪x 4 - x 0, l7 F⟫ ≤ (1 - t) * ⟪x 6 - x 0, l7 F⟫))) ∨
-      F.f 0 (x 6) ≤ F.f 0 (x 4) ∨
-      (∃ be : ℝ, 0 ≤ be ∧ x 4 - x 0 = be • F.N 8 ∧
-        (F.f 0 (x 6) ≤ F.f 0 (x 4) ∨ ⟪x 0, x 3 - x 6⟫ = ⟪x 2, x 3 - x 6⟫)) ∨
-      (⟪F.N 5, x 4 - x 0⟫ = 0 ∧ 0 < ⟪F.N 6, x 4 - x 0⟫ ∧ F.f 8 (x 5) < F.f 8 (x 2)) ∨
-      (⟪F.N 6, x 4 - x 0⟫ = 0 ∧ F.f 8 (x 5) < F.f 8 (x 2)) ∨
-      (0 < ⟪F.N 6, x 4 - x 0⟫ ∧ F.f 8 (x 5) < F.f 8 (x 2))) →
-      IsRupert (univ.image x)
-
-theorem W63Open6_of5 (h : TailFacetTieW63Open5) : TailFacetTieW63Open6 := by
-  intro x F s t hdom hT h0 h04 h10 h02 hns hX
-  refine h x F s t hdom hT h0 h04 h10 h02 hns ?_
-  rcases hX with hz | hf | ⟨h6, h8⟩
-  · exact Or.inl hz
-  · exact Or.inr (Or.inl hf)
-  · rcases h6.lt_or_eq with h6' | h6'
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨h6', h8⟩))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h6'.symm, h8⟩))))
-
-/-- **`TailFacetTieW63Open6 → TailFacetTieW63Open''''`** (the disjunct hypothesis of `''''` is not even used:
-every point off `Open6`'s disjuncts is closed by `w_view_Z`, `l7_view_Z_gen`, `w63A_rim` or `e04_rim'`, or
-contradicts `n7_pos_of_lamD` / `z_corner` / `z_tlt1`). -/
-theorem W63Open4_of6 (h : TailFacetTieW63Open6) : TailFacetTieW63Open'''' := by
-  intro x F s t hdom hT h0 h04 h10 h02 hns _
-  by_contra hR
-  have hres := Minimality.ChamberRes.chamberRes24_of_dom hdom hR
-  have hnl : ¬ Gen.LexAny F := hdom.2.1.1.2.2.2.1
-  have hno : ¬ Minimality.T24.Z0.FacetCellF F := hdom.2.1.1.2.1
-  have hch := Minimality.T24.chamber24_of_hole hdom
-  have hst := hch.hst
-  have ch := hch.cham
-  have hdom0 := hdom
-  obtain ⟨hO, _, _, _, hs, ht, hq, _⟩ := hdom
-  have hr := Minimality.TailFacetTieIds.r_one F hs ht hq h0
-  have h7 := n7_pos_of_lamD F hs ht hq h0 hres.lamD
-  apply hR
-  refine h x F s t hdom0 hT h0 h04 h10 h02 hns ?_
-  by_cases hz : ⟪x 0, x 3 - x 6⟫ = ⟪x 2, x 3 - x 6⟫
-  · exact Or.inl ⟨hz, zcase F hs ht hq h0 hO hno hnl hz h04 h7.le⟩
-  by_cases hf0 : F.f 0 (x 6) ≤ F.f 0 (x 4)
-  · exact Or.inr (Or.inl hf0)
-  right; right
-  by_contra hc
-  push Not at hf0
-  have z02 : ⟪x 0, x 3 - x 6⟫ < ⟪x 2, x 3 - x 6⟫ := lt_of_le_of_ne h02 hz
-  obtain ⟨al, be, hal, hbe, hrep⟩ := cone_of_no_sector F (fun ⟨d1, a, b, c⟩ =>
-    hns ⟨d1, a, b, c, Or.inr z02⟩)
-  rcases hal.lt_or_eq with hal' | hal'
-  · have hc3 : F.f 0 (x 4) < F.f 0 (x 3) := by
-      have := F.inner_sub 0 3 6; rw [h0] at this; linarith
-    exact hnl (e04_rim' F hrep hal' hbe hq hs.le ht hst hc3 hf0 h7
-      (fun hp => not_lt.1 fun hh => hc ⟨hp, hh⟩))
-  · rw [← hal', zero_smul, zero_add] at hrep
-    have hbe0 : 0 < be := by
-      rcases hbe.lt_or_eq with h2 | h2
-      · exact h2
-      · exfalso
-        have T := type24OfFac F
-        rw [← h2, zero_smul, sub_eq_zero] at hrep
-        exact absurd (T.inj hrep) (by decide)
-    have hD : frameY x 1 0 2 6 3 0 * frameY x 1 0 2 6 4 1 ≠
-        frameY x 1 0 2 6 3 1 * frameY x 1 0 2 6 4 0 := by
-      have e3 := ch.e3
-      have c3 := ch.c3'
-      have hp := ch.pa3
-      rw [hr] at e3
-      intro hh
-      have hqq : frameY x 1 0 2 6 3 1 = omega3 x * frameY x 1 0 2 6 3 0 := by linarith
-      have hq2 := congrArg (fun z => z * frameY x 1 0 2 6 4 0) hqq
-      nlinarith [mul_pos hp (sub_pos.2 c3)]
-    exact hnl (Minimality.TailFacetTieW63A.w63A_rim F hs ht hq h0 hD hf0 hbe0 hrep z02)
-
-/-- **`W63Open4_of`** (s704 target): the spec form `TailFacetTieW63Open5` gives `TailFacetTieW63Open''''`. -/
-theorem W63Open4_of (h : TailFacetTieW63Open5) : TailFacetTieW63Open'''' :=
-  W63Open4_of6 (W63Open6_of5 h)
 
 end Minimality.TailFacetTieRes

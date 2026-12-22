@@ -740,13 +740,5 @@ theorem leafBRest_of (h : LeafBRest') : A59.LeafBRest := by
 
 `a = d = 1.05 > 1`, `p = 1.09 > max(a, d)`, `s = t = .9`, `b = f = .04`, `c = e = .94`, `q = r = .882`:
 quad rows, `w > 0`, `K8 = p (1 - c) - a (1 - r) < 0` (so `J8 >= 0`), `c >= r`, `G8 > 0`, `s, t < 1 < s + t`. -/
-theorem inst_3c :
-    let p : ℚ := 109 / 100; let q : ℚ := 882 / 1000; let r : ℚ := 882 / 1000
-    let a : ℚ := 105 / 100; let b : ℚ := 4 / 100; let c : ℚ := 94 / 100
-    let s : ℚ := 9 / 10; let t : ℚ := 9 / 10; let w : ℚ := (q + r - 1) / p
-    p - 1 = s * (a - 1) + t * (a - 1) ∧ q = s * b + t * c ∧ r = s * c + t * b ∧ 0 < w ∧
-      p * (1 - c) - a * (1 - r) < 0 ∧ r ≤ c ∧ 0 < 1 - b - c + w * a ∧ a < p ∧ 1 < a ∧ s < 1 ∧
-      1 < s + t := by
-  norm_num
 
 end Minimality.A61

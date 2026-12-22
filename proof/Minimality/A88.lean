@@ -141,12 +141,6 @@ theorem lt_of_pos (a b c w : ℝ³) (h1 : 0 < ⟪c - a, w⟫) (h2 : 0 < ⟪a - b
   rw [inner_sub_left] at h1 h2
   constructor <;> linarith
 
-theorem le_of_not (a b c w : ℝ³) (h : ¬ (⟪a, w⟫ < ⟪c, w⟫ ∧ ⟪b, w⟫ < ⟪c, w⟫))
-    (h2 : 0 < ⟪a - b, w⟫) : ⟪c - a, w⟫ ≤ 0 := by
-  by_contra h1
-  push Not at h1
-  exact h (lt_of_pos a b c w h1 h2)
-
 theorem guard_iff (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) :
     Guard x ↔ 0 < ⟪x 3 - x 0, x 3 - x 6⟫ := by

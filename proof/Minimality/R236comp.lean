@@ -3,7 +3,6 @@ public import Minimality.HB
 public import Minimality.A48b
 public import Minimality.A51
 
-
 @[expose] public section
 
 set_option autoImplicit false
@@ -91,61 +90,6 @@ theorem hrow_K2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   rw [g00, g22, g02] at HR
   exact HR
 
-/-- The two scalar K1 guards (all other K1 hypotheses are derived). -/
-def K1G (F : S0xFac 9 s0x_S24 x) : Prop := 0 < Res236K.P4 x ∧ 0 ≤ ⟪F.N 3, Res236K.T4 x⟫
-def K2G (F : S0xFac 9 s0x_S24 x) : Prop := 0 < Res236K.P5 x ∧ 0 ≤ ⟪F.N 3, Res236K.T5 x⟫
-
-/-- **K1 composed**: on the Res236W context `P4 > 0` and `N3.T4 >= 0` already give `False`. -/
-theorem k1_of_guards (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (g : K1G F) : False := by
-  have hC := ChainTails3.cbarIn_of_coreRestDomain hCR
-  obtain ⟨hB4, -⟩ := HB.hB_of_core hCR hq hr
-  have rho := A46b.rho_pos F hCR hq hr hR hB4
-  have hr' : oblX6 x 3 ≤ 1 := by rw [← Wire60.yr F]; exact hr
-  exact hCR.2.1.1.2.2.2.1 (Res236K.k1_lexAny F hCR.1 hC.1 hC.2.2.1 hr' (hrow_K1 F hCR hq hr)
-    hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1 (by unfold Res236K.mu4; exact rho.le) g.1 g.2
-    (delta4_pos F hCR hq hr hR))
-
-/-- **K2 composed** (mirror). -/
-theorem k2_of_guards (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (g : K2G F) : False := by
-  have hC := ChainTails3.cbarIn_of_coreRestDomain hCR
-  obtain ⟨-, hB5⟩ := HB.hB_of_core hCR hq hr
-  have nu := A46b.nu_pos F hCR hq hr hR hB5
-  have hq' : oblX2 x 3 ≤ 1 := by rw [← Wire60.yq F]; exact hq
-  have hs' : x 3 - x 0 = t • (x 5 - x 0) + s • (x 4 - x 0) := by
-    rw [hCR.2.2.2.2.2.2.1]; abel
-  exact hCR.2.1.1.2.2.2.1 (Res236K.k2_lexAny F hCR.1 hC.1 hC.2.1 hq' (hrow_K2 F hCR hq hr)
-    hCR.2.2.2.2.1 hs' (by
-      unfold Res236K.mu5
-      have : -⟪x 5 - x 0, x 6 - x 2⟫ = ⟪x 5 - x 0, x 2 - x 6⟫ := by
-        rw [← inner_neg_right]; congr 1; abel
-      rw [this]; exact nu.le) g.1 g.2 (by rw [delta5_eq]; exact delta4_pos F hCR hq hr hR))
-
-theorem k12_of_guards (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (g : K1G F ∨ K2G F) :
-    False := g.elim (k1_of_guards F hCR hq hr hR) (k2_of_guards F hCR hq hr hR)
-
 /-! ## The two A51 residues, reduced to the scalar guards -/
-
-open Minimality.A51 in
-/-- `BothBadRes` follows from the K1/K2 scalar guards on its hypotheses (the only missing facts). -/
-theorem bothBadRes_of_K12 (B : Wire60.BoxP)
-    (h : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), Ctx B x F s t →
-      ∀ Z4 Z5 Zm : ℝ³, IsView x 4 Z4 → IsView x 5 Z5 → 0 ≤ ⟪F.N 5, Z4⟫ → 0 ≤ ⟪F.N 5, Z5⟫ →
-        0 ≤ ⟪F.N 3, V126 x⟫ → ⟪x 0 - x 1, Zm⟫ = max (H5h x 4) (H5h x 5) → ⟪x 2 - x 1, Zm⟫ = 1 →
-        ⟪x 6 - x 1, Zm⟫ = 1 → 0 ≤ ⟪F.N 5, Zm⟫ → 0 ≤ ⟪F.N 3, Zm⟫ → K1G F ∨ K2G F) :
-    BothBadRes B := by
-  intro x F s t hc Z4 Z5 Zm v4 v5 h4 h5 hV hm0 hm2 hm6 hm5 hc3
-  obtain ⟨hCR, -, hq, hr, hR⟩ := id hc
-  exact k12_of_guards F hCR hq hr hR (h x F s t hc Z4 Z5 Zm v4 v5 h4 h5 hV hm0 hm2 hm6 hm5 hc3)
-
-open Minimality.A51 in
-theorem simTieRes_of_K12 (B : Wire60.BoxP)
-    (h : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), Ctx B x F s t → ∀ Z : ℝ³,
-      IsView x 5 Z → SimTie x F Z → K1G F ∨ K2G F) : SimTieRes B := by
-  intro x F s t hc Z v hS
-  obtain ⟨hCR, -, hq, hr, hR⟩ := id hc
-  exact k12_of_guards F hCR hq hr hR (h x F s t hc Z v hS)
 
 end Minimality.R236comp

@@ -4,7 +4,6 @@ public import Minimality.SilS0XC
 public import Minimality.Type16UW
 public import Minimality.Type21SilD
 public import Minimality.SilS0XB
-public import Minimality.Type16Arc3B
 
 @[expose] public section
 
@@ -26,11 +25,6 @@ open Finset Filter
 namespace Minimality
 namespace H16A
 open Minimality.H21 Minimality.H16U Minimality.V2
-
-/-- The 13 edges of type 16 with their two facets. -/
-def h16g_E : List (Fin 7 × Fin 7 × Fin 8 × Fin 8) :=
-  [(0, 2, 0, 2), (0, 3, 0, 3), (0, 4, 2, 4), (0, 6, 3, 4), (1, 4, 5, 6), (1, 5, 1, 5), (1, 6, 1, 6),
-    (2, 4, 2, 7), (2, 5, 0, 7), (3, 5, 0, 1), (3, 6, 1, 3), (4, 5, 5, 7), (4, 6, 4, 6)]
 
 variable {x : Fin 7 → ℝ³}
 

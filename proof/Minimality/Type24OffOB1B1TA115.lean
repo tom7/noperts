@@ -54,110 +54,6 @@ theorem a115_w_self (e u : ℝ³) (he : e ≠ 0) (hu : u ≠ 0) (heu : ⟪e, u�
   · rw [real_inner_comm]; exact inner_cross_left e u
   · rw [real_inner_comm]; exact inner_cross_right e u
 
-theorem a115_N1N5_pos (F : S0xFac 9 s0x_S24 x)
-    (hfn : ⟪F.N 5, cross (x 1 - x 6) (x 3 - x 6)⟫ = 0) : 0 < ⟪F.N 1, F.N 5⟫ := by
-  have n5 : F.N 5 ≠ 0 := a115_N_ne F 5 1 0 (by decide) (by decide)
-  have d0 : x 1 - x 6 ≠ 0 := ViewGen.sub_ne_zero_of_ne F (by decide)
-  have e5d : ⟪F.N 5, x 1 - x 6⟫ = 0 := by
-    rw [F.inner_sub, F.zero 5 1 (by decide), F.zero 5 6 (by decide)]; ring
-  obtain ⟨hw, hw1, hw2⟩ := a115_w_self _ _ n5 d0 e5d
-  obtain ⟨α, l, m, hy⟩ := glc_orth3 (F.N 5) (x 1 - x 6) (cross (F.N 5) (x 1 - x 6)) (x 3 - x 6)
-    n5 d0 hw e5d hw1 hw2
-  have hww : 0 < ⟪cross (F.N 5) (x 1 - x 6), cross (F.N 5) (x 1 - x 6)⟫ := real_inner_self_pos.2 hw
-  have hm : m = 0 := by
-    have h1 : ⟪cross (F.N 5) (x 1 - x 6), x 3 - x 6⟫ = 0 := by
-      rw [a115_cross_cyc]; exact hfn
-    rw [hy] at h1
-    simp only [inner_add_right, real_inner_smul_right] at h1
-    have e1 : ⟪cross (F.N 5) (x 1 - x 6), F.N 5⟫ = 0 := by rw [real_inner_comm]; exact hw1
-    have e2 : ⟪cross (F.N 5) (x 1 - x 6), x 1 - x 6⟫ = 0 := by rw [real_inner_comm]; exact hw2
-    simp only [e1, e2] at h1
-    have : m * ⟪cross (F.N 5) (x 1 - x 6), cross (F.N 5) (x 1 - x 6)⟫ = 0 := by linarith
-    rcases mul_eq_zero.1 this with h | h
-    · exact h
-    · linarith
-  subst hm
-  have n55 : 0 < ⟪F.N 5, F.N 5⟫ := real_inner_self_pos.2 n5
-  have hα : α * ⟪F.N 5, F.N 5⟫ = F.f 5 (x 3) := by
-    have h1 : ⟪F.N 5, x 3 - x 6⟫ = F.f 5 (x 3) := by
-      rw [F.inner_sub, F.zero 5 6 (by decide)]; ring
-    rw [hy] at h1
-    simp only [inner_add_right, real_inner_smul_right, zero_smul, inner_zero_right] at h1
-    rw [e5d] at h1
-    linarith
-  have f3n : F.f 5 (x 3) < 0 := F.neg 5 3 (by decide)
-  have hαn : α < 0 := by nlinarith
-  have h1 : ⟪F.N 1, x 3 - x 6⟫ = F.f 1 (x 3) := by
-    rw [F.inner_sub, F.zero 1 6 (by decide)]; ring
-  have e1d : ⟪F.N 1, x 1 - x 6⟫ = 0 := by
-    rw [F.inner_sub, F.zero 1 1 (by decide), F.zero 1 6 (by decide)]; ring
-  rw [hy] at h1
-  simp only [inner_add_right, real_inner_smul_right, zero_smul, inner_zero_right, e1d] at h1
-  have f1n : F.f 1 (x 3) < 0 := F.neg 1 3 (by decide)
-  nlinarith
-
-theorem b1tx2a115_h1_ne (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x)
-    (hS3 : F.f 3 (x 2) = F.f 3 (x 6))
-    (hfn : ⟪F.N 5, cross (x 1 - x 6) (x 3 - x 6)⟫ = 0) :
-    ⟪F.N 1, cross (x 6 - x 0) (x 2 - x 0)⟫ ≠ 0 := by
-  intro h1
-  have z6 := b1tx2cb_z60 F hnH hT hS3
-  have P := a115_N1N5_pos F hfn
-  have n1 : F.N 1 ≠ 0 := a115_N_ne F 1 0 2 (by decide) (by decide)
-  have b0 : x 6 - x 0 ≠ 0 := ViewGen.sub_ne_zero_of_ne F (by decide)
-  have e1B : ⟪F.N 1, x 6 - x 0⟫ = 0 := by
-    rw [F.inner_sub, F.zero 1 6 (by decide), F.zero 1 0 (by decide)]; ring
-  obtain ⟨hw, hw1, hw2⟩ := a115_w_self _ _ n1 b0 e1B
-  obtain ⟨g, th, r, hy⟩ := glc_orth3 (F.N 1) (x 6 - x 0) (cross (F.N 1) (x 6 - x 0)) (x 2 - x 0)
-    n1 b0 hw e1B hw1 hw2
-  have hww : 0 < ⟪cross (F.N 1) (x 6 - x 0), cross (F.N 1) (x 6 - x 0)⟫ := real_inner_self_pos.2 hw
-  have e1 : ⟪cross (F.N 1) (x 6 - x 0), F.N 1⟫ = 0 := by rw [real_inner_comm]; exact hw1
-  have e2 : ⟪cross (F.N 1) (x 6 - x 0), x 6 - x 0⟫ = 0 := by rw [real_inner_comm]; exact hw2
-  have hr : r = 0 := by
-    have h2 : ⟪cross (F.N 1) (x 6 - x 0), x 2 - x 0⟫ = 0 := by
-      rw [a115_cross_cyc]; exact h1
-    rw [hy] at h2
-    simp only [inner_add_right, real_inner_smul_right, e1, e2] at h2
-    have : r * ⟪cross (F.N 1) (x 6 - x 0), cross (F.N 1) (x 6 - x 0)⟫ = 0 := by linarith
-    rcases mul_eq_zero.1 this with h | h
-    · exact h
-    · linarith
-  subst hr
-  have n11 : 0 < ⟪F.N 1, F.N 1⟫ := real_inner_self_pos.2 n1
-  have b00 : 0 < ⟪x 6 - x 0, x 6 - x 0⟫ := real_inner_self_pos.2 b0
-  have f1x2 : F.f 1 (x 2) < 0 := F.neg 1 2 (by decide)
-  have hg : g * ⟪F.N 1, F.N 1⟫ = F.f 1 (x 2) := by
-    have h1 : ⟪F.N 1, x 2 - x 0⟫ = F.f 1 (x 2) := by
-      rw [F.inner_sub, F.zero 1 0 (by decide)]; ring
-    rw [hy] at h1
-    simp only [inner_add_right, real_inner_smul_right, zero_smul, inner_zero_right, e1B] at h1
-    linarith
-  have hgn : g < 0 := by nlinarith
-  have hBC : ⟪x 6 - x 0, x 2 - x 0⟫ = th * ⟪x 6 - x 0, x 6 - x 0⟫ := by
-    conv_lhs => rw [hy]
-    simp only [inner_add_right, real_inner_smul_right, zero_smul, inner_zero_right]
-    have e1B' : ⟪x 6 - x 0, F.N 1⟫ = 0 := by rw [real_inner_comm]; exact e1B
-    rw [e1B']; ring
-  have z6' : ⟪x 6 - x 0, x 6 - x 0⟫ - ⟪x 6 - x 0, x 2 - x 0⟫ > 0 := by
-    have : x 6 - x 2 = (x 6 - x 0) - (x 2 - x 0) := by abel
-    rw [this, inner_sub_right] at z6; linarith
-  have hth : th < 1 := by nlinarith
-  have f5x0 : F.f 5 (x 0) < 0 := F.neg 5 0 (by decide)
-  have N5B : ⟪F.N 5, x 6 - x 0⟫ = - F.f 5 (x 0) := by
-    rw [F.inner_sub, F.zero 5 6 (by decide)]; ring
-  have N5u : ⟪F.N 5, x 6 - x 2⟫ = 0 := by
-    rw [F.inner_sub, F.zero 5 6 (by decide), F.zero 5 2 (by decide)]; ring
-  have hs : x 6 - x 2 = (x 6 - x 0) - (x 2 - x 0) := by abel
-  rw [hs, inner_sub_right] at N5u
-  have hN5C : ⟪F.N 5, x 2 - x 0⟫ = g * ⟪F.N 5, F.N 1⟫ + th * ⟪F.N 5, x 6 - x 0⟫ := by
-    conv_lhs => rw [hy]
-    simp only [inner_add_right, real_inner_smul_right, zero_smul, inner_zero_right]
-    ring
-  rw [real_inner_comm (F.N 5) (F.N 1)] at P
-  rw [hN5C, N5B] at N5u
-  nlinarith [mul_pos (sub_pos.2 hth) (neg_pos.2 f5x0), mul_pos (neg_pos.2 hgn) P]
-
-
 /-! ### The view 1F -/
 
 /-- The view `u_1F(mu) = (x1 - x0) - mu (x6 - x0)` on the face circle of facet `1 = 016`. -/
@@ -235,7 +131,6 @@ theorem a115_su3 {z : ZMod 3 → ℝ} (h : Function.Injective z) : StrictUnimoda
             rcases lt_or_gt_of_ne n02 with h02 | h02 <;>
             first | exact ⟨by linarith, by linarith⟩ | (exfalso; apply a0; exact ⟨by linarith, by linarith⟩) | (exfalso; apply a1; exact ⟨by linarith, by linarith⟩)
         exact key 2 (fun i hi => by rcases c3 i with rfl | rfl | rfl <;> first | exact absurd rfl hi | tauto)
-
 
 /-- Step 1.3 of A115: a vector orthogonal to `x1 - x0` and `x6 - x0` is orthogonal to `N1 x (x6 - x0)`. -/
 theorem a115_perp (F : S0xFac 9 s0x_S24 x) (V : ℝ³) (hCA : ⟪V, x 1 - x 0⟫ = 0)
@@ -402,12 +297,5 @@ theorem b1tx2a115_faceChordView_1F (F : S0xFac 9 s0x_S24 x)
         rw [a01, r0, r1, r2]; exact h1
   obtain ⟨_, hfin⟩ := hev.exists
   exact hfin
-
-/-- **Combined dispatch** (A115 Steps 1.1 / 1.3 with the derivation 16.3 of the spec): on the B1T `S3` tie locus
-with `hfn`, `f7 x1 ≤ f7 x0` gives the face-chord view `1F`. -/
-theorem b1tx2a115_dispatch (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x)
-    (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (hfn : ⟪F.N 5, cross (x 1 - x 6) (x 3 - x 6)⟫ = 0)
-    (h7 : F.f 7 (x 1) ≤ F.f 7 (x 0)) : FaceChordView F 1 :=
-  b1tx2a115_faceChordView_1F F (b1tx2a115_h1_ne F hnH hT hS3 hfn) h7
 
 end Minimality.T24.OSpec

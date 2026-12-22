@@ -113,12 +113,6 @@ theorem hf6_of_K2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   push Not at hle
   nlinarith
 
-
-/-- `TailCtx.hg` (`gdet x < 0`) is the frame determinant `hgdet` of `isRupert_tailK2'`. -/
-theorem hgdet_iff (x : Fin 7 → ℝ³) :
-    gdet x < 0 ↔
-      (Matrix.of ![Yf x 4 - Yf x 0, Yf x 6 - Yf x 0, Yf x 3 - Yf x 2]).det < 0 := Iff.rfl
-
 theorem Gm_eq (x : Fin 7 → ℝ³) : Gm x = (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 := by
   ext i j; simp [Gm, frameGram_eq]
 

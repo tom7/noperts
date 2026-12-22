@@ -497,27 +497,6 @@ theorem lexAny_of_t234RedN (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (h : T234Re
           rcases ht with rfl | rfl | rfl | rfl
           exacts [n2, n4, n7, n8]
 
-/-- `T234RedN` is weaker than `T234RedM` on the branch (the OSPEC17 letters imply the new ones). -/
-theorem t234RedN_of_M (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (h : T234RedM F) : T234RedN F := by
-  obtain ⟨n1, h4, h0, h5⟩ := h
-  refine ⟨fun hX _ => ?_, fun hc => ?_, fun _ => ?_⟩
-  · have n4 : T234Dn F (t234b x) 4 := h4.elim id (fun h => absurd hX (not_le.mpr h.1))
-    rcases h0 with u0 | ⟨n0, u2, -⟩
-    · exact ⟨Or.inr (Or.inr n4), Or.inl ⟨u0, h5⟩⟩
-    · exact ⟨Or.inr (Or.inr n4), Or.inr (Or.inl ⟨n0, u2⟩)⟩
-  · have hX : 0 ≤ t234X6 x := by
-      by_contra hX
-      exact absurd (t234C_pos_of_X6 F hB.1 (not_le.mp hX)) (not_lt.mpr hc.le)
-    have n4 : T234Dn F (t234b x) 4 := h4.elim id (fun h => absurd hX (not_le.mpr h.1))
-    rcases h0 with u0 | ⟨-, -, hc'⟩
-    · exact ⟨n4, Or.inl ⟨u0, n1⟩⟩
-    · exact absurd hc' (not_le.mpr hc)
-  · rcases h4 with n4 | ⟨-, u4⟩ <;> rcases h0 with u0 | ⟨n0, u2, -⟩
-    · exact Or.inr (Or.inl ⟨u0, n1, n4⟩)
-    · exact Or.inr (Or.inr (Or.inl ⟨n0, u2, n4⟩))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨u0, n1, u4⟩)))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨n0, n1, u2, u4⟩))))))
-
 /-! ### The residue after the T234 view with every facet pattern (OSPEC18) -/
 
 /-- The T234 view with every admitted facet pattern: `T234ViewOK`, or on `T234BrL` the letters `T234RedN`. -/
@@ -528,11 +507,6 @@ theorem lexAny_of_t234ViewN (F : S0xFac 9 s0x_S24 x) (h : T234ViewN F) : Gen.Lex
   rcases h with h | ⟨hB, h⟩
   · exact lexAny_of_t234View F h
   · exact lexAny_of_t234RedN F hB h
-
-theorem t234ViewN_of_M (F : S0xFac 9 s0x_S24 x) (h : T234ViewM F) : T234ViewN F := by
-  rcases h with h | ⟨hB, h⟩
-  · exact Or.inl h
-  · exact Or.inr ⟨hB, t234RedN_of_M F hB h⟩
 
 /-- `Q45ResSTG` where neither T234 view of OSPEC18 (nor its mirror) applies: on the B2 branch the failure of
 `T234RedN` (cone: `046` up, or `012 016 025` all up, or `012` up `016` down `025` up with `126` up at `t234C = 0`;
@@ -552,12 +526,6 @@ theorem q45_resN_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTG F s t
   · exact Or.inl (Sym.lexAny_sym F (lexAny_of_t234ViewN (Sym.sym24 F) hB))
   exact Or.inr ⟨h, hA, hB⟩
 
-/-- `Q45ResWN ⊆ Q45ResWM`. -/
-theorem q45ResWM_of_N {F : S0xFac 9 s0x_S24 x} (h : Q45ResWN F) : Q45ResWM F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h, hA, hB⟩ := h
-  exact ⟨s, t, hs, ht, hst, hd, h, fun h' => hA (t234ViewN_of_M F h'),
-    fun h' => hB (t234ViewN_of_M (Sym.sym24 F) h')⟩
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWN`. -/
 theorem q45_resN (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWN F := by
@@ -568,40 +536,6 @@ theorem q45_resN (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
   · rcases q45_resN_local F h with h | h
     · exact Or.inl h
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the T234 view with every facet pattern, Rupert form**: `OpenSpecialM` with
-`Q45ResWN` in place of `Q45ResWM` (implied by it: `openSpecialN_of_openSpecialM`). -/
-def OpenSpecialN : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWN F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialM → OpenSpecialN` (`Q45ResWN ⊆ Q45ResWM`). -/
-theorem openSpecialN_of_openSpecialM (h : OpenSpecialM) : OpenSpecialN :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWM_of_N hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialN`. -/
-theorem hole24_offOB1_N {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialN) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resN F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (after the T234 view with every facet pattern) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_N (h1 : OpenOB1) (h2 : OpenSpecialN) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_N hH hO h2
 
 end T234N
 
@@ -655,12 +589,6 @@ theorem dw_s_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht0 : 0 < t)
   by_contra hc
   push Not at hc
   nlinarith [mul_pos ht0 hc5]
-
-/-- On the double wall (with the frame signs) the double-wall K0 cut is exactly its junction clauses. -/
-theorem dwK0Cut_iff (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s)
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
-    (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) : DwK0Cut F t ↔ DwK0C F :=
-  ⟨fun h => h.2.2.2, fun h => ⟨hw4, hw5, (dw_t_lt_one F hs0 hd hw4 hw5 b2).le, h⟩⟩
 
 end DwST
 

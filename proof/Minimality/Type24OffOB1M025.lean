@@ -277,21 +277,6 @@ theorem m025_faceChordView (F : S0xFac 9 s0x_S24 x) (hL : M025Let F) : FaceChord
   · exact m025_fcv_264 hC a5 a7 a4 a8 h04 h60 h64 hf
   · exact m025_fcv_236 hC a7 a8 a1 a4 h06 h30 h36 hf
 
-/-- [PROVED] Off a face chord, `M025Let` fails. -/
-theorem m025_not_let (F : S0xFac 9 s0x_S24 x) (hA : ¬ Gen.AnyFaceChord F) : ¬ M025Let F :=
-  fun hL => hA ⟨2, m025_faceChordView F hL⟩
-
-/-- **`M025Cut`**: the chord-`02` slide letters fail. -/
-def M025Cut {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop := ¬ M025Let F
-
-/-- [PROVED] **On the hole, `M025Cut` holds on both sides** (`F` and, through `π24`, `sym24 F`). -/
-theorem m025Cut_of_hole {F : S0xFac 9 s0x_S24 x} (hF : Minimality.T24.Stmt.HoleFull x F) :
-    M025Cut F ∧ M025Cut (Sym.sym24 F) := by
-  have hA : ¬ Gen.AnyFaceChord F := hF.1.2.2.1
-  refine ⟨m025_not_let F hA, ?_⟩
-  intro hL
-  exact hA ⟨_, faceChordView_sym F (m025_faceChordView (Sym.sym24 F) hL)⟩
-
 /-! ## Rim `0 2 3 6 1` -/
 
 def m025Rim2361 : ZMod 5 → Fin 7 := ![0, 2, 3, 6, 1]
@@ -542,21 +527,6 @@ theorem m025_faceChordView2 (F : S0xFac 9 s0x_S24 x) (hL : M025Let2 F) : FaceCho
     · exact m025_fcv_2361 hC a0 a1 a5 a7 a8 h03 h16 h60 h10 h13 h36 f36 f31 f61
     · exact m025_fcv_234 hC a7 a8 a4 h03 h40 f34
 
-/-- [PROVED] Off a face chord, `M025Let2` fails. -/
-theorem m025_not_let2 (F : S0xFac 9 s0x_S24 x) (hA : ¬ Gen.AnyFaceChord F) : ¬ M025Let2 F :=
-  fun hL => hA ⟨2, m025_faceChordView2 F hL⟩
-
-/-- **`M025Cut2`**: the strengthened chord-`02` slide letters fail. -/
-def M025Cut2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop := ¬ M025Let2 F
-
-/-- [PROVED] **On the hole, `M025Cut2` holds on both sides** (`F` and `sym24 F`). -/
-theorem m025Cut2_of_hole {F : S0xFac 9 s0x_S24 x} (hF : Minimality.T24.Stmt.HoleFull x F) :
-    M025Cut2 F ∧ M025Cut2 (Sym.sym24 F) := by
-  have hA : ¬ Gen.AnyFaceChord F := hF.1.2.2.1
-  refine ⟨m025_not_let2 F hA, ?_⟩
-  intro hL
-  exact hA ⟨_, faceChordView_sym F (m025_faceChordView2 (Sym.sym24 F) hL)⟩
-
 /-! ## The chord-`23` slide of `235` (rim `2 3 4 6`; branch `0 2 6 3 4` of the `025` view) -/
 
 /-- The base view of the chord `23` of `235`: the in-plane perpendicular pointing to `5`. -/
@@ -760,17 +730,5 @@ theorem m025_anyFaceChord3 (F : S0xFac 9 s0x_S24 x) (hL : M025Let3 F) : Gen.AnyF
   · exact ⟨2, m025_faceChordView2 F hL⟩
   · exact ⟨6, m235_faceChordView F hL⟩
   · exact ⟨2, m025_faceChordViewDS F hL⟩
-
-/-- **`M025Cut3`**: the strengthened letters fail. -/
-def M025Cut3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop := ¬ M025Let3 F
-
-/-- [PROVED] **On the hole, `M025Cut3` holds on both sides** (`F` and `sym24 F`). -/
-theorem m025Cut3_of_hole {F : S0xFac 9 s0x_S24 x} (hF : Minimality.T24.Stmt.HoleFull x F) :
-    M025Cut3 F ∧ M025Cut3 (Sym.sym24 F) := by
-  have hA : ¬ Gen.AnyFaceChord F := hF.1.2.2.1
-  refine ⟨fun hL => hA (m025_anyFaceChord3 F hL), ?_⟩
-  intro hL
-  obtain ⟨T, hT⟩ := m025_anyFaceChord3 _ hL
-  exact hA ⟨_, faceChordView_sym F hT⟩
 
 end Minimality.T24.OSpec

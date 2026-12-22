@@ -151,12 +151,4 @@ theorem spa5_beta_ge_one' {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     simp only [inner_sub_left] at h46 h25 ⊢; linarith
   exact spa5_ab hc hcq hq (spa5_sum_neg F hd hT.1.1) hw hmid
 
-/-- **`Cut_S3_a'`**: `Cut_S3_a` without the hypothesis `α ≤ -1`.  A `ResJ0aF` point off adjacent S2 with
-`x 2 - x 6 = α e4 + β e5` has `1 ≤ β`; so `β < 1` is impossible (a contradiction by design). -/
-theorem Cut_S3_a' {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hF : ResJ0aF F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) (hβ : β < 1) : False := by
-  have := (spa5_beta_ge_one' hF.1.1.1.toW hn hF.1.1.2 hd).2
-  linarith
-
 end Minimality.T24.OSpec

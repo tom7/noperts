@@ -6,8 +6,6 @@ module
 public import Minimality.Type24TailEmpty
 public import Minimality.Type24TailHinge
 public import Minimality.Type24TailS0S60
-public import Minimality.Type24TailCoverTH
-
 
 @[expose] public section
 
@@ -28,12 +26,10 @@ namespace Minimality.T24.TailCoverTH2
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell
   Minimality.CoverOB1.K836Cell Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
-  Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell
-  Minimality.T24.TieFighter Minimality.T24.TieFighterLex Minimality.LexCell
-  Minimality.T24.TailLabels Minimality.T24.TailF2 Minimality.T24.TailCover
-  Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.T24.TailEmpty
-  Minimality.T24.TailS319 Minimality.T24.TailS410 Minimality.T24.TailS0S60
-  Minimality.T24.TailCoverTH
+  Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell Minimality.T24.TieFighter
+  Minimality.T24.TieFighterLex Minimality.LexCell Minimality.T24.TailLabels Minimality.T24.TailF2
+  Minimality.T24.TailCover Minimality.T24.TailCerts Minimality.T24.TailHinge
+  Minimality.T24.TailEmpty Minimality.T24.TailS410 Minimality.T24.TailS0S60
 
 /-! ### copies of private helpers -/
 
@@ -245,7 +241,6 @@ private theorem N20_core (Y : Fin 7 → Fin 3 → ℝ) {s t : ℝ} (hs : 0 < s)
     exact (mul_pos (mul_pos hs ha5) hd1).ne' hz
   · rw [w4]; exact hc5
 
-
 theorem pivValid_N20_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -271,7 +266,6 @@ theorem pivValid_N20_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 
     (coord_pos_1 F 4 (Or.inr (Or.inl rfl)))
     (d0345_pos F 1 (Or.inl rfl)) (d0345_pos F 6 (Or.inr (Or.inr rfl)))
   exact pivValid_withSigma hpiv hcore.1 hcore.2
-
 
 /-! ### The SQ-B0 matrix identity -/
 
@@ -437,7 +431,6 @@ theorem tailCert_j0_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : Cb
   have t4 := mul_nonpos_of_nonneg_of_nonpos hK4 hb0
   linarith
 
-
 theorem tailCert_j0_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -453,51 +446,6 @@ theorem tailCert_j0_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : C
     (pivValid_T70_of_TH F hC hs hx3 hg1 hPhiB _ _ _ _ hopen)
     (pivValid_T92_of_TH F hC ht hx3 hg5 hPhiA _ _ _ _ hopen)
     (pivValid_N20_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB) i
-
-
-/-- **`tail_cover_of_TH''`:** `tail_cover_of_TH'` without `hsamp319` and `hg1t`, and with `htie`
-narrowed to the three remaining ties. -/
-theorem tail_cover_of_TH'' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hg13 : F.f 4 (x 3) < F.f 4 (x 2) ∨ F.f 6 (x 6) < F.f 6 (x 4))
-    (hg56 : F.f 2 (x 3) < F.f 2 (x 6) ∨ F.f 8 (x 2) < F.f 8 (x 5))
-    (hg36 : F.f 6 (x 6) < F.f 6 (x 4) ∨ F.f 8 (x 2) < F.f 8 (x 5))
-    (hGo : ∀ a b : Fin 3, a ≠ b → frameGram x 1 0 2 6 a b ≤ 0)
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (htie : pairG (frameGram x 1 0 2 6) (rowL1_note x 1 0 2 6 0 0) = 0 ∨
-      pairG (frameGram x 1 0 2 6) (rowL1_note x 1 0 2 6 3 0) = 0 ∨
-      pairG (frameGram x 1 0 2 6) (rowL2_note x 1 0 2 6 1 0) = 0 →
-      IsRupert (univ.image x)) :
-    IsRupert (univ.image x) := by
-  refine tail_cover' F hC hs ht hx3 hg1 hg3 hg5 hg6 hg13 hg56 hg36 hGo ?_
-  intro i j hij
-  fin_cases i <;> fin_cases j
-  · exact tailCert_j0_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB 0
-  · exact tailCert_240_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB
-      (fun h => htie (Or.inr (Or.inr h))) 0
-  · exact tailCert_02_of_TH' F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB
-      (fun h => htie (Or.inl h))
-  · exact tailCert_j3_of_T F hC hg5 0
-  · exact tailCert_j0_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB 1
-  · exact tailCert_240_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB
-      (fun h => htie (Or.inr (Or.inr h))) 1
-  · exact tailCert_12_of_T F hC hs ht hx3 hg1 hg5 hg6
-  · exact tailCert_j3_of_T F hC hg5 1
-  · exact tailCert_j0_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB 2
-  · exact tailCert_240_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB
-      (fun h => htie (Or.inr (Or.inr h))) 2
-  · exact absurd rfl hij
-  · exact tailCert_j3_of_T F hC hg5 2
-  · exact tailCert_j0_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB 3
-  · exact tailCert_418_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB
-      (fun h => htie (Or.inr (Or.inl h))) 1
-  · exact tailCert_418_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB
-      (fun h => htie (Or.inr (Or.inl h))) 2
-  · exact tailCert_418_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB
-      (fun h => htie (Or.inr (Or.inl h))) 3
 
 /-- Exact sample for the polynomial hypotheses of `pivValid_N20_of_TH` (`N20_core`):
 `s = t = 1`, `Y 3 = Y 4 + Y 5 - Y 0`. -/

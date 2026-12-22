@@ -9,7 +9,6 @@ public import Minimality.Type24CollarFinal
 public import Minimality.Type24Moat
 public import Minimality.Type24Kenobi
 public import Minimality.GenericFree
-public import Minimality.Type24KenobiFree
 
 @[expose] public section
 

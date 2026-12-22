@@ -7665,7 +7665,4 @@ def rowsK3a11 : List Nat := [
 /-- Packed rows of core K3a, in chunks. -/
 def rowsK3a : List (List Nat) := [rowsK3a0, rowsK3a1, rowsK3a2, rowsK3a3, rowsK3a4, rowsK3a5, rowsK3a6, rowsK3a7, rowsK3a8, rowsK3a9, rowsK3a10, rowsK3a11]
 
-/-- Number of row chunks. -/
-def nChunksK3a : Nat := 12
-
 end Minimality.H29.SAT

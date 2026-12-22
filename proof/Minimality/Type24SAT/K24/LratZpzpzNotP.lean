@@ -671,7 +671,6 @@ def ZpzpzNotPS6 : List Step := [
 (2660,[1486],[2648,2555,2565,2543,2510,2240]),
 (2661,[],[2651,2650,2534,2646,2660,2649,2237])
 ]
-def ZpzpzNotPSteps : List Step := ZpzpzNotPS0 ++ ZpzpzNotPS1 ++ ZpzpzNotPS2 ++ ZpzpzNotPS3 ++ ZpzpzNotPS4 ++ ZpzpzNotPS5 ++ ZpzpzNotPS6
 def ZpzpzNotPCnf : List Cl := [
 [7,9],
 [5,8],

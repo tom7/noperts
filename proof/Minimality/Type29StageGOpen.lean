@@ -65,19 +65,10 @@ theorem Chamber29Remaining.stageGDomain {N : NF29 x} (h : Chamber29Remaining N) 
     have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
     exact (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.1
 
-/-- **The target**: no Nopert on the simple domain outside the cells.  The stronger form "some generic leaf
-applies" (`¬ H29GenResid`) is false: on a small open set of shapes there are metrics for which every generic
-leaf fails although interior views are Rupert (nopert229 t29R2, 12-19, exact C++ leaf screen, not in Lean). -/
-def StageGClean29 : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → StageGDomain N → ¬ StageGCells N → False
-
 /-- **The root's open obligation** for type 29: the old residue minus the cells. -/
 def StageGOpen29R : Prop :=
   ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
     ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → False
-
-theorem stageGOpen29R_of_clean (h : StageGClean29) : StageGOpen29R :=
-  fun hN hS _ _ hC => h hN hS.1.1.stageGDomain hC
 
 /-- The root's `type29_remaining_false` from `StageGOpen29R`. -/
 theorem type29_remaining_false_of_stageGR (hG : StageGOpen29R) {N : NF29 x}

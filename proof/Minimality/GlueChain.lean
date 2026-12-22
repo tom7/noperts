@@ -7,7 +7,6 @@ public import Minimality.FootView025
 public import Minimality.Sym24Transport
 public import Minimality.Type24Kenobi
 public import Minimality.FootView012f
-public import Minimality.FootView025b
 
 /-!
 # HT230 (`A320`): Glue Chain `G1`, `G2`, `G4`, `G5`, `G7`, `G12a`, `G9` + `LCTriAny` symmetry
@@ -35,7 +34,7 @@ open Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24.SAT Minimality
 open Minimality.T24.Sym Minimality.T24.Kenobi
 open Minimality.TailK2Close Minimality.Frame Minimality.RimCell Minimality.CoverOB1
 open Minimality.TailR0Cells Minimality.FootView012 Minimality.FootView126
-open Minimality.FootView025 Minimality.FootView025b Minimality.MuReciprocal
+open Minimality.FootView025 Minimality.MuReciprocal
 open Minimality.T24.Z0
 
 namespace Minimality.GlueChain
@@ -93,42 +92,6 @@ theorem G1_joint_box_split {F4 F7 Fp2 Fp7 : ℝ}
     · exact absurd ⟨h2p, h7p⟩ h2
 
 /-! ### 2. `[G2]` L3a emptiness (metric-free, zero division) -/
-
-/-- **A320 `[G2]`:** `L3a` (`r ≤ 1`, `Dcls_num ≥ 0`, `F7 ≤ 0`, strict `F8 < 0`) is empty. -/
-theorem G2_L3a_empty {p q r a b c e f s t A B : ℝ}
-    (hp : 0 < p) (hb : 0 < b) (hc : 0 < c) (he : 0 < e) (hf : 0 < f)
-    (hs : 1 < s) (ht : 0 < t)
-    (hq : q = s * b + t * e) (hr : r = s * c + t * f)
-    (hA : 0 < A) (hB : 0 < B)
-    (hr1 : r ≤ 1)
-    (hDcls : 0 ≤ p * (1 - b - c) + a * (q + r - 1))
-    (hF7 : p * B - (q + r - 1) * A ≤ 0)
-    (hF8 : (b * (r - 1) - q * (c - 1)) * A + (p * (c - 1) - a * (r - 1)) * B < 0) : False := by
-  have h1c : 0 < 1 - c := by
-    have hid : 1 - c = (1 - r) + (s - 1) * c + t * f := by linear_combination hr
-    nlinarith
-  have hn8x : 0 < b * (r - 1) - q * (c - 1) := by
-    have hid : b * (r - 1) - q * (c - 1) = (s - 1) * b + t * e * (1 - c) + b * t * f := by
-      rw [hq, hr]; ring
-    rw [hid]
-    have hs1 : 0 < s - 1 := sub_pos.mpr hs
-    positivity
-  set n8y : ℝ := p * (c - 1) - a * (r - 1)
-  rcases le_or_gt 0 n8y with hny | hny
-  · have hF8_pos : 0 < (b * (r - 1) - q * (c - 1)) * A + n8y * B := by nlinarith
-    linarith
-  · have hid : p * ((b * (r - 1) - q * (c - 1)) * A + n8y * B) =
-        (1 - r) * (p * (1 - b - c) + a * (q + r - 1)) * A + n8y * (p * B - (q + r - 1) * A) := by
-      dsimp only [n8y]; ring
-    have hpF8 : 0 ≤ p * ((b * (r - 1) - q * (c - 1)) * A + n8y * B) := by
-      rw [hid]
-      have h1 : 0 ≤ (1 - r) * (p * (1 - b - c) + a * (q + r - 1)) * A :=
-        mul_nonneg (mul_nonneg (sub_nonneg.mpr hr1) hDcls) hA.le
-      have h2 : 0 ≤ n8y * (p * B - (q + r - 1) * A) :=
-        mul_nonneg_of_nonpos_of_nonpos hny.le hF7
-      linarith
-    have hneg : p * ((b * (r - 1) - q * (c - 1)) * A + n8y * B) < 0 := mul_neg_of_pos_of_neg hp hF8
-    linarith
 
 /-! ### 3. `[G4]` General-OB1 016/126-up theorem (zero division) -/
 
@@ -243,101 +206,8 @@ theorem G5_236_down {g11 g22 u01 u02 u12 p b f O3 O4 O5 F7 Fp7 neg_n7V5 neg_n7V4
 
 /-! ### 5. `[G7]` General-OB1 `LC025_02` height duality on `L1a` (zero division) -/
 
-/-- **A320 `[G7]` (algebraic):** On `L1a` (`S5 > 0`, `H3_num > 0`, `H4_num > 0`),
-`⟨x1 - x0, V_5⟩_G > 0`, `⟨x3 - x0, V_5⟩_G < 0`, `⟨x4 - x0, V_5⟩_G < 0`,
-plus the `x6` identity for `N1`/`MO1`. -/
-theorem G7_lc025_heights {M22 D01 detG r c f S5 H3_num H4_num w2 v10 v30 v40 v60 : ℝ}
-    (hM22 : 0 < M22) (hD01 : 0 < D01) (hdetG : 0 < detG)
-    (hr : 0 < r) (hc : 0 < c) (hf : 0 < f)
-    (hS5 : 0 < S5) (hH3 : 0 < H3_num) (hH4 : 0 < H4_num)
-    (hv10 : v10 = S5)
-    (hv30 : M22 * v30 = -r * f * D01 * detG - S5 * H3_num)
-    (hv40 : M22 * v40 = -c * f * D01 * detG - S5 * H4_num)
-    (hv60 : M22 * v60 = -f * D01 * detG + S5 * w2) :
-    0 < v10 ∧ v30 < 0 ∧ v40 < 0 ∧ M22 * v60 = -f * D01 * detG + S5 * w2 := by
-  refine ⟨by linarith, ?_, ?_, hv60⟩
-  · by_contra hge; push Not at hge
-    have h1 : 0 ≤ M22 * v30 := mul_nonneg hM22.le hge
-    have h2 : 0 < r * f * D01 * detG := mul_pos (mul_pos (mul_pos hr hf) hD01) hdetG
-    have h3 : 0 < S5 * H3_num := mul_pos hS5 hH3
-    linarith
-  · by_contra hge; push Not at hge
-    have h1 : 0 ≤ M22 * v40 := mul_nonneg hM22.le hge
-    have h2 : 0 < c * f * D01 * detG := mul_pos (mul_pos (mul_pos hc hf) hD01) hdetG
-    have h3 : 0 < S5 * H4_num := mul_pos hS5 hH4
-    linarith
-
 /-! ### 6. `[G12a]` Unconditional `012`-up at `V_4` and `016`-up at `V_5` -/
 
-/-- **A320 `[G12a]` (`012`-up at `V_4`):** On `cl(L1) ∪ cl(L2)` (`F4 ≤ 0`), `B' * O4 > b * delta'`. -/
-theorem G12a_012_up_at_V4 {g00 g11 u01 u02 u12 b O4 : ℝ}
-    (hu02 : 0 ≤ u02) (hu12 : 0 ≤ u12)
-    (hA : 0 < g11 + u01) (hB : 0 < g00 + u01)
-    (hM22 : 0 < g00 * g11 - u01 ^ 2)
-    (hb : 0 < b) (hF4 : b * (g11 + u01) ≤ O4 * (g00 + u01)) :
-    b * (u01 - u12) < (g00 + u02) * O4 := by
-  have ho4 : g11 + u01 ≤ (O4 / b) * (g00 + u01) := by
-    rw [div_mul_eq_mul_div, le_div_iff₀ hb]
-    linarith
-  have h := G12a_L hu02 hu12 hA hB hM22 ho4
-  have hmul := mul_lt_mul_of_pos_left h hb
-  have hrhs : b * ((g00 + u02) * (O4 / b)) = (g00 + u02) * O4 := by
-    field_simp [hb.ne']
-  linarith
-
-/-- **A320 `[G12a]` (`016`-up at `V_5`):** On `cl(R1) ∪ cl(R2)` (`F'2 ≤ 0`), `B * O5 > f * delta`. -/
-theorem G12a_016_up_at_V5 {g00 g22 u01 u02 u12 f O5 : ℝ}
-    (hu01 : 0 ≤ u01) (hu12 : 0 ≤ u12)
-    (hAp : 0 < g22 + u02) (hBp : 0 < g00 + u02)
-    (hM11 : 0 < g00 * g22 - u02 ^ 2)
-    (hf : 0 < f) (hFp2 : f * (g22 + u02) ≤ O5 * (g00 + u02)) :
-    f * (u02 - u12) < (g00 + u01) * O5 := by
-  have ho5 : g22 + u02 ≤ (O5 / f) * (g00 + u02) := by
-    rw [div_mul_eq_mul_div, le_div_iff₀ hf]
-    linarith
-  have h := G12a_R hu01 hu12 hAp hBp hM11 ho5
-  have hmul := mul_lt_mul_of_pos_left h hf
-  have hrhs : f * ((g00 + u01) * (O5 / f)) = (g00 + u01) * O5 := by
-    field_simp [hf.ne']
-  linarith
-
-/-- Geometric `G12a` (`012`-up at `V_4` in `Gm x`, `Yf x`, `V012 x`). -/
-theorem G12a_012_up_at_V4_geom {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
-    (hb : 0 < Yf x 4 1)
-    (hA : 0 < Gm x 1 1 + (-Gm x 0 1)) (hB : 0 < Gm x 0 0 + (-Gm x 0 1))
-    (hM22 : 0 < Gm x 0 0 * Gm x 1 1 - (-Gm x 0 1) ^ 2)
-    (hn4V : ⟪F.N 4, V012 x⟫ ≤ 0) :
-    (-Gm x 0 1) - (-Gm x 1 2) <
-      (Gm x 0 0 + (-Gm x 0 2)) * ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) :=
-  G12a_L_geom F hO hb hA hB hM22 hn4V
-
 /-! ### 7. `[G9]` `L1a ∩ R1a` main closure via `LC025_02` / `LC046_06` -/
-
-/-- **A320 `[G9]` (`L1a ∩ R1a` closure with the 2 flagged `A320` Section 7 hypotheses):**
-Under `OB1 x`, `OB1 (x ∘ pi24)`, `s, t > 0`, `hx3`, `¬ FacetCellF F`, `¬ FacetCellF (sym24 F)`,
-and `016, 126` strictly UP at both `V025 x` and `V025 (x ∘ pi24)` (from `G12a` + Flagged Extra 2),
-every point satisfies `LCTriAny F`, `Gen.LexAny F`, or one of the explicit failure/tie predicates
-`LC025Fail` / `LC025Tie` at `V_5` or `V_4` (routed to `G10`). -/
-theorem G9_L1a_R1a_closure
-    {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hO : OB1 x) (hO' : OB1 (x ∘ pi24))
-    (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hFC : ¬ FacetCellF F) (hFC' : ¬ FacetCellF (sym24 F))
-    (hf1 : 0 < ⟪F.N 1, V025 x⟫) (hf5 : 0 < ⟪F.N 5, V025 x⟫)
-    (hf1' : 0 < ⟪(sym24 F).N 1, V025 (x ∘ pi24)⟫)
-    (hf5' : 0 < ⟪(sym24 F).N 5, V025 (x ∘ pi24)⟫) :
-    LCTriAny F ∨ Gen.LexAny F ∨
-      LC025Fail x F ∨ LC025Tie x F ∨
-      LC025Fail (x ∘ pi24) (sym24 F) ∨ LC025Tie (x ∘ pi24) (sym24 F) := by
-  rcases G0c_lc025_or_fail hO hs ht hx3 hFC hf1 hf5 with hL | hLex | hFail | hTie
-  · exact Or.inl hL
-  · exact Or.inr (Or.inl hLex)
-  · rcases G0c_lc046_or_fail hO' hs ht hx3 hFC' hf1' hf5' with hL' | hLex' | hFail' | hTie'
-    · exact Or.inl (lcTriAny_sym F hL')
-    · exact Or.inr (Or.inl (lexAny_sym F hLex'))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hFail'))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hTie'))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inl hTie)))
 
 end Minimality.GlueChain

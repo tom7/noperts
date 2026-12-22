@@ -134,33 +134,4 @@ theorem isRupert_of_lexCell {k : ℕ} [NeZero k] (hk : 4 ≤ k) (F : S0xFac m S 
   obtain ⟨ε, h1, h2⟩ := (hcell.and hrob).exists
   exact isRupert_of_closedCell hk F hx hc hcyc h1 h1.cellLe h2
 
-/-- Instance: `isRupert_of_closedCell` (`d1 = a - u₀`, `d2 = 0`; `RobUni` at `u₀` gives a strict
-comparison at level 0). -/
-theorem isRupert_of_closedCell_via_lex {k : ℕ} [NeZero k] (hk : 4 ≤ k) (F : S0xFac m S x)
-    (hx : Function.Injective x) {c : ZMod k → Fin n} (hc : Function.Injective c)
-    {U Dn : Finset (Fin m)} (hcyc : S0xCycUD S c U Dn) {a u₀ : ℝ³} (ha : CellAt F U Dn a)
-    (hu : CellLe F U Dn u₀) (hR : RobUni (fun i => ⟪x (c i), u₀⟫)) :
-    IsRupert (univ.image x) := by
-  refine isRupert_of_lexCell hk F hx hc hcyc u₀ (a - u₀) 0 ?_ ?_ ?_
-  · intro t ht
-    rcases (hu.1 t ht).lt_or_eq with h | h
-    · exact Or.inl h
-    · refine Or.inr ⟨h.symm, Or.inl ?_⟩
-      rw [inner_sub_right, ← h]; simpa using ha.1 t ht
-  · intro t ht
-    rcases (hu.2 t ht).lt_or_eq with h | h
-    · exact Or.inl (by linarith)
-    · refine Or.inr ⟨by rw [h]; simp, Or.inl ?_⟩
-      rw [inner_sub_right, h]; have := ha.2 t ht; simp; linarith
-  · intro B b c d h1 h2 h3 h4
-    have := hR B b c d h1 h2 h3 h4
-    by_contra hn
-    push Not at hn
-    have key : ∀ p q : ℝ³, ¬ LexLt3 (⟪p, u₀⟫, ⟪p, a - u₀⟫, ⟪p, (0 : ℝ³)⟫)
-        (⟪q, u₀⟫, ⟪q, a - u₀⟫, ⟪q, (0 : ℝ³)⟫) → ⟪q, u₀⟫ ≤ ⟪p, u₀⟫ := by
-      intro p q h
-      by_contra h'
-      exact h (Or.inl (by simp only; linarith [not_le.1 h']))
-    exact this ⟨key _ _ hn.1, key _ _ hn.2.1, key _ _ hn.2.2.1, key _ _ hn.2.2.2⟩
-
 end Minimality.LexCell

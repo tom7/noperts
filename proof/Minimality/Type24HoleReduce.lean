@@ -15,8 +15,6 @@ public import Minimality.M4Sym24
 public import Minimality.Type24Z0
 public import Minimality.Type24SAT.K24.Par2546
 public import Minimality.Type24E23
-public import Minimality.Type24W63Ties
-public import Minimality.Type24T2b
 
 @[expose] public section
 
@@ -373,30 +371,6 @@ private theorem facetCell24_of_n235 {x : Fin 7 → ℝ³} (fs : Fin 9 → ℝ³ 
   rw [← mkFac24_linear_eq fs hh s u]
   fin_cases s <;> first | exact absurd hs (by decide) | exact h2 | exact h3 | exact h7
 
-/-- Combining `W63Star` with `t2b_closes`, `{1 < oblX6 x 3, 0 < mustar x}` gives `LexAny` unless
-`FacetCell24 fs` holds. -/
-theorem w63_closes_star_or_facetCell {x : Fin 7 → ℝ³} (fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ)
-    (hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0))
-    (hc3 : 1 < oblX6 x 3) (hmu : 0 < A20.mustar x) :
-    Gen.LexAny (mkFac24 fs hh) ∨ FacetCell24 fs := by
-  by_cases hW : A20.W63Star x
-  · rcases A20.t2b_closes (mkFac24 fs hh) hW.1 hW.2.1 with hLex | hu
-    · exact Or.inl hLex
-    · exact Or.inr (facetCell24_of_n346 fs hh hu)
-  · exact Or.inl (A20.w63_closes_star (mkFac24 fs hh) hc3 hmu hW)
-
-/-- Combining `E23Star` with `t2b_closes_e23`, `{1 < oblX2 x 3, 0 < mu23 x}` gives `LexAny` unless
-`FacetCell24 fs` holds. -/
-theorem e23_closes_star_or_facetCell {x : Fin 7 → ℝ³} (fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ)
-    (hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0))
-    (hb3 : 1 < oblX2 x 3) (hmu : 0 < A20.mu23 x) :
-    Gen.LexAny (mkFac24 fs hh) ∨ FacetCell24 fs := by
-  by_cases hE : A20.E23Star x
-  · rcases A20.t2b_closes_e23 (mkFac24 fs hh) hE.1 hE.2.1 with hLex | hu
-    · exact Or.inl hLex
-    · exact Or.inr (facetCell24_of_n235 fs hh hu)
-  · exact Or.inl (A20.e23_closes_star (mkFac24 fs hh) hb3 hmu hE)
-
 /-- The old form of the hole, with the facet functionals `fs` (kept for the reduction proofs; `Hole24` below is
 the same set of points, `hole24_iff_core`).  The flags (`Hole24Flags`, including `¬ FacetCell24`), the `Q45` special
 locus or the shrunken residual `Hole24R1`, and the box-lemma exclusion `¬ BoxApplies (univ.image x)`. -/
@@ -527,64 +501,6 @@ theorem hole24_iff_core {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[ℝ] 
     · exact ⟨⟨hC, fun hf => hfc (e.1 hf), hA, hL, hS, hB, hEP⟩, ⟨hT, hNC, hAdj, hFace⟩, hRs, Or.inl ⟨hQ, hS'⟩⟩
     · obtain ⟨⟨hC, hRs, hQ, hA, hL, hS⟩, hreg⟩ := hole24R1_iff.1 hR1
       exact ⟨⟨hC, fun hf => hfc (e.1 hf), hA, hL, hS, hB, hEP⟩, ⟨hT, hNC, hAdj, hFace⟩, hRs, Or.inr ⟨hQ, hreg⟩⟩
-
-/-- Not `LexAny` on the generic part of the hole. -/
-theorem holeLeaf_not_lexAny {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : HoleLeaf x F) : ¬ RCell.LexAny F :=
-  h.2.2.2.1
-
-/-- Not `LexAny` on the hole. -/
-theorem hole24_not_lexAny {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
-    (h : Hole24 x F) : ¬ RCell.LexAny F := h.1.2.2.2.1
-
-/-- On `{1 < oblX2 x 3, 1 < oblX6 x 3, 0 ≤ al, 0 ≤ be, be ≤ 1, al ≤ 1}` (where `al, be` are the
-`par2546_quad` coefficients `s = be, t = al` in `x 3 - x 0 = al • (x 5 - x 0) + be • (x 4 - x 0)`),
-any point of `Hole24 x (mkFac24 fs hh)` lies in the wall `{mustar = 0}` / `{mu23 = 0}` tie loci
-on `{0, 2, 3, 4, 5, 6}` (the star loci are closed by `Type24T2b` + `¬ FacetCell24 fs`). -/
-theorem hole24_b3_c3_st_le_ties {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ}
-    (hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0))
-    (hH : Hole24 x (mkFac24 fs hh))
-    (hb3 : 1 < oblX2 x 3) (hc3 : 1 < oblX6 x 3)
-    {al be : ℝ} (halp : 0 ≤ al) (hbep : 0 ≤ be)
-    (hq : x 3 - x 0 = al • (x 5 - x 0) + be • (x 4 - x 0))
-    (hbe : be ≤ 1) (hal : al ≤ 1) :
-    (A20.mustar x = 0 ∧ ∃ i ∈ ({0, 2, 3, 4, 5, 6} : Finset (Fin 7)),
-      ∃ j ∈ ({0, 2, 3, 4, 5, 6} : Finset (Fin 7)), i ≠ j ∧ ⟪x i, x 3 - x 6⟫ = ⟪x j, x 3 - x 6⟫) ∨
-    (A20.mu23 x = 0 ∧ ∃ i ∈ ({0, 2, 3, 4, 5, 6} : Finset (Fin 7)),
-      ∃ j ∈ ({0, 2, 3, 4, 5, 6} : Finset (Fin 7)), i ≠ j ∧ ⟪x i, x 3 - x 2⟫ = ⟪x j, x 3 - x 2⟫) := by
-  have hL := hole24_not_lexAny hH
-  have hflags := (hole24_iff_core.1 hH).1
-  have hnow : ¬ (1 < oblX6 x 3 ∧ 0 < A20.mustar x) := fun h =>
-    (w63_closes_star_or_facetCell fs hh h.1 h.2).elim hL hflags.1
-  have hnoe : ¬ (1 < oblX2 x 3 ∧ 0 < A20.mu23 x) := fun h =>
-    (e23_closes_star_or_facetCell fs hh h.1 h.2).elim hL hflags.1
-  rcases A20.mustar_or_mu23_nonneg fs hh hflags.1 halp hbep hq hbe hal with hmu | hmu23
-  · rcases eq_or_lt_of_le hmu with hzero | hpos
-    · left
-      refine ⟨hzero.symm, ?_⟩
-      by_contra hno; push Not at hno
-      exact hL (A20.w63_closes_wall _ hc3 hzero.symm hno)
-    · exact False.elim (hnow ⟨hc3, hpos⟩)
-  · rcases eq_or_lt_of_le hmu23 with hzero | hpos
-    · right
-      refine ⟨hzero.symm, ?_⟩
-      by_contra hno; push Not at hno
-      exact hL (A20.e23_closes_wall _ hb3 hzero.symm hno)
-    · exact False.elim (hnoe ⟨hb3, hpos⟩)
-
-/-- The strict region `{1 < oblX2 x 3, 1 < oblX6 x 3, 0 ≤ al, 0 ≤ be, be < 1, al < 1}` is
-**empty** in `Hole24 x (mkFac24 fs hh)`. -/
-theorem hole24_b3_c3_st_lt_empty {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ}
-    (hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0))
-    (hH : Hole24 x (mkFac24 fs hh))
-    (hb3 : 1 < oblX2 x 3) (hc3 : 1 < oblX6 x 3)
-    {al be : ℝ} (halp : 0 ≤ al) (hbep : 0 ≤ be)
-    (hq : x 3 - x 0 = al • (x 5 - x 0) + be • (x 4 - x 0))
-    (hbe : be < 1) (hal : al < 1) : False := by
-  have hL := hole24_not_lexAny hH
-  have hflags := (hole24_iff_core.1 hH).1
-  rcases A20.mustar_or_mu23_pos fs hh hflags.1 halp hbep hq hbe hal with hmu | hmu23
-  · exact (w63_closes_star_or_facetCell fs hh hc3 hmu).elim hL hflags.1
-  · exact (e23_closes_star_or_facetCell fs hh hb3 hmu23).elim hL hflags.1
 
 /-- Main Type-24 reduction: every type-24 solid is Rupert or lies in `Hole24` (for some facet witness
 `mkFac24 fs hh`). -/

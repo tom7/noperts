@@ -41,8 +41,6 @@ theorem D5_pi24 (x : Fin 7 → ℝ³) : Dg5 (x ∘ Sym.pi24) = Dg4 x := by
   simp only [Dg4, Dg5, Function.comp_apply, Sym.pi24_4, Sym.pi24_5, Sym.pi24_2, Sym.pi24_0]
 theorem N2_pi24 (x : Fin 7 → ℝ³) : Ng2 (x ∘ Sym.pi24) = Mg2 x := by
   simp only [Ng2, Mg2, Function.comp_apply, Sym.pi24_5, Sym.pi24_0]
-theorem M2_pi24 (x : Fin 7 → ℝ³) : Mg2 (x ∘ Sym.pi24) = Ng2 x := by
-  simp only [Ng2, Mg2, Function.comp_apply, Sym.pi24_4, Sym.pi24_0]
 theorem PP_pi24 (x : Fin 7 → ℝ³) : Pg (x ∘ Sym.pi24) = Pg x := by
   simp only [Pg, Function.comp_apply, Sym.pi24_4, Sym.pi24_5, Sym.pi24_0]
   exact real_inner_comm _ _
@@ -111,7 +109,6 @@ theorem lh_mirror {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : LH x F s t) : LH (x 
 def UVCtx (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   LH x F s t ∧ WW x ≤ 0 ∧ WW (x ∘ Sym.pi24) ≤ 0 ∧ 0 ≤ Uq F ∧ 0 ≤ Vq F
 
-theorem Uq_sym (F : S0xFac 9 s0x_S24 x) : Uq (Sym.sym24 F) = Vq F := rfl
 theorem Vq_sym (F : S0xFac 9 s0x_S24 x) : Vq (Sym.sym24 F) = Uq F := rfl
 
 theorem uvctx_mirror {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) :

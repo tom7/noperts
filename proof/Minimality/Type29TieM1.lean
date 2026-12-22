@@ -51,20 +51,6 @@ lemma F_upper_id (hh : h ≠ 0) (hg : 1 + c - k ≠ 0)
   field_simp [hh, hg]
   ring
 
-/-- At `m1 = 0`, `F(ν, A * ν + E) > 0` for all `ν ∈ (-e / g, b / a)`. -/
-lemma F_upper_pos (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e)
-    (hg : 0 < 1 + c - k) (hK : 0 < k * a - h * c) (hal : 0 < h * c + a * (1 - k))
-    (hm1 : (1 + c - k) * (1 - b) = e * (a - h))
-    (hlo : -(e / (1 + c - k)) < ν) (hhi : a * ν < b) :
-    0 < Fmar a b h c e k ν ((a * ν + e * (a - h) / (1 + c - k)) / h) := by
-  rw [F_upper_id hh.ne' hg.ne' hm1]
-  have hH : 0 < k * b + h * e - (k * a - h * c) * ν := by
-    have hM : 0 < a * e + b * c := add_pos (mul_pos ha he) (mul_pos hb hc)
-    have hid : a * (k * b + h * e - (k * a - h * c) * ν) =
-        h * (a * e + b * c) + (k * a - h * c) * (b - a * ν) := by ring
-    exact pos_of_mul_pos_right (by rw [hid]; exact add_pos (mul_pos hh hM) (mul_pos hK (by linarith))) ha.le
-  exact mul_pos (mul_pos (div_pos (mul_pos ha hal) hh) hH) (by linarith only [hlo])
-
 /-- At `m1 = 0`, `G(ν, A * ν + E)` is **affine** in `ν` (`-K * ν²` cancels!), interpolated directly
     between `ν = -e / g` (value `a * α * (e / g)²`) and `ν = 0` (value `a * α * H * e / (g * h)`). -/
 lemma G_upper_id (hh : h ≠ 0) (hg : 1 + c - k ≠ 0)
@@ -667,38 +653,6 @@ theorem hK_of_m1_eq_zero_kge1 (hh : 0 < h) (he : 0 < e) (hk : 1 ≤ k) (hhk : h 
     have := mul_le_mul_of_nonneg_left hfar hk_pos.le
     linarith only [this]
   linarith only [i1, i2, i3, hfar_k]
-
-/-- **`HT480f` (bonus): at `m1 = 0`, `FarFails` also implies `h < K` strictly for `k < 1`**,
-    without assuming `h4`. -/
-theorem hK_of_m1_eq_zero_klt1 (hh : 0 < h) (he : 0 < e) (hhk : h < k)
-    (hg : 0 < 1 + c - k) (hal : 0 < h * c + a * (1 - k))
-    (hm1 : (1 + c - k) * (1 - b) = e * (a - h))
-    (hfar : h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))) ≤
-      k * (a - h) * ((h * c + a * (1 - k)) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)))) :
-    h < k * a - h * c := by
-  set g : ℝ := 1 + c - k
-  have h1 : g * (k * b + h * e) + e * (k * a - h * c) = k * g + e * h := by
-    have hb_eq : g * b = g - e * (a - h) := by linarith only [hm1]
-    calc g * (k * b + h * e) + e * (k * a - h * c)
-        = k * (g * b) + g * h * e + e * (k * a - h * c) := by ring
-      _ = k * (g - e * (a - h)) + g * h * e + e * (k * a - h * c) := by rw [hb_eq]
-      _ = k * g + e * h := by dsimp only [g]; ring
-  have h2 : g * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c) = h * (g + e) := by
-    calc g * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)
-        = g * h * (1 + e) - k * (g * (1 - b)) + e * (k * a - h * c) := by ring
-      _ = g * h * (1 + e) - k * (e * (a - h)) + e * (k * a - h * c) := by rw [hm1]
-      _ = h * (g + e) := by dsimp only [g]; ring
-  rw [h1, h2] at hfar
-  have hcancel : h * g * (k * g + e * h) ≤ k * (a - h) * (h * (g + e)) :=
-    le_of_mul_le_mul_right (by linarith only [hfar]) hal
-  have hdiff : h * g ^ 2 * (k - h) ≤ h * (g + e) * (k * a - h * c - h) := by
-    have hid : h * (g + e) * (k * a - h * c - h) - h * g ^ 2 * (k - h) =
-        k * (a - h) * (h * (g + e)) - h * g * (k * g + e * h) := by dsimp only [g]; ring
-    linarith only [hid, hcancel]
-  have hpos : 0 < h * g ^ 2 * (k - h) :=
-    mul_pos (mul_pos hh (sq_pos_of_pos hg)) (by linarith only [hhk])
-  have hpos2 : 0 < h * (g + e) * (k * a - h * c - h) := lt_of_lt_of_le hpos hdiff
-  linarith [pos_of_mul_pos_right hpos2 (mul_pos hh (add_pos hg he)).le]
 
 end lemmas
 

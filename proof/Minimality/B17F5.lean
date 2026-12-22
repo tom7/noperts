@@ -30,25 +30,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## (1) the F5 sector A -/
 
-/-- `RobUni` of a 4-cycle from `z0 < z1` and `z3 < z2`. -/
-theorem robUni4_opp {z : ZMod 4 → ℝ} (h01 : z 0 < z 1) (h32 : z 3 < z 2) : RobUni z := by
-  have ha : ((0 : ZMod 4) + 1 = 1) ∧ ((0 : ZMod 4) + 2 = 2) ∧ ((0 : ZMod 4) + 3 = 3) ∧
-      ((1 : ZMod 4) + 1 = 2) ∧ ((1 : ZMod 4) + 2 = 3) ∧ ((1 : ZMod 4) + 3 = 0) ∧
-      ((2 : ZMod 4) + 1 = 3) ∧ ((2 : ZMod 4) + 2 = 0) ∧ ((2 : ZMod 4) + 3 = 1) ∧
-      ((3 : ZMod 4) + 1 = 0) ∧ ((3 : ZMod 4) + 2 = 1) ∧ ((3 : ZMod 4) + 3 = 2) := by decide
-  obtain ⟨a01, a02, a03, a11, a12, a13, a21, a22, a23, a31, a32, a33⟩ := ha
-  intro B b c d hb hbc hcd hd
-  have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 := by revert B; decide
-  have hb1 : b = 1 := by omega
-  have hc2 : c = 2 := by omega
-  have hd3 : d = 3 := by omega
-  subst hb1 hc2 hd3
-  rintro ⟨h1, h2, h3, h4⟩
-  rcases hB with rfl | rfl | rfl | rfl <;>
-  simp only [Nat.cast_one, Nat.cast_ofNat, a01, a02, a03, a11, a12, a13, a21, a22, a23,
-    a31, a32, a33] at h1 h2 h3 h4 <;>
-  linarith
-
 /-- The rim `2-5-3-6`. -/
 def f5Rim : ZMod 4 → Fin 7 := ![2, 5, 3, 6]
 
@@ -86,15 +67,6 @@ theorem f5_sectorA_lexAny (F : S0xFac 9 s0x_S24 x)
       exact neg_pos.2 (C2Up025.e_n3 F)
     · exact Or.inl (neg_pos.2 h5)
     · exact Or.inl (neg_pos.2 h8)
-
-/-- **(29) form.**  `z2 < z5` and `z6 < z3` at `F5` give the rim condition. -/
-theorem f5_lexAny (F : S0xFac 9 s0x_S24 x)
-    (h5 : ⟪F.N 5, x 5 - x 0⟫ < 0) (h8 : ⟪F.N 8, x 5 - x 0⟫ < 0) (h7 : 0 < ⟪F.N 7, x 5 - x 0⟫)
-    (h25 : ⟪x 2, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫) (h63 : ⟪x 6, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫) :
-    Gen.LexAny F := by
-  refine f5_sectorA_lexAny F h5 h8 h7 (robUni4_opp ?_ ?_)
-  · show ⟪x 2, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫; exact h25
-  · show ⟪x 6, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫; exact h63
 
 /-! ## (2) metric-free facet signs at `F5` -/
 

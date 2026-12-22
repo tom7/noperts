@@ -73,26 +73,4 @@ def ITerm.sg (S : ℕ → S3) (t : ITerm) : S3 :=
   | none => S t.i
   | some j => Minimality.H29.SAT.mul3 (S t.i) (S j)
 
-/-- **A formal identity** on the admissible configurations `Adm`: the weighted products add to `0`. -/
-def FormalId (Adm : Cfg → Prop) (A : List (Cfg → ℝ)) (ts : List ITerm) : Prop :=
-  ∀ c, Adm c → (ts.map (ITerm.val A c)).sum = 0
-
-/-- **Soundness of a formal identity** (subsumes `formalP_sound`): terms that are products of one or
-two atoms.  If `S i` is the three valued sign of atom `i`, every clause `znPos`/`znNeg` of the weighted
-product signs holds. -/
-theorem formalId_sound {ρ : V → Bool} (hP : Proper ρ) (hG : GateOK ρ) {Adm : Cfg → Prop}
-    {A : List (Cfg → ℝ)} {ts : List ITerm} (hF : FormalId Adm A ts) (c : Cfg) (hc : Adm c)
-    (S : ℕ → S3) (hS : ∀ i, Sg3 ρ (S i) (aval A c i)) (k : Fin ts.length) :
-    Holds ρ (znPos (fun m => scaleS (ts.get m).w ((ts.get m).sg S)) k) ∧
-    Holds ρ (znNeg (fun m => scaleS (ts.get m).w ((ts.get m).sg S)) k) := by
-  refine zn_sound _ (fun m => (ts.get m).val A c) (fun m => ?_) ?_ k
-  · have hp : Sg3 ρ ((ts.get m).sg S) ((ts.get m).prod A c) := by
-      unfold ITerm.sg ITerm.prod
-      cases (ts.get m).j with
-      | none => exact hS _
-      | some j => exact Sg3.mul3 hP hG (hS _) (hS _)
-    exact Sg3_scaleS hP _ hp
-  · have := hF c hc
-    rw [sum_get]; exact this
-
 end Minimality.SAT.FormalIds

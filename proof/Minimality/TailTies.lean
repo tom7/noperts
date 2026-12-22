@@ -17,7 +17,7 @@ public import Minimality.TailK2Closed
 public import Minimality.TailLam2Neg
 public import Minimality.TailClassALits
 public import Minimality.HeadOpen
-public import Minimality.TailAssembly
+public import Minimality.TailClassC2
 
 @[expose] public section
 
@@ -28,14 +28,15 @@ set_option linter.unusedSimpArgs false
 namespace Minimality.TailTies
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Matrix Minimality Minimality.TailK1Facts Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.T24.SAT Minimality.T24 Minimality.Frame Minimality.CoverOB1 Minimality.T24.ResidueRows
-  Minimality.TailK2Facts Minimality.TailK2Close Minimality.TailK2Close2 Minimality.TailSplit
-  Minimality.TailWire Minimality.T24.TailCerts Minimality.TailFlipFacet Minimality.TailRowsC
-  Minimality.MidAssembly Minimality.TailK2Wire
-  Minimality.TailK1cClose Minimality.T24.M4 Minimality.K02General Minimality.EdgeTieBridge
-  Minimality.SeamRowK02 Minimality.TailK1aClose Minimality.TailClassA Minimality.TailClassALits
-  Minimality.TailK1cTies Minimality.SeamT1Pos Minimality.TailAssembly Minimality.T24.Corner Minimality.TailK2Final Minimality.TailK2Closed Minimality.TailK2Close2
+open Finset Matrix Minimality Minimality.TailK1Facts Minimality.H21 Minimality.RimCell
+  Minimality.EdgeTilt Minimality.T24.SAT Minimality.T24 Minimality.Frame Minimality.CoverOB1
+  Minimality.T24.ResidueRows Minimality.TailK2Facts Minimality.TailK2Close Minimality.TailK2Close2
+  Minimality.TailSplit Minimality.TailWire Minimality.T24.TailCerts Minimality.TailFlipFacet
+  Minimality.TailRowsC Minimality.MidAssembly Minimality.TailK2Wire Minimality.TailK1cClose
+  Minimality.T24.M4 Minimality.K02General Minimality.EdgeTieBridge Minimality.SeamRowK02
+  Minimality.TailK1aClose Minimality.TailClassA Minimality.TailClassALits Minimality.TailK1cTies
+  Minimality.SeamT1Pos Minimality.T24.Corner Minimality.TailK2Final Minimality.TailK2Closed
+  Minimality.TailK2Close2
 
 /-! ### (A) `r = 1`: closed off the `w63` ties by `c3eq1_closed` and `¬ LexAny` -/
 
@@ -50,27 +51,6 @@ theorem obl_eq_one_of_N0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   rcases mul_eq_zero.1 h with h | h
   · linarith
   · linarith
-
-/-- A tie of the depths `⟪x i, x 3 - x 6⟫` on `{0, 1, 2, 3, 4, 6}`. -/
-def W63Tie (x : Fin 7 → ℝ³) : Prop :=
-  ∃ i ∈ ({0, 1, 2, 3, 4, 6} : Finset (Fin 7)), ∃ j ∈ ({0, 1, 2, 3, 4, 6} : Finset (Fin 7)),
-    i ≠ j ∧ ⟪x i, x 3 - x 6⟫ = ⟪x j, x 3 - x 6⟫
-
-/-- `TailFacetTieOpen` with a `w63` depth tie as extra hypothesis. -/
-def TailFacetTieW63Open : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ = 0 → W63Tie x →
-      IsRupert (univ.image x)
-
-theorem tailFacetTie_of (h : TailFacetTieW63Open) : TailFacetTieOpen := by
-  intro x F s t hdom hT h0
-  by_cases hw : W63Tie x
-  · exact h x F s t hdom hT h0 hw
-  · exfalso
-    have hH : Hole24 x F := hdom.2.1
-    have hnl : ¬ Gen.LexAny F := hH.1.2.2.2.1
-    exact hnl (Minimality.T24.A20.c3eq1_closed F hH.1.1 (obl_eq_one_of_N0 F h0)
-      (fun i hi j hj hij he => hw ⟨i, hi, j, hj, hij, he⟩))
 
 /-! ### (B) `D = 0`, `a < p`: class A with a first-order tie tilt -/
 
@@ -570,31 +550,5 @@ theorem tailK2_closed0' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
     (C : TailCtx x F s t) (hC : ClassC0 x F) (hK : CellK2 x) :
     IsRupert (Finset.univ.image x) :=
   tailK2_final0 C hC hK fun hL => Minimality.TailK2Closed.eoRows_of' C (Minimality.TailK2EO.t_gt_one C hK) hL
-
-/-- The boundary `D = 0` of the class C residue `R` (`p < a`, not cell K2, `Lam >= 0`). -/
-def TailResidueRZeroOpen : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → 0 < ⟪F.N 0, x 3 - x 6⟫ → Dcls x = 0 →
-      ¬ CellK2 x → 0 ≤ LamD (Yf x) → Yf x 3 0 < Yf x 4 0 → IsRupert (univ.image x)
-
-/-- The corner `D = 0`, `a = p` (so `A = 0`, `r = c`). -/
-def TailDclsZeroCornerOpen : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → 0 < ⟪F.N 0, x 3 - x 6⟫ → Dcls x = 0 →
-      0 ≤ LamD (Yf x) → Yf x 4 0 = Yf x 3 0 → IsRupert (univ.image x)
-
-theorem tailDclsZero_of (hR0 : TailResidueRZeroOpen) (hC : TailDclsZeroCornerOpen) :
-    TailDclsZeroOpen := by
-  intro x F s t hdom hT h0 hD
-  have C := tailCtx_of hdom hT
-  by_cases hL : 0 ≤ LamD (Yf x)
-  · rcases lt_trichotomy (Yf x 4 0) (Yf x 3 0) with hap | hap | hap
-    · exact isRupert_tailA0' C ⟨h0, hD.le⟩ hap hL
-    · exact hC x F s t hdom hT h0 hD hL hap
-    · by_cases hK : CellK2 x
-      · exact tailK2_closed0' C ⟨h0, hD.ge⟩ hK
-      · exact hR0 x F s t hdom hT h0 hD hK hL hap
-  · exact Minimality.TailLam2Neg.tail_lam_neg_rupert' F C.hs C.ht C.hx3
-      (T24.TailCerts.frameE_det_ne_of_fac F) (not_le.1 hL) C.hnf
 
 end Minimality.TailTies

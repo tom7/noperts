@@ -3587,9 +3587,6 @@ def namesA17 : List V := [
   fv 5 2 6 AND tq 11 35,
   (fv 5 2 6 AND tq 11 35) NOR (ng (fv 5 2 6) AND tp 11 35)]
 
-/-- Names of the variables of core A (compact numbering from 1; index 0 is the constant). -/
-def namesA : List V := [V.tru] ++ namesA0 ++ namesA1 ++ namesA2 ++ namesA3 ++ namesA4 ++ namesA5 ++ namesA6 ++ namesA7 ++ namesA8 ++ namesA9 ++ namesA10 ++ namesA11 ++ namesA12 ++ namesA13 ++ namesA14 ++ namesA15 ++ namesA16 ++ namesA17
-
 def rowsA0 : List Nat := [
 0x9000700000016,
 0xd000b00000016,

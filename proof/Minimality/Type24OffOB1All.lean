@@ -27,7 +27,7 @@ public import Minimality.Type24OffOB1T234N
 public import Minimality.Type24OffOB1DW
 public import Minimality.M4Type24
 public import Minimality.Type24OB1T1
-public import Minimality.Type24OB1T3
+public import Minimality.Type24A236Regions
 
 /-!
 # Type 24 off-`OB1` combined open Prop (`Q45ResWAll`, `OpenSpecialAll`) and full chains
@@ -71,10 +71,6 @@ variable {x : Fin 7 → ℝ³}
 /-- Conjunction of the six parallel off-`OB1` head residues (`R2Z`, `R33`, `R34`, `R24`, `R38`, `R42`). -/
 def Q45ResWAll (F : S0xFac 9 s0x_S24 x) : Prop :=
   Q45ResWR2Z F ∧ Q45ResWR33 F ∧ Q45ResWR34 F ∧ Q45ResWR24 F ∧ Q45ResWR38 F ∧ Q45ResWR42 F
-
-/-- Extract the common ancestor `Q45ResWR2U` from `Q45ResWAll` (via the `R2Z` spine). -/
-theorem q45ResWR2U_of_all {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll F) : Q45ResWR2U F :=
-  h.1.1.1.1.1.1
 
 /-- [PROVED] Under the frame signs, `¬ OB1 x`, and `HoleFull x F`, every `Q45ResWR2U` point lies in all six
 head residues (`Q45ResWAll`). -/
@@ -147,64 +143,8 @@ theorem q45ResWAll_of_R2U {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x)
 
 /-! ## Combined off-`OB1` open Prop `OpenSpecialAll` -/
 
-/-- [OPEN] **The combined off-`OB1` Prop**: `OpenSpecialR2U` with `Q45ResWAll` in place of `Q45ResWR2U`
-(equivalent to `OpenSpecialR2U`: `openSpecialAll_iff_R2U`). -/
-def OpenSpecialAll : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWAll F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialAll ↔ OpenSpecialR2U` (`q45ResWAll_of_R2U` and `q45ResWR2U_of_all`). -/
-theorem openSpecialAll_iff_R2U : OpenSpecialAll ↔ OpenSpecialR2U :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF =>
-      h x F hO h4 h5 b1 b2 b3 b4 (q45ResWAll_of_R2U hO h4 h5 b1 b2 b3 b4 hr hF) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF =>
-      h x F hO h4 h5 b1 b2 b3 b4 (q45ResWR2U_of_all hr) hF⟩
-
-/-- [PROVED] `OpenSpecialAll → OpenSpecialQU`. -/
-theorem openSpecialQU_of_All (h : OpenSpecialAll) : OpenSpecialQU :=
-  openSpecialQU_of_R2U (openSpecialAll_iff_R2U.1 h)
-
-/-- [PROVED] Generic + combined special (`OpenSpecialAll`) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_All (h1 : OpenOB1) (h2 : OpenSpecialAll) : Open24Rupert :=
-  open24Rupert_of_split_QU h1 (openSpecialQU_of_All h2)
-
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialAll`. -/
-theorem open24Rupert_of_cellCoverEmpty28_All (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialAll) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_R2U hN (OSpec.openSpecialAll_iff_R2U.1 hS)
-
-/-- [PROVED] The `E4` cell chain with `OSpec.OpenSpecialAll`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_All (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialAll) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_R2U hN (OSpec.openSpecialAll_iff_R2U.1 hS)
-
-/-- [PROVED] The `E10` cell chain with `OSpec.OpenSpecialAll`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_All (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialAll) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_R2U hN (OSpec.openSpecialAll_iff_R2U.1 hS)
-
-/-- [PROVED] `OB1HoleCore` + `OSpec.OpenSpecialAll` assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_ob1HoleCore_All (h1 : OB1HoleCore) (h2 : OSpec.OpenSpecialAll) : Open24Rupert :=
-  OSpec.open24Rupert_of_split_All (openOB1_of_ob1HoleCore h1) h2
-
-/-- [PROVED] `OB1ResidueEmpty` + `OSpec.OpenSpecialAll` assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_ob1ResidueEmpty_All (h1 : OB1ResidueEmpty) (h2 : OSpec.OpenSpecialAll) : Open24Rupert :=
-  open24Rupert_of_ob1HoleCore_All (ob1HoleCore_iff_residueEmpty.2 h1) h2
-
-/-- [PROVED] `OB1Close` + `OSpec.OpenSpecialAll` assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_ob1Close_All (h1 : OB1Close) (h2 : OSpec.OpenSpecialAll) : Open24Rupert :=
-  OSpec.open24Rupert_of_split_All (openOB1_of_ob1Close h1) h2
-
-/-- [PROVED] `OB1OpenEmpty` + `OSpec.OpenSpecialAll` assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_ob1OpenEmpty_All (h1 : OB1OpenEmpty) (h2 : OSpec.OpenSpecialAll) : Open24Rupert :=
-  OSpec.open24Rupert_of_split_All (openOB1_of_openEmpty h1) h2
 
 end Minimality.T24.Cell

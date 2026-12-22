@@ -97,14 +97,6 @@ theorem tailK1_tw (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) {P3 P4 P5 : 
   simp only [hp, hq, hr]
   ring
 
-/-- (D0 identity, EXACT) `D0 = -(d4 (kW - bp) + t lam S)`. -/
-theorem tailK1_D0 {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
-    D0f P3 P4 P5 s t = -(d4f P3 P4 * kWf P3 P4 + t * lamf P3 P4 * Sf P3 P4 P5) := by
-  obtain ⟨hp, hq, hr⟩ := hx3_coords hx
-  fe
-  simp only [hp, hq, hr]
-  ring
-
 /-- (basis) for every `v`: `D0 <u,v> = N_al R3A + N_ka (t R3Q + lam E1) + N_c0 |u|^2`. -/
 theorem tailK1_basis (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ}
     (hx : Hx3 P3 P4 P5 s t) (v : Fin 3 → ℝ) :
@@ -134,13 +126,6 @@ theorem tailK1_cone (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) {P3 P4 P5 
   k1_core _ _ _ _ _ _ _ _ hD0 (tailK1_basis G hGs hx v) hal hka hc0 hR3A
     (add_nonneg (mul_nonneg ht hR3Q) (mul_nonneg hlam hE1)) hpd
 
-/-- `D0 < 0` from `d4 > 0`, `kW - bp > 0`, `t > 0`, `lam > 0`, `S > 0`. -/
-theorem tailK1_D0_neg {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t)
-    (hd4 : 0 < d4f P3 P4) (hkW : 0 < kWf P3 P4) (ht : 0 < t) (hlam : 0 < lamf P3 P4)
-    (hS : 0 < Sf P3 P4 P5) : D0f P3 P4 P5 s t < 0 := by
-  rw [tailK1_D0 hx]
-  nlinarith [mul_pos hd4 hkW, mul_pos (mul_pos ht hlam) hS]
-
 /-! Numerators (EXACT ring identities, each from `Hx3`). -/
 
 theorem Nal_34 {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
@@ -156,186 +141,9 @@ theorem Nc0_34 {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
   obtain ⟨hp, hq, hr⟩ := hx3_coords hx
   fe; simp only [hp, hq, hr]; ring
 
-theorem Nka_23 {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
-    dt (vAf P3) (P3 - e2) (P4 - e0) = -(P3 2 * lamf P3 P4) := by
-  obtain ⟨hp, hq, hr⟩ := hx3_coords hx
-  fe; simp only [hp, hq, hr]; ring
-theorem Nc0_23 {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
-    dt (vAf P3) (wf P3 P4 P5 s t) (P3 - e2) = -(P3 2 * d4f P3 P4 ^ 2) := by
-  obtain ⟨hp, hq, hr⟩ := hx3_coords hx
-  fe; simp only [hp, hq, hr]; ring
-/-- the competition numerator of `z2 < z3`. -/
-theorem Nal_23 {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
-    dt (P3 - e2) (wf P3 P4 P5 s t) (P4 - e0) =
-      -(t * d4f P3 P4 * a2f P4 P5) + lamf P3 P4 * (1 - s) * (-gf P3 P4) := by
-  obtain ⟨hp, hq, hr⟩ := hx3_coords hx
-  fe; simp only [hp, hq, hr]; ring
-
-theorem Nka_24 {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
-    dt (vAf P3) (P4 - e2) (P4 - e0) = -(P4 2 * d0f P3) := by
-  obtain ⟨hp, hq, hr⟩ := hx3_coords hx
-  fe; simp only [hp, hq, hr]; ring
-theorem Nal_24 {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
-    dt (P4 - e2) (wf P3 P4 P5 s t) (P4 - e0) =
-      -(t * d4f P3 P4 * a2f P4 P5 + lamf P3 P4 * (1 - s) * (-b2f P4)) := by
-  obtain ⟨hp, hq, hr⟩ := hx3_coords hx
-  fe; simp only [hp, hq, hr]; ring
-
-theorem Nal_54 {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
-    dt (P4 - P5) (wf P3 P4 P5 s t) (P4 - e0) = a6f P4 P5 * (s - 1) * lamf P3 P4 := by
-  obtain ⟨hp, hq, hr⟩ := hx3_coords hx
-  fe; simp only [hp, hq, hr]; ring
-theorem Nka_54 {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
-    dt (vAf P3) (P4 - P5) (P4 - e0) = -A1f P3 P4 P5 := by
-  obtain ⟨hp, hq, hr⟩ := hx3_coords hx
-  fe; simp only [hp, hq, hr]; ring
-
-theorem Nal_53 {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
-    dt (P3 - P5) (wf P3 P4 P5 s t) (P4 - e0) = a6f P4 P5 * (1 - s) * lamf P3 P4 * (t - 1) := by
-  obtain ⟨hp, hq, hr⟩ := hx3_coords hx
-  fe; simp only [hp, hq, hr]; ring
-theorem Nka_53 {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
-    dt (vAf P3) (P3 - P5) (P4 - e0) = (t - 1) * A1f P3 P4 P5 := by
-  obtain ⟨hp, hq, hr⟩ := hx3_coords hx
-  fe; simp only [hp, hq, hr]; ring
-
 /-! The five facts (frame level, vectors `P3 P4 P5`, `G` symmetric). -/
 
-/-- `z3 < z4`: all three numerators are products. -/
-theorem tailK1_z34 (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ}
-    (hx : Hx3 P3 P4 P5 s t) (ht : 0 < t) (hs1 : s < 1) (ha6 : 0 < a6f P4 P5)
-    (hlam : 0 < lamf P3 P4) (hA1 : 0 < A1f P3 P4 P5) (hkW : 0 < kWf P3 P4)
-    (hd4 : 0 < d4f P3 P4) (hS : 0 < Sf P3 P4 P5)
-    (hR3A : 0 ≤ R3Af G P3 P4) (hR3Q : 0 ≤ R3Qf G P3 P4 P5) (hE1 : 0 ≤ E1f G P3 P4)
-    (hpd : 0 < (G *ᵥ (P4 - e0)) ⬝ᵥ (P4 - e0)) :
-    (G *ᵥ (P4 - e0)) ⬝ᵥ P3 < (G *ᵥ (P4 - e0)) ⬝ᵥ P4 := by
-  have h := tailK1_cone G hGs hx (P4 - P3) (tailK1_D0_neg hx hd4 hkW ht hlam hS) ht.le hlam.le
-    (by rw [Nal_34 hx]; nlinarith [mul_pos (mul_pos (mul_pos ha6 ht) (sub_pos.2 hs1)) hlam])
-    (by rw [Nka_34 hx]; nlinarith [mul_pos ht hA1])
-    (by rw [Nc0_34 hx]; nlinarith [mul_pos (mul_pos hd4 (sub_pos.2 hs1)) hkW])
-    hR3A hR3Q hE1 hpd
-  rw [dotProduct_sub] at h
-  linarith
-
-/-- `z2 < z3`; the numerator `N_al` (= `-t d4 a2 + lam (1-s)(-g)`, a competition) is a hypothesis. -/
-theorem tailK1_z23 (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ}
-    (hx : Hx3 P3 P4 P5 s t) (ht : 0 < t) (hr0 : 0 < P3 2)
-    (hlam : 0 < lamf P3 P4) (hkW : 0 < kWf P3 P4)
-    (hd4 : 0 < d4f P3 P4) (hS : 0 < Sf P3 P4 P5)
-    (hN_al : dt (P3 - e2) (wf P3 P4 P5 s t) (P4 - e0) ≤ 0)
-    (hR3A : 0 ≤ R3Af G P3 P4) (hR3Q : 0 ≤ R3Qf G P3 P4 P5) (hE1 : 0 ≤ E1f G P3 P4)
-    (hpd : 0 < (G *ᵥ (P4 - e0)) ⬝ᵥ (P4 - e0)) :
-    (G *ᵥ (P4 - e0)) ⬝ᵥ e2 < (G *ᵥ (P4 - e0)) ⬝ᵥ P3 := by
-  have h := tailK1_cone G hGs hx (P3 - e2) (tailK1_D0_neg hx hd4 hkW ht hlam hS) ht.le hlam.le
-    hN_al
-    (by rw [Nka_23 hx]; nlinarith [mul_pos hr0 hlam])
-    (by rw [Nc0_23 hx]; nlinarith [mul_pos hr0 (pow_pos hd4 2)])
-    hR3A hR3Q hE1 hpd
-  rw [dotProduct_sub] at h
-  linarith
-
-/-- `z2 < z4`; the numerator `N_c0` (`d4 *` a 21-term quintic, a competition) is a hypothesis. -/
-theorem tailK1_z24 (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ}
-    (hx : Hx3 P3 P4 P5 s t) (ht : 0 < t) (hs1 : s < 1) (hc : 0 < P4 2) (hd0 : 0 < d0f P3)
-    (ha2 : 0 < a2f P4 P5) (hb2 : b2f P4 < 0)
-    (hlam : 0 < lamf P3 P4) (hkW : 0 < kWf P3 P4)
-    (hd4 : 0 < d4f P3 P4) (hS : 0 < Sf P3 P4 P5)
-    (hN_c0 : dt (vAf P3) (wf P3 P4 P5 s t) (P4 - e2) < 0)
-    (hR3A : 0 ≤ R3Af G P3 P4) (hR3Q : 0 ≤ R3Qf G P3 P4 P5) (hE1 : 0 ≤ E1f G P3 P4)
-    (hpd : 0 < (G *ᵥ (P4 - e0)) ⬝ᵥ (P4 - e0)) :
-    (G *ᵥ (P4 - e0)) ⬝ᵥ e2 < (G *ᵥ (P4 - e0)) ⬝ᵥ P4 := by
-  have h := tailK1_cone G hGs hx (P4 - e2) (tailK1_D0_neg hx hd4 hkW ht hlam hS) ht.le hlam.le
-    (by
-      rw [Nal_24 hx]
-      nlinarith [mul_pos (mul_pos ht hd4) ha2,
-        mul_pos (mul_pos hlam (sub_pos.2 hs1)) (neg_pos.2 hb2)])
-    (by rw [Nka_24 hx]; nlinarith [mul_pos hc hd0])
-    hN_c0 hR3A hR3Q hE1 hpd
-  rw [dotProduct_sub] at h
-  linarith
-
-/-- `z5 < z4`; `N_c0` (528 terms, a competition) is a hypothesis. -/
-theorem tailK1_z54 (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ}
-    (hx : Hx3 P3 P4 P5 s t) (ht : 0 < t) (hs1 : s < 1) (ha6 : 0 < a6f P4 P5)
-    (hlam : 0 < lamf P3 P4) (hA1 : 0 < A1f P3 P4 P5) (hkW : 0 < kWf P3 P4)
-    (hd4 : 0 < d4f P3 P4) (hS : 0 < Sf P3 P4 P5)
-    (hN_c0 : dt (vAf P3) (wf P3 P4 P5 s t) (P4 - P5) < 0)
-    (hR3A : 0 ≤ R3Af G P3 P4) (hR3Q : 0 ≤ R3Qf G P3 P4 P5) (hE1 : 0 ≤ E1f G P3 P4)
-    (hpd : 0 < (G *ᵥ (P4 - e0)) ⬝ᵥ (P4 - e0)) :
-    (G *ᵥ (P4 - e0)) ⬝ᵥ P5 < (G *ᵥ (P4 - e0)) ⬝ᵥ P4 := by
-  have h := tailK1_cone G hGs hx (P4 - P5) (tailK1_D0_neg hx hd4 hkW ht hlam hS) ht.le hlam.le
-    (by rw [Nal_54 hx]; nlinarith [mul_pos (mul_pos ha6 (sub_pos.2 hs1)) hlam])
-    (by rw [Nka_54 hx]; linarith)
-    hN_c0 hR3A hR3Q hE1 hpd
-  rw [dotProduct_sub] at h
-  linarith
-
-/-- `z5 < z3` on the cell `t < 1` (bonus); `N_c0` (592 terms) is a hypothesis. -/
-theorem tailK1_z53 (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ}
-    (hx : Hx3 P3 P4 P5 s t) (ht : 0 < t) (ht1 : t < 1) (hs1 : s < 1) (ha6 : 0 < a6f P4 P5)
-    (hlam : 0 < lamf P3 P4) (hA1 : 0 < A1f P3 P4 P5) (hkW : 0 < kWf P3 P4)
-    (hd4 : 0 < d4f P3 P4) (hS : 0 < Sf P3 P4 P5)
-    (hN_c0 : dt (vAf P3) (wf P3 P4 P5 s t) (P3 - P5) < 0)
-    (hR3A : 0 ≤ R3Af G P3 P4) (hR3Q : 0 ≤ R3Qf G P3 P4 P5) (hE1 : 0 ≤ E1f G P3 P4)
-    (hpd : 0 < (G *ᵥ (P4 - e0)) ⬝ᵥ (P4 - e0)) :
-    (G *ᵥ (P4 - e0)) ⬝ᵥ P5 < (G *ᵥ (P4 - e0)) ⬝ᵥ P3 := by
-  have h := tailK1_cone G hGs hx (P3 - P5) (tailK1_D0_neg hx hd4 hkW ht hlam hS) ht.le hlam.le
-    (by
-      rw [Nal_53 hx]
-      nlinarith [mul_pos (mul_pos (mul_pos ha6 (sub_pos.2 hs1)) hlam) (sub_pos.2 ht1)])
-    (by rw [Nka_53 hx]; nlinarith [mul_pos (sub_pos.2 ht1) hA1])
-    hN_c0 hR3A hR3Q hE1 hpd
-  rw [dotProduct_sub] at h
-  linarith
-
 /-! I1, I2 (REPORT426): `z0 < z1` and `z1 < z3` with `x1 = 0`, so `z1 = 0`. -/
-
-theorem dot_zero_vec (v : Fin 3 → ℝ) : v ⬝ᵥ (![0, 0, 0] : Fin 3 → ℝ) = 0 := by
-  simp [dotProduct, Fin.sum_univ_three]
-
-/-- (I1) `z1 - z0 = (1-a) g00 + b (-g01) + c (-g02)`. -/
-theorem tailK1_I1 (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) (P4 : Fin 3 → ℝ)
-    (ha : P4 0 < 1) (hb : 0 < P4 1) (hc : 0 < P4 2) (hg00 : 0 < G 0 0)
-    (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0) :
-    (G *ᵥ (P4 - e0)) ⬝ᵥ e0 < 0 := by
-  have e : (G *ᵥ (P4 - e0)) ⬝ᵥ e0 = -((1 - P4 0) * G 0 0 + P4 1 * (-G 0 1) + P4 2 * (-G 0 2)) := by
-    rw [mulDot G hGs]
-    simp only [bil, e0, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    ring
-  rw [e]
-  nlinarith [mul_pos (sub_pos.2 ha) hg00, mul_nonneg hb.le (neg_nonneg.2 h01),
-    mul_nonneg hc.le (neg_nonneg.2 h02)]
-
-/-- (I2) `c W z3 = (qc - rb) R3A + r W |u|^2 + (a-1) Lam g00 + (-b Lam)(-g01) + (-c Lam)(-g02)`. -/
-theorem tailK1_I2_id (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) (P3 P4 : Fin 3 → ℝ) :
-    P4 2 * Wf P3 * ((G *ᵥ (P4 - e0)) ⬝ᵥ P3) =
-      (P3 1 * P4 2 - P3 2 * P4 1) * R3Af G P3 P4 +
-      P3 2 * Wf P3 * ((G *ᵥ (P4 - e0)) ⬝ᵥ (P4 - e0)) +
-      (P4 0 - 1) * Lamf P3 P4 * G 0 0 + (-(P4 1 * Lamf P3 P4)) * (-G 0 1) +
-      (-(P4 2 * Lamf P3 P4)) * (-G 0 2) := by
-  simp only [R3Af, mulDot G hGs, bil]
-  fe
-  ring
-
-theorem tailK1_I2 (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) (P3 P4 : Fin 3 → ℝ)
-    (ha : P4 0 < 1) (hb : 0 < P4 1) (hc : 0 < P4 2) (hr : 0 < P3 2) (hW : 0 < Wf P3)
-    (hqc : 0 < P3 1 * P4 2 - P3 2 * P4 1) (hLam : Lamf P3 P4 < 0)
-    (hg00 : 0 < G 0 0) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0)
-    (hR3A : 0 ≤ R3Af G P3 P4) (hpd : 0 < (G *ᵥ (P4 - e0)) ⬝ᵥ (P4 - e0)) :
-    0 < (G *ᵥ (P4 - e0)) ⬝ᵥ P3 := by
-  have hid := tailK1_I2_id G hGs P3 P4
-  have hcW : 0 < P4 2 * Wf P3 := mul_pos hc hW
-  have h1 : 0 ≤ (P3 1 * P4 2 - P3 2 * P4 1) * R3Af G P3 P4 := mul_nonneg hqc.le hR3A
-  have h2 : 0 < P3 2 * Wf P3 * ((G *ᵥ (P4 - e0)) ⬝ᵥ (P4 - e0)) := mul_pos (mul_pos hr hW) hpd
-  have h3 : 0 ≤ (P4 0 - 1) * Lamf P3 P4 * G 0 0 :=
-    mul_nonneg (mul_nonneg_of_nonpos_of_nonpos (by linarith) hLam.le) hg00.le
-  have h4 : 0 ≤ (-(P4 1 * Lamf P3 P4)) * (-G 0 1) :=
-    mul_nonneg (by nlinarith [mul_pos hb (neg_pos.2 hLam)]) (neg_nonneg.2 h01)
-  have h5 : 0 ≤ (-(P4 2 * Lamf P3 P4)) * (-G 0 2) :=
-    mul_nonneg (by nlinarith [mul_pos hc (neg_pos.2 hLam)]) (neg_nonneg.2 h02)
-  by_contra hn
-  push Not at hn
-  nlinarith [mul_nonneg hcW.le (neg_nonneg.2 hn)]
 
 /-! ## x level: `Y : Fin 7 → Fin 3 → ℝ` with `Facts Y s t`.  Rows in landed form. -/
 
@@ -377,131 +185,6 @@ theorem facts_d4x {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) : 
   rw [det_eq_dt, H.hY2, H.hY6, d4_eq] at h
   exact h
 
-theorem tailK1_D0_x {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
-    D0f (Y 3) (Y 4) (Y 5) s t =
-      -(d4f (Y 3) (Y 4) * kWf (Y 3) (Y 4) + t * lamf (Y 3) (Y 4) * Sf (Y 3) (Y 4) (Y 5)) :=
-  tailK1_D0 (facts_hxx H)
-
-theorem tailK1_basis_x {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) (v : Fin 3 → ℝ) :
-    D0f (Y 3) (Y 4) (Y 5) s t * ((G *ᵥ (Y 4 - Y 0)) ⬝ᵥ v) =
-      dt v (wf (Y 3) (Y 4) (Y 5) s t) (Y 4 - Y 0) * R3Af G (Y 3) (Y 4) +
-      dt (vAf (Y 3)) v (Y 4 - Y 0) * (t * R3Qf G (Y 3) (Y 4) (Y 5) + lamf (Y 3) (Y 4) * E1f G (Y 3) (Y 4)) +
-      dt (vAf (Y 3)) (wf (Y 3) (Y 4) (Y 5) s t) v * ((G *ᵥ (Y 4 - Y 0)) ⬝ᵥ (Y 4 - Y 0)) := by
-  rw [H.hY0]
-  exact tailK1_basis G hGs (facts_hxx H) v
-
-/-- (x level) `z3 < z4`.  Hypotheses beyond `Facts`: `s < 1`, `lam > 0`, `A1 > 0`, `kW - bp > 0`,
-`S > 0`, rows `R3A, R3Q, E1 >= 0`, `|u|_G^2 > 0`. -/
-theorem tailK1_z34_x {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) (hs1 : s < 1)
-    (hlam : 0 < lamf (Y 3) (Y 4)) (hA1 : 0 < A1f (Y 3) (Y 4) (Y 5)) (hkW : 0 < kWf (Y 3) (Y 4))
-    (hS : 0 < Sf (Y 3) (Y 4) (Y 5))
-    (hR3A : 0 ≤ (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ ![Y 3 0, Y 3 1 + Y 3 2 - 1, 0])
-    (hR3Q : 0 ≤ (G *ᵥ (Y 0 - Y 5)) ⬝ᵥ
-      ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1), Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
-        (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1])
-    (hE1 : 0 ≤ (G *ᵥ (Y 4 - Y 6)) ⬝ᵥ (Y 3 - Y 4))
-    (hpd : 0 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ (Y 4 - Y 0)) :
-    (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 3 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 4 := by
-  rw [H.hY0] at hR3A hR3Q hpd
-  rw [H.hY6] at hE1
-  rw [H.hY0]
-  exact tailK1_z34 G hGs (facts_hxx H) H.ht hs1 (facts_a6x H) hlam hA1 hkW (facts_d4x H) hS hR3A hR3Q hE1 hpd
-
-/-- (x level) `z2 < z3`; `hN_al` is the competition numerator
-`-t d4 a2 + lam (1-s)(-g) <= 0`. -/
-theorem tailK1_z23_x {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G)
-    (hlam : 0 < lamf (Y 3) (Y 4)) (hkW : 0 < kWf (Y 3) (Y 4)) (hS : 0 < Sf (Y 3) (Y 4) (Y 5))
-    (hN_al : dt (Y 3 - Y 2) (wf (Y 3) (Y 4) (Y 5) s t) (Y 4 - Y 0) ≤ 0)
-    (hR3A : 0 ≤ (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ ![Y 3 0, Y 3 1 + Y 3 2 - 1, 0])
-    (hR3Q : 0 ≤ (G *ᵥ (Y 0 - Y 5)) ⬝ᵥ
-      ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1), Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
-        (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1])
-    (hE1 : 0 ≤ (G *ᵥ (Y 4 - Y 6)) ⬝ᵥ (Y 3 - Y 4))
-    (hpd : 0 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ (Y 4 - Y 0)) :
-    (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 2 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 3 := by
-  rw [H.hY0] at hR3A hR3Q hpd hN_al
-  rw [H.hY6] at hE1
-  rw [H.hY0, H.hY2] at *
-  exact tailK1_z23 G hGs (facts_hxx H) H.ht H.p32 hlam hkW (facts_d4x H) hS hN_al hR3A hR3Q hE1 hpd
-
-/-- (x level) `z2 < z4`; `hN_c0 : N_c0 < 0` is the competition numerator. -/
-theorem tailK1_z24_x {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) (hs1 : s < 1)
-    (hlam : 0 < lamf (Y 3) (Y 4)) (hkW : 0 < kWf (Y 3) (Y 4)) (hS : 0 < Sf (Y 3) (Y 4) (Y 5))
-    (hN_c0 : dt (vAf (Y 3)) (wf (Y 3) (Y 4) (Y 5) s t) (Y 4 - Y 2) < 0)
-    (hR3A : 0 ≤ (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ ![Y 3 0, Y 3 1 + Y 3 2 - 1, 0])
-    (hR3Q : 0 ≤ (G *ᵥ (Y 0 - Y 5)) ⬝ᵥ
-      ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1), Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
-        (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1])
-    (hE1 : 0 ≤ (G *ᵥ (Y 4 - Y 6)) ⬝ᵥ (Y 3 - Y 4))
-    (hpd : 0 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ (Y 4 - Y 0)) :
-    (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 2 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 4 := by
-  rw [H.hY0] at hR3A hR3Q hpd
-  rw [H.hY6] at hE1
-  rw [H.hY2] at hN_c0
-  rw [H.hY0, H.hY2]
-  exact tailK1_z24 G hGs (facts_hxx H) H.ht hs1 H.p42 (facts_d0x H) (facts_a2x H) (facts_b2x H) hlam hkW (facts_d4x H) hS hN_c0 hR3A hR3Q hE1 hpd
-
-/-- (x level) `z5 < z4`; `hN_c0 : N_c0 < 0` is the competition numerator. -/
-theorem tailK1_z54_x {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) (hs1 : s < 1)
-    (hlam : 0 < lamf (Y 3) (Y 4)) (hA1 : 0 < A1f (Y 3) (Y 4) (Y 5)) (hkW : 0 < kWf (Y 3) (Y 4))
-    (hS : 0 < Sf (Y 3) (Y 4) (Y 5))
-    (hN_c0 : dt (vAf (Y 3)) (wf (Y 3) (Y 4) (Y 5) s t) (Y 4 - Y 5) < 0)
-    (hR3A : 0 ≤ (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ ![Y 3 0, Y 3 1 + Y 3 2 - 1, 0])
-    (hR3Q : 0 ≤ (G *ᵥ (Y 0 - Y 5)) ⬝ᵥ
-      ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1), Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
-        (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1])
-    (hE1 : 0 ≤ (G *ᵥ (Y 4 - Y 6)) ⬝ᵥ (Y 3 - Y 4))
-    (hpd : 0 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ (Y 4 - Y 0)) :
-    (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 5 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 4 := by
-  rw [H.hY0] at hR3A hR3Q hpd
-  rw [H.hY6] at hE1
-  rw [H.hY0]
-  exact tailK1_z54 G hGs (facts_hxx H) H.ht hs1 (facts_a6x H) hlam hA1 hkW (facts_d4x H) hS hN_c0 hR3A hR3Q hE1 hpd
-
-/-- (x level, bonus) `z5 < z3` on the cell `t < 1`. -/
-theorem tailK1_z53_x {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) (ht1 : t < 1) (hs1 : s < 1)
-    (hlam : 0 < lamf (Y 3) (Y 4)) (hA1 : 0 < A1f (Y 3) (Y 4) (Y 5)) (hkW : 0 < kWf (Y 3) (Y 4))
-    (hS : 0 < Sf (Y 3) (Y 4) (Y 5))
-    (hN_c0 : dt (vAf (Y 3)) (wf (Y 3) (Y 4) (Y 5) s t) (Y 3 - Y 5) < 0)
-    (hR3A : 0 ≤ (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ ![Y 3 0, Y 3 1 + Y 3 2 - 1, 0])
-    (hR3Q : 0 ≤ (G *ᵥ (Y 0 - Y 5)) ⬝ᵥ
-      ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1), Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
-        (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1])
-    (hE1 : 0 ≤ (G *ᵥ (Y 4 - Y 6)) ⬝ᵥ (Y 3 - Y 4))
-    (hpd : 0 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ (Y 4 - Y 0)) :
-    (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 5 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 3 := by
-  rw [H.hY0] at hR3A hR3Q hpd
-  rw [H.hY6] at hE1
-  rw [H.hY0]
-  exact tailK1_z53 G hGs (facts_hxx H) H.ht ht1 hs1 (facts_a6x H) hlam hA1 hkW (facts_d4x H) hS hN_c0 hR3A hR3Q hE1 hpd
-
-/-- (x level, I1) `z0 < z1` from `a < 1` and OB01, OB02, `g00 > 0`; no row needed. -/
-theorem tailK1_I1_x {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) (ha : Y 4 0 < 1) (hg00 : 0 < G 0 0)
-    (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0) :
-    (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 0 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 1 := by
-  rw [H.hY0, H.hY1, dot_zero_vec]
-  exact tailK1_I1 G hGs (Y 4) ha H.p41 H.p42 hg00 h01 h02
-
-/-- (x level, I2) `z1 < z3` from `a < 1`, `W > 0`, `qc > rb`, `Lam < 0`, OB01, OB02, `g00 > 0`,
-row `R3A >= 0`, `|u|^2 > 0`. -/
-theorem tailK1_I2_x {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (G : Matrix (Fin 3) (Fin 3) ℝ) (hGs : Gᵀ = G) (ha : Y 4 0 < 1)
-    (hW : 0 < Y 3 1 + Y 3 2 - 1) (hqc : 0 < Y 3 1 * Y 4 2 - Y 3 2 * Y 4 1)
-    (hLam : Lamf (Y 3) (Y 4) < 0) (hg00 : 0 < G 0 0) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0)
-    (hR3A : 0 ≤ (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ ![Y 3 0, Y 3 1 + Y 3 2 - 1, 0])
-    (hpd : 0 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ (Y 4 - Y 0)) :
-    (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 1 < (G *ᵥ (Y 4 - Y 0)) ⬝ᵥ Y 3 := by
-  rw [H.hY0] at hR3A hpd
-  rw [H.hY0, H.hY1, dot_zero_vec]
-  exact tailK1_I2 G hGs (Y 3) (Y 4) ha H.p41 H.p42 H.p32 hW hqc hLam hg00 h01 h02 hR3A hpd
-
 /-! ## Satisfiability: K1 shape `s208tailP3023_001203` (a < 1, t > 1) and an exact PD `G`. -/
 
 noncomputable def YK1 : Fin 7 → Fin 3 → ℝ :=
@@ -510,42 +193,9 @@ noncomputable def YK1 : Fin 7 → Fin 3 → ℝ :=
     ![966911/1000000, 18257/1000000, 445307/500000],
     ![906641/1000000, 896257/1000000, 18487/1000000], ![0, 0, 1]]
 
-lemma facts_K1 : Facts YK1 (14039/62500) (151447/125000) := by
-  refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  first
-  | (funext i; fin_cases i <;> simp [YK1] <;> norm_num)
-  | (norm_num [YK1, Matrix.det_fin_three])
-
 noncomputable def GK1 : Matrix (Fin 3) (Fin 3) ℝ := !![6/5, -3/20, 0; -3/20, 8, 0; 0, 0, 9/5]
-
-theorem GK1_symm : GK1ᵀ = GK1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [GK1]
 
 macro "ex" : tactic => `(tactic| ((try simp [GK1, YK1, lamf, d4f, Wf, A1f, kWf, Sf, Lamf, dt, vAf, wf, e0, e2, e6,
   Matrix.vecHead, Matrix.vecTail, Matrix.mulVec, dotProduct, Fin.sum_univ_three]) <;> norm_num))
-
-theorem tailK1_z34_ex :
-    (GK1 *ᵥ (YK1 4 - YK1 0)) ⬝ᵥ YK1 3 < (GK1 *ᵥ (YK1 4 - YK1 0)) ⬝ᵥ YK1 4 := by
-  refine tailK1_z34_x facts_K1 GK1 GK1_symm ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> ex
-
-theorem tailK1_z23_ex :
-    (GK1 *ᵥ (YK1 4 - YK1 0)) ⬝ᵥ YK1 2 < (GK1 *ᵥ (YK1 4 - YK1 0)) ⬝ᵥ YK1 3 := by
-  refine tailK1_z23_x facts_K1 GK1 GK1_symm ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> ex
-
-theorem tailK1_z24_ex :
-    (GK1 *ᵥ (YK1 4 - YK1 0)) ⬝ᵥ YK1 2 < (GK1 *ᵥ (YK1 4 - YK1 0)) ⬝ᵥ YK1 4 := by
-  refine tailK1_z24_x facts_K1 GK1 GK1_symm ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> ex
-
-theorem tailK1_z54_ex :
-    (GK1 *ᵥ (YK1 4 - YK1 0)) ⬝ᵥ YK1 5 < (GK1 *ᵥ (YK1 4 - YK1 0)) ⬝ᵥ YK1 4 := by
-  refine tailK1_z54_x facts_K1 GK1 GK1_symm ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> ex
-
-theorem tailK1_I1_ex :
-    (GK1 *ᵥ (YK1 4 - YK1 0)) ⬝ᵥ YK1 0 < (GK1 *ᵥ (YK1 4 - YK1 0)) ⬝ᵥ YK1 1 := by
-  refine tailK1_I1_x facts_K1 GK1 GK1_symm ?_ ?_ ?_ ?_ <;> ex
-
-theorem tailK1_I2_ex :
-    (GK1 *ᵥ (YK1 4 - YK1 0)) ⬝ᵥ YK1 1 < (GK1 *ᵥ (YK1 4 - YK1 0)) ⬝ᵥ YK1 3 := by
-  refine tailK1_I2_x facts_K1 GK1 GK1_symm ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> ex
 
 end Minimality.TailK1Facts

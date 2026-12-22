@@ -191,34 +191,6 @@ theorem not_type26_of_isNopert (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.
     ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1)
     fA fT fG fH fU fW fY fZ hA hT hG hH hU hW hY hZ hZ1 hT2 hT6)
 
-/-- **Type 24 outside `C̄`** (Corollary 15.8 of `FEWER-FACES-PROOFS.md` §15, in the form of Lemma CV,
-`Minimality.isRupert_type24_outside_Cbar''`): a nopert does not have seven points labelled so that
-`012`, `016`, `126` (the cap at `1`) and `236`, `046`, `025` (the side faces) are facets (given by
-functionals negative off them), unless it lies in `C̄ = {ω3, ω4, ω5 > 0, Δ ≥ 0}`.  The coefficients
-`ω3 = Minimality.omega3 x`, `ω4`, `ω5` of the side faces and `Δ = Minimality.Delta24 x` are
-read off the oblique coordinates at `1` (frame `x 0 − x 1`, `x 2 − x 1`, `x 6 − x 1`).  Outside
-`C̄` either some `ω ≤ 0` (the window triangle of Theorem 15.4) or all `ω > 0` and `Δ < 0` (the
-corner view of Lemma CV); both are metric-free, so no exclusion set (`Σ_B`, `S6Free`, ...) remains. -/
-theorem not_type24_outside_Cbar_of_isNopert (x : Fin 7 → ℝ³)
-    (h : IsNopert (Finset.univ.image x))
-    (fA fB fC fD fE fF : ℝ³ →ᵃ[ℝ] ℝ)
-    (hA : ∀ i, (i ∈ ({0, 1, 2} : Finset (Fin 7)) → fA (x i) = 0) ∧
-      (i ∉ ({0, 1, 2} : Finset (Fin 7)) → fA (x i) < 0))
-    (hB : ∀ i, (i ∈ ({0, 1, 6} : Finset (Fin 7)) → fB (x i) = 0) ∧
-      (i ∉ ({0, 1, 6} : Finset (Fin 7)) → fB (x i) < 0))
-    (hC : ∀ i, (i ∈ ({1, 2, 6} : Finset (Fin 7)) → fC (x i) = 0) ∧
-      (i ∉ ({1, 2, 6} : Finset (Fin 7)) → fC (x i) < 0))
-    (hD : ∀ i, (i ∈ ({2, 3, 6} : Finset (Fin 7)) → fD (x i) = 0) ∧
-      (i ∉ ({2, 3, 6} : Finset (Fin 7)) → fD (x i) < 0))
-    (hE : ∀ i, (i ∈ ({0, 4, 6} : Finset (Fin 7)) → fE (x i) = 0) ∧
-      (i ∉ ({0, 4, 6} : Finset (Fin 7)) → fE (x i) < 0))
-    (hF : ∀ i, (i ∈ ({0, 2, 5} : Finset (Fin 7)) → fF (x i) = 0) ∧
-      (i ∉ ({0, 2, 5} : Finset (Fin 7)) → fF (x i) < 0))
-    (hCbar : ¬ (0 < Minimality.omega3 x ∧ 0 < Minimality.omega4 x ∧ 0 < Minimality.omega5 x ∧
-      0 ≤ Minimality.Delta24 x)) : False :=
-  h.2 (Minimality.isRupert_type24_outside_Cbar''
-    (Minimality.Type24.ofAffine x fA fB fC fD fE fF hA hB hC hD hE hF) hCbar)
-
 /-- **Type 21 outside codimension 2** (§18.6 step 2 and §22 of `FEWER-FACES-PROOFS.md`): a nopert
 does not have seven points labelled so that `014`, `015`, `0256`, `046`, `134`, `135`, `2346`,
 `235` are facets (given by functionals negative off them), unless one of the following holds.

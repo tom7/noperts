@@ -191,41 +191,4 @@ theorem isCyclicUnimodal_perp {k : ℕ} [NeZero k] (hk : 3 ≤ k)
     IsCyclicUnimodal (fun i : ZMod k => ((Eᵀ * E) *ᵥ p) ⬝ᵥ y i) :=
   isCyclicUnimodal_perp_subseq hk hk E hE y hy Y hyY c hcell id (fun _ _ _ h => h) p hperp hinj
 
-/-- **The perpendicular-pair (PP) certificate.**  `c` satisfies the orientation inequalities of the
-rim `y`; `p` satisfies those of the rim `y ∘ σ`, a cyclic subsequence of `y` (`σ` injective,
-preserving the cyclic order of triples, `m ≥ 3`); the views `E c` and `E p` are orthogonal; the
-depths of `p` on `y ∘ σ` are distinct.  Then `E Y` is Rupert. -/
-theorem isRupert_of_perp_pair {k m : ℕ} [NeZero k] [NeZero m] (hk : 3 ≤ k) (hm : 3 ≤ m)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (y : ZMod k → Fin 3 → ℝ) (hy : Function.Injective y) (Y : Finset (Fin 3 → ℝ))
-    (hyY : ∀ i, y i ∈ Y)
-    (σ : ZMod m → ZMod k) (hσi : Function.Injective σ)
-    (hσ : ∀ i j l, CycBetween i j l → CycBetween (σ i) (σ j) (σ l))
-    (c : Fin 3 → ℝ)
-    (hcell : ∀ i : ZMod k, ∀ v ∈ Y, v ≠ y i → v ≠ y (i + 1) →
-      0 < (Matrix.of ![y (i + 1) - y i, v - y i, c]).det)
-    (p : Fin 3 → ℝ)
-    (hcell' : ∀ i : ZMod m, ∀ v ∈ Y, v ≠ y (σ i) → v ≠ y (σ (i + 1)) →
-      0 < (Matrix.of ![y (σ (i + 1)) - y (σ i), v - y (σ i), p]).det)
-    (hperp : ((Eᵀ * E) *ᵥ c) ⬝ᵥ p = 0)
-    (hinj : Function.Injective fun i : ZMod m => ((Eᵀ * E) *ᵥ p) ⬝ᵥ y (σ i)) :
-    IsRupert (Y.image (emb E)) := by
-  have hz := isCyclicUnimodal_perp_subseq hk hm E hE y hy Y hyY c hcell σ hσ p hperp hinj
-  have hp0 : p ≠ 0 := by
-    intro h0
-    have h2 : y (σ 2) ≠ y (σ 0) := fun h => by
-      have := zmod_add_ne (k := m) (a := 2) (b := 0) (by omega) (by omega) (by omega) 0
-      simp at this
-      exact this (hσi (hy h))
-    have h3 : y (σ 2) ≠ y (σ (0 + 1)) := fun h => by
-      rw [zero_add] at h
-      have := zmod_add_ne (k := m) (a := 2) (b := 1) (by omega) (by omega) (by omega) 0
-      simp at this
-      exact this (hσi (hy h))
-    have := hcell' 0 _ (hyY _) h2 (by rw [zero_add] at h3 ⊢; exact h3)
-    rw [h0] at this
-    simp [Matrix.det_fin_three] at this
-  exact isRupert_of_rimCell_zmod hm E hE (fun i => y (σ i)) (hy.comp hσi) Y
-    (fun i => hyY _) p hp0 hcell' hz
-
 end Minimality.RimCell

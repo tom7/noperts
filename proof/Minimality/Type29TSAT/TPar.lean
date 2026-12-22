@@ -40,12 +40,6 @@ noncomputable def Lf (n a D : ℝ³) : ℝ := det3 n a D
 /-- The second level of a facing at the tie view: `K(s) = |N_t|^2 <D_f, N_s> - <N_t, D_f> <N_t, N_s>`. -/
 noncomputable def Kf (n a D : ℝ³) : ℝ := ⟪n, n⟫ * ⟪D, a⟫ - ⟪n, D⟫ * ⟪n, a⟫
 
-theorem dpl_eq_cross (n D : ℝ³) : dpl n D = cross (cross n D) n := by
-  ext i
-  fin_cases i <;>
-    simp only [dpl, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, PiLp.sub_apply, PiLp.smul_apply,
-      smul_eq_mul, cross_apply_zero, cross_apply_one, cross_apply_two, inn3] <;> ring
-
 /-- First level: `<a, n x D> = - L`. -/
 theorem inner_cross_eq_Lf (n a D : ℝ³) : ⟪a, cross n D⟫ = - Lf n a D := by
   simp only [Lf, det3_expand, inn3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
@@ -282,17 +276,6 @@ theorem fam36_sound (F : S0xFac 9 s0x_S29 x) {t f kind s s2 : Nat} {σ : ℝ} (h
     · exact Or.inr ⟨hk1, Or.inr h⟩
 
 /-! ### For T6: the tie view at the real data -/
-
-/-- Off Z0 the first level of the tie view is not zero (`u = w_f != 0`), and the facing levels of a facet are
-`<N_s, w> = -L` and `<N_s, d_+> = K`: restated for `s0x_lex2_rupert`'s `hfac`. -/
-theorem tie_levels (n a D : ℝ³) : ⟪a, cross n D⟫ = - Lf n a D ∧ ⟪a, dpl n D⟫ = Kf n a D :=
-  ⟨inner_cross_eq_Lf n a D, inner_dpl_eq_Kf n a D⟩
-
-/-- `t` itself is edge-on at every point of the tie view. -/
-theorem tie_t_levels (n D : ℝ³) : Lf n n D = 0 ∧ Kf n n D = 0 := by
-  refine ⟨?_, ?_⟩
-  · have := inner_cross_eq_Lf n n D; rw [inner_n_cross] at this; linarith
-  · rw [← inner_dpl_eq_Kf, inner_n_dpl]
 
 end Minimality.H29T.SAT
 

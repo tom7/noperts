@@ -1170,7 +1170,6 @@ def MpzppS11 : List Step := [
 (3736,[1557],[3729,1832]),
 (3738,[],[3735,3736,3577,3664,3578,3709,3567,3354,3568,3579,3728,1833])
 ]
-def MpzppSteps : List Step := MpzppS0 ++ MpzppS1 ++ MpzppS2 ++ MpzppS3 ++ MpzppS4 ++ MpzppS5 ++ MpzppS6 ++ MpzppS7 ++ MpzppS8 ++ MpzppS9 ++ MpzppS10 ++ MpzppS11
 def MpzppCnf : List Cl := [
 [11,13],
 [15,12],

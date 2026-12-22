@@ -1,7 +1,6 @@
 module
 public import Minimality.FootView012c
-public import Minimality.FootView012e
-
+public import Minimality.FootView012d
 
 /-!
 # FootView012f: closing `HeadSelfOpen2` to `hR5` and `h3`
@@ -23,9 +22,9 @@ namespace Minimality.FootView012f
 
 open scoped RealInnerProductSpace Matrix
 open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.T24.Corner
-open Minimality.T24.Sym Minimality.HeadSelf2 Minimality.TailK2Close Minimality.MidAssembly
+open Minimality.T24.Sym Minimality.TailK2Close Minimality.MidAssembly
 open Minimality.FootView012 Minimality.FootView012b Minimality.FootView012c
-open Minimality.FootView012d Minimality.FootView012e
+open Minimality.FootView012d
 open Minimality.T24.Z0 Minimality.T24.Kenobi Minimality.LexCell Minimality.GenQuad
 open Minimality.T24.TailCerts Minimality.T24.ResidueRows Minimality.HeadCE1Proof
 open Minimality.Frame Minimality.HeadDiagW Minimality.H24K.SAT Minimality.RimCell Minimality.TailR0Cells
@@ -1296,69 +1295,5 @@ private theorem head_lc012Fail_imp_exc2_no_hts' (hV : V012EqProp)
   exact headCE1_exc2_of_fail hs hs1 ht hst hL h62 h63 h65
     (fun h => (hH2 h).2.1) (fun h => lt_trans (hH2 h).1 (hH2 h).2.1) (fun h => (hH2 h).1)
     hL1 hFail
-
-/-- Final narrowing `headSelf2_of_7`: `HeadSelfOpen2` from ONLY `hR5` and `h3`. -/
-public theorem headSelf2_of_7
-    (hR5 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-      CoreRestDomain x F s t → b3 x ≤ 1 → b3 (x ∘ pi24) ≤ 1 → t ≤ s →
-      1 ≤ Yf x 4 2 → 1 ≤ Yf x 5 1 →
-      (HeadCE1Exc2 x F ∨ LC012Tie x F) →
-      (HeadCE1Exc2 (x ∘ pi24) (sym24 F) ∨ LC012Tie (x ∘ pi24) (sym24 F)) →
-      IsRupert (univ.image x))
-    (h3 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-      CoreRestDomain x F s t → b3 x ≤ 1 → b3 (x ∘ pi24) ≤ 1 → t ≤ s →
-      (Yf x 4 2 < 1 ∨ Yf x 5 1 < 1) → IsRupert (univ.image x)) :
-    HeadSelfOpen2 := by
-  intro x F s t hCR hb hb24 hts
-  by_cases hc : Yf x 4 2 < 1
-  · exact h3 x F s t hCR hb hb24 hts (Or.inl hc)
-  · by_cases he : Yf x 5 1 < 1
-    · exact h3 x F s t hCR hb hb24 hts (Or.inr he)
-    · have hc1 : 1 ≤ Yf x 4 2 := le_of_not_gt hc
-      have he1 : 1 ≤ Yf x 5 1 := le_of_not_gt he
-      by_cases hL : Gen.LexAny F
-      · exact Gen.lexAny_isRupert F (Minimality.H24.SAT.inj_of_fac F) hL
-      · have hE0 : HeadCE1Exc2 x F ∨ LC012Tie x F := by
-          by_cases hT : LC012Tie x F
-          · exact Or.inr hT
-          · exact Or.inl (head_lc012Fail_imp_exc2_no_hts' v012Eq hCR.1
-              hCR.2.2.2.2.1 hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1 hb hb24 hc1 he1
-              (v012PatternBridgeCore' hCR.1
-                hCR.2.2.2.2.1 hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1 hCR.2.2.1 hL hCR.2.1.1.2.1 hT))
-        by_cases hLT' : LCTriAny (sym24 F)
-        · exact isRupert_of_comp_pi24 (Minimality.T24.Kenobi.isRupert_of_LCTriAny (sym24 F) hLT')
-        · by_cases hL' : Gen.LexAny (sym24 F)
-          · exact isRupert_of_comp_pi24 (Gen.lexAny_isRupert (sym24 F) (Minimality.H24.SAT.inj_of_fac (sym24 F)) hL')
-          · by_cases hFC' : Minimality.T24.Z0.FacetCellF (sym24 F)
-            · refine isRupert_of_comp_pi24 ?_
-              obtain ⟨tf, uf, htf, hnb⟩ := hFC'
-              let fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ := fun i =>
-                { toFun := fun v => (sym24 F).f i v
-                  linear := (innerSL ℝ ((sym24 F).N i)).toLinearMap
-                  map_vadd' := fun p v => by
-                    have h1 := (sym24 F).hN i (v +ᵥ p) p
-                    simp only [vadd_eq_add, add_sub_cancel_right] at h1
-                    change (sym24 F).f i (v + p) = ⟪(sym24 F).N i, v⟫ + (sym24 F).f i p
-                    linarith }
-              refine Minimality.T24.Z0.isRupert_of_facetCell24 fs
-                (fun i j => ⟨(sym24 F).zero i j, (sym24 F).neg i j⟩)
-                ⟨tf, uf, htf, hnb⟩
-            · have hE1 : HeadCE1Exc2 (x ∘ pi24) (sym24 F) ∨ LC012Tie (x ∘ pi24) (sym24 F) := by
-                by_cases hT' : LC012Tie (x ∘ pi24) (sym24 F)
-                · exact Or.inr hT'
-                · have hO' : Minimality.H24K.SAT.OB1 (x ∘ pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hCR.1
-                  have hx3' : (x ∘ pi24) 3 - (x ∘ pi24) 0 =
-                      t • ((x ∘ pi24) 4 - (x ∘ pi24) 0) + s • ((x ∘ pi24) 5 - (x ∘ pi24) 0) := by
-                    simpa [pi24, add_comm] using hCR.2.2.2.2.2.2.1
-                  have hcc : (x ∘ pi24) ∘ pi24 = x := by
-                    funext i; simp [Function.comp_apply, pi24_pi24]
-                  have hb' : b3 ((x ∘ pi24) ∘ pi24) ≤ 1 := by rw [hcc]; exact hb
-                  have hc' : 1 ≤ Yf (x ∘ pi24) 4 2 := by rw [yf_pi24_42' F]; exact he1
-                  have he' : 1 ≤ Yf (x ∘ pi24) 5 1 := by rw [yf_pi24_51' F]; exact hc1
-                  have hFail' := v012PatternBridgeCore' hO'
-                    hCR.2.2.2.2.2.1 hCR.2.2.2.2.1 hx3' hLT' hL' hFC' hT'
-                  exact Or.inl (head_lc012Fail_imp_exc2_no_hts' v012Eq hO' hCR.2.2.2.2.2.1 hCR.2.2.2.2.1
-                    hx3' hb24 hb' hc' he' hFail')
-              exact hR5 x F s t hCR hb hb24 hts hc1 he1 hE0 hE1
 
 end Minimality.FootView012f

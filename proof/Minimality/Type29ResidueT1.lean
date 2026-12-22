@@ -263,8 +263,6 @@ theorem VL_f4_zero (N : NF29 x) (ht : N.t = 1) (hq : N.b2 + N.h2 = 0) :
     ⟪(s0x_fac29 N.facets).N 4, VLResT1 N⟫ = 0 := by
   rw [VL_f4 N ht, hq]; ring
 
-def patLResT1 (b : Bool) : Fin 9 → Bool := ![false, false, false, false, b, false, true, true, false]
-
 theorem VL_cross_ne (N : NF29 x) :
     cross ((s0x_fac29 N.facets).N 2) ((s0x_fac29 N.facets).N 8) ≠ 0 := by
   refine cross_ne_zero_of _ _ (x 0 - x 3) (facetN_ne N 2 0 1 (by decide) (by decide)) ?_ ?_
@@ -304,7 +302,6 @@ theorem VL_robB (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 
     · show ⟪x 6 - x 6, VLResT1 N⟫ < ⟪x 3 - x 6, VLResT1 N⟫
       rw [sub_self, inner_zero_left]; exact o3
   exact CornerSnap.robUni_of_sub_eq (fun i j => by simp only [inner_sub_left]; ring) hR
-
 
 /-! ### Lexicographic tilt leaves A, B (line view, rims 12364 and 2364) -/
 
@@ -553,7 +550,6 @@ theorem leafCResT1 (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫
   exact h29g_robUni_tr patCResT1 (k := 5) (by decide) ![0, 1, 4, 6, 3]
     (by intro i; fin_cases i <;> decide) (x 5 - x 3) (segC_rob N ht hUC hBC hw)
 
-
 /-! ### Coefficients of the edge-on facet normals -/
 
 theorem inner_x_slk (N : NF29 x) (t : Fin 9) (i j : Fin 7) :
@@ -683,18 +679,5 @@ theorem not_cellT1Slab_all (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.
   fun hC => residueT1_false N hN ha2 hb0 hOB hZ hC (residueT1_of_cellT1Slab N hN hb0 hOB hC)
 
 /-! ### Non-vacuity (the 11 fields of `ShapeT1` only; the full 24 conditions are checked in the report) -/
-
-theorem sat_shapeT1_q0 : ∃ a0 b0 h0 a2 b2 h2 s : ℝ, ShapeT1 a0 b0 h0 a2 b2 h2 s ∧ b2 + h2 = 0 :=
-  ⟨-37641/65536, 7415/16384, 16907/65536, -23971/32768, -18443/32768, 18443/32768, 126729/65536, by
-    refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩ <;> norm_num⟩
-
-theorem sat_shapeT1_pq : ∃ a0 b0 h0 a2 b2 h2 s : ℝ, ShapeT1 a0 b0 h0 a2 b2 h2 s ∧ b0 + h0 = b2 + h2 :=
-  ⟨-57853/65536, 5523/65536, 5340/65536, -8418/65536, -30018/65536, 40881/65536, 124686/65536, by
-    refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩ <;> norm_num⟩
-
-theorem sat_shapeT1_gen : ∃ a0 b0 h0 a2 b2 h2 s : ℝ, ShapeT1 a0 b0 h0 a2 b2 h2 s ∧
-    0 < b2 + h2 ∧ b2 + h2 < b0 + h0 :=
-  ⟨-37641/65536, 7415/16384, 16907/65536, -23971/32768, -18443/32768, 22387/32768, 126729/65536, by
-    refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_⟩ <;> norm_num⟩
 
 end Minimality.H29

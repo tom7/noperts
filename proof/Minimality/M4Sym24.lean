@@ -102,64 +102,10 @@ theorem cbarIn_comp_pi24 (x : Fin 7 → ℝ³) :
 @[simp] theorem sym24_f_apply {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v : Fin 7) :
     (sym24 F).f t ((x ∘ pi24) v) = F.f (sig24 t) (x (pi24 v)) := rfl
 
-theorem d45_comp_pi24 (x : Fin 7 → ℝ³) :
-    D45 (x ∘ pi24) = D45 x := by
-  simp only [D45, oblX2_comp_pi24, oblX6_comp_pi24, pi24_4, pi24_5]
-  ring
-
-theorem nB_comp_pi24 (x : Fin 7 → ℝ³) :
-    nB (x ∘ pi24) = nC x := by
-  simp only [nB, nC, oblX0_comp_pi24, oblX6_comp_pi24, pi24_4, pi24_5]
-
 theorem nC_comp_pi24 (x : Fin 7 → ℝ³) :
     nC (x ∘ pi24) = nB x := by
   simp only [nC, nB, oblX0_comp_pi24, oblX2_comp_pi24, pi24_4, pi24_5]
 
-/-- Twin of `kappa5` for the `(2 6)(4 5)` mirror (`06` edge). -/
-noncomputable def kappa4 (x : Fin 7 → ℝ³) : ℝ :=
-  oblX2 x 3 * (omega3 x * oblX0 x 4 - oblX6 x 4) + oblX2 x 4 * (1 - oblX2 x 3)
-
-theorem kappa5_comp_pi24 (x : Fin 7 → ℝ³) :
-    kappa5 (x ∘ pi24) = kappa4 x := by
-  simp only [kappa5, kappa4, oblX0_comp_pi24, oblX2_comp_pi24, oblX6_comp_pi24,
-    omega3_comp_pi24, pi24_3, pi24_5]
-
-theorem v31_comp_pi24 (x : Fin 7 → ℝ³) :
-    v31 (x ∘ pi24) = v30 x := by
-  simp only [v31, v30, nC_comp_pi24, d45_comp_pi24, Function.comp_apply, pi24_0, pi24_1, pi24_6]
-
-theorem v30_comp_pi24 (x : Fin 7 → ℝ³) :
-    v30 (x ∘ pi24) = v31 x := by
-  simp only [v30, v31, nB_comp_pi24, d45_comp_pi24, Function.comp_apply, pi24_0, pi24_1, pi24_2]
-
 /-! ### Twin Check: Edge-`06` Mirror of `m4half` and `isRupert_of_m4half` -/
-
-theorem m4half_twin {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : CbarIn x) (hac : ⟪x 0 - x 1, x 6 - x 1⟫ ≤ 0)
-    (h235 : F.f 6 (x 6) < F.f 6 (x 0)) (hb3 : oblX2 x 3 < 1) (hk4 : kappa4 x < 0)
-    (hL : ¬ LexAny F) (hS : ¬ SplitAny24 F) :
-    0 ≤ ⟪x 2 - x 6, x 6 - x 0⟫ := by
-  have hm := m4half (sym24 F)
-    ((cbarIn_comp_pi24 x).2 hC)
-    (by simpa [Function.comp_apply] using hac)
-    (by simpa [sym24_f_apply] using h235)
-    (by simpa [oblX6_comp_pi24] using hb3)
-    (by simpa [kappa5_comp_pi24] using hk4)
-    (fun h => hL (lexAny_sym F h))
-    (fun h => hS (splitAny24_sym F h))
-  simpa [Function.comp_apply] using hm
-
-theorem isRupert_of_m4half_twin {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : CbarIn x) (hac : ⟪x 0 - x 1, x 6 - x 1⟫ ≤ 0)
-    (h235 : F.f 6 (x 6) < F.f 6 (x 0)) (hb3 : oblX2 x 3 < 1) (hk4 : kappa4 x < 0)
-    (hz : ⟪x 2 - x 6, x 6 - x 0⟫ < 0) :
-    IsRupert (univ.image x) :=
-  isRupert_of_comp_pi24 (isRupert_of_m4half (sym24 F)
-    ((cbarIn_comp_pi24 x).2 hC)
-    (by simpa [Function.comp_apply] using hac)
-    (by simpa [sym24_f_apply] using h235)
-    (by simpa [oblX6_comp_pi24] using hb3)
-    (by simpa [kappa5_comp_pi24] using hk4)
-    (by simpa [Function.comp_apply] using hz))
 
 end Minimality.T24.Sym

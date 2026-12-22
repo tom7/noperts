@@ -344,15 +344,6 @@ theorem boxR1b_iff_flatR {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDom
   obtain ⟨-, -, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
   exact (boxL1b_iff_flatL hCR' (by rw [y32]; exact hq)).trans (A8.flatR_iff_mirror F)
 
-/-- On `C ∧ q, r ≤ 1` the three Cell-1 boxes are `a + b > 1 ∧ d + f > 1`, `FlatL ∧ d + f > 1`, `FlatL ∧ FlatR`. -/
-theorem boxes_qr {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) :
-    (P10B x F ↔ 1 < Yf x 4 0 + Yf x 4 1 ∧ 1 < Yf x 5 0 + Yf x 5 2) ∧
-    (MixB x F ↔ A8.FlatL x ∧ 1 < Yf x 5 0 + Yf x 5 2) ∧ (TTB x F ↔ A8.FlatL x ∧ A8.FlatR x) := by
-  refine ⟨and_congr (A8.boxL1a_iff_of_r_le hCR hr) (A8.boxR1a_iff_of_q_le hCR hq),
-    and_congr (boxL1b_iff_flatL hCR hr) (A8.boxR1a_iff_of_q_le hCR hq),
-    and_congr (boxL1b_iff_flatL hCR hr) (boxR1b_iff_flatR hCR hq)⟩
-
 /-- `C ∧ B ∧ r > 1` is empty (the plain form of a non-strict crown corner). -/
 def RGt1Empty (B : BoxP) : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t → B x F → 1 < Yf x 3 2 → False
@@ -375,49 +366,6 @@ theorem crownNS_rem2_iff : CrownNS Rem2B ↔ A8.P10Rem2Small := by
 theorem crownNS_mixR_iff : CrownNS MixRB ↔ RGt1Empty MixRB := crownNS_iff MixRB (fun _ _ hb => hb.1.1)
 theorem crownNS_mixL_iff : CrownNS MixB ↔ RGt1Empty MixB := crownNS_iff MixB (fun _ _ hb => hb.1.1)
 theorem crownNS_tt_iff : CrownNS TTB ↔ RGt1Empty TTB := crownNS_iff TTB (fun _ _ hb => hb.1.1)
-
-/-- On `C ∧ q, r ≤ 1` the boxes are automatic: `BoxL1 ∧ BoxR1`, so the four corners `P10B`, `MixB`, `MixRB`
-(`L1a ∧ R1b`), `TTB` cover. -/
-theorem cover_qr {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) : P10B x F ∨ MixB x F ∨ MixRB x F ∨ TTB x F := by
-  have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
-  obtain ⟨-, -, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
-  have hL1 : BoxL1 x F := A8.boxL1_of_r_le hCR hr
-  have hR1 : BoxR1 x F := A8.boxL1_of_r_le hCR' (by rw [y32]; exact hq)
-  by_cases hLa : 1 < Yf x 4 0 + Yf x 4 1 ∧ 1 < Yf x 3 0 + Yf x 3 1 <;>
-    by_cases hRa : 1 < Yf (x ∘ pi24) 4 0 + Yf (x ∘ pi24) 4 1 ∧ 1 < Yf (x ∘ pi24) 3 0 + Yf (x ∘ pi24) 3 1
-  · exact Or.inl ⟨⟨hL1, hLa⟩, ⟨hR1, hRa⟩⟩
-  · exact Or.inr (Or.inr (Or.inl ⟨⟨hL1, hLa⟩, ⟨hR1, hRa⟩⟩))
-  · exact Or.inr (Or.inl ⟨⟨hL1, hLa⟩, ⟨hR1, hRa⟩⟩)
-  · exact Or.inr (Or.inr (Or.inr ⟨⟨hL1, hLa⟩, ⟨hR1, hRa⟩⟩))
-
-/-- The box-free tie leaf is exactly the four per-box tie leaves (the `MixRB` one is not needed by the root). -/
-theorem tie_boxfree_iff : Tie236W (fun _ _ => True) ↔
-    Tie236W P10B ∧ Tie236W MixB ∧ Tie236W MixRB ∧ Tie236W TTB := by
-  constructor
-  · intro h
-    exact ⟨fun x F s t hCR _ => h x F s t hCR trivial, fun x F s t hCR _ => h x F s t hCR trivial,
-      fun x F s t hCR _ => h x F s t hCR trivial, fun x F s t hCR _ => h x F s t hCR trivial⟩
-  · rintro ⟨h1, h2, h3, h4⟩ x F s t hCR _ hq hr
-    rcases cover_qr hCR hq hr with hb | hb | hb | hb
-    · exact h1 x F s t hCR hb hq hr
-    · exact h2 x F s t hCR hb hq hr
-    · exact h3 x F s t hCR hb hq hr
-    · exact h4 x F s t hCR hb hq hr
-
-/-- The same for the residue leaf. -/
-theorem res_boxfree_iff : Res236W (fun _ _ => True) ↔
-    Res236W P10B ∧ Res236W MixB ∧ Res236W MixRB ∧ Res236W TTB := by
-  constructor
-  · intro h
-    exact ⟨fun x F s t hCR _ => h x F s t hCR trivial, fun x F s t hCR _ => h x F s t hCR trivial,
-      fun x F s t hCR _ => h x F s t hCR trivial, fun x F s t hCR _ => h x F s t hCR trivial⟩
-  · rintro ⟨h1, h2, h3, h4⟩ x F s t hCR _ hq hr
-    rcases cover_qr hCR hq hr with hb | hb | hb | hb
-    · exact h1 x F s t hCR hb hq hr
-    · exact h2 x F s t hCR hb hq hr
-    · exact h3 x F s t hCR hb hq hr
-    · exact h4 x F s t hCR hb hq hr
 
 /-! ### Monotonicity in the box and the box-free corollary -/
 

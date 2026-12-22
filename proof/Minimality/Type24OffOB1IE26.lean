@@ -300,7 +300,6 @@ theorem bsCondSym_of_s1D0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0
   · exact Or.inl ⟨h, lexLt3_trans' h10 h, lexLt3_trans' h20 h⟩
   · exact Or.inr ⟨h, lexLt3_trans' h34' h⟩
 
-
 /-- **The `E26M` piece with `τ < 0` is a lex cell** off `⟪e4, e5⟫ = 0` and `K D > 0` (named lemma "IE26"):
 `⟪e4, e5⟫ > 0` forces `D = 0` (mirror Bs view, `bsCondSym_of_s1D0`), `⟪e4, e5⟫ < 0` gives the K0 view
 (`lexAny_of_ie26K0`); `Z > 0` from `τ Z < 0`. -/
@@ -391,48 +390,10 @@ theorem q45ResWR12_of_R10 {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4) (h5 : 
   obtain ⟨s, t, hs, ht, hst, hd, hE⟩ := h.2
   exact ⟨s, t, hs, ht, hst, hd, e26M12Res_of F h4 h5 hs ht b1 b2 hd hE hL⟩
 
-/-- [OPEN] **The special piece with the `τ < 0` part of `E26M` closed (IMPE26), Rupert form**: `OpenSpecialR10`
-with `Q45ResWR12` in place of `Q45ResWR10` (equivalent: `openSpecialR12_iff_R10`). -/
-def OpenSpecialR12 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR12 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR12 ↔ OpenSpecialR10` (a lex cell gives `IsRupert` directly). -/
-theorem openSpecialR12_iff_R10 : OpenSpecialR12 ↔ OpenSpecialR10 := by
-  constructor
-  · intro h x F hO h4 h5 b1 b2 b3 b4 hr hF
-    by_cases hL : Gen.LexAny F
-    · exact EM.isRupert_of_lexAny F hL
-    · exact h x F hO h4 h5 b1 b2 b3 b4 (q45ResWR12_of_R10 h4 h5 b1 b2 hr hL) hF
-  · exact fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF
-
-/-- [PROVED] Generic + special (IMPE26) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_R12 (h1 : OpenOB1) (h2 : OpenSpecialR12) : Open24Rupert :=
-  open24Rupert_of_split_R10 h1 (openSpecialR12_iff_R10.1 h2)
-
 end IE26
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialR12` (IMPE26). -/
-theorem open24Rupert_of_cellCoverEmpty28_R12 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialR12) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_R10 hN (OSpec.openSpecialR12_iff_R10.1 hS)
-
-/-- [PROVED] The `E4` cell chain with `OSpec.OpenSpecialR12`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_R12 (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialR12) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_R10 hN (OSpec.openSpecialR12_iff_R10.1 hS)
-
-/-- [PROVED] The `E10` cell chain with `OSpec.OpenSpecialR12`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_R12 (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialR12) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_R10 hN (OSpec.openSpecialR12_iff_R10.1 hS)
 
 end Minimality.T24.Cell

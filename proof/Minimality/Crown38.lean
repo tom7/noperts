@@ -331,16 +331,6 @@ theorem p9_s1_false_c (hF : CrownFacts x F s t) (h9 : P9 x) (hs : s = 1) :
   have : 0 < (1 + omega3 x) * (-F.f 4 (x 1)) := mul_pos (by linarith) (by linarith)
   nlinarith
 
-theorem p8_false_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (h : P8 x) : False := by
-  obtain ⟨-, -, h6, h5⟩ := h
-  have := (eq_add (cf_dom hF) (cf_hr hF) (cf_hb2 hF) h6).1
-  linarith
-
-theorem p11_false_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (h : P11 x) : False := by
-  obtain ⟨-, h6, h5, -⟩ := h
-  have := (eq_add (cf_dom hF) (cf_hr hF) (cf_hb2 hF) h6).1
-  linarith
-
 theorem cm_facts_c {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs : s ≤ 1) :
     1 < Yf x 4 2 ∧ Yf x 4 0 + Yf x 4 1 < o5_of x * (Yf x 4 2 - 1) := by
   have h8 : 0 ≤ ⟪F.N 8, x 5 - x 0⟫ := by
@@ -946,7 +936,6 @@ theorem crownFacts_of {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain
   obtain ⟨-, hW4, hW8⟩ := w_rows_of_b2 hCR hRN hr hb2
   have hW4' : ⟪x 4 - x 0, Wn x⟫ ≤ 0 := by rw [inner_sub_left]; linarith
   exact ⟨hCR, hr, hq, h2, hb2, h7_of_b2 hCR hRN hr hb2, hS35, n3W_pos F hO hb2, hW8, hW4', hz⟩
-
 
 /-! ## `Surv35` on the crown (weak-`D` copies of the `B17E5`/`B17F5` rows) -/
 

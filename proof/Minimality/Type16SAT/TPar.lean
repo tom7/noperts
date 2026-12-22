@@ -150,30 +150,6 @@ theorem zero_facet_antipar (F : S0xFac 8 V2.fIdx x) {t s : Fin 8} {D : ℝ³} (h
 
 /-! ### The vertex-disjoint facet pairs of type 16: AG, BC, DF, DH -/
 
-/-- The vertex-disjoint facet pairs of type 16 (`V2.fIdx`: A 0235, B 1356, C 024, D 036, E 046, F 145, G 146, H 245),
-as encoder indices `t < s`: A-G, B-C, D-F, D-H (type 29 has seven).  On the PL/Z strata D and F are parallel. -/
-def disjPairs : List (Nat × Nat) := [(0, 6), (1, 2), (3, 5), (3, 7)]
-
-/-- Two distinct facets share no vertex iff they are one of the pairs of `disjPairs`. -/
-theorem disj_iff : ∀ t s : Fin 8, t ≠ s →
-    (Disjoint (V2.fIdx t) (V2.fIdx s) ↔ ((t.val, s.val) ∈ disjPairs ∨ (s.val, t.val) ∈ disjPairs)) := by
-  decide +kernel
-
-/-- **antipar_pairs**: two distinct facets of type 16 with proportional normals are one of the pairs AG, BC, DF, DH. -/
-theorem antipar_pairs (F : S0xFac 8 V2.fIdx x) {t s : Fin 8} {r : ℝ} (hne : t ≠ s) (hN : F.N s = r • F.N t) :
-    (t.val, s.val) ∈ disjPairs ∨ (s.val, t.val) ∈ disjPairs := by
-  refine (disj_iff t s hne).mp ?_
-  rw [Finset.disjoint_left]
-  intro v hvt hvs
-  exact antipar_disjoint F hne hN v hvt hvs
-
-/-- Off Z0, the zero facet of a tie view at `t` is a disjoint partner of `t` (AG, BC, DF or DH). -/
-theorem zero_facet_pair (F : S0xFac 8 V2.fIdx x) {t s : Fin 8} {D : ℝ³} (hZ : cross (F.N t) D ≠ 0)
-    (hne : t ≠ s) (h1 : Lf (F.N t) (F.N s) D = 0) (h2 : Kf (F.N t) (F.N s) D = 0) :
-    (t.val, s.val) ∈ disjPairs ∨ (s.val, t.val) ∈ disjPairs := by
-  obtain ⟨r, -, hr⟩ := zero_facet_antipar F hZ hne h1 h2
-  exact antipar_pairs F hne hr
-
 /-! ### Family 36, geometric core (off Z0) -/
 
 /-- (a): a facet `s != t` with a vertex of `t` is not edge-on at the tie view. -/
@@ -303,17 +279,6 @@ theorem fam36_sound (F : S0xFac 8 V2.fIdx x) {t f kind s s2 : Nat} {σ : ℝ} (h
     · exact Or.inr ⟨hk1, Or.inr h⟩
 
 /-! ### For T6: the tie view at the real data -/
-
-/-- Off Z0 the first level of the tie view is not zero (`u = w_f != 0`), and the facing levels of a facet are
-`<N_s, w> = -L` and `<N_s, d_+> = K`: restated for `s0x_lex2_rupert`'s `hfac`. -/
-theorem tie_levels (n a D : ℝ³) : ⟪a, cross n D⟫ = - Lf n a D ∧ ⟪a, dpl n D⟫ = Kf n a D :=
-  ⟨inner_cross_eq_Lf n a D, inner_dpl_eq_Kf n a D⟩
-
-/-- `t` itself is edge-on at every point of the tie view. -/
-theorem tie_t_levels (n D : ℝ³) : Lf n n D = 0 ∧ Kf n n D = 0 := by
-  refine ⟨?_, ?_⟩
-  · have := inner_cross_eq_Lf n n D; rw [inner_n_cross] at this; linarith
-  · rw [← inner_dpl_eq_Kf, inner_n_dpl]
 
 end Minimality.H16T.SAT
 

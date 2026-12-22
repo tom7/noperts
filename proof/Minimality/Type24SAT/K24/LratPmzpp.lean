@@ -1099,7 +1099,6 @@ def PmzppS10 : List Step := [
 (4186,[300],[4171,4031,4177,3830,3813,3038]),
 (4190,[],[4175,4186,3818,3816,3900,3899,3901,3817,4169,3016])
 ]
-def PmzppSteps : List Step := PmzppS0 ++ PmzppS1 ++ PmzppS2 ++ PmzppS3 ++ PmzppS4 ++ PmzppS5 ++ PmzppS6 ++ PmzppS7 ++ PmzppS8 ++ PmzppS9 ++ PmzppS10
 def PmzppCnf : List Cl := [
 [7,9],
 [5,8],

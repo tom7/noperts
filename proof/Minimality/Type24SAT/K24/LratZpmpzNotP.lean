@@ -1166,7 +1166,6 @@ def ZpmpzNotPS11 : List Step := [
 (5016,[1851],[4986,2792]),
 (5020,[],[5016,5007,4980,2793])
 ]
-def ZpmpzNotPSteps : List Step := ZpmpzNotPS0 ++ ZpmpzNotPS1 ++ ZpmpzNotPS2 ++ ZpmpzNotPS3 ++ ZpmpzNotPS4 ++ ZpmpzNotPS5 ++ ZpmpzNotPS6 ++ ZpmpzNotPS7 ++ ZpmpzNotPS8 ++ ZpmpzNotPS9 ++ ZpmpzNotPS10 ++ ZpmpzNotPS11
 def ZpmpzNotPCnf : List Cl := [
 [7,9],
 [5,8],

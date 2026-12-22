@@ -57,14 +57,6 @@ theorem h5'_ge_one_of_K7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDom
     1 ≤ h012 (x ∘ pi24) 4 :=
   h4_ge_one (sym24 F) (coreRest_mirror hCR hR) (fun h => hR (isRupert_of_comp_pi24 h)) hb.1.1 hK
 
-/-- `K7` on both sides from the N7 corner alone (no `G10DUH4One`). -/
-theorem k7_pair (hN : G10DUN7Corner) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hCR : CoreRestDomain x F s t) (hL : BoxL1a x F) (hR : BoxR1a x F) :
-    K7 x F ∧ K7 (x ∘ pi24) (sym24 F) := by
-  have hCR' := coreRest_mirror hCR (notRupert_of_coreRest hCR)
-  exact ⟨by by_contra h; exact notRupert_of_coreRest hCR (hN x F s t hCR hL h),
-    by by_contra h; exact notRupert_of_coreRest hCR' (hN _ _ _ _ hCR' hR h)⟩
-
 /-! ### 1. `grand_miracle_w7` with weak `h5'` -/
 
 /-- `gm7_real` with `0 < t` and `0 <= P'`. -/
@@ -187,31 +179,6 @@ theorem cell_core_weak (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDoma
   · exact patII7w_false_gen F (tstar_pos F hCb hq) (min_le_right _ _)
       (n3_w7_tstar_nonneg F hCb (noFC hCR)) hz.le (hpos_of_d_le_one F hCb hd) h
 
-/-- **A388 sec. 0 / 1 cell (x side).**  `q > 1 /\ d <= 1` closes with only `K7 x`, `K7 (x o pi24)`:
-no `S5_num`, no `h4 <> 1`, no `G10DUH4One`. -/
-theorem cell_x_rupert (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDomain x F s τ)
-    (hL : BoxL1a x F) (hR : BoxR1a x F) (hK : K7 x F) (hK' : K7 (x ∘ pi24) (sym24 F))
-    (hq : 1 < Yf x 3 1) (hd : Yf x 5 0 ≤ 1) : IsRupert (univ.image x) := by
-  by_contra hnot
-  exact hnot (cell_core_weak F hCR hL.1 hR.1 hq hd (h5_gt_one_of_K7 F hCR hnot hL.1.1 hK)
-    (h5'_ge_one_of_K7 F hCR hnot hR hK'))
-
-/-- **Mirror cell.**  `r > 1 /\ a <= 1`, same hypotheses. -/
-theorem cell_mirror_rupert (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDomain x F s τ)
-    (hL : BoxL1a x F) (hR : BoxR1a x F) (hK : K7 x F) (hK' : K7 (x ∘ pi24) (sym24 F))
-    (hr : 1 < Yf x 3 2) (ha : Yf x 4 0 ≤ 1) : IsRupert (univ.image x) := by
-  by_contra hnot
-  have hCR' := coreRest_mirror hCR hnot
-  have hnot' : ¬ IsRupert (univ.image (x ∘ pi24)) := fun h => hnot (isRupert_of_comp_pi24 h)
-  have hq' : 1 < Yf (x ∘ pi24) 3 1 := by
-    rw [(Minimality.G13Q.yf_pi24_swapQ F 3 3 rfl).2.1]; exact hr
-  have hd' : Yf (x ∘ pi24) 5 0 ≤ 1 := by
-    rw [(Minimality.G13Q.yf_pi24_swapQ F 5 4 rfl).1]; exact ha
-  have h4ge := h4_ge_one F hCR hnot hL.1.1 hK
-  have h5' : 1 ≤ h012 ((x ∘ pi24) ∘ pi24) 4 := by rw [comp_pi24_pi24]; exact h4ge
-  exact hnot (isRupert_of_comp_pi24 (cell_core_weak (sym24 F) hCR' hR.1 (boxL1_dm hL.1) hq' hd'
-    (h5_gt_one_of_K7 (sym24 F) hCR' hnot' hR.1.1 hK') h5'))
-
 /-- **A388 sec. 2 (strict version).**  `q > 1`, `o3 (d - 1) <= e + f` and `z0 < z5` at `w7(t*)` close,
 for ANY `d` (the `d <= 1` case needs no `hz` hypothesis, see `cell_x_rupert`).  The weak `z0 <= z5` of A388
 does not suffice: the rim lemma `isRupert_or_patII7'` needs `z0 < z5`. -/
@@ -250,20 +217,5 @@ def G10DUOpenSym : Prop :=
     (LC126Fail x F ∨ LC126Tie x F) → G10DULeafAnte x F →
     (Yf x 3 1 ≤ 1 ∨ 1 < Yf x 5 0) → (Yf x 3 2 ≤ 1 ∨ 1 < Yf x 4 0) →
     IsRupert (univ.image x)
-
-/-- **Summary 3.**  `ChainTailG10DU_leaf2` from the N7 corner alone (`G10DUH4One` absorbed) and the one
-symmetric open cell. -/
-theorem chainTailG10DU_leaf2_of_sym (hN : G10DUN7Corner) (hO : G10DUOpenSym) :
-    ChainTailG10DU_leaf2 := by
-  intro x F s t hCR hFC hL hR h126 hd
-  have hnot := notRupert_of_coreRest hCR
-  obtain ⟨hK, hK'⟩ := k7_pair hN hCR hL hR
-  by_cases c1 : 1 < Yf x 3 1 ∧ Yf x 5 0 ≤ 1
-  · exact hnot (cell_x_rupert F hCR hL hR hK hK' c1.1 c1.2)
-  by_cases c2 : 1 < Yf x 3 2 ∧ Yf x 4 0 ≤ 1
-  · exact hnot (cell_mirror_rupert F hCR hL hR hK hK' c2.1 c2.2)
-  refine hnot (hO x F s t hCR hFC hL hR h126 hd ?_ ?_)
-  · by_contra hh; push Not at hh; exact c1 ⟨hh.1, hh.2⟩
-  · by_contra hh; push Not at hh; exact c2 ⟨hh.1, hh.2⟩
 
 end Minimality.G10Core5

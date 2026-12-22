@@ -30,9 +30,10 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.RimBridge Minimality.EdgeOrient24 Minimality.G13ViewA Minimality.G13ViewA2
   Minimality.W7Circle Minimality.SweepIds Minimality.W7Mid Minimality.W7Line Minimality.W6Circle
   Minimality.W6Views Minimality.G10DUWire Minimality.G10Core1 Minimality.G10Core2
-  Minimality.G10Core3 Minimality.G11bCells Minimality.G11bCells2 Minimality.G13Letter635 Minimality.G11bT3Letter
-  Minimality.G12Letter Minimality.G12Dichotomy Minimality.MirrorSym Minimality.ChainTails13
-  Minimality.G13Assembly2 Minimality.G13Corner7Proof Minimality.G12CellLetters Minimality.LongestEdge Minimality.TailR0Cells
+  Minimality.G10Core3 Minimality.G11bCells Minimality.G11bCells2 Minimality.G13Letter635
+  Minimality.G11bT3Letter Minimality.G12Letter Minimality.G12Dichotomy Minimality.MirrorSym
+  Minimality.ChainTails13 Minimality.G13Assembly2 Minimality.G13Corner7Proof
+  Minimality.G12CellLetters Minimality.TailR0Cells
 open Minimality.T24.Kenobi Minimality.T24.Z0 Minimality.T24.ChamberAssembly
 open Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain
 open Minimality.ChainTails Minimality.ChainTails2 Minimality.ChainTails3 Minimality.ChainTails4
@@ -118,78 +119,6 @@ theorem a1_z5_lt_z0 {x : Fin 7 → ℝ³} {s t : ℝ} (hinj : Function.Injective
   push Not at hc
   nlinarith [mul_nonneg ht.le (sub_nonneg.2 hc)]
 
-/-- Literal bookkeeping for one rim case of `ResA1`. -/
-theorem case_mkA1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {N : ℕ} [NeZero N] {r : ZMod (N + 1) → Fin 7}
-    (W : Finset (Fin 9)) (hW : W ⊆ {0, 1, 2, 5})
-    (hcyc : S0xCycUD s0x_S24 r ({4} ∪ W) (Finset.univ \ ({4} ∪ W)))
-    (hpos : ∀ t ∈ W, 0 < a1d F t) (hneg : ∀ t ∈ ({0, 1, 2, 5} : Finset (Fin 9)), t ∉ W → a1d F t < 0)
-    (hu : IsCyclicUnimodal (skipAt (fun i => a1z x (r i)) 0)) :
-    CaseRes F 4 6 3 {4} {0, 1, 2, 5} (N := N) r :=
-  ⟨W, hW, hcyc, hpos, hneg, hu⟩
-
-/-- Residual facts of letter A1 (tree sign, view `m1`), given `0 < lam < 1`.  `s` is the `s` of `CoreRestDomain`. -/
-def A1Facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s : ℝ) : Prop :=
-  a1d F 0 ≠ 0 ∧ a1d F 2 ≠ 0 ∧ a1d F 5 ≠ 0 ∧
-  (0 < a1d F 0 → 0 < a1d F 2 → 0 < a1d F 5) ∧
-  a1z x 2 < a1z x 6 ∧ a1z x 2 < a1z x 1 ∧ a1z x 1 < a1z x 0 ∧ a1z x 6 ≠ a1z x 1 ∧ a1z x 6 ≠ a1z x 0 ∧
-  (0 < a1d F 0 → a1d F 2 < 0 → a1d F 5 < 0 → a1z x 0 < a1z x 6 ∨ a1z x 1 < a1z x 6) ∧
-  (0 < a1d F 0 → 0 < a1d F 2 → 0 < a1d F 5 →
-    a1z x 5 ≠ a1z x 2 ∧ a1z x 5 ≠ a1z x 6 ∧ (0 < (1 - s) * (a1z x 4 - a1z x 0) → a1z x 5 < a1z x 0))
-
-theorem resA1_of_facts {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (h0 : 0 < footLam (x 4) (x 6) (x 3)) (h1 : footLam (x 4) (x 6) (x 3) < 1) (hf : A1Facts F s) :
-    ResA1 F := by
-  obtain ⟨n0, n2, n5, ex, D1, D2, D3, D4, D5, P3, P8⟩ := hf
-  have hFC : ¬ FacetCellF F := Minimality.G13CornerProof.noFC hCR
-  have hinj := inj_of_fac24 F
-  have d1 := a1d1_pos F hFC h0 h1
-  have ht : 0 < t := hCR.2.2.2.2.2.1
-  have hx : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) := hCR.2.2.2.2.2.2.1
-  have hnm : 0 < ⟪footVec (x 4) (x 6) (x 3), footVec (x 4) (x 6) (x 3)⟫ := by
-    have := a1d4_pos F
-    unfold a1d at this
-    exact real_inner_self_pos.2 (fun hz => by rw [hz, inner_zero_right] at this; exact lt_irrefl _ this)
-  have D23 : a1z x 2 ≠ a1z x 0 := (D2.trans D3).ne
-  rcases lt_or_gt_of_ne n0 with d0 | d0 <;> rcases lt_or_gt_of_ne n2 with d2 | d2 <;>
-    rcases lt_or_gt_of_ne n5 with d5 | d5
-  · -- (-,-,-): rim 4-6-1-0
-    exact ⟨h0, h1, Or.inl (case_mkA1 F (N := 3) {1} (by decide) (by decide) (by simp [*]) (by simp [*])
-      (uni3 _ D4 D5 D3.ne))⟩
-  · -- (-,-,+): rim 4-6-2-1-0
-    refine ⟨h0, h1, Or.inr (Or.inr (Or.inr (Or.inl (case_mkA1 F (N := 4) {1, 5} (by decide) (by decide)
-      (by simp [*]) (by simp [*]) ?_))))⟩
-    exact uni4 _ D1.ne' D4 D5 D2.ne D23 D3.ne (Or.inr (Or.inr (Or.inr D3)))
-      (Or.inl D1)
-  · -- (-,+,-): rim 4-6-1-0
-    exact ⟨h0, h1, Or.inl (case_mkA1 F (N := 3) {1, 2} (by decide) (by decide) (by simp [*]) (by simp [*])
-      (uni3 _ D4 D5 D3.ne))⟩
-  · -- (-,+,+): rim 4-6-2-1-0
-    refine ⟨h0, h1, Or.inr (Or.inr (Or.inr (Or.inl (case_mkA1 F (N := 4) {1, 2, 5} (by decide) (by decide)
-      (by simp [*]) (by simp [*]) ?_))))⟩
-    exact uni4 _ D1.ne' D4 D5 D2.ne D23 D3.ne (Or.inr (Or.inr (Or.inr D3)))
-      (Or.inl D1)
-  · -- (+,-,-): rim 4-6-1-2-0
-    refine ⟨h0, h1, Or.inr (Or.inr (Or.inl (case_mkA1 F (N := 4) {0, 1} (by decide) (by decide)
-      (by simp [*]) (by simp [*]) ?_)))⟩
-    refine uni4 _ D4 D1.ne' D5 D2.ne' D3.ne D23 (Or.inr (Or.inr (Or.inl D2))) ?_
-    rcases P3 d0 d2 d5 with h | h
-    · exact Or.inr (Or.inl h)
-    · exact Or.inl h
-  · -- (+,-,+): rim 4-6-2-0
-    exact ⟨h0, h1, Or.inr (Or.inl (case_mkA1 F (N := 3) {0, 1, 5} (by decide) (by decide) (by simp [*])
-      (by simp [*]) (uni3 _ D1.ne' D5 D23)))⟩
-  · -- (+,+,-): excluded
-    exact absurd (ex d0 d2) (not_lt.2 d5.le)
-  · -- (+,+,+): rim 4-6-2-5-0
-    obtain ⟨e25, e56, hz⟩ := P8 d0 d2 d5
-    have z50 : a1z x 5 < a1z x 0 := by
-      by_cases hA : 0 < (1 - s) * (a1z x 4 - a1z x 0)
-      · exact hz hA
-      · exact a1_z5_lt_z0 hinj ht hnm hx (not_lt.1 hA)
-    refine ⟨h0, h1, Or.inr (Or.inr (Or.inr (Or.inr (case_mkA1 F (N := 4) {0, 1, 2, 5} (by decide)
-      (by decide) (by simp [*]) (by simp [*]) ?_))))⟩
-    exact uni4 _ D1.ne' e56.symm D5 e25.symm D23 z50.ne (Or.inr (Or.inr (Or.inr z50))) (Or.inl D1)
-
 /-! ### Letter A2 -/
 
 noncomputable def a2z (x : Fin 7 → ℝ³) (i : Fin 7) : ℝ := ⟪x i, footVec (x 2) (x 5) (x 0)⟫
@@ -251,20 +180,5 @@ theorem resA3_of_facts {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (hf : A3Fa
   exact uni4 _ e43 e42 z14.ne' z23.ne' e31 e21 (Or.inr (Or.inr (Or.inl z23))) (Or.inr (Or.inl z14))
 
 /-! ### The split -/
-
-/-- **Cell A, split form.**  Either `A1 = f8(4,6,3)` applies (foot of apex 3 inside chord 4-6, plus `A1Facts`), or
-`A2 = f2(2,5,0)` (`A2Facts`) or `A3 = f4(0,4,6)` (`A3Facts`).  SAMPLED (exact, 71 cell-A points of `g12Rpt.txt`):
-first disjunct on 57, second on the 12 further points with `lam1 < 0` and `lam2 in (0,1)`, third on the last 2. -/
-def G12CellA_split : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s τ : ℝ), G12Ctx x F s τ →
-    ¬ LetterOK x F → ¬ LetterOK (x ∘ pi24) (sym24 F) → 1 < omega3 x →
-    (0 < footLam (x 4) (x 6) (x 3) ∧ footLam (x 4) (x 6) (x 3) < 1 ∧ A1Facts F s) ∨ A2Facts F ∨ A3Facts F
-
-theorem g12CellA_of_split (h : G12CellA_split) : G12RemCellA := by
-  intro x F s τ hG h1 h2 ho
-  rcases h x F s τ hG h1 h2 ho with ⟨l0, l1, hf⟩ | hf | hf
-  · exact rupert_of_resA1 (resA1_of_facts hG.1 l0 l1 hf)
-  · exact rupert_of_resA2 (resA2_of_facts hf)
-  · exact rupert_of_resA3 (resA3_of_facts hf)
 
 end Minimality.G12CellASplit

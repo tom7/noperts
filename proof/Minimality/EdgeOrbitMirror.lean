@@ -53,8 +53,6 @@ theorem edge_orbit_any_mirror (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) 
   · exact Or.inl (lexAny_sym F h)
   · exact Or.inr (splitAny24_sym F h)
 
-
-
 /-! ### (2) discharge lemmas -/
 
 theorem apex_x2_pos (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : v ∉ ({0, 1, 6} : Finset (Fin 7))) :
@@ -62,9 +60,6 @@ theorem apex_x2_pos (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : v ∉ ({0, 1, 6} 
 
 theorem apex_x6_pos (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : v ∉ ({0, 1, 2} : Finset (Fin 7))) :
     0 < oblX6 x v := (Minimality.T24.M4.type24OfFac F).X6_pos hv
-
-/-- `omega3 > 0` from `CbarIn`. -/
-theorem omega3_pos_of_cbar (hC : CbarIn x) : 0 < omega3 x := hC.1
 
 /-- **`F > 0`**: `<x1 - x0, xv - x0> > 0` for an apex with `oblX0 xv < 1`, `X2, X6 > 0`, from `OB1`. -/
 theorem apex_inner_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {v : Fin 7} (hv : oblX0 x v < 1)

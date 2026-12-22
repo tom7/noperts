@@ -71,11 +71,4 @@ theorem entry_atom {ρ : V → Bool} (hP : Proper ρ) {v : V} {a d : ℝ} (c : I
 theorem entry_zero {ρ : V → Bool} (hP : Proper ρ) {d : ℝ} (hd : d = 0) : Sg3 ρ zeroS d := by
   rw [hd]; exact Sg3_zero hP
 
-/-- **Permutation of a determinant**: a swap negates the entry, a cycle keeps it (the keys of the table are
-sorted, the schemas ask for sorted arguments and flip signs). -/
-theorem entry_swap {ρ : V → Bool} {t : S3} {a b c : ℝ³}
-    (h : Sg3 ρ t (det3 a b c)) : Sg3 ρ (negS t) (det3 a c b) := by
-  have : det3 a c b = -det3 a b c := by simp only [det3_expand]; ring
-  rw [this]; exact h.neg
-
 end Minimality.H29.SAT

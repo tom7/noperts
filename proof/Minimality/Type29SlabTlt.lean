@@ -178,7 +178,6 @@ theorem VL_robB (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 
       rw [sub_self, inner_zero_left]; exact o3
   exact CornerSnap.robUni_of_sub_eq (fun i j => by simp only [inner_sub_left]; ring) hR
 
-
 /-! ### Lexicographic tilt leaves A, B (line view, rims 12364 and 2364) -/
 /-- Facing data of the facets `0, 1, 3, 5, 6, 7` at the tilted view. -/
 theorem VL_tiltFacets (N : NF29 x) (ht : N.t = 1) (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2)
@@ -1010,30 +1009,6 @@ theorem stageGOpen29T_of_t_lt_one (h : StageGOpen29L) : StageGOpen29T :=
 
 Shapes `(a0, b0, h0, a2, b2, h2, s, t)` of the domain with `1 ≤ t`, one per view (edge-on to 035, 023, close to 015), and
 numbers for the hypotheses of the depth lemmas. -/
-
-theorem sat_view035 : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧ 0 < b0 ∧ a2 < 0 ∧ h0 ≤ 1 ∧ 1 ≤ t ∧
-    h0 * (1 - a2 - b2) - h2 * (1 - a0 - b0) < 0 ∧ (-a0 - h0) * t - (s - 1) * (1 - b0) ≤ 0 :=
-  ⟨-6/16, 1/16, 5/16, -7/16, -17/16, 13/16, 30/16, 2, by unfold NFShape; norm_num⟩
-
-theorem sat_view023 : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧ 0 < b0 ∧ a2 < 0 ∧ h0 ≤ 1 ∧ 1 ≤ t ∧
-    h0 * (1 - a2 - b2) - h2 * (1 - a0 - b0) < 0 ∧
-    0 < (1 - s) * (b0 * (1 - h2) - b2 * (1 - h0)) - t * (a2 * (1 - h0) - a0 * (1 - h2)) ∧
-    0 < -a0 * (t * (1 - a2 - b2 - h2) + b2 * (s + t - 1)) +
-      (h0 * a2 - h2 * a0 + a0) * (t * (1 - a0 - b0 - h0) + b0 * (s + t - 1)) ∧
-    t * (1 - a2 - b2 - h2) + b2 * (s + t - 1) ≤ t * (1 - a0 - b0 - h0) + b0 * (s + t - 1) :=
-  ⟨-30/16, 1/16, 1/16, -23/16, -52/16, 19/16, 22/16, 19/16, by unfold NFShape; norm_num⟩
-
-theorem sat_view015 : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧ 0 < b0 ∧ a2 < 0 ∧ h0 ≤ 1 ∧ 1 ≤ t ∧
-    h0 * (1 - a2 - b2) - h2 * (1 - a0 - b0) < 0 ∧ 1 ≤ s ∧ 0 < (-a0 - h0) * t - (s - 1) * (1 - b0) ∧
-    -a0 * (t * (1 - a2 - b2 - h2) + b2 * (s + t - 1)) +
-      (h0 * a2 - h2 * a0 + a0) * (t * (1 - a0 - b0 - h0) + b0 * (s + t - 1)) ≤ 0 :=
-  ⟨-55/16, 4/16, 6/16, -8/16, -25/16, 5/16, 29/16, 19/16, by unfold NFShape; norm_num⟩
-
-theorem sat_depths : ∃ a b h p q s t d0 d1 u v c : ℝ, 0 < a ∧ 0 < b ∧ 0 < h ∧ h ≤ 1 ∧ 0 < p ∧ 0 < q ∧ 0 < s ∧ 1 < t ∧
-    (s + t - 1) * d1 = s * v + t * c ∧ 0 ≤ c ∧ p * u + q * v < 0 ∧ q * (1 - s) ≤ p * s ∧
-    d0 - d1 = a * (d1 - v) + b * (c - d1) + h * (u - d1) ∧ 0 < t * (1 + a - b - h) + b * (s + t - 1) ∧
-    q * (b * (1 - s) - a * t) ≤ p * (a * t + b * s) :=
-  ⟨1, 1/2, 1/2, 1, 1, 1, 2, 2, 1/2, 0, -1, 1, by norm_num⟩
 
 end SlabT
 

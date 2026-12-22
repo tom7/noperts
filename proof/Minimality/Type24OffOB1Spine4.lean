@@ -94,7 +94,6 @@ theorem sp4_fcv_k3 (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hN3 : ⟪F.N 3, u⟫ = 
       · exact absurd rfl hm
     · rw [r2]; exact hfar
 
-
 /-- **Engine, rim `0 3 6 1`.** -/
 theorem sp4_fcv_k4 (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hN3 : ⟪F.N 3, u⟫ = 0)
     (hN1 : 0 < ⟪F.N 1, u⟫) (hN0 : ⟪F.N 0, u⟫ < 0) (hN5 : ⟪F.N 5, u⟫ < 0) (hN7 : ⟪F.N 7, u⟫ < 0)
@@ -148,7 +147,6 @@ theorem sp4_fcv_k4 (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hN3 : ⟪F.N 3, u⟫ = 
       · exact absurd rfl hm
       · rw [r2, r3]; exact hf
     · rw [r2]; exact hfar
-
 
 /-! ## The derived letters -/
 
@@ -255,7 +253,6 @@ theorem sp4_z6 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 
   rw [e, inner_add_left, this]
   nlinarith [mul_nonneg hP.le h.2]
 
-
 theorem sp4_mid4 (x0 x3 x4 x5 : ℝ³) (s t c P H : ℝ)
     (hd : x3 - x0 = s • (x4 - x0) + t • (x5 - x0)) (hH : H = s * c + t * P) (hH0 : H ≠ 0) :
     x4 = x0 + (c / H) • (x3 - x0) + (t / H) • (P • (x4 - x0) - c • (x5 - x0)) := by
@@ -267,69 +264,5 @@ theorem sp4_mid5 (x0 x3 x4 x5 : ℝ³) (s t c P H : ℝ)
     x5 = x0 + (P / H) • (x3 - x0) + (-s / H) • (P • (x4 - x0) - c • (x5 - x0)) := by
   rw [hd]
   match_scalars <;> field_simp <;> linarith
-
-/-- **`B1TLet`**: the letters of the `B1T` face chord that SPINE4 does not derive.
-* `c < H3`, `P < H3` with `c = <e4, e5>`, `P = |e5|^2`, `H3 = <x 3 - x 0, e5>` (the cone arguments at the vertices
-  `4` and `5`; the second one uses `X6`): these give the middles `4`, `5` of `03`;
-* the foot of `x 6` is off the line `03` (special position otherwise);
-* the facet letters of the rim at `u`: `236` down, `346` up, and either rim `0 3 6` (`016` down) or rim `0 3 6 1`
-  (`016` up, `012`, `126` down, `f6 < f1`, and the depth of `1` off those of `0`, `3`, `6`). -/
-def B1TLet {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ⟪x 4 - x 0, x 5 - x 0⟫ < ⟪x 3 - x 0, x 5 - x 0⟫ ∧ ⟪x 5 - x 0, x 5 - x 0⟫ < ⟪x 3 - x 0, x 5 - x 0⟫ ∧
-  ⟪F.N 3, cross (x 3 - x 0) (x 6 - x 0)⟫ ≠ 0 ∧ ⟪F.N 7, sp4U x⟫ < 0 ∧ 0 < ⟪F.N 8, sp4U x⟫ ∧
-  (⟪F.N 1, sp4U x⟫ < 0 ∨
-    (0 < ⟪F.N 1, sp4U x⟫ ∧ ⟪F.N 0, sp4U x⟫ < 0 ∧ ⟪F.N 5, sp4U x⟫ < 0 ∧ F.f 3 (x 6) < F.f 3 (x 1) ∧
-      ⟪x 1, sp4U x⟫ ≠ ⟪x 0, sp4U x⟫ ∧ ⟪x 1, sp4U x⟫ ≠ ⟪x 3, sp4U x⟫ ∧ ⟪x 1, sp4U x⟫ ≠ ⟪x 6, sp4U x⟫))
-
-/-- **SPINE4: on `B1T` with `X6`, the letters `B1TLet` give `FaceChordView F 3`** (chord `0-3` of `0345` at
-`u = |e5|^2 e4 - <e4, e5> e5`; the derived letters are `c > 0`, `s, t > 0`, `<N3, u> = 0`, `<N4, u> > 0`, `Γ > 0`,
-`z0 < z3 < z4 <= z6`, and the middles from `c < H3`, `P < H3`). -/
-theorem sp4_faceChordView (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : s < 1) (hnH : ¬ HlexB1 x)
-    (hT : Q45TieLocusB1 x) (_hX6 : F.f 3 (x 6) < F.f 3 (x 2)) (hL : B1TLet F) : FaceChordView F 3 := by
-  obtain ⟨hH3c, hH35, hcr, hN7, hN8, hrim⟩ := hL
-  have hs := sp4_s_pos F hd
-  have ht := sp4_t_pos F hd
-  have hc := sp4_c_pos F hnH
-  have hP := sp4_P_pos F
-  have hG := sp4_gamma_pos F hc
-  have hN4 := sp4_N4u F hc
-  have hN3 := sp4_N3u F
-  have hz3 := sp4_z3 hd
-  have hz6 := sp4_z6 F hnH hT
-  have hH : ⟪x 3 - x 0, x 5 - x 0⟫ = s * ⟪x 4 - x 0, x 5 - x 0⟫ + t * ⟪x 5 - x 0, x 5 - x 0⟫ := by
-    rw [hd, inner_add_left, real_inner_smul_left, real_inner_smul_left]
-  have hHpos : 0 < ⟪x 3 - x 0, x 5 - x 0⟫ := hc.trans hH3c
-  have i3 : ⟪x 3 - x 0, sp4U x⟫ = ⟪x 3, sp4U x⟫ - ⟪x 0, sp4U x⟫ := inner_sub_left _ _ _
-  have i4 : ⟪x 4 - x 0, sp4U x⟫ = ⟪x 4, sp4U x⟫ - ⟪x 0, sp4U x⟫ := inner_sub_left _ _ _
-  have i6 : ⟪x 6 - x 0, sp4U x⟫ = ⟪x 6, sp4U x⟫ - ⟪x 0, sp4U x⟫ := inner_sub_left _ _ _
-  have h03 : ⟪x 0, sp4U x⟫ < ⟪x 3, sp4U x⟫ := by nlinarith
-  have h36 : ⟪x 3, sp4U x⟫ < ⟪x 6, sp4U x⟫ := by nlinarith
-  have hmid : ∀ q ∈ s0x_S24 3, q ≠ 0 → q ≠ 3 → ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      x q = x 0 + s • (x 3 - x 0) + δ • sp4U x := by
-    intro q hq hq0 hq3
-    have hq' : q = 4 ∨ q = 5 := by revert q; decide
-    rcases hq' with rfl | rfl
-    · exact ⟨_, _, div_pos hc hHpos, (div_lt_one hHpos).mpr hH3c, (div_pos ht hHpos).ne',
-        sp4_mid4 (x 0) (x 3) (x 4) (x 5) s t _ _ _ hd hH hHpos.ne'⟩
-    · exact ⟨_, _, div_pos hP hHpos, (div_lt_one hHpos).mpr hH35,
-        (div_neg_of_neg_of_pos (neg_neg_of_pos hs) hHpos).ne,
-        sp4_mid5 (x 0) (x 3) (x 4) (x 5) s t _ _ _ hd hH hHpos.ne'⟩
-  rcases hrim with hN1 | ⟨hN1, hN0, hN5, hf, h10, h13, h16⟩
-  · exact sp4_fcv_k3 F (sp4U x) hN3 hN1 hN7 hN8 hN4 hmid h03 h36 hcr
-  · exact sp4_fcv_k4 F (sp4U x) hN3 hN1 hN0 hN5 hN7 hN8 hN4 hmid h03 h36 h10 h13 h16 hf hcr
-
-/-- **`B1TCut`**: the letters `B1TLet` fail on `B1T` with `X6`. -/
-def B1TCut {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∀ s t : ℝ, x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) → s < 1 → ¬ HlexB1 x → Q45TieLocusB1 x →
-    F.f 3 (x 6) < F.f 3 (x 2) → ¬ B1TLet F
-
-/-- **On the hole, `B1TCut` holds on both sides** (`F` and, through `π24`, `sym24 F`). -/
-theorem b1tCut_of_hole {F : S0xFac 9 s0x_S24 x} (hF : Minimality.T24.Stmt.HoleFull x F) :
-    B1TCut F ∧ B1TCut (Sym.sym24 F) := by
-  have hA : ¬ Gen.AnyFaceChord F := hF.1.2.2.1
-  refine ⟨fun s t hd hs hnH hT hX hL => hA ⟨3, sp4_faceChordView F hd hs hnH hT hX hL⟩, ?_⟩
-  intro s t hd hs hnH hT hX hL
-  exact hA ⟨_, faceChordView_sym F (sp4_faceChordView (Sym.sym24 F) hd hs hnH hT hX hL)⟩
 
 end Minimality.T24.OSpec

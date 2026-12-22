@@ -127,7 +127,6 @@ theorem chamber234_failure_of_not_lexAny (N : NF29 x) (hc : Chamber234Cell N)
       exact h (Or.inr (Or.inr (Or.inr (Or.inr ⟨hdepth hm.1, hdepth hm.2.1, hlow hm.2.2.1,
         hlow hm.2.2.2⟩))))
 
-
 /-- Axis 4 coefficient of the 234 view, scaled by s + t − 1. -/
 def chamber234Axis4 (N : NF29 x) : ℝ :=
   (1 - N.t) * (1 - N.h2 - N.a2) - N.s * N.b2
@@ -195,18 +194,5 @@ theorem chamber234_gram_bound_of_not_lexAny (N : NF29 x) (hc : Chamber234Cell N)
   simp only [real_inner_smul_right, inner_add_right] at he
   rw [← he]
   exact mul_nonneg (sub_pos.mpr N.hst).le (chamber234_depth4_nonneg_of_not_lexAny N hc hn)
-
-/-- Strictly ordered depths between the outer corner and vertex 2 give a leaf. -/
-theorem lexAny_of_chamber234_between (N : NF29 x) (hc : Chamber234Cell N)
-    (h0 : min (chamber234Depth N 4) (chamber234Depth N 5) < chamber234Depth N 0)
-    (h2 : chamber234Depth N 0 < chamber234Depth N 2) :
-    LexAny29 (s0x_fac29 N.facets) := by
-  by_contra hn
-  rcases chamber234_failure_of_not_lexAny N hc hn with h | h | h | h | h
-  · exact (not_le_of_gt h2) h.1
-  · exact (not_le_of_gt h2) h.1
-  · exact (not_le_of_gt h2) h.1
-  · exact (not_le_of_gt h0) (le_min h.1 h.2.1)
-  · exact (not_le_of_gt (h0.trans h2)) (le_min h.1 h.2.1)
 
 end Minimality.H29

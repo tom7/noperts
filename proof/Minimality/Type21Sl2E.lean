@@ -2,7 +2,6 @@ module
 public import Minimality.Type21Sl2C
 public import Minimality.Type21Sl2D
 
-
 @[expose] public section
 
 set_option autoImplicit true
@@ -37,14 +36,6 @@ def h21b_SegSpec.Good {k : ℕ} [NeZero k] (s : h21b_SegSpec k) : Prop :=
   Function.Injective s.c ∧ 3 ≤ k ∧ h21b_CycOK s.c s.pat
 
 /-! ### Line views -/
-
-/-- A line-view leaf: the view `u = N_X × N_Y`, the facing pattern of the other six facets (true =
-up, the sign of `⟪N_t, u⟫`), the tilt-chosen facings of `X`, `Y`, and the silhouette cycle. -/
-structure h21b_LinSpec (k : ℕ) where
-  X : Fin 8
-  Y : Fin 8
-  pat : Fin 8 → Bool
-  c : ZMod k → Fin 7
 
 theorem h21b_dual {n1 n2 : ℝ³} (h : cross n1 n2 ≠ 0) :
     ∃ v1 v2 : ℝ³, ⟪n1, v1⟫ < 0 ∧ ⟪n2, v1⟫ = 0 ∧ ⟪n1, v2⟫ = 0 ∧ ⟪n2, v2⟫ < 0 := by

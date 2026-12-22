@@ -145,22 +145,6 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.G13CornerProof Minimality.BoxV012Proof Minimality.G13Assembly2
 open Minimality.RimBridge24 Minimality.G10Core5
 
-/-- `G10DUOpenSym` with the extra hypothesis `q ≤ 1 ∨ r ≤ 1` (the `q, r > 1` part is closed by Cell 3). -/
-def G10DUOpenSymQR : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → ¬ Minimality.T24.Z0.FacetCellF (sym24 F) → BoxL1a x F → BoxR1a x F →
-    (LC126Fail x F ∨ LC126Tie x F) → G10DULeafAnte x F →
-    (Yf x 3 1 ≤ 1 ∨ 1 < Yf x 5 0) → (Yf x 3 2 ≤ 1 ∨ 1 < Yf x 4 0) →
-    (Yf x 3 1 ≤ 1 ∨ Yf x 3 2 ≤ 1) → IsRupert (univ.image x)
-
-theorem g10DUOpenSym_of_QR (h : G10DUOpenSymQR) : G10Core5.G10DUOpenSym := by
-  intro x F s t hCR hFC hL hR h126 hd hq hr
-  exact h x F s t hCR hFC hL hR h126 hd hq hr (Cell3.coreRest_q_le_or_r_le hCR)
-
-theorem g10DUOpenSym_iff_QR : G10Core5.G10DUOpenSym ↔ G10DUOpenSymQR :=
-  ⟨fun h x F s t hCR hFC hL hR h126 hd hq hr _ => h x F s t hCR hFC hL hR h126 hd hq hr,
-   g10DUOpenSym_of_QR⟩
-
 end Minimality.Cell3G10
 
 namespace Minimality.Cell3Rem
@@ -171,29 +155,10 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
   Minimality.RimBridge Minimality.EdgeOrient24 Minimality.G13ViewA Minimality.G13ViewA2
-  Minimality.W7Circle Minimality.G11bCells Minimality.G11bCells2
-  Minimality.T24.Kenobi Minimality.FootView025 Minimality.G10RN7Kill Minimality.TailR0Cells
-  Minimality.G10RN7 Minimality.G13Carbon Minimality.G13Generic Minimality.G13Kill
-  Minimality.G13Assembly2 Minimality.G13Tie Minimality.G13Q Minimality.G13Corner8Proof
-  Minimality.G13Corner3Proof Minimality.G10Corner Minimality.G10T246 Minimality.G12Letter
-  Minimality.G13Corner7Proof Minimality.G11bN3Close
-
-/-- `G10RN7Rem4` (= `OpenFiftyEight.P10Rem2`) with the extra hypothesis `q ≤ 1`: it already has `r > 1`, so
-`q > 1` is Cell 3. -/
-def G10RN7Rem4Q : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxL1a x F → BoxR1a x F → RN7 x F → 1 < Yf x 3 2 → Yf x 4 0 ≤ 1 →
-    Surv4 x F → ¬ LetterOK (x ∘ pi24) (sym24 F) →
-    ¬ WCond x F → ¬ ACond x F → ¬ MCond x → Yf x 3 1 ≤ 1 → IsRupert (univ.image x)
-
-theorem p10Rem2_of_Q (h : G10RN7Rem4Q) : OpenFiftyEight.P10Rem2 := by
-  intro x F s t hCR hL hR hRN hr h40 hS hLe hW hA hM
-  by_cases hq : 1 < Yf x 3 1
-  · exact Cell3.cell3_rupert hCR hq hr
-  · exact h x F s t hCR hL hR hRN hr h40 hS hLe hW hA hM (not_lt.1 hq)
-
-theorem p10Rem2_iff_Q : OpenFiftyEight.P10Rem2 ↔ G10RN7Rem4Q :=
-  ⟨fun h x F s t hCR hL hR hRN hr h40 hS hLe hW hA hM _ => h x F s t hCR hL hR hRN hr h40 hS hLe hW hA hM,
-   p10Rem2_of_Q⟩
+  Minimality.W7Circle Minimality.G11bCells Minimality.G11bCells2 Minimality.T24.Kenobi
+  Minimality.FootView025 Minimality.G10RN7Kill Minimality.TailR0Cells Minimality.G10RN7
+  Minimality.G13Carbon Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2
+  Minimality.G13Tie Minimality.G13Q Minimality.G13Corner8Proof Minimality.G13Corner3Proof
+  Minimality.G10Corner Minimality.G12Letter Minimality.G13Corner7Proof Minimality.G11bN3Close
 
 end Minimality.Cell3Rem

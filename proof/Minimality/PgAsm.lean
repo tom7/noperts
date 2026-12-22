@@ -160,23 +160,6 @@ theorem pge_sweep' (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     exact strata_of_Z F hZ h3 hy hT' hor
   · exact Or.inl (pgOrth x F s t C h0.symm)
 
-theorem redC2_false' (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hF : H38Facts x F s t) (hO : Open38 x) (hC : RedC2 x F) : False := by
-  have C := pgCtx_of_redC2 F hF hO hC
-  have hH := Hh_lt_one_h F hF
-  have hF6 : Fv F 6 (Hh x) ≤ 0 := hC.1.2.2.2.2
-  have hB : 0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫ := by
-    have := hO.1
-    rw [show x 2 - x 5 = -(x 5 - x 2) by abel, inner_neg_left]; linarith
-  rcases hB.lt_or_eq with hpos | h0
-  · have hS := PgTieP.sweepFacts_pge' pgYu F C hpos
-    obtain ⟨h, hh, hN, -, hy, hT', -, -, -⟩ := sweep_endpoint_h F (h38_hnl hF) hS
-    have := f6_pos_of_endpoint F hh hH hy hT' hN
-    linarith
-  · have := f6_pos_of_orth F hH (pgOrth x F s t C h0.symm)
-    linarith
-
-
 /-! ## (4) `PgCtxOf` -/
 
 theorem pgCtxOf : A42ge.PgCtxOf := by
@@ -245,7 +228,6 @@ theorem coords_h38 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) 
     simp at hb5
     nlinarith
 
-
 theorem jge_pd (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
     (hpd : Yf x 3 0 ≤ Yf x 5 0) (hβ : Yf x 5 1 < Yf x 3 1) (hγ : Yf x 5 2 ≤ Yf x 3 2) :
     0 ≤ ⟪F.N 8, x 2 - x 0⟫ := by
@@ -283,8 +265,6 @@ theorem jge_pd (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
   nlinarith [mul_nonneg (sub_nonneg.2 hpd) (show 0 ≤ gG x + gI x by linarith),
     mul_pos (sub_pos.2 hβ) (show 0 < gX x + gI x by linarith),
     mul_nonneg (sub_nonneg.2 hγ) hjk]
-
-
 
 /-- `t >= 1` on `HighQ1` when `d <= p`. -/
 theorem t1_highQ1 {F : S0xFac 9 s0x_S24 x} {t : ℝ} (hQ : HighQ1 x F t) (hpd : Yf x 5 0 ≤ Yf x 3 0) : 1 ≤ t := by

@@ -121,11 +121,5 @@ def PolyHDN2 (a' b b' c c' d : ℝ³) : Prop :=
 
 /-! ### The residual set -/
 
-/-- A far triple tie of a named closing that Proposition 30.4 does not close: `Touch30N2`,
-`Touch30T4` fail, or touching together with `T`, `T'` (`Σ₃′`'s touching part). -/
-def RTouch (a a' b b' c c' d : ℝ³) : Prop :=
-  ¬ FP a a' b b' c c' d .touchN2 ∨ ¬ FP a a' b b' c c' d .touchT4 ∨
-    ¬ FP a a' b b' c c' d .touchTie
-
 end Type08Sp
 end Minimality

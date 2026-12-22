@@ -6,8 +6,6 @@ module
 public import Minimality.Type24TailEmpty
 public import Minimality.Type24TailHinge
 public import Minimality.Type24TailS0S60
-public import Minimality.Type24TailCoverTH
-
 
 @[expose] public section
 
@@ -35,12 +33,10 @@ namespace Minimality.T24.TailTies
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell
   Minimality.CoverOB1.K836Cell Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
-  Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell
-  Minimality.T24.TieFighter Minimality.T24.TieFighterLex Minimality.LexCell
-  Minimality.T24.TailLabels Minimality.T24.TailF2 Minimality.T24.TailCover
-  Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.T24.TailEmpty
-  Minimality.T24.TailS319 Minimality.T24.TailS410 Minimality.T24.TailS0S60
-  Minimality.T24.TailCoverTH
+  Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell Minimality.T24.TieFighter
+  Minimality.T24.TieFighterLex Minimality.LexCell Minimality.T24.TailLabels Minimality.T24.TailF2
+  Minimality.T24.TailCover Minimality.T24.TailCerts Minimality.T24.TailHinge
+  Minimality.T24.TailEmpty Minimality.T24.TailS410 Minimality.T24.TailS0S60
 
 /-! ### Step 1: Pure Lean row-splitting (`not_lexPosL_two`, `tailCert_of_parts`) -/
 
@@ -57,26 +53,6 @@ def Ctx (x : Fin 7 → ℝ³) (i j : Fin 4) : Prop :=
     LexPosL (fun l : Fin 2 => pairG (G x) (rowL1_note x 1 0 2 6 o l))) ∧
   (∀ o : Fin 4, o < j →
     LexPosL (fun l : Fin 2 => pairG (G x) (rowL2_note x 1 0 2 6 o l)))
-
-theorem not_lexPosL_two {r : Fin 2 → ℝ} (h : ¬ LexPosL r) : r 0 < 0 ∨ (r 0 = 0 ∧ r 1 ≤ 0) := by
-  have hle : r 0 ≤ 0 := by
-    by_contra hlt
-    push Not at hlt
-    exact h ⟨0, fun l' hl' => absurd hl' (by simp), hlt⟩
-  rcases lt_or_eq_of_le hle with hlt | heq
-  · exact Or.inl hlt
-  · refine Or.inr ⟨heq, ?_⟩
-    by_contra h1
-    push Not at h1
-    refine h ⟨1, fun l' hl' => ?_, h1⟩
-    have : l' = 0 := by omega
-    rw [this, heq]
-
-theorem lexPosL_two_tie {r : Fin 2 → ℝ} (h : LexPosL r) (h0 : r 0 = 0) : 0 < r 1 := by
-  obtain ⟨l, hl0, hlpos⟩ := h
-  fin_cases l
-  · exact absurd h0 hlpos.ne'
-  · exact hlpos
 
 private theorem level0_nonneg_of_lexPosL {r : Fin 2 → ℝ} (h : LexPosL r) : 0 ≤ r 0 := by
   obtain ⟨l, hl0, hlpos⟩ := h
@@ -105,294 +81,7 @@ private theorem not_lexPosL_of_neg {r : Fin 2 → ℝ} (h : r 0 < 0) : ¬ LexPos
   · exact absurd hlpos h.not_gt
   · exact absurd (hl0 0 (by decide)) h.ne
 
-theorem tailCert_of_parts (x : Fin 7 → ℝ³) (i j : Fin 4)
-    (hA : Ctx x i j → A0 x i < 0 → IsRupert (univ.image x))
-    (hB : Ctx x i j → B0 x j < 0 → IsRupert (univ.image x))
-    (hT : Ctx x i j → A0 x i = 0 → A1 x i ≤ 0 → B0 x j = 0 → B1 x j ≤ 0 →
-      IsRupert (univ.image x)) :
-    TailCert x i j := by
-  intro hE hGo hhold1 hhold2 hfail1 hfail2
-  have hctx : Ctx x i j := ⟨hE, hGo, hhold1, hhold2⟩
-  rcases not_lexPosL_two hfail1 with hAlt | ⟨hAeq, hA1⟩
-  · exact hA hctx hAlt
-  · rcases not_lexPosL_two hfail2 with hBlt | ⟨hBeq, hB1⟩
-    · exact hB hctx hBlt
-    · exact hT hctx hAeq hA1 hBeq hB1
-
-theorem tailCert_of_partsA (x : Fin 7 → ℝ³) (i : Fin 4)
-    (hA : Ctx x i 2 → A0 x i < 0 → IsRupert (univ.image x))
-    (hT : Ctx x i 2 → A0 x i = 0 → A1 x i ≤ 0 → B0 x 2 ≤ 0 →
-      IsRupert (univ.image x)) :
-    TailCert x i 2 := by
-  intro hE hGo hhold1 hhold2 hfail1 hfail2
-  have hctx : Ctx x i 2 := ⟨hE, hGo, hhold1, hhold2⟩
-  rcases not_lexPosL_two hfail1 with hAlt | ⟨hAeq, hA1⟩
-  · exact hA hctx hAlt
-  · have hBle : B0 x 2 ≤ 0 := by
-      rcases not_lexPosL_two hfail2 with hlt | ⟨heq, _⟩
-      · exact hlt.le
-      · exact heq.le
-    exact hT hctx hAeq hA1 hBle
-
-theorem tailCert_of_partsB (x : Fin 7 → ℝ³) (j : Fin 4)
-    (hB : Ctx x 2 j → B0 x j < 0 → IsRupert (univ.image x))
-    (hT : Ctx x 2 j → A0 x 2 ≤ 0 → B0 x j = 0 → B1 x j ≤ 0 →
-      IsRupert (univ.image x)) :
-    TailCert x 2 j := by
-  intro hE hGo hhold1 hhold2 hfail1 hfail2
-  have hctx : Ctx x 2 j := ⟨hE, hGo, hhold1, hhold2⟩
-  rcases not_lexPosL_two hfail2 with hBlt | ⟨hBeq, hB1⟩
-  · exact hB hctx hBlt
-  · have hAle : A0 x 2 ≤ 0 := by
-      rcases not_lexPosL_two hfail1 with hlt | ⟨heq, _⟩
-      · exact hlt.le
-      · exact heq.le
-    exact hT hctx hAle hBeq hB1
-
 /-! ### Step 2: Strict pure certificates (`tailA0, tailA1, tailA3, tailB0, tailB1`) -/
-
-theorem tailA0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    {j : Fin 4} (hctx : Ctx x 0 j) (hA0 : A0 x 0 < 0) :
-    IsRupert (univ.image x) := by
-  let Y := frameY x 1 0 2 6
-  have hE := frameE_det_ne_of_fac F
-  have hY0 : Y 0 = ![1, 0, 0] := frameY_0 hE
-  have hY1 : Y 1 = ![0, 0, 0] := frameY_1
-  have hY2 : Y 2 = ![0, 1, 0] := frameY_2 hE
-  have hY6 : Y 6 = ![0, 0, 1] := frameY_6 hE
-  have hb3 : 1 < Y 3 1 := by
-    have := b3_gt_one F hC hg1; have heq := frameY_eq_obl hE 3
-    have hc := congrArg (fun v => v 1) heq; simpa [Y] using hc.symm ▸ this
-  have hc3 : 0 < Y 3 2 := coord_pos_0 F 3 (Or.inl rfl)
-  have ha3 : 0 < Y 3 0 := coord_pos_2 F 3 (Or.inl rfl)
-  have hds : 0 < ds412 Y := by
-    have hy3 := frameY_hx3 hx3
-    have h3c : ∀ k : Fin 3, Y 3 k = Y 0 k + s * (Y 4 k - Y 0 k) + t * (Y 5 k - Y 0 k) := by
-      intro k
-      have hk := congrArg (fun v => v k) hy3
-      simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hk
-      linarith
-    have hd : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 5 - Y 0]).det < 0 := d046_neg F 5 (by decide)
-    have hid : ds412 Y = s * (-(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 5 - Y 0]).det) := by
-      simp only [ds412, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c]; ring
-    rw [hid]; exact mul_pos hs (by linarith)
-  have hsum : (ds412 Y * (Y 3 1 - 1)) * pairG (G x) (pivC (rho3 Y) (sig3 Y)) +
-      Y 3 2 * pairG (G x) (pivC (rho412 Y) (sig412 Y)) +
-      (ds412 Y * (Y 3 1 + Y 3 2 - 1)) * A0 x 0 =
-      ds412 Y * (-((Y 3 1 - 1) * Y 3 0) * G x 0 2 -
-        ((Y 3 1 - 1) * (Y 3 1 + Y 3 2 - 1)) * G x 1 2) := by
-    have hid : ∀ a b : Fin 3, (ds412 Y * (Y 3 1 - 1)) * pivC (rho3 Y) (sig3 Y) a b +
-        Y 3 2 * pivC (rho412 Y) (sig412 Y) a b +
-        (ds412 Y * (Y 3 1 + Y 3 2 - 1)) * rowL1_note x 1 0 2 6 0 0 a b =
-        ds412 Y *
-          ![![0, 0, -((Y 3 1 - 1) * Y 3 0) / 2],
-            ![0, 0, -((Y 3 1 - 1) * (Y 3 1 + Y 3 2 - 1)) / 2],
-            ![-((Y 3 1 - 1) * Y 3 0) / 2, -((Y 3 1 - 1) * (Y 3 1 + Y 3 2 - 1)) / 2, 0]] a b :=
-      S0_circuit_id hE
-    have hgsym02 : G x 0 2 = G x 2 0 := frameGram_symm x 1 0 2 6 0 2
-    have hgsym12 : G x 1 2 = G x 2 1 := frameGram_symm x 1 0 2 6 1 2
-    have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-        ((ds412 Y * (Y 3 1 - 1)) * pivC (rho3 Y) (sig3 Y) a b +
-          Y 3 2 * pivC (rho412 Y) (sig412 Y) a b +
-          (ds412 Y * (Y 3 1 + Y 3 2 - 1)) * rowL1_note x 1 0 2 6 0 0 a b) =
-        (ds412 Y * (Y 3 1 - 1)) * pairG (G x) (pivC (rho3 Y) (sig3 Y)) +
-          Y 3 2 * pairG (G x) (pivC (rho412 Y) (sig412 Y)) +
-          (ds412 Y * (Y 3 1 + Y 3 2 - 1)) * A0 x 0 := by
-      simp only [G, A0, pairG, mul_add, Finset.sum_add_distrib]
-      simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _) (ds412 Y * (Y 3 1 - 1)),
-        mul_left_comm (frameGram x 1 0 2 6 _ _) (Y 3 2),
-        mul_left_comm (frameGram x 1 0 2 6 _ _) (ds412 Y * (Y 3 1 + Y 3 2 - 1)),
-        ← Finset.mul_sum]
-    rw [← hLHS]; simp_rw [hid]
-    simp [Fin.sum_univ_three, hgsym02, hgsym12]; ring
-  have hGo02 := hctx.2.1 0 2 (by decide)
-  have hGo12 := hctx.2.1 1 2 (by decide)
-  have hrhs_nn : 0 ≤ ds412 Y * (-((Y 3 1 - 1) * Y 3 0) * G x 0 2 -
-      ((Y 3 1 - 1) * (Y 3 1 + Y 3 2 - 1)) * G x 1 2) := by
-    refine mul_nonneg hds.le (sub_nonneg.mpr ?_)
-    have h1 : 0 ≤ -((Y 3 1 - 1) * Y 3 0) * G x 0 2 :=
-      mul_nonneg_of_nonpos_of_nonpos (neg_nonpos.mpr (mul_pos (by linarith) ha3).le) hGo02
-    have h2 : ((Y 3 1 - 1) * (Y 3 1 + Y 3 2 - 1)) * G x 1 2 ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos (mul_pos (by linarith) (by linarith)).le hGo12
-    linarith
-  have ha0_term : (ds412 Y * (Y 3 1 + Y 3 2 - 1)) * A0 x 0 < 0 :=
-    mul_neg_of_pos_of_neg (mul_pos hds (by linarith)) hA0
-  have hpos_sum : 0 < (ds412 Y * (Y 3 1 - 1)) * pairG (G x) (pivC (rho3 Y) (sig3 Y)) +
-      Y 3 2 * pairG (G x) (pivC (rho412 Y) (sig412 Y)) := by linarith
-  have hopen := s0Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB
-  by_cases hp3 : 0 < pairG (G x) (pivC (rho3 Y) (sig3 Y))
-  · have hpiv := pivValid_T3_of_TH F hC ht hx3 hg5 hPhiA _ _ _ _ hopen
-    exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 5) (by norm_num)
-      c3 c3_inj (rho3 Y) (sig3 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp3
-  · have hp412 : 0 < pairG (G x) (pivC (rho412 Y) (sig412 Y)) := by
-      have hle3 : pairG (G x) (pivC (rho3 Y) (sig3 Y)) ≤ 0 := le_of_not_gt hp3
-      have h1 : (ds412 Y * (Y 3 1 - 1)) * pairG (G x) (pivC (rho3 Y) (sig3 Y)) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos (mul_pos hds (by linarith)).le hle3
-      by_contra hle412
-      have h2 : Y 3 2 * pairG (G x) (pivC (rho412 Y) (sig412 Y)) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos hc3.le (le_of_not_gt hle412)
-      linarith
-    have hpiv := pivValid_T412_of_TH F hC hs hx3 hg1 hPhiB _ _ _ _ hopen
-    exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-      c412 c412_inj (rho412 Y) (sig412 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp412
-
-theorem tailA1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2))
-    (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (hsamp319 : S319Samp (frameY x 1 0 2 6))
-    (hg1t : 0 < -(Matrix.of ![frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
-      frameY x 1 0 2 6 6 - frameY x 1 0 2 6 0,
-      frameY x 1 0 2 6 3 - frameY x 1 0 2 6 2]).det ∨ 1 < t)
-    {j : Fin 4} (hctx : Ctx x 1 j) (hA1 : A0 x 1 < 0) :
-    IsRupert (univ.image x) := by
-  have hopen := s319Open_of_TH F hC hs ht hx3 hg1 hPhiB hsamp319 hg1t
-  have hpiv := pivValid_319_of_T F hs ht hx3 hg1 (q0_319_TH (frameY x 1 0 2 6))
-    (s0_319_TH (frameY x 1 0 2 6)) hopen
-  obtain ⟨c1, c0, hc1, hc0, hid⟩ := halign_319_of_T F
-  have ha0 : 0 ≤ A0 x 0 := level0_nonneg_of_lexPosL (hctx.2.2.1 0 (by decide))
-  have hpivG : 0 < pairG (frameGram x 1 0 2 6)
-      (pivC (rho319 (frameY x 1 0 2 6)) (sig319 (frameY x 1 0 2 6))) := by
-    have hsum : ∑ a : Fin 3, ∑ b : Fin 3, frameGram x 1 0 2 6 a b *
-        (pivC (rho319 (frameY x 1 0 2 6)) (sig319 (frameY x 1 0 2 6)) a b +
-          c1 * rowL1_note x 1 0 2 6 1 0 a b -
-          c0 * rowL1_note x 1 0 2 6 0 0 a b) = 0 := by
-      simp_rw [hid, mul_zero, Finset.sum_const_zero]
-    simp only [mul_sub, mul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib] at hsum
-    simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _) c1,
-      mul_left_comm (frameGram x 1 0 2 6 _ _) c0, ← Finset.mul_sum] at hsum
-    change pairG (G x) (pivC (rho319 (frameY x 1 0 2 6)) (sig319 (frameY x 1 0 2 6))) +
-      c1 * A0 x 1 - c0 * A0 x 0 = 0 at hsum
-    have h1 : c1 * A0 x 1 < 0 := mul_neg_of_pos_of_neg hc1 hA1
-    have h2 : 0 ≤ c0 * A0 x 0 := mul_nonneg hc0 ha0
-    change pairG (G x) _ > 0
-    linarith
-  exact pivLeaf_poly x 1 0 2 6 hctx.1 (EdgeViewLink.inj_of_fac24 F) (k := 6) (by norm_num)
-    c319 c319_inj (rho319 (frameY x 1 0 2 6)) (sig319 (frameY x 1 0 2 6))
-    (q0_319_TH (frameY x 1 0 2 6)) (s0_319_TH (frameY x 1 0 2 6))
-    hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hpivG
-
-theorem tailA3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    {j : Fin 4} (hctx : Ctx x 3 j) (hA3 : A0 x 3 < 0) :
-    IsRupert (univ.image x) := by
-  have hpiv := pivValid_418_of_T F hC ht hx3 hg1 (q0_TH (frameY x 1 0 2 6))
-    (s0_TH (frameY x 1 0 2 6)) (s418Open_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB)
-  obtain ⟨c, hc, hid⟩ := halign_418_of_T F
-  have ha0 : 0 ≤ A0 x 0 := level0_nonneg_of_lexPosL (hctx.2.2.1 0 (by decide))
-  have hpivG := pairG_pivC_pos_of_align (rho418 (frameY x 1 0 2 6)) (sig418 (frameY x 1 0 2 6))
-    (rowL1_note x 1 0 2 6 3 0) (rowL1_note x 1 0 2 6 0 0) c hc hid hA3 ha0
-  exact pivLeaf_poly x 1 0 2 6 hctx.1 (EdgeViewLink.inj_of_fac24 F) (k := 5) (by norm_num)
-    c04625 c04625_inj (rho418 (frameY x 1 0 2 6)) (sig418 (frameY x 1 0 2 6))
-    (q0_TH (frameY x 1 0 2 6)) (s0_TH (frameY x 1 0 2 6))
-    hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hpivG
-
-theorem tailB0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    {i : Fin 4} (hctx : Ctx x i 0) (hB0 : B0 x 0 < 0) :
-    IsRupert (univ.image x) := by
-  let Y := frameY x 1 0 2 6
-  have hE := frameE_det_ne_of_fac F
-  have hb3 : 1 < Y 3 1 := by
-    have := b3_gt_one F hC hg1; have heq := frameY_eq_obl hE 3
-    have hc := congrArg (fun v => v 1) heq; simpa [Y] using hc.symm ▸ this
-  have hc3 : 1 < Y 3 2 := by
-    have := c3_gt_one F hC hg5; have heq := frameY_eq_obl hE 3
-    have hc := congrArg (fun v => v 2) heq; simpa [Y] using hc.symm ▸ this
-  have ha3 : 0 < Y 3 0 := coord_pos_2 F 3 (Or.inl rfl)
-  have hsum : (Y 3 2 * (Y 3 2 - 1)) * pairG (G x) (pivC (rho70 Y) (sig70 Y)) +
-      (Y 3 1 ^ 2) * pairG (G x) (pivC (rho92 Y) (sig92 Y)) +
-      (Y 3 1 * Y 3 2 * (Y 3 1 + Y 3 2 - 1)) * B0 x 0 =
-      -(Y 3 1 * Y 3 0 * Y 3 2 * (Y 3 2 - 1)) * G x 0 1 -
-        (Y 3 1 * Y 3 2 * (Y 3 1 + Y 3 2 - 1) * (Y 3 2 - 1)) * G x 1 2 := by
-    have hid : ∀ a b : Fin 3, (Y 3 2 * (Y 3 2 - 1)) * pivC (rho70 Y) (sig70 Y) a b +
-        (Y 3 1 ^ 2) * pivC (rho92 Y) (sig92 Y) a b +
-        (Y 3 1 * Y 3 2 * (Y 3 1 + Y 3 2 - 1)) * rowL2_note x 1 0 2 6 0 0 a b =
-        ![![0, -(Y 3 1 * Y 3 0 * Y 3 2 * (Y 3 2 - 1)) / 2, 0],
-          ![-(Y 3 1 * Y 3 0 * Y 3 2 * (Y 3 2 - 1)) / 2, 0,
-            -(Y 3 1 * Y 3 2 * (Y 3 1 + Y 3 2 - 1) * (Y 3 2 - 1)) / 2],
-          ![0, -(Y 3 1 * Y 3 2 * (Y 3 1 + Y 3 2 - 1) * (Y 3 2 - 1)) / 2, 0]] a b :=
-      S60_circuit_id hE
-    have hgsym01 : G x 0 1 = G x 1 0 := frameGram_symm x 1 0 2 6 0 1
-    have hgsym12 : G x 1 2 = G x 2 1 := frameGram_symm x 1 0 2 6 1 2
-    have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-        ((Y 3 2 * (Y 3 2 - 1)) * pivC (rho70 Y) (sig70 Y) a b +
-          (Y 3 1 ^ 2) * pivC (rho92 Y) (sig92 Y) a b +
-          (Y 3 1 * Y 3 2 * (Y 3 1 + Y 3 2 - 1)) * rowL2_note x 1 0 2 6 0 0 a b) =
-        (Y 3 2 * (Y 3 2 - 1)) * pairG (G x) (pivC (rho70 Y) (sig70 Y)) +
-          (Y 3 1 ^ 2) * pairG (G x) (pivC (rho92 Y) (sig92 Y)) +
-          (Y 3 1 * Y 3 2 * (Y 3 1 + Y 3 2 - 1)) * B0 x 0 := by
-      simp only [G, B0, pairG, mul_add, Finset.sum_add_distrib]
-      simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _) (Y 3 2 * (Y 3 2 - 1)),
-        mul_left_comm (frameGram x 1 0 2 6 _ _) (Y 3 1 ^ 2),
-        mul_left_comm (frameGram x 1 0 2 6 _ _) (Y 3 1 * Y 3 2 * (Y 3 1 + Y 3 2 - 1)),
-        ← Finset.mul_sum]
-    rw [← hLHS]; simp_rw [hid]
-    simp [Fin.sum_univ_three, hgsym01, hgsym12]; ring
-  have hGo01 := hctx.2.1 0 1 (by decide)
-  have hGo12 := hctx.2.1 1 2 (by decide)
-  have hrhs_nn : 0 ≤ -(Y 3 1 * Y 3 0 * Y 3 2 * (Y 3 2 - 1)) * G x 0 1 -
-      (Y 3 1 * Y 3 2 * (Y 3 1 + Y 3 2 - 1) * (Y 3 2 - 1)) * G x 1 2 := by
-    have h1 : 0 ≤ -(Y 3 1 * Y 3 0 * Y 3 2 * (Y 3 2 - 1)) * G x 0 1 :=
-      mul_nonneg_of_nonpos_of_nonpos
-        (neg_nonpos.mpr (mul_pos (mul_pos (mul_pos (by linarith) ha3) (by linarith)) (by linarith)).le)
-        hGo01
-    have h2 : (Y 3 1 * Y 3 2 * (Y 3 1 + Y 3 2 - 1) * (Y 3 2 - 1)) * G x 1 2 ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos
-        (mul_pos (mul_pos (mul_pos (by linarith) (by linarith)) (by linarith)) (by linarith)).le
-        hGo12
-    linarith
-  have hb0_term : (Y 3 1 * Y 3 2 * (Y 3 1 + Y 3 2 - 1)) * B0 x 0 < 0 :=
-    mul_neg_of_pos_of_neg (mul_pos (mul_pos (by linarith) (by linarith)) (by linarith)) hB0
-  have hpos_sum : 0 < (Y 3 2 * (Y 3 2 - 1)) * pairG (G x) (pivC (rho70 Y) (sig70 Y)) +
-      (Y 3 1 ^ 2) * pairG (G x) (pivC (rho92 Y) (sig92 Y)) := by linarith
-  have hopen := s60Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB
-  by_cases hp70 : 0 < pairG (G x) (pivC (rho70 Y) (sig70 Y))
-  · have hpiv := pivValid_T70_of_TH F hC hs hx3 hg1 hPhiB _ _ _ _ hopen
-    exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 5) (by norm_num)
-      c70 c70_inj (rho70 Y) (sig70 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp70
-  · have hp92 : 0 < pairG (G x) (pivC (rho92 Y) (sig92 Y)) := by
-      have h1 : (Y 3 2 * (Y 3 2 - 1)) * pairG (G x) (pivC (rho70 Y) (sig70 Y)) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos (mul_pos (by linarith) (by linarith)).le (le_of_not_gt hp70)
-      by_contra hle92
-      have h2 : (Y 3 1 ^ 2) * pairG (G x) (pivC (rho92 Y) (sig92 Y)) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (le_of_not_gt hle92)
-      linarith
-    have hpiv := pivValid_T92_of_TH F hC ht hx3 hg5 hPhiA _ _ _ _ hopen
-    exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-      c410 c410_inj (rho92 Y) (sig92 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp92
-
-theorem tailB1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    {i : Fin 4} (hctx : Ctx x i 1) (hB1 : B0 x 1 < 0) :
-    IsRupert (univ.image x) := by
-  have hpiv := pivValid_240_of_T F hC ht hx3 hg5 (q0_TH (frameY x 1 0 2 6))
-    (s0_TH (frameY x 1 0 2 6)) (s240Open_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB)
-  obtain ⟨c, hc, hid⟩ := halign_240_of_T F hC ht hx3
-  have hb0 : 0 ≤ B0 x 0 := level0_nonneg_of_lexPosL (hctx.2.2.2 0 (by decide))
-  have hpivG := pairG_pivC_pos_of_align (rho240 (frameY x 1 0 2 6)) (sig240 (frameY x 1 0 2 6))
-    (rowL2_note x 1 0 2 6 1 0) (rowL2_note x 1 0 2 6 0 0) c hc hid hB1 hb0
-  exact pivLeaf_poly x 1 0 2 6 hctx.1 (EdgeViewLink.inj_of_fac24 F) (k := 5) (by norm_num)
-    c04625 c04625_inj (rho240 (frameY x 1 0 2 6)) (sig240 (frameY x 1 0 2 6))
-    (q0_TH (frameY x 1 0 2 6)) (s0_TH (frameY x 1 0 2 6))
-    hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hpivG
 
 /-! ### Step 3: Tie => same certificate (`tie_240`, `tie_418`) -/
 
@@ -448,16 +137,6 @@ theorem tie_418 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hpivG
 
 /-! ### Step 4 & 5: Symbolic multiplier definitions and identities -/
-def d_00 (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
-  ((((Y 3 2 + (-3 * Y 3 2 * Y 3 2)) + (3 * Y 3 2 * Y 3 2 * Y 3 2 + (-Y 3 2 * Y 3 2 * Y 3 2 * Y 3 2))) + (((-3 * Y 3 1 * Y 3 2) + 7 * Y 3 1 * Y 3 2 * Y 3 2) + ((-5 * Y 3 1 * Y 3 2 * Y 3 2 * Y 3 2) + Y 3 1 * Y 3 2 * Y 3 2 * Y 3 2 * Y 3 2))) + (((3 * Y 3 1 * Y 3 1 * Y 3 2 + (-5 * Y 3 1 * Y 3 1 * Y 3 2 * Y 3 2)) + (2 * Y 3 1 * Y 3 1 * Y 3 2 * Y 3 2 * Y 3 2 + (-Y 3 1 * Y 3 1 * Y 3 1 * Y 3 2))) + ((Y 3 1 * Y 3 1 * Y 3 1 * Y 3 2 * Y 3 2 + (-Y 3 0 * Y 3 0 * Y 3 2)) + (Y 3 0 * Y 3 0 * Y 3 2 * Y 3 2 + (Y 3 0 * Y 3 0 * Y 3 1 * Y 3 2 + (-Y 3 0 * Y 3 0 * Y 3 1 * Y 3 2 * Y 3 2))))))
-def c_00_0 (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
-  ((((-1) + 2 * Y 3 2) + ((-Y 3 2 * Y 3 2) + (3 * Y 3 1 + (-4 * Y 3 1 * Y 3 2)))) + ((Y 3 1 * Y 3 2 * Y 3 2 + ((-3 * Y 3 1 * Y 3 1) + 2 * Y 3 1 * Y 3 1 * Y 3 2)) + (Y 3 1 * Y 3 1 * Y 3 1 + (Y 3 0 * Y 3 0 + (-Y 3 0 * Y 3 0 * Y 3 1)))))
-def c_00_1 (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
-  ((((-Y 3 2) + 3 * Y 3 2 * Y 3 2) + ((-3 * Y 3 2 * Y 3 2 * Y 3 2) + (Y 3 2 * Y 3 2 * Y 3 2 * Y 3 2 + 2 * Y 3 1 * Y 3 2))) + (((-4 * Y 3 1 * Y 3 2 * Y 3 2) + (2 * Y 3 1 * Y 3 2 * Y 3 2 * Y 3 2 + (-Y 3 1 * Y 3 1 * Y 3 2))) + (Y 3 1 * Y 3 1 * Y 3 2 * Y 3 2 + (Y 3 0 * Y 3 0 * Y 3 2 + (-Y 3 0 * Y 3 0 * Y 3 2 * Y 3 2)))))
-def c_00_2 (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
-  ((((-Y 3 2) + 3 * Y 3 2 * Y 3 2) + ((-3 * Y 3 2 * Y 3 2 * Y 3 2) + (Y 3 2 * Y 3 2 * Y 3 2 * Y 3 2 + 2 * Y 3 1 * Y 3 2))) + (((-4 * Y 3 1 * Y 3 2 * Y 3 2) + (2 * Y 3 1 * Y 3 2 * Y 3 2 * Y 3 2 + (-Y 3 1 * Y 3 1 * Y 3 2))) + (Y 3 1 * Y 3 1 * Y 3 2 * Y 3 2 + (Y 3 0 * Y 3 0 * Y 3 2 + (-Y 3 0 * Y 3 0 * Y 3 2 * Y 3 2)))))
-def c_00_3 (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
-  ((((-Y 3 2) + 2 * Y 3 2 * Y 3 2) + ((-Y 3 2 * Y 3 2 * Y 3 2) + (3 * Y 3 1 * Y 3 2 + (-4 * Y 3 1 * Y 3 2 * Y 3 2)))) + ((Y 3 1 * Y 3 2 * Y 3 2 * Y 3 2 + ((-3 * Y 3 1 * Y 3 1 * Y 3 2) + 2 * Y 3 1 * Y 3 1 * Y 3 2 * Y 3 2)) + (Y 3 1 * Y 3 1 * Y 3 1 * Y 3 2 + (Y 3 0 * Y 3 0 * Y 3 2 + (-Y 3 0 * Y 3 0 * Y 3 1 * Y 3 2)))))
 def d_01 (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
   (((((1 + ((-Y 4 2) + (-Y 4 1))) + ((-Y 4 0) + ((-2 * Y 3 2) + 2 * Y 3 2 * Y 4 2))) + ((2 * Y 3 2 * Y 4 1 + (2 * Y 3 2 * Y 4 0 + Y 3 2 * Y 3 2)) + (((-Y 3 2 * Y 3 2 * Y 4 2) + (-Y 3 2 * Y 3 2 * Y 4 1)) + ((-Y 3 2 * Y 3 2 * Y 4 0) + (-2 * Y 3 1))))) + (((2 * Y 3 1 * Y 4 2 + (2 * Y 3 1 * Y 4 1 + 2 * Y 3 1 * Y 4 0)) + (3 * Y 3 1 * Y 3 2 + ((-3 * Y 3 1 * Y 3 2 * Y 4 2) + (-3 * Y 3 1 * Y 3 2 * Y 4 1)))) + (((-3 * Y 3 1 * Y 3 2 * Y 4 0) + ((-Y 3 1 * Y 3 2 * Y 3 2) + Y 3 1 * Y 3 2 * Y 3 2 * Y 4 2)) + ((Y 3 1 * Y 3 2 * Y 3 2 * Y 4 1 + Y 3 1 * Y 3 2 * Y 3 2 * Y 4 0) + (Y 3 1 * Y 3 1 + (-Y 3 1 * Y 3 1 * Y 4 2)))))) + (((((-Y 3 1 * Y 3 1 * Y 4 1) + ((-Y 3 1 * Y 3 1 * Y 4 0) + (-Y 3 1 * Y 3 1 * Y 3 2))) + (Y 3 1 * Y 3 1 * Y 3 2 * Y 4 2 + (Y 3 1 * Y 3 1 * Y 3 2 * Y 4 1 + Y 3 1 * Y 3 1 * Y 3 2 * Y 4 0))) + (((-Y 3 0) + (Y 3 0 * Y 4 2 + Y 3 0 * Y 4 1)) + ((Y 3 0 * Y 4 0 + Y 3 0 * Y 3 2) + ((-Y 3 0 * Y 3 2 * Y 4 2) + (-Y 3 0 * Y 3 2 * Y 4 1))))) + ((((-Y 3 0 * Y 3 2 * Y 4 0) + (3 * Y 3 0 * Y 3 1 + (-3 * Y 3 0 * Y 3 1 * Y 4 2))) + ((-3 * Y 3 0 * Y 3 1 * Y 4 1) + ((-3 * Y 3 0 * Y 3 1 * Y 4 0) + (-Y 3 0 * Y 3 1 * Y 3 2)))) + ((Y 3 0 * Y 3 1 * Y 3 2 * Y 4 2 + (Y 3 0 * Y 3 1 * Y 3 2 * Y 4 1 + Y 3 0 * Y 3 1 * Y 3 2 * Y 4 0)) + (((-2 * Y 3 0 * Y 3 1 * Y 3 1) + 2 * Y 3 0 * Y 3 1 * Y 3 1 * Y 4 2) + (2 * Y 3 0 * Y 3 1 * Y 3 1 * Y 4 1 + 2 * Y 3 0 * Y 3 1 * Y 3 1 * Y 4 0))))))
 def c_01_0 (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
@@ -669,13 +348,6 @@ private theorem sig70_eval (Y : Fin 7 → Fin 3 → ℝ)
   rcases z3 c with rfl | rfl | rfl <;>
     (simp only [sig70, nu70, h1', hc, h0, h1, h6, cross3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.neg_apply]; ring)
 
-/-- Cycle `2536` for `T12`. -/
-def cT12 : ZMod 4 → Fin 7 := ![2, 5, 3, 6]
-
-theorem cT12_inj : Function.Injective cT12 := by
-  intro a b hab
-  fin_cases a <;> fin_cases b <;> first | rfl | exact absurd hab (by decide)
-
 /-- Symbolic `ρ` for `T12` (`2536|36v4x62v1+|+n2xe0`). -/
 def rhoT12 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
   cross3 (cross3 (Y 6 - Y 3) (Y 4 - Y 3)) (cross3 (Y 2 - Y 6) (Y 1 - Y 6))
@@ -704,70 +376,6 @@ private theorem tie00_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 
   rcases z3 a with rfl | rfl | rfl <;> rcases z3 b with rfl | rfl | rfl <;>
     (simp only [pivC, symOuter, h0, h2, h6, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring)
 
-theorem tie_00 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (hctx : Ctx x 0 0) (hA0 : A0 x 0 = 0) (hB0 : B0 x 0 = 0) :
-    IsRupert (univ.image x) := by
-  let Y := frameY x 1 0 2 6
-  have hE := hctx.1
-  have hb3 : 1 < Y 3 1 := by
-    have := b3_gt_one F hC hg1; have heq := frameY_eq_obl hE 3
-    have hc := congrArg (fun v => v 1) heq; simpa [Y] using hc.symm ▸ this
-  have hc3 : 1 < Y 3 2 := by
-    have := c3_gt_one F hC hg5; have heq := frameY_eq_obl hE 3
-    have hc := congrArg (fun v => v 2) heq; simpa [Y] using hc.symm ▸ this
-  have hds := ds412_pos' F hs hx3
-  have hsum : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      ((ds412 Y * (Y 3 1 - 1)) * pivC (rho92 Y) (sig92 Y) a b +
-        (Y 3 2 * (Y 3 2 - 1)) * pivC (rho412 Y) (sig412 Y) a b +
-        (ds412 Y * Y 3 2 * (Y 3 2 - 1)) * rowL1_note x 1 0 2 6 0 0 a b +
-        (ds412 Y * Y 3 2 * (Y 3 1 - 1)) * rowL2_note x 1 0 2 6 0 0 a b) =
-      (ds412 Y * Y 3 2 * (Y 3 1 - 1) * (Y 3 2 - 1)) *
-        pairG (G x) (symOuter (Y 2 - Y 6) (Y 2 - Y 6)) := by
-    have hid := tie00_id hE; dsimp only [Y] at hid ⊢; simp_rw [hid]
-    simp_rw [mul_left_comm (G x _ _), ← Finset.mul_sum]; rfl
-  have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      ((ds412 Y * (Y 3 1 - 1)) * pivC (rho92 Y) (sig92 Y) a b +
-        (Y 3 2 * (Y 3 2 - 1)) * pivC (rho412 Y) (sig412 Y) a b +
-        (ds412 Y * Y 3 2 * (Y 3 2 - 1)) * rowL1_note x 1 0 2 6 0 0 a b +
-        (ds412 Y * Y 3 2 * (Y 3 1 - 1)) * rowL2_note x 1 0 2 6 0 0 a b) =
-      (ds412 Y * (Y 3 1 - 1)) * pairG (G x) (pivC (rho92 Y) (sig92 Y)) +
-        (Y 3 2 * (Y 3 2 - 1)) * pairG (G x) (pivC (rho412 Y) (sig412 Y)) +
-        (ds412 Y * Y 3 2 * (Y 3 2 - 1)) * A0 x 0 +
-        (ds412 Y * Y 3 2 * (Y 3 1 - 1)) * B0 x 0 := by
-    simp only [G, A0, B0, pairG, mul_add, Finset.sum_add_distrib]
-    simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _), ← Finset.mul_sum]
-  rw [hLHS, hA0, hB0, mul_zero, mul_zero, add_zero, add_zero] at hsum
-  have hw := pairG_wPQ_pos hE (EdgeViewLink.inj_of_fac24 F) (p := 2) (q := 6) (by decide)
-  have hpos : 0 < (ds412 Y * (Y 3 1 - 1)) * pairG (G x) (pivC (rho92 Y) (sig92 Y)) +
-      (Y 3 2 * (Y 3 2 - 1)) * pairG (G x) (pivC (rho412 Y) (sig412 Y)) := by
-    rw [hsum]
-    exact mul_pos (mul_pos (mul_pos (mul_pos hds (by linarith)) (by linarith)) (by linarith)) hw
-  have hopen := s60Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB
-  have hopen0 := s0Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB
-  by_cases hp92 : 0 < pairG (G x) (pivC (rho92 Y) (sig92 Y))
-  · have hpiv := pivValid_T92_of_TH F hC ht hx3 hg5 hPhiA _ _ _ _ hopen
-    exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-      c410 c410_inj (rho92 Y) (sig92 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp92
-  · have hp412 : 0 < pairG (G x) (pivC (rho412 Y) (sig412 Y)) := by
-      have h1 : (ds412 Y * (Y 3 1 - 1)) * pairG (G x) (pivC (rho92 Y) (sig92 Y)) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos (mul_pos hds (by linarith)).le (le_of_not_gt hp92)
-      by_contra hle412
-      have h2 : (Y 3 2 * (Y 3 2 - 1)) * pairG (G x) (pivC (rho412 Y) (sig412 Y)) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos (mul_pos (by linarith) (by linarith)).le (le_of_not_gt hle412)
-      linarith
-    have hpiv := pivValid_T412_of_TH F hC hs hx3 hg1 hPhiB _ _ _ _ hopen0
-    exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-      c412 c412_inj (rho412 Y) (sig412 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp412
-
-/-- Sign hypotheses for choice `20`. -/
-def Tie20Signs (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
-  0 < d_20 Y ∧ 0 < c_20_0 Y ∧ 0 < c_20_1 Y
-
 /-- Exact matrix identity for choice `20` (`T6, T10, A0(2), B0(0) | w26`). -/
 private theorem tie20_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (a b : Fin 3) :
     let Y := frameY x 1 0 2 6
@@ -785,63 +393,6 @@ private theorem tie20_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 
   rcases z3 a with rfl | rfl | rfl <;> rcases z3 b with rfl | rfl | rfl <;>
     (simp only [pivC, symOuter, h0, h2, h6, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; rw [c_20_0, c_20_1, c_20_2, c_20_3, d_20]; ring)
 
-theorem tie_20 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (hsigns : Tie20Signs (frameY x 1 0 2 6))
-    (hctx : Ctx x 2 0) (hA2 : A0 x 2 = 0) (hB0 : B0 x 0 = 0) :
-    IsRupert (univ.image x) := by
-  let Y := frameY x 1 0 2 6
-  have hE := hctx.1
-  have hds := ds412_pos' F hs hx3
-  have hsum : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      ((ds412 Y * c_20_0 Y) * pivC (rho92 Y) (sig92 Y) a b +
-        c_20_1 Y * pivC (rho412 Y) (sig412 Y) a b +
-        (ds412 Y * c_20_2 Y) * rowL1_note x 1 0 2 6 2 0 a b +
-        (ds412 Y * c_20_3 Y) * rowL2_note x 1 0 2 6 0 0 a b) =
-      (ds412 Y * d_20 Y) * pairG (G x) (symOuter (Y 2 - Y 6) (Y 2 - Y 6)) := by
-    have hid := tie20_id hE; dsimp only [Y] at hid ⊢; simp_rw [hid]
-    simp_rw [mul_left_comm (G x _ _), ← Finset.mul_sum]; rfl
-  have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      ((ds412 Y * c_20_0 Y) * pivC (rho92 Y) (sig92 Y) a b +
-        c_20_1 Y * pivC (rho412 Y) (sig412 Y) a b +
-        (ds412 Y * c_20_2 Y) * rowL1_note x 1 0 2 6 2 0 a b +
-        (ds412 Y * c_20_3 Y) * rowL2_note x 1 0 2 6 0 0 a b) =
-      (ds412 Y * c_20_0 Y) * pairG (G x) (pivC (rho92 Y) (sig92 Y)) +
-        c_20_1 Y * pairG (G x) (pivC (rho412 Y) (sig412 Y)) +
-        (ds412 Y * c_20_2 Y) * A0 x 2 +
-        (ds412 Y * c_20_3 Y) * B0 x 0 := by
-    simp only [G, A0, B0, pairG, mul_add, Finset.sum_add_distrib]
-    simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _), ← Finset.mul_sum]
-  rw [hLHS, hA2, hB0, mul_zero, mul_zero, add_zero, add_zero] at hsum
-  have hw := pairG_wPQ_pos hE (EdgeViewLink.inj_of_fac24 F) (p := 2) (q := 6) (by decide)
-  have hpos : 0 < (ds412 Y * c_20_0 Y) * pairG (G x) (pivC (rho92 Y) (sig92 Y)) +
-      c_20_1 Y * pairG (G x) (pivC (rho412 Y) (sig412 Y)) := by
-    rw [hsum]; exact mul_pos (mul_pos hds hsigns.1) hw
-  have hopen := s60Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB
-  have hopen0 := s0Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB
-  by_cases hp92 : 0 < pairG (G x) (pivC (rho92 Y) (sig92 Y))
-  · have hpiv := pivValid_T92_of_TH F hC ht hx3 hg5 hPhiA _ _ _ _ hopen
-    exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-      c410 c410_inj (rho92 Y) (sig92 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp92
-  · have hp412 : 0 < pairG (G x) (pivC (rho412 Y) (sig412 Y)) := by
-      have h1 : (ds412 Y * c_20_0 Y) * pairG (G x) (pivC (rho92 Y) (sig92 Y)) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos (mul_pos hds hsigns.2.1).le (le_of_not_gt hp92)
-      by_contra hle412
-      have h2 : c_20_1 Y * pairG (G x) (pivC (rho412 Y) (sig412 Y)) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos hsigns.2.2.le (le_of_not_gt hle412)
-      linarith
-    have hpiv := pivValid_T412_of_TH F hC hs hx3 hg1 hPhiB _ _ _ _ hopen0
-    exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-      c412 c412_inj (rho412 Y) (sig412 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp412
-
-/-- Sign hypotheses for choice `01`. -/
-def Tie01Signs (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
-  0 < d_01 Y ∧ 0 < c_01_0 Y ∧ c_01_3 Y ≤ 0
-
 private theorem tie01_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (a b : Fin 3) :
     let Y := frameY x 1 0 2 6
     c_01_0 Y * pivC (rho412 Y) (sig412 Y) a b +
@@ -858,57 +409,6 @@ private theorem tie01_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 
   rw [rho412_eval Y h0 h1 h2 h6, sig412_eval Y h0 h6]
   rcases z3 a with rfl | rfl | rfl <;> rcases z3 b with rfl | rfl | rfl <;>
     (simp only [pivC, symOuter, h0, h2, h6, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; rw [c_01_0, c_01_1, c_01_2, c_01_3, d_01]; ring)
-
-theorem tie_01 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (hsigns : Tie01Signs (frameY x 1 0 2 6))
-    (hctx : Ctx x 0 1) (hA0 : A0 x 0 = 0) (hB1 : B0 x 1 = 0) :
-    IsRupert (univ.image x) := by
-  let Y := frameY x 1 0 2 6
-  have hE := hctx.1
-  have hds := ds412_pos' F hs hx3
-  have hB0nn : 0 ≤ B0 x 0 := level0_nonneg_of_lexPosL (hctx.2.2.2 0 (by decide))
-  have hsum : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      (c_01_0 Y * pivC (rho412 Y) (sig412 Y) a b +
-        (ds412 Y * c_01_1 Y) * rowL1_note x 1 0 2 6 0 0 a b +
-        (ds412 Y * c_01_2 Y) * rowL2_note x 1 0 2 6 1 0 a b +
-        (ds412 Y * c_01_3 Y) * rowL2_note x 1 0 2 6 0 0 a b) =
-      (ds412 Y * d_01 Y) * pairG (G x) (symOuter (Y 3 - Y 6) (Y 3 - Y 6)) := by
-    have hid := tie01_id hE; dsimp only [Y] at hid ⊢; simp_rw [hid]
-    simp_rw [mul_left_comm (G x _ _), ← Finset.mul_sum]; rfl
-  have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      (c_01_0 Y * pivC (rho412 Y) (sig412 Y) a b +
-        (ds412 Y * c_01_1 Y) * rowL1_note x 1 0 2 6 0 0 a b +
-        (ds412 Y * c_01_2 Y) * rowL2_note x 1 0 2 6 1 0 a b +
-        (ds412 Y * c_01_3 Y) * rowL2_note x 1 0 2 6 0 0 a b) =
-      c_01_0 Y * pairG (G x) (pivC (rho412 Y) (sig412 Y)) +
-        (ds412 Y * c_01_1 Y) * A0 x 0 +
-        (ds412 Y * c_01_2 Y) * B0 x 1 +
-        (ds412 Y * c_01_3 Y) * B0 x 0 := by
-    simp only [G, A0, B0, pairG, mul_add, Finset.sum_add_distrib]
-    simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _), ← Finset.mul_sum]
-  rw [hLHS, hA0, hB1, mul_zero, mul_zero, add_zero, add_zero] at hsum
-  have hw := pairG_wPQ_pos hE (EdgeViewLink.inj_of_fac24 F) (p := 3) (q := 6) (by decide)
-  have hB0_term : (ds412 Y * c_01_3 Y) * B0 x 0 ≤ 0 :=
-    mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hds.le hsigns.2.2) hB0nn
-  have hp412 : 0 < pairG (G x) (pivC (rho412 Y) (sig412 Y)) := by
-    have hmul : 0 < c_01_0 Y * pairG (G x) (pivC (rho412 Y) (sig412 Y)) := by
-      have hrhs : 0 < (ds412 Y * d_01 Y) * pairG (G x) (symOuter (Y 3 - Y 6) (Y 3 - Y 6)) :=
-        mul_pos (mul_pos hds hsigns.1) hw
-      linarith
-    exact pos_of_mul_pos_right hmul hsigns.2.1.le
-  have hopen := s0Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB
-  have hpiv := pivValid_T412_of_TH F hC hs hx3 hg1 hPhiB _ _ _ _ hopen
-  exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-    c412 c412_inj (rho412 Y) (sig412 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp412
-
-/-- Sign hypotheses for choice `10`. -/
-def Tie10Signs (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
-  0 < d_10 Y ∧ 0 < c_10_0 Y ∧ c_10_3 Y ≤ 0 ∧ c_10_4 Y ≤ 0
 
 private theorem tie10_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (a b : Fin 3) :
     let Y := frameY x 1 0 2 6
@@ -928,64 +428,6 @@ private theorem tie10_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 
   rw [rho412_eval Y h0 h1 h2 h6, sig412_eval Y h0 h6]
   rcases z3 a with rfl | rfl | rfl <;> rcases z3 b with rfl | rfl | rfl <;>
     (simp only [pivC, symOuter, h0, h2, h6, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; rw [c_10_0, c_10_1, c_10_2, c_10_3, c_10_4, d_10]; ring)
-
-theorem tie_10 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (hsigns : Tie10Signs (frameY x 1 0 2 6))
-    (hctx : Ctx x 1 0) (hA1 : A0 x 1 = 0) (hB0 : B0 x 0 = 0) :
-    IsRupert (univ.image x) := by
-  let Y := frameY x 1 0 2 6
-  have hE := hctx.1
-  have hds := ds412_pos' F hs hx3
-  have hA0nn : 0 ≤ A0 x 0 := level0_nonneg_of_lexPosL (hctx.2.2.1 0 (by decide))
-  have hsum : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      (c_10_0 Y * pivC (rho412 Y) (sig412 Y) a b +
-        (ds412 Y * c_10_1 Y) * rowL1_note x 1 0 2 6 1 0 a b +
-        (ds412 Y * c_10_2 Y) * rowL2_note x 1 0 2 6 0 0 a b +
-        (ds412 Y * c_10_3 Y) * rowL1_note x 1 0 2 6 0 0 a b +
-        (ds412 Y * c_10_4 Y) * symOuter (Y 2 - Y 3) (Y 2 - Y 3) a b) =
-      (ds412 Y * d_10 Y) * pairG (G x) (symOuter (Y 2 - Y 6) (Y 2 - Y 6)) := by
-    have hid := tie10_id hE; dsimp only [Y] at hid ⊢; simp_rw [hid]
-    simp_rw [mul_left_comm (G x _ _), ← Finset.mul_sum]; rfl
-  have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      (c_10_0 Y * pivC (rho412 Y) (sig412 Y) a b +
-        (ds412 Y * c_10_1 Y) * rowL1_note x 1 0 2 6 1 0 a b +
-        (ds412 Y * c_10_2 Y) * rowL2_note x 1 0 2 6 0 0 a b +
-        (ds412 Y * c_10_3 Y) * rowL1_note x 1 0 2 6 0 0 a b +
-        (ds412 Y * c_10_4 Y) * symOuter (Y 2 - Y 3) (Y 2 - Y 3) a b) =
-      c_10_0 Y * pairG (G x) (pivC (rho412 Y) (sig412 Y)) +
-        (ds412 Y * c_10_1 Y) * A0 x 1 +
-        (ds412 Y * c_10_2 Y) * B0 x 0 +
-        (ds412 Y * c_10_3 Y) * A0 x 0 +
-        (ds412 Y * c_10_4 Y) * pairG (G x) (symOuter (Y 2 - Y 3) (Y 2 - Y 3)) := by
-    simp only [G, A0, B0, pairG, mul_add, Finset.sum_add_distrib]
-    simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _), ← Finset.mul_sum]
-  rw [hLHS, hA1, hB0, mul_zero, mul_zero, add_zero, add_zero] at hsum
-  have hw26 := pairG_wPQ_pos hE (EdgeViewLink.inj_of_fac24 F) (p := 2) (q := 6) (by decide)
-  have hw23 := pairG_wPQ_pos hE (EdgeViewLink.inj_of_fac24 F) (p := 2) (q := 3) (by decide)
-  have hA0_term : (ds412 Y * c_10_3 Y) * A0 x 0 ≤ 0 :=
-    mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hds.le hsigns.2.2.1) hA0nn
-  have hw23_term : (ds412 Y * c_10_4 Y) * pairG (G x) (symOuter (Y 2 - Y 3) (Y 2 - Y 3)) ≤ 0 :=
-    mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hds.le hsigns.2.2.2) hw23.le
-  have hp412 : 0 < pairG (G x) (pivC (rho412 Y) (sig412 Y)) := by
-    have hmul : 0 < c_10_0 Y * pairG (G x) (pivC (rho412 Y) (sig412 Y)) := by
-      have hrhs : 0 < (ds412 Y * d_10 Y) * pairG (G x) (symOuter (Y 2 - Y 6) (Y 2 - Y 6)) :=
-        mul_pos (mul_pos hds hsigns.1) hw26
-      linarith
-    exact pos_of_mul_pos_right hmul hsigns.2.1.le
-  have hopen := s0Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB
-  have hpiv := pivValid_T412_of_TH F hC hs hx3 hg1 hPhiB _ _ _ _ hopen
-  exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-    c412 c412_inj (rho412 Y) (sig412 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp412
-
-/-- Sign hypotheses for choice `11` (`11a` on 356/366 shapes, `11b` on remaining 10/366). -/
-def Tie11Signs (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
-  (0 < d_11a Y ∧ 0 < c_11a_0 Y ∧ c_11a_3 Y ≤ 0 ∧ c_11a_4 Y ≤ 0) ∨
-  (0 < d_11b Y * c_11b_0 Y ∧ d_11b Y * c_11b_3 Y ≤ 0 ∧ d_11b Y * c_11b_4 Y ≤ 0)
 
 private theorem tie11a_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (a b : Fin 3) :
     let Y := frameY x 1 0 2 6
@@ -1025,95 +467,6 @@ private theorem tie11b_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠
   rcases z3 a with rfl | rfl | rfl <;> rcases z3 b with rfl | rfl | rfl <;>
     (simp only [pivC, symOuter, h0, h2, h6, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; rw [c_11b_0, c_11b_1, c_11b_2, c_11b_3, c_11b_4, d_11b]; ring)
 
-theorem tie_11 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (hsigns : Tie11Signs (frameY x 1 0 2 6))
-    (hctx : Ctx x 1 1) (hA1 : A0 x 1 = 0) (hB1 : B0 x 1 = 0) :
-    IsRupert (univ.image x) := by
-  let Y := frameY x 1 0 2 6
-  have hE := hctx.1
-  have hA0nn : 0 ≤ A0 x 0 := level0_nonneg_of_lexPosL (hctx.2.2.1 0 (by decide))
-  have hB0nn : 0 ≤ B0 x 0 := level0_nonneg_of_lexPosL (hctx.2.2.2 0 (by decide))
-  have hw23 := pairG_wPQ_pos hE (EdgeViewLink.inj_of_fac24 F) (p := 2) (q := 3) (by decide)
-  have hw26 := pairG_wPQ_pos hE (EdgeViewLink.inj_of_fac24 F) (p := 2) (q := 6) (by decide)
-  have hp70 : 0 < pairG (G x) (pivC (rho70 Y) (sig70 Y)) := by
-    rcases hsigns with ⟨hd, hc0, hc3, hc4⟩ | ⟨hdc0, hdc3, hdc4⟩
-    · have hsum : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-          (c_11a_0 Y * pivC (rho70 Y) (sig70 Y) a b +
-            c_11a_1 Y * rowL1_note x 1 0 2 6 1 0 a b +
-            c_11a_2 Y * rowL2_note x 1 0 2 6 1 0 a b +
-            c_11a_3 Y * rowL1_note x 1 0 2 6 0 0 a b +
-            c_11a_4 Y * rowL2_note x 1 0 2 6 0 0 a b) =
-          d_11a Y * pairG (G x) (symOuter (Y 2 - Y 3) (Y 2 - Y 3)) := by
-        have hid := tie11a_id hE; dsimp only [Y] at hid ⊢; simp_rw [hid]
-        simp_rw [mul_left_comm (G x _ _), ← Finset.mul_sum]; rfl
-      have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-          (c_11a_0 Y * pivC (rho70 Y) (sig70 Y) a b +
-            c_11a_1 Y * rowL1_note x 1 0 2 6 1 0 a b +
-            c_11a_2 Y * rowL2_note x 1 0 2 6 1 0 a b +
-            c_11a_3 Y * rowL1_note x 1 0 2 6 0 0 a b +
-            c_11a_4 Y * rowL2_note x 1 0 2 6 0 0 a b) =
-          c_11a_0 Y * pairG (G x) (pivC (rho70 Y) (sig70 Y)) +
-            c_11a_1 Y * A0 x 1 + c_11a_2 Y * B0 x 1 +
-            c_11a_3 Y * A0 x 0 + c_11a_4 Y * B0 x 0 := by
-        simp only [G, A0, B0, pairG, mul_add, Finset.sum_add_distrib]
-        simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _), ← Finset.mul_sum]
-      rw [hLHS, hA1, hB1, mul_zero, mul_zero, add_zero, add_zero] at hsum
-      have h1 : c_11a_3 Y * A0 x 0 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hc3 hA0nn
-      have h2 : c_11a_4 Y * B0 x 0 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hc4 hB0nn
-      have hmul : 0 < c_11a_0 Y * pairG (G x) (pivC (rho70 Y) (sig70 Y)) := by
-        have hrhs : 0 < d_11a Y * pairG (G x) (symOuter (Y 2 - Y 3) (Y 2 - Y 3)) :=
-          mul_pos hd hw23
-        linarith
-      exact pos_of_mul_pos_right hmul hc0.le
-    · have hsum : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-          (c_11b_0 Y * pivC (rho70 Y) (sig70 Y) a b +
-            c_11b_1 Y * rowL1_note x 1 0 2 6 1 0 a b +
-            c_11b_2 Y * rowL2_note x 1 0 2 6 1 0 a b +
-            c_11b_3 Y * rowL2_note x 1 0 2 6 0 0 a b +
-            c_11b_4 Y * symOuter (Y 2 - Y 3) (Y 2 - Y 3) a b) =
-          d_11b Y * pairG (G x) (symOuter (Y 2 - Y 6) (Y 2 - Y 6)) := by
-        have hid := tie11b_id hE; dsimp only [Y] at hid ⊢; simp_rw [hid]
-        simp_rw [mul_left_comm (G x _ _), ← Finset.mul_sum]; rfl
-      have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-          (c_11b_0 Y * pivC (rho70 Y) (sig70 Y) a b +
-            c_11b_1 Y * rowL1_note x 1 0 2 6 1 0 a b +
-            c_11b_2 Y * rowL2_note x 1 0 2 6 1 0 a b +
-            c_11b_3 Y * rowL2_note x 1 0 2 6 0 0 a b +
-            c_11b_4 Y * symOuter (Y 2 - Y 3) (Y 2 - Y 3) a b) =
-          c_11b_0 Y * pairG (G x) (pivC (rho70 Y) (sig70 Y)) +
-            c_11b_1 Y * A0 x 1 + c_11b_2 Y * B0 x 1 +
-            c_11b_3 Y * B0 x 0 +
-            c_11b_4 Y * pairG (G x) (symOuter (Y 2 - Y 3) (Y 2 - Y 3)) := by
-        simp only [G, A0, B0, pairG, mul_add, Finset.sum_add_distrib]
-        simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _), ← Finset.mul_sum]
-      rw [hLHS, hA1, hB1, mul_zero, mul_zero, add_zero, add_zero] at hsum
-      have hmul_eq : (d_11b Y * c_11b_0 Y) * pairG (G x) (pivC (rho70 Y) (sig70 Y)) +
-          (d_11b Y * c_11b_3 Y) * B0 x 0 +
-          (d_11b Y * c_11b_4 Y) * pairG (G x) (symOuter (Y 2 - Y 3) (Y 2 - Y 3)) =
-          d_11b Y ^ 2 * pairG (G x) (symOuter (Y 2 - Y 6) (Y 2 - Y 6)) := by
-        have := congrArg (d_11b Y * ·) hsum; linarith
-      have hdne : d_11b Y ≠ 0 := fun h0 => by rw [h0, zero_mul] at hdc0; exact hdc0.false
-      have h1 : (d_11b Y * c_11b_3 Y) * B0 x 0 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hdc3 hB0nn
-      have h2 : (d_11b Y * c_11b_4 Y) * pairG (G x) (symOuter (Y 2 - Y 3) (Y 2 - Y 3)) ≤ 0 :=
-        mul_nonpos_of_nonpos_of_nonneg hdc4 hw23.le
-      have hrhs : 0 < d_11b Y ^ 2 * pairG (G x) (symOuter (Y 2 - Y 6) (Y 2 - Y 6)) :=
-        mul_pos (sq_pos_of_ne_zero hdne) hw26
-      have hmul : 0 < (d_11b Y * c_11b_0 Y) * pairG (G x) (pivC (rho70 Y) (sig70 Y)) := by linarith
-      exact pos_of_mul_pos_right hmul hdc0.le
-  have hopen := s60Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB
-  have hpiv := pivValid_T70_of_TH F hC hs hx3 hg1 hPhiB _ _ _ _ hopen
-  exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 5) (by norm_num)
-    c70 c70_inj (rho70 Y) (sig70 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp70
-
-/-- Sign hypotheses for choice `30`. -/
-def Tie30Signs (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
-  0 < d_30 Y ∧ 0 < c_30_0 Y ∧ c_30_3 Y ≤ 0
-
 private theorem tie30_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (a b : Fin 3) :
     let Y := frameY x 1 0 2 6
     c_30_0 Y * pivC (rho410 Y) (sig410 Y) a b +
@@ -1132,54 +485,6 @@ private theorem tie30_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 
     _ * symOuter (Y 0 - Y 6) (Y 3 - Y 2) a b = _
   rcases z3 a with rfl | rfl | rfl <;> rcases z3 b with rfl | rfl | rfl <;>
     (simp only [rho410, sig410, nu410, h1', hc, pivC, symOuter, cross3, h0, h1, h2, h6, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.neg_apply]; rw [c_30_0, c_30_1, c_30_2, c_30_3, d_30]; ring)
-
-theorem tie_30 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6))
-    (hsamp410 : S410Samp (frameY x 1 0 2 6))
-    (hsigns : Tie30Signs (frameY x 1 0 2 6))
-    (hctx : Ctx x 3 0) (hA3 : A0 x 3 = 0) (hB0 : B0 x 0 = 0) :
-    IsRupert (univ.image x) := by
-  let Y := frameY x 1 0 2 6
-  have hE := hctx.1
-  have hA0nn : 0 ≤ A0 x 0 := level0_nonneg_of_lexPosL (hctx.2.2.1 0 (by decide))
-  have hsum : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      (c_30_0 Y * pivC (rho410 Y) (sig410 Y) a b +
-        c_30_1 Y * rowL1_note x 1 0 2 6 3 0 a b +
-        c_30_2 Y * rowL2_note x 1 0 2 6 0 0 a b +
-        c_30_3 Y * rowL1_note x 1 0 2 6 0 0 a b) =
-      d_30 Y * pairG (G x) (symOuter (Y 2 - Y 3) (Y 2 - Y 3)) := by
-    have hid := tie30_id hE; dsimp only [Y] at hid ⊢; simp_rw [hid]
-    simp_rw [mul_left_comm (G x _ _), ← Finset.mul_sum]; rfl
-  have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      (c_30_0 Y * pivC (rho410 Y) (sig410 Y) a b +
-        c_30_1 Y * rowL1_note x 1 0 2 6 3 0 a b +
-        c_30_2 Y * rowL2_note x 1 0 2 6 0 0 a b +
-        c_30_3 Y * rowL1_note x 1 0 2 6 0 0 a b) =
-      c_30_0 Y * pairG (G x) (pivC (rho410 Y) (sig410 Y)) +
-        c_30_1 Y * A0 x 3 + c_30_2 Y * B0 x 0 + c_30_3 Y * A0 x 0 := by
-    simp only [G, A0, B0, pairG, mul_add, Finset.sum_add_distrib]
-    simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _), ← Finset.mul_sum]
-  rw [hLHS, hA3, hB0, mul_zero, mul_zero, add_zero, add_zero] at hsum
-  have hw23 := pairG_wPQ_pos hE (EdgeViewLink.inj_of_fac24 F) (p := 2) (q := 3) (by decide)
-  have hA0_term : c_30_3 Y * A0 x 0 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hsigns.2.2 hA0nn
-  have hp410 : 0 < pairG (G x) (pivC (rho410 Y) (sig410 Y)) := by
-    have hmul : 0 < c_30_0 Y * pairG (G x) (pivC (rho410 Y) (sig410 Y)) := by
-      have hrhs : 0 < d_30 Y * pairG (G x) (symOuter (Y 2 - Y 3) (Y 2 - Y 3)) :=
-        mul_pos hsigns.1 hw23
-      linarith
-    exact pos_of_mul_pos_right hmul hsigns.2.1.le
-  have hopen := s410Open_of_TH F hC hs ht hx3 hg1 hg5 hg6 hPhiA hsamp410
-  have hpiv := pivValid_410_of_TH F hC ht hx3 hg5 hPhiA _ _ hopen
-  exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-    c410 c410_inj (rho410 Y) (sig410 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp410
-
-/-- Sign hypotheses for choice `31`. -/
-def Tie31Signs (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
-  0 < d_31 Y ∧ c_31_0 Y ≤ 0 ∧ 0 < c_31_1 Y ∧ c_31_4 Y ≤ 0
 
 private theorem tie31_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (a b : Fin 3) :
     let Y := frameY x 1 0 2 6
@@ -1200,95 +505,6 @@ private theorem tie31_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 
   rcases z3 a with rfl | rfl | rfl <;> rcases z3 b with rfl | rfl | rfl <;>
     (simp only [pivC, symOuter, h0, h2, h6, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; rw [c_31_0, c_31_1, c_31_2, c_31_3, c_31_4, d_31]; ring)
 
-theorem tie_31 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (hsigns : Tie31Signs (frameY x 1 0 2 6))
-    (hctx : Ctx x 3 1) (hA3 : A0 x 3 = 0) (hB1 : B0 x 1 = 0) :
-    IsRupert (univ.image x) := by
-  let Y := frameY x 1 0 2 6
-  have hE := hctx.1
-  have hds := ds412_pos' F hs hx3
-  have hB0nn : 0 ≤ B0 x 0 := level0_nonneg_of_lexPosL (hctx.2.2.2 0 (by decide))
-  obtain ⟨c418, hc418, halign418⟩ := halign_418_of_T F
-  have hT9_pair : pairG (G x) (pivC (rho418 Y) (sig418 Y)) = c418 * (A0 x 0 - A0 x 3) := by
-    have hsum : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-        (pivC (rho418 Y) (sig418 Y) a b +
-          c418 * (rowL1_note x 1 0 2 6 3 0 a b - rowL1_note x 1 0 2 6 0 0 a b)) = 0 := by
-      have hzero : ∀ a b : Fin 3, G x a b * (pivC (rho418 Y) (sig418 Y) a b +
-          c418 * (rowL1_note x 1 0 2 6 3 0 a b - rowL1_note x 1 0 2 6 0 0 a b)) = 0 :=
-        fun a b => by rw [halign418 a b, mul_zero]
-      simp only [hzero, Finset.sum_const_zero]
-    have hexp : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-        (pivC (rho418 Y) (sig418 Y) a b +
-          c418 * (rowL1_note x 1 0 2 6 3 0 a b - rowL1_note x 1 0 2 6 0 0 a b)) =
-        pairG (G x) (pivC (rho418 Y) (sig418 Y)) + c418 * (A0 x 3 - A0 x 0) := by
-      simp only [G, A0, pairG, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
-      simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _) c418, ← Finset.mul_sum]
-    rw [hexp] at hsum
-    linarith
-  have hsum : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      ((ds412 Y * c_31_0 Y) * (rowL1_note x 1 0 2 6 3 0 a b - rowL1_note x 1 0 2 6 0 0 a b) +
-        c_31_1 Y * pivC (rho412 Y) (sig412 Y) a b +
-        (ds412 Y * c_31_2 Y) * rowL1_note x 1 0 2 6 3 0 a b +
-        (ds412 Y * c_31_3 Y) * rowL2_note x 1 0 2 6 1 0 a b +
-        (ds412 Y * c_31_4 Y) * rowL2_note x 1 0 2 6 0 0 a b) =
-      (ds412 Y * d_31 Y) * pairG (G x) (symOuter (Y 2 - Y 3) (Y 2 - Y 3)) := by
-    have hid := tie31_id hE; dsimp only [Y] at hid ⊢; simp_rw [hid]
-    simp_rw [mul_left_comm (G x _ _), ← Finset.mul_sum]; rfl
-  have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      ((ds412 Y * c_31_0 Y) * (rowL1_note x 1 0 2 6 3 0 a b - rowL1_note x 1 0 2 6 0 0 a b) +
-        c_31_1 Y * pivC (rho412 Y) (sig412 Y) a b +
-        (ds412 Y * c_31_2 Y) * rowL1_note x 1 0 2 6 3 0 a b +
-        (ds412 Y * c_31_3 Y) * rowL2_note x 1 0 2 6 1 0 a b +
-        (ds412 Y * c_31_4 Y) * rowL2_note x 1 0 2 6 0 0 a b) =
-      (ds412 Y * c_31_0 Y) * (A0 x 3 - A0 x 0) +
-        c_31_1 Y * pairG (G x) (pivC (rho412 Y) (sig412 Y)) +
-        (ds412 Y * c_31_2 Y) * A0 x 3 +
-        (ds412 Y * c_31_3 Y) * B0 x 1 +
-        (ds412 Y * c_31_4 Y) * B0 x 0 := by
-    simp only [G, A0, B0, pairG, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _), ← Finset.mul_sum]
-  rw [hLHS, hA3, hB1, mul_zero, mul_zero, add_zero, add_zero] at hsum
-  have hw23 := pairG_wPQ_pos hE (EdgeViewLink.inj_of_fac24 F) (p := 2) (q := 3) (by decide)
-  have hB0_term : (ds412 Y * c_31_4 Y) * B0 x 0 ≤ 0 :=
-    mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hds.le hsigns.2.2.2) hB0nn
-  have hpos_sum : 0 < (ds412 Y * (-c_31_0 Y) / c418) * pairG (G x) (pivC (rho418 Y) (sig418 Y)) +
-      c_31_1 Y * pairG (G x) (pivC (rho412 Y) (sig412 Y)) := by
-    have hT9_eq : (ds412 Y * (-c_31_0 Y) / c418) * pairG (G x) (pivC (rho418 Y) (sig418 Y)) =
-        (ds412 Y * c_31_0 Y) * (0 - A0 x 0) := by
-      rw [hT9_pair, hA3]; field_simp [hc418.ne']; ring
-    rw [hT9_eq]
-    have hrhs : 0 < (ds412 Y * d_31 Y) * pairG (G x) (symOuter (Y 2 - Y 3) (Y 2 - Y 3)) :=
-      mul_pos (mul_pos hds hsigns.1) hw23
-    linarith
-  by_cases hp418 : 0 < pairG (G x) (pivC (rho418 Y) (sig418 Y))
-  · have hpiv := pivValid_418_of_T F hC ht hx3 hg1 (q0_TH Y) (s0_TH Y)
-      (s418Open_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB)
-    exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 5) (by norm_num)
-      c04625 c04625_inj (rho418 Y) (sig418 Y) (q0_TH Y) (s0_TH Y)
-      hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp418
-  · have hp412 : 0 < pairG (G x) (pivC (rho412 Y) (sig412 Y)) := by
-      have hcoef : 0 ≤ ds412 Y * (-c_31_0 Y) / c418 :=
-        div_nonneg (mul_nonneg hds.le (neg_nonneg.mpr hsigns.2.1)) hc418.le
-      have h1 : (ds412 Y * (-c_31_0 Y) / c418) * pairG (G x) (pivC (rho418 Y) (sig418 Y)) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos hcoef (le_of_not_gt hp418)
-      by_contra hle412
-      have h2 : c_31_1 Y * pairG (G x) (pivC (rho412 Y) (sig412 Y)) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos hsigns.2.2.1.le (le_of_not_gt hle412)
-      linarith
-    have hopen := s0Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB
-    have hpiv := pivValid_T412_of_TH F hC hs hx3 hg1 hPhiB _ _ _ _ hopen
-    exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-      c412 c412_inj (rho412 Y) (sig412 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp412
-
-/-- Sign and `T12` validity hypotheses for choice `02`. -/
-def Tie02Signs (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
-  0 < d_02 Y ∧ 0 < c_02_0 Y ∧ 0 < c_02_1 Y ∧ c_02_3 Y ≤ 0
-
 private theorem tie02_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (a b : Fin 3) :
     let Y := frameY x 1 0 2 6
     c_02_0 Y * pivC (rho92 Y) (sig92 Y) a b +
@@ -1306,69 +522,7 @@ private theorem tie02_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 
   rcases z3 a with rfl | rfl | rfl <;> rcases z3 b with rfl | rfl | rfl <;>
     (simp only [rhoT12, sigT12, pivC, symOuter, cross3, h0, h1, h2, h6, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; rw [c_02_0, c_02_1, c_02_2, c_02_3, d_02]; ring)
 
-theorem tie_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (q0_12 s0_12 : Fin 3 → ℝ)
-    (hpiv12 : PivValid (frameY x 1 0 2 6) cT12 (rhoT12 (frameY x 1 0 2 6))
-      (sigT12 (frameY x 1 0 2 6)) q0_12 s0_12)
-    (hsigns : Tie02Signs (frameY x 1 0 2 6))
-    (hctx : Ctx x 0 2) (hA0 : A0 x 0 = 0) (hB2 : B0 x 2 ≤ 0) :
-    IsRupert (univ.image x) := by
-  let Y := frameY x 1 0 2 6
-  have hE := hctx.1
-  have hsum : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      (c_02_0 Y * pivC (rho92 Y) (sig92 Y) a b +
-        c_02_1 Y * pivC (rhoT12 Y) (sigT12 Y) a b +
-        c_02_2 Y * rowL1_note x 1 0 2 6 0 0 a b +
-        c_02_3 Y * (-rowL2_note x 1 0 2 6 2 0 a b)) =
-      d_02 Y * pairG (G x) (symOuter (Y 2 - Y 6) (Y 2 - Y 6)) := by
-    have hid := tie02_id hE; dsimp only [Y] at hid ⊢; simp_rw [hid]
-    simp_rw [mul_left_comm (G x _ _), ← Finset.mul_sum]; rfl
-  have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      (c_02_0 Y * pivC (rho92 Y) (sig92 Y) a b +
-        c_02_1 Y * pivC (rhoT12 Y) (sigT12 Y) a b +
-        c_02_2 Y * rowL1_note x 1 0 2 6 0 0 a b +
-        c_02_3 Y * (-rowL2_note x 1 0 2 6 2 0 a b)) =
-      c_02_0 Y * pairG (G x) (pivC (rho92 Y) (sig92 Y)) +
-        c_02_1 Y * pairG (G x) (pivC (rhoT12 Y) (sigT12 Y)) +
-        c_02_2 Y * A0 x 0 +
-        c_02_3 Y * (-B0 x 2) := by
-    simp only [G, A0, B0, pairG, mul_add, mul_neg, Finset.sum_add_distrib, Finset.sum_neg_distrib]
-    simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _), ← Finset.mul_sum]
-  rw [hLHS, hA0, mul_zero, add_zero] at hsum
-  have hw26 := pairG_wPQ_pos hE (EdgeViewLink.inj_of_fac24 F) (p := 2) (q := 6) (by decide)
-  have hB2_term : c_02_3 Y * (-B0 x 2) ≤ 0 :=
-    mul_nonpos_of_nonpos_of_nonneg hsigns.2.2.2 (neg_nonneg.mpr hB2)
-  have hpos_sum : 0 < c_02_0 Y * pairG (G x) (pivC (rho92 Y) (sig92 Y)) +
-      c_02_1 Y * pairG (G x) (pivC (rhoT12 Y) (sigT12 Y)) := by
-    have hrhs : 0 < d_02 Y * pairG (G x) (symOuter (Y 2 - Y 6) (Y 2 - Y 6)) :=
-      mul_pos hsigns.1 hw26
-    linarith
-  by_cases hp92 : 0 < pairG (G x) (pivC (rho92 Y) (sig92 Y))
-  · have hopen := s60Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB
-    have hpiv := pivValid_T92_of_TH F hC ht hx3 hg5 hPhiA _ _ _ _ hopen
-    exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-      c410 c410_inj (rho92 Y) (sig92 Y) _ _ hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp92
-  · have hp12 : 0 < pairG (G x) (pivC (rhoT12 Y) (sigT12 Y)) := by
-      have h1 : c_02_0 Y * pairG (G x) (pivC (rho92 Y) (sig92 Y)) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos hsigns.2.1.le (le_of_not_gt hp92)
-      by_contra hle12
-      have h2 : c_02_1 Y * pairG (G x) (pivC (rhoT12 Y) (sigT12 Y)) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos hsigns.2.2.1.le (le_of_not_gt hle12)
-      linarith
-    exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-      cT12 cT12_inj (rhoT12 Y) (sigT12 Y) q0_12 s0_12
-      hpiv12.1 hpiv12.2.1 hpiv12.2.2.1 hpiv12.2.2.2 hp12
-
 /-! ### Step 5: Pivot-free residual lemmas (`lemB01`, `lemA03`) -/
-
-/-- Sign hypotheses for `lemB01` (F5: valid on tail shapes, not all of `T`). -/
-def LemB01Signs (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
-  0 < d_lemB01 Y ∧ 0 ≤ c_lemB01_2 Y ∧ c_lemB01_3 Y ≤ 0 ∧ 0 ≤ c_lemB01_4 Y ∧ 0 ≤ c_lemB01_5 Y
 
 private theorem lemB01_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (a b : Fin 3) :
     let Y := frameY x 1 0 2 6
@@ -1390,50 +544,6 @@ private theorem lemB01_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠
   rcases z3 a with rfl | rfl | rfl <;> rcases z3 b with rfl | rfl | rfl <;>
     (simp only [symOuter, h0, h2, h6, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; rw [c_lemB01_0, c_lemB01_1, c_lemB01_2, c_lemB01_3, c_lemB01_4, c_lemB01_5, d_lemB01]; ring)
 
-theorem lemB01 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (hinj : Function.Injective x)
-    (hsigns : LemB01Signs (frameY x 1 0 2 6))
-    (hB00 : B0 x 0 = 0) (hB01 : B0 x 1 = 0) (hB10 : 0 < B1 x 0) (hB11 : B1 x 1 ≤ 0)
-    (hG01 : G x 0 1 ≤ 0) (hG02 : G x 0 2 ≤ 0) : False := by
-  let Y := frameY x 1 0 2 6
-  have hsum : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      (c_lemB01_0 Y * rowL2_note x 1 0 2 6 0 0 a b +
-        c_lemB01_1 Y * (-rowL2_note x 1 0 2 6 1 0 a b) +
-        c_lemB01_2 Y * rowL2_note x 1 0 2 6 1 1 a b +
-        c_lemB01_3 Y * rowL2_note x 1 0 2 6 0 1 a b +
-        c_lemB01_4 Y * symOuter ![1, 0, 0] ![0, 1, 0] a b +
-        c_lemB01_5 Y * symOuter ![1, 0, 0] ![0, 0, 1] a b) =
-      d_lemB01 Y * pairG (G x) (symOuter (Y 0 - Y 6) (Y 0 - Y 6)) := by
-    have hid := lemB01_id hE; dsimp only [Y] at hid ⊢; simp_rw [hid]
-    simp_rw [mul_left_comm (G x _ _), ← Finset.mul_sum]; rfl
-  have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      (c_lemB01_0 Y * rowL2_note x 1 0 2 6 0 0 a b +
-        c_lemB01_1 Y * (-rowL2_note x 1 0 2 6 1 0 a b) +
-        c_lemB01_2 Y * rowL2_note x 1 0 2 6 1 1 a b +
-        c_lemB01_3 Y * rowL2_note x 1 0 2 6 0 1 a b +
-        c_lemB01_4 Y * symOuter ![1, 0, 0] ![0, 1, 0] a b +
-        c_lemB01_5 Y * symOuter ![1, 0, 0] ![0, 0, 1] a b) =
-      c_lemB01_0 Y * B0 x 0 + c_lemB01_1 Y * (-B0 x 1) +
-        c_lemB01_2 Y * B1 x 1 + c_lemB01_3 Y * B1 x 0 +
-        c_lemB01_4 Y * G x 0 1 + c_lemB01_5 Y * G x 0 2 := by
-    have he1 := pairG_e01 x
-    have he2 := pairG_e02 x
-    simp only [G, B0, B1, pairG, mul_add, mul_neg, Finset.sum_add_distrib, Finset.sum_neg_distrib] at he1 he2 ⊢
-    simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _), ← Finset.mul_sum]
-    rw [he1, he2]
-  rw [hLHS, hB00, hB01, mul_zero, neg_zero, mul_zero, zero_add, zero_add] at hsum
-  have hw06 := pairG_wPQ_pos hE hinj (p := 0) (q := 6) (by decide)
-  have h1 : c_lemB01_2 Y * B1 x 1 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hsigns.2.1 hB11
-  have h2 : c_lemB01_3 Y * B1 x 0 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hsigns.2.2.1 hB10.le
-  have h3 : c_lemB01_4 Y * G x 0 1 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hsigns.2.2.2.1 hG01
-  have h4 : c_lemB01_5 Y * G x 0 2 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hsigns.2.2.2.2 hG02
-  have hrhs : 0 < d_lemB01 Y * pairG (G x) (symOuter (Y 0 - Y 6) (Y 0 - Y 6)) :=
-    mul_pos hsigns.1 hw06
-  linarith
-
-/-- Sign hypotheses for `lemA03` (F5: valid on tail shapes, not all of `T`). -/
-def LemA03Signs (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
-  0 < d_lemA03 Y ∧ 0 ≤ c_lemA03_2 Y ∧ c_lemA03_3 Y ≤ 0 ∧ 0 ≤ c_lemA03_4 Y ∧ 0 ≤ c_lemA03_5 Y
-
 private theorem lemA03_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (a b : Fin 3) :
     let Y := frameY x 1 0 2 6
     c_lemA03_0 Y * rowL1_note x 1 0 2 6 0 0 a b +
@@ -1454,133 +564,6 @@ private theorem lemA03_id {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠
   rcases z3 a with rfl | rfl | rfl <;> rcases z3 b with rfl | rfl | rfl <;>
     (simp only [symOuter, h0, h2, h6, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; rw [c_lemA03_0, c_lemA03_1, c_lemA03_2, c_lemA03_3, c_lemA03_4, c_lemA03_5, d_lemA03]; ring)
 
-theorem lemA03 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (hinj : Function.Injective x)
-    (hsigns : LemA03Signs (frameY x 1 0 2 6))
-    (hA00 : A0 x 0 = 0) (hA03 : A0 x 3 = 0) (hA10 : 0 < A1 x 0) (hA13 : A1 x 3 ≤ 0)
-    (hG01 : G x 0 1 ≤ 0) (hG02 : G x 0 2 ≤ 0) : False := by
-  let Y := frameY x 1 0 2 6
-  have hsum : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      (c_lemA03_0 Y * rowL1_note x 1 0 2 6 0 0 a b +
-        c_lemA03_1 Y * (-rowL1_note x 1 0 2 6 3 0 a b) +
-        c_lemA03_2 Y * rowL1_note x 1 0 2 6 3 1 a b +
-        c_lemA03_3 Y * rowL1_note x 1 0 2 6 0 1 a b +
-        c_lemA03_4 Y * symOuter ![1, 0, 0] ![0, 1, 0] a b +
-        c_lemA03_5 Y * symOuter ![1, 0, 0] ![0, 0, 1] a b) =
-      d_lemA03 Y * pairG (G x) (symOuter (Y 0 - Y 5) (Y 0 - Y 5)) := by
-    have hid := lemA03_id hE; dsimp only [Y] at hid ⊢; simp_rw [hid]
-    simp_rw [mul_left_comm (G x _ _), ← Finset.mul_sum]; rfl
-  have hLHS : ∑ a : Fin 3, ∑ b : Fin 3, G x a b *
-      (c_lemA03_0 Y * rowL1_note x 1 0 2 6 0 0 a b +
-        c_lemA03_1 Y * (-rowL1_note x 1 0 2 6 3 0 a b) +
-        c_lemA03_2 Y * rowL1_note x 1 0 2 6 3 1 a b +
-        c_lemA03_3 Y * rowL1_note x 1 0 2 6 0 1 a b +
-        c_lemA03_4 Y * symOuter ![1, 0, 0] ![0, 1, 0] a b +
-        c_lemA03_5 Y * symOuter ![1, 0, 0] ![0, 0, 1] a b) =
-      c_lemA03_0 Y * A0 x 0 + c_lemA03_1 Y * (-A0 x 3) +
-        c_lemA03_2 Y * A1 x 3 + c_lemA03_3 Y * A1 x 0 +
-        c_lemA03_4 Y * G x 0 1 + c_lemA03_5 Y * G x 0 2 := by
-    have he1 := pairG_e01 x
-    have he2 := pairG_e02 x
-    simp only [G, A0, A1, pairG, mul_add, mul_neg, Finset.sum_add_distrib, Finset.sum_neg_distrib] at he1 he2 ⊢
-    simp_rw [mul_left_comm (frameGram x 1 0 2 6 _ _), ← Finset.mul_sum]
-    rw [he1, he2]
-  rw [hLHS, hA00, hA03, mul_zero, neg_zero, mul_zero, zero_add, zero_add] at hsum
-  have hw05 := pairG_wPQ_pos hE hinj (p := 0) (q := 5) (by decide)
-  have h1 : c_lemA03_2 Y * A1 x 3 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hsigns.2.1 hA13
-  have h2 : c_lemA03_3 Y * A1 x 0 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hsigns.2.2.1 hA10.le
-  have h3 : c_lemA03_4 Y * G x 0 1 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hsigns.2.2.2.1 hG01
-  have h4 : c_lemA03_5 Y * G x 0 2 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hsigns.2.2.2.2 hG02
-  have hrhs : 0 < d_lemA03 Y * pairG (G x) (symOuter (Y 0 - Y 5) (Y 0 - Y 5)) :=
-    mul_pos hsigns.1 hw05
-  linarith
-
 /-! ### Assembly: `tail_cover_of_TH_no_tie` (all 16 choices without `htie`) -/
-
-theorem tail_cover_of_TH_no_tie {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hg13 : F.f 4 (x 3) < F.f 4 (x 2) ∨ F.f 6 (x 6) < F.f 6 (x 4))
-    (hg56 : F.f 2 (x 3) < F.f 2 (x 6) ∨ F.f 8 (x 2) < F.f 8 (x 5))
-    (hg36 : F.f 6 (x 6) < F.f 6 (x 4) ∨ F.f 8 (x 2) < F.f 8 (x 5))
-    (hGo : ∀ a b : Fin 3, a ≠ b → frameGram x 1 0 2 6 a b ≤ 0)
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (hsamp319 : S319Samp (frameY x 1 0 2 6))
-    (hg1t : 0 < -(Matrix.of ![frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
-      frameY x 1 0 2 6 6 - frameY x 1 0 2 6 0,
-      frameY x 1 0 2 6 3 - frameY x 1 0 2 6 2]).det ∨ 1 < t)
-    (hsamp410 : S410Samp (frameY x 1 0 2 6))
-    (q0_12 s0_12 : Fin 3 → ℝ)
-    (hpiv12 : PivValid (frameY x 1 0 2 6) cT12 (rhoT12 (frameY x 1 0 2 6))
-      (sigT12 (frameY x 1 0 2 6)) q0_12 s0_12)
-    (hs01 : Tie01Signs (frameY x 1 0 2 6)) (hs10 : Tie10Signs (frameY x 1 0 2 6))
-    (hs11 : Tie11Signs (frameY x 1 0 2 6)) (hs30 : Tie30Signs (frameY x 1 0 2 6))
-    (hs31 : Tie31Signs (frameY x 1 0 2 6)) (hs02 : Tie02Signs (frameY x 1 0 2 6))
-    (hs20 : Tie20Signs (frameY x 1 0 2 6))
-    (hsB01 : LemB01Signs (frameY x 1 0 2 6)) (hsA03 : LemA03Signs (frameY x 1 0 2 6))
-    (htie20 : Ctx x 2 0 → A0 x 2 < 0 → B0 x 0 = 0 → B1 x 0 ≤ 0 →
-      IsRupert (univ.image x)) :
-    IsRupert (univ.image x) := by
-  refine tail_cover' F hC hs ht hx3 hg1 hg3 hg5 hg6 hg13 hg56 hg36 hGo ?_
-  intro i j hij
-  fin_cases i <;> fin_cases j
-  · exact tailCert_of_parts x 0 0
-      (fun hctx hA => tailA0 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hctx hA)
-      (fun hctx hB => tailB0 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hctx hB)
-      (fun hctx hA _ hB _ => tie_00 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hctx hA hB)
-  · exact tailCert_of_parts x 0 1
-      (fun hctx hA => tailA0 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hctx hA)
-      (fun hctx hB => tailB1 F hC hs ht hx3 hg1 hg5 hPhiA hPhiB hctx hB)
-      (fun hctx hA _ hB _ => tie_01 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hs01 hctx hA hB)
-  · exact tailCert_of_partsA x 0
-      (fun hctx hA => tailA0 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hctx hA)
-      (fun hctx hA _ hB => tie_02 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB q0_12 s0_12 hpiv12 hs02 hctx hA hB)
-  · exact tailCert_j3_of_T F hC hg5 0
-  · exact tailCert_of_parts x 1 0
-      (fun hctx hA => tailA1 F hC hs ht hx3 hg1 hPhiB hsamp319 hg1t hctx hA)
-      (fun hctx hB => tailB0 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hctx hB)
-      (fun hctx hA _ hB _ => tie_10 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hs10 hctx hA hB)
-  · exact tailCert_of_parts x 1 1
-      (fun hctx hA => tailA1 F hC hs ht hx3 hg1 hPhiB hsamp319 hg1t hctx hA)
-      (fun hctx hB => tailB1 F hC hs ht hx3 hg1 hg5 hPhiA hPhiB hctx hB)
-      (fun hctx hA _ hB _ => tie_11 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hs11 hctx hA hB)
-  · exact tailCert_12_of_T F hC hs ht hx3 hg1 hg5 hg6
-  · exact tailCert_j3_of_T F hC hg5 1
-  · exact tailCert_of_partsB x 0
-      (fun hctx hB => tailB0 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hctx hB)
-      (fun hctx hA hB hB1 => by
-        rcases lt_or_eq_of_le hA with hAlt | hAeq
-        · exact htie20 hctx hAlt hB hB1
-        · exact tie_20 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hs20 hctx hAeq hB)
-  · exact tailCert_of_partsB x 1
-      (fun hctx hB => tailB1 F hC hs ht hx3 hg1 hg5 hPhiA hPhiB hctx hB)
-      (fun hctx _ hB1 hB1_1 => by
-        have hB0nn : 0 ≤ B0 x 0 := level0_nonneg_of_lexPosL (hctx.2.2.2 0 (by decide))
-        rcases lt_or_eq_of_le hB0nn with hB0pos | hB0eq
-        · exact tie_240 F hC hs ht hx3 hg1 hg5 hPhiA hPhiB hctx hB1 hB0pos
-        · have hB10 : 0 < B1 x 0 := lexPosL_two_tie (hctx.2.2.2 0 (by decide)) hB0eq.symm
-          exact absurd (lemB01 hctx.1 (EdgeViewLink.inj_of_fac24 F) hsB01 hB0eq.symm hB1 hB10 hB1_1
-            (hctx.2.1 0 1 (by decide)) (hctx.2.1 0 2 (by decide))) id)
-  · exact absurd rfl hij
-  · exact tailCert_j3_of_T F hC hg5 2
-  · exact tailCert_of_parts x 3 0
-      (fun hctx hA => tailA3 F hC hs ht hx3 hg1 hg5 hPhiA hPhiB hctx hA)
-      (fun hctx hB => tailB0 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hctx hB)
-      (fun hctx hA _ hB _ => tie_30 F hC hs ht hx3 hg1 hg5 hg6 hPhiA hsamp410 hs30 hctx hA hB)
-  · exact tailCert_of_parts x 3 1
-      (fun hctx hA => tailA3 F hC hs ht hx3 hg1 hg5 hPhiA hPhiB hctx hA)
-      (fun hctx hB => tailB1 F hC hs ht hx3 hg1 hg5 hPhiA hPhiB hctx hB)
-      (fun hctx hA _ hB _ => tie_31 F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB hs31 hctx hA hB)
-  · exact tailCert_of_partsA x 3
-      (fun hctx hA => tailA3 F hC hs ht hx3 hg1 hg5 hPhiA hPhiB hctx hA)
-      (fun hctx hA3 hA1_3 _ => by
-        have hA0nn : 0 ≤ A0 x 0 := level0_nonneg_of_lexPosL (hctx.2.2.1 0 (by decide))
-        rcases lt_or_eq_of_le hA0nn with hA0pos | hA0eq
-        · exact tie_418 F hC hs ht hx3 hg1 hg5 hPhiA hPhiB hctx hA3 hA0pos
-        · have hA10 : 0 < A1 x 0 := lexPosL_two_tie (hctx.2.2.1 0 (by decide)) hA0eq.symm
-          exact absurd (lemA03 hctx.1 (EdgeViewLink.inj_of_fac24 F) hsA03 hA0eq.symm hA3 hA10 hA1_3
-            (hctx.2.1 0 1 (by decide)) (hctx.2.1 0 2 (by decide))) id)
-  · exact tailCert_j3_of_T F hC hg5 3
 
 end Minimality.T24.TailTies

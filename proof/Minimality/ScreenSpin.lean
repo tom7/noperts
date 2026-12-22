@@ -151,27 +151,6 @@ theorem spin_ne_zero_of_tiltCert {V : Finset ℝ³} (hne : V.Nonempty)
   exact spin_ne_zero_of_support ⟨x,hx⟩ (exists_pos_det_of_tiltCert (h x hx))
     (fun n hn hw y hy hm => (h y hy).support_velocity_neg hn hw hm)
 
-/-- A view cannot have strict motions of opposite spin signs.
-Adding their normalized velocities would move both opposite supports
-inward while having zero spin. -/
-theorem unitSpinOpposite_impossible {V : Finset ℝ³} (hne : V.Nonempty)
-    {w ω₁ ω₂ τ₁ τ₂ : ℝ³} (hp : ⟪ω₁,w⟫ = 1) (hn : ⟪ω₂,w⟫ = -1)
-    (h₁ : ∀ x ∈ V, TiltCert V w ω₁ τ₁ x) (h₂ : ∀ x ∈ V, TiltCert V w ω₂ τ₂ x) :
-    False := by
-  obtain ⟨x,hx⟩ := hne
-  have hh : ⟪ω₁+ω₂,w⟫ = 0 := by rw [inner_add_left,hp,hn]; norm_num
-  refine (spin_ne_zero_of_support (ω := ω₁+ω₂) (τ := τ₁+τ₂)
-    ⟨x,hx⟩ (exists_pos_det_of_tiltCert (h₁ x hx)) ?_) hh
-  intro n hn hw y hy hm
-  have h₁' := (h₁ y hy).support_velocity_neg hn hw hm
-  have h₂' := (h₂ y hy).support_velocity_neg hn hw hm
-  have he : ⟪n,cross (ω₁+ω₂) y+(τ₁+τ₂)⟫ =
-      ⟪n,cross ω₁ y+τ₁⟫+⟪n,cross ω₂ y+τ₂⟫ := by
-    simp only [inner3,PiLp.add_apply,cross_0,cross_1,cross_2]
-    ring
-  rw [he]
-  exact add_neg h₁' h₂'
-
 /-- Fix the magnitude of the spin and remove the invisible
 translation component along the view. At fixed view this leaves two
 choices of spin sign, each with four real motion coordinates. -/

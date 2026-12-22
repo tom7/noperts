@@ -83,11 +83,6 @@ theorem natCast_ne_zero {k j : ℕ} [NeZero k] (h1 : 1 ≤ j) (h2 : j < k) : ((j
 
 variable {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
 
-theorem cellAt_smul {F : S0xFac m S x} {U Dn : Finset (Fin m)} {u : ℝ³} (h : CellAt F U Dn u)
-    {κ : ℝ} (hκ : 0 < κ) : CellAt F U Dn (κ • u) :=
-  ⟨fun t ht => by rw [real_inner_smul_right]; exact mul_pos hκ (h.1 t ht),
-   fun t ht => by rw [real_inner_smul_right]; exact mul_neg_of_pos_of_neg hκ (h.2 t ht)⟩
-
 /-- `Q`-positivity of a vertex off a silhouette edge at `p` (`A` up, `B` down at `u`). -/
 theorem edgeQ_pos (F : S0xFac m S x) {A B : Fin m} {p y : Fin n} {u : ℝ³}
     (hA : 0 < ⟪F.N A, u⟫) (hB : ⟪F.N B, u⟫ < 0) (hpA : p ∈ S A) (hpB : p ∈ S B)
@@ -132,36 +127,6 @@ theorem edge_same_sign (F : S0xFac m S x) (hx : Function.Injective x) {A B : Fin
   rw [e]
   exact mul_pos (mul_self_pos.2 hμ0) (mul_pos Q Q')
 
-/-- Converse direction: two rows of a silhouette-type edge `p → q` of facets `A`, `B`, at a vertex `z` of
-`B` off `A` and a vertex `y` of `A` off `B`, with the same sign force opposite facings of `A` and `B`. -/
-theorem facings_opposite_of_rows (F : S0xFac m S x) {A B : Fin m} {p q y z : Fin n} {u : ℝ³}
-    (hpA : p ∈ S A) (hpB : p ∈ S B) (hqA : q ∈ S A) (hqB : q ∈ S B)
-    (hyA : y ∈ S A) (hyB : y ∉ S B) (hzB : z ∈ S B) (hzA : z ∉ S A)
-    (h : 0 < det3 (x q - x p) (x z - x p) u * det3 (x q - x p) (x y - x p) u) :
-    ⟪F.N A, u⟫ * ⟪F.N B, u⟫ < 0 := by
-  have aZ : ⟪F.N A, x z - x p⟫ < 0 := by
-    rw [F.inner_sub, F.zero A p hpA, sub_zero]; exact F.neg A z hzA
-  have bY : ⟪F.N B, x y - x p⟫ < 0 := by
-    rw [F.inner_sub, F.zero B p hpB, sub_zero]; exact F.neg B y hyB
-  have aY : ⟪F.N A, x y - x p⟫ = 0 := by rw [F.inner_sub, F.zero A p hpA, F.zero A y hyA, sub_zero]
-  have bZ : ⟪F.N B, x z - x p⟫ = 0 := by rw [F.inner_sub, F.zero B p hpB, F.zero B z hzB, sub_zero]
-  have hcr : cross (F.N A) (F.N B) ≠ 0 := by
-    intro hc
-    have e := h21_binet (F.N A) (F.N B) (x z - x p) (x y - x p)
-    rw [aY, bZ, hc, inner_zero_left] at e
-    nlinarith [mul_pos_of_neg_of_neg aZ bY]
-  have h1 : ⟪F.N A, x q - x p⟫ = 0 := by rw [F.inner_sub, F.zero A q hqA, F.zero A p hpA, sub_zero]
-  have h2 : ⟪F.N B, x q - x p⟫ = 0 := by rw [F.inner_sub, F.zero B q hqB, F.zero B p hpB, sub_zero]
-  obtain ⟨μ, hμ⟩ := h21_mul_cross hcr h1 h2
-  rw [hμ, det3_smulL, det3_smulL, det3_crossL, det3_crossL, aY, bZ] at h
-  have e : μ * (⟪F.N A, x z - x p⟫ * ⟪F.N B, u⟫ - 0 * ⟪F.N A, u⟫) *
-      (μ * (0 * ⟪F.N B, u⟫ - ⟪F.N B, x y - x p⟫ * ⟪F.N A, u⟫)) =
-      -((μ * μ) * (⟪F.N A, x z - x p⟫ * ⟪F.N B, x y - x p⟫) * (⟪F.N A, u⟫ * ⟪F.N B, u⟫)) := by ring
-  rw [e] at h
-  by_contra hn
-  have := mul_nonneg (mul_nonneg (mul_self_nonneg μ) (mul_pos_of_neg_of_neg aZ bY).le) (not_lt.1 hn)
-  linarith
-
 /-- Up/down silhouette condition for the edges `i ≠ 0` of `c` (edge `0` is left free: there the chord
 lies in an edge-on facet). -/
 def S0xPathUD {k : ℕ} [NeZero k] (S : Fin m → Finset (Fin n)) (c : ZMod k → Fin n)
@@ -172,9 +137,6 @@ def S0xPathUD {k : ℕ} [NeZero k] (S : Fin m → Finset (Fin n)) (c : ZMod k �
 instance {k : ℕ} [NeZero k] (S : Fin m → Finset (Fin n)) (c : ZMod k → Fin n)
     (U Dn : Finset (Fin m)) : Decidable (S0xPathUD S c U Dn) := by
   unfold S0xPathUD; infer_instance
-
-theorem S0xCycUD.pathUD {k : ℕ} [NeZero k] {c : ZMod k → Fin n} {U Dn : Finset (Fin m)}
-    (h : S0xCycUD S c U Dn) : S0xPathUD S c U Dn := fun i _ => h i
 
 /-- The rows of edge `i` of the path `r` with sign `σ` at the view `u`. -/
 def EdgeRows {k : ℕ} (x : Fin n → ℝ³) (r : ZMod k → Fin n) (σ : ℝ) (u : ℝ³) (i : ZMod k) : Prop :=
@@ -345,137 +307,12 @@ section Test
 open Minimality.Cell2LC
 variable {x : Fin 7 → ℝ³}
 
-theorem inner_WvC (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
-    ⟪F.N t, WvC x⟫ = Uu x * (F.f t (x 0) - F.f t (x 1)) + Vv x * (F.f t (x 6) - F.f t (x 1)) := by
-  unfold WvC capView
-  simp only [inner_add_right, real_inner_smul_right, F.inner_sub]; ring
-
 theorem lcFval (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v : Fin 7) :
     F.f t (x v) = F.f t (x 1) + oblX0 x v * (F.f t (x 0) - F.f t (x 1)) +
       oblX2 x v * (F.f t (x 2) - F.f t (x 1)) + oblX6 x v * (F.f t (x 6) - F.f t (x 1)) := by
   have h := congrArg (fun y => ⟪F.N t, y⟫) (hrep x F v)
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at h
   linarith
-
-theorem lcFacet0_neg (F : S0xFac 9 s0x_S24 x) (hv : 0 < Vv x) : ⟪F.N 0, WvC x⟫ < 0 := by
-  rw [inner_WvC, F.zero 0 0 (by decide), F.zero 0 1 (by decide)]
-  have h := F.neg 0 6 (by decide)
-  have := mul_neg_of_pos_of_neg hv h
-  linarith
-
-theorem lcFacet7_neg (F : S0xFac 9 s0x_S24 x) (hF1b : Vv x < Uu x * omega3 x) :
-    ⟪F.N 7, WvC x⟫ < 0 := by
-  have T := Minimality.T24.M4.type24OfFac F
-  have hp := T.X0_pos (v := 3) (by decide)
-  have e3 := T.eq3
-  have e := lcFval F 7 3
-  rw [F.zero 7 3 (by decide), F.zero 7 2 (by decide), F.zero 7 6 (by decide)] at e
-  have hP := F.neg 7 1 (by decide)
-  have key : oblX0 x 3 * (F.f 7 (x 0) - F.f 7 (x 1)) = oblX0 x 3 * (omega3 x * F.f 7 (x 1)) := by
-    linear_combination (-1 : ℝ) * e + F.f 7 (x 1) * e3
-  have hAP := mul_left_cancel₀ hp.ne' key
-  rw [inner_WvC, F.zero 7 6 (by decide), hAP]
-  have ee : Uu x * (omega3 x * F.f 7 (x 1)) + Vv x * (0 - F.f 7 (x 1)) =
-      F.f 7 (x 1) * (Uu x * omega3 x - Vv x) := by ring
-  rw [ee]
-  exact mul_neg_of_neg_of_pos hP (by linarith)
-
-theorem lcFacet2_pos (F : S0xFac 9 s0x_S24 x) (hL3 : omega5 x * Vv x < Uu x) :
-    0 < ⟪F.N 2, WvC x⟫ := by
-  have T := Minimality.T24.M4.type24OfFac F
-  have hc := T.X6_pos (v := 5) (by decide)
-  have e5 := T.eq5
-  have e := lcFval F 2 5
-  rw [F.zero 2 5 (by decide), F.zero 2 0 (by decide), F.zero 2 2 (by decide)] at e
-  have hP := F.neg 2 1 (by decide)
-  have key : oblX6 x 5 * (F.f 2 (x 6) - F.f 2 (x 1)) = oblX6 x 5 * (omega5 x * F.f 2 (x 1)) := by
-    linear_combination (-1 : ℝ) * e + F.f 2 (x 1) * e5
-  have hHP := mul_left_cancel₀ hc.ne' key
-  rw [inner_WvC, F.zero 2 0 (by decide), hHP]
-  have ee : Uu x * (0 - F.f 2 (x 1)) + Vv x * (omega5 x * F.f 2 (x 1)) =
-      (-F.f 2 (x 1)) * (Uu x - omega5 x * Vv x) := by ring
-  rw [ee]
-  exact mul_pos (neg_pos.2 hP) (by linarith)
-
-/-- The rim `0 - 6 - 3 - 2`. -/
-def r0632 : ZMod 4 → Fin 7 := ![0, 6, 3, 2]
-
-theorem r0632_inj : Function.Injective r0632 := by decide
-
-theorem r0632_path : S0xPathUD s0x_S24 r0632 {2, 6, 8} {0, 7} := by
-  unfold S0xPathUD; decide
-
-/-- **Cell 2 letter `LC016_06` from facet signs.**  `Cell2LC.lc016_four` with its four rim rows
-`h634 h635 h324 h325` replaced by the two facet signs `n_346 . V > 0`, `n_235 . V > 0`, and without
-`q >= 1`. -/
-theorem lc016_four' (F : S0xFac 9 s0x_S24 x) (hu : 0 < Uu x) (hv : 0 < Vv x)
-    (hF1b : Vv x < Uu x * omega3 x) (hL3 : omega5 x * Vv x < Uu x)
-    (h8 : 0 < ⟪F.N 8, WvC x⟫) (h6 : 0 < ⟪F.N 6, WvC x⟫)
-    (hd63 : ⟪x 3 - x 6, WvC x⟫ ≠ 0) (hd32 : ⟪x 2 - x 3, WvC x⟫ ≠ 0)
-    (hd62 : ⟪x 2 - x 6, WvC x⟫ ≠ 0) : LCTriAny F := by
-  have hfoot := footVec_eq_smul x hu hv
-  have hκ : 0 < (Uu x + Vv x)⁻¹ := inv_pos.2 (by linarith)
-  have cell : CellAt F {2, 6, 8} {0, 7} (WvC x) := by
-    refine ⟨fun t ht => ?_, fun t ht => ?_⟩
-    · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl | rfl
-      · exact lcFacet2_pos F hL3
-      · exact h6
-      · exact h8
-    · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl
-      · exact lcFacet0_neg F hv
-      · exact lcFacet7_neg F hF1b
-  have cell' : CellAt F {2, 6, 8} {0, 7} (footVec (x 0) (x 6) (x 1)) := by
-    rw [hfoot]; exact cellAt_smul cell hκ
-  have hne : ∀ s t : Fin 7, ⟪x s - x t, WvC x⟫ ≠ 0 → ⟪x s, footVec (x 0) (x 6) (x 1)⟫ ≠
-      ⟪x t, footVec (x 0) (x 6) (x 1)⟫ := by
-    intro s t h hst
-    have := depth_smul (Uu x + Vv x)⁻¹ (WvC x) (x s) (x t)
-    rw [← hfoot, hst, sub_self] at this
-    rcases mul_eq_zero.1 this.symm with h' | h'
-    · exact hκ.ne' h'
-    · exact h h'
-  have hdist : Function.Injective
-      (skipAt (m := 3) (fun i => ⟪x (r0632 i), footVec (x 0) (x 6) (x 1)⟫) 0) := by
-    intro i j hij
-    fin_cases i <;> fin_cases j <;> first
-      | rfl
-      | exact absurd hij (hne 3 6 hd63) | exact absurd hij.symm (hne 3 6 hd63)
-      | exact absurd hij (hne 2 3 hd32) | exact absurd hij.symm (hne 2 3 hd32)
-      | exact absurd hij (hne 2 6 hd62) | exact absurd hij.symm (hne 2 6 hd62)
-  exact ⟨1, 0, 6, 1, by decide, by decide, by decide,
-    lcRows_of_cell_four F (f := 1) (by decide) (by decide) (by decide) r0632 r0632_inj rfl rfl
-      (by decide) r0632_path cell' (hfac_of_tri F (by decide)) hdist⟩
-
-/-- **Test re-proof**: `Cell2LC.lc016_four` (same statement) through `lcRows_of_cell`.  The rows
-`h634`, `h325` give the facet signs of `346` and `235` (`facings_opposite_of_rows`, against the facet
-`236`, which is down by `F1b`). -/
-theorem lc016_four_re (F : S0xFac 9 s0x_S24 x) (hq1 : 1 ≤ oblX2 x 3) (hu : 0 < Uu x) (hv : 0 < Vv x)
-    (hF1b : Vv x < Uu x * omega3 x) (hL3 : omega5 x * Vv x < Uu x)
-    (h634 : crC x 6 3 4 < 0) (h635 : crC x 6 3 5 < 0)
-    (h324 : crC x 3 2 4 < 0) (h325 : crC x 3 2 5 < 0)
-    (hd63 : ⟪x 3 - x 6, WvC x⟫ ≠ 0) (hd32 : ⟪x 2 - x 3, WvC x⟫ ≠ 0)
-    (hd62 : ⟪x 2 - x 6, WvC x⟫ ≠ 0) : LCTriAny F := by
-  obtain ⟨R63, R32, -⟩ := rim_rows F hq1 hu hv hF1b hL3 h634 h635 h324 h325
-  have hD : det24 x ≠ 0 := (Minimality.T24.M4.type24OfFac F).det_ne
-  have hDD : 0 < det24 x * det24 x := mul_self_pos.2 hD
-  have h7 := lcFacet7_neg F hF1b
-  have p8 : ⟪F.N 7, WvC x⟫ * ⟪F.N 8, WvC x⟫ < 0 := by
-    refine facings_opposite_of_rows F (p := 6) (q := 3) (y := 2) (z := 4) (by decide) (by decide)
-      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
-    rw [det3_W F, det3_W F]
-    have := mul_pos_of_neg_of_neg h634 (R63 2 (by decide) (by decide))
-    nlinarith
-  have p6 : ⟪F.N 7, WvC x⟫ * ⟪F.N 6, WvC x⟫ < 0 := by
-    refine facings_opposite_of_rows F (p := 3) (q := 2) (y := 6) (z := 5) (by decide) (by decide)
-      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
-    rw [det3_W F, det3_W F]
-    have := mul_pos_of_neg_of_neg h325 (R32 6 (by decide) (by decide))
-    nlinarith
-  have h8 : 0 < ⟪F.N 8, WvC x⟫ := by nlinarith
-  have h6 : 0 < ⟪F.N 6, WvC x⟫ := by nlinarith
-  exact lc016_four' F hu hv hF1b hL3 h8 h6 hd63 hd32 hd62
 
 end Test
 

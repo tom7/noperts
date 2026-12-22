@@ -24,7 +24,6 @@ namespace Minimality.A43
 
 variable {x : Fin 7 → ℝ³}
 
-
 def a43C5 : ZMod 5 → Fin 7 := ![1, 2, 3, 4, 6]
 theorem a43C5_inj : Function.Injective a43C5 := by decide
 theorem a43C5_cyc : S0xCycUD s0x_S24 a43C5 {5, 7, 8} {0, 1, 2, 3, 4, 6} := by decide +kernel
@@ -136,23 +135,6 @@ theorem dep16 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hOr 
     0 < ⟪x 6 - x 1, x 3 - x 5⟫ := by
   apply n2_sign F hF hOr
   rw [F.inner_sub]; exact c2_neg F hF
-
-/-- `f <= r` (strictly) on `p <= d` (A42lt `f_lt_r_a42` with the weak hypothesis). -/
-theorem f_lt_r_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
-    (hpd : Yf x 3 0 ≤ Yf x 5 0) : Yf x 5 2 < Yf x 3 2 := by
-  obtain ⟨hβ, -, hγ⟩ := eq_fr F hF hO
-  rcases (h38_hq hF).lt_or_eq with hq | hq
-  · exact hγ hq
-  rcases le_or_gt t 1 with ht | ht
-  · have h4 := n4u_yf_h42 F hF ht
-    have hl : 0 < omega4 x :=
-      (Minimality.ChainTails3.cbarIn_of_coreRestDomain (h38_dom hF)).2.1
-    nlinarith [mul_pos hl (sub_pos.2 hβ)]
-  · have hs := h38_hs hF
-    obtain ⟨-, -, c2⟩ := A38.coords_comb' F (h38_dom hF)
-    obtain ⟨-, -, hc⟩ := yf_pos' F 4 (by decide)
-    obtain ⟨-, -, hf⟩ := yf_pos' F 5 (by decide)
-    nlinarith [mul_pos hs hc, mul_pos (sub_pos.2 ht) hf]
 
 /-- `J >= I` from `p <= d`, `e < q`, `f <= r` (A42lt `j_ge_core`, weak `p <= d`). -/
 theorem j_ge_core_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)

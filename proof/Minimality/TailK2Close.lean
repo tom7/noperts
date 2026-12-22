@@ -390,73 +390,9 @@ theorem isRupert_tailK2_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s 
   · exact cover60 (x := x) (x 0 - x 6) IA IAp IB IC shapeA shapeAp shapeB shapeC
       (hz _ _ z23) (hz _ _ z34) (hz _ _ z10)
 
-
 /-! ### The closer, rows form -/
-
-/-- **K2 closer at view 60 from the landed rows.**  Facts `z2 < z3` (`tailK2_f1_x`), `z3 < z4`
-(`tailK2_f2_x`) and `z1 < z0` (`tailK2_f0`) feed `isRupert_tailK2_facts`.  `Gm x` is the frame Gram. -/
-theorem isRupert_tailK2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hf6 : 0 < ⟪F.N 6, x 0 - x 6⟫)
-    (hOB : ∀ a b : Fin 3, a ≠ b → frameGram x 1 0 2 6 a b ≤ 0)
-    (hq1 : 1 < Yf x 3 1) (hr1 : Yf x 3 2 < 1)
-    (hbq : Yf x 4 1 < Yf x 3 1) (hsum : Yf x 3 0 + Yf x 3 2 < Yf x 4 0 + Yf x 4 2)
-    (hA4 : 0 < Yf x 4 0 + Yf x 4 2 - 1)
-    (hgdet : (Matrix.of ![Yf x 4 - Yf x 0, Yf x 6 - Yf x 0, Yf x 3 - Yf x 2]).det < 0)
-    (hpa : Yf x 3 0 < Yf x 4 0)
-    (hR1 : 0 ≤ ((Gm x) *ᵥ (Yf x 0 - Yf x 6)) ⬝ᵥ ![Yf x 3 0, 0, Yf x 3 1 + Yf x 3 2 - 1])
-    (hR5 : 0 ≤ ((Gm x) *ᵥ (Yf x 0 - Yf x 1)) ⬝ᵥ (Yf x 3 - Yf x 6))
-    (hR4 : 0 ≤ ((Gm x) *ᵥ (Yf x 0 - Yf x 6)) ⬝ᵥ
-      ![Yf x 3 0 * (Yf x 4 0 + Yf x 4 1 + Yf x 4 2 - 1),
-        Yf x 4 1 * (Yf x 3 0 + (Yf x 3 1 + Yf x 3 2 - 1)),
-        (Yf x 3 1 + Yf x 3 2 - 1) * (Yf x 4 0 + Yf x 4 2 - 1) - Yf x 3 0 * Yf x 4 1])
-    (hT : 0 ≤ ((Gm x) *ᵥ ![0, Yf x 4 0 - Yf x 3 0 - (Yf x 4 0 * Yf x 3 1 - Yf x 4 1 * Yf x 3 0),
-        Yf x 4 2 * Yf x 3 0 - Yf x 4 0 * Yf x 3 2]) ⬝ᵥ (Yf x 0 - Yf x 6)) :
-    IsRupert (Finset.univ.image x) := by
-  have hE := frameE_det_ne F
-  have H : Facts (Yf x) s t := facts_of_fac F hs ht hx3
-  have hx := EdgeViewLink.inj_of_fac24 F
-  have hW : 0 < Yf x 3 1 + Yf x 3 2 - 1 := by linarith [H.p32]
-  have hg' : Yf x 4 1 * (Yf x 3 0 + Yf x 3 2) - (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 3 1 - 1) < 0 := by
-    have e : (Matrix.of ![Yf x 4 - Yf x 0, Yf x 6 - Yf x 0, Yf x 3 - Yf x 2]).det =
-        Yf x 4 1 * (Yf x 3 0 + Yf x 3 2) - (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 3 1 - 1) := by
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY2, H.hY6]
-      simp; ring
-    linarith
-  have hb3' : Yf x 4 1 * (Yf x 3 0 + Yf x 3 2 - 1) - Yf x 3 1 * (Yf x 4 0 + Yf x 4 2 - 1) < 0 := by
-    have e : (Matrix.of ![Yf x 4 - Yf x 0, Yf x 6 - Yf x 0, Yf x 3 - Yf x 0]).det =
-        Yf x 4 1 * (Yf x 3 0 + Yf x 3 2 - 1) - Yf x 3 1 * (Yf x 4 0 + Yf x 4 2 - 1) := by
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY6]
-      simp; ring
-    have := H.b3
-    linarith
-  have hOB02 : (Gm x) 0 2 ≤ 0 := by simpa [Gm] using hOB 0 2 (by decide)
-  have hOB12 : (Gm x) 1 2 ≤ 0 := by simpa [Gm] using hOB 1 2 (by decide)
-  have hpd : 0 < ((Gm x) *ᵥ ![Yf x 3 0, 0, Yf x 3 1 + Yf x 3 2 - 1]) ⬝ᵥ
-      ![Yf x 3 0, 0, Yf x 3 1 + Yf x 3 2 - 1] := by
-    refine Gm_pd hE _ fun h => ?_
-    have := congrFun h 2
-    simp at this; linarith
-  have hu : 0 < ((Gm x) *ᵥ (Yf x 0 - Yf x 6)) ⬝ᵥ (Yf x 0 - Yf x 6) := by
-    refine Gm_pd hE _ fun h => ?_
-    have := congrFun h 0
-    simp [H.hY0, H.hY6] at this
-  have f1 := tailK2_f1_x H (Gm x) (Gm_symm x) hW hq1 hr1 hOB02 hOB12 hR1 hR5 hpd
-  have f2 := tailK2_f2_x H (Gm x) (Gm_symm x) hW hgdet hA4 hpa hR4 hT hu
-  have f0 := tailK2_f0 (x := x) (fun h => absurd (hx h) (by decide))
-    (by simpa [Gm] using hOB02)
-  exact isRupert_tailK2_facts F hs ht hx3 hf6
-    ⟨hq1, hbq, hsum, hA4, hg', hb3'⟩ ((z_lt_iff H hE 2 3).2 f1) ((z_lt_iff H hE 3 4).2 f2) f0
 
 /-! ### Satisfiability of the new frame-level literals on the exact tail point `YT1` (the point of
 `tailK2_f1_ex` / `tailK2_f2_ex`) -/
-
-theorem lit_YT1 :
-    1 < TailRowsC.YT1 3 1 ∧ TailRowsC.YT1 4 1 < TailRowsC.YT1 3 1 ∧
-    TailRowsC.YT1 3 0 + TailRowsC.YT1 3 2 < TailRowsC.YT1 4 0 + TailRowsC.YT1 4 2 ∧
-    0 < TailRowsC.YT1 4 0 + TailRowsC.YT1 4 2 - 1 ∧ TailRowsC.YT1 3 2 < 1 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [TailRowsC.YT1, Matrix.vecHead, Matrix.vecTail]
 
 end Minimality.TailK2Close

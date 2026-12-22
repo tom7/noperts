@@ -1248,24 +1248,11 @@ theorem h38_of_crown_b2 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDoma
 
 /-! ## the reductions on `H38Facts` -/
 
-theorem yu_main_h38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) (ht : t ≤ 1) :
-    0 ≤ ⟪x 2 - x 5, x 3 - x 5⟫ ∧ (⟪x 2 - x 5, x 3 - x 5⟫ = 0 →
-      t = 1 ∧ ⟪x 4 - x 0, x 5 - x 0⟫ = 0 ∧ ⟪x 4 - x 0, x 2 - x 0⟫ = 0) :=
-  yu_main_h F hF hO ht
-
 theorem high38_reduce_h38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) :
     HighMix x F t ∨ HighT x F t ∨ HighQ1 x F t := high38_reduce_h F hF hO
-
-theorem f2H_neg_h38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) :
-    Fv F 2 (Hh x) < 0 := f2H_neg_h F hF hO
-
-theorem fac6_dlt_h38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : H38Facts x F s t) (h5 : R5 x < 1)
-    (hq : Yf x 3 1 = 1) (he : Yf x 5 1 < 1) (hw : omega3 x < 1) (hF6 : Fv F 6 (Hh x) ≤ 0) :
-    Yf x 5 0 < Yf x 3 0 := fac6_dlt_h F hF h5 hq he hw hF6
 
 example : (0 : ℝ) < 1 - 1 / 2 :=
   tw_pure (a := 1 / 10) (b := 1 / 10) (c := 1) (m := 1) (h := 1) (v := 1 / 2) (W2 := 3 / 2) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-
 
 end Minimality.H38

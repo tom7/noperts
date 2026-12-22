@@ -66,30 +66,12 @@ theorem mem_convSet_of_convAlong {k : ℕ} [NeZero k] (hk : 3 ≤ k) {y : ZMod k
 theorem weakTurn_of_mem_convSet {k : ℕ} {y : ZMod k → Fin 3 → ℝ} {u : Fin 3 → ℝ}
     (h : u ∈ convSet y) : WeakTurn y u := fun i => (h i).le
 
-theorem isClosed_weakTurn {k : ℕ} [NeZero k] (y : ZMod k → Fin 3 → ℝ) :
-    IsClosed {u | WeakTurn y u} := by
-  have : {u | WeakTurn y u} = ⋂ i : ZMod k, {u | 0 ≤ omega u (y (i + 1) - y i) (y (i + 2) - y i)} := by
-    ext u; simp [WeakTurn]
-  rw [this]
-  exact isClosed_iInter fun i => isClosed_le continuous_const (continuous_omega _ _)
-
-/-- The topological closure of `P_R` satisfies the weak turn inequalities. -/
-theorem weakTurn_of_mem_closure {k : ℕ} [NeZero k] {y : ZMod k → Fin 3 → ℝ} {u : Fin 3 → ℝ}
-    (h : u ∈ closure (convSet y)) : WeakTurn y u :=
-  closure_minimal (fun _ hc => weakTurn_of_mem_convSet hc) (isClosed_weakTurn y) h
-
 /-! ## Lemma A -/
 
 /-- **Lemma A.**  Strictly convex along a base view `p` and `c ∈ P_R`: strictly convex along `c`. -/
 theorem convAlong_of_mem_convSet {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin 3 → ℝ)
     {p c : Fin 3 → ℝ} (hp : ConvAlong y p) (hc : c ∈ convSet y) : ConvAlong y c :=
   strict_of_conv_path hk y p c (fun i j h1 h2 => hp i (i + 1) j (cycBetween_succ hk i j h1 h2)) hc
-
-/-- A view of the open rim cell (all points of `Y` strictly left of every rim edge) is a base view. -/
-theorem convAlong_of_mem_cellSet {k : ℕ} [NeZero k] (hk : 3 ≤ k) {Y : Finset (Fin 3 → ℝ)}
-    {y : ZMod k → Fin 3 → ℝ} (hy : Function.Injective y) (hyY : ∀ i, y i ∈ Y) {q : Fin 3 → ℝ}
-    (hq : q ∈ cellSet Y y) : ConvAlong y q :=
-  triples_of_edge hk y q (edge_of_cell hy hyY hq)
 
 /-- **Lemma A for quadrilaterals.**  Every triple of a 4-cycle is a consecutive triple up to rotation, so
 `P_R` itself is the strict-convexity cone (no base view). -/
@@ -280,19 +262,10 @@ theorem turnCone_pos {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin 3 �
 
 /-! ## Quadrilaterals: no base view -/
 
-theorem turnCone_nonneg_four (y : ZMod 4 → Fin 3 → ℝ) {p v w η : Fin 3 → ℝ} (hp : p ∈ convSet y)
-    (hv : WeakTurn y v) (hηv : 0 < η ⬝ᵥ v) (hfail : ¬ H21.RobUni (fun i => η ⬝ᵥ y i))
-    (hw : WeakTurn y w) : 0 ≤ η ⬝ᵥ w :=
-  turnCone_nonneg (by norm_num) y (convAlong_four y hp) hv hηv hfail hw
-
 theorem turnCone_pos_four (y : ZMod 4 → Fin 3 → ℝ) {p v w η : Fin 3 → ℝ} (hp : p ∈ convSet y)
     (hv : WeakTurn y v) (hηv : 0 < η ⬝ᵥ v) (hfail : StrictFail (fun i => η ⬝ᵥ y i))
     (hw : WeakTurn y w) (hw0 : w ≠ 0) : 0 < η ⬝ᵥ w :=
   turnCone_pos (by norm_num) y (convAlong_four y hp) hv hηv hfail hw hw0
-
-theorem robUni_four (y : ZMod 4 → Fin 3 → ℝ) {w η : Fin 3 → ℝ} (hw : w ∈ convSet y) (hη : η ≠ 0)
-    (hηw : η ⬝ᵥ w = 0) : H21.RobUni (fun i => η ⬝ᵥ y i) :=
-  robUni_of_convAlong y (convAlong_four y hw) hη hηw
 
 /-! ## `ℝ³` form (`det3`, `⟪·,·⟫`) -/
 
@@ -314,28 +287,6 @@ theorem turnCone_nonneg_R3 {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → �
   simp only [det3_eq_omega, WithLp.ofLp_sub] at hp hv hw
   simp only [inner_eq_dot] at hηv hfail ⊢
   exact turnCone_nonneg hk (fun i => WithLp.ofLp (P i)) hp hv hηv hfail hw
-
-/-- **Lemma C, strict form, in `ℝ³`.** -/
-theorem turnCone_pos_R3 {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → ℝ³) {p v w η : ℝ³}
-    (hp : ∀ i j l : ZMod k, CycBetween i j l → 0 < det3 (P j - P i) (P l - P i) p)
-    (hv : ∀ i, 0 ≤ det3 (P (i + 1) - P i) (P (i + 2) - P i) v) (hηv : 0 < ⟪η, v⟫)
-    (hfail : StrictFail (fun i => ⟪η, P i⟫))
-    (hw : ∀ i, 0 ≤ det3 (P (i + 1) - P i) (P (i + 2) - P i) w) (hw0 : w ≠ 0) : 0 < ⟪η, w⟫ := by
-  simp only [det3_eq_omega, WithLp.ofLp_sub] at hp hv hw
-  simp only [inner_eq_dot] at hηv hfail ⊢
-  refine turnCone_pos hk (fun i => WithLp.ofLp (P i)) hp hv hηv hfail hw ?_
-  intro h; apply hw0; simpa using congrArg (WithLp.toLp 2) h
-
-/-- **Lemma B in `ℝ³`.** -/
-theorem robUni_R3 {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → ℝ³) {p w η : ℝ³}
-    (hp : ∀ i j l : ZMod k, CycBetween i j l → 0 < det3 (P j - P i) (P l - P i) p)
-    (hw : ∀ i, 0 < det3 (P (i + 1) - P i) (P (i + 2) - P i) w) (hη : η ≠ 0) (hηw : ⟪η, w⟫ = 0) :
-    H21.RobUni (fun i => ⟪η, P i⟫) := by
-  simp only [det3_eq_omega, WithLp.ofLp_sub] at hp hw
-  simp only [inner_eq_dot] at hηw ⊢
-  refine robUni_of_mem_convSet hk (fun i => WithLp.ofLp (P i)) hp hw ?_ hηw
-  intro h; apply hη; simpa using congrArg (WithLp.toLp 2) h
-
 
 /-! ## Satisfiability instance (skew quadrilateral; `p = v = η = e_z`) -/
 

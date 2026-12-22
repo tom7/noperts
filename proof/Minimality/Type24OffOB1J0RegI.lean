@@ -13,7 +13,6 @@ J0 regime I (type 24 off OB1, s <= 1, kOm < 0) closed by one corner-pencil cell:
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -152,7 +151,6 @@ theorem j0pI_noTie (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   absurd (j0pI_hi F hRA hd ht0 hnH) (by rw [h]; exact lt_irrefl _)
 
 end Minimality.T24.OSpec
-
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
@@ -296,7 +294,6 @@ theorem j0pI_hE53 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 end Minimality.T24.OSpec
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -335,12 +332,6 @@ theorem j0pc_C25346_gen (hu6 : ⟪u, x 6 - x 4⟫ = 0) (dA : 0 < ⟪u, x 0 - x 4
     [[(6,2,0,.neg)],[(2,5,0,.neg)],[(5,3,0,.neg)],[(6,4,0,.zero)]]
     ⟨pl_cmp 6 2 (-u) c62, pl_cmp 2 5 (-u) c25, pl_cmp 5 3 (-u) c53, pl_cmp' 6 4 (-u) c64⟩ [] trivial [] trivial
     (by decide)
-
-theorem j0pc_C25346 (hu6 : ⟪u, x 6 - x 4⟫ = 0) (dA : 0 < ⟪u, x 0 - x 4⟫) (dB : ⟪u, x 3 - x 4⟫ < 0)
-    (_f0 : 0 < ⟪F.N 0, u⟫) (_f1 : 0 < ⟪F.N 1, u⟫) (f2 : 0 < ⟪F.N 2, u⟫) (f5 : 0 < ⟪F.N 5, u⟫)
-    (f6 : ⟪F.N 6, u⟫ < 0) (f7 : ⟪F.N 7, u⟫ < 0)
-    (z62 : 0 < ⟪u, x 6 - x 2⟫) (z25 : 0 < ⟪u, x 2 - x 5⟫) (z53 : ⟪u, x 3 - x 5⟫ < 0) : Gen.LexAny F :=
-  j0pc_C25346_gen F hc hRA hdec u hu6 dA dB f2 f5 f6 f7 z62 z25 z53
 
 end C
 
@@ -555,7 +546,6 @@ theorem j0dispI (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   exact j0dispI_cell F hRA hd ht0 hst h4 h5 hcor hw h2 hf6 hbg hp hq h53
 
 end Minimality.T24.OSpec
-
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt

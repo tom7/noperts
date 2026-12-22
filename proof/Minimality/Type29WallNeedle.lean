@@ -1755,23 +1755,6 @@ theorem wallNeedle_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.im
     WallNeedleN N := fun hs hq hJ htcse hm1ne hG =>
   (needle_core_of N hN hD ht hMH hA hOS hCR hs hq hJ htcse hm1ne hG).2
 
-/-- **`wallNeedleRow_of`** (`HT494a`, `A191` `(12)`): under `Guards`, `yp < ym` is impossible. -/
-theorem wallNeedleRow_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hCR : CoreRows.CoreRowsN N)
-    (hs : 1 < N.s)
-    (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0)
-    (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
-    (htcse : N.t * -N.a2 ≠ N.s * -N.b2)
-    (hm1ne : (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2)
-    (hG : Guards (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t) :
-    ¬ (yp_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t <
-       ym_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s) :=
-  not_lt_of_ge (needle_core_of N hN hD ht hMH hA hOS hCR hs hq hJ htcse hm1ne hG).1
-
 /-! ## Unconditional wall `WallNeedle2N` via `guards_of_walls` (`A192` §1, `HT494a`) -/
 
 /-- **`guards_of_walls`** (`A192` §1): derives every conjunct of `Guards` (`A191` `(3)`)

@@ -62,12 +62,6 @@ theorem H025_eq (x : Fin 7 → ℝ³) :
       (A025 x + B025 x) := by
   unfold H025 A025 B025 delta012; ring
 
-/-- `0 < m + delta` (A17) in cleared form. -/
-theorem m_delta_iff (hA : 0 < A025 x) :
-    0 < o5_of x + delta012 x / A025 x ↔ 0 < o5_of x * A025 x + delta012 x := by
-  rw [show o5_of x + delta012 x / A025 x = (o5_of x * A025 x + delta012 x) / A025 x by field_simp]
-  exact div_pos_iff_of_pos_right hA
-
 /-- `V025` against a facet normal, in frame coordinates. -/
 theorem inner_N_V025 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, V025 x⟫ =

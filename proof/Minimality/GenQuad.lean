@@ -27,19 +27,6 @@ def FrontOf (p q r s b : ℝ³) : Prop :=
   ∃ lam mu eta : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧ 0 ≤ mu ∧ mu ≤ 1 ∧ 0 < eta ∧
     lam • p + (1 - lam) • q = mu • r + (1 - mu) • s + eta • b
 
-theorem frontOf_iff_frontDiag (p q r s b : ℝ³) :
-    FrontOf p q r s b ↔ FrontDiag q p s r b := by
-  constructor
-  · rintro ⟨lam, mu, eta, hl0, hl1, hm0, hm1, he, hv⟩
-    refine ⟨lam, mu, eta, hl0, hl1, hm0, hm1, he, ?_⟩
-    rw [← sub_eq_iff_eq_add'] at hv
-    rw [← hv]; module
-  · rintro ⟨lam, mu, eta, hl0, hl1, hm0, hm1, he, hv⟩
-    refine ⟨lam, mu, eta, hl0, hl1, hm0, hm1, he, ?_⟩
-    have : lam • p + (1 - lam) • q - (mu • r + (1 - mu) • s) = eta • b := by
-      rw [← hv]; module
-    rw [← this]; abel
-
 /-- Obtuse frame guard: at an obtuse corner (`⟪e0, e2⟫ ≤ 0`, `⟪e0, e6⟫ ≤ 0`), a view with frame
 coordinates of sign pattern `(-, +, +)` has `⟪e0, A0 • e0 + A2 • e2 + A6 • e6⟫ ≤ 0`. -/
 theorem obtuse_frame {e0 e2 e6 : ℝ³} {A0 A2 A6 : ℝ} (h02 : ⟪e0, e2⟫ ≤ 0) (h06 : ⟪e0, e6⟫ ≤ 0)
@@ -113,8 +100,6 @@ theorem cramer3 (A C b w : ℝ³) :
       (Minimality.Split.det3 w C b) • A + (Minimality.Split.det3 A w b) • C +
         (Minimality.Split.det3 A C w) • b := by
   ext i; fin_cases i <;> simp [Minimality.Split.det3] <;> ring
-
-
 
 /-- Core of `frontOf_of_det`: Cramer coefficients as quotients. -/
 theorem frontOf_of_cramer {p q r s b : ℝ³} (hΔ : Split.det3 (p - q) (r - s) b ≠ 0)

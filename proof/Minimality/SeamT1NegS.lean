@@ -10,14 +10,13 @@ set_option maxHeartbeats 1000000
 namespace Minimality.SeamT1NegS
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0
-  Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame
-  Minimality.T24.M4 Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297
-  Minimality.SeamRoute Minimality.SeamRoute2 Minimality.T24.ResidueRows Minimality.SeamRoute3
-  Minimality.SeamRoute4 Minimality.SeamGeCert Minimality.SeamGeBase Minimality.SeamT1Neg
-  Minimality.HeadLeafR
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
+  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
+  Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0 Minimality.MidG0Seam
+  Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
+  Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.SeamRoute2
+  Minimality.T24.ResidueRows Minimality.SeamRoute3 Minimality.SeamGeCert Minimality.SeamGeBase
+  Minimality.SeamT1Neg Minimality.HeadLeafR
 
 /-- Frame coordinates of the `Coord` relation. -/
 theorem coord_frame {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {B A s t : ℝ}

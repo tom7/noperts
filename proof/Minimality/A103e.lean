@@ -261,7 +261,6 @@ theorem nb16_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hf : 0 < f) (he : 0 < e)
   have h1 : 0 ≤ NB - f * (i + x) := by nlinarith [mul_nonneg hf.le (sub_nonneg.2 hf1.le), mul_nonneg hi hf.le]
   nlinarith [mul_nonneg (sub_nonneg.2 hd1.le) h1, mul_nonneg he.le (sub_nonneg.2 hu)]
 
-
 /-- A106 2c, `d <= 1` half: `(1 + i)(K - δ) < q (1 - U) N_B`. -/
 theorem dle1_103f {i p q r d e f U V δ NB : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (hq1 : q ≤ 1) (hr1 : r < 1)
     (hV : 0 < V) (hf0 : 0 < f) (he0 : 0 < e) (hde : 1 < d + e) (hcap : 1 - d ≤ f)
@@ -482,8 +481,6 @@ open Minimality.A103 Minimality.A103c
 
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
-theorem sc_103f {G v : ℝ} (hG : G ≠ 0) : ∃ w, v = w * G := ⟨v / G, (div_mul_cancel₀ v hG).symm⟩
-
 theorem nonpos_of_scale_103f {G E : ℝ} (hG : 0 < G) (h : G * E ≤ 0) : E ≤ 0 := by
   by_contra hE; push Not at hE; nlinarith [mul_pos hG hE]
 
@@ -681,7 +678,6 @@ theorem a_lt_one_103f (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) :
   have hp := A95.hp3 F
   have hsum : 1 - Yf x 3 0 = s * (1 - Yf x 4 0) + t * (1 - Yf x 5 0) := e1
   nlinarith [mul_nonneg hs.le (sub_nonneg.2 hneg), mul_pos ht (sub_pos.2 hd1)]
-
 
 theorem det02_103f (F : S0xFac 9 s0x_S24 x) : 0 < Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2 := by
   have g00 : Gm x 0 0 = ⟪x 0 - x 1, x 0 - x 1⟫ := by simp [Gm, Minimality.CoverOB1.frameGram]
@@ -896,7 +892,6 @@ theorem kj_closed (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkj : Gm x 1 2 = Gm x 0 
       linarith only [mul_pos g11 (sub_pos.2 hcmp)]
     rw [inner_sub_left] at this; linarith only [this]
   exact c.hCR.2.1.1.2.2.2.1 (lexany_kj_103f c hp1 hqe hK l1 l2)
-
 
 /-- the residue after the `k = j > 0` and `i = j = 0` branches: `Gm x 1 2 ≠ 0`, `Gm x 1 2 ≠ Gm x 0 2`,
 and not `i = j = 0` -/

@@ -476,7 +476,6 @@ def ZpzpmS4 : List Step := [
 (2255,[223],[2236,1400]),
 (2256,[],[2255,2237,2211,785])
 ]
-def ZpzpmSteps : List Step := ZpzpmS0 ++ ZpzpmS1 ++ ZpzpmS2 ++ ZpzpmS3 ++ ZpzpmS4
 def ZpzpmCnf : List Cl := [
 [7,9],
 [11,13],

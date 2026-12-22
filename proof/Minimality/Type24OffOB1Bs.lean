@@ -323,11 +323,6 @@ theorem q45_resB_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 :
   · exact Or.inl (lexAny_of_k0View_sym F hK')
   exact Or.inr ⟨h, hA, hB, hJ, hK, hK'⟩
 
-/-- `Q45ResWB ⊆ Q45ResWF`. -/
-theorem q45ResWF_of_B {F : S0xFac 9 s0x_S24 x} (h : Q45ResWB F) : Q45ResWF F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  exact ⟨s, t, hs, ht, hst, hd, h.1⟩
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWB`. -/
 theorem q45_resB (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWB F := by
@@ -338,40 +333,6 @@ theorem q45_resB (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
   · rcases q45_resB_local F hs0 ht hd h with h | h
     · exact Or.inl h
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the Bs views, Rupert form**: `OpenSpecialF` with `Q45ResWB` in place of
-`Q45ResWF`. -/
-def OpenSpecialB : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWB F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialF → OpenSpecialB` (`q45ResWF_of_B`). -/
-theorem openSpecialB_of_openSpecialF (h : OpenSpecialF) : OpenSpecialB :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWF_of_B hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialB`. -/
-theorem hole24_offOB1_B {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialB) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resB F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (after the Bs views) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_B (h1 : OpenOB1) (h2 : OpenSpecialB) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_B hH hO h2
 
 end Bs
 
@@ -444,30 +405,6 @@ theorem n8_bB2_neg (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, bB2 F⟫ < 0 := by
   change ⟪bB2 F, bB2 F⟫ = _ at e
   nlinarith
 
-/-- **Facet `046` is up at `bB2` if the face angle of `0345` at `4` is acute** (the converse of
-`b2_dn4_of_obtuse`). -/
-theorem n4_bB2_pos_of_acute (F : S0xFac 9 s0x_S24 x) (h : 0 < ⟪x 0 - x 4, x 3 - x 4⟫) : 0 < ⟪F.N 4, bB2 F⟫ := by
-  have hNu : ⟪F.N 4, x 0 - x 4⟫ = 0 := by
-    rw [F.inner_sub 4 0 4, F.zero 4 0 (by decide), F.zero 4 4 (by decide)]; ring
-  have hNv : ⟪F.N 4, x 3 - x 4⟫ = F.f 4 (x 3) := by rw [F.inner_sub 4 3 4, F.zero 4 4 (by decide)]; ring
-  have hf : F.f 4 (x 3) < 0 := F.neg 4 3 (by decide)
-  have hwv : ⟪bB2 F, x 3 - x 4⟫ = 0 := by
-    rw [inner_bB2_face F 3 4 (by decide) (by decide), F.zero 8 3 (by decide), F.zero 8 4 (by decide)]; ring
-  have hwu : 0 < ⟪bB2 F, x 0 - x 4⟫ := by
-    rw [inner_bB2_face F 0 4 (by decide) (by decide), F.zero 8 4 (by decide)]
-    have := F.neg 8 0 (by decide); have hNN : 0 < ⟪F.N 3, F.N 3⟫ := real_inner_self_pos.mpr (n3_ne_zero F)
-    nlinarith
-  have hd := det_bB2 F (n3_perp_face F 0 4 (by decide) (by decide)) (n3_perp_face F 3 4 (by decide) (by decide))
-  have key := Q45.sign_side _ _ _ _ hNu hwv hd
-  have hG := Q45.gram_nonneg (x 0 - x 4) (x 3 - x 4)
-  rw [hNv] at key
-  by_contra hc
-  have : (⟪x 0 - x 4, x 0 - x 4⟫ * ⟪x 3 - x 4, x 3 - x 4⟫ - ⟪x 0 - x 4, x 3 - x 4⟫ ^ 2) * ⟪F.N 4, bB2 F⟫ ≤ 0 :=
-    mul_nonpos_of_nonneg_of_nonpos hG (not_lt.mp hc)
-  have h2 : ⟪x 0 - x 4, x 3 - x 4⟫ * ⟪bB2 F, x 0 - x 4⟫ * F.f 4 (x 3) < 0 :=
-    mul_neg_of_pos_of_neg (mul_pos h hwu) hf
-  linarith
-
 /-- **On the `64` tie with the angle `0 4 3` obtuse the facets `0345 046 346` are derived**: a face-on cell whose
 pattern has `0345` up and `046 346` down needs only its other facet signs and its rim. -/
 theorem faceOnCell_of_tie64 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
@@ -489,23 +426,6 @@ theorem faceOnCell_of_tie64 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x
     · subst e8
       exact Or.inr ⟨by rw [p8, neg_zero], Or.inl (by linarith [n8_bB2_neg F])⟩
     exact hD t ht e4 e8
-
-/-- **No face-on J0 pattern at an acute angle `0 4 3` on the `64` tie**: `046` is edge-on at level 1 and up at
-level 2, while all four patterns of `J64ViewOK` need it down. -/
-theorem not_j64ViewOK_of_acute (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
-    (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hac : 0 < ⟪x 0 - x 4, x 3 - x 4⟫) : ¬ J64ViewOK F := by
-  have p4 := (j64_perp F h4 h5).1
-  have q := n4_bB2_pos_of_acute F hac
-  have bad : ¬ LexPos3 (-⟪F.N 4, F.N 3⟫) (-⟪F.N 4, bB2 F⟫) (-⟪F.N 4, x 0 - x 4⟫) := by
-    rintro (h | ⟨-, h | ⟨h, -⟩⟩)
-    · rw [p4] at h; linarith
-    · linarith
-    · linarith
-  rintro (h | h | h | h)
-  · exact bad (h.2.1 4 (by decide))
-  · exact bad (h.2.1 4 (by decide))
-  · exact bad (h.2.1 4 (by decide))
-  · exact bad (h.2.1 4 (by decide))
 
 end J64Tie
 
@@ -627,21 +547,6 @@ theorem k0ViewOK_of_tie64 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0
           (⟪x 4, F.N 3⟫ - ⟪x 6, F.N 3⟫)
         exact Or.inr ⟨by linarith, Or.inr ⟨by linarith, by linarith⟩⟩
 
-/-- **The mirror form on the acute `52` tie**: `x 2 - x 5 ⊥ e4, e5`, angle `0 5 3` acute, `a5 > 1`, and `236` down
-(mirror) when `s > 1`: the K0 view of `π24 x` (the view `(x 0 - x 5, x 0 - x 4, N3)` of `x`). -/
-theorem k0ViewOK_sym_of_tie52 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 2 - x 5, x 5 - x 0⟫ = 0)
-    (h5 : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) (hac : 0 < ⟪x 0 - x 5, x 3 - x 5⟫) (ha5 : 1 < oblX0 x 5) {s t : ℝ}
-    (hs0 : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (h7 : s ≤ 1 ∨ K0Dn (Sym.sym24 F) 7) : K0ViewOK (Sym.sym24 F) := by
-  have o4 : oblX0 (x ∘ Sym.pi24) 4 = oblX0 x 5 := by rw [Sym.oblX0_comp_pi24]; simp
-  refine k0ViewOK_of_tie64 (Sym.sym24 F) (s := t) (t := s) ?_ ?_ ?_ (by rw [o4]; exact ha5) ht0 hs0
-    (by linarith) ?_ h7
-  · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_4, Sym.pi24_6]; exact h4
-  · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_5, Sym.pi24_4, Sym.pi24_6]; exact h5
-  · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_3, Sym.pi24_4]; exact hac
-  · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_3, Sym.pi24_4, Sym.pi24_5]
-    rw [hdec]; abel
-
 end K0Tie
 
 /-! ### The K0 view on the double wall (job OSPEC11)
@@ -657,7 +562,6 @@ are exactly the rim condition on 20000 double-wall points [SAMPLED, ospec11]; th
 
 section DwK0
 open Minimality.GenRev Minimality.LexCell
-
 
 /-- The no-alternation hypothesis of `robUniO_of_noAlt` for `k = 6` from a finite (decidable) check. -/
 theorem halt6_of (Mn Mx : Finset (ZMod 6))
@@ -693,8 +597,6 @@ theorem robUniO_six_dw {α : Type*} [LinearOrder α] (z : ZMod 6 → α)
   · exact robUniO_of_noAlt (z := z) {2, 3, 4} {1, 4, 5} (hMn_aux z _ (by intro v hv; rcases zmod6_cases v with rfl | rfl | rfl | rfl | rfl | rfl <;>   first | (exfalso; revert hv; decide) | (simp only [show (0 : ZMod 6) + 1 = 1 from rfl, show (1 : ZMod 6) + 1 = 2 from rfl, show (2 : ZMod 6) + 1 = 3 from rfl, show (3 : ZMod 6) + 1 = 4 from rfl, show (4 : ZMod 6) + 1 = 5 from rfl, show (5 : ZMod 6) + 1 = 0 from rfl, show (0 : ZMod 6) - 1 = 5 from rfl, show (1 : ZMod 6) - 1 = 0 from rfl, show (2 : ZMod 6) - 1 = 1 from rfl, show (3 : ZMod 6) - 1 = 2 from rfl, show (4 : ZMod 6) - 1 = 3 from rfl, show (5 : ZMod 6) - 1 = 4 from rfl]; first | assumption | (left; assumption) | (right; assumption)))) (hMx_aux z _ (by intro v hv; rcases zmod6_cases v with rfl | rfl | rfl | rfl | rfl | rfl <;>   first | (exfalso; revert hv; decide) | (simp only [show (0 : ZMod 6) + 1 = 1 from rfl, show (1 : ZMod 6) + 1 = 2 from rfl, show (2 : ZMod 6) + 1 = 3 from rfl, show (3 : ZMod 6) + 1 = 4 from rfl, show (4 : ZMod 6) + 1 = 5 from rfl, show (5 : ZMod 6) + 1 = 0 from rfl, show (0 : ZMod 6) - 1 = 5 from rfl, show (1 : ZMod 6) - 1 = 0 from rfl, show (2 : ZMod 6) - 1 = 1 from rfl, show (3 : ZMod 6) - 1 = 2 from rfl, show (4 : ZMod 6) - 1 = 3 from rfl, show (5 : ZMod 6) - 1 = 4 from rfl]; first | assumption | (left; assumption) | (right; assumption)))) (halt6_of _ _ (by decide))
   · exact robUniO_of_noAlt (z := z) {1, 2, 4} {1, 4, 5} (hMn_aux z _ (by intro v hv; rcases zmod6_cases v with rfl | rfl | rfl | rfl | rfl | rfl <;>   first | (exfalso; revert hv; decide) | (simp only [show (0 : ZMod 6) + 1 = 1 from rfl, show (1 : ZMod 6) + 1 = 2 from rfl, show (2 : ZMod 6) + 1 = 3 from rfl, show (3 : ZMod 6) + 1 = 4 from rfl, show (4 : ZMod 6) + 1 = 5 from rfl, show (5 : ZMod 6) + 1 = 0 from rfl, show (0 : ZMod 6) - 1 = 5 from rfl, show (1 : ZMod 6) - 1 = 0 from rfl, show (2 : ZMod 6) - 1 = 1 from rfl, show (3 : ZMod 6) - 1 = 2 from rfl, show (4 : ZMod 6) - 1 = 3 from rfl, show (5 : ZMod 6) - 1 = 4 from rfl]; first | assumption | (left; assumption) | (right; assumption)))) (hMx_aux z _ (by intro v hv; rcases zmod6_cases v with rfl | rfl | rfl | rfl | rfl | rfl <;>   first | (exfalso; revert hv; decide) | (simp only [show (0 : ZMod 6) + 1 = 1 from rfl, show (1 : ZMod 6) + 1 = 2 from rfl, show (2 : ZMod 6) + 1 = 3 from rfl, show (3 : ZMod 6) + 1 = 4 from rfl, show (4 : ZMod 6) + 1 = 5 from rfl, show (5 : ZMod 6) + 1 = 0 from rfl, show (0 : ZMod 6) - 1 = 5 from rfl, show (1 : ZMod 6) - 1 = 0 from rfl, show (2 : ZMod 6) - 1 = 1 from rfl, show (3 : ZMod 6) - 1 = 2 from rfl, show (4 : ZMod 6) - 1 = 3 from rfl, show (5 : ZMod 6) - 1 = 4 from rfl]; first | assumption | (left; assumption) | (right; assumption)))) (halt6_of _ _ (by decide))
   · exact robUniO_of_noAlt (z := z) {2, 3, 4} {1, 2, 4, 5} (hMn_aux z _ (by intro v hv; rcases zmod6_cases v with rfl | rfl | rfl | rfl | rfl | rfl <;>   first | (exfalso; revert hv; decide) | (simp only [show (0 : ZMod 6) + 1 = 1 from rfl, show (1 : ZMod 6) + 1 = 2 from rfl, show (2 : ZMod 6) + 1 = 3 from rfl, show (3 : ZMod 6) + 1 = 4 from rfl, show (4 : ZMod 6) + 1 = 5 from rfl, show (5 : ZMod 6) + 1 = 0 from rfl, show (0 : ZMod 6) - 1 = 5 from rfl, show (1 : ZMod 6) - 1 = 0 from rfl, show (2 : ZMod 6) - 1 = 1 from rfl, show (3 : ZMod 6) - 1 = 2 from rfl, show (4 : ZMod 6) - 1 = 3 from rfl, show (5 : ZMod 6) - 1 = 4 from rfl]; first | assumption | (left; assumption) | (right; assumption)))) (hMx_aux z _ (by intro v hv; rcases zmod6_cases v with rfl | rfl | rfl | rfl | rfl | rfl <;>   first | (exfalso; revert hv; decide) | (simp only [show (0 : ZMod 6) + 1 = 1 from rfl, show (1 : ZMod 6) + 1 = 2 from rfl, show (2 : ZMod 6) + 1 = 3 from rfl, show (3 : ZMod 6) + 1 = 4 from rfl, show (4 : ZMod 6) + 1 = 5 from rfl, show (5 : ZMod 6) + 1 = 0 from rfl, show (0 : ZMod 6) - 1 = 5 from rfl, show (1 : ZMod 6) - 1 = 0 from rfl, show (2 : ZMod 6) - 1 = 1 from rfl, show (3 : ZMod 6) - 1 = 2 from rfl, show (4 : ZMod 6) - 1 = 3 from rfl, show (5 : ZMod 6) - 1 = 4 from rfl]; first | assumption | (left; assumption) | (right; assumption)))) (halt6_of _ _ (by decide))
-
-
 
 /-- `LexLt3` as the order of `toLex` triples. -/
 theorem lexLt3_toLex_dw {p q : ℝ × ℝ × ℝ} (h : LexLt3 p q) :
@@ -861,7 +763,6 @@ theorem k0DViewOK_sym_of (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : o
   simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_3, Sym.pi24_4, Sym.pi24_5]
   rw [hdec]; abel
 
-
 /-! ### The residue after the double-wall K0 views -/
 
 /-- The double-wall K0 view's conditions at `(s, t)` (`k0DViewOK_of`). -/
@@ -892,11 +793,6 @@ theorem q45_resD_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 :
     exact Or.inl (lexAny_of_k0DView_sym F (k0DViewOK_sym_of F h5 h4 hs0 ht0 hs hst hdec hC))
   exact Or.inr ⟨h, hA, hB⟩
 
-/-- `Q45ResWD ⊆ Q45ResWB`. -/
-theorem q45ResWB_of_D {F : S0xFac 9 s0x_S24 x} (h : Q45ResWD F) : Q45ResWB F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  exact ⟨s, t, hs, ht, hst, hd, h.1⟩
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWD`. -/
 theorem q45_resD (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWD F := by
@@ -907,40 +803,6 @@ theorem q45_resD (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
   · rcases q45_resD_local F hs0 ht hst hd h with h | h
     · exact Or.inl h
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the double-wall K0 views, Rupert form**: `OpenSpecialB` with `Q45ResWD` in
-place of `Q45ResWB`. -/
-def OpenSpecialD : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWD F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialB → OpenSpecialD` (`q45ResWB_of_D`). -/
-theorem openSpecialD_of_openSpecialB (h : OpenSpecialB) : OpenSpecialD :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWB_of_D hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialD`. -/
-theorem hole24_offOB1_D {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialD) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resD F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (after the double-wall K0 views) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_D (h1 : OpenOB1) (h2 : OpenSpecialD) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_D hH hO h2
 
 end DwK0
 

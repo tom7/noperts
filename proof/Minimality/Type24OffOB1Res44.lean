@@ -14,7 +14,6 @@ K0 cut by the Corner Slide Lemma at the right-angle vertex x4 (corner_euclid, c 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -101,51 +100,5 @@ theorem k0cornerOK_rupert (h : K0CornerOK x) : IsRupert (univ.image x) := by
   · exact isRupert_of_comp_pi24 (k0cornerOne_rupert h)
 
 /-! ### Open statement All44 -/
-
-def Q45ResSTG44 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop := K0RestRA7 F s t ∧ ¬ K0CornerOK x
-
-def Q45ResWG44 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTG44 F s t
-
-theorem q45ResSTG44_of_43 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (q : Q45ResSTG43 F s t) :
-    IsRupert (univ.image x) ∨ Q45ResSTG44 F s t := by
-  by_cases h : K0CornerOK x
-  · exact Or.inl (k0cornerOK_rupert h)
-  · exact Or.inr ⟨q, h⟩
-
-theorem resW_dispatch_all44 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hR : Q45ResWAll28 F) : IsRupert (univ.image x) ∨ Q45ResWG44 F := by
-  rcases resW_dispatch_all43 h hO hR with hr | ⟨s, t, hs, ht, hst, hd, hp⟩
-  · exact Or.inl hr
-  · rcases q45ResSTG44_of_43 hp with r | g
-    · exact Or.inl r
-    · exact Or.inr ⟨s, t, hs, ht, hst, hd, g⟩
-
-def OpenSpecialAll44 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), Hole24 x F →
-  ¬ H24K.SAT.OB1 x → Q45ResWAll28 F → Q45ResWG44 F → IsRupert (univ.image x)
-
-theorem open24Rupert_of_split_All44 (h1 : OpenOB1) (h2 : OpenSpecialAll44) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  rcases all28_or_rupert_of_hole hH hO with r | hr
-  · exact r
-  rcases resW_dispatch_all44 hH hO hr with r | g
-  · exact r
-  exact h2 x _ hH hO hr g
-
-/-- Satisfiability: x4 = 0, x6 = e1, x3 = e2, x0 = e3 (role A) with four more points. -/
-theorem k0cornA_sat : ∃ x : Fin 7 → ℝ³, K0Orth3 x ∧ K0CornA x := by
-  refine ⟨![!₂[0, 0, 1], !₂[1/2, 1/2, 1], !₂[1/2, 1/4, 1], !₂[0, 1, 0], !₂[0, 0, 0], !₂[1/4, 2, 1],
-    !₂[1, 0, 0]], ?_, ?_⟩
-  · simp [K0Orth3, EuclideanSpace.inner_eq_star_dotProduct]
-  · refine ⟨?_, ?_, ?_, ⟨5, ?_⟩⟩
-    · intro i h4 h6 h3
-      fin_cases i <;> simp_all [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_three, EuclideanSpace.norm_sq_eq]
-    · intro i
-      fin_cases i <;> simp [EuclideanSpace.inner_eq_star_dotProduct]
-    · intro i hi
-      fin_cases i <;> simp_all [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_three, EuclideanSpace.norm_sq_eq] <;> norm_num
-    · simp [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_three, EuclideanSpace.norm_sq_eq]
 
 end Minimality.T24.OSpec

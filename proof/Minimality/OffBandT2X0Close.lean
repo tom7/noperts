@@ -29,15 +29,6 @@ namespace Minimality.OffBandT2X0Close
 
 section Abs
 
-/-- (L659b, abstract) `a = x0 - x1`, `b = x2 - x1`, `c = x6 - x1`, `x3 - x1 = p a + q b + r c`. -/
-theorem e06_E3_abs (a b c : ℝ³) (p q r : ℝ) :
-    q * ⟪b - (p • a + q • b + r • c), c - a⟫ =
-      ⟪a - c, p • a + (q + r - 1) • c⟫ + (q - 1) * ⟪c - a, c - (p • a + q • b + r • c)⟫ := by
-  simp only [inner_add_left, inner_sub_left, inner_add_right, inner_sub_right,
-    real_inner_smul_left, real_inner_smul_right, real_inner_comm a b, real_inner_comm a c,
-    real_inner_comm b c]
-  ring
-
 /-- (L659c, abstract) `α = x4 - x0`, `β = x5 - x0`, `u = x5 - x2`; left vector `W (x1 - x2)`,
 right vector `x6 - x0 = α - lam u`. -/
 theorem e06_E2_abs {α β u : ℝ³} {s t lam d f : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)

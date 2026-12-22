@@ -20,39 +20,6 @@ namespace Minimality.Split16b
 
 variable {x : Fin 7 → ℝ³}
 
-/-- (25): `s > 1`, `z1 < z2`, `z1 < z6 < z3 < z5` gives LexAny (rim `1-2-5-3-6`), no `z2` vs `z5` comparison. -/
-theorem lexAny_25 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t) (hs1 : 1 < s)
-    (hM : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hd : oblX0 x 5 < 1) (hω : 0 < omega3 x) (he : 0 < oblX2 x 5) (hf : 0 < oblX6 x 5)
-    (h12 : ⟪x 1, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫)
-    (h16 : ⟪x 1, x 5 - x 0⟫ < ⟪x 6, x 5 - x 0⟫) (h63 : ⟪x 6, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫)
-    (h35 : ⟪x 3, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫) :
-    Gen.LexAny F := by
-  obtain ⟨hU, hD⟩ := facing_ok_gt F ht hs1 hM hd hω he hf
-  refine ⟨5, inferInstance, rimGT, UGT, DGT, x 5 - x 0, x 1 - x 0, 0, by norm_num, rimGT_inj,
-    rimGT_cyc, hU, hD, ?_⟩
-  exact T24.ViewGen.robUniLex_of_cnf _ [[(0, 1)], [(0, 4)], [(4, 3)], [(3, 2)]]
-    ⟨Or.inl (sub_pos.2 h12), Or.inl (sub_pos.2 h16), Or.inl (sub_pos.2 h63), Or.inl (sub_pos.2 h35)⟩
-    (by decide)
-
-/-- strengthened residue (26): `z5 <= z2` and `z5 <= z3`, no `Z > 0`. -/
-theorem residue_gt' (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x) {s t : ℝ}
-    (ht : 0 < t) (hs1 : 1 < s)
-    (hM : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hr : 1 ≤ oblX6 x 3)
-    (hd : oblX0 x 5 < 1)
-    (h2B : 0 < ⟪(x 0 - x 1) + omega3 x • (x 2 - x 1), x 5 - x 0⟫)
-    (h2C : 0 ≤ ⟪(x 0 - x 1) + omega3 x • (x 6 - x 1), x 5 - x 0⟫)
-    (hnL : ¬ Gen.LexAny F) :
-    ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫ ∧ ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫ := by
-  have he := EdgeOrbitMirror.apex_x2_pos F (v := 5) (by decide)
-  have hf := EdgeOrbitMirror.apex_x6_pos F (v := 5) (by decide)
-  obtain ⟨-, h12, h16⟩ := z_signs F hO hC.1 hd h2B h2C
-  have h63 := z3_gt_z6 F _ hC.1 hr h2B h2C
-  refine ⟨residue_gt F hO hC ht hs1 hM hr hd h2B h2C hnL, ?_⟩
-  by_contra h
-  push Not at h
-  exact hnL (lexAny_25 F ht hs1 hM hd hC.1 he hf h12 h16 h63 h)
-
 /-! ### Cap rows from the domain -/
 
 /-- (27): `N.(A + w B) > 0` at `N = x5 - x0`, from `RN7` and the quad relation. -/
@@ -130,35 +97,5 @@ theorem z3_gt_z6_of_dom (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
   exact z3_gt_z6 F _ hC.1 hr.le (capB_pos F hCR.1 hRN hs ht hM) (capC_nonneg hCR hr)
 
 /-! ### (4) `s < 1`, subregion `z4 > z6` -/
-
-/-- pure: `z0 < z3`, `z3 < z5`, `s, t > 0`, `s + t > 1`, quad relation at depths give `z4 < z3`. -/
-theorem z4_lt_z3_pure {z0 z3 z4 z5 s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (h03 : z0 < z3) (h35 : z3 < z5) (hq : z3 - z0 = s * (z4 - z0) + t * (z5 - z0)) : z4 < z3 := by
-  by_contra h
-  push Not at h
-  nlinarith [mul_nonneg hs.le (sub_nonneg.2 h), mul_pos ht (sub_pos.2 h35), mul_pos (sub_pos.2 hst) (sub_pos.2 h03)]
-
-theorem z4_lt_z3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hM : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (N : ℝ³)
-    (h03 : ⟪x 0, N⟫ < ⟪x 3, N⟫) (h35 : ⟪x 3, N⟫ < ⟪x 5, N⟫) : ⟪x 4, N⟫ < ⟪x 3, N⟫ := by
-  have e := congrArg (fun w => ⟪w, N⟫) hM
-  simp only [inner_add_left, inner_sub_left, real_inner_smul_left] at e
-  exact z4_lt_z3_pure hs ht (B17.hst_of_fac F hM hs ht) h03 h35 e
-
-/-- `s < 1`: `z0 < z1 < z6 < z4`, `z6 < z3 < z5 < z2` gives LexAny on the six-rim along `1-6-4-3-5-2`. -/
-theorem lexAny_lt_z4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hs1 : s < 1)
-    (hM : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hd : oblX0 x 5 < 1) (hω : 0 < omega3 x) (he : 0 < oblX2 x 5) (hf : 0 < oblX6 x 5)
-    (h01 : ⟪x 0, x 5 - x 0⟫ < ⟪x 1, x 5 - x 0⟫)
-    (h16 : ⟪x 1, x 5 - x 0⟫ < ⟪x 6, x 5 - x 0⟫) (h64 : ⟪x 6, x 5 - x 0⟫ < ⟪x 4, x 5 - x 0⟫)
-    (h63 : ⟪x 6, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫) (h35 : ⟪x 3, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫)
-    (h52 : ⟪x 5, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫) : Gen.LexAny F := by
-  have h43 := z4_lt_z3 F hs ht hM (x 5 - x 0) (by linarith) h35
-  obtain ⟨hU, hD⟩ := EdgeOrbit.facing_ok F ht hs1 hM hd hω he hf
-  refine ⟨6, inferInstance, rimEO, UEO, DEO, x 5 - x 0, x 1 - x 0, 0, by norm_num, rimEO_inj,
-    rimEO_cyc, hU, hD, ?_⟩
-  exact T24.ViewGen.robUniLex_of_cnf _ [[(0, 5)], [(5, 4)], [(4, 3)], [(3, 2)], [(2, 1)]]
-    ⟨Or.inl (sub_pos.2 h16), Or.inl (sub_pos.2 h64), Or.inl (sub_pos.2 h43), Or.inl (sub_pos.2 h35),
-      Or.inl (sub_pos.2 h52)⟩ (by decide)
 
 end Minimality.Split16b

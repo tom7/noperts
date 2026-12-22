@@ -1,6 +1,6 @@
 module
 
-public import Minimality.PinchS2
+public import Minimality.PinchS
 
 @[expose] public section
 
@@ -121,29 +121,6 @@ theorem cuts {E B z4 z5 z3 m6 m5 L6 L4 P4 P5 U5 P3 z0 P0 s t : ℝ}
   · linarith [mul_le_mul_of_nonneg_left hm5U hpos.le]
   · exact row3 hs ht hst hz0 hP0 hpos hz3 hP3 hT0 u2 (by linarith [mul_le_mul_of_nonneg_left hm5P hpos.le])
 
-/-- Converse certificate (rows 6>1, 4<3, 2>5 with multipliers `(m6, P4, Pgap)`, and 6>1, 4<3, 5 rows):
-if the rows hold at some `h > 0` with `z4 ≤ B`, `0 < m6`, `0 < Qgap`, then the three cuts hold. -/
-theorem cuts_of_rows {E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3 h T : ℝ}
-    (hm6 : 0 < m6) (hz4 : z4 ≤ B) (hh : 0 < h) (hQ : min P5 U5 < m6)
-    (hR : Rows6 E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3 h T) :
-    0 < P4 - m6 ∧ m6 * (B - z4) < (E - B) * (P4 - m6) ∧
-      (m6 - min P5 U5) * (B - z4) < (z5 - B) * (P4 - m6) := by
-  obtain ⟨-, hTE, h6, -, -, h4, h5, h5', -⟩ := hR
-  have hm5 : h * min P5 U5 ≤ h * P5 := mul_le_mul_of_nonneg_left (min_le_left _ _) hh.le
-  have hm5' : h * min P5 U5 ≤ h * U5 := mul_le_mul_of_nonneg_left (min_le_right _ _) hh.le
-  have hm5T : T < z5 + h * min P5 U5 := by
-    rcases min_choice P5 U5 with e | e <;> rw [e] <;> linarith
-  have g1 : B - z4 < h * (P4 - m6) := by nlinarith
-  have g2 : h * m6 < E - B := by linarith
-  have g3 : h * (m6 - min P5 U5) < z5 - B := by nlinarith
-  have hPg : 0 < P4 - m6 := by
-    by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hh.le (sub_nonneg.2 hc)]
-  have hQ' : 0 < m6 - min P5 U5 := by linarith
-  refine ⟨hPg, ?_, ?_⟩
-  · nlinarith [mul_lt_mul_of_pos_left g1 hm6, mul_lt_mul_of_pos_right g2 hPg]
-  · nlinarith [mul_lt_mul_of_pos_left g1 hQ', mul_lt_mul_of_pos_right g3 hPg]
-
 /-! ## Satisfiability examples (hypotheses of `class11` and `cuts` hold at explicit points) -/
 
 example : ∃ h T : ℝ, 0 < h ∧ Rows6 3 1 (3/2) 2 (9/2) 1 0 0 1 1 1 3 h T :=
@@ -161,7 +138,7 @@ example : ∃ h T : ℝ, 0 < h ∧ Rows6 3 1 (1/2) 3 (9/2) 1 0 0 2 1 1 4 h T :=
 
 /-! ## Step 2: bridge as a named Prop, and corollaries -/
 
-open Minimality Minimality.Split Minimality.H21 Minimality.T24.SAT Minimality.SpinQ Minimality.PEFree
+open Minimality Minimality.Split Minimality.H21 Minimality.T24.SAT Minimality.PEFree
   Minimality.PinchS
 
 /-- **The change of variables of A14 sec. 2** (named, NOT proved here): the nine scalar rows (6) at a
@@ -169,100 +146,5 @@ positive spin `h` and shift `T` (with the scalars the closed forms `E = z2`, `B 
 of A14) give the ten physical rows `SpinRows0 x μ T'` at `μ = -h Δ / δ`, `T' = T`. -/
 def SpinBridge (x : Fin 7 → ℝ³) (E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3 : ℝ) : Prop :=
   ∀ h T : ℝ, 0 < h → Rows6 E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3 h T → ∃ μ T' : ℝ, SpinRows0 x μ T'
-
-theorem spinRows0_of_class11 {x : Fin 7 → ℝ³} {E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3 z0 P0 s t : ℝ}
-    (hbr : SpinBridge x E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3)
-    (hB : 0 < B) (hBz : B < z4) (hzE : z4 < E) (hz5 : z4 < z5) (hL : L4 < P4)
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (hz0 : z0 < 0) (hP0 : P0 < 0)
-    (hz3 : z3 = s * z4 + t * z5 + (s + t - 1) * (-z0))
-    (hP3 : P3 = s * P4 + t * P5 + (s + t - 1) * (-P0)) :
-    ∃ μ T : ℝ, SpinRows0 x μ T := by
-  obtain ⟨h, T, hh, hR⟩ := class11 hB hBz hzE hz5 hL hs ht hst hz0 hP0 hz3 hP3
-  exact hbr h T hh hR
-
-theorem spinRows0_of_cuts {x : Fin 7 → ℝ³}
-    {E B z4 z5 z3 m6 m5 L6 L4 P4 P5 U5 P3 z0 P0 s t : ℝ}
-    (hbr : SpinBridge x E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3)
-    (hB : 0 < B) (hm6 : 0 < m6) (hL6 : L6 ≤ m6) (hL : L4 < P4) (hQ : m5 < m6)
-    (hm5P : m5 ≤ P5) (hm5U : m5 ≤ U5)
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (hz0 : z0 < 0) (hP0 : P0 < 0)
-    (hz3 : z3 = s * z4 + t * z5 + (s + t - 1) * (-z0))
-    (hP3 : P3 = s * P4 + t * P5 + (s + t - 1) * (-P0))
-    (hz4 : z4 ≤ B)
-    (hPg : 0 < P4 - m6) (c2 : m6 * (B - z4) < (E - B) * (P4 - m6))
-    (c3 : (m6 - m5) * (B - z4) < (z5 - B) * (P4 - m6)) :
-    ∃ μ T : ℝ, SpinRows0 x μ T := by
-  obtain ⟨h, T, hh, hR⟩ := cuts hB hm6 hL6 hL hQ hm5P hm5U hs ht hst hz0 hP0 hz3 hP3 hz4 hPg c2 c3
-  exact hbr h T hh hR
-
-/-- `pinch_hard_core` with the row LP replaced by class (11). -/
-theorem pinch_hard_core_of_11 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s0 t0 : ℝ}
-    (hCR : Minimality.T24.Corner.CoreRestDomain x F s0 t0)
-    (hV : 0 < (1 - oblX0 x 5) * oblX6 x 4 - (1 - oblX0 x 4) * oblX6 x 5)
-    (ha : oblX0 x 4 ≤ 1) (hrc : oblX6 x 3 < oblX6 x 4)
-    {E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3 z0 P0 s t : ℝ}
-    (hbr : SpinBridge x E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3)
-    (hB : 0 < B) (hBz : B < z4) (hzE : z4 < E) (hz5 : z4 < z5) (hL : L4 < P4)
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (hz0 : z0 < 0) (hP0 : P0 < 0)
-    (hz3 : z3 = s * z4 + t * z5 + (s + t - 1) * (-z0))
-    (hP3 : P3 = s * P4 + t * P5 + (s + t - 1) * (-P0)) : False :=
-  PinchS2.pinch_hard_core hCR hV ha hrc
-    (spinRows0_of_class11 hbr hB hBz hzE hz5 hL hs ht hst hz0 hP0 hz3 hP3)
-
-/-- `pinch_hard_core` with the row LP replaced by the three cuts (case `z4 ≤ B`). -/
-theorem pinch_hard_core_of_cuts {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s0 t0 : ℝ}
-    (hCR : Minimality.T24.Corner.CoreRestDomain x F s0 t0)
-    (hV : 0 < (1 - oblX0 x 5) * oblX6 x 4 - (1 - oblX0 x 4) * oblX6 x 5)
-    (ha : oblX0 x 4 ≤ 1) (hrc : oblX6 x 3 < oblX6 x 4)
-    {E B z4 z5 z3 m6 m5 L6 L4 P4 P5 U5 P3 z0 P0 s t : ℝ}
-    (hbr : SpinBridge x E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3)
-    (hB : 0 < B) (hm6 : 0 < m6) (hL6 : L6 ≤ m6) (hL : L4 < P4) (hQ : m5 < m6)
-    (hm5P : m5 ≤ P5) (hm5U : m5 ≤ U5)
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (hz0 : z0 < 0) (hP0 : P0 < 0)
-    (hz3 : z3 = s * z4 + t * z5 + (s + t - 1) * (-z0))
-    (hP3 : P3 = s * P4 + t * P5 + (s + t - 1) * (-P0))
-    (hz4 : z4 ≤ B)
-    (hPg : 0 < P4 - m6) (c2 : m6 * (B - z4) < (E - B) * (P4 - m6))
-    (c3 : (m6 - m5) * (B - z4) < (z5 - B) * (P4 - m6)) : False :=
-  PinchS2.pinch_hard_core hCR hV ha hrc
-    (spinRows0_of_cuts hbr hB hm6 hL6 hL hQ hm5P hm5U hs ht hst hz0 hP0 hz3 hP3 hz4 hPg c2 c3)
-
-/-- Mirror of `pinch_hard_core_of_11`: row LP of `x ∘ pi24` replaced by class (11) (scalars of `x ∘ pi24`). -/
-theorem pinch_hard_core_mir_of_11 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s0 t0 : ℝ}
-    (hCR : Minimality.T24.Corner.CoreRestDomain x F s0 t0)
-    (G : S0xFac 9 s0x_S24 (x ∘ Minimality.T24.Sym.pi24))
-    (hV : 0 < (1 - oblX0 (x ∘ Minimality.T24.Sym.pi24) 5) * oblX6 (x ∘ Minimality.T24.Sym.pi24) 4 -
-      (1 - oblX0 (x ∘ Minimality.T24.Sym.pi24) 4) * oblX6 (x ∘ Minimality.T24.Sym.pi24) 5)
-    (ha : oblX0 (x ∘ Minimality.T24.Sym.pi24) 4 ≤ 1)
-    (hrc : oblX6 (x ∘ Minimality.T24.Sym.pi24) 3 < oblX6 (x ∘ Minimality.T24.Sym.pi24) 4)
-    {E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3 z0 P0 s t : ℝ}
-    (hbr : SpinBridge (x ∘ Minimality.T24.Sym.pi24) E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3)
-    (hB : 0 < B) (hBz : B < z4) (hzE : z4 < E) (hz5 : z4 < z5) (hL : L4 < P4)
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (hz0 : z0 < 0) (hP0 : P0 < 0)
-    (hz3 : z3 = s * z4 + t * z5 + (s + t - 1) * (-z0))
-    (hP3 : P3 = s * P4 + t * P5 + (s + t - 1) * (-P0)) : False :=
-  PinchS2.pinch_hard_core_mir hCR G hV ha hrc
-    (spinRows0_of_class11 hbr hB hBz hzE hz5 hL hs ht hst hz0 hP0 hz3 hP3)
-
-/-- Mirror of `pinch_hard_core_of_cuts`. -/
-theorem pinch_hard_core_mir_of_cuts {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s0 t0 : ℝ}
-    (hCR : Minimality.T24.Corner.CoreRestDomain x F s0 t0)
-    (G : S0xFac 9 s0x_S24 (x ∘ Minimality.T24.Sym.pi24))
-    (hV : 0 < (1 - oblX0 (x ∘ Minimality.T24.Sym.pi24) 5) * oblX6 (x ∘ Minimality.T24.Sym.pi24) 4 -
-      (1 - oblX0 (x ∘ Minimality.T24.Sym.pi24) 4) * oblX6 (x ∘ Minimality.T24.Sym.pi24) 5)
-    (ha : oblX0 (x ∘ Minimality.T24.Sym.pi24) 4 ≤ 1)
-    (hrc : oblX6 (x ∘ Minimality.T24.Sym.pi24) 3 < oblX6 (x ∘ Minimality.T24.Sym.pi24) 4)
-    {E B z4 z5 z3 m6 m5 L6 L4 P4 P5 U5 P3 z0 P0 s t : ℝ}
-    (hbr : SpinBridge (x ∘ Minimality.T24.Sym.pi24) E B z4 z5 z3 m6 L6 L4 P4 P5 U5 P3)
-    (hB : 0 < B) (hm6 : 0 < m6) (hL6 : L6 ≤ m6) (hL : L4 < P4) (hQ : m5 < m6)
-    (hm5P : m5 ≤ P5) (hm5U : m5 ≤ U5)
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (hz0 : z0 < 0) (hP0 : P0 < 0)
-    (hz3 : z3 = s * z4 + t * z5 + (s + t - 1) * (-z0))
-    (hP3 : P3 = s * P4 + t * P5 + (s + t - 1) * (-P0))
-    (hz4 : z4 ≤ B)
-    (hPg : 0 < P4 - m6) (c2 : m6 * (B - z4) < (E - B) * (P4 - m6))
-    (c3 : (m6 - m5) * (B - z4) < (z5 - B) * (P4 - m6)) : False :=
-  PinchS2.pinch_hard_core_mir hCR G hV ha hrc
-    (spinRows0_of_cuts hbr hB hm6 hL6 hL hQ hm5P hm5U hs ht hst hz0 hP0 hz3 hP3 hz4 hPg c2 c3)
 
 end Minimality.SpinCuts

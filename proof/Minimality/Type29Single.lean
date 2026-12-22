@@ -229,46 +229,6 @@ def A_R : List (SVC.Rim 9 5) :=
      sd := ![1, 1, 0, 0, 0, 0, 0, 0, 0] }]
 def A_D : List (Fin 5 → SignType) := [sA]
 
-theorem A_check : SVC.check s0x_S29 PA A_sw [(0, 1)] A_D A_R = true := by
-  decide +kernel
-
-/-- **Single view `x 0 - x 1`** (the F012xF015 half of the dominant pair). -/
-theorem lexAny_e01 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h234 : ⟪F.N 6, x 0 - x 1⟫ < 0) (h356 : ⟪F.N 8, x 0 - x 1⟫ < 0) (hS : Sep123_05 x)
-    (hgen : ∀ i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 0 - x 1⟫ ≠ ⟪x j, x 0 - x 1⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ A_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ A_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 0 - x 1⟫ = A_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_eq_zero_iff.mpr (edge_zero F 0 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 1 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 2 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 3 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 4 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 5 (by decide) (by decide))
-    · exact sign_neg h234
-    · exact sign_neg h356
-  have hP : ∀ i, PA i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective PA := by decide
-  refine svc_local F PA (x 0 - x 1) A_sw A_R hsw
-    (hR_two F A_sw A_R 0 1 0 5 2 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [(0, 1)] ?_ A_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) A_check
-  · intro ij hij
-    simp only [List.mem_singleton] at hij
-    subst hij
-    exact forced_edge ((inj29 F).ne (by decide))
-  · intro s hs
-    simp only [A_D, List.mem_singleton] at hs
-    subst hs
-    exact depA F hS
-
 /-! ### View `x 2 - x 4` (line F124xF234, facings `+-+-0-0-?`, F356 free) -/
 
 def B_sw : Fin 9 → SignType := ![1, -1, 1, -1, 0, -1, 0, -1, -1]
@@ -282,46 +242,6 @@ def B_R : List (SVC.Rim 9 5) :=
    { k := 4, c := ![0, 1, 4, 3], U := {0, 2, 4, 6}, Dn := {1, 3, 5, 7},
      sd := ![0, 0, 0, 0, 1, 0, 1, 0, 0] }]
 def B_D : List (Fin 5 → SignType) := [sB]
-
-theorem B_check : SVC.check s0x_S29 PB B_sw [(2, 4)] B_D B_R = true := by
-  decide +kernel
-
-/-- **Single view `x 2 - x 4`** (the F124xF234 half of the dominant pair). -/
-theorem lexAny_e24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h015 : ⟪F.N 1, x 2 - x 4⟫ < 0) (h035 : ⟪F.N 3, x 2 - x 4⟫ < 0) (hS : Sep013_24 x)
-    (hgen : ∀ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 2 - x 4⟫ ≠ ⟪x j, x 2 - x 4⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ B_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 7} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ B_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 2 - x 4⟫ = B_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_pos (edge_pos F 0 (by decide) (by decide))
-    · exact sign_neg h015
-    · exact sign_pos (edge_pos F 2 (by decide) (by decide))
-    · exact sign_neg h035
-    · exact sign_eq_zero_iff.mpr (edge_zero F 4 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 5 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 6 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 7 (by decide) (by decide))
-  have hP : ∀ i, PB i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective PB := by decide
-  refine svc_local F PB (x 2 - x 4) B_sw B_R hsw
-    (hR_two F B_sw B_R 4 6 2 3 1 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [(2, 4)] ?_ B_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) B_check
-  · intro ij hij
-    simp only [List.mem_singleton] at hij
-    subst hij
-    exact forced_edge ((inj29 F).ne (by decide))
-  · intro s hs
-    simp only [B_D, List.mem_singleton] at hs
-    subst hs
-    exact depB F hS
 
 /-! ### In the normal form: the circuit hypotheses are the K1a signs -/
 
@@ -353,40 +273,6 @@ theorem sep013_24_of_nf {x : Fin 7 → ℝ³} (N : NF29 x) (hb0 : 0 < N.b0) : Se
       (-((N.a0 * N.b2 - N.a2 * N.b0) * N.b0)) * det3 N.E₁ N.E₂ N.E₃ ^ 2 by ring]
   have : 0 < (N.a0 * N.b2 - N.a2 * N.b0) * N.b0 := mul_pos N.hDD hb0
   nlinarith
-
-/-- **K1a, view `x 0 - x 1`.** -/
-theorem lexAny29_K1a_e01 {x : Fin 7 → ℝ³} (N : NF29 x) (ha2 : N.a2 < 0)
-    (h234 : ⟪(s0x_fac29 N.facets).N 6, x 0 - x 1⟫ < 0)
-    (h356 : ⟪(s0x_fac29 N.facets).N 8, x 0 - x 1⟫ < 0)
-    (hgen : ∀ i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 0 - x 1⟫ ≠ ⟪x j, x 0 - x 1⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e01 _ h234 h356 (sep123_05_of_nf N ha2) hgen
-
-/-- **K1a, view `x 2 - x 4`.** -/
-theorem lexAny29_K1a_e24 {x : Fin 7 → ℝ³} (N : NF29 x) (hb0 : 0 < N.b0)
-    (h015 : ⟪(s0x_fac29 N.facets).N 1, x 2 - x 4⟫ < 0)
-    (h035 : ⟪(s0x_fac29 N.facets).N 3, x 2 - x 4⟫ < 0)
-    (hgen : ∀ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 2 - x 4⟫ ≠ ⟪x j, x 2 - x 4⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e24 _ h015 h035 (sep013_24_of_nf N hb0) hgen
-
-/-- **Hole exclusion.** On `Hole29` in class K1a, neither single view of the dominant pair has
-the facings of `lexAny_e01` / `lexAny_e24` with distinct depths. -/
-theorem hole29_K1a_not_e01_e24 {x : Fin 7 → ℝ³} {N : NF29 x} (h : Minimality.H29.Hole29 x N)
-    (hK1a : N.a2 < 0 ∧ 0 < N.b0) :
-    ¬ ((⟪(s0x_fac29 N.facets).N 6, x 0 - x 1⟫ < 0 ∧ ⟪(s0x_fac29 N.facets).N 8, x 0 - x 1⟫ < 0 ∧
-        ∀ i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)),
-          i ≠ j → ⟪x i, x 0 - x 1⟫ ≠ ⟪x j, x 0 - x 1⟫) ∨
-      (⟪(s0x_fac29 N.facets).N 1, x 2 - x 4⟫ < 0 ∧ ⟪(s0x_fac29 N.facets).N 3, x 2 - x 4⟫ < 0 ∧
-        ∀ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)),
-          i ≠ j → ⟪x i, x 2 - x 4⟫ ≠ ⟪x j, x 2 - x 4⟫)) := by
-  have hnl := h.2.2.2.2.2.1
-  rintro (⟨a, b, c⟩ | ⟨a, b, c⟩)
-  · exact hnl (lexAny29_K1a_e01 N hK1a.1 a b c)
-  · exact hnl (lexAny29_K1a_e24 N hK1a.2 a b c)
-
 
 /-! ## SINGLE29: more single-view cells -/
 
@@ -551,45 +437,6 @@ def e05b_R : List (SVC.Rim 9 5) :=
      sd := ![0, 1, 0, 1, 0, 0, 0, 0, 0] }]
 def e05b_D : List (Fin 5 → SignType) := [e05b_s0]
 
-theorem e05b_check : SVC.check s0x_S29 e05b_P e05b_sw [] e05b_D e05b_R = true := by
-  decide +kernel
-
-/-- **Single view `x 0 - x 5`** (line F015xF035). -/
-theorem lexAny_e05b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h124 : ⟪F.N 4, x 0 - x 5⟫ < 0)
-    (h234 : ⟪F.N 6, x 0 - x 5⟫ < 0)
-    (hS0 : 0 < PlaneSide x 2 3 5 0 1)
-    (hgen : ∀ i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 0 - x 5⟫ ≠ ⟪x j, x 0 - x 5⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e05b_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e05b_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 0 - x 5⟫ = e05b_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_pos (edge_pos F 0 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 1 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 2 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 3 (by decide) (by decide))
-    · exact sign_neg h124
-    · exact sign_neg (edge_neg F 5 (by decide) (by decide))
-    · exact sign_neg h234
-    · exact sign_neg (edge_neg F 8 (by decide) (by decide))
-  have hP : ∀ i, e05b_P i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e05b_P := by decide
-  refine svc_local F e05b_P (x 0 - x 5) e05b_sw e05b_R hsw
-    (hR_two F e05b_sw e05b_R 1 3 0 3 1 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e05b_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e05b_check
-  intro s hs
-  simp only [e05b_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  subst hs
-  exact e05b_dep0 F hS0
-
-
 /-! ### Cell `e12b`: line F012xF124 = edge view (x 1 - x 2), facings 0+-+0+-++ (rep K1b_1, census cover 134) -/
 
 def e12b_P : Fin 5 → Fin 7 := ![0, 1, 2, 3, 4]
@@ -673,45 +520,6 @@ def e12b_R : List (SVC.Rim 9 5) :=
      sd := ![1, 0, 0, 0, 1, 0, 0, 0, 0] }]
 def e12b_D : List (Fin 5 → SignType) := [e12b_s0]
 
-theorem e12b_check : SVC.check s0x_S29 e12b_P e12b_sw [] e12b_D e12b_R = true := by
-  decide +kernel
-
-/-- **Single view `x 1 - x 2`** (line F012xF124). -/
-theorem lexAny_e12b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h035 : 0 < ⟪F.N 3, x 1 - x 2⟫)
-    (h346 : 0 < ⟪F.N 7, x 1 - x 2⟫)
-    (hS0 : 0 < PlaneSide x 1 3 4 0 2)
-    (hgen : ∀ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 2⟫ ≠ ⟪x j, x 1 - x 2⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e12b_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 7} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e12b_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 1 - x 2⟫ = e12b_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_eq_zero_iff.mpr (edge_zero F 0 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 1 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 2 (by decide) (by decide))
-    · exact sign_pos h035
-    · exact sign_eq_zero_iff.mpr (edge_zero F 4 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 5 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 6 (by decide) (by decide))
-    · exact sign_pos h346
-  have hP : ∀ i, e12b_P i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e12b_P := by decide
-  refine svc_local F e12b_P (x 1 - x 2) e12b_sw e12b_R hsw
-    (hR_two F e12b_sw e12b_R 0 4 1 4 0 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e12b_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e12b_check
-  intro s hs
-  simp only [e12b_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  subst hs
-  exact e12b_dep0 F hS0
-
-
 /-! ### Cell `e02a`: line F012xF023 = edge view (x 0 - x 2), facings 0+0+-+-++ (rep K1aG_32, census cover 135) -/
 
 def e02a_P : Fin 5 → Fin 7 := ![0, 1, 2, 3, 4]
@@ -794,45 +602,6 @@ def e02a_R : List (SVC.Rim 9 5) :=
    { k := 4, c := ![1, 2, 3, 4], U := {0, 2, 5, 7}, Dn := {4, 6},
      sd := ![1, 0, 1, 0, 0, 0, 0, 0, 0] }]
 def e02a_D : List (Fin 5 → SignType) := [e02a_s0]
-
-theorem e02a_check : SVC.check s0x_S29 e02a_P e02a_sw [] e02a_D e02a_R = true := by
-  decide +kernel
-
-/-- **Single view `x 0 - x 2`** (line F012xF023). -/
-theorem lexAny_e02a {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h1456 : 0 < ⟪F.N 5, x 0 - x 2⟫)
-    (h346 : 0 < ⟪F.N 7, x 0 - x 2⟫)
-    (hS0 : PlaneSide x 1 3 4 0 2 < 0)
-    (hgen : ∀ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 0 - x 2⟫ ≠ ⟪x j, x 0 - x 2⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e02a_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 7} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e02a_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 0 - x 2⟫ = e02a_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_eq_zero_iff.mpr (edge_zero F 0 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 1 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 2 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 3 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 4 (by decide) (by decide))
-    · exact sign_pos h1456
-    · exact sign_neg (edge_neg F 6 (by decide) (by decide))
-    · exact sign_pos h346
-  have hP : ∀ i, e02a_P i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e02a_P := by decide
-  refine svc_local F e02a_P (x 0 - x 2) e02a_sw e02a_R hsw
-    (hR_two F e02a_sw e02a_R 0 2 0 3 1 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e02a_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e02a_check
-  intro s hs
-  simp only [e02a_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  subst hs
-  exact e02a_dep0 F hS0
-
 
 /-! ### Cell `e15a`: line F015xF1456 = edge view (x 1 - x 5), facings +0--+0--- (rep K1aG_115, census cover 78) -/
 
@@ -1208,52 +977,6 @@ def e15a_R : List (SVC.Rim 9 6) :=
      sd := ![0, 1, 0, 0, 0, 1, 0, 0, 0] }]
 def e15a_D : List (Fin 6 → SignType) := [e15a_s0, e15a_s1, e15a_s2, e15a_s3, e15a_s4]
 
-theorem e15a_check : SVC.check s0x_S29 e15a_P e15a_sw [] e15a_D e15a_R = true := by
-  decide +kernel
-
-/-- **Single view `x 1 - x 5`** (line F015xF1456). -/
-theorem lexAny_e15a {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h023 : ⟪F.N 2, x 1 - x 5⟫ < 0)
-    (h234 : ⟪F.N 6, x 1 - x 5⟫ < 0)
-    (h346 : ⟪F.N 7, x 1 - x 5⟫ < 0)
-    (hS0 : 0 < PlaneSide x 2 4 5 0 1)
-    (hS1 : 0 < PlaneSide x 2 5 6 0 1)
-    (hgen : ∀ i ∈ ({0, 1, 2, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 5⟫ ≠ ⟪x j, x 1 - x 5⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e15a_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 7, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e15a_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 1 - x 5⟫ = e15a_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_pos (edge_pos F 0 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 1 (by decide) (by decide))
-    · exact sign_neg h023
-    · exact sign_neg (edge_neg F 3 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 4 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 5 (by decide) (by decide))
-    · exact sign_neg h234
-    · exact sign_neg h346
-    · exact sign_neg (edge_neg F 8 (by decide) (by decide))
-  have hP : ∀ i, e15a_P i ∈ ({0, 1, 2, 4, 5, 6} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e15a_P := by decide
-  refine svc_local F e15a_P (x 1 - x 5) e15a_sw e15a_R hsw
-    (hR_two F e15a_sw e15a_R 1 5 1 4 0 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e15a_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e15a_check
-  intro s hs
-  simp only [e15a_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  rcases hs with rfl | rfl | rfl | rfl | rfl
-  · exact e15a_dep0 F hS0
-  · exact e15a_dep1 F hS1
-  · exact e15a_dep2 F
-  · exact e15a_dep3 F
-  · exact e15a_dep4 F
-
-
 /-! ### Cell `e15a2`: line F015xF1456 = edge view (x 1 - x 5), facings +0+-+0++- (rep K1aN_36, census cover 45) -/
 
 def e15a2_P : Fin 6 → Fin 7 := ![0, 1, 3, 4, 5, 6]
@@ -1613,49 +1336,6 @@ def e15a2_R : List (SVC.Rim 9 6) :=
      sd := ![0, 1, 0, 0, 0, 1, 0, 0, 0] }]
 def e15a2_D : List (Fin 6 → SignType) := [e15a2_s0, e15a2_s1, e15a2_s2, e15a2_s3, e15a2_s4]
 
-theorem e15a2_check : SVC.check s0x_S29 e15a2_P e15a2_sw [] e15a2_D e15a2_R = true := by
-  decide +kernel
-
-/-- **Single view `x 1 - x 5`** (line F015xF1456). -/
-theorem lexAny_e15a2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h023 : 0 < ⟪F.N 2, x 1 - x 5⟫)
-    (h346 : 0 < ⟪F.N 7, x 1 - x 5⟫)
-    (hS0 : 0 < PlaneSide x 1 3 4 0 5)
-    (hgen : ∀ i ∈ ({0, 1, 3, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 3, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 5⟫ ≠ ⟪x j, x 1 - x 5⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e15a2_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 7, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e15a2_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 1 - x 5⟫ = e15a2_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_pos (edge_pos F 0 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 1 (by decide) (by decide))
-    · exact sign_pos h023
-    · exact sign_neg (edge_neg F 3 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 4 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 5 (by decide) (by decide))
-    · exact sign_pos h346
-    · exact sign_neg (edge_neg F 8 (by decide) (by decide))
-  have hP : ∀ i, e15a2_P i ∈ ({0, 1, 3, 4, 5, 6} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e15a2_P := by decide
-  refine svc_local F e15a2_P (x 1 - x 5) e15a2_sw e15a2_R hsw
-    (hR_two F e15a2_sw e15a2_R 1 5 1 4 0 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e15a2_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e15a2_check
-  intro s hs
-  simp only [e15a2_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  rcases hs with rfl | rfl | rfl | rfl | rfl
-  · exact e15a2_dep0 F hS0
-  · exact e15a2_dep1 F
-  · exact e15a2_dep2 F
-  · exact e15a2_dep3 F
-  · exact e15a2_dep4 F
-
-
 /-! ### Cell `e02b`: line F012xF023 = edge view (x 0 - x 2), facings 0+0+----- (rep K1b_6, census cover 49) -/
 
 def e02b_P : Fin 5 → Fin 7 := ![0, 1, 2, 3, 5]
@@ -1738,45 +1418,6 @@ def e02b_R : List (SVC.Rim 9 5) :=
    { k := 4, c := ![1, 2, 3, 4], U := {0, 1, 2, 3}, Dn := {4, 5, 6, 8},
      sd := ![1, 0, 1, 0, 0, 0, 0, 0, 0] }]
 def e02b_D : List (Fin 5 → SignType) := [e02b_s0]
-
-theorem e02b_check : SVC.check s0x_S29 e02b_P e02b_sw [] e02b_D e02b_R = true := by
-  decide +kernel
-
-/-- **Single view `x 0 - x 2`** (line F012xF023). -/
-theorem lexAny_e02b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h1456 : ⟪F.N 5, x 0 - x 2⟫ < 0)
-    (h356 : ⟪F.N 8, x 0 - x 2⟫ < 0)
-    (hS0 : 0 < PlaneSide x 2 3 5 0 1)
-    (hgen : ∀ i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 0 - x 2⟫ ≠ ⟪x j, x 0 - x 2⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e02b_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e02b_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 0 - x 2⟫ = e02b_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_eq_zero_iff.mpr (edge_zero F 0 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 1 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 2 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 3 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 4 (by decide) (by decide))
-    · exact sign_neg h1456
-    · exact sign_neg (edge_neg F 6 (by decide) (by decide))
-    · exact sign_neg h356
-  have hP : ∀ i, e02b_P i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e02b_P := by decide
-  refine svc_local F e02b_P (x 0 - x 2) e02b_sw e02b_R hsw
-    (hR_two F e02b_sw e02b_R 0 2 0 3 1 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e02b_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e02b_check
-  intro s hs
-  simp only [e02b_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  subst hs
-  exact e02b_dep0 F hS0
-
 
 /-! ### Cell `e14b`: line F124xF1456 = edge view (x 1 - x 4), facings ++--00--- (rep K1b_25, census cover 29) -/
 
@@ -2152,52 +1793,6 @@ def e14b_R : List (SVC.Rim 9 6) :=
      sd := ![0, 0, 0, 0, 1, 1, 0, 0, 0] }]
 def e14b_D : List (Fin 6 → SignType) := [e14b_s0, e14b_s1, e14b_s2, e14b_s3, e14b_s4]
 
-theorem e14b_check : SVC.check s0x_S29 e14b_P e14b_sw [] e14b_D e14b_R = true := by
-  decide +kernel
-
-/-- **Single view `x 1 - x 4`** (line F124xF1456). -/
-theorem lexAny_e14b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h023 : ⟪F.N 2, x 1 - x 4⟫ < 0)
-    (h035 : ⟪F.N 3, x 1 - x 4⟫ < 0)
-    (h356 : ⟪F.N 8, x 1 - x 4⟫ < 0)
-    (hS0 : PlaneSide x 2 4 5 0 1 < 0)
-    (hS1 : PlaneSide x 2 4 6 0 1 < 0)
-    (hgen : ∀ i ∈ ({0, 1, 2, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 4⟫ ≠ ⟪x j, x 1 - x 4⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e14b_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 7, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e14b_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 1 - x 4⟫ = e14b_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_pos (edge_pos F 0 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 1 (by decide) (by decide))
-    · exact sign_neg h023
-    · exact sign_neg h035
-    · exact sign_eq_zero_iff.mpr (edge_zero F 4 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 5 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 6 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 7 (by decide) (by decide))
-    · exact sign_neg h356
-  have hP : ∀ i, e14b_P i ∈ ({0, 1, 2, 4, 5, 6} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e14b_P := by decide
-  refine svc_local F e14b_P (x 1 - x 4) e14b_sw e14b_R hsw
-    (hR_two F e14b_sw e14b_R 4 5 1 5 2 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e14b_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e14b_check
-  intro s hs
-  simp only [e14b_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  rcases hs with rfl | rfl | rfl | rfl | rfl
-  · exact e14b_dep0 F hS0
-  · exact e14b_dep1 F hS1
-  · exact e14b_dep2 F
-  · exact e14b_dep3 F
-  · exact e14b_dep4 F
-
-
 /-! ### Cell `e14b2`: line F124xF1456 = edge view (x 1 - x 4), facings ++++00--+ (rep K1b_2, census cover 40) -/
 
 def e14b2_P : Fin 6 → Fin 7 := ![1, 2, 3, 4, 5, 6]
@@ -2556,49 +2151,6 @@ def e14b2_R : List (SVC.Rim 9 6) :=
    { k := 4, c := ![1, 2, 5, 3], U := {2, 4, 5, 8}, Dn := {6, 7},
      sd := ![0, 0, 0, 0, 1, 1, 0, 0, 0] }]
 def e14b2_D : List (Fin 6 → SignType) := [e14b2_s0, e14b2_s1, e14b2_s2, e14b2_s3, e14b2_s4]
-
-theorem e14b2_check : SVC.check s0x_S29 e14b2_P e14b2_sw [] e14b2_D e14b2_R = true := by
-  decide +kernel
-
-/-- **Single view `x 1 - x 4`** (line F124xF1456). -/
-theorem lexAny_e14b2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h023 : 0 < ⟪F.N 2, x 1 - x 4⟫)
-    (h356 : 0 < ⟪F.N 8, x 1 - x 4⟫)
-    (hS0 : PlaneSide x 2 3 5 1 4 < 0)
-    (hgen : ∀ i ∈ ({1, 2, 3, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({1, 2, 3, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 4⟫ ≠ ⟪x j, x 1 - x 4⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e14b2_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 4, 5, 6, 7, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e14b2_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 1 - x 4⟫ = e14b2_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_pos (edge_pos F 0 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 1 (by decide) (by decide))
-    · exact sign_pos h023
-    · exact sign_eq_zero_iff.mpr (edge_zero F 4 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 5 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 6 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 7 (by decide) (by decide))
-    · exact sign_pos h356
-  have hP : ∀ i, e14b2_P i ∈ ({1, 2, 3, 4, 5, 6} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e14b2_P := by decide
-  refine svc_local F e14b2_P (x 1 - x 4) e14b2_sw e14b2_R hsw
-    (hR_two F e14b2_sw e14b2_R 4 5 1 5 2 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e14b2_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e14b2_check
-  intro s hs
-  simp only [e14b2_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  rcases hs with rfl | rfl | rfl | rfl | rfl
-  · exact e14b2_dep0 F hS0
-  · exact e14b2_dep1 F
-  · exact e14b2_dep2 F
-  · exact e14b2_dep3 F
-  · exact e14b2_dep4 F
-
 
 /-! ### Cell `e15a3`: line F015xF1456 = edge view (x 1 - x 5), facings +0+-+0+-- (rep K1aN_98, census cover 19) -/
 
@@ -2959,51 +2511,6 @@ def e15a3_R : List (SVC.Rim 9 6) :=
      sd := ![0, 1, 0, 0, 0, 1, 0, 0, 0] }]
 def e15a3_D : List (Fin 6 → SignType) := [e15a3_s0, e15a3_s1, e15a3_s2, e15a3_s3, e15a3_s4]
 
-theorem e15a3_check : SVC.check s0x_S29 e15a3_P e15a3_sw [] e15a3_D e15a3_R = true := by
-  decide +kernel
-
-/-- **Single view `x 1 - x 5`** (line F015xF1456). -/
-theorem lexAny_e15a3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h023 : 0 < ⟪F.N 2, x 1 - x 5⟫)
-    (h234 : 0 < ⟪F.N 6, x 1 - x 5⟫)
-    (h346 : ⟪F.N 7, x 1 - x 5⟫ < 0)
-    (hS0 : 0 < PlaneSide x 1 3 4 0 5)
-    (hgen : ∀ i ∈ ({0, 1, 3, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 3, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 5⟫ ≠ ⟪x j, x 1 - x 5⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e15a3_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 7, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e15a3_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 1 - x 5⟫ = e15a3_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_pos (edge_pos F 0 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 1 (by decide) (by decide))
-    · exact sign_pos h023
-    · exact sign_neg (edge_neg F 3 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 4 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 5 (by decide) (by decide))
-    · exact sign_pos h234
-    · exact sign_neg h346
-    · exact sign_neg (edge_neg F 8 (by decide) (by decide))
-  have hP : ∀ i, e15a3_P i ∈ ({0, 1, 3, 4, 5, 6} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e15a3_P := by decide
-  refine svc_local F e15a3_P (x 1 - x 5) e15a3_sw e15a3_R hsw
-    (hR_two F e15a3_sw e15a3_R 1 5 1 4 0 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e15a3_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e15a3_check
-  intro s hs
-  simp only [e15a3_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  rcases hs with rfl | rfl | rfl | rfl | rfl
-  · exact e15a3_dep0 F hS0
-  · exact e15a3_dep1 F
-  · exact e15a3_dep2 F
-  · exact e15a3_dep3 F
-  · exact e15a3_dep4 F
-
-
 /-! ### Cell `e14b3`: line F124xF1456 = edge view (x 1 - x 4), facings ++++00--- (rep K1b_20, census cover 61) -/
 
 def e14b3_P : Fin 6 → Fin 7 := ![1, 2, 3, 4, 5, 6]
@@ -3363,51 +2870,6 @@ def e14b3_R : List (SVC.Rim 9 6) :=
      sd := ![0, 0, 0, 0, 1, 1, 0, 0, 0] }]
 def e14b3_D : List (Fin 6 → SignType) := [e14b3_s0, e14b3_s1, e14b3_s2, e14b3_s3, e14b3_s4]
 
-theorem e14b3_check : SVC.check s0x_S29 e14b3_P e14b3_sw [] e14b3_D e14b3_R = true := by
-  decide +kernel
-
-/-- **Single view `x 1 - x 4`** (line F124xF1456). -/
-theorem lexAny_e14b3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h023 : 0 < ⟪F.N 2, x 1 - x 4⟫)
-    (h035 : 0 < ⟪F.N 3, x 1 - x 4⟫)
-    (h356 : ⟪F.N 8, x 1 - x 4⟫ < 0)
-    (hS0 : PlaneSide x 2 3 5 1 4 < 0)
-    (hgen : ∀ i ∈ ({1, 2, 3, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({1, 2, 3, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 4⟫ ≠ ⟪x j, x 1 - x 4⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e14b3_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 7, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e14b3_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 1 - x 4⟫ = e14b3_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_pos (edge_pos F 0 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 1 (by decide) (by decide))
-    · exact sign_pos h023
-    · exact sign_pos h035
-    · exact sign_eq_zero_iff.mpr (edge_zero F 4 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 5 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 6 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 7 (by decide) (by decide))
-    · exact sign_neg h356
-  have hP : ∀ i, e14b3_P i ∈ ({1, 2, 3, 4, 5, 6} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e14b3_P := by decide
-  refine svc_local F e14b3_P (x 1 - x 4) e14b3_sw e14b3_R hsw
-    (hR_two F e14b3_sw e14b3_R 4 5 1 5 2 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e14b3_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e14b3_check
-  intro s hs
-  simp only [e14b3_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  rcases hs with rfl | rfl | rfl | rfl | rfl
-  · exact e14b3_dep0 F hS0
-  · exact e14b3_dep1 F
-  · exact e14b3_dep2 F
-  · exact e14b3_dep3 F
-  · exact e14b3_dep4 F
-
-
 /-! ### Cell `e24a2`: line F124xF234 = edge view (x 2 - x 4), facings ++++0-0-- (rep K1aG_155, census cover 65) -/
 
 def e24a2_P : Fin 5 → Fin 7 := ![1, 2, 3, 4, 5]
@@ -3481,47 +2943,6 @@ def e24a2_R : List (SVC.Rim 9 5) :=
      sd := ![0, 0, 0, 0, 1, 0, 1, 0, 0] }]
 def e24a2_D : List (Fin 5 → SignType) := [e24a2_s0]
 
-theorem e24a2_check : SVC.check s0x_S29 e24a2_P e24a2_sw [] e24a2_D e24a2_R = true := by
-  decide +kernel
-
-/-- **Single view `x 2 - x 4`** (line F124xF234). -/
-theorem lexAny_e24a2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h015 : 0 < ⟪F.N 1, x 2 - x 4⟫)
-    (h035 : 0 < ⟪F.N 3, x 2 - x 4⟫)
-    (h356 : ⟪F.N 8, x 2 - x 4⟫ < 0)
-    (hS0 : 0 < PlaneSide x 2 3 5 1 4)
-    (hgen : ∀ i ∈ ({1, 2, 3, 4, 5} : Finset (Fin 7)), ∀ j ∈ ({1, 2, 3, 4, 5} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 2 - x 4⟫ ≠ ⟪x j, x 2 - x 4⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e24a2_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 7, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e24a2_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 2 - x 4⟫ = e24a2_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_pos (edge_pos F 0 (by decide) (by decide))
-    · exact sign_pos h015
-    · exact sign_pos (edge_pos F 2 (by decide) (by decide))
-    · exact sign_pos h035
-    · exact sign_eq_zero_iff.mpr (edge_zero F 4 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 5 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 6 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 7 (by decide) (by decide))
-    · exact sign_neg h356
-  have hP : ∀ i, e24a2_P i ∈ ({1, 2, 3, 4, 5} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e24a2_P := by decide
-  refine svc_local F e24a2_P (x 2 - x 4) e24a2_sw e24a2_R hsw
-    (hR_two F e24a2_sw e24a2_R 4 6 2 3 1 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e24a2_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e24a2_check
-  intro s hs
-  simp only [e24a2_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  subst hs
-  exact e24a2_dep0 F hS0
-
-
 /-! ### Cell `e05b2`: line F015xF035 = edge view (x 0 - x 5), facings +0+0+-+-- (rep K1b_42, census cover 13) -/
 
 def e05b2_P : Fin 5 → Fin 7 := ![0, 1, 3, 4, 5]
@@ -3594,47 +3015,6 @@ def e05b2_R : List (SVC.Rim 9 5) :=
    { k := 4, c := ![1, 3, 2, 4], U := {1, 3, 4, 6}, Dn := {5, 7, 8},
      sd := ![0, 1, 0, 1, 0, 0, 0, 0, 0] }]
 def e05b2_D : List (Fin 5 → SignType) := [e05b2_s0]
-
-theorem e05b2_check : SVC.check s0x_S29 e05b2_P e05b2_sw [] e05b2_D e05b2_R = true := by
-  decide +kernel
-
-/-- **Single view `x 0 - x 5`** (line F015xF035). -/
-theorem lexAny_e05b2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h124 : 0 < ⟪F.N 4, x 0 - x 5⟫)
-    (h234 : 0 < ⟪F.N 6, x 0 - x 5⟫)
-    (h346 : ⟪F.N 7, x 0 - x 5⟫ < 0)
-    (hS0 : PlaneSide x 1 3 4 0 5 < 0)
-    (hgen : ∀ i ∈ ({0, 1, 3, 4, 5} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 3, 4, 5} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 0 - x 5⟫ ≠ ⟪x j, x 0 - x 5⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e05b2_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 7, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e05b2_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 0 - x 5⟫ = e05b2_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_pos (edge_pos F 0 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 1 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 2 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 3 (by decide) (by decide))
-    · exact sign_pos h124
-    · exact sign_neg (edge_neg F 5 (by decide) (by decide))
-    · exact sign_pos h234
-    · exact sign_neg h346
-    · exact sign_neg (edge_neg F 8 (by decide) (by decide))
-  have hP : ∀ i, e05b2_P i ∈ ({0, 1, 3, 4, 5} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e05b2_P := by decide
-  refine svc_local F e05b2_P (x 0 - x 5) e05b2_sw e05b2_R hsw
-    (hR_two F e05b2_sw e05b2_R 1 3 0 3 1 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e05b2_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e05b2_check
-  intro s hs
-  simp only [e05b2_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  subst hs
-  exact e05b2_dep0 F hS0
-
 
 /-! ### Cell `e03a`: line F023xF035 = edge view (x 0 - x 3), facings ++00----- (rep K1aN_2, census cover 20) -/
 
@@ -3719,45 +3099,6 @@ def e03a_R : List (SVC.Rim 9 5) :=
      sd := ![0, 0, 1, 1, 0, 0, 0, 0, 0] }]
 def e03a_D : List (Fin 5 → SignType) := [e03a_s0]
 
-theorem e03a_check : SVC.check s0x_S29 e03a_P e03a_sw [] e03a_D e03a_R = true := by
-  decide +kernel
-
-/-- **Single view `x 0 - x 3`** (line F023xF035). -/
-theorem lexAny_e03a {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h124 : ⟪F.N 4, x 0 - x 3⟫ < 0)
-    (h1456 : ⟪F.N 5, x 0 - x 3⟫ < 0)
-    (hS0 : PlaneSide x 2 3 5 0 1 < 0)
-    (hgen : ∀ i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 0 - x 3⟫ ≠ ⟪x j, x 0 - x 3⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e03a_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e03a_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 0 - x 3⟫ = e03a_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_pos (edge_pos F 0 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 1 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 2 (by decide) (by decide))
-    · exact sign_eq_zero_iff.mpr (edge_zero F 3 (by decide) (by decide))
-    · exact sign_neg h124
-    · exact sign_neg h1456
-    · exact sign_neg (edge_neg F 6 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 8 (by decide) (by decide))
-  have hP : ∀ i, e03a_P i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e03a_P := by decide
-  refine svc_local F e03a_P (x 0 - x 3) e03a_sw e03a_R hsw
-    (hR_two F e03a_sw e03a_R 2 3 0 5 2 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e03a_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e03a_check
-  intro s hs
-  simp only [e03a_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  subst hs
-  exact e03a_dep0 F hS0
-
-
 /-! ### Cell `e23b`: line F023xF234 = edge view (x 2 - x 3), facings +-0-+-0-- (rep K1b_2, census cover 31) -/
 
 def e23b_P : Fin 5 → Fin 7 := ![0, 1, 2, 3, 4]
@@ -3840,45 +3181,6 @@ def e23b_R : List (SVC.Rim 9 5) :=
    { k := 4, c := ![0, 1, 4, 3], U := {0, 2, 4, 6}, Dn := {1, 3, 5, 7},
      sd := ![0, 0, 1, 0, 0, 0, 1, 0, 0] }]
 def e23b_D : List (Fin 5 → SignType) := [e23b_s0]
-
-theorem e23b_check : SVC.check s0x_S29 e23b_P e23b_sw [] e23b_D e23b_R = true := by
-  decide +kernel
-
-/-- **Single view `x 2 - x 3`** (line F023xF234). -/
-theorem lexAny_e23b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (h015 : ⟪F.N 1, x 2 - x 3⟫ < 0)
-    (h1456 : ⟪F.N 5, x 2 - x 3⟫ < 0)
-    (hS0 : 0 < PlaneSide x 1 3 4 0 2)
-    (hgen : ∀ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 2 - x 3⟫ ≠ ⟪x j, x 2 - x 3⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ e23b_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({0, 1, 2, 3, 4, 5, 6, 7} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ e23b_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, x 2 - x 3⟫ = e23b_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_pos (edge_pos F 0 (by decide) (by decide))
-    · exact sign_neg h015
-    · exact sign_eq_zero_iff.mpr (edge_zero F 2 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 3 (by decide) (by decide))
-    · exact sign_pos (edge_pos F 4 (by decide) (by decide))
-    · exact sign_neg h1456
-    · exact sign_eq_zero_iff.mpr (edge_zero F 6 (by decide) (by decide))
-    · exact sign_neg (edge_neg F 7 (by decide) (by decide))
-  have hP : ∀ i, e23b_P i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective e23b_P := by decide
-  refine svc_local F e23b_P (x 2 - x 3) e23b_sw e23b_R hsw
-    (hR_two F e23b_sw e23b_R 2 6 2 4 0 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) e23b_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) e23b_check
-  intro s hs
-  simp only [e23b_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  subst hs
-  exact e23b_dep0 F hS0
-
 
 /-! ### Cell `l1456x234`: line F1456xF234 (non-edge view), facings -----00++ (rep K1aN_104, census cover 49) -/
 
@@ -4093,49 +3395,6 @@ def l1456x234_R : List (SVC.Rim 9 5) :=
      sd := ![0, 0, 0, 0, 0, 1, -1, 0, 0] }]
 def l1456x234_D : List (Fin 5 → SignType) := [l1456x234_s0, l1456x234_s1, l1456x234_s2]
 
-theorem l1456x234_check : SVC.check s0x_S29 l1456x234_P l1456x234_sw [] l1456x234_D l1456x234_R = true := by
-  decide +kernel
-
-/-- **Single view `w`** (line F1456xF234). -/
-theorem lexAny_l1456x234 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (w : ℝ³) (h1456 : ⟪F.N 5, w⟫ = 0) (h234 : ⟪F.N 6, w⟫ = 0)
-    (h015 : ⟪F.N 1, w⟫ < 0)
-    (h035 : ⟪F.N 3, w⟫ < 0)
-    (h124 : ⟪F.N 4, w⟫ < 0)
-    (h346 : 0 < ⟪F.N 7, w⟫)
-    (h356 : 0 < ⟪F.N 8, w⟫)
-    (hgen : ∀ i ∈ ({1, 3, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({1, 3, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, w⟫ ≠ ⟪x j, w⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ l1456x234_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({1, 3, 4, 5, 6, 7, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ l1456x234_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, w⟫ = l1456x234_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_neg h015
-    · exact sign_neg h035
-    · exact sign_neg h124
-    · exact sign_eq_zero_iff.mpr h1456
-    · exact sign_eq_zero_iff.mpr h234
-    · exact sign_pos h346
-    · exact sign_pos h356
-  have hP : ∀ i, l1456x234_P i ∈ ({1, 3, 4, 5, 6} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective l1456x234_P := by decide
-  refine svc_local F l1456x234_P w l1456x234_sw l1456x234_R hsw
-    (hR_two F l1456x234_sw l1456x234_R 5 6 4 2 1 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) l1456x234_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) l1456x234_check
-  intro s hs
-  simp only [l1456x234_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  rcases hs with rfl | rfl | rfl
-  · exact l1456x234_dep0 F
-  · exact l1456x234_dep1 F
-  · exact l1456x234_dep2 F
-
-
 /-! ### Cell `l035x1456`: line F035xF1456 (non-edge view), facings ---0-0-++ (rep K1aN_58, census cover 48) -/
 
 def l035x1456_P : Fin 5 → Fin 7 := ![1, 3, 4, 5, 6]
@@ -4349,221 +3608,6 @@ def l035x1456_R : List (SVC.Rim 9 5) :=
      sd := ![0, 0, 0, -1, 0, 1, 0, 0, 0] }]
 def l035x1456_D : List (Fin 5 → SignType) := [l035x1456_s0, l035x1456_s1, l035x1456_s2]
 
-theorem l035x1456_check : SVC.check s0x_S29 l035x1456_P l035x1456_sw [] l035x1456_D l035x1456_R = true := by
-  decide +kernel
-
-/-- **Single view `w`** (line F035xF1456). -/
-theorem lexAny_l035x1456 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
-    (w : ℝ³) (h035 : ⟪F.N 3, w⟫ = 0) (h1456 : ⟪F.N 5, w⟫ = 0)
-    (h015 : ⟪F.N 1, w⟫ < 0)
-    (h124 : ⟪F.N 4, w⟫ < 0)
-    (h234 : ⟪F.N 6, w⟫ < 0)
-    (h346 : 0 < ⟪F.N 7, w⟫)
-    (h356 : 0 < ⟪F.N 8, w⟫)
-    (hgen : ∀ i ∈ ({1, 3, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({1, 3, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, w⟫ ≠ ⟪x j, w⟫) :
-    Gen.LexAny F := by
-  have hT : ∀ ρ ∈ l035x1456_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      t ∈ ({1, 3, 4, 5, 6, 7, 8} : Finset (Fin 9)) := by decide
-  have hsw : ∀ ρ ∈ l035x1456_R, ∀ t, t ∈ ρ.U ∨ t ∈ ρ.Dn →
-      SignType.sign ⟪F.N t, w⟫ = l035x1456_sw t := by
-    intro ρ hρ t ht
-    have ht' := hT ρ hρ t ht
-    clear ht hρ
-    fin_cases t <;> simp at ht'
-    · exact sign_neg h015
-    · exact sign_eq_zero_iff.mpr h035
-    · exact sign_neg h124
-    · exact sign_eq_zero_iff.mpr h1456
-    · exact sign_neg h234
-    · exact sign_pos h346
-    · exact sign_pos h356
-  have hP : ∀ i, l035x1456_P i ∈ ({1, 3, 4, 5, 6} : Finset (Fin 7)) := by decide
-  have hPi : Function.Injective l035x1456_P := by decide
-  refine svc_local F l035x1456_P w l035x1456_sw l035x1456_R hsw
-    (hR_two F l035x1456_sw l035x1456_R 3 5 5 1 0 (by decide) (by decide) (by decide) (by decide) (by decide)
-      (by decide) (by decide) (by decide))
-    [] (by simp) l035x1456_D ?_ (fun i j hij => hgen _ (hP i) _ (hP j) (hPi.ne hij)) l035x1456_check
-  intro s hs
-  simp only [l035x1456_D, List.mem_cons, List.not_mem_nil, or_false] at hs
-  rcases hs with rfl | rfl | rfl
-  · exact l035x1456_dep0 F
-  · exact l035x1456_dep1 F
-  · exact l035x1456_dep2 F
-
-
 /-! ### SINGLE29 cells in the normal form `NF29` -/
-
-/-- **K1b, view `x 0 - x 5`** (cell `e05b`). -/
-theorem lexAny29_K1b_e05 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : 0 < N.a2)
-    (h2 : ⟪(s0x_fac29 N.facets).N 4, x 0 - x 5⟫ < 0)
-    (h3 : ⟪(s0x_fac29 N.facets).N 6, x 0 - x 5⟫ < 0)
-    (h4 : ∀ i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 0 - x 5⟫ ≠ ⟪x j, x 0 - x 5⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e05b _ h2 h3 (ps23501_pos N h1) h4
-
-/-- **K1b, view `x 1 - x 2`** (cell `e12b`). -/
-theorem lexAny29_K1b_e12 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : N.b0 < 0)
-    (h2 : 0 < ⟪(s0x_fac29 N.facets).N 3, x 1 - x 2⟫)
-    (h3 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 1 - x 2⟫)
-    (h4 : ∀ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 2⟫ ≠ ⟪x j, x 1 - x 2⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e12b _ h2 h3 (ps13402_pos N h1) h4
-
-/-- **K1a, view `x 0 - x 2`** (cell `e02a`). -/
-theorem lexAny29_K1a_e02 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : 0 < N.b0)
-    (h2 : 0 < ⟪(s0x_fac29 N.facets).N 5, x 0 - x 2⟫)
-    (h3 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 0 - x 2⟫)
-    (h4 : ∀ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 0 - x 2⟫ ≠ ⟪x j, x 0 - x 2⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e02a _ h2 h3 (ps13402_neg N h1) h4
-
-/-- **K1a, view `x 1 - x 5`** (cell `e15a`). -/
-theorem lexAny29_K1a_e15 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : N.V < 0)
-    (h2 : ⟪(s0x_fac29 N.facets).N 2, x 1 - x 5⟫ < 0)
-    (h3 : ⟪(s0x_fac29 N.facets).N 6, x 1 - x 5⟫ < 0)
-    (h4 : ⟪(s0x_fac29 N.facets).N 7, x 1 - x 5⟫ < 0)
-    (h5 : 0 < PlaneSide x 2 5 6 0 1)
-    (h6 : ∀ i ∈ ({0, 1, 2, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 5⟫ ≠ ⟪x j, x 1 - x 5⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e15a _ h2 h3 h4 (ps24501_pos N h1) h5 h6
-
-/-- **K1a, view `x 1 - x 5`** (cell `e15a2`). -/
-theorem lexAny29_K1a_e15_2 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : 0 < N.b0)
-    (h2 : 0 < ⟪(s0x_fac29 N.facets).N 2, x 1 - x 5⟫)
-    (h3 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 1 - x 5⟫)
-    (h4 : ∀ i ∈ ({0, 1, 3, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 3, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 5⟫ ≠ ⟪x j, x 1 - x 5⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e15a2 _ h2 h3 (ps13405_pos N h1) h4
-
-/-- **K1b, view `x 0 - x 2`** (cell `e02b`). -/
-theorem lexAny29_K1b_e02 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : 0 < N.a2)
-    (h2 : ⟪(s0x_fac29 N.facets).N 5, x 0 - x 2⟫ < 0)
-    (h3 : ⟪(s0x_fac29 N.facets).N 8, x 0 - x 2⟫ < 0)
-    (h4 : ∀ i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 0 - x 2⟫ ≠ ⟪x j, x 0 - x 2⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e02b _ h2 h3 (ps23501_pos N h1) h4
-
-/-- **K1b, view `x 1 - x 4`** (cell `e14b`). -/
-theorem lexAny29_K1b_e14 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : 0 < N.V)
-    (h2 : ⟪(s0x_fac29 N.facets).N 2, x 1 - x 4⟫ < 0)
-    (h3 : ⟪(s0x_fac29 N.facets).N 3, x 1 - x 4⟫ < 0)
-    (h4 : ⟪(s0x_fac29 N.facets).N 8, x 1 - x 4⟫ < 0)
-    (h5 : PlaneSide x 2 4 6 0 1 < 0)
-    (h6 : ∀ i ∈ ({0, 1, 2, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 4⟫ ≠ ⟪x j, x 1 - x 4⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e14b _ h2 h3 h4 (ps24501_neg N h1) h5 h6
-
-/-- **K1b, view `x 1 - x 4`** (cell `e14b2`). -/
-theorem lexAny29_K1b_e14_2 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : 0 < N.a2)
-    (h2 : 0 < ⟪(s0x_fac29 N.facets).N 2, x 1 - x 4⟫)
-    (h3 : 0 < ⟪(s0x_fac29 N.facets).N 8, x 1 - x 4⟫)
-    (h4 : ∀ i ∈ ({1, 2, 3, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({1, 2, 3, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 4⟫ ≠ ⟪x j, x 1 - x 4⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e14b2 _ h2 h3 (ps23514_neg N h1) h4
-
-/-- **K1a, view `x 1 - x 5`** (cell `e15a3`). -/
-theorem lexAny29_K1a_e15_3 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : 0 < N.b0)
-    (h2 : 0 < ⟪(s0x_fac29 N.facets).N 2, x 1 - x 5⟫)
-    (h3 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 1 - x 5⟫)
-    (h4 : ⟪(s0x_fac29 N.facets).N 7, x 1 - x 5⟫ < 0)
-    (h5 : ∀ i ∈ ({0, 1, 3, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 3, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 5⟫ ≠ ⟪x j, x 1 - x 5⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e15a3 _ h2 h3 h4 (ps13405_pos N h1) h5
-
-/-- **K1b, view `x 1 - x 4`** (cell `e14b3`). -/
-theorem lexAny29_K1b_e14_3 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : 0 < N.a2)
-    (h2 : 0 < ⟪(s0x_fac29 N.facets).N 2, x 1 - x 4⟫)
-    (h3 : 0 < ⟪(s0x_fac29 N.facets).N 3, x 1 - x 4⟫)
-    (h4 : ⟪(s0x_fac29 N.facets).N 8, x 1 - x 4⟫ < 0)
-    (h5 : ∀ i ∈ ({1, 2, 3, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({1, 2, 3, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 1 - x 4⟫ ≠ ⟪x j, x 1 - x 4⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e14b3 _ h2 h3 h4 (ps23514_neg N h1) h5
-
-/-- **K1a, view `x 2 - x 4`** (cell `e24a2`). -/
-theorem lexAny29_K1a_e24_2 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : N.a2 < 0)
-    (h2 : 0 < ⟪(s0x_fac29 N.facets).N 1, x 2 - x 4⟫)
-    (h3 : 0 < ⟪(s0x_fac29 N.facets).N 3, x 2 - x 4⟫)
-    (h4 : ⟪(s0x_fac29 N.facets).N 8, x 2 - x 4⟫ < 0)
-    (h5 : ∀ i ∈ ({1, 2, 3, 4, 5} : Finset (Fin 7)), ∀ j ∈ ({1, 2, 3, 4, 5} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 2 - x 4⟫ ≠ ⟪x j, x 2 - x 4⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e24a2 _ h2 h3 h4 (ps23514_pos N h1) h5
-
-/-- **K1b, view `x 0 - x 5`** (cell `e05b2`). -/
-theorem lexAny29_K1b_e05_2 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : N.b0 < 0)
-    (h2 : 0 < ⟪(s0x_fac29 N.facets).N 4, x 0 - x 5⟫)
-    (h3 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 0 - x 5⟫)
-    (h4 : ⟪(s0x_fac29 N.facets).N 7, x 0 - x 5⟫ < 0)
-    (h5 : ∀ i ∈ ({0, 1, 3, 4, 5} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 3, 4, 5} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 0 - x 5⟫ ≠ ⟪x j, x 0 - x 5⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e05b2 _ h2 h3 h4 (ps13405_neg N h1) h5
-
-/-- **K1a, view `x 0 - x 3`** (cell `e03a`). -/
-theorem lexAny29_K1a_e03 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : N.a2 < 0)
-    (h2 : ⟪(s0x_fac29 N.facets).N 4, x 0 - x 3⟫ < 0)
-    (h3 : ⟪(s0x_fac29 N.facets).N 5, x 0 - x 3⟫ < 0)
-    (h4 : ∀ i ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 5} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 0 - x 3⟫ ≠ ⟪x j, x 0 - x 3⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e03a _ h2 h3 (ps23501_neg N h1) h4
-
-/-- **K1b, view `x 2 - x 3`** (cell `e23b`). -/
-theorem lexAny29_K1b_e23 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : N.b0 < 0)
-    (h2 : ⟪(s0x_fac29 N.facets).N 1, x 2 - x 3⟫ < 0)
-    (h3 : ⟪(s0x_fac29 N.facets).N 5, x 2 - x 3⟫ < 0)
-    (h4 : ∀ i ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)), ∀ j ∈ ({0, 1, 2, 3, 4} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, x 2 - x 3⟫ ≠ ⟪x j, x 2 - x 3⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_e23b _ h2 h3 (ps13402_pos N h1) h4
-
-/-- **NF29, view `cross N1456 N234`** (cell `l1456x234`). -/
-theorem lexAny29_l1456x234 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : ⟪(s0x_fac29 N.facets).N 1, lv29 N 5 6⟫ < 0)
-    (h2 : ⟪(s0x_fac29 N.facets).N 3, lv29 N 5 6⟫ < 0)
-    (h3 : ⟪(s0x_fac29 N.facets).N 4, lv29 N 5 6⟫ < 0)
-    (h4 : 0 < ⟪(s0x_fac29 N.facets).N 7, lv29 N 5 6⟫)
-    (h5 : 0 < ⟪(s0x_fac29 N.facets).N 8, lv29 N 5 6⟫)
-    (h6 : ∀ i ∈ ({1, 3, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({1, 3, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, lv29 N 5 6⟫ ≠ ⟪x j, lv29 N 5 6⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_l1456x234 _ _ (by rw [real_inner_comm]; exact Minimality.inner_cross_left _ _) (by rw [real_inner_comm]; exact Minimality.inner_cross_right _ _) h1 h2 h3 h4 h5 h6
-
-/-- **NF29, view `cross N035 N1456`** (cell `l035x1456`). -/
-theorem lexAny29_l035x1456 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (h1 : ⟪(s0x_fac29 N.facets).N 1, lv29 N 3 5⟫ < 0)
-    (h2 : ⟪(s0x_fac29 N.facets).N 4, lv29 N 3 5⟫ < 0)
-    (h3 : ⟪(s0x_fac29 N.facets).N 6, lv29 N 3 5⟫ < 0)
-    (h4 : 0 < ⟪(s0x_fac29 N.facets).N 7, lv29 N 3 5⟫)
-    (h5 : 0 < ⟪(s0x_fac29 N.facets).N 8, lv29 N 3 5⟫)
-    (h6 : ∀ i ∈ ({1, 3, 4, 5, 6} : Finset (Fin 7)), ∀ j ∈ ({1, 3, 4, 5, 6} : Finset (Fin 7)),
-      i ≠ j → ⟪x i, lv29 N 3 5⟫ ≠ ⟪x j, lv29 N 3 5⟫) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_l035x1456 _ _ (by rw [real_inner_comm]; exact Minimality.inner_cross_left _ _) (by rw [real_inner_comm]; exact Minimality.inner_cross_right _ _) h1 h2 h3 h4 h5 h6
 
 end Minimality.PL29

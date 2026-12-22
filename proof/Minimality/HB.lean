@@ -60,17 +60,4 @@ theorem hB_of_core {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     have e2 : frameY x 1 0 2 6 5 2 = oblX6 x 5 := y52
     rw [e0, e1, e2] at this; exact this
 
-theorem res236W_of' (B : Wire60.BoxP)
-    (hK3 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t → B x F →
-      Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 → U36g.Residue236 F → ∀ Z : ℝ³,
-      ⟪x 0 - x 1, Z⟫ = (1 - oblX2 x 5 - oblX6 x 5) / oblX0 x 5 → ⟪x 2 - x 1, Z⟫ = 1 →
-      ⟪x 6 - x 1, Z⟫ = 1 → ⟪F.N 5, Z⟫ < 0 → False)
-    (hRem : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t → B x F →
-      Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 → U36g.Residue236 F → 0 ≤ ⟪F.N 3, V126 x⟫ → ∀ Z : ℝ³,
-      ⟪x 0 - x 1, Z⟫ = max ((1 - oblX2 x 4 - oblX6 x 4) / oblX0 x 4)
-        ((1 - oblX2 x 5 - oblX6 x 5) / oblX0 x 5) → ⟪x 2 - x 1, Z⟫ = 1 → ⟪x 6 - x 1, Z⟫ = 1 →
-      (⟪F.N 5, Z⟫ < 0 ∨ 0 ≤ ⟪F.N 3, Z⟫) → False) :
-    Wire60.Res236W B :=
-  A46b.res236W_of B (fun _ _ _ _ hCR _ hq hr _ => hB_of_core hCR hq hr) hK3 hRem
-
 end Minimality.HB

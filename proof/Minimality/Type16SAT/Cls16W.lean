@@ -121,35 +121,4 @@ def Cls16ClosedW (x : Fin 7 → ℝ³) : Prop :=
   ∨ Vec16 0 1 (-1) (-1) x
   ∨ Vec16 0 (-1) (-1) 1 x
 
-/-- **Type 16, the walls, from the nine core theorems.** -/
-theorem isRupert_cls3w_of
-    (hPPPZ : Core16W 1 1 1 0)
-    (hPPZP : Core16W 1 1 0 1)
-    (hPZPP : Core16W 1 0 1 1)
-    (hZPPP : Core16W 0 1 1 1)
-    (hPMZP : Core16W 1 (-1) 0 1)
-    (hZPPM : Core16W 0 1 1 (-1))
-    (hPPZM : Core16W 1 1 0 (-1))
-    (hZPMP : Core16W 0 1 (-1) 1)
-    (hZPMM : Core16W 0 1 (-1) (-1))
-    {x : Fin 7 → ℝ³} (T : Type16 x) (h : Cls16ClosedW x) : IsRupert (univ.image x) := by
-  simp only [Cls16ClosedW] at h
-  rcases h with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
-  · exact rupert_wall hPPPZ T h
-  · exact rupert_wall_sigma hPPPZ T h (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact rupert_wall hPPZP T h
-  · exact rupert_wall_sigma hPPZP T h (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact rupert_wall hPZPP T h
-  · exact rupert_wall_sigma hPZPP T h (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact rupert_wall hZPPP T h
-  · exact rupert_wall hPMZP T h
-  · exact rupert_wall_sigma hPMZP T h (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact rupert_wall hZPPM T h
-  · exact rupert_wall_sigma hZPPM T h (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact rupert_wall hPPZM T h
-  · exact rupert_wall_sigma hPPZM T h (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact rupert_wall hZPMP T h
-  · exact rupert_wall hZPMM T h
-  · exact rupert_wall_sigma hZPMM T h (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-
 end Minimality.H16.SAT

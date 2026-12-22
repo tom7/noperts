@@ -694,29 +694,4 @@ theorem not_cellT3_of_genResid (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x)
 
 /-! ### Satisfiability (raw shape coordinates `(a0, b0, h0, a2, b2, h2, s, t)`; `NFShape` of the template) -/
 
-theorem sat_cellT0 : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧
-    1 < t ∧ 0 < (t - 1) * (h0 * a2 - h2 * a0) + s * (h2 * b0 - h0 * b2) ∧
-    0 < (t - 1) * (a2 * (1 - h0) - a0 * (1 - h2)) + s * (b0 * (1 - h2) - b2 * (1 - h0)) ∧
-    s * (-b2) < (t - 1) * (1 - a2 - h2) :=
-  ⟨-37/256, 785/4096, 299/2048, -5/4096, -1/8, 229/512, 335/512, 11853/4096, by
-    unfold NFShape; norm_num⟩
-
-theorem sat_cellT1 : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧ 0 < b0 ∧
-    0 < a2 * (1 - h0) - a0 * (1 - h2) ∧ 0 < 1 - a2 - h2 ∧ s < 1 ∧ h0 ≤ 1 :=
-  ⟨-37/256, 785/4096, 299/2048, -5/4096, -1/8, 229/512, 335/512, 11853/4096, by
-    unfold NFShape; norm_num⟩
-
-theorem sat_cellT2 : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧
-    a2 < 0 ∧ h0 < h2 ∧ h2 ≤ 1 ∧ (t - 1) * (h0 * a2 - h2 * a0) + s * (h2 * b0 - h0 * b2) < 0 ∧
-    -a2 < s * h2 ∧ -a2 * t < s * (-b2) ∧
-    0 < t * (h0 * a2 - h2 * a0) + (s - 1) * (h2 * b0 - h0 * b2) :=
-  ⟨-1581/512, 375/512, 75/512, -831/2048, -751/4096, 1513/2048, 3/2, 1141/4096, by
-    unfold NFShape; norm_num⟩
-
-theorem sat_cellT3 : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧ 0 < b0 ∧
-    1 < s ∧ 1 < t ∧ h0 ≤ 1 ∧ a0 + h0 * s < 0 ∧ 0 < t3E2r a0 b0 h0 a2 b2 h2 s t ∧
-    0 < t3E3r a0 b0 h0 s t ∧ 0 < t3E4r a0 h0 b2 h2 s t :=
-  ⟨-733/512, 19/32, 57/2048, -343/256, -263/2048, 13/256, 623/256, 2793/2048, by
-    unfold NFShape t3E2r t3E3r t3E4r; norm_num⟩
-
 end Minimality.H29

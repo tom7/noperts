@@ -49,18 +49,6 @@ theorem chamberQ_depth5_pos_of_not_lexAny (N : NF29 x) (hc : ChamberQCell N)
   have hP4 : 0 < N.P4 := by simpa [NF29.P4, mul_comm] using N.hF5
   exact hsum.elim And.right (fun h => (not_lt_of_ge hP4.le h.1).elim)
 
-/-- Size reduction for the handover: only the negative axis-4 sector
-can survive on the common shape subregion with a nonnegative axis-4 coefficient. -/
-theorem chamber_residual_axis4 (N : NF29 x) (h : Hole29R13 x N)
-    (hc : GramCutoffCell N) (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
-    (h21 : 1 < N.h2) (h02 : N.h0 ≤ N.h2) (hcell : ChamberQCell N)
-    (hw : ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ chamberTransverse N = s • (x 4 - x 6) + t • (x 5 - x 6))
-    (h4 : 0 ≤ chamberQAxis4 N) :
-    ⟪chamberQView N, x 4 - x 6⟫ < 0 := by
-  have h5 := chamberQ_depth5_pos_of_not_lexAny N hcell h4
-    (hole29_of_hole29R7 h.1.1.1).2.2.2.2.2.1
-  exact lt_of_not_ge fun h4' => h.2 hc hf ⟨h21, h02, hcell, hw, h4', h5.le, Or.inr h5⟩
-
 /-- Record the forced positive depth on the quad chamber. -/
 def Hole29R14 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
   Hole29R13 x N ∧ (ChamberQCell N → 0 ≤ chamberQAxis4 N →

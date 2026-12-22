@@ -24,7 +24,6 @@ covers a case split on facet signs (each choice gets its own cell and rim); a we
 `[[(t, l, .pos)], [(t, l, .zero)]]`.
 -/
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -87,41 +86,6 @@ def cellsOK (L : Fin 3 → Lev) (ffs : List (List (List FacFact))) (rf : List (L
     (lf : List (Fin 9 × Bool)) (lr : List (List (Fin 7 × Fin 7))) : Bool :=
   (choices ffs).all fun ch => cellAutoOK L ch.flatten rf lf lr
 
-/-- Diagnostics for `#eval` while writing a letter: per choice, the up facets, the down facets, the computed rim,
-and the results of the cell check and of the rim check. -/
-def cellsDiag (L : Fin 3 → Lev) (ffs : List (List (List FacFact))) (rf : List (List RimAtom))
-    (lf : List (Fin 9 × Bool)) (lr : List (List (Fin 7 × Fin 7))) :
-    List (List (Fin 9) × List (Fin 9) × List (Fin 7) × Bool × Bool) :=
-  (choices ffs).map fun ch =>
-    let ff := ch.flatten
-    let r := rimOf (upB L ff lf) (dnB L ff lf)
-    ((List.finRange 9).filter (upB L ff lf), (List.finRange 9).filter (dnB L ff lf), r,
-      cellOK L (listCyc r) (finOf (upB L ff lf)) (finOf (dnB L ff lf)) ff lf, rimOK L (listCyc r) rf lr)
-
-/-- Fact lint for `#eval`: the indices of the facet groups, rim level clauses and lex rim clauses that can be
-dropped with `cellsOK` still true (each tested alone). -/
-def cellsLint (L : Fin 3 → Lev) (ffs : List (List (List FacFact))) (rf : List (List RimAtom))
-    (lf : List (Fin 9 × Bool)) (lr : List (List (Fin 7 × Fin 7))) : List ℕ × List ℕ × List ℕ :=
-  ((List.range ffs.length).filter fun i => cellsOK L (ffs.eraseIdx i) rf lf lr,
-   (List.range rf.length).filter fun i => cellsOK L ffs (rf.eraseIdx i) lf lr,
-   (List.range lr.length).filter fun i => cellsOK L ffs rf lf (lr.eraseIdx i))
-
-/-- Greedy drop (left to right) of items of `l` keeping `ok` true: the kept indices. -/
-def greedyKeep {α : Type} (ok : List α → Bool) (l : List α) : List ℕ :=
-  ((List.range l.length).foldl (fun (keep : List ℕ) i =>
-    let keep' := keep.erase i
-    if ok (keep'.filterMap fun j => l[j]?) then keep' else keep) (List.range l.length))
-
-/-- Greedy joint lint for `#eval`: kept facet groups, then kept rim level clauses, then kept lex rim clauses
-(each pass with the earlier drops applied). -/
-def cellsMin (L : Fin 3 → Lev) (ffs : List (List (List FacFact))) (rf : List (List RimAtom))
-    (lf : List (Fin 9 × Bool)) (lr : List (List (Fin 7 × Fin 7))) : List ℕ × List ℕ × List ℕ :=
-  let kf := greedyKeep (fun f => cellsOK L f rf lf lr) ffs
-  let ffs' := kf.filterMap fun j => ffs[j]?
-  let kr := greedyKeep (fun r => cellsOK L ffs' r lf lr) rf
-  let rf' := kr.filterMap fun j => rf[j]?
-  (kf, kr, greedyKeep (fun q => cellsOK L ffs' rf' lf q) lr)
-
 /-! ## Soundness -/
 
 theorem allP_of_forall {α : Type} {P : α → Prop} : ∀ {l : List α}, (∀ a ∈ l, P a) → AllP P l
@@ -148,11 +112,5 @@ theorem lexAny_of_cells (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3
   obtain ⟨ch, hch, hall⟩ := exists_choice hff.forall
   exact lexAny_of_view F L fr _ _ _ ch.flatten (facFacts_flatten F L fr hall) rf hrf lf hlf lr hlr
     (List.all_eq_true.1 hok ch hch)
-
-/-- A weak facet sign as an alternative group `[[(t, l, .pos)], [(t, l, .zero)]]`. -/
-theorem alt_nonneg {a : ℝ} (h : 0 ≤ a) : 0 < a ∨ a = 0 := h.lt_or_eq.imp id Eq.symm
-
-/-- A weak facet sign as an alternative group `[[(t, l, .neg)], [(t, l, .zero)]]`. -/
-theorem alt_nonpos {a : ℝ} (h : a ≤ 0) : a < 0 ∨ a = 0 := h.lt_or_eq
 
 end Minimality.T24.ViewCell

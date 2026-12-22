@@ -98,20 +98,6 @@ theorem tailK2_sum (a p r c : ℝ) (hD : 0 < a * (1 - r) - p * (1 - c)) (hA : 0 
   have := (pos_iff_pos_of_mul_pos h3).1 ha
   linarith
 
-/-- `hd5 = b(1-r) + P c + (1-r) k` with `P = p + q + r - 1`, `k = a + c - 1`; also `= hN + sg4 - A`,
-`hN = (q-1) c + r (1-b)`, `sg4 = a + b + c - 1`. -/
-theorem tailK2_hd5_id (p q r a b c : ℝ) :
-    b * (1 - r) + (p + q + r - 1) * c + (1 - r) * (a + c - 1) =
-      ((q - 1) * c + r * (1 - b)) + (a + b + c - 1) - (r * a - p * c) := by ring
-
-theorem tailK2_hd5 (p q r a b c : ℝ) (hb : 0 < b) (hc : 0 < c) (hr : r < 1)
-    (hk : 0 < a + c - 1) (hP : 0 < p + q + r - 1) :
-    0 < b * (1 - r) + (p + q + r - 1) * c + (1 - r) * (a + c - 1) := by
-  have h1 : 0 < b * (1 - r) := mul_pos hb (by linarith)
-  have h2 : 0 < (p + q + r - 1) * c := mul_pos hP hc
-  have h3 : 0 < (1 - r) * (a + c - 1) := mul_pos (by linarith) hk
-  linarith
-
 /-- `k S3 = b A + p b3 + (-g)(A + D)`, `S3 = a(q-1) + p(1-b)`, `b3 = q k - b (p + r - 1)`,
 `g = b (p + r) - k (q - 1)`, `k = a + c - 1`. -/
 theorem tailK2_S3_id (p q r a b c : ℝ) :
@@ -137,27 +123,6 @@ theorem tailK2_S3 (p q r a b c : ℝ) (hp : 0 < p) (hb : 0 < b) (hk : 0 < a + c 
 `G = (4, 4, 1; g01 = -1/10, g02 = -1/5, g12 = -3/10)`: every hypothesis of `tailK2_f1'`, `tailK2_pa`,
 `tailK2_sum`, `tailK2_S3`, `tailK2_hd5` holds (D = 69/200, A = 101/200, g = -9/50, rows 81/1000,
 39/100, 97/500) and the conclusions are non-vacuous. -/
-
-theorem f1'_example :
-    0 < bil 4 4 1 (-1/10) (-1/5) (-3/10) (3/20) (3 - 1) (11/20) 1 0 (-1) ∧
-    (3/20 : ℝ) < 1 ∧ (3/20 : ℝ) + 11/20 < 1 + 3/10 ∧
-    0 < (1 : ℝ) * (3 - 1) + 3/20 * (1 - 3/5) := by
-  refine ⟨?_, by norm_num, by norm_num, by norm_num⟩
-  have := tailK2_f1' (3/20) 3 (11/20) 1 (3/5) (3/10) 4 4 1 (-1/10) (-1/5) (-3/10)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by unfold bil; norm_num) (by unfold bil; norm_num)
-    (by norm_num) (by norm_num) (by unfold bil; norm_num)
-  exact this
-
-theorem f1'_example_rest :
-    (3/20 : ℝ) < 1 ∧ (3/20 : ℝ) + 11/20 < 1 + 3/10 ∧
-    0 < (1 : ℝ) * (3 - 1) + 3/20 * (1 - 3/5) := by
-  refine ⟨tailK2_pa 1 (3/20) (11/20) (3/10) (by norm_num) (by norm_num),
-    tailK2_sum 1 (3/20) (11/20) (3/10) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num), ?_⟩
-  have := tailK2_S3 (3/20) 3 (11/20) 1 (3/5) (3/10) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  linarith
 
 /-! ### x level -/
 

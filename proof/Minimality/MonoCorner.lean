@@ -4,7 +4,6 @@ public import Minimality.RimCellClosed
 public import Minimality.SlideDS
 public import Minimality.Type24SAT.Facets24
 public import Minimality.Sym24Transport
-public import Minimality.EdgeLeaf
 
 
 /-!

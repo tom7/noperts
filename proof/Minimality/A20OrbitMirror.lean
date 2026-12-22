@@ -35,9 +35,6 @@ theorem ob1_comp_pi24 (hO : OB1 x) : OB1 (x ∘ pi24) := by
   rw [real_inner_comm]
   exact hO.2.2
 
-theorem ob1_iff_pi24 (x : Fin 7 → ℝ³) : OB1 (x ∘ pi24) ↔ OB1 x :=
-  ⟨fun h => by simpa [Function.comp_def, pi24_pi24] using ob1_comp_pi24 h, ob1_comp_pi24⟩
-
 theorem oblX6_pi24_3 (x : Fin 7 → ℝ³) : oblX6 (x ∘ pi24) 3 = oblX2 x 3 := by
   rw [oblX6_comp_pi24]; rfl
 
@@ -98,12 +95,6 @@ theorem holeRows_comp_pi24 (F : S0xFac 9 s0x_S24 x) (hR : LC126Red.HoleRows x) :
   · rw [g00, g22, g02, hω]; exact r0
   · rw [c50, c51, c52, g00, g22, g01, g02, g12, hω]
     linarith
-
-theorem holeRows_iff_pi24 (F : S0xFac 9 s0x_S24 x) :
-    LC126Red.HoleRows (x ∘ pi24) ↔ LC126Red.HoleRows x :=
-  ⟨fun h => by
-    simpa [Function.comp_def, pi24_pi24] using holeRows_comp_pi24 (sym24 F) h,
-   holeRows_comp_pi24 F⟩
 
 /-! ### 2. `footVec` symmetry and `Residue236` under `pi24` -/
 
@@ -183,6 +174,5 @@ theorem a20_lexAny_mirror' (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.
   · rw [sym24_N, show sig24 2 = 4 by decide, hV]; exact h4
   · rw [sym24_N, show sig24 4 = 2 by decide, hV]; exact h2
   · rw [a20View_sym24]; exact h3
-
 
 end Minimality.A20Mirror

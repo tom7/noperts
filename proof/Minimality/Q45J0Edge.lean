@@ -209,14 +209,6 @@ theorem s2_opp_of (p : ZMod 4 → ℝ³) (b d : ℝ³)
     · rw [show (2 : ZMod 4) + 2 = 0 from rfl, neg 2 0 b, neg 2 0 d, neg_ne_zero, neg_ne_zero]; exact c02
     · rw [show (3 : ZMod 4) + 2 = 1 from rfl, neg 3 1 b, neg 3 1 d, neg_ne_zero, neg_ne_zero]; exact c13
 
-theorem eventually_adj_quad (p : ZMod 4 → ℝ³) (b d : ℝ³)
-    (h : ∀ i : ZMod 4, ⟪p i - p (i + 1), b⟫ ≠ 0 ∨ ⟪p i - p (i + 1), d⟫ ≠ 0) :
-    ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ i : ZMod 4, ⟪p i, b + ε • d⟫ ≠ ⟪p (i + 1), b + ε • d⟫ := by
-  refine eventually_all.mpr fun i => ?_
-  filter_upwards [eventually_ne_affine_or (h i)] with ε hε heq
-  apply hε
-  rw [← sub_eq_zero.mpr heq, ← inner_sub_left, inner_add_right, real_inner_smul_right]
-
 /-- Core of `q45_Kplus_s_le_one` (no far-vertex hypotheses `hS3`, `hS4`): the J0 chord data.  The branch sign may
 also vanish on the wall `a5 = 1` if `⟪N5, x 4 - x 0⟫ < 0` (the views `e5 + ε e4` still have `⟪N5, ·⟫ < 0`).
  **Leaf K+ (Subcase s ≤ 1, E5 = e5)**:

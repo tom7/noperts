@@ -315,48 +315,6 @@ lemma rho2_mem_closure_cellSet_ge {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H :
   obtain ⟨h1, h2, h3, h4, _⟩ := lam2_ge_core H hw hr1 hXi2 hLam2 hOm12
   exact ⟨h1, h2, h3, h4⟩
 
-/-- Mirrored `pstar_ge` at `Lam_2 ≥ 0`: `ρ = rho2 Y`, `σ = Y 0 - Y 2`, cycle `(0, 2, 3, 4)`. -/
-theorem pstar_lam2_ge_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hw : 0 < Y 3 1 + Y 3 2 - 1) (hr1 : 1 < Y 3 2)
-    (hXi2 : 0 < (Matrix.of ![Y 6 - Y 0, Y 4 - Y 0, rho2 Y]).det)
-    (hLam2 : 0 ≤ (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, rho2 Y]).det)
-    (hOm12 : 0 < (Matrix.of ![Y 1 - Y 4, Y 3 - Y 4, rho2 Y]).det)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
-    0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 2)) ⬝ᵥ rho2 Y := by
-  obtain ⟨hy_inj, hy_mem, _, hρ, hσ, _, _⟩ := lam2_ge_core H hw hr1 hXi2 hLam2 hOm12
-  by_contra hlt; push Not at hlt
-  exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0234 Y)
-    hy_inj (Finset.univ.image Y) hy_mem hρ hσ hlt)
-
-/-- Mirrored `r2_ge` at `Lam_2 ≥ 0`: `ρ = rho2 Y`, `σ = Y 0 - Y 4`, cycle `(0, 2, 3, 4)`. -/
-theorem r2_lam2_ge_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hw : 0 < Y 3 1 + Y 3 2 - 1) (hr1 : 1 < Y 3 2)
-    (hXi2 : 0 < (Matrix.of ![Y 6 - Y 0, Y 4 - Y 0, rho2 Y]).det)
-    (hLam2 : 0 ≤ (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, rho2 Y]).det)
-    (hOm12 : 0 < (Matrix.of ![Y 1 - Y 4, Y 3 - Y 4, rho2 Y]).det)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
-    0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 4)) ⬝ᵥ rho2 Y := by
-  obtain ⟨hy_inj, hy_mem, _, hρ, _, hσ, _⟩ := lam2_ge_core H hw hr1 hXi2 hLam2 hOm12
-  by_contra hlt; push Not at hlt
-  exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0234 Y)
-    hy_inj (Finset.univ.image Y) hy_mem hρ hσ hlt)
-
-/-- Mirrored `pstar36_ge` at `Lam_2 ≥ 0`: `ρ = rho2 Y`, `σ = Y 3 - Y 2`, cycle `(0, 2, 3, 4)`. -/
-theorem pstar32_lam2_ge_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hw : 0 < Y 3 1 + Y 3 2 - 1) (hr1 : 1 < Y 3 2)
-    (hXi2 : 0 < (Matrix.of ![Y 6 - Y 0, Y 4 - Y 0, rho2 Y]).det)
-    (hLam2 : 0 ≤ (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, rho2 Y]).det)
-    (hOm12 : 0 < (Matrix.of ![Y 1 - Y 4, Y 3 - Y 4, rho2 Y]).det)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
-    0 ≤ ((Eᵀ * E) *ᵥ (Y 3 - Y 2)) ⬝ᵥ rho2 Y := by
-  obtain ⟨hy_inj, hy_mem, _, hρ, _, _, hσ⟩ := lam2_ge_core H hw hr1 hXi2 hLam2 hOm12
-  by_contra hlt; push Not at hlt
-  exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0234 Y)
-    hy_inj (Finset.univ.image Y) hy_mem hρ hσ hlt)
-
 /-! ## Exact witness on `Lam_2 = 0` (`HT176`'s `Y_lam2_0`) -/
 
 noncomputable def Y_lam2_0 : Fin 7 → Fin 3 → ℝ := fun j => YH176 (pi24 j) ∘ sg

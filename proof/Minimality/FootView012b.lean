@@ -7,8 +7,8 @@ namespace Minimality.FootView012b
 open scoped RealInnerProductSpace
 open Finset Matrix Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24.SAT Minimality.T24.Stmt
 open Minimality.T24.Corner Minimality.T24.Kenobi Minimality.T24.Sym
-open Minimality.HeadSelf2 Minimality.TailK2Close Minimality.MidAssembly
-open Minimality.HeadCE1 Minimality.HeadCE1Proof Minimality.GenQuad
+open Minimality.TailK2Close Minimality.MidAssembly
+open Minimality.HeadCE1Proof Minimality.GenQuad
 open Minimality.RimCell Minimality.CoverOB1 Minimality.TailR0Cells Minimality.Frame
 open Minimality.FootView012
 
@@ -136,68 +136,7 @@ public theorem h012_L {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 
 /-! ### 2. Generic `LexAny` closer from `S0xCycUD` and `h012` unimodality on `k ≥ 4` -/
 
-/-- Generic `LexClause` helper from strict `b`-inequalities or tied `b` broken by `d2`. -/
-public theorem lexAny_of_v012_cyc {k : ℕ} [NeZero k] (hk : 4 ≤ k)
-    {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    {c : ZMod k → Fin 7} (hc : Function.Injective c)
-    {U Dn : Finset (Fin 9)} (hcyc : S0xCycUD s0x_S24 c U Dn)
-    (hU : ∀ t ∈ U, 0 < ⟪F.N t, V012 x⟫)
-    (hD : ∀ t ∈ Dn, t ≠ 0 → ⟪F.N t, V012 x⟫ < 0)
-    (h0V : ⟪F.N 0, V012 x⟫ = 0)
-    (hLex : ∀ (B : ZMod k) (b' c' d' : ℕ), 0 < b' → b' < c' → c' < d' → d' < k →
-      LexClause (x (c (B + b'))) (x (c (B + d'))) (x (c B)) (x (c (B + c')))
-        (V012 x) (-F.N 0) (x 0 - x 2)) :
-    Gen.LexAny F := by
-  have hN0 : F.N 0 ≠ 0 := by
-    intro h0
-    have hsub := F.inner_sub 0 6 0
-    rw [h0, inner_zero_left] at hsub
-    linarith [F.neg 0 6 (by decide), F.zero 0 0 (by decide)]
-  refine lexAny_of_clauses F hk hc hcyc (V012 x) (-F.N 0) (x 0 - x 2)
-    (fun t ht => Or.inl (hU t ht))
-    (fun t ht => by
-      by_cases ht0 : t = 0
-      · subst ht0
-        refine Or.inr ⟨by rw [h0V, neg_zero], Or.inl ?_⟩
-        simp only [inner_neg_right, neg_neg]
-        exact real_inner_self_pos.mpr hN0
-      · exact Or.inl (by linarith [hD t ht ht0]))
-    hLex
-
 /-! ### 3. Head hypothesis bundle and narrowing `HeadCE1LCTri` to `HeadCE1Open4` -/
-
-/-- The narrowed open statement for `HeadCE1LCTri`: `c, e ≥ 1` heads in `CoreRestDomain`
-satisfying `(HeadCE1Exc2 ∨ LC012Tie)` on both the solid and its `pi24` mirror satisfy `LCTriAny F`. -/
-public def HeadCE1Open4 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → b3 x ≤ 1 → b3 (x ∘ pi24) ≤ 1 → t ≤ s →
-    1 ≤ Yf x 4 2 → 1 ≤ Yf x 5 1 →
-    (HeadCE1Exc2 x F ∨ LC012Tie x F) →
-    (HeadCE1Exc2 (x ∘ pi24) (sym24 F) ∨ LC012Tie (x ∘ pi24) (sym24 F)) →
-    LCTriAny F
-
-/-- Reduction of `HeadCE1LCTri` to `HeadCE1Open4` given `lc012_or_fail_head` (which turns
-`¬ LC012_02 F` into `HeadCE1Exc2 x F ∨ LC012Tie x F` on `c, e ≥ 1` heads). -/
-public theorem headCE1LCTri_of_open4
-    (h012 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-      CoreRestDomain x F s t → b3 x ≤ 1 → b3 (x ∘ pi24) ≤ 1 → t ≤ s →
-      1 ≤ Yf x 4 2 → 1 ≤ Yf x 5 1 →
-      LC012_02 F ∨ HeadCE1Exc2 x F ∨ LC012Tie x F)
-    (h016 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-      CoreRestDomain x F s t → b3 x ≤ 1 → b3 (x ∘ pi24) ≤ 1 → t ≤ s →
-      1 ≤ Yf x 4 2 → 1 ≤ Yf x 5 1 →
-      LCRows F 1 0 6 1 ∨ HeadCE1Exc2 (x ∘ pi24) (sym24 F) ∨ LC012Tie (x ∘ pi24) (sym24 F))
-    (h4 : HeadCE1Open4) :
-    ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-      CoreRestDomain x F s t → b3 x ≤ 1 → b3 (x ∘ pi24) ≤ 1 → t ≤ s →
-      1 ≤ Yf x 4 2 → 1 ≤ Yf x 5 1 → LCTriAny F := by
-  intro x F s t hCR hb hb24 hts hc he
-  rcases h012 x F s t hCR hb hb24 hts hc he with hL0 | hE0
-  · exact lcTriAny_of_012_02 F hL0
-  · rcases h016 x F s t hCR hb hb24 hts hc he with hL1 | hE1
-    · exact lcTriAny_of_016_06 F hL1
-    · exact h4 x F s t hCR hb hb24 hts hc he hE0 hE1
-
 
 /-- Unfolding `LC012Tie`. -/
 public theorem lc012Tie_iff (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) :

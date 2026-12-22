@@ -2,10 +2,8 @@ module
 
 public import Minimality.Sector
 public import Minimality.Type21SilD
-public import Minimality.Type21SilE
 
 @[expose] public section
-
 
 /-!
 # S0X-A: robust unimodality in the Lemma AQ form, and lex unimodality from it
@@ -149,70 +147,6 @@ theorem s0x_lexUni_of_robUni {k : ℕ} [NeZero k] (hk : 3 ≤ k) {z : ZMod k →
   apply Finset.filter_congr
   intro i _
   rw [hiff, hiff]
-
-/-- A window `P + 0, …, P + L` whose interior entry `q` is weakly above both ends has an interior
-strict local maximum, if consecutive entries differ. -/
-theorem s0x_window_max {k : ℕ} {z : ZMod k → ℝ} (hcons : ∀ i, z i ≠ z (i + 1)) (P : ZMod k)
-    (L q : ℕ) (hq0 : 0 < q) (hqL : q < L) (h0 : z P ≤ z (P + q)) (hL : z (P + L) ≤ z (P + q)) :
-    ∃ p : ℕ, 0 < p ∧ p < L ∧ z (P + p - 1) < z (P + p) ∧ z (P + p + 1) < z (P + p) := by
-  obtain ⟨p, hp, hmax⟩ := (Finset.Ioo 0 L).exists_max_image (fun m : ℕ => z (P + m))
-    ⟨q, by simp only [Finset.mem_Ioo]; omega⟩
-  simp only [Finset.mem_Ioo] at hp
-  have hq := hmax q (by simp only [Finset.mem_Ioo]; omega)
-  have hle : ∀ m, m ≤ L → z (P + m) ≤ z (P + p) := by
-    intro m hm
-    rcases Nat.eq_zero_or_pos m with rfl | hm0
-    · rw [Nat.cast_zero, add_zero]; exact h0.trans hq
-    rcases hm.lt_or_eq with hm' | rfl
-    · exact hmax m (by simp only [Finset.mem_Ioo]; omega)
-    · exact hL.trans hq
-  refine ⟨p, hp.1, hp.2, ?_, ?_⟩
-  · have e : P + (p : ZMod k) - 1 = P + ((p - 1 : ℕ) : ZMod k) := by
-      rw [Nat.cast_sub (by omega), Nat.cast_one]; ring
-    have h1 := hle (p - 1) (by omega)
-    rw [← e] at h1
-    have h2 := hcons (P + (p : ZMod k) - 1)
-    rw [sub_add_cancel] at h2
-    exact lt_of_le_of_ne h1 h2
-  · have e : P + (p : ZMod k) + 1 = P + ((p + 1 : ℕ) : ZMod k) := by push_cast; ring
-    have h1 := hle (p + 1) (by omega)
-    rw [← e] at h1
-    exact lt_of_le_of_ne h1 (hcons _).symm
-
-/-- Strict unimodality (`Uni`: consecutive entries differ, one strict local maximum) implies `RobUni`:
-a weak alternation would give a strict local maximum on each of its two top arcs. -/
-theorem s0x_robUni_of_uni {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (hz : Uni z) : RobUni z := by
-  classical
-  intro B b c d hb hbc hcd hdk ⟨e1, e2, e3, e4⟩
-  have cs : ∀ m, b ≤ m → B + (b : ZMod k) + ((m - b : ℕ) : ZMod k) = B + (m : ZMod k) := by
-    intro m hm; rw [Nat.cast_sub hm]; ring
-  obtain ⟨p, hp0, hpL, hp1, hp2⟩ := s0x_window_max hz.1 (B + (b : ZMod k)) (d - b) (c - b)
-    (by omega) (by omega) (by rw [cs c hbc.le]; exact e2)
-    (by rw [cs c hbc.le, cs d (by omega)]; exact e4)
-  have w1 : B + (d : ZMod k) + ((k - d : ℕ) : ZMod k) = B := by
-    rw [Nat.cast_sub hdk.le, ZMod.natCast_self]; ring
-  have w2 : B + (d : ZMod k) + ((k - d + b : ℕ) : ZMod k) = B + b := by
-    rw [Nat.cast_add, Nat.cast_sub hdk.le, ZMod.natCast_self]; ring
-  obtain ⟨p', hp0', hpL', hp1', hp2'⟩ := s0x_window_max hz.1 (B + (d : ZMod k)) (k - d + b) (k - d)
-    (by omega) (by omega) (by rw [w1]; exact e3) (by rw [w1, w2]; exact e1)
-  have hne : B + (b : ZMod k) + (p : ZMod k) ≠ B + (d : ZMod k) + (p' : ZMod k) := by
-    intro heq
-    have h' : ((b + p : ℕ) : ZMod k) = ((d + p' : ℕ) : ZMod k) := by
-      push_cast; linear_combination heq
-    rw [ZMod.natCast_eq_natCast_iff'] at h'
-    rw [Nat.mod_eq_of_lt (by omega : b + p < k)] at h'
-    rcases lt_or_ge (d + p') k with h | h
-    · rw [Nat.mod_eq_of_lt h] at h'; omega
-    · rw [Nat.mod_eq_sub_mod h, Nat.mod_eq_of_lt (by omega : d + p' - k < k)] at h'; omega
-  have m1 : B + (b : ZMod k) + (p : ZMod k) ∈ Finset.univ.filter
-      (fun i : ZMod k => z (i - 1) < z i ∧ z (i + 1) < z i) := by
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and]; exact ⟨hp1, hp2⟩
-  have m2 : B + (d : ZMod k) + (p' : ZMod k) ∈ Finset.univ.filter
-      (fun i : ZMod k => z (i - 1) < z i ∧ z (i + 1) < z i) := by
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and]; exact ⟨hp1', hp2'⟩
-  have hc := Finset.one_lt_card.2 ⟨_, m1, _, m2, hne⟩
-  rw [hz.2] at hc
-  exact lt_irrefl _ hc
 
 end H21
 end Minimality

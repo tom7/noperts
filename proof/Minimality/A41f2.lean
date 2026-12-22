@@ -28,64 +28,11 @@ def FCtx (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
 
 /-! ## the remaining hand-proved items, one small Prop each (Astra A41 sec. 2-3d) -/
 
-/-- sec. 2: `d >= 1` in the form `n5(N) <= 0` (from `i <= k`, `z6 <= 0` via A34 `ca_cut`, `pview_q1`). -/
-def SwD1 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), FCtx x F s t →
-  ⟪F.N 5, x 5 - x 0⟫ ≤ 0
-
-/-- sec. 2a (3): `n7(N) = e + f - w(d-1) > 0`. -/
-def SwN7 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), FCtx x F s t →
-  0 < ⟪F.N 7, x 5 - x 0⟫
-
 /-- sec. 2a (4): Open38, `B* = y.N = b2 - b5 >= 0`. -/
 def SwOpen38 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), FCtx x F s t →
   0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫
 
-/-- sec. 3c: `B* = 0` gives `Orth235`. -/
-def SwOrth : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), FCtx x F s t →
-  ⟪x 2 - x 5, x 5 - x 0⟫ = 0 → A36b.Orth235 x F
-
-/-- sec. 3b (11): `B* > 0` gives `y.u < 0`. -/
-def SwYu : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), FCtx x F s t →
-  0 < ⟪x 2 - x 5, x 5 - x 0⟫ → ⟪x 2 - x 5, x 3 - x 5⟫ < 0
-
-/-- sec. 3d (13): the facet-8 tie input `T.V >= 0` at `y.V = n8(V) = 0`. -/
-def SwTie : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), FCtx x F s t →
-  ∀ h : ℝ, 0 < h → ⟪x 2 - x 5, (x 3 - x 5) + h • (x 5 - x 0)⟫ = 0 →
-    ⟪F.N 8, (x 3 - x 5) + h • (x 5 - x 0)⟫ = 0 → 0 ≤ ⟪x 2 - x 6, (x 3 - x 5) + h • (x 5 - x 0)⟫
-
 /-! ## proved here: the sweep signs (3a) from `d >= 1`, `n7(N) > 0`; the depth facts; the assembly -/
-
-theorem sweepSigns_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) (ht1 : 1 ≤ t)
-    (ha : 1 < Yf x 4 0) (h5 : ⟪F.N 5, x 5 - x 0⟫ ≤ 0) (h7 : 0 < ⟪F.N 7, x 5 - x 0⟫) {h : ℝ} (hh : 0 < h) :
-    SweepSigns F ((x 3 - x 5) + h • (x 5 - x 0)) := by
-  have hs : 0 < s := hCR.2.2.2.2.1
-  have hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) := hCR.2.2.2.2.2.2.1
-  have hu : x 3 - x 5 = s • (x 4 - x 0) + (t - 1) • (x 5 - x 0) := by
-    calc x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) := by abel
-      _ = _ := by rw [hx3]; module
-  have key : ∀ n : ℝ³, ⟪n, (x 3 - x 5) + h • (x 5 - x 0)⟫ =
-      s * ⟪n, x 4 - x 0⟫ + (t - 1 + h) * ⟪n, x 5 - x 0⟫ := by
-    intro n
-    rw [hu]
-    simp only [inner_add_right, real_inner_smul_right]; ring
-  have hc : 0 < t - 1 + h := by linarith
-  have N0 : ⟪F.N 0, x 5 - x 0⟫ < 0 := by
-    rw [F.inner_sub, F.zero 0 0 (by decide)]; linarith [F.neg 0 5 (by decide)]
-  have N1 : ⟪F.N 1, x 5 - x 0⟫ < 0 := by
-    rw [F.inner_sub, F.zero 1 0 (by decide)]; linarith [F.neg 1 5 (by decide)]
-  have e6 : ⟪F.N 6, x 3 - x 5⟫ = 0 := by
-    rw [F.inner_sub, F.zero 6 3 (by decide), F.zero 6 5 (by decide)]; ring
-  have e7 : 0 < ⟪F.N 7, x 3 - x 5⟫ := by
-    rw [F.inner_sub, F.zero 7 3 (by decide)]; linarith [F.neg 7 5 (by decide)]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [key]; nlinarith [mul_neg_of_pos_of_neg hs (A38b.mN0 F), mul_neg_of_pos_of_neg hc N0]
-  · rw [key]; nlinarith [mul_neg_of_pos_of_neg hs (A38b.mN1 F), mul_neg_of_pos_of_neg hc N1]
-  · rw [key]; nlinarith [mul_neg_of_pos_of_neg hs (f4_n2 F), f5_n2 F]
-  · rw [key, A38b.mN4 F]; nlinarith [mul_neg_of_pos_of_neg hc (f5_n4 F)]
-  · rw [key]; nlinarith [mul_neg_of_pos_of_neg hs (A38b.mN5 F ha), mul_nonpos_of_nonneg_of_nonpos hc.le h5]
-  · rw [key, f4_n3 F, f5_n3 F]; ring
-  · rw [inner_add_right, e6, real_inner_smul_right]; nlinarith [mul_pos hh (f5_n6 F)]
-  · rw [inner_add_right, real_inner_smul_right]; nlinarith [mul_pos hh h7]
 
 theorem inner_nu (hNP : ⟪x 5 - x 0, x 3 - x 2⟫ = 0) :
     ⟪x 5 - x 0, x 3 - x 5⟫ = ⟪x 2 - x 5, x 5 - x 0⟫ := by
@@ -108,7 +55,6 @@ theorem sweep_depth (F : S0xFac 9 s0x_S24 x) (hNP : ⟪x 5 - x 0, x 3 - x 2⟫ =
   · have : 0 < ⟪x 5 - x 0, (x 3 - x 5) + h • (x 5 - x 0)⟫ := by
       rw [inner_add_right, real_inner_smul_right]; nlinarith [mul_pos hh N0]
     rw [inner_sub_left] at this; linarith
-
 
 /-! ## sec. 2: `d >= 1` (`SwD1`), via the A37 closers `ca_cut`, `pview_q1` on the `C2Ctx` data -/
 
@@ -217,35 +163,5 @@ theorem d_ge_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
       mul_nonneg hf.le (neg_nonneg.2 hO.2.1)]
   rw [B17.n5_F5_eq F]
   nlinarith [F.neg 5 0 (by decide)]
-
-theorem swD1 : SwD1 := by
-  intro x F s t hC
-  obtain ⟨C, -, -, hE⟩ := hC
-  obtain ⟨hq1, -, he1, hNP, hK, hL, -⟩ := hE
-  exact d_ge_one F C.1 (C.2.2.2.2.2.2.2.1) hq1 he1 (by linarith) hNP
-
-/-- **the reduction of `FEndSweep` to the six named items.** -/
-theorem fEndSweep_of (hD : SwD1) (h7 : SwN7) (hO : SwOpen38) (hOr : SwOrth) (hY : SwYu) (hT : SwTie) :
-    FEndSweep := by
-  intro x F s t C hk hres hE
-  have hC : FCtx x F s t := ⟨C, hk, hres, hE⟩
-  have hCR := C.1
-  have ha : 1 < Yf x 4 0 := C.2.2.2.2.2.2.2.2.1
-  have hB := hO x F s t hC
-  have hNP : ⟪x 5 - x 0, x 3 - x 2⟫ = 0 := hE.2.2.2.1
-  rcases hB.lt_or_eq with hpos | h0
-  · right
-    have hx := Minimality.H24.SAT.inj_of_fac F
-    have hN : x 5 - x 0 ≠ 0 := sub_ne_zero.mpr (hx.ne (by decide))
-    refine ⟨fun h hh => sweepSigns_of F hCR hE.2.1 ha (hD x F s t hC) (h7 x F s t hC) hh,
-      fun h hh => (sweep_depth F hNP hB hh).1, fun h hh => (sweep_depth F hNP hB hh).2,
-      hpos, hY x F s t hC hpos, by rw [inner_nu hNP]; exact hB, hN, hT x F s t hC⟩
-  · left
-    exact hOr x F s t hC h0.symm
-
-/-- **`FEndSweep` modulo five named items** (`SwD1` is proved: `swD1`). -/
-theorem fEndSweep_of' (h7 : SwN7) (hO : SwOpen38) (hOr : SwOrth) (hY : SwYu) (hT : SwTie) :
-    FEndSweep :=
-  fEndSweep_of swD1 h7 hO hOr hY hT
 
 end Minimality.A41f2

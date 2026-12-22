@@ -1,7 +1,5 @@
 module
 public import Minimality.OffBandT2Pa
-public import Minimality.OffBandT2Res3
-
 
 @[expose] public section
 
@@ -385,25 +383,5 @@ theorem offBandETieLow_of_residual4 (h : OffBandT2Residual4) : OffBandTies.OffBa
     exact hL5 hle'
   · have hgt' : 0 < gam46 Y := by rw [← gam_eq Y]; exact hgt
     exact hL8 hgt'
-
-/-- The 9-row residual is implied by the 8-row one (each 8-row certificate is a 9-row one with
-`lam 8 = 0`). -/
-theorem residual4_of_residual3 (h : OffBandT2Res3.OffBandT2Residual3) : OffBandT2Residual4 := by
-  intro x F s t hdom hT h0 hL hC hLD hg' hst hσ hb h02 h46 h52 h06 hpat hNR
-  rcases h x F s t hdom hT h0 hL hC hLD hg' hst hσ hb h02 h46 h52 h06 hpat hNR with
-    h5 | h8 | ⟨lam, hl, h6, h5, hm⟩
-  · exact Or.inl h5
-  · exact Or.inr (Or.inl h8)
-  · refine Or.inr (Or.inr ⟨![lam 0, lam 1, lam 2, lam 3, lam 4, lam 5, lam 6, lam 7, 0], ?_, ?_, ?_, ?_⟩)
-    · intro i; fin_cases i <;> simp [hl]
-    · intro hg; exact h6 hg
-    · intro hg; exact h5 hg
-    · have he : mOf (t2S9 (shY (frameY x 1 0 2 6))) (t2R9 (shY (frameY x 1 0 2 6)))
-          ![lam 0, lam 1, lam 2, lam 3, lam 4, lam 5, lam 6, lam 7, 0]
-          = mOf (t2S (shY (frameY x 1 0 2 6))) (t2R (shY (frameY x 1 0 2 6))) lam := by
-        funext k
-        simp only [mOf, Fin.sum_univ_succ, Fin.sum_univ_zero]
-        simp [t2S9, t2S, t2R9, t2R]
-      rw [he]; exact hm
 
 end Minimality.OffBandT2Res4

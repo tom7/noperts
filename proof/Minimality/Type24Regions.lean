@@ -83,51 +83,6 @@ def CC (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-! ### sigma and tau in the `h`-forms -/
 
-/-- `sigma` against `1` through facet 346: `(s - 1) * (-f8 x0) = t * (f8 x0 - f8 x5)`. -/
-theorem sigma_cmp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
-    (s < 1 ↔ F.f 8 (x 0) < F.f 8 (x 5)) ∧ (s = 1 ↔ F.f 8 (x 0) = F.f 8 (x 5)) ∧
-      (1 < s ↔ F.f 8 (x 5) < F.f 8 (x 0)) := by
-  have ev8 := congrArg (fun v => ⟪F.N 8, v⟫) hdec
-  rw [inner_add_right, real_inner_smul_right, real_inner_smul_right,
-    ← F.hN 8 (x 3) (x 0), ← F.hN 8 (x 4) (x 0), ← F.hN 8 (x 5) (x 0),
-    F.zero 8 3 (by decide), F.zero 8 4 (by decide), zero_sub] at ev8
-  have hmul : (s - 1) * (-F.f 8 (x 0)) = t * (F.f 8 (x 0) - F.f 8 (x 5)) := by linarith
-  have h80 : 0 < -F.f 8 (x 0) := neg_pos.mpr (F.neg 8 0 (by decide))
-  refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩
-  · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg ht.le (sub_nonneg.mpr hc), mul_pos (sub_pos.mpr h) h80]
-  · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg h80.le (sub_nonneg.mpr hc), mul_pos ht (sub_pos.mpr h)]
-  · subst h; have : t * (F.f 8 (x 0) - F.f 8 (x 5)) = 0 := by rw [← hmul]; ring
-    rcases mul_eq_zero.mp this with h | h <;> [exact absurd h ht.ne'; linarith]
-  · have : (s - 1) * (-F.f 8 (x 0)) = 0 := by rw [hmul, h]; ring
-    rcases mul_eq_zero.mp this with h | h <;> [linarith; exact absurd h h80.ne']
-  · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg ht.le (sub_nonneg.mpr hc), mul_pos (sub_pos.mpr h) h80]
-  · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg h80.le (sub_nonneg.mpr hc), mul_pos ht (sub_pos.mpr h)]
-
-/-- `tau` against `1` through facet 235: `(t - 1) * (-f6 x0) = s * (f6 x0 - f6 x4)`. -/
-theorem tau_cmp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
-    (t < 1 ↔ F.f 6 (x 0) < F.f 6 (x 4)) ∧ (1 < t ↔ F.f 6 (x 4) < F.f 6 (x 0)) := by
-  have ev := congrArg (fun v => ⟪F.N 6, v⟫) hdec
-  rw [inner_add_right, real_inner_smul_right, real_inner_smul_right,
-    ← F.hN 6 (x 3) (x 0), ← F.hN 6 (x 4) (x 0), ← F.hN 6 (x 5) (x 0),
-    F.zero 6 3 (by decide), F.zero 6 5 (by decide), zero_sub] at ev
-  have hmul : (t - 1) * (-F.f 6 (x 0)) = s * (F.f 6 (x 0) - F.f 6 (x 4)) := by linarith
-  have h0 : 0 < -F.f 6 (x 0) := neg_pos.mpr (F.neg 6 0 (by decide))
-  refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩
-  · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hs.le (sub_nonneg.mpr hc), mul_pos (sub_pos.mpr h) h0]
-  · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg h0.le (sub_nonneg.mpr hc), mul_pos hs (sub_pos.mpr h)]
-  · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hs.le (sub_nonneg.mpr hc), mul_pos (sub_pos.mpr h) h0]
-  · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg h0.le (sub_nonneg.mpr hc), mul_pos hs (sub_pos.mpr h)]
-
 /-! ### Bracket bridge: Resid24 off OB1 gives the three frame signs -/
 
 theorem chi24_eq (x : Fin 7 → ℝ³) : chi24 x = - det24 x := by
@@ -254,15 +209,6 @@ theorem hole24R_cases {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (hR : Hole2
     · push Not at ha
       exact Or.inr (Or.inl ⟨hO, ha.1, ha.2⟩)
 
-/-- The flat form: the plain region predicates (no `OB1`), `OffWall` kept as its own piece. -/
-theorem hole24R_cases_flat {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (hR : Hole24R x F) :
-    ROff x ∨ OffWall x ∨ A1 x F ∨ A2 x F ∨ WallA5 x ∨ BA4 x F ∨ BE0416 x F ∨ BRest x F ∨
-      CA x F ∨ CA2 x F ∨ CB x F ∨ CC x F := by
-  rcases hole24R_cases hR with h | h | ⟨-, h⟩
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr h)
-
 /-! ### `a4 > 1` and `a5 > 1` contradict `not Q45HalfPred` -/
 
 /-- If `a4 > 1` and `a5 > 1` then `Q45HalfPred` holds (all three clauses of `Q45HalfHyp`, for every
@@ -291,17 +237,5 @@ theorem q45HalfPred_of_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · rw [i35]; nlinarith [mul_pos (sub_pos.mpr h1) (neg_pos.mpr g5), mul_pos hs (neg_pos.mpr g4)]
   · rw [i40]; exact g4
   · rw [i50]; exact g5
-
-/-- `Hole24R` excludes `a4 > 1 and a5 > 1`. -/
-theorem hole24R_not_both_gt {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (hR : Hole24R x F) :
-    ¬ (1 < oblX0 x 4 ∧ 1 < oblX0 x 5) :=
-  fun h => hR.2.2.1 (q45HalfPred_of_gt F h.1 h.2)
-
-/-- On `Hole24R`, `OffWall` is confined to the walls `a4 = 1` or `a5 = 1`. -/
-theorem offWall_wall {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (hR : Hole24R x F) (h : OffWall x) :
-    oblX0 x 4 = 1 ∨ oblX0 x 5 = 1 := by
-  by_contra hc
-  push Not at hc
-  exact hole24R_not_both_gt hR ⟨lt_of_le_of_ne h.2.1 (Ne.symm hc.1), lt_of_le_of_ne h.2.2 (Ne.symm hc.2)⟩
 
 end Minimality.T24.Reg

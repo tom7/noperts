@@ -50,7 +50,6 @@ def u_Pi (x : Fin 7 → ℝ³) (α β : ℝ) : ℝ³ := α • e5 x + β • e4 
 
 variable {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
-
 /-- Normal 0 inner `e5` is negative: `⟪F.N 0, e5 x⟫ < 0`.
 Corner-frame meaning: `e5` points away from bottom face `012`. -/
 theorem inner_N0_e5_neg : ⟪F.N 0, e5 x⟫ < 0 := by
@@ -68,7 +67,6 @@ theorem inner_N1_e4_neg : ⟪F.N 1, e4 x⟫ < 0 := by
   rw [F.zero 1 0 (by decide), sub_zero] at this
   rw [this]
   exact F.neg 1 4 (by decide)
-
 
 /-- Normal 2 inner `e5` is zero: `⟪F.N 2, e5 x⟫ = 0`.
 Corner-frame meaning: facet 2 is `025`, which contains the edge `0 -> 5` (`e5`). -/
@@ -243,8 +241,6 @@ theorem inner_N8_u_Pi (s t α β : ℝ) (hdecomp : x 3 - x 0 = s • e4 x + t �
     _ = α * (t * ⟪F.N 8, e5 x⟫) + β * t * ⟪F.N 8, e4 x⟫ := by ring
     _ = α * ((1 - s) * ⟪F.N 8, e4 x⟫) + β * t * ⟪F.N 8, e4 x⟫ := by rw [hrel]
     _ = (α * (1 - s) + β * t) * ⟪F.N 8, e4 x⟫ := by ring
-
-
 
 /-- Decomposition of `(s + t - 1) • u_Pi x α β` into the basis `(e35, e34)`. -/
 theorem u_Pi_in_e35_e34 (s t α β : ℝ) (hdecomp : x 3 - x 0 = s • e4 x + t • e5 x) :
@@ -454,15 +450,6 @@ theorem quadRim_of_signs_gen {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u :
     · exact sign_transfer hσ02 (hσ₂ I hI2)
     · exact sign_transfer hσ03 (hσ₃ I hI3)
 
-/-- Algebraic chord-middle decomposition in `ℝ³`: expresses `a` as a convex combination
-along `b - c` plus a view-plane offset `α • (a - b) + β • (a - c)`. -/
-theorem middle_eq (a b c : ℝ³) (α β : ℝ) (hκ : α + β ≠ 0) :
-    a = c + (α / (α + β)) • (b - c) + (1 / (α + β)) • (α • (a - b) + β • (a - c)) := by
-  ext j
-  simp only [PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
-  field_simp
-  ring
-
 /-- Generalized rim convexity and vertex 1 interior position from silhouette signs. -/
 theorem quadRim_of_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : ℝ³}
     (P A B Q : Fin 7)
@@ -608,7 +595,6 @@ theorem rim6352_of_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : ℝ
     (Or.inr (by decide)) (Or.inr (by decide)) (Or.inl (by decide))
     hne_63 hne_35 hne_52 hne_26
     ⟨hN7, hN8⟩ hN3 ⟨hN6, hN2⟩ ⟨hN7, hN5⟩
-
 
 /-- Canonical rim 6052 starting at apex 6: quad `(x 6) (x 0) (x 5) (x 2)`.
 Instantiates `quadRim_of_signs` with `(t2, t2') = (6, 2)`. -/

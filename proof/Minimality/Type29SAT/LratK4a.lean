@@ -1274,7 +1274,6 @@ def K4aS12 : List Step := [
 (4985,[27],[4977,4976,4800,3318]),
 (4992,[],[4983,4985,463])
 ]
-def K4aSteps : List Step := K4aS0 ++ K4aS1 ++ K4aS2 ++ K4aS3 ++ K4aS4 ++ K4aS5 ++ K4aS6 ++ K4aS7 ++ K4aS8 ++ K4aS9 ++ K4aS10 ++ K4aS11 ++ K4aS12
 def K4aCnf : List Cl := [
 [19,21],
 [11,18],

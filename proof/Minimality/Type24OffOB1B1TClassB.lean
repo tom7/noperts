@@ -415,20 +415,6 @@ theorem b1tx2cb_sep (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have : x 1 - x 3 = (x 1 - x 0) - (x 3 - x 0) := by abel
   rw [this, inner_sub_left]; linarith
 
-theorem b1tx2cb_far (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hnH : ¬ HlexB1 x)
-    (hT : Q45TieLocusB1 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (hC : F.f 3 (x 6) < F.f 3 (x 1))
-    (h5 : F.f 5 (x 5) ≤ F.f 5 (x 0)) :
-    ∃ w ∈ ({0, 3, 5} : Finset (Fin 7)), ∀ m ∈ ({0, 3, 5} : Finset (Fin 7)), m ≠ w →
-      F.f 5 (x w) < F.f 5 (x m) := by
-  obtain ⟨f1, f2, f3⟩ := b1tx2cb_f5 F hd hnH hT hS3 hC h5
-  refine ⟨3, by simp, fun m hm hm3 => ?_⟩
-  simp only [mem_insert, mem_singleton] at hm
-  rcases hm with rfl | rfl | rfl
-  · exact f3
-  · exact absurd rfl hm3
-  · exact f1
-
 /-- The three letters of `B1TX2CLet` that are not derivable on class B (spec 15.0): `t10`, `t13` and the foot
 of the far vertex `3` on the chord `[6, 1]`. -/
 def B1TX2CLet' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=

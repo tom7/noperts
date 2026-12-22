@@ -43,12 +43,6 @@ theorem mir_inner (a b : ℝ³) : ⟪mir a, mir b⟫ = ⟪a, b⟫ := by
 theorem mir_det3 (a b c : ℝ³) : det3 (mir a) (mir b) (mir c) = - det3 a b c := by
   simp only [det3_expand, mir_apply0, mir_apply1, mir_apply2]; ring
 
-/-- The reflection reverses the cross product. -/
-theorem mir_cross (a b : ℝ³) : cross (mir a) (mir b) = - mir (cross a b) := by
-  ext i; fin_cases i <;>
-    simp [cross_apply_zero, cross_apply_one, cross_apply_two, mir_apply0, mir_apply1, mir_apply2] <;>
-    ring
-
 /-- A facet of `x` gives a facet of the mirror image. -/
 noncomputable def _root_.Minimality.Face16.mir' {x : Fin 7 → ℝ³} {S : Finset (Fin 7)}
     (F : Minimality.Face16 x S) : Minimality.Face16 (fun i => mir (x i)) S where
@@ -104,7 +98,6 @@ theorem isRupert_of_mir {x : Fin 7 → ℝ³} (h : IsRupert (univ.image fun i =>
   congr 1
   funext i
   simp [Mx_lin, mir_mir]
-
 
 /-- **Case A, both chiralities.**  If the numbered clauses of core A are unsatisfiable, every shape with `Facets21 x`
 and `D`, `H` not parallel is Rupert (the other chirality by the reflection). -/

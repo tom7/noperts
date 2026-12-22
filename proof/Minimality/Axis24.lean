@@ -96,7 +96,6 @@ theorem lex_valley {s t a4 b4 c4 a5 b5 c5 : ℝ} (hs : 0 < s) (ht : 0 < t) (hst 
       rwa [e1, e2, e3] at hn
     exact lp_congr (lp_add_nn (lp_smul hk h5) (nn_smul hs hn')) (by ring) (by ring) (by ring)
 
-
 /-! ## facet lex signs at the axis view `(b, d, e) = (x2 - x1, x1 - x0, x1 - x6)` -/
 
 theorem axf0 (F : S0xFac 9 s0x_S24 x) : FU F (x 2 - x 1) (x 1 - x 0) (x 1 - x 6) 0 := by
@@ -230,7 +229,6 @@ theorem valley {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x
     refine lp_congr h ?_ ?_ ?_ <;> simp only [] <;> linarith [lin b, lin d, lin e]
   · right
     refine lp_congr h ?_ ?_ ?_ <;> simp only [] <;> linarith [lin b, lin d, lin e]
-
 
 /-! ## the four rims -/
 
@@ -377,7 +375,6 @@ theorem axis_lexAny0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   · exact ax_c3 F f0 f2 f5 f6 f8 f1 f3 f4 l01 l16 l64 hv
   · exact ax_c4 F f0 f2 f5 f6 f7 f1 f3 f8 l01 l16 l63
 
-
 /-! ## basic Gram facts -/
 
 theorem gm_sym01 (x : Fin 7 → ℝ³) : Gm x 1 0 = Gm x 0 1 := by
@@ -414,22 +411,6 @@ theorem gm_pi24_01 (x : Fin 7 → ℝ³) : Gm (x ∘ pi24) 0 1 = Gm x 0 2 := by 
 theorem gm_pi24_02 (x : Fin 7 → ℝ³) : Gm (x ∘ pi24) 0 2 = Gm x 0 1 := by simp [Gm, frameGram, pi24]
 theorem gm_pi24_12 (x : Fin 7 → ℝ³) : Gm (x ∘ pi24) 1 2 = Gm x 1 2 := by
   simp [Gm, frameGram, pi24, real_inner_comm]
-
-/-- **Axis lex view, mirror**: `Gm02 = Gm12 = 0 > Gm01`, `d + e >= 1`. -/
-theorem axis_lexAny0_mirror (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t)
-    (hac : 1 ≤ Yf x 5 0 + Yf x 5 1)
-    (h02 : Gm x 0 2 = 0) (h12 : Gm x 1 2 = 0) (hi : Gm x 0 1 < 0) : Gen.LexAny F := by
-  apply lexAny_sym F
-  obtain ⟨y0, y1, y2⟩ := G13Q.yf_pi24_swapQ F 4 5 rfl
-  obtain ⟨o0, -, o2⟩ := yf_obl (sym24 F) 4
-  refine axis_lexAny0 (sym24 F) (s := t) (t := s) ?_ ht hs ?_ ?_ ?_ ?_
-  · change x 3 - x 0 = t • (x 5 - x 0) + s • (x 4 - x 0)
-    rw [add_comm]; exact hx3
-  · rw [← o0, ← o2, y0, y2]; exact hac
-  · rw [gm_pi24_01]; exact h02
-  · rw [gm_pi24_12]; exact h12
-  · rw [gm_pi24_02]; exact hi
 
 /-! ## wiring -/
 
@@ -484,82 +465,5 @@ theorem rgt1Empty_mixRB : RGt1Empty MixRB := by
   rw [h012_flat F 4 hfl.2.1 hfl.2.2] at h4
   have : -Gm x 0 2 / Gm x 0 0 ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) hg.le
   nlinarith [mul_nonneg hc.le (neg_nonneg.2 this)]
-
-/-- **(4)** reduction: `TTB ∧ r > 1` is empty once its diagonal part `G02 = 0` is. -/
-theorem rgt1Empty_ttb_of_diag (h : RGt1Empty (fun x F => TTB x F ∧ Gm x 0 2 = 0)) : RGt1Empty TTB := by
-  intro x F s t hCR hB hr
-  obtain ⟨hq, -⟩ := A11.crown_data_of_rgt1 hCR hr
-  have hfl : A8.FlatR x := (boxR1b_iff_flatR hCR hq).1 hB.2
-  by_cases hj : Gm x 0 2 < 0
-  · exact axis_of_flatR hCR hfl hj
-  · have hO : Gm x 0 2 ≤ 0 := hCR.1.2.1
-    exact h x F s t hCR ⟨hB, le_antisymm hO (not_lt.1 hj)⟩ hr
-
-/-- Facts on the diagonal remainder `TTB ∧ r > 1 ∧ G02 = 0` (so `G01 = G02 = G12 = 0`). -/
-theorem ttb_diag_facts (hCR : CoreRestDomain x F s t) (hB : TTB x F) (hr : 1 < Yf x 3 2)
-    (hd : Gm x 0 2 = 0) :
-    Gm x 0 1 = 0 ∧ Gm x 1 2 = 0 ∧ Yf x 5 0 + Yf x 5 2 = 1 ∧
-    Gm x 0 0 = (Yf x 3 1 + Yf x 3 2 - 1) / Yf x 3 0 * Gm x 1 1 ∧
-    Yf x 4 0 + Yf x 4 1 < 1 ∧ 1 ≤ Yf x 3 0 + Yf x 3 1 ∧ Yf x 4 0 < 1 ∧ Yf x 3 0 < 1 := by
-  obtain ⟨hq, -⟩ := A11.crown_data_of_rgt1 hCR hr
-  obtain ⟨hdf, h01, h12⟩ := (boxR1b_iff_flatR hCR hq).1 hB.2
-  have hrn7 := ((A8.flat5 hCR hB.1).resolve_right (fun h => absurd hr (not_lt.2 h.1))).2
-  have h4 : h012 x 4 < 1 := hrn7.2.2.2.2.2.2.2.2
-  have h3 : 1 ≤ h012 x 3 := hrn7.2.2.2.2.2.2.2.1
-  have h7 : ⟪F.N 7, V012 x⟫ = 0 := hrn7.2.1
-  obtain ⟨hb, hc, hf⟩ := yf_pos F
-  have z4 := h012_flat F 4 h01 h12
-  have z3 := h012_flat F 3 h01 h12
-  rw [hd] at z4 z3
-  simp only [neg_zero, zero_div, mul_zero, sub_zero] at z4 z3
-  have hab : Yf x 4 0 + Yf x 4 1 < 1 := by linarith
-  have hpq : 1 ≤ Yf x 3 0 + Yf x 3 1 := by linarith
-  have had : Yf x 5 0 < 1 := by linarith
-  obtain ⟨y30, y31, y32⟩ := yf_obl F 3
-  -- `g = w X`
-  have hp : 0 < Yf x 3 0 := by rw [y30]; exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
-  have hg : Gm x 0 0 = (Yf x 3 1 + Yf x 3 2 - 1) / Yf x 3 0 * Gm x 1 1 := by
-    have fr := b17_frep F 7 3
-    rw [F.zero 7 3 (by decide), F.zero 7 2 (by decide), F.zero 7 6 (by decide), ← y30, ← y31, ← y32] at fr
-    have hk : 0 < -F.f 7 (x 1) := by linarith [F.neg 7 1 (by decide)]
-    have hz : Gm x 1 1 * (F.f 7 (x 0) - F.f 7 (x 1)) + Gm x 0 0 * (0 - F.f 7 (x 1)) = 0 := by
-      rw [V012_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub,
-        F.inner_sub, h01, F.zero 7 2 (by decide)] at h7
-      linear_combination h7
-    have key : -F.f 7 (x 1) * (Gm x 0 0 * Yf x 3 0 - (Yf x 3 1 + Yf x 3 2 - 1) * Gm x 1 1) = 0 := by
-      linear_combination (Yf x 3 0) * hz + Gm x 1 1 * fr
-    have key2 := (mul_eq_zero.1 key).resolve_left hk.ne'
-    field_simp
-    linarith
-  -- `p < 1` from the quad relation at facet `126`
-  have hpl : Yf x 3 0 < 1 := by
-    have e := congrArg (fun y => ⟪F.N 5, y⟫) (hx3_of hCR)
-    simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at e
-    have fr3 := b17_frep F 5 3
-    have fr4 := b17_frep F 5 4
-    have fr5 := b17_frep F 5 5
-    simp only [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide), sub_zero, mul_zero, add_zero] at fr3 fr4 fr5
-    obtain ⟨y40, -, -⟩ := yf_obl F 4
-    obtain ⟨y50, -, -⟩ := yf_obl F 5
-    have hk : F.f 5 (x 0) < 0 := F.neg 5 0 (by decide)
-    have eq : (Yf x 3 0 - 1) * F.f 5 (x 0) =
-        (s * (Yf x 4 0 - 1) + t * (Yf x 5 0 - 1)) * F.f 5 (x 0) := by
-      rw [y30, y40, y50]; rw [fr3, fr4, fr5] at e; linear_combination e
-    have := mul_right_cancel₀ hk.ne eq
-    nlinarith [mul_pos hCR.2.2.2.2.1 (sub_pos.2 (show Yf x 4 0 < 1 by linarith)),
-      mul_pos hCR.2.2.2.2.2.1 (sub_pos.2 had)]
-  exact ⟨h01, h12, hdf, hg, hab, hpq, by linarith, hpl⟩
-
-/-- **(5)** `BoxL1b ∧ r > 1` excludes `FlatL`: RN7 gives `h012(4) < 1`, `FlatL` gives `h012(4) = 1`. -/
-theorem boxL1b_not_flatL (hCR : CoreRestDomain x F s t) (hL : BoxL1b x F) (hr : 1 < Yf x 3 2) :
-    ¬ A8.FlatL x := by
-  intro hf
-  obtain ⟨hab, h02, h12⟩ := hf
-  have hrn7 := ((A8.flat5 hCR hL).resolve_right (fun h => absurd hr (not_lt.2 h.1))).2
-  have h4 : h012 x 4 < 1 := hrn7.2.2.2.2.2.2.2.2
-  have hM : M22_012 x ≠ 0 := by rw [M22_012_eq]; exact (m22_pos F).ne'
-  rw [h012_eq F hM, mu012_eq, h02, h12] at h4
-  simp at h4
-  linarith
 
 end Minimality.Axis24

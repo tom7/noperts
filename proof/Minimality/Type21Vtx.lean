@@ -1,7 +1,6 @@
 module
 
 public import Minimality.Type21Ridge
-public import Minimality.Type16Vtx
 
 @[expose] public section
 

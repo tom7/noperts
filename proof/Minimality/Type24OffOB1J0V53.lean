@@ -1,7 +1,6 @@
 module
 
 public import Minimality.Type24OffOB1J0II2Strata
-public import Minimality.Type24OffOB1J0E61
 
 /-!
 # Type24OffOB1J0V53

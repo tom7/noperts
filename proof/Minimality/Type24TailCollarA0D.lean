@@ -18,14 +18,11 @@ namespace Minimality.T24.TailCollarA0
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell
   Minimality.CoverOB1.K836Cell Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
-  Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell
-  Minimality.T24.TieFighter Minimality.T24.TieFighterLex Minimality.LexCell
-  Minimality.T24.TailLabels Minimality.T24.TailF2 Minimality.T24.TailCover
-  Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.T24.TailEmpty
-  Minimality.T24.TailS319 Minimality.T24.TailS410 Minimality.T24.TailS0S60
-  Minimality.T24.TailCoverTH Minimality.T24.TailCoverTH2 Minimality.T24.TailTies
-  Minimality.T24.TailFinal
-
+  Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell Minimality.T24.TieFighter
+  Minimality.T24.TieFighterLex Minimality.LexCell Minimality.T24.TailLabels Minimality.T24.TailF2
+  Minimality.T24.TailCover Minimality.T24.TailCerts Minimality.T24.TailHinge
+  Minimality.T24.TailEmpty Minimality.T24.TailS410 Minimality.T24.TailS0S60
+  Minimality.T24.TailCoverTH2 Minimality.T24.TailTies Minimality.T24.TailFinal
 
 private theorem facts_A0D {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) :
@@ -122,30 +119,6 @@ theorem hLa_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     linarith
   rw [← hid] at hrhs
   exact pos_of_mul_pos_right hrhs hD0.le
-
-/-- `s0Open_of_TH'` without `hK`, `hLa`. -/
-theorem s0Open_collar {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6)) :
-    let Y := frameY x 1 0 2 6
-    S0Open Y (q0_3_TH Y) (s0_3_TH Y) (q0_412_TH Y) (s0_412_TH Y s) :=
-  s0Open_of_TH' F hC hs ht hx3 hg1 hg3 hg5 hPhiA hPhiB (hK_of_TH F hC ht hx3 hg1)
-    (hLa_of_TH F hC ht hx3 hg1 hPhiA)
-
-/-- `pivValid_A0_of_TH'` without `hK`, `hLa`. -/
-theorem pivValid_A0_collar {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6)) :
-    PivValid (frameY x 1 0 2 6) c3 (rho3 (frameY x 1 0 2 6)) (sigA0 (frameY x 1 0 2 6))
-      (q0_3_TH (frameY x 1 0 2 6)) (s0_A0_TH (frameY x 1 0 2 6)) :=
-  pivValid_A0_of_TH' F hC hs ht hx3 hg1 hg3 hg5 hPhiA hPhiB (hK_of_TH F hC ht hx3 hg1)
-    (hLa_of_TH F hC ht hx3 hg1 hPhiA)
 
 /-- `tailA0_core'` with `hK` and `hLa` discharged. -/
 theorem tailA0_core_collar {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)

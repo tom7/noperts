@@ -299,49 +299,10 @@ theorem q45ResWR11_of_R9 {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4)
   obtain ⟨s, t, hs, ht, hst, hd, -⟩ := h.1.2
   exact ⟨h, s, t, hs, ht, hst, hd, k0E26Res_of F h4 b3 hs ht hst hd hL⟩
 
-/-- [OPEN] **The special piece after IMPK0, Rupert form**: `OpenSpecialR9` with `Q45ResWR11` in place of
-`Q45ResWR9` (equivalent to it: `openSpecialR11_iff_R9`). -/
-def OpenSpecialR11 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR11 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR11 ↔ OpenSpecialR9` (`q45ResWR11_of_R9` with `¬ LexAny` from `HoleFull`). -/
-theorem openSpecialR11_iff_R9 : OpenSpecialR11 ↔ OpenSpecialR9 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF =>
-      h x F hO h4 h5 b1 b2 b3 b4 (q45ResWR11_of_R9 h4 b3 hF.1.2.2.2.1 hr) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] `OpenSpecialR11 → OpenSpecialQU`. -/
-theorem openSpecialQU_of_R11 (h : OpenSpecialR11) : OpenSpecialQU :=
-  openSpecialQU_of_R9 (openSpecialR11_iff_R9.1 h)
-
-/-- [PROVED] Generic + special (after IMPK0) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_R11 (h1 : OpenOB1) (h2 : OpenSpecialR11) : Open24Rupert :=
-  open24Rupert_of_split_R9 h1 (openSpecialR11_iff_R9.1 h2)
-
 end IK0
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialR11` (IMPK0). -/
-theorem open24Rupert_of_cellCoverEmpty28_R11 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialR11) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_R9 hN (OSpec.openSpecialR11_iff_R9.1 hS)
-
-/-- [PROVED] The `E4` cell chain with `OSpec.OpenSpecialR11`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_R11 (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialR11) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_R9 hN (OSpec.openSpecialR11_iff_R9.1 hS)
-
-/-- [PROVED] The `E10` cell chain with `OSpec.OpenSpecialR11`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_R11 (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialR11) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_R9 hN (OSpec.openSpecialR11_iff_R9.1 hS)
 
 end Minimality.T24.Cell

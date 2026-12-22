@@ -983,7 +983,6 @@ def PmpppNotPS9 : List Step := [
 (4093,[550],[4060,4001,3844,3837,4018,4000,4071,3975,3970,3918,3983,3757,3756,3755,3753,3736,3804,3732,3575,3611,3450]),
 (4095,[],[4064,4093,2492])
 ]
-def PmpppNotPSteps : List Step := PmpppNotPS0 ++ PmpppNotPS1 ++ PmpppNotPS2 ++ PmpppNotPS3 ++ PmpppNotPS4 ++ PmpppNotPS5 ++ PmpppNotPS6 ++ PmpppNotPS7 ++ PmpppNotPS8 ++ PmpppNotPS9
 def PmpppNotPCnf : List Cl := [
 [3,5],
 [3,6],

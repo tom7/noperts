@@ -43,14 +43,6 @@ theorem d1exc_two (hF : B17Facts x F s t) (h : D1Exc x F s) :
 
 /-! ## the sign of the second-order tie at (N, -A):  z6 - z2 at -A is `j - i`, NOT `i - j` -/
 
-theorem z62_negA (x : Fin 7 → ℝ³) :
-    ⟪x 6 - x 2, x 1 - x 0⟫ = ⟪x 0 - x 1, x 2 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ := by
-  have e1 : x 6 - x 2 = (x 6 - x 1) - (x 2 - x 1) := by abel
-  have e2 : x 1 - x 0 = -(x 0 - x 1) := by abel
-  rw [e1, e2, inner_neg_right, inner_sub_left, real_inner_comm (x 0 - x 1) (x 6 - x 1),
-    real_inner_comm (x 0 - x 1) (x 2 - x 1)]
-  ring
-
 /-! ## (3) P9: three orthogonal directions -/
 
 theorem p9_orth3 {D M R Z : ℝ³} (hD : D ≠ 0) (hM : M ≠ 0) (hR : R ≠ 0)
@@ -110,17 +102,6 @@ theorem p9_MN (hF : B17Facts x F s t) (h9 : P9 x) :
     real_inner_comm (x 4 - x 6) (x 4 - x 0), hDM] at hMv
   field_simp
   linarith
-
-theorem p9_u_lt (hF : B17Facts x F s t) : (1 - s) / t < 1 := by
-  have ht := facts_ht hF
-  have hst : 1 < s + t := by
-    have := hst_of_fac F (facts_hx3 hF) (facts_hs hF) ht
-    exact this
-  rw [div_lt_one ht]; linarith
-
-theorem p9_u_nonneg (hF : B17Facts x F s t) (hs : s ≤ 1) :
-    0 ≤ (1 - s) / t :=
-  div_nonneg (by linarith) (facts_ht hF).le
 
 theorem p9_R_orth (hF : B17Facts x F s t) (h9 : P9 x) :
     ⟪x 4 - x 0, (x 5 - x 0) - ((1 - s) / t) • (x 4 - x 0)⟫ = 0 ∧
@@ -234,36 +215,5 @@ theorem p9_s1_false (hF : B17Facts x F s t) (h9 : P9 x) (hs : s = 1) :
   nlinarith
 
 /-! ## (4) wrappers in the shape of the root leaves (residues as explicit hypotheses) -/
-
-/-- root leaf `d <= 1`: `ResOpen38` plus the two-disjunct `D1Exc` residue. -/
-theorem leaf_d1
-    (hE : B17Facts x F s t → Yf x 5 0 ≤ 1 →
-      ((1 < s ∧ ⟪x 3 - x 0, x 5 - x 0⟫ ≤ ⟪x 6 - x 0, x 5 - x 0⟫) ∨
-       (s ≤ 1 ∧ ⟪x 4 - x 0, x 5 - x 0⟫ ≤ ⟪x 6 - x 0, x 5 - x 0⟫)) → False) :
-    B17Facts x F s t → Yf x 5 0 ≤ 1 → D1Exc x F s → False :=
-  fun hF hd h => hE hF hd (d1exc_two hF h)
-
-/-- root leaf `d > 1, s = 1`: P9 is gone. -/
-theorem leaf_s1
-    (hP : B17Facts x F s t → 1 < Yf x 5 0 → s = 1 → P11 x ∨ P8 x → False) :
-    B17Facts x F s t → 1 < Yf x 5 0 → s = 1 → P11 x ∨ P8 x ∨ P9 x → False := by
-  intro hF hd hs h
-  rcases h with h | h | h
-  · exact hP hF hd hs (Or.inl h)
-  · exact hP hF hd hs (Or.inr h)
-  · exact p9_s1_false hF h hs
-
-/-- root leaf `d > 1, s < 1`: `P8` and `P9`; `Small` is the P9 residue. -/
-theorem leaf_lt (Small : Prop) (h38 : ResOpen38 x F s t)
-    (hP8 : B17Facts x F s t → 1 < Yf x 5 0 → s < 1 → P8 x → False)
-    (h25 : B17Facts x F s t → 1 < Yf x 5 0 → s ≤ 1 → P9 x → Open38 x ∨ Small)
-    (hS : Small → False) :
-    B17Facts x F s t → 1 < Yf x 5 0 → s < 1 → P8 x ∨ P9 x → False := by
-  intro hF hd hs h
-  rcases h with h | h
-  · exact hP8 hF hd hs h
-  · rcases h25 hF hd hs.le h with o | o
-    · exact h38 hF o
-    · exact hS o
 
 end Minimality.A31Red

@@ -128,41 +128,6 @@ public theorem g0a_boxL1_facings {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
     · exact False.elim (not_lt.mpr hL1.2 h.2.2.2.1)
   · exact Or.inl hTie
 
-/-- **`[A328 ID-V5]`:** Universal 1-line ring identity at `V025 x` for any `n : ℝ³`. -/
-public theorem id_v5 {x : Fin 7 → ℝ³} (n : ℝ³) (hf : Yf x 5 2 ≠ 0) :
-    -⟪n, V025 x⟫ =
-      (Yf x 5 0 + Yf x 5 1 - 1) * ⟪n, V012 x⟫ +
-      Yf x 5 2 * (⟪n, x 0 - x 1⟫ - ⟪n, x 2 - x 1⟫) * delta012 x +
-      Yf x 5 2 * (A025 x + B025 x) * ⟪n, x 6 - x 1⟫ := by
-  have ho5 : Yf x 5 2 * o5_of x = Yf x 5 0 + Yf x 5 1 - 1 := by
-    rw [o5_of]; field_simp [hf]
-  have hV012 : ⟪n, V012 x⟫ = A025 x * ⟪n, x 0 - x 1⟫ + B025 x * ⟪n, x 2 - x 1⟫ := by
-    rw [V012_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right]
-    rfl
-  have hV025 : ⟪n, V025 x⟫ =
-      -(Yf x 5 2 * (A025 x * o5_of x + delta012 x)) * ⟪n, x 0 - x 1⟫ -
-      (Yf x 5 2 * (B025 x * o5_of x - delta012 x)) * ⟪n, x 2 - x 1⟫ -
-      (Yf x 5 2 * (A025 x + B025 x)) * ⟪n, x 6 - x 1⟫ := by
-    rw [V025, Minimality.TailR0Cells.emb_frameE_eq, inner_add_right, inner_add_right,
-      real_inner_smul_right, real_inner_smul_right, real_inner_smul_right]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    ring
-  rw [hV025, hV012]
-  linear_combination (A025 x * ⟪n, x 0 - x 1⟫ + B025 x * ⟪n, x 2 - x 1⟫) * ho5
-
-/-- **`[A328 ID-V4]`:** `pi24` mirror of `id_v5` at `V025 (x ∘ pi24)`. -/
-public theorem id_v4 {x : Fin 7 → ℝ³} (n : ℝ³) (hf' : Yf (x ∘ pi24) 5 2 ≠ 0) :
-    -⟪n, V025 (x ∘ pi24)⟫ =
-      (Yf (x ∘ pi24) 5 0 + Yf (x ∘ pi24) 5 1 - 1) * ⟪n, V012 (x ∘ pi24)⟫ +
-      Yf (x ∘ pi24) 5 2 * (⟪n, x 0 - x 1⟫ - ⟪n, x 6 - x 1⟫) * delta012 (x ∘ pi24) +
-      Yf (x ∘ pi24) 5 2 * (A025 (x ∘ pi24) + B025 (x ∘ pi24)) * ⟪n, x 2 - x 1⟫ := by
-  have h := id_v5 (x := x ∘ pi24) n hf'
-  have h01 : (x ∘ pi24) 0 - (x ∘ pi24) 1 = x 0 - x 1 := rfl
-  have h21 : (x ∘ pi24) 2 - (x ∘ pi24) 1 = x 6 - x 1 := rfl
-  have h61 : (x ∘ pi24) 6 - (x ∘ pi24) 1 = x 2 - x 1 := rfl
-  rw [h01, h21, h61] at h
-  exact h
-
 private theorem a329_h4_x5_x2_alg
     (g00 g11 g22 u01 u02 u12 a b c d e f : ℝ) (hb : b ≠ 0) :
     let Ap := g22 + u02
@@ -189,90 +154,6 @@ private theorem a329_h4_x5_x2_alg
     M11 * gdot = (e - 1) * b * D02 * detG + S4p * (w1 + Hp5) := by
   dsimp only [detG3, w1G]
   field_simp [hb]; ring
-
-/-- **`[A329 Sec. 2]`:** Exact 1-line ring identity for `H_4(x5) < H_4(x2)` on `0-6-2-5`:
-`M11 * ⟪x 2 - x 5, V025 (x ∘ pi24)⟫ = (Yf x 5 1 - 1) * b * D02 * detG + S4'_num x * (w1 + H'5_num)`. -/
-public theorem a329_h4_x5_x2_id {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : Minimality.T24.CbarIn x) :
-    let g00 := Gm x 0 0
-    let g11 := Gm x 1 1
-    let g22 := Gm x 2 2
-    let u01 := -Gm x 0 1
-    let u02 := -Gm x 0 2
-    let u12 := -Gm x 1 2
-    let M11 := g00 * g22 - u02 ^ 2
-    let D02 := (g22 + u02) + (g00 + u02)
-    let w1 := w1G g00 g22 u01 u02 u12
-    let Hp5 := M11 * (Yf x 5 0 + Yf x 5 2 - 1) - Yf x 5 1 * ((g22 + u02) * u01 + (g00 + u02) * u12)
-    M11 * ⟪x 2 - x 5, V025 (x ∘ pi24)⟫ =
-      (Yf x 5 1 - 1) * Yf x 4 1 * D02 * detG3 g00 g11 g22 u01 u02 u12 +
-      S4'_num x * (w1 + Hp5) := by
-  have hb := yf_p41''' F hC
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have h5 := Minimality.Frame.frame_eq x 1 0 2 6 hE 5
-  have hx5 : x 5 - x 1 =
-      Yf x 5 0 • (x 0 - x 1) + Yf x 5 1 • (x 2 - x 1) + Yf x 5 2 • (x 6 - x 1) := by
-    rw [sub_eq_iff_eq_add']; simpa [Yf, Minimality.TailR0Cells.emb_frameE_eq] using h5
-  have hx25 : x 2 - x 5 =
-      (-Yf x 5 0) • (x 0 - x 1) + (1 - Yf x 5 1) • (x 2 - x 1) + (-Yf x 5 2) • (x 6 - x 1) := by
-    rw [show x 2 - x 5 = (x 2 - x 1) - (x 5 - x 1) by abel, hx5]
-    module
-  have hV4 : V025 (x ∘ pi24) =
-      (-(Yf (x ∘ pi24) 5 2 * (A025 (x ∘ pi24) * o5_of (x ∘ pi24) + delta012 (x ∘ pi24)))) • (x 0 - x 1) +
-      (-(Yf (x ∘ pi24) 5 2 * (A025 (x ∘ pi24) + B025 (x ∘ pi24)))) • (x 2 - x 1) +
-      (-(Yf (x ∘ pi24) 5 2 * (B025 (x ∘ pi24) * o5_of (x ∘ pi24) - delta012 (x ∘ pi24)))) • (x 6 - x 1) := by
-    rw [V025, Minimality.TailR0Cells.emb_frameE_eq]
-    have h01 : (x ∘ pi24) 0 - (x ∘ pi24) 1 = x 0 - x 1 := rfl
-    have h21 : (x ∘ pi24) 2 - (x ∘ pi24) 1 = x 6 - x 1 := rfl
-    have h61 : (x ∘ pi24) 6 - (x ∘ pi24) 1 = x 2 - x 1 := rfl
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, h01, h21, h61]
-    abel
-  obtain ⟨h50, h51, h52⟩ := yf_pi24_5_4''' F
-  have hs10 : Gm x 1 0 = Gm x 0 1 := by
-    simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 1) 0).symm
-  have hs20 : Gm x 2 0 = Gm x 0 2 := by
-    simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 2) 0).symm
-  have hs21 : Gm x 2 1 = Gm x 1 2 := by
-    simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 2) 1).symm
-  have hinner : ⟪x 2 - x 5, V025 (x ∘ pi24)⟫ =
-      (-Yf x 5 0) * (Gm x 0 0 * (-(Yf x 4 1 * ((Gm x 2 2 + -Gm x 0 2) * ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) + (-Gm x 0 1 - -Gm x 1 2)))) -
-        (-Gm x 0 1) * (-(Yf x 4 1 * ((Gm x 2 2 + -Gm x 0 2) + (Gm x 0 0 + -Gm x 0 2)))) -
-        (-Gm x 0 2) * (-(Yf x 4 1 * ((Gm x 0 0 + -Gm x 0 2) * ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) - (-Gm x 0 1 - -Gm x 1 2))))) +
-      (1 - Yf x 5 1) * (-(-Gm x 0 1) * (-(Yf x 4 1 * ((Gm x 2 2 + -Gm x 0 2) * ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) + (-Gm x 0 1 - -Gm x 1 2)))) +
-        Gm x 1 1 * (-(Yf x 4 1 * ((Gm x 2 2 + -Gm x 0 2) + (Gm x 0 0 + -Gm x 0 2)))) -
-        (-Gm x 1 2) * (-(Yf x 4 1 * ((Gm x 0 0 + -Gm x 0 2) * ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) - (-Gm x 0 1 - -Gm x 1 2))))) +
-      (-Yf x 5 2) * (-(-Gm x 0 2) * (-(Yf x 4 1 * ((Gm x 2 2 + -Gm x 0 2) * ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) + (-Gm x 0 1 - -Gm x 1 2)))) -
-        (-Gm x 1 2) * (-(Yf x 4 1 * ((Gm x 2 2 + -Gm x 0 2) + (Gm x 0 0 + -Gm x 0 2)))) +
-        Gm x 2 2 * (-(Yf x 4 1 * ((Gm x 0 0 + -Gm x 0 2) * ((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) - (-Gm x 0 1 - -Gm x 1 2))))) := by
-    rw [hx25, hV4]
-    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
-    have hg00 : ⟪x 0 - x 1, x 0 - x 1⟫ = Gm x 0 0 := rfl
-    have hg01 : ⟪x 0 - x 1, x 2 - x 1⟫ = Gm x 0 1 := rfl
-    have hg02 : ⟪x 0 - x 1, x 6 - x 1⟫ = Gm x 0 2 := rfl
-    have hg10 : ⟪x 2 - x 1, x 0 - x 1⟫ = Gm x 0 1 := by
-      simpa [Gm, frameGram] using hs10
-    have hg11 : ⟪x 2 - x 1, x 2 - x 1⟫ = Gm x 1 1 := rfl
-    have hg12 : ⟪x 2 - x 1, x 6 - x 1⟫ = Gm x 1 2 := rfl
-    have hg20 : ⟪x 6 - x 1, x 0 - x 1⟫ = Gm x 0 2 := by
-      simpa [Gm, frameGram] using hs20
-    have hg21 : ⟪x 6 - x 1, x 2 - x 1⟫ = Gm x 1 2 := by
-      simpa [Gm, frameGram] using hs21
-    have hg22 : ⟪x 6 - x 1, x 6 - x 1⟫ = Gm x 2 2 := rfl
-    rw [hg00, hg01, hg02, hg10, hg11, hg12, hg20, hg21, hg22]
-    dsimp only [A025, B025, o5_of, delta012]
-    rw [h50, h51, h52]
-    have hg11' : Gm (x ∘ pi24) 1 1 = Gm x 2 2 := rfl
-    have hg00' : Gm (x ∘ pi24) 0 0 = Gm x 0 0 := rfl
-    have hg01' : Gm (x ∘ pi24) 0 1 = Gm x 0 2 := rfl
-    have hg02' : Gm (x ∘ pi24) 0 2 = Gm x 0 1 := rfl
-    have hg12' : Gm (x ∘ pi24) 1 2 = Gm x 1 2 := by
-      have h12 : Gm (x ∘ pi24) 1 2 = Gm x 2 1 := rfl
-      rw [h12]; exact hs21
-    rw [hg11', hg00', hg01', hg02', hg12']
-    ring
-  rw [hinner]
-  exact a329_h4_x5_x2_alg (Gm x 0 0) (Gm x 1 1) (Gm x 2 2) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2)
-    (Yf x 4 0) (Yf x 4 1) (Yf x 4 2) (Yf x 5 0) (Yf x 5 1) (Yf x 5 2) hb.ne'
 
 /-- Narrowed `ChainTailG11b_rem4`: adds `(LC012Fail x F ∨ LC012Tie x F)` and its `pi24` mirror
 via `g0a_of_coreRest`. -/

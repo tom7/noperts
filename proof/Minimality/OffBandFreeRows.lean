@@ -37,11 +37,10 @@ open Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.ResidueR
   Minimality.T24.TailCerts Minimality.T24.Sym Minimality.TailSplit Minimality.TailK2Close
   Minimality.TailK2Wire Minimality.TailLam2Split Minimality.TailFlipFacet Minimality.OffBandWlog
   Minimality.CoverOB1 Minimality.HeadMirrorMid Minimality.T24.Corner Minimality.Frame Minimality.H21
-  Minimality.T24.Stmt Minimality.TailWire Minimality.T24.ChamberAssembly
-  Minimality.EdgeTilt Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.TailMirror Minimality.OpenSeven
-  Minimality.TailAssembly Minimality.T24.M4 Minimality.TailEVT
-  Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape
+  Minimality.T24.Stmt Minimality.TailWire Minimality.T24.ChamberAssembly Minimality.EdgeTilt
+  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
+  Minimality.MidAssembly Minimality.TailMirror Minimality.OpenSeven Minimality.T24.M4
+  Minimality.TailEVT Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape
 
 set_option maxRecDepth 100000 in
 theorem fin_low : ∀ r : Fin 5 → Fin 5, r 0 < r 1 → r 2 < r 4 → r 3 < r 1 → r 0 < r 4 →

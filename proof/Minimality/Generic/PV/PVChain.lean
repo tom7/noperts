@@ -5,7 +5,6 @@ public import Minimality.FaceChain
 
 @[expose] public section
 
-
 /-! Task 3: chain depths are V-shaped (lower chain) / Λ-shaped (upper chain), and the list-level
 Lemma SK bridge `CU (chain ++ R) ↔ CU (skeleton ++ R)`. -/
 
@@ -15,48 +14,6 @@ open Finset
 /-- A sequence strictly decreasing up to `m`, strictly increasing from `m`. -/
 def VShapedSeq {n : ℕ} (f : Fin n → ℝ) : Prop :=
   ∃ m : Fin n, (∀ i j, i < j → j ≤ m → f j < f i) ∧ (∀ i j, m ≤ i → i < j → f i < f j)
-
-theorem vshaped_of_nolocmax {n : ℕ} (f : Fin n → ℝ) (hn : 0 < n) (hinj : Function.Injective f)
-    (h : ∀ i j l : Fin n, i < j → j < l → f j < max (f i) (f l)) : VShapedSeq f := by
-  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
-  obtain ⟨m, hm⟩ := Finite.exists_min f
-  have hlt : ∀ i, i ≠ m → f m < f i := fun i hi =>
-    lt_of_le_of_ne (hm i) (fun e => hi (hinj e.symm))
-  refine ⟨m, fun i j hij hjm => ?_, fun i j hmi hij => ?_⟩
-  · rcases hjm.eq_or_lt with rfl | hjm'
-    · exact hlt i (ne_of_lt hij)
-    · have h1 := h i j m hij hjm'
-      have h2 := hlt j (ne_of_lt hjm')
-      rcases le_total (f i) (f m) with h3 | h3
-      · rw [max_eq_right h3] at h1; linarith
-      · rw [max_eq_left h3] at h1; exact h1
-  · rcases hmi.eq_or_lt with rfl | hmi'
-    · exact hlt j (ne_of_gt hij)
-    · have h1 := h m i j hmi' hij
-      have h2 := hlt i (ne_of_gt hmi')
-      rcases le_total (f m) (f j) with h3 | h3
-      · rw [max_eq_right h3] at h1; exact h1
-      · rw [max_eq_left h3] at h1; linarith
-
-theorem vshaped_of_nolocmin {n : ℕ} (f : Fin n → ℝ) (hn : 0 < n) (hinj : Function.Injective f)
-    (h : ∀ i j l : Fin n, i < j → j < l → min (f i) (f l) < f j) : VShapedSeq fun i => -f i := by
-  refine vshaped_of_nolocmax _ hn (fun a b hab => hinj (neg_injective hab)) fun i j l hij hjl => ?_
-  have := h i j l hij hjl
-  rw [max_neg_neg]; linarith
-
-/-- Lower chain of a planar set in convex position: second coordinate is V-shaped. -/
-theorem lowerChain_vshaped {n : ℕ} (hn : 0 < n) (c : Fin n → ℝ²)
-    (hnolocmax : ∀ i j l : Fin n, i < j → j < l → c j 1 < max (c i 1) (c l 1))
-    (hinj : Function.Injective fun i => c i 1) : VShapedSeq fun i => c i 1 :=
-  vshaped_of_nolocmax _ hn hinj hnolocmax
-
-/-- Upper chain: Λ-shaped. -/
-theorem upperChain_lambdashaped {n : ℕ} (hn : 0 < n) (c : Fin n → ℝ²)
-    (hnolocmin : ∀ i j l : Fin n, i < j → j < l → min (c i 1) (c l 1) < c j 1)
-    (hinj : Function.Injective fun i => c i 1) : VShapedSeq fun i => -(c i 1) :=
-  vshaped_of_nolocmin _ hn hinj hnolocmin
-
-
 
 /-- **Lemma SK for chains (V-shaped).**  A chain whose depth list is `A ++ B` (`A` strictly decreasing,
 `B` strictly increasing) followed by the rest `R` of the rim: the rim is cyclically unimodal iff the
@@ -204,7 +161,6 @@ theorem CU_chain_V : ∀ (n : ℕ) (A B R : List ℝ) (a e c : ℝ), A.length + 
       have hdel := CU_del_mid [] a0 p e (c' :: R) (by simpa using hnd)
         (by exact Or.inr ⟨by linarith, by linarith⟩)
       rw [skel1_mid (by intro h'; linarith) (by intro h'; linarith)]; simpa using hdel
-
 
 /-- **Lemma SK for chains (Λ-shaped).**  A chain whose depth list is `A ++ B` (`A` strictly increasing,
 `B` strictly increasing) followed by the rest `R` of the rim: the rim is cyclically unimodal iff the

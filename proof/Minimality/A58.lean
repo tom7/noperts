@@ -283,56 +283,6 @@ theorem p4p5_nonpos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   · by_contra h; push Not at h; exact hL (p4_lexAny F hCR hq hr hR h)
   · by_contra h; push Not at h; exact hL (p5_lexAny F hCR hq hr hR h)
 
-/-- **A58, the facet-3 signs**: on the bare Res236W context `N3 . T4 > 0` and `N3 . T5 > 0`
-(`T4 = (mu + P4) u - P4 v`, `mu + P4 = R4 + lam mu > 0`, `P4 <= 0`; mirror). -/
-theorem n3T_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) :
-    0 < ⟪F.N 3, T4 x⟫ ∧ 0 < ⟪F.N 3, T5 x⟫ := by
-  obtain ⟨hP4, hP5⟩ := p4p5_nonpos F hCR hq hr hR
-  obtain ⟨hB4, hB5⟩ := HB.hB_of_core hCR hq hr
-  have rho := A46b.rho_pos F hCR hq hr hR hB4
-  have nu := A46b.nu_pos F hCR hq hr hR hB5
-  obtain ⟨hR4, hR5⟩ := R236comp.rs_pos F hCR hR
-  obtain ⟨c1, c2⟩ := U36g.lam_bounds F hCR.1 (Wire60.holeRows_of_qr hCR hq hr)
-  have hq' : oblX2 x 3 ≤ 1 := by rw [← Wire60.yq F]; exact hq
-  have hr' : oblX6 x 3 ≤ 1 := by rw [← Wire60.yr F]; exact hr
-  have hl0 : 0 < footLam (x 2) (x 6) (x 3) := by linarith
-  have hl1 : footLam (x 2) (x 6) (x 3) < 1 := by linarith
-  have hy : x 3 - x 6 = -footVec (x 2) (x 6) (x 3) + (1 - footLam (x 2) (x 6) (x 3)) • (x 2 - x 6) := by
-    rw [footVec_eq]; module
-  have hv : x 3 - x 2 = -footVec (x 2) (x 6) (x 3) - footLam (x 2) (x 6) (x 3) • (x 2 - x 6) := by
-    rw [footVec_eq]; module
-  have eM : ⟪x 4 - x 0, -footVec (x 2) (x 6) (x 3)⟫ =
-      ⟪x 0, footVec (x 2) (x 6) (x 3)⟫ - ⟪x 4, footVec (x 2) (x 6) (x 3)⟫ := by
-    rw [inner_neg_right, inner_sub_left]; ring
-  have eN : ⟪x 5 - x 0, -footVec (x 2) (x 6) (x 3)⟫ =
-      ⟪x 0, footVec (x 2) (x 6) (x 3)⟫ - ⟪x 5, footVec (x 2) (x 6) (x 3)⟫ := by
-    rw [inner_neg_right, inner_sub_left]; ring
-  have eP4 : P4 x = ⟪x 4 - x 0, -footVec (x 2) (x 6) (x 3)⟫ -
-      (1 - footLam (x 2) (x 6) (x 3)) * mu4 x := by
-    simp only [P4, mu4]; rw [hy, inner_add_right, real_inner_smul_right]; ring
-  have eP5 : P5 x = ⟪x 5 - x 0, -footVec (x 2) (x 6) (x 3)⟫ -
-      footLam (x 2) (x 6) (x 3) * ⟪x 5 - x 0, x 2 - x 6⟫ := by
-    unfold P5; rw [hv, inner_sub_right, real_inner_smul_right]
-  have emu5 : mu5 x = ⟪x 5 - x 0, x 2 - x 6⟫ := by
-    unfold mu5; rw [show x 6 - x 2 = -(x 2 - x 6) by abel, inner_neg_right, neg_neg]
-  have ha : 0 < -F.f 3 (x 6) := neg_pos.2 (F.neg 3 6 (by decide))
-  have hb : 0 < -F.f 3 (x 2) := neg_pos.2 (F.neg 3 2 (by decide))
-  have e4 : ⟪F.N 3, T4 x⟫ = mu4 x * (-F.f 3 (x 6)) + P4 x * (F.f 3 (x 2) - F.f 3 (x 6)) := by
-    simp only [T4, inner_add_right, real_inner_smul_right]
-    rw [F.inner_sub, F.inner_sub, F.zero 3 3 (by decide)]; ring
-  have e5 : ⟪F.N 3, T5 x⟫ = mu5 x * (-F.f 3 (x 2)) + P5 x * (F.f 3 (x 6) - F.f 3 (x 2)) := by
-    simp only [T5, inner_add_right, real_inner_smul_right]
-    rw [F.inner_sub, F.inner_sub, F.zero 3 3 (by decide)]; ring
-  have hmu4 : 0 < mu4 x := by unfold mu4; exact rho
-  have s4 : 0 < mu4 x + P4 x := by
-    rw [eP4, eM]; nlinarith [mul_pos hl0 hmu4]
-  have s5 : 0 < mu5 x + P5 x := by
-    rw [eP5, eN, emu5]; nlinarith [mul_pos (sub_pos.2 hl1) nu]
-  constructor
-  · rw [e4]; nlinarith [mul_pos s4 ha, mul_nonneg (neg_nonneg.2 hP4) hb.le]
-  · rw [e5]; nlinarith [mul_pos s5 hb, mul_nonneg (neg_nonneg.2 hP5) ha.le]
-
 /-- **Res236W reduced to the simultaneous nonpositive edge products** (any box `B`). -/
 theorem res236W_of_P (B : Wire60.BoxP)
     (h : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →

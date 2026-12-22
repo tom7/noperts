@@ -1,7 +1,5 @@
 module
 public import Minimality.Type29FrontProjection
-public import Minimality.Type29FrontDisk
-
 
 @[expose] public section
 
@@ -171,19 +169,6 @@ theorem crossingDirection015023 (N : NF29 x) :
   dsimp [NF29.P4, NF29.P5]
   nf29_vec N
 
-/-- On the low-vertex-0 side of this chamber only the positive height
-difference case occurs. The other slope cases are confined to h₀ > 1. -/
-theorem h0_lt_h2_of_gramCutoff_of_h0_le_one (N : NF29 x) (hc : GramCutoffCell N)
-    (h0 : N.h0 ≤ 1) : N.h0 < N.h2 := by
-  by_contra h
-  have hid : N.h0 * N.dG = (1 - N.h0) * N.P4 + N.a0 * (N.h2 - N.h0) := by
-    simp only [NF29.dG, NF29.P4]
-    ring
-  have hP : 0 ≤ N.P4 := by simpa [NF29.P4, mul_comm] using N.hF5.le
-  have hright := add_nonneg (mul_nonneg (sub_nonneg.mpr h0) hP)
-    (mul_nonneg_of_nonpos_of_nonpos N.ha0.le (sub_nonpos.mpr (le_of_not_gt h)))
-  exact (not_lt_of_ge (show 0 ≤ N.h0 * N.dG by rwa [hid])) (mul_neg_of_pos_of_neg N.hh0 hc.1)
-
 /-- A geometric form of the crossed-bounds comparison, ready to use with a
 second view on the chamber where vertex 2 is at least as high as vertex 0. -/
 theorem crossed015023_nonneg (N : NF29 x) (h : ProjectedFailure015023 N) (hh : N.h0 ≤ N.h2) :
@@ -198,10 +183,6 @@ without carrying the four-row interval or the separate disk bound in its definit
 def Hole29R12 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
   Hole29R8 x N ∧ (GramCutoffCell N → FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x) →
     ProjectedFailure015023 N)
-
-theorem hole29R11_of_hole29R12 (N : NF29 x) (h : Hole29R12 x N) : Hole29R11 x N :=
-  ⟨⟨h.1, failureInterval015023_of_hole N h.1⟩, fun hc hf =>
-    frontDiskRes_of_not_lexAny N hc hf (hole29_of_hole29R7 h.1.1).2.2.2.2.2.1⟩
 
 theorem type29_rupert_or_holeR12 (N : NF29 x) (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) :
     IsRupert (univ.image x) ∨ Hole29R12 x N :=

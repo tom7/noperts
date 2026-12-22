@@ -4853,18 +4853,4 @@ def rowsMpmmmNotP6 : List Nat := [
 /-- Packed rows of core MpmmmNotP, in chunks. -/
 def rowsMpmmmNotP : List (List Nat) := [rowsMpmmmNotP0, rowsMpmmmNotP1, rowsMpmmmNotP2, rowsMpmmmNotP3, rowsMpmmmNotP4, rowsMpmmmNotP5, rowsMpmmmNotP6]
 
-/-- Number of row chunks. -/
-def nChunksMpmmmNotP : Nat := 7
-
-open V W in
-/-- The class literals (single literal family 26 rows) of core MpmmmNotP. -/
-def unitsGenMpmmmNotP : List LitW := [(true, base (ng (br 1 2 3 4))), (true, base (ng (br 1 3 5 6))), (true, base (ng (br 1 4 5 6))), (true, base (ng (br 2 4 5 6)))]
-
-open V W in
-/-- The class clauses (the family 26 rows with several literals) of core MpmmmNotP. -/
-def clausesGenMpmmmNotP : List (List LitW) := [[(true, base (kv 3 3 16)), (true, base (ng (kv 3 3 16))), (true, base (kv 3 4 15)), (true, base (ng (kv 3 4 15)))], [(true, base (tq 0 6)), (true, base (tq 0 10)), (true, base (tp 6 10))]]
-
-/-- The `LS t s view k` lines of the vmap: `lineS(t, s, x) = k * T(view, x)`, as `(t, s, view, k)`. -/
-def lsTabMpmmmNotP : List (Nat × Nat × Nat × Int) := [(0, 1, 0, -1), (0, 2, 1, 1), (0, 3, 21, 1), (0, 4, 22, 1), (0, 5, 6, -1), (0, 6, 23, 1), (0, 7, 24, 1), (0, 8, 25, 1), (1, 0, 0, 1), (1, 2, 26, 1), (1, 3, 27, 1), (1, 4, 5, -1), (1, 5, 10, 1), (1, 6, 28, 1), (1, 7, 29, 1), (1, 8, 30, 1), (2, 0, 1, -1), (2, 1, 26, -1), (2, 3, 4, 1), (2, 4, 31, 1), (2, 5, 32, 1), (2, 6, 13, -1), (2, 7, 33, 1), (2, 8, 34, 1), (3, 0, 21, -1), (3, 1, 27, -1), (3, 2, 4, -1), (3, 4, 3, 1), (3, 5, 35, 1), (3, 6, 16, 1), (3, 7, 36, 1), (3, 8, 15, -1), (4, 0, 22, -1), (4, 1, 5, 1), (4, 2, 31, -1), (4, 3, 3, -1), (4, 5, 37, 1), (4, 6, 38, 1), (4, 7, 39, 1), (4, 8, 19, -1), (5, 0, 6, 1), (5, 1, 10, -1), (5, 2, 32, -1), (5, 3, 35, -1), (5, 4, 37, -1), (5, 6, 40, 1), (5, 7, 14, 1), (5, 8, 41, 1), (6, 0, 23, -1), (6, 1, 28, -1), (6, 2, 13, 1), (6, 3, 16, -1), (6, 4, 38, -1), (6, 5, 40, -1), (6, 7, 11, -1), (6, 8, 42, 1), (7, 0, 24, -1), (7, 1, 29, -1), (7, 2, 33, -1), (7, 3, 36, -1), (7, 4, 39, -1), (7, 5, 14, -1), (7, 6, 11, 1), (7, 8, 17, 1), (8, 0, 25, -1), (8, 1, 30, -1), (8, 2, 34, -1), (8, 3, 15, 1), (8, 4, 19, 1), (8, 5, 41, -1), (8, 6, 42, -1), (8, 7, 17, -1)]
-
 end Minimality.H24T.SAT

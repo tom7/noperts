@@ -117,38 +117,6 @@ theorem dep_depth {p : ℕ} (mu : Fin p → ℝ) (y : Fin p → ℝ³) (hdep : �
   simp only [sum_inner, real_inner_smul_left, inner_zero_left] at h
   exact h
 
-/-- **Facet pairing**: if exactly two support points `i ≠ j` of an affine dependency lie off
-facet `t`, their weights have opposite signs. -/
-theorem dep_sign_of_facet {m n p : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
-    (F : S0xFac m S x) (P : Fin p → Fin n) (mu : Fin p → ℝ) (hsum : ∑ i, mu i = 0)
-    (hdep : ∑ i, mu i • x (P i) = 0) (t : Fin m) {i j : Fin p} (hij : i ≠ j)
-    (hi : P i ∉ S t) (hj : P j ∉ S t) (hon : ∀ l, l ≠ i → l ≠ j → P l ∈ S t) :
-    SignType.sign (mu i) = -SignType.sign (mu j) := by
-  have hf : ∀ y, F.f t y = F.f t 0 + ⟪F.N t, y⟫ := by
-    intro y; have := F.hN t y 0; rw [sub_zero] at this; linarith
-  have hs : ∑ l, mu l * F.f t (x (P l)) = 0 := by
-    have hf' : ∀ l, mu l * F.f t (x (P l)) = mu l * F.f t 0 + mu l * ⟪F.N t, x (P l)⟫ := by
-      intro l; rw [hf (x (P l)), mul_add]
-    simp only [hf']
-    rw [Finset.sum_add_distrib, ← Finset.sum_mul, hsum, zero_mul, zero_add]
-    have := dep_depth mu (fun l => x (P l)) hdep (F.N t)
-    simpa [real_inner_comm] using this
-  rw [Fintype.sum_eq_add i j hij (fun l hl => by rw [F.zero t _ (hon l hl.1 hl.2), mul_zero])]
-    at hs
-  have fi := F.neg t _ hi
-  have fj := F.neg t _ hj
-  rcases lt_trichotomy (mu j) 0 with h | h | h
-  · have : 0 < mu i := by
-      by_contra hc; push Not at hc; nlinarith [mul_nonneg_of_nonpos_of_nonpos hc fi.le]
-    rw [sign_pos this, sign_neg h]; rfl
-  · have : mu i = 0 := by
-      rw [h, zero_mul, add_zero] at hs
-      exact (mul_eq_zero.mp hs).resolve_right fi.ne
-    rw [this, h, sign_zero]; rfl
-  · have : mu i < 0 := by
-      by_contra hc; push Not at hc; nlinarith [mul_nonpos_of_nonneg_of_nonpos hc fi.le]
-    rw [sign_neg this, sign_pos h]
-
 /-! ### Soundness of the pieces -/
 
 theorem clauseOK_sound {p : ℕ} {L : List (Fin p)} {z : Fin p → ℝ}
@@ -228,58 +196,5 @@ theorem exists_order {p : ℕ} (z : Fin p → ℝ) (hz : Function.Injective z) :
     exact lt_irrefl _ h
 
 /-! ### Main theorem -/
-
-/-- **Single-view closure.** -/
-theorem single_view_closure {m n p : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
-    (F : S0xFac m S x) (P : Fin p → Fin n) (w : ℝ³) (sw : Fin m → SignType)
-    (hsw : ∀ t, SignType.sign ⟪F.N t, w⟫ = sw t)
-    (R : List (Rim m p))
-    (hR : ∀ ρ ∈ R, ∃ d1 : ℝ³, ∀ t, sw t = 0 → SignType.sign ⟪F.N t, d1⟫ = ρ.sd t)
-    (forced : List (Fin p × Fin p))
-    (hforced : ∀ ij ∈ forced, ⟪x (P ij.2), w⟫ < ⟪x (P ij.1), w⟫)
-    (deps : List (Fin p → SignType))
-    (hdeps : ∀ s ∈ deps, ∃ mu : Fin p → ℝ, ∑ i, mu i = 0 ∧ ∑ i, mu i • x (P i) = 0 ∧
-      ∀ i, SignType.sign (mu i) = s i)
-    (hgen : ∀ i j, i ≠ j → ⟪x (P i), w⟫ ≠ ⟪x (P j), w⟫)
-    (hcheck : check S P sw forced deps R = true) : Minimality.Gen.LexAny F := by
-  classical
-  set z : Fin p → ℝ := fun i => ⟪x (P i), w⟫ with hzdef
-  have hzinj : Function.Injective z := fun i j h => by
-    by_contra hne; exact hgen i j hne h
-  obtain ⟨L, hL, hrk⟩ := exists_order z hzinj
-  simp only [check, Bool.and_eq_true, List.all_eq_true] at hcheck
-  obtain ⟨hval, hperm⟩ := hcheck
-  have hL' := hperm L hL
-  simp only [Bool.or_eq_true, List.any_eq_true] at hL'
-  rcases hL' with (⟨ij, hij, hlt⟩ | ⟨s, hs, hsep⟩) | ⟨ρ, hρ, hok⟩
-  · rw [Nat.blt_eq] at hlt
-    exact absurd (hforced ij hij) (not_lt.mpr (hrk _ _ hlt).le)
-  · exfalso
-    obtain ⟨mu, hsum, hdep, hsg⟩ := hdeps s hs
-    have hz : ∑ i, mu i * z i = 0 := dep_depth mu (fun i => x (P i)) hdep w
-    rcases hsep with h | h
-    · exact sepR_sound hrk hsg hsum hz h
-    · refine sepR_sound (mu := fun i => -mu i) hrk (fun i => ?_) ?_ ?_ h
-      · rw [Left.sign_neg, hsg]
-      · rw [Finset.sum_neg_distrib, hsum, neg_zero]
-      · simp only [neg_mul, Finset.sum_neg_distrib, hz, neg_zero]
-  · have hv := hval ρ hρ
-    simp only [rimValid, Bool.and_eq_true, decide_eq_true_eq] at hv
-    obtain ⟨⟨⟨⟨hk, hinj⟩, hcyc⟩, hU⟩, hD⟩ := hv
-    obtain ⟨d1, hd1⟩ := hR ρ hρ
-    refine Minimality.GenQuad.lexAny_of_clauses F hk hinj hcyc w d1 0 ?_ ?_ ?_
-    · intro t ht
-      rw [inner_zero_right]
-      rcases hU t ht with h | ⟨h0, h1⟩
-      · exact Or.inl (sign_eq_one_iff.mp ((hsw t).trans h))
-      · refine Or.inr ⟨sign_eq_zero_iff.mp ((hsw t).trans h0), Or.inl ?_⟩
-        exact sign_eq_one_iff.mp ((hd1 t h0).trans h1)
-    · intro t ht
-      rw [inner_zero_right, neg_zero]
-      rcases hD t ht with h | ⟨h0, h1⟩
-      · exact Or.inl (neg_pos.mpr (sign_eq_neg_one_iff.mp ((hsw t).trans h)))
-      · refine Or.inr ⟨neg_eq_zero.mpr (sign_eq_zero_iff.mp ((hsw t).trans h0)), Or.inl ?_⟩
-        exact neg_pos.mpr (sign_eq_neg_one_iff.mp ((hd1 t h0).trans h1))
-    · exact rimOK_sound hrk (y := fun i => x (P i)) (fun i => rfl) ρ hok
 
 end Minimality.SVC

@@ -954,7 +954,6 @@ def ZppppS9 : List Step := [
 (3406,[61],[3396,3330,3014,3016,3347,3285,2494]),
 (3412,[],[3398,3406,68])
 ]
-def ZppppSteps : List Step := ZppppS0 ++ ZppppS1 ++ ZppppS2 ++ ZppppS3 ++ ZppppS4 ++ ZppppS5 ++ ZppppS6 ++ ZppppS7 ++ ZppppS8 ++ ZppppS9
 def ZppppCnf : List Cl := [
 [3,5],
 [7,9],

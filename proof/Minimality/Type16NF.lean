@@ -52,10 +52,6 @@ theorem det3_nfV (E₁ E₂ E₃ : ℝ³) (x₁ y₁ z₁ x₂ y₂ z₂ x₃ y�
       det3c x₁ y₁ z₁ x₂ y₂ z₂ x₃ y₃ z₃ * det3 E₁ E₂ E₃ := by
   simp only [nfV, det3c, det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
 
-theorem inner_nfP (o E₁ E₂ E₃ u : ℝ³) (α β γ : ℝ) :
-    ⟪nfP o E₁ E₂ E₃ α β γ, u⟫ = ⟪o, u⟫ + α * ⟪E₁, u⟫ + β * ⟪E₂, u⟫ + γ * ⟪E₃, u⟫ := by
-  simp only [nfP, inner_add_left, real_inner_smul_left]
-
 theorem inner_nfV (E₁ E₂ E₃ u : ℝ³) (α β γ : ℝ) :
     ⟪nfV E₁ E₂ E₃ α β γ, u⟫ = α * ⟪E₁, u⟫ + β * ⟪E₂, u⟫ + γ * ⟪E₃, u⟫ := by
   simp only [nfV, inner_add_left, real_inner_smul_left]
@@ -426,7 +422,6 @@ theorem EdgeMid.swap {v w a b m : ℝ³} (h : EdgeMid v w a b m) : EdgeMid v w b
 
 /-! ### Tools for the certificates -/
 
-
 theorem nfV_ne_zero {E₁ E₂ E₃ : ℝ³} {α β γ : ℝ} (hD : det3 E₁ E₂ E₃ ≠ 0)
     (h : α ≠ 0 ∨ β ≠ 0 ∨ γ ≠ 0) : nfV E₁ E₂ E₃ α β γ ≠ 0 := by
   intro h0
@@ -470,10 +465,6 @@ def CertN16 (x : Fin 7 → ℝ³) : Prop := ∃ u, Named16 x u ∧ RimCert (univ
 
 theorem named16_seg {x : Fin 7 → ℝ³} (i j : Fin 7) : Named16 x (x j - x i) :=
   ⟨.inl (i, j), 1, one_ne_zero, (one_smul _ _).symm⟩
-
-theorem vtxView16_sigma (x : Fin 7 → ℝ³) (t : Fin 6) :
-    vtxView16 (x ∘ sigma16) t = vtxView16 x (t + 3) := by
-  fin_cases t <;> rfl
 
 /-- **`rimCert_edgePair_robust` in either orientation** (as `isRupert_edgePairσ_robust`). -/
 theorem rimCert_edgePairσ_robust {v w a b c : ℝ³} (V : Finset ℝ³) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
@@ -651,11 +642,6 @@ theorem Cert16.toN {x : Fin 7 → ℝ³} (h : Cert16 x) : CertN16 x := by
       (mem_image7 a) (mem_image7 b) hT hz hV⟩
   · exact ⟨_, ⟨v, c, hc, rfl⟩, hr.rimCert (Or.inr (Or.inl rfl))⟩
   · exact ⟨_, ⟨v, c, hc, rfl⟩, hr.rimCert (Or.inr (Or.inr rfl))⟩
-
-/-- The views under `σ`. -/
-def sigmaView16 : (Fin 7 × Fin 7) ⊕ Fin 6 → (Fin 7 × Fin 7) ⊕ Fin 6
-  | .inl (i, j) => .inl (sigma16 i, sigma16 j)
-  | .inr t => .inr (t + 3)
 
 /-- Rewrite the points of a normal form and the frame determinants: every test becomes
 `σ * (det3c … * D)`. -/

@@ -338,39 +338,6 @@ theorem isRupert_edgeView_link_torque (F : S0xFac m S x) (hx : Function.Injectiv
     (fun t ht => Or.inl (hU t ht)) (fun t ht h1 h2 => Or.inl (hD t ht h1 h2))
     (((FaceCircle.ev_parPairAt d hpp).and (FaceCircle.ev_depthSepZ d hz)).mono fun _ h => depthSepAt_of h.1 h.2) hW
 
-/-- **Type 24, view `x 3 - x 2`, rim `1 6 3 5 0` (the link of `2`), depth-separated form.**  As
-`EdgeViewLink.isRupert_edgeView23` (`016`, `046` front), with a parallel pair of the rim that the
-depths at `x 3 - x 2` separate in place of unimodal depths.  Edge `23 = 235 ∩ 236`, `v₁ = 6`,
-`v₂ = 5`. -/
-theorem isRupert_edgeView23_ds {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
-    (hB : 0 < ⟪F.N 1, x 3 - x 2⟫) (hE : 0 < ⟪F.N 4, x 3 - x 2⟫) {a b : ZMod 5}
-    (hpp : ParPairAt (fun i => x (EdgeViewLink.cLink i)) (x 3 - x 2) a b)
-    (hz : DepthSepZ (fun i => ⟪x (EdgeViewLink.cLink i), x 3 - x 2⟫) a b) :
-    IsRupert (univ.image x) := by
-  have up3 : ∀ t, (3 : Fin 7) ∈ T24.SAT.s0x_S24 t → (2 : Fin 7) ∉ T24.SAT.s0x_S24 t →
-      0 < ⟪F.N t, x 3 - x 2⟫ := fun t h3 h2 => by
-    rw [F.inner_sub, F.zero t 3 h3]; have := F.neg t 2 h2; linarith
-  have dn2 : ∀ t, (2 : Fin 7) ∈ T24.SAT.s0x_S24 t → (3 : Fin 7) ∉ T24.SAT.s0x_S24 t →
-      ⟪F.N t, x 3 - x 2⟫ < 0 := fun t h2 h3 => by
-    rw [F.inner_sub, F.zero t 2 h2]; have := F.neg t 3 h3; linarith
-  refine isRupert_edgeView_link_torque F (EdgeViewLink.inj_of_fac24 F) (by norm_num)
-    EdgeViewLink.inj_cLink EdgeViewLink.cyc_cLink (F₁ := 6) (F₂ := 7) (p := 2) (J := 3) (v₁ := 6)
-    (v₂ := 5) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    (fun t ht => ?_) (fun t ht h6 h7 => ?_) hpp hz
-  · simp only [EdgeViewLink.ULink, Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl
-    · exact hB
-    · exact up3 3 (by decide) (by decide)
-    · exact hE
-    · exact up3 8 (by decide) (by decide)
-  · simp only [EdgeViewLink.DLink, Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl
-    · exact dn2 0 (by decide) (by decide)
-    · exact dn2 2 (by decide) (by decide)
-    · exact dn2 5 (by decide) (by decide)
-    · exact absurd rfl h6
-    · exact absurd rfl h7
-
 /-! ### Lemma BD: the back diagonal -/
 
 theorem S0xCycUD.swap {k : ℕ} [NeZero k] {c : ZMod k → Fin n} {U Dn : Finset (Fin m)}
@@ -389,99 +356,8 @@ theorem CellLe.neg {F : S0xFac m S x} {U Dn : Finset (Fin m)} {u : ℝ³} (h : C
   ⟨fun t ht => by rw [inner_neg_right]; linarith [h.2 t ht],
     fun t ht => by rw [inner_neg_right]; linarith [h.1 t ht]⟩
 
-/-- **Lemma BD** (back diagonal), metric-free.  Rim `c` of four vertices of a closed cell (`a` in
-the open cell, `g` a nonzero point of the closed cell): if the diagonal `c 0, c 2` lies on a facet
-`t` facing away from the view (`t` down) and `c 1`, `c 3` are not both on `t`, then some diagonal
-form `⟪x (c i) - x (c j), g⟫` (`i` even, `j` odd) is negative.  Lemma FD for the antipodal cell. -/
-theorem back_diag (F : S0xFac m S x) (hx : Function.Injective x) {c : ZMod 4 → Fin n}
-    (hc : Function.Injective c) {U Dn : Finset (Fin m)} (hcyc : S0xCycUD S c U Dn) {a g : ℝ³}
-    (ha : CellAt F U Dn a) (hg : CellLe F U Dn g) (hg0 : g ≠ 0) {t : Fin m} (ht : t ∈ Dn)
-    (h0 : c 0 ∈ S t) (h2 : c 2 ∈ S t) (h13 : c 1 ∉ S t ∨ c 3 ∉ S t) :
-    ∃ p ∈ diagPairs, ⟪x (c p.1) - x (c p.2), g⟫ < 0 := by
-  obtain ⟨p, hp, h⟩ := T24.FrontDiag.front_diag F hx hc (S0xCycUD.swap hcyc) (CellAt.neg ha) (CellLe.neg hg)
-    (neg_ne_zero.2 hg0) ht h0 h2 h13
-  exact ⟨p, hp, by rw [inner_neg_right] at h; linarith⟩
-
-/-- **Q4 from one positive form** (twin of `RimCellClosed.isRupert_of_closedCell_q4` with Lemma BD
-supplying the negative form): back diagonal `c 0, c 2` on a down facet, one closure point with a
-positive diagonal form. -/
-theorem isRupert_q4_of_backDiag (F : S0xFac m S x) (hx : Function.Injective x)
-    {c : ZMod 4 → Fin n} (hc : Function.Injective c) {U Dn : Finset (Fin m)}
-    (hcyc : S0xCycUD S c U Dn) {a g : ℝ³} (ha : CellAt F U Dn a) (hg : CellLe F U Dn g)
-    {t : Fin m} (ht : t ∈ Dn) (h0 : c 0 ∈ S t) (h2 : c 2 ∈ S t) (h13 : c 1 ∉ S t ∨ c 3 ∉ S t)
-    (hp : ∃ p ∈ diagPairs, 0 < ⟪x (c p.1) - x (c p.2), g⟫) : IsRupert (univ.image x) := by
-  have hg0 : g ≠ 0 := by
-    rintro rfl
-    obtain ⟨p, -, hp⟩ := hp
-    simp at hp
-  exact isRupert_of_closedCell_q4 F hx hc hcyc ha hg hg (back_diag F hx hc hcyc ha hg hg0 ht h0 h2 h13)
-    hp
-
 section Type24
 open Minimality.T24.SAT Minimality.T24.TheoremP
-
-theorem diagPairs_cases : ∀ p ∈ diagPairs, p = (0, 1) ∨ p = (0, 3) ∨ p = (2, 1) ∨ p = (2, 3) := by
-  decide
-
-/-- **Lemma BD on the cell 0526** (rim `0 5 2 6`): the diagonal `0 2` lies on the back facet `025`,
-so at every nonzero point of the closed cell some diagonal form is negative: `z0 < z5`, `z0 < z6`,
-`z2 < z5` or `z2 < z6` (`z = ⟪x ·, g⟫`), for every metric. -/
-theorem back_diag_0526 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {a g : ℝ³}
-    (ha : CellAt F U0526 D0526 a) (hg : CellLe F U0526 D0526 g) (hg0 : g ≠ 0) :
-    ⟪x 0, g⟫ < ⟪x 5, g⟫ ∨ ⟪x 0, g⟫ < ⟪x 6, g⟫ ∨ ⟪x 2, g⟫ < ⟪x 5, g⟫ ∨ ⟪x 2, g⟫ < ⟪x 6, g⟫ := by
-  obtain ⟨p, hp, h⟩ := back_diag F (Minimality.H24.SAT.inj_of_fac F) inj_c0526 cyc0526 ha hg hg0
-    (t := 2) (by decide) (by decide) (by decide) (Or.inr (by decide))
-  rcases diagPairs_cases p hp with rfl | rfl | rfl | rfl <;>
-    simp only [c0526, Matrix.cons_val, inner_sub_left] at h
-  · exact Or.inl (by linarith)
-  · exact Or.inr (Or.inl (by linarith))
-  · exact Or.inr (Or.inr (Or.inl (by linarith)))
-  · exact Or.inr (Or.inr (Or.inr (by linarith)))
-
-/-- **Q4 on 0526 from one positive form**: one point `g` of the closed cell with `z5 < z0`,
-`z6 < z0`, `z5 < z2` or `z6 < z2` gives `IsRupert`; the negative form comes from Lemma BD. -/
-theorem isRupert_q4_0526_of_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {a g : ℝ³}
-    (ha : CellAt F U0526 D0526 a) (hg : CellLe F U0526 D0526 g)
-    (hp : ⟪x 5, g⟫ < ⟪x 0, g⟫ ∨ ⟪x 6, g⟫ < ⟪x 0, g⟫ ∨ ⟪x 5, g⟫ < ⟪x 2, g⟫ ∨
-      ⟪x 6, g⟫ < ⟪x 2, g⟫) :
-    IsRupert (Finset.univ.image x) := by
-  refine isRupert_q4_of_backDiag F (Minimality.H24.SAT.inj_of_fac F) inj_c0526 cyc0526 ha hg
-    (t := 2) (by decide) (by decide) (by decide) (Or.inr (by decide)) ?_
-  rcases hp with h | h | h | h
-  · exact ⟨(0, 1), by decide, by simp only [c0526, Matrix.cons_val, inner_sub_left]; linarith⟩
-  · exact ⟨(0, 3), by decide, by simp only [c0526, Matrix.cons_val, inner_sub_left]; linarith⟩
-  · exact ⟨(2, 1), by decide, by simp only [c0526, Matrix.cons_val, inner_sub_left]; linarith⟩
-  · exact ⟨(2, 3), by decide, by simp only [c0526, Matrix.cons_val, inner_sub_left]; linarith⟩
-
-/-- **Lemma BD on the cell 6402** (rim `6 4 0 2`, the cell 0264): the diagonal `6 0` lies on the
-back facet `046`, so at every nonzero point of the closed cell `z6 < z4`, `z6 < z2`, `z0 < z4` or
-`z0 < z2`, for every metric. -/
-theorem back_diag_6402 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {a g : ℝ³}
-    (ha : CellAt F U6402 D6402 a) (hg : CellLe F U6402 D6402 g) (hg0 : g ≠ 0) :
-    ⟪x 6, g⟫ < ⟪x 4, g⟫ ∨ ⟪x 6, g⟫ < ⟪x 2, g⟫ ∨ ⟪x 0, g⟫ < ⟪x 4, g⟫ ∨ ⟪x 0, g⟫ < ⟪x 2, g⟫ := by
-  obtain ⟨p, hp, h⟩ := back_diag F (Minimality.H24.SAT.inj_of_fac F) inj_c6402 cyc6402 ha hg hg0
-    (t := 4) (by decide) (by decide) (by decide) (Or.inr (by decide))
-  rcases diagPairs_cases p hp with rfl | rfl | rfl | rfl <;>
-    simp only [c6402, Matrix.cons_val, inner_sub_left] at h
-  · exact Or.inl (by linarith)
-  · exact Or.inr (Or.inl (by linarith))
-  · exact Or.inr (Or.inr (Or.inl (by linarith)))
-  · exact Or.inr (Or.inr (Or.inr (by linarith)))
-
-/-- **Q4 on 6402 from one positive form**: `z4 < z6`, `z2 < z6`, `z4 < z0` or `z2 < z0` at one
-point of the closed cell gives `IsRupert`. -/
-theorem isRupert_q4_6402_of_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {a g : ℝ³}
-    (ha : CellAt F U6402 D6402 a) (hg : CellLe F U6402 D6402 g)
-    (hp : ⟪x 4, g⟫ < ⟪x 6, g⟫ ∨ ⟪x 2, g⟫ < ⟪x 6, g⟫ ∨ ⟪x 4, g⟫ < ⟪x 0, g⟫ ∨
-      ⟪x 2, g⟫ < ⟪x 0, g⟫) :
-    IsRupert (Finset.univ.image x) := by
-  refine isRupert_q4_of_backDiag F (Minimality.H24.SAT.inj_of_fac F) inj_c6402 cyc6402 ha hg
-    (t := 4) (by decide) (by decide) (by decide) (Or.inr (by decide)) ?_
-  rcases hp with h | h | h | h
-  · exact ⟨(0, 1), by decide, by simp only [c6402, Matrix.cons_val, inner_sub_left]; linarith⟩
-  · exact ⟨(0, 3), by decide, by simp only [c6402, Matrix.cons_val, inner_sub_left]; linarith⟩
-  · exact ⟨(2, 1), by decide, by simp only [c6402, Matrix.cons_val, inner_sub_left]; linarith⟩
-  · exact ⟨(2, 3), by decide, by simp only [c6402, Matrix.cons_val, inner_sub_left]; linarith⟩
 
 end Type24
 

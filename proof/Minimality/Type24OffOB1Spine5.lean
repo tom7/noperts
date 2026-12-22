@@ -291,34 +291,5 @@ theorem sp5_foot (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have hH : 0 < s * ⟪x 4 - x 0, x 5 - x 0⟫ + t * ⟪x 5 - x 0, x 5 - x 0⟫ := by positivity
   nlinarith [mul_nonneg hx.2 hH.le, mul_pos ht hG]
 
-/-- **`B1TLet'`**: what remains of `B1TLet` after SPINE5: only the rim split at `u` (rim `0 3 6` with `016` down, or
-rim `0 3 6 1` with `016` up, `012`, `126` down, `f6 < f1` and the depth of `1` off those of `0`, `3`, `6`).
-The letters `c < H3`, `P < H3`, `N7 . u < 0`, `0 < N8 . u` and the foot of `6` off the line `03` are derived. -/
-def B1TLet' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ⟪F.N 1, sp4U x⟫ < 0 ∨
-    (0 < ⟪F.N 1, sp4U x⟫ ∧ ⟪F.N 0, sp4U x⟫ < 0 ∧ ⟪F.N 5, sp4U x⟫ < 0 ∧ F.f 3 (x 6) < F.f 3 (x 1) ∧
-      ⟪x 1, sp4U x⟫ ≠ ⟪x 0, sp4U x⟫ ∧ ⟪x 1, sp4U x⟫ ≠ ⟪x 3, sp4U x⟫ ∧ ⟪x 1, sp4U x⟫ ≠ ⟪x 6, sp4U x⟫)
-
-/-- **SPINE5: the `B1T` face chord on the `X6` side from the rim split alone.** -/
-theorem sp5_faceChordView (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : s < 1) (hnH : ¬ HlexB1 x)
-    (hT : Q45TieLocusB1 x) (hX6 : F.f 3 (x 6) < F.f 3 (x 2)) (hL : B1TLet' F) : FaceChordView F 3 := by
-  obtain ⟨h1, h2, h3⟩ := sp5_N78 F hd hnH hT hX6
-  exact sp4_faceChordView F hd hs1 hnH hT hX6
-    ⟨h1, sp5_H35 F hT hX6, sp5_foot F hd hnH hT, h2, h3, hL⟩
-
-/-- **`B1TCut'`**: the letters `B1TLet'` fail on `B1T` with `X6`. -/
-def B1TCut' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∀ s t : ℝ, x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) → s < 1 → ¬ HlexB1 x → Q45TieLocusB1 x →
-    F.f 3 (x 6) < F.f 3 (x 2) → ¬ B1TLet' F
-
-/-- **On the hole, `B1TCut'` holds on both sides.** -/
-theorem b1tCut'_of_hole {F : S0xFac 9 s0x_S24 x} (hF : Minimality.T24.Stmt.HoleFull x F) :
-    B1TCut' F ∧ B1TCut' (Sym.sym24 F) := by
-  have hA : ¬ Gen.AnyFaceChord F := hF.1.2.2.1
-  refine ⟨fun s t hd hs hnH hT hX hL => hA ⟨3, sp5_faceChordView F hd hs hnH hT hX hL⟩, ?_⟩
-  intro s t hd hs hnH hT hX hL
-  exact hA ⟨_, faceChordView_sym F (sp5_faceChordView (Sym.sym24 F) hd hs hnH hT hX hL)⟩
-
 end Minimality.T24.OSpec
 

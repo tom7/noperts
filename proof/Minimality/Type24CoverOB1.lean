@@ -4,7 +4,6 @@ public import Minimality.CornerFrame
 public import Minimality.PivotSpinOB1
 public import Minimality.Type24ViewGen
 public import Minimality.Type24TieFighterAxis
-public import Minimality.Type24EdgeInst
 
 /-!
 # OB1 cover certificates: a per-shape closure statement
@@ -188,42 +187,6 @@ theorem ob1_frame_cover {ι κ ν : Type*} [Fintype ι] [Fintype κ] [Fintype ν
 section EdgeLeaf
 
 open Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
-
-/-- the four depth rows of `edge_04625_62_4m_at04p5p2m` in frame coordinates -/
-noncomputable def rows_04625_62 (x : Fin 7 → ℝ³) (v p q r : Fin 7) : Fin 4 → Fin 3 → Fin 3 → ℝ :=
-  let Y := frameY x v p q r
-  ![outerM (Y 4 - Y 0) (Y 4 - Y 0), outerM (Y 4 - Y 2) (Y 4 - Y 0), outerM (Y 4 - Y 5) (Y 4 - Y 0),
-    outerM (Y 6 - Y 4) (Y 4 - Y 0)]
-
-/-- **Edge-instance leaf** (label 04625/62/4-@04+5+2-, the top label of the F-covers): the metric-free
-facet and rise signs of `edge_04625_62_4m_at04p5p2m` plus its four depth rows, positive at the frame Gram
-matrix of any nondegenerate corner, give a Rupert solid.  This is the `hleaf` form of `ob1_frame_cover`. -/
-theorem edgeLeaf_04625_62 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v p q r : Fin 7)
-    (hE : (frameE x v p q r).det ≠ 0)
-    (hF5 : 0 > ⟪F.N 5, x 4 - x 0⟫) (hF6 : 0 < ⟪F.N 6, x 4 - x 0⟫) (hF7 : 0 < ⟪F.N 7, x 4 - x 0⟫)
-    (hR0 : 0 < det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 4 - x 0) (x 2 - x 6) (x 5 - x 0))
-    (hR1 : 0 > det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 6 - x 4) (x 2 - x 6) (x 4 - x 0))
-    (hR3 : 0 < det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 5 - x 2) (x 2 - x 6) (x 4 - x 0))
-    (hR4 : 0 < det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 0 - x 5) (x 2 - x 6) (x 4 - x 0))
-    (h : ∀ o, 0 < pairG (frameGram x v p q r) (rows_04625_62 x v p q r o)) :
-    IsRupert (univ.image x) := by
-  have flip : ∀ i j : Fin 7, ⟪x i - x j, x 4 - x 0⟫ = -⟪x j - x i, x 4 - x 0⟫ := fun i j => by
-    rw [← inner_neg_left, neg_sub]
-  have h0 : 0 < pairG (frameGram x v p q r) (outerM (frameY x v p q r 4 - frameY x v p q r 0)
-      (frameY x v p q r 4 - frameY x v p q r 0)) := h 0
-  have h1 : 0 < pairG (frameGram x v p q r) (outerM (frameY x v p q r 4 - frameY x v p q r 2)
-      (frameY x v p q r 4 - frameY x v p q r 0)) := h 1
-  have h2 : 0 < pairG (frameGram x v p q r) (outerM (frameY x v p q r 4 - frameY x v p q r 5)
-      (frameY x v p q r 4 - frameY x v p q r 0)) := h 2
-  have h3 : 0 < pairG (frameGram x v p q r) (outerM (frameY x v p q r 6 - frameY x v p q r 4)
-      (frameY x v p q r 4 - frameY x v p q r 0)) := h 3
-  rw [← inner_frameGram x v p q r hE] at h0 h1 h2 h3
-  refine Gen.splitAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
-    (fun i j h => T24.ViewGen.s24_sep i j (Ne.symm h))
-    (T24.TieFighter.edge_04625_62_4m_at04p5p2m F hF5 hF6 hF7 hR0 hR1 hR3 hR4 ?_ ?_ ?_ h3)
-  · rw [flip]; linarith
-  · rw [flip]; linarith
-  · rw [flip]; linarith
 
 end EdgeLeaf
 

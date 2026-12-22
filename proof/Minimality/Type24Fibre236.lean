@@ -130,18 +130,6 @@ theorem eta236_diff (T : Type24 x) (i j : Fin 7) :
   simp only [h236]
   ring
 
-theorem eta236_arc236 (T : Type24 x) (l : ℝ) :
-    eta236 x ((1 - l) • (x 3 - x 2) + l • (x 3 - x 6)) = 0 := by
-  have hv := h236_vals T
-  have h32 := eta236_diff T 3 2
-  have h36 := eta236_diff T 3 6
-  rw [hv.2.2.1, hv.2.2.2.2, sub_zero] at h32
-  rw [hv.2.2.2.1, hv.2.2.2.2, sub_zero] at h36
-  simp only [eta236, inner_add_right, real_inner_smul_right]
-  change (1 - l) * eta236 x (x 3 - x 2) + l * eta236 x (x 3 - x 6) = 0
-  rw [h32, h36]
-  ring
-
 /-! ## Point-form deformation `stretch236` and `fibre236` -/
 
 /-- Unit normal to facet `236` in the direction of `eta236Vec x`. -/
@@ -169,36 +157,9 @@ noncomputable def fibre236 (x : Fin 7 → ℝ³) (t : ℝ) : Fin 7 → ℝ³ :=
 noncomputable def sOfT (x : Fin 7 → ℝ³) (t : ℝ) : ℝ :=
   (t ^ 2 - 1) / ‖eta236Vec x‖ ^ 2
 
-/-- Stretch factor `t = √(1 + s ‖eta236Vec x‖^2)` corresponding to Gram parameter `s`. -/
-noncomputable def tOfS (x : Fin 7 → ℝ³) (s : ℝ) : ℝ :=
-  Real.sqrt (1 + s * ‖eta236Vec x‖ ^ 2)
-
-theorem sOfT_tOfS (hdet : det24 x ≠ 0) {s : ℝ} (hs : -1 / ‖eta236Vec x‖ ^ 2 < s) :
-    sOfT x (tOfS x s) = s ∧ 0 < tOfS x s := by
-  have hnorm : 0 < ‖eta236Vec x‖ ^ 2 := sq_pos_of_ne_zero (norm_ne_zero_iff.mpr (eta236Vec_ne_zero hdet))
-  have hpos : 0 < 1 + s * ‖eta236Vec x‖ ^ 2 := by
-    have hmul : (-1 : ℝ) < s * ‖eta236Vec x‖ ^ 2 := by
-      have h1 : (-1 / ‖eta236Vec x‖ ^ 2) * ‖eta236Vec x‖ ^ 2 = -1 := by
-        rw [div_mul_cancel₀ _ hnorm.ne']
-      linarith [mul_lt_mul_of_pos_right hs hnorm]
-    linarith
-  refine ⟨?_, Real.sqrt_pos.mpr hpos⟩
-  simp only [sOfT, tOfS, Real.sq_sqrt hpos.le]
-  rw [add_sub_cancel_left, mul_div_cancel_right₀ _ hnorm.ne']
-
 theorem stretch236_sub (x : Fin 7 → ℝ³) (t : ℝ) (y z : ℝ³) :
     stretch236 x t y - stretch236 x t z = stretch236 x t (y - z) := by
   simp only [stretch236, inner_sub_right, smul_sub, sub_smul]
-  module
-
-theorem stretch236_add (x : Fin 7 → ℝ³) (t : ℝ) (y z : ℝ³) :
-    stretch236 x t y + stretch236 x t z = stretch236 x t (y + z) := by
-  simp only [stretch236, inner_add_right, smul_add, add_smul]
-  module
-
-theorem stretch236_smul (x : Fin 7 → ℝ³) (t c : ℝ) (y : ℝ³) :
-    stretch236 x t (c • y) = c • stretch236 x t y := by
-  simp only [stretch236, real_inner_smul_right, smul_add]
   module
 
 theorem stretch236_comp (hdet : det24 x ≠ 0) (t₁ t₂ : ℝ) (y : ℝ³) :
@@ -223,40 +184,6 @@ theorem stretch236_inner (hdet : det24 x ≠ 0) (t : ℝ) (y z : ℝ³) :
   simp only [sOfT]
   field_simp [hnorm]
   ring
-
-theorem fibre236_depth (T : Type24 x) (t : ℝ) (i j : Fin 7) (v : ℝ³) :
-    ⟪fibre236 x t i - fibre236 x t j, stretch236 x t v⟫ =
-      ⟪x i - x j, v⟫ + sOfT x t * (h236 x j - h236 x i) * eta236 x v := by
-  dsimp only [fibre236]
-  rw [stretch236_sub, stretch236_inner T.det_ne, eta236_diff T]
-
-theorem fibre236_depth_const_iff (T : Type24 x) (i j : Fin 7) (v : ℝ³)
-    {t₁ t₂ : ℝ} (ht1 : 0 < t₁) (ht2 : 0 < t₂) (hne : t₁ ≠ t₂) :
-    ⟪fibre236 x t₁ i - fibre236 x t₁ j, stretch236 x t₁ v⟫ =
-        ⟪fibre236 x t₂ i - fibre236 x t₂ j, stretch236 x t₂ v⟫ ↔
-      h236 x i = h236 x j ∨ eta236 x v = 0 := by
-  rw [fibre236_depth T, fibre236_depth T]
-  have hnorm : ‖eta236Vec x‖ ≠ 0 := norm_ne_zero_iff.mpr (eta236Vec_ne_zero T.det_ne)
-  have hs : sOfT x t₁ ≠ sOfT x t₂ := by
-    intro h
-    simp only [sOfT] at h
-    have hsq : t₁ ^ 2 = t₂ ^ 2 := by
-      have := congrArg (· * ‖eta236Vec x‖ ^ 2) h
-      field_simp [hnorm] at this
-      linarith
-    have : t₁ = t₂ := by nlinarith
-    exact hne this
-  constructor
-  · intro h
-    have hmul : (sOfT x t₁ - sOfT x t₂) * ((h236 x j - h236 x i) * eta236 x v) = 0 := by linarith
-    rcases mul_eq_zero.mp hmul with h0 | h0
-    · exact absurd (sub_eq_zero.mp h0) hs
-    · rcases mul_eq_zero.mp h0 with hd | he
-      · exact Or.inl (sub_eq_zero.mp hd).symm
-      · exact Or.inr he
-  · rintro (h | h)
-    · simp [h]
-    · simp [h]
 
 private lemma vol3_stretch (u a b c : ℝ³) (hu : ⟪u, u⟫ = 1) (t : ℝ) :
     vol3 (a + (t - 1) • (⟪u, a⟫ • u)) (b + (t - 1) • (⟪u, b⟫ • u))
@@ -328,20 +255,6 @@ noncomputable def fibre236Fac {m : ℕ} {S : Fin m → Finset (Fin 7)} (F : S0xF
 
 /-! ## HD2: Corollaries on the `236` arc and `OB1` admissible `s`-interval -/
 
-theorem fibre236_arc236_const (T : Type24 x) (t : ℝ) (i j : Fin 7) (l : ℝ) :
-    let v := (1 - l) • (x 3 - x 2) + l • (x 3 - x 6)
-    stretch236 x t v = v ∧ ⟪fibre236 x t i - fibre236 x t j, v⟫ = ⟪x i - x j, v⟫ := by
-  intro v
-  have heta : eta236 x v = 0 := eta236_arc236 T l
-  have huv : ⟪u236 x, v⟫ = 0 := by rw [u236_inner v, heta, mul_zero]
-  have hfix : stretch236 x t v = v := by
-    change v + (t - 1) • (⟪u236 x, v⟫ • u236 x) = v
-    rw [huv]; simp
-  refine ⟨hfix, ?_⟩
-  have h1 := fibre236_depth T t i j v
-  rw [hfix, heta, mul_zero, add_zero] at h1
-  exact h1
-
 theorem fibre236_OB1_affine (T : Type24 x) (t : ℝ) :
     ⟪fibre236 x t 0 - fibre236 x t 1, fibre236 x t 2 - fibre236 x t 1⟫ =
       ⟪x 0 - x 1, x 2 - x 1⟫ - sOfT x t * omega3 x ∧
@@ -354,26 +267,6 @@ theorem fibre236_OB1_affine (T : Type24 x) (t : ℝ) :
   · simp only [fibre236, stretch236_sub, stretch236_inner T.det_ne, hb.1, hb.2.1]; ring
   · simp only [fibre236, stretch236_sub, stretch236_inner T.det_ne, hb.1, hb.2.2]; ring
   · simp only [fibre236, stretch236_sub, stretch236_inner T.det_ne, hb.2.1, hb.2.2]; ring
-
-theorem fibre236_OB1_iff_s (T : Type24 x) (hw3 : 0 < omega3 x)
-    {s : ℝ} (hs : -1 / ‖eta236Vec x‖ ^ 2 < s) :
-    H24K.SAT.OB1 (fibre236 x (tOfS x s)) ↔
-      ⟪x 0 - x 1, x 2 - x 1⟫ / omega3 x ≤ s ∧
-      ⟪x 0 - x 1, x 6 - x 1⟫ / omega3 x ≤ s ∧
-      s ≤ -⟪x 2 - x 1, x 6 - x 1⟫ := by
-  have hst := (sOfT_tOfS T.det_ne hs).1
-  have haff := fibre236_OB1_affine T (tOfS x s)
-  rw [hst] at haff
-  simp only [H24K.SAT.OB1, haff.1, haff.2.1, haff.2.2]
-  constructor
-  · rintro ⟨h02, h06, h26⟩
-    refine ⟨?_, ?_, by linarith⟩
-    · exact (div_le_iff₀ hw3).mpr (by linarith)
-    · exact (div_le_iff₀ hw3).mpr (by linarith)
-  · rintro ⟨h02, h06, h26⟩
-    refine ⟨?_, ?_, by linarith⟩
-    · have := (div_le_iff₀ hw3).mp h02; linarith
-    · have := (div_le_iff₀ hw3).mp h06; linarith
 
 /-! ## Rational example -/
 

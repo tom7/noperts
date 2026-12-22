@@ -5,7 +5,6 @@ public import Minimality.SlideDS
 public import Minimality.RimHDN
 public import Minimality.Type24Side
 
-
 @[expose] public section
 
 /-!
@@ -128,30 +127,6 @@ theorem P1 (a3 b3 c3 a5 b5 c5 w4 gb gc hab hac hbc : ℝ) (h35 : a5 < a3) (ha5 :
       have := mul_neg_of_neg_of_pos h hbcp
       linarith
   linarith
-
-/-- Lemma Y, the combinatorial step: on R_bc, if E_2 and E_6 fail (corollary form) and 126/046 fails, its pattern is
-{4,2} ≥ {6,3} or {6,3} ≥ {4,2}; both are impossible.  Here the two patterns are given by their rows. -/
-theorem lemmaY (a3 b3 c3 a4 b4 c4 a5 b5 c5 w4 gb gc hab hac hbc : ℝ)
-    (h34 : a4 < a3) (ha4 : 0 ≤ a4) (h35 : a5 < a3) (ha5 : 0 ≤ a5) (hw4 : 0 < w4)
-    (hgb : 0 < gb) (hgc : 0 < gc) (hbcp : 0 < hbc)
-    (hB4 : a3 * b4 - a4 * b3 ≤ 0) (hC4 : a3 * c4 - a4 * c3 ≤ a3 - a4)
-    (hs4 : a3 * b4 - a4 * b3 < 0 ∨ a3 * c4 - a4 * c3 < a3 - a4)
-    (hB5 : a3 * b5 - a5 * b3 ≤ a3 - a5) (hC5 : a3 * c5 - a5 * c3 ≤ 0)
-    (hs5 : a3 * b5 - a5 * b3 < a3 - a5 ∨ a3 * c5 - a5 * c3 < 0)
-    (hE2 : a3 * hab + b3 * gb + c3 * hbc ≤ a5 * hab + b5 * gb + c5 * hbc)
-    (hE6 : a3 * hac + b3 * hbc + c3 * gc ≤ hbc)
-    (hfail : (gb + w4 * hbc ≤ (a3 * hab + b3 * gb + c3 * hbc) + w4 * (a3 * hac + b3 * hbc + c3 * gc))
-      ∨ ((hbc + w4 * gc ≤ (a4 * hab + b4 * gb + c4 * hbc) + w4 * (a4 * hac + b4 * hbc + c4 * gc)) ∧
-         ((a3 * hab + b3 * gb + c3 * hbc) + w4 * (a3 * hac + b3 * hbc + c3 * gc)
-           ≤ (a4 * hab + b4 * gb + c4 * hbc) + w4 * (a4 * hac + b4 * hbc + c4 * gc)))) : False := by
-  rcases hfail with h | ⟨h1, h2⟩
-  · exact P1 a3 b3 c3 a5 b5 c5 w4 gb gc hab hac hbc h35 ha5 hw4 hgb hbcp hB5 hC5 hs5 hE2 hE6 h
-  · -- at d4: z0 = hab + w4 hac, z2 = gb + w4 hbc, z6 = hbc + w4 gc
-    have hz2 : 0 < gb + w4 * hbc := by nlinarith
-    have hz6 : 0 < hbc + w4 * gc := by nlinarith
-    refine P2 a3 b3 c3 a4 b4 c4 (hab + w4 * hac) (gb + w4 * hbc) (hbc + w4 * gc) h34 ha4 hz2 hz6 hB4 hC4 hs4 ?_ ?_
-    · linarith
-    · linarith
 
 end Cu14
 
@@ -545,12 +520,6 @@ def DSSafeQ (x : Fin 7 → ℝ³) (ax : Fin 7) (cx cy cw : Fin 7 → ℝ) {k : �
     Function.Injective (fun i => cx (r i) * g + cy (r i) * hy + cw (r i) * hw) →
     DSGood (fun i => x (r i)) (x ax - x 1) (fun i => cx (r i) * g + cy (r i) * hy + cw (r i) * hw)
 
-/-- Safety in the old sense (side-safety, 20.8′) implies DS-safety on that side. -/
-theorem SideSafe.dsSafeQ {x : Fin 7 → ℝ³} {ax : Fin 7} {cx cy cw : Fin 7 → ℝ} {k : ℕ} [NeZero k]
-    {r : ZMod k → Fin 7} (h : SideSafe cx cy cw r) :
-    DSSafeQ x ax cx cy cw r (0 < ·) (fun _ => True) :=
-  fun g hy hw hg h1 _ hinj => Or.inl (h g hy hw hg h1 hinj)
-
 /-- DS-safety is monotone in the quadrant. -/
 theorem DSSafeQ.mono {x : Fin 7 → ℝ³} {ax : Fin 7} {cx cy cw : Fin 7 → ℝ} {k : ℕ} [NeZero k]
     {r : ZMod k → Fin 7} {Qy Qw Qy' Qw' : ℝ → Prop} (h : DSSafeQ x ax cx cy cw r Qy Qw)
@@ -654,7 +623,6 @@ theorem DSSideCovered.regions {x : Fin 7 → ℝ³} (h : DSSideCovered x) : DSRe
     · exact Or.inl ⟨k, i, r, hR, hS'.mono tp (tt _)⟩
     · exact Or.inr (Or.inr ⟨k, i, r, hR, hS'.mono tp (tt _)⟩)
 
-
 end Type24
 
 /-- **One region, Rupert form**: if `R_S` is covered by a DS-safe cap edge and the metric lies in
@@ -684,14 +652,6 @@ theorem isRupert_type24_dsRegions {x : Fin 7 → ℝ³} (T : Type24 x) (hcov : T
     (regSign_decide _)
   rcases hacute with h | h | h <;> simp [h]
 
-/-- **Theorem 20.16 (DS side-safety), Rupert form**: if each cosine at `1` is seen on a DS-safe
-side by a cap edge and some face angle at `1` is acute, `K` is Rupert. -/
-theorem isRupert_type24_dsSide {x : Fin 7 → ℝ³} (T : Type24 x) (hside : Type24.DSSideCovered x)
-    (hacute : 0 < ⟪x 0 - x 1, x 2 - x 1⟫ ∨ 0 < ⟪x 0 - x 1, x 6 - x 1⟫ ∨
-      0 < ⟪x 2 - x 1, x 6 - x 1⟫) :
-    IsRupert (univ.image x) :=
-  isRupert_type24_dsRegions T hside.regions hacute
-
 /-! ### The DS form of Conjecture A by uniform statements (20.17, 20.18, 20.19) -/
 
 namespace Type24
@@ -718,9 +678,6 @@ def AcuteCovered (x : Fin 7 → ℝ³) : Prop :=
   (Nonempty (Face16 x {0, 3, 4, 5}) ∧ ∃ u, QuadTest' (univ.image x) u (x 0) (x 4) (x 3) (x 5)) ∨
     ∀ sab sac sbc : Bool, (sab || sac || sbc) = true →
       DSRegion x sab sac sbc ∨ (sab = false ∧ sac = false ∧ sbc = true ∧ LemmaYbc x)
-
-theorem DSRegionsCovered.acute {x : Fin 7 → ℝ³} (h : DSRegionsCovered x) : AcuteCovered x :=
-  Or.inr fun sab sac sbc hS => Or.inl (h sab sac sbc hS)
 
 end Type24
 

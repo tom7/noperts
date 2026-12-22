@@ -8729,9 +8729,6 @@ def rowsK212 : List Nat := [
 /-- Packed rows of core K2, in chunks. -/
 def rowsK2 : List (List Nat) := [rowsK20, rowsK21, rowsK22, rowsK23, rowsK24, rowsK25, rowsK26, rowsK27, rowsK28, rowsK29, rowsK210, rowsK211, rowsK212]
 
-/-- Number of row chunks. -/
-def nChunksK2 : Nat := 13
-
 open V W in
 /-- The class literals (single literal family 26 rows) of core K2. -/
 def unitsK2 : List LitW := [(true, base (ng (br 0 1 3 4))), (true, base (ng (br 0 2 4 5))), (true, base (ng (br 1 2 3 5)))]
@@ -8739,8 +8736,5 @@ def unitsK2 : List LitW := [(true, base (ng (br 0 1 3 4))), (true, base (ng (br 
 open V W in
 /-- The class clause (the family 26 row with several literals) of core K2. -/
 def clauseK2 : List LitW := [(false, base (kv 5 8 20 NOR ng (kv 5 8 20))), (false, base (kv 5 9 19 NOR ng (kv 5 9 19))), (false, base (fv 1 3 4 NOR ng (fv 1 3 4)))]
-
-/-- The `LS t s view k` lines of the vmap: `lineS(t, s, x) = k * T(view, x)`, as `(t, s, view, k)`. -/
-def lsTabK2 : List (Nat × Nat × Nat × Int) := [(0, 1, 0, 1), (0, 2, 1, -1), (0, 3, 21, 1), (0, 4, 6, 1), (0, 5, 22, 1), (0, 6, 23, 1), (0, 7, 24, 1), (0, 8, 25, 1), (1, 0, 0, -1), (1, 2, 26, 1), (1, 3, 4, 1), (1, 4, 27, 1), (1, 5, 9, -1), (1, 6, 28, 1), (1, 7, 29, 1), (1, 8, 30, 1), (2, 0, 1, 1), (2, 1, 26, -1), (2, 3, 2, -1), (2, 4, 31, 1), (2, 5, 32, 1), (2, 6, 11, 1), (2, 7, 33, 1), (2, 8, 34, 1), (3, 0, 21, -1), (3, 1, 4, -1), (3, 2, 2, 1), (3, 4, 35, 1), (3, 5, 36, 1), (3, 6, 37, 1), (3, 7, 38, 1), (3, 8, 16, 1), (4, 0, 6, -1), (4, 1, 27, -1), (4, 2, 31, -1), (4, 3, 35, -1), (4, 5, 8, 1), (4, 6, 12, -1), (4, 7, 39, 1), (4, 8, 40, 1), (5, 0, 22, -1), (5, 1, 9, 1), (5, 2, 32, -1), (5, 3, 36, -1), (5, 4, 8, -1), (5, 6, 41, 1), (5, 7, 19, -1), (5, 8, 20, 1), (6, 0, 23, -1), (6, 1, 28, -1), (6, 2, 11, -1), (6, 3, 37, -1), (6, 4, 12, 1), (6, 5, 41, -1), (6, 7, 15, -1), (6, 8, 42, 1), (7, 0, 24, -1), (7, 1, 29, -1), (7, 2, 33, -1), (7, 3, 38, -1), (7, 4, 39, -1), (7, 5, 19, 1), (7, 6, 15, 1), (7, 8, 17, -1), (8, 0, 25, -1), (8, 1, 30, -1), (8, 2, 34, -1), (8, 3, 16, -1), (8, 4, 40, -1), (8, 5, 20, -1), (8, 6, 42, -1), (8, 7, 17, 1)]
 
 end Minimality.H29T.SAT

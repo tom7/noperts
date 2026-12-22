@@ -80,12 +80,6 @@ theorem inner_cap0 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
     F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide), sub_self,
     mul_zero, zero_add, sub_zero]
 
-theorem inner_cap1 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
-    ⟪F.N 1, capView x ca cb cc⟫ = cb * F.f 1 (x 2) := by
-  simp only [capView, inner_add_right, real_inner_smul_right, F.inner_sub,
-    F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide), sub_self,
-    mul_zero, zero_add, add_zero, sub_zero]
-
 theorem inner_cap5 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
     ⟪F.N 5, capView x ca cb cc⟫ = ca * F.f 5 (x 0) := by
   simp only [capView, inner_add_right, real_inner_smul_right, F.inner_sub,
@@ -108,22 +102,6 @@ theorem inner_cap7 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
     F.zero 7 2 (by decide), F.zero 7 6 (by decide), hd0]
   ring
 
-theorem inner_cap4 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
-    ⟪F.N 4, capView x ca cb cc⟫ = (-F.f 4 (x 1)) * (ca - omega4 x * cb + cc) := by
-  have T := M4.type24OfFac F
-  have hb4 : 0 < oblX2 x 4 := T.X2_pos (v := 4) (by decide)
-  have ev := M4.fac_eval F 4 4
-  rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at ev
-  have e4 := M4.eq4 F
-  have hprod : oblX2 x 4 * ((F.f 4 (x 2) - F.f 4 (x 1)) - omega4 x * F.f 4 (x 1)) = 0 := by
-    linear_combination -ev + F.f 4 (x 1) * e4
-  have hd2 : F.f 4 (x 2) - F.f 4 (x 1) = omega4 x * F.f 4 (x 1) := by
-    have := (mul_eq_zero.mp hprod).resolve_left hb4.ne'
-    linarith
-  simp only [capView, inner_add_right, real_inner_smul_right, F.inner_sub,
-    F.zero 4 0 (by decide), F.zero 4 6 (by decide), hd2]
-  ring
-
 theorem inner_cap2 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
     ⟪F.N 2, capView x ca cb cc⟫ = (-F.f 2 (x 1)) * (ca + cb - omega5 x * cc) := by
   have T := M4.type24OfFac F
@@ -141,105 +119,6 @@ theorem inner_cap2 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
   ring
 
 /-! ## K3 -/
-
-def k3Rim : ZMod 5 → Fin 7 := ![0, 4, 6, 2, 5]
-theorem k3Rim_inj : Function.Injective k3Rim := by decide
-theorem k3Rim_cyc : S0xCycUD s0x_S24 k3Rim {3, 6, 7, 8} {0, 1, 2, 4, 5} := by decide +kernel
-
-/-- Astra's reduction: `n2, n4, n5 < 0 < n7` at a view force `n0, n1 < 0`. -/
-theorem k3_n01 (F : S0xFac 9 s0x_S24 x) (hω3 : 0 < omega3 x) (hω4 : 0 < omega4 x) (hω5 : 0 < omega5 x)
-    (Z : ℝ³) (n2 : ⟪F.N 2, Z⟫ < 0) (n4 : ⟪F.N 4, Z⟫ < 0) (n5 : ⟪F.N 5, Z⟫ < 0)
-    (n7 : 0 < ⟪F.N 7, Z⟫) : ⟪F.N 0, Z⟫ < 0 ∧ ⟪F.N 1, Z⟫ < 0 := by
-  obtain ⟨α, β, γ, rfl⟩ := exists_cap F Z
-  rw [inner_cap2] at n2
-  rw [inner_cap4] at n4
-  rw [inner_cap5] at n5
-  rw [inner_cap7] at n7
-  rw [inner_cap0, inner_cap1]
-  have e2 : 0 < -F.f 2 (x 1) := by linarith [F.neg 2 1 (by decide)]
-  have e4 : 0 < -F.f 4 (x 1) := by linarith [F.neg 4 1 (by decide)]
-  have e7 : 0 < -F.f 7 (x 1) := by linarith [F.neg 7 1 (by decide)]
-  have s2 := neg_of_mul_neg_right n2 e2.le
-  have s4 := neg_of_mul_neg_right n4 e4.le
-  have s7 := pos_of_mul_pos_right n7 e7.le
-  have hα : 0 < α := by
-    have := F.neg 5 0 (by decide)
-    by_contra h; push Not at h; nlinarith
-  have hγ : 0 < γ := by
-    by_contra h; push Not at h
-    have hβ : 0 < β := by nlinarith [mul_pos hω3 hα]
-    nlinarith [mul_nonneg hω5.le (neg_nonneg.2 h)]
-  have hβ : 0 < β := by
-    by_contra h; push Not at h
-    have hγ' : 0 < γ := by nlinarith [mul_pos hω3 hα]
-    nlinarith [mul_nonneg hω4.le (neg_nonneg.2 h)]
-  constructor
-  · exact mul_neg_of_pos_of_neg hγ (F.neg 0 6 (by decide))
-  · exact mul_neg_of_pos_of_neg hβ (F.neg 1 2 (by decide))
-
-/-- **K3 closer.**  A view `Z` with `z2 = z5 = z6 > z0` and facet signs `n2, n4, n5 < 0 < n3, n6, n7, n8`
-(`n0, n1 < 0` follow), and a tilt `T` with `z5 < z2 < z6`, give `Gen.LexAny F` (rim `0-4-6-2-5`). -/
-theorem k3_lexAny (F : S0xFac 9 s0x_S24 x) (hω3 : 0 < omega3 x) (hω4 : 0 < omega4 x) (hω5 : 0 < omega5 x)
-    (Z T : ℝ³) (hZ26 : ⟪x 6, Z⟫ = ⟪x 2, Z⟫) (hZ25 : ⟪x 5, Z⟫ = ⟪x 2, Z⟫) (hZ05 : ⟪x 0, Z⟫ < ⟪x 5, Z⟫)
-    (hT62 : ⟪x 2, T⟫ < ⟪x 6, T⟫) (hT25 : ⟪x 5, T⟫ < ⟪x 2, T⟫)
-    (n2 : ⟪F.N 2, Z⟫ < 0) (n4 : ⟪F.N 4, Z⟫ < 0) (n5 : ⟪F.N 5, Z⟫ < 0)
-    (n3 : 0 < ⟪F.N 3, Z⟫) (n6 : 0 < ⟪F.N 6, Z⟫) (n7 : 0 < ⟪F.N 7, Z⟫) (n8 : 0 < ⟪F.N 8, Z⟫) :
-    Gen.LexAny F := by
-  obtain ⟨n0, n1⟩ := k3_n01 F hω3 hω4 hω5 Z n2 n4 n5 n7
-  refine gen_closer F k3Rim (by norm_num) k3Rim_inj _ _ k3Rim_cyc Z T 0 ?_ ?_ [(0, 4), (4, 3), (3, 2)] ?_ (by decide)
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl
-    · exact Or.inl n3
-    · exact Or.inl n6
-    · exact Or.inl n7
-    · exact Or.inl n8
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl
-    · exact Or.inl (neg_pos.2 n0)
-    · exact Or.inl (neg_pos.2 n1)
-    · exact Or.inl (neg_pos.2 n2)
-    · exact Or.inl (neg_pos.2 n4)
-    · exact Or.inl (neg_pos.2 n5)
-  · intro p hp
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
-    rcases hp with rfl | rfl | rfl
-    · exact ll_of_lt hZ05
-    · exact ll_of_eq_lt hZ25 hT25
-    · exact ll_of_eq_lt hZ26.symm hT62
-
-/-- The K3 views: `Z` with depths `(H5, 1, 1)` on `A, B, C` and `T` with `(-(f+1)/d, 0, 1)`. -/
-theorem k3_views (F : S0xFac 9 s0x_S24 x) (hω5 : 0 < omega5 x) :
-    ∃ Z T : ℝ³, ⟪x 6, Z⟫ = ⟪x 2, Z⟫ ∧ ⟪x 5, Z⟫ = ⟪x 2, Z⟫ ∧ ⟪x 0, Z⟫ < ⟪x 5, Z⟫ ∧
-      ⟪x 2, T⟫ < ⟪x 6, T⟫ ∧ ⟪x 5, T⟫ < ⟪x 2, T⟫ := by
-  have Tt := M4.type24OfFac F
-  have hd : 0 < oblX0 x 5 := Tt.X0_pos (v := 5) (by decide)
-  have hf : 0 < oblX6 x 5 := Tt.X6_pos (v := 5) (by decide)
-  have hω : oblX0 x 5 + oblX2 x 5 - 1 = omega5 x * oblX6 x 5 := by
-    unfold omega5; field_simp
-  obtain ⟨Z, hZa, hZb, hZc⟩ := exists_view (det3_e026_ne F) ((1 - oblX2 x 5 - oblX6 x 5) / oblX0 x 5) 1 1
-  obtain ⟨T, hTa, hTb, hTc⟩ := exists_view (det3_e026_ne F) (-(oblX6 x 5 + 1) / oblX0 x 5) 0 1
-  have r5 := hrep' F 5
-  have i5 : ∀ v : ℝ³, ⟪x 5 - x 1, v⟫ = oblX0 x 5 * ⟪x 0 - x 1, v⟫ + oblX2 x 5 * ⟪x 2 - x 1, v⟫ +
-      oblX6 x 5 * ⟪x 6 - x 1, v⟫ := fun v => by
-    rw [r5]; simp only [capView, inner_add_left, real_inner_smul_left]
-  have e5Z := i5 Z
-  have e5T := i5 T
-  rw [hZa, hZb, hZc] at e5Z
-  rw [hTa, hTb, hTc] at e5T
-  have s : ∀ (j : Fin 7) (v : ℝ³), ⟪x j, v⟫ = ⟪x j - x 1, v⟫ + ⟪x 1, v⟫ := fun j v => by
-    rw [inner_sub_left]; ring
-  refine ⟨Z, T, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [s 6 Z, s 2 Z, hZc, hZb]
-  · rw [s 5 Z, s 2 Z, hZb, e5Z]; field_simp; ring
-  · rw [s 5 Z, s 0 Z, hZa, e5Z]
-    have : (1 - oblX2 x 5 - oblX6 x 5) / oblX0 x 5 < 1 := by
-      rw [div_lt_one hd]; nlinarith [mul_pos hω5 hf]
-    field_simp at e5Z ⊢
-    nlinarith [mul_pos hω5 hf]
-  · rw [s 6 T, s 2 T, hTc, hTb]; linarith
-  · rw [s 5 T, s 2 T, hTb, e5T]; field_simp; nlinarith
 
 /-! ## K1 -/
 
@@ -468,7 +347,6 @@ theorem k1_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (h
       · show ⟪x 0, x 3 - x 6⟫ < ⟪x 4, x 3 - x 6⟫
         rw [inner_sub_left] at hM; linarith
 
-
 /-! ## K2 (mirror of K1 under `pi24`) -/
 
 open Minimality.T24.Sym in
@@ -480,11 +358,6 @@ noncomputable def P5 (x : Fin 7 → ℝ³) : ℝ := ⟪x 5 - x 0, x 3 - x 2⟫
 noncomputable def T5 (x : Fin 7 → ℝ³) : ℝ³ := mu5 x • (x 3 - x 2) + P5 x • (x 6 - x 2)
 /-- `Delta = M . T5`, `M = x4 - x0`. -/
 noncomputable def Delta5 (x : Fin 7 → ℝ³) : ℝ := ⟪x 4 - x 0, T5 x⟫
-
-theorem mu4_pi24 (x : Fin 7 → ℝ³) : mu4 (x ∘ Sym.pi24) = mu5 x := rfl
-theorem P4_pi24 (x : Fin 7 → ℝ³) : P4 (x ∘ Sym.pi24) = P5 x := rfl
-theorem T4_pi24 (x : Fin 7 → ℝ³) : T4 (x ∘ Sym.pi24) = T5 x := rfl
-theorem Delta4_pi24 (x : Fin 7 → ℝ³) : Delta4 (x ∘ Sym.pi24) = Delta5 x := rfl
 
 /-- **K2 closer** (Astra (7)): `nu >= 0`, `P5 > 0`, `n3(T5) >= 0`, `Delta > 0` give `Gen.LexAny F`
 (mirror of `k1_lexAny`; rim `0-1-6-3-5`). -/
@@ -503,7 +376,6 @@ theorem k2_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (h
   exact Sym.lexAny_sym F (k1_lexAny (Sym.sym24 F) (A20Mirror.ob1_comp_pi24 hO)
     (by rw [Sym.omega3_comp_pi24]; exact hω3) hω5 (by rw [A20Mirror.oblX6_pi24_3]; exact hq)
     (by rw [Sym.omega3_comp_pi24]; exact hrow) ht hs hμ hP h3 hΔ)
-
 
 /-! ## n7(Z) forced (identity (10)) -/
 
@@ -639,98 +511,6 @@ theorem x5x2_neg (F : S0xFac 9 s0x_S24 x) (hω5 : 0 < omega5 x)
     · linarith [cV 5, z0, z5, h0.2]
     · linarith [cV 5, z6, z5, h6.2]
 
-/-- **`n7(Z) > 0` is forced** on `Alt236` (Astra's identity (10)): the view `Z` with depths `(H5, 1, 1)` on `A, B, C`
-is `alpha W + beta N7`, `alpha, beta > 0`. -/
-theorem k3_Z_decomp (F : S0xFac 9 s0x_S24 x) (hω5 : 0 < omega5 x)
-    {s t : ℝ} (hs0 : 0 < s) (ht : 0 < t) (hs : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hA : U36g.Alt236 x) (Z : ℝ³)
-    (hZ0 : ⟪x 0 - x 1, Z⟫ = (1 - oblX2 x 5 - oblX6 x 5) / oblX0 x 5) (hZ2 : ⟪x 2 - x 1, Z⟫ = 1)
-    (hZ6 : ⟪x 6 - x 1, Z⟫ = 1) :
-    ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ Z = α • (-footVec (x 2) (x 6) (x 3)) + β • F.N 7 := by
-  have hneg := x5x2_neg F hω5 hs0 ht hs hA
-  obtain ⟨hC, hVV⟩ := foot_facts F
-  have hx := Minimality.H24.SAT.inj_of_fac F
-  have Tt := M4.type24OfFac F
-  have hp : 0 < oblX0 x 3 := Tt.X0_pos (v := 3) (by decide)
-  have hd : 0 < oblX0 x 5 := Tt.X0_pos (v := 5) (by decide)
-  have hwd := B17.wd_pos F
-  have hperp7 : ⟪F.N 7, footVec (x 2) (x 6) (x 3)⟫ = 0 :=
-    footVec_perp (kfacet_perp F (by decide) (by decide)) (kfacet_perp F (by decide) (by decide))
-  have hκ : 0 < -F.f 7 (x 1) := by linarith [F.neg 7 1 (by decide)]
-  obtain ⟨nA, nB, nC⟩ := n7_ABC F
-  set V := footVec (x 2) (x 6) (x 3) with hV
-  set κ := -F.f 7 (x 1) with hκd
-  set ω := omega3 x with hω
-  have hC' : ⟪V, x 6 - x 1⟫ = ⟪V, x 2 - x 1⟫ := by
-    rw [← real_inner_comm V (x 6 - x 1), ← real_inner_comm V (x 2 - x 1)]; exact hC
-  set P := -⟪V, x 0 - x 1⟫ with hPd
-  set H := -⟪V, x 2 - x 1⟫ with hHd
-  have hVne : V ≠ 0 := by intro h0; rw [h0] at hneg; simp at hneg
-  have hVV' : 0 < ⟪V, V⟫ := real_inner_self_pos.2 hVne
-  have hpos : 0 < P + ω * H := by
-    rw [hVV] at hVV'; exact pos_of_mul_pos_right hVV' hp.le
-  have e5 : ⟪V, x 5 - x 1⟫ = oblX0 x 5 * ⟪V, x 0 - x 1⟫ + (oblX2 x 5 + oblX6 x 5) * ⟪V, x 2 - x 1⟫ := by
-    rw [hrep' F 5, inner_cap_V, hC']; ring
-  have hneg' : 0 < oblX0 x 5 * P + (oblX2 x 5 + oblX6 x 5 - 1) * H := by
-    have : ⟪x 5 - x 2, V⟫ = ⟪V, x 5 - x 1⟫ - ⟪V, x 2 - x 1⟫ := by
-      rw [real_inner_comm V, ← inner_sub_right]; congr 1; abel
-    rw [this, e5] at hneg
-    simp only [hPd, hHd]; nlinarith
-  set H5 := (1 - oblX2 x 5 - oblX6 x 5) / oblX0 x 5 with hH5
-  have hdH5 : oblX0 x 5 * H5 = 1 - oblX2 x 5 - oblX6 x 5 := by rw [hH5]; field_simp
-  have hPH : 0 < P - H5 * H := by
-    have e : oblX0 x 5 * (P - H5 * H) = oblX0 x 5 * P + (oblX2 x 5 + oblX6 x 5 - 1) * H := by
-      linear_combination (-H) * hdH5
-    have : 0 < oblX0 x 5 * (P - H5 * H) := by rw [e]; exact hneg'
-    exact pos_of_mul_pos_right this hd.le
-  have hωH5 : 0 < ω + H5 := by
-    have e : oblX0 x 5 * (ω + H5) = ω * oblX0 x 5 - oblX2 x 5 - oblX6 x 5 + 1 := by
-      linear_combination hdH5
-    have : 0 < oblX0 x 5 * (ω + H5) := by rw [e]; exact hwd
-    exact pos_of_mul_pos_right this hd.le
-  set D := P + ω * H with hDd
-  set α := (ω + H5) / D with hαd
-  set β := (P - H5 * H) / (D * κ) with hβd
-  have hα : α * D = ω + H5 := by rw [hαd]; field_simp
-  have hβ : β * (D * κ) = P - H5 * H := by rw [hβd]; field_simp
-  have eA : H5 - α * P + β * κ * ω = 0 := by
-    have : (H5 - α * P + β * κ * ω) * D = 0 := by linear_combination (-P) * hα + ω * hβ
-    exact (mul_eq_zero.1 this).resolve_right hpos.ne'
-  have eB : 1 - α * H - β * κ = 0 := by
-    have : (1 - α * H - β * κ) * D = 0 := by linear_combination (-H) * hα - hβ
-    exact (mul_eq_zero.1 this).resolve_right hpos.ne'
-  have hv : Z + α • V - β • F.N 7 = 0 := by
-    refine eq_zero_of_inner3 (det3_e026_ne F) ?_ ?_ ?_
-    · simp only [inner_add_right, inner_sub_right, real_inner_smul_right]
-      rw [hZ0, ← real_inner_comm (x 0 - x 1) V, ← real_inner_comm (x 0 - x 1) (F.N 7), nA]
-      linear_combination eA
-    · simp only [inner_add_right, inner_sub_right, real_inner_smul_right]
-      rw [hZ2, ← real_inner_comm (x 2 - x 1) V, ← real_inner_comm (x 2 - x 1) (F.N 7), nB]
-      linear_combination eB
-    · simp only [inner_add_right, inner_sub_right, real_inner_smul_right]
-      rw [hZ6, ← real_inner_comm (x 6 - x 1) V, ← real_inner_comm (x 6 - x 1) (F.N 7), nC, hC']
-      linear_combination eB
-  have hZ : Z = -(α • V) + β • F.N 7 := by linear_combination (norm := module) hv
-  exact ⟨α, β, div_pos hωH5 hpos, div_pos hPH (mul_pos hpos hκ), by rw [smul_neg]; exact hZ⟩
-
-/-- **`n7(Z) > 0` is forced** on `Alt236` (Astra's identity (10)). -/
-theorem k3_n7_forced (F : S0xFac 9 s0x_S24 x) (hω5 : 0 < omega5 x)
-    {s t : ℝ} (hs0 : 0 < s) (ht : 0 < t) (hs : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hA : U36g.Alt236 x) (Z : ℝ³)
-    (hZ0 : ⟪x 0 - x 1, Z⟫ = (1 - oblX2 x 5 - oblX6 x 5) / oblX0 x 5) (hZ2 : ⟪x 2 - x 1, Z⟫ = 1)
-    (hZ6 : ⟪x 6 - x 1, Z⟫ = 1) : 0 < ⟪F.N 7, Z⟫ := by
-  obtain ⟨α, β, hα, hβ, hZ⟩ := k3_Z_decomp F hω5 hs0 ht hs hA Z hZ0 hZ2 hZ6
-  have hperp7 : ⟪F.N 7, footVec (x 2) (x 6) (x 3)⟫ = 0 :=
-    footVec_perp (kfacet_perp F (by decide) (by decide)) (kfacet_perp F (by decide) (by decide))
-  have hN7 : F.N 7 ≠ 0 := by
-    intro h0
-    have := (n7_ABC F).2.1
-    rw [h0] at this; simp at this; linarith [F.neg 7 1 (by decide)]
-  have hNN : 0 < ⟪F.N 7, F.N 7⟫ := real_inner_self_pos.2 hN7
-  rw [hZ, inner_add_right, real_inner_smul_right, real_inner_smul_right, inner_neg_right, hperp7]
-  nlinarith [mul_pos hβ hNN]
-
-
 /-! ## (2b) `Delta <= 0` forces `N3 . N7 >= 0` -/
 
 noncomputable def crs (a b : ℝ³) : ℝ³ :=
@@ -739,29 +519,6 @@ noncomputable def crs (a b : ℝ³) : ℝ³ :=
 theorem lagrange (M N W D : ℝ³) :
     ⟪crs M N, crs W D⟫ = ⟪M, W⟫ * ⟪N, D⟫ - ⟪M, D⟫ * ⟪N, W⟫ := by
   simp [crs, PiLp.inner_apply, Fin.sum_univ_three]; ring
-
-theorem crs_crs_zero (M N n : ℝ³) (hM : ⟪n, M⟫ = 0) (hN : ⟪n, N⟫ = 0) : crs (crs M N) n = 0 := by
-  simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial] at hM hN
-  ext i
-  fin_cases i
-  · simp [crs]; linear_combination (N 0) * hM - (M 0) * hN
-  · simp [crs]; linear_combination (N 1) * hM - (M 1) * hN
-  · simp [crs]; linear_combination (N 2) * hM - (M 2) * hN
-
-theorem crs_par (K N u : ℝ³) (h : crs K N = 0) : ⟪N, N⟫ * ⟪K, u⟫ = ⟪K, N⟫ * ⟪N, u⟫ := by
-  have h0 := congrArg (fun v : ℝ³ => v 0) h
-  have h1 := congrArg (fun v : ℝ³ => v 1) h
-  have h2 := congrArg (fun v : ℝ³ => v 2) h
-  simp [crs] at h0 h1 h2
-  simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
-  linear_combination (u 0 * N 1 - u 1 * N 0) * h2 + (-(u 0) * N 2 + u 2 * N 0) * h1 +
-    (u 1 * N 2 - u 2 * N 1) * h0
-
-theorem inner_crs_cap (a1 b1 c1 a2 b2 c2 a3 b3 c3 : ℝ) :
-    ⟪crs (capView x a1 b1 c1) (capView x a2 b2 c2), capView x a3 b3 c3⟫ =
-      det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) *
-        (a1 * (b2 * c3 - b3 * c2) - b1 * (a2 * c3 - a3 * c2) + c1 * (a2 * b3 - a3 * b2)) := by
-  simp [capView, crs, det3_expand, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 /-- Pure sign core: `ce - bf > 0` from the facet-2 and facet-3 incidences of `M = x4 - x0`, `N = x5 - x0`. -/
 theorem ce_bf_pos (a' b c d' e f n u0 u1 u2 κ : ℝ) (hκ : 0 < κ) (hu0 : 0 < u0) (hu1 : u1 < u0)

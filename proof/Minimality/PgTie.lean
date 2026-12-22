@@ -20,8 +20,6 @@ open Minimality.ResS37 Minimality.O38Pencil Minimality.A33Sec3 Minimality.O38Sub
 open Minimality.A33Rows Minimality.A34 Minimality.A35 Minimality.A36 Minimality.A37 Minimality.Crown38
 open Minimality.NSCrown Minimality.NSCrown2 Minimality.H38 Minimality.A36b Minimality.H38b Minimality.A41j
 
-
-
 variable {x : Fin 7 → ℝ³}
 
 /-! ## linear algebra -/
@@ -115,14 +113,6 @@ theorem pgTie_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
   exact hL (sweepD F V' d d (lp_neg s0) (lp_neg s1) (lp_neg s2) (lp_neg s4) (lp_neg s5) (lp_neg h8')
     (lp_tie s3 (by rw [hd3]; norm_num)) (lp_pos s6) (lp_pos s7) (ll_of_lt hd05)
     (ll_of_lt (by linarith)) (ll_of_lt (by linarith)) (ll_of_lt (by linarith)))
-
-/-- `PgTie` with the extra hypothesis `0 < y.N` (`B* > 0`), which `sweepFacts_pge` has in hand (`hpos`). -/
-def PgTiePos : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PgCtx x F s t →
-  0 < ⟪x 2 - x 5, x 5 - x 0⟫ →
-  ∀ h : ℝ, 0 < h → ⟪x 2 - x 5, (x 3 - x 5) + h • (x 5 - x 0)⟫ = 0 →
-    ⟪F.N 8, (x 3 - x 5) + h • (x 5 - x 0)⟫ = 0 → 0 ≤ ⟪x 2 - x 6, (x 3 - x 5) + h • (x 5 - x 0)⟫
-
-theorem pgTiePos : PgTiePos := fun _ F _ _ C hpos => pgTie_pos F C hpos
 
 /-- `sweepFacts_pge` with the proved tie input instead of the `PgTie` hypothesis. -/
 theorem sweepFacts_pge' (hY : PgYu) (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)

@@ -88,10 +88,6 @@ theorem nB_neg_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 def CoreTie {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   nB x = 0 ∨ (nB x < 0 ∧ F.f 8 (x 1) = F.f 8 (x 2))
 
-/-- The named leftover of `rOff_closed'`: the ties, in `x` (`nC > 0`) or in the `pi24` twin (`nB > 0`). -/
-def ROffTie {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  (0 < nC x ∧ CoreTie F) ∨ (0 < nB x ∧ CoreTie (sym24 F))
-
 /-- **Core of S7** (case `nC > 0`): off `OB1`, no lex leaf, brackets in frame form, off the ties. -/
 theorem rOff_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (h1234 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
@@ -122,30 +118,5 @@ theorem ob1_comp_pi24 (x : Fin 7 → ℝ³) : H24K.SAT.OB1 (x ∘ pi24) ↔ H24K
   unfold H24K.SAT.OB1
   simp only [Function.comp_apply, pi24_0, pi24_1, pi24_2, pi24_6, real_inner_comm (x 6 - x 1) (x 2 - x 1)]
   tauto
-
-/-- **S7 (`offOB1_closed`) on `R_off`, off the ties**: `Hole24R` and `ROff` give `False` unless `ROffTie`. -/
-theorem rOff_closed' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (hR : Hole24R x F) (hRo : Reg.ROff x)
-    (hT : ¬ ROffTie F) : False := by
-  obtain ⟨hO, h1234, h1356, h1456, ha⟩ := hRo
-  have hC : CbarIn x := hR.1
-  have hU : ¬ LexAny F := hR.2.2.2.2.1
-  have h1245 := resid24_b1245 hR.2.1 hO
-  unfold ROffTie at hT
-  push Not at hT
-  rcases nBC_pos F ha with hB | hCp
-  · by_cases hCn : 0 < nC x
-    · exact rOff_core F hC h1234 h1356 h1456 hO hU hCn (hT.1 hCn)
-    · -- twin
-      have hnC' : 0 < nC (x ∘ pi24) := by rw [nC_comp_pi24]; exact hB
-      refine rOff_core (sym24 F) ((cbarIn_comp_pi24 x).2 hC) ?_ ?_ ?_ ?_ ?_ hnC' (hT.2 hB)
-      · simp only [oblX0_comp_pi24, oblX6_comp_pi24, pi24_3, pi24_4]
-        linarith
-      · simp only [oblX0_comp_pi24, oblX2_comp_pi24, pi24_3, pi24_5]
-        linarith
-      · simp only [oblX0_comp_pi24, oblX2_comp_pi24, pi24_4, pi24_5]
-        linarith
-      · rwa [ob1_comp_pi24]
-      · exact fun h => hU (lexAny_sym F h)
-  · exact rOff_core F hC h1234 h1356 h1456 hO hU hCp (hT.1 hCp)
 
 end Minimality.T24.A19

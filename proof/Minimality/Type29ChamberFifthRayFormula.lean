@@ -74,71 +74,6 @@ private theorem clipped_interval_endpoints {a b L : ℝ}
         exact ⟨⟨by linarith [ht.1.1], by linarith⟩, by linarith [ht.2.1], by linarith⟩
       · linarith [le_max_right t z]
 
-/-- The two cap distances computed from the angle roots and facet bounds. -/
-noncomputable def fifthEdgeCapEndpoints (N : NF29 x) (r : ℝ) : ℝ × ℝ :=
-    let w := (x 1 - x 4) + r • (x 5 - x 1)
-    let c := ⟪w, w⟫
-    let A := ⟪x 3 - x 5, w⟫
-    let B := ⟪x 4 - x 5, w⟫
-    let C := ⟪x 3 - x 5, x 4 - x 5⟫
-    let d := Real.sqrt ((A+B)^2 - 4*c*C)
-    let L234 := N.del2 / (r * N.del2 - (1-r)*N.b2)
-    let L023 := N.DG5 / (r*N.dG - N.dG4)
-    let L := if N.dG4 < r*N.dG then min L234 L023 else L234
-    (max 0 ((-(A+B)-d)/(2*c)),
-      min (min ((-(A+B)+d)/(2*c)) (min (-A/c) (-B/c))) L)
-
-/-- Exact endpoints of the cap interval. The quadratic gives the
-two root bounds, while the other angles and facets only clip the top. -/
-theorem fifthEdge_cap_endpoint_formulas (N : NF29 x) {r : ℝ}
-    (hw : (x 1 - x 4) + r • (x 5 - x 1) ≠ 0)
-    (hne : (fifthEdgeCapDistances N r).Nonempty) :
-    sInf (fifthEdgeCapDistances N r) = (fifthEdgeCapEndpoints N r).1 ∧
-      sSup (fifthEdgeCapDistances N r) = (fifthEdgeCapEndpoints N r).2 := by
-  let w := (x 1 - x 4) + r • (x 5 - x 1)
-  let c := ⟪w, w⟫
-  let A := ⟪x 3 - x 5, w⟫
-  let B := ⟪x 4 - x 5, w⟫
-  let C := ⟪x 3 - x 5, x 4 - x 5⟫
-  let d := Real.sqrt ((A+B)^2 - 4*c*C)
-  let L234 := N.del2 / (r * N.del2 - (1-r)*N.b2)
-  let L023 := N.DG5 / (r*N.dG - N.dG4)
-  let L := if N.dG4 < r*N.dG then min L234 L023 else L234
-  let lo := (-(A+B)-d)/(2*c)
-  let hi := min ((-(A+B)+d)/(2*c)) (min (-A/c) (-B/c))
-  have hc : 0 < c := real_inner_self_pos.mpr hw
-  have hob (s : ℝ) (hs : 0 < s) :
-      OB6 (Function.update x 6 (x 5 - s • w)) ↔
-        C + s*(A+B) + s^2*c ≤ 0 ∧ A + s*c ≤ 0 ∧ B + s*c ≤ 0 := by
-    simpa [A, B, C, c, Function.update_of_ne (by decide : (3 : Fin 7) ≠ 6),
-      Function.update_of_ne (by decide : (4 : Fin 7) ≠ 6),
-      Function.update_of_ne (by decide : (5 : Fin 7) ≠ 6)] using
-      ob6_at_fifth_ray_iff (x := Function.update x 6 (x 5 - s • w)) w s hs (by simp)
-  have ⟨t, ht⟩ := hne
-  have hq := ((hob t ht.1.1).1 ht.1.2).1
-  have hd : 0 ≤ (A+B)^2 - 4*c*C := by
-    nlinarith only [sq_nonneg (2*c*t+(A+B)), mul_nonpos_of_nonneg_of_nonpos hc.le hq]
-  have hu (s : ℝ) : (s < L234 ∧ (N.dG4 < r*N.dG → s < L023)) ↔ s < L := by
-    by_cases he : N.dG4 < r*N.dG <;> simp [L, he, lt_min_iff]
-  have hset : fifthEdgeCapDistances N r = {s | (lo ≤ s ∧ s ≤ hi) ∧ 0 < s ∧ s < L} := by
-    ext s
-    change ((0 < s ∧ _) ∧ _) ↔ (lo ≤ s ∧ s ≤ hi) ∧ 0 < s ∧ s < L
-    by_cases hs : 0 < s
-    · have hquad := quadratic_sublevel_interval hc hd s
-      dsimp only at hquad
-      rw [hob s hs, hu s, hquad]
-      simp only [hs, true_and, lo, hi, le_min_iff]
-      have hl (v : ℝ) : v+s*c ≤ 0 ↔ s ≤ -v/c := by
-        rw [le_div_iff₀ hc]
-        constructor <;> intro h <;> linarith
-      rw [hl A, hl B]
-      tauto
-    · simp [hs]
-  change sInf (fifthEdgeCapDistances N r) = max 0 lo ∧
-    sSup (fifthEdgeCapDistances N r) = min hi L
-  rw [hset] at hne ⊢
-  exact clipped_interval_endpoints hne
-
 /-- The ray from 5 reaches the 234 facet before the 023 facet:
 the hypothetical 234 contact is strictly on the inside of 023. -/
 theorem fifthEdge_234_before_023 (N : NF29 x) (ht : N.t < 1) :
@@ -432,56 +367,6 @@ theorem fifthEdge_singleton_iff (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x) :
     change ⟪x 3-(x 5-b • w),x 4-(x 5-b • w)⟫ = 0
     rw [he,hx]
     exact h34
-
-/-- A single Gram equality detects the singleton fibers. -/
-theorem fifthEdge_singleton_iff_gram (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x) :
-    let D := fifthEdgeCapDistances N ((1 - N.t) / N.s)
-    let u := x 3-x 6
-    let v := x 4-x 6
-    let w := x 5-x 6
-    sInf D = sSup D ↔ ⟪u,w⟫ * ⟪v,w⟫ = ⟪w,w⟫ * ⟪u,v⟫ := by
-  let u := x 3-x 6
-  let v := x 4-x 6
-  let w := x 5-x 6
-  have hw : 0 < ⟪w,w⟫ := real_inner_self_pos.mpr
-    (sub_ne_zero.mpr fun he => (by decide : (5 : Fin 7) ≠ 6) (N.inj he))
-  have h₁ : 0 ≤ ⟪u,w⟫ * ⟪v,w⟫ := mul_nonneg_of_nonpos_of_nonpos hOB.2.1 hOB.2.2
-  have h₂ : ⟪w,w⟫ * ⟪u,v⟫ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hw.le hOB.1
-  have he := fifthEdge_singleton_iff N ht hOB
-  dsimp only at he ⊢
-  rw [he]
-  change (⟪u,v⟫ = 0 ∧ (⟪u,w⟫ = 0 ∨ ⟪v,w⟫ = 0)) ↔ _
-  constructor
-  · rintro ⟨h, hu | hv⟩
-    · rw [h, hu, mul_zero, zero_mul]
-    · rw [h, hv, mul_zero, mul_zero]
-  · intro h
-    have hz : ⟪w,w⟫ * ⟪u,v⟫ = 0 := by linarith only [h,h₁,h₂]
-    exact ⟨(mul_eq_zero.mp hz).resolve_left hw.ne', mul_eq_zero.mp (h.trans hz)⟩
-
-/-- The interval certificate with its endpoints expressed directly in
-the shape and metric parameters. -/
-def FifthEdgeExplicitIntervalFit (N : NF29 x) : Prop :=
-  let r := (1 - N.t) / N.s
-  let w := (x 1 - x 4) + r • (x 5 - x 1)
-  let bounds := fifthEdgeCapEndpoints N r
-  IsRupertPair (fifthRayHull x w bounds.2) (fifthRayHull x w bounds.1)
-
-theorem fifthEdge_explicitIntervalFit_iff (N : NF29 x) (ht : N.t < 1) (hOB : OB6 x) :
-    FifthEdgeExplicitIntervalFit N ↔ FifthEdgeIntervalFit N := by
-  let r := (1 - N.t) / N.s
-  let w := (x 1 - x 4) + r • (x 5 - x 1)
-  have hw : w ≠ 0 := by
-    intro hz
-    have he := fifthEdge_eq_smul_of_slope N
-    change x 5 - x 6 = N.s • w at he
-    rw [hz, smul_zero] at he
-    exact (by decide : (5 : Fin 7) ≠ 6) (N.inj (sub_eq_zero.mp he))
-  obtain ⟨ha, hb⟩ :=
-    fifthEdge_cap_endpoint_formulas N hw ⟨N.s, mem_fifthEdgeCapDistances N ht hOB⟩
-  unfold FifthEdgeExplicitIntervalFit FifthEdgeIntervalFit
-  dsimp only
-  rw [ha, hb]
 
 end Minimality.H29
 

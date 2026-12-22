@@ -15,7 +15,6 @@ nopert229 notes/R25BBL-SPEC.md, section 17 (a), (b).
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -237,7 +236,6 @@ theorem off03tb_fcv_6213 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03
         | (simp only [r3, r4, r2]; first | exact hf62 | exact hf61)
     · rw [r2]; exact off03_hoff hC 6 l0.ne'
 
-
 /-- `off03_far` with `f3`-distinctness and the determinant letter required on the rim only. -/
 theorem off03_far_r {k : ℕ} [NeZero k] (F : S0xFac 9 s0x_S24 x) (r : ZMod k → Fin 7) (a : ZMod k)
     (hr0 : r a = 0) (hr1 : r (a + 1) = 3) (hex : ∃ i, r i ∉ s0x_S24 3)
@@ -377,8 +375,5 @@ theorem off03_faceChordView'' (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 -
   rcases hL with hL | ⟨h10, hf16, a0, a1, a5, a7⟩
   · exact off03_faceChordView' F h4 h5 hra hv3 hL
   · exact off03_fcv_61r (off03_core F h4 h5 hra hv3) h10 hf16 a0 a1 a5 a7
-
-theorem off03Let'_of_let'' {F : S0xFac 9 s0x_S24 x} (h : Off03Let' F) : Off03Let'' F := Or.inl h
-theorem off03LetTie'_of_tie'' {F : S0xFac 9 s0x_S24 x} (h : Off03LetTie' F) : Off03LetTie'' F := Or.inl h
 
 end Minimality.T24.OSpec

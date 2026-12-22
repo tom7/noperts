@@ -132,24 +132,6 @@ theorem certN_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0)
     (C : CertN N) : False :=
   cert_sound N hN ha2 hb0 hOB ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ C (by simp)
 
-/-- The certificates of the twelve quadrilateral rims are trees with one leaf. -/
-theorem certN_of_rimCert12 (N : NF29 x) (R : RimCert12 N) : CertN N :=
-  .leaf (RimCertE_of_RimCertL12 _ R)
-
-theorem get_exA : List.get [((5, 6), v34), ((5, 0), v34)] = exA := by
-  funext i; match i with
-  | ⟨0, _⟩ => rfl
-  | ⟨1, _⟩ => rfl
-
-theorem get_exB : List.get [((6, 5), v34), ((0, 2), v34)] = exB := by
-  funext i; match i with
-  | ⟨0, _⟩ => rfl
-  | ⟨1, _⟩ => rfl
-
-/-- The certificates of `RimCertX` (one in each case of the exchange) are trees with one node and two leaves. -/
-theorem certN_of_rimCertX (N : NF29 x) (R : RimCertX (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t) : CertN N :=
-  .exch R.ha R.hM (.leaf (by rw [get_exA]; exact R.hA)) (.leaf (by rw [get_exB]; exact R.hB))
-
 /-- The open statement `StageGOpen29P` with the extra hypothesis that the shape has no certificate tree, in place of `¬ RimCert12 N`
 (which it implies, `certN_of_rimCert12`), outside the explicit region of the exchange lemma, and outside `Edge34.Region34N` and `Edge34.Region34BN`. -/
 def StageGOpen29Q : Prop :=

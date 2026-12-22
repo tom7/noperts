@@ -63,13 +63,6 @@ theorem jlow_false (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) 
   have := jge_of_a_lt_one_w F hF ha hD.2.2
   exact absurd hJ.1 (not_lt.2 this)
 
-/-- same on `B17Facts`. -/
-theorem jlow_false_b17 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (hD : RedD x F t)
-    (hq : Yf x 3 1 < 1) (hJ : JLow x F) : False := by
-  have ha := a_lt_one F (facts_dom hF) (facts_hr hF) hq hD.1
-  have := jge_of_a_lt_one F hF ha hD.2.2
-  exact absurd hJ.1 (not_lt.2 this)
-
 /-- `RedD` sharpened: `R5 < 1`, and either `q = 1` or the orthogonal configuration. -/
 def RedD4 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (t : ℝ) : Prop :=
   RedD x F t ∧ R5 x < 1 ∧ (Yf x 3 1 = 1 ∨ Orth235 x F)
@@ -84,17 +77,6 @@ theorem redD4_of_h38 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t
   · exact Or.inl (by
       by_contra hne
       exact jlow_false F hF hD (lt_of_le_of_ne (h38_hq hF) hne) h3)
-
-theorem redD4_of_b17 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t)
-    (h : RedD3 x F t) : RedD4 x F t := by
-  obtain ⟨hD, h5, h3⟩ := h
-  refine ⟨hD, h5, ?_⟩
-  rcases h3 with h3 | h3 | h3
-  · exact Or.inl h3
-  · exact Or.inr h3
-  · exact Or.inl (by
-      by_contra hne
-      exact jlow_false_b17 F hF hD (lt_of_le_of_ne (facts_hq hF) hne) h3)
 
 /-- `H38Res` with `RedD3` replaced by `RedD4`. -/
 def H38Res4 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=

@@ -97,17 +97,10 @@ public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Set.Basic
 public import Minimality.ChordTop
 public import Minimality.CornerFibre
-public import Minimality.CornerKite
 public import Minimality.CornerLift
-public import Minimality.CornerLiftMax
-public import Minimality.CornerScaling
 public import Minimality.EdgeClassC
 public import Minimality.EdgeConf
 public import Minimality.EdgeFive
-public import Minimality.FaceCircleW
-public import Minimality.GenSigned
-public import Minimality.LaplacianNH
-public import Minimality.LemmaCA
 public import Minimality.NearestPoint
 public import Minimality.OB1DualCone
 public import Minimality.PivotOB1
@@ -115,11 +108,7 @@ public import Minimality.RimCertLift
 public import Minimality.SegmentHelly
 public import Minimality.SupportStep
 public import Minimality.TentApex
-public import Minimality.ThinArc
-public import Minimality.TurnCalculus
 public import Minimality.TurningLemma
 public import Minimality.CornerFibreGen
-public import Minimality.PeakView
-public import Minimality.RimCellCoplanar
 
 /-! Aggregator of the generic modules landed from fewer-faces (tier A, 2026-12-05): imports only Mathlib and other landed modules. -/

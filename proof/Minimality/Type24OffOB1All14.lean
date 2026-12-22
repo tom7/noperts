@@ -18,7 +18,6 @@ On the hole all cuts hold, so `OpenSpecialAll14 ↔ OpenSpecialAll13`.
 
 @[expose] public section
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19
@@ -111,27 +110,5 @@ theorem all14_q45_of_all13 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll13 F) (hF : H
 theorem all14_q45_to_all13 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll14 F) : Q45ResWAll13 F := by
   obtain ⟨⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩, o1, o2, -⟩ := h
   exact ⟨⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, jl3_of_jl4 hJ, jl3_of_jl4 hJs⟩, hK⟩, o1, o2⟩
-
-/-- [OPEN] The combined off-`OB1` Prop at `Q45ResWAll14`. -/
-def OpenSpecialAll14 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWAll14 F → HoleFull x F → IsRupert (univ.image x)
-
-theorem openSpecialAll14_iff_All13 : OpenSpecialAll14 ↔ OpenSpecialAll13 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (all14_q45_of_all13 hr hF) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (all14_q45_to_all13 hr) hF⟩
-
-theorem openSpecialAll14_iff_R2U : OpenSpecialAll14 ↔ OpenSpecialR2U :=
-  openSpecialAll14_iff_All13.trans openSpecialAll13_iff_R2U
-
-theorem openSpecialQU_of_All14 (h : OpenSpecialAll14) : OpenSpecialQU :=
-  openSpecialQU_of_All13 (openSpecialAll14_iff_All13.1 h)
-
-theorem open24Rupert_of_split_All14 (h1 : OpenOB1) (h2 : OpenSpecialAll14) : Open24Rupert :=
-  open24Rupert_of_split_All13 h1 (openSpecialAll14_iff_All13.1 h2)
 
 end Minimality.T24.OSpec

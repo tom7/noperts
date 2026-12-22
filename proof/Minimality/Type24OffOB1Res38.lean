@@ -16,7 +16,6 @@ All38 split: open24Rupert_of_split_All38 (h1 : OpenOB1) (h2 : OpenSpecialAll38).
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -131,57 +130,5 @@ theorem j0resB_to38 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.
   · exact Or.inr ⟨hRA, r⟩
 
 /-! ### The split -/
-
-def Q45ResSTG38 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
-  (ResJ0aF F s ∧ J0ResA38 F s t) ∨ (ResJ0bF F s ∧ J0ResB38 F s t) ∨ K0RestRA6 F s t ∨
-    (ResJ0cF F t ∧ J0ResC38 F s t) ∨ (ResJ0dF F t ∧ J0ResD F s t)
-
-def Q45ResWG38 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTG38 F s t
-
-theorem q45ResSTG38_of_30 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) {s t : ℝ}
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (p : ResJ0aF F s ∨ ResJ0bF F s ∨ K0OpenRAr F s t ∨ ResJ0cF F t ∨ ResJ0dF F t) : Q45ResSTG38 F s t := by
-  have hL : ¬ Gen.LexAny F := (holeFull_of_hole24 h).1.2.2.2.1
-  have hS : ¬ Gen.SplitAny F := (holeFull_of_hole24 h).1.2.2.2.2.1
-  rcases p with p | p | p | p | p
-  · rcases j0a_reduce h hO hd hs ht hst p with l | r
-    · exact (hL l).elim
-    rcases j0resA_to38 h hO hd r with l | r'
-    exacts [(hL l).elim, Or.inl ⟨p, r'⟩]
-  · rcases j0b_reduce h hO hd hs ht hst p with l | r
-    · exact (hL l).elim
-    rcases j0resB_to38 h hO hd hs ht hst p r with l | r'
-    exacts [(hL l).elim, Or.inr (Or.inl ⟨p, r'⟩)]
-  · rcases k0OpenRAr_reduce6 h hO hd hs ht hst p with l | l | r
-    exacts [(hL l).elim, (hS l).elim, Or.inr (Or.inr (Or.inl r))]
-  · rcases j0c_reduce h hO hd hs ht hst p with l | r
-    · exact (hL l).elim
-    rcases j0resC_to38 h hO hd r with l | r'
-    exacts [(hL l).elim, Or.inr (Or.inr (Or.inr (Or.inl ⟨p, r'⟩)))]
-  · rcases j0d_reduce h hO hd hs ht hst p with l | r
-    exacts [(hL l).elim, Or.inr (Or.inr (Or.inr (Or.inr ⟨p, r⟩)))]
-
-theorem resW_dispatch_all38 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hR : Q45ResWAll28 F) : IsRupert (univ.image x) ∨ Q45ResWG38 F := by
-  rcases resW_dispatch_all30 h hO hR with hr | ⟨s, t, hs, ht, hst, hd, hp⟩
-  · exact Or.inl hr
-  · exact Or.inr ⟨s, t, hs, ht, hst, hd, q45ResSTG38_of_30 h hO hs ht hst hd hp⟩
-
-/-- **Open statement All38:** `OpenSpecialAll37` with the J0 II2 chord-64 slab, the K0 R4 stratum `k0DK x = 0`
-(`s < 1`) and the J0 regime III slice `s = t = 1`, `1 < vmBe x` closed. -/
-def OpenSpecialAll38 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), Hole24 x F →
-  ¬ H24K.SAT.OB1 x → Q45ResWAll28 F → Q45ResWG38 F → IsRupert (univ.image x)
-
-theorem open24Rupert_of_split_All38 (h1 : OpenOB1) (h2 : OpenSpecialAll38) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  rcases all28_or_rupert_of_hole hH hO with r | hr
-  · exact r
-  rcases resW_dispatch_all38 hH hO hr with r | g
-  · exact r
-  exact h2 x _ hH hO hr g
 
 end Minimality.T24.OSpec

@@ -14,7 +14,6 @@ J0 regime II2 chord 64 CLOSED: j0close_II2 (F, frame facts h4 h5 hc5 hB1, not Fa
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -42,14 +41,5 @@ theorem j0close_II2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     · exact j0close_D1 F hRA hd hs ht0 hst h4 h5 hcor hD ht1.le htb hD1
     · exact j0close_S3 F hRA hd ht0 hD htb hS3
   · exact j0close_R43 F hG hC
-
-/-- The same, in the shape `Gen.SplitAny F ∨ Gen.LexAny F`. -/
-theorem j0close_II2' (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hc5 : 0 < oblX6 x 5)
-    (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (hC : ¬ Z0.FacetCellF F) (p : ResJ0bF F s) (hR : J0AsmRestII2 x s t) :
-    Gen.SplitAny F ∨ Gen.LexAny F :=
-  Or.inr (j0close_II2 F hRA hd hs ht0 hst h4 h5 hc5 hB1 hC p hR)
 
 end Minimality.T24.OSpec

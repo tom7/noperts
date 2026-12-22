@@ -4,7 +4,6 @@ public import Minimality.Thm73
 
 @[expose] public section
 
-
 /-! Lemma SK (skeleton): deleting a cycle entry strictly between its neighbours preserves
 cyclic unimodality (`Minimality.IsCyclicUnimodal`, the predicate of `isRupert_of_tilted_unimodal'`). -/
 
@@ -90,7 +89,6 @@ lemma phi_surj (i a : ZMod (m + 1)) (ha : a ≠ i) : ∃ j, phi i j = a := by
   have hv : (((a - i - 1).val : ZMod m)).val = (a - i - 1).val := ZMod.val_cast_of_lt hlt
   simp only [phi, hv, ZMod.natCast_zmod_val]; ring
 
-
 /-- local maxima of the shortened cycle correspond to those of the original. -/
 lemma lm_iff (hm : 2 ≤ m) (z : ZMod (m + 1) → ℝ) (i : ZMod (m + 1))
     (hb : (z (i - 1) < z i ∧ z i < z (i + 1)) ∨ (z (i + 1) < z i ∧ z i < z (i - 1)))
@@ -150,7 +148,6 @@ theorem skipAt_unimodal_iff (hm : 2 ≤ m) (z : ZMod (m + 1) → ℝ) (i : ZMod 
   exact ⟨fun h => ⟨hw, h.2⟩, fun h => ⟨hinj, h.2⟩⟩
 
 end phi
-
 
 /-! ### Cyclic unimodality of lists, rotation, and deletion -/
 
@@ -233,7 +230,6 @@ lemma CU_rot (l₁ l₂ : List ℝ) : CU (l₁ ++ l₂) ↔ CU (l₂ ++ l₁) :=
     rw [CU_rotate_one, List.append_assoc]
     simpa using this
 
-
 lemma CU_cons_iff (b : ℝ) (q : List ℝ) (hq : 2 ≤ q.length) (hnd : (b :: q).Nodup)
     (hb : (q.getD (q.length - 1) 0 < b ∧ b < q.getD 0 0) ∨
       (q.getD 0 0 < b ∧ b < q.getD (q.length - 1) 0)) :
@@ -275,7 +271,6 @@ lemma CU_cons_iff (b : ℝ) (q : List ℝ) (hq : 2 ≤ q.length) (hnd : (b :: q)
   rw [hskip] at this
   exact this
 
-
 /-- Lemma SK for lists, with an arbitrary prefix: an entry strictly between its neighbours may be
 deleted without affecting cyclic unimodality (the entries being distinct). -/
 theorem CU_del_mid (p : List ℝ) (a b c : ℝ) (t : List ℝ) (hnd : (p ++ a :: b :: c :: t).Nodup)
@@ -300,77 +295,6 @@ theorem CU_del_mid (p : List ℝ) (a b c : ℝ) (t : List ℝ) (hnd : (p ++ a ::
     · left; exact h
     · right; exact h)
   simpa using this
-
-
-/-- Deleting the interior of a strictly monotone run (`r` is `<` or `>`). -/
-theorem CU_del_run (r : ℝ → ℝ → Prop)
-    (hr : ∀ x y z, r x y → r y z → (x < y ∧ y < z) ∨ (z < y ∧ y < x))
-    (p S : List ℝ) (t : List ℝ) (a c : ℝ) (hnd : (p ++ a :: (S ++ c :: t)).Nodup)
-    (hch : (a :: (S ++ [c])).Pairwise r) :
-    CU (p ++ a :: (S ++ c :: t)) ↔ CU (p ++ a :: c :: t) := by
-  induction S generalizing a with
-  | nil => simp
-  | cons b S' ih =>
-    have hab : r a b := by
-      simp only [List.cons_append, List.pairwise_cons] at hch
-      exact hch.1 b (by simp)
-    have hch' : (a :: (S' ++ [c])).Pairwise r := by
-      simp only [List.cons_append, List.pairwise_cons] at hch ⊢
-      exact ⟨fun x hx => hch.1 x (by simp at hx ⊢; tauto), hch.2.2⟩
-    have hnd' : (p ++ a :: (S' ++ c :: t)).Nodup := by
-      refine hnd.sublist ?_
-      exact List.Sublist.append (List.Sublist.refl p)
-        (List.Sublist.cons_cons a (List.Sublist.append (List.sublist_cons_self b S') (List.Sublist.refl _)))
-    cases S' with
-    | nil =>
-      have hbc : r b c := by
-        simp only [List.cons_append, List.pairwise_cons] at hch
-        exact hch.2.1 c (by simp)
-      have := CU_del_mid p a b c t (by simpa using hnd) (hr a b c hab hbc)
-      simpa using this
-    | cons s S'' =>
-      have hbs : r b s := by
-        simp only [List.cons_append, List.pairwise_cons] at hch
-        exact hch.2.1 s (by simp)
-      have h1 := CU_del_mid p a b s (S'' ++ c :: t) (by simpa using hnd) (hr a b s hab hbs)
-      have h2 := ih a (by simpa using hnd') hch'
-      simp only [List.cons_append] at h1 h2 ⊢
-      exact h1.trans h2
-
-/-- V-run: strictly decreasing `a, D…, m` then strictly increasing `m, U…, c`; only `a, m, c`
-survive in the skeleton. -/
-theorem CU_del_Vrun (p D U t : List ℝ) (a m c : ℝ)
-    (hnd : (p ++ a :: (D ++ m :: (U ++ c :: t))).Nodup)
-    (hD : (a :: (D ++ [m])).Pairwise (· > ·)) (hU : (m :: (U ++ [c])).Pairwise (· < ·)) :
-    CU (p ++ a :: (D ++ m :: (U ++ c :: t))) ↔ CU (p ++ a :: m :: c :: t) := by
-  have h1 := CU_del_run (· > ·) (fun x y z h1 h2 => Or.inr ⟨h2, h1⟩) p D (U ++ c :: t) a m
-    hnd hD
-  have h2 := CU_del_run (· < ·) (fun x y z h1 h2 => Or.inl ⟨h1, h2⟩) (p ++ [a]) U t m c
-    (by
-      have : (p ++ a :: m :: (U ++ c :: t)).Nodup := by
-        refine hnd.sublist ?_
-        exact List.Sublist.append (List.Sublist.refl p)
-          (List.Sublist.cons_cons a (List.sublist_append_right D _))
-      simpa using this) hU
-  simp only [List.append_assoc, List.cons_append] at h1 h2 ⊢
-  exact h1.trans h2
-
-/-- Λ-run: strictly increasing `a, …, M` then strictly decreasing `M, …, c`. -/
-theorem CU_del_Lrun (p D U t : List ℝ) (a M c : ℝ)
-    (hnd : (p ++ a :: (D ++ M :: (U ++ c :: t))).Nodup)
-    (hD : (a :: (D ++ [M])).Pairwise (· < ·)) (hU : (M :: (U ++ [c])).Pairwise (· > ·)) :
-    CU (p ++ a :: (D ++ M :: (U ++ c :: t))) ↔ CU (p ++ a :: M :: c :: t) := by
-  have h1 := CU_del_run (· < ·) (fun x y z h1 h2 => Or.inl ⟨h1, h2⟩) p D (U ++ c :: t) a M
-    hnd hD
-  have h2 := CU_del_run (· > ·) (fun x y z h1 h2 => Or.inr ⟨h2, h1⟩) (p ++ [a]) U t M c
-    (by
-      have : (p ++ a :: M :: (U ++ c :: t)).Nodup := by
-        refine hnd.sublist ?_
-        exact List.Sublist.append (List.Sublist.refl p)
-          (List.Sublist.cons_cons a (List.sublist_append_right D _))
-      simpa using this) hU
-  simp only [List.append_assoc, List.cons_append] at h1 h2 ⊢
-  exact h1.trans h2
 
 /-- Bridge to the tree's predicate: a `ZMod k` cycle is the list of its values at `0, …, k-1`. -/
 theorem CU_ofFn {k : ℕ} [NeZero k] (z : ZMod k → ℝ) :

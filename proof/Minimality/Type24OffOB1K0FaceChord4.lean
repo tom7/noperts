@@ -13,7 +13,6 @@ Free-parameter versions of the K0 facet-3 face-chord letter k0fcG1_R1: view u = 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.OSpec Minimality.T24.K0fc
@@ -405,30 +404,6 @@ theorem k0fcG1_R1lam_hi {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0O
     rw [e1, e2]
     exact k0fc_hoff_lem _ _ _ _ h03 h06 h36 hN0 hN3 (by rw [hN6]; exact hφ.ne) hα.ne' hβ.ne' _ _ _
       (by intro h; apply hoff; linarith)
-
-theorem k0fcG1_R1_of_lam {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x)
-    (a1 b1 c1 a2 b2 g p q : ℝ)
-    (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
-    (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
-    (hx5 : x 5 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4))
-    (hpq : 1 < p + q) (hfar : c1 < g) (hD1 : 1 < a1 + b1 / 2)
-    (hD2a : a2 + b2 / 2 ≠ a1 + b1 / 2) (hD2b : a2 + b2 / 2 ≠ 1) (hD2c : a2 + b2 / 2 ≠ 1 / 2)
-    (hoff : a2 + b2 ≠ 1)
-    (W016 : 2 * ⟪x 3 - x 4, x 3 - x 4⟫ * b1 < ⟪x 0 - x 4, x 0 - x 4⟫ * (a1 + c1 - 1))
-    (W126 : 2 * ⟪x 3 - x 4, x 3 - x 4⟫ * ((1 - c1) * b2 + (g - 1) * b1) <
-      ⟪x 0 - x 4, x 0 - x 4⟫ * ((1 - c1) * a2 + (g - 1) * a1))
-    (W7 : ⟪x 0 - x 4, x 0 - x 4⟫ * a2 < 2 * ⟪x 3 - x 4, x 3 - x 4⟫ * (b2 + g - 1))
-    (W5a : 2 * ⟪x 3 - x 4, x 3 - x 4⟫ * (q - 1) < ⟪x 0 - x 4, x 0 - x 4⟫ * p)
-    (W5b : ⟪x 0 - x 4, x 0 - x 4⟫ * (p - 1) < 2 * ⟪x 3 - x 4, x 3 - x 4⟫ * q)
-    (W012 : 0 < 2 * ⟪x 3 - x 4, x 3 - x 4⟫ * (c1 * b2 - g * b1) +
-      ⟪x 0 - x 4, x 0 - x 4⟫ * (g * (a1 - 1) - c1 * (a2 - 1)))
-    (W123 : 0 < 2 * ⟪x 3 - x 4, x 3 - x 4⟫ * (c1 * b2 + g - c1 - g * b1) +
-      ⟪x 0 - x 4, x 0 - x 4⟫ * (g * a1 - c1 * a2)) :
-    Gen.AnyFaceChord F :=
-  k0fcG1_R1lam F h3 (1 / 2) (by norm_num) (by norm_num) a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hpq hfar
-    (by linarith [hD1]) (by intro h; apply hD2a; linarith) (by intro h; apply hD2b; linarith)
-    (by intro h; apply hD2c; linarith) hoff (by linarith) (by linarith) (by linarith) (by linarith)
-    (by linarith) (by linarith) (by linarith)
 
 theorem k0fc4_avoid3 (lo hi : ℝ) (h : lo < hi) (c1 d1 c2 d2 c3 d3 : ℝ)
     (h1 : c1 ≠ 0 ∨ d1 ≠ 0) (h2 : c2 ≠ 0 ∨ d2 ≠ 0) (h3 : c3 ≠ 0 ∨ d3 ≠ 0) :

@@ -14,7 +14,6 @@ All40 split: open24Rupert_of_split_All40 (h1 : OpenOB1) (h2 : OpenSpecialAll40).
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -70,59 +69,5 @@ theorem k0OpenRAr_reduce7 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24
     · refine Or.inl (Sym.lexAny_sym F (k0asm_G2 (Sym.sym24 F) (fun hc => hO ((Minimality.T24.A19.ob1_comp_pi24 x).1 hc)) hkJ' hc' hRA' hdec' ht hs (by linarith) hDK'
         (by rw [e4, e3, f33, f34]; nlinarith) (by rw [e3, e5, g5, g3]; nlinarith)
         (by rw [e4, e5, g4, g5]; nlinarith) (by rw [e4]; exact h5) (by rw [e5]; exact h4) hcm ht1 hs1 hW hU hM))
-
-
-def Q45ResSTG40 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
-  (ResJ0aF F s ∧ J0ResA38 F s t) ∨ (ResJ0bF F s ∧ J0ResB38 F s t) ∨ K0RestRA7 F s t ∨
-    (ResJ0cF F t ∧ J0ResC38 F s t) ∨ (ResJ0dF F t ∧ J0ResD39 F s t)
-
-def Q45ResWG40 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTG40 F s t
-
-theorem q45ResSTG40_of_30 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) {s t : ℝ}
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (p : ResJ0aF F s ∨ ResJ0bF F s ∨ K0OpenRAr F s t ∨ ResJ0cF F t ∨ ResJ0dF F t) : Q45ResSTG40 F s t := by
-  have hL : ¬ Gen.LexAny F := (holeFull_of_hole24 h).1.2.2.2.1
-  have hS : ¬ Gen.SplitAny F := (holeFull_of_hole24 h).1.2.2.2.2.1
-  rcases p with p | p | p | p | p
-  · rcases j0a_reduce h hO hd hs ht hst p with l | r
-    · exact (hL l).elim
-    rcases j0resA_to38 h hO hd r with l | r'
-    exacts [(hL l).elim, Or.inl ⟨p, r'⟩]
-  · rcases j0b_reduce h hO hd hs ht hst p with l | r
-    · exact (hL l).elim
-    rcases j0resB_to38 h hO hd hs ht hst p r with l | r'
-    exacts [(hL l).elim, Or.inr (Or.inl ⟨p, r'⟩)]
-  · rcases k0OpenRAr_reduce7 h hO hd hs ht hst p with l | l | r
-    exacts [(hL l).elim, (hS l).elim, Or.inr (Or.inr (Or.inl r))]
-  · rcases j0c_reduce h hO hd hs ht hst p with l | r
-    · exact (hL l).elim
-    rcases j0resC_to38 h hO hd r with l | r'
-    exacts [(hL l).elim, Or.inr (Or.inr (Or.inr (Or.inl ⟨p, r'⟩)))]
-  · rcases j0d_reduce h hO hd hs ht hst p with l | r
-    · exact (hL l).elim
-    rcases j0resD_to39 h hO hd hs ht hst p r with l | r'
-    exacts [(hL l).elim, Or.inr (Or.inr (Or.inr (Or.inr ⟨p, r'⟩)))]
-
-theorem resW_dispatch_all40 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hR : Q45ResWAll28 F) : IsRupert (univ.image x) ∨ Q45ResWG40 F := by
-  rcases resW_dispatch_all30 h hO hR with hr | ⟨s, t, hs, ht, hst, hd, hp⟩
-  · exact Or.inl hr
-  · exact Or.inr ⟨s, t, hs, ht, hst, hd, q45ResSTG40_of_30 h hO hs ht hst hd hp⟩
-
-/-- **Open statement All40:** `OpenSpecialAll39` with the K0 regime G2 disjunct closed (`k0asm_G2`). -/
-def OpenSpecialAll40 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), Hole24 x F →
-  ¬ H24K.SAT.OB1 x → Q45ResWAll28 F → Q45ResWG40 F → IsRupert (univ.image x)
-
-theorem open24Rupert_of_split_All40 (h1 : OpenOB1) (h2 : OpenSpecialAll40) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  rcases all28_or_rupert_of_hole hH hO with r | hr
-  · exact r
-  rcases resW_dispatch_all40 hH hO hr with r | g
-  · exact r
-  exact h2 x _ hH hO hr g
 
 end Minimality.T24.OSpec

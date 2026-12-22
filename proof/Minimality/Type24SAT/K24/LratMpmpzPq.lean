@@ -747,7 +747,6 @@ def MpmpzPqS7 : List Step := [
 (2178,[1037],[2176,1200]),
 (2179,[],[2177,2178,1993,1202])
 ]
-def MpmpzPqSteps : List Step := MpmpzPqS0 ++ MpmpzPqS1 ++ MpmpzPqS2 ++ MpmpzPqS3 ++ MpmpzPqS4 ++ MpmpzPqS5 ++ MpmpzPqS6 ++ MpmpzPqS7
 def MpmpzPqCnf : List Cl := [
 [7,2],
 [9,4],

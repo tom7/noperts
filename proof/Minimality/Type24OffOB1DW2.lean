@@ -486,66 +486,10 @@ theorem dw_letters_of_resP {F : S0xFac 9 s0x_S24 x} (hw4 : oblX0 x 4 = 1) (hw5 :
   · by_contra hn; push Not at hn
     exact hc (Or.inl (dwC0246_of_e5 F hw4 hw5 hd hn.1 hn.2))
 
-/-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWP`. -/
-theorem q45_resP (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
-    Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWP F := by
-  rcases q45_resO F h4 h5 with h | h | h | ⟨s, t, hs0, ht, hst, hd, h⟩
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr (Or.inl h))
-  · rcases q45_resP_local F hs0 ht hst hd h with h | h
-    · exact Or.inl h
-    · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after all six horizontal double-wall classes, Rupert form**: `OpenSpecialO`
-with `Q45ResWP` in place of `Q45ResWO` (implied by it: `openSpecialP_of_openSpecialO`). -/
-def OpenSpecialP : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWP F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialO → OpenSpecialP` (`Q45ResWP ⊆ Q45ResWO`). -/
-theorem openSpecialP_of_openSpecialO (h : OpenSpecialO) : OpenSpecialP :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWO_of_P hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialP`. -/
-theorem hole24_offOB1_P {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialP) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resP F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (after all horizontal double-wall classes) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_P (h1 : OpenOB1) (h2 : OpenSpecialP) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_P hH hO h2
-
 end HorizDW2
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] `CellCoverEmpty L` and `OSpec.OpenSpecialP` give `Stmt.Open24Rupert` (OSPEC21). -/
-theorem open24Rupert_of_cellCoverEmpty_P {L : List Cell24} (hN : CellCoverEmpty L) (hS : OSpec.OpenSpecialP) :
-    Open24Rupert :=
-  OSpec.open24Rupert_of_split_P (openOB1_of_cellCoverEmpty hN) hS
-
-/-- [PROVED] Headline chain with `cells28` after OSPEC21: `CellCoverEmpty cells28` and `OSpec.OpenSpecialP` give
-`Open24Rupert`. -/
-theorem open24Rupert_of_cellCoverEmpty28_P (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialP) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty_P hN hS
 
 end Minimality.T24.Cell

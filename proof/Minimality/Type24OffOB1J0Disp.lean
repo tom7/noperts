@@ -15,7 +15,6 @@ J0 regimes III and IV by one pencil cell + dispatch (RISK-OFFOB1-1201 J0 ONE-CEL
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -65,25 +64,6 @@ theorem j0disp_f2_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s �
   · intro h
     have : 0 < vmB x - w * (1 - s) * vmA x := by linarith
     nlinarith [mul_pos a2 this]
-
-theorem j0disp_fk_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (ht0 : 0 < t) {w : ℝ} (hw : 0 < w)
-    (h2 : 0 < ⟪F.N 2, j0u x w⟫) (k : Fin 9) (hk0 : F.f k (x 0) = 0) (hk5 : F.f k (x 5) < 0) (hk4 : F.f k (x 4) < 0) :
-    0 < ⟪F.N k, j0u x w⟫ := by
-  obtain ⟨hA, hB, -⟩ := vm_ABC_pos F
-  have hP := (j0disp_f2_gen F hd w).1 h2
-  have hP' : 0 < vmB x - w * (1 - s) * vmA x := by linarith
-  have key := j0u_mul F hd k w
-  rw [j0u_pos_iff _ _ (mul_pos hA hB), key, hk0]
-  nlinarith [mul_pos (neg_pos.2 hk4) hP', mul_pos (mul_pos (mul_pos hw ht0) hA) (neg_pos.2 hk5)]
-
-theorem j0disp_f0_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (ht0 : 0 < t) {w : ℝ} (hw : 0 < w) (h2 : 0 < ⟪F.N 2, j0u x w⟫) : 0 < ⟪F.N 0, j0u x w⟫ :=
-  j0disp_fk_gen F hd ht0 hw h2 0 (F.zero 0 0 (by decide)) (F.neg 0 5 (by decide)) (F.neg 0 4 (by decide))
-
-theorem j0disp_f1_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (ht0 : 0 < t) {w : ℝ} (hw : 0 < w) (h2 : 0 < ⟪F.N 2, j0u x w⟫) : 0 < ⟪F.N 1, j0u x w⟫ :=
-  j0disp_fk_gen F hd ht0 hw h2 1 (F.zero 1 0 (by decide)) (F.neg 1 5 (by decide)) (F.neg 1 4 (by decide))
 
 theorem j0disp_f5_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (ht0 : 0 < t) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
@@ -144,7 +124,6 @@ theorem j0disp_f7_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have h2 : 0 < (w / vmB x) * (0 - F.f 7 (x 4)) := mul_pos (div_pos hw hB) (by linarith)
   linarith
 
-
 theorem j0u_eA (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) (w : ℝ) : ⟪j0u x w, x 0 - x 4⟫ = 1 := by
   obtain ⟨hA, hB, -⟩ := vm_ABC_pos F
   have h : ⟪x 3 - x 4, x 0 - x 4⟫ = 0 := by rw [real_inner_comm]; exact hRA.2.2
@@ -204,57 +183,6 @@ theorem j0disp_z25_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ} (
 
 /-! ### Drafted statements (common block B0) as wrappers of the minimal `_gen` forms. -/
 
-theorem j0disp_f2 (F : S0xFac 9 s0x_S24 x) (_hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (_hs : 0 < s) (_ht0 : 0 < t) (_hst : 1 < s + t) (w : ℝ) :
-    0 < ⟪F.N 2, (vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4)⟫ ↔ w * (1 - s) * vmA x < vmB x :=
-  j0disp_f2_gen F hd w
-
-theorem j0disp_f0 (F : S0xFac 9 s0x_S24 x) (_hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (_hs : 0 < s) (ht0 : 0 < t) (_hst : 1 < s + t)
-    {w : ℝ} (hw : 0 < w)
-    (h2 : 0 < ⟪F.N 2, (vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4)⟫) :
-    0 < ⟪F.N 0, (vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4)⟫ :=
-  j0disp_f0_gen F hd ht0 hw h2
-
-theorem j0disp_f1 (F : S0xFac 9 s0x_S24 x) (_hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (_hs : 0 < s) (ht0 : 0 < t) (_hst : 1 < s + t)
-    {w : ℝ} (hw : 0 < w)
-    (h2 : 0 < ⟪F.N 2, (vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4)⟫) :
-    0 < ⟪F.N 1, (vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4)⟫ :=
-  j0disp_f1_gen F hd ht0 hw h2
-
-/-- CHANGE vs the draft: extra hypothesis `h4 : 1 ≤ oblX0 x 4` (needed when only `1 < oblX0 x 5`). -/
-theorem j0disp_f5 (F : S0xFac 9 s0x_S24 x) (_hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (_hs : 0 < s) (ht0 : 0 < t) (_hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) {w : ℝ} (hw : 0 < w)
-    (h2 : 0 < ⟪F.N 2, (vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4)⟫) :
-    0 < ⟪F.N 5, (vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4)⟫ :=
-  j0disp_f5_gen F hd ht0 h4 h5 hcor hw h2
-
-theorem j0disp_f6 (F : S0xFac 9 s0x_S24 x) (_hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (_hs : 0 < s) (_ht0 : 0 < t) (_hst : 1 < s + t)
-    {w : ℝ} (_hw : 0 < w) (hD : 0 < s + t - 1) :
-    ⟪F.N 6, (vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4)⟫ < 0 ↔
-      (t - 1) * vmB x < (s + t - 1) * vmA x * w :=
-  j0disp_f6_gen F hd hD
-
-theorem j0disp_f7 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (_hs : 0 < s) (_ht0 : 0 < t) (_hst : 1 < s + t)
-    {w : ℝ} (hw : 0 < w) (hbg : 1 ≤ vmBe x + vmGa x) :
-    ⟪F.N 7, (vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4)⟫ < 0 :=
-  j0disp_f7_gen F hRA hd hw hbg
-
-theorem j0disp_z62 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (_hs : 0 < s) (_ht0 : 0 < t) (_hst : 1 < s + t) (w : ℝ) :
-    ⟪(vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4), x 6 - x 2⟫ < 0 ↔ w * vmBe x < vmAl x :=
-  j0disp_z62_gen F hRA hd w
-
-theorem j0disp_z25 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (_hs : 0 < s) (ht0 : 0 < t) (_hst : 1 < s + t) (w : ℝ) :
-    ⟪(vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4), x 2 - x 5⟫ < 0 ↔
-      t * vmAl x - (s + t - 1) < w * (t * vmBe x - 1) :=
-  j0disp_z25_gen F hRA hd ht0 w
-
 /-- The explicit-view cell theorem.  CHANGE vs the draft: extra hypothesis `h4 : 1 ≤ oblX0 x 4` (from f5). -/
 theorem j0disp_cell (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (_hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
@@ -304,21 +232,6 @@ theorem j0disp_D05_hyps_IV_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t 
       nlinarith
     exact lt_of_mul_lt_mul_right e3 htb.le
 
-theorem j0disp_D05_hyps_IV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hD : vmAl x < (s + t - 1) * vmBe x) (hlam : s + t - 1 ≤ vmAl x * t)
-    (hs1 : s < 1) (hfail : vmB x * (t * vmBe x - 1) ≤ (1 - s) * vmA x * (t * vmAl x - (s + t - 1))) :
-    a131nC2 x s < 0 ∧ (1 - s) * (1 - vmBe x - vmGa x) < vmAl x ∧ vmBe x * vmB x < (1 - s) * vmAl x * vmA x :=
-  j0disp_D05_hyps_IV_gen F hRA hd hs ht0 hst hD hlam hs1 hfail
-
-/-- The draft's `ht1 : t ≤ 1` is not used (see `j0disp_D05_hyps_IV`). -/
-theorem j0disp_D05_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (_ht1 : t ≤ 1) (hD : vmAl x < (s + t - 1) * vmBe x) (hlam : s + t - 1 ≤ vmAl x * t)
-    (hs1 : s < 1) (hfail : vmB x * (t * vmBe x - 1) ≤ (1 - s) * vmA x * (t * vmAl x - (s + t - 1))) :
-    a131nC2 x s < 0 ∧ (1 - s) * (1 - vmBe x - vmGa x) < vmAl x ∧ vmBe x * vmB x < (1 - s) * vmAl x * vmA x :=
-  j0disp_D05_hyps_IV F hRA hd hs ht0 hst hD hlam hs1 hfail
-
 theorem j0disp_D35p_n6_gen {s t : ℝ} (ht0 : 0 < t) (hst : 1 < s + t) (ht1 : 1 < t)
     (hD : vmAl x < (s + t - 1) * vmBe x) (hlam : s + t - 1 ≤ vmAl x * t) : a131nC6 x s t < 0 := by
   have tbe := j0asm3_tbe ht0 hst hD hlam
@@ -331,12 +244,6 @@ theorem j0disp_D35p_n6_gen {s t : ℝ} (ht0 : 0 < t) (hst : 1 < s + t) (ht1 : 1 
   have : 0 < t * ((s + t - 1) * (vmBe x - 1) + (t - 1) * vmAl x) := by rw [key]; linarith
   have := (mul_pos_iff_of_pos_left ht0).1 this
   nlinarith
-
-theorem j0disp_D35p_n6 (_F : S0xFac 9 s0x_S24 x) (_hRA : J64RA64w x) {s t : ℝ}
-    (_hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (_hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
-    (ht1 : 1 < t) (hD : vmAl x < (s + t - 1) * vmBe x) (hlam : s + t - 1 ≤ vmAl x * t) :
-    a131nC6 x s t < 0 :=
-  j0disp_D35p_n6_gen ht0 hst ht1 hD hlam
 
 /-! ### Existence of the view parameter -/
 

@@ -62,16 +62,6 @@ noncomputable def rowsL2_lex (x : Fin 7 → ℝ³) (v p q r : Fin 7) :
     ![symOuter (Y 2 - Y 5) (Y 6 - Y 3), symOuter (Y 2 - Y 5) (Y 0 - Y 3)],
     ![symOuter (Y 6 - Y 2) (Y 6 - Y 3), symOuter (Y 6 - Y 2) (Y 0 - Y 3)]]
 
-/-- **Shape-free choice-22 identity (matrix form):**
-`rowsL1_lex 1 0 + rowsL2_lex 3 0 = symOuter (Y 6 - Y 2) (Y 6 - Y 2)`. -/
-theorem choice22_matrix_id (x : Fin 7 → ℝ³) (v p q r : Fin 7) (a b : Fin 3) :
-    rowsL1_lex x v p q r 1 0 a b + rowsL2_lex x v p q r 3 0 a b =
-      symOuter (frameY x v p q r 6 - frameY x v p q r 2)
-        (frameY x v p q r 6 - frameY x v p q r 2) a b := by
-  simp only [rowsL1_lex, rowsL2_lex, symOuter, Pi.sub_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val]
-  ring
-
 /-- **Shape-free choice-22 identity (metric pairing form):**
 `pairG G (L1 row 1, level 0) + pairG G (L2 row 3, level 0) = ‖x 6 - x 2‖²`. -/
 theorem choice22_pairG_id (x : Fin 7 → ℝ³) (v p q r : Fin 7)
@@ -833,82 +823,6 @@ section Sat
 noncomputable def tailWitX : Fin 7 → ℝ³ :=
   ![!₂[1, 0, 0], !₂[0, 0, 0], !₂[0, 1, 0], !₂[9/5, 18/5, 22/5],
     !₂[11/10, 1/10, 1], !₂[11/10, 4/5, 1/10], !₂[0, 0, 1]]
-
-noncomputable def tailWitN : Fin 9 → ℝ³ :=
-  ![!₂[0, 0, -1],
-    !₂[0, -1, 0],
-    !₂[1, 1, -9],
-    !₂[79, -9, -7],
-    !₂[1, -11, 1],
-    !₂[-1, 0, 0],
-    !₂[57, 233, -161],
-    !₂[-35, 9, 9],
-    !₂[17, -187, 189]]
-
-noncomputable def tailWitC : Fin 9 → ℝ :=
-  ![0, 0, 1, 79, 1, 0, 233, 9, 189]
-
-noncomputable def tailWitF : S0xFac 9 s0x_S24 tailWitX where
-  f t y := ⟪tailWitN t, y⟫ - tailWitC t
-  N := tailWitN
-  hN t y z := by rw [inner_sub_right]; ring
-  zero t i hi := by
-    fin_cases t <;> fin_cases i <;>
-      first | (exfalso; revert hi; decide) |
-        (norm_num [tailWitX, tailWitN, tailWitC, PiLp.inner_apply, Fin.sum_univ_three])
-  neg t i hi := by
-    fin_cases t <;> fin_cases i <;>
-      first | (exfalso; revert hi; decide) |
-        (norm_num [tailWitX, tailWitN, tailWitC, PiLp.inner_apply, Fin.sum_univ_three])
-
-theorem tailWit_sat :
-    CbarIn tailWitX ∧
-    tailWitX 3 - tailWitX 0 = (4 : ℝ) • (tailWitX 4 - tailWitX 0) + (4 : ℝ) • (tailWitX 5 - tailWitX 0) ∧
-    1 < oblX2 tailWitX 3 ∧
-    tailWitF.f 4 (tailWitX 3) ≤ tailWitF.f 4 (tailWitX 2) ∧
-    tailWitF.f 6 (tailWitX 6) ≤ tailWitF.f 6 (tailWitX 4) ∧
-    1 < oblX6 tailWitX 3 ∧
-    tailWitF.f 2 (tailWitX 3) ≤ tailWitF.f 2 (tailWitX 6) ∧
-    tailWitF.f 8 (tailWitX 2) ≤ tailWitF.f 8 (tailWitX 5) ∧
-    (tailWitF.f 6 (tailWitX 6) < tailWitF.f 6 (tailWitX 4) ∨
-      tailWitF.f 8 (tailWitX 2) < tailWitF.f 8 (tailWitX 5)) := by
-  have hdet : det24 tailWitX = 1 := by
-    rw [det24, vol3_eq_det3]
-    norm_num [det3_expand, tailWitX]
-  have hX0_3 : oblX0 tailWitX 3 = 9 / 5 := by
-    rw [oblX0, hdet]; simp [vol3_eq_det3, det3_expand, tailWitX]
-  have hX2_3 : oblX2 tailWitX 3 = 18 / 5 := by
-    rw [oblX2, hdet]; simp [vol3_eq_det3, det3_expand, tailWitX]
-  have hX6_3 : oblX6 tailWitX 3 = 22 / 5 := by
-    rw [oblX6, hdet]; simp [vol3_eq_det3, det3_expand, tailWitX]
-  have hX0_4 : oblX0 tailWitX 4 = 11 / 10 := by
-    rw [oblX0, hdet]; simp [vol3_eq_det3, det3_expand, tailWitX]
-  have hX2_4 : oblX2 tailWitX 4 = 1 / 10 := by
-    rw [oblX2, hdet]; simp [vol3_eq_det3, det3_expand, tailWitX]
-  have hX6_4 : oblX6 tailWitX 4 = 1 := by
-    rw [oblX6, hdet]; simp [vol3_eq_det3, det3_expand, tailWitX]
-  have hX0_5 : oblX0 tailWitX 5 = 11 / 10 := by
-    rw [oblX0, hdet]; simp [vol3_eq_det3, det3_expand, tailWitX]
-  have hX2_5 : oblX2 tailWitX 5 = 4 / 5 := by
-    rw [oblX2, hdet]; simp [vol3_eq_det3, det3_expand, tailWitX]
-  have hX6_5 : oblX6 tailWitX 5 = 1 / 10 := by
-    rw [oblX6, hdet]; simp [vol3_eq_det3, det3_expand, tailWitX]
-  have hω3 : omega3 tailWitX = 35 / 9 := by
-    rw [omega3, hX0_3, hX2_3, hX6_3]; norm_num
-  have hω4 : omega4 tailWitX = 11 := by
-    rw [omega4, hX0_4, hX2_4, hX6_4]; norm_num
-  have hω5 : omega5 tailWitX = 9 := by
-    rw [omega5, hX0_5, hX2_5, hX6_5]; norm_num
-  refine ⟨⟨by linarith, by linarith, by linarith, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, Or.inl ?_⟩
-  · rw [Delta24, hω3, hω4, hω5]; norm_num
-  · ext c; fin_cases c <;> norm_num [tailWitX]
-  · rw [hX2_3]; norm_num
-  · norm_num [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]
-  · norm_num [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]
-  · rw [hX6_3]; norm_num
-  · norm_num [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]
-  · norm_num [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]
-  · norm_num [tailWitF, tailWitN, tailWitC, tailWitX, PiLp.inner_apply, Fin.sum_univ_three]
 
 end Sat
 

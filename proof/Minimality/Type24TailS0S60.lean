@@ -822,34 +822,6 @@ private theorem tailCert_0j_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp412
   · exact htie ha0_eq
 
-/-- **Corollary `tailCert_00_of_TH`:** discharges `TailCert x 0 0` (note choice `00`) on `T ∧ H`
-via Support 0 (`T3 T412 a0 u2 u3`). -/
-theorem tailCert_00_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (q0_3 s0_3 q0_412 s0_412 : Fin 3 → ℝ)
-    (hopen : S0Open (frameY x 1 0 2 6) q0_3 s0_3 q0_412 s0_412)
-    (htie : pairG (frameGram x 1 0 2 6) (rowL1_note x 1 0 2 6 0 0) = 0 →
-      IsRupert (univ.image x)) :
-    TailCert x 0 0 :=
-  tailCert_0j_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB q0_3 s0_3 q0_412 s0_412 hopen htie 0
-
-/-- **Corollary `tailCert_02_of_TH`:** discharges `TailCert x 0 2` (note choice `02`) on `T ∧ H`
-via Support 0 (`T3 T412 a0 u2 u3`, no extra hypothesis beyond `S0Open` and `htie`). -/
-theorem tailCert_02_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (q0_3 s0_3 q0_412 s0_412 : Fin 3 → ℝ)
-    (hopen : S0Open (frameY x 1 0 2 6) q0_3 s0_3 q0_412 s0_412)
-    (htie : pairG (frameGram x 1 0 2 6) (rowL1_note x 1 0 2 6 0 0) = 0 →
-      IsRupert (univ.image x)) :
-    TailCert x 0 2 :=
-  tailCert_0j_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB q0_3 s0_3 q0_412 s0_412 hopen htie 2
-
 /-! ### 4. Support 60 (`T70 T92 b0 u1 u3`, choice `20`) -/
 
 /-- Remaining open `SAMP` + strict `(q0, s0)` literals for **Support 60** (`T70` and `T92`) on `T ∧ H`:
@@ -1260,33 +1232,6 @@ private theorem pairG_S60_disj {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h
   have h2 : (Y 3 1 ^ 2) * pairG (frameGram x 1 0 2 6) (pivC (rho92 Y) (sig92 Y)) ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) hnone.2
   linarith
-
-/-- **Corollary `tailCert_20_of_TH`:** discharges `TailCert x 2 0` (note choice `20`) on `T ∧ H`
-via Support 60 (`T70 T92 b0 u1 u3`). -/
-theorem tailCert_20_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (q0_70 s0_70 q0_92 s0_92 : Fin 3 → ℝ)
-    (hopen : S60Open (frameY x 1 0 2 6) q0_70 s0_70 q0_92 s0_92)
-    (htie : pairG (frameGram x 1 0 2 6) (rowL2_note x 1 0 2 6 0 0) = 0 →
-      IsRupert (univ.image x)) :
-    TailCert x 2 0 := by
-  intro hE hGo _ _ _ hfail2
-  have hb0_le : pairG (frameGram x 1 0 2 6) (rowL2_note x 1 0 2 6 0 0) ≤ 0 :=
-    level0_nonpos_of_not_lexPosL hfail2
-  rcases lt_or_eq_of_le hb0_le with hb0_lt | hb0_eq
-  · rcases pairG_S60_disj F hC hg5 hGo hb0_lt with hp70 | hp92
-    · have hpiv := pivValid_T70_of_TH F hC hs hx3 hg1 hPhiB q0_70 s0_70 q0_92 s0_92 hopen
-      exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 5) (by norm_num)
-        c70 c70_inj (rho70 (frameY x 1 0 2 6)) (sig70 (frameY x 1 0 2 6)) q0_70 s0_70
-        hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp70
-    · have hpiv := pivValid_T92_of_TH F hC ht hx3 hg5 hPhiA q0_70 s0_70 q0_92 s0_92 hopen
-      exact pivLeaf_poly x 1 0 2 6 hE (EdgeViewLink.inj_of_fac24 F) (k := 4) (by norm_num)
-        c92 c410_inj (rho92 (frameY x 1 0 2 6)) (sig92 (frameY x 1 0 2 6)) q0_92 s0_92
-        hpiv.1 hpiv.2.1 hpiv.2.2.1 hpiv.2.2.2 hp92
-  · exact htie hb0_eq
 
 /-! ### 5. HT100: Discharging `S0Open` and `S60Open` on `T ∧ H` -/
 
@@ -2486,51 +2431,6 @@ theorem s60Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarI
           rw [hid]; exact mul_pos (by norm_num) hc4)
       i (Finset.mem_univ _)
   exact ⟨hr35v1, hr50v2, hsig70, hq0_70, hs0_70, hr34v1, hr40v6, hq0_92, hs0_92⟩
-
-/-- **HT100 (`tailCert_00_of_TH'`):** `TailCert x 0 0` on `T ∧ H` without `S0Open` hypothesis. -/
-theorem tailCert_00_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (htie : pairG (frameGram x 1 0 2 6) (rowL1_note x 1 0 2 6 0 0) = 0 →
-      IsRupert (univ.image x)) :
-    TailCert x 0 0 :=
-  tailCert_00_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB
-    (q0_3_TH (frameY x 1 0 2 6)) (s0_3_TH (frameY x 1 0 2 6))
-    (q0_412_TH (frameY x 1 0 2 6)) (s0_412_TH (frameY x 1 0 2 6) s)
-    (s0Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB) htie
-
-/-- **HT100 (`tailCert_02_of_TH'`):** `TailCert x 0 2` on `T ∧ H` without `S0Open` hypothesis. -/
-theorem tailCert_02_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (htie : pairG (frameGram x 1 0 2 6) (rowL1_note x 1 0 2 6 0 0) = 0 →
-      IsRupert (univ.image x)) :
-    TailCert x 0 2 :=
-  tailCert_02_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB
-    (q0_3_TH (frameY x 1 0 2 6)) (s0_3_TH (frameY x 1 0 2 6))
-    (q0_412_TH (frameY x 1 0 2 6)) (s0_412_TH (frameY x 1 0 2 6) s)
-    (s0Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB) htie
-
-/-- **HT100 (`tailCert_20_of_TH'`):** `TailCert x 2 0` on `T ∧ H` without `S60Open` hypothesis. -/
-theorem tailCert_20_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) (hg6 : F.f 8 (x 2) ≤ F.f 8 (x 5))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (htie : pairG (frameGram x 1 0 2 6) (rowL2_note x 1 0 2 6 0 0) = 0 →
-      IsRupert (univ.image x)) :
-    TailCert x 2 0 :=
-  tailCert_20_of_TH F hC hs ht hx3 hg1 hg5 hPhiA hPhiB
-    (q0_70_TH (frameY x 1 0 2 6)) (s0_70_TH (frameY x 1 0 2 6))
-    (q0_92_TH (frameY x 1 0 2 6)) (s0_92_TH (frameY x 1 0 2 6))
-    (s60Open_of_TH F hC hs ht hx3 hg1 hg3 hg5 hg6 hPhiA hPhiB) htie
 
 end HT100
 

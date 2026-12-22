@@ -72,28 +72,6 @@ def CovView {n : ℕ} (view : (Fin n → ℝ³) → ℝ³) : Prop :=
 
 /-! ### The finite-certificate limit theorem -/
 
-/-- **Generic finite-certificate limit theorem (Lemma 18.2 + 16.27').**  Finitely many tests; shapes
-`K j → x` (no point inside a segment, not coplanar), each test's view converging, and frequently some
-test certified with the ties of the limit's rim preserved.  Then `x` is Rupert unless some test
-(whose view is nonzero) has an HDN at its view in the limit. -/
-theorem isRupert_or_hdn_of_cert_seq {n : ℕ} {ι : Type*} [Finite ι] (T : ι → LabTest n)
-    (x : Fin n → ℝ³)
-    (hseg : ∀ i j m : Fin n, x m ≠ x i → x m ≠ x j → ∀ s : ℝ, 0 < s → s < 1 →
-      x m ≠ x i + s • (x j - x i))
-    (hsp : ∃ i j l m : Fin n, det3 (x j - x i) (x l - x i) (x m - x i) ≠ 0)
-    (hview0 : ∀ c, (T c).view x ≠ 0)
-    (K : ℕ → Fin n → ℝ³) (hK : ∀ m, Tendsto (fun j => K j m) atTop (𝓝 (x m)))
-    (hview : ∀ c, Tendsto (fun j => (T c).view (K j)) atTop (𝓝 ((T c).view x)))
-    (hc : ∃ᶠ j in atTop, ∃ c, (T c).Cert (K j) ∧
-      ∀ i j' : ZMod (T c).k, ⟪x ((T c).lab i), (T c).view x⟫ = ⟪x ((T c).lab j'), (T c).view x⟫ →
-        ⟪K j ((T c).lab i), (T c).view (K j)⟫ = ⟪K j ((T c).lab j'), (T c).view (K j)⟫) :
-    IsRupert (univ.image x) ∨ ∃ c, ¬ NoHDNAt (univ.image x) ((T c).view x) := by
-  obtain ⟨c, hcf⟩ := frequently_exists_of_finite hc
-  by_cases hN : NoHDNAt (univ.image x) ((T c).view x)
-  · exact Or.inl (isRupert_of_tendsto_rimCert x hseg hsp (T c).lab (hview0 c) hN
-      K (fun j => (T c).view (K j)) hK (hview c) hcf)
-  · exact Or.inr ⟨c, hN⟩
-
 theorem exists_limit_rimCert_aux {n : ℕ} (x : Fin n → ℝ³)
     (hsp : ∃ i j l m : Fin n, det3 (x j - x i) (x l - x i) (x m - x i) ≠ 0)
     {k : ℕ} [NeZero k] (lab : ZMod k → Fin n) {u : ℝ³} (hu : u ≠ 0)
@@ -294,7 +272,6 @@ theorem tieΦ_surjective {q : ℕ} (d u : Fin q → ℝ³) (h : TieIndep d u) :
   simp only [map_smul, smul_eq_mul]
   simp [congrFun hlam]
 
-
 /-- Independence of the tie functionals is an open condition on `(d, u)` (finite-dimensional:
 injectivity of a linear map `ℝ^q → (ℝ³ →L ℝ³)*` depending continuously on `(d, u)`). -/
 theorem TieIndep.eventually {q : ℕ} {d u : Fin q → ℝ³} (h : TieIndep d u) :
@@ -355,7 +332,6 @@ theorem det_Lm {K : ℝ³ →L[ℝ] ℝ³} (h : 0 < detC (1 + K)) :
   rw [this]
   field_simp
 
-
 theorem hasDerivAt_lamC_line (K : ℝ³ →L[ℝ] ℝ³) :
     ∃ l', HasDerivAt (fun s : ℝ => lamC (s • K)) l' 0 := by
   have hd : DifferentiableAt ℝ lamC 0 := contDiffAt_lamC.differentiableAt (by norm_num)
@@ -392,7 +368,6 @@ theorem hasDerivAt_tie_line (d u : ℝ³) (h0 : ⟪d, u⟫ = 0) (K : ℝ³ →L[
   convert hm using 1
   have h0K : (0:ℝ) • K = 0 := by ext x; simp
   simp [h0K, lamC_zero, h0]
-
 
 set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_L_prescribed_ties_core {q : ℕ} (d u : Fin q → ℝ³) (h0 : ∀ t, ⟪d t, u t⟫ = 0)
@@ -557,100 +532,5 @@ theorem exists_seq_restore_ties {m n q : ℕ} (shape : (Fin m → ℝ) → Fin n
     exact hL3 j t
 
 /-! ### The assembled limit theorem -/
-
-/-- **Limit theorem for a generic certificate** (what G3' uses).  `x = shape θ` is a limit of
-`mapShape L (shape θ')`, `P θ' ≠ 0`, `L` unimodular near `1`, that preserve the listed ties
-(`ties t = (a, b, view)`, covariant views, independent at `x`).  If every such shape carries a
-certified test of the finite family `T`, and the listed ties include every tie of every test's rim
-at the limit, then `x` is Rupert unless some test's view carries an HDN at the limit.
-
-Proof: `exists_seq_restore_ties`, then `hcert` along the sequence, `frequently_exists_of_finite`,
-`isRupert_or_hdn_of_cert_seq` (the tie-preservation hypothesis for the rim is `hcover`). -/
-theorem isRupert_or_hdn_of_generic_cert {m n q : ℕ} {ι : Type*} [Finite ι]
-    (shape : (Fin m → ℝ) → Fin n → ℝ³) (hshape : Continuous shape)
-    (P : MvPolynomial (Fin m) ℝ) (hP : P ≠ 0) (θ : Fin m → ℝ)
-    (T : ι → LabTest n) (hT : ∀ c, CovView (T c).view)
-    (hseg : ∀ i j m' : Fin n, shape θ m' ≠ shape θ i → shape θ m' ≠ shape θ j →
-      ∀ s : ℝ, 0 < s → s < 1 → shape θ m' ≠ shape θ i + s • (shape θ j - shape θ i))
-    (hsp : ∃ i j l m' : Fin n,
-      det3 (shape θ j - shape θ i) (shape θ l - shape θ i) (shape θ m' - shape θ i) ≠ 0)
-    (hview0 : ∀ c, (T c).view (shape θ) ≠ 0)
-    (ties : Fin q → ι × Fin n × Fin n)
-    (hties : ∀ t, ⟪shape θ (ties t).2.1 - shape θ (ties t).2.2, (T (ties t).1).view (shape θ)⟫ = 0)
-    (hind : TieIndep (fun t => shape θ (ties t).2.1 - shape θ (ties t).2.2)
-      (fun t => (T (ties t).1).view (shape θ)))
-    -- every tie of every test's rim at the limit follows from the listed ties, at any shape
-    (hcover : ∀ y : Fin n → ℝ³, (∀ t, ⟪y (ties t).2.1 - y (ties t).2.2, (T (ties t).1).view y⟫ = 0) →
-      ∀ c (i j : ZMod (T c).k),
-        ⟪shape θ ((T c).lab i), (T c).view (shape θ)⟫ = ⟪shape θ ((T c).lab j), (T c).view (shape θ)⟫ →
-        ⟪y ((T c).lab i), (T c).view y⟫ = ⟪y ((T c).lab j), (T c).view y⟫)
-    -- generic certificates (the geometry; MF + R2T inside)
-    (hcert : ∀ᶠ p in 𝓝 (θ, (1 : ℝ³ →L[ℝ] ℝ³)), MvPolynomial.eval p.1 P ≠ 0 →
-      LinearMap.det (p.2 : ℝ³ →ₗ[ℝ] ℝ³) = 1 →
-      -- the listed ties stay independent at `p` (open condition, `TieIndep.eventually`)
-      TieIndep (fun t => mapShape p.2 (shape p.1) (ties t).2.1 - mapShape p.2 (shape p.1) (ties t).2.2)
-        (fun t => (T (ties t).1).view (mapShape p.2 (shape p.1))) →
-      -- no new rim ties: a tie of a rim at `p` is a tie of the limit (closed condition; the proof
-      -- of this theorem gets it eventually along the sequence from continuity)
-      (∀ c (i j : ZMod (T c).k),
-        ⟪mapShape p.2 (shape p.1) ((T c).lab i), (T c).view (mapShape p.2 (shape p.1))⟫ =
-          ⟪mapShape p.2 (shape p.1) ((T c).lab j), (T c).view (mapShape p.2 (shape p.1))⟫ →
-        ⟪shape θ ((T c).lab i), (T c).view (shape θ)⟫ = ⟪shape θ ((T c).lab j), (T c).view (shape θ)⟫) →
-      (∀ t, ⟪mapShape p.2 (shape p.1) (ties t).2.1 - mapShape p.2 (shape p.1) (ties t).2.2,
-        (T (ties t).1).view (mapShape p.2 (shape p.1))⟫ = 0) →
-      ∃ c, (T c).Cert (mapShape p.2 (shape p.1))) :
-    IsRupert (univ.image (shape θ)) ∨ ∃ c, ¬ NoHDNAt (univ.image (shape θ)) ((T c).view (shape θ)) := by
-  obtain ⟨θs, L, hθs, hL, hPs, hdet, hrest⟩ := exists_seq_restore_ties shape hshape P hP θ
-    (fun t => (ties t).2) (fun t => (T (ties t).1).view) (fun t => hT _) hties hind
-  let K : ℕ → Fin n → ℝ³ := fun j => mapShape (L j) (shape (θs j))
-  have hev : Continuous (fun p : (ℝ³ →L[ℝ] ℝ³) × ℝ³ => p.1 p.2) := continuous_fst.clm_apply continuous_snd
-  have hKt : ∀ i, Tendsto (fun j => K j i) atTop (𝓝 (shape θ i)) := by
-    intro i
-    have h1 : Tendsto (fun j => shape (θs j) i) atTop (𝓝 (shape θ i)) :=
-      ((continuous_apply i).comp hshape |>.tendsto θ).comp hθs
-    have := (hev.tendsto (1, shape θ i)).comp (hL.prodMk_nhds h1)
-    exact this
-  have hvt : ∀ c, Tendsto (fun j => (T c).view (K j)) atTop (𝓝 ((T c).view (shape θ))) := by
-    intro c
-    have h1 : Tendsto (fun j => (T c).view (shape (θs j))) atTop (𝓝 ((T c).view (shape θ))) :=
-      (((hT c).1.comp hshape).tendsto θ).comp hθs
-    have := (hev.tendsto (1, (T c).view (shape θ))).comp (hL.prodMk_nhds h1)
-    exact Tendsto.congr (fun j => ((hT c).2 (L j) (shape (θs j)) (hdet j)).symm) this
-  have hpt : Tendsto (fun j => (θs j, L j)) atTop (𝓝 (θ, (1 : ℝ³ →L[ℝ] ℝ³))) :=
-    hθs.prodMk_nhds hL
-  have hcert' := hpt.eventually hcert
-  -- independence along the sequence
-  have hdv : Tendsto (fun j => ((fun t => K j (ties t).2.1 - K j (ties t).2.2),
-      (fun t => (T (ties t).1).view (K j)))) atTop
-      (𝓝 ((fun t => shape θ (ties t).2.1 - shape θ (ties t).2.2),
-        (fun t => (T (ties t).1).view (shape θ)))) := by
-    refine Tendsto.prodMk_nhds ?_ ?_
-    · exact tendsto_pi_nhds.2 fun t => (hKt _).sub (hKt _)
-    · exact tendsto_pi_nhds.2 fun t => hvt _
-  have hind' := hdv.eventually hind.eventually
-  -- no new rim ties along the sequence
-  have hnew : ∀ᶠ j in atTop, ∀ c (i j' : ZMod (T c).k),
-      ⟪K j ((T c).lab i), (T c).view (K j)⟫ = ⟪K j ((T c).lab j'), (T c).view (K j)⟫ →
-      ⟪shape θ ((T c).lab i), (T c).view (shape θ)⟫ = ⟪shape θ ((T c).lab j'), (T c).view (shape θ)⟫ := by
-    rw [Filter.eventually_all]; intro c
-    rw [Filter.eventually_all]; intro i
-    rw [Filter.eventually_all]; intro j'
-    by_cases h : ⟪shape θ ((T c).lab i), (T c).view (shape θ)⟫ =
-        ⟪shape θ ((T c).lab j'), (T c).view (shape θ)⟫
-    · exact Filter.Eventually.of_forall fun _ _ => h
-    · have t1 := Tendsto.inner' (hKt ((T c).lab i)) (hvt c)
-      have t2 := Tendsto.inner' (hKt ((T c).lab j')) (hvt c)
-      have := (t1.sub t2).eventually_ne (sub_ne_zero.2 h)
-      exact this.mono fun j hj heq => absurd (sub_eq_zero.2 heq) hj
-  have hfreq : ∃ᶠ j in atTop, ∃ c, (T c).Cert (K j) ∧
-      ∀ i j' : ZMod (T c).k, ⟪shape θ ((T c).lab i), (T c).view (shape θ)⟫ =
-        ⟪shape θ ((T c).lab j'), (T c).view (shape θ)⟫ →
-        ⟪K j ((T c).lab i), (T c).view (K j)⟫ = ⟪K j ((T c).lab j'), (T c).view (K j)⟫ := by
-    refine ((hcert'.and (hind'.and hnew)).frequently).mono ?_
-    rintro j ⟨hc, hi, hn⟩
-    have hties' := hrest j
-    obtain ⟨c, hcC⟩ := hc (hPs j) (hdet j) hi hn hties'
-    exact ⟨c, hcC, fun i j' h => hcover (K j) hties' c i j' h⟩
-  exact isRupert_or_hdn_of_cert_seq T (shape θ) hseg hsp hview0 K hKt hvt hfreq
 
 end Minimality

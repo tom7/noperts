@@ -58,18 +58,6 @@ open scoped RealInnerProductSpace
 
 /-! ### Lemma 20.2 (b), converse form: a failing rim dips -/
 
-/-- **A failing rim dips** (Lemma 20.2 (b), contrapositive of `isCyclicUnimodal_of_noDip`).  A
-cyclic sequence of distinct values whose corner `0` is below one of its neighbours, and which is
-not unimodal, has a strict local minimum at an interior position `n + 1` of the path
-`1, …, k − 1` (`1 ≤ n`, `n + 3 ≤ k`). -/
-theorem exists_dip_of_not_unimodal {k : ℕ} [NeZero k] (hk : 3 ≤ k) {z : ZMod k → ℝ}
-    (hinj : Function.Injective z) (h0 : z 0 < z 1 ∨ z 0 < z ((k - 1 : ℕ) : ZMod k))
-    (hF : ¬ IsCyclicUnimodal z) :
-    ∃ n : ℕ, 1 ≤ n ∧ n + 3 ≤ k ∧ z ((n + 1 : ℕ) : ZMod k) < z (n : ZMod k) ∧
-      z ((n + 1 : ℕ) : ZMod k) < z ((n + 2 : ℕ) : ZMod k) := by
-  by_contra h
-  exact hF (isCyclicUnimodal_of_noDip hk hinj h0 fun n h1 h2 hc => h ⟨n, h1, h2, hc.1, hc.2⟩)
-
 /-! ### Facts about the rim of a cap-edge crossing -/
 
 theorem natCast_zmod_inj {k : ℕ} {a b : ℕ} (ha : a < k) (hb : b < k)
@@ -142,150 +130,11 @@ theorem CapRim0.path (hR : CapRim0 x ax ay aw k r)
 
 /-! ### Lemma 20.2 (d): the sink lemma -/
 
-/-- **Lemma 20.2 (d), the sink lemma.**  Let a cap-edge crossing (view `u = x ax − x 1`) have
-the rim data `CapRim0`, its far corners among `3, 4, 5` (`hpath`), `3` in the middle when there
-are three (`hmid`), and `3` in the plane of `0, 4, 5` opposite `0` (17.4).  If one rim end is
-above the cap (`hsign`) and the rim is not unimodal (`E_x` fails), then some far corner is at or
-below the higher end, or there are three far corners, the middle one `3` is a weak local
-minimum, and `min (z4, z5) ≤ z0`. -/
-theorem capRim0_sink (hR : CapRim0 x ax ay aw k r)
-    (hpath : ∀ n : ℕ, 2 ≤ n → n + 2 ≤ k → r n = 3 ∨ r n = 4 ∨ r n = 5)
-    (hmid : ∀ n : ℕ, 3 ≤ n → n + 3 ≤ k → r n = 3)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hq : x 3 = x 0 + s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hsign : 0 < ⟪x ay - x 1, x ax - x 1⟫ ∨ 0 < ⟪x aw - x 1, x ax - x 1⟫)
-    (hF : ¬ IsCyclicUnimodal fun i => ⟪x (r i), x ax - x 1⟫) :
-    (∃ n : ℕ, 2 ≤ n ∧ n + 2 ≤ k ∧
-      ⟪x (r n), x ax - x 1⟫ ≤ max ⟪x ay, x ax - x 1⟫ ⟪x aw, x ax - x 1⟫) ∨
-    (∃ n : ℕ, 2 ≤ n ∧ n + 4 ≤ k ∧ r ((n + 1 : ℕ) : ZMod k) = 3 ∧
-      ((r n = 4 ∧ r ((n + 2 : ℕ) : ZMod k) = 5) ∨ (r n = 5 ∧ r ((n + 2 : ℕ) : ZMod k) = 4)) ∧
-      ⟪x 3, x ax - x 1⟫ ≤ ⟪x 4, x ax - x 1⟫ ∧ ⟪x 3, x ax - x 1⟫ ≤ ⟪x 5, x ax - x 1⟫ ∧
-      (⟪x 4, x ax - x 1⟫ ≤ ⟪x 0, x ax - x 1⟫ ∨ ⟪x 5, x ax - x 1⟫ ≤ ⟪x 0, x ax - x 1⟫)) := by
-  have hrinj := hR.rinj
-  obtain ⟨hk, hr0, hends, -, -, hz, -⟩ := hR
-  obtain ⟨n, h1, h3, c1, c2⟩ :=
-    exists_dip_of_not_unimodal hk hz (capRim0_h0 hr0 hends hsign) hF
-  have hend1 : ⟪x (r 1), x ax - x 1⟫ ≤ max ⟪x ay, x ax - x 1⟫ ⟪x aw, x ax - x 1⟫ := by
-    rcases hends with ⟨e1, -⟩ | ⟨e1, -⟩ <;> rw [e1]
-    · exact le_max_left _ _
-    · exact le_max_right _ _
-  have hendk : ⟪x (r ((k - 1 : ℕ) : ZMod k)), x ax - x 1⟫ ≤
-      max ⟪x ay, x ax - x 1⟫ ⟪x aw, x ax - x 1⟫ := by
-    rcases hends with ⟨-, e2⟩ | ⟨-, e2⟩ <;> rw [e2]
-    · exact le_max_right _ _
-    · exact le_max_left _ _
-  rcases Nat.lt_or_ge n 2 with hn | hn
-  · -- the dip is next to the first end
-    obtain rfl : n = 1 := by omega
-    left
-    refine ⟨2, le_rfl, by omega, ?_⟩
-    rw [Nat.cast_one] at c1
-    exact (c1.trans_le hend1).le
-  rcases Nat.lt_or_ge (n + 3) k with hk' | hk'
-  · -- the dip is the middle corner `3`
-    have m3 := hmid (n + 1) (by omega) (by omega)
-    have a := hpath n hn (by omega)
-    have b := hpath (n + 2) (by omega) (by omega)
-    have hne : ∀ i j : ℕ, i < k → j < k → i ≠ j → r (i : ZMod k) ≠ r (j : ZMod k) :=
-      fun i j hi hj hij e => hij (natCast_zmod_inj hi hj (hrinj e))
-    have na : r n ≠ 3 := by rw [← m3]; exact hne n (n + 1) (by omega) (by omega) (by omega)
-    have nb : r ((n + 2 : ℕ) : ZMod k) ≠ 3 := by
-      rw [← m3]; exact hne (n + 2) (n + 1) (by omega) (by omega) (by omega)
-    have nab : r n ≠ r ((n + 2 : ℕ) : ZMod k) := hne n (n + 2) (by omega) (by omega) (by omega)
-    have hab : (r n = 4 ∧ r ((n + 2 : ℕ) : ZMod k) = 5) ∨
-        (r n = 5 ∧ r ((n + 2 : ℕ) : ZMod k) = 4) := by
-      rcases a with a | a | a
-      · exact absurd a na
-      · rcases b with b | b | b
-        · exact absurd b nb
-        · exact absurd (a.trans b.symm) nab
-        · exact Or.inl ⟨a, b⟩
-      · rcases b with b | b | b
-        · exact absurd b nb
-        · exact Or.inr ⟨a, b⟩
-        · exact absurd (a.trans b.symm) nab
-    rw [m3] at c1 c2
-    have w45 : ⟪x 3, x ax - x 1⟫ ≤ ⟪x 4, x ax - x 1⟫ ∧ ⟪x 3, x ax - x 1⟫ ≤ ⟪x 5, x ax - x 1⟫ := by
-      rcases hab with ⟨ea, eb⟩ | ⟨ea, eb⟩ <;> rw [ea] at c1 <;> rw [eb] at c2
-      · exact ⟨c1.le, c2.le⟩
-      · exact ⟨c2.le, c1.le⟩
-    right
-    refine ⟨n, hn, by omega, m3, hab, w45.1, w45.2, ?_⟩
-    by_contra hc
-    simp only [not_or, not_le] at hc
-    exact mid3_not_dip hq hs ht hst hc.1 hc.2 w45
-  · -- the dip is next to the last end
-    left
-    refine ⟨n + 1, by omega, by omega, ?_⟩
-    have e : ((n + 2 : ℕ) : ZMod k) = ((k - 1 : ℕ) : ZMod k) := by congr 1; omega
-    rw [e] at c2
-    exact (c2.trans_le hendk).le
-
-/-- **Lemma 20.2 (d) for a cap edge with `0` at an end of its far path** (`E_2`, `E_6`): some far
-corner is at or below the higher end. -/
-theorem capRim0_sink_zero (hR : CapRim0 x ax ay aw k r) (h0 : ay = 0 ∨ aw = 0)
-    (hpath : ∀ n : ℕ, 2 ≤ n → n + 2 ≤ k → r n = 3 ∨ r n = 4 ∨ r n = 5)
-    (hmid : ∀ n : ℕ, 3 ≤ n → n + 3 ≤ k → r n = 3)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hq : x 3 = x 0 + s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hsign : 0 < ⟪x ay - x 1, x ax - x 1⟫ ∨ 0 < ⟪x aw - x 1, x ax - x 1⟫)
-    (hF : ¬ IsCyclicUnimodal fun i => ⟪x (r i), x ax - x 1⟫) :
-    ∃ n : ℕ, 2 ≤ n ∧ n + 2 ≤ k ∧
-      ⟪x (r n), x ax - x 1⟫ ≤ max ⟪x ay, x ax - x 1⟫ ⟪x aw, x ax - x 1⟫ := by
-  rcases capRim0_sink hR hpath hmid hs ht hst hq hsign hF with h | ⟨n, hn, hk4, -, hab, -, -, h45⟩
-  · exact h
-  have hz0 : ⟪x 0, x ax - x 1⟫ ≤ max ⟪x ay, x ax - x 1⟫ ⟪x aw, x ax - x 1⟫ := by
-    rcases h0 with rfl | rfl
-    · exact le_max_left _ _
-    · exact le_max_right _ _
-  rcases h45 with h4 | h5
-  · rcases hab with ⟨ea, -⟩ | ⟨-, eb⟩
-    · exact ⟨n, hn, by omega, by rw [ea]; exact h4.trans hz0⟩
-    · exact ⟨n + 2, by omega, by omega, by rw [eb]; exact h4.trans hz0⟩
-  · rcases hab with ⟨-, eb⟩ | ⟨ea, -⟩
-    · exact ⟨n + 2, by omega, by omega, by rw [eb]; exact h5.trans hz0⟩
-    · exact ⟨n, hn, by omega, by rw [ea]; exact h5.trans hz0⟩
-
 end CapRim0
 
 namespace Type24
 
 variable {x : Fin 7 → ℝ³} {k : ℕ} [NeZero k] {r : ZMod k → Fin 7}
-
-/-- **Lemma 20.2 (d) for `E_2 = 012/126-2`** (view `e_b`, far path from `0` to `6`): if `E_2`
-fails while `z0 > z1` or `z6 > z1`, some far corner has `z ≤ max (z0, z6)`. -/
-theorem sinkE2 (hR : CapRim0 x 2 0 6 k r) (hmid : ∀ n : ℕ, 3 ≤ n → n + 3 ≤ k → r n = 3)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hq : x 3 = x 0 + s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hsign : 0 < ⟪x 0 - x 1, x 2 - x 1⟫ ∨ 0 < ⟪x 6 - x 1, x 2 - x 1⟫)
-    (hF : ¬ IsCyclicUnimodal fun i => ⟪x (r i), x 2 - x 1⟫) :
-    ∃ n : ℕ, 2 ≤ n ∧ n + 2 ≤ k ∧ ⟪x (r n), x 2 - x 1⟫ ≤ max ⟪x 0, x 2 - x 1⟫ ⟪x 6, x 2 - x 1⟫ :=
-  capRim0_sink_zero hR (Or.inl rfl) (hR.path (by decide)) hmid hs ht hst hq hsign hF
-
-/-- **Lemma 20.2 (d) for `E_6 = 016/126-6`** (view `e_c`, far path from `2` to `0`). -/
-theorem sinkE6 (hR : CapRim0 x 6 2 0 k r) (hmid : ∀ n : ℕ, 3 ≤ n → n + 3 ≤ k → r n = 3)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hq : x 3 = x 0 + s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hsign : 0 < ⟪x 2 - x 1, x 6 - x 1⟫ ∨ 0 < ⟪x 0 - x 1, x 6 - x 1⟫)
-    (hF : ¬ IsCyclicUnimodal fun i => ⟪x (r i), x 6 - x 1⟫) :
-    ∃ n : ℕ, 2 ≤ n ∧ n + 2 ≤ k ∧ ⟪x (r n), x 6 - x 1⟫ ≤ max ⟪x 2, x 6 - x 1⟫ ⟪x 0, x 6 - x 1⟫ :=
-  capRim0_sink_zero hR (Or.inr rfl) (hR.path (by decide)) hmid hs ht hst hq hsign hF
-
-/-- **Lemma 20.2 (d) for `E_0 = 012/016-0`** (view `e_a`, far path from `2` to `6`): some far
-corner has `z ≤ max (z2, z6)`, or the middle far corner `3` is a weak local minimum and
-`min (z4, z5) ≤ z0` (`z0 − z1 = g_a`).  The second alternative is needed. -/
-theorem sinkE0 (hR : CapRim0 x 0 2 6 k r) (hmid : ∀ n : ℕ, 3 ≤ n → n + 3 ≤ k → r n = 3)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hq : x 3 = x 0 + s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hsign : 0 < ⟪x 2 - x 1, x 0 - x 1⟫ ∨ 0 < ⟪x 6 - x 1, x 0 - x 1⟫)
-    (hF : ¬ IsCyclicUnimodal fun i => ⟪x (r i), x 0 - x 1⟫) :
-    (∃ n : ℕ, 2 ≤ n ∧ n + 2 ≤ k ∧
-      ⟪x (r n), x 0 - x 1⟫ ≤ max ⟪x 2, x 0 - x 1⟫ ⟪x 6, x 0 - x 1⟫) ∨
-    (∃ n : ℕ, 2 ≤ n ∧ n + 4 ≤ k ∧ r ((n + 1 : ℕ) : ZMod k) = 3 ∧
-      ((r n = 4 ∧ r ((n + 2 : ℕ) : ZMod k) = 5) ∨ (r n = 5 ∧ r ((n + 2 : ℕ) : ZMod k) = 4)) ∧
-      ⟪x 3, x 0 - x 1⟫ ≤ ⟪x 4, x 0 - x 1⟫ ∧ ⟪x 3, x 0 - x 1⟫ ≤ ⟪x 5, x 0 - x 1⟫ ∧
-      (⟪x 4, x 0 - x 1⟫ ≤ ⟪x 0, x 0 - x 1⟫ ∨ ⟪x 5, x 0 - x 1⟫ ≤ ⟪x 0, x 0 - x 1⟫)) :=
-  capRim0_sink hR (hR.path (by decide)) hmid hs ht hst hq hsign hF
 
 end Type24
 
@@ -397,28 +246,6 @@ theorem capRim0_five_fails_iff {x : Fin 7 → ℝ³} {ax ay aw : Fin 7} {r : ZMo
 
 /-! ### The common sink -/
 
-/-- **The common sink** (remark after 20.2 (d)).  With `e_i ≠ e_j` (edge vectors at the cap) and a
-far corner `p` (relative to the cap) whose depths along both cap edges are at most
-`h_ij = ⟪e_i, e_j⟫`, at every view `e_i + t e_j` with `t > 0` the corner is strictly below one of
-`i`, `j`: `z(p) ≤ (1 + t) h_ij < max (z(i), z(j))`, since `g_i, g_j ≤ h_ij` would force
-`|e_i − e_j|² ≤ 0`. -/
-theorem common_sink {ei ej p : ℝ³} (hne : ei ≠ ej) (hi : ⟪p, ei⟫ ≤ ⟪ei, ej⟫)
-    (hj : ⟪p, ej⟫ ≤ ⟪ei, ej⟫) {t : ℝ} (ht : 0 < t) :
-    ⟪p, ei + t • ej⟫ < max ⟪ei, ei + t • ej⟫ ⟪ej, ei + t • ej⟫ := by
-  have hd : 0 < ⟪ei - ej, ei - ej⟫ := real_inner_self_pos.mpr (sub_ne_zero.mpr hne)
-  have hc := real_inner_comm ei ej
-  simp only [inner_sub_left, inner_sub_right] at hd
-  rw [hc] at hd
-  simp only [inner_add_right, real_inner_smul_right]
-  rw [hc]
-  have htj := mul_le_mul_of_nonneg_left hj ht.le
-  by_contra hn
-  rw [not_lt, max_le_iff] at hn
-  obtain ⟨n1, n2⟩ := hn
-  have a2 : t * ⟪ej, ej⟫ ≤ t * ⟪ei, ej⟫ := by linarith
-  have a2' : ⟪ej, ej⟫ ≤ ⟪ei, ej⟫ := le_of_mul_le_mul_left a2 ht
-  linarith
-
 /-! ### Side-safety -/
 
 /-- **Safe on side `y`** (§20, continued, 12): for every column `(g, h_y, h_w)` with `g > 0`,
@@ -445,17 +272,6 @@ theorem AcuteSafe.sideSafe' (h : AcuteSafe cx cy cw r) : SideSafe cx cw cy r := 
       fun i => cx (r i) * g + cy (r i) * hy + cw (r i) * hw := funext fun i => by ring
   rw [e] at hinj ⊢
   exact h g hy hw hg (Or.inr h1) hinj
-
-/-- Safe on both sides is acute-safe. -/
-theorem acuteSafe_of_sideSafe (hy : SideSafe cx cy cw r) (hw : SideSafe cx cw cy r) :
-    AcuteSafe cx cy cw r := by
-  intro g p q hg hs hinj
-  rcases hs with h | h
-  · exact hy g p q hg h hinj
-  · have e : (fun i => cx (r i) * g + cy (r i) * p + cw (r i) * q) =
-        fun i => cx (r i) * g + cw (r i) * q + cy (r i) * p := funext fun i => by ring
-    rw [e] at hinj ⊢
-    exact hw g q p hg h hinj
 
 end SideSafe
 
@@ -543,14 +359,6 @@ theorem SafeE0.sides {x : Fin 7 → ℝ³} (h : SafeE0 x) : SafeE0at2 x ∧ Safe
   obtain ⟨k, hk, r, hR, hS⟩ := h
   exact ⟨⟨k, hk, r, hR, hS.sideSafe⟩, ⟨k, hk, r, hR, hS.sideSafe'⟩⟩
 
-/-- **Theorem 20.8 is a special case of 20.8′**: two acute-safe cap edges see every cosine on a
-safe side. -/
-theorem sideCovered_of_twoSafe {x : Fin 7 → ℝ³} (h : TwoSafe x) : SideCovered x := by
-  rcases h with ⟨h2, h6⟩ | ⟨h2, h0⟩ | ⟨h6, h0⟩
-  · exact ⟨Or.inl h2.sides.1, Or.inl h6.sides.2, Or.inl h2.sides.2⟩
-  · exact ⟨Or.inl h2.sides.1, Or.inr h0.sides.2, Or.inl h2.sides.2⟩
-  · exact ⟨Or.inr h0.sides.1, Or.inl h6.sides.2, Or.inr h6.sides.1⟩
-
 end Type24
 
 /-- `E_2` safe on side `0`, Rupert form: `K` is Rupert if `c_ab > 0`. -/
@@ -612,16 +420,6 @@ theorem isRupert_type24_side_safe {x : Fin 7 → ℝ³} (T : Type24 x) (hside : 
   · rcases hbc with h' | h'
     · exact isRupert_type24_safeE2at6 T h' (by rw [c3]; exact h)
     · exact isRupert_type24_safeE6at2 T h' h
-
-/-- **Conjecture A for side-covered classes (Theorem 20.8′)**: a type-24 nopert candidate (not
-Rupert) whose three cosines at `1` are each seen on a safe side has all three face angles at `1`
-right or obtuse. -/
-theorem Type24.obtuse_of_side_safe {x : Fin 7 → ℝ³} (T : Type24 x) (hside : Type24.SideCovered x)
-    (hK : ¬ IsRupert (univ.image x)) :
-    ⟪x 0 - x 1, x 2 - x 1⟫ ≤ 0 ∧ ⟪x 0 - x 1, x 6 - x 1⟫ ≤ 0 ∧ ⟪x 2 - x 1, x 6 - x 1⟫ ≤ 0 := by
-  by_contra h
-  simp only [not_and_or, not_le] at h
-  exact hK (isRupert_type24_side_safe T hside h)
 
 /-! ### Theorem 8.10 as an item: depth-separated pairs at an edge view -/
 
@@ -717,32 +515,6 @@ theorem DepthSepAt.nbrs {k : ℕ} [NeZero k] (hk : 3 ≤ k) {p : ZMod k → ℝ�
     rw [s1] at a1; rw [sk] at a2
     exact Or.inr ⟨a1, a2⟩
 
-/-- **For a 4-corner rim a depth-separated pair adds nothing**: it puts the two neighbours of a
-corner on opposite sides of its depth, which no failure pattern of a 4-corner rim does.  So the
-tests of the window chain (4-corner rims) are not strengthened by Theorem 8.10. -/
-theorem not_fails4_of_depthSepAt {y a c b u : ℝ³} {e f : ZMod 4}
-    (h : DepthSepAt (quad y a c b) u e f) : ¬ Fails4 y c a b u := by
-  have hn := h.nbrs (by norm_num)
-  have q0 : quad y a c b 0 = y := rfl
-  have q1 : quad y a c b 1 = a := rfl
-  have q2 : quad y a c b 2 = c := rfl
-  have q3 : quad y a c b 3 = b := rfl
-  intro hF
-  simp only [Fails4, max_le_iff, le_min_iff] at hF
-  rcases zmod4_cases f with rfl | rfl | rfl | rfl
-  · rw [show (0 : ZMod 4) + 1 = 1 from rfl, show (0 : ZMod 4) - 1 = 3 from rfl, q0, q1, q3] at hn
-    rcases hn with hn | hn <;> rcases hF with hF | hF <;> linarith [hn.1, hn.2, hF.1.1, hF.1.2,
-      hF.2.1, hF.2.2]
-  · rw [show (1 : ZMod 4) + 1 = 2 from rfl, show (1 : ZMod 4) - 1 = 0 from rfl, q0, q1, q2] at hn
-    rcases hn with hn | hn <;> rcases hF with hF | hF <;> linarith [hn.1, hn.2, hF.1.1, hF.1.2,
-      hF.2.1, hF.2.2]
-  · rw [show (2 : ZMod 4) + 1 = 3 from rfl, show (2 : ZMod 4) - 1 = 1 from rfl, q1, q2, q3] at hn
-    rcases hn with hn | hn <;> rcases hF with hF | hF <;> linarith [hn.1, hn.2, hF.1.1, hF.1.2,
-      hF.2.1, hF.2.2]
-  · rw [show (3 : ZMod 4) + 1 = 0 from rfl, show (3 : ZMod 4) - 1 = 2 from rfl, q0, q2, q3] at hn
-    rcases hn with hn | hn <;> rcases hF with hF | hF <;> linarith [hn.1, hn.2, hF.1.1, hF.1.2,
-      hF.2.1, hF.2.2]
-
 /-- **A cap-edge crossing with a depth-separated pair certifies `K`** (Theorem 8.10 with
 Theorem 8.9; the axis vertex `x ax` is the axle end over the cap `1`).  This is the cap-edge
 item of the proxy "unimodal or depth-separated" (Conjecture B_DS): it applies whether or not
@@ -762,17 +534,6 @@ theorem isRupert_capRim0_depthSeparated {x : Fin 7 → ℝ³} (hinj : Function.I
   · intro v hv _ hvw hvp i
     obtain ⟨v', -, rfl⟩ := mem_image.mp hv
     exact hrest v' (fun e => hvw (by rw [e])) (fun j e => hvp j (by rw [e])) i
-
-/-- **A cap-edge crossing, unimodal or depth-separated**, certifies `K` (Theorem 7.3 or 8.10). -/
-theorem isRupert_capRim0_uos {x : Fin 7 → ℝ³} (hinj : Function.Injective x)
-    {ax ay aw : Fin 7} (hax : ax ≠ 1) {k : ℕ} [NeZero k] {r : ZMod k → Fin 7}
-    (hR : CapRim0 x ax ay aw k r)
-    (h : IsCyclicUnimodal (fun i => ⟪x (r i), x ax - x 1⟫) ∨
-      ∃ a c : ZMod k, DepthSepAt (fun i => x (r i)) (x ax - x 1) a c) :
-    IsRupert (univ.image x) := by
-  rcases h with h | ⟨a, c, h⟩
-  · exact isRupert_capRim0 hinj hax hR h
-  · exact isRupert_capRim0_depthSeparated hinj hax hR h
 
 end Minimality
 

@@ -222,11 +222,4 @@ Identity (no hypotheses): `d gam = a f (t-1) E - (c d s + f (t-1)) X + f (t-1) Y
 T2-locus shape (sampled: gam > 0 forces t > 1 on all 3999 gam > 0 census shapes) `a = 93/100, b = 39153/92800, c = 1393/928, d = 116/125, e = 1421/1000, f = 1/2,
 s = 773/200, t = 2423/1000` has `X = Y' = 0`, `gam > 0` (s619 report). -/
 
-theorem gam_X_id (a b c d e f s t : ℝ) :
-    d * (b * (d * (s * c + t * f) - f * (1 + s * (a - 1) + t * (d - 1))) +
-      (a + c - 1) * ((s * c + t * f) * (1 - e) - f * (1 - (s * b + t * e)))) =
-    a * f * (t - 1) * (d + e + f - 1) -
-      (c * d * s + f * (t - 1)) * ((e - 1) * (a + c - 1) - b * (d + f)) +
-      f * (t - 1) * ((c - 1) * (d + e - 1) - f * (a + b)) := by ring
-
 end Minimality.OffBandT2C1

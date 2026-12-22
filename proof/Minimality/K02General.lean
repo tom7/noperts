@@ -11,8 +11,8 @@ namespace Minimality.K02General
 
 open scoped RealInnerProductSpace Matrix
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Z0
-  Minimality.T24.ResidueRows Minimality.T24.TailCerts Minimality.Frame Minimality.TailQNonpos
-  Minimality.RimCell Minimality.TailFlipFacet
+  Minimality.T24.ResidueRows Minimality.T24.TailCerts Minimality.Frame Minimality.RimCell
+  Minimality.TailFlipFacet
 
 /-- facet functional proportional to the frame determinant on any facet through frame points a b c -/
 theorem facet_ratio {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (a b c i j : Fin 7)
@@ -59,98 +59,6 @@ theorem facet_ratio {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (
   simp only [sub_zero, mul_zero, add_zero] at h
   show D j * F.f k (x i) = D i * F.f k (x j)
   linarith
-
-/-- (A) `d0 < d5` gives a facet cell at facet `G = 235` (index 6). -/
-theorem facetCellF_of_d0_lt_d5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (h : dD (frameY x 1 0 2 6) 0 < dD (frameY x 1 0 2 6) 5) : FacetCellF F := by
-  have H := facts_of_fac F hs ht hx3
-  have hG := facet_ratio F 6 2 3 5 6 0 (F.zero 6 2 (by decide)) (F.zero 6 3 (by decide))
-    (F.zero 6 5 (by decide))
-  have hH := facet_ratio F 7 2 3 6 5 0 (F.zero 7 2 (by decide)) (F.zero 7 3 (by decide))
-    (F.zero 7 6 (by decide))
-  generalize frameY x 1 0 2 6 = Y at *
-  have hd0 : 0 < dD Y 0 := H.d0
-  have hd5 : 0 < dD Y 5 := H.d5
-  have hf0 := H.f0
-  have hf6 := H.f6
-  -- determinant identities
-  have e5 : (Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 6 - Y 2]).det = -dD Y 5 := by
-    unfold dD
-    simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Pi.sub_apply]
-    ring
-  set g0 := (Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 0 - Y 2]).det with hg0
-  set F0 : ℝ := -g0 with hF0
-  have hF0pos : 0 < F0 := by rw [hF0]; linarith
-  rw [e5] at hf6 hG
-  have hd0' : dD Y 0 = (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det := rfl
-  have hd5' : dD Y 5 = (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 5 - Y 2]).det := rfl
-  rw [← hd0', ← hd5'] at hH
-  set A := -F.f 6 (x 0) with hA
-  set B := -F.f 6 (x 6) with hB
-  have hApos : 0 < A := neg_pos.mpr (F.neg 6 0 (by decide))
-  have hBpos : 0 < B := neg_pos.mpr (F.neg 6 6 (by decide))
-  set P := -F.f 7 (x 0) with hP
-  set R := -F.f 7 (x 5) with hR
-  have hPpos : 0 < P := neg_pos.mpr (F.neg 7 0 (by decide))
-  -- G: g0 * f6(x6) = (-d5) * f6(x0) i.e. F0 * B = d5 * A
-  have hGrel : F0 * B = dD Y 5 * A := by
-    rw [hF0, hB, hA]; linarith
-  have hHrel : dD Y 0 * R = dD Y 5 * P := by
-    rw [hR, hP]; linarith
-  set e : ℝ := min ((dD Y 5 - dD Y 0) / (2 * dD Y 0)) (F0 / (2 * dD Y 5)) with he
-  have hepos : 0 < e := lt_min (div_pos (sub_pos.mpr h) (by positivity)) (div_pos hF0pos (by positivity))
-  have he1 : e * dD Y 0 ≤ (dD Y 5 - dD Y 0) / 2 := by
-    have := min_le_left ((dD Y 5 - dD Y 0) / (2 * dD Y 0)) (F0 / (2 * dD Y 5))
-    rw [← he] at this
-    have h2 := mul_le_mul_of_nonneg_right this hd0.le
-    have : (dD Y 5 - dD Y 0) / (2 * dD Y 0) * dD Y 0 = (dD Y 5 - dD Y 0) / 2 := by
-      field_simp
-    linarith
-  have he2 : e * dD Y 5 ≤ F0 / 2 := by
-    have := min_le_right ((dD Y 5 - dD Y 0) / (2 * dD Y 0)) (F0 / (2 * dD Y 5))
-    rw [← he] at this
-    have h2 := mul_le_mul_of_nonneg_right this hd5.le
-    have : F0 / (2 * dD Y 5) * dD Y 5 = F0 / 2 := by
-      field_simp
-    linarith
-  have hBle : e * B ≤ A / 2 := by
-    have h1 : (e * B) * F0 ≤ (A / 2) * F0 := by
-      have := mul_le_mul_of_nonneg_right he2 hApos.le
-      nlinarith [hGrel]
-    exact le_of_mul_le_mul_right h1 hF0pos
-  let u : ℝ³ := (x 5 - x 0) + e • (x 6 - x 0)
-  have hin : ∀ k, ⟪F.N k, u⟫ = (F.f k (x 5) - F.f k (x 0)) + e * (F.f k (x 6) - F.f k (x 0)) := by
-    intro k
-    dsimp [u]
-    rw [inner_add_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
-  refine ⟨6, u, ?_, fun k hk => ?_⟩
-  · rw [hin, F.zero 6 5 (by decide)]
-    have : F.f 6 (x 6) = -B := by rw [hB]; ring
-    have h0 : F.f 6 (x 0) = -A := by rw [hA]; ring
-    rw [this, h0]
-    nlinarith
-  · have hk' : k = 7 ∨ k = 3 ∨ k = 2 := by simpa [nb] using hk
-    rcases hk' with rfl | rfl | rfl
-    · rw [hin, F.zero 7 6 (by decide)]
-      have h5 : F.f 7 (x 5) = -R := by rw [hR]; ring
-      have h0 : F.f 7 (x 0) = -P := by rw [hP]; ring
-      rw [h5, h0]
-      have hm : dD Y 0 * ((-R - -P) + e * (0 - -P)) < 0 := by
-        have := mul_le_mul_of_nonneg_right he1 hPpos.le
-        nlinarith [hHrel]
-      by_contra hge
-      push Not at hge
-      nlinarith [mul_nonneg hd0.le hge]
-    · rw [hin, F.zero 3 5 (by decide), F.zero 3 0 (by decide)]
-      have := F.neg 3 6 (by decide)
-      nlinarith
-    · rw [hin, F.zero 2 5 (by decide), F.zero 2 0 (by decide)]
-      have := F.neg 2 6 (by decide)
-      nlinarith
-
 
 /-! ## (B) k02 row in general position -/
 
@@ -212,7 +120,6 @@ theorem I64v0 (H : Facts Y s t) :
     dD Y 4 * (0 - cK Y 6) - (cK Y 4 - cK Y 6) * dD Y 0 = DelG Y := by chkY
 theorem I40v6 (H : Facts Y s t) :
     (dD Y 0 - dD Y 4) * (cK Y 6 - cK Y 4) - (0 - cK Y 4) * (0 - dD Y 4) = DelG Y := by chkY
-
 
 theorem dirA (Y : Fin 7 → Fin 3 → ℝ) :
     (Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 2 - Y 1]).det = -cK Y 1 := by
@@ -313,9 +220,6 @@ theorem k02G_closure {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith
   · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith
 
-theorem k02G_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
-    Function.Injective (yK02 Y) := k02_inj_215 H
-
 theorem k02G_sigma {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hDel : 0 < DelG Y)
     (hWD : 0 < WDG Y) (hW : 0 < Y 3 1 + Y 3 2 - 1) (h4 : dD Y 4 ≤ dD Y 0) (h5 : dD Y 5 < dD Y 0)
     (hc : cK Y 6 < cK Y 3) :
@@ -352,24 +256,5 @@ theorem k02_gen_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fac
   exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE _
     (k02_inj_215 H) (Finset.univ.image Y) k02_mem_215 ((k02G_closure H hDel hWD hW h4 h5 hc).2)
     (k02G_sigma H hDel hWD hW h4 h5 hc) hlt)
-
-/-- Satisfiability at an exact tail point (`q = Y 3 1 > 1`, `g < 0`). -/
-theorem k02G_instance :
-    ∃ (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ), Facts Y s t ∧ 1 < Y 3 1 ∧
-      (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0 ∧
-      0 < DelG Y ∧ 0 < WDG Y ∧ 0 < Y 3 1 + Y 3 2 - 1 ∧ dD Y 4 ≤ dD Y 0 ∧ dD Y 5 < dD Y 0 ∧
-      cK Y 6 < cK Y 3 := by
-  refine ⟨![![1, 0, 0], ![0, 0, 0], ![0, 1, 0], ![341/200, 1059/400, 369/400], ![1/2, 1/10, 19/20],
-    ![7/5, 27/20, 2/5], ![0, 0, 1]], 3/20, 39/20, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-      first | (ext i; fin_cases i <;> norm_num) | norm_num [Matrix.det_fin_three]
-  · norm_num
-  · norm_num [Matrix.det_fin_three]
-  · norm_num [DelG]
-  · norm_num [WDG]
-  · norm_num
-  · norm_num [dD, Matrix.det_fin_three]
-  · norm_num [dD, Matrix.det_fin_three]
-  · norm_num [cK, Matrix.det_fin_three]
 
 end Minimality.K02General

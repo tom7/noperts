@@ -18,7 +18,6 @@ All34: the four J0 pieces ResJ0aF..dF reduced by the regime trees j0asm_I, j0asm
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -72,7 +71,6 @@ theorem j0w_Ddet_neg (F : S0xFac 9 s0x_S24 x) :
     nlinarith [mul_nonneg hh (neg_nonneg.2 P.le), mul_pos hb4 (neg_pos.2 Q)]
   have : 0 < det24 x ^ 2 := by positivity
   nlinarith [mul_neg_of_neg_of_pos hT this]
-
 
 /-- `kJ` in the chord-64 frame: `kJ = (Delta_2 / t) * D`. -/
 theorem j0w_kJ (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
@@ -137,7 +135,6 @@ theorem j0w_delta_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have : 0 ≤ (vmAl x - (s + t - 1) * vmBe x) / t := div_nonneg (by linarith) ht0.le
   nlinarith [mul_nonneg this (neg_nonneg.2 hD.le)]
 
-
 /-! ### The four regimes at one chord-64 frame -/
 
 theorem j0w_I (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
@@ -194,7 +191,6 @@ theorem j0w_mirror_data (F : S0xFac 9 s0x_S24 x) (hRA : J64RA52 x) {s t : ℝ}
   · rw [Sym.oblX0_comp_pi24, Sym.oblX0_comp_pi24, Sym.oblX6_comp_pi24, Sym.oblX6_comp_pi24]
     simp only [Sym.pi24_4, Sym.pi24_3]
     linarith
-
 
 /-! ### The eight cells -/
 
@@ -291,48 +287,6 @@ theorem j0d_reduce {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.O
     · exact Or.inl (Sym.lexAny_sym F l)
     · exact Or.inr (Or.inr ⟨hRA, r⟩)
 
-
 /-! ### All34 -/
-
-def Q45ResSTG34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
-  J0ResA F s t ∨ J0ResB F s t ∨ K0RestRA3 F s t ∨ J0ResC F s t ∨ J0ResD F s t
-
-def Q45ResWG34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTG34 F s t
-
-/-- The four J0 pieces of `Q45ResSTG33` reduce to the regime residues (or `LexAny`, impossible on the hole). -/
-theorem q45ResSTG34_of_33 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) {s t : ℝ}
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (p : Q45ResSTG33 F s t) : Q45ResSTG34 F s t := by
-  have hL : ¬ Gen.LexAny F := (holeFull_of_hole24 h).1.2.2.2.1
-  rcases p with p | p | p | p | p
-  · rcases j0a_reduce h hO hd hs ht hst p with l | r
-    exacts [(hL l).elim, Or.inl r]
-  · rcases j0b_reduce h hO hd hs ht hst p with l | r
-    exacts [(hL l).elim, Or.inr (Or.inl r)]
-  · exact Or.inr (Or.inr (Or.inl p))
-  · rcases j0c_reduce h hO hd hs ht hst p with l | r
-    exacts [(hL l).elim, Or.inr (Or.inr (Or.inr (Or.inl r)))]
-  · rcases j0d_reduce h hO hd hs ht hst p with l | r
-    exacts [(hL l).elim, Or.inr (Or.inr (Or.inr (Or.inr r)))]
-
-theorem resW_dispatch_all34 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hR : Q45ResWAll28 F) : IsRupert (univ.image x) ∨ Q45ResWG34 F := by
-  rcases resW_dispatch_all33 h hO hR with hr | ⟨s, t, hs, ht, hst, hd, hp⟩
-  · exact Or.inl hr
-  · exact Or.inr ⟨s, t, hs, ht, hst, hd, q45ResSTG34_of_33 h hO hs ht hst hd hp⟩
-
-def OpenSpecialAll34 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), Hole24 x F →
-  ¬ H24K.SAT.OB1 x → Q45ResWAll28 F → Q45ResWG34 F → IsRupert (univ.image x)
-
-theorem open24Rupert_of_split_All34 (h1 : OpenOB1) (h2 : OpenSpecialAll34) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  rcases all28_or_rupert_of_hole hH hO with r | hr
-  · exact r
-  rcases resW_dispatch_all34 hH hO hr with r | g
-  · exact r
-  exact h2 x _ hH hO hr g
 
 end Minimality.T24.OSpec

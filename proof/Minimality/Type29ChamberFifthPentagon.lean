@@ -105,39 +105,6 @@ theorem fifthPentagon_failure (N : NF29 x) (r : FifthPentagon) (flip : Fin 5 →
       | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hfront 4
       | simpa [p, FifthPentagon.oriented, fifthPentagonQuartet, hf] using hback 4
 
-/-- A strict witness for a fixed choice of fronts makes all weakly feasible
-directions limits of pentagon views with those same fronts. -/
-theorem mem_fifthPentagon_closure_of_signs (N : NF29 x) (r : FifthPentagon)
-    (flip : Fin 5 → Bool) {v a : ℝ³} (σ : Fin 5 → ℝ)
-    (hσ : ∀ i, σ i = 1 ∨ σ i = -1)
-    (hv : CellLe (s0x_fac29 N.facets) r.up r.upᶜ v)
-    (ha : CellAt (s0x_fac29 N.facets) r.up r.upᶜ a)
-    (hvol : ∀ i, let y := fun j => x (r.oriented flip i j)
-      σ i * Split.det3 (y 0 - y 2) (y 1 - y 3) (y 3 - y 2) < 0)
-    (hvf : ∀ i j, let y := fun k => x (r.oriented flip i k)
-      0 ≤ σ i * quadFrontForms (y 0) (y 2) (y 1) (y 3) v j)
-    (haf : ∀ i j, let y := fun k => x (r.oriented flip i k)
-      0 < σ i * quadFrontForms (y 0) (y 2) (y 1) (y 3) a j) :
-    v ∈ closure {u | r.view N flip u} := by
-  have ht : Tendsto (fun t : ℝ => v + t • a) (𝓝[>] 0) (𝓝 v) := by
-    have hc : Continuous fun t : ℝ => v + t • a := by fun_prop
-    simpa using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
-  apply mem_closure_of_tendsto ht
-  filter_upwards [eventually_mem_nhdsWithin] with t ht
-  have ht : 0 < t := ht
-  refine ⟨⟨?_, ?_⟩, ?_⟩
-  · intro i hi
-    rw [inner_add_right, real_inner_smul_right]
-    exact add_pos_of_nonneg_of_pos (hv.1 i hi) (mul_pos ht (ha.1 i hi))
-  · intro i hi
-    rw [inner_add_right, real_inner_smul_right]
-    exact add_neg_of_nonpos_of_neg (hv.2 i hi) (mul_neg_of_pos_of_neg ht (ha.2 i hi))
-  · intro i
-    apply front_of_quadForms (hσ i) (hvol i)
-    intro j
-    rw [quadFrontForms_add, mul_add, mul_left_comm (σ i) t]
-    exact add_pos_of_nonneg_of_pos (hvf i j) (mul_pos ht (haf i j))
-
 /-- Weak pentagon failure persists at limits, including directions on a facet wall. -/
 theorem fifthPentagon_failure_of_mem_closure (N : NF29 x) (r : FifthPentagon)
     (flip : Fin 5 → Bool) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v : ℝ³}
@@ -189,22 +156,6 @@ abbrev ChamberFifthPentagonCover (N : NF29 x) := ChamberPentagonCoverWith N true
 
 /-- A certificate using only the quadrilateral and pentagon views. -/
 abbrev ChamberPentagonCover (N : NF29 x) := ChamberPentagonCoverWith N false
-
-open Chamber234Cert in
-theorem ChamberFifthBackupCover.toPentagonCover (N : NF29 x)
-    (h : ChamberFifthBackupCover N) : ChamberFifthPentagonCover N := by
-  obtain ⟨k, r, b, w, hview, hw, hs⟩ := h
-  refine ⟨k, 0, r, b, Fin.elim0, Fin.elim0, Fin.elim0, hview, (fun i => Fin.elim0 i), fun choice => ?_⟩
-  let row (i : PentRows k 0) :=
-    let pq := pentPair r Fin.elim0 Fin.elim0 choice i
-    chamberGramRow (scaledEdge N pq.1 pq.2) (pentRay b Fin.elim0 i)
-  have hc := sparse_strictGramSigns row (Sum.elim w (fun i => Fin.elim0 i.1)) ?_ ?_
-  · obtain ⟨l, hl, j, z, hz, hs⟩ := hc
-    exact ⟨l, hl, j, z, (fun i => by rcases j i with (k | k) | k <;> trivial), hz, hs⟩
-  · rintro (i | ⟨i, j⟩)
-    · exact hw i
-    · exact Fin.elim0 i
-  · simpa [row, Fintype.sum_sum_type, pentPair, pentRay, fifthCoupledPair] using hs
 
 open Chamber234Cert in
 private theorem lexAny_of_chamberPentagonCoverWith (N : NF29 x) (hOB : OB6 x)

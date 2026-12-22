@@ -132,24 +132,7 @@ example : (0 : ℝ) < (1/2 - 9/10) * (-1/2) + (1/10 - 1/2) * (1/10) + (9/10 - 1/
 
 /-! ### The shape signs -/
 
-/-- Carbon A585's five shape signs `(S2')`, `(H2_02)`, `(S3_h01)`, `(S3')`, `(H3_02)`, multiplied out by
-`D = a q - b p > 0` (`W = -w8 = p (1 - c) - a (1 - r)`, `μ = max(0, b (e - b))`). -/
-def ShapeA585 (p q r a b c d e f o3 : ℝ) : Prop :=
-  b * e * (p * (1 - c) - a * (1 - r)) ≤ (c * (1 - f) - (1 - a) * f * o3) * (a * q - b * p) ∧
-  0 ≤ (c * (d + e) + (1 - f) * (1 - a - b) + (1 - a) * ((d + e - 1) * o3 + f)) * (a * q - b * p) +
-    b * e * ((a * q - b * p) - (p * (1 - c) - a * (1 - r))) ∧
-  2 * a ≤ 1 + d ∧
-  max 0 (b * (e - b)) * (p * (1 - c) - a * (1 - r)) ≤ (c * (c - f) - (1 - a) * f * o3) * (a * q - b * p) ∧
-  0 ≤ (c * (d + e - a - b) - (c - f) * (a + b - 1) + (1 - a) * ((d + e - 1) * o3 + f)) * (a * q - b * p) +
-    max 0 (b * (e - b)) * ((a * q - b * p) - (p * (1 - c) - a * (1 - r)))
-
 variable {x : Fin 7 → ℝ³}
-
-/-- The shape signs at `x` (`p, q, r = Y3`, `a, b, c = Y4`, `d, e, f = Y5`, `o3 = ω3`).  SAMPLED (named
-hypothesis). -/
-def A585Shape (x : Fin 7 → ℝ³) : Prop :=
-  ShapeA585 (oblX0 x 3) (oblX2 x 3) (oblX6 x 3) (oblX0 x 4) (oblX2 x 4) (oblX6 x 4) (oblX0 x 5) (oblX2 x 5)
-    (oblX6 x 5) (omega3 x)
 
 /-! ### Bridges -/
 
@@ -201,53 +184,6 @@ theorem nk_id (F : S0xFac 9 s0x_S24 x) :
   rw [F.inner_sub 8 4 1, F.inner_sub 8 6 1, F.zero 8 4 (by decide), F.zero 8 6 (by decide)] at e4
   linear_combination (-oblX0 x 4) * e3 + oblX0 x 3 * e4
 
-/-- R16's facet `346` sign at `V126` in frame form. -/
-theorem r16_frame (F : S0xFac 9 s0x_S24 x) (h8 : ⟪F.N 8, FootView126.V126 x⟫ < 0) :
-    (⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫) * ⟪F.N 8, x 2 - x 1⟫ +
-      (⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫) * (-F.f 8 (x 1)) < 0 := by
-  rw [R16Lex.inner_V126 F 8, F.inner_sub 8 6 1, F.zero 8 6 (by decide)] at h8
-  simp only [FootView126.A126, FootView126.B126, TailK2Close.Gm, CoverOB1.frameGram, Matrix.of_apply] at h8
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-    Matrix.tail_cons] at h8
-  linear_combination h8
-
-/-- `hole5` (`HoleRows.2.2.2`) in inner-product form. -/
-theorem hole5_frame (F : S0xFac 9 s0x_S24 x) (hR : LC126Red.HoleRows x) :
-    0 ≤ (oblX0 x 5 - 1) * ⟪x 0 - x 1, x 0 - x 1⟫ + oblX6 x 5 * omega3 x * ⟪x 6 - x 1, x 6 - x 1⟫ -
-      oblX2 x 5 * -⟪x 0 - x 1, x 2 - x 1⟫ - ((oblX0 x 5 - 1) * omega3 x + oblX6 x 5) * -⟪x 0 - x 1, x 6 - x 1⟫ -
-      oblX2 x 5 * omega3 x * -⟪x 2 - x 1, x 6 - x 1⟫ := by
-  have h5 := hR.2.2.2
-  obtain ⟨y0, y1, y2⟩ := TailK1aClose.yf_obl F 5
-  simp only [TailK2Close.Yf] at y0 y1 y2
-  simp only [TailK2Close.Gm, CoverOB1.frameGram, Matrix.of_apply, TailK2Close.Yf, y0, y1, y2] at h5
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-    Matrix.tail_cons] at h5
-  linear_combination h5
-
-/-- The frame columns at `u4 = x4 - x0`. -/
-theorem g_u4 (F : S0xFac 9 s0x_S24 x) :
-    ⟪x 0 - x 1, x 4 - x 0⟫ = (oblX0 x 4 - 1) * ⟪x 0 - x 1, x 0 - x 1⟫ + oblX2 x 4 * ⟪x 0 - x 1, x 2 - x 1⟫ +
-      oblX6 x 4 * ⟪x 0 - x 1, x 6 - x 1⟫ ∧
-    ⟪x 2 - x 1, x 4 - x 0⟫ = oblX0 x 4 * ⟪x 0 - x 1, x 2 - x 1⟫ + oblX2 x 4 * ⟪x 2 - x 1, x 2 - x 1⟫ +
-      oblX6 x 4 * ⟪x 2 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 2 - x 1⟫ ∧
-    ⟪x 6 - x 1, x 4 - x 0⟫ = oblX0 x 4 * ⟪x 0 - x 1, x 6 - x 1⟫ + oblX2 x 4 * ⟪x 2 - x 1, x 6 - x 1⟫ +
-      oblX6 x 4 * ⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ := by
-  have hu : x 4 - x 0 = (x 4 - x 1) - (x 0 - x 1) := by abel
-  refine ⟨?_, ?_, ?_⟩
-  · rw [hu, inner_sub_right, real_inner_comm (x 4 - x 1), T24.M4.inner_rep F 4,
-      real_inner_comm (x 0 - x 1) (x 2 - x 1), real_inner_comm (x 0 - x 1) (x 6 - x 1)]; ring
-  · rw [hu, inner_sub_right, real_inner_comm (x 4 - x 1), T24.M4.inner_rep F 4,
-      real_inner_comm (x 2 - x 1) (x 6 - x 1), real_inner_comm (x 0 - x 1) (x 2 - x 1)]
-  · rw [hu, inner_sub_right, real_inner_comm (x 4 - x 1), T24.M4.inner_rep F 4,
-      real_inner_comm (x 0 - x 1) (x 6 - x 1)]
-
-/-- `⟪x v - x w, u⟫` from oblique coordinates. -/
-theorem z_diff (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) (u : ℝ³) :
-    ⟪x v - x w, u⟫ = (oblX0 x v - oblX0 x w) * ⟪x 0 - x 1, u⟫ + (oblX2 x v - oblX2 x w) * ⟪x 2 - x 1, u⟫ +
-      (oblX6 x v - oblX6 x w) * ⟪x 6 - x 1, u⟫ := by
-  rw [show x v - x w = (x v - x 1) - (x w - x 1) by abel, inner_sub_left, T24.M4.inner_rep F v,
-    T24.M4.inner_rep F w]; ring
-
 /-- Common slice data for rows `#2`, `#3`. -/
 theorem slice_data (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) :
     0 < -F.f 8 (x 1) ∧ 0 < ⟪x 0 - x 1, x 0 - x 1⟫ ∧ 0 ≤ ⟪x 2 - x 1, x 2 - x 1⟫ ∧
@@ -256,52 +192,5 @@ theorem slice_data (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) :
   exact ⟨neg_pos.2 (F.neg 8 1 (by decide)),
     real_inner_self_pos.mpr (sub_ne_zero.mpr (hx.ne (show (0 : Fin 7) ≠ 1 by decide))),
     real_inner_self_nonneg, real_inner_self_nonneg, hO.1, hO.2.1⟩
-
-/-- **Row `#2` (Carbon A585 Theorem 1): `z5(u4) < z6(u4)`** on the R16 tie, under `A585Shape`. -/
-theorem z56_u4_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x)
-    (htie : ⟪x 0 - x 1, x 6 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫) (h8 : ⟪F.N 8, FootView126.V126 x⟫ < 0)
-    (ha : oblX0 x 4 ≤ 1) (hS : A585Shape x) : 0 < ⟪x 6 - x 5, x 4 - x 0⟫ := by
-  have T := T24.M4.type24OfFac F
-  obtain ⟨hk, hG00, -, hG22, h01, h02⟩ := slice_data F hO
-  obtain ⟨g0, g1, g2⟩ := g_u4 F
-  obtain ⟨-, -, -, -, -, -, -, -, -, o60, o62, o66⟩ := Minimality.Cell2LC.obl_valsC F
-  have hZ := z_diff F 6 5 (x 4 - x 0)
-  rw [o60, o62, o66] at hZ
-  obtain ⟨S2, H2, -, -, -⟩ := hS
-  exact row2_core hk (aqbp_pos F) (nk_id F) ha (T.X2_pos (v := 4) (by decide)) (T.X0_pos (v := 5) (by decide)).le
-    (T.X2_pos (v := 5) (by decide)) hG00 hG22 h01 h02 htie (hole5_frame F hR) (r16_frame F h8) S2 H2 g0 g1 g2
-    (by rw [hZ]; ring)
-
-/-- **Row `#3` (Carbon A585 Theorem 2): `z5(u4) < z4(u4)`** on the R16 tie, under `A585Shape`. -/
-theorem z54_u4_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x)
-    (htie : ⟪x 0 - x 1, x 6 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫) (h8 : ⟪F.N 8, FootView126.V126 x⟫ < 0)
-    (ha : oblX0 x 4 < 1) (hS : A585Shape x) : 0 < ⟪x 4 - x 5, x 4 - x 0⟫ := by
-  have T := T24.M4.type24OfFac F
-  obtain ⟨hk, hG00, hG11, hG22, h01, h02⟩ := slice_data F hO
-  obtain ⟨g0, g1, g2⟩ := g_u4 F
-  have hZ := z_diff F 4 5 (x 4 - x 0)
-  obtain ⟨-, -, h3, S3, H3⟩ := hS
-  exact row3_core hk (aqbp_pos F) (nk_id F) ha (T.X2_pos (v := 4) (by decide)).le hG00 hG11 hG22 h01 h02 htie
-    (le_max_left _ _) (le_max_right _ _) (hole5_frame F hR) (r16_frame F h8) h3 S3 H3 g0 g1 g2 hZ
-
-/-- **`sig6neg_rupert'''`**: `A584.sig6neg_rupert''` with rows `#2`, `#3` proved (under the named shape signs
-`A585Shape`), so `hsplit` is reduced to `LC016Rows F ∨ z2(u4) < z5(u4)`. -/
-theorem sig6neg_rupert''' (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hO : OB1 x) (hC : T24.CbarIn x)
-    (hR : LC126Red.HoleRows x) (hq : TailK2Close.Yf x 3 1 ≤ 1) (hr : TailK2Close.Yf x 3 2 < 1)
-    (hpr : 1 ≤ TailK2Close.Yf x 3 0 + TailK2Close.Yf x 3 2)
-    (htie : ⟪x 0 - x 1, x 6 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫)
-    (hR16 : LC126Red.R16 ⟪F.N 2, FootView126.V126 x⟫ ⟪F.N 3, FootView126.V126 x⟫
-      ⟪F.N 4, FootView126.V126 x⟫ ⟪F.N 6, FootView126.V126 x⟫ ⟪F.N 8, FootView126.V126 x⟫
-      (FootView126.h126 x 5))
-    (hσ : ⟪F.N 6, x 0 - x 6⟫ < 0) (ha : oblX0 x 4 < 1) (hab : 1 ≤ oblX0 x 4 + oblX2 x 4)
-    (h2 : Cell2LC.Uu x < omega5 x * Cell2LC.Vv x) (h7 : Cell2LC.Vv x < Cell2LC.Uu x * omega3 x)
-    (hS : A585Shape x) (hsplit : LC016Rows F ∨ 0 < ⟪x 5 - x 2, x 4 - x 0⟫) :
-    Gen.LexAny F ∨ Gen.SplitAny F ∨ LCTriAny F := by
-  refine sig6neg_rupert'' F hs ht hx3 hO hC hR hq hr hpr htie hR16 hσ ha hab h2 h7 ?_
-  rcases hsplit with hL | h1
-  · exact Or.inl hL
-  · exact Or.inr ⟨h1, z56_u4_pos F hO hR htie hR16.2.2.2.2.1 ha.le hS,
-      z54_u4_pos F hO hR htie hR16.2.2.2.2.1 ha hS⟩
 
 end Minimality.A585

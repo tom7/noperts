@@ -13,7 +13,6 @@ K0 tie stratum s = 1 at vmGa x = 1: frame coordinates of x1 (k0s1g1_x1: 0 < q < 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -100,7 +99,6 @@ theorem g1_zm5 : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 :
 theorem g1_fin7 : ∀ v : Fin 7, v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 ∨ v = 5 ∨ v = 6 := by decide
 theorem g1_fin9 : ∀ t : Fin 9, t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 ∨ t = 5 ∨ t = 6 ∨ t = 7 ∨ t = 8 := by
   decide
-theorem g1_s0 : (0 : ZMod 5) + 1 = 1 := rfl
 theorem g1_s1 : (1 : ZMod 5) + 1 = 2 := rfl
 theorem g1_s2 : (2 : ZMod 5) + 1 = 3 := rfl
 theorem g1_s3 : (3 : ZMod 5) + 1 = 4 := rfl

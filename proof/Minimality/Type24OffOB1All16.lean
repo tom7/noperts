@@ -24,7 +24,6 @@ nopert229 notes/OFFOB1-STATE-1130.md.  `Q45ResWAll16` = `Q45ResWAll15` and
 
 @[expose] public section
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.Mer Minimality.T24.Sym
@@ -123,34 +122,5 @@ theorem all16_q45_of_all15 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll15 F) (hF : H
   ⟨h, r25bbCut_of_hole hF, (off03Cut2_of_hole hF).1, (off03Cut2_of_hole hF).2, hq⟩
 
 theorem all16_q45_to_all15 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll16 F) : Q45ResWAll15 F := h.1
-
-def OpenSpecialAll16 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWAll16 F → HoleFull x F → IsRupert (univ.image x)
-
-theorem openSpecialAll16_iff_All15 : OpenSpecialAll16 ↔ OpenSpecialAll15 := by
-  constructor
-  · intro h x F hO h4 h5 b1 b2 b3 b4 hr hF
-    by_cases hq : R25bbQ0Cut F
-    · exact h x F hO h4 h5 b1 b2 b3 b4 (all16_q45_of_all15 hr hF hq) hF
-    · unfold R25bbQ0Cut at hq
-      push Not at hq
-      obtain ⟨a, b, c, d, e, f, g⟩ := hq
-      exact r25bb_q0_box F a b c d e f g
-  · intro h x F hO h4 h5 b1 b2 b3 b4 hr hF
-    exact h x F hO h4 h5 b1 b2 b3 b4 (all16_q45_to_all15 hr) hF
-
-theorem openSpecialAll16_iff_R2U : OpenSpecialAll16 ↔ OpenSpecialR2U :=
-  openSpecialAll16_iff_All15.trans openSpecialAll15_iff_R2U
-
-theorem openSpecialQU_of_All16 (h : OpenSpecialAll16) : OpenSpecialQU :=
-  openSpecialQU_of_All15 (openSpecialAll16_iff_All15.1 h)
-
-theorem open24Rupert_of_split_All16 (h1 : OpenOB1) (h2 : OpenSpecialAll16) : Open24Rupert :=
-  open24Rupert_of_split_All15 h1 (openSpecialAll16_iff_All15.1 h2)
 
 end Minimality.T24.OSpec

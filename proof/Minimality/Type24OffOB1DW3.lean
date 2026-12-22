@@ -211,49 +211,6 @@ theorem dw3_split (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
       linarith
     · exact h
 
-/-- **The special stratum is special position**: on `DwSpec` without `DwHorizOK`, a junction letter vanishes at a
-cone ray or the two junction forms are proportional on the cone (`p1 q2 = p2 q1`; a common root). -/
-theorem dw3_spec_codim (hS : DwSpec x) (hH : ¬ DwHorizOK x) :
-    ⟪x 2 - x 5, x 4 - x 0⟫ = 0 ∨ ⟪x 6 - x 4, x 5 - x 0⟫ = 0 ∨
-      ⟪x 6 - x 4, x 4 - x 0⟫ * ⟪x 2 - x 5, x 5 - x 0⟫ = ⟪x 6 - x 4, x 5 - x 0⟫ * ⟪x 2 - x 5, x 4 - x 0⟫ := by
-  obtain ⟨-, -, -, hq1, hp2⟩ := hS
-  set p1 := ⟪x 6 - x 4, x 4 - x 0⟫
-  set p2 := ⟪x 6 - x 4, x 5 - x 0⟫
-  set q1 := ⟪x 2 - x 5, x 4 - x 0⟫
-  set q2 := ⟪x 2 - x 5, x 5 - x 0⟫
-  have ev : ∀ (v : ℝ³) (α β : ℝ), ⟪v, dwM x α β⟫ = α * ⟪v, x 4 - x 0⟫ + β * ⟪v, x 5 - x 0⟫ := by
-    intro v α β; rw [dwM, inner_add_right, real_inner_smul_right, real_inner_smul_right]
-  by_contra hc
-  push Not at hc
-  obtain ⟨hq1', hp2', hdet⟩ := hc
-  have hq1n : q1 < 0 := lt_of_le_of_ne hq1 hq1'
-  have hp2n : p2 < 0 := lt_of_le_of_ne hp2 hp2'
-  have hp1 : 0 < p1 := by
-    by_contra h; push Not at h
-    refine hH ⟨(|q2| + 1) / (-q1), 1, div_pos (by positivity) (by linarith), one_pos, Or.inr ⟨?_, ?_⟩⟩
-    · rw [ev]; nlinarith [div_pos (by positivity : (0:ℝ) < |q2| + 1) (by linarith : 0 < -q1)]
-    · rw [ev]
-      have e : (|q2| + 1) / (-q1) * q1 = -(|q2| + 1) := by field_simp
-      show (|q2| + 1) / (-q1) * q1 + 1 * q2 < 0
-      rw [e]; linarith [le_abs_self q2]
-  have hq2 : 0 < q2 := by
-    by_contra h; push Not at h
-    refine hH ⟨1, (|p1| + 1) / (-p2), one_pos, div_pos (by positivity) (by linarith), Or.inr ⟨?_, ?_⟩⟩
-    · rw [ev]
-      have e : (|p1| + 1) / (-p2) * p2 = -(|p1| + 1) := by field_simp
-      show 1 * p1 + (|p1| + 1) / (-p2) * p2 < 0
-      rw [e]; linarith [le_abs_self p1]
-    · rw [ev]; nlinarith [div_pos (by positivity : (0:ℝ) < |p1| + 1) (by linarith : 0 < -p2)]
-  have hα : 0 < -2 * p2 * q2 := by nlinarith
-  have hβ : 0 < p1 * q2 + p2 * q1 := by nlinarith [mul_pos hp1 hq2, mul_pos_of_neg_of_neg hp2n hq1n]
-  have e1 : ⟪x 6 - x 4, dwM x (-2 * p2 * q2) (p1 * q2 + p2 * q1)⟫ = p2 * (p2 * q1 - p1 * q2) := by
-    rw [ev]; ring
-  have e2 : ⟪x 2 - x 5, dwM x (-2 * p2 * q2) (p1 * q2 + p2 * q1)⟫ = q2 * (p1 * q2 - p2 * q1) := by
-    rw [ev]; ring
-  rcases lt_or_gt_of_ne hdet with h | h
-  · exact hH ⟨_, _, hα, hβ, Or.inr ⟨by rw [e1]; nlinarith, by rw [e2]; nlinarith⟩⟩
-  · exact hH ⟨_, _, hα, hβ, Or.inl ⟨by rw [e1]; nlinarith, by rw [e2]; nlinarith⟩⟩
-
 /-! ### The residue after the Bs reduction of the double wall -/
 
 /-- `Q45ResWP` with its double-wall piece inside the special stratum `DwSpec`. -/
@@ -276,25 +233,6 @@ theorem q45ResWQ_of_P {F : S0xFac 9 s0x_S24 x}
   · exact (hB.1 h).elim
   · exact (hB.2.1 h).elim
   · exact h
-
-/-- [OPEN] **The special piece with the double wall reduced to its special stratum, Rupert form**: `OpenSpecialP`
-with `Q45ResWQ` in place of `Q45ResWP` (equivalent to it: `openSpecialQ_iff_P`). -/
-def OpenSpecialQ : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWQ F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialQ ↔ OpenSpecialP` (`q45ResWQ_of_P`; the other direction is `Q45ResWQ ⊆ Q45ResWP`). -/
-theorem openSpecialQ_iff_P : OpenSpecialQ ↔ OpenSpecialP :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWQ_of_P b1 b2 b3 b4 hr) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] Generic + special (double wall reduced to `DwSpec`) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_Q (h1 : OpenOB1) (h2 : OpenSpecialQ) : Open24Rupert :=
-  open24Rupert_of_split_P h1 (openSpecialQ_iff_P.1 h2)
 
 end DwSpecial
 
@@ -629,7 +567,6 @@ theorem dw4_e26 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 
     refine Or.inr ⟨lexLt3_of_thd e50 (f2 5 0 (by decide) (by decide)) k50, lexLt3_of_fst ?_⟩
     show ⟪x 3, x 2 - x 6⟫ < ⟪x 0, x 2 - x 6⟫; linarith
 
-
 /-- `DwSpec` is mirror symmetric (`π = (2 6)(4 5)`). -/
 theorem dwSpec_sym (hS : DwSpec x) : DwSpec (x ∘ Sym.pi24) := by
   obtain ⟨hg, hd4, hd5, hq1, hp2⟩ := hS
@@ -687,85 +624,10 @@ theorem lexAny_of_dwSpec (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : o
   · exact lexAny_of_e26View_sym F (dw4_e26_sym F hw4 hw5 ht hs1 hd b3 b4 hS hH h)
   · exact lexAny_of_e26View F (dw4_e26 F hw4 hw5 hs ht1 hd b3 b4 hS hH h)
 
-/-- [OPEN] **The special piece with the double wall reduced to `DwSpec ∩ {τ = 0}`, Rupert form**: `OpenSpecialQ`
-with `Q45ResWQT` in place of `Q45ResWQ` (equivalent to it: `openSpecialQT_iff_Q`). -/
-def OpenSpecialQT : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWQT F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialQT ↔ OpenSpecialQ` (`lexAny_of_dwSpec`: off `τ = 0` the double-wall piece of `Q45ResWQ` is
-`LexAny`, excluded by `HoleFull`). -/
-theorem openSpecialQT_iff_Q : OpenSpecialQT ↔ OpenSpecialQ := by
-  constructor
-  · intro h x F hO h4 h5 b1 b2 b3 b4 hr hF
-    refine h x F hO h4 h5 b1 b2 b3 b4 ⟨hr, fun hw4 hw5 => ?_⟩ hF
-    by_contra hτ
-    obtain ⟨⟨s, t, hs, ht, -, hd, -⟩, hQ⟩ := hr
-    obtain ⟨hS, hH⟩ := hQ hw4 hw5
-    exact hF.1.2.2.2.1 (lexAny_of_dwSpec F hw4 hw5 b1 b2 b3 b4 hs ht hd hS hH hτ)
-  · exact fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF
-
-/-- [PROVED] Generic + special (double wall reduced to `DwSpec ∩ {τ = 0}`) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_QT (h1 : OpenOB1) (h2 : OpenSpecialQT) : Open24Rupert :=
-  open24Rupert_of_split_Q h1 (openSpecialQT_iff_Q.1 h2)
-
-/-- [PROVED] `OpenSpecialP → OpenSpecialO` (the converse of `openSpecialP_of_openSpecialO`: off `Q45ResWP` a point
-of `Q45ResWO` is `LexAny`, `q45_resP_local`). -/
-theorem openSpecialO_of_P (h : OpenSpecialP) : OpenSpecialO := by
-  intro x F hO h4 h5 b1 b2 b3 b4 hr hF
-  obtain ⟨s, t, hs, ht, hst, hd, hr⟩ := hr
-  rcases q45_resP_local F hs ht hst hd hr with hL | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact h x F hO h4 h5 b1 b2 b3 b4 ⟨s, t, hs, ht, hst, hd, hr⟩ hF
-
-/-- [PROVED] `OpenSpecialQT → OpenSpecialO`, for the cell chains that take `OpenSpecialO`. -/
-theorem openSpecialO_of_QT (h : OpenSpecialQT) : OpenSpecialO :=
-  openSpecialO_of_P (openSpecialQ_iff_P.1 (openSpecialQT_iff_Q.1 h))
-
 end DwSpecE26
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] `CellCoverEmpty L` and `OSpec.OpenSpecialQ` give `Stmt.Open24Rupert` (OSPEC22). -/
-theorem open24Rupert_of_cellCoverEmpty_Q {L : List Cell24} (hN : CellCoverEmpty L) (hS : OSpec.OpenSpecialQ) :
-    Open24Rupert :=
-  OSpec.open24Rupert_of_split_Q (openOB1_of_cellCoverEmpty hN) hS
-
-/-- [PROVED] Headline chain with `cells28` after OSPEC22: `CellCoverEmpty cells28` and `OSpec.OpenSpecialQ` give
-`Open24Rupert`. -/
-theorem open24Rupert_of_cellCoverEmpty28_Q (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialQ) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty_Q hN hS
-
-/-- [PROVED] `CellCoverEmpty L` and `OSpec.OpenSpecialQT` give `Stmt.Open24Rupert` (OSPEC23). -/
-theorem open24Rupert_of_cellCoverEmpty_QT {L : List Cell24} (hN : CellCoverEmpty L) (hS : OSpec.OpenSpecialQT) :
-    Open24Rupert :=
-  OSpec.open24Rupert_of_split_QT (openOB1_of_cellCoverEmpty hN) hS
-
-/-- [PROVED] Headline chain with `cells28` after OSPEC23. -/
-theorem open24Rupert_of_cellCoverEmpty28_QT (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialQT) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty_QT hN hS
-
-/-- [PROVED] The `E` cell chain with `OSpec.OpenSpecialQT` (OSPEC23). -/
-theorem open24Rupert_of_cellCoverEmptyE28_QT (hN : CellCoverEmptyE cells28) (hS : OSpec.OpenSpecialQT) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE28_O hN (OSpec.openSpecialO_of_QT hS)
-
-/-- [PROVED] The `EP` cell chain with `OSpec.OpenSpecialQT` (OSPEC23). -/
-theorem open24Rupert_of_cellCoverEmptyEP28_QT (hN : CellCoverEmptyEP cells28) (hS : OSpec.OpenSpecialQT) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyEP28_O hN (OSpec.openSpecialO_of_QT hS)
-
-/-- [PROVED] Headline chain after WALL3 and OSPEC23: `CellCoverEmptyE4 cells28` and `OSpec.OpenSpecialQT`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_QT (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialQT) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_O hN (OSpec.openSpecialO_of_QT hS)
 
 end Minimality.T24.Cell

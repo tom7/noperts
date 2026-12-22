@@ -161,68 +161,6 @@ theorem mu_reciprocal_sum {g00 g11 g22 u01 u02 u12 : ℝ}
     field_simp [habc.ne']; ring
   linarith
 
-/-- **A315 Theorem 1.1 (Polynomial form, zero division):**
-`μ * μ' * μ'' < μ + μ' + μ'' + 2`. -/
-theorem mu_reciprocal_poly {g00 g11 g22 u01 u02 u12 : ℝ}
-    (hg0 : 0 < g00) (hg1 : 0 < g11) (hg2 : 0 < g22)
-    (hu01 : 0 ≤ u01) (hu02 : 0 ≤ u02) (hu12 : 0 ≤ u12)
-    (hM0 : 0 < g11 * g22 - u12 ^ 2)
-    (hM1 : 0 < g00 * g22 - u02 ^ 2)
-    (hM2 : 0 < g00 * g11 - u01 ^ 2)
-    (hdet : 0 < detG3 g00 g11 g22 u01 u02 u12) :
-    let M00 := g11 * g22 - u12 ^ 2
-    let M11 := g00 * g22 - u02 ^ 2
-    let M22 := g00 * g11 - u01 ^ 2
-    let mu := ((g11 + u01) * u02 + (g00 + u01) * u12) / M22
-    let mup := ((g22 + u02) * u01 + (g00 + u02) * u12) / M11
-    let mupp := ((g22 + u12) * u01 + (g11 + u12) * u02) / M00
-    mu * mup * mupp < mu + mup + mupp + 2 := by
-  intro M00 M11 M22 mu mup mupp
-  have hsum := mu_reciprocal_sum hg0 hg1 hg2 hu01 hu02 hu12 hM0 hM1 hM2 hdet
-  dsimp only at hsum
-  have hmu_nn : 0 ≤ mu := div_nonneg (by nlinarith) hM2.le
-  have hmup_nn : 0 ≤ mup := div_nonneg (by nlinarith) hM1.le
-  have hmupp_nn : 0 ≤ mupp := div_nonneg (by nlinarith) hM0.le
-  have hp1 : 0 < mu + 1 := by linarith
-  have hp2 : 0 < mup + 1 := by linarith
-  have hp3 : 0 < mupp + 1 := by linarith
-  have hmul : (mu + 1) * (mup + 1) * (mupp + 1) <
-      (1 / (mu + 1) + 1 / (mup + 1) + 1 / (mupp + 1)) * ((mu + 1) * (mup + 1) * (mupp + 1)) :=
-    lt_mul_of_one_lt_left (mul_pos (mul_pos hp1 hp2) hp3) hsum
-  have hid : (1 / (mu + 1) + 1 / (mup + 1) + 1 / (mupp + 1)) *
-      ((mu + 1) * (mup + 1) * (mupp + 1)) =
-      (mup + 1) * (mupp + 1) + (mu + 1) * (mupp + 1) + (mu + 1) * (mup + 1) := by
-    field_simp [hp1.ne', hp2.ne', hp3.ne']
-  rw [hid] at hmul
-  linarith
-
-/-- **A315 Corollary:** `min(μ, μ', μ'') < 2` for every PD + OB1 3×3 Gram matrix. -/
-theorem min_mu_lt_two {g00 g11 g22 u01 u02 u12 : ℝ}
-    (hg0 : 0 < g00) (hg1 : 0 < g11) (hg2 : 0 < g22)
-    (hu01 : 0 ≤ u01) (hu02 : 0 ≤ u02) (hu12 : 0 ≤ u12)
-    (hM0 : 0 < g11 * g22 - u12 ^ 2)
-    (hM1 : 0 < g00 * g22 - u02 ^ 2)
-    (hM2 : 0 < g00 * g11 - u01 ^ 2)
-    (hdet : 0 < detG3 g00 g11 g22 u01 u02 u12) :
-    let M00 := g11 * g22 - u12 ^ 2
-    let M11 := g00 * g22 - u02 ^ 2
-    let M22 := g00 * g11 - u01 ^ 2
-    let mu := ((g11 + u01) * u02 + (g00 + u01) * u12) / M22
-    let mup := ((g22 + u02) * u01 + (g00 + u02) * u12) / M11
-    let mupp := ((g22 + u12) * u01 + (g11 + u12) * u02) / M00
-    mu < 2 ∨ mup < 2 ∨ mupp < 2 := by
-  intro M00 M11 M22 mu mup mupp
-  by_contra h
-  push Not at h
-  obtain ⟨h1, h2, h3⟩ := h
-  have hpoly := mu_reciprocal_poly hg0 hg1 hg2 hu01 hu02 hu12 hM0 hM1 hM2 hdet
-  dsimp only at hpoly
-  have hbig : mu + mup + mupp + 2 ≤ mu * mup * mupp := by
-    have ha : 0 ≤ (mu - 2) * (mup - 2) := mul_nonneg (by linarith) (by linarith)
-    have hb : 0 ≤ mu * mup - 4 := by nlinarith
-    nlinarith
-  linarith
-
 /-! ### 2. A316 Section 1 (`N₀₂₆`, `N1`–`N4`, and Theorem `MO1`) -/
 
 /-- `w₀ = M₀₀ (1 + μ'') = M₀₀ + (g₂₂ + u₁₂) u₀₁ + (g₁₁ + u₁₂) u₀₂`. -/
@@ -236,87 +174,6 @@ def w1G (g00 g22 u01 u02 u12 : ℝ) : ℝ :=
 /-- `w₂ = M₂₂ (1 + μ) = M₂₂ + (g₁₁ + u₀₁) u₀₂ + (g₀₀ + u₀₁) u₁₂`. -/
 def w2G (g00 g11 u01 u02 u12 : ℝ) : ℝ :=
   (g00 * g11 - u01 ^ 2) + (g11 + u01) * u02 + (g00 + u01) * u12
-
-/-- **A316 (N1):** `M₂₂ * (o₅ - μ) * (1 + μ) ≤ D₀₁ * det(G) / M₂₂ ↔ 0 ≤ w₀ + w₁ - o₅ * w₂`. -/
-theorem n1_iff_alg {g00 g11 g22 u01 u02 u12 o5 : ℝ}
-    (hM2 : 0 < g00 * g11 - u01 ^ 2) :
-    let M22 := g00 * g11 - u01 ^ 2
-    let A := g11 + u01
-    let B := g00 + u01
-    let D01 := A + B
-    let mu := (A * u02 + B * u12) / M22
-    let w0 := w0G g11 g22 u01 u02 u12
-    let w1 := w1G g00 g22 u01 u02 u12
-    let w2 := w2G g00 g11 u01 u02 u12
-    M22 * (o5 - mu) * (1 + mu) ≤ D01 * detG3 g00 g11 g22 u01 u02 u12 / M22 ↔
-      0 ≤ w0 + w1 - o5 * w2 := by
-  intro M22 A B D01 mu w0 w1 w2
-  have hmu : M22 * mu = A * u02 + B * u12 := by
-    dsimp only [M22, mu]; field_simp [hM2.ne']
-  have hmul_eq : M22 * (o5 - mu) * (1 + mu) * M22 =
-      (M22 * o5 - M22 * mu) * (M22 + M22 * mu) := by ring
-  have hid : D01 * detG3 g00 g11 g22 u01 u02 u12 -
-      M22 * (o5 - mu) * (1 + mu) * M22 =
-      M22 * (w0 + w1 - o5 * w2) := by
-    rw [hmul_eq, hmu]
-    dsimp only [M22, A, B, D01, w0, w1, w2, w0G, w1G, w2G, detG3]
-    ring
-  constructor
-  · intro h
-    have hmul : M22 * (o5 - mu) * (1 + mu) * M22 ≤ D01 * detG3 g00 g11 g22 u01 u02 u12 :=
-      (le_div_iff₀ hM2).mp h
-    nlinarith
-  · intro h
-    rw [le_div_iff₀ hM2]
-    nlinarith
-
-/-- **A316 (N2):** exact mirror of `n1_iff_alg` for `H₄(x₂) ≤ 1 ↔ 0 ≤ w₀ + w₂ - o₄ * w₁`. -/
-theorem n2_iff_alg {g00 g11 g22 u01 u02 u12 o4 : ℝ}
-    (hM1 : 0 < g00 * g22 - u02 ^ 2) :
-    let M11 := g00 * g22 - u02 ^ 2
-    let Ap := g22 + u02
-    let Bp := g00 + u02
-    let D02 := Ap + Bp
-    let mup := (Ap * u01 + Bp * u12) / M11
-    let w0 := w0G g11 g22 u01 u02 u12
-    let w1 := w1G g00 g22 u01 u02 u12
-    let w2 := w2G g00 g11 u01 u02 u12
-    M11 * (o4 - mup) * (1 + mup) ≤ D02 * detG3 g00 g11 g22 u01 u02 u12 / M11 ↔
-      0 ≤ w0 + w2 - o4 * w1 := by
-  intro M11 Ap Bp D02 mup w0 w1 w2
-  have hmup : M11 * mup = Ap * u01 + Bp * u12 := by
-    dsimp only [M11, mup]; field_simp [hM1.ne']
-  have hmul_eq : M11 * (o4 - mup) * (1 + mup) * M11 =
-      (M11 * o4 - M11 * mup) * (M11 + M11 * mup) := by ring
-  have hid : D02 * detG3 g00 g11 g22 u01 u02 u12 -
-      M11 * (o4 - mup) * (1 + mup) * M11 =
-      M11 * (w0 + w2 - o4 * w1) := by
-    rw [hmul_eq, hmup]
-    dsimp only [M11, Ap, Bp, D02, w0, w1, w2, w0G, w1G, w2G, detG3]
-    ring
-  constructor
-  · intro h
-    have hmul : M11 * (o4 - mup) * (1 + mup) * M11 ≤ D02 * detG3 g00 g11 g22 u01 u02 u12 :=
-      (le_div_iff₀ hM1).mp h
-    nlinarith
-  · intro h
-    rw [le_div_iff₀ hM1]
-    nlinarith
-
-/-- **A316 (N3):** `(w₂ / f) * V₅ = (w₀ + w₁ - o₅ * w₂) * V - D₀₁ * N₀₂₆` (polynomial vector form). -/
-theorem n3_vec_eq (g00 g11 g22 u01 u02 u12 o5 : ℝ) :
-    let A := g11 + u01
-    let B := g00 + u01
-    let D01 := A + B
-    let delta := u02 - u12
-    let w0 := w0G g11 g22 u01 u02 u12
-    let w1 := w1G g00 g22 u01 u02 u12
-    let w2 := w2G g00 g11 u01 u02 u12
-    (w2 * (-(A * o5 + delta)) = (w0 + w1 - o5 * w2) * A - D01 * w0) ∧
-    (w2 * (-(B * o5 - delta)) = (w0 + w1 - o5 * w2) * B - D01 * w1) ∧
-    (w2 * (-(A + B)) = (w0 + w1 - o5 * w2) * 0 - D01 * w2) := by
-  dsimp only [w0G, w1G, w2G]
-  refine ⟨?_, ?_, ?_⟩ <;> ring
 
 /-- **A316 (N4):** `(w₂ / f) * (n₄ · V₅) = (w₀ + w₁ - o₅ * w₂) * (n₄ · V) - D₀₁ * b * (w₀ + w₂ - o₄ * w₁)`.
 Here `n₄` in `Yf`-coordinates is `(a, b, c) - (1, 0, 0)`? More directly, `n₄ = (0, b, 0)`?
@@ -401,16 +258,6 @@ theorem G12a_L {g00 g11 u01 u02 u12 o4 : ℝ}
     linarith
   have : 0 < Bp * o4 - deltap := (mul_pos_iff_of_pos_left hB).mp hpos
   linarith
-
-/-- **A319 Theorem G12a (Right, pi24 mirror):**
-On `cl(R1) ∪ cl(R2)` (`o5 * B' ≥ A'`), `B * o5 > δ` holds unconditionally. -/
-theorem G12a_R {g00 g22 u01 u02 u12 o5 : ℝ}
-    (hu01 : 0 ≤ u01) (hu12 : 0 ≤ u12)
-    (hAp : 0 < g22 + u02) (hBp : 0 < g00 + u02)
-    (hM11 : 0 < g00 * g22 - u02 ^ 2)
-    (hR : g22 + u02 ≤ o5 * (g00 + u02)) :
-    u02 - u12 < (g00 + u01) * o5 :=
-  G12a_L hu01 hu12 hAp hBp hM11 hR
 
 /-- **Geometric `G12a_L` in `Gm x`, `Yf x`, `V012 x`:**
 If `OB1 x` and `⟪F.N 4, V012 x⟫ ≤ 0` (`cl(L1) ∪ cl(L2)`), then

@@ -52,12 +52,6 @@ noncomputable def sigJ (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ := -(crossV
 noncomputable def rhoK (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ := crossV (nV Y 4 6 3) (nV Y 6 2 3)
 noncomputable def sigK (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ := crossV (nV Y 0 4 6) (nV Y 5 0 4)
 
-/-- `e2` of the label `sigG` is `N102` in frame Y. -/
-theorem nV_102 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) :
-    nV (frameY x 1 0 2 6) 1 0 2 = ![0, 0, 1] := by
-  simp only [nV, frameY_0 hE, frameY_1, frameY_2 hE, crossV]
-  ext i; fin_cases i <;> simp
-
 /-! ### Frame invariance -/
 
 /-- Euclidean coordinates of the points. -/
@@ -223,7 +217,6 @@ theorem zK_factor : ipG G (rhoK (zY p)) (sigK (zY p)) =
 
 end Factors
 
-
 /-! ### The tree theorem with pivot rows -/
 
 /-- the two sign facts the factors need: `a3 > 1` (facet 3) and `F8(2) > 0` (facet 8, `g6`). -/
@@ -258,44 +251,5 @@ theorem piv_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht
     (frameY x 0 4 5 6 2 0) (frameY x 0 4 5 6 2 1) (frameY x 0 4 5 6 2 2) ht hc0 hc5
     (by linarith) (by rw [l8]; ring) h82 hg6
   exact hF82
-
-/-- **Collar i = 2, cell a3 > 1, on the tree, with the pivot rows G, FD, K46, J of the F(s) list**
-(`pairG G (pivC rho sigma) <= 0` is `rho^T G sigma >= 0`, frame `Y = frameY x 1 0 2 6`). -/
-theorem collar_i2_a3gt1_piv {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) < F.f 4 (x 2)) (hg3 : F.f 6 (x 6) < F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) < F.f 2 (x 6)) (hg6 : F.f 8 (x 5) < F.f 8 (x 2))
-    (ha3 : F.f 3 (x 2) < F.f 3 (x 6))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6))
-    (hG : pairG (frameGram x 1 0 2 6)
-      (pivC (rhoG (frameY x 1 0 2 6)) (sigG (frameY x 1 0 2 6))) ≤ 0)
-    (hFD : pairG (frameGram x 1 0 2 6)
-      (pivC (rhoFD (frameY x 1 0 2 6)) (sigFD (frameY x 1 0 2 6))) ≤ 0)
-    (hK : pairG (frameGram x 1 0 2 6)
-      (pivC (rhoK (frameY x 1 0 2 6)) (sigK (frameY x 1 0 2 6))) ≤ 0)
-    (hJ : pairG (frameGram x 1 0 2 6)
-      (pivC (rhoJ (frameY x 1 0 2 6)) (sigJ (frameY x 1 0 2 6))) ≤ 0)
-    (hL : pairG (frameGram x 1 0 2 6) (rowL1_note x 1 0 2 6 2 0) ≤ 0) : False := by
-  have hEY := frameE_det_ne_Y F
-  have hEZ := frameE_0456_ne F hx3
-  obtain ⟨ha31, hF82⟩ := piv_facts F ht hx3 hg6 ha3
-  have hsy : ∀ a b, frameGram x 1 0 2 6 a b = frameGram x 1 0 2 6 b a := frameGram_symm x 1 0 2 6
-  have hsz : ∀ a b, frameGram x 0 4 5 6 a b = frameGram x 0 4 5 6 b a := frameGram_symm x 0 4 5 6
-  have hZ := frameY_Z hEZ hx3
-  rw [pairG_pivC_eq _ hsy] at hG hFD hK hJ
-  have a3p : 0 < (frameFz x s t).a3 := by show 0 < frameY x 0 4 5 6 2 2; linarith
-  refine collar_i2_a3gt1_tree F hs ht hx3 hg1 hg3 hg5 hg6 ha3 hPhiA ?_ ?_ ?_ ?_ hL
-  · refine row_nonneg x hEY hEZ rhoG sigG (compat_rhoG x) (compat_sigG x) (frameFz x s t).s _ hs
-      ?_ (by linarith)
-    rw [hZ]; exact zG_factor _ _ hsz
-  · refine row_nonneg x hEY hEZ rhoFD sigFD (compat_rhoFD x) (compat_sigFD x)
-      ((frameFz x s t).a3 * (frameFz x s t).t) _ (mul_pos a3p ht) ?_ (by linarith)
-    rw [hZ]; exact zFD_factor _ _ hsz
-  · refine row_nonneg x hEY hEZ rhoK sigK (compat_rhoK x) (compat_sigK x) _ _ hF82 ?_ (by linarith)
-    rw [hZ]; exact zK_factor _ _ hsz
-  · refine row_nonneg x hEY hEZ rhoJ sigJ (compat_rhoJ x) (compat_sigJ x)
-      ((frameFz x s t).a3 * (frameFz x s t).s ^ 2) _ (mul_pos a3p (pow_pos hs 2)) ?_ (by linarith)
-    rw [hZ]; exact zJ_factor _ _ hsz
 
 end Minimality.T24.CollarA2T

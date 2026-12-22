@@ -6,7 +6,6 @@ public import Minimality.Type08R0
 public import Minimality.VtxClassD
 public import Minimality.EdgeMain
 
-
 @[expose] public section
 
 /-!
@@ -131,15 +130,6 @@ theorem h4_of_coplP (E : VtxConf V u v a c b p q n Na Nb κa κb)
       δ * (det3 (c - a) (b - a) u * det3 (c - a) (b - a) u) / (1 - s) := by ring
   rw [this]
   exact div_pos (mul_pos hδ (mul_self_pos.mpr hDu.ne')) hs
-
-/-- **One middle of `F_a` in the plane `a c b`** gives (H4) or Lemma 22.10's coplanarity in both
-senses. -/
-theorem hD_of_copl (E : VtxConf V u v a c b p q n Na Nb κa κb)
-    (h : det3 (a - p) (c - p) (b - p) = 0 ∨ det3 (a - q) (c - q) (b - q) = 0) :
-    H4orCopl u v a c b p 1 ∧ H4orCopl u v a c b q (-1) := by
-  rcases h with h | h
-  · exact ⟨Or.inr h, E.h4_of_coplP h⟩
-  · exact ⟨E.h4_of_coplQ h, Or.inr h⟩
 
 /-- **Class `d` at a vertex view.** -/
 theorem isRupert_classD (E : VtxConf V u v a c b p q n Na Nb κa κb)

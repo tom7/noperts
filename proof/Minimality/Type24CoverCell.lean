@@ -43,67 +43,7 @@ open Minimality.RimCell Minimality.Frame Minimality.CornerEQ Minimality.CoverOB1
 
 /-! ### DualOK from constant bounds -/
 
-/-- `DualOK` from constant bounds: diagonal entries `≥ d a`, off-diagonal entries `≤ kk a b`, where
-`(d, kk)` pass the rational test (`kk a b ≤ 0` or `kk a b ^ 2 ≤ d a * d b`). -/
-theorem dualOK_of_bounds (S : Fin 3 → Fin 3 → ℝ) (d : Fin 3 → ℝ) (kk : Fin 3 → Fin 3 → ℝ)
-    (hd : ∀ a, 0 ≤ d a) (hd1 : ∃ a, 0 < d a)
-    (hk : ∀ a b, a ≠ b → kk a b ≤ 0 ∨ kk a b ^ 2 ≤ d a * d b)
-    (hSd : ∀ a, d a ≤ S a a) (hSk : ∀ a b, a ≠ b → S a b ≤ kk a b) : DualOK S := by
-  refine ⟨fun a => (hd a).trans (hSd a), ?_, fun a b hab => ?_⟩
-  · obtain ⟨a, ha⟩ := hd1
-    exact ⟨a, ha.trans_le (hSd a)⟩
-  · have hmono : Real.sqrt (d a * d b) ≤ Real.sqrt (S a a * S b b) :=
-      Real.sqrt_le_sqrt (mul_le_mul (hSd a) (hSd b) (hd b) ((hd a).trans (hSd a)))
-    rcases hk a b hab with h | h
-    · exact (hSk a b hab).trans (h.trans (Real.sqrt_nonneg _))
-    · exact (hSk a b hab).trans ((Real.le_sqrt_of_sq_le h).trans hmono)
-
 /-! ### Polynomial positivity on a box (monomial bound = Handelman certificate) -/
-
-/-- `∑ c * tᵉ` over a list of (coefficient, exponent vector) -/
-noncomputable def monoEval {m : ℕ} (t : Fin m → ℝ) (L : List (ℝ × (Fin m → ℕ))) : ℝ :=
-  (L.map fun c => c.1 * ∏ i, t i ^ c.2 i).sum
-
-/-- `∑ |c| * h ^ |e|`: the bound of `|∑ c tᵉ|` on the box `|t i| ≤ h` -/
-noncomputable def monoBound {m : ℕ} (h : ℝ) (L : List (ℝ × (Fin m → ℕ))) : ℝ :=
-  (L.map fun c => |c.1| * h ^ (∑ i, c.2 i)).sum
-
-theorem abs_mono_le {m : ℕ} (t : Fin m → ℝ) (h : ℝ) (ht : ∀ i, |t i| ≤ h) (e : Fin m → ℕ) :
-    |∏ i, t i ^ e i| ≤ h ^ (∑ i, e i) := by
-  rw [Finset.abs_prod, ← Finset.prod_pow_eq_pow_sum]
-  simp_rw [abs_pow]
-  gcongr with i _
-  exact ht i
-
-theorem neg_monoBound_le {m : ℕ} (t : Fin m → ℝ) (h : ℝ) (ht : ∀ i, |t i| ≤ h)
-    (L : List (ℝ × (Fin m → ℕ))) : -monoBound h L ≤ monoEval t L := by
-  induction L with
-  | nil => simp [monoEval, monoBound]
-  | cons c L ih =>
-    simp only [monoEval, monoBound, List.map_cons, List.sum_cons] at ih ⊢
-    have h1 := abs_mono_le t h ht c.2
-    have h2 : -(|c.1| * h ^ (∑ i, c.2 i)) ≤ c.1 * ∏ i, t i ^ c.2 i := by
-      have h3 := neg_abs_le (c.1 * ∏ i, t i ^ c.2 i)
-      rw [abs_mul] at h3
-      have h4 := mul_le_mul_of_nonneg_left h1 (abs_nonneg c.1)
-      linarith
-    linarith
-
-/-- **Box positivity.**  `c0 + ∑ c tᵉ ≥ 0` on the box `|t i| ≤ h` when `∑ |c| h^|e| ≤ c0`. -/
-theorem box_poly_nonneg {m : ℕ} (c0 h : ℝ) (L : List (ℝ × (Fin m → ℕ))) (hb : monoBound h L ≤ c0)
-    (t : Fin m → ℝ) (ht : ∀ i, |t i| ≤ h) : 0 ≤ c0 + monoEval t L := by
-  have := neg_monoBound_le t h ht L
-  linarith
-
-/-- the cell form used by the generator: `p (cen + t) = c0 + ∑ c tᵉ` (checked by `ring`) and the
-rational bound give `0 ≤ p s` on the box `|s i - cen i| ≤ h`. -/
-theorem box_nonneg_of_cert {m : ℕ} (p : (Fin m → ℝ) → ℝ) (cen : Fin m → ℝ) (c0 h : ℝ)
-    (L : List (ℝ × (Fin m → ℕ))) (hid : ∀ t, p (cen + t) = c0 + monoEval t L)
-    (hb : monoBound h L ≤ c0) (s : Fin m → ℝ) (hs : ∀ i, |s i - cen i| ≤ h) : 0 ≤ p s := by
-  have := hid (s - cen)
-  rw [add_sub_cancel] at this
-  rw [this]
-  exact box_poly_nonneg c0 h L hb _ hs
 
 /-! ### Closure memberships from weak inequalities and a strict witness -/
 
@@ -146,68 +86,11 @@ theorem pivLeaf_poly (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (frameE x v p
 
 /-! ### The cell form of the cover theorem -/
 
-/-- the combination `∑ α C + ∑ μ M (e ·) - ∑ λ Lc` at the frame coordinates `Y` -/
-def cellS {ι κ ν : Type*} [Fintype ι] [Fintype κ] [Fintype ν] {Sh : Type*}
-    (C : ι → Sh → Fin 3 → Fin 3 → ℝ) (Rw : κ → Type*) (M : ∀ j, Rw j → Sh → Fin 3 → Fin 3 → ℝ)
-    (Lc : ν → Sh → Fin 3 → Fin 3 → ℝ) (e : ∀ j, Rw j) (α : ι → Sh → ℝ) (μ : κ → Sh → ℝ)
-    (lam : ν → Sh → ℝ) (Y : Sh) (a b : Fin 3) : ℝ :=
-  ∑ t, α t Y * C t Y a b + ∑ j, μ j Y * M j (e j) Y a b - ∑ i, lam i Y * Lc i Y a b
-
-/-- **OB1 cover theorem on a cell.**  `Kc` is a set of frame-coordinate shapes.  The data (rows,
-multipliers) are functions of `Y = frameY x v p q r`; per choice `e` the dual-cone test is by
-constant bounds `(d e, kk e)` (rational checks `hd`, `hd1`, `hk`), and the cell obligations
-`hα`, `hμ`, `hlam`, `hdiag`, `hoff` are inequalities `0 ≤ p Y` for `Y ∈ Kc` (polynomial when the data
-are).  Then every OB1 shape of the cell whose leaves are wired (`hpiv`, `hleaf`; `hcut` for a cover
-piece of the metric side) satisfies `P`. -/
-theorem ob1_cell_cover {ι κ ν : Type*} [Fintype ι] [Fintype κ] [Fintype ν]
-    (Kc : (Fin n → Fin 3 → ℝ) → Prop)
-    (C : ι → (Fin n → Fin 3 → ℝ) → Fin 3 → Fin 3 → ℝ)
-    (Rw : κ → Type*) [∀ j, Fintype (Rw j)]
-    (M : ∀ j, Rw j → (Fin n → Fin 3 → ℝ) → Fin 3 → Fin 3 → ℝ)
-    (Lc : ν → (Fin n → Fin 3 → ℝ) → Fin 3 → Fin 3 → ℝ)
-    (α : (∀ j, Rw j) → ι → (Fin n → Fin 3 → ℝ) → ℝ)
-    (μ : (∀ j, Rw j) → κ → (Fin n → Fin 3 → ℝ) → ℝ)
-    (lam : (∀ j, Rw j) → ν → (Fin n → Fin 3 → ℝ) → ℝ)
-    (d : (∀ j, Rw j) → Fin 3 → ℝ) (kk : (∀ j, Rw j) → Fin 3 → Fin 3 → ℝ)
-    (hd : ∀ e a, 0 ≤ d e a) (hd1 : ∀ e, ∃ a, 0 < d e a)
-    (hk : ∀ e a b, a ≠ b → kk e a b ≤ 0 ∨ kk e a b ^ 2 ≤ d e a * d e b)
-    (hα : ∀ Y, Kc Y → ∀ e t, 0 ≤ α e t Y) (hμ : ∀ Y, Kc Y → ∀ e j, 0 ≤ μ e j Y)
-    (hlam : ∀ Y, Kc Y → ∀ e i, 0 ≤ lam e i Y)
-    (hdiag : ∀ Y, Kc Y → ∀ e a, d e a ≤ cellS C Rw M Lc e (α e) (μ e) (lam e) Y a a)
-    (hoff : ∀ Y, Kc Y → ∀ e a b, a ≠ b → cellS C Rw M Lc e (α e) (μ e) (lam e) Y a b ≤ kk e a b)
-    (P : Prop) (x : Fin n → ℝ³) (v p q r : Fin n) (hK : Kc (frameY x v p q r))
-    (hE : (frameE x v p q r).det ≠ 0)
-    (hGo : ∀ a b, a ≠ b → frameGram x v p q r a b ≤ 0)
-    (hcut : ∀ i, 0 ≤ pairG (frameGram x v p q r) (Lc i (frameY x v p q r)))
-    (hpiv : ∀ t, 0 < pairG (frameGram x v p q r) (C t (frameY x v p q r)) → P)
-    (hleaf : ∀ j, (∀ o, 0 < pairG (frameGram x v p q r) (M j o (frameY x v p q r))) → P) : P := by
-  set Y := frameY x v p q r
-  refine ob1_frame_cover P x v p q r hE hGo (fun i => Lc i Y) hcut (fun t => C t Y) hpiv Rw
-    (fun j o => M j o Y) hleaf fun e => ⟨fun t => α e t Y, fun j => μ e j Y, fun i => lam e i Y,
-      fun t => hα Y hK e t, fun j => hμ Y hK e j, fun i => hlam Y hK e i, ?_⟩
-  exact dualOK_of_bounds _ (d e) (kk e) (hd e) (hd1 e) (hk e) (fun a => hdiag Y hK e a)
-    (fun a b hab => hoff Y hK e a b hab)
-
 /-! ### The lex (tie) form -/
 
 /-- lex positivity of a vector of `L` levels: the first nonzero level is positive -/
 def LexPosL {L : ℕ} (r : Fin L → ℝ) : Prop :=
   ∃ l : Fin L, (∀ l' : Fin L, l'.val < l.val → r l' = 0) ∧ 0 < r l
-
-theorem lexPosL_three (a b c : ℝ) (h : 0 < a ∨ (a = 0 ∧ (0 < b ∨ (b = 0 ∧ 0 < c)))) :
-    LexPosL ![a, b, c] := by
-  rcases h with h | ⟨ha, h | ⟨hb, h⟩⟩
-  · exact ⟨0, fun l hl => absurd hl (by simp), h⟩
-  · refine ⟨1, fun l hl => ?_, h⟩
-    fin_cases l
-    · simpa using ha
-    · simp at hl
-    · simp at hl
-  · refine ⟨2, fun l hl => ?_, h⟩
-    fin_cases l
-    · simpa using ha
-    · simpa using hb
-    · simp at hl
 
 /-- the closed OB1 dual cone (pairing `≥ 0` on every OB1 metric) -/
 def ClosedOK (S : Fin 3 → Fin 3 → ℝ) : Prop :=
@@ -327,26 +210,6 @@ theorem ob1_cover_lex {ι κ ν : Type*} [Fintype ι] [Fintype κ] [Fintype ν] 
         ⟨j0, mem_univ _, hin⟩
       simpa using this
     linarith
-
-/-- the lex form at a corner frame (`G = frameGram`, symmetric and positive definite). -/
-theorem ob1_frame_cover_lex {ι κ ν : Type*} [Fintype ι] [Fintype κ] [Fintype ν] {L : κ → ℕ} (P : Prop)
-    (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (frameE x v p q r).det ≠ 0)
-    (hGo : ∀ a b, a ≠ b → frameGram x v p q r a b ≤ 0)
-    (Lc : ν → Fin 3 → Fin 3 → ℝ) (hcut : ∀ i, 0 ≤ pairG (frameGram x v p q r) (Lc i))
-    (C : ι → Fin 3 → Fin 3 → ℝ) (hpiv : ∀ t, 0 < pairG (frameGram x v p q r) (C t) → P)
-    (Rw : κ → Type*) [∀ j, Fintype (Rw j)] (M : ∀ j, Rw j → Fin (L j) → Fin 3 → Fin 3 → ℝ)
-    (hleaf : ∀ j, (∀ o, LexPosL fun l => pairG (frameGram x v p q r) (M j o l)) → P)
-    (hcert : ∀ (e : ∀ j, Rw j) (dd : κ → ℕ), (∀ j, dd j ≤ L j) →
-      ∃ (α : ι → ℝ) (μ : ∀ j, Fin (L j) → ℝ) (lam : ν → ℝ),
-        (∀ t, 0 ≤ α t) ∧ (∀ i, 0 ≤ lam i) ∧ (∀ j l, dd j < l.val → μ j l = 0) ∧
-        (∀ j l, l.val = dd j → 0 ≤ μ j l) ∧
-        (DualOK (fun a b => ∑ t, α t * C t a b + ∑ j, ∑ l, μ j l * M j (e j) l a b -
-            ∑ i, lam i * Lc i a b) ∨
-          (ClosedOK (fun a b => ∑ t, α t * C t a b + ∑ j, ∑ l, μ j l * M j (e j) l a b -
-            ∑ i, lam i * Lc i a b) ∧ ∃ j l, l.val = dd j ∧ 0 < μ j l))) :
-    P :=
-  ob1_cover_lex P _ (frameGram_symm x v p q r) (frameGram_quad x v p q r hE) hGo Lc hcut C hpiv Rw M
-    hleaf hcert
 
 /-! ### Satisfiability: a tie that only the lex form closes
 

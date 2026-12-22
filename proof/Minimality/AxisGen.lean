@@ -324,40 +324,4 @@ theorem axis_lexAny0' (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   exact axis_lexAny F hx3 hs ht hac (le_refl 0) (le_refl 0) (neg_pos.2 hj) (by rw [h01]; ring)
     (by ring) (by rw [h12]; ring) (q 3 (by decide)) (q 4 (by decide)) (q 5 (by decide))
 
-theorem gmx_pi24_00 (x : Fin 7 → ℝ³) : Gm (x ∘ pi24) 0 0 = Gm x 0 0 := by simp [Gm, frameGram, pi24]
-theorem gmx_pi24_11 (x : Fin 7 → ℝ³) : Gm (x ∘ pi24) 1 1 = Gm x 2 2 := by simp [Gm, frameGram, pi24]
-
-/-- **Axis lex view (general form), mirror.** `j ≥ 0`, `i = -G01 > k = -G12 ≥ 0`, `d + e ≥ 1`,
-and the mirrored inequalities (1) (with `Y = G22`, coefficients on `C`). -/
-theorem axis_lexAny_mirror (F : S0xFac 9 s0x_S24 x) {s t i j k : ℝ}
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t)
-    (hac : 1 ≤ oblX0 x 5 + oblX2 x 5)
-    (hj0 : 0 ≤ j) (hk0 : 0 ≤ k) (hik : k < i)
-    (hi : Gm x 0 1 = -i) (hj : Gm x 0 2 = -j) (hk : Gm x 1 2 = -k)
-    (h3 : (j * i + Gm x 0 0 * k) * oblX0 x 3 < (Gm x 2 2 * i + j * k) * oblX6 x 3)
-    (h4 : (j * i + Gm x 0 0 * k) * oblX0 x 5 < (Gm x 2 2 * i + j * k) * oblX6 x 5)
-    (h5 : (j * i + Gm x 0 0 * k) * oblX0 x 4 < (Gm x 2 2 * i + j * k) * oblX6 x 4) :
-    Gen.LexAny F := by
-  apply lexAny_sym F
-  obtain ⟨u30, u31, u32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
-  obtain ⟨u40, u41, u42⟩ := G13Q.yf_pi24_swapQ F 4 5 rfl
-  obtain ⟨u50, u51, u52⟩ := G13Q.yf_pi24_swapQ F 5 4 rfl
-  obtain ⟨o30, o31, o32⟩ := yf_obl (sym24 F) 3
-  obtain ⟨o40, o41, o42⟩ := yf_obl (sym24 F) 4
-  obtain ⟨o50, o51, o52⟩ := yf_obl (sym24 F) 5
-  obtain ⟨p30, p31, p32⟩ := yf_obl F 3
-  obtain ⟨p40, p41, p42⟩ := yf_obl F 4
-  obtain ⟨p50, p51, p52⟩ := yf_obl F 5
-  refine axis_lexAny (sym24 F) (s := t) (t := s) (i := j) (j := i) (k := k) ?_ ht hs ?_ hj0 hk0 hik
-    ?_ ?_ ?_ ?_ ?_ ?_
-  · change x 3 - x 0 = t • (x 5 - x 0) + s • (x 4 - x 0)
-    rw [add_comm]; exact hx3
-  · rw [← o40, ← o42, u40, u42, p50, p51]; exact hac
-  · rw [gm_pi24_01]; exact hj
-  · rw [gm_pi24_02]; exact hi
-  · rw [gm_pi24_12]; exact hk
-  · rw [gmx_pi24_00, gmx_pi24_11, ← o30, ← o31, u30, u31, p30, p32]; exact h3
-  · rw [gmx_pi24_00, gmx_pi24_11, ← o40, ← o41, u40, u41, p50, p52]; exact h4
-  · rw [gmx_pi24_00, gmx_pi24_11, ← o50, ← o51, u50, u51, p40, p42]; exact h5
-
 end Minimality.AxisGen

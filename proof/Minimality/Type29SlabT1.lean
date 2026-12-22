@@ -216,13 +216,6 @@ theorem V8_leaf (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT1Slab N) 
       intro h
       nlinarith [mul_pos hD (sub_pos.2 hs1)]
 
-/-- **The generic leaf closes on the cell, or the exact tie holds.** -/
-theorem cellT1Slab_leaf_or_tie (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT1Slab N) :
-    TieT1 N ∨ H29GLinLeaf N.facets 1 7 patT0 ∨ H29GLinLeaf N.facets 7 1 patT0 := by
-  by_cases h : TieT1 N
-  · exact Or.inl h
-  · exact Or.inr (V8_leaf N hb0 hOB hC h)
-
 /-! ### The tie: a lexicographic tilt -/
 
 private theorem seg_zero (N : NF29 x) (t : Fin 9) (i j : Fin 7) (hi : i ∈ s0x_S29 t)
@@ -453,11 +446,5 @@ theorem residueT1_of_cellT1Slab (N : NF29 x) (hN : IsNopert (univ.image x)) (hb0
     · exact absurd (h29g_lin_isRupert N.facets h) hN.2
 
 /-! ### Satisfiability (raw shape coordinates `(a0, b0, h0, a2, b2, h2, s, t)`) -/
-
-theorem sat_cellT1Slab : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ, NFShape h0 h2 a0 b2 a2 b0 s t ∧ 0 < b0 ∧ a2 < 0 ∧
-    1 < s ∧ 1 ≤ t ∧ a0 + h0 * s < 0 ∧ 0 < t3E2r a0 b0 h0 a2 b2 h2 s t ∧ t3E3r a0 b0 h0 s t < 0 ∧
-    0 < t3E4r a0 h0 b2 h2 s t :=
-  ⟨-853/4096, 2425/4096, 283/2048, -715/4096, -2603/4096, 103/128, 2629/2048, 6535/4096, by
-    unfold NFShape t3E2r t3E3r t3E4r; norm_num⟩
 
 end Minimality.H29

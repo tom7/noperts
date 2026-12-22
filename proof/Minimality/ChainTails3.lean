@@ -94,10 +94,6 @@ private theorem omega_eq_yf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 
 /-! ### 1. `CbarIn` on `Hole24`, `r3_empty`, and `omega_prod_gt_one` consequences (`A324`) -/
 
-/-- `Hole24` provides `CbarIn x`. -/
-public theorem cbarIn_of_hole24 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
-    (hH : Hole24 x F) : Minimality.T24.CbarIn x := hH.1.1
-
 /-- `CoreRestDomain` provides `CbarIn x`. -/
 public theorem cbarIn_of_coreRestDomain {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t) : Minimality.T24.CbarIn x := hCR.2.1.1.1
@@ -261,37 +257,6 @@ public theorem lc126_uu_empty {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-! ### 3. Narrowed tail remainders (`ChainTailG10DU_rem`, `ChainTailG11b_rem`, `ChainTailG13_rem`) -/
 
-/-- Narrowed `ChainTailG10DU`: drops the empty `Quad (U, U)` third disjunct via `lc126_uu_empty`. -/
-@[expose] public def ChainTailG10DU_rem : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t →
-    BoxL1a x F → BoxR1a x F →
-    (LC126Fail x F ∨ LC126Tie x F) →
-    ((⟪F.N 2, V126 x⟫ ≤ 0 ∧ (LC025Fail x F ∨ LC025Tie x F)) ∨
-     (⟪F.N 4, V126 x⟫ ≤ 0 ∧ (LC025Fail (x ∘ pi24) (sym24 F) ∨ LC025Tie (x ∘ pi24) (sym24 F)))) →
-    False
-
-public theorem chainTailG10DU_of_rem (h10 : ChainTailG10DU_rem) : ChainTailG10DU := by
-  intro x F s t hCR hL1a hR1a hFail126 hdisj
-  rcases hdisj with h1 | h2 | hUU
-  · exact h10 x F s t hCR hL1a hR1a hFail126 (Or.inl h1)
-  · exact h10 x F s t hCR hL1a hR1a hFail126 (Or.inr h2)
-  · exact lc126_uu_empty F hCR.1 (cbarIn_of_coreRestDomain hCR) hUU
-
-/-- Narrowed `ChainTailG11b`: adds `b * f < O4 * O5` (from `O4O5_gt_bf`), ruling out `O4 * O5 ≤ b * f`. -/
-@[expose] public def ChainTailG11b_rem : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t →
-    BoxL2 x F → BoxR2 x F →
-    (LC126Fail x F ∨ LC126Tie x F) →
-    (⟪F.N 7, V025 x⟫ < 0 ∨ ⟪(sym24 F).N 7, V025 (x ∘ pi24)⟫ < 0) →
-    Yf x 4 1 * Yf x 5 2 < (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 5 0 + Yf x 5 1 - 1) →
-    False
-
-public theorem chainTailG11b_of_rem (h11b : ChainTailG11b_rem) : ChainTailG11b := by
-  intro x F s t hCR hL2 hR2 hFail126 hDown
-  exact h11b x F s t hCR hL2 hR2 hFail126 hDown (O4O5_gt_bf F (cbarIn_of_coreRestDomain hCR))
-
 private theorem h3_sub_h4_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     H3_num x - H4_num x = (s - 1) * H4_num x + t * S5_num x := by
@@ -383,66 +348,5 @@ private theorem s5_pi24_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 2) 1).symm
   dsimp only [S5_num, S4'_num]
   rw [h4.1, h4.2.1, h4.2.2, hg00, hg11, hg01, hg02, hg12, hs21]
-
-/-- Narrowed `ChainTailG13_rem`: adds `NOT R-III` (`0 ≤ S5_num ∨ 0 ≤ S4'_num ∨ 0 ≤ S3''_num`),
-`b * f < O4 * O5`, `g13_1_boxL1b` (`H3_num ≤ 0 ∨ H4_num ≤ 0`) on `BoxL1b`/`BoxR1b`, and
-`g13_2_boxL3` (`1 < s` / `1 < t` from `H3_num < H4_num < 0` and `0 ≤ S5_num`) on `BoxL3`/`BoxR3`. -/
-@[expose] public def ChainTailG13_rem : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t →
-    (0 ≤ S5_num x ∨ 0 ≤ S4'_num x ∨ 0 ≤ S3''_num x) →
-    Yf x 4 1 * Yf x 5 2 < (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 5 0 + Yf x 5 1 - 1) →
-    ((BoxL3 x F ∧ ((0 ≤ S5_num x ∧ H3_num x < H4_num x ∧ H4_num x < 0) → 1 < s)) ∨
-     (BoxR3 x F ∧ ((0 ≤ S4'_num x ∧ H3_num (x ∘ pi24) < H4_num (x ∘ pi24) ∧ H4_num (x ∘ pi24) < 0) → 1 < t)) ∨
-     (BoxL1b x F ∧ (H3_num x ≤ 0 ∨ H4_num x ≤ 0)) ∨
-     (BoxR1b x F ∧ (H3_num (x ∘ pi24) ≤ 0 ∨ H4_num (x ∘ pi24) ≤ 0))) →
-    (LC012Fail x F ∨ LC012Tie x F) →
-    (LC012Fail (x ∘ pi24) (sym24 F) ∨ LC012Tie (x ∘ pi24) (sym24 F)) →
-    (LC126Fail x F ∨ LC126Tie x F) → False
-
-public theorem chainTailG13_of_rem (hrem : ChainTailG13_rem) : ChainTailG13 := by
-  intro x F s t hCR hBox hFail012 hFail012' hFail126
-  have hO := hCR.1
-  have hC := cbarIn_of_coreRestDomain hCR
-  have hr3 := r3_empty F hO hC
-  have ho45 := O4O5_gt_bf F hC
-  have hBox' :
-      (BoxL3 x F ∧ ((0 ≤ S5_num x ∧ H3_num x < H4_num x ∧ H4_num x < 0) → 1 < s)) ∨
-      (BoxR3 x F ∧ ((0 ≤ S4'_num x ∧ H3_num (x ∘ pi24) < H4_num (x ∘ pi24) ∧ H4_num (x ∘ pi24) < 0) → 1 < t)) ∨
-      (BoxL1b x F ∧ (H3_num x ≤ 0 ∨ H4_num x ≤ 0)) ∨
-      (BoxR1b x F ∧ (H3_num (x ∘ pi24) ≤ 0 ∨ H4_num (x ∘ pi24) ≤ 0)) := by
-    rcases hBox with hL3 | hR3 | hL1b | hR1b
-    · refine Or.inl ⟨hL3, fun ⟨hS5, h34, h4neg⟩ => ?_⟩
-      exact g13_2_boxL3 hCR.2.2.2.2.2.1 (h3_sub_h4_eq F hCR.2.2.2.2.2.2.1) h34 h4neg hS5
-    · refine Or.inr (Or.inl ⟨hR3, fun ⟨hS4, h34, h4neg⟩ => ?_⟩)
-      have hx3' : (x ∘ pi24) 3 - (x ∘ pi24) 0 =
-          t • ((x ∘ pi24) 4 - (x ∘ pi24) 0) + s • ((x ∘ pi24) 5 - (x ∘ pi24) 0) := by
-        change x 3 - x 0 = t • (x 5 - x 0) + s • (x 4 - x 0)
-        rw [hCR.2.2.2.2.2.2.1]; abel
-      have hS5' : 0 ≤ S5_num (x ∘ pi24) := by rw [s5_pi24_eq F]; exact hS4
-      exact g13_2_boxL3 hCR.2.2.2.2.1 (h3_sub_h4_eq (sym24 F) hx3') h34 h4neg hS5'
-    · refine Or.inr (Or.inr (Or.inl ⟨hL1b, ?_⟩))
-      have h1b : Yf x 4 0 + Yf x 4 1 ≤ 1 ∨ Yf x 3 0 + Yf x 3 1 ≤ 1 := by
-        by_contra hcon; push Not at hcon; exact hL1b.2 hcon
-      have hnot := g13_1_boxL1b F hO (yf_p42 F) (yf_p32 F) h1b
-      by_contra hcon; push Not at hcon; exact hnot hcon
-    · refine Or.inr (Or.inr (Or.inr ⟨hR1b, ?_⟩))
-      have hO' : OB1 (x ∘ pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
-      have h1b' : Yf (x ∘ pi24) 4 0 + Yf (x ∘ pi24) 4 1 ≤ 1 ∨
-          Yf (x ∘ pi24) 3 0 + Yf (x ∘ pi24) 3 1 ≤ 1 := by
-        by_contra hcon; push Not at hcon; exact hR1b.2 hcon
-      have hnot := g13_1_boxL1b (sym24 F) hO' (yf_p42 (sym24 F)) (yf_p32 (sym24 F)) h1b'
-      by_contra hcon; push Not at hcon; exact hnot hcon
-  exact hrem x F s t hCR hr3 ho45 hBox' hFail012 hFail012' hFail126
-
-/-- Assembles `CoreRest` from the narrowed tail remainders (`ChainTailG10DU_rem`,
-`ChainTailG11b_rem`, `ChainTailG12`, `ChainTailG13_rem`). -/
-public theorem coreRest_of_tails''
-    (hG10DU : ChainTailG10DU_rem) (hG11b : ChainTailG11b_rem)
-    (hG12 : ChainTailG12) (hG13 : ChainTailG13_rem) :
-    CoreRest :=
-  coreRest_of_tails' (chainTailG10DU_of_rem hG10DU)
-    (chainTailG11_of_G11b (chainTailG11b_of_rem hG11b))
-    hG12 (chainTailG13_of_rem hG13)
 
 end Minimality.ChainTails3

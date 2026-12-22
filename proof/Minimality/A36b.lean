@@ -406,60 +406,12 @@ theorem fac3_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (
     · exfalso; rw [← h, zero_smul] at hQ; exact N_ne_zero F 3 hQ
   exact orth235_of F hF hO hupos hQ
 
-theorem fac3_reduce (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x)
-    (hD : RedD x F t) (hq : Yf x 3 1 < 1) (h5 : R5 x < 1) (hJ : 0 ≤ ⟪F.N 8, x 2 - x 0⟫) :
-    Orth235 x F ∨ Gen.LexAny F :=
-  Or.inl (fac3_orth F hF hO h5 hq hD.1 hD.2.1 hD.2.2 hJ)
-
 theorem me_expand (A B C : ℝ³) (α β γ : ℝ) :
     ⟪α • A + β • B + γ • C, B - A⟫ =
       α * (⟪A, B⟫ - ⟪A, A⟫) + β * (⟪B, B⟫ - ⟪A, B⟫) + γ * (⟪B, C⟫ - ⟪A, C⟫) := by
   simp only [inner_add_left, inner_sub_right, real_inner_smul_left, real_inner_comm A B,
     real_inner_comm B C, real_inner_comm A C]
   ring
-
-/-- `a < 1` and `M . E <= 0` force `n8(E) >= 0` (`J >= I`): `Surv48`'s second alternative gives `j >= k`. -/
-theorem jge_of_a_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t)
-    (ha : Yf x 4 0 < 1) (hME : ⟪x 4 - x 0, x 2 - x 0⟫ ≤ 0) : 0 ≤ ⟪F.N 8, x 2 - x 0⟫ := by
-  by_contra hJ
-  push Not at hJ
-  have hs : Wire60.Surv48 x F := by
-    unfold B17Facts at hF
-    obtain ⟨-, -, -, -, -, h, -, -, -, -, -, -, -⟩ := hF
-    exact h
-  have hO1 : OB1 x := (facts_dom hF).1
-  have hinj := Minimality.H24.SAT.inj_of_fac F
-  rcases hs with h | ⟨h1, -⟩
-  · exact absurd h (not_le.2 hJ)
-  obtain ⟨-, hb, hc⟩ := yf_pos' F 4 (by decide)
-  have hjk : 0 ≤ gJ x - gK x := by
-    have e : ⟪x 6 - x 1, x 2 - x 0⟫ = gJ x - gK x := by
-      have e1 : x 2 - x 0 = (x 2 - x 1) - (x 0 - x 1) := by abel
-      rw [e1, inner_sub_right]
-      have c1 := real_inner_comm (x 2 - x 1) (x 6 - x 1)
-      have c2 := real_inner_comm (x 0 - x 1) (x 6 - x 1)
-      simp only [gJ, gK]; linarith
-    rw [← e, inner_sub_left]; linarith
-  have hM : x 4 - x 0 = (Yf x 4 0 - 1) • (x 0 - x 1) + Yf x 4 1 • (x 2 - x 1) + Yf x 4 2 • (x 6 - x 1) := by
-    have := hxY F 4
-    rw [show x 4 - x 0 = (x 4 - x 1) - (x 0 - x 1) by abel, this]; module
-  have hE : x 2 - x 0 = (x 2 - x 1) - (x 0 - x 1) := by abel
-  have hME' : ⟪x 4 - x 0, x 2 - x 0⟫ = -(Yf x 4 0 - 1) * (gG x + gI x) + Yf x 4 1 * (gX x + gI x) +
-      Yf x 4 2 * (gJ x - gK x) := by
-    rw [hM, hE, me_expand]
-    simp only [gG, gI, gJ, gX, gK]
-    ring
-  have hg : 0 < gG x := real_inner_self_pos.2 (sub_ne_zero.2 (hinj.ne (by decide)))
-  have hi := gI_nn hO1
-  have hX := gX_pos F
-  rw [hME'] at hME
-  nlinarith [mul_pos (sub_pos.2 ha) (show 0 < gG x + gI x by linarith),
-    mul_pos hb (show 0 < gX x + gI x by linarith), mul_nonneg hc.le hjk]
-
-theorem fac3_reduce_a (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x)
-    (hD : RedD x F t) (hq : Yf x 3 1 < 1) (h5 : R5 x < 1) (ha : Yf x 4 0 < 1) :
-    Orth235 x F ∨ Gen.LexAny F :=
-  fac3_reduce F hF hO hD hq h5 (jge_of_a_lt_one F hF ha hD.2.2)
 
 /-! ## 6. `Open38Res3` -/
 

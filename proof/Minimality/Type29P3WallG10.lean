@@ -39,7 +39,6 @@ def WallG10NT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
     N.h2 < 1 → 1 + -N.a2 - N.h2 < 10
 
-
 end Minimality.H29.WallG10T
 
 namespace Minimality.H29.WallG10T
@@ -71,21 +70,10 @@ theorem parOf_b (N : NF29 x) (h0 : 0 < N.h0) (hha : N.h0 < -N.a0) : (parOf N).b 
 theorem parOf_c (N : NF29 x) : (parOf N).c = -N.a2 := by
   simp only [G10.Par.c, parOf_g, parOf_k]; ring
 
-theorem parOf_e (N : NF29 x) (hg : 1 + -N.a2 - N.h2 ≠ 0) : (parOf N).e = -N.b2 := by
-  simp only [G10.Par.e, parOf_g, parOf_f]
-  field_simp
-
-theorem parOf_s (N : NF29 x) (h0 : 0 < N.h0) (hha : N.h0 < -N.a0) : (parOf N).s = N.s := by
-  have : -N.a0 - N.h0 ≠ 0 := by linarith
-  simp only [G10.Par.s, parOf_r, parOf_l]
-  field_simp; ring
-
 theorem parOf_t (N : NF29 x) (h0 : 0 < N.h0) (hha : N.h0 < -N.a0) : (parOf N).t = N.t := by
   have : -N.a0 - N.h0 ≠ 0 := by linarith
   simp only [G10.Par.t, parOf_r, parOf_l, parOf_J, parOf_f]
   field_simp; ring
-
-theorem parOf_z (N : NF29 x) : (parOf N).z = 1 / (1 + -N.a2 - N.h2) := rfl
 
 theorem fld_hh0 (N : NF29 x) (hD : StageGDomain N) : 0 < (parOf N).h := by
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
@@ -417,7 +405,6 @@ theorem dV : vec N (parOf N).Vv = Vl N := by
   unfold Vl
   rw [← hFO, smul_smul, ph, one_div, inv_mul_cancel₀ hh, one_smul]
 end dict
-
 
 /-! ### Fields -/
 
@@ -817,7 +804,6 @@ lemma ival_eq (P : G10.Par) (a b c e s t : ℝ) (hg : P.g = 1 + c - P.k) (hf : P
     simp [hm, hnu, hq, hf, hr, hJ]
     field_simp
     ring
-
 
 set_option maxHeartbeats 1600000 in
 theorem close_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)

@@ -102,69 +102,10 @@ theorem isRupert_edgeOn_closedTie (F : S0xFac m S x) (hx : Function.Injective x)
     · exact Or.inr ⟨hZd t h, hdO.2 t h⟩
     · exact Or.inl h
 
-/-- **Face-circle closed-tie bridge.**  Facet `D` (through `p`, not through `v`), view `u` in the plane
-of `D` (`⟪N_D, u⟫ = 0`; e.g. a diagonal `x J - x p` of a quad facet, or any edge of `D`), passage direction
-tilted off the plane so that `D` faces up (`σ = true`) or down (`σ = false`).  The facets of the cell
-instances are strictly signed at `u`, except `D` itself (put it in `U` when `σ = true`, in `Dn` when
-`σ = false`).  Facets other than `D` that are also edge-on at `u` are excluded; for an edge view of `D`
-use `isRupert_edgeView_closedTie`.  Everything else mirrors `isRupert_edgeView_closedTie`. -/
-theorem isRupert_faceView_closedTie (F : S0xFac m S x) (hx : Function.Injective x) {u : ℝ³}
-    {D : Fin m} {p v : Fin n} (hp : p ∈ S D) (hv : v ∉ S D) (hDu : ⟪F.N D, u⟫ = 0) (σ : Bool)
-    (T : Set (EdgeInst m n S)) (hT : T.Finite)
-    (hcyc : ∀ I ∈ T, S0xCycUD S I.c I.U I.Dn)
-    (hU : ∀ I ∈ T, ∀ t ∈ I.U, (σ = true ∧ t = D) ∨ 0 < ⟪F.N t, u⟫)
-    (hD : ∀ I ∈ T, ∀ t ∈ I.Dn, (σ = false ∧ t = D) ∨ ⟪F.N t, u⟫ < 0)
-    (hpp : ∀ I ∈ T, ParPairAt (fun i => x (I.c i)) u I.a I.b)
-    (hcov : ∀ w : ℝ³, (∀ a b, 0 < ⟪x b - x a, u⟫ → 0 < ⟪x b - x a, w⟫) →
-      (∀ a b, a ≠ b → ⟪x b - x a, w⟫ ≠ 0) →
-      ∃ I ∈ T, DepthSepZ (fun i => ⟪x (I.c i), w⟫) I.a I.b) :
-    IsRupert (univ.image x) := by
-  have hnn : 0 < ⟪F.N D, F.N D⟫ := by
-    have hb : ⟪F.N D, x p - x v⟫ > 0 := by
-      rw [F.inner_sub, F.zero D p hp]; linarith [F.neg D v hv]
-    rcases (real_inner_self_nonneg (x := F.N D)).lt_or_eq with h | h
-    · exact h
-    · have : F.N D = 0 := inner_self_eq_zero.1 h.symm
-      rw [this] at hb; simp at hb
-  cases σ
-  · refine isRupert_edgeOn_closedTie F hx ∅ {D} (by simp) (by simpa using hDu)
-      ⟨-F.N D, by simp, by simpa using hnn⟩ T hT hcyc ?_ ?_ hpp hcov
-    · intro I hI t ht
-      rcases hU I hI t ht with ⟨h, -⟩ | h
-      · exact absurd h (by simp)
-      · exact Or.inr h
-    · intro I hI t ht
-      rcases hD I hI t ht with ⟨-, rfl⟩ | h
-      · exact Or.inl (by simp)
-      · exact Or.inr h
-  · refine isRupert_edgeOn_closedTie F hx {D} ∅ (by simpa using hDu) (by simp)
-      ⟨F.N D, by simpa using hnn, by simp⟩ T hT hcyc ?_ ?_ hpp hcov
-    · intro I hI t ht
-      rcases hU I hI t ht with ⟨-, rfl⟩ | h
-      · exact Or.inl (by simp)
-      · exact Or.inr h
-    · intro I hI t ht
-      rcases hD I hI t ht with ⟨h, -⟩ | h
-      · exact absurd h (by simp)
-      · exact Or.inr h
-
 /-! ### Satisfiability on the explicit type-24 shape `xe` of `SeamInst` (facet `D = 3 = {0,3,4,5}`,
 view `u = x 3 - x 0`, the diagonal `03`): `D` is edge-on, the other eight facets are strictly signed. -/
 
 open Minimality.T24.SAT
-
-theorem sat03 :
-    ⟪SeamInst.Fe.N 3, SeamInst.xe 3 - SeamInst.xe 0⟫ = 0 ∧
-    (⟪SeamInst.Fe.N 0, SeamInst.xe 3 - SeamInst.xe 0⟫ < 0 ∧ ⟪SeamInst.Fe.N 1, SeamInst.xe 3 - SeamInst.xe 0⟫ < 0 ∧
-      ⟪SeamInst.Fe.N 2, SeamInst.xe 3 - SeamInst.xe 0⟫ < 0 ∧ ⟪SeamInst.Fe.N 4, SeamInst.xe 3 - SeamInst.xe 0⟫ < 0 ∧
-      ⟪SeamInst.Fe.N 5, SeamInst.xe 3 - SeamInst.xe 0⟫ < 0) ∧
-    (0 < ⟪SeamInst.Fe.N 6, SeamInst.xe 3 - SeamInst.xe 0⟫ ∧ 0 < ⟪SeamInst.Fe.N 7, SeamInst.xe 3 - SeamInst.xe 0⟫ ∧
-      0 < ⟪SeamInst.Fe.N 8, SeamInst.xe 3 - SeamInst.xe 0⟫) := by
-  simp only [SeamInst.Fe, SeamInst.Ne, SeamInst.xe, SeamInst.inner3, PiLp.sub_apply]
-  norm_num
-
-/-- Vertex 0 lies on `D`, vertex 1 does not: the side hypotheses of `isRupert_faceView_closedTie`. -/
-theorem sat03_side : (0 : Fin 7) ∈ s0x_S24 3 ∧ (1 : Fin 7) ∉ s0x_S24 3 := by decide
 
 end Minimality.FaceTieBridge
 

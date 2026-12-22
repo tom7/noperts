@@ -73,36 +73,6 @@ theorem θp_ge (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p *
   have := p_le_eta2 c hL hG hd; have := eta_le_θ c hd; have := c.hsd; have := m_le_lamη c
   nlinarith [c.hl0, c.hl1]
 
-theorem eq19 (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
-    (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) (hd : 1 - lam + κ ≤ d) :
-    (p + d) * Q ≤ θ * h * p * (R + d * θ) := by
-  have hRη := R_le_eta c hL hG hd
-  have hθp := θp_ge c hL hG hd
-  have hηθ := eta_le_θ c hd
-  have hηh := etaθ_le_h c hd
-  have hRp := hR_pos c
-  have hη : 0 < 1 - lam := by linarith [c.hl1]
-  have hθS : R * (p + d) ≤ θ * (R + d * θ) := by
-    nlinarith [mul_le_mul_of_nonneg_left (show R ≤ θ by linarith) (mul_pos c.hd c.hθ0).le,
-      mul_le_mul_of_nonneg_left hθp hRp.le]
-  have hS : 0 < R + d * θ := by nlinarith [mul_pos c.hd c.hθ0]
-  have h1 : (1 - lam) * (R * (p + d)) ≤ h * (R + d * θ) := by
-    nlinarith [mul_le_mul_of_nonneg_left hθS hη.le, mul_le_mul_of_nonneg_right hηh hS.le]
-  have hθη : θ - lam ≤ θ * (1 - lam) := by nlinarith [c.hθ1, c.hl0]
-  have hθp0 : 0 < θ * p := mul_pos c.hθ0 c.hp
-  have h2 : θ * p * ((1 - lam) * (R * (p + d))) ≤ θ * p * (h * (R + d * θ)) := mul_le_mul_of_nonneg_left h1 hθp0.le
-  have hpR := pR_ge c
-  have hpd : 0 < p + d := add_pos c.hp c.hd
-  have h3 : (θ - lam) * (p * R) * (p + d) ≤ θ * p * ((1 - lam) * (R * (p + d))) := by
-    have := mul_le_mul_of_nonneg_right hθη (mul_nonneg (mul_nonneg c.hp.le hRp.le) hpd.le)
-    nlinarith
-  have hθl := lam_lt_θ c
-  have h4 : (θ - lam) * (lam * 1) * (p + d) ≤ (θ - lam) * (p * R) * (p + d) := by
-    have := mul_le_mul_of_nonneg_left (show lam * 1 ≤ p * R by nlinarith [c.hu, c.hl0]) (sub_nonneg.2 hθl.le)
-    nlinarith [mul_le_mul_of_nonneg_right this hpd.le]
-  have h5 : Q * (p + d) ≤ lam * (θ - lam) * (p + d) := mul_le_mul_of_nonneg_right c.hQv hpd.le
-  nlinarith
-
 /-- the Sc fields plus `hL`, `hG` give the A118 `Core` hypotheses with `l = p L` -/
 theorem toCore (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) :

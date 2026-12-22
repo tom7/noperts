@@ -2,7 +2,6 @@ module
 
 public import Minimality.Type24OffOB1K0G1Split
 public import Minimality.Type24OffOB1K0FaceChordR4
-public import Minimality.Type24OffOB1K0FaceChordR4b
 
 /-!
 # Type24OffOB1K0R4Window
@@ -14,7 +13,6 @@ K0 regime R4 window chain: frame lemmas k0R4_pq, k0r4w_fac2, k0R4_b1c1, oblique 
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
-
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
@@ -140,45 +138,6 @@ theorem k0r4w_B2 {x : Fin 7 → ℝ³} (hD : det3 (x 0 - x 4) (x 3 - x 4) (x 6 -
 
 /-! ### Choice lemmas -/
 
-theorem k0r4w_avoidL (lo hi : ℝ) (h : lo < hi) (l : List (ℝ × ℝ))
-    (hl : ∀ cd ∈ l, cd.1 ≠ 0 ∨ cd.2 ≠ 0) :
-    ∃ m : ℝ, lo < m ∧ m < hi ∧ ∀ cd ∈ l, cd.1 + cd.2 * m ≠ 0 := by
-  have hB : ∀ cd ∈ l, {m : ℝ | cd.1 + cd.2 * m = 0}.Subsingleton := by
-    intro cd hcd l' hl1 l'' hl2
-    simp only [Set.mem_ofPred_eq] at hl1 hl2
-    by_cases hd : cd.2 = 0
-    · rcases hl cd hcd with hc | hd'
-      · exact absurd (by simpa [hd] using hl1) hc
-      · exact absurd hd hd'
-    · have : cd.2 * (l' - l'') = 0 := by linarith
-      rcases mul_eq_zero.mp this with h | h
-      · exact absurd h hd
-      · linarith
-  have hfin : (⋃ cd ∈ {cd | cd ∈ l}, {m : ℝ | cd.1 + cd.2 * m = 0}).Finite :=
-    Set.Finite.biUnion l.finite_toSet (fun cd hcd => (hB cd hcd).finite)
-  obtain ⟨m, hm, hmB⟩ := ((Set.Ioo_infinite h).sdiff hfin).nonempty
-  refine ⟨m, hm.1, hm.2, fun cd hcd e => hmB ?_⟩
-  simp only [Set.mem_iUnion]
-  exact ⟨cd, hcd, e⟩
-
-theorem k0r4w_avoid6 (lo hi : ℝ) (h : lo < hi) (c1 d1 c2 d2 c3 d3 c4 d4 c5 d5 c6 d6 : ℝ)
-    (h1 : c1 ≠ 0 ∨ d1 ≠ 0) (h2 : c2 ≠ 0 ∨ d2 ≠ 0) (h3 : c3 ≠ 0 ∨ d3 ≠ 0)
-    (h4 : c4 ≠ 0 ∨ d4 ≠ 0) (h5 : c5 ≠ 0 ∨ d5 ≠ 0) (h6 : c6 ≠ 0 ∨ d6 ≠ 0) :
-    ∃ m : ℝ, lo < m ∧ m < hi ∧ c1 + d1 * m ≠ 0 ∧ c2 + d2 * m ≠ 0 ∧ c3 + d3 * m ≠ 0 ∧
-      c4 + d4 * m ≠ 0 ∧ c5 + d5 * m ≠ 0 ∧ c6 + d6 * m ≠ 0 := by
-  obtain ⟨m, hm1, hm2, hne⟩ := k0r4w_avoidL lo hi h [(c1, d1), (c2, d2), (c3, d3), (c4, d4), (c5, d5), (c6, d6)]
-    (by
-      intro cd hcd
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hcd
-      rcases hcd with rfl | rfl | rfl | rfl | rfl | rfl <;> assumption)
-  exact ⟨m, hm1, hm2, hne (c1, d1) (by simp), hne (c2, d2) (by simp), hne (c3, d3) (by simp),
-    hne (c4, d4) (by simp), hne (c5, d5) (by simp), hne (c6, d6) (by simp)⟩
-
-theorem k0r4w_ev (α β m0 : ℝ) (h : 0 < α + β * m0) :
-    ∀ᶠ m in nhdsWithin m0 (Set.Ioi m0), 0 < α + β * m := by
-  have hc : Continuous (fun m : ℝ => α + β * m) := by fun_prop
-  exact Filter.Eventually.filter_mono nhdsWithin_le_nhds (hc.continuousAt.eventually (lt_mem_nhds h))
-
 /-! ### L4 window (s < 1) -/
 
 theorem k0r4w_L4win (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 0 < a1) (hb1 : 0 < b1) (hc1 : 0 < c1)
@@ -299,136 +258,5 @@ theorem k0R4_window_gen (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (fun h => absurd h (not_lt.2 hp1'.le))
 
 /-! ### The window theorem for s = 1, DK = 0 -/
-
-theorem k0r4w_S_choose (A B C a1 b1 c1 a2 b2 g p q : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C)
-    (hp : p = 1) (ha2 : a2 = 1) (hb2 : b2 = q) (ha1 : 0 < a1) (ha1' : a1 < 1) (hb1 : 0 < b1)
-    (hq0 : 0 < q) (hq1 : q < 1) (hg : 0 < g) (hS : 0 < a1 + c1 - 1)
-    (hF13 : 0 < a1 + b1 + c1 - 1) :
-    ∃ m : ℝ, m < -1 ∧ 1 + c1 * m < 0 ∧ 0 < 1 + (1 - a1) * m ∧
-      0 < 1 - p - q - ((1 - q) * (a1 - 1) + p * (b1 + c1)) * m ∧
-      0 < q * (a2 + g - 1) - (p - 1) * b2 +
-        (-q * (a1 - 1) * g + (p - 1) * b1 * g + c1 * (q * (a2 - 1) - (p - 1) * b2)) * m ∧
-      0 < (1 - q) * (a2 + g) + p * (b2 - 1) +
-        (-(1 - q) * (a1 - 1) * g - p * b1 * g + c1 * ((1 - q) * a2 + p * b2 - p)) * m ∧
-      0 < 1 - a2 - b2 - g + ((b2 + g - 1) * (a1 - 1) - a2 * (b1 + c1)) * m ∧
-      k0r4m_d0 A a1 m ≠ k0r4m_d5 A B a1 b1 p q m ∧
-      k0r4m_d5 A B a1 b1 p q m ≠ k0r4m_d3 B b1 m ∧
-      k0r4m_d3 B b1 m ≠ k0r4m_d6 C c1 m ∧
-      k0r4m_d6 C c1 m ≠ k0r4m_d0 A a1 m ∧
-      k0r4m_d0 A a1 m ≠ k0r4m_d3 B b1 m ∧
-      k0r4m_d5 A B a1 b1 p q m ≠ k0r4m_d6 C c1 m ∧
-      ¬ (max (k0r4m_d0 A a1 m) (k0r4m_d3 B b1 m) <
-        min (k0r4m_d5 A B a1 b1 p q m) (k0r4m_d6 C c1 m)) ∧
-      ¬ (max (k0r4m_d5 A B a1 b1 p q m) (k0r4m_d6 C c1 m) <
-        min (k0r4m_d0 A a1 m) (k0r4m_d3 B b1 m)) := by
-  subst hp; subst ha2
-  have hb2' : q = b2 := hb2.symm
-  subst hb2'
-  have hr : 0 < 1 - a1 := by linarith
-  obtain ⟨m0, hm0⟩ : ∃ m0 : ℝ, m0 * (1 - a1) = -1 := ⟨-1 / (1 - a1), by field_simp⟩
-  have pos : ∀ α β X : ℝ, α * (1 - a1) - β = X → 0 < X → 0 < α + β * m0 := by
-    intro α β X hX hXp
-    have h : (α + β * m0) * (1 - a1) = X := by linear_combination β * hm0 + hX
-    exact (pos_iff_pos_of_mul_pos (by rw [h]; exact hXp : 0 < (α + β * m0) * (1 - a1))).2 hr
-  have e1 := k0r4w_ev (-1) (-1) m0 (pos _ _ a1 (by ring) ha1)
-  have e2 := k0r4w_ev (-1) (-c1) m0 (pos _ _ (a1 + c1 - 1) (by ring) hS)
-  have e3 := k0r4w_ev (-q) (-((1 - q) * (a1 - 1) + (b1 + c1))) m0
-    (pos _ _ (a1 + b1 + c1 - 1) (by ring) hF13)
-  have e4 := k0r4w_ev ((1 - q) * g) (-(1 - q) * (a1 - 1) * g - b1 * g) m0
-    (pos _ _ (b1 * g) (by ring) (mul_pos hb1 hg))
-  have e5 := k0r4w_ev (-q - g) ((q + g - 1) * (a1 - 1) - (b1 + c1)) m0
-    (pos _ _ (a1 + b1 + c1 - 1) (by ring) hF13)
-  have e6 := k0r4w_ev (-A - C) (A * (a1 - 1) - C * c1) m0
-    (pos _ _ (C * (a1 + c1 - 1)) (by ring) (mul_pos hC hS))
-  have e7 := k0r4w_ev (-A) (A * (a1 - 1) + B * q * b1 - B * b1) m0
-    (pos _ _ (B * b1 * (1 - q)) (by ring) (mul_pos (mul_pos hB hb1) (sub_pos.2 hq1)))
-  have hev := e1.and (e2.and (e3.and (e4.and (e5.and (e6.and e7)))))
-  obtain ⟨u, hu, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1 hev
-  obtain ⟨m, hm1, hm2, t1, t2, t3, t4, t5, t6⟩ := k0r4w_avoid6 m0 u hu
-    0 (-(B * q * b1)) (-A) (A * (a1 - 1) - B * b1 * (1 - q)) (-C) (B * b1 - C * c1)
-    (C + A) (C * c1 - A * (a1 - 1)) (-A) (A * (a1 - 1) - B * b1)
-    (-A - C) (A * (a1 - 1) + B * q * b1 - C * c1)
-    (Or.inr (neg_ne_zero.2 (by positivity))) (Or.inl (neg_ne_zero.2 hA.ne'))
-    (Or.inl (neg_ne_zero.2 hC.ne')) (Or.inl (by positivity)) (Or.inl (neg_ne_zero.2 hA.ne'))
-    (Or.inl (by intro h; linarith))
-  have hh := hsub ⟨hm1, hm2⟩
-  simp only [Set.mem_ofPred_eq] at hh
-  obtain ⟨f1, f2, f3, f4, f5, f6, f7⟩ := hh
-  have h436 : 0 < 1 + (1 - a1) * m := by nlinarith [mul_pos (sub_pos.2 hm1) hr]
-  refine ⟨m, by linarith, by linarith, h436, by linarith, ?_, by linarith, by linarith, ?_, ?_, ?_, ?_,
-    ?_, ?_, ?_, ?_⟩
-  · have := mul_pos (mul_pos hq0 hg) h436
-    nlinarith
-  · intro h; apply t1; simp only [k0r4m_d0, k0r4m_d5] at h; linarith
-  · intro h; apply t2; simp only [k0r4m_d3, k0r4m_d5] at h; linarith
-  · intro h; apply t3; simp only [k0r4m_d3, k0r4m_d6] at h; linarith
-  · intro h; apply t4; simp only [k0r4m_d0, k0r4m_d6] at h; linarith
-  · intro h; apply t5; simp only [k0r4m_d0, k0r4m_d3] at h; linarith
-  · intro h; apply t6; simp only [k0r4m_d5, k0r4m_d6] at h; linarith
-  · intro h
-    have h2 := lt_of_lt_of_le (lt_of_le_of_lt (le_max_left _ _) h) (min_le_right _ _)
-    simp only [k0r4m_d0, k0r4m_d6] at h2
-    linarith
-  · intro h
-    have h2 := lt_of_lt_of_le (lt_of_le_of_lt (le_max_left _ _) h) (min_le_right _ _)
-    simp only [k0r4m_d5, k0r4m_d3] at h2
-    linarith
-
-theorem k0r4w_S_pos (a1 b1 c1 a2 b2 g q : ℝ) (ha2 : a2 = 1) (hb2 : b2 = q) (hq0 : 0 < q)
-    (hb1 : 0 < b1) (hg : 0 < g) (hF06 : 0 < a1 * b2 - a2 * b1 - b1 * g + b1 + b2 * c1 - b2) :
-    0 < a1 + c1 - 1 := by
-  rw [ha2, hb2] at hF06
-  have : 0 < q * (a1 + c1 - 1) := by nlinarith [mul_pos hb1 hg]
-  exact (pos_iff_pos_of_mul_pos this).1 hq0
-
-theorem k0r4w_S_a1 (a1 b1 c1 a2 b2 g q : ℝ) (ha2 : a2 = 1) (hb2 : b2 = q) (hq0 : 0 < q)
-    (hlt : a1 * b2 - a2 * b1 - b1 * g + b1 + b2 * c1 - b2 < b2 * c1 - b1 * g) : a1 < 1 := by
-  rw [ha2, hb2] at hlt
-  by_contra h; push Not at h
-  nlinarith [mul_nonneg hq0.le (sub_nonneg.2 h)]
-
-set_option maxHeartbeats 1000000 in
-theorem k0R4_window_S (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (ht1 : 1 < t) (hs1 : s = 1)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hDK : k0DK x = 0)
-    (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hc4 : 1 < oblX6 x 4)
-    (hoff : ∀ a1 b1 c1 : ℝ, x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4) →
-      b1 * (1 / ⟪x 0 - x 4, x 0 - x 4⟫ + 1 / ⟪x 6 - x 4, x 6 - x 4⟫) ≠
-        (a1 + c1 - 1) / ⟪x 3 - x 4, x 3 - x 4⟫) :
-    Gen.AnyFaceChord F := by
-  have h3 := k0Orth3_of_frame hc hRA hdec
-  obtain ⟨a1, b1, c1, a2, b2, g, p, q, hx1, hx2, hx5⟩ := k0vb_coords F hc hRA hdec
-  obtain ⟨hα, hβ, hD⟩ := k0fc_frame_facts F h3
-  have hγ := k0fc_pos_inner (sub_ne_zero.mpr (k0fc_ne_of_facet F 1 6 4 (by decide) (by decide)))
-  obtain ⟨htq, htp, hq0, hq1, hp0, hp1, hpq, hps, hpS⟩ :=
-    k0R4_pq h3 hα hβ hx5 hdec (by rw [hs1]; norm_num) ht1 hs1.le
-  obtain ⟨pa1, pb1, pc1, pa2, pb2, pg, pp, pq'⟩ := k0vb_pos F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5
-  obtain ⟨mu, ha2, hb2'⟩ := k0vb_mu_of_kJ F h3 a2 b2 g p q hx2 hx5 pp hkJ
-  have hmu : x 2 - x 4 = mu • (x 5 - x 4) + g • (x 6 - x 4) := by
-    rw [hx2, hx5, ha2, hb2']; module
-  have hDKe := k0_mu_DK F hmu
-  obtain ⟨hF04, hF06, hF03, hF13, hF54, hF71, hF66⟩ := k0ws_fac F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5
-  have h0 : (1 - mu) * (oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) = 0 := by
-    rw [← hDKe]; exact hDK
-  have hmu1 : mu = 1 := by
-    rcases mul_eq_zero.1 h0 with h | h
-    · linarith
-    · exact absurd h hB3.ne'
-  have hp1' : p = 1 := hpS hs1
-  have ha2' : a2 = 1 := by rw [ha2, hmu1, hp1']; ring
-  have hb2'' : b2 = q := by rw [hb2', hmu1]; ring
-  obtain ⟨-, -, v4', -⟩ := k0ws_obl_vals hD a1 b1 c1 a2 b2 g p q hx1 hx2 hx5
-  rw [v4', one_lt_div hF06] at hc4
-  have hS := k0r4w_S_pos a1 b1 c1 a2 b2 g q ha2' hb2'' hq0 pb1 pg hF06
-  have ha1lt := k0r4w_S_a1 a1 b1 c1 a2 b2 g q ha2' hb2'' hq0 hc4
-  obtain ⟨m, hm1, hc1', h436, hC536, h205, h253, h236, hD05, hD53, hD36, hD60, hD03, hD56, hAlt1,
-    hAlt2⟩ := k0r4w_S_choose ⟪x 0 - x 4, x 0 - x 4⟫ ⟪x 3 - x 4, x 3 - x 4⟫ ⟪x 6 - x 4, x 6 - x 4⟫
-      a1 b1 c1 a2 b2 g p q hα hβ hγ hp1' ha2' hb2'' pa1 ha1lt pb1 hq0 hq1 pg hS hF13
-  have hfar : q * (a1 + c1 - 1) - (p - 1) * b1 < a1 + b1 + c1 - 1 := by
-    rw [hp1']; nlinarith [mul_pos (sub_pos.2 hq1) hS]
-  exact k0fcR4_L1 F h3 hx1 hx2 hx5 hm1 hc1' h436 hC536 h205 h253 h236 hfar (hoff a1 b1 c1 hx1)
-    hD05 hD53 hD36 hD60 hD03 hD56 hAlt1 hAlt2
 
 end Minimality.T24.K0fc

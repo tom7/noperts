@@ -1,9 +1,6 @@
 module
 public import Minimality.Type24OffOB1Res34
 public import Minimality.Type24OffOB1J0AsmI
-public import Minimality.Type24OffOB1Res35
-public import Minimality.Type24OffOB1J0LetH
-
 
 /-!
 # Type24OffOB1J0II2Slab
@@ -15,7 +12,6 @@ J0 regime II, chord 64: the piece is the slab {gamma <= 1, t beta > 1} (j0close_
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
-
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
@@ -370,16 +366,5 @@ theorem j0close_ga (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 theorem j0close_R43 (F : S0xFac 9 s0x_S24 x) (hG : ¬ J64GL F) (hC : ¬ Z0.FacetCellF F) : Gen.LexAny F := by
   by_contra hL
   exact hG (j64GL_of F hL hC)
-
-/-- The D03p leaf (landed `a133_D03p`) with its literal hypotheses as one conjunction. -/
-def J0cD03p (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
-  1 < oblX0 x 3 ∧ 1 ≤ t ∧ vmAl x * vmA x < vmB x * vmBe x ∧
-    vmB x * (t * vmBe x - 1) < (t * vmAl x - (s + t - 1)) * vmA x
-
-theorem j0close_D03p (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h : J0cD03p x s t) : Gen.LexAny F :=
-  a133_D03p F hRA hd ht0 hst h.1 h.2.1 h.2.2.1 h.2.2.2
-
 
 end Minimality.T24.OSpec

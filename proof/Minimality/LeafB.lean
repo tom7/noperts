@@ -57,14 +57,6 @@ noncomputable def B2 (x : Fin 7 → ℝ³) : ℝ := ⟪x 2 - x 1, x 5 - x 3⟫
 /-- The three endpoint rows (15) of A128. -/
 def EndRows (x : Fin 7 → ℝ³) : Prop := 0 < B2 x ∧ H5 x ≤ 0 ∧ H6 x ≤ 0
 
-/-- Astra's System I (A128 (38)): `z6 <= 0`, `z5 <= 0`, `e + f < d w`. -/
-def SysI (x : Fin 7 → ℝ³) : Prop :=
-  zR x 6 ≤ 0 ∧ zR x 5 ≤ 0 ∧ oblX2 x 5 + oblX6 x 5 < oblX0 x 5 * omega3 x
-
-/-- Astra's System II (A128 (38)): `J8 > 0`, `z6 > 0`, `z4 <= z6`. -/
-def SysII (F : S0xFac 9 s0x_S24 x) : Prop :=
-  0 < A59.J8 F ∧ 0 < zR x 6 ∧ zR x 4 ≤ zR x 6
-
 /-! ### the frame-generic positive-W context -/
 
 /-- The leaf hypotheses Astra uses on the `W > 0` branch (A124 1b), stated in one frame so that they
@@ -96,71 +88,16 @@ def Part1_Division : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
     WW x ≤ 0 → WW (x ∘ Sym.pi24) ≤ 0 → 0 ≤ Uq F ∧ 0 ≤ Vq F
 
-/-- **Part 0 (proved by hand, A124 1c / A128 1c (12)).** `η > 0` (`η (c - r) = (1 - s) W`, `c > r` from
-`Z > 0`, also on `J8 = 0` where `Z = (1 - r)/p`, `r < 1` by (9)); cf. the `hη` step of `A86.recipSplitWJ`. -/
-def Part0_Eta : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → 0 < A81.etaS x
-
-/-- **Part 2 (proved by hand, A122 / A124 1d, repaired in A128 2b-2c).** The upper comparison
-`N.N > M.N` (`N = x5 - x0`, `M = x4 - x0`); with `η > 0`, `K5 = H5 + P5 <= 0` and `H6 <= 0` it gives the
-third conjunct of `RecipOK` by `third_conj` (A129L, Astra (17)). -/
-def Part2_Upper : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → EndRows x →
-    ⟪x 4 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫
-
-/-- **Part 3 (proved by hand, A124 / A128 2a (18)).** `j > k ⟹ J8 > 0`. -/
-def Part3_JK : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t →
-    Gm x 0 2 < Gm x 1 2 → 0 < A59.J8 F
-
 /-- **Part 4 (proved by hand, A128 1d, A127 2a, A131 3).** Endpoint rows (15): `E > LB`, `H5, H6 <= 0`,
 from `¬LexAny` (rims `rm0125_cyc` / `rm06125_cyc` at `T0`) and the failed A61 crossing split (11). -/
 def Part4_EndRows : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → EndRows x
-
-/-- **Part 5 (proved by hand, A128 3b).** `z6 <= 0 < z5` is closed (splits on rims 125346 / 12536 at `R`,
-`(30)` when `z4 > 0`); `0 < J8 → z4 <= 0` is what `¬RecipOK` leaves there (given Part 2). -/
-def Part5_SplitZ6Z5 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → EndRows x →
-    (0 < A59.J8 F → zR x 4 ≤ 0) → zR x 6 ≤ 0 → 0 < zR x 5 → False
-
-/-- **Part 6 (proved by hand, A128 3c).** `J8 = 0`, `z6 > 0` is closed (A127 comparison; `j <= k` from (18)). -/
-def Part6_J8Zero : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → EndRows x →
-    A59.J8 F = 0 → Gm x 1 2 ≤ Gm x 0 2 → 0 < zR x 6 → False
-
-/-- **Part 7 (proved by hand, A128 3d).** `e + f >= d w ⟹ z5(R) > 0`. -/
-def Part7_Z5PosQ : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t →
-    oblX0 x 5 * omega3 x ≤ oblX2 x 5 + oblX6 x 5 → 0 < zR x 5
-
-/-- **Part 8 (proved by hand, A129 sec. 2: System I is empty).** `e + f < d w ⟹ (x5 - x1).(B - A) > 0`
-(2a-2c) and then `z5(R) > 0` (2d); inputs caps, 236 foot, A20, `P5 <= 0`, `H6 <= 0`. -/
-def Part8_SysI : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → H6 x ≤ 0 →
-    oblX2 x 5 + oblX6 x 5 < oblX0 x 5 * omega3 x → 0 < zR x 5
-
-/-- **Part 9 (proved by hand, A130 sec. 3a).** System II is empty on `i = 0` (both `¬OrientB` alternatives). -/
-def Part9_SysIIi0 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → EndRows x →
-    0 < ⟪x 5 - x 4, A81.Rst x⟫ → SysII F → Gm x 0 1 = 0 → False
-
-/-- **Part 10 (OPEN, A131 candidate, A132 split 04625/25/6 + `BoxApplies` near the limit).**
-System II with `i > 0` is empty. -/
-def Part10_SysIIipos : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → EndRows x →
-    0 < ⟪x 5 - x 4, A81.Rst x⟫ → SysII F → Gm x 0 1 ≠ 0 → False
 
 /-- **Part 11 (OPEN, A124 3b, A125, A127).** The `U, V >= 0` branch (`W <= 0` in both frames, so
 `RecipOK` fails in both frames automatically) is empty: no quad letter (A125), stratum (17) without LC (the `¬Sig36` hypotheses are not needed). -/
 def Part11_UV : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), A100.LeafHyp x F s t →
     WW x ≤ 0 → WW (x ∘ Sym.pi24) ≤ 0 → 0 ≤ Uq F → 0 ≤ Vq F → False
-
-/-- All Parts. -/
-def Parts : Prop :=
-  Part0_Eta ∧ Part1_Division ∧ Part2_Upper ∧ Part3_JK ∧ Part4_EndRows ∧ Part5_SplitZ6Z5 ∧ Part6_J8Zero ∧
-    Part7_Z5PosQ ∧ Part8_SysI ∧ Part9_SysIIi0 ∧ Part10_SysIIipos ∧ Part11_UV
 
 /-! ### mirror transport of the context -/
 
@@ -224,36 +161,6 @@ theorem pw_mirror {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A100.LeafHyp x F s t
 
 /-! ### wiring -/
 
-/-- Copy of `A129L.third_conj` (Astra (17)); land one of the two. -/
-theorem third_conj {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (x0 x2 x3 x4 x5 : V)
-    (s t η : ℝ) (hL : x3 - x0 = s • (x4 - x0) + t • (x5 - x0))
-    (hs : 0 < s) (hst : 1 < s + t) (hη : 0 < η)
-    (hNP : ⟪x4 - x0, x5 - x0⟫ < ⟪x5 - x0, x5 - x0⟫)
-    (hD0 : ⟪x5 - x0, x5 - x0⟫ ≤ ⟪x2 - x0, x5 - x0⟫)
-    (hH6 : ⟪x5 - x2, x5 - x3⟫ ≤ 0) :
-    0 < ⟪x5 - x4, (x5 - x0) + η • (x2 - x0)⟫ := by
-  set M := x4 - x0 with hM
-  set N := x5 - x0 with hN
-  set S := x2 - x0 with hS
-  have h53 : x5 - x3 = (1 - t) • N - s • M := by
-    have : x5 - x3 = N - (x3 - x0) := by rw [hN]; abel
-    rw [this, hL]; module
-  have h52 : x5 - x2 = N - S := by rw [hN, hS]; abel
-  have h54 : x5 - x4 = N - M := by rw [hN, hM]; abel
-  rw [h53, h52] at hH6
-  rw [h54]
-  simp only [inner_sub_left, inner_sub_right, inner_add_right,
-    inner_smul_right] at hH6 ⊢
-  have c1 : ⟪M, N⟫ = ⟪N, M⟫ := real_inner_comm _ _
-  have c2 : ⟪S, N⟫ = ⟪N, S⟫ := real_inner_comm _ _
-  have c3 : ⟪S, M⟫ = ⟪M, S⟫ := real_inner_comm _ _
-  have key : 0 < s * (⟪S, N⟫ - ⟪S, M⟫) := by
-    nlinarith [mul_nonneg hs.le (sub_nonneg.2 hD0), mul_pos hs (sub_pos.2 hNP)]
-  have hDB : 0 < ⟪S, N⟫ - ⟪S, M⟫ := (pos_iff_pos_of_mul_pos key).1 hs
-  have : 0 < ⟪N, N⟫ - ⟪M, N⟫ + η * (⟪S, N⟫ - ⟪S, M⟫) := by
-    have := mul_pos hη hDB; linarith
-  rw [← c2, ← c3]; linarith [this]
-
 /-- `N.N - S.N = K5 = H5 + P5`. -/
 theorem K5_eq (x : Fin 7 → ℝ³) :
     ⟪x 5 - x 0, x 5 - x 0⟫ - ⟪x 2 - x 0, x 5 - x 0⟫ = H5 x + Res236K.P5 x := by
@@ -261,63 +168,5 @@ theorem K5_eq (x : Fin 7 → ℝ³) :
   rw [real_inner_comm (x 5 - x 0) (x 2 - x 0), ← inner_sub_right, ← inner_add_right]
   congr 1
   abel
-
-/-- RecipOK conjunct 3 from Parts 0, 2, 4. -/
-theorem upper_of {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) (hE : EndRows x)
-    (hη : 0 < A81.etaS x) (hNP : ⟪x 4 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫) :
-    0 < ⟪x 5 - x 4, A81.Rst x⟫ := by
-  have hst := B17.hst_of_fac F h.cr.2.2.2.2.2.2.1 h.cr.2.2.2.2.1 h.cr.2.2.2.2.2.1
-  have hD0 : ⟪x 5 - x 0, x 5 - x 0⟫ ≤ ⟪x 2 - x 0, x 5 - x 0⟫ := by
-    have := K5_eq x; linarith [hE.2.1, h.p5]
-  exact third_conj (x 0) (x 2) (x 3) (x 4) (x 5) s t _ h.cr.2.2.2.2.2.2.1 h.cr.2.2.2.2.1 hst hη hNP hD0
-    hE.2.2
-
-theorem inner_x46 (x : Fin 7 → ℝ³) : ⟪x 4 - x 6, A81.Rst x⟫ = zR x 4 - zR x 6 := by
-  unfold zR
-  rw [← inner_sub_left]
-  congr 1
-  abel
-
-/-- The `W > 0` frame is closed by Parts 2-10 (with `¬RecipOK` in that frame). -/
-theorem posW_closed (hP : Parts) {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t)
-    (hR : ¬ A100.RecipOK F) : False := by
-  obtain ⟨P0, -, P2, P3, P4, P5, P6, P7, P8, P9, P10, -⟩ := hP
-  have hE := P4 x F s t h
-  have hup := upper_of h hE (P0 x F s t h) (P2 x F s t h hE)
-  have hz5 : 0 < zR x 5 := by
-    rcases le_or_gt (oblX0 x 5 * omega3 x) (oblX2 x 5 + oblX6 x 5) with hQ | hQ
-    · exact P7 x F s t h hQ
-    · exact P8 x F s t h hE.2.2 hQ
-  -- `¬RecipOK` in this frame, conjuncts 2 and 3 known
-  have hRec : ∀ _ : 0 < A59.J8 F, 0 < zR x 4 → zR x 6 < zR x 4 → False := by
-    intro hJ h4 h46
-    refine hR ⟨hJ, h.W, hup, h4, ?_⟩
-    rw [inner_x46]; linarith
-  rcases le_or_gt (zR x 6) 0 with h6 | h6
-  · refine P5 x F s t h hE (fun hJ => ?_) h6 hz5
-    by_contra h4
-    exact hRec hJ (lt_of_not_ge h4) (by linarith [lt_of_not_ge h4])
-  · rcases h.j8.lt_or_eq with hJ | hJ
-    · rcases le_or_gt (zR x 4) (zR x 6) with h46 | h46
-      · have hII : SysII F := ⟨hJ, h6, h46⟩
-        by_cases hi : Gm x 0 1 = 0
-        · exact P9 x F s t h hE hup hII hi
-        · exact P10 x F s t h hE hup hII hi
-      · exact hRec hJ (by linarith) h46
-    · have hjk : Gm x 1 2 ≤ Gm x 0 2 := by
-        by_contra hc
-        have := P3 x F s t h (lt_of_not_ge hc)
-        linarith
-      exact P6 x F s t h hE hJ.symm hjk h6
-
-/-- **Leaf b from the Parts.** -/
-theorem leafB_of_parts (hP : Parts) : A100.LeafBRestP1T4 := by
-  intro x F s t hL hS hS' hR hR'
-  rcases lt_or_ge 0 (WW x) with hW | hW
-  · exact posW_closed hP (pw_of_leaf hL hW) hR
-  rcases lt_or_ge 0 (WW (x ∘ Sym.pi24)) with hW' | hW'
-  · exact posW_closed hP (pw_mirror hL hW') hR'
-  obtain ⟨hU, hV⟩ := hP.2.1 x F s t hL.1 hW hW'
-  exact hP.2.2.2.2.2.2.2.2.2.2.2 x F s t hL hW hW' hU hV
 
 end Minimality.LeafB

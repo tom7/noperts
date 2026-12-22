@@ -2,8 +2,6 @@ module
 
 public import Minimality.ViewA
 public import Minimality.Circle012Lex
-public import Minimality.Circle236Lex
-public import Minimality.Circle236TieLex
 
 @[expose] public section
 
@@ -30,7 +28,6 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex
-  Minimality.Circle236Lex Minimality.Circle236TieLex
 
 /-- Orientation sign of `frameE x 1 0 2 6`: `+1` if `det > 0`, `-1` if `det < 0`. -/
 noncomputable def orientSign (x : Fin 7 → ℝ³) : ℝ :=
@@ -38,114 +35,6 @@ noncomputable def orientSign (x : Fin 7 → ℝ³) : ℝ :=
 
 theorem orientSign_ne_zero (x : Fin 7 → ℝ³) : orientSign x ≠ 0 := by
   unfold orientSign; split_ifs <;> norm_num
-
-/-- Orientation-corrected `c236:flip_f4-e+` instantiation of `isRupert_of_lex3_unimodal`. -/
-theorem isRupert_of_c236_flip_f4_mp_oriented {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    {k : ℕ} [NeZero k] (hk : 3 ≤ k) (r : ZMod k → Fin 7)
-    (hcyc : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 →
-      LexPos3 (Minimality.det3 (x (r (i + 1)) - x (r i)) (x (r j) - x (r i))
-                (orientSign x • Minimality.cross (F.N 7) (F.N 4)))
-              (Minimality.det3 (x (r (i + 1)) - x (r i)) (x (r j) - x (r i))
-                (Minimality.cross (Minimality.cross (F.N 7) (F.N 4)) (F.N 7)))
-              (Minimality.det3 (x (r (i + 1)) - x (r i)) (x (r j) - x (r i)) (F.N 7)))
-    (hrest : ∀ q : Fin 7, (∀ j : ZMod k, x q ≠ x (r j)) → ∀ i : ZMod k,
-      LexPos3 (Minimality.det3 (x (r (i + 1)) - x (r i)) (x q - x (r i))
-                (orientSign x • Minimality.cross (F.N 7) (F.N 4)))
-              (Minimality.det3 (x (r (i + 1)) - x (r i)) (x q - x (r i))
-                (Minimality.cross (Minimality.cross (F.N 7) (F.N 4)) (F.N 7)))
-              (Minimality.det3 (x (r (i + 1)) - x (r i)) (x q - x (r i)) (F.N 7)))
-    (huni : ∃ p : ZMod k, ∀ i : ZMod k, i ≠ p →
-      LexPos3 (⟪x (r (i - 1)) - x (r i), orientSign x • Minimality.cross (F.N 7) (F.N 4)⟫)
-              (⟪x (r (i - 1)) - x (r i),
-                Minimality.cross (Minimality.cross (F.N 7) (F.N 4)) (F.N 7)⟫)
-              (⟪x (r (i - 1)) - x (r i), F.N 7⟫) ∨
-      LexPos3 (⟪x (r (i + 1)) - x (r i), orientSign x • Minimality.cross (F.N 7) (F.N 4)⟫)
-              (⟪x (r (i + 1)) - x (r i),
-                Minimality.cross (Minimality.cross (F.N 7) (F.N 4)) (F.N 7)⟫)
-              (⟪x (r (i + 1)) - x (r i), F.N 7⟫)) :
-    IsRupert (univ.image x) := by
-  refine isRupert_of_lex3_unimodal (univ.image x)
-    (orientSign x • Minimality.cross (F.N 7) (F.N 4))
-    (Minimality.cross (Minimality.cross (F.N 7) (F.N 4)) (F.N 7))
-    (F.N 7)
-    (smul_ne_zero (orientSign_ne_zero x) (cross_n7_n4_ne_zero F))
-    hk (fun i => x (r i)) (fun i => mem_image_of_mem x (mem_univ _))
-    hcyc ?_ huni
-  intro y hy hy' i
-  obtain ⟨q, _, rfl⟩ := mem_image.mp hy
-  exact hrest q hy' i
-
-/-- Orientation-corrected `c236:tie_26+e+` instantiation of `isRupert_of_lex3_unimodal`. -/
-theorem isRupert_of_c236_tie_26_pp_oriented {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    {k : ℕ} [NeZero k] (hk : 3 ≤ k) (r : ZMod k → Fin 7)
-    (hcyc : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 →
-      LexPos3 (Minimality.det3 (x (r (i + 1)) - x (r i)) (x (r j) - x (r i))
-                (orientSign x • Minimality.cross (F.N 7) (x 6 - x 2)))
-              (Minimality.det3 (x (r (i + 1)) - x (r i)) (x (r j) - x (r i))
-                (Minimality.cross (F.N 7) (Minimality.cross (F.N 7) (x 6 - x 2))))
-              (Minimality.det3 (x (r (i + 1)) - x (r i)) (x (r j) - x (r i)) (F.N 7)))
-    (hrest : ∀ q : Fin 7, (∀ j : ZMod k, x q ≠ x (r j)) → ∀ i : ZMod k,
-      LexPos3 (Minimality.det3 (x (r (i + 1)) - x (r i)) (x q - x (r i))
-                (orientSign x • Minimality.cross (F.N 7) (x 6 - x 2)))
-              (Minimality.det3 (x (r (i + 1)) - x (r i)) (x q - x (r i))
-                (Minimality.cross (F.N 7) (Minimality.cross (F.N 7) (x 6 - x 2))))
-              (Minimality.det3 (x (r (i + 1)) - x (r i)) (x q - x (r i)) (F.N 7)))
-    (huni : ∃ p : ZMod k, ∀ i : ZMod k, i ≠ p →
-      LexPos3 (⟪x (r (i - 1)) - x (r i), orientSign x • Minimality.cross (F.N 7) (x 6 - x 2)⟫)
-              (⟪x (r (i - 1)) - x (r i),
-                Minimality.cross (F.N 7) (Minimality.cross (F.N 7) (x 6 - x 2))⟫)
-              (⟪x (r (i - 1)) - x (r i), F.N 7⟫) ∨
-      LexPos3 (⟪x (r (i + 1)) - x (r i), orientSign x • Minimality.cross (F.N 7) (x 6 - x 2)⟫)
-              (⟪x (r (i + 1)) - x (r i),
-                Minimality.cross (F.N 7) (Minimality.cross (F.N 7) (x 6 - x 2))⟫)
-              (⟪x (r (i + 1)) - x (r i), F.N 7⟫)) :
-    IsRupert (univ.image x) := by
-  refine isRupert_of_lex3_unimodal (univ.image x)
-    (orientSign x • Minimality.cross (F.N 7) (x 6 - x 2))
-    (Minimality.cross (F.N 7) (Minimality.cross (F.N 7) (x 6 - x 2)))
-    (F.N 7)
-    (smul_ne_zero (orientSign_ne_zero x) (cross_n7_x62_ne_zero F))
-    hk (fun i => x (r i)) (fun i => mem_image_of_mem x (mem_univ _))
-    hcyc ?_ huni
-  intro y hy hy' i
-  obtain ⟨q, _, rfl⟩ := mem_image.mp hy
-  exact hrest q hy' i
-
-/-- Orientation-corrected `c012:flip_f7+e-` instantiation of `isRupert_of_lex3_unimodal`. -/
-theorem isRupert_of_c012_flip_f7_pm_oriented {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    {k : ℕ} [NeZero k] (hk : 3 ≤ k) (r : ZMod k → Fin 7)
-    (hcyc : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 →
-      LexPos3 (Minimality.det3 (x (r (i + 1)) - x (r i)) (x (r j) - x (r i))
-                (orientSign x • Minimality.cross (F.N 0) (F.N 7)))
-              (Minimality.det3 (x (r (i + 1)) - x (r i)) (x (r j) - x (r i))
-                (Minimality.cross (Minimality.cross (F.N 0) (F.N 7)) (F.N 0)))
-              (Minimality.det3 (x (r (i + 1)) - x (r i)) (x (r j) - x (r i)) (-(F.N 0))))
-    (hrest : ∀ q : Fin 7, (∀ j : ZMod k, x q ≠ x (r j)) → ∀ i : ZMod k,
-      LexPos3 (Minimality.det3 (x (r (i + 1)) - x (r i)) (x q - x (r i))
-                (orientSign x • Minimality.cross (F.N 0) (F.N 7)))
-              (Minimality.det3 (x (r (i + 1)) - x (r i)) (x q - x (r i))
-                (Minimality.cross (Minimality.cross (F.N 0) (F.N 7)) (F.N 0)))
-              (Minimality.det3 (x (r (i + 1)) - x (r i)) (x q - x (r i)) (-(F.N 0))))
-    (huni : ∃ p : ZMod k, ∀ i : ZMod k, i ≠ p →
-      LexPos3 (⟪x (r (i - 1)) - x (r i), orientSign x • Minimality.cross (F.N 0) (F.N 7)⟫)
-              (⟪x (r (i - 1)) - x (r i),
-                Minimality.cross (Minimality.cross (F.N 0) (F.N 7)) (F.N 0)⟫)
-              (⟪x (r (i - 1)) - x (r i), -(F.N 0)⟫) ∨
-      LexPos3 (⟪x (r (i + 1)) - x (r i), orientSign x • Minimality.cross (F.N 0) (F.N 7)⟫)
-              (⟪x (r (i + 1)) - x (r i),
-                Minimality.cross (Minimality.cross (F.N 0) (F.N 7)) (F.N 0)⟫)
-              (⟪x (r (i + 1)) - x (r i), -(F.N 0)⟫)) :
-    IsRupert (univ.image x) := by
-  refine isRupert_of_lex3_unimodal (univ.image x)
-    (orientSign x • Minimality.cross (F.N 0) (F.N 7))
-    (Minimality.cross (Minimality.cross (F.N 0) (F.N 7)) (F.N 0))
-    (-(F.N 0))
-    (smul_ne_zero (orientSign_ne_zero x) (cross_n0_n7_ne_zero F))
-    hk (fun i => x (r i)) (fun i => mem_image_of_mem x (mem_univ _))
-    hcyc ?_ huni
-  intro y hy hy' i
-  obtain ⟨q, _, rfl⟩ := mem_image.mp hy
-  exact hrest q hy' i
 
 /-! ### 2. Exact facing identities of View P in frame coordinates -/
 
@@ -245,37 +134,6 @@ private theorem f2_61 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have ho5 := omega5_mul_f F
   apply mul_left_cancel₀ hf
   linear_combination -h5 + (-F.f 2 (x 1)) * ho5
-
-theorem uViewP_f7_zero {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 7, uViewP x⟫ = 0 := by
-  rw [uP_inner, f7_01 F, F.zero 7 2 (by decide), F.zero 7 6 (by decide)]
-  ring
-
-theorem uViewP_f4_zero {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 4, uViewP x⟫ = 0 := by
-  rw [uP_inner, f4_21 F, F.zero 4 0 (by decide), F.zero 4 6 (by decide)]
-  ring
-
-theorem uViewP_f0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 0, uViewP x⟫ = -(-F.f 0 (x 6)) * (omega3 x * omega4 x - 1) := by
-  rw [uP_inner, F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)]
-  ring
-
-theorem uViewP_f1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 1, uViewP x⟫ = -(-F.f 1 (x 2)) * (1 + omega3 x) := by
-  rw [uP_inner, F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide)]
-  ring
-
-theorem uViewP_f5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 5, uViewP x⟫ = -(-F.f 5 (x 0)) * (1 + omega4 x) := by
-  rw [uP_inner, F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)]
-  ring
-
-theorem uViewP_f2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 2, uViewP x⟫ =
-      -(-F.f 2 (x 1)) * (omega3 x * omega4 x * omega5 x - omega3 x - omega4 x - omega5 x - 2) := by
-  rw [uP_inner, F.zero 2 0 (by decide), F.zero 2 2 (by decide), f2_61 F]
-  ring
 
 /-! ### 3. Exact `omega3` equivalences for `BoxL2` and `BoxR2` -/
 

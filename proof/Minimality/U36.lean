@@ -2,7 +2,6 @@ module
 
 public import Minimality.Cell2Up025
 public import Minimality.A585
-public import Minimality.A589
 
 @[expose] public section
 
@@ -109,7 +108,6 @@ theorem e23_lexAny (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1)
   · -- c = 1, 0, 5, 3, 6: z(c1) = z0 < z(c2) = z5 < z(c3) = z3, z(c0) = z1 < z(c4) = z6
     exact C2Up025.robUni5_path h05 h53 h16
 
-
 /-! ## The depth rows `z1 < z6`, `z5 < z3` at `b` (pure cores)
 
 Signed frame Gram entries `G00 G11 G22 G01 G02 G12` (`e0, e2, e6 = x0 - x1, x2 - x1, x6 - x1`), `D = a q - b p`,
@@ -204,125 +202,8 @@ example : (0 : ℝ) < (1 - 1/2) * 1 * 1 + ((1 - 1/2) * (1/2 - 1) + (1/2 - 2) * 1
 
 /-! ## The named shape signs -/
 
-/-- Shape signs of the two depth certificates (`p q r = X(3)`, `a b c = X(4)`, `d e f = X(5)`, `o3 = ω3`,
-`D = a q - b p`, `W = p (1 - c) - a (1 - r)`): `S2` for `z1 < z6`, and an LP certificate `(l1, l2, l4)` for
-`z5 < z3`.  SAMPLED (exact BigRat, w727/u36t/shape.cc): both hold on all 159 distinct exact slice points of
-w727/s6cov/all.txt (min `S2` slack 0.0224, max `c00` at least 0.1229). -/
-def ShapeU36 (p q r a b c d e f o3 : ℝ) : Prop :=
-  (p * (1 - c) - a * (1 - r)) * (p + q + r - 1) ≤ r * (a * q - b * p) ∧
-  ∃ l1 l2 l4 : ℝ, 0 ≤ l1 ∧ 0 ≤ l2 ∧ 0 ≤ l4 ∧
-    0 < p * (p - d) + l1 + l4 * (1 - d) ∧
-    0 ≤ (q - e) * (q - 1) + l2 * (a * q - b * p) ∧
-    0 ≤ r * (r - f) - l1 * o3 - l2 * (p * (1 - c) - a * (1 - r)) - l4 * f * o3 ∧
-    0 ≤ l4 * e - ((p - d) * (q - 1) + (q - e) * p) ∧
-    0 ≤ -((p - d) * r + (r - f) * p + (q - e) * r + (r - f) * (q - 1)) + l1 * (1 - o3) +
-      l2 * ((a * q - b * p) - (p * (1 - c) - a * (1 - r))) + l4 * ((d - 1) * o3 + f + e * o3)
-
-/-- The shape signs at `x`. SAMPLED (named hypothesis). -/
-def U36Shape (x : Fin 7 → ℝ³) : Prop :=
-  ShapeU36 (oblX0 x 3) (oblX2 x 3) (oblX6 x 3) (oblX0 x 4) (oblX2 x 4) (oblX6 x 4) (oblX0 x 5) (oblX2 x 5)
-    (oblX6 x 5) (omega3 x)
-
 /-! ## Bridges -/
 
-/-- `n8row` at `x` from R16's `⟪N8, V126⟫ < 0`. -/
-theorem n8row (F : S0xFac 9 s0x_S24 x) (h8 : ⟪F.N 8, FootView126.V126 x⟫ < 0) :
-    (oblX0 x 4 * oblX2 x 3 - oblX2 x 4 * oblX0 x 3) * (⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫) <
-      (oblX0 x 3 * (1 - oblX6 x 4) - oblX0 x 4 * (1 - oblX6 x 3)) *
-        (⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫) :=
-  n8row_core (neg_pos.2 (F.neg 8 1 (by decide))) (A585.aqbp_pos F) (A585.nk_id F) (A585.r16_frame F h8)
-
-/-- **`z1 < z6` at `b = x3 - x2`** on the R16 tie. -/
-theorem z16_b (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
-    (htie : ⟪x 0 - x 1, x 6 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫) (h8 : ⟪F.N 8, FootView126.V126 x⟫ < 0)
-    (hS : U36Shape x) : ⟪x 1, x 3 - x 2⟫ < ⟪x 6, x 3 - x 2⟫ := by
-  have T := T24.M4.type24OfFac F
-  have hr : 0 < oblX6 x 3 := T.X6_pos (v := 3) (by decide)
-  have h3 := Minimality.Cell2LC.hrep x F 3
-  set e0 := x 0 - x 1; set e2 := x 2 - x 1; set e6 := x 6 - x 1
-  have eb : x 3 - x 2 = oblX0 x 3 • e0 + (oblX2 x 3 - 1) • e2 + oblX6 x 3 • e6 := by
-    rw [show x 3 - x 2 = (x 3 - x 1) - e2 by simp only [e2]; abel, h3]; module
-  have key := z61_core hr (A585.aqbp_pos F) real_inner_self_nonneg real_inner_self_nonneg hO.2.1 htie
-    (n8row F h8) hS.1
-  have e : ⟪e6, x 3 - x 2⟫ = oblX0 x 3 * ⟪e0, e6⟫ + (oblX2 x 3 - 1) * ⟪e2, e6⟫ + oblX6 x 3 * ⟪e6, e6⟫ := by
-    rw [eb]
-    simp only [inner_add_right, real_inner_smul_right, real_inner_comm e0 e6, real_inner_comm e2 e6]
-  have : ⟪x 6 - x 1, x 3 - x 2⟫ = ⟪x 6, x 3 - x 2⟫ - ⟪x 1, x 3 - x 2⟫ := inner_sub_left _ _ _
-  linarith
-
-/-- **`z5 < z3` at `b = x3 - x2`** on the R16 tie (`h7`, `hole4`, `n8row`, `U36Shape`). -/
-theorem z53_b (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x)
-    (htie : ⟪x 0 - x 1, x 6 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫) (h8 : ⟪F.N 8, FootView126.V126 x⟫ < 0)
-    (h7 : Cell2LC.Vv x < Cell2LC.Uu x * omega3 x) (hS : U36Shape x) :
-    ⟪x 5, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ := by
-  obtain ⟨-, hG00, hG11, hG22, h01, h02⟩ := A585.slice_data F hO
-  obtain ⟨-, l1, l2, l4, hl1, hl2, hl4, c00, c11, c22, c01, c02⟩ := hS
-  have hV : Cell2LC.Vv x = ⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ := by
-    rw [Cell2LC.Vv, show x 0 - x 6 = (x 0 - x 1) - (x 6 - x 1) by abel, inner_sub_right]
-  have hU : Cell2LC.Uu x = ⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ := by
-    rw [Cell2LC.Uu, show x 6 - x 0 = (x 6 - x 1) - (x 0 - x 1) by abel, inner_sub_right,
-      real_inner_comm (x 0 - x 1) (x 6 - x 1)]
-  have hv7 : ⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ <
-      omega3 x * (⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫) := by
-    rw [hV, hU] at h7; linarith
-  have h3 := Minimality.Cell2LC.hrep x F 3
-  have h5 := Minimality.Cell2LC.hrep x F 5
-  set e0 := x 0 - x 1; set e2 := x 2 - x 1; set e6 := x 6 - x 1
-  set p := oblX0 x 3; set q := oblX2 x 3; set r := oblX6 x 3
-  set d := oblX0 x 5; set e := oblX2 x 5; set f := oblX6 x 5
-  have eb : x 3 - x 2 = p • e0 + (q - 1) • e2 + r • e6 := by
-    rw [show x 3 - x 2 = (x 3 - x 1) - e2 by simp only [e2]; abel, h3]; module
-  have e35 : x 3 - x 5 = (p - d) • e0 + (q - e) • e2 + (r - f) • e6 := by
-    rw [show x 3 - x 5 = (x 3 - x 1) - (x 5 - x 1) by abel, h3, h5]; module
-  have key := z53_core (p := p) (q := q) (r := r) (d := d) (e := e) (f := f) hG00 hG11 hG22 h01 h02 htie hv7
-    (n8row F h8) (A585.hole5_frame F hR) hl1 hl2 hl4 c00 c11 c22 c01 c02
-  have ip : ⟪x 3 - x 5, x 3 - x 2⟫ = (p - d) * p * ⟪e0, e0⟫ + ((p - d) * (q - 1) + (q - e) * p) * ⟪e0, e2⟫ +
-      (q - e) * (q - 1) * ⟪e2, e2⟫ + ((p - d) * r + (r - f) * p) * ⟪e0, e6⟫ +
-      ((q - e) * r + (r - f) * (q - 1)) * ⟪e2, e6⟫ + (r - f) * r * ⟪e6, e6⟫ := by
-    rw [e35, eb]
-    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-      real_inner_comm e0 e2, real_inner_comm e0 e6, real_inner_comm e2 e6]
-    ring
-  have : ⟪x 3 - x 5, x 3 - x 2⟫ = ⟪x 3, x 3 - x 2⟫ - ⟪x 5, x 3 - x 2⟫ := inner_sub_left _ _ _
-  linarith
-
 /-! ## The slice closer -/
-
-/-- **`slice_u36`**: on the R16 tie (`OB1`, `HoleRows`, `⟪N8, V126⟫ < 0`, `h7`, `q ≤ 1`), the shape signs
-`U36Shape` and the one named row `z0 < z5` at `b = x3 - x2` give `LexAny` (edge-23 view = `m.view.u36`).
-The row `z0 < z5` is NOT implied by the linear slice rows (LP, w727/u36t/lp.cc) and fails at 2 of the 159 exact
-slice points (exactly the 2 points `m.view.u36` misses). -/
-theorem slice_u36 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x)
-    (htie : ⟪x 0 - x 1, x 6 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫) (h8 : ⟪F.N 8, FootView126.V126 x⟫ < 0)
-    (h7 : Cell2LC.Vv x < Cell2LC.Uu x * omega3 x) (hq : oblX2 x 3 ≤ 1) (hS : U36Shape x)
-    (h05 : 0 < ⟪x 5 - x 0, x 3 - x 2⟫) : Gen.LexAny F := by
-  rw [inner_sub_left] at h05
-  exact e23_lexAny F hq (by linarith) (z53_b F hO hR htie h8 h7 hS) (z16_b F hO htie h8 hS)
-
-/-- **`sig6neg_rupert5`**: `A589.sig6neg_rupert4` with `hsplit` widened by the edge-23 row `z0 < z5` at
-`x3 - x2` (under `U36Shape`). -/
-theorem sig6neg_rupert5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hO : OB1 x) (hC : T24.CbarIn x)
-    (hR : LC126Red.HoleRows x) (hq : TailK2Close.Yf x 3 1 ≤ 1) (hr : TailK2Close.Yf x 3 2 < 1)
-    (hpr : 1 ≤ TailK2Close.Yf x 3 0 + TailK2Close.Yf x 3 2)
-    (htie : ⟪x 0 - x 1, x 6 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫)
-    (hR16 : LC126Red.R16 ⟪F.N 2, FootView126.V126 x⟫ ⟪F.N 3, FootView126.V126 x⟫
-      ⟪F.N 4, FootView126.V126 x⟫ ⟪F.N 6, FootView126.V126 x⟫ ⟪F.N 8, FootView126.V126 x⟫
-      (FootView126.h126 x 5))
-    (hσ : ⟪F.N 6, x 0 - x 6⟫ < 0) (ha : oblX0 x 4 < 1) (hab : 1 ≤ oblX0 x 4 + oblX2 x 4)
-    (h2 : Cell2LC.Uu x < omega5 x * Cell2LC.Vv x) (h7 : Cell2LC.Vv x < Cell2LC.Uu x * omega3 x)
-    (hS : A585.A585Shape x) (hS' : U36Shape x)
-    (hsplit : AxM.LC016Rows F ∨ 0 < ⟪x 5 - x 2, x 4 - x 0⟫ ∨ A589.L235Rows F ∨ A589.L235Rows5 F ∨
-      0 < ⟪x 5 - x 0, x 3 - x 2⟫) :
-    Gen.LexAny F ∨ Gen.SplitAny F ∨ LCTriAny F := by
-  rcases hsplit with h | h | h | h | h05
-  · exact A589.sig6neg_rupert4 F hs ht hx3 hO hC hR hq hr hpr htie hR16 hσ ha hab h2 h7 hS (Or.inl h)
-  · exact A589.sig6neg_rupert4 F hs ht hx3 hO hC hR hq hr hpr htie hR16 hσ ha hab h2 h7 hS (Or.inr (Or.inl h))
-  · exact A589.sig6neg_rupert4 F hs ht hx3 hO hC hR hq hr hpr htie hR16 hσ ha hab h2 h7 hS
-      (Or.inr (Or.inr (Or.inl h)))
-  · exact A589.sig6neg_rupert4 F hs ht hx3 hO hC hR hq hr hpr htie hR16 hσ ha hab h2 h7 hS
-      (Or.inr (Or.inr (Or.inr h)))
-  · have hq' : oblX2 x 3 ≤ 1 := by rw [← (TailK1aClose.yf_obl F 3).2.1]; exact hq
-    exact Or.inl (slice_u36 F hO hR htie hR16.2.2.2.2.1 h7 hq' hS' h05)
 
 end Minimality.U36

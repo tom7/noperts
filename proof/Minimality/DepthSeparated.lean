@@ -332,44 +332,6 @@ theorem exists_firstOrderInward_image_of_depthSeparated (V : Finset ℝ³)
       exact hin v hv fun i h => hc i (by rw [h]))
     hds hnd
 
-/-- **Theorem 8.10, Rupert form, at the view of a rotation `R`.**  A strictly
-convex silhouette `x` (every other point inside) with a depth-separated
-parallel pair and no horizontal double normal makes `V` Rupert. -/
-theorem isRupert_of_depthSeparatedView (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
-    (hR : R ∈ SO3) {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
-    (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
-    (hin : ∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈
-      interior (convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x i)))))
-    {a c : ZMod k} (hds : IsDepthSeparatedPair (fun i => proj_xy (R.toEuclideanLin (x i)))
-      (fun i => (R.toEuclideanLin (x i)) 2) a c)
-    (hnd : ¬ HasHorizontalDoubleNormal (fun i => proj_xy (R.toEuclideanLin (x i)))
-      (fun i => (R.toEuclideanLin (x i)) 2)) :
-    IsRupert V := by
-  obtain ⟨ω, τ, h⟩ := exists_firstOrderInward_image_of_depthSeparated V R x hxV hp hin hds hnd
-  exact isRupert_of_firstOrderInward_image V R hR ω τ h
-
-/-- **Theorem 8.10, certificate form.**  At a view `u₀` (`R u₀ = r e_z`,
-`r > 0`) where the silhouette of `V` is the strictly convex counterclockwise
-polygon `x`, every other point projecting strictly inside, with a
-depth-separated parallel pair and no horizontal double normal, some first-order
-motion `(ω, τ)` has a local certificate at every point of `V`, and moves each
-corner strictly to the inner side of both of its edges. -/
-theorem exists_tiltCert_of_depthSeparated (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
-    (hR : R ∈ SO3) {u₀ : ℝ³} {r : ℝ} (hr : 0 < r) (hRu : R.toEuclideanLin u₀ = r • ez)
-    {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
-    (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
-    (hin : ∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈
-      interior (convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x i)))))
-    {a c : ZMod k} (hds : IsDepthSeparatedPair (fun i => proj_xy (R.toEuclideanLin (x i)))
-      (fun i => (R.toEuclideanLin (x i)) 2) a c)
-    (hnd : ¬ HasHorizontalDoubleNormal (fun i => proj_xy (R.toEuclideanLin (x i)))
-      (fun i => (R.toEuclideanLin (x i)) 2)) :
-    ∃ ω τ : ℝ³, (∀ y ∈ V, TiltCert V u₀ ω τ y) ∧
-      ∀ i, 0 < det3 (x (i + 1) - x i) (cross ω (x i) + τ) u₀ ∧
-        0 < det3 (x (i + 1) - x i) (cross ω (x (i + 1)) + τ) u₀ :=
-  exists_tiltCert_of_firstOrderInward V R hR hr hRu x hxV hp hin
-    (exists_firstOrderInward_image_of_depthSeparated V R x hxV hp hin hds hnd)
-
 /-- **Proposition 8.8 with a depth-separated `K′`.**  Let `M ⊆ V` be the
 middles at the view `u₀` (`R u₀ = r e_z`, `r > 0`), each over a silhouette edge
 `[x i, x (i + 1)]` of the rest `K′`: `m = x i + s (x (i + 1) − x i) + δ u₀`,

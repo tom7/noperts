@@ -177,7 +177,6 @@ theorem sc_14' (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hR0 
   have := nonneg_of_mul_nonneg_right h2 hd0
   linarith
 
-
 /-- (11) for all `v > 0` (no hypothesis relating `p` and `v`): `Q - D L > 0` on `(0, d0]`. -/
 theorem sc_11e (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0)
     (hR0 : 0 ≤ R0) (hκ : 0 ≤ κ) (hl1 : lam < 1) (hl0 : 0 < lam) (hhη : h ≤ 1 - lam)
@@ -248,7 +247,6 @@ theorem gaps_eta (D5 D4 : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ : 0 �
     have hη1 : (1 - lam) * B0 < B0 := by linarith only [mul_pos hl0 hB]
     linarith only [q2, hη1, mul_le_mul_of_nonneg_right hu1 hB.le]
   exact ⟨g1, c5Q.trans cB, c5Q.trans_le cQ⟩
-
 
 /-- `Q + u L > 0` (A89 1c, last display of (12)): `z5 - z0 = F4 DD F5 (Q + u L)`. -/
 theorem QuL_pos101b (hp : 0 < p) (hκm : κ < m) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0)
@@ -447,47 +445,6 @@ theorem vec5_c (c : WCtx x F s t) : x 5 - x 2 = WallEdges.F5 x • WallEdges.Wv 
   have W := A54.wd_of A54.psiPos c.N
   rw [WallEdges.id3 F W.H.hhp W.H.hwall]; simp
 
-/-- `z5 - z2 = F4 * DD * F5 (Q - D5 L)` at `M`; `z6 - z2 = F4 DD B0`; `z4 - z2 = F4 DD F4 (Q - D4 L + R B0)` -/
-theorem bridge52_c (c : WCtx x F s t) :
-    ⟪x 5 - x 2, x 4 - x 0⟫ = WallEdges.F4 x * DD x * (WallEdges.F5 x * ((sdOf x).Q - (sdOf x).D5 * (sdOf x).L)) := by
-  have W := A54.wd_of A54.psiPos c.N
-  have hF4 := (WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC).ne'
-  have hF5 := (WallEdges.F5_pos F W.H.hhp).ne'
-  have hD := (DD_pos F).ne'
-  rw [vec5_c c, vecM_c c, gI F, dlt_zero_c c]
-  have hc : chi x = th x * DD x := by unfold th; field_simp
-  simp only [sdOf, enV4, enKa, A54.D5, en_AA F, hc]
-  field_simp
-  ring
-
-theorem bridge62_c (c : WCtx x F s t) :
-    ⟪x 6 - x 2, x 4 - x 0⟫ = WallEdges.F4 x * DD x * (sdOf x).B0 := by
-  have W := A54.wd_of A54.psiPos c.N
-  have hF4 := (WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC).ne'
-  have hD := (DD_pos F).ne'
-  rw [vec6, vecM_c c, gI F, dlt_zero_c c]
-  have hc : chi x = th x * DD x := by unfold th; field_simp
-  simp only [sdOf, enV4, enKa, hc]
-  field_simp
-  ring
-
-theorem bridge42_c (c : WCtx x F s t) :
-    ⟪x 4 - x 2, x 4 - x 0⟫ = WallEdges.F4 x * DD x *
-      (WallEdges.F4 x * ((sdOf x).Q - (sdOf x).D4 * (sdOf x).L + (sdOf x).R * (sdOf x).B0)) := by
-  have W := A54.wd_of A54.psiPos c.N
-  have hF4 := (WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC).ne'
-  have hD := (DD_pos F).ne'
-  rw [vec4_c c, vecM_c c, gI F, dlt_zero_c c]
-  have hc : chi x = th x * DD x := by unfold th; field_simp
-  simp only [sdOf, enV4, enKa, A54.D4, enRR, en_AA F, hc]
-  field_simp
-  ring
-theorem F5_eq_c (c : WCtx x F s t) : WallEdges.F5 x = 1 / ((sdOf x).u + (sdOf x).D5) := by
-  have W := A54.wd_of A54.psiPos c.N
-  have hF := (WallEdges.F5_pos F W.H.hhp).ne'
-  simp only [sdOf, enU, A54.D5]
-  field_simp
-  ring
 theorem F4_eq_c (c : WCtx x F s t) : WallEdges.F4 x = 1 / ((sdOf x).v + (sdOf x).D4) := by
   have W := A54.wd_of A54.psiPos c.N
   have hF := (WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC).ne'
@@ -1071,9 +1028,6 @@ theorem s_lt_of_t_ge' (c : WCtx x F s t) (ht : 1 ≤ t) : s < 1 := by
 theorem t_lt_of_s_ge (c : WCtx x F s t) (hs : 1 ≤ s) : t < 1 := by
   by_contra ht; push Not at ht
   exact absurd (s_lt_of_t_ge' c ht) (not_lt.2 hs)
-
-/-- A94 1b: `t >= 1` forces `s < 1`. -/
-theorem s_lt_of_t_ge (c : WCtx x F s t) (ht : 1 ≤ t) : s < 1 := s_lt_of_t_ge' c ht
 
 /-! ## branch_s_ge (A92 sec. 1c, 2a, 2b), job a101f -/
 
@@ -1886,7 +1840,6 @@ theorem scD_vec_101k (c : WCtx x F s t) :
         (α * (K4 x + 1 - L4 x)) • (x 6 - x 2) := by rw [c1, c2, c3]
     _ = _ := by module
 
-
 theorem facM6_101k (c : WCtx x F s t) (ht1 : t < 1) : 0 < ⟪F.N 6, x 4 - x 0⟫ := by
   have hCR := c.N.1
   have hs : 0 < s := hCR.2.2.2.2.1
@@ -1922,7 +1875,6 @@ theorem scD_n6_101k (c : WCtx x F s t) (ht : t < 1) : 0 < C5 x (ys F) := by
   have e2 : ys F * ((-⟪F.N 6, x 6 - x 2⟫) * (enR0 F (th x) * lam x + lam x / D5 x - th x)) =
       (-⟪F.N 6, x 6 - x 2⟫) * (ys F * (enR0 F (th x) * lam x + lam x / D5 x - th x)) := by ring
   linarith
-
 
 theorem D5_le_101k (c : WCtx x F s t) (ht : t < 1) : 0 < (sdOf x).D5 ∧ (sdOf x).D5 ≤ (sdOf x).d0 := by
   have W := A54.wd_of A54.psiPos c.N
@@ -2057,7 +2009,6 @@ theorem Tdet36A_101k (F : S0xFac 9 s0x_S24 x) :
     rw [det3_cc E36 hB hnA]; ring
   rw [key]
   exact ⟨fun h => (mul_pos_iff_of_pos_right hdd2).1 h, fun h => mul_pos h hdd2⟩
-
 
 theorem L0facts_101k (c : WCtx x F s t) (hs : 1 ≤ s) :
     L0S101f x * (sdOf x).u < 1 ∧ (sdOf x).p * L0S101f x < 1 := by
@@ -2241,7 +2192,6 @@ theorem split_z6posS101f (c : WCtx x F s t) (hs : 1 ≤ s) (hz : 0 < z6endS101f 
     simp only [sdOf] at this
     linarith
 
-
 open Minimality.A90 (Tw Tw_eq nTw L0')
 
 /-! ## a101g: `t >= 1` helpers (A90 ports to `WCtx`) -/
@@ -2284,7 +2234,6 @@ theorem L0'_lt_g {S : SD} (a : ScA S) (b : A92.Reg2 S) (hk1 : S.R ≤ S.p + S.m)
     mul_le_mul_of_nonneg_right (by linarith) (by linarith [a.hmL])
   have h2 : 0 < (S.m - S.κ) * (S.p - (S.lam - S.m)) := mul_pos (by linarith [a.hκm]) (by linarith)
   nlinarith
-
 
 /-- `λ - m < p` from `A11.pq_pr_gt` -/
 theorem lam_sub_m_lt_p_g (c : WCtx x F s t) : (sdOf x).lam - (sdOf x).m < (sdOf x).p := by
@@ -2446,7 +2395,6 @@ theorem L0_pos_g (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x
   have hμ : (sdOf x).κ < (sdOf x).lam := lt_of_lt_of_le a.hκm a.hmL
   exact div_pos (lm_pos_g c hQ) (mul_pos a.hp (sub_pos.2 hμ))
 
-
 theorem L0'_lt_of_g (c : WCtx x F s t) : L0' (sdOf x) < 1 / (sdOf x).v :=
   L0'_lt_g (scA_of_c c) (reg2_of_c c) (sc10_k1_g c) (lam_sub_m_lt_p_g c)
 
@@ -2473,7 +2421,6 @@ theorem Lv_lt_g (c : WCtx x F s t) : L0' (sdOf x) * (sdOf x).v < 1 := by
   have b := reg2_of_c c
   have hv : 0 < (sdOf x).v := b.hv
   exact (lt_div_iff₀ hv).1 (L0'_lt_of_g c)
-
 
 /-- strict signs at `Tw L0`: n2 < 0, n3,n4,n6 < 0 (n4 = 0), n8 > 0 and depth gaps (15) `z6>z2`, `z3>z2`, `z4>z2`
 (uses `eq11` for the last). -/
@@ -2504,8 +2451,6 @@ theorem endpoint_signs_g (c : WCtx x F s t) (h1t : 1 ≤ t)
     exact mul_pos hD (by nlinarith [mul_nonneg hLp.le hQn, mul_pos hl0 hg])
   · rw [d4Tw_g c]
     exact mul_pos (mul_pos hD hF4) hG
-
-
 
 theorem split_z2pos_g (c : WCtx x F s t) (h1t : 1 ≤ t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) (hG : 0 < G4 (sdOf x))
@@ -2565,8 +2510,6 @@ theorem split_z2pos_g (c : WCtx x F s t) (h1t : 1 ≤ t)
   · rw [hq3]; linarith
   · rw [ha4, hb4, hp3, hq3]
     nlinarith [hLc, key]
-
-
 
 theorem z2Tw_g (c : WCtx x F s t) (L : ℝ) :
     ((sdOf x).p + (sdOf x).m + (sdOf x).h) * ⟪x 2 - x 1, Tw x L⟫ =
@@ -2941,7 +2884,6 @@ noncomputable def D101g (x : Fin 7 → ℝ³) : ℝ :=
 section a101j
 open Minimality.A89 Minimality.A90 Minimality.A91
 
-
 set_option maxHeartbeats 1600000 in
 open Minimality.WallEdges in
 theorem sc_c13_g (c : WCtx x F s t) : (1 - th x) * enD0 x ≤ mm x ∧
@@ -3056,7 +2998,6 @@ theorem sc_c13_g (c : WCtx x F s t) : (1 - th x) * enD0 x ≤ mm x ∧
       rw [e2]; exact h1
     have := (mul_nonneg_iff_of_pos_left hLD).1 h2
     linarith
-
 
 structure Sc8c1J (S : SD) : Prop where
   c1 : (1 - S.θ) * S.d0 ≤ S.m
@@ -3245,8 +3186,6 @@ theorem z2TwJ (c : WCtx x F s t) (L : ℝ) :
   have hR0 : (sdOf x).R0 = (sdOf x).H - (sdOf x).θ := rfl
   have hθ : th x = (sdOf x).θ := rfl
   rw [hR0, hθ]; ring
-
-
 
 /-- `Tp(0,1) = C - A = Tw 0` -/
 theorem Tp_01J (x : Fin 7 → ℝ³) : Tp x (0, 1) = Tw x 0 := by
@@ -3663,7 +3602,6 @@ theorem endpoint_signs0_g (c : WCtx x F s t) (h1t : 1 ≤ t)
   have hLv := Lv_lt_g c
   exact ⟨n3Tw_g c hLv, n4Tw_g c _, n6Tw_g c h1t hLv, n2Tw_g c hLp.le⟩
 
-
 set_option maxHeartbeats 1600000 in
 /-- A92 (21): `D' < l' p θ` for `V <= U` (pure scalars). -/
 theorem fb21_g {p m h θ lam d0 R0 u v0 R Q D : ℝ} (hm : 0 < m)
@@ -3886,7 +3824,6 @@ theorem split12346nJ (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
     rw [hbase, d46R, hσ]; nlinarith [mul_pos (add_pos (mul_pos ha hy) (mul_pos hb hx)) hΔ2]
   · refine A50.row_mk3 _ _ _ _ σ 1 (dep := x 6 - x 2) (E := x 6 - x 4) (Or.inl (by linarith)) (Or.inl ?_)
     rw [hbase, d46R, hσ]; nlinarith [mul_pos (add_pos (mul_pos ha hy) (mul_pos hb hx)) hΔ2]
-
 
 /-! ## 3c: from strict depths at `T*` to a split -/
 
@@ -4325,7 +4262,6 @@ theorem d3sJ (p m h θ lam d0 R0 DD l xs e g3 QQ PP : ℝ) (hp : 0 < p) (hm : 0 
     rw [this]; exact mul_pos hZe hN
   exact (mul_pos_iff_of_pos_left hZ).1 ((mul_pos_iff_of_pos_left hden).1 hfin)
 
-
 /-- (16)+(17), `z3 > z2`: `w > -lam` at `T*`; zero-depth line monotonicity, `D4 h < p R`, (14), (18) -/
 theorem d3x_96J (c : WCtx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
@@ -4477,7 +4413,6 @@ theorem finish96J (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).D4 * (sdOf x
   obtain ⟨d3, d4, d6⟩ := depths96J c hD hQ hDb hBC hz2
   exact split_of_tstar96J c hQ h0 hBC hz2 n2 n3 n4 n6 d3 d4 d6
 
-
 theorem D_bound_g (c : WCtx x F s t) (ht : 1 ≤ t) (hL : ¬ Gen.LexAny F)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
  :
@@ -4512,7 +4447,6 @@ open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimalit
 open Minimality.A65 Minimality.A66 Minimality.A70 Minimality.A72 Minimality.A80 Minimality.A81
 open Minimality.A85 Minimality.A91 Minimality.A101q
 open Minimality.A54 Minimality.A57 Minimality.A47 Minimality.A83
-
 
 /-! ## a101q: wall S6, explicit point on `z6 = 0` (A109 sec. 2) -/
 
@@ -4658,7 +4592,6 @@ theorem n3Tq_101q (c : WCtx x F s t) (hs : 1 ≤ s) (hz : z6endS101f x ≤ 0) (h
   · push Not at hB
     nlinarith [mul_pos hxp (neg_pos.2 hB), mul_pos hl.1 (neg_pos.2 (show ⟪F.N 3, x 6 - x 1⟫ < 0 by linarith))]
 
-
 theorem n4Tq_101q (c : WCtx x F s t) (hs : 1 ≤ s) (hD : 0 < DS101f x) : ⟪F.N 4, Tq101q x⟫ < 0 := by
   have hl := lpos_lt1_101q c hs
   have hxp := xT_pos_101q c hs hD
@@ -4714,7 +4647,6 @@ theorem z2Tq_101q (c : WCtx x F s t) (hs : 1 ≤ s) (hD : 0 < DS101f x) : 0 < �
     nlinarith [mul_nonneg (neg_nonneg.2 hAB) hk.le, mul_nonneg (neg_nonneg.2 hAC) hX.le,
       mul_pos hl (sub_pos.2 hcs)]
   exact pos_of_mul_pos_right hz hk.le
-
 
 /-! ## a101r: z3, z5 at the explicit point `T` (A109 2b), pure-real cores -/
 
@@ -5134,7 +5066,6 @@ theorem g36Tq_101q (c : WCtx x F s t) (hs : 1 ≤ s) :
     simp only [sdOf] at this
     linarith
 
-
 /-- S6 (A109 sec. 2): lex levels `(T, -B, -A)` at the explicit point `T` of `z6 = 0`. -/
 theorem split_z6negS101f_q (c : WCtx x F s t) (hs : 1 ≤ s) (hz : z6endS101f x ≤ 0)
     (hD : 0 < DS101f x) (h13 : DS101f x ≤ (1 - (sdOf x).lam) * ((sdOf x).h / (sdOf x).d0 - (sdOf x).θ)) :
@@ -5193,7 +5124,6 @@ theorem split_z6negS101f_q (c : WCtx x F s t) (hs : 1 ≤ s) (hz : z6endS101f x 
     · exact Or.inl (by simp only [inner_sub_left] at z3 z6 ⊢; linarith)
     · exact Or.inl (by simp only [inner_sub_left] at z2 z6 ⊢; linarith)
 
-
 theorem split_z6negS101f (c : WCtx x F s t) (hs : 1 ≤ s) (hz : z6endS101f x ≤ 0)
     (hD : 0 < DS101f x) (h13 : DS101f x ≤ (1 - (sdOf x).lam) * ((sdOf x).h / (sdOf x).d0 - (sdOf x).θ)) :
     Gen.SplitAny F := split_z6negS101f_q c hs hz hD h13
@@ -5209,9 +5139,6 @@ theorem branch_s_ge (c : WCtx x F s t) (hs : 1 ≤ s) : Gen.SplitAny F := by
     by_cases hL : Gen.LexAny F
     · exact absurd hL c.N.1.2.1.1.2.2.2.1
     · exact split_z6negS101f c hs hz hD (D_boundS101f c hs hL hD)
-
-
-
 
 theorem branch_t_neg (c : WCtx x F s t) (ht : 1 ≤ t) (hz : z2end (sdOf x) ≤ 0)
     (hD : (sdOf x).D4 * (sdOf x).h ≤ (sdOf x).p * (sdOf x).R) : Gen.SplitAny F := by
@@ -5237,7 +5164,6 @@ structure Ctx2b101b (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) :
   ht : t < 1
 
 open Minimality.WallEdges (chi dlt lam F4 F5 L4 L5 K4 mm hh)
-
 
 /-! ported from A83 (they use only `N, R, d, χ`) -/
 
@@ -5794,7 +5720,6 @@ theorem scD_of_2_101b (c : Ctx2b101b x F s t) : ScD (sdOf x) := by
 
 /-! ## pure real algebra -/
 
-
 /-- (3) `Q <= u λ θ`, `Q <= η B0`, (6) `m u <= p d0 (R0 + σ)`.
 NEEDS: `A83.sc_q`, `sc10_k23` ported (they call `sc6_of`; use `reg2_of_101b`). -/
 theorem sc8q_2_101b (c : Ctx2b101b x F s t) : (sdOf x).Q ≤ (sdOf x).u * (sdOf x).lam * (sdOf x).θ ∧
@@ -5805,8 +5730,6 @@ theorem sc8q_2_101b (c : Ctx2b101b x F s t) : (sdOf x).Q ≤ (sdOf x).u * (sdOf 
 /-- tangent caps (8): `0 < D4, D5 <= d0`.  NEEDS: port of `A83.scD_of` (uses `A82.wallM_facings`, which needs `V > U`;
 the n6/n8 facings at `M` do not: re-derive from the quad relation, as in `wallM_facings`). -/
 theorem scD2_101b (c : Ctx2b101b x F s t) : ScD (sdOf x) := scD_of_2_101b c
-
-
 
 open Minimality.WallEdges in
 /-- `θ d0 <= h` (A57 `en_θd` without `StrictTan`: only `δ = 0`, `P > 0` and the OB1 signs) -/
@@ -5877,8 +5800,6 @@ theorem sc_θd_101b (c : Ctx2b101b x F s t) : th x * enD0 x ≤ WallEdges.hh x :
   have h5 : 0 ≤ hh x - th x * enD0 x := by
     by_contra hc; push Not at hc; nlinarith [mul_neg_of_pos_of_neg hl hc]
   linarith
-
-
 
 set_option maxHeartbeats 1600000 in
 open Minimality.WallEdges in
@@ -5995,7 +5916,6 @@ theorem sc_c13_101b (c : Ctx2b101b x F s t) : (1 - th x) * enD0 x ≤ mm x ∧
     have := (mul_nonneg_iff_of_pos_left hLD).1 h2
     linarith
 
-
 /-- (10), first cap: `R <= p + m` (proved from `A57.en_capR`) -/
 theorem sc10_k1_101b (c : Ctx2b101b x F s t) : (sdOf x).R ≤ (sdOf x).p + (sdOf x).m := by
   have W := A54.wd_of A54.psiPos c.N
@@ -6009,8 +5929,6 @@ theorem sc10_k1_101b (c : Ctx2b101b x F s t) : (sdOf x).R ≤ (sdOf x).p + (sdOf
   have hh := W.H.hhp
   show enRR x ≤ pp x + WallEdges.mm x
   nlinarith [mul_nonneg hR.le hμ0, mul_nonneg hh.le hμ0]
-
-
 
 theorem sc10_k4k12_101b (c : Ctx2b101b x F s t) : (sdOf x).h * (sdOf x).R ≤ (sdOf x).p * (sdOf x).d0 * ((sdOf x).R0 + (sdOf x).θ) ∧
     (sdOf x).θ * (sdOf x).R ≤ (sdOf x).p * (sdOf x).H := by
@@ -6065,7 +5983,6 @@ theorem sc10_k4k12_101b (c : Ctx2b101b x F s t) : (sdOf x).h * (sdOf x).R ≤ (s
     apply le_of_mul_le_mul_right _ hd0
     linarith [mul_le_mul_of_nonneg_right hθd hR.le, hk4]
 
-
 /-! ## 3b. `s, t < 1`, `a <= 1` -/
 
 /-- context of 3b with `V < U` -/
@@ -6118,9 +6035,6 @@ theorem vu_p_le_one (c : WCtx x F s t) (ha : oblX0 x 4 ≤ 1)
   have := (vu_uv1 c hVU).2
   show A54.pp x ≤ 1
   linarith
-
-
-
 
 theorem ctx2b_of_w3_101b (c : W3 x F s t) : Ctx2b101b x F s t :=
   ⟨c.c.N, c.c.C, c.c.R, c.c.d, c.c.χ, c.c.hV, c.hs, c.ht⟩
@@ -6283,12 +6197,7 @@ theorem z21_nonneg_101b (c : W3 x F s t) : 0 ≤ ⟪x 2 - x 1, x 4 - x 0⟫ := b
     mul_nonneg hX6.le (sub_nonneg.2 hμX'), mul_nonneg hX6.le (show 0 ≤ mu012 x * ⟪x 2 - x 1, x 2 - x 1⟫ + ⟪x 2 - x 1, x 6 - x 1⟫ by linarith),
     mul_nonneg hX6.le hμ0, mul_nonneg (mul_nonneg hX6.le hμ0) hX.le]
 
-/-- `z2(M) >= 0` in the frame of `x1`: `<x2 - x1, M> >= 0` (the old statement `0 <= zM x 2` had absolute depth, which
-is not translation invariant; A89's `z2` is `<x2 - x1, M>` with `x1` at the origin). -/
-theorem z2M_nonneg (c : W3 x F s t) : 0 ≤ ⟪x 2 - x 1, x 4 - x 0⟫ := z21_nonneg_101b c
-
 open Minimality.A82 (a82_ab a82_repM a82_repN a82_key)
-
 
 /-- **Stage 1a**: the facings at `M = x4 - x0` and the positivity of `xs = 1 - a, y = b, f = c`. -/
 theorem wallM_facings_101b (h : A54.N2Hyp x F s t) (ha : oblX0 x 4 < 1) (ht1 : t < 1) :
@@ -6307,8 +6216,6 @@ theorem wallM_facings_101b (h : A54.N2Hyp x F s t) (ha : oblX0 x 4 < 1) (ht1 : t
     by_contra hc; push Not at hc
     nlinarith [mul_nonneg hs.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 ht1) (neg_pos.2 hn)]
   · rw [F.inner_sub, F.zero 8 4 (by decide)]; linarith [F.neg 8 0 (by decide)]
-
-
 
 /-- **Stage 1b**: the four determinant rows `g25, g53, g34, g46` at `M`, in the form `splitMA` needs. -/
 theorem wallM_dets_101b (h : A54.N2Hyp x F s t)
@@ -6363,7 +6270,6 @@ theorem wallM_dets_101b (h : A54.N2Hyp x F s t)
   · rw [a82_key F h64]
     have e : oblX2 x 4 * (-(oblX0 x 4)) + (1 - oblX0 x 4) * (-(oblX2 x 4)) = -oblX2 x 4 := by ring
     rw [e]; nlinarith [mul_pos hΔ hb]
-
 
 /-- `c e - b f > 0` for `x4 = (a, b, c)`, `x5 = (d, e, f)` (A89 2b (i): `(h + R)(m + u) > h (m - κ)` via (1)). -/
 theorem ce_bf_pos_101b (c : Ctx2b101b x F s t) : oblX2 x 4 * oblX6 x 5 < oblX6 x 4 * oblX2 x 5 := by
@@ -6500,7 +6406,6 @@ theorem M_gaps_101d (c : W3w101d x F s t) (hp : (1 - (sdOf x).lam) * (sdOf x).v 
   have hA : 0 < ⟪x 4, x 4 - x 0⟫ - ⟪x 5, x 4 - x 0⟫ := by linarith
   nlinarith [mul_pos hs hA, mul_pos (sub_pos.2 hst) h50]
 
-
 /-- `<x2 - x1, M> >= 0` (A89 2b first paragraph: 012 cap, `μ >= k / X`; A83 `z21_pos` with `a <= 1`). -/
 theorem z21_nonneg_101d (c : W3w101d x F s t) : 0 ≤ ⟪x 2 - x 1, x 4 - x 0⟫ := by
   have W := A54.wd_of A54.psiPos c.c.N
@@ -6547,7 +6452,6 @@ theorem z21_nonneg_101d (c : W3w101d x F s t) : 0 ≤ ⟪x 2 - x 1, x 4 - x 0⟫
   nlinarith [mul_nonneg (sub_nonneg.2 hx0) i1, mul_nonneg (sub_nonneg.2 hx0) hX.le,
     mul_nonneg hX6.le (sub_nonneg.2 hμX'), mul_nonneg hX6.le (show 0 ≤ mu012 x * ⟪x 2 - x 1, x 2 - x 1⟫ + ⟪x 2 - x 1, x 6 - x 1⟫ by linarith),
     mul_nonneg hX6.le hμ0, mul_nonneg (mul_nonneg hX6.le hμ0) hX.le]
-
 
 /-- `N3 . M = 0` in the oblique frame -/
 theorem eM_101d (F : S0xFac 9 s0x_S24 x) :
@@ -6968,7 +6872,6 @@ theorem vu_p_one_gt (c : WCtx x F s t) (hs : s < 1) (ht : t < 1) (ha : oblX0 x 4
     (hVU : ⟪F.N 3, x 6 - x 2⟫ = 0) (hp : (sdOf x).p = 1) (he : oblX2 x 3 < oblX2 x 5) :
     Gen.SplitAny F :=
   split_V0_101d ⟨c, hs, ht, ha⟩ (vu_hp_101d c hs ht hVU) (vu_V0_101d c hVU hp) he
-
 
 /-! ## The rim `1-2-5-0-4-6` (base `16`, corner `4`), up facets `{3,5,6,7,8}` -/
 
@@ -7505,7 +7408,6 @@ theorem split_Vneg_tie_ne (c : W3 x F s t) (hp : (1 - (sdOf x).lam) * (sdOf x).v
       exact h
     · exact ll_of_lt h53
 
-
 /-! ## a101l GAP 3: `V = U`, `p = 1`, `e <= q` -/
 
 theorem vu_basic_101l (c : WCtx x F s t) (hVU : ⟪F.N 3, x 6 - x 2⟫ = 0) (hp : (sdOf x).p = 1) :
@@ -7748,7 +7650,6 @@ theorem guards_101l (c : WCtx x F s t)
     rw [inner_sub_left] at this; linarith
   exact ⟨hG0, hG1, h02, hz'⟩
 
-
 theorem caseBigJ_101l (c : WCtx x F s t) (hJ : A59.J8 (Sym.sym24 F) < 0)
     (hQ : (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam) < (sdOf x).Q) : False := by
   obtain ⟨hCR, hq, hr, -, -, -, -, -, hE⟩ := c.N
@@ -7926,7 +7827,6 @@ theorem vu_p_one_le_Q_g (c : WCtx x F s t)
     (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam) := by
   by_contra hQ; push Not at hQ
   exact gap3_101l c hVU hp he hQ
-
 
 /-! ## a101p: GAP 4 (A109 sec. 1) -- sign table, step 1b (6): `J8 >= 0` -/
 
@@ -8180,8 +8080,6 @@ theorem endpoint_signs_101s (c : WCtx x F s t) (hn6le : ⟪F.N 6, Tw x (L0' (sdO
     exact mul_pos hD (by nlinarith [mul_nonneg hLp.le hQn, mul_pos hl0 hg])
   · rw [d4Tw_g c]
     exact mul_pos (mul_pos hD hF4) hG
-
-
 
 theorem split_z2pos_101s (c : WCtx x F s t) (hn6le : ⟪F.N 6, Tw x (L0' (sdOf x))⟫ ≤ 0) (hA4 : 0 ≤ ⟪F.N 4, x 0 - x 1⟫) (hA6 : 0 < ⟪F.N 6, x 0 - x 1⟫)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) (hG : 0 < G4 (sdOf x))
@@ -8947,7 +8845,6 @@ theorem resRefl6_of (h : ResRefl7) : A92.ResRefl6 := by
       rcases hV.lt_or_eq with hlt | heq
       · exact w3_split h ⟨c, hs, ht, ha, hlt⟩
       · exact vu_split c hs ht ha heq
-
 
 /-! ## 101h: claim 5 (stratum (ii), `V < 0`, `z4 = z6` at `M`, `(x4 - x6).N = 0`) -/
 

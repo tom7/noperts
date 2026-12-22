@@ -39,30 +39,6 @@ theorem rimM0625_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (hok : pairsRU 4 prs = true) : Gen.LexAny F :=
   gen_closer F rimM0625 (by norm_num) rimM0625_inj _ _ rimM0625_cyc b d e hU hD prs h hok
 
-/-- (6): `b4 > 0` branch: `0 < 5 < 2` at `M` (strict depths). -/
-theorem close6 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
-    (hU : ∀ t ∈ ({3, 4, 6, 7, 8} : Finset (Fin 9)), LexPos3 ⟪F.N t, b⟫ ⟪F.N t, d⟫ ⟪F.N t, e⟫)
-    (hD : ∀ t ∈ ({0, 1, 2, 5} : Finset (Fin 9)), LexPos3 (-⟪F.N t, b⟫) (-⟪F.N t, d⟫) (-⟪F.N t, e⟫))
-    (h05 : ⟪x 0, b⟫ < ⟪x 5, b⟫) (h52 : ⟪x 5, b⟫ < ⟪x 2, b⟫) : Gen.LexAny F := by
-  refine rimM0625_closer F b d e hU hD [(0, 3), (3, 2)] ?_ (by decide)
-  intro p hp
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
-  rcases hp with rfl | rfl
-  · exact ll_of_lt h05
-  · exact ll_of_lt h52
-
-/-- (7): `5 < 0 < 6` at `M`. -/
-theorem close7 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
-    (hU : ∀ t ∈ ({3, 4, 6, 7, 8} : Finset (Fin 9)), LexPos3 ⟪F.N t, b⟫ ⟪F.N t, d⟫ ⟪F.N t, e⟫)
-    (hD : ∀ t ∈ ({0, 1, 2, 5} : Finset (Fin 9)), LexPos3 (-⟪F.N t, b⟫) (-⟪F.N t, d⟫) (-⟪F.N t, e⟫))
-    (h50 : ⟪x 5, b⟫ < ⟪x 0, b⟫) (h06 : ⟪x 0, b⟫ < ⟪x 6, b⟫) : Gen.LexAny F := by
-  refine rimM0625_closer F b d e hU hD [(3, 0), (0, 1)] ?_ (by decide)
-  intro p hp
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
-  rcases hp with rfl | rfl
-  · exact ll_of_lt h50
-  · exact ll_of_lt h06
-
 /-! ## (B) section 2c: `q < 1`, `t >= 1` is impossible -/
 
 section common

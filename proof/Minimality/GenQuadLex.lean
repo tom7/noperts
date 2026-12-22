@@ -119,14 +119,10 @@ theorem frontOf_lex {p q r s v b d1 d2 : ℝ³} (h : FrontOf p q r s v)
   · linear_combination -k1
   · linear_combination -k2
 
-
 /-! ### Lexicographic sign conditions and the tilt `b + ε d1` -/
 
 /-- `0 < A + ε B` for the small tilts `ε > 0`: `A > 0`, or `A = 0` and `B > 0`. -/
 def Pos2 (A B : ℝ) : Prop := 0 < A ∨ (A = 0 ∧ 0 < B)
-
-/-- `0 ≤ A + ε B` for the small tilts `ε > 0`: `A > 0`, or `A = 0` and `B ≥ 0`. -/
-def Nn2 (A B : ℝ) : Prop := 0 < A ∨ (A = 0 ∧ 0 ≤ B)
 
 theorem ev_pos {A B : ℝ} (h : Pos2 A B) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < A + ε * B := by
   rcases h with hA | ⟨hA, hB⟩
@@ -138,58 +134,8 @@ theorem ev_pos {A B : ℝ} (h : Pos2 A B) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < 
     have : 0 < ε := hε
     rw [hA]; positivity
 
-theorem ev_nn {A B : ℝ} (h : Nn2 A B) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 ≤ A + ε * B := by
-  rcases h with hA | ⟨hA, hB⟩
-  · exact (ev_pos (Or.inl hA)).mono fun _ h => h.le
-  · filter_upwards [eventually_mem_nhdsWithin] with ε hε
-    have : 0 < ε := hε
-    rw [hA]; positivity
-
 theorem det3_tilt (u w b d : ℝ³) (ε : ℝ) :
     Split.det3 u w (b + ε • d) = Split.det3 u w b + ε * Split.det3 u w d := by
   simp only [Split.det3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
-
-/-- `FrontDet` read lexicographically on the pair (value at `b`, value at `d1`) for the four `det3` values that
-involve the view; the volume `det3 (p-q) (r-s) (s-q)` is view independent and stays an honest sign. -/
-def FrontDetLex (p q r s b d1 : ℝ³) : Prop :=
-  (Pos2 (Split.det3 (p - q) (r - s) b) (Split.det3 (p - q) (r - s) d1) ∧
-    Nn2 (Split.det3 (s - q) (r - s) b) (Split.det3 (s - q) (r - s) d1) ∧
-    Nn2 (Split.det3 (p - q) (r - s) b - Split.det3 (s - q) (r - s) b)
-      (Split.det3 (p - q) (r - s) d1 - Split.det3 (s - q) (r - s) d1) ∧
-    Nn2 (-Split.det3 (p - q) (s - q) b) (-Split.det3 (p - q) (s - q) d1) ∧
-    Nn2 (Split.det3 (p - q) (r - s) b + Split.det3 (p - q) (s - q) b)
-      (Split.det3 (p - q) (r - s) d1 + Split.det3 (p - q) (s - q) d1) ∧
-    Split.det3 (p - q) (r - s) (s - q) < 0) ∨
-  (Pos2 (-Split.det3 (p - q) (r - s) b) (-Split.det3 (p - q) (r - s) d1) ∧
-    Nn2 (-Split.det3 (s - q) (r - s) b) (-Split.det3 (s - q) (r - s) d1) ∧
-    Nn2 (Split.det3 (s - q) (r - s) b - Split.det3 (p - q) (r - s) b)
-      (Split.det3 (s - q) (r - s) d1 - Split.det3 (p - q) (r - s) d1) ∧
-    Nn2 (Split.det3 (p - q) (s - q) b) (Split.det3 (p - q) (s - q) d1) ∧
-    Nn2 (-Split.det3 (p - q) (s - q) b - Split.det3 (p - q) (r - s) b)
-      (-Split.det3 (p - q) (s - q) d1 - Split.det3 (p - q) (r - s) d1) ∧
-    0 < Split.det3 (p - q) (r - s) (s - q))
-
-theorem frontDet_tilt {p q r s b d1 : ℝ³} (h : FrontDetLex p q r s b d1) :
-    ∀ᶠ ε in 𝓝[>] (0 : ℝ), FrontDet p q r s (b + ε • d1) := by
-  unfold FrontDet
-  rcases h with ⟨h1, h2, h3, h4, h5, h6⟩ | ⟨h1, h2, h3, h4, h5, h6⟩
-  · filter_upwards [ev_pos h1, ev_nn h2, ev_nn h3, ev_nn h4, ev_nn h5] with ε e1 e2 e3 e4 e5
-    left
-    simp only [det3_tilt] at *
-    refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, h6⟩
-  · filter_upwards [ev_pos h1, ev_nn h2, ev_nn h3, ev_nn h4, ev_nn h5] with ε e1 e2 e3 e4 e5
-    right
-    simp only [det3_tilt] at *
-    refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, h6⟩
-
-/-- **Lex front lemma from determinant signs.** Lexicographic signs of the four `det3` values at `(b, d1)` give the
-clause of the quadruple at `(b, d1, d2)` for every `d2` (no third level is used). -/
-theorem lexClause_of_frontDetLex {p q r s b d1 : ℝ³} (d2 : ℝ³) (hb : b ≠ 0)
-    (h : FrontDetLex p q r s b d1) : LexClause p q r s b d1 d2 := by
-  have hbb : 0 < ⟪b, b⟫ := real_inner_self_pos.mpr hb
-  have hpos : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ⟪b, b⟫ + ε * ⟪d1, b⟫ := ev_pos (Or.inl hbb)
-  obtain ⟨ε, h1, h2⟩ := ((frontDet_tilt h).and hpos).exists
-  refine frontOf_lex (v := b + ε • d1) h1.frontOf (Or.inl ?_)
-  simpa only [inner_add_left, inner_smul_left, conj_trivial] using h2
 
 end Minimality.GenQuad

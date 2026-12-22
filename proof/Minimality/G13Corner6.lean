@@ -436,16 +436,6 @@ def RN7m13_6 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
 /-- **`RH4Rem6`**: `RH4Rem` minus the `t26` good set (view R1 of A387 section 2a). -/
 def RH4Rem6 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop := RH4Rem x F ∧ ¬ T26Good x
 
-/-- **`RN7m13_5` reduces to strict half B.** -/
-theorem rn7m13_6_halfB {F : S0xFac 9 s0x_S24 x} (hh : RN7m13_6 x F) (hb7 : 0 < ⟪F.N 7, -F.N 0⟫)
-    (h4W : ⟪F.N 4, V025v x F⟫ < 0) (h3W : 0 < ⟪F.N 3, V025v x F⟫)
-    (hz43 : ⟪x 4 - x 3, V025v x F⟫ < 0) : ⟪x 4 - x 0, V025v x F⟫ ≤ 0 := by
-  by_contra hc
-  push Not at hc
-  rcases rn7m13_5_split hh.1 hb7 h4W h3W hz43 with h | h
-  · linarith
-  · exact hh.2.1 ⟨hb7, h4W, h3W, h, hc, hz43⟩
-
 /-- **`B1LCorner6`**: `RN7m13_6 ∨ RH4Rem6`. -/
 def B1LCorner6 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop := RN7m13_6 x F ∨ RH4Rem6 x F
 

@@ -329,83 +329,12 @@ theorem slice_vertex_lemma {n : ℕ} (V : Fin n → Matrix (Fin 3) (Fin 3) ℝ)
     (by simp) mu hmu_nonneg (fun i hi => absurd (Finset.mem_univ i) hi)
     ⟨i₀, Finset.mem_univ i₀, hi₀⟩
 
-/-- Counterexample showing `(SLICE-VERTEX LEMMA)` fails without `(BOUNDED)`:
-for `n = 4`, `V₀ = diag(1,0,0), V₁ = diag(0,1,0), V₂ = diag(0,0,1), V₃ = !![-1,0,0; 0,-1,0; 0,0,-1]`
-with `c = ![1,1,1]`, `Psi(G) := if G *ᵥ c = 0 then G 0 0 - 2 else 1` is affine on every depth slice
-and `> 0` on every `≤ 3`-supported nonzero `nu ≥ 0`, yet `Psi (∑ i, 1 • V i) = -2 < 0`. -/
-theorem slice_vertex_unbounded_counterexample :
-    let V : Fin 4 → Matrix (Fin 3) (Fin 3) ℝ :=
-      ![ !![1, 0, 0; 0, 0, 0; 0, 0, 0],
-         !![0, 0, 0; 0, 1, 0; 0, 0, 0],
-         !![0, 0, 0; 0, 0, 0; 0, 0, 1],
-         !![-1, 0, 0; 0, -1, 0; 0, 0, -1] ]
-    let c : Fin 3 → ℝ := ![1, 1, 1]
-    let Psi : Matrix (Fin 3) (Fin 3) ℝ → ℝ :=
-      fun G => if G *ᵥ c = 0 then G 0 0 - 2 else 1
-    (∀ G G' : Matrix (Fin 3) (Fin 3) ℝ, G *ᵥ c = G' *ᵥ c →
-      ∀ t : ℝ, Psi ((1 - t) • G + t • G') = (1 - t) * Psi G + t * Psi G') ∧
-    (∀ S : Finset (Fin 4), S.card ≤ 3 →
-      ∀ nu : Fin 4 → ℝ, (∀ i, 0 ≤ nu i) → (∀ i, i ∉ S → nu i = 0) →
-      (∃ i ∈ S, 0 < nu i) → 0 < Psi (∑ i, nu i • V i)) ∧
-    ¬ (0 < Psi (∑ i, (1 : ℝ) • V i)) := by
-  intro V c Psi
-  refine ⟨?_, ?_, ?_⟩
-  · intro G G' hGG' t
-    have hGt : ((1 - t) • G + t • G') *ᵥ c = G *ᵥ c := by
-      simp only [Matrix.add_mulVec, Matrix.smul_mulVec, ← hGG']
-      ext i; simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
-    by_cases h0 : G *ᵥ c = 0
-    · have h0' : G' *ᵥ c = 0 := hGG'.symm.trans h0
-      have h0t : ((1 - t) • G + t • G') *ᵥ c = 0 := hGt.trans h0
-      simp only [Psi, ite_eq_left h0, ite_eq_left h0', ite_eq_left h0t,
-        Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
-      ring
-    · have h0' : G' *ᵥ c ≠ 0 := fun h => h0 (hGG'.trans h)
-      have h0t : ((1 - t) • G + t • G') *ᵥ c ≠ 0 := fun h => h0 (hGt.symm.trans h)
-      simp only [Psi, ite_eq_right h0, ite_eq_right h0', ite_eq_right h0t]
-      ring
-  · intro S hS nu hnu_nn hnu_supp ⟨i₀, hi₀, hnu₀⟩
-    have hne0 : (∑ i, nu i • V i) *ᵥ c ≠ 0 := by
-      intro hzero
-      have hcomp : ∀ k : Fin 3, ((∑ i, nu i • V i) *ᵥ c) k = 0 := fun k => congrFun hzero k
-      have hk0 := hcomp 0; have hk1 := hcomp 1; have hk2 := hcomp 2
-      dsimp only [V, c] at hk0 hk1 hk2
-      simp only [Fin.sum_univ_four,
-        Matrix.mulVec, dotProduct_fin3,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-        Fin.isValue] at hk0 hk1 hk2
-      norm_num at hk0 hk1 hk2
-      have heq0 : nu 0 = nu 3 := by linarith
-      have heq1 : nu 1 = nu 3 := by linarith
-      have heq2 : nu 2 = nu 3 := by linarith
-      have h3_pos : 0 < nu 3 := by
-        rcases (by fin_cases i₀ <;> simp : i₀ = 0 ∨ i₀ = 1 ∨ i₀ = 2 ∨ i₀ = 3) with
-          rfl | rfl | rfl | rfl <;> linarith
-      have hmem : ∀ i : Fin 4, i ∈ S := fun i => by
-        by_contra hni
-        have := hnu_supp i hni
-        rcases (by fin_cases i <;> simp : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3) with
-          rfl | rfl | rfl | rfl <;> linarith
-      have h4 : S.card = 4 := by
-        rw [Finset.eq_univ_iff_forall.mpr hmem, Finset.card_univ, Fintype.card_fin]
-      omega
-    simp only [Psi, ite_eq_right hne0]
-    norm_num
-  · have h0 : (∑ i, (1 : ℝ) • V i) *ᵥ c = 0 := by
-      ext k; fin_cases k <;>
-        simp [V, c, Fin.sum_univ_four, Matrix.mulVec,
-          Matrix.vecHead, Matrix.vecTail]
-    dsimp only [Psi]
-    rw [ite_eq_left h0]
-    simp [Fin.sum_univ_four, V]
-
 /-! ### 2. `(A197 DEL-64-C2)` -/
 
 section FrameA197
 
 variable (a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ : ℝ)
 
-def vx0 : Fin 3 → ℝ := ![1, 0, 0]
 def vx2 : Fin 3 → ℝ := ![0, 1, 0]
 def vx6 : Fin 3 → ℝ := ![0, 0, 1]
 def vc : Fin 3 → ℝ := ![a₃, b₃ - 1, c₃]
@@ -413,187 +342,14 @@ def vx4 : Fin 3 → ℝ := ![a₄, b₄, c₄]
 def vx5 : Fin 3 → ℝ := ![a₅, b₅, c₅]
 
 def ve52 : Fin 3 → ℝ := vx2 - vx5 a₅ b₅ c₅
-def ve26 : Fin 3 → ℝ := vx6 - vx2
 def ve64 : Fin 3 → ℝ := vx4 a₄ b₄ c₄ - vx6
-def ve40 : Fin 3 → ℝ := vx0 - vx4 a₄ b₄ c₄
-
-def vn52 : Fin 3 → ℝ := cross3 (ve52 a₅ b₅ c₅) (vc a₃ b₃ c₃)
-def vn64 : Fin 3 → ℝ := cross3 (ve64 a₄ b₄ c₄) (vc a₃ b₃ c₃)
-def vn40 : Fin 3 → ℝ := cross3 (ve40 a₄ b₄ c₄) (vc a₃ b₃ c₃)
 
 def vz (G : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℝ) : ℝ :=
   x ⬝ᵥ (G *ᵥ vc a₃ b₃ c₃)
 
-/-- `(A197 DEL-64-C2)`:
-With `u₁ := n₅₂ × G(x₆ - x₂)`, `u₂ := n₆₄ × G e₆₄`, `u₃ := n₄₀ × G(x₆ - x₀)`,
-and `D₅₆₄₀ := det3 e₅₂ e₆₄ e₄₀`:
-`a₃ * det3 u₁ u₂ u₃` equals
-`-u₄ (z₄ - z₆)(z₀ - z₆) m₅₂ - beta (z₂ - z₆)(z₄ - z₆) m₄₀ + u₁ (z₂ - z₆)(z₀ - z₆) q₆₄ - a₃ (z₂ - z₆)(z₄ - z₆)(z₀ - z₆) D₅₆₄₀`
-(so `-det3 u₁ u₂ u₃` matches Carbon's `(DEL-64-C2)` RHS, while `Delta₆₄ · w_{C₂} = +alpha * gamma * gamma'' * det3 u₁ u₂ u₃` when `w_{C₂} = alpha (n₅₂ × G(x₂ - x₆))`!). -/
-theorem a197_del64_c2 {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G) :
-    let u1v := cross3 (vn52 a₃ b₃ c₃ a₅ b₅ c₅) (G *ᵥ (vx6 - vx2))
-    let u2v := cross3 (vn64 a₃ b₃ c₃ a₄ b₄ c₄) (G *ᵥ ve64 a₄ b₄ c₄)
-    let u3v := cross3 (vn40 a₃ b₃ c₃ a₄ b₄ c₄) (G *ᵥ (vx6 - vx0))
-    let m52 := (vx6 - vx2) ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)
-    let m40 := (vx0 - vx6) ⬝ᵥ (G *ᵥ ve40 a₄ b₄ c₄)
-    let q64 := ve64 a₄ b₄ c₄ ⬝ᵥ (G *ᵥ ve64 a₄ b₄ c₄)
-    let D5640 := Farkas3D.det3 (ve52 a₅ b₅ c₅) (ve64 a₄ b₄ c₄) (ve40 a₄ b₄ c₄)
-    let z0 := vz a₃ b₃ c₃ G vx0
-    let z2 := vz a₃ b₃ c₃ G vx2
-    let z4 := vz a₃ b₃ c₃ G (vx4 a₄ b₄ c₄)
-    let z6 := vz a₃ b₃ c₃ G vx6;
-    -(a₃ * Farkas3D.det3 u1v u2v u3v) =
-      lu4 a₃ b₃ c₃ a₄ b₄ c₄ * (z4 - z6) * (z0 - z6) * m52 +
-      lbeta a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ * (z2 - z6) * (z4 - z6) * m40 -
-      lu1 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ * (z2 - z6) * (z0 - z6) * q64 +
-      a₃ * (z2 - z6) * (z4 - z6) * (z0 - z6) * D5640 := by
-  intro u1v u2v u3v m52 m40 q64 D5640 z0 z2 z4 z6
-  have hG10 : G 1 0 = G 0 1 := by simpa using congrFun (congrFun hG 0) 1
-  have hG20 : G 2 0 = G 0 2 := by simpa using congrFun (congrFun hG 0) 2
-  have hG21 : G 2 1 = G 1 2 := by simpa using congrFun (congrFun hG 1) 2
-  have hlu1 : lu1 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ =
-      (vn40 a₃ b₃ c₃ a₄ b₄ c₄ 1 * vn52 a₃ b₃ c₃ a₅ b₅ c₅ 2 -
-       vn40 a₃ b₃ c₃ a₄ b₄ c₄ 2 * vn52 a₃ b₃ c₃ a₅ b₅ c₅ 1) := rfl
-  have hlu4 : lu4 a₃ b₃ c₃ a₄ b₄ c₄ =
-      (vn64 a₃ b₃ c₃ a₄ b₄ c₄ 1 * vn40 a₃ b₃ c₃ a₄ b₄ c₄ 2 -
-       vn64 a₃ b₃ c₃ a₄ b₄ c₄ 2 * vn40 a₃ b₃ c₃ a₄ b₄ c₄ 1) := rfl
-  have hlbeta : lbeta a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ =
-      (vn64 a₃ b₃ c₃ a₄ b₄ c₄ 1 * vn52 a₃ b₃ c₃ a₅ b₅ c₅ 2 -
-       vn64 a₃ b₃ c₃ a₄ b₄ c₄ 2 * vn52 a₃ b₃ c₃ a₅ b₅ c₅ 1) := rfl
-  have hu1_exp : u1v = m52 • vc a₃ b₃ c₃ - (z6 - z2) • ve52 a₅ b₅ c₅ := by
-    ext k; have hk : k = 0 ∨ k = 1 ∨ k = 2 := by fin_cases k <;> simp
-    rcases hk with rfl | rfl | rfl <;>
-      simp only [u1v, m52, z6, z2, vz, vn52, ve52, vc, vx2, vx5, vx6,
-        Matrix.mulVec, dotProduct_fin3, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
-        cross3_apply_0, cross3_apply_1, cross3_apply_2,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;>
-      rw [hG10, hG20, hG21] <;> ring
-  have hu2_exp : u2v = q64 • vc a₃ b₃ c₃ - (z4 - z6) • ve64 a₄ b₄ c₄ := by
-    ext k; have hk : k = 0 ∨ k = 1 ∨ k = 2 := by fin_cases k <;> simp
-    rcases hk with rfl | rfl | rfl <;>
-      simp only [u2v, q64, z4, z6, vz, vn64, ve64, vc, vx4, vx6,
-        Matrix.mulVec, dotProduct_fin3, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
-        cross3_apply_0, cross3_apply_1, cross3_apply_2,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;>
-      rw [hG10, hG20, hG21] <;> ring
-  have hu3_exp : u3v = (-m40) • vc a₃ b₃ c₃ + (z0 - z6) • ve40 a₄ b₄ c₄ := by
-    ext k; have hk : k = 0 ∨ k = 1 ∨ k = 2 := by fin_cases k <;> simp
-    rcases hk with rfl | rfl | rfl <;>
-      simp only [u3v, m40, z0, z6, vz, vn40, ve40, vc, vx0, vx4, vx6,
-        Matrix.mulVec, dotProduct_fin3, Pi.add_apply, Pi.sub_apply,
-        Pi.smul_apply, smul_eq_mul, cross3_apply_0, cross3_apply_1, cross3_apply_2,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;>
-      rw [hG10, hG20, hG21] <;> ring
-  have hd1 : a₃ * Farkas3D.det3 (vc a₃ b₃ c₃) (ve64 a₄ b₄ c₄) (ve40 a₄ b₄ c₄) =
-      lu4 a₃ b₃ c₃ a₄ b₄ c₄ := by
-    rw [hlu4]
-    simp only [Farkas3D.det3_eq, vn64, vn40, ve64, ve40, vc, vx0, vx4, vx6,
-      cross3_apply_1, cross3_apply_2,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    ring
-  have hd2 : a₃ * Farkas3D.det3 (ve52 a₅ b₅ c₅) (vc a₃ b₃ c₃) (ve40 a₄ b₄ c₄) =
-      lu1 a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅ := by
-    rw [hlu1]
-    simp only [Farkas3D.det3_eq, vn40, vn52, ve40, ve52, vc, vx0, vx2, vx4, vx5,
-      cross3_apply_1, cross3_apply_2,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    ring
-  have hd3 : a₃ * Farkas3D.det3 (ve52 a₅ b₅ c₅) (ve64 a₄ b₄ c₄) (vc a₃ b₃ c₃) =
-      -(lbeta a₃ b₃ c₃ a₄ b₄ c₄ a₅ b₅ c₅) := by
-    rw [hlbeta]
-    simp only [Farkas3D.det3_eq, vn64, vn52, ve64, ve52, vc, vx2, vx4, vx5, vx6,
-      cross3_apply_1, cross3_apply_2,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    ring
-  rw [hu1_exp, hu2_exp, hu3_exp]
-  have hexp : Farkas3D.det3 (m52 • vc a₃ b₃ c₃ - (z6 - z2) • ve52 a₅ b₅ c₅)
-      (q64 • vc a₃ b₃ c₃ - (z4 - z6) • ve64 a₄ b₄ c₄)
-      ((-m40) • vc a₃ b₃ c₃ + (z0 - z6) • ve40 a₄ b₄ c₄) =
-      m52 * (-(z4 - z6)) * (z0 - z6) *
-        Farkas3D.det3 (vc a₃ b₃ c₃) (ve64 a₄ b₄ c₄) (ve40 a₄ b₄ c₄) +
-      (-(z6 - z2)) * q64 * (z0 - z6) *
-        Farkas3D.det3 (ve52 a₅ b₅ c₅) (vc a₃ b₃ c₃) (ve40 a₄ b₄ c₄) +
-      (-(z6 - z2)) * (-(z4 - z6)) * (-m40) *
-        Farkas3D.det3 (ve52 a₅ b₅ c₅) (ve64 a₄ b₄ c₄) (vc a₃ b₃ c₃) +
-      (-(z6 - z2)) * (-(z4 - z6)) * (z0 - z6) * D5640 := by
-    simp only [D5640, Farkas3D.det3_eq, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-    ring
-  rw [hexp]
-  linear_combination
-    -(m52 * (-(z4 - z6)) * (z0 - z6)) * hd1 -
-    (-(z6 - z2) * q64 * (z0 - z6)) * hd2 -
-    (-(z6 - z2) * (-(z4 - z6)) * (-m40)) * hd3
-
 /-! ### 3. `(A197 B52 ANCHOR FAMILY)` -/
 
-/-- `(A197 B52 ANCHOR FAMILY)`:
-for any `q : Fin 3 → ℝ` with `q · c = 1` and `t := q · e₅₂`,
-`B₅₂(G) = F₁ (z₆ - z₂) + F₂ (z₅ - z₂)` where
-`F₁ = e₅₂ᵀ G e₅₂ + t (z₅ - z₂)` and `F₂ = (x₆ - x₂)ᵀ G e₅₂ - t (z₆ - z₂)`. -/
-theorem a197_b52_anchor_family (G : Matrix (Fin 3) (Fin 3) ℝ)
-    (q : Fin 3 → ℝ) (_hq : q ⬝ᵥ vc a₃ b₃ c₃ = 1) :
-    let t := q ⬝ᵥ ve52 a₅ b₅ c₅
-    let F1 := ve52 a₅ b₅ c₅ ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅) +
-      t * (vz a₃ b₃ c₃ G (vx5 a₅ b₅ c₅) - vz a₃ b₃ c₃ G vx2)
-    let F2 := (vx6 - vx2) ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅) -
-      t * (vz a₃ b₃ c₃ G vx6 - vz a₃ b₃ c₃ G vx2)
-    B52 a₃ b₃ c₃ a₅ b₅ c₅ G =
-      F1 * (vz a₃ b₃ c₃ G vx6 - vz a₃ b₃ c₃ G vx2) +
-      F2 * (vz a₃ b₃ c₃ G (vx5 a₅ b₅ c₅) - vz a₃ b₃ c₃ G vx2) := by
-  intro t F1 F2
-  have hB : B52 a₃ b₃ c₃ a₅ b₅ c₅ G =
-      (ve52 a₅ b₅ c₅ ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) *
-        (vz a₃ b₃ c₃ G vx6 - vz a₃ b₃ c₃ G vx2) +
-      ((vx6 - vx2) ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) *
-        (vz a₃ b₃ c₃ G (vx5 a₅ b₅ c₅) - vz a₃ b₃ c₃ G vx2) := rfl
-  rw [hB]
-  dsimp only [F1, F2]
-  ring
-
 /-! ### 4. `(A197 v52-OBSTRUCTION)` -/
-
-/-- `(A197 v52-OBSTRUCTION)`:
-for any `v₅₂`-trapezoid normal `sigma⁺ = v₅₂ × u` (`u : Fin 3 → ℝ`),
-with `w_{C₂} = alpha • (n₅₂ × G (x₂ - x₆))` and `v₅₂ = (e₅₂ᵀ G e₅₂) • c + (z₅ - z₂) • e₅₂`,
-`sigma⁺ ⬝ᵥ w_{C₂} = (alpha * (n₅₂ ⬝ᵥ u)) * B₅₂(G)`
-(exact multiple of `B₅₂(G)`, vanishing on `{B₅₂(G) = 0}`). -/
-theorem a197_v52_obstruction {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : Gᵀ = G)
-    (u : Fin 3 → ℝ) (alpha_c : ℝ) :
-    let v52 := (ve52 a₅ b₅ c₅ ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) • vc a₃ b₃ c₃ +
-      (vz a₃ b₃ c₃ G (vx5 a₅ b₅ c₅) - vz a₃ b₃ c₃ G vx2) • ve52 a₅ b₅ c₅
-    let wC2 := alpha_c • cross3 (vn52 a₃ b₃ c₃ a₅ b₅ c₅) (G *ᵥ (vx2 - vx6))
-    cross3 v52 u ⬝ᵥ wC2 =
-      (alpha_c * (vn52 a₃ b₃ c₃ a₅ b₅ c₅ ⬝ᵥ u)) * B52 a₃ b₃ c₃ a₅ b₅ c₅ G := by
-  intro v52 wC2
-  have hG10 : G 1 0 = G 0 1 := by simpa using congrFun (congrFun hG 0) 1
-  have hG20 : G 2 0 = G 0 2 := by simpa using congrFun (congrFun hG 0) 2
-  have hG21 : G 2 1 = G 1 2 := by simpa using congrFun (congrFun hG 1) 2
-  have hB : B52 a₃ b₃ c₃ a₅ b₅ c₅ G =
-      (ve52 a₅ b₅ c₅ ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) *
-        (vz a₃ b₃ c₃ G vx6 - vz a₃ b₃ c₃ G vx2) +
-      ((vx6 - vx2) ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) *
-        (vz a₃ b₃ c₃ G (vx5 a₅ b₅ c₅) - vz a₃ b₃ c₃ G vx2) := rfl
-  have hwC2 : wC2 = (-alpha_c) •
-      (((vx6 - vx2) ⬝ᵥ (G *ᵥ ve52 a₅ b₅ c₅)) • vc a₃ b₃ c₃ -
-       (vz a₃ b₃ c₃ G vx6 - vz a₃ b₃ c₃ G vx2) • ve52 a₅ b₅ c₅) := by
-    ext k; have hk : k = 0 ∨ k = 1 ∨ k = 2 := by fin_cases k <;> simp
-    rcases hk with rfl | rfl | rfl <;>
-      simp only [wC2, vz, vn52, ve52, vc, vx2, vx5, vx6,
-        Matrix.mulVec, dotProduct_fin3, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
-        cross3_apply_0, cross3_apply_1, cross3_apply_2,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;>
-      rw [hG10, hG20, hG21] <;> ring
-  have hcross : cross3 v52 wC2 = (-alpha_c * B52 a₃ b₃ c₃ a₅ b₅ c₅ G) • vn52 a₃ b₃ c₃ a₅ b₅ c₅ := by
-    rw [hwC2, hB]
-    ext k; have hk : k = 0 ∨ k = 1 ∨ k = 2 := by fin_cases k <;> simp
-    rcases hk with rfl | rfl | rfl <;>
-      simp only [v52, vn52, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
-        cross3_apply_0, cross3_apply_1, cross3_apply_2] <;>
-      ring
-  have hswap : cross3 v52 u ⬝ᵥ wC2 = -(cross3 v52 wC2 ⬝ᵥ u) := by
-    simp only [cross3_apply_0, cross3_apply_1, cross3_apply_2, dotProduct_fin3]; ring
-  rw [hswap, hcross, smul_dotProduct, smul_eq_mul]
-  ring
 
 end FrameA197
 

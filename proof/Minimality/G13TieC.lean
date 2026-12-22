@@ -716,8 +716,6 @@ theorem stepB_claims (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
         uni6_B _ o60 o02 o25 o43 o35
       exact stepB_rupert F B hb hN3 hτ hN8 hu7 hu6
 
-
-
 /-! ### 7. `G13TieC` -/
 
 theorem n8_v1t (F : S0xFac 9 s0x_S24 x) (τ : ℝ) :
@@ -812,7 +810,6 @@ theorem g13TieC'_proof : Minimality.G13Tie.G13TieC' := by
   have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
   have hCRm := coreRest_mirror hh.1 hR
   exact g13TieC_core (sym24 F) hCRm (fun h => hR (isRupert_of_comp_pi24 h)) hb
-
 
 /-! ### 8. Rims for `N4 < 0` (case 2A / 2C of A369) -/
 
@@ -1154,12 +1151,6 @@ theorem stepA_rupert (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
     · exact absurd (zv_zero hd h6.1 h6.2.1 h6.2.2) (n6_ne F)
   · exact absurd (zv_zero hd h8.1 h8.2.1 h8.2.2) (n8_ne F)
 
-/-- **Case 2A (A369, with `N3.V012 > 0`).** -/
-theorem case2A (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN7 : ⟪F.N 7, V012 x⟫ < 0) (hN3 : 0 < ⟪F.N 3, V012 x⟫)
-    (hh4 : h012 x 4 < 1) : IsRupert (univ.image x) :=
-  stepA_rupert F hCR one_pos (Or.inl (neg_pos.2 hN4)) hN7 hN3 hh4
-
 /-- **Case 2C (A369, HT294's R1 tie).** `N4.V012 = 0`, `N7.V012 ≤ 0`, `h4 < 1`: `IsRupert`
 (view with SMALL `τ`; `N3.V012 > 0` by `l1_n3_pos`, `N7.V012 < 0` from `p34`). -/
 theorem case2C (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -1179,62 +1170,5 @@ theorem case2C (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   rw [v1t, inner_add_right, real_inner_smul_right]; linarith
 
 /-! ### 12. The corner Props and the assembly -/
-
-/-- The part of `BoxL1b` that A369's V012-lex view does NOT close (see the report):
-`h4 = 1`; or `N4.V < 0` with `N7.V = 0` (case 2B); or `N4.V < 0`, `N7.V < 0`, `N3.V ≤ 0`. -/
-def B1LCorner (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  h012 x 4 = 1 ∨ (⟪F.N 4, V012 x⟫ < 0 ∧ ⟪F.N 7, V012 x⟫ = 0) ∨
-    (⟪F.N 4, V012 x⟫ < 0 ∧ ⟪F.N 7, V012 x⟫ < 0 ∧ ⟪F.N 3, V012 x⟫ ≤ 0)
-
-/-- **Open corner (left).** -/
-def G13TieB1L_open : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    BoxL1b x F → (H3_num x ≤ 0 ∨ H4_num x ≤ 0) → LC012Tie x F → B1LCorner x F →
-    G13b1 (x ∘ pi24) (sym24 F)
-
-/-- **Open corner (right, mirror).** -/
-def G13TieB1R_open : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    BoxR1b x F → (H3_num (x ∘ pi24) ≤ 0 ∨ H4_num (x ∘ pi24) ≤ 0) →
-    LC012Tie (x ∘ pi24) (sym24 F) → B1LCorner (x ∘ pi24) (sym24 F) → G13b1 x F
-
-theorem b1l_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hL1b : BoxL1b x F) (hc : ¬ B1LCorner x F) : False := by
-  obtain ⟨⟨hN4le, hN7le⟩, hnot⟩ := hL1b
-  have h4le := h4_le_one F hCR hnot
-  have hh4 : h012 x 4 < 1 := lt_of_le_of_ne h4le (fun h => hc (Or.inl h))
-  rcases hN4le.lt_or_eq with hN4 | hN4
-  · rcases hN7le.lt_or_eq with hN7 | hN7
-    · by_cases hN3 : 0 < ⟪F.N 3, V012 x⟫
-      · exact hR (case2A F hCR hN4 hN7 hN3 hh4)
-      · exact hc (Or.inr (Or.inr ⟨hN4, hN7, not_lt.mp hN3⟩))
-    · exact hc (Or.inr (Or.inl ⟨hN4, hN7⟩))
-  · exact hR (case2C F hCR hN4 hN7le hh4)
-
-theorem g13TieB1L_of_open (h : G13TieB1L_open) : Minimality.G13Tie.G13TieB1L := by
-  intro x F s t hh hbox hH ht
-  by_cases hc : B1LCorner x F
-  · exact h x F s t hh hbox hH ht hc
-  · exact (b1l_closed F hh.1 (fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)) hbox hc).elim
-
-theorem g13TieB1R_of_open (h : G13TieB1R_open) : Minimality.G13Tie.G13TieB1R := by
-  intro x F s t hh hbox hH ht
-  by_cases hc : B1LCorner (x ∘ pi24) (sym24 F)
-  · exact h x F s t hh hbox hH ht hc
-  · have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
-    exact (b1l_closed (sym24 F) (coreRest_mirror hh.1 hR)
-      (fun h => hR (isRupert_of_comp_pi24 h)) hbox hc).elim
-
-/-- **Assembly 3.**  `ChainTailG13_leaf2` from the restricted weak NoAlt / NoTwoMax5 inputs (`hP`, `hP'`)
-and the two open `B1` corner Props only; `G13TieC` / `G13TieC'` are proved. -/
-theorem chainTailG13_leaf2_of_props3
-    (hP : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-      G13b1 x F → (LC012Fail x F ∨ LC012Tie x F) → G13Props x F)
-    (hP' : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-      G13b1 (x ∘ pi24) (sym24 F) → (LC012Fail (x ∘ pi24) (sym24 F) ∨ LC012Tie (x ∘ pi24) (sym24 F)) →
-      G13Props (x ∘ pi24) (sym24 F))
-    (hL : G13TieB1L_open) (hR : G13TieB1R_open) : ChainTailG13_leaf2 :=
-  chainTailG13_leaf2_of_props2 hP hP' g13TieC_proof g13TieC'_proof (g13TieB1L_of_open hL)
-    (g13TieB1R_of_open hR)
 
 end Minimality.G13TieCProof

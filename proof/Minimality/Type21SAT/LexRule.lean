@@ -210,9 +210,6 @@ def lexOK (p : List Nat) (cl : List Lit) : Bool :=
     3 < L.length) &&
   dinDH d && cycChk pp L && altChk L cyc && coversF cl (lexLits e pp mask d ep zi cyc)
 
-/-- Epsilon is plus or minus one. -/
-theorem epR_sq (ep : Nat) : epR ep * epR ep = 1 := by unfold epR; split_ifs <;> norm_num
-
 /-- **The failure of a cycle, lex form.**  Four lexicographic weak inequalities of an alternation make `faill` true. -/
 theorem rho_failL_of (g : Geo) {e d ep : Nat} {cyc : List Nat} {t : Nat × Nat × Nat × Nat}
     (ht : t ∈ alts cyc) {p1 p2 q1 q2 : Nat} (hm : Mt t p1 p2 q1 q2)

@@ -20,13 +20,12 @@ open Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.ResidueR
   Minimality.T24.TailCerts Minimality.T24.Sym Minimality.TailSplit Minimality.TailK2Close
   Minimality.TailK2Wire Minimality.TailLam2Split Minimality.TailFlipFacet Minimality.OffBandWlog
   Minimality.CoverOB1 Minimality.HeadMirrorMid Minimality.T24.Corner Minimality.Frame Minimality.H21
-  Minimality.T24.Stmt Minimality.TailWire Minimality.T24.ChamberAssembly
-  Minimality.EdgeTilt Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.TailMirror Minimality.OpenSeven
-  Minimality.TailAssembly Minimality.T24.M4 Minimality.TailEVT
-  Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape Minimality.OffBandTies
-  Minimality.OffBandT2Guards Minimality.OffBandT2Rows Minimality.OffBandFreeRows
-  Minimality.TailR0Cells Minimality.HeadRowsC0234 Minimality.TailRowT0536
+  Minimality.T24.Stmt Minimality.TailWire Minimality.T24.ChamberAssembly Minimality.EdgeTilt
+  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
+  Minimality.MidAssembly Minimality.TailMirror Minimality.OpenSeven Minimality.T24.M4
+  Minimality.TailEVT Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape
+  Minimality.OffBandTies Minimality.OffBandT2Guards Minimality.OffBandT2Rows
+  Minimality.OffBandFreeRows Minimality.TailR0Cells Minimality.HeadRowsC0234 Minimality.TailRowT0536
 
 /-! ## Frame polynomials -/
 
@@ -187,65 +186,6 @@ theorem gm_of_mirror {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   unfold gmB
   nlinarith [hg']
 
-/-- **L8 row** on `Gamma_46 > 0`. -/
-theorem l8_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hA4 : 1 < Y 4 0 + Y 4 2)
-    (hs1 : 1 < s) (hde : 1 ≤ Y 5 0 + Y 5 1) (hgm : 0 < gmB Y)
-    (hdg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
-    (hσ : sigB Y s t = 0) (hG : 0 < gam46 Y)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
-    0 ≤ ((Eᵀ * E) *ᵥ (Y 3 - Y 4)) ⬝ᵥ ![Y 4 0 + Y 4 2 - 1, Y 4 1, 0] := by
-  obtain ⟨e30, e31, e32⟩ := x3coordsS H
-  have hY0 := H.hY0; have hY1 := H.hY1; have hY2 := H.hY2; have hY6 := H.hY6
-  have hr : 1 < Y 3 2 := by
-    by_contra hn
-    push Not at hn
-    unfold gmB at hgm
-    nlinarith [mul_nonneg (sub_nonneg.2 hn) (show 0 ≤ Y 5 0 + Y 5 1 - 1 by linarith),
-      mul_pos H.p52 (add_pos H.p30 H.p31)]
-  have hA4' : 0 < Y 4 0 + Y 4 2 - 1 := by linarith
-  have hdgY : dg Y < 0 := hdg
-  have hdB2 : dB2 Y < 0 := H.b2
-  have hdg' := hdg
-  have hb2 := H.b2
-  have hf1 := H.f1
-  have hd4 := H.d4
-  have he0 : 0 < dE0 Y := H.e0
-  have hσ' := hσ
-  have hG' := hG
-  have hr' := hr
-  unfold sigB at hσ'
-  unfold gam46 at hG'
-  exF at hdg' hb2 hf1 hd4
-  simp only [e30, e31, e32] at hG'
-  rw [e32] at hr'
-  have hp := H.p30
-  rw [e30] at hp
-  have hc : 1 < Y 4 2 := by
-    refine c_gt_one_of_gam (a := Y 4 0) (b := Y 4 1) (c := Y 4 2) (d := Y 5 0) (e := Y 5 1)
-      (f := Y 5 2) (s := s) (t := t) H.p40 H.p52 (by linarith) hp hr' (by linarith)
-      (by linarith) (by linarith) hσ' (by linarith)
-  have hr0 : 0 < Y 3 2 := H.p32
-  have hAW : Y 4 1 * Y 3 0 < (Y 4 0 + Y 4 2 - 1) * (Y 3 1 + Y 3 2 - 1) := by
-    rw [e30, e31, e32]
-    rw [e32] at hr0
-    nlinarith [mul_pos hA4' hr0, mul_pos H.p41 hr0]
-  have h42 : Y 4 2 * dg Y < Y 3 2 * (-dB2 Y) := by
-    have h1 := mul_pos H.p42 (neg_pos.2 hdgY)
-    have h2 := mul_pos H.p32 (neg_pos.2 hdB2)
-    nlinarith
-  have h52 : Y 5 2 * dg Y < Y 3 2 * ((-dB2 Y) - (-dB5 Y)) := by
-    unfold dg dB2 dB5
-    exG
-    linarith
-  have h41 : 0 < Y 4 2 * dE0 Y + Y 4 1 * (Y 3 2 - Y 4 2) := by
-    have h1 := mul_pos H.p42 he0
-    have h2 : Y 3 2 - Y 4 2 = (s - 1) * Y 4 2 + t * Y 5 2 := by rw [e32]; ring
-    have h3 := mul_pos H.p41 (show 0 < (s - 1) * Y 4 2 + t * Y 5 2 from
-      add_pos (mul_pos (sub_pos.2 hs1) H.p42) (mul_pos H.ht H.p52))
-    rw [h2]; linarith
-  exact c0234b_of_not_rupert H hA4' hc hAW h42 h52 h41 E hE hnot
-
 /-- Named (sampled 363 / 363, exact) facts for P4: `p < a`, `q d - p (e-1) > 0`, and three
 facet-sign literals at `u34 = Y3 - Y4` (`hx2, hx5, hx8` of `p4_of_not_rupert`). -/
 def P4N (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
@@ -343,18 +283,6 @@ theorem l5_of_T2 (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 
   exact row_of F hR fun E hE hn =>
     l5_Y C.facts C.hq1 C.hA4 hL (sigB_of_sigma F C.facts hσ) hG E hE hn
 
-/-- **L8 row** on `T2` with `Gamma_46 > 0`. -/
-theorem l8_of_T2 (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x ∘ pi24) < 0)
-    (hσ : sigma542 F = 0) (hG : 0 < gam46 (frameY x 1 0 2 6)) (hR : ¬ IsRupert (univ.image x)) :
-    0 ≤ pr (Gm x) (frameY x 1 0 2 6 3 - frameY x 1 0 2 6 4)
-      ![frameY x 1 0 2 6 4 0 + frameY x 1 0 2 6 4 2 - 1, frameY x 1 0 2 6 4 1, 0] := by
-  have C := tailCtx_of hdom hT
-  have hs1 := s_gt_one_T2 hdom hT hg' hσ
-  have hde := (Minimality.T24.chamber24_of_hole hdom).noCell.1.1
-  exact row_of F hR fun E hE hn =>
-    l8_Y C.facts C.hA4 hs1 hde (gm_of_mirror F C.facts hg') C.hg (sigB_of_sigma F C.facts hσ) hG
-      E hE hn
-
 theorem tau_of_T2 (hdom : CoreRestDomain x F s t) (hst : sigma542 F ≤ tau542 F)
     (hσ : sigma542 F = 0) : 0 ≤ tauB (frameY x 1 0 2 6) s t := by
   obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hdom
@@ -373,16 +301,6 @@ theorem l2_of_T2 (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x �
   exact row_of F hR fun E hE hn =>
     l2_Y C.facts C.hq1 C.hA4 hs1 (sigB_of_sigma F C.facts hσ) (tau_of_T2 hdom hst hσ) hN E hE hn
 
-/-- **P4 row** on `T2`; named guard `P4N`. -/
-theorem p4_of_T2 (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x ∘ pi24) < 0)
-    (hst : sigma542 F ≤ tau542 F) (hσ : sigma542 F = 0) (hN : P4N (frameY x 1 0 2 6))
-    (hR : ¬ IsRupert (univ.image x)) :
-    0 ≤ pr (Gm x) (sigS6 (frameY x 1 0 2 6)) (rayS6 (frameY x 1 0 2 6)) := by
-  have C := tailCtx_of hdom hT
-  have hs1 := s_gt_one_T2 hdom hT hg' hσ
-  exact row_of F hR fun E hE hn =>
-    p4_Y C.facts hs1 (sigB_of_sigma F C.facts hσ) (tau_of_T2 hdom hst hσ) C.hA4 hN E hE hn
-
 /-- The rows A, D1..D4, M4, R1, P36, R6, M5 of `t2_rows`. -/
 abbrev RowsAD (x : Fin 7 → ℝ³) : Prop :=
   let Y := frameY x 1 0 2 6
@@ -392,33 +310,6 @@ abbrev RowsAD (x : Fin 7 → ℝ³) : Prop :=
   (0 ≤ pr G (Y 0 - Y 2) (rA Y) ∧ 0 ≤ pr G (Y 3 - Y 2) (rA Y) ∧ 0 ≤ pr G (Y 0 - Y 4) (rA Y)) ∧
   (0 ≤ pr G (Y 0 - Y 6) (rho1 Y) ∧ 0 ≤ pr G (Y 3 - Y 6) (rho1 Y) ∧
     0 ≤ pr G (Y 3 - Y 6) (rho4 Y) ∧ 0 ≤ pr G (Y 0 - Y 5) (rho1 Y))
-
-/-- **Package.**  On the T2 hypotheses (those of `OffBandETieLow`, used part only) and the two
-named guard Props `P4N`, `L2N`: Rupert, or all rows, with the `Gamma_46` split. -/
-theorem t2_all_rows (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x)
-    (hLD : 0 ≤ LamD (Yf x)) (hg' : gdet (x ∘ pi24) < 0) (hst : sigma542 F ≤ tau542 F)
-    (hσ : sigma542 F = 0) (hP : P4N (frameY x 1 0 2 6)) (hQ : L2N (frameY x 1 0 2 6)) :
-    IsRupert (univ.image x) ∨
-      (RowsAD x ∧
-        0 ≤ pr (Gm x) (frameY x 1 0 2 6 3 - frameY x 1 0 2 6 5)
-          ![frameY x 1 0 2 6 5 0 + frameY x 1 0 2 6 5 1 - 1, 0, frameY x 1 0 2 6 5 2] ∧
-        ((gam46 (frameY x 1 0 2 6) < 0 ∧
-            0 ≤ pr (Gm x) (sigS5 (frameY x 1 0 2 6)) (rayS5 (frameY x 1 0 2 6))) ∨
-          (0 < gam46 (frameY x 1 0 2 6) ∧
-            0 ≤ pr (Gm x) (frameY x 1 0 2 6 3 - frameY x 1 0 2 6 4)
-              ![frameY x 1 0 2 6 4 0 + frameY x 1 0 2 6 4 2 - 1, frameY x 1 0 2 6 4 1, 0]) ∨
-          gam46 (frameY x 1 0 2 6) = 0) ∧
-        0 ≤ pr (Gm x) (sigS6 (frameY x 1 0 2 6)) (rayS6 (frameY x 1 0 2 6))) := by
-  by_cases hR : IsRupert (univ.image x)
-  · exact Or.inl hR
-  right
-  rcases t2_rows hdom hT hL hLD hg' with h | h
-  · exact absurd h hR
-  refine ⟨h, l2_of_T2 hdom hT hg' hst hσ hQ hR, ?_, p4_of_T2 hdom hT hg' hst hσ hP hR⟩
-  rcases lt_trichotomy (gam46 (frameY x 1 0 2 6)) 0 with hG | hG | hG
-  · exact Or.inl ⟨hG, l5_of_T2 hdom hT hL hσ hG hR⟩
-  · exact Or.inr (Or.inr hG)
-  · exact Or.inr (Or.inl ⟨hG, l8_of_T2 hdom hT hg' hσ hG hR⟩)
 
 end xlevel
 

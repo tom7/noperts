@@ -62,7 +62,6 @@ theorem inner_G2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     simp only [det3_expand, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
   linarith
 
-
 /-- Determinant expansions (`x 3` eliminated through `hx3`). -/
 theorem G1_expand {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     det3 (x 3 - x 2) (x 5 - x 2) (x 6 - x 0) =
@@ -135,16 +134,6 @@ theorem x35_of_t1 {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 
   subst ht
   rw [one_smul] at hx3
   rw [← sub_add_sub_cancel (x 3) (x 0) (x 5), hx3]; abel
-
-/-- **Goal (2)**: on the slice, `⟪N4, x5 - x2⟫ = 0` (eps = 0). -/
-theorem eps_eq_zero {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hM : MidShape x F s t)
-    (hg : gdet x = 0) (hγ : ⟪F.N 6, x 6 - x 0⟫ = 0) : ⟪F.N 4, x 5 - x 2⟫ = 0 := by
-  have ht := t_eq_one_of_gamma hM hg hγ
-  obtain ⟨⟨_, _, _, _, _, _, hx3, _⟩, _⟩ := hM
-  have h35 := x35_of_t1 hx3 ht
-  have e : x 5 - x 2 = -(x 3 - x 5) + (x 3 - x 2) := by abel
-  rw [e, inner_add_right, inner_neg_right, h35, inner_smul_right, mid_hE0 F hg,
-    perp24 F 4 4 0 (by decide) (by decide)]; ring
 
 end
 

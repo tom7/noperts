@@ -53,7 +53,6 @@ theorem cert_w26_alg {a3 t3 om3 om5 A B C al be ga : ℝ}
   have p6 : 0 ≤ mu^2*(B+ga) := mul_nonneg (sq_nonneg _) (by linarith)
   linarith
 
-
 /-! ### Geometric inputs -/
 
 theorem hom3_mul {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
@@ -120,7 +119,6 @@ theorem nrm_geom {x : Fin 7 → ℝ³} :
         - 2 * (omega3 x * omega5 x - 1) * (omega3 x + 1) * gga x := by
   unfold u27; rw [gram_expand]; simp only [gA, gB, gC, gal, gbe, gga]; ring
 
-
 /-- Region fact: `0 < ⟪N3, u27⟫` for `a5 < 1` (only `CbarIn` for `om3, om5 > 0` is used). -/
 theorem hu3_of_a5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (ha5 : oblX0 x 5 ≤ 1) : 0 < ⟪F.N 3, u27 x⟫ := by
@@ -166,7 +164,6 @@ theorem hu3_of_a5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     rw [hid]; exact mul_pos hα (mul_pos hK hDn)
   have := pos_of_mul_pos_right hpos hc5.le
   exact pos_of_mul_pos_right this hD.le
-
 
 theorem f3_lt_of_nB_lt_nC {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : nB x < nC x) :
     F.f 3 (x 2) < F.f 3 (x 6) := by
@@ -219,7 +216,6 @@ theorem cert_w26_geom {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarI
   exact cert_w26_alg (a3 := oblX0 x 3) (t3 := 1 - oblX6 x 3) ha3 (by linarith) hom3 hom5 hB hga
     (by linarith) hz20 hz26 hN hW
 
-
 /-- **`ustar_collapse` without the `z6 < z3` part of its depth condition** (when `nB < nC`): only
 `0 < z3(u*)` and `max 0 z6(u*) < z5(u*)` remain. -/
 theorem ustar_closed_W26 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hU : UStarArgs x F)
@@ -233,19 +229,5 @@ theorem ustar_closed_W26 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hU : US
     by_contra h
     exact cert_w26_geom F hU.hC hU.ha5 hU.hc3 hbc hn hL (not_lt.mp h)
   exact ustar_collapse F hU (lt_min (max_lt hz3 h63) hz5)
-
-/-- Variant: when `0 ≤ z6(u*)` the whole `z3` condition is dropped. -/
-theorem ustar_closed_W26_z6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hU : UStarArgs x F)
-    (hbc : ⟪x 2 - x 1, x 6 - x 1⟫ ≤ 0) (hn : nB x < nC x)
-    (hz6 : 0 ≤ ⟪x 6 - x 1, ustar x⟫)
-    (hz5 : ⟪x 6 - x 1, ustar x⟫ < ⟪x 5 - x 1, ustar x⟫) :
-    Minimality.Gen.LexAny F ∨ SplitAny24 F := by
-  by_cases hL : Minimality.Gen.LexAny F
-  · exact Or.inl hL
-  have h63 : ⟪x 6 - x 1, ustar x⟫ < ⟪x 3 - x 1, ustar x⟫ := by
-    by_contra h
-    exact cert_w26_geom F hU.hC hU.ha5 hU.hc3 hbc hn hL (not_lt.mp h)
-  rw [← max_eq_right hz6] at h63 hz5
-  exact ustar_collapse F hU (lt_min h63 hz5)
 
 end Minimality.T24.A10

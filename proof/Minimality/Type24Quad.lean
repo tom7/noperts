@@ -129,131 +129,16 @@ theorem bT25_N2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, bT25 
 theorem bT25_N6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : ⟪F.N 6, bT25 x⟫ = 0 := by
   rw [bT25, F.inner_sub, F.zero 6 5 (by decide), F.zero 6 2 (by decide)]; ring
 
-/-- The two tie facets `025`, `235` face down at the tilt `d1 = x 1 - x 2`. -/
-theorem bT25_tilt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    LexPos3 (-⟪F.N 2, bT25 x⟫) (-⟪F.N 2, x 1 - x 2⟫) (-⟪F.N 2, (0 : ℝ³)⟫) ∧
-    LexPos3 (-⟪F.N 6, bT25 x⟫) (-⟪F.N 6, x 1 - x 2⟫) (-⟪F.N 6, (0 : ℝ³)⟫) := by
-  refine ⟨Or.inr ⟨by rw [bT25_N2 F, neg_zero], Or.inl ?_⟩, Or.inr ⟨by rw [bT25_N6 F, neg_zero], Or.inl ?_⟩⟩
-  · rw [F.inner_sub, F.zero 2 2 (by decide)]; have := F.neg 2 1 (by decide); linarith
-  · rw [F.inner_sub, F.zero 6 2 (by decide)]; have := F.neg 6 1 (by decide); linarith
-
 private def c25a : ZMod 4 → Fin 7 := ![0, 5, 3, 6]
 private theorem c25a_inj : Function.Injective c25a := by decide
 private theorem c25a_cyc : S0xCycUD s0x_S24 c25a {3, 4, 8} {1, 2, 6, 7} := by decide
-
-/-- **T25, 4-rim `(0 5 3 6)`** (front `03`, one clause). -/
-theorem lexAny_T25_0536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (h3 : 0 < ⟪F.N 3, bT25 x⟫) (h4 : 0 < ⟪F.N 4, bT25 x⟫) (h8 : 0 < ⟪F.N 8, bT25 x⟫)
-    (h1 : ⟪F.N 1, bT25 x⟫ < 0) (h7 : ⟪F.N 7, bT25 x⟫ < 0)
-    (f0356 : FrontDet (x 0) (x 3) (x 5) (x 6) (bT25 x))
-    (m0356 : ¬ (max (z x (bT25 x) 5) (z x (bT25 x) 6) ≤ min (z x (bT25 x) 0) (z x (bT25 x) 3))) :
-    LexAny F := by
-  have hb : bT25 x ≠ 0 := fun h => by rw [h, inner_zero_right] at h3; exact lt_irrefl _ h3
-  refine GenQuad.lexAny_of_clauses F (k := 4) (by norm_num) c25a_inj c25a_cyc (bT25 x) (x 1 - x 2) 0 ?_ ?_ ?_
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl
-    · exact Or.inl h3
-    · exact Or.inl h4
-    · exact Or.inl h8
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl
-    · exact Or.inl (by linarith)
-    · exact (bT25_tilt F).1
-    · exact (bT25_tilt F).2
-    · exact Or.inl (by linarith)
-  · exact GenQuad.clauses_four (p := fun i => x (c25a i)) (b := bT25 x) (d1 := x 1 - x 2) (d2 := 0)
-      (lexClause_of_z m0356) (lexClause_of_det hb f0356)
 
 private def c25b : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
 private theorem c25b_inj : Function.Injective c25b := by decide
 private theorem c25b_cyc : S0xCycUD s0x_S24 c25b {1, 3, 8} {0, 2, 5, 6, 7} := by decide
 
-/-- **T25, 5-rim `(0 1 6 3 5)`** (front table `06 06 03 03 65`). -/
-theorem lexAny_T25_01635 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (h1 : 0 < ⟪F.N 1, bT25 x⟫) (h3 : 0 < ⟪F.N 3, bT25 x⟫) (h8 : 0 < ⟪F.N 8, bT25 x⟫)
-    (h0 : ⟪F.N 0, bT25 x⟫ < 0) (h5 : ⟪F.N 5, bT25 x⟫ < 0) (h7 : ⟪F.N 7, bT25 x⟫ < 0)
-    (f0613 : FrontDet (x 0) (x 6) (x 1) (x 3) (bT25 x))
-    (f0615 : FrontDet (x 0) (x 6) (x 1) (x 5) (bT25 x))
-    (f0315 : FrontDet (x 0) (x 3) (x 1) (x 5) (bT25 x))
-    (f0365 : FrontDet (x 0) (x 3) (x 6) (x 5) (bT25 x))
-    (f6513 : FrontDet (x 6) (x 5) (x 1) (x 3) (bT25 x))
-    (m0613 : ¬ (max (z x (bT25 x) 1) (z x (bT25 x) 3) ≤ min (z x (bT25 x) 0) (z x (bT25 x) 6)))
-    (m0615 : ¬ (max (z x (bT25 x) 1) (z x (bT25 x) 5) ≤ min (z x (bT25 x) 0) (z x (bT25 x) 6)))
-    (m0315 : ¬ (max (z x (bT25 x) 1) (z x (bT25 x) 5) ≤ min (z x (bT25 x) 0) (z x (bT25 x) 3)))
-    (m0365 : ¬ (max (z x (bT25 x) 6) (z x (bT25 x) 5) ≤ min (z x (bT25 x) 0) (z x (bT25 x) 3)))
-    (m6513 : ¬ (max (z x (bT25 x) 1) (z x (bT25 x) 3) ≤ min (z x (bT25 x) 6) (z x (bT25 x) 5))) :
-    LexAny F := by
-  have hb : bT25 x ≠ 0 := fun h => by rw [h, inner_zero_right] at h1; exact lt_irrefl _ h1
-  refine GenQuad.lexAny_of_clauses F (k := 5) (by norm_num) c25b_inj c25b_cyc (bT25 x) (x 1 - x 2) 0 ?_ ?_ ?_
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl
-    · exact Or.inl h1
-    · exact Or.inl h3
-    · exact Or.inl h8
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl
-    · exact Or.inl (by linarith)
-    · exact (bT25_tilt F).1
-    · exact Or.inl (by linarith)
-    · exact (bT25_tilt F).2
-    · exact Or.inl (by linarith)
-  · exact GenQuad.clauses_five (p := fun i => x (c25b i)) (b := bT25 x) (d1 := x 1 - x 2) (d2 := 0)
-      (lexClause_of_z m0613) (lexClause_of_det hb f0613)
-      (lexClause_of_z m0615) (lexClause_of_det hb f0615)
-      (lexClause_of_z m0315) (lexClause_of_det hb f0315)
-      (lexClause_of_z m0365) (lexClause_of_det hb f0365)
-      (lexClause_of_det hb f6513) (lexClause_of_z m6513)
-
 private def c25c : ZMod 5 → Fin 7 := ![0, 5, 3, 4, 6]
 private theorem c25c_inj : Function.Injective c25c := by decide
 private theorem c25c_cyc : S0xCycUD s0x_S24 c25c {3, 4} {1, 2, 6, 8} := by decide
-
-/-- **T25, 5-rim `(0 5 3 4 6)`** (front table `D0 03 04 04 54`): the subset `{0,5,3,4}` contains the coplanar
-facet `0345` whose diagonals `03`, `54` cross (`GenQuad.lexClause_of_crossOf`; needs the depth map
-`(b, d1, d2) = (x5 - x2, x1 - x2, x3 - x2)` to be a basis, the shape fact `hdet`). -/
-theorem lexAny_T25_05346 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hdet : Split.det3 (bT25 x) (x 1 - x 2) (x 3 - x 2) ≠ 0)
-    (h3 : 0 < ⟪F.N 3, bT25 x⟫) (h4 : 0 < ⟪F.N 4, bT25 x⟫)
-    (h1 : ⟪F.N 1, bT25 x⟫ < 0) (h8 : ⟪F.N 8, bT25 x⟫ < 0)
-    (hX : GenQuad.CrossOf (x 0) (x 3) (x 5) (x 4))
-    (f0356 : FrontDet (x 0) (x 3) (x 5) (x 6) (bT25 x))
-    (f0456 : FrontDet (x 0) (x 4) (x 5) (x 6) (bT25 x))
-    (f0436 : FrontDet (x 0) (x 4) (x 3) (x 6) (bT25 x))
-    (f5436 : FrontDet (x 5) (x 4) (x 3) (x 6) (bT25 x))
-    (m0356 : ¬ (max (z x (bT25 x) 5) (z x (bT25 x) 6) ≤ min (z x (bT25 x) 0) (z x (bT25 x) 3)))
-    (m0456 : ¬ (max (z x (bT25 x) 5) (z x (bT25 x) 6) ≤ min (z x (bT25 x) 0) (z x (bT25 x) 4)))
-    (m0436 : ¬ (max (z x (bT25 x) 3) (z x (bT25 x) 6) ≤ min (z x (bT25 x) 0) (z x (bT25 x) 4)))
-    (m5436 : ¬ (max (z x (bT25 x) 3) (z x (bT25 x) 6) ≤ min (z x (bT25 x) 5) (z x (bT25 x) 4))) :
-    LexAny F := by
-  have hb : bT25 x ≠ 0 := fun h => by rw [h, inner_zero_right] at h3; exact lt_irrefl _ h3
-  have hinj := inj_of_fac F
-  have h05 : x 0 ≠ x 5 := fun h => absurd (hinj h) (by decide)
-  obtain ⟨cB, cA⟩ := GenQuad.lexClause_of_crossOf hX hdet h05
-  refine GenQuad.lexAny_of_clauses F (k := 5) (by norm_num) c25c_inj c25c_cyc (bT25 x) (x 1 - x 2)
-    (x 3 - x 2) ?_ ?_ ?_
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl
-    · exact Or.inl h3
-    · exact Or.inl h4
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl
-    · exact Or.inl (by linarith)
-    · refine Or.inr ⟨by rw [bT25_N2 F, neg_zero], Or.inl ?_⟩
-      rw [F.inner_sub, F.zero 2 2 (by decide)]; have := F.neg 2 1 (by decide); linarith
-    · refine Or.inr ⟨by rw [bT25_N6 F, neg_zero], Or.inl ?_⟩
-      rw [F.inner_sub, F.zero 6 2 (by decide)]; have := F.neg 6 1 (by decide); linarith
-    · exact Or.inl (by linarith)
-  · exact GenQuad.clauses_five (p := fun i => x (c25c i)) (b := bT25 x) (d1 := x 1 - x 2) (d2 := x 3 - x 2)
-      cA cB
-      (lexClause_of_z m0356) (lexClause_of_det hb f0356)
-      (lexClause_of_z m0456) (lexClause_of_det hb f0456)
-      (lexClause_of_z m0436) (lexClause_of_det hb f0436)
-      (lexClause_of_z m5436) (lexClause_of_det hb f5436)
 
 end Minimality.T24.Q24

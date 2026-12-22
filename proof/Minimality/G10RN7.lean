@@ -6,7 +6,6 @@ public import Minimality.G13Corner4
 public import Minimality.G13Corner5
 public import Minimality.G10Core5
 public import Minimality.TriView246
-public import Minimality.G10T246
 
 @[expose] public section
 
@@ -26,18 +25,18 @@ open Filter Topology
 open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
-  Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-  Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain Minimality.MuReciprocal
-  Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
-  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails6 Minimality.ChainTails13
-  Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
-  Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2 Minimality.G13Tie Minimality.G13Q
-  Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge Minimality.ViewP
+  Minimality.T24.Z0 Minimality.T24.ChamberAssembly Minimality.FootView126 Minimality.FootView025
+  Minimality.GlueChain Minimality.MuReciprocal Minimality.ChainAssembly Minimality.ChainTails
+  Minimality.ChainTails2 Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails6
+  Minimality.ChainTails13 Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2
+  Minimality.G13Carbon Minimality.W7Circle Minimality.G13Generic Minimality.G13Kill
+  Minimality.G13Assembly2 Minimality.G13Tie Minimality.G13Q Minimality.RimCell
+  Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge Minimality.ViewP
   Minimality.EdgeOrient24 Minimality.G13TieProof Minimality.G13TieCProof Minimality.G13NoAlt
-  Minimality.G13CornerProof Minimality.G13FinalProof Minimality.HeadAltitude Minimality.T24.ResidueRows
-  Minimality.BoxV012Proof Minimality.G13Corner3Proof Minimality.G10DUWire Minimality.G10Core3
-  Minimality.G10Core5 Minimality.G13Corner4Proof Minimality.G13Corner5Proof Minimality.G12Letter Minimality.G13Corner7Proof
-  Minimality.MirrorSym Minimality.G10Corner Minimality.G10T246
+  Minimality.G13CornerProof Minimality.G13FinalProof Minimality.HeadAltitude
+  Minimality.T24.ResidueRows Minimality.BoxV012Proof Minimality.G13Corner3Proof Minimality.G10DUWire
+  Minimality.G10Core3 Minimality.G10Core5 Minimality.G13Corner4Proof Minimality.G13Corner5Proof
+  Minimality.G12Letter Minimality.G13Corner7Proof Minimality.MirrorSym Minimality.G10Corner
 
 variable {x : Fin 7 → ℝ³}
 
@@ -114,10 +113,5 @@ theorem g10RN7Rem_of_rem2 (h : G10RN7Rem2) : G10RN7Rem := by
 
 theorem g10DURN7Cell_of_rem2 (h : G10RN7Rem2) : G10DURN7Cell :=
   g10DURN7Cell_of_rem (g10RN7Rem_of_rem2 h)
-
-/-- **(3) Assembly**: `ChainTailG10DU_leaf2` from the three T246 cells and `G10RN7Rem2`. -/
-theorem chainTailG10DU_leaf2_of_rem2 (hR1 : R1CellOpen) (hF7 : F7BCellOpen) (hL : LCellOpen)
-    (h : G10RN7Rem2) : ChainTailG10DU_leaf2 :=
-  chainTailG10DU_leaf2_of_cell (g10DURN7Cell_of_rem2 h) (g10DUOpenSym_of_cells hR1 hF7 hL)
 
 end Minimality.G10RN7

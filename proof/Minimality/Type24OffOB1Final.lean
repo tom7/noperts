@@ -25,7 +25,6 @@ K0G1T1, K0G1T1b, K0G1FC5, K0G1FC5a, K0G1C1, K0G1C1L (see TOOLBOX-LEAN, "Deleted 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -50,7 +49,6 @@ theorem k0g1_c1_le_of_h4 (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 
   subst hg
   by_contra h; push Not at h
   nlinarith [mul_pos (sub_pos.2 h) hb2]
-
 
 end Minimality.T24.K0fc
 
@@ -190,7 +188,6 @@ theorem k0g1_lcsl2 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
       fin_cases i <;> simp [k0fc_cC, k0fc_cB, hg] at h0' hiW ⊢
       linarith
     nlinarith
-
 
 theorem k0f_g1core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
@@ -345,15 +342,5 @@ theorem resW_dispatch_final {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H
     rcases j0resD_to41 h hO hNW hd hs ht hst p r1 with l | r2
     · exact (hL l).elim
     exact (hL (j0resD_close43 h hO hNW hd hs ht hst p r2)).elim
-
-
-/-- Type 24 off OB1 is closed: only `OpenOB1` remains. -/
-theorem open24Rupert_of_OpenOB1 (h1 : OpenOB1) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  rcases all28_or_rupert_of_hole hH hO with r | hr
-  · exact r
-  exact resW_dispatch_final hH hO hr
 
 end Minimality.T24.OSpec

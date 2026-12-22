@@ -1309,7 +1309,6 @@ def PpmppS12 : List Step := [
 (5260,[4211],[5224,1443]),
 (5281,[],[5260,5252,4519,1444])
 ]
-def PpmppSteps : List Step := PpmppS0 ++ PpmppS1 ++ PpmppS2 ++ PpmppS3 ++ PpmppS4 ++ PpmppS5 ++ PpmppS6 ++ PpmppS7 ++ PpmppS8 ++ PpmppS9 ++ PpmppS10 ++ PpmppS11 ++ PpmppS12
 def PpmppCnf : List Cl := [
 [3,5],
 [3,6],

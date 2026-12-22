@@ -3,8 +3,7 @@ public import Minimality.OpenSeven
 public import Minimality.TailMirror
 public import Minimality.MidQuad2
 public import Minimality.TailSplit
-public import Minimality.HeadMirror
-
+public import Minimality.TailBandTies
 
 @[expose] public section
 
@@ -14,26 +13,24 @@ set_option maxHeartbeats 4000000
 namespace Minimality.HeadMirrorMid
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0
-  Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame
-  Minimality.T24.M4 Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297
-  Minimality.EdgeTieBridge Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute
-  Minimality.SeamRoute2 Minimality.T24.ResidueRows Minimality.TailFlipFacet Minimality.SeamRoute3
-  Minimality.SeamRoute4 Minimality.Seam311 Minimality.Seam316 Minimality.T24.A1
-  Minimality.Seam321 Minimality.Seam333 Minimality.Seam336 Minimality.SeamRoute5
-  Minimality.SeamRoute6 Minimality.Seam341 Minimality.Seam353 Minimality.Seam356
-  Minimality.Seam330 Minimality.Seam337 Minimality.Seam358 Minimality.SeamGeCert
-  Minimality.SeamGeBase Minimality.SeamView32 Minimality.SeamView32Frame
-  Minimality.SeamView32One Minimality.SeamGeView32 Minimality.SeamUniform Minimality.SeamAFull
-  Minimality.SeamT1Neg Minimality.SeamT1Pos Minimality.SeamT1NegS
-  Minimality.T24.SeamCarve Minimality.T24.Corner Minimality.T24.Stmt Minimality.MidG0SeamT1
-  Minimality.MidG0SeamT1B
-  Minimality.SeamT1Wire Minimality.TailWire Minimality.T24.ResidueRows Minimality.T24.Z0 Minimality.CoverOB1
-  Minimality.TailSplit Minimality.TailK2Wire Minimality.TailClassA Minimality.TailK2Close Minimality.T24.Corner
-  Minimality.T24.Sym Minimality.TailMirror Minimality.TailLam2Split Minimality.TailTies Minimality.OpenSeven Minimality.HeadOpen
-  Minimality.TailClassALits Minimality.TailClassC2 Minimality.TailLam2Neg Minimality.HeadMirror Minimality.T24.ChamberAssembly Minimality.T24.Sym
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
+  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
+  Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0 Minimality.MidG0Seam
+  Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
+  Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.EdgeTieBridge
+  Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
+  Minimality.TailFlipFacet Minimality.SeamRoute3 Minimality.Seam311 Minimality.Seam316
+  Minimality.T24.A1 Minimality.Seam321 Minimality.Seam333 Minimality.Seam336 Minimality.Seam341
+  Minimality.Seam353 Minimality.Seam356 Minimality.Seam337 Minimality.SeamGeCert
+  Minimality.SeamGeBase Minimality.SeamView32 Minimality.SeamView32Frame Minimality.SeamView32One
+  Minimality.SeamGeView32 Minimality.SeamUniform Minimality.SeamT1Neg Minimality.SeamT1Pos
+  Minimality.SeamT1NegS Minimality.T24.SeamCarve Minimality.T24.Corner Minimality.T24.Stmt
+  Minimality.MidG0SeamT1 Minimality.MidG0SeamT1B Minimality.SeamT1Wire Minimality.TailWire
+  Minimality.T24.ResidueRows Minimality.T24.Z0 Minimality.CoverOB1 Minimality.TailSplit
+  Minimality.TailK2Wire Minimality.TailClassA Minimality.TailK2Close Minimality.T24.Corner
+  Minimality.T24.Sym Minimality.TailMirror Minimality.TailLam2Split Minimality.TailTies
+  Minimality.OpenSeven Minimality.HeadOpen Minimality.TailClassALits Minimality.TailClassC2
+  Minimality.TailLam2Neg Minimality.T24.ChamberAssembly Minimality.T24.Sym
 
 theorem solid_of_fac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     (interior (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³))).Nonempty := by
@@ -120,31 +117,5 @@ theorem head_mirror_middle (hSeam : OpenSeven.SeamT1GeNeg') {x : Fin 7 → ℝ³
       ⟨hdom', hb⟩ hg (Minimality.HeadOpen.midR6_of_T1'
         (seamT1R6'_of_res (OpenSeven.seamCells_of h1).1 (OpenSeven.seamCells_of h1).2.1
           (OpenSeven.seamCells_of h1).2.2.1 (OpenSeven.seamCells_of h1).2.2.2))
-
-/-- `HeadRupertOpen` without the mirror-middle case (`b3' > 1`, `g' ≥ 0`). -/
-def HeadRupertOpen' : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → ¬ Tail x → b3 x ≤ 1 →
-      (0 ≤ gdet (x ∘ pi24) ∨ HeadMirror.OpenTailCtx (x ∘ pi24) (sym24 F)) →
-      ¬ (1 < b3 (x ∘ pi24) ∧ 0 ≤ gdet (x ∘ pi24)) → IsRupert (univ.image x)
-
-theorem headRupert_of' (h : HeadRupertOpen') (hSeam : OpenSeven.SeamT1GeNeg') :
-    HeadMirror.HeadRupertOpen := by
-  intro x F s t hdom hT hb hex
-  by_cases hm : 1 < b3 (x ∘ pi24) ∧ 0 ≤ gdet (x ∘ pi24)
-  · exact head_mirror_middle hSeam hdom hm.1 hm.2
-  · exact h x F s t hdom hT hb hex hm
-
-theorem not_hole24_of_open9 {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ}
-    {hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0)}
-    (hopen : OpenSeven.SeamT1GeNeg' ∧ OpenSeven.TailClassBBandOpen ∧
-      OpenSeven.TailClassBOffBandOpen ∧ TailFacetTieW63Open ∧
-      TailLam2Split.TailResidueRCoreOpen ∧ TailLam2Split.TailQ45CoreOpen ∧
-      TailLam2Split.TailResidueRZeroCoreOpen ∧ TailLam2Split.TailDclsZeroCornerCoreOpen ∧
-      HeadRupertOpen')
-    (hN : IsNopert (Finset.univ.image x)) (hH : Hole24 x (mkFac24 fs hh)) : False := by
-  obtain ⟨h1, hB, hN', hT, hR, hQ, hR0, hC0, hHd⟩ := hopen
-  exact HeadMirror.not_hole24_of_open8
-    ⟨h1, hB, hN', hT, hR, hQ, hR0, hC0, headRupert_of' hHd h1⟩ hN hH
 
 end Minimality.HeadMirrorMid

@@ -331,20 +331,6 @@ variable {x : Fin 7 → ℝ³}
 section IJ64CRes
 open Minimality.LexCell
 
-/-- **In the region the obtuse `J64LtD` letter of the mirror `π24 F` is empty** (the `52` tie, `x 2 - x 5 ⊥ e4, e5`):
-`j64LtD_obtuse_out` for `π24 F`, whose off-wall inequality is the region's `a3 b5 - a5 b3 > 0`. -/
-theorem j64LtD_sym_obtuse_out {F : S0xFac 9 s0x_S24 x} (hD : J64LtD (Sym.sym24 F))
-    (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) (h4 : ⟪x 2 - x 5, x 5 - x 0⟫ = 0)
-    (h5 : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) : 0 ≤ ⟪x 0 - x 5, x 3 - x 5⟫ := by
-  have b1 : oblX0 (x ∘ Sym.pi24) 4 * oblX6 (x ∘ Sym.pi24) 3 -
-      oblX0 (x ∘ Sym.pi24) 3 * oblX6 (x ∘ Sym.pi24) 4 < 0 := by
-    simp only [Sym.oblX0_comp_pi24, Sym.oblX6_comp_pi24, Sym.pi24_3, Sym.pi24_4]; linarith
-  have h := j64LtD_obtuse_out hD b1
-    (by simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_4, Sym.pi24_6]; exact h4)
-    (by simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_5, Sym.pi24_4, Sym.pi24_6]; exact h5)
-  simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_3, Sym.pi24_4] at h
-  exact h
-
 /-- **Without a lex cell the `64` tie forces a right angle `0 4 3` in the region** (`j64LtD_obtuse_out`,
 `lexAny_of_j64N4`): obtuse contradicts `a4 c3 - a3 c4 < 0`; acute gives `a4 = 1` and the `-N4` view. -/
 theorem j64_tie_right (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h4a : 1 ≤ oblX0 x 4)
@@ -402,50 +388,10 @@ theorem q45ResWR25_of_R18 {F : S0xFac 9 s0x_S24 x} (hr : Q45ResWR18 F) (hF : Hol
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) : Q45ResWR25 F :=
   ⟨hr, j64_letters_empty F hF.1.2.2.2.1 h4a h5a b1 b2 b3 b4⟩
 
-/-- [OPEN] **The special piece with the `64` / `52` tie letters reduced to the right angle, Rupert form**:
-`OpenSpecialR18` with `Q45ResWR25` in place of `Q45ResWR18` (equivalent to it: `openSpecialR25_iff_R18`). -/
-def OpenSpecialR25 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR25 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR25 ↔ OpenSpecialR18` (`q45ResWR25_of_R18`; the other direction is
-`Q45ResWR25 ⊆ Q45ResWR18`). -/
-theorem openSpecialR25_iff_R18 : OpenSpecialR25 ↔ OpenSpecialR18 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF =>
-      h x F hO h4 h5 b1 b2 b3 b4 (q45ResWR25_of_R18 hr hF h4 h5 b1 b2 b3 b4) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] `OpenSpecialR25 → OpenSpecialQU`. -/
-theorem openSpecialQU_of_R25 (h : OpenSpecialR25) : OpenSpecialQU :=
-  openSpecialQU_of_R18 (openSpecialR25_iff_R18.1 h)
-
-/-- [PROVED] Generic + special (`64` / `52` tie letters reduced to the right angle) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_R25 (h1 : OpenOB1) (h2 : OpenSpecialR25) : Open24Rupert :=
-  open24Rupert_of_split_R18 h1 (openSpecialR25_iff_R18.1 h2)
-
 end IJ64CRes
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialR25` (IMPJ64C). -/
-theorem open24Rupert_of_cellCoverEmpty28_R25 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialR25) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_R18 hN (OSpec.openSpecialR25_iff_R18.1 hS)
-
-/-- [PROVED] The `E4` cell chain with `OSpec.OpenSpecialR25`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_R25 (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialR25) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_R18 hN (OSpec.openSpecialR25_iff_R18.1 hS)
-
-/-- [PROVED] The `E10` cell chain with `OSpec.OpenSpecialR25`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_R25 (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialR25) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_R18 hN (OSpec.openSpecialR25_iff_R18.1 hS)
 
 end Minimality.T24.Cell

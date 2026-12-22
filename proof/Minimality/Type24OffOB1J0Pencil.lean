@@ -69,12 +69,4 @@ theorem j0pc_C04625_gen (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 -
     [[(6,2,0,.neg)],[(2,5,0,.neg)],[(6,4,0,.zero)]]
     ⟨pl_cmp 6 2 u z62, pl_cmp 2 5 u z25, pl_cmp' 6 4 u hu6⟩ [] trivial [] trivial (by decide)
 
-theorem j0pc_C04625 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (u : ℝ³)
-    (hu6 : ⟪u, x 6 - x 4⟫ = 0) (dA : 0 < ⟪u, x 0 - x 4⟫) (dB : ⟪u, x 3 - x 4⟫ < 0)
-    (_f0 : 0 < ⟪F.N 0, u⟫) (_f1 : 0 < ⟪F.N 1, u⟫) (f2 : 0 < ⟪F.N 2, u⟫) (f5 : 0 < ⟪F.N 5, u⟫)
-    (f6 : ⟪F.N 6, u⟫ < 0) (f7 : ⟪F.N 7, u⟫ < 0)
-    (z62 : ⟪u, x 6 - x 2⟫ < 0) (z25 : ⟪u, x 2 - x 5⟫ < 0) : Gen.LexAny F :=
-  j0pc_C04625_gen F hc hRA hdec u hu6 dA dB f2 f5 f6 f7 z62 z25
-
 end Minimality.T24.OSpec

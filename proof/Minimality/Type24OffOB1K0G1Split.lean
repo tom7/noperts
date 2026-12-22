@@ -18,7 +18,6 @@ K0 G1 VBC5 cone dispatch: vbU_split splits the V_BC level-1 vector into (C/2) w 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.OSpec Minimality.T24.K0fc
@@ -480,62 +479,3 @@ theorem k0vb_f0 (F : S0xFac 9 s0x_S24 x) (hD : det3 (x 0 - x 4) (x 3 - x 4) (x 6
 
 /-! ### The dispatch -/
 
-theorem k0G1_split (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hs : 0 < s) (ht : 0 < t) (ht1 : t < 1) (hs1 : s ≤ 1) (hst : 1 < s + t)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (h4 : 1 ≤ oblX0 x 4) (hDK : k0DK x ≤ 0)
-    (hB1 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5)
-    (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hcorner : ¬ K0CornerOK x) (hg1 : vmGa x ≠ 1) (hS : ¬ (s = 1 ∧ k0DK x = 0))
-    (hne : vmC x / vmB x ≠ vmBe x / vmGa x) : Gen.LexAny F ∨ Gen.AnyFaceChord F := by
-  have h3 := k0Orth3_of_frame hc hRA hdec
-  obtain ⟨a1, b1, c1, a2, b2, g, p, q, hx1, hx2, hx5⟩ := k0vb_coords F hc hRA hdec
-  obtain ⟨hα, hβ, hD⟩ := k0fc_frame_facts F h3
-  obtain ⟨hq1, hp1, hpq⟩ := k0ws_pq h3 hα hβ hx5 hdec hs ht ht1 hs1
-  obtain ⟨pa1, pb1, pc1, pa2, pb2, pg, pp, pq'⟩ := k0vb_pos F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5
-  obtain ⟨mu, ha2, hb2⟩ := k0vb_mu_of_kJ F h3 a2 b2 g p q hx2 hx5 pp hkJ
-  have hmu : x 2 - x 4 = mu • (x 5 - x 4) + g • (x 6 - x 4) := by
-    rw [hx2, hx5, ha2, hb2]; module
-  obtain ⟨hGa, hBe⟩ := k0vb_vm F h3 a2 b2 g hx2
-  have hDKe := k0_mu_DK F hmu
-  have hmu1 : 1 ≤ mu := by
-    by_contra h; push Not at h
-    nlinarith [mul_pos (sub_pos.2 h) hB3]
-  have hA : ¬ K0CornA x := fun h => hcorner (Or.inl ⟨h3, Or.inl h⟩)
-  have hB : ¬ K0CornB x := fun h => hcorner (Or.inl ⟨h3, Or.inr (Or.inl h)⟩)
-  have hg1' : 1 ≤ g := k0_g_ge1 F h3 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hq1 h4 hA
-  have hgne : g ≠ 1 := by rw [← hGa]; exact hg1
-  have hg2 : 1 < g := lt_of_le_of_ne hg1' (Ne.symm hgne)
-  by_cases hsub : 1 ≤ a1 ∧ (oblX6 x 3 ≤ oblX6 x 4 ∨ oblX6 x 5 < oblX6 x 3)
-  · right
-    exact k0G1_window_sub F h3 hdec hs ht ht1 hs1 h4 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hsub.1 hg2 hsub.2
-  · left
-    have hf0 : 0 < ⟪F.N 0, x 6 - x 4⟫ ∧ ⟪F.N 0, k0vb_w x⟫ < 0 := by
-      refine k0vb_f0 F hD a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 ?_
-      by_cases ha1 : a1 < 1
-      · exact Or.inl ⟨ha1, k0_a2_ge1 F h3 a1 b1 c1 a2 b2 g p q mu hx1 hx2 hx5 ha1 hg2 hB hmu1 hp1 ha2⟩
-      · right
-        push Not at ha1
-        have hP : ¬ (oblX6 x 3 ≤ oblX6 x 4 ∨ oblX6 x 5 < oblX6 x 3) := fun h => hsub ⟨ha1, h⟩
-        push Not at hP
-        exact ⟨k0_c4_gt1_of_c5 F hdec hkJ ht1 hst hB1 hB3 hP.2, hP.1⟩
-    have hA4 := k0vb_A4 F h3 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 h4
-    obtain ⟨hE1, hE5⟩ := k0vb_f15e F
-    have hW1 := k0vb_f1w F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hg1'
-    have hW5 := k0vb_f5w F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hA4 hg1'
-    obtain ⟨hE2, hW2, hS2⟩ := k0vb_f2 F pg hmu1 hs1 hdec hmu
-    obtain ⟨hE6, hW6⟩ := k0vb_f6 F pg hmu1 hmu
-    have hs2 : s < 1 ∨ 1 < mu := by
-      by_cases hs' : s < 1
-      · exact Or.inl hs'
-      · right
-        have hs'' : s = 1 := le_antisymm hs1 (not_lt.1 hs')
-        have hne0 : k0DK x ≠ 0 := fun h => hS ⟨hs'', h⟩
-        have hlt : k0DK x < 0 := lt_of_le_of_ne hDK hne0
-        by_contra h; push Not at h
-        nlinarith [mul_nonneg (sub_nonneg.2 h) hB3.le]
-    have hW2' := hS2 hs2
-    refine lexAny_of_vbc5_cone F hc hRA hdec (by rw [hBe]; exact pb2) (by rw [hGa]; exact pg)
-      hf0.1 hf0.2.le hE1 hW1.le hE5 hW5.le hE2 hW2 (Or.inr hW2') hE6 hW6 hne

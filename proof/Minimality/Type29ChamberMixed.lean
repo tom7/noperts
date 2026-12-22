@@ -54,16 +54,6 @@ theorem chamberQ_axial_nonneg_of_not_lexAny (N : NF29 x) (hOB : OB6 x)
     exact (lt_irrefl 0) h5d
   exact chamber_axial_contradiction N hs hqne hu hD hV (lt_of_not_ge hneg).le
 
-/-- A necessary linear comparison in G34 and G35 on the five-rim branch. -/
-theorem chamberQ_mixedGram_nonneg (N : NF29 x) (h : 0 ≤ ⟪chamberQView N, x 3 - x 6⟫) :
-    0 ≤ chamberQAxis4 N * ⟪x 3 - x 6, x 4 - x 6⟫ +
-      chamberQAxis5 N * ⟪x 3 - x 6, x 5 - x 6⟫ := by
-  have he := congrArg (fun z : ℝ³ => ⟪z, x 3 - x 6⟫) (chamberQ_scaled_coordinates N)
-  rw [real_inner_smul_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
-    real_inner_comm (x 3 - x 6) (x 4 - x 6), real_inner_comm (x 3 - x 6) (x 5 - x 6)] at he
-  rw [← he]
-  exact mul_nonneg (sub_pos.mpr N.hst).le h
-
 /-- The original chamber now has a shape-only four-rim cut and a five-rim
 half-plane restriction. The equality and positive half-plane remain. -/
 def Hole29R17 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=

@@ -96,12 +96,6 @@ theorem lexNN3_of_not {a b c : ℝ} (h : ¬ LexPos3 a b c) : LexNN3 (-a) (-b) (-
       · exact Or.inl (Or.inr ⟨by ring, Or.inr ⟨by ring, by linarith⟩⟩)
       · exact Or.inr ⟨by ring, by ring, by ring⟩
 
-theorem not_lexPos3_of_nn {a b c : ℝ} (h : LexNN3 (-a) (-b) (-c)) : ¬ LexPos3 a b c := by
-  intro hp
-  rcases h with h | ⟨h1, h2, h3⟩
-  · rcases hp with hp | ⟨rfl, hp | ⟨rfl, hp⟩⟩ <;> rcases h with h | ⟨h1, h | ⟨h2, h⟩⟩ <;> linarith
-  · rcases hp with hp | ⟨_, hp | ⟨_, hp⟩⟩ <;> linarith
-
 /-- **The plane identity in lex form**: with `r = ν p + λ q + μ w` componentwise (`ν, λ > 0 > μ`, `ν + λ + μ = 1`) and
 `q < w`, one of `r < q`, `r < p`, `w < p` holds (strict lex comparisons of the triples). -/
 theorem lex_conv {p1 p2 p3 q1 q2 q3 w1 w2 w3 r1 r2 r3 nu la mu : ℝ} (hnu : 0 < nu) (hla : 0 < la)
@@ -333,48 +327,10 @@ theorem q45ResWR3_of_R2U {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4) (h5 : 1
   have hB := hP.1.1.1.1.1.1.2
   exact ⟨s, t, hs, ht, hst, hd, k0Res_of F h4 h5 b3 b4 hs ht hst hd hB.2.2.2.1 hB.2.2.2.2⟩
 
-/-- [OPEN] **The special piece with the K0 rim letters explicit, Rupert form**: `OpenSpecialR2U` with `Q45ResWR3` in
-place of `Q45ResWR2U` (equivalent to it: `openSpecialR3_iff_R2U`). -/
-def OpenSpecialR3 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR3 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR3 ↔ OpenSpecialR2U` (`q45ResWR3_of_R2U`; the other direction is `Q45ResWR3 ⊆ Q45ResWR2U`). -/
-theorem openSpecialR3_iff_R2U : OpenSpecialR3 ↔ OpenSpecialR2U :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWR3_of_R2U h4 h5 b3 b4 hr) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] `OpenSpecialR3 → OpenSpecialQU`. -/
-theorem openSpecialQU_of_R3 (h : OpenSpecialR3) : OpenSpecialQU :=
-  openSpecialQU_of_R2U (openSpecialR3_iff_R2U.1 h)
-
-/-- [PROVED] Generic + special (K0 rim letters explicit) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_R3 (h1 : OpenOB1) (h2 : OpenSpecialR3) : Open24Rupert :=
-  open24Rupert_of_split_QU h1 (openSpecialQU_of_R3 h2)
-
 end K0Aff
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialR3` (OSPEC27). -/
-theorem open24Rupert_of_cellCoverEmpty28_R3 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialR3) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_R2U hN (OSpec.openSpecialR3_iff_R2U.1 hS)
-
-/-- [PROVED] The `E4` cell chain with `OSpec.OpenSpecialR3`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_R3 (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialR3) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_R2U hN (OSpec.openSpecialR3_iff_R2U.1 hS)
-
-/-- [PROVED] The `E10` cell chain with `OSpec.OpenSpecialR3`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_R3 (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialR3) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_R2U hN (OSpec.openSpecialR3_iff_R2U.1 hS)
 
 end Minimality.T24.Cell

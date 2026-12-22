@@ -34,7 +34,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## 0. order-reasoning tools -/
 
-
 /-- RobUni of the rim function relative to `x 0`. -/
 theorem robUni_rel {k : ℕ} (c : ZMod k → Fin 7) (w : ℝ³) {v : ZMod k → ℝ}
     (hv : ∀ i, v i = ⟪x (c i), w⟫ - ⟪x 0, w⟫) (h : RobUni v) : RobUni (fun i => ⟪x (c i), w⟫) := by
@@ -63,7 +62,6 @@ theorem key_ppLong (w : ℝ³) (i : ZMod 5) :
     ![0, ⟪x 2 - x 0, w⟫, ⟪x 6 - x 0, w⟫, ⟪x 3 - x 0, w⟫, ⟪x 4 - x 0, w⟫] i =
       ⟪x (ppLong i), w⟫ - ⟪x 0, w⟫ := by
   rcases cases5 i with rfl | rfl | rfl | rfl | rfl <;> simp [ppLong, inner_sub_left]
-
 
 /-! ## copy of the private `v025_footVec_smul` (FootView025) with the perpendicularity as hypothesis -/
 
@@ -185,7 +183,6 @@ theorem b17_footVec_smul {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   rw [smul_smul, smul_smul, inv_mul_cancel₀ hne, one_smul] at h2
   rw [div_eq_inv_mul]
   exact h2.symm
-
 
 theorem ru4_of {v0 v1 v2 v3 : ℝ}
     (H : ¬ (v1 ≤ v0 ∧ v1 ≤ v2 ∧ v3 ≤ v0 ∧ v3 ≤ v2) ∧ ¬ (v2 ≤ v1 ∧ v2 ≤ v3 ∧ v0 ≤ v1 ∧ v0 ≤ v3) ∧ ¬ (v3 ≤ v2 ∧ v3 ≤ v0 ∧ v1 ≤ v2 ∧ v1 ≤ v0) ∧ ¬ (v0 ≤ v3 ∧ v0 ≤ v1 ∧ v2 ≤ v3 ∧ v2 ≤ v1)) :
@@ -416,7 +413,6 @@ theorem n7_F5_pos_ctx {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hCR : CoreRestDomain
   · have := n2_V025_zero F
     rw [inner_neg_right] at this; linarith
 
-
 /-! ## 4. order reasoning: the survivors -/
 
 theorem survivor_gt_pure {s t b2 b3 b4 b5 b6 : ℝ} (hs : 1 < s) (ht : 0 < t) (hb2 : 0 < b2) (hb5 : 0 < b5)
@@ -475,16 +471,8 @@ theorem survivor_lt_pure {s t b2 b3 b4 b5 b6 : ℝ} (hs0 : 0 < s) (ht : 0 < t) (
 def Open38 (x : Fin 7 → ℝ³) : Prop :=
   ⟪x 5 - x 2, x 5 - x 0⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 5, x 5 - x 0⟫
 
-/-- equality stratum, `s > 1`: `b3 = b6` (`F4.v = F5.v = 0` with `v = x3 - x6`). -/
-def Stratum36 (x : Fin 7 → ℝ³) : Prop :=
-  ⟪x 3 - x 6, x 4 - x 0⟫ = 0 ∧ ⟪x 3 - x 6, x 5 - x 0⟫ = 0
-
 /-- equality stratum, `s < 1`: `b4 = b6`. -/
 def Stratum37 (x : Fin 7 → ℝ³) : Prop := ⟪x 4 - x 0, x 5 - x 0⟫ = ⟪x 6 - x 0, x 5 - x 0⟫
-
-/-- equality stratum at `P0 = V012`: `n3.P0 = n8.P0 = 0`. -/
-def StratumP0 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ⟪F.N 3, V012 x⟫ = 0 ∧ ⟪F.N 8, V012 x⟫ = 0
 
 theorem inner_F5_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ := by
   have hx := Minimality.H24.SAT.inj_of_fac F

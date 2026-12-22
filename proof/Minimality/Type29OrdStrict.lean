@@ -390,16 +390,6 @@ theorem ordTie_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
   · exact m1_eq_zero_ordLe_false N hN hOB ha2 hb0 L H hJ hL hM hs1 hq h1 hm1 htie.le
   · exact ordTie_off_m1_false N hN hOB ha2 hb0 L H hJ hL hM hs1 hq h1 hm1 htie
 
-/-- **HT478a (`A181.txt`)**: strict order wall `(1 - t) * K < s * κ` from weak `≤`. -/
-theorem ordStrict_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
-    (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
-    (hJ : a * (k - 1) < h * c) (hL : h < a) (hM : b * k + h * e < a * e + b * c)
-    (hs1 : 1 ≤ s) (hq : a * (1 - k) - c * (1 - h) < 0) (h1 : h ≤ 1)
-    (hord_le : (1 - t) * (k * a - h * c) ≤ s * (k * b + h * e - k + h)) :
-    (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h) :=
-  lt_of_le_of_ne hord_le (fun heq => ordTie_false N hN hOB ha2 hb0 L H hJ hL hM hs1 hq h1 heq.symm)
-
 end geom
 
 section wall

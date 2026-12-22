@@ -340,12 +340,6 @@ theorem cells1_of (r : Fin 6 → Fin 6) (h : pre1 r) : cells1 r = true := by
   rw [decide_eq_true h, Bool.and_eq_true] at this
   simpa using this.1
 
-theorem cells2_of (r : Fin 6 → Fin 6) (h : pre2 r) : cells2 r = true := by
-  have := row12_eq_true r
-  unfold row12 at this
-  rw [decide_eq_true h, Bool.and_eq_true] at this
-  simpa using this.2
-
 /-- Ranks of six reals: `r i < r j ↔ z i < z j` (ties give equal ranks). -/
 theorem rank_exists (z : Fin 6 → ℝ) :
     ∃ r : Fin 6 → Fin 6, ∀ i j, (r i).1 < (r j).1 ↔ z i < z j := by
@@ -493,8 +487,6 @@ theorem closeW_k6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       hA0123 hB0123 hA0124 hB0124 hA0125 hB0125 hA0134 hB0134 hA0135 hB0135 hA0145 hB0145
       hA0234 hB0234 hA0235 hB0235 hA0245 hB0245 hA0345 hB0345 hA1234 hB1234 hA1235 hB1235
       hA1245 hB1245 hA1345 hB1345 hA2345 hB2345)
-
-
 
 theorem lexClause_of_cl {x : Fin 7 → ℝ³} {w d1 d2 : ℝ³} (t : Bool) (r : Fin 6 → Fin 6)
     (hK : ∀ i j : Fin 6, ltK t r i j = true →
@@ -752,161 +744,6 @@ theorem c3eq1_closed_weak {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : C
 
 /-! ### (L2) `c3eq1_tie04_sector`: the tie-04 configuration at the lex view `(w, d1, x4 - x2)` -/
 
-theorem c3eq1_tie04_sector {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    (hc3 : oblX6 x 3 = 1) (h16 : ⟪x 6, x 3 - x 6⟫ ≤ ⟪x 1, x 3 - x 6⟫)
-    (h04 : ⟪x 0, x 3 - x 6⟫ = ⟪x 4, x 3 - x 6⟫) (h10 : ⟪x 1, x 3 - x 6⟫ ≤ ⟪x 0, x 3 - x 6⟫)
-    (h02 : ⟪x 0, x 3 - x 6⟫ ≤ ⟪x 2, x 3 - x 6⟫)
-    (d1 : ℝ³) (hN0 : ⟪F.N 0, d1⟫ < 0) (hN8 : 0 < ⟪F.N 8, d1⟫) (h40 : ⟪x 4 - x 0, d1⟫ < 0)
-    (h7 : 0 < ⟪F.N 7, d1⟫ ∨ ⟪x 0, x 3 - x 6⟫ < ⟪x 2, x 3 - x 6⟫) :
-    Minimality.Gen.LexAny F := by
-  classical
-  have T := type24OfFac F
-  have hfac := w63_facings_c3eq1 F hc3
-  have hnc := no_cones F hC hc3
-  let w : ℝ³ := x 3 - x 6
-  let d2 : ℝ³ := x 4 - x 2
-  obtain ⟨r, hlt⟩ := rank_exists (fun i => ⟪x (vW6 i), w⟫)
-  have hle : ∀ i j : Fin 6, (r i).1 ≤ (r j).1 ↔ ⟪x (vW6 i), w⟫ ≤ ⟪x (vW6 j), w⟫ := by
-    intro i j; rw [← not_lt, ← not_lt, hlt]
-  have hpre : pre2 r := by
-    refine ⟨(hlt 5 3).2 ?_, (hle 5 1).2 h16, ?_, ?_⟩
-    · have hz36 : 0 < ⟪x 3 - x 6, w⟫ :=
-        real_inner_self_pos.mpr (sub_ne_zero.mpr fun h => absurd (T.inj h) (by decide))
-      show ⟪x 6, w⟫ < ⟪x 3, w⟫
-      rw [← sub_pos, ← inner_sub_left]; exact hz36
-    · rintro (⟨a, b⟩ | ⟨a, b, c, d⟩ | ⟨a, b⟩ | ⟨a, b, c⟩)
-      · exact hnc (Or.inl ⟨(hle 0 1).1 a, (hle 2 1).1 b⟩)
-      · exact hnc (Or.inr (Or.inl ⟨(hle 0 2).1 a, (hlt 0 4).1 b, (hle 3 2).1 c, (hle 3 4).1 d⟩))
-      · exact hnc (Or.inr (Or.inr (Or.inl ⟨(hle 2 5).1 a, (hle 4 5).1 b, h16⟩)))
-      · exact hnc (Or.inr (Or.inr (Or.inr ⟨(hle 0 1).1 a, (hle 0 4).1 b, (hle 3 0).1 c⟩)))
-    · exact ⟨le_antisymm ((hle 0 4).2 h04.le) ((hle 4 0).2 h04.ge), (hle 1 0).2 h10,
-        (hle 0 2).2 h02⟩
-  have hK : ∀ i j : Fin 6, ltK true r i j = true →
-      LexLt3 (⟪x (vW6 i), w⟫, ⟪x (vW6 i), d1⟫, ⟪x (vW6 i), d2⟫)
-        (⟪x (vW6 j), w⟫, ⟪x (vW6 j), d1⟫, ⟪x (vW6 j), d2⟫) := by
-    intro i j h
-    simp only [ltK, Bool.or_eq_true, Bool.and_eq_true, Nat.blt_eq, beq_iff_eq, Bool.true_and] at h
-    rcases h with h | ⟨hi, hj⟩
-    · exact Or.inl (sub_pos.2 ((hlt i j).1 h))
-    · have hi' : i = 4 := Fin.ext hi
-      have hj' : j = 0 := Fin.ext hj
-      subst hi' hj'
-      refine Or.inr ⟨?_, Or.inl ?_⟩
-      · change ⟪x 0, w⟫ - ⟪x 4, w⟫ = 0
-        rw [h04]; ring
-      · change 0 < ⟪x 0, d1⟫ - ⟪x 4, d1⟫
-        rw [inner_sub_left] at h40; linarith
-  have hfin := cells2_of r hpre
-  unfold cells2 at hfin
-  rw [Bool.and_eq_true] at hfin
-  obtain ⟨h0264, h5⟩ := hfin
-  by_cases h7p : 0 < ⟪F.N 7, d1⟫
-  · simp only [okK4, Bool.and_eq_true] at h0264
-    exact closeW_k4 F cw_0264_inj cycw_0264 w d1 d2
-      (fun t ht => by
-        fin_cases t <;> simp at ht
-        · exact Or.inl hfac.2.2.1
-        · exact Or.inl hfac.2.2.2.1
-        · exact Or.inl hfac.2.2.2.2.2.2.1
-        · exact Or.inr ⟨hfac.2.2.2.2.2.2.2.1, Or.inl h7p⟩
-        · exact Or.inr ⟨hfac.2.2.2.2.2.2.2.2, Or.inl hN8⟩)
-      (fun t ht => by
-        fin_cases t <;> simp at ht
-        · exact Or.inr ⟨neg_eq_zero.mpr hfac.1, Or.inl (neg_pos.mpr hN0)⟩
-        · exact Or.inl (neg_pos.mpr hfac.2.1)
-        · exact Or.inl (neg_pos.mpr hfac.2.2.2.2.1)
-        · exact Or.inl (neg_pos.mpr hfac.2.2.2.2.2.1))
-      (lexClause_of_cl true r hK (a := 2) (b := 4) (c := 0) (d := 5) rfl rfl rfl rfl h0264.2)
-      (lexClause_of_cl true r hK (a := 0) (b := 5) (c := 2) (d := 4) rfl rfl rfl rfl h0264.1)
-  · have hz02 := h7.resolve_left h7p
-    have hr02 : Nat.blt (r 0).1 (r 2).1 = true := by rw [Nat.blt_eq]; exact (hlt 0 2).2 hz02
-    rw [hr02] at h5
-    simp only [Bool.not_true, Bool.false_or, okK5, okK4, Bool.and_eq_true] at h5
-    rcases h5 with ⟨⟨⟨⟨h0123, h0124⟩, h0134⟩, h0234⟩, h1234'⟩
-    have h7d2 : ⟪F.N 7, d2⟫ < 0 := by
-      dsimp only [d2]; rw [← F.hN 7 (x 4) (x 2), F.zero 7 2 (by decide), sub_zero]
-      exact F.neg 7 4 (by decide)
-    have h7n : LexPos3 (-⟪F.N 7, w⟫) (-⟪F.N 7, d1⟫) (-⟪F.N 7, d2⟫) := by
-      push Not at h7p
-      rcases h7p.lt_or_eq with h | h
-      · exact Or.inr ⟨neg_eq_zero.mpr hfac.2.2.2.2.2.2.2.1, Or.inl (neg_pos.mpr h)⟩
-      · exact Or.inr ⟨neg_eq_zero.mpr hfac.2.2.2.2.2.2.2.1,
-          Or.inr ⟨neg_eq_zero.mpr h, neg_pos.mpr h7d2⟩⟩
-    exact closeW_k5 F cw_02364_inj cycw_02364 w d1 d2
-      (fun t ht => by
-        fin_cases t <;> simp at ht
-        · exact Or.inl hfac.2.2.1
-        · exact Or.inl hfac.2.2.2.1
-        · exact Or.inl hfac.2.2.2.2.2.2.1
-        · exact Or.inr ⟨hfac.2.2.2.2.2.2.2.2, Or.inl hN8⟩)
-      (fun t ht => by
-        fin_cases t <;> simp at ht
-        · exact Or.inr ⟨neg_eq_zero.mpr hfac.1, Or.inl (neg_pos.mpr hN0)⟩
-        · exact Or.inl (neg_pos.mpr hfac.2.1)
-        · exact Or.inl (neg_pos.mpr hfac.2.2.2.2.1)
-        · exact Or.inl (neg_pos.mpr hfac.2.2.2.2.2.1)
-        · exact h7n)
-      (lexClause_of_cl true r hK (a := 2) (b := 5) (c := 0) (d := 3)
-        rfl rfl rfl rfl h0123.2)
-      (lexClause_of_cl true r hK (a := 0) (b := 3) (c := 2) (d := 5)
-        rfl rfl rfl rfl h0123.1)
-      (lexClause_of_cl true r hK (a := 2) (b := 4) (c := 0) (d := 3)
-        rfl rfl rfl rfl h0124.2)
-      (lexClause_of_cl true r hK (a := 0) (b := 3) (c := 2) (d := 4)
-        rfl rfl rfl rfl h0124.1)
-      (lexClause_of_cl true r hK (a := 2) (b := 4) (c := 0) (d := 5)
-        rfl rfl rfl rfl h0134.2)
-      (lexClause_of_cl true r hK (a := 0) (b := 5) (c := 2) (d := 4)
-        rfl rfl rfl rfl h0134.1)
-      (lexClause_of_cl true r hK (a := 3) (b := 4) (c := 0) (d := 5)
-        rfl rfl rfl rfl h0234.2)
-      (lexClause_of_cl true r hK (a := 0) (b := 5) (c := 3) (d := 4)
-        rfl rfl rfl rfl h0234.1)
-      (lexClause_of_cl true r hK (a := 3) (b := 4) (c := 2) (d := 5)
-        rfl rfl rfl rfl h1234'.2)
-      (lexClause_of_cl true r hK (a := 2) (b := 5) (c := 3) (d := 4)
-        rfl rfl rfl rfl h1234'.1)
-
-/-- Easy half of the 2-D Farkas companion: a cone representation
-`x4 - x0 = al (-N0) + be N8` (`al, be ≥ 0`) leaves no sector `d1`. -/
-theorem no_sector_of_cone {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (al be : ℝ)
-    (hal : 0 ≤ al) (hbe : 0 ≤ be) (h : x 4 - x 0 = al • (-F.N 0) + be • F.N 8) :
-    ¬ ∃ d1 : ℝ³, ⟪F.N 0, d1⟫ < 0 ∧ 0 < ⟪F.N 8, d1⟫ ∧ ⟪x 4 - x 0, d1⟫ < 0 := by
-  rintro ⟨d1, h0, h8, h40⟩
-  rw [h, inner_add_left, real_inner_smul_left, real_inner_smul_left, inner_neg_left] at h40
-  nlinarith [mul_nonneg hal (neg_nonneg.2 h0.le), mul_nonneg hbe h8.le]
-
 /-! ### (4) Reductions of the `w63` tie Prop -/
-
-/-- `TailFacetTieW63Open` restricted to the tie-04 configuration with no closing sector `d1`. -/
-def TailFacetTieW63Open' : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    Minimality.T24.Corner.CoreRestDomain x F s t → Minimality.TailSplit.Tail x →
-    ⟪F.N 0, x 3 - x 6⟫ = 0 →
-    ⟪x 0, x 3 - x 6⟫ = ⟪x 4, x 3 - x 6⟫ → ⟪x 1, x 3 - x 6⟫ ≤ ⟪x 0, x 3 - x 6⟫ →
-    ⟪x 0, x 3 - x 6⟫ ≤ ⟪x 2, x 3 - x 6⟫ →
-    (¬ ∃ d1 : ℝ³, ⟪F.N 0, d1⟫ < 0 ∧ 0 < ⟪F.N 8, d1⟫ ∧ ⟪x 4 - x 0, d1⟫ < 0 ∧
-        (0 < ⟪F.N 7, d1⟫ ∨ ⟪x 0, x 3 - x 6⟫ < ⟪x 2, x 3 - x 6⟫)) →
-      IsRupert (univ.image x)
-
-/-- The facet tie Prop without any depth-tie hypothesis follows from the tie-04 residue. -/
-theorem tailFacetTie_of' (h : TailFacetTieW63Open') : Minimality.TailAssembly.TailFacetTieOpen := by
-  intro x F s t hdom hT h0
-  have hH := hdom.2.1
-  have hnl : ¬ Gen.LexAny F := hH.1.2.2.2.1
-  have hC : CbarIn x := hH.1.1
-  have hc3 := Minimality.TailTies.obl_eq_one_of_N0 F h0
-  have h16 := h16_of_ob1 F hdom.1 hc3
-  by_cases ht : ⟪x 0, x 3 - x 6⟫ = ⟪x 4, x 3 - x 6⟫ ∧ ⟪x 1, x 3 - x 6⟫ ≤ ⟪x 0, x 3 - x 6⟫ ∧
-      ⟪x 0, x 3 - x 6⟫ ≤ ⟪x 2, x 3 - x 6⟫
-  · by_cases hd : ∃ d1 : ℝ³, ⟪F.N 0, d1⟫ < 0 ∧ 0 < ⟪F.N 8, d1⟫ ∧ ⟪x 4 - x 0, d1⟫ < 0 ∧
-        (0 < ⟪F.N 7, d1⟫ ∨ ⟪x 0, x 3 - x 6⟫ < ⟪x 2, x 3 - x 6⟫)
-    · obtain ⟨d1, a, b, c, e⟩ := hd
-      exact absurd (c3eq1_tie04_sector F hC hc3 h16 ht.1 ht.2.1 ht.2.2 d1 a b c e) hnl
-    · exact h x F s t hdom hT h0 ht.1 ht.2.1 ht.2.2 hd
-  · exact absurd (c3eq1_closed_weak F hC hc3 h16 ht) hnl
-
-theorem W63Open_of (h : TailFacetTieW63Open') : Minimality.TailTies.TailFacetTieW63Open :=
-  fun x F s t hdom hT h0 _ => tailFacetTie_of' h x F s t hdom hT h0
 
 end Minimality.TailFacetTieWeak

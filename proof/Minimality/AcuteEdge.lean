@@ -149,51 +149,6 @@ theorem row_b (L : ℝ) (q : ℝ³) (hL : 0 < L) (hq : q 2 < 0) :
   have hs0 : 0 < s := Set.mem_Ioi.1 hs
   exact ⟨h1, h2, by rw [e3]; positivity⟩
 
-/-- **Acute Edge Lemma, normal form.** -/
-theorem ael_core {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (L : ℝ) (hL : 0 < L)
-    (ha : x a = pt 0 0 0) (hb : x b = pt L 0 0)
-    (hS : ∀ i, i ≠ a → i ≠ b → 0 < x i 0 ∧ x i 0 < L)
-    (hD : ∀ i, i ≠ a → i ≠ b → 0 < x i 1)
-    (hF : ∀ i, x i 2 ≤ 0) (hq : ∃ q, x q 2 < 0) :
-    ∀ᶠ s in 𝓝[>] (0:ℝ), FreeAt (univ.image x) (U s) := by
-  classical
-  obtain ⟨q, hq⟩ := hq
-  have mem : ∀ j, x j ∈ univ.image x := fun j => mem_image_of_mem x (mem_univ j)
-  have hrow : ∀ i, ∀ᶠ s in 𝓝[>] (0:ℝ),
-      TiltCert (univ.image x) (U s) (Om s) (Tau L s) (x i) := by
-    intro i
-    by_cases hia : i = a
-    · subst hia
-      filter_upwards [row_a L (x q) hL hq] with s h
-      left
-      refine ⟨x q, mem q, x b, mem b, ?_⟩
-      rw [ha, hb]; exact h
-    by_cases hib : i = b
-    · subst hib
-      filter_upwards [row_b L (x q) hL hq] with s h
-      left
-      refine ⟨x a, mem a, x q, mem q, ?_⟩
-      rw [ha, hb]; exact h
-    filter_upwards [row_mid L (x i) hL (hS i hia hib).1 (hS i hia hib).2 (hD i hia hib) (hF i)]
-      with s h
-    left
-    refine ⟨x b, mem b, x a, mem a, ?_⟩
-    rw [ha, hb]; exact h
-  filter_upwards [Filter.eventually_all.2 hrow] with s hs
-  refine ⟨Om s, Tau L s, fun y hy => ?_⟩
-  obtain ⟨i, -, rfl⟩ := mem_image.1 hy
-  exact hs i
-
-theorem ael_core_rupert {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (L : ℝ) (hL : 0 < L)
-    (ha : x a = pt 0 0 0) (hb : x b = pt L 0 0)
-    (hS : ∀ i, i ≠ a → i ≠ b → 0 < x i 0 ∧ x i 0 < L)
-    (hD : ∀ i, i ≠ a → i ≠ b → 0 < x i 1)
-    (hF : ∀ i, x i 2 ≤ 0) (hq : ∃ q, x q 2 < 0) :
-    IsRupert (univ.image x) := by
-  obtain ⟨s, hs⟩ := (ael_core x a b L hL ha hb hS hD hF hq).exists
-  exact FreeAt.isRupert (U_ne s) hs
-
-
 /-! ### One-sided equality in (S): points over `a`
 
 The mirrored family `U' s = (-s, 1, s³)`, `ω' = (1, 0, -s)`, the same `τ`, allows `x₀ = 0`. -/
@@ -444,42 +399,6 @@ theorem ael_euclid {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (nF nF' : ℝ³
   convert hcR using 2
   funext i
   simp only [Function.comp_apply, orthoFrameMat_apply, hc_def]
-
-/-- The Acute Edge Lemma as stated (strict slab at both ends). -/
-theorem ael_euclid_strict {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (nF nF' : ℝ³)
-    (hF : ∀ i, ⟪nF, x i - x a⟫ ≤ 0) (hFb : ⟪nF, x b - x a⟫ = 0)
-    (hF' : ∀ i, ⟪nF', x i - x a⟫ ≤ 0) (hF'b : ⟪nF', x b - x a⟫ = 0)
-    (hA : ⟪nF, nF'⟫ < 0) (hq : ∃ q, ⟪nF, x q - x a⟫ < 0)
-    (hSa : ∀ i, i ≠ a → i ≠ b → 0 < ⟪x i - x a, x b - x a⟫)
-    (hSb : ∀ i, i ≠ a → i ≠ b → 0 < ⟪x i - x b, x a - x b⟫)
-    (hE : ∀ i, i ≠ a → i ≠ b → ⟪nF, x i - x a⟫ < 0 ∨ ⟪nF', x i - x a⟫ < 0) :
-    IsRupert (univ.image x) :=
-  ael_euclid x a b nF nF' hF hFb hF' hF'b hA hq (fun i h1 h2 => (hSa i h1 h2).le) hSb hE
-
-/-- **Acute Edge Lemma, chirotope form.**  The facet planes through `a, b, f` and `a, b, g`, with
-orientation signs `σ`, `σ'`: (facet) `σ det3(x b - x a, x f - x a, x i - x a) ≤ 0` for all `i`, and
-the same for `g`, `σ'`; (A) `σ σ' ⟪(x b - x a) × (x f - x a), (x b - x a) × (x g - x a)⟫ < 0`; (S) the
-slab T-signs (weak at `a`); only `a`, `b` on both planes; a point strictly off the first plane. -/
-theorem ael_cross {n : ℕ} (x : Fin n → ℝ³) (a b f g : Fin n) (σ σ' : ℝ)
-    (hF : ∀ i, σ * det3 (x b - x a) (x f - x a) (x i - x a) ≤ 0)
-    (hF' : ∀ i, σ' * det3 (x b - x a) (x g - x a) (x i - x a) ≤ 0)
-    (hA : σ * σ' * ⟪cross (x b - x a) (x f - x a), cross (x b - x a) (x g - x a)⟫ < 0)
-    (hq : ∃ q, σ * det3 (x b - x a) (x f - x a) (x q - x a) < 0)
-    (hSa : ∀ i, i ≠ a → i ≠ b → 0 ≤ ⟪x i - x a, x b - x a⟫)
-    (hSb : ∀ i, i ≠ a → i ≠ b → 0 < ⟪x i - x b, x a - x b⟫)
-    (hE : ∀ i, i ≠ a → i ≠ b → σ * det3 (x b - x a) (x f - x a) (x i - x a) < 0 ∨
-      σ' * det3 (x b - x a) (x g - x a) (x i - x a) < 0) :
-    IsRupert (univ.image x) := by
-  have key : ∀ (t : ℝ) (p r v : ℝ³), ⟪t • cross p r, v⟫ = t * det3 p r v := by
-    intro t p r v; rw [real_inner_smul_left, inner3]; simp only [det3, cross_0, cross_1, cross_2]
-  refine ael_euclid x a b (σ • cross (x b - x a) (x f - x a)) (σ' • cross (x b - x a) (x g - x a))
-    (fun i => by rw [key]; exact hF i) ?_ (fun i => by rw [key]; exact hF' i) ?_ ?_ ?_ hSa hSb
-    (fun i hia hib => by rw [key, key]; exact hE i hia hib)
-  · rw [real_inner_smul_left, Minimality.inner_cross_left, mul_zero]
-  · rw [real_inner_smul_left, Minimality.inner_cross_left, mul_zero]
-  · rw [real_inner_smul_left, real_inner_smul_right, ← mul_assoc, mul_comm σ σ']
-    linarith [hA, show σ * σ' = σ' * σ from mul_comm _ _]
-  · obtain ⟨q, hq⟩ := hq; exact ⟨q, by rw [key]; exact hq⟩
 
 end Minimality.Split.AcuteEdge
 

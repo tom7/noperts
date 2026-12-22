@@ -16,7 +16,6 @@ nopert229 notes/SPINEA5-SPEC.md, section S2ADJ.
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -216,7 +215,6 @@ theorem adjK (F : S0xFac 9 s0x_S24 x) : det3 (x 4 - x 0) (x 5 - x 0) (F.N 3) ≠
     rw [this] at hN; simp at hN
   exact mul_ne_zero hNN hD P
 
-
 /-! ### Pure lex facts (values `b, d, h` of the lex levels at the seven points) -/
 
 section Pure
@@ -292,7 +290,6 @@ theorem adj64_c3 (e1 : b 6 = b 4) (e2 : d 6 = d 4) (hh : h 6 < h 4) (hP2 : b 6 <
     · exact Or.inr (lex3_of_1 (show b 2 < b 5 from h1))
 
 end Pure
-
 
 theorem tilt_pure_iff (F : S0xFac 9 s0x_S24 x) (B D : ℝ³) (b d h : Fin 7 → ℝ) (hb : ∀ i, b i = ⟪x i, B⟫)
     (hd : ∀ i, d i = ⟪x i, D⟫) (hh : ∀ i, h i = ⟪x i, F.N 3⟫) :
@@ -379,7 +376,6 @@ theorem adj26_tiltOK (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (adj26_pure (fun i => ⟪x i, x 5 - x 0⟫) (fun i => ⟪x i, x 4 - x 0⟫) (fun i => ⟪x i, F.N 3⟫)
       hb6 hd6 hh hP4 hq0 hiii hP5)
 
-
 /-- Pair `45` is impossible: `⟪x4 - x5, x4 - x0⟫ = ⟪x4 - x5, x5 - x0⟫ = 0` gives `|x4 - x5|² = 0`. -/
 theorem pair45_false (F : S0xFac 9 s0x_S24 x) (h1 : ⟪x 4 - x 5, x 4 - x 0⟫ = 0)
     (h2 : ⟪x 4 - x 5, x 5 - x 0⟫ = 0) : False := by
@@ -456,7 +452,6 @@ theorem adj64_shrink (F : S0xFac 9 s0x_S24 x) (hNT : ¬ J0TiltOK F (x 5 - x 0) (
       (fun i => ⟪x i, F.N 3⟫) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)).2
       (Or.inr (adj64_c3 (fun i => ⟪x i, x 5 - x 0⟫) (fun i => ⟪x i, x 4 - x 0⟫) (fun i => ⟪x i, F.N 3⟫)
         hb hd hh hP2 hv'))
-
 
 private theorem neg_inner_zero {a b c : ℝ³} (h : ⟪a - b, c⟫ = 0) : ⟪b - a, c⟫ = 0 := by
   rw [← neg_sub, inner_neg_left, h, neg_zero]
@@ -554,7 +549,6 @@ theorem s2adj_resJ0cU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0cU F t)
       (by simpa only [Function.comp_apply, Sym.pi24_0, Sym.pi24_4, Sym.pi24_5, Sym.pi24_6, Sym.pi24_2] using g1)
       (by simpa only [Function.comp_apply, Sym.pi24_0, Sym.pi24_4, Sym.pi24_5, Sym.pi24_6, Sym.pi24_2] using neg_inner_zero h2)
 
-
 /-- The same for `ResJ0cF` (with `spa5w_resJ0cF`). -/
 theorem s2adj_resJ0cF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0cF F t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (hst : 1 < s + t)
@@ -588,23 +582,6 @@ theorem s2adj_J0 {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     · exact Or.inl h
     · exact Or.inr (Or.inl h)
     · exact Or.inr (Or.inr ((J64RA52_iff x).2 h.1))
-
-/-- **`J64RA64` lies in the existing residue `J64IL`** (a conjunct of `Q45ResWR48`): without a lex cell, the
-`J64IL` conclusion at a `J64RA64` point loses its branches `(b2)`, `(b3)` (each needs `5` not a valley), leaving `(a)`
-and `(b1)`.  The `64` tie triple `J64RA64w` is literally the antecedent of `J64IL F`; likewise `J64RA52 x` is the
-antecedent of `J64IL (sym24 F)` (`J64RA52_iff`). -/
-theorem j64RA64_il (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h : J64RA64 x) (h4 : 1 ≤ oblX0 x 4)
-    (h5 : 1 ≤ oblX0 x 5) (hw1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (hw2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) :
-    (oblX0 x 4 = 1 ∧ oblX0 x 5 = 1 ∧ 0 < ⟪x 4 - x 0, x 5 - x 0⟫ ∧ ⟪x 0, x 2 - x 6⟫ = ⟪x 1, x 2 - x 6⟫) ∨
-      ((1 < oblX0 x 4 ∨ 1 < oblX0 x 5) ∧ ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫ ∧
-        ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫) := by
-  have hI : J64IL F := j64IL_of F hL
-  rcases hI h.1.1 h.1.2.1 h.1.2.2 h4 h5 hw1 hw2 with ha | ⟨hb, hv | ⟨hnv, -⟩ | ⟨hnv, -⟩⟩
-  · exact Or.inl ha
-  · exact Or.inr ⟨hb, hv⟩
-  · exact absurd ⟨h.2.2.1, h.2.2.2⟩ hnv
-  · exact absurd ⟨h.2.2.1, h.2.2.2⟩ hnv
 
 /-! ### Satisfiability of the pure lemmas -/
 

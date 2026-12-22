@@ -6661,7 +6661,4 @@ def rowsV09 : List Nat := [
 /-- Packed rows of core V0, in chunks. -/
 def rowsV0 : List (List Nat) := [rowsV00, rowsV01, rowsV02, rowsV03, rowsV04, rowsV05, rowsV06, rowsV07, rowsV08, rowsV09]
 
-/-- Number of row chunks. -/
-def nChunksV0 : Nat := 10
-
 end Minimality.H29.SAT

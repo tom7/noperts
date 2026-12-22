@@ -2019,7 +2019,6 @@ def K3aS19 : List Step := [
 (7183,[31],[7138,7033,5739]),
 (7202,[],[7153,7183,7026,6930,349])
 ]
-def K3aSteps : List Step := K3aS0 ++ K3aS1 ++ K3aS2 ++ K3aS3 ++ K3aS4 ++ K3aS5 ++ K3aS6 ++ K3aS7 ++ K3aS8 ++ K3aS9 ++ K3aS10 ++ K3aS11 ++ K3aS12 ++ K3aS13 ++ K3aS14 ++ K3aS15 ++ K3aS16 ++ K3aS17 ++ K3aS18 ++ K3aS19
 def K3aCnf : List Cl := [
 [15,17],
 [11,14],

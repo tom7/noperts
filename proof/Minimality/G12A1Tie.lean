@@ -23,9 +23,10 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.RimBridge Minimality.EdgeOrient24 Minimality.G13ViewA Minimality.G13ViewA2
   Minimality.W7Circle Minimality.SweepIds Minimality.W7Mid Minimality.W7Line Minimality.W6Circle
   Minimality.W6Views Minimality.G10DUWire Minimality.G10Core1 Minimality.G10Core2
-  Minimality.G10Core3 Minimality.G11bCells Minimality.G11bCells2 Minimality.G13Letter635 Minimality.G11bT3Letter
-  Minimality.G12Letter Minimality.G12Dichotomy Minimality.MirrorSym Minimality.ChainTails13
-  Minimality.G13Assembly2 Minimality.G13Corner7Proof Minimality.G12CellLetters Minimality.LongestEdge Minimality.TailR0Cells
+  Minimality.G10Core3 Minimality.G11bCells Minimality.G11bCells2 Minimality.G13Letter635
+  Minimality.G11bT3Letter Minimality.G12Letter Minimality.G12Dichotomy Minimality.MirrorSym
+  Minimality.ChainTails13 Minimality.G13Assembly2 Minimality.G13Corner7Proof
+  Minimality.G12CellLetters Minimality.TailR0Cells
 open Minimality.T24.Kenobi Minimality.T24.Z0 Minimality.T24.ChamberAssembly
 open Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain
 open Minimality.ChainTails Minimality.ChainTails2 Minimality.ChainTails3 Minimality.ChainTails4
@@ -54,8 +55,6 @@ theorem LD_of_lt (F : S0xFac 9 s0x_S24 x) {i j : Fin 7} (h : a1z x j < a1z x i) 
   Or.inl (by unfold a1z at h; rw [inner_sub_left]; linarith)
 
 theorem up_of_pos (F : S0xFac 9 s0x_S24 x) {t : Fin 9} (h : 0 < a1d F t) : UPl F t := Or.inl h
-
-theorem dn_of_neg (F : S0xFac 9 s0x_S24 x) {t : Fin 9} (h : a1d F t < 0) : DNl F t := Or.inl (neg_pos.2 h)
 
 theorem le_of_up (F : S0xFac 9 s0x_S24 x) {t : Fin 9} (h : UPl F t) : 0 ≤ a1d F t := by
   unfold UPl LP Minimality.Circle012Lex.LexPos3 at h
@@ -391,17 +390,6 @@ def A1FactsW {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s : ℝ) : Prop :=
   a1z x 2 < a1z x 6 ∧ a1z x 2 < a1z x 1 ∧ a1z x 1 < a1z x 0 ∧ a1z x 6 ≠ a1z x 0 ∧
   (0 ≤ a1d F 0 → a1d F 2 ≤ 0 → a1d F 5 ≤ 0 → a1z x 0 < a1z x 6 ∨ a1z x 1 < a1z x 6) ∧
   (0 ≤ a1d F 0 → 0 ≤ a1d F 2 → 0 ≤ a1d F 5 → 0 < (1 - s) * (a1z x 4 - a1z x 0) → a1z x 5 < a1z x 0)
-
-theorem a1FactsW_of_a1Facts {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s : ℝ} (h : A1Facts F s) :
-    A1FactsW F s := by
-  obtain ⟨n0, n2, n5, ex, D1, D2, D3, D4, D5, P3, P8⟩ := h
-  have p0 : 0 ≤ a1d F 0 → 0 < a1d F 0 := fun h => lt_of_le_of_ne h n0.symm
-  have p2 : 0 ≤ a1d F 2 → 0 < a1d F 2 := fun h => lt_of_le_of_ne h n2.symm
-  have m2 : a1d F 2 ≤ 0 → a1d F 2 < 0 := fun h => lt_of_le_of_ne h n2
-  have m5 : a1d F 5 ≤ 0 → a1d F 5 < 0 := fun h => lt_of_le_of_ne h n5
-  have p5 : 0 ≤ a1d F 5 → 0 < a1d F 5 := fun h => lt_of_le_of_ne h n5.symm
-  refine ⟨fun h0 h2 => ex (p0 h0) (p2 h2), D1, D2, D3, D5, fun h0 h2 h5 => P3 (p0 h0) (m2 h2) (m5 h5),
-    fun h0 h2 h5 => (P8 (p0 h0) (p2 h2) (p5 h5)).2.2⟩
 
 /-- **Letter A1 without the tie exclusions.** -/
 theorem rupert_of_A1FactsW {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}

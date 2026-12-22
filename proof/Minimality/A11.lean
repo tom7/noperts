@@ -199,20 +199,6 @@ theorem p12_of_strict (hS : CrownARgt1Strict) :
 
 /-! ### (c) `CrownARgt1Empty ⟹` the Cell-2 residues and `P10Rem2Small` -/
 
-theorem c2Ctx_false (hE : CrownARgt1Empty) {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (C : C2Asm.C2Ctx x F s t) :
-    False :=
-  absurd (coreRest_r_le hE C.1) (not_le.2 C.2.2.2.2.2.2.2.1)
-
-/-- **A11 §3 payoff (c)**: the three named Cell-2 residues. -/
-theorem c2Res_of_empty (hE : CrownARgt1Empty) :
-    C2K0.C2ResK0R ∧ C2Asm.C2ResTieQ1 ∧ C2Asm.C2ResTieE5 :=
-  ⟨fun _ _ _ _ C _ _ _ _ _ _ => (c2Ctx_false hE C).elim,
-    fun _ _ _ _ C _ _ _ => (c2Ctx_false hE C).elim,
-    fun _ _ _ _ C _ _ _ _ => (c2Ctx_false hE C).elim⟩
-
-theorem p10Rem2_of_empty (hE : CrownARgt1Empty) : A8.P10Rem2Small :=
-  fun _ _ _ _ hCR _ _ hr _ => absurd (coreRest_r_le hE hCR) (not_le.2 hr)
-
 /-! ### What remains: the `q, r ≤ 1` parts of `P10Small`, `P13MixLSmall`, `P13TieTieSmall` -/
 
 def P10SmallQR : Prop :=
@@ -235,16 +221,6 @@ theorem open58Small_of (hE : CrownARgt1Empty) (h10 : P10SmallQR) (hM : P13MixLQR
     fun x F s t hCR hL hR => hM x F s t hCR hL hR (coreRest_qr_le hE hCR).1 (coreRest_qr_le hE hCR).2,
     fun x F s t hCR hL hR => hT x F s t hCR hL hR (coreRest_qr_le hE hCR).1 (coreRest_qr_le hE hCR).2⟩
 
-/-- The `q, r ≤ 1` statements are also necessary (they are special cases). -/
-theorem open58Small_iff (hE : CrownARgt1Empty) :
-    A8.Open58Small ↔ P10SmallQR ∧ P13MixLQR ∧ P13TieTieQR := by
-  constructor
-  · rintro ⟨h10, -, hM, hT⟩
-    exact ⟨fun x F s t hCR hL hR _ _ => h10 x F s t hCR hL hR, fun x F s t hCR hL hR _ _ => hM x F s t hCR hL hR,
-      fun x F s t hCR hL hR _ _ => hT x F s t hCR hL hR⟩
-  · rintro ⟨h10, hM, hT⟩
-    exact open58Small_of hE h10 hM hT
-
 /-! ## Job 2 (A11 §1a-§1b): the Cell-2 compositions -/
 
 theorem strict_iff_boxL2 : CrownARgt1Strict ↔
@@ -256,15 +232,6 @@ theorem strict_iff_boxL2 : CrownARgt1Strict ↔
     refine h x F s t hCR ⟨A8.n4V_nonpos hCR, ?_⟩
     by_contra h7
     exact absurd ((C2CrownA.n7_V012_nonpos_iff F).1 (not_lt.1 h7)) (not_le.2 h20)
-
-/-- `CrownARgt1Empty` is exactly `r ≤ 1` on `C`. -/
-theorem empty_iff_r_le : CrownARgt1Empty ↔
-    ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t → Yf x 3 2 ≤ 1 := by
-  constructor
-  · intro hE x F s t hCR
-    exact coreRest_r_le hE hCR
-  · intro h x F s t hCR _ hr _ _ _
-    exact absurd (h x F s t hCR) (not_le.2 hr)
 
 /-- **A11 (2)**: `C ∧ r > 1 ∧ L1a ⟹ z0 = z2, z4 ≤ z0 ≤ z3, z4 < z3, z1 < z0, z6 < z1` at `bE9` (`κ = 0` included). -/
 theorem tie_rows_of_L1a {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -453,7 +420,6 @@ theorem c2ResTie_iff : C2ResTie ↔ C2Asm.C2ResTieQ1 ∧ C2Asm.C2ResTieE5 := by
     · exact h2 x F s t C hk hres hq1 hE
     · exact h1 x F s t C hk hres hq1
 
-
 /-! ## Job 2 (A11 §1c): `C ∧ L1a ∧ r > 1 ⟹ RN7` with the strict beta sign -/
 
 /-- On the tie `z0 = z2` at `bE9`, `V012 = A • bE9` (`A = G11 - G01`). -/
@@ -535,48 +501,6 @@ theorem rn7_of_L1a {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
 
 /-! ## Job 2 (A11 §2d endpoint): `r = 1` is impossible on `C ∧ L1b` -/
 
-theorem r_ne_one_of_L1b {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL : BoxL1b x F) : Yf x 3 2 ≠ 1 := by
-  intro hr1
-  rcases A8.rn7_or_slice hCR hL with h | h
-  · exact absurd (A8.pkg2 hCR hr1.le).2.1 (not_le.2 h.2.2.2.2.2.2.2.2)
-  obtain ⟨hab, hg02, hg12, -, h7, -⟩ := h
-  have e7 := C2CrownA.n7_V012_eq_bE9 F
-  have hk7 := F.neg 7 1 (by decide)
-  have h02 : ⟪x 0, C2E9.bE9 x⟫ < ⟪x 2, C2E9.bE9 x⟫ := by
-    rw [e7] at h7
-    by_contra hn
-    push Not at hn
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hk7.le (sub_nonpos.2 hn)]
-  obtain ⟨-, -, y32⟩ := TailK1aClose.yf_obl F 3
-  obtain ⟨y40, y41, -⟩ := TailK1aClose.yf_obl F 4
-  have hc3 : oblX6 x 3 = 1 := by rw [← y32]; exact hr1
-  have hC := ChainTails3.cbarIn_of_coreRestDomain hCR
-  have hLx : ¬ Gen.LexAny F := hCR.2.1.1.2.2.2.1
-  have h16 := TailFacetTieWeak.h16_of_ob1 F hCR.1 hc3
-  have h04 : ⟪x 0, x 3 - x 6⟫ = ⟪x 4, x 3 - x 6⟫ := by
-    by_contra hne
-    exact hLx (TailFacetTieWeak.c3eq1_closed_weak F hC hc3 h16 (fun h => hne h.1))
-  have hbp : x 3 - x 6 = oblX0 x 3 • C2E9.bE9 x := A8.b_eq_pu F hc3
-  have T := T24.M4.type24OfFac F
-  have hp : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)
-  have hb4 : 0 < oblX2 x 4 := T.X2_pos (v := 4) (by decide)
-  rw [hbp, real_inner_smul_right, real_inner_smul_right] at h04
-  have h04' : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 4, C2E9.bE9 x⟫ := mul_left_cancel₀ hp.ne' h04
-  have d4 := C2E9.depth_rel F (C2E9.bE9 x) 4
-  have g02 : Gm x 0 2 = ⟪x 0 - x 1, x 6 - x 1⟫ := rfl
-  have g12 : Gm x 1 2 = ⟪x 2 - x 1, x 6 - x 1⟫ := rfl
-  have z6 : ⟪x 6, C2E9.bE9 x⟫ - ⟪x 1, C2E9.bE9 x⟫ = 0 := by
-    rw [← inner_sub_left]
-    simp only [C2E9.bE9, capView, one_smul, zero_smul, add_zero, inner_add_right, real_inner_smul_right]
-    rw [real_inner_comm (x 0 - x 1) (x 6 - x 1), real_inner_comm (x 2 - x 1) (x 6 - x 1), ← g02, ← g12, hg02,
-      hg12]
-    ring
-  rw [z6, mul_zero, add_zero] at d4
-  have hab' : oblX0 x 4 = 1 - oblX2 x 4 := by rw [← y40, ← y41]; linarith
-  rw [hab'] at d4
-  nlinarith [mul_pos hb4 (sub_pos.2 h02)]
-
 /-! ## Job 2 (A11 §1c): the Cell-2 residues inherit `Surv4` -/
 
 /-- **A11 §1c**: `C ∧ L1a ∧ R1a ∧ r > 1 ⟹ Surv4` (no `a ≤ 1`). -/
@@ -600,38 +524,6 @@ theorem c2Ctx_facts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (C : C2Asm.C2Ctx x F s 
   obtain ⟨htie, -, h03, -⟩ := tie_rows_of_L1a hCR hr hL
   obtain ⟨hRN, hb⟩ := rn7_of_L1a hCR hr hL
   exact ⟨hRN, hb, surv4_of_L1a hCR hr hL C.2.2.2.1, not_e5Res hCR hr' hq hpq htie h03⟩
-
-/-- **A11 §1c, `C2ResK0R`**: its antecedents give `LC025Tie ∨ P11A`. -/
-theorem k0R_tie_or_p11A {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (C : C2Asm.C2Ctx x F s t)
-    (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) (h3E : 0 < ⟪x 3 - x 0, x 2 - x 0⟫) :
-    FootView025.LC025Tie x F ∨ G10RN7Kill.P11A x F := by
-  have hCR := C.1
-  have hr := C.2.2.2.2.2.2.2.1
-  obtain ⟨-, -, y32⟩ := TailK1aClose.yf_obl F 3
-  obtain ⟨-, -, y42⟩ := TailK1aClose.yf_obl F 4
-  have hr' : 1 < oblX6 x 3 := by rw [← y32]; exact hr
-  obtain ⟨htie, -⟩ := tie_rows_of_L1a hCR hr C.2.2.1
-  have hcr := C2K0.c_lt_r_k0 F hr' hk
-  have hkey := C2K0.key_k0 F hk (x 2 - x 0)
-  have hHE : ⟪C2E9.bE9 x, x 2 - x 0⟫ = 0 := by
-    rw [real_inner_comm, inner_sub_left, htie, sub_self]
-  rw [hHE, mul_zero] at hkey
-  have ho := C2E9.omega3_pos_of_r F hr'
-  have hf : 0 < oblX6 x 5 := (T24.M4.type24OfFac F).X6_pos (v := 5) (by decide)
-  have h5E : 0 < ⟪x 5 - x 0, x 2 - x 0⟫ := by
-    have e : oblX6 x 3 * ⟪x 5 - x 0, x 2 - x 0⟫ = oblX6 x 5 * ⟪x 3 - x 0, x 2 - x 0⟫ := by
-      rcases mul_eq_zero.1 hkey with h | h
-      · exact absurd h ho.ne'
-      · linarith
-    have : 0 < oblX6 x 3 * ⟪x 5 - x 0, x 2 - x 0⟫ := by rw [e]; exact mul_pos hf h3E
-    exact pos_of_mul_pos_right this (by linarith)
-  have hn3 := (C2Tie.n3_V025_neg_iff F).2 h5E
-  rcases (c2Ctx_facts C).2.2.1 with h | h | h | h | h
-  · exact Or.inl h
-  · exact absurd h.1.1 (not_lt.2 hn3.le)
-  · exact Or.inr h
-  · exact absurd h.2.2.2.2.2.2 (by rw [y32, y42]; exact not_lt.2 hcr.le)
-  · exact absurd h.1.1 (not_lt.2 hn3.le)
 
 /-! ## Job 2 (A11 §2b, test 3): `p + q > 1` from `r ≤ 1`, and both on `q, r ≤ 1` -/
 

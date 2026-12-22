@@ -45,12 +45,6 @@ theorem mir_inner (a b : ℝ³) : ⟪mir a, mir b⟫ = ⟪a, b⟫ := by
 theorem mir_det3 (a b c : ℝ³) : det3 (mir a) (mir b) (mir c) = - det3 a b c := by
   simp only [det3_expand, mir_apply0, mir_apply1, mir_apply2]; ring
 
-/-- The reflection reverses the cross product. -/
-theorem mir_cross (a b : ℝ³) : cross (mir a) (mir b) = - mir (cross a b) := by
-  ext i; fin_cases i <;>
-    simp [cross_apply_zero, cross_apply_one, cross_apply_two, mir_apply0, mir_apply1, mir_apply2] <;>
-    ring
-
 /-- A type-free facet family of `x` gives one of the mirror image. -/
 noncomputable def mirFac {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³} (F : Minimality.H21.S0xFac m S x) :
     Minimality.H21.S0xFac m S (fun i => mir (x i)) where
@@ -87,7 +81,5 @@ theorem isRupert_of_mir {x : Fin 7 → ℝ³} (h : IsRupert (univ.image fun i =>
   congr 1
   funext i
   simp [Mx_lin, mir_mir]
-
-
 
 end Minimality.H29.SAT

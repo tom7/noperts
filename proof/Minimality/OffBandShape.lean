@@ -10,16 +10,14 @@ set_option maxHeartbeats 4000000
 namespace Minimality.OffBandShape
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.T24 Minimality.Frame
-  Minimality.T24.TailCerts
-  Minimality.T24.ResidueRows Minimality.TailFlipFacet
-  Minimality.T24.Corner Minimality.T24.Stmt
-  Minimality.TailWire Minimality.TailSplit Minimality.TailK2Wire Minimality.TailK2Close
-  Minimality.T24.Sym Minimality.TailMirror Minimality.TailLam2Split Minimality.OpenSeven
-  Minimality.HeadMirrorMid Minimality.TailAssembly Minimality.T24.ChamberAssembly Minimality.T24.M4
-  Minimality.TailEVT Minimality.OffBandWlog Minimality.OffBandView36
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
+  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly Minimality.T24
+  Minimality.Frame Minimality.T24.TailCerts Minimality.T24.ResidueRows Minimality.TailFlipFacet
+  Minimality.T24.Corner Minimality.T24.Stmt Minimality.TailWire Minimality.TailSplit
+  Minimality.TailK2Wire Minimality.TailK2Close Minimality.T24.Sym Minimality.TailMirror
+  Minimality.TailLam2Split Minimality.OpenSeven Minimality.HeadMirrorMid
+  Minimality.T24.ChamberAssembly Minimality.T24.M4 Minimality.TailEVT Minimality.OffBandWlog
+  Minimality.OffBandView36
 
 /-! ### Vector algebra -/
 

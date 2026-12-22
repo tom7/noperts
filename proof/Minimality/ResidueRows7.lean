@@ -1,7 +1,6 @@
 module
 
 public import Minimality.ResidueRows5
-public import Minimality.ResidueRows6
 
 @[expose] public section
 
@@ -40,7 +39,6 @@ namespace Minimality.T24.ResidueRows
 def cB1 : ZMod 4 → Fin 7 := ![0, 4, 3, 2]
 def cB2 : ZMod 4 → Fin 7 := ![0, 6, 3, 5]
 
-theorem cB1_inj : Function.Injective cB1 := by decide
 theorem cB2_inj : Function.Injective cB2 := by decide
 
 private lemma zmod4_cases (i : ZMod 4) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by
@@ -322,42 +320,6 @@ private lemma pivValid_cB1 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts 
   rw [det_add_right7, det_smul37]
   exact hpos
 
-/-- **B1 (`T36` gap `0 ≤ ⟪x 2 - x 5, x 6 - x 3⟫`)** from `C0432|R:E32V6^E20V1+`. -/
-theorem b1_gap {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (h01 : 0 < (Matrix.of ![frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
-      frameY x 1 0 2 6 1 - frameY x 1 0 2 6 0,
-      frameY x 1 0 2 6 2 - frameY x 1 0 2 6 5]).det)
-    (h06 : 0 < (Matrix.of ![frameY x 1 0 2 6 4 - frameY x 1 0 2 6 0,
-      frameY x 1 0 2 6 6 - frameY x 1 0 2 6 0,
-      frameY x 1 0 2 6 2 - frameY x 1 0 2 6 5]).det)
-    (h11 : 0 < (Matrix.of ![frameY x 1 0 2 6 3 - frameY x 1 0 2 6 4,
-      frameY x 1 0 2 6 1 - frameY x 1 0 2 6 4,
-      frameY x 1 0 2 6 2 - frameY x 1 0 2 6 5]).det)
-    (h16 : 0 < (Matrix.of ![frameY x 1 0 2 6 3 - frameY x 1 0 2 6 4,
-      frameY x 1 0 2 6 6 - frameY x 1 0 2 6 4,
-      frameY x 1 0 2 6 2 - frameY x 1 0 2 6 5]).det) :
-    IsRupert (univ.image x) ∨ 0 ≤ ⟪x 2 - x 5, x 6 - x 3⟫ := by
-  have hE := frameE_det_ne_of_fac F
-  have H := facts_of_fac F hs ht hx3
-  have hPV := pivValid_cB1 H h01 h06 h11 h16
-  rcases rowOr F (k := 4) (by norm_num) cB1 cB1_inj hPV with h | h
-  swap
-  · exact Or.inl h
-  right
-  have hsy : ∀ a b, frameGram x 1 0 2 6 a b = frameGram x 1 0 2 6 b a :=
-    frameGram_symm x 1 0 2 6
-  rw [pairG_pivC_eq _ hsy] at h
-  have hmid : ⟪x 2 - x 5, x 6 - x 3⟫ =
-      ipG (frameGram x 1 0 2 6) (frameY x 1 0 2 6 2 - frameY x 1 0 2 6 5)
-        (frameY x 1 0 2 6 6 - frameY x 1 0 2 6 3) := by
-    rw [inner_frameGram x 1 0 2 6 hE 2 5 6 3]
-    simp only [pairG, outerM, ipG, Fin.sum_univ_three]
-    rw [hsy 1 0, hsy 2 0, hsy 2 1]
-    ring
-  rw [hmid]
-  linarith
-
 /-! ### B2 (`C0635|R:E06V1^E63V2+`) -/
 
 theorem b2_sigma_pos {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
@@ -583,41 +545,5 @@ private lemma pivValid_cB2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts 
   rw [ite_eq_left hne, ite_eq_left hne, hik, hwk] at hpos
   rw [det_add_right7, det_smul37]
   exact hpos
-
-/-- **B2 (`T32` gap `0 ≤ ⟪x 6 - x 4, x 2 - x 3⟫`)** from `C0635|R:E06V1^E63V2+`. -/
-theorem b2_gap {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (h21 : 0 < (Matrix.of ![frameY x 1 0 2 6 5 - frameY x 1 0 2 6 3,
-      frameY x 1 0 2 6 1 - frameY x 1 0 2 6 3,
-      frameY x 1 0 2 6 6 - frameY x 1 0 2 6 4]).det)
-    (h22 : 0 < (Matrix.of ![frameY x 1 0 2 6 5 - frameY x 1 0 2 6 3,
-      frameY x 1 0 2 6 2 - frameY x 1 0 2 6 3,
-      frameY x 1 0 2 6 6 - frameY x 1 0 2 6 4]).det)
-    (h31 : 0 < (Matrix.of ![frameY x 1 0 2 6 0 - frameY x 1 0 2 6 5,
-      frameY x 1 0 2 6 1 - frameY x 1 0 2 6 5,
-      frameY x 1 0 2 6 6 - frameY x 1 0 2 6 4]).det)
-    (h32 : 0 < (Matrix.of ![frameY x 1 0 2 6 0 - frameY x 1 0 2 6 5,
-      frameY x 1 0 2 6 2 - frameY x 1 0 2 6 5,
-      frameY x 1 0 2 6 6 - frameY x 1 0 2 6 4]).det) :
-    IsRupert (univ.image x) ∨ 0 ≤ ⟪x 6 - x 4, x 2 - x 3⟫ := by
-  have hE := frameE_det_ne_of_fac F
-  have H := facts_of_fac F hs ht hx3
-  have hPV := pivValid_cB2 H h21 h22 h31 h32
-  rcases rowOr F (k := 4) (by norm_num) cB2 cB2_inj hPV with h | h
-  swap
-  · exact Or.inl h
-  right
-  have hsy : ∀ a b, frameGram x 1 0 2 6 a b = frameGram x 1 0 2 6 b a :=
-    frameGram_symm x 1 0 2 6
-  rw [pairG_pivC_eq _ hsy] at h
-  have hmid : ⟪x 6 - x 4, x 2 - x 3⟫ =
-      ipG (frameGram x 1 0 2 6) (frameY x 1 0 2 6 6 - frameY x 1 0 2 6 4)
-        (frameY x 1 0 2 6 2 - frameY x 1 0 2 6 3) := by
-    rw [inner_frameGram x 1 0 2 6 hE 6 4 2 3]
-    simp only [pairG, outerM, ipG, Fin.sum_univ_three]
-    rw [hsy 1 0, hsy 2 0, hsy 2 1]
-    ring
-  rw [hmid]
-  linarith
 
 end Minimality.T24.ResidueRows

@@ -158,31 +158,6 @@ def t2R (x : Sh) : Fin 8 → Fin 3 → ℝ :=
 def gam (x : Sh) : ℝ :=
   x.b * (x.d * x.r - x.f * x.p) + (x.a + x.c - 1) * (x.r * (1 - x.e) - x.f * (1 - x.q))
 
-/-- A certificate combination: nonnegative, uses only the valid label, ObDualOK. -/
-def CertOK (x : Sh) (lam : Fin 8 → ℝ) : Prop :=
-  (∀ i, 0 ≤ lam i) ∧ (gam x ≤ 0 → lam 6 = 0) ∧ (0 < gam x → lam 5 = 0) ∧
-    ObDualOK (mOf (t2S x) (t2R x) lam)
-
-theorem t2_close (x : Sh) (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0)
-    (h12 : G 1 2 ≤ 0) (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w)
-    (hrow : ∀ i, i ≠ 5 → i ≠ 6 → 0 ≤ pr G (t2S x i) (t2R x i))
-    (hL5 : gam x ≤ 0 → 0 ≤ pr G (t2S x 5) (t2R x 5))
-    (hL8 : 0 < gam x → 0 ≤ pr G (t2S x 6) (t2R x 6))
-    (lam : Fin 8 → ℝ) (hc : CertOK x lam) : False := by
-  obtain ⟨hl, h6, h5, hm⟩ := hc
-  refine close_of_dualOK hs h01 h02 h12 hpd (t2S x) (t2R x) lam (fun i => ?_) hm
-  by_cases i5 : i = 5
-  · subst i5
-    by_cases hg : gam x ≤ 0
-    · exact mul_nonneg (hl 5) (hL5 hg)
-    · rw [h5 (by linarith)]; simp
-  by_cases i6 : i = 6
-  · subst i6
-    by_cases hg : gam x ≤ 0
-    · rw [h6 hg]; simp
-    · exact mul_nonneg (hl 6) (hL8 (by linarith))
-  exact mul_nonneg (hl i) (hrow i i5 i6)
-
 /-! ### A289 `plane_pd_closer` (z = 0 plane) and the two natural cells -/
 
 /-- A289 §1A (indices 1 ↔ 2 swapped): `A = <(1,-1,0), (p,W,0)>`, `T = <(-dx,dz,dy), (u,v,0)>`. -/
@@ -287,64 +262,5 @@ theorem cellA8_false (x : Sh) (hx : T2F x) (hs : ∀ i j, G i j = G j i) (h01 : 
   refine plane_z hs h01 h02 h12 hpd hx.hp hx.hW (by linear_combination hΔ) hx.hac hx.hb.le
     (by linarith [hx.hcr]) (by linarith [hx.hbq]) ?_ hA hL8
   linarith [hx.hAW]
-
-/-- **The T2 certificate** (s596).  Rows as hypotheses, L5 / L8 by the `Γ46` split; the cell
-disjunction is `CellA5 ∨ CellA8 ∨ ∃ lam, CertOK`. -/
-theorem t2_certificate (x : Sh) (hx : T2F x) (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0)
-    (h02 : G 0 2 ≤ 0) (h12 : G 1 2 ≤ 0) (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w)
-    (hrow : ∀ i, i ≠ 5 → i ≠ 6 → 0 ≤ pr G (t2S x i) (t2R x i))
-    (hL5 : gam x ≤ 0 → 0 ≤ pr G (t2S x 5) (t2R x 5))
-    (hL8 : 0 < gam x → 0 ≤ pr G (t2S x 6) (t2R x 6))
-    (hcell : CellA5 x ∨ CellA8 x ∨ ∃ lam, CertOK x lam) : False := by
-  rcases hcell with h | h | ⟨lam, h⟩
-  · exact cellA5_false x hx hs h01 h02 h12 hpd (hrow 0 (by decide) (by decide)) (hL5 h.1) h
-  · exact cellA8_false x hx hs h01 h02 h12 hpd (hrow 0 (by decide) (by decide)) (hL8 h.1) h
-  · exact t2_close x hs h01 h02 h12 hpd hrow hL5 hL8 lam h
-
-/-- **Y-frame form** of `t2_certificate`: rows exactly as in `OffBandFreeRows.t2_rows` /
-`OffBandT2Rows` (frame `x1 = 0, x0 = E0, x2 = E1, x6 = E2`). -/
-theorem t2_certificate_Y {Y : Fin 7 → Fin 3 → ℝ} {p q r a b c d e f : ℝ}
-    (hY0 : Y 0 = ![1, 0, 0]) (hY2 : Y 2 = ![0, 1, 0]) (hY6 : Y 6 = ![0, 0, 1])
-    (hY3 : Y 3 = ![p, q, r]) (hY4 : Y 4 = ![a, b, c]) (hY5 : Y 5 = ![d, e, f])
-    (hx : T2F ⟨p, q, r, a, b, c, d, e, f⟩)
-    (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0) (h12 : G 1 2 ≤ 0)
-    (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w)
-    (hA : 0 ≤ pr G (Y 0 - Y 2) (rA Y)) (hD1 : 0 ≤ pr G (Y 0 - Y 4) (Y 6 - Y 3))
-    (hD4 : 0 ≤ pr G (Y 0 - Y 5) (Y 2 - Y 3)) (hM4 : 0 ≤ pr G (Y 0 - Y 4) (rA Y))
-    (hL2 : 0 ≤ pr G (Y 3 - Y 5) ![d + e - 1, 0, f])
-    (hL5 : gam ⟨p, q, r, a, b, c, d, e, f⟩ ≤ 0 →
-      0 ≤ pr G (Y 3 - Y 4) ![d * r - f * p, e * r - f * q + f - r, 0])
-    (hL8 : 0 < gam ⟨p, q, r, a, b, c, d, e, f⟩ → 0 ≤ pr G (Y 3 - Y 4) ![a + c - 1, b, 0])
-    (hP4 : 0 ≤ pr G (Y 2 - Y 5) (Y 3 - Y 4))
-    (hcell : CellA5 ⟨p, q, r, a, b, c, d, e, f⟩ ∨ CellA8 ⟨p, q, r, a, b, c, d, e, f⟩ ∨
-      ∃ lam, CertOK ⟨p, q, r, a, b, c, d, e, f⟩ lam) : False := by
-  have e02 : Y 0 - Y 2 = ![1, -1, 0] := by rw [hY0, hY2]; funext k; fin_cases k <;> simp
-  have e04 : Y 0 - Y 4 = ![1 - a, -b, -c] := by rw [hY0, hY4]; funext k; fin_cases k <;> simp
-  have e05 : Y 0 - Y 5 = ![1 - d, -e, -f] := by rw [hY0, hY5]; funext k; fin_cases k <;> simp
-  have e63 : Y 6 - Y 3 = ![-p, -q, 1 - r] := by rw [hY6, hY3]; funext k; fin_cases k <;> simp
-  have e23 : Y 2 - Y 3 = ![-p, 1 - q, -r] := by rw [hY2, hY3]; funext k; fin_cases k <;> simp
-  have e35 : Y 3 - Y 5 = ![p - d, q - e, r - f] := by rw [hY3, hY5]; funext k; fin_cases k <;> simp
-  have e34 : Y 3 - Y 4 = ![p - a, q - b, r - c] := by rw [hY3, hY4]; funext k; fin_cases k <;> simp
-  have e25 : Y 2 - Y 5 = ![-d, 1 - e, -f] := by rw [hY2, hY5]; funext k; fin_cases k <;> simp
-  have eA : rA Y = ![p, q + r - 1, 0] := by
-    funext k; fin_cases k <;> simp [rA, hY3]
-  rw [e02, eA] at hA
-  rw [e04, e63] at hD1
-  rw [e05, e23] at hD4
-  rw [e04, eA] at hM4
-  rw [e35] at hL2
-  rw [e34] at hL5 hL8
-  rw [e25, e34] at hP4
-  refine t2_certificate _ hx hs h01 h02 h12 hpd (fun i h5 h6 => ?_) (by simpa [t2S, t2R] using hL5)
-    (by simpa [t2S, t2R] using hL8) hcell
-  fin_cases i
-  · simpa [t2S, t2R] using hA
-  · simpa [t2S, t2R] using hD1
-  · simpa [t2S, t2R] using hD4
-  · simpa [t2S, t2R] using hM4
-  · simpa [t2S, t2R] using hL2
-  · exact absurd rfl h5
-  · exact absurd rfl h6
-  · simpa [t2S, t2R] using hP4
 
 end Minimality.OffBandT2Cert

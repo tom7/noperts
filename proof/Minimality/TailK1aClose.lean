@@ -151,7 +151,6 @@ theorem z64_Y {Y : Fin 7 → Fin 3 → ℝ}
     simp only [mulDot G hGs, bil, Pi.sub_apply]; ring
   rw [e]; exact hE1
 
-
 /-! ### `lam > 0` and `b < q` from `LamD >= 0` -/
 
 theorem tailK1_lam_ids {P3 P4 P5 : Fin 3 → ℝ} {s t : ℝ} (hx : Hx3 P3 P4 P5 s t) :
@@ -391,31 +390,6 @@ theorem pp_D2 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
       Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val]
     nlinarith [mul_pos (neg_pos.2 hDb) (neg_pos.2 hDb)]
 
-theorem pp_XA {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
-    (hE : (frameE x 1 0 2 6).det ≠ 0)
-    (hDb : Yf x 4 1 * Yf x 3 0 - Yf x 4 0 * Yf x 3 1 < 0)
-    (hdiff : 0 < (Yf x 4 2 - 1) * (Yf x 4 1 - Yf x 3 1) - Yf x 4 1 * (Yf x 4 2 - Yf x 3 2)) :
-    ParPairAt (fun i => x (cJ34 i)) (x 4 - x 3) 2 1 := by
-  refine pp_gen34 hE 2 1 ?_
-  intro j hj
-  rcases zc4 j with rfl | rfl | rfl | rfl
-  · show cr34 (Yf x 4 - Yf x 3) (Yf x 4 - Yf x 6) (Yf x 0 - Yf x 1) *
-        cr34 (Yf x 4 - Yf x 3) (Yf x 4 - Yf x 6) (Yf x 1 - Yf x 6) < 0
-    simp only [cr34, H.hY0, H.hY1, H.hY2, H.hY6, Pi.sub_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val]
-    nlinarith [mul_neg_of_pos_of_neg hdiff hDb]
-  · exact absurd rfl hj
-  · show cr34 (Yf x 4 - Yf x 3) (Yf x 4 - Yf x 6) (Yf x 6 - Yf x 1) *
-        cr34 (Yf x 4 - Yf x 3) (Yf x 4 - Yf x 6) (Yf x 1 - Yf x 6) < 0
-    simp only [cr34, H.hY0, H.hY1, H.hY2, H.hY6, Pi.sub_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val]
-    nlinarith [mul_pos (neg_pos.2 hDb) (neg_pos.2 hDb)]
-  · show cr34 (Yf x 4 - Yf x 3) (Yf x 4 - Yf x 6) (Yf x 4 - Yf x 1) *
-        cr34 (Yf x 4 - Yf x 3) (Yf x 4 - Yf x 6) (Yf x 1 - Yf x 6) < 0
-    simp only [cr34, H.hY0, H.hY1, H.hY2, H.hY6, Pi.sub_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val]
-    nlinarith [mul_pos (neg_pos.2 hDb) (neg_pos.2 hDb)]
-
 theorem pp_XB {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
     (hE : (frameE x 1 0 2 6).det ≠ 0)
     (hDb : Yf x 4 1 * Yf x 3 2 - Yf x 4 2 * Yf x 3 1 < 0)
@@ -440,31 +414,6 @@ theorem pp_XB {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
       Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val]
     nlinarith [mul_neg_of_pos_of_neg hdiff hDb]
   · exact absurd rfl hj
-
-theorem pp_E1 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
-    (hE : (frameE x 1 0 2 6).det ≠ 0)
-    (hDb : Yf x 4 1 * Yf x 3 2 - Yf x 4 2 * Yf x 3 1 < 0)
-    (hdiff : 0 < (Yf x 4 1 * Yf x 3 0 - Yf x 4 0 * Yf x 3 1) - (Yf x 4 1 - Yf x 3 1)) :
-    ParPairAt (fun i => x (cJ34 i)) (x 4 - x 3) 3 1 := by
-  refine pp_gen34 hE 3 1 ?_
-  intro j hj
-  rcases zc4 j with rfl | rfl | rfl | rfl
-  · show cr34 (Yf x 4 - Yf x 3) (Yf x 0 - Yf x 4) (Yf x 0 - Yf x 1) *
-        cr34 (Yf x 4 - Yf x 3) (Yf x 0 - Yf x 4) (Yf x 1 - Yf x 4) < 0
-    simp only [cr34, H.hY0, H.hY1, H.hY2, H.hY6, Pi.sub_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val]
-    nlinarith [mul_pos (neg_pos.2 hDb) (neg_pos.2 hDb)]
-  · exact absurd rfl hj
-  · show cr34 (Yf x 4 - Yf x 3) (Yf x 0 - Yf x 4) (Yf x 6 - Yf x 1) *
-        cr34 (Yf x 4 - Yf x 3) (Yf x 0 - Yf x 4) (Yf x 1 - Yf x 4) < 0
-    simp only [cr34, H.hY0, H.hY1, H.hY2, H.hY6, Pi.sub_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val]
-    nlinarith [mul_neg_of_pos_of_neg hdiff hDb]
-  · show cr34 (Yf x 4 - Yf x 3) (Yf x 0 - Yf x 4) (Yf x 4 - Yf x 1) *
-        cr34 (Yf x 4 - Yf x 3) (Yf x 0 - Yf x 4) (Yf x 1 - Yf x 4) < 0
-    simp only [cr34, H.hY0, H.hY1, H.hY2, H.hY6, Pi.sub_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val]
-    nlinarith [mul_pos (neg_pos.2 hDb) (neg_pos.2 hDb)]
 
 /-! ### Instances, shapes, covers -/
 
@@ -678,140 +627,6 @@ theorem cover34_YpXB {x : Fin 7 → ℝ³} (u : ℝ³) (f04 : 0 < ⟪x 4 - x 0, 
 
 /-! ### The closer, facts form -/
 
-theorem closer34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (T : Set (EdgeInst 9 7 s0x_S24)) (hT : T.Finite) (hTm : ∀ I ∈ T, ∃ a b, I = mkJ a b)
-    (N0 : ⟪F.N 0, x 4 - x 3⟫ < 0) (N1 : 0 < ⟪F.N 1, x 4 - x 3⟫)
-    (N2 : ⟪F.N 2, x 4 - x 3⟫ < 0) (N5 : ⟪F.N 5, x 4 - x 3⟫ < 0)
-    (hpp : ∀ I ∈ T, ParPairAt (fun i => x (I.c i)) (x 4 - x 3) I.a I.b)
-    (hcov : ∀ w : ℝ³, (∀ a b, 0 < ⟪x b - x a, x 4 - x 3⟫ → 0 < ⟪x b - x a, w⟫) →
-      (∀ a b, a ≠ b → ⟪x b - x a, w⟫ ≠ 0) →
-      ∃ I ∈ T, DepthSepZ (fun i => ⟪x (I.c i), w⟫) I.a I.b) :
-    IsRupert (Finset.univ.image x) := by
-  have hx := EdgeViewLink.inj_of_fac24 F
-  have N4 : 0 < ⟪F.N 4, x 4 - x 3⟫ := face_up_of_mem F (by decide) (by decide)
-  have N6 : ⟪F.N 6, x 4 - x 3⟫ < 0 := face_down_of_mem F (by decide) (by decide)
-  have N7 : ⟪F.N 7, x 4 - x 3⟫ < 0 := face_down_of_mem F (by decide) (by decide)
-  refine Minimality.FaceTieBridge.isRupert_edgeOn_closedTie F hx (u := x 4 - x 3)
-    ∅ {3, 8} ?_ ?_ ?_ T hT ?_ ?_ ?_ hpp hcov
-  · intro t ht; simp at ht
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl <;>
-      (rw [F.inner_sub, F.zero _ 4 (by decide), F.zero _ 3 (by decide)]; ring)
-  · refine ⟨x 2 - x 3, by simp, ?_⟩
-    intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl <;> exact face_down_of_mem F (by decide) (by decide)
-  · intro I hI
-    obtain ⟨a, b, rfl⟩ := hTm I hI
-    exact cyc34
-  · intro I hI t ht
-    obtain ⟨a, b, rfl⟩ := hTm I hI
-    have ht' : t ∈ ({1, 4} : Finset (Fin 9)) := ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht'
-    right
-    rcases ht' with rfl | rfl
-    · exact N1
-    · exact N4
-  · intro I hI t ht
-    obtain ⟨a, b, rfl⟩ := hTm I hI
-    have ht' : t ∈ ({0, 2, 3, 5, 6, 7, 8} : Finset (Fin 9)) := ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht'
-    rcases ht' with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · exact Or.inr N0
-    · exact Or.inr N2
-    · exact Or.inl (by simp)
-    · exact Or.inr N5
-    · exact Or.inr N6
-    · exact Or.inr N7
-    · exact Or.inl (by simp)
-
-/-- **K1a closer at view 34, depth-facts form.**  `u' = x4 - x3`; facts `z0 < z4`, `z1 < z6`,
-`z0 < z6`; literals `s < 1`, `b < q`, `p < a`, `r < c`; ties `Y ≠ 0`, `X ≠ 0` excluded. -/
-theorem isRupert_tailK1a_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hs1 : s < 1) (hbq : Yf x 4 1 < Yf x 3 1) (hpa : Yf x 3 0 < Yf x 4 0)
-    (hrc : Yf x 3 2 < Yf x 4 2)
-    (hY : Yf x 4 1 * (1 - Yf x 3 0) - Yf x 3 1 * (1 - Yf x 4 0) ≠ 0)
-    (hX : (Yf x 4 2 - 1) * (Yf x 4 1 - Yf x 3 1) - Yf x 4 1 * (Yf x 4 2 - Yf x 3 2) ≠ 0)
-    (z04 : 0 < ⟪x 4 - x 0, x 4 - x 3⟫) (z16 : 0 < ⟪x 6 - x 1, x 4 - x 3⟫)
-    (z06 : 0 < ⟪x 6 - x 0, x 4 - x 3⟫) :
-    IsRupert (Finset.univ.image x) := by
-  have hE := frameE_det_ne_of_fac F
-  have H : Facts (Yf x) s t := facts_of_fac F hs ht hx3
-  have N0 := fs0 F hrc
-  have N1 := fs1 F hbq
-  have N2 := fs2 F H hs1
-  have N5 := fs5 F hpa
-  have hp := H.p30; have hq := H.p31; have hr := H.p32
-  have ha := H.p40; have hb := H.p41; have hc := H.p42
-  have hD0 : Yf x 4 1 - Yf x 3 1 < 0 := by linarith
-  have hD4 : Yf x 4 1 * Yf x 3 0 - Yf x 4 0 * Yf x 3 1 < 0 := by
-    nlinarith [mul_pos ha (sub_pos.2 hbq), mul_pos hb (sub_pos.2 hpa)]
-  have hD1 : Yf x 4 1 * Yf x 3 2 - Yf x 4 2 * Yf x 3 1 < 0 := by
-    nlinarith [mul_pos (sub_pos.2 hbq) hr, mul_pos hq (sub_pos.2 hrc)]
-  rcases lt_or_gt_of_ne hY with hYn | hYp <;> rcases lt_or_gt_of_ne hX with hXn | hXp
-  · -- Y < 0, Xe < 0
-    refine closer34 F {mkJ 0 3, mkJ 1 0, mkJ 3 1} (((Set.finite_singleton _).insert _).insert _)
-      ?_ N0 N1 N2 N5 ?_ ?_
-    · intro I hI
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hI
-      rcases hI with rfl | rfl | rfl <;> exact ⟨_, _, rfl⟩
-    · intro I hI
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hI
-      rcases hI with rfl | rfl | rfl
-      · exact pp_XB H hE hD1 (by linarith)
-      · exact pp_C H hE hD0 (by linarith)
-      · exact pp_E1 H hE hD1 (by linarith)
-    · exact fun w hw hne => by
-        have := cover34_YnXB (x := x) (x 4 - x 3) z04 z16 z06 w hw hne
-        simpa using this
-  · -- Y < 0, Xe > 0
-    refine closer34 F {mkJ 2 1, mkJ 1 0, mkJ 3 1} (((Set.finite_singleton _).insert _).insert _)
-      ?_ N0 N1 N2 N5 ?_ ?_
-    · intro I hI
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hI
-      rcases hI with rfl | rfl | rfl <;> exact ⟨_, _, rfl⟩
-    · intro I hI
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hI
-      rcases hI with rfl | rfl | rfl
-      · exact pp_XA H hE hD4 (by linarith)
-      · exact pp_C H hE hD0 (by linarith)
-      · exact pp_E1 H hE hD1 (by linarith)
-    · exact fun w hw hne => by
-        have := cover34_YnXA (x := x) (x 4 - x 3) z04 z16 z06 w hw hne
-        simpa using this
-  · -- Y > 0, Xe < 0
-    refine closer34 F {mkJ 0 3, mkJ 1 3, mkJ 3 2} (((Set.finite_singleton _).insert _).insert _)
-      ?_ N0 N1 N2 N5 ?_ ?_
-    · intro I hI
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hI
-      rcases hI with rfl | rfl | rfl <;> exact ⟨_, _, rfl⟩
-    · intro I hI
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hI
-      rcases hI with rfl | rfl | rfl
-      · exact pp_XB H hE hD1 (by linarith)
-      · exact pp_D1 H hE hD4 (by linarith)
-      · exact pp_D2 H hE (by linarith) (by linarith)
-    · exact fun w hw hne => by
-        have := cover34_YpXB (x := x) (x 4 - x 3) z04 z16 z06 w hw hne
-        simpa using this
-  · -- Y > 0, Xe > 0
-    refine closer34 F {mkJ 2 1, mkJ 1 3, mkJ 3 2} (((Set.finite_singleton _).insert _).insert _)
-      ?_ N0 N1 N2 N5 ?_ ?_
-    · intro I hI
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hI
-      rcases hI with rfl | rfl | rfl <;> exact ⟨_, _, rfl⟩
-    · intro I hI
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hI
-      rcases hI with rfl | rfl | rfl
-      · exact pp_XA H hE hD4 (by linarith)
-      · exact pp_D1 H hE hD4 (by linarith)
-      · exact pp_D2 H hE (by linarith) (by linarith)
-    · exact fun w hw hne => by
-        have := cover34_YpXA (x := x) (x 4 - x 3) z04 z16 z06 w hw hne
-        simpa using this
-
 /-! ### Wiring to the tail context -/
 
 theorem Gm_eqS (x : Fin 7 → ℝ³) : Gm x = (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 := by
@@ -839,79 +654,17 @@ structure K1aLits (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ) : Prop where
   hQ : 0 < (Y 4 0 + Y 4 1 + Y 4 2 - 1) -
     t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2))
 
-/-- **K1a closer** (`p < a`, `D0 < 0`) on the tail context. -/
-theorem isRupert_tailK1a {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (C : TailCtx x F s t) (L : K1aLits (Yf x) s t)
-    (hid : Z16Id (Gm x) (Yf x 3) (Yf x 4) (Yf x 5) s t) : IsRupert (Finset.univ.image x) := by
-  have hE := frameE_det_ne_of_fac F
-  have H : Facts (Yf x) s t := C.facts
-  obtain ⟨hbq, hlam⟩ := tailK1_lam_pos H L.hLamD
-  have hW : 0 < Yf x 3 1 + Yf x 3 2 - 1 := by linarith [H.p32, C.hq1]
-  have hgdet : (Matrix.of ![Yf x 4 - Yf x 0, Yf x 6 - Yf x 0, Yf x 3 - Yf x 2]).det < 0 := C.hg
-  have hGs := Gm_symm x
-  have hpd : 0 < ((Gm x) *ᵥ (Yf x 4 - Yf x 0)) ⬝ᵥ (Yf x 4 - Yf x 0) :=
-    Gm_pd hE _ fun h => by
-      have := congrFun h 1
-      simp [H.hY0] at this
-      linarith [H.p41]
-  have hpd' : 0 < ((Gm x) *ᵥ (Yf x 4 - Yf x 3)) ⬝ᵥ (Yf x 4 - Yf x 3) :=
-    Gm_pd hE _ fun h => by
-      have := congrFun h 0
-      simp at this
-      linarith [L.hpa]
-  by_contra hnot
-  obtain ⟨E, hEp, hG, hnotE⟩ : ∃ E : Matrix (Fin 3) (Fin 3) ℝ, 0 < E.det ∧
-      Eᵀ * E = (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 ∧
-      ¬ IsRupert ((Finset.univ.image (Yf x)).image (emb E)) := by
-    by_contra hcon
-    push Not at hcon
-    exact hnot (isRupert_of_frame x 1 0 2 6 hE hcon)
-  have r3a := Minimality.TailRowsC.row3a_of_not_rupert H L.hLam2 hW L.hr1 L.hkW L.h2 L.h3 L.h4
-    E hEp hnotE
-  have r3q := Minimality.TailLamPos.r3_of_not_rupert_of_Q H hW hgdet L.hQ E hEp hnotE
-  have e1 := Minimality.TailRowsE.e1_of_not_rupert H L.hpa hbq L.hrc E hEp hnotE
-  rw [hG, ← Gm_eqS] at r3a r3q e1
-  have z04 := z34_Y H (Gm x) hGs L.hs1 hlam L.hA1 L.hkW L.hD0 r3a r3q e1 hpd
-  have z16 := z16_Y H (Gm x) hid L.hs1 hlam L.hA1 L.hkW L.hLE hbq L.hpa L.hD0 r3a r3q e1 hpd hpd'
-  have z64 := z64_Y (Gm x) hGs e1
-  have i04 : 0 < ⟪x 4 - x 0, x 4 - x 3⟫ := by rw [inner_G hE]; exact z04
-  have i16 : 0 < ⟪x 6 - x 1, x 4 - x 3⟫ := by rw [inner_G hE]; exact z16
-  have i64 : 0 ≤ ⟪x 6 - x 4, x 4 - x 3⟫ := by rw [inner_G hE]; exact z64
-  have i06 : 0 < ⟪x 6 - x 0, x 4 - x 3⟫ := by
-    have : x 6 - x 0 = (x 6 - x 4) + (x 4 - x 0) := by abel
-    rw [this, inner_add_left]; linarith
-  exact hnot (isRupert_tailK1a_facts F C.hs C.ht C.hx3 L.hs1 hbq L.hpa L.hrc L.hY L.hX i04 i16 i06)
-
 /-! ### Satisfiability at an exact K1a shape (`s = 3/10`, `t = 19/20`) -/
 
 noncomputable def Ysh : Fin 7 → Fin 3 → ℝ :=
   ![![1, 0, 0], ![0, 0, 0], ![0, 1, 0], ![49/50, 607/400, 2/5], ![5/4, 3/20, 7/10],
     ![9/10, 31/20, 1/5], ![0, 0, 1]]
 
-lemma facts_sh : Facts Ysh (3/10) (19/20) := by
-  refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
-    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  first
-  | (funext i; fin_cases i <;> simp [Ysh] <;> (try norm_num))
-  | (norm_num [Ysh, Matrix.det_fin_three])
-
 noncomputable def Gsh : Matrix (Fin 3) (Fin 3) ℝ := !![5, 0, 0; 0, 3, -5/2; 0, -5/2, 5]
-
-theorem Gsh_symm : Gshᵀ = Gsh := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Gsh]
 
 macro "ex2" : tactic => `(tactic| ((try simp [R3Af, R3Qf, E1f, rho4f, Gsh, Ysh, lamf, d4f, Wf, A1f, kWf, Sf, Pqf, a1f, LEf, D0f, wf,
   a6f, a2f, dt, vAf, e0, e2, e6, Minimality.RowC01234N.Lam2_244, Minimality.TailFlipFacet.aD,
   Minimality.TailFlipFacet.dD, Matrix.det_fin_three, Matrix.vecHead, Matrix.vecTail,
   Matrix.mulVec, dotProduct, Fin.sum_univ_three]) <;> norm_num))
-
-theorem lits_sh : K1aLits Ysh (3/10) (19/20) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> ex2
-
-theorem z34_ex : 0 < (Gsh *ᵥ (Ysh 4 - Ysh 3)) ⬝ᵥ (Ysh 4 - Ysh 0) := by
-  refine z34_Y facts_sh Gsh Gsh_symm ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> ex2
-
-theorem z16_ex : 0 < (Gsh *ᵥ (Ysh 4 - Ysh 3)) ⬝ᵥ (Ysh 6 - Ysh 1) := by
-  refine z16_Y facts_sh Gsh ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> (try unfold Z16Id) <;> ex2
 
 end Minimality.TailK1aClose

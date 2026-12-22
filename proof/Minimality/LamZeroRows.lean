@@ -417,7 +417,4 @@ example : let y : ZMod 4 → Fin 3 → ℝ := ![YT1120 0, YT1120 5, YT1120 3, YT
   obtain ⟨a, b, c, d, e⟩ := hyps_T1120
   exact rho1_mem_closure_cellSet_ge facts_T1120 a b c d.ge e
 
-lemma tail_g_neg : Minimality.TailRow2346.dg YT1120 < 0 := by
-  norm_num [YT1120, Minimality.TailRow2346.dg, Matrix.det_fin_three]
-
 end Minimality.LamZeroRows

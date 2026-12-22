@@ -106,107 +106,6 @@ private theorem fifthEdge_facing (N : NF29 x) :
       (add_neg_of_nonpos_of_neg (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht) hd.le)
         (mul_neg_of_pos_of_neg (sub_pos.mpr N.hst) N.hb2)) hD
 
-/-- The two fifth-edge facing forms have a common ratio on their
-zero sets exactly at equal heights. -/
-theorem fifthEdge_facing_balance (N : NF29 x) :
-    N.P4 * (N.s * N.dG4 - (1 - N.t) * N.dG) -
-      N.dG * (N.s * N.P5 - (1 - N.t) * N.P4) =
-      N.s * N.D02 * (N.h2 - N.h0) := by
-  dsimp only [P4, P5, dG4, dG, D02]
-  ring
-
-/-- On the 012 wall, the 023 weak sign is precisely height order. -/
-theorem fifthEdge_023_weak_on_012_wall (N : NF29 x)
-    (h012 : (1 - N.t) * N.P4 = N.s * N.P5) :
-    (1 - N.t) * N.dG ≤ N.s * N.dG4 ↔ N.h0 ≤ N.h2 := by
-  have h := fifthEdge_facing_balance N
-  rw [h012, sub_self, mul_zero, sub_zero] at h
-  have hp : 0 < N.P4 := by simpa [P4, mul_comm] using N.hF5
-  have hd : 0 < N.s * N.D02 := mul_pos N.hs (show 0 < N.D02 from N.hDD)
-  constructor
-  · intro h023
-    apply sub_nonneg.mp
-    apply nonneg_of_mul_nonneg_right _ hd
-    rw [← h]
-    exact mul_nonneg hp.le (sub_nonneg.mpr h023)
-  · intro hh
-    apply sub_nonneg.mp
-    apply nonneg_of_mul_nonneg_right _ hp
-    rw [h]
-    exact mul_nonneg hd.le (sub_nonneg.mpr hh)
-
-theorem fifthEdge_double_tie_iff (N : NF29 x)
-    (h012 : (1 - N.t) * N.P4 = N.s * N.P5) :
-    (1 - N.t) * N.dG = N.s * N.dG4 ↔ N.h0 = N.h2 := by
-  have h := fifthEdge_facing_balance N
-  rw [h012, sub_self, mul_zero, sub_zero] at h
-  have hp : N.P4 ≠ 0 := (show 0 < N.P4 by simpa [P4, mul_comm] using N.hF5).ne'
-  have hd : N.s * N.D02 ≠ 0 := (mul_pos N.hs (show 0 < N.D02 from N.hDD)).ne'
-  constructor
-  · intro hz
-    rw [hz, sub_self, mul_zero] at h
-    exact (sub_eq_zero.mp ((mul_eq_zero.mp h.symm).resolve_left hd)).symm
-  · intro hh
-    rw [hh, sub_self, mul_zero] at h
-    exact (sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hp)).symm
-
-/-- If the fifth edge crosses the 124 wall in canonical K1a, the
-023 facet faces strictly forward. The 035 facet bounds the slope
-when the 023 coefficient of that slope is negative. -/
-theorem fifthEdge_023_pos_of_t_gt_one (N : NF29 x) (ha : N.a2 < 0)
-    (hb : 0 < N.b0) (ht : 1 < N.t) :
-    (1 - N.t) * N.dG < N.s * N.dG4 := by
-  let A := 1 - N.b0 - N.h0
-  have h035 : 0 < N.s * A + N.a0 * (N.t - 1) := by
-    dsimp only [A]
-    nlinarith only [N.d035]
-  have hA : 0 < A := by
-    have hneg := mul_neg_of_neg_of_pos N.ha0 (sub_pos.mpr ht)
-    exact pos_of_mul_pos_left (by linarith only [h035, hneg]) N.hs.le
-  have hh0 : 0 < 1 - N.h0 := by dsimp [A] at hA; linarith
-  by_cases hg : 0 ≤ N.dG
-  · have hh2 : 0 < 1 - N.h2 := by
-      by_contra! h
-      have hneg := mul_neg_of_neg_of_pos ha hh0
-      have hnonpos := mul_nonpos_of_nonneg_of_nonpos (neg_nonneg.mpr N.ha0.le) h
-      dsimp [dG] at hg
-      nlinarith only [hg, hneg, hnonpos]
-    have hdg4 : 0 < N.dG4 := by
-      dsimp [dG4]
-      exact sub_pos.mpr ((mul_neg_of_neg_of_pos N.hb2 hh0).trans (mul_pos hb hh2))
-    exact (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht.le) hg).trans_lt
-      (mul_pos N.hs hdg4)
-  · have hg' : N.dG < 0 := lt_of_not_ge hg
-    have he : (-N.a0) * N.dG4 + A * N.dG = (1 - N.h0) * N.DG5 := by
-      dsimp [A, dG4, dG, DG5, D02]
-      ring
-    have hDG5 : 0 < N.DG5 := N.hDG5
-    have hp := mul_pos N.hs (mul_pos hh0 hDG5)
-    have hq := mul_neg_of_pos_of_neg h035 hg'
-    apply lt_of_mul_lt_mul_left _ (neg_nonneg.mpr N.ha0.le)
-    nlinarith only [hp, hq, congrArg (fun r : ℝ => N.s * r) he]
-
-/-- On the side `t < 1` only two further affine facing inequalities
-determine whether the fifth corner edge exposes the 1235 rim. -/
-theorem chamberFifth1235_iff (N : NF29 x) :
-    ChamberFifth1235 N ↔ N.t < 1 ∧
-      (1 - N.t) * N.P4 < N.s * N.P5 ∧
-      (1 - N.t) * N.dG < N.s * N.dG4 := by
-  obtain ⟨h0, h1, h2, h3, h4, _, _, h6⟩ := fifthEdge_facing N
-  constructor
-  · intro hc
-    exact ⟨h4.mp (hc.2 4 (by decide)), h0.mp (hc.1 0 (by decide)), h2.mp (hc.1 2 (by decide))⟩
-  · rintro ⟨ht, hu, hw⟩
-    refine ⟨?_, ?_⟩
-    · intro i hi
-      simp only [mem_insert, mem_singleton] at hi
-      rcases hi with rfl | rfl | rfl | rfl
-      exacts [h0.mpr hu, h1, h2.mpr hw, h3]
-    · intro i hi
-      simp only [mem_insert, mem_singleton] at hi
-      rcases hi with rfl | rfl
-      exacts [h4.mpr ht, h6 ht.le]
-
 /-- The 2364 tilt is the companion fifth-edge region on `1 < t`.
 The last inequality permits equality at the facet 234 wall. -/
 theorem chamberCapFiveQuad_iff (N : NF29 x) :
@@ -455,49 +354,6 @@ private theorem fifthEdge_tangent_normals (N : NF29 x) (ht : N.t = 1) :
   fin_cases i <;>
     simp [cross, nfV, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] <;>
     ring
-
-set_option maxHeartbeats 1000000 in
-/-- The three tangent normals give an exact criterion for the 1235
-wall tilt. -/
-theorem chamberFifth1235Tilt_t_one_iff (N : NF29 x) (ht : N.t = 1) :
-    ChamberFifth1235Tilt N ↔ 0 < N.dG4 ∧ N.b2 + N.h2 < 0 := by
-  constructor
-  · rintro ⟨hup, d, hdown⟩
-    let F := s0x_fac29 N.facets
-    let v := x 5 - x 6
-    obtain ⟨_, _, h2, _, h4n, h4p, _, _⟩ := fifthEdge_facing N
-    have hw := h2.mp (hup 2 (by decide))
-    rw [ht, sub_self, zero_mul] at hw
-    refine ⟨pos_of_mul_pos_right hw N.hs.le, ?_⟩
-    have hz4 : ⟪F.N 4, v⟫ = 0 := by
-      apply le_antisymm
-      · exact le_of_not_gt fun h => (ne_of_gt (h4p.mp h)) ht
-      · exact le_of_not_gt fun h => (ne_of_lt (h4n.mp h)) ht
-    have hz5 : ⟪F.N 5, v⟫ = 0 := by
-      rw [← F.hN, F.zero 5 5 (by decide), F.zero 5 6 (by decide), sub_self]
-    have hz8 : ⟪F.N 8, v⟫ = 0 := by
-      rw [← F.hN, F.zero 8 5 (by decide), F.zero 8 6 (by decide), sub_self]
-    have hd4 : 0 < -⟪F.N 4, d⟫ := by
-      have h := hdown 4 (by decide)
-      change LexPos3 (-⟪F.N 4, v⟫) (-⟪F.N 4, d⟫) 0 at h
-      simpa [LexPos3, hz4] using h
-    have hd5 : 0 < -⟪F.N 5, d⟫ := by
-      have h := hdown 5 (by decide)
-      change LexPos3 (-⟪F.N 5, v⟫) (-⟪F.N 5, d⟫) 0 at h
-      simpa [LexPos3, hz5] using h
-    have hd8 : 0 < -⟪F.N 8, d⟫ := by
-      have h := hdown 8 (by decide)
-      change LexPos3 (-⟪F.N 8, v⟫) (-⟪F.N 8, d⟫) 0 at h
-      simpa [LexPos3, hz8] using h
-    have hh := congrArg (fun u : ℝ³ => ⟪u, d⟫) (fifthEdge_tangent_normals N ht)
-    change ⟪N.s • F.N 4 + N.h2 • F.N 8 + (N.s * (N.b2 + N.h2)) • F.N 5, d⟫ =
-      ⟪(0 : ℝ³), d⟫ at hh
-    simp only [inner_add_left, real_inner_smul_left, inner_zero_left] at hh
-    by_contra! hb
-    nlinarith only [hh, mul_pos N.hs hd4, mul_pos N.hh2 hd8,
-      mul_nonneg (mul_nonneg N.hs.le hb) hd5.le]
-  · rintro ⟨h, hb⟩
-    exact chamberFifth1235Tilt_at_t_one N ht h hb
 
 set_option maxHeartbeats 1000000 in
 /-- The opposite tilt of the same wall ray exposes the companion
@@ -847,58 +703,6 @@ theorem fifth0153_failure (N : NF29 x) (ha : N.a2 < 0) (hc : ChamberFifth0153 N)
   · exact clauses_four (p := fun i => x (fifth0153Rim i)) (lexClause_of_notM
       (fun hm => hh ⟨hm.1, hm.2.2.1, hm.2.1⟩)) (lexClause_of_frontOf hv hf)
 
-/-- In canonical K1a the three 0153 leading depth rows alone admit
-a weak Gram assignment with G55 = 1, g35 = 0 and g45 = -u. -/
-theorem fifth0153_leading_failure (N : NF29 x) (hb : 0 < N.b0) :
-    let p := D035_sp N.a0 N.b0 N.h0 N.s N.t
-    let q := P0_sp N.a0 N.b0 N.h0 N.s N.t
-    ∃ u : ℝ, 0 ≤ u ∧ 1 - N.s ≤ N.s * u ∧
-      (p - N.s) * u ≤ q - N.t ∧ p * u ≤ q := by
-  let p := D035_sp N.a0 N.b0 N.h0 N.s N.t
-  let q := P0_sp N.a0 N.b0 N.h0 N.s N.t
-  let S := S_sp N.s N.t
-  have hS : 0 < S := sub_pos.mpr N.hst
-  have hp : 0 < p := N.d035
-  have ht : 1 - N.s < N.t := by linarith [N.hst]
-  have he : N.s * q - N.t * p = S * (N.b0 * N.s - N.a0 * N.t) := by
-    dsimp [p, q, S, D035_sp, P0_sp, S_sp]
-    ring
-  have hprod : 0 < S * (N.b0 * N.s - N.a0 * N.t) :=
-    mul_pos hS (sub_pos.mpr ((mul_neg_of_neg_of_pos N.ha0 N.ht).trans (mul_pos hb N.hs)))
-  have hq : 0 < q := pos_of_mul_pos_right (by nlinarith only [he, hprod, mul_pos N.ht hp]) N.hs.le
-  by_cases hsp : N.s ≤ p
-  · have hD : N.t < q := by
-      apply lt_of_mul_lt_mul_left _ N.hs.le
-      nlinarith only [he, hprod, mul_nonneg N.ht.le (sub_nonneg.mpr hsp)]
-    by_cases hs : 1 ≤ N.s
-    · exact ⟨0, le_rfl, by simpa using sub_nonpos.mpr hs, by simpa using sub_nonneg.mpr hD.le,
-        by simpa only [mul_zero] using hq.le⟩
-    · let u := (1 - N.s) / N.s
-      have hu : 0 ≤ u := div_nonneg (sub_nonneg.mpr (le_of_not_ge hs)) N.hs.le
-      have hu' : N.s * u = 1 - N.s := by dsimp [u]; field_simp [N.hs.ne']
-      have hA : N.a0 + N.s * N.h0 ≤ 0 := by
-        by_contra! hA
-        have hpt : 0 ≤ p - N.s := sub_nonneg.mpr hsp
-        have hn : N.a0 * N.t < 0 := mul_neg_of_neg_of_pos N.ha0 N.ht
-        have hs' := mul_pos N.hs hb
-        dsimp [p, D035_sp] at hpt
-        nlinarith only [hpt, hA, hn, hs']
-      have hid : N.s * (q - N.t) + (p - N.s) * (N.s - 1) =
-          -S * (N.a0 + N.s * N.h0) := by
-        dsimp [p, q, S, D035_sp, P0_sp, S_sp]
-        ring
-      have hm : (p - N.s) * u ≤ q - N.t := by
-        apply le_of_mul_le_mul_left _ N.hs
-        nlinarith only [hid, hu', mul_nonneg_of_nonpos_of_nonpos (neg_nonpos.mpr hS.le) hA,
-          congrArg (fun v : ℝ => (p - N.s) * v) hu']
-      exact ⟨u, hu, hu'.ge, hm, by nlinarith only [hm, hu', ht]⟩
-  · let u := q / p
-    have hu : p * u = q := by dsimp [u]; field_simp [hp.ne']
-    have hm : N.t ≤ N.s * u := by
-      apply le_of_mul_le_mul_left _ hp
-      nlinarith only [he, hprod, congrArg (fun v : ℝ => N.s * v) hu]
-    exact ⟨u, (div_pos hq hp).le, ht.le.trans hm, by nlinarith only [hm, hu], hu.le⟩
-
 private def fifth1235Rim : ZMod 4 → Fin 7 := ![1, 2, 3, 5]
 
 theorem fifth1235_failure (N : NF29 x) (hc : ChamberFifth1235LexTilt N)
@@ -1021,51 +825,6 @@ theorem lexAny_of_chamberFifth1235 (N : NF29 x) (hOB : OB6 x) (ha : N.a2 < 0)
     apply hn5
     rw [hl, div_mul_eq_mul_div, sub_neg]
     exact (lt_div_iff₀ N.hs).2 (by nlinarith only [he, mul_pos hS hχ])
-
-/-- Outside the shape comparison the four leading-order depth inequalities
-are feasible with `G55 = 1`, `g35 = 0` and `g45 = -u`. The remaining Gram
-entries do not occur in these inequalities. -/
-theorem fifth1235_leading_failure_of_not_comparison (N : NF29 x)
-    (h : ¬ ChamberFifth1235Comparison N) :
-    let p := P2_sp N.a2 N.b2 N.h2 N.s N.t
-    ∃ u : ℝ, 0 ≤ u ∧ 1 - N.s ≤ N.s * u ∧
-      (p - N.s) * u ≤ N.D234 - N.t ∧ p * u ≤ N.D234 := by
-  let p := P2_sp N.a2 N.b2 N.h2 N.s N.t
-  let D := N.D234
-  have hp : 0 < p := fifth1235_p_pos N
-  have hS : 0 < S_sp N.s N.t := sub_pos.mpr N.hst
-  have ht : 1 - N.s < N.t := by linarith only [N.hst]
-  by_cases hs : N.s ≤ p
-  · have hD : N.t ≤ D :=
-      le_of_not_gt fun hh => h (Or.inl ⟨hs, Or.inl hh⟩)
-    have hH : N.a2 + N.s * N.h2 ≤ 0 :=
-      le_of_not_gt fun hh => h (Or.inl ⟨hs, Or.inr hh⟩)
-    by_cases hs1 : 1 ≤ N.s
-    · exact ⟨0, le_rfl, by simpa using sub_nonpos.mpr hs1, by simpa using sub_nonneg.mpr hD,
-        by simpa only [mul_zero] using (show 0 < N.D234 from N.d234).le⟩
-    · let u := (1 - N.s) / N.s
-      have hu : 0 ≤ u := div_nonneg (sub_nonneg.mpr (le_of_not_ge hs1)) N.hs.le
-      have hu' : N.s * u = 1 - N.s := by
-        dsimp [u]
-        field_simp [N.hs.ne']
-      have he : N.s * (D - N.t) + (p - N.s) * (N.s - 1) =
-          -S_sp N.s N.t * (N.a2 + N.s * N.h2) := fifth1235_coefficient N
-      have hm : (p - N.s) * u ≤ D - N.t := by
-        apply le_of_mul_le_mul_left _ N.hs
-        nlinarith only [he, hu', mul_nonneg_of_nonpos_of_nonpos (neg_nonpos.mpr hS.le) hH,
-          congrArg (fun v : ℝ => (p - N.s) * v) hu']
-      exact ⟨u, hu, hu'.ge, hm, by nlinarith only [hm, hu', ht]⟩
-  · have hχ : N.a2 * N.t - N.b2 * N.s ≤ 0 :=
-      le_of_not_gt fun hh => h (Or.inr ⟨(le_of_not_ge hs), hh⟩)
-    let u := D / p
-    have hu : p * u = D := by dsimp [u]; field_simp [hp.ne']
-    have he : N.t * p - N.s * D = S_sp N.s N.t * (N.a2 * N.t - N.b2 * N.s) :=
-      fifth1235_determinant N
-    have hm : N.t ≤ N.s * u := by
-      apply le_of_mul_le_mul_left _ hp
-      nlinarith only [he, mul_nonpos_of_nonneg_of_nonpos hS.le hχ,
-        congrArg (fun v : ℝ => N.s * v) hu]
-    exact ⟨u, (div_pos N.d234 hp).le, ht.le.trans hm, by nlinarith only [hm, hu], hu.le⟩
 
 end Minimality.H29
 

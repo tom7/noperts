@@ -124,28 +124,6 @@ public theorem s4p_nonneg_not_m12 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have hS5' : 0 ≤ S5_num (x ∘ pi24) := by rw [s5_pi24_eq F]; exact hS4
   exact s5_nonneg_not_m12 (sym24 F) hO' hS5'
 
-/-- `A338 Sec. 2` normalized `0-2` hinge height `H_s(u, v, w) = (1 - s * μ) * (u + v - μ * w) + s * K * w`. -/
-@[expose] public noncomputable def hingeH (K mu s u v w : ℝ) : ℝ :=
-  (1 - s * mu) * (u + v - mu * w) + s * K * w
-
-/-- **`[A338 Sec. 2]`:** At `s_26 = (1 + μ) / (K + μ * (1 + μ))`, `H_{s_26}(x6) = H_{s_26}(x2)`. -/
-public theorem hingeH_s26_x6_eq_x2 {K mu : ℝ} (hd : K + mu * (1 + mu) ≠ 0) :
-    let s26 := (1 + mu) / (K + mu * (1 + mu))
-    hingeH K mu s26 0 0 1 = hingeH K mu s26 0 1 0 := by
-  dsimp only [hingeH]
-  field_simp [hd]
-  ring
-
-/-- **`[A338 Sec. 2]`:** At `s_26 = (1 + μ) / (K + μ * (1 + μ))`,
-`H_{s_26}(u, v, w) - H_{s_26}(x6) = (K / (K + μ * (1 + μ))) * (u + v + w - 1)`. -/
-public theorem hingeH_s26_sub_x6 {K mu u v w : ℝ} (hd : K + mu * (1 + mu) ≠ 0) :
-    let s26 := (1 + mu) / (K + mu * (1 + mu))
-    hingeH K mu s26 u v w - hingeH K mu s26 0 0 1 =
-      (K / (K + mu * (1 + mu))) * (u + v + w - 1) := by
-  dsimp only [hingeH]
-  field_simp [hd]
-  ring
-
 /-- The 2 remaining `LC012Fail` disjuncts compatible with `BoxL2 x F` after eliminating `(m12)`:
 `(m13) 0-2-6-3-4` and `(m28) 0-2-6-4-3-5`. -/
 @[expose] public def LC012BoxL2Fail_noM12 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=

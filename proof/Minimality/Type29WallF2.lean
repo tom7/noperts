@@ -290,19 +290,6 @@ theorem R_pos_of {a h c e k s t : ℝ}
     0 < R_of a h c e k s t :=
   mul_pos (by linarith only [hs]) (Bq_pos_of hs ht hh hak hgn)
 
-/-- `L3_of > 0` on `F2` unconditionally from `g > 0`, `h > 0`, `0 < k < 1`, `s > 1`, `t < 1`,
-`h * c < a * k`, and `WallGNN`'s first conjunct `0 < t * (c - k) - (s - 1) * e`. -/
-theorem L3_pos_of {a h c e k s t : ℝ}
-    (hs : 1 < s) (ht : t < 1) (hh : 0 < h) (hk : 0 < k) (hk1 : k < 1) (hg : 0 < g_of c k)
-    (hak : h * c < a * k) (hgn : 0 < t * (c - k) - (s - 1) * e) :
-    0 < L3_of a h c e k s t := by
-  unfold L3_of
-  have hR : 0 < R_of a h c e k s t := R_pos_of hs ht hh hak hgn
-  have hs1 : 0 < s - 1 := by linarith only [hs]
-  have hs0 : 0 < s := by linarith only [hs]
-  have h1k : 0 < 1 - k := by linarith only [hk1]
-  positivity
-
 /-- `L7_of > 0` on `F2` unconditionally from `g > 0`, `0 < h < k`, `s > 1`, `t < 1`,
 `h * c < a * k`, and `WallGNN`'s first conjunct `0 < t * (c - k) - (s - 1) * e`. -/
 theorem L7_pos_of {a h c e k s t : ℝ}

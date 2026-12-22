@@ -531,23 +531,6 @@ structure A1E25Sample (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop wher
     FrontDet (x 4) (x 5) (x 1) (x 3) (bT25 x) ∧
     FrontDet (x 4) (x 5) (x 6) (x 3) (bT25 x)
 
-/-- Project `A1TieSample` onto `A1E25Sample`. -/
-theorem A1TieSample.toE25Sample {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
-    (hS : A1TieSample x F) : A1E25Sample x F where
-  hc63 := hS.hc63
-  h4 := hS.h4
-  t25_fronts_0536 := hS.t25_fronts_0536
-  t25_fronts_05346 := hS.t25_fronts_05346
-  t25_fronts_01635 := fun h1 h8 =>
-    let ⟨a, b, c, d, e⟩ := hS.t25_fronts_01635 h1 h8
-    ⟨a, b, c, d, e.elim Or.inl (fun h => Or.inr h.1)⟩
-  t25_016435 := fun h1 h8 =>
-    let ⟨hfr, rest⟩ := hS.t25_016435 h1 h8
-    ⟨fun hx4 hx6 =>
-      let ⟨_, _, _, hx1, _⟩ := x1_frame F
-      (hfr hx4 hx1 hx6).2.2.1,
-     rest⟩
-
 /-- Core of `a1_e25` taking `hnLex : ¬ LexAny F` directly. -/
 theorem a1_e25_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hnLex : ¬ LexAny F) (hA1 : Reg.A1 x F) (hO : H24K.SAT.OB1 x) (hS : A1E25Sample x F) :
@@ -606,16 +589,5 @@ theorem a1_e25 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hR : Hole24R x F) (hA1 : Reg.A1 x F) (hO : H24K.SAT.OB1 x) (hS : A1E25Sample x F) :
     ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫ :=
   a1_e25_core F hR.2.2.2.2.1 hA1 hO hS
-
-/-- Strict off-tie form of `a1_e25`: `⟪x 2 - x 5, x 5 - x 0⟫ ≠ 0` yields `⟪x 5, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫`. -/
-theorem a1_e25_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hR : Hole24R x F) (hA1 : Reg.A1 x F) (hO : H24K.SAT.OB1 x) (hS : A1E25Sample x F)
-    (hntie : ⟪x 2 - x 5, x 5 - x 0⟫ ≠ 0) :
-    ⟪x 5, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫ := by
-  have hle := a1_e25 F hR hA1 hO hS
-  refine lt_of_le_of_ne hle ?_
-  intro heq
-  apply hntie
-  rw [inner_sub_left, heq, sub_self]
 
 end Minimality.T24.A1

@@ -78,25 +78,6 @@ theorem exists_w (N n1 n2 n3 : V3) (eps : ℝ) (heps : eps = 1 ∨ eps = -1)
   · rw [sm, d2, k1]; norm_num
   · rw [sm, d3, k1]; norm_num
 
-/-- converse: `0 <= eps * D` (with the sign conditions) gives no cell. -/
-theorem noCell_of_nonneg (N n1 n2 n3 : V3) (eps : ℝ)
-    (h1 : 0 < eps * V3.det N n2 n3) (h2 : 0 < eps * V3.det n1 N n3)
-    (h3 : 0 < eps * V3.det n1 n2 N) (hD : 0 ≤ eps * V3.det n1 n2 n3) :
-    ¬ ∃ w : V3, 0 < V3.dot N w ∧ V3.dot n1 w < 0 ∧ V3.dot n2 w < 0 ∧ V3.dot n3 w < 0 := by
-  rintro ⟨w, hN, a1, a2, a3⟩
-  have key : V3.det n1 n2 n3 * V3.dot N w = V3.det N n2 n3 * V3.dot n1 w +
-      V3.det n1 N n3 * V3.dot n2 w + V3.det n1 n2 N * V3.dot n3 w := by
-    simp only [V3.dot, V3.det]; ring
-  have p0 := mul_nonneg hD hN.le
-  have p1 := mul_neg_of_pos_of_neg h1 a1
-  have p2 := mul_neg_of_pos_of_neg h2 a2
-  have p3 := mul_neg_of_pos_of_neg h3 a3
-  have k2 : eps * V3.det n1 n2 n3 * V3.dot N w = eps * N.det n2 n3 * n1.dot w +
-      eps * n1.det N n3 * n2.dot w + eps * n1.det n2 N * n3.dot w := by
-    have := congrArg (eps * ·) key
-    linarith [this]
-  linarith
-
 /-! ### Motzkin / Gordan in `V3` for 4 neighbor normals -/
 
 def InCone3 (N a b c : V3) : Prop :=
@@ -168,26 +149,6 @@ lemma inCone3_swap23 {N a b c : V3} (h : InCone3 N a b c) : InCone3 N a c b := b
   have e2 : V3.det a N b = -V3.det a b N := by simp only [V3.det]; ring
   have e3 : V3.det a c N = -V3.det a N c := by simp only [V3.det]; ring
   rcases h with ⟨hD, hA, hB, hC⟩ | ⟨hD, hA, hB, hC⟩
-  · exact Or.inr ⟨by linarith, by linarith, by linarith, by linarith⟩
-  · exact Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩
-
-lemma zeroInConv4_swap14 {n1 n2 n3 n4 : V3} (h : ZeroInConv4 n1 n2 n3 n4) :
-    ZeroInConv4 n4 n2 n3 n1 := by
-  have e1 : V3.det n2 n3 n1 = V3.det n1 n2 n3 := by simp only [V3.det]; ring
-  have e2 : -V3.det n4 n3 n1 = V3.det n1 n3 n4 := by simp only [V3.det]; ring
-  have e3 : V3.det n4 n2 n1 = -V3.det n1 n2 n4 := by simp only [V3.det]; ring
-  have e4 : -V3.det n4 n2 n3 = -V3.det n2 n3 n4 := by simp only [V3.det]; ring
-  rcases h with ⟨hA, hB, hC, hD⟩ | ⟨hA, hB, hC, hD⟩
-  · exact Or.inr ⟨by linarith, by linarith, by linarith, by linarith⟩
-  · exact Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩
-
-lemma zeroInConv4_swap24 {n1 n2 n3 n4 : V3} (h : ZeroInConv4 n1 n2 n3 n4) :
-    ZeroInConv4 n1 n4 n3 n2 := by
-  have e1 : V3.det n4 n3 n2 = -V3.det n2 n3 n4 := by simp only [V3.det]; ring
-  have e2 : -V3.det n1 n3 n2 = V3.det n1 n2 n3 := by simp only [V3.det]; ring
-  have e3 : V3.det n1 n4 n2 = -V3.det n1 n2 n4 := by simp only [V3.det]; ring
-  have e4 : -V3.det n1 n4 n3 = V3.det n1 n3 n4 := by simp only [V3.det]; ring
-  rcases h with ⟨hA, hB, hC, hD⟩ | ⟨hA, hB, hC, hD⟩
   · exact Or.inr ⟨by linarith, by linarith, by linarith, by linarith⟩
   · exact Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩
 
@@ -1131,21 +1092,6 @@ theorem noCellIneqs_of_not_facetCell (F : S0xFac 9 s0x_S24 x) (hf : FrameVals x)
   · have := (mul_nonneg_iff_of_pos_left P.hF4).1 rH; linarith
   · have := (mul_nonneg_iff_of_pos_left P.hG6).1 rI; linarith
 
-
-/-- Carbon A277 (checked by `ring`): the 94-term `D_D = det[N_H, N_I, N_C]` collapses. -/
-theorem detD_eq (C : Cfg) : V3.det (NfH C) (NfI C) (NfC C) =
-    -((C.d * C.r - C.p * C.f) * (C.a * C.q - C.b * C.p) -
-      (C.d * (C.q - 1) - C.p * (C.e - 1)) * (C.a * (C.r - 1) - C.p * (C.c - 1))) := by
-  unf; ring
-
-/-- short form of the last inequality of `NoCellIneqs`. -/
-theorem NoCellIneqs.D_short {C : Cfg} (h : NoCellIneqs C) :
-    (C.d * (C.q - 1) - C.p * (C.e - 1)) * (C.a * (C.r - 1) - C.p * (C.c - 1)) ≤
-      (C.d * C.r - C.p * C.f) * (C.a * C.q - C.b * C.p) := by
-  have := h.2.2.2.2.2.2.2
-  rw [detD_eq] at this
-  linarith
-
 /-! ### adapters to the tree's `Facts` / `frameY` (these need the non-module files) -/
 
 /-- the frame configuration read off `Y = frameY x 1 0 2 6`. -/
@@ -1207,46 +1153,6 @@ example : Pos (⟨9/4, 1, 9/4, 7/4, 2, 3/2, 7/4, 3/2⟩ : Cfg) := by
 
 /-! ### Quad facet `G = {0,3,4,5}`: Carbon A277 collapses and `QuadCond` -/
 
-/-- Gap of vertex `k` to facet with outward normal `N` anchored at `v` (positive when `k` is strictly on the negative side). -/
-def gapV (N : V3) (pt : Fin 7 → V3) (v k : Fin 7) : ℝ :=
-  -V3.dot N (V3.sub (pt k) (pt v))
-
-def gF3 (C : Cfg) : ℝ := gapV (NfF C) (Pt C) 0 3
-def gH4 (C : Cfg) : ℝ := gapV (NfH C) (Pt C) 2 4
-def gF6 (C : Cfg) : ℝ := gapV (NfF C) (Pt C) 0 6
-def gE5 (C : Cfg) : ℝ := gapV (NfE C) (Pt C) 0 5
-def gE2 (C : Cfg) : ℝ := gapV (NfE C) (Pt C) 0 2
-def gI5 (C : Cfg) : ℝ := gapV (NfI C) (Pt C) 3 5
-def gI2 (C : Cfg) : ℝ := gapV (NfI C) (Pt C) 3 2
-
-theorem gF3_eq (C : Cfg) : gF3 C = C.s * gF4 C := by
-  simp only [gF3, gapV]; unf; ring
-
-/-- Carbon A277 §1.2 (checked by `ring`): `N_E × N_I = -t g_{G,6} (x4 - x6)`. -/
-theorem cross_NE_NI (C : Cfg) :
-    V3.cross (NfE C) (NfI C) = V3.smul (-(C.t * gG6 C)) (V3.sub (Pt C 4) (Pt C 6)) := by
-  ext <;> simp only [V3.cross, V3.smul, V3.sub] <;> unf <;> ring
-
-/-- Carbon A277 §1.2 (checked by `ring`): `D_EIH = g_{G,6} * t * (g_{H,4} - g_{H,6})`. -/
-theorem det_EIH_eq (C : Cfg) :
-    V3.det (NfE C) (NfI C) (NfH C) = gG6 C * C.t * (gH4 C - gH6 C) := by
-  simp only [gH4, gapV]; unf; ring
-
-/-- Carbon A277 §1.2 (checked by `ring`): `D_EIF = g_{G,6} * t * (g_{F,4} - g_{F,6})`. -/
-theorem det_EIF_eq (C : Cfg) :
-    V3.det (NfE C) (NfI C) (NfF C) = gG6 C * C.t * (gF4 C - gF6 C) := by
-  simp only [gF6, gapV]; unf; ring
-
-/-- Carbon A277 §1.2 (checked by `ring`): `D_EHF = g_{F,3} * (g_{E,5} - g_{E,2})`. -/
-theorem det_EHF_eq (C : Cfg) :
-    V3.det (NfE C) (NfH C) (NfF C) = gF3 C * (gE5 C - gE2 C) := by
-  simp only [gF3, gE5, gE2, gapV]; unf; ring
-
-/-- Carbon A277 §1.2 (checked by `ring`): `D_IHF = g_{F,3} * (g_{I,5} - g_{I,2})`. -/
-theorem det_IHF_eq (C : Cfg) :
-    V3.det (NfI C) (NfH C) (NfF C) = gF3 C * (gI5 C - gI2 C) := by
-  simp only [gF3, gI5, gI2, gapV]; unf; ring
-
 theorem no_w4 (F : S0xFac 9 s0x_S24 x) {k n1 n2 n3 n4 : Fin 9} (hnb : nb k = {n1, n2, n3, n4})
     (h : ¬ FacetCellF F) :
     ¬ ∃ w : V3, 0 < V3.dot (mvec F k) w ∧ V3.dot (mvec F n1) w < 0 ∧ V3.dot (mvec F n2) w < 0 ∧
@@ -1262,30 +1168,6 @@ theorem no_w4 (F : S0xFac 9 s0x_S24 x) {k n1 n2 n3 n4 : Fin 9} (hnb : nb k = {n1
 /-- Explicit Motzkin disjunction for quad facet `G` with neighbor determinants collapsed via Carbon A277. -/
 def QuadCond (C : Cfg) : Prop :=
   QuadMotzkin (NfG C) (NfE C) (NfI C) (NfH C) (NfF C)
-
-/-- Collapsed form of `ZeroInConv4 (NfE C) (NfI C) (NfH C) (NfF C)` using Carbon A277. -/
-theorem zeroInConv4_G_iff (P : Pos C) :
-    ZeroInConv4 (NfE C) (NfI C) (NfH C) (NfF C) ↔
-      ((0 ≤ gI5 C - gI2 C ∧ 0 ≤ -(gE5 C - gE2 C) ∧ 0 ≤ gF4 C - gF6 C ∧ 0 ≤ -(gH4 C - gH6 C)) ∨
-       (gI5 C - gI2 C ≤ 0 ∧ -(gE5 C - gE2 C) ≤ 0 ∧ gF4 C - gF6 C ≤ 0 ∧ -(gH4 C - gH6 C) ≤ 0)) := by
-  have hGt : 0 < gG6 C * C.t := mul_pos P.hG6 P.ht
-  have hF3 : 0 < gF3 C := by rw [gF3_eq]; exact mul_pos P.hs P.hF4
-  rw [ZeroInConv4, det_IHF_eq, det_EHF_eq, det_EIF_eq, det_EIH_eq]
-  constructor
-  · rintro (⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩)
-    · refine Or.inl ⟨(mul_nonneg_iff_of_pos_left hF3).1 h1, ?_,
-        (mul_nonneg_iff_of_pos_left hGt).1 h3, ?_⟩
-      · rw [← mul_neg] at h2; exact (mul_nonneg_iff_of_pos_left hF3).1 h2
-      · rw [← mul_neg] at h4; exact (mul_nonneg_iff_of_pos_left hGt).1 h4
-    · refine Or.inr ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩
-  · rintro (⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩)
-    · refine Or.inl ⟨mul_nonneg hF3.le h1, ?_, mul_nonneg hGt.le h3, ?_⟩
-      · rw [← mul_neg]; exact mul_nonneg hF3.le h2
-      · rw [← mul_neg]; exact mul_nonneg hGt.le h4
-    · refine Or.inr ⟨mul_nonpos_of_nonneg_of_nonpos hF3.le h1, ?_,
-        mul_nonpos_of_nonneg_of_nonpos hGt.le h3, ?_⟩
-      · rw [← mul_neg]; exact mul_nonpos_of_nonneg_of_nonpos hF3.le h2
-      · rw [← mul_neg]; exact mul_nonpos_of_nonneg_of_nonpos hGt.le h4
 
 theorem nc_G {kG kE kI kH kF : ℝ}
     (hG : 0 < kG) (hE : 0 < kE) (hI : 0 < kI) (hH : 0 < kH) (hF : 0 < kF)

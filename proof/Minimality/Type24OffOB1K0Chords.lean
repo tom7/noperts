@@ -237,28 +237,4 @@ theorem lexAny_of_v4603_2a_dec (F : S0xFac 9 s0x_S24 x)
     (k0p3_hA0_lem F hdecK s t hs ht hst hdec hth6 hth2)
     (k0p3_hB0_lem F hdecK s t hs ht hst hdec hth6)
 
-theorem lexAny_of_v4603_2a65 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (h4 : ⟪x 6 - x 5, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 5, x 5 - x 0⟫ = 0)
-    (s t : ℝ) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hD : k0DK x < 0) (hc4 : 1 < oblX6 x 4)
-    (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫)
-    (hth2 : ‖x 5 - x 4‖ ^ 2 < ⟪x 2 - x 4, x 5 - x 4⟫) : Gen.LexAny F :=
-  lexAny_of_v4603_2a_dec F hkJ
-    (k0p3_dec F (x 6 - x 5) (k0p3_ne F 6 5 (by decide)) h4 h5 k0p3_det_65)
-    s t hdec hs ht hst hD hc4 hth6 hth2
-
-theorem lexAny_of_v4603_2a42 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (h4 : ⟪x 4 - x 2, x 4 - x 0⟫ = 0) (h5 : ⟪x 4 - x 2, x 5 - x 0⟫ = 0)
-    (s t : ℝ) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hD : k0DK x < 0) (hc4 : 1 < oblX6 x 4)
-    (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫)
-    (hth2 : ‖x 5 - x 4‖ ^ 2 < ⟪x 2 - x 4, x 5 - x 4⟫) : Gen.LexAny F :=
-  lexAny_of_v4603_2a_dec F hkJ
-    (k0p3_dec F (x 4 - x 2) (k0p3_ne F 4 2 (by decide)) h4 h5 (k0p3_det_42 hkJ))
-    s t hdec hs ht hst hD hc4 hth6 hth2
-
 end Minimality.T24.OSpec

@@ -453,14 +453,5 @@ theorem region34_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 <
   · exact caseA_false N hN ha2 hb0 hOB L H R.hL (by linarith [R.hq]) R.hJ R.hD hC h05
   · exact caseB_false N hN ha2 hb0 hOB L H ht1 h1 (by linarith [R.hq]) R.hJ R.hD hC h20
 
-/-- **Only case A is left** when `h c ≤ a (k - 1)`. -/
-theorem caseA_of_23 (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
-    (h1 : N.h0 ≤ 1) (hL : N.h0 < -N.a0) (hM : N.h2 * N.b0 - N.h0 * N.b2 < N.a0 * N.b2 - N.a2 * N.b0)
-    (hJ : N.h0 * (-N.a2) ≤ (-N.a0) * (N.h2 - 1)) :
-    0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫ ∧ ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0 := by
-  rcases cases34 N hN hOB hL hM with hA | ⟨hC, h20⟩
-  · exact hA
-  · exact (caseB_false23 N hN ha2 hb0 hOB ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ (cvx_of N ha2 hb0) h1 hJ hC h20).elim
-
 end geom
 end Minimality.H29.Edge34

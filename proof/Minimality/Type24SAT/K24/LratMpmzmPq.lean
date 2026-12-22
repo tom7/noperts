@@ -588,7 +588,6 @@ def MpmzmPqS5 : List Step := [
 (1873,[363],[1870,99]),
 (1881,[],[1871,1873,486])
 ]
-def MpmzmPqSteps : List Step := MpmzmPqS0 ++ MpmzmPqS1 ++ MpmzmPqS2 ++ MpmzmPqS3 ++ MpmzmPqS4 ++ MpmzmPqS5
 def MpmzmPqCnf : List Cl := [
 [7,2],
 [9,4],

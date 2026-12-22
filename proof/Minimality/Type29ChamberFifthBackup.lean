@@ -123,33 +123,6 @@ noncomputable def fifthBackupFrontForms (x : Fin 7 → ℝ³) (r : FifthBackupRi
     Fin 5 → ℝ :=
   quadFrontForms (x (r.cycle 0)) (x (r.cycle 2)) (x (r.cycle 1)) (x (r.cycle 3)) v
 
-/-- A ray satisfying the weak signed forms is in the closure of the
-backup view set if the same forms admit a strictly feasible ray. -/
-theorem mem_fifthBackupViews_closure_of_signs (N : NF29 x) {r : FifthBackupRim} {q a : ℝ³} {σ : ℝ}
-    (hσ : σ = 1 ∨ σ = -1)
-    (hvol : σ * Split.det3 (x (r.cycle 0) - x (r.cycle 2)) (x (r.cycle 1) - x (r.cycle 3)) (x (r.cycle 3) - x (r.cycle 2)) < 0)
-    (hq : CellLe (s0x_fac29 N.facets) r.up r.down q)
-    (ha : CellAt (s0x_fac29 N.facets) r.up r.down a)
-    (hqf : ∀ i, 0 ≤ σ * fifthBackupFrontForms x r q i)
-    (haf : ∀ i, 0 < σ * fifthBackupFrontForms x r a i) :
-    q ∈ closure (fifthBackupViews N r) := by
-  have ht : Tendsto (fun t : ℝ => q + t • a) (𝓝[>] 0) (𝓝 q) := by
-    have hc : Continuous fun t : ℝ => q + t • a := by fun_prop
-    simpa using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
-  apply mem_closure_of_tendsto ht
-  filter_upwards [eventually_mem_nhdsWithin] with t ht
-  have ht : 0 < t := ht
-  refine ⟨⟨?_, ?_⟩, front_of_quadForms hσ hvol ?_⟩
-  · intro i hi
-    rw [inner_add_right, real_inner_smul_right]
-    exact add_pos_of_nonneg_of_pos (hq.1 i hi) (mul_pos ht (ha.1 i hi))
-  · intro i hi
-    rw [inner_add_right, real_inner_smul_right]
-    exact add_neg_of_nonpos_of_neg (hq.2 i hi) (mul_neg_of_pos_of_neg ht (ha.2 i hi))
-  · intro i
-    rw [quadFrontForms_add, mul_add, mul_left_comm σ t]
-    exact add_pos_of_nonneg_of_pos (hqf i) (mul_pos ht (haf i))
-
 private theorem backup_failure (N : NF29 x) (r : FifthBackupRim)
     (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v : ℝ³} (hv : v ∈ fifthBackupViews N r) :
     ⟪x (r.cycle 1), v⟫ ≤ ⟪x (r.cycle 0), v⟫ ∧
@@ -172,127 +145,6 @@ private theorem backup_failure (N : NF29 x) (r : FifthBackupRim)
     (lexClause_of_notM hm) (lexClause_of_frontOf hv hf)
 
 def fifthEdgePair : Fin 3 → Fin 7 × Fin 7 := ![(2, 1), (2, 3), (5, 1)]
-
-open Chamber234Cert in
-/-- The three fifth-edge failure rows, with their nonzero columns displayed. -/
-theorem fifthEdge_row_sum (N : NF29 x) (w : Fin 3 → ℝ) :
-    let p := P2_sp N.a2 N.b2 N.h2 N.s N.t
-    let S := S_sp N.s N.t
-    (∑ i, w i • chamberGramRow
-      (scaledEdge N (fifthEdgePair i).1 (fifthEdgePair i).2) ![0, 0, 1]) =
-      ![0, 0, w 0 * (N.D234 - N.t) + w 1 * N.D234 + w 2 * (N.s - 1), 0,
-        w 0 * (S * N.h2) + w 1 * (S * (N.h2 - 1)),
-        w 0 * (p - N.s) + w 1 * p - w 2 * N.s] := by
-  ext j
-  fin_cases j <;>
-    simp [Fin.sum_univ_three, scaledEdge, scaledVertex, fifthEdgePair, chamberGramRow, S_sp] <;>
-    ring_nf <;> simp
-
-open Chamber234Cert in
-/-- The negative 55 axis obtained from the three fifth-edge depth rows. -/
-def FifthEdgeTarget55 (N : NF29 x) : Prop :=
-    ∃ (w : Fin 3 → ℝ) (a : ℝ) (slack : Fin 6 → ℝ),
-      (∀ i, 0 ≤ w i) ∧ 0 < a ∧ GramSlackSigns slack ∧
-      (∑ i, w i • chamberGramRow
-        (scaledEdge N (fifthEdgePair i).1 (fifthEdgePair i).2) ![0, 0, 1]) + slack =
-        ![0, 0, -a, 0, 0, 0]
-
-open Chamber234Cert in
-/-- On the full fifth-edge comparison region the three failure rows
-certify the 55 target specifically. -/
-theorem fifthEdge_target55 (N : NF29 x)
-    (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
-    (hc : ChamberFifth1235Comparison N) :
-    FifthEdgeTarget55 N := by
-  let p := P2_sp N.a2 N.b2 N.h2 N.s N.t
-  let S := S_sp N.s N.t
-  have hS : 0 < S := sub_pos.mpr N.hst
-  have close (w : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i)
-      (hD : w 0 * (N.D234 - N.t) + w 1 * N.D234 + w 2 * (N.s - 1) < 0)
-      (h35 : 0 ≤ w 0 * (S * N.h2) + w 1 * (S * (N.h2 - 1)))
-      (h45 : 0 ≤ w 0 * (p - N.s) + w 1 * p - w 2 * N.s) :
-      FifthEdgeTarget55 N := by
-    refine ⟨w, _, ![0, 0, 0, 0, -(w 0 * (S * N.h2) + w 1 * (S * (N.h2 - 1))),
-      -(w 0 * (p - N.s) + w 1 * p - w 2 * N.s)], hw, neg_pos.mpr hD, ?_, ?_⟩
-    · refine ⟨?_, le_rfl, neg_nonpos.mpr h35, neg_nonpos.mpr h45⟩
-      intro j hj
-      simp only [mem_insert, mem_singleton] at hj
-      rcases hj with rfl | rfl | rfl <;> exact le_rfl
-    · rw [fifthEdge_row_sum]
-      ext j
-      fin_cases j <;> simp [Pi.add_apply, p, S]
-  rcases hc with ⟨hs, hD | hH⟩ | ⟨hs, hχ⟩
-  · apply close ![1, 0, 0]
-    · intro i
-      fin_cases i <;> simp
-    · simpa using sub_neg.mpr hD
-    · simpa using mul_nonneg hS.le N.hh2.le
-    · simpa using sub_nonneg.mpr hs
-  · apply close ![N.s, 0, p - N.s]
-    · intro i
-      fin_cases i
-      · exact N.hs.le
-      · exact le_rfl
-      · exact sub_nonneg.mpr hs
-    · change N.s * (N.D234 - N.t) + 0 * N.D234 + (p - N.s) * (N.s - 1) < 0
-      simp only [zero_mul, add_zero]
-      have he : N.s * (N.D234 - N.t) + (p - N.s) * (N.s - 1) =
-          -S * (N.a2 + N.s * N.h2) := by
-        dsimp [p, S, P2_sp, D234, S_sp]
-        ring
-      rw [he]
-      exact mul_neg_of_neg_of_pos (neg_lt_zero.mpr hS) hH
-    · simpa using mul_nonneg N.hs.le (mul_nonneg hS.le N.hh2.le)
-    · change 0 ≤ N.s * (p - N.s) + 0 * p - (p - N.s) * N.s
-      nlinarith only []
-  · have hp0 : 0 ≤ p := (fifth1235_p_pos N).le
-    apply close ![p, N.s - p, 0]
-    · intro i
-      fin_cases i
-      · exact hp0
-      · exact sub_nonneg.mpr hs
-      · exact le_rfl
-    · change p * (N.D234 - N.t) + (N.s - p) * N.D234 + 0 * (N.s - 1) < 0
-      simp only [zero_mul, add_zero]
-      have he : p * (N.D234 - N.t) + (N.s-p) * N.D234 =
-          -S * (N.a2 * N.t - N.b2 * N.s) := by
-        dsimp [p, S, P2_sp, D234, S_sp]
-        ring
-      rw [he]
-      exact mul_neg_of_neg_of_pos (neg_lt_zero.mpr hS) hχ
-    · simp
-      have he : p * (S * N.h2) + (N.s - p) * (S * (N.h2 - 1)) =
-          S * (p - N.s * (1 - N.h2)) := by ring
-      rw [he]
-      exact mul_nonneg hS.le (sub_nonneg.mpr hp)
-    · change 0 ≤ p * (p - N.s) + (N.s - p) * p - 0 * N.s
-      nlinarith only []
-
-/-- The comparison is exhaustive for certificates from these three
-rows, with a feasible weak Gram assignment on its complement. -/
-theorem fifthEdge_target55_iff (N : NF29 x)
-    (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t) :
-    FifthEdgeTarget55 N ↔ ChamberFifth1235Comparison N := by
-  refine ⟨?_, fifthEdge_target55 N hp⟩
-  intro h
-  by_contra hc
-  obtain ⟨u, hu, hu1, hu2, hu3⟩ := fifth1235_leading_failure_of_not_comparison N hc
-  obtain ⟨w, a, slack, hw, ha, hs, he⟩ := h
-  rw [fifthEdge_row_sum] at he
-  have h2 := congrFun he (2 : Fin 6)
-  have h5 := congrFun he (5 : Fin 6)
-  let p := P2_sp N.a2 N.b2 N.h2 N.s N.t
-  change w 0 * (N.D234 - N.t) + w 1 * N.D234 + w 2 * (N.s - 1) + slack 2 = -a at h2
-  change w 0 * (p - N.s) + w 1 * p - w 2 * N.s + slack 5 = 0 at h5
-  have hs2 := hs.1 2 (by decide)
-  have hs5 := hs.2.2.2
-  have hl := mul_nonneg (hw 0) (sub_nonneg.mpr hu2)
-  have hm := mul_nonneg (hw 1) (sub_nonneg.mpr hu3)
-  have hn := mul_nonneg (hw 2) (sub_nonneg.mpr hu1)
-  have hz := mul_nonpos_of_nonneg_of_nonpos hu hs5
-  have hy := congrArg (fun z : ℝ => u * z) h5
-  dsimp only [p] at hy
-  nlinarith only [h2, ha, hs2, hl, hm, hn, hz, hy]
 
 def fifthBackupPair (r : FifthBackupRim) : Fin 4 → Fin 7 × Fin 7 :=
   ![(r.cycle 0, r.cycle 1), (r.cycle 0, r.cycle 3),
@@ -336,39 +188,7 @@ def ChamberFifthBackupCoverWith (N : NF29 x) (anchor : Fin 3 → Fin 7 × Fin 7)
       (scaledEdge N (fifthCoupledPairWith anchor r i).1 (fifthCoupledPairWith anchor r i).2)
       (fifthCoupledRay b i))
 
-abbrev ChamberFifthBackupCover (N : NF29 x) := ChamberFifthBackupCoverWith N fifthEdgePair
-
 abbrev ChamberFifth0153Cover (N : NF29 x) := ChamberFifthBackupCoverWith N fifth0153EdgePair
-
-theorem fifthCoupledRows_of_not_lexAny (N : NF29 x)
-    (ha : N.a2 < 0) (hc : ChamberFifth1235LexTilt N)
-    (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
-    {k : ℕ} {r : Fin k → FifthBackupRim} {b : Fin k → Fin 3 → ℝ}
-    (hview : ∀ i, chamberCornerVector x (b i) ∈ closure (fifthBackupViews N (r i)))
-    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
-    ∀ i, 0 ≤ ⟪x (fifthCoupledPair r i).1 - x (fifthCoupledPair r i).2,
-      chamberCornerVector x (fifthCoupledRay b i)⟫ := by
-  obtain ⟨h21, h23, h51⟩ := fifth1235_failure N hc (fifth1235_front N ha hp) hn
-  intro i
-  rcases i with i | ⟨i, j⟩
-  · change 0 ≤ ⟪x (fifthEdgePair i).1 - x (fifthEdgePair i).2, chamberCornerVector x ![0, 0, 1]⟫
-    have he : chamberCornerVector x ![0, 0, 1] = x 5 - x 6 := by simp [chamberCornerVector]
-    rw [he]
-    fin_cases i
-    all_goals
-      simp [fifthEdgePair, inner_sub_left, sub_nonneg]
-      assumption
-  · exact fifthBackupRows_of_not_lexAny N (r i) hn (hview i) j
-
-open Chamber234Cert in
-theorem lexAny_of_chamberFifthBackupCover (N : NF29 x) (hOB : OB6 x)
-    (ha : N.a2 < 0) (hc : ChamberFifth1235LexTilt N)
-    (hp : N.s * (1 - N.h2) ≤ P2_sp N.a2 N.b2 N.h2 N.s N.t)
-    (hb : ChamberFifthBackupCover N) : LexAny29 (s0x_fac29 N.facets) := by
-  by_contra hn
-  obtain ⟨k, r, b, w, hview, hw, hs⟩ := hb
-  exact gramRows_false N hOB (fun i => (fifthCoupledPair r i).1) (fun i => (fifthCoupledPair r i).2)
-    (fifthCoupledRay b) w hw hs (fifthCoupledRows_of_not_lexAny N ha hc hp hview hn)
 
 open Chamber234Cert in
 theorem lexAny_of_chamberFifth0153Cover (N : NF29 x) (hOB : OB6 x)

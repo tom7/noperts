@@ -40,13 +40,6 @@ def RimCertE (a b h c e k s t : ℝ) {n : ℕ} (E : Fin n → Row) : Prop :=
     (0 < rimSumE a b h c e k s t V E μ 0 ∨ 0 < rimSumE a b h c e k s t V E μ 1 ∨ 0 < rimSumE a b h c e k s t V E μ 2) ∧
     rimSumE a b h c e k s t V E μ 3 ≤ 0 ∧ rimSumE a b h c e k s t V E μ 4 ≤ 0 ∧ rimSumE a b h c e k s t V E μ 5 ≤ 0
 
-/-- A certificate without extra rows is one with any extra rows. -/
-theorem RimCertE_of_RimCertL12 {a b h c e k s t : ℝ} {n : ℕ} (E : Fin n → Row) (R : RimCertL12 a b h c e k s t) :
-    RimCertE a b h c e k s t E := by
-  obtain ⟨V, I, hV, hI, hd⟩ := R
-  refine ⟨V, I, fun _ => 0, hV, hI, fun _ => le_rfl, ?_⟩
-  simpa [rimSumE] using hd
-
 variable {x : Fin 7 → ℝ³}
 
 /-- No Nopert of type 29 under `OB6` has a certificate whose extra rows hold for it. -/
@@ -89,46 +82,10 @@ theorem rim_certE_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 
 /-- The view along the edge 34. -/
 def v34 : Fin 3 → ℝ := ![-1, 0, 1]
 
-/-- Case `⟨x5 - x6, x3 - x4⟩ ≥ 0`. -/
-def exA : Fin 2 → Row := ![((5, 6), v34), ((5, 0), v34)]
-/-- Case `⟨x5 - x6, x3 - x4⟩ ≤ 0`. -/
-def exB : Fin 2 → Row := ![((6, 5), v34), ((0, 2), v34)]
-
-/-- The hypotheses of `exchange` and a certificate in each of its two cases. -/
-structure RimCertX (a b h c e k s t : ℝ) : Prop where
-  ha : h < a
-  hM : b * k + h * e < a * e + b * c
-  hA : RimCertE a b h c e k s t exA
-  hB : RimCertE a b h c e k s t exB
-
 theorem inner_Y34 (N : NF29 x) (p : Fin 7) : ⟪x p, Y N (v34 0) (v34 1) (v34 2)⟫ = -⟪x p, x 3 - x 4⟫ := by
   have : Y N (v34 0) (v34 1) (v34 2) = -(x 3 - x 4) := by
     simp only [Y, v34, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     module
   rw [this, inner_neg_right]
-
-theorem rim_certX_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
-    (R : RimCertX (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t) : False := by
-  have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  obtain ⟨E1, E2, E3⟩ := Exchange.exchange N hN hOB (by linarith [R.ha]) (by linarith [R.hM])
-  rw [inner_sub_left] at E1 E2 E3
-  have cA : ⟪x 6, x 3 - x 4⟫ ≤ ⟪x 5, x 3 - x 4⟫ → ⟪x 0, x 3 - x 4⟫ ≤ ⟪x 5, x 3 - x 4⟫ → False := fun h1 h2 =>
-    rim_certE_false N hN ha2 hb0 hOB L (E := exA) (by
-      intro r
-      fin_cases r
-      · simpa only [exA, Fin.zero_eta, Matrix.cons_val_zero, inner_Y34, neg_le_neg_iff] using h1
-      · simpa only [exA, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero, inner_Y34, neg_le_neg_iff] using h2) R.hA
-  have cB : ⟪x 5, x 3 - x 4⟫ ≤ ⟪x 6, x 3 - x 4⟫ → ⟪x 2, x 3 - x 4⟫ ≤ ⟪x 0, x 3 - x 4⟫ → False := fun h1 h2 =>
-    rim_certE_false N hN ha2 hb0 hOB L (E := exB) (by
-      intro r
-      fin_cases r
-      · simpa only [exB, Fin.zero_eta, Matrix.cons_val_zero, inner_Y34, neg_le_neg_iff] using h1
-      · simpa only [exB, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero, inner_Y34, neg_le_neg_iff] using h2) R.hB
-  rcases lt_trichotomy (⟪x 5, x 3 - x 4⟫ - ⟪x 6, x 3 - x 4⟫) 0 with h | h | h
-  · exact cB (by linarith) (E2 h)
-  · by_cases h0 : ⟪x 0, x 3 - x 4⟫ ≤ ⟪x 5, x 3 - x 4⟫
-    · exact cA (by linarith) h0
-    · exact cB (by linarith) (by by_contra h2; exact E3 h ⟨not_le.1 h0, not_le.1 h2⟩)
-  · exact cA (by linarith) (E1 h)
 
 end Minimality.H29.RimCertsX

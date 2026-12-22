@@ -15,7 +15,6 @@ nopert229 notes/R25BBL-SPEC.md, section 17 (c), (d).
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -83,32 +82,6 @@ def R25bbOrdNe (x : Fin 7 → ℝ³) (v1 v2 : ℝ³) : Prop :=
   ∀ u : ℝ³, 0 < ⟪v1, u⟫ → 0 < ⟪v2, u⟫ →
     ⟪x 1, u⟫ ≠ ⟪x 2, u⟫ ∧ ⟪x 1, u⟫ ≠ ⟪x 6, u⟫ ∧ ⟪x 2, u⟫ ≠ ⟪x 6, u⟫
 
-/-- Order `z1 < z6 < z2` (the order seen on h47_3682, h48_3986). -/
-theorem r25bbOrdNe_162 (x : Fin 7 → ℝ³) : R25bbOrdNe x (x 6 - x 1) (x 2 - x 6) := by
-  intro u h1 h2; rw [inner_sub_left] at h1 h2
-  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩ <;> linarith
-
-/-- Order `z1 < z2 < z6`. -/
-theorem r25bbOrdNe_126 (x : Fin 7 → ℝ³) : R25bbOrdNe x (x 2 - x 1) (x 6 - x 2) := by
-  intro u h1 h2; rw [inner_sub_left] at h1 h2
-  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩ <;> linarith
-
-theorem r25bbOrdNe_216 (x : Fin 7 → ℝ³) : R25bbOrdNe x (x 1 - x 2) (x 6 - x 1) := by
-  intro u h1 h2; rw [inner_sub_left] at h1 h2
-  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩ <;> linarith
-
-theorem r25bbOrdNe_261 (x : Fin 7 → ℝ³) : R25bbOrdNe x (x 6 - x 2) (x 1 - x 6) := by
-  intro u h1 h2; rw [inner_sub_left] at h1 h2
-  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩ <;> linarith
-
-theorem r25bbOrdNe_612 (x : Fin 7 → ℝ³) : R25bbOrdNe x (x 1 - x 6) (x 2 - x 1) := by
-  intro u h1 h2; rw [inner_sub_left] at h1 h2
-  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩ <;> linarith
-
-theorem r25bbOrdNe_621 (x : Fin 7 → ℝ³) : R25bbOrdNe x (x 2 - x 6) (x 1 - x 2) := by
-  intro u h1 h2; rw [inner_sub_left] at h1 h2
-  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩ <;> linarith
-
 /-- The 13 vectors whose pairing with `u` must be positive in the B5 arc. -/
 noncomputable def r25bbB5W (F : S0xFac 9 s0x_S24 x) (v1 v2 : ℝ³) : Fin 13 → ℝ³ :=
   ![-F.N 1, -F.N 2, -F.N 3, F.N 5, F.N 6, F.N 7, -F.N 8, x 3 - x 5, x 1 - x 3, x 2 - x 3, x 6 - x 3, v1, v2]
@@ -157,7 +130,6 @@ theorem r25bbl_B5_arc_fcv (F : S0xFac 9 s0x_S24 x) (v1 v2 : ℝ³) (hord : R25bb
     FaceChordView F 0 := by
   obtain ⟨tau, hnu, hL⟩ := r25bbl_B5_arc F v1 v2 hord hU hf5 hf6 hoff hconst hpair
   exact r25bbl_fcv_B5_at F _ hnu hL
-
 
 /-! ### u8: facet 346 circle, view `N8 x (x1 + x3 - 2 x6)`, rim `0 1 6 3 5`, chord 6-3 -/
 
@@ -245,9 +217,6 @@ depth `z1 + z3 = 2 z6`. -/
 noncomputable def r25bbl_u8 (F : S0xFac 9 s0x_S24 x) : ℝ³ := cross (F.N 8) (x 1 + x 3 - (2:ℝ) • x 6)
 
 theorem r25bbl_u8_N8 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, r25bbl_u8 F⟫ = 0 := by
-  unfold r25bbl_u8; simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
-
-theorem r25bbl_u8_bal (F : S0xFac 9 s0x_S24 x) : ⟪x 1 + x 3 - (2:ℝ) • x 6, r25bbl_u8 F⟫ = 0 := by
   unfold r25bbl_u8; simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 /-- **u8 view**: letters at `u8` or at `-u8` (the key is symmetric in `+-u`) give a face-chord view. -/

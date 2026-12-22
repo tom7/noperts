@@ -46,8 +46,7 @@ open Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.ResidueR
   Minimality.T24.TailCerts Minimality.T24.Stmt Minimality.TailWire Minimality.T24.ChamberAssembly
   Minimality.EdgeTilt Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
   Minimality.MidAssembly Minimality.TailFlipFacet Minimality.TailMirror Minimality.OpenSeven
-  Minimality.HeadMirrorMid Minimality.TailAssembly Minimality.T24.M4 Minimality.TailEVT
-  Minimality.OffBandView36
+  Minimality.HeadMirrorMid Minimality.T24.M4 Minimality.TailEVT Minimality.OffBandView36
 
 /-! ### Pairings and rays -/
 
@@ -571,19 +570,6 @@ theorem offBand4 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
   have z52 := z_eq hE 5 2
   refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-/-- `OffBandStrict` without the tie conjunct `z2 ≠ z6`. -/
-def OffBandStrict4 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) < 0 →
-      sigma542 F ≤ tau542 F → sigma542 F < 0 →
-      IsRupert (univ.image x) ∨
-        (⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ ∧
-         ⟪x 5, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
-
-theorem offBandStrict4_proof : OffBandStrict4 :=
-  fun _ _ _ _ hdom hT _ hL _ hLD hg' _ _ => offBand4 hdom hT hL hLD hg'
-
 /-- The remaining tie: `z2 = z6` at view `x 6 - x 3` on the strict off-band half. -/
 def OffBandTie26 : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
@@ -619,43 +605,5 @@ theorem fin_tie (r : Fin 5 → Fin 5)
   have hr : r = ![r 0, r 1, r 2, r 3, r 4] := by funext k; fin_cases k <;> rfl
   rw [hr]
   exact fin_tie5 _ _ _ _ _ h1 h2 h3 h4 h5 h6
-
-/-- The residual tie stratum: `z2 = z6` and `z4, z5 ≤ z0` (all other tie points are closed by the
-lex cell of `OffBandView36.lexAny_view36`). -/
-def OffBandTie26Low : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) < 0 →
-      sigma542 F ≤ tau542 F → sigma542 F < 0 → ⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫ →
-      ⟪x 4, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫ → ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫ →
-      IsRupert (univ.image x)
-
-theorem offBandTie26_of_low (h : OffBandTie26Low) : OffBandTie26 := by
-  intro x F s t hdom hT hN0 hL hC hLD hg' hst hσ h26
-  rcases offBand4 hdom hT hL hLD hg' with hR | ⟨h02, h46, h52, h06⟩
-  · exact hR
-  by_cases hlow : ⟪x 4, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫ ∧ ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫
-  · exact h x F s t hdom hT hN0 hL hC hLD hg' hst hσ h26 hlow.1 hlow.2
-  set zf : Fin 5 → ℝ := fun i => ⟪x (OffBandView36.idx552 i), x 6 - x 3⟫ with hzf
-  have heq : OffBandView36.rk552 zf 1 = OffBandView36.rk552 zf 4 := by
-    have h14 : zf 1 = zf 4 := h26
-    apply Fin.ext
-    simp only [OffBandView36.rk552]
-    rw [h14]
-  have hor : OffBandView36.rk552 zf 0 < OffBandView36.rk552 zf 2 ∨
-      OffBandView36.rk552 zf 0 < OffBandView36.rk552 zf 3 := by
-    rw [not_and_or, not_le, not_le] at hlow
-    rcases hlow with h4 | h5
-    · exact Or.inl ((OffBandView36.rk552_lt_iff zf 0 2).1 h4)
-    · exact Or.inr ((OffBandView36.rk552_lt_iff zf 0 3).1 h5)
-  have hnv := fin_tie (OffBandView36.rk552 zf) ((OffBandView36.rk552_lt_iff zf 0 1).1 h02)
-    ((OffBandView36.rk552_lt_iff zf 2 4).1 h46) ((OffBandView36.rk552_lt_iff zf 3 1).1 h52)
-    ((OffBandView36.rk552_lt_iff zf 0 4).1 h06) heq hor
-  exact Gen.lexAny_isRupert F (EdgeViewLink.inj_of_fac24 F)
-    (OffBandView36.lexAny_view36 F (OffBandShape.n2u_pos F hg') hnv)
-
-/-- `OffBandStrict` from the residual tie stratum alone. -/
-theorem offBandStrict_of_low (h : OffBandTie26Low) : OffBandShape.OffBandStrict :=
-  offBandStrict_of_tie26 (offBandTie26_of_low h)
 
 end Minimality.OffBandDepths

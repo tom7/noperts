@@ -58,43 +58,6 @@ theorem n7_V012_nonpos_iff (F : S0xFac 9 s0x_S24 x) :
   · intro h
     exact mul_nonpos_of_nonpos_of_nonneg hf.le (by linarith)
 
-/-- `<N_236, V012> < 0  <->  z0 < z2` at `b'`. -/
-theorem n7_V012_neg_iff (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 7, V012 x⟫ < 0 ↔ ⟪x 0, bE9 x⟫ < ⟪x 2, bE9 x⟫ := by
-  rw [n7_V012_eq_bE9]
-  have hf := F.neg 7 1 (by decide)
-  constructor
-  · intro h
-    by_contra hc
-    have hc' : ⟪x 2, bE9 x⟫ - ⟪x 0, bE9 x⟫ ≤ 0 := by linarith [not_lt.1 hc]
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hf.le hc']
-  · intro h
-    exact mul_neg_of_neg_of_pos hf (by linarith)
-
-/-- **Where the `n_236` row comes from.**  Off `LCTriAny` and `FacetCellF`, under `OB1`, the `(U,U)` quadrant is
-empty (`g0a_not_uu`), so `<N_236, V012> > 0` forces `BoxL2` (`<N_046, V012> <= 0 < <N_236, V012>`): the row holds
-on `BoxL1 ∪ BoxL3` and fails exactly on `BoxL2` (an open tail of `Open58`). -/
-theorem n7_nonpos_of_not_boxL2 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hL : ¬ LCTriAny F)
-    (hFC : ¬ FacetCellF F) (hL2 : ¬ BoxL2 x F) : ⟪F.N 7, V012 x⟫ ≤ 0 := by
-  by_contra h
-  have h7 := not_le.1 h
-  by_cases h4 : 0 < ⟪F.N 4, V012 x⟫
-  · exact g0a_not_uu F hO hL hFC ⟨h4, h7⟩
-  · exact hL2 ⟨not_lt.1 h4, h7⟩
-
-/-- `F1a = z2 - z0 >= 0` at `b'` off `BoxL2` (same hypotheses). -/
-theorem z0_le_z2_of_not_boxL2 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hL : ¬ LCTriAny F)
-    (hFC : ¬ FacetCellF F) (hL2 : ¬ BoxL2 x F) : ⟪x 0, bE9 x⟫ ≤ ⟪x 2, bE9 x⟫ :=
-  (n7_V012_nonpos_iff F).1 (n7_nonpos_of_not_boxL2 F hO hL hFC hL2)
-
-/-- **Cell 2, strict `n_236` row**: impossible. -/
-theorem cell2_n7neg_false (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (hr : 1 < oblX6 x 3)
-    (k3 : 0 < ⟪F.N 3, bE9 x⟫) (hq : oblX2 x 3 < 1) (hcr : oblX6 x 4 ≤ oblX6 x 3)
-    (hz0 : 0 < ⟪x 0, bE9 x⟫ - ⟪x 1, bE9 x⟫) (h7 : ⟪F.N 7, V012 x⟫ < 0) : False := by
-  have hA := cell2_crownA F hL hr k3 hq hcr hz0
-  have := (n7_V012_neg_iff F).1 h7
-  linarith [hA.1]
-
 /-- `M = r (a + b - 1) - c (p + q - 1) < 0` (from `crownB_false`'s proof; no `q < 1`, no `c <= r`). -/
 theorem M_neg (F : S0xFac 9 s0x_S24 x) :
     oblX6 x 3 * (oblX0 x 4 + oblX2 x 4 - 1) - oblX6 x 4 * (oblX0 x 3 + oblX2 x 3 - 1) < 0 := by
@@ -120,12 +83,6 @@ theorem tie_z6_lt (F : S0xFac 9 s0x_S24 x) (htie : ⟪x 0, bE9 x⟫ = ⟪x 2, bE
   by_contra hW
   have hW' : 0 ≤ ⟪x 6, bE9 x⟫ - ⟪x 1, bE9 x⟫ := by linarith [not_lt.1 hW]
   nlinarith [mul_nonneg hc.le hW', mul_pos (sub_pos.2 hab) hz0]
-
-/-- `z6 - z1 = -(h02 + ω3 h12)` at `b'` (so `tie_z6_lt` says `h02 + ω3 h12 > 0`). -/
-theorem z6_bE9_eq (x : Fin 7 → ℝ³) :
-    ⟪x 6, bE9 x⟫ - ⟪x 1, bE9 x⟫ = ⟪x 6 - x 1, x 0 - x 1⟫ + omega3 x * ⟪x 6 - x 1, x 2 - x 1⟫ := by
-  rw [← inner_sub_left]
-  simp only [bE9, capView, one_smul, zero_smul, add_zero, inner_add_right, real_inner_smul_right]
 
 /-- **Tie slice, `z4 < z3`**: on `z0 = z2` with `z4 <= z0 <= z3`, `z0 > z1`, the rim pair `4 < 3` is strict
 (else `M * Z = 0`). -/
@@ -188,18 +145,6 @@ theorem tie_lexAny (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (k3 : 0 < ⟪F.
         (⟪x 3, x 1 - x 2⟫ - ⟪x 4, x 1 - x 2⟫)
       exact Or.inl (by linarith)
 
-/-- **No other tilt breaks the tie** (identity): on `z0 = z2` at `b'`, for every tilt `d = capView x a b c`
-(`<N_012, d> = c f_012(x6)`, `<N_236, d> = f_236(x1) (a ω3 - b - c)`, so `012`, `236` weakly down at `d` iff
-`c >= 0` and `b + c - a ω3 <= 0`),
-`<x2 - x0, d> = c <x2 - x0, x6 - x2> + (b + c - a ω3) <x2 - x1, x2 - x0>`. -/
-theorem tie_tilt_id (htie : ⟪x 0, bE9 x⟫ = ⟪x 2, bE9 x⟫) (a b c : ℝ) :
-    ⟪x 2 - x 0, capView x a b c⟫ =
-      c * ⟪x 2 - x 0, x 6 - x 2⟫ + (b + c - a * omega3 x) * ⟪x 2 - x 1, x 2 - x 0⟫ := by
-  have ht : ⟪x 2 - x 0, bE9 x⟫ = 0 := by rw [inner_sub_left, htie, sub_self]
-  simp only [bE9, capView, one_smul, zero_smul, add_zero, inner_sub_left, inner_sub_right, inner_add_right,
-    real_inner_smul_right, real_inner_comm] at ht ⊢
-  linear_combination a * ht
-
 /-- `BoxL1a`'s `h4 > 1` in oblique coordinates. -/
 theorem ab_of_boxL1a (F : S0xFac 9 s0x_S24 x) (h : BoxL1a x F) : 1 < oblX0 x 4 + oblX2 x 4 := by
   have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
@@ -209,40 +154,9 @@ theorem ab_of_boxL1a (F : S0xFac 9 s0x_S24 x) (h : BoxL1a x F) : 1 < oblX0 x 4 +
   have := h.2.1
   rwa [h0, h1] at this
 
-/-- **Cell 2 on `BoxL1`'s `n_236` row: the residual.**  Off `LexAny`, with `r > 1`, `k3`, `q < 1`, `c <= r`,
-`z0 > z1`, `<N_236, V012> <= 0`, `a + b > 1`: the point is on the tie slice `z0 = z2` with `z6 < z1`, an acute
-or right angle of `0 2 6` at `x2`, and the crown rows `z4 <= z0 <= z3`, `z4 < z3`. -/
-theorem cell2_residual (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (hr : 1 < oblX6 x 3)
-    (k3 : 0 < ⟪F.N 3, bE9 x⟫) (hq : oblX2 x 3 < 1) (hcr : oblX6 x 4 ≤ oblX6 x 3)
-    (hz0 : 0 < ⟪x 0, bE9 x⟫ - ⟪x 1, bE9 x⟫) (h7 : ⟪F.N 7, V012 x⟫ ≤ 0)
-    (hab : 1 < oblX0 x 4 + oblX2 x 4) :
-    ⟪x 0, bE9 x⟫ = ⟪x 2, bE9 x⟫ ∧ ⟪x 6, bE9 x⟫ < ⟪x 1, bE9 x⟫ ∧ ⟪x 2 - x 0, x 6 - x 2⟫ ≤ 0 ∧
-      ⟪x 4, bE9 x⟫ ≤ ⟪x 0, bE9 x⟫ ∧ ⟪x 0, bE9 x⟫ ≤ ⟪x 3, bE9 x⟫ ∧ ⟪x 4, bE9 x⟫ < ⟪x 3, bE9 x⟫ := by
-  have hA := cell2_crownA F hL hr k3 hq hcr hz0
-  have htie : ⟪x 0, bE9 x⟫ = ⟪x 2, bE9 x⟫ := le_antisymm ((n7_V012_nonpos_iff F).1 h7) hA.1
-  have h03 : ⟪x 0, bE9 x⟫ ≤ ⟪x 3, bE9 x⟫ := htie ▸ hA.2.1
-  have h43 := tie_z4_lt_z3 F htie hA.2.2.1 h03 hz0
-  refine ⟨htie, tie_z6_lt F htie hA.2.2.1 hab hz0, ?_, hA.2.2.1, h03, h43⟩
-  by_contra hc
-  exact hL (tie_lexAny F hr k3 htie h43 (not_le.1 hc))
-
-/-- `Hole24` + `BoxL1a` form of `cell2_residual`. -/
-theorem cell2_hole_residual (F : S0xFac 9 s0x_S24 x) (h : Hole24 x F) (hB : BoxL1a x F)
-    (hr : 1 < oblX6 x 3) (k3 : 0 < ⟪F.N 3, bE9 x⟫) (hq : oblX2 x 3 < 1) (hcr : oblX6 x 4 ≤ oblX6 x 3)
-    (hz0 : 0 < ⟪x 0, bE9 x⟫ - ⟪x 1, bE9 x⟫) :
-    ⟪x 0, bE9 x⟫ = ⟪x 2, bE9 x⟫ ∧ ⟪x 6, bE9 x⟫ < ⟪x 1, bE9 x⟫ ∧ ⟪x 2 - x 0, x 6 - x 2⟫ ≤ 0 ∧
-      ⟪x 4, bE9 x⟫ ≤ ⟪x 0, bE9 x⟫ ∧ ⟪x 0, bE9 x⟫ ≤ ⟪x 3, bE9 x⟫ ∧ ⟪x 4, bE9 x⟫ < ⟪x 3, bE9 x⟫ :=
-  cell2_residual F h.1.2.2.2.1 hr k3 hq hcr hz0 hB.1.2 (ab_of_boxL1a F hB)
-
 /-- The residual of the tie slice as a named Prop (the only Cell-2 points left by `cell2_residual`). -/
 def Cell2TieRes (x : Fin 7 → ℝ³) : Prop :=
   ⟪x 0, bE9 x⟫ = ⟪x 2, bE9 x⟫ ∧ ⟪x 6, bE9 x⟫ < ⟪x 1, bE9 x⟫ ∧ ⟪x 2 - x 0, x 6 - x 2⟫ ≤ 0 ∧
     ⟪x 4, bE9 x⟫ ≤ ⟪x 0, bE9 x⟫ ∧ ⟪x 0, bE9 x⟫ ≤ ⟪x 3, bE9 x⟫ ∧ ⟪x 4, bE9 x⟫ < ⟪x 3, bE9 x⟫
-
-/-- **Assembly**: `Hole24 ∧ BoxL1a ∧ r > 1 ∧ k3 ∧ q < 1 ∧ c <= r ∧ z0 > z1 ∧ ¬ Cell2TieRes -> False`. -/
-theorem cell2_close (F : S0xFac 9 s0x_S24 x) (h : Hole24 x F) (hB : BoxL1a x F)
-    (hr : 1 < oblX6 x 3) (k3 : 0 < ⟪F.N 3, bE9 x⟫) (hq : oblX2 x 3 < 1) (hcr : oblX6 x 4 ≤ oblX6 x 3)
-    (hz0 : 0 < ⟪x 0, bE9 x⟫ - ⟪x 1, bE9 x⟫) (hres : ¬ Cell2TieRes x) : False :=
-  hres (cell2_hole_residual F h hB hr k3 hq hcr hz0)
 
 end Minimality.C2CrownA

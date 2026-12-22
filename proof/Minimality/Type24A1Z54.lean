@@ -25,7 +25,6 @@ open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.
   Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A8
   Minimality.T24.A10 Minimality.T24.Q24 Minimality.T24 Minimality.GenQuad Minimality.T24.A15
 
-
 /-- Shape reals of the A1 corner frame (`y_v = (a_v, b_v, c_v)`, `om3`, `om5`). -/
 structure Z54Shape where
   a4 : ℝ
@@ -137,30 +136,6 @@ theorem half_core (A B C al be ga : ℝ) (hom5 : s.a5 + s.b5 - 1 = s.om5 * s.c5)
 end Z54Shape
 end
 
-/-- Pure algebra of `z54_half` (A22-REFEREE 3.3). -/
-theorem z54_half_alg (s : Z54Shape) (A B C al be ga : ℝ)
-    (hom5 : s.a5 + s.b5 - 1 = s.om5 * s.c5)
-    (ha5 : 1 < s.a5) (ha4 : s.a4 ≤ 1) (hc5 : 0 < s.c5) (hom3 : 0 < s.om3) (hL : 0 < s.Lam5)
-    (hc45 : s.c5 < s.c4) (hQg : s.Qgah ≤ 0) (hQ : max 0 s.Qalh ^ 2 ≤ 4 * s.PAh * s.PBh)
-    (hZ : 0 ≤ s.Z45 A B C al be ga) (hU27 : 0 ≤ s.U27 B C al be ga)
-    (hU07 : 0 ≤ s.U07 A B al be ga) (hW : be ≤ al) (hal : 0 ≤ al) (hga : 0 ≤ ga)
-    (hA : 0 < A) (hAB : al ^ 2 < A * B) : False := by
-  have hB : 0 < B := by
-    by_contra h; push Not at h
-    nlinarith [sq_nonneg al, mul_nonpos_of_nonneg_of_nonpos hA.le h]
-  have hPA := s.PAh_pos hom5 ha5 ha4 hc5 hom3 hL hc45
-  refine s.half_core A B C al be ga hom5 ha5 ha4 hc5 hom3 hL hc45 hQg hQ hZ hU27 hU07 hW hal hga
-    hB.le ?_
-  set q := max 0 s.Qalh
-  have hq2 : 0 ≤ q ^ 2 := sq_nonneg q
-  have hAv : 0 < A * (4 * s.PAh ^ 2 * A - 4 * s.PAh * q * al + q ^ 2 * B) := by
-    by_cases hq : q = 0
-    · rw [hq]; nlinarith [mul_pos hA (mul_pos hA (sq_pos_of_pos hPA))]
-    · have hq' : 0 < q ^ 2 := by positivity
-      nlinarith [sq_nonneg (2 * s.PAh * A - q * al), mul_pos (sub_pos.mpr hAB) hq']
-  exact pos_of_mul_pos_right hAv hA.le
-
-
 /-! ### The weak-shadow bounds at `u07` (`z4 >= z0`) and `u27` (`z2 >= z6`) -/
 
 theorem u07_z40_bound {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -175,7 +150,6 @@ theorem u07_z40_bound {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (by simpa [inner_zero_right] using hD)
     (Minimality.T24.M4.u07_frontDiag F hC) (i := 3) (j := 0) (by decide) hL
   simpa only [Matrix.cons_val] using hw
-
 
 theorem inner_u27_z54 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, u27 x⟫ = (1 + omega5 x) * (F.f t (x 0) - F.f t (x 1)) +
@@ -196,7 +170,6 @@ theorem u27_z26_bound {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarI
     (by simpa [inner_zero_right] using hD)
     (u27_bound F hC) (i := 1) (j := 2) (by decide) hL
   simpa only [Matrix.cons_val] using hw
-
 
 /-! ### Translation to the corner frame -/
 
@@ -405,18 +378,5 @@ theorem z54_A1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hA1 : Reg.A1 x F)
     nlinarith
   exact (z54Shape x).half_core (gA x) (gB x) (gC x) (gal x) (gbe x) (gga x) hom5 ha5 ha4 hc5 hom3
     hLam hS.hc45 hS.hQg hS.hQ hZ hU27 hU07 hW hal hga hB hv
-
-/-- **Off-tie A1 (`a1_offtie_rupert`)**: `Hole24R`, `A1`, `OB1`, strictly off the tie, and the sample bundles
-`A1E25Sample`, `A1Z54Sample` are contradictory. -/
-theorem a1_offtie_rupert {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hR : Hole24R x F) (hA1 : Reg.A1 x F) (hO : H24K.SAT.OB1 x)
-    (hntie : ⟪x 2 - x 5, x 5 - x 0⟫ ≠ 0) (hS25 : A1E25Sample x F) (hS54 : A1Z54Sample x F) :
-    False := by
-  have hlt := a1_e25_lt F hR hA1 hO hS25 hntie
-  have hz := z54_A1 F hA1 hR.2.2.1 hR.1 hO hR.2.2.2.2.1 hS54
-  have hA4 := a4_le_of_hA1 F hA1 hR.2.2.1
-  rcases E05P5U_A1 F hR.1 hA1.1 hA4 hA1.2 ⟨hz, hlt⟩ with h | h
-  · exact hR.2.2.2.2.1 h
-  · exact hR.2.2.2.2.2 h
 
 end Minimality.T24.A1

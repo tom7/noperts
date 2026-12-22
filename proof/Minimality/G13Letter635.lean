@@ -499,30 +499,4 @@ theorem letterEither_of_res {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
     (h : Res635 F ∨ Res635 (sym24 F)) : LetterEither F 6 3 5 2 :=
   h.imp lcRows635_of_res lcRows635_of_res
 
-/-- **Open residue Prop (mixed corner)**: the letter Prop's conclusion replaced by `Res635` at `x` or
-at the mirror. -/
-def G13MixL_res : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    BoxL1b x F → (H3_num x ≤ 0 ∨ H4_num x ≤ 0) → LC012Tie x F → B1LCorner8 x F →
-    BoxR1a x F → Res635 F ∨ Res635 (sym24 F)
-
-/-- **Open residue Prop (tie-tie corner, left disjunct).** -/
-def G13TieTie_res : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    BoxL1b x F → BoxR1b x F → B1LCorner8 x F → B1LCorner8 (x ∘ pi24) (sym24 F) →
-    ((H3_num x ≤ 0 ∨ H4_num x ≤ 0) ∧ LC012Tie x F) → Res635 F ∨ Res635 (sym24 F)
-
-theorem g13MixL_letter_of_res (h : G13MixL_res) : G13MixL_letter 6 3 5 2 :=
-  fun x F s t hh h1 h2 h3 h4 h5 => letterEither_of_res (h x F s t hh h1 h2 h3 h4 h5)
-
-theorem g13TieTie_letter_of_res (h : G13TieTie_res) : G13TieTie_letter 6 3 5 2 :=
-  fun x F s t hh h1 h2 h3 h4 h5 => letterEither_of_res (h x F s t hh h1 h2 h3 h4 h5)
-
-/-- Both corner Props from the two residue Props (using the letter `f6 a3 b5 c2` for both). -/
-theorem g13_corners_of_res (hM : G13MixL_res) (hT : G13TieTie_res) :
-    G13MixL_open9 ∧ G13MixR_open9 ∧ G13TieTie_open9 :=
-  g13_corners_of_letters (f := 6) (a := 3) (b := 5) (c := 2) (f' := 6) (a' := 3) (b' := 5)
-    (c' := 2) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    (g13MixL_letter_of_res hM) (g13TieTie_letter_of_res hT)
-
 end Minimality.G13Letter635

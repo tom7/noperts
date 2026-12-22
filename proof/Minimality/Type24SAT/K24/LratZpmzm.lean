@@ -1571,7 +1571,6 @@ def ZpmzmS15 : List Step := [
 (5772,[1797],[5760,2405]),
 (5788,[],[5771,5772,5637,5638,5310,5493,5509,5560,2822])
 ]
-def ZpmzmSteps : List Step := ZpmzmS0 ++ ZpmzmS1 ++ ZpmzmS2 ++ ZpmzmS3 ++ ZpmzmS4 ++ ZpmzmS5 ++ ZpmzmS6 ++ ZpmzmS7 ++ ZpmzmS8 ++ ZpmzmS9 ++ ZpmzmS10 ++ ZpmzmS11 ++ ZpmzmS12 ++ ZpmzmS13 ++ ZpmzmS14 ++ ZpmzmS15
 def ZpmzmCnf : List Cl := [
 [7,9],
 [5,8],

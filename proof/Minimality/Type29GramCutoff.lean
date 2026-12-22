@@ -132,40 +132,6 @@ theorem gram_le_cutoff_of_hole29R7 (N : NF29 x) (h : Hole29R7 x N) (hc : GramCut
   exact le_of_not_gt (fun ht =>
     (hole29_of_hole29R7 h).2.2.2.2.2.1 (lexAny_of_gramCutoff015023 N hc ht))
 
-/-- These three residual vectors are combinations of the transverse corner axes.
-This accounts for the dependence of the cutoff on the other five Gram entries. -/
-theorem gramCutoff015023_transverse (N : NF29 x) :
-    let a := x 3 - x 6
-    let b := x 4 - x 6
-    let c := x 5 - x 6
-    let u := N.u015_023 x
-    ∀ d ∈ ({x 0 - x 1 - N.h0 • a, x 2 - x 4 - N.h2 • a,
-      u + (N.h0 * N.dG) • a} : Set ℝ³), ∃ p q : ℝ, d = p • b + q • c := by
-  dsimp only
-  have hS : S_sp N.s N.t ≠ 0 := (sub_pos.mpr N.hst).ne'
-  have hbase (p q h : ℝ) :
-      p • (x 4 - x 6) + q • (x 5 - x 6) - (p + q + h) • (x 1 - x 6) =
-      (p - (p + q + h) * (N.s / S_sp N.s N.t)) • (x 4 - x 6) +
-      (q - (p + q + h) * (N.t / S_sp N.s N.t)) • (x 5 - x 6) := by
-    have he : x 1 - x 6 = (N.s / S_sp N.s N.t) • (x 4 - x 6) +
-        (N.t / S_sp N.s N.t) • (x 5 - x 6) := by
-      rw [div_eq_inv_mul N.s, div_eq_inv_mul N.t, ← smul_smul, ← smul_smul, ← smul_add,
-        ← (nf29_q_coords N).2.1, smul_smul, inv_mul_cancel₀ hS, one_smul]
-    rw [he]
-    module
-  intro d hd
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hd
-  rcases hd with rfl | rfl | rfl
-  · refine ⟨_, _, Eq.trans ?_ (hbase N.a0 N.b0 N.h0)⟩
-    nf29_vec N
-  · refine ⟨_, _, Eq.trans ?_ (hbase (N.a2 - 1) N.b2 N.h2)⟩
-    nf29_vec N
-  · let k := N.a0 * (1 - N.h2) + N.a2 * N.h0
-    refine ⟨_, _, Eq.trans ?_ (hbase (k * N.a0 - N.a0 * N.a2) (k * N.b0 - N.a0 * N.b2)
-      (-(N.h0 * N.dG)))⟩
-    dsimp [NF29.u015_023, NF29.dG, k]
-    nf29_vec N
-
 /-- The Gram entry in a type-29 normal form is strictly above the Schur floor. -/
 theorem gramSchurFloor_lt_nf29 (N : NF29 x) :
     gramSchurFloor (x 3 - x 6) (x 4 - x 6) (x 5 - x 6) < ⟪x 3 - x 6, x 3 - x 6⟫ := by
@@ -208,12 +174,6 @@ theorem gramSchurFloor_lt_nf29 (N : NF29 x) :
     nlinarith only [mul_pos hB hp, congrArg (fun v => v * ⟪b, c⟫) hr,
       congrArg (fun v => v ^ 2) hr]
   exact gramSchurFloor_lt a b c he.ne' hind
-
-/-- A cutoff at or below the Schur floor closes the whole admissible slice. -/
-theorem lexAny_of_gramCutoff_le_schur (N : NF29 x) (hc : GramCutoffCell N)
-    (h : gramCutoff015023 N ≤ gramSchurFloor (x 3 - x 6) (x 4 - x 6) (x 5 - x 6)) :
-    LexAny29 (s0x_fac29 N.facets) :=
-  lexAny_of_gramCutoff015023 N hc (h.trans_lt (gramSchurFloor_lt_nf29 N))
 
 /-- Type-29 residue with the open tail removed on the 015 × 023 chamber. -/
 def Hole29R8 (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=

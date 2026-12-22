@@ -33,16 +33,6 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.T24.SAT Mini
   Minimality.MidAssembly Minimality.TailWire Minimality.T24.ResidueRows Minimality.TailK2Wire Minimality.TailK2Close Minimality.TailFlipFacet Minimality.T24.Stmt
   Minimality.MidG0SeamS Minimality.Frame Minimality.TailClassC Minimality.T24.Corner Minimality.TailK1Facts
 
-/-- converse of `facetCellF_sym`: `FacetCellF` depends only on the normals. -/
-theorem facetCellF_sym' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : FacetCellF F) :
-    FacetCellF (sym24 F) := by
-  obtain ⟨t, u, hu, hn⟩ := h
-  have hss : ∀ a : Fin 9, sig24 (sig24 a) = a := by decide
-  refine ⟨sig24 t, u, by simpa [hss] using hu, fun s hs => ?_⟩
-  have h1 := (nb_sig (sig24 t) s).1 hs
-  rw [hss] at h1
-  simpa using hn (sig24 s) h1
-
 theorem not_facetCellF_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : ¬ FacetCellF F) :
     ¬ FacetCellF (sym24 F) := fun hc => h (facetCellF_sym F hc)
 
@@ -67,57 +57,5 @@ theorem gdet_comp_pi24 {x : Fin 7 → ℝ³} (hdet : (frameE x 1 0 2 6).det ≠ 
   have e2 : pi24 2 = 6 := rfl
   simp [e4, e0, e6, e3, e2, TailLam2Neg.sg, Equiv.swap_apply_def]
   ring
-
-/-- (2, partial) What of `CoreRestDomain x F s t` transports to the mirror, in the form the
-tail closers need: `TailCtx (x ∘ pi24) (sym24 F) t s`. -/
-theorem tailCtx_mirror {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hO : H24K.SAT.OB1 x) (hC : CbarIn x) (hnf : ¬ FacetCellF F) (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg : gdet (x ∘ pi24) < 0) : TailCtx (x ∘ pi24) (sym24 F) t s := by
-  have hO' : H24K.SAT.OB1 (x ∘ pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
-  have hC' : CbarIn (x ∘ pi24) := (cbarIn_comp_pi24 x).2 hC
-  have hx3' : (x ∘ pi24) 3 - (x ∘ pi24) 0 = t • ((x ∘ pi24) 4 - (x ∘ pi24) 0)
-      + s • ((x ∘ pi24) 5 - (x ∘ pi24) 0) := by
-    simpa [pi24, add_comm] using hx3
-  have hq := tail_b3_of_g (sym24 F) hC' ht hs hx3' hg.le
-  exact { hs := ht, ht := hs, hx3 := hx3', cbar := hC', hg := hg
-          facts := facts_of_fac (sym24 F) ht hs hx3'
-          hGo := Minimality.T24.ChamberAssembly.frameGram_offdiag_nonpos_of_OB1 hO'
-          hq1 := hq
-          hA4 := a4c4_gt_one (sym24 F) hC'
-          hnf := not_facetCellF_sym F hnf
-          hE := (facE_iff (sym24 F)).2 hg
-          hB := (facB_iff (sym24 F)).2 hq }
-
-/-- (4) payoff. -/
-theorem rupert_of_mirror_tail {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hdom : CoreRestDomain x F s t) (hg : gdet (x ∘ pi24) < 0)
-    (hT : TailCtx (x ∘ pi24) (sym24 F) t s → IsRupert (univ.image (x ∘ pi24))) :
-    IsRupert (univ.image x) := by
-  obtain ⟨hO, hH, _, _, hs, ht, hx3, _⟩ := hdom
-  exact isRupert_of_comp_pi24
-    (hT (tailCtx_mirror hO hH.1.1 hH.1.2.1 hs ht hx3 hg))
-
-/-- Corollary: class C of the mirror, via `classC_rupert`. -/
-theorem rupert_of_mirror_classC {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hdom : CoreRestDomain x F s t) (hg : gdet (x ∘ pi24) < 0)
-    (hcl : ClassC (x ∘ pi24) (sym24 F))
-    (hQ : ¬ Q45HalfPred (sym24 F))
-    (hpne : Yf (x ∘ pi24) 3 0 ≠ Yf (x ∘ pi24) 4 0)
-    (hD0ne : D0f (Yf (x ∘ pi24) 3) (Yf (x ∘ pi24) 4)
-      (Yf (x ∘ pi24) 5) t s ≠ 0)
-    (hR : ¬ CellK2 (x ∘ pi24) → 0 ≤ LamD (Yf (x ∘ pi24)) →
-      Yf (x ∘ pi24) 3 0 < Yf (x ∘ pi24) 4 0 →
-      Yf (x ∘ pi24) 4 2 ≤ Yf (x ∘ pi24) 3 2 →
-      IsRupert (univ.image (x ∘ pi24))) :
-    IsRupert (univ.image x) :=
-  rupert_of_mirror_tail hdom hg fun C => classC_rupert C hcl hQ hpne hD0ne hR
-
-/-- Corollary: K2 cell of the mirror, via `TailK2Closed.tailK2_closed'`. -/
-theorem rupert_of_mirror_tailK2 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hdom : CoreRestDomain x F s t) (hg : gdet (x ∘ pi24) < 0)
-    (hcl : ClassC (x ∘ pi24) (sym24 F)) (hK : CellK2 (x ∘ pi24)) :
-    IsRupert (univ.image x) :=
-  rupert_of_mirror_tail hdom hg fun C => Minimality.TailK2Closed.tailK2_closed' C hcl hK
 
 end Minimality.TailMirror

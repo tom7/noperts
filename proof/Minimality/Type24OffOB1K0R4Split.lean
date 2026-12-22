@@ -16,7 +16,6 @@ K0 R4 split for b2 > 1 and the S fact a1 < 1: k0_c4_gt1_of_DK0, k0R4_a1_lt1_S, k
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.OSpec Minimality.T24.K0fc
@@ -26,65 +25,6 @@ namespace Minimality.T24.K0fc
 variable {x : Fin 7 → ℝ³}
 
 /-! ### Part 1: S facts -/
-
-theorem k0_c4_gt1_of_DK0 (F : S0xFac 9 s0x_S24 x)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hDK : k0DK x = 0) :
-    1 < oblX6 x 4 := by
-  have hK := k0_Kaff_zero F hkJ
-  have R1 := k0_R1 x
-  have T := Minimality.T24.M4.type24OfFac F
-  have ha4 : 0 < oblX0 x 4 := T.X0_pos (by decide)
-  have ha5 : 0 < oblX0 x 5 := T.X0_pos (by decide)
-  have hc5 : 0 < oblX6 x 5 := T.X6_pos (by decide)
-  by_contra h; push Not at h
-  nlinarith [mul_pos ha4 hc5, mul_nonneg ha5.le (sub_nonneg.2 h)]
-
-theorem k0R4_a1_lt1_S (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (ht1 : 1 < t) (hs1 : s = 1)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hDK : k0DK x = 0)
-    (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (a1 b1 c1 a2 b2 g p q : ℝ)
-    (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
-    (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
-    (hx5 : x 5 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4)) : a1 < 1 := by
-  have h3 := k0Orth3_of_frame hc hRA hdec
-  obtain ⟨hα, hβ, hD⟩ := k0fc_frame_facts F h3
-  obtain ⟨htq, htp, hq0, hq1, hp0, hp1, hpq, hps, hpS⟩ :=
-    k0R4_pq h3 hα hβ hx5 hdec (by rw [hs1]; norm_num) ht1 hs1.le
-  obtain ⟨pa1, pb1, pc1, pa2, pb2, pg, pp, pq'⟩ := k0vb_pos F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5
-  obtain ⟨mu, ha2, hb2'⟩ := k0vb_mu_of_kJ F h3 a2 b2 g p q hx2 hx5 pp hkJ
-  have hmu : x 2 - x 4 = mu • (x 5 - x 4) + g • (x 6 - x 4) := by
-    rw [hx2, hx5, ha2, hb2']; module
-  have hDKe := k0_mu_DK F hmu
-  obtain ⟨hF04, hF06, hF03, hF13, hF54, hF71, hF66⟩ := k0ws_fac F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5
-  have h0 : (1 - mu) * (oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) = 0 := by
-    rw [← hDKe]; exact hDK
-  have hmu1 : mu = 1 := by
-    rcases mul_eq_zero.1 h0 with h | h
-    · linarith
-    · exact absurd h hB3.ne'
-  have hp1' : p = 1 := hpS hs1
-  have ha2' : a2 = 1 := by rw [ha2, hmu1, hp1']; ring
-  have hb2'' : b2 = q := by rw [hb2', hmu1]; ring
-  obtain ⟨-, -, v4', -⟩ := k0ws_obl_vals hD a1 b1 c1 a2 b2 g p q hx1 hx2 hx5
-  have hc4 := k0_c4_gt1_of_DK0 F hkJ hDK
-  rw [v4', one_lt_div hF06] at hc4
-  exact k0r4w_S_a1 a1 b1 c1 a2 b2 g q ha2' hb2'' hq0 hc4
-
-set_option maxHeartbeats 1000000 in
-theorem k0R4_window_S' (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (ht1 : 1 < t) (hs1 : s = 1)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hDK : k0DK x = 0)
-    (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hoff : ∀ a1 b1 c1 : ℝ, x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4) →
-      b1 * (1 / ⟪x 0 - x 4, x 0 - x 4⟫ + 1 / ⟪x 6 - x 4, x 6 - x 4⟫) ≠
-        (a1 + c1 - 1) / ⟪x 3 - x 4, x 3 - x 4⟫) :
-    Gen.AnyFaceChord F :=
-  k0R4_window_S F hc hRA hdec ht1 hs1 hkJ hDK hB3 (k0_c4_gt1_of_DK0 F hkJ hDK) hoff
 
 /-! ### Part 2: sign lemmas -/
 
@@ -200,7 +140,6 @@ theorem k0R4_pd1_facets (F : S0xFac 9 s0x_S24 x) (a1 b1 c1 a2 b2 g p q mu : ℝ)
         mul_nonneg (mul_nonneg pp.le (sub_nonneg.2 hmu1)) (sub_pos.2 hc1).le]
     by_contra h; push Not at h
     nlinarith [mul_nonneg (mul_pos pg pp).le (sub_nonneg.2 h), mul_pos hS (neg_pos.2 n4)]
-
 
 theorem k0R4_h7 (F : S0xFac 9 s0x_S24 x) (a1 b1 c1 a2 b2 g p q : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
@@ -367,74 +306,5 @@ theorem k0r4x_b1c1 (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p
     have := div_nonpos_of_nonpos_of_nonneg hneg hF06.le
     linarith
   exact k0R4_b1c1 (by linarith) pa1 hq1 pp
-
-set_option maxHeartbeats 1000000 in
-theorem k0R4_split_b2 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hs : 0 < s) (ht1 : 1 < t) (hs1 : s ≤ 1)
-    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
-    (hB2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
-    (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hb2 : t * (oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) < oblX0 x 4)
-    (hA : ¬ K0CornA x) (hO : ¬ H24K.SAT.OB1 x)
-    (hne : vmAl x < 1 → vmC x / vmB x ≠ vmBe x / vmGa x) : Gen.LexAny F := by
-  have h3 := k0Orth3_of_frame hc hRA hdec
-  obtain ⟨a1, b1, c1, a2, b2, g, p, q, hx1, hx2, hx5⟩ := k0vb_coords F hc hRA hdec
-  obtain ⟨hα, hβ, hD⟩ := k0fc_frame_facts F h3
-  obtain ⟨htq, htp, hq0, hq1, hp0, hp1, hpq, hps, hpS⟩ := k0R4_pq h3 hα hβ hx5 hdec hs ht1 hs1
-  obtain ⟨pa1, pb1, pc1, pa2, pb2, pg, pp, pq'⟩ := k0vb_pos F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5
-  obtain ⟨mu, ha2, hb2'⟩ := k0vb_mu_of_kJ F h3 a2 b2 g p q hx2 hx5 pp hkJ
-  have hmu : x 2 - x 4 = mu • (x 5 - x 4) + g • (x 6 - x 4) := by
-    rw [hx2, hx5, ha2, hb2']; module
-  obtain ⟨hGa, hBe⟩ := k0vb_vm F h3 a2 b2 g hx2
-  have hAl := k0g1t_vmAl F h3 a2 b2 g hx2
-  have hDKe := k0_mu_DK F hmu
-  have hmuB := k0vb_mu_B3 F hmu
-  have hmut : t < mu := by
-    by_contra h; push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 h) hB3.le]
-  have hmu1 : 1 < mu := lt_trans ht1 hmut
-  have hDK : k0DK x < 0 := by
-    rw [hDKe]; nlinarith
-  have hb2g : 1 < b2 := by
-    rw [hb2']; nlinarith [mul_pos (sub_pos.2 hmut) hq0]
-  have hb1c1 := k0r4x_b1c1 F h3 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hq1 hB2
-  have hc1 : c1 < 1 := by linarith
-  have hb1 : b1 < 1 := by linarith
-  have hg1 : 1 ≤ g := k0R4_g_ge1 F h3 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hb2g hc1 hA
-  have hbb : b1 < b2 := by linarith
-  have hcg : c1 < g := by linarith
-  by_cases hV : a1 < 1 ∧ a1 < a2
-  · have hf0 := k0vb_f0_sep F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hV.1 hV.2 hbb hcg
-    have hA4 : 0 ≤ (1 - c1) * b2 + (g - 1) * b1 := by
-      nlinarith [mul_pos (sub_pos.2 hc1) pb2, mul_nonneg (sub_nonneg.2 hg1) pb1.le]
-    obtain ⟨hE1, hE5⟩ := k0vb_f15e F
-    have hW1 := k0vb_f1w F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hg1
-    have hW5 := k0vb_f5w F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hA4 hg1
-    obtain ⟨hE2, hW2, hS2⟩ := k0vb_f2 F pg hmu1.le hs1 hdec hmu
-    obtain ⟨hE6, hW6⟩ := k0vb_f6 F pg hmu1.le hmu
-    have hW2' := hS2 (Or.inr hmu1)
-    by_cases hr : vmC x / vmB x = vmBe x / vmGa x
-    · by_cases ha2g : 1 ≤ a2
-      · obtain ⟨t0, t1, t5, t2, t6⟩ := k0_tcU_of_cone F hf0.1 hf0.2.le hE1 hW1.le hE5 hW5.le hE2 hW2
-          (Or.inr hW2') hE6 hW6
-        have hk7 : 0 < wKap7 x := by
-          unfold wKap7; rw [hGa, hBe, hAl]; exact div_pos (by linarith) pa2
-        exact tcb_ge1 F hc hRA hdec hk7 hr t0 t1 t5 t2 t6 (by rw [hAl]; exact ha2g) (by rw [hGa]; exact pg)
-      · exact absurd hr (hne (by rw [hAl]; exact not_le.1 ha2g))
-    · exact lexAny_of_vbc5_cone F hc hRA hdec (by rw [hBe]; exact pb2) (by rw [hGa]; exact pg)
-        hf0.1 hf0.2.le hE1 hW1.le hE5 hW5.le hE2 hW2 (Or.inr hW2') hE6 hW6 hr
-  · have hP : 1 ≤ a1 ∨ a2 ≤ a1 := by
-      by_contra h; push Not at h
-      exact hV ⟨h.1, by linarith [h.2]⟩
-    have h4 := k0R4_a4_gt1 F h3 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hg1 hc1
-    by_cases hreg : vmAl x / vmGa x < vmC x / vmA x * (1 - 1 / oblX0 x 4)
-    · exact lexAny_of_vmAC F hkJ hc hRA hdec hs h4 ht1.le hDK
-        (k0R4_h7 F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 (by linarith)) hreg
-    · obtain ⟨hf2, hf3, hf6⟩ := k0R4_pd1_facets F a1 b1 c1 a2 b2 g p q mu hx1 hx2 hx5 ha2 hb2' hmu1.le hp1 hq1 hc1
-      exact lexAny_of_P_D1 F hc hRA hdec hf2 hf3 hf6
-        (k0R4_D1a F h3 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hO hbb hcg hP)
-        (Or.inr (k0R4_D1b F h3 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hb2g.le hg1 hc1 hAl hGa hreg))
 
 end Minimality.T24.K0fc

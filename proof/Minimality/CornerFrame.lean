@@ -80,14 +80,4 @@ theorem isRupert_of_frame (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (frameE 
   · have h2 := Noperts.Pipeline.isRupert_image_add (x v) _ (h _ hpos rfl)
     rwa [← frame_image x v p q r hE] at h2
 
-/-- Corner `OB1` gives nonpositive off-diagonal Gram entries of the frame at vertex `1` of type 24. -/
-theorem ob1_frame_offdiag {x : Fin 7 → ℝ³} (hO : Minimality.H24K.SAT.OB1 x) :
-    ∀ a b, a ≠ b → ((frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6) a b ≤ 0 := by
-  obtain ⟨h02, h06, h26⟩ := hO
-  intro a b hab
-  rw [frame_gram]
-  fin_cases a <;> fin_cases b <;> simp at hab ⊢ <;>
-    first | exact h02 | exact h06 | exact h26 | (rw [real_inner_comm]; exact h02) |
-      (rw [real_inner_comm]; exact h06) | (rw [real_inner_comm]; exact h26)
-
 end Minimality.Frame

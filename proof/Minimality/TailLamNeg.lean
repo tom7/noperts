@@ -1301,8 +1301,8 @@ theorem tail_flip_rupert_weak0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fa
 
 section Final
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Z0
-  Minimality.T24.ResidueRows Minimality.T24.TailCerts Minimality.Frame Minimality.TailQNonpos
-  Minimality.RimCell Minimality.TailFlipFacet
+  Minimality.T24.ResidueRows Minimality.T24.TailCerts Minimality.Frame Minimality.RimCell
+  Minimality.TailFlipFacet
 
 /-- Weak tail flip: only `b ≤ q`, `d4 ≤ d0` needed (F1, F4 follow from `Lam < 0`). -/
 theorem tail_flip_rupert_weak {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)

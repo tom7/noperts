@@ -9,19 +9,18 @@ set_option maxHeartbeats 4000000
 
 namespace Minimality.OffBandT2Free
 
-
 open scoped RealInnerProductSpace Topology Matrix
 open Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.ResidueRows
   Minimality.T24.TailCerts Minimality.T24.Sym Minimality.TailSplit Minimality.TailK2Close
   Minimality.TailK2Wire Minimality.TailLam2Split Minimality.TailFlipFacet Minimality.OffBandWlog
   Minimality.CoverOB1 Minimality.HeadMirrorMid Minimality.T24.Corner Minimality.Frame Minimality.H21
-  Minimality.T24.Stmt Minimality.TailWire Minimality.T24.ChamberAssembly
-  Minimality.EdgeTilt Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.TailMirror Minimality.OpenSeven
-  Minimality.TailAssembly Minimality.T24.M4 Minimality.TailEVT
-  Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape Minimality.OffBandTies
-  Minimality.OffBandT2Guards Minimality.OffBandT2Rows Minimality.OffBandFreeRows
-  Minimality.OffBandT2Wire Minimality.OffBandT2Cert Minimality.TailRowsE Minimality.OffBandT2Assemble
+  Minimality.T24.Stmt Minimality.TailWire Minimality.T24.ChamberAssembly Minimality.EdgeTilt
+  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
+  Minimality.MidAssembly Minimality.TailMirror Minimality.OpenSeven Minimality.T24.M4
+  Minimality.TailEVT Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape
+  Minimality.OffBandTies Minimality.OffBandT2Guards Minimality.OffBandT2Rows
+  Minimality.OffBandFreeRows Minimality.OffBandT2Wire Minimality.OffBandT2Cert Minimality.TailRowsE
+  Minimality.OffBandT2Assemble
 
 /-! ## Step 1: pure real identities -/
 
@@ -40,7 +39,6 @@ theorem id_P4ii (a b c d e f s t : ℝ) :
 theorem id_P4ii0 (a b d e s t: ℝ) :
     (s*b+t*e)*d - (1+s*(a-1)+t*(d-1))*(e-1) =
       t*d + (s+t-1)*(e-1) - s*(a*(e-1) - b*d) := by ring
-
 
 /-! ## Step 2: guards on the domain -/
 
@@ -183,7 +181,6 @@ theorem p4N_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 
     (hgm : 0 < gmB Y) (hpa : Y 3 0 < Y 4 0) : P4N Y :=
   ⟨hpa, p4ii_of H hs1 hσ hτ hA4 hgm, p4iii_of H hs1, p4iv_of H hs1 hpa.le, p4v_of H hs1 hpa.le⟩
 
-
 /-! ## Step 3: L8 for `Gamma_46 ≥ 0` via the tilt `(0, M, 1)` -/
 
 theorem exists_M598 {A F b g : ℝ} (hA : 0 < A) (hF : 0 < F) (hb : 0 < b) :
@@ -278,7 +275,6 @@ theorem rho4_mem' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     have h : (Matrix.of ![Y 0 - Y 4, Y 6 - Y 4, ![0, M, 1]]).det = M * (Y 4 0 + Y 4 2 - 1) - Y 4 1 := by chk
     exact Or.inr ⟨h0, lt_of_lt_of_eq hM1 h.symm⟩
 
-
 open Minimality.HeadRowsC0234 in
 theorem c0234b' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hA4 : 0 < Y 4 0 + Y 4 2 - 1) (hc : 1 < Y 4 2)
@@ -370,7 +366,6 @@ theorem l8_Y' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hA4 :
     simp; ring
   exact c0234b' H hA4' hc hAW h42 h52 h41 M hM1 (by rw [hdet]; exact hM2) E hE hnot
 
-
 section xlevel
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
@@ -385,7 +380,6 @@ theorem l8_of_T2' (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x �
   exact row_of F hR fun E hE hn =>
     l8_Y' C.facts C.hA4 hs1 hde (gm_of_mirror F C.facts hg') C.hg (sigB_of_sigma F C.facts hσ) hG
       E hE hn
-
 
 end xlevel
 
@@ -513,8 +507,6 @@ theorem label7_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fact
   exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (yS7 Y)
     (yS7_inj H) (Finset.univ.image Y) yS7_mem hρ hσ hlt)
 
-
-
 theorem p4_pgt_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 1 < s)
     (hσ : sigB Y s t = 0) (hτ : 0 ≤ tauB Y s t) (hA4 : 1 < Y 4 0 + Y 4 2) (hpa : Y 4 0 < Y 3 0)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
@@ -533,7 +525,6 @@ theorem p4_pgt_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs
     nlinarith [mul_pos (sub_pos.2 hs1) (show 0 < Y 4 0 + Y 4 1 + Y 4 2 - 1 by linarith [H.p41]), mul_pos H.ht hdef]
   exact label7_of_not_rupert H (sub_pos.2 hs1) (by linarith) (by linarith [hX', hYn, d5]) hx4
     (by linarith) E hE hnot
-
 
 /-- The one remaining gap of the P4 row: the boundary `p = a` (`x3` and `x4` have equal first
 frame coordinate).  For `p < a` the row is `p4_Y`, for `p > a` it is `p4_pgt_Y`. -/
@@ -626,55 +617,5 @@ theorem t2_all_rows' (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ L
     p4_T2_free hdom hT hg' hst hσ hR hEq⟩
 
 end xlevel2
-
-
-def OffBandT2Residual2 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) < 0 →
-      sigma542 F ≤ tau542 F → sigma542 F = 0 → F.f 4 (x 5) ≤ F.f 4 (x 2) →
-      ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ → ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ →
-      ⟪x 5, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ → ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ →
-      ((⟪x 4, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 2, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) ∨
-        (⟪x 5, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ ∧ ⟪x 6, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) ∨
-        (⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫ ∧ ⟪x 4, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫ ∧
-          ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫)) →
-      (CellA5 (shY (frameY x 1 0 2 6)) ∨ CellA8 (shY (frameY x 1 0 2 6)) ∨
-          ∃ lam, CertOK (shY (frameY x 1 0 2 6)) lam)
-
-
-theorem offBandETieLow_of_residual2 (hEq : P4AtPa) (h : OffBandT2Residual2) : OffBandTies.OffBandETieLow := by
-  intro x F s t hdom hT h0 hL hC hLD hg' hst hσ hb h02 h46 h52 h06 hpat
-  have hcell := h x F s t hdom hT h0 hL hC hLD hg' hst hσ hb h02 h46 h52 h06 hpat
-  rcases t2_all_rows' hdom hT hL hLD hg' hst hσ hEq with hR | ⟨hAD, hL2, hL5, hL8, hP4⟩
-  · exact hR
-  exfalso
-  set Y := frameY x 1 0 2 6 with hYdef
-  have C := tailCtx_of hdom hT
-  have H := C.facts
-  have hs1 := s_gt_one_T2 hdom hT hg' hσ
-  have hx := t2f_of_facts H hs1 C.hq1 C.hA4 C.hg
-  have hE := frameE_det_ne_of_fac F
-  obtain ⟨⟨hD1, -, -, hD4⟩, ⟨hA, -, hM4⟩, -⟩ := hAD
-  have hsym : ∀ i j, Gm x i j = Gm x j i := fun i j => by
-    have := congrFun (congrFun (Gm_symm x) i) j
-    simpa using this.symm
-  have hoff : ∀ i j : Fin 3, i ≠ j → Gm x i j ≤ 0 := fun i j hij => by
-    simpa [Gm] using C.hGo i j hij
-  have hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr (Gm x) w w := fun w hw => Gm_pd hE w hw
-  have e6 : rayS6 Y = Y 3 - Y 4 := by
-    funext k; fin_cases k <;> simp [rayS6] <;> ring
-  rw [e6] at hP4
-  have hY3 : Y 3 = ![Y 3 0, Y 3 1, Y 3 2] := by funext k; fin_cases k <;> rfl
-  have hY4 : Y 4 = ![Y 4 0, Y 4 1, Y 4 2] := by funext k; fin_cases k <;> rfl
-  have hY5 : Y 5 = ![Y 5 0, Y 5 1, Y 5 2] := by funext k; fin_cases k <;> rfl
-  refine t2_certificate_Y (Y := Y) H.hY0 H.hY2 H.hY6 hY3 hY4 hY5 hx hsym
-    (hoff 0 1 (by decide)) (hoff 0 2 (by decide)) (hoff 1 2 (by decide)) hpd hA hD1 hD4 hM4 hL2
-    (fun hle => ?_) (fun hgt => ?_) hP4 hcell
-  · have hle' : gam46 Y ≤ 0 := by rw [← gam_eq Y]; exact hle
-    exact hL5 hle'
-  · have hgt' : 0 < gam46 Y := by rw [← gam_eq Y]; exact hgt
-    exact hL8 hgt'
-
 
 end Minimality.OffBandT2Free

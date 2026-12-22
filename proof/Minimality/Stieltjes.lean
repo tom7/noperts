@@ -454,31 +454,4 @@ theorem posDef_of_stieltjes_sum {n : ℕ}
       · simp [hri, hrj]
   exact mul_nonpos_of_nonneg_of_nonpos hlam_ij hprod_nonpos
 
-/-- **3×3 corollary (forward): Stieltjes decomposition on `Fin 3`.** -/
-theorem stieltjes_decomp_fin3 (G : Matrix (Fin 3) (Fin 3) ℝ)
-    (hG : G.PosDef) (hoff : ∀ i j : Fin 3, i ≠ j → G i j ≤ 0) :
-    let d : Fin 3 → ℝ := G⁻¹ *ᵥ fun _ => 1
-    let ξ : Fin 3 → ℝ := fun k => 1 / d k
-    let μ : Fin 3 → ℝ := ξ
-    let lam : Fin 3 → Fin 3 → ℝ := fun i j => -G i j / (ξ i * ξ j)
-    (∀ i j : Fin 3, 0 ≤ G⁻¹ i j) ∧
-    (∀ k, 0 < d k) ∧ (∀ k, 0 < μ k) ∧ (∀ i j, i < j → 0 ≤ lam i j) ∧
-    G = (∑ k : Fin 3, μ k • vecMulVec (Pi.single k 1) (Pi.single k 1)) +
-        ∑ i : Fin 3, ∑ j ∈ univ.filter (fun j : Fin 3 => i < j),
-          lam i j • vecMulVec (ξ i • Pi.single i 1 - ξ j • Pi.single j 1)
-                              (ξ i • Pi.single i 1 - ξ j • Pi.single j 1) :=
-  ⟨stieltjes_inv_nonneg G hG hoff, stieltjes_decomp G hG hoff⟩
-
-/-- **3×3 corollary (converse): Stieltjes sum is SPD with nonpositive off-diagonals on `Fin 3`.** -/
-theorem posDef_of_stieltjes_sum_fin3
-    (μ ξ : Fin 3 → ℝ) (lam : Fin 3 → Fin 3 → ℝ)
-    (hμ : ∀ k, 0 < μ k) (hξ : ∀ k, 0 < ξ k) (hlam : ∀ i j, i < j → 0 ≤ lam i j) :
-    let M : Matrix (Fin 3) (Fin 3) ℝ :=
-      (∑ k : Fin 3, μ k • vecMulVec (Pi.single k 1) (Pi.single k 1)) +
-      ∑ i : Fin 3, ∑ j ∈ univ.filter (fun j : Fin 3 => i < j),
-        lam i j • vecMulVec (ξ i • Pi.single i 1 - ξ j • Pi.single j 1)
-                            (ξ i • Pi.single i 1 - ξ j • Pi.single j 1)
-    M.PosDef ∧ ∀ i j : Fin 3, i ≠ j → M i j ≤ 0 :=
-  posDef_of_stieltjes_sum μ ξ lam hμ hξ hlam
-
 end Minimality.Stieltjes

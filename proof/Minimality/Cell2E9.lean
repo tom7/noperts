@@ -123,16 +123,6 @@ theorem e9p0234_fail (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h3 : 0 < o
   exact hL (Atlas.closedCell_lexAny (by norm_num) F c0234_inj Cell0234.cyc0234 ha
     (cellLe_b F h3 k3 k4 k6 k8) hR)
 
-/-- `HoleLeaf` form. -/
-theorem e9p0234_fail_hl (F : S0xFac 9 s0x_S24 x) (h : HoleLeaf x F) (h3 : 0 < omega3 x)
-    (k3 : 0 < ⟪F.N 3, bE9 x⟫) (k4 : ⟪F.N 4, bE9 x⟫ < 0) (k6 : 0 < ⟪F.N 6, bE9 x⟫)
-    (k8 : ⟪F.N 8, bE9 x⟫ < 0) :
-    (⟪x 2, bE9 x⟫ ≤ ⟪x 0, bE9 x⟫ ∧ ⟪x 2, bE9 x⟫ ≤ ⟪x 3, bE9 x⟫ ∧
-      ⟪x 4, bE9 x⟫ ≤ ⟪x 0, bE9 x⟫ ∧ ⟪x 4, bE9 x⟫ ≤ ⟪x 3, bE9 x⟫) ∨
-    (⟪x 0, bE9 x⟫ ≤ ⟪x 2, bE9 x⟫ ∧ ⟪x 0, bE9 x⟫ ≤ ⟪x 4, bE9 x⟫ ∧
-      ⟪x 3, bE9 x⟫ ≤ ⟪x 2, bE9 x⟫ ∧ ⟪x 3, bE9 x⟫ ≤ ⟪x 4, bE9 x⟫) :=
-  e9p0234_fail F h.2.2.2.1 h3 k3 k4 k6 k8
-
 /-! ### Cell 2 (`X6(3) > 1`): three of the four facet hypotheses are automatic -/
 
 /-- `p * <N_t, b'> = (1 - r)(f3 - f2) + r (f3 - f6)` (the E9' base lies in facet `236`). -/
@@ -191,14 +181,5 @@ theorem e9p0234_fail_r (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (hr : 1 <
     (⟪x 0, bE9 x⟫ ≤ ⟪x 2, bE9 x⟫ ∧ ⟪x 0, bE9 x⟫ ≤ ⟪x 4, bE9 x⟫ ∧
       ⟪x 3, bE9 x⟫ ≤ ⟪x 2, bE9 x⟫ ∧ ⟪x 3, bE9 x⟫ ≤ ⟪x 4, bE9 x⟫) :=
   e9p0234_fail F hL (omega3_pos_of_r F hr) k3 (k4_of_r F hr.le) (k6_pos F) (k8_of_r F hr)
-
-/-- `HoleLeaf` form of the Cell-2 statement. -/
-theorem e9p0234_fail_r_hl (F : S0xFac 9 s0x_S24 x) (h : HoleLeaf x F) (hr : 1 < oblX6 x 3)
-    (k3 : 0 < ⟪F.N 3, bE9 x⟫) :
-    (⟪x 2, bE9 x⟫ ≤ ⟪x 0, bE9 x⟫ ∧ ⟪x 2, bE9 x⟫ ≤ ⟪x 3, bE9 x⟫ ∧
-      ⟪x 4, bE9 x⟫ ≤ ⟪x 0, bE9 x⟫ ∧ ⟪x 4, bE9 x⟫ ≤ ⟪x 3, bE9 x⟫) ∨
-    (⟪x 0, bE9 x⟫ ≤ ⟪x 2, bE9 x⟫ ∧ ⟪x 0, bE9 x⟫ ≤ ⟪x 4, bE9 x⟫ ∧
-      ⟪x 3, bE9 x⟫ ≤ ⟪x 2, bE9 x⟫ ∧ ⟪x 3, bE9 x⟫ ≤ ⟪x 4, bE9 x⟫) :=
-  e9p0234_fail_r F h.2.2.2.1 hr k3
 
 end Minimality.C2E9

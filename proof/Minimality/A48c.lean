@@ -23,7 +23,6 @@ open Minimality.A33Rows Minimality.A34 Minimality.A35 Minimality.A36 Minimality.
 open Minimality.NSCrown Minimality.NSCrown2 Minimality.H38 Minimality.A36b Minimality.H38b Minimality.A41j
 open Minimality.A42ge Minimality.A48
 
-
 /-! # A48c: Astra A48 sec. 2 (the `n8(Z) = 0` endpoint) and sec. 3 (`Orth235`) -/
 
 namespace Minimality.A48c
@@ -246,20 +245,6 @@ theorem n8zero_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
   rcases hDT with h1 | h1
   · exact Or.inl h1
   · exact Or.inr ⟨h1, dn_pos48 F C hpos⟩
-
-/-- **sec. 2** reduced to its hard subcase: `N8ZeroSplit` follows from the subcase `n3(T) < 0`. -/
-def N8NegT : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PgCtx x F s t →
-  0 < ⟪x 2 - x 5, x 5 - x 0⟫ → N8Zero x F → ⟪F.N 3, x 2 - x 6⟫ < 0 →
-    Gen.SplitAny F ∨ Gen.LexAny F ∨ 0 < ⟪x 4 - x 6, x 2 - x 6⟫
-
-theorem n8ZeroSplit_of (H : N8NegT) : A48.N8ZeroSplit := by
-  intro x F s t C hpos hZ
-  rcases le_or_gt 0 ⟪F.N 3, x 2 - x 6⟫ with h | h
-  · exact (n8zero_close F C hpos hZ (Or.inr h)).elim
-  · rcases H x F s t C hpos hZ h with h1 | h1 | h1
-    · exact h1
-    · exact (h38_hnl C.hF h1).elim
-    · exact (n8zero_close F C hpos hZ (Or.inl h1)).elim
 
 /-! ## sec. 2, the foot view `D0` (case `n3(T) < 0`) -/
 
@@ -1476,8 +1461,6 @@ theorem orthSplitParW : A48b.OrthSplitParW := by
   intro x F s t hF hO hOr
   obtain ⟨P, a2, a3, g1, g2, g3, u3, O⟩ := ocOf F hF hO hOr
   exact O.main (h38_hnl hF)
-
-theorem orthSplitPar : A48.OrthSplitPar := A48b.orthSplitPar_of_W orthSplitParW
 
 /-- **Astra A48 sec. 2, `N8ZeroSplit`**: unconditional (the foot argument gives `D.T > 0`). -/
 theorem n8ZeroSplit : A48.N8ZeroSplit := by

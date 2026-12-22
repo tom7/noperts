@@ -129,7 +129,6 @@ theorem pg2a_orth (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) (h 
     · exact hD.1.2.1.le
   exact Minimality.Lem256.lem256_core F hF hO hA.le hD4 hF3
 
-
 /-- the simultaneous tie `p = d = 1` is empty: `pg2a` gives `Orth235`, whose rows give `d < p`. -/
 theorem pd11_false (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : H38Res4 x F s t)
     (hp1 : Yf x 3 0 = 1) (hd1 : Yf x 5 0 = 1) : False := by
@@ -137,7 +136,6 @@ theorem pd11_false (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : H38Res4 x F s t)
   have := (A43.orth235_rows F h.1 h.2.1 hO).2.1
   rw [hp1, hd1] at this
   exact lt_irrefl _ this
-
 
 /-! ## (3), (4): the glue; the two hand items stay hypotheses -/
 
@@ -148,14 +146,6 @@ def OrthSplitParW : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (
 
 theorem orthSplitPar_of_W (h : OrthSplitParW) : A48.OrthSplitPar :=
   fun x F s t C hO => h x F s t C.hF C.hO hO
-
-/-- on `H38Res4` with `d <= p`: a split closes it, or the parallel-edge stratum. -/
-theorem h38_split_or_par (h2 : A48.N8ZeroSplit) (hW : OrthSplitParW) (F : S0xFac 9 s0x_S24 x)
-    {s t : ℝ} (h : H38Res4 x F s t) (hpd : Yf x 5 0 ≤ Yf x 3 0) :
-    Gen.SplitAny F ∨ A48.ParEdge x := by
-  by_cases h11 : Yf x 3 0 = 1 ∧ Yf x 5 0 = 1
-  · exact (pd11_false F h h11.1 h11.2).elim
-  · exact A48.pg_split_or_par h2 (orthSplitPar_of_W hW) F (PgAsm.pgCtxOf x F s t h hpd h11)
 
 /-- root leaf (c1), no `¬ SplitAny` hypothesis (derived from `CoreRestDomain`), `p = d = 1` handled. -/
 theorem c1_leaf' (h2 : A48.N8ZeroSplit) (hW : OrthSplitParW) (hres : A48.ParRes)

@@ -1840,7 +1840,6 @@ def PpmzmS17 : List Step := [
 (6461,[2663],[6455,6443,3113]),
 (6463,[],[6461,6456,6382,4072])
 ]
-def PpmzmSteps : List Step := PpmzmS0 ++ PpmzmS1 ++ PpmzmS2 ++ PpmzmS3 ++ PpmzmS4 ++ PpmzmS5 ++ PpmzmS6 ++ PpmzmS7 ++ PpmzmS8 ++ PpmzmS9 ++ PpmzmS10 ++ PpmzmS11 ++ PpmzmS12 ++ PpmzmS13 ++ PpmzmS14 ++ PpmzmS15 ++ PpmzmS16 ++ PpmzmS17
 def PpmzmCnf : List Cl := [
 [3,5],
 [3,6],

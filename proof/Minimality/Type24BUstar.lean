@@ -25,42 +25,9 @@ open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.
 
 /-! ### R1: pure algebra -/
 
-theorem e0416_hrow_real {a4 a5 b4 b5 nC : ℝ} (h5 : 1 < a5 + b5) (ha4 : a4 ≤ 1)
-    (hnC : nC < 0) (hnCdef : nC = b5 * (1 - a4) - b4 * (1 - a5))
-    (ha5 : 0 < a5) (hb4 : 0 < b4) (hb5 : 0 < b5) :
-    (1 - a4) * (1 - b5) < a5 * b4 := by
-  by_cases hb : 1 ≤ b5
-  · nlinarith [mul_nonneg (sub_nonneg.2 ha4) (sub_nonneg.2 hb), mul_pos ha5 hb4]
-  · push Not at hb
-    have h1 : 0 < 1 - b5 := by linarith
-    have h2 : b5 * (1 - a4) < b4 * (1 - a5) := by linarith
-    have h3 : (1 - a5) * (1 - b5) < a5 * b5 := by nlinarith
-    have h4 : b5 * ((1 - a4) * (1 - b5)) < b5 * (a5 * b4) := by
-      nlinarith [mul_lt_mul_of_pos_right h2 h1, mul_lt_mul_of_pos_left h3 hb4]
-    exact lt_of_mul_lt_mul_left h4 hb5.le
-
-theorem e0416_hrow {x : Fin 7 → ℝ³} (h5 : 1 < oblX0 x 5 + oblX2 x 5) (ha4 : oblX0 x 4 ≤ 1)
-    (hnC : nC x < 0) (ha5 : 0 < oblX0 x 5) (hb4 : 0 < oblX2 x 4) (hb5 : 0 < oblX2 x 5) :
-    (1 - oblX0 x 4) * (1 - oblX2 x 5) < oblX0 x 5 * oblX2 x 4 :=
-  e0416_hrow_real h5 ha4 hnC rfl ha5 hb4 hb5
-
 /-- Dl4 (the `x 4` analogue of `Dl`). -/
 noncomputable def Dl4 (x : Fin 7 → ℝ³) : ℝ :=
   (1 - oblX6 x 4) * (1 - oblX0 x 5) - oblX0 x 4 * oblX6 x 5
-
-/-- Lemma-M substitution: `a3 = (1 - s - t) + s a4 + t a5`, same for `c3`. -/
-theorem dl_sigma_real {a3 c3 a4 c4 a5 c5 s t : ℝ}
-    (ha : a3 = (1 - s - t) + s * a4 + t * a5) (hc : c3 = s * c4 + t * c5) :
-    (1 - c3) * (1 - a5) - a3 * c5 =
-      (1 - s) * (1 - a5 - c5) + s * ((1 - c4) * (1 - a5) - a4 * c5) := by
-  subst ha hc; ring
-
-theorem dl_sigma {x : Fin 7 → ℝ³} {s t : ℝ}
-    (ha : oblX0 x 3 = (1 - s - t) + s * oblX0 x 4 + t * oblX0 x 5)
-    (hc : oblX6 x 3 = s * oblX6 x 4 + t * oblX6 x 5) :
-    Dl x = (1 - s) * (1 - oblX0 x 5 - oblX6 x 5) + s * Dl4 x :=
-  dl_sigma_real ha hc
-
 
 /-! ### R2: `ustar_collapse` -/
 
@@ -204,50 +171,5 @@ theorem ustar_collapse {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hU : USta
 /-- `nu346b = a4 (1 - c3) - a3 (1 - c4)`. -/
 noncomputable def nu346b (x : Fin 7 → ℝ³) : ℝ :=
   oblX0 x 4 * (1 - oblX6 x 3) - oblX0 x 3 * (1 - oblX6 x 4)
-
-theorem nu346_ustar {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    (hc3 : oblX6 x 3 < 1)
-    (hΔ : 0 < oblX0 x 4 * oblX2 x 3 - oblX0 x 3 * oblX2 x 4) :
-    ∃ k : ℝ, 0 < k ∧ ⟪F.N 8, ustar x⟫ = k * nu346b x := by
-  have T := type24OfFac F
-  have hom5 : 0 < omega5 x := hC.2.2.1
-  have ha3 : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)
-  have hb3 : 0 < oblX2 x 3 := T.X2_pos (v := 3) (by decide)
-  have hc5 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
-  have hc3_pos : 0 < 1 - oblX6 x 3 := sub_pos.mpr hc3
-  have e5 := T.eq5
-  have hg : 0 < -F.f 8 (x 1) := by linarith [F.neg 8 1 (by decide)]
-  have z3 := fac_eval F 8 3
-  have z4 := fac_eval F 8 4
-  have z6 : F.f 8 (x 6) = 0 := F.zero 8 6 (by decide)
-  have f3 : F.f 8 (x 3) = 0 := F.zero 8 3 (by decide)
-  have f4 : F.f 8 (x 4) = 0 := F.zero 8 4 (by decide)
-  have z5 := fac_eval F 8 5
-  rw [z6] at z3 z4 z5
-  rw [f3] at z3
-  rw [f4] at z4
-  have hus : ⟪F.N 8, ustar x⟫ =
-      (-Dl x) * (F.f 8 (x 2) - F.f 8 (x 0)) + (1 - oblX6 x 3) * (F.f 8 (x 5) - F.f 8 (x 0)) := by
-    dsimp [ustar]
-    rw [inner_add_right, inner_smul_right, inner_smul_right, ← F.hN 8 (x 2) (x 0),
-      ← F.hN 8 (x 5) (x 0)]
-  have hM : 0 < (oblX0 x 3 + oblX2 x 3) * oblX6 x 5 + (oblX0 x 5 + oblX2 x 5 - 1) * (1 - oblX6 x 3) := by
-    have : oblX0 x 5 + oblX2 x 5 - 1 = omega5 x * oblX6 x 5 := by linarith
-    rw [this]; nlinarith [mul_pos hom5 hc5, mul_pos (mul_pos hom5 hc5) hc3_pos, mul_pos ha3 hc5, mul_pos hb3 hc5]
-  refine ⟨(-F.f 8 (x 1)) * ((oblX0 x 3 + oblX2 x 3) * oblX6 x 5 +
-      (oblX0 x 5 + oblX2 x 5 - 1) * (1 - oblX6 x 3)) /
-      (oblX0 x 4 * oblX2 x 3 - oblX0 x 3 * oblX2 x 4), by positivity, ?_⟩
-  have hE3 : oblX0 x 3 * (F.f 8 (x 0) - F.f 8 (x 1)) + oblX2 x 3 * (F.f 8 (x 2) - F.f 8 (x 1)) =
-      (-F.f 8 (x 1)) * (1 - oblX6 x 3) := by linarith
-  have hE4 : oblX0 x 4 * (F.f 8 (x 0) - F.f 8 (x 1)) + oblX2 x 4 * (F.f 8 (x 2) - F.f 8 (x 1)) =
-      (-F.f 8 (x 1)) * (1 - oblX6 x 4) := by linarith
-  rw [hus, z5, div_mul_eq_mul_div, eq_div_iff hΔ.ne']
-  simp only [Dl, nu346b]
-  linear_combination
-    (-((-(oblX0 x 3 * oblX6 x 5)) * oblX2 x 4 -
-      (-((1 - oblX6 x 3) * (1 - oblX0 x 5) - oblX0 x 3 * oblX6 x 5) + (1 - oblX6 x 3) * oblX2 x 5) *
-        oblX0 x 4)) * hE3 +
-    (-((-((1 - oblX6 x 3) * (1 - oblX0 x 5) - oblX0 x 3 * oblX6 x 5) + (1 - oblX6 x 3) * oblX2 x 5) *
-        oblX0 x 3 - (-(oblX0 x 3 * oblX6 x 5)) * oblX2 x 3)) * hE4
 
 end Minimality.T24.A10

@@ -394,19 +394,6 @@ def RN7m13_5 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   RN7m13 x F ∧ ¬ (0 < ⟪F.N 7, -F.N 0⟫ ∧ ⟪F.N 4, V025v x F⟫ < 0 ∧ 0 < ⟪F.N 3, V025v x F⟫ ∧
     ⟪x 2 - x 6, V025v x F⟫ < 0 ∧ 0 < ⟪x 4 - x 0, V025v x F⟫ ∧ ⟪x 4 - x 3, V025v x F⟫ < 0)
 
-/-- **Half B (A385 (1b)).**  Under the side conditions `⟨N7,-N0⟩ > 0`, `⟨N4,W⟩ < 0`, `⟨N3,W⟩ > 0`,
-`z4 < z3`, what is left of `RN7m13_5` has `z4 <= z0` (Half B) or the tie `z2 = z6`. -/
-theorem rn7m13_5_split {F : S0xFac 9 s0x_S24 x} (hh : RN7m13_5 x F) (hb7 : 0 < ⟪F.N 7, -F.N 0⟫)
-    (h4W : ⟪F.N 4, V025v x F⟫ < 0) (h3W : 0 < ⟪F.N 3, V025v x F⟫)
-    (hz43 : ⟪x 4 - x 3, V025v x F⟫ < 0) :
-    ⟪x 4 - x 0, V025v x F⟫ ≤ 0 ∨ ⟪x 2 - x 6, V025v x F⟫ = 0 := by
-  by_contra hc
-  push Not at hc
-  obtain ⟨h40, h26⟩ := hc
-  rcases lt_or_gt_of_ne h26 with h | h
-  · exact hh.2 ⟨hb7, h4W, h3W, h, h40, hz43⟩
-  · exact hh.1.2 ⟨hb7, h4W, h, h40, hz43⟩
-
 /-- **`B1LCorner5`**: `RN7m13_5 ∨ RH4Rem`. -/
 def B1LCorner5 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop := RN7m13_5 x F ∨ RH4Rem x F
 

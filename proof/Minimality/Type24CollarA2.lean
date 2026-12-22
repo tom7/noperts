@@ -6,7 +6,6 @@ module
 public import Minimality.Type24CollarI1T
 public import Minimality.Type24CollarI2
 
-
 @[expose] public section
 
 /-!
@@ -103,100 +102,5 @@ noncomputable def rowK46 (G : Fin 3 → Fin 3 → ℝ) : ℝ :=
   ipG G (vv p.s p.t (-1)) (vv 1 0 0)
 
 end Fz
-
-open Fz in
-/-- (1) The identity, multiplied through by `a3 (a3-1)(t-1) Z2 D`, for every symmetric `G`. -/
-theorem collar_A2_identity (p : Fz) (G : Fin 3 → Fin 3 → ℝ) (hs : ∀ a b, G a b = G b a)
-    (h0 : p.a3 ≠ 0) (h1 : p.a3 - 1 ≠ 0) :
-    p.a3 * (p.a3 - 1) * (p.t - 1) * p.Z2 * p.D * p.T2 G =
-      p.NG * p.rowG G + p.a3 ^ 2 * (p.a3 - 1) * (p.t - 1) ^ 2 * p.kn * p.rowFD G
-      + p.a3 * (p.a3 - 1) * (p.t - 1) * p.f3 * p.kn * p.rowK46 G
-      + (p.t - p.a2) * p.Z2 * p.D * p.rowJ G + (p.a3 - 1) * p.f1 * p.f3 * p.kn * G 0 0 := by
-  have h10 := hs 1 0; have h20 := hs 2 0; have h21 := hs 2 1
-  simp only [T2, rowG, rowFD, rowJ, rowK46, ipG, Fin.sum_univ_three, Y, C2, collarYpt, collarC2pt,
-    mvec, P3, vP6, vv, kn, f4, f3, f1, D, NG, kq, k, h, cdet, Z2, Pi.add_apply, Pi.sub_apply,
-    Pi.smul_apply, Pi.zero_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
-  rw [h10, h20, h21]
-  field_simp
-  ring
-
-open Fz in
-/-- `f3 > 0` is visible from the facet facts. -/
-theorem fz_f3_pos (p : Fz) (hZ2 : 0 < p.Z2) (hZ1 : p.Z1 < 0) (ha2 : 1 < p.a2) (ht : 1 < p.t) (hs : 0 < p.s) :
-    0 < p.f3 := by
-  have : p.f3 = p.s * (p.a2 - 1) * p.Z2 + p.a2 * (p.t - 1) * (-p.Z1) := by
-    simp only [f3, kq, k, cdet, Z1, Z2]; ring
-  rw [this]
-  have h1 : 0 < p.s * (p.a2 - 1) * p.Z2 := by have := sub_pos.2 ha2; positivity
-  have h2 : 0 < p.a2 * (p.t - 1) * (-p.Z1) := by
-    have := sub_pos.2 ht; have : 0 < p.a2 := by linarith
-    have : 0 < -p.Z1 := by linarith
-    positivity
-  linarith
-
-open Fz in
-/-- (2) **Claim A2.**  `t > 1` is not assumed: it follows from `t > a2 > 1`.  `0 < G 0 0` is `|x4 - x0|_G^2 > 0`
-(strict because `c = f1 f3 kn / (a3 (t-1) Z2 D) > 0` is strict; PSD only would give `T2 >= 0`).  `hf4 : f4 < 0` is
-`k(n) > 0` (`kn = -f4 / (a3 - 1)`). -/
-theorem collar_A2 (p : Fz) (G : Fin 3 → Fin 3 → ℝ) (hs : ∀ a b, G a b = G b a) (hpd : 0 < G 0 0)
-    (hG : 0 ≤ p.rowG G) (hFD : 0 ≤ p.rowFD G) (hJ : 0 ≤ p.rowJ G) (hK : 0 ≤ p.rowK46 G)
-    (ha3 : 1 < p.a3) (hZ2 : 0 < p.Z2) (hZ1 : p.Z1 < 0) (ha2 : 1 < p.a2) (hs0 : 0 < p.s)
-    (hg3 : 0 < p.f1) (hta : p.a2 < p.t) (hf4 : p.f4 < 0) (hD : 0 < p.D) (hNG : 0 < p.NG) :
-    0 < p.T2 G := by
-  have ht : 1 < p.t := by linarith
-  have h3 : 0 < p.a3 := by linarith
-  have h31 : 0 < p.a3 - 1 := by linarith
-  have ht1 : 0 < p.t - 1 := by linarith
-  have hf3 := fz_f3_pos p hZ2 hZ1 ha2 ht hs0
-  have hkn : 0 < p.kn := div_pos (by linarith) h31
-  have hid := collar_A2_identity p G hs h3.ne' h31.ne'
-  have hden : 0 < p.a3 * (p.a3 - 1) * (p.t - 1) * p.Z2 * p.D := by positivity
-  have hr : 0 < p.NG * p.rowG G + p.a3 ^ 2 * (p.a3 - 1) * (p.t - 1) ^ 2 * p.kn * p.rowFD G
-      + p.a3 * (p.a3 - 1) * (p.t - 1) * p.f3 * p.kn * p.rowK46 G
-      + (p.t - p.a2) * p.Z2 * p.D * p.rowJ G + (p.a3 - 1) * p.f1 * p.f3 * p.kn * G 0 0 := by
-    have e1 : 0 ≤ p.NG * p.rowG G := by positivity
-    have e2 : 0 ≤ p.a3 ^ 2 * (p.a3 - 1) * (p.t - 1) ^ 2 * p.kn * p.rowFD G := by positivity
-    have e3 : 0 ≤ p.a3 * (p.a3 - 1) * (p.t - 1) * p.f3 * p.kn * p.rowK46 G := by positivity
-    have e4 : 0 ≤ (p.t - p.a2) * p.Z2 * p.D * p.rowJ G := by
-      have := sub_pos.2 hta; positivity
-    have e5 : 0 < (p.a3 - 1) * p.f1 * p.f3 * p.kn * G 0 0 := by positivity
-    linarith
-  rw [← hid] at hr
-  exact (pos_iff_pos_of_mul_pos hr).1 hden
-
-open Fz in
-/-- (3) **Collar i = 2, cell `a3 > 1`**: the class row `<x6 - x2, x3 - x2>_G <= 0` with the rows and the sign
-facts is contradictory.  `G` positive definite. -/
-theorem collar_i2_cell (p : Fz) (G : Fin 3 → Fin 3 → ℝ) (hs : ∀ a b, G a b = G b a)
-    (hPD : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < ipG G w w)
-    (hG : 0 ≤ p.rowG G) (hFD : 0 ≤ p.rowFD G) (hJ : 0 ≤ p.rowJ G) (hK : 0 ≤ p.rowK46 G)
-    (ha3 : 1 < p.a3) (hZ2 : 0 < p.Z2) (hZ1 : p.Z1 < 0) (ha2 : 1 < p.a2) (hs0 : 0 < p.s)
-    (hg3 : 0 < p.f1) (hta : p.a2 < p.t) (hf4 : p.f4 < 0) (hD : 0 < p.D) (hNG : 0 < p.NG)
-    (hL : ipG G (vP6 - p.P2) (p.P3 - p.P2) ≤ 0) : False := by
-  have hpd : 0 < G 0 0 := by
-    have := hPD (vv 1 0 0) (by
-      intro h; have := congrFun h 0; simp [vv] at this)
-    simpa [ipG, Fin.sum_univ_three, vv] using this
-  have hA2 := collar_A2 p G hs hpd hG hFD hJ hK ha3 hZ2 hZ1 ha2 hs0 hg3 hta hf4 hD hNG
-  have hq : 0 ≤ ipG G (vP6 - p.C2) (vP6 - p.C2) := by
-    by_cases hw : vP6 - p.C2 = 0
-    · rw [hw]; simp [ipG]
-    · exact (hPD _ hw).le
-  refine collar_i2_a3gt1_pts G hs 0 p.mvec p.P3 vP6 p.P2 p.P3 vP6 p.a3 ha3 ?_ ?_ ?_ ?_ hL hA2
-  · funext i; fin_cases i <;> simp [P2, mvec, vP6, vv]
-  · funext i; simp
-  · funext i; simp
-  · simpa [C2] using hq
-open Fz in
-/-- Satisfiability: the sign facts hold at the exact collar shape `s0_9` of `fne.wex` (cell `a3 > 1`). -/
-theorem collar_A2_signs_sat :
-    let p : Fz := ⟨681 / 500, 1661 / 500, -64142 / 93573, 195998 / 93573, 39121 / 31191,
-      -183805 / 343101, 14345 / 31191, 228991 / 228734⟩
-    1 < p.a3 ∧ 0 < p.Z2 ∧ p.Z1 < 0 ∧ 1 < p.a2 ∧ 0 < p.s ∧ 0 < p.f1 ∧ p.a2 < p.t ∧ p.f4 < 0 ∧ 0 < p.D ∧
-      0 < p.NG := by
-  intro p
-  simp only [p, Fz.Z1, Fz.Z2, Fz.f1, Fz.f4, Fz.D, Fz.NG, Fz.kq, Fz.k, cdet]
-  norm_num
 
 end Minimality.T24.CollarA2

@@ -33,11 +33,6 @@ def NS38 (x : Fin 7 → ℝ³) : Prop :=
 def NS46 (x : Fin 7 → ℝ³) (s : ℝ) : Prop :=
   Yf x 5 0 ≤ 1 ∧ s ≤ 1 ∧ ⟪x 4, x 5 - x 0⟫ ≤ ⟪x 6, x 5 - x 0⟫
 
-/-- the part of Astra's `NSBase` that does not involve the `W` view: `b2 > 0`, `z6 < z2`, `z6 < z3`. -/
-def NSBase0 (x : Fin 7 → ℝ³) : Prop :=
-  0 < ⟪x 5 - x 0, x 2 - x 0⟫ ∧ ⟪x 6, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫ ∧
-    ⟪x 6, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫
-
 theorem ns38_iff_open38 : NS38 x ↔ Open38 x := by
   unfold NS38 Open38
   have e1 : x 5 - x 2 = (x 5 - x 0) - (x 2 - x 0) := by abel

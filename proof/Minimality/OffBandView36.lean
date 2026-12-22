@@ -13,16 +13,13 @@ set_option maxHeartbeats 4000000
 namespace Minimality.OffBandView36
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.T24 Minimality.Frame
-  Minimality.T24.TailCerts
-  Minimality.T24.ResidueRows Minimality.TailFlipFacet
-  Minimality.T24.Corner Minimality.T24.Stmt
-  Minimality.TailWire Minimality.TailSplit Minimality.TailK2Wire Minimality.TailK2Close
-  Minimality.T24.Sym Minimality.TailMirror Minimality.TailLam2Split Minimality.OpenSeven
-  Minimality.HeadMirrorMid Minimality.TailAssembly Minimality.T24.ChamberAssembly Minimality.T24.M4
-  Minimality.TailEVT Minimality.OffBandWlog
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
+  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly Minimality.T24
+  Minimality.Frame Minimality.T24.TailCerts Minimality.T24.ResidueRows Minimality.TailFlipFacet
+  Minimality.T24.Corner Minimality.T24.Stmt Minimality.TailWire Minimality.TailSplit
+  Minimality.TailK2Wire Minimality.TailK2Close Minimality.T24.Sym Minimality.TailMirror
+  Minimality.TailLam2Split Minimality.OpenSeven Minimality.HeadMirrorMid
+  Minimality.T24.ChamberAssembly Minimality.T24.M4 Minimality.TailEVT Minimality.OffBandWlog
 
 /-! ### Ranks of five real numbers and the finite cover -/
 
@@ -210,36 +207,5 @@ theorem isRupert_view36_facts (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
 end facets
 
 /-! ### The OffBandHalf reduction -/
-
-/-- The four depth facts at view `x 6 - x 3` (the last one weak), the strict sign of facet 2, the
-tie `z2 ≠ z6` and the two parallel pairs of the rim `0 4 6 2 5`, or `IsRupert`. -/
-def OffBandFacts : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) < 0 →
-      sigma542 F ≤ tau542 F →
-      IsRupert (univ.image x) ∨
-        (⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ ∧
-         ⟪x 5, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 0, x 6 - x 3⟫ ≤ ⟪x 6, x 6 - x 3⟫ ∧
-         0 < ⟪F.N 2, x 6 - x 3⟫ ∧ ⟪x 2, x 6 - x 3⟫ ≠ ⟪x 6, x 6 - x 3⟫ ∧
-         ParPairAt (fun i => x (cLink3 i)) (x 6 - x 3) 1 3 ∧
-         ParPairAt (fun i => x (cLink3 i)) (x 6 - x 3) 3 2)
-
-/-- The tie `z0 = z6` at view `x 6 - x 3`. -/
-def OffBandF06Tie : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) < 0 →
-      sigma542 F ≤ tau542 F → ⟪x 0, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫ →
-      IsRupert (univ.image x)
-
-theorem offBandHalf_of (h1 : OffBandFacts) (h2 : OffBandF06Tie) : OffBandHalf := by
-  intro x F s t hdom hT hr hL hC hLD hg hsig
-  rcases h1 x F s t hdom hT hr hL hC hLD hg hsig with hR |
-    ⟨h02, h46, h52, h06, hC', h26, pp1, pp2⟩
-  · exact hR
-  rcases h06.lt_or_eq with hlt | heq
-  · exact isRupert_view36_facts F hC' pp1 pp2 h26 h02 h46 h52 hlt
-  · exact h2 x F s t hdom hT hr hL hC hLD hg hsig heq
 
 end Minimality.OffBandView36

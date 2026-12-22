@@ -1,6 +1,5 @@
 module
 public import Minimality.Type21SilD
-public import Minimality.Type21SilE
 
 
 @[expose] public section

@@ -1212,11 +1212,6 @@ theorem h38Res_of_res3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : A36b.Open38Res3
   obtain ⟨hF, hO, h3, h6, hc⟩ := h
   exact ⟨h38_of_b17 hF, hO, h3, h6, hc⟩
 
-/-- `ResOpen38` from the single leaf `H38Res → False` (strict half via `h38_of_b17`). -/
-theorem resOpen38_of_h38Res (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : H38Res x F s t → False) :
-    ResOpen38 x F s t :=
-  fun hF hO => h (h38Res_of F (h38_of_b17 hF) hO)
-
 /-- crown provider without the `a <= 1` / `b2 > 0` split (`A38b.b2_pos_gen`). -/
 theorem h38_of_crown_gen {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : G13Corner3Proof.RN7 x F) (hr : 1 < Yf x 3 2) (hk3 : 0 < ⟪F.N 3, bE9 x⟫) :

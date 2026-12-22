@@ -1070,7 +1070,6 @@ def MpzpmS10 : List Step := [
 (3851,[168],[3822,3768,3423,146]),
 (3878,[],[3850,3851,3798,2556])
 ]
-def MpzpmSteps : List Step := MpzpmS0 ++ MpzpmS1 ++ MpzpmS2 ++ MpzpmS3 ++ MpzpmS4 ++ MpzpmS5 ++ MpzpmS6 ++ MpzpmS7 ++ MpzpmS8 ++ MpzpmS9 ++ MpzpmS10
 def MpzpmCnf : List Cl := [
 [15,12],
 [19,21],

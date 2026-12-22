@@ -6,7 +6,8 @@ public import Minimality.Type08S.C2K3C
 public import Minimality.Type08S.P2RFinalJ
 public import Minimality.Type16V2Tri
 public import Minimality.Type16NF
-public import Minimality.Type16UM
+public import Minimality.Type16UI
+public import Minimality.Type16UD
 
 @[expose] public section
 
@@ -24,32 +25,6 @@ namespace H16U
 open V2
 
 variable {x : Fin 7 → ℝ³}
-
-/-- The literals of the rule (`T.ff 4/5/7` = facets E/F/H). -/
-noncomputable def h16wZeta (x : Fin 7 → ℝ³) : ℝ := ⟪x 5 - x 3, x 6 - x 0⟫
-noncomputable def h16wPhiF (T : Type16 x) : ℝ := T.ff 5 (x 6) - T.ff 5 (x 0)
-noncomputable def h16wPhiH (T : Type16 x) : ℝ := T.ff 7 (x 6) - T.ff 7 (x 0)
-noncomputable def h16wE1 (T : Type16 x) : ℝ := T.ff 4 (x 5) - T.ff 4 (x 1)
-noncomputable def h16wE2 (T : Type16 x) : ℝ := T.ff 4 (x 5) - T.ff 4 (x 2)
-
-/-- The weak box `R3` (leaf LEF). -/
-def H16UWeakR3 (T : Type16 x) : Prop := h16wZeta x < 0 ∧ h16wPhiF T ≤ 0 ∧ h16wE1 T ≤ 0
-/-- The weak box `R5 = sigma R3` (leaf LEH). -/
-def H16UWeakR5 (T : Type16 x) : Prop := 0 ≤ h16wZeta x ∧ 0 < h16wPhiH T ∧ h16wE2 T ≤ 0
-/-- Some literal of the rule vanishes (includes the `zeta = 0` tie). -/
-def H16UTie (T : Type16 x) : Prop :=
-  h16wZeta x = 0 ∨ h16wPhiF T = 0 ∨ h16wPhiH T = 0 ∨ h16wE1 T = 0 ∨ h16wE2 T = 0
-/-- Two depths tie along `u` among the points `S`. -/
-def H16UDepthTie (x : Fin 7 → ℝ³) (u : ℝ³) (S : Finset (Fin 7)) : Prop :=
-  ¬ Set.InjOn (fun i => ⟪x i, u⟫) (S : Set (Fin 7))
-/-- A `DepthOK` failure of the TT leaves (`LBE`, `LAE`). -/
-def H16UTTBad (T : Type16 x) : Prop :=
-  (0 < h16wE1 T ∧ ∃ r : ℝ³, r ≠ 0 ∧ ⟪T.fN 1, r⟫ = 0 ∧ ⟪T.fN 4, r⟫ = 0 ∧ ¬ DepthOK x r 6 1 4) ∨
-  (0 < h16wE2 T ∧ ∃ r : ℝ³, r ≠ 0 ∧ ⟪T.fN 0, r⟫ = 0 ∧ ⟪T.fN 4, r⟫ = 0 ∧ ¬ DepthOK x r 0 2 4)
-
-theorem h16w_ne {u : ℝ³} {S : Finset (Fin 7)} (h : ¬ H16UDepthTie x u S) {i j : Fin 7}
-    (hi : i ∈ S) (hj : j ∈ S) (hij : i ≠ j) : ⟪x i, u⟫ ≠ ⟪x j, u⟫ :=
-  fun e => hij ((not_not.mp h) hi hj e)
 
 /-- The skeleton's `Type16 x` from the eight facet functionals (as in `Type16Ties`). -/
 noncomputable def h16w_mkType16 (hx : Function.Injective x)

@@ -257,9 +257,6 @@ theorem offs_GL8_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL7 
     fun hC => hL (offs_lexAny_C F hC), fun hD => hL (offs_lexAny_D F hD), fun hE => hL (offs_lexAny_E F hE),
     fun hF => hL (offs_lexAny_F F hF)⟩⟩
 
-/-- [PROVED] `J64GL8 ⊆ J64GL7` (no hypotheses). -/
-theorem offs_GL7_of8 {F : S0xFac 9 s0x_S24 x} (h : J64GL8 F) : J64GL7 F := h.1
-
 /-- `J64GL8` on both sides (the `64` tie and, through `π24`, the `52` tie). -/
 def J64RightG8 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL8 F ∧ J64GL8 (Sym.sym24 F)
@@ -267,10 +264,6 @@ def J64RightG8 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 /-- [PROVED] **Without a lex cell, `J64RightG7 ⊆ J64RightG8`**. -/
 theorem offs_rightG8_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG7 F) : J64RightG8 F :=
   ⟨offs_GL8_of hL h.1, offs_GL8_of (fun h' => hL (Sym.lexAny_sym F h')) h.2⟩
-
-/-- [PROVED] `J64RightG8 ⊆ J64RightG7`. -/
-theorem offs_rightG7_of8 {F : S0xFac 9 s0x_S24 x} (h : J64RightG8 F) : J64RightG7 F :=
-  ⟨offs_GL7_of8 h.1, offs_GL7_of8 h.2⟩
 
 end OFFS
 
@@ -289,11 +282,6 @@ theorem q45ResWAll10_of_all9 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll9 F) (hF : 
   obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
   exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, offs_rightG8_of hF.1.2.2.2.1 hG, hJ, hJs⟩, hK⟩
 
-/-- [PROVED] `Q45ResWAll10 ⊆ Q45ResWAll9` (no hypotheses). -/
-theorem q45ResWAll9_of_all10 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll10 F) : Q45ResWAll9 F := by
-  obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
-  exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, offs_rightG7_of8 hG, hJ, hJs⟩, hK⟩
-
 /-- [PROVED] Under the frame signs, `¬ OB1 x` and `HoleFull x F`, every `Q45ResWR2U` point lies in `Q45ResWAll10`. -/
 theorem q45ResWAll10_of_R2U {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
@@ -304,47 +292,8 @@ theorem q45ResWAll10_of_R2U {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x)
     (hr : Q45ResWR2U F) (hF : HoleFull x F) : Q45ResWAll10 F :=
   q45ResWAll10_of_all9 (q45ResWAll9_of_R2U hO h4 h5 b1 b2 b3 b4 hr hF) hF
 
-/-- [OPEN] **The combined off-`OB1` Prop at `Q45ResWAll10`** (equivalent: `openSpecialAll10_iff_All9`). -/
-def OpenSpecialAll10 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWAll10 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialAll10 ↔ OpenSpecialAll9`. -/
-theorem openSpecialAll10_iff_All9 : OpenSpecialAll10 ↔ OpenSpecialAll9 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWAll10_of_all9 hr hF) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWAll9_of_all10 hr) hF⟩
-
-/-- [PROVED] `OpenSpecialAll10 ↔ OpenSpecialR2U`. -/
-theorem openSpecialAll10_iff_R2U : OpenSpecialAll10 ↔ OpenSpecialR2U :=
-  openSpecialAll10_iff_All9.trans openSpecialAll9_iff_R2U
-
-/-- [PROVED] `OpenSpecialAll10 → OpenSpecialQU`. -/
-theorem openSpecialQU_of_All10 (h : OpenSpecialAll10) : OpenSpecialQU :=
-  openSpecialQU_of_All9 (openSpecialAll10_iff_All9.1 h)
-
-/-- [PROVED] Generic + combined special (`OpenSpecialAll10`) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_All10 (h1 : OpenOB1) (h2 : OpenSpecialAll10) : Open24Rupert :=
-  open24Rupert_of_split_All9 h1 (openSpecialAll10_iff_All9.1 h2)
-
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialAll10`. -/
-theorem open24Rupert_of_cellCoverEmpty28_All10 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialAll10) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_All9 hN (OSpec.openSpecialAll10_iff_All9.1 hS)
-
-/-- [PROVED] `OB1HoleCore` + `OSpec.OpenSpecialAll10` assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_ob1HoleCore_All10 (h1 : OB1HoleCore) (h2 : OSpec.OpenSpecialAll10) : Open24Rupert :=
-  open24Rupert_of_ob1HoleCore_All9 h1 (OSpec.openSpecialAll10_iff_All9.1 h2)
-
-/-- [PROVED] `OB1OpenEmpty` + `OSpec.OpenSpecialAll10` assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_ob1OpenEmpty_All10 (h1 : OB1OpenEmpty) (h2 : OSpec.OpenSpecialAll10) : Open24Rupert :=
-  open24Rupert_of_ob1OpenEmpty_All9 h1 (OSpec.openSpecialAll10_iff_All9.1 h2)
 
 end Minimality.T24.Cell

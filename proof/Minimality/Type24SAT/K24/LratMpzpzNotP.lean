@@ -1589,7 +1589,6 @@ def MpzpzNotPS15 : List Step := [
 (4835,[289],[4823,4781,4397]),
 (4841,[],[4835,4831,4186])
 ]
-def MpzpzNotPSteps : List Step := MpzpzNotPS0 ++ MpzpzNotPS1 ++ MpzpzNotPS2 ++ MpzpzNotPS3 ++ MpzpzNotPS4 ++ MpzpzNotPS5 ++ MpzpzNotPS6 ++ MpzpzNotPS7 ++ MpzpzNotPS8 ++ MpzpzNotPS9 ++ MpzpzNotPS10 ++ MpzpzNotPS11 ++ MpzpzNotPS12 ++ MpzpzNotPS13 ++ MpzpzNotPS14 ++ MpzpzNotPS15
 def MpzpzNotPCnf : List Cl := [
 [3,5],
 [7,9],

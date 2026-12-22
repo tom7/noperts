@@ -4,7 +4,6 @@ public import Minimality.Type24CornerOpen
 public import Minimality.MidG0SeamS
 public import Minimality.MidG0SeamT1H
 public import Minimality.SeamGeView32
-public import Minimality.SeamRoute11T
 
 @[expose] public section
 
@@ -17,51 +16,12 @@ set_option linter.unusedSectionVars false
 namespace Minimality.T24.SeamCarve
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.Frame
-  Minimality.MidAssembly Minimality.MidG0 Minimality.MidG0Seam Minimality.MidG0SeamR
-  Minimality.MidG0SeamS Minimality.MidG0SeamT1 Minimality.MidG0SeamT1B
-  Minimality.T24.Corner Minimality.SeamGeBase Minimality.SeamView32Frame
-  Minimality.SeamRoute2 Minimality.SeamRoute11T
+open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.Frame Minimality.MidAssembly
+  Minimality.MidG0 Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.MidG0SeamS
+  Minimality.MidG0SeamT1 Minimality.MidG0SeamT1B Minimality.T24.Corner Minimality.SeamGeBase
+  Minimality.SeamView32Frame Minimality.SeamRoute2
 
 /-! ### 1. Carve-out definitions and `CoreRest` split -/
-
-/-- The whole Type-24 seam (`g = 0`, `1 < b3`, any `c` vs `r`). -/
-def SeamC (x : Fin 7 → ℝ³) : Prop :=
-  gdet x = 0 ∧ 1 < frameY x 1 0 2 6 3 1
-
-/-- `CornerOpen` off the seam `SeamC`. -/
-def CornerOpenOffSeam : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → ¬ DiagGram x → ¬ SeamC x → CornerFree x
-
-/-- `T3Open` off the seam `SeamC`. -/
-def T3OpenOffSeam : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → DiagGram x → ¬ SeamC x → RCell.SplitAny24 F
-
-/-- `IsRupert` on the seam `SeamC` inside `CoreRestDomain`. -/
-def SeamCRupert : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → SeamC x → IsRupert (univ.image x)
-
-theorem cornerOpenOffSeam_of_cornerOpen (h : CornerOpen) : CornerOpenOffSeam :=
-  fun x F s t hdom hD _ => h x F s t hdom hD
-
-theorem t3OffSeam_of_t3Open (h : T3Open) : T3OpenOffSeam :=
-  fun x F s t hdom hD _ => h x F s t hdom hD
-
-/-- **`CoreRest` from `SeamCRupert`, `CornerOpenOffSeam`, and `T3OpenOffSeam`.** -/
-theorem coreRest_of_seamC (h0 : SeamCRupert) (h1 : CornerOpenOffSeam) (h2 : T3OpenOffSeam) :
-    Minimality.T24.ChamberAssembly.CoreRest := by
-  intro x F hO hH hL hF s t hs ht hx3 hCarved
-  have hdom : CoreRestDomain x F s t := ⟨hO, hH, hL, hF, hs, ht, hx3, hCarved⟩
-  by_cases hS : SeamC x
-  · exact h0 x F s t hdom hS
-  · by_cases hD : DiagGram x
-    · exact RCell.splitAny24_isRupert F (h2 x F s t hdom hD hS)
-    · rcases h1 x F s t hdom hD hS with ⟨p, _, v₁, v₂, σ, τ, hcert⟩
-      exact Minimality.FrameMotionRows.isRupert_of_frameLexTilt_fac24 F
-        (frameY x 1 0 2 6 p.2 - frameY x 1 0 2 6 p.1) v₁ v₂ σ τ hcert
 
 /-! ### 2. Exact `γ = -(t - 1) * Dv` identity on `g = 0` (Addendum 2a / REPORT394) -/
 
@@ -169,57 +129,6 @@ theorem t_gt_one_of_gamma_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s 
 
 /-! ### 3. Named seam gaps and `seamCRupert_of_gaps` -/
 
-/-- Gap: `0 ≤ K1 x` on the seam `SeamC` (any `c` vs `r`, including `S3 = {K1 = 0}`). -/
-def SeamK1Ge : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → SeamC x → 0 ≤ K1 x → IsRupert (univ.image x)
-
-/-- Gap (G2): `c < r` with `s ≤ 1` on the seam `SeamC`. -/
-def SeamLe1 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → SeamC x →
-    frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2 → s ≤ 1 → IsRupert (univ.image x)
-
-/-- Gap (`t = 1` in `MidG0SeamR6'`): `γ = 0` with `h21` (`⟪x 2, x 0 - x 6⟫ ≤ ⟪x 1, x 0 - x 6⟫`). -/
-def SeamT1R6 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    MidShape x F s t → gdet x = 0 →
-    ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ →
-    ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫ →
-    ⟪F.N 6, x 6 - x 0⟫ = 0 →
-    ⟪x 2, x 0 - x 6⟫ ≤ ⟪x 1, x 0 - x 6⟫ →
-    IsRupert (univ.image x)
-
-/-- **`SeamCRupert` from `seam_route11''`, `isRupert_seamGe32_K1`, `gamma_eq_neg_t_sub_one_Dv`,
-and the three named gaps `SeamK1Ge`, `SeamLe1`, `SeamT1R6`.** -/
-theorem seamCRupert_of_gaps (hK1Ge : SeamK1Ge) (hLe1 : SeamLe1) (hT1R6 : SeamT1R6) :
-    SeamCRupert := by
-  intro x F s t hdom hSeam
-  have hM : MidShape x F s t := ⟨hdom, hSeam.2⟩
-  have hg : gdet x = 0 := hSeam.1
-  refine isRupert_mid_g0 (oS := midG0Seam_of (midG0SeamR_of (midG0SeamR6_of_S ?_)
-    (midG0SeamRG0_of (midG0SeamRT1_of_H midG0SeamRT1H_proof))) midG0SeamT056) hM hg
-  intro x' F' s' t' hM' hg' h5 h60 hγ _ ha5 ha56 _ h40 h21 h43 h40' _ hS
-  obtain ⟨hdom', _⟩ := id hM'
-  obtain ⟨_, _, _, _, hs', ht', hx3', _⟩ := id hdom'
-  have hSeam' : SeamC x' := ⟨hg', hM'.2⟩
-  by_cases hK1 : K1 x' < 0
-  swap
-  · exact hK1Ge x' F' s' t' hdom' hSeam' (not_lt.1 hK1)
-  · rcases eq_or_lt_of_le hγ with hγ0 | hγ_neg
-    · exact hT1R6 x' F' s' t' hM' hg' h5 h60 hγ0 h21
-    · have ht1 : 1 < t' := t_gt_one_of_gamma_neg F' hs' ht' hx3' hg' h5 ha5 ha56 hγ_neg
-      by_cases hcr : frameY x' 1 0 2 6 4 2 < frameY x' 1 0 2 6 3 2
-      · by_cases hs1 : 1 < s'
-        · exact seam_route11'' x' F' s' t' hM' hg' h5 h60 ha5 ha56 h43 h40' hs1 ht1 hS hK1
-        · exact hLe1 x' F' s' t' hdom' hSeam' hcr (not_lt.1 hs1)
-      · exact isRupert_seamGe32_K1 F' hs' ht1 hx3' hg' h5 h60 h40 hK1
-
 /-! ### 4. Satisfiability smoke check -/
-
-/-- Re-export algebraic satisfiability for the `c ≥ r` seam lemma (`f62_ge_alg`). -/
-theorem sat_seamGe32_alg : ∃ A B s g11 g12 : ℝ, 0 < B ∧ 0 < A - B ∧ 0 < 1 - s * B ∧ 0 < g12 ∧
-    0 ≤ B * g11 - A * g12 ∧ 0 < (1 - s * B) * g11 - (1 - s * A) * g12 :=
-  SeamGeView32.sat395_alg
 
 end Minimality.T24.SeamCarve

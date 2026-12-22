@@ -80,9 +80,7 @@ def sigs : List Int := [1, -1, 1, 1, 1, -1, 1, -1, -1]
 /-- Orientation sign of facet `t`. -/
 def sig (t : Nat) : Int := sigs.getD t 0
 
-
 /-! ### The literals -/
-
 
 /-- A shape literal kind with its indices (the encoder's name decoded as the loop's reference decoder does). -/
 inductive Lit24 where
@@ -102,9 +100,6 @@ inductive Lit24 where
 
 section Coord
 variable {R : Type} [CommRing R]
-
-
-
 
 end Coord
 
@@ -126,20 +121,10 @@ noncomputable def val (x : Nat → ℝ³) : Lit24 → ℝ
 /-- Convexity value of vertex `v` at facet `t` (positive on a strictly convex shape with these facets). -/
 noncomputable def cv (x : Nat → ℝ³) (t v : Nat) : ℝ := -⟪nrm x t, x v - x (fa t)⟫
 
-
-
-
 /-! ### Real = coordinates -/
 
 /-- The coordinate triple of a point. -/
 noncomputable def toV3 (a : ℝ³) : V3 ℝ := ⟨a 0, a 1, a 2⟩
-
-
-theorem toV3_sub (a b : ℝ³) : toV3 (a - b) = V3.sub (toV3 a) (toV3 b) := by
-  simp [toV3, V3.sub]
-
-theorem toV3_smul (k : ℝ) (a : ℝ³) : toV3 (k • a) = V3.smul k (toV3 a) := by
-  simp [toV3, V3.smul]
 
 theorem toV3_cross (a b : ℝ³) : toV3 (cross a b) = V3.cr (toV3 a) (toV3 b) := by
   simp [toV3, V3.cr, cross_apply_zero, cross_apply_one, cross_apply_two]
@@ -152,9 +137,6 @@ theorem det3_eq_det (a b c : ℝ³) : det3 a b c = V3.det (toV3 a) (toV3 b) (toV
   rw [det3_expand]
   simp only [V3.det, V3.dot, V3.cr, toV3]
 
-
-
-
 /-! ### Ring homomorphisms -/
 
 section Map
@@ -163,30 +145,11 @@ variable {R S : Type} [CommRing R] [CommRing S]
 theorem V3.map_sub (f : R →+* S) (a b : V3 R) : (V3.sub a b).map f = V3.sub (a.map f) (b.map f) := by
   simp [V3.sub, V3.map]
 
-theorem V3.map_cr (f : R →+* S) (a b : V3 R) : (V3.cr a b).map f = V3.cr (a.map f) (b.map f) := by
-  simp [V3.cr, V3.map]
-
 theorem V3.map_smul (f : R →+* S) (k : R) (a : V3 R) : (V3.smul k a).map f = V3.smul (f k) (a.map f) := by
   simp [V3.smul, V3.map]
-
-theorem V3.map_dot (f : R →+* S) (a b : V3 R) : f (V3.dot a b) = V3.dot (a.map f) (b.map f) := by
-  simp [V3.dot, V3.map]
-
-theorem V3.map_det (f : R →+* S) (a b c : V3 R) :
-    f (V3.det a b c) = V3.det (a.map f) (b.map f) (c.map f) := by
-  simp only [V3.det, V3.map_dot, V3.map_cr]
-
-
-
 
 end Map
 
 /-! ### Rational shapes -/
-
-
-
-
-
-
 
 end Minimality.T24.SAT

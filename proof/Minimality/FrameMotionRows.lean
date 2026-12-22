@@ -245,58 +245,6 @@ private theorem isRupert_of_frameLexTilt_pos {n : ℕ} [NeZero n] (x : Fin n →
     · rw [hsub c b, hsub i b]; exact lexDet_emb_of_frame hEpos h3
     · rw [hsub a c, hsub i c]; exact lexDet_emb_of_frame hEpos h4
 
-/-- **Frame-coordinate motion bridge (general `x`):**
-If `(frameE x v p q r).det ≠ 0` and every vertex `i : Fin n` satisfies `FrameLexTiltCert`
-for `(u, v₁, v₂, σ, τ)` in frame coordinates `(frameY x v p q r, frameGram x v p q r)`,
-then `IsRupert (univ.image x)`. -/
-theorem isRupert_of_frameLexTilt {n : ℕ} [NeZero n] (x : Fin n → ℝ³)
-    (v p q r : Fin n) (hE : (frameE x v p q r).det ≠ 0)
-    (u v₁ v₂ σ τ : Fin 3 → ℝ)
-    (h : ∀ i : Fin n, FrameLexTiltCert (frameY x v p q r) (frameGram x v p q r) u v₁ v₂ σ τ
-      (frameY x v p q r i)) :
-    IsRupert (univ.image x) := by
-  rcases lt_or_gt_of_ne hE with hneg | hpos
-  · refine Frame.isRupert_neg _ ?_
-    have heq : frameE (fun i => -x i) v p q r = -frameE x v p q r := by
-      ext a b; simp [frameE]; ring
-    have hE' : 0 < (frameE (fun i => -x i) v p q r).det := by
-      rw [heq, Matrix.det_neg]; norm_num; linarith
-    have hinv : (-frameE x v p q r)⁻¹ = -(frameE x v p q r)⁻¹ := by
-      refine Matrix.inv_eq_left_inv ?_
-      rw [neg_mul_neg, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 hE)]
-    have hY' : frameY (fun i => -x i) v p q r = frameY x v p q r := by
-      ext i c
-      have hv : WithLp.ofLp (-x i - -x v) = -WithLp.ofLp (x i - x v) := by
-        ext k; simp; ring
-      simp only [frameY, heq, hinv, hv, Matrix.neg_mulVec_neg]
-    have hG' : frameGram (fun i => -x i) v p q r = frameGram x v p q r := by
-      ext a b
-      rw [frameGram_eq, frameGram_eq, heq, Matrix.transpose_neg, neg_mul_neg]
-    have h' : ∀ i : Fin n, FrameLexTiltCert (frameY (fun i => -x i) v p q r)
-        (frameGram (fun i => -x i) v p q r) u v₁ v₂ σ τ (frameY (fun i => -x i) v p q r i) := by
-      rw [hY', hG']; exact h
-    rw [Finset.image_image]
-    simpa [Function.comp_def] using isRupert_of_frameLexTilt_pos (fun i => -x i) v p q r hE' u v₁ v₂ σ τ h'
-  · exact isRupert_of_frameLexTilt_pos x v p q r hpos u v₁ v₂ σ τ h
-
-/-- **Type-24 specialization (`S0xFac 9 s0x_S24 x`, corner frame `(1, 0, 2, 6)`):**
-For an edge-lex view along `Y k - Y a` (or any frame `u, v₁, v₂`), `FrameLexTiltCert` in terms
-of `frameY x 1 0 2 6`, `frameGram x 1 0 2 6`, `σ`, `τ` implies `IsRupert (univ.image x)`. -/
-theorem isRupert_of_frameLexTilt_fac24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (u v₁ v₂ σ τ : Fin 3 → ℝ)
-    (h : ∀ i : Fin 7, FrameLexTiltCert (frameY x 1 0 2 6) (frameGram x 1 0 2 6) u v₁ v₂ σ τ
-      (frameY x 1 0 2 6 i)) :
-    IsRupert (univ.image x) := by
-  have hE : (frameE x 1 0 2 6).det ≠ 0 := by
-    have T := type24OfFac F
-    have hdet : (frameE x 1 0 2 6).det = det24 x := by
-      rw [det24, vol3]
-      simp only [frameE, Matrix.det_fin_three, Matrix.of_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, PiLp.sub_apply]
-      ring
-    rw [hdet]; exact T.det_ne
-  exact isRupert_of_frameLexTilt x 1 0 2 6 hE u v₁ v₂ σ τ h
-
 /-! ### 4. Concrete satisfiability check -/
 
 /-- Explicit verification of `cross3_invTranspose_mulVec`, `det3_frame_velocity_eq`, and

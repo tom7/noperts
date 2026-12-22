@@ -139,27 +139,6 @@ theorem h126_260 {x : Fin 7 → ℝ³} (_F : S0xFac 9 s0x_S24 x) (hM : M00_126 x
     rw [g01, g02]; ring
   exact ⟨h2, h6, h0⟩
 
-theorem h126_L {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hM : M00_126 x ≠ 0)
-    {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
-    h126 x 3 - h126 x 2 = s * (h126 x 4 - h126 x 2) + t * (h126 x 5 - h126 x 2) +
-      (s + t - 1) * (mu126 x + 1) := by
-  have hdot := congrArg (fun v => ⟪v, V126 x⟫) hx3
-  simp only [inner_sub_left, inner_add_left, real_inner_smul_left] at hdot
-  have heq : ∀ i, ⟪x i - x 1, V126 x⟫ = M00_126 x * h126 x i := fun i => by
-    unfold h126; field_simp [hM]
-  have hdiff : ∀ i j, ⟪x i, V126 x⟫ - ⟪x j, V126 x⟫ = M00_126 x * (h126 x i - h126 x j) := fun i j => by
-    have := heq i; have := heq j
-    rw [inner_sub_left] at *; linarith
-  rw [hdiff 3 0, hdiff 4 0, hdiff 5 0] at hdot
-  have h02 := h126_260 F hM
-  have hmul : M00_126 x * ((h126 x 3 - h126 x 2) -
-      (s * (h126 x 4 - h126 x 2) + t * (h126 x 5 - h126 x 2) + (s + t - 1) * (mu126 x + 1))) = 0 := by
-    rw [h02.2.2] at hdot
-    rw [h02.1]
-    linear_combination hdot
-  have := (mul_eq_zero.mp hmul).resolve_left hM
-  linarith
-
 /-! ### 2. `det3` transport & `lcTriAny_of_v126_cyc` (`LCRows F 5 2 6 1`) -/
 
 private theorem det3_smul_right (a b c : ℝ³) (r : ℝ) :

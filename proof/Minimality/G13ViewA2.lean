@@ -22,12 +22,10 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
-  Minimality.RimBridge Minimality.CircleViews2 Minimality.ChainTails14 Minimality.ChainTails15
-  Minimality.ChainTails16 Minimality.EdgeOrient24 Minimality.ViewA Minimality.G13ViewA
+  Minimality.RimBridge Minimality.ChainTails16 Minimality.EdgeOrient24 Minimality.ViewA
+  Minimality.G13ViewA
 
 open Minimality.RimBridge24
-
-
 
 /-! ### 2. Facts about view A copied from `G13ViewA` (private there) -/
 
@@ -245,33 +243,6 @@ private theorem e34_eq (x : Fin 7 → ℝ³) {s t : ℝ}
   have h3 := sub_eq_iff_eq_add'.mp hx3
   rw [h3]; module
 
-/-- `G13F3` plus the decomposition give the level-0 `NoAlt`. -/
-theorem noAlt_of_F3 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 < s + t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hF3 : G13F3 x) : G13NoAlt x := by
-  rintro ⟨_, h2, h3⟩
-  have key : ⟪x 3 - x 4, uViewA x⟫ =
-      (s + t - 1) * ⟪x 4 - x 0, uViewA x⟫ + t * ⟪x 5 - x 4, uViewA x⟫ := by
-    rw [e34_eq x hx3, inner_add_left, real_inner_smul_left, real_inner_smul_left]
-  unfold G13F3 at hF3
-  unfold zA at *
-  simp only [inner_sub_left] at key hF3
-  nlinarith [mul_pos (by linarith : 0 < s + t - 1) (by linarith : 0 < ⟪x 4, uViewA x⟫ - ⟪x 0, uViewA x⟫),
-    mul_pos ht (by linarith : 0 < ⟪x 5, uViewA x⟫ - ⟪x 4, uViewA x⟫)]
-
-/-- `G13F3` plus the decomposition give the lex `NoAlt` (no tie Prop needed). -/
-theorem noAltLex_of_F3 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 < s + t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hF3 : G13F3 x) : G13NoAltLex x := by
-  rintro ⟨_, h2, h3⟩
-  have h45 : LPA x (x 5 - x 4) := by
-    refine Or.inl ?_
-    have : ⟪x 5 - x 4, uViewA x⟫ = -⟪x 4 - x 5, uViewA x⟫ := by
-      rw [← inner_neg_left]; congr 1; abel
-    have h := hF3; unfold G13F3 at h; rw [this]; linarith
-  have h34 : LPA x (x 3 - x 4) := by
-    rw [e34_eq x hx3]
-    exact LPv_add (LPv_smul (by linarith) h3) (LPv_smul ht h45)
-  exact LPv_not_neg h34 (by rwa [show -(x 3 - x 4) = x 4 - x 3 by abel])
-
 /-! ### 5. Unimodality -/
 
 theorem noTwoMax4 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 < f 1)
@@ -393,21 +364,6 @@ theorem g13_viewA_rupert_noAltLex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         rw [← inner_neg_left]; congr 1; abel
       have h := hF2; unfold G13F2 at h; rw [this]; linarith
     exact g13_unimodal_noAlt F hω h02 hNA
-
-/-- **Target 2.** `g13_viewA_rupert` with `G13F3` replaced by level-0 `NoAlt` and the isolated tie Prop; the
-decomposition, `0 < t`, `1 < s + t` are no longer needed. -/
-theorem g13_viewA_rupert_noAlt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    (hc : 1 < Yf x 4 2) (hF2 : G13F2 x) (hNA : G13NoAlt x) (hT : G13TieNoAlt x)
-    (hF4 : G13F4 x F) : IsRupert (univ.image x) :=
-  g13_viewA_rupert_noAltLex F hC hc hF2 (noAltLex_of_noAlt hNA hT) (Or.inl hF4)
-
-/-- The old theorem as a special case: `G13F3` and the decomposition give `NoAlt` (lex, no tie Prop). -/
-theorem g13_viewA_rupert_of_F3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (ht : 0 < t) (hst : 1 < s + t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hc : 1 < Yf x 4 2) (hF2 : G13F2 x) (hF3 : G13F3 x) (hF4 : G13F4 x F) :
-    IsRupert (univ.image x) :=
-  g13_viewA_rupert_noAltLex F hC hc hF2 (noAltLex_of_F3 ht hst hx3 hF3) (Or.inl hF4)
 
 /-- **Target 3.** View A on the 5-rim `0-2-5-3-4` when `N6` is lex-negative (`N6 . uA < 0`, or `= 0` with lower
 levels negative); unimodality is the named Prop `G13Uni5`.  Orientation handled by `rimAny` (reverse rim). -/

@@ -28,12 +28,11 @@ namespace Minimality.T24.TailFinal
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell
   Minimality.CoverOB1.K836Cell Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
-  Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell
-  Minimality.T24.TieFighter Minimality.T24.TieFighterLex Minimality.LexCell
-  Minimality.T24.TailLabels Minimality.T24.TailF2 Minimality.T24.TailCover
-  Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.T24.TailEmpty
-  Minimality.T24.TailS319 Minimality.T24.TailS410 Minimality.T24.TailS0S60
-  Minimality.T24.TailCoverTH Minimality.T24.TailCoverTH2 Minimality.T24.TailTies
+  Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell Minimality.T24.TieFighter
+  Minimality.T24.TieFighterLex Minimality.LexCell Minimality.T24.TailLabels Minimality.T24.TailF2
+  Minimality.T24.TailCover Minimality.T24.TailCerts Minimality.T24.TailHinge
+  Minimality.T24.TailEmpty Minimality.T24.TailS410 Minimality.T24.TailS0S60
+  Minimality.T24.TailCoverTH2 Minimality.T24.TailTies
 
 /-! ### copies of private helpers -/
 

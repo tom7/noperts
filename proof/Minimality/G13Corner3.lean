@@ -343,8 +343,6 @@ theorem stepB_claims_lx (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
         uni6_B _ o60 o02 o25 o43 o35
       exact stepB_rupert_lx F B h7n hN3 hτ fN4 hN8 hu7 hu6
 
-
-
 /-! ### 4. `h3 < 1 ∧ h3 < h4` with `N4.V012 ≥ 0` lex-positive at the views (generalizes `h3h34_core`) -/
 
 theorem h3h34_core_lx (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -587,42 +585,5 @@ theorem b1l_closed3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
     rcases hN4le.lt_or_eq with hN4 | hN4
     · exact (hc (Or.inr ⟨hab, g02, g12, hN4, hN7le⟩)).elim
     · exact h4one_n4zero_closed F hCR hN4 hN7le g02 g12 h3gt
-
-/-- **Open corner (left), A373.** -/
-def G13TieB1L_open3 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    BoxL1b x F → (H3_num x ≤ 0 ∨ H4_num x ≤ 0) → LC012Tie x F → B1LCorner3 x F →
-    G13b1 (x ∘ pi24) (sym24 F)
-
-/-- **Open corner (right, mirror), A373.** -/
-def G13TieB1R_open3 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    BoxR1b x F → (H3_num (x ∘ pi24) ≤ 0 ∨ H4_num (x ∘ pi24) ≤ 0) →
-    LC012Tie (x ∘ pi24) (sym24 F) → B1LCorner3 (x ∘ pi24) (sym24 F) → G13b1 x F
-
-theorem g13TieB1L_of_open3 (h : G13TieB1L_open3) : Minimality.G13Tie.G13TieB1L := by
-  intro x F s t hh hbox hH ht
-  by_cases hc : B1LCorner3 x F
-  · exact h x F s t hh hbox hH ht hc
-  · exact (hh.1.2.2.2.2.2.2.2 (Or.inl (b1l_closed3 F hh.1 hbox hc))).elim
-
-theorem g13TieB1R_of_open3 (h : G13TieB1R_open3) : Minimality.G13Tie.G13TieB1R := by
-  intro x F s t hh hbox hH ht
-  by_cases hc : B1LCorner3 (x ∘ pi24) (sym24 F)
-  · exact h x F s t hh hbox hH ht hc
-  · have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
-    exact (hR (isRupert_of_comp_pi24 (b1l_closed3 (sym24 F) (coreRest_mirror hh.1 hR) hbox hc))).elim
-
-/-- **Assembly 7.**  `ChainTailG13_leaf2` from the two A373 corner Props. -/
-theorem chainTailG13_leaf2_of_props7 (hL : G13TieB1L_open3) (hR : G13TieB1R_open3) :
-    ChainTailG13_leaf2 := by
-  refine chainTailG13_leaf2_of_props2 ?_ ?_ g13TieC_proof g13TieC'_proof (g13TieB1L_of_open3 hL)
-    (g13TieB1R_of_open3 hR)
-  · intro x F s t hh hb _
-    exact g13Props_of_b1 F hh.1 (fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)) hb
-  · intro x F s t hh hb _
-    have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
-    exact g13Props_of_b1 (sym24 F) (coreRest_mirror hh.1 hR)
-      (fun h => hR (isRupert_of_comp_pi24 h)) hb
 
 end Minimality.G13Corner3Proof

@@ -108,21 +108,4 @@ theorem all28_or_rupert_of_hole {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : 
   have a27 := all27_q45_of_all26 a26 hF
   exact Or.inr (all28_q45_of_all27 a27 hF)
 
-/-- [OPEN] **The off-`OB1` Prop after the K0 closer (OFFOB1 RES29)**: a `Hole24` point off `OB1` with
-`Q45ResWAll28 F` in the smaller residue `Q45ResWG29 F` (K0 piece `K0OpenRAr`) is Rupert.  `Hole24` replaces
-`HoleFull` (plus frame signs) of `OpenSpecialAll28` because the K0 closers use `Resid24` and its mirror. -/
-def OpenSpecialAll29 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), Hole24 x F →
-  ¬ H24K.SAT.OB1 x → Q45ResWAll28 F → Q45ResWG29 F → IsRupert (univ.image x)
-
-/-- [PROVED] Generic (`OpenOB1`) + `OpenSpecialAll29` assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_All29 (h1 : OpenOB1) (h2 : OpenSpecialAll29) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  rcases all28_or_rupert_of_hole hH hO with r | hr
-  · exact r
-  rcases resW_dispatch_all29 hH hO hr with r | g
-  · exact r
-  exact h2 x _ hH hO hr g
-
 end Minimality.T24.OSpec

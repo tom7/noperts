@@ -47,7 +47,6 @@ theorem ustar_sharp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hU : UStarAr
   refine ustar_lexAny_of_clauses F hU ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
     exact clause_of_gt (by first | (left; linarith) | (right; left; linarith))
 
-
 /-- `ustar_closed_W26` without any `z3` hypothesis. -/
 theorem ustar_closed_W26_full {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hU : UStarArgs x F)
     (hbc : ⟪x 2 - x 1, x 6 - x 1⟫ ≤ 0) (hn : nB x < nC x)
@@ -72,16 +71,6 @@ theorem dl_neg_of_wallA5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (ha5 : o
   unfold Dl
   rw [ha5, sub_self, mul_zero, zero_sub]
   exact neg_lt_zero.mpr (mul_pos ha3 hc5)
-
-/-- On the wall `a5 = 1`, `Dl4 < 0` holds unconditionally. -/
-theorem dl4_neg_of_wallA5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (ha5 : oblX0 x 5 = 1) :
-    Dl4 x < 0 := by
-  have T := type24OfFac F
-  have ha4 : 0 < oblX0 x 4 := T.X0_pos (v := 4) (by decide)
-  have hc5 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
-  unfold Dl4
-  rw [ha5, sub_self, mul_zero, zero_sub]
-  exact neg_lt_zero.mpr (mul_pos ha4 hc5)
 
 /-- On the wall `a5 = 1` with `a4 < 1`, `nB < 0 < nC` holds unconditionally. -/
 theorem nB_lt_nC_of_wallA5_a4lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)

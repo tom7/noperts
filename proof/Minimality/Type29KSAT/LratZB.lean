@@ -408,7 +408,6 @@ def ZBS3 : List Step := [
 (850,[401],[848,842,404]),
 (851,[],[849,850,545,623,742,432,755,405])
 ]
-def ZBSteps : List Step := ZBS0 ++ ZBS1 ++ ZBS2 ++ ZBS3
 def ZBCnf : List Cl := [
 [3,8],
 [5,6],

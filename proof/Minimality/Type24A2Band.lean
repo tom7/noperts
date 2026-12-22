@@ -185,16 +185,4 @@ theorem a2_band_closed_gen {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         (by linarith) (by nlinarith [mul_pos hc5 hC.2.2.1]) hconv hlt h6p)
     exact hz5_false h6p.le (z_core_pos _ _ _ _ _ hz2 h6p P1 P2 S2)
 
-theorem a2_band_closed {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : CbarIn x) (_hA2 : Minimality.T24.Reg.A2 x F) (hOB : H24K.SAT.OB1 x)
-    (hband : omega5 x * (omega3 x - Lam5 x) < 1) (ha35 : oblX0 x 3 ≤ oblX0 x 5)
-    (hc3 : oblX6 x 3 < 1) (hc53 : oblX6 x 5 < oblX6 x 3) (hLam1 : Lam5 x < 1 + omega3 x)
-    (hp : oblX0 x 3 * oblX2 x 5 < oblX0 x 5 * oblX2 x 3)
-    (hr : oblX0 x 3 * oblX6 x 5 ≤ oblX0 x 5 * oblX6 x 3)
-    (hconv : (1 - oblX6 x 3) * (oblX0 x 5 + oblX2 x 5) < (1 - oblX6 x 5) * (oblX0 x 3 + oblX2 x 3))
-    (h8 : 0 < ⟪F.N 8, bW02 x⟫) (hF : W02Fronts x)
-    (hu3 : 0 < ⟪F.N 3, u27 x⟫) (hu8 : 0 < ⟪F.N 8, u27 x⟫) :
-    LexAny F ∨ SplitAny24 F :=
-  a2_band_closed_gen F hC hOB hband ha35 hc3 hc53 hLam1 hp hr hconv h8 hF hu3 hu8
-
 end Minimality.T24.A20

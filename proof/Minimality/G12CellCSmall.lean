@@ -18,9 +18,10 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.RimBridge Minimality.EdgeOrient24 Minimality.G13ViewA Minimality.G13ViewA2
   Minimality.W7Circle Minimality.SweepIds Minimality.W7Mid Minimality.W7Line Minimality.W6Circle
   Minimality.W6Views Minimality.G10DUWire Minimality.G10Core1 Minimality.G10Core2
-  Minimality.G10Core3 Minimality.G11bCells Minimality.G11bCells2 Minimality.G13Letter635 Minimality.G11bT3Letter
-  Minimality.G12Letter Minimality.G12Dichotomy Minimality.MirrorSym Minimality.ChainTails13
-  Minimality.G13Assembly2 Minimality.G13Corner7Proof Minimality.G12CellLetters Minimality.LongestEdge Minimality.TailR0Cells
+  Minimality.G10Core3 Minimality.G11bCells Minimality.G11bCells2 Minimality.G13Letter635
+  Minimality.G11bT3Letter Minimality.G12Letter Minimality.G12Dichotomy Minimality.MirrorSym
+  Minimality.ChainTails13 Minimality.G13Assembly2 Minimality.G13Corner7Proof
+  Minimality.G12CellLetters Minimality.TailR0Cells
 open Minimality.T24.Kenobi Minimality.T24.Z0 Minimality.T24.ChamberAssembly
 open Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain
 open Minimality.ChainTails Minimality.ChainTails2 Minimality.ChainTails3 Minimality.ChainTails4
@@ -362,35 +363,5 @@ theorem resC2_of_facts' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
     exact cuni4_noalt d40 d41 d42 d01 d02 d12 cs alt
 
 /-! ### The smaller split -/
-
-/-- **Cell C, smaller split form.**  As `G12CellC_split`, with `C2Facts'` for the obtuse branch and the
-acute branch needing `lam1 < 1` only when `w3 = Yf x 3 2 > 1` (for `w3 <= 1` it is `lam1_lt_one`). -/
-def G12CellC_split' : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s τ : ℝ), G12Ctx x F s τ →
-    ¬ LetterOK x F → ¬ LetterOK (x ∘ pi24) (sym24 F) → omega3 x ≤ 1 → H3_num (x ∘ pi24) ≤ 0 →
-    (0 < footLam (x 3) (x 6) (x 2) ∧ (1 < Yf x 3 2 → footLam (x 3) (x 6) (x 2) < 1) ∧ C1Facts x F) ∨
-      C2Facts' x F
-
-/-- The old split implies the smaller one (the new `C2Facts'` and `lam1 < 1` clause are weaker). -/
-theorem split'_of_split (h : G12CellC_split) : G12CellC_split' := by
-  intro x F s τ hG h1 h2 ho hH
-  rcases h x F s τ hG h1 h2 ho hH with ⟨hl, hlt, hc⟩ | ⟨l0, l1, n0, n2, n6, z12, z24, z40⟩
-  · exact Or.inl ⟨hl, fun _ => hlt, hc⟩
-  · exact Or.inr ⟨l0, l1, n0, n6, z40.ne, (z12.trans z24).ne', z24.ne', (z12.trans (z24.trans z40)).ne',
-      (z24.trans z40).ne', z12.ne, Or.inl z24⟩
-
-/-- The smaller split suffices for cell C (it is weaker than `G12CellC_split`, so this is the useful
-direction: `G12CellC_split'` is the Prop to prove). -/
-theorem g12CellC_of_split' (h : G12CellC_split') : G12RemCellC := by
-  intro x F s τ hG h1 h2 ho hH
-  obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hG.1
-  have hC := chamber24_of_hole hG.1
-  rcases h x F s τ hG h1 h2 ho hH with ⟨hl, hlt, n1, n3, n4, z53, z30, z40⟩ | hc
-  · have hlt' : footLam (x 3) (x 6) (x 2) < 1 := by
-      by_cases hw : Yf x 3 2 ≤ 1
-      · exact lam1_lt_one F hG.1.1 hC hG.2.2.1.2 hw
-      · exact hlt (not_le.1 hw)
-    exact rupert_of_resC1 (resC1_of_facts hs ht.le hC.hst hx3 hl hlt' n1 n3 n4 z53 z30 z40)
-  · exact rupert_of_resC2 (resC2_of_facts' hG.1.1 hC hc)
 
 end Minimality.G12CellCSmall

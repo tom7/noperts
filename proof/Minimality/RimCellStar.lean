@@ -59,22 +59,6 @@ theorem row_sum {ι : Type*} (G : Matrix (Fin 3) (Fin 3) ℝ) (s : Finset ι)
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Matrix.mulVec_smul, smul_dotProduct, smul_eq_mul]
 
-/-- **Metric-free core.**  If `-ρ` is a nonnegative combination of the `a i`, some row
-`((Eᵀ E) a i) ⬝ᵥ ρ` is negative, for every `E` with `0 < det E`. -/
-theorem exists_row_neg_of_neg_mem_cone {ι : Type*} (s : Finset ι) (a : ι → Fin 3 → ℝ)
-    (lam : ι → ℝ) (hlam : ∀ i ∈ s, 0 ≤ lam i) {ρ : Fin 3 → ℝ} (hρ : ρ ≠ 0)
-    (hsum : -ρ = ∑ i ∈ s, lam i • a i) (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) :
-    ∃ i ∈ s, ((Eᵀ * E) *ᵥ a i) ⬝ᵥ ρ < 0 := by
-  by_contra hcon
-  push Not at hcon
-  have h1 : 0 ≤ ∑ i ∈ s, lam i * (((Eᵀ * E) *ᵥ a i) ⬝ᵥ ρ) :=
-    Finset.sum_nonneg fun i hi => mul_nonneg (hlam i hi) (hcon i hi)
-  have h2 : ∑ i ∈ s, lam i * (((Eᵀ * E) *ᵥ a i) ⬝ᵥ ρ) = ((Eᵀ * E) *ᵥ (-ρ)) ⬝ᵥ ρ := by
-    rw [hsum, row_sum]
-  rw [h2, Matrix.mulVec_neg, neg_dotProduct] at h1
-  have := pairing_pos E hE hρ
-  linarith
-
 /-- A `PPRow` with negative pairing gives a Rupert pair. -/
 theorem isRupert_of_PPRow (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
     (Y : Finset (Fin 3 → ℝ)) {ρ a : Fin 3 → ℝ} (h : PPRow Y ρ a)
@@ -83,72 +67,5 @@ theorem isRupert_of_PPRow (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
   · exact isRupert_of_conv_pair_closure hk E hE y hy Y hyY h.1 h.2 hneg
   · refine isRupert_of_conv_pair_closure hk E hE y hy Y hyY h.1 h.2 ?_
     rw [pairing_symm _ (by simp [Matrix.transpose_mul]) ] ; exact hneg
-
-/-- **Lemma S (star certificate).**  If every row `a i` through `ρ` is a `PPRow` and
-`-ρ = ∑ lam i • a i` with `lam ≥ 0`, then `E Y` is Rupert for every `E` with `0 < det E`. -/
-theorem isRupert_of_star {ι : Type*} (s : Finset ι) (a : ι → Fin 3 → ℝ) (lam : ι → ℝ)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) (Y : Finset (Fin 3 → ℝ))
-    {ρ : Fin 3 → ℝ} (hρ : ρ ≠ 0) (hrow : ∀ i ∈ s, PPRow Y ρ (a i))
-    (hlam : ∀ i ∈ s, 0 ≤ lam i) (hsum : -ρ = ∑ i ∈ s, lam i • a i) :
-    IsRupert (Y.image (emb E)) := by
-  obtain ⟨i, hi, hneg⟩ := exists_row_neg_of_neg_mem_cone s a lam hlam hρ hsum E hE
-  exact isRupert_of_PPRow E hE Y (hrow i hi) hneg
-
-/-- The three-vector form of Lemma S. -/
-theorem isRupert_of_star_three (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (Y : Finset (Fin 3 → ℝ)) {ρ a₁ a₂ a₃ : Fin 3 → ℝ} {l₁ l₂ l₃ : ℝ} (hρ : ρ ≠ 0)
-    (h₁ : PPRow Y ρ a₁) (h₂ : PPRow Y ρ a₂) (h₃ : PPRow Y ρ a₃)
-    (hl₁ : 0 ≤ l₁) (hl₂ : 0 ≤ l₂) (hl₃ : 0 ≤ l₃)
-    (hsum : -ρ = l₁ • a₁ + l₂ • a₂ + l₃ • a₃) : IsRupert (Y.image (emb E)) := by
-  refine isRupert_of_star (Finset.univ : Finset (Fin 3)) ![a₁, a₂, a₃] ![l₁, l₂, l₃] E hE Y hρ
-    ?_ ?_ ?_
-  · intro i _; fin_cases i <;> assumption
-  · intro i _; fin_cases i <;> assumption
-  · simpa [Fin.sum_univ_succ, add_assoc] using hsum
-
-/-- **Leaf form.**  The rows are `PPRow`s (indexed by `s`) and depth differences `y p - y q`
-(indexed by `t`, pairs `(p, q)` of rim indices of the cell `y`; the row of `y p - y q` is
-`z q - z p` negated, i.e. it is `< 0` exactly when the depth `z p < z q`).  `-ρ` is a
-nonnegative combination of all of them.  If a failing depth difference at `ρ` (some
-`z p < z q`) forces robust unimodality of the depths at `ρ`, and `ρ` is in the closure of the
-interior of the cell `A`, then `E Y` is Rupert: either all listed differences hold and then
-some `PPRow` is negative, or the robust leaf applies. -/
-theorem isRupert_of_star_leaf {k : ℕ} [NeZero k] (hk : 3 ≤ k)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (y : ZMod k → Fin 3 → ℝ) (hy : Function.Injective y) (Y : Finset (Fin 3 → ℝ))
-    (hyY : ∀ i, y i ∈ Y) {A : Set (Fin 3 → ℝ)}
-    (hcell : ∀ c ∈ A, ∀ i : ZMod k, ∀ v ∈ Y, v ≠ y i → v ≠ y (i + 1) →
-      0 < (Matrix.of ![y (i + 1) - y i, v - y i, c]).det)
-    {ρ : Fin 3 → ℝ} (hρ : ρ ≠ 0) (hg : ρ ∈ closure (interior A))
-    {ι κ : Type*} (s : Finset ι) (a : ι → Fin 3 → ℝ) (t : Finset κ) (p q : κ → ZMod k)
-    (lam : ι → ℝ) (mu : κ → ℝ) (hrow : ∀ i ∈ s, PPRow Y ρ (a i))
-    (hlam : ∀ i ∈ s, 0 ≤ lam i) (hmu : ∀ j ∈ t, 0 ≤ mu j)
-    (hsum : -ρ = ∑ i ∈ s, lam i • a i + ∑ j ∈ t, mu j • (y (p j) - y (q j)))
-    (hleaf : (∃ j ∈ t, ((Eᵀ * E) *ᵥ ρ) ⬝ᵥ y (p j) < ((Eᵀ * E) *ᵥ ρ) ⬝ᵥ y (q j)) →
-      IsRobustUnimodal (fun i => ((Eᵀ * E) *ᵥ ρ) ⬝ᵥ y i)) :
-    IsRupert (Y.image (emb E)) := by
-  classical
-  by_cases hall : ∀ j ∈ t, ((Eᵀ * E) *ᵥ ρ) ⬝ᵥ y (q j) ≤ ((Eᵀ * E) *ᵥ ρ) ⬝ᵥ y (p j)
-  · by_cases hpp : ∃ i ∈ s, ((Eᵀ * E) *ᵥ a i) ⬝ᵥ ρ < 0
-    · obtain ⟨i, hi, hneg⟩ := hpp
-      exact isRupert_of_PPRow E hE Y (hrow i hi) hneg
-    · exfalso
-      push Not at hpp
-      have h1 : 0 ≤ ∑ i ∈ s, lam i * (((Eᵀ * E) *ᵥ a i) ⬝ᵥ ρ) :=
-        Finset.sum_nonneg fun i hi => mul_nonneg (hlam i hi) (hpp i hi)
-      have h2 : 0 ≤ ∑ j ∈ t, mu j * (((Eᵀ * E) *ᵥ (y (p j) - y (q j))) ⬝ᵥ ρ) := by
-        refine Finset.sum_nonneg fun j hj => mul_nonneg (hmu j hj) ?_
-        rw [pairing_symm _ (by simp [Matrix.transpose_mul]), dotProduct_sub]
-        linarith [hall j hj]
-      have h3 : ((Eᵀ * E) *ᵥ (-ρ)) ⬝ᵥ ρ
-          = ∑ i ∈ s, lam i * (((Eᵀ * E) *ᵥ a i) ⬝ᵥ ρ)
-            + ∑ j ∈ t, mu j * (((Eᵀ * E) *ᵥ (y (p j) - y (q j))) ⬝ᵥ ρ) := by
-        rw [hsum, Matrix.mulVec_add, add_dotProduct, row_sum, row_sum]
-      rw [Matrix.mulVec_neg, neg_dotProduct] at h3
-      have := pairing_pos E hE hρ
-      linarith
-  · push Not at hall
-    obtain ⟨j, hj, hlt⟩ := hall
-    exact isRupert_of_rimCell_vertex_robust hk E hE y hy Y hyY hcell hg (hleaf ⟨j, hj, hlt⟩)
 
 end Minimality.RimCell

@@ -1518,7 +1518,6 @@ def ZpmppS14 : List Step := [
 (5002,[1695],[4983,2400]),
 (5025,[],[5001,5002,4943,4670,4939,4266,3898])
 ]
-def ZpmppSteps : List Step := ZpmppS0 ++ ZpmppS1 ++ ZpmppS2 ++ ZpmppS3 ++ ZpmppS4 ++ ZpmppS5 ++ ZpmppS6 ++ ZpmppS7 ++ ZpmppS8 ++ ZpmppS9 ++ ZpmppS10 ++ ZpmppS11 ++ ZpmppS12 ++ ZpmppS13 ++ ZpmppS14
 def ZpmppCnf : List Cl := [
 [7,9],
 [5,8],

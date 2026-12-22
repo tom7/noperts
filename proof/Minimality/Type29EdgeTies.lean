@@ -665,148 +665,8 @@ local macro "strata" h:ident h':ident : tactic =>
              obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8⟩ := $h':ident
              linarith))
 
-theorem not_e01_e24 (h : Stratum x 0 1 2 5 3) (h' : Stratum x 2 4 1 3 0) : False := by
-  strata h h'
-
-theorem not_e01_e15a2 (h : Stratum x 0 1 2 5 3) (h' : Stratum x 1 5 0 6 3) : False := by
-  strata h h'
-
-theorem not_e01_e02a (h : Stratum x 0 1 2 5 3) (h' : Stratum x 0 2 1 3 4) : False := by
-  strata h h'
-
-theorem not_e01_e15a (h : Stratum x 0 1 2 5 3) (h' : Stratum x 5 1 0 4 2) : False := by
-  strata h h'
-
-theorem not_e03a_e24 (h : Stratum x 0 3 2 5 1) (h' : Stratum x 2 4 1 3 0) : False := by
-  strata h h'
-
 theorem not_e03a_e15a2 (h : Stratum x 0 3 2 5 1) (h' : Stratum x 1 5 0 6 3) : False := by
   strata h h'
-
-theorem not_e03a_e02a (h : Stratum x 0 3 2 5 1) (h' : Stratum x 0 2 1 3 4) : False := by
-  strata h h'
-
-theorem not_e03a_e15a (h : Stratum x 0 3 2 5 1) (h' : Stratum x 5 1 0 4 2) : False := by
-  strata h h'
-
-theorem not_e24_e15a (h : Stratum x 2 4 1 3 0) (h' : Stratum x 5 1 0 4 2) : False := by
-  strata h h'
-
-theorem not_e02a_e15a (h : Stratum x 0 2 1 3 4) (h' : Stratum x 5 1 0 4 2) : False := by
-  strata h h'
-
-theorem not_e24a2_e15a (h : Stratum x 2 4 1 3 5) (h' : Stratum x 5 1 0 4 2) : False := by
-  strata h h'
-
-/-- `E24` against `E15a2`: here the shape is used (`h2 ≥ 1 + c` from the metric, against the facing `g5 > 0`). -/
-theorem not_e24_e15a2 (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h : Stratum x 2 4 1 3 0)
-    (h' : Stratum x 1 5 0 6 3) (h2 : 0 < ⟪(s0x_fac29 N.facets).N 2, x 1 - x 5⟫) : False := by
-  have hg : 0 < N.a2 * (1 - N.h0) - N.a0 * (1 - N.h2) := by
-    rw [facing_eq, slk_023, slk_023] at h2
-    simp only [Matrix.cons_val_one, Matrix.cons_val, Fin.isValue] at h2
-    have := (mul_pos_iff_of_pos_left (stageG_D2pos N)).1 h2
-    linarith
-  -- w = x 3 - x 0
-  have r2 : x 2 - x 1 = N.a2 • (x 4 - x 1) + N.b2 • (x 5 - x 1) + N.h2 • (x 3 - x 1) := by
-    rw [N.x2, N.x1, N.x4, N.x5, N.x3]; simp only [nfP]; module
-  have r2' := congrArg (fun z => ⟪z, x 3 - x 0⟫) r2
-  simp only [inner_add_left, real_inner_smul_left] at r2'
-  have hw : 0 < ⟪x 3 - x 0, x 3 - x 0⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have w5 : ⟪x 5 - x 1, x 3 - x 0⟫ = 0 ∧ ⟪x 2 - x 1, x 3 - x 0⟫ = ⟪x 4 - x 1, x 3 - x 0⟫ ∧
-      ⟪x 3 - x 1, x 3 - x 0⟫ ≤ ⟪x 4 - x 1, x 3 - x 0⟫ ∧ 0 < ⟪x 3 - x 1, x 3 - x 0⟫ := by
-    unfold Stratum at h h'
-    simp only [inner_sub_left, inner_sub_right, real_inner_comm (x 0) (x 1), real_inner_comm (x 0) (x 2), real_inner_comm (x 0) (x 3),
-      real_inner_comm (x 0) (x 4), real_inner_comm (x 0) (x 5), real_inner_comm (x 0) (x 6),
-      real_inner_comm (x 1) (x 2), real_inner_comm (x 1) (x 3), real_inner_comm (x 1) (x 4),
-      real_inner_comm (x 1) (x 5), real_inner_comm (x 1) (x 6),
-      real_inner_comm (x 2) (x 3), real_inner_comm (x 2) (x 4), real_inner_comm (x 2) (x 5), real_inner_comm (x 2) (x 6),
-      real_inner_comm (x 3) (x 4), real_inner_comm (x 3) (x 5), real_inner_comm (x 3) (x 6),
-      real_inner_comm (x 4) (x 5), real_inner_comm (x 4) (x 6),
-      real_inner_comm (x 5) (x 6)] at h h' hw ⊢
-    obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8⟩ := h
-    obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8⟩ := h'
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
-  obtain ⟨w5, w2, w3, w0⟩ := w5
-  rw [w2, w5] at r2'
-  have hh2 : 1 - N.a2 ≤ N.h2 := by
-    by_contra hh
-    push Not at hh
-    nlinarith [mul_pos (sub_pos.2 hh) w0, mul_nonneg (by linarith : (0:ℝ) ≤ 1 - N.a2) (sub_nonneg.2 w3)]
-  have k1 : N.a0 * N.a2 ≤ -N.a0 * (N.h2 - 1) := by nlinarith [N.ha0]
-  have k2 : 0 < N.a2 * (1 - N.h0 - N.a0) := by nlinarith
-  have k3 : 1 - N.h0 - N.a0 < 0 := by
-    by_contra hh
-    push Not at hh
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos ha2.le (neg_nonpos.2 hh)]
-  linarith [N.t345_0]
-
-/-- `E03a` against `E24a2`, using `1 ≤ h0` (a facing of `E03a`). -/
-theorem not_e03a_e24a2 (N : NF29 x) (hb0 : 0 < N.b0) (h0 : 1 ≤ N.h0) (h : Stratum x 0 3 2 5 1)
-    (h' : Stratum x 2 4 1 3 5) : False := by
-  have r0 : x 0 - x 1 = N.a0 • (x 4 - x 1) + N.b0 • (x 5 - x 1) + N.h0 • (x 3 - x 1) := by
-    rw [N.x0, N.x1, N.x4, N.x5, N.x3]; simp only [nfP]; module
-  have r0' := congrArg (fun z => ⟪z, x 5 - x 1⟫) r0
-  simp only [inner_add_left, real_inner_smul_left] at r0'
-  have hp : 0 < ⟪x 5 - x 1, x 5 - x 1⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have key : ⟪x 0 - x 1, x 5 - x 1⟫ = ⟪x 3 - x 1, x 5 - x 1⟫ ∧ ⟪x 4 - x 1, x 5 - x 1⟫ ≤ 0 ∧
-      ⟪x 5 - x 1, x 5 - x 1⟫ ≤ ⟪x 3 - x 1, x 5 - x 1⟫ := by
-    unfold Stratum at h h'
-    simp only [inner_sub_left, inner_sub_right, real_inner_comm (x 0) (x 1), real_inner_comm (x 0) (x 2), real_inner_comm (x 0) (x 3),
-      real_inner_comm (x 0) (x 4), real_inner_comm (x 0) (x 5), real_inner_comm (x 0) (x 6),
-      real_inner_comm (x 1) (x 2), real_inner_comm (x 1) (x 3), real_inner_comm (x 1) (x 4),
-      real_inner_comm (x 1) (x 5), real_inner_comm (x 1) (x 6),
-      real_inner_comm (x 2) (x 3), real_inner_comm (x 2) (x 4), real_inner_comm (x 2) (x 5), real_inner_comm (x 2) (x 6),
-      real_inner_comm (x 3) (x 4), real_inner_comm (x 3) (x 5), real_inner_comm (x 3) (x 6),
-      real_inner_comm (x 4) (x 5), real_inner_comm (x 4) (x 6),
-      real_inner_comm (x 5) (x 6)] at h h' ⊢
-    obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8⟩ := h
-    obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8⟩ := h'
-    refine ⟨?_, ?_, ?_⟩ <;> linarith
-  obtain ⟨k1, k2, k3⟩ := key
-  rw [k1] at r0'
-  nlinarith [mul_nonneg_of_nonpos_of_nonpos N.ha0.le k2, mul_pos hb0 hp,
-    mul_nonneg (sub_nonneg.2 h0) (hp.le.trans k3)]
-
-/-- `E01` against `E24a2`, using the facing of 015 at `x 2 - x 4`. -/
-theorem not_e01_e24a2 (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h : Stratum x 0 1 2 5 3)
-    (h' : Stratum x 2 4 1 3 5) (h1 : 0 < ⟪(s0x_fac29 N.facets).N 1, x 2 - x 4⟫) : False := by
-  have hg : 0 < N.h0 + N.a0 * N.h2 - N.a2 * N.h0 := by
-    rw [facing_eq, slk_015, slk_015] at h1
-    simp only [Matrix.cons_val, Fin.isValue] at h1
-    have := (mul_pos_iff_of_pos_left (stageG_D2pos N)).1 h1
-    linarith
-  have r0 : x 0 - x 1 = N.a0 • (x 4 - x 1) + N.b0 • (x 5 - x 1) + N.h0 • (x 3 - x 1) := by
-    rw [N.x0, N.x1, N.x4, N.x5, N.x3]; simp only [nfP]; module
-  have r2 : x 2 - x 1 = N.a2 • (x 4 - x 1) + N.b2 • (x 5 - x 1) + N.h2 • (x 3 - x 1) := by
-    rw [N.x2, N.x1, N.x4, N.x5, N.x3]; simp only [nfP]; module
-  have r0' := congrArg (fun z => ⟪z, x 3 - x 5⟫) r0
-  have r2' := congrArg (fun z => ⟪z, x 3 - x 5⟫) r2
-  simp only [inner_add_left, real_inner_smul_left] at r0' r2'
-  have hw : 0 < ⟪x 3 - x 5, x 3 - x 5⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have key : ⟪x 0 - x 1, x 3 - x 5⟫ = 0 ∧ ⟪x 2 - x 1, x 3 - x 5⟫ = ⟪x 4 - x 1, x 3 - x 5⟫ ∧
-      0 ≤ ⟪x 5 - x 1, x 3 - x 5⟫ ∧ 0 < ⟪x 3 - x 1, x 3 - x 5⟫ := by
-    unfold Stratum at h h'
-    simp only [inner_sub_left, inner_sub_right, real_inner_comm (x 0) (x 1), real_inner_comm (x 0) (x 2), real_inner_comm (x 0) (x 3),
-      real_inner_comm (x 0) (x 4), real_inner_comm (x 0) (x 5), real_inner_comm (x 0) (x 6),
-      real_inner_comm (x 1) (x 2), real_inner_comm (x 1) (x 3), real_inner_comm (x 1) (x 4),
-      real_inner_comm (x 1) (x 5), real_inner_comm (x 1) (x 6),
-      real_inner_comm (x 2) (x 3), real_inner_comm (x 2) (x 4), real_inner_comm (x 2) (x 5), real_inner_comm (x 2) (x 6),
-      real_inner_comm (x 3) (x 4), real_inner_comm (x 3) (x 5), real_inner_comm (x 3) (x 6),
-      real_inner_comm (x 4) (x 5), real_inner_comm (x 4) (x 6),
-      real_inner_comm (x 5) (x 6)] at h h' hw ⊢
-    obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8⟩ := h
-    obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8⟩ := h'
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
-  obtain ⟨k1, k2, k3, k4⟩ := key
-  rw [k1] at r0'
-  rw [k2] at r2'
-  have e : ⟪x 3 - x 1, x 3 - x 5⟫ * (N.h0 + N.a0 * N.h2 - N.a2 * N.h0) +
-      ⟪x 5 - x 1, x 3 - x 5⟫ * (N.a0 * N.b2 + (1 - N.a2) * N.b0) = 0 := by
-    linear_combination -(1 - N.a2) * r0' - N.a0 * r2'
-  have e1 := mul_pos k4 hg
-  have e2 : 0 ≤ ⟪x 5 - x 1, x 3 - x 5⟫ * (N.a0 * N.b2 + (1 - N.a2) * N.b0) :=
-    mul_nonneg k3 (by nlinarith [mul_pos_of_neg_of_neg N.ha0 N.hb2, mul_pos (by linarith : 0 < 1 - N.a2) hb0])
-  linarith
 
 /-! ### The slab `1 < h0` -/
 
@@ -926,14 +786,6 @@ theorem slab_h0 (N : NF29 x) (hD : StageGDomain N) (h0 : 1 < N.h0)
   · exact not_e03a_e15a2 h (e15a2_stratum N hn hD.hb0 f2
       (by rw [facing_eq, slk15_7]; exact mul_pos hD2 (sub_pos.2 hs)))
 
-/-- **The slab `1 < h0`, `h2 ≤ 1` is closed.** -/
-theorem slab_h0_h2 (N : NF29 x) (hD : StageGDomain N) (h0 : 1 < N.h0) (h2 : N.h2 ≤ 1)
-    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) : False := by
-  rcases (slab_h0 N hD h0 hn).2 with h | ⟨-, h⟩
-  · unfold g5 at h
-    nlinarith [mul_pos (neg_pos.2 hD.ha2) (sub_pos.2 h0), mul_nonneg (neg_pos.2 N.ha0).le (sub_nonneg.2 h2)]
-  · linarith [hD.ha2]
-
 /-- **Cell W** (`g5 > 0`, `1 - a2 - h2 > 0`, `s < 1`): contains `CellT1` and `CellV`, without `h0 ≤ 1` / `t < 1`. -/
 theorem cellW_closed (N : NF29 x) (hOB : OB6 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hb0 : 0 < N.b0)
     (hg : 0 < g5 N) (hH : N.a2 + N.h2 < 1) (hs : N.s < 1) : False := by
@@ -989,30 +841,5 @@ theorem liveE15a2_iff (N : NF29 x) : LiveE15a2 N ↔ 0 < g5 N ∧ 1 < N.s := by
   have hD := stageG_D2pos N
   unfold LiveE15a2
   rw [facing_eq, facing_eq, slk15_2, slk15_7, mul_pos_iff_of_pos_left hD, mul_pos_iff_of_pos_left hD, sub_pos]
-
-/-- **Two live cells close the shape** (14 of the pairs; NOT covered: `E01`+`E03a`, `E02a`+`E24`, `E02a`+`E24a2`,
-`E15a2`+`E24a2`). -/
-theorem live_pairs (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hV : N.V < 0)
-    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
-    (LiveE01 N → ¬ LiveE24 N ∧ ¬ LiveE15a2 N ∧ ¬ LiveE02a N ∧ ¬ LiveE15a N ∧ ¬ LiveE24a2 N) ∧
-    (LiveE03a N → ¬ LiveE24 N ∧ ¬ LiveE15a2 N ∧ ¬ LiveE02a N ∧ ¬ LiveE15a N ∧ ¬ LiveE24a2 N) ∧
-    (LiveE24 N → ¬ LiveE15a2 N ∧ ¬ LiveE15a N) ∧
-    (LiveE15a N → ¬ LiveE02a N ∧ ¬ LiveE24a2 N) := by
-  have s01 : LiveE01 N → Stratum x 0 1 2 5 3 := fun h => e01_stratum N hn ha2 h.1 h.2
-  have s03 : LiveE03a N → Stratum x 0 3 2 5 1 := fun h => e03a_stratum N hn ha2 h.1 h.2
-  have s24 : LiveE24 N → Stratum x 2 4 1 3 0 := fun h => e24_stratum N hn hb0 h.1 h.2
-  have s15 : LiveE15a2 N → Stratum x 1 5 0 6 3 := fun h => e15a2_stratum N hn hb0 h.1 h.2
-  have s02 : LiveE02a N → Stratum x 0 2 1 3 4 := fun h => e02a_stratum N hn hb0 h.1 h.2
-  have s42 : LiveE24a2 N → Stratum x 2 4 1 3 5 := fun h => e24a2_stratum N hn ha2 h.1 h.2.1 h.2.2
-  have s5a : LiveE15a N → Stratum x 5 1 0 4 2 := fun h => e15a_stratum N hn hV h.1 h.2.1 h.2.2.1 h.2.2.2
-  have h03 : LiveE03a N → 1 ≤ N.h0 := fun h => ((liveE03a_iff N hb0).1 h).le
-  refine ⟨fun h => ⟨?_, ?_, ?_, ?_, ?_⟩, fun h => ⟨?_, ?_, ?_, ?_, ?_⟩, fun h => ⟨?_, ?_⟩, fun h => ⟨?_, ?_⟩⟩ <;>
-    intro h'
-  exacts [not_e01_e24 (s01 h) (s24 h'), not_e01_e15a2 (s01 h) (s15 h'), not_e01_e02a (s01 h) (s02 h'),
-    not_e01_e15a (s01 h) (s5a h'), not_e01_e24a2 N ha2 hb0 (s01 h) (s42 h') h'.1,
-    not_e03a_e24 (s03 h) (s24 h'), not_e03a_e15a2 (s03 h) (s15 h'), not_e03a_e02a (s03 h) (s02 h'),
-    not_e03a_e15a (s03 h) (s5a h'), not_e03a_e24a2 N hb0 (h03 h) (s03 h) (s42 h'),
-    not_e24_e15a2 N ha2 hb0 (s24 h) (s15 h') h'.1, not_e24_e15a (s24 h) (s5a h'),
-    not_e02a_e15a (s02 h') (s5a h), not_e24a2_e15a (s42 h') (s5a h)]
 
 end Minimality.EdgeTie

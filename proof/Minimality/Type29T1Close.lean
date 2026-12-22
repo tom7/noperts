@@ -24,8 +24,6 @@ namespace Minimality.NF29
 
 variable {x : Fin 7 → ℝ³}
 
-theorem u46_eq_u2346 (N : NF29 x) : N.u46 x = N.u2346 x := rfl
-
 /-- If the `V46 = F023xF346` leaf's non-region hypotheses hold and `LexAny29` fails, then
 `A_46`: `z4(u46) <= z1(u46)`. -/
 theorem v46_fail (N : NF29 x) (hdG4 : 0 < N.dG4)

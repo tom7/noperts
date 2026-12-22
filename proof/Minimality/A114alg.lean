@@ -57,32 +57,6 @@ end Dict
 section T5
 variable {g i j X Y k p m h l : ℝ}
 
-theorem t5_z0 (hE : X + Y + 2 * k = 1) (hWE : p * (i - j) - m * (X + k) + h * (Y + k) = 0)
-    (hWI : p * (g + i) - m * (i + X) + h * (k - j) = 0) :
-    (p + m + h) * (p * g - (m - l) * i - (h + l) * j)
-      = (p * (p * g - m * i - h * j) + m * (-p * i + m * X - h * k) + h * (-p * j - m * k + h * Y))
-        + l * (m * (i - j + k + X) - h * (1 - (i - j + k + X))) := by
-  have e := dict_ji hE hWE
-  linear_combination (m + h) * hWI - h * hWE - l * e
-
-theorem t5_z6z0 (hE : X + Y + 2 * k = 1) (hWE : p * (i - j) - m * (X + k) + h * (Y + k) = 0)
-    (hWI : p * (g + i) - m * (i + X) + h * (k - j) = 0) :
-    (-p * j - (m - l) * k + (h + l) * Y) - (p * g - (m - l) * i - (h + l) * j)
-      = l * (1 - (i - j + k + X)) := by
-  linear_combination hWE - hWI + l * hE
-
-theorem t5_z2z0 (hWI : p * (g + i) - m * (i + X) + h * (k - j) = 0) :
-    (-p * i + (m - l) * X - (h + l) * k) - (p * g - (m - l) * i - (h + l) * j)
-      = -(l * (i - j + k + X)) := by
-  linear_combination (-1) * hWI
-
-/-- `z3 - z2 = |T5|^2 = Q + l^2` -/
-theorem t5_z3z2 (hE : X + Y + 2 * k = 1) (hWE : p * (i - j) - m * (X + k) + h * (Y + k) = 0) :
-    (p * (p * g - (m - l) * i - (h + l) * j) + (m + 1 - l) * (-p * i + (m - l) * X - (h + l) * k)
-      + (h + l) * (-p * j - (m - l) * k + (h + l) * Y)) - (-p * i + (m - l) * X - (h + l) * k)
-      = (p * (p * g - m * i - h * j) + m * (-p * i + m * X - h * k) + h * (-p * j - m * k + h * Y)) + l ^ 2 := by
-  linear_combination 2 * l * hWE + l ^ 2 * hE
-
 end T5
 
 end Minimality.A114b

@@ -148,14 +148,6 @@ theorem n8_V236 (F : S0xFac 9 s0x_S24 x) (h1 : footLam (x 2) (x 6) (x 3) < 1) :
   have := F.neg 8 2 (by decide)
   nlinarith [mul_pos (sub_pos.2 h1) (neg_pos.2 this)]
 
-theorem sig6_V236 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x) (hq : oblX2 x 3 ≤ 1) (hr : oblX6 x 3 < 1) :
-    Sig6 F := by
-  obtain ⟨c1, c2⟩ := lam_bounds F hO hR
-  have c0 : 0 < footLam (x 2) (x 6) (x 3) := by linarith
-  have c3 : footLam (x 2) (x 6) (x 3) < 1 := by linarith
-  exact ⟨n0_V236 F c2, U36f.n1_V236 F c1, U36f.n5_V236 F, U36f.n3_V236 F c0 c3, U36f.n6_V236 F c0,
-    n8_V236 F c3⟩
-
 /-! ### the four quadrants -/
 
 def rim260 : ZMod 3 → Fin 7 := ![2, 6, 0]
@@ -338,37 +330,5 @@ def Nondeg236 (F : S0xFac 9 s0x_S24 x) : Prop :=
   ⟪x 4, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 0, footVec (x 2) (x 6) (x 3)⟫ ∧
   ⟪x 4, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 5, footVec (x 2) (x 6) (x 3)⟫ ∧
   ⟪x 0, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 5, footVec (x 2) (x 6) (x 3)⟫
-
-/-- **`sig6neg_rupert11`**: on all of Cell 1 (`OB1`, `HoleRows`, `q ≤ 1`, `r < 1`; NO tie), the single view
-`V236 = footVec (x 2) (x 6) (x 3)` gives a level-chord letter outside `Residue236` (and the ties `Nondeg236`).
-Only these hypotheses are used (none of `hσ, hR16, ha, hab, h2, h7, hd, hpr, hC`). -/
-theorem sig6neg_rupert11 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x)
-    (hq : TailK2Close.Yf x 3 1 ≤ 1) (hr : TailK2Close.Yf x 3 2 < 1)
-    (hnd : Nondeg236 F) (hres : ¬ Residue236 F) : LCTriAny F := by
-  have hy := TailK1aClose.yf_obl F 3
-  have hq' : oblX2 x 3 ≤ 1 := by rw [← hy.2.1]; exact hq
-  have hr' : oblX6 x 3 < 1 := by rw [← hy.2.2]; exact hr
-  have hS := sig6_V236 F hO hR hq' hr'
-  obtain ⟨d2, d4, n64, n60, n65, n40, n45, n05⟩ := hnd
-  rcases lt_or_gt_of_ne d2 with h2 | h2 <;> rcases lt_or_gt_of_ne d4 with h4 | h4
-  · exact q1_close hS h2 h4 n60
-  · exact q3_close hS h2 h4 n64 n60 n40
-  · exact q2_close hS h2 h4 n60 n65 n05
-  · exact q4_close hS h2 h4 n64 n60 n65 n40 n45 n05 (fun hA => hres ⟨h2, h4, hA⟩)
-
-/-- Drop-in with the hypotheses of `U36f.sig6neg_rupert10` (all but `hsplit`): the unused ones are the point. -/
-theorem sig6neg_rupert11_slice (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (_hs : 0 < s) (_ht : 0 < t)
-    (_hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hO : OB1 x) (_hC : T24.CbarIn x)
-    (hR : LC126Red.HoleRows x) (hq : TailK2Close.Yf x 3 1 ≤ 1) (hr : TailK2Close.Yf x 3 2 < 1)
-    (_hpr : 1 ≤ TailK2Close.Yf x 3 0 + TailK2Close.Yf x 3 2)
-    (_htie : ⟪x 0 - x 1, x 6 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫)
-    (_hR16 : LC126Red.R16 ⟪F.N 2, FootView126.V126 x⟫ ⟪F.N 3, FootView126.V126 x⟫
-      ⟪F.N 4, FootView126.V126 x⟫ ⟪F.N 6, FootView126.V126 x⟫ ⟪F.N 8, FootView126.V126 x⟫
-      (FootView126.h126 x 5))
-    (_hσ : ⟪F.N 6, x 0 - x 6⟫ < 0) (_ha : oblX0 x 4 < 1) (_hab : 1 ≤ oblX0 x 4 + oblX2 x 4)
-    (_h2 : Cell2LC.Uu x < omega5 x * Cell2LC.Vv x) (_h7 : Cell2LC.Vv x < Cell2LC.Uu x * omega3 x)
-    (_hd : oblX0 x 5 ≤ 1) (hnd : Nondeg236 F) (hres : ¬ Residue236 F) :
-    Gen.LexAny F ∨ Gen.SplitAny F ∨ LCTriAny F :=
-  Or.inr (Or.inr (sig6neg_rupert11 F hO hR hq hr hnd hres))
 
 end Minimality.U36g

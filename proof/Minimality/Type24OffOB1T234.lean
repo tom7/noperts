@@ -187,79 +187,7 @@ theorem lexAny_of_t234View (F : S0xFac 9 s0x_S24 x) (h : T234ViewOK F) : Gen.Lex
   · exact lexAny_of_t234At F (Or.inl rfl) h
   · exact lexAny_of_t234At F (Or.inr rfl) h
 
-/-- **The mirror T234 view** (`π = (2 6)(4 5)`): the plane through `x 6`, `x 3`, `x 5`, view `(± n, x 5 - x 3, x 4 -
-x 2)` of `x`. -/
-theorem lexAny_of_t234View_sym (F : S0xFac 9 s0x_S24 x) (h : T234ViewOK (Sym.sym24 F)) : Gen.LexAny F :=
-  Sym.lexAny_sym F (lexAny_of_t234View (Sym.sym24 F) h)
-
 /-! ### The residue after the T234 views -/
-
-/-- `Q45ResSTG` where neither T234 view (nor its mirror) applies. -/
-def Q45ResSTH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
-  Q45ResSTG F s t ∧ ¬ T234ViewOK F ∧ ¬ T234ViewOK (Sym.sym24 F)
-
-/-- The branch-tagged residue after the T234 views. -/
-def Q45ResWH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTH F s t
-
-/-- **The T234 views cut the residue**: a point of `Q45ResSTG` is `LexAny` or in `Q45ResSTH`. -/
-theorem q45_resH_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTG F s t) :
-    Gen.LexAny F ∨ Q45ResSTH F s t := by
-  by_cases hA : T234ViewOK F
-  · exact Or.inl (lexAny_of_t234View F hA)
-  by_cases hB : T234ViewOK (Sym.sym24 F)
-  · exact Or.inl (lexAny_of_t234View_sym F hB)
-  exact Or.inr ⟨h, hA, hB⟩
-
-/-- `Q45ResWH ⊆ Q45ResWG`. -/
-theorem q45ResWG_of_H {F : S0xFac 9 s0x_S24 x} (h : Q45ResWH F) : Q45ResWG F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  exact ⟨s, t, hs, ht, hst, hd, h.1⟩
-
-/-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWH`. -/
-theorem q45_resH (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
-    Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWH F := by
-  rcases q45_resG F h4 h5 with h | h | h | ⟨s, t, hs0, ht, hst, hd, h⟩
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr (Or.inl h))
-  · rcases q45_resH_local F h with h | h
-    · exact Or.inl h
-    · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the T234 views, Rupert form**: `OpenSpecialG` with `Q45ResWH` in place of
-`Q45ResWG`. -/
-def OpenSpecialH : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWH F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialG → OpenSpecialH` (`q45ResWG_of_H`). -/
-theorem openSpecialH_of_openSpecialG (h : OpenSpecialG) : OpenSpecialH :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWG_of_H hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialH`. -/
-theorem hole24_offOB1_H {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialH) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resH F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (after the T234 views) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_H (h1 : OpenOB1) (h2 : OpenSpecialH) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_H hH hO h2
 
 end T234
 
@@ -476,7 +404,6 @@ theorem t234_up3_prod (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 1 < s) (ht : 0 
     nlinarith [mul_nonneg hee.le hda]
   nlinarith [mul_pos (neg_pos.mpr f32) hq]
 
-
 /-! ### The T234 view on the B2 branch: three letters derived (OSPEC15) -/
 
 /-- The orientation of `n234` with `x 5` above the plane `2 3 4`. -/
@@ -492,13 +419,6 @@ def T234Br {x : Fin 7 → ℝ³} (_F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 1 < s ∧ 0 < t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧
     oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 ∧ ⟪x 2, x 3 - x 4⟫ = ⟪x 5, x 3 - x 4⟫ ∧
     0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫
-
-/-- **The remaining T234 letters** at the orientation `t234b` (`x 5` above): `235` up, `016 046 126 236 346` down, and
-`012` up or (`012` down, `025` up).  On `T234Br` the letters `0345` up, `z2 < z0` and `z2 < z1` are derived. -/
-def T234Red {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  T234Up F (t234b x) 6 ∧ T234Dn F (t234b x) 1 ∧ T234Dn F (t234b x) 4 ∧ T234Dn F (t234b x) 5 ∧
-    T234Dn F (t234b x) 7 ∧ T234Dn F (t234b x) 8 ∧
-    (T234Up F (t234b x) 0 ∨ (T234Dn F (t234b x) 0 ∧ T234Up F (t234b x) 2))
 
 /-- The derived letters at `t234b`: `x 5`, `x 0`, `x 1` above the plane `2 3 4` and `0345` up. -/
 theorem t234_derived (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) :
@@ -526,48 +446,6 @@ theorem t234_derived (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) :
   rw [inner_sub_left] at h0 h1
   exact ⟨h53.1, h53.2, by linarith, by linarith⟩
 
-/-- **On the B2 branch the T234 view needs only the remaining letters.** -/
-theorem t234At_of_red (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) (hR : T234Red F) : T234At F (t234b x) := by
-  obtain ⟨-, h3, h20, h21⟩ := t234_derived F hB
-  obtain ⟨u6, n1, n4, n5, n7, n8, h0⟩ := hR
-  refine ⟨Or.inl h3, u6, n1, n4, n5, n7, n8, h20, ?_⟩
-  rcases h0 with u0 | h0
-  · exact Or.inl ⟨u0, h21⟩
-  · exact Or.inr h0
-
-/-- **Exactness**: on the B2 branch `T234ViewOK` is equivalent to the remaining letters (an orientation with `z2 < z0`
-puts `x 5` above, so it is `t234b`). -/
-theorem t234ViewOK_iff_red (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) : T234ViewOK F ↔ T234Red F := by
-  constructor
-  · obtain ⟨s, t, hs, ht, hd, -⟩ := hB
-    have key : ∀ b : ℝ³, (b = n234 x ∨ b = -n234 x) → T234At F b → T234Red F := by
-      intro b hb hA
-      obtain ⟨-, u6, n1, n4, n5, n7, n8, h20, h0⟩ := hA
-      have h5 : 0 < ⟪x 5 - x 2, b⟫ := by
-        have e := t234_z0 hb hd
-        rw [inner_sub_left] at e
-        have : 0 < t * ⟪x 5 - x 2, b⟫ := by rw [← e]; exact mul_pos (by linarith) (by linarith)
-        exact pos_of_mul_pos_right this ht.le
-      have hbb : t234b x = b := by
-        unfold t234b
-        rcases hb with rfl | rfl
-        · simp [h5]
-        · rw [inner_neg_right] at h5
-          have hn : ¬ 0 < ⟪x 5 - x 2, n234 x⟫ := by linarith
-          simp [hn]
-      unfold T234Red; rw [hbb]
-      refine ⟨u6, n1, n4, n5, n7, n8, ?_⟩
-      rcases h0 with ⟨u0, -⟩ | h0
-      · exact Or.inl u0
-      · exact Or.inr h0
-    rintro (h | h)
-    · exact key _ (Or.inl rfl) h
-    · exact key _ (Or.inr rfl) h
-  · intro hR
-    rcases t234b_cases x with e | e
-    · exact Or.inl (e ▸ t234At_of_red F hB hR)
-    · exact Or.inr (e ▸ t234At_of_red F hB hR)
-
 /-- The B2 corner tie supplies `T234Br` (`⟪x 2 - x 5, e5⟫ ≥ 0` is `¬ HlexB2` at the pair `2, 5` on the tie). -/
 theorem t234Br_of_resB2T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) (ht : 0 < t)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -580,62 +458,6 @@ theorem t234Br_of_resB2T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) (
   rw [inner_sub_left]; linarith
 
 /-! ### The residue with the derived letters removed (OSPEC15) -/
-
-/-- The T234 view condition in reduced form: on `T234Br` only the remaining letters `T234Red`, elsewhere `T234ViewOK`. -/
-def T234ViewI {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  (T234Br F ∧ T234Red F) ∨ (¬ T234Br F ∧ T234ViewOK F)
-
-/-- `T234ViewI` is `T234ViewOK` (the reduced form loses nothing). -/
-theorem t234ViewI_iff (F : S0xFac 9 s0x_S24 x) : T234ViewI F ↔ T234ViewOK F := by
-  by_cases hB : T234Br F
-  · unfold T234ViewI; rw [t234ViewOK_iff_red F hB]; tauto
-  · unfold T234ViewI
-    constructor
-    · rintro (⟨h, -⟩ | ⟨-, h⟩)
-      · exact (hB h).elim
-      · exact h
-    · intro h; exact Or.inr ⟨hB, h⟩
-
-theorem lexAny_of_t234ViewI (F : S0xFac 9 s0x_S24 x) (h : T234ViewI F) : Gen.LexAny F :=
-  lexAny_of_t234View F ((t234ViewI_iff F).mp h)
-
-/-- `Q45ResSTG` where neither reduced T234 view (nor its mirror) applies: on the B2 branch the piece is the failure of
-`T234Red` (seven facet letters; sampled failures only `126` with `236`, `346`, and `012` with `025`). -/
-def Q45ResSTI {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
-  Q45ResSTG F s t ∧ ¬ T234ViewI F ∧ ¬ T234ViewI (Sym.sym24 F)
-
-/-- The branch-tagged residue in the reduced form. -/
-def Q45ResWI {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTI F s t
-
-/-- `Q45ResWI = Q45ResWH`. -/
-theorem q45ResWI_iff_H (F : S0xFac 9 s0x_S24 x) : Q45ResWI F ↔ Q45ResWH F := by
-  unfold Q45ResWI Q45ResWH Q45ResSTI Q45ResSTH
-  simp only [t234ViewI_iff]
-
-/-- [OPEN] **The special piece in the reduced T234 form, Rupert form**: `OpenSpecialH` with `Q45ResWI` in place of
-`Q45ResWH` (equivalent: `openSpecialI_iff_H`). -/
-def OpenSpecialI : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWI F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialI ↔ OpenSpecialH`. -/
-theorem openSpecialI_iff_H : OpenSpecialI ↔ OpenSpecialH := by
-  unfold OpenSpecialI OpenSpecialH
-  simp only [q45ResWI_iff_H]
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialI`. -/
-theorem hole24_offOB1_I {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialI) : IsRupert (univ.image x) :=
-  hole24_offOB1_H h hO (openSpecialI_iff_H.mp hS)
-
-/-- [PROVED] Generic + special (reduced T234 form) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_I (h1 : OpenOB1) (h2 : OpenSpecialI) : Open24Rupert :=
-  open24Rupert_of_split_H h1 (openSpecialI_iff_H.mp h2)
 
 end T234D
 
@@ -677,7 +499,6 @@ theorem t234_coplanar_false (N M E g a w : ℝ³) (hNg : ⟪N, g⟫ = 0) (hNa : 
     linear_combination (g 0 * a 0 + g 1 * a 1 + g 2 * a 2) * hMa +
       (M 1 * a 2 - M 2 * a 1) * k0 + (M 2 * a 0 - M 0 * a 2) * k1 + (M 0 * a 1 - M 1 * a 0) * k2
   exact hMg ((mul_eq_zero.mp hk).resolve_left haa.ne')
-
 
 /-- **`x 3` strictly above the tie plane** (B2 branch): `τ = ⟪x 5 - x 3, x 4 - x 3⟫ > 0`.  `≥` is `¬ HlexB2` at the
 pair `3, 5`; equality would put `x 2, x 3, x 5, x 6` in one plane `⊥ e34` (with the tie `h2 = h5 = h6`), impossible
@@ -826,21 +647,6 @@ theorem t234_up6 (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) : T234Up F (t234b x) 
       by_contra hc; nlinarith [mul_nonpos_of_nonneg_of_nonpos (not_lt.mp hc) h'.le]
     rw [inner_neg_right]; linarith
 
-/-- **The remaining T234 letters after OSPEC16**: `016 046 126 236 346` down and `012` up or (`012` down, `025` up) at
-`t234b`; `0345` up, `235` up, `z2 < z0`, `z2 < z1` are derived on `T234BrJ`. -/
-def T234RedJ {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  T234Dn F (t234b x) 1 ∧ T234Dn F (t234b x) 4 ∧ T234Dn F (t234b x) 5 ∧ T234Dn F (t234b x) 7 ∧
-    T234Dn F (t234b x) 8 ∧ (T234Up F (t234b x) 0 ∨ (T234Dn F (t234b x) 0 ∧ T234Up F (t234b x) 2))
-
-theorem t234Red_iff_J (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) : T234Red F ↔ T234RedJ F := by
-  have u6 := t234_up6 F hB
-  unfold T234Red T234RedJ
-  exact ⟨fun h => h.2, fun h => ⟨u6, h⟩⟩
-
-/-- **Exactness**: on `T234BrJ`, `T234ViewOK ↔ T234RedJ`. -/
-theorem t234ViewOK_iff_redJ (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) : T234ViewOK F ↔ T234RedJ F :=
-  (t234ViewOK_iff_red F hB.1).trans (t234Red_iff_J F hB)
-
 /-- The B2 corner tie supplies `T234BrJ`. -/
 theorem t234BrJ_of_resB2T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) (ht : 0 < t)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -853,62 +659,6 @@ theorem t234BrJ_of_resB2T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) 
   rw [inner_sub_left]; linarith
 
 /-! ### The residue with `235` removed (OSPEC16) -/
-
-/-- The T234 view condition with the OSPEC16 letters removed: on `T234BrJ` only `T234RedJ`, elsewhere `T234ViewOK`. -/
-def T234ViewJ {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  (T234BrJ F ∧ T234RedJ F) ∨ (¬ T234BrJ F ∧ T234ViewOK F)
-
-/-- `T234ViewJ` is `T234ViewOK`. -/
-theorem t234ViewJ_iff (F : S0xFac 9 s0x_S24 x) : T234ViewJ F ↔ T234ViewOK F := by
-  by_cases hB : T234BrJ F
-  · unfold T234ViewJ; rw [t234ViewOK_iff_redJ F hB]; tauto
-  · unfold T234ViewJ
-    constructor
-    · rintro (⟨h, -⟩ | ⟨-, h⟩)
-      · exact (hB h).elim
-      · exact h
-    · intro h; exact Or.inr ⟨hB, h⟩
-
-theorem lexAny_of_t234ViewJ (F : S0xFac 9 s0x_S24 x) (h : T234ViewJ F) : Gen.LexAny F :=
-  lexAny_of_t234View F ((t234ViewJ_iff F).mp h)
-
-/-- `Q45ResSTG` where neither `T234ViewJ` (nor its mirror) applies: on the B2 branch the failure of `T234RedJ` (six
-letters; sampled failures only `126` with `236`, `346`, and `012` with `025`). -/
-def Q45ResSTJ {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
-  Q45ResSTG F s t ∧ ¬ T234ViewJ F ∧ ¬ T234ViewJ (Sym.sym24 F)
-
-/-- The branch-tagged residue after OSPEC16. -/
-def Q45ResWJ {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTJ F s t
-
-/-- `Q45ResWJ = Q45ResWI`. -/
-theorem q45ResWJ_iff_I (F : S0xFac 9 s0x_S24 x) : Q45ResWJ F ↔ Q45ResWI F := by
-  unfold Q45ResWJ Q45ResWI Q45ResSTJ Q45ResSTI
-  simp only [t234ViewJ_iff, t234ViewI_iff]
-
-/-- [OPEN] **The special piece after OSPEC16, Rupert form**: `OpenSpecialI` with `Q45ResWJ` in place of `Q45ResWI`
-(equivalent: `openSpecialJ_iff_I`). -/
-def OpenSpecialJ : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWJ F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialJ ↔ OpenSpecialI`. -/
-theorem openSpecialJ_iff_I : OpenSpecialJ ↔ OpenSpecialI := by
-  unfold OpenSpecialJ OpenSpecialI
-  simp only [q45ResWJ_iff_I]
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialJ`. -/
-theorem hole24_offOB1_J {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialJ) : IsRupert (univ.image x) :=
-  hole24_offOB1_I h hO (openSpecialJ_iff_I.mp hS)
-
-/-- [PROVED] Generic + special (OSPEC16 form) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_J (h1 : OpenOB1) (h2 : OpenSpecialJ) : Open24Rupert :=
-  open24Rupert_of_split_I h1 (openSpecialJ_iff_I.mp h2)
 
 end T234E
 
@@ -1118,38 +868,6 @@ theorem t234_up5_of (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hc : t234C x < 0)
   by_contra hn
   nlinarith [mul_nonneg_of_nonpos_of_nonpos (not_lt.mp hn) hq.le]
 
-/-- **The tie-section cone condition** at `t234b`: `t234b` lies in the tangent cone of the section quadrilateral `P0 6 2
-5` at `x 6`, i.e. `0 ≤ X6` (`346`) and `X6 ≤ X2` (`t234C ≥ 0`, `236`), with `126` explicit only on the boundary
-`t234C = 0`. -/
-def T234Cone {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  0 ≤ t234X6 x ∧ (0 < t234C x ∨ (t234C x = 0 ∧ T234Dn F (t234b x) 5))
-
-/-- **The remaining T234 letters after OSPEC17**: `016 046` down, the cone condition, and `012` up or (`012` down,
-`025` up). -/
-def T234RedL {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  T234Dn F (t234b x) 1 ∧ T234Dn F (t234b x) 4 ∧ T234Cone F ∧
-    (T234Up F (t234b x) 0 ∨ (T234Dn F (t234b x) 0 ∧ T234Up F (t234b x) 2))
-
-theorem t234RedJ_iff_L (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) : T234RedJ F ↔ T234RedL F := by
-  have h7 := t234_dn7_iff F hB.1
-  have h8 := t234_dn8_iff F hB.1.1
-  unfold T234RedJ T234RedL T234Cone
-  rw [h7, h8]
-  constructor
-  · rintro ⟨n1, n4, n5, hc, hX, hr⟩
-    refine ⟨n1, n4, ⟨hX, ?_⟩, hr⟩
-    rcases hc.lt_or_eq with h | h
-    · exact Or.inl h
-    · exact Or.inr ⟨h.symm, n5⟩
-  · rintro ⟨n1, n4, ⟨hX, hc⟩, hr⟩
-    rcases hc with h | ⟨h, n5⟩
-    · exact ⟨n1, n4, t234_dn5_of F hB h, h.le, hX, hr⟩
-    · exact ⟨n1, n4, n5, h.ge, hX, hr⟩
-
-/-- **Exactness**: on `T234BrL`, `T234ViewOK ↔ T234RedL`. -/
-theorem t234ViewOK_iff_redL (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) : T234ViewOK F ↔ T234RedL F :=
-  (t234ViewOK_iff_redJ F hB.1).trans (t234RedJ_iff_L F hB)
-
 /-- The B2 corner tie supplies `T234BrL`. -/
 theorem t234BrL_of_resB2T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) (ht : 0 < t)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -1158,64 +876,7 @@ theorem t234BrL_of_resB2T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) 
 
 /-! ### The residue in the tie-section form (OSPEC17) -/
 
-/-- The T234 view condition in the tie-section form: on `T234BrL` only `T234RedL`, elsewhere `T234ViewOK`. -/
-def T234ViewL {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  (T234BrL F ∧ T234RedL F) ∨ (¬ T234BrL F ∧ T234ViewOK F)
-
-/-- `T234ViewL` is `T234ViewOK`. -/
-theorem t234ViewL_iff (F : S0xFac 9 s0x_S24 x) : T234ViewL F ↔ T234ViewOK F := by
-  by_cases hB : T234BrL F
-  · unfold T234ViewL; rw [t234ViewOK_iff_redL F hB]; tauto
-  · unfold T234ViewL
-    constructor
-    · rintro (⟨h, -⟩ | ⟨-, h⟩)
-      · exact (hB h).elim
-      · exact h
-    · intro h; exact Or.inr ⟨hB, h⟩
-
-theorem lexAny_of_t234ViewL (F : S0xFac 9 s0x_S24 x) (h : T234ViewL F) : Gen.LexAny F :=
-  lexAny_of_t234View F ((t234ViewL_iff F).mp h)
-
-/-- `Q45ResSTG` where neither `T234ViewL` (nor its mirror) applies: on the B2 branch the failure of `T234RedL` (`016` or
-`046` up, the cone condition, or the rim letters; sampled failures only the cone condition and `012` with `025`). -/
-def Q45ResSTL {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
-  Q45ResSTG F s t ∧ ¬ T234ViewL F ∧ ¬ T234ViewL (Sym.sym24 F)
-
-/-- The branch-tagged residue after OSPEC17. -/
-def Q45ResWL {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTL F s t
-
-/-- `Q45ResWL = Q45ResWJ`. -/
-theorem q45ResWL_iff_J (F : S0xFac 9 s0x_S24 x) : Q45ResWL F ↔ Q45ResWJ F := by
-  unfold Q45ResWL Q45ResWJ Q45ResSTL Q45ResSTJ
-  simp only [t234ViewL_iff, t234ViewJ_iff]
-
-/-- [OPEN] **The special piece after OSPEC17, Rupert form**: `OpenSpecialJ` with `Q45ResWL` in place of `Q45ResWJ`
-(equivalent: `openSpecialL_iff_J`). -/
-def OpenSpecialL : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWL F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialL ↔ OpenSpecialJ`. -/
-theorem openSpecialL_iff_J : OpenSpecialL ↔ OpenSpecialJ := by
-  unfold OpenSpecialL OpenSpecialJ
-  simp only [q45ResWL_iff_J]
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialL`. -/
-theorem hole24_offOB1_L {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialL) : IsRupert (univ.image x) :=
-  hole24_offOB1_J h hO (openSpecialL_iff_J.mp hS)
-
-/-- [PROVED] Generic + special (OSPEC17 form) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_L (h1 : OpenOB1) (h2 : OpenSpecialL) : Open24Rupert :=
-  open24Rupert_of_split_J h1 (openSpecialL_iff_J.mp h2)
-
 end T234F
-
 
 section T234G
 open Minimality.LexCell
@@ -1319,255 +980,7 @@ def DnTI : Finset (Fin 9) := {0, 1, 7}
 theorem rimTI_cyc : S0xCycUD s0x_S24 rimTI UTI DnTI := by decide
 theorem rimTI_inj : Function.Injective rimTI := by decide
 
-/-- **The general T234 residue letters** on `T234BrL` (OSPEC17 (b)): `016` down, `046` down or (`X6 < 0` and `046`
-up), `012` up or (`012` down, `025` up, `t234C ≥ 0`), and `126` down on the boundary `t234C = 0`.  The cone condition
-is gone: off the cone the same view `(t234b, x 4 - x 3, x 5 - x 6)` has the rim `0 1 6 3 4` (`t234C < 0`) or `0 1 2 3
-6 4` / `0 2 3 6 4` (`X6 < 0`), and with `046` up as well `0 1 2 3 6` / `0 2 3 6` (the OSPEC17 adversary point
-`TC2_3159`). -/
-def T234RedM {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  T234Dn F (t234b x) 1 ∧ (T234Dn F (t234b x) 4 ∨ (t234X6 x < 0 ∧ T234Up F (t234b x) 4)) ∧
-    (T234Up F (t234b x) 0 ∨ (T234Dn F (t234b x) 0 ∧ T234Up F (t234b x) 2 ∧ 0 ≤ t234C x)) ∧
-    (t234C x = 0 → T234Dn F (t234b x) 5)
-
-/-- **The T234 view is a lex cell on the B2 branch from the general letters** (seven rims). -/
-theorem lexAny_of_t234RedM (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (h : T234RedM F) : Gen.LexAny F := by
-  obtain ⟨n1, h4, h0, h5⟩ := h
-  obtain ⟨t3, t4, h20, h21, h62, l34, l32⟩ := t234_depths F hB.1
-  have u3 : T234Up F (t234b x) 3 := Or.inl (t234_derived F hB.1.1).2.1
-  have u6 := t234_up6 F hB.1
-  set b := t234b x with hbdef
-  -- the three new rims
-  have rimE : RobUniLex (t234Z x b rimTE) := by
-    have e0 : rimTE 0 = 0 := by decide
-    have e1 : rimTE 1 = 1 := by decide
-    have e2 : rimTE 2 = 6 := by decide
-    have e3 : rimTE 3 = 3 := by decide
-    have e4 : rimTE 4 = 4 := by decide
-    apply robUniLex_five_e26
-    · simp only [t234Z, e1, e2]; exact lexLt3_of_fst (by simp only; linarith)
-    · simp only [t234Z, e3, e4]
-      exact Or.inr ⟨by simp only; linarith, Or.inl (by simp only; linarith)⟩
-    · simp only [t234Z, e4, e0]; exact lexLt3_of_fst (by simp only; linarith)
-    · simp only [t234Z, e3, e0]; exact lexLt3_of_fst (by simp only; linarith)
-  have rimG : RobUniLex (t234Z x b rimTG) := by
-    have e0 : rimTG 0 = 0 := by decide
-    have e1 : rimTG 1 = 2 := by decide
-    have e2 : rimTG 2 = 3 := by decide
-    have e3 : rimTG 3 = 6 := by decide
-    have e4 : rimTG 4 = 4 := by decide
-    apply robUniLex_five_e26
-    · simp only [t234Z, e1, e2]
-      exact Or.inr ⟨by simp only; linarith, Or.inl (by simp only; linarith)⟩
-    · simp only [t234Z, e3, e4]; exact lexLt3_of_fst (by simp only; linarith)
-    · simp only [t234Z, e4, e0]; exact lexLt3_of_fst (by simp only; linarith)
-    · simp only [t234Z, e3, e0]; exact lexLt3_of_fst (by simp only; linarith)
-  have rimF : RobUniLex (t234Z x b rimTF) := by
-    have e0 : rimTF 0 = 0 := by decide
-    have e1 : rimTF 1 = 1 := by decide
-    have e2 : rimTF 2 = 2 := by decide
-    have e3 : rimTF 3 = 3 := by decide
-    have e4 : rimTF 4 = 6 := by decide
-    have e5 : rimTF 5 = 4 := by decide
-    apply robUniLex_six_dw
-    · left; simp only [t234Z, e3, e2]
-      exact Or.inr ⟨by simp only; linarith, Or.inl (by simp only; linarith)⟩
-    · left; simp only [t234Z, e5, e0]; exact lexLt3_of_fst (by simp only; linarith)
-    · left; simp only [t234Z, e4, e5]; exact lexLt3_of_fst (by simp only; linarith)
-    · left; simp only [t234Z, e2, e1]; exact lexLt3_of_fst (by simp only; linarith)
-  have rimH : RobUniLex (t234Z x b rimTH) := by
-    have e0 : rimTH 0 = 1 := by decide
-    have e1 : rimTH 1 = 0 := by decide
-    have e2 : rimTH 2 = 6 := by decide
-    have e3 : rimTH 3 = 3 := by decide
-    have e4 : rimTH 4 = 2 := by decide
-    apply robUniLex_five_e26
-    · simp only [t234Z, e1, e2]; exact lexLt3_of_fst (by simp only; linarith)
-    · simp only [t234Z, e3, e4]
-      exact Or.inr ⟨by simp only; linarith, Or.inl (by simp only; linarith)⟩
-    · simp only [t234Z, e4, e0]; exact lexLt3_of_fst (by simp only; linarith)
-    · simp only [t234Z, e3, e0]; exact lexLt3_of_fst (by simp only; linarith)
-  have rimI : RobUniLex (t234Z x b rimTI) := by
-    have e0 : rimTI 0 = 0 := by decide
-    have e1 : rimTI 1 = 2 := by decide
-    have e2 : rimTI 2 = 3 := by decide
-    have e3 : rimTI 3 = 6 := by decide
-    apply robUniLex_four_of_mixed
-    · refine ⟨(2, 1), by decide, ?_⟩
-      simp only [t234Z, e2, e1]
-      exact Or.inr ⟨by simp only; linarith, Or.inl (by simp only; linarith)⟩
-    · refine ⟨(0, 3), by decide, ?_⟩
-      simp only [t234Z, e0, e3]; exact lexLt3_of_fst (by simp only; linarith)
-  -- facet cases
-  have hcell : ∀ {k : ℕ} [NeZero k] (c : ZMod k → Fin 7) (U Dn : Finset (Fin 9)), 4 ≤ k → Function.Injective c →
-      S0xCycUD s0x_S24 c U Dn → (∀ t ∈ U, T234Up F b t) → (∀ t ∈ Dn, T234Dn F b t) → RobUniLex (t234Z x b c) →
-      Gen.LexAny F := by
-    intro k _ c U Dn hk hc hcyc hU hD hR
-    exact ⟨k, inferInstance, c, U, Dn, b, x 4 - x 3, x 5 - x 6, hk, hc, hcyc, hU, hD, hR⟩
-  have hb := t234b_cases x
-  rcases lt_or_ge (t234X6 x) 0 with hX | hX
-  · -- `X6 < 0`: `346` up, `t234C > 0`, `126 236` down
-    have u8 := t234_up8_of F hB.1.1 hX
-    have hc := t234C_pos_of_X6 F hB.1 hX
-    have n5 := t234_dn5_of F hB hc
-    have n7 := (t234_dn7_iff F hB.1).mpr hc.le
-    rcases h4 with n4 | ⟨-, u4⟩
-    swap
-    · -- `046` up as well: rims `0 1 2 3 6` / `0 2 3 6`
-      rcases h0 with u0 | ⟨n0, u2, -⟩
-      · refine hcell rimTH UTH DnTH (by norm_num) rimTH_inj rimTH_cyc ?_ ?_ rimH
-        · intro t ht; simp only [UTH, Finset.mem_insert, Finset.mem_singleton] at ht
-          rcases ht with rfl | rfl | rfl | rfl
-          exacts [u0, u4, u6, u8]
-        · intro t ht; simp only [DnTH, Finset.mem_insert, Finset.mem_singleton] at ht
-          rcases ht with rfl | rfl | rfl
-          exacts [n1, n5, n7]
-      · refine hcell rimTI UTI DnTI le_rfl rimTI_inj rimTI_cyc ?_ ?_ rimI
-        · intro t ht; simp only [UTI, Finset.mem_insert, Finset.mem_singleton] at ht
-          rcases ht with rfl | rfl | rfl | rfl
-          exacts [u2, u4, u6, u8]
-        · intro t ht; simp only [DnTI, Finset.mem_insert, Finset.mem_singleton] at ht
-          rcases ht with rfl | rfl | rfl
-          exacts [n0, n1, n7]
-    rcases h0 with u0 | ⟨n0, u2, -⟩
-    · refine hcell rimTF UTF DnTF (by norm_num) rimTF_inj rimTF_cyc ?_ ?_ rimF
-      · intro t ht; simp only [UTF, Finset.mem_insert, Finset.mem_singleton] at ht
-        rcases ht with rfl | rfl | rfl | rfl
-        exacts [u0, u3, u6, u8]
-      · intro t ht; simp only [DnTF, Finset.mem_insert, Finset.mem_singleton] at ht
-        rcases ht with rfl | rfl | rfl | rfl
-        exacts [n1, n4, n5, n7]
-    · refine hcell rimTG UTG DnTG (by norm_num) rimTG_inj rimTG_cyc ?_ ?_ rimG
-      · intro t ht; simp only [UTG, Finset.mem_insert, Finset.mem_singleton] at ht
-        rcases ht with rfl | rfl | rfl | rfl
-        exacts [u2, u3, u6, u8]
-      · intro t ht; simp only [DnTG, Finset.mem_insert, Finset.mem_singleton] at ht
-        rcases ht with rfl | rfl | rfl
-        exacts [n0, n4, n7]
-  · have n8 := (t234_dn8_iff F hB.1.1).mpr hX
-    have n4 : T234Dn F b 4 := by
-      rcases h4 with n4 | ⟨hX', -⟩
-      · exact n4
-      · exact absurd hX (not_le.mpr hX')
-    rcases lt_or_ge (t234C x) 0 with hc | hc
-    · -- `t234C < 0`: `126 236` up, rim `0 1 6 3 4`; `012` must be up
-      have u5 := t234_up5_of F hB hc
-      have u7 := t234_up7_of F hB.1 hc
-      have u0 : T234Up F b 0 := by
-        rcases h0 with u0 | ⟨-, -, hc'⟩
-        · exact u0
-        · exact absurd hc' (not_le.mpr hc)
-      refine hcell rimTE UTE DnTE (by norm_num) rimTE_inj rimTE_cyc ?_ ?_ rimE
-      · intro t ht; simp only [UTE, Finset.mem_insert, Finset.mem_singleton] at ht
-        rcases ht with rfl | rfl | rfl | rfl
-        exacts [u0, u3, u5, u7]
-      · intro t ht; simp only [DnTE, Finset.mem_insert, Finset.mem_singleton] at ht
-        rcases ht with rfl | rfl | rfl
-        exacts [n1, n4, n8]
-    · -- the cone: the OSPEC14 rims
-      have n7 := (t234_dn7_iff F hB.1).mpr hc
-      have n5 : T234Dn F b 5 := by
-        rcases hc.lt_or_eq with hc | hc
-        · exact t234_dn5_of F hB hc
-        · exact h5 hc.symm
-      refine lexAny_of_t234At F hb ⟨u3, u6, n1, n4, n5, n7, n8, h20, ?_⟩
-      rcases h0 with u0 | ⟨n0, u2, -⟩
-      · exact Or.inl ⟨u0, h21⟩
-      · exact Or.inr ⟨n0, u2⟩
-
-/-- `T234RedM` is weaker than `T234RedL` (the old letters imply the new ones). -/
-theorem t234RedM_of_L (F : S0xFac 9 s0x_S24 x) (h : T234RedL F) : T234RedM F := by
-  obtain ⟨n1, n4, ⟨-, hc⟩, h0⟩ := h
-  refine ⟨n1, Or.inl n4, ?_, ?_⟩
-  · rcases h0 with u0 | ⟨n0, u2⟩
-    · exact Or.inl u0
-    · refine Or.inr ⟨n0, u2, ?_⟩
-      rcases hc with hc | ⟨hc, -⟩
-      · exact hc.le
-      · exact hc.ge
-  · intro h0c
-    rcases hc with hc | ⟨-, n5⟩
-    · exact absurd h0c hc.ne'
-    · exact n5
-
 /-! ### The residue after the general T234 view (OSPEC17 (b)) -/
-
-/-- The general T234 view: `T234ViewOK`, or on `T234BrL` the letters `T234RedM`. -/
-def T234ViewM {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  T234ViewOK F ∨ (T234BrL F ∧ T234RedM F)
-
-theorem lexAny_of_t234ViewM (F : S0xFac 9 s0x_S24 x) (h : T234ViewM F) : Gen.LexAny F := by
-  rcases h with h | ⟨hB, h⟩
-  · exact lexAny_of_t234View F h
-  · exact lexAny_of_t234RedM F hB h
-
-/-- `Q45ResSTG` where neither general T234 view (nor its mirror) applies: on the B2 branch the failure of `T234RedM`
-(`016` up, `046` up with `X6 ≥ 0`, `012` down with `025` down or `t234C < 0`, or `126` not down at `t234C = 0`). -/
-def Q45ResSTM {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
-  Q45ResSTG F s t ∧ ¬ T234ViewM F ∧ ¬ T234ViewM (Sym.sym24 F)
-
-/-- The branch-tagged residue after OSPEC17 (b). -/
-def Q45ResWM {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTM F s t
-
-/-- **The general T234 views cut the residue**: a point of `Q45ResSTG` is `LexAny` or in `Q45ResSTM`. -/
-theorem q45_resM_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTG F s t) :
-    Gen.LexAny F ∨ Q45ResSTM F s t := by
-  by_cases hA : T234ViewM F
-  · exact Or.inl (lexAny_of_t234ViewM F hA)
-  by_cases hB : T234ViewM (Sym.sym24 F)
-  · exact Or.inl (Sym.lexAny_sym F (lexAny_of_t234ViewM (Sym.sym24 F) hB))
-  exact Or.inr ⟨h, hA, hB⟩
-
-/-- `Q45ResWM ⊆ Q45ResWH` (so also `⊆ Q45ResWL`). -/
-theorem q45ResWH_of_M {F : S0xFac 9 s0x_S24 x} (h : Q45ResWM F) : Q45ResWH F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h, hA, hB⟩ := h
-  exact ⟨s, t, hs, ht, hst, hd, h, fun h' => hA (Or.inl h'), fun h' => hB (Or.inl h')⟩
-
-/-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWM`. -/
-theorem q45_resM (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
-    Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWM F := by
-  rcases q45_resG F h4 h5 with h | h | h | ⟨s, t, hs0, ht, hst, hd, h⟩
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr (Or.inl h))
-  · rcases q45_resM_local F h with h | h
-    · exact Or.inl h
-    · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the general T234 view, Rupert form**: `OpenSpecialL` with `Q45ResWM` in place of
-`Q45ResWL` (implied by it: `openSpecialM_of_openSpecialL`). -/
-def OpenSpecialM : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWM F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialL → OpenSpecialM` (`Q45ResWM ⊆ Q45ResWH = Q45ResWI = Q45ResWJ = Q45ResWL`). -/
-theorem openSpecialM_of_openSpecialL (h : OpenSpecialL) : OpenSpecialM :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4
-    ((q45ResWL_iff_J F).mpr ((q45ResWJ_iff_I F).mpr ((q45ResWI_iff_H F).mpr (q45ResWH_of_M hr)))) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialM`. -/
-theorem hole24_offOB1_M {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialM) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resM F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (after the general T234 view) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_M (h1 : OpenOB1) (h2 : OpenSpecialM) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_M hH hO h2
 
 end T234G
 

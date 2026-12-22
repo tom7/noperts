@@ -15,7 +15,6 @@ J0 regime II chord-64 slab, the strata of j0close_gl: k = 0 closed by the lex vi
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -155,92 +154,5 @@ theorem j0close_S3 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     rw [this] at h2
     exact (div_pos_iff_of_pos_right ht0).1 h2
   nlinarith [mul_pos hA (sub_pos.2 hD), mul_pos hbe h3]
-
-theorem j0cS1_z52 {A B C s t u al ga : ℝ} (hA : 0 < A) (hC : 0 < C) (hs1 : 1 < s) (ht1 : 1 < t)
-    (htb : 1 < t * u) (hu1 : u < 1) (hD : (s + t - 1) * u < al) (hS : (t - 1) * B < (s + t - 1) * (s - 1) * A):
-    0 < al * (t * al - (s + t - 1)) * A + (u - 1) * (t * u - 1) * B + t * ga ^ 2 * C := by
-  have hm : 0 < s + t - 1 := by linarith
-  have hu0 : 0 < u := by nlinarith
-  have hw : 0 < t * u - 1 := by linarith
-  have hp : 0 < 1 - u := by linarith
-  have hh1 : (1 - u) * (s - 1) < (s + t - 1) * u * (t - 1) := by nlinarith [mul_pos hp (sub_pos.2 hs1), mul_pos hu0 hm, mul_pos (sub_pos.2 ht1) hu0]
-  have hh2 : (s + t - 1) ^ 2 * u * (t * u - 1) < al * (t * al - (s + t - 1)) := by
-    have e1 : (s + t - 1) * u < al := hD
-    have e2 : t * ((s + t - 1) * u) - (s + t - 1) < t * al - (s + t - 1) := by nlinarith
-    have e3 : 0 < t * ((s + t - 1) * u) - (s + t - 1) := by nlinarith [mul_pos hm hw]
-    nlinarith [mul_lt_mul'' e1 e2 (by positivity) e3.le]
-  have hh3 : (t - 1) * ((1 - u) * (t * u - 1) * B) < (1 - u) * (t * u - 1) * ((s + t - 1) * (s - 1) * A) := by
-    have := mul_pos hp hw
-    nlinarith [mul_lt_mul_of_pos_left hS this]
-  have hh4 : (1 - u) * (t * u - 1) * ((s + t - 1) * (s - 1) * A) < (t - 1) * ((s + t - 1) ^ 2 * u * (t * u - 1) * A) := by
-    have h5 := mul_pos (mul_pos hm hw) hA
-    nlinarith [mul_lt_mul_of_pos_left hh1 h5]
-  have hh5 : (t - 1) * ((1 - u) * (t * u - 1) * B) < (t - 1) * (al * (t * al - (s + t - 1)) * A) := by
-    have := mul_lt_mul_of_pos_right hh2 hA
-    nlinarith [mul_lt_mul_of_pos_left this (sub_pos.2 ht1)]
-  have hh6 : (1 - u) * (t * u - 1) * B < al * (t * al - (s + t - 1)) * A := lt_of_mul_lt_mul_left hh5 (sub_pos.2 ht1).le
-  have hg : 0 ≤ t * ga ^ 2 * C := mul_nonneg (mul_nonneg (by linarith) (sq_nonneg ga)) hC.le
-  nlinarith [hh6, hg]
-theorem j0cS1_z05 {A B s t u al : ℝ} (hA : 0 < A) (hs1 : 1 < s) (ht1 : 1 < t) (hu1 : u ≤ 1)
-    (hn6 : (s + t - 1) * (1 - u) + (1 - t) * al < 0) (hS : (t - 1) * B < (s + t - 1) * (s - 1) * A) :
-    0 < (s - 1) * al * A + (u - 1) * B := by
-  have hm : 0 < s + t - 1 := by linarith
-  have hp : 0 ≤ 1 - u := by linarith
-  have := mul_le_mul_of_nonneg_left hS.le hp
-  have h2 := mul_pos (sub_pos.2 hs1) hA
-  nlinarith [mul_pos (mul_pos (sub_pos.2 hs1) hA) (by linarith : 0 < -((s + t - 1) * (1 - u) + (1 - t) * al)), mul_lt_mul_of_pos_left hS (by linarith : (0:ℝ) < 1)]
-
-
-/-- **S1, branch `beta < 1`, `b3 >= 1`**: `not V3` (`m (s-1) A > (t-1) B`) forces the D23^- region (`z0 < z5 < z2` along `x2 - x3`). -/
-theorem j0close_S1a (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
-    (hD : (s + t - 1) * vmBe x < vmAl x) (hs1 : 1 < s) (ht1 : 1 < t) (htb : 1 < t * vmBe x)
-    (hbe1 : vmBe x < 1) (hb3 : 1 ≤ oblX2 x 3)
-    (hV : ¬ (⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫)) (hR : J0AsmRestII2 x s t) : False := by
-  obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
-  obtain ⟨-, -, c3, -⟩ := jg_coords F hRA hd ht0
-  have hS : (t - 1) * vmB x < (s + t - 1) * (s - 1) * vmA x := by
-    have h := (jg_coords F hRA hd ht0).2.2.1
-    have h2 : ⟪x 3 - x 5, x 5 - x 0⟫ < 0 := by
-      rw [inner_sub_left]; push Not at hV; linarith
-    rw [h] at h2
-    have ht2 : 0 < t ^ 2 := by positivity
-    have := (div_neg_iff.1 h2)
-    rcases this with ⟨_, h3⟩ | ⟨h3, _⟩
-    · exact absurd h3 (not_lt.2 ht2.le)
-    · linarith
-  have hn6 := j0asm_restII_nC6neg (x := x) ht1 hD hR.1.2.1 hst
-  unfold a131nC6 at hn6
-  have hz1 := j0cS1_z05 (u := vmBe x) (al := vmAl x) hA hs1 ht1 hbe1.le hn6 hS
-  have hz2 := j0cS1_z52 (u := vmBe x) (al := vmAl x) (ga := vmGa x) hA hC hs1 ht1 htb hbe1 hD hS
-  have hC0 : ⟪x 6 - x 4, x 3 - x 4⟫ = 0 := by rw [real_inner_comm]; exact (jc_orth hRA hd).2.2
-  have P0 := a133_D23p_P0 (x := x) (jc_orth hRA hd).1 hA
-  have P3 := a133_D23p_P3 (x := x) hB
-  have P6 := a133_D23p_P6 (x := x) hC0 hC
-  have h5 : ⟪x 5 - x 4, x 2 - x 3⟫ = ((s + t - 1) / t) * (vmAl x * vmA x) + (1 / t) * (vmBe x * vmB x - vmB x) := by
-    rw [jc_x5 (x := x) ht0 hd, inner_add_left, real_inner_smul_left, real_inner_smul_left, P0, P3]
-  have h2 : ⟪x 2 - x 4, x 2 - x 3⟫ = vmAl x * (vmAl x * vmA x) + vmBe x * (vmBe x * vmB x - vmB x) +
-      vmGa x * (vmGa x * vmC x) := by
-    rw [jc_x2 F hRA hd, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
-      real_inner_smul_left, P0, P3, P6]
-  have hz05 : ⟪x 0, x 2 - x 3⟫ < ⟪x 5, x 2 - x 3⟫ := by
-    have d := a133_D23p_dif (x := x) 5 0 (x 2 - x 3)
-    rw [h5, P0] at d
-    have e : (s + t - 1) / t * (vmAl x * vmA x) + 1 / t * (vmBe x * vmB x - vmB x) - vmAl x * vmA x =
-        ((s - 1) * vmAl x * vmA x + (vmBe x - 1) * vmB x) / t := by field_simp; ring
-    have : 0 < ((s - 1) * vmAl x * vmA x + (vmBe x - 1) * vmB x) / t := div_pos hz1 ht0
-    linarith
-  have hz52 : ⟪x 5, x 2 - x 3⟫ < ⟪x 2, x 2 - x 3⟫ := by
-    have d := a133_D23p_dif (x := x) 2 5 (x 2 - x 3)
-    rw [h5, h2] at d
-    have e : vmAl x * (vmAl x * vmA x) + vmBe x * (vmBe x * vmB x - vmB x) + vmGa x * (vmGa x * vmC x) -
-        ((s + t - 1) / t * (vmAl x * vmA x) + 1 / t * (vmBe x * vmB x - vmB x)) =
-        (vmAl x * (t * vmAl x - (s + t - 1)) * vmA x + (vmBe x - 1) * (t * vmBe x - 1) * vmB x +
-          t * vmGa x ^ 2 * vmC x) / t := by field_simp; ring
-    have : 0 < (vmAl x * (t * vmAl x - (s + t - 1)) * vmA x + (vmBe x - 1) * (t * vmBe x - 1) * vmB x +
-          t * vmGa x ^ 2 * vmC x) / t := div_pos hz2 ht0
-    linarith
-  exact hR.2.2.1 ⟨hbe1, hb3, Or.inl hz05, Or.inl hz52⟩
-
 
 end Minimality.T24.OSpec

@@ -2080,9 +2080,6 @@ def namesB10 : List V := [
   ng (fv 4 0 6) AND tq 19 31,
   (fv 4 0 6 AND tp 19 31) NOR (ng (fv 4 0 6) AND tq 19 31)]
 
-/-- Names of the variables of core B (compact numbering from 1; index 0 is the constant). -/
-def namesB : List V := [V.tru] ++ namesB0 ++ namesB1 ++ namesB2 ++ namesB3 ++ namesB4 ++ namesB5 ++ namesB6 ++ namesB7 ++ namesB8 ++ namesB9 ++ namesB10
-
 def rowsB0 : List Nat := [
 0x7000500000016,
 0x27002500000016,

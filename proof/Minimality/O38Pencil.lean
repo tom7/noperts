@@ -75,7 +75,6 @@ theorem gS_pos (F : S0xFac 9 s0x_S24 x) : 0 < gS x := by
   rw [this] at hd
   exact (mul_ne_zero (gY_pos F).ne' (det3_e026_ne F)) hd.symm
 
-
 /-! ## The pencil `Z(h) = G⁻¹ (h, 1, 1)` -/
 
 noncomputable def aZ (x : Fin 7 → ℝ³) (h : ℝ) : ℝ :=
@@ -141,7 +140,6 @@ theorem zdepth (F : S0xFac 9 s0x_S24 x) (h : ℝ) (v : Fin 7) :
 theorem zdiff (h : ℝ) (u v : Fin 7) :
     ⟪x u - x v, Zv x h⟫ = ⟪x u - x 1, Zv x h⟫ - ⟪x v - x 1, Zv x h⟫ := by
   rw [← inner_sub_left]; congr 1; abel
-
 
 /-- bilinear expansion in the frame -/
 theorem inner_comb (a b c u v t : ℝ) :
@@ -214,7 +212,6 @@ theorem f7_pure {g i j k X p q r w h α β γ : ℝ} (hi : 0 ≤ i) (hk : 0 ≤ 
   have s7 : w * (h - 1) = w * α * (g + i) - w * β * (X + i) + w * γ * (k - j) := by rw [hrow]; ring
   have hgi : 0 < g + i := by nlinarith
   nlinarith [mul_le_mul_of_nonneg_right hc hgi.le]
-
 
 /-! ## facet values on the pencil -/
 
@@ -311,7 +308,6 @@ theorem F7_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) {h :
     (hu_pos F hO) (bZ_pos F hO hh.1) (cZ_pos F hO hh.1) hh.2.2 (hm1_eq F h)
   linarith
 
-
 /-! ## `F4 >= 0 -> F8 > 0` (pure core) -/
 
 theorem f8_of_f4_pure {c8 u0 u2 c4 g2 a b c p q r w α β γ : ℝ} (hc8 : 0 < c8) (hu0 : 0 < u0) (hu2 : 0 < u2)
@@ -341,7 +337,6 @@ theorem f8_of_f4_pure {c8 u0 u2 c4 g2 a b c p q r w α β γ : ℝ} (hc8 : 0 < c
     have : 0 < p * (c8 * (α + β + γ) - u0 * α - u2 * β) := by
       rw [I2]; nlinarith [mul_pos (mul_pos hp hc8) hF7, mul_pos hu2 h1]
     exact pos_of_mul_pos_right this hp.le
-
 
 /-! ## coordinates of the vertices -/
 
@@ -420,7 +415,6 @@ theorem F8_pos_of_F4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t
     (neg_pos.2 n81) (neg_pos.2 n80) (neg_pos.2 n82) (neg_pos.2 n41) ha hb hp3 hα
     (by linear_combination e83) (by linear_combination e84) (by linear_combination e44) hwp f7' hadd h4
   linarith
-
 
 /-! ## rim lemmas (lex views) -/
 
@@ -617,7 +611,6 @@ theorem rJ (hu3 : LP F b d1 d2 3) (hu6 : LP F b d1 d2 6) (hu7 : LP F b d1 d2 7) 
 
 end rims
 
-
 /-! ## the pencil statements (6) and (7) -/
 
 noncomputable def Hh (x : Fin 7 → ℝ³) : ℝ := (1 - Yf x 5 1 - Yf x 5 2) / Yf x 5 0
@@ -714,7 +707,6 @@ theorem facetCell_76 (b d1 : ℝ³) (h7 : 0 < ⟪F.N 7, b⟫) (h5 : ⟪F.N 5, b�
 
 end stmts
 
-
 section stmts2
 variable (F : S0xFac 9 s0x_S24 x)
 include F
@@ -766,7 +758,6 @@ theorem min45 {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h) :
     mul_pos (sub_pos.2 hst) (show 0 < ⟪x 3 - x 1, Zv x h⟫ - h by linarith)]
 
 end stmts2
-
 
 section stmts3
 variable (F : S0xFac 9 s0x_S24 x)
@@ -895,7 +886,6 @@ theorem stmt6 {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h) (hH :
 
 end stmts3
 
-
 section stmts7
 variable (F : S0xFac 9 s0x_S24 x)
 include F
@@ -936,7 +926,6 @@ theorem stmt7 {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h) (hH :
     · exact hnl (rJ F (Zv x h) (x 6 - x 2) (x 6 - x 2) u3 u6 u7 n0 n1 n2 n4 n5 (ln_neg F (not_le.1 h8')) l05 l52 l26 l63)
 
 end stmts7
-
 
 /-! ## the reduction (10) -/
 
@@ -1012,7 +1001,6 @@ theorem In1_open (x : Fin 7 → ℝ³) : IsOpen {h | In1 x h} := by
   exact (isOpen_lt continuous_const continuous_id).inter ((isOpen_lt continuous_const continuous_id).inter
     (isOpen_lt continuous_id continuous_const))
 
-
 open Filter Topology
 
 section reduce
@@ -1086,17 +1074,7 @@ theorem open38_reduce (sA : SubA x F) (sB : SubB x F) (sC : SubC x F) {s t : ℝ
   obtain ⟨c1, c2⟩ := sC hF hO h5 hF2 hF6 h3
   exact Or.inr (Or.inr (Or.inr ⟨c1, h3, c2⟩))
 
-/-- **(11)** -/
-theorem open38_cor (sA : SubA x F) (sB : SubB x F) (sC : SubC x F) {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x) (hq : Yf x 3 1 < 1) (ht : t < 1)
-    (hchi : 0 ≤ chi x) : 1 ≤ R5 x := by
-  rcases open38_reduce F sA sB sC hF hO with h | ⟨h, -⟩ | h | ⟨h, -⟩
-  · exact h
-  · exact absurd h (not_lt.2 hchi)
-  · exact absurd h.1 hq.ne
-  · exact absurd h (not_le.2 ht)
-
 end reduce
-
 
 /-! ## (A) -/
 
@@ -1182,7 +1160,6 @@ theorem subA_holds (F : S0xFac 9 s0x_S24 x) : SubA x F := by
     linarith
   exact subA_pure r1 r2 r3 (gI_nn hO) (gJ_nn hO) (gK_nn hO) (gX_pos F).le (gG_pos F).le gX_ge hc hI.2.2 hn
     (hLU_of F hF)
-
 
 /-! ## (B) -/
 

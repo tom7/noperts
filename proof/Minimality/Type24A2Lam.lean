@@ -75,43 +75,6 @@ theorem w02_cminus_empty {x : Fin 7 → ℝ³} {a3 b3 c3 a5 b5 c5 : ℝ}
 
 /-! ### A20.5 `w02_lam5_false` -/
 
-theorem w02_lam5_false {x : Fin 7 → ℝ³} {a5 b5 c5 : ℝ}
-    (h5 : x 5 - x 1 = a5 • (x 0 - x 1) + b5 • (x 2 - x 1) + c5 • (x 6 - x 1))
-    (hom5 : c5 * omega5 x = a5 + b5 - 1)
-    (hLam : Lam5 x = b5 + c5 + omega3 x * (1 - a5))
-    (hom3 : 0 < omega3 x) (hc5 : 0 ≤ c5) (hL : omega3 x < Lam5 x) (h02 : x 0 ≠ x 2)
-    (hu07 : 0 ≤ ⟪x 2 - x 0, u07 x⟫) (hu27 : 0 ≤ ⟪x 2 - x 0, u27 x⟫)
-    (hz5 : 0 ≤ z x (bW02 x) 5) : False := by
-  have hbb : 0 < ⟪bW02 x, bW02 x⟫ :=
-    real_inner_self_pos.mpr (sub_ne_zero.mpr h02)
-  have hb : x 2 - x 0 = -bW02 x := by simp [bW02]
-  rw [hb, inner_neg_left] at hu07 hu27
-  have hbb' : ⟪bW02 x, bW02 x⟫ = ⟪bW02 x, x 0 - x 1⟫ - ⟪bW02 x, x 2 - x 1⟫ := by
-    conv_lhs => rw [show bW02 x = (x 0 - x 1) - (x 2 - x 1) by simp [bW02]]
-    rw [← show bW02 x = (x 0 - x 1) - (x 2 - x 1) by simp [bW02]]
-    rw [← inner_sub_right]; congr 1; simp [bW02]
-  have e5 : z x (bW02 x) 5 = a5 * ⟪bW02 x, x 0 - x 1⟫ + b5 * ⟪bW02 x, x 2 - x 1⟫ +
-      c5 * ⟪bW02 x, x 6 - x 1⟫ := by
-    simp only [z]
-    rw [real_inner_comm, h5]
-    simp only [inner_add_right, real_inner_smul_right]
-  have e07 : ⟪bW02 x, u07 x⟫ = ⟪bW02 x, x 0 - x 1⟫ + omega3 x * ⟪bW02 x, x 2 - x 1⟫ := by
-    simp only [u07, inner_add_right, real_inner_smul_right]
-  have e27 : ⟪bW02 x, u27 x⟫ = (1 + omega5 x) * ⟪bW02 x, x 0 - x 1⟫ +
-      (omega3 x * omega5 x - 1) * ⟪bW02 x, x 2 - x 1⟫ + (1 + omega3 x) * ⟪bW02 x, x 6 - x 1⟫ := by
-    simp only [u27, inner_add_right, real_inner_smul_right]
-  rw [e07] at hu07; rw [e27] at hu27
-  rw [e5] at hz5
-  rw [hbb'] at hbb
-  set P0 := ⟪bW02 x, x 0 - x 1⟫
-  set P2 := ⟪bW02 x, x 2 - x 1⟫
-  set P6 := ⟪bW02 x, x 6 - x 1⟫
-  have key : (1 + omega3 x) * (a5 * P0 + b5 * P2 + c5 * P6) =
-      (omega3 x - Lam5 x) * (P0 - P2) + (P0 + omega3 x * P2) +
-        c5 * ((1 + omega5 x) * P0 + (omega3 x * omega5 x - 1) * P2 + (1 + omega3 x) * P6) := by
-    rw [hLam]; linear_combination (-P0 - omega3 x * P2) * hom5
-  nlinarith [mul_nonneg hom3.le hz5, mul_nonneg hc5 hu27, mul_pos (sub_pos.mpr hL) hbb]
-
 /-! ### A20.3 level-0 split leaves at `w02+++` -/
 
 def cW : ZMod 5 → Fin 7 := ![1, 2, 5, 3, 6]
@@ -556,13 +519,6 @@ theorem z_core_pos (z0 z2 z3 z5 z6 : ℝ) (hz2 : z2 < 0) (h6 : 0 < z6)
   by_contra hh <;> push Not at hh <;> linarith
 
 /-! ### `u27` back-diagonal bound (the U leaf at `u27`) -/
-
-theorem inner_u27 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
-    ⟪F.N t, u27 x⟫ = (1 + omega5 x) * (F.f t (x 0) - F.f t (x 1)) +
-      (omega3 x * omega5 x - 1) * (F.f t (x 2) - F.f t (x 1)) +
-      (1 + omega3 x) * (F.f t (x 6) - F.f t (x 1)) := by
-  simp only [u27, inner_add_right, real_inner_smul_right, ← F.hN t (x 0) (x 1),
-    ← F.hN t (x 2) (x 1), ← F.hN t (x 6) (x 1)]
 
 theorem u27_z_bound {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (hu3 : 0 < ⟪F.N 3, u27 x⟫) (hu8 : 0 < ⟪F.N 8, u27 x⟫) (hL : ¬ LexAny F) :

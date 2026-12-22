@@ -331,22 +331,6 @@ theorem ten {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) (hin : SixIn x
 
 /-! ### reduction of Part 10 -/
 
-/-- Part 10 with the extra hypothesis `j > 0` (`Gm x 0 2 < 0`) and `i > 0` (`Gm x 0 1 < 0`). -/
-def Part10Red : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → EndRows x →
-    0 < ⟪x 5 - x 4, A81.Rst x⟫ → SysII F → Gm x 0 1 < 0 → Gm x 0 2 < 0 → False
-
-theorem part10_of_red (hS : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → SixIn x)
-    (hη : Part0_Eta) (hR : Part10Red) : Part10_SysIIipos := by
-  intro x F s t h hE hup hII hi
-  obtain ⟨o1, -, -⟩ := h.cr.1
-  obtain ⟨-, g01, -⟩ := A88.gm_inner x
-  have hi' : Gm x 0 1 < 0 := by
-    rcases (show Gm x 0 1 ≤ 0 by rw [g01]; exact o1).lt_or_eq with h1 | h1
-    · exact h1
-    · exact absurd h1 hi
-  exact hR x F s t h hE hup hII hi' (ten h (hS x F s t h) (hη x F s t h) hi' hII.2.1)
-
 /-! ### SixIn on PW -/
 
 theorem E_pos_scalar {g X Y i j k w d e f : ℝ} (hg : 0 < g) (hX : 0 < X) (hi : 0 ≤ i) (hj : 0 ≤ j)
@@ -509,8 +493,5 @@ theorem sixIn_PW {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) : SixIn x
     exact DP_pos_scalar (g := Gm x 0 0) (X := Gm x 1 1) (i := -Gm x 0 1) (j := -Gm x 0 2)
       (k := -Gm x 1 2) (b := oblX2 x 4) (c := oblX6 x 4) (α := 1 - oblX0 x 4) g00 g11 i0 j0 k0 hc hα
       (by simpa using hM) (by linarith [hcap])
-
-theorem part10_red_proof (hR : Part10Red) : Part10_SysIIipos :=
-  part10_of_red (fun _ _ _ _ h => sixIn_PW h) part0_proof hR
 
 end Minimality.LeafB.JE

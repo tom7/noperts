@@ -17,7 +17,6 @@ J0 walls and new letters (Carbon A132, exact-checked in nopert229 notes/RISK-OFF
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -49,36 +48,6 @@ theorem a132_wall_a5 {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (
   have e2 : 0 ≤ (s - 1) * oblX6 x 4 := mul_nonneg (by linarith) hc4.le
   rw [ha, hc] at b1
   nlinarith
-
-/-- WALL `a4 = 1` is empty on `t >= 1`: `a3 b5 - a5 b3 = (1 - t) b5 - s a5 b4 + s (a4 - 1) b5` contradicts `B2`.  (PROVED.) -/
-theorem a132_wall_a4 {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (h4 : oblX0 x 4 = 1) (hs : 0 < s) (ht : 1 ≤ t) (h5 : 1 ≤ oblX0 x 5)
-    (hb4 : 0 < oblX2 x 4) (hb5 : 0 < oblX2 x 5)
-    (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) : False := by
-  have hD := a132_det_ne h4
-  have h3 : x 3 = x 0 + s • (x 4 - x 0) + t • (x 5 - x 0) := by
-    calc x 3 = x 0 + (x 3 - x 0) := by abel
-      _ = _ := by rw [hdec]; abel
-  have a0 : oblX0 x 0 = 1 := by simp only [oblX0]; exact div_self hD
-  have c0 : oblX2 x 0 = 0 := by simp only [oblX2, vol3]; ring_nf
-  have ha := oblX0_comb' (v := 3) (a := 4) (b := 5) h3
-  have hc := Type24.oblX2_comb (x := x) (v := 3) (a := 4) (b := 5) h3
-  rw [a0, h4] at ha
-  rw [c0] at hc
-  have e1 : 0 ≤ (t - 1) * oblX2 x 5 := mul_nonneg (by linarith) hb5.le
-  have e2 : 0 < s * oblX0 x 5 * oblX2 x 4 := mul_pos (mul_pos hs (by linarith)) hb4
-  rw [ha, hc] at b2
-  nlinarith
-
-/-- CORNER `a4 = a5 = 1` is empty when `s >= 1` or `t >= 1`.  (PROVED from the two walls.) -/
-theorem a132_wall_corner {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (h4 : oblX0 x 4 = 1) (h5 : oblX0 x 5 = 1) (hs : 0 < s) (ht : 0 < t) (hr : 1 ≤ s ∨ 1 ≤ t)
-    (hb4 : 0 < oblX2 x 4) (hb5 : 0 < oblX2 x 5) (hc4 : 0 < oblX6 x 4) (hc5 : 0 < oblX6 x 5)
-    (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) : False := by
-  rcases hr with h | h
-  · exact a132_wall_a5 hdec h5 h ht h4.ge hc4 hc5 b1
-  · exact a132_wall_a4 hdec h4 hs h h5.ge hb4 hb5 b2
 
 local macro "ipz " I:term : tactic => `(tactic| simp only [JIp.ip0A $I, JIp.ip0B $I, JIp.ip0C $I, JIp.ip2A $I,
   JIp.ip2B $I, JIp.ip2C $I, JIp.ip3A $I, JIp.ip3B $I, JIp.ip3C $I, JIp.ip4A $I, JIp.ip4B $I, JIp.ip4C $I,

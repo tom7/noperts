@@ -1,13 +1,13 @@
 import Minimality.Cell1LevD
-import Minimality.SideAWire
+import Minimality.SideA
 
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.HC Minimality.T24 Minimality.Cell1Wire
-  Minimality.Cell1E5T Minimality.Cell1E5T6 Minimality.Cell1E9EP Minimality.Cell1Lev Minimality.Cell1LevD
-  Minimality.SideAWire
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.HC Minimality.T24
+  Minimality.Cell1Wire Minimality.Cell1E5T Minimality.Cell1E5T6 Minimality.Cell1E9EP
+  Minimality.Cell1Lev Minimality.Cell1LevD
 
 namespace Minimality.Cell1M3
 
@@ -56,95 +56,5 @@ theorem step3 {g00 g11 g22 h01 h02 h12 o3 z X Y rA rB : ℝ}
   have l2 : g22 * ((Y - X * (o3 - z)) * g11) ≤ g22 * ((Y - X * (o3 - z)) * (g11 + h01)) :=
     mul_le_mul_of_nonneg_left (by nlinarith [mul_nonneg hA0 h01n]) hg22.le
   nlinarith
-
-/-- CUT_M3 from `cutRow >= 0` (needs `z >= 0`, `h02 <= h12`). -/
-theorem cut_M3 {x : Fin 7 → ℝ³} {z : ℝ} (hz : 0 ≤ z) (hM : h02 x ≤ h12 x) (hc : 0 ≤ cutRow x z) :
-    0 ≤ -(G00 x + h01 x) + (omega3 x - z) * (G11 x + h01 x) := by
-  unfold cutRow at hc
-  nlinarith [mul_nonneg hz (sub_nonneg.2 hM)]
-
-theorem G11_pos' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < G11 x := by
-  have := pd_Q F 0 1 0 (by simp)
-  simp only [Cell1Leaves.Q] at this
-  linarith
-
-/-- **M3 closure.**  `lev16_fail_M3`'s hypotheses plus `h01 <= h12`, `a <= 1`, `0 <= z`,
-the cut, two floors `KA`, `KB`, and the two strict shape inequalities give `False`. -/
-theorem m3_close (F : S0xFac 9 s0x_S24 x) (h : T24.HoleLeaf x F) (hM3 : h02 x < h12 x)
-    (hM3' : h01 x ≤ h12 x)
-    (h01n : 0 ≤ h01 x) (h02n : 0 ≤ h02 x) (hd : oblX0 x 5 ≤ 1) (ha : oblX0 x 4 ≤ 1)
-    (hs : oblX0 x 5 < 1 ∨ 0 < h01 x ∨ 0 < h02 x) (hab : 1 ≤ oblX0 x 4 + oblX2 x 4)
-    (h9pa : Rows9pa x) (h9a : Rows9a x)
-    (harch : oblX6 x 5 * oblX0 x 3 ≤ oblX2 x 5 * (1 - oblX6 x 3))
-    (h346 : oblX6 x 5 * (oblX0 x 4 * oblX2 x 3 - oblX2 x 4 * oblX0 x 3) ≤
-      oblX2 x 5 * ((oblX0 x 3 + oblX2 x 3) * (1 - oblX6 x 4) -
-        (oblX0 x 4 + oblX2 x 4) * (1 - oblX6 x 3)))
-    (h235 : oblX0 x 3 * (1 - oblX2 x 5) - oblX0 x 5 * (1 - oblX2 x 3) ≤ 0 ∨
-      oblX6 x 5 * (oblX0 x 3 * (1 - oblX2 x 5) - oblX0 x 5 * (1 - oblX2 x 3)) ≤
-        oblX2 x 5 * (oblX6 x 3 * (oblX0 x 5 + oblX2 x 5 - 1) -
-          oblX6 x 5 * (oblX0 x 3 + oblX2 x 3 - 1)))
-    {z KA KB : ℝ} (hz : 0 ≤ z) (hcut : 0 ≤ cutRow x z)
-    (hKA : 0 < KA) (hKA1 : KA ≤ oblX6 x 4 * omega3 x)
-    (hKA2 : KA ≤ oblX2 x 4 * (omega3 x * omega4 x + 1))
-    (hKB : 0 < KB) (hKB1 : KB ≤ oblX2 x 5 * omega3 x)
-    (hKB2 : KB ≤ oblX6 x 5 * (omega3 x * omega5 x + 1))
-    (s3 : (oblX2 x 3 + oblX0 x 3 / 4 ) * ((oblX2 x 4 * omega3 x / KA) * (oblX6 x 5 * omega3 x / KB)) <
-      (1 - oblX6 x 3) + oblX0 x 3 * z)
-    (s5 : (oblX2 x 5 + oblX0 x 5 / 4) * ((oblX2 x 4 * omega3 x / KA) * (oblX6 x 5 * omega3 x / KB)) <
-      oblX2 x 5 - oblX0 x 5 * (omega3 x - z)) : False := by
-  have T := T24.M4.type24OfFac F
-  have hC : T24.CbarIn x := h.1
-  obtain ⟨ho3, ho4, ho5, -⟩ := hC
-  have hp : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)
-  have hq : 0 < oblX2 x 3 := T.X2_pos (v := 3) (by decide)
-  have hb : 0 < oblX2 x 4 := T.X2_pos (v := 4) (by decide)
-  have hc : 0 < oblX6 x 4 := T.X6_pos (v := 4) (by decide)
-  have hd0 : 0 < oblX0 x 5 := T.X0_pos (v := 5) (by decide)
-  have he : 0 < oblX2 x 5 := T.X2_pos (v := 5) (by decide)
-  have hf : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
-  have hg00 := G00_pos F
-  have hg11 := G11_pos' F
-  have hg22 := G22_pos F
-  have ho3r : oblX0 x 3 * omega3 x = oblX2 x 3 + oblX6 x 3 - 1 := by
-    unfold omega3; field_simp
-  have ho4r : oblX2 x 4 * omega4 x = oblX0 x 4 + oblX6 x 4 - 1 := by
-    unfold omega4; field_simp
-  have ho5r : oblX6 x 5 * omega5 x = oblX0 x 5 + oblX2 x 5 - 1 := by
-    unfold omega5; field_simp
-  obtain ⟨-, F1p, -, -⟩ := h9pa
-  obtain ⟨-, F1b, -, -⟩ := id h9a
-  have S1 := step1 (g00 := G00 x) (gA := G11 x) (hA := h01 x) (hB := h02 x) (h12 := h12 x)
-    hc hg00.le ha h01n h02n hM3' ho4r hKA1 hKA2 (by linarith [F1p])
-  have S2 := step1 (g00 := G00 x) (gA := G22 x) (hA := h02 x) (hB := h01 x) (h12 := h12 x)
-    (a := oblX0 x 5) (b := oblX6 x 5) (c := oblX2 x 5) (o4 := omega5 x)
-    he hg00.le hd h02n h01n hM3.le ho5r hKB1 hKB2 (by linarith [F1b])
-  have rA0 : 0 ≤ oblX2 x 4 * omega3 x / KA := by positivity
-  have rB0 : 0 ≤ oblX6 x 5 * omega3 x / KB := by positivity
-  have R1 : h12 x ≤ (oblX2 x 4 * omega3 x / KA) * G11 x := by
-    rw [div_mul_eq_mul_div, le_div_iff₀ hKA]; linarith [S1]
-  have R2 : h12 x ≤ (oblX6 x 5 * omega3 x / KB) * G22 x := by
-    rw [div_mul_eq_mul_div, le_div_iff₀ hKB]; linarith [S2]
-  have cut := cut_M3 hz hM3.le hcut
-  have A3 : oblX2 x 3 - oblX0 x 3 * (omega3 x - z) = (1 - oblX6 x 3) + oblX0 x 3 * z := by
-    linear_combination (-1) * ho3r
-  have R0 : 0 ≤ (oblX2 x 4 * omega3 x / KA) * (oblX6 x 5 * omega3 x / KB) := mul_nonneg rA0 rB0
-  have c3 : 0 ≤ (oblX2 x 3 + oblX0 x 3 / 4) * ((oblX2 x 4 * omega3 x / KA) * (oblX6 x 5 * omega3 x / KB)) :=
-    mul_nonneg (by positivity) R0
-  have c5 : 0 ≤ (oblX2 x 5 + oblX0 x 5 / 4) * ((oblX2 x 4 * omega3 x / KA) * (oblX6 x 5 * omega3 x / KB)) :=
-    mul_nonneg (by positivity) R0
-  have B3 := step3 (X := oblX0 x 3) (Y := oblX2 x 3) hg11 hg22 h01n h02n hM3 hp.le hq.le
-    (by rw [A3]; linarith) rA0 R1 R2 cut
-  have B5 := step3 (X := oblX0 x 5) (Y := oblX2 x 5) hg11 hg22 h01n h02n hM3 hd0.le he.le
-    (by linarith) rA0 R1 R2 cut
-  rw [A3] at B3
-  have P3 : 0 < zrow x (oblX0 x 3) (oblX2 x 3) := by
-    unfold zrow
-    have := mul_pos hg11 hg22
-    linarith [mul_pos this (sub_pos.2 s3)]
-  have P5 : 0 < zrow x (oblX0 x 5) (oblX2 x 5) := by
-    unfold zrow
-    have := mul_pos hg11 hg22
-    linarith [mul_pos this (sub_pos.2 s5)]
-  rcases lev16_fail_M3 F h hM3 h01n h02n hd hs hab h9a harch h346 h235 with h1 | h1 <;> linarith
 
 end Minimality.Cell1M3

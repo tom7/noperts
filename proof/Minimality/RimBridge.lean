@@ -65,23 +65,6 @@ theorem rb_inner_cross_self_eq (n m : ℝ³) :
   simp
   ring
 
-theorem lex3_comb {c p0 p1 p2 r0 r1 r2 : ℝ} (hc : 0 < c) (hp : LexPos3 p0 p1 p2)
-    (h0 : 0 ≤ r0) (h1 : 0 ≤ r1) (h2 : 0 ≤ r2) : LexPos3 (c * p0 + r0) (c * p1 + r1) (c * p2 + r2) := by
-  unfold LexPos3 at hp ⊢
-  rcases hp with h | ⟨e0, h | ⟨e1, h⟩⟩
-  · left; nlinarith
-  · rcases h0.lt_or_eq with h0' | h0'
-    · left; rw [e0]; linarith
-    · right; refine ⟨by rw [e0, ← h0']; ring, Or.inl ?_⟩
-      nlinarith
-  · rcases h0.lt_or_eq with h0' | h0'
-    · left; rw [e0]; linarith
-    · right; refine ⟨by rw [e0, ← h0']; ring, ?_⟩
-      rcases h1.lt_or_eq with h1' | h1'
-      · left; rw [e1]; linarith
-      · right; refine ⟨by rw [e1, ← h1']; ring, ?_⟩
-        nlinarith
-
 section Fac
 
 variable {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
@@ -110,77 +93,6 @@ theorem det3_edge (F : S0xFac m S x) {i j : Fin n} {a b : Fin m}
 theorem det3_edge_normals {d na nb : ℝ³} {l : ℝ} (hl : d = l • cross na nb) :
     det3 d na nb = l * ⟪cross na nb, cross na nb⟫ := by
   rw [hl, rb_det3_smul_left, ← rb_inner_cross_self_eq]
-
-/-- Corollary (facing signs): `<N a,w> < 0 < <N b,w>`, `x q` not on both facets, `l < 0`
-(equivalently `det3 (x j - x i) (N a) (N b) < 0`): the rim row is positive. -/
-theorem det3_edge_pos (F : S0xFac m S x) {i j : Fin n} {a b : Fin m}
-    (hia : i ∈ S a) (hib : i ∈ S b) {l : ℝ}
-    (hl : x j - x i = l • cross (F.N a) (F.N b)) (hl0 : l < 0) {q : Fin n}
-    (hq : q ∉ S a ∨ q ∉ S b) {w : ℝ³} (hA : ⟪F.N a, w⟫ < 0) (hB : 0 < ⟪F.N b, w⟫) :
-    0 < det3 (x j - x i) (x q - x i) w := by
-  rw [det3_edge F hia hib hl]
-  have ha := F.le a q
-  have hb := F.le b q
-  have : F.f a (x q) * ⟪F.N b, w⟫ - F.f b (x q) * ⟪F.N a, w⟫ < 0 := by
-    rcases hq with h | h
-    · have := F.neg a q h
-      nlinarith [mul_nonneg (neg_nonneg.mpr hb) (neg_nonneg.mpr hA.le)]
-    · have := F.neg b q h
-      nlinarith [mul_nonneg (neg_nonneg.mpr ha) hB.le]
-  nlinarith
-
-/-- Same with `l > 0`: the rim row is negative (use the reversed edge, or swap `a`, `b`). -/
-theorem det3_edge_neg (F : S0xFac m S x) {i j : Fin n} {a b : Fin m}
-    (hia : i ∈ S a) (hib : i ∈ S b) {l : ℝ}
-    (hl : x j - x i = l • cross (F.N a) (F.N b)) (hl0 : 0 < l) {q : Fin n}
-    (hq : q ∉ S a ∨ q ∉ S b) {w : ℝ³} (hA : ⟪F.N a, w⟫ < 0) (hB : 0 < ⟪F.N b, w⟫) :
-    det3 (x j - x i) (x q - x i) w < 0 := by
-  rw [det3_edge F hia hib hl]
-  have ha := F.le a q
-  have hb := F.le b q
-  have : F.f a (x q) * ⟪F.N b, w⟫ - F.f b (x q) * ⟪F.N a, w⟫ < 0 := by
-    rcases hq with h | h
-    · have := F.neg a q h
-      nlinarith [mul_nonneg (neg_nonneg.mpr hb) (neg_nonneg.mpr hA.le)]
-    · have := F.neg b q h
-      nlinarith [mul_nonneg (neg_nonneg.mpr ha) hB.le]
-  nlinarith
-
-/-- Lex version at three levels `(u₀, v₁, v₂)`: weak facings `<N a,w> ≤ 0 ≤ <N b,w>` at every
-level, and `x q` off facet `a` with `<N b,·>` lex-positive along the levels (or off facet `b`
-with `-<N a,·>` lex-positive); then with `l < 0` the rim row is `LexPos3`. -/
-theorem det3_edge_lex3 (F : S0xFac m S x) {i j : Fin n} {a b : Fin m}
-    (hia : i ∈ S a) (hib : i ∈ S b) {l : ℝ}
-    (hl : x j - x i = l • cross (F.N a) (F.N b)) (hl0 : l < 0) {q : Fin n} {u v₁ v₂ : ℝ³}
-    (hA : ⟪F.N a, u⟫ ≤ 0 ∧ ⟪F.N a, v₁⟫ ≤ 0 ∧ ⟪F.N a, v₂⟫ ≤ 0)
-    (hB : 0 ≤ ⟪F.N b, u⟫ ∧ 0 ≤ ⟪F.N b, v₁⟫ ∧ 0 ≤ ⟪F.N b, v₂⟫)
-    (hq : (q ∉ S a ∧ LexPos3 ⟪F.N b, u⟫ ⟪F.N b, v₁⟫ ⟪F.N b, v₂⟫) ∨
-          (q ∉ S b ∧ LexPos3 (-⟪F.N a, u⟫) (-⟪F.N a, v₁⟫) (-⟪F.N a, v₂⟫))) :
-    LexPos3 (det3 (x j - x i) (x q - x i) u) (det3 (x j - x i) (x q - x i) v₁)
-      (det3 (x j - x i) (x q - x i) v₂) := by
-  simp only [det3_edge F hia hib hl]
-  have ha := F.le a q
-  have hb := F.le b q
-  obtain ⟨hA0, hA1, hA2⟩ := hA
-  obtain ⟨hB0, hB1, hB2⟩ := hB
-  rcases hq with ⟨h, hlex⟩ | ⟨h, hlex⟩
-  · have hf := F.neg a q h
-    have := lex3_comb (c := l * F.f a (x q)) (by nlinarith) hlex
-      (r0 := (-l) * (-F.f b (x q)) * (-⟪F.N a, u⟫))
-      (r1 := (-l) * (-F.f b (x q)) * (-⟪F.N a, v₁⟫))
-      (r2 := (-l) * (-F.f b (x q)) * (-⟪F.N a, v₂⟫))
-      (mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith))
-      (mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith))
-      (mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith))
-    convert this using 2 <;> ring
-  · have hf := F.neg b q h
-    have := lex3_comb (c := l * F.f b (x q)) (by nlinarith) hlex
-      (r0 := (-l) * (-F.f a (x q)) * ⟪F.N b, u⟫) (r1 := (-l) * (-F.f a (x q)) * ⟪F.N b, v₁⟫)
-      (r2 := (-l) * (-F.f a (x q)) * ⟪F.N b, v₂⟫)
-      (mul_nonneg (mul_nonneg (by linarith) (by linarith)) hB0)
-      (mul_nonneg (mul_nonneg (by linarith) (by linarith)) hB1)
-      (mul_nonneg (mul_nonneg (by linarith) (by linarith)) hB2)
-    convert this using 2 <;> ring
 
 end Fac
 

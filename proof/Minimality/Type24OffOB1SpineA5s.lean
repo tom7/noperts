@@ -13,7 +13,6 @@ nopert229 notes/SPINEA5-SPEC.md, sections J0BS3, J0BS3-L.
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -288,7 +287,6 @@ theorem spa5b_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     linear_combination id
   exact spa5r_neg_of_pos_neg (by nlinarith) (mul_neg_of_neg_of_pos hY (mul_pos_of_neg_of_neg hN (by linarith))) key
 
-
 theorem spa5b_N5_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) {a b c1 : ℝ}
@@ -326,7 +324,6 @@ theorem spa5b_N5_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
       (α * ⟪x 4 - x 0, x 2 - x 6⟫ + β * ⟪x 5 - x 0, x 2 - x 6⟫)) * (1 - c1) := by
     linear_combination id
   exact spa5r_N5_sign (by nlinarith) (mul_pos (mul_pos_of_neg_of_neg hY hN) hww) hc1 key
-
 
 theorem spa5b_N2_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
@@ -390,8 +387,6 @@ theorem spa5b_N0_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     linear_combination id
   rw [w4, wB]
   linear_combination (-1 : ℝ) * key
-
-
 
 theorem spa5b_N8 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
@@ -483,7 +478,6 @@ theorem spa5b_frame1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (F.neg 7 0 (by decide)) (F.neg 7 1 (by decide))
     (by linarith) (by linarith) (by linarith)
   exact ⟨sg.1, sg.2.1, sg.2.2.1, sg.2.2.2.1, sg.2.2.2.2.1⟩
-
 
 set_option maxHeartbeats 4000000 in
 /-- **The J0b S3r cell** (`G = <x2 - x6, x3 - x4> < 0`): view `Dm = (MD, w, N3)`, all letters derived (c1 < 1 supplied). -/
@@ -686,28 +680,6 @@ theorem spa5b_S3r {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
       have : x 3 - x 5 = s • (x 4 - x 0) + (t - 1) • (x 5 - x 0) := ey
       rw [this, inner_add_left, real_inner_smul_left, real_inner_smul_left]
     rw [this]; exact mul_neg_of_pos_of_neg hk6 L8
-
-/-- **J0b S3 composer.**  `ResJ0bT` off adjacent S2, gate `G = <x2 - x6, x3 - x4>`: `G < 0` (S3r) is closed by `Dm`
-(all letters derived; `c1 < 1` is a hypothesis); `¬ G < 0` (S3f, including the excluded `G = 0`) uses the SPINEA5R pair
-through the explicit letter hypotheses `hDp`, `hD` (for an arbitrary split `Bq`). -/
-theorem spa5b_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0bT F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (hc1lt : c1 < 1)
-    {lam mu h : ℝ} (hm : 0 ≤ mu) (hm1 : mu ≤ 1)
-    (hX : x 6 - x 0 + lam • (x 2 - x 6) = (1 - mu) • (x 4 - x 0) + mu • (x 5 - x 0) + h • F.N 3)
-    (Bq : Prop)
-    (hDp : ¬ ⟪x 2 - x 6, x 3 - x 4⟫ < 0 → ¬ Bq → LettersDp F (spa5r_MD x (F.N 3)))
-    (hD : ¬ ⟪x 2 - x 6, x 3 - x 4⟫ < 0 → Bq → LettersD F (spa5r_MD x (F.N 3))) : Gen.LexAny F := by
-  obtain ⟨⟨hk, hs1, -, -⟩, hleft⟩ := hT
-  have hmid : J0MidLex x (x 3 - x 4) (x 4 - x 0) := by
-    rcases hleft with h' | ⟨-, -, -, h'⟩
-    · exact absurd h' hn
-    · exact h'
-  by_cases hG : ⟪x 2 - x 6, x 3 - x 4⟫ < 0
-  · exact spa5b_S3r hk hs1 hmid hd hdec ht hx1 hc1lt hm hm1 hX hG
-  · exact spa5r_cover Bq (hDp hG) (hD hG)
 
 /-! Satisfiable instances of the pure lemmas. -/
 example : True := by

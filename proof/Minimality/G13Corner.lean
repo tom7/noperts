@@ -105,32 +105,6 @@ theorem facetCell_of_lex3_neg {F : S0xFac 9 s0x_S24 x} (hFC : ¬ FacetCellF F) (
   facetCell_of_lex3 hFC t (-u) (-v1) (-v2) (by simpa [inner_neg_right] using ht)
     (fun s hs => by simpa [inner_neg_right] using hnb s hs)
 
-/-- **Fact F-N8 (A370).**  The edge-neighbours of facet 8 are `{3, 4, 7}`: if `N3, N4, N7` are lex-negative at a view,
-`N8` cannot be lex-positive. -/
-theorem fN8_lex {F : S0xFac 9 s0x_S24 x} (hFC : ¬ FacetCellF F) (u v1 v2 : ℝ³)
-    (h3 : LexPos3 (-⟪F.N 3, u⟫) (-⟪F.N 3, v1⟫) (-⟪F.N 3, v2⟫))
-    (h4 : LexPos3 (-⟪F.N 4, u⟫) (-⟪F.N 4, v1⟫) (-⟪F.N 4, v2⟫))
-    (h7 : LexPos3 (-⟪F.N 7, u⟫) (-⟪F.N 7, v1⟫) (-⟪F.N 7, v2⟫)) :
-    ¬ LPv u v1 v2 (F.N 8) := by
-  intro h8
-  refine facetCell_of_lex3 hFC 8 u v1 v2 h8 ?_
-  intro s hs
-  have e : Minimality.T24.Z0.nb 8 = {3, 4, 7} := by decide
-  rw [e] at hs
-  simp only [Finset.mem_insert, Finset.mem_singleton] at hs
-  rcases hs with rfl | rfl | rfl <;> assumption
-
-/-- Consequently `N8` is lex-negative (or invisible, impossible for a frame). -/
-theorem fN8_neg {F : S0xFac 9 s0x_S24 x} (hFC : ¬ FacetCellF F) (u v1 v2 : ℝ³)
-    (h3 : LexPos3 (-⟪F.N 3, u⟫) (-⟪F.N 3, v1⟫) (-⟪F.N 3, v2⟫))
-    (h4 : LexPos3 (-⟪F.N 4, u⟫) (-⟪F.N 4, v1⟫) (-⟪F.N 4, v2⟫))
-    (h7 : LexPos3 (-⟪F.N 7, u⟫) (-⟪F.N 7, v1⟫) (-⟪F.N 7, v2⟫)) :
-    LexPos3 (-⟪F.N 8, u⟫) (-⟪F.N 8, v1⟫) (-⟪F.N 8, v2⟫) ∨ ZvA u v1 v2 (F.N 8) := by
-  rcases LPv_trich u v1 v2 (F.N 8) with h | h | h
-  · exact absurd h (fN8_lex hFC u v1 v2 h3 h4 h7)
-  · exact Or.inl (lneg_of_LPv h)
-  · exact Or.inr h
-
 theorem noFC {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) : ¬ FacetCellF F :=
   hCR.2.1.1.2.1
 
@@ -278,10 +252,6 @@ theorem uniP21 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (h10 : f 1 < f 
 theorem uniP34 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h10 : f 1 < f 0) (h21 : f 2 < f 1)
     (h31 : f 3 < f 1) : UniC f :=
   uniC4_of f 0 (by cl) (by cl) (by cl) (by cl)
-
-theorem uniP534 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (h10 : f 1 < f 0) (h21 : f 2 < f 1)
-    (h32 : f 3 < f 2) (h41 : f 4 < f 1) : UniC f :=
-  uniC5_of f 0 (by cl) (by cl) (by cl) (by cl) (by cl)
 
 /-- Rim `0-2-6-4`: `z0 < z2`, `z6 < z2`, `z4 < z0`. -/
 theorem uni0264 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 < f 1) (h21 : f 2 < f 1)
@@ -709,118 +679,6 @@ theorem e_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   obtain ⟨τ, h7', hτ⟩ := ((ev7p_small F h7).and small_pos).exists
   exact flip_pos_close F hCR hτ (Or.inl (neg_pos.2 hN4)) h7' (Or.inl h3) (Or.inl h6) hh3 hh4
 
-/-- Rim `0-2-5-3-4` at the flipped view: `N6` lex-negative, `N8` lex-negative, `N3` lex-positive, `h5 < 1`. -/
-theorem f_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) {τ : ℝ} (hτ : 0 < τ)
-    (hN4 : LexPos3 (-⟪F.N 4, V012 x⟫) (-⟪F.N 4, v1p F τ⟫) (-⟪F.N 4, v2p F τ⟫))
-    (hN6 : LexPos3 (-⟪F.N 6, V012 x⟫) (-⟪F.N 6, v1p F τ⟫) (-⟪F.N 6, v2p F τ⟫))
-    (hN8 : LexPos3 (-⟪F.N 8, V012 x⟫) (-⟪F.N 8, v1p F τ⟫) (-⟪F.N 8, v2p F τ⟫))
-    (hN3 : LexPos3 ⟪F.N 3, V012 x⟫ ⟪F.N 3, v1p F τ⟫ ⟪F.N 3, v2p F τ⟫)
-    (hh4 : h012 x 4 < 1) (hh5 : h012 x 5 < 1) : IsRupert (univ.image x) := by
-  have hch := chamber24_of_hole hCR
-  obtain ⟨hO, _⟩ := hCR
-  have B := base_of_ob1 F hO
-  have hMne := B.hMpos.ne'
-  have hfr := fr_of_chamber hch
-  have hL2 := l2_strict F hMne hch hfr
-  have hd := kit_det_p F B hτ
-  set zz : Fin 7 → Lex (ℝ × Lex (ℝ × ℝ)) := fun i => zl (V012 x) (v1p F τ) (v2p F τ) (x i) with hzz
-  have o20 : zz 2 < zz 0 := kit_o20p F B τ
-  have o52 : zz 5 < zz 2 := zl_lt_of_h B.hMpos _ _ (by rw [B.hh2]; exact hh5)
-  have o42 : zz 4 < zz 2 := zl_lt_of_h B.hMpos _ _ (by rw [B.hh2]; exact hh4)
-  have o35 : zz 3 < zz 5 := by
-    rcases hL2 with h | h
-    · rw [B.hh2] at h; linarith
-    · exact zl_lt_of_h B.hMpos _ _ h
-  exact v012_rim534 F _ _ _ B.hVne (kit_N0_p F B hτ) hN6 hN8 hN4 (Or.inl B.hf2) hN3
-    (uniP534 (fun i : ZMod 5 => zz ((![0, 2, 5, 3, 4] : ZMod 5 → Fin 7) i)) o20 o52 o35 o42)
-
-/-- **(f)** `N7`-free: `N3.V > 0`, `N8.V < 0`, `N6.V = 0`, `h5 < 1`: flipped view, small `τ`. -/
-theorem f_close_small (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1) (h3 : 0 < ⟪F.N 3, V012 x⟫)
-    (h8 : ⟪F.N 8, V012 x⟫ < 0) (h6 : ⟪F.N 6, V012 x⟫ = 0) (hh5 : h012 x 5 < 1) :
-    IsRupert (univ.image x) := by
-  have e := ev_small_neg (a := -⟪F.N 6, x 2 - x 0⟫) (b := ⟪F.N 6, -F.N 0⟫) (by linarith [np6 F])
-  obtain ⟨τ, he, hτ⟩ := (e.and small_pos).exists
-  exact f_close F hCR hτ (Or.inl (neg_pos.2 hN4))
-    (Or.inr ⟨by rw [h6]; simp, Or.inl (by rw [inner_v1p]; linarith)⟩) (Or.inl (neg_pos.2 h8))
-    (Or.inl h3) hh4 hh5
-
 /-! ### 10. The narrowed corner -/
-
-/-- **`B1LCorner2`: what A370 and this file leave open** in `BoxL1b`.
-(i) `h4 = 1`; or (ii) `N4.V < 0`, `N7.V = 0`, `⟨N7,-N0⟩ ≥ 0`, `N3.V ≥ 0`, and either `N3.V = 0`, `N8.V = 0`,
-or `N8.V < 0` with (`N6.V > 0`, `h3 ≥ 1`) or (`N6.V = 0`, `h5 ≥ 1`). -/
-def B1LCorner2 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  h012 x 4 = 1 ∨
-    (⟪F.N 4, V012 x⟫ < 0 ∧ ⟪F.N 7, V012 x⟫ = 0 ∧ 0 ≤ ⟪F.N 7, -F.N 0⟫ ∧ 0 ≤ ⟪F.N 3, V012 x⟫ ∧
-      (⟪F.N 3, V012 x⟫ = 0 ∨ ⟪F.N 8, V012 x⟫ = 0 ∨
-        (⟪F.N 8, V012 x⟫ < 0 ∧
-          ((0 < ⟪F.N 6, V012 x⟫ ∧ 1 ≤ h012 x 3) ∨ (⟪F.N 6, V012 x⟫ = 0 ∧ 1 ≤ h012 x 5)))))
-
-theorem b1l_closed2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL1b : BoxL1b x F) (hc : ¬ B1LCorner2 x F) : IsRupert (univ.image x) := by
-  obtain ⟨⟨hN4le, hN7le⟩, hnot⟩ := hL1b
-  have h4le := h4_le_one F hCR hnot
-  have hh4 : h012 x 4 < 1 := lt_of_le_of_ne h4le (fun h => hc (Or.inl h))
-  rcases hN4le.lt_or_eq with hN4 | hN4
-  · rcases hN7le.lt_or_eq with hN7 | hN7
-    · exact corner_k7_closed F hCR hN4 hh4 (Or.inl hN7)
-    · rcases lt_or_ge ⟪F.N 7, -F.N 0⟫ 0 with hb7 | hb7
-      · exact corner_k7_closed F hCR hN4 hh4 (Or.inr ⟨hN7, hb7⟩)
-      · have hres : (⟪F.N 3, V012 x⟫ = 0 ∨ ⟪F.N 8, V012 x⟫ = 0 ∨
-            (⟪F.N 8, V012 x⟫ < 0 ∧
-              ((0 < ⟪F.N 6, V012 x⟫ ∧ 1 ≤ h012 x 3) ∨ (⟪F.N 6, V012 x⟫ = 0 ∧ 1 ≤ h012 x 5)))) →
-            0 ≤ ⟪F.N 3, V012 x⟫ → False := fun hr h3 => hc (Or.inr ⟨hN4, hN7, hb7, h3, hr⟩)
-        rcases lt_trichotomy ⟪F.N 3, V012 x⟫ 0 with h3 | h3 | h3
-        · exact b_close F hCR hN7 h3
-        · exact (hres (Or.inl h3) h3.ge).elim
-        · rcases lt_trichotomy ⟪F.N 8, V012 x⟫ 0 with h8 | h8 | h8
-          · rcases lt_trichotomy ⟪F.N 6, V012 x⟫ 0 with h6 | h6 | h6
-            · exact d_close F hCR hN7 hb7 h6 h8
-            · by_cases h5 : h012 x 5 < 1
-              · exact f_close_small F hCR hN4 hh4 h3 h8 h6 h5
-              · exact (hres (Or.inr (Or.inr ⟨h8, Or.inr ⟨h6, not_lt.1 h5⟩⟩)) h3.le).elim
-            · by_cases h31 : h012 x 3 < 1
-              · exact e_close F hCR hN4 hh4 hN7 h3 h6 h31
-              · exact (hres (Or.inr (Or.inr ⟨h8, Or.inl ⟨h6, not_lt.1 h31⟩⟩)) h3.le).elim
-          · exact (hres (Or.inr (Or.inl h8)) h3.le).elim
-          · exact c_close F hCR hN4 hh4 hN7 hb7 h3 h8
-  · exact case2C F hCR hN4 hN7le hh4
-
-/-- **Open corner (left), narrowed.** -/
-def G13TieB1L_open2 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    BoxL1b x F → (H3_num x ≤ 0 ∨ H4_num x ≤ 0) → LC012Tie x F → B1LCorner2 x F →
-    G13b1 (x ∘ pi24) (sym24 F)
-
-/-- **Open corner (right, mirror), narrowed.** -/
-def G13TieB1R_open2 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    BoxR1b x F → (H3_num (x ∘ pi24) ≤ 0 ∨ H4_num (x ∘ pi24) ≤ 0) →
-    LC012Tie (x ∘ pi24) (sym24 F) → B1LCorner2 (x ∘ pi24) (sym24 F) → G13b1 x F
-
-theorem g13TieB1L_of_open2 (h : G13TieB1L_open2) : Minimality.G13Tie.G13TieB1L := by
-  intro x F s t hh hbox hH ht
-  by_cases hc : B1LCorner2 x F
-  · exact h x F s t hh hbox hH ht hc
-  · exact (hh.1.2.2.2.2.2.2.2 (Or.inl (b1l_closed2 F hh.1 hbox hc))).elim
-
-theorem g13TieB1R_of_open2 (h : G13TieB1R_open2) : Minimality.G13Tie.G13TieB1R := by
-  intro x F s t hh hbox hH ht
-  by_cases hc : B1LCorner2 (x ∘ pi24) (sym24 F)
-  · exact h x F s t hh hbox hH ht hc
-  · have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
-    exact (hR (isRupert_of_comp_pi24 (b1l_closed2 (sym24 F) (coreRest_mirror hh.1 hR) hbox hc))).elim
-
-/-- **Assembly 4.**  `ChainTailG13_leaf2` from `hP`, `hP'` and the two narrowed `B1` corner Props. -/
-theorem chainTailG13_leaf2_of_props4
-    (hP : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-      G13b1 x F → (LC012Fail x F ∨ LC012Tie x F) → G13Props x F)
-    (hP' : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-      G13b1 (x ∘ pi24) (sym24 F) → (LC012Fail (x ∘ pi24) (sym24 F) ∨ LC012Tie (x ∘ pi24) (sym24 F)) →
-      G13Props (x ∘ pi24) (sym24 F))
-    (hL : G13TieB1L_open2) (hR : G13TieB1R_open2) : ChainTailG13_leaf2 :=
-  chainTailG13_leaf2_of_props2 hP hP' g13TieC_proof g13TieC'_proof (g13TieB1L_of_open2 hL)
-    (g13TieB1R_of_open2 hR)
 
 end Minimality.G13CornerProof

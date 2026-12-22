@@ -45,30 +45,6 @@ lemma sqrt_bound_a64 {y : ℝ} (hy1 : 1 ≤ y) (hy2 : y ≤ (29 : ℝ) / 10) :
     Real.sq_sqrt hl_nn
   nlinarith only [hsq, hs_sq, Real.sqrt_nonneg (1 - y / ((297 : ℝ) / 100)), hr_nn]
 
-/-- **`a64_gap`** (`A193` §2c `(23)`): strict needle gap on `1 ≤ y ≤ 2.9`. -/
-theorem a64_gap {y K1 d0 : ℝ}
-    (hy1 : 1 ≤ y) (hy2 : y ≤ (29 : ℝ) / 10)
-    (hK1_lo : 1 ≤ K1)
-    (hcase : (K1 = 1 ∧ d0 = (18 : ℝ) / 100) ∨
-             (K1 ≤ (1016 : ℝ) / 1000 ∧ d0 = (5 : ℝ) / 1000)) :
-    K1 * √(1 - y / ((297 : ℝ) / 100)) +
-      (107 : ℝ) / 800 * ((K1 + (83 : ℝ) / 1000) * (y + (33 : ℝ) / 1000) + d0) < 1 := by
-  have hsb := sqrt_bound_a64 hy1 hy2
-  have hK1_pos : 0 < K1 := by linarith only [hK1_lo]
-  have h1 : K1 * √(1 - y / ((297 : ℝ) / 100)) ≤
-      K1 * ((815 : ℝ) / 1000 - (20 : ℝ) / 100 * (y - 1)) :=
-    mul_le_mul_of_nonneg_left hsb hK1_pos.le
-  rcases hcase with ⟨rfl, rfl⟩ | ⟨hK1_hi, rfl⟩
-  · nlinarith only [h1, hy1]
-  · have hdec : (107 : ℝ) / 800 * (K1 + (83 : ℝ) / 1000) < (20 : ℝ) / 100 * K1 := by
-      nlinarith only [hK1_lo, hK1_hi]
-    have hy_term : ((107 : ℝ) / 800 * (K1 + (83 : ℝ) / 1000) - (20 : ℝ) / 100 * K1) * (y - 1) ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg (by linarith only [hdec]) (by linarith only [hy1])
-    have h_at1 : K1 * ((815 : ℝ) / 1000) +
-        (107 : ℝ) / 800 * ((K1 + (83 : ℝ) / 1000) * (1033 : ℝ) / 1000 + (5 : ℝ) / 1000) < 1 := by
-      nlinarith only [hK1_hi]
-    nlinarith only [h1, hy_term, h_at1]
-
 /-- **`a64_basic`** (`A193` §1a `(6)–(9)`): basic Gram estimates in the `(s - 1)`-rescaled frame. -/
 theorem a64_basic {a b h c e k s t nu v w x_ N D L : ℝ}
     (ha : 0 < a) (hb : 0 < b) (he : 0 < e) (hh : 0 < h) (hk : 0 < k)
@@ -724,16 +700,6 @@ lemma a64_gap_1084 {y K1 d0 : ℝ}
         (99 : ℝ) / 100 := by
       nlinarith only [hK1_hi]
     nlinarith only [h1, hy_term, h_at1]
-
-/-- **`WallA64LtN`** (`HT498a`, `k < 1` half): on the main side, off ties, `k < 1 → a < 64`. -/
-def WallA64LtN {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
-  1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
-  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  N.t * -N.a2 ≠ N.s * -N.b2 →
-  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-  N.h2 < 1 →
-    -N.a0 < 64
 
 /-- **`WallA64N`** (`HT498a`, full `A193` §1–§2): on the main side, off ties, `a < 64`. -/
 def WallA64N {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
@@ -1892,31 +1858,6 @@ private theorem wallA64_core {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (
       hw_64 hw_pos hD_lb hNn_pos rfl hfar_ge_sc
     exact close hR_lt (fun _ => hkR_lt_u1) hC_lt
       k ((5 : ℝ) / 1000) (max_eq_right hk1).symm hexc (Or.inr ⟨hk_lt.le, rfl⟩)
-
-/-- **`wallA64Lt_of`** (`HT498a`, `k < 1` half — needs NO `WallAKN`). -/
-theorem wallA64Lt_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsN N)
-    (hδ_of : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        0 < 1 - N.b0 - (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2)
-    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
-          (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0))
-    (hE01 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        (1 - N.t) * -N.a0 ≤ N.s * (N.b0 + N.h0)) :
-    WallA64LtN N := by
-  intro hs hq hJ htcse hm1ne hk1
-  by_contra hge
-  push Not at hge
-  exact wallA64_core N hN hD ht hMH hA hOS hGN hCR hs hq hJ htcse hm1ne
-    (hδ_of hs hq hJ htcse hm1ne) (hK2S hs hq hJ htcse hm1ne) (hE01 hs hq hJ htcse hm1ne)
-    (Or.inl hk1) hge
 
 /-- **`wallA64_of`** (`HT498a`, full `A193` §1–§2): on the main side, off ties, `-N.a0 < 64`. -/
 theorem wallA64_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)

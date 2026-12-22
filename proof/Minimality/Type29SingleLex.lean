@@ -19,10 +19,6 @@ open Minimality Minimality.H21 Minimality.SVC Minimality.SVCC
 
 namespace Minimality.PL29
 
-/-- Injectivity of vertices in `NF29`, derived from `N.facets` (`s0x_S29`) via `inj29`. -/
-theorem inj29_of_NF29 {x : Fin 7 → ℝ³} (N : NF29 x) : Function.Injective x :=
-  inj29 (s0x_fac29 N.facets)
-
 private theorem hR_two_lex {m n p : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
     (F : S0xFac m S x) (sw : Fin m → SignType) (R : List (SVC.Rim m p))
     (w : ℝ³) (hw : w ≠ 0)
@@ -45,7 +41,6 @@ private theorem hR_two_lex {m n p : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin
     exact hsd1 hs.symm
   obtain ⟨d2, hdet⟩ := exists_det3_ne_zero_of_orth hw hnw hnd
   exact ⟨d1, d2, hd1, hdet⟩
-
 
 def e01_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4)]
 
@@ -83,7 +78,6 @@ theorem lexAny_e01_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     simp only [A_D, List.mem_singleton] at hs
     subst hs
     exact depA F hS
-
 
 theorem lexAny29_K1a_e01_lex {x : Fin 7 → ℝ³} (N : NF29 x) (ha2 : N.a2 < 0)
     (h234 : ⟪(s0x_fac29 N.facets).N 6, x 0 - x 1⟫ < 0)
@@ -134,7 +128,6 @@ theorem lexAny_e24_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     subst hs
     exact depB F hS
 
-
 theorem lexAny29_K1a_e24_lex {x : Fin 7 → ℝ³} (N : NF29 x) (hb0 : 0 < N.b0)
     (h015 : ⟪(s0x_fac29 N.facets).N 1, x 2 - x 4⟫ < 0)
     (h035 : ⟪(s0x_fac29 N.facets).N 3, x 2 - x 4⟫ < 0)
@@ -181,8 +174,6 @@ theorem lexAny_e05b_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   simp only [e05b_D, List.mem_cons, List.not_mem_nil, or_false] at hs
   subst hs
   exact e05b_dep0 F hS0
-
-
 
 theorem lexAny29_K1b_e05_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : 0 < N.a2)
@@ -232,8 +223,6 @@ theorem lexAny_e12b_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   subst hs
   exact e12b_dep0 F hS0
 
-
-
 theorem lexAny29_K1b_e12_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : N.b0 < 0)
     (h2 : 0 < ⟪(s0x_fac29 N.facets).N 3, x 1 - x 2⟫)
@@ -281,8 +270,6 @@ theorem lexAny_e02a_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   simp only [e02a_D, List.mem_cons, List.not_mem_nil, or_false] at hs
   subst hs
   exact e02a_dep0 F hS0
-
-
 
 theorem lexAny29_K1a_e02_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : 0 < N.b0)
@@ -339,8 +326,6 @@ theorem lexAny_e15a_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   · exact e15a_dep3 F
   · exact e15a_dep4 F
 
-
-
 theorem lexAny29_K1a_e15_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : N.V < 0)
     (h2 : ⟪(s0x_fac29 N.facets).N 2, x 1 - x 5⟫ < 0)
@@ -395,8 +380,6 @@ theorem lexAny_e15a2_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   · exact e15a2_dep3 F
   · exact e15a2_dep4 F
 
-
-
 theorem lexAny29_K1a_e15_2_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : 0 < N.b0)
     (h2 : 0 < ⟪(s0x_fac29 N.facets).N 2, x 1 - x 5⟫)
@@ -444,8 +427,6 @@ theorem lexAny_e02b_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   simp only [e02b_D, List.mem_cons, List.not_mem_nil, or_false] at hs
   subst hs
   exact e02b_dep0 F hS0
-
-
 
 theorem lexAny29_K1b_e02_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : 0 < N.a2)
@@ -502,8 +483,6 @@ theorem lexAny_e14b_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   · exact e14b_dep3 F
   · exact e14b_dep4 F
 
-
-
 theorem lexAny29_K1b_e14_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : 0 < N.V)
     (h2 : ⟪(s0x_fac29 N.facets).N 2, x 1 - x 4⟫ < 0)
@@ -558,8 +537,6 @@ theorem lexAny_e14b2_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   · exact e14b2_dep3 F
   · exact e14b2_dep4 F
 
-
-
 theorem lexAny29_K1b_e14_2_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : 0 < N.a2)
     (h2 : 0 < ⟪(s0x_fac29 N.facets).N 2, x 1 - x 4⟫)
@@ -613,8 +590,6 @@ theorem lexAny_e15a3_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   · exact e15a3_dep2 F
   · exact e15a3_dep3 F
   · exact e15a3_dep4 F
-
-
 
 theorem lexAny29_K1a_e15_3_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : 0 < N.b0)
@@ -671,8 +646,6 @@ theorem lexAny_e14b3_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   · exact e14b3_dep3 F
   · exact e14b3_dep4 F
 
-
-
 theorem lexAny29_K1b_e14_3_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : 0 < N.a2)
     (h2 : 0 < ⟪(s0x_fac29 N.facets).N 2, x 1 - x 4⟫)
@@ -723,8 +696,6 @@ theorem lexAny_e24a2_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   simp only [e24a2_D, List.mem_cons, List.not_mem_nil, or_false] at hs
   subst hs
   exact e24a2_dep0 F hS0
-
-
 
 theorem lexAny29_K1a_e24_2_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : N.a2 < 0)
@@ -777,8 +748,6 @@ theorem lexAny_e05b2_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   subst hs
   exact e05b2_dep0 F hS0
 
-
-
 theorem lexAny29_K1b_e05_2_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : N.b0 < 0)
     (h2 : 0 < ⟪(s0x_fac29 N.facets).N 4, x 0 - x 5⟫)
@@ -828,8 +797,6 @@ theorem lexAny_e03a_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   subst hs
   exact e03a_dep0 F hS0
 
-
-
 theorem lexAny29_K1a_e03_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : N.a2 < 0)
     (h2 : ⟪(s0x_fac29 N.facets).N 4, x 0 - x 3⟫ < 0)
@@ -877,8 +844,6 @@ theorem lexAny_e23b_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   simp only [e23b_D, List.mem_cons, List.not_mem_nil, or_false] at hs
   subst hs
   exact e23b_dep0 F hS0
-
-
 
 theorem lexAny29_K1b_e23_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : N.b0 < 0)
@@ -931,8 +896,6 @@ theorem lexAny_l1456x234_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   · exact l1456x234_dep0 F
   · exact l1456x234_dep1 F
   · exact l1456x234_dep2 F
-
-
 
 theorem lexAny29_l1456x234_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : ⟪(s0x_fac29 N.facets).N 1, lv29 N 5 6⟫ < 0)
@@ -987,8 +950,6 @@ theorem lexAny_l035x1456_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   · exact l035x1456_dep0 F
   · exact l035x1456_dep1 F
   · exact l035x1456_dep2 F
-
-
 
 theorem lexAny29_l035x1456_lex {x : Fin 7 → ℝ³} (N : NF29 x)
     (h1 : ⟪(s0x_fac29 N.facets).N 1, lv29 N 3 5⟫ < 0)

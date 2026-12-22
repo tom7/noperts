@@ -462,36 +462,6 @@ theorem windowChain_gen {x : Fin 7 → ℝ³} {b c q : Fin 7} (hd : ∀ t, wpVie
       exact l1_interp htl3 ht3h (lt_of_le_of_ne hlam.1 nql) hpat.1
   exact wpChain_of_pos h02 hslope l1 l2
 
-/-- **(L2) from its closed form** (Theorem 20.4″): with `h_ab < g_b`,
-`(g_a g_b − h_ab²)(1 − a − b') − c' [h_ac (g_b − h_ab) + h_bc (g_a − h_ab)] > 0` is
-`(g_b − h_ab) ℓ2(t3) > 0`, so `z0 > z_q` at the view `t3` where `z0 = z_b`. -/
-theorem wpL2_of_poly {x : Fin 7 → ℝ³} {b c q : Fin 7} {aq bq cq : ℝ}
-    (hq : x q = x 1 + aq • (x 0 - x 1) + bq • (x b - x 1) + cq • (x c - x 1))
-    (hslope : ⟪x 0 - x 1, x b - x 1⟫ < ⟪x b - x 1, x b - x 1⟫)
-    (hP : 0 < (⟪x 0 - x 1, x 0 - x 1⟫ * ⟪x b - x 1, x b - x 1⟫ - ⟪x 0 - x 1, x b - x 1⟫ ^ 2) *
-        (1 - aq - bq) - cq * (⟪x 0 - x 1, x c - x 1⟫ *
-          (⟪x b - x 1, x b - x 1⟫ - ⟪x 0 - x 1, x b - x 1⟫) +
-        ⟪x b - x 1, x c - x 1⟫ * (⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x b - x 1⟫))) :
-    WPL2At x b q := by
-  intro t ht
-  have k2 := wp_l2 hq t
-  have k3 := wp_l3 x b t
-  rw [ht, sub_self] at k3
-  simp only [Lambda.l2] at k2
-  simp only [Lambda.l3] at k3
-  set ga := ⟪x 0 - x 1, x 0 - x 1⟫
-  set gb := ⟪x b - x 1, x b - x 1⟫
-  set hab := ⟪x 0 - x 1, x b - x 1⟫
-  set hac := ⟪x 0 - x 1, x c - x 1⟫
-  set hbc := ⟪x b - x 1, x c - x 1⟫
-  have key : (gb - hab) * ((1 - aq) * (ga + t * hab) - bq * (hab + t * gb) - cq * (hac + t * hbc)) =
-      (ga * gb - hab ^ 2) * (1 - aq - bq) - cq * (hac * (gb - hab) + hbc * (ga - hab)) := by
-    linear_combination ((1 - aq) * hab - bq * gb - cq * hbc) * k3.symm
-  have hpos : 0 < (1 - aq) * (ga + t * hab) - bq * (hab + t * gb) - cq * (hac + t * hbc) := by
-    by_contra hn; push Not at hn
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos (sub_pos.mpr hslope).le hn]
-  linarith
-
 /-! ### Rupert forms -/
 
 /-- **The data of the window chain on one arc, without `a + b' < 1` and without (L)**: the face
@@ -591,39 +561,6 @@ theorem isRupert_chainData6 {x : Fin 7 → ℝ³} (T : Type24 x)
   · exact D.testL.isRupert h
   · exact isRupert_wp6 T ht hI hC
 
-/-- **Theorem 20.4″ on arc 2 (the chain without `r4 > 1`), Rupert form.**  With the chain data,
-`c4 ≤ 1` or (H⁺), (S), and (L2) in closed form
-`(g_a g_b − h_ab²)(1 − a4 − b4) − c4 [h_ac (g_b − h_ab) + h_bc (g_a − h_ab)] > 0`, `K` is Rupert;
-`a4 + b4 < 1` is not needed. -/
-theorem isRupert_chainData2_L2 {x : Fin 7 → ℝ³} (T : Type24 x)
-    (D : ChainData x 2 6 4 5 (oblX0 x) (oblX2 x) (oblX6 x)) (hL : oblX6 x 4 ≤ 1 ∨ D.HPlus)
-    (hSl : ⟪x 6 - x 1, wpView x 2 D.tl⟫ ≤ 0) (hSh : ⟪x 6 - x 1, wpView x 2 D.th⟫ ≤ 0)
-    (hslope : ⟪x 0 - x 1, x 2 - x 1⟫ < ⟪x 2 - x 1, x 2 - x 1⟫)
-    (hL2 : 0 < (⟪x 0 - x 1, x 0 - x 1⟫ * ⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 0 - x 1, x 2 - x 1⟫ ^ 2) *
-        (1 - oblX0 x 4 - oblX2 x 4) - oblX6 x 4 * (⟪x 0 - x 1, x 6 - x 1⟫ *
-          (⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 0 - x 1, x 2 - x 1⟫) +
-        ⟪x 2 - x 1, x 6 - x 1⟫ * (⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 2 - x 1⟫))) :
-    IsRupert (univ.image x) := by
-  refine isRupert_chainData2 T D hSl hSh hslope (Or.inr (wpL2_of_poly (T.rep 4) hslope hL2)) ?_
-  rcases hL with h | h
-  · exact Or.inl h
-  · exact Or.inr (Or.inr (Or.inl h))
-
-/-- **Theorem 20.4″ on arc 6, Rupert form** (the mirror: (L2) with `a5, c5, b5` and `b ↔ c`). -/
-theorem isRupert_chainData6_L2 {x : Fin 7 → ℝ³} (T : Type24 x)
-    (D : ChainData x 6 2 5 4 (oblX0 x) (oblX6 x) (oblX2 x)) (hL : oblX2 x 5 ≤ 1 ∨ D.HPlus)
-    (hSl : ⟪x 2 - x 1, wpView x 6 D.tl⟫ ≤ 0) (hSh : ⟪x 2 - x 1, wpView x 6 D.th⟫ ≤ 0)
-    (hslope : ⟪x 0 - x 1, x 6 - x 1⟫ < ⟪x 6 - x 1, x 6 - x 1⟫)
-    (hL2 : 0 < (⟪x 0 - x 1, x 0 - x 1⟫ * ⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ ^ 2) *
-        (1 - oblX0 x 5 - oblX6 x 5) - oblX2 x 5 * (⟪x 0 - x 1, x 2 - x 1⟫ *
-          (⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫) +
-        ⟪x 6 - x 1, x 2 - x 1⟫ * (⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫))) :
-    IsRupert (univ.image x) := by
-  refine isRupert_chainData6 T D hSl hSh hslope (Or.inr (wpL2_of_poly (T.rep062 5) hslope hL2)) ?_
-  rcases hL with h | h
-  · exact Or.inl h
-  · exact Or.inr (Or.inr (Or.inl h))
-
 /-- **The window chain with (Λ) (Corollary 20.11)**: the chain data with `τ_h = T′` of rim
 `(0, b, c, q)` (`T′(2,6) = 012/236` with rim `(0, 2, 6, 4)` on arc 2), `a + b' < 1 < c'`, and
 (Λ) `b'(c' − 1)(t_h − t_l) ≤ (a + b' + c' − 1)(a t_l − b')`.  All X-only. -/
@@ -679,30 +616,6 @@ theorem isRupert_windowChainΛ_octant {x : Fin 7 → ℝ³} (T : Type24 x)
       nlinarith [mul_nonpos_of_nonneg_of_nonpos ht hbc]
     exact isRupert_windowChainΛ6 T W (hS _ (by linarith [W.hlo, W.hlol]))
       (hS _ (by linarith [W.hlo, W.hloh])) (by linarith) (by rw [c2]; exact hbc)
-
-/-- **Theorem 20.9′ (a uniform statement from side-safety).**  Let `K` be type 24 with each
-cosine at `1` seen on a safe side by a cap edge (`Type24.SideCovered`, Theorem 20.8′) and the
-window chain on arc 2 or on arc 6, with `c4 ≤ 1` or (H⁺) (`WindowChain`) or with (Λ)
-(`WindowChainΛ`, Corollary 20.11).  Then `K` is Rupert, whatever its face angles and edge
-lengths at `1`: if some face angle at `1` is acute, by Theorem 20.8′; otherwise on the closed
-obtuse octant by Corollaries 20.5 and 20.11.  The exclusions (ties of the items, horizontal
-double normals) are carried by the data. -/
-theorem isRupert_type24_uniform_side {x : Fin 7 → ℝ³} (T : Type24 x)
-    (hside : Type24.SideCovered x)
-    (hW : Nonempty (WindowChain x 2 6 4 5 (oblX0 x) (oblX2 x) (oblX6 x)) ∨
-      Nonempty (WindowChain x 6 2 5 4 (oblX0 x) (oblX6 x) (oblX2 x)) ∨
-      Nonempty (WindowChainΛ x 2 6 4 5 (oblX0 x) (oblX2 x) (oblX6 x)) ∨
-      Nonempty (WindowChainΛ x 6 2 5 4 (oblX0 x) (oblX6 x) (oblX2 x))) :
-    IsRupert (univ.image x) := by
-  by_cases h : 0 < ⟪x 0 - x 1, x 2 - x 1⟫ ∨ 0 < ⟪x 0 - x 1, x 6 - x 1⟫ ∨
-      0 < ⟪x 2 - x 1, x 6 - x 1⟫
-  · exact isRupert_type24_side_safe T hside h
-  · simp only [not_or, not_lt] at h
-    rcases hW with hW | hW | hW | hW
-    · exact isRupert_windowChain_octant T (Or.inl hW) h.1 h.2.1 h.2.2
-    · exact isRupert_windowChain_octant T (Or.inr hW) h.1 h.2.1 h.2.2
-    · exact isRupert_windowChainΛ_octant T (Or.inl hW) h.1 h.2.1 h.2.2
-    · exact isRupert_windowChainΛ_octant T (Or.inr hW) h.1 h.2.1 h.2.2
 
 end Minimality
 

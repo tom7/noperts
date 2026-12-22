@@ -337,77 +337,6 @@ theorem q45_res (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX
 
 /-! ### The residue lies in the old special set; the new open Prop -/
 
-/-- `Q45ResW` lies in walls ∨ `Q45Special'` (so `OpenSpecialR` is weaker than `OpenSpecialW`). -/
-theorem q45ResW_special {F : S0xFac 9 s0x_S24 x} (h : Q45ResW F) :
-    (oblX0 x 4 = 1 ∨ oblX0 x 5 = 1) ∨ Q45Special' F := by
-  obtain ⟨s, t, -, -, -, -, h⟩ := h
-  rcases h with hw | ⟨-, -, -, hl, ht⟩ | ⟨-, -, -, hL⟩ | ⟨-, -, -, hL⟩ | ⟨-, -, -, hl, ht⟩ | ⟨-, -, -, hL⟩ |
-      ⟨-, hL⟩ | ⟨-, -, -, hl, ht⟩ | ⟨-, -, -, hL⟩ | ⟨-, -, -, hL⟩ | ⟨-, -, -, hl, ht⟩ | ⟨-, -, -, hL⟩
-  · left
-    rcases hw with ⟨-, -, h⟩ | ⟨-, -, h⟩ | ⟨-, h⟩ | ⟨h, -⟩
-    exacts [Or.inr h, Or.inl h, h, Or.inl h]
-  · exact Or.inr (Or.inl ⟨hl, Or.inl ht⟩)
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by
-      rcases hL with h | h | h | h
-      exacts [Or.inl h, Or.inr (Or.inr (Or.inl h)), Or.inr (Or.inr (Or.inr (Or.inl h))),
-        Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))]))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by
-      rcases hL with h | h | h
-      exacts [Or.inl h, Or.inr (Or.inl h), Or.inr (Or.inr (Or.inl h))]))))))
-  · exact Or.inr (Or.inr (Or.inl ⟨hl, Or.inl ht⟩))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by
-      rcases hL with h | h | h
-      exacts [Or.inl h, Or.inr (Or.inl h), Or.inr (Or.inr (Or.inr (Or.inl h)))]))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by
-      rcases hL with h | h | h
-      exacts [Or.inl h, Or.inr (Or.inl h), Or.inr (Or.inr (Or.inl h))]))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hl, Or.inl ht⟩)))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by
-      rcases hL with h | h | h | h
-      exacts [Or.inr (Or.inl h), Or.inr (Or.inr (Or.inl h)), Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))),
-        Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))]))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by
-      rcases hL with h | h | h
-      exacts [Or.inl h, Or.inr (Or.inl h), Or.inr (Or.inr (Or.inl h))]))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hl, Or.inl ht⟩))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by
-      rcases hL with h | h | h
-      exacts [Or.inl h, Or.inr (Or.inl h), Or.inr (Or.inr (Or.inr (Or.inr h)))]))))))
-
-/-- [OPEN] **The special piece, branch-tagged**: off `OB1`, on the corner `a4, a5 ≥ 1` with the four frame
-brackets, on the Q45 residue `Q45ResW` (walls only where the branch sign fails; codim-2 corner ties; the codim-1
-face-chord loci S3 / S4J0 / S2J0 of the `J0` branches), `HoleFull` fails. -/
-def OpenSpecialR : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResW F → ¬ HoleFull x F
-
-/-- [PROVED] `OpenSpecialW → OpenSpecialR` (`q45ResW_special`). -/
-theorem openSpecialR_of_openSpecialW (h : OpenSpecialW) : OpenSpecialR :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr => h x F hO h4 h5 b1 b2 b3 b4 (q45ResW_special hr)
-
-/-- Every `Hole24` point off `OB1` meets the hypotheses of `OpenSpecialR`. -/
-theorem hole24_offOB1_R {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialR) : False := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_res F h4 h5 with hL | hA | hr
-  · exact hF.1.2.2.2.1 hL
-  · exact hF.1.2.2.1 hA
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + branch-tagged special assemble to `Open24`. -/
-theorem open24_of_split_R (h1 : OpenOB1) (h2 : OpenSpecialR) : Open24 := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact h1 x _ hO (holeFull_of_hole24 hH)
-  · exact hole24_offOB1_R hH hO h2
-
 /-! ### OSPEC3: the J0 chords on the J0 pieces and on the walls, Rupert form
 
 * J0 pieces.  The four codim-1 `J0` pieces fail their face chord only on `LociJ0` (S3: edge 26 parallel to 0345;
@@ -571,24 +500,6 @@ theorem q45_resE_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
         exact Or.inl (isRupert_of_j0Chord F hc hoff)
       · exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inr hw))))
 
-/-- `Q45ResWE ⊆ Q45ResW`. -/
-theorem q45ResWE_sub {F : S0xFac 9 s0x_S24 x} (h : Q45ResWE F) : Q45ResW F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  refine ⟨s, t, hs, ht, hst, hd, ?_⟩
-  rcases h with h | h | h | h | h | h | h | h | h | h | h | h
-  · left
-    rcases h with ⟨h1, h2, h3, -⟩ | ⟨h1, h2, h3, -⟩ | h | h
-    exacts [Or.inl ⟨h1, h2, h3⟩, Or.inr (Or.inl ⟨h1, h2, h3⟩), Or.inr (Or.inr (Or.inl h)),
-      Or.inr (Or.inr (Or.inr h))]
-  exacts [Or.inr (Or.inl h), Or.inr (Or.inr (Or.inl h)), Or.inr (Or.inr (Or.inr (Or.inl h.1))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))), Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h.1))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h.1))))))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h.1))))))))))]
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWE`. -/
 theorem q45_resE (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWE F := by
@@ -598,42 +509,6 @@ theorem q45_resE (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
   · rcases q45_resE_local F h4 h5 s t hs0 ht hst hd h with h | h
     · exact Or.inr (Or.inr (Or.inl h))
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the J0 chords, Rupert form**: off `OB1`, on the corner with the four frame
-brackets, on `Q45ResWE` (as `Q45ResW`, with each codim-1 J0 piece shrunk to its S2 locus or to a far segment
-`[x 6, x 2]` whose projection along `N3` meets the chord `[x 4, x 5]`, and the walls shrunk to the corner
-sub-branches, `a4 = a5 = 1`, `kJ = 0` and `J0Fail`), a `HoleFull` point is Rupert. -/
-def OpenSpecialE : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWE F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR → OpenSpecialE` (`q45ResWE_sub`). -/
-theorem openSpecialE_of_openSpecialR (h : OpenSpecialR) : OpenSpecialE :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => (h x F hO h4 h5 b1 b2 b3 b4 (q45ResWE_sub hr) hF).elim
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialE`. -/
-theorem hole24_offOB1_E {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialE) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resE F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (far-pair form) assemble to `Open24Rupert` (what the main theorem uses). -/
-theorem open24Rupert_of_split_E (h1 : OpenOB1) (h2 : OpenSpecialE) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_E hH hO h2
 
 /-! ### The J0 tilt (job OSPEC4): S4J0 and the opposite-pair S2 locus are lex cells
 
@@ -909,36 +784,6 @@ theorem q45_resT_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
           exact Or.inl (lexAny_of_j0_lexNoMid F h3 hx hu hlex hnm)
     · exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inr hw))))
 
-/-- `Q45ResWT ⊆ Q45ResWE`. -/
-theorem q45ResWT_sub {F : S0xFac 9 s0x_S24 x} (h : Q45ResWT F) : Q45ResWE F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  refine ⟨s, t, hs, ht, hst, hd, ?_⟩
-  have hL : ∀ {S2 Mid : Prop} {B D : ℝ³}, (Q45S2AdjJ0 x B D → S2) → J0LeftT F S2 (Q45S2AdjJ0 x B D) Mid →
-      J0Left F S2 :=
-    fun hs h => h.imp hs (fun h' => h'.2.1)
-  have hW : ∀ {S2 Mid : Prop} {B D : ℝ³}, (Q45S2AdjJ0 x B D → S2) → J0FailT F S2 (Q45S2AdjJ0 x B D) Mid →
-      J0Fail F S2 :=
-    fun hs h => h.imp hs (fun h' => ⟨Or.inl h'.2.1, h'.2.2.2.1⟩)
-  have a5 : Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0) → Q45S2LocusJ0_e5 x := s2_of_adj
-  have a4 : Q45S2AdjJ0 x (x 4 - x 0) (x 5 - x 0) → Q45S2LocusJ0_e5 x := fun h => swapS2.mpr (s2_of_adj h)
-  have a34 : Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) → Q45S2LocusJ0_e34 x := s2_of_adj
-  have a35 : Q45S2AdjJ0 x (x 3 - x 5) (x 5 - x 0) → Q45S2LocusJ0_e35 x := s2_of_adj
-  rcases h with h | h | h | h | h | h | h | h | h | h | h | h
-  · left
-    rcases h with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | h | h
-    exacts [Or.inl ⟨h1, h2, h3, h4.imp id (hW a5)⟩, Or.inr (Or.inl ⟨h1, h2, h3, h4.imp id (hW a4)⟩),
-      Or.inr (Or.inr (Or.inl h)), Or.inr (Or.inr (Or.inr h))]
-  exacts [Or.inr (Or.inl h), Or.inr (Or.inr (Or.inl h)), Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1, hL a5 h.2⟩))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1, hL a34 h.2⟩))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1, hL a4 h.2⟩))))))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-      ⟨h.1, hL a35 h.2⟩))))))))))]
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWT`. -/
 theorem q45_resT (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWT F := by
@@ -949,41 +794,6 @@ theorem q45_resT (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
   · rcases q45_resT_local F h4 h5 s t hs0 ht hst hd h with h | h
     · exact Or.inl h
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the J0 tilt, Rupert form**: as `OpenSpecialE` with `Q45ResWT` (the J0 pieces
-and J0 walls shrunk to an adjacent S2 pair or, off S2, the S3 crossing part off S4J0 with a lex monotone chain) in
-place of `Q45ResWE`. -/
-def OpenSpecialT : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWT F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialE → OpenSpecialT` (`q45ResWT_sub`). -/
-theorem openSpecialT_of_openSpecialE (h : OpenSpecialE) : OpenSpecialT :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWT_sub hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialT`. -/
-theorem hole24_offOB1_T {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialT) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resT F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (tilt form) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_T (h1 : OpenOB1) (h2 : OpenSpecialT) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_T hH hO h2
 
 /-! ### The 3-level lex tilt on all J0 pieces (job OSPEC5)
 
@@ -1138,25 +948,6 @@ theorem q45_resU_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
       exact Or.inl (lexAny_of_j0TiltLex F h3 hx.1 hu hlex hT)
     · exact Or.inr (both hw)
 
-/-- `Q45ResWU ⊆ Q45ResWT`. -/
-theorem q45ResWU_sub {F : S0xFac 9 s0x_S24 x} (h : Q45ResWU F) : Q45ResWT F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  refine ⟨s, t, hs, ht, hst, hd, ?_⟩
-  rcases h with h | h | h | h | h | h | h | h | h | h | h | h
-  · left
-    rcases h with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | h | h
-    exacts [Or.inl ⟨h1, h2, h3, h4.imp id And.left⟩, Or.inr (Or.inl ⟨h1, h2, h3, h4.imp id And.left⟩),
-      Or.inr (Or.inr (Or.inl h)), Or.inr (Or.inr (Or.inr h))]
-  exacts [Or.inr (Or.inl h), Or.inr (Or.inr (Or.inl h)), Or.inr (Or.inr (Or.inr (Or.inl h.1))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h.1))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h.1))))))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))))),
-    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h.1))))))))))]
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWU`. -/
 theorem q45_resU (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWU F := by
@@ -1167,40 +958,6 @@ theorem q45_resU (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
   · rcases q45_resU_local F h4 h5 s t hs0 ht hst hd h with h | h
     · exact Or.inl h
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the 3-level lex tilt, Rupert form**: as `OpenSpecialT` with `Q45ResWU` (every J0
-piece and J0 wall chord cut down to the points where both lex tilts `(B, D, ±N3)` fail) in place of `Q45ResWT`. -/
-def OpenSpecialU : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWU F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialT → OpenSpecialU` (`q45ResWU_sub`). -/
-theorem openSpecialU_of_openSpecialT (h : OpenSpecialT) : OpenSpecialU :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWU_sub hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialU`. -/
-theorem hole24_offOB1_U {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialU) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resU F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (lex tilt form) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_U (h1 : OpenOB1) (h2 : OpenSpecialU) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_U hH hO h2
 
 /-! ### The B2 / C2 corner ties at the face-plane view (job OSPEC6)
 
@@ -1246,24 +1003,6 @@ theorem q45_resV_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTU F s t
         (Or.inl ⟨h, hV⟩)))))))))))
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (h))))))))))))
 
-/-- `Q45ResWV ⊆ Q45ResWU`. -/
-theorem q45ResWV_sub {F : S0xFac 9 s0x_S24 x} (h : Q45ResWV F) : Q45ResWU F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  refine ⟨s, t, hs, ht, hst, hd, ?_⟩
-  rcases h with h | h | h | h | h | h | h | h | h | h | h | h
-  · exact Or.inl h
-  · exact Or.inr ((Or.inl h))
-  · exact Or.inr (Or.inr ((Or.inl h)))
-  · exact Or.inr (Or.inr (Or.inr ((Or.inl h))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr ((Or.inl h.1)))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ((Or.inl h))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ((Or.inl h)))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ((Or.inl h))))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ((Or.inl h)))))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ((Or.inl h))))))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ((Or.inl h.1)))))))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (h)))))))))))
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWV`. -/
 theorem q45_resV (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWV F := by
@@ -1274,41 +1013,6 @@ theorem q45_resV (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
   · rcases q45_resV_local F h with h | h
     · exact Or.inl h
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the face-plane view, Rupert form**: as `OpenSpecialU` with `Q45ResWV` (the corner
-ties `T-B2`, `T-C2` cut down to the points where the face-plane view `(bB2, N3, -e4)`, resp. its mirror, fails) in
-place of `Q45ResWU`. -/
-def OpenSpecialV : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWV F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialU → OpenSpecialV` (`q45ResWV_sub`). -/
-theorem openSpecialV_of_openSpecialU (h : OpenSpecialU) : OpenSpecialV :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWV_sub hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialV`. -/
-theorem hole24_offOB1_V {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialV) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resV F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (face-plane view form) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_V (h1 : OpenOB1) (h2 : OpenSpecialV) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_V hH hO h2
 
 /-! ### The J0 chord with a depth-separated pair on the adjacent S2 ties (job OSPEC7)
 
@@ -1424,24 +1128,6 @@ theorem q45_resX_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
       exact Or.inl (isRupert_of_j0Tests_ds F htest hPu hD.2)
     · exact Or.inr (both hw)
 
-/-- `Q45ResWX ⊆ Q45ResWV`. -/
-theorem q45ResWX_sub {F : S0xFac 9 s0x_S24 x} (h : Q45ResWX F) : Q45ResWV F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  refine ⟨s, t, hs, ht, hst, hd, ?_⟩
-  rcases h with h | h | h | h | h | h | h | h | h | h | h | h
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr (Or.inl h))
-  · exact Or.inr (Or.inr (Or.inr (Or.inl h.1)))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h.1)))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h.1)))))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (h.1)))))))))))
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWX`. -/
 theorem q45_resX (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWX F := by
@@ -1452,40 +1138,6 @@ theorem q45_resX (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
   · rcases q45_resX_local F h4 h5 s t hs0 ht hst hd h with h | h
     · exact Or.inr (Or.inr (Or.inl h))
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the depth-separated J0 chord, Rupert form**: as `OpenSpecialV` with `Q45ResWX`
-(the J0 pieces cut down further to the points where `J0DSOK` fails at the core base) in place of `Q45ResWV`. -/
-def OpenSpecialX : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWX F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialV → OpenSpecialX` (`q45ResWX_sub`). -/
-theorem openSpecialX_of_openSpecialV (h : OpenSpecialV) : OpenSpecialX :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWX_sub hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialX`. -/
-theorem hole24_offOB1_X {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialX) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resX F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (depth-separated J0 chord form) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_X (h1 : OpenOB1) (h2 : OpenSpecialX) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_X hH hO h2
 
 /-! ### The wall view on the walls `a4 = 1`, `a5 = 1` (job OSPEC7)
 
@@ -1545,14 +1197,6 @@ theorem q45_resY_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTX F s t
     exact Or.inr (Or.inl ⟨h, hA, hB⟩)
   · exact Or.inr (Or.inr h)
 
-/-- `Q45ResWY ⊆ Q45ResWX`. -/
-theorem q45ResWY_sub {F : S0xFac 9 s0x_S24 x} (h : Q45ResWY F) : Q45ResWX F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  refine ⟨s, t, hs, ht, hst, hd, ?_⟩
-  rcases h with h | h
-  · exact Or.inl h.1
-  · exact Or.inr h
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWY`. -/
 theorem q45_resY (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWY F := by
@@ -1563,41 +1207,6 @@ theorem q45_resY (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
   · rcases q45_resY_local F h with h | h
     · exact Or.inl h
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the wall views, Rupert form**: as `OpenSpecialX` with `Q45ResWY` (the walls cut
-down to the points where both wall views fail) in place of `Q45ResWX`. -/
-def OpenSpecialY : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWY F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialX → OpenSpecialY` (`q45ResWY_sub`). -/
-theorem openSpecialY_of_openSpecialX (h : OpenSpecialX) : OpenSpecialY :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWY_sub hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialY`. -/
-theorem hole24_offOB1_Y {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialY) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resY F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (wall view form) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_Y (h1 : OpenOB1) (h2 : OpenSpecialY) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_Y hH hO h2
-
 
 /-! ### The wall view from branch hypotheses (job OSPEC8)
 
@@ -1820,18 +1429,6 @@ theorem resWallZ_of_Y (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
   · exact Or.inr (Or.inr (Or.inl h))
   · exact Or.inr (Or.inr (Or.inr h))
 
-/-- `ResWallZ ⊆ ResWallY`. -/
-theorem resWallY_of_Z {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : ResWallZ F s t) : ResWallY F s t := by
-  obtain ⟨hU, hA, hB⟩ := h
-  refine ⟨?_, hA, hB⟩
-  rcases hU with ⟨hk, hs, hw, ⟨hhi, -⟩ | hj⟩ | ⟨hk, ht, hw, ⟨hhi, -⟩ | hj⟩ | h | h
-  · exact Or.inl ⟨hk, hs, hw, Or.inl hhi⟩
-  · exact Or.inl ⟨hk, hs, hw, Or.inr hj⟩
-  · exact Or.inr (Or.inl ⟨hk, ht, hw, Or.inl hhi⟩)
-  · exact Or.inr (Or.inl ⟨hk, ht, hw, Or.inr hj⟩)
-  · exact Or.inr (Or.inr (Or.inl h))
-  · exact Or.inr (Or.inr (Or.inr h))
-
 /-- `Q45ResSTY` with the walls in the explicit form `ResWallZ`. -/
 def Q45ResSTZ {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   ResWallZ F s t ∨ ResB1T x s ∨ ResBs1 F s ∨ ResJ0aX F s ∨ ResB2V F s ∨ ResJ0bX F s ∨ ResK0 F ∨
@@ -1849,42 +1446,6 @@ theorem q45ResWZ_of_Y (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
   rcases h with h | h
   · exact Or.inl (resWallZ_of_Y F h4 h5 hs ht hd h)
   · exact Or.inr h
-
-/-- `Q45ResWZ ⊆ Q45ResWY`. -/
-theorem q45ResWY_of_Z {F : S0xFac 9 s0x_S24 x} (h : Q45ResWZ F) : Q45ResWY F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  refine ⟨s, t, hs, ht, hst, hd, ?_⟩
-  rcases h with h | h
-  · exact Or.inl (resWallY_of_Z h)
-  · exact Or.inr h
-
-/-- [OPEN] **The special piece with explicit walls, Rupert form**: `OpenSpecialY` with `Q45ResWZ` (equivalent on the
-corner: `q45ResWZ_of_Y`, `q45ResWY_of_Z`; the wall view is a region lemma in the corner sub-branches). -/
-def OpenSpecialZ : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWZ F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialY → OpenSpecialZ`. -/
-theorem openSpecialZ_of_openSpecialY (h : OpenSpecialY) : OpenSpecialZ :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWY_of_Z hr) hF
-
-/-- [PROVED] `OpenSpecialZ → OpenSpecialY` (the two are equivalent). -/
-theorem openSpecialY_of_openSpecialZ (h : OpenSpecialZ) : OpenSpecialY :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWZ_of_Y F h4 h5 hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialZ`. -/
-theorem hole24_offOB1_Z {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialZ) : IsRupert (univ.image x) :=
-  hole24_offOB1_Y h hO (openSpecialY_of_openSpecialZ hS)
-
-/-- [PROVED] Generic + special (explicit walls) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_Z (h1 : OpenOB1) (h2 : OpenSpecialZ) : Open24Rupert :=
-  open24Rupert_of_split_Y h1 (openSpecialY_of_openSpecialZ h2)
-
 
 /-! ### The K0 view (job OSPEC9)
 
@@ -2145,19 +1706,6 @@ theorem k0ViewOK_sym_of (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - 
   · simp only [Function.comp_apply, Sym.pi24_0, Sym.pi24_3, Sym.pi24_4, Sym.pi24_5]
     rw [hdec]; abel
 
-/-- One of the two `236` conditions always holds (`s, t > 0`, `s + t > 1`). -/
-theorem k0_h7_or (h4 : 0 < oblX0 x 4) (h5 : 0 < oblX0 x 5) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
-    (hst : 1 < s + t) : oblX0 x 4 * (t - 1) < t * oblX0 x 5 ∨ oblX0 x 5 * (s - 1) < s * oblX0 x 4 := by
-  by_contra hc
-  push Not at hc
-  obtain ⟨c1, c2⟩ := hc
-  have ht1 : 1 < t := by
-    by_contra h; push Not at h; nlinarith
-  have hs1 : 1 < s := by
-    by_contra h; push Not at h; nlinarith
-  nlinarith [mul_pos h4 h5, mul_le_mul_of_nonneg_right c1 (by linarith : (0 : ℝ) ≤ s - 1),
-    mul_le_mul_of_nonneg_left c2 (by linarith : (0 : ℝ) ≤ t)]
-
 /-- `ResK0` where both K0 views fail, explicit: a wall `a4 = 1` or `a5 = 1`, or for each view its `236` condition
 or its rim fails (on `S3` the `236` conditions hold: `k0_a45_of_s3`). -/
 def ResK0K {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
@@ -2209,20 +1757,6 @@ theorem q45_resK_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
     · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))))
 
-/-- `Q45ResWK ⊆ Q45ResWZ`. -/
-theorem q45ResWZ_of_K {F : S0xFac 9 s0x_S24 x} (h : Q45ResWK F) : Q45ResWZ F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  refine ⟨s, t, hs, ht, hst, hd, ?_⟩
-  rcases h with h | h | h | h | h | h | h | h
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr (Or.inl h))
-  · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h.1))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h))))))
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWK`. -/
 theorem q45_resK (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWK F := by
@@ -2234,41 +1768,6 @@ theorem q45_resK (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
     rcases q45_resK_local F h4 h5 hs0 ht hd h with h | h
     · exact Or.inl h
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the K0 views, Rupert form**: `OpenSpecialZ` with `Q45ResWK` (`ResK0` cut to the
-walls and the K0 rim failures, `ResK0K`) in place of `Q45ResWZ`. -/
-def OpenSpecialK : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWK F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialZ → OpenSpecialK` (`q45ResWZ_of_K`). -/
-theorem openSpecialK_of_openSpecialZ (h : OpenSpecialZ) : OpenSpecialK :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWZ_of_K hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialK`. -/
-theorem hole24_offOB1_K {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialK) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resK F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (after the K0 views) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_K (h1 : OpenOB1) (h2 : OpenSpecialK) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_K hH hO h2
-
 
 /-! ### The face-on J0 view (job OSPEC9)
 
@@ -2381,24 +1880,6 @@ theorem q45_resF_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTK F s t
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))))))
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨h, hJ⟩))))))))))
 
-/-- `Q45ResWF ⊆ Q45ResWK`. -/
-theorem q45ResWK_of_F {F : S0xFac 9 s0x_S24 x} (h : Q45ResWF F) : Q45ResWK F := by
-  obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
-  refine ⟨s, t, hs, ht, hst, hd, ?_⟩
-  rcases h with h | h | h | h | h | h | h | h | h | h | h | h
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr (Or.inl h))
-  · exact Or.inr (Or.inr (Or.inr (Or.inl h.1)))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h.1)))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h.1)))))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h.1))))))))))
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWF`. -/
 theorem q45_resF (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWF F := by
@@ -2409,39 +1890,5 @@ theorem q45_resF (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
   · rcases q45_resF_local F h with h | h
     · exact Or.inl h
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
-
-/-- [OPEN] **The special piece after the K0 and face-on J0 views, Rupert form**: `OpenSpecialK` with `Q45ResWF` (the
-J0 pieces cut by the face-on views) in place of `Q45ResWK`. -/
-def OpenSpecialF : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWF F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialK → OpenSpecialF` (`q45ResWK_of_F`). -/
-theorem openSpecialF_of_openSpecialK (h : OpenSpecialK) : OpenSpecialF :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWK_of_F hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialF`. -/
-theorem hole24_offOB1_F {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialF) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resF F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (after the face-on J0 views) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_F (h1 : OpenOB1) (h2 : OpenSpecialF) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_F hH hO h2
 
 end Minimality.T24.OSpec

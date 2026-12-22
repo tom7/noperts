@@ -571,9 +571,6 @@ variable (S : Shape20)
 /-- the view of `yY` -/
 def u_yY : C3 := ⟨S.tp, -1, S.hp⟩
 
-/-- the tilt of `yY` -/
-def w_yY (_ : Shape20) : C3 := ⟨0, 1, 0⟩
-
 end Shape20
 
 namespace Shape20

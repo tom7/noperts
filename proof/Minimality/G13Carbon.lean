@@ -20,9 +20,9 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
-  Minimality.RimBridge Minimality.CircleViews2 Minimality.ChainTails14 Minimality.ChainTails15
-  Minimality.ChainTails16 Minimality.EdgeOrient24 Minimality.ViewA Minimality.G13ViewA
-  Minimality.G13ViewA2 Minimality.ChainTails12 Minimality.ChainTails13 Minimality.ChainTails3
+  Minimality.RimBridge Minimality.ChainTails16 Minimality.EdgeOrient24 Minimality.ViewA
+  Minimality.G13ViewA Minimality.G13ViewA2 Minimality.ChainTails12 Minimality.ChainTails13
+  Minimality.ChainTails3
 
 /-! ### 0. Private helpers copied from ChainTails13 -/
 
@@ -59,14 +59,12 @@ private theorem omega3_mul_p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have ho3 : omega3 x = (Yf x 3 1 + Yf x 3 2 - 1) / Yf x 3 0 := by simp [omega3, Yf, hob]
   rw [ho3]; field_simp
 
-
 private theorem f7_01 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     F.f 7 (x 0) - F.f 7 (x 1) = -omega3 x * (-F.f 7 (x 1)) := by
   have h3 := f_expand' F 7 3
   rw [F.zero 7 3 (by decide), F.zero 7 2 (by decide), F.zero 7 6 (by decide)] at h3
   apply mul_left_cancel₀ (p3_pos F).ne'
   linear_combination -h3 + (-F.f 7 (x 1)) * omega3_mul_p F
-
 
 private theorem f4_21 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     F.f 4 (x 2) - F.f 4 (x 1) = -omega4 x * (-F.f 4 (x 1)) := by
@@ -123,7 +121,6 @@ private theorem yf_st_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : �
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.sub_apply, hY0, Matrix.cons_val_two,
       Matrix.cons_val_one, Matrix.tail_cons, Matrix.head_cons] at this
     linarith
-
 
 /-- Steps 1-2 of `a341_g1_c_gt_one` (heights not used): `c <= 1`, `N4.V > 0`, `N8.V < 0`, `b <= q` give `r < c`. -/
 theorem a341_r_lt_c {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -300,31 +297,6 @@ theorem a349_noTwoMax5 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 <
     | exact (n4 hi).elim | exact (n4 hj).elim
     | exact (n13 ⟨hi.2, hj.1⟩).elim | exact (n13 ⟨hj.2, hi.1⟩).elim
 
-/-- **A349 (level-0 strict form).**  With strict level-0 inequalities the hypotheses of A349 give the lex
-hypotheses.  (The weak form `z4 ≤ z5 ∨ ...` as written in A349 is NOT enough: a level-0 tie `z4 = z5` is
-compatible with `LPA (x 4 - x 5)`, so the weak hypotheses only give `G13NoTwoMax5` modulo ties.) -/
-theorem a349_noTwoMax5_strict {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 < s + t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (h02 : LPA x (x 2 - x 0))
-    (hA : zA x 4 < zA x 5 ∨ zA x 4 < zA x 0 ∨ zA x 4 < zA x 3)
-    (hB : zA x 2 < zA x 5 ∨ zA x 3 < zA x 5) : G13NoTwoMax5 x := by
-  have key : ∀ i j : Fin 7, zA x i < zA x j → ¬ LPA x (x i - x j) := by
-    intro i j h hl
-    have := LPv_nonneg hl
-    unfold zA at h
-    rw [inner_sub_left] at this
-    linarith
-  refine a349_noTwoMax5 ht hst hx3 h02 ?_ ?_
-  · rcases hA with h | h | h
-    · exact Or.inl (key _ _ h)
-    · exact Or.inr (Or.inl (key _ _ h))
-    · exact Or.inr (Or.inr (key _ _ h))
-  · rcases hB with h | h
-    · exact Or.inl (fun hl => by
-        have := LPv_nonneg hl; unfold zA at h; rw [inner_sub_left] at this; linarith)
-    · exact Or.inr (fun hl => by
-        have := LPv_nonneg hl; unfold zA at h; rw [inner_sub_left] at this; linarith)
-
 /-! ### 2. A347 -/
 
 /-- `K := f (a + b - 1) - c (d + e - 1) < 0` (`= f * n_2.(x4 - x0) / (-f_2(x1))`). -/
@@ -352,46 +324,6 @@ theorem a347_K_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have hprod : (-F.f 2 (x 1)) * (Yf x 5 2 * (Yf x 4 0 + Yf x 4 1 - 1) - Yf x 4 2 * (Yf x 5 0 + Yf x 5 1 - 1)) < 0 := by
     rw [hmul]; exact mul_neg_of_pos_of_neg hf5 h24
   exact (mul_neg_iff.mp hprod).resolve_right (fun ⟨h, _⟩ => by linarith) |>.2
-
-/-- **A347 [ID-H54]** (exact form): `f * (h5 - h4) = -K + f * (c - f) * (mu - o5)`,
-`K = f (a + b - 1) - c (d + e - 1)` (`K < 0`, `a347_K_neg`; `K = f * n_2.(x4-x0) / (-f_2 x1)`, so
-`-K` is `-n_2.(x4 - x0)` up to the positive normalization of `n_2`). -/
-theorem a347_id_h54 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hM : M22_012 x ≠ 0) :
-    Yf x 5 2 * (h012 x 5 - h012 x 4) =
-      -(Yf x 5 2 * (Yf x 4 0 + Yf x 4 1 - 1) - Yf x 4 2 * (Yf x 5 0 + Yf x 5 1 - 1)) +
-        Yf x 5 2 * (Yf x 4 2 - Yf x 5 2) * (mu012 x - omega5 x) := by
-  have hf := x6_pos F 5 (by simp)
-  have ho5 : omega5 x = (Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2 := by
-    have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-    have hob5 := Minimality.T24.TailCerts.frameY_eq_obl hE 5
-    simp [omega5, Yf, hob5]
-  rw [h012_eq F hM 5, h012_eq F hM 4, ho5]
-  field_simp
-  ring
-
-/-- `h5 < 1 ↔ o5 < mu` (given `f > 0`): `h5 - 1 = f (o5 - mu)`. -/
-theorem a347_h5_lt_one_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hM : M22_012 x ≠ 0) :
-    h012 x 5 < 1 ↔ omega5 x < mu012 x := by
-  have hf := x6_pos F 5 (by simp)
-  have ho5 : omega5 x = (Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2 := by
-    have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-    have hob5 := Minimality.T24.TailCerts.frameY_eq_obl hE 5
-    simp [omega5, Yf, hob5]
-  rw [h012_eq F hM 5, ho5, div_lt_iff₀ hf]
-  constructor <;> intro h <;> nlinarith
-
-/-- **A347 corollary:** `h5 < h4 ∧ c ≥ f ∧ mu ≥ o5 → False`; hence `h5 < h4 ∧ h5 < 1 → c < f`. -/
-theorem a347_cor {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hM : M22_012 x ≠ 0)
-    (h51 : h012 x 5 < 1) (h54 : h012 x 5 < h012 x 4) : Yf x 4 2 < Yf x 5 2 := by
-  have hf := x6_pos F 5 (by simp)
-  have hid := a347_id_h54 F hM
-  have hK := (a347_K_neg F).1
-  have hmo : 0 < mu012 x - omega5 x := by linarith [(a347_h5_lt_one_iff F hM).mp h51]
-  by_contra hcf
-  push Not at hcf
-  have : 0 ≤ Yf x 5 2 * (Yf x 4 2 - Yf x 5 2) * (mu012 x - omega5 x) :=
-    mul_nonneg (mul_nonneg hf.le (by linarith)) hmo.le
-  nlinarith [mul_pos hf (sub_pos.mpr h54)]
 
 /-! ### 3. A348 section 2: m3 (disjunct 7 of `LC012Fail`) -/
 
@@ -570,89 +502,3 @@ theorem a348_n8_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
   · rw [← ho3]; nlinarith [mul_le_mul_of_nonneg_right h7' hp.le]
   · rw [← ho4]; nlinarith [mul_le_mul_of_nonneg_right h4' hb.le]
 
-/-- The named residual of generic `BoxL1b`: the Disjunct-6 subcase `c < f`. -/
-def BoxL1bD6Resid (x : Fin 7 → ℝ³) : Prop := Yf x 4 2 < Yf x 5 2
-
-/-- **A348 section 1.**  `BoxL1b ∧ ¬LC012Tie ∧ LC012Fail` forces `c < f` (`BoxL1bD6Resid`), i.e. it is empty when
-`f ≤ c`. -/
-theorem a348_boxL1b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hst : 1 < s + t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hO : OB1 x) (hC : Minimality.T24.CbarIn x) (hL1b : BoxL1b x F) (hnT : ¬ LC012Tie x F)
-    (hF : LC012Fail x F) : BoxL1bD6Resid x := by
-  obtain ⟨hL1, hnot⟩ := hL1b
-  obtain ⟨_hA, _hB, hM22, hmu⟩ := v012_pos_of_ob1 F hO
-  have hMpos : 0 < M22_012 x := by rw [M22_012_eq]; exact hM22
-  have hMne : M22_012 x ≠ 0 := hMpos.ne'
-  have hmu_nn : 0 ≤ mu012 x := by rw [mu012_eq]; exact hmu
-  obtain ⟨h0, h2, h6⟩ := h012_026 F hMne
-  have hL := h012_L F hMne hx3
-  have hpa := x0_pos F 4 (by simp)
-  have hpb := ViewA.b4_pos F
-  have hpc := x6_pos F 4 (by simp)
-  have hpp := x0_pos F 3 (by simp)
-  have hpq := x2_pos F 3 (by simp)
-  have hpr := x6_pos F 3 (by simp)
-  have hf := x6_pos F 5 (by simp)
-  have hh3 := h012_eq F hMne 3
-  have hh4 := h012_eq F hMne 4
-  have hh5 := h012_eq F hMne 5
-  -- Step 1: `h4 < 1`
-  have h4lt : h012 x 4 < 1 := by
-    by_cases hab : Yf x 4 0 + Yf x 4 1 ≤ 1
-    · have hle : h012 x 4 ≤ 1 := by rw [hh4]; nlinarith [mul_nonneg hmu_nn hpc.le]
-      refine lt_of_le_of_ne hle (fun heq => hnT ?_)
-      rw [lc012Tie_iff x F]
-      exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨4, by simp, 2, by simp, by decide, by rw [heq, h2]⟩))))
-    · have hpq1 : Yf x 3 0 + Yf x 3 1 ≤ 1 := by
-        by_contra hh
-        exact hnot ⟨by linarith, by linarith⟩
-      have hh3le : h012 x 3 ≤ 1 := by rw [hh3]; nlinarith [mul_nonneg hmu_nn hpr.le]
-      have hid := (a341_id_h34 F ht hx3).2
-      by_contra hge
-      push Not at hge
-      have e : Yf x 4 2 * (h012 x 3 - 1) - Yf x 3 2 * (h012 x 4 - 1) =
-          Yf x 4 2 * (Yf x 3 0 + Yf x 3 1 - 1) - Yf x 3 2 * (Yf x 4 0 + Yf x 4 1 - 1) := by
-        rw [hh3, hh4]; ring
-      nlinarith [mul_nonneg hpr.le (sub_nonneg.mpr hge), mul_nonneg hpc.le (sub_nonneg.mpr hh3le)]
-  have hr1 : h012 x 3 < h012 x 6 → 1 < Yf x 3 2 := by
-    intro h
-    rw [hh3, h6] at h
-    by_contra hr
-    push Not at hr
-    nlinarith [mul_nonneg hmu_nn (sub_nonneg.mpr hr)]
-  have hc1 : h012 x 4 < h012 x 6 → 1 < Yf x 4 2 := by
-    intro h
-    rw [hh4, h6] at h
-    by_contra hc
-    push Not at hc
-    nlinarith [mul_nonneg hmu_nn (sub_nonneg.mpr hc)]
-  have hN8 : ∀ h : h012 x 3 < h012 x 6 ∧ h012 x 4 < h012 x 6, ⟪F.N 8, V012 x⟫ < 0 := fun h =>
-    a348_n8_neg F hO hC hL1 (hr1 h.1) (hc1 h.2)
-  have hc54 : h012 x 5 < 1 → h012 x 5 < h012 x 3 → Yf x 4 2 < Yf x 5 2 := by
-    intro h51 h53
-    refine a347_cor F hMne h51 ?_
-    by_contra h54
-    push Not at h54
-    nlinarith [mul_pos (by linarith : 0 < s + t - 1) (by linarith : 0 < 1 - h012 x 5),
-      mul_nonneg hs.le (sub_nonneg.mpr h54)]
-  show Yf x 4 2 < Yf x 5 2
-  rw [lc012Fail_iff x F] at hF
-  rcases hF with h | h | h | h | h | h | h | h
-  · exact False.elim (not_lt.mpr hL1.1 h.2.1)
-  · exact False.elim (not_lt.mpr hL1.2 h.2.2.2.1)
-  · exact False.elim (not_lt.mpr hL1.2 h.2.2.2.1)
-  · exact False.elim (not_lt.mpr hL1.1 h.2.1)
-  · obtain ⟨_, _, _, _, hN8p, hq⟩ := h
-    rcases hq with q | q
-    · linarith [q.2.2.2]
-    · exact absurd (hN8 ⟨q.2.1, q.2.2.1⟩) (not_lt.mpr hN8p.le)
-  · obtain ⟨_, _, _, _, hN8p, hq⟩ := h
-    rcases hq with (g | g) | (g | g) | (g | g)
-    · exact a347_cor F hMne (by linarith [g.2.2.2]) g.2.2.2
-    · exact absurd (hN8 ⟨g.2.1, g.2.2.1⟩) (not_lt.mpr hN8p.le)
-    · linarith [g.2.2.2]
-    · exact hc54 (by linarith [g.1]) g.2.1
-    · linarith [g.2.2.2]
-    · exact absurd (hN8 ⟨g.2.1, g.2.2.1⟩) (not_lt.mpr hN8p.le)
-  · exact False.elim (not_lt.mpr hL1.1 h.2.1)
-  · exact False.elim (not_lt.mpr hL1.2 h.2.2.2.1)

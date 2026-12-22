@@ -21,34 +21,11 @@ open Finset
 
 /-! ## Helpers -/
 
-/-- Inner products of a hull combination lie between the bounds on the vertices. -/
-theorem hullComb_inner_bounds {V : Finset ℝ³} {P : ℝ³} (hP : HullComb V P) (x : ℝ³) (m M : ℝ)
-    (hV : ∀ v ∈ V, m ≤ ⟪x, v⟫ ∧ ⟪x, v⟫ ≤ M) : m ≤ ⟪x, P⟫ ∧ ⟪x, P⟫ ≤ M := by
-  obtain ⟨ν, hν, hs, rfl⟩ := hP
-  rw [inner_sum]
-  simp only [real_inner_smul_right]
-  constructor
-  · calc m = ∑ v ∈ V, ν v * m := by rw [← Finset.sum_mul, hs, one_mul]
-      _ ≤ _ := Finset.sum_le_sum fun v hv => mul_le_mul_of_nonneg_left (hV v hv).1 (hν v hv)
-  · calc _ ≤ ∑ v ∈ V, ν v * M :=
-          Finset.sum_le_sum fun v hv => mul_le_mul_of_nonneg_left (hV v hv).2 (hν v hv)
-      _ = M := by rw [← Finset.sum_mul, hs, one_mul]
-
 theorem hullComb_nonempty {V : Finset ℝ³} {P : ℝ³} (hP : HullComb V P) : V.Nonempty := by
   obtain ⟨ν, -, hs, -⟩ := hP
   by_contra h
   rw [Finset.not_nonempty_iff_eq_empty] at h
   simp [h] at hs
-
-/-- A unit vector perpendicular to the axis sees each point within `R` of the axis line. -/
-theorem needle_perp_bound (a p x v : ℝ³) (R : ℝ) (hxx : ⟪x, x⟫ = 1) (hxa : ⟪x, a⟫ = 0)
-    (hR : ‖(v - p) - ⟪a, v - p⟫ • a‖ ≤ R) : ⟪x, p⟫ - R ≤ ⟪x, v⟫ ∧ ⟪x, v⟫ ≤ ⟪x, p⟫ + R := by
-  have h1 := abs_inner_unit_le x ((v - p) - ⟪a, v - p⟫ • a) hxx
-  have h2 : ⟪x, (v - p) - ⟪a, v - p⟫ • a⟫ = ⟪x, v⟫ - ⟪x, p⟫ := by
-    simp [inner_sub_right, real_inner_smul_right, hxa]
-  rw [h2] at h1
-  have := (abs_le.1 (h1.trans hR))
-  constructor <;> linarith [this.1, this.2]
 
 /-! ## The slice-gap estimate (pure reals) -/
 
@@ -131,7 +108,6 @@ theorem needle_rect (yu yl yF m E μ w ρ : ℝ) (hρ : 0 < ρ) (hμ : 0 ≤ μ)
 
 /-! ## (B), sharp core form -/
 
-
 /-- **Needle gap, core form.**  Inner frame `e, n` (box extents `μ`, `w`); outer frame `u, u'`
 (axial `u`).  `Pu, Pl, F` are hull points; `Pu, Pl` share the axial level `t`, `F` lies at
 axial level `t + ρ`; their `u'`-coordinates lie in `[m, m+E]`.  If
@@ -201,131 +177,11 @@ theorem boxApplies_of_needleGap_core (V : Finset ℝ³)
 
 /-! ## The needle frame `n = (d - λ a)/√(1+λ²)` -/
 
-/-- The inner box direction of the needle pose. -/
-noncomputable def needleN (a d : ℝ³) (lam : ℝ) : ℝ³ := (1 / √(1 + lam ^ 2)) • (d - lam • a)
-
-theorem needleN_inner (a d v : ℝ³) (lam : ℝ) :
-    ⟪needleN a d lam, v⟫ = (⟪d, v⟫ - lam * ⟪a, v⟫) / √(1 + lam ^ 2) := by
-  simp only [needleN, real_inner_smul_left, inner_sub_left]
-  ring
-
-theorem needleN_unit (a d : ℝ³) (lam : ℝ) (haa : ⟪a, a⟫ = 1) (hdd : ⟪d, d⟫ = 1)
-    (had : ⟪a, d⟫ = 0) : ⟪needleN a d lam, needleN a d lam⟫ = 1 := by
-  rw [needleN_inner]
-  have hda : ⟪d, a⟫ = 0 := by rw [real_inner_comm]; exact had
-  have hs : (√(1 + lam ^ 2)) ^ 2 = 1 + lam ^ 2 := Real.sq_sqrt (by positivity)
-  have hs0 : 0 < √(1 + lam ^ 2) := Real.sqrt_pos.2 (by positivity)
-  simp only [needleN, real_inner_smul_right, inner_sub_right, haa, hdd, had, hda]
-  field_simp
-  nlinarith [hs]
-
-theorem needleN_perp (a d e : ℝ³) (lam : ℝ) (hea : ⟪e, a⟫ = 0) (hed : ⟪e, d⟫ = 0) :
-    ⟪e, needleN a d lam⟫ = 0 := by
-  rw [real_inner_comm, needleN_inner, real_inner_comm e d, real_inner_comm e a, hea, hed]
-  simp
-
-theorem needleN_box (a d v : ℝ³) (lam c W : ℝ)
-    (hv : c ≤ ⟪d, v⟫ - lam * ⟪a, v⟫ ∧ ⟪d, v⟫ - lam * ⟪a, v⟫ ≤ c + W) :
-    c / √(1 + lam ^ 2) ≤ ⟪needleN a d lam, v⟫ ∧
-      ⟪needleN a d lam, v⟫ ≤ c / √(1 + lam ^ 2) + W / √(1 + lam ^ 2) := by
-  have hs0 : 0 ≤ √(1 + lam ^ 2) := Real.sqrt_nonneg _
-  rw [needleN_inner, ← add_div]
-  exact ⟨div_le_div_of_nonneg_right hv.1 hs0, div_le_div_of_nonneg_right hv.2 hs0⟩
-
 /-! ## (A) -/
-
-/-- **(A) Needle pose.**  `a, d` orthonormal, `e` a unit vector perpendicular to both (`e = ±a×d`),
-`λ` a shear.  If the vertices lie in `⟪e,v⟫ ∈ [a₀, a₀+μ]` and `⟪d,v⟫ - λ⟪a,v⟫ ∈ [c, c+W]`, and the
-four corners `(t₀ + sμ, y₀ + τ W/√(1+λ²))` are positive combinations in the outer view `R₂`
-(the note takes `R₂ = frameMat a d'`), then the box lemma applies. -/
-theorem boxApplies_of_needlePose (V : Finset ℝ³) (a d e : ℝ³)
-    (haa : ⟪a, a⟫ = 1) (hdd : ⟪d, d⟫ = 1) (hee : ⟪e, e⟫ = 1) (had : ⟪a, d⟫ = 0)
-    (hea : ⟪e, a⟫ = 0) (hed : ⟪e, d⟫ = 0)
-    (lam a₀ μ c W : ℝ) (hμ : 0 < μ) (hW : 0 < W)
-    (he : ∀ v ∈ V, a₀ ≤ ⟪e, v⟫ ∧ ⟪e, v⟫ ≤ a₀ + μ)
-    (hn : ∀ v ∈ V, c ≤ ⟪d, v⟫ - lam * ⟪a, v⟫ ∧ ⟪d, v⟫ - lam * ⟪a, v⟫ ≤ c + W)
-    {R₂ : Matrix (Fin 3) (Fin 3) ℝ} (hR₂ : R₂ ∈ SO3) (t₀ y₀ : ℝ)
-    (hcorner : ∀ s τ : ℝ, (s = 0 ∨ s = 1) → (τ = 0 ∨ τ = 1) →
-      PosComb V R₂ !₂[t₀ + s * μ, y₀ + τ * (W / √(1 + lam ^ 2))]) :
-    BoxApplies V := by
-  have hs0 : 0 < √(1 + lam ^ 2) := Real.sqrt_pos.2 (by positivity)
-  refine ⟨e, needleN a d lam, hee, needleN_unit a d lam haa hdd had, needleN_perp a d e lam hea hed,
-    R₂, hR₂, a₀, c / √(1 + lam ^ 2), μ, W / √(1 + lam ^ 2), t₀, y₀, μ, W / √(1 + lam ^ 2),
-    hμ, div_pos hW hs0, le_rfl, le_rfl, ?_, hcorner⟩
-  intro v hv
-  exact ⟨(he v hv).1, (he v hv).2, needleN_box a d v lam c W (hn v hv)⟩
 
 /-! ## (B) -/
 
-/-- **(B) Needle gap.**  `a, d, d'` unit with `d, d' ⟂ a`, `e` unit with `e ⟂ a, d`; every vertex
-within `R` of the line `p + ℝ a`; `⟪d,v⟫ - λ⟪a,v⟫ ∈ [c, c+W]` on `V`; hull points `Pu, Pl` at
-axial level `t` and a hull point `F` at axial distance `ρ > 0` from it (either side).  If
-`W/√(1+λ²) < ⟪d', Pu - Pl⟫ - 4R²/ρ`, the box lemma applies. -/
-theorem boxApplies_of_needleGap (V : Finset ℝ³) (a d d' e p : ℝ³)
-    (haa : ⟪a, a⟫ = 1) (hdd : ⟪d, d⟫ = 1) (hd'd' : ⟪d', d'⟫ = 1) (hee : ⟪e, e⟫ = 1)
-    (had : ⟪a, d⟫ = 0) (had' : ⟪a, d'⟫ = 0) (hea : ⟪e, a⟫ = 0) (hed : ⟪e, d⟫ = 0)
-    (R : ℝ) (hR : ∀ v ∈ V, ‖(v - p) - ⟪a, v - p⟫ • a‖ ≤ R)
-    (lam c W : ℝ) (hn : ∀ v ∈ V, c ≤ ⟪d, v⟫ - lam * ⟪a, v⟫ ∧ ⟪d, v⟫ - lam * ⟪a, v⟫ ≤ c + W)
-    (Pu Pl F : ℝ³) (hu : HullComb V Pu) (hl : HullComb V Pl) (hF : HullComb V F)
-    (t ρ : ℝ) (hρ : 0 < ρ) (htu : ⟪a, Pu⟫ = t) (htl : ⟪a, Pl⟫ = t)
-    (htF : ⟪a, F⟫ = t + ρ ∨ ⟪a, F⟫ = t - ρ)
-    (hgap : W / √(1 + lam ^ 2) < ⟪d', Pu - Pl⟫ - 4 * R ^ 2 / ρ) :
-    BoxApplies V := by
-  have hd'a : ⟪d', a⟫ = 0 := by rw [real_inner_comm]; exact had'
-  -- the inner box
-  have hbox : ∀ v ∈ V, (⟪e, p⟫ - R) ≤ ⟪e, v⟫ ∧ ⟪e, v⟫ ≤ (⟪e, p⟫ - R) + 2 * R ∧
-      c / √(1 + lam ^ 2) ≤ ⟪needleN a d lam, v⟫ ∧
-      ⟪needleN a d lam, v⟫ ≤ c / √(1 + lam ^ 2) + W / √(1 + lam ^ 2) := by
-    intro v hv
-    have h1 := needle_perp_bound a p e v R hee hea (hR v hv)
-    have h2 := needleN_box a d v lam c W (hn v hv)
-    exact ⟨h1.1, by linarith [h1.2], h2.1, h2.2⟩
-  -- the outer heights
-  have hd'V : ∀ v ∈ V, (⟪d', p⟫ - R) ≤ ⟪d', v⟫ ∧ ⟪d', v⟫ ≤ (⟪d', p⟫ - R) + 2 * R := by
-    intro v hv
-    have h1 := needle_perp_bound a p d' v R hd'd' hd'a (hR v hv)
-    exact ⟨h1.1, by linarith [h1.2]⟩
-  have hmu := hullComb_inner_bounds hu d' _ _ hd'V
-  have hml := hullComb_inner_bounds hl d' _ _ hd'V
-  have hmF := hullComb_inner_bounds hF d' _ _ hd'V
-  have hgap' : W / √(1 + lam ^ 2) * ρ + 2 * R * (2 * R) < (⟪d', Pu⟫ - ⟪d', Pl⟫) * ρ := by
-    have := mul_lt_mul_of_pos_right hgap hρ
-    rw [inner_sub_right, sub_mul, div_mul_cancel₀ _ hρ.ne'] at this
-    nlinarith
-  have hen := needleN_perp a d e lam hea hed
-  have hnn := needleN_unit a d lam haa hdd had
-  rcases htF with hF' | hF'
-  · exact boxApplies_of_needleGap_core V e (needleN a d lam) a d' hee hnn hen haa hd'd' had'
-      _ _ _ _ hbox Pu Pl F hu hl hF t ρ _ _ hρ htu htl hF' hmu hml hmF hgap'
-  · refine boxApplies_of_needleGap_core V e (needleN a d lam) (-a) d' hee hnn hen
-      (by rw [inner_neg_left, inner_neg_right, neg_neg, haa]) hd'd'
-      (by rw [inner_neg_left, had', neg_zero]) _ _ _ _ hbox Pu Pl F hu hl hF (-t) ρ _ _ hρ
-      (by simp [htu]) (by simp [htl]) (by rw [inner_neg_left, hF']; ring) hmu hml hmF hgap'
-
 /-! ## Satisfiability: a concrete needle (bipyramid over a thin rhombus) -/
-
-theorem norm_le_of_inner_self_le (w : ℝ³) (R : ℝ) (hR : 0 ≤ R) (h : ⟪w, w⟫ ≤ R ^ 2) :
-    ‖w‖ ≤ R := by
-  rw [real_inner_self_eq_norm_sq] at h
-  nlinarith [norm_nonneg w]
-
-open Classical in
-/-- `V = {0, 10e₁, 5e₁ ± e₃, 5e₁ ± e₂/10}`: axis `e₁`, `d = e₂` (`λ = 0`, `W = 1/5`), `d' = e = e₃`,
-`R = 1`, `P± = 5e₁ ± e₃` at `t = 5`, `F = 10e₁`, `ρ = 5`: `1/5 < 2 - 4/5`. -/
-theorem needleGap_example :
-    BoxApplies ({!₂[0, 0, 0], !₂[10, 0, 0], !₂[5, 0, 1], !₂[5, 0, -1], !₂[5, 1/10, 0],
-      !₂[5, -1/10, 0]} : Finset ℝ³) := by
-  refine boxApplies_of_needleGap _ !₂[1, 0, 0] !₂[0, 1, 0] !₂[0, 0, 1] !₂[0, 0, 1] !₂[0, 0, 0]
-    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ 1 ?_ 0 (-1/10) (1/5) ?_ !₂[5, 0, 1] !₂[5, 0, -1] !₂[10, 0, 0]
-    (hullComb_of_mem (by simp)) (hullComb_of_mem (by simp)) (hullComb_of_mem (by simp))
-    5 5 (by norm_num) ?_ ?_ (Or.inl ?_) ?_
-  all_goals try (simp [inner, Fin.sum_univ_three]; done)
-  all_goals try (norm_num [inner, Fin.sum_univ_three]; done)
-  · intro v hv
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hv
-    rcases hv with rfl | rfl | rfl | rfl | rfl | rfl <;>
-      exact norm_le_of_inner_self_le _ _ (by norm_num)
-        (by norm_num [inner, Fin.sum_univ_three])
 
 end Minimality
 

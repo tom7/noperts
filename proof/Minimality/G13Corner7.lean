@@ -79,10 +79,6 @@ theorem rupert_of_letterOK {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestD
   · exact absurd h hnf
   · exact absurd h hT
 
-theorem rupert_of_letter025 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL : Letter025 x F) : IsRupert (univ.image x) :=
-  rupert_of_letterOK hCR (letterOK_of_letter025 hL)
-
 /-! ### 2. The corner `B1LCorner7` and the assembly -/
 
 /-- **`B1LCorner7`**: `B1LCorner6` minus the points where `LetterOK` holds at `x` (letter `LC025_02`)

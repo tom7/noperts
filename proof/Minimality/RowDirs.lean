@@ -54,24 +54,6 @@ lemma tie_dir (m1 m2 : Fin 3 → ℝ) (h : 0 < dotp (cr3 m1 m2) (cr3 m1 m2)) :
 lemma dotp_pos0 (r : Fin 3 → ℝ) (h : r 0 ≠ 0) : 0 < dotp r r := by
   unfold dotp; nlinarith [sq_pos_of_ne_zero h, sq_nonneg (r 1), sq_nonneg (r 2)]
 
-lemma dotp_pos1 (r : Fin 3 → ℝ) (h : r 1 ≠ 0) : 0 < dotp r r := by
-  unfold dotp; nlinarith [sq_pos_of_ne_zero h, sq_nonneg (r 0), sq_nonneg (r 2)]
-
-lemma dotp_pos2 (r : Fin 3 → ℝ) (h : r 2 ≠ 0) : 0 < dotp r r := by
-  unfold dotp; nlinarith [sq_pos_of_ne_zero h, sq_nonneg (r 1), sq_nonneg (r 0)]
-
-lemma dotp_pos_of_det (u w r : Fin 3 → ℝ) (h : 0 < (Matrix.of ![u, w, r]).det) :
-    0 < dotp r r := by
-  by_contra hc
-  push Not at hc
-  have h0 : r 0 = 0 := by
-    unfold dotp at hc; nlinarith [sq_nonneg (r 0), sq_nonneg (r 1), sq_nonneg (r 2)]
-  have h1 : r 1 = 0 := by
-    unfold dotp at hc; nlinarith [sq_nonneg (r 0), sq_nonneg (r 1), sq_nonneg (r 2)]
-  have h2 : r 2 = 0 := by
-    unfold dotp at hc; nlinarith [sq_nonneg (r 0), sq_nonneg (r 1), sq_nonneg (r 2)]
-  rw [det_eq_dot] at h; unfold dotp at h; rw [h0, h1, h2] at h; simp at h
-
 lemma zc5 : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by decide
 
 end Minimality.RowDirs

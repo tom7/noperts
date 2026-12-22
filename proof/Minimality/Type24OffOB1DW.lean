@@ -4,8 +4,7 @@ public import Minimality.Type24OffOB1Res
 public import Minimality.Type24OffOB1T234N
 public import Minimality.DepthSeparated
 public import Minimality.MonoCorner
-public import Minimality.Type24Cells28
-
+public import Minimality.Type24GapLemmas2
 
 @[expose] public section
 
@@ -399,14 +398,6 @@ theorem q45ResWN_of_O {F : S0xFac 9 s0x_S24 x} (h : Q45ResWO F) : Q45ResWN F := 
   obtain ⟨s, t, hs, ht, hst, hd, h, -⟩ := h
   exact ⟨s, t, hs, ht, hst, hd, h⟩
 
-/-- On the double wall with the frame signs `b1`, `b2` a point of `Q45ResWO` fails `DwHorizOK` (the cut is exactly
-`DwHorizOK` there: `s, t < 1` are automatic, `dw_s_lt_one`, `dw_t_lt_one`). -/
-theorem not_dwHorizOK_of_resO {F : S0xFac 9 s0x_S24 x} (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
-    (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) (h : Q45ResWO F) : ¬ DwHorizOK x := by
-  obtain ⟨s, t, hs, ht, -, hd, -, hc⟩ := h
-  exact fun hH => hc ⟨hw4, hw5, dw_s_lt_one F ht hd hw4 hw5 b1, dw_t_lt_one F hs hd hw4 hw5 b2, hH⟩
-
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWO`. -/
 theorem q45_resO (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWO F := by
@@ -418,64 +409,10 @@ theorem q45_resO (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ obl
     · exact Or.inl h
     · exact Or.inr (Or.inr (Or.inr ⟨s, t, hs0, ht, hst, hd, h⟩))
 
-/-- [OPEN] **The special piece after the horizontal double-wall views, Rupert form**: `OpenSpecialN` with
-`Q45ResWO` in place of `Q45ResWN` (implied by it: `openSpecialO_of_openSpecialN`). -/
-def OpenSpecialO : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWO F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialN → OpenSpecialO` (`Q45ResWO ⊆ Q45ResWN`). -/
-theorem openSpecialO_of_openSpecialN (h : OpenSpecialN) : OpenSpecialO :=
-  fun x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWN_of_O hr) hF
-
-/-- Every `Hole24` point off `OB1` is Rupert, given `OpenSpecialO`. -/
-theorem hole24_offOB1_O {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hS : OpenSpecialO) : IsRupert (univ.image x) := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
-  obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  have hF := holeFull_of_hole24 h
-  rcases q45_resO F h4 h5 with hL | hA | hR | hr
-  · exact (hF.1.2.2.2.1 hL).elim
-  · exact (hF.1.2.2.1 hA).elim
-  · exact hR
-  · exact hS x F hO h4 h5 b1 b2 b3 b4 hr hF
-
-/-- [PROVED] Generic + special (after the horizontal double-wall views) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_O (h1 : OpenOB1) (h2 : OpenSpecialO) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  · exact hole24_offOB1_O hH hO h2
-
 end HorizDW
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- Every `Hole24` point is Rupert, given `CellCoverEmpty L` and `OSpec.OpenSpecialO` (OSPEC20, the horizontal
-double-wall views). -/
-theorem rupert_of_cellCoverEmpty_O {L : List Cell24} (hN : CellCoverEmpty L) (hS : OSpec.OpenSpecialO) :
-    ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), Hole24 x F → IsRupert (univ.image x) := by
-  intro x F hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (hN x F hH.1.1 hO (hole24_cellCoverResidue L hH)).elim
-  · exact OSpec.hole24_offOB1_O hH hO hS
-
-/-- [PROVED] `CellCoverEmpty L` and `OSpec.OpenSpecialO` give `Stmt.Open24Rupert`. -/
-theorem open24Rupert_of_cellCoverEmpty_O {L : List Cell24} (hN : CellCoverEmpty L) (hS : OSpec.OpenSpecialO) :
-    Open24Rupert :=
-  OSpec.open24Rupert_of_split_O (openOB1_of_cellCoverEmpty hN) hS
-
-/-- [PROVED] Headline chain with `cells28` after OSPEC20: `CellCoverEmpty cells28` and `OSpec.OpenSpecialO` give
-`Open24Rupert`. -/
-theorem open24Rupert_of_cellCoverEmpty28_O (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialO) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty_O hN hS
 
 end Minimality.T24.Cell

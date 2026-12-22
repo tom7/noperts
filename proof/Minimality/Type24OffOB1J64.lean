@@ -250,17 +250,6 @@ theorem robUniLex_five_p40 (z : ZMod 5 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1)
     · exact Or.inl h3
     · exact absurd (by decide) hv)
 
-/-- 4-cycle, peaks `3 0`: `1 < 0`, `2 < 1`. -/
-theorem robUniLex_four_p30 (z : ZMod 4 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1) (z 0)) (h2 : LexLt3 (z 2) (z 1)) :
-    RobUniLex z :=
-  robUniLex_of_mx z {3, 0} (by decide) (by
-    intro v hv
-    rcases zmod4_all v with rfl | rfl | rfl | rfl
-    · exact absurd (by decide) hv
-    · exact Or.inl h1
-    · exact Or.inl h2
-    · exact absurd (by decide) hv)
-
 /-- 5-cycle, peaks `2 3`: `0 < 1`, `1 < 2`, `4 < 3`. -/
 theorem robUniLex_five_p23 (z : ZMod 5 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) (z 1)) (h1 : LexLt3 (z 1) (z 2))
     (h4 : LexLt3 (z 4) (z 3)) : RobUniLex z :=
@@ -734,48 +723,10 @@ def Q45ResWR5 (F : S0xFac 9 s0x_S24 x) : Prop :=
 theorem q45ResWR5_of_R3 {F : S0xFac 9 s0x_S24 x} (hr : Q45ResWR3 F) (hF : HoleFull x F) : Q45ResWR5 F :=
   ⟨hr, j64Lt_of F hF.1.2.2.2.1, j64Lt_of (Sym.sym24 F) (fun h => hF.1.2.2.2.1 (Sym.lexAny_sym F h))⟩
 
-/-- [OPEN] **The special piece with the `64` / `52` tie letters explicit, Rupert form**: `OpenSpecialR3` with
-`Q45ResWR5` in place of `Q45ResWR3` (equivalent to it: `openSpecialR5_iff_R3`). -/
-def OpenSpecialR5 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWR5 F → HoleFull x F → IsRupert (univ.image x)
-
-/-- [PROVED] `OpenSpecialR5 ↔ OpenSpecialR3` (`q45ResWR5_of_R3`; the other direction is `Q45ResWR5 ⊆ Q45ResWR3`). -/
-theorem openSpecialR5_iff_R3 : OpenSpecialR5 ↔ OpenSpecialR3 :=
-  ⟨fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 (q45ResWR5_of_R3 hr hF) hF,
-    fun h x F hO h4 h5 b1 b2 b3 b4 hr hF => h x F hO h4 h5 b1 b2 b3 b4 hr.1 hF⟩
-
-/-- [PROVED] `OpenSpecialR5 → OpenSpecialQU`. -/
-theorem openSpecialQU_of_R5 (h : OpenSpecialR5) : OpenSpecialQU :=
-  openSpecialQU_of_R3 (openSpecialR5_iff_R3.1 h)
-
-/-- [PROVED] Generic + special (`64` / `52` tie letters explicit) assemble to `Open24Rupert`. -/
-theorem open24Rupert_of_split_R5 (h1 : OpenOB1) (h2 : OpenSpecialR5) : Open24Rupert :=
-  open24Rupert_of_split_R3 h1 (openSpecialR5_iff_R3.1 h2)
-
 end J64Res
 
 end Minimality.T24.OSpec
 
 namespace Minimality.T24.Cell
-
-/-- [PROVED] Headline chain with `cells28` and `OSpec.OpenSpecialR5` (OSPEC29). -/
-theorem open24Rupert_of_cellCoverEmpty28_R5 (hN : CellCoverEmpty cells28) (hS : OSpec.OpenSpecialR5) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmpty28_R3 hN (OSpec.openSpecialR5_iff_R3.1 hS)
-
-/-- [PROVED] The `E4` cell chain with `OSpec.OpenSpecialR5`. -/
-theorem open24Rupert_of_cellCoverEmptyE4_28_R5 (hN : CellCoverEmptyE4 cells28) (hS : OSpec.OpenSpecialR5) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE4_28_R3 hN (OSpec.openSpecialR5_iff_R3.1 hS)
-
-/-- [PROVED] The `E10` cell chain with `OSpec.OpenSpecialR5`. -/
-theorem open24Rupert_of_cellCoverEmptyE10_28_R5 (hN : CellCoverEmptyE10 cells28) (hS : OSpec.OpenSpecialR5) :
-    Open24Rupert :=
-  open24Rupert_of_cellCoverEmptyE10_28_R3 hN (OSpec.openSpecialR5_iff_R3.1 hS)
 
 end Minimality.T24.Cell

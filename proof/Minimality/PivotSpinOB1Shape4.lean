@@ -261,11 +261,6 @@ theorem hview : ∀ (_ : Fin 1), ∀ y ∈ Y, SpinTri Y vR y ∨ SpinCorner Y vR
     refine ⟨pt_mem _, pt_mem _, ?_⟩
     rw [fdet_pt]; exact_mod_cast corner_Q j hj
 
-theorem vR_ne : vR ≠ 0 := by
-  intro h
-  have := congrFun h 0
-  simp [vR, cst, vQ] at this
-
 theorem alpha_nn : ∀ r t, 0 ≤ alphaQ r t := by decide +kernel
 theorem mu_nn : ∀ r, 0 ≤ muQ r := by decide +kernel
 
@@ -358,26 +353,6 @@ theorem key (p : (Fin 3 → ℝ) × Bool)
     · fin_cases a <;> simp [Sd, SdQ]
     · simp [Sd, SdQ]
     · fin_cases a <;> fin_cases b' <;> simp [Sd, SdQ]
-
-/-- **Shape 4 is Rupert for every OB1 frame.** -/
-theorem shape4_rupert (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hGo : ∀ a b, a ≠ b → (Eᵀ * E) a b ≤ 0) : IsRupert (Y.image (emb E)) :=
-  Minimality.CornerEQ.isRupert_of_pivot_spin_ob1 (ι := Fin 23) (κ := Fin 1) Y E hE hGo rhoR sigR
-    htrip (fun _ => vR) (fun _ => sgR) (fun _ => AR) y0R y1R (fun _ => vR_ne) hview
-    (by
-      intro e he
-      have h1 : e = fun _ => e 0 := funext fun i => by fin_cases i; rfl
-      rw [h1]
-      exact key (e 0) (he 0))
-
-/-- the identity frame (orthonormal, Gram matrix `1`) satisfies the frame hypotheses -/
-theorem id_frame : (0 : ℝ) < (1 : Matrix (Fin 3) (Fin 3) ℝ).det ∧
-    ∀ a b : Fin 3, a ≠ b → ((1 : Matrix (Fin 3) (Fin 3) ℝ)ᵀ * 1 : Matrix (Fin 3) (Fin 3) ℝ) a b ≤ 0 := by
-  refine ⟨by simp, fun a b hab => ?_⟩
-  simp [hab]
-
-theorem shape4_rupert_id : IsRupert (Y.image (emb (1 : Matrix (Fin 3) (Fin 3) ℝ))) :=
-  shape4_rupert 1 id_frame.1 id_frame.2
 
 end
 

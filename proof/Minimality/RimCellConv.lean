@@ -122,7 +122,6 @@ theorem edge_pos_of_weak {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin
     ← sub_sub_sub_cancel_right (y (i - 1)) (y (i + 1)) (y i)] at hδ
   exact omega_key u _ _ _ _ hα hβ hγ hδ hw
 
-
 theorem exists_rot_cross2 (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) (u : Fin 3 → ℝ)
     (hu : u ≠ 0) :
     ∃ R : Matrix (Fin 3) (Fin 3) ℝ, R ∈ SO3 ∧ ∃ r : ℝ, 0 < r ∧ ∀ a b : Fin 3 → ℝ,
@@ -172,7 +171,6 @@ theorem triples_of_edge {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin 
   have := hrel (y j - y i) (y l - y i)
   simp only [Matrix.det_one, one_mul] at this
   rw [← this]; exact mul_pos hr h1
-
 
 /-- The cone of views along which every consecutive triple of the rim turns left. -/
 def convSet {k : ℕ} (y : ZMod k → Fin 3 → ℝ) : Set (Fin 3 → ℝ) :=
@@ -242,7 +240,6 @@ theorem strict_of_conv_path {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → 
   have h1 : (1 : unitInterval) ∈ u ⁻¹' O := by rw [this]; trivial
   have e : u 1 = c := by simp [u]
   rw [← e]; exact h1
-
 
 /-- The orientation inequalities of the rim `y` against the points of `Y` (the open cell). -/
 def cellSet {k : ℕ} (Y : Finset (Fin 3 → ℝ)) (y : ZMod k → Fin 3 → ℝ) : Set (Fin 3 → ℝ) :=
@@ -335,22 +332,6 @@ theorem exists_unimodal_of_conv_pair {k : ℕ} [NeZero k] (hk : 3 ≤ k)
     (fun i => Finset.mem_image_of_mem _ (Finset.mem_univ i)) (f q) hcell' q hperp' hinj
   exact ⟨q, hqA', hz⟩
 
-/-- **(2) of Lemma N, the corner-normal pair certificate.**  `p` is interior to a set `A` of views
-satisfying the orientation inequalities of the rim `y` (a cell, `k ≥ 3`); `c` turns every
-consecutive rim triple left (`c ∈ convSet y`, the open cone `Conv(R)`); the views `E p`, `E c`
-are orthogonal.  Then `E Y` is Rupert.  Only `c ∈ convSet y` is used, not that `R` is a rim
-of the polytope along `c`. -/
-theorem isRupert_of_conv_pair {k : ℕ} [NeZero k] (hk : 3 ≤ k)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (y : ZMod k → Fin 3 → ℝ) (hy : Function.Injective y) (Y : Finset (Fin 3 → ℝ))
-    (hyY : ∀ i, y i ∈ Y) {A : Set (Fin 3 → ℝ)} (hA : A ⊆ cellSet Y y)
-    {p c : Fin 3 → ℝ} (hp : p ∈ interior A) (hc : c ∈ convSet y)
-    (hperp : ((Eᵀ * E) *ᵥ c) ⬝ᵥ p = 0) :
-    IsRupert (Y.image (emb E)) := by
-  obtain ⟨q, hqA, hz⟩ := exists_unimodal_of_conv_pair hk E hE y hy Y hyY hA hp hc hperp
-  exact isRupert_of_rimCell_zmod hk E hE y hy Y hyY q
-    (ne_zero_of_edge hk y q (edge_of_cell hy hyY hqA)) hqA hz
-
 theorem isOpen_cellSet {k : ℕ} [NeZero k] (Y : Finset (Fin 3 → ℝ)) (y : ZMod k → Fin 3 → ℝ) :
     IsOpen (cellSet Y y) := by
   have : cellSet Y y = ⋂ i : ZMod k, ⋂ v : Y, ⋂ (_ : v.1 ≠ y i ∧ v.1 ≠ y (i + 1)),
@@ -414,6 +395,5 @@ theorem isRupert_of_conv_pair_closure {k : ℕ} [NeZero k] (hk : 3 ≤ k)
   obtain ⟨q, hqA, hz⟩ := exists_unimodal_of_conv_pair_closure hk E hE y hy Y hyY hρ hσ hneg
   exact isRupert_of_rimCell_zmod hk E hE y hy Y hyY q
     (ne_zero_of_edge hk y q (edge_of_cell hy hyY hqA)) hqA hz
-
 
 end Minimality.RimCell

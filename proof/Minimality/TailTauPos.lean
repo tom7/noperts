@@ -8,7 +8,6 @@ public import Minimality.SeamT1Closed
 public import Minimality.TailLam2Split
 public import Minimality.TailK2Wire
 public import Minimality.Type24Chamber
-public import Minimality.ChamberRes
 public import Minimality.ResidueRWindow
 
 @[expose] public section
@@ -20,7 +19,7 @@ namespace Minimality.TailTauPos
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.Frame
-  Minimality.MidAssembly Minimality.ChamberRes
+  Minimality.MidAssembly
 
 /-! ### Scalar layer -/
 section Scalar
@@ -162,14 +161,6 @@ theorem tau_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
   rw [hgf] at hX
   nlinarith [mul_nonneg (mul_pos ht hW).le (neg_nonneg.2 hneg),
     mul_pos (neg_pos.2 hm) (neg_pos.2 hX)]
-
-theorem sigma_nonpos_of_tail {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hR : ChamberRes24 x F s t) (hs : 0 < s) (ht : 0 < t)
-    (hq : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg : gdet x < 0) (ht1 : t ≤ 1) : Minimality.OffBandWlog.sigma542 F ≤ 0 := by
-  by_contra h
-  push Not at h
-  exact hR.sigmaTau ⟨h, tau_pos F hs ht hq hR.base hg ht1⟩
 
 end Frame
 end Minimality.TailTauPos

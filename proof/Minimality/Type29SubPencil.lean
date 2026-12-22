@@ -55,36 +55,12 @@ theorem u4_u5_G4_id :
       S_sp s t * G4_sp b0 h0 b2 h2 := by
   dsimp only [U4_sp, U5_sp, DG4_sp, DG5_sp, D023_sp, D0_sp, G4_sp, G5_sp, S_sp]; ring
 
-theorem u5_u4_G5_id :
-    s * U5_sp a0 b0 h0 a2 b2 h2 s t + (s - 1) * U4_sp a0 b0 h0 a2 b2 h2 s t =
-      -S_sp s t * G5_sp a0 h0 a2 h2 := by
-  dsimp only [U4_sp, U5_sp, DG4_sp, DG5_sp, D023_sp, D0_sp, G4_sp, G5_sp, S_sp]; ring
-
-theorem P4_G5_sub_P5_G4_id :
-    P4C_sp b0 h0 b2 h2 * G5_sp a0 h0 a2 h2 - P5C_sp a0 h0 a2 h2 * G4_sp b0 h0 b2 h2 =
-      -(h2 - h0) * D0_sp a0 b0 a2 b2 := by
-  dsimp only [P4C_sp, P5C_sp, G4_sp, G5_sp, D0_sp]; ring
-
-theorem D035_D234_sub_P0_P2_id :
-    D035_sp a0 b0 h0 s t * D234_sp a2 b2 h2 s t -
-        P0_sp a0 b0 h0 s t * P2_sp a2 b2 h2 s t =
-      -S_sp s t * D023_sp a0 b0 h0 a2 b2 h2 s t := by
-  dsimp only [D035_sp, D234_sp, P0_sp, P2_sp, D023_sp, D0_sp, G4_sp, G5_sp, S_sp]; ring
-
 theorem qA5_U4_sub_qA4_U5_id :
     qA5_sp a2 b2 s t * U4_sp a0 b0 h0 a2 b2 h2 s t -
         qA4_sp a2 b2 s t * U5_sp a0 b0 h0 a2 b2 h2 s t =
       -S_sp s t * (h2 - 1) * D0_sp a0 b0 a2 b2 := by
   dsimp only [qA4_sp, qA5_sp, U4_sp, U5_sp, DG4_sp, DG5_sp, D023_sp, D0_sp, G4_sp, G5_sp, S_sp]
   ring
-
-theorem P0_eq_p0_id :
-    P0_sp a0 b0 h0 s t = (1 - a0 - b0 - h0) * t + b0 * (s + t - 1) := by
-  dsimp only [P0_sp]; ring
-
-theorem P2_eq_p2_id :
-    P2_sp a2 b2 h2 s t = a2 * (s + t - 1) + (1 - a2 - b2 - h2) * s := by
-  dsimp only [P2_sp]; ring
 
 /-- **S1**: `Identity Syz-012-14-Q` componentwise:
 `-G4 * v012 + (h2 - h0) * D0 * v14 + P4 * vQ = 0`. -/
@@ -103,37 +79,6 @@ end S1
 section S3
 
 variable (a0 b0 h0 a2 b2 h2 s t G44 G55 g45 : R)
-
-/-- **`S3`**: `Cert-FB-CQ5+` (`eta5 > 0` branch) polynomial identity with the A32 referee's
-corrected constant `S^3`. -/
-theorem cert_FB_CQ5_pos_eta5_pos :
-    let S := S_sp s t
-    let D0 := D0_sp a0 b0 a2 b2
-    let G4 := G4_sp b0 h0 b2 h2
-    let P4 := P4C_sp b0 h0 b2 h2
-    let U4 := U4_sp a0 b0 h0 a2 b2 h2 s t
-    let U5 := U5_sp a0 b0 h0 a2 b2 h2 s t
-    let qA4 := qA4_sp a2 b2 s t
-    let qA5 := qA5_sp a2 b2 s t
-    let B1_6 := P4 * (-s * U4 * G44 - t * U5 * G55 - (s * U5 + t * U4) * g45)
-    let B2_diff := (h2 - h0) * D0 * (qA4 * (1 - t) * G44 + qA5 * t * G55 + (qA4 * t + qA5 * (1 - t)) * g45)
-    let Q5_pos := -S * U5 * G55 - S * U4 * g45
-    let eta5 := s * U4 * qA5 - (1 - t) * U5 * qA4
-    (h2 - h0) * D0 * S * U5 * qA4 * (1 - t) * B1_6 +
-      s * P4 * U4 * S * U5 * B2_diff +
-      (h2 - h0) * D0 * P4 * t * eta5 * Q5_pos =
-      S ^ 3 * s * (h2 - 1) * (h2 - h0) * D0 ^ 2 * P4 * G4 * g45 := by
-  intro S D0 G4 P4 U4 U5 qA4 qA5 B1_6 B2_diff Q5_pos eta5
-  have hG := u4_u5_G4_id a0 b0 h0 a2 b2 h2 s t
-  have hQ := qA5_U4_sub_qA4_U5_id a0 b0 h0 a2 b2 h2 s t
-  change t * U4 - (1 - t) * U5 = S * G4 at hG
-  change qA5 * U4 - qA4 * U5 = -S * (h2 - 1) * D0 at hQ
-  -- The two syzygies suffice once the smaller polynomials are treated as variables.
-  dsimp only [B1_6, B2_diff, Q5_pos, eta5]
-  clear_value S D0 G4 P4 U4 U5 qA4 qA5
-  linear_combination
-    -((h2 - h0) * D0 * P4 * S * s * g45 * (qA5 * U4 - qA4 * U5)) * hG -
-      (h2 - h0) * D0 * P4 * S ^ 2 * s * G4 * g45 * hQ
 
 end S3
 
@@ -502,114 +447,6 @@ theorem nf29_row_eq_inner {x : Fin 7 → ℝ³} (N : NF29 x) (v4 v5 : ℝ)
     real_inner_comm (x 5 - x 6) (x 4 - x 6)]
   ring
 
-/-- **Geometric `C_Q1 × W14 × F-B` closure on `G*`** for `NF29 x` (`K1a` branch `N.a2 < 0`). -/
-theorem cert_FB_CQ1_NF29_false {x : Fin 7 → ℝ³} (N : NF29 x) (ha2 : N.a2 < 0)
-    (hh2 : 1 < N.h2) (hh0 : N.h0 < 1) (ht1 : N.t < 1)
-    (hU4 : 0 < U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hU5 : 0 < U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hG4 : 0 < G4_sp N.b0 N.h0 N.b2 N.h2)
-    (hb0h0 : 0 < 1 - N.b0 - N.h0)
-    (hQ24 : ⟪x 4 - x 6, (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) • (x 4 - x 6) +
-        (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) • (x 5 - x 6)⟫ ≤
-      ⟪x 2 - x 6, (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) • (x 4 - x 6) +
-        (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) • (x 5 - x 6)⟫)
-    (hQ40 : ⟪x 4 - x 6, (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) • (x 4 - x 6) +
-        (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) • (x 5 - x 6)⟫ ≤ 0)
-    (hQ50 : ⟪x 5 - x 6, (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) • (x 4 - x 6) +
-        (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) • (x 5 - x 6)⟫ ≤ 0)
-    (hW12 : ⟪x 1 - x 6, (1 - N.t) • (x 4 - x 6) + N.t • (x 5 - x 6)⟫ ≤
-      ⟪x 2 - x 6, (1 - N.t) • (x 4 - x 6) + N.t • (x 5 - x 6)⟫)
-    (hW32 : ⟪x 3 - x 6, (1 - N.t) • (x 4 - x 6) + N.t • (x 5 - x 6)⟫ ≤
-      ⟪x 2 - x 6, (1 - N.t) • (x 4 - x 6) + N.t • (x 5 - x 6)⟫)
-    (hFB : ⟪x 2 - x 6, ((1 - N.t) * P5C_sp N.a0 N.h0 N.a2 N.h2 - N.s * P4C_sp N.b0 N.h0 N.b2 N.h2) • (x 4 - x 6) +
-        (N.t * P5C_sp N.a0 N.h0 N.a2 N.h2 + (N.s - 1) * P4C_sp N.b0 N.h0 N.b2 N.h2) • (x 5 - x 6)⟫ ≤
-      ⟪x 1 - x 6, ((1 - N.t) * P5C_sp N.a0 N.h0 N.a2 N.h2 - N.s * P4C_sp N.b0 N.h0 N.b2 N.h2) • (x 4 - x 6) +
-        (N.t * P5C_sp N.a0 N.h0 N.a2 N.h2 + (N.s - 1) * P4C_sp N.b0 N.h0 N.b2 N.h2) • (x 5 - x 6)⟫) :
-    False := by
-  have hS : 0 < S_sp N.s N.t := sub_pos.mpr N.hst
-  have hD0 : 0 < D0_sp N.a0 N.b0 N.a2 N.b2 := N.hDD
-  have hP4 : 0 < P4C_sp N.b0 N.h0 N.b2 N.h2 := by
-    dsimp [P4C_sp]; linarith [N.hF4]
-  have hqA4 : 0 < qA4_sp N.a2 N.b2 N.s N.t := by
-    dsimp [qA4_sp]
-    have ht1' : 0 < 1 - N.t := sub_pos.mpr ht1
-    linarith [mul_pos (neg_pos.mpr ha2) ht1', mul_pos (neg_pos.mpr N.hb2) N.hs]
-  have hG55 : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ :=
-    real_inner_self_pos.mpr (sub_ne_zero.mpr (fun h => absurd (N.inj h) (by decide)))
-  have hqc := nf29_q_coords N
-  dsimp only at hqc
-  have h3c : S_sp N.s N.t • (x 3 - x 6) =
-      (0 : ℝ) • (x 4 - x 6) + (0 : ℝ) • (x 5 - x 6) + (S_sp N.s N.t * 1) • (x 3 - x 6) := by module
-  have h6c : S_sp N.s N.t • (x 6 - x 6) =
-      (0 : ℝ) • (x 4 - x 6) + (0 : ℝ) • (x 5 - x 6) + (S_sp N.s N.t * 0) • (x 3 - x 6) := by module
-  have h1c : S_sp N.s N.t • (x 1 - x 6) =
-      N.s • (x 4 - x 6) + N.t • (x 5 - x 6) + (S_sp N.s N.t * 0) • (x 3 - x 6) := by
-    rw [hqc.2.1]; module
-  have h4c : S_sp N.s N.t • (x 4 - x 6) =
-      S_sp N.s N.t • (x 4 - x 6) + (0 : ℝ) • (x 5 - x 6) + (S_sp N.s N.t * 0) • (x 3 - x 6) := by
-    module
-  have h5c : S_sp N.s N.t • (x 5 - x 6) =
-      (0 : ℝ) • (x 4 - x 6) + S_sp N.s N.t • (x 5 - x 6) + (S_sp N.s N.t * 0) • (x 3 - x 6) := by
-    module
-  have h2c : S_sp N.s N.t • (x 2 - x 6) =
-      P2_sp N.a2 N.b2 N.h2 N.s N.t • (x 4 - x 6) +
-      D234_sp N.a2 N.b2 N.h2 N.s N.t • (x 5 - x 6) + (S_sp N.s N.t * N.h2) • (x 3 - x 6) := hqc.2.2
-  have e24 := nf29_row_eq_inner N (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (i := 2) (j := 4)
-    (q4j := S_sp N.s N.t) (q5j := 0) (Yj := 0) h2c h4c
-  have e64 := nf29_row_eq_inner N (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (i := 6) (j := 4)
-    (q4i := 0) (q5i := 0) (Yi := 0) (q4j := S_sp N.s N.t) (q5j := 0) (Yj := 0) h6c h4c
-  have e65 := nf29_row_eq_inner N (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (i := 6) (j := 5)
-    (q4i := 0) (q5i := 0) (Yi := 0) (q4j := 0) (q5j := S_sp N.s N.t) (Yj := 0) h6c h5c
-  have e21 := nf29_row_eq_inner N (1 - N.t) N.t (i := 2) (j := 1)
-    (q4j := N.s) (q5j := N.t) (Yj := 0) h2c h1c
-  have e23 := nf29_row_eq_inner N (1 - N.t) N.t (i := 2) (j := 3)
-    (q4j := 0) (q5j := 0) (Yj := 1) h2c h3c
-  have e12 := nf29_row_eq_inner N
-    ((1 - N.t) * P5C_sp N.a0 N.h0 N.a2 N.h2 - N.s * P4C_sp N.b0 N.h0 N.b2 N.h2)
-    (N.t * P5C_sp N.a0 N.h0 N.a2 N.h2 + (N.s - 1) * P4C_sp N.b0 N.h0 N.b2 N.h2)
-    (i := 1) (j := 2) (q4i := N.s) (q5i := N.t) (Yi := 0) h1c h2c
-  simp only [sub_zero, zero_sub] at e24 e64 e65 e21 e23 e12
-  have r24 : 0 ≤ Row_sp (P2_sp N.a2 N.b2 N.h2 N.s N.t - S_sp N.s N.t) (D234_sp N.a2 N.b2 N.h2 N.s N.t) N.h2
-      (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) := by
-    rw [e24, show x 2 - x 4 = (x 2 - x 6) - (x 4 - x 6) by abel, inner_sub_left]
-    exact mul_nonneg hS.le (sub_nonneg.mpr hQ24)
-  have q4n : 0 ≤ Row_sp (-S_sp N.s N.t) 0 0
-      (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) := by
-    rw [e64, show x 6 - x 4 = -(x 4 - x 6) by abel, inner_neg_left]
-    exact mul_nonneg hS.le (neg_nonneg.mpr hQ40)
-  have q5n : 0 ≤ Row_sp 0 (-S_sp N.s N.t) 0
-      (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) := by
-    rw [e65, show x 6 - x 5 = -(x 5 - x 6) by abel, inner_neg_left]
-    exact mul_nonneg hS.le (neg_nonneg.mpr hQ50)
-  have r21 : 0 ≤ Row_sp (P2_sp N.a2 N.b2 N.h2 N.s N.t - N.s) (D234_sp N.a2 N.b2 N.h2 N.s N.t - N.t) N.h2
-      (1 - N.t) N.t ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) := by
-    rw [e21, show x 2 - x 1 = (x 2 - x 6) - (x 1 - x 6) by abel, inner_sub_left]
-    exact mul_nonneg hS.le (sub_nonneg.mpr hW12)
-  have r23 : 0 ≤ Row_sp (P2_sp N.a2 N.b2 N.h2 N.s N.t) (D234_sp N.a2 N.b2 N.h2 N.s N.t) (N.h2 - 1)
-      (1 - N.t) N.t ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) := by
-    rw [e23, show x 2 - x 3 = (x 2 - x 6) - (x 3 - x 6) by abel, inner_sub_left]
-    exact mul_nonneg hS.le (sub_nonneg.mpr hW32)
-  have r12 : 0 ≤ Row_sp (N.s - P2_sp N.a2 N.b2 N.h2 N.s N.t) (N.t - D234_sp N.a2 N.b2 N.h2 N.s N.t) (-N.h2)
-      ((1 - N.t) * P5C_sp N.a0 N.h0 N.a2 N.h2 - N.s * P4C_sp N.b0 N.h0 N.b2 N.h2)
-      (N.t * P5C_sp N.a0 N.h0 N.a2 N.h2 + (N.s - 1) * P4C_sp N.b0 N.h0 N.b2 N.h2)
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) := by
-    rw [e12, show x 1 - x 2 = (x 1 - x 6) - (x 2 - x 6) by abel, inner_sub_left]
-    exact mul_nonneg hS.le (sub_nonneg.mpr hFB)
-  exact cert_FB_CQ1_false hh2 hh0 N.ht ht1 hU4 hU5 hG4 hb0h0 hqA4 hD0 hP4 hS hG55
-    r24 q4n q5n r21 r23 r12
-
 end S2Geometry
 
 section DB
@@ -645,15 +482,6 @@ def m21_sp (a0 b0 h0 a2 b2 h2 s t : R) : R :=
   P4C_sp b0 h0 b2 h2 * U4_sp a0 b0 h0 a2 b2 h2 s t * del12_sp a0 b0 h0 a2 b2 h2 s t +
     (1 - t) * (h2 - 1) * (h2 - h0) * D0_sp a0 b0 a2 b2 ^ 2 *
       (v4_sp a0 b0 h0 a2 b2 h2 s t + (1 - t) * (h2 - h0))
-
-def As_sp (a0 b0 h0 a2 b2 h2 : R) : R :=
-  -b2 * (h2 - h0) * D0_sp a0 b0 a2 b2 - (h2 - 1) * P4C_sp b0 h0 b2 h2 * G4_sp b0 h0 b2 h2
-
-def g2c_sp (a0 b0 h0 a2 b2 h2 : R) : R :=
-  (1 - a2 - h2) * P4C_sp b0 h0 b2 h2 - b2 * P5C_sp a0 h0 a2 h2
-
-def E24_sp (a0 b0 h0 a2 b2 h2 : R) : R :=
-  a0 * b2 + (1 - h2 - a2) * b0 - b2 * (1 - h0)
 
 /-- `A35-REFEREE` L1: block `B20` eliminates `g34, g35`. -/
 theorem block_B20 (a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35 : R) :
@@ -770,18 +598,6 @@ theorem cert_FB_CQ34_common (a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35 : R) :
   linear_combination P4 * hCQ1 + (h2 - 1) * (1 - t) ^ 2 * D0 * hB20 +
     (1 - t) * (h2 - 1) * D0 * hExtra
 
-/-- `A35-REFEREE` L6: `del12_sp` split in quadrant II. -/
-theorem del12_split (a0 b0 h0 a2 b2 h2 s t : R) :
-    P4C_sp b0 h0 b2 h2 * del12_sp a0 b0 h0 a2 b2 h2 s t =
-      (-v4_sp a0 b0 h0 a2 b2 h2 s t) * As_sp a0 b0 h0 a2 b2 h2 +
-        (1 - t) * (h2 - h0) * D0_sp a0 b0 a2 b2 * g2c_sp a0 b0 h0 a2 b2 h2 ∧
-    g2c_sp a0 b0 h0 a2 b2 h2 =
-      h2 * E24_sp a0 b0 h0 a2 b2 h2 + b2 * (h2 - h0) := by
-  constructor <;>
-    · dsimp only [del12_sp, v4_sp, As_sp, g2c_sp, E24_sp, qA4_sp, U4_sp, DG5_sp, D023_sp, D0_sp,
-        G4_sp, G5_sp, P4C_sp, P5C_sp]
-      ring
-
 end DBSpec
 
 /-- `A35-REFEREE` L4: positivity of `K*`, `m20`, `m24`, `m23`, `m12` from `G*` + `K1a` region facts only. -/
@@ -854,25 +670,6 @@ theorem cert_FB_CQ34_false {a0 b0 h0 a2 b2 h2 s t G44 G55 g45 g34 g35 : ℝ}
     linarith
   linarith [mul_nonneg hm20.le hQ20, mul_nonneg hm24.le hQ24, mul_nonneg hm21 hW21,
     mul_nonneg hm23.le hW23, mul_nonneg hm12.le hF12]
-
-/-- Positivity corollary of `del12_split` in quadrant II. -/
-theorem del12_pos_of_split {a0 b0 h0 a2 b2 h2 s t : ℝ}
-    (hP4 : 0 < P4C_sp b0 h0 b2 h2) (hv4 : v4_sp a0 b0 h0 a2 b2 h2 s t < 0)
-    (ht : t < 1) (hAs : 0 ≤ As_sp a0 b0 h0 a2 b2 h2) (hg2c : 0 < g2c_sp a0 b0 h0 a2 b2 h2)
-    (hhD : 0 < (h2 - h0) * D0_sp a0 b0 a2 b2) :
-    0 < del12_sp a0 b0 h0 a2 b2 h2 s t := by
-  have hsp := (del12_split a0 b0 h0 a2 b2 h2 s t).1
-  have ht1 : 0 < 1 - t := sub_pos.mpr ht
-  have hv4' : 0 < -v4_sp a0 b0 h0 a2 b2 h2 s t := neg_pos.mpr hv4
-  have hprod : 0 < P4C_sp b0 h0 b2 h2 * del12_sp a0 b0 h0 a2 b2 h2 s t := by
-    rw [hsp]
-    have t1 : 0 ≤ (-v4_sp a0 b0 h0 a2 b2 h2 s t) * As_sp a0 b0 h0 a2 b2 h2 := by positivity
-    have t2 : 0 < (1 - t) * (h2 - h0) * D0_sp a0 b0 a2 b2 * g2c_sp a0 b0 h0 a2 b2 h2 := by
-      have : 0 < (1 - t) * ((h2 - h0) * D0_sp a0 b0 a2 b2) * g2c_sp a0 b0 h0 a2 b2 h2 := by
-        positivity
-      linarith
-    linarith
-  exact pos_of_mul_pos_right hprod hP4.le
 
 end DB
 
@@ -1052,152 +849,6 @@ theorem u23Q_cones_of_not_lexAny29 (N : NF29 x)
     (lexClause_of_notM hM2) (lexClause_of_frontOf hu_ne hF0234.frontOf)
     (lexClause_of_notM hM1) (lexClause_of_frontOf hu_ne hF1234.frontOf))
 
-/-- `C_Q1` rim bridge at `vQ = S • u23Q`. -/
-theorem cq1_of_not_lexAny29 (N : NF29 x)
-    (ha2 : N.a2 < 0) (hh2 : 1 < N.h2) (hh0 : N.h0 < 1)
-    (hdG4 : 0 < N.dG4) (hU4 : 0 < U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hU5 : 0 < U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hA0123 : LexClause (x 2) (x 6) (x 0) (x 4) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0123 : LexClause (x 0) (x 4) (x 2) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hA0124 : LexClause (x 2) (x 5) (x 0) (x 4) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0124 : LexClause (x 0) (x 4) (x 2) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA0134 : LexClause (x 2) (x 5) (x 0) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0134 : LexClause (x 0) (x 6) (x 2) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA0234 : LexClause (x 4) (x 5) (x 0) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0234 : LexClause (x 0) (x 6) (x 4) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hF1234 : FrontDet (x 2) (x 6) (x 4) (x 5) (N.u23Q x))
-    (hnf : ¬ Minimality.H29.LexAny29 (s0x_fac29 N.facets)) :
-    0 ≤ Row_sp (P2_sp N.a2 N.b2 N.h2 N.s N.t - S_sp N.s N.t) (D234_sp N.a2 N.b2 N.h2 N.s N.t) N.h2
-      (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) ∧
-    0 ≤ Row_sp (-S_sp N.s N.t) 0 0
-      (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) ∧
-    0 ≤ Row_sp 0 (-S_sp N.s N.t) 0
-      (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) := by
-  have hM : ⟪x 4, N.u23Q x⟫ ≤ ⟪x 2, N.u23Q x⟫ ∧ ⟪x 4, N.u23Q x⟫ ≤ ⟪x 6, N.u23Q x⟫ ∧
-      ⟪x 5, N.u23Q x⟫ ≤ ⟪x 2, N.u23Q x⟫ ∧ ⟪x 5, N.u23Q x⟫ ≤ ⟪x 6, N.u23Q x⟫ := by
-    by_contra hnot
-    obtain ⟨hdG, hK, h4, h5⟩ := u23Q_params_of_Gstar N ha2 hh2 hh0 hdG4 hU4 hU5
-    have hu_ne : N.u23Q x ≠ 0 := u23Q_ne_zero N hU4
-    exact hnf (lexAny29_U023Qx_clauses N hdG hdG4 hh0 N.hE35 hK hh2.le h4 h5
-      hA0123 hB0123 hA0124 hB0124 hA0134 hB0134 hA0234 hB0234
-      (lexClause_of_notM hnot) (lexClause_of_frontOf hu_ne hF1234.frontOf))
-  have hqc := nf29_q_coords N
-  dsimp only at hqc
-  have h6c : S_sp N.s N.t • (x 6 - x 6) =
-      (0 : ℝ) • (x 4 - x 6) + (0 : ℝ) • (x 5 - x 6) + (S_sp N.s N.t * 0) • (x 3 - x 6) := by module
-  have h4c : S_sp N.s N.t • (x 4 - x 6) =
-      S_sp N.s N.t • (x 4 - x 6) + (0 : ℝ) • (x 5 - x 6) + (S_sp N.s N.t * 0) • (x 3 - x 6) := by module
-  have h5c : S_sp N.s N.t • (x 5 - x 6) =
-      (0 : ℝ) • (x 4 - x 6) + S_sp N.s N.t • (x 5 - x 6) + (S_sp N.s N.t * 0) • (x 3 - x 6) := by module
-  have h2c : S_sp N.s N.t • (x 2 - x 6) =
-      P2_sp N.a2 N.b2 N.h2 N.s N.t • (x 4 - x 6) +
-      D234_sp N.a2 N.b2 N.h2 N.s N.t • (x 5 - x 6) + (S_sp N.s N.t * N.h2) • (x 3 - x 6) := hqc.2.2
-  have r24 := row_of_dir_le (nf29_vQ_eq_u23Q N) h2c h4c hM.1
-  have q4n := row_of_dir_le (nf29_vQ_eq_u23Q N) h6c h4c hM.2.1
-  have q5n := row_of_dir_le (nf29_vQ_eq_u23Q N) h6c h5c hM.2.2.2
-  simp only [sub_zero, zero_sub] at r24 q4n q5n
-  exact ⟨r24, q4n, q5n⟩
-
-/-- `C_Q3` rim bridge at `vQ = S • u23Q`: yields `0 ≤ Q20 ∧ 0 ≤ Q24`. -/
-theorem cq3_of_not_lexAny29 (N : NF29 x)
-    (ha2 : N.a2 < 0) (hh2 : 1 < N.h2) (hh0 : N.h0 < 1)
-    (hdG4 : 0 < N.dG4) (hU4 : 0 < U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hU5 : 0 < U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hF0123 : FrontDet (x 2) (x 6) (x 0) (x 4) (N.u23Q x))
-    (hA0124 : LexClause (x 2) (x 5) (x 0) (x 4) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0124 : LexClause (x 0) (x 4) (x 2) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA0134 : LexClause (x 2) (x 5) (x 0) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0134 : LexClause (x 0) (x 6) (x 2) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA0234 : LexClause (x 4) (x 5) (x 0) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0234 : LexClause (x 0) (x 6) (x 4) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA1234 : LexClause (x 4) (x 5) (x 2) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB1234 : LexClause (x 2) (x 6) (x 4) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hnf : ¬ Minimality.H29.LexAny29 (s0x_fac29 N.facets)) :
-    0 ≤ Row_sp (P2_sp N.a2 N.b2 N.h2 N.s N.t - D035_sp N.a0 N.b0 N.h0 N.s N.t)
-      (D234_sp N.a2 N.b2 N.h2 N.s N.t - P0_sp N.a0 N.b0 N.h0 N.s N.t) (N.h2 - N.h0)
-      (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) ∧
-    0 ≤ Row_sp (P2_sp N.a2 N.b2 N.h2 N.s N.t - S_sp N.s N.t) (D234_sp N.a2 N.b2 N.h2 N.s N.t) N.h2
-      (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) := by
-  have hM : ⟪x 0, N.u23Q x⟫ ≤ ⟪x 2, N.u23Q x⟫ ∧ ⟪x 0, N.u23Q x⟫ ≤ ⟪x 6, N.u23Q x⟫ ∧
-      ⟪x 4, N.u23Q x⟫ ≤ ⟪x 2, N.u23Q x⟫ ∧ ⟪x 4, N.u23Q x⟫ ≤ ⟪x 6, N.u23Q x⟫ := by
-    by_contra hnot
-    obtain ⟨hdG, hK, h4, h5⟩ := u23Q_params_of_Gstar N ha2 hh2 hh0 hdG4 hU4 hU5
-    have hu_ne : N.u23Q x ≠ 0 := u23Q_ne_zero N hU4
-    exact hnf (lexAny29_U023Qx_clauses N hdG hdG4 hh0 N.hE35 hK hh2.le h4 h5
-      (lexClause_of_frontOf hu_ne hF0123.frontOf) (lexClause_of_notM hnot)
-      hA0124 hB0124 hA0134 hB0134 hA0234 hB0234 hA1234 hB1234)
-  have hqc := nf29_q_coords N
-  dsimp only at hqc
-  have h0c : S_sp N.s N.t • (x 0 - x 6) =
-      D035_sp N.a0 N.b0 N.h0 N.s N.t • (x 4 - x 6) +
-      P0_sp N.a0 N.b0 N.h0 N.s N.t • (x 5 - x 6) + (S_sp N.s N.t * N.h0) • (x 3 - x 6) := hqc.1
-  have h4c : S_sp N.s N.t • (x 4 - x 6) =
-      S_sp N.s N.t • (x 4 - x 6) + (0 : ℝ) • (x 5 - x 6) + (S_sp N.s N.t * 0) • (x 3 - x 6) := by module
-  have h2c : S_sp N.s N.t • (x 2 - x 6) =
-      P2_sp N.a2 N.b2 N.h2 N.s N.t • (x 4 - x 6) +
-      D234_sp N.a2 N.b2 N.h2 N.s N.t • (x 5 - x 6) + (S_sp N.s N.t * N.h2) • (x 3 - x 6) := hqc.2.2
-  have r20 := row_of_dir_le (nf29_vQ_eq_u23Q N) h2c h0c hM.1
-  have r24 := row_of_dir_le (nf29_vQ_eq_u23Q N) h2c h4c hM.2.2.1
-  simp only [sub_zero] at r24
-  exact ⟨r20, r24⟩
-
-/-- `C_Q4` rim bridge at `vQ = S • u23Q`: yields `0 ≤ Q20 ∧ 0 ≤ Q24`. -/
-theorem cq4_of_not_lexAny29 (N : NF29 x)
-    (ha2 : N.a2 < 0) (hh2 : 1 < N.h2) (hh0 : N.h0 < 1)
-    (hdG4 : 0 < N.dG4) (hU4 : 0 < U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hU5 : 0 < U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hA0123 : LexClause (x 2) (x 6) (x 0) (x 4) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0123 : LexClause (x 0) (x 4) (x 2) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hF0124 : FrontDet (x 2) (x 5) (x 0) (x 4) (N.u23Q x))
-    (hA0134 : LexClause (x 2) (x 5) (x 0) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0134 : LexClause (x 0) (x 6) (x 2) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA0234 : LexClause (x 4) (x 5) (x 0) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0234 : LexClause (x 0) (x 6) (x 4) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA1234 : LexClause (x 4) (x 5) (x 2) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB1234 : LexClause (x 2) (x 6) (x 4) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hnf : ¬ Minimality.H29.LexAny29 (s0x_fac29 N.facets)) :
-    0 ≤ Row_sp (P2_sp N.a2 N.b2 N.h2 N.s N.t - D035_sp N.a0 N.b0 N.h0 N.s N.t)
-      (D234_sp N.a2 N.b2 N.h2 N.s N.t - P0_sp N.a0 N.b0 N.h0 N.s N.t) (N.h2 - N.h0)
-      (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) ∧
-    0 ≤ Row_sp (P2_sp N.a2 N.b2 N.h2 N.s N.t - S_sp N.s N.t) (D234_sp N.a2 N.b2 N.h2 N.s N.t) N.h2
-      (-U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t) (-U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ (S_sp N.s N.t) := by
-  have hM : ⟪x 0, N.u23Q x⟫ ≤ ⟪x 2, N.u23Q x⟫ ∧ ⟪x 0, N.u23Q x⟫ ≤ ⟪x 5, N.u23Q x⟫ ∧
-      ⟪x 4, N.u23Q x⟫ ≤ ⟪x 2, N.u23Q x⟫ ∧ ⟪x 4, N.u23Q x⟫ ≤ ⟪x 5, N.u23Q x⟫ := by
-    by_contra hnot
-    obtain ⟨hdG, hK, h4, h5⟩ := u23Q_params_of_Gstar N ha2 hh2 hh0 hdG4 hU4 hU5
-    have hu_ne : N.u23Q x ≠ 0 := u23Q_ne_zero N hU4
-    exact hnf (lexAny29_U023Qx_clauses N hdG hdG4 hh0 N.hE35 hK hh2.le h4 h5
-      hA0123 hB0123 (lexClause_of_frontOf hu_ne hF0124.frontOf) (lexClause_of_notM hnot)
-      hA0134 hB0134 hA0234 hB0234 hA1234 hB1234)
-  have hqc := nf29_q_coords N
-  dsimp only at hqc
-  have h0c : S_sp N.s N.t • (x 0 - x 6) =
-      D035_sp N.a0 N.b0 N.h0 N.s N.t • (x 4 - x 6) +
-      P0_sp N.a0 N.b0 N.h0 N.s N.t • (x 5 - x 6) + (S_sp N.s N.t * N.h0) • (x 3 - x 6) := hqc.1
-  have h4c : S_sp N.s N.t • (x 4 - x 6) =
-      S_sp N.s N.t • (x 4 - x 6) + (0 : ℝ) • (x 5 - x 6) + (S_sp N.s N.t * 0) • (x 3 - x 6) := by module
-  have h2c : S_sp N.s N.t • (x 2 - x 6) =
-      P2_sp N.a2 N.b2 N.h2 N.s N.t • (x 4 - x 6) +
-      D234_sp N.a2 N.b2 N.h2 N.s N.t • (x 5 - x 6) + (S_sp N.s N.t * N.h2) • (x 3 - x 6) := hqc.2.2
-  have r20 := row_of_dir_le (nf29_vQ_eq_u23Q N) h2c h0c hM.1
-  have r24 := row_of_dir_le (nf29_vQ_eq_u23Q N) h2c h4c hM.2.2.1
-  simp only [sub_zero] at r24
-  exact ⟨r20, r24⟩
-
 /-- `F-B` rim bridge at `v012 = S • bLine`: requires the four `bLine` facet signs (`0 < v035`,
 `v234 < 0`, `v346 < 0`, `0 < v356`), the four `{0124, 0134, 0234, 1234}` clauses on `![1, 2, 3, 6, 5]`,
 and the `F-B` front diagonal `FrontDet (x 1) (x 3) (x 2) (x 6) (N.bLine x)`. -/
@@ -1235,135 +886,6 @@ theorem fb_of_not_lexAny29 (N : NF29 x)
   have r12 := row_of_dir_le (nf29_v012_eq_bLine N) h1c h2c hM.1
   rw [zero_sub] at r12
   exact r12
-
-/-- Leaf corollary for `C_Q1 × W14 × F-B` on `G*`. -/
-theorem cert_FB_CQ1_leaf (N : NF29 x)
-    (hk : N.a2 < 0) (hh2 : 1 < N.h2) (hh0 : N.h0 < 1) (ht1 : N.t < 1)
-    (hU4 : 0 < U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hU5 : 0 < U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hG4 : 0 < G4_sp N.b0 N.h0 N.b2 N.h2) (hb0h0 : 0 < 1 - N.b0 - N.h0)
-    (hA0123 : LexClause (x 2) (x 6) (x 0) (x 4) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0123 : LexClause (x 0) (x 4) (x 2) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hA0124 : LexClause (x 2) (x 5) (x 0) (x 4) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0124 : LexClause (x 0) (x 4) (x 2) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA0134 : LexClause (x 2) (x 5) (x 0) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0134 : LexClause (x 0) (x 6) (x 2) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA0234 : LexClause (x 4) (x 5) (x 0) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0234 : LexClause (x 0) (x 6) (x 4) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hF1234Q : FrontDet (x 2) (x 6) (x 4) (x 5) (N.u23Q x))
-    (h035 : 0 < N.v035) (h234 : N.v234 < 0) (h346 : N.v346 < 0) (h356 : 0 < N.v356)
-    (hF0123F : FrontDet (x 1) (x 3) (x 2) (x 6) (N.bLine x))
-    (hA0124F : LexClause (x 2) (x 5) (x 1) (x 3) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hB0124F : LexClause (x 1) (x 3) (x 2) (x 5) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hA0134F : LexClause (x 2) (x 5) (x 1) (x 6) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hB0134F : LexClause (x 1) (x 6) (x 2) (x 5) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hA0234F : LexClause (x 3) (x 5) (x 1) (x 6) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hB0234F : LexClause (x 1) (x 6) (x 3) (x 5) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hA1234F : LexClause (x 3) (x 5) (x 2) (x 6) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hB1234F : LexClause (x 2) (x 6) (x 3) (x 5) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hnf : ¬ Minimality.H29.LexAny29 (s0x_fac29 N.facets)) : False := by
-  have hdG4 : 0 < N.dG4 := by
-    dsimp [NF29.dG4]
-    exact hG4
-  have hS : 0 < S_sp N.s N.t := sub_pos.mpr N.hst
-  have hD0 : 0 < D0_sp N.a0 N.b0 N.a2 N.b2 := N.hDD
-  have hP4 : 0 < P4C_sp N.b0 N.h0 N.b2 N.h2 := by dsimp [P4C_sp]; linarith [N.hF4]
-  have hqA4 : 0 < qA4_sp N.a2 N.b2 N.s N.t := by
-    dsimp [qA4_sp]
-    linarith [mul_pos (neg_pos.mpr hk) (sub_pos.mpr ht1), mul_pos (neg_pos.mpr N.hb2) N.hs]
-  have hG55 : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ :=
-    real_inner_self_pos.mpr (sub_ne_zero.mpr (fun h => absurd (N.inj h) (by decide)))
-  obtain ⟨r24, q4n, q5n⟩ := cq1_of_not_lexAny29 N hk hh2 hh0 hdG4 hU4 hU5
-    hA0123 hB0123 hA0124 hB0124 hA0134 hB0134 hA0234 hB0234 hF1234Q hnf
-  obtain ⟨r21, r23⟩ := w14_of_not_lexAny29 N hk ht1 hdG4 hb0h0 hnf
-  have r12 := fb_of_not_lexAny29 N (by linarith) h035 h234 h346 h356
-    hF0123F hA0124F hB0124F hA0134F hB0134F hA0234F hB0234F hA1234F hB1234F hnf
-  exact cert_FB_CQ1_false hh2 hh0 N.ht ht1 hU4 hU5 hG4 hb0h0 hqA4 hD0 hP4 hS hG55
-    r24 q4n q5n r21 r23 r12
-
-/-- Leaf corollary for `C_Q3 × W14 × F-B` on `G*` with explicit `hm21`. -/
-theorem cert_FB_CQ3_leaf (N : NF29 x)
-    (hk : N.a2 < 0) (hh2 : 1 < N.h2) (hh0 : N.h0 < 1) (ht1 : N.t < 1)
-    (hU4 : 0 < U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hU5 : 0 < U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hG4 : 0 < G4_sp N.b0 N.h0 N.b2 N.h2) (hb0h0 : 0 < 1 - N.b0 - N.h0)
-    (hm21 : 0 ≤ m21_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hF0123Q : FrontDet (x 2) (x 6) (x 0) (x 4) (N.u23Q x))
-    (hA0124 : LexClause (x 2) (x 5) (x 0) (x 4) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0124 : LexClause (x 0) (x 4) (x 2) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA0134 : LexClause (x 2) (x 5) (x 0) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0134 : LexClause (x 0) (x 6) (x 2) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA0234 : LexClause (x 4) (x 5) (x 0) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0234 : LexClause (x 0) (x 6) (x 4) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA1234 : LexClause (x 4) (x 5) (x 2) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB1234 : LexClause (x 2) (x 6) (x 4) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (h035 : 0 < N.v035) (h234 : N.v234 < 0) (h346 : N.v346 < 0) (h356 : 0 < N.v356)
-    (hF0123F : FrontDet (x 1) (x 3) (x 2) (x 6) (N.bLine x))
-    (hA0124F : LexClause (x 2) (x 5) (x 1) (x 3) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hB0124F : LexClause (x 1) (x 3) (x 2) (x 5) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hA0134F : LexClause (x 2) (x 5) (x 1) (x 6) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hB0134F : LexClause (x 1) (x 6) (x 2) (x 5) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hA0234F : LexClause (x 3) (x 5) (x 1) (x 6) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hB0234F : LexClause (x 1) (x 6) (x 3) (x 5) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hA1234F : LexClause (x 3) (x 5) (x 2) (x 6) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hB1234F : LexClause (x 2) (x 6) (x 3) (x 5) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hnf : ¬ Minimality.H29.LexAny29 (s0x_fac29 N.facets)) : False := by
-  have hdG4 : 0 < N.dG4 := by
-    dsimp [NF29.dG4]
-    exact hG4
-  have hG55 : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ :=
-    real_inner_self_pos.mpr (sub_ne_zero.mpr (fun h => absurd (N.inj h) (by decide)))
-  obtain ⟨q20, q24⟩ := cq3_of_not_lexAny29 N hk hh2 hh0 hdG4 hU4 hU5
-    hF0123Q hA0124 hB0124 hA0134 hB0134 hA0234 hB0234 hA1234 hB1234 hnf
-  obtain ⟨r21, r23⟩ := w14_of_not_lexAny29 N hk ht1 hdG4 hb0h0 hnf
-  have r12 := fb_of_not_lexAny29 N (by linarith) h035 h234 h346 h356
-    hF0123F hA0124F hB0124F hA0134F hB0134F hA0234F hB0234F hA1234F hB1234F hnf
-  have hP4 : 0 < P4C_sp N.b0 N.h0 N.b2 N.h2 := by dsimp [P4C_sp]; linarith [N.hF4]
-  have hP5 : 0 < P5C_sp N.a0 N.h0 N.a2 N.h2 := by dsimp [P5C_sp]; linarith [N.hF5]
-  exact cert_FB_CQ34_false N.ha0 hk N.hb2 N.hs ht1 hh2 hh0 hP4 hP5 N.hDD hG4 hU4
-    hm21 (sub_pos.mpr N.hst) hG55 q20 q24 r21 r23 r12
-
-/-- Leaf corollary for `C_Q4 × W14 × F-B` on `G*` with explicit `hm21`. -/
-theorem cert_FB_CQ4_leaf (N : NF29 x)
-    (hk : N.a2 < 0) (hh2 : 1 < N.h2) (hh0 : N.h0 < 1) (ht1 : N.t < 1)
-    (hU4 : 0 < U4_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hU5 : 0 < U5_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hG4 : 0 < G4_sp N.b0 N.h0 N.b2 N.h2) (hb0h0 : 0 < 1 - N.b0 - N.h0)
-    (hm21 : 0 ≤ m21_sp N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s N.t)
-    (hA0123 : LexClause (x 2) (x 6) (x 0) (x 4) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0123 : LexClause (x 0) (x 4) (x 2) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hF0124Q : FrontDet (x 2) (x 5) (x 0) (x 4) (N.u23Q x))
-    (hA0134 : LexClause (x 2) (x 5) (x 0) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0134 : LexClause (x 0) (x 6) (x 2) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA0234 : LexClause (x 4) (x 5) (x 0) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB0234 : LexClause (x 0) (x 6) (x 4) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (hA1234 : LexClause (x 4) (x 5) (x 2) (x 6) (N.u23Q x) (x 3 - x 6) 0)
-    (hB1234 : LexClause (x 2) (x 6) (x 4) (x 5) (N.u23Q x) (x 3 - x 6) 0)
-    (h035 : 0 < N.v035) (h234 : N.v234 < 0) (h346 : N.v346 < 0) (h356 : 0 < N.v356)
-    (hF0123F : FrontDet (x 1) (x 3) (x 2) (x 6) (N.bLine x))
-    (hA0124F : LexClause (x 2) (x 5) (x 1) (x 3) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hB0124F : LexClause (x 1) (x 3) (x 2) (x 5) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hA0134F : LexClause (x 2) (x 5) (x 1) (x 6) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hB0134F : LexClause (x 1) (x 6) (x 2) (x 5) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hA0234F : LexClause (x 3) (x 5) (x 1) (x 6) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hB0234F : LexClause (x 1) (x 6) (x 3) (x 5) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hA1234F : LexClause (x 3) (x 5) (x 2) (x 6) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hB1234F : LexClause (x 2) (x 6) (x 3) (x 5) (N.bLine x) (x 1 - x 4) (x 3 - x 1))
-    (hnf : ¬ Minimality.H29.LexAny29 (s0x_fac29 N.facets)) : False := by
-  have hdG4 : 0 < N.dG4 := by
-    dsimp [NF29.dG4]
-    exact hG4
-  have hG55 : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ :=
-    real_inner_self_pos.mpr (sub_ne_zero.mpr (fun h => absurd (N.inj h) (by decide)))
-  obtain ⟨q20, q24⟩ := cq4_of_not_lexAny29 N hk hh2 hh0 hdG4 hU4 hU5
-    hA0123 hB0123 hF0124Q hA0134 hB0134 hA0234 hB0234 hA1234 hB1234 hnf
-  obtain ⟨r21, r23⟩ := w14_of_not_lexAny29 N hk ht1 hdG4 hb0h0 hnf
-  have r12 := fb_of_not_lexAny29 N (by linarith) h035 h234 h346 h356
-    hF0123F hA0124F hB0124F hA0134F hB0134F hA0234F hB0234F hA1234F hB1234F hnf
-  have hP4 : 0 < P4C_sp N.b0 N.h0 N.b2 N.h2 := by dsimp [P4C_sp]; linarith [N.hF4]
-  have hP5 : 0 < P5C_sp N.a0 N.h0 N.a2 N.h2 := by dsimp [P5C_sp]; linarith [N.hF5]
-  exact cert_FB_CQ34_false N.ha0 hk N.hb2 N.hs ht1 hh2 hh0 hP4 hP5 N.hDD hG4 hU4
-    hm21 (sub_pos.mpr N.hst) hG55 q20 q24 r21 r23 r12
 
 end DBLeaves
 

@@ -18,7 +18,6 @@ Extended J0 letters (Carbon A132, exact-checked in nopert229 notes/RISK-OFFOB1-1
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -335,7 +334,6 @@ theorem j0ld_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     have : ⟪F.N 8, j0lbV x⟫ * (vmB x * vmC x) = 0 := by rw [e]; ring
     exact (mul_eq_zero.1 this).resolve_right (mul_pos hB hC).ne'
 
-
 theorem j0ld_bg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (ht1 : t ≤ 1) : 1 < vmBe x + vmGa x := by
@@ -438,7 +436,6 @@ theorem j0ld_vlex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     left
     rw [d26, v2, v6]; linarith
 
-
 theorem j0ld_VBCp_core (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (ht1 : t ≤ 1)
@@ -458,28 +455,6 @@ theorem j0ld_VBCp_core (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     ⟨g0, g1, g2, g3, g4, g5, g6, g7, g8⟩ [] trivial [] trivial [[(6, 3)], [(3, 5)], [(6, 2)]]
     ⟨l63, l35, l62⟩ (by decide)
 
-/-- WEAKENED V_BC^+ extended to `t <= 1`: the first disjunct of `h2` is split so that the tie `s = 1`, `n_{C,2} = 0`
-(facet 2 edge-on, lex-up at the second level, so the cycle changes to `0 2 6 3 5`, which is not unimodal) is excluded. -/
-theorem a132_VBCp_ext_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
-    (ht1 : t ≤ 1)
-    (hc0 : (oblX6 x 4 - 1) * vmB x < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4))
-    (hb1 : oblX2 x 4 * vmB x < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4))
-    (ha5 : oblX0 x 4 * vmB x < vmC x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)))
-    (hf6 : -a131nC6 x s t * vmB x < vmC x * (s + t - 1) * vmGa x)
-    (h2 : (1 < s ∧ a131nC2 x s ≤ 0) ∨ (1 ≤ s ∧ a131nC2 x s < 0) ∨
-      (s < 1 ∧ a131nC2 x s < 0 ∧ vmC x * (1 - s) * vmGa x < -a131nC2 x s * vmB x)) : Gen.LexAny F := by
-  obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
-  have hga : 0 < vmGa x := by
-    obtain ⟨h1, h2', h3⟩ := hRA
-    exact vm_gamma_pos F ⟨h1, h2'⟩ h3 hd
-  refine j0ld_VBCp_core F hRA hd ht0 hst ht1 hc0 hb1 ha5 hf6 ?_
-  rcases h2 with ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b, c⟩
-  · nlinarith [mul_pos hC hga, mul_pos (mul_pos hC hga) (sub_pos.2 a), mul_nonneg hB.le (neg_nonneg.2 b)]
-  · nlinarith [mul_nonneg (mul_pos hC hga).le (sub_nonneg.2 a), mul_pos hB (neg_pos.2 b)]
-  · nlinarith [mul_pos hB hB]
-
-
 local macro "ips " I:term : tactic => `(tactic| simp only [JIp.ip0A $I, JIp.ip0B $I, JIp.ip0C $I, JIp.ip2A $I,
   JIp.ip2B $I, JIp.ip2C $I, JIp.ip3A $I, JIp.ip3B $I, JIp.ip3C $I, JIp.ip4A $I, JIp.ip4B $I, JIp.ip4C $I,
   JIp.ip5A $I, JIp.ip5B $I, JIp.ip5C $I, JIp.ip6A $I, JIp.ip6B $I, JIp.ip6C $I])
@@ -498,18 +473,6 @@ theorem j0ld_lex4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 <
   · rw [lac_lt, z3, z6]; ips I; left; linarith
   · rw [lac_lt, z3, z2]; left; linarith
   · rw [lac_lt, z3, z5]; left; linarith
-
-theorem j0ld_lf2U (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
-    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (h : 0 < vmGa x * vmC x + vmA x * a131nC2 x s) :
-    LexPos3 ⟪F.N 2, lacU x⟫ ⟪F.N 2, x 3 - x 4⟫ ⟪F.N 2, x 0 - x 4⟫ := by
-  have hga := vm_gamma_pos F hc hRA hd
-  have g4 : F.f 2 (x 4) < 0 := F.neg 2 4 (by decide)
-  have hphi := lac_phi2 F hc hRA hd
-  left
-  refine lac_pos F ?_
-  by_contra hn
-  nlinarith [mul_pos (neg_pos.2 g4) h, mul_nonneg hga.le (neg_nonneg.2 (not_lt.1 hn))]
 
 theorem j0ld_z1w (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -616,60 +579,5 @@ theorem j0ld_lac_core (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     · exact hup (Or.inr ⟨hU0, Or.inr ⟨hb, hA0⟩⟩)
     · exact hup (Or.inr ⟨hU0, Or.inl hb⟩)
   · exact hup (lac_lf0U F h)
-
-/-- L_AC Subcase A extended to `s < 1`. -/
-theorem a132_LAC_A (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
-    (h4 : 1 ≤ oblX0 x 4)
-    (hn6 : a131nC6 x s t < 0) (hx2 : vmC x * vmGa x < -a131nC2 x s * vmA x)
-    (hx6 : 1 < t → vmC x * ((t - 1) * vmGa x) < -a131nC6 x s t * vmA x)
-    (hx7 : vmC x * (vmBe x + vmGa x - 1) < vmAl x * vmA x)
-    (hf : 0 < oblX6 x 4 * vmC x + (oblX6 x 4 - 1) * vmA x ∨ oblX2 x 4 ≤ s * oblX2 x 4 + t * oblX2 x 5) : Gen.LexAny F := by
-  obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
-  have hga : 0 < vmGa x := by
-    obtain ⟨h1, h2', h3⟩ := hRA
-    exact vm_gamma_pos F ⟨h1, h2'⟩ h3 hd
-  refine j0ld_lac_core F hRA hd ht0 hst h4 hx7 (by nlinarith) ?_ hf
-  by_cases ht : 1 < t
-  · have := hx6 ht; nlinarith
-  · push Not at ht
-    nlinarith [mul_nonneg (sub_nonneg.2 ht) (mul_pos hga hC).le, mul_pos hA (neg_pos.2 hn6)]
-
-/-- L_AC Subcase C extended to `s < 1`. -/
-theorem a132_LAC_C (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
-    (h4 : 1 ≤ oblX0 x 4) (ht1 : 1 < t)
-    (hx0 : 0 < oblX6 x 4 ∧ (1 - oblX6 x 4) * vmA x < oblX6 x 4 * vmC x)
-    (hx2 : a131nC2 x s < 0 → -a131nC2 x s * vmA x < vmGa x * vmC x)
-    (hx6 : -a131nC6 x s t * vmA x < (t - 1) * vmGa x * vmC x)
-    (hx7 : vmC x * (vmBe x + vmGa x - 1) < vmAl x * vmA x) : Gen.LexAny F := by
-  have hc : K0Ch64 x := ⟨hRA.1, hRA.2.1⟩
-  have hRA' := hRA.2.2
-  obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
-  have hal := vm_alpha_pos F hc hRA' hd
-  have hga := vm_gamma_pos F hc hRA' hd
-  have I := j0la_ip F hc hRA' hd ht0
-  have hm : 0 < s + t - 1 := by linarith
-  obtain ⟨l60, l36, -, l35⟩ := j0ld_lex4 F I hA hC hal hga ht0 hm
-  have f1 := lac_f1 F
-  have f3 := lac_f3 F
-  have f4 := lac_f4 F
-  have f5 := lac_f5 F h4
-  have f7 := lac_f7 F hc hRA' hd hx7
-  have f8 := lac_f8 F
-  obtain ⟨l6U, -⟩ := lac_lf6 F hc hRA' hd hm
-  have l6 := l6U (by nlinarith)
-  have l0 := lac_lf0U F (by nlinarith [hx0.2])
-  have h2 : 0 < vmGa x * vmC x + vmA x * a131nC2 x s := by
-    by_cases hn : a131nC2 x s < 0
-    · have := hx2 hn; nlinarith
-    · nlinarith [mul_pos hga hC, mul_nonneg hA.le (not_lt.1 hn)]
-  have l2 := j0ld_lf2U F hc hRA' hd h2
-  exact lexAny_of_view F lacL (lacFr x) lacR6
-          ({0, 1, 2, 5, 6, 7} : Finset (Fin 9)) ({3, 4, 8} : Finset (Fin 9))
-          [(1, 0, SignType.pos), (3, 0, SignType.neg), (5, 0, SignType.pos), (7, 0, SignType.pos),
-            (8, 0, SignType.neg), (4, 0, SignType.zero)] ⟨f1, f3, f5, f7, f8, f4⟩ [] trivial
-          [(0, true), (2, true), (6, true)] ⟨l0, l2, l6⟩
-          [[(3, 6)], [(3, 5)], [(6, 0)]] ⟨l36, l35, l60⟩ (by decide)
 
 end Minimality.T24.OSpec

@@ -450,7 +450,6 @@ def PpzpzPqS4 : List Step := [
 (1306,[250],[1302,301]),
 (1309,[],[1303,1306,713])
 ]
-def PpzpzPqSteps : List Step := PpzpzPqS0 ++ PpzpzPqS1 ++ PpzpzPqS2 ++ PpzpzPqS3 ++ PpzpzPqS4
 def PpzpzPqCnf : List Cl := [
 [7,2],
 [9,4],

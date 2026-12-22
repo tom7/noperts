@@ -167,41 +167,21 @@ theorem isRupert_edgeOn_closedTie' (F : S0xFac m S x) (hx : Function.Injective x
     · exact Or.inr ⟨hZd t h, hdO.1.2 t h⟩
     · exact Or.inl h
 
-/-- The old bridge is the special case `hpp` -> `hpp'`. -/
-theorem isRupert_edgeOn_closedTie_of_hpp (F : S0xFac m S x) (hx : Function.Injective x) {u : ℝ³}
-    (Zu Zd : Finset (Fin m)) (hZu : ∀ t ∈ Zu, ⟪F.N t, u⟫ = 0) (hZd : ∀ t ∈ Zd, ⟪F.N t, u⟫ = 0)
-    (hOne : ∃ d₀ : ℝ³, (∀ t ∈ Zu, 0 < ⟪F.N t, d₀⟫) ∧ ∀ t ∈ Zd, ⟪F.N t, d₀⟫ < 0)
-    (T : Set (EdgeInst m n S)) (hT : T.Finite)
-    (hcyc : ∀ I ∈ T, S0xCycUD S I.c I.U I.Dn)
-    (hU : ∀ I ∈ T, ∀ t ∈ I.U, t ∈ Zu ∨ 0 < ⟪F.N t, u⟫)
-    (hD : ∀ I ∈ T, ∀ t ∈ I.Dn, t ∈ Zd ∨ ⟪F.N t, u⟫ < 0)
-    (hpp : ∀ I ∈ T, ParPairAt (fun i => x (I.c i)) u I.a I.b)
-    (hcov : ∀ w : ℝ³, (∀ a b, 0 < ⟪x b - x a, u⟫ → 0 < ⟪x b - x a, w⟫) →
-      (∀ a b, a ≠ b → ⟪x b - x a, w⟫ ≠ 0) →
-      ∃ I ∈ T, DepthSepZ (fun i => ⟪x (I.c i), w⟫) I.a I.b) :
-    IsRupert (univ.image x) := by
-  obtain ⟨d₀, hd₀⟩ := hOne
-  exact isRupert_edgeOn_closedTie' F hx Zu Zd hZu hZd d₀ hd₀ T hT hcyc hU hD
-    (fun I hI => parPairFO_of_parPairAt (hpp I hI) d₀) hcov
-
 end Minimality.SeamT1Pos
 
 namespace Minimality.SeamT1Pos
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0
-  Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame
-  Minimality.T24.M4 Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297
-  Minimality.EdgeTieBridge Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute
-  Minimality.SeamRoute2 Minimality.T24.ResidueRows Minimality.TailFlipFacet Minimality.SeamRoute3
-  Minimality.SeamRoute4 Minimality.Seam311 Minimality.Seam316 Minimality.T24.A1
-  Minimality.Seam321 Minimality.Seam333 Minimality.Seam336 Minimality.SeamRoute5
-  Minimality.SeamRoute6 Minimality.Seam341 Minimality.Seam353 Minimality.Seam356
-  Minimality.Seam330 Minimality.Seam337 Minimality.Seam358 Minimality.SeamGeCert
-  Minimality.SeamGeBase Minimality.SeamView32 Minimality.SeamView32Frame
-  Minimality.SeamView32One Minimality.SeamGeView32
-
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
+  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
+  Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0 Minimality.MidG0Seam
+  Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
+  Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.EdgeTieBridge
+  Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
+  Minimality.TailFlipFacet Minimality.SeamRoute3 Minimality.Seam311 Minimality.Seam316
+  Minimality.T24.A1 Minimality.Seam321 Minimality.Seam333 Minimality.Seam336 Minimality.Seam341
+  Minimality.Seam353 Minimality.Seam356 Minimality.Seam337 Minimality.SeamGeCert
+  Minimality.SeamGeBase Minimality.SeamView32 Minimality.SeamView32Frame Minimality.SeamView32One
+  Minimality.SeamGeView32
 
 set_option maxHeartbeats 1000000
 open Minimality.SeamUniform

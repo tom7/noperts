@@ -71,16 +71,6 @@ theorem lam_lt_θ (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : lam < θ := by
   by_contra hh; push Not at hh
   nlinarith [c.hl0]
 
-/-- (4) `p <= 1` -/
-theorem p_le_one (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : p ≤ 1 := by
-  have hθ := lam_lt_θ c
-  have hX : 0 < (1 - θ) * v0 + θ * u := by
-    have := mul_pos (sub_pos.2 c.hθ1) c.hv0; have := mul_pos c.hθ0 (show 0 < u by linarith [c.hu]); linarith
-  have hY : u * v0 ≤ (1 - θ) * v0 + θ * u := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hθ.le) (sub_nonneg.2 (le_trans c.hv01 c.hu)), c.e1]
-  by_contra hp1; push Not at hp1
-  nlinarith [c.tang, mul_pos hX (sub_pos.2 hp1)]
-
 theorem u_sub_η_pos (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : 0 < u - (1 - lam) := by linarith [c.hu, c.hl0]
 
 /-- (4) `p >= u - η`, `p R >= λ u` -/
@@ -144,21 +134,6 @@ theorem L_pos (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * 
   have : 0 < p * L := pos_of_mul_pos_left h2 c.hv0.le
   exact pos_of_mul_pos_right this c.hp.le
 
-/-- (7) `p S > v0 - λ` with `S = R + dθ` -/
-theorem pS_gt (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : v0 - lam < p * (R + d * θ) := by
-  have hθ := lam_lt_θ c
-  have hl := lam_lt_v0 c
-  have hcap : h * R ≤ Q + p * d * θ ^ 2 := by rw [c.eQ]; nlinarith [c.k4]
-  have hph : θ ≤ p * θ + h := by
-    have h1 : 1 ≤ p + h := le_trans c.hu c.hup
-    nlinarith [mul_le_mul_of_nonneg_left h1 c.hθ0.le, mul_nonneg c.hh.le (sub_nonneg.2 c.hθ1.le)]
-  have hRp : 0 ≤ R := le_trans c.hv0.le c.hRv
-  have h1 : R * (p * θ + h) - Q ≤ p * θ * (R + d * θ) := by nlinarith
-  have h2 : R * θ - lam * (θ - lam) ≤ R * (p * θ + h) - Q := by nlinarith [mul_le_mul_of_nonneg_left hph hRp, c.hQv]
-  have h3 : θ * (v0 - lam) < R * θ - lam * (θ - lam) := by nlinarith [mul_le_mul_of_nonneg_right c.hRv c.hθ0.le, sq_pos_of_pos c.hl0]
-  have : θ * (v0 - lam) < θ * (p * (R + d * θ)) := by nlinarith
-  exact lt_of_mul_lt_mul_left this c.hθ0.le
-
 /-- (9) from `G4 <= 0`: `(1 - pL) Q >= (p σ + p L κ) S` -/
 theorem eq9 (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) :
@@ -179,7 +154,6 @@ theorem eq9 (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (l
   have := mul_le_mul_of_nonneg_left hGd c.hp.le
   have hQe : p * d * R0 = Q - p * d * θ * (1 - θ) := by rw [c.eQ]; ring
   nlinarith [hQe]
-
 
 theorem pL_pos (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m) : 0 < p * L := by
   have := L_pos c hL; exact mul_pos c.hp this
@@ -276,7 +250,6 @@ theorem Y4_lt (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * 
     have h3 : L * (Q - κ * (p * θ + h)) ≤ L * Q := by nlinarith [mul_nonneg hLp.le hA0]
     linarith
 
-
 theorem m_le_lamη (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : m ≤ lam * (1 - lam) := by
   have := mu_le c; nlinarith [hm_pos c, c.hu, c.hl0, c.hl1]
 
@@ -331,7 +304,6 @@ theorem eq14a (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * 
   by_contra hh; push Not at hh
   have := mul_le_mul_of_nonneg_right hh c.hv0.le
   nlinarith
-
 
 set_option maxHeartbeats 3200000 in
 /-- 2a case `p > 1 - v0`: `v0 Y4 < ((u-h) v0 + h u) X4` -/

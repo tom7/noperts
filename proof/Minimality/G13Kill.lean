@@ -14,10 +14,9 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
-  Minimality.RimBridge Minimality.CircleViews2 Minimality.ChainTails14 Minimality.ChainTails15
-  Minimality.ChainTails16 Minimality.EdgeOrient24 Minimality.ViewA Minimality.G13ViewA
-  Minimality.G13ViewA2 Minimality.ChainTails12 Minimality.ChainTails13 Minimality.ChainTails3
-  Minimality.G13Carbon Minimality.G13Generic Minimality.W7Circle
+  Minimality.RimBridge Minimality.ChainTails16 Minimality.EdgeOrient24 Minimality.ViewA
+  Minimality.G13ViewA Minimality.G13ViewA2 Minimality.ChainTails12 Minimality.ChainTails13
+  Minimality.ChainTails3 Minimality.G13Carbon Minimality.G13Generic Minimality.W7Circle
 
 /-- **A361 master lemma** (pure real). -/
 theorem no_h5_lt_h3_of_fr {a b c d e f s t r o5 h3 h4 h5 mu : ℝ}

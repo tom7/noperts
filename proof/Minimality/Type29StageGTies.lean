@@ -70,7 +70,4 @@ def StageGOpen29T : Prop :=
 theorem stageGOpen29R_of_ties (h : StageGOpen29T) : StageGOpen29R :=
   fun {_ N} hN hS hA hW hC => h hN hS hA hW hC (edgeTieResid N hN hS.1.1.stageGDomain)
 
-theorem stageGOpen29T_of_clean (h : StageGClean29) : StageGOpen29T :=
-  fun hN hS _ _ hC _ => h hN hS.1.1.stageGDomain hC
-
 end Minimality.H29

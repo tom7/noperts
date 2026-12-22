@@ -448,7 +448,6 @@ theorem p9h_reduce {F : S0xFac 9 s0x_S24 x} {t : ℝ} (hF : B17Facts x F 1 t) (h
     ((n8_F5_sign F (facts_hx3 hF) (facts_ht hF)).2.2 rfl).ge
   exact h0_reduce hF le_rfl h8 hh hDN
 
-
 /-! ## 5. ResS37 -/
 
 theorem s37_close (F : S0xFac 9 s0x_S24 x)
@@ -566,11 +565,6 @@ theorem resS37_reduce' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s
   · exfalso
     refine hA (ll_tie x t46 (Or.inl ?_))
     rw [show x 6 - x 4 = -(x 4 - x 6) by abel, inner_neg_left, inner_neg_right, neg_neg]; exact hh
-
-theorem resS37_reduce {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
-    (h5 : ⟪F.N 5, x 5 - x 0⟫ < 0) (hs : s < 1) (h8 : 0 < ⟪F.N 8, x 5 - x 0⟫) (hst : Stratum37 x) :
-    Open38 x ∨ P8 x ∨ P9 x :=
-  Or.inr (resS37_reduce' hF h5 hs h8 hst)
 
 theorem resS37_of {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hE : B17Facts x F s t → 1 < Yf x 5 0 → s < 1 → P8 x ∨ P9 x → False) : ResS37 x F s t := by

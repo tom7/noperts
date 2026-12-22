@@ -39,24 +39,8 @@ noncomputable def cosCoefAC (x : Fin 7 → ℝ³) (d : Fin 3 → ℝ) (v w : Fin
 noncomputable def cosCoefBC (x : Fin 7 → ℝ³) (d : Fin 3 → ℝ) (v w : Fin 7) : ℝ :=
   d 1 * (oblX6 x v - oblX6 x w) + d 2 * (oblX2 x v - oblX2 x w)
 
-/-- **The obtuse octant at `1` within cosine `δ`**: `h_ij ≤ 0` and `−h_ij ≤ δ L_i L_j`. -/
-def ObtuseNear (x : Fin 7 → ℝ³) (δ : ℝ) : Prop :=
-  ⟪x 0 - x 1, x 2 - x 1⟫ ≤ 0 ∧ ⟪x 0 - x 1, x 6 - x 1⟫ ≤ 0 ∧ ⟪x 2 - x 1, x 6 - x 1⟫ ≤ 0 ∧
-    -⟪x 0 - x 1, x 2 - x 1⟫ ≤ δ * (‖x 0 - x 1‖ * ‖x 2 - x 1‖) ∧
-    -⟪x 0 - x 1, x 6 - x 1⟫ ≤ δ * (‖x 0 - x 1‖ * ‖x 6 - x 1‖) ∧
-    -⟪x 2 - x 1, x 6 - x 1⟫ ≤ δ * (‖x 2 - x 1‖ * ‖x 6 - x 1‖)
-
-/-- **`v` is above `w` at the snap, with octant margin `δ`** (17.1′ for the form `z_v − z_w`). -/
-def SnapAbove (x : Fin 7 → ℝ³) (d : Fin 3 → ℝ) (δ : ℝ) (v w : Fin 7) : Prop :=
-  δ * (max 0 (cosCoefAB x d v w) * (‖x 0 - x 1‖ * ‖x 2 - x 1‖) +
-      max 0 (cosCoefAC x d v w) * (‖x 0 - x 1‖ * ‖x 6 - x 1‖) +
-      max 0 (cosCoefBC x d v w) * (‖x 2 - x 1‖ * ‖x 6 - x 1‖)) <
-    snapDepth x d v - snapDepth x d w
-
 variable {x : Fin 7 → ℝ³} (T : Type24 x)
 include T
-
-
 
 omit T in
 /-- **A certified rim at a view**, depth pattern left open (Theorem 7.3 with Lemma 16.27′, any
@@ -75,8 +59,6 @@ theorem RimTestR.isRupert {V : Finset ℝ³} {u : ℝ³} {k : ℕ} [NeZero k] {p
     (h : RimTestR V u p) (hz : IsRobustUnimodal fun i => ⟪p i, u⟫) : IsRupert V := by
   obtain ⟨M, D, W, hu, hk, hV, hM0, hc, hr, hnd, hW, hMm, hD⟩ := h
   exact isRupert_of_edgeView_uniform_robust V M D W u hu hk p hV hM0 hc hr hz hnd hW hMm hD
-
-
 
 omit T in
 /-- Four reals with three equal are never weakly diagonal-separated either way. -/
@@ -179,8 +161,6 @@ theorem NoWeakSep.isRobustUnimodal {k : ℕ} [NeZero k] (hk : 4 ≤ k) {z : ZMod
     · -- m < l < j
       exact h.key i (by omega) (by omega) q1 p3 m l j (hv m) (hv l) (hv j)
         (Or.inr (Or.inr (Or.inl ⟨c, h2.symm⟩)))
-
-
 
 end Type24
 

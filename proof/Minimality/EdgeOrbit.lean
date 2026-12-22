@@ -192,7 +192,6 @@ theorem robLex_A (z : ZMod 6 → ℝ × ℝ × ℝ) (h01 : (z 0).1 < (z 1).1) (h
     ⟨Or.inl (sub_pos.2 h01), Or.inl (sub_pos.2 h12), Or.inl (sub_pos.2 h23), Or.inl (sub_pos.2 h05),
       Or.inl (sub_pos.2 h54)⟩ (by decide)
 
-
 /-! ### The `K` values: `det3 (P, E1, N) = K(P) * det3 (E0, E1, E2)` -/
 
 /-- `K(v) = f X0(v) + u X6(v)`, `f = oblX6 x 5`, `u = 1 - oblX0 x 5`. -/
@@ -368,20 +367,5 @@ theorem edge_orbit_any (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0
     exact Or.inl (lexAny_edge_A F ht hs1 hM hd hω he hf hE h25 h53 hB h64)
 
 /-! ### A23 orientation rule (11), pure form -/
-
-/-- **A23 (9)+(10) => (11)**: with `Δ = C - F - B6`, `Δ' = C - F' - B6'`, `Δ + Δ' > 0`,
-`W > F' + B6'`, `W' > F + B6` and `W + W' - 2C = |M - N|² > 0`, one of the two orientations has
-`Δ > 0 ∧ W > C` (resp. `Δ' > 0 ∧ W' > C`), i.e. `z4 > z6` and `z5 > z4`. -/
-theorem orientation_rule {C F B F' B' W W' : ℝ} (h9 : 0 < (C - F - B) + (C - F' - B'))
-    (h10 : F' + B' < W) (h10' : F + B < W') (hn : 0 < W + W' - 2 * C) :
-    (0 < C - F - B ∧ C < W) ∨ (0 < C - F' - B' ∧ C < W') := by
-  rcases lt_or_ge 0 (C - F - B) with h | h
-  · rcases lt_or_ge C W with h2 | h2
-    · exact Or.inl ⟨h, h2⟩
-    · exact Or.inr ⟨by linarith, by linarith⟩
-  · have h' : 0 < C - F' - B' := by linarith
-    rcases lt_or_ge C W' with h2 | h2
-    · exact Or.inr ⟨h', h2⟩
-    · exact Or.inl ⟨by linarith, by linarith⟩
 
 end Minimality.EdgeOrbit

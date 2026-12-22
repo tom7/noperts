@@ -181,57 +181,6 @@ theorem isRupert_of_plate_triangle (V : Finset ℝ³)
     (boxApplies_of_plate_triangle V e n u u' hee hnn hen huu hu'u' huu' a b μ w D h x₀ y₀ x₃ hμ hw
       hD hh hbox p₁ p₂ p₃ h₁ h₂ h₃ hp₁ hp₂ hp₃ hx₃ hsmall)
 
-/-- The plate rule applies to `V`: all the data and hypotheses of `isRupert_of_plate_triangle`
-other than the interior hypothesis. -/
-def PlateApplies (V : Finset ℝ³) : Prop :=
-  ∃ (e n u u' : ℝ³), ⟪e, e⟫ = 1 ∧ ⟪n, n⟫ = 1 ∧ ⟪e, n⟫ = 0 ∧
-    ⟪u, u⟫ = 1 ∧ ⟪u', u'⟫ = 1 ∧ ⟪u, u'⟫ = 0 ∧
-    ∃ (a b μ w D h x₀ y₀ x₃ : ℝ), 0 < μ ∧ 0 < w ∧ 0 < D ∧ 0 < h ∧
-      (∀ v ∈ V, a ≤ ⟪e, v⟫ ∧ ⟪e, v⟫ ≤ a + μ ∧ b ≤ ⟪n, v⟫ ∧ ⟪n, v⟫ ≤ b + w) ∧
-      ∃ p₁ p₂ p₃ : ℝ³, p₁ ∈ V ∧ p₂ ∈ V ∧ p₃ ∈ V ∧
-        (⟪u, p₁⟫ = x₀ ∧ ⟪u', p₁⟫ = y₀) ∧
-        (⟪u, p₂⟫ = x₀ + D ∧ ⟪u', p₂⟫ = y₀) ∧
-        (⟪u, p₃⟫ = x₃ ∧ ⟪u', p₃⟫ = y₀ + h) ∧
-        (x₀ ≤ x₃ ∧ x₃ ≤ x₀ + D) ∧ μ / D + w / h < 1
-
-/-- The plate rule is an instance of the box lemma. -/
-theorem plateApplies_boxApplies {V : Finset ℝ³} (h : PlateApplies V) : BoxApplies V := by
-  obtain ⟨e, n, u, u', hee, hnn, hen, huu, hu'u', huu', a, b, μ, w, D, h, x₀, y₀, x₃, hμ, hw, hD,
-    hh, hbox, p₁, p₂, p₃, h₁, h₂, h₃, hp₁, hp₂, hp₃, hx₃, hsmall⟩ := h
-  exact boxApplies_of_plate_triangle V e n u u' hee hnn hen huu hu'u' huu' a b μ w D h x₀ y₀ x₃
-    hμ hw hD hh hbox p₁ p₂ p₃ h₁ h₂ h₃ hp₁ hp₂ hp₃ hx₃ hsmall
-
-/-- If the plate rule applies to `V` (and `V` is solid), `V` is Rupert. -/
-theorem isRupert_of_plateApplies (V : Finset ℝ³)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (h : PlateApplies V) :
-    IsRupert V := by
-  obtain ⟨e, n, u, u', hee, hnn, hen, huu, hu'u', huu', a, b, μ, w, D, h, x₀, y₀, x₃, hμ, hw, hD,
-    hh, hbox, p₁, p₂, p₃, h₁, h₂, h₃, hp₁, hp₂, hp₃, hx₃, hsmall⟩ := h
-  exact isRupert_of_plate_triangle V hsol e n u u' hee hnn hen huu hu'u' huu' a b μ w D h x₀ y₀ x₃
-    hμ hw hD hh hbox p₁ p₂ p₃ h₁ h₂ h₃ hp₁ hp₂ hp₃ hx₃ hsmall
-
-/-- **Plate rule, P0 form.**  If the apex height satisfies `μ ≤ 2h` (as when `μ` is the minimum
-width and `h` is at least half of it), then `2w/μ + μ/D < 1` suffices.  (`μ ≤ 2h` is the only use of
-the minimal-width property.) -/
-theorem isRupert_of_plate_P0 (V : Finset ℝ³)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
-    (e n u u' : ℝ³) (hee : ⟪e, e⟫ = 1) (hnn : ⟪n, n⟫ = 1) (hen : ⟪e, n⟫ = 0)
-    (huu : ⟪u, u⟫ = 1) (hu'u' : ⟪u', u'⟫ = 1) (huu' : ⟪u, u'⟫ = 0)
-    (a b μ w D h x₀ y₀ x₃ : ℝ) (hμ : 0 < μ) (hw : 0 < w) (hD : 0 < D) (hh : 0 < h)
-    (hbox : ∀ v ∈ V, a ≤ ⟪e, v⟫ ∧ ⟪e, v⟫ ≤ a + μ ∧ b ≤ ⟪n, v⟫ ∧ ⟪n, v⟫ ≤ b + w)
-    (p₁ p₂ p₃ : ℝ³) (h₁ : p₁ ∈ V) (h₂ : p₂ ∈ V) (h₃ : p₃ ∈ V)
-    (hp₁ : ⟪u, p₁⟫ = x₀ ∧ ⟪u', p₁⟫ = y₀)
-    (hp₂ : ⟪u, p₂⟫ = x₀ + D ∧ ⟪u', p₂⟫ = y₀)
-    (hp₃ : ⟪u, p₃⟫ = x₃ ∧ ⟪u', p₃⟫ = y₀ + h)
-    (hx₃ : x₀ ≤ x₃ ∧ x₃ ≤ x₀ + D)
-    (hhμ : μ ≤ 2 * h) (hsmall : 2 * w / μ + μ / D < 1) :
-    IsRupert V := by
-  refine isRupert_of_plate_triangle V hsol e n u u' hee hnn hen huu hu'u' huu' a b μ w D h x₀ y₀ x₃
-    hμ hw hD hh hbox p₁ p₂ p₃ h₁ h₂ h₃ hp₁ hp₂ hp₃ hx₃ ?_
-  have : w / h ≤ 2 * w / μ := by
-    rw [div_le_div_iff₀ hh hμ]; nlinarith
-  linarith
-
 /-- Satisfiability check: the thin triangular prism with vertices `(0|1, 0, 0)`, `(0|1, 4, 0)`,
 `(0|1, 2, 16)` meets every hypothesis of the triangle form (`e = E₀`, `n = u = E₁`, `u' = E₂`,
 `μ = 1`, `w = 4`, `D = 4`, `h = 16`, `x₃ = 2`, `μ/D + w/h = 1/2`), apart from the interior

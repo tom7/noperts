@@ -105,7 +105,6 @@ theorem x1_frame {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   · rw [e2]; exact div_pos_of_neg_of_neg (F.neg 6 1 (by decide)) (F.neg 6 0 (by decide))
   · rw [e3]; exact div_pos_of_neg_of_neg (F.neg 2 1 (by decide)) (F.neg 2 3 (by decide))
 
-
 theorem x4_frame {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     ∃ p4 q4 : ℝ, x 4 - x 5 = p4 • (x 0 - x 5) + q4 • (x 3 - x 5) ∧ 0 < p4 ∧ 0 < q4 ∧
       (F.f 8 (x 0) ≤ F.f 8 (x 5) → 1 ≤ q4) ∧ (F.f 8 (x 0) < F.f 8 (x 5) → 1 < q4) := by
@@ -144,87 +143,6 @@ theorem rim_pair_lemma {p4 q4 a c61 c62 c63 : ℝ} (hp4 : 0 < p4) (hc61 : 0 < c6
   refine ⟨by linarith, ?_⟩
   nlinarith [mul_pos hq (mul_pos (by linarith : (0:ℝ) < a) hc61),
     mul_pos (by linarith : (0:ℝ) < a - 1) (sub_pos.2 (by linarith : p4 * (c63 - 1) < (q4 - 1) * c62))]
-
-
-/-- Copy of the front-diagonal part of `u07_bound` (M4Type24): `24` over `06` at `u07`. Needs only `CbarIn`. -/
-theorem u07_front {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) :
-    FrontDiag (x 2) (x 4) (x 0) (x 6) (u07 x) := by
-  have T := type24OfFac F
-  have hom3 : 0 < omega3 x := hC.1
-  have hom4 : 0 < omega4 x := hC.2.1
-  have hom34 : 1 < omega3 x * omega4 x :=
-    Minimality.omega_prod_gt_one hC.1 hC.2.1 hC.2.2.1 hC.2.2.2
-  have ha3 : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)
-  have hb4 : 0 < oblX2 x 4 := T.X2_pos (v := 4) (by decide)
-  have hc4 : 0 < oblX6 x 4 := T.X6_pos (v := 4) (by decide)
-  -- Front diagonal `24` over `06` at `u07`:
-  set den : ℝ := (1 + omega3 x) + oblX2 x 4 * (omega3 x * omega4 x - 1)
-  have hden_pos : 0 < den := by
-    dsimp [den]; nlinarith [mul_pos hb4 (show 0 < omega3 x * omega4 x - 1 by linarith)]
-  set s : ℝ := (1 + omega3 x) / den
-  set t : ℝ := s * oblX6 x 4
-  set γ : ℝ := oblX2 x 4 * (1 + omega4 x) / den
-  have hs0 : 0 < s := div_pos (by linarith) hden_pos
-  have hs1 : s < 1 := by
-    rw [div_lt_one hden_pos]
-    dsimp [den]; nlinarith [mul_pos hb4 (show 0 < omega3 x * omega4 x - 1 by linarith)]
-  have ht0 : 0 < t := mul_pos hs0 hc4
-  have ht1 : t < 1 := by
-    have h236_4 : oblX2 x 4 + oblX6 x 4 - omega3 x * oblX0 x 4 < 1 := by
-      have ev := fac_eval F 7 4
-      rw [F.zero 7 2 (by decide), F.zero 7 6 (by decide)] at ev
-      have e3 := eq3 F
-      have h70 : F.f 7 (x 0) - F.f 7 (x 1) = omega3 x * F.f 7 (x 1) := by
-        have ev3 := fac_eval F 7 3
-        rw [F.zero 7 3 (by decide), F.zero 7 2 (by decide), F.zero 7 6 (by decide)] at ev3
-        have : oblX0 x 3 * ((F.f 7 (x 0) - F.f 7 (x 1)) - omega3 x * F.f 7 (x 1)) = 0 := by
-          linear_combination -ev3 + F.f 7 (x 1) * e3
-        exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left ha3.ne')
-      have h71 : 0 < -F.f 7 (x 1) := by linarith [F.neg 7 1 (by decide)]
-      have hprod : (-F.f 7 (x 1)) * (oblX2 x 4 + oblX6 x 4 - omega3 x * oblX0 x 4 - 1) = F.f 7 (x 4) := by
-        rw [ev, h70]; ring
-      nlinarith [F.neg 7 4 (by decide)]
-    -- From `h236_4` and `eq4 F`: `(1 + omega3) * c4 < (1 + omega3) + b4 * (omega3 * omega4 - 1) = den`!
-    have hlt_den : (1 + omega3 x) * oblX6 x 4 < den := by
-      have := eq4 F
-      dsimp [den]
-      nlinarith
-    dsimp [t, s]
-    rw [div_mul_eq_mul_div, div_lt_one hden_pos]
-    exact hlt_den
-  have hγ0 : 0 < γ := div_pos (mul_pos hb4 (by linarith)) hden_pos
-  have hdiag_vec : (x 2 + s • (x 4 - x 2)) - (x 0 + t • (x 6 - x 0)) = γ • u07 x := by
-    have hrep4 : x 4 - x 1 = oblX0 x 4 • (x 0 - x 1) + oblX2 x 4 • (x 2 - x 1) +
-        oblX6 x 4 • (x 6 - x 1) := by rw [T.rep 4]; abel
-    have hshift : (x 2 + s • (x 4 - x 2)) - (x 0 + t • (x 6 - x 0)) =
-        (1 - s) • (x 2 - x 1) + s • (x 4 - x 1) - (1 - t) • (x 0 - x 1) - t • (x 6 - x 1) := by
-      simp only [sub_smul, one_smul, smul_sub]; abel
-    rw [hshift, hrep4]
-    have e4 := eq4 F
-    have hden_ne : den ≠ 0 := hden_pos.ne'
-    have c0 : s * oblX0 x 4 - (1 - t) = γ := by
-      dsimp [s, t, γ]
-      field_simp [hden_ne]
-      dsimp [den]
-      linear_combination (1 + omega3 x) * e4
-    have c2 : (1 - s) + s * oblX2 x 4 = γ * omega3 x := by
-      dsimp [s, γ]
-      field_simp [hden_ne]
-      dsimp [den]; ring
-    have c6 : s * oblX6 x 4 - t = 0 := by dsimp [t]; ring
-    dsimp [u07]
-    calc (1 - s) • (x 2 - x 1) +
-          s • (oblX0 x 4 • (x 0 - x 1) + oblX2 x 4 • (x 2 - x 1) + oblX6 x 4 • (x 6 - x 1)) -
-          (1 - t) • (x 0 - x 1) - t • (x 6 - x 1)
-        = (s * oblX0 x 4 - (1 - t)) • (x 0 - x 1) + ((1 - s) + s * oblX2 x 4) • (x 2 - x 1) +
-          (s * oblX6 x 4 - t) • (x 6 - x 1) := by
-          simp only [smul_add, smul_smul, add_smul, sub_smul]; abel
-      _ = γ • (x 0 - x 1) + (γ * omega3 x) • (x 2 - x 1) + (0 : ℝ) • (x 6 - x 1) := by
-          rw [c0, c2, c6]
-      _ = γ • ((x 0 - x 1) + omega3 x • (x 2 - x 1)) := by
-          simp only [zero_smul, add_zero, smul_add, smul_smul]
-  exact ⟨s, t, γ, hs0.le, hs1.le, ht0.le, ht1.le, hγ0, hdiag_vec⟩
-
 
 theorem det24_eq_det3 (x : Fin 7 → ℝ³) :
     det24 x = Split.det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) := by
@@ -283,7 +201,6 @@ theorem csl24_h16 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {c11 c12 c13 c6
   rw [key c11 c12 c13 _ h1, key c61 c62 c63 _ h6]
   exact ⟨mul_neg_of_neg_of_pos (by linarith) hpos, mul_neg_of_neg_of_pos (by linarith) hpos⟩
 
-
 /-! ### Link between the vertex-5 frame coefficient and `c1coord` -/
 
 /-- Oblique-coordinate point of vertex `v` (the `y_v` of `c1coord`). -/
@@ -309,7 +226,6 @@ private theorem obl_vertices {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [yobl, oblX0, oblX2, oblX6, yv] <;>
     simp [hA, hB, hA', hC, hB', hC', hO, hO', hO'', det24] at hD ⊢ <;> exact hD
 
-
 private theorem yobl_comb {x : Fin 7 → ℝ³} (v w a b c : Fin 7) {c1 c2 c3 : ℝ}
     (hv : x v - x w = c1 • (x a - x w) + c2 • (x b - x w) + c3 • (x c - x w)) :
     yobl x v - yobl x w =
@@ -333,7 +249,6 @@ private theorem yobl_comb {x : Fin 7 → ℝ³} (v w a b c : Fin 7) {c1 c2 c3 : 
     rw [s6 v w, s6 a w, s6 b w, s6 c w, hv]
     simp only [vol3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
   ext i; fin_cases i <;> simp [yobl, yv] <;> assumption
-
 
 private theorem det3_c1 (E1 E2 E3 : ℝ³) (c1 c2 c3 p q : ℝ) :
     Split.det3 (c1 • E1 + c2 • E2 + c3 • E3) E2 ((0 : ℝ) • E1 + p • E2 + q • E3) =
@@ -363,7 +278,6 @@ theorem c1_frame_link {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7)
   have hΔ : Split.det3 (yobl x 2 - yobl x 5) (yobl x 0 - yobl x 5) (yobl x 3 - yobl x 5) ≠ 0 := by
     intro h; apply hden; rw [h]; ring
   field_simp
-
 
 /-- `c11 < 1` and `c61 < 1` (frame coefficients of `x 1`, `x 6`) from `c1_lt_one`. The three region
 hypotheses are `a4 <= 1`, `1 < a5` and `D45 > 0` in the vertex-1 coordinates. -/

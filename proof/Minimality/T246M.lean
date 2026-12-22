@@ -1,8 +1,6 @@
 module
 public import Minimality.G10Core5
 public import Minimality.TriView246
-public import Minimality.G10T246
-
 
 @[expose] public section
 
@@ -17,7 +15,7 @@ open scoped RealInnerProductSpace
 
 namespace Minimality.T246M
 
-open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.TriView246 Minimality.G10T246
+open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.TriView246
   Minimality.T24.ViewGen Minimality.T24.Sym
 
 variable {x : Fin 7 → ℝ³}
@@ -26,14 +24,6 @@ variable {x : Fin 7 → ℝ³}
 def etaOf (e5 : Bool) : Fin 7 → Bool := ![true, true, false, false, false, e5, false]
 /-- Facets `0, 1, 5` facing, `7, 8` not; `2, 3, 4, 6` free. -/
 def sgOf (s2 s3 s4 s6 : Bool) : Fin 9 → Bool := ![true, true, s2, s3, s4, true, s6, false, false]
-
-theorem t246ok_A : t246OK (etaOf false) (sgOf true false false true) = true := by decide
-theorem t246ok_B : t246OK (etaOf false) (sgOf true true false true) = true := by decide
-theorem t246ok_C : t246OK (etaOf true) (sgOf true true false true) = true := by decide
-theorem t246ok_D : t246OK (etaOf false) (sgOf true true false false) = true := by decide
-theorem t246ok_E : t246OK (etaOf false) (sgOf true false false false) = true := by decide
-theorem t246ok_F : t246OK (etaOf true) (sgOf true false false true) = true := by decide
-theorem t246ok_G : t246OK (etaOf false) (sgOf false false true false) = true := by decide
 
 /-- The sign patterns `(N2, N3, N4, N6, x5 - x2)` (`+` = positive) NOT closed by `t246OK`: exactly 11 of 32. -/
 def badSigns (s2 s3 s4 s6 e5 : Bool) : Bool :=
@@ -85,7 +75,6 @@ theorem t246m_lexAny (F : S0xFac 9 s0x_S24 x) (b : ℝ³) (hb5 : ⟪x 5 - x 6, b
   have := t246m_signs (x := x ∘ pi24) (sym24 F) b hb5 hb2 h0 h1 h3 t4 f1 f0 f5 f7 f6 n4 n3 n2 n8
   simpa using this
 
-
 /-! ## A610: the real-algebra core of the facet signs at the dual normal `b = G⁻¹(e+f-1, -d, -d)`
 (`B0 = -b_0`, `B1 = -b_1`, `B2 = -b_2`; `G = [[g,-i,-j],[-i,X,-k],[-j,-k,Y]]`). -/
 
@@ -125,12 +114,5 @@ theorem n7_neg {g i j k X d e f B0 B1 B2 o3 : ℝ}
   have h2 : 0 ≤ (X + i + k - j) * B2 := mul_nonneg (by linarith) hB2.le
   have : 0 < (X + i) * (B1 + B2 - o3 * B0) := by linarith
   exact pos_of_mul_pos_right this hXi.le
-
-/-- The `N6` identity (`r = p o3 + 1 - q`). -/
-theorem n6_id {p q r d e f o3 B0 B1 B2 : ℝ} (hr : r = p * o3 + (1 - q)) :
-    (f * (q - 1) - r * (e - 1)) * B0 + (r * d - p * f) * B1 + (p * (e - 1) - d * (q - 1)) * B2 =
-      (r * d - p * (e + f - 1)) * B1 + p * (e - 1) * (B1 + B2 - o3 * B0) +
-        (1 - q) * (d * B2 - (e + f - 1) * B0) := by
-  subst hr; ring
 
 end Minimality.T246M

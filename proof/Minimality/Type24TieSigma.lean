@@ -71,103 +71,6 @@ theorem kill26_2536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   rw [max_le_iff, le_min_iff, le_min_iff] at hM
   linarith [hM.1.2]
 
-/-- **Tie cover, rims `0536` (T25) / `2536` (T26)** (SIGMA1 1, 4). As `tieCover_0536`, but T26 has the rim
-`2536`; no `x4` frame, `p4`, `q4` hypotheses are needed. -/
-theorem tieCover_0536_2536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {d1 d2 : ℝ³} {μ a δ γ : ℝ}
-    (hd1 : d1 = γ • (x 2 - x 5) + δ • (x 3 - x 5)) (hδ : 0 < δ)
-    (hb26 : bT26 x = μ • ((a - 1) • (x 2 - x 5) - a • (x 0 - x 5))) (hμ : 0 < μ) (ha : 1 < a)
-    (tie : ⟪x 2 - x 5, x 0 - x 5⟫ = 0)
-    (hW : ¬ (⟪x 2 - x 5, x 3 - x 5⟫ = 0 ∧ ⟪x 0 - x 5, x 3 - x 5⟫ = 0))
-    -- T25 leaf hypotheses
-    (h3 : 0 < ⟪F.N 3, bT25 x⟫) (h4 : 0 < ⟪F.N 4, bT25 x⟫) (h8 : 0 < ⟪F.N 8, bT25 x⟫)
-    (h1 : ⟪F.N 1, bT25 x⟫ < 0) (h7 : ⟪F.N 7, bT25 x⟫ < 0)
-    (t2 : LexPos3 (-⟪F.N 2, bT25 x⟫) (-⟪F.N 2, d1⟫) (-⟪F.N 2, d2⟫))
-    (t6 : LexPos3 (-⟪F.N 6, bT25 x⟫) (-⟪F.N 6, d1⟫) (-⟪F.N 6, d2⟫))
-    (f0356 : FrontDet (x 0) (x 3) (x 5) (x 6) (bT25 x))
-    -- T26 leaf hypotheses (rim 2536)
-    (g6 : 0 < ⟪F.N 6, bT26 x⟫) (g7 : 0 < ⟪F.N 7, bT26 x⟫)
-    (g3 : ⟪F.N 3, bT26 x⟫ < 0) (g8 : ⟪F.N 8, bT26 x⟫ < 0)
-    (f2356 : FrontDet (x 2) (x 3) (x 5) (x 6) (bT26 x)) :
-    LexAny F := by
-  by_cases hc : GenQuad.LexClause (x 5) (x 6) (x 0) (x 3) (bT25 x) d1 d2
-  · exact lexAny_T25_0536_tilt F d1 d2 h3 h4 h8 h1 h7 t2 t6 f0356 hc
-  · obtain ⟨⟨u1, u1'⟩, ⟨u2, -⟩, -, -⟩ := notClause hc
-    have hb25 : bT25 x = x 5 - x 2 := rfl
-    have hA : 0 ≤ ⟪x 3 - x 5, bT25 x⟫ := by rw [inner_sub_left]; linarith
-    rcases T_dich hb25 hd1 hb26 tie hμ hδ ha hA (levelB hb25 tie u1 u1') with h | h
-    · exact kill26_2536 F g6 g7 g3 g8 f2356 h
-    · exact absurd h hW
-
-/-- **Tie cover, rims `01635` (T25) / `2536` (T26)**. As `tieCover_01635` with T26 rim `2536`; no `p4`, `q4`. -/
-theorem tieCover_01635_2536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {d1 d2 : ℝ³}
-    {μ a δ γ c61 c62 c63 : ℝ}
-    (hd1 : d1 = γ • (x 2 - x 5) + δ • (x 3 - x 5)) (hδ : 0 < δ)
-    (hb26 : bT26 x = μ • ((a - 1) • (x 2 - x 5) - a • (x 0 - x 5))) (hμ : 0 < μ) (ha : 1 < a)
-    (hx6 : x 6 - x 5 = c61 • (x 2 - x 5) + c62 • (x 0 - x 5) + c63 • (x 3 - x 5))
-    (hc61 : 0 < c61) (hc63 : 1 ≤ c63)
-    (tie : ⟪x 2 - x 5, x 0 - x 5⟫ = 0)
-    (hW : ¬ (⟪x 2 - x 5, x 3 - x 5⟫ = 0 ∧ ⟪x 0 - x 5, x 3 - x 5⟫ = 0))
-    -- T25 leaf hypotheses
-    (h1 : 0 < ⟪F.N 1, bT25 x⟫) (h3 : 0 < ⟪F.N 3, bT25 x⟫) (h8 : 0 < ⟪F.N 8, bT25 x⟫)
-    (h0 : ⟪F.N 0, bT25 x⟫ < 0) (h5 : ⟪F.N 5, bT25 x⟫ < 0) (h7 : ⟪F.N 7, bT25 x⟫ < 0)
-    (t2 : LexPos3 (-⟪F.N 2, bT25 x⟫) (-⟪F.N 2, d1⟫) (-⟪F.N 2, d2⟫))
-    (t6 : LexPos3 (-⟪F.N 6, bT25 x⟫) (-⟪F.N 6, d1⟫) (-⟪F.N 6, d2⟫))
-    (f0613 : FrontDet (x 0) (x 6) (x 1) (x 3) (bT25 x))
-    (f0615 : FrontDet (x 0) (x 6) (x 1) (x 5) (bT25 x))
-    (f0315 : FrontDet (x 0) (x 3) (x 1) (x 5) (bT25 x))
-    (f0365 : FrontDet (x 0) (x 3) (x 6) (x 5) (bT25 x))
-    (f6513 : FrontDet (x 6) (x 5) (x 1) (x 3) (bT25 x))
-    -- T26 leaf hypotheses (rim 2536)
-    (g6 : 0 < ⟪F.N 6, bT26 x⟫) (g7 : 0 < ⟪F.N 7, bT26 x⟫)
-    (g3 : ⟪F.N 3, bT26 x⟫ < 0) (g8 : ⟪F.N 8, bT26 x⟫ < 0)
-    (f2356 : FrontDet (x 2) (x 3) (x 5) (x 6) (bT26 x)) :
-    LexAny F := by
-  have hb25 : bT25 x = x 5 - x 2 := rfl
-  have hinj := inj_of_fac F
-  have hne2 : x 2 - x 5 ≠ 0 := sub_ne_zero.2 (fun h => absurd (hinj h) (by decide))
-  have E11 : 0 < ⟪x 2 - x 5, x 2 - x 5⟫ := real_inner_self_pos.mpr hne2
-  have kill := kill26_2536 F g6 g7 g3 g8 f2356
-  have iS : ∀ u v : Fin 7, ⟪x u - x v, bT25 x⟫ = ⟪x u, bT25 x⟫ - ⟪x v, bT25 x⟫ :=
-    fun u v => inner_sub_left _ _ _
-  by_cases k1 : GenQuad.LexClause (x 1) (x 3) (x 0) (x 6) (bT25 x) d1 d2
-  swap
-  · exfalso
-    obtain ⟨-, -, ⟨u3, -⟩, ⟨u4, -⟩⟩ := notClause k1
-    have l := line06_13 hb25 hx6 tie
-    have e1 := iS 0 3; have e2 := iS 6 3
-    nlinarith [mul_nonneg (sub_nonneg.2 hc63) (sub_nonneg.2 u3), mul_pos hc61 E11]
-  by_cases k2 : GenQuad.LexClause (x 1) (x 3) (x 6) (x 5) (bT25 x) d1 d2
-  swap
-  · exfalso
-    obtain ⟨-, -, ⟨u3, -⟩, ⟨u4, -⟩⟩ := notClause k2
-    have l := line56_13 hb25 hx6 tie
-    have e1 := iS 5 3; have e2 := iS 6 3
-    nlinarith [mul_nonneg (sub_nonneg.2 hc63) (sub_nonneg.2 u4), mul_pos hc61 E11]
-  by_cases k3 : GenQuad.LexClause (x 1) (x 5) (x 0) (x 3) (bT25 x) d1 d2
-  swap
-  · obtain ⟨-, -, ⟨u1, u1'⟩, ⟨u2, -⟩⟩ := notClause k3
-    have hB := levelB hb25 tie u1 u1'
-    have hA : 0 ≤ ⟪x 3 - x 5, bT25 x⟫ := by rw [iS 3 5]; linarith
-    rcases T_dich hb25 hd1 hb26 tie hμ hδ ha hA hB with h | h
-    · exact kill h
-    · exact absurd h hW
-  by_cases k4 : GenQuad.LexClause (x 6) (x 5) (x 0) (x 3) (bT25 x) d1 d2
-  swap
-  · obtain ⟨-, -, ⟨u1, u1'⟩, ⟨u2, -⟩⟩ := notClause k4
-    have hB := levelB hb25 tie u1 u1'
-    have hA : 0 ≤ ⟪x 3 - x 5, bT25 x⟫ := by rw [iS 3 5]; linarith
-    rcases T_dich hb25 hd1 hb26 tie hμ hδ ha hA hB with h | h
-    · exact kill h
-    · exact absurd h hW
-  by_cases k5 : GenQuad.LexClause (x 1) (x 5) (x 0) (x 6) (bT25 x) d1 d2
-  swap
-  · obtain ⟨-, -, ⟨u1, u1'⟩, ⟨u2, -⟩⟩ := notClause k5
-    have hB := levelB hb25 tie u1 u1'
-    have hA : 0 ≤ ⟪x 6 - x 5, bT25 x⟫ := by rw [iS 6 5]; linarith
-    exact kill (T6_strict hb25 hd1 hb26 hx6 tie hμ hδ ha hc61 (by linarith) E11 hA hB)
-  exact lexAny_T25_01635_tilt F d1 d2 h1 h3 h8 h0 h5 h7 t2 t6 f0613 f0615 f0315 f0365 f6513
-    k1 k5 k3 k4 k2
-
 /-! ### The two 346-facing formulas -/
 
 /-- Common core: the facet-346 covector `N 8` in the vertex-5 frame. `A = ⟪N8, e1⟫`, `B = ⟪N8, e2⟫`,
@@ -231,31 +134,6 @@ theorem facet8_T26 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {p4 q4 c61 c62
   have hpc : p4 * c61 ≠ 0 := (mul_pos hp4 hc61).ne'
   rw [div_mul_eq_mul_div, eq_div_iff hpc]
   linear_combination (μ * (a - 1) * p4) * eq2 + (-μ * (a * c61 + (a - 1) * c62)) * eq1
-
-/-- Sign form of `facet8_T25`. -/
-theorem facet8_T25_pos_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {p4 q4 c61 c62 c63 : ℝ}
-    (hx4 : x 4 - x 5 = p4 • (x 0 - x 5) + q4 • (x 3 - x 5))
-    (hx6 : x 6 - x 5 = c61 • (x 2 - x 5) + c62 • (x 0 - x 5) + c63 • (x 3 - x 5))
-    (hp4 : 0 < p4) (hc61 : 0 < c61) :
-    0 < ⟪F.N 8, bT25 x⟫ ↔ (q4 - 1) * c62 < p4 * (c63 - 1) := by
-  obtain ⟨κ, hκ, h⟩ := facet8_T25 F hx4 hx6 hp4 hc61
-  rw [h]; constructor
-  · intro h'; have := (pos_iff_pos_of_mul_pos h' |>.1 hκ); linarith
-  · intro h'; exact mul_pos hκ (by linarith)
-
-/-- Sign form of `facet8_T26`. -/
-theorem facet8_T26_pos_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {p4 q4 c61 c62 c63 μ a : ℝ}
-    (hx4 : x 4 - x 5 = p4 • (x 0 - x 5) + q4 • (x 3 - x 5))
-    (hx6 : x 6 - x 5 = c61 • (x 2 - x 5) + c62 • (x 0 - x 5) + c63 • (x 3 - x 5))
-    (hb26 : bT26 x = μ • ((a - 1) • (x 2 - x 5) - a • (x 0 - x 5)))
-    (hp4 : 0 < p4) (hc61 : 0 < c61) (hμ : 0 < μ) :
-    0 < ⟪F.N 8, bT26 x⟫ ↔
-      (a - 1) * p4 * (c63 - 1) < (q4 - 1) * (a * c61 + (a - 1) * c62) := by
-  obtain ⟨κ, hκ, h⟩ := facet8_T26 F hx4 hx6 hb26 hp4 hc61 hμ
-  rw [h]; constructor
-  · intro h'; have := (pos_iff_pos_of_mul_pos h' |>.1 hκ); linarith
-  · intro h'; exact mul_pos hκ (by linarith)
-
 
 /-- **A1 and not `Q45HalfPred` imply `a4 ≤ 1`** (SIGMA1 2, step 1), in `N 5` form (facet 5 = `126`;
 `a_y` decreases along `N 5`): if every positive Lemma-M decomposition `x3 - x0 = s (x4-x0) + t (x5-x0)` has

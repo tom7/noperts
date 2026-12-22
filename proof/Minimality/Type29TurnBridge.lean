@@ -38,42 +38,6 @@ theorem three_zero {O1 O2 O3 g1 g2 g3 : ℝ} (h1 : 0 < O1) (h2 : 0 < O2) (h3 : 0
   · by_contra hne; have := mul_neg_of_pos_of_neg h2 (lt_of_le_of_ne k2 hne); linarith
   · by_contra hne; have := mul_neg_of_pos_of_neg h3 (lt_of_le_of_ne k3 hne); linarith
 
-/-- **DiagElim** (generic, any real inner product space).  Rows `⟪w_j, v_j⟫ ≥ 0` in a frame `e`,
-weights `c_j ≥ 0`, the weighted Hadamard diagonal vanishes, the weighted symmetrized off-diagonal
-entries are positive, and the frame is pairwise non-acute: then the frame is orthogonal. -/
-theorem diagElim {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type*}
-    (s : Finset ι) (c : ι → ℝ) (w v : ι → Fin 3 → ℝ) (e : Fin 3 → E)
-    (hc : ∀ j ∈ s, 0 ≤ c j)
-    (hrow : ∀ j ∈ s, 0 ≤ ⟪∑ a, w j a • e a, ∑ b, v j b • e b⟫)
-    (hdiag : ∀ a, ∑ j ∈ s, c j * (w j a * v j a) = 0)
-    (h01 : 0 < ∑ j ∈ s, c j * (w j 0 * v j 1 + w j 1 * v j 0))
-    (h02 : 0 < ∑ j ∈ s, c j * (w j 0 * v j 2 + w j 2 * v j 0))
-    (h12 : 0 < ∑ j ∈ s, c j * (w j 1 * v j 2 + w j 2 * v j 1))
-    (hOB : ⟪e 0, e 1⟫ ≤ 0 ∧ ⟪e 0, e 2⟫ ≤ 0 ∧ ⟪e 1, e 2⟫ ≤ 0) :
-    ⟪e 0, e 1⟫ = 0 ∧ ⟪e 0, e 2⟫ = 0 ∧ ⟪e 1, e 2⟫ = 0 := by
-  have key1 : ∀ j, c j * ⟪∑ a, w j a • e a, ∑ b, v j b • e b⟫ =
-      ∑ a, ∑ b, c j * (w j a * v j b) * ⟪e a, e b⟫ := by
-    intro j
-    simp only [sum_inner, inner_sum, real_inner_smul_left, real_inner_smul_right, Finset.mul_sum]
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
-  have key : ∑ j ∈ s, c j * ⟪∑ a, w j a • e a, ∑ b, v j b • e b⟫ =
-      ∑ a, ∑ b, (∑ j ∈ s, c j * (w j a * v j b)) * ⟪e a, e b⟫ := by
-    rw [Finset.sum_congr rfl (fun j _ => key1 j), Finset.sum_comm]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun b _ => ?_
-    rw [Finset.sum_mul]
-  have hnn : 0 ≤ ∑ j ∈ s, c j * ⟪∑ a, w j a • e a, ∑ b, v j b • e b⟫ :=
-    Finset.sum_nonneg fun j hj => mul_nonneg (hc j hj) (hrow j hj)
-  rw [key] at hnn
-  simp only [Fin.sum_univ_three] at hnn
-  rw [hdiag 0, hdiag 1, hdiag 2, real_inner_comm (e 0) (e 1), real_inner_comm (e 0) (e 2),
-    real_inner_comm (e 1) (e 2)] at hnn
-  simp only [mul_add, Finset.sum_add_distrib] at h01 h02 h12
-  refine three_zero h01 h02 h12 hOB.1 hOB.2.1 hOB.2.2 ?_
-  linarith
-
 /-! ## 2. Signed turn cone in `ℝ³` -/
 
 theorem det3_smul_rightW2 (a b p : ℝ³) (σ : ℝ) : det3 a b (σ • p) = σ * det3 a b p := by
@@ -185,12 +149,6 @@ def SegFac (T : Facets29 x) (i j : Fin 7) (pat : Fin 9 → Bool) : Prop :=
     (pat t = true → 0 < (s0x_fac29 T).f t (x j) - (s0x_fac29 T).f t (x i)) ∧
     (pat t = false → (s0x_fac29 T).f t (x j) - (s0x_fac29 T).f t (x i) < 0)
 
-/-- The facing part of `Cond` for a line leaf. -/
-def LinFac (T : Facets29 x) (X Y : Fin 9) (pat : Fin 9 → Bool) : Prop :=
-  ∀ t, t ≠ X → t ≠ Y →
-    (pat t = true → 0 < ⟪(s0x_fac29 T).N t, cross ((s0x_fac29 T).N X) ((s0x_fac29 T).N Y)⟫) ∧
-    (pat t = false → ⟪(s0x_fac29 T).N t, cross ((s0x_fac29 T).N X) ((s0x_fac29 T).N Y)⟫ < 0)
-
 theorem notRob_tr (pat : Fin 9 → Bool) {k : ℕ} (hk : h29g_k pat = k) (c : ZMod k → Fin 7)
     (hc : ∀ a : ZMod k, c a = (h29g_cyc pat).getD a.val 0) (u : ℝ³)
     (h : ¬ RobUni (fun a : ZMod (h29g_k pat) => ⟪x (h29g_c pat a), u⟫)) :
@@ -201,12 +159,6 @@ theorem seg_notRob (T : Facets29 x) (hres : H29GenResid T) {i j : Fin 7} {pat : 
     (hg : (h29g_seg i j pat).Good s0x_S29) (hfac : SegFac T i j pat) :
     ¬ RobUni (fun a : ZMod (h29g_k pat) => ⟪x (h29g_c pat a), x j - x i⟫) :=
   fun h => hres.1 i j pat ⟨hg, hfac, h⟩
-
-theorem lin_notRob (T : Facets29 x) (hres : H29GenResid T) {X Y : Fin 9} {pat : Fin 9 → Bool}
-    (hg : (h29g_lin X Y pat).Good s0x_S29) (hfac : LinFac T X Y pat) :
-    ¬ RobUni (fun a : ZMod (h29g_k pat) =>
-      ⟪x (h29g_c pat a), cross ((s0x_fac29 T).N X) ((s0x_fac29 T).N Y)⟫) :=
-  fun h => hres.2 X Y pat ⟨hg, hfac, h⟩
 
 /-- **Segment bridge.**  Under `H29GenResid`, a segment leaf `i j pat` with Good + facings, its cycle `c`
 (length `k`), an orientation `σ`, a base view `p` and the view `x j - x i` weakly in the turn cone: every
@@ -234,28 +186,6 @@ theorem h29g_seg_row_self (T : Facets29 x) (hres : H29GenResid T) {i j : Fin 7}
     (hw : ∀ a : ZMod k, 0 ≤ σ * det3 (x (c (a + 1)) - x (c a)) (x (c (a + 2)) - x (c a)) w) :
     0 ≤ ⟪w, x j - x i⟫ :=
   h29g_seg_row T hres hg hfac hk3 hk c hc σ hp (weak_of_conv hk3 (fun a => x (c a)) σ hp) hw
-
-/-- **Line bridge** (view `N_X × N_Y`). -/
-theorem h29g_lin_row (T : Facets29 x) (hres : H29GenResid T) {X Y : Fin 9} {pat : Fin 9 → Bool}
-    (hg : (h29g_lin X Y pat).Good s0x_S29) (hfac : LinFac T X Y pat)
-    {k : ℕ} [NeZero k] (hk3 : 3 ≤ k) (hk : h29g_k pat = k) (c : ZMod k → Fin 7)
-    (hc : ∀ a : ZMod k, c a = (h29g_cyc pat).getD a.val 0) (σ : ℝ) {p w : ℝ³}
-    (hp : ∀ a b d : ZMod k, CycBetween a b d →
-      0 < σ * det3 (x (c b) - x (c a)) (x (c d) - x (c a)) p)
-    (hv : ∀ a : ZMod k, 0 ≤ σ * det3 (x (c (a + 1)) - x (c a)) (x (c (a + 2)) - x (c a))
-      (cross ((s0x_fac29 T).N X) ((s0x_fac29 T).N Y)))
-    (hw : ∀ a : ZMod k, 0 ≤ σ * det3 (x (c (a + 1)) - x (c a)) (x (c (a + 2)) - x (c a)) w) :
-    0 ≤ ⟪w, cross ((s0x_fac29 T).N X) ((s0x_fac29 T).N Y)⟫ := by
-  have hu0 : cross ((s0x_fac29 T).N X) ((s0x_fac29 T).N Y) ≠ 0 := by
-    obtain ⟨-, -, -, -, t0, h0X, h0Y⟩ := hg
-    intro h0
-    obtain ⟨a, b⟩ := hfac t0 h0X h0Y
-    rw [h0] at a b
-    cases hpt : pat t0
-    · have := b hpt; simp at this
-    · have := a hpt; simp at this
-  exact turnCone_row hk3 (fun a => x (c a)) σ hp hv hu0
-    (notRob_tr pat hk c hc _ (lin_notRob T hres hg hfac)) hw
 
 /-! ## 4. Lemma L1 (AXB: seg15 rim 0143 ray `x4 - x3`, seg13 rim 02465 ray `x6 - x4`) -/
 
@@ -484,28 +414,6 @@ theorem l1_cell (N : NF29 x) (hC : CellL1 N) (hres : H29GenResid N.facets) (hOB 
     nlinarith [mul_nonneg hS.le (add_nonneg r1 r2)]
   exact three_zero (sub_pos.2 ht1) (sub_pos.2 hs1) hS hOB.1 hOB.2.1 hOB.2.2 hsum
 
-theorem l1_cell_false (N : NF29 x) (hC : CellL1 N) (hres : H29GenResid N.facets) (hOB : OB6 x)
-    (hZ : ¬ Z29 x) : False :=
-  hZ (l1_cell N hC hres hOB)
-
-/-- Satisfiability: shape 1 of `t29T2/out/all.txt` (`c3`) satisfies every `NF29` inequality and `CellL1`. -/
-theorem cellL1_sat : ∃ a0 b0 h0 a2 b2 h2 s t : ℝ,
-    0 < h0 ∧ 0 < h2 ∧ a0 < 0 ∧ b2 < 0 ∧ a0 + b0 + h0 < 1 ∧ a2 + b2 + h2 < 1 ∧
-    0 < h2 * b0 - h0 * b2 ∧ 0 < h0 * a2 - h2 * a0 ∧ 0 < a0 * b2 - a2 * b0 ∧
-    0 < a0 * b2 - a2 * b0 + (b0 * (1 - h2) - b2 * (1 - h0)) ∧
-    0 < a0 * b2 - a2 * b0 + (a2 * (1 - h0) - a0 * (1 - h2)) ∧
-    (b0 - 1 + h0) * a2 - a0 * b2 + a0 * (1 - h2) < 0 ∧
-    0 < a0 * b2 + (1 - h2 - a2) * b0 - b2 * (1 - h0) ∧
-    0 < s ∧ 0 < t ∧ 1 < s + t ∧
-    0 < a0 * b2 - a2 * b0 + s * (b0 * (1 - h2) - b2 * (1 - h0)) + t * (a2 * (1 - h0) - a0 * (1 - h2)) ∧
-    0 < -((b0 - 1 + h0) * s - a0 * t + a0) ∧ 0 < b2 * s + (1 - h2 - a2) * t - b2 ∧
-    -- CellL1
-    0 < s + t - 1 ∧ s < 1 ∧ t < 1 ∧ 0 < b0 ∧ 0 < a2 * (1 - h0) - a0 * (1 - h2) ∧ a2 + h2 < 1 ∧
-    a0 * h2 * t - a2 * h0 * t - b0 * h2 * s + b0 * h2 + b2 * h0 * s - b2 * h0 + h0 * t - h2 * t ≤ 0 ∧
-    a0 * h2 * t - a2 * h0 * t - b0 * h2 * s + b0 * h2 + b2 * h0 * s - b2 * h0 - h0 * s + h0 +
-      h2 * s - h2 ≤ 0 :=
-  ⟨-41/2048, 171/512, 5/1024, -41/4096, -5/1024, 411/2048, 3071/4096, 3081/4096, by norm_num⟩
-
 end Minimality.H29.W2
 
 /-! ### L1 ray turns from K1a (Sonnet t29W3): `W0 = t V - F4 S`, `W4 = (1 - s) V - F5 S` -/
@@ -546,7 +454,6 @@ theorem l1_cell' (N : NF29 x) (hV : V29 N ≤ 0)
     (hres : H29GenResid N.facets) (hOB : OB6 x) : Z29 x :=
   l1_cell N ⟨hC.1, hC.2.1, hC.2.2.1, hC.2.2.2.1, hC.2.2.2.2.1, hC.2.2.2.2.2,
     w0_le N hV, w4_le N hC.2.1.le hV⟩ hres hOB
-
 
 /-- `V29` is the bridge's `NF29.V` (K1a sign: `N.V < 0`). -/
 theorem v29_eq (N : NF29 x) : V29 N = N.V := by

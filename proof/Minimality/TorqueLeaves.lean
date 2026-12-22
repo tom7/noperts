@@ -19,7 +19,7 @@ replaced by `pairTorque ≠ 0` of the single depth-separated pair, which is `⟪
 `W = ⟪V,E⟫ E - |E|² V` (`E` the pair edge, `V` the far corner from its start). -/
 
 namespace Minimality
-open HDNApex LeafB24 FaceCircle
+open LeafB24 FaceCircle
 
 /-- The torque vector of a pair (edge `E`, corner `V` from the edge start): the pair torque at the
 view `u` is `⟪Wv E V, u⟫ / ⟪E, u⟫`. -/
@@ -116,123 +116,11 @@ theorem ev_Wv_ne {E V u e : ℝ³} (h : ⟪Wv E V, u⟫ ≠ 0 ∨ ⟪Wv E V, e�
     have := hc.eventually_ne (by simpa using h0)
     exact this.filter_mono nhdsWithin_le_nhds
 
-/-- **Tilted rim, torque form**: the pair, the rim tests and the depth separation hold eventually
-along `u + ε e`; the torque vector is not orthogonal to `u` or to `e`. -/
-theorem isRupert_rimTilt_torque (V : Finset ℝ³) {k : ℕ} [NeZero k] (hk : 3 ≤ k) (p : ZMod k → ℝ³)
-    (hpV : ∀ i, p i ∈ V) {u e : ℝ³} (hu0 : u ≠ 0) {a c : ZMod k}
-    (hpp : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ParPairAt p (u + ε • e) a c)
-    (hz : ∀ᶠ ε in 𝓝[>] (0 : ℝ), DepthSepZ (fun i => ⟪p i, u + ε • e⟫) a c)
-    (hcyc : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ i j, j ≠ i → j ≠ i + 1 →
-      0 < det3 (p (i + 1) - p i) (p j - p i) (u + ε • e))
-    (hrest : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ v ∈ V, (∀ j, v ≠ p j) → ∀ i,
-      0 < det3 (p (i + 1) - p i) (v - p i) (u + ε • e))
-    (hW : ⟪Wv (p (a + 1) - p a) (p c - p a), u⟫ ≠ 0 ∨
-      ⟪Wv (p (a + 1) - p a) (p c - p a), e⟫ ≠ 0) : IsRupert V := by
-  have hne : ∀ᶠ ε in 𝓝[>] (0 : ℝ), u + ε • e ≠ 0 := by
-    have hc : ContinuousAt (fun ε : ℝ => u + ε • e) 0 := by fun_prop
-    exact (ContinuousAt.eventually_ne hc (by simpa using hu0)).filter_mono nhdsWithin_le_nhds
-  obtain ⟨ε, h0, h1, h2, h3, h4, h5⟩ :=
-    (hne.and (hpp.and (hz.and (hcyc.and (hrest.and (ev_Wv_ne hW)))))).exists
-  exact isRupert_of_rimView_depthSeparated_torque V _ h0 hk p hpV h3 h4 (depthSepAt_of h1 h2) h5
-
-
 /-! ### Face circle -/
 
 namespace FaceCircle
 
-/-- `⟪W, n⟫ = -|E|² ⟪V, n⟫` when the edge `E` lies in the face `n`. -/
-theorem inner_Wv_face {E V n : ℝ³} (hE : ⟪n, E⟫ = 0) :
-    ⟪Wv E V, n⟫ = -(⟪E, E⟫ * ⟪V, n⟫) := by
-  rw [inner_Wv, real_inner_comm n E, hE]; ring
-
-/-- **Face-circle leaf, torque form**: `isRupert_faceCircle_ev` without `NoHDNRim`; the torque vector
-`W` of the pair must not be orthogonal to `u` or to the tilt `e`. -/
-theorem isRupert_faceCircle_ev' (V : Finset ℝ³) {k : ℕ} [NeZero k] (hk : 3 ≤ k) (p : ZMod k → ℝ³)
-    (hpV : ∀ i, p i ∈ V) {u e n : ℝ³} (hu0 : u ≠ 0) (hu : ⟪n, u⟫ = 0) {a c : ZMod k}
-    (hA : ⟪n, p (a + 1) - p a⟫ = 0) (hD : det3 (p (a + 1) - p a) n u ≠ 0)
-    (hfar : ∀ j, j ≠ c → ⟪n, p c⟫ < ⟪n, p j⟫)
-    (hz : ∀ᶠ ε in 𝓝[>] (0 : ℝ), DepthSepZ (fun i => ⟪p i, u + ε • e⟫) a c)
-    (hcyc : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ i j, j ≠ i → j ≠ i + 1 →
-      0 < det3 (p (i + 1) - p i) (p j - p i) (u + ε • e))
-    (hrest : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ v ∈ V, (∀ j, v ≠ p j) → ∀ i,
-      0 < det3 (p (i + 1) - p i) (v - p i) (u + ε • e))
-    (hW : ⟪Wv (p (a + 1) - p a) (p c - p a), u⟫ ≠ 0 ∨
-      ⟪Wv (p (a + 1) - p a) (p c - p a), e⟫ ≠ 0) : IsRupert V :=
-  isRupert_rimTilt_torque V hk p hpV hu0 (ev_parPairAt e (parPairAt_of_faceCircle hk hA hu hD hfar))
-    hz hcyc hrest hW
-
-/-- **Face-circle leaf, torque form, tilt along the face normal**: no `hnd`, no `hW`: the tilt
-`e = t n` (`t ≠ 0`) gives `⟪W, e⟫ = -t |E|² ⟪V, n⟫ ≠ 0` since `C` is strictly off the face. -/
-theorem isRupert_faceCircle' (V : Finset ℝ³) {k : ℕ} [NeZero k] (hk : 3 ≤ k) (p : ZMod k → ℝ³)
-    (hpV : ∀ i, p i ∈ V) {u n : ℝ³} (t : ℝ) (ht : t ≠ 0) (hu0 : u ≠ 0) (hu : ⟪n, u⟫ = 0)
-    {a c : ZMod k}
-    (hA : ⟪n, p (a + 1) - p a⟫ = 0) (hD : det3 (p (a + 1) - p a) n u ≠ 0)
-    (hfar : ∀ j, j ≠ c → ⟪n, p c⟫ < ⟪n, p j⟫)
-    (hz : DepthSepZ (fun i => ⟪p i, u⟫) a c)
-    (hcyc : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ i j, j ≠ i → j ≠ i + 1 →
-      0 < det3 (p (i + 1) - p i) (p j - p i) (u + ε • t • n))
-    (hrest : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ v ∈ V, (∀ j, v ≠ p j) → ∀ i,
-      0 < det3 (p (i + 1) - p i) (v - p i) (u + ε • t • n)) : IsRupert V := by
-  refine isRupert_faceCircle_ev' V hk p hpV hu0 hu hA hD hfar (ev_depthSepZ (t • n) hz) hcyc hrest
-    (Or.inr ?_)
-  have hn : 0 < ⟪n, n⟫ := by
-    apply real_inner_self_pos.2
-    rintro rfl
-    apply hD; simp only [det3_expand]; simp
-  have hE : 0 < ⟪p (a + 1) - p a, p (a + 1) - p a⟫ := by
-    apply real_inner_self_pos.2
-    intro h0
-    apply hD; rw [h0]; simp only [det3_expand]; simp
-  have hca : c ≠ a := by
-    intro h
-    have h1 := hfar (a + 1) (by
-      rw [h]; intro h2
-      have : (1 : ZMod k) = 0 := by simpa using h2
-      have : Fact (1 < k) := ⟨by omega⟩
-      have h3 := congrArg ZMod.val ‹(1 : ZMod k) = 0›
-      rw [ZMod.val_one, ZMod.val_zero] at h3; omega)
-    rw [h] at h1
-    rw [inner_sub_right] at hA
-    linarith
-  have hneg : ⟪n, p c - p a⟫ < 0 := by
-    rw [inner_sub_right]; linarith [hfar a (Ne.symm hca)]
-  rw [real_inner_smul_right, inner_Wv_face hA, real_inner_comm n (p c - p a)]
-  exact mul_ne_zero ht (neg_ne_zero.2 (mul_ne_zero hE.ne' hneg.ne))
-
 /-! ### Type 24, Leaf A: rim `0 4 6 1 2 5` -/
-
-/-- **Leaf A (type 24), torque form.**  `isRupert_leafA_046125` without `hfoot12` and without the
-function `c`, `hanti`, `hc*` rows (only the one pair row `hpp` is used) and without the six depth
-inequalities `n04 ... n61` (injectivity of the rim depths is not needed).  The foot hypothesis is
-replaced by `hW`: the torque vector of (edge `1 → 2`, corner `5`) is not orthogonal to `u` or to
-the tilt `e` (the hypothesis lives at the tilt: `e = 0` gives the strict leaf at `u`). The rows at `u`
-persist along `u + ε e`. -/
-theorem isRupert_leafA_046125' {x : Fin 7 → ℝ³} {u e : ℝ³} (hu : u ≠ 0)
-    (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 →
-      0 < det3 (x (rimA (i + 1)) - x (rimA i)) (x (rimA j) - x (rimA i)) u)
-    (hrest : ∀ i, 0 < det3 (x (rimA (i + 1)) - x (rimA i)) (x 3 - x (rimA i)) u)
-    (r1 : ⟪x 2, u⟫ < ⟪x 5, u⟫) (r2 : ⟪x 5, u⟫ < ⟪x 1, u⟫) (r3 : ⟪x 5, u⟫ < ⟪x 4, u⟫)
-    (r4 : ⟪x 5, u⟫ < ⟪x 6, u⟫) (r5 : ⟪x 5, u⟫ < ⟪x 0, u⟫)
-    (hpp : ParPairAt (fun i => x (rimA i)) u 3 5)
-    (hW : ⟪Wv (x 2 - x 1) (x 5 - x 1), u⟫ ≠ 0 ∨ ⟪Wv (x 2 - x 1) (x 5 - x 1), e⟫ ≠ 0) :
-    IsRupert (Finset.univ.image x) := by
-  classical
-  have hz : DepthSepZ (fun i => ⟪x (rimA i), u⟫) 3 5 :=
-    ds_A (z := fun i => ⟪x (rimA i), u⟫) (by simpa [rimA] using r1) (by simpa [rimA] using r2)
-      (by simpa [rimA] using r5) (by simpa [rimA] using r3) (by simpa [rimA] using r4)
-  refine isRupert_rimTilt_torque _ (by norm_num) (fun i => x (rimA i)) ?_ hu (a := 3) (c := 5)
-    (ev_parPairAt e hpp) (ev_depthSepZ e hz)
-    (Filter.eventually_all.2 fun i => Filter.eventually_all.2 fun j =>
-      ev_imp fun h1 => ev_imp fun h2 => ev_det_pos e (hcyc i j h1 h2)) ?_ hW
-  · intro i; exact Finset.mem_image_of_mem _ (Finset.mem_univ _)
-  · filter_upwards [Filter.eventually_all.2 fun i => ev_det_pos e (hrest i)] with ε hε v hv hvp i
-    obtain ⟨m, -, rfl⟩ := Finset.mem_image.mp hv
-    have hm : m = 3 := by
-      by_contra hne
-      obtain ⟨j, hj⟩ := exists_rimA m hne
-      exact hvp j (by rw [hj])
-    subst hm
-    exact hε i
 
 end FaceCircle
 

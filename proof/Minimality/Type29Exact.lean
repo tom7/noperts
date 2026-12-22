@@ -150,108 +150,6 @@ theorem lexAny29_U023Qx_clauses (N : NF29 x)
   exact ⟨5, inferInstance, c, U, Dn, b, d1, 0, by norm_num, hc_inj, hcyc, hU, hD,
     GenQuad.robUniLex_of_clauses (p := fun i => x (c i)) hcl⟩
 
-/-- **U023Q'-exact**, 268 shapes (front table `26 25 25 06 26`): rim `(0 2 4 6 5)` at `b = u23Q`, `d1 = x 3 - x 6`;
-five `FrontOf` facts, and the five not-M clauses of the other diagonals, `z i = ⟪x i - x 6, u23Q⟫`. -/
-theorem lexAny29_U023Qx (N : NF29 x)
-    (hdG : N.dG < 0) (hdG4 : 0 < N.dG4) (hh0 : N.h0 < 1) (hE35 : N.E35 < 0)
-    (hK : 0 < (-N.dG) * N.P5 + N.dG4 * N.P4) (hh2 : 1 ≤ N.h2)
-    (h4 : 0 < N.D023 - N.DG5) (h5 : 0 < N.DG4 - N.D023)
-    (f0246 : GenQuad.FrontOf (x 2) (x 6) (x 0) (x 4) (N.u23Q x))
-    (f0245 : GenQuad.FrontOf (x 2) (x 5) (x 0) (x 4) (N.u23Q x))
-    (f0265 : GenQuad.FrontOf (x 2) (x 5) (x 0) (x 6) (N.u23Q x))
-    (f0465 : GenQuad.FrontOf (x 0) (x 6) (x 4) (x 5) (N.u23Q x))
-    (f2465 : GenQuad.FrontOf (x 2) (x 6) (x 4) (x 5) (N.u23Q x))
-    (m0246 : ¬ (⟪x 0 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 0 - x 6, N.u23Q x⟫ ≤ 0 ∧
-                ⟪x 4 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 4 - x 6, N.u23Q x⟫ ≤ 0))
-    (m0245 : ¬ (⟪x 0 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 0 - x 6, N.u23Q x⟫ ≤ ⟪x 5 - x 6, N.u23Q x⟫ ∧
-                ⟪x 4 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 4 - x 6, N.u23Q x⟫ ≤ ⟪x 5 - x 6, N.u23Q x⟫))
-    (m0265 : ¬ (0 ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ 0 ≤ ⟪x 5 - x 6, N.u23Q x⟫ ∧
-                ⟪x 0 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 0 - x 6, N.u23Q x⟫ ≤ ⟪x 5 - x 6, N.u23Q x⟫))
-    (m0465 : ¬ (⟪x 4 - x 6, N.u23Q x⟫ ≤ ⟪x 0 - x 6, N.u23Q x⟫ ∧ ⟪x 4 - x 6, N.u23Q x⟫ ≤ 0 ∧
-                ⟪x 5 - x 6, N.u23Q x⟫ ≤ ⟪x 0 - x 6, N.u23Q x⟫ ∧ ⟪x 5 - x 6, N.u23Q x⟫ ≤ 0))
-    (m2465 : ¬ (⟪x 4 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 4 - x 6, N.u23Q x⟫ ≤ 0 ∧
-                ⟪x 5 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 5 - x 6, N.u23Q x⟫ ≤ 0)) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) := by
-  have hb : N.u23Q x ≠ 0 := by
-    intro h0
-    have h := f012_u23Q N
-    rw [h0, add_zero, sub_self] at h
-    have hD2 : 0 < N.D ^ 2 := sq_pos_of_ne_zero N.hD
-    have : 0 < ((-N.dG) * N.P5 + N.dG4 * N.P4) * N.D ^ 2 := mul_pos hK hD2
-    linarith
-  refine lexAny29_U023Qx_clauses N hdG hdG4 hh0 hE35 hK hh2 h4 h5 ?A0123 ?B0123 ?A0124 ?B0124 ?A0134 ?B0134 ?A0234 ?B0234 ?A1234 ?B1234
-  case A0123 => exact GenQuad.lexClause_of_frontOf hb f0246
-  case B0123 => exact GenQuad.lexClause_of_notM (by
-      rintro ⟨h1, h2, h3, h4⟩; apply m0246; simp only [inner_sub_left]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith)
-  case A0124 => exact GenQuad.lexClause_of_frontOf hb f0245
-  case B0124 => exact GenQuad.lexClause_of_notM (by
-      rintro ⟨h1, h2, h3, h4⟩; apply m0245; simp only [inner_sub_left]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith)
-  case A0134 => exact GenQuad.lexClause_of_frontOf hb f0265
-  case B0134 => exact GenQuad.lexClause_of_notM (by
-      rintro ⟨h1, h2, h3, h4⟩; apply m0265; simp only [inner_sub_left]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith)
-  case A0234 => exact GenQuad.lexClause_of_notM (by
-      rintro ⟨h1, h2, h3, h4⟩; apply m0465; simp only [inner_sub_left]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith)
-  case B0234 => exact GenQuad.lexClause_of_frontOf hb f0465
-  case A1234 => exact GenQuad.lexClause_of_notM (by
-      rintro ⟨h1, h2, h3, h4⟩; apply m2465; simp only [inner_sub_left]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith)
-  case B1234 => exact GenQuad.lexClause_of_frontOf hb f2465
-
-/-- Variant for the 8 shapes with `chi(0256)` flipped (front table `26 25 06 06 26`): only the `{0265}` front and
-clause change. -/
-theorem lexAny29_U023Qx8 (N : NF29 x)
-    (hdG : N.dG < 0) (hdG4 : 0 < N.dG4) (hh0 : N.h0 < 1) (hE35 : N.E35 < 0)
-    (hK : 0 < (-N.dG) * N.P5 + N.dG4 * N.P4) (hh2 : 1 ≤ N.h2)
-    (h4 : 0 < N.D023 - N.DG5) (h5 : 0 < N.DG4 - N.D023)
-    (f0246 : GenQuad.FrontOf (x 2) (x 6) (x 0) (x 4) (N.u23Q x))
-    (f0245 : GenQuad.FrontOf (x 2) (x 5) (x 0) (x 4) (N.u23Q x))
-    (f0265 : GenQuad.FrontOf (x 0) (x 6) (x 2) (x 5) (N.u23Q x))
-    (f0465 : GenQuad.FrontOf (x 0) (x 6) (x 4) (x 5) (N.u23Q x))
-    (f2465 : GenQuad.FrontOf (x 2) (x 6) (x 4) (x 5) (N.u23Q x))
-    (m0246 : ¬ (⟪x 0 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 0 - x 6, N.u23Q x⟫ ≤ 0 ∧
-                ⟪x 4 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 4 - x 6, N.u23Q x⟫ ≤ 0))
-    (m0245 : ¬ (⟪x 0 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 0 - x 6, N.u23Q x⟫ ≤ ⟪x 5 - x 6, N.u23Q x⟫ ∧
-                ⟪x 4 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 4 - x 6, N.u23Q x⟫ ≤ ⟪x 5 - x 6, N.u23Q x⟫))
-    (m0265 : ¬ (⟪x 2 - x 6, N.u23Q x⟫ ≤ ⟪x 0 - x 6, N.u23Q x⟫ ∧ ⟪x 2 - x 6, N.u23Q x⟫ ≤ 0 ∧
-                ⟪x 5 - x 6, N.u23Q x⟫ ≤ ⟪x 0 - x 6, N.u23Q x⟫ ∧ ⟪x 5 - x 6, N.u23Q x⟫ ≤ 0))
-    (m0465 : ¬ (⟪x 4 - x 6, N.u23Q x⟫ ≤ ⟪x 0 - x 6, N.u23Q x⟫ ∧ ⟪x 4 - x 6, N.u23Q x⟫ ≤ 0 ∧
-                ⟪x 5 - x 6, N.u23Q x⟫ ≤ ⟪x 0 - x 6, N.u23Q x⟫ ∧ ⟪x 5 - x 6, N.u23Q x⟫ ≤ 0))
-    (m2465 : ¬ (⟪x 4 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 4 - x 6, N.u23Q x⟫ ≤ 0 ∧
-                ⟪x 5 - x 6, N.u23Q x⟫ ≤ ⟪x 2 - x 6, N.u23Q x⟫ ∧ ⟪x 5 - x 6, N.u23Q x⟫ ≤ 0)) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) := by
-  have hb : N.u23Q x ≠ 0 := by
-    intro h0
-    have h := f012_u23Q N
-    rw [h0, add_zero, sub_self] at h
-    have hD2 : 0 < N.D ^ 2 := sq_pos_of_ne_zero N.hD
-    have : 0 < ((-N.dG) * N.P5 + N.dG4 * N.P4) * N.D ^ 2 := mul_pos hK hD2
-    linarith
-  refine lexAny29_U023Qx_clauses N hdG hdG4 hh0 hE35 hK hh2 h4 h5 ?A0123 ?B0123 ?A0124 ?B0124 ?A0134 ?B0134 ?A0234 ?B0234 ?A1234 ?B1234
-  case A0123 => exact GenQuad.lexClause_of_frontOf hb f0246
-  case B0123 => exact GenQuad.lexClause_of_notM (by
-      rintro ⟨h1, h2, h3, h4⟩; apply m0246; simp only [inner_sub_left]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith)
-  case A0124 => exact GenQuad.lexClause_of_frontOf hb f0245
-  case B0124 => exact GenQuad.lexClause_of_notM (by
-      rintro ⟨h1, h2, h3, h4⟩; apply m0245; simp only [inner_sub_left]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith)
-  case A0134 => exact GenQuad.lexClause_of_notM (by
-      rintro ⟨h1, h2, h3, h4⟩; apply m0265; simp only [inner_sub_left]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith)
-  case B0134 => exact GenQuad.lexClause_of_frontOf hb f0265
-  case A0234 => exact GenQuad.lexClause_of_notM (by
-      rintro ⟨h1, h2, h3, h4⟩; apply m0465; simp only [inner_sub_left]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith)
-  case B0234 => exact GenQuad.lexClause_of_frontOf hb f0465
-  case A1234 => exact GenQuad.lexClause_of_notM (by
-      rintro ⟨h1, h2, h3, h4⟩; apply m2465; simp only [inner_sub_left]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith)
-  case B1234 => exact GenQuad.lexClause_of_frontOf hb f2465
-
 /-! ## W14-5 -/
 local macro "w14x5_fac_val " N:term:max : tactic =>
   `(tactic| (
@@ -266,7 +164,6 @@ private def w14x5_Dn : Finset (Fin 9) := {4, 5, 6, 7}
 
 private theorem w14x5_c_inj : Function.Injective w14x5_c := by decide
 private theorem w14x5_cyc : S0xCycUD s0x_S29 w14x5_c w14x5_U w14x5_Dn := by decide
-
 
 /-- Shifting all four depths by `⟪w, b⟫` does not change `M` (here `q = w`, depth `0`). -/
 private theorem w14x5_shiftM {p r s w b : ℝ³}
@@ -408,58 +305,6 @@ private theorem w14x5_core (N : NF29 x)
       (GenQuad.lexClause_of_frontOf hb_ne hF2365.frontOf)
       (hnM (w14x5_shiftM hM2365)))
 
-/-- **W14-5** (GEN29-REVIEW R2), `chi(1236)` side with front pair `13`: 5-rim `![1, 2, 3, 6, 5]` at
-`b = x 1 - x 4` (line `F124 x F1456`, tilt `+-- / -++`), for all `1 ≤ t`. The five fronts are `13, 25, 25, 35, 35`;
-the region is the five not-`M` clauses with depths `z i = ⟪x i - x 6, b⟫` (valleys `2 6`, `1 3`, `1 6`, `1 6`, `2 6`). -/
-theorem lexAny29_W14x5 (N : NF29 x)
-    (ht : 1 ≤ N.t) (hdG4 : 0 < N.dG4) (hA : 0 < 1 - N.b0 - N.h0)
-    (hF1235 : FrontDet (x 2) (x 5) (x 1) (x 3) (x 1 - x 4))
-    (hF1265 : FrontDet (x 2) (x 5) (x 1) (x 6) (x 1 - x 4))
-    (hF1365 : FrontDet (x 3) (x 5) (x 1) (x 6) (x 1 - x 4))
-    (hF2365 : FrontDet (x 3) (x 5) (x 2) (x 6) (x 1 - x 4))
-    (hM1235 : ¬ (⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 2 - x 6, x 1 - x 4⟫ ∧ ⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 5 - x 6, x 1 - x 4⟫ ∧
-        ⟪x 3 - x 6, x 1 - x 4⟫ ≤ ⟪x 2 - x 6, x 1 - x 4⟫ ∧ ⟪x 3 - x 6, x 1 - x 4⟫ ≤ ⟪x 5 - x 6, x 1 - x 4⟫))
-    (hM1265 : ¬ (⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 2 - x 6, x 1 - x 4⟫ ∧ ⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 5 - x 6, x 1 - x 4⟫ ∧
-        (0 : ℝ) ≤ ⟪x 2 - x 6, x 1 - x 4⟫ ∧ (0 : ℝ) ≤ ⟪x 5 - x 6, x 1 - x 4⟫))
-    (hM1365 : ¬ (⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 3 - x 6, x 1 - x 4⟫ ∧ ⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 5 - x 6, x 1 - x 4⟫ ∧
-        (0 : ℝ) ≤ ⟪x 3 - x 6, x 1 - x 4⟫ ∧ (0 : ℝ) ≤ ⟪x 5 - x 6, x 1 - x 4⟫))
-    (hM2365 : ¬ (⟪x 2 - x 6, x 1 - x 4⟫ ≤ ⟪x 3 - x 6, x 1 - x 4⟫ ∧ ⟪x 2 - x 6, x 1 - x 4⟫ ≤ ⟪x 5 - x 6, x 1 - x 4⟫ ∧
-        (0 : ℝ) ≤ ⟪x 3 - x 6, x 1 - x 4⟫ ∧ (0 : ℝ) ≤ ⟪x 5 - x 6, x 1 - x 4⟫))
-    (hF1236 : FrontDet (x 1) (x 3) (x 2) (x 6) (x 1 - x 4))
-    (hM1236 : ¬ (⟪x 2 - x 6, x 1 - x 4⟫ ≤ ⟪x 1 - x 6, x 1 - x 4⟫ ∧ ⟪x 2 - x 6, x 1 - x 4⟫ ≤ ⟪x 3 - x 6, x 1 - x 4⟫ ∧
-        (0 : ℝ) ≤ ⟪x 1 - x 6, x 1 - x 4⟫ ∧ (0 : ℝ) ≤ ⟪x 3 - x 6, x 1 - x 4⟫)) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  w14x5_core N ht hdG4 hA hF1235 hF1265 hF1365 hF2365 hM1235 hM1265 hM1365 hM2365
-    (GenQuad.lexClause_of_notM (w14x5_shiftM hM1236))
-    (GenQuad.lexClause_of_frontOf (sub_ne_zero.mpr (N.inj.ne (by decide))) hF1236.frontOf)
-
-/-- **W14-5**, the other `chi(1236)` side: front pair `26`, clause region valleys `1 3`. -/
-theorem lexAny29_W14x5' (N : NF29 x)
-    (ht : 1 ≤ N.t) (hdG4 : 0 < N.dG4) (hA : 0 < 1 - N.b0 - N.h0)
-    (hF1235 : FrontDet (x 2) (x 5) (x 1) (x 3) (x 1 - x 4))
-    (hF1265 : FrontDet (x 2) (x 5) (x 1) (x 6) (x 1 - x 4))
-    (hF1365 : FrontDet (x 3) (x 5) (x 1) (x 6) (x 1 - x 4))
-    (hF2365 : FrontDet (x 3) (x 5) (x 2) (x 6) (x 1 - x 4))
-    (hM1235 : ¬ (⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 2 - x 6, x 1 - x 4⟫ ∧ ⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 5 - x 6, x 1 - x 4⟫ ∧
-        ⟪x 3 - x 6, x 1 - x 4⟫ ≤ ⟪x 2 - x 6, x 1 - x 4⟫ ∧ ⟪x 3 - x 6, x 1 - x 4⟫ ≤ ⟪x 5 - x 6, x 1 - x 4⟫))
-    (hM1265 : ¬ (⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 2 - x 6, x 1 - x 4⟫ ∧ ⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 5 - x 6, x 1 - x 4⟫ ∧
-        (0 : ℝ) ≤ ⟪x 2 - x 6, x 1 - x 4⟫ ∧ (0 : ℝ) ≤ ⟪x 5 - x 6, x 1 - x 4⟫))
-    (hM1365 : ¬ (⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 3 - x 6, x 1 - x 4⟫ ∧ ⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 5 - x 6, x 1 - x 4⟫ ∧
-        (0 : ℝ) ≤ ⟪x 3 - x 6, x 1 - x 4⟫ ∧ (0 : ℝ) ≤ ⟪x 5 - x 6, x 1 - x 4⟫))
-    (hM2365 : ¬ (⟪x 2 - x 6, x 1 - x 4⟫ ≤ ⟪x 3 - x 6, x 1 - x 4⟫ ∧ ⟪x 2 - x 6, x 1 - x 4⟫ ≤ ⟪x 5 - x 6, x 1 - x 4⟫ ∧
-        (0 : ℝ) ≤ ⟪x 3 - x 6, x 1 - x 4⟫ ∧ (0 : ℝ) ≤ ⟪x 5 - x 6, x 1 - x 4⟫))
-    (hF2613 : FrontDet (x 2) (x 6) (x 1) (x 3) (x 1 - x 4))
-    (hM1236' : ¬ (⟪x 1 - x 6, x 1 - x 4⟫ ≤ ⟪x 2 - x 6, x 1 - x 4⟫ ∧ ⟪x 1 - x 6, x 1 - x 4⟫ ≤ (0 : ℝ) ∧
-        ⟪x 3 - x 6, x 1 - x 4⟫ ≤ ⟪x 2 - x 6, x 1 - x 4⟫ ∧ ⟪x 3 - x 6, x 1 - x 4⟫ ≤ (0 : ℝ))) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) :=
-  w14x5_core N ht hdG4 hA hF1235 hF1265 hF1365 hF2365 hM1235 hM1265 hM1365 hM2365
-    (GenQuad.lexClause_of_frontOf (sub_ne_zero.mpr (N.inj.ne (by decide))) hF2613.frontOf)
-    (GenQuad.lexClause_of_notM (by
-      rintro ⟨h1, h2, h3, h4⟩
-      apply hM1236'
-      simp only [inner_sub_left] at *
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith))
-
 /-! ## F012xF1456 -/
 /-- The crossing view of facets `012` and `1456`: the direction of the line where the two facet planes
 meet.  `h2 (x0 - x1) - h0 (x2 - x1)` lies in the plane of `0 1 2` (it is a combination of two edges of that facet)
@@ -476,7 +321,6 @@ noncomputable def v346 (N : NF29 x) : ℝ :=
   N.h0 * N.b2 * (N.s - 1) - N.h0 * N.a2 * N.t + N.b0 * N.h2 * (1 - N.s) + N.a0 * N.h2 * N.t
 noncomputable def v356 (N : NF29 x) : ℝ :=
   -N.h0 * N.b2 * N.s - N.h0 * N.a2 * (1 - N.t) + N.b0 * N.h2 * N.s + N.a0 * N.h2 * (1 - N.t)
-
 
 local macro "f012_fac_val " N:term:max : tactic =>
   `(tactic| (
@@ -625,43 +469,5 @@ theorem lexAny29_F012F1456_clauses (N : NF29 x)
   exact GenQuad.lexAny_of_clauses F (k := 5) (by norm_num) hc_inj hcyc b d1 d2 hU hD
     (GenQuad.clauses_five (p := fun i => x (c i))
       hA0123 hB0123 hA0124 hB0124 hA0134 hB0134 hA0234 hB0234 hA1234 hB1234)
-
-theorem lexAny29_F012F1456 (N : NF29 x)
-    (hh : N.h0 < N.h2) (h035 : 0 < N.v035) (h234 : N.v234 < 0) (h346 : N.v346 < 0) (h356 : 0 < N.v356)
-    (hF0123 : (FrontDet (x 2) (x 6) (x 1) (x 3) (N.bLine x) ∧
-        ¬ (⟪x 1, N.bLine x⟫ ≤ ⟪x 2, N.bLine x⟫ ∧ ⟪x 1, N.bLine x⟫ ≤ ⟪x 6, N.bLine x⟫ ∧
-           ⟪x 3, N.bLine x⟫ ≤ ⟪x 2, N.bLine x⟫ ∧ ⟪x 3, N.bLine x⟫ ≤ ⟪x 6, N.bLine x⟫)) ∨
-      (FrontDet (x 1) (x 3) (x 2) (x 6) (N.bLine x) ∧
-        ¬ (⟪x 2, N.bLine x⟫ ≤ ⟪x 1, N.bLine x⟫ ∧ ⟪x 2, N.bLine x⟫ ≤ ⟪x 3, N.bLine x⟫ ∧
-           ⟪x 6, N.bLine x⟫ ≤ ⟪x 1, N.bLine x⟫ ∧ ⟪x 6, N.bLine x⟫ ≤ ⟪x 3, N.bLine x⟫)))
-    (hF0124 : FrontDet (x 2) (x 5) (x 1) (x 3) (N.bLine x))
-    (hM0124 : ¬ (⟪x 1, N.bLine x⟫ ≤ ⟪x 2, N.bLine x⟫ ∧ ⟪x 1, N.bLine x⟫ ≤ ⟪x 5, N.bLine x⟫ ∧
-                 ⟪x 3, N.bLine x⟫ ≤ ⟪x 2, N.bLine x⟫ ∧ ⟪x 3, N.bLine x⟫ ≤ ⟪x 5, N.bLine x⟫))
-    (hF0134 : FrontDet (x 2) (x 5) (x 1) (x 6) (N.bLine x))
-    (hM0134 : ¬ (⟪x 1, N.bLine x⟫ ≤ ⟪x 2, N.bLine x⟫ ∧ ⟪x 1, N.bLine x⟫ ≤ ⟪x 5, N.bLine x⟫ ∧
-                 ⟪x 6, N.bLine x⟫ ≤ ⟪x 2, N.bLine x⟫ ∧ ⟪x 6, N.bLine x⟫ ≤ ⟪x 5, N.bLine x⟫))
-    (hF0234 : FrontDet (x 3) (x 5) (x 1) (x 6) (N.bLine x))
-    (hM0234 : ¬ (⟪x 1, N.bLine x⟫ ≤ ⟪x 3, N.bLine x⟫ ∧ ⟪x 1, N.bLine x⟫ ≤ ⟪x 5, N.bLine x⟫ ∧
-                 ⟪x 6, N.bLine x⟫ ≤ ⟪x 3, N.bLine x⟫ ∧ ⟪x 6, N.bLine x⟫ ≤ ⟪x 5, N.bLine x⟫))
-    (hF1234 : FrontDet (x 3) (x 5) (x 2) (x 6) (N.bLine x))
-    (hM1234 : ¬ (⟪x 2, N.bLine x⟫ ≤ ⟪x 3, N.bLine x⟫ ∧ ⟪x 2, N.bLine x⟫ ≤ ⟪x 5, N.bLine x⟫ ∧
-                 ⟪x 6, N.bLine x⟫ ≤ ⟪x 3, N.bLine x⟫ ∧ ⟪x 6, N.bLine x⟫ ≤ ⟪x 5, N.bLine x⟫)) :
-    Minimality.H29.LexAny29 (s0x_fac29 N.facets) := by
-  have hb_ne : N.bLine x ≠ 0 := bLine_ne_zero N
-  have cl : ∀ {p q r s : ℝ³}, FrontDet p q r s (N.bLine x) →
-      GenQuad.LexClause p q r s (N.bLine x) (x 1 - x 4) (x 3 - x 1) := fun h =>
-    GenQuad.lexClause_of_frontOf hb_ne (FrontDet.frontOf h)
-  have cn : ∀ {p q r s : ℝ³}, ¬ (⟪p, N.bLine x⟫ ≤ ⟪r, N.bLine x⟫ ∧ ⟪p, N.bLine x⟫ ≤ ⟪s, N.bLine x⟫ ∧
-        ⟪q, N.bLine x⟫ ≤ ⟪r, N.bLine x⟫ ∧ ⟪q, N.bLine x⟫ ≤ ⟪s, N.bLine x⟫) →
-      GenQuad.LexClause p q r s (N.bLine x) (x 1 - x 4) (x 3 - x 1) := fun h =>
-    GenQuad.lexClause_of_notM h
-  have h0123 : GenQuad.LexClause (x 2) (x 6) (x 1) (x 3) (N.bLine x) (x 1 - x 4) (x 3 - x 1) ∧
-      GenQuad.LexClause (x 1) (x 3) (x 2) (x 6) (N.bLine x) (x 1 - x 4) (x 3 - x 1) := by
-    rcases hF0123 with ⟨hf, hm⟩ | ⟨hf, hm⟩
-    · exact ⟨cl hf, cn hm⟩
-    · exact ⟨cn hm, cl hf⟩
-  exact lexAny29_F012F1456_clauses N hh h035 h234 h346 h356
-    h0123.1 h0123.2 (cl hF0124) (cn hM0124) (cl hF0134) (cn hM0134)
-    (cl hF0234) (cn hM0234) (cl hF1234) (cn hM1234)
 
 end Minimality.NF29

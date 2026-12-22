@@ -27,13 +27,6 @@ open Minimality.WallEdges (chi dlt lam F4 F5 L4 L5 K4 mm hh)
 
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
-/-- u convention: in `Ctx2b101b` (Astra's regime) `u >= 1 >= v0 > 0`, `0 < v <= v0` (`Reg2`);
-(the A83 `Sc6` regime `u < 1 < v0` is the other one, `Ctx`). -/
-theorem u_convention (c : Ctx2b101b x F s t) :
-    1 ≤ (sdOf x).u ∧ (sdOf x).v0 ≤ 1 ∧ 0 < (sdOf x).v ∧ (sdOf x).v ≤ (sdOf x).v0 := by
-  have b := reg2_of_101b c
-  exact ⟨b.hu1, b.hv01, b.hv, b.hv0v⟩
-
 /-- the Gram frame of `(A,B,C) = (x0-x1, x2-x1, x6-x1)`, normalised by `DD = |C-B|^2` -/
 theorem gf_of_ctx (c : Ctx2b101b x F s t) :
     GF (q83A x / DD x) (-q83AB x / DD x) (-q83AC x / DD x) (-q83BC x / DD x) (q83B x / DD x) (q83C x / DD x)

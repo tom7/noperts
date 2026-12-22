@@ -29,9 +29,7 @@ open Minimality.A65 Minimality.A66 Minimality.A70
 variable {x : Fin 7 → ℝ³}
 
 def rimN12536 : ZMod 5 → Fin 7 := ![1, 2, 5, 3, 6]
-def rimN04625 : ZMod 5 → Fin 7 := ![0, 4, 6, 2, 5]
 theorem rimN12536_inj : Function.Injective rimN12536 := by decide
-theorem rimN04625_inj : Function.Injective rimN04625 := by decide
 
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
@@ -41,24 +39,9 @@ theorem rimN12536_ok : ∀ pat : Fin 9 → Bool, pat 0 ≠ pat 5 → pat 1 ≠ p
 
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem rimN04625_ok : ∀ pat : Fin 9 → Bool, pat 3 ≠ pat 4 → pat 4 ≠ pat 8 → pat 5 ≠ pat 7 →
-    pat 2 ≠ pat 6 → pat 2 ≠ pat 3 → S0xCycOK s0x_S24 rimN04625 pat := by
-  unfold S0xCycOK; decide +kernel
-
-set_option synthInstance.maxSize 4096 in
-set_option synthInstance.maxHeartbeats 400000 in
 theorem rows12536 : ∀ i j : ZMod 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 4 →
     (i = 1 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 2) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 3) ∨
       (i = 4 ∧ j = 0) := by decide
-
-set_option synthInstance.maxSize 4096 in
-set_option synthInstance.maxHeartbeats 400000 in
-theorem rows04625 : ∀ i j : ZMod 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 3 →
-    (i = 1 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 2) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨
-      (i = 4 ∧ j = 0) := by decide
-
-/-- Single-view `LexPos3` from strict positivity of the view. -/
-theorem lex_of_pos {a : ℝ} (h : 0 < a) : LexPos3 a 0 0 := Or.inl h
 
 /-- Rim `1-2-5-3-6`, base `12`, corner `6`. -/
 theorem splitRim12536 (F : S0xFac 9 s0x_S24 x) (pat : Fin 9 → Bool)
@@ -94,41 +77,6 @@ theorem splitRim12536 (F : S0xFac 9 s0x_S24 x) (pat : Fin 9 → Bool)
       Or.inl g36⟩
   · exact ⟨-ε, Or.inl (by simp [rimN12536, inner_sub_left] at z1 ⊢; linarith),
       Or.inl g61⟩
-
-/-- Rim `0-4-6-2-5`, base `04`, corner `2`. -/
-theorem splitRim04625 (F : S0xFac 9 s0x_S24 x) (pat : Fin 9 → Bool)
-    (h34 : pat 3 ≠ pat 4) (h48 : pat 4 ≠ pat 8) (h57 : pat 5 ≠ pat 7) (h26 : pat 2 ≠ pat 6)
-    (h23 : pat 2 ≠ pat 3) (W : ℝ³)
-    (hN : ∀ t, 0 < (if pat t then ⟪F.N t, W⟫ else -⟪F.N t, W⟫)) (sg ε : ℝ)
-    (g46 : 0 < sg * ε * det3 (x 6 - x 4) (x 4 - x 0) W)
-    (g62 : 0 < sg * ε * det3 (x 2 - x 6) (x 4 - x 0) W)
-    (g25 : 0 < sg * -ε * det3 (x 5 - x 2) (x 4 - x 0) W)
-    (g50 : 0 < sg * -ε * det3 (x 0 - x 5) (x 4 - x 0) W)
-    (z4 : 0 < ε * ⟪x 4 - x 2, W⟫) (z6 : 0 < ε * ⟪x 6 - x 2, W⟫)
-    (z5 : 0 < -ε * ⟪x 5 - x 2, W⟫) (z0 : 0 < -ε * ⟪x 0 - x 2, W⟫) : Gen.SplitAny F := by
-  have hfac : ∀ t : Fin 9,
-      LexPos3 (if pat t then ⟪F.N t, W⟫ else -⟪F.N t, W⟫)
-        (if pat t then ⟪F.N t, (0 : ℝ³)⟫ else -⟪F.N t, (0 : ℝ³)⟫)
-        (if pat t then ⟪F.N t, (0 : ℝ³)⟫ else -⟪F.N t, (0 : ℝ³)⟫) := by
-    intro t
-    exact Or.inl (hN t)
-  refine Gen.splitAny_of_lex3 F (by norm_num) rimN04625 rimN04625_inj pat
-    (rimN04625_ok pat h34 h48 h57 h26 h23) W 0 0 hfac 0 3 (by decide) (by decide) sg ?_
-  intro i hi j hj hjc
-  rcases rows04625 i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
-    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  · exact ⟨ε, Or.inl (by simp [rimN04625, inner_sub_left] at z4 ⊢; linarith),
-      Or.inl g46⟩
-  · exact ⟨ε, Or.inl (by simp [rimN04625, inner_sub_left] at z6 ⊢; linarith),
-      Or.inl g46⟩
-  · exact ⟨ε, Or.inl (by simp [rimN04625, inner_sub_left] at z6 ⊢; linarith),
-      Or.inl g62⟩
-  · exact ⟨-ε, Or.inl (by simp [rimN04625, inner_sub_left] at z5 ⊢; linarith),
-      Or.inl g25⟩
-  · exact ⟨-ε, Or.inl (by simp [rimN04625, inner_sub_left] at z5 ⊢; linarith),
-      Or.inl g50⟩
-  · exact ⟨-ε, Or.inl (by simp [rimN04625, inner_sub_left] at z0 ⊢; linarith),
-      Or.inl g50⟩
 
 /-- Up facets `{5, 6, 7}`. -/
 def patA79 : Fin 9 → Bool := fun t => decide (t = 5 ∨ t = 6 ∨ t = 7)

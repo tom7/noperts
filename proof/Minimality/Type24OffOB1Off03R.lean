@@ -15,7 +15,6 @@ generic rim `0 2 1 6 3` (`off03_cert2163`) to `Off03Let`.  Letters beyond the sp
 
 @[expose] public section
 
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -407,19 +406,6 @@ def Off03Let' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
       (0 < ⟪F.N 5, off03_n x⟫ ∧ ⟪F.N 7, off03_n x⟫ < 0 ∧ 0 < ⟪F.N 0, off03_n x⟫) ∨
       (0 < ⟪F.N 0, off03_n x⟫ ∧ 0 < ⟪F.N 1, off03_n x⟫ ∧ ⟪F.N 5, off03_n x⟫ < 0 ∧ ⟪F.N 7, off03_n x⟫ < 0 ∧
         ⟪x 2, off03_n x⟫ < ⟪x 1, off03_n x⟫))
-
-theorem off03Let_of_let' {F : S0xFac 9 s0x_S24 x} (h : Off03Let F) : Off03Let' F := by
-  obtain ⟨hp, hR⟩ := h
-  refine ⟨hp, ?_⟩
-  rcases hR with h | h | h | h | h | h | h | h
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr (Or.inl h))
-  · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))
 
 theorem off03_faceChordView' (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)

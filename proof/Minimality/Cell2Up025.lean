@@ -2,7 +2,6 @@ module
 public import Minimality.Cell2E36
 public import Minimality.Cell2E36Free
 
-
 @[expose] public section
 
 /-!
@@ -318,12 +317,5 @@ theorem cell2_tie_E5 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hres : Cell2TieRes x
     · exact e5_P1' F h346 h61 h12 h35
     · exact e5_P1 F h346 h36 h61 (by linarith)
   · exact e5_P2 F h346 (h2 h16) h36 (z0_lt_z1_e F hO)
-
-/-- **Cell-2 tie slice against the hole**: `E36` (025 DOWN at `x6 - x3`) or `E5` (given `E5Res`) closes it. -/
-theorem cell2_tie_false (F : S0xFac 9 s0x_S24 x) (hH : Hole24 x F) (hB : BoxL1a x F) (hO : OB1 x)
-    (hres : Cell2TieRes x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 < 1) (hpq : 1 < oblX0 x 3 + oblX2 x 3)
-    (hcr : oblX6 x 4 ≤ oblX6 x 3) (hE5 : E36Up025 x F → E5Res x F) : False :=
-  hH.1.2.2.2.1 (cell2_tie_E5 F hO hres hr hq hpq
-    (hE5 (Minimality.E36S.cell2_tie_E36_res_free F hH hB hO hres hr hq hpq hcr)))
 
 end Minimality.C2Up025

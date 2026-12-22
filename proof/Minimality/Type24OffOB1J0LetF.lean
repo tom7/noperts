@@ -13,7 +13,6 @@ J0 letters of Carbon A134 part 3 for the regime II residue J0AsmRestII (W^-, D23
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -29,92 +28,6 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 -- END BASE
-
-theorem j0r2_x7x2 (s : ℝ) :
-    vmAl x * vmGa x + a131nC2 x s * (vmBe x + vmGa x - 1) =
-      vmGa x + (vmAl x - 1) * (1 - vmBe x) + (s - 1) * vmBe x * (vmBe x + vmGa x - 1) := by
-  unfold a131nC2
-  ring
-
-theorem j0r2_x6x7 (s t : ℝ) :
-    (t - 1) * vmGa x * vmAl x + a131nC6 x s t * (vmBe x + vmGa x - 1) =
-      (1 - vmBe x) * ((t - 1) * vmAl x + (s + t - 1) * (vmBe x + vmGa x - 1)) := by
-  unfold a131nC6
-  ring
-
-
-
-lemma j0r2_x7gt2_le1_beta_pos {t : ℝ} (ht0 : 0 < t) (htb : 1 ≤ t * vmBe x) : 0 < vmBe x := by
-  by_contra h
-  have h := not_lt.mp h
-  nlinarith [mul_nonneg ht0.le (neg_nonneg.2 h)]
-
-lemma j0r2_x7gt2_le1_alpha_gt_one {s t : ℝ} (ht0 : 0 < t) (hs1 : 1 < s)
-    (hD : (s + t - 1) * vmBe x < vmAl x) (htb : 1 ≤ t * vmBe x) : 1 < vmAl x := by
-  have h1 : 0 < vmBe x := j0r2_x7gt2_le1_beta_pos ht0 htb
-  nlinarith [mul_pos (sub_pos.2 hs1) h1]
-
-lemma j0r2_x7gt2_le1_id (s : ℝ) :
-    vmAl x * vmGa x + a131nC2 x s * (vmBe x + vmGa x - 1)
-      = vmGa x + (vmAl x - 1) * (1 - vmBe x) + (s - 1) * vmBe x * (vmBe x + vmGa x - 1) := by
-  unfold a131nC2
-  ring
-
-theorem j0r2_x7gt2_le1 {s t : ℝ} (ht0 : 0 < t) (hs1 : 1 < s)
-    (hD : (s + t - 1) * vmBe x < vmAl x) (htb : 1 ≤ t * vmBe x) (hga : 0 < vmGa x) (hbg : 1 < vmBe x + vmGa x)
-    (hbe : vmBe x ≤ 1) : 0 < vmAl x * vmGa x + a131nC2 x s * (vmBe x + vmGa x - 1) := by
-  have hb : 0 < vmBe x := j0r2_x7gt2_le1_beta_pos ht0 htb
-  have ha : 1 < vmAl x := j0r2_x7gt2_le1_alpha_gt_one ht0 hs1 hD htb
-  rw [j0r2_x7gt2_le1_id s]
-  have h2 : 0 ≤ (vmAl x - 1) * (1 - vmBe x) := mul_nonneg (by linarith) (by linarith)
-  have h3 : 0 ≤ (s - 1) * vmBe x * (vmBe x + vmGa x - 1) :=
-    mul_nonneg (mul_nonneg (by linarith) hb.le) (by linarith)
-  linarith
-
-
-
-theorem j0r2_W_empty_le1_core (a b g A C s t : ℝ) (ht1 : 1 < t) (hal : 0 < a) (hga : 0 < g)
-    (hs1 : 1 < s) (hbg : 1 < b + g) (hbe : b ≤ 1) (hx7 : a * A ≤ C * (b + g - 1)) (hA : 0 < A) :
-    ¬ (C * ((t - 1) * g) < -((s + t - 1) * (1 - b) + (1 - t) * a) * A) := by
-  intro h
-  have hu : 0 < t - 1 := by linarith
-  have hm : 0 < s + t - 1 := by linarith
-  have hK : 0 < b + g - 1 := by linarith
-  have hP : 0 ≤ (t - 1) * a + (s + t - 1) * (b + g - 1) :=
-    add_nonneg (mul_nonneg hu.le hal.le) (mul_nonneg hm.le hK.le)
-  have hid : (t - 1) * g * a + ((s + t - 1) * (1 - b) + (1 - t) * a) * (b + g - 1)
-      = (1 - b) * ((t - 1) * a + (s + t - 1) * (b + g - 1)) := by ring
-  have h1 : -((s + t - 1) * (1 - b) + (1 - t) * a) * (b + g - 1) ≤ (t - 1) * g * a := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hbe) hP, hid]
-  have h2 : C * ((t - 1) * g) * (b + g - 1)
-      < -((s + t - 1) * (1 - b) + (1 - t) * a) * A * (b + g - 1) :=
-    mul_lt_mul_of_pos_right h hK
-  have h3 : -((s + t - 1) * (1 - b) + (1 - t) * a) * (b + g - 1) * A ≤ (t - 1) * g * a * A :=
-    mul_le_mul_of_nonneg_right h1 hA.le
-  have h4 : (t - 1) * g * (a * A) ≤ (t - 1) * g * (C * (b + g - 1)) :=
-    mul_le_mul_of_nonneg_left hx7 (mul_nonneg hu.le hga.le)
-  nlinarith [h2, h3, h4]
-
-theorem j0r2_W_empty_le1 {s t : ℝ} (ht1 : 1 < t) (hal : 0 < vmAl x) (hga : 0 < vmGa x) (hs1 : 1 < s) (hbg : 1 < vmBe x + vmGa x)
-    (hbe : vmBe x ≤ 1) (hx7 : vmAl x * vmA x ≤ vmC x * (vmBe x + vmGa x - 1)) (hA : 0 < vmA x) :
-    ¬ (vmC x * ((t - 1) * vmGa x) < -a131nC6 x s t * vmA x) := by
-  unfold a131nC6
-  exact j0r2_W_empty_le1_core (vmAl x) (vmBe x) (vmGa x) (vmA x) (vmC x) s t ht1 hal hga hs1 hbg hbe hx7 hA
-
-
-theorem j0r2_nC6neg {s t : ℝ} (ht1 : 1 < t) (hst : 1 < s + t) (hal : s + t - 1 < t * vmAl x)
-    (htb : 1 ≤ t * vmBe x) : a131nC6 x s t < 0 := by
-  unfold a131nC6
-  have ht0 : 0 < t := by linarith
-  have hm : 0 < s + t - 1 := by linarith
-  have h1 : 0 < (t - 1) * (t * vmAl x - (s + t - 1)) :=
-    mul_pos (by linarith) (by linarith)
-  have h2 : 0 ≤ (s + t - 1) * (t * vmBe x - 1) :=
-    mul_nonneg hm.le (by linarith)
-  have h4 : t * ((s + t - 1) * (1 - vmBe x) + (1 - t) * vmAl x) < 0 := by
-    nlinarith [h1, h2]
-  nlinarith [h4, ht0]
-
 
 def a134L : Fin 3 → Lev := ![.free, .pair 4 0, .pair 4 3]
 
@@ -258,8 +171,6 @@ theorem a134_Wm (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       (2, 0, .neg), (0, 0, .neg)]
     ⟨w_f1 F, w_f3 F, f4, w_f8 F, w_f5 F h4, f6, j0lb_f2 F hRA' hd (fun _ => hx2), w_f0 F hc4⟩
     [] trivial [(4, true), (7, true)] ⟨f4lex, f7⟩ [[(0, 6)], [(5, 0)]] ⟨lt06, lt50⟩ (by decide)
-
-
 
 /-! A134 D23m_a: lex view `lex(x2 - x3, x0 - x2, x0 - x1)` on the 5-rim `0 - 5 - 2 - 6 - 4 - 0`, beta_2 < 1 branch.
 Variant `_w`: adds `0 < vmGa x` (the target statement needs gamma_2 > 0 for `z4 < z6`; not derivable from the listed
@@ -410,7 +321,6 @@ theorem a134_D23m_a_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     ⟨hz1.imp (a134_D23m_a_lt F 0 5) (a134_D23m_a_lt F 2 5),
       hz2.imp (a134_D23m_a_lt F 5 2) (a134_D23m_a_lt F 6 2)⟩ (by decide)
 
-
 def a134_D23mRim : ZMod 5 → Fin 7 := ![0, 1, 6, 2, 5]
 
 theorem a134_D23m_b_f0 (F : S0xFac 9 s0x_S24 x):
@@ -491,7 +401,6 @@ theorem a134_D23m_b_f8 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   left
   nlinarith [mul_pos hal0 (neg_pos.2 n0)]
 
-
 theorem a134_D23m_b_f1 (F : S0xFac 9 s0x_S24 x)
     (hb3 : oblX2 x 3 < 1):
     LexPos3 (-⟪F.N 1, x 2 - x 3⟫) (-⟪F.N 1, x 0 - x 2⟫) (-⟪F.N 1, x 0 - x 1⟫) := by
@@ -503,7 +412,6 @@ theorem a134_D23m_b_f1 (F : S0xFac 9 s0x_S24 x)
   left
   rw [e']
   nlinarith [mul_pos (sub_pos.2 hb3) (neg_pos.2 n2)]
-
 
 theorem a134_D23m_b (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
@@ -569,7 +477,6 @@ theorem a134_D23m_b (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     [(0, true), (2, true), (5, true), (1, false), (3, false), (4, false), (6, false), (7, false), (8, false)]
     ⟨f0, f2, f5, f1, f3, f4, f6, f7, f8⟩ [] trivial (by decide)
 
-
 theorem a134_VBCm_nok6_hf6 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (ht1 : 1 < t) (hbe : 1 ≤ t * vmBe x)
@@ -610,7 +517,6 @@ theorem a134_VBCm_nok6 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
         vmC x * (vmBe x + vmGa x - 1) / (vmAl x * vmA x) * (t - 1) * vmGa x - a131nC6 x s t)) : Gen.LexAny F :=
   a131_VBCm_4rim F hRA hd hs1 ht1 hn2 hbe hc0 hb1 ha5
     (a134_VBCm_nok6_hf6 F hRA hd ht0 hst ht1 hbe hD hx7 hok6)
-
 
 /-! ### a134_D20w: widening of a131_D20 (rim 0-1-6-3-5, z1 may be a valley) -/
 
@@ -721,7 +627,6 @@ theorem a134_D20w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     [[(1, 0, 0, SignType.neg), (1, 6, 0, SignType.neg)], [(5, 3, 0, SignType.neg), (6, 3, 0, SignType.neg)],
       [(0, 5, 0, SignType.neg)]]
     ⟨hz1, hz2', hz50⟩ [(8, false)] hlf8 [] trivial (by decide)
-
 
 theorem a134_D23m_a (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)

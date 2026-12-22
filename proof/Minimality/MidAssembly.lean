@@ -61,7 +61,6 @@ def MidDistinct6 (x : Fin 7 → ℝ³) : Prop :=
   ∀ i ∈ ({0, 5, 6, 2, 3, 4} : Finset (Fin 7)), ∀ j ∈ ({0, 5, 6, 2, 3, 4} : Finset (Fin 7)), i ≠ j →
     (¬ (i = 2 ∧ j = 3)) → (¬ (i = 3 ∧ j = 2)) → ⟪x i - x j, x 3 - x 2⟫ ≠ 0
 
-
 /-- The side facts of `isRupert_mid_quad_g0_fixed` not derivable from `Facts` here: the eventual
 parallel-pair conditions at views 23 / 32 and the second piercing `{2,4} | {0,3,6}`. -/
 def G0Side (x : Fin 7 → ℝ³) : Prop :=
@@ -120,18 +119,6 @@ theorem mid_hE0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hg : gdet x = 0)
   have h := (facE_eq_zero_iff F).mpr hg
   have : x 3 - x 2 = -(x 2 - x 3) := by abel
   rw [this, inner_neg_right, h, neg_zero]
-
-/-- FINDING: the `g = 0` hypotheses of `isRupert_mid_quad_g0` contradict each other
-(`N4 . (l(x6-x2)+(x5-x2)) = N4 . (l(x6-x3)+(x5-x3))` when `N4 . (x3-x2) = 0`), so that theorem is vacuous. -/
-theorem mid_g0_hyps_absurd {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
-    (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
-    (h23 : 0 < ⟪F.N 4, (1 : ℝ) • (x 6 - x 2) + (x 5 - x 2)⟫)
-    (h32 : ⟪F.N 4, (1 : ℝ) • (x 6 - x 3) + (x 5 - x 3)⟫ < 0) : False := by
-  have : (1 : ℝ) • (x 6 - x 2) + (x 5 - x 2) =
-      ((1 : ℝ) • (x 6 - x 3) + (x 5 - x 3)) + (2 : ℝ) • (x 3 - x 2) := by
-    simp only [one_smul, two_smul]; abel
-  rw [this, inner_add_right, inner_smul_right, hE0] at h23
-  linarith
 
 /-- The obtuse triple tie at `g > 0` (Hydrogen HT156). -/
 theorem midT056ObtuseOpen : MidT056ObtuseOpen := by

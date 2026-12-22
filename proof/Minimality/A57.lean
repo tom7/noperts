@@ -924,16 +924,11 @@ theorem en_θd : th x * enD0 x ≤ hh x := by
 
 end metric
 
-/-- the remaining metric inequality (A57 (13)): `F(d0, Xend) > 0` on the strict tangent residue -/
-def EnF0 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), N2Hyp x F s t →
-  Cover11 (B5 x) (B4 x) (pp x) (ys F) → StrictTan x F → 0 < enFF F (enD0 x) (enXe x)
-
 /-- what is left of `A54.ResB` outside the strict tangent residue (`V > U`, `i >= j`, `λ > θ`) -/
 def ResRefl : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), N2Hyp x F s t →
   Cover11 (B5 x) (B4 x) (pp x) (ys F) →
   Residue12 (QQ x) (dlt x) (PP x) (pp x) (ys F) (D5 x) (lam x) (e5 x) (D4 x) (1 - lam x) (e4 x) →
   ¬ StrictTan x F → False
-
 
 set_option maxHeartbeats 1000000 in
 open Minimality.FootView012 in
@@ -1190,29 +1185,6 @@ theorem en_F0_lt {s t : ℝ} (h : N2Hyp x F s t) (hC : Cover11 (B5 x) (B4 x) (pp
     nlinarith [mul_le_mul_of_nonneg_left hD5d (by linarith : (0:ℝ) ≤ enX6 x - th x)]
   nlinarith [mul_lt_mul_of_pos_right c3 hχ]
 
-/-- the remaining metric inequality (A57 (13), case `x6 >= 1`): `F(d0, 1) > 0` -/
-def EnF1 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), N2Hyp x F s t →
-  Cover11 (B5 x) (B4 x) (pp x) (ys F) → StrictTan x F → 1 ≤ enX6 x → 0 < enFF F (enD0 x) 1
-
-theorem enF0_of (h1 : EnF1) : EnF0 := by
-  intro x F s t h hC hST
-  rcases lt_or_ge (enX6 x) 1 with hx | hx
-  · exact en_F0_lt h hC hST hx
-  · have : enXe x = 1 := min_eq_left hx
-    rw [this]; exact h1 x F s t h hC hST hx
-
-/-- **A54.ResB** from the reflected residue and the one remaining metric inequality -/
-theorem resB_of (h1 : EnF1) (hR : ResRefl) : ResB := by
-  intro x F s t h hC h12
-  by_cases hS : StrictTan x F
-  · exact en_false h hC hS ⟨enF0_of h1 x F s t h hC hS, en_θd h hS, en_d1 h hS, en_cap h hS⟩
-  · exact hR x F s t h hC h12 hS
-
-/-- A57 (7), third bound: `m(u-h) <= p σ d0` (Astra: reflected cap `A47.u_le` + identity (9)). -/
-def En7c : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), N2Hyp x F s t →
-  Cover11 (B5 x) (B4 x) (pp x) (ys F) → StrictTan x F →
-  mm x * (enU x - hh x) ≤ pp x * (1 - th x) * enD0 x
-
 /-- the equality configuration of the A57 chain at `x = 1` (Astra A57: forces `κ = 0`, `μ = 0`,
 `j = k = 0`, then contradicts EdgeHyp (2)) -/
 def EnEq : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), N2Hyp x F s t →
@@ -1341,13 +1313,6 @@ theorem en_F1 (h7x : mm x * (enU x - hh x) ≤ pp x * (1 - th x) * enD0 x) (hEq 
     · linarith
   exact hEq x F s t h hC hST hδ0 yQ y3 (by rw [y2]) y4
 
-theorem enF1_of (h7 : En7c) (hEq : EnEq) : EnF1 :=
-  fun _ _ _ _ h hC hST _ => en_F1 (h7 _ _ _ _ h hC hST) hEq h hC hST
-
-/-- **A54.ResB**, narrowed: the reflected residue, the bound (7c) and the equality exclusion -/
-theorem resB_of2 (h7 : En7c) (hEq : EnEq) (hR : ResRefl) : ResB :=
-  resB_of (enF1_of h7 hEq) hR
-
 /-- identity (8) of A57 (times `D l0`), in Gram scalars `ab = A·B`, `ac = A·C`, `bc = B·C` -/
 theorem en_id8 {ab ac bc X Y p m h θ : ℝ} (hWE : p * ac + m * bc + h * Y = p * ab + m * X + h * bc)
     (hθ : θ * (Y - 2 * bc + X) = ac - bc - ab + X) :
@@ -1426,12 +1391,6 @@ noncomputable def enMu' (x : Fin 7 → ℝ³) : ℝ :=
     (⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫) * (-⟪x 2 - x 1, x 6 - x 1⟫)) /
   (⟪x 0 - x 1, x 0 - x 1⟫ * ⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ ^ 2)
 
-/-- Astra A56/A57: `u(1+μ') <= p + h - mμ'` (`A47.u_le` at the mirror `A8.pkg2`; the mirror needs
-`¬ IsRupert`, not in `N2Hyp`) -/
-def EnRefCap : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), N2Hyp x F s t →
-  Cover11 (B5 x) (B4 x) (pp x) (ys F) → StrictTan x F →
-  enU x * (1 + enMu' x) ≤ pp x + hh x - mm x * enMu' x
-
 /-- (7c) at one point, from the reflected cap there -/
 theorem en7c_loc {s t : ℝ} (h : N2Hyp x F s t) (hST : StrictTan x F)
     (hcap : enU x * (1 + enMu' x) ≤ pp x + hh x - mm x * enMu' x) :
@@ -1502,13 +1461,6 @@ theorem en7c_loc {s t : ℝ} (h : N2Hyp x F s t) (hST : StrictTan x F)
   exact en_7c_alg hg (by linarith) hO.1 hO.2.1 hO.2.2 (by linarith) (by rw [← hDD]; exact hD) hθ
     (th_lt W).le (by rw [hWC, hWB, hcb]) (by rw [← hl0]; exact hl) hd (by linarith) hp0
     (mm_pos F W.H.hO W.H.hR) W.H.hhp hμ hcap
-
-theorem en7c_of (hRC : EnRefCap) : En7c :=
-  fun _ _ _ _ h hC hST => en7c_loc h hST (hRC _ _ _ _ h hC hST)
-
-/-- **A54.ResB**, narrowed further: the reflected cap, the equality exclusion, the reflected residue -/
-theorem resB_of3 (hRC : EnRefCap) (hEq : EnEq) (hR : ResRefl) : ResB :=
-  resB_of2 (en7c_of hRC) hEq hR
 
 set_option maxHeartbeats 1000000 in
 open Minimality.FootView012 in
@@ -1677,10 +1629,6 @@ theorem enEq_proof : EnEq := by
     linarith [mul_pos (mul_pos hhp hhp) hY, mul_nonneg (mul_nonneg hhp.le (add_pos hp0 hm).le) (neg_nonneg.2 hab)]
   · linarith
 
-/-- **A54.ResB**, narrowed to the reflected cap and the reflected residue -/
-theorem resB_of4 (hRC : EnRefCap) (hR : ResRefl) : ResB :=
-  resB_of3 hRC enEq_proof hR
-
 set_option maxHeartbeats 1000000 in
 open Minimality.FootView012 Minimality.T24.Sym in
 /-- **the reflected cap at a non-Rupert point**: `A8.pkg2` at the mirror `x ∘ pi24` (`h012 >= 1` at the
@@ -1739,12 +1687,6 @@ theorem en_refCap {s t : ℝ} (h : N2Hyp x F s t) (hRup : ¬ IsRupert (Finset.un
   by_contra hc; push Not at hc
   linarith [mul_neg_of_pos_of_neg hF5 (by linarith : pp x + hh x - mm x * enMu' x - enU x * (1 + enMu' x) < 0)]
 
-theorem enRefCap_or (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) (h : N2Hyp x F s t) :
-    IsRupert (Finset.univ.image x) ∨ enU x * (1 + enMu' x) ≤ pp x + hh x - mm x * enMu' x := by
-  by_cases hRup : IsRupert (Finset.univ.image x)
-  · exact Or.inl hRup
-  · exact Or.inr (en_refCap h hRup)
-
 /-- **main result**: modulo the reflected residue `ResRefl` (non-strict tangent cases), every
 `A54.ResB` point is Rupert. -/
 theorem resB_rupert (hR : ResRefl) (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
@@ -1760,7 +1702,6 @@ theorem resB_rupert (hR : ResRefl) (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x
       · rw [show enXe x = 1 from min_eq_left hx]; exact en_F1 h7x enEq_proof h hC hS
     exact en_false h hC hS ⟨hF, en_θd h hS, en_d1 h hS, en_cap h hS⟩
   · exact hR x F s t h hC h12 hS
-
 
 /-- Root form: `ResRefl` closes `A54.ResB` (an `N2Hyp` point lies in `CoreRestDomain`, which excludes `IsRupert`). -/
 theorem resB_of_refl (hR : ResRefl) : ResB := by

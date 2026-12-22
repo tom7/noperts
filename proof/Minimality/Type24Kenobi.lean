@@ -14,7 +14,6 @@ Kenobi skeleton for type 24 OB1. A generic level-chord letter at the foot of the
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Stmt
 
@@ -112,41 +111,7 @@ theorem isRupert_of_LCRows {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {f : F
     obtain ⟨q, -, rfl⟩ := Finset.mem_image.1 hy
     exact hR i hi q h1 h2
 
-/-- LC4 form (`isRupert_levelChord_four`): a 4-rim with distinct merged depths. -/
-theorem lcRows_of_four {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {f : Fin 9} {a b c : Fin 7}
-    (r : ZMod 4 → Fin 7) (σ s : ℝ) (hσ : σ = 1 ∨ σ = -1) (hr0 : r 0 = a) (hr1 : r 1 = b)
-    (hdir : 0 < σ * det3 (F.N f) (x b - x a) (footVec (x a) (x b) (x c)))
-    (hF : ∀ q ∈ s0x_S24 f, x q ≠ x a → x q ≠ x b → 0 < s * det3 (x b - x a) (x q - x a) (F.N f))
-    (hR : ∀ i : ZMod 4, i ≠ 0 → ∀ q : Fin 7, x q ≠ x (r i) → x q ≠ x (r (i + 1)) →
-      0 < σ * det3 (x (r (i + 1)) - x (r i)) (x q - x (r i)) (footVec (x a) (x b) (x c)))
-    (hdist : Function.Injective
-      (skipAt (m := 3) (fun i => ⟪x (r i), footVec (x a) (x b) (x c)⟫) 0)) :
-    LCRows F f a b c :=
-  ⟨3, inferInstance, r, σ, s, by norm_num, hσ, hr0, hr1, hdir, hF, hR, isCyclicUnimodal_three _ hdist⟩
-
-/-- The three kenobi letters (facet index in `s0x_S24`: 0 = 012, 2 = 025, 4 = 046). -/
-def LC046_06 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop := LCRows F 4 0 6 4
 def LC012_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop := LCRows F 0 0 2 1
-def LC025_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop := LCRows F 2 0 2 5
-
-theorem kenobi_lc_046_06 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC046_06 F) :
-    IsRupert (univ.image x) :=
-  isRupert_of_LCRows F (f := 4) (by decide) (by decide) (by decide) h
-
-theorem kenobi_lc_012_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC012_02 F) :
-    IsRupert (univ.image x) :=
-  isRupert_of_LCRows F (f := 0) (by decide) (by decide) (by decide) h
-
-theorem kenobi_lc_025_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC025_02 F) :
-    IsRupert (univ.image x) :=
-  isRupert_of_LCRows F (f := 2) (by decide) (by decide) (by decide) h
-
-/-- The fourth instance: facet 235 (index 6), chord 2-3, apex 5. -/
-def LC235_23 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop := LCRows F 6 2 3 5
-
-theorem kenobi_lc_235_23 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC235_23 F) :
-    IsRupert (univ.image x) :=
-  isRupert_of_LCRows F (f := 6) (by decide) (by decide) (by decide) h
 
 /-- The generic letter: SOME facet `f` of `s0x_S24` with an ordered chord `a-b` and a third vertex `c`
 of `f` (apex; for a triangle facet the third vertex) satisfies the level-chord rows at the foot view. -/
@@ -158,32 +123,7 @@ theorem isRupert_of_LCTriAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h :
   obtain ⟨f, a, b, c, ha, hb, hc, h⟩ := h
   exact isRupert_of_LCRows F ha hb hc h
 
-theorem lcTriAny_of_046_06 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC046_06 F) : LCTriAny F :=
-  ⟨4, 0, 6, 4, by decide, by decide, by decide, h⟩
 theorem lcTriAny_of_012_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC012_02 F) : LCTriAny F :=
   ⟨0, 0, 2, 1, by decide, by decide, by decide, h⟩
-theorem lcTriAny_of_025_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC025_02 F) : LCTriAny F :=
-  ⟨2, 0, 2, 5, by decide, by decide, by decide, h⟩
-theorem lcTriAny_of_235_23 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC235_23 F) : LCTriAny F :=
-  ⟨6, 2, 3, 5, by decide, by decide, by decide, h⟩
-
-/-- [OPEN] The kenobi residue: no hole point on OB1 escapes every level-chord letter. -/
-def KenobiOpen : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), H24K.SAT.OB1 x → Hole24 x F → ¬ LCTriAny F → False
-
-theorem kenobi (hK : KenobiOpen) (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x)
-    (hO : H24K.SAT.OB1 x) (hH : Hole24 x F) : IsRupert (univ.image x) := by
-  by_cases h : LCTriAny F
-  · exact isRupert_of_LCTriAny F h
-  exact (hK x F hO hH h).elim
-
-/-- Type 24 is closed once `KenobiOpen` holds (the OB1 branch of `open24Rupert_of_OpenOB1` by `kenobi`). -/
-theorem open24Rupert_of_kenobi (hK : KenobiOpen) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact kenobi hK x _ hO hH
-  rcases Minimality.T24.OSpec.all28_or_rupert_of_hole hH hO with r | hr
-  · exact r
-  exact Minimality.T24.OSpec.resW_dispatch_final hH hO hr
 
 end Minimality.T24.Kenobi

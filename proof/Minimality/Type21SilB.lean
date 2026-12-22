@@ -4,7 +4,6 @@ public import Minimality.Type21SilA
 
 @[expose] public section
 
-
 set_option autoImplicit true
 set_option linter.unusedVariables false
 open scoped RealInnerProductSpace Topology
@@ -12,39 +11,6 @@ open Finset Filter
 
 namespace Minimality
 namespace H21
-
-open Classical in
-/-- Strict cyclic unimodality: consecutive values differ and exactly one strict local maximum. -/
-noncomputable def Uni {k : ℕ} [NeZero k] (z : ZMod k → ℝ) : Prop :=
-  (∀ i, z i ≠ z (i + 1)) ∧
-    (Finset.univ.filter (fun i : ZMod k => z (i - 1) < z i ∧ z (i + 1) < z i)).card = 1
-
-theorem lexUni_of_uni {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (hz : Uni z) (w : ZMod k → ℝ)
-    (hinj : ∀ i j, z i = z j → w i = w j → i = j) : LexUni z w := by
-  classical
-  refine ⟨hinj, ?_⟩
-  rw [← hz.2]
-  congr 1
-  apply Finset.filter_congr
-  intro i _
-  have h1 : z (i - 1) ≠ z i := by
-    have := hz.1 (i - 1); rwa [sub_add_cancel] at this
-  have h2 : z i ≠ z (i + 1) := hz.1 i
-  have e1 : LexLt (z (i - 1), w (i - 1)) (z i, w i) ↔ z (i - 1) < z i := by
-    unfold LexLt
-    constructor
-    · rintro (h | ⟨h, _⟩)
-      · exact h
-      · exact absurd h h1
-    · exact Or.inl
-  have e2 : LexLt (z (i + 1), w (i + 1)) (z i, w i) ↔ z (i + 1) < z i := by
-    unfold LexLt
-    constructor
-    · rintro (h | ⟨h, _⟩)
-      · exact h
-      · exact absurd h.symm h2
-    · exact Or.inl
-  rw [e1, e2]
 
 /-- The facet data along a cycle `c` (indices into the points `x`) at the view `u₀`:
 edge `i` is `c i → c (i+1)`, lying in the facets `fA i` (faces up) and `fB i` (faces down). -/

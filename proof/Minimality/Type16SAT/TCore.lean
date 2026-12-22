@@ -154,13 +154,6 @@ theorem SgW_zero {ρ : W → Bool} (hP : ProperW ρ) : SgW ρ zeroSW 0 := by
   have e : ρ (W.base V.tru) = true := hP
   simp [SgW, zeroSW, lfalseW, evalW, e]
 
-/-- Zero as the sign of a real that vanishes. -/
-theorem SgW_zero_of {ρ : W → Bool} (hP : ProperW ρ) {r : ℝ} (h : r = 0) : SgW ρ zeroSW r := by
-  subst h; exact SgW_zero hP
-
-/-- The sign of a nonzero integer constant (or zero). -/
-def cSW (c : Int) : S3W := if 0 < c then (ltrueW, lfalseW) else if c < 0 then (lfalseW, ltrueW) else zeroSW
-
 /-- The three valued product, from gates. -/
 def mul3W (a b : S3W) : S3W :=
   (orW (andW a.1 b.1) (andW a.2 b.2), orW (andW a.1 b.2) (andW a.2 b.1))
@@ -264,12 +257,6 @@ theorem and_rowsW {ρ : W → Bool} (y a b : LitW) (h : evalW ρ y = (evalW ρ a
   have n3 := evalW_neg ρ b
   unfold HoldsW
   cases ha : evalW ρ a <;> cases hb : evalW ρ b <;> simp [h, n1, n2, n3, ha, hb]
-
-/-- Family 20 over `W`: the three clauses of `y = andW a b`. -/
-theorem gate_rowsW {ρ : W → Bool} (hP : ProperW ρ) (hG : GateOKW ρ) (a b : LitW) :
-    HoldsW ρ [(andW a b).neg, a] ∧ HoldsW ρ [(andW a b).neg, b] ∧
-    HoldsW ρ [andW a b, a.neg, b.neg] :=
-  and_rowsW _ a b (evalW_andW hP hG a b)
 
 /-- The defining rows of a `wgate` variable itself, from the equation `ρ (wgate ..) = AND`. -/
 theorem wgate_rowsW {ρ : W → Bool} (sa : Bool) (a : W) (sb : Bool) (b : W)

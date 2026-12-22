@@ -5632,7 +5632,4 @@ def rowsK4a8 : List Nat := [
 /-- Packed rows of core K4a, in chunks. -/
 def rowsK4a : List (List Nat) := [rowsK4a0, rowsK4a1, rowsK4a2, rowsK4a3, rowsK4a4, rowsK4a5, rowsK4a6, rowsK4a7, rowsK4a8]
 
-/-- Number of row chunks. -/
-def nChunksK4a : Nat := 9
-
 end Minimality.H29.SAT

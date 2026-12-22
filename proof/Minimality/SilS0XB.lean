@@ -5,7 +5,6 @@ public import Minimality.Type21Sl2E
 
 @[expose] public section
 
-
 /-!
 # S0X-B: S0-lex and S0-rob (type-free)
 
@@ -35,24 +34,6 @@ namespace Minimality
 namespace H21
 
 variable {n k : ℕ} [NeZero k] {x : Fin n → ℝ³} {c : ZMod k → Fin n} {u₀ v : ℝ³}
-
-/-- Strict facings are lex facings at any tilt. -/
-def SilData.s0x_toL (D : SilData k x c u₀) (v : ℝ³) : h21b_SilDataL k x c u₀ v where
-  A := D.A
-  B := D.B
-  fA := D.fA
-  fB := D.fB
-  hA := D.hA
-  hB := D.hB
-  zA0 := D.zA0
-  zA1 := D.zA1
-  zB0 := D.zB0
-  zB1 := D.zB1
-  nA := D.nA
-  nB := D.nB
-  strict := D.strict
-  up i := Or.inl (D.up i)
-  dn i := Or.inl (by linarith [D.dn i])
 
 /-- A lex positive pair stays lex positive when the second entry moves by `η c`, `η > 0` small. -/
 theorem s0x_lp_ev {a b c : ℝ} (h : h21b_LP a b) :
@@ -123,15 +104,6 @@ theorem s0x_sil_cell_lexUni_rim (hk : 3 ≤ k) (hx : Function.Injective x) (hc :
       D.rev (fun i => - μ (-i - 1)) (fun i => by linarith [hn (-i - 1)]) hd' (Type08Sp.lexUni_neg hL)
     exact ⟨v', _, fun i => ⟨-i, rfl⟩, h⟩
 
-/-- **The lex silhouette cell, general depth form**: lex data at `(u₀, v)` and lex unimodal depths
-`(⟪x (c i), u₀⟫, ⟪x (c i), v⟫)`. -/
-theorem s0x_sil_cell_lexUni (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Function.Injective c)
-    (D : h21b_SilDataL k x c u₀ v)
-    (hL : LexUni (fun i => ⟪x (c i), u₀⟫) (fun i => ⟪x (c i), v⟫)) :
-    HasLexCellAt (univ.image x) u₀ :=
-  let ⟨v', y, _, h⟩ := s0x_sil_cell_lexUni_rim hk hx hc D hL
-  ⟨k, inferInstance, y, v', h⟩
-
 /-- Rim-exposing `s0x_sil_cell_lex`. -/
 theorem s0x_sil_cell_lex_rim (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Function.Injective c)
     (D : h21b_SilDataL k x c u₀ v) (hU : RobUni (fun i => ⟪x (c i), u₀⟫)) :
@@ -152,19 +124,6 @@ theorem s0x_sil_isRupert_lex (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Fu
     (hu : u₀ ≠ 0) (D : h21b_SilDataL k x c u₀ v) (hU : RobUni (fun i => ⟪x (c i), u₀⟫)) :
     IsRupert (univ.image x) :=
   isRupert_of_hasLexCell _ ⟨u₀, hu, s0x_sil_cell_lex hk hx hc D hU⟩
-
-/-- **S0-rob**: `h21_sil_cell` with `Uni` weakened to `RobUni` (no weak alternating quadruple). -/
-theorem s0x_sil_cell_rob (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Function.Injective c)
-    (D : SilData k x c u₀) (hU : RobUni (fun i => ⟪x (c i), u₀⟫)) :
-    HasLexCellAt (univ.image x) u₀ :=
-  s0x_sil_cell_lex hk hx hc (D.s0x_toL 0) hU
-
-theorem s0x_sil_isRupert_rob (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Function.Injective c)
-    (D : SilData k x c u₀) (hU : RobUni (fun i => ⟪x (c i), u₀⟫)) :
-    IsRupert (univ.image x) := by
-  have hu : u₀ ≠ 0 := by
-    intro h; have := D.up 0; subst h; simp at this
-  exact isRupert_of_hasLexCell _ ⟨u₀, hu, s0x_sil_cell_rob hk hx hc D hU⟩
 
 /-! ### Tilts with prescribed edge-on facings -/
 

@@ -2,7 +2,6 @@ module
 public import Minimality.SeamCaseB7
 public import Minimality.SeamRoute8
 
-
 @[expose] public section
 
 set_option autoImplicit false
@@ -14,16 +13,14 @@ set_option linter.unusedSectionVars false
 namespace Minimality.Seam356
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0
-  Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame
-  Minimality.T24.M4 Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297
-  Minimality.EdgeTieBridge Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute
-  Minimality.SeamRoute2 Minimality.T24.ResidueRows Minimality.TailFlipFacet Minimality.SeamRoute3
-  Minimality.SeamRoute4 Minimality.Seam311 Minimality.Seam316 Minimality.T24.A1
-  Minimality.Seam321 Minimality.Seam333 Minimality.Seam336 Minimality.SeamRoute5
-  Minimality.SeamRoute6 Minimality.Seam341
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
+  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
+  Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0 Minimality.MidG0Seam
+  Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
+  Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.EdgeTieBridge
+  Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
+  Minimality.TailFlipFacet Minimality.SeamRoute3 Minimality.Seam311 Minimality.Seam316
+  Minimality.T24.A1 Minimality.Seam321 Minimality.Seam333 Minimality.Seam336 Minimality.Seam341
 
 open Minimality.Seam353 Minimality.Seam341
 /-! ### 1. Elimination of p q r -/
@@ -264,142 +261,8 @@ theorem coords3_eq' {E0 E1 E2 : ℝ³} (hΔ : Minimality.Split.det3 E0 E1 E2 ≠
     exact ⟨by linarith, b, c⟩
   · exact coords3_eq hp h
 
-theorem frameF_x {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : Minimality.H24K.SAT.OB1 x)
-    {s t : ℝ} (hs1 : 1 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb : 1 < b3 x)
-    (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
-    (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
-    (h40' : ⟪x 4, x 0 - x 6⟫ ≤ ⟪x 0, x 0 - x 6⟫)
-    (hd : 1 < frameY x 1 0 2 6 5 0) (hQ : ¬ Minimality.T24.Q45.Q45HalfHyp F s t) {α β : ℝ}
-    (hq : x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2)) :
-    FrameF (frameY x 1 0 2 6 3 0) (frameY x 1 0 2 6 3 1) (frameY x 1 0 2 6 3 2)
-      (frameY x 1 0 2 6 4 0) (frameY x 1 0 2 6 4 1) (frameY x 1 0 2 6 4 2)
-      (frameY x 1 0 2 6 5 0) (frameY x 1 0 2 6 5 1) (frameY x 1 0 2 6 5 2) s t β α := by
-  have hs : 0 < s := by linarith
-  have H := facts_of_fac F hs ht hx3
-  have D := fd_of F hx3
-  obtain ⟨c1, c2, c3⟩ := Minimality.SeamRoute3.coords3 F hs ht hx3
-  obtain ⟨hA6, -⟩ := Minimality.SeamRoute3.facts_poly H
-  have hE := frameE_det_ne F
-  have dd := frame_decomp209 hE
-  have S := seam_facts F hO hx3 h5 hq
-  have hdet : Minimality.Split.det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) ≠ 0 := by
-    have h : Minimality.Split.det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) = Delta x := by
-      simp [Delta, det3, Minimality.Split.det3, cross, PiLp.inner_apply, Fin.sum_univ_succ]; ring
-    rw [h]; exact Delta_ne' F
-  have l1 : (frameY x 1 0 2 6 4 0 - 1) • (x 0 - x 1) + frameY x 1 0 2 6 4 1 • (x 2 - x 1)
-      + frameY x 1 0 2 6 4 2 • (x 6 - x 1) = x 4 - x 0 := by
-    rw [show x 4 - x 0 = (x 4 - x 1) - (x 0 - x 1) by abel, dd 4]; module
-  have l2 : x 4 - x 0 = (β * frameY x 1 0 2 6 3 0 - α) • (x 0 - x 1)
-      + (β * (frameY x 1 0 2 6 3 1 - 1)) • (x 2 - x 1)
-      + (α + β * frameY x 1 0 2 6 3 2) • (x 6 - x 1) := by
-    rw [hq, show x 6 - x 0 = (x 6 - x 1) - (x 0 - x 1) by abel, S.hv1]; module
-  obtain ⟨R4, R5, R6⟩ := coords3_eq' hdet (l1.trans l2)
-  have hb' : 1 < frameY x 1 0 2 6 3 1 := hb
-  have hβ : 0 < β := by
-    have h1 := D.hb
-    rw [R5] at h1
-    by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.2 hc) (sub_pos.2 hb').le]
-  have hα : 0 < α := seam_alpha_pos F hβ hq h60 h40'
-  have hDv : 0 < frameY x 1 0 2 6 5 1 * (frameY x 1 0 2 6 3 0 + frameY x 1 0 2 6 3 2)
-      - (frameY x 1 0 2 6 3 1 - 1) * (frameY x 1 0 2 6 5 0 + frameY x 1 0 2 6 5 2 - 1) := by
-    rw [Minimality.SeamRoute3.Dv_eq c1 c2 c3]
-    nlinarith [mul_pos hs (Minimality.SeamRoute3.facts_poly H).1, D.c6]
-  have ha1 := Minimality.SeamRoute3.a_le_one F hs ht (by linarith) hx3 hd hQ
-  exact ⟨by linarith, by linarith, by linarith, R4, R5, R6, hs1, hd, D.he, D.hf, hα, hβ, D.hb,
-    D.hc, ha1, hDv⟩
-
-/-- **F3a** (view 34, `z2 < z0`, case A'): only the signs of `ma` and `c` remain as literals. -/
-theorem seam34_z2_lt_z0_F3a' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hO : Minimality.H24K.SAT.OB1 x) {s t : ℝ} (hs1 : 1 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hb : 1 < b3 x) (hg : gdet x = 0)
-    (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
-    (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
-    (h40' : ⟪x 4, x 0 - x 6⟫ ≤ ⟪x 0, x 0 - x 6⟫)
-    (ha5 : ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0)
-    (hd : 1 < frameY x 1 0 2 6 5 0) (hQ : ¬ Minimality.T24.Q45.Q45HalfHyp F s t)
-    (hC : ⟪x 2, x 4 - x 3⟫ < ⟪x 4, x 4 - x 3⟫)
-    (lits : ∀ α β : ℝ, x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2) →
-      F3aLits' (D53 x s t β α)) :
-    ⟪x 2, x 4 - x 3⟫ < ⟪x 0, x 4 - x 3⟫ :=
-  seam34_z2_lt_z0_F3a F hO hx3 hb hg h5 ha5 hC (fun α β hq =>
-    F3aLits_of (frameF_x F hO hs1 ht hx3 hb h5 h60 h40' hd hQ hq) rfl (lits α β hq))
 /-! ### 5. The seam route with the reduced F3a alternative -/
 
-/-- `SeamLitsA8` with the F3a alternative replaced by `F3aLits'` (only `ma`, `c` literals). -/
-structure SeamLitsA9 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop where
-  z26 :
-    (∀ α β : ℝ, x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2) → (D53 x s t β α).Lits) ∨
-    (⟪x 2, x 0 - x 6⟫ ≤ ⟪x 1, x 0 - x 6⟫ ∧
-      ∀ α β : ℝ, x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2) → H21Lits (D53 x s t β α)) ∨
-    (∀ α β : ℝ, x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2) →
-      PcLits (D53 x s t β α) (p1T (D53 x s t β α)))
-  z20 :
-    (∀ α β : ℝ, x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2) →
-      (D53 x s t β α).Lits ∧ (D53 x s t β α).dl ≤ (D53 x s t β α).m43) ∨
-    (⟪x 2, x 0 - x 6⟫ ≤ ⟪x 1, x 0 - x 6⟫ ∧
-      ∀ α β : ℝ, x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2) →
-        H21Lits (D53 x s t β α) ∧ (D53 x s t β α).dl ≤ h21m43 (D53 x s t β α)) ∨
-    (⟪x 2, x 0 - x 6⟫ ≤ ⟪x 1, x 0 - x 6⟫ ∧
-      ∀ α β : ℝ, x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2) →
-        X5Lits (D53 x s t β α)
-          ⟨-((s - 1) * β ^ 2), -((s - 1) * α ^ 2), t, 2 * (s - 1) * α * β, (t - s + 1) * α⟩) ∨
-    (⟪x 2, x 0 - x 6⟫ ≤ ⟪x 1, x 0 - x 6⟫ ∧
-      (∀ β α : ℝ, x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2) → (s - 1) * β < 1) ∧
-      ∀ α β : ℝ, x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2) →
-        X5Lits (D53 x s t β α)
-          ⟨-((s - 1) * β * (1 - (s - 1) * β)), (s - 1) ^ 2 * α ^ 2, t ^ 2,
-            -((s - 1) * α * (2 * (s - 1) * β - 1)), -(2 * t * (s - 1) * α)⟩) ∨
-    (⟪x 2, x 0 - x 6⟫ ≤ ⟪x 1, x 0 - x 6⟫ ∧ C12Hyp (frameY x 1 0 2 6) ∧
-      ∀ α β : ℝ, x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2) →
-        C12Lits (D53 x s t β α) (Minimality.SeamRowC12346.Fk (frameY x 1 0 2 6) 0)
-          (Minimality.SeamRowC12346.Fk (frameY x 1 0 2 6) 1)) ∨
-    (∀ α β : ℝ, x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2) → F3aLits' (D53 x s t β α)) ∨
-    (∀ α β : ℝ, x 4 - x 0 = α • (x 6 - x 0) + β • (x 3 - x 2) → F1Lits (D53 x s t β α))
-
-
-theorem SeamLitsA9.toA8 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hO : Minimality.H24K.SAT.OB1 x) (hs1 : 1 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb : 1 < b3 x)
-    (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
-    (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
-    (h40' : ⟪x 4, x 0 - x 6⟫ ≤ ⟪x 0, x 0 - x 6⟫)
-    (hd : 1 < frameY x 1 0 2 6 5 0) (hQ : ¬ Minimality.T24.Q45.Q45HalfHyp F s t)
-    (L : SeamLitsA9 x F s t) : SeamLitsA8 x F s t := by
-  refine ⟨L.z26, ?_⟩
-  rcases L.z20 with h | h | h | h | h | h | h
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr (Or.inl h))
-  · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ?_)))))
-    intro α β hq
-    exact F3aLits_of (frameF_x F hO hs1 ht hx3 hb h5 h60 h40' hd hQ hq) rfl (h α β hq)
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
-
-theorem seam_route9 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
-    (hM : MidShape x F s t) (hg : gdet x = 0) (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
-    (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
-    (ha5 : ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0) (ha56 : ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0)
-    (h43 : ⟪x 4, x 0 - x 6⟫ ≤ ⟪x 3, x 0 - x 6⟫)
-    (h40' : ⟪x 4, x 0 - x 6⟫ ≤ ⟪x 0, x 0 - x 6⟫)
-    (hd : 1 < frameY x 1 0 2 6 5 0) (hs1 : 1 < s)
-    (hS : ¬ (frameY x 1 0 2 6 3 0 ≤ frameY x 1 0 2 6 4 0 ∧ frameY x 1 0 2 6 4 1 ≤ frameY x 1 0 2 6 3 1 ∧
-     frameY x 1 0 2 6 4 2 ≤ frameY x 1 0 2 6 3 2 ∧
-     (frameY x 1 0 2 6 3 0 < frameY x 1 0 2 6 4 0 ∨ frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2)))
-    (hQ : ¬ Minimality.T24.Q45.Q45HalfHyp F s t)
-    (LA : ⟪x 5, x 4 - x 3⟫ < ⟪x 4, x 4 - x 3⟫ → ⟪x 2, x 4 - x 3⟫ < ⟪x 4, x 4 - x 3⟫ →
-      SeamLitsA9 x F s t)
-    (LB : ⟪x 4, x 4 - x 3⟫ ≤ ⟪x 5, x 4 - x 3⟫ → SeamLitsB6 x F s t ∨ SeamLitsB7 x F s t)
-    (LC : ⟪x 5, x 4 - x 3⟫ < ⟪x 4, x 4 - x 3⟫ → ⟪x 4, x 4 - x 3⟫ ≤ ⟪x 2, x 4 - x 3⟫ →
-      SeamLitsC5 x F s t) :
-    IsRupert (univ.image x) := by
-  obtain ⟨⟨hO, -, -, -, -, ht, hx3, -⟩, hb⟩ := id hM
-  exact seam_route8 x F s t hM hg h5 h60 ha5 ha56 h43 h40' hd hs1 hS hQ
-    (fun h1 h2 => (LA h1 h2).toA8 hO hs1 ht hx3 hb h5 h60 h40' hd hQ) LB LC
 /-! ### 6. Satisfiability: shape s208seamR6P103_009051 -/
 
 example :
@@ -429,9 +292,4 @@ example :
     norm_num
   exact ⟨hF, hL, F3aLits_of hF rfl hL⟩
 
-/-- Closed forms of `ma` and `c` in the same variables (for a positivity consult): the Cramer
-multipliers are substituted, `ma = (T23 - R01.z23 n1 - R02.z23 n2 - Z.z23 mz) / c3`. -/
-theorem f3ma_formula (D : P1Data) :
-    f3ma D (f3Zq D) = ((x5W D).T23 - (f3R01 D).z23 * f3n1 D (f3Zq D)
-      - (f3R02 D).z23 * f3n2 D (f3Zq D) - (f3Zq D).z23 * f3mz D (f3Zq D)) / D.c3 := rfl
 end Minimality.Seam356

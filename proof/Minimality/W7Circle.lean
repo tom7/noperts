@@ -195,19 +195,6 @@ theorem w7_f2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : ℝ) :
   rw [w7_inner, F.zero 2 0 (by decide), F.zero 2 2 (by decide), f2_61 F]
   ring
 
-/-- (b) uViewP is a positive multiple of w7 at t4. -/
-theorem uViewP_eq_w7 {x : Fin 7 → ℝ³} (hC : CbarIn x) :
-    uViewP x = (1 + omega4 x) • w7 x (t4 x) := by
-  have h4 : (0 : ℝ) < 1 + omega4 x := by linarith [hC.2.1]
-  have hne : (1 + omega4 x) ≠ 0 := h4.ne'
-  simp only [uViewP, w7, t4, smul_add, smul_smul]
-  have e1 : (1 + omega4 x) * ((1 + omega3 x) / (1 + omega4 x)) = 1 + omega3 x := by
-    field_simp
-  have e2 : (1 + omega4 x) * (omega3 x - (1 + omega3 x) / (1 + omega4 x)) =
-      omega3 x * omega4 x - 1 := by
-    field_simp; ring
-  rw [e1, e2]
-
 theorem w7_f4_t4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) :
     ⟪F.N 4, w7 x (t4 x)⟫ = 0 := by
   have h4 : (0 : ℝ) < 1 + omega4 x := by linarith [hC.2.1]

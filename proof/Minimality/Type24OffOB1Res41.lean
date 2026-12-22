@@ -19,7 +19,6 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
   Minimality.T24.ViewGen Minimality.LexCell Minimality.T24.Mer
 
-
 namespace Minimality.T24.OSpec
 
 variable {x : Fin 7 → ℝ³}
@@ -111,48 +110,5 @@ theorem j0resD_to41 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.
     (j0w_delta_neg F hRA hd ht p.1.1.1.1.1) r with l | r'
   · exact Or.inl l
   · exact Or.inr ⟨hRA, r'⟩
-
-def Q45ResSTG41 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
-  (ResJ0aF F s ∧ J0ResA41 F s t) ∨ (ResJ0bF F s ∧ J0ResB41 F s t) ∨ K0RestRA7 F s t ∨
-    (ResJ0cF F t ∧ J0ResC41 F s t) ∨ (ResJ0dF F t ∧ J0ResD41 F s t)
-
-def Q45ResWG41 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTG41 F s t
-
-theorem q45ResSTG41_of_40 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) (hNW : NoWall45 x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (q : Q45ResSTG40 F s t) : Q45ResSTG41 F s t := by
-  have hL : ¬ Gen.LexAny F := (holeFull_of_hole24 h).1.2.2.2.1
-  rcases q with ⟨p, r⟩ | ⟨p, r⟩ | q | ⟨p, r⟩ | ⟨p, r⟩
-  · rcases j0resA_to41 h hO hNW hd hs ht hst p r with l | r'
-    exacts [(hL l).elim, Or.inl ⟨p, r'⟩]
-  · rcases j0resB_to41 h hO hNW hd hs ht hst p r with l | r'
-    exacts [(hL l).elim, Or.inr (Or.inl ⟨p, r'⟩)]
-  · exact Or.inr (Or.inr (Or.inl q))
-  · rcases j0resC_to41 h hO hNW hd hs ht hst p r with l | r'
-    exacts [(hL l).elim, Or.inr (Or.inr (Or.inr (Or.inl ⟨p, r'⟩)))]
-  · rcases j0resD_to41 h hO hNW hd hs ht hst p r with l | r'
-    exacts [(hL l).elim, Or.inr (Or.inr (Or.inr (Or.inr ⟨p, r'⟩)))]
-
-theorem resW_dispatch_all41 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
-    (hR : Q45ResWAll28 F) : IsRupert (univ.image x) ∨ Q45ResWG41 F := by
-  rcases resW_dispatch_all40 h hO hR with hr | ⟨s, t, hs, ht, hst, hd, hp⟩
-  · exact Or.inl hr
-  · exact Or.inr ⟨s, t, hs, ht, hst, hd, q45ResSTG41_of_40 h hO (noWall_of_all28 hR) hs ht hst hd hp⟩
-
-/-- **Open statement All41:** `OpenSpecialAll40` with J0 regimes III closed (`j0disp_III`) and IV reduced to
-`J0IVRest41` (`j0disp_IV`). -/
-def OpenSpecialAll41 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), Hole24 x F →
-  ¬ H24K.SAT.OB1 x → Q45ResWAll28 F → Q45ResWG41 F → IsRupert (univ.image x)
-
-theorem open24Rupert_of_split_All41 (h1 : OpenOB1) (h2 : OpenSpecialAll41) : Open24Rupert := by
-  intro x fs hh hH
-  by_cases hO : H24K.SAT.OB1 x
-  · exact (h1 x _ hO (holeFull_of_hole24 hH)).elim
-  rcases all28_or_rupert_of_hole hH hO with r | hr
-  · exact r
-  rcases resW_dispatch_all41 hH hO hr with r | g
-  · exact r
-  exact h2 x _ hH hO hr g
 
 end Minimality.T24.OSpec

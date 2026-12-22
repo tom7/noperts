@@ -1085,16 +1085,6 @@ theorem Ctx.dp (c : Ctx F s t) : Yf x 3 0 < Yf x 5 0 := by
 
 /-! ### the A98-form statements -/
 
-theorem pe_lt_dq (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hP5 : P5 x ≤ 0)
-    (e3 : ¬ ⟪x 2, A20.a20View F⟫ < ⟪x 0, A20.a20View F⟫)
-    (e4 : ¬ ⟪x 6, A20Mirror.a20ViewMirror F⟫ < ⟪x 0, A20Mirror.a20ViewMirror F⟫)
-    (hP4 : P4 x ≤ 0) (hJ : J8 F < 0) (huv : ⟪x 3 - x 2, x 3 - x 6⟫ ≤ 0)
-    (oA : ¬ EdgeOrbitMirror.OrientA x s) (oB : ¬ EdgeOrbitMirror.OrientB x t)
-    (hJ' : 0 ≤ J8 (Sym.sym24 F)) (ht1 : t < 1) (hr1 : Yf x 3 2 < 1) (hG : ¬ Guard x) :
-    Yf x 3 0 * Yf x 5 1 < Yf x 5 0 * Yf x 3 1 :=
-  Ctx.pe ⟨hCR, hq, hr, hR, hP5, e3, e4, hP4, hJ, huv, oA, oB, hJ', ht1, hr1, hG⟩
-
 theorem d_gt_p (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hP5 : P5 x ≤ 0)
     (e3 : ¬ ⟪x 2, A20.a20View F⟫ < ⟪x 0, A20.a20View F⟫)

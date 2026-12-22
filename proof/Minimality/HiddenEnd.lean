@@ -8,7 +8,6 @@ public import Minimality.SplitRows
 /-!
 # The Hidden-End Lemma
 
-
 The views are `u s = u₀ + s v₁ + s² v₂` (`tiltView`).  For a fixed motion `(ω, τ)` every
 determinant of a `TiltCert` at `u s` is a quadratic `A + s B + s² C` in `s`; it is positive for
 small `s > 0` when `(A, B, C)` is lexicographically positive (`LexPos3`).  So a lexicographic
@@ -63,8 +62,6 @@ theorem LexPos3.eventually {A B C : ℝ} (h : LexPos3 A B C) :
   · filter_upwards [self_mem_nhdsWithin] with s hs0
     have : (0:ℝ) + s * 0 + s ^ 2 * C = s ^ 2 * C := by ring
     rw [this]; exact mul_pos (pow_pos hs0 2) h
-
-theorem lexPos3_of_pos {A : ℝ} (B C : ℝ) (h : 0 < A) : LexPos3 A B C := Or.inl h
 
 /-- `(0, β E, δ E)` with `E > 0` and `(β, δ)` lexicographically positive. -/
 theorem lexPos3_zero_mul {A B C β δ E : ℝ} (hE : 0 < E) (h : LexPos2 β δ) (hA : A = 0)
@@ -145,54 +142,6 @@ macro_rules
   | `(tactic| hel_simp) => `(tactic| simp only [det3, PiLp.add_apply, PiLp.sub_apply,
       PiLp.smul_apply, PiLp.neg_apply, smul_eq_mul])
 
-/-- A limit edge point: `x - q = λ (r - q) + μ u₀` with `0 < λ < 1` (in the shadow along `u₀`,
-`x` is inside the edge from `q` to `r`; `μ` its depth offset).  If the tilt pushes it out
-(`(-μ det3 (r - q) u₀ v₁, -μ det3 (r - q) u₀ v₂)` lexicographically positive), its limit row (b)
-`det3 (r - q) (V x) u₀ > 0` gives a certificate (the angle `q x r`). -/
-theorem lexTilt_edge_exposed {V : Finset ℝ³} {u v₁ v₂ ω τ x q r : ℝ³} (hq : q ∈ V) (hr : r ∈ V)
-    (l μ : ℝ) (hx : x - q = l • (r - q) + μ • u) (hl0 : 0 < l) (hl1 : l < 1)
-    (hout : LexPos2 (-(μ * det3 (r - q) u v₁)) (-(μ * det3 (r - q) u v₂)))
-    (hrow : 0 < det3 (r - q) (cross ω x + τ) u) :
-    LexTiltCert V u v₁ v₂ ω τ x := by
-  have hx' : x = q + (l • (r - q) + μ • u) := by rw [← hx]; abel
-  subst hx'
-  have e1 : ∀ w : ℝ³, det3 (r - (q + (l • (r - q) + μ • u))) (q - (q + (l • (r - q) + μ • u))) w
-      = -(μ * det3 (r - q) u w) := fun w => by hel_simp; ring
-  refine Or.inl ⟨q, hq, r, hr, ?_, ?_, ?_⟩
-  · refine Or.inr ⟨?_, ?_⟩
-    · rw [e1]; simp only [det3]; ring
-    · rw [e1, e1]; exact hout
-  · refine Or.inl ?_
-    have : ∀ W : ℝ³, det3 (r - (q + (l • (r - q) + μ • u))) W u = (1 - l) * det3 (r - q) W u :=
-      fun W => by hel_simp; ring
-    rw [this]; exact mul_pos (by linarith) hrow
-  · refine Or.inl ?_
-    have : ∀ W : ℝ³, det3 (q + (l • (r - q) + μ • u) - q) W u = l * det3 (r - q) W u :=
-      fun W => by hel_simp; ring
-    rw [this]; exact mul_pos hl0 hrow
-
-/-- A limit edge point that the tilt pushes in (`(μ det3 (r - q) u₀ v₁, μ det3 (r - q) u₀ v₂)`
-lexicographically positive), with `s` strictly on the inner side of the edge `q → r`: hidden in
-the triangle `q r s`, no row needed. -/
-theorem lexTilt_edge_hidden {V : Finset ℝ³} {u v₁ v₂ ω τ x q r s : ℝ³} (hq : q ∈ V) (hr : r ∈ V)
-    (hs : s ∈ V) (l μ : ℝ) (hx : x - q = l • (r - q) + μ • u) (hl0 : 0 < l) (hl1 : l < 1)
-    (hin : LexPos2 (μ * det3 (r - q) u v₁) (μ * det3 (r - q) u v₂))
-    (hT : 0 < det3 (r - q) (s - q) u) :
-    LexTiltCert V u v₁ v₂ ω τ x := by
-  have hx' : x = q + (l • (r - q) + μ • u) := by rw [← hx]; abel
-  subst hx'
-  have e1 : ∀ w : ℝ³, det3 (r - q) (q + (l • (r - q) + μ • u) - q) w = μ * det3 (r - q) u w :=
-    fun w => by hel_simp; ring
-  refine Or.inr ⟨q, hq, r, hr, s, hs, Or.inl hT, Or.inr ⟨?_, ?_⟩, Or.inl ?_, Or.inl ?_⟩
-  · rw [e1]; simp only [det3]; ring
-  · rw [e1, e1]; exact hin
-  · have : det3 (s - r) (q + (l • (r - q) + μ • u) - r) u = (1 - l) * det3 (r - q) (s - q) u := by
-      hel_simp; ring
-    rw [this]; exact mul_pos (by linarith) hT
-  · have : det3 (q - s) (q + (l • (r - q) + μ • u) - s) u = l * det3 (r - q) (s - q) u := by
-      hel_simp; ring
-    rw [this]; exact mul_pos hl0 hT
-
 /-! ### The corner: `K` and the wall points are hidden -/
 
 section Corner
@@ -221,59 +170,6 @@ theorem lexTilt_K (ω τ : ℝ³) (hD0 : 0 < hD x c K J M) (hαγ : LexPos2 α �
     rw [this]; exact hD0
   · exact lexPos3_zero_mul hD0 hαγ (by simp only [hk]; hel_simp; ring)
       (by simp only [hv₁, hD]; hel_simp; ring) (by simp only [hv₂, hD]; hel_simp; ring)
-
-/-- **Wall points of `W_J = (c, K, J)` hidden by the tilt.**  `x p - x c = a k + b j` and
-`x P - x c = a' k + b' j` (`P` e.g. the far end of the wall in the limit shadow, or `J` itself:
-`a' = 0`, `b' = 1`).  If `0 < b < b'` and `a' b < b' a` (`p` lies on the `K` side of the line
-`c P` in the wall), then `p` is hidden in the triangle `c P M`. -/
-theorem lexTilt_wallJ (ω τ : ℝ³) (p P : Fin n) (a b a' b' : ℝ)
-    (hp : x p - x c = a • (x K - x c) + b • (x J - x c))
-    (hP : x P - x c = a' • (x K - x c) + b' • (x J - x c))
-    (hD0 : 0 < hD x c K J M) (hβδ : LexPos2 β δ)
-    (hb : 0 < b) (hbb : b < b') (hab : a' * b < b' * a) :
-    LexTiltCert (univ.image x) (hk x c K) (hv₁ x c J M α β) (hv₂ x c J M γ δ) ω τ (x p) := by
-  have mem : ∀ j, x j ∈ univ.image x := fun j => mem_image_of_mem x (mem_univ j)
-  have hp' : x p = x c + (a • (x K - x c) + b • (x J - x c)) := by rw [← hp]; abel
-  have hP' : x P = x c + (a' • (x K - x c) + b' • (x J - x c)) := by rw [← hP]; abel
-  have hE : 0 < (b' * a - a' * b) * hD x c K J M := mul_pos (by linarith) hD0
-  refine Or.inr ⟨x c, mem c, x P, mem P, x M, mem M, Or.inl ?_, ?_, Or.inl ?_, Or.inl ?_⟩
-  · have : det3 (x P - x c) (x M - x c) (hk x c K) = b' * hD x c K J M := by
-      rw [hP']; simp only [hk, hD]; hel_simp; ring
-    rw [this]; exact mul_pos (by linarith) hD0
-  · refine lexPos3_zero_mul hE hβδ ?_ ?_ ?_ <;> rw [hP', hp'] <;>
-      simp only [hk, hv₁, hv₂, hD] <;> hel_simp <;> ring
-  · have : det3 (x M - x P) (x p - x P) (hk x c K) = (b' - b) * hD x c K J M := by
-      rw [hP', hp']; simp only [hk, hD]; hel_simp; ring
-    rw [this]; exact mul_pos (by linarith) hD0
-  · have : det3 (x c - x M) (x p - x M) (hk x c K) = b * hD x c K J M := by
-      rw [hp']; simp only [hk, hD]; hel_simp; ring
-    rw [this]; exact mul_pos hb hD0
-
-/-- **Wall points of `W_M = (c, K, M)` hidden by the tilt** (mirror of `lexTilt_wallJ`):
-`x p - x c = a k + b m`, `x P - x c = a' k + b' m`, `0 < b < b'`, `a' b < b' a`; hidden in the
-triangle `c J P`. -/
-theorem lexTilt_wallM (ω τ : ℝ³) (p P : Fin n) (a b a' b' : ℝ)
-    (hp : x p - x c = a • (x K - x c) + b • (x M - x c))
-    (hP : x P - x c = a' • (x K - x c) + b' • (x M - x c))
-    (hD0 : 0 < hD x c K J M) (hαγ : LexPos2 α γ)
-    (hb : 0 < b) (hbb : b < b') (hab : a' * b < b' * a) :
-    LexTiltCert (univ.image x) (hk x c K) (hv₁ x c J M α β) (hv₂ x c J M γ δ) ω τ (x p) := by
-  have mem : ∀ j, x j ∈ univ.image x := fun j => mem_image_of_mem x (mem_univ j)
-  have hp' : x p = x c + (a • (x K - x c) + b • (x M - x c)) := by rw [← hp]; abel
-  have hP' : x P = x c + (a' • (x K - x c) + b' • (x M - x c)) := by rw [← hP]; abel
-  have hE : 0 < (b' * a - a' * b) * hD x c K J M := mul_pos (by linarith) hD0
-  refine Or.inr ⟨x c, mem c, x J, mem J, x P, mem P, Or.inl ?_, Or.inl ?_, Or.inl ?_, ?_⟩
-  · have : det3 (x J - x c) (x P - x c) (hk x c K) = b' * hD x c K J M := by
-      rw [hP']; simp only [hk, hD]; hel_simp; ring
-    rw [this]; exact mul_pos (by linarith) hD0
-  · have : det3 (x J - x c) (x p - x c) (hk x c K) = b * hD x c K J M := by
-      rw [hp']; simp only [hk, hD]; hel_simp; ring
-    rw [this]; exact mul_pos hb hD0
-  · have : det3 (x P - x J) (x p - x J) (hk x c K) = (b' - b) * hD x c K J M := by
-      rw [hP', hp']; simp only [hk, hD]; hel_simp; ring
-    rw [this]; exact mul_pos (by linarith) hD0
-  · refine lexPos3_zero_mul hE hαγ ?_ ?_ ?_ <;> rw [hP', hp'] <;>
-      simp only [hk, hv₁, hv₂, hD] <;> hel_simp <;> ring
 
 /-- **Hidden-End Lemma.**  `c` a point with `K, J, M` (the corner edge `cK` and the two other edge
 ends), `D = det3 (x J - x c) (x M - x c) (x K - x c) > 0` (swap `J, M` otherwise).  Views

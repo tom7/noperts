@@ -94,28 +94,4 @@ theorem all18_q45_to_all17 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll18 F) : Q45Re
 theorem all17_q45_to_all12 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll17 F) : Q45ResWAll12 F :=
   all13_q45_to_all12 (all14_q45_to_all13 (all15_q45_to_all14 (all16_q45_to_all15 (all17_q45_to_all16 h))))
 
-def OpenSpecialAll18 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x), ¬ H24K.SAT.OB1 x →
-  1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
-  oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 →
-  0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 →
-  0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 →
-  0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
-  Q45ResWAll18 F → HoleFull x F → IsRupert (univ.image x)
-
-theorem openSpecialAll18_iff_All17 : OpenSpecialAll18 ↔ OpenSpecialAll17 := by
-  constructor
-  · intro h x F hO h4 h5 b1 b2 b3 b4 hr hF
-    exact h x F hO h4 h5 b1 b2 b3 b4 (all18_q45_of_all17 hr) hF
-  · intro h x F hO h4 h5 b1 b2 b3 b4 hr hF
-    exact h x F hO h4 h5 b1 b2 b3 b4 (all18_q45_to_all17 hr) hF
-
-theorem openSpecialAll18_iff_R2U : OpenSpecialAll18 ↔ OpenSpecialR2U :=
-  openSpecialAll18_iff_All17.trans openSpecialAll17_iff_R2U
-
-theorem openSpecialQU_of_All18 (h : OpenSpecialAll18) : OpenSpecialQU :=
-  openSpecialQU_of_All17 (openSpecialAll18_iff_All17.1 h)
-
-theorem open24Rupert_of_split_All18 (h1 : OpenOB1) (h2 : OpenSpecialAll18) : Open24Rupert :=
-  open24Rupert_of_split_All17 h1 (openSpecialAll18_iff_All17.1 h2)
-
 end Minimality.T24.OSpec

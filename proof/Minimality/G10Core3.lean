@@ -309,32 +309,6 @@ theorem cell_core (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDomain x 
       (tstar_pos F hCb hq).le (tstar_le_o3 hCb)
     exact isRupert_or_patII7' F hCb (noFC hCR) hq hz
 
-/-- **CELL THEOREM (A384 sec. 1).**  `cell_w7_star` without `hN3`. -/
-theorem cell_w7_star' (hC : G10DUCornerL) (F : S0xFac 9 s0x_S24 x) {s τ : ℝ}
-    (hCR : CoreRestDomain x F s τ) (hL : BoxL1a x F) (hR : BoxR1a x F)
-    (hS5 : 0 < Minimality.ChainTails3.S5_num x) (hq : 1 < Yf x 3 1) (hd : Yf x 5 0 ≤ 1) :
-    IsRupert (univ.image x) ∨ PatII7w x := by
-  by_cases hnot : IsRupert (univ.image x)
-  · exact Or.inl hnot
-  · have h5 := h5_of_S5 F (Minimality.G13TieCProof.base_of_ob1 F hCR.1).hMpos hS5
-    have h5' := h5'_of_cornerL hC hCR hnot hR
-    exact cell_core F hCR hL.1 hR.1 hq hd h5 h5'
-
-/-- The same with `G1` as a second view (A381 `cell_w7_star_g1` without `hN3`). -/
-theorem cell_w7_star_g1' (hC : G10DUCornerL) (F : S0xFac 9 s0x_S24 x) {s τ : ℝ}
-    (hCR : CoreRestDomain x F s τ) (hL : BoxL1a x F) (hR : BoxR1a x F)
-    (hS5 : 0 < Minimality.ChainTails3.S5_num x) {u : ℝ} (hU : U8Signs F u)
-    (hq : 1 < Yf x 3 1) (hd : Yf x 5 0 ≤ 1)
-    (hinj8 : Function.Injective
-      (fun i : ZMod 4 => zv x u ((![1, 6, 3, 2] : ZMod 4 → Fin 7) i))) :
-    IsRupert (univ.image x) ∨ (PatII7w x ∧ Alt62 x u) := by
-  by_cases hA : Alt62 x u
-  · rcases cell_w7_star' hC F hCR hL hR hS5 hq hd with h | h
-    · exact Or.inl h
-    · exact Or.inr ⟨h, hA⟩
-  · obtain ⟨hu, hN8, hN0, hN1, hN5⟩ := hU
-    exact Or.inl (isRupert_G1_of_not_alt62 F hCR.1 u hu hN8 hN0 hN1 hN5 hinj8 hA)
-
 /-! ### 2. The `pi24` mirror cell (second disjunct of `G10DUCore`) -/
 
 theorem comp_pi24_pi24 (x : Fin 7 → ℝ³) : (x ∘ pi24) ∘ pi24 = x := by
@@ -364,90 +338,6 @@ theorem boxL1a_dm {F : S0xFac 9 s0x_S24 x} (h : BoxL1a x F) :
   · rw [comp_pi24_pi24]; exact h.2.1
   · rw [comp_pi24_pi24]; exact h.2.2
 
-/-- **MIRROR CELL.**  Second disjunct of `G10DUCore` (`S4'_num > 0`), `r > 1` (`r = Yf x 3 2`),
-`a <= 1` (`a = Yf x 4 0`): Rupert, or weak pattern II at `w7 (x o pi24) (tstar (x o pi24))`. -/
-theorem cell_w7_star_mirror (hC : G10DUCornerL) (F : S0xFac 9 s0x_S24 x) {s τ : ℝ}
-    (hCR : CoreRestDomain x F s τ) (hL : BoxL1a x F) (hR : BoxR1a x F)
-    (hS4 : 0 < S4'_num x) (hr : 1 < Yf x 3 2) (ha : Yf x 4 0 ≤ 1) :
-    IsRupert (univ.image x) ∨ PatII7w (x ∘ pi24) := by
-  by_cases hnot : IsRupert (univ.image x)
-  · exact Or.inl hnot
-  · right
-    have hCR' := coreRest_mirror hCR hnot
-    have hnot' : ¬ IsRupert (univ.image (x ∘ pi24)) := fun h => hnot (isRupert_of_comp_pi24 h)
-    have hS5' : 0 < S5_num (x ∘ pi24) := by rw [s5_comp_pi24 F]; exact hS4
-    have h5 := h5_of_S5 (sym24 F) (Minimality.G13TieCProof.base_of_ob1 (sym24 F) hCR'.1).hMpos hS5'
-    have h5' := h5'_of_cornerL hC hCR' hnot' (boxL1a_dm hL)
-    have hq' : 1 < Yf (x ∘ pi24) 3 1 := by rw [(Minimality.G13Q.yf_pi24_swapQ F 3 3 rfl).2.1]; exact hr
-    have hd' : Yf (x ∘ pi24) 5 0 ≤ 1 := by rw [(Minimality.G13Q.yf_pi24_swapQ F 5 4 rfl).1]; exact ha
-    rcases cell_core (sym24 F) hCR' hR.1 (boxL1_dm hL.1) hq' hd' h5 h5' with h | h
-    · exact absurd (isRupert_of_comp_pi24 h) hnot
-    · exact h
-
 /-! ### 3. Summary: the two disjuncts of `G10DUCore`, the cells and the open cells -/
-
-/-- First disjunct of the `G10DUCore` antecedent (verbatim). -/
-def G10DUDisj1 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ⟪F.N 2, V126 x⟫ ≤ 0 ∧ (LC025Fail x F ∨ LC025Tie x F) ∧
-      0 < ⟪F.N 1, V025 x⟫ ∧ 0 < ⟪F.N 5, V025 x⟫ ∧
-      (0 < S5_num x ∧ 0 < H3_num x ∧ 0 < H4_num x ∧
-        (0 ≤ ⟪F.N 7, V025 x⟫ ∨ (⟪F.N 7, V025 x⟫ < 0 ∧ (0 < ⟪F.N 4, V025 x⟫ ∨ LC025Tie x F))))
-
-/-- Second disjunct of the `G10DUCore` antecedent (verbatim). -/
-def G10DUDisj2 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ⟪F.N 4, V126 x⟫ ≤ 0 ∧ (LC025Fail (x ∘ pi24) (sym24 F) ∨ LC025Tie (x ∘ pi24) (sym24 F)) ∧
-      0 < ⟪(sym24 F).N 1, V025 (x ∘ pi24)⟫ ∧ 0 < ⟪(sym24 F).N 5, V025 (x ∘ pi24)⟫ ∧
-      (0 < S4'_num x ∧ 0 < H3_num (x ∘ pi24) ∧ 0 < H4_num (x ∘ pi24) ∧
-        (0 ≤ ⟪(sym24 F).N 7, V025 (x ∘ pi24)⟫ ∨
-         (⟪(sym24 F).N 7, V025 (x ∘ pi24)⟫ < 0 ∧
-          (0 < ⟪(sym24 F).N 4, V025 (x ∘ pi24)⟫ ∨ LC025Tie (x ∘ pi24) (sym24 F)))))
-
-theorem g10duCore_iff : G10DUCore ↔
-    ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-      CoreRestDomain x F s t → ¬ Minimality.T24.Z0.FacetCellF (sym24 F) → BoxL1a x F → BoxR1a x F →
-      (LC126Fail x F ∨ LC126Tie x F) → (G10DUDisj1 x F ∨ G10DUDisj2 x F) → False :=
-  Iff.rfl
-
-/-- Open cell 1: first disjunct outside the proved cell (`q <= 1` or `d > 1`). -/
-def G10DUOpenCell1 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → ¬ Minimality.T24.Z0.FacetCellF (sym24 F) → BoxL1a x F → BoxR1a x F →
-    (LC126Fail x F ∨ LC126Tie x F) → G10DUDisj1 x F → (Yf x 3 1 ≤ 1 ∨ 1 < Yf x 5 0) →
-    IsRupert (univ.image x) ∨ PatII7w x
-
-/-- Open cell 2: second disjunct outside the proved mirror cell (`r <= 1` or `a > 1`). -/
-def G10DUOpenCell2 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → ¬ Minimality.T24.Z0.FacetCellF (sym24 F) → BoxL1a x F → BoxR1a x F →
-    (LC126Fail x F ∨ LC126Tie x F) → G10DUDisj2 x F → (Yf x 3 2 ≤ 1 ∨ 1 < Yf x 4 0) →
-    IsRupert (univ.image x) ∨ PatII7w (x ∘ pi24)
-
-/-- **Summary.**  On the antecedent of `G10DUCore`, the proved cells give `IsRupert` or pattern II
-(at `x` for the first disjunct, at `x o pi24` for the second); the remaining cells are the Props
-`G10DUOpenCell1`, `G10DUOpenCell2`. -/
-theorem g10du_summary (hC : G10DUCornerL) (h1 : G10DUOpenCell1) (h2 : G10DUOpenCell2)
-    (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hFC : ¬ Minimality.T24.Z0.FacetCellF (sym24 F)) (hL : BoxL1a x F) (hR : BoxR1a x F)
-    (h126 : LC126Fail x F ∨ LC126Tie x F) (hd : G10DUDisj1 x F ∨ G10DUDisj2 x F) :
-    IsRupert (univ.image x) ∨ PatII7w x ∨ PatII7w (x ∘ pi24) := by
-  rcases hd with hd | hd
-  · by_cases hc : 1 < Yf x 3 1 ∧ Yf x 5 0 ≤ 1
-    · rcases cell_w7_star' hC F hCR hL hR hd.2.2.2.2.1 hc.1 hc.2 with h | h
-      · exact Or.inl h
-      · exact Or.inr (Or.inl h)
-    · have hc' : Yf x 3 1 ≤ 1 ∨ 1 < Yf x 5 0 := by
-        by_contra hh; push Not at hh; exact hc ⟨hh.1, hh.2⟩
-      rcases h1 x F s t hCR hFC hL hR h126 hd hc' with h | h
-      · exact Or.inl h
-      · exact Or.inr (Or.inl h)
-  · by_cases hc : 1 < Yf x 3 2 ∧ Yf x 4 0 ≤ 1
-    · rcases cell_w7_star_mirror hC F hCR hL hR hd.2.2.2.2.1 hc.1 hc.2 with h | h
-      · exact Or.inl h
-      · exact Or.inr (Or.inr h)
-    · have hc' : Yf x 3 2 ≤ 1 ∨ 1 < Yf x 4 0 := by
-        by_contra hh; push Not at hh; exact hc ⟨hh.1, hh.2⟩
-      rcases h2 x F s t hCR hFC hL hR h126 hd hc' with h | h
-      · exact Or.inl h
-      · exact Or.inr (Or.inr h)
 
 end Minimality.G10Core3

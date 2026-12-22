@@ -182,29 +182,6 @@ private theorem n7_V025_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-! ### 1. `ChainTailG11` (`A322` Sec. 1 + `A321` Sec. 1(A)) -/
 
-/-- **A322 Sec. 1:** When `O4 * O5 < b * f` and `0 ≤ delta012 x` under `OB1 x`,
-`046` (`F.N 4`) is strictly DOWN at `V025 x`. -/
-public theorem g11_n4_V025_neg_of_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hO : OB1 x) (hC : Minimality.T24.CbarIn x)
-    (hb : 0 < Yf x 4 1) (hf : 0 < Yf x 5 2) (hdel : 0 ≤ delta012 x)
-    (hlt : (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 5 0 + Yf x 5 1 - 1) < Yf x 4 1 * Yf x 5 2) :
-    ⟪F.N 4, V025 x⟫ < 0 := by
-  obtain ⟨hA, hB, _hM22, _hmu⟩ := v012_pos_of_ob1 F hO
-  have hO4 := O4_pos F hC hb
-  have hO5 := O5_pos F hC hf
-  have hk4 : 0 < -F.f 4 (x 1) := neg_pos.mpr (F.neg 4 1 (by decide))
-  rw [n4_V025_eq F hb hf]
-  have h1 : 0 < A025 x * Yf x 4 1 * ((Yf x 5 0 + Yf x 5 1 - 1) + Yf x 5 2) :=
-    mul_pos (mul_pos hA hb) (add_pos hO5 hf)
-  have h2 : 0 < B025 x * (Yf x 4 1 * Yf x 5 2 - (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 5 0 + Yf x 5 1 - 1)) :=
-    mul_pos hB (sub_pos.mpr hlt)
-  have h3 : 0 ≤ (Yf x 4 1 + (Yf x 4 0 + Yf x 4 2 - 1)) * Yf x 5 2 * delta012 x :=
-    mul_nonneg (mul_nonneg (add_pos hb hO4).le hf.le) hdel
-  have hpos : 0 < A025 x * Yf x 4 1 * ((Yf x 5 0 + Yf x 5 1 - 1) + Yf x 5 2) +
-      B025 x * (Yf x 4 1 * Yf x 5 2 - (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 5 0 + Yf x 5 1 - 1)) +
-      (Yf x 4 1 + (Yf x 4 0 + Yf x 4 2 - 1)) * Yf x 5 2 * delta012 x := by linarith
-  exact mul_neg_of_neg_of_pos (neg_lt_zero.mpr (div_pos hk4 hb)) hpos
-
 /-- **A320 / A322 `[G5]` (geometric):** On `CoreRestDomain ∩ BoxL2 ∩ BoxR2`,
 `236` is strictly DOWN at `V025 x` or at `V025 (x ∘ pi24)`. -/
 public theorem g11_236_down {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
@@ -365,69 +342,6 @@ public theorem g11_236_down {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t 
         (Gm x 2 2 + (-Gm x 0 2) - ((-Gm x 0 1) - (-Gm x 1 2))) := hpos'
     have heq' : (Yf x 4 0 + Yf x 4 2 - 1 + Yf x 4 1) = (Yf x 4 0 + Yf x 4 1 + Yf x 4 2 - 1) := by ring
     exact mul_neg_of_neg_of_pos (neg_lt_zero.mpr (div_pos hk7' hp)) (by linarith)
-
-/-- **A321 Sec. 1(A) Unit-Cube Exclusion (3-line coordinate bound):**
-If `a + b < 1` and `d + f < 1` (`0 < b, f` and `0 < s, t`) on `[Quad]`, then `p < 1` automatically. -/
-public theorem unit_cube_p_lt_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (_hb : 0 < Yf x 4 1) (_hf : 0 < Yf x 5 2)
-    (hab : Yf x 4 0 + Yf x 4 1 < 1) (hdf : Yf x 5 0 + Yf x 5 2 < 1) :
-    Yf x 3 0 < 1 := by
-  have ha : Yf x 4 0 < 1 := by linarith
-  have hd : Yf x 5 0 < 1 := by linarith
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have h3 := Minimality.Frame.frame_eq x 1 0 2 6 hE 3
-  have h4 := Minimality.Frame.frame_eq x 1 0 2 6 hE 4
-  have h5 := Minimality.Frame.frame_eq x 1 0 2 6 hE 5
-  have hemb : Minimality.RimCell.emb (frameE x 1 0 2 6) (Yf x 3) =
-      Minimality.RimCell.emb (frameE x 1 0 2 6)
-        ((1 - s - t) • ![1, 0, 0] + s • Yf x 4 + t • Yf x 5) := by
-    have hsub : x 3 - x 1 =
-        (1 - s - t) • (x 0 - x 1) + s • (x 4 - x 1) + t • (x 5 - x 1) := by
-      have hx3' : x 3 - x 1 = (x 0 - x 1) + (x 3 - x 0) := by abel
-      rw [hx3', hx3]; module
-    have h0 : x 0 - x 1 = Minimality.RimCell.emb (frameE x 1 0 2 6) ![1, 0, 0] := by
-      rw [Minimality.TailR0Cells.emb_frameE_eq]; simp
-    have h3' : x 3 - x 1 = Minimality.RimCell.emb (frameE x 1 0 2 6) (Yf x 3) := by
-      rw [sub_eq_iff_eq_add']; simpa [Yf, Minimality.TailR0Cells.emb_frameE_eq] using h3
-    have h4' : x 4 - x 1 = Minimality.RimCell.emb (frameE x 1 0 2 6) (Yf x 4) := by
-      rw [sub_eq_iff_eq_add']; simpa [Yf, Minimality.TailR0Cells.emb_frameE_eq] using h4
-    have h5' : x 5 - x 1 = Minimality.RimCell.emb (frameE x 1 0 2 6) (Yf x 5) := by
-      rw [sub_eq_iff_eq_add']; simpa [Yf, Minimality.TailR0Cells.emb_frameE_eq] using h5
-    rw [← h3', hsub, h0, h4', h5', Minimality.TailR0Cells.emb_frameE_eq,
-      Minimality.TailR0Cells.emb_frameE_eq, Minimality.TailR0Cells.emb_frameE_eq,
-      Minimality.TailR0Cells.emb_frameE_eq]
-    ext i
-    simp only [PiLp.add_apply, PiLp.smul_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    ring
-  have hmul : Matrix.mulVec (frameE x 1 0 2 6) (Yf x 3) =
-      Matrix.mulVec (frameE x 1 0 2 6)
-        ((1 - s - t) • ![1, 0, 0] + s • Yf x 4 + t • Yf x 5) := congrArg WithLp.ofLp hemb
-  have hu : IsUnit (frameE x 1 0 2 6).det := isUnit_iff_ne_zero.2 hE
-  have hinv := congrArg (Matrix.mulVec (frameE x 1 0 2 6)⁻¹) hmul
-  have hvec : Yf x 3 = (1 - s - t) • ![1, 0, 0] + s • Yf x 4 + t • Yf x 5 := by
-    simpa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hu, Matrix.one_mulVec] using hinv
-  have hp_eq : Yf x 3 0 = 1 + s * (Yf x 4 0 - 1) + t * (Yf x 5 0 - 1) := by
-    have h0 := congrFun hvec 0
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero] at h0
-    linarith
-  nlinarith
-
-/-- Residual `ChainTailG11b` (Case `(11b)` `H_5(x6) > 1 ∨ H_4(x2) > 1` and the `O4*O5 < b*f`
-`Quad (D,U)/(U,D)` residual when `G4` and `G5` hit opposite views). -/
-@[expose] public def ChainTailG11b : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t →
-    BoxL2 x F → BoxR2 x F →
-    (LC126Fail x F ∨ LC126Tie x F) →
-    (⟪F.N 7, V025 x⟫ < 0 ∨ ⟪(sym24 F).N 7, V025 (x ∘ pi24)⟫ < 0) →
-    False
-
-public theorem chainTailG11_of_G11b (h11b : ChainTailG11b) : ChainTailG11 := by
-  intro x F s t hCR hL2 hR2 hFail126
-  exact h11b x F s t hCR hL2 hR2 hFail126 (g11_236_down hCR hL2 hR2)
 
 /-! ### 2. `ChainTailG12` (`A322` Sec. 2) -/
 
@@ -622,45 +536,5 @@ public theorem n5_V025_pos_of_delta_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s
   rw [hN5]
   exact mul_pos (neg_pos.mpr (F.neg 5 0 (by decide)))
     (mul_pos hf (by linarith [mul_pos hA_pos ho5]))
-
-/-- Strict negative-`delta` sliver of `ChainGlueG9_126_N5up` (`A320` Flagged Extra 2):
-requires `A * O5 > f * (-δ)` when `delta012 x < 0` (`u02 < u12`), and `A' * O4 > b * (-δ')`
-when `delta012 (x ∘ pi24) < 0` (`u01 < u12`). -/
-@[expose] public def ChainGlueG9_126_N5up_negDelta : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t →
-    BoxL1a x F → BoxR1a x F →
-    (LC126Fail x F ∨ LC126Tie x F) →
-    (delta012 x < 0 → 0 < ⟪F.N 5, V025 x⟫) ∧
-    (delta012 (x ∘ pi24) < 0 → 0 < ⟪(sym24 F).N 5, V025 (x ∘ pi24)⟫)
-
-public theorem chainGlueG9_126_N5up_of_negDelta (hneg : ChainGlueG9_126_N5up_negDelta) :
-    ChainGlueG9_126_N5up := by
-  intro x F s t hCR hL1a hR1a hFail126
-  have hO := hCR.1
-  have hO' : OB1 (x ∘ pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
-  have hs := hCR.2.2.2.2.1
-  have ht := hCR.2.2.2.2.2.1
-  have hx3 := hCR.2.2.2.2.2.2.1
-  have H := Minimality.T24.ResidueRows.facts_of_fac F hs ht hx3
-  have hx3' : (x ∘ pi24) 3 - (x ∘ pi24) 0 =
-      t • ((x ∘ pi24) 4 - (x ∘ pi24) 0) + s • ((x ∘ pi24) 5 - (x ∘ pi24) 0) := by
-    simp only [Function.comp_apply, pi24]
-    change x 3 - x 0 = t • (x 5 - x 0) + s • (x 4 - x 0)
-    rw [hx3]; abel
-  have H' := Minimality.T24.ResidueRows.facts_of_fac (sym24 F) ht hs hx3'
-  have hO5 := O5_pos F hCR.2.1.1.1 H.p52
-  have hO5' : 0 < Yf (x ∘ pi24) 5 0 + Yf (x ∘ pi24) 5 1 - 1 := by
-    have hO4 := O4_pos F hCR.2.1.1.1 H.p41
-    obtain ⟨h50, h51, _⟩ := yf_pi24_swap F 5 4 rfl
-    rw [h50, h51]; exact hO4
-  obtain ⟨hn1, hn2⟩ := hneg x F s t hCR hL1a hR1a hFail126
-  refine ⟨?_, ?_⟩
-  · rcases lt_or_ge (delta012 x) 0 with hlt | hge
-    · exact hn1 hlt
-    · exact n5_V025_pos_of_delta_nonneg F hO hO5 H.p52 hge
-  · rcases lt_or_ge (delta012 (x ∘ pi24)) 0 with hlt | hge
-    · exact hn2 hlt
-    · exact n5_V025_pos_of_delta_nonneg (sym24 F) hO' hO5' H'.p52 hge
 
 end Minimality.ChainTails

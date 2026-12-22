@@ -575,7 +575,6 @@ def ZAS5 : List Step := [
 (1617,[107],[1615,1292,982,1463,820]),
 (1618,[],[1617,1615,1292,1463,984,1600,822])
 ]
-def ZASteps : List Step := ZAS0 ++ ZAS1 ++ ZAS2 ++ ZAS3 ++ ZAS4 ++ ZAS5
 def ZACnf : List Cl := [
 [3,8],
 [5,6],
