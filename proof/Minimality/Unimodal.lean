@@ -4,6 +4,8 @@ public import Mathlib.Analysis.Convex.Caratheodory
 public import Mathlib.Analysis.Convex.Radon
 public import Minimality.FirstOrder
 public import Minimality.Perturb
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.LocallyConvex.Separation
 
 @[expose] public section
 

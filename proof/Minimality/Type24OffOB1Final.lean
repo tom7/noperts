@@ -45,7 +45,7 @@ private theorem k0g1_c1_le_of_h4 (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b
   obtain ⟨-, -, -, -, hb2, -⟩ := k0vb_pos F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5
   subst hg
   by_contra h; push Not at h
-  nlinarith [mul_pos (sub_pos.2 h) hb2]
+  linarith only [mul_pos (sub_pos.2 h) hb2, hA, h, hb2]
 
 end Minimality.T24.K0fc
 
@@ -93,7 +93,7 @@ private theorem k0g1_lcsl (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   · rw [(I 5).2.2]; simp [k0fc_cC]
   · rw [(I 5).2.1]
     have : k0fc_cB b1 b2 q 5 = q := by simp [k0fc_cB]
-    rw [this]; nlinarith
+    rw [this]; nlinarith only [hβ, hq1]
   · intro i hiW h0
     rw [(I i).2.2] at h0
     rw [(I i).2.1]
@@ -103,7 +103,7 @@ private theorem k0g1_lcsl (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
       · exact absurd h hγ.ne'
     have : k0fc_cB b1 b2 q i ≤ 1 := by
       fin_cases i <;> simp [k0fc_cC, k0fc_cB, hg] at h0' hiW ⊢; linarith
-    nlinarith
+    nlinarith only [ht, ht1, hβ, this]
 
 /-- Level Corner Slide Lemma with several level points at the right-angle vertex `x 4` of the K0
 frame, `g = 1`, `c1 = 1`: `x 1` and `x 2` are both level with `J = x 6`; `x 1` is no steeper than
@@ -160,12 +160,12 @@ theorem k0g1_lcsl2 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
       refine ⟨by simp [k0fc_cC, hc1], mul_pos (by simpa [k0fc_cB] using pb1) hβ, ?_⟩
       simp only [k0fc_cA, k0fc_cB]
       simp
-      nlinarith [hk]
+      linarith only [hk]
     · right
       refine ⟨by simp [k0fc_cC, hg], mul_pos (by simpa [k0fc_cB] using pb2) hβ, ?_⟩
       simp only [k0fc_cA, k0fc_cB]
       simp [ha2, hb2]
-      nlinarith [hk]
+      linarith only [hk]
     · left; simp [k0fc_cC, hγ]
     · left; simp [k0fc_cC, hγ]
     · left; simp [k0fc_cC, hγ]
@@ -173,7 +173,7 @@ theorem k0g1_lcsl2 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   · rw [(I 5).2.2]; simp [k0fc_cC]
   · rw [(I 5).2.1]
     have : k0fc_cB b1 b2 q 5 = q := by simp [k0fc_cB]
-    rw [this]; nlinarith
+    rw [this]; nlinarith only [hβ, hq1]
   · intro i hiW h0
     rw [(I i).2.2] at h0
     rw [(I i).2.1]
@@ -184,7 +184,7 @@ theorem k0g1_lcsl2 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     have : k0fc_cB b1 b2 q i ≤ 1 := by
       fin_cases i <;> simp [k0fc_cC, k0fc_cB, hg] at h0' hiW ⊢
       linarith
-    nlinarith
+    nlinarith only [ht, ht1, hβ, this]
 
 private theorem k0f_g1core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}

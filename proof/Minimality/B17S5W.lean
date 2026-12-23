@@ -32,8 +32,8 @@ theorem hst_of_fac (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   rw [z3] at e
   by_contra h
   push Not at h
-  nlinarith [mul_nonneg (sub_nonneg.2 h) (neg_nonneg.2 n0.le), mul_pos hs (neg_pos.2 n4),
-    mul_pos ht (neg_pos.2 n5)]
+  linarith only [mul_nonneg (sub_nonneg.2 h) (neg_nonneg.2 n0.le), mul_pos hs (neg_pos.2 n4),
+    mul_pos ht (neg_pos.2 n5), e, h, n0, hs, n4, ht, n5]
 
 private theorem f2_x6 (F : S0xFac 9 s0x_S24 x) : F.f 2 (x 6) = (o5_of x + 1) * F.f 2 (x 1) := by
   have e5 := b17_frep F 2 5
@@ -61,7 +61,7 @@ theorem m_r_gt (F : S0xFac 9 s0x_S24 x) (h2 : 0 < ⟪F.N 2, x 6 - x 3⟫) :
   rw [y0, y1, y2]
   by_contra hc
   push Not at hc
-  nlinarith [mul_nonneg hk.le (sub_nonneg.2 hc)]
+  linarith only [mul_nonneg hk.le (sub_nonneg.2 hc), h2', hk, hc]
 
 theorem N_lt_Q (F : S0xFac 9 s0x_S24 x) : N17 x < Q17 x := by
   have hM := Minimality.C2CrownA.M_neg F
@@ -113,16 +113,16 @@ theorem h36_of (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < Yf x 3 2)
   rw [hdiff]
   rcases le_or_gt 0 (P17 x) with hP0 | hP0
   · have k : 0 ≤ Yf x 3 0 + Yf x 3 1 - (Yf x 3 2 - 1) * N17 x := by
-      nlinarith [mul_pos hr1 (sub_pos.2 hNQ)]
-    nlinarith [mul_nonneg k hP0, mul_pos hr1 (sub_pos.2 hup)]
+      linarith only [mul_pos hr1 (sub_pos.2 hNQ), hrq, hQ1, hr1, hNQ]
+    linarith only [mul_nonneg k hP0, mul_pos hr1 (sub_pos.2 hup), k, hP0, hr1, hup]
   · have hmr : o5_of x < rho17 x := by
       by_contra hc
       push Not at hc
       have := mul_nonneg (sub_nonneg.2 hc) hzt.le
       rw [hP] at hP0; linarith
     have c : Yf x 3 0 + Yf x 3 1 - (Yf x 3 2 - 1) * rho17 x < 0 := by
-      nlinarith [mul_pos hr1 (sub_pos.2 hmr)]
-    nlinarith [mul_pos hr1 hR, mul_pos_of_neg_of_neg c hP0]
+      linarith only [mul_pos hr1 (sub_pos.2 hmr), hm2, hr1, hmr]
+    linarith only [mul_pos hr1 hR, mul_pos_of_neg_of_neg c hP0, hr1, hR, c, hP0]
 
 
 /-! ## h86 -/
@@ -136,7 +136,7 @@ theorem h86_alg (A B C p q r a b c w m I J : ℝ) (hp : 0 < p) (hq : 0 < q) (hr 
   have hw0 : 0 < w := by
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 h) hp.le]
+    linarith only [mul_nonneg (neg_nonneg.2 h) hp.le, hq, hr, hw, h, hp]
   have bp : 0 < (m + 1) * (r - 1) - p * (1 + w) := by
     have : (m + 1) * (r - 1) - p * (1 + w) = m * (r - 1) - (p + q) := by linear_combination (-1 : ℝ) * hw
     rw [this]; linarith
@@ -144,18 +144,19 @@ theorem h86_alg (A B C p q r a b c w m I J : ℝ) (hp : 0 < p) (hq : 0 < q) (hr 
     linear_combination (m + 1) * e1 + (m + 1) * J * hw
   have hneg : (m + 1) * I + (w * m - 1) * J + 1 + w < 0 := by
     have h1 : p * ((m + 1) * I + (w * m - 1) * J + 1 + w) < 0 := by
-      rw [T1]; nlinarith [mul_pos bp (sub_pos.2 hJ)]
+      rw [T1]; linarith only [mul_pos bp (sub_pos.2 hJ), bp, hJ]
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg hp.le h]
+    linarith only [mul_nonneg hp.le h, h1, hp, h]
   have key : (1 + w) * ((A * m + C) * I + (B * m - C) * J + (A + B)) =
       (A + B) * ((m + 1) * I + (w * m - 1) * J + 1 + w) +
         (-w * (A * m + C) + (B * m - C) + (A + B)) * (J - I) := by ring
   have hJI : 0 < J - I := by
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg hH.le (neg_nonneg.2 h), mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + w) hS,
-      mul_pos hAB (neg_pos.2 hneg)]
+    linarith only [mul_nonneg hH.le (neg_nonneg.2 h),
+      mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + w) hS, mul_pos hAB (neg_pos.2 hneg), hw0, hH, h,
+      hS, hAB, hneg]
   have D1 : (a * q - b * p) * (1 - J) = p * (w * a - b - c + 1) := by
     linear_combination (-a) * hw - a * e1 + p * e2
   have D2 : (a * q - b * p) * (J - I) = (p + q) * (c - 1) - (a + b) * (r - 1) := by
@@ -164,17 +165,19 @@ theorem h86_alg (A B C p q r a b c w m I J : ℝ) (hp : 0 < p) (hq : 0 < q) (hr 
     have h1 : 0 < (a * q - b * p) * (1 - J) := by rw [D1]; exact mul_pos hp hX
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 h) (sub_pos.2 hJ).le]
+    linarith only [mul_nonneg (neg_nonneg.2 h) (sub_pos.2 hJ).le, h1, h, hJ]
   have h2 : 0 < (p + q) * (c - 1) - (a + b) * (r - 1) := by rw [← D2]; exact mul_pos hD hJI
   have hc : 1 < c := by
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ p + q) (sub_nonneg.2 h), mul_pos (by linarith : (0 : ℝ) < a + b)
-      (sub_pos.2 hr)]
+    linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ p + q) (sub_nonneg.2 h),
+      mul_pos (by linarith : (0 : ℝ) < a + b)
+      (sub_pos.2 hr), hp, hq, ha, hb, h2, h, hr]
   refine ⟨hc, ?_⟩
   by_contra h
   push Not at h
-  nlinarith [mul_nonneg (sub_pos.2 hr).le (sub_nonneg.2 h), mul_pos (sub_pos.2 hc) (sub_pos.2 hmr)]
+  linarith only [mul_nonneg (sub_pos.2 hr).le (sub_nonneg.2 h),
+    mul_pos (sub_pos.2 hc) (sub_pos.2 hmr), h2, hr, h, hc, hmr]
 
 
 /-- `n8 . Wn >= 0` gives `1 < c` and `m (c - 1) > a + b` (A17 (86)). -/
@@ -222,7 +225,7 @@ theorem c_m_of_n8 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < Yf x 3 2)
       mul_pos (inv_pos.2 (mul_pos hk hAB)) (mul_pos hk hg)
     by_contra hn
     push Not at hn
-    nlinarith [mul_neg_of_pos_of_neg hc hn]
+    linarith only [mul_neg_of_pos_of_neg hc hn, h8, hc, hn]
   have hH' : 0 < -omega3 x * (A025 x * o5_of x + delta012 x) + (B025 x * o5_of x - delta012 x) +
       (A025 x + B025 x) := by rw [← H025_eq]; exact hH
   have hX := wd4_pos F
@@ -274,8 +277,9 @@ theorem h86_of (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < Yf x 3 2)
       have h2 : 0 < Yf x 4 0 + Yf x 4 1 + Yf x 4 2 - 1 := by linarith
       by_contra hn
       push Not at hn
-      nlinarith [mul_neg_of_pos_of_neg (by linarith : 0 < Yf x 4 2) hn]
-    nlinarith [mul_nonneg k hP0, mul_pos hr1 (sub_pos.2 hup)]
+      linarith only [mul_neg_of_pos_of_neg (by linarith : 0 < Yf x 4 2) hn, hc1, ha, hb, b0,
+        b1, h1, hn]
+    linarith only [mul_nonneg k hP0, mul_pos hr1 (sub_pos.2 hup), k, hP0, hr1, hup]
   · have hmr2 : o5_of x < rho17 x := by
       by_contra hc
       push Not at hc
@@ -304,7 +308,7 @@ theorem wfour_of_ctx {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hCR : CoreRestDomain 
     have hk := yf52_pos' F
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg (mul_nonneg h71.le hk.le) (neg_nonneg.2 hn)]
+    linarith only [mul_nonneg (mul_nonneg h71.le hk.le) (neg_nonneg.2 hn), this, h71, hk, hn]
   exact wfour_closer F hO hCR.2.2.2.2.2.2.1 hCR.2.2.2.2.1 hCR.2.2.2.2.2.1
     (hst_of_fac F hCR.2.2.2.2.2.2.1 hCR.2.2.2.2.1 hCR.2.2.2.2.2.1) hS3 hR hup
     (h36_of F hO hr hmr hR hup) (h86_of F hO hr hmr hH hR hup)

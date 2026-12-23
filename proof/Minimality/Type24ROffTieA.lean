@@ -130,10 +130,10 @@ private theorem tilt_neg6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 :
     rw [this]; linarith
   have h1356' : 0 < oblX0 (xs x (dd x) ε) 3 * oblX2 (xs x (dd x) ε) 5 -
       oblX0 (xs x (dd x) ε) 5 * oblX2 (xs x (dd x) ε) 3 := by
-    rw [o3.1, o3.2.1, o5.1, o5.2.1]; nlinarith
+    rw [o3.1, o3.2.1, o5.1, o5.2.1]; linarith only [h1356]
   have h1456' : 0 < oblX0 (xs x (dd x) ε) 4 * oblX2 (xs x (dd x) ε) 5 -
       oblX0 (xs x (dd x) ε) 5 * oblX2 (xs x (dd x) ε) 4 := by
-    rw [o4.1, o4.2.1, o5.1, o5.2.1]; nlinarith
+    rw [o4.1, o4.2.1, o5.1, o5.2.1]; linarith only [h1456]
   obtain ⟨f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14⟩ :=
     neg6_fronts Fs hω4' hnb' h346' h1356' h1456'
   simp only [e0, e1, e2, e3, e4, e5, e6] at f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14

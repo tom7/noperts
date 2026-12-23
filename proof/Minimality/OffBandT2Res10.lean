@@ -55,13 +55,14 @@ private theorem rim_f4tie {x0 x2 x3 x4 x5 x6 fr : ℝ³} {s t be P Q : ℝ}
   have hA : 0 ≤ t * be * (b - a) := by
     have : ⟪x3, fr⟫ - ⟪x0, fr⟫ = s * a + t * (⟪x2, fr⟫ - ⟪x0, fr⟫) - t * be * (b - a) := by
       rw [e3, e5, hba]; ring
-    nlinarith [mul_nonneg (sub_nonneg.2 ht) hd0, mul_nonneg hs ha0]
+    linarith only [mul_nonneg (sub_nonneg.2 ht) hd0, mul_nonneg hs ha0, c3, this, ht, hd0, hs, ha0]
   have key : Q * (t * be * (b - a)) = t * be * ((P - Q) * a - ⟪fr, fr⟫) := by
     linear_combination (t * be) * hn
   have hQ : 0 < Q := lt_of_lt_of_le hP hPQ
   have hq := mul_nonneg hQ.le hA
   have htb : 0 < t * be := mul_pos (by linarith) hbe
-  nlinarith [mul_nonneg (sub_nonneg.2 hPQ) ha0, mul_pos htb hN, mul_nonneg htb.le (mul_nonneg (sub_nonneg.2 hPQ) ha0)]
+  linarith only [mul_nonneg (sub_nonneg.2 hPQ) ha0, mul_pos htb hN,
+    mul_nonneg htb.le (mul_nonneg (sub_nonneg.2 hPQ) ha0), key, hq, htb, hN, hPQ, ha0]
 
 /-- **(2) B piece on the f4 tie**: `ResB2T` (`h2 = h5 = h6`, depths along `x3 - x4`) with the f4 tie closes. -/
 private theorem lexAny_f4tie_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
@@ -86,7 +87,7 @@ private theorem lexAny_f4tie_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     have n := F.neg 4 2 (by decide)
     have e : F.f 4 (x 3) = t * F.f 4 (x 2) := by rw [← h4]; linarith
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.2 hc) (neg_nonneg.2 n.le)]
+    linarith only [mul_nonneg (sub_nonneg.2 hc) (neg_nonneg.2 n.le), hE, e, hc, n]
   have hUB : ⟪x 5 - x 2, x 3 - x 4⟫ = 0 := by rw [inner_sub_left]; linarith
   -- h6 = h4 and h2 = h4 = h5
   have hbe' : ⟪x 6 - x 4, x 3 - x 4⟫ = 0 := par_perp hpar hbe hUB
@@ -106,7 +107,8 @@ private theorem lexAny_f4tie_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     have hpos : 0 < ⟪x 3 - x 4, x 3 - x 4⟫ :=
       real_inner_self_pos.mpr (sub_ne_zero.2 (hinj.ne (by decide : (3 : Fin 7) ≠ 4)))
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (show 0 ≤ s + t - 1 by linarith) (sub_nonneg.2 hc), hpos, hB2]
+    linarith only [mul_nonneg (show 0 ≤ s + t - 1 by linarith) (sub_nonneg.2 hc), hpos, hB2,
+      hs, ht1, hc]
   have hA := par_A F hpar
   have hPpos : 0 < -F.f 0 (x 6) := neg_pos.2 (F.neg 0 6 (by decide))
   have hfr : frF4 F ≠ 0 := by

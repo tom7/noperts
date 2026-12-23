@@ -51,7 +51,8 @@ private theorem b1tx2dg_st (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have ht := sp4_t_pos F hd
   by_contra hc
   push Not at hc
-  nlinarith [mul_pos ht (neg_pos.mpr n5), mul_nonneg (sub_nonneg.mpr hc) (neg_nonneg.mpr n0.le)]
+  linarith only [mul_pos ht (neg_pos.mpr n5),
+    mul_nonneg (sub_nonneg.mpr hc) (neg_nonneg.mpr n0.le), h, ht, n5, hc, n0]
 
 /-- **Engine, rim `0 3 6 1`, far vertex `1`.**  At a view `u` in the plane of `0345` with the facet signs of
 `u = x4 - x5` and strict unimodal depth data `z0 < z1`, `z3 < z6`. -/
@@ -88,8 +89,8 @@ theorem b1tx2dg_fcv (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hN3 : ⟪F.N 3, u⟫ =
   · intro i j hij
     rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl
     all_goals simp only [r0, r1, r2, r3] at hij ⊢
-    all_goals first | (exfalso; linarith) | (exfalso; apply h03; linarith) |
-      (exfalso; apply h13; linarith) | (exfalso; apply h16; linarith) | (exfalso; apply h06; linarith)
+    all_goals first | (exfalso; linarith only [hij, m1, m2]) | (exfalso; apply h03; linarith only [hij, m1, m2]) |
+      (exfalso; apply h13; linarith only [hij]) | (exfalso; apply h16; linarith only [hij]) | (exfalso; apply h06; linarith only [hij])
   · refine Or.inl (strictUnimodal_four_of_adj _ ?_ ?_ ?_)
     · intro i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp only [a01, a12, a23, a30, r0, r1, r2, r3]
@@ -134,7 +135,7 @@ theorem b1tx2dg_sg7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have hq1 : 1 < q := by
     by_contra hc'
     push Not at hc'
-    nlinarith [mul_le_mul_of_nonneg_right hc' hc.le]
+    linarith only [mul_le_mul_of_nonneg_right hc' hc.le, hcP, hP, hc', hc]
   have n7 : ⟪F.N 7, x 6 - x 2⟫ = 0 := by
     rw [F.inner_sub, F.zero 7 6 (by decide), F.zero 7 2 (by decide)]; ring
   have hB : ⟪F.N 7, x 5 - x 0⟫ = q * ⟪F.N 7, x 4 - x 0⟫ := by
@@ -146,13 +147,13 @@ theorem b1tx2dg_sg7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     rw [hd]; simp only [inner_add_right, real_inner_smul_right]
   have hA : 0 < ⟪F.N 7, x 4 - x 0⟫ := by
     have : (s + t * q) * ⟪F.N 7, x 4 - x 0⟫ = -F.f 7 (x 0) := by rw [← h3, h3', hB]; ring
-    have hpos : 0 < s + t * q := by nlinarith
+    have hpos : 0 < s + t * q := by nlinarith only [hs, ht, hq1]
     by_contra hc'
     push Not at hc'
-    nlinarith [mul_nonneg hpos.le (neg_nonneg.mpr hc')]
+    linarith only [mul_nonneg hpos.le (neg_nonneg.mpr hc'), n70, this, hpos, hc']
   have : ⟪F.N 7, b1tx2dgU x⟫ = ⟪F.N 7, x 4 - x 0⟫ - ⟪F.N 7, x 5 - x 0⟫ := by
     unfold b1tx2dgU; rw [← inner_sub_right]; congr 1; abel
-  rw [this, hB]; nlinarith
+  rw [this, hB]; nlinarith only [hcP, hA, hc, hP]
 
 /-- The affine and tie letters of the diagonal view `u = x4 - x5` on `0345` (spec 11.2 `B1TX2DGLet`).
 SAMPLED: the facet signs `sg0 = -`, `sg1 = +`, `sg5 = -` hold 158 / 158 on the class `not Z1D, f3 x1 < f3 x6`
@@ -266,11 +267,11 @@ theorem b1tx2dg_viewC_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     obtain ⟨⟨hμ0, hμ1⟩, hN0, hN1, hN2, hN3, hN4, hN5, hN6, hN8, hz35⟩ := hq
     set u := b1tx2fc5U x (1 * μ) with hu
     have hN7 : ⟪F.N 7, u⟫ < 0 := by
-      rw [hu, b1tx2fc5_inner', fN7a]; nlinarith
+      rw [hu, b1tx2fc5_inner', fN7a]; nlinarith only [fN7, hμ0]
     have hz50 : ⟪x 5, u⟫ < ⟪x 0, u⟫ := by
       have := b1tx2fc5_z50 hT (1 * μ)
       rw [inner_sub_left] at this
-      nlinarith
+      nlinarith only [this, h1c, hμ0]
     have hz35' : ⟪x 5, u⟫ < ⟪x 3, u⟫ := by
       rw [inner_sub_left] at hz35; linarith
     have n10 := b1tx2fc5_ne l10 p10.1 p10.2
@@ -293,7 +294,7 @@ theorem b1tx2dg_viewC_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
       simp only at hij
       rcases c5 i with rfl | rfl | rfl | rfl | rfl <;> rcases c5 j with rfl | rfl | rfl | rfl | rfl
       all_goals simp only [r0, r1, r2, r3, r4] at hij
-      all_goals first | rfl | (exfalso; linarith) | exact absurd hij n10 | exact absurd hij.symm n10 |
+      all_goals first | rfl | (exfalso; linarith only [hz50, hij, z03]) | exact absurd hij n10 | exact absurd hij.symm n10 |
         exact absurd hij n13 | exact absurd hij.symm n13 | exact absurd hij n16 |
         exact absurd hij.symm n16 | exact absurd hij n63 | exact absurd hij.symm n63 |
         exact absurd hij n60 | exact absurd hij.symm n60 | exact absurd hij n15 |

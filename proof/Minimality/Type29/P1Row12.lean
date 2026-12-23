@@ -88,8 +88,8 @@ private theorem rim036415L (N : NF29 x) {q q2 q3 : ℝ³}
       have t1 := key_tilt m1; have t2 := key_tilt m2; have t3 := key_tilt m3; have t4 := key_tilt m4
       simp at b1 b2 b3 b4 t1 t2 t3 t4
       rcases z36 with z36 | ⟨z36, z36'⟩
-      · linarith
-      · first | linarith | (rcases b1.lt_or_eq with e1 | e1 <;> rcases b2.lt_or_eq with e2 | e2 <;>
+      · linarith only [z64, b4, b3, z36, z03, b1, z51]
+      · first | linarith only [z64, b4, z03, b1, b3, z36, z51] | (rcases b1.lt_or_eq with e1 | e1 <;> rcases b2.lt_or_eq with e2 | e2 <;>
         rcases b3.lt_or_eq with e3 | e3 <;> rcases b4.lt_or_eq with e4 | e4 <;>
         (try have u1 := t1 e1) <;> (try have u2 := t2 e2) <;> (try have u3 := t3 e3) <;>
         (try have u4 := t4 e4) <;> linarith)
@@ -128,28 +128,28 @@ theorem row12_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
   have FZ : ∀ i, ⟪(s0x_fac29 N.facets).N i, x 3 - x 1⟫ = -(N.D ^ 2) * ffp a b h c e k s t 0 0 1 i := by
     intro i; rw [eqZ, inner_neg_right, inner_N_Y L 0 0 1 i]; ring
   have hf0 : 0 < ⟪(s0x_fac29 N.facets).N 0, -(x 5 - x 1)⟫ := by
-    rw [FY 0, ffp_0]; refine mul_pos hD ?_; nlinarith [H.x0F4]
+    rw [FY 0, ffp_0]; refine mul_pos hD ?_; linarith only [H.x0F4]
   have hf1 : ⟪(s0x_fac29 N.facets).N 1, -(x 5 - x 1)⟫ = 0 := by rw [FY 1, ffp_1]; ring
   have hf1' : 0 < ⟪(s0x_fac29 N.facets).N 1, -(x 4 - x 1)⟫ := by
-    rw [FX 1, ffp_1]; refine mul_pos hD ?_; nlinarith [H.hh]
+    rw [FX 1, ffp_1]; refine mul_pos hD ?_; linarith only [H.hh]
   have hf2 : ⟪(s0x_fac29 N.facets).N 2, -(x 5 - x 1)⟫ = 0 := by
-    rw [FY 2, ffp_2]; nlinarith [hq0]
+    rw [FY 2, ffp_2]; nlinarith only [hq0]
   have hf2' : 0 < ⟪(s0x_fac29 N.facets).N 2, -(x 4 - x 1)⟫ := by
-    rw [FX 2, ffp_2]; refine mul_pos hD ?_; nlinarith [hp]
+    rw [FX 2, ffp_2]; refine mul_pos hD ?_; linarith only [hp]
   have hf3 : ⟪(s0x_fac29 N.facets).N 3, -(x 5 - x 1)⟫ < 0 := by
-    rw [FY 3, ffp_3]; refine mul_neg_of_pos_of_neg hD ?_; nlinarith [H.ha]
+    rw [FY 3, ffp_3]; refine mul_neg_of_pos_of_neg hD ?_; linarith only [H.ha]
   have hf4 : 0 < ⟪(s0x_fac29 N.facets).N 4, -(x 5 - x 1)⟫ := by
-    rw [FY 4, ffp_4]; refine mul_pos hD ?_; nlinarith [H.hk]
+    rw [FY 4, ffp_4]; refine mul_pos hD ?_; linarith only [H.hk]
   have hf5 : ⟪(s0x_fac29 N.facets).N 5, -(x 5 - x 1)⟫ = 0 := by rw [FY 5, ffp_5]; ring
   have hf5' : ⟪(s0x_fac29 N.facets).N 5, -(x 4 - x 1)⟫ = 0 := by rw [FX 5, ffp_5]; ring
   have hf5'' : ⟪(s0x_fac29 N.facets).N 5, x 3 - x 1⟫ < 0 := by
-    rw [FZ 5, ffp_5]; nlinarith [hD]
+    rw [FZ 5, ffp_5]; linarith only [hD]
   have hf6 : 0 < ⟪(s0x_fac29 N.facets).N 6, -(x 5 - x 1)⟫ := by
-    rw [FY 6, ffp_6]; refine mul_pos hD ?_; nlinarith [hg]
+    rw [FY 6, ffp_6]; refine mul_pos hD ?_; linarith only [hg]
   have hf7 : 0 < ⟪(s0x_fac29 N.facets).N 7, -(x 5 - x 1)⟫ := by
-    rw [FY 7, ffp_7]; refine mul_pos hD ?_; nlinarith [hsm1]
+    rw [FY 7, ffp_7]; refine mul_pos hD ?_; linarith only [hsm1, hs1]
   have hf8 : ⟪(s0x_fac29 N.facets).N 8, -(x 5 - x 1)⟫ < 0 := by
-    rw [FY 8, ffp_8]; refine mul_neg_of_pos_of_neg hD ?_; nlinarith [H.hs]
+    rw [FY 8, ffp_8]; refine mul_neg_of_pos_of_neg hD ?_; linarith only [H.hs, hs1]
   have hB_eq : x 4 - x 6 = (1 - s) • (x 4 - x 1) - t • (x 5 - x 1) := by
     rw [L.hs, L.ht, N.x1, N.x4, N.x5, N.x6]; simp only [nfP]; module
   have hC_eq : x 5 - x 6 = (-s) • (x 4 - x 1) + (1 - t) • (x 5 - x 1) := by
@@ -172,8 +172,8 @@ theorem row12_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
       rw [hB_eq, hC_eq]; module
     have hd := congrArg (fun v => ⟪x 3 - x 6, v⟫) hSX
     rw [real_inner_smul_right, inner_add_right, real_inner_smul_right, real_inner_smul_right] at hd
-    have h1 : 0 < (1 - t) * ⟪x 3 - x 6, x 4 - x 6⟫ * (-1) := by nlinarith [sub_pos.2 ht1]
-    have h2 : 0 < t * ⟪x 3 - x 6, x 5 - x 6⟫ * (-1) := by nlinarith [H.ht]
+    have h1 : 0 < (1 - t) * ⟪x 3 - x 6, x 4 - x 6⟫ * (-1) := by nlinarith only [sub_pos.2 ht1, ht1, hUB]
+    have h2 : 0 < t * ⟪x 3 - x 6, x 5 - x 6⟫ * (-1) := by nlinarith only [H.ht, hUC]
     have : 0 < (s + t - 1) * ⟪x 3 - x 6, x 4 - x 1⟫ := by linarith
     exact pos_of_mul_pos_right this hS_pos.le
   refine hn (rim036415L N (q := -(x 5 - x 1)) (q2 := -(x 4 - x 1)) (q3 := x 3 - x 1)

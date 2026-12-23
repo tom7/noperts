@@ -22,10 +22,10 @@ theorem Shape09.q3456_of_eq (S : Shape09) (hts : S.tm = S.sm) (had : S.dp < S.am
   set M := S.M57
   set N := S.N57
   set ε := min (M / 4) ((M - S.tm * N) / 2) with hε
-  have hε0 : 0 < ε := lt_min (by positivity) (by linarith)
+  have hε0 : 0 < ε := lt_min (by positivity) (by linarith only [hkey])
   have hε1 : ε ≤ M / 4 := min_le_left _ _
   have hε2 : ε ≤ (M - S.tm * N) / 2 := min_le_right _ _
-  refine ⟨M - 2 * ε, ε, by linarith, hε0, by linarith, ?_⟩
+  refine ⟨M - 2 * ε, ε, by linarith only [hε0, hε1], hε0, by linarith only [hε0, hε1], ?_⟩
   rw [← hts, ← add_div, lt_div_iff₀ htm]
   linarith
 
@@ -64,13 +64,13 @@ theorem Shape09.exists_ds (S : Shape09) (hda : S.am < S.dp) :
   -- `(1 - sp)/kp < tm/hm`
   have key : (1 - S.sp) * S.hm < S.tm * S.kp := by
     have := mul_lt_mul_of_pos_right hda (mul_pos htm hsp')
-    nlinarith
+    nlinarith only [this, e1, hsp', e2, htm]
   refine ⟨((1 - S.sp) / S.kp + S.tm / S.hm) / 2, ?_, ?_⟩
   · have : (1 - S.sp) / S.kp < S.tm / S.hm := by
       rw [div_lt_div_iff₀ hkp hhm]; linarith
     have h3 : S.hm * (S.tm / S.hm) = S.tm := by field_simp
     have h4 : S.hm * ((1 - S.sp) / S.kp) < S.hm * (S.tm / S.hm) := mul_lt_mul_of_pos_left this hhm
-    linarith
+    linarith only [h3, h4]
   · have : (1 - S.sp) / S.kp < S.tm / S.hm := by
       rw [div_lt_div_iff₀ hkp hhm]; linarith
     have h3 : S.kp * ((1 - S.sp) / S.kp) = 1 - S.sp := by field_simp
@@ -119,7 +119,7 @@ private theorem t095_cyc5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : 
     try (first | exact absurd rfl h1 | exact absurd (by decide) h2)
   all_goals
     simp only [ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
-    left; nlinarith
+    left; nlinarith only [a2, a4, a1, a11, a12, a3, a13, a14, roof, a15, a18, H, hkp]
 
 private theorem t095_rest3_5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
@@ -165,7 +165,7 @@ private theorem t095_rest3_5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1
   rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
   · simp only [ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
-    | (left; linarith)
+    | (left; linarith only [a2, a4, roof, H, a15, a18])
     | (right; refine ⟨by ring, by linarith⟩)
 
 private theorem t095_rest4_5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
@@ -213,7 +213,7 @@ private theorem t095_rest4_5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1
   · simp only [ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
     | (left; linarith)
-    | (left; nlinarith)
+    | (left; nlinarith only [hkp, roof, a1, a2, H, a3, a4])
     | (right; refine ⟨by ring, by nlinarith⟩)
 
 private theorem t095_cyc4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
@@ -262,7 +262,7 @@ private theorem t095_cyc4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : 
     try (first | exact absurd rfl h1' | exact absurd (by decide) h2')
   all_goals
     simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
-    left; linarith
+    left; linarith only [a2, a4, a1, a3, roof, H, a11, a13]
 
 private theorem t095_rest1_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
@@ -307,7 +307,7 @@ private theorem t095_rest1_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1
   intro i
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
   · simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
-    left; linarith
+    left; linarith only [a11, a12, a13, a14, roof, H]
 
 private theorem t095_rest3_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
@@ -353,8 +353,8 @@ private theorem t095_rest3_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
   · simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
-    | (left; linarith)
-    | (right; refine ⟨by ring, by linarith⟩)
+    | (left; linarith only [a2, a4, roof, H, a11, a13])
+    | (right; refine ⟨by ring, by linarith only [htm1, c3, h2]⟩)
 
 private theorem t095_rest4_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
@@ -401,7 +401,7 @@ private theorem t095_rest4_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1
   · simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
     | (left; linarith)
-    | (right; refine ⟨by ring, by nlinarith⟩)
+    | (right; refine ⟨by ring, by nlinarith only [htm, h1, htm1, c3]⟩)
 
 
 end T095
@@ -486,7 +486,7 @@ theorem t095_5 (hA : F.a12 < F.a22) (hts : F.S.tm = F.S.sm) (hda : F.S.am < F.S.
       (Or.inr (Or.inr (Or.inl (Or.inl ?_)))) (Or.inl (Or.inl ?_)) (Or.inl (Or.inl ?_))
       (Or.inr (Or.inl (Or.inl ?_))) (Or.inr (Or.inr (Or.inl (Or.inl ?_))))
     · simp only [hzz, hPq, GG, Gf, quint_1, quint_2]
-      linarith [mul_pos (sub_pos.2 htm1) hd2']
+      linarith only [mul_pos (sub_pos.2 htm1) hd2', htm1, hd2']
     · simp only [hzz, hPq, GG, Gf, quint_0, quint_1]
       linarith [mul_pos htm hd2']
     · simp only [hzz, hPq, GG, Gf, quint_1, quint_2]

@@ -17,7 +17,7 @@ it holds by its guard literal.  The prefix of `tie_core` up to the facings and t
 context literals `tieCtxLits`: state and `Z0`, no `tfail`), for the tie split rule (SSplit, family 40 kind 1).  The
 zero facet is one of the disjoint partners AG, BC, DF, DH (TPar's `zero_facet_pair`).
 
-The `lineS` functional of `(t, s)` is read from the table `lsTab` (the vmap's `LS` lines of the type 16 dumps, L16/T0, equal
+The `lineS` functional of `(t, s)` is read from the table `lsTab` (the vmap's `LS` Shape.lines of the type 16 dumps, L16/T0, equal
 in all three classes), checked once against T2's `lsOK` (`lsT_ok`), so the checkers need no `LS` data.
 -/
 
@@ -27,6 +27,8 @@ set_option maxRecDepth 100000
 open scoped RealInnerProductSpace
 open Finset
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H16.SAT.shape
 namespace Minimality.H16T.SAT
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16.SAT
 

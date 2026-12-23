@@ -95,7 +95,7 @@ theorem quad_hidden {v a c b m x u : ℝ³} {s δ : ℝ} (hs0 : 0 < s) (hs1 : s 
       have hα : det3 A X u < det3 A C u := by
         by_contra hc
         push Not at hc
-        nlinarith
+        linarith only [h2, s1, hc]
       have hM : ∀ Y : ℝ³, det3 (m - v) Y u = s * det3 A Y u := by
         intro Y; rw [hmeq]
         simp only [A, det3_expand, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply,
@@ -110,12 +110,12 @@ theorem quad_hidden {v a c b m x u : ℝ³} {s δ : ℝ} (hs0 : 0 < s) (hs1 : s 
             det3 C B u - det3 C (m - v) u - det3 (m - v) B u := by
           simp only [C, B, det3_expand, PiLp.sub_apply]; ring
         rw [this, hM, hM', hCA]
-        nlinarith [mul_pos (sub_pos.mpr hs1) q3, mul_pos hs0 q2]
+        linarith only [mul_pos (sub_pos.mpr hs1) q3, mul_pos hs0 q2, hs1, q3, hs0, q2]
       · have : det3 (c - m) (x - m) u =
             det3 C X u - det3 C (m - v) u - det3 (m - v) X u := by
           simp only [C, X, det3_expand, PiLp.sub_apply]; ring
         rw [this, hM, hM', hCA, s1]
-        nlinarith [mul_pos hs0 (sub_pos.mpr hα)]
+        linarith only [mul_pos hs0 (sub_pos.mpr hα), hs0, hα]
       · have : det3 (m - b) (x - b) u =
             det3 (m - v) X u - det3 (m - v) B u - det3 B X u := by
           simp only [B, X, det3_expand, PiLp.sub_apply]; ring
@@ -277,10 +277,10 @@ theorem isRupert_classD (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : 
   rotate_left
   · rw [hζ, hζ, hζ, hmeq]
     simp only [inner_add_left, inner_sub_left, real_inner_smul_left]
-    nlinarith [mul_pos (neg_pos.mpr hδh) huu]
+    linarith only [mul_pos (neg_pos.mpr hδh) huu, hδh, huu]
   · rw [hζ, hζ, hw]
     simp only [inner_add_left, real_inner_smul_left]
-    nlinarith [mul_pos (mul_self_pos.mpr hh) huu]
+    linarith only [mul_pos (mul_self_pos.mpr hh) huu, huu]
   · simp only [hζ]; exact nws4_quad_scale (neg_ne_zero.mpr hh) hz
   · intro hc
     apply hKw

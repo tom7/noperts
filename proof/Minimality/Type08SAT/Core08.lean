@@ -16,8 +16,12 @@ clause (six `T` atoms, both signs) as "one of the six products of `PrismAt` is n
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21 Minimality.H29.SAT
+open Minimality Minimality.H21
+-- `Type29SAT.Mir` brings in type 29's own semantics; the names meant here are those of the shared bridge.
+open Minimality.H29.SAT hiding Geo Geo.dv EA EB rho inn3
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08.SAT
 open Minimality.H16T.SAT Minimality.H08T.SAT Minimality.H08K.SAT
 

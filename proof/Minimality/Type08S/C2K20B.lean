@@ -174,29 +174,29 @@ theorem k20_truncPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsC
     · -- both edges in `B⁺`
       refine (k20_cert_flat V v ω τ (hVb _) (hVb _) hE (hbot j j h2) (hbm h1)).and ?_
       refine k20_cert_hidden V v ω τ (hVb _) (hmemb' _) (hVb _) hE ?_ ?_
-      · nlinarith
-      · nlinarith
+      · nlinarith only [hzj, h1]
+      · nlinarith only [hzj, h2]
     · -- `X`: the maximum of `⟪m, ·⟫`
       have hj := hX j h1 h2
       refine (k20_cert_up V v ω τ (hVb _) (hmemt' _) ?_ ?_ (hbm h1)).and
         (k20_cert_down V v ω τ (hmemb' _) (hVt _) ?_ (htop j j h2) ?_)
-      · rw [hrev]; nlinarith
+      · rw [hrev]; nlinarith only [hzj, h1]
       · rw [hj, ← hXdef]; exact mul_pos (hzp a) (hνX 0)
-      · nlinarith
+      · nlinarith only [hzj, h2]
       · rw [hj, ← hXdef]; linarith [mul_pos (hzp a) (hνX (hz a))]
     · -- `Y`: the minimum of `⟪m, ·⟫`
       have hj := hY j h1 h2
       refine (k20_cert_down V v ω τ (hmemt' _) (hVb _) ?_ (hbot j j h2) ?_).and
         (k20_cert_up V v ω τ (hVt _) (hmemb' _) ?_ ?_ (htm h1))
-      · nlinarith
+      · nlinarith only [hzj, h2]
       · rw [hj, ← hYdef]; linarith [mul_pos (hzp b) (neg_pos.2 (hνY 0))]
-      · rw [hrev]; nlinarith
+      · rw [hrev]; nlinarith only [hzj, h1]
       · rw [hj, ← hYdef]; linarith [mul_pos (hzp b) (neg_pos.2 (hνY (hz b)))]
     · -- both edges in `B⁻`
       refine (k20_cert_hidden V v ω τ (hVt _) (hmemt' _) (hVt _) hE ?_ ?_).and
         (k20_cert_flat V v ω τ (hVt _) (hVt _) hE (htop j j h2) (htm h1))
-      · nlinarith
-      · nlinarith
+      · nlinarith only [hzj, h1]
+      · nlinarith only [hzj, h2]
   obtain ⟨ε, hε, hεy⟩ := ((eventually_all.2 key).and (hexl κ)).exists
   refine isRupert_of_tiltCert _ (ez + ε • liftPt v 0) ?_ ω τ fun x hx => ?_
   · intro h0

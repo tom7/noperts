@@ -68,7 +68,7 @@ theorem R_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) :
     have : 0 ≤ c - a := by
       rw [e, e2, e3]
       apply mul_nonneg hp.le
-      nlinarith [hmr]
+      linarith only [hmr]
     linarith
   have hb0 : b ≤ 0 := by
     have e : b = Yf x 3 0 * (⟪x 0 - x 1, x 2 - x 1⟫ + omega3 x * ⟪x 6 - x 1, x 2 - x 1⟫) := by
@@ -77,8 +77,8 @@ theorem R_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) :
     have c2 := hO.2.2
     rw [real_inner_comm] at c2
     rw [e]
-    exact mul_nonpos_of_nonneg_of_nonpos hp.le (by nlinarith [mul_nonneg hw.le (neg_nonneg.2 c2)])
-  have ha0 : 0 ≤ a := by nlinarith [mul_nonneg hw.le (neg_nonneg.2 hb0)]
+    exact mul_nonpos_of_nonneg_of_nonpos hp.le (by linarith only [mul_nonneg hw.le (neg_nonneg.2 c2), c1, hw, c2])
+  have ha0 : 0 ≤ a := by linarith only [mul_nonneg hw.le (neg_nonneg.2 hb0), hRH', hw, hb0]
   exact ⟨ha0, hca, hc0, hb0⟩
 
 theorem pg_coords (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) :
@@ -133,11 +133,11 @@ theorem mR_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) :
   have key : e * ((a - 1) * α + b * β + c * γ) =
       (e * (a - 1) - b * (d - 1)) * α + (e * c - f * b) * γ := by
     linear_combination b * hNR
-  have hK1 : 0 < (e * (a - 1) - b * (d - 1)) + (e * c - f * b) := by nlinarith
+  have hK1 : 0 < (e * (a - 1) - b * (d - 1)) + (e * c - f * b) := by linarith only [hK12]
   have hpos : 0 < (e * (a - 1) - b * (d - 1)) * α + (e * c - f * b) * γ := by
     rcases le_total 0 (e * (a - 1) - b * (d - 1)) with h | h
-    · nlinarith [mul_nonneg h ha0, mul_pos (show 0 < e * c - f * b by nlinarith) hc0]
-    · nlinarith [mul_nonneg (neg_nonneg.2 h) (sub_nonneg.2 hca), mul_pos hK1 hc0]
+    · linarith only [mul_nonneg h ha0, mul_pos (show 0 < e * c - f * b by nlinarith) hc0, hK2, h, ha0, hc0]
+    · linarith only [mul_nonneg (neg_nonneg.2 h) (sub_nonneg.2 hca), mul_pos hK1 hc0, h, hca, hK1, hc0]
   rw [← key] at hpos
   exact pos_of_mul_pos_right hpos he.le
 
@@ -171,7 +171,7 @@ theorem pgMT : PgYuP.PgMT := by
     rw [← inner_sub_right, show (x 0 - x 1) + omega3 x • (x 2 - x 1) - ((x 0 - x 1) + omega3 x • (x 6 - x 1))
       = omega3 x • (x 2 - x 6) by module, real_inner_smul_right]
   by_contra hn; push Not at hn
-  nlinarith [mul_nonneg hw.le hn]
+  linarith only [mul_nonneg hw.le hn, hP', hP, e, hw, hn]
 
 /-! ## (3) `y.u = 0 -> Orth235` -/
 
@@ -223,7 +223,7 @@ theorem orth_of_yu0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
   rw [hκ, real_inner_smul_right] at hneg
   have hκ0 : κ < 0 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hc hn3.le]
+    linarith only [mul_nonneg hc hn3.le, hneg, hc, hn3]
   have hQ : F.N 3 = (-κ)⁻¹ • (x 5 - x 2) := by
     have e : x 5 - x 2 = (-κ) • F.N 3 := by
       rw [show x 5 - x 2 = -(x 2 - x 5) by abel, hκ]; module

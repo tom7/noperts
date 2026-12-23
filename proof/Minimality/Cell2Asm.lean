@@ -78,7 +78,7 @@ private theorem pd_b (F : S0xFac 9 s0x_S24 x) (ho : 0 < omega3 x) :
         omega3 x ^ 2 * (C2E9.cG00 x * C2E9.cG11 x - C2E9.ch01 x ^ 2) := by ring
   have h1 : 0 < C2E9.cG00 x * (C2E9.cG00 x - omega3 x * C2E9.ch01 x +
       omega3 x * (omega3 x * C2E9.cG11 x - C2E9.ch01 x)) := by
-    rw [e]; nlinarith [sq_nonneg (C2E9.cG00 x - omega3 x * C2E9.ch01 x), mul_pos (pow_pos ho 2) hC]
+    rw [e]; linarith only [sq_nonneg (C2E9.cG00 x - omega3 x * C2E9.ch01 x), mul_pos (pow_pos ho 2) hC, ho, hC]
   by_contra hn; push Not at hn
   nlinarith [mul_nonpos_of_nonneg_of_nonpos hg.le hn]
 
@@ -104,7 +104,7 @@ theorem c_lt_r_of_k1 (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ < 0)
     rw [K1Switch.inner_W0, F.zero 3 0 (by decide), F.zero 3 4 (by decide), F.zero 3 5 (by decide)]; ring
   have s4 : ⟪F.N 4, K1Switch.W0 x⟫ < 0 := by
     rw [K1Switch.inner_W0, F.zero 4 0 (by decide), F.zero 4 4 (by decide)]
-    nlinarith [mul_pos hc (neg_pos.2 (F.neg 4 5 (by decide)))]
+    linarith only [mul_pos hc (neg_pos.2 (F.neg 4 5 (by decide))), hc]
   have s7 : ⟪F.N 7, K1Switch.W0 x⟫ < 0 := by
     have e : ⟪F.N 7, K1Switch.W0 x⟫ = F.f 7 (x 1) *
         ((oblX6 x 4 * (oblX0 x 5 - 1) - oblX6 x 5 * (oblX0 x 4 - 1)) * omega3 x -
@@ -118,7 +118,8 @@ theorem c_lt_r_of_k1 (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ < 0)
       rw [K1Switch.inner_W0, F.zero 8 4 (by decide), hr]; linear_combination (-oblX6 x 4) * d8
     have n0 := F.neg 8 0 (by decide)
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (neg_pos.2 n0).le (sub_nonneg.2 hcr), mul_pos ht (neg_pos.2 h)]
+    linarith only [mul_nonneg (neg_pos.2 n0).le (sub_nonneg.2 hcr), mul_pos ht (neg_pos.2 h), e,
+      n0, hcr, ht, h]
   have d6 : ∀ u : Fin 9, ⟪F.N u, x 6 - x 0⟫ = F.f u (x 6) - F.f u (x 0) := fun u => (F.hN u _ _).symm
   obtain ⟨w, hw⟩ := K1Switch.exists_cellAt_tilt F {8} {3, 4, 7} (K1Switch.W0 x) (x 6 - x 0)
     (fun u hu => by
@@ -153,20 +154,21 @@ private theorem cle_core {p q r a b c f1 f2 f6 Z0 Z2 Z6 o : ℝ}
       -(c * q - b * r) * ((-f1) * Z2 - (f2 - f1) * Z0) := by
     linear_combination (-(r * Z0)) * e4 + (c * Z0) * e3
   have hL : 0 ≤ r * (a * Z0 + b * Z2 + c * Z6 - Z0) - c * (p * Z0 + q * Z2 + r * Z6 - Z0) := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hcr) (sub_nonneg.2 h04), mul_nonneg hc.le (sub_nonneg.2 h34)]
+    linarith only [mul_nonneg (sub_nonneg.2 hcr) (sub_nonneg.2 h04),
+      mul_nonneg hc.le (sub_nonneg.2 h34), hcr, h04, hc, h34]
   have hU : 0 < (-f1) * Z2 - (f2 - f1) * Z0 := by
     rcases lt_or_ge 0 Z0 with hz | hz
     · have e : (-f1) * Z2 - (f2 - f1) * Z0 = (-f1) * (Z2 - Z0) + (-f2) * Z0 := by ring
-      rw [e]; nlinarith [mul_nonneg (neg_pos.2 hf1).le (sub_nonneg.2 h02), mul_pos (neg_pos.2 hf2) hz]
+      rw [e]; linarith only [mul_nonneg (neg_pos.2 hf1).le (sub_nonneg.2 h02), mul_pos (neg_pos.2 hf2) hz, hf1, h02, hf2, hz]
     · have e : o * ((-f1) * Z2 - (f2 - f1) * Z0) = (-f1) * (Z0 + o * Z2) - (-f1 + o * (f2 - f1)) * Z0 := by
         ring
       have : 0 < o * ((-f1) * Z2 - (f2 - f1) * Z0) := by
-        rw [e]; nlinarith [mul_pos (neg_pos.2 hf1) hpd, mul_nonneg hk (neg_nonneg.2 hz)]
+        rw [e]; linarith only [mul_pos (neg_pos.2 hf1) hpd, mul_nonneg hk (neg_nonneg.2 hz), hf1, hpd, hk, hz]
       by_contra hn; push Not at hn
-      nlinarith [mul_nonpos_of_nonneg_of_nonpos ho.le hn]
+      linarith only [mul_nonpos_of_nonneg_of_nonpos ho.le hn, this, ho, hn]
   have h1 := mul_nonneg (neg_pos.2 hf1).le hL
   rw [key] at h1
-  nlinarith [mul_pos hP hU]
+  linarith only [mul_pos hP hU, h1, hP, hU]
 
 /-- **Crown B is impossible when `c <= r`** (Astra A7 sec. 2: `r A - c v = -P U`, `P = c q - b r > 0`,
 `U > 0`); needs only `ω3 > 0` and `k >= 0` (no `q < 1`, no `z0 > z1`, no OB1). -/
@@ -186,7 +188,7 @@ theorem crownB_false_cle (F : S0xFac 9 s0x_S24 x) (ho : 0 < omega3 x) (hk : 0 �
   have d4 := C2E9.depth_rel F (C2E9.bE9 x) 4
   exact cle_core (Z0 := ⟪x 0, C2E9.bE9 x⟫ - ⟪x 1, C2E9.bE9 x⟫) (Z2 := ⟪x 2, C2E9.bE9 x⟫ - ⟪x 1, C2E9.bE9 x⟫)
     (Z6 := ⟪x 6, C2E9.bE9 x⟫ - ⟪x 1, C2E9.bE9 x⟫) e3 e4 (F.neg 3 1 (by decide)) (F.neg 3 2 (by decide)) ho (by rw [← hk']; exact hk)
-    (pd_b F ho) (Minimality.VV03.t_pos F) hc hcr (by linarith) (by linarith) (by linarith)
+    (pd_b F ho) (Minimality.VV03.t_pos F) hc hcr (by linarith only [h02, h04, d4, h34, d3]) (by linarith only [h02, h04, d4, h34, d3]) (by linarith only [h02, h04, d4, h34, d3])
 
 /-- `crownB_false_y9` with `q <= 1` (the proof only needs `c (1 - q) + b r > 0`). -/
 theorem crownB_false_y9' (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1)
@@ -208,7 +210,7 @@ theorem crownB_false_y9' (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1)
   have hM : oblX6 x 3 * (oblX0 x 4 + oblX2 x 4 - 1) - oblX6 x 4 * (oblX0 x 3 + oblX2 x 3 - 1) < 0 := by
     have e := C2E9.algM _ _ _ _ _ _ _ _ _ hcop
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg hv.le hn, mul_neg_of_pos_of_neg ht hK]
+    linarith only [mul_nonneg hv.le hn, mul_neg_of_pos_of_neg ht hK, e, hv, hn, ht, hK]
   have d3 := C2E9.depth_rel F (C2E9.bE9 x) 3
   have d4 := C2E9.depth_rel F (C2E9.bE9 x) 4
   have id := C2E9.crownB_identity (oblX0 x 3) (oblX2 x 3) (oblX6 x 3) (oblX0 x 4) (oblX2 x 4) (oblX6 x 4)
@@ -217,12 +219,12 @@ theorem crownB_false_y9' (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1)
     (⟪x 4, C2E9.bE9 x⟫ - ⟪x 1, C2E9.bE9 x⟫) (⟪x 6, C2E9.bE9 x⟫ - ⟪x 1, C2E9.bE9 x⟫) d3 d4
   have y3 : 0 < oblX6 x 4 * oblX2 x 3 - oblX2 x 4 * oblX6 x 3 := ht
   have y4 : 0 < oblX6 x 4 * (1 - oblX2 x 3) + oblX2 x 4 * oblX6 x 3 := by
-    nlinarith [mul_nonneg hc.le (sub_nonneg.2 hq), mul_pos hb hr]
+    linarith only [mul_nonneg hc.le (sub_nonneg.2 hq), mul_pos hb hr, hc, hq, hb, hr]
   have s1 := mul_nonneg y3.le (sub_nonneg.2 h32)
   have s2 := mul_nonneg y4.le (sub_nonneg.2 h34)
   have s3 := mul_nonneg hy (sub_nonneg.2 h04)
   have s4 := mul_neg_of_neg_of_pos hM hz0
-  nlinarith
+  linarith only [id, s1, s2, s3, s4]
 
 /-! ### Crown A -/
 
@@ -346,7 +348,8 @@ private theorem cell2_ctx (hRes : Cell2Residue) {F : S0xFac 9 s0x_S24 x} {s t : 
         · exact h
         · exfalso
           rw [h] at hy hbq
-          nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ oblX6 x 3) (sub_nonneg.2 hbq)]
+          linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ oblX6 x 3) (sub_nonneg.2 hbq),
+            hr, y32, hy, hbq]
       by_cases h1b : oblX2 x 4 < oblX2 x 3 ∧ oblX0 x 4 * (1 - oblX2 x 3) < oblX0 x 3 * (1 - oblX2 x 4)
       · exact (C2E9.crownB_false_1b F hy.le h1b.1 hq1 h1b.2 hz0' (sub_nonpos.2 hz6) hBc).elim
       · exact hRes.2.2.2.2 x F s t C hk hBc hcr hz0 hy h1b

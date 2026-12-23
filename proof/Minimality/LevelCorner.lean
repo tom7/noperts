@@ -233,12 +233,12 @@ private theorem level_core_param {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fi
     · filter_upwards [row_A L H (x i) hL hH h0 (hQ i).1 (hQ i).2 hA] with s hs
       exact Or.inr ⟨x c, mem c, x J, mem J, x M, mem M, by rw [hc, hJ, hM]; exact hs⟩
     rcases (hQ i).1.lt_or_eq with hx | hx
-    · have hy : 0 < x i 2 := by nlinarith [mul_pos hH (sub_pos.2 hiL)]
+    · have hy : 0 < x i 2 := by nlinarith only [mul_pos hH (sub_pos.2 hiL), hB, hH, hiL, hL]
       filter_upwards [row_D L e A t1 Tm (x i) hL h0 hx hiL hy] with s hs
       exact Or.inl ⟨x J, mem J, x c, mem c, by rw [hc, hJ]; exact hs⟩
     · have hy : x i 2 = H := by
         refine le_antisymm (hWu i hiW hx.symm) ?_
-        rw [← hx] at hB; nlinarith
+        rw [← hx] at hB; nlinarith only [hB, hL]
       filter_upwards [row_T L H (x i) (x W) hL hH h0 hx.symm hy hW1 hW2] with s hs
       exact Or.inr ⟨x J, mem J, x W, mem W, x M, mem M, by rw [hJ, hM]; exact hs⟩
   filter_upwards [Filter.eventually_all.2 hrow] with s hs
@@ -273,15 +273,15 @@ private theorem exists_window (h0 y0 h1 y1 H : ℝ) (hh0 : 0 < h0) (hy0 : 0 < y0
       have key : e * (y0 * (y1 - H)) * (1 - (y1 * h0 - y0 * h1)) =
           h0 * h1 * (h1 * y0 - h0 * (y1 - H)) := by
         rw [he_def, mul_assoc, div_mul_cancel₀ _ (mul_pos hZ h1Y).ne']
-      nlinarith [mul_pos he0 hZ]
+      linarith only [mul_pos he0 hZ, key, he0, hZ]
   have ha1 : 0 < h0 * y0 := mul_pos hh0 hy0
   have ha2 : 0 < h1 * (y1 - H) := mul_pos hh1 hd0
   have hlt : -(h1 ^ 2 + e * y1 * (y1 - H)) / (h1 * (y1 - H)) < -(h0 ^ 2 + e * y0 ^ 2) / (h0 * y0) := by
-    rw [div_lt_div_iff₀ ha2 ha1]; nlinarith [hkey]
+    rw [div_lt_div_iff₀ ha2 ha1]; linarith only [hkey]
   obtain ⟨A, hA1, hA2⟩ := exists_between hlt
   have hA1' := (div_lt_iff₀ ha2).1 hA1
   have hA2' := (lt_div_iff₀ ha1).1 hA2
-  exact ⟨e, A, he, by nlinarith, by nlinarith⟩
+  exact ⟨e, A, he, by linarith only [hA2', hA1'], by linarith only [hA2', hA1']⟩
 
 /-- **Level Corner Slide Lemma, normal form.**  The corner `c = 0`, `J = (0, L, 0)`,
 `M = (0, 0, H)`; every point in the octant (`x₁, x₂ ≥ 0`); (T) every point other than `c, J, M`
@@ -399,10 +399,10 @@ theorem level_corner_euclid {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) 
       simp only [hd, pt_one]
       have := hNj i hi hi'
       rw [hee] at this
-      rw [inv_mul_lt_iff₀ hL]; nlinarith
+      rw [inv_mul_lt_iff₀ hL]; linarith only [this]
     · simp only [hd, pt_one, hWe, mul_zero]
     · simp only [hd, pt_two]
-      rw [lt_inv_mul_iff₀ hH]; nlinarith
+      rw [lt_inv_mul_iff₀ hH]; linarith only [hWf, hff]
     · intro i hi h0
       simp only [hd, pt_one, pt_two] at h0 ⊢
       have h0' : ⟪x i - x c, e⟫ = 0 := by
@@ -411,7 +411,7 @@ theorem level_corner_euclid {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) 
         · exact h
       have := hWu i hi h0'
       rw [hff] at this
-      rw [inv_mul_le_iff₀ hH]; nlinarith
+      rw [inv_mul_le_iff₀ hH]; linarith only [this]
   apply isRupert_of_frame_image (univ.image x) (v := x c) hFr
   rw [Finset.image_image]
   convert hcR using 2

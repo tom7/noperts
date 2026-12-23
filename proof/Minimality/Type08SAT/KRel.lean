@@ -23,6 +23,8 @@ open Minimality Minimality.H21
 
 open Minimality.H29.SAT
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08.SAT
 
 /-- The Gram identity behind the quad relation. -/

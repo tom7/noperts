@@ -56,16 +56,16 @@ private theorem j64h_alg {A B a1 b1 a2 b2 ae be L0 L1 : ℝ} (hA : 0 < A) (hB : 
   have hAB : 0 < A * B := mul_pos hA hB
   have hmm : 0 < B * (A * be) ^ 2 + A * (B * ae) ^ 2 := by positivity
   have dm1 : 0 < A * B * (be * a1 - ae * b1) :=
-    mul_pos hAB (by nlinarith [mul_pos hbe ha1, mul_pos (neg_pos.mpr hae) hb1])
+    mul_pos hAB (by linarith only [mul_pos hbe ha1, mul_pos (neg_pos.mpr hae) hb1, hbe, ha1, hae, hb1])
   have dm2 : 0 < A * B * (be * a2 - ae * b2) :=
-    mul_pos hAB (by nlinarith [mul_pos hbe ha2, mul_pos (neg_pos.mpr hae) hb2])
+    mul_pos hAB (by linarith only [mul_pos hbe ha2, mul_pos (neg_pos.mpr hae) hb2, hbe, ha2, hae, hb2])
   have i1 : (B * (A * be) ^ 2 + A * (B * ae) ^ 2) * (a1 * b2 - b1 * a2) =
       A * B * (be * a1 - ae * b1) * (B * a2 * ae + A * b2 * be) -
         (B * a1 * ae + A * b1 * be) * (A * B * (be * a2 - ae * b2)) := by ring
   have e0 : 0 ≤ a1 * b2 - b1 * a2 := by
     have : 0 ≤ (B * (A * be) ^ 2 + A * (B * ae) ^ 2) * (a1 * b2 - b1 * a2) := by
       rw [i1]; linarith [mul_nonneg dm1.le h26, mul_nonneg (neg_nonneg.mpr h16) dm2.le]
-    by_contra hn; push Not at hn; nlinarith [mul_neg_of_pos_of_neg hmm hn]
+    by_contra hn; push Not at hn; linarith only [mul_neg_of_pos_of_neg hmm hn, this, hmm, hn]
   have hnr : B * (a2 - a1) * L0 + A * (b2 - b1) * L1 = 0 := by linarith
   have hnn : 0 < B * L0 ^ 2 + A * L1 ^ 2 := by positivity
   have i2 : (B * L0 ^ 2 + A * L1 ^ 2) * (a1 * b2 - b1 * a2) =
@@ -80,7 +80,7 @@ private theorem j64h_alg {A B a1 b1 a2 b2 ae be L0 L1 : ℝ} (hA : 0 < A) (hB : 
     rcases le_or_gt L1 0 with hl | hl
     · linarith [mul_pos hL0 hb2, mul_nonneg (neg_nonneg.mpr hl) ha2.le]
     · have dmn : 0 < A * B * (be * L0 - ae * L1) :=
-        mul_pos hAB (by nlinarith [mul_pos hbe hL0, mul_pos (neg_pos.mpr hae) hl])
+        mul_pos hAB (by linarith only [mul_pos hbe hL0, mul_pos (neg_pos.mpr hae) hl, hbe, hL0, hae, hl])
       have i4 : (B * (A * be) ^ 2 + A * (B * ae) ^ 2) * (L0 * b2 - L1 * a2) =
           A * B * (be * L0 - ae * L1) * (B * a2 * ae + A * b2 * be) -
             (B * ae * L0 + A * be * L1) * (A * B * (be * a2 - ae * b2)) := by ring
@@ -100,7 +100,7 @@ private theorem j64h_alg {A B a1 b1 a2 b2 ae be L0 L1 : ℝ} (hA : 0 < A) (hB : 
           (B * (a2 - a1) * L0 + A * (b2 - b1) * L1) ^ 2 + A * B * (L0 * (b2 - b1) - L1 * (a2 - a1)) ^ 2 := by
         ring
       rw [hnr, hz] at i5
-      nlinarith [mul_pos hnn hr0]
+      linarith only [mul_pos hnn hr0, i5, hnn, hr0]
   have i6 : (B * L0 ^ 2 + A * L1 ^ 2) * ((B * a1 * L0 + A * b1 * L1) * (B * (a2 - a1) * a2 + A * (b2 - b1) * b2)) =
       (B * L0 ^ 2 + A * L1 ^ 2) * (A * B * (L0 * b2 - L1 * a2) * (a1 * b2 - b1 * a2)) := by
     linear_combination (B * a1 * L0 + A * b1 * L1) * i3 - (A * B * (L0 * b2 - L1 * a2)) * i2
@@ -156,15 +156,19 @@ theorem j64h_pos (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5
     have n8' : ⟪F.N 8, x 0 - x 4⟫ < 0 := by
       rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_right]; linarith
     by_contra hn; push Not at hn
-    nlinarith [mul_neg_of_pos_of_neg hAB h, mul_nonneg_of_nonpos_of_nonpos (mul_nonpos_of_nonneg_of_nonpos hB.le hn)
-      n8'.le]
+    linarith only [mul_neg_of_pos_of_neg hAB h,
+      mul_nonneg_of_nonpos_of_nonpos (mul_nonpos_of_nonneg_of_nonpos hB.le hn)
+      n8'.le, e, hAB,
+      h, hB, hn, n8']
   · intro h
     have e := j64h_dec F ha4 ha5 hra hw (F.N 4)
     rw [j64g_z F (t := 4) (a := 0) (b := 4) (by decide) (by decide), mul_zero, zero_add] at e
     have n4 := j64g_dn F (t := 4) (a := 3) (b := 4) (by decide) (by decide)
     by_contra hn; push Not at hn
-    nlinarith [mul_neg_of_pos_of_neg hAB h, mul_nonneg_of_nonpos_of_nonpos (mul_nonpos_of_nonneg_of_nonpos hA.le hn)
-      n4.le]
+    linarith only [mul_neg_of_pos_of_neg hAB h,
+      mul_nonneg_of_nonpos_of_nonpos (mul_nonpos_of_nonneg_of_nonpos hA.le hn)
+      n4.le, e, hAB,
+      h, hA, hn, n4]
 
 /-- The bottom-face differences are `⊥ N126`. -/
 theorem j64h_n5b (F : S0xFac 9 s0x_S24 x) {a b : Fin 7} (ha : a ∈ s0x_S24 5) (hb : b ∈ s0x_S24 5) :
@@ -236,7 +240,7 @@ private theorem j64h_12 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : ob
   have hb2 := p2.2 (j64g_dn F (t := 4) (a := 2) (b := 6) (by decide) (by decide))
   have hbe := pe.2 (j64g_dn F (t := 4) (a := 5) (b := 0) (by decide) (by decide))
   have hae : ⟪x 5 - x 0, x 0 - x 4⟫ < 0 := by
-    rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_right, real_inner_comm]; linarith
+    rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_right, real_inner_comm]; linarith only [hc]
   have hL0 := j64g_up F (t := 0) (a := 0) (b := 4) (by decide) (by decide)
   have hn5 : ⟪x 3 - x 4, x 3 - x 4⟫ * ⟪x 5 - x 0, x 0 - x 4⟫ * ⟪F.N 0, x 0 - x 4⟫ +
       ⟪x 0 - x 4, x 0 - x 4⟫ * ⟪x 5 - x 0, x 3 - x 4⟫ * ⟪F.N 0, x 3 - x 4⟫ < 0 := by
@@ -252,9 +256,9 @@ private theorem j64h_12 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : ob
       ⟪x 0 - x 4, x 0 - x 4⟫ * ⟪x 1 - x 6, x 3 - x 4⟫ * ⟪F.N 0, x 3 - x 4⟫ := by
     rw [← D01, ← D02, n0dd]
   have e1 : ⟪x 5 - x 0, x 1 - x 6⟫ ≤ 0 := by
-    rw [inner_sub_right, real_inner_comm (x 1) (x 5 - x 0), real_inner_comm (x 6) (x 5 - x 0)]; linarith
+    rw [inner_sub_right, real_inner_comm (x 1) (x 5 - x 0), real_inner_comm (x 6) (x 5 - x 0)]; linarith only [h16]
   have e2 : 0 ≤ ⟪x 5 - x 0, x 2 - x 6⟫ := by
-    rw [inner_sub_right, real_inner_comm (x 2) (x 5 - x 0), real_inner_comm (x 6) (x 5 - x 0)]; linarith
+    rw [inner_sub_right, real_inner_comm (x 2) (x 5 - x 0), real_inner_comm (x 6) (x 5 - x 0)]; linarith only [h26]
   have h16' : ⟪x 3 - x 4, x 3 - x 4⟫ * ⟪x 1 - x 6, x 0 - x 4⟫ * ⟪x 5 - x 0, x 0 - x 4⟫ +
       ⟪x 0 - x 4, x 0 - x 4⟫ * ⟪x 1 - x 6, x 3 - x 4⟫ * ⟪x 5 - x 0, x 3 - x 4⟫ ≤ 0 := by
     rw [← De1]; exact mul_nonpos_of_nonneg_of_nonpos hAB.le e1
@@ -272,7 +276,7 @@ private theorem j64h_12 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : ob
     rw [Dg]; exact key
   have h := pos_of_mul_pos_right hg hAB.le
   rw [inner_sub_right, real_inner_comm (x 2) (x 2 - x 6), real_inner_comm (x 1) (x 2 - x 6)] at h
-  linarith
+  linarith only [h]
 
 def rimHAp : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
 def UHAp : Finset (Fin 9) := {0, 2, 3, 6}

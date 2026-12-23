@@ -53,7 +53,7 @@ theorem enR0_pos (W : WD x F) {τ : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) : 0 < e
   have a := en_a3 F
   have b := en_a3e F
   refine div_pos ?_ (nW3 F W.H.hS)
-  nlinarith [mul_nonneg h0 (sub_pos.2 b).le, mul_nonneg (sub_nonneg.2 h1) a.le]
+  nlinarith only [mul_nonneg h0 (sub_pos.2 b).le, mul_nonneg (sub_nonneg.2 h1) a.le, a, b, h1, h0]
 
 /-- facet values along the tangent line -/
 private theorem en_n1W (F : S0xFac 9 s0x_S24 x) : ⟪F.N 1, WallEdges.Wv x⟫ = mm x * F.f 1 (x 2) := by
@@ -144,7 +144,7 @@ private theorem enT_dec (W : WD x F) {τ : ℝ} (h0 : 0 < τ) (h1 : τ < 1) :
   rw [key, inner_add_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub 4 4 0,
     F.inner_sub 4 5 0, F.zero 4 4 (by decide), F.zero 4 0 (by decide)] at h4
   have := F.neg 4 5 (by decide)
-  nlinarith
+  nlinarith only [h0, h4, h1, this]
 
 /-! ## the split certificate -/
 
@@ -851,12 +851,13 @@ theorem en_d1 : enD0 x ≤ 1 := by
   have hLW := en_LW F
   rw [en_Tp F, inner_add_right, real_inner_smul_right, real_inner_smul_right] at hLW
   have hWB : enWB x ≤ (mm x + hh x) * enL0 x := by
-    linarith [mul_nonneg (by nlinarith : (0:ℝ) ≤ mm x + pp x * (1 - th x)) (neg_nonneg.2 hO.1),
-      mul_nonneg (by nlinarith : (0:ℝ) ≤ hh x + pp x * th x) (neg_nonneg.2 hO.2.1)]
+    linarith only [mul_nonneg (by nlinarith : (0:ℝ) ≤ mm x + pp x * (1 - th x)) (neg_nonneg.2 hO.1),
+      mul_nonneg (by nlinarith : (0:ℝ) ≤ hh x + pp x * th x) (neg_nonneg.2 hO.2.1), hm, hp0,
+      hθ1, hLW, hhp, hθ0]
   have hL : mm x + hh x ≤ 1 := by
     have := W.H.hq; have := W.H.hr; unfold mm hh; linarith
   have e := en_d0l0 h hST
-  nlinarith
+  nlinarith only [hWB, e, hl, hL]
 
 /-- `θ d0 <= h` (A57 (7)/(8), uses `i >= j`) -/
 private theorem en_θd : th x * enD0 x ≤ hh x := by
@@ -1159,13 +1160,14 @@ theorem en_F0_lt {s t : ℝ} (h : N2Hyp x F s t) (hC : Cover11 (B5 x) (B4 x) (pp
   have hul : enU x * lam x < 1 - lam x := by
     have h6 : enU x * lam x / D5 x < 1 - lam x := by unfold enX6 at hx6; linarith
     rw [div_lt_iff₀ hD5] at h6
-    nlinarith [mul_le_mul_of_nonneg_left hD5d (by linarith : (0:ℝ) ≤ 1 - lam x)]
+    nlinarith only [mul_le_mul_of_nonneg_left hD5d (by linarith : (0:ℝ) ≤ 1 - lam x), hlam1,
+      hθ0, h6, hθ1, hD5, hu, hD5d, hd1]
   have hlr : lam x * enR0 F 1 < 1 - lam x := by
     have e : enU x * (lam x * enR0 F 1) * ⟪F.N 3, x 0 - x 2⟫ = (enU x - (1 - lam x)) * ⟪F.N 3, x 0 - x 2⟫ := by
       linear_combination lam x * hr1 + (lam x * enR0 F 1 - 1) * hua - hω
     have e' : enU x * (lam x * enR0 F 1) = enU x - (1 - lam x) := by
       have := mul_right_cancel₀ hα.ne' e; linarith
-    nlinarith
+    nlinarith only [e', hθ0, hul, hθ1, hu]
   have hpr : 1 - pp x * enR0 F 1 ≤ pp x := by
     linarith [mul_le_mul_of_nonneg_right hml hr1p.le, mul_le_mul_of_nonneg_left hr1le hp0.le,
       mul_le_mul_of_nonneg_left hr1le hlam.le]
@@ -1176,13 +1178,14 @@ theorem en_F0_lt {s t : ℝ} (h : N2Hyp x F s t) (hC : Cover11 (B5 x) (B4 x) (pp
   rw [hFF]
   have c1 : (1 - pp x * enR0 F (enX6 x)) * (enD0 x * PP x - dlt x) ≤
       pp x * (enD0 x * PP x - dlt x) := by
-    nlinarith [mul_le_mul_of_nonneg_left hr6 hp0.le]
+    nlinarith only [mul_le_mul_of_nonneg_left hr6 hp0.le, hx6, hθ0, hx6θ, hS0, hpr, hr6, hp0]
   have c2 : pp x * (enD0 x * PP x - dlt x) ≤ enU x * lam x * chi x := by
     linarith [mul_nonneg hd0.le hδ, mul_nonneg hu.le hδ]
   have c3 : enU x * lam x < enD0 x * (enX6 x - th x) := by
     have : enU x * lam x / D5 x < enX6 x - th x := by unfold enX6; linarith [hST.hlt]
     rw [div_lt_iff₀ hD5] at this
-    linarith [mul_le_mul_of_nonneg_left hD5d (by linarith : (0:ℝ) ≤ enX6 x - th x)]
+    linarith only [mul_le_mul_of_nonneg_left hD5d (by linarith : (0:ℝ) ≤ enX6 x - th x), hx6θ,
+      this, hD5d]
   linarith [mul_lt_mul_of_pos_right c3 hχ]
 
 /-- the equality configuration of the A57 chain at `x = 1` (Astra A57: forces `κ = 0`, `μ = 0`,
@@ -1268,7 +1271,7 @@ theorem en_F1 (h7x : mm x * (enU x - hh x) ≤ pp x * (1 - th x) * enD0 x) (hEq 
   have X1 : 0 ≤ enU x * lam x * chi x - pp x * (enD0 x * PP x - dlt x) := by
     rw [hpS]; linarith [mul_nonneg hd0.le hδ, mul_nonneg hu.le hδ]
   have s1 := mul_nonneg (mul_pos hr1p ha).le X1
-  have s2 := mul_nonneg (mul_nonneg (by linarith : (0:ℝ) ≤ mm x * enR0 F 1 - a) (by linarith : (0:ℝ) ≤ enU x - (1 - lam x))) hχ.le
+  have s2 := mul_nonneg (mul_nonneg (by linarith only [hcap, huη] : (0:ℝ) ≤ mm x * enR0 F 1 - a) (by linarith only [hcap, huη] : (0:ℝ) ≤ enU x - (1 - lam x))) hχ.le
   have s3 := mul_nonneg (mul_nonneg (mul_nonneg (mm_pos F W.H.hO W.H.hR).le hr1p.le) (by linarith : (0:ℝ) ≤ (1 - lam x) - hh x)) hχ.le
   have s4 := mul_nonneg (mul_nonneg hr1p.le hχ.le) (sub_nonneg.2 h7x)
   have hsum : enR0 F 1 * a * (enU x * lam x * chi x - pp x * (enD0 x * PP x - dlt x)) +
@@ -1280,10 +1283,10 @@ theorem en_F1 (h7x : mm x * (enU x - hh x) ≤ pp x * (1 - th x) * enD0 x) (hEq 
   have hneg : enR0 F 1 * pp x * (enD0 x * chi x * (1 - th x) - a * (enD0 x * PP x - dlt x)) ≤ 0 := by
     have : enD0 x * chi x * (1 - th x) - a * (enD0 x * PP x - dlt x) ≤ 0 := by linarith
     exact mul_nonpos_of_nonneg_of_nonpos (mul_pos hr1p hp0).le this
-  have z1 : enR0 F 1 * a * (enU x * lam x * chi x - pp x * (enD0 x * PP x - dlt x)) = 0 := by linarith
-  have z2 : (mm x * enR0 F 1 - a) * (enU x - (1 - lam x)) * chi x = 0 := by linarith
-  have z3 : mm x * enR0 F 1 * ((1 - lam x) - hh x) * chi x = 0 := by linarith
-  have z4 : enR0 F 1 * chi x * (pp x * (1 - th x) * enD0 x - mm x * (enU x - hh x)) = 0 := by linarith
+  have z1 : enR0 F 1 * a * (enU x * lam x * chi x - pp x * (enD0 x * PP x - dlt x)) = 0 := by linarith only [s1, s2, s3, s4, hsum, hneg]
+  have z2 : (mm x * enR0 F 1 - a) * (enU x - (1 - lam x)) * chi x = 0 := by linarith only [s2, s1, s3, s4, hsum, hneg]
+  have z3 : mm x * enR0 F 1 * ((1 - lam x) - hh x) * chi x = 0 := by linarith only [s3, s1, s2, s4, hsum, hneg]
+  have z4 : enR0 F 1 * chi x * (pp x * (1 - th x) * enD0 x - mm x * (enU x - hh x)) = 0 := by linarith only [s4, s1, s2, s3, hsum, hneg]
   have y1 : enU x * lam x * chi x - pp x * (enD0 x * PP x - dlt x) = 0 := by
     rcases mul_eq_zero.1 z1 with h0 | h0
     · exact absurd h0 (mul_pos hr1p ha).ne'
@@ -1292,25 +1295,25 @@ theorem en_F1 (h7x : mm x * (enU x - hh x) ≤ pp x * (1 - th x) * enD0 x) (hEq 
   have hδ0 : dlt x = 0 := by
     have : (enD0 x + enU x) * dlt x ≤ 0 := by linarith
     rcases (mul_nonpos_iff.1 this) with ⟨-, h0⟩ | ⟨h0, -⟩
-    · linarith
-    · linarith
-  have yQ : QQ x = enU x * lam x * chi x := by rw [hδ0] at y1 hedge; linarith
+    · linarith only [hδ, h0]
+    · linarith only [hD5, hu, hD5d, h0]
+  have yQ : QQ x = enU x * lam x * chi x := by rw [hδ0] at y1 hedge; linarith only [y1, hedge]
   have y2 : mm x * enR0 F 1 = a := by
     rcases mul_eq_zero.1 z2 with h0 | h0
     · rcases mul_eq_zero.1 h0 with h0 | h0
-      · linarith
-      · linarith
-    · linarith
+      · linarith only [hcap, h0]
+      · linarith only [huη, h0]
+    · linarith only [hχ, h0]
   have y3 : hh x = 1 - lam x := by
     rcases mul_eq_zero.1 z3 with h0 | h0
     · rcases mul_eq_zero.1 h0 with h0 | h0
       · exact absurd h0 (mul_pos (mm_pos F W.H.hO W.H.hR) hr1p).ne'
-      · linarith
-    · linarith
+      · linarith only [h0, hhη]
+    · linarith only [hχ, h0]
   have y4 : mm x * (enU x - hh x) = pp x * (1 - th x) * enD0 x := by
     rcases mul_eq_zero.1 z4 with h0 | h0
     · exact absurd h0 (mul_pos hr1p hχ).ne'
-    · linarith
+    · linarith only [h0, h7x]
   exact hEq x F s t h hC hST hδ0 yQ y3 (by rw [y2]) y4
 
 /-- identity (8) of A57 (times `D l0`), in Gram scalars `ab = A·B`, `ac = A·C`, `bc = B·C` -/
@@ -1362,7 +1365,7 @@ theorem en_7c_alg {g X Y ab ac bc p m h θ d0 u μ : ℝ}
         (g - ab) * ((p + h - u) * (1 + μ) - (p + m + h) * μ) + (p + m + h) * (μ * g + ab) := by ring
     have : 0 ≤ (1 + μ) * ((p + h - u) * (g - ab) - (p + m + h) * (-ab)) := by
       rw [key]; exact add_nonneg (mul_nonneg hga.le e1) (mul_nonneg hZ.le hμg)
-    by_contra hc; push Not at hc; linarith [mul_neg_of_pos_of_neg (by linarith : (0:ℝ) < 1 + μ) hc]
+    by_contra hc; push Not at hc; linarith only [mul_neg_of_pos_of_neg (by linarith : (0:ℝ) < 1 + μ) hc, hμ0, this, hc]
   have i8 := en_id8 (p := p) (m := m) (h := h) hWE hθ
   have i9 := en_id9 (g := g) (p := p) (m := m) (h := h) hWE hθ
   have r9 : 0 ≤ (Y - 2 * bc + X) * (1 - θ) * (-ab) * ((p * ab + m * X + h * bc) - (p * g + m * ab + h * ac)) +
@@ -1383,7 +1386,8 @@ theorem en_7c_alg {g X Y ab ac bc p m h θ d0 u μ : ℝ}
     rw [eq]; exact add_nonneg r1 (mul_nonneg hZ.le r9)
   have hpos : 0 < (-(ab - X) + θ * (bc - X)) * (Y - 2 * bc + X) * (g - ab) := mul_pos (mul_pos hl hD) hga
   by_contra hc; push Not at hc
-  linarith [mul_neg_of_pos_of_neg hpos (by linarith : p * (1 - θ) * d0 - m * (u - h) < 0)]
+  linarith only [mul_neg_of_pos_of_neg hpos (by linarith : p * (1 - θ) * d0 - m * (u - h) < 0),
+    hc, this, hpos]
 
 /-- the reflected `A8.pkg2` cap (`A47.u_le` conclusion) with `μ' = ((Y+j)i+(g+j)k)/(gY-j²)` -/
 noncomputable def enMu' (x : Fin 7 → ℝ³) : ℝ :=
@@ -1685,7 +1689,8 @@ theorem en_refCap {s t : ℝ} (h : N2Hyp x F s t) (hRup : ¬ IsRupert (Finset.un
       (oblX0 x 5 + oblX6 x 5) - oblX2 x 5 * enMu' x - 1 := by
     rw [c1, c2, c3]; unfold enU pp; field_simp; ring
   by_contra hc; push Not at hc
-  linarith [mul_neg_of_pos_of_neg hF5 (by linarith : pp x + hh x - mm x * enMu' x - enU x * (1 + enMu' x) < 0)]
+  linarith only [mul_neg_of_pos_of_neg hF5 (by linarith : pp x + hh x - mm x * enMu' x - enU x * (1 + enMu' x) < 0),
+    hc, h4, key, hF5]
 
 /-- **main result**: modulo the reflected residue `ResRefl` (non-strict tangent cases), every
 `A54.ResB` point is Rupert. -/

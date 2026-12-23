@@ -173,7 +173,7 @@ theorem t2_B (N : NF29 x) (hb0 : 0 < N.b0) (hs : N.s = 1) (h1 : N.h0 ≤ 1) (hg 
   have p5d : 0 < ⟪F.N 5, d⟫ := by
     rw [hd_def, inner_neg_right, inner_add_right, real_inner_smul_right,
       edge_zero F 5 (i := 4) (j := 1) (by decide) (by decide)]
-    nlinarith [edge_neg F 5 (i := 0) (j := 1) (by decide) (by decide)]
+    nlinarith only [edge_neg F 5 (i := 0) (j := 1) (by decide) (by decide), hε]
   have n7d : ⟪F.N 7, d⟫ < 0 := by
     rw [hd_def, inner_neg_right, inner_add_right, real_inner_smul_right,
       hF, facing_eq, facing_eq, slk_346, slk_346, slk_346]
@@ -234,7 +234,7 @@ theorem t2_B (N : NF29 x) (hb0 : 0 < N.b0) (hs : N.s = 1) (h1 : N.h0 ≤ 1) (hg 
     have hp2 : 0 < (-N.a0) * ⟪x 1 - x 4, x 6 - x 4⟫ := mul_pos (neg_pos.2 N.ha0) hz14
     have hp3 : 0 < N.b0 * ⟪x 4 - x 6, x 4 - x 6⟫ := mul_pos hb0 hBB
     have hlt : N.t * ⟪x 0 - x 6, x 6 - x 4⟫ < 0 := mul_neg_of_pos_of_neg N.ht hz0
-    nlinarith [N.ht]
+    nlinarith only [N.ht, hz0, hz0_eq, hp3, hlt, hp1, hp2]
   have bad : ⟪x 4, x 6 - x 4⟫ ≤ ⟪x 1, x 6 - x 4⟫ → ⟪x 0, x 6 - x 4⟫ ≤ ⟪x 1, x 6 - x 4⟫ → False := by
     intro h41 h01
     have hz1 : ⟪x 1 - x 6, x 6 - x 4⟫ < 0 := by rw [inner_sub_left]; linarith
@@ -242,10 +242,10 @@ theorem t2_B (N : NF29 x) (hb0 : 0 < N.b0) (hs : N.s = 1) (h1 : N.h0 ≤ 1) (hg 
     have hz01 : ⟪x 0 - x 6, x 6 - x 4⟫ ≤ ⟪x 1 - x 6, x 6 - x 4⟫ := by
       rw [inner_sub_left, inner_sub_left]; linarith
     have hp1 : ⟪x 1 - x 6, x 6 - x 4⟫ ≤ (1 - N.h0) * ⟪x 1 - x 6, x 6 - x 4⟫ := by
-      nlinarith [N.hh0, hz1]
+      nlinarith only [N.hh0, hz1]
     have hp2 : 0 ≤ (-N.a0) * ⟪x 1 - x 4, x 6 - x 4⟫ := mul_nonneg (neg_pos.2 N.ha0).le hz14
     have hp3 : 0 < N.b0 * ⟪x 4 - x 6, x 4 - x 6⟫ := mul_pos hb0 hBB
-    nlinarith [N.ht]
+    nlinarith only [N.ht, hz0_eq, hp3, hz01, hp1, hp2]
   have hcase : (i = 0 ∧ j = 1 ∧ l = 2 ∧ r = 3) ∨ (i = 0 ∧ j = 1 ∧ l = 2 ∧ r = 4) ∨
       (i = 0 ∧ j = 1 ∧ l = 3 ∧ r = 4) ∨ (i = 0 ∧ j = 2 ∧ l = 3 ∧ r = 4) ∨
       (i = 1 ∧ j = 2 ∧ l = 3 ∧ r = 4) := by omega

@@ -42,17 +42,17 @@ theorem spa5_abc {a b c1 α β s t n4 n5 n6 k4 k5 k2 u1 u6 v3 v4 h0 h4 h5 h1 : �
     (e7c : h1 - h0 = a * (h4 - h0) + b * (h5 - h0) + c1 * (-h0)) :
     0 < c1 ∧ 0 < s ∧ α * c1 < a ∧ b < β * c1 ∧ a * β - b * α < 0 ∧
       β * (a + s * (c1 - 1)) - α * (b + t * (c1 - 1)) < 0 := by
-  have hc1 : 0 < c1 := by nlinarith [mul_pos_of_neg_of_neg hu1 hu6]
-  have hs : 0 < s := by nlinarith [mul_pos_of_neg_of_neg hv3 hv4]
+  have hc1 : 0 < c1 := by nlinarith only [mul_pos_of_neg_of_neg hu1 hu6, hu1, e3, hu6]
+  have hs : 0 < s := by nlinarith only [mul_pos_of_neg_of_neg hv3 hv4, hv3, e2, hv4]
   have id0 : (a * β - b * α) * n4 = (b - β * c1) * n6 := by linear_combination β * e0a - b * e0b
   have id1 : (a * β - b * α) * k4 = -b * k2 := by linear_combination β * e1a - b * e1b
   have p1 : (a - α * c1) * n4 + (b - β * c1) * n5 = 0 := by linear_combination e0a - c1 * e0b
   have hQ : b - β * c1 < 0 := by
     by_contra hq
     push Not at hq
-    have hb : 0 < b := by nlinarith [mul_pos hβ hc1]
-    have i1 : (a * β - b * α) < 0 := by nlinarith [mul_pos hb (neg_pos.2 hk2)]
-    nlinarith [mul_nonneg hq (neg_nonneg.2 hn6.le)]
+    have hb : 0 < b := by linarith only [mul_pos hβ hc1, hq, hβ, hc1]
+    have i1 : (a * β - b * α) < 0 := by nlinarith only [mul_pos hb (neg_pos.2 hk2), id1, hb, hk2, hk4]
+    nlinarith only [mul_nonneg hq (neg_nonneg.2 hn6.le), id0, hq, hn6, hn4, i1]
   have hAB : a * β - b * α < 0 := by
     have h1 : 0 < (a * β - b * α) * n4 := by rw [id0]; exact mul_pos_of_neg_of_neg hQ hn6
     by_contra h; push Not at h

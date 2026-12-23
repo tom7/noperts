@@ -45,7 +45,8 @@ theorem nBC_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   obtain ⟨hB, hC⟩ := hcon
   rcases h with h | h
   · have := mul_pos hD (sub_pos.mpr h)
-    nlinarith [mul_nonneg hb4.le (neg_nonneg.mpr hB), mul_nonneg hc4.le (neg_nonneg.mpr hC)]
+    linarith only [mul_nonneg hb4.le (neg_nonneg.mpr hB), mul_nonneg hc4.le (neg_nonneg.mpr hC),
+      i1, this, hb4, hB, hc4, hC]
   · have := mul_pos hD (sub_pos.mpr h)
     nlinarith [mul_nonneg hb5.le (neg_nonneg.mpr hB), mul_nonneg hc5.le (neg_nonneg.mpr hC)]
 
@@ -73,13 +74,13 @@ theorem nu235c_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x
     rw [ha, h2]; dsimp [nC]; ring
   have hnu : 0 < oblX0 x 5 * (1 - oblX2 x 3) - oblX0 x 3 * (1 - oblX2 x 5) := by
     have : 0 < oblX2 x 5 * (oblX0 x 5 * (1 - oblX2 x 3) - oblX0 x 3 * (1 - oblX2 x 5)) := by
-      rw [I1]; nlinarith [mul_pos hsum h1356, mul_nonneg (mul_pos hs ha5).le hnc]
+      rw [I1]; linarith only [mul_pos hsum h1356, mul_nonneg (mul_pos hs ha5).le hnc, hsum, h1356, hs, ha5, hnc]
     exact pos_of_mul_pos_right this hb5.le
   -- n_y > nu
   have hlt := T.lt236 (v := 5) (by decide)
   have hny : (oblX0 x 5 * oblX6 x 3 - oblX0 x 3 * oblX6 x 5) >
       oblX0 x 5 * (1 - oblX2 x 3) - oblX0 x 3 * (1 - oblX2 x 5) := by
-    nlinarith [mul_pos ha3 (sub_pos.mpr hlt)]
+    nlinarith only [mul_pos ha3 (sub_pos.mpr hlt), ha3, hlt, ha5, e3]
   -- plane relation
   have P := F.neg 6 1 (by decide)
   have f2 := F.zero 6 2 (by decide)
@@ -95,7 +96,8 @@ theorem nu235c_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x
   by_contra hcon
   push Not at hcon
   have hny' : 0 < oblX0 x 5 * oblX6 x 3 - oblX0 x 3 * oblX6 x 5 := by linarith
-  nlinarith [mul_nonneg (sub_nonneg.mpr hcon) hny'.le, mul_pos (neg_pos.mpr P) hnu]
+  linarith only [mul_nonneg (sub_nonneg.mpr hcon) hny'.le, mul_pos (neg_pos.mpr P) hnu, key, hcon,
+    hny', P, hnu]
 
 /-- S2 (I2): `nu346b > 0` as the facing of `346` at `e_b`. -/
 theorem nu346b_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
@@ -119,14 +121,14 @@ theorem nu346b_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x
     rw [ha, h6]; dsimp [nB]; ring
   have hnu : 0 < oblX0 x 4 * (1 - oblX6 x 3) - oblX0 x 3 * (1 - oblX6 x 4) := by
     have : 0 < oblX6 x 4 * (oblX0 x 4 * (1 - oblX6 x 3) - oblX0 x 3 * (1 - oblX6 x 4)) := by
-      rw [I2]; nlinarith [mul_pos hsum (neg_pos.mpr h1234), mul_nonneg (mul_pos ht ha4).le hnb]
+      rw [I2]; linarith only [mul_pos hsum (neg_pos.mpr h1234), mul_nonneg (mul_pos ht ha4).le hnb, hsum, h1234, ht, ha4, hnb]
     exact pos_of_mul_pos_right this hc4.le
   have hlt := T.lt236 (v := 4) (by decide)
   have e3 := eq3 F
   have hm : (oblX0 x 4 * oblX2 x 3 - oblX0 x 3 * oblX2 x 4) >
       oblX0 x 4 * (1 - oblX6 x 3) - oblX0 x 3 * (1 - oblX6 x 4) := by
     have hom3 : 0 < omega3 x := hC.1
-    nlinarith [mul_pos ha3 (sub_pos.mpr hlt)]
+    nlinarith only [mul_pos ha3 (sub_pos.mpr hlt), ha3, hlt, ha4, e3]
   have P := F.neg 8 1 (by decide)
   have f3 := F.zero 8 3 (by decide)
   have f4 := F.zero 8 4 (by decide)
@@ -141,7 +143,8 @@ theorem nu346b_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x
   by_contra hcon
   push Not at hcon
   have hm' : 0 < oblX0 x 4 * oblX2 x 3 - oblX0 x 3 * oblX2 x 4 := by linarith
-  nlinarith [mul_nonneg (sub_nonneg.mpr hcon) hm'.le, mul_pos (neg_pos.mpr P) hnu]
+  linarith only [mul_nonneg (sub_nonneg.mpr hcon) hm'.le, mul_pos (neg_pos.mpr P) hnu, key, hcon,
+    hm', P, hnu]
 
 /-- S4 (Lemma E16-Sym): the `e10_sym` argument at `e_c` (rim `![1, 0, 5, 2]`). -/
 theorem e16_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
@@ -258,9 +261,10 @@ theorem e16_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
         push Not at hk
         obtain ⟨k1, k2⟩ := hk
         have hp : 0 < ⟪x 5, x 6 - x 1⟫ - ⟪x 1, x 6 - x 1⟫ := by
-          rw [g5]; nlinarith [mul_pos hc5 hC6, mul_nonneg ha5.le h, mul_nonneg hb5.le h']
-        nlinarith [mul_nonneg ha5.le (sub_nonneg.mpr k1), mul_nonneg hb5.le (sub_nonneg.mpr k2),
-          mul_pos (sub_pos.mpr hab) hp, mul_pos hc5 hC6]
+          rw [g5]; linarith only [mul_pos hc5 hC6, mul_nonneg ha5.le h, mul_nonneg hb5.le h', hc5, hC6, ha5, h, hb5, h']
+        linarith only [mul_nonneg ha5.le (sub_nonneg.mpr k1),
+          mul_nonneg hb5.le (sub_nonneg.mpr k2), mul_pos (sub_pos.mpr hab) hp, mul_pos hc5 hC6, g5,
+          ha5, k1, hb5, k2, hab, hp, hc5, hC6]
       rcases key with k | k
       · exact ⟨((2 : ZMod 4), (1 : ZMod 4)), by decide,
           Or.inl (by dsimp only [Matrix.cons_val]; linarith)⟩

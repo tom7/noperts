@@ -62,7 +62,7 @@ private theorem a130v_f6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht1 
     rw [key]; exact mul_neg_of_neg_of_pos (sub_neg.2 ht1) (neg_pos.2 h6)
   by_contra hc
   have hG := not_lt.1 hc
-  nlinarith [mul_nonneg hs.le hG]
+  linarith only [mul_nonneg hs.le hG, hp, hs, hG]
 
 private theorem a130v_f7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -77,7 +77,7 @@ private theorem a130v_f7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     rw [key]; exact mul_neg_of_pos_of_neg (neg_pos.2 f4) (by linarith)
   by_contra hn
   have hn' := not_lt.1 hn
-  nlinarith [mul_nonneg hal.le hn']
+  linarith only [mul_nonneg hal.le hn', hneg, hal, hn']
 
 private theorem a130v_be {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
@@ -90,10 +90,10 @@ private theorem a130v_be {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 -
   have hbt : 1 ≤ vmBe x * t := by
     by_contra hn
     have hn' := not_le.1 hn
-    nlinarith [mul_lt_mul_of_pos_left hn' hc2pos]
+    linarith only [mul_lt_mul_of_pos_left hn' hc2pos, hDK, hrel2, hc2, hn', hc2pos]
   by_contra hn
   have hn' := not_lt.1 hn
-  nlinarith [mul_le_mul_of_nonneg_right hn' ht0.le]
+  linarith only [mul_le_mul_of_nonneg_right hn' ht0.le, ht1, hbt, hn', ht0]
 
 private theorem a130v_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
@@ -133,10 +133,11 @@ private theorem a130v_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hkJ : det3 (x 5 
       have h2 : k0c2 x ≤ oblX0 x 4 := by linarith
       have hs' : 0 ≤ s + t - 1 := by linarith
       have hr1 : k0c2 x * (vmAl x * t) = oblX0 x 4 * (s + t - 1) := by linear_combination hrel1
-      nlinarith [mul_lt_mul_of_pos_left hn' hc2pos, mul_le_mul_of_nonneg_right h2 hs']
+      linarith only [mul_lt_mul_of_pos_left hn' hc2pos, mul_le_mul_of_nonneg_right h2 hs', hrel1,
+        hn', hc2pos, h2, hs']
     have hm : t * ⟪x 0 - x 4, x 5 - x 4⟫ ≤ t * (vmAl x * ⟪x 0 - x 4, x 0 - x 4⟫) := by
       rw [ha5]
-      nlinarith [mul_le_mul_of_nonneg_right hv hAq.le]
+      linarith only [mul_le_mul_of_nonneg_right hv hAq.le, hv, hAq]
     exact le_of_mul_le_mul_left hm ht0
   have m6 : ⟪x 6, x 0 - x 4⟫ = ⟪x 4, x 0 - x 4⟫ := v4063_eq_of _ _ _ hCA
   have m0 : ⟪x 0, x 0 - x 4⟫ = ⟪x 4, x 0 - x 4⟫ + ⟪x 0 - x 4, x 0 - x 4⟫ := by
@@ -228,7 +229,7 @@ private theorem a130w_base (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2
     by_contra hn
     have hn' := not_le.1 hn
     have ha4 := vm_a4_pos F
-    nlinarith [mul_lt_mul_of_pos_left hn' hc2pos]
+    linarith only [mul_lt_mul_of_pos_left hn' hc2pos, hDK, r2, hc2d, hn', hc2pos]
   exact ⟨hal, hbe, by linear_combination r2 - hc2d, r3, hc2pos⟩
 
 private theorem wn_key {A C m t α β γ P nA nC : ℝ} (hα : α = m * β) (e5 : t * P = P + m * nA)
@@ -265,7 +266,7 @@ private theorem a130w_f6neg (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x
     mul_neg_of_pos_of_neg (neg_pos.2 f4) hQ
   rw [← k] at this
   by_contra hn
-  nlinarith [mul_nonneg (not_lt.1 hn) hpos.le]
+  linarith only [mul_nonneg (not_lt.1 hn) hpos.le, this, hpos]
 
 private theorem a130w_f6pos (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1)
@@ -357,7 +358,8 @@ private theorem a130w_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
       have : t * (⟪x 5 - x 4, wV1 x⟫ - -(vmAl x + vmGa x)) =
           -(s + t - 1) + t * vmAl x + t * vmGa x := by linear_combination v5
       rw [this, hal]
-      nlinarith [mul_nonneg (by linarith : 0 ≤ s + t - 1) (sub_nonneg.2 hbe), mul_pos ht hga]
+      linarith only [mul_nonneg (by linarith : 0 ≤ s + t - 1) (sub_nonneg.2 hbe),
+        mul_pos ht hga, ht, hs1, hbe, hga]
     exact (mul_pos_iff_of_pos_left ht).1 h1
   refine ⟨?_, ?_, ?_, ?_⟩
   · show LexLt3 (⟪x 5, wV1 x⟫, ⟪x 5, x 4 - x 0⟫, ⟪x 5, x 4 - x 3⟫) (⟪x 0, wV1 x⟫, ⟪x 0, x 4 - x 0⟫, ⟪x 0, x 4 - x 3⟫)
@@ -408,7 +410,7 @@ private theorem a130w_facts (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 
   have hreg : vmC x * (vmBe x + vmGa x - 1) < vmA x * vmAl x := by
     have h := mul_lt_mul_of_pos_right hxW hal0
     have e : wKap7 x * vmAl x = vmBe x + vmGa x - 1 := by unfold wKap7; field_simp
-    nlinarith [h, e]
+    nlinarith only [h, e, hk7, hxW, hA]
   have f4a : ⟪F.N 4, x 4 - x 0⟫ = 0 := by
     rw [F.inner_sub, F.zero 4 0 (by decide), F.zero 4 4 (by decide)]; ring
   have f4b : 0 < ⟪F.N 4, x 4 - x 3⟫ := by
@@ -470,7 +472,7 @@ private theorem a130_Wneg_nolow_w (F : S0xFac 9 s0x_S24 x)
       rcases lt_trichotomy t 1 with h | h | h
       · exfalso
         have : 0 < (1 - t) * (vmC x * vmGa x) := mul_pos (by linarith) (mul_pos hC hga)
-        nlinarith
+        linarith only [hu, hQ, this]
       · obtain ⟨g1, g2⟩ := a130w_f6t1 F hdec hm h
         exact Or.inr ⟨by linarith, Or.inr ⟨by linarith, by linarith⟩⟩
       · have h1 : 0 < s * ⟪F.N 6, x 0 - x 4⟫ := by
@@ -519,7 +521,8 @@ theorem a130_Wneg (F : S0xFac 9 s0x_S24 x)
       have hn' := not_lt.1 hn
       have h2 : (t - 1) * (vmC x * vmGa x) ≤ (t - 1) * (vmA x * (t * vmBe x - 1)) :=
         mul_le_mul_of_nonneg_left hn' (by linarith)
-      nlinarith [mul_le_mul_of_nonneg_right (by linarith : t - 1 ≤ s + t - 1) hu]
+      linarith only [mul_le_mul_of_nonneg_right (by linarith : t - 1 ≤ s + t - 1) hu, hs1, h',
+        h2, hu]
     · have h' := mul_lt_mul_of_pos_right h hga
       have e : wKap6 x t * vmA x * vmGa x = vmA x * (t * vmBe x - 1) := by
         linear_combination (vmA x) * hκ

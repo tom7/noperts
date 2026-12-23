@@ -118,18 +118,18 @@ theorem rowsN_114k (c : W3 x F s t) (hD : hh x * (1 - th x) - pp x * (sdOf x).R0
   set z2' := -pp x * i - (hh x + mm x * ξ) * k
   set z6' := -pp x * j + (hh x + mm x * ξ) * Y
   have pz0 : 0 < z0' := hz0.2
-  have h6' : z0' ≤ z6' := by have := hz0.1; simp only [z0', z6']; linarith
+  have h6' : z0' ≤ z6' := by have := hz0.1; simp only [z0', z6']; linarith only [hc]
   have h3' : z6' < pp x * z0' + (mm x + (1 - lam x)) * z2' + (hh x + lam x) * z6' := z3
   have h5 : 0 ≤ (pp x * z0' + mm x * z2' + hh x * z6') - (sdOf x).u * (z0' - z2') := by
     simp only [z0', z2', z6']; linear_combination z5 + 0 * hξ
   have hu5 : enU x = (sdOf x).u := rfl
   have hF5' := mul_nonneg hF5.le h5
   rw [hu5]
-  refine ⟨mul_pos hDD pz0, mul_le_mul_of_nonneg_left h6' hDD.le, by have := mul_lt_mul_of_pos_left h3' hDD; linarith, ?_⟩
+  refine ⟨mul_pos hDD pz0, mul_le_mul_of_nonneg_left h6' hDD.le, by have := mul_lt_mul_of_pos_left h3' hDD; linarith only [this], ?_⟩
   have : DD x * ((1 - F5 x * ((sdOf x).u - pp x)) * z0' + F5 x * ((sdOf x).u + mm x) * z2' + F5 x * hh x * z6') -
       DD x * z0' = DD x * (F5 x * ((pp x * z0' + mm x * z2' + hh x * z6') - (sdOf x).u * (z0' - z2'))) := by ring
   have := mul_nonneg hDD.le hF5'
-  linarith
+  linarith only [this]
 
 
 /-- (13) `n6(T) >= 0` (A114 2b), assuming the rows (12) in lexicographic form at `T = pA + (h + mξ)C`
@@ -159,12 +159,12 @@ theorem n6_nonneg_114k (c : W3 x F s t) (ξ : ℝ) (hξ0 : 0 ≤ ξ) (hξ1 : ξ 
       rw [F.inner_sub 0 6 1, F.zero 0 1 (by decide)]; linarith [F.neg 0 6 (by decide)]
     have hA : ⟪F.N 0, x 0 - x 1⟫ = 0 := by
       rw [F.inner_sub 0 0 1, F.zero 0 1 (by decide), F.zero 0 0 (by decide)]; ring
-    rw [inT, hA]; nlinarith [mul_pos (show 0 < hh x + mm x * ξ by positivity) (neg_pos.2 hC)]
+    rw [inT, hA]; linarith only [mul_pos (show 0 < hh x + mm x * ξ by positivity) (neg_pos.2 hC), hh0, hm0, hξ0, hC]
   -- facet 5
   have n5 : ⟪F.N 5, T⟫ < 0 := by
     have hC : ⟪F.N 5, x 6 - x 1⟫ = 0 := by
       rw [F.inner_sub 5 6 1, F.zero 5 1 (by decide), F.zero 5 6 (by decide)]; ring
-    rw [inT, hC]; nlinarith [mul_pos hp0 (neg_pos.2 (nA5_113c F))]
+    rw [inT, hC]; linarith only [mul_pos hp0 (neg_pos.2 (nA5_113c F)), hp0]
   -- facet 4
   have n4 : 0 < ⟪F.N 4, T⟫ := by
     have hC : 0 < ⟪F.N 4, x 6 - x 1⟫ := by
@@ -196,7 +196,8 @@ theorem n6_nonneg_114k (c : W3 x F s t) (ξ : ℝ) (hξ0 : 0 ≤ ξ) (hξ1 : ξ 
     have e := inW (F.N 7); rw [WallEdges.nW7 F, hCB] at e
     rw [inT, hCB]
     have : pp x * ⟪F.N 7, x 0 - x 1⟫ = -((mm x + hh x) * ⟪F.N 7, x 2 - x 1⟫) := by linarith
-    nlinarith [mul_pos hm0 (sub_pos.2 hξ1) |>.trans_le (le_refl _), mul_pos (mul_pos hm0 (sub_pos.2 hξ1)) hB]
+    linarith only [mul_pos hm0 (sub_pos.2 hξ1) |>.trans_le (le_refl _),
+      mul_pos (mul_pos hm0 (sub_pos.2 hξ1)) hB, e, hm0, hξ1, hB]
   -- facet 2
   have n2 : ⟪F.N 2, T⟫ < 0 := by
     have hB : 0 < ⟪F.N 2, x 2 - x 1⟫ := by
@@ -206,9 +207,11 @@ theorem n6_nonneg_114k (c : W3 x F s t) (ξ : ℝ) (hξ0 : 0 ≤ ξ) (hξ1 : ξ 
     have e := inW (F.N 2); rw [WallEdges.nW2 F H.h2] at e
     have hC : ⟪F.N 2, x 6 - x 1⟫ < 0 := by
       by_contra hc; push Not at hc
-      nlinarith [mul_pos hp0 hA, mul_pos hm0 hB, mul_nonneg hh0.le hc]
+      linarith only [mul_pos hp0 hA, mul_pos hm0 hB, mul_nonneg hh0.le hc, e, hp0, hA, hm0, hB,
+        hh0, hc]
     rw [inT]
-    nlinarith [mul_pos hm0 hB, mul_nonneg (mul_nonneg hm0.le hξ0) (neg_pos.2 hC).le]
+    linarith only [mul_pos hm0 hB, mul_nonneg (mul_nonneg hm0.le hξ0) (neg_pos.2 hC).le, e, hm0,
+      hB, hξ0, hC]
   -- levels
   have fac5 : ∀ t : Fin 9, LexPos3 (if patT5 t then ⟪F.N t, T⟫ else -⟪F.N t, T⟫)
       (if patT5 t then ⟪F.N t, x 6 - x 1⟫ else -⟪F.N t, x 6 - x 1⟫)

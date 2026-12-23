@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Tactic
+public import MathlibSubset
 
 @[expose] public section
 

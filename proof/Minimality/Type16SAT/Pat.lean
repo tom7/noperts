@@ -1,12 +1,14 @@
 module
 
-public import Mathlib.Tactic
-public import Minimality.Type16SAT.Ent2
+public import MathlibSubset
+public import Minimality.Type16SAT.Shape
 
 @[expose] public section
 
 /-! Silhouette cycles of the 256 patterns of type 16 (computed from the facet list by L16/mkpat16.py; untrusted, checked in Rule). -/
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H16.SAT.shape
 namespace Minimality.H16.SAT
 
 /-- `patCyc p` = the cycle of pattern `p` (empty if there is none). -/

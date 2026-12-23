@@ -84,25 +84,25 @@ private theorem crown_alg (X i j k g w p q r : ℝ) (hw : 0 < w) (hr : 1 < r) (h
     (hwp : w * p = q + r - 1) (hR : g + i = w * (X + i)) (hQ : 0 ≤ w * X - i)
     (hT : 0 ≤ p * (g + w * (-i)) + (q - 1) * (-i + w * X) + r * (-j + w * (-k))) :
     w * (j + w * k) ≤ w * X - i := by
-  have a1 : r * (j + w * k) ≤ (p + q - 1) * (w * X - i) := by nlinarith
+  have a1 : r * (j + w * k) ≤ (p + q - 1) * (w * X - i) := by nlinarith only [hR, hw, hT, hr, hq, hwp]
   have h1 : w * (p + q - 1) ≤ r := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hq) (by linarith : (0 : ℝ) ≤ 1 + w)]
+    linarith only [mul_nonneg (sub_nonneg.2 hq) (by linarith : (0 : ℝ) ≤ 1 + w), hw, hwp, hq]
   have a2 : w * (r * (j + w * k)) ≤ w * ((p + q - 1) * (w * X - i)) :=
     mul_le_mul_of_nonneg_left a1 hw.le
   have a3 : w * (p + q - 1) * (w * X - i) ≤ r * (w * X - i) := mul_le_mul_of_nonneg_right h1 hQ
   by_contra hn
   push Not at hn
   have : r * (w * X - i) < r * (w * (j + w * k)) := mul_lt_mul_of_pos_left hn (by linarith)
-  nlinarith
+  linarith only [a2, a3, this]
 
 private theorem chi_zero_alg (X i j k w : ℝ) (hw : 0 < w) (hi : 0 ≤ i) (hk : 0 ≤ k)
     (hm : w * (j + w * k) ≤ w * X - i) (hchi : X + i + k - j ≤ 0) : i = 0 ∧ k = 0 ∧ j = X := by
   have e1 : 0 ≤ (1 + w) * i := mul_nonneg (by linarith) hi
   have e2 : 0 ≤ (w + w ^ 2) * k := mul_nonneg (by positivity) hk
   have e3 : w * (X + i + k - j) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hw.le hchi
-  have hi0 : i = 0 := by nlinarith
+  have hi0 : i = 0 := by nlinarith only [hi, hm, e2, e3, hw]
   have hk0 : k = 0 := by
-    have : (w + w ^ 2) * k = 0 := by nlinarith
+    have : (w + w ^ 2) * k = 0 := by linarith only [e2, hm, e1, e3]
     rcases mul_eq_zero.1 this with h | h
     · exfalso; nlinarith [sq_nonneg w]
     · exact h
@@ -150,17 +150,17 @@ theorem chi_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s
         (Gm x 1 1 - Gm x 0 1) * (omega3 x * Gm x 1 1 - (-Gm x 0 1)) := by
       have : Gm x 0 0 = omega3 x * (Gm x 1 1 - Gm x 0 1) + Gm x 0 1 := by linarith
       rw [this]; ring
-    nlinarith [mul_pos hA' (neg_pos.2 hQn)]
+    linarith only [mul_pos hA' (neg_pos.2 hQn), hM', e, hA', hQn]
   have key := crown_alg (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) (Gm x 0 0) (omega3 x) (oblX0 x 3)
     (oblX2 x 3) (oblX6 x 3) hw hr' hq' hwp (by linarith) hQ (by
-      have := hT; nlinarith)
+      have := hT; linarith only [hT])
   obtain ⟨hi0, hk0, hjX⟩ := chi_zero_alg (Gm x 1 1) (-Gm x 0 1) (-Gm x 0 2) (-Gm x 1 2) (omega3 x) hw
     (by linarith) (by linarith) key (by linarith)
   have hac : 1 ≤ oblX0 x 4 + oblX6 x 4 := by
     have hb4 : 0 < oblX2 x 4 := T.X2_pos (v := 4) (by decide)
     have hl : omega4 x * oblX2 x 4 = oblX0 x 4 + oblX6 x 4 - 1 := by
       unfold omega4; field_simp
-    nlinarith [mul_pos hC.2.1 hb4]
+    linarith only [mul_pos hC.2.1 hb4, hl, hb4]
   exact hnl (AxisGen.axis_lexAny0' F hM hs ht hac (by linarith) (by linarith) (by linarith))
 
 /-! ## (1b) `h7` from `b2 > 0` -/
@@ -176,7 +176,7 @@ theorem h7_of_b2 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F 
   have hRB := rn7_B F hRN
   have hH : 0 < H025 x := by
     rw [H025_eq, hRB]
-    nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 + omega3 x) hchi]
+    linarith only [mul_pos (by linarith : (0 : ℝ) < 1 + omega3 x) hchi, hw, hchi]
   have h0 := n0_W_neg F hAB
   rw [inner_neg_right] at h0
   have h2 := n2_V025_zero F
@@ -234,12 +234,12 @@ theorem z6_lt_z2_of_W (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
     rw [e] at h
     by_contra hn
     push Not at hn
-    nlinarith [mul_pos hc0 hn]
+    linarith only [mul_pos hc0 hn, h, hc0, hn]
   have id := z62_identity F
   have hlt : ⟪x 6 - x 2, x 5 - x 0⟫ < 0 := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg hAB.le hn, mul_pos hb2 hchi]
+    linarith only [mul_nonneg hAB.le hn, mul_pos hb2 hchi, hy, id, hAB, hn, hb2, hchi]
   rw [inner_sub_left] at hlt
   linarith
 

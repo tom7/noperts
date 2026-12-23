@@ -53,13 +53,13 @@ theorem tie_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {h : ℝ
   have hV : ⟪F.N 8, (x 3 - x 5) + h • (x 5 - x 0)⟫ = - F.f 8 (x 5) + (F.f 8 (x 5) - F.f 8 (x 0)) * h := by
     rw [inner_aff, eu, eN]
   rw [hV] at h8
-  have hneg : F.f 8 (x 5) - F.f 8 (x 0) < 0 := by nlinarith
+  have hneg : F.f 8 (x 5) - F.f 8 (x 0) < 0 := by nlinarith only [h8, hc, hh]
   refine ⟨by rw [eN]; exact hneg, ?_⟩
-  have hs1 : 1 < s := by nlinarith
+  have hs1 : 1 < s := by nlinarith only [hrel, ht, hneg, ha]
   have key : (s - 1) * (t - 1 + h) = s * t := by
     have h0 : F.f 8 (x 0) ≠ 0 := ha.ne
     apply mul_left_cancel₀ h0
-    nlinarith
+    nlinarith only [hrel, hh, h8, ht]
   have hu : x 3 - x 5 = s • (x 4 - x 0) + (t - 1) • (x 5 - x 0) := by
     calc x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) := by abel
       _ = _ := by rw [hx3]; module
@@ -76,7 +76,7 @@ theorem tie_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {h : ℝ
   simp only [real_inner_smul_right] at this
   have h1 : 0 < s - 1 := by linarith
   by_contra hn; push Not at hn
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos h1.le hn, mul_pos hs hvv]
+  linarith only [mul_nonpos_of_nonneg_of_nonpos h1.le hn, mul_pos hs hvv, this, h1, hn, hs, hvv]
 
 theorem pgTie_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
     (hpos : 0 < ⟪x 2 - x 5, x 5 - x 0⟫) :
@@ -103,8 +103,8 @@ theorem pgTie_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
   obtain ⟨d, hd3, hd8⟩ := tilt_exists_dot _ _ (li38 F) 1 (-1)
   set V' := (x 3 - x 5) + (h + δ) • (x 5 - x 0) with hV'
   obtain ⟨s0, s1, s2, s4, s5, s3, s6, s7⟩ := hS
-  have hy' : 0 < ⟪x 2 - x 5, V'⟫ := by rw [ip, hy]; nlinarith
-  have h8' : ⟪F.N 8, V'⟫ < 0 := by rw [ip, h8]; nlinarith
+  have hy' : 0 < ⟪x 2 - x 5, V'⟫ := by rw [ip, hy]; nlinarith only [hpos, hδ0]
+  have h8' : ⟪F.N 8, V'⟫ < 0 := by rw [ip, h8]; nlinarith only [hn8N, hδ0]
   have hT' : ⟪x 2 - x 6, V'⟫ < 0 := by
     have := H1 δ hδ0 hδ1'; rw [ip]; linarith
   have hv' : 0 < ⟪x 3 - x 4, V'⟫ := by

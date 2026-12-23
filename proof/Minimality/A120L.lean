@@ -29,20 +29,21 @@ private theorem part23 {K q α z L : ℝ} (hK : 1 / 2 < K) (hK1 : K < 1) (hz0 : 
     (hq : 1 - z / 2 < q) (hα : 1 - z / 2 < α) (B : ℝ) (hB : K * z * (K + z) < B * (1 + K)) :
     K * L * z ≤ K * α * L ^ 2 + q * B * z := by
   have h4 : 1 ≤ 4 * α * (q * (K + z) / (1 + K)) := by
-    have h1 : 4 * α * q ≥ (2 - z) ^ 2 := by nlinarith [mul_pos (by linarith : (0:ℝ) < α - (1 - z/2)) (by linarith : (0:ℝ) < q - (1 - z/2))]
+    have h1 : 4 * α * q ≥ (2 - z) ^ 2 := by nlinarith only [mul_pos (by linarith : (0:ℝ) < α - (1 - z/2)) (by linarith : (0:ℝ) < q - (1 - z/2)), hα, hq, hK, hK1, hz1]
     have h2 : (K + z) / (1 + K) ≥ (1 + 2 * z) / 3 := by
       rw [ge_iff_le, div_le_div_iff₀ (by norm_num) (by linarith)]; nlinarith
-    have h3 : (2 - z) ^ 2 * (1 + 2 * z) ≥ 3 := by nlinarith [mul_nonneg (sub_nonneg.2 hz1.le) (by nlinarith : (0:ℝ) ≤ 1 + 5 * z - 2 * z ^ 2)]
+    have h3 : (2 - z) ^ 2 * (1 + 2 * z) ≥ 3 := by nlinarith only [mul_nonneg (sub_nonneg.2 hz1.le) (by nlinarith : (0:ℝ) ≤ 1 + 5 * z - 2 * z ^ 2), hK, hK1, hz0, hz1]
     have hq0 : 0 < q := by linarith
-    calc (1:ℝ) ≤ (2 - z) ^ 2 * ((1 + 2 * z) / 3) := by nlinarith
+    calc (1:ℝ) ≤ (2 - z) ^ 2 * ((1 + 2 * z) / 3) := by nlinarith only [h3]
       _ ≤ (4 * α * q) * ((K + z) / (1 + K)) := by
-          apply mul_le_mul h1 h2 (by positivity) (by nlinarith)
+          apply mul_le_mul h1 h2 (by positivity) (by nlinarith only [h1])
       _ = 4 * α * (q * (K + z) / (1 + K)) := by ring
   have hB' : K * z * (K + z) / (1 + K) < B := by rw [div_lt_iff₀ (by linarith)]; exact hB
   have hqB : q * (K * z * (K + z) / (1 + K)) ≤ q * B := mul_le_mul_of_nonneg_left hB'.le (by linarith)
   have := quad_aux (L := L) (z := z) (a := α) (b := q * (K + z) / (1 + K)) (by linarith) h4
   have hb : K * (q * (K + z) / (1 + K) * z ^ 2) = q * (K * z * (K + z) / (1 + K)) * z := by ring
-  nlinarith [mul_le_mul_of_nonneg_left this (by linarith : 0 ≤ K), mul_le_mul_of_nonneg_right hqB hz0.le]
+  nlinarith only [mul_le_mul_of_nonneg_left this (by linarith : 0 ≤ K),
+    mul_le_mul_of_nonneg_right hqB hz0.le, hK, hK1, hb, this, hqB, hz0]
 
 
 
@@ -116,7 +117,7 @@ private theorem ineq17 {p q r δ c0 F u z n : ℝ}
     have hqB : q * (K * z - (1 - q) * (1 - z)) ≤ q * B := by
       rw [hB, hnK]
       have : 0 ≤ (1 - z) * ((2 - q) * (q - K)) := by
-        apply mul_nonneg (by linarith); apply mul_nonneg (by linarith) (by linarith)
+        apply mul_nonneg (by linarith only [hz1, hn, hq1, hr1, hn1, hpK, hK]); apply mul_nonneg (by linarith only [hz1, hn, hq1, hr1, hn1, hpK, hK]) (by linarith only [hz1, hn, hq1, hr1, hn1, hpK, hK])
       linarith only [this, mul_nonneg (sub_nonneg.2 hz1.le) (sub_nonneg.2 hpK.le)]
     have hB2 : K * z - (1 - q) * (1 - z) ≤ B := le_of_mul_le_mul_left hqB hq0
     have hlz : (1 - q) * (1 + K) < K * z := by linarith only [h18, hE0, mul_lt_mul_of_pos_right hpK hz0]
@@ -169,10 +170,10 @@ private theorem brace_nonneg {p q r δ c0 F u z n : ℝ}
     linear_combination q * hα
   have hα0 : 0 < 1 - u * (1 - z) := by
     by_contra hh; push Not at hh
-    nlinarith [mul_nonneg hF.le (neg_nonneg.2 hh)]
+    linarith only [mul_nonneg hF.le (neg_nonneg.2 hh), hu0, hα, hF, hh]
   have h1 := mul_le_mul_of_nonneg_right hPα.le hQ
   have h2 : 0 ≤ p * ((1 - r) * (1 - u * (1 - z)) * z) := by positivity
-  nlinarith
+  nlinarith only [h17, h1, h2, hn, hq1, hp0, hid]
 
 set_option maxHeartbeats 2000000 in
 /-- A120 2c: braces cannot be `≤ 0` when `Q < 0` -/
@@ -246,10 +247,10 @@ theorem ineq10 {p q r δ c0 F u z n : ℝ}
       have hδ0 : 0 < δ := by rw [hδ]; have : 0 < n := by linarith
                              positivity
       exact brace_neg hn hp0 hpK hq1 hr1 hz0 hz1 hF hu0 hδ hn1 h5
-        (by nlinarith) h13 hQ hh
+        (by nlinarith only [hn, hpK, hq1, hr1, hc1, hn1, hδ0]) h13 hQ hh
   have hid := expand_11 (q := q) (r := r) (c0 := c0) (F := F) (u := u) (z := z) hδ hα
   have h1 : 0 ≤ (1 - c0) * (1 - r) * (r - δ) :=
     mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)
-  nlinarith [mul_pos hu0 hbr]
+  linarith only [mul_pos hu0 hbr, hid, h1, hu0, hbr]
 
 end Minimality.A120L

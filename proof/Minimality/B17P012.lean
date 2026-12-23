@@ -48,12 +48,13 @@ theorem np_alg (a8 b8 c8 a b c p q r w μ : ℝ) (hp : 0 < p) (hr : 1 < r) (ha :
   have hc1 : 1 < c := by
     by_contra hh
     push Not at hh
-    nlinarith [mul_pos (add_pos ha hb) (sub_pos.2 hr), mul_nonneg (add_pos hp hq).le (sub_nonneg.2 hh)]
+    linarith only [mul_pos (add_pos ha hb) (sub_pos.2 hr),
+      mul_nonneg (add_pos hp hq).le (sub_nonneg.2 hh), K, ha, hb, hr, hp, hq, hh]
   have i1 : (r - c) * ((c - 1) * μ) ≤ (r - c) * (a + b) :=
     mul_le_mul_of_nonneg_left (by linarith) (by linarith)
   have i2 : (c - 1) * (p + q - a - b) < (c - 1) * ((r - c) * μ) :=
     mul_lt_mul_of_pos_left (by linarith) (by linarith)
-  nlinarith [i1, i2, K]
+  linarith only [i1, i2, K]
 
 /-- feasibility of the tilt for `n8 = 0`: `C (b8 - a8) < c8 (A + B)`. -/
 private theorem feas1 (A B C p q r a8 b8 c8 : ℝ) (hA : 0 < A) (hB : 0 < B) (hr : 1 < r) (hb8 : 0 < b8)
@@ -81,7 +82,7 @@ private theorem feas2 (A B p q r a8 b8 c8 a3 b3 c3 w : ℝ) (hA : 0 < A) (hB : 0
   have h2 : (r - 1) * c8 * A = b8 * (p * B - q * A) := by linear_combination A * E8 - p * hv8
   have hD' : 0 < p * (B - w * A) := mul_pos hp (by linarith)
   have hpw : p * w * A = (q + r - 1) * A := by rw [mul_comm p w, hw]
-  have hq : 0 < (p + r - 1) * B - q * A := by nlinarith [mul_pos (by linarith : 0 < r - 1) (add_pos hA hB)]
+  have hq : 0 < (p + r - 1) * B - q * A := by linarith only [mul_pos (by linarith : 0 < r - 1) (add_pos hA hB), hr, hD', hpw, hA, hB]
   have key : r * (r - 1) * (c8 * A * a3 + c3 * B * b8) = a3 * b8 * ((p + r - 1) * B - q * A) := by
     linear_combination (r * a3) * h2 + ((r - 1) * b8) * h1
   have hab : 0 < a3 * b8 * ((p + r - 1) * B - q * A) := mul_pos (mul_pos ha3 hb8) hq
@@ -123,7 +124,7 @@ private theorem dlt_h (hM : 0 < M22_012 x) {i j : Fin 7} (h : h012 x i < h012 x 
     ⟪x i, V012 x⟫ < ⟪x j, V012 x⟫ := by
   have e := inner_diff_h hM.ne' i j
   rw [inner_sub_left] at e
-  nlinarith [mul_pos hM (sub_pos.2 h)]
+  linarith only [mul_pos hM (sub_pos.2 h), e, hM, h]
 
 private theorem deq_h (hM : 0 < M22_012 x) {i j : Fin 7} (h : h012 x i = h012 x j) :
     ⟪x i, V012 x⟫ = ⟪x j, V012 x⟫ := by
@@ -264,8 +265,9 @@ theorem wd4_pos (F : S0xFac 9 s0x_S24 x) :
     linear_combination (oblX0 x 3) * h5 - (oblX0 x 4) * h3 + (-(F.f 7 (x 1) * oblX0 x 4)) * hwp
   by_contra hn
   push Not at hn
-  nlinarith [mul_nonneg hp.le (neg_nonneg.2 hn), mul_pos hp (neg_pos.2 hu),
-    mul_nonneg (mul_nonneg hp.le (neg_nonneg.2 hn)) (neg_nonneg.2 hu.le), mul_pos hp (neg_pos.2 h50)]
+  linarith only [mul_nonneg hp.le (neg_nonneg.2 hn), mul_pos hp (neg_pos.2 hu),
+    mul_nonneg (mul_nonneg hp.le (neg_nonneg.2 hn)) (neg_nonneg.2 hu.le),
+    mul_pos hp (neg_pos.2 h50), key, hp, hn, hu, h50]
 
 /-- Facet incidence in oblique coordinates (`v` and `6` on facet `t`). -/
 theorem inc_t (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v : Fin 7) (hv : v ∈ s0x_S24 t)
@@ -289,7 +291,8 @@ theorem n8_facts (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hA : 0 < Gm x 1 
   have hb8 : 0 < F.f 8 (x 2) - F.f 8 (x 1) := by
     by_contra hh
     push Not at hh
-    nlinarith [mul_nonneg (sub_nonneg.2 hD.le) (neg_nonneg.2 hh), mul_neg_of_pos_of_neg hA hk]
+    linarith only [mul_nonneg (sub_nonneg.2 hD.le) (neg_nonneg.2 hh), mul_neg_of_pos_of_neg hA hk,
+      hv8, hD, hh, hA, hk]
   refine ⟨hb8, ?_⟩
   nlinarith [mul_pos hw hb8]
 

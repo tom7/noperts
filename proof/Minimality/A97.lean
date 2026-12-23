@@ -99,7 +99,7 @@ private theorem depth_45X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
   have hTD : ⟪Tv x, x 2 - x 6⟫ = 0 := T_perpD
   have hTW : 0 < ⟪Tv x, A65.Wv x⟫ := by
     unfold Tv; rw [inner_add_left, real_inner_smul_left, real_inner_smul_left]
-    nlinarith [mul_pos hν m4, mul_pos hρ m5]
+    linarith only [mul_pos hν m4, mul_pos hρ m5, hν, m4, hρ, m5]
   have hTQ : 0 < ⟪Tv x, F.N 7⟫ := by rw [real_inner_comm]; exact s7
   have q4 : 0 < ⟪x 4 - x 0, F.N 7⟫ := by rw [real_inner_comm]; exact hB4
   have q5 : 0 < ⟪x 5 - x 0, F.N 7⟫ := by rw [real_inner_comm]; exact hB5
@@ -112,7 +112,7 @@ private theorem depth_45X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
     rw [e5, hTD, mul_zero, zero_div, zero_add]
     exact add_pos (div_pos (mul_pos m5 hTW) wpos) (div_pos (mul_pos q5 hTQ) qpos)
   rw [inner_sub_left] at p4 p5
-  constructor <;> linarith
+  constructor <;> linarith only [p4, p5]
 
 /-! ## 2b: tilts and the generic closers -/
 
@@ -223,8 +223,8 @@ private theorem z3_gt_minX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestD
   have L := depth3 hx3 (Tv x)
   rw [inner_sub_left, inner_sub_left, inner_sub_left] at L
   rcases le_total ⟪x 4, Tv x⟫ ⟪x 5, Tv x⟫ with h | h
-  · left; nlinarith [mul_nonneg ht.le (sub_nonneg.2 h), mul_pos hst (sub_pos.2 d4)]
-  · right; nlinarith [mul_nonneg hs.le (sub_nonneg.2 h), mul_pos hst (sub_pos.2 d5)]
+  · left; linarith only [mul_nonneg ht.le (sub_nonneg.2 h), mul_pos hst (sub_pos.2 d4), L, ht, h, hst, d4]
+  · right; linarith only [mul_nonneg hs.le (sub_nonneg.2 h), mul_pos hst (sub_pos.2 d5), L, hs, h, hst, d5]
 
 private theorem close_highX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1)
@@ -268,7 +268,8 @@ private theorem close_tie4X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRest
   have h43 : ⟪x 4, Tv x⟫ < ⟪x 3, Tv x⟫ := by
     have L := depth3 hx3 (Tv x)
     rw [inner_sub_left, inner_sub_left, inner_sub_left] at L
-    nlinarith [mul_pos ht (show 0 < ⟪x 5, Tv x⟫ - ⟪x 4, Tv x⟫ by linarith), mul_pos hst (sub_pos.2 d4)]
+    linarith only [mul_pos ht (show 0 < ⟪x 5, Tv x⟫ - ⟪x 4, Tv x⟫ by linarith),
+      mul_pos hst (sub_pos.2 d4), h4, h5', L, ht, hst, d4]
   have hU := upNX F hCR hq hr hR h8 ht1 R (x 4 - x 6)
   have hD := dnNX F hCR hq hr hR h8 ht1 R (x 4 - x 6) h3 h5
   have t46 : ⟪x 6, Tv x⟫ = ⟪x 4, Tv x⟫ := by rw [← T_z26]; exact h4.symm
@@ -307,7 +308,8 @@ private theorem close_tie5X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRest
   have h53 : ⟪x 5, Tv x⟫ < ⟪x 3, Tv x⟫ := by
     have L := depth3 hx3 (Tv x)
     rw [inner_sub_left, inner_sub_left, inner_sub_left] at L
-    nlinarith [mul_pos hs (show 0 < ⟪x 4, Tv x⟫ - ⟪x 5, Tv x⟫ by linarith), mul_pos hst (sub_pos.2 d5)]
+    linarith only [mul_pos hs (show 0 < ⟪x 4, Tv x⟫ - ⟪x 5, Tv x⟫ by linarith),
+      mul_pos hst (sub_pos.2 d5), h5', h4, L, hs, hst, d5]
   have hU := upNX F hCR hq hr hR h8 ht1 R (x 5 - x 2)
   have hD := dnNX F hCR hq hr hR h8 ht1 R (x 5 - x 2) h3 h5
   have t25 : ⟪x 2, Tv x⟫ = ⟪x 5, Tv x⟫ := h5'.symm
@@ -373,7 +375,7 @@ private theorem TW_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
   have hν : 0 < nu x := A46b.nu_pos F hCR hq hr hR (HB.hB_of_core hCR hq hr).2
   obtain ⟨m4, m5⟩ := MW_pos F hCR hR
   unfold Tv; rw [inner_add_left, real_inner_smul_left, real_inner_smul_left]
-  nlinarith [mul_pos hν m4, mul_pos hρ m5]
+  linarith only [mul_pos hν m4, mul_pos hρ m5, hν, m4, hρ, m5]
 
 private theorem z32T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) :
@@ -486,8 +488,8 @@ private theorem n8A_pos97 (F : S0xFac 9 s0x_S24 x) (hr : Yf x 3 2 ≤ 1) (hJ : �
   have a0 : ⟪x 0 - x 1, F.N 8⟫ = ⟪F.N 8, x 0 - x 1⟫ := real_inner_comm _ _
   rw [k3, k6, a2, a0] at d3
   by_contra h; push Not at h
-  nlinarith [mul_nonneg hp.le (neg_nonneg.2 h), mul_pos hq (neg_pos.2 hJ),
-    mul_nonneg kpos.le (sub_nonneg.2 hr')]
+  linarith only [mul_nonneg hp.le (neg_nonneg.2 h), mul_pos hq (neg_pos.2 hJ),
+    mul_nonneg kpos.le (sub_nonneg.2 hr'), d3, hp, h, hq, hJ, kpos, hr']
 
 def rimK : ZMod 5 → Fin 7 := ![1, 2, 5, 3, 6]
 private theorem rimK_inj : Function.Injective rimK := by decide
@@ -654,7 +656,7 @@ theorem LE_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hx3 := hCR.2.2.2.2.2.2.1
   have hLW : 0 < ⟪x 3 - x 0, A65.Wv x⟫ := by
     rw [hx3, inner_add_left, real_inner_smul_left, real_inner_smul_left]
-    nlinarith [mul_pos hs m4, mul_pos ht m5]
+    linarith only [mul_pos hs m4, mul_pos ht m5, hs, m4, ht, m5]
   obtain ⟨-, -, hl0, hl1⟩ := A84.lam_range F hCR hq hr
   have hv : A65.Wv x = (1 - WallEdges.lam x) • (x 3 - x 2) + WallEdges.lam x • (x 3 - x 6) := by
     have hl : WallEdges.lam x = footLam (x 2) (x 6) (x 3) := rfl
@@ -663,7 +665,7 @@ theorem LE_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   rw [hW, inner_add_right, real_inner_smul_right] at hLW
   have hc := real_inner_comm (x 3 - x 0) (x 6 - x 2)
   by_contra hn; push Not at hn
-  nlinarith [mul_nonneg (sub_pos.2 hl1).le (neg_nonneg.2 hn)]
+  nlinarith only [mul_nonneg (sub_pos.2 hl1).le (neg_nonneg.2 hn), hu, hc, hl1, hn, hLW, hl0]
 
 private theorem low5L (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫)
@@ -763,9 +765,10 @@ private theorem n3B_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
     unfold tau
     linear_combination (-(nu x)) * e4 - rho x * e5
   by_contra h; push Not at h
-  have hβ : 0 < nu x * oblX2 x 4 + rho x * oblX2 x 5 := by nlinarith [mul_pos hν b4, mul_pos hρ b5]
-  have hγ : 0 < nu x * oblX6 x 4 + rho x * oblX6 x 5 := by nlinarith [mul_pos hν c4, mul_pos hρ c5]
-  nlinarith [mul_pos hτ hA, mul_nonneg hβ.le h, mul_nonneg hγ.le hC]
+  have hβ : 0 < nu x * oblX2 x 4 + rho x * oblX2 x 5 := by linarith only [mul_pos hν b4, mul_pos hρ b5, hν, b4, hρ, b5]
+  have hγ : 0 < nu x * oblX6 x 4 + rho x * oblX6 x 5 := by linarith only [mul_pos hν c4, mul_pos hρ c5, hν, c4, hρ, c5]
+  linarith only [mul_pos hτ hA, mul_nonneg hβ.le h, mul_nonneg hγ.le hC, key, hτ, hA, hβ, h, hγ,
+    hC]
 
 /-- facet-3 sign `U < V` in the `R = 0` case (A95 sec. 1b (4)). -/
 private theorem UV_R0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -1052,9 +1055,9 @@ private theorem tie_R0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
     · exact lp_neg s2
     · exact lp_neg s4
     · exact lp_neg hn5
-  · exact lp_tie2 (by rw [inner_sub_left]; linarith) (by rw [inner_neg_right, hR0]; ring) (by linarith)
-  · exact Or.inr ⟨by rw [inner_sub_left]; linarith, Or.inl (by rw [inner_neg_right]; linarith)⟩
-  · exact Or.inr ⟨by rw [inner_sub_left]; linarith, Or.inl (by rw [inner_neg_right]; linarith)⟩
+  · exact lp_tie2 (by rw [inner_sub_left]; linarith only [h5, uW']) (by rw [inner_neg_right, hR0]; ring) (by linarith only [h5, uW'])
+  · exact Or.inr ⟨by rw [inner_sub_left]; linarith only [z26, hLE], Or.inl (by rw [inner_neg_right]; linarith only [z26, hLE])⟩
+  · exact Or.inr ⟨by rw [inner_sub_left]; linarith only [h4, dL], Or.inl (by rw [inner_neg_right]; linarith only [h4, dL])⟩
   · exact Or.inl (by rw [inner_sub_left]; linarith)
 
 theorem tau_tie_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -1070,8 +1073,9 @@ theorem tau_tie_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
   have hid : ⟪x 5 - x 2, x 3 - x 0⟫ = P5 x + ⟪x 5 - x 3, x 2 - x 0⟫ := by
     unfold P5
     simp only [inner_sub_left, inner_sub_right]
-    linarith [real_inner_comm (x 5) (x 3), real_inner_comm (x 5) (x 0), real_inner_comm (x 5) (x 2),
-      real_inner_comm (x 2) (x 3), real_inner_comm (x 2) (x 0), real_inner_comm (x 3) (x 0)]
+    linarith only [real_inner_comm (x 5) (x 3), real_inner_comm (x 5) (x 0),
+      real_inner_comm (x 5) (x 2), real_inner_comm (x 2) (x 3), real_inner_comm (x 2) (x 0),
+      real_inner_comm (x 3) (x 0)]
   have hRle : ⟪x 5 - x 2, x 3 - x 0⟫ ≤ 0 := by rw [hid]; linarith
   rcases hRle.lt_or_eq with hlt | heq
   · exact Or.inr (low5L F hCR hq hr hR h8 ht1 hτ hLE hlt h5)
@@ -1182,11 +1186,12 @@ private theorem core1 {A3 A8 B3 B8 pw qw pT qT n3w n8w n8T : ℝ} (h3w : n3w = A
   have e1 : A3 * (qT * pw - qw * pT) = qT * n3w := by linear_combination (-qT) * h3w + qw * h3T
   have hD : 0 < qT * pw - qw * pT := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg hA3.le (neg_nonneg.2 h), mul_pos hqT hn3]
+    linarith only [mul_nonneg hA3.le (neg_nonneg.2 h), mul_pos hqT hn3, e1, hA3, h, hqT, hn3]
   have e2 : qT * n8w = qw * n8T + A8 * (qT * pw - qw * pT) := by
     linear_combination qT * h8w - qw * h8T
   by_contra h; push Not at h
-  nlinarith [mul_nonneg hqT.le (neg_nonneg.2 h), mul_pos hqw hn8T, mul_pos hA8 hD]
+  linarith only [mul_nonneg hqT.le (neg_nonneg.2 h), mul_pos hqw hn8T, mul_pos hA8 hD, e2, hqT, h,
+    hqw, hn8T, hA8, hD]
 
 private theorem core2 {A3 A5 B3 B5 pw qw pT qT n5w n5T : ℝ} (h3w : 0 = A3 * pw + B3 * qw)
     (h3T : 0 = A3 * pT + B3 * qT) (h5w : n5w = A5 * pw + B5 * qw) (h5T : n5T = A5 * pT + B5 * qT)
@@ -1199,7 +1204,7 @@ private theorem core2 {A3 A5 B3 B5 pw qw pT qT n5w n5T : ℝ} (h3w : 0 = A3 * pw
   have e2 : qw * n5T = qT * n5w := by
     linear_combination qw * h5T - qT * h5w - A5 * e1'
   by_contra h; push Not at h
-  nlinarith [mul_nonneg hqw.le h, mul_neg_of_pos_of_neg hqT hn5]
+  linarith only [mul_nonneg hqw.le h, mul_neg_of_pos_of_neg hqT hn5, e2, hqw, h, hqT, hn5]
 
 private theorem w0_perpE (F : S0xFac 9 s0x_S24 x) : ⟪w0 x, x 2 - x 6⟫ = 0 := by
   obtain ⟨-, d26, -⟩ := w0_depths F (hd5 F)
@@ -1223,11 +1228,12 @@ theorem s_gt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
     rw [hx3, inner_add_right, real_inner_smul_right, real_inner_smul_right]
   have n8N : 0 ≤ ⟪F.N 8, x 5 - x 0⟫ := by
     by_contra h; push Not at h
-    nlinarith [mul_pos ht (neg_pos.2 h), mul_nonneg (sub_nonneg.2 hs1) m8.le]
+    linarith only [mul_pos ht (neg_pos.2 h), mul_nonneg (sub_nonneg.2 hs1) m8.le, e8, e8', ht, h,
+      hs1, m8]
   have n8T : 0 < ⟪F.N 8, Tv x⟫ := by
     have : ⟪F.N 8, Tv x⟫ = nu x * ⟪F.N 8, x 4 - x 0⟫ + rho x * ⟪F.N 8, x 5 - x 0⟫ := by
       unfold Tv; rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
-    rw [this]; nlinarith [mul_pos hν m8, mul_nonneg hρ.le n8N]
+    rw [this]; linarith only [mul_pos hν m8, mul_nonneg hρ.le n8N, hν, m8, hρ, n8N]
   obtain ⟨-, -, -, hT3, -, -, hT7⟩ := T_signs0 F hCR hq hr hR ht1
   obtain ⟨-, -, -, w3, -, -, -, -, w8⟩ := A84.W_signs F hCR hq hr hR
   obtain ⟨-, -, -, -, -, -, n7w⟩ := w0_nsigns F hCR hq hr hR hB5 hJ6
@@ -1280,7 +1286,8 @@ theorem b5_n3pos_n8nonpos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
     simp only [inner_add_left, real_inner_smul_left, inner_sub_left] at h
     exact h
   have z43 : ⟪x 4, w0 x⟫ < ⟪x 3, w0 x⟫ := by
-    nlinarith [mul_pos (sub_pos.2 hs1) (sub_pos.2 z04), mul_pos ht (show 0 < ⟪x 5, w0 x⟫ - ⟪x 0, w0 x⟫ by linarith)]
+    linarith only [mul_pos (sub_pos.2 hs1) (sub_pos.2 z04),
+      mul_pos ht (show 0 < ⟪x 5, w0 x⟫ - ⟪x 0, w0 x⟫ by linarith), d52, z02, q, hs1, z04, ht]
   refine gen_closer F rimR6 (by norm_num) rimR6_inj {3, 6, 7} {0, 1, 2, 4, 5, 8} rimR6_cyc
     (w0 x) (-A65.Wv x) (x 6 - x 2) ?_ ?_ [(0, 1), (1, 2), (0, 5), (5, 4), (4, 3), (3, 2)] ?_ prsR6_ok
   · intro j hj
@@ -1331,7 +1338,7 @@ theorem b5_n8_tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
       · exact absurd h1 hκ.ne'
       · linarith
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg hy0.le (neg_nonneg.2 hn)]
+    linarith only [mul_nonneg hy0.le (neg_nonneg.2 hn), w8, h', hy0, hn]
   obtain ⟨d52, d26, -⟩ := w0_depths F hd
   have hJ := tie_J F hCR hq hr hR hB5
   have hEE : ⟪x 6, x 2 - x 6⟫ < ⟪x 2, x 2 - x 6⟫ := by
@@ -1393,7 +1400,7 @@ theorem b5_n3zero (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   have hτ : 0 < tau x := by
     rw [n5_T F] at n5T
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 h) (neg_pos.2 (F.neg 5 0 (by decide))).le]
+    linarith only [mul_nonneg (neg_nonneg.2 h) (neg_pos.2 (F.neg 5 0 (by decide))).le, n5T, h]
   exact tau_pos_closed F hCR hq hr hR ht1 hA hJ hJ' hG hP5 hkj hτ
 
 def rimKJ : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
@@ -1433,9 +1440,10 @@ theorem n8_posb (F : S0xFac 9 s0x_S24 x) (hq : 0 < Yf x 3 1) (hr : Yf x 3 2 ≤ 
   rw [hB] at e3 ⊢
   have hA : 0 < ⟪F.N 8, x 0 - x 1⟫ := by
     by_contra hneg; push Not at hneg
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hp.le hneg, mul_pos hq (mul_pos (neg_pos.2 hJ) c8),
-      mul_nonneg (sub_nonneg.2 hr) c8.le]
-  nlinarith [mul_pos (neg_pos.2 hJ) c8]
+    nlinarith only [mul_nonpos_of_nonneg_of_nonpos hp.le hneg,
+      mul_pos hq (mul_pos (neg_pos.2 hJ) c8), mul_nonneg (sub_nonneg.2 hr) c8.le, h3, h6, e3, hp,
+      hneg, hq, hJ, c8, hr]
+  linarith only [mul_pos (neg_pos.2 hJ) c8, hA, hJ, c8]
 
 /-- facet 2 tie at the C level: `N2 . (C) < 0` -/
 theorem n2_C_neg (F : S0xFac 9 s0x_S24 x) (hd : 1 < Yf x 5 0 + Yf x 5 1) (hf : 0 < Yf x 5 2) :
@@ -1453,7 +1461,7 @@ theorem n2_C_neg (F : S0xFac 9 s0x_S24 x) (hd : 1 < Yf x 5 0 + Yf x 5 1) (hf : 0
     rw [hxi]; simp only [inner_add_right, real_inner_smul_right]
   rw [h5, h0, h2] at e5
   by_contra hneg; push Not at hneg
-  nlinarith [mul_nonneg hf.le hneg, mul_pos (sub_pos.2 hd) c2]
+  linarith only [mul_nonneg hf.le hneg, mul_pos (sub_pos.2 hd) c2, e5, hf, hneg, hd, c2]
 
 /-- the 'j > k' view `A - B`, tilt `C`: closes by LexAny -/
 theorem kj_of_guard (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -1480,9 +1488,10 @@ theorem kj_of_guard (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
     have : 0 < Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2 := hM
     have gs := (A46b.gram_strict F hCR hq hr)
     apply div_nonneg _ this.le
-    nlinarith [mul_nonneg (by linarith : 0 ≤ Gm x 1 1 - Gm x 0 1) (neg_nonneg.2 g02),
-      mul_nonneg (by linarith : 0 ≤ Gm x 0 0 - Gm x 0 1) (neg_nonneg.2 g12)]
-  have hd1 : 1 < Yf x 5 0 + Yf x 5 1 := by nlinarith [mul_nonneg hf.le hmu]
+    linarith only [mul_nonneg (by linarith : 0 ≤ Gm x 1 1 - Gm x 0 1) (neg_nonneg.2 g02),
+      mul_nonneg (by linarith : 0 ≤ Gm x 0 0 - Gm x 0 1) (neg_nonneg.2 g12), hjk, g12, g02,
+      g00, g01]
+  have hd1 : 1 < Yf x 5 0 + Yf x 5 1 := by linarith only [mul_nonneg hf.le hmu, h5, hf, hmu]
   have n2C := n2_C_neg F hd1 hf
   have n8 := n8_posb F hq0 hr hJ hp
   have hu := h02_of F hCR hq hr hA

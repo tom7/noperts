@@ -86,7 +86,7 @@ private theorem vs_dec_pos (F : S0xFac 9 s0x_S24 x) (w : Fin 7) (h3 : F.f 3 (x w
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub, F.zero 2 0 (by decide),
     F.zero 2 2 (by decide), F.zero 2 5 (by decide), sub_zero, mul_zero, add_zero, zero_add] at e2
   refine ⟨α, β, γ, ?_, ?_, h⟩
-  · by_contra hn; push Not at hn; nlinarith
+  · by_contra hn; push Not at hn; nlinarith only [h3, e3, n32, hn]
   · by_contra hn; push Not at hn; nlinarith
 
 theorem vs_ident (hT : Q45TieLocusB1 x) (w : Fin 7) {α β γ : ℝ}
@@ -115,7 +115,8 @@ private theorem vs_gam (hT : Q45TieLocusB1 x) {α β γ : ℝ}
     simp [h0] at hc
   rw [t2, t6] at e
   by_contra hh; push Not at hh
-  nlinarith [mul_nonneg (sub_nonneg.2 hh) hc.le, mul_pos_of_neg_of_neg hg (neg_neg_of_pos hn)]
+  linarith only [mul_nonneg (sub_nonneg.2 hh) hc.le, mul_pos_of_neg_of_neg hg (neg_neg_of_pos hn),
+    e, hh, hc, hg, hn]
 
 /-- V-STAR lemma vstar_cone6 (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
 private theorem vstar_cone6 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) :
@@ -130,7 +131,8 @@ private theorem vstar_cone6 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc 
     F.zero 1 6 (by decide), sub_zero] at e1
   have hg : γ < 0 := by
     by_contra hn; push Not at hn
-    nlinarith [mul_pos hα (neg_pos.2 n12), mul_pos hβ (neg_pos.2 n14), mul_nonneg hn (neg_pos.2 n15).le]
+    linarith only [mul_pos hα (neg_pos.2 n12), mul_pos hβ (neg_pos.2 n14),
+      mul_nonneg hn (neg_pos.2 n15).le, e1, hα, n12, hβ, n14, hn, n15]
   exact ⟨α, β, hα, hβ, vs_gam hT h hc hg, vs_ident hT 6 h⟩
 
 /-- V-STAR lemma vstar_cone1 (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
@@ -153,7 +155,7 @@ private theorem vstar_dich (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc :
   · push Not at hp
     right
     rw [h]
-    nlinarith [mul_pos hα hU, mul_nonneg (add_pos hα hβ).le (neg_nonneg.2 hp)]
+    linarith only [mul_pos hα hU, mul_nonneg (add_pos hα hβ).le (neg_nonneg.2 hp), hα, hU, hβ, hp]
 
 /-- V-STAR lemma vstar_elim (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
 private theorem vstar_elim (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h5 : 1 ≤ oblX0 x 5)
@@ -177,10 +179,12 @@ private theorem vstar_elim (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h5 :
       (oblX2 x 5 * oblX6 x 4 + (1 - oblX2 x 4) * oblX6 x 5) * ⟪x 6 - x 1, x 4 - x 2⟫ := by
     linear_combination (oblX2 x 5) * (e4 + r4) + (oblX2 x 4 - 1) * (t - e5 - r5)
   have p1 : 0 < oblX0 x 4 * oblX2 x 5 + (1 - oblX2 x 4) * (oblX0 x 5 - 1) := by
-    nlinarith [mul_pos ha4 hb5, mul_nonneg (sub_nonneg.2 hb4) (sub_nonneg.2 h5)]
+    linarith only [mul_pos ha4 hb5, mul_nonneg (sub_nonneg.2 hb4) (sub_nonneg.2 h5), ha4, hb5, hb4,
+      h5]
   have p2 : 0 < oblX2 x 5 * oblX6 x 4 + (1 - oblX2 x 4) * oblX6 x 5 := by
-    nlinarith [mul_pos hb5 hc4, mul_nonneg (sub_nonneg.2 hb4) hc5.le]
-  nlinarith [mul_nonneg p1.le (neg_nonneg.2 n0), mul_nonneg p2.le (neg_nonneg.2 n6)]
+    linarith only [mul_pos hb5 hc4, mul_nonneg (sub_nonneg.2 hb4) hc5.le, hb5, hc4, hb4, hc5]
+  linarith only [mul_nonneg p1.le (neg_nonneg.2 n0), mul_nonneg p2.le (neg_nonneg.2 n6), c1, key,
+    p1, n0, p2, n6]
 
 private theorem vs_x3u (hT : Q45TieLocusB1 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -206,11 +210,14 @@ private theorem vstar_kle0 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc :
   have a01 : x 0 - x 1 = -(x 1 - x 0) := by abel
   refine ⟨?_, ?_, ?_⟩
   · rw [a36, inner_sub_left, vs_x3u hT hd, h6]
-    nlinarith [mul_pos hα hU, mul_nonneg (sub_nonneg.2 (le_of_lt (lt_trans hs1 h1)) : 0 ≤ α + β - s) (neg_nonneg.2 hk)]
+    linarith only [mul_pos hα hU,
+      mul_nonneg (sub_nonneg.2 (le_of_lt (lt_trans hs1 h1)) : 0 ≤ α + β - s) (neg_nonneg.2 hk), hα,
+      hU, hs1, h1, hk]
   · rw [a06, inner_neg_left, h6]
-    nlinarith [mul_pos hα hU, mul_nonneg (add_pos hα hβ).le (neg_nonneg.2 hk)]
+    linarith only [mul_pos hα hU, mul_nonneg (add_pos hα hβ).le (neg_nonneg.2 hk), hα, hU, hβ, hk]
   · rw [a01, inner_neg_left, h1']
-    nlinarith [mul_pos hα' hU, mul_nonneg (add_pos hα' hβ').le (neg_nonneg.2 hk)]
+    linarith only [mul_pos hα' hU, mul_nonneg (add_pos hα' hβ').le (neg_nonneg.2 hk), hα', hU, hβ',
+      hk]
 
 abbrev vstL : Fin 3 → Lev := ![Lev.pair 4 2, Lev.pair 6 4, Lev.pair 5 0]
 def vstRim4 : ZMod 4 → Fin 7 := ![0, 6, 3, 5]

@@ -163,7 +163,8 @@ theorem j8a (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (hω5 : 
     have h := B17.b17_frep F 8 3
     rw [F.zero 8 3 (by decide), F.zero 8 6 (by decide)] at h
     have key : 0 < oblX0 x 3 * (F.f 8 (x 0) - F.f 8 (x 1)) := by
-      nlinarith [mul_nonneg (sub_nonneg.2 hr) (neg_nonneg.2 f81.le), mul_pos hq (neg_pos.2 hJ')]
+      linarith only [mul_nonneg (sub_nonneg.2 hr) (neg_nonneg.2 f81.le),
+        mul_pos hq (neg_pos.2 hJ'), h, hr, f81, hq, hJ']
     exact sub_pos.1 (pos_of_mul_pos_right key hp.le)
   have hNN : 0 < ⟪x 4 - x 3, x 4 - x 3⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide)))
   have n3u : 0 < ⟪F.N 3, x 3 - x 6⟫ := by
@@ -256,19 +257,19 @@ theorem j8b (F : S0xFac 9 s0x_S24 x) (hω3 : 0 < omega3 x) (hω5 : 0 < omega5 x)
       (-σ0 * -1 * Minimality.det3 (x 1 - x 0) B (x 2 - x 6))
       (-σ0 * -1 * Minimality.det3 (x 1 - x 0) B (x 0 - x 1)) := by
     rw [dB A B C v01 vu, dB A B C v01 vD]
-    exact A54.lp_ge (by nlinarith [mul_nonneg hσ.le (sub_nonneg.2 hr)]) (by nlinarith)
+    exact A54.lp_ge (by linarith only [mul_nonneg hσ.le (sub_nonneg.2 hr), hσ, hr]) (by linarith only [hσ, hr])
   have R23 : LexPos3 (-σ0 * 1 * Minimality.det3 (x 3 - x 2) B (x 3 - x 6))
       (-σ0 * 1 * Minimality.det3 (x 3 - x 2) B (x 2 - x 6))
       (-σ0 * 1 * Minimality.det3 (x 3 - x 2) B (x 0 - x 1)) := by
-    rw [dB A B C v23 vu]; exact Or.inl (by nlinarith [mul_pos hσ hp])
+    rw [dB A B C v23 vu]; exact Or.inl (by linarith only [mul_pos hσ hp, hσ, hp])
   have R34 : LexPos3 (-σ0 * -1 * Minimality.det3 (x 4 - x 3) B (x 3 - x 6))
       (-σ0 * -1 * Minimality.det3 (x 4 - x 3) B (x 2 - x 6))
       (-σ0 * -1 * Minimality.det3 (x 4 - x 3) B (x 0 - x 1)) := by
-    rw [dB A B C v34 vu]; unfold K8 at hK; exact Or.inl (by nlinarith [mul_pos hσ hK])
+    rw [dB A B C v34 vu]; unfold K8 at hK; exact Or.inl (by linarith only [mul_pos hσ hK, hσ, hK])
   have R40 : LexPos3 (-σ0 * -1 * Minimality.det3 (x 0 - x 4) B (x 3 - x 6))
       (-σ0 * -1 * Minimality.det3 (x 0 - x 4) B (x 2 - x 6))
       (-σ0 * -1 * Minimality.det3 (x 0 - x 4) B (x 0 - x 1)) := by
-    rw [dB A B C v40 vu]; exact Or.inl (by nlinarith [mul_pos hσ (sub_pos.2 h40)])
+    rw [dB A B C v40 vu]; exact Or.inl (by linarith only [mul_pos hσ (sub_pos.2 h40), hσ, h40])
   have hP4' := hP4
   unfold P4 at hP4'
   rw [inner_sub_left] at hP4'
@@ -309,7 +310,7 @@ theorem k8_pos (F : S0xFac 9 s0x_S24 x) (hJ : ⟪F.N 8, x 2 - x 1⟫ < 0) : 0 < 
   have hk : 0 < -F.f 8 (x 1) := neg_pos.2 (F.neg 8 1 (by decide))
   have hL := A585.aqbp_pos F
   have e := A585.nk_id F
-  have : 0 < -F.f 8 (x 1) * K8 x := by unfold K8; nlinarith [mul_neg_of_pos_of_neg hL hJ]
+  have : 0 < -F.f 8 (x 1) * K8 x := by unfold K8; linarith only [mul_neg_of_pos_of_neg hL hJ, e, hL, hJ]
   exact pos_of_mul_pos_right this hk.le
 
 /-- The bare-context facts shared by both cases. -/
@@ -330,7 +331,7 @@ theorem h02_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hD : 0 < ⟪x 2, x 2 - x 6⟫ - ⟪x 0, x 2 - x 6⟫ := by
     simp only [inner_sub_left, inner_sub_right, real_inner_comm] at hg hk ⊢; linarith
   rw [eu]; simp only [inner_add_right, real_inner_smul_right]
-  nlinarith [mul_pos (sub_pos.2 (lt_of_lt_of_le hlam hr')) hD]
+  linarith only [mul_pos (sub_pos.2 (lt_of_lt_of_le hlam hr')) hD, hA, hlam, hr', hD]
 
 theorem hvD_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) : 0 < ⟪x 2 - x 3, x 2 - x 6⟫ := by
@@ -358,9 +359,8 @@ theorem h40_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   rw [y0, y2] at hpr
   have hr' : oblX6 x 3 ≤ 1 := by rw [← Wire60.yr F]; exact hr
   rcases le_or_gt 1 (oblX0 x 4) with ha | ha
-  · nlinarith [mul_nonneg (sub_nonneg.2 ha) (sub_nonneg.2 hr'), mul_pos hc hp]
-  · nlinarith [mul_pos (show 0 < oblX6 x 4 - (1 - oblX0 x 4) by linarith) hp,
-      mul_nonneg (sub_nonneg.2 ha.le) (show 0 ≤ oblX0 x 3 - (1 - oblX6 x 3) by linarith)]
+  · linarith only [mul_nonneg (sub_nonneg.2 ha) (sub_nonneg.2 hr'), mul_pos hc hp, ha, hr', hc, hp]
+  · linarith only [mul_pos (show 0 < oblX6 x 4 - (1 - oblX0 x 4) by linarith) hp, mul_nonneg (sub_nonneg.2 ha.le) (show 0 ≤ oblX0 x 3 - (1 - oblX6 x 3) by linarith), hac, hp, ha, hpr]
 
 /-- The A59 1b depth guards at `u` (both open, see `Guard1b`). -/
 def Guard (x : Fin 7 → ℝ³) : Prop :=
@@ -427,12 +427,11 @@ theorem s_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
     rw [hr', hp']; ring
   have hpos : 0 < Yf x 3 0 * Yf x 5 2 - (1 - Yf x 5 0) * (1 - Yf x 3 2) := by
     rcases le_or_gt (1 - Yf x 5 0) 0 with hb | hb
-    · nlinarith [mul_pos hp hf, mul_nonneg (neg_nonneg.2 hb) (sub_nonneg.2 hr)]
-    · nlinarith [mul_nonneg hp.le (show 0 ≤ Yf x 5 2 - (1 - Yf x 5 0) by linarith),
-        mul_pos hb (show 0 < Yf x 3 0 - (1 - Yf x 3 2) by linarith)]
+    · linarith only [mul_pos hp hf, mul_nonneg (neg_nonneg.2 hb) (sub_nonneg.2 hr), hp, hf, hb, hr]
+    · linarith only [mul_nonneg hp.le (show 0 ≤ Yf x 5 2 - (1 - Yf x 5 0) by linarith), mul_pos hb (show 0 < Yf x 3 0 - (1 - Yf x 3 2) by linarith), df, hp, hb, hpr]
   by_contra hs1; push Not at hs1
-  nlinarith [mul_nonneg (sub_nonneg.2 hs1) (show 0 ≤ Yf x 3 0 + Yf x 3 2 - 1 by linarith),
-    mul_pos ht hpos, mul_nonneg hs.le (neg_nonneg.2 hK)]
+  linarith only [mul_nonneg (sub_nonneg.2 hs1) (show 0 ≤ Yf x 3 0 + Yf x 3 2 - 1 by linarith),
+    mul_pos ht hpos, mul_nonneg hs.le (neg_nonneg.2 hK), hpr, hE, hs1, ht, hpos, hs, hK]
 
 /-- **A60, mirror**: `J8' >= 0` gives `t < 1`. -/
 theorem t_lt_one' (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)

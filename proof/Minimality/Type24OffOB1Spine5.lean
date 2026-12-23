@@ -150,7 +150,7 @@ theorem sp5_H35 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x)
     have := mul_pos pal hP
     have := mul_nonneg pga.le (sub_nonneg.mpr hcon)
     nlinarith
-  nlinarith [mul_pos (sub_pos.mpr pbe) (neg_pos.mpr hk1)]
+  linarith only [mul_pos (sub_pos.mpr pbe) (neg_pos.mpr hk1), hk2, pbe, hk1]
 
 /-- `c < H3`, `N7 . u < 0`, `0 < N8 . u` (cone at `4`; the last two use `X6`). -/
 theorem sp5_N78 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
@@ -174,7 +174,7 @@ theorem sp5_N78 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have dh := congrArg (fun v => ⟪v, x 5 - x 0⟫) d2
   simp only [inner_add_left, real_inner_smul_left, hI] at dh
   have hx6' : ⟪x 6, x 5 - x 0⟫ = ⟪x 4, x 5 - x 0⟫ := by
-    have := hI 6 4; rw [hx6] at this; linarith
+    have := hI 6 4; rw [hx6] at this; linarith only [this]
   have hcI : ⟪x 4 - x 0, x 5 - x 0⟫ = ⟪x 4, x 5 - x 0⟫ - ⟪x 0, x 5 - x 0⟫ := hI 4 0
   have hHI : ⟪x 3 - x 0, x 5 - x 0⟫ = ⟪x 3, x 5 - x 0⟫ - ⟪x 0, x 5 - x 0⟫ := hI 3 0
   have hH : ⟪x 3 - x 0, x 5 - x 0⟫ = s * ⟪x 4 - x 0, x 5 - x 0⟫ + t * ⟪x 5 - x 0, x 5 - x 0⟫ := by
@@ -240,7 +240,7 @@ theorem sp5_N78 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     set d := F.f 8 (x 5)
     have key : t * (P * (0 - a) - c * (d - a)) = -a * (H - c) := by
       rw [hH]; linear_combination c * hd8
-    have : 0 < t * (P * (0 - a) - c * (d - a)) := by rw [key]; nlinarith
+    have : 0 < t * (P * (0 - a) - c * (d - a)) := by rw [key]; nlinarith only [hHc, f8_0]
     exact pos_of_mul_pos_right this ht.le
 
 /-- **Binet-Cauchy**. -/
@@ -266,7 +266,7 @@ theorem sp5_foot (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     have := sp5_binet (x 4 - x 0) (x 5 - x 0) (x 4 - x 0) (x 5 - x 0)
     rw [h0, inner_zero_left] at this
     rw [real_inner_comm (x 4 - x 0) (x 5 - x 0)] at this
-    nlinarith
+    linarith only [hG, this]
   obtain ⟨l, hl⟩ := eq_smul_cross_of_perp hn (d := F.N 3)
     (sp4_N_e4 F 3 (by decide) (by decide)) (sp4_N_e5 F 3 (by decide) (by decide))
   have hl0 : l ≠ 0 := by
@@ -289,7 +289,7 @@ theorem sp5_foot (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     rw [e6, inner_add_right, real_inner_comm]
   rw [i43, i53, i56, i46]
   have hH : 0 < s * ⟪x 4 - x 0, x 5 - x 0⟫ + t * ⟪x 5 - x 0, x 5 - x 0⟫ := by positivity
-  nlinarith [mul_nonneg hx.2 hH.le, mul_pos ht hG]
+  linarith only [mul_nonneg hx.2 hH.le, mul_pos ht hG, hH, ht, hG]
 
 end Minimality.T24.OSpec
 

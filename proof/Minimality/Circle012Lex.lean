@@ -3,6 +3,7 @@ module
 public import MathlibSubset
 public import Minimality.TailClassALits
 public import Minimality.TailK2Closed
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 @[expose] public section
 

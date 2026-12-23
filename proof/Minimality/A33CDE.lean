@@ -80,11 +80,12 @@ theorem keyC_alg {p q r w g Y gAC : ℝ} (hp : 0 < p) (hY : 0 < Y) (hAC : gAC �
   have hYj : 0 < Y - gAC := by linarith
   have h2 : p * (g - gAC) * Y ≤ (q + r - 1) * (Y - gAC) * Y := mul_le_mul_of_nonneg_right h1 hY.le
   have hpg : p * (-gAC) * (Y - gAC) ≤ p * (g - gAC) * Y := by
-    nlinarith [mul_le_mul_of_nonneg_left hcs hp.le]
+    linarith only [mul_le_mul_of_nonneg_left hcs hp.le, hcs, hp]
   by_contra h
   push Not at h
-  have hq' : (q + r - 1) * Y ≤ r * Y := by nlinarith
-  nlinarith [mul_lt_mul_of_pos_right h hYj, mul_le_mul_of_nonneg_right hq' hYj.le]
+  have hq' : (q + r - 1) * Y ≤ r * Y := by nlinarith only [hY, hq]
+  linarith only [mul_lt_mul_of_pos_right h hYj, mul_le_mul_of_nonneg_right hq' hYj.le, h2, hpg, h,
+    hYj, hq']
 
 theorem caseC_Cu_alg {p q r d e f Y gAC gBC : ℝ} (hp : 0 < p) (hY : 0 < Y) (hBC : gBC ≤ 0)
     (hpd : d ≤ p) (hqe : q ≤ e) (hrd : 0 < r * d - p * f) (hkey : p * (-gAC) ≤ r * Y) :
@@ -94,13 +95,14 @@ theorem caseC_Cu_alg {p q r d e f Y gAC gBC : ℝ} (hp : 0 < p) (hY : 0 < Y) (hB
   have h1 : 0 ≤ (p - d) * (r * Y - p * (-gAC)) := mul_nonneg (by linarith) (by linarith)
   have h2 : 0 ≤ p * ((q - e) * gBC) := mul_nonneg hp.le (mul_nonneg_of_nonpos_of_nonpos (by linarith) hBC)
   have h3 : 0 < Y * (r * d - p * f) := mul_pos hY hrd
-  nlinarith [mul_nonneg hp.le (neg_nonneg.2 h)]
+  linarith only [mul_nonneg hp.le (neg_nonneg.2 h), h1, h2, h3, hp, h]
 
 theorem caseC_Bu_alg {p q d e f r X gAB gBC : ℝ} (hAB : gAB ≤ 0) (hBC : gBC ≤ 0) (hX : 0 < X)
     (hpd : d ≤ p) (hqe : q < e) (hfr : f ≤ r) :
     (p - d) * gAB + (q - e) * X + (r - f) * gBC < 0 := by
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 hpd) hAB,
-    mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 hfr) hBC, mul_pos (sub_pos.2 hqe) hX]
+  linarith only [mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 hpd) hAB,
+    mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 hfr) hBC, mul_pos (sub_pos.2 hqe) hX, hpd, hAB,
+    hfr, hBC, hqe, hX]
 
 theorem wk_alg {p q r w g X Y gAB gAC gBC : ℝ} (hw : 0 < w) (hr : 0 < r) (hq : q ≤ 1)
     (hwp : w * p = q + r - 1) (hAB : gAB ≤ 0) (hAC : gAC ≤ 0)
@@ -112,33 +114,33 @@ theorem wk_alg {p q r w g X Y gAB gAC gBC : ℝ} (hw : 0 < w) (hr : 0 < r) (hq :
         w * (p * gAB + (q - 1) * X + r * gBC)) := by
     linear_combination (g + w * gAB) * hwp
   have s1 : r * (w * (-gAC) + w ^ 2 * (-gBC) - g + w * (-gAB)) ≤ 0 := by
-    rw [e]; nlinarith [mul_nonneg (sub_nonneg.2 hq) hN, mul_nonneg hw.le hH]
+    rw [e]; linarith only [mul_nonneg (sub_nonneg.2 hq) hN, mul_nonneg hw.le hH, hq, hN, hw, hH]
   have s2 : w * (-gAC) + w ^ 2 * (-gBC) - g + w * (-gAB) ≤ 0 := by
-    by_contra h; push Not at h; nlinarith [mul_pos hr h]
-  have s3 : w ^ 2 * (-gBC) ≤ w * Y := by nlinarith [mul_nonneg hw.le (neg_nonneg.2 hAB), mul_nonneg hw.le (neg_nonneg.2 hAC)]
+    by_contra h; push Not at h; linarith only [mul_pos hr h, s1, hr, h]
+  have s3 : w ^ 2 * (-gBC) ≤ w * Y := by linarith only [mul_nonneg hw.le (neg_nonneg.2 hAB), mul_nonneg hw.le (neg_nonneg.2 hAC), hAC, hm, s2, hw, hAB]
   by_contra h; push Not at h
-  nlinarith [mul_lt_mul_of_pos_left h hw]
+  linarith only [mul_lt_mul_of_pos_left h hw, s3, h, hw]
 
 theorem caseD_Cu_alg {p q r d e f w l Y gAC gBC : ℝ} (hY : 0 < Y) (hw : 0 < w) (hAC : gAC ≤ 0)
     (hpd : p < d) (hqe : e ≤ q) (hl : 1 < w * l) (hwk : w * (-gBC) ≤ Y)
     (h4 : 0 ≤ (r - f) + l * (e - q) - (d - p)) :
     0 < (p - d) * gAC + (q - e) * gBC + (r - f) * Y := by
   have hl0 : 0 < l := by
-    by_contra h; push Not at h; nlinarith [mul_nonpos_of_nonneg_of_nonpos hw.le h]
+    by_contra h; push Not at h; linarith only [mul_nonpos_of_nonneg_of_nonpos hw.le h, hl, hw, h]
   have hlk : 0 ≤ l * Y + gBC := by
     by_contra h; push Not at h
     nlinarith [mul_lt_mul_of_pos_left h hw, mul_lt_mul_of_pos_right hl hY]
   have h1 : (d - p + l * (q - e)) * Y ≤ (r - f) * Y := by
     apply mul_le_mul_of_nonneg_right _ hY.le; linarith
-  nlinarith [mul_nonneg (sub_nonneg.2 hqe) hlk, mul_pos (sub_pos.2 hpd) hY,
-    mul_nonneg (sub_pos.2 hpd).le (neg_nonneg.2 hAC)]
+  linarith only [mul_nonneg (sub_nonneg.2 hqe) hlk, mul_pos (sub_pos.2 hpd) hY,
+    mul_nonneg (sub_pos.2 hpd).le (neg_nonneg.2 hAC), h1, hqe, hlk, hpd, hY, hAC]
 
 theorem Bu_lex_alg {p q d e f r w X gAB gBC : ℝ} (hw : 0 < w) (hAB : gAB ≤ 0) (hBC : gBC ≤ 0)
     (hX : 0 < X) (hqe : e < q ∨ ¬ (gAB = 0 ∧ gBC = 0))
     (h0 : (p - d) * gAB + (q - e) * X + (r - f) * gBC = 0) :
     gAB + w * gBC < 0 := by
   by_contra h; push Not at h
-  have h1 : gAB = 0 := by nlinarith [mul_nonpos_of_nonneg_of_nonpos hw.le hBC]
+  have h1 : gAB = 0 := by linarith only [mul_nonpos_of_nonneg_of_nonpos hw.le hBC, h, hw, hBC, hAB]
   have h2 : gBC = 0 := by
     by_contra h2
     have : gBC < 0 := lt_of_le_of_ne hBC h2
@@ -342,7 +344,7 @@ theorem caseDE_close (hF : B17Facts x F s t) (ht : t ≤ 1) (hO : Open38 x)
     rw [Edge35.n4_expr F] at h4
     have := F.neg 4 1 (by decide)
     by_contra hc; push Not at hc
-    nlinarith [mul_pos (neg_pos.2 this) (neg_pos.2 hc)]
+    linarith only [mul_pos (neg_pos.2 this) (neg_pos.2 hc), h4, this, hc]
   have hCu : 0 < ⟪x 6 - x 1, x 3 - x 5⟫ := by
     rw [uC_eq F]
     exact caseD_Cu_alg hY hw hO1.2.1 hpd hqe hl hwk h4'

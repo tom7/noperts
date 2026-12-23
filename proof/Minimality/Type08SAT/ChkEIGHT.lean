@@ -22,6 +22,8 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08K.SAT
 open Minimality.H08T.SAT Minimality.H16T.SAT Minimality.H08.SAT Minimality.H29.SAT
 
@@ -74,79 +76,79 @@ private theorem clausesEIGHT_true (F : S0xFac 7 f08 x) (h : NotPrism x) :
     refine h1 ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
     · have h := inner_zero_of_not hc (e := 1) (f := 13) (by simp) (by simp)
       rw [v1, v13] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 11) (f := 13) (by simp) (by simp)
       rw [v11, v13] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 1) (f := 3) (by simp) (by simp)
       rw [v1, v3] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 3) (f := 11) (by simp) (by simp)
       rw [v3, v11] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 1) (f := 17) (by simp) (by simp)
       rw [v1, v17] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 11) (f := 17) (by simp) (by simp)
       rw [v11, v17] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
   · by_contra hc
     refine h2 ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
     · have h := inner_zero_of_not hc (e := 1) (f := 11) (by simp) (by simp)
       rw [v1, v11] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 11) (f := 13) (by simp) (by simp)
       rw [v11, v13] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 0) (f := 1) (by simp) (by simp)
       rw [v0, v1] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 0) (f := 13) (by simp) (by simp)
       rw [v0, v13] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 1) (f := 20) (by simp) (by simp)
       rw [v1, v20] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 13) (f := 20) (by simp) (by simp)
       rw [v13, v20] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
   · by_contra hc
     refine h3 ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
     · have h := inner_zero_of_not hc (e := 1) (f := 11) (by simp) (by simp)
       rw [v1, v11] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 1) (f := 13) (by simp) (by simp)
       rw [v1, v13] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 7) (f := 11) (by simp) (by simp)
       rw [v7, v11] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 7) (f := 13) (by simp) (by simp)
       rw [v7, v13] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 11) (f := 18) (by simp) (by simp)
       rw [v11, v18] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
     · have h := inner_zero_of_not hc (e := 13) (f := 18) (by simp) (by simp)
       rw [v13, v18] at h
-      simp only [Minimality.H08.SAT.inn3, PiLp.sub_apply] at h ⊢
+      simp only [Minimality.SignSAT.inn3, PiLp.sub_apply] at h ⊢
       first | linear_combination h | linear_combination -h
 
 /-- **The core gives `Core08`**, from the unsatisfiability of its numbered clauses. -/

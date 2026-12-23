@@ -270,7 +270,7 @@ theorem tcaseR (F : S0xFac 9 s0x_S24 x) (h2 : 0 < ⟪F.N 2, Vv x⟫)
   have hTV : Tv x κ = -Vv x + τ • (x 6 - x 2) := by rw [hκ]; exact Tv_eq x τ
   have hN4T : ⟪F.N 4, Tv x κ⟫ = 0 := by rw [hTκ]; linarith
   have hN2T : ⟪F.N 2, Tv x κ⟫ < 0 := by
-    rw [hTκ]; nlinarith [mul_pos hτ (neg_pos.2 (n2_E F))]
+    rw [hTκ]; linarith only [mul_pos hτ (neg_pos.2 (n2_E F)), h2, hτ]
   have hf2 : F.f 4 (x 2) = F.f 4 (x 1) * (1 + omega4 x) := by
     have h4' := lcFval F 4 4
     rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at h4'
@@ -293,7 +293,8 @@ theorem tcaseR (F : S0xFac 9 s0x_S24 x) (h2 : 0 < ⟪F.N 2, Vv x⟫)
     by_contra hn
     push Not at hn
     have h1 : 0 < oblX0 x 3 * (1 + omega3 x) := mul_pos hp (by linarith)
-    nlinarith [mul_nonneg (neg_nonneg.2 hn) (show (0:ℝ) ≤ 1 + omega4 x by linarith)]
+    linarith only [mul_nonneg (neg_nonneg.2 hn) (show (0:ℝ) ≤ 1 + omega4 x by linarith), hl,
+      hwe, hkey, h1, hn]
   have hκ0 : 0 < κ := by linarith
   have hκ1 : κ < 1 := by linarith
   have hκr : κ < oblX6 x 3 := by linarith
@@ -380,7 +381,7 @@ theorem tcaseS (F : S0xFac 9 s0x_S24 x) (h2 : 0 < ⟪F.N 2, Vv x⟫)
   have hTV : Tv x κ = -Vv x + τ • (x 6 - x 2) := by rw [hκ]; exact Tv_eq x τ
   have hN2T : ⟪F.N 2, Tv x κ⟫ = 0 := by rw [hTκ]; linarith
   have hN4T : ⟪F.N 4, Tv x κ⟫ < 0 := by
-    rw [hTκ]; nlinarith [mul_neg_of_neg_of_pos hτ (n4_E F)]
+    rw [hTκ]; linarith only [mul_neg_of_neg_of_pos hτ (n4_E F), h4, hτ]
   have hf6 : F.f 2 (x 6) = F.f 2 (x 1) * (1 + omega5 x) := by
     have h5 := lcFval F 2 5
     rw [F.zero 2 5 (by decide), F.zero 2 0 (by decide), F.zero 2 2 (by decide)] at h5
@@ -403,7 +404,8 @@ theorem tcaseS (F : S0xFac 9 s0x_S24 x) (h2 : 0 < ⟪F.N 2, Vv x⟫)
     by_contra hn
     push Not at hn
     have h1 : 0 < oblX0 x 3 * (1 + omega3 x) := mul_pos hp (by linarith)
-    nlinarith [mul_nonneg (neg_nonneg.2 hn) (show (0:ℝ) ≤ 1 + omega5 x by linarith)]
+    linarith only [mul_nonneg (neg_nonneg.2 hn) (show (0:ℝ) ≤ 1 + omega5 x by linarith), hv,
+      hwe, hkey, h1, hn]
   have hκ0 : 0 < κ := by linarith
   have hκ1 : κ < 1 := by linarith
   have hκr : κ < oblX6 x 3 := by linarith

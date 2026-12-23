@@ -114,7 +114,7 @@ theorem rec_III {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y
   have hze1 : ze < 1 := by linarith
   have ht1 : 0 < 1 - xi := by linarith
   have hd : 0 < ze * c := mul_pos hze hc
-  have hcd : 0 < c - ze * c := by nlinarith
+  have hcd : 0 < c - ze * c := by nlinarith only [hc, hxi, hsum]
   have hbd : 0 < b - y6 := sub_pos.2 hby
   -- the slopes
   obtain ⟨lo, hlo_def⟩ : ∃ lo, lo = (b - y6) / (ze * c) := ⟨_, rfl⟩
@@ -137,12 +137,12 @@ theorem rec_III {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y
   have hrhi : r < hi := by rw [hr_def]; linarith
   have hr0 : 0 < r := by linarith
   have hk0 : 0 < k := by linarith
-  have hdk : b - y6 < ze * c * k := by nlinarith
-  have hry : r * y6 < c := by nlinarith
+  have hdk : b - y6 < ze * c * k := by nlinarith only [hlo_d, hd, hlohi, hk_def]
+  have hry : r * y6 < c := by nlinarith only [hhi_y, hy6, hlohi, hr_def]
   obtain ⟨m, hm_def⟩ : ∃ m, m = (c / r - y6) / 2 := ⟨_, rfl⟩
   have hrc : r * (c / r) = c := by field_simp
   have hrm : r * m * 2 = c - r * y6 := by rw [hm_def]; linarith
-  have hm0 : 0 < m := by nlinarith
+  have hm0 : 0 < m := by nlinarith only [hrm, hxi, hry, hze, hsum, hlo0, hlohi, hr_def]
   obtain ⟨eps, he_def⟩ : ∃ eps, eps = (b - y6) * m / (2 * (ze * c)) := ⟨_, rfl⟩
   have hde : 2 * (ze * c) * eps = (b - y6) * m := by rw [he_def]; field_simp
   have he0 : 0 < eps := by rw [he_def]; positivity
@@ -175,14 +175,14 @@ theorem rec_III {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y
       (by rw [show (b - y2) * (b - ((1 - xi) * -M + xi * (y6 + m))) + (c - ze * c) * ((1 - xi) * (c + k * M) + xi * -eps - ze * c)
             = M * h2 + g2 by rw [hh2, hg2]; ring]; linarith)
   · exact iii_row2 (c0y := -M) (c0z := c + k * M) (c1y := y6 + m) (c1z := -eps) hL hc hy6 hy hze1 hb
-      (by linarith) (by linarith [mul_pos hk0 hM0])
+      (by linarith only [hxi, hze, hsum, hM1, hk0, hM0]) (by linarith only [mul_pos hk0 hM0, hxi, hze, hsum, hM1, hk0, hM0])
   · exact iii_row3 (c0y := -M) (c0z := c + k * M) (c1y := y6 + m) (c1z := -eps) hL hc hr0
-      (by linarith) (by linarith)
+      (by linarith only [he0, hry, hrm]) (by linarith only [he0, hry, hrm])
   · exact iii_row4 (c0y := -M) (c0z := c + k * M) (c1y := y6 + m) (c1z := -eps) hL hc hy6
-      (by linarith) (by linarith)
+      (by linarith only [hm0, he0]) (by linarith only [hm0, he0])
   · exact iii_row5 (c0y := -M) (c0z := c + k * M) (c1y := y6 + m) (c1z := -eps) hL hy6 hy
-      (by linarith) (by linarith [mul_pos (sub_pos.2 hkr) hM0])
+      (by linarith only [hxi, hze, hsum, hM1, hkr, hM0]) (by linarith only [mul_pos (sub_pos.2 hkr) hM0, hxi, hze, hsum, hM1, hkr, hM0])
   · exact iii_row6 (c0y := -M) (c0z := c + k * M) (c1y := y6 + m) (c1z := -eps) hL hc hy6 hze
-      (by linarith) (by linarith [mul_pos hm0 hbd])
+      (by linarith only [hm0, hde, hbd]) (by linarith only [mul_pos hm0 hbd, hm0, hde, hbd])
 
 end Minimality.T24.Par

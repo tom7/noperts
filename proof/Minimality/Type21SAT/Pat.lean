@@ -1,12 +1,14 @@
 module
 
-public import Mathlib.Tactic
-public import Minimality.Type21SAT.Ent2
+public import MathlibSubset
+public import Minimality.Type21SAT.Shape
 
 @[expose] public section
 
 /-! Silhouette cycles of the 256 patterns (ST/core/w/t.map PAT lines; untrusted, checked in B3Rule). -/
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H21.SAT.shape
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 

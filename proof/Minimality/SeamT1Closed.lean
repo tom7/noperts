@@ -105,7 +105,7 @@ private theorem isRupert_t1_s_lt_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24
     rw [F.inner_sub, h5, F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)]
     have := F.neg 5 0 (by decide)
     have h1 := ctx.h1
-    nlinarith
+    nlinarith only [this, h1]
   have d7 : 0 < ⟪F.N 7, x 5 - x 0⟫ := by
     rw [hv3, inner_sub_right, real_inner_smul_right, F.inner_sub, F.inner_sub,
       F.zero 7 3 (by decide)]
@@ -116,7 +116,7 @@ private theorem isRupert_t1_s_lt_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24
     rw [hv3, inner_sub_right, real_inner_smul_right, F.inner_sub, F.inner_sub,
       F.zero 8 3 (by decide), F.zero 8 4 (by decide)]
     have := F.neg 8 0 (by decide)
-    nlinarith
+    nlinarith only [hs1, this]
   -- tilt facts
   have p2 : ⟪F.N 2, x 4 - x 0⟫ < 0 := by
     rw [F.inner_sub, F.zero 2 0 (by decide)]; linarith [F.neg 2 4 (by decide)]
@@ -146,7 +146,7 @@ private theorem isRupert_t1_s_lt_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24
     · intro k hk
       simp only [Finset.mem_insert, Finset.mem_singleton] at hk
       rcases hk with rfl | rfl | rfl | rfl | rfl
-      · rw [ex, exw 2, d2, q2]; nlinarith
+      · rw [ex, exw 2, d2, q2]; nlinarith only [p2, he]
       · rw [ex, exw 3, d3, p3]; nlinarith
       · exact (ha 6 (by decide)).1 d6
       · exact (ha 7 (by decide)).1 d7
@@ -174,7 +174,7 @@ private theorem isRupert_t1_s_lt_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24
     · intro k hk
       simp only [Finset.mem_insert, Finset.mem_singleton] at hk
       rcases hk with rfl | rfl | rfl | rfl | rfl
-      · rw [ex, inner_neg_right]; nlinarith
+      · rw [ex, inner_neg_right]; nlinarith only [d2, hs1, hs, p2, he]
       · rw [ex, inner_neg_right, d3, p3]; nlinarith
       · exact ((hg' 6 (by decide)).1 d6).le
       · exact ((hg' 7 (by decide)).1 d7).le
@@ -192,7 +192,7 @@ private theorem isRupert_t1_s_lt_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24
     have : x 0 - x 4 = -(x 4 - x 0) := by abel
     rw [this, inner_add_right, real_inner_smul_right, inner_neg_left, inner_neg_left, inner_neg_right,
       neg_neg, i40]
-    nlinarith
+    nlinarith only [n4, he]
 
 theorem seamT1GeNeg'_proof : OpenSeven.SeamT1GeNeg' :=
   fun _ _ _ _ ctx hs1 _ _ => isRupert_t1_s_lt_one ctx hs1

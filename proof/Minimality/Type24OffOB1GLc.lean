@@ -57,7 +57,8 @@ theorem glc_n8_false (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ =
   have hF : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ := real_inner_self_pos.mpr (ViewGen.sub_ne_zero_of_ne F (by decide))
   have hle : ⟪x 0 - x 4, w25 x⟫ ≤ 0 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos hc (by linarith : (0 : ℝ) < -F.f 8 (x 0)), mul_nonneg hA.le h8]
+    linarith only [mul_pos hc (by linarith : (0 : ℝ) < -F.f 8 (x 0)), mul_nonneg hA.le h8, P0,
+      c8, hc, hA, h8]
   have iw := j64g_iw25 (x := x)
   have hal0 : 0 < ⟪x 2 - x 5, x 0 - x 3⟫ := by
     simp only [inner_sub_left, inner_sub_right, real_inner_comm] at h25 ⊢; linarith
@@ -83,7 +84,7 @@ theorem glc_n8_false (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ =
   generalize ⟪x 4 - x 0, x 4 - x 0⟫ = E at *
   generalize ⟪x 5 - x 0, x 5 - x 0⟫ = F5 at *
   generalize ⟪x 5 - x 0, x 3 - x 0⟫ = D at *
-  nlinarith [mul_nonneg hbe0 (sub_nonneg.mpr hD), mul_pos hal0 hF]
+  nlinarith only [mul_nonneg hbe0 (sub_nonneg.mpr hD), mul_pos hal0 hF, hle, r, hbe0, hD, hal0, hF]
 
 
 /-- Pure real core of `glc_n7_neg`. -/
@@ -183,17 +184,17 @@ theorem glc_n7_neg (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0
     exact (mul_eq_zero.mp this).resolve_right hV.ne'
   have a0 : a ≤ 0 := by
     have : ⟪e, x 5 - x 0⟫ ≤ 0 := by rw [he]; exact hc
-    rw [ec] at this; nlinarith
+    rw [ec] at this; nlinarith only [this, hE]
   have b0 : 0 < b := by
     have : 0 < ⟪u, x 5 - x 0⟫ := by
       rw [hu]; simp only [inner_sub_left] at hb0 ⊢; linarith
-    rw [ub] at this; nlinarith
+    rw [ub] at this; nlinarith only [this, hU]
   have p1 : p < 1 := by
     have : x 2 - x 4 = (p - 1) • e + q • u + r • v := by rw [hx4]; rw [X2]; module
     have h' : x 0 - x 4 = -e := by rw [hx4]; abel
     rw [this, h'] at hp1
     simp only [inner_neg_right, inner_add_left, real_inner_smul_left, hue, hve] at hp1
-    nlinarith
+    nlinarith only [hp1, hE]
   -- N3
   have hr : 0 < r := by
     have n3e : ⟪F.N 3, e⟫ = 0 := by rw [he]; exact j64g_z F (by decide) (by decide)

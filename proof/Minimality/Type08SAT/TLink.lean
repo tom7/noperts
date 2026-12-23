@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type08SAT.TSem
-public import Minimality.Type08SAT.Row
+public import Minimality.Type08SAT.Shape
 
 @[expose] public section
 
@@ -18,6 +18,8 @@ set_option maxHeartbeats 0
 open scoped RealInnerProductSpace
 open Classical
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08T.SAT
 open Minimality.H29.SAT Minimality.H16T.SAT Minimality.H08.SAT
 
@@ -139,7 +141,7 @@ theorem plk_cover {g : Geo} {t a b c d : Nat} {cl : List LitW}
 private theorem cramer_id (N u v w l : ℝ³) (h : ⟪l, N⟫ = 0) :
     ⟪l, u⟫ * det3 v w N - ⟪l, v⟫ * det3 u w N + ⟪l, w⟫ * det3 u v N = 0 := by
   have fd := four_dep N u v w l
-  rw [Minimality.H08.SAT.det3_cyc N v w, Minimality.H08.SAT.det3_cyc N u w, Minimality.H08.SAT.det3_cyc N u v] at fd
+  rw [Minimality.SignSAT.det3_cyc N v w, Minimality.SignSAT.det3_cyc N u w, Minimality.SignSAT.det3_cyc N u v] at fd
   linear_combination (-1 : ℝ) * fd + det3 u v w * h
 
 private theorem cross_inner_self_left (a b : ℝ³) : ⟪cross a b, a⟫ = 0 := by

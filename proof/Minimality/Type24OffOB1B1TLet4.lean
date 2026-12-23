@@ -61,10 +61,11 @@ theorem sp6_f3_x6_lt_x1 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
     have a4p := T.X0_pos (v := 4) (by decide)
     have a5p := T.X0_pos (v := 5) (by decide)
     have : oblX0 x 4 * oblX0 x 5 * (oblX2 x 4 * oblX6 x 5 - oblX2 x 5 * oblX6 x 4) < 0 := by
-      nlinarith [mul_pos (mul_pos a5p b4p) hB4, mul_pos (mul_pos a5p c4p) hB3]
+      linarith only [mul_pos (mul_pos a5p b4p) hB4, mul_pos (mul_pos a5p c4p) hB3, a5p, b4p, hB4,
+        c4p, hB3]
     by_contra hh
     push Not at hh
-    nlinarith [mul_nonneg (mul_pos a4p a5p).le hh]
+    linarith only [mul_nonneg (mul_pos a4p a5p).le hh, this, a4p, a5p, hh]
   have key : (oblX2 x 4 * oblX6 x 5 - oblX2 x 5 * oblX6 x 4) * (F.f 3 (x 6) - F.f 3 (x 1)) =
       F.f 3 (x 1) * ((oblX0 x 5 - 1) * oblX2 x 4 - (oblX0 x 4 - 1) * oblX2 x 5) := by
     linear_combination (oblX2 x 5) * e4 - (oblX2 x 4) * e5
@@ -72,23 +73,23 @@ theorem sp6_f3_x6_lt_x1 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
     by_contra hσ
     push Not at hσ
     have hyc : (oblX0 x 5 - 1) * oblX6 x 4 < (oblX0 x 4 - 1) * oblX6 x 5 := by
-      nlinarith
-    have hbb : oblX2 x 4 < oblX2 x 5 := by nlinarith
+      linarith only [hW, hσ]
+    have hbb : oblX2 x 4 < oblX2 x 5 := by linarith only [hB3, hσ]
     have hyx : oblX0 x 4 - 1 ≤ oblX0 x 5 - 1 := by
       by_contra h
       push Not at h
-      nlinarith [mul_pos (sub_pos.2 h) (T.X2_pos (v := 4) (by decide)),
-        mul_nonneg (sub_nonneg.2 h4) (sub_nonneg.2 hbb.le)]
-    have hcc : oblX6 x 5 < oblX6 x 4 := by nlinarith
-    nlinarith [mul_nonneg (sub_nonneg.2 h4) (sub_nonneg.2 hcc.le),
-      mul_nonneg (sub_nonneg.2 hyx) (T.X6_pos (v := 4) (by decide)).le]
+      linarith only [mul_pos (sub_pos.2 h) (T.X2_pos (v := 4) (by decide)),
+        mul_nonneg (sub_nonneg.2 h4) (sub_nonneg.2 hbb.le), hσ, h, h4, hbb]
+    have hcc : oblX6 x 5 < oblX6 x 4 := by linarith only [hB4, hW, hσ]
+    linarith only [mul_nonneg (sub_nonneg.2 h4) (sub_nonneg.2 hcc.le),
+      mul_nonneg (sub_nonneg.2 hyx) (T.X6_pos (v := 4) (by decide)).le, hW, hσ, h4, hcc, hyx]
   have hpos : 0 < (oblX2 x 4 * oblX6 x 5 - oblX2 x 5 * oblX6 x 4) * (F.f 3 (x 6) - F.f 3 (x 1)) := by
     rw [key]
     exact mul_pos_of_neg_of_neg P hσ
   have hneg : F.f 3 (x 6) - F.f 3 (x 1) < 0 := by
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 hDneg.le) h]
+    linarith only [mul_nonneg (neg_nonneg.2 hDneg.le) h, hpos, hDneg, h]
   linarith
 
 theorem sp4_x1_lt_x6 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x)

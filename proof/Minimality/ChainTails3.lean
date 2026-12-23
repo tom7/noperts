@@ -35,7 +35,7 @@ private theorem yf_p30 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · exact h
   · exfalso
     have hpos := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
-    linarith
+    linarith only [h0, h, hpos]
 
 private theorem yf_p41 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hC : Minimality.T24.CbarIn x) : 0 < Yf x 4 1 := by
@@ -50,7 +50,7 @@ private theorem yf_p41 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · exact h
   · exfalso
     have hpos := (Minimality.T24.M4.type24OfFac F).X2_pos (v := 4) (by decide)
-    linarith
+    linarith only [h1, h, hpos]
 
 private theorem yf_p52 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hC : Minimality.T24.CbarIn x) : 0 < Yf x 5 2 := by
@@ -65,7 +65,7 @@ private theorem yf_p52 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · exact h
   · exfalso
     have hpos := (Minimality.T24.M4.type24OfFac F).X6_pos (v := 5) (by decide)
-    linarith
+    linarith only [h2, h, hpos]
 
 private theorem omega_eq_yf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     omega3 x = (Yf x 3 1 + Yf x 3 2 - 1) / Yf x 3 0 ∧
@@ -229,9 +229,9 @@ public theorem lc126_uu_empty {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       simp [V126, inner_add_right, real_inner_smul_right]
     rw [hdot, h61]; linear_combination A126 x * h42
   have hF2 : 0 < Yf x 5 2 * A126 x - (Yf x 5 0 + Yf x 5 1 - 1) * B126 x := by
-    nlinarith [mul_pos hf h2gt]
+    nlinarith only [mul_pos hf h2gt, hV2, hf, h2gt, hk2]
   have hF4 : 0 < Yf x 4 1 * B126 x - (Yf x 4 0 + Yf x 4 2 - 1) * A126 x := by
-    nlinarith [mul_pos hb h4gt]
+    nlinarith only [mul_pos hb h4gt, hV4, hb, h4gt, hk4]
   have hO4O5 := O4O5_gt_bf F hC
   have hO4 : 0 < Yf x 4 0 + Yf x 4 2 - 1 := by
     have ho4 := (omega_eq_yf F).2.1
@@ -241,7 +241,8 @@ public theorem lc126_uu_empty {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     have ho5 := (omega_eq_yf F).2.2
     have h5pos : 0 < (Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2 := by rw [← ho5]; exact hC.2.2.1
     exact (div_pos_iff.mp h5pos).resolve_right (fun ⟨_, h⟩ => by linarith) |>.1
-  nlinarith [mul_pos hApp hBpp, mul_pos hO4 hApp, mul_pos hO5 hBpp]
+  nlinarith only [mul_pos hApp hBpp, mul_pos hO4 hApp, mul_pos hO5 hBpp, hBpp, hO4O5, hf, hF4, hF2,
+    hO4]
 
 /-! ### 3. Narrowed tail remainders (`ChainTailG10DU_rem`, `ChainTailG11b_rem`, `ChainTailG13_rem`) -/
 

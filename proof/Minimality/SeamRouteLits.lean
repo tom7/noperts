@@ -138,16 +138,18 @@ private theorem fd_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {a b c d
       linear_combination f * p24 - c * p25
     by_contra hK
     push Not at hK
-    nlinarith [mul_nonneg (neg_nonneg.2 n21.le) hK, mul_neg_of_pos_of_neg hf n24]
+    linarith only [mul_nonneg (neg_nonneg.2 n21.le) hK, mul_neg_of_pos_of_neg hf n24, key, n21, hK,
+      hf, n24]
   · by_contra hK
     push Not at hK
     have key : F.f 2 (x 1) * (d + e + f - 1) = f * F.f 2 (x 6) := by linear_combination p25
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos n21.le hK, mul_neg_of_pos_of_neg hf n26]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos n21.le hK, mul_neg_of_pos_of_neg hf n26, p25,
+      n21, hK, hf, n26]
   · by_contra hK
     push Not at hK
     have key : F.f 4 (x 1) * (1 - a - b - c) = -(b * F.f 4 (x 2)) := by linear_combination -q44
-    nlinarith [mul_nonneg (neg_nonneg.2 m41.le) (by linarith : 0 ≤ 1 - a - b - c),
-      mul_neg_of_pos_of_neg hb m42]
+    linarith only [mul_nonneg (neg_nonneg.2 m41.le) (by linarith : 0 ≤ 1 - a - b - c),
+      mul_neg_of_pos_of_neg hb m42, hK, q44, m41, hb, m42]
 
 private theorem fd_eqs {x : Fin 7 → ℝ³} {a b c d e f s t : ℝ}
     (h4 : x 4 - x 1 = a • (x 0 - x 1) + b • (x 2 - x 1) + c • (x 6 - x 1))
@@ -184,7 +186,7 @@ theorem inner34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     F.inner_sub] at h
   rw [h0] at h
   rw [F.inner_sub, F.inner_sub]
-  constructor <;> nlinarith
+  constructor <;> linarith only [h]
 
 theorem fC34_of {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : 1 < s) :

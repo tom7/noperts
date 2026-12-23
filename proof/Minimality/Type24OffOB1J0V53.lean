@@ -48,7 +48,8 @@ private theorem v53_fac0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
       ((t - 1) * (-F.f k (x 3)) + s * (-F.f k (x 4))) / t := by field_simp; ring
   rw [this]
   apply div_pos _ ht0
-  nlinarith [mul_pos (sub_pos.2 ht1) (neg_pos.2 h3), mul_nonneg hs.le (neg_nonneg.2 h4)]
+  linarith only [mul_pos (sub_pos.2 ht1) (neg_pos.2 h3), mul_nonneg hs.le (neg_nonneg.2 h4), ht1,
+    h3, hs, h4]
 
 
 /-- Facet 5 (`{1,2,6}`), pure real form: with `u = 1 - r`, `G = be + ga - 1`, `D0 = al - (s-1) G > 0` the identity
@@ -60,7 +61,7 @@ private theorem v53_L5_real {p q r al be ga s t : ℝ} (hs1 : 1 < s) (ht1 : 1 < 
     (hH5 : 0 ≤ (al - (s - 1) * be) * (1 - r) + (1 - ga) * ((s - 1) * q - p)) :
     0 ≤ (1 - r) * ((s + t - 1) * be + (t - 1) * al) - (1 - ga) * ((s + t - 1) * q + (t - 1) * p) := by
   have hG : 0 < be + ga - 1 := by linarith
-  have hD0 : 0 < al - (s - 1) * (be + ga - 1) := by nlinarith
+  have hD0 : 0 < al - (s - 1) * (be + ga - 1) := by nlinarith only [hga, hbg, hD, hs1, ht1]
   have key : (al - (s - 1) * (be + ga - 1)) *
       ((1 - r) * ((s + t - 1) * be + (t - 1) * al) - (1 - ga) * ((s + t - 1) * q + (t - 1) * p)) =
       (1 - ga) * ((s + t - 1) + (t - 1) * (s - 1)) * ((be + ga - 1) * p - al * (q + r - 1)) +
@@ -68,14 +69,14 @@ private theorem v53_L5_real {p q r al be ga s t : ℝ} (hs1 : 1 < s) (ht1 : 1 < 
     ring
   have h1 : 0 ≤ (1 - ga) * ((s + t - 1) + (t - 1) * (s - 1)) * ((be + ga - 1) * p - al * (q + r - 1)) := by
     have : 0 ≤ 1 - ga := by linarith
-    exact mul_nonneg (mul_nonneg this (by nlinarith)) hFa.le
+    exact mul_nonneg (mul_nonneg this (by nlinarith only [hs1, ht1])) hFa.le
   have h2 : 0 ≤ ((be + ga - 1) * (s + t - 1) + al * (t - 1)) * ((al - (s - 1) * be) * (1 - r) + (1 - ga) * ((s - 1) * q - p)) := by
     apply mul_nonneg _ hH5
-    have : 0 < al := by nlinarith
-    nlinarith
+    have : 0 < al := by nlinarith only [hD0, hs1, hbg]
+    nlinarith only [hbg, hs1, ht1, this]
   by_contra hc
   push Not at hc
-  nlinarith [mul_neg_of_pos_of_neg hD0 hc]
+  linarith only [mul_neg_of_pos_of_neg hD0 hc, h1, h2, hD0, hc]
 
 /-- Rim of the view `(x5 - x3, x6 - x5, ...)`: `Z4 = Z6 < Z0 < Z5 < Z2` at level 1 (shape and metric only, no `x1`), `Z6 > Z4` at level 2.
 From `hS : (t-1) B < (s+t-1)(s-1) A` (the S1 valley), `hD`, `htb`, `s, t > 1`. -/
@@ -117,21 +118,21 @@ private theorem v53_rim (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     rw [i5, i0]
     have e : (s + t - 1) / t * ((s + t - 1) / t * vmA x) + 1 / t * ((1 / t - 1) * vmB x) - (s + t - 1) / t * vmA x =
         ((s + t - 1) * (s - 1) * vmA x - (t - 1) * vmB x) / t ^ 2 := by field_simp; ring
-    rw [e]; apply div_pos (by linarith) (by positivity)
+    rw [e]; apply div_pos (by linarith only [hS]) (by positivity)
   have z52 : 0 < ⟪x 2 - x 4, x 5 - x 3⟫ - ⟪x 5 - x 4, x 5 - x 3⟫ := by
     rw [i2, i5]
     have e : vmAl x * ((s + t - 1) / t * vmA x) + vmBe x * ((1 / t - 1) * vmB x) -
         ((s + t - 1) / t * ((s + t - 1) / t * vmA x) + 1 / t * ((1 / t - 1) * vmB x)) =
         ((s + t - 1) * (t * vmAl x - (s + t - 1)) * vmA x - (t - 1) * (t * vmBe x - 1) * vmB x) / t ^ 2 := by field_simp; ring
     rw [e]; apply div_pos _ (by positivity)
-    have hk : 0 < vmAl x - (s - 1) * vmBe x - 1 := by nlinarith [hD]
+    have hk : 0 < vmAl x - (s - 1) * vmBe x - 1 := by linarith only [hD, htb]
     have hid : (s + t - 1) * (t * vmAl x - (s + t - 1)) * vmA x - (t - 1) * (t * vmBe x - 1) * vmB x =
         (s + t - 1) * vmA x * (t * (vmAl x - (s - 1) * vmBe x - 1)) +
           (t * vmBe x - 1) * ((s + t - 1) * (s - 1) * vmA x - (t - 1) * vmB x) := by ring
     rw [hid]
     have h1 : 0 < (s + t - 1) * vmA x * (t * (vmAl x - (s - 1) * vmBe x - 1)) := by positivity
     have h2 : 0 < (t * vmBe x - 1) * ((s + t - 1) * (s - 1) * vmA x - (t - 1) * vmB x) :=
-      mul_pos (by linarith) (by linarith)
+      mul_pos (by linarith only [htb, hS]) (by linarith only [htb, hS])
     linarith
   have p0 : 0 < ⟪x 0 - x 4, x 5 - x 3⟫ := by rw [i0]; positivity
   have e4 : ⟪x 4 - x 4, x 5 - x 3⟫ = 0 := by simp
@@ -146,7 +147,7 @@ private theorem v53_rim (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   · linarith
   · linarith
   · linarith
-  · linarith
+  · linarith only [i6, e4, D6]
   · have : 0 < vmC x := hC
     linarith
 
@@ -252,7 +253,7 @@ private theorem v53_fac5 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e5
     rw [F.inner_sub, e5]; ring
   have hn5 : ⟪F.N 5, x 5 - x 0⟫ ≤ 0 := by
-    rw [n5]; nlinarith [mul_nonneg (sub_nonneg.2 h5) (neg_nonneg.2 a0.le)]
+    rw [n5]; linarith only [mul_nonneg (sub_nonneg.2 h5) (neg_nonneg.2 a0.le), h5, a0]
   set al := vmAl x with hal
   set be := vmBe x with hbe
   set ga := vmGa x with hga'
@@ -269,7 +270,7 @@ private theorem v53_fac5 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     have key : (-F.f 7 (x 4)) * ((be + ga - 1) * p - al * (q + r - 1)) = -al * F.f 7 (x 1) := by
       linear_combination al * e71 - p * e72
     have : 0 < (-F.f 7 (x 4)) * ((be + ga - 1) * p - al * (q + r - 1)) := by
-      rw [key]; nlinarith
+      rw [key]; nlinarith only [g1, hal0]
     exact (mul_pos_iff_of_pos_left (by linarith)).1 this
   have hDel : 0 < p * be - q * al := by
     have key : (p * be - q * al) * (P6 - P3) = P6 * ((be + ga - 1) * p - al * (q + r - 1)) := by
@@ -293,7 +294,7 @@ private theorem v53_fac5 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     have h1 : (p * be - q * al) * ((s - 1) * P0 + P3) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hDel.le hHs
     rw [key] at h1
     by_contra hn; push Not at hn
-    nlinarith [mul_pos hP6 (neg_pos.2 hn)]
+    linarith only [mul_pos hP6 (neg_pos.2 hn), h1, hP6, hn]
   have L5 := v53_L5_real hs1 ht1 hga hbg hD hFa hH5
   have hX : 0 ≤ (s + t - 1) * P0 + (1 - t) * P3 := by
     have key : (p * be - q * al) * ((s + t - 1) * P0 + (1 - t) * P3) =

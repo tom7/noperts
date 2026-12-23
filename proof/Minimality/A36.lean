@@ -32,15 +32,15 @@ theorem f2_pure {EE WW nn f zE zW zn chi TW Tn b2 b5 C0 : ℝ}
     (hA0 : b2 < EE) (hB0 : b5 ≤ b2) (hC0 : 0 ≤ C0) (hex : C0 = 0 → b5 < b2)
     (hTW : 0 < TW) (hTn : 0 < Tn) : zn < 0 := by
   have k1' : zE * (EE - b2) = zW * f * EE := by
-    field_simp at hk1; nlinarith [hk1]
+    field_simp at hk1; nlinarith only [hk1, hnn]
   have k3' : C0 * EE = chi * b2 + TW * f * EE := by
-    field_simp at hk3; nlinarith [hk3]
+    field_simp at hk3; nlinarith only [hk3, hnn]
   have k4' : b5 * EE = b2 ^ 2 + f ^ 2 * WW * EE := by
-    field_simp at hk4; nlinarith [hk4]
+    field_simp at hk4; nlinarith only [hk4, hnn]
   have hzW : 0 < zW := by
     have : 0 < zW * f * EE := by rw [← k1']; exact mul_pos hzE (by linarith)
-    have h2 : 0 < zW * (f * EE) := by nlinarith
-    by_contra hc; push Not at hc; nlinarith [mul_pos hf hEE]
+    have h2 : 0 < zW * (f * EE) := by linarith only [this]
+    by_contra hc; push Not at hc; nlinarith only [mul_pos hf hEE, this, hc, hf, hEE]
   have hS : 0 < zE * chi * WW + zW * TW * EE := by
     by_cases hchi : 0 ≤ chi
     · have := mul_nonneg (mul_nonneg hzE.le hchi) hWW.le
@@ -52,9 +52,9 @@ theorem f2_pure {EE WW nn f zE zW zn chi TW Tn b2 b5 C0 : ℝ}
       have a3 : f ^ 2 * WW * EE = b5 * EE - b2 ^ 2 := by linarith
       have hΔ : 0 < (EE - b2) * C0 - (b2 - b5) * chi := by
         rcases hC0.lt_or_eq with h | h
-        · nlinarith [mul_pos (sub_pos.2 hA0) h, mul_nonneg (sub_nonneg.2 hB0) (neg_nonneg.2 hchi.le)]
+        · linarith only [mul_pos (sub_pos.2 hA0) h, mul_nonneg (sub_nonneg.2 hB0) (neg_nonneg.2 hchi.le), hA0, h, hB0, hchi]
         · have := hex h.symm
-          nlinarith [mul_pos (sub_pos.2 this) (neg_pos.2 hchi)]
+          nlinarith only [mul_pos (sub_pos.2 this) (neg_pos.2 hchi), this, hchi, hA0, hC0]
       have key : (zE * chi * WW + zW * TW * EE) * f ^ 2 * EE =
           zE * ((EE - b2) * C0 - (b2 - b5) * chi) * EE := by
         calc (zE * chi * WW + zW * TW * EE) * f ^ 2 * EE
@@ -98,7 +98,8 @@ theorem tw_pure {a b c m h v W2 : ℝ} (hc : 0 < c) (hW2 : 0 < W2) (hWW : W2 = m
   have h1 : 0 < h := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg (sub_nonneg.2 hm.le) (neg_nonneg.2 hn), mul_pos hc hW2]
+    nlinarith only [mul_nonneg (sub_nonneg.2 hm.le) (neg_nonneg.2 hn), mul_pos hc hW2, hM, hm, hn,
+      hc, hW2, hWW]
   have : 0 < c * (h - v) := by nlinarith [mul_pos hs h1]
   exact pos_of_mul_pos_right this hc.le
 
@@ -136,7 +137,7 @@ theorem tw_pos_h38 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
   have e2 := d2
   have e6 := d6
   rw [inner_sub_left] at e2 e6
-  nlinarith
+  linarith only [this, e2, e6]
 
 theorem f2H_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) :
     Fv F 2 (Hh x) < 0 := by
@@ -207,13 +208,13 @@ theorem f2H_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO
     (chi := chi x) (TW := ⟪x 2 - x 6, Wn x⟫) (Tn := ⟪x 2 - x 6, F.N 2⟫)
     (b2 := ⟪x 2 - x 0, x 5 - x 0⟫) (b5 := ⟪x 5 - x 0, x 5 - x 0⟫)
     (C0 := ⟪x 2 - x 0, x 5 - x 0⟫ - ⟪x 6 - x 0, x 5 - x 0⟫)
-    hEE hWW hnn hfpos (by linarith) ?_ ?_ ?_ ?_ hlt hB0 (by linarith) ?_ hTW hTN2
+    hEE hWW hnn hfpos (by linarith only [hH1, h6r]) ?_ ?_ ?_ ?_ hlt hB0 (by linarith only [hH1, h6r]) ?_ hTW hTN2
   · simpa using k1
   · simpa using k2
   · simpa using k3
   · simpa using k4
   · intro h
-    exact (hex (by linarith)).1
+    exact (hex (by linarith only [h, h6r])).1
 
 /-! ## 3. facet-6 exception: `d < p` (pure core) -/
 
@@ -422,8 +423,8 @@ theorem fac6_dlt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (h
     (α := aZ x (Hh x)) (β := bZ x (Hh x)) (γ := cZ x (Hh x))
     (Lc := F.f 6 (x 0) - F.f 6 (x 1)) (Bc := -F.f 6 (x 1)) (Kc := F.f 6 (x 6) - F.f 6 (x 1))
     (gY_pos F) hgi hgj hgk hGAC hw0 hw hp (by linarith) hr hf he
-    hbox' (gX_pos F) hGX (by simpa using hcrown) hmir' (by linarith) hα hβ (by linarith) hBc
-    (by rw [hq] at f3; linarith) (by linarith) (by rw [hFv] at hF6; linarith) hrd
+    hbox' (gX_pos F) hGX (by simpa using hcrown) hmir' (by linarith only [hic, r2, r3]) hα hβ (by linarith only [hic, r2, r3]) hBc
+    (by rw [hq] at f3; linarith only [f3, f5, hF6]) (by linarith only [f3, f5, hF6]) (by rw [hFv] at hF6; linarith only [f3, f5, hF6]) hrd
 
 /-! ## 5. the sharpened reduction and residue -/
 

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Tactic
+public import MathlibSubset
 public import Minimality.SATRow
 public import Minimality.Type24SAT.Geo.Ent2
 

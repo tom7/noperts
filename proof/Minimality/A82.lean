@@ -49,12 +49,13 @@ theorem a82_core (h : A54.N2Hyp x F s t) (hV : 0 < ⟪F.N 3, x 6 - x 2⟫) (hp :
   have hlt : A57.enR0 F 1 < A57.enR0 F (A54.th x) := by
     unfold A57.enR0
     apply div_lt_div_of_pos_right _ n3W
-    nlinarith [A54.th_pos W]
+    nlinarith only [A54.th_pos W, hV, hθ]
   have hr0 := A57.en_r0θ W
   have hys := A54.ys_pos W
   have hpr : A54.pp x * A57.enR0 F 1 < 1 := by
     have := A57.enR0_pos W (A54.th_pos W).le hθ.le
-    nlinarith [mul_lt_mul_of_pos_left hlt hp0, mul_le_mul_of_nonneg_right hp this.le]
+    linarith only [mul_lt_mul_of_pos_left hlt hp0, mul_le_mul_of_nonneg_right hp this.le, hr0, hlt,
+      hp0, hp, this]
   have hRa := A57.en_Ra W
   have hκ : 0 ≤ A57.enKa x := div_nonneg hK hF4.le
   have hvr : 1 ≤ A57.enV4 x * A57.enR0 F 1 := by
@@ -65,7 +66,7 @@ theorem a82_core (h : A54.N2Hyp x F s t) (hV : 0 < ⟪F.N 3, x 6 - x 2⟫) (hp :
     have e2 : A57.enV4 x * (⟪F.N 3, x 0 - x 2⟫ - ⟪F.N 3, x 6 - x 2⟫) =
         A57.enV4 x * A57.enR0 F 1 * ⟪F.N 3, WallEdges.Wv x⟫ := by rw [← hr1]; ring
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hκ hV.le, mul_lt_mul_of_pos_right hc n3W]
+    linarith only [mul_nonneg hκ hV.le, mul_lt_mul_of_pos_right hc n3W, e, e2, hκ, hV, hc, n3W]
   have hpv : A54.pp x < A57.enV4 x := lt_of_mul_lt_mul_right (by linarith) hr1p.le
   have eV : WallEdges.F4 x * A57.enV4 x = 1 - WallEdges.L4 x := by
     unfold A57.enV4; field_simp
@@ -90,10 +91,10 @@ theorem a82_core (h : A54.N2Hyp x F s t) (hV : 0 < ⟪F.N 3, x 6 - x 2⟫) (hp :
     have eb : WallEdges.F4 x * (WallEdges.mm x - A57.enKa x) = oblX2 x 4 := by
       rw [hbb, ← hκe]; ring
     have hmk : 0 < WallEdges.mm x - A57.enKa x := by
-      by_contra hc; push Not at hc; nlinarith [mul_nonneg hF4.le (neg_nonneg.2 hc)]
+      by_contra hc; push Not at hc; linarith only [mul_nonneg hF4.le (neg_nonneg.2 hc), hb, hκe, hbb, hF4, hc]
     have hB5 := WallEdges.B5_pos F W.H.hS W.H.hhp W.H.hwall
     have hu0 : 0 < A57.enU x := by
-      by_contra hc; push Not at hc; nlinarith [mul_nonneg hF5.le (neg_nonneg.2 hc)]
+      by_contra hc; push Not at hc; linarith only [mul_nonneg hF5.le (neg_nonneg.2 hc), hu, hB5, hF5, hc]
     have hua := A57.en_ua W
     have hom := A57.en_om F
     have hu1 : A57.enU x < 1 := by
@@ -136,9 +137,9 @@ theorem a82_ab (h : A54.N2Hyp x F s t) : 1 ≤ oblX0 x 4 + oblX2 x 4 := by
       mu012 x * (WallEdges.hh x + A57.enRR x)) = (oblX0 x 4 + oblX2 x 4) - oblX6 x 4 * mu012 x - 1 := by
     linear_combination (-(1 + mu012 x)) * hR4 - mu012 x * hF4Z
   have hc0 : 0 ≤ A54.pp x + WallEdges.mm x - A57.enRR x - mu012 x * (WallEdges.hh x + A57.enRR x) := by
-    nlinarith [capR]
+    linarith only [capR]
   have := mul_nonneg hF4.le hc0
-  nlinarith [mul_nonneg hc.le hμ0]
+  linarith only [mul_nonneg hc.le hμ0, capF, this, hc, hμ0]
 
 /-- the wall coordinates of `M = x4 - x0` and `N = x5 - x0`. -/
 theorem a82_repM (F : S0xFac 9 s0x_S24 x) :
@@ -174,7 +175,8 @@ theorem wallM_facings (h : A54.N2Hyp x F s t) (hV : 0 < ⟪F.N 3, x 6 - x 2⟫)
     rw [F.inner_sub 6 3 0, F.inner_sub 6 5 0, F.zero 6 3 (by decide), F.zero 6 5 (by decide)] at e
     have hn := F.neg 6 0 (by decide)
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hs.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 ht1) (neg_pos.2 hn)]
+    linarith only [mul_nonneg hs.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 ht1) (neg_pos.2 hn), e,
+      hs, hc, ht1, hn]
   · rw [F.inner_sub, F.zero 8 4 (by decide)]; linarith [F.neg 8 0 (by decide)]
 
 /-- the determinant height `K` over base 16 -/
@@ -232,15 +234,15 @@ theorem wallM_dets (h : A54.N2Hyp x F s t) (hV : 0 < ⟪F.N 3, x 6 - x 2⟫)
     have e : oblX2 x 4 * (s * -(1 - oblX0 x 4) + (t - 1) * (oblX0 x 5 - 1)) +
         (1 - oblX0 x 4) * (s * oblX2 x 4 + (t - 1) * oblX2 x 5) =
         -((1 - t) * (oblX2 x 4 * (oblX0 x 5 - 1) + (1 - oblX0 x 4) * oblX2 x 5)) := by ring
-    rw [e]; nlinarith [mul_pos hΔ (mul_pos (sub_pos.2 ht1) hDN)]
+    rw [e]; linarith only [mul_pos hΔ (mul_pos (sub_pos.2 ht1) hDN), hΔ, ht1, hDN]
   · rw [a82_key F h43]
     have e : oblX2 x 4 * ((1 - s) * -(1 - oblX0 x 4) + (-t) * (oblX0 x 5 - 1)) +
         (1 - oblX0 x 4) * ((1 - s) * oblX2 x 4 + (-t) * oblX2 x 5) =
         -(t * (oblX2 x 4 * (oblX0 x 5 - 1) + (1 - oblX0 x 4) * oblX2 x 5)) := by ring
-    rw [e]; nlinarith [mul_pos hΔ (mul_pos ht0 hDN)]
+    rw [e]; linarith only [mul_pos hΔ (mul_pos ht0 hDN), hΔ, ht0, hDN]
   · rw [a82_key F h64]
     have e : oblX2 x 4 * (-(oblX0 x 4)) + (1 - oblX0 x 4) * (-(oblX2 x 4)) = -oblX2 x 4 := by ring
-    rw [e]; nlinarith [mul_pos hΔ hb]
+    rw [e]; linarith only [mul_pos hΔ hb, hΔ, hb]
 
 /-- **Stage 2**: on the wall with `V > U`, `p <= y*` and `t < 1`, the five depth rows at `M` (the plain view
 `(M, -A)`, rows `z1 z2 z3 z4 z6` of `splitMA`) are the only remaining inputs for `A80.splitMA`. -/

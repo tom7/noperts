@@ -2,6 +2,7 @@ module
 
 public import Minimality.CaseC09Frame
 public import Minimality.Crossing
+import Mathlib.Analysis.InnerProductSpace.Dual
 
 @[expose] public section
 

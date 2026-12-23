@@ -19,6 +19,8 @@ open Minimality Minimality.H21
 
 open Minimality.H29.SAT
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H16.SAT.shape
 namespace Minimality.H16.SAT
 
 /-- **A rule row that passes the check is true of the real data, if the shape is not Rupert.** -/

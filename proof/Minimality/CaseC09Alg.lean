@@ -28,24 +28,24 @@ namespace Minimality.CaseC09
 private lemma x_lt_y {X Y P Q : ℝ} (hY : 0 < Y) (hP : 0 < P) (hXY : X < Y) (hPQ : P < Q) :
     X * P < Y * Q := by
   rcases le_or_gt X 0 with h | h
-  · nlinarith [mul_pos hY (hP.trans hPQ)]
-  · nlinarith [mul_pos h (sub_pos.2 hPQ), mul_pos (sub_pos.2 hXY) hP]
+  · nlinarith only [mul_pos hY (hP.trans hPQ), hY, hPQ, hP, hXY]
+  · nlinarith only [mul_pos h (sub_pos.2 hPQ), mul_pos (sub_pos.2 hXY) hP, hXY, hP, hY, hPQ]
 
 lemma tmsm_lt {tm sm sp : ℝ} (htm : 0 < tm) (hsp1 : sp < 1) (hsm1 : sm < 1) (hts : tm ≤ sm) :
     tm * (sm - sp) < sm * (1 - sp) := by
   have hsm : 0 < sm := htm.trans_le hts
   rcases le_or_gt sm sp with h | h
-  · nlinarith [mul_pos hsm (sub_pos.2 hsp1), mul_nonneg htm.le (sub_nonneg.2 h)]
-  · nlinarith [mul_nonneg (sub_pos.2 h).le (sub_nonneg.2 hts), mul_pos (sub_pos.2 h) (sub_pos.2 hsm1)]
+  · linarith only [mul_pos hsm (sub_pos.2 hsp1), mul_nonneg htm.le (sub_nonneg.2 h), hsm, hsp1, htm, h]
+  · nlinarith only [mul_nonneg (sub_pos.2 h).le (sub_nonneg.2 hts), mul_pos (sub_pos.2 h) (sub_pos.2 hsm1), htm, hsm1, hsp1, hts]
 
 private lemma cmp_12 {tp tm bp bm am : ℝ} (htp1 : tp < 1) (htm : 0 < tm) (hbpa : bp < am)
     (R : bm * (1 - tm) = am * tm) : tm * ((1 - tp) * (bp + bm)) < (1 - tp) * bm := by
-  have h1 : tm * (bp + bm) < bm := by nlinarith [mul_lt_mul_of_pos_left hbpa htm]
+  have h1 : tm * (bp + bm) < bm := by linarith only [mul_lt_mul_of_pos_left hbpa htm, R, hbpa, htm]
   nlinarith [mul_lt_mul_of_pos_left h1 (sub_pos.2 htp1)]
 
 private lemma cmp_21 {tp tm bp bm : ℝ} (htp1 : tp < 1) (htm1 : tm < 1) (hbp : 0 < bp) (hbm : 0 < bm) :
     (tm - tp) * bm < (1 - tp) * (bp + bm) := by
-  nlinarith [mul_pos (sub_pos.2 htp1) hbp, mul_pos (sub_pos.2 htm1) hbm]
+  linarith only [mul_pos (sub_pos.2 htp1) hbp, mul_pos (sub_pos.2 htm1) hbm, htp1, hbp, htm1, hbm]
 
 private lemma cmp_23 {tp tm sp bp bm dp am : ℝ} (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm)
     (htm1 : tm < 1) (hbp : 0 < bp) (hbm : 0 < bm) (hdp : 0 < dp) (had : dp < am)
@@ -54,17 +54,15 @@ private lemma cmp_23 {tp tm sp bp bm dp am : ℝ} (htp : 0 < tp) (htp1 : tp < 1)
   have key : (tm - tp) * (dp + bm) < (1 - tp) * (bp + bm) := by
     have hh : (tm - tp) * dp < bp * (1 - tp) + bm * (1 - tm) := by
       rcases le_or_gt tm tp with h | h
-      · nlinarith [mul_pos hbp (sub_pos.2 htp1), mul_pos hbm (sub_pos.2 htm1),
-          mul_nonneg (sub_nonneg.2 h) hdp.le]
-      · nlinarith [mul_pos hbp (sub_pos.2 htp1), mul_pos htm (sub_pos.2 had),
-          mul_pos (sub_pos.2 h) hdp, mul_pos htp hdp]
+      · linarith only [mul_pos hbp (sub_pos.2 htp1), mul_pos hbm (sub_pos.2 htm1), mul_nonneg (sub_nonneg.2 h) hdp.le, hbp, htp1, hbm, htm1, h, hdp]
+      · linarith only [mul_pos hbp (sub_pos.2 htp1), mul_pos htm (sub_pos.2 had), mul_pos (sub_pos.2 h) hdp, mul_pos htp hdp, R, hbp, htp1, htm, had, htp, hdp]
     nlinarith
-  nlinarith [mul_lt_mul_of_pos_left key (sub_pos.2 hp1)]
+  linarith only [mul_lt_mul_of_pos_left key (sub_pos.2 hp1), key, hp1]
 
 private lemma alpha_exists {lo hi p R : ℝ} (hlo : lo < hi) (hmid : p * lo < R) :
     ∃ α : ℝ, lo < α ∧ α < hi ∧ p * α < R := by
   rcases le_or_gt p 0 with hp | hp
-  · refine ⟨(lo + hi) / 2, by linarith, by linarith, ?_⟩
+  · refine ⟨(lo + hi) / 2, by linarith only [hlo], by linarith only [hlo], ?_⟩
     nlinarith
   · set ε := min ((hi - lo) / 2) ((R - p * lo) / (2 * p)) with hε
     have h0 : 0 < ε := lt_min (by linarith) (by apply div_pos <;> linarith)
@@ -73,14 +71,14 @@ private lemma alpha_exists {lo hi p R : ℝ} (hlo : lo < hi) (hmid : p * lo < R)
     have h3 : p * ε ≤ (R - p * lo) / 2 := by
       have := (le_div_iff₀ (by positivity : (0:ℝ) < 2 * p)).1 h2
       linarith
-    exact ⟨lo + ε, by linarith, by linarith, by nlinarith⟩
+    exact ⟨lo + ε, by linarith only [h0, h1, hmid, h3], by linarith only [h0, h1, hmid, h3], by nlinarith only [h0, h1, hmid, h3]⟩
 
 private lemma lo_lt_of {A1 A2 B1 e q : ℝ} (hA1 : 0 < A1) (hB1 : 0 < B1) (he : e ≤ q)
     (hP : q * A1 < B1 * (A1 - A2)) : A2 / A1 < 1 - e / B1 := by
   have h1 : e / B1 ≤ q / B1 := div_le_div_of_nonneg_right he hB1.le
   have h2 : q / B1 < 1 - A2 / A1 := by
     have : 1 - A2 / A1 = (A1 - A2) / A1 := by field_simp
-    rw [this, div_lt_div_iff₀ hB1 hA1]; nlinarith
+    rw [this, div_lt_div_iff₀ hB1 hA1]; linarith only [hP]
   linarith
 
 /-- A type-09 shape in the normal form, with the standing hypotheses.  `k-` is determined
@@ -229,7 +227,7 @@ lemma tm_N57_lt_M57 (hts : S.tm ≤ S.sm) (had : S.dp < S.am) : S.tm * S.N57 < S
     field_simp
   have e1 : S.tm * (1 / S.bm) = S.tm / S.bm := by ring
   have h11 : S.tm / S.bm < 1 / S.bm := by
-    rw [div_lt_div_iff₀ hbm hbm]; nlinarith
+    rw [div_lt_div_iff₀ hbm hbm]; nlinarith only [R, had, htm, hdp]
   have h12 : S.tm / S.bm < (1 - S.tp) / S.f1 := by
     rw [div_lt_div_iff₀ hbm hf1, hf1d]
     exact cmp_12 htp1 htm hbpa R |>.trans_eq' (by ring) |>.trans_eq (by ring)
@@ -238,24 +236,25 @@ lemma tm_N57_lt_M57 (hts : S.tm ≤ S.sm) (had : S.dp < S.am) : S.tm * S.N57 < S
     exact cmp_12 hsp1 htm had R |>.trans_eq' (by ring) |>.trans_eq (by ring)
   have h21 : (S.tm - S.tp) / S.f1 < 1 / S.bm := by
     rw [div_lt_div_iff₀ hf1 hbm, hf1d]
-    nlinarith [cmp_21 htp1 htm1 hbp hbm]
+    linarith only [cmp_21 htp1 htm1 hbp hbm, htp1, htm1, hbp, hbm]
   have h22 : (S.tm - S.tp) / S.f1 < (1 - S.tp) / S.f1 := by
     apply div_lt_div_of_pos_right (by linarith) hf1
   have h23 : (S.tm - S.tp) / S.f1 < (1 - S.sp) / S.f2 := by
     rw [div_lt_div_iff₀ hf1 hf2, hf1d, hf2d]
-    nlinarith [cmp_23 htp htp1 htm htm1 hbp hbm hdp had R hsp1]
+    linarith only [cmp_23 htp htp1 htm htm1 hbp hbm hdp had R hsp1, htp, htp1, htm, htm1, hbp, hbm,
+      hdp, had, R, hsp1]
   have h31 : S.tm * (S.sm - S.sp) / (S.sm * S.f2) < 1 / S.bm := by
     rw [div_lt_div_iff₀ hsf2 hbm, hf2d]
-    nlinarith [mul_pos hbm hdp, mul_lt_mul_of_pos_right hk hbm,
-      mul_pos hsm (sub_pos.2 hsp1), mul_pos (mul_pos hsm (sub_pos.2 hsp1)) hdp]
+    linarith only [mul_pos hbm hdp, mul_lt_mul_of_pos_right hk hbm, mul_pos hsm (sub_pos.2 hsp1),
+      mul_pos (mul_pos hsm (sub_pos.2 hsp1)) hdp, hk, hbm, hsm, hsp1, hdp]
   have h32 : S.tm * (S.sm - S.sp) / (S.sm * S.f2) < (1 - S.tp) / S.f1 := by
     rw [div_lt_div_iff₀ hsf2 hf1, hf1d, hf2d]
     have := x_lt_y (mul_pos hsm (sub_pos.2 hsp1)) (add_pos hbp hbm)
       hk (show S.bp + S.bm < S.dp + S.bm by linarith [S.bp_lt_dp])
-    nlinarith [mul_lt_mul_of_pos_left this (sub_pos.2 htp1)]
+    linarith only [mul_lt_mul_of_pos_left this (sub_pos.2 htp1), this, htp1]
   have h33 : S.tm * (S.sm - S.sp) / (S.sm * S.f2) < (1 - S.sp) / S.f2 := by
     rw [div_lt_div_iff₀ hsf2 hf2, hf2d]
-    nlinarith [mul_lt_mul_of_pos_right hk hf2]
+    nlinarith only [mul_lt_mul_of_pos_right hk hf2, htm, hk, hf2, htm1, hf2d]
   unfold N57 M57
   rw [mul_max_of_nonneg _ _ htm.le, mul_max_of_nonneg _ _ htm.le, e1, e2, e3]
   simp only [max_lt_iff, lt_min_iff]
@@ -289,7 +288,7 @@ theorem q3456_of_lt (hts : S.tm < S.sm) (had : S.dp < S.am) : S.Q3456 := by
   have hε3 : ε * (2 / S.tm - 1 / S.sm) ≤ (M / S.tm - N) / 2 := by
     have := (le_div_iff₀ (by positivity : (0:ℝ) < 2 * (2 / S.tm - 1 / S.sm))).1 hε2
     linarith
-  refine ⟨M - 2 * ε, ε, by linarith, hε0, by linarith, ?_⟩
+  refine ⟨M - 2 * ε, ε, by linarith only [hε0, hε1], hε0, by linarith only [hε0, hε1], ?_⟩
   have : (M - 2 * ε) / S.tm + ε / S.sm = M / S.tm - ε * (2 / S.tm - 1 / S.sm) := by ring
   rw [this]; linarith
 
@@ -337,8 +336,8 @@ lemma t5_of (hlo : S.A2 / S.A1 < 1 - S.ep / S.B1)
   have hα0 : 0 < α := hlo0.trans h1
   have hα1 : α < 1 := by linarith
   rcases le_or_gt S.ap S.bm with h | h
-  · nlinarith [mul_pos (sub_pos.2 (show 0 < S.bm - S.ap + 1 by linarith)) hα0]
-  · nlinarith
+  · nlinarith only [mul_pos (sub_pos.2 (show 0 < S.bm - S.ap + 1 by linarith)) hα0, h1, h2, hlo0, he, h, hcb, hca]
+  · nlinarith only [hcb, h2, he, hca, h1, hlo0]
 
 /-- Case (I) of 27.58: `a- > b+` and `b+ > s+A2` give Theorem 5 with `W = F1`. -/
 lemma t5_case_I (hts : S.tm < S.sm) (hca : S.cp < S.ap) (hcb : S.cp ≤ S.bm)
@@ -361,17 +360,20 @@ lemma t5_case_I (hts : S.tm < S.sm) (hca : S.cp < S.ap) (hcb : S.cp ≤ S.bm)
         (S.bm * S.am - S.bp * S.cp) + S.bm * (S.ap - S.cp) + S.cm * (S.A1 - S.B1) := by
       unfold A1 A2 B1; ring
     have t1 : 0 < S.bm * S.am - S.bp * S.cp := by
-      nlinarith [mul_pos hcp (sub_pos.2 h1), mul_nonneg ham.le (sub_nonneg.2 hcb)]
+      linarith only [mul_pos hcp (sub_pos.2 h1), mul_nonneg ham.le (sub_nonneg.2 hcb), hcp, h1,
+        ham, hcb]
     have t2 : 0 < S.bm * (S.ap - S.cp) := mul_pos hbm (sub_pos.2 hca)
     rcases le_or_gt S.B1 S.A1 with h | h
-    · nlinarith [mul_nonneg hcm.le (sub_nonneg.2 h)]
+    · linarith only [mul_nonneg hcm.le (sub_nonneg.2 h), hid, t1, t2, hcm, h]
     · have hlt : S.B1 - S.A1 < S.bm - S.ap := by unfold A1 B1; linarith
       have hpos : 0 < S.bm - S.ap := by linarith
       have c1 : S.cm * (S.B1 - S.A1) < S.am * (S.bm - S.ap) := by
-        nlinarith [mul_lt_mul_of_pos_left hlt hcm, mul_pos (sub_pos.2 hcmam) hpos]
+        linarith only [mul_lt_mul_of_pos_left hlt hcm, mul_pos (sub_pos.2 hcmam) hpos, hlt, hcm,
+          hcmam, hpos]
       have c2 : 0 < S.ap * (S.am + S.bm) - S.cp * (S.bp + S.bm) := by
-        nlinarith [mul_pos (sub_pos.2 hca) (add_pos ham hbm), mul_pos hcp (sub_pos.2 h1)]
-      nlinarith
+        linarith only [mul_pos (sub_pos.2 hca) (add_pos ham hbm), mul_pos hcp (sub_pos.2 h1), hca,
+          ham, hbm, hcp, h1]
+      linarith only [hid, c1, c2]
   have hlo := lo_lt_of hA1 hB1 hq hP
   have hmid : (S.bp - S.am) * (S.A2 / S.A1) < S.bp - S.cm - S.ep := by
     have : 0 < S.A2 / S.A1 := div_pos hA2 hA1
@@ -395,19 +397,19 @@ lemma t5_case_III (hts : S.tm < S.sm) (hca : S.cp < S.ap) (hcb : S.cp ≤ S.bm)
     rw [lt_div_iff₀ hsp]; linarith
   have hq : S.ep ≤ S.am - S.cm := by
     have : S.am - S.cm - S.ep = (S.am - S.sp * S.A2) + (1 - S.sp) * (S.bp / S.sp - S.A2) := by
-      unfold A2; rw [hep]; nlinarith [hu]
-    nlinarith [mul_pos (sub_pos.2 hsp1) (sub_pos.2 hu2)]
+      unfold A2; rw [hep]; linarith only [hu]
+    linarith only [mul_pos (sub_pos.2 hsp1) (sub_pos.2 hu2), h3, this, hsp1, hu2]
   have hP : (S.am - S.cm) * S.A1 < S.B1 * (S.A1 - S.A2) := by
     have hid : S.B1 * (S.A1 - S.A2) - (S.am - S.cm) * S.A1 =
         S.B1 * (S.ap - S.cp) + (S.am - S.cm) * (S.B1 - S.A1) := by
       unfold A1 A2 B1; ring
     have t1 : 0 < S.B1 * (S.ap - S.cp) := mul_pos hB1 (sub_pos.2 hca)
     rcases le_or_gt S.A1 S.B1 with h | h
-    · nlinarith [mul_nonneg (sub_pos.2 hcmam).le (sub_nonneg.2 h)]
+    · linarith only [mul_nonneg (sub_pos.2 hcmam).le (sub_nonneg.2 h), hid, t1, hcmam, h]
     · have hle : S.A1 - S.B1 ≤ S.ap - S.cp := by unfold A1 B1; linarith
       have hB : 0 < S.B1 - S.am + S.cm := by unfold B1; linarith
-      nlinarith [mul_le_mul_of_nonneg_left hle (sub_pos.2 hcmam).le,
-        mul_pos (sub_pos.2 hca) hB]
+      linarith only [mul_le_mul_of_nonneg_left hle (sub_pos.2 hcmam).le,
+        mul_pos (sub_pos.2 hca) hB, hid, hle, hcmam, hca, hB]
   have hlo := lo_lt_of hA1 hB1 hq hP
   have hmid : (S.bp - S.am) * (S.A2 / S.A1) < S.bp - S.cm - S.ep := by
     have e1 : S.bp - S.cm - S.ep = S.bp / S.sp - S.A2 := by unfold A2; rw [hep]; ring
@@ -420,8 +422,8 @@ lemma t5_case_III (hts : S.tm < S.sm) (hca : S.cp < S.ap) (hcb : S.cp ≤ S.bm)
           rw [← mul_assoc, mul_sub, mul_div_cancel₀ _ hsp.ne']
         rw [this]
         unfold A1
-        nlinarith [mul_pos hap (sub_pos.2 h2), mul_nonneg hbp.le (sub_nonneg.2 h1),
-          mul_nonneg hbp.le (sub_nonneg.2 h3)]
+        linarith only [mul_pos hap (sub_pos.2 h2), mul_nonneg hbp.le (sub_nonneg.2 h1),
+          mul_nonneg hbp.le (sub_nonneg.2 h3), hap, h2, hbp, h3]
       exact lt_of_mul_lt_mul_left k0 hsp.le
     calc (S.bp - S.am) * S.A2 * S.A1⁻¹ < (S.bp / S.sp - S.A2) * S.A1 * S.A1⁻¹ :=
           mul_lt_mul_of_pos_right key hinv

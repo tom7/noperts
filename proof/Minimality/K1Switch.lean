@@ -39,20 +39,16 @@ private theorem two_crowns_false {z0 z2 z3 z4 z5 s t : ℝ} (hs : 0 < s) (ht : 0
   rcases lt_or_gt_of_ne hv with hv | hv
   · rcases h4 with ⟨a1, a2, a3, a4⟩ | ⟨a1, a2, a3, a4⟩ <;>
       rcases h5 with ⟨b1, b2, b3, b4⟩ | ⟨b1, b2, b3, b4⟩
-    · nlinarith [mul_le_mul_of_nonneg_left (show z4 - z0 ≤ z3 - z0 by linarith) hs.le,
-        mul_le_mul_of_nonneg_left (show z5 - z0 ≤ z3 - z0 by linarith) ht.le]
+    · nlinarith only [mul_le_mul_of_nonneg_left (show z4 - z0 ≤ z3 - z0 by linarith) hs.le, mul_le_mul_of_nonneg_left (show z5 - z0 ≤ z3 - z0 by linarith) ht.le, a4, hq, hs, b4, ht, hst, hv]
     · linarith
     · linarith
-    · nlinarith [mul_nonneg hs.le (show 0 ≤ z4 - z0 by linarith),
-        mul_nonneg ht.le (show 0 ≤ z5 - z0 by linarith)]
+    · linarith only [mul_nonneg hs.le (show 0 ≤ z4 - z0 by linarith), mul_nonneg ht.le (show 0 ≤ z5 - z0 by linarith), a2, hq, hv, hs, ht, b2]
   · rcases h4 with ⟨a1, a2, a3, a4⟩ | ⟨a1, a2, a3, a4⟩ <;>
       rcases h5 with ⟨b1, b2, b3, b4⟩ | ⟨b1, b2, b3, b4⟩
-    · nlinarith [mul_nonneg hs.le (show 0 ≤ z0 - z4 by linarith),
-        mul_nonneg ht.le (show 0 ≤ z0 - z5 by linarith)]
+    · linarith only [mul_nonneg hs.le (show 0 ≤ z0 - z4 by linarith), mul_nonneg ht.le (show 0 ≤ z0 - z5 by linarith), a3, hq, hv, hs, ht, b3]
     · linarith
     · linarith
-    · nlinarith [mul_le_mul_of_nonneg_left (show z3 - z0 ≤ z4 - z0 by linarith) hs.le,
-        mul_le_mul_of_nonneg_left (show z3 - z0 ≤ z5 - z0 by linarith) ht.le]
+    · nlinarith only [mul_le_mul_of_nonneg_left (show z3 - z0 ≤ z4 - z0 by linarith) hs.le, mul_le_mul_of_nonneg_left (show z3 - z0 ≤ z5 - z0 by linarith) ht.le, a4, hq, hs, b4, ht, hst, hv]
 
 /-- An open cell next to a view `w` with the prescribed weak/strict signs (tilt by `ε d`). -/
 theorem exists_cellAt_tilt (F : S0xFac 9 s0x_S24 x) (U Dn : Finset (Fin 9)) (w d : ℝ³)
@@ -101,13 +97,13 @@ theorem switch_core (F : S0xFac 9 s0x_S24 x) {w : ℝ³}
         · exact Or.inr ⟨h3, n3p⟩
         · exact Or.inl h6) (fun t ht => by
         have : t = 0 ∨ t = 1 ∨ t = 4 ∨ t = 5 ∨ t = 7 ∨ t = 8 := by revert ht; revert t; decide
-        rcases this with rfl | rfl | rfl | rfl | rfl | rfl <;> exact Or.inl (by linarith))
+        rcases this with rfl | rfl | rfl | rfl | rfl | rfl <;> exact Or.inl (by linarith only [h0, h1, h4, h5, h7, h8]))
     have hle : CellLe F Cell0234.U0234 Cell0234.Dn0234 w := by
       refine ⟨fun t ht => ?_, fun t ht => ?_⟩
       · have : t = 2 ∨ t = 3 ∨ t = 6 := by revert ht; revert t; decide
-        rcases this with rfl | rfl | rfl <;> linarith
+        rcases this with rfl | rfl | rfl <;> linarith only [h2, h3, h6]
       · have : t = 0 ∨ t = 1 ∨ t = 4 ∨ t = 5 ∨ t = 7 ∨ t = 8 := by revert ht; revert t; decide
-        rcases this with rfl | rfl | rfl | rfl | rfl | rfl <;> linarith
+        rcases this with rfl | rfl | rfl | rfl | rfl | rfl <;> linarith only [h0, h1, h4, h5, h7, h8]
     have hR : RobUni (fun i => ⟪x (Cell0234.c0234 i), w⟫) :=
       E1Endpoint.robUni_four_of_pairs (by simpa [Cell0234.c0234] using hcon.1)
         (by simpa [Cell0234.c0234] using hcon.2)
@@ -128,13 +124,13 @@ theorem switch_core (F : S0xFac 9 s0x_S24 x) {w : ℝ³}
         · exact Or.inl (by linarith)
         · exact Or.inl (by linarith)
         · exact Or.inr ⟨by rw [h3]; simp, n3m⟩
-        all_goals exact Or.inl (by linarith))
+        all_goals exact Or.inl (by linarith only [h4, h5, h7, h8]))
     have hle : CellLe F {2, 6} {0, 1, 3, 4, 5, 7, 8} w := by
       refine ⟨fun t ht => ?_, fun t ht => ?_⟩
       · have : t = 2 ∨ t = 6 := by revert ht; revert t; decide
         rcases this with rfl | rfl <;> linarith
       · have : t = 0 ∨ t = 1 ∨ t = 3 ∨ t = 4 ∨ t = 5 ∨ t = 7 ∨ t = 8 := by revert ht; revert t; decide
-        rcases this with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> linarith
+        rcases this with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> linarith only [h0, h1, h3, h4, h5, h7, h8]
     have hR : RobUni (fun i => ⟪x (c0235 i), w⟫) :=
       E1Endpoint.robUni_four_of_pairs (by simpa [c0235] using hcon.1)
         (by simpa [c0235] using hcon.2)
@@ -172,16 +168,17 @@ theorem k3_eq (F : S0xFac 9 s0x_S24 x) :
 private theorem alg_K_pos {α β K D ω : ℝ} (hα : 0 < α) (hD : 0 < D) (hω : 0 < ω) (hk : α + ω * β < 0)
     (key : α * K = -D * β) : 0 < K := by
   have hβ : β < 0 := by
-    by_contra h; push Not at h; nlinarith [mul_nonneg hω.le h]
+    by_contra h; push Not at h; linarith only [mul_nonneg hω.le h, hα, hk, hω, h]
   by_contra h; push Not at h
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos hα.le h, mul_pos hD (neg_pos.2 hβ)]
+  linarith only [mul_nonpos_of_nonneg_of_nonpos hα.le h, mul_pos hD (neg_pos.2 hβ), key, hα, h, hD,
+    hβ]
 
 theorem alg_K7_pos {α β K D ω : ℝ} (hα : 0 < α) (hD : 0 < D) (hk : α + ω * β < 0)
     (key : α * K = -D * β) : 0 < K * ω - D := by
   have e : α * (K * ω - D) = -D * (α + ω * β) := by linear_combination ω * key
-  have : 0 < α * (K * ω - D) := by rw [e]; nlinarith [mul_pos hD (neg_pos.2 hk)]
+  have : 0 < α * (K * ω - D) := by rw [e]; linarith only [mul_pos hD (neg_pos.2 hk), hD, hk]
   by_contra h; push Not at h
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos hα.le h]
+  linarith only [mul_nonpos_of_nonneg_of_nonpos hα.le h, this, hα, h]
 
 /-- `r = s c + t f` from the coordinate facet `012`. -/
 theorem r_decomp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -197,7 +194,7 @@ theorem r_decomp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • 
   have : (oblX6 x 3 - (s * oblX6 x 4 + t * oblX6 x 5)) * F.f 0 (x 6) = 0 := by
     linear_combination h - e3 + s * e4 + t * e5
   rcases mul_eq_zero.1 this with h' | h'
-  · linarith
+  · linarith only [h']
   · linarith
 
 /-- **K1 switch (Astra A7 sec. 1).**  `ω3 > 0`, the strict K1 corner `<N_0345, b'> < 0`, `f ≤ r` (NoCell row)
@@ -223,18 +220,18 @@ theorem k1_switch (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega3 x) (hk : ⟪F.N 3, 
     rw [inner_W0_cap, F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)]; ring
   have s1 : ⟪F.N 1, W0 x⟫ < 0 := by
     rw [inner_W0_cap, F.zero 1 0 (by decide), F.zero 1 1 (by decide)]
-    nlinarith [mul_pos hD (neg_pos.2 (F.neg 1 2 (by decide)))]
+    linarith only [mul_pos hD (neg_pos.2 (F.neg 1 2 (by decide))), hD]
   have s2 : 0 < ⟪F.N 2, W0 x⟫ := by
     rw [inner_W0, F.zero 2 0 (by decide), F.zero 2 5 (by decide)]
-    nlinarith [mul_pos hf (neg_pos.2 (F.neg 2 4 (by decide)))]
+    linarith only [mul_pos hf (neg_pos.2 (F.neg 2 4 (by decide))), hf]
   have s3 : ⟪F.N 3, W0 x⟫ = 0 := by
     rw [inner_W0, F.zero 3 0 (by decide), F.zero 3 4 (by decide), F.zero 3 5 (by decide)]; ring
   have s4 : ⟪F.N 4, W0 x⟫ < 0 := by
     rw [inner_W0, F.zero 4 0 (by decide), F.zero 4 4 (by decide)]
-    nlinarith [mul_pos hc (neg_pos.2 (F.neg 4 5 (by decide)))]
+    linarith only [mul_pos hc (neg_pos.2 (F.neg 4 5 (by decide))), hc]
   have s5 : ⟪F.N 5, W0 x⟫ < 0 := by
     rw [inner_W0_cap, F.zero 5 1 (by decide), F.zero 5 2 (by decide)]
-    nlinarith [mul_pos hK (neg_pos.2 (F.neg 5 0 (by decide)))]
+    linarith only [mul_pos hK (neg_pos.2 (F.neg 5 0 (by decide))), hK]
   have s6 : 0 ≤ ⟪F.N 6, W0 x⟫ := by
     have d6 := dq 6
     rw [F.zero 6 3 (by decide), F.zero 6 5 (by decide)] at d6
@@ -242,7 +239,8 @@ theorem k1_switch (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega3 x) (hk : ⟪F.N 3, 
       rw [inner_W0, F.zero 6 5 (by decide), hr]; linear_combination oblX6 x 5 * d6
     have n0 := F.neg 6 0 (by decide)
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (neg_pos.2 n0).le (sub_nonneg.2 hfr), mul_pos hs (neg_pos.2 h)]
+    linarith only [mul_nonneg (neg_pos.2 n0).le (sub_nonneg.2 hfr), mul_pos hs (neg_pos.2 h), e,
+      n0, hfr, hs, h]
   have s7 : ⟪F.N 7, W0 x⟫ < 0 := by
     have e : ⟪F.N 7, W0 x⟫ = F.f 7 (x 1) *
         ((oblX6 x 4 * (oblX0 x 5 - 1) - oblX6 x 5 * (oblX0 x 4 - 1)) * omega3 x -
@@ -256,7 +254,7 @@ theorem k1_switch (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega3 x) (hk : ⟪F.N 3, 
       rw [inner_W0, F.zero 8 4 (by decide), hr]; linear_combination (-oblX6 x 4) * d8
     have n0 := F.neg 8 0 (by decide)
     by_contra h; push Not at h
-    nlinarith [mul_pos (neg_pos.2 n0) (sub_pos.2 hcr), mul_nonneg ht.le h]
+    linarith only [mul_pos (neg_pos.2 n0) (sub_pos.2 hcr), mul_nonneg ht.le h, e, n0, hcr, ht, h]
   -- the tilt `x5 - x0`
   have q : ∀ u : Fin 9, ⟪F.N u, x 5 - x 0⟫ = F.f u (x 5) - F.f u (x 0) := fun u => (F.hN u _ _).symm
   have ew : ∀ u : Fin 9, ∀ δ : ℝ, ⟪F.N u, W0 x + δ • (x 5 - x 0)⟫ =
@@ -311,10 +309,10 @@ theorem k1_switch (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega3 x) (hk : ⟪F.N 3, 
   refine switch_core F (w := W0 x + δ • (x 5 - x 0)) ?_ (by rw [ew]; exact e1) (by rw [ew]; exact e2) ?_
     (by rw [ew]; exact e4) (by rw [ew]; exact e5) ?_ (by rw [ew]; exact e7) (by rw [ew]; exact e8) ev
   · rw [ew, s0, F.zero 0 0 (by decide)]
-    nlinarith [mul_pos (neg_pos.2 (F.neg 0 5 (by decide))) hδ]
+    linarith only [mul_pos (neg_pos.2 (F.neg 0 5 (by decide))) hδ, hδ]
   · rw [ew, s3, F.zero 3 0 (by decide), F.zero 3 5 (by decide)]; ring
   · rw [ew, F.zero 6 5 (by decide)]
-    nlinarith [mul_pos (neg_pos.2 (F.neg 6 0 (by decide))) hδ]
+    linarith only [mul_pos (neg_pos.2 (F.neg 6 0 (by decide))) hδ, s6, hδ]
 
 /-- Cell-2 form (`r > 1` gives `ω3 > 0`). -/
 private theorem k1_switch_r (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ < 0)
@@ -343,11 +341,11 @@ private theorem core_B_z0 {p q r a b c o z0 z2 z6 : ℝ} (ho : 0 < o) (hop : o *
   have hpos : 0 < o * ((p * z0 + q * z2 + r * z6) - (a * z0 + b * z2 + c * z6)) := by
     rw [e]
     rcases hcase with h | h | h
-    · nlinarith [mul_pos (neg_pos.2 h) h236]
-    · nlinarith [mul_pos (sub_pos.2 h) hpd]
-    · nlinarith [mul_pos (mul_pos ho (sub_pos.2 hcr)) (neg_pos.2 h)]
+    · linarith only [mul_pos (neg_pos.2 h) h236, t2, t3, t4, h, h236]
+    · linarith only [mul_pos (sub_pos.2 h) hpd, t1, t2, t4, h, hpd]
+    · linarith only [mul_pos (mul_pos ho (sub_pos.2 hcr)) (neg_pos.2 h), t1, t2, t3, ho, hcr, h]
   by_contra hn; push Not at hn
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos ho.le (sub_nonpos.2 hn)]
+  linarith only [mul_nonpos_of_nonneg_of_nonpos ho.le (sub_nonpos.2 hn), hpos, ho, hn]
 
 /-- **Crown (B) at `b'` with `z0 <= z1`, `c > r` (A7 sec. 2).**  `ω3 > 0`, `b <= q` (NoCell), `c > r`,
 `z6 <= z1` (OB1), `z0 <= z1`, and one of `z0 < z1`, `b < q`, `z6 < z1`: `z4 < z3`, so no crown (B). -/
@@ -369,7 +367,7 @@ theorem z4_lt_z3_of_z0_nonpos (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega3 x)
     have e : F.f 7 (x 4) = F.f 7 (x 1) * (1 + oblX0 x 4 * omega3 x - oblX2 x 4 - oblX6 x 4) := by
       linear_combination ev + oblX0 x 4 * r7
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos n1.le hn]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos n1.le hn, n4, e, n1, hn]
   have hpd : 0 < (⟪x 0, C2E9.bE9 x⟫ - ⟪x 1, C2E9.bE9 x⟫) + omega3 x * (⟪x 2, C2E9.bE9 x⟫ - ⟪x 1, C2E9.bE9 x⟫) := by
     rw [C2E9.bE9_z0, C2E9.bE9_z2]
     have hg := C2E9.c2_G00_pos F
@@ -378,9 +376,9 @@ theorem z4_lt_z3_of_z0_nonpos (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega3 x)
         (C2E9.cG00 x - omega3 x * C2E9.ch01 x) ^ 2 + omega3 x ^ 2 * (C2E9.cG00 x * C2E9.cG11 x - C2E9.ch01 x ^ 2) := by
       ring
     have : 0 < C2E9.cG00 x * (C2E9.cG00 x - omega3 x * C2E9.ch01 x + omega3 x * (omega3 x * C2E9.cG11 x - C2E9.ch01 x)) := by
-      rw [e]; nlinarith [sq_nonneg (C2E9.cG00 x - omega3 x * C2E9.ch01 x), mul_pos (pow_pos hω 2) hC]
+      rw [e]; linarith only [sq_nonneg (C2E9.cG00 x - omega3 x * C2E9.ch01 x), mul_pos (pow_pos hω 2) hC, hω, hC]
     by_contra hn; push Not at hn
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hg.le hn]
+    linarith only [mul_nonpos_of_nonneg_of_nonpos hg.le hn, this, hg, hn]
   have d3 := C2E9.depth_rel F (C2E9.bE9 x) 3
   have d4 := C2E9.depth_rel F (C2E9.bE9 x) 4
   have key := core_B_z0 (p := oblX0 x 3) (q := oblX2 x 3) (r := oblX6 x 3) (a := oblX0 x 4) (b := oblX2 x 4)

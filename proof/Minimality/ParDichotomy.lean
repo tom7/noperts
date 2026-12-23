@@ -319,9 +319,9 @@ private theorem par_core {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeCol
     linear_combination this - e 0 * h0 - e 1 * h1 - e 2 * h2
   have hpos : 0 < e 0 ^ 2 + e 1 ^ 2 + e 2 ^ 2 := by
     rcases hne with h | h | h
-    · have := sq_pos_of_ne_zero h; nlinarith [sq_nonneg (e 1), sq_nonneg (e 2)]
-    · have := sq_pos_of_ne_zero h; nlinarith [sq_nonneg (e 0), sq_nonneg (e 2)]
-    · have := sq_pos_of_ne_zero h; nlinarith [sq_nonneg (e 0), sq_nonneg (e 1)]
+    · have := sq_pos_of_ne_zero h; linarith only [sq_nonneg (e 1), sq_nonneg (e 2), this]
+    · have := sq_pos_of_ne_zero h; linarith only [sq_nonneg (e 0), sq_nonneg (e 2), this]
+    · have := sq_pos_of_ne_zero h; linarith only [sq_nonneg (e 0), sq_nonneg (e 1), this]
   have ht : t = 0 := (mul_eq_zero.mp hsum).resolve_right hpos.ne'
   subst ht
   apply hpq

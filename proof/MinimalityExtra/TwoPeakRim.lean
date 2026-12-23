@@ -3,6 +3,10 @@ module
 public import MathlibSubset
 public import MinimalityExtra
 public import MinimalityExtra.MetricUniform
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

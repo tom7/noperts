@@ -68,8 +68,8 @@ private theorem j0ld_f6_t1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : �
     rw [hnA]
     have : 0 < (F.f 6 (x 6) - F.f 6 (x 4)) := by
       by_contra hh; push Not at hh
-      nlinarith [mul_nonneg hsg.le (neg_nonneg.2 hh), mul_pos hP hp]
-    nlinarith [mul_pos hA this]
+      linarith only [mul_nonneg hsg.le (neg_nonneg.2 hh), mul_pos hP hp, hX, hsg, hh, hP, hp]
+    linarith only [mul_pos hA this, hA, this]
   · have : F.f 6 (x 6) - F.f 6 (x 4) = 0 := by
       rw [h0, mul_zero] at hX
       rcases mul_eq_zero.1 hX with h | h
@@ -84,8 +84,8 @@ private theorem j0ld_f6_t1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : �
     rw [hnA]
     have : F.f 6 (x 6) - F.f 6 (x 4) < 0 := by
       by_contra hh; push Not at hh
-      nlinarith [mul_nonneg hsg.le hh, mul_pos hP (neg_pos.2 hn)]
-    nlinarith [mul_pos hA (neg_pos.2 this)]
+      linarith only [mul_nonneg hsg.le hh, mul_pos hP (neg_pos.2 hn), hX, hsg, hh, hP, hn]
+    linarith only [mul_pos hA (neg_pos.2 this), hA, this]
   · rw [F.inner_sub]; exact hnA
 
 private theorem j0ld_W_case1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
@@ -211,11 +211,13 @@ private theorem j0ld_bg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hnA : F.f 7 (x 0) - F.f 7 (x 4) < 0 := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg hm.le hn, mul_nonneg (sub_nonneg.2 ht1) (neg_pos.2 f4).le, mul_nonneg (sub_nonneg.2 ht1) (neg_pos.2 f4).le,
-      mul_nonneg ht0.le (neg_pos.2 f5).le]
+    nlinarith only [mul_nonneg hm.le hn, mul_nonneg (sub_nonneg.2 ht1) (neg_pos.2 f4).le,
+      mul_nonneg (sub_nonneg.2 ht1) (neg_pos.2 f4).le, mul_nonneg ht0.le (neg_pos.2 f5).le, e5, hm,
+      hn, ht1, f4, ht0, f5]
   by_contra hn
   push Not at hn
-  nlinarith [mul_nonneg hal.le (neg_nonneg.2 hnA.le), mul_pos hal (neg_pos.2 hnA)]
+  nlinarith only [mul_nonneg hal.le (neg_nonneg.2 hnA.le), mul_pos hal (neg_pos.2 hnA), e2, hal,
+    hnA, f4, hn]
 
 noncomputable def j0ldFr (x : Fin 7 → ℝ³) : Fin 3 → ℝ³ := ![j0lbV x, 0, 0]
 def j0ldL : Fin 3 → Lev := ![.free, .pair 0 4, .pair 3 4]
@@ -282,14 +284,14 @@ theorem j0ld_vlex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     rcases ht1.lt_or_eq with h | h
     · left
       rw [d35, v3]
-      nlinarith
+      nlinarith only [v5, h, ht0]
     · right
       have hv : ⟪x 5 - x 4, j0lbV x⟫ = 1 := by subst h; linarith
       refine ⟨by rw [d35, v3, hv]; ring, Or.inl ?_⟩
       have : 0 < t * (⟪x 5, x 0 - x 4⟫ - ⟪x 3, x 0 - x 4⟫) := by
         have e : ⟪x 5, x 0 - x 4⟫ - ⟪x 3, x 0 - x 4⟫ = ⟪x 5 - x 4, x 0 - x 4⟫ - ⟪x 3 - x 4, x 0 - x 4⟫ := by
           rw [← inner_sub_left, ← inner_sub_left, show x 5 - x 3 = (x 5 - x 4) - (x 3 - x 4) by abel]
-        rw [e, mul_sub, a5, a3]; nlinarith [mul_pos hm hA]
+        rw [e, mul_sub, a5, a3]; linarith only [mul_pos hm hA, hm, hA]
       exact (mul_pos_iff_of_pos_left ht0).1 this
   · show LexLt3 (⟪x 6, j0lbV x⟫, ⟪x 6, x 0 - x 4⟫, ⟪x 6, x 3 - x 4⟫) (⟪x 2, j0lbV x⟫, ⟪x 2, x 0 - x 4⟫, ⟪x 2, x 3 - x 4⟫)
     unfold LexLt3 LexPos3
@@ -356,11 +358,12 @@ private theorem j0ld_z1w (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   have hB' : F.f 1 (x 3) - F.f 1 (x 4) = F.f 1 (x 2) * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4) := by
     rw [c4]; linear_combination (-1) * e5
   have nB : F.f 1 (x 3) - F.f 1 (x 4) ≤ 0 := by
-    rw [hB']; nlinarith [mul_nonneg (neg_pos.2 g2).le (sub_nonneg.2 hb)]
+    rw [hB']; linarith only [mul_nonneg (neg_pos.2 g2).le (sub_nonneg.2 hb), g2, hb]
   have hbp := lac_b1pos F hc hRA hd
   by_contra hn
   have hn' : a131Al1 x + a131Ga1 x < 1 := not_le.1 hn
-  nlinarith [mul_pos (neg_pos.2 g4) (sub_pos.2 hn'), mul_nonneg hbp.le (neg_nonneg.2 nB)]
+  linarith only [mul_pos (neg_pos.2 g4) (sub_pos.2 hn'), mul_nonneg hbp.le (neg_nonneg.2 nB), e,
+    g4, hn', hbp, nB]
 
 private theorem j0ld_lex01w (F : S0xFac 9 s0x_S24 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x) (hC : 0 < vmC x)
@@ -371,7 +374,7 @@ private theorem j0ld_lex01w (F : S0xFac 9 s0x_S24 x)
   have hBA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0 := hRA
   have e1 : ⟪x 1 - x 4, x 3 - x 4⟫ = a131Be1 x * vmB x := by unfold a131Be1; field_simp
   have : 0 < ⟪x 1 - x 4, x 3 - x 4⟫ - ⟪x 0 - x 4, x 3 - x 4⟫ := by
-    rw [hBA, e1]; nlinarith [mul_pos hF hB]
+    rw [hBA, e1]; linarith only [mul_pos hF hB, hF, hB]
   rcases h.lt_or_eq with h | h
   · left; linarith
   · exact Or.inr ⟨by linarith, Or.inl this⟩
@@ -427,7 +430,7 @@ theorem j0ld_lac_core (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       · exact absurd h' (by rw [← hv]; exact not_lt.2 h.le)
       · exact h'
     refine hR1 (Or.inl ?_) hb
-    have : ⟪F.N 0, lacU x⟫ < 0 := lac_neg F (N := F.N 0) (by rw [hphi]; nlinarith)
+    have : ⟪F.N 0, lacU x⟫ < 0 := lac_neg F (N := F.N 0) (by rw [hphi]; nlinarith only [g6, h])
     linarith
   · have hU0 : ⟪F.N 0, lacU x⟫ = 0 := lac_zero F (by rw [hphi, h]; ring)
     have hA0 : 0 < ⟪F.N 0, x 0 - x 4⟫ := by rw [F.inner_sub, F.zero 0 0 (by decide)]; linarith

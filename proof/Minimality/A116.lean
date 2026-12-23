@@ -53,31 +53,34 @@ private theorem lexany_view_116 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2)
   have s2 : 0 < ⟪F.N 2, V3_103 x α β (-1)⟫ := by
     rw [fvT_116, F.zero 2 0 (by decide), F.zero 2 2 (by decide)]
     have A2 : 0 < -F.f 2 (x 1) := neg_pos.2 (F.neg 2 1 (by decide))
-    nlinarith [mul_pos hα A2, mul_pos hβ A2]
+    linarith only [mul_pos hα A2, mul_pos hβ A2, n2C, hα, A2, hβ]
   have s1 : ⟪F.N 1, V3_103 x α β (-1)⟫ < 0 := by
     rw [fvT_116, F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide)]
-    nlinarith [mul_pos hβ (neg_pos.2 (F.neg 1 2 (by decide)))]
+    linarith only [mul_pos hβ (neg_pos.2 (F.neg 1 2 (by decide))), hβ]
   have s3 : ⟪F.N 3, V3_103 x α β (-1)⟫ < 0 := by
     rw [fvT_116, F.zero 3 0 (by decide)]
-    nlinarith [mul_pos A3 (sub_pos.2 hU)]
+    nlinarith only [mul_pos A3 (sub_pos.2 hU), hVe, A3, hU, hβ, hUe]
   have s4 : ⟪F.N 4, V3_103 x α β (-1)⟫ < 0 := by
     rw [fvT_116, F.zero 4 0 (by decide), F.zero 4 6 (by decide)]
     have n41 := F.neg 4 1 (by decide)
-    nlinarith [mul_pos hβ (neg_pos.2 (F.neg 4 2 (by decide))), mul_nonneg (neg_pos.2 n41).le (sub_nonneg.2 hs)]
+    linarith only [mul_pos hβ (neg_pos.2 (F.neg 4 2 (by decide))),
+      mul_nonneg (neg_pos.2 n41).le (sub_nonneg.2 hs), hβ, n41, hs]
   have s5 : ⟪F.N 5, V3_103 x α β (-1)⟫ < 0 := by
     rw [fvT_116, F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)]
-    nlinarith [mul_pos hα (neg_pos.2 (F.neg 5 0 (by decide)))]
+    linarith only [mul_pos hα (neg_pos.2 (F.neg 5 0 (by decide))), hα]
   have s6 : ⟪F.N 6, V3_103 x α β (-1)⟫ < 0 := by
     rw [fvT_116]; linarith
   have s7 : ⟪F.N 7, V3_103 x α β (-1)⟫ < 0 := by
     rw [fvT_116, F.zero 7 2 (by decide), F.zero 7 6 (by decide)]
     have n71 := F.neg 7 1 (by decide)
-    nlinarith [mul_pos hα (neg_pos.2 a7), mul_nonneg (neg_pos.2 n71).le (sub_nonneg.2 hβ1)]
+    linarith only [mul_pos hα (neg_pos.2 a7), mul_nonneg (neg_pos.2 n71).le (sub_nonneg.2 hβ1), hα,
+      a7, n71, hβ1]
   have s8 : ⟪F.N 8, V3_103 x α β (-1)⟫ < 0 := by
     rw [fvT_116, F.zero 8 6 (by decide)]
     have n81 := F.neg 8 1 (by decide)
-    nlinarith [mul_pos hα (neg_pos.2 (F.neg 8 0 (by decide))), mul_pos hβ (neg_pos.2 (F.neg 8 2 (by decide))),
-      mul_nonneg (neg_pos.2 n81).le (sub_nonneg.2 hs)]
+    linarith only [mul_pos hα (neg_pos.2 (F.neg 8 0 (by decide))),
+      mul_pos hβ (neg_pos.2 (F.neg 8 2 (by decide))),
+      mul_nonneg (neg_pos.2 n81).le (sub_nonneg.2 hs), hα, hβ, n81, hs]
   refine ⟨4, inferInstance, rim4_103, {0, 2}, {1, 3, 4, 5, 6, 7, 8}, V3_103 x α β (-1),
     V3_103 x 0 1 0, V3_103 x 1 0 0, by norm_num, rim4_103_inj,
     rim4_103_cyc, ?_, ?_, ?_⟩
@@ -180,8 +183,8 @@ theorem f1_closed_116 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hqe : Yf x 3 1 < Yf 
       · exact hV
       · linarith
       · linarith
-      · nlinarith [hE]
-      · nlinarith [mul_pos hg0 hV])
+      · linarith only [hE]
+      · linarith only [mul_pos hg0 hV, hj0, hg0, hV])
   have P1 := hall z hz le_rfl (V, -(|U| + 1)) (by simp)
   have P3 := hall z hz le_rfl (1 - V, |U|) (by simp)
   have P4 := hall z hz le_rfl (c6 - V * a6, (|U| + 1) * a6 - (-F.f 6 (x 1))) (by simp)

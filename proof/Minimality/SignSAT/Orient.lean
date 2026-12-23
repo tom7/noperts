@@ -1,23 +1,192 @@
 module
-
-public import Minimality.Type08SAT.Ori
-
-@[expose] public section
-
+public import Minimality.SignSAT.Sem
 /-!
-# L3, part 6: constants, the facing, and the routes of the triple table, three valued
+# The sign-matrix SAT bridge (2): facets and orientations
 
-Port of L/B21Ent3, Ent4, Ent5, Ent6 to `S3`: no `AtomsNZ`, no nonzero hypothesis.  The facing `fup3`,
-the facet route `facS = mul3 (A term) (facing)`, and the key lemmas `fac_key3`, `zq_key3`, `at_key3`, `b4_key3`.
+* `FacOK g`: the real data `g` has the facets of the shape (points of a facet in its plane, the others
+  strictly below, normals nonzero).
+* `OriOK g`: the orientations of `Shape.oriTab` hold.  `brk_fwd` and `brk_rev` carry a sign from a
+  bracket of four points to a facet triple and back; the files of the types use them to derive all
+  orientations from one chirality.
+* `ShapeOK`, `OriTabOK`: the finite checks on the data.
+* The lemmas behind the routes: entries through a common facet (`fac_core3`), through a
+  quadrilateral, and through four points.
 -/
 
+@[expose] public section
 set_option autoImplicit false
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
 open Classical
+namespace Minimality.SignSAT
+open Minimality.H29.SAT Minimality.SATTree
+variable [Shape]
+/-- In-facet determinant against a facing: `det(u, v, w) |N|^2 = det(u, v, N) <N, w>`. -/
+theorem det_perp (u v w N : ℝ³) (hu : ⟪N, u⟫ = 0) (hv : ⟪N, v⟫ = 0) :
+    det3 u v w * ⟪N, N⟫ = det3 u v N * ⟪N, w⟫ := by
+  simp only [inn3, det3_expand] at hu hv ⊢
+  linear_combination ((u 0 * N 1 * w 2 - u 0 * N 2 * w 1 - u 1 * N 0 * w 2 + u 1 * N 2 * w 0 + u 2 * N 0 * w 1 - u 2 * N 1 * w 0)) * hv - ((v 0 * N 1 * w 2 - v 0 * N 2 * w 1 - v 1 * N 0 * w 2 + v 1 * N 2 * w 0 + v 2 * N 0 * w 1 - v 2 * N 1 * w 0)) * hu
 
-open Minimality.H29.SAT
+/-- **The facet route, three valued** (replaces `fac_core`, `facTm_sound`): if `u, v` are orthogonal to a
+nonzero `N`, the entry `mul3 SA SF` is the sign of `det(u, v, w)`, whenever `SA` is the sign of
+`det(u, v, N)` and `SF` that of `<N, w>`.  Zero factors are allowed. -/
+theorem fac_core3 {ρ : V → Bool} (hP : Proper ρ) (hG : GateOK ρ) {u v w N : ℝ³}
+    (hu : ⟪N, u⟫ = 0) (hv : ⟪N, v⟫ = 0) (hN : 0 < ⟪N, N⟫) {SA SF : S3}
+    (hA : Sg3 ρ SA (det3 u v N)) (hF : Sg3 ρ SF ⟪N, w⟫) :
+    Sg3 ρ (mul3 SA SF) (det3 u v w) := by
+  have hp := Sg3.mul3 hP hG hA hF
+  have id := det_perp u v w N hu hv
+  have e : det3 u v w = (1 / ⟪N, N⟫) * (det3 u v N * ⟪N, w⟫) := by
+    field_simp; linarith [id]
+  rw [e]
+  exact Sg3.scale (by positivity) hp
 
-namespace Minimality.H08.SAT
+/-- Multiplication by an integer constant on three valued signs. -/
+def scaleS (c : Int) (t : S3) : S3 := if 0 < c then t else if c < 0 then negS t else zeroS
+
+/-- An integer multiple of a real: the sign is that of the real, flipped or zeroed by the constant. -/
+theorem Sg3_scaleS {ρ : V → Bool} (hP : Proper ρ) {t : S3} {r : ℝ} (c : Int) (h : Sg3 ρ t r) :
+    Sg3 ρ (scaleS c t) ((c : ℝ) * r) := by
+  unfold scaleS
+  rcases lt_trichotomy c 0 with hc | hc | hc
+  · have hc' : (c : ℝ) < 0 := by exact_mod_cast hc
+    simp only [not_lt.mpr hc.le, ite_false, hc, ite_true]
+    have := h.neg
+    have e : (c : ℝ) * r = (-(c : ℝ)) * (-r) := by ring
+    rw [e]
+    exact Sg3.scale (by linarith) this
+  · subst hc
+    simp only [lt_irrefl, ite_false, Int.cast_zero, zero_mul]
+    exact Sg3_zero hP
+  · have hc' : (0 : ℝ) < (c : ℝ) := by exact_mod_cast hc
+    simp only [hc, ite_true]
+    exact Sg3.scale hc' h
+
+/-- A determinant equal to an integer multiple of an atom (routes BR, L, M, B4): the entry is `scaleS c (atomS v)`. -/
+theorem entry_atom {ρ : V → Bool} (hP : Proper ρ) {v : V} {a d : ℝ} (c : Int)
+    (hv : Sg3 ρ (atomS v) a) (hd : d = (c : ℝ) * a) : Sg3 ρ (scaleS c (atomS v)) d := by
+  rw [hd]; exact Sg3_scaleS hP c hv
+
+/-- A vanishing determinant (routes ZC, ZQ) has the sign `zeroS`. -/
+theorem entry_zero {ρ : V → Bool} (hP : Proper ρ) {d : ℝ} (hd : d = 0) : Sg3 ρ zeroS d := by
+  rw [hd]; exact Sg3_zero hP
+/-- Facet `t` contains point `i`. -/
+def inF (t i : Nat) : Bool := (Shape.faces.getD t []).contains i
+
+
+/-- The checks on the data of a type (each is one `decide +kernel` in the instance). -/
+class ShapeOK : Prop where
+  len : Shape.faces.length = Shape.nF
+  nn : ∀ t < Shape.nF, ∃ i < 7, ∃ j < 7, inF t i = true ∧ inF t j = false
+
+/-- Orientation of the triple `p q r` of facet `T` against its normal. -/
+noncomputable def Ar (g : Geo) (T p q r : Nat) : ℝ := det3 (g.x q - g.x p) (g.x r - g.x p) (g.N T)
+/-- The bracket of four points. -/
+noncomputable def Bq (g : Geo) (a b c d : Nat) : ℝ :=
+  det3 (g.x b - g.x a) (g.x c - g.x a) (g.x d - g.x a)
+
+/-- The facts a shape with these eight facets gives about the normals and the points. -/
+structure FacOK (g : Geo) : Prop where
+  zero : ∀ t i j, inF t i = true → inF t j = true → ⟪g.N t, g.x i - g.x j⟫ = 0
+  pos : ∀ t i j, j < 7 → inF t i = true → inF t j = false → 0 < ⟪g.N t, g.x i - g.x j⟫
+
+macro "bq_eq" : tactic => `(tactic| (simp only [Bq, Ar, det3_expand, PiLp.sub_apply]; ring))
+
+variable [ShapeOK]
+/-- Every facet normal has positive norm. -/
+theorem FacOK.nn {g : Geo} (hF : FacOK g) (t : Nat) (ht : t < Shape.nF) : 0 < ⟪g.N t, g.N t⟫ := by
+  have : ∃ i < 7, ∃ j < 7, inF t i = true ∧ inF t j = false := by
+    exact ShapeOK.nn t ht
+  obtain ⟨i, hi, j, hj, h1, h2⟩ := this
+  have := hF.pos t i j hj h1 h2
+  refine real_inner_self_pos.mpr fun h0 => ?_
+  rw [h0] at this
+  simp at this
+
+/-- A triple of a facet and a point off it: `Ar * ⟪N, x p - x s⟫ = - |N|² * Bq`. -/
+private theorem brk_id {g : Geo} (hF : FacOK g) (T p q r s : Nat) (hp : inF T p = true) (hq : inF T q = true)
+    (hr : inF T r = true) :
+    Ar g T p q r * ⟪g.N T, g.x p - g.x s⟫ = - ⟪g.N T, g.N T⟫ * Bq g p q r s := by
+  have hu : ⟪g.N T, g.x q - g.x p⟫ = 0 := by
+    have := hF.zero T q p hq hp; exact this
+  have hv : ⟪g.N T, g.x r - g.x p⟫ = 0 := hF.zero T r p hr hp
+  have := det_perp _ _ (g.x s - g.x p) (g.N T) hu hv
+  have e : ⟪g.N T, g.x s - g.x p⟫ = - ⟪g.N T, g.x p - g.x s⟫ := by
+    rw [← inner_neg_right, neg_sub]
+  rw [e] at this
+  unfold Ar Bq
+  linarith
+
+/-- Forward: an orientation fact gives the bracket sign with any point off the facet. -/
+theorem brk_fwd {g : Geo} (hF : FacOK g) (T p q r s : Nat) (hp : inF T p = true) (hq : inF T q = true)
+    (hr : inF T r = true) (hs : s < 7) (hns : inF T s = false) (ε : ℝ) (h : 0 < ε * Ar g T p q r) :
+    0 < -ε * Bq g p q r s := by
+  have hT : T < Shape.nF := by
+    by_contra hc
+    have e : Shape.faces.getD T [] = [] := by
+      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none (by rw [ShapeOK.len]; omega)]; rfl
+    have hp' : (Shape.faces.getD T []).contains p = true := hp
+    rw [e] at hp'
+    simp at hp'
+  have F := hF.pos T p s hs hp hns
+  have n := hF.nn T hT
+  have id := brk_id hF T p q r s hp hq hr
+  have : 0 < ε * Ar g T p q r * ⟪g.N T, g.x p - g.x s⟫ := mul_pos h F
+  have e : ε * Ar g T p q r * ⟪g.N T, g.x p - g.x s⟫ = ⟪g.N T, g.N T⟫ * (-ε * Bq g p q r s) := by
+    calc _ = ε * (Ar g T p q r * ⟪g.N T, g.x p - g.x s⟫) := by ring
+      _ = _ := by rw [id]; ring
+  rw [e] at this
+  by_contra hc
+  have := mul_nonpos_of_nonneg_of_nonpos n.le (not_lt.mp hc)
+  linarith
+
+/-- Reverse: a bracket sign with a point off the facet gives the orientation of the facet triple. -/
+theorem brk_rev {g : Geo} (hF : FacOK g) (T p q r s : Nat) (hp : inF T p = true) (hq : inF T q = true)
+    (hr : inF T r = true) (hs : s < 7) (hns : inF T s = false) (ε : ℝ) (h : 0 < ε * Bq g p q r s) :
+    0 < -ε * Ar g T p q r := by
+  have hT : T < Shape.nF := by
+    by_contra hc
+    have e : Shape.faces.getD T [] = [] := by
+      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none (by rw [ShapeOK.len]; omega)]; rfl
+    have hp' : (Shape.faces.getD T []).contains p = true := hp
+    rw [e] at hp'
+    simp at hp'
+  have F := hF.pos T p s hs hp hns
+  have n := hF.nn T hT
+  have id := brk_id hF T p q r s hp hq hr
+  by_contra hc
+  have h1 : 0 ≤ ε * Ar g T p q r := by linarith [not_lt.mp hc]
+  have h2 : 0 ≤ ε * Ar g T p q r * ⟪g.N T, g.x p - g.x s⟫ := mul_nonneg h1 F.le
+  have e : ε * Ar g T p q r * ⟪g.N T, g.x p - g.x s⟫ = ⟪g.N T, g.N T⟫ * (-ε * Bq g p q r s) := by
+    calc _ = ε * (Ar g T p q r * ⟪g.N T, g.x p - g.x s⟫) := by ring
+      _ = _ := by rw [id]; ring
+  rw [e] at h2
+  have := mul_pos n h
+  nlinarith
+
+/-- The six orderings of a triple, with the sign of the permutation. -/
+def perms6 (e : (Nat × Nat × Nat × Nat) × Int) : List ((Nat × Nat × Nat × Nat) × Int) :=
+  match e with
+  | ((T, p, q, r), s) =>
+    [((T,p,q,r),s), ((T,q,r,p),s), ((T,r,p,q),s), ((T,q,p,r),-s), ((T,p,r,q),-s), ((T,r,q,p),-s)]
+
+/-- The orientation facts, for all orderings of the 14 triples. -/
+def OriOK (g : Geo) : Prop :=
+  ∀ e ∈ Shape.oriTab, ∀ k ∈ perms6 e, 0 < (k.2 : ℝ) * Ar g k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2
+
+/-- Permuting a triple keeps its orientation up to the sign of the permutation. -/
+theorem perms6_sound (g : Geo) (T p q r : Nat) (s : Int) (h : 0 < (s : ℝ) * Ar g T p q r) :
+    ∀ k ∈ perms6 ((T, p, q, r), s), 0 < (k.2 : ℝ) * Ar g k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2 := by
+  have e1 : Ar g T q r p = Ar g T p q r := by bq_eq
+  have e2 : Ar g T r p q = Ar g T p q r := by bq_eq
+  have e3 : Ar g T q p r = - Ar g T p q r := by bq_eq
+  have e4 : Ar g T p r q = - Ar g T p q r := by bq_eq
+  have e5 : Ar g T r q p = - Ar g T p q r := by bq_eq
+  intro k hk
+  simp only [perms6, List.mem_cons, List.not_mem_nil, or_false] at hk
+  rcases hk with rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [e1, e2, e3, e4, e5] <;>
+    push_cast <;> linarith
 
 /-- Cyclic rotation of the three arguments of `det3`. -/
 theorem det3_cyc (a b c : ℝ³) : det3 a b c = det3 b c a := by simp only [det3_expand]; ring
@@ -26,17 +195,17 @@ private theorem det3_swap2 (a b c : ℝ³) : det3 a b c = - det3 a c b := by sim
 
 /-- The position of the key `(T, p, q, r)` (`p, q, r < 7`) in the two bit masks. -/
 def oriCode (T p q r : Nat) : Nat := ((T * 7 + p) * 7 + q) * 7 + r
-/-- The keys with orientation `1`, as bits. -/
-def oriPos : Nat := 9047730554025037483103021170229146659858402174751387410340803634382977350112063916701615167010696489872535945175726782158174488861872107894398562648053438200777162937182742873810975474743312969421599045535881844856230874800208731650248916211216174844311135902963792630507971007051744611542597097347676330499926475004299292609484811056339668551433978263905689269607770014461480163146795979129698094849008184117336556253426767429996060095512797479183940103296944192017855247846719672349176598546404970953803330821606808401893674387444187978794545796179405609753120617916423337361383926144291817496974321294756272782667593038593508613701652983150128775060367785457769907805986470938980337510934288377968335891633146955264
-/-- The keys with orientation `-1`, as bits. -/
-def oriNeg : Nat := 579054755449176075348710347686550174921010523778254889379016622532493883112721782349333269343414841945380397438234782036100884785207009234415297794611634707268668947423899714384305729411310809607119129061783234621294923834412753619303478119192198220026608302257094860631370511142971716566680335550215288257699500511277446109403149581322488695528082637182157025908675524221742454248054073747674088630181848527366110231140718689678264073310558073250947885842396582940536985675764111903841069080769532647430724829550685401862436690221297482293634877101722787412179820889580678840394639963410208908132945732608937182286032603338479314814368298994242713308310511043205594399803421536578316222049198106737980505993992422457344
+
+
+
+
 
 /-- Lookup of an orientation constant: the sign of `Ar g T p q r`, `0` if not tabulated.  Two bit tests, for the
 kernel; `oriv_eq` gives the lookup in the list. -/
 def oriv (T p q r : Nat) : Int :=
   bif Nat.blt p 7 && Nat.blt q 7 && Nat.blt r 7 then
-    bif Nat.testBit oriPos (oriCode T p q r) then 1
-    else bif Nat.testBit oriNeg (oriCode T p q r) then -1 else 0
+    bif Nat.testBit Shape.oriPos (oriCode T p q r) then 1
+    else bif Nat.testBit Shape.oriNeg (oriCode T p q r) then -1 else 0
   else 0
 
 private theorem testBit_orBits : ∀ (L : List Nat) (m i : Nat),
@@ -52,13 +221,20 @@ private theorem testBit_orBits : ∀ (L : List Nat) (m i : Nat),
         exact Or.inr (e ▸ List.mem_cons_self ..)
     · exact Or.inr (List.mem_cons_of_mem _ h)
 
+/-- The bit masks are the list of orientations. -/
+class OriTabOK : Prop where
+  hval : ∀ k ∈ Shape.oriTab.flatMap perms6, oriv k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2 = k.2
+  hbits : Shape.oriPos ||| Shape.oriNeg = ((Shape.oriTab.flatMap perms6).map fun k =>
+      oriCode k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2).foldl (fun m c => m ||| (1 <<< c)) 0
+  hlt : ∀ k ∈ Shape.oriTab.flatMap perms6, k.1.2.1 < 7 ∧ k.1.2.2.1 < 7 ∧ k.1.2.2.2 < 7
+variable [OriTabOK]
 private theorem oriv_eq (T p q r : Nat) :
-    oriv T p q r = (((oriTab.flatMap perms6).find? (·.1 == (T, p, q, r))).map (·.2)).getD 0 := by
-  have hval : ∀ k ∈ oriTab.flatMap perms6, oriv k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2 = k.2 := by decide +kernel
-  have hbits : oriPos ||| oriNeg = ((oriTab.flatMap perms6).map fun k =>
-      oriCode k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2).foldl (fun m c => m ||| (1 <<< c)) 0 := by decide +kernel
-  have hlt : ∀ k ∈ oriTab.flatMap perms6, k.1.2.1 < 7 ∧ k.1.2.2.1 < 7 ∧ k.1.2.2.2 < 7 := by decide +kernel
-  cases hf : (oriTab.flatMap perms6).find? (·.1 == (T, p, q, r)) with
+    oriv T p q r = (((Shape.oriTab.flatMap perms6).find? (·.1 == (T, p, q, r))).map (·.2)).getD 0 := by
+  have hval : ∀ k ∈ Shape.oriTab.flatMap perms6, oriv k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2 = k.2 := OriTabOK.hval
+  have hbits : Shape.oriPos ||| Shape.oriNeg = ((Shape.oriTab.flatMap perms6).map fun k =>
+      oriCode k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2).foldl (fun m c => m ||| (1 <<< c)) 0 := OriTabOK.hbits
+  have hlt : ∀ k ∈ Shape.oriTab.flatMap perms6, k.1.2.1 < 7 ∧ k.1.2.2.1 < 7 ∧ k.1.2.2.2 < 7 := OriTabOK.hlt
+  cases hf : (Shape.oriTab.flatMap perms6).find? (·.1 == (T, p, q, r)) with
   | some k =>
     have hm := List.mem_of_find?_eq_some hf
     have hk := List.find?_some hf
@@ -74,7 +250,7 @@ private theorem oriv_eq (T p q r : Nat) :
     | true =>
       simp only [Bool.and_eq_true, Nat.blt_eq] at hr
       obtain ⟨⟨hp, hq⟩, hr⟩ := hr
-      have no : (oriPos ||| oriNeg).testBit (oriCode T p q r) = false := by
+      have no : (Shape.oriPos ||| Shape.oriNeg).testBit (oriCode T p q r) = false := by
         rw [← Bool.not_eq_true, hbits]
         intro h
         rcases testBit_orBits _ _ _ h with h | h
@@ -95,7 +271,7 @@ private theorem oriv_eq (T p q r : Nat) :
 theorem oriv_sound {g : Geo} (hO : OriOK g) (T p q r : Nat) (h : oriv T p q r ≠ 0) :
     0 < (oriv T p q r : ℝ) * Ar g T p q r := by
   rw [oriv_eq] at h ⊢
-  cases hf : (oriTab.flatMap perms6).find? (·.1 == (T, p, q, r)) with
+  cases hf : (Shape.oriTab.flatMap perms6).find? (·.1 == (T, p, q, r)) with
   | none => simp [hf] at h
   | some k =>
     have hm := List.mem_of_find?_eq_some hf
@@ -157,15 +333,12 @@ theorem fup3_sound {g : Geo} (hF : FacOK g) (t p q : Nat) (hp : p < 7) (hq : q <
 
 /-- Both ends of edge `e` lie in facet `T`. -/
 def inFe (T e : Nat) : Bool := inF T (EA e) && inF T (EB e)
-/-- The diagonals of the three quads: facets 0 = 0123, 2 = 0245, 5 = 2356. -/
+/-- The diagonals of the quadrilaterals. -/
 def isDiag (T e : Nat) : Bool :=
-  let a := EA e; let b := EB e
-  (T == 0 && ((a == 0 && b == 3) || (a == 1 && b == 2))) ||
-  (T == 2 && ((a == 0 && b == 5) || (a == 2 && b == 4))) ||
-  (T == 5 && ((a == 2 && b == 6) || (a == 3 && b == 5)))
+  Shape.quads.any fun q => T == q.1 && ((EA e == q.2.1 && EB e == q.2.2.1) || (EA e == q.2.2.2.1 && EB e == q.2.2.2.2))
 /-- Two edges of a quad on opposite sides. -/
 def oppSides (T x y : Nat) : Bool :=
-  (T == 0 || T == 2 || T == 5) && !(EA x == EA y || EA x == EB y || EB x == EA y || EB x == EB y) && !(isDiag T x)
+  (Shape.quads.any fun q => T == q.1) && !(EA x == EA y || EA x == EB y || EB x == EA y || EB x == EB y) && !(isDiag T x)
 
 /-- The A term by two oriented triples (edges `x = c a`, `y = d b` of a quad, or not adjacent). -/
 def AconstD (T x y : Nat) : Int :=
@@ -252,7 +425,7 @@ theorem Aconst_sound {g : Geo} (hO : OriOK g) (T x y : Nat) (h : Aconst T x y �
   · simp only [hv] at h ⊢; exact A_diag hO T x y h
 
 /-- **Soundness of the facet route**: two edges `x, y` of facet `T` and a third edge `o`. -/
-private theorem facS_sound {g : Geo} (hF : FacOK g) (hO : OriOK g) (T x y o : Nat) (hT : T < 7)
+private theorem facS_sound {g : Geo} (hF : FacOK g) (hO : OriOK g) (T x y o : Nat) (hT : T < Shape.nF)
     (hx : inFe T x = true) (hy : inFe T y = true) (hp : EA o < 7) (hq : EB o < 7)
     (hA0 : oppSides T x y = false → Aconst T x y ≠ 0) :
     Sg3 (rho g) (facS T x y o) (det3 (g.dv x) (g.dv y) (g.dv o)) := by
@@ -270,7 +443,7 @@ private theorem facS_sound {g : Geo} (hF : FacOK g) (hO : OriOK g) (T x y o : Na
 
 /-- The check of a facet-route key. -/
 def facChk (e1 e2 e3 T x y o oi : Nat) (ent : S3) : Bool :=
-  decide (T < 7) && inFe T x && inFe T y && !inFe T o && decide (EA o < 7) && decide (EB o < 7) &&
+  decide (T < Shape.nF) && inFe T x && inFe T y && !inFe T o && decide (EA o < 7) && decide (EB o < 7) &&
   (oppSides T x y || decide (Aconst T x y ≠ 0)) &&
   ((oi == 0 && e1 == o && e2 == x && e3 == y) || (oi == 1 && e1 == x && e2 == o && e3 == y) ||
    (oi == 2 && e1 == x && e2 == y && e3 == o)) &&
@@ -302,7 +475,7 @@ macro "ent_ring" : tactic =>
   `(tactic| (simp only [Geo.dv, EA, EB, edges, Bq, Geo.atom, det3_expand]; try simp; try ring))
 
 /-- Three vectors in the plane of a facet have determinant 0. -/
-theorem zq_key3 {g : Geo} (hF : FacOK g) (e1 e2 e3 T : Nat) (hT : T < 7)
+theorem zq_key3 {g : Geo} (hF : FacOK g) (e1 e2 e3 T : Nat) (hT : T < Shape.nF)
     (h : (inFe T e1 && inFe T e2 && inFe T e3) = true) :
     Sg3 (rho g) zeroS (det3 (g.dv e1) (g.dv e2) (g.dv e3)) := by
   simp only [Bool.and_eq_true] at h
@@ -342,4 +515,4 @@ theorem b4_key3 {g : Geo} (hF : FacOK g) (hO : OriOK g) (e1 e2 e3 T p q r s : Na
   calc (0:ℝ) < ((c : ℝ) * c) * (-(oriv T p q r : ℝ) * Bq g p q r s) := mul_pos cc b
     _ = _ := by ring
 
-end Minimality.H08.SAT
+end Minimality.SignSAT

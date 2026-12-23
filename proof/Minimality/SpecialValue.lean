@@ -224,8 +224,8 @@ theorem isRupert_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1
     obtain ⟨σ, hσ, hσD⟩ : ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ 0 < σ * s * D := by
       have hsD : s * D ≠ 0 := mul_ne_zero (by rcases hs with rfl | rfl <;> norm_num) hgline
       rcases lt_or_gt_of_ne hsD with h | h
-      · exact ⟨-1, Or.inr rfl, by nlinarith⟩
-      · exact ⟨1, Or.inl rfl, by nlinarith⟩
+      · exact ⟨-1, Or.inr rfl, by linarith only [h]⟩
+      · exact ⟨1, Or.inl rfl, by linarith only [h]⟩
     refine isRupert_edge_coords_mode_chord O r1 r2 hρ V Q1 Q2 v w hvw a b hy h1V h2V hint hb1 hb1'
       ha2 ha2' ⟨xa, hxa, hxa2⟩ ⟨xb, hxb, hxb1⟩ hcol hinjv hinjw xa xb hxa hxb hxa2 hxb1 ?_ ?_ s hs
       hmode σ hσ ?_
@@ -659,9 +659,9 @@ private theorem isRupert_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (v w : �
     have := G2 p; rw [z2 p hp] at this
     exact (mul_eq_zero.mp this.symm).resolve_right m21.ne
   have hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p := fun p hp hq => by
-    have := n1 p hp hq; rw [G1] at this; nlinarith
+    have := n1 p hp hq; rw [G1] at this; nlinarith only [this, m12]
   have ha2' : ∀ p ∈ V, p ∉ Q2 → 0 < a p := fun p hp hq => by
-    have := n2 p hp hq; rw [G2] at this; nlinarith
+    have := n2 p hp hq; rw [G2] at this; nlinarith only [this, m21]
   have hinj : ∀ u ∈ ({v, w} : Finset ℝ³),
       Set.InjOn (fun p => (a p, b p)) ((V.erase u : Finset ℝ³) : Set ℝ³) := by
     intro u hu p hp q hq e
@@ -677,7 +677,7 @@ private theorem isRupert_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (v w : �
       · exact hq'.1 rfl
     obtain ⟨c0, c1⟩ := hxy p; obtain ⟨d0, d1⟩ := hxy q
     rw [e.1, e.2] at c0 c1
-    rcases hpar p hp'.2 q hq'.2 hpq hne with h | h <;> apply h <;> linarith
+    rcases hpar p hp'.2 q hq'.2 hpq hne with h | h <;> apply h <;> linarith only [c0, d0, c1, d1]
   have hAx : a xa = 1 := by
     have k : (a xa - 1) * f2 xa = 0 := by linear_combination -(G2 xa)
     linarith [(mul_eq_zero.mp k).resolve_right m21.ne]
@@ -718,7 +718,7 @@ private theorem isRupert_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (v w : �
   have hG1' : ∀ p ∈ V, p ∉ G → a p + b p < 1 := by
     intro p hp hpG
     have := nG p hp hpG; rw [GG p] at this
-    nlinarith
+    nlinarith only [this, hfv]
   rcases lt_or_gt_of_ne hρ with hneg | hpos
   · have hpos' : 0 < cross2 r2 r1 := by
       have : cross2 r2 r1 = -cross2 r1 r2 := by unfold cross2; ring
@@ -1274,8 +1274,8 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
       have hsD : s * (g 2 - xa 2 - b g * (xb 2 - xa 2)) ≠ 0 :=
         mul_ne_zero (by rcases hs with rfl | rfl <;> norm_num) hgline
       rcases lt_or_gt_of_ne hsD with h | h
-      · exact ⟨-1, Or.inr rfl, by nlinarith⟩
-      · exact ⟨1, Or.inl rfl, by nlinarith⟩
+      · exact ⟨-1, Or.inr rfl, by linarith only [h]⟩
+      · exact ⟨1, Or.inl rfl, by linarith only [h]⟩
     refine isRupert_vertex_coords_parc O r1 r2 hρ V Q1 Q2 v a b hy h1V h2V hint hb1 hb1' ha2 ha2'
       ⟨xa, hxa, hxav⟩ ⟨xb, hxb, hxbv⟩ hcol s hs xa xb hxa hxb ?_ ?_
       (fun p hp hpa hpx => absurd (onlyxa p hp hpa) hpx)
@@ -1706,9 +1706,9 @@ theorem isRupert_special3_vertical (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
     have := G2 p; rw [z2 p hp] at this
     exact (mul_eq_zero.mp this.symm).resolve_right m21.ne
   have hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p := fun p hp hq => by
-    have := n1 p hp hq; rw [G1] at this; nlinarith
+    have := n1 p hp hq; rw [G1] at this; nlinarith only [this, m12]
   have ha2' : ∀ p ∈ V, p ∉ Q2 → 0 < a p := fun p hp hq => by
-    have := n2 p hp hq; rw [G2] at this; nlinarith
+    have := n2 p hp hq; rw [G2] at this; nlinarith only [this, m21]
   have hAx : a xa = 1 := by
     have k : (a xa - 1) * f2 xa = 0 := by linear_combination -(G2 xa)
     linarith [(mul_eq_zero.mp k).resolve_right m21.ne]
@@ -1767,7 +1767,7 @@ theorem isRupert_special3_vertical (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
   have hG1' : ∀ p ∈ V, p ∉ G → a p + b p < 1 := by
     intro p hp hpG
     have := nG p hp hpG; rw [GG p] at this
-    nlinarith
+    nlinarith only [this, hfv]
   rcases lt_or_gt_of_ne hρ with hneg | hpos
   · have hpos' : 0 < cross2 r2 r1 := by
       have : cross2 r2 r1 = -cross2 r1 r2 := by unfold cross2; ring
@@ -1851,7 +1851,7 @@ theorem isRupert_special3 (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
         ((xa 1 - v 1) * (xb 0 - v 0) - (xa 0 - v 0) * (xb 1 - v 1)) * c2 +
         ((xa 2 - v 2) * (xb 1 - v 1) - (xa 1 - v 1) * (xb 2 - v 2)) * c0 +
         ((xa 0 - v 0) * (xb 2 - v 2) - (xa 2 - v 2) * (xb 0 - v 0)) * c1
-    nlinarith
+    nlinarith only [key, hn1, hn2]
   -- rotate the line to the vertical
   obtain ⟨R, hR, r, hr, hRe⟩ := exists_rotation_to_ez_pos e hne
   apply isRupert_of_isRupert_image_rotation R hR

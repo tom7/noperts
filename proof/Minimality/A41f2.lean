@@ -51,7 +51,7 @@ theorem sweep_depth (F : S0xFac 9 s0x_S24 x) (hNP : ⟪x 5 - x 0, x 3 - x 2⟫ =
   have c := real_inner_comm (x 5 - x 0) (x 3 - x 5)
   constructor
   · have : 0 < ⟪x 3 - x 5, (x 3 - x 5) + h • (x 5 - x 0)⟫ := by
-      rw [inner_aff]; nlinarith [mul_nonneg hh.le hB]
+      rw [inner_aff]; nlinarith only [mul_nonneg hh.le hB, u0, hh, hB, hnu, c]
     rw [inner_sub_left] at this; linarith
   · have : 0 < ⟪x 5 - x 0, (x 3 - x 5) + h • (x 5 - x 0)⟫ := by
       rw [inner_add_right, real_inner_smul_right]; nlinarith [mul_pos hh N0]
@@ -77,7 +77,7 @@ theorem n2P_neg' (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
       (-F.f 2 (x 1)) * (Yf x 5 2 - omega3 x * (Yf x 5 0 + Yf x 5 1 - 1)) := by
     rw [F.zero 2 0 (by decide)]; linear_combination (-omega3 x) * e5
   have hneg : Yf x 5 2 * ((F.f 2 (x 0) - F.f 2 (x 1)) + omega3 x * (F.f 2 (x 6) - F.f 2 (x 1))) < 0 := by
-    rw [hX]; nlinarith [mul_pos (neg_pos.2 n1) (sub_pos.2 hfw)]
+    rw [hX]; linarith only [mul_pos (neg_pos.2 n1) (sub_pos.2 hfw), n1, hfw]
   have := neg_of_mul_neg_right hneg hf.le
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub]
   exact this
@@ -134,7 +134,7 @@ theorem d_ge_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
       rw [hxY F 3, hq1, hr_eq]
     have hrd : Yf x 3 0 * Yf x 5 2 < omega3 x * Yf x 3 0 * Yf x 5 0 := by
       have := A38.rd_pf_yf' F
-      rw [hr_eq] at this; nlinarith [this]
+      rw [hr_eq] at this; linarith only [this]
     have b3' : ⟪x 3 - x 0, x 5 - x 0⟫ ≤ ⟪x 2 - x 0, x 5 - x 0⟫ := b3
     exact hnl (Minimality.A34.pview_q1 F hO hinj hw hp hr1 hx3' (hxY F 5) he1.le hrd hRH hcap hNP' b3' b6 hz6
       (n2P_neg' F hCR) hl)
@@ -150,7 +150,7 @@ theorem d_ge_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
     rw [inner_add_right, real_inner_smul_right] at hNP0
     have c1 := real_inner_comm (x 5 - x 0) (x 0 - x 1)
     have c2 := real_inner_comm (x 5 - x 0) (x 6 - x 1)
-    nlinarith [mul_nonneg hw.le (neg_nonneg.2 hz6)]
+    nlinarith only [mul_nonneg hw.le (neg_nonneg.2 hz6), hNP0, c1, hw, hz6, c2]
   -- d >= 1
   obtain ⟨hd, he, hf⟩ := yf_pos' F 5 (by decide)
   have hg : 0 < ⟪x 0 - x 1, x 0 - x 1⟫ :=
@@ -160,9 +160,9 @@ theorem d_ge_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
     have ex : ⟪x 0 - x 1, x 5 - x 0⟫ = (Yf x 5 0 - 1) * ⟪x 0 - x 1, x 0 - x 1⟫ +
         Yf x 5 1 * ⟪x 0 - x 1, x 2 - x 1⟫ + Yf x 5 2 * ⟪x 0 - x 1, x 6 - x 1⟫ := by
       rw [hN_eq' F]; simp only [inner_add_right, real_inner_smul_right]
-    nlinarith [mul_neg_of_neg_of_pos (sub_neg.2 hlt) hg, mul_nonneg he.le (neg_nonneg.2 hO.1),
-      mul_nonneg hf.le (neg_nonneg.2 hO.2.1)]
+    linarith only [mul_neg_of_neg_of_pos (sub_neg.2 hlt) hg, mul_nonneg he.le (neg_nonneg.2 hO.1),
+      mul_nonneg hf.le (neg_nonneg.2 hO.2.1), hz0, ex, hlt, hg, he, hf]
   rw [B17.n5_F5_eq F]
-  nlinarith [F.neg 5 0 (by decide)]
+  nlinarith only [F.neg 5 0 (by decide), he1, he, hd1]
 
 end Minimality.A41f2

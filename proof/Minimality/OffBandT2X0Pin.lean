@@ -80,8 +80,8 @@ theorem rows_zero_of_X0 {G : Matrix (Fin 3) (Fin 3) ℝ} (hs : ∀ i j, G i j = 
   have z8 := zero_of_pos_mul c8 hN5 (by linarith)
   rw [z7, z8] at e2
   have cE : 0 < t * (x.e - 1) := mul_pos ht (by linarith)
-  have z2 := zero_of_pos_mul cE hD4 (by nlinarith [mul_nonneg ht.le hL2])
-  have z4 := zero_of_pos_mul ht hL2 (by nlinarith [mul_nonneg cE.le hD4])
+  have z2 := zero_of_pos_mul cE hD4 (by linarith only [mul_nonneg ht.le hL2, e2, ht, hL2])
+  have z4 := zero_of_pos_mul ht hL2 (by linarith only [mul_nonneg cE.le hD4, e2, cE, hD4])
   exact ⟨z1, z2, z4, z6, z7, z8⟩
 
 /-- Exact satisfiable instance of the shape hypotheses: lam = 1, d = 1, e = 2, f = 1, s = 2, t = 1. -/

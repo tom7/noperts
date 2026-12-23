@@ -99,7 +99,7 @@ private theorem k0s1_rel (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 
   have e5 := w_e5 F hdec k
   have e2 := w_e2 F hc hRA hdec k
   rw [hal, hbe] at e2
-  constructor <;> linarith
+  constructor <;> linarith only [e5, e2]
 
 theorem k0s1_f0 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0))
@@ -115,7 +115,7 @@ theorem k0s1_f0 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 
   have n6 := F.neg 0 6 (by decide)
   have hL1 : F.f 0 (x 3) - F.f 0 (x 4) = -(vmGa x * (F.f 0 (x 6) - F.f 0 (x 4))) := by linarith
   have hc0 : 0 < F.f 0 (x 6) - F.f 0 (x 4) := by
-    have : 0 < vmGa x * (F.f 0 (x 6) - F.f 0 (x 4)) := by nlinarith
+    have : 0 < vmGa x * (F.f 0 (x 6) - F.f 0 (x 4)) := by linarith only [r5, r2, z2, n5]
     exact (mul_pos_iff_of_pos_left hg).1 this
   refine ⟨-F.f 0 (x 4), F.f 0 (x 6) - F.f 0 (x 4), hc0, by linarith, fun u0 u1 u2 => ?_⟩
   rw [k0s1_Nu, z0, hL1]; ring
@@ -189,10 +189,10 @@ theorem k0s1_f5 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 
   rw [z1, z2, z6] at e4 e5
   have hf4 : F.f 5 (x 4) = oblX0 x 4 * F.f 5 (x 0) := by rw [e4]; ring
   have hf5 : F.f 5 (x 5) = oblX0 x 5 * F.f 5 (x 0) := by rw [e5]; ring
-  have ha : 0 ≤ F.f 5 (x 0) - F.f 5 (x 4) := by rw [hf4]; nlinarith
+  have ha : 0 ≤ F.f 5 (x 0) - F.f 5 (x 4) := by rw [hf4]; nlinarith only [h4, n0]
   have hb : 0 ≤ F.f 5 (x 4) - F.f 5 (x 3) := by
     have : F.f 5 (x 4) - F.f 5 (x 3) = F.f 5 (x 0) - F.f 5 (x 5) := by linarith
-    rw [this, hf5]; nlinarith
+    rw [this, hf5]; nlinarith only [h5, n0]
   refine ⟨F.f 5 (x 0) - F.f 5 (x 4), F.f 5 (x 4) - F.f 5 (x 3), -F.f 5 (x 4), ha, hb, by linarith, ?_,
     fun u0 u1 u2 => ?_⟩
   · rw [z6] at r2
@@ -287,8 +287,8 @@ private theorem k0s1_gt_rows (A B C u0 u1 u2 g T τ : ℝ) (hg : 1 < g) (hτ : 0
   have e2 : ∀ d : ℝ, C * d * u2 = d * τ := fun d => by linear_combination d * hz2
   intro i j hia hj hjc
   simp only [e0, e1, e2]
-  have d1 : 0 < T - g * τ := by rw [hT]; nlinarith
-  have d2 : 0 < T - 1 - g * τ := by rw [hT]; nlinarith
+  have d1 : 0 < T - g * τ := by rw [hT]; nlinarith only [hτ]
+  have d2 : 0 < T - 1 - g * τ := by rw [hT]; linarith only [hτ]
   have d3 : 0 < T - 1 - (g - 1) * τ := by rw [hT]; nlinarith
   have dg : 0 < g * τ := mul_pos hg0 hτ
   have hgu0 : 0 < g * u0 := mul_pos hg0 hu0
@@ -299,7 +299,10 @@ private theorem k0s1_gt_rows (A B C u0 u1 u2 g T τ : ℝ) (hg : 1 < g) (hτ : 0
     | exact absurd hj (by decide)
     | (simp [zm5_s1, zm5_s2, zm5_s3, zm5_s4, gtY0_0, gtY0_1, gtY0_2, gtY0_3, gtY0_4, gtY1_0, gtY1_1,
         gtY1_2, gtY1_3, gtY1_4, gtY2_0, gtY2_1, gtY2_2, gtY2_3, gtY2_4]
-       nlinarith [mul_pos d1 hu2, mul_pos d1 hu0, mul_pos d1 hr2, mul_pos d1 hgu0, mul_pos d2 hu2, mul_pos d2 hu0, mul_pos d2 hr2, mul_pos d2 hgu0, mul_pos d3 hu2, mul_pos d3 hu0, mul_pos d3 hr2, mul_pos d3 hgu0, mul_pos dg hu2, mul_pos dg hu0, mul_pos dg hr2, mul_pos dg hgu0])
+       linarith only [mul_pos d1 hu2, mul_pos d1 hu0, mul_pos d1 hr2, mul_pos d1 hgu0,
+         mul_pos d2 hu2, mul_pos d2 hu0, mul_pos d2 hr2, mul_pos d2 hgu0, mul_pos d3 hu2,
+         mul_pos d3 hu0, mul_pos d3 hr2, mul_pos d3 hgu0, mul_pos dg hu2, mul_pos dg hu0,
+         mul_pos dg hr2, mul_pos dg hgu0, d1, hu2, d2, hu0, d3, hr2, dg])
 
 /-- Frame coordinates of the cycle `(2, 5, 3, 4, 6)`. -/
 def ltY0 : ZMod 5 → ℝ := ![1, 1, 0, 0, 0]
@@ -335,9 +338,9 @@ private theorem k0s1_lt_rows (A B C u0 u1 u2 g T τ : ℝ) (hg : g < 1) (hg0 : 0
   have e2' : ∀ d : ℝ, C * d * u2 = -(d * τ) := fun d => by linear_combination d * hz2
   intro i j hia hj hjc
   simp only [e0, e1', e2']
-  have e1 : 0 < T - 1 - (1 - g) * τ := by rw [hT]; nlinarith
-  have e2 : 0 < T - 1 - τ := by rw [hT]; nlinarith
-  have e3 : 0 < T - τ := by rw [hT]; nlinarith
+  have e1 : 0 < T - 1 - (1 - g) * τ := by rw [hT]; nlinarith only [hg, hg0, hτ]
+  have e2 : 0 < T - 1 - τ := by rw [hT]; nlinarith only [hg, hg0, hT, e1]
+  have e3 : 0 < T - τ := by rw [hT]; nlinarith only [hg, hg0, hT, e1]
   have e4 : 0 < τ := hτ
   have hgu0 : 0 < g * u0 := mul_pos hg0 hu0
   rcases zm5_cases i with rfl | rfl | rfl | rfl | rfl <;> rcases zm5_cases j with rfl | rfl | rfl | rfl | rfl <;>
@@ -346,7 +349,10 @@ private theorem k0s1_lt_rows (A B C u0 u1 u2 g T τ : ℝ) (hg : g < 1) (hg0 : 0
     | exact absurd hjc (by decide)
     | exact absurd hj (by decide)
     | (simp [zm5_s1, zm5_s2, zm5_s3, zm5_s4, ltY0_0, ltY0_1, ltY0_2, ltY0_3, ltY0_4, ltY1_0, ltY1_1, ltY1_2, ltY1_3, ltY1_4, ltY2_0, ltY2_1, ltY2_2, ltY2_3, ltY2_4]
-       nlinarith [mul_pos e1 hgu0, mul_pos e1 hu2, mul_pos e1 hu0, mul_pos e1 hr4, mul_pos e2 hgu0, mul_pos e2 hu2, mul_pos e2 hu0, mul_pos e2 hr4, mul_pos e3 hgu0, mul_pos e3 hu2, mul_pos e3 hu0, mul_pos e3 hr4, mul_pos e4 hgu0, mul_pos e4 hu2, mul_pos e4 hu0, mul_pos e4 hr4])
+       linarith only [mul_pos e1 hgu0, mul_pos e1 hu2, mul_pos e1 hu0, mul_pos e1 hr4,
+         mul_pos e2 hgu0, mul_pos e2 hu2, mul_pos e2 hu0, mul_pos e2 hr4, mul_pos e3 hgu0,
+         mul_pos e3 hu2, mul_pos e3 hu0, mul_pos e3 hr4, mul_pos e4 hgu0, mul_pos e4 hu2,
+         mul_pos e4 hu0, mul_pos e4 hr4, e1, hgu0, e2, hu2, e4, hu0, hr4])
 
 /-! The stratum: normal form of the frame (D1). -/
 
@@ -430,7 +436,7 @@ private theorem k0s1_gt_cell (F : S0xFac 9 s0x_S24 x)
   obtain ⟨P6, hP6, f6⟩ := k0s1_f6 F hc hRA hdec hbe hal hg0
   obtain ⟨P7, hP7, f7⟩ := k0s1_f7 F hc hRA hdec hbe hal
   obtain ⟨c8, hc8, f8⟩ := k0s1_f8 F
-  have hn1 : 0 < n1 := by nlinarith [mul_pos hg0 hm1]
+  have hn1 : 0 < n1 := by linarith only [mul_pos hg0 hm1, hmn, hg0, hm1]
   have hX : ∀ i, x (gtC i) = x 4 + (gtY0 i • (x 0 - x 4) + gtY1 i • (x 3 - x 4) +
       gtY2 (vmGa x) i • (x 6 - x 4)) := by
     intro i
@@ -456,7 +462,7 @@ private theorem k0s1_gt_cell (F : S0xFac 9 s0x_S24 x)
   have hu0 : 0 < u0 := by positivity
   have hu2 : 0 < u2 := div_pos (by linarith) (by positivity)
   have hτ : 0 < τ := mul_pos hC hu2
-  have hT0 : 0 < T := by rw [hTd]; nlinarith
+  have hT0 : 0 < T := by rw [hTd]; nlinarith only [hτ, hg1]
   have hu1 : u1 < 0 := div_neg_of_neg_of_pos (by linarith) hB
   have hr2 : 0 < (g - 1) * u0 - u2 := by
     have : (g - 1) * u0 - u2 = (g - 1) / (2 * ⟪eA, eA⟫) := by rw [hu0d, hu2d]; field_simp; ring
@@ -515,7 +521,7 @@ private theorem k0s1_lt_cell (F : S0xFac 9 s0x_S24 x)
   obtain ⟨P6, hP6, f6⟩ := k0s1_f6 F hc hRA hdec hbe hal hg0
   obtain ⟨P7, hP7, f7⟩ := k0s1_f7 F hc hRA hdec hbe hal
   obtain ⟨c8, hc8, f8⟩ := k0s1_f8 F
-  have hn1 : 0 < n1 := by nlinarith [mul_pos hg0 hm1]
+  have hn1 : 0 < n1 := by linarith only [mul_pos hg0 hm1, hmn, hg0, hm1]
   have hX : ∀ i, x (ltC i) = x 4 + (ltY0 i • (x 0 - x 4) + ltY1 i • (x 3 - x 4) +
       ltY2 (vmGa x) i • (x 6 - x 4)) := by
     intro i
@@ -542,7 +548,7 @@ private theorem k0s1_lt_cell (F : S0xFac 9 s0x_S24 x)
   have hq : 0 < (1 - g) / (2 * ⟪eA, eA⟫) := div_pos (by linarith) (by positivity)
   have hu2 : 0 < -u2 := by rw [hu2d, neg_neg]; exact hq
   have hτ : 0 < τ := by rw [hτd]; exact mul_pos hC hq
-  have hu1 : u1 < 0 := div_neg_of_neg_of_pos (by rw [hTd]; nlinarith) hB
+  have hu1 : u1 < 0 := div_neg_of_neg_of_pos (by rw [hTd]; nlinarith only [hτ, hg1, hg0]) hB
   have hr4 : 0 < (1 - g) * u0 + u2 := by
     have : (1 - g) * u0 + u2 = (1 - g) / (2 * ⟪eA, eA⟫) := by rw [hu0d, hu2d]; field_simp; ring
     rw [this]; exact hq
@@ -554,11 +560,11 @@ private theorem k0s1_lt_cell (F : S0xFac 9 s0x_S24 x)
     (ltY2 g) hX u0 u1 u2 2 4 1 (k0s1_lt_rows _ _ _ u0 u1 u2 g T τ hg1 hg0 hτ hTd hz0 hz1 hz2 hu0 hu2 hr4)
   refine ⟨5, inferInstance, ltC, ltPat, u0 • eA + u1 • eB + u2 • eC, 2, 4, 1 * Split.det3 eA eB eC,
     by norm_num, by decide, by decide, ?_, by decide, by decide, hrows⟩
-  have hq1 : 0 < u0 + u2 := by linarith [mul_pos hg0 hu0, hr4]
+  have hq1 : 0 < u0 + u2 := by linarith only [mul_pos hg0 hu0, hr4, hg0, hu0]
   intro t
   rcases fin9_cases t with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · rw [f0]
-    exact ⟨fun _ => by linarith [mul_pos hc0 hq1, mul_pos (sub_pos.2 hcP) hu0, mul_pos (mul_pos hg0 hc0) (neg_pos.2 hu1)],
+    exact ⟨fun _ => by linarith only [mul_pos hc0 hq1, mul_pos (sub_pos.2 hcP) hu0, mul_pos (mul_pos hg0 hc0) (neg_pos.2 hu1), hc0, hq1, hcP, hu0, hg0, hu1],
       fun h => absurd h (by decide)⟩
   · rw [f1]
     exact ⟨fun _ => by linarith [mul_pos hm1 hq1, mul_pos hn1 (neg_pos.2 hu1)],

@@ -34,10 +34,10 @@ private theorem cap_pure2 {p q r g X i j k m : ℝ} (hg : 0 < g) (hr : 0 ≤ r) 
     r * j < p * g := by
   have h1 : j / g ≤ m := by
     rw [hm, div_le_div_iff₀ hg hD]
-    nlinarith [mul_nonneg (mul_nonneg hg.le hi) hj, mul_nonneg (sq_nonneg i) hj,
-      mul_nonneg (mul_nonneg hg.le (add_nonneg hg.le hi)) hk]
+    linarith only [mul_nonneg (mul_nonneg hg.le hi) hj, mul_nonneg (sq_nonneg i) hj,
+      mul_nonneg (mul_nonneg hg.le (add_nonneg hg.le hi)) hk, hg, hi, hj, hk]
   have h2 := mul_le_mul_of_nonneg_left h1 hr
-  have h3 : r * j / g < p := by rw [mul_div_assoc]; linarith
+  have h3 : r * j / g < p := by rw [mul_div_assoc]; linarith only [hq, hcap, h2]
   exact (div_lt_iff₀ hg).1 h3
 
 private theorem cap_r (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -55,7 +55,7 @@ private theorem cap_r (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain
     rw [y.2.2]; exact ((M4.type24OfFac F).X6_pos (v := 3) (by decide)).le
   refine cap_pure2 (X := Gm x 1 1) (i := -Gm x 0 1) (k := -Gm x 1 2) (m := mu012 x) g00 hr0
     (by linarith) (by linarith) (by linarith) ?_ hq ?_ P
-  · nlinarith [hM, neg_sq (Gm x 0 1)]
+  · linarith only [hM, neg_sq (Gm x 0 1)]
   · rw [mu012_eq]; congr 1; ring
 
 private theorem cap_q (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -132,9 +132,9 @@ theorem guard_order (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   have c2 := cap_q F hCR hq hr
   constructor
   · rw [u_eq F, a88_ipA]
-    nlinarith [mul_nonneg (sub_nonneg.2 hr) (neg_nonneg.2 g02)]
+    linarith only [mul_nonneg (sub_nonneg.2 hr) (neg_nonneg.2 g02), c2, hr, g02]
   · rw [a88_v_eq F, a88_ipA]
-    nlinarith [mul_nonneg (sub_nonneg.2 hq) (neg_nonneg.2 g01)]
+    linarith only [mul_nonneg (sub_nonneg.2 hq) (neg_nonneg.2 g01), c1, hq, g01]
 
 private theorem lt_of_pos (a b c w : ℝ³) (h1 : 0 < ⟪c - a, w⟫) (h2 : 0 < ⟪a - b, w⟫) :
     ⟪a, w⟫ < ⟪c, w⟫ ∧ ⟪b, w⟫ < ⟪c, w⟫ := by
@@ -200,7 +200,8 @@ theorem mirror_guard_of_fail (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRes
   obtain ⟨l, l0, l1, -, hpos⟩ := foot_L F hCR hq hr hR
   have hv : 0 < ⟪x 3 - x 0, x 3 - x 2⟫ := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg l0.le (neg_nonneg.2 hu), mul_nonneg (sub_pos.2 l1).le (neg_nonneg.2 h)]
+    linarith only [mul_nonneg l0.le (neg_nonneg.2 hu),
+      mul_nonneg (sub_pos.2 l1).le (neg_nonneg.2 h), hpos, l0, hu, l1, h]
   have hA := (guard_order F hCR hq hr).2
   exact lt_of_pos (x 0) (x 1) (x 3) _ hv hA
 
@@ -221,7 +222,7 @@ theorem r_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
     have e : x 3 - x 6 = ((1 - l) • (x 3 - x 2) + l • (x 3 - x 6)) + (1 - l) • (x 2 - x 6) := by
       module
     rw [e, inner_add_right, real_inner_smul_right]
-    nlinarith [mul_pos (sub_pos.2 l1) nu]
+    linarith only [mul_pos (sub_pos.2 l1) nu, pN, l1, nu]
   -- M.u >= 0
   have HR := (Wire60.holeRows_of_qr hCR hq hr).2.1
   have y := TailK1aClose.yf_obl F 3
@@ -237,12 +238,12 @@ theorem r_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
     obtain ⟨g00, g01, g02, g11, g12, g22⟩ := gm_inner x
     rw [← g00, ← g01, ← g02, ← g11, ← g12, ← g22]
     refine mul_nonneg hp.le ?_
-    nlinarith [HR]
+    linarith only [HR]
   have hL : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) := hCR.2.2.2.2.2.2.1
   have hs : 0 < s := hCR.2.2.2.2.1
   have ht : 0 < t := hCR.2.2.2.2.2.1
   rw [hL, inner_add_left, real_inner_smul_left, real_inner_smul_left] at hu
-  nlinarith [mul_nonneg hs.le hM, mul_pos ht hNu]
+  linarith only [mul_nonneg hs.le hM, mul_pos ht hNu, hu, hs, hM, ht, hNu]
 
 /-! ### (3), (4) -/
 

@@ -65,7 +65,7 @@ private theorem cb_w_N2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, cbW x⟫ < 0 := by
   unfold cbW
   rw [inner_sub_right, inner_smul_right, inner_smul_right, i4, i5, F.zero 2 0 (by decide),
     F.zero 2 5 (by decide)]
-  nlinarith [mul_pos hn5 (neg_pos.mpr f4)]
+  linarith only [mul_pos hn5 (neg_pos.mpr f4), hn5, f4]
 
 private theorem cb_w_ne (F : S0xFac 9 s0x_S24 x) : cbW x ≠ 0 := fun h => by
   have := cb_w_N2 F
@@ -164,7 +164,7 @@ theorem b1tx2cb_kappa (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieL
   have hr0 : 0 ≤ r := by
     by_contra h
     push Not at h
-    nlinarith [mul_pos (neg_pos.mpr h) hG]
+    linarith only [mul_pos (neg_pos.mpr h) hG, hle, h, hG]
   refine ⟨r, lt_of_le_of_ne hr0 ?_, hdv⟩
   intro h0
   rw [← h0, zero_smul] at hdv
@@ -262,23 +262,24 @@ private theorem b1tx2cb_z16 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q
   have ha : 0 < a := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hc n42.le]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos hc n42.le, n41, e4, hc, n42]
   have hd' : d < 0 := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_pos_of_neg_of_neg n12 (neg_neg_of_pos ha) , mul_nonneg hc (neg_nonneg.mpr n14.le)]
+    linarith only [mul_pos_of_neg_of_neg n12 (neg_neg_of_pos ha),
+      mul_nonneg hc (neg_nonneg.mpr n14.le), e1, n12, ha, hc, n14]
   have h5 : -(F.f 5 (x 0)) * (1 - a - b - d) = d * F.f 5 (x 4) := by linarith
   have hw0 : 0 < 1 - a - b - d := by
     have : 0 < d * F.f 5 (x 4) := mul_pos_of_neg_of_neg hd' n54
     by_contra hc
     push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.mpr n50.le) (neg_nonneg.mpr hc)]
+    linarith only [mul_nonneg (neg_nonneg.mpr n50.le) (neg_nonneg.mpr hc), e5, this, n50, hc]
   have hwd : 0 ≤ 1 - a - b - d + d := by
     have : 0 ≤ (1 - a - b - d + d) * (-(F.f 5 (x 0))) := by
-      nlinarith [mul_nonneg_of_nonpos_of_nonpos hd'.le (sub_nonpos.mpr h4)]
+      linarith only [mul_nonneg_of_nonpos_of_nonpos hd'.le (sub_nonpos.mpr h4), e5, hd', h4]
     by_contra hc
     push Not at hc
-    nlinarith [mul_pos (neg_pos.mpr hc) (neg_pos.mpr n50)]
+    linarith only [mul_pos (neg_pos.mpr hc) (neg_pos.mpr n50), this, hc, n50]
   have hdec : x 1 - x 6 = (-a) • (x 6 - x 2) - (1 - a - b - d) • (x 6 - x 0) + d • (x 4 - x 6) := by
     have h1' : x 1 = x 0 + (a • (x 2 - x 0) + b • (x 6 - x 0) + d • (x 4 - x 0)) := by
       rw [← h1]; abel
@@ -298,7 +299,7 @@ private theorem b1tx2cb_z16 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q
   have t1 := mul_pos ha hdd
   have t2 := mul_pos (mul_pos hw0 hk) hG
   have t3 := mul_nonneg (mul_nonneg (mul_nonneg hk.le hn5.le) hpi) hwd
-  nlinarith [t1, t2, t3]
+  linarith only [t1, t2, t3]
 
 /-- The open-region premise `1 <= oblX0 x v` as `f5 xv <= f5 x0`. -/
 theorem cb_obl (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (h : 1 ≤ oblX0 x v) : F.f 5 (x v) ≤ F.f 5 (x 0) := by
@@ -384,18 +385,22 @@ private theorem b1tx2cb_f5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have hm5 : 0 < ⟪F.N 7, x 5 - x 0⟫ := by
     by_contra hh
     push Not at hh
-    nlinarith [mul_pos hg5 (neg_pos.mpr n70), mul_nonneg hLpos.le (neg_nonneg.mpr hh)]
+    linarith only [mul_pos hg5 (neg_pos.mpr n70), mul_nonneg hLpos.le (neg_nonneg.mpr hh), hA, hg5,
+      n70, hLpos, hh]
   have hLg : ⟪x 5 - x 0, x 5 - x 0⟫ < s * ⟪x 4 - x 0, x 5 - x 0⟫ + t * ⟪x 5 - x 0, x 5 - x 0⟫ := by
     by_contra hh
     push Not at hh
-    nlinarith [mul_nonneg (sub_nonneg.mpr hh) hm5.le, mul_pos hg5 (show 0 < -F.f 7 (x 0) - ⟪F.N 7, x 5 - x 0⟫ by linarith)]
+    linarith only [mul_nonneg (sub_nonneg.mpr hh) hm5.le,
+      mul_pos hg5 (show 0 < -F.f 7 (x 0) - ⟪F.N 7, x 5 - x 0⟫ by linarith), i75, n75, hA, hh,
+      hm5, hg5]
   have e : ⟪x 5 - x 0, x 5 - x 0⟫ * ⟪F.N 5, x 3 - x 0⟫ =
       (s * ⟪x 4 - x 0, x 5 - x 0⟫ + t * ⟪x 5 - x 0, x 5 - x 0⟫) * ⟪F.N 5, x 5 - x 0⟫ := by
     rw [h3]; linear_combination s * hi
   have key : ⟪F.N 5, x 3 - x 0⟫ < ⟪F.N 5, x 5 - x 0⟫ := by
     by_contra hh
     push Not at hh
-    nlinarith [mul_neg_of_pos_of_neg (sub_pos.mpr hLg) n5neg, mul_nonneg hg5.le (sub_nonneg.mpr hh)]
+    linarith only [mul_neg_of_pos_of_neg (sub_pos.mpr hLg) n5neg,
+      mul_nonneg hg5.le (sub_nonneg.mpr hh), e, hLg, n5neg, hg5, hh]
   rw [i3, i5] at key
   rw [i5] at n5neg
   refine ⟨by linarith, by linarith, by linarith⟩

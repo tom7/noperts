@@ -2,6 +2,9 @@ module
 
 public import MathlibSubset
 public import Minimality.RimCellPerp
+import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.Order.CompletePartialOrder
 
 @[expose] public section
 

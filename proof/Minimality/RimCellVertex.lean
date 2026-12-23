@@ -3,6 +3,9 @@ module
 public import MathlibSubset
 public import Minimality.QuadFacets
 public import Minimality.RimCellView
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 @[expose] public section
 

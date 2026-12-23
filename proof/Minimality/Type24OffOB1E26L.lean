@@ -66,7 +66,8 @@ theorem e26L_dVU_pos (F : S0xFac 9 s0x_S24 x) :
     linear_combination oblX0 x 3 * e4 - oblX0 x 4 * e3
   by_contra hc
   push Not at hc
-  nlinarith [mul_neg_of_pos_of_neg ha3 f4, mul_nonneg_of_nonpos_of_nonpos f1.le hc]
+  linarith only [mul_neg_of_pos_of_neg ha3 f4, mul_nonneg_of_nonpos_of_nonpos f1.le hc, key, ha3,
+    f4, f1, hc]
 
 /-- The frame bracket `b5 c4 - b4 c5 > 0` (from `b3`, `b4` of the open region). -/
 theorem e26L_bc_pos (F : S0xFac 9 s0x_S24 x)
@@ -84,7 +85,7 @@ theorem e26L_bc_pos (F : S0xFac 9 s0x_S24 x)
   have hp : 0 < oblX0 x 4 * oblX0 x 5 * (oblX2 x 5 * oblX6 x 4 - oblX2 x 4 * oblX6 x 5) := by
     rw [h]
     have hc4 : 0 < oblX0 x 5 * oblX6 x 4 := by nlinarith
-    nlinarith [mul_pos b3 hc4, mul_pos (mul_pos ha5 hb4) b4]
+    linarith only [mul_pos b3 hc4, mul_pos (mul_pos ha5 hb4) b4, b3, hc4, ha5, hb4, b4]
   exact pos_of_mul_pos_right hp (mul_pos ha4 ha5).le
 
 /-- **Identity `A`** (any `w` level on `x 2`, `x 6`): `dVU ⟪x 6 - x 1, w⟫ = a3 ⟪x 6 - x 4, w⟫ + a4 ⟪x 3 - x 6, w⟫`. -/
@@ -203,7 +204,8 @@ private theorem e26L_A (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x)
   have hhi' : 0 ≤ ⟪x 6 - x 4, x 5 - x 0⟫ := by rw [inner_sub_left]; linarith
   have h6 : 0 < ⟪x 6 - x 1, x 5 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg ha3.le hhi', mul_pos ha4 hB, mul_nonpos_of_nonneg_of_nonpos hU.le hc]
+    linarith only [mul_nonneg ha3.le hhi', mul_pos ha4 hB, mul_nonpos_of_nonneg_of_nonpos hU.le hc,
+      id, ha3, hhi', ha4, hB, hU, hc]
   rw [← neg_sub (x 6) (x 1), inner_neg_left]; linarith
 
 /-- **Letter `E` unless `dVE < 0`.** -/
@@ -219,7 +221,8 @@ private theorem e26L_E (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (hT : Q45
   have hhi' : 0 ≤ ⟪x 6 - x 4, x 5 - x 0⟫ := by rw [inner_sub_left]; linarith
   have hk : 0 < oblX0 x 4 - 1 + oblX2 x 4 + oblX6 x 4 := by linarith
   by_contra hc; push Not at hc
-  nlinarith [mul_nonneg hE hhi', mul_pos hk hB, mul_nonpos_of_nonneg_of_nonpos hU.le hc]
+  linarith only [mul_nonneg hE hhi', mul_pos hk hB, mul_nonpos_of_nonneg_of_nonpos hU.le hc, id,
+    hE, hhi', hk, hB, hU, hc]
 
 /-- **Letter `C` fails only where `τ < 0` and `a5 > 1`.** -/
 theorem e26L_C (F : S0xFac 9 s0x_S24 x) (h5 : 1 ≤ oblX0 x 5) (hT : Q45TieLocusBs1 x)
@@ -234,7 +237,7 @@ theorem e26L_C (F : S0xFac 9 s0x_S24 x) (h5 : 1 ≤ oblX0 x 5) (hT : Q45TieLocus
     nlinarith [mul_nonpos_of_nonneg_of_nonpos (add_pos hb5 hc5).le hX, mul_pos hb5 hd]
   constructor
   · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ oblX0 x 5 - 1) hc]
+    linarith only [mul_nonneg (by linarith : (0:ℝ) ≤ oblX0 x 5 - 1) hc, h5, hl, hc]
   · by_contra hc; push Not at hc
     have : oblX0 x 5 = 1 := le_antisymm hc h5
     rw [this, sub_self, zero_mul] at hl; exact lt_irrefl _ hl
@@ -251,7 +254,8 @@ theorem e26L_D (F : S0xFac 9 s0x_S24 x) (hbc : 0 < oblX2 x 5 * oblX6 x 4 - oblX2
   have hD' : ⟪x 6 - x 2, x 4 - x 0⟫ ≤ 0 := by
     rw [← neg_sub (x 2) (x 6), inner_neg_left]; linarith
   unfold e26LZ
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos (add_pos hb5 hc5).le hD', mul_pos hd hbc]
+  linarith only [mul_nonpos_of_nonneg_of_nonpos (add_pos hb5 hc5).le hD', mul_pos hd hbc, id, hb5,
+    hc5, hD', hd, hbc]
 
 /-- The explicit failures on `s = 1`, `TBs1`, `h6hi`, the e26 side: `C` with `τ < 0 < a5 - 1`, `D` with `τ Z < 0`,
 or `E` with `t Z < 1 - a4 - σ4`. -/
@@ -345,7 +349,7 @@ theorem bsCondSym_of_s1D (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 
   have L21 : ⟪x 3, x 0 - x 5⟫ < ⟪x 4, x 0 - x 5⟫ := by
     have := bs1_isub (x 4) (x 3) (x 0) (x 5)
     rw [show x 3 - x 4 = t • (x 5 - x 0) from h34, real_inner_smul_left] at this
-    nlinarith [mul_pos ht0 hE5]
+    linarith only [mul_pos ht0 hE5, this, ht0, hE5]
   have L23 : ⟪x 3, x 0 - x 5⟫ < ⟪x 6, x 0 - x 5⟫ := by
     have := bs1_isub (x 3) (x 6) (x 0) (x 5)
     rw [← neg_sub (x 3) (x 6), inner_neg_left] at this
@@ -411,7 +415,7 @@ theorem bsCond_of_t1D (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht : t
   have L21 : ⟪x 3, x 0 - x 4⟫ < ⟪x 5, x 0 - x 4⟫ := by
     have := bs1_isub (x 5) (x 3) (x 0) (x 4)
     rw [h35, real_inner_smul_left] at this
-    nlinarith [mul_pos hs0 hE4]
+    linarith only [mul_pos hs0 hE4, this, hs0, hE4]
   have L23 : ⟪x 3, x 0 - x 4⟫ < ⟪x 2, x 0 - x 4⟫ := by
     have := bs1_isub (x 3) (x 2) (x 0) (x 4)
     rw [← neg_sub (x 3) (x 2), inner_neg_left] at this

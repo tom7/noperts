@@ -3,6 +3,9 @@ module
 public import MathlibSubset
 public import MinimalityExtra
 public import MinimalityExtra.MetricUniform
+import Mathlib.Analysis.LocallyConvex.Separation
+import Mathlib.GroupTheory.CosetCover
+import Mathlib.Order.CompletePartialOrder
 
 /-!
 # Flat metrics are unimodal (Lemma FL) and the defeat set of a view cell (Lemma DC)

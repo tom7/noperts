@@ -152,19 +152,19 @@ theorem k0S_e52 (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) {t : ℝ}
     rw [hd, real_inner_smul_right, F.inner_sub, F.zero 8 4 (by decide), F.zero 8 6 (by decide)]; ring
   have h1 : ⟪F.N 1, x 5 - x 2⟫ < 0 := by
     rw [hd, real_inner_smul_right, F.inner_sub, F.zero 1 6 (by decide)]
-    nlinarith [mul_pos hg (neg_pos.2 (F.neg 1 4 (by decide)))]
+    linarith only [mul_pos hg (neg_pos.2 (F.neg 1 4 (by decide))), hg]
   have z0 : ⟪x 0 - x 5, x 5 - x 2⟫ = 0 := by
     rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
   have z3 : ⟪x 3 - x 5, x 5 - x 2⟫ = 0 := by
     rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
   have r06 : 0 < ⟪x 0 - x 6, x 5 - x 2⟫ := by
-    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [mul_pos hg hC]
+    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; linarith only [mul_pos hg hC, hg, hC]
   have r36 : 0 < ⟪x 3 - x 6, x 5 - x 2⟫ := by
-    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [mul_pos hg hC]
+    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; linarith only [mul_pos hg hC, hg, hC]
   have r05 : 0 < ⟪x 0 - x 5, x 4 - x 3⟫ := by
-    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [mul_pos hq0 hB]
+    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; linarith only [mul_pos hq0 hB, hq0, hB]
   have r53 : 0 < ⟪x 5 - x 3, x 4 - x 3⟫ := by
-    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [mul_pos (sub_pos.2 hq1) hB]
+    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; linarith only [mul_pos (sub_pos.2 hq1) hB, hq1, hB]
   exact lexAny_of_e52 F h2 h4 h8 h1 z0 z3 r06 r36 r05 r53
 
 set_option maxHeartbeats 1000000 in
@@ -209,16 +209,16 @@ theorem k0R4_b2_eq1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     have l3 := k0fc_f_lin F 1 3 0 1 0 hv3
     rw [F.zero 1 0 (by decide), F.zero 1 6 (by decide)] at l3
     rw [F.inner_sub]
-    nlinarith [mul_pos (add_pos pa2 pg) (neg_pos.2 n4)]
+    linarith only [mul_pos (add_pos pa2 pg) (neg_pos.2 n4), l2, pa2, pg, n4]
   generalize ⟪x 0 - x 4, x 0 - x 4⟫ = A at hα ip
   generalize ⟪x 3 - x 4, x 3 - x 4⟫ = B at hβ ip
   generalize ⟪x 6 - x 4, x 6 - x 4⟫ = C at hC ip
   have r05 : 0 < ⟪x 5 - x 0, x 3 - x 2⟫ := by
-    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [mul_pos (mul_pos hα pa2) (sub_pos.2 hp1')]
+    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; linarith only [mul_pos (mul_pos hα pa2) (sub_pos.2 hp1'), hα, pa2, hp1']
   have r53 : 0 < ⟪x 3 - x 5, x 3 - x 2⟫ := by
-    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [mul_pos (mul_pos hα pa2) pp]
+    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; linarith only [mul_pos (mul_pos hα pa2) pp, hα, pa2, pp]
   have r36 : 0 < ⟪x 3 - x 6, x 3 - x 2⟫ := by
-    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [mul_pos hC pg]
+    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; linarith only [mul_pos hC pg, hC, pg]
   have r60 : ⟪x 6 - x 0, x 3 - x 2⟫ ≠ 0 ∨ ⟪x 6 - x 0, x 0 - x 3⟫ ≠ 0 := by
     right
     rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; exact hα.ne'

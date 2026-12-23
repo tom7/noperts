@@ -70,12 +70,12 @@ theorem j0lb_f2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hP : 0 < -F.f 2 (x 4) := neg_pos.2 f4
   have hpos : 0 < vmC x * vmGa x + vmA x * a131nC2 x s := by
     by_cases hn : a131nC2 x s < 0
-    · have := hx2 hn; nlinarith
-    · nlinarith [mul_pos hC hga, mul_nonneg hA.le (not_lt.1 hn)]
+    · have := hx2 hn; linarith only [this]
+    · linarith only [mul_pos hC hga, mul_nonneg hA.le (not_lt.1 hn), hC, hga, hA, hn]
   have hpos' : 0 < vmC x * vmGa x + vmA x * (1 - vmAl x + (s - 1) * vmBe x) := hpos
   by_contra hn
   push Not at hn
-  nlinarith [mul_nonneg hga.le hn, key, mul_pos hP hpos']
+  linarith only [mul_nonneg hga.le hn, key, mul_pos hP hpos', hga, hn, hP, hpos']
 
 private theorem j0lb_f6_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1) (ht1 : 1 < t)
@@ -97,13 +97,13 @@ private theorem j0lb_f6_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : �
   have hP : 0 < -F.f 6 (x 4) := neg_pos.2 f4
   have hpos : 0 < (t - 1) * vmC x * vmGa x + vmA x * a131nC6 x s t := by
     by_cases hn : a131nC6 x s t < 0
-    · have := hx6 hn; nlinarith
-    · nlinarith [mul_pos (mul_pos (sub_pos.2 ht1) hC) hga, mul_nonneg hA.le (not_lt.1 hn)]
+    · have := hx6 hn; linarith only [this]
+    · linarith only [mul_pos (mul_pos (sub_pos.2 ht1) hC) hga, mul_nonneg hA.le (not_lt.1 hn), ht1, hC, hga, hA, hn]
   have hpos' : 0 < (t - 1) * vmC x * vmGa x + vmA x * ((s + t - 1) * (1 - vmBe x) + (1 - t) * vmAl x) := hpos
   have hmg : 0 < (s + t - 1) * vmGa x := mul_pos hm hga
   by_contra hn
   push Not at hn
-  nlinarith [mul_nonneg hmg.le hn, key, mul_pos hP hpos']
+  linarith only [mul_nonneg hmg.le hn, key, mul_pos hP hpos', hmg, hn, hP, hpos']
 
 private theorem j0lb_f6_pos (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1) (ht1 : t < 1)
@@ -123,12 +123,14 @@ private theorem j0lb_f6_pos (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : �
     (by linear_combination e5) (by linear_combination e2)
   have hP : 0 < -F.f 6 (x 4) := neg_pos.2 f4
   have hneg : (t - 1) * vmC x * vmGa x + vmA x * a131nC6 x s t < 0 := by
-    nlinarith [mul_pos (mul_pos (sub_pos.2 ht1) hC) hga, mul_nonneg hA.le (neg_nonneg.2 h6)]
+    linarith only [mul_pos (mul_pos (sub_pos.2 ht1) hC) hga, mul_nonneg hA.le (neg_nonneg.2 h6),
+      ht1, hC, hga, hA, h6]
   have hneg' : (t - 1) * vmC x * vmGa x + vmA x * ((s + t - 1) * (1 - vmBe x) + (1 - t) * vmAl x) < 0 := hneg
   have hmg : 0 < (s + t - 1) * vmGa x := mul_pos hm hga
   by_contra hn
   push Not at hn
-  nlinarith [mul_nonneg hmg.le (neg_nonneg.2 hn), key, mul_pos hP (neg_pos.2 hneg')]
+  linarith only [mul_nonneg hmg.le (neg_nonneg.2 hn), key, mul_pos hP (neg_pos.2 hneg'), hmg, hn,
+    hP, hneg']
 
 theorem j0lb_f0 (F : S0xFac 9 s0x_S24 x) (hx0 : 0 < oblX6 x 4 ∧ (1 - oblX6 x 4) * vmA x < oblX6 x 4 * vmC x) :
     ⟪F.N 0, wV1 x⟫ < 0 :=
@@ -168,9 +170,9 @@ theorem j0lb_lex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     right
     exact ⟨l0, Or.inl (by linarith)⟩
   · rw [d52, mul_sub, v5, v2]; ring
-  · rw [d53, vB]; nlinarith
+  · rw [d53, vB]; nlinarith only [hm, v5, ht]
   · rw [d23, vB, v2]; linarith
-  · rw [d05, vA]; nlinarith [mul_pos ht (sub_pos.2 hs1)]
+  · rw [d05, vA]; nlinarith only [mul_pos ht (sub_pos.2 hs1), hs1, v5, ht]
 
 /-! ### W_tlt1 -/
 
@@ -292,7 +294,7 @@ private theorem j0lb_d05_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t
     have : vmGa x * (F.f 2 (x 6) - F.f 2 (x 4)) < 0 := by rw [hh]; exact mul_neg_of_pos_of_neg hP hn2
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg hga.le hn]
+    linarith only [mul_nonneg hga.le hn, this, hga, hn]
   · have f0 : F.f 8 (x 0) < 0 := F.neg 8 0 (by decide)
     have e := j0lb_d05_ip hd (F.N 8)
     simp only [F.inner_sub] at e
@@ -301,10 +303,10 @@ private theorem j0lb_d05_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t
     have e5 := w_e5 F hd 8
     rw [F.zero 8 4 (by decide), F.zero 8 3 (by decide)] at e5
     have : t * (F.f 8 (x 0) - F.f 8 (x 5)) < 0 := by
-      rw [e]; nlinarith [mul_pos (sub_pos.2 hs1) (neg_pos.2 f0)]
+      rw [e]; linarith only [mul_pos (sub_pos.2 hs1) (neg_pos.2 f0), hs1, f0]
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg ht0.le hn]
+    linarith only [mul_nonneg ht0.le hn, this, ht0, hn]
   · have f4 : F.f 7 (x 4) < 0 := F.neg 7 4 (by decide)
     have e := j0lb_d05_ip hd (F.N 7)
     have e2 := w_e2 F hc h3 hd 7
@@ -319,10 +321,10 @@ private theorem j0lb_d05_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t
     have : vmAl x * (t * (F.f 7 (x 0) - F.f 7 (x 5))) < 0 := by
       rw [key]; exact mul_neg_of_pos_of_neg hP (by linarith)
     have h' : t * (F.f 7 (x 0) - F.f 7 (x 5)) < 0 := by
-      by_contra hn; push Not at hn; nlinarith [mul_nonneg hal.le hn]
+      by_contra hn; push Not at hn; linarith only [mul_nonneg hal.le hn, this, hal, hn]
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg ht0.le hn]
+    linarith only [mul_nonneg ht0.le hn, h', ht0, hn]
   · have e5 := fac_eval F 5 5
     have e4 := fac_eval F 5 4
     rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e5 e4
@@ -330,9 +332,9 @@ private theorem j0lb_d05_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t
     have ha4 := vm_a4_pos F
     rw [F.inner_sub, F.inner_sub, F.inner_sub]
     have hb : 0 < F.f 5 (x 6) - F.f 5 (x 4) := by
-      rw [F.zero 5 6 (by decide), e4]; nlinarith [mul_pos ha4 (neg_pos.2 f0)]
+      rw [F.zero 5 6 (by decide), e4]; linarith only [mul_pos ha4 (neg_pos.2 f0), ha4, f0]
     have ha : 0 ≤ F.f 5 (x 0) - F.f 5 (x 5) := by
-      rw [e5]; nlinarith [mul_nonneg (sub_nonneg.2 h5) (neg_pos.2 f0).le]
+      rw [e5]; linarith only [mul_nonneg (sub_nonneg.2 h5) (neg_pos.2 f0).le, h5, f0]
     rcases ha.eq_or_lt with h | h
     · exact Or.inr ⟨h.symm, Or.inl hb⟩
     · exact Or.inl h
@@ -374,7 +376,7 @@ private theorem j0lb_d05_lex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : 
     · exact h
   have p2 : 0 < ⟪x 2 - x 4, x 0 - x 5⟫ - ⟪x 6 - x 4, x 0 - x 5⟫ := by
     rw [p6]
-    have : 0 < t * ⟪x 2 - x 4, x 0 - x 5⟫ := by rw [q2]; nlinarith
+    have : 0 < t * ⟪x 2 - x 4, x 0 - x 5⟫ := by rw [q2]; linarith only [hz]
     exact (mul_pos_iff_of_pos_left ht0).1 this |>.trans_eq (by ring)
   refine ⟨?_, ?_, ?_⟩
   · show LexLt3 (⟪x 4, x 0 - x 5⟫, ⟪x 4, x 6 - x 4⟫, ⟪x 4, x 0 - x 4⟫) (⟪x 0, x 0 - x 5⟫, ⟪x 0, x 6 - x 4⟫, ⟪x 0, x 0 - x 4⟫)
@@ -427,13 +429,14 @@ private theorem j0lb_d15_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t
     rw [F.zero 4 0 (by decide), F.zero 4 4 (by decide), F.zero 4 6 (by decide)] at ex
     rw [F.zero 4 0 (by decide), F.zero 4 4 (by decide)] at e5
     rw [F.inner_sub]
-    have hx : F.f 4 (x 1) = a131Be1 x * F.f 4 (x 3) := by unfold a131Be1; linarith
+    have hx : F.f 4 (x 1) = a131Be1 x * F.f 4 (x 3) := by unfold a131Be1; linarith only [ex]
     have h5 : t * F.f 4 (x 5) = F.f 4 (x 3) := by linarith
     have : t * (F.f 4 (x 1) - F.f 4 (x 5)) = (-F.f 4 (x 3)) * (t * a131Be1 x - 1) * (-1) := by
       rw [mul_sub, h5, hx]; ring
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg ht0.le (neg_nonneg.2 hn), mul_pos (neg_pos.2 f3) (sub_pos.2 hb)]
+    linarith only [mul_nonneg ht0.le (neg_nonneg.2 hn), mul_pos (neg_pos.2 f3) (sub_pos.2 hb),
+      this, ht0, hn, f3, hb]
   · have f0 : F.f 8 (x 0) < 0 := F.neg 8 0 (by decide)
     have ex := vm_expand F hc h3 hd 8 1
     have e5 := w_e5 F hd 8
@@ -446,7 +449,8 @@ private theorem j0lb_d15_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t
       rw [mul_sub, h5, hx]; ring
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg ht0.le hn, mul_pos (sub_pos.2 ha) (neg_pos.2 f0)]
+    linarith only [mul_nonneg ht0.le hn, mul_pos (sub_pos.2 ha) (neg_pos.2 f0), this, ht0, hn, ha,
+      f0]
 
 theorem a131_D15 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
@@ -490,7 +494,7 @@ private theorem j0lb_vneg (F : S0xFac 9 s0x_S24 x) (k : Fin 9)
   obtain ⟨-, hB, hC⟩ := vm_ABC_pos F
   have e := j0lb_vpair F k
   by_contra hn
-  nlinarith [mul_nonneg (not_lt.1 hn) (mul_pos hB hC).le]
+  linarith only [mul_nonneg (not_lt.1 hn) (mul_pos hB hC).le, h, e, hB, hC]
 
 private theorem j0lb_vpos (F : S0xFac 9 s0x_S24 x) (k : Fin 9)
     (h : 0 < vmC x * (F.f k (x 3) - F.f k (x 4)) + vmB x * (F.f k (x 6) - F.f k (x 4))) :
@@ -498,7 +502,7 @@ private theorem j0lb_vpos (F : S0xFac 9 s0x_S24 x) (k : Fin 9)
   obtain ⟨-, hB, hC⟩ := vm_ABC_pos F
   have e := j0lb_vpair F k
   by_contra hn
-  nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (mul_pos hB hC).le]
+  linarith only [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (mul_pos hB hC).le, h, e, hB, hC]
 
 private theorem j0lb_f6nC {P α β γ s t nA nC : ℝ}
     (e5 : t * P = P + (s + t - 1) * nA) (e2 : P = α * nA + β * P + γ * nC) :
@@ -534,7 +538,7 @@ theorem j0ld_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     have e5 := w_e5 F hd 0
     rw [F.zero 0 0 (by decide), c4, c5] at e5
     apply j0lb_vneg F
-    have hbr : 0 < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4) + vmB x * (1 - oblX6 x 4) := by nlinarith
+    have hbr : 0 < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4) + vmB x * (1 - oblX6 x 4) := by linarith only [hc0]
     have eq : vmC x * (F.f 0 (x 3) - F.f 0 (x 4)) + vmB x * (F.f 0 (x 6) - F.f 0 (x 4)) =
         F.f 0 (x 6) * (vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4) + vmB x * (1 - oblX6 x 4)) := by
       have hB' : F.f 0 (x 3) - F.f 0 (x 4) = F.f 0 (x 6) * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4) := by
@@ -553,7 +557,7 @@ theorem j0ld_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     have e5 := w_e5 F hd 1
     rw [F.zero 1 0 (by decide), c4, c5] at e5
     apply j0lb_vneg F
-    have hbr : 0 < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4) - vmB x * oblX2 x 4 := by nlinarith
+    have hbr : 0 < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4) - vmB x * oblX2 x 4 := by linarith only [hb1]
     have hB' : F.f 1 (x 3) - F.f 1 (x 4) = F.f 1 (x 2) * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4) := by
       rw [c4]; linear_combination (-1) * e5
     have eq : vmC x * (F.f 1 (x 3) - F.f 1 (x 4)) + vmB x * (F.f 1 (x 6) - F.f 1 (x 4)) =
@@ -581,17 +585,17 @@ theorem j0ld_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       exact mul_neg_of_pos_of_neg hP hf2
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg hga.le hn]
+    linarith only [mul_nonneg hga.le hn, this, hga, hn]
   · -- f3
     have g : F.f 3 (x 6) < 0 := F.neg 3 6 (by decide)
     apply j0lb_vneg F
     rw [F.zero 3 3 (by decide), F.zero 3 4 (by decide)]
-    nlinarith [mul_pos hB (neg_pos.2 g)]
+    linarith only [mul_pos hB (neg_pos.2 g), hB, g]
   · -- f4
     have g : F.f 4 (x 3) < 0 := F.neg 4 3 (by decide)
     apply j0lb_vneg F
     rw [F.zero 4 6 (by decide), F.zero 4 4 (by decide)]
-    nlinarith [mul_pos hC (neg_pos.2 g)]
+    linarith only [mul_pos hC (neg_pos.2 g), hC, g]
   · -- f5
     have g : F.f 5 (x 0) < 0 := F.neg 5 0 (by decide)
     have c4 : F.f 5 (x 4) = oblX0 x 4 * F.f 5 (x 0) := by
@@ -603,7 +607,7 @@ theorem j0ld_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     have e5 := w_e5 F hd 5
     rw [c4, c5] at e5
     apply j0lb_vneg F
-    have hbr : 0 < vmC x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) - vmB x * oblX0 x 4 := by nlinarith
+    have hbr : 0 < vmC x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) - vmB x * oblX0 x 4 := by linarith only [ha5]
     have hB' : F.f 5 (x 3) - F.f 5 (x 4) =
         F.f 5 (x 0) * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) := by
       rw [c4]; linear_combination (-1) * e5
@@ -638,7 +642,7 @@ theorem j0ld_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     have f4 : F.f 7 (x 4) < 0 := F.neg 7 4 (by decide)
     apply j0lb_vpos F
     rw [F.zero 7 3 (by decide), F.zero 7 6 (by decide)]
-    nlinarith [mul_pos hB (neg_pos.2 f4), mul_pos hC (neg_pos.2 f4)]
+    linarith only [mul_pos hB (neg_pos.2 f4), mul_pos hC (neg_pos.2 f4), hB, f4, hC]
   · -- f8
     have e := j0lb_vpair F 8
     rw [F.zero 8 3 (by decide), F.zero 8 4 (by decide), F.zero 8 6 (by decide)] at e
@@ -694,13 +698,13 @@ private theorem j0lb_vlex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ
     dsimp only
     left
     rw [d25, v2]
-    nlinarith [mul_pos ht0 hga]
+    nlinarith only [mul_pos ht0 hga, hbe, hga, v5, ht1]
   · show LexLt3 (⟪x 5, j0lbV x⟫, ⟪x 5, x 0 - x 4⟫, ⟪x 5, x 4 - x 3⟫) (⟪x 3, j0lbV x⟫, ⟪x 3, x 0 - x 4⟫, ⟪x 3, x 4 - x 3⟫)
     unfold LexLt3 LexPos3
     dsimp only
     left
     rw [d35, v3]
-    nlinarith
+    nlinarith only [ht1, v5]
   · show LexLt3 (⟪x 3, j0lbV x⟫, ⟪x 3, x 0 - x 4⟫, ⟪x 3, x 4 - x 3⟫) (⟪x 6, j0lbV x⟫, ⟪x 6, x 0 - x 4⟫, ⟪x 6, x 4 - x 3⟫)
     unfold LexLt3 LexPos3
     dsimp only
@@ -719,7 +723,7 @@ theorem a131_VBCm_4rim (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     j0ld_vfacets F hRA hd hm0 (by
       obtain ⟨_, hB, hC⟩ := vm_ABC_pos F
       have hga := vm_gamma_pos F ⟨hRA.1, hRA.2.1⟩ hRA.2.2 hd
-      nlinarith [mul_pos hC hga, mul_nonneg hB.le (neg_nonneg.2 hn2)]) hc0 hb1 ha5 hf6
+      nlinarith only [mul_pos hC hga, mul_nonneg hB.le (neg_nonneg.2 hn2), hB, hn2, hs1, hC, hga]) hc0 hb1 ha5 hf6
   obtain ⟨l52, l53, l36⟩ := j0lb_vlex F hRA hd ht1 hbe
   refine lexAny_of_view F j0lbLV (j0lbFrV x) j0lbRimV ({6, 7} : Finset (Fin 9))
     ({0, 1, 2, 3, 4, 5, 8} : Finset (Fin 9))

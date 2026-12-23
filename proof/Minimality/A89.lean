@@ -52,7 +52,7 @@ private theorem D5_le (c : Ctx x F s t) (ht : t < 1) : 0 < (sdOf x).D5 ∧ (sdOf
   refine ⟨?_, ?_⟩
   · exact div_pos (WallEdges.L5_pos F W.H.hhp W.H.hwall) (WallEdges.F5_pos F W.H.hhp)
   · show D5 x ≤ enD0 x
-    rw [hd0, le_div_iff₀ (mul_pos hp0 hP)]; nlinarith [g5]
+    rw [hd0, le_div_iff₀ (mul_pos hp0 hP)]; linarith only [g5]
 
 /-! ## Step B: the A59 branch -/
 
@@ -95,7 +95,7 @@ theorem h02_wall (c : Ctx x F s t) : ⟪x 0, x 3 - x 6⟫ < ⟪x 2, x 3 - x 6⟫
   have h1 : 0 < WallEdges.chi x := W.hχ
   have h2 := W.H.lam1
   rw [inner_sub_left] at e
-  nlinarith [mul_pos (sub_pos.2 h2) h1]
+  linarith only [mul_pos (sub_pos.2 h2) h1, e, h2, h1]
 
 /-- A59.j8_split with `h02` supplied instead of the `a20View` hypothesis. -/
 theorem j8_split' (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -147,19 +147,23 @@ theorem G11_of (c : Ctx x F s t)
     have hθ1 := a.1.hθ1
     have hp := a.1.hp; have hd := a.1.hd0; have hR0 := a.1.hR0
     rw [a.1.eQ, a.1.eP]
-    nlinarith [mul_le_mul_of_nonneg_left k3 hθ.le, mul_nonneg (mul_pos hp hd).le (mul_nonneg hR0 (sub_nonneg.2 hθ1.le))]
+    linarith only [mul_le_mul_of_nonneg_left k3 hθ.le,
+      mul_nonneg (mul_pos hp hd).le (mul_nonneg hR0 (sub_nonneg.2 hθ1.le)), k3, hθ, hp, hd, hR0,
+      hθ1]
   by_contra hlt
   push Not at hlt
   have hη : 0 < 1 - (sdOf x).lam := by have := a.1.hl1; linarith
   have hu : (1 - (sdOf x).lam) < (sdOf x).u := a.2.1.hηu
   have hm := a.1.hm; have hh := a.1.hh; have hθ := a.1.hθ0; have hθ1 := a.1.hθ1
   have pos0 : 0 < ⟪x 3 - x 0, x 3 - x 6⟫ := by
-    rw [e0]; apply mul_pos hD; nlinarith
+    rw [e0]; apply mul_pos hD; linarith only [hlt]
   have pos1 : 0 < ⟪x 0 - x 1, x 3 - x 6⟫ := by
     have : 0 < ((sdOf x).p + (sdOf x).m + (sdOf x).h) * ⟪x 0 - x 1, x 3 - x 6⟫ := by
       rw [e1]; apply mul_pos hD
-      nlinarith [mul_pos hm hθ, mul_pos hm (sub_pos.2 hu), mul_pos (mul_pos hm hθ) (sub_pos.2 hu),
-        mul_pos hh (sub_pos.2 hθ1), mul_pos hη (mul_pos hh (sub_pos.2 hθ1)), mul_pos hη hm, mul_pos hη hh]
+      linarith only [mul_pos hm hθ, mul_pos hm (sub_pos.2 hu),
+        mul_pos (mul_pos hm hθ) (sub_pos.2 hu), mul_pos hh (sub_pos.2 hθ1),
+        mul_pos hη (mul_pos hh (sub_pos.2 hθ1)), mul_pos hη hm, mul_pos hη hh, hQmu, hm, hθ, hu, hη,
+        hh, hθ1]
     exact pos_of_mul_pos_right this hZp.le
   apply hn
   right
@@ -195,7 +199,7 @@ theorem L0_facts {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S)
     have e1 : (1 - S.θ) * (S.h * S.R) ≤ (1 - S.θ) * (S.p * S.d0 * (S.R0 + S.θ)) :=
       mul_le_mul_of_nonneg_left hk4 hσ.le
     rw [a.eQ, a.eP]
-    nlinarith [mul_nonneg (mul_pos hp hd0).le (mul_nonneg a.hθ0.le a.hR0)]
+    linarith only [mul_nonneg (mul_pos hp hd0).le (mul_nonneg a.hθ0.le a.hR0), e1, hp, hd0]
   have hhη : S.h < 1 - S.lam := by
     have hQ0 := sc_Q_nn a
     have h1 : (1 - S.θ) * (S.h * S.R) < (1 - S.θ) * (1 - S.lam) := by
@@ -523,10 +527,10 @@ theorem T0_strict (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s)
     have hb := (A59.j8_neg_iff F).1 (J8_neg c hs1)
     have hZ : 0 < oblX0 x 3 + WallEdges.mm x + WallEdges.hh x := by
       have := hp; have := hm; have := hh
-      simp only [sdOf, pp] at *; linarith
+      simp only [sdOf, pp] at *; linarith only [hp, hh, hm]
     have hp' : 0 < oblX0 x 3 := hp
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg hp'.le hn, mul_neg_of_pos_of_neg hZ hb]
+    linarith only [mul_nonneg hp'.le hn, mul_neg_of_pos_of_neg hZ hb, h, hp', hn, hZ, hb]
   · rw [Tdet53 F]
     apply mul_pos hdd2
     have hF5 := WallEdges.F5_pos F W.H.hhp
@@ -572,7 +576,7 @@ theorem T0_strict (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s)
     have hF5 := WallEdges.F5_pos F W.H.hhp
     exact mul_pos hD (mul_pos hF5 (gaps14_scalar a1 a2 a3 a4 hG hD5d))
   · rw [Tz3 c]
-    exact mul_pos hD (by nlinarith [mul_pos hη hθ, mul_nonneg hL0.le hQ0])
+    exact mul_pos hD (by linarith only [mul_pos hη hθ, mul_nonneg hL0.le hQ0, hη, hθ, hL0, hQ0])
   · have h := Tz6 c (L0 (sdOf x))
     have hZ : 0 < (sdOf x).p + (sdOf x).m + (sdOf x).h := by linarith
     have : 0 < ((sdOf x).p + (sdOf x).m + (sdOf x).h) * ⟪x 6 - x 1, Tv x (L0 (sdOf x))⟫ := by
@@ -597,13 +601,13 @@ private theorem p_sigma_le_u (c : Ctx x F s t) : (sdOf x).p * (1 - (sdOf x).θ) 
   have hys : ys F = (a - WallEdges.lam x * e) / (a - th x * e) := by
     unfold ys s3 Jv sJ
     rw [inner_sub_right, real_inner_smul_right, hom]
-  have hae3 : 0 < a - th x * e := by nlinarith
+  have hae3 : 0 < a - th x * e := by nlinarith only [hth0, hae, hth1, ha]
   have hpy : pp x ≤ (a - WallEdges.lam x * e) / (a - th x * e) := by rw [← hys]; exact c.R.1
   rw [le_div_iff₀ hae3] at hpy
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
   show pp x * (1 - th x) ≤ enU x
   rw [hu, le_div_iff₀ ha]
-  nlinarith [mul_nonneg hp0.le (mul_nonneg hth0.le (sub_nonneg.2 hae.le))]
+  linarith only [mul_nonneg hp0.le (mul_nonneg hth0.le (sub_nonneg.2 hae.le)), hpy, hp0, hth0, hae]
 
 theorem z6_alg {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S)
     (hG : S.Q ≤ (1 - S.lam) * ((1 - S.θ) - (1 - S.lam))) (hps : S.p * (1 - S.θ) ≤ S.u)

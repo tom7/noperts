@@ -17,6 +17,8 @@ open Minimality Minimality.H21
 
 open Minimality.H29.SAT
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08.SAT
 
 /-- **The list check gives `AltCover2` of the cycle map.** -/

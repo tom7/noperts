@@ -100,7 +100,7 @@ private theorem j64_par25 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0
   have q2 : Dd * det3 (F.N 2) (F.N 6) (F.N 3) < 0 := by rw [← e3d]; exact mul_neg_of_pos_of_neg hG p3d
   have q3 : Dw * Dd < 0 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hc (sq_nonneg (det3 (F.N 2) (F.N 6) (F.N 3)))]
+    nlinarith only [mul_nonneg hc (sq_nonneg (det3 (F.N 2) (F.N 6) (F.N 3))), hc, q1, q2]
   rw [real_inner_comm]
   by_contra hc; push Not at hc
   have : 0 ≤ G * ⟪d, w⟫ := mul_nonneg hG.le hc
@@ -126,7 +126,8 @@ theorem j64_s_gt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht0 : 0 < t) (hob : �
   have ha : 0 < ⟪x 4 - x 0, x 4 - x 0⟫ :=
     real_inner_self_pos.mpr (ViewGen.sub_ne_zero_of_ne F (by decide))
   by_contra hc; push Not at hc
-  nlinarith [mul_nonneg (sub_nonneg.mpr hc) ha.le, mul_nonneg ht0.le (neg_nonneg.mpr hb)]
+  linarith only [mul_nonneg (sub_nonneg.mpr hc) ha.le, mul_nonneg ht0.le (neg_nonneg.mpr hb), h,
+    hc, ha, ht0, hb]
 
 /-- `346` along `x 0 - x 5`: `t (f346(x 0) - f346(x 5)) = (1 - s) f346(x 0)`. -/
 theorem j64_f8_05 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
@@ -185,10 +186,10 @@ theorem lexAny_of_j64Ap (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     linarith [j64_phi F hc]
   have n2 : 0 < ⟪F.N 2, dA⟫ := by
     rw [iN, he4, he5, F.inner_sub 2 5 0, F.inner_sub 2 4 0, F.zero 2 5 (by decide), F.zero 2 0 (by decide)]
-    nlinarith [F.neg 2 4 (by decide)]
+    nlinarith only [F.neg 2 4 (by decide), hb]
   have n4 : ⟪F.N 4, dA⟫ < 0 := by
     rw [iN, h4u, he5, F.inner_sub 4 5 0, F.zero 4 0 (by decide)]
-    nlinarith [F.neg 4 5 (by decide)]
+    nlinarith only [F.neg 4 5 (by decide), ha]
   have n8 : ⟪F.N 8, dA⟫ < 0 := by
     have k := j64_f8_05 F hdec
     have key : t * ⟪F.N 8, dA⟫ = F.f 8 (x 0) * ((s - 1) * ⟪e4, e4⟫ + t * ⟪e4, e5⟫) := by
@@ -196,7 +197,7 @@ theorem lexAny_of_j64Ap (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
       linear_combination (-⟪x 4 - x 0, x 4 - x 0⟫) * k
     have : t * ⟪F.N 8, dA⟫ < 0 := by rw [key]; exact mul_neg_of_neg_of_pos (F.neg 8 0 (by decide)) hobf
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg ht0.le hc]
+    linarith only [mul_nonneg ht0.le hc, this, ht0, hc]
   have r04 : ⟪x 0, dA⟫ = ⟪x 4, dA⟫ := by
     have := i4; rw [he4, inner_sub_left] at this; linarith
   have r43 : ⟪x 4, dA⟫ < ⟪x 3, dA⟫ := by
@@ -262,7 +263,8 @@ private theorem j64B_facts (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 
   have q35 : 0 < ⟪x 3 - x 5, x 0 - x 5⟫ := by
     rw [hx35, m05]
     simp only [inner_neg_right, inner_add_left, real_inner_smul_left]
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s) (neg_nonneg.mpr hb)]
+    nlinarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ s) (neg_nonneg.mpr hb), ht0, hs, ht1,
+      hb, hc]
   have q25 : ⟪x 2 - x 5, x 0 - x 5⟫ = 0 := by
     rw [m05, show x 2 - x 5 = -(x 5 - x 2) by abel, inner_neg_left, inner_neg_right, w5]; ring
   have q05 : 0 < ⟪x 0 - x 5, x 0 - x 5⟫ := by
@@ -273,7 +275,7 @@ private theorem j64B_facts (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 
     have k := j64_f8_05 F hdec
     have : 0 < (1 - s) * F.f 8 (x 0) := mul_pos_of_neg_of_neg (by linarith) (F.neg 8 0 (by decide))
     by_contra hc'; push Not at hc'
-    nlinarith [mul_nonneg ht0.le (neg_nonneg.mpr hc')]
+    linarith only [mul_nonneg ht0.le (neg_nonneg.mpr hc'), k, this, ht0, hc']
   -- level 2
   have q256 : 0 < ⟪x 5 - x 2, x 5 - x 6⟫ := by
     have e : x 5 - x 6 = (x 5 - x 0) - (x 4 - x 0) - (x 6 - x 4) := by abel
@@ -282,7 +284,7 @@ private theorem j64B_facts (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 
     have e : x 6 - x 5 = (x 6 - x 4) + (x 4 - x 0) - (x 5 - x 0) := by abel
     rw [e, inner_sub_right, inner_add_right, real_inner_comm, h4]; linarith
   rw [inner_sub_left] at q35 q25 q05 q04 q256 q046
-  refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, q8, by linarith, by linarith⟩
+  refine ⟨by linarith only [q25, q35, q05, q04, q256, q046], by linarith only [q25, q35, q05, q04, q256, q046], by linarith only [q25, q35, q05, q04, q256, q046], by linarith only [q25, q35, q05, q04, q256, q046], by linarith only [q25, q35, q05, q04, q256, q046], q8, by linarith only [q25, q35, q05, q04, q256, q046], by linarith only [q25, q35, q05, q04, q256, q046]⟩
 
 /-- **View B closes the codim-4 piece when `⟪e4, e5⟫ ≤ 0`, `236` is not up along `x 0 - x 5` and `a5 > 1`**:
 `(x 0 - x 5, x 5 - x 6, x 4 - x 6)`, rim `2 5 3 6` (`235 236` down; `2 < 5` at level 2, `5 < 3`). -/
@@ -381,12 +383,14 @@ private theorem lexAny_of_j64Face (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x
     by_cases hD : ⟪x 4, L⟫ < ⟪x 0, L⟫
     · exact Or.inl hD
     · right; push Not at hD
-      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t - 1) (sub_nonneg.mpr hD), mul_pos ht0 (sub_pos.mpr r45)]
+      linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t - 1) (sub_nonneg.mpr hD),
+        mul_pos ht0 (sub_pos.mpr r45), hst, k3, hD, ht0, r45]
   have c2 : ⟪x 0, L⟫ < ⟪x 5, L⟫ ∨ ⟪x 3, L⟫ < ⟪x 5, L⟫ := by
     by_cases hD : ⟪x 0, L⟫ < ⟪x 5, L⟫
     · exact Or.inl hD
     · right; push Not at hD
-      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t - 1) (sub_nonneg.mpr hD), mul_pos hs0 (sub_pos.mpr r45)]
+      linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t - 1) (sub_nonneg.mpr hD),
+        mul_pos hs0 (sub_pos.mpr r45), hst, k3, hD, hs0, r45]
   exact lexAny_of_view F ![.nrm 3 true, .pair 5 6, .pair 3 4] 0 rimV3 UV3 DnV3
     [(0, 0, .neg), (1, 0, .neg), (2, 0, .neg), (4, 0, .zero), (5, 0, .neg), (6, 0, .neg), (7, 0, .neg),
       (8, 0, .zero)]

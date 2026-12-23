@@ -34,27 +34,28 @@ theorem a_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   obtain ⟨e1, e2⟩ := Kc_eqs F
   have hrd := A38.rd_pf_yf' F
   have hL1 := A38.L_lt_one F
-  have heq : Yf x 5 1 < Yf x 3 1 := by nlinarith [mul_pos hs hb, mul_nonneg (sub_nonneg.2 ht1) he.le]
-  have hfr : Yf x 5 2 < Yf x 3 2 := by nlinarith [mul_pos hs hc, mul_nonneg (sub_nonneg.2 ht1) hf.le]
+  have heq : Yf x 5 1 < Yf x 3 1 := by linarith only [mul_pos hs hb, mul_nonneg (sub_nonneg.2 ht1) he.le, c1, hs, hb, ht1, he]
+  have hfr : Yf x 5 2 < Yf x 3 2 := by linarith only [mul_pos hs hc, mul_nonneg (sub_nonneg.2 ht1) hf.le, c2, hs, hc, ht1, hf]
   have hL : 0 < Lc F := by
     have key : (Yf x 3 2 * Yf x 5 0 - Yf x 3 0 * Yf x 5 2) * Lc F =
         Yf x 3 2 * (1 - Yf x 5 1) - Yf x 5 2 * (1 - Yf x 3 1) := by
       linear_combination Yf x 3 2 * e2 - Yf x 5 2 * e1
     have h3 : 0 < Yf x 3 2 * (1 - Yf x 5 1) - Yf x 5 2 * (1 - Yf x 3 1) := by
       have hr0 : 0 < Yf x 3 2 := by linarith
-      nlinarith [mul_pos hr0 (sub_pos.2 heq), mul_pos (sub_pos.2 hfr) (sub_pos.2 hq)]
+      linarith only [mul_pos hr0 (sub_pos.2 heq), mul_pos (sub_pos.2 hfr) (sub_pos.2 hq), hr0, heq,
+        hfr, hq]
     by_contra hL0; push Not at hL0
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hrd.le hL0]
+    linarith only [mul_nonpos_of_nonneg_of_nonpos hrd.le hL0, key, h3, hrd, hL0]
   have n6 : s * ((Yf x 4 0 - 1) * Lc F + Yf x 4 1 + Yf x 4 2 * Kc F) = (1 - t) * (1 - Lc F) := by
     linear_combination e1 - t * e2 - Lc F * c0 - Kc F * c2 - c1
   have hle : (Yf x 4 0 - 1) * Lc F + Yf x 4 1 + Yf x 4 2 * Kc F ≤ 0 := by
     have : s * ((Yf x 4 0 - 1) * Lc F + Yf x 4 1 + Yf x 4 2 * Kc F) ≤ 0 := by
-      rw [n6]; nlinarith [mul_nonneg (sub_nonneg.2 ht1) (sub_pos.2 hL1).le]
+      rw [n6]; linarith only [mul_nonneg (sub_nonneg.2 ht1) (sub_pos.2 hL1).le, ht1, hL1]
     by_contra h; push Not at h
-    nlinarith [mul_pos hs h]
-  have h1 : (Yf x 4 0 - 1) * Lc F < 0 := by nlinarith [mul_nonneg hc.le hK]
+    linarith only [mul_pos hs h, this, hs, h]
+  have h1 : (Yf x 4 0 - 1) * Lc F < 0 := by linarith only [mul_nonneg hc.le hK, hb, hle, hc, hK]
   by_contra ha; push Not at ha
-  nlinarith [mul_nonneg (sub_nonneg.2 ha) hL.le]
+  linarith only [mul_nonneg (sub_nonneg.2 ha) hL.le, h1, ha, hL]
 
 /-- `JLow` is empty on `q < 1` (H38 context). -/
 theorem jlow_false (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hD : RedD x F t)

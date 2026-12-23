@@ -3,6 +3,7 @@ module
 public import Minimality.FaceCircle
 public import Minimality.CaseC18Step4
 public import Minimality.LeafB24b
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 @[expose] public section
 

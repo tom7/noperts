@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type21SAT.Wit
-public import Minimality.Type21SAT.RowSound
+public import Minimality.Type21SAT.Shape
 public import Minimality.Type21SAT.Pat
 
 @[expose] public section
@@ -23,6 +23,8 @@ open Classical
 open Finset
 open Minimality Minimality.H21
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H21.SAT.shape
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 
@@ -68,7 +70,7 @@ def nEnt3 (a b c : Nat) : S3 :=
     (if a < c then negS (nlOf b a c) else if b < c then nlOf b c a else negS (nlOf c b a))
 
 /-- All 56 sorted triples of facets are in the normal table. -/
-private theorem nl_keys : ∀ a < 8, ∀ b < 8, ∀ c < 8, a < b → b < c → hasKey3 nlRoutes a b c = true := by
+private theorem nl_keys : ∀ a < 8, ∀ b < 8, ∀ c < 8, a < b → b < c → hasNl a b c = true := by
   decide +kernel
 
 /-- `nEnt3` tells the truth about `det3` of three normals. -/
@@ -124,9 +126,9 @@ theorem Fe_sound {g : Geo} (hG : GeoOK g) {e t : Nat} (he : e < 36) (ht : t < 8)
   · rw [ite_eq_left h21, vv_lt g h21]
     exact fup3_sound hG.hF t _ _ (EAB_lt e h21).1 (EAB_lt e h21).2
   · rw [ite_eq_right h21]
-    have hlm : lineOf e ∈ lines := by
+    have hlm : lineOf e ∈ Shape.lines := by
       unfold lineOf
-      have : e - 21 < lines.length := by simp [lines]; omega
+      have : e - 21 < Shape.lines.length := by simp [Shape.lines]; omega
       rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem this]
       exact List.getElem_mem this
     have hb := lines_ok _ hlm

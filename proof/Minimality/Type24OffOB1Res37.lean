@@ -84,11 +84,11 @@ theorem k0OpenRAr_reduce5 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24
     have g4 : oblX2 (x ∘ Sym.pi24) 4 = oblX6 x 5 := by rw [Sym.oblX2_comp_pi24]; rfl
     have g5 : oblX2 (x ∘ Sym.pi24) 5 = oblX6 x 4 := by rw [Sym.oblX2_comp_pi24]; rfl
     rcases k0asm_chord64_dat (Sym.sym24 F) hkJ' hc' hRA' hdec' ht hs (by linarith) hDK' hcm
-      (by rw [e4, e3, f33, f34]; nlinarith) (by rw [e4, e5, g4, g5]; nlinarith) (by rw [e4]; exact h5)
+      (by rw [e4, e3, f33, f34]; linarith only [b2, b4]) (by rw [e4, e5, g4, g5]; linarith only [b2, b4]) (by rw [e4]; exact h5)
       (by rw [e5]; exact h4) (by rw [Sym.Delta24_comp_pi24]; exact hΔ) with r | r0
     · exact Or.inl (Sym.lexAny_sym F r)
     · have hB3' : 0 < oblX0 (x ∘ Sym.pi24) 4 * oblX2 (x ∘ Sym.pi24) 5 - oblX0 (x ∘ Sym.pi24) 5 * oblX2 (x ∘ Sym.pi24) 4 := by
-        rw [e4, e5, g4, g5]; nlinarith
+        rw [e4, e5, g4, g5]; linarith only [b4]
       rcases k0asm_rest2 (Sym.sym24 F) hkJ' hc' hRA' hdec' ht hs (by linarith)
         hB3' (by rw [e4]; exact h5) (by rw [e5]; exact h4) r0 with l | r
       · exact Or.inl (Sym.lexAny_sym F l)

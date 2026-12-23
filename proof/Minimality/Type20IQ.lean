@@ -146,7 +146,7 @@ private theorem iq_W2 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTy
     (ne_of_lt sH) ?_ ?_
   · intro t; fin_cases t
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos sA⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uB (by nlinarith))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uB (by nlinarith only [hD, sp0]))⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uC (eq_neg vC (by have := mul_pos W0 sp0; linarith))⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos sD⟩
     · exact ⟨fun _ => lp_pos sE, fun h => absurd h (by decide)⟩
@@ -236,11 +236,11 @@ private theorem iq_S1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTy
     · show F.dep _ 0 < F.dep _ 6
       rw [z0, z6]; linarith
     · show F.dep _ 6 < F.dep _ 4
-      rw [z6, z4]; nlinarith [mul_pos ha sm1]
+      rw [z6, z4]; linarith only [mul_pos ha sm1, ha, sm1]
     · show F.dep _ 1 < F.dep _ 3
       rw [z1, z3]
       have : 0 < F.a11 := lt_of_lt_of_le ha h11
-      nlinarith [mul_pos this tm1]
+      linarith only [mul_pos this tm1, this, tm1]
 
 /-- Facings at `q01 = x1 - x0 = (1-tp, 0, -hp)` and the tilt `v14 = (1,-sm,km)`, depths at `q01`. -/
 private lemma q01_data :

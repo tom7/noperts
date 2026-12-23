@@ -162,7 +162,7 @@ private theorem r25bbl_B5_data (F : S0xFac 9 s0x_S24 x)
     linear_combination (-s) * E1 + (-t) * E2
   have hC : ⟪g8, g6⟫ < 0 := by
     by_contra hc; push Not at hc
-    linarith [mul_nonneg hc (show (0:ℝ) ≤ s + t - 1 by linarith)]
+    linarith only [mul_nonneg hc (show (0:ℝ) ≤ s + t - 1 by linarith), hst, hQ, hQC, hc]
   have hs1 : 1 < s := by
     by_contra hc; push Not at hc
     linarith [mul_nonneg (sub_nonneg.mpr hc) hA.le, mul_pos ht (neg_pos.mpr hC)]
@@ -282,7 +282,7 @@ theorem r25bbl_inj5 (z : ZMod 5 → ℝ) (h23 : z 2 < z 3) (h34 : z 3 < z 4) (h3
     rcases zmod5_cases j with rfl | rfl | rfl | rfl | rfl <;>
     first
       | rfl
-      | (exfalso; linarith)
+      | (exfalso; linarith only [h23, h30, hij, h31, h34])
       | (exfalso; exact n01 hij)
       | (exfalso; exact n01 hij.symm)
       | (exfalso; exact n04 hij)
@@ -529,7 +529,8 @@ private theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
   -- signs of C, s, t
   have hC : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
     by_contra hc; push Not at hc
-    linarith [mul_nonneg (neg_nonneg.mpr hc) (show (0:ℝ) ≤ s + t - 1 by linarith)]
+    linarith only [mul_nonneg (neg_nonneg.mpr hc) (show (0:ℝ) ≤ s + t - 1 by linarith), hst,
+      hQ, hQC, hc]
   have hs1 : s < 1 := by
     by_contra hc; push Not at hc
     linarith [mul_nonneg (sub_nonneg.mpr hc) hA.le, mul_pos ht hC]
@@ -576,7 +577,7 @@ private theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
   have r7 : F.f 7 (x 5) = (1 + r) * F.f 7 (x 4) := by
     have h := F.hN 7 (x 2) (x 5)
     rw [e25, real_inner_smul_right, ← F.hN 7 (x 6) (x 4), z7_2, z7_6] at h
-    linarith
+    linarith only [h]
   have EF : F0 * (s + t - 1) = s * F4 + t * (1 + r) * F4 := by
     have h := F.hN 7 (x 3) (x 0)
     rw [hdec, inner_add_right, real_inner_smul_right, real_inner_smul_right, ← F.hN 7 (x 4) (x 0),
@@ -646,7 +647,7 @@ private theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
     have p5 : F.f 5 (x 5) = (1 + r) * F.f 5 (x 4) := by
       have h := F.hN 5 (x 2) (x 5)
       rw [e25, real_inner_smul_right, ← F.hN 5 (x 6) (x 4), z2, z6] at h
-      linarith
+      linarith only [h]
     have Ep : F.f 5 (x 3) - F.f 5 (x 0) = s * (F.f 5 (x 4) - F.f 5 (x 0)) + t * (F.f 5 (x 5) - F.f 5 (x 0)) := by
       have h := F.hN 5 (x 3) (x 0)
       rw [hdec, inner_add_right, real_inner_smul_right, real_inner_smul_right, ← F.hN 5 (x 4) (x 0),
@@ -712,7 +713,7 @@ theorem r25bbl_fcv_B7_at (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hnu : ⟪F.N 7, u
     rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
       (simp only [e0, e1, e2, e3] at hij ⊢) <;>
       first
-        | (exfalso; linarith)
+        | (exfalso; linarith only [d04, hij, d24, d64])
         | (exfalso; exact d02 hij)
         | (exfalso; exact d02 hij.symm)
         | (exfalso; exact d06 hij)
@@ -797,7 +798,7 @@ theorem r25bbl_B7_anchor (F : S0xFac 9 s0x_S24 x)
     have hN2 : 0 < ⟪F.N 2, r25bbl_uB7 F ε⟫ := by rw [lin, n2]; nlinarith only [hε, m2]
     have hz64 : ⟪x 6, r25bbl_uB7 F ε⟫ < ⟪x 4, r25bbl_uB7 F ε⟫ := by
       rw [← sub_pos, ← inner_sub_left, ← neg_sub, inner_neg_left, lin]
-      nlinarith
+      nlinarith only [vw, ve, hε]
     exact ⟨hε, hN7, e0', e1', hN2, e3', e4', e5', e6', e8', e04, e24, e20, m02, m06, m26, hz64, hf, hoff⟩
   obtain ⟨ε, hε⟩ := hev.exists
   exact ⟨ε, hε⟩

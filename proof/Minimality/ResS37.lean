@@ -39,17 +39,19 @@ private theorem cm_alg (p q r a b c w m I J : ℝ) (hp : 0 < p) (hq : 0 < q) (hr
     have h1 : 0 < (a * q - b * p) * (1 - J) := by rw [D1]; exact mul_pos hp hX
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 h) (sub_pos.2 hJ).le]
+    linarith only [mul_nonneg (neg_nonneg.2 h) (sub_pos.2 hJ).le, h1, h, hJ]
   have h2 : 0 ≤ (p + q) * (c - 1) - (a + b) * (r - 1) := by rw [← D2]; exact mul_nonneg hD.le hJI
   have hc : 1 < c := by
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ p + q) (sub_nonneg.2 h), mul_pos (by linarith : (0 : ℝ) < a + b)
-      (sub_pos.2 hr)]
+    linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ p + q) (sub_nonneg.2 h),
+      mul_pos (by linarith : (0 : ℝ) < a + b)
+      (sub_pos.2 hr), hp, hq, ha, hb, h2, h, hr]
   refine ⟨hc, ?_⟩
   by_contra h
   push Not at h
-  nlinarith [mul_nonneg (sub_pos.2 hr).le (sub_nonneg.2 h), mul_pos (sub_pos.2 hc) (sub_pos.2 hmr)]
+  linarith only [mul_nonneg (sub_pos.2 hr).le (sub_nonneg.2 h),
+    mul_pos (sub_pos.2 hc) (sub_pos.2 hmr), h2, hr, h, hc, hmr]
 
 theorem c_m_of_n8E (F : S0xFac 9 s0x_S24 x) (hr : 1 < Yf x 3 2)
     (hmr : Yf x 3 0 + Yf x 3 1 < o5_of x * (Yf x 3 2 - 1)) (h8 : 0 ≤ ⟪F.N 8, x 2 - x 0⟫) :
@@ -161,7 +163,7 @@ theorem n8E_nonneg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t
         field_simp
         ring
       rw [e]; exact div_pos hn hg
-    nlinarith [mul_pos hc hn']
+    linarith only [mul_pos hc hn', hws, hc, hn']
   have e5 := b17_frep F 8 5
   rw [F.zero 8 6 (by decide)] at e5
   obtain ⟨y0, y1, y2⟩ := yf_obl F 5
@@ -177,7 +179,8 @@ theorem n8E_nonneg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t
   rw [hn8E]
   by_contra hneg
   push Not at hneg
-  nlinarith [mul_pos hb2 (neg_pos.2 hneg), mul_nonneg hAB.le h8, mul_nonneg hk.le (neg_nonneg.2 hS)]
+  linarith only [mul_pos hb2 (neg_pos.2 hneg), mul_nonneg hAB.le h8,
+    mul_nonneg hk.le (neg_nonneg.2 hS), key, hb2, hneg, hAB, h8, hk, hS]
 
 /-! ## 2. `k < 0` when `D . M = D . N = 0` -/
 
@@ -213,7 +216,7 @@ theorem k_neg (F : S0xFac 9 s0x_S24 x) (hDM : ⟪x 4 - x 6, x 4 - x 0⟫ = 0)
   have key' := (mul_eq_zero.1 key).resolve_left hδ
   by_contra h
   push Not at h
-  nlinarith [mul_nonneg h hPD.le, mul_pos (neg_pos.2 hPE) hDD]
+  linarith only [mul_nonneg h hPD.le, mul_pos (neg_pos.2 hPE) hDD, key', h, hPD, hPE, hDD]
 
 /-! ## 3. the D-view -/
 
@@ -260,7 +263,8 @@ theorem dview_lexAny (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 hs) hMM.le, mul_nonneg ht.le (neg_nonneg.2 h)]
+    linarith only [mul_nonneg (sub_nonneg.2 hs) hMM.le, mul_nonneg ht.le (neg_nonneg.2 h), hMv,
+      hM3, hM3', hs, hMM, ht, h]
   have hx3D : ⟪x 3 - x 0, x 4 - x 6⟫ = 0 := by
     rw [hx3, inner_add_left, real_inner_smul_left, real_inner_smul_left, hMD, hND]; ring
   have hx34D : ⟪x 3 - x 4, x 4 - x 6⟫ = 0 := by
@@ -273,7 +277,7 @@ theorem dview_lexAny (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     rw [← y2] at e4
     have h6 := F.neg 0 6 (by decide)
     rw [F.inner_sub]
-    nlinarith [mul_pos (sub_pos.2 hc) (neg_pos.2 h6)]
+    linarith only [mul_pos (sub_pos.2 hc) (neg_pos.2 h6), e4, hc, h6]
   have hf1 : ⟪F.N 1, x 4 - x 6⟫ < 0 := by
     rw [F.inner_sub, F.zero 1 6 (by decide)]; linarith [F.neg 1 4 (by decide)]
   have hf5 : ⟪F.N 5, x 4 - x 6⟫ < 0 := by

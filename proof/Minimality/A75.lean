@@ -168,16 +168,16 @@ theorem wall_coords {F : S0xFac 9 s0x_S24 x} (W : Wall x F) :
   have hVI : ⟪Tie236.Vv x, x 0 - x 2⟫ = ⟪x 0 - x 2, Tie236.Vv x⟫ := real_inner_comm _ _
   rw [hVE, hVI] at aV
   have hu : 0 < u := by
-    by_contra hn; push Not at hn; nlinarith [W.n2w, W.n2E]
+    by_contra hn; push Not at hn; nlinarith only [W.n2w, W.n2E, a2, hn]
   have hv : 0 < v := by
-    by_contra hn; push Not at hn; nlinarith [W.n7w, W.n7I]
+    by_contra hn; push Not at hn; nlinarith only [W.n7w, W.n7I, a7, hn]
   have hv1 : v < 1 := by
-    by_contra hn; push Not at hn; nlinarith [W.n7w', W.n7I]
+    by_contra hn; push Not at hn; nlinarith only [W.n7w', W.n7I, a7, n7wI, hn]
   have hg : g < 0 := by
-    by_contra hn; push Not at hn; nlinarith [W.z4, W.hδ, mul_nonneg hv.le W.hδ, mul_nonneg hn hQ.le, hzV]
+    by_contra hn; push Not at hn; linarith only [W.z4, W.hδ, mul_nonneg hv.le W.hδ, mul_nonneg hn hQ.le, hzV, aV, hv, hn, hQ]
   refine ⟨hw, hu, hv, hv1, hg, ?_⟩
   rw [W.n4I, W.n4w] at a4
-  nlinarith [a4]
+  linarith only [a4]
 
 /-! ## the facet rows at `(V, -I, E)` -/
 
@@ -314,7 +314,8 @@ theorem wall_deltaPos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A54.N2Hyp x F s 
   have hδ : 0 < ⟪x 0 - x 2, Tie236.Vv x⟫ := by rw [inner_sub_left]; linarith
   have hK0 : 0 < u + v - 1 := by
     by_contra hn; push Not at hn
-    nlinarith [W.n4E, mul_pos (neg_pos.2 hg) n4p, mul_nonneg (neg_nonneg.2 hn) W.n4E.le]
+    linarith only [W.n4E, mul_pos (neg_pos.2 hg) n4p, mul_nonneg (neg_nonneg.2 hn) W.n4E.le, hK,
+      hg, n4p, hn]
   obtain ⟨e23, e36, e46, e04, e20⟩ := edgeEq W hw
   obtain ⟨eV, eI⟩ := viewEq x
   have d1 : det3 (x 3 - x 2) (x 0 - x 4) (Tie236.Vv x) =
@@ -334,19 +335,19 @@ theorem wall_deltaPos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A54.N2Hyp x F s 
   refine asmA (Tie236.Vv x) (-(x 0 - x 2)) (x 6 - x 2)
     (-det3 (x 6 - x 2) (x 0 - x 2) (Tie236.Vv x)) (facW W n4p) ?_ ?_ ?_ ?_ ?_ ?_
   · refine ⟨-1, Or.inl (by linarith [W.z3]), Or.inl ?_⟩
-    rw [d1]; nlinarith [pp1 hT (mul_pos l0 (sub_pos.2 hv1))]
+    rw [d1]; linarith only [pp1 hT (mul_pos l0 (sub_pos.2 hv1)), l0, hv1]
   · refine ⟨-1, Or.inl (by linarith [W.z3]), Or.inl ?_⟩
-    rw [d2]; nlinarith [pp1 hT (mul_pos (sub_pos.2 l1) (sub_pos.2 hv1))]
-  · refine ⟨-1, Or.inr ⟨by rw [W.hEV]; ring, Or.inl (by rw [inner_neg_right]; nlinarith [W.chi0])⟩,
+    rw [d2]; linarith only [pp1 hT (mul_pos (sub_pos.2 l1) (sub_pos.2 hv1)), l1, hv1]
+  · refine ⟨-1, Or.inr ⟨by rw [W.hEV]; ring, Or.inl (by rw [inner_neg_right]; linarith only [W.chi0])⟩,
       Or.inl ?_⟩
-    rw [d2]; nlinarith [pp1 hT (mul_pos (sub_pos.2 l1) (sub_pos.2 hv1))]
-  · refine ⟨-1, Or.inr ⟨by rw [W.hEV]; ring, Or.inl (by rw [inner_neg_right]; nlinarith [W.chi0])⟩,
+    rw [d2]; linarith only [pp1 hT (mul_pos (sub_pos.2 l1) (sub_pos.2 hv1)), l1, hv1]
+  · refine ⟨-1, Or.inr ⟨by rw [W.hEV]; ring, Or.inl (by rw [inner_neg_right]; linarith only [W.chi0])⟩,
       Or.inl ?_⟩
-    rw [d3]; nlinarith [pp1 hT hK0]
+    rw [d3]; linarith only [pp1 hT hK0, hK0]
   · refine ⟨-1, Or.inl (by linarith [W.z4]), Or.inl ?_⟩
-    rw [d3]; nlinarith [pp1 hT hK0]
+    rw [d3]; linarith only [pp1 hT hK0, hK0]
   · refine ⟨1, Or.inl (by linarith [hδ]), Or.inl ?_⟩
-    rw [d4]; nlinarith [pp1 hT hu]
+    rw [d4]; linarith only [pp1 hT hu, hu]
 
 /-! ## A75 2b -/
 
@@ -364,7 +365,8 @@ private theorem wall_delta0_split {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A54.
     exact real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide)))
   have hK0 : 0 < u + v - 1 := by
     by_contra hn; push Not at hn
-    nlinarith [W.n4E, mul_pos (neg_pos.2 hg) n4p, mul_nonneg (neg_nonneg.2 hn) W.n4E.le]
+    linarith only [W.n4E, mul_pos (neg_pos.2 hg) n4p, mul_nonneg (neg_nonneg.2 hn) W.n4E.le, hK,
+      hg, n4p, hn]
   obtain ⟨e23, e36, e46, e04, e20⟩ := edgeEq W hw
   obtain ⟨eV, eI⟩ := viewEq x
   have f1 : det3 (x 6 - x 3) (x 3 - x 2) (Tie236.Vv x) = 0 * det3 (x 6 - x 2) (x 0 - x 2) (Tie236.Vv x) := by
@@ -447,7 +449,7 @@ private theorem wall_delta0_lex {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A54.N2
   · intro t ht
     simp only [Finset.mem_insert, Finset.mem_singleton] at ht
     rcases ht with rfl | rfl | rfl | rfl | rfl
-    · exact Or.inr ⟨by linarith [W.n2V], Or.inr ⟨by linarith, by linarith [W.n2E]⟩⟩
+    · exact Or.inr ⟨by linarith only [W.n2V, n2i], Or.inr ⟨by linarith only [n2i], by linarith only [W.n2E, n2i]⟩⟩
     · exact Or.inl (by linarith [W.n3])
     · exact Or.inr ⟨by linarith, Or.inl (by linarith)⟩
     · exact Or.inl (by linarith [W.n6])

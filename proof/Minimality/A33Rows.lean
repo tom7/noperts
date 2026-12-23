@@ -34,25 +34,25 @@ theorem key2_alg (A B C : ℝ³) (p q r w : ℝ) (hq0 : 0 ≤ q) (hq : q ≤ 1) 
   have hBR : ⟪B, R⟫ ≤ 0 := by
     rw [hR]; simp only [inner_add_right, real_inner_smul_right]
     rw [real_inner_comm A B]
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hp.le hAB,
+    linarith only [mul_nonpos_of_nonneg_of_nonpos hp.le hAB,
       mul_nonpos_of_nonpos_of_nonneg (show q - 1 ≤ 0 by linarith) (real_inner_self_nonneg (x := B)),
-      mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ r by linarith) hBC]
+      mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ r by linarith) hBC, hp, hAB, hq, hr, hBC]
   have hH' : 0 ≤ ⟪R, A⟫ + w * ⟪R, B⟫ := by
     rw [inner_add_right, real_inner_smul_right] at hH; exact hH
   have hAR : 0 ≤ ⟪A, R⟫ := by
     have c1 := real_inner_comm R A
     have c2 := real_inner_comm B R
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hw.le hBR]
+    nlinarith only [mul_nonpos_of_nonneg_of_nonpos hw.le hBR, hH', c1, hw, hBR, c2]
   have hP : 0 < ⟪A + w • C, R⟫ := by
     rw [inner_add_left, real_inner_smul_left]
-    nlinarith [mul_pos hw hC]
+    linarith only [mul_pos hw hC, hAR, hw, hC]
   have hv : w • (p • A + q • B + (r - 1) • C) = q • (A + w • B) + (r - 1) • (A + w • C) := by
     linear_combination (norm := module) hwp • A
   have e : w * ⟪p • A + q • B + (r - 1) • C, R⟫ = q * ⟪A + w • B, R⟫ + (r - 1) * ⟪A + w • C, R⟫ := by
     rw [← real_inner_smul_left, hv, inner_add_left, real_inner_smul_left, real_inner_smul_left]
   have hH2 : 0 ≤ ⟪A + w • B, R⟫ := by rw [real_inner_comm]; exact hH
   have : 0 < w * ⟪p • A + q • B + (r - 1) • C, R⟫ := by
-    rw [e]; nlinarith [mul_nonneg hq0 hH2, mul_pos (sub_pos.2 hr) hP]
+    rw [e]; linarith only [mul_nonneg hq0 hH2, mul_pos (sub_pos.2 hr) hP, hq0, hH2, hr, hP]
   exact pos_of_mul_pos_right this hw.le
 
 /-- the crown data used throughout. -/
@@ -238,14 +238,14 @@ theorem eq_add {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
   rw [hα] at i5
   have hu : (-(omega3 x) * Yf x 5 0 + Yf x 5 1 + Yf x 5 2) < 1 := by
     by_contra hu; push Not at hu
-    nlinarith [mul_nonneg (sub_nonneg.2 hu) (neg_nonneg.2 n1.le)]
+    linarith only [mul_nonneg (sub_nonneg.2 hu) (neg_nonneg.2 n1.le), n5, i5, hu, n1]
   have b5e : ⟪x 5 - x 0, x 5 - x 0⟫ = ⟪x 5 - x 0, x 5 - x 1⟫ - ⟪x 5 - x 0, x 0 - x 1⟫ := by
     rw [← inner_sub_right]; congr 1; abel
   have b5f : ⟪x 5 - x 0, x 5 - x 1⟫ = Yf x 5 0 * ⟪x 5 - x 0, x 0 - x 1⟫ + Yf x 5 1 * ⟪x 5 - x 0, x 2 - x 1⟫ +
       Yf x 5 2 * ⟪x 5 - x 0, x 6 - x 1⟫ := by
     rw [hxY F 5]; simp only [inner_add_right, real_inner_smul_right]
   rw [b5e, b5f, iA, iB, hb2']
-  nlinarith [mul_pos hcpos (sub_pos.2 hu)]
+  linarith only [mul_pos hcpos (sub_pos.2 hu), hcpos, hu]
 
 private theorem d_eq2 (a b : Fin 7) (N : ℝ³) :
     ⟪x a - x b, N⟫ = ⟪x a - x 0, N⟫ - ⟪x b - x 0, N⟫ := by
@@ -266,7 +266,7 @@ private theorem eight {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain
     have hq1 : 0 < Yf x 3 1 := by rw [Wire60.yq F]; exact hq0
     have h1 := mul_nonneg hp.le hcap'
     have h2 := mul_nonneg hq1.le (sub_nonneg.2 r6)
-    have h3 : Yf x 3 1 * (⟪x 2 - x 0, x 5 - x 0⟫ - ⟪x 6 - x 0, x 5 - x 0⟫) = 0 := by nlinarith
+    have h3 : Yf x 3 1 * (⟪x 2 - x 0, x 5 - x 0⟫ - ⟪x 6 - x 0, x 5 - x 0⟫) = 0 := by linarith only [h2, h, e, h1]
     have := (mul_eq_zero.1 h3).resolve_left hq1.ne'
     linarith
   obtain ⟨a, b⟩ := eq_add hCR hr hb2 h6

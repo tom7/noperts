@@ -116,7 +116,8 @@ private theorem e10_f7 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) : 0 < ⟪F.N 7, 
   rw [F.zero 7 3 (by decide), F.zero 7 2 (by decide), F.zero 7 6 (by decide)] at e
   have h1 : F.f 7 (x 1) < 0 := F.neg 7 1 (by decide)
   have hm : oblX0 x 3 * (F.f 7 (x 0) - F.f 7 (x 1)) < 0 := by
-    nlinarith [mul_neg_of_neg_of_pos h1 (by linarith : (0 : ℝ) < oblX2 x 3 + oblX6 x 3 - 1)]
+    linarith only [mul_neg_of_neg_of_pos h1 (by linarith : (0 : ℝ) < oblX2 x 3 + oblX6 x 3 - 1),
+      hbc, e, h1]
   have := neg_of_mul_neg_right hm ha3.le
   rw [F.inner_sub]; linarith
 
@@ -130,7 +131,8 @@ private theorem e10_s4 (F : S0xFac 9 s0x_S24 x) (h8 : 0 ≤ ⟪F.N 8, x 1 - x 0�
   have h1 : F.f 8 (x 1) < 0 := F.neg 8 1 (by decide)
   have h2 : F.f 8 (x 2) < 0 := F.neg 8 2 (by decide)
   rw [F.inner_sub] at h8
-  nlinarith [mul_nonneg ha4.le h8, mul_pos hb4 (by linarith : (0 : ℝ) < -F.f 8 (x 2))]
+  nlinarith only [mul_nonneg ha4.le h8, mul_pos hb4 (by linarith : (0 : ℝ) < -F.f 8 (x 2)),
+    h2, e, ha4, h8, hb4, h1]
 
 /-- `235` not down along `x 1 - x 0` forces `b5 + c5 > 1`. -/
 private theorem e10_s5 (F : S0xFac 9 s0x_S24 x) (h6 : 0 ≤ ⟪F.N 6, x 1 - x 0⟫) : 1 < oblX2 x 5 + oblX6 x 5 := by
@@ -143,8 +145,9 @@ private theorem e10_s5 (F : S0xFac 9 s0x_S24 x) (h6 : 0 ≤ ⟪F.N 6, x 1 - x 0�
   have h6' : F.f 6 (x 6) < 0 := F.neg 6 6 (by decide)
   rw [F.inner_sub] at h6
   by_contra hc; push Not at hc
-  nlinarith [mul_nonneg ha5.le h6, mul_pos hc5 (by linarith : (0 : ℝ) < -F.f 6 (x 6)),
-    mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - (oblX2 x 5 + oblX6 x 5)) (by linarith : (0 : ℝ) ≤ -F.f 6 (x 1))]
+  linarith only [mul_nonneg ha5.le h6, mul_pos hc5 (by linarith : (0 : ℝ) < -F.f 6 (x 6)),
+    mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - (oblX2 x 5 + oblX6 x 5)) (by linarith : (0 : ℝ) ≤ -F.f 6 (x 1)),
+    h6', e, ha5, h6, hc5, hc, h1]
 
 /-- `235` not down along `x 1 - x 0` is lex-up in `E10View` (level 2: `3` on, `0` off). -/
 private theorem e10_f6up (F : S0xFac 9 s0x_S24 x) (h6 : 0 ≤ ⟪F.N 6, x 1 - x 0⟫) :
@@ -210,8 +213,9 @@ theorem lexAny_of_e10 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
   have e45 : ⟪x 4 - x 1, x 0 - x 1⟫ = ⟪x 5 - x 1, x 0 - x 1⟫ := by rw [y4, y5, hσ, hA]
   have h50 : G00 < ⟪x 5 - x 1, x 0 - x 1⟫ := by
     rw [y5, ← hA, hσ]
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ oblX0 x 4 - 1) hG.le, mul_pos (by linarith :
-      (0 : ℝ) < oblX2 x 4 + oblX6 x 4) hg]
+    linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ oblX0 x 4 - 1) hG.le,
+      mul_pos (by linarith :
+      (0 : ℝ) < oblX2 x 4 + oblX6 x 4) hg, h4, hb4, hc4, hG, hg]
   rw [e45] at e3
   have r21 : ⟪x 2, x 1 - x 0⟫ < ⟪x 1, x 1 - x 0⟫ := by
     have d : ⟪x 2, x 1 - x 0⟫ - ⟪x 1, x 1 - x 0⟫ = -g := by linear_combination (e10_sub 2 1) + y1 - y2
@@ -293,7 +297,8 @@ theorem k0g_l7_neg (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (h01 : ⟪x 0 - x 1,
   have e : ⟪x 0 - x 1, x 2 - x 3⟫ = ⟪x 0 - x 1, x 2 - x 1⟫ - ⟪x 3 - x 1, x 0 - x 1⟫ := by
     rw [real_inner_comm (x 0 - x 1) (x 3 - x 1), ← inner_sub_right]; congr 1; abel
   rw [e, y3]
-  nlinarith [mul_pos ha3 hG, mul_nonneg (by linarith : (0 : ℝ) ≤ oblX2 x 3 + oblX6 x 3 - 1) hg]
+  linarith only [mul_pos ha3 hG,
+    mul_nonneg (by linarith : (0 : ℝ) ≤ oblX2 x 3 + oblX6 x 3 - 1) hg, hbc, ha3, hG, hg]
 
 /-- What a residue point satisfies on `kJ = 0 ∩ S3` with the `0 / 1` tie after `E10View`: `g < 0`, or `g = 0`
 with `m > 0` and `6 ≤ 0 ≤ 2` along `d = x 2 - x 6` (i.e. `m ≤ q`, `m ≤ p`). -/

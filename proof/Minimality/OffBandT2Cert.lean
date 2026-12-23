@@ -66,12 +66,13 @@ private theorem gform_neg (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02
   obtain ⟨g0, g1, g2⟩ := diag_pos hpd
   have k : κ * gform G m < 0 := by
     simp only [gform]
-    nlinarith [mul_le_mul_of_nonneg_right c0 g0.le, mul_le_mul_of_nonneg_right c1 g1.le,
+    linarith only [mul_le_mul_of_nonneg_right c0 g0.le, mul_le_mul_of_nonneg_right c1 g1.le,
       mul_le_mul_of_nonneg_right c2 g2.le, mul_le_mul_of_nonpos_right c3 h01,
-      mul_le_mul_of_nonpos_right c4 h02, mul_le_mul_of_nonpos_right c5 h12]
+      mul_le_mul_of_nonpos_right c4 h02, mul_le_mul_of_nonpos_right c5 h12, hq, c0, g0, c1, g1, c2,
+      g2, c3, h01, c4, h02, c5, h12]
   by_contra h
   push Not at h
-  nlinarith [mul_nonneg hκ.le h]
+  linarith only [mul_nonneg hκ.le h, k, hκ, h]
 
 /-- One off-diagonal pair of Theorem D: `N_kl ≤ 0` or `N_kl² ≤ N_kk N_ll`. -/
 def PairOK (mkk mll mkl : ℝ) : Prop := 0 ≤ mkl ∨ mkl ^ 2 ≤ 4 * mkk * mll
@@ -90,7 +91,8 @@ private theorem pair_ok {x y z : ℝ} (hx : x ≤ 0) (hy : y ≤ 0) (h : PairOK 
       rw [mul_pow, Real.sq_sqrt (by linarith), Real.sq_sqrt (by linarith)]; ring
     by_contra hc
     push Not at hc
-    nlinarith [mul_self_lt_mul_self (by positivity : (0:ℝ) ≤ 2 * (Real.sqrt (-x) * Real.sqrt (-y))) hc]
+    nlinarith only [mul_self_lt_mul_self (by positivity : (0:ℝ) ≤ 2 * (Real.sqrt (-x) * Real.sqrt (-y))) hc,
+      h, e, hc]
 
 private theorem dualOK_neg (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0)
     (h12 : G 1 2 ≤ 0) (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w)
@@ -182,7 +184,7 @@ private theorem plane_z (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 :
     hpd _ (fun h => by have := congrFun h 0; simp at this; linarith)
   have hdzv : 0 ≤ dz * v := mul_nonneg hdz hv
   have hdxu : 0 < dx * u := by
-    by_contra h; push Not at h; nlinarith [mul_nonneg hp.le hdzv]
+    by_contra h; push Not at h; nlinarith only [mul_nonneg hp.le hdzv, hΔ, hp, hdzv, hW, h]
   have hdx : 0 < dx := by
     by_contra h; push Not at h; exact absurd hdxu (not_lt.mpr (mul_nonpos_of_nonpos_of_nonneg h hu))
   have hL : 0 ≤ (W ^ 2 * (dx * u) + p ^ 2 * (dz * v)) * pr G ![1, -1, 0] ![p, W, 0]
@@ -197,7 +199,7 @@ private theorem plane_z (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 :
       positivity) h01
   have r3 : p * W * (W + p) * dy * (u * G 0 2 + v * G 1 2) ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos (by positivity)
-      (by nlinarith [mul_nonpos_of_nonneg_of_nonpos hu h02, mul_nonpos_of_nonneg_of_nonpos hv h12])
+      (by linarith only [mul_nonpos_of_nonneg_of_nonpos hu h02, mul_nonpos_of_nonneg_of_nonpos hv h12, hu, h02, hv, h12])
   linarith
 
 /-- Cell A5 (`Γ46 ≤ 0`, `Δ5 > 0`): rows `A`, `L5`. -/
@@ -233,8 +235,8 @@ theorem cellA5_false (x : Sh) (hx : T2F x) (hs : ∀ i j, G i j = G j i) (h01 : 
   have hbe : 0 ≤ x.e * x.r - x.f * x.q + x.f - x.r := by
     simp only [gam] at hg
     by_contra h; push Not at h
-    nlinarith [mul_pos hx.hb hx.hf1,
-      mul_nonneg hx.hac (by linarith : 0 ≤ -(x.e * x.r - x.f * x.q + x.f - x.r))]
+    linarith only [mul_pos hx.hb hx.hf1,
+      mul_nonneg hx.hac (by linarith : 0 ≤ -(x.e * x.r - x.f * x.q + x.f - x.r)), hg, h]
   have eA : t2S x 0 = ![1, -1, 0] := by simp [t2S]
   have eA' : t2R x 0 = ![x.p, x.q + x.r - 1, 0] := by simp [t2R]
   have e5 : t2S x 5 = ![-(x.a - x.p), x.q - x.b, x.r - x.c] :=
@@ -245,7 +247,7 @@ theorem cellA5_false (x : Sh) (hx : T2F x) (hs : ∀ i j, G i j = G j i) (h01 : 
   rw [e5, e5'] at hL5
   refine plane_z hs h01 h02 h12 hpd hx.hp hx.hW (by linear_combination hΔ) hx.hf1.le hbe
     (by linarith [hx.hcr]) (by linarith [hx.hbq]) ?_ hA hL5
-  nlinarith [mul_nonneg hx.hr.le hx.hd5]
+  linarith only [mul_nonneg hx.hr.le hx.hd5]
 
 theorem cellA8_false (x : Sh) (hx : T2F x) (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0)
     (h02 : G 0 2 ≤ 0) (h12 : G 1 2 ≤ 0) (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w)

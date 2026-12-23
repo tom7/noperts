@@ -17,6 +17,8 @@ the number of parameters, the parameters, and a code for each literal, `2 i + (1
 set_option maxRecDepth 100000
 open Minimality.H08K.SAT Minimality.H08T.SAT Minimality.H16T.SAT Minimality.H08.SAT Minimality.H29.SAT
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08K.SAT
 
 /-- Names, chunk 0. -/

@@ -2,6 +2,7 @@ module
 
 public import MathlibSubset
 public import MinimalityExtra
+import Mathlib.LinearAlgebra.CrossProduct
 
 /-!
 # The HDN equation, single-view Farkas, and circle reduction

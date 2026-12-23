@@ -109,7 +109,8 @@ theorem vm_a4_pos (F : S0xFac 9 s0x_S24 x) : 0 < oblX0 x 4 := by
   have h0 : F.f 5 (x 0) < 0 := F.neg 5 0 (by decide)
   have h4 : F.f 5 (x 4) < 0 := F.neg 5 4 (by decide)
   by_contra hn
-  nlinarith [mul_nonneg (not_lt.1 hn |>.trans_eq rfl |> neg_nonneg.2) (neg_nonneg.2 h0.le)]
+  linarith only [mul_nonneg (not_lt.1 hn |>.trans_eq rfl |> neg_nonneg.2) (neg_nonneg.2 h0.le), e4,
+    h4, h0]
 
 theorem vm_a5_pos (F : S0xFac 9 s0x_S24 x) : 0 < oblX0 x 5 := by
   have e4 := fac_eval F 5 5
@@ -131,7 +132,7 @@ theorem vm_gamma_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   have hg : vmGa x = ⟪x 2 - x 4, x 6 - x 4⟫ / vmC x := rfl
   rw [← hg] at e
   by_contra hn
-  nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (neg_nonneg.2 h6.le)]
+  linarith only [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (neg_nonneg.2 h6.le), e, h2, h6]
 
 /-- `alpha_2 > 0` (facet 8). -/
 theorem vm_alpha_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
@@ -144,7 +145,7 @@ theorem vm_alpha_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   have hg : vmAl x = ⟪x 2 - x 4, x 0 - x 4⟫ / vmA x := rfl
   rw [← hg] at e
   by_contra hn
-  nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (neg_nonneg.2 h0.le)]
+  linarith only [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (neg_nonneg.2 h0.le), e, h2, h0]
 
 /-- (1) Bonus lemma (cell `6-7+` of `4:063` is empty on `Delta_K <= 0`, `t <= 1`): `n_{A,7} < 0`, i.e.
 `F.f 7 x0 < F.f 7 x4`. -/
@@ -168,7 +169,7 @@ theorem vm_bonus (F : S0xFac 9 s0x_S24 x)
     simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at h
     rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide)] at h
     simp only [sub_zero] at h
-    linarith
+    linarith only [h]
   -- beta = <x2-x4,e_B>/B
   set be := ⟪x 2 - x 4, x 3 - x 4⟫ / vmB x with hbe
   have e4' : F.f 4 (x 2) = be * F.f 4 (x 3) := by
@@ -177,14 +178,14 @@ theorem vm_bonus (F : S0xFac 9 s0x_S24 x)
   rw [F.inner_sub] at S
   have hS : F.f 4 (x 2) - F.f 4 (x 5) ≤ 0 := by
     have : oblX0 x 4 * (F.f 4 (x 2) - F.f 4 (x 5)) ≤ 0 := by
-      rw [S]; nlinarith [mul_nonneg (neg_nonneg.2 hDK) (neg_nonneg.2 f4x2.le)]
+      rw [S]; linarith only [mul_nonneg (neg_nonneg.2 hDK) (neg_nonneg.2 f4x2.le), hDK, f4x2]
     by_contra hn
-    nlinarith [mul_pos ha4 (not_le.1 hn)]
+    linarith only [mul_pos ha4 (not_le.1 hn), this, ha4]
   have hb1 : 1 ≤ t * be := by
     by_contra hn
     have := not_le.1 hn
-    nlinarith [mul_pos ht (neg_pos.2 f4x3)]
-  have hbe1 : 1 ≤ be := by nlinarith
+    nlinarith only [mul_pos ht (neg_pos.2 f4x3), hrel, ht, e4, hS, f4x3, hn]
+  have hbe1 : 1 ≤ be := by nlinarith only [ht1, hb1, ht]
   -- facet 7
   have e7 := vm_expand F hc hRA hdec 7 2
   rw [F.zero 7 2 (by decide), F.zero 7 3 (by decide), F.zero 7 6 (by decide)] at e7
@@ -194,8 +195,8 @@ theorem vm_bonus (F : S0xFac 9 s0x_S24 x)
   rw [← hal', ← hga', ← hbe] at e7
   by_contra hn
   have hn' := not_lt.1 hn
-  nlinarith [mul_nonneg hal.le (sub_nonneg.2 hn'), mul_pos hga (neg_pos.2 f7x4),
-    mul_nonneg (sub_nonneg.2 hbe1) (neg_pos.2 f7x4).le]
+  linarith only [mul_nonneg hal.le (sub_nonneg.2 hn'), mul_pos hga (neg_pos.2 f7x4),
+    mul_nonneg (sub_nonneg.2 hbe1) (neg_pos.2 f7x4).le, e7, hal, hn', hga, f7x4, hbe1]
 
 /-! ### The view `V_{-AC}`: facet signs -/
 
@@ -211,20 +212,20 @@ private theorem vm_neg_of (F : S0xFac 9 s0x_S24 x) {N : ℝ³}
   obtain ⟨hA, -, hC⟩ := vm_ABC_pos F
   have e := vm_pair_eq F N
   by_contra hn
-  nlinarith [mul_nonneg (not_lt.1 hn) (mul_pos hA hC).le]
+  linarith only [mul_nonneg (not_lt.1 hn) (mul_pos hA hC).le, h, e, hA, hC]
 
 private theorem vm_pos_of (F : S0xFac 9 s0x_S24 x) {N : ℝ³}
     (h : 0 < -(vmC x) * ⟪N, x 0 - x 4⟫ + vmLam x * vmA x * ⟪N, x 6 - x 4⟫) : 0 < ⟪N, vmU x⟫ := by
   obtain ⟨hA, -, hC⟩ := vm_ABC_pos F
   have e := vm_pair_eq F N
   by_contra hn
-  nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (mul_pos hA hC).le]
+  linarith only [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (mul_pos hA hC).le, h, e, hA, hC]
 
 private theorem vm_lamC (F : S0xFac 9 s0x_S24 x) (h4 : 1 < oblX0 x 4)
     (hl1 : vmLam x * vmA x < vmC x * (1 - 1 / oblX0 x 4)) : vmLam x * vmA x < vmC x := by
   obtain ⟨-, -, hC⟩ := vm_ABC_pos F
   have : 0 < 1 / oblX0 x 4 := by positivity
-  nlinarith [mul_pos hC this]
+  linarith only [mul_pos hC this, hl1, hC, this]
 
 theorem vm_f0 (F : S0xFac 9 s0x_S24 x) (h4 : 1 < oblX0 x 4) (hl0 : 0 < vmLam x)
     (hl1 : vmLam x * vmA x < vmC x * (1 - 1 / oblX0 x 4)) : ⟪F.N 0, vmU x⟫ < 0 := by
@@ -236,12 +237,13 @@ theorem vm_f0 (F : S0xFac 9 s0x_S24 x) (h4 : 1 < oblX0 x 4) (hl0 : 0 < vmLam x)
   have f6 : F.f 0 (x 6) < 0 := F.neg 0 6 (by decide)
   have f4 : F.f 0 (x 4) < 0 := F.neg 0 4 (by decide)
   have hc4 : 0 < oblX6 x 4 := by
-    by_contra hn; nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (neg_nonneg.2 f6.le)]
+    by_contra hn; linarith only [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (neg_nonneg.2 f6.le), e, f4, hn, f6]
   have ha : ⟪F.N 0, x 0 - x 4⟫ = -(F.f 0 (x 4)) := by rw [F.inner_sub, F.zero 0 0 (by decide)]; ring
   have hc : ⟪F.N 0, x 6 - x 4⟫ = F.f 0 (x 6) - F.f 0 (x 4) := F.inner_sub 0 6 4
   apply vm_neg_of F
   rw [ha, hc, c4]
-  nlinarith [mul_pos (mul_pos hc4 (sub_pos.2 hlC)) (neg_pos.2 f6), mul_pos (mul_pos hl0 hA) (neg_pos.2 f6)]
+  linarith only [mul_pos (mul_pos hc4 (sub_pos.2 hlC)) (neg_pos.2 f6),
+    mul_pos (mul_pos hl0 hA) (neg_pos.2 f6), hc4, hlC, f6, hl0, hA]
 
 private theorem vm_f1 (F : S0xFac 9 s0x_S24 x) (h4 : 1 < oblX0 x 4)
     (hl1 : vmLam x * vmA x < vmC x * (1 - 1 / oblX0 x 4)) : ⟪F.N 1, vmU x⟫ < 0 := by
@@ -252,7 +254,7 @@ private theorem vm_f1 (F : S0xFac 9 s0x_S24 x) (h4 : 1 < oblX0 x 4)
   have hc : ⟪F.N 1, x 6 - x 4⟫ = -(F.f 1 (x 4)) := by rw [F.inner_sub, F.zero 1 6 (by decide)]; ring
   apply vm_neg_of F
   rw [ha, hc]
-  nlinarith [mul_pos (sub_pos.2 hlC) (neg_pos.2 f4)]
+  linarith only [mul_pos (sub_pos.2 hlC) (neg_pos.2 f4), hlC, f4]
 
 private theorem vm_f2_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hDK : k0DK x ≤ 0) (hl0 : 0 < vmLam x) : ⟪F.N 2, vmU x⟫ < 0 := by
@@ -263,10 +265,12 @@ private theorem vm_f2_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - 
   have S := k0_S48_2 F hkJ
   have hcn : ⟪F.N 2, x 6 - x 4⟫ ≤ 0 := by
     by_contra hn
-    nlinarith [mul_pos (vm_a5_pos F) (not_le.1 hn), mul_nonneg (neg_nonneg.2 hDK) (neg_pos.2 f6).le]
+    linarith only [mul_pos (vm_a5_pos F) (not_le.1 hn),
+      mul_nonneg (neg_nonneg.2 hDK) (neg_pos.2 f6).le, S, hn, hDK, f6]
   apply vm_neg_of F
   rw [ha]
-  nlinarith [mul_pos hC (neg_pos.2 f4), mul_nonneg (mul_pos hl0 hA).le (neg_nonneg.2 hcn)]
+  linarith only [mul_pos hC (neg_pos.2 f4), mul_nonneg (mul_pos hl0 hA).le (neg_nonneg.2 hcn), hC,
+    f4, hl0, hA, hcn]
 
 
 private theorem vm_f3 (F : S0xFac 9 s0x_S24 x) (hl0 : 0 < vmLam x) : ⟪F.N 3, vmU x⟫ < 0 := by
@@ -277,7 +281,7 @@ private theorem vm_f3 (F : S0xFac 9 s0x_S24 x) (hl0 : 0 < vmLam x) : ⟪F.N 3, v
   have hc : ⟪F.N 3, x 6 - x 4⟫ = F.f 3 (x 6) := by rw [F.inner_sub, F.zero 3 4 (by decide)]; ring
   apply vm_neg_of F
   rw [ha, hc]
-  nlinarith [mul_pos (mul_pos hl0 hA) (neg_pos.2 f6)]
+  linarith only [mul_pos (mul_pos hl0 hA) (neg_pos.2 f6), hl0, hA, f6]
 
 private theorem vm_f5 (F : S0xFac 9 s0x_S24 x) (h4 : 1 < oblX0 x 4)
     (hl1 : vmLam x * vmA x < vmC x * (1 - 1 / oblX0 x 4)) : ⟪F.N 5, vmU x⟫ < 0 := by
@@ -307,7 +311,8 @@ private theorem vm_f6_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - 
   have S := k0_S48_6 F hkJ
   have hcn : ⟪F.N 6, x 6 - x 4⟫ ≤ 0 := by
     by_contra hn
-    nlinarith [mul_pos (vm_a5_pos F) (not_le.1 hn), mul_nonneg (neg_nonneg.2 hDK) (neg_pos.2 f6).le]
+    linarith only [mul_pos (vm_a5_pos F) (not_le.1 hn),
+      mul_nonneg (neg_nonneg.2 hDK) (neg_pos.2 f6).le, S, hn, hDK, f6]
   have hv := v4063_vec5 (x := x) hdec
   have e3 : ⟪F.N 6, x 3 - x 5⟫ = 0 := by
     rw [F.inner_sub, F.zero 6 3 (by decide), F.zero 6 5 (by decide)]; ring
@@ -323,19 +328,22 @@ private theorem vm_f6_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - 
     have : 0 ≤ s * ⟪F.N 6, x 0 - x 4⟫ := by
       rw [key]; exact mul_nonneg (sub_nonneg.2 ht1) (neg_nonneg.2 f0.le)
     by_contra hn
-    nlinarith [mul_pos hs (neg_pos.2 (not_le.1 hn))]
+    linarith only [mul_pos hs (neg_pos.2 (not_le.1 hn)), this, hs]
   apply vm_neg_of F
   rcases hstr with h1 | h1
   · have hgt : 0 < ⟪F.N 6, x 0 - x 4⟫ := by
       have : 0 < s * ⟪F.N 6, x 0 - x 4⟫ := by
         rw [key]; exact mul_pos (sub_pos.2 h1) (neg_pos.2 f0)
       by_contra hn
-      nlinarith [mul_nonneg hs.le (neg_nonneg.2 (not_lt.1 hn))]
-    nlinarith [mul_pos hC hgt, mul_nonneg (mul_pos hl0 hA).le (neg_nonneg.2 hcn)]
+      linarith only [mul_nonneg hs.le (neg_nonneg.2 (not_lt.1 hn)), this, hs]
+    linarith only [mul_pos hC hgt, mul_nonneg (mul_pos hl0 hA).le (neg_nonneg.2 hcn), hC, hgt, hl0,
+      hA, hcn]
   · have hcn' : ⟪F.N 6, x 6 - x 4⟫ < 0 := by
       by_contra hn
-      nlinarith [mul_nonneg (vm_a5_pos F).le (not_lt.1 hn), mul_pos (neg_pos.2 h1) (neg_pos.2 f6)]
-    nlinarith [mul_nonneg hC.le hge, mul_pos (mul_pos hl0 hA) (neg_pos.2 hcn')]
+      linarith only [mul_nonneg (vm_a5_pos F).le (not_lt.1 hn),
+        mul_pos (neg_pos.2 h1) (neg_pos.2 f6), S, hn, h1, f6]
+    linarith only [mul_nonneg hC.le hge, mul_pos (mul_pos hl0 hA) (neg_pos.2 hcn'), hC, hge, hl0,
+      hA, hcn']
 
 
 private theorem vm_f7 (F : S0xFac 9 s0x_S24 x) (hl0 : 0 < vmLam x)
@@ -346,7 +354,8 @@ private theorem vm_f7 (F : S0xFac 9 s0x_S24 x) (hl0 : 0 < vmLam x)
   have hc : ⟪F.N 7, x 6 - x 4⟫ = -(F.f 7 (x 4)) := by rw [F.inner_sub, F.zero 7 6 (by decide)]; ring
   apply vm_pos_of F
   rw [ha, hc]
-  nlinarith [mul_pos hC (sub_pos.2 h7), mul_pos (mul_pos hl0 hA) (neg_pos.2 f4)]
+  linarith only [mul_pos hC (sub_pos.2 h7), mul_pos (mul_pos hl0 hA) (neg_pos.2 f4), hC, h7, hl0,
+    hA, f4]
 
 theorem vm_f8 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 8, vmU x⟫ := by
   obtain ⟨hA, -, hC⟩ := vm_ABC_pos F

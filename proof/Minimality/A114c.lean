@@ -149,17 +149,18 @@ theorem J6_neg_114c (c : WCtx x F s t) (hV : ⟪F.N 3, x 6 - x 1⟫ = 0)
   have hBp := Bn_pos_114c F hV hVU
   have hdp : oblX0 x 3 ≤ oblX0 x 5 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos (sub_pos.2 hc) hk, mul_pos (sub_pos.2 hlt) hBp]
+    linarith only [mul_pos (sub_pos.2 hc) hk, mul_pos (sub_pos.2 hlt) hBp, hd, hc, hk, hlt, hBp]
   have hden : 0 < oblX0 x 5 * oblX6 x 3 - oblX0 x 3 * oblX6 x 5 := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hdp) hr0.le, mul_pos hp0 (sub_pos.2 hfr)]
+    linarith only [mul_nonneg (sub_nonneg.2 hdp) hr0.le, mul_pos hp0 (sub_pos.2 hfr), hdp, hr0,
+      hp0, hfr]
   have hnum : oblX0 x 5 * (1 - oblX2 x 3) - oblX0 x 3 * (1 - oblX2 x 5) < 0 := by
     have e := num21_114c F hV
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hk.le hc, mul_pos (sub_pos.2 hlt) (sub_pos.2 hB)]
+    linarith only [mul_nonneg hk.le hc, mul_pos (sub_pos.2 hlt) (sub_pos.2 hB), e, hk, hc, hlt, hB]
   have hc6 := n6B_pos_101l F
   have rel := n6C_rel_114c F
   by_contra hn; push Not at hn
-  nlinarith [mul_nonneg hden.le hn, mul_pos hc6 (neg_pos.2 hnum)]
+  linarith only [mul_nonneg hden.le hn, mul_pos hc6 (neg_pos.2 hnum), rel, hden, hn, hc6, hnum]
 
 /-- parallel case `e = q`: `d5 = p` -/
 theorem d5_eq_p_114c (F : S0xFac 9 s0x_S24 x) (hV : ⟪F.N 3, x 6 - x 1⟫ = 0)
@@ -415,7 +416,7 @@ theorem refl_guard_114c (c : W3 x F s t) (hV : A101.V3 x F = 0) (he : oblX2 x 5 
       refine hFr (Gen.freeAny_of_edgePlaneAny (ep3a_114c F hq1 hn4 hd5 heq hpq hA7 zg0 (by linarith)
         (by linarith) ?_ ?_))
       · rw [inner_sub_left] at hz63; linarith
-      · rw [inner_sub_left] at hz63E; nlinarith [mul_pos (sub_pos.2 hl1) hDD]
+      · rw [inner_sub_left] at hz63E; linarith only [mul_pos (sub_pos.2 hl1) hDD, hz63E, hl1, hDD]
     · have hQ' : WallEdges.lam x * (1 - WallEdges.lam x) < QQ x / DD x := not_le.1 hQa
       rw [lt_div_iff₀ hDD] at hQ'
       exact hFr (Gen.freeAny_of_edgePlaneAny (ep3b_114c F hq1 hn4 hd5 heq hpq hfr hA7 zg02

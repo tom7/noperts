@@ -68,22 +68,22 @@ private theorem view_aff {ap am cp cm tp tm lo mup mum : ℝ} (htp : 0 < tp) (ht
         -(-(am * tm) + tm * γ) < cm * (tm * α) ∧
         -(-(am * tm) + tm * γ) < mum * tm * (1 - tm * α)) := by
   have s2 : 0 < mup - (ap + am) - (mup * tp - cm) * lo := by linarith
-  have s6 : 0 < mum - (mum * tm + cm) * lo := by nlinarith
+  have s6 : 0 < mum - (mum * tm + cm) * lo := by linarith only [hl, s6']
   have s1 : 0 < mup * tp - am - (mup * tp - cm) * lo := by linarith
   have s4 : 0 < mum * tm + am - (mum * tm + cm) * lo := by linarith
   have hdp : 0 < mup * tp := mul_pos hmup htp
   have hdm : 0 < mum * tm := mul_pos hmum htm
-  have hlt : tp * lo < 1 := by nlinarith [mul_pos htm hlo0]
-  have hlt' : tm * lo < 1 := by nlinarith [mul_pos htp hlo0]
+  have hlt : tp * lo < 1 := by linarith only [mul_pos htm hlo0, hlo1, htm, hlo0]
+  have hlt' : tm * lo < 1 := by linarith only [mul_pos htp hlo0, hlo1, htp, hlo0]
   have s3 : 0 < mup * tp - tm * (mup * tp - cm) * lo := by
     rcases le_or_gt (mup * tp - cm) 0 with h | h
-    · nlinarith [mul_nonneg (neg_nonneg.2 h) (mul_pos htm hlo0).le]
-    · nlinarith [mul_pos h (sub_pos.2 hlt'), mul_pos hcm (sub_pos.2 hlt')]
+    · linarith only [mul_nonneg (neg_nonneg.2 h) (mul_pos htm hlo0).le, hdp, h, htm, hlo0]
+    · linarith only [mul_pos h (sub_pos.2 hlt'), mul_pos hcm (sub_pos.2 hlt'), hcm, h, hlt']
   have s5 : 0 < mum * tm + tp * (ap + am) - tp * (mum * tm + cm) * lo := by
     have e : (mum * tm + cm) * lo = (ap + am) + (mum * tm - cp) * lo := by linarith
     rcases le_or_gt (mum * tm - cp) 0 with h | h
-    · nlinarith [mul_nonneg (neg_nonneg.2 h) (mul_pos htp hlo0).le]
-    · nlinarith [mul_pos h (sub_pos.2 hlt), mul_pos hcp (sub_pos.2 hlt)]
+    · nlinarith only [mul_nonneg (neg_nonneg.2 h) (mul_pos htp hlo0).le, hdm, h, htp, hlo0, hl]
+    · nlinarith only [mul_pos h (sub_pos.2 hlt), mul_pos hcp (sub_pos.2 hlt), hcp, h, hlt, htp, hl]
   have key : ∀ (f : ℝ → ℝ) (A B : ℝ), (∀ ε, f ε = A + ε * B) → (0 < A ∨ (A = 0 ∧ 0 < B)) →
       ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < f ε := fun f A B hf h =>
     (eventually_pos_affine h).mono fun ε hε => by rw [hf ε]; exact hε
@@ -135,7 +135,7 @@ private theorem view_aff {ap am cp cm tp tm lo mup mum : ℝ} (htp : 0 < tp) (ht
       ((z1.and z2).and (z3.and z4))).and
       (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] (0 : ℝ)) |>.exists
   refine ⟨lo + ε, ((cp - cm) * (lo + ε) + am - ap) / 2, ⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩,
-    ⟨?_, ?_, ?_, ?_⟩⟩ <;> linarith
+    ⟨?_, ?_, ?_, ?_⟩⟩ <;> linarith only [a1, a2, a3, a4, b1, b2, b3, b4, c1, c2, c3, c4]
 
 /-- **27.59 (d)**: with `A1 < μ±` and the failures `c- ≥ h+ + t+ a-`, `c+ ≥ h- + t- a+` of families
 `A`, `A^Z`, a view `(α, γ)` puts `xa, m1+, m1-` into the open quad of `F2`. -/
@@ -152,38 +152,38 @@ theorem exists_view_F2 (hVp : S.A1 * S.tp < S.dp) (hVm : S.A1 * S.tm < S.dm)
   have hl : (S.cp + S.cm) * (S.A1 / S.A2) = S.ap + S.am := by
     rw [← hA2d, ← hA1d]; field_simp
   have hA2ge : S.A1 * (S.tp + S.tm) ≤ S.A2 := by
-    rw [hA2d, hA1d]; nlinarith
+    rw [hA2d, hA1d]; linarith only [hCm, hCp, e1, e2]
   have hlo1 : S.A1 / S.A2 * (S.tp + S.tm) ≤ 1 := by
     rw [div_mul_eq_mul_div, div_le_one hA2]; exact hA2ge
   have hmp : 0 < S.mup := div_pos S.dp_pos htp
   have hmm : 0 < S.mum := div_pos S.dm_pos htm
   have hδp : S.A1 < S.mup := by
     by_contra hc; push Not at hc
-    nlinarith [mul_le_mul_of_nonneg_right hc htp.le]
+    linarith only [mul_le_mul_of_nonneg_right hc htp.le, hVp, g1, hc, htp]
   have hδm : S.A1 < S.mum := by
     by_contra hc; push Not at hc
-    nlinarith [mul_le_mul_of_nonneg_right hc htm.le]
+    linarith only [mul_le_mul_of_nonneg_right hc htm.le, hVm, g2, hc, htm]
   have htlo : S.tp * (S.A1 / S.A2) < 1 := by
-    have : S.tp * S.A1 < S.A2 := by nlinarith
+    have : S.tp * S.A1 < S.A2 := by nlinarith only [hA2ge, htm, hA1]
     rw [mul_div_assoc', div_lt_one hA2]; exact this
   have htlo' : S.tm * (S.A1 / S.A2) < 1 := by
-    have : S.tm * S.A1 < S.A2 := by nlinarith
+    have : S.tm * S.A1 < S.A2 := by nlinarith only [hA2ge, htp, hA1]
     rw [mul_div_assoc', div_lt_one hA2]; exact this
   have s2' : (S.mup * S.tp - S.cm) * (S.A1 / S.A2) < S.mup - (S.ap + S.am) := by
-    have h1 : S.mup * S.tp - S.cm ≤ S.tp * (S.mup - S.A1) := by nlinarith
+    have h1 : S.mup * S.tp - S.cm ≤ S.tp * (S.mup - S.A1) := by nlinarith only [hCm, e1, htp, hA1d]
     have h2 : (S.mup * S.tp - S.cm) * (S.A1 / S.A2) ≤ S.tp * (S.mup - S.A1) * (S.A1 / S.A2) :=
       mul_le_mul_of_nonneg_right h1 hlo0.le
     have h3 : S.tp * (S.mup - S.A1) * (S.A1 / S.A2) < S.mup - S.A1 := by
       have := mul_lt_mul_of_pos_left htlo (sub_pos.2 hδp)
-      nlinarith
+      linarith only [this]
     linarith
   have s6' : (S.mum * S.tm - S.cp) * (S.A1 / S.A2) < S.mum - (S.ap + S.am) := by
-    have h1 : S.mum * S.tm - S.cp ≤ S.tm * (S.mum - S.A1) := by nlinarith
+    have h1 : S.mum * S.tm - S.cp ≤ S.tm * (S.mum - S.A1) := by nlinarith only [hCp, e2, htp, htp1, htm, hA1d]
     have h2 : (S.mum * S.tm - S.cp) * (S.A1 / S.A2) ≤ S.tm * (S.mum - S.A1) * (S.A1 / S.A2) :=
       mul_le_mul_of_nonneg_right h1 hlo0.le
     have h3 : S.tm * (S.mum - S.A1) * (S.A1 / S.A2) < S.mum - S.A1 := by
       have := mul_lt_mul_of_pos_left htlo' (sub_pos.2 hδm)
-      nlinarith
+      linarith only [this]
     linarith
   have F1 : S.mup < S.mup * S.tp + S.ap := by have := S.mup_lt; rwa [← g1] at this
   have F2 : S.mum < S.mum * S.tm + S.am := by have := S.mum_lt; rwa [← g2] at this
@@ -232,7 +232,7 @@ theorem cm_ge (hst : S.sm < S.tm)
     have h1 : S.tm * (S.km * (1 - S.tm)) < S.tm * (S.hp * S.sm * (1 - S.tm) +
         S.hm * (1 - S.tp * S.sm)) := by
       have a1 := mul_lt_mul_of_pos_right hc (sub_pos.2 htm1)
-      have a2 : 0 < S.hm * (S.tm - S.sm * S.tp) := mul_pos S.hm_pos (by nlinarith)
+      have a2 : 0 < S.hm * (S.tm - S.sm * S.tp) := mul_pos S.hm_pos (by nlinarith only [hst, htp, htm, htp1])
       nlinarith
     exact lt_of_mul_lt_mul_left h1 htm.le
   exact hk1

@@ -88,7 +88,7 @@ theorem e02_c_gt_one (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (h8 : 0 ≤ �
   have h1 : (p + q) * (c - 1) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith)
   have h2 : 0 < (a + b) * (r - 1) := mul_pos (by linarith) (by linarith)
   have h3 : 0 ≤ (a * q - b * p) * (f2 - f0) := mul_nonneg hD.le (by linarith)
-  nlinarith [mul_pos (neg_pos.2 hs) h2]
+  nlinarith only [mul_pos (neg_pos.2 hs) h2, key, h3, hs, h2, h1]
 
 end depth
 
@@ -137,7 +137,7 @@ theorem z6u_pos_of_row (hO : OB1 x) (hq : oblX2 x 3 ≤ 1)
   have hcs : 0 < Gm x 2 2 * (Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2) := by
     have := LC126Red.gm_quad F (Gm x 2 2) 0 (-Gm x 0 2) (by
       intro h; exact hY.ne' h.1)
-    nlinarith
+    linarith only [this]
   have hcs' : Gm x 0 2 ^ 2 < Gm x 0 0 * Gm x 2 2 := by
     have := (pos_iff_pos_of_mul_pos hcs).1 hY
     linarith
@@ -148,8 +148,8 @@ theorem z6u_pos_of_row (hO : OB1 x) (hq : oblX2 x 3 ≤ 1)
   have := WallU36.z6u_core (g := ⟪x 0 - x 1, x 0 - x 1⟫) (Y := ⟪x 6 - x 1, x 6 - x 1⟫)
     (j := -⟪x 0 - x 1, x 6 - x 1⟫) (k := -⟪x 2 - x 1, x 6 - x 1⟫) (p := oblX0 x 3) (q := oblX2 x 3)
     (r := oblX6 x 3) (w := omega3 x)
-    hY (by linarith [hO.2.1]) (by linarith [hO.2.2]) hp hq hw (by nlinarith) (by linarith)
-  nlinarith
+    hY (by linarith only [hO.2.1, hcs', hrow]) (by linarith only [hO.2.2, hcs', hrow]) hp hq hw (by linarith only [hcs', hrow]) (by linarith only [hcs', hrow])
+  linarith only [this]
 
 /-- **A628 Lemma 2** (identity): `b3 - b2 = p N.(A + w C) + (1 - q)(b6 - b2)` with `N = x5 - x0`, `A = x0 - x1`,
 `C = x6 - x1`, `b_k = N.(x_k - x0)`. -/

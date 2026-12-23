@@ -4,6 +4,7 @@ public import MathlibSubset
 public import Minimality.Type16Edge
 public import Minimality.Type16Edge2
 public import Minimality.Type21Limit
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 @[expose] public section
 

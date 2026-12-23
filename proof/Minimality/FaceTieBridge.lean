@@ -5,6 +5,8 @@ public import Minimality.EdgeTieBridge
 public import Minimality.Generic.PV.PVReal
 public import Minimality.ResidueRows
 public import Minimality.Type24OffOB1K0G1Face7
+import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 @[expose] public section
 

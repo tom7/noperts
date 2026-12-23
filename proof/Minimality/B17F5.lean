@@ -126,10 +126,10 @@ theorem rows_alg (a b c g k p q r w d e f : ℝ) (hp : 0 < p) (hr : 1 < r) (hq :
   have hQ : 0 ≤ r * (c - b) - (p + q - 1) * (b + w * c) := by
     rw [hQe]
     have h1 : 0 ≤ (1 - q) * (1 + w) * c := mul_nonneg (mul_nonneg (by linarith) (by linarith)) hc.le
-    have h2 : 0 ≤ (r + p + q - 1) * (-b) := mul_nonneg (by nlinarith) (by linarith)
+    have h2 : 0 ≤ (r + p + q - 1) * (-b) := mul_nonneg (by nlinarith only [hp, hwp, hw, hb]) (by linarith only [hp, hwp, hw, hb])
     linarith
   have hkk : 0 ≤ r * (1 + w) * (-k) := mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)
-  have hX : r * ((k - g) - (c - b)) ≤ p * (a - b - w * (c - b)) := by nlinarith
+  have hX : r * ((k - g) - (c - b)) ≤ p * (a - b - w * (c - b)) := by linarith only [hT, hQ, hkk]
   have hpD : 0 < p * (a - b - w * (c - b)) := mul_pos hp hD'
   have hY : 0 ≤ (r - 1) * (p * (a - b - w * (c - b)) - r * ((k - g) - (c - b))) :=
     mul_nonneg (by linarith) (by linarith)
@@ -141,7 +141,7 @@ theorem rows_alg (a b c g k p q r w d e f : ℝ) (hp : 0 < p) (hr : 1 < r) (hq :
       rw [e1]; linarith
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ r) hn]
+    linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ r) hn, hr, hrG, hn]
   · have hrG : r * (d * (b - a) + (e - 1) * (c - b) + f * (k - g)) < 0 := by
       have e1 : r * (d * (b - a) + (e - 1) * (c - b) + f * (k - g)) =
           -((r * d - p * f) * (a - b - w * (c - b))) - r * (w * d - e - f + 1) * (c - b)
@@ -154,7 +154,7 @@ theorem rows_alg (a b c g k p q r w d e f : ℝ) (hp : 0 < p) (hr : 1 < r) (hq :
       rw [e1]; linarith
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ r) hn]
+    linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ r) hn, hr, hrG, hn]
 
 /-- Affine functional of a facet in oblique coordinates at `x1`. -/
 theorem b17_frep (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v : Fin 7) :
@@ -181,7 +181,9 @@ theorem wd_pos (F : S0xFac 9 s0x_S24 x) :
     linear_combination (oblX0 x 3) * h5 - (oblX0 x 5) * h3 + (-(F.f 7 (x 1) * oblX0 x 5)) * hwp
   by_contra hn
   push Not at hn
-  nlinarith [mul_nonneg hp.le (neg_nonneg.2 hn), mul_pos hp (neg_pos.2 hu), mul_nonneg (mul_nonneg hp.le (neg_nonneg.2 hn)) (neg_nonneg.2 hu.le), mul_pos hp (neg_pos.2 h50)]
+  linarith only [mul_nonneg hp.le (neg_nonneg.2 hn), mul_pos hp (neg_pos.2 hu),
+    mul_nonneg (mul_nonneg hp.le (neg_nonneg.2 hn)) (neg_nonneg.2 hu.le),
+    mul_pos hp (neg_pos.2 h50), key, hp, hn, hu, h50]
 
 /-- `r d - p f > 0` (`n6` incidences). -/
 theorem rd_pf_pos (F : S0xFac 9 s0x_S24 x) :
@@ -203,7 +205,7 @@ theorem rd_pf_pos (F : S0xFac 9 s0x_S24 x) :
     mul_neg_of_neg_of_pos hu (mul_pos hp hWd)
   by_contra hn
   push Not at hn
-  nlinarith [mul_nonneg (neg_nonneg.2 hn) (neg_nonneg.2 hz.le)]
+  linarith only [mul_nonneg (neg_nonneg.2 hn) (neg_nonneg.2 hz.le), key, hneg, hn, hz]
 
 /-- **(47), strict.**  `z3 < z6` and `z5 < z2` at `E = x2 - x0` on the strict crown. -/
 theorem e_rows_strict (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 ≤ 1)

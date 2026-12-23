@@ -200,9 +200,9 @@ private theorem epm_rows (q p n : ℝ³) (y : Fin 7 → ℝ³) {c d P Q N Δ : �
   have h4d : 0 < 4 * d - 1 := by linarith
   have h1d : 0 < 1 - d := by
     by_contra h; push Not at h
-    have : P ≤ (2 * c + 1) * (2 * d - 1) * P := by nlinarith
+    have : P ≤ (2 * c + 1) * (2 * d - 1) * P := by nlinarith only [hrel, hQ0, h, hPQ, hdh, hL]
     linarith
-  have h34 : 0 < (3 - 4 * d) * P + Q := by nlinarith
+  have h34 : 0 < (3 - 4 * d) * P + Q := by nlinarith only [hPQ, hrel, hc, hQ0]
   have hΔ2 : 0 < Δ ^ 2 := by positivity
   set w0 := frv q p n (-(2 * P)) (P + Q) 0 with hw0
   set n0 := frv q p n 0 0 1 with hn0
@@ -384,7 +384,7 @@ private theorem dwm_frame (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : 
       rw [inner_add_left ((x 0 - x 1) - (x 4 - x 6)), inner_sub_left (x 0 - x 1) (x 4 - x 6), real_inner_smul_left,
         hτ, real_inner_comm (x 2 - x 6) (x 4 - x 6), hnq, hpq]; ring
     rw [k0, real_inner_smul_left, hvq] at h
-    nlinarith
+    nlinarith only [h, hQ]
   have h0 : (x 0 - x 1) + oblX2 x 4 • ((x 2 - x 1) + (x 6 - x 1)) = x 4 - x 6 := by
     have h : (x 0 - x 1) - (x 4 - x 6) + oblX2 x 4 • ((x 2 - x 1) + (x 6 - x 1)) = 0 := by
       rw [k0, c0, zero_smul]
@@ -397,7 +397,7 @@ private theorem dwm_frame (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : 
     have h : ⟪(x 3 - x 0) - (s * oblX2 x 4 + t * oblX2 x 5) • ((x 2 - x 1) + (x 6 - x 1)), x 2 - x 6⟫ = 0 := by
       rw [inner_sub_left (x 3 - x 0), real_inner_smul_left, hM, hpq]; ring
     rw [k3, real_inner_smul_left, hvq] at h
-    nlinarith
+    nlinarith only [h, hQ]
   have h3f : x 3 - x 0 = (s * oblX2 x 4 + t * oblX2 x 5) • ((x 2 - x 1) + (x 6 - x 1)) := by
     rw [← sub_eq_zero, k3, c3, zero_smul]
   have h3 : x 3 - x 1 = (x 4 - x 6) +
@@ -449,7 +449,7 @@ private theorem epm_cell (F : S0xFac 9 s0x_S24 x) {c d P Q : ℝ}
     have : (2 * c + 1) * (2 * d - 1) * P ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos (by linarith) h) hP0.le
     linarith
-  have h34 : 0 < (3 - 4 * d) * P + Q := by nlinarith
+  have h34 : 0 < (3 - 4 * d) * P + Q := by nlinarith only [hPQ, hrel, hc, hQ0]
   have hL : 0 < (4 * c + 1) * P - Q := by linarith only [mul_pos hc hP0, hPQ]
   have hV : ∀ (t : Fin 9) (ε : ℝ), ⟪F.N t, epW (x 2 - x 6) ((x 2 - x 1) + (x 6 - x 1)) (x 4 - x 6) P Q ε⟫ =
       epV0 F P Q t + ε * (F.f t (x 6) - F.f t (x 4)) := by

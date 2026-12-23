@@ -184,7 +184,7 @@ private theorem ib0_h65 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 :
     have := (mul_eq_zero.1 key).resolve_left hGG; linarith
   have hq : ⟪e, x 5 - x 3⟫ < 0 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos ht0 hE5, mul_nonneg hc (neg_nonneg.2 f4.le)]
+    nlinarith only [mul_pos ht0 hE5, mul_nonneg hc (neg_nonneg.2 f4.le), k2, hc, f4, f5, ht0, hE5]
   have : ⟪x 6 - x 5, e⟫ = -⟪x 3 - x 6, e⟫ - ⟪e, x 5 - x 3⟫ := by
     rw [real_inner_comm (x 5 - x 3) e, show x 6 - x 5 = -(x 3 - x 6) - (x 5 - x 3) by abel, inner_sub_left,
       inner_neg_left]
@@ -268,7 +268,8 @@ private theorem b2c_n0E (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) : 0 < ⟪F.N 0,
   rw [F.inner_sub 0 4 3]
   have h4 := F.neg 0 4 (by decide)
   have h5 := F.neg 0 5 (by decide)
-  nlinarith [mul_pos (sub_pos.2 hs) (neg_pos.2 h4), mul_pos ht (neg_pos.2 h5)]
+  linarith only [mul_pos (sub_pos.2 hs) (neg_pos.2 h4), mul_pos ht (neg_pos.2 h5), h3, hs, h4, ht,
+    h5]
 
 /-- So `012` is up or down in every T234 view `(b, x 4 - x 3, x 5 - x 6)` on `T234Br` (never edge-on at all
 levels). -/
@@ -307,7 +308,7 @@ private theorem b2c_kJ (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (h45 : ⟪x 4, 
   rw [hEu, hEv] at g1 g2
   rw [hEw] at g2
   have hd : det3 u v E ≠ 0 := by
-    intro h0; rw [h0] at g1; nlinarith [mul_pos hG hEE]
+    intro h0; rw [h0] at g1; linarith only [mul_pos hG hEE, g1, hG, hEE]
   have hw : det3 u v w = 0 := by
     have : det3 u v w * det3 u v E = 0 := by linarith
     exact (mul_eq_zero.1 this).resolve_right hd

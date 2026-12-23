@@ -36,7 +36,7 @@ private theorem yf_p52 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · exact h
   · exfalso
     have hpos := (Minimality.T24.M4.type24OfFac F).X6_pos (v := 5) (by decide)
-    linarith
+    linarith only [h2, h, hpos]
 
 /-! ### 0. `G6 / MO1` (`c1_025`, `c2_025`) and `0-2-6` triangle closer -/
 
@@ -147,7 +147,7 @@ public theorem g13_dual {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     linear_combination -(Yf x 5 2 * ev23 + Yf x 3 2 * h26)
   have h3_neg : Yf x 5 2 * (Yf x 3 0 + Yf x 3 1 - 1) -
       Yf x 3 2 * (Yf x 5 0 + Yf x 5 1 - 1) < 0 := by
-    nlinarith [mul_neg_of_pos_of_neg hf hk3]
+    nlinarith only [mul_neg_of_pos_of_neg hf hk3, hn2_3, hf, hk3, hk1]
   have ev24 : F.f 2 (x 4) - F.f 2 (x 1) =
       Yf x 4 0 * (F.f 2 (x 0) - F.f 2 (x 1)) + Yf x 4 1 * (F.f 2 (x 2) - F.f 2 (x 1)) +
         Yf x 4 2 * (F.f 2 (x 6) - F.f 2 (x 1)) := by
@@ -163,7 +163,7 @@ public theorem g13_dual {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     linear_combination -(Yf x 5 2 * ev24 + Yf x 4 2 * h26)
   have h4_neg : Yf x 5 2 * (Yf x 4 0 + Yf x 4 1 - 1) -
       Yf x 4 2 * (Yf x 5 0 + Yf x 5 1 - 1) < 0 := by
-    nlinarith [mul_neg_of_pos_of_neg hf hk4]
+    nlinarith only [mul_neg_of_pos_of_neg hf hk4, hn2_4, hf, hk4, hk1]
   have hM22_eq : M22_012 x = Gm x 0 0 * Gm x 1 1 - (-Gm x 0 1) ^ 2 := by
     rw [M22_012_eq]; ring
   have hid3 : Yf x 5 2 * H3_num x =
@@ -175,8 +175,8 @@ public theorem g13_dual {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         Yf x 4 2 * (Yf x 5 0 + Yf x 5 1 - 1)) + Yf x 4 2 * S5_num x := by
     dsimp only [H4_num, S5_num]; rw [hM22_eq]; ring
   have hM22' : 0 < M22_012 x := by rw [M22_012_eq]; exact hM22
-  have hH3 : H3_num x < 0 := by nlinarith [mul_neg_of_pos_of_neg hM22' h3_neg, mul_nonpos_of_nonneg_of_nonpos hr.le hs5]
-  have hH4 : H4_num x < 0 := by nlinarith [mul_neg_of_pos_of_neg hM22' h4_neg, mul_nonpos_of_nonneg_of_nonpos hc.le hs5]
+  have hH3 : H3_num x < 0 := by nlinarith only [mul_neg_of_pos_of_neg hM22' h3_neg, mul_nonpos_of_nonneg_of_nonpos hr.le hs5, hid3, hM22', h3_neg, hr, hs5, hf]
+  have hH4 : H4_num x < 0 := by nlinarith only [mul_neg_of_pos_of_neg hM22' h4_neg, mul_nonpos_of_nonneg_of_nonpos hc.le hs5, hid4, hM22', h4_neg, hc, hs5, hf]
   -- 0 < c1_025 x via n1_iff_alg identity
   have hg00 : 0 < Gm x 0 0 := by
     simpa [Gm, frameGram] using real_inner_self_pos.mpr

@@ -68,7 +68,7 @@ theorem lexAny_of_j64E4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     have e := M4.fac_eval F 5 4
     rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e
     rw [F.inner_sub 5 4 0, e]
-    nlinarith [F.neg 5 0 (by decide)]
+    nlinarith only [F.neg 5 0 (by decide), ha4]
   have k := fun (u : Fin 9) => congrArg (fun v => ⟪F.N u, v⟫) hdec
   have q6 : ⟪F.N 6, x 4 - x 0⟫ < 0 := by
     have h3 := k 6
@@ -76,9 +76,9 @@ theorem lexAny_of_j64E4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     rw [F.inner_sub 6 3 0, F.inner_sub 6 4 0, F.inner_sub 6 5 0, F.zero 6 3 (by decide),
       F.zero 6 5 (by decide)] at h3
     rw [F.inner_sub 6 4 0]
-    have : s * (F.f 6 (x 4) - F.f 6 (x 0)) < 0 := by nlinarith [F.neg 6 0 (by decide)]
+    have : s * (F.f 6 (x 4) - F.f 6 (x 0)) < 0 := by nlinarith only [F.neg 6 0 (by decide), h3, ht]
     by_contra hc; push Not at hc
-    nlinarith
+    nlinarith only [this, hs, hc]
   have q7 : ⟪F.N 7, x 4 - x 0⟫ < 0 := by
     have h3 := k 7
     simp only [inner_add_right, real_inner_smul_right] at h3
@@ -94,7 +94,7 @@ theorem lexAny_of_j64E4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     · exact Or.inl hc
     · refine Or.inr ⟨hc.symm, Or.inl ?_⟩
       rw [← hc, mul_zero, zero_add] at h3
-      nlinarith [F.neg 7 0 (by decide)]
+      nlinarith only [F.neg 7 0 (by decide), h3, ht]
   have q8 : 0 < ⟪F.N 8, x 4 - x 0⟫ := by
     rw [F.inner_sub 8 4 0, F.zero 8 4 (by decide)]; linarith [F.neg 8 0 (by decide)]
   -- the rim along e4
@@ -105,7 +105,8 @@ theorem lexAny_of_j64E4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     rw [d34, inner_add_left, real_inner_smul_left, real_inner_smul_left] at a34; exact a34
   have b45 : ⟪x 5 - x 0, x 4 - x 0⟫ < ⟪x 4 - x 0, x 4 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_le_mul_of_nonneg_left hc (by linarith : (0 : ℝ) ≤ t)]
+    nlinarith only [mul_le_mul_of_nonneg_left hc (by linarith : (0 : ℝ) ≤ t), ht, f34, hc, hs,
+      ha]
   have r06 : ⟪x 0, x 4 - x 0⟫ < ⟪x 6, x 4 - x 0⟫ := by
     have e : ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 6 - x 4, x 4 - x 0⟫ + ⟪x 4 - x 0, x 4 - x 0⟫ := by
       rw [← inner_add_left]; congr 1; abel
@@ -132,7 +133,7 @@ theorem lexAny_of_j64E4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     by_cases hb : ⟪x 5 - x 0, x 4 - x 0⟫ < 0
     · left; linarith
     · right; push Not at hb
-      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ t - 1) hb]
+      nlinarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ t - 1) hb, ht, e3, e5, hb, hs, ha]
   rcases le_or_gt 0 ⟪F.N 4, F.N 3⟫ with h43 | h43
   · rcases h43.lt_or_eq with h43 | h43
     · exact lexAny_of_view F ![.pair 4 0, .nrm 3 true, .nrm 4 true] 0 rimE4a UE4a DnE4a
@@ -224,7 +225,7 @@ private theorem j64_corner_out (F : S0xFac 9 s0x_S24 x) (hob : ⟪x 0 - x 4, x 3
   have P5 := F.neg 5 0 (by decide)
   have P0 := F.neg 0 6 (by decide)
   have o50 : oblX0 x 0 = 1 := by
-    have := ev5 0; field_simp at this ⊢; nlinarith
+    have := ev5 0; field_simp at this ⊢; nlinarith only [this, P5]
   have o56 : oblX0 x 6 = 0 := by
     have := ev5 6; rw [F.zero 5 6 (by decide)] at this
     rcases mul_eq_zero.mp this.symm with h | h
@@ -236,7 +237,7 @@ private theorem j64_corner_out (F : S0xFac 9 s0x_S24 x) (hob : ⟪x 0 - x 4, x 3
     · exact h
     · linarith
   have o66 : oblX6 x 6 = 1 := by
-    have := ev0 6; field_simp at this ⊢; nlinarith
+    have := ev0 6; field_simp at this ⊢; nlinarith only [this, P0]
   have o60 : oblX6 x 0 = 0 := by
     have := ev0 0; rw [F.zero 0 0 (by decide)] at this
     rcases mul_eq_zero.mp this.symm with h | h
@@ -263,9 +264,9 @@ private theorem j64_corner_out (F : S0xFac 9 s0x_S24 x) (hob : ⟪x 0 - x 4, x 3
     · linarith
     · linarith
   have c5 : 0 < oblX6 x 5 := by
-    have := F.neg 0 5 (by decide); rw [ev0 5] at this; nlinarith
+    have := F.neg 0 5 (by decide); rw [ev0 5] at this; nlinarith only [this, P0]
   have c4 : 1 < oblX6 x 4 := by
-    rw [E2] at c5; nlinarith
+    rw [E2] at c5; nlinarith only [c5, hm]
   -- the face decomposition in oblique coordinates
   have E3 : oblX0 x 3 - 1 = s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1) := by
     have h3 := congrArg (fun v => ⟪F.N 5, v⟫) hdec
@@ -290,8 +291,8 @@ private theorem j64_corner_out (F : S0xFac 9 s0x_S24 x) (hob : ⟪x 0 - x 4, x 3
     rw [E4, show oblX0 x 3 = 1 + s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1) by linarith, E2]
     linear_combination (t * (1 - oblX6 x 4)) * E1
   rw [id]
-  nlinarith [mul_pos (by linarith : (0 : ℝ) < oblX6 x 4) (by linarith : (0 : ℝ) < s - 1),
-    mul_pos ht0 (by linarith : (0 : ℝ) < oblX6 x 4 - oblX0 x 5)]
+  linarith only [mul_pos (by linarith : (0 : ℝ) < oblX6 x 4) (by linarith : (0 : ℝ) < s - 1),
+    mul_pos ht0 (by linarith : (0 : ℝ) < oblX6 x 4 - oblX0 x 5), c4, hs, ht0, ha5]
 
 end IJ64B
 

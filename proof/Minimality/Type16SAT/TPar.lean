@@ -28,6 +28,8 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16.SAT
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H16.SAT.shape
 namespace Minimality.H16T.SAT
 
 /-! ### The vectors of the tie view -/

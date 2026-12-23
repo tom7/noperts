@@ -2,6 +2,9 @@ module
 
 public import MathlibSubset
 public import MinimalityExtra
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # No passage with opposite inner and outer views

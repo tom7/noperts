@@ -92,7 +92,8 @@ private theorem k0_a2_gt1_of_c4 (F : S0xFac 9 s0x_S24 x)
   obtain ⟨-, v3, v4, -⟩ := k0ws_obl_vals hD a1 b1 c1 a2 b2 g p q hx1 hx2 hx5
   rw [v4, lt_div_iff₀ hF06] at hc4
   by_contra h; push Not at h
-  nlinarith [mul_nonneg pb1.le (sub_nonneg.2 h), mul_nonneg pb2.le (sub_nonneg.2 ha1)]
+  linarith only [mul_nonneg pb1.le (sub_nonneg.2 h), mul_nonneg pb2.le (sub_nonneg.2 ha1), hc4,
+    pb1, h, pb2, ha1]
 
 /-- Core: cone dispatch for every metric (r = 1 by TC2, else VBC5), given 1 ≤ a2 and the f0 condition. -/
 private theorem k0g1t_core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
@@ -120,7 +121,7 @@ private theorem k0g1t_core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   have hDKe := k0_mu_DK F hmu
   have hmu1 : 1 ≤ mu := by
     by_contra h; push Not at h
-    nlinarith [mul_pos (sub_pos.2 h) hB3]
+    linarith only [mul_pos (sub_pos.2 h) hB3, hDK, hDKe, h, hB3]
   have hA : ¬ K0CornA x := fun h => hcorner (Or.inl ⟨h3, Or.inl h⟩)
   have hg1' : 1 ≤ g := k0_g_ge1 F h3 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hq1 h4 hA
   have hf0 : 0 < ⟪F.N 0, x 6 - x 4⟫ ∧ ⟪F.N 0, k0vb_w x⟫ < 0 :=
@@ -139,7 +140,7 @@ private theorem k0g1t_core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
       have hne0 : k0DK x ≠ 0 := fun h => hS ⟨hs'', h⟩
       have hlt : k0DK x < 0 := lt_of_le_of_ne hDK hne0
       by_contra h; push Not at h
-      nlinarith [mul_nonneg (sub_nonneg.2 h) hB3.le]
+      linarith only [mul_nonneg (sub_nonneg.2 h) hB3.le, hDKe, hlt, h, hB3]
   have hW2' := hS2 hs2
   by_cases hr : vmC x / vmB x = vmBe x / vmGa x
   · obtain ⟨t0, t1, t5, t2, t6⟩ := k0_tcU_of_cone F hf0.1 hf0.2.le hE1 hW1.le hE5 hW5.le hE2 hW2
@@ -172,7 +173,7 @@ theorem k0G1_tie (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   have hDKe := k0_mu_DK F hmu
   have hmu1 : 1 ≤ mu := by
     by_contra h; push Not at h
-    nlinarith [mul_pos (sub_pos.2 h) hB3]
+    linarith only [mul_pos (sub_pos.2 h) hB3, hDK, hDKe, h, hB3]
   have hA : ¬ K0CornA x := fun h => hcorner (Or.inl ⟨h3, Or.inl h⟩)
   have hB : ¬ K0CornB x := fun h => hcorner (Or.inl ⟨h3, Or.inr (Or.inl h)⟩)
   have hg1' : 1 ≤ g := k0_g_ge1 F h3 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hq1 h4 hA

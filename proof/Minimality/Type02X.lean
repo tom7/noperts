@@ -41,7 +41,7 @@ private theorem Q6x_smul {z : ZMod 6 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q6x z)
 
 private theorem Q6x_shift {z : ZMod 6 → ℝ} (a : ℝ) (h : Q6x z) : Q6x fun i => z i + a := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
-  exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith⟩
+  exact ⟨by linarith only [h1, h2, h3, h4, h5], by linarith only [h1, h2, h3, h4, h5], by linarith only [h1, h2, h3, h4, h5], by linarith only [h1, h2, h3, h4, h5], by linarith only [h1, h2, h3, h4, h5]⟩
 
 private theorem Q6x_unimodal {z : ZMod 6 → ℝ} (hinj : Function.Injective z) (h : Q6x z) :
     IsCyclicUnimodal z := by
@@ -169,7 +169,7 @@ private theorem rect_data (hRect : F1Rect x) :
     rw [this]; exact sub_eq_zero.mpr h1)
   obtain ⟨c1, -, c3⟩ := this
   rw [F.inner_x0x5] at h2
-  refine ⟨by linarith, by linarith, by linarith⟩
+  refine ⟨by linarith only [c1, c3, h2], by linarith only [c1, c3, h2], by linarith only [c1, c3, h2]⟩
 
 include F in
 private theorem a22_gt (hr : gA12 x = gA11 x) : gA11 x < gA22 x := by
@@ -211,15 +211,15 @@ private theorem X1_Q (a a22 g t k sm δ : ℝ) (ha : 0 < a) (ht : 0 < t) (ht1 : 
   refine Q6x_eventually (z := fun i => Gf a a a22 g (cX1 t k sm i) ⟨-t, 0, -(k * t)⟩)
     (w := fun i => Gf a a a22 g (cX1 t k sm i) ⟨-1, 1, k * δ⟩) ?_ ?_ ?_ ?_ ?_
   · right; simp only [cX1, sext_4, sext_5, Gf]
-    exact ⟨by ring, by nlinarith⟩
+    exact ⟨by ring, by nlinarith only [p4, ht, hd]⟩
   · right; simp only [cX1, sext_0, sext_5, Gf]
-    exact ⟨by linear_combination (-t) * hmet, by nlinarith⟩
+    exact ⟨by linear_combination (-t) * hmet, by nlinarith only [hd, hm3, p3, ht]⟩
   · left; simp only [cX1, sext_0, sext_1, Gf]
-    nlinarith
+    linarith only [hm2, p1]
   · left; simp only [cX1, sext_1, sext_2, Gf]
-    nlinarith
+    nlinarith only [hm2, p2, ht, hmet]
   · left; simp only [cX1, sext_1, sext_3, Gf]
-    nlinarith
+    linarith only [hm2, p2]
 
 namespace Frame02
 variable {x : Fin 7 → ℝ³} (F : Frame02 x)
@@ -373,11 +373,11 @@ private theorem X2_real (a g tp tm hp hm : ℝ) (ha : 0 < a) (hg : 0 < g) (htp :
     pow_lt_pow_left₀ hob (by positivity) two_ne_zero
   have hs : tp + tm < 1 := by
     by_contra hcon
-    have h1 : (1 - tp) * (1 - tm) ≤ tp * tm := by nlinarith [not_lt.1 hcon]
+    have h1 : (1 - tp) * (1 - tm) ≤ tp * tm := by linarith only [not_lt.1 hcon, hcon]
     have h2 : a ^ 2 * (tp * tm) * ((1 - tp) * (1 - tm)) ≤ a ^ 2 * (tp * tm) * (tp * tm) :=
       mul_le_mul_of_nonneg_left h1 (by positivity)
-    nlinarith
-  have hd : 0 < (1 - tp) * (1 - tm) - tp * tm := by nlinarith
+    linarith only [sq, hsq, h2]
+  have hd : 0 < (1 - tp) * (1 - tm) - tp * tm := by linarith only [hs]
   refine ⟨hs, ?_, ?_, ?_⟩
   · by_contra hcon
     have h := not_lt.1 hcon
@@ -388,7 +388,7 @@ private theorem X2_real (a g tp tm hp hm : ℝ) (ha : 0 < a) (hg : 0 < g) (htp :
     have e2 : g * (tm * hp) ^ 2 = tm ^ 2 * (a * tp * (1 - tp)) := by
       rw [← hP]; ring
     have h4 : a * tm * (1 - tp) * ((1 - tp) * (1 - tm) - tp * tm) ≤ 0 := by
-      rw [e1, e2] at h3; nlinarith [h3]
+      rw [e1, e2] at h3; linarith only [h3]
     have : 0 < a * tm * (1 - tp) * ((1 - tp) * (1 - tm) - tp * tm) := by positivity
     linarith
   · by_contra hcon
@@ -400,7 +400,7 @@ private theorem X2_real (a g tp tm hp hm : ℝ) (ha : 0 < a) (hg : 0 < g) (htp :
     have e2 : g * (tp * hm) ^ 2 = tp ^ 2 * (a * tm * (1 - tm)) := by
       rw [← hQ]; ring
     have h4 : a * tp * (1 - tm) * ((1 - tp) * (1 - tm) - tp * tm) ≤ 0 := by
-      rw [e1, e2] at h3; nlinarith [h3]
+      rw [e1, e2] at h3; linarith only [h3]
     have : 0 < a * tp * (1 - tm) * ((1 - tp) * (1 - tm) - tp * tm) := by positivity
     linarith
   · refine lt_of_pow_lt_pow_left₀ 2 (by positivity) ?_
@@ -438,7 +438,7 @@ private theorem X2_metric (hX : X2Set x) :
   generalize x 3 - x 2 = u at *
   simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, inner_neg_left,
     inner_smul_left, inner_smul_right, hue, heu, RCLike.conj_to_real] at hA hB
-  constructor <;> nlinarith [hA, hB]
+  constructor <;> linarith only [hA, hB]
 
 end Frame02
 
@@ -456,7 +456,7 @@ theorem right_X2_obtuse_pf (hr : gA12 x = gA11 x)
   obtain ⟨hP0, hQ0⟩ := F.X2_metric hX2
   rw [F.inner_x0x5] at hobt
   obtain ⟨hs, hq1, hq2, hD⟩ := X2_real (gA11 x) ⟪F.e, F.e⟫ F.S.tp F.S.tm F.S.hp F.S.hm ha hg htp htp1 htm
-    htm1 hhp hhm hP0 hQ0 (by nlinarith)
+    htm1 hhp hhm hP0 hQ0 (by linarith only [hobt])
   have e2 : F.S.kp = F.S.hp := by
     have := F.S.plane_up
     rw [← hA] at this
@@ -507,7 +507,7 @@ theorem right_X2_obtuse_pf (hr : gA12 x = gA11 x)
         simp [quad_0, quad_1, quad_2, quad_3, cX2, Gf] <;> ring
     rw [hz]
     have hlt : gA11 x * (1 - F.S.tp) * F.S.tm + ⟪F.e, F.e⟫ * F.S.hp * F.S.hm < gA11 x * (1 - F.S.tp) := by
-      nlinarith
+      linarith only [hD]
     exact robust_quad_of_nws (Or.inr (Or.inr (Or.inr hlt))) (Or.inl hlt)
 
 end Frame02
@@ -678,7 +678,7 @@ private theorem vel_xy (h12 : G.a12 = 0) (wx wy tx ty : ℝ) (p : C3) :
   have h2 : 0 < G.a22 := by
     have h := G.GG_self_pos ⟨0, 1, 0⟩ (Or.inr (Or.inl one_ne_zero))
     simpa [GG, Gf] using h
-  have hn : G.a11 * G.a22 - G.a12 ^ 2 ≠ 0 := by rw [h12]; nlinarith [mul_pos h1 h2]
+  have hn : G.a11 * G.a22 - G.a12 ^ 2 ≠ 0 := by rw [h12]; linarith only [mul_pos h1 h2, h1, h2]
   have hg := G.gg_pos
   constructor
   · simp only [velC, crossC, C3.add, h12]
@@ -707,16 +707,16 @@ theorem wedge_rupert (ρ : ℝ) (hρ : 0 < ρ) (hρ1 : ρ < 1) (h12 : G.a12 = 0)
     have hq : 0 < 1 + γ * ρ := by positivity
     refine ⟨min (G.a22 * ρ / 2) (G.a22 / (8 * (1 + γ * ρ))), lt_min (by positivity) (by positivity), ?_, ?_⟩
     · have := min_le_left (G.a22 * ρ / 2) (G.a22 / (8 * (1 + γ * ρ)))
-      nlinarith [mul_pos hb hρ]
+      nlinarith only [mul_pos hb hρ, this, hb, hρ]
     · have h1 := min_le_right (G.a22 * ρ / 2) (G.a22 / (8 * (1 + γ * ρ)))
       have h2 : min (G.a22 * ρ / 2) (G.a22 / (8 * (1 + γ * ρ))) * (1 + γ * ρ) ≤
           G.a22 / (8 * (1 + γ * ρ)) * (1 + γ * ρ) := mul_le_mul_of_nonneg_right h1 hq.le
       have h3 : G.a22 / (8 * (1 + γ * ρ)) * (1 + γ * ρ) = G.a22 / 8 := by field_simp
-      linarith
+      linarith only [hb, h2, h3]
   have hr : 0 < G.a11 / 4 := by positivity
   have hsb : 0 < G.a22 * ρ - s := by linarith
-  have hP : 0 < G.a22 - s := by nlinarith [mul_pos hb hρ1']
-  have hf5 : 0 < 1 * (G.a22 - s) + γ * (-G.a11 - ρ * s - G.a11 / 4) := by nlinarith [hγa, hs2]
+  have hP : 0 < G.a22 - s := by linarith only [mul_pos hb hρ1', hsb', hb, hρ1']
+  have hf5 : 0 < 1 * (G.a22 - s) + γ * (-G.a11 - ρ * s - G.a11 / 4) := by nlinarith only [hγa, hs2, hs0, hP]
   obtain ⟨ωc, hωc⟩ : ∃ ωc : C3, ωc = ⟨-(G.a22 * (-G.a11 - ρ * s - G.a11 / 4 - 2 * 1)) / G.kap,
       G.a11 * (G.a22 - s + γ) / G.kap, G.a11 * G.a22 / G.kap⟩ := ⟨_, rfl⟩
   have hv : ∀ p : C3, (G.velC ωc ⟨-γ, 2 * 1, 0⟩ p).x = (G.a22 - s + γ) * p.z - G.a22 * p.y + -γ ∧

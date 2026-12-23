@@ -204,28 +204,34 @@ private theorem k0s3_rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 -
   -- the six clauses
   have K2 : φ 0 < φ 5 ∨ φ 3 < φ 5 := by
     by_contra hc; push Not at hc; obtain ⟨c1, c2⟩ := hc
-    nlinarith [mul_le_mul_of_nonneg_left c1 (by linarith : (0 : ℝ) ≤ s + t - 1), mul_pos hs0 i45]
+    linarith only [mul_le_mul_of_nonneg_left c1 (by linarith : (0 : ℝ) ≤ s + t - 1),
+      mul_pos hs0 i45, hst, e3, c2, c1, hs0, i45]
   have W2 : φ 4 < φ 0 ∨ φ 4 < φ 3 := by
     by_contra hc; push Not at hc; obtain ⟨c1, c2⟩ := hc
-    nlinarith [mul_le_mul_of_nonneg_left c1 (by linarith : (0 : ℝ) ≤ s + t - 1), mul_pos ht0 i45]
+    linarith only [mul_le_mul_of_nonneg_left c1 (by linarith : (0 : ℝ) ≤ s + t - 1),
+      mul_pos ht0 i45, hst, e3, c2, c1, ht0, i45]
   have V1 : φ 5 < φ 0 ∨ φ 1 < φ 0 ∨ φ 1 < φ 2 := by
     by_contra hc; push Not at hc; obtain ⟨c1, c2, c3⟩ := hc
-    nlinarith [mul_nonneg hA1 (by linarith : (0 : ℝ) ≤ φ 1 - φ 0), mul_nonneg hσ.le (by linarith : (0 : ℝ) ≤ φ 1 - φ 2)]
+    linarith only [mul_nonneg hA1 (by linarith : (0 : ℝ) ≤ φ 1 - φ 0),
+      mul_nonneg hσ.le (by linarith : (0 : ℝ) ≤ φ 1 - φ 2), c2, c3, i5, c1, hA1, hσ]
   have V2 : φ 0 < φ 4 ∨ φ 0 < φ 1 ∨ φ 6 < φ 1 := by
     by_contra hc; push Not at hc; obtain ⟨c1, c2, c3⟩ := hc
-    nlinarith [mul_nonneg hA1 (by linarith : (0 : ℝ) ≤ φ 0 - φ 1), mul_nonneg hσ.le (by linarith : (0 : ℝ) ≤ φ 6 - φ 1)]
+    linarith only [mul_nonneg hA1 (by linarith : (0 : ℝ) ≤ φ 0 - φ 1),
+      mul_nonneg hσ.le (by linarith : (0 : ℝ) ≤ φ 6 - φ 1), c2, c3, i4, c1, hA1, hσ]
   have K1 : φ 0 < φ 3 ∨ φ 0 < φ 1 ∨ φ 6 < φ 1 := by
     by_contra hc; push Not at hc; obtain ⟨c1, c2, c3⟩ := hc
     have e : φ 3 - φ 0 = (s + t) * (φ 4 - φ 0) + t * (φ 5 - φ 4) := by linear_combination e3
-    nlinarith [mul_pos ht0 i45, mul_pos (by linarith : (0 : ℝ) < s + t) i4,
+    linarith only [mul_pos ht0 i45, mul_pos (by linarith : (0 : ℝ) < s + t) i4,
       mul_nonneg (mul_nonneg hst0 hA1) (by linarith : (0 : ℝ) ≤ φ 0 - φ 1),
-      mul_nonneg (mul_nonneg hst0 hσ.le) (by linarith : (0 : ℝ) ≤ φ 6 - φ 1)]
+      mul_nonneg (mul_nonneg hst0 hσ.le) (by linarith : (0 : ℝ) ≤ φ 6 - φ 1), hs0, ht0, e3, c1,
+      i45, i4, hst0, hA1, c2, hσ, c3]
   have W1 : φ 3 < φ 0 ∨ φ 1 < φ 0 ∨ φ 1 < φ 2 := by
     by_contra hc; push Not at hc; obtain ⟨c1, c2, c3⟩ := hc
     have e : φ 3 - φ 0 = (s + t) * (φ 5 - φ 0) - s * (φ 5 - φ 4) := by linear_combination e3
-    nlinarith [mul_pos hs0 i45, mul_pos (by linarith : (0 : ℝ) < s + t) (neg_pos.2 i5),
+    linarith only [mul_pos hs0 i45, mul_pos (by linarith : (0 : ℝ) < s + t) (neg_pos.2 i5),
       mul_nonneg (mul_nonneg hst0 hA1) (by linarith : (0 : ℝ) ≤ φ 1 - φ 0),
-      mul_nonneg (mul_nonneg hst0 hσ.le) (by linarith : (0 : ℝ) ≤ φ 1 - φ 2)]
+      mul_nonneg (mul_nonneg hst0 hσ.le) (by linarith : (0 : ℝ) ≤ φ 1 - φ 2), hs0, ht0, e3, c1,
+      i45, i5, hst0, hA1, c2, hσ, c3]
   -- the lex links of both rims
   have hM : ∀ i j : ℕ, i < 5 → j < 5 → φ (rimMl.getD i 0) < φ (rimMl.getD j 0) →
       LexLt3 (e26Z F rimEB i) (e26Z F rimEB j) := by

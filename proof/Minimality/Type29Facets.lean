@@ -270,7 +270,7 @@ theorem IsCap29.nf29_core {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     (hx.ne (by decide))
   have ftDw := F.abc.neg (x 5) (by simp) (hx.ne (by decide)) (hx.ne (by decide))
     (hx.ne (by decide))
-  have gtD : 0 < a0 * b2 - a2 * b0 := by linarith [same_sign_neg rtD ftDy ftDw (by linarith [gtF5])]
+  have gtD : 0 < a0 * b2 - a2 * b0 := by linarith only [same_sign_neg rtD ftDy ftDw (by linarith [gtF5]), gtF5, rtD, ftDy, ftDw]
   have ktDG4 := facet_ratio F.ab'c (x 4) (x 1)
   have dtDG4y : det3 (x 3 - x 0) (x 4 - x 0) (x 2 - x 0) =
       (a0 * b2 - a2 * b0 - b0 * h2 + b2 * h0 + b0 - b2) * det3 E₁ E₂ E₃ := by
@@ -285,7 +285,7 @@ theorem IsCap29.nf29_core {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   have ftDG4w := F.ab'c.neg (x 1) (by simp) (hx.ne (by decide)) (hx.ne (by decide))
     (hx.ne (by decide))
   have gtDG4 : 0 < a0 * b2 - a2 * b0 + (b0 * (1 - h2) - b2 * (1 - h0)) :=
-      by linarith [same_sign_pos rtDG4 ftDG4y ftDG4w gtD]
+      by linarith only [same_sign_pos rtDG4 ftDG4y ftDG4w gtD, rtDG4, ftDG4y, ftDG4w, gtD]
   have ktDG5 := facet_ratio F.ab'c (x 5) (x 1)
   have dtDG5y : det3 (x 3 - x 0) (x 5 - x 0) (x 2 - x 0) =
       (a0 * b2 + a0 * h2 - a2 * b0 - a2 * h0 - a0 + a2) * det3 E₁ E₂ E₃ := by
@@ -300,7 +300,7 @@ theorem IsCap29.nf29_core {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   have ftDG5w := F.ab'c.neg (x 1) (by simp) (hx.ne (by decide)) (hx.ne (by decide))
     (hx.ne (by decide))
   have gtDG5 : 0 < a0 * b2 - a2 * b0 + (a2 * (1 - h0) - a0 * (1 - h2)) :=
-      by linarith [same_sign_pos rtDG5 ftDG5y ftDG5w gtD]
+      by linarith only [same_sign_pos rtDG5 ftDG5y ftDG5w gtD, rtDG5, ftDG5y, ftDG5w, gtD]
   have kt023 := facet_ratio F.ab'c (x 6) (x 1)
   have dt023y : det3 (x 3 - x 0) (x 6 - x 0) (x 2 - x 0) =
       (a0 * h2 * t - a2 * h0 * t - b0 * h2 * s + b2 * h0 * s + a0 * b2
@@ -315,7 +315,7 @@ theorem IsCap29.nf29_core {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   have ft023w := F.ab'c.neg (x 1) (by simp) (hx.ne (by decide)) (hx.ne (by decide))
     (hx.ne (by decide))
   have gt023 : 0 < a0 * b2 - a2 * b0 + s * (b0 * (1 - h2) - b2 * (1 - h0)) + t *
-      (a2 * (1 - h0) - a0 * (1 - h2)) := by linarith [same_sign_pos rt023 ft023y ft023w gtD]
+      (a2 * (1 - h0) - a0 * (1 - h2)) := by linarith only [same_sign_pos rt023 ft023y ft023w gtD, rt023, ft023y, ft023w, gtD]
   have ktE35 := facet_ratio F.ab'c' (x 2) (x 1)
   have dtE35y : det3 (x 3 - x 0) (x 2 - x 0) (x 5 - x 0) =
       (-a0 * b2 - a0 * h2 + a2 * b0 + a2 * h0 + a0 - a2) * det3 E₁ E₂ E₃ := by
@@ -330,7 +330,7 @@ theorem IsCap29.nf29_core {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   have ftE35w := F.ab'c'.neg (x 1) (by simp) (hx.ne (by decide)) (hx.ne (by decide))
     (hx.ne (by decide))
   have gtE35 : (b0 - 1 + h0) * a2 - a0 * b2 + a0 * (1 - h2) < 0 :=
-      by linarith [same_sign_neg rtE35 ftE35y ftE35w gta0]
+      by linarith only [same_sign_neg rtE35 ftE35y ftE35w gta0, gtDG5]
   have kt035 := facet_ratio F.ab'c' (x 6) (x 1)
   have dt035y : det3 (x 3 - x 0) (x 6 - x 0) (x 5 - x 0) =
       (-a0 * t + b0 * s + h0 * s + a0 - s) * det3 E₁ E₂ E₃ := by
@@ -344,7 +344,7 @@ theorem IsCap29.nf29_core {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   have ft035w := F.ab'c'.neg (x 1) (by simp) (hx.ne (by decide)) (hx.ne (by decide))
     (hx.ne (by decide))
   have gt035 : 0 < -((b0 - 1 + h0) * s - a0 * t + a0) :=
-      by linarith [same_sign_neg rt035 ft035y ft035w gta0]
+      by linarith only [same_sign_neg rt035 ft035y ft035w gta0, rt035, ft035y, ft035w, gta0]
   have ktE24 := facet_ratio F.a'b'c (x 0) (x 1)
   have dtE24y : det3 (x 3 - x 4) (x 0 - x 4) (x 2 - x 4) =
       (-a0 * b2 + a2 * b0 + b0 * h2 - b2 * h0 - b0 + b2) * det3 E₁ E₂ E₃ := by
@@ -359,7 +359,7 @@ theorem IsCap29.nf29_core {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   have ftE24w := F.a'b'c.neg (x 1) (by simp) (hx.ne (by decide)) (hx.ne (by decide))
     (hx.ne (by decide))
   have gtE24 : 0 < a0 * b2 + (1 - h2 - a2) * b0 - b2 * (1 - h0) :=
-      by linarith [same_sign_neg rtE24 ftE24y ftE24w gtb2]
+      by linarith only [same_sign_neg rtE24 ftE24y ftE24w gtb2, gtDG4]
   have kt234 := facet_ratio F.a'b'c (x 6) (x 1)
   have dt234y : det3 (x 3 - x 4) (x 6 - x 4) (x 2 - x 4) =
       (a2 * t - b2 * s + h2 * t + b2 - t) * det3 E₁ E₂ E₃ := by
@@ -373,7 +373,7 @@ theorem IsCap29.nf29_core {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   have ft234w := F.a'b'c.neg (x 1) (by simp) (hx.ne (by decide)) (hx.ne (by decide))
     (hx.ne (by decide))
   have gt234 : 0 < b2 * s + (1 - h2 - a2) * t - b2 :=
-      by linarith [same_sign_neg rt234 ft234y ft234w gtb2]
+      by linarith only [same_sign_neg rt234 ft234y ft234w gtb2, rt234, ft234y, ft234w, gtb2]
   exact ⟨rfl, ghh0, ghh2, gta0, gtb2, gt0, gt2, gtF4, gtF5, gtD, gtDG4, gtDG5, gtE35, gtE24, gts,
         gtt, gtst, gt023, gt035, gt234⟩
 

@@ -93,7 +93,7 @@ theorem K_nonneg' (hCR : CoreRestDomain x F s t) (hr : 1 < Yf x 3 2) (hq : Yf x 
   have key : (Yf x 3 2 * Yf x 5 0 - Yf x 3 0 * Yf x 5 2) * Kc F =
       Yf x 5 0 * (1 - Yf x 3 1) - Yf x 3 0 * (1 - Yf x 5 1) := by
     linear_combination Yf x 5 0 * e1 - Yf x 3 0 * e2
-  nlinarith [mul_neg_of_pos_of_neg hrd hK]
+  linarith only [mul_neg_of_pos_of_neg hrd hK, hm, key, hrd, hK]
 
 theorem L_lt_one : Lc F < 1 := by
   have h6 := c6_pos F
@@ -116,22 +116,23 @@ theorem q_lt1_t_ge1 (C : C2Asm.C2Ctx x F s t) (hq : Yf x 3 1 < 1) (ht1 : 1 ≤ t
   obtain ⟨e1, e2⟩ := Kc_eqs F
   have hrd := rd_pf_yf' F
   have hL1 := L_lt_one F
-  have hqe : Yf x 5 1 < Yf x 3 1 := by nlinarith [mul_pos hs hb]
+  have hqe : Yf x 5 1 < Yf x 3 1 := by nlinarith only [mul_pos hs hb, c1, hs, hb, ht1, he]
   have hL : 0 < Lc F := by
     have key : (Yf x 3 2 * Yf x 5 0 - Yf x 3 0 * Yf x 5 2) * Lc F =
         Yf x 3 2 * (1 - Yf x 5 1) - Yf x 5 2 * (1 - Yf x 3 1) := by
       linear_combination Yf x 3 2 * e2 - Yf x 5 2 * e1
     have h3 : 0 < Yf x 3 2 * (1 - Yf x 5 1) - Yf x 5 2 * (1 - Yf x 3 1) := by
       have hr0 : 0 < Yf x 3 2 := by linarith
-      nlinarith [mul_pos hr0 (sub_pos.2 hqe), mul_nonneg (sub_nonneg.2 hfr') (sub_pos.2 hq).le]
+      linarith only [mul_pos hr0 (sub_pos.2 hqe), mul_nonneg (sub_nonneg.2 hfr') (sub_pos.2 hq).le,
+        hr0, hqe, hfr', hq]
     by_contra hL0; push Not at hL0
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hrd.le hL0]
+    linarith only [mul_nonpos_of_nonneg_of_nonpos hrd.le hL0, key, h3, hrd, hL0]
   have n6 : s * ((Yf x 4 0 - 1) * Lc F + Yf x 4 1 + Yf x 4 2 * Kc F) = (1 - t) * (1 - Lc F) := by
     linear_combination e1 - t * e2 - Lc F * c0 - Kc F * c2 - c1
   have : 0 < s * ((Yf x 4 0 - 1) * Lc F + Yf x 4 1 + Yf x 4 2 * Kc F) := by
     apply mul_pos hs
-    nlinarith [mul_pos (sub_pos.2 ha) hL, mul_nonneg hc.le hK]
-  nlinarith [mul_nonneg (sub_nonneg.2 ht1) (sub_pos.2 hL1).le]
+    linarith only [mul_pos (sub_pos.2 ha) hL, mul_nonneg hc.le hK, hb, ha, hL, hc, hK]
+  linarith only [mul_nonneg (sub_nonneg.2 ht1) (sub_pos.2 hL1).le, n6, this, ht1, hL1]
 
 end common
 
@@ -162,7 +163,7 @@ theorem fend_of (C : C2Asm.C2Ctx x F s t) (hq1 : Yf x 3 1 = 1)
   obtain ⟨c0, c1, c2⟩ := coords_comb' F hCR
   obtain ⟨-, hb, -⟩ := yf_pos' F 4 (by decide)
   obtain ⟨-, he, -⟩ := yf_pos' F 5 (by decide)
-  have he1 : Yf x 5 1 < 1 := by nlinarith [mul_pos hs hb]
+  have he1 : Yf x 5 1 < 1 := by nlinarith only [mul_pos hs hb, hq1, c1, hs, hb, ht1, he]
   -- the tie-04 equality at the mirror (as in `A11.z6_lt_z2_e_q1'`)
   have hq : oblX2 x 3 = 1 := by rw [← (yf_obl F 3).2.1]; exact hq1
   have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
@@ -198,9 +199,9 @@ theorem fend_of (C : C2Asm.C2Ctx x F s t) (hq1 : Yf x 3 1 = 1)
       linear_combination Yf x 5 0 * e1 - Yf x 3 0 * e2
     rw [hq1] at key
     by_contra hK0; push Not at hK0
-    nlinarith [mul_nonneg hrd.le hK0, mul_pos hp (sub_pos.2 he1)]
+    linarith only [mul_nonneg hrd.le hK0, mul_pos hp (sub_pos.2 he1), key, hrd, hK0, hp, he1]
   refine ⟨hq1, ht1, he1, hNP, hK, ?_, hKL⟩
-  rw [hKL]; nlinarith [mul_pos hw (neg_pos.2 hK)]
+  rw [hKL]; linarith only [mul_pos hw (neg_pos.2 hK), hw, hK]
 
 end red
 

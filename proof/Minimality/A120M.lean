@@ -98,7 +98,7 @@ private theorem delta_lt_h : δ < h := by
   have h2 := S.hδ
   have hm := S.hmh
   have : δ * (d + e + f - 1) < h * (d + e + f - 1) := by
-    nlinarith [S.hf0, S.hp0]
+    nlinarith only [S.hf0, S.hp0, h1, h2, hm]
   exact lt_of_mul_lt_mul_right this hD.le
 
 /-- `p i < K`, `0 < q - p i` -/
@@ -108,7 +108,8 @@ private theorem pi_lt : p * i < q + r - 1 ∧ 0 < q - p * i := by
   have hW := S.hW
   have hA := S.hA
   have h1 : p * i * (1 + i) < (q + r - 1) * (1 + i) := by
-    linarith [mul_pos S.hp0 hW, mul_nonneg (sub_nonneg.2 S.hkj.le) hδ0.le, mul_pos (by linarith : (0:ℝ) < 1 + i) hδ0]
+    linarith only [mul_pos S.hp0 hW, mul_nonneg (sub_nonneg.2 S.hkj.le) hδ0.le,
+      mul_pos (by linarith : (0:ℝ) < 1 + i) hδ0, hi, hA, hW, hδ0]
   have h2 : p * i < q + r - 1 := lt_of_mul_lt_mul_right h1 (by linarith)
   exact ⟨h2, by linarith [S.hr1]⟩
 
@@ -137,7 +138,8 @@ private theorem shape120 : (p + h) * μ * r + h * (1 - q) < p * (p + m + h - 1) 
   have e1 := S.e1; have e2 := S.e2; have e3 := S.e3
   have hn : 0 < p + m + h := by linarith
   have k1 : (p + m + h) * (1 - a) < (m - (p + h) * μ) * c := by
-    linarith [mul_le_mul_of_nonneg_left cap1 (by linarith : 0 ≤ p + h)]
+    linarith only [mul_le_mul_of_nonneg_left cap1 (by linarith : 0 ≤ p + h), hp, hh, h5a,
+      cap1]
   have br1 : 0 < m - (p + h) * μ := by
     by_contra hc'
     push Not at hc'
@@ -159,7 +161,7 @@ private theorem shape120 : (p + h) * μ * r + h * (1 - q) < p * (p + m + h - 1) 
   have t5 : 0 ≤ (p + m) * (u0 + v0) * (t * e - 0) := by
     have : 0 ≤ t * e := (mul_pos ht he).le
     simpa using mul_nonneg (mul_nonneg (by linarith : 0 ≤ p + m) hν) this
-  have hq' : q = 1 + (m + h) - r := by linarith
+  have hq' : q = 1 + (m + h) - r := by linarith only [hmh]
   have t5' : 0 ≤ (p + m) * (u0 + v0) * (q - s * b) := by rw [← hte]; simpa using t5
   have id : p * (p + m + h - 1) - (p + h) * μ * r - h * (1 - q) =
       ((m - (p + h) * μ) * (r - t * f) + (h - (p + m) * (u0 + v0)) * (q - s * b) - (p + m + h) * (1 - p)) +
@@ -210,7 +212,7 @@ private theorem c0_facts (c0 : ℝ) (hc0 : c0 * (q - p * i) = r * k) :
   have hn : p + (q + r - 1) ≤ p + q := by linarith
   have h2 : (p + δ) * μ * r ≤ (p + h) * μ * r := by
     have : 0 ≤ μ * r := mul_nonneg hμ0 hr0.le
-    nlinarith
+    nlinarith only [hδh, this]
   have h3 : δ * (1 - q) ≤ h * (1 - q) := mul_le_mul_of_nonneg_right hδh.le (by linarith)
   have h4 : (p + δ) * ((p + q) * c0) ≤ (p + δ) * (μ * r) := mul_le_mul_of_nonneg_left h1 (by linarith)
   have h5 : (p + δ) * ((p + (q + r - 1)) * c0) ≤ (p + δ) * ((p + q) * c0) :=
@@ -225,7 +227,7 @@ private theorem c0_facts (c0 : ℝ) (hc0 : c0 * (q - p * i) = r * k) :
   have hnc := lt_of_mul_lt_mul_left h6 hp.le
   refine ⟨hc00, ?_, ?_, hnc⟩
   · by_contra hcc; push Not at hcc
-    nlinarith
+    nlinarith only [hq1, hr1, hnc, hcc, hK, hr0, hn1]
   · linarith [mul_nonneg hp.le (sub_nonneg.2 hr1.le), mul_nonneg hδ0.le (sub_nonneg.2 hq1), mul_pos hp hp]
 
 private theorem zF (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
@@ -258,7 +260,7 @@ private theorem shape4 (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw :
   have hp := S.hp0
   obtain ⟨X, hX⟩ : ∃ X, X = F - w := ⟨_, rfl⟩
   rw [← hX]
-  have hX0 : 0 < X := by rw [hX, hwz]; nlinarith
+  have hX0 : 0 < X := by rw [hX, hwz]; nlinarith only [hF0, hz1]
   have hDX : d + e + f - 1 = e * (1 + X) := by rw [hX]; linear_combination (-1) * hF + hw
   obtain ⟨lam, hlam⟩ : ∃ lam, lam * (y - k ^ 2) = (y + k) * i + (1 + k) * j :=
     ⟨((y + k) * i + (1 + k) * j) / (y - k ^ 2), div_mul_cancel₀ _ S.hY2.ne'⟩
@@ -297,7 +299,8 @@ private theorem pK (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w *
   obtain ⟨h4, -⟩ := shape4 S F z w hF hz hw
   obtain ⟨hF0, hz0, hz1, hw0, hwz⟩ := zF S F z w hF hz hw
   have := S.hi; have := S.hp0
-  linarith [mul_nonneg S.hp0.le S.hi, mul_pos S.hp0 hF0, mul_pos (by linarith [S.hmh, S.hm, S.hh] : (0:ℝ) < q + r - 1) hw0]
+  linarith only [mul_nonneg S.hp0.le S.hi, mul_pos S.hp0 hF0,
+    mul_pos (by linarith [S.hmh, S.hm, S.hh] : (0:ℝ) < q + r - 1) hw0, h4, hF0, hw0]
 
 set_option maxHeartbeats 4000000 in
 private theorem Zgt (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
@@ -455,7 +458,7 @@ theorem hPalpha (F z w u c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w
   have he := S.he0; have hp := S.hp0; have hi := S.hi; have hr0 := S.hr0
   obtain ⟨X, hX⟩ : ∃ X, X = F - w := ⟨_, rfl⟩
   rw [← hX] at hg1
-  have hX0 : 0 < X := by rw [hX, hwz]; nlinarith
+  have hX0 : 0 < X := by rw [hX, hwz]; nlinarith only [hF0, hz1]
   have hDX : d + e + f - 1 = e * (1 + X) := by rw [hX]; linear_combination (-1) * hF + hw
   obtain ⟨α, hα⟩ : ∃ α, α = 1 - u * (1 - z) := ⟨_, rfl⟩
   rw [← hα] at hαD ⊢
@@ -467,7 +470,7 @@ theorem hPalpha (F z w u c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w
     linear_combination hαD - α * hDX
   have hg2 : (1 + i) ^ 2 * α < g + i := by
     have := mul_lt_mul_of_pos_left hg1 hα0
-    nlinarith
+    nlinarith only [hαD, hg, hDX, hD, he, hg1, hi]
   have i5 := S.i5
   have hrk : r * (k - j) ≤ c0 * ((1 + i) * q - p * (g + i)) := by
     have e1 : k * ((1 + i) * q - p * (g + i)) - (q - p * i) * (k - j) = q * (i * k + j) - p * (g * k + i * j) := by
@@ -484,7 +487,9 @@ theorem hPalpha (F z w u c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w
   have hP1 : p * (g + i) + r * (k - j) ≤ (1 + i) * (q - (1 - c0) * ((1 - r) + δ)) := by
     have a1 : p * (g + i) ≤ (1 + i) * ((q + r - 1) - δ) := by linarith
     have a2 : 0 ≤ (1 + i) * q - p * (g + i) := by
-      linarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ0.le, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) (by linarith [S.hr1] : (0:ℝ) ≤ 1 - r)]
+      linarith only [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ0.le,
+        mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) (by linarith [S.hr1] : (0:ℝ) ≤ 1 - r),
+        hc00, hc01, hi, hA, h0, hδ0]
     have a3 := mul_le_mul_of_nonneg_left a1 (by linarith : (0:ℝ) ≤ 1 - c0)
     linarith
   have hk0 : 0 ≤ r * (k - j) := mul_nonneg hr0.le (sub_nonneg.2 S.hkj.le)

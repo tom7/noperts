@@ -72,9 +72,9 @@ private theorem w3c_of_tie_lt (H : Cvx a b h c e k s t) (ht1 : t < 1) (hs1 : s <
     have := H.hc; rw [hc] at this; exact pos_of_mul_pos_right this hs.le
   have hk1 : 1 < k := by
     by_contra hk1; push Not at hk1
-    nlinarith [mul_nonneg ha.le (sub_nonneg.2 hk1), mul_pos hh H.hc]
+    linarith only [mul_nonneg ha.le (sub_nonneg.2 hk1), mul_pos hh H.hc, hJ, ha, hk1, hh]
   subst hc he
-  have hd1 : 0 < 1 + m - k := by nlinarith [mul_pos hm (sub_pos.2 hs1)]
+  have hd1 : 0 < 1 + m - k := by linarith only [mul_pos hm (sub_pos.2 hs1), hg, hm, hs1]
   have hJ' := sub_pos.2 hJ
   refine ⟨hJ, hu1, ?_, ?_, ?_, ?_, hF0, ?_⟩
   · linarith
@@ -85,7 +85,7 @@ private theorem w3c_of_tie_lt (H : Cvx a b h c e k s t) (ht1 : t < 1) (hs1 : s <
     have := mul_pos (add_pos (mul_pos ha ht) (mul_pos hb hs)) hJ'
     linarith
   · -- `(1 + s m) (s k - L) = s k F1 + a k (1 - t) + s d (k a - h (1 + s m))`; for `d < 0`, `s k - L = k x0F8 - s h d`
-    have hX : 0 < k * a - h * (1 + s * m) := by nlinarith
+    have hX : 0 < k * a - h * (1 + s * m) := by linarith only [hah, hJ]
     rcases le_or_gt k m with hd | hd
     · have e1 : (1 + s * m) * (s * k - (s * (k * b + h * (t * m)) - (1 - t) * (k * a - h * (s * m)))) =
           s * k * ((1 + s * m) * (1 - b - h) + a * (k - t * m)) + a * k * (1 - t) + s * (m - k) * (k * a - h * (1 + s * m)) := by ring
@@ -163,7 +163,7 @@ private theorem wallS1J_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : Sta
       refine (edgeTieResid N hN hD).live.2.2.1 ⟨?_, ?_⟩
       · rw [← hY, QuadView.inner_N_Y L]
         refine mul_neg_of_pos_of_neg (stageG_D2pos N) ?_
-        simp [ffp]; nlinarith
+        simp [ffp]; linarith only [hJ, hah]
       · rw [← hY, QuadView.inner_N_Y L]
         refine mul_neg_of_pos_of_neg (stageG_D2pos N) ?_
         simp [ffp]; linarith

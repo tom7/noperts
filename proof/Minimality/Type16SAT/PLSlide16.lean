@@ -169,21 +169,22 @@ theorem isRupert_PL_slide_le (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.
   · rcases le_or_gt c 0 with hc | hc
     · -- `c ≤ 0`: the deep vertices beyond `x1`
       have P0 : 0 < -(c - ℓ) := by linarith
-      have P2 : 0 < -(N.a * c - ℓ) := by nlinarith
+      have P2 : 0 < -(N.a * c - ℓ) := by nlinarith only [hℓ, hb, hb1, ha, hc]
       have P4 : 0 < -(N.p * c - (1 - N.r) * ℓ) := by
         rcases hc0 with hr' | hc'
-        · nlinarith
+        · nlinarith only [hℓ, hr', hp, hc]
         · have hcc : ⟪x 0 - x 3, x 6 - x 3⟫ = c := by
             rw [v63, hsh 0 3, tA 0, tA 3]
             simp only [Matrix.cons_val]; ring
           have hcn : c < 0 := lt_of_le_of_ne hc (fun e => hc' (by rw [hcc, e]))
-          nlinarith [mul_pos hp (neg_pos.2 hcn), mul_nonneg (sub_nonneg.2 hr1) hℓ.le]
+          linarith only [mul_pos hp (neg_pos.2 hcn), mul_nonneg (sub_nonneg.2 hr1) hℓ.le, hp, hcn,
+            hr1, hℓ]
       left
       intro i hi; fin_cases i <;> simp [tA, tY] at hi ⊢ <;> pl_close
     · -- `0 < c`: the deep vertices before `x5`
       have M0 : 0 < ℓ + (c - ℓ) := by linarith
-      have M4 : 0 < ℓ + (N.p * c - (1 - N.r) * ℓ) := by nlinarith
-      have M2 : 0 < ℓ + (N.a * c - ℓ) := by nlinarith
+      have M4 : 0 < ℓ + (N.p * c - (1 - N.r) * ℓ) := by nlinarith only [nℓ, hr, hr1, hp, hc]
+      have M2 : 0 < ℓ + (N.a * c - ℓ) := by nlinarith only [ha, hc]
       right
       rw [inner_neg_neg, eℓ]
       intro i hi; fin_cases i <;> simp [tA, tY] at hi ⊢ <;> pl_close
@@ -230,7 +231,7 @@ theorem r_lt_one (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)
     lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 N.hD))
   by_contra hc
   push Not at hc
-  nlinarith [mul_nonneg (sub_nonneg.2 hc) hD2.le]
+  linarith only [mul_nonneg (sub_nonneg.2 hc) hD2.le, h, hc, hD2]
 
 /-- **`r = 1` on the wall.**  On `g = d = q = 1`, `C [0134] = (r - 1) D²`, so a zero `C * [0134]` gives `r = 1`. -/
 theorem r_eq_one (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)

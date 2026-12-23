@@ -1,28 +1,91 @@
 module
-
 public import Minimality.OctaTools
 public import Minimality.Type29SAT.Core
-
-@[expose] public section
-
+public import Minimality.SATTree
 /-!
-# Type 16 bridge, Sem (copy of Type29.SAT.Sem, J2a):  the real meaning of every variable, three valued schemas and their soundness
+# The sign-matrix SAT bridge, shared by the combinatorial types (1): data and semantics
 
-As L/B21Sem, but every entry is a three valued sign `S3` (no `Tm`, no `prod`, no `mux`) and no
-row needs a nonzero hypothesis on an atom.  `tpv` (the tope variable) is read off a parameter
-`Geo.tpv`, which the wiring sets to `TpSem` (B29Wit).  The tables are true only on the keys that
-the rows use (`UsedTri`, `UsedNl`, `UsedFup`), since a table cannot be true at every key.
+For several of the 7-vertex types the proof ends in a propositional core: a CNF over the signs of
+finitely many real numbers, refuted by a checked certificate.  The variables are the signs of
+
+* `det` of three differences of vertices (`V.br`, `V.lv`, `V.mv`),
+* `⟨N t, x p - x q⟩`, `det` of three facet normals, and mixed determinants (`V.fv`, `V.nv`, `V.kv`),
+* `⟨v e, v f⟩` for the views `v` (`V.tp`, `V.tq`): the 21 differences, then the cross products
+  `N s × N t` listed in `Shape.lines`.
+
+The files `SignSAT.Sem`, `Orient`, `Tables`, `Rows` prove, once for all types, that the clauses of such
+a core hold for every polytope of the type.  What distinguishes a type is only DATA, collected in the
+class `Shape`: the facets, the line views, the orientations of vertex triples in a facet, the diagonals
+of the quadrilaterals, and two route tables that say how each sign is found.
+
+How a type uses the bridge (see `Type21SAT.Shape` and `Type08SAT.Shape`):
+
+* its file `Shape.lean` defines `shape : Shape`, and proves the four check classes `ShapeOK`,
+  `OriTabOK`, `TabOK`, `LinesOK`, each field by one `decide +kernel`;
+* the same file proves `OriOK g` (the orientations hold) from the chirality of the type;
+* every other file of the type that needs the bridge says `attribute [local instance] shape`.
+
+`shape` is a LOCAL instance on purpose.  `rho g`, `rowOK3` and the rest find the shape by instance
+search, so a global instance would let a file that imports two types take the wrong one silently.
+With local instances such a file sees no shape unless it names one.
+
+This file: the class `Shape`, the real data `Geo`, the truth assignment `rho` read off the real data,
+and the clause schemas that hold for it (`row4`, `row3`, `cramer`, `line`, the gates, the
+alternations, and the lexicographic families).
 -/
 
+@[expose] public section
 set_option autoImplicit false
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
 open Classical
+namespace Minimality.SignSAT
+open Minimality.H29.SAT Minimality.SATTree
 
-open Minimality.H29.SAT
+/-- Route of one key of the triple table: how to find the sign of `det` of three differences. -/
+inductive Rt where
+  /-- linearly dependent: the determinant is identically 0 -/
+  | zc
+  /-- all three differences lie in the plane of the facet `T` -/
+  | zq (T : Nat)
+  /-- two of them, the edges `x` and `y`, lie in the plane of the facet `T`: orientation there times a facing -/
+  | fac (T x y o oi : Nat)
+  /-- `c` times the bracket of `p q r s`, with `p q r` on the facet `T` and `s` off it -/
+  | b4 (T p q r s : Nat) (c : Int)
+  /-- `c` times the atom `v` -/
+  | at (v : V) (c : Int)
+/-- Route of one key of the normal table: an atom, or a known sign from an edge `p q` of two of the facets. -/
+inductive Nr where
+  | atom
+  | rot (i p q r' s' : Nat)
 
-namespace Minimality.H16.SAT
+/-- The data of a combinatorial type with triangular and quadrilateral facets on the vertices `0..6`. -/
+class Shape where
+  /-- number of facets -/
+  nF : Nat
+  /-- vertex sets of the facets, increasing -/
+  faces : List (List Nat)
+  /-- line view number `i`, view `21 + i`, is `N s × N t` for the `i`-th pair `(s, t)` -/
+  lines : List (Nat × Nat)
+  /-- `((T, p, q, r), ±1)`, `p < q < r`: the sign of `det (x q - x p) (x r - x p) (N T)` -/
+  oriTab : List ((Nat × Nat × Nat × Nat) × Int)
+  /-- the keys of `oriTab`, in all orders, with orientation `1`, as bits (see `oriCode`) -/
+  oriPos : Nat
+  /-- the same for orientation `-1` -/
+  oriNeg : Nat
+  /-- `(T, a, b, c, d)`: the quad `T` has the diagonals `a b` and `c d`, `a < b`, `c < d` -/
+  quads : List (Nat × Nat × Nat × Nat × Nat)
+  /-- how to find the sign of the determinant of three differences -/
+  tri : KT Rt
+  /-- how to find the sign of the determinant of three normals -/
+  nl : KT Nr
+variable [Shape]
 
-/-- The real data: seven points and eight facet normals. -/
+/-- The number of views. -/
+def nV : Nat := 21 + Shape.lines.length
+
+/-- The real data: seven points and the facet normals. -/
 structure Geo where
   x : Nat → ℝ³
   N : Nat → ℝ³
@@ -39,17 +102,12 @@ def EA (e : Nat) : Nat := (edges.getD e (0, 0)).1
 def EB (e : Nat) : Nat := (edges.getD e (0, 0)).2
 /-- Index of the edge `a < b`. -/
 def EI (a b : Nat) : Nat := edges.idxOf (a, b)
-/-- The 15 pairs of facets without a common edge: the line views `21 .. 35` (type 16, facets A..H = 0..7
-of `V2.fIdx`; the encoder's `initLines` order). -/
-def lines : List (Nat × Nat) :=
-  [(0,4),(0,5),(0,6),(1,2),(1,4),(1,7),(2,3),(2,5),(2,6),(3,5),(3,6),(3,7),(4,5),(4,7),(6,7)]
-
 /-- The difference `x_a - x_b` of edge `e`. -/
 def Geo.dv (g : Geo) (e : Nat) : ℝ³ := g.x (EA e) - g.x (EB e)
 /-- View `e`: a difference, or the cross product of two facet normals. -/
 noncomputable def Geo.vv (g : Geo) (e : Nat) : ℝ³ :=
   if e < 21 then g.dv e else
-    cross (g.N (lines.getD (e - 21) (0, 0)).1) (g.N (lines.getD (e - 21) (0, 0)).2)
+    cross (g.N (Shape.lines.getD (e - 21) (0, 0)).1) (g.N (Shape.lines.getD (e - 21) (0, 0)).2)
 /-- Depth difference of points `a`, `b` at view `e`. -/
 noncomputable def Geo.z (g : Geo) (e a b : Nat) : ℝ := ⟪g.vv e, g.x a - g.x b⟫
 
@@ -294,5 +352,156 @@ theorem line_sound {T : Tab} {g : Geo} {ut un uf : Nat → Nat → Nat → Prop}
     have c0 : 0 < -(σ * D) / ⟪g.N a, g.N a⟫ := div_pos (by linarith) AA
     refine z4_sound (by simpa using sX.scale c0) sA sB (Sg3_zeroG g) ?_
     linear_combination (-1 : ℝ) * k2
+/-- Family 20: the three clauses of `y = a and b`, with `y = andL a b`.  Each holds. -/
+theorem gate_rows (g : Geo) (a b : Lit) :
+    Holds (rho g) [(andL a b).neg, a] ∧ Holds (rho g) [(andL a b).neg, b] ∧
+    Holds (rho g) [andL a b, a.neg, b.neg] := by
+  have e := evalL_andL (rho_proper g) (rho_gateOK g) a b
+  have n1 := evalL_neg (rho g) (andL a b)
+  have n2 := evalL_neg (rho g) a
+  have n3 := evalL_neg (rho g) b
+  unfold Holds
+  cases ha : evalL (rho g) a <;> cases hb : evalL (rho g) b <;> simp [e, n1, n2, n3, ha, hb]
 
-end Minimality.H16.SAT
+/-- Family 21: an atom is not both positive and negative. -/
+theorem sign_excl (g : Geo) (v : V) (hv : rho g v = decide (0 < g.atom v)) :
+    Holds (rho g) [(false, v), (false, V.ng v)] := by
+  by_cases h : 0 < g.atom v
+  · refine ⟨(false, V.ng v), by simp, ?_⟩
+    have : ¬ g.atom v < 0 := not_lt.mpr h.le
+    simp [evalL, rho, this]
+  · refine ⟨(false, v), by simp, ?_⟩
+    simp [evalL, hv, h]
+
+/-- Family 11: `tp e f` and `tq e f` are not both true. -/
+theorem texcl (g : Geo) (e f : Nat) : Holds (rho g) [(false, V.tp e f), (false, V.tq e f)] := by
+  by_cases h : 0 < ⟪g.vv e, g.vv f⟫
+  · refine ⟨(false, V.tq e f), by simp, ?_⟩
+    have : ¬ ⟪g.vv e, g.vv f⟫ < 0 := not_lt.mpr h.le
+    simp [evalL, rho, this]
+  · refine ⟨(false, V.tp e f), by simp, ?_⟩
+    simp [evalL, rho, h]
+
+/-- Family 15: `y` implies each of the four weak inequalities `geL`; `geL e a b` is the negation of the
+`< 0` literal of `ordS e a b`. -/
+theorem y_rows (g : Geo) (e p1 p2 q1 q2 : Nat) (hv : e < 21 → g.vv e ≠ 0)
+    (hd : ∀ a b, a < b → b < 7 → g.vv (EI a b) = g.x a - g.x b)
+    (h1 : p1 < 7) (h2 : p2 < 7) (h3 : q1 < 7) (h4 : q2 < 7)
+    (n1 : p1 ≠ q1) (n2 : p1 ≠ q2) (n3 : p2 ≠ q1) (n4 : p2 ≠ q2) :
+    ∀ (a b : Nat), ((a = p1 ∧ b = q1) ∨ (a = p1 ∧ b = q2) ∨ (a = p2 ∧ b = q1) ∨ (a = p2 ∧ b = q2)) →
+      Holds (rho g) [(false, V.yv e p1 p2 q1 q2), (ordS e a b).2.neg] := by
+  intro a b hab
+  have key : ∀ a b, a ≠ b → a < 7 → b < 7 → (0 ≤ g.z e a b ∨ ¬ (0 ≤ g.z e a b)) →
+      (0 ≤ g.z e a b → evalL (rho g) (ordS e a b).2.neg = true) := by
+    intro a b hne ha hb _ hz
+    have s := Sg3_ordS g e a b hv hne ha hb hd
+    rw [evalL_neg]
+    have : evalL (rho g) (ordS e a b).2 = false := by
+      rw [← Bool.not_eq_true]; intro c; exact absurd (s.2.mp c) (not_lt.mpr hz)
+    simp [this]
+  by_cases hy : rho g (V.yv e p1 p2 q1 q2) = true
+  · have hy' : g.yB e p1 p2 q1 q2 = true := hy
+    simp only [Geo.yB, decide_eq_true_eq] at hy'
+    obtain ⟨y1, y2, y3, y4⟩ := hy'
+    refine ⟨(ordS e a b).2.neg, by simp, ?_⟩
+    rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact key _ _ n1 h1 h3 (Or.inl y1) y1
+    · exact key _ _ n2 h1 h4 (Or.inl y2) y2
+    · exact key _ _ n3 h2 h3 (Or.inl y3) y3
+    · exact key _ _ n4 h2 h4 (Or.inl y4) y4
+  · refine ⟨(false, V.yv e p1 p2 q1 q2), by simp, ?_⟩
+    simp only [evalL, Bool.not_eq_true] at hy ⊢
+    simp [hy]
+
+/-- Family 16: `fail e c` implies one of its `y` variables (the clause `-v, y1, ..., yn`). -/
+theorem failbig (g : Geo) (e : Nat) (c : List Nat) :
+    Holds (rho g) ((false, V.fail e c) ::
+      (alts c).map fun t => (true, V.yv e t.1 t.2.1 t.2.2.1 t.2.2.2)) := by
+  by_cases h : rho g (V.fail e c) = true
+  · have h' : ((alts c).any fun t => g.yB e t.1 t.2.1 t.2.2.1 t.2.2.2) = true := h
+    obtain ⟨t, ht, hy⟩ := List.any_eq_true.mp h'
+    exact ⟨(true, V.yv e t.1 t.2.1 t.2.2.1 t.2.2.2), List.mem_cons_of_mem _ (List.mem_map.mpr ⟨t, ht, rfl⟩),
+      by simp [evalL, rho, hy]⟩
+  · refine ⟨(false, V.fail e c), by simp, ?_⟩
+    simp only [Bool.not_eq_true] at h
+    simp [evalL, h]
+
+/-! ### The lex families (23, 24, 27), used by the lex rules of core B -/
+
+/-- Three valued sign of `eps * (depth of p minus depth of q)` at view `d`. -/
+def ordE (d ep p q : Nat) : S3 := if ep = 1 then ordS d p q else negS (ordS d p q)
+
+/-- `ordE` tells the truth. -/
+private theorem Sg3_ordE (g : Geo) (d ep p q : Nat) (hv : d < 21 → g.vv d ≠ 0) (hab : p ≠ q) (hp : p < 7) (hq : q < 7)
+    (hd : ∀ a b, a < b → b < 7 → g.vv (EI a b) = g.x a - g.x b) :
+    Sg3 (rho g) (ordE d ep p q) (epR ep * g.z d p q) := by
+  have s := Sg3_ordS g d p q hv hab hp hq hd
+  unfold ordE epR
+  by_cases h : ep = 1
+  · simp only [h, ite_true, one_mul]; exact s
+  · simp only [h, ite_false]
+    have := s.neg
+    simpa using this
+
+/-- Family 23: the two clauses that force `ltl` when the depth of `p` is lex less than that of `q`. -/
+theorem ltl_rows (g : Geo) (e d ep p q : Nat) (hv : e < 21 → g.vv e ≠ 0) (hvd : d < 21 → g.vv d ≠ 0)
+    (hd : ∀ a b, a < b → b < 7 → g.vv (EI a b) = g.x a - g.x b)
+    (hp : p < 7) (hq : q < 7) (hpq : p ≠ q) :
+    Holds (rho g) [(ordS e p q).2.neg, (true, V.ltl e d ep p q)] ∧
+    Holds (rho g) [(ordS e p q).1, (ordS e p q).2, (ordE d ep p q).2.neg, (true, V.ltl e d ep p q)] := by
+  have sa := Sg3_ordS g e p q hv hpq hp hq hd
+  have sb := Sg3_ordE g d ep p q hvd hpq hp hq hd
+  have hl : ∀ h : g.lexLt e d ep p q, evalL (rho g) (true, V.ltl e d ep p q) = true := fun h => by
+    simp [evalL, rho, h]
+  constructor
+  · by_cases h : g.z e p q < 0
+    · exact ⟨_, by simp, hl (Or.inl h)⟩
+    · refine ⟨(ordS e p q).2.neg, by simp, ?_⟩
+      rw [evalL_neg]
+      have : evalL (rho g) (ordS e p q).2 = false := by
+        rw [← Bool.not_eq_true]; intro c; exact h (sa.2.mp c)
+      simp [this]
+  · by_cases h1 : 0 < g.z e p q
+    · exact ⟨(ordS e p q).1, by simp, sa.1.mpr h1⟩
+    · by_cases h2 : g.z e p q < 0
+      · exact ⟨_, by simp, hl (Or.inl h2)⟩
+      · have h0 : g.z e p q = 0 := le_antisymm (not_lt.mp h1) (not_lt.mp h2)
+        by_cases h3 : epR ep * g.z d p q < 0
+        · exact ⟨_, by simp, hl (Or.inr ⟨h0, h3⟩)⟩
+        · refine ⟨(ordE d ep p q).2.neg, by simp, ?_⟩
+          rw [evalL_neg]
+          have : evalL (rho g) (ordE d ep p q).2 = false := by
+            rw [← Bool.not_eq_true]; intro c; exact h3 (sb.2.mp c)
+          simp [this]
+
+/-- Family 24: `yl` implies that none of its four pairs is lex less-than. -/
+theorem yl_rows (g : Geo) (e d ep : Nat) (c : List Nat) (p1 p2 q1 q2 p q : Nat)
+    (h : (p = p1 ∨ p = p2) ∧ (q = q1 ∨ q = q2)) :
+    Holds (rho g) [(false, V.yl e d ep c p1 p2 q1 q2), (false, V.ltl e d ep p q)] := by
+  by_cases hy : rho g (V.yl e d ep c p1 p2 q1 q2) = true
+  · have hy' : g.yL e d ep p1 p2 q1 q2 = true := hy
+    simp only [Geo.yL, decide_eq_true_eq] at hy'
+    obtain ⟨y1, y2, y3, y4⟩ := hy'
+    refine ⟨(false, V.ltl e d ep p q), by simp, ?_⟩
+    have : ¬ g.lexLt e d ep p q := by
+      obtain ⟨hp, hq⟩ := h
+      rcases hp with rfl | rfl <;> rcases hq with rfl | rfl <;> assumption
+    simp [evalL, rho, this]
+  · refine ⟨(false, V.yl e d ep c p1 p2 q1 q2), by simp, ?_⟩
+    simp only [evalL, Bool.not_eq_true] at hy ⊢
+    simp [hy]
+
+/-- Family 27: `faill` implies one of its `yl` variables. -/
+theorem faill_rows (g : Geo) (e d ep : Nat) (c : List Nat) :
+    Holds (rho g) ((false, V.faill e d ep c) ::
+      (alts c).map fun t => (true, V.yl e d ep c t.1 t.2.1 t.2.2.1 t.2.2.2)) := by
+  by_cases h : rho g (V.faill e d ep c) = true
+  · have h' : ((alts c).any fun t => g.yL e d ep t.1 t.2.1 t.2.2.1 t.2.2.2) = true := h
+    obtain ⟨t, ht, hy⟩ := List.any_eq_true.mp h'
+    exact ⟨(true, V.yl e d ep c t.1 t.2.1 t.2.2.1 t.2.2.2), List.mem_cons_of_mem _ (List.mem_map.mpr ⟨t, ht, rfl⟩),
+      by simp [evalL, rho, hy]⟩
+  · refine ⟨(false, V.faill e d ep c), by simp, ?_⟩
+    simp only [Bool.not_eq_true] at h
+    simp [evalL, h]
+
+end Minimality.SignSAT

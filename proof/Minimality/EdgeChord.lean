@@ -405,9 +405,9 @@ private theorem isRupert_facets_edge_vertical_lt_chord (V Q1 Q2 : Finset ℝ³) 
     have := G2 p; rw [z2 p hp] at this
     exact (mul_eq_zero.mp this.symm).resolve_right m21.ne
   have hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p := fun p hp hq => by
-    have := n1 p hp hq; rw [G1] at this; nlinarith
+    have := n1 p hp hq; rw [G1] at this; nlinarith only [this, m12]
   have ha2' : ∀ p ∈ V, p ∉ Q2 → 0 < a p := fun p hp hq => by
-    have := n2 p hp hq; rw [G2] at this; nlinarith
+    have := n2 p hp hq; rw [G2] at this; nlinarith only [this, m21]
   have hinj : ∀ u ∈ ({v, w} : Finset ℝ³),
       Set.InjOn (fun p => (a p, b p)) ((V.erase u : Finset ℝ³) : Set ℝ³) := by
     intro u hu p hp q hq e
@@ -423,7 +423,7 @@ private theorem isRupert_facets_edge_vertical_lt_chord (V Q1 Q2 : Finset ℝ³) 
       · exact hq'.1 rfl
     obtain ⟨c0, c1⟩ := hxy p; obtain ⟨d0, d1⟩ := hxy q
     rw [e.1, e.2] at c0 c1
-    rcases hpar p hp'.2 q hq'.2 hpq hne with h | h <;> apply h <;> linarith
+    rcases hpar p hp'.2 q hq'.2 hpq hne with h | h <;> apply h <;> linarith only [c0, d0, c1, d1]
   have hinjv := hinj v (by simp)
   have hfar' : ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, a p' ≤ a p) → (∀ q' ∈ Q2, b q' ≤ b q) →
       p 2 ≠ q 2 := fun p hp q hq hpq h1 h2 =>

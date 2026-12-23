@@ -50,7 +50,7 @@ theorem a130p_f1 (F : S0xFac 9 s0x_S24 x) (hb3 : 1 < oblX2 x 3) : 0 < ⟪F.N 1, 
   rw [F.zero 1 1 (by decide), F.zero 1 0 (by decide), F.zero 1 6 (by decide)] at e
   rw [F.inner_sub 1 2 3]
   have f12 : F.f 1 (x 2) < 0 := F.neg 1 2 (by decide)
-  nlinarith [mul_pos (sub_pos.2 hb3) (neg_pos.2 f12)]
+  linarith only [mul_pos (sub_pos.2 hb3) (neg_pos.2 f12), e, hb3, f12]
 
 /-- Facet 4 at level 0: `beta2 > 1` gives `<N4, x2 - x3> < 0`. -/
 private theorem a130p_f4 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
@@ -60,7 +60,7 @@ private theorem a130p_f4 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 
   rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at e
   have f43 : F.f 4 (x 3) < 0 := F.neg 4 3 (by decide)
   rw [F.inner_sub 4 2 3]
-  nlinarith [mul_pos (sub_pos.2 hbe) (neg_pos.2 f43)]
+  linarith only [mul_pos (sub_pos.2 hbe) (neg_pos.2 f43), e, hbe, f43]
 
 /-- `gamma2 > 0` from facet 3 (vertices 0, 3, 4 on it; 2 and 6 off it). -/
 theorem a130p_gam (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
@@ -71,7 +71,7 @@ theorem a130p_gam (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, 
   have f36 : F.f 3 (x 6) < 0 := F.neg 3 6 (by decide)
   by_contra h
   push Not at h
-  nlinarith [mul_nonneg (neg_nonneg.2 h) (neg_nonneg.2 f36.le)]
+  linarith only [mul_nonneg (neg_nonneg.2 h) (neg_nonneg.2 f36.le), e, f32, h, f36]
 
 /-- Facet 7 at level 1 (`x4 - x0`): needs `alpha2 > 0`, `gamma2 > 0`, `beta2 > 1`. -/
 private theorem a130p_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
@@ -83,8 +83,9 @@ private theorem a130p_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 
   rw [F.inner_sub 7 4 0]
   by_contra h
   push Not at h
-  nlinarith [mul_nonneg hα.le (show (0:ℝ) ≤ F.f 7 (x 0) - F.f 7 (x 4) by linarith),
-    mul_pos (show (0:ℝ) < vmBe x + vmGa x - 1 by linarith) (show (0:ℝ) < -F.f 7 (x 4) by linarith)]
+  linarith only [mul_nonneg hα.le (show (0:ℝ) ≤ F.f 7 (x 0) - F.f 7 (x 4) by linarith),
+    mul_pos (show (0:ℝ) < vmBe x + vmGa x - 1 by linarith) (show (0:ℝ) < -F.f 7 (x 4) by linarith),
+    h, e, hα, hγ, hbe, f74]
 
 /-- Facet 6 as a whole-facet letter (levels `x2 - x3`, `x4 - x0`, `x3 - x4`); needs `t <= 1`. -/
 theorem a130p_lf6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht1 : t ≤ 1)
@@ -105,7 +106,8 @@ theorem a130p_lf6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht1 : t ≤
     rw [F.inner_sub 6 4 0] at *
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 ht1) (neg_nonneg.2 h6.le), mul_pos hs (neg_pos.2 h)]
+    linarith only [mul_nonneg (sub_nonneg.2 ht1) (neg_nonneg.2 h6.le), mul_pos hs (neg_pos.2 h),
+      e1, ht1, h6, hs, h]
   unfold LexPos3
   refine Or.inr ⟨ha, ?_⟩
   by_cases hb : 0 < ⟪F.N 6, x 4 - x 0⟫
@@ -167,7 +169,7 @@ private theorem a130p_z35 (F : S0xFac 9 s0x_S24 x) (hRA : ⟪x 0 - x 4, x 3 - x 
   have hp : 0 < (vmBe x - 1) * vmB x := mul_pos (by linarith) hB
   have hneg : ⟪x 3 - x 5, x 2 - x 3⟫ < 0 := by
     rw [hD, h5, hEBu, hEAu]
-    nlinarith [mul_nonneg (sub_nonneg.2 hinv) hp.le, hm]
+    linarith only [mul_nonneg (sub_nonneg.2 hinv) hp.le, hm, hinv, hp]
   rw [inner_sub_left] at hneg
   linarith
 
@@ -191,7 +193,8 @@ theorem a130_P23b (F : S0xFac 9 s0x_S24 x)
     have hw := (w_rel F hkJ hc hRA hdec ht0).1
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 h) hkt.le, mul_pos ha4 (show (0:ℝ) < s + t - 1 by linarith)]
+    linarith only [mul_nonneg (neg_nonneg.2 h) hkt.le,
+      mul_pos ha4 (show (0:ℝ) < s + t - 1 by linarith), hst, hw, h, hkt, ha4]
   have hγ := a130p_gam F hc hRA hdec
   have hf1 := a130p_f1 F hb3
   have hf4 := a130p_f4 F hc hRA hdec hbe

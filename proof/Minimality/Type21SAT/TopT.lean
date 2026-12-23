@@ -19,6 +19,8 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H21.SAT.shape
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 

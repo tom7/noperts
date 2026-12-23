@@ -367,7 +367,7 @@ private theorem r25z_fcv_X2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x
     rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
       try (first | exact absurd rfl hij | exact absurd (by decide) hp)
     all_goals simp only [r0, r1, r2, r3]
-    all_goals first | (intro h; linarith) | (intro h; exact h10 (by linarith)) | (intro h; exact h21 (by linarith))
+    all_goals first | (intro h; linarith only [e03, g23, h]) | (intro h; exact h10 (by linarith only [e03, g23, h])) | (intro h; exact h21 (by linarith only [e03, g23, h]))
   · rw [a01, r0, r1]
     filter_upwards [self_mem_nhdsWithin, r25z_ev_lt (w := (-1 : ℝ) • (x 3 - x 0)) g23,
       r25z_ev_ne (w := (-1 : ℝ) • (x 3 - x 0)) h21, r25z_ev_ne (w := (-1 : ℝ) • (x 3 - x 0)) h10]
@@ -376,7 +376,7 @@ private theorem r25z_fcv_X2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x
     have c0 : ⟪x 3, x 4 - x 5 + t • ((-1 : ℝ) • (x 3 - x 0))⟫ < ⟪x 0, x 4 - x 5 + t • ((-1 : ℝ) • (x 3 - x 0))⟫ := by
       have he : ⟪x 3, x 3 - x 0⟫ - ⟪x 0, x 3 - x 0⟫ = ⟪x 3 - x 0, x 3 - x 0⟫ := by rw [← inner_sub_left]
       simp only [inner_add_right, real_inner_smul_right]
-      nlinarith [mul_pos ht' hee]
+      nlinarith only [mul_pos ht' hee, e03, ht', hee, he]
     refine Or.inl (strictUnimodal_four_of_adj _ ?_ ?_ ?_)
     · intro i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp only [a01, a12, a23, a30, r0, r1, r2, r3]
@@ -453,7 +453,7 @@ private theorem r25z_fcv_X6 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x
     have c0 : ⟪x 0, x 4 - x 5 + t • ((1 : ℝ) • (x 3 - x 0))⟫ < ⟪x 3, x 4 - x 5 + t • ((1 : ℝ) • (x 3 - x 0))⟫ := by
       have he : ⟪x 3, x 3 - x 0⟫ - ⟪x 0, x 3 - x 0⟫ = ⟪x 3 - x 0, x 3 - x 0⟫ := by rw [← inner_sub_left]
       simp only [inner_add_right, real_inner_smul_right]
-      nlinarith [mul_pos ht' hee]
+      nlinarith only [mul_pos ht' hee, e03, ht', hee, he]
     refine Or.inl (strictUnimodal_four_of_adj _ ?_ ?_ ?_)
     · intro i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp only [a01, a12, a23, a30, r0, r1, r2, r3]
@@ -565,7 +565,7 @@ private theorem r25z_fcv_K32 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - 
     have c0 : ⟪x 0, x 4 - x 5 + t • ((1 : ℝ) • (x 3 - x 0))⟫ < ⟪x 3, x 4 - x 5 + t • ((1 : ℝ) • (x 3 - x 0))⟫ := by
       have he : ⟪x 3, x 3 - x 0⟫ - ⟪x 0, x 3 - x 0⟫ = ⟪x 3 - x 0, x 3 - x 0⟫ := by rw [← inner_sub_left]
       simp only [inner_add_right, real_inner_smul_right]
-      nlinarith [mul_pos ht' hee]
+      nlinarith only [mul_pos ht' hee, e03, ht', hee, he]
     refine Or.inl (r25z_strictUnimodal_three _ ?_ ?_ ?_)
     · simp only [r0, r1]; exact c0.ne
     · simp only [r1, r2]; exact c1.ne'
@@ -619,7 +619,7 @@ private theorem r25z_fcv_K36 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - 
     have c0 : ⟪x 0, x 4 - x 5 + t • ((1 : ℝ) • (x 3 - x 0))⟫ < ⟪x 3, x 4 - x 5 + t • ((1 : ℝ) • (x 3 - x 0))⟫ := by
       have he : ⟪x 3, x 3 - x 0⟫ - ⟪x 0, x 3 - x 0⟫ = ⟪x 3 - x 0, x 3 - x 0⟫ := by rw [← inner_sub_left]
       simp only [inner_add_right, real_inner_smul_right]
-      nlinarith [mul_pos ht' hee]
+      nlinarith only [mul_pos ht' hee, e03, ht', hee, he]
     refine Or.inl (r25z_strictUnimodal_three _ ?_ ?_ ?_)
     · simp only [r0, r1]; exact c0.ne
     · simp only [r1, r2]; exact c1.ne
@@ -752,22 +752,22 @@ private theorem r25z_alg2 {U Q s a1 b1 a2 b2 z0 z3 m z p1 p2 : ℝ} (hU : 0 < U)
   have hUQ : 0 < U * Q := mul_pos hU hQ
   have ha1 : 0 < a1 := by
     have : a1 * (Q * s * U) = -(b1 * U * z0) := by linear_combination -E1
-    have h2 : 0 < -(b1 * U * z0) := by nlinarith [mul_pos hb1 hU]
+    have h2 : 0 < -(b1 * U * z0) := by nlinarith only [mul_pos hb1 hU, hz0, hb1, hU]
     have h3 : 0 < Q * s * U := by positivity
     rw [← this] at h2; exact (mul_pos_iff_of_pos_right h3).mp h2
   have ha2 : a2 < 0 := by
     have : a2 * (Q * (1 - s) * U) = b2 * U * z3 := by linear_combination E2
-    have h2 : b2 * U * z3 < 0 := by nlinarith [mul_pos hb2 hU]
+    have h2 : b2 * U * z3 < 0 := by nlinarith only [mul_pos hb2 hU, hz3, hb2, hU]
     have h3 : 0 < Q * (1 - s) * U := mul_pos (mul_pos hQ (by linarith)) hU
-    rw [← this] at h2; by_contra hc; push Not at hc; nlinarith [mul_nonneg hc h3.le]
+    rw [← this] at h2; by_contra hc; push Not at hc; linarith only [mul_nonneg hc h3.le, h2, hc, h3]
   have hcomb : (a1 * b2 - a2 * b1) * U * z = U * Q * (a1 * p2 - a2 * p1) := by
     linear_combination a2 * I1 - a1 * I2
   have hL : U * Q * (a1 * p2 - a2 * p1) < 0 := by
-    have : a1 * p2 - a2 * p1 < 0 := by nlinarith
+    have : a1 * p2 - a2 * p1 < 0 := by nlinarith only [hp1, ha2, hp2, ha1]
     exact mul_neg_of_pos_of_neg hUQ this
-  have hk : 0 < (a1 * b2 - a2 * b1) * U := mul_pos (by nlinarith) hU
+  have hk : 0 < (a1 * b2 - a2 * b1) * U := mul_pos (by nlinarith only [hb1, ha2, hb2, ha1]) hU
   rw [← hcomb] at hL
-  by_contra hc; push Not at hc; nlinarith [mul_nonneg hk.le hc]
+  by_contra hc; push Not at hc; linarith only [mul_nonneg hk.le hc, hL, hk, hc]
 
 /-- **Every vertex off `046` and `346` is below `4` along `d`** [derived] (on `R25z`: `d` is a positive combination
 of the normals of `046` and `346`, which lie in the plane of `0345` by the `64` tie). -/
@@ -864,7 +864,7 @@ theorem r25z_faceChordView (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 
     have p7 := r25z_rimLetter F h4 h5 h25 h26 hv2 7 (by decide) (by decide) (by decide) hY.ne
     have h16 : ⟪x 1, x 4 - x 5⟫ < ⟪x 6, x 4 - x 5⟫ := by
       have := r25z_lt4 F h4 h5 h25 h26 1 (by decide) (by decide); linarith [offz_46 h4 h5]
-    exact r25z_fcv_X6 F h4 h5 h25 h26 hN0 hN1 (by nlinarith) (by nlinarith) h10 h16 hf
+    exact r25z_fcv_X6 F h4 h5 h25 h26 hN0 hN1 (by nlinarith only [p5, hY, p7]) (by nlinarith only [p5, hY, p7]) h10 h16 hf
   · have p7 := r25z_rimLetter F h4 h5 h25 h26 hv2 7 (by decide) (by decide) (by decide) hY.ne'
     exact r25z_fcv_K32 F h4 h5 h25 h26 hv2 hN0 ((mul_pos_iff_of_pos_left hY).mp p7)
   · have p7 := r25z_rimLetter F h4 h5 h25 h26 hv2 7 (by decide) (by decide) (by decide) hY.ne

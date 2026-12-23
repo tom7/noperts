@@ -2,6 +2,7 @@ module
 
 public import MathlibSubset
 public import MinimalityExtra
+public import Mathlib.LinearAlgebra.CrossProduct
 
 /-!
 # The Gram extension lemmas

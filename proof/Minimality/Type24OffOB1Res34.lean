@@ -69,9 +69,10 @@ private theorem j0w_Ddet_neg (F : S0xFac 9 s0x_S24 x) :
   have hT : Tc < 0 := by
     by_contra hh
     push Not at hh
-    nlinarith [mul_nonneg hh (neg_nonneg.2 P.le), mul_pos hb4 (neg_pos.2 Q)]
+    linarith only [mul_nonneg hh (neg_nonneg.2 P.le), mul_pos hb4 (neg_pos.2 Q), key, hh, P, hb4,
+      Q]
   have : 0 < det24 x ^ 2 := by positivity
-  nlinarith [mul_neg_of_neg_of_pos hT this]
+  linarith only [mul_neg_of_neg_of_pos hT this, hT, this]
 
 /-- `kJ` in the chord-64 frame: `kJ = (Delta_2 / t) * D`. -/
 private theorem j0w_kJ (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
@@ -119,7 +120,7 @@ theorem j0w_delta_pos (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   by_contra hh
   push Not at hh
   have : (vmAl x - (s + t - 1) * vmBe x) / t ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) ht0.le
-  nlinarith [mul_nonneg (neg_nonneg.2 this) (neg_nonneg.2 hD.le)]
+  linarith only [mul_nonneg (neg_nonneg.2 this) (neg_nonneg.2 hD.le), hK, this, hD]
 
 /-- `0 < kOm -> Delta_2 < 0`. -/
 theorem j0w_delta_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
@@ -134,7 +135,7 @@ theorem j0w_delta_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   by_contra hh
   push Not at hh
   have : 0 ≤ (vmAl x - (s + t - 1) * vmBe x) / t := div_nonneg (by linarith) ht0.le
-  nlinarith [mul_nonneg this (neg_nonneg.2 hD.le)]
+  linarith only [mul_nonneg this (neg_nonneg.2 hD.le), hK, this, hD]
 
 /-! ### The four regimes at one chord-64 frame -/
 

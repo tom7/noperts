@@ -71,11 +71,11 @@ private theorem certOK9_t1 (a b c d e f s : ℝ) (hs : 1 < s) (hb : 0 < b) (hc :
     have hb2 : 0 < b ^ 2 := by positivity
     have hc2 : 0 < c ^ 2 := by positivity
     have ha2 : 0 ≤ (a - 1) ^ 2 := sq_nonneg _
-    have h0 : -muT1 e f s * (a - 1) ^ 2 ≤ 0 := by nlinarith
-    have h1 : -muT1 e f s * b ^ 2 < 0 := by nlinarith
-    have h2 : -muT1 e f s * c ^ 2 < 0 := by nlinarith
+    have h0 : -muT1 e f s * (a - 1) ^ 2 ≤ 0 := by nlinarith only [hmu]
+    have h1 : -muT1 e f s * b ^ 2 < 0 := by nlinarith only [hmu, hb2]
+    have h2 : -muT1 e f s * c ^ 2 < 0 := by nlinarith only [hmu, hc2]
     simp only [ObDualOK, PairOK, cfG, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    refine ⟨by nlinarith, by nlinarith, by nlinarith, Or.inr (Or.inl (by nlinarith)),
+    refine ⟨by linarith only [h0, h1, h2], by linarith only [h0, h1, h2], by linarith only [h0, h1, h2], Or.inr (Or.inl (by linarith only [h0, h1, h2])),
       Or.inr (le_of_eq (by ring)), Or.inr (le_of_eq (by ring)), Or.inr (le_of_eq (by ring))⟩
 
 /-- Frame form at `t = 1`. -/
@@ -91,7 +91,7 @@ theorem cert9_of_t_eq_one {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y
     simp; ring
   have hX : 0 ≤ Xf (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) := by
     rw [eg, e30, e31, e32] at hg
-    simp only [Xf]; nlinarith
+    simp only [Xf]; linarith only [hg]
   have hsh : shY Y = shT1 (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) s := by
     simp only [shY, shT1, Sh.mk.injEq, e30, e31, e32, and_true]
     exact ⟨by ring, by ring, by ring⟩

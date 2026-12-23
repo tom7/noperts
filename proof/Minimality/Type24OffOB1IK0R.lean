@@ -350,8 +350,8 @@ private theorem k0r_dtv (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - 
         rw [ev5, hc5e]; linear_combination -(oblX2 x 5 - 1) * ev4
       rw [F.inner_sub]
       have : oblX2 x 4 * (F.f 4 (x 5) - F.f 4 (x 2)) < 0 := by
-        rw [key]; exact mul_neg_of_pos_of_neg (mul_pos (by linarith) (by linarith)) h1
-      by_contra hc; push Not at hc; nlinarith
+        rw [key]; exact mul_neg_of_pos_of_neg (mul_pos (by linarith only [hl1, hc5e, hb4, hc5]) (by linarith only [hl1, hc5e, hb4, hc5])) h1
+      by_contra hc; push Not at hc; nlinarith only [this, hb4, hc]
     · rw [F.inner_sub, F.zero 5 2 (by decide)]; linarith [F.neg 5 5 (by decide)]
     · rw [F.inner_sub, F.zero 7 2 (by decide)]; linarith [F.neg 7 5 (by decide)]
     · -- `346`: `f(x 5) - f(x 2) = (λ - 1) f(x 2)`
@@ -370,7 +370,7 @@ private theorem k0r_dtv (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - 
   have L2 : ∀ a b : Fin 7, ⟪x a, x 5 - x 2⟫ = ⟪x b, x 5 - x 2⟫ → ⟪x a, x 1 - x 2⟫ < ⟪x b, x 1 - x 2⟫ →
       LexLt3 (lexZ F levT ![0, 0, 0] a) (lexZ F levT ![0, 0, 0] b) := fun a b h h2 => by
     right; simp only [lexZ, levT, Lev.vec, Matrix.cons_val_zero, Matrix.cons_val_one]
-    exact ⟨by linarith, Or.inl (by linarith)⟩
+    exact ⟨by linarith only [h, h2], Or.inl (by linarith only [h, h2])⟩
   refine robUniLex_of_cnf _ [[(1, 0)], [(2, 1), (2, 3)]] ⟨L2 4 0 z4 (by linarith), ?_⟩ (by decide)
   rcases q3 with h | h
   · exact Or.inl (L2 3 4 (by rw [z3, z4]) h)

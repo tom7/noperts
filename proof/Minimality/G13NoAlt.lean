@@ -44,7 +44,7 @@ theorem ce_gt_bf_pure {a b c d e f o4 o5 : ℝ} (hb : 0 < b) (hc : 0 < c) (hf : 
     rw [this]; exact mul_pos hf (by linarith)
   have h3 : 0 < a + b + c - 1 := by
     have : a + c - 1 = o4 * b := by linarith
-    nlinarith [mul_pos ho4 hb]
+    linarith only [mul_pos ho4 hb, hb, e4, ho4]
   have hid : c * (e * (a + c - 1) - b * (d + f - 1)) + b * (c * (d + e - 1) - f * (a + b - 1)) =
       (c * e - b * f) * (a + b + c - 1) := by ring
   have : 0 < (c * e - b * f) * (a + b + c - 1) := by
@@ -127,8 +127,9 @@ private theorem weakNoAlt_pure {a b c d e f p q r s t o4 o5 W0 W2 W6 : ℝ}
           have := mul_nonneg (sub_nonneg.mpr hc.le) (sub_nonneg.mpr hbq)
           linarith
         exact (pos_iff_pos_of_mul_pos hpos).mp hb
-      nlinarith [mul_nonneg (sub_nonneg.mpr hbq) hu.le,
-        mul_nonneg (sub_nonneg.mpr hrc.le) (neg_nonneg.mpr hW6), mul_neg_of_pos_of_neg hpa hW0]
+      linarith only [mul_nonneg (sub_nonneg.mpr hbq) hu.le,
+        mul_nonneg (sub_nonneg.mpr hrc.le) (neg_nonneg.mpr hW6), mul_neg_of_pos_of_neg hpa hW0, h34,
+        hbq, hu, hrc, hW6, hpa, hW0]
     · -- Case III
       have hq1 : 1 < q := by
         rcases hsl with h | h
@@ -146,7 +147,8 @@ private theorem weakNoAlt_pure {a b c d e f p q r s t o4 o5 W0 W2 W6 : ℝ}
           r * ((a * W0 + b * W2 + c * W6) - (p * W0 + q * W2 + r * W6)) :=
         add_nonneg (mul_nonneg (sub_nonneg.mpr hrc.le) (by linarith)) (mul_nonneg hr0.le (by linarith))
       rw [hid] at h1
-      nlinarith [mul_nonneg hH.le hW0, mul_pos hcoef (sub_pos.mpr hF2)]
+      linarith only [mul_nonneg hH.le hW0, mul_pos hcoef (sub_pos.mpr hF2), h1, hH, hW0, hcoef,
+        hF2]
   · -- Case I
     have hL : c * ((p * W0 + q * W2 + r * W6) - (a * W0 + b * W2 + c * W6)) -
         (r - c) * ((a * W0 + b * W2 + c * W6) - W0) ≤ 0 := by

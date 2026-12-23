@@ -74,7 +74,7 @@ theorem g23_zero (C : Coord x B A s t) (ht : t = 1) (hA0 : 0 < A) (hs : 0 < s)
   rw [g13] at a5
   by_contra hne
   have hp : 0 < gm x 1 2 := lt_of_le_of_ne a56 (Ne.symm hne)
-  nlinarith [mul_pos (mul_pos hA0 hs) hp]
+  linarith only [mul_pos (mul_pos hA0 hs) hp, a5, hA0, hs, hp]
 
 /-- `s > 1`: `A G22 = B G12` (from `h43`, `h40'`) and the strict `B G11 - A G12 > 0`. -/
 theorem gram_gt (C : Coord x B A s t) (ht : t = 1) (hs1 : 1 < s) (hB : 0 < B)
@@ -86,7 +86,7 @@ theorem gram_gt (C : Coord x B A s t) (ht : t = 1) (hs1 : 1 < s) (hB : 0 < B)
   have hX : A * gm x 1 1 - B * gm x 0 1 ≤ 0 := by
     by_contra h
     push Not at h
-    nlinarith [mul_pos (sub_pos.2 hs1) h]
+    linarith only [mul_pos (sub_pos.2 hs1) h, g23, h43, hs1, h]
   have hAG : A * gm x 1 1 = B * gm x 0 1 := by linarith
   refine ⟨hAG, ?_⟩
   by_contra hneg
@@ -101,7 +101,7 @@ theorem gram_gt (C : Coord x B A s t) (ht : t = 1) (hs1 : 1 < s) (hB : 0 < B)
   have h1 : gm x 0 0 * gm x 1 1 - gm x 0 1 ^ 2 = 0 := (mul_eq_zero.1 h0).resolve_left hB.ne'
   rw [g13, g23] at gd
   have : Dv x ^ 2 = 0 := by rw [gd]; linear_combination (gm x 2 2) * h1
-  nlinarith [pow_pos hDv 2]
+  linarith only [pow_pos hDv 2, this, hDv]
 
 /-! #### `s > 1`, view `u = x3 - x4` -/
 
@@ -252,7 +252,7 @@ private theorem core_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : �
     exact mul_pos (mul_pos (mul_pos hs hB) (sub_pos.2 hs1)) hm
   have f65 : 0 < ⟪x 5 - x 6, x 3 - x 4⟫ := by rw [k56 C ht g13 g23 hAG]; exact g33
   have d0 : det3 (x 6 - x 3) (x 5 - x 3) (x 3 - x 4) < 0 := by
-    rw [lit43_d0 C ht]; nlinarith [mul_pos hDv (mul_pos hs hB)]
+    rw [lit43_d0 C ht]; linarith only [mul_pos hDv (mul_pos hs hB), hDv, hs, hB]
   have d2 : 0 < det3 (x 6 - x 3) (x 2 - x 5) (x 3 - x 4) := by
     rw [lit43_d2 C ht]; exact mul_pos hDv (by linarith)
   refine isRupert_edgeView_closedTie F (EdgeViewLink.inj_of_fac24 F) (F₁ := 3) (F₂ := 8) (p := 4)
@@ -665,7 +665,7 @@ theorem fF2_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : s < 1) :
     ⟪F.N 2, x 4 - x 3⟫ < 0 := by
   rw [(inner34 F hx3 2 (F.zero 2 0 (by decide))).1, F.zero 2 5 (by decide)]
-  nlinarith [mul_pos (sub_pos.2 hs1) (neg_pos.2 (F.neg 2 4 (by decide)))]
+  linarith only [mul_pos (sub_pos.2 hs1) (neg_pos.2 (F.neg 2 4 (by decide))), hs1]
 
 /-- Bridge for the five `s < 1` instances (all with `U = {0,4,5}`, `Dn = {2,3,7,8}`). -/
 theorem bridge_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
@@ -723,7 +723,7 @@ theorem lt_data {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 
   · rw [k04 C ht g13 g23]; exact mul_pos (sub_pos.2 hs1) hw'
   · rw [k24 C ht g13 g23]
     have : 0 ≤ (1 - s) * ((1 - s) * B + 1) * (B * gm x 0 0 - A * gm x 0 1) :=
-      mul_nonneg (mul_nonneg (sub_pos.2 hs1).le (by nlinarith [mul_pos (sub_pos.2 hs1) hB])) hm
+      mul_nonneg (mul_nonneg (sub_pos.2 hs1).le (by linarith only [mul_pos (sub_pos.2 hs1) hB, hB, hom])) hm
     have : 0 ≤ (1 - s) ^ 2 * A * (A * gm x 1 1 - B * gm x 0 1) :=
       mul_nonneg (mul_nonneg (sq_nonneg _) hA0.le) hX
     linarith
@@ -731,7 +731,7 @@ theorem lt_data {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 
     have : 0 ≤ (1 - s) * (1 - s * B) * (B * gm x 0 0 - A * gm x 0 1) :=
       mul_nonneg (mul_nonneg (sub_pos.2 hs1).le hom.le) hm
     have : 0 ≤ (1 - s) * (1 - s * A) * (A * gm x 1 1 - B * gm x 0 1) :=
-      mul_nonneg (mul_nonneg (sub_pos.2 hs1).le (by nlinarith [mul_pos hs0 hA0])) hX
+      mul_nonneg (mul_nonneg (sub_pos.2 hs1).le (by nlinarith only [mul_pos hs0 hA0, hA1, hs1, hA0])) hX
     linarith
 
 private theorem core_lt_AgtB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1)
@@ -764,14 +764,14 @@ private theorem core_lt_AgtB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t
       · rw [litJa0 C ht]; exact mul_pos hDv hB
       · rw [litJa1 C ht]
         have : 0 < Dv x * (A + B - 1) :=
-          mul_pos hDv (by nlinarith [mul_pos (sub_pos.2 hs1) hB])
-        nlinarith
+          mul_pos hDv (by linarith only [mul_pos (sub_pos.2 hs1) hB, hk, hs1, hB])
+        linarith only [this]
     · refine ppJb ?_ ?_
       · rw [litJb0 C ht]; exact mul_pos hDv (by linarith)
-      · rw [litJb1 C ht]; nlinarith [mul_pos hDv (sub_pos.2 hba)]
+      · rw [litJb1 C ht]; linarith only [mul_pos hDv (sub_pos.2 hba), hDv, hba]
     · refine ppJc ?_ ?_
       · rw [litJc0 C ht]; exact mul_pos hDv hA0
-      · rw [litJc1 C ht]; nlinarith [mul_pos hDv (sub_pos.2 hba)]
+      · rw [litJc1 C ht]; linarith only [mul_pos hDv (sub_pos.2 hba), hDv, hba]
 
 private theorem core_lt_AltB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1)
     (hs0 : 0 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -803,14 +803,14 @@ private theorem core_lt_AltB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t
       · rw [litJa0 C ht]; exact mul_pos hDv hB
       · rw [litJa1 C ht]
         have : 0 < Dv x * (A + B - 1) :=
-          mul_pos hDv (by nlinarith [mul_pos (sub_pos.2 hs1) hB])
-        nlinarith
+          mul_pos hDv (by linarith only [mul_pos (sub_pos.2 hs1) hB, hk, hs1, hB])
+        linarith only [this]
     · refine ppJP ?_ ?_
       · rw [litJP0 C ht]; exact mul_pos hDv (sub_pos.2 hA1)
-      · rw [litJP1 C ht]; nlinarith [mul_pos hDv (sub_pos.2 hba)]
+      · rw [litJP1 C ht]; linarith only [mul_pos hDv (sub_pos.2 hba), hDv, hba]
     · refine ppJQ ?_ ?_
       · rw [litJQ0 C ht]; exact mul_pos hDv hB
-      · rw [litJQ1 C ht]; nlinarith [mul_pos hDv (sub_pos.2 hba)]
+      · rw [litJQ1 C ht]; linarith only [mul_pos hDv (sub_pos.2 hba), hDv, hba]
 
 /-! ### Public theorems, both orientations -/
 

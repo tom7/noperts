@@ -34,19 +34,19 @@ private theorem z3lt {p q r g X Y i j k V : ℝ} (hp : 0 < p) (hq : q ≤ 1) (hr
     (hcap : r * ((X + i) * j + (g + i) * k) < (p + q - 1) * (g * X - i ^ 2))
     (hγ : p * (g + j) ≤ (q + r - 1) * (Y + j)) (hiY : i < Y + j) :
     p * (V * g + j) + (1 - q) * (V * i - k) - r * (Y + V * j) < 0 := by
-  have h1 : 0 ≤ r * ((g + i) * k) := mul_nonneg hr (mul_nonneg (by nlinarith [sq_nonneg i, hM]) hk)
+  have h1 : 0 ≤ r * ((g + i) * k) := mul_nonneg hr (mul_nonneg (by nlinarith only [sq_nonneg i, hM, hX, hi]) hk)
   have h2 : 0 ≤ (1 - q) * (g * X - i ^ 2) := mul_nonneg (sub_nonneg.2 hq) hM.le
   have h3 : 0 ≤ r * (i * j) := mul_nonneg hr (mul_nonneg hi hj)
   have h4 : 0 ≤ p * i ^ 2 := mul_nonneg hp.le (sq_nonneg i)
-  have hs0 : 0 < X * (p * g - r * j) := by nlinarith
+  have hs0 : 0 < X * (p * g - r * j) := by linarith only [hcap, h1, h2, h3, h4]
   have hs1 : 0 < p * g - r * j := by
-    by_contra h; have h := not_lt.1 h; nlinarith [mul_nonneg hX.le (neg_nonneg.2 h)]
-  have hs : 0 < p * g + (1 - q) * i - r * j := by nlinarith [mul_nonneg (sub_nonneg.2 hq) hi]
+    by_contra h; have h := not_lt.1 h; linarith only [mul_nonneg hX.le (neg_nonneg.2 h), hcap, h1, h2, h3, h4, hX, h]
+  have hs : 0 < p * g + (1 - q) * i - r * j := by linarith only [mul_nonneg (sub_nonneg.2 hq) hi, hs1, hq, hi]
   have e1 : p * (V * g + j) + (1 - q) * (V * i - k) - r * (Y + V * j) =
       (p * (g + j) + (1 - q) * (i - k) - r * (Y + j)) - (1 - V) * (p * g + (1 - q) * i - r * j) := by ring
   have h5 : 0 ≤ (1 - q) * (Y + j - i + k) := mul_nonneg (sub_nonneg.2 hq) (by linarith)
   rw [e1]
-  nlinarith [mul_pos (sub_pos.2 hV1) hs]
+  linarith only [mul_pos (sub_pos.2 hV1) hs, hγ, h5, hV1, hs]
 
 /-! ### the direction family `α A + β B + γ C` -/
 
@@ -206,7 +206,7 @@ private theorem relv (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : F.f 3 (x v) = 0)
     linear_combination (-1 : ℝ) * h + Yf x v 1 * hU + Yf x v 2 * hV
   rcases mul_eq_zero.1 this with h1 | h1
   · exact absurd h1 hp.ne'
-  · linarith
+  · linarith only [h1]
 
 private theorem rel5 (F : S0xFac 9 s0x_S24 x) : Yf x 5 0 + Yf x 5 1 * Uq F + Yf x 5 2 * Vq F = 1 :=
   relv F 5 (F.zero 3 5 (by decide))
@@ -217,7 +217,7 @@ private theorem rel4 (F : S0xFac 9 s0x_S24 x) : Yf x 4 0 + Yf x 4 1 * Uq F + Yf 
 
 private theorem nT0 (F : S0xFac 9 s0x_S24 x) (V : ℝ) : 0 < ⟪F.N 0, dirv x V 0 (-1)⟫ := by
   rw [fdir, F.zero 0 0 (by decide), F.zero 0 1 (by decide)]
-  nlinarith [F.neg 0 6 (by decide)]
+  linarith only [F.neg 0 6 (by decide)]
 
 private theorem nT1 (F : S0xFac 9 s0x_S24 x) (V : ℝ) : ⟪F.N 1, dirv x V 0 (-1)⟫ = 0 := by
   rw [fdir, F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide)]; ring
@@ -229,7 +229,7 @@ private theorem nT3 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, dirv x (Vq F) 0 (-1)⟫
 
 theorem nT4 (F : S0xFac 9 s0x_S24 x) (V : ℝ) (hV1 : V < 1) : ⟪F.N 4, dirv x V 0 (-1)⟫ < 0 := by
   rw [fdir, F.zero 4 0 (by decide), F.zero 4 6 (by decide)]
-  nlinarith [mul_pos (sub_pos.2 hV1) (neg_pos.2 (F.neg 4 1 (by decide)))]
+  linarith only [mul_pos (sub_pos.2 hV1) (neg_pos.2 (F.neg 4 1 (by decide))), hV1]
 
 private theorem nT5 (F : S0xFac 9 s0x_S24 x) (V : ℝ) (hV : 0 < V) : ⟪F.N 5, dirv x V 0 (-1)⟫ < 0 := by
   rw [fdir, F.zero 5 1 (by decide), F.zero 5 6 (by decide)]
@@ -240,13 +240,13 @@ private theorem nT7 (F : S0xFac 9 s0x_S24 x) (V : ℝ) (hV : 0 ≤ V) (hw : 0 < 
   have h7 := p3_fac7 F
   have hn := F.neg 7 1 (by decide)
   rw [fdir, F.zero 7 6 (by decide), h7]
-  nlinarith [mul_nonneg (mul_nonneg hV hw.le) (neg_nonneg.2 hn.le)]
+  linarith only [mul_nonneg (mul_nonneg hV hw.le) (neg_nonneg.2 hn.le), hn, hV, hw]
 
 private theorem nT8 (F : S0xFac 9 s0x_S24 x) (V : ℝ) (hV : 0 < V) (hV1 : V < 1) :
     ⟪F.N 8, dirv x V 0 (-1)⟫ < 0 := by
   rw [fdir, F.zero 8 6 (by decide)]
-  nlinarith [mul_neg_of_pos_of_neg hV (F.neg 8 0 (by decide)),
-    mul_neg_of_pos_of_neg (sub_pos.2 hV1) (F.neg 8 1 (by decide))]
+  linarith only [mul_neg_of_pos_of_neg hV (F.neg 8 0 (by decide)),
+    mul_neg_of_pos_of_neg (sub_pos.2 hV1) (F.neg 8 1 (by decide)), hV, hV1]
 
 private theorem nT2 (F : S0xFac 9 s0x_S24 x) (he : 0 < Yf x 5 1) (hf : 0 < Yf x 5 2) :
     0 < ⟪F.N 2, dirv x (Vq F) 0 (-1)⟫ := by
@@ -261,7 +261,7 @@ private theorem nT2 (F : S0xFac 9 s0x_S24 x) (he : 0 < Yf x 5 1) (hf : 0 < Yf x 
   have hpos : 0 < Yf x 5 2 * ⟪F.N 2, dirv x (Vq F) 0 (-1)⟫ := by
     rw [key]; exact mul_pos (mul_pos (neg_pos.2 hn) he) (sub_pos.2 hU1)
   by_contra hc; have hc := not_lt.1 hc
-  nlinarith [mul_nonneg hf.le (neg_nonneg.2 hc)]
+  linarith only [mul_nonneg hf.le (neg_nonneg.2 hc), hpos, hf, hc]
 
 /-! ### depths -/
 
@@ -295,7 +295,7 @@ theorem cap3 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : LH x F s t) :
   have h1 : Yf x 3 2 * (((Gm x 1 1 - Gm x 0 1) * (-Gm x 0 2) + (Gm x 0 0 - Gm x 0 1) * (-Gm x 1 2)) /
       (Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2)) < Yf x 3 0 + Yf x 3 1 - 1 := by linarith
   rw [← mul_div_assoc, div_lt_iff₀ hM] at h1
-  nlinarith [h1]
+  linarith only [h1]
 
 private theorem Ypos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : LH x F s t) : 0 < Gm x 2 2 := by
   have := (A81.ingredients (Sym.sym24 F) (lh_mirror h).cr (lh_mirror h).q1 (lh_mirror h).r1).2.2.1
@@ -334,7 +334,7 @@ theorem k_ge_Vi_LH {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU0 :
   have hc : 0 < Yf x 4 2 := by rw [ob4.2.2]; exact Tt.X6_pos (v := 4) (by decide)
   have hα : 0 ≤ 1 - Yf x 4 0 := by
     have := rel4 F
-    nlinarith [mul_nonneg hU0 hb.le, mul_nonneg hV0 hc.le]
+    linarith only [mul_nonneg hU0 hb.le, mul_nonneg hV0 hc.le, this, hU0, hb, hV0, hc]
   -- depths
   have hk' : -Gm x 1 2 < Vq F * (-Gm x 0 1) := hk
   have z0 : 0 < ⟪x 0 - x 1, dirv x (Vq F) 0 (-1)⟫ := by

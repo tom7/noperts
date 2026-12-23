@@ -165,7 +165,7 @@ private theorem b4_pos_of_n0 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFac
   have : 0 < ⟪x 4 - x 0, N⟫ := by
     rw [c4, hzA, hzC]
     have : 0 < ⟪x 2 - x 1, N⟫ := by linarith
-    nlinarith
+    nlinarith only [hb, hb16, hb2, e46, c1, c2, hle]
   linarith
 
 theorem w7_x4 (F : S0xFac 9 s0x_S24 x) :
@@ -185,8 +185,9 @@ theorem w7_x4 (F : S0xFac 9 s0x_S24 x) :
   have : 0 < omega3 x * oblX0 x 4 - oblX2 x 4 - oblX6 x 4 + 1 := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg hp.le (neg_nonneg.2 hn), mul_pos hp (neg_pos.2 hu),
-      mul_nonneg (mul_nonneg hp.le (neg_nonneg.2 hn)) (neg_nonneg.2 hu.le), mul_pos hp (neg_pos.2 h50)]
+    linarith only [mul_nonneg hp.le (neg_nonneg.2 hn), mul_pos hp (neg_pos.2 hu),
+      mul_nonneg (mul_nonneg hp.le (neg_nonneg.2 hn)) (neg_nonneg.2 hu.le),
+      mul_pos hp (neg_pos.2 h50), key, hp, hn, hu, h50]
   obtain ⟨a0, a1, a2⟩ := yf_obl F 4
   rw [a0, a1, a2]; exact this
 
@@ -199,9 +200,9 @@ private theorem RD_alg (A B C : ℝ³) (p q r w a b c : ℝ) (hq : q ≤ 1) (hp 
   have hBR : ⟪B, R⟫ ≤ 0 := by
     rw [hR]; simp only [inner_add_right, real_inner_smul_right]
     rw [real_inner_comm A B]
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hp.le hAB,
+    linarith only [mul_nonpos_of_nonneg_of_nonpos hp.le hAB,
       mul_nonpos_of_nonpos_of_nonneg (show q - 1 ≤ 0 by linarith) (real_inner_self_nonneg (x := B)),
-      mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ r by linarith) hBC]
+      mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ r by linarith) hBC, hp, hAB, hq, hr, hBC]
   have hH' : 0 ≤ ⟪R, A⟫ + w * ⟪R, B⟫ := by
     rw [inner_add_right, real_inner_smul_right] at hH; exact hH
   have e : ⟪R, a • A + b • B + (c - 1) • C⟫ = a * ⟪R, A⟫ + b * ⟪R, B⟫ + (c - 1) * ⟪R, C⟫ := by
@@ -209,8 +210,8 @@ private theorem RD_alg (A B C : ℝ³) (p q r w a b c : ℝ) (hq : q ≤ 1) (hp 
   have hRB : ⟪R, B⟫ ≤ 0 := by rw [real_inner_comm]; exact hBR
   have hRC : 0 < ⟪R, C⟫ := by rw [real_inner_comm]; exact hC
   rw [e]
-  nlinarith [mul_nonneg ha.le hH', mul_nonneg (sub_nonneg.2 hb.le) (neg_nonneg.2 hRB),
-    mul_pos (sub_pos.2 hc) hRC]
+  linarith only [mul_nonneg ha.le hH', mul_nonneg (sub_nonneg.2 hb.le) (neg_nonneg.2 hRB),
+    mul_pos (sub_pos.2 hc) hRC, ha, hH', hb, hRB, hc, hRC]
 
 private theorem RD_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs : s ≤ 1) :
     0 < ⟪x 3 - x 2, x 4 - x 6⟫ := by
@@ -252,7 +253,7 @@ private theorem dfac (F : S0xFac 9 s0x_S24 x) (hc : 1 < Yf x 4 2)
     rw [← y2] at e4
     have h6 := F.neg 0 6 (by decide)
     rw [F.inner_sub]
-    nlinarith [mul_pos (sub_pos.2 hc) (neg_pos.2 h6)]
+    linarith only [mul_pos (sub_pos.2 hc) (neg_pos.2 h6), e4, hc, h6]
   have hf1 : ⟪F.N 1, x 4 - x 6⟫ < 0 := by
     rw [F.inner_sub, F.zero 1 6 (by decide)]; linarith [F.neg 1 4 (by decide)]
   have hf5 : ⟪F.N 5, x 4 - x 6⟫ < 0 := by
@@ -425,7 +426,7 @@ theorem dview_main {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t
         · have hF0' : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫ := not_lt.1 hF0
           have hn0 : ⟪x 5 - x 0, x 4 - x 6⟫ = 0 := by
             subst h1
-            nlinarith [mul_nonneg ht.le (neg_nonneg.2 hn)]
+            nlinarith only [mul_nonneg ht.le (neg_nonneg.2 hn), hF0, hF34, ht, hn]
           have hb4 := b4_pos_of_n0 hF hd hn0
           refine ll_of_eq_lt ?_ ?_
           · have : ⟪x 3 - x 4, x 4 - x 6⟫ = 0 := by subst h1; rw [hF34, hn0]; ring
@@ -435,7 +436,7 @@ theorem dview_main {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t
               rw [e34v hx3, inner_neg_right, inner_add_left, real_inner_smul_left, real_inner_smul_left]
               rw [real_inner_comm (x 4 - x 0) (x 5 - x 0)]; ring
             rw [ipv] at e
-            nlinarith [mul_pos ht hb4]
+            linarith only [mul_pos ht hb4, e, ht, hb4]
     · -- 2 < 3
       exact ll_of_lt (by rw [ipv] at hRD; linarith)
     · -- 5 < 0
@@ -457,7 +458,8 @@ theorem dview_main {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t
   refine ⟨hs1, key.1, ?_⟩
   by_contra hh
   push Not at hh
-  nlinarith [mul_pos (sub_pos.2 hs1) hh, mul_nonneg ht.le (neg_nonneg.2 hn), key.1]
+  linarith only [mul_pos (sub_pos.2 hs1) hh, mul_nonneg ht.le (neg_nonneg.2 hn), key.1, hF34, hs1,
+    hh, ht, hn]
 
 /-- **A35 (12)**: from `Surv35`: `b4 > 0` and `t < 1` -/
 theorem b4_t1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs1 : s < 1)
@@ -489,13 +491,14 @@ theorem b4_t1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs
   have hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
     by_contra h
     push Not at h
-    nlinarith [mul_pos (sub_pos.2 hs1) hMM, mul_nonneg ht.le (neg_nonneg.2 h)]
+    linarith only [mul_pos (sub_pos.2 hs1) hMM, mul_nonneg ht.le (neg_nonneg.2 h), hh, hMv, e3,
+      hs1, hMM, ht, h]
   refine ⟨hb4, ?_⟩
   have h3 := b3_eq hx3
   have h55 := inner_F5_pos F
   by_contra h
   push Not at h
-  nlinarith [mul_pos hs0 hb4, mul_le_mul_of_nonneg_right h h55.le]
+  linarith only [mul_pos hs0 hb4, mul_le_mul_of_nonneg_right h h55.le, hb53, h3, hs0, hb4, h, h55]
 
 /-! ## the final closers at `(T, -N, D)` -/
 
@@ -568,7 +571,7 @@ theorem final_closer {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s
     · rw [hd, inner_neg_right, f5_n3 F, neg_zero]
   have f4 : FU F T d e 4 := by
     refine lp_pos ?_
-    rw [nTs, hf4M]; nlinarith [mul_pos hb4 (neg_pos.2 (f5_n4 F))]
+    rw [nTs, hf4M]; linarith only [mul_pos hb4 (neg_pos.2 (f5_n4 F)), hb4]
   have f6 : FU F T d e 6 := by
     refine lp_pos ?_
     rw [nTs]
@@ -589,7 +592,7 @@ theorem final_closer {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s
     exact pos_comb7 s t _ _ _ _ _ hs0 (cf_h7 hF) (by rw [e2]; linarith) h55 h hbb
   have g2 : FD F T d e 2 := by
     refine lp_neg ?_
-    rw [nTs, f5_n2 F]; nlinarith [mul_neg_of_pos_of_neg h55 (f4_n2 F)]
+    rw [nTs, f5_n2 F]; linarith only [mul_neg_of_pos_of_neg h55 (f4_n2 F), h55]
   have g0 : FD F T d e 0 := lp_neg hN0
   have hdl : ∀ k : Fin 9, ⟪F.N k, d⟫ = -⟪F.N k, x 5 - x 0⟫ := fun k => by rw [hd, inner_neg_right]
   -- depth rows
@@ -692,39 +695,42 @@ private theorem alg17 {s t b4 b5 h n : ℝ} (hs : 0 < s) (hs1 : s < 1) (ht : 0 <
     (hF : 0 ≤ (s - 1) * h + t * n) : b5 * h - b4 * n ≤ 0 := by
   have h45 : b4 < b5 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_le_mul_of_nonneg_left hc hs.le, mul_pos (sub_pos.2 ht1) hb5]
+    nlinarith only [mul_le_mul_of_nonneg_left hc hs.le, mul_pos (sub_pos.2 ht1) hb5, hs, hb, hs1,
+      ht1, hc, hst, hb4]
   have hf : 0 < t * b5 - (1 - s) * b4 := by
-    nlinarith [mul_nonneg (sub_pos.2 hs1).le (sub_pos.2 h45).le, mul_pos (show 0 < t - (1 - s) by linarith) hb5]
+    linarith only [mul_nonneg (sub_pos.2 hs1).le (sub_pos.2 h45).le,
+      mul_pos (show 0 < t - (1 - s) by linarith) hb5, hst, hs1, h45, hb5]
   have h1 : t * (b5 * h - b4 * n) ≤ h * (t * b5 - (1 - s) * b4) := by
-    nlinarith [mul_le_mul_of_nonneg_left (show (1 - s) * h ≤ t * n by linarith) hb4.le]
+    linarith only [mul_le_mul_of_nonneg_left (show (1 - s) * h ≤ t * n by linarith) hb4.le,
+      hF, hb4]
   have h2 : h * (t * b5 - (1 - s) * b4) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hh hf.le
   by_contra hc; push Not at hc
-  nlinarith [mul_pos ht hc]
+  linarith only [mul_pos ht hc, h1, h2, ht, hc]
 
 private theorem algA {a b c d e f A0 B0 C0 : ℝ} (ha : 0 < a) (hb : 0 < b) (hd : d ≤ 1) (he : 0 < e)
     (hec : b * f < e * (c - 1)) (hN : (d - 1) * A0 + e * B0 + f * C0 = 0)
     (hDT : a * A0 + b * B0 + (c - 1) * C0 ≤ 0) (hMT : 0 < (a - 1) * A0 + b * B0 + c * C0) : A0 < 0 := by
   by_contra hA; push Not at hA
-  have hCA : 0 < C0 - A0 := by nlinarith
+  have hCA : 0 < C0 - A0 := by linarith only [hDT, hMT]
   have hC : 0 < C0 := by linarith
   have key : e * (a * A0 + b * B0 + (c - 1) * C0) = (e * a + b * (1 - d)) * A0 + (e * (c - 1) - b * f) * C0 := by
     linear_combination b * hN
   have : 0 < (e * a + b * (1 - d)) * A0 + (e * (c - 1) - b * f) * C0 := by
     have h1 : 0 ≤ (e * a + b * (1 - d)) * A0 :=
-      mul_nonneg (by nlinarith [mul_pos he ha, mul_nonneg hb.le (sub_nonneg.2 hd)]) hA
+      mul_nonneg (by linarith only [mul_pos he ha, mul_nonneg hb.le (sub_nonneg.2 hd), he, ha, hb, hd]) hA
     have h2 : 0 < (e * (c - 1) - b * f) * C0 := mul_pos (by linarith) hC
     linarith
-  nlinarith [mul_nonneg he.le (neg_nonneg.2 hDT)]
+  linarith only [mul_nonneg he.le (neg_nonneg.2 hDT), key, this, he, hDT]
 
 private theorem algK {g i j k w Y : ℝ} (hg : 0 < g) (hw : 0 < w) (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k)
     (hGa : w * i + w * j + w ^ 2 * k ≤ g) (hmir : g + j ≤ w * (Y + j)) :
     w * (g * k + i * j) ≤ g * Y - j ^ 2 := by
-  have hgj : 0 ≤ g - w * j := by nlinarith [mul_nonneg hw.le hi, mul_nonneg (sq_nonneg w) hk]
+  have hgj : 0 ≤ g - w * j := by linarith only [mul_nonneg hw.le hi, mul_nonneg (sq_nonneg w) hk, hGa, hw, hi, hk]
   have e : w * (g * Y - j ^ 2 - w * (g * k + i * j)) =
       g * (w * Y - g - j + w * j) + g * (g - w * i - w * j - w ^ 2 * k) + w * i * (g - w * j) + j * (g - w * j) := by
     ring
-  have h1 : 0 ≤ g * (w * Y - g - j + w * j) := mul_nonneg hg.le (by nlinarith)
-  have h2 : 0 ≤ g * (g - w * i - w * j - w ^ 2 * k) := mul_nonneg hg.le (by nlinarith)
+  have h1 : 0 ≤ g * (w * Y - g - j + w * j) := mul_nonneg hg.le (by linarith only [hmir])
+  have h2 : 0 ≤ g * (g - w * i - w * j - w ^ 2 * k) := mul_nonneg hg.le (by linarith only [hGa])
   have h3 : 0 ≤ w * i * (g - w * j) := mul_nonneg (mul_nonneg hw.le hi) hgj
   have h4 : 0 ≤ j * (g - w * j) := mul_nonneg hj hgj
   have : 0 ≤ w * (g * Y - j ^ 2 - w * (g * k + i * j)) := by rw [e]; linarith
@@ -753,12 +759,12 @@ private theorem algC {g i j k w Y α β γ A0 C0 : ℝ} (hg : 0 < g) (hY : 0 < Y
   have hq : 0 ≤ g * k + i * j := by positivity
   have hmain : 0 < (g * Y - j ^ 2) * γ - (g * k + i * j) * β - j * A0 := by
     rcases hj.lt_or_eq with hj' | hj'
-    · nlinarith [mul_nonneg (sub_nonneg.2 hK) hγ.le, mul_nonneg hq (sub_pos.2 hβ).le, mul_pos hj' (neg_pos.2 hA)]
+    · linarith only [mul_nonneg (sub_nonneg.2 hK) hγ.le, mul_nonneg hq (sub_pos.2 hβ).le, mul_pos hj' (neg_pos.2 hA), hK, hγ, hq, hβ, hj', hA]
     · subst hj'
       rcases hq.lt_or_eq with hq' | hq'
-      · nlinarith [mul_nonneg (sub_nonneg.2 hK) hγ.le, mul_pos hq' (sub_pos.2 hβ)]
+      · linarith only [mul_nonneg (sub_nonneg.2 hK) hγ.le, mul_pos hq' (sub_pos.2 hβ), hK, hγ, hq', hβ]
       · have h0 : g * k + i * 0 = 0 := hq'.symm
-        rw [h0]; nlinarith [mul_pos (mul_pos hg hY) hγ]
+        rw [h0]; linarith only [mul_pos (mul_pos hg hY) hγ, hg, hY, hγ]
   have : 0 < g * C0 := by rw [e]; exact hmain
   exact pos_of_mul_pos_right this hg.le
 
@@ -767,15 +773,15 @@ private theorem algGam {s t b4 b5 c f r : ℝ} (hs : 0 < s) (hb5 : 0 < b5) (hf :
   have h1 : (1 - t) * f ≤ s * c := by linarith
   have h2 : 0 < f * ((1 - t) * b5 - s * b4) := mul_pos hf (by linarith)
   have : 0 < s * (b5 * c - b4 * f) := by
-    nlinarith [mul_le_mul_of_nonneg_left h1 hb5.le]
+    linarith only [mul_le_mul_of_nonneg_left h1 hb5.le, h2, h1, hb5]
   exact pos_of_mul_pos_right this hs.le
 
 private theorem algBeta {w a b c e f b4 b5 : ℝ} (hw : 0 < w) (ha : a < 1) (hc : 1 < c) (he : 0 < e)
     (hb4 : 0 < b4) (hec : b * f < e * (c - 1)) (hb7 : b < w * a - (c - 1)) (hγ : 0 < b5 * c - b4 * f) :
     b5 * b - b4 * e < w * (b5 * c - b4 * f) := by
-  have hbw : b < w * c := by nlinarith
+  have hbw : b < w * c := by nlinarith only [hc, hb7, hw, ha]
   have h1 : c * (b5 * b - b4 * e) < b * (b5 * c - b4 * f) := by
-    nlinarith [mul_pos hb4 (show 0 < e * c - b * f by nlinarith)]
+    linarith only [mul_pos hb4 (show 0 < e * c - b * f by nlinarith), he, hec, hb4]
   have h2 : b * (b5 * c - b4 * f) < c * (w * (b5 * c - b4 * f)) := by nlinarith [mul_pos (sub_pos.2 hbw) hγ]
   have : c * (b5 * b - b4 * e) < c * (w * (b5 * c - b4 * f)) := by linarith
   exact lt_of_mul_lt_mul_left this (by linarith)
@@ -859,12 +865,12 @@ private theorem core (A B C M N D T : ℝ³) {a b c d e f p q r w s t b4 b5 : �
     linarith
   have hGa := algGa hr hq hw hwp hRH' hH2
   have hK := algK (g := ⟪A, A⟫) (i := -⟪A, B⟫) (j := -⟪A, C⟫) (k := -⟪B, C⟫) (w := w) (Y := ⟪C, C⟫) hg hw
-    (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+    (by linarith only [hab, hac, hbc, hGa, hmir]) (by linarith only [hab, hac, hbc, hGa, hmir]) (by linarith only [hab, hac, hbc, hGa, hmir]) (by linarith only [hab, hac, hbc, hGa, hmir]) (by linarith only [hab, hac, hbc, hGa, hmir])
   have hγ := algGam hs hb5 hf hb hrf hr3
   have hβ := algBeta hw ha1 hc he hb4 hec hb7 hγ
   have hC := algC (g := ⟪A, A⟫) (i := -⟪A, B⟫) (j := -⟪A, C⟫) (k := -⟪B, C⟫) (w := w) (Y := ⟪C, C⟫)
     (α := b5 * (a - 1) - b4 * (d - 1)) (β := b5 * b - b4 * e) (γ := b5 * c - b4 * f)
-    (A0 := ⟪A, T⟫) (C0 := ⟪C, T⟫) hg hY (by linarith) (by linarith) (by linarith) hK hγ hβ
+    (A0 := ⟪A, T⟫) (C0 := ⟪C, T⟫) hg hY (by linarith only [hab, hac, hbc]) (by linarith only [hab, hac, hbc]) (by linarith only [hab, hac, hbc]) hK hγ hβ
     (by rw [hA0]; ring) (by rw [hC0]; ring) hA
   have hB : ⟪B, T⟫ < 0 := by
     have h1 : e * ⟪B, T⟫ = (1 - d) * ⟪A, T⟫ - f * ⟪C, T⟫ := by
@@ -903,7 +909,8 @@ private theorem f7_support (F : S0xFac 9 s0x_S24 x) :
     linear_combination i4 + Yf x 4 0 * hα
   rw [e] at h4
   by_contra hc; push Not at hc
-  nlinarith [mul_nonneg_of_nonpos_of_nonpos h1.le (show 1 + omega3 x * Yf x 4 0 - Yf x 4 1 - Yf x 4 2 ≤ 0 by linarith)]
+  linarith only [mul_nonneg_of_nonpos_of_nonpos h1.le (show 1 + omega3 x * Yf x 4 0 - Yf x 4 1 - Yf x 4 2 ≤ 0 by linarith),
+    hc, h4, h1]
 
 /-- the rescaled perpendicular view `T* = b5 M - b4 N` -/
 noncomputable def Tv (x : Fin 7 → ℝ³) : ℝ³ :=
@@ -944,7 +951,7 @@ private theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F 
       rw [← ho]; ring
     have h3 : (Yf x 5 0 + Yf x 5 1 - 1) * (Yf x 4 2 - 1) ≤ Yf x 5 1 * (Yf x 4 2 - 1) :=
       mul_le_mul_of_nonneg_right (by linarith) (by linarith)
-    nlinarith [mul_pos ha hf]
+    linarith only [mul_pos ha hf, h1, h2, h3, ha, hf]
   have hb7 := f7_support F
   have hFCF : ¬ T24.Z0.FacetCellF F := hCR.2.1.1.2.1
   obtain ⟨-, hfr⟩ := C2Asm.nocell_bq_fr F hs ht hx3 hFCF
@@ -983,7 +990,7 @@ private theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F 
         ⟪x 4 - x 0, x 5 - x 0⟫ * ⟪F.N 4, x 5 - x 0⟫ := by
       unfold Tv; rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right]
     rw [h0, inner_zero_right, h4M] at e
-    nlinarith [mul_pos hb4 (neg_pos.2 (f5_n4 F))]
+    linarith only [mul_pos hb4 (neg_pos.2 (f5_n4 F)), e, hb4]
   have key := core (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) (x 4 - x 0) (x 5 - x 0) (x 4 - x 6) (Tv x)
     (b4 := ⟪x 4 - x 0, x 5 - x 0⟫) (b5 := ⟪x 5 - x 0, x 5 - x 0⟫) (w := omega3 x) (r := Yf x 3 2)
     (p := Yf x 3 0) (q := Yf x 3 1) (s := s) (t := t)
@@ -1001,7 +1008,7 @@ private theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F 
   have n0M : ⟪F.N 0, x 4 - x 0⟫ = Yf x 4 2 * F.f 0 (x 6) := by
     rw [F.inner_sub, F.zero 0 0 (by decide)]; linarith
   have n0N : ⟪F.N 0, x 5 - x 0⟫ = Yf x 5 2 * F.f 0 (x 6) := by
-    rw [F.inner_sub, F.zero 0 0 (by decide)]; linarith
+    rw [F.inner_sub, F.zero 0 0 (by decide)]; linarith only [e5]
   have h6 := F.neg 0 6 (by decide)
   have : ⟪F.N 0, Tv x⟫ = (⟪x 5 - x 0, x 5 - x 0⟫ * Yf x 4 2 - ⟪x 4 - x 0, x 5 - x 0⟫ * Yf x 5 2) * F.f 0 (x 6) := by
     simp only [Tv, inner_sub_right, real_inner_smul_right, n0M, n0N]; ring
@@ -1061,10 +1068,11 @@ private theorem n67_M (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have h75 := F.neg 7 5 (by decide)
   constructor
   · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hs.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 ht1) (neg_pos.2 h60)]
+    linarith only [mul_nonneg hs.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 ht1) (neg_pos.2 h60), e,
+      hs, hc, ht1, h60]
   · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hs.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 ht1) (neg_pos.2 h70),
-      mul_pos ht (neg_pos.2 h75)]
+    linarith only [mul_nonneg hs.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 ht1) (neg_pos.2 h70),
+      mul_pos ht (neg_pos.2 h75), e', hs, hc, ht1, h70, ht, h75]
 
 private theorem n5_M (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 5, x 4 - x 0⟫ = (Yf x 4 0 - 1) * F.f 5 (x 0) := by
@@ -1115,7 +1123,7 @@ private theorem M_view_facets (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     · have e := n5_M F
       have h50 := F.neg 5 0 (by decide)
       rcases ha.lt_or_eq with h | h
-      · exact lp_pos (by rw [e]; nlinarith [mul_pos (sub_pos.2 h) (neg_pos.2 h50)])
+      · exact lp_pos (by rw [e]; linarith only [mul_pos (sub_pos.2 h) (neg_pos.2 h50), h, h50])
       · refine lp_tie (by rw [e, ← h]; ring) ?_
         linarith
 
@@ -1166,11 +1174,11 @@ private theorem m52 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s 
   have hN3E : ⟪F.N 3, x 2 - x 0⟫ < 0 := by
     rw [F.inner_sub, F.zero 3 0 (by decide)]; linarith [F.neg 3 2 (by decide)]
   have hn3' : 0 < ⟪F.N 3, (x 5 - x 0) - lam • (x 2 - x 0)⟫ := by
-    rw [inner_sub_right, real_inner_smul_right, f5_n3 F]; nlinarith
+    rw [inner_sub_right, real_inner_smul_right, f5_n3 F]; nlinarith only [hl0, hN3E]
   have hκ0 : 0 < κ := by
     rw [hn3] at hn3'
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.2 hc) hW3.le]
+    linarith only [mul_nonneg (neg_nonneg.2 hc) hW3.le, hn3', hc, hW3]
   have hMZ : ⟪x 4 - x 0, x 5 - x 0⟫ = κ * ⟪x 4 - x 0, Wn x⟫ + lam * ⟪x 4 - x 0, x 2 - x 0⟫ := by
     have e : x 5 - x 0 = κ • Wn x + lam • (x 2 - x 0) := by
       have : (x 5 - x 0) - lam • (x 2 - x 0) = κ • Wn x := hZ
@@ -1179,10 +1187,12 @@ private theorem m52 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s 
   have hM := cf_mW hF
   have hME : 0 < ⟪x 4 - x 0, x 2 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hκ0.le (neg_nonneg.2 hM), mul_nonneg hl0.le (neg_nonneg.2 hc)]
+    linarith only [mul_nonneg hκ0.le (neg_nonneg.2 hM), mul_nonneg hl0.le (neg_nonneg.2 hc), hb4,
+      hMZ, hκ0, hM, hl0, hc]
   have c1 := real_inner_comm (x 4 - x 0) (x 5 - x 0)
   have c2 := real_inner_comm (x 4 - x 0) (x 2 - x 0)
-  nlinarith [mul_nonneg hκ0.le (neg_nonneg.2 hM), mul_pos (sub_pos.2 hl1) hME]
+  linarith only [mul_nonneg hκ0.le (neg_nonneg.2 hM), mul_pos (sub_pos.2 hl1) hME, hMZ, c1, c2,
+    hκ0, hM, hl1, hME]
 
 private theorem m62 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (h9 : P9 x) :
     ⟪x 2 - x 0, x 4 - x 0⟫ < ⟪x 6 - x 0, x 4 - x 0⟫ := by
@@ -1193,7 +1203,7 @@ private theorem m62 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s 
   have e2 : ⟪x 6 - x 2, x 4 - x 0⟫ = ⟪x 6 - x 0, x 4 - x 0⟫ - ⟪x 2 - x 0, x 4 - x 0⟫ := by
     rw [← inner_sub_left]; congr 1; abel
   rw [real_inner_comm] at e
-  nlinarith [mul_pos hβ h8]
+  linarith only [mul_pos hβ h8, e, e2, hβ, h8]
 
 theorem a_lt_one {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t)
     (hs1 : s < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
@@ -1239,7 +1249,7 @@ theorem a_lt_one {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t)
     have hn0 : ⟪x 5 - x 0, x 4 - x 6⟫ = 0 := by
       by_contra hc
       have : ⟪x 5 - x 0, x 4 - x 6⟫ < 0 := lt_of_le_of_ne hn hc
-      nlinarith [mul_pos ht (neg_pos.2 this)]
+      linarith only [mul_pos ht (neg_pos.2 this), hF34', ht, this]
     have hDN : ⟪x 4 - x 6, x 5 - x 0⟫ = 0 := by rw [real_inner_comm]; exact hn0
     have h9 := h0_reduce hF hs1.le ((n8_F5_sign F hx3 ht).2.1 hs1).le hDM hDN
     have h62 := m62 hF h9

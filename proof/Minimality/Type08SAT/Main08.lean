@@ -17,6 +17,8 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08.SAT
 
 variable {x : Fin 7 → ℝ³}

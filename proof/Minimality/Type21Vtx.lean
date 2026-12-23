@@ -254,7 +254,7 @@ theorem isRupert_vSector {x : Fin 7 → ℝ³} (T : InjNoSeg x) {v a b n m m' : 
           rw [hdm, hdm']; simp only [he, det3_expand, PiLp.add_apply, PiLp.sub_apply,
             PiLp.smul_apply, smul_eq_mul]; ring
         rw [this]
-        have k : 0 < δ * (δ * s' - s * δ') := by nlinarith [mul_self_pos.mpr hδ]
+        have k : 0 < δ * (δ * s' - s * δ') := by nlinarith only [mul_self_pos.mpr hδ, hs0', hs0, hδδ]
         have := mul_pos k (mul_self_pos.mpr hD)
         linarith [this]
     · rcases hQall z h3 with rfl | rfl | rfl | rfl
@@ -272,7 +272,7 @@ theorem isRupert_vSector {x : Fin 7 → ℝ³} (T : InjNoSeg x) {v a b n m m' : 
             PiLp.smul_apply, smul_eq_mul]; ring
         rw [this]
         have k : 0 < δ * (δ * (1 - s') - (1 - s) * δ') := by
-          nlinarith [mul_self_pos.mpr hδ]
+          nlinarith only [mul_self_pos.mpr hδ, hs1', hs1, hδδ]
         have := mul_pos k (mul_self_pos.mpr hD)
         linarith [this]
     · exact absurd h2 hbQ
@@ -326,7 +326,7 @@ theorem quad_offsets {x : Fin 7 → ℝ³} (T : InjNoSeg x) {v a b m₁ m₂ : F
     have k2 : ⟪F₁.N, x m₂ - x v⟫ < 0 := by
       rw [← F₁.hN, F₁.zero v hv1, sub_zero]; exact F₁.neg m₂ h21
     rw [k] at k1
-    exact pos_of_mul_neg_left k1 k2.le |> fun h => by nlinarith
+    exact pos_of_mul_neg_left k1 k2.le |> fun h => by linarith only [h]
   have hα : 0 < α := by
     have k := congrArg (fun w => ⟪F₂.N, w⟫) hab'
     simp only [inner_add_right, real_inner_smul_right, F₂.inner_sub h22 hv2, mul_zero,
@@ -335,7 +335,7 @@ theorem quad_offsets {x : Fin 7 → ℝ³} (T : InjNoSeg x) {v a b m₁ m₂ : F
     have k2 : ⟪F₂.N, x m₁ - x v⟫ < 0 := by
       rw [← F₂.hN, F₂.zero v hv2, sub_zero]; exact F₂.neg m₁ h12
     rw [k] at k1
-    exact pos_of_mul_neg_left k1 k2.le |> fun h => by nlinarith
+    exact pos_of_mul_neg_left k1 k2.le |> fun h => by linarith only [h]
   -- the offsets: `α δ₁ + β δ₂ = 0`, `δ₁ ≠ 0`
   have hsum : α * δ₁ + β * δ₂ = 0 := by
     have k : (α * s₁ + β * s₂ - 1) • (x a - x v) + (α * δ₁ + β * δ₂) • u = 0 := by
@@ -527,7 +527,7 @@ theorem isRupert_vTriLim {x : Fin 7 → ℝ³} (T : InjNoSeg x) {v a b n m₁ m�
         have h2 := min_le_left ⟪x v, u⟫ ⟪x a, u⟫
         have h3 := min_le_right ⟪x v, u⟫ ⟪x a, u⟫
         rw [zm] at h1
-        rcases le_total ⟪x v, u⟫ ⟪x a, u⟫ with h4 | h4 <;> nlinarith [hcv.1]
+        rcases le_total ⟪x v, u⟫ ⟪x a, u⟫ with h4 | h4 <;> linarith only [hcv.1, this, h1]
       · have h1 := lt_of_le_of_lt (le_max_right _ _) h
         have h2 := min_le_max (a := ⟪x v, u⟫) (b := ⟪x a, u⟫)
         linarith
@@ -539,7 +539,7 @@ theorem isRupert_vTriLim {x : Fin 7 → ℝ³} (T : InjNoSeg x) {v a b n m₁ m�
         have := mul_neg_of_neg_of_pos this huu
         have h1 := lt_of_lt_of_le h (min_le_left _ _)
         rw [zm] at h1
-        nlinarith [hcv.2]
+        linarith only [hcv.2, this, h1]
   have hall₁ : ∀ i ∈ SQ, i = v ∨ i = a ∨ i = m₁ ∨ i = m₂ := hQall
   have hall₂ : ∀ i ∈ SQ, i = v ∨ i = a ∨ i = m₂ ∨ i = m₁ := fun i hi => by
     rcases hQall i hi with h | h | h | h
@@ -605,9 +605,9 @@ theorem h4_of_sepP (E : VtxConf V u v a c b p q n Na Nb κa κb)
   rw [e] at h
   have h1 := mul_self_nonneg (det3 (c - a) (b - a) (v - a))
   have h2 : δ * (det3 (c - a) (b - a) (v - a) * det3 (c - a) (b - a) u) < 0 := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - s) h1]
+    linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - s) h1, hs1, h, h1]
   have h3 : det3 (c - a) (b - a) (v - a) * det3 (c - a) (b - a) u < 0 := by
-    by_contra hc; push Not at hc; nlinarith [mul_nonneg hδ.le hc]
+    by_contra hc; push Not at hc; linarith only [mul_nonneg hδ.le hc, h2, hδ, hc]
   linarith
 
 private theorem det3_copl_eq (a c b m : ℝ³) :
@@ -703,14 +703,14 @@ theorem esc_of_cone {u v a c b w y : ℝ³} {δ ε : ℝ} (hy : y ≠ 0)
       rw [key]
       rcases hnz with hnz | hnz | hnz
       · have := mul_pos (lt_of_le_of_ne h1 (Ne.symm hnz)) p1
-        nlinarith [mul_nonneg h2 p2.le, mul_nonneg h3 p3.le]
+        linarith only [mul_nonneg h2 p2.le, mul_nonneg h3 p3.le, this, h2, p2, h3, p3]
       · have := mul_pos (lt_of_le_of_ne h2 (Ne.symm hnz)) p2
-        nlinarith [mul_nonneg h1 p1.le, mul_nonneg h3 p3.le]
+        linarith only [mul_nonneg h1 p1.le, mul_nonneg h3 p3.le, this, h1, p1, h3, p3]
       · have := mul_pos (lt_of_le_of_ne h3 (Ne.symm hnz)) p3
-        nlinarith [mul_nonneg h1 p1.le, mul_nonneg h2 p2.le]
+        linarith only [mul_nonneg h1 p1.le, mul_nonneg h2 p2.le, this, h1, p1, h2, p2]
     exact pos_of_mul_pos_right hpos hDD.le
   have := mul_pos hεδ hyu
-  nlinarith [mul_self_nonneg ε]
+  nlinarith only [mul_self_nonneg ε, this, hδy]
 
 /-- **`V`'s quadrilateral closing at the limit** (Lemma 18.2 with §22.3–22.10, 22.13, 22.14).  The
 shapes `K_n → x` carry the four-corner certificate `v a c b` at views `u_n → u`; the faces at `v`
@@ -771,7 +771,7 @@ theorem isRupert_vQuadLim {x : Fin 7 → ℝ³} (T : Facets21 x) {v a c b h w n 
   have hδy : δw * ⟪y, u⟫ ≤ 0 := by
     rw [hcrw, real_inner_smul_left] at c4
     have hC : 0 < ⟪cross (x a - x v) u, cross (x a - x v) u⟫ := real_inner_self_pos.mpr hcu
-    nlinarith
+    nlinarith only [c4, hC]
   have hDg : det3 (x b - x v) (x v - x a) (x w - x v) ≠ 0 := by
     have e : det3 (x b - x v) (x v - x a) (x w - x v) =
         -det3 (x a - x v) (x w - x v) (x b - x v) := by

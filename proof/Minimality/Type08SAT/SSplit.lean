@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type08SAT.TRule
 public import Minimality.Type08SAT.TLink
+import Mathlib.Data.List.GetD
 
 @[expose] public section
 
@@ -38,6 +39,8 @@ set_option maxRecDepth 100000
 open scoped RealInnerProductSpace
 open Finset
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08T.SAT
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT Minimality.H08.SAT
 
@@ -201,7 +204,7 @@ private theorem entS_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (hk : entK a b
     Sg3 (rho g) (entS a b c) (det3 (g.dv a) (g.dv b) (g.dv c)) := by
   have E := entOK_tab3 hG.hF hG.hO
   have T : ∀ x y z, hasTri x y z = true →
-      Sg3 (rho g) (triOf x y z) (det3 (g.dv x) (g.dv y) (g.dv z)) := fun x y z h => E.ent x y z (by rwa [hasTri_eq] at h)
+      Sg3 (rho g) (triOf x y z) (det3 (g.dv x) (g.dv y) (g.dv z)) := fun x y z h => E.ent x y z h
   unfold entS entK at *
   split_ifs at hk ⊢ with h1 h2 h3 h4 h5 h6
   · exact T _ _ _ hk
@@ -530,8 +533,8 @@ private theorem binet_Q (d1 d2 a b : ℝ³) : det3 d1 d2 (cross a b) = ⟪a, d1�
 /-- The rows of the line `Q` zero sum (family 42, tag `42 key e1 e2`, `key` = line view `e`, `(A, B) = lines[e - 21]`):
 `zsum{-Q, F_A(e1) F_B(e2), -F_B(e1) F_A(e2)}`. -/
 def rows42 (key e1 e2 : Nat) : List (List LitW) :=
-  let A := (lines.getD (key - 21) (0, 0)).1
-  let B := (lines.getD (key - 21) (0, 0)).2
+  let A := (Shape.lines.getD (key - 21) (0, 0)).1
+  let B := (Shape.lines.getD (key - 21) (0, 0)).2
   z4W (negSW (QS 0 key e1 e2)) (mul3W (FdW A e1) (FdW B e2)) (negSW (mul3W (FdW B e1) (FdW A e2))) zeroSW
 
 def chk42 (key e1 e2 : Nat) (cl : List LitW) : Bool :=
@@ -546,18 +549,18 @@ theorem chk42_sound {g : Geo} (hG : GeoOK g) {key e1 e2 : Nat} {cl : List LitW} 
   refine anyCovW_holds (rhoW_proper g) hcov ?_
   have hP := rhoW_proper g
   have hGt := rhoW_gateOK g
-  have hv : g.vv key = cross (g.N (lines.getD (key - 21) (0, 0)).1) (g.N (lines.getD (key - 21) (0, 0)).2) := by
+  have hv : g.vv key = cross (g.N (Shape.lines.getD (key - 21) (0, 0)).1) (g.N (Shape.lines.getD (key - 21) (0, 0)).2) := by
     simp [Geo.vv, show ¬ key < 21 by omega]
   have hQ := (SgW_Q g 0 key e1 e2).neg
   refine z4W_sound hQ
-    ((FdW_sound (t := (lines.getD (key - 21) (0, 0)).1) hG h1).mul3 hP hGt
-      (FdW_sound (t := (lines.getD (key - 21) (0, 0)).2) hG h2))
-    ((FdW_sound (t := (lines.getD (key - 21) (0, 0)).2) hG h1).mul3 hP hGt
-      (FdW_sound (t := (lines.getD (key - 21) (0, 0)).1) hG h2)).neg
+    ((FdW_sound (t := (Shape.lines.getD (key - 21) (0, 0)).1) hG h1).mul3 hP hGt
+      (FdW_sound (t := (Shape.lines.getD (key - 21) (0, 0)).2) hG h2))
+    ((FdW_sound (t := (Shape.lines.getD (key - 21) (0, 0)).2) hG h1).mul3 hP hGt
+      (FdW_sound (t := (Shape.lines.getD (key - 21) (0, 0)).1) hG h2)).neg
     (SgW_zero hP) ?_
-  rw [Qv, qvVec, ite_eq_left rfl, hv, binet_Q, real_inner_comm (g.dv e1) (g.N (lines.getD (key - 21) (0, 0)).1),
-    real_inner_comm (g.dv e1) (g.N (lines.getD (key - 21) (0, 0)).2),
-    real_inner_comm (g.dv e2) (g.N (lines.getD (key - 21) (0, 0)).2)]
+  rw [Qv, qvVec, ite_eq_left rfl, hv, binet_Q, real_inner_comm (g.dv e1) (g.N (Shape.lines.getD (key - 21) (0, 0)).1),
+    real_inner_comm (g.dv e1) (g.N (Shape.lines.getD (key - 21) (0, 0)).2),
+    real_inner_comm (g.dv e2) (g.N (Shape.lines.getD (key - 21) (0, 0)).2)]
   ring
 
 /-- The rows of the tie `Q` zero sum (family 43, tag `43 key e1 e2`, `key = 32 t + f`):

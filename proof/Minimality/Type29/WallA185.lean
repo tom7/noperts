@@ -102,7 +102,7 @@ private theorem main_bundle (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : St
     have := hOS hs.le hq hJ
     linarith
   have hLpos : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c) := by
-    nlinarith [mul_pos H.hs (sub_pos.2 hhk)]
+    linarith only [mul_pos H.hs (sub_pos.2 hhk), hordS, hhk]
   have hck : k ≤ c := hCK hs hq
   have hg : 0 < 1 + c - k := by linarith
   have h4' : h * (1 + c) ≤ k * a := hH4 hs hq hJ
@@ -131,7 +131,7 @@ private theorem main_bundle (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : St
       have hd := congrArg (fun v => ⟪v, TT x a h c e k⟫) e0
       simp only [inner_add_left, inner_sub_left (_ • _) (_ • _), real_inner_smul_left] at hd
       have hby : b * ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 := by
-        nlinarith [hd, h0T, hPT, hXT, H.hh, sub_pos.2 hha]
+        nlinarith only [hd, h0T, hPT, hXT, H.hh, sub_pos.2 hha, hha]
       exact nonpos_of_mul_nonpos_right hby H.hb
     · exact (Transport.rowsT' N hN hD.ha2 hD.hb0 L H hG hm).2.1
   exact ⟨H, h1, hhk, hha, hg, hLpos, hGpos, hCP, hYP, hCY, hUC, hUY, hUB, hahs, hYT⟩

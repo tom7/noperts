@@ -1,6 +1,7 @@
 module
 
 public import MathlibSubset
+import Mathlib.Data.List.GetD
 
 /-!
 # No unimodal view: the checker and its soundness

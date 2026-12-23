@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Tactic
+public import MathlibSubset
 public import Minimality.LeafBUpper3G
 
 @[expose] public section

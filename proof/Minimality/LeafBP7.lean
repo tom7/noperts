@@ -57,7 +57,7 @@ theorem cap5v {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t
   have hT : 0 < Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2 := by
     have h' := hM
     simp only [m00, m01, m11] at h'
-    nlinarith [h']
+    linarith only [h']
   have P2 : oblX2 x 5 * (((Gm x 2 2 - Gm x 0 2) * (-Gm x 0 1) + (Gm x 0 0 - Gm x 0 2) * (-Gm x 1 2)) /
       (Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2)) ≤ oblX6 x 5 - (1 - oblX0 x 5) := by
     have : (Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2) = Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2 := rfl
@@ -90,7 +90,7 @@ theorem q_lt (F : S0xFac 9 s0x_S24 x) :
   -- p a0 + (q + r) κ = κ ; a0 = -w κ
   have ha0 : a0 = - omega3 x * κ := by
     have : oblX0 x 3 * (a0 + omega3 x * κ) = 0 := by
-      nlinarith [hpw]
+      nlinarith only [hpw, c0, hk]
     rcases mul_eq_zero.1 this with h | h
     · exact absurd h hp.ne'
     · linarith
@@ -99,7 +99,7 @@ theorem q_lt (F : S0xFac 9 s0x_S24 x) :
     rw [ha0] at this; rw [hκ] at this ⊢; linarith
   have h5' : κ * (-(oblX0 x 5) * omega3 x + oblX2 x 5 + oblX6 x 5 - 1) < 0 := by rw [← this]; exact h5
   have : -(oblX0 x 5) * omega3 x + oblX2 x 5 + oblX6 x 5 - 1 < 0 := by
-    by_contra h; push Not at h; nlinarith [mul_nonneg hκp.le h]
+    by_contra h; push Not at h; linarith only [mul_nonneg hκp.le h, h5, this, hκp, h]
   linarith
 
 /-- first A20 row with the slack `λ5`, cleared of denominators:

@@ -43,15 +43,15 @@ private theorem needle_slice_gap (yu yl yF m E σ σ' σ₂ : ℝ) (hσ : 0 ≤ 
   have hσ₂ : 0 ≤ σ₂ := hσ.trans hσ2
   rcases le_total yu yF with h1 | h1
   · -- yF above the top: only the lower line moves against us
-    nlinarith [mul_nonneg hσ (sub_nonneg.2 h1), mul_nonneg (sub_nonneg.2 hσ'2)
-      (show 0 ≤ yF - yl by linarith), mul_nonneg hσ₂ (show 0 ≤ m + E - yF + (yl - m) by linarith)]
+    linarith only [mul_nonneg hσ (sub_nonneg.2 h1),
+      mul_nonneg (sub_nonneg.2 hσ'2)
+      (show 0 ≤ yF - yl by linarith),
+      mul_nonneg hσ₂ (show 0 ≤ m + E - yF + (yl - m) by linarith), hσ, h1, hσ'2, hh, hσ₂, hl1,
+      hF2]
   · rcases le_total yF yl with h2 | h2
-    · nlinarith [mul_nonneg hσ' (sub_nonneg.2 h2), mul_nonneg (sub_nonneg.2 hσ2)
-        (show 0 ≤ yu - yF by linarith),
-        mul_nonneg hσ₂ (show 0 ≤ m + E - yu + (yF - m) by linarith)]
-    · nlinarith [mul_nonneg (sub_nonneg.2 hσ2) (sub_nonneg.2 h1),
-        mul_nonneg (sub_nonneg.2 hσ'2) (sub_nonneg.2 h2),
-        mul_nonneg hσ₂ (show 0 ≤ m + E - yu + (yl - m) by linarith)]
+    · linarith only [mul_nonneg hσ' (sub_nonneg.2 h2), mul_nonneg (sub_nonneg.2 hσ2)
+        (show 0 ≤ yu - yF by linarith), mul_nonneg hσ₂ (show 0 ≤ m + E - yu + (yF - m) by linarith), hσ', h2, hσ2, h1, hσ₂, hu2, hF1]
+    · linarith only [mul_nonneg (sub_nonneg.2 hσ2) (sub_nonneg.2 h1), mul_nonneg (sub_nonneg.2 hσ'2) (sub_nonneg.2 h2), mul_nonneg hσ₂ (show 0 ≤ m + E - yu + (yl - m) by linarith), hσ2, h1, hσ'2, h2, hσ₂, hu2, hl1]
 
 /-- The rectangle choice: a margin `δ > 0` and a bottom `c₁` such that the four corners
 `(δ + s(μ+δ), c₁ + τ(w+δ))` lie strictly inside the triangle `(0,yu), (0,yl), (ρ,yF)`. -/
@@ -66,7 +66,7 @@ private theorem needle_rect (yu yl yF m E μ w ρ : ℝ) (hρ : 0 < ρ) (hμ : 0
   have hh : yl ≤ yu := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_nonneg hw hρ.le, mul_nonneg hμ hE]
+    nlinarith only [mul_nonneg hw hρ.le, mul_nonneg hμ hE, hgap, hw, hρ, hμ, hE, hc]
   set g := (yu - yl - w) * ρ - μ * E with hg
   have hg0 : 0 < g := by rw [hg]; nlinarith
   obtain ⟨δ, hδ0, hδg⟩ : ∃ δ : ℝ, 0 < δ ∧ 4 * δ * (E + ρ) = g :=
@@ -83,7 +83,7 @@ private theorem needle_rect (yu yl yF m E μ w ρ : ℝ) (hρ : 0 < ρ) (hμ : 0
     have e2 : 0 < ((yu - yl) - σb * E - (w + 2 * δ)) * ρ := by rw [e1]; positivity
     by_contra hc
     push Not at hc
-    nlinarith
+    nlinarith only [e2, hρ, hc]
   set ℓa := yl + σa * (yF - yl)
   set ℓb := yl + σb * (yF - yl)
   refine ⟨δ, max ℓa ℓb + δ, hδ0, ?_⟩
@@ -92,8 +92,8 @@ private theorem needle_rect (yu yl yF m E μ w ρ : ℝ) (hρ : 0 < ρ) (hμ : 0
       (yu - yl) - σb * E ≤ (yu + σ * (yF - yu)) - (yl + σ' * (yF - yl)) :=
     fun σ σ' h1 h2 h3 h4 => needle_slice_gap yu yl yF m E σ σ' σb h1 h2 h3 h4 hu hl hF hh
   intro s τ hs hτ
-  have hτ0 : 0 ≤ τ * (w + δ) := by rcases hτ with rfl | rfl <;> nlinarith
-  have hτ1 : τ * (w + δ) ≤ w + δ := by rcases hτ with rfl | rfl <;> nlinarith
+  have hτ0 : 0 ≤ τ * (w + δ) := by rcases hτ with rfl | rfl <;> linarith only [hw, hδ0]
+  have hτ1 : τ * (w + δ) ≤ w + δ := by rcases hτ with rfl | rfl <;> linarith only [hw, hδ0]
   have hmax : max ℓa ℓb = ℓa ∨ max ℓa ℓb = ℓb := max_choice ℓa ℓb
   rcases hs with rfl | rfl
   · rw [← hσa]
@@ -134,7 +134,7 @@ theorem boxApplies_of_needleGap_core (V : Finset ℝ³)
   have hh : 0 < ⟪u', Pu⟫ - ⟪u', Pl⟫ := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_nonneg hw hρ.le, mul_nonneg hμ hE]
+    nlinarith only [mul_nonneg hw hρ.le, mul_nonneg hμ hE, hgap, hw, hρ, hμ, hE, hc]
   set yu := ⟪u', Pu⟫ with hyu
   set yl := ⟪u', Pl⟫ with hyl
   set yF := ⟪u', F⟫ with hyF

@@ -39,7 +39,7 @@ private theorem wr4_f6 {A C m t α β γ P nA nC : ℝ} (hC : 0 < C) (hm : 0 < m
   have hnA : 0 < nA := by
     have : 0 < m * nA := by rw [h1]; exact mul_pos (by linarith) hP
     exact (mul_pos_iff_of_pos_left hm).1 this
-  rw [hnC]; nlinarith [mul_pos hC hnA]
+  rw [hnC]; linarith only [mul_pos hC hnA, hC, hnA]
 
 private theorem wr4_f7m {A C α β γ P nA : ℝ} (hA : 0 < A) (hC : 0 < C) (hα0 : 0 < α) (hP : 0 < P)
     (hreg : C * (β + γ - 1) ≤ A * α) (e2 : P = α * nA + β * P + γ * P) :
@@ -59,9 +59,11 @@ private theorem wr4_f7m {A C α β γ P nA : ℝ} (hA : 0 < A) (hC : 0 < C) (hα
     have h0 : C * (β + γ - 1) - A * α = 0 := (mul_eq_zero.1 hkey.symm).resolve_left hP.ne'
     have hpos : 0 < β + γ - 1 := by
       by_contra hn
-      nlinarith [mul_pos hA hα0, mul_nonneg hC.le (not_lt.1 hn |> fun h => by linarith : (0:ℝ) ≤ 1 - (β + γ))]
+      linarith only [mul_pos hA hα0,
+        mul_nonneg hC.le (not_lt.1 hn |> fun h => by linarith : (0:ℝ) ≤ 1 - (β + γ)), hn, h0,
+        hA, hα0, hC]
     have : α * nA = P * (1 - β - γ) := by linear_combination e2.symm
-    nlinarith [mul_pos hP hpos]
+    nlinarith only [mul_pos hP hpos, h, hA, hP, hC]
 
 private theorem k0gap_c6 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) :
     k0c6 x = oblX0 x 5 + k0DK x := by
@@ -175,7 +177,7 @@ private theorem k0gap_r4_chain (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64
   · left; linarith
   · rcases lt_trichotomy (1 - (vmAl x + vmGa x)) 0 with h | h | h
     · right; left; linarith
-    · left; right; refine ⟨by linarith, Or.inl ?_⟩; nlinarith [mul_pos hal hA]
+    · left; right; refine ⟨by linarith only [e62, h, d62, hal, hA], Or.inl ?_⟩; linarith only [mul_pos hal hA, e62, h, d62, hal, hA]
     · left; left; linarith
 
 theorem k0gap_R4_W0 (F : S0xFac 9 s0x_S24 x)
@@ -191,10 +193,10 @@ theorem k0gap_R4_W0 (F : S0xFac 9 s0x_S24 x)
   have hc6 := k0gap_c6 F hkJ
   have ha5 := vm_a5_pos F
   have hk0 : vmA x * (-k0DK x) < vmC x * k0c6 x := by
-    rw [hDK0, hc6, hDK0]; nlinarith [mul_pos hC ha5]
+    rw [hDK0, hc6, hDK0]; linarith only [mul_pos hC ha5, hC, ha5]
   have hc4 := w_c4 F hkJ hk0
   have hk6 : vmA x * (t * vmBe x - 1) < vmC x * vmGa x := by
-    rw [hbe]; nlinarith [mul_pos hC hga]
+    rw [hbe]; linarith only [mul_pos hC hga, hC, hga]
   obtain ⟨l60, l05, l53, l23, l62⟩ := k0gap_r4_chain F hc hRA hdec hm ht0 hs1 hal hga
   have f4 := w_f4 F
   have f4b : 0 < ⟪F.N 4, x 4 - x 3⟫ := by

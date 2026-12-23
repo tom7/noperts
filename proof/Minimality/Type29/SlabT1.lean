@@ -69,30 +69,31 @@ private theorem V8_facings (N : NF29 x) (hb0 : 0 < N.b0) (hC : CellT1Slab N) :
   have hQ : 0 < Q N := N.hF5
   have hS : 0 < S N := by unfold S; linarith [N.hst]
   have hd234 := N.d234
-  have ha0 : N.a0 + N.h0 < 0 := by nlinarith [N.hh0]
+  have ha0 : N.a0 + N.h0 < 0 := by nlinarith only [N.hh0, ha, hs1]
   have hE0 : 0 < t3E3r N.a0 N.b0 N.h0 N.s N.t + (N.s - 1) := by
     unfold t3E3r
-    nlinarith [mul_pos hb0 (sub_pos.2 hs1), mul_pos (neg_pos.2 ha0) (by linarith : (0:ℝ) < N.t)]
+    linarith only [mul_pos hb0 (sub_pos.2 hs1),
+      mul_pos (neg_pos.2 ha0) (by linarith : (0:ℝ) < N.t), ht1, hb0, hs1, ha0]
   intro t
   fin_cases t <;> intro h1 h7 <;> try simp only [Fin.isValue] at h1 h7 ⊢
   · rw [inner_V3, show faceT3 N ⟨0, by decide⟩ = _ from faceT3_0 N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD (mul_pos hQ hE0)]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by linarith only [mul_pos hD (mul_pos hQ hE0), hD, hQ, hE0]⟩
   · exact absurd rfl h1
   · rw [inner_V3, show faceT3 N ⟨2, by decide⟩ = _ from faceT3_2 N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD hE2]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by linarith only [mul_pos hD hE2, hD, hE2]⟩
   · rw [inner_V3, show faceT3 N ⟨3, by decide⟩ = _ from faceT3_3 N]
     exact ⟨fun h => absurd h (by decide), fun _ => by
-      nlinarith [mul_pos hD (mul_pos (neg_pos.2 N.ha0) (neg_pos.2 hE3))]⟩
+      linarith only [mul_pos hD (mul_pos (neg_pos.2 N.ha0) (neg_pos.2 hE3)), hD, hE3]⟩
   · rw [inner_V3, show faceT3 N ⟨4, by decide⟩ = _ from faceT3_4 N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD hE4]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by linarith only [mul_pos hD hE4, hD, hE4]⟩
   · rw [inner_V3, show faceT3 N ⟨5, by decide⟩ = _ from faceT3_5 N]
     exact ⟨fun _ => mul_pos hD (mul_pos N.hh0 (sub_pos.2 hs1)), fun h => absurd h (by decide)⟩
   · rw [inner_V3, show faceT3 N ⟨6, by decide⟩ = _ from faceT3_6 N]
     exact ⟨fun h => absurd h (by decide), fun _ => by
-      nlinarith [mul_pos hD (mul_pos (neg_pos.2 ha0) hd234)]⟩
+      linarith only [mul_pos hD (mul_pos (neg_pos.2 ha0) hd234), hD, ha0, hd234]⟩
   · exact absurd rfl h7
   · rw [inner_V3, show faceT3 N ⟨8, by decide⟩ = _ from faceT3_8 N]
-    exact ⟨fun _ => by nlinarith [mul_pos hD (mul_pos (neg_pos.2 ha) hS)],
+    exact ⟨fun _ => by linarith only [mul_pos hD (mul_pos (neg_pos.2 ha) hS), hD, ha, hS],
       fun h => absurd h (by decide)⟩
 
 /-! ### Pure algebra -/
@@ -104,11 +105,10 @@ private theorem slab_first (p q s t d3 d4 d5 : ℝ) (hp : 0 < p) (hq : 0 < q) (h
     ¬ (d4 ≤ 0 ∧ d4 ≤ d3 ∧ d5 ≤ 0 ∧ d5 ≤ d3) := by
   rintro ⟨e1, e2, e3, e4⟩
   rcases le_total d5 d4 with h | h
-  · have h6 : s * d4 + t * d5 ≤ d4 := by nlinarith
-    nlinarith [mul_nonneg hp.le (sub_nonneg.2 e2), mul_nonneg hp.le (sub_nonneg.2 h6),
-      mul_nonneg hq.le (sub_nonneg.2 h6)]
-  · nlinarith [mul_nonneg hp.le (sub_nonneg.2 e4), mul_nonneg (sub_nonneg.2 hpq.le) (neg_nonneg.2 e1),
-      mul_nonneg (by nlinarith : 0 ≤ p * (t - 1) + q * t) (neg_nonneg.2 e3)]
+  · have h6 : s * d4 + t * d5 ≤ d4 := by nlinarith only [e3, hs, e1, ht]
+    linarith only [mul_nonneg hp.le (sub_nonneg.2 e2), mul_nonneg hp.le (sub_nonneg.2 h6),
+      mul_nonneg hq.le (sub_nonneg.2 h6), hv, hp, e2, h6, hq]
+  · linarith only [mul_nonneg hp.le (sub_nonneg.2 e4), mul_nonneg (sub_nonneg.2 hpq.le) (neg_nonneg.2 e1), mul_nonneg (by nlinarith : 0 ≤ p * (t - 1) + q * t) (neg_nonneg.2 e3), hv, hp, e4, hpq, e1, hq, ht, e3]
 
 /-- `1, 3` weakly below `4, 5` forces the tie `d4 = 0`, `(t - 1) d5 = 0`. -/
 private theorem slab_second (s t d4 d5 : ℝ) (hs : 1 < s) (ht : 1 ≤ t)
@@ -117,11 +117,11 @@ private theorem slab_second (s t d4 d5 : ℝ) (hs : 1 < s) (ht : 1 ≤ t)
   have h1 : 0 ≤ s * d4 := mul_nonneg (by linarith) e3
   have h2 : 0 ≤ (t - 1) * d5 := mul_nonneg (by linarith) e4
   constructor
-  · have : s * d4 = 0 := by nlinarith
+  · have : s * d4 = 0 := by linarith only [h1, hC, h2]
     rcases mul_eq_zero.1 this with h | h
     · linarith
     · exact h
-  · nlinarith
+  · linarith only [h2, hC, h1]
 
 /-! ### The base view: robust unimodality unless the tie -/
 
@@ -153,7 +153,7 @@ private theorem V8_hv (N : NF29 x) (hC : CellT1Slab N) :
   have hvv : 0 < ⟪VT3 N, VT3 N⟫ := real_inner_self_pos.2 (V8_ne N hC)
   obtain ⟨e3, e4, -⟩ := V8_depths N
   rw [V8_vv, e3, e4] at hvv
-  nlinarith
+  linarith only [hvv]
 
 /-- `4, 5` weakly below `1, 3` never happens at the view (no tie needed). -/
 private theorem V8_first (N : NF29 x) (hC : CellT1Slab N) :
@@ -178,7 +178,7 @@ private theorem V8_second (N : NF29 x) (hOB : OB6 x) (hC : CellT1Slab N)
       mul_nonneg (mul_nonneg (by linarith) N.hh0.le) (neg_nonneg.2 hOB.2.1)
     have h2 : 0 ≤ (-N.a0 - N.s * N.h0) * (-⟪x 4 - x 6, x 5 - x 6⟫) :=
       mul_nonneg (by linarith) (neg_nonneg.2 hOB.2.2)
-    nlinarith
+    linarith only [h1, h2]
   obtain ⟨-, -, e5⟩ := V8_depths N
   rw [e5] at hCv
   exact slab_second N.s N.t _ _ hs1 ht1 hCv h4 h5
@@ -214,7 +214,7 @@ private theorem V8_leaf (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT1
         (s0x_fac29 N.facets).zero 1 1 (by decide), sub_self]
     · rw [(s0x_fac29 N.facets).inner_sub, fdiffB, slk15_7]
       intro h
-      nlinarith [mul_pos hD (sub_pos.2 hs1)]
+      linarith only [mul_pos hD (sub_pos.2 hs1), h, hD, hs1]
 
 /-! ### The tie: a lexicographic tilt -/
 
@@ -318,7 +318,7 @@ theorem tie_right_angles (N : NF29 x) (hOB : OB6 x) (hC : CellT1Slab N) (hT : Ti
   have hq : 0 < -N.a0 - N.s * N.h0 := by linarith [hC.2.2.1]
   have a1 := hOB.2.1
   have a2 := hOB.2.2
-  constructor <;> nlinarith [mul_nonneg hp.le (neg_nonneg.2 a1), mul_nonneg hq.le (neg_nonneg.2 a2)]
+  constructor <;> nlinarith only [mul_nonneg hp.le (neg_nonneg.2 a1), mul_nonneg hq.le (neg_nonneg.2 a2), h0, h1, hq, a2, hp, a1]
 
 /-! ### The three tilts -/
 
@@ -412,10 +412,10 @@ private theorem lexAny_tie_g43 (N : NF29 x) (hb0 : 0 < N.b0) (hC : CellT1Slab N)
   have hw1 : ⟪(s0x_fac29 N.facets).N 1, x 3 - x 4 + ε • (x 4 - x 1)⟫ < 0 := by
     rw [hw, inner_sub_right, real_inner_smul_right]
     have hh := N.hh0
-    have hp : 0 < -(N.a0 + N.h0) + ε * N.h0 := by nlinarith [mul_pos hε0 hh]
+    have hp : 0 < -(N.a0 + N.h0) + ε * N.h0 := by linarith only [mul_pos hε0 hh, ha, hε0, hh]
     by_contra hneg
     push Not at hneg
-    nlinarith [mul_nonneg hh.le hneg, mul_pos (neg_pos.2 hn4) hp]
+    linarith only [mul_nonneg hh.le hneg, mul_pos (neg_pos.2 hn4) hp, h01, hh, hneg, hn4, hp]
   have hw7 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 3 - x 4 + ε • (x 4 - x 1)⟫ := by
     rw [inner_add_right, real_inner_smul_right, seg_zero N 7 3 4 (by decide) (by decide), zero_add]
     exact mul_pos hε0 (tilt_m4 N)

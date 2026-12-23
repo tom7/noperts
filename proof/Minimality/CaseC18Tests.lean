@@ -27,14 +27,16 @@ lemma roof_p' : S.kp * (1 - S.tp) < S.hp * (1 - S.sp) := by
   have h := S.dp_lt_bp
   have e1 := S.bp_mul; have e2 := S.dp_mul
   have hs := S.sp_lt; have ht := S.tp_lt
-  nlinarith [mul_lt_mul_of_pos_right h (mul_pos (sub_pos.2 ht) (sub_pos.2 hs))]
+  nlinarith only [mul_lt_mul_of_pos_right h (mul_pos (sub_pos.2 ht) (sub_pos.2 hs)), h, ht, hs, e1,
+    e2]
 
 /-- The lower roof `d- < b-` cleared of denominators. -/
 lemma roof_m' : S.km * (1 - S.tm) < S.hm * (1 - S.sm) := by
   have h := S.dm_lt_bm
   have e1 := S.bm_mul; have e2 := S.dm_mul
   have hs := S.sm_lt; have ht := S.tm_lt
-  nlinarith [mul_lt_mul_of_pos_right h (mul_pos (sub_pos.2 ht) (sub_pos.2 hs))]
+  nlinarith only [mul_lt_mul_of_pos_right h (mul_pos (sub_pos.2 ht) (sub_pos.2 hs)), h, ht, hs, e1,
+    e2]
 
 /-- `c+ > a+` forces `s+ < t+` (roof). -/
 lemma sp_lt_tp (Hp : S.hp * S.sp < S.kp * S.tp) : S.sp < S.tp := by
@@ -44,7 +46,7 @@ lemma sp_lt_tp (Hp : S.hp * S.sp < S.kp * S.tp) : S.sp < S.tp := by
     mul_pos (sub_pos.2 Hp) (sub_pos.2 S.sp_lt)
   have h2 : 0 < S.sp * (S.hp * (1 - S.sp) - S.kp * (1 - S.tp)) :=
     mul_pos S.sp_pos (sub_pos.2 hr)
-  have h3 : S.kp * (S.tp - S.sp) > 0 := by nlinarith
+  have h3 : S.kp * (S.tp - S.sp) > 0 := by linarith only [h1, h2]
   exact lt_of_sub_pos (pos_of_mul_pos_right h3 hk.le |> fun h => h) 
 
 end Shape18
@@ -78,10 +80,10 @@ private theorem A_of_pos4 {p q r s z0 z1 z2 z3 : ℝ} (hp : 0 < p) (hq : 0 < q) 
   have h' : (r + s) * (r * z2 + s * z0 - p * z1 - q * z3) < 0 := by
     have : r * z2 + s * z0 - p * z1 - q * z3 < 0 := by linarith
     exact mul_neg_of_pos_of_neg (add_pos hr hs) this
-  nlinarith [mul_nonneg (mul_pos hp hs).le (sub_nonneg.2 c1),
+  linarith only [mul_nonneg (mul_pos hp hs).le (sub_nonneg.2 c1),
     mul_nonneg (mul_pos hp hr).le (sub_nonneg.2 c3),
     mul_nonneg (mul_pos hq hs).le (sub_nonneg.2 c2),
-    mul_nonneg (mul_pos hq hr).le (sub_nonneg.2 c4)]
+    mul_nonneg (mul_pos hq hr).le (sub_nonneg.2 c4), iden, h', hp, hs, c1, hr, c3, hq, c2, c4]
 
 private theorem A_lex4 {z w : ZMod 4 → ℝ} {p q r s : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)
     (hs : 0 < s) (hT : p + q = r + s) (h : 0 < p * z 1 + q * z 3 - r * z 2 - s * z 0) :
@@ -116,7 +118,7 @@ private theorem tB_cyc (S : Shape18) (_B2 : S.hm * S.tp < S.hp * (1 - S.tm)) (_B
   all_goals
     simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
-    | (left; linarith [a1, a2, a3, a4, a5])
+    | (left; linarith only [a1, a2, a3, a4, a5])
 
 private theorem tB_rest2 (S : Shape18) (B3 : S.km * S.tp < S.hp * (1 - S.sm)) :
     ∀ i : ZMod 4,
@@ -136,7 +138,7 @@ private theorem tB_rest2 (S : Shape18) (B3 : S.km * S.tp < S.hp * (1 - S.sm)) :
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
-    | (left; linarith [a1, a2, a3, a4, a5, a6])
+    | (left; linarith only [a1, a2, a3, a4, a5, a6, B3])
 
 private theorem tB_rest5 (S : Shape18) (_B2 : S.hm * S.tp < S.hp * (1 - S.tm)) (_B3 : S.km * S.tp < S.hp * (1 - S.sm)) :
     ∀ i : ZMod 4,
@@ -177,7 +179,7 @@ private theorem tB_rest6 (S : Shape18) (B2 : S.hm * S.tp < S.hp * (1 - S.tm)) :
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
-    | (left; linarith [a1, a2, a3, a4, a5, a6, a7, a8, a9])
+    | (left; linarith only [a1, a2, a3, a4, a5, a6, a7, a8, a9, B2])
     | (right; refine ⟨by ring, by linarith [a1, a2, a3, a4, a5, a6, a7, a8, a9]⟩)
 
 namespace Frame18
@@ -218,9 +220,10 @@ theorem tB (hA : F.a12 < F.a11) (B2 : F.S.hm * F.S.tp < F.S.hp * (1 - F.S.tm))
       (B_lex (z := zz) (w := ww) (p := F.S.tp * F.S.kp) (q := F.S.hp * (1 - F.S.sp)) (r := F.S.hp * F.S.sp)
         (mul_pos htp hkp) (mul_pos hhp (by linarith)) (mul_pos hhp hsp) ?_)
     · simp only [hzz, hPq, GG_eq, quad_1, quad_2]
-      nlinarith [mul_pos htp (sub_pos.2 hA)]
+      linarith only [mul_pos htp (sub_pos.2 hA), htp, hA]
     · simp only [hzz, hPq, GG_eq, quad_0, quad_1, quad_2, quad_3]
-      nlinarith [mul_pos (sub_pos.2 roof) (add_pos (mul_pos (mul_pos htp htp) hA11) (mul_pos (mul_pos hhp hhp) hgg))]
+      linarith only [mul_pos (sub_pos.2 roof) (add_pos (mul_pos (mul_pos htp htp) hA11) (mul_pos (mul_pos hhp hhp) hgg)),
+        roof, htp, hA11, hhp, hgg]
 
 end Frame18
 
@@ -245,7 +248,7 @@ theorem t31a_cyc (S : Shape18) (_Hp : S.kp * S.tp < S.hp * S.sp) (_Hm : S.km * S
   all_goals
     simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
-    | (left; linarith [a1, a2, a3, a4, a5, a6])
+    | (left; linarith only [a1, a2, a3, a4, a5, a6])
 
 theorem t31a_rest1 (S : Shape18) (Hp : S.kp * S.tp < S.hp * S.sp) (_Hm : S.km * S.tm < S.hm * S.sm) :
     ∀ i : ZMod 4,
@@ -265,7 +268,7 @@ theorem t31a_rest1 (S : Shape18) (Hp : S.kp * S.tp < S.hp * S.sp) (_Hm : S.km * 
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
-    | (left; linarith [a1, a2, a3, a4, a5, a6])
+    | (left; linarith only [a1, a2, a3, a4, a5, a6, Hp])
 
 theorem t31a_rest2 (S : Shape18) (_Hp : S.kp * S.tp < S.hp * S.sp) (Hm : S.km * S.tm < S.hm * S.sm) :
     ∀ i : ZMod 4,
@@ -285,7 +288,7 @@ theorem t31a_rest2 (S : Shape18) (_Hp : S.kp * S.tp < S.hp * S.sp) (Hm : S.km * 
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
-    | (left; linarith [a1, a2, a3, a4, a5, a6])
+    | (left; linarith only [a1, a2, a3, a4, a5, a6, Hm])
 
 theorem t31a_rest4 (S : Shape18) (_Hp : S.kp * S.tp < S.hp * S.sp) (_Hm : S.km * S.tm < S.hm * S.sm) :
     ∀ i : ZMod 4,
@@ -338,10 +341,10 @@ theorem t31a (hα : F.a12 < F.a11) (Hp : F.S.kp * F.S.tp < F.S.hp * F.S.sp)
     set ww : ZMod 4 → ℝ := fun i => F.toFrame7.GG (Pq i) ⟨F.S.tm + F.S.tp - 2, 0, -F.S.hm + F.S.hp⟩ with hww
     have e1 : zz 0 < zz 1 := by
       simp only [hzz, hPq, GG_eq, quad_0, quad_1]
-      nlinarith [mul_pos htp (sub_pos.2 hα)]
+      linarith only [mul_pos htp (sub_pos.2 hα), htp, hα]
     have e2 : zz 1 < zz 2 := by
       simp only [hzz, hPq, GG_eq, quad_1, quad_2]
-      nlinarith [mul_pos (sub_pos.2 htp1) (sub_pos.2 hα)]
+      linarith only [mul_pos (sub_pos.2 htp1) (sub_pos.2 hα), htp1, hα]
     exact Q4_eventually (z := zz) (w := ww) (Or.inl (Or.inl e1)) (Or.inr (Or.inr (Or.inl (Or.inl e2))))
 
 end Frame18
@@ -376,7 +379,7 @@ theorem t31b_cyc (S : Shape18) (Hp : S.hp * S.sp < S.kp * S.tp) (_Hm : S.km * S.
   all_goals
     simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
-    | (left; linarith [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16])
+    | (left; linarith only [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, Hp])
 
 theorem t31b_rest2 (S : Shape18) (Hp : S.hp * S.sp < S.kp * S.tp) (Hm : S.km * S.tm < S.hm * S.sm) (hts : S.sp < S.tp) :
     ∀ i : ZMod 5,
@@ -399,7 +402,7 @@ theorem t31b_rest2 (S : Shape18) (Hp : S.hp * S.sp < S.kp * S.tp) (Hm : S.km * S
   rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
-    | (left; linarith [a1, a2, a3, a4, a5, a6, a7, a8, a9])
+    | (left; linarith only [a1, a2, a3, a4, a5, a6, a7, a8, a9, Hm])
 
 theorem t31b_rest4 (S : Shape18) (_Hp : S.hp * S.sp < S.kp * S.tp) (_Hm : S.km * S.tm < S.hm * S.sm) (_hts : S.sp < S.tp) :
     ∀ i : ZMod 5,
@@ -418,7 +421,7 @@ theorem t31b_rest4 (S : Shape18) (_Hp : S.hp * S.sp < S.kp * S.tp) (_Hm : S.km *
   rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
-    | (left; linarith [a1, a2, a3, a4, a5])
+    | (left; linarith only [a1, a2, a3, a4, a5])
     | (right; refine ⟨by ring, by linarith [a1, a2, a3, a4, a5]⟩)
 
 namespace Frame18
@@ -455,19 +458,19 @@ theorem t31b (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (Hp : F.S.hp * F.S.sp <
     set ww : ZMod 5 → ℝ := fun i => F.toFrame7.GG (Pq i) ⟨F.S.tm + F.S.tp - 2, 0, -F.S.hm + F.S.hp⟩ with hww
     have e1 : zz 1 < zz 0 := by
       simp only [hzz, hPq, GG_eq, quint_0, quint_1]
-      nlinarith [mul_pos htm (sub_pos.2 hα)]
+      linarith only [mul_pos htm (sub_pos.2 hα), htm, hα]
     have e2 : zz 2 < zz 1 := by
       simp only [hzz, hPq, GG_eq, quint_1, quint_2]
-      nlinarith [mul_pos hsp (sub_pos.2 hβ)]
+      linarith only [mul_pos hsp (sub_pos.2 hβ), hsp, hβ]
     have e3 : zz 2 < zz 3 := by
       simp only [hzz, hPq, GG_eq, quint_2, quint_3]
-      nlinarith [mul_pos hsp (sub_pos.2 hβ), mul_pos htp (sub_pos.2 hα)]
+      linarith only [mul_pos hsp (sub_pos.2 hβ), mul_pos htp (sub_pos.2 hα), hsp, hβ, htp, hα]
     have e4 : zz 3 < zz 4 := by
       simp only [hzz, hPq, GG_eq, quint_3, quint_4]
-      nlinarith [mul_pos (sub_pos.2 htp1) (sub_pos.2 hα)]
+      linarith only [mul_pos (sub_pos.2 htp1) (sub_pos.2 hα), htp1, hα]
     have e5 : zz 0 < zz 4 := by
       simp only [hzz, hPq, GG_eq, quint_0, quint_4]
-      nlinarith [mul_pos (sub_pos.2 htm1) (sub_pos.2 hα)]
+      linarith only [mul_pos (sub_pos.2 htm1) (sub_pos.2 hα), htm1, hα]
     exact Q5c_eventually (z := zz) (w := ww) (Or.inl e1) (Or.inl e2) (Or.inl e3) (Or.inl e4) (Or.inl e5)
 
 end Frame18
@@ -505,7 +508,7 @@ private theorem tA1_cyc (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
   all_goals
     simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
-    | (left; linarith [a1, a2, a3, a4])
+    | (left; linarith only [a1, a2, a3, a4])
 
 private theorem tA1_rest1 (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
     ∀ i : ZMod 4,
@@ -525,7 +528,7 @@ private theorem tA1_rest1 (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) 
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
-    | (left; linarith [a1, a2, a3, a4, a5, a6])
+    | (left; linarith only [a1, a2, a3, a4, a5, a6])
 
 private theorem tA1_rest3 (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
     ∀ i : ZMod 4,
@@ -565,7 +568,7 @@ private theorem tA1_rest6 (S : Shape18) (A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
-    | (left; linarith [a1, a2, a3, a4, a5, a6, a7])
+    | (left; linarith only [a1, a2, a3, a4, a5, a6, a7])
     | (right; refine ⟨by ring, by linarith [a1, a2, a3, a4, a5, a6, a7]⟩)
 
 namespace Frame18
@@ -608,14 +611,15 @@ theorem tA1 (A1 : F.S.hm * (1 - F.S.tp) < F.S.hp * F.S.tm) (hg : 0 < F.g12) :
     have hB : zz 1 < zz 0 := by
       simp only [hzz, hPq, GG_eq, quad_0, quad_1]
       unfold g12 at hg
-      nlinarith
+      linarith only [hg]
     refine Q4_eventually (z := zz) (w := ww)
       (A_lex4 (p := F.S.hp * F.S.sm) (q := F.S.hp + (1 - F.S.tp) * F.S.km - F.S.hp * F.S.sm)
         (r := F.S.hp) (s := (1 - F.S.tp) * F.S.km) (mul_pos hhp hsm)
-        (by nlinarith [F.S.sm_lt, mul_pos (sub_pos.2 htp1) hkm]) hhp (mul_pos (sub_pos.2 htp1) hkm)
+        (by nlinarith only [F.S.sm_lt, mul_pos (sub_pos.2 htp1) hkm, htp, htp1, hkm, hhp]) hhp (mul_pos (sub_pos.2 htp1) hkm)
         (by ring) ?_) (Or.inl (Or.inl hB))
     simp only [hzz, hPq, GG_eq, quad_0, quad_1, quad_2, quad_3]
-    nlinarith [mul_pos (mul_pos F.S.km_pos htp) (add_pos (mul_pos (mul_pos (sub_pos.2 htp1) (sub_pos.2 htp1)) hA11) (mul_pos (mul_pos hhp hhp) hgg))]
+    linarith only [mul_pos (mul_pos F.S.km_pos htp) (add_pos (mul_pos (mul_pos (sub_pos.2 htp1) (sub_pos.2 htp1)) hA11) (mul_pos (mul_pos hhp hhp) hgg)),
+      htp, htp1, hA11, hhp, hgg]
 
 end Frame18
 private theorem tA2_cyc (S : Shape18) {b : ℝ} (_hb : 0 < b) (A1 : S.hm * (1 - S.tp) < S.hp * S.tm) (_A2 : S.km * S.tm < S.sm * (S.hp * S.tm + S.tp * S.hm)) (_A3 : S.km * (1 - S.tm) < S.hp * S.sm * (1 - S.tm) + S.hm * (1 - S.tp * S.sm)) :
@@ -650,7 +654,7 @@ private theorem tA2_cyc (S : Shape18) {b : ℝ} (_hb : 0 < b) (A1 : S.hm * (1 - 
   all_goals
     simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
-    | (left; linarith [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17])
+    | (left; linarith only [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, A1])
 
 private theorem tA2_rest2 (S : Shape18) {b : ℝ} (_hb : 0 < b) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) (A2 : S.km * S.tm < S.sm * (S.hp * S.tm + S.tp * S.hm)) (A3 : S.km * (1 - S.tm) < S.hp * S.sm * (1 - S.tm) + S.hm * (1 - S.tp * S.sm)) :
     ∀ i : ZMod 5,
@@ -672,7 +676,7 @@ private theorem tA2_rest2 (S : Shape18) {b : ℝ} (_hb : 0 < b) (_A1 : S.hm * (1
   rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
-    | (left; linarith [a1, a2, a3, a4, a5, a6, a7, a8])
+    | (left; linarith only [a1, a2, a3, a4, a5, a6, a7, a8, A2, A3])
 
 private theorem tA2_rest4 (S : Shape18) {b : ℝ} (hb : 0 < b) (A1 : S.hm * (1 - S.tp) < S.hp * S.tm) (_A2 : S.km * S.tm < S.sm * (S.hp * S.tm + S.tp * S.hm)) (_A3 : S.km * (1 - S.tm) < S.hp * S.sm * (1 - S.tm) + S.hm * (1 - S.tp * S.sm)) :
     ∀ i : ZMod 5,
@@ -727,15 +731,16 @@ private theorem tA2 (A1 : F.S.hm * (1 - F.S.tp) < F.S.hp * F.S.tm)
   set X : ℝ := F.toFrame7.GG ⟨1 - F.S.tp, 0, -F.S.hp⟩ ⟨-F.S.tp, F.S.sp, F.S.kp - F.S.hp⟩ with hX
   have hnu0 : 0 < nu := by
     simp only [hnu, GG_eq]
-    nlinarith [mul_pos (mul_pos (sub_pos.2 htp1) (sub_pos.2 htp1)) hA11, mul_pos (mul_pos hhp hhp) hgg]
+    linarith only [mul_pos (mul_pos (sub_pos.2 htp1) (sub_pos.2 htp1)) hA11,
+      mul_pos (mul_pos hhp hhp) hgg, htp1, hA11, hhp, hgg]
   obtain ⟨b, hb, hbX⟩ : ∃ b : ℝ, 0 < b ∧ -(b * X) < nu := by
     refine ⟨nu / (2 * (|X| + 1)), by positivity, ?_⟩
     have h1 : -(nu / (2 * (|X| + 1)) * X) ≤ nu / (2 * (|X| + 1)) * |X| := by
       have := neg_abs_le X
-      nlinarith [div_pos hnu0 (by positivity : (0:ℝ) < 2 * (|X| + 1))]
+      nlinarith only [div_pos hnu0 (by positivity : (0:ℝ) < 2 * (|X| + 1)), hsp, hsp1, this, hnu0]
     have h2 : nu / (2 * (|X| + 1)) * |X| < nu := by
       rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-      nlinarith [abs_nonneg X]
+      nlinarith only [abs_nonneg X, hsp, hnu0, hsp1]
     linarith
   have p0 : F.toFrame7.ptC 0 = ⟨F.S.tp, 0, F.S.hp⟩ := by simp [Frame18.toFrame7, Frame18.pt]
   have p1 : F.toFrame7.ptC 1 = ⟨0, F.S.sp, F.S.kp⟩ := by simp [Frame18.toFrame7, Frame18.pt]
@@ -771,7 +776,7 @@ private theorem tA2 (A1 : F.S.hm * (1 - F.S.tp) < F.S.hp * F.S.tm)
       · right; constructor
         · linarith
         · linarith
-    have hAA : 0 < F.a22 - F.S.tp * F.a12 := by nlinarith [hle22, mul_pos hA12 (sub_pos.2 htp1)]
+    have hAA : 0 < F.a22 - F.S.tp * F.a12 := by linarith only [hle22, mul_pos hA12 (sub_pos.2 htp1), hA12, htp1]
     have p13 : zz 1 < zz 0 ∨ zz 1 < zz 2 ∨ zz 3 < zz 2 ∨ zz 3 < zz 4 := by
       by_contra hc
       push Not at hc
@@ -795,9 +800,11 @@ private theorem tA2 (A1 : F.S.hm * (1 - F.S.tp) < F.S.hp * F.S.tm)
       push Not at hc
       obtain ⟨c1, c2, c3, c4⟩ := hc
       simp only [hzz, hPq, GG_eq, quint_0, quint_1, quint_2, quint_3, quint_4] at c1 c2 c3 c4
-      linarith [mul_nonneg htp.le (sub_nonneg.2 c2), mul_nonneg (sub_pos.2 htp1).le (sub_nonneg.2 c3),
+      linarith only [mul_nonneg htp.le (sub_nonneg.2 c2),
+        mul_nonneg (sub_pos.2 htp1).le (sub_nonneg.2 c3),
         mul_pos (mul_pos (sub_pos.2 htp1) hsp) hAA,
-        mul_pos (mul_pos hgg hhp) (sub_pos.2 (roof.trans_le (by nlinarith) : F.S.kp * (1 - F.S.tp) < F.S.hp))]
+        mul_pos (mul_pos hgg hhp) (sub_pos.2 (roof.trans_le (by nlinarith) : F.S.kp * (1 - F.S.tp) < F.S.hp)),
+        htp, c2, htp1, c3, hsp, hAA, hgg, hhp, roof]
     exact Q5p_eventually (z := zz) (w := ww) (Or.inl hz04) (lex_wrap p13) (lex_wrap p24)
       (Or.inr (Or.inr (Or.inl hz04))) (lex_wrap p41)
 
@@ -913,7 +920,7 @@ theorem rupert_of_F2_view (hx : Function.Injective x) (α γ : ℝ)
     simp only [] at h1 h2 h3'
     have hk := F.S.kp_pos
     have hs : s = 0 := by
-      have : s * F.S.kp = 0 := by linarith
+      have : s * F.S.kp = 0 := by linarith only [h3']
       rcases mul_eq_zero.mp this with h | h
       · exact h
       · exact absurd h hk.ne'

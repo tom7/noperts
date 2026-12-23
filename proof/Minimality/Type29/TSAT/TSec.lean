@@ -3,6 +3,7 @@ module
 public import Minimality.Type29.TSAT.TSem
 public import Minimality.Type29.SAT.Row
 public import Minimality.Type21SAT.Lex2
+import Mathlib.Algebra.Order.Star.Int
 
 @[expose] public section
 

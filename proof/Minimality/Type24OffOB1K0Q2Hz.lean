@@ -94,17 +94,17 @@ private theorem k0hz_core (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) {a1 b1 c1 g 
   have r34 : ⟪x 4 - x 3, x 5 - x 4⟫ < 0 := by rw [r34v]; linarith
   have r40 : 0 < ⟪x 0 - x 4, x 5 - x 4⟫ := by rw [r40v]; exact hα
   have r02 : 0 < ⟪x 2 - x 0, x 5 - x 4⟫ := by
-    rw [e02v]; nlinarith [mul_pos hα (sub_pos.2 hmu), mul_pos hAB (mul_pos hmu0 pq)]
+    rw [e02v]; linarith only [mul_pos hα (sub_pos.2 hmu), mul_pos hAB (mul_pos hmu0 pq), hα, hmu, hAB, hmu0, pq]
   have e01p : 0 < ⟪x 1 - x 0, x 5 - x 4⟫ := by
-    rw [e01v]; nlinarith [mul_pos hα (sub_pos.2 ha1), mul_pos hAB pb1]
+    rw [e01v]; linarith only [mul_pos hα (sub_pos.2 ha1), mul_pos hAB pb1, hα, ha1, hAB, pb1]
   have r23 : ⟪x 3 - x 2, x 5 - x 4⟫ ≠ 0 ∨ ⟪x 3 - x 2, x 0 - x 1⟫ ≠ 0 ∨ ⟪x 3 - x 2, x 0 - x 3⟫ ≠ 0 := by
     by_contra hh; push Not at hh
     obtain ⟨hh1, -, hh3⟩ := hh
     rw [e23v] at hh1; rw [t23] at hh3
     have : (1 - mu * q) * (B * (1 + q)) = 0 := by linear_combination hh1 - hh3
     rcases mul_eq_zero.1 this with h | h
-    · nlinarith [mul_pos hα hmu0]
-    · nlinarith
+    · nlinarith only [mul_pos hα hmu0, hh1, hα, hmu0, pq, hh3]
+    · linarith only [hα, hβ, e02v, r02, hh1, h]
   have rim : (0 < ⟪x 1 - x 0, x 5 - x 4⟫ ∧ 0 < ⟪x 2 - x 1, x 5 - x 4⟫ ∧ 0 ≤ ⟪x 3 - x 2, x 5 - x 4⟫) ∨
       (0 < ⟪x 1 - x 0, x 5 - x 4⟫ ∧ ⟪x 3 - x 2, x 5 - x 4⟫ < 0) := by
     rcases lt_or_ge ⟪x 3 - x 2, x 5 - x 4⟫ 0 with h | h
@@ -113,7 +113,7 @@ private theorem k0hz_core (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) {a1 b1 c1 g 
       rw [e23v] at h
       have h1b : 0 < 1 - mu * q := by
         by_contra h'; push Not at h'
-        nlinarith [mul_nonneg hAB.le (neg_nonneg.2 h'), mul_pos hα hmu0]
+        linarith only [mul_nonneg hAB.le (neg_nonneg.2 h'), mul_pos hα hmu0, h, hAB, h', hα, hmu0]
       have hk : (1 - mu * q) * ⟪x 2 - x 1, x 5 - x 4⟫ =
           A * (mu * (1 - b1) - a1 * (1 - mu * q)) + (mu * q - b1) * ⟪x 3 - x 2, x 5 - x 4⟫ := by
         rw [e12v, e23v]; ring
@@ -122,7 +122,7 @@ private theorem k0hz_core (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) {a1 b1 c1 g 
         have h6 := mul_pos hα hHs
         have h7 : 0 ≤ (mu * q - b1) * ⟪x 3 - x 2, x 5 - x 4⟫ :=
           mul_nonneg (sub_pos.2 hb12).le (by rw [e23v]; exact h)
-        nlinarith [h6, h7]
+        linarith only [h6, h7]
       exact (pos_iff_pos_of_mul_pos hpos).1 h1b
   have hg5 : (⟪F.N 5, x 5 - x 4⟫ < 0 ∧ ⟪F.N 7, x 5 - x 4⟫ < 0) ∨
       (⟪F.N 5, x 5 - x 4⟫ = 0 ∧ ⟪F.N 7, x 5 - x 4⟫ = 0 ∧ g = 1) := by
@@ -177,13 +177,13 @@ theorem k0R4_Q2_all' (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   have hmuB := k0vb_mu_B3 F hmu
   have hmu1 : 1 < mu := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 h) hB3.le]
+    linarith only [mul_nonneg (sub_nonneg.2 h) hB3.le, hDK, hDKe, h, hB3]
   have hmut : mu ≤ t := by
     by_contra h; push Not at h
-    nlinarith [mul_pos (sub_pos.2 h) hB3]
+    linarith only [mul_pos (sub_pos.2 h) hB3, hb2, hmuB, h, hB3]
   have ha2' : 1 < a2 := by rw [ha2, hp1']; linarith
   have hb2le : mu * q ≤ 1 := by
-    nlinarith [mul_le_mul_of_nonneg_right hmut hq0.le]
+    linarith only [mul_le_mul_of_nonneg_right hmut hq0.le, htq, hmut, hq0]
   have hg1 := k0Q2_g_ge1 F h3 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hq1 hB2 ha2' hC
   have hbc := k0r4x_b1c1 F h3 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hq1 hB2
   have hFD := (k0ws_fac F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5).1
@@ -204,8 +204,8 @@ theorem k0R4_Q2_all' (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
       obtain ⟨f1, f2, f3⟩ := k0q2_uniq (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) (x 2 - x 4) hα hβ hγ
         h3.1 h3.2.1 h3.2.2 a2 b2 g a2' b2' g' hx2 h2'
       subst e1 e2 e3 f1 f2 f3
-      nlinarith [mul_nonneg (sub_nonneg.2 ha1) (add_pos pb2 pg).le,
-        mul_pos (sub_pos.2 ha2') (add_pos pb1 pc1)]
+      linarith only [mul_nonneg (sub_nonneg.2 ha1) (add_pos pb2 pg).le,
+        mul_pos (sub_pos.2 ha2') (add_pos pb1 pc1), ha1, pb2, pg, ha2', pb1, pc1]
     by_cases htie : ∀ a2' b2' g' : ℝ,
         x 2 - x 4 = a2' • (x 0 - x 4) + b2' • (x 3 - x 4) + g' • (x 6 - x 4) →
         ⟪x 6 - x 4, x 6 - x 4⟫ * g' ≠ ⟪x 3 - x 4, x 3 - x 4⟫ * b2' ∨

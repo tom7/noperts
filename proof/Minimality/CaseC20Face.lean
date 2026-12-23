@@ -185,7 +185,7 @@ theorem Frame20.faceA11 {x : Fin 7 → ℝ³} (F : Frame20 x) (h : F.a12 = F.a11
   have F3a : F.dep F.S.u_tA 4 < F.dep F.S.u_tA 5 := by rw [d4, d5]; linarith
   have F3b : F.dep F.S.u_tA 3 < F.dep F.S.u_tA 5 := by rw [d3, d5]; linarith
   have F1 : F.dep F.S.u_tA 6 < F.dep F.S.u_tA 0 := by
-    rw [d0, d6]; nlinarith [mul_pos (mul_pos htp1 htp1) hga, mul_pos (mul_pos hde hhp) hhp]
+    rw [d0, d6]; linarith only [mul_pos (mul_pos htp1 htp1) hga, mul_pos (mul_pos hde hhp) hhp, htp1, hga, hde, hhp]
   rcases lt_or_ge 0 (F.S.hm*F.S.tp - F.S.hm + F.S.hp*F.S.tm) with hA | hA
   · exact F.tA hA (Or.inr (Or.inr (Or.inr F3a))) (Or.inl F1)
   · obtain ⟨θ, hθ0, hθ1, hθ2⟩ := exists_theta F.S
@@ -195,7 +195,7 @@ theorem Frame20.faceA11 {x : Fin 7 → ℝ³} (F : Frame20 x) (h : F.a12 = F.a11
       have e1 := mul_nonneg (neg_nonneg.2 hP) hsm1.le
       have e2 := mul_nonneg hQ htm1.le
       have e3 := mul_pos (mul_pos hde hhp) rm
-      nlinarith
+      linarith only [e1, e2, e3]
     by_cases hq : F.dep F.S.u_tA 4 - F.dep F.S.u_tA 6 < 0
     · exact F.pent1 θ hθ0 hθ1 hθ2 hA F3b F1 (Or.inl (by linarith))
     · have hq' : 0 ≤ F.dep F.S.u_tA 4 - F.dep F.S.u_tA 6 := not_lt.1 hq

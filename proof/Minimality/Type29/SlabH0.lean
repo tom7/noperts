@@ -141,7 +141,8 @@ private theorem depths (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h0 : 1 < 
   have y5' : ⟪x 5 - x 1, ww N⟫ < 0 := by
     by_contra hh
     push Not at hh
-    nlinarith [mm_pos N, mul_nonneg (mm_pos N).le hh, mul_nonneg (neg_nonneg.2 hg) (neg_nonneg.2 y2)]
+    linarith only [mm_pos N, mul_nonneg (mm_pos N).le hh,
+      mul_nonneg (neg_nonneg.2 hg) (neg_nonneg.2 y2), hp, q1, hh, hg, y2]
   have yf : ⟪x 0 - x 3, ww N⟫ = 0 := by
     rw [ww, inner_sub_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm, e2,
       real_inner_comm, e5]; ring
@@ -163,13 +164,13 @@ private theorem depths (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h0 : 1 < 
   have y4 : ⟪x 4 - x 1, ww N⟫ < 0 := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_nonneg (neg_pos.2 N.ha0).le hc, mul_pos hb0 (neg_pos.2 y5'),
-      mul_pos (sub_pos.2 h0) (neg_pos.2 hh)]
+    linarith only [mul_nonneg (neg_pos.2 N.ha0).le hc, mul_pos hb0 (neg_pos.2 y5'),
+      mul_pos (sub_pos.2 h0) (neg_pos.2 hh), r0', hc, hb0, y5', h0, hh]
   have r6 : x 6 - x 1 = N.s • (x 4 - x 1) + N.t • (x 5 - x 1) := by
     rw [N.x6, N.x1, N.x4, N.x5]; simp only [nfP]; module
   have y6 : ⟪x 6 - x 1, ww N⟫ < 0 := by
     rw [r6, inner_add_left, real_inner_smul_left, real_inner_smul_left]
-    nlinarith [mul_pos N.hs (neg_pos.2 y4), mul_pos N.ht (neg_pos.2 y5')]
+    linarith only [mul_pos N.hs (neg_pos.2 y4), mul_pos N.ht (neg_pos.2 y5'), y4, y5']
   rw [inner_sub_left] at yf hh y4 y6
   exact ⟨by linarith, by linarith, by linarith, by linarith, y5'⟩
 
@@ -199,7 +200,7 @@ private theorem depth64 (N : NF29 x) (ha2 : N.a2 < 0) (h0 : 1 < N.h0) (hg : g5 N
     have f1 : ⟪(s0x_fac29 N.facets).N 7, x 6 - x 4⟫ = 0 := edge_zero _ 7 (by decide) (by decide)
     have f2 : ⟪(s0x_fac29 N.facets).N 7, x 0 - x 3⟫ < 0 := edge_neg _ 7 (by decide) (by decide)
     have f3 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 5 - x 1⟫ := by
-      rw [facing_rev, facing_eq, slk15_7]; nlinarith [mul_pos (stageG_D2pos N) (sub_pos.2 hs)]
+      rw [facing_rev, facing_eq, slk15_7]; linarith only [mul_pos (stageG_D2pos N) (sub_pos.2 hs), hs]
     have hν : 0 ≤ -g5 N * N.h2 * (1 - N.s) :=
       mul_nonneg (mul_nonneg (neg_nonneg.2 hg) N.hh2.le) (sub_pos.2 hs).le
     have eN := congrArg (fun z => ⟪(s0x_fac29 N.facets).N 7, z⟫) e
@@ -208,7 +209,8 @@ private theorem depth64 (N : NF29 x) (ha2 : N.a2 < 0) (h0 : 1 < N.h0) (hg : g5 N
     have hμ0 : 0 ≤ μ := by
       by_contra hh
       push Not at hh
-      nlinarith [mul_nonneg hKp.le h7, mul_pos (neg_pos.2 hh) f3, mul_nonneg hν (neg_pos.2 f2).le]
+      linarith only [mul_nonneg hKp.le h7, mul_pos (neg_pos.2 hh) f3,
+        mul_nonneg hν (neg_pos.2 f2).le, eN, hKp, h7, hh, f3, hν, f2]
     have eW := congrArg (fun z => ⟪z, ww N⟫) e
     simp only [inner_add_left, real_inner_smul_left] at eW
     have yf : ⟪x 0 - x 3, ww N⟫ = 0 := by rw [inner_sub_left]; linarith [d.tie]
@@ -216,7 +218,8 @@ private theorem depth64 (N : NF29 x) (ha2 : N.a2 < 0) (h0 : 1 < N.h0) (hg : g5 N
     have hp : 0 < ⟪ww N, ww N⟫ := real_inner_self_pos.2 (ww_ne N ha2)
     by_contra hh
     push Not at hh
-    nlinarith [mul_pos hKp hp, mul_nonneg hLp hh, mul_nonneg hμ0 (neg_pos.2 hy5).le]
+    linarith only [mul_pos hKp hp, mul_nonneg hLp hh, mul_nonneg hμ0 (neg_pos.2 hy5).le, eW, hKp,
+      hp, hLp, hh, hμ0, hy5]
 
 /-! ### The two rims -/
 

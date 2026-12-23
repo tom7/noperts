@@ -178,9 +178,9 @@ private theorem n8_pure {u0 u2 k p q r a b c A B : ℝ} (h80 : u0 - k < 0) (h82 
   have hrhs : (B * (a + c - 1) - A * b) * (p * u0 + (q + r - 1) * u2) +
         (A * (q + r - 1) - p * B) * ((a + c - 1) * u0 + b * u2) < 0 := by
     rcases c1.lt_or_eq with c1' | c1'
-    · nlinarith [mul_nonneg c2 (neg_nonneg.mpr hE2.le)]
+    · nlinarith only [mul_nonneg c2 (neg_nonneg.mpr hE2.le), c2, hE2, hE1, c1']
     · rcases c2.lt_or_eq with c2' | c2'
-      · nlinarith
+      · nlinarith only [h4, hE1, hE2, c2']
       · exfalso
         have e1 : B * (a + c - 1) = A * b := by linarith
         have e2 : A * (q + r - 1) = p * B := by linarith
@@ -231,11 +231,11 @@ theorem a348_n8_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
   have hD : Yf x 3 0 * Yf x 4 1 < (Yf x 3 1 + Yf x 3 2 - 1) * (Yf x 4 0 + Yf x 4 2 - 1) := by
     have h34 := omega34_gt_one hC
     rw [← ho3, ← ho4]
-    nlinarith [mul_pos hp hb]
+    nlinarith only [mul_pos hp hb, h34, hp, hb]
   rw [hN8]
   refine n8_pure (k := -F.f 8 (x 1)) (p := Yf x 3 0) (q := Yf x 3 1) (r := Yf x 3 2)
     (a := Yf x 4 0) (b := Yf x 4 1) (c := Yf x 4 2) (by linarith) (by linarith)
-    (by linarith) (by linarith) hr hc hA hB ?_ ?_ hD
-  · rw [← ho3]; nlinarith [mul_le_mul_of_nonneg_right h7' hp.le]
-  · rw [← ho4]; nlinarith [mul_le_mul_of_nonneg_right h4' hb.le]
+    (by linarith only [he83, he84]) (by linarith only [he83, he84]) hr hc hA hB ?_ ?_ hD
+  · rw [← ho3]; linarith only [mul_le_mul_of_nonneg_right h7' hp.le, h7', hp]
+  · rw [← ho4]; linarith only [mul_le_mul_of_nonneg_right h4' hb.le, h4', hb]
 

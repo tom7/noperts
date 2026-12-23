@@ -158,7 +158,7 @@ theorem corner_data (F : Frame20 x) (hI : F.IMC)
   have htp : F.S.tp = 1 - q * F.S.tm := by
     have : F.S.hm * (F.S.tp - (1 - q * F.S.tm)) = 0 := by rw [hq] at hA; linear_combination hA
     have := (mul_eq_zero.1 this).resolve_left hm0.ne'
-    linarith
+    linarith only [this]
   have q0 : 0 < q := by
     have : 0 < F.S.hm * q := by rw [← hq]; exact hp0
     exact pos_of_mul_pos_right this hm0.le
@@ -171,7 +171,7 @@ theorem corner_data (F : Frame20 x) (hI : F.IMC)
       rw [hkm, hq, htp] at h1; linear_combination h1
     have hqt : q * F.S.tm ≠ 0 := (mul_pos q0 tm0).ne'
     have := (mul_eq_zero.1 this).resolve_left hqt
-    linarith
+    linarith only [this]
   have e2 : F.a11 * F.S.tm = F.S.sm * F.a12 := by
     have : q * (F.a11 * F.S.tm - F.S.sm * F.a12) * (1 - F.S.tm) = 0 := by
       rw [hq, htp] at h2
@@ -191,8 +191,8 @@ theorem corner_data (F : Frame20 x) (hI : F.IMC)
   · refine ⟨tm0, ?_, sm1, sp0, sp1, q0, by rw [← htp]; exact tp0, kk0, ?_, ?_, ?_, ?_⟩
     · have := F.lroof_pos
       rw [hkm] at this
-      nlinarith
-    · rw [hb12, hB'] at a22; nlinarith
+      nlinarith only [hm0, this]
+    · rw [hb12, hB'] at a22; nlinarith only [tm0, a22, a12, hb12]
     · have h3 : 0 ≤ F.S.hm * (F.S.sm*(1-q) - F.S.tm) := by
         have e : F.S.km*(1-F.S.tm) - F.S.hm*(1 - F.S.sm*F.S.tp) - F.S.hp*F.S.sm*(1-F.S.tm) =
             F.S.hm * (F.S.sm*(1-q) - F.S.tm) := by rw [hkm, hq, htp]; ring
@@ -667,7 +667,7 @@ theorem leaf_X {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hX : 0 < Bd q t
     · have h1 := mul_nonneg (by linarith : 0 ≤ (1-sp) - kk*tm) hc
       have h2 : tm * NN q tm sp sm kk tm (-(sm*(1+tm-sm))) (tm - sm) 5 < 0 := by linarith
       by_contra hn; push Not at hn
-      nlinarith
+      nlinarith only [key, n1, h1, tm0, hn]
     · push Not at hc
       have := mul_pos kk0 (neg_pos.2 hc)
       rw [key2]; linarith
@@ -701,7 +701,7 @@ theorem leaf_X {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hX : 0 < Bd q t
       linarith
     · show zN q tm sp sm kk B _ _ _ 5 < zN q tm sp sm kk B _ _ _ 0
       rw [zN_5, d05]
-      have : 0 < tm - q*tm := by nlinarith
+      have : 0 < tm - q*tm := by nlinarith only [tm0, q2]
       positivity
 
 end Cor
@@ -732,14 +732,14 @@ lemma Gs_pos {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hBd : Bd q tm sp 
   have hkq : kk < q := by
     have : kk * (1+tm-sm) < q * (1+tm-sm) := by linarith
     exact lt_of_mul_lt_mul_right this g1.le
-  have hqg : q*(1+tm-sm) < 1 := by nlinarith
+  have hqg : q*(1+tm-sm) < 1 := by nlinarith only [q2, q0, tmsm]
   have hP0 : 0 < q*tm + (1-q*tm)*(sm-tm) := by
     have : 0 < sm - tm := by linarith
     positivity
   have hd : 0 < sm - tm := by linarith
   -- lower bound for Bd using sp >= 1 - q g1 + s kk
   have h1 : (q*tm + (1-q*tm)*(sm-tm)) * (1 - q*(1+tm-sm) + (1-sm)*kk) ≤
-      sp*(q*tm + (1-q*tm)*(sm-tm)) := by nlinarith
+      sp*(q*tm + (1-q*tm)*(sm-tm)) := by nlinarith only [tm0, s1, tmsm, hc, hP0]
   have hL0 : 0 < (q*tm + (1-q*tm)*(sm-tm)) * (1 - q*(1+tm-sm)) := by
     apply mul_pos hP0; linarith
   have hLq : 0 < (1-q*tm)*(sm-tm)*(1 - q*(1+tm-sm)) := by
@@ -783,7 +783,7 @@ lemma Cone_pos {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : 0 ≤ Kc q
     (hBp : psiN tm sm ≤ B*(sm*(1-sm))) : 0 < Cone q tm sp sm kk B := by
   obtain ⟨tm0, sm0, sp0, q0, tp0, kk0, t1, r1, s1, q2, tmsm⟩ := h.pf
   have hQ := h.hQ
-  have hp1 : sm*(q*tm) ≤ tm*(sm - tm) := by nlinarith
+  have hp1 : sm*(q*tm) ≤ tm*(sm - tm) := by nlinarith only [tm0, hQ]
   have hbr : 0 < psiN tm sm - sm^2*(1-tm)*(q*tm) - sm*(1-q*tm)*tm*(1-sm) := by
     unfold psiN
     have g1 : 0 < 1 + tm - sm := by linarith

@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type21SAT.DataA
-public import Minimality.Type21SAT.RowSound
+public import Minimality.Type21SAT.Shape
 public import Minimality.SATRow
 
 @[expose] public section
@@ -12,6 +12,8 @@ public import Minimality.SATRow
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
+open Minimality.SignSAT
+attribute [local instance] Minimality.H21.SAT.shape
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 

@@ -122,14 +122,14 @@ theorem classA_core (e4 e5 d b p N : ℝ³) (hW : crs3 e4 e5 ≠ 0)
     have hn2 : 0 < n ^ 2 := by positivity
     have : n ^ 2 * (Vb * Vp) = w2 ^ 2 * (⟪N, b⟫ * ⟪N, p⟫) := by
       have := congrArg₂ (· * ·) pb pp
-      nlinarith [this]
+      linarith only [this]
     have hneg : w2 ^ 2 * (⟪N, b⟫ * ⟪N, p⟫) < 0 := by
       have : ⟪N, b⟫ * ⟪N, p⟫ < 0 := mul_neg_of_pos_of_neg hNb hNp
       have : 0 < w2 ^ 2 := by positivity
       nlinarith
     by_contra hh
     push Not at hh
-    nlinarith [mul_nonneg hn2.le hh]
+    linarith only [mul_nonneg hn2.le hh, this, hneg, hn2, hh]
   have key : vol3 e5 b d * vol3 p d e4 * ⟪e5, e5⟫ = α ^ 2 * ⟪e4, e5⟫ * (Vb * Vp) := by
     rw [e1, e2]
     have : β * ⟪e5, e5⟫ = -(α * ⟪e4, e5⟫) := by linarith
@@ -139,7 +139,7 @@ theorem classA_core (e4 e5 d b p N : ℝ³) (hW : crs3 e4 e5 ≠ 0)
     rw [key]; exact mul_neg_of_pos_of_neg hpos hVV
   by_contra hh
   push Not at hh
-  nlinarith [mul_nonneg hh hn5.le]
+  linarith only [mul_nonneg hh hn5.le, this, hh, hn5]
 
 
 /-- `side026`: `x 1` and `x 4` lie strictly on opposite sides of the plane `0 2 6`
@@ -172,7 +172,7 @@ theorem b1tx2_side026 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     unfold det24; simp only [vol3, PiLp.sub_apply]; ring
   rw [h4, h1]
   have : 0 < det24 x ^ 2 := by positivity
-  nlinarith [mul_pos this hS]
+  linarith only [mul_pos this hS, this, hS]
 
 
 /-- `e4 = x 4 - x 0` and `e5 = x 5 - x 0` are not parallel (given `0 < <e4,e5>`; facet `025`). -/
@@ -203,7 +203,7 @@ theorem b1tx2_W_ne {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     apply real_inner_self_pos.mpr
     intro h; rw [h] at hc; simp at hc
   have f4 := F.neg 2 4 (by decide)
-  nlinarith [mul_pos hn5 (neg_pos.mpr f4)]
+  linarith only [mul_pos hn5 (neg_pos.mpr f4), hi, hn5, f4]
 
 /-- **B1T class A is outside the open region.**  On the `S3` corner (`f3 x2 = f3 x6`) with
 `f3 x1 < f3 x6` and the `e5`-tie `<x2 - x6, x5 - x0> = 0`, `0 < <x4 - x0, x5 - x0>` forces
@@ -253,7 +253,7 @@ theorem b1tx2_s3_classA_not_open {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   rw [← g4, ← g5] at hI1
   have h5 : oblX0 x 5 - 1 < 0 := by
     by_contra hh; push Not at hh
-    nlinarith [mul_nonneg hh hDH.le]
+    linarith only [mul_nonneg hh hDH.le, hI2, hh, hDH]
   have hn5 : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ := by
     apply real_inner_self_pos.mpr
     intro h; rw [h] at hc; simp at hc
@@ -262,8 +262,8 @@ theorem b1tx2_s3_classA_not_open {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have h4' : 0 ≤ oblX0 x 4 - 1 := by linarith
   have : 0 ≤ (oblX0 x 4 - 1) * det24 x * H * ⟪x 5 - x 0, x 5 - x 0⟫ := by
     have := mul_nonneg (mul_nonneg h4' hDH.le) hn5.le
-    nlinarith [this]
-  have h2 : (oblX0 x 5 - 1) * det24 x * H < 0 := by nlinarith
+    linarith only [this]
+  have h2 : (oblX0 x 5 - 1) * det24 x * H < 0 := by linarith only [hI2]
   have h3 : (oblX0 x 4 - 1) * det24 x * H * ⟪x 5 - x 0, x 5 - x 0⟫ =
       ⟪x 4 - x 0, x 5 - x 0⟫ * ((oblX0 x 5 - 1) * det24 x * H) := by linear_combination H * hI1
   have h6 := mul_neg_of_pos_of_neg hc h2

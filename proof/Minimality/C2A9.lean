@@ -65,7 +65,8 @@ theorem b_lt_q_core {p q r a b c f1 f2 f6 o : ℝ}
     b < q := by
   have e := idS e3 e4 hop
   have hL : 0 < q * (-f2) + (1 - q) * (-f6) := by
-    nlinarith [mul_pos hq (neg_pos.2 hf2), mul_nonneg (sub_nonneg.2 hq1) (neg_pos.2 hf6).le]
+    linarith only [mul_pos hq (neg_pos.2 hf2), mul_nonneg (sub_nonneg.2 hq1) (neg_pos.2 hf6).le,
+      hq, hf2, hq1, hf6]
   by_contra hb; push Not at hb
   have h1 : p * (-f1 + o * (f2 - f1)) * (q - b) ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos (mul_nonneg hp.le hk) (by linarith)
@@ -85,20 +86,21 @@ theorem D_pos_core {p q r a b c f1 f2 f6 o : ℝ}
   rcases le_total 0 (f6 - f1) with hC | hC
   · have e := idD3 e3 e4 (r := r) (c := c)
     have h1 : 0 < (-f1) * (p + q - 1) + (1 - q) * (-f2) := by
-      nlinarith [mul_pos (neg_pos.2 hf1) (by linarith : (0 : ℝ) < p + q - 1),
-        mul_nonneg (sub_nonneg.2 hq1) (neg_pos.2 hf2).le]
+      linarith only [mul_pos (neg_pos.2 hf1) (by linarith : (0 : ℝ) < p + q - 1),
+        mul_nonneg (sub_nonneg.2 hq1) (neg_pos.2 hf2).le, hpq, hf1, hq1, hf2]
     have h2 := mul_pos (sub_pos.2 hbq) h1
     have h3 := mul_nonneg (mul_nonneg (sub_nonneg.2 hq1) (sub_pos.2 hcr).le) hC
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg (neg_pos.2 hf1).le (sub_nonneg.2 hn)]
+    linarith only [mul_nonneg (neg_pos.2 hf1).le (sub_nonneg.2 hn), e, h2, h3, hf1, hn]
   · have e := idD2 e3 e4 hop
     have hL : 0 < p * (-f1 + o * (f6 - f1)) := by
       rw [idL e3 hop]
-      nlinarith [mul_pos hq (neg_pos.2 hf2), mul_nonneg (sub_nonneg.2 hq1) (neg_pos.2 hf6).le]
+      linarith only [mul_pos hq (neg_pos.2 hf2), mul_nonneg (sub_nonneg.2 hq1) (neg_pos.2 hf6).le,
+        hq, hf2, hq1, hf6]
     have h2 := mul_pos (mul_pos hp (sub_pos.2 hbq)) (neg_pos.2 hf2)
     have h3 := mul_nonneg (mul_nonneg (sub_nonneg.2 hq1) (neg_nonneg.2 hC)) hS.le
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg hL.le (sub_nonneg.2 hn)]
+    linarith only [mul_nonneg hL.le (sub_nonneg.2 hn), e, h2, h3, hL, hn]
 
 /-- The Lean-side shape facts at Cell 2: `b < q` and the `1b` row, from `c > r`, `k >= 0`, `q <= 1`, `p + q > 1`. -/
 theorem shape_1b (F : S0xFac 9 s0x_S24 x) (hk : 0 ≤ ⟪F.N 3, C2E9.bE9 x⟫) (hcr : oblX6 x 3 < oblX6 x 4)

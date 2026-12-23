@@ -2,6 +2,7 @@ module
 
 public import MathlibSubset
 public import MinimalityExtra
+import Mathlib.Algebra.Module.Submodule.Union
 
 /-!
 # Pairs of tests: the angle lemma, invisibility signs, two interior far corners

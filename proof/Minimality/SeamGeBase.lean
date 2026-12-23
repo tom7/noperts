@@ -26,7 +26,7 @@ private theorem ac_gt {a b c d e f s t p q r : ℝ} (hs : 0 < s) (ht : 0 < t)
   by_contra h
   push Not at h
   have hpqr : 1 < p + q + r := by
-    subst hp hq hr; nlinarith [mul_pos hs (sub_pos.2 b2), mul_pos ht (sub_pos.2 c6)]
+    subst hp hq hr; linarith only [mul_pos hs (sub_pos.2 b2), mul_pos ht (sub_pos.2 c6), hs, b2, ht, c6]
   have h1 : 0 < (1 - a - c) * (1 - q) := by
     have : (1 - a - c) * (1 - q) = b * (p + r) := by linear_combination (-1) * hg
     rw [this]; exact mul_pos hb (add_pos hp0 hr0)
@@ -35,7 +35,8 @@ private theorem ac_gt {a b c d e f s t p q r : ℝ} (hs : 0 < s) (ht : 0 < t)
     rw [← h0] at h1; simp at h1
   have hq1 : 0 < 1 - q := (mul_pos_iff_of_pos_left hu).1 h1
   have e : (1 - a - c) * (1 - q) = b * (p + r) := by linear_combination (-1) * hg
-  nlinarith [mul_pos (sub_pos.2 (by linarith : 1 - a - c < b)) hq1, mul_pos hb (sub_pos.2 hpqr)]
+  linarith only [mul_pos (sub_pos.2 (by linarith : 1 - a - c < b)) hq1,
+    mul_pos hb (sub_pos.2 hpqr), b2, hg, hq1, hb, hpqr]
 
 private theorem q_gt {a b c d e f s t p q r : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hp : p = 1 + s * (a - 1) + t * (d - 1)) (hq : q = s * b + t * e) (hr : r = s * c + t * f)
@@ -44,7 +45,8 @@ private theorem q_gt {a b c d e f s t p q r : ℝ} (hs : 0 < s) (ht : 0 < t)
   have hac := ac_gt hs ht hp hq hr hb hp0 hr0 b2 c6 hg
   by_contra h
   push Not at h
-  nlinarith [mul_pos hb (add_pos hp0 hr0), mul_nonneg (sub_pos.2 hac).le (sub_nonneg.2 h)]
+  linarith only [mul_pos hb (add_pos hp0 hr0), mul_nonneg (sub_pos.2 hac).le (sub_nonneg.2 h), hg,
+    hb, hp0, hr0, hac, h]
 
 private theorem I1_id {a b c d e f s t p q r : ℝ} (hp : p = 1 + s * (a - 1) + t * (d - 1))
     (hq : q = s * b + t * e) (hr : r = s * c + t * f)
@@ -74,7 +76,7 @@ theorem pure_base {a b c d e f s t p q r : ℝ} (hs : 0 < s) (ht : 0 < t)
   have hKA : (q - 1) * (c - b / (q - 1) * r) = c * (q - 1) - b * r := by
     field_simp
   have hDv : 0 < e * (p + r) - (q - 1) * (d + f - 1) := by
-    rw [Dv_eq hp hq hr]; nlinarith [mul_pos hs hA6]
+    rw [Dv_eq hp hq hr]; linarith only [mul_pos hs hA6, c6, hs, hA6]
   refine ⟨hq1, div_pos hb hK, ?_, ?_⟩
   · have h1 := I1_id hp hq hr hg
     have : (c - b / (q - 1) * r) * (e * (p + r) - (q - 1) * (d + f - 1)) =
@@ -107,7 +109,7 @@ theorem facts_expand {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY2, H.hY6] at b2 c6 c4 d4 d0
   simp at b2 c6 c4 d4 d0
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> nlinarith [b2, c6, c4, d4, d0]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> linarith only [b2, c6, c4, d4, d0]
 
 private theorem decomp_explicit {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hb : 1 < b3 x) (hg : gdet x = 0) :
     x 4 - x 0 = (frameY x 1 0 2 6 4 2 - (frameY x 1 0 2 6 4 1 / (frameY x 1 0 2 6 3 1 - 1)) *
@@ -134,7 +136,7 @@ private theorem decomp_explicit {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (
   have s : ∀ i j : Fin 7, x i - x j = (x i - x 1) - (x j - x 1) := fun i j => by abel
   rw [s 4 0, s 6 0, s 3 2, D 4, D 0, D 6, D 3, D 2, T24.TailCerts.frameY_0 hE,
     T24.TailCerts.frameY_2 hE, T24.TailCerts.frameY_6 hE]
-  match_scalars <;> simp <;> linarith [key, hβ2]
+  match_scalars <;> simp <;> linarith only [key, hβ2]
 
 /-- **Item 1 + the B, A part of item 2.**  On the seam `g = 0` the frame coordinates exist and
 `0 < B`, `0 < A < 1`; no `c >= r`, no metric. -/
@@ -175,7 +177,9 @@ theorem seam_t_ge_one (C : Coord x B A s t) (hA0 : 0 < A) (hs0 : 0 < s) (h05 : x
   rw [g13] at e5
   by_contra h
   push Not at h
-  nlinarith [mul_pos (sub_pos.2 h) g33, mul_nonneg (mul_pos hA0 hs0).le (by linarith : 0 ≤ gm x 1 2)]
+  linarith only [mul_pos (sub_pos.2 h) g33,
+    mul_nonneg (mul_pos hA0 hs0).le (by linarith : 0 ≤ gm x 1 2), ha56, e56, ha5, e5, h, g33,
+    hA0, hs0]
 
 end metric
 

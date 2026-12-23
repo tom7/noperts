@@ -204,7 +204,7 @@ private theorem corner_false0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB :
     · right; constructor
       · refine le_of_eq ?_; simp [sg1435, ffp]; ring
       · simp [sg1435, ffp]; linarith [H.ht]
-    · left; simp [sg1435, ffp]; nlinarith [H.hst]
+    · left; simp [sg1435, ffp]; linarith only [H.hst, h7, f2, f0, f1, f4, f6]
   have f8 : ffp a b h c e k s t (s - 1) t 0 8 = -(s + t - 1) := by simp [ffp]; ring
   have f7 : ffp a b h c e k s t (s - 1) t 0 7 = 0 := by simp [ffp]; ring
   exact absurd r (not_le.2 (sep N hOB L H le_rfl (by rw [f8]; linarith [H.hst]) (Or.inr (by rw [f8]; linarith [H.hst])) (by rw [f7, zero_mul])))
@@ -292,10 +292,10 @@ theorem caseA_neg0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha
       · left
         have hf' := sub_pos.2 hf
         have han : 0 < a + (1 - b - h) := by linarith
-        have q0 := add_pos (mul_pos hD' (by nlinarith [mul_nonneg (sub_nonneg.2 hk) ha.le] : 0 < (k * b + h * e) * a + (k * a - h * c) * (1 - b - h))) (mul_pos hf' hZ)
+        have q0 := add_pos (mul_pos hD' (by linarith only [mul_nonneg (sub_nonneg.2 hk) ha.le, hcr, hk, ha] : 0 < (k * b + h * e) * a + (k * a - h * c) * (1 - b - h))) (mul_pos hf' hZ)
         have q1 := mul_pos ha hD'
         have q2 := add_pos_of_nonneg_of_pos (mul_nonneg hD'.le (mul_nonneg (sub_nonneg.2 h1) H.x2F3.le)) (mul_pos hf' H.x5F2)
-        have q4 : 0 < a + (1 - b - h) - (a * e + a * (1 - k) - c * (1 - b - h)) := by nlinarith [mul_pos hh hg0, mul_pos hh he]
+        have q4 : 0 < a + (1 - b - h) - (a * e + a * (1 - k) - c * (1 - b - h)) := by linarith only [mul_pos hh hg0, mul_pos hh he, hF4, hD]
         have q4' := mul_pos he q4
         have q7 := mul_pos han H.x2F7
         have q8 := mul_pos (add_pos he hg0) H.x0F8

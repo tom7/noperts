@@ -1,11 +1,13 @@
 module
 
-public import Minimality.Type08SAT.Tabs
+public import Minimality.Type08SAT.Shape
 
 @[expose] public section
 
 /-! Silhouette cycles of the 128 patterns of type 08 (port.py; untrusted, checked in Rule). -/
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08.SAT
 
 /-- `patCyc p` = the cycle of pattern `p` (empty if there is none). -/

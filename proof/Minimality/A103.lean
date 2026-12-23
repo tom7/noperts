@@ -88,11 +88,11 @@ theorem vpos_103 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) : F.f 3 (x 1) < F.f 3 (x 6
   have hm0 : 0 < m := by linarith
   have hb3a : b3 < a := by linarith
   have E3' : a = p * a + q * b3 + r * c3 := by
-    rw [ha, hb3, hc3]; linarith
+    rw [ha, hb3, hc3]; linarith only [E3]
   have E5' : a = d * a + e * b3 + f * c3 := by
-    rw [ha, hb3, hc3]; linarith
+    rw [ha, hb3, hc3]; linarith only [E5]
   have G3' : m = p * al + q * m + r * ga := by
-    rw [hm, hal, hga]; linarith
+    rw [hm, hal, hga]; linarith only [G3]
   have G5' : m = d * al + e * m + f * ga := by
     rw [hm, hal, hga]; linarith
   have hr0 : 0 < r := by linarith
@@ -210,7 +210,7 @@ theorem i_zero_103 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hk : Gm x 1 2 = 0) : Gm
   have U2 : LexPos3 ⟪F.N 2, Bv x⟫ ⟪F.N 2, D1v x⟫ ⟪F.N 2, D2v x⟫ :=
     lp0_103 (by rw [fb_103]; linarith)
   have D1 : LexPos3 (-⟪F.N 1, Bv x⟫) (-⟪F.N 1, D1v x⟫) (-⟪F.N 1, D2v x⟫) :=
-    lp2_103 (by rw [fb_103]; linarith) (by rw [fd1_103]; linarith) (by rw [fd2_103]; linarith)
+    lp2_103 (by rw [fb_103]; linarith only [z11, z16, z10, n12]) (by rw [fd1_103]; linarith only [z11, z16, z10, n12]) (by rw [fd2_103]; linarith only [z11, z16, z10, n12])
   have D3 : LexPos3 (-⟪F.N 3, Bv x⟫) (-⟪F.N 3, D1v x⟫) (-⟪F.N 3, D2v x⟫) :=
     lp0_103 (by rw [fb_103]; linarith)
   have D4 : LexPos3 (-⟪F.N 4, Bv x⟫) (-⟪F.N 4, D1v x⟫) (-⟪F.N 4, D2v x⟫) :=
@@ -234,14 +234,14 @@ theorem i_zero_103 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hk : Gm x 1 2 = 0) : Gm
     rw [show x 2 - x 3 = (x 2 - x 1) - (x 3 - x 1) by abel, a88_xi_eq F 3]; module
   have d10 : LexPos3 ⟪x 0 - x 1, Bv x⟫ ⟪x 0 - x 1, D1v x⟫ ⟪x 0 - x 1, D2v x⟫ := by
     rw [e01]; unfold Bv D1v D2v; simp only [ipV_103]
-    exact lp1_103 (by linarith) (by nlinarith)
+    exact lp1_103 (by linarith only [g02, hk, kj, g00]) (by linarith only [g02, hk, kj, g00])
   have d21 : LexPos3 ⟪x 1 - x 2, Bv x⟫ ⟪x 1 - x 2, D1v x⟫ ⟪x 1 - x 2, D2v x⟫ := by
     rw [e12]; unfold Bv D1v D2v; simp only [ipV_103]
-    exact lp1_103 (by linarith) (by nlinarith)
+    exact lp1_103 (by linarith only [hk, g01n]) (by linarith only [hk, g01n])
   have d32 : LexPos3 ⟪x 2 - x 3, Bv x⟫ ⟪x 2 - x 3, D1v x⟫ ⟪x 2 - x 3, D2v x⟫ := by
     rw [e23]; unfold Bv D1v D2v; simp only [ipV_103]
     rw [g02', hk]
-    exact lp0_103 (by nlinarith [mul_pos hr0 g22])
+    exact lp0_103 (by linarith only [mul_pos hr0 g22, hr0, g22])
   rcases h6 with hup | hdn
   · apply hL
     refine ⟨5, inferInstance, rim5_103, {0, 2, 6}, {1, 3, 4, 5, 7, 8}, Bv x, D1v x, D2v x,
@@ -281,15 +281,18 @@ theorem s1_103 {p q r m h a b c d e f s t : ℝ} (hp0 : 0 < p) (hm : 0 < m) (hh 
     (e1 : 1 - p = s * (1 - a) + t * (1 - d)) (e2 : q = s * b + t * e) (e3 : r = s * c + t * f) :
     (p + m + h) * (1 - p) < m * r + h * q := by
   have hn1 : (p + m + h) * (1 - a) < m * c := by
-    nlinarith [mul_le_mul_of_nonneg_left (by linarith : 1 - a ≤ b) (by linarith : 0 ≤ p + h)]
+    linarith only [mul_le_mul_of_nonneg_left (by linarith : 1 - a ≤ b) (by linarith : 0 ≤ p + h),
+      hab, hp0, hh, h5a]
   have hn2 : (p + m + h) * (1 - d) < h * e := by
-    nlinarith [mul_le_mul_of_nonneg_left (by linarith : 1 - d ≤ f) (by linarith : 0 ≤ p + m)]
+    linarith only [mul_le_mul_of_nonneg_left (by linarith : 1 - d ≤ f) (by linarith : 0 ≤ p + m),
+      hdf, hp0, hm, h5b]
   have key : (p + m + h) * (1 - p) < s * (m * c) + t * (h * e) := by
     rw [e1]
-    nlinarith [mul_lt_mul_of_pos_left hn1 hs, mul_lt_mul_of_pos_left hn2 ht]
-  have hsc : s * c ≤ r := by rw [e3]; nlinarith [mul_pos ht hf]
-  have hte : t * e ≤ q := by rw [e2]; nlinarith [mul_pos hs hb]
-  nlinarith [mul_le_mul_of_nonneg_left hsc hm.le, mul_le_mul_of_nonneg_left hte hh.le]
+    linarith only [mul_lt_mul_of_pos_left hn1 hs, mul_lt_mul_of_pos_left hn2 ht, hn1, hs, hn2, ht]
+  have hsc : s * c ≤ r := by rw [e3]; linarith only [mul_pos ht hf, ht, hf]
+  have hte : t * e ≤ q := by rw [e2]; linarith only [mul_pos hs hb, hs, hb]
+  linarith only [mul_le_mul_of_nonneg_left hsc hm.le, mul_le_mul_of_nonneg_left hte hh.le, key,
+    hsc, hm, hte, hh]
 
 
 /-- Astra (5), cleared: `q(1-U) > (1+F)(K-δ)`, `K = q+r-1`. -/
@@ -313,26 +316,26 @@ theorem ineq5_103 {p q r F β V U δ : ℝ} (hp : 0 < p) (hq : 0 < q) (hq1 : q �
   · have e1 : (1 - r) + p * F - q * U + β * δ =
         (1 - r) + p * F + q * F * V + (-β) * (q - δ) := by rw [hU]; ring
     rw [e1]
-    nlinarith [mul_pos hp hF0, mul_pos hq hF0, mul_nonneg (mul_pos hq hF0).le hV.le,
-      mul_nonneg (neg_nonneg.2 hb) (sub_nonneg.2 hδq)]
+    linarith only [mul_pos hp hF0, mul_pos hq hF0, mul_nonneg (mul_pos hq hF0).le hV.le,
+      mul_nonneg (neg_nonneg.2 hb) (sub_nonneg.2 hδq), hr, hp, hF0, hq, hV, hb, hδq]
   · -- β > 0
-    have hUle : U ≤ β := by rw [hU]; nlinarith [mul_pos hF0 hV]
+    have hUle : U ≤ β := by rw [hU]; linarith only [mul_pos hF0 hV, hF0, hV]
     have hid : p + q * V - q = p * (1 - q) + q * (1 - r) * V - q ^ 2 * U := by
       have hp' : p = 1 - q * U - r * V := by linarith
       subst hp'; ring
     have h1 : p * F - q * U = F * (p + q * V - q) + q * (F - β) := by rw [hU]; ring
     have h2 : p + q * V - q ≥ - q ^ 2 * U := by
-      rw [hid]; nlinarith [mul_nonneg hp.le (sub_nonneg.2 hq1), mul_pos (mul_pos hq hh0) hV]
+      rw [hid]; linarith only [mul_nonneg hp.le (sub_nonneg.2 hq1), mul_pos (mul_pos hq hh0) hV, hp, hq1, hq, hh0, hV]
     have h3 : F * (p + q * V - q) ≥ - F * q ^ 2 * β := by
       have a1 := mul_le_mul_of_nonneg_left h2 hF0.le
       have a2 := mul_le_mul_of_nonneg_left hUle (mul_nonneg hF0.le (sq_nonneg q))
-      nlinarith [a1, a2]
-    have hq2 : q ^ 2 ≤ 1 := by nlinarith
+      linarith only [a1, a2]
+    have hq2 : q ^ 2 ≤ 1 := by nlinarith only [hq1, hq]
     have h4 : β * δ * (1 + F - β) ≥ β * F := by
-      have : δ * (1 + F - β) ≥ F := by rw [hδ]; nlinarith [mul_pos hF0 (sub_pos.2 hn)]
-      nlinarith [mul_le_mul_of_nonneg_left this hb.le]
+      have : δ * (1 + F - β) ≥ F := by rw [hδ]; linarith only [mul_pos hF0 (sub_pos.2 hn), hF0, hn]
+      linarith only [mul_le_mul_of_nonneg_left this hb.le, this, hb]
     have hqFb : q * F * β < 1 + F - β := by
-      nlinarith [mul_lt_mul_of_pos_right hFq hb]
+      linarith only [mul_lt_mul_of_pos_right hFq hb, hF, hβ, hFq, hb]
     have hF2 : 0 ≤ F - β := sub_nonneg.2 hF
     have hA : (1 - r) + p * F - q * U ≥ (1 - r) + q * (F - β) - F * q ^ 2 * β := by
       linarith [h1, h3]
@@ -345,7 +348,7 @@ theorem ineq5_103 {p q r F β V U δ : ℝ} (hp : 0 < p) (hq : 0 < q) (hq1 : q �
       have e3 : ((1 - r) + q * (F - β) - F * q ^ 2 * β) * (1 + F - β) + β * F =
           (1 - r) * (1 + F - β) + q * (F - β) * (1 + F - β - q * F * β) + β * F * (1 - q ^ 2) := by
         ring
-      nlinarith [e3, c1, c2, c3, c4, h4]
+      linarith only [e3, c1, c2, c3, c4, h4]
     exact pos_of_mul_pos_left key hD.le
 
 
@@ -375,13 +378,14 @@ theorem e_gt_103 {g y p q r d e f s t a b c h δ : ℝ} (hg : 0 < g) (hy : 0 < y
         -((p + y * h + h) * (1 - p) - (y * h * r + h * q)) := by
       have hq' : q = 1 + (1 + y) * h - r := by linarith
       rw [hq']; ring
-    nlinarith [mul_nonneg hm.le hr0.le, mul_nonneg hh.le (sub_nonneg.2 hq1), hs1]
+    linarith only [mul_nonneg hm.le hr0.le, mul_nonneg hh.le (sub_nonneg.2 hq1), hs1, this, hm,
+      hr0, hh, hq1]
   have hpb' : 0 < p + (q + r - 1) - 1 := pos_of_mul_pos_right hpb hp0.le
   refine ⟨?_, by linarith⟩
   have hZ : q < r * y - (q + r - 1) := by
     have g1 := mul_le_mul_of_nonneg_right hpg (by linarith : 0 ≤ 1 - p)
     have key : (1 - r) * q < (1 - r) * (r * y - (q + r - 1)) := by
-      linarith [mul_pos (by linarith : 0 < q + r - 1) hpb', h6a, g1]
+      linarith only [mul_pos (by linarith : 0 < q + r - 1) hpb', h6a, g1, hh, hK, hm, hpb']
     exact lt_of_mul_lt_mul_left key hr0.le
   have hfl : f * q < e * (1 - q) := by
     have h1 : f * (r * y - (q + r - 1)) ≤ e * (1 - q) := by
@@ -390,8 +394,9 @@ theorem e_gt_103 {g y p q r d e f s t a b c h δ : ℝ} (hg : 0 < g) (hy : 0 < y
     linarith [mul_lt_mul_of_pos_left hZ hf0]
   by_contra hn
   push Not at hn
-  nlinarith [mul_nonneg (by linarith : 0 ≤ 1 - q) (by linarith : 0 ≤ q - e),
-    mul_nonneg (by linarith : 0 ≤ f - (1 - q)) hq0.le, mul_nonneg hq0.le (sub_nonneg.2 hn)]
+  linarith only [mul_nonneg (by linarith : 0 ≤ 1 - q) (by linarith : 0 ≤ q - e),
+    mul_nonneg (by linarith : 0 ≤ f - (1 - q)) hq0.le, mul_nonneg hq0.le (sub_nonneg.2 hn),
+    hq1, hn, hfl, hB5, hq0]
 
 
 
@@ -420,7 +425,7 @@ theorem depth_103 {g y p q r d e f U V δ : ℝ} (hg : 0 < g)
   have hβ1 : β < 1 := by
     rw [hβdef, div_lt_one he0]; linarith
   have hFq : q * F < 1 := by
-    have : q * f < e := by nlinarith
+    have : q * f < e := by nlinarith only [hqe, hq0, hr1, hfr]
     rw [hFdef, ← mul_div_assoc, div_lt_one he0]; exact this
   have hr0' : 0 < r := hr0
   set U' := β - F * V with hU'
@@ -445,11 +450,12 @@ theorem depth_103 {g y p q r d e f U V δ : ℝ} (hg : 0 < g)
   have hec : e * (1 + F) = e + f := by rw [hfF]; ring
   have h7 : q + r - 1 - δ < e * (q * (1 - U)) := by
     have : (1 + F) * (q + r - 1 - δ) < (1 + F) * (e * (q * (1 - U))) := by
-      nlinarith [mul_le_mul_of_nonneg_left (by linarith : (1:ℝ) ≤ e * (1 + F)) hW]
+      linarith only [mul_le_mul_of_nonneg_left (by linarith : (1:ℝ) ≤ e * (1 + F)) hW, hB5,
+        hfF, h5, hW]
     exact lt_of_mul_lt_mul_left this (by linarith)
   have h8 : r * (d * g * V - f * y) > 0 := by
     have rV : r * V = 1 - p - q * U := by linarith
-    have a1 : 0 ≤ 1 - q * U := by nlinarith
+    have a1 : 0 ≤ 1 - q * U := by linarith only [hq1, hW]
     have a2 := mul_le_mul_of_nonneg_right hedg a1
     have b1 : r * (d * g * V) = d * g * (1 - p - q * U) := by rw [← rV]; ring
     have b2 : r * (d * g * V - f * y) = r * (d * g * V) - r * f * y := by ring
@@ -559,7 +565,7 @@ theorem fU2_103 (F : S0xFac 9 s0x_S24 x) (V d f : ℝ) (hV : 0 < V)
   have z20 := F.zero 2 0 (by decide)
   have n21 := F.neg 2 1 (by decide)
   refine lpU_103 F 2 V d f (lp0_103 ?_)
-  rw [z20]; nlinarith [mul_pos hV (neg_pos.2 n21)]
+  rw [z20]; linarith only [mul_pos hV (neg_pos.2 n21), n2C, hV, n21]
 
 theorem fD1_103 (F : S0xFac 9 s0x_S24 x) (V d f : ℝ) :
     LexPos3 (-⟪F.N 1, V3_103 x V 0 (-1)⟫) (-⟪F.N 1, V3_103 x (-d) 0 (-f)⟫)
@@ -582,7 +588,7 @@ theorem fD3_103 (F : S0xFac 9 s0x_S24 x) (V d f : ℝ) (hV : 0 < V) (hd : 0 < d)
   have A3 : 0 < -F.f 3 (x 1) := neg_pos.2 n31
   refine lpD_103 F 3 V d f (lp1_103 ?_ ?_)
   · rw [z30]; linarith
-  · rw [z30]; nlinarith [mul_pos hd A3, mul_pos hf (mul_pos hV A3)]
+  · rw [z30]; nlinarith only [mul_pos hd A3, mul_pos hf (mul_pos hV A3), hd, A3, hf, hV, V3a]
 
 theorem fD4_103 (F : S0xFac 9 s0x_S24 x) (V d f : ℝ) (hV1 : V < 1) :
     LexPos3 (-⟪F.N 4, V3_103 x V 0 (-1)⟫) (-⟪F.N 4, V3_103 x (-d) 0 (-f)⟫)
@@ -633,8 +639,8 @@ theorem fD8_103 (F : S0xFac 9 s0x_S24 x) (V d f : ℝ) (hV : 0 < V) (hV1 : V < 1
   have n80 := F.neg 8 0 (by decide)
   refine lpD_103 F 8 V d f (lp0_103 ?_)
   rw [z86]
-  nlinarith [mul_pos hV (by linarith : 0 < (-F.f 8 (x 1)) - (F.f 8 (x 0) - F.f 8 (x 1))),
-    mul_pos (sub_pos.2 hV1) (neg_pos.2 n81)]
+  linarith only [mul_pos hV (by linarith : 0 < (-F.f 8 (x 1)) - (F.f 8 (x 0) - F.f 8 (x 1))),
+    mul_pos (sub_pos.2 hV1) (neg_pos.2 n81), n80, hV, hV1, n81]
 
 /-- facet 6 identity: `(V α - γ)(dr - pf) = -β(1-U)(e-q)` -/
 theorem d6_pure_103 {p q r d e f α γ β V U : ℝ} (hd : 0 < d) (hf : 0 < f) (hβ0 : 0 < β)
@@ -648,9 +654,10 @@ theorem d6_pure_103 {p q r d e f α γ β V U : ℝ} (hd : 0 < d) (hf : 0 < f) (
   have key : (V * α - γ) * (d * r - p * f) = -β * (1 - U) * (e - q) := by
     linear_combination V * hαe - hγe + β * (1 - e) * inc3 - β * (1 - q) * inc5
   have hD' : 0 < d * r - p * f := by
-    nlinarith [mul_pos hd (sub_pos.2 hfr), mul_pos hf (sub_pos.2 hdp)]
+    linarith only [mul_pos hd (sub_pos.2 hfr), mul_pos hf (sub_pos.2 hdp), hd, hfr, hf, hdp]
   by_contra hh; push Not at hh
-  nlinarith [key, mul_nonneg hh hD'.le, mul_pos (mul_pos hβ0 (sub_pos.2 hU1)) (sub_pos.2 hqe)]
+  linarith only [key, mul_nonneg hh hD'.le, mul_pos (mul_pos hβ0 (sub_pos.2 hU1)) (sub_pos.2 hqe),
+    hh, hD', hβ0, hU1, hqe]
 
 theorem fD6_103 (F : S0xFac 9 s0x_S24 x) (V U d e f : ℝ) (hd : 0 < d) (hf : 0 < f)
     (hfr : f < Yf x 3 2) (hdp : Yf x 3 0 < d) (hU1 : U < 1) (hqe : Yf x 3 1 < e)
@@ -682,7 +689,7 @@ private theorem dd10_103 (u : ℝ³) (hu : u = V3_103 x 1 0 0) (V : ℝ) (hV : 0
     LexPos3 ⟪u, V3_103 x V 0 (-1)⟫ ⟪u, V3_103 x (-d) 0 (-f)⟫ ⟪u, V3_103 x 0 1 0⟫ := by
   subst hu
   refine lp0_103 ?_
-  rw [ipV_103, g02]; nlinarith [mul_pos hV g00]
+  rw [ipV_103, g02]; linarith only [mul_pos hV g00, hV, g00]
 
 private theorem dd21_103 (u : ℝ³) (hu : u = V3_103 x 0 1 0) (V d f : ℝ) (g11 : 0 < Gm x 1 1)
     (g02 : Gm x 0 2 = 0) (g12 : Gm x 1 2 = 0) (g01 : Gm x 0 1 = 0) :
@@ -691,7 +698,7 @@ private theorem dd21_103 (u : ℝ³) (hu : u = V3_103 x 0 1 0) (V d f : ℝ) (g1
   refine lp2_103 ?_ ?_ ?_
   · rw [ipV_103, g02, g12, g01]; ring
   · rw [ipV_103, g02, g12, g01]; ring
-  · rw [ipV_103]; nlinarith [g11]
+  · rw [ipV_103]; linarith only [g11]
 
 private theorem dd52_103 (u : ℝ³) (V d e f : ℝ) (hu : u = V3_103 x d (e - 1) f) (g02 : Gm x 0 2 = 0)
     (g12 : Gm x 1 2 = 0) (g01 : Gm x 0 1 = 0) (hz : f * Gm x 2 2 < d * Gm x 0 0 * V) :
@@ -901,14 +908,14 @@ theorem diag_closed (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hk : Gm x 1 2 = 0) (hi
   have hab : 1 ≤ Yf x 4 0 + Yf x 4 1 := by
     have h4 := (A8.pkg2 c.hCR c.hr).2.1
     have hM22 : M22_012 x ≠ 0 := by
-      rw [M22_012_eq, hi]; nlinarith [mul_pos g00 g11]
+      rw [M22_012_eq, hi]; linarith only [mul_pos g00 g11, g00, g11]
     rw [h012_eq F hM22, mu012_eq, hj, hk] at h4
     simpa using h4
   have hB : 1 ≤ Yf x 5 1 + Yf x 5 2 := by
     unfold B5x at hB5
     rw [hk, hi, hj] at hB5
     have : 0 < Gm x 1 1 * Gm x 2 2 := mul_pos g11 g22
-    nlinarith
+    nlinarith only [hB5, this]
   -- normalised metric
   obtain ⟨g, hgd⟩ : ∃ g, g = Gm x 0 0 / Gm x 1 1 := ⟨_, rfl⟩
   obtain ⟨y, hyd⟩ : ∃ y, y = Gm x 2 2 / Gm x 1 1 := ⟨_, rfl⟩
@@ -969,7 +976,7 @@ theorem diag_closed (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hk : Gm x 1 2 = 0) (hi
   have hdep := depth_103 (g := g) (y := y) (p := Yf x 3 0) (q := Yf x 3 1) (r := Yf x 3 2)
     (d := Yf x 5 0) (e := Yf x 5 1) (f := Yf x 5 2) (U := Uq103 F) (V := Vq103 F)
     (δ := Yf x 3 2 - A20.a20Lam F) hg0 (A95.hp3 F) (yf31_pos F) c.hq c.hr1 hr0 (yf52_pos F) (f_lt_r c) c.hde (yf51_pos F) hdf hB
-    hqe hedg hV hU1 (by linarith) (by linarith) hn hlam hpg h6b
+    hqe hedg hV hU1 (by linarith only [inc5, inc3]) (by linarith only [inc5, inc3]) hn hlam hpg h6b
   have hz : Yf x 5 2 * Gm x 2 2 < Yf x 5 0 * Gm x 0 0 * Vq103 F := by
     have := mul_lt_mul_of_pos_right hdep g11
     have e1' : Yf x 5 2 * y * Gm x 1 1 = Yf x 5 2 * Gm x 2 2 := by rw [← yX]; ring

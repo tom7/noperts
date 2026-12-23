@@ -255,17 +255,17 @@ private theorem uTp_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
   have hm0 : 0 < ((WallEdges.mm x + Yf x 3 0 * (1 - thx x))) * Gm x 1 1 +
       (WallEdges.hh x + Yf x 3 0 * thx x) * Gm x 1 2 := by
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg (show 0 ≤ Gm x 2 2 - Gm x 1 2 by linarith) (neg_nonneg.2 hn),
-      mul_pos hb hΔ]
+    linarith only [mul_nonneg (show 0 ≤ Gm x 2 2 - Gm x 1 2 by linarith) (neg_nonneg.2 hn),
+      mul_pos hb hΔ, g22, g12, hmm, hn, hb, hΔ]
   have hneg : ⟪x 5 - x 2, ((WallEdges.mm x + Yf x 3 0 * (1 - thx x))) • (x 2 - x 1) +
       (WallEdges.hh x + Yf x 3 0 * thx x) • (x 6 - x 1)⟫ < 0 := by
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg hΔ.le hn, mul_pos hB5 hm0]
+    linarith only [mul_nonneg hΔ.le hn, mul_pos hB5 hm0, hid, hΔ, hn, hB5, hm0]
   have hW := uW_pos F hCR hR
   refine ⟨hneg, hW, ?_⟩
   rw [← Tp_vec F, inner_sub_right, real_inner_smul_right] at hneg
   by_contra hn; push Not at hn
-  nlinarith [mul_nonneg hp.le (neg_nonneg.2 hn)]
+  linarith only [mul_nonneg hp.le (neg_nonneg.2 hn), hneg, hW, hp, hn]
 
 /-! ### (2) facets at `w0` -/
 
@@ -282,16 +282,16 @@ theorem w0_pencil (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
     have h := cw0_zero_eq F hd
     have h' : 0 < cw0 x 0 * detG x := by rw [h]; exact div_pos hB5 hd
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg (neg_nonneg.2 hn) hD.le]
+    linarith only [mul_nonneg (neg_nonneg.2 hn) hD.le, h', hn, hD]
   obtain ⟨y0, hy0eq⟩ : ∃ y0 : ℝ, ⟪x 5 - x 2, WallEdges.Wv x⟫ = y0 * ⟪x 5 - x 2, Jv x⟫ :=
     ⟨_, (div_mul_cancel₀ _ hUJ.ne').symm⟩
   have hy0 : 0 < y0 := by
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg (neg_nonneg.2 hn) hUJ.le]
+    linarith only [mul_nonneg (neg_nonneg.2 hn) hUJ.le, hUW, hy0eq, hn, hUJ]
   have hyp : y0 < Yf x 3 0 := by
     rw [inner_sub_right, real_inner_smul_right] at hTn
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg (sub_nonneg.2 hn) hUJ.le]
+    linarith only [mul_nonneg (sub_nonneg.2 hn) hUJ.le, hTn, hy0eq, hn, hUJ]
   obtain ⟨κ, hκ0, hκ⟩ : ∃ κ : ℝ, 0 < κ ∧ κ * (Yf x 3 0 - y0) = cw0 x 0 :=
     ⟨_, div_pos hc0 (sub_pos.2 hyp), div_mul_cancel₀ _ (sub_pos.2 hyp).ne'⟩
   refine ⟨y0, κ, hy0, hyp, hκ0, ?_⟩
@@ -347,19 +347,19 @@ theorem pencil_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
   · have z0 := F.zero 0 0 (by decide); have z1 := F.zero 0 1 (by decide); have z2 := F.zero 0 2 (by decide)
     have g6 := F.neg 0 6 (by decide)
     rw [nT, nJ]; simp only [z0, z2]
-    nlinarith [mul_pos (mul_pos hy0 th0) (neg_pos.2 g6)]
+    linarith only [mul_pos (mul_pos hy0 th0) (neg_pos.2 g6), w0', hy0, th0, g6]
   · have z0 := F.zero 1 0 (by decide); have z6 := F.zero 1 6 (by decide)
     have g2 := F.neg 1 2 (by decide)
     rw [nT, nJ]; simp only [z0, z6]
-    nlinarith [mul_pos (mul_pos hy0 (sub_pos.2 th1)) (neg_pos.2 g2)]
+    linarith only [mul_pos (mul_pos hy0 (sub_pos.2 th1)) (neg_pos.2 g2), w1, hy0, th1, g2]
   · have z0 := F.zero 2 0 (by decide); have z2 := F.zero 2 2 (by decide)
     have g6 := F.neg 2 6 (by decide)
     rw [nT, nJ]; simp only [z0, z2]
-    nlinarith [mul_pos (mul_pos hy0 th0) (neg_pos.2 g6)]
+    linarith only [mul_pos (mul_pos hy0 th0) (neg_pos.2 g6), w2, hy0, th0, g6]
   · have z0 := F.zero 4 0 (by decide); have z6 := F.zero 4 6 (by decide)
     have g2 := F.neg 4 2 (by decide)
     rw [nT, nJ]; simp only [z0, z6]
-    nlinarith [mul_pos (mul_pos hy0 (sub_pos.2 th1)) (neg_pos.2 g2)]
+    linarith only [mul_pos (mul_pos hy0 (sub_pos.2 th1)) (neg_pos.2 g2), w4, hy0, th1, g2]
   · have h3 := A90.fCoord F 5
     have z1 := F.zero 5 1 (by decide); have z2 := F.zero 5 2 (by decide); have z6 := F.zero 5 6 (by decide)
     have g0 := F.neg 5 0 (by decide)
@@ -367,7 +367,7 @@ theorem pencil_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
     have e : F.f 5 (x 3) = oblX0 x 3 * F.f 5 (x 0) := by linear_combination h3
     rw [nT, nJ, A90.fW F 5]; simp only [z2, z6, e]
     have hyp' : y < oblX0 x 3 := by rw [← hp3']; exact hyp
-    nlinarith [mul_pos (sub_pos.2 hyp') (neg_pos.2 g0)]
+    linarith only [mul_pos (sub_pos.2 hyp') (neg_pos.2 g0), hyp', g0]
   · have g1 := F.neg 6 1 (by decide)
     have hBc : (WallEdges.mm x + Yf x 3 0 * (1 - thx x)) * ⟪F.N 6, x 2 - x 1⟫ +
         (WallEdges.hh x + Yf x 3 0 * thx x) * ⟪F.N 6, x 6 - x 1⟫ > 0 := by
@@ -376,7 +376,7 @@ theorem pencil_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
         have := mul_pos hp (sub_pos.2 th1); linarith
       have hc : 0 ≤ WallEdges.hh x + Yf x 3 0 * thx x := by
         have := mul_pos hp th0; linarith
-      nlinarith [mul_pos hb (neg_pos.2 g1), mul_nonneg hc hJ6]
+      linarith only [mul_pos hb (neg_pos.2 g1), mul_nonneg hc hJ6, hb, g1, hc, hJ6]
     have hTp : ⟪F.N 6, WallEdges.Wv x - Yf x 3 0 • Jv x⟫ > 0 := by
       rw [Tp_vec F, inner_add_right, real_inner_smul_right, real_inner_smul_right]; exact hBc
     rw [nT] at hTp ⊢
@@ -384,13 +384,13 @@ theorem pencil_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
         (Yf x 3 0 - y) * ⟪F.N 6, WallEdges.Wv x⟫ +
           y * (⟪F.N 6, WallEdges.Wv x⟫ - Yf x 3 0 * ⟪F.N 6, Jv x⟫) := by ring
     have hpos : 0 < Yf x 3 0 * (⟪F.N 6, WallEdges.Wv x⟫ - y * ⟪F.N 6, Jv x⟫) := by
-      rw [key]; nlinarith [mul_pos (sub_pos.2 hyp) w6, mul_pos hy0 hTp]
+      rw [key]; linarith only [mul_pos (sub_pos.2 hyp) w6, mul_pos hy0 hTp, hyp, w6, hy0, hTp]
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg hp.le (neg_nonneg.2 hn)]
+    linarith only [mul_nonneg hp.le (neg_nonneg.2 hn), hpos, hp, hn]
   · have z2 := F.zero 7 2 (by decide); have z6 := F.zero 7 6 (by decide)
     have g0 := F.neg 7 0 (by decide)
     rw [nT, nJ, w7]; simp only [z2, z6]
-    nlinarith [mul_pos hy0 (neg_pos.2 g0)]
+    linarith only [mul_pos hy0 (neg_pos.2 g0), hy0, g0]
 
 /-! ### (3) depths at `w0` (A91 2c, 3 (15)) -/
 
@@ -410,7 +410,7 @@ theorem w0_z60 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have e5 : Yf x 5 0 + Yf x 5 1 - 1 = omega5 x * Yf x 5 2 := by
     have y5 := TailK1aClose.yf_obl F 5
     rw [y5.1, y5.2.1, y5.2.2]; unfold omega5; exact (div_mul_cancel₀ _ (by rw [← y5.2.2]; exact hf.ne')).symm
-  have hsum : 1 < Yf x 5 0 + Yf x 5 1 + Yf x 5 2 := by nlinarith [mul_pos hω5 hf]
+  have hsum : 1 < Yf x 5 0 + Yf x 5 1 + Yf x 5 2 := by linarith only [mul_pos hω5 hf, hf, e5, hω5]
   have hh1 : hh5 x < 1 := by
     unfold hh5; rw [div_lt_one hd]; linarith
   have hhd : hh5 x * Yf x 5 0 = 1 - Yf x 5 1 - Yf x 5 2 := by unfold hh5; exact div_mul_cancel₀ _ hd.ne'
@@ -435,13 +435,14 @@ theorem w0_z60 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
           Yf x 5 2 * (0 - F.f 7 (x 1))) := by ring
     rw [n3] at key
     by_contra hn; push Not at hn
-    nlinarith [mul_pos hp (neg_pos.2 n5), mul_nonneg (neg_pos.2 g1).le (neg_nonneg.2 hn)]
+    linarith only [mul_pos hp (neg_pos.2 n5), mul_nonneg (neg_pos.2 g1).le (neg_nonneg.2 hn), key,
+      hp, n5, g1, hn]
   have hP : 0 < Yf x 3 0 * hh5 x + Yf x 3 1 + Yf x 3 2 - 1 := by
     have hdP : Yf x 5 0 * (Yf x 3 0 * hh5 x + Yf x 3 1 + Yf x 3 2 - 1) =
         Yf x 5 0 * (Yf x 3 1 + Yf x 3 2 - 1) + Yf x 3 0 * (1 - Yf x 5 1 - Yf x 5 2) := by
       linear_combination Yf x 3 0 * hhd
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg hd.le (neg_nonneg.2 hn)]
+    linarith only [mul_nonneg hd.le (neg_nonneg.2 hn), hG, hdP, hd, hn]
   have i3 : ⟪x 3 - x 1, w0 x⟫ = Yf x 3 0 * hh5 x + Yf x 3 1 + Yf x 3 2 := by
     rw [a88_xi_eq F 3]
     simp only [inner_add_left, real_inner_smul_left, dA, dB, dC]; ring
@@ -451,7 +452,8 @@ theorem w0_z60 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hz50 : ⟪x 5, w0 x⟫ - ⟪x 0, w0 x⟫ = 1 - hh5 x := by linarith
   rw [hz50] at hq3
   by_contra hn; push Not at hn
-  nlinarith [mul_nonneg hs.le (sub_nonneg.2 hn), mul_pos (sub_pos.2 ht1) (sub_pos.2 hh1)]
+  linarith only [mul_nonneg hs.le (sub_nonneg.2 hn), mul_pos (sub_pos.2 ht1) (sub_pos.2 hh1), hP,
+    hq3, i3, dA, hs, hn, ht1, hh1]
 
 /-- `z3 > z2` at `w0` (A91 (15), first line) -/
 theorem w0_z32 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) :
@@ -481,13 +483,14 @@ theorem w0_z32 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
           Yf x 5 2 * (0 - F.f 7 (x 1))) := by ring
     rw [n3] at key
     by_contra hn; push Not at hn
-    nlinarith [mul_pos hp (neg_pos.2 n5), mul_nonneg (neg_pos.2 g1).le (neg_nonneg.2 hn)]
+    linarith only [mul_pos hp (neg_pos.2 n5), mul_nonneg (neg_pos.2 g1).le (neg_nonneg.2 hn), key,
+      hp, n5, g1, hn]
   have hP : 0 < Yf x 3 0 * hh5 x + Yf x 3 1 + Yf x 3 2 - 1 := by
     have hdP : Yf x 5 0 * (Yf x 3 0 * hh5 x + Yf x 3 1 + Yf x 3 2 - 1) =
         Yf x 5 0 * (Yf x 3 1 + Yf x 3 2 - 1) + Yf x 3 0 * (1 - Yf x 5 1 - Yf x 5 2) := by
       linear_combination Yf x 3 0 * hhd
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg hd.le (neg_nonneg.2 hn)]
+    linarith only [mul_nonneg hd.le (neg_nonneg.2 hn), hG, hdP, hd, hn]
   have i3 : ⟪x 3 - x 1, w0 x⟫ = Yf x 3 0 * hh5 x + Yf x 3 1 + Yf x 3 2 := by
     rw [a88_xi_eq F 3]
     simp only [inner_add_left, real_inner_smul_left, dA, dB, dC]; ring

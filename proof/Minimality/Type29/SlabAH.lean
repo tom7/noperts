@@ -45,7 +45,8 @@ private theorem no_04_12 (hh : 0 < h) (hkh : h < k) (hQ : 0 < a * k - c * h) (hP
     (h01 : -a * p + b * q + h * r ≤ 0) (h41 : p ≤ 0)
     (h02 : -a * p + b * q + h * r ≤ -c * p - e * q + k * r) : False := by
   have k1 : q * (k * b + h * e) ≤ p * (a * k - c * h) := by
-    nlinarith [mul_nonneg (sub_pos.2 hkh).le (neg_nonneg.2 h01), mul_nonneg hh.le (sub_nonneg.2 h02)]
+    linarith only [mul_nonneg (sub_pos.2 hkh).le (neg_nonneg.2 h01),
+      mul_nonneg hh.le (sub_nonneg.2 h02), hkh, h01, hh, h02]
   nlinarith [mul_pos hq hP, mul_nonneg (neg_nonneg.2 h41) hQ.le]
 
 /-- `{2, 5} ≤ {0, 4}` contradicts `V < 0`. -/
@@ -53,7 +54,8 @@ private theorem no_25_04 (hh : 0 < h) (hkh : h < k) (hQ : 0 < a * k - c * h) (hV
     (hq : 0 < q) (h54 : q ≤ p) (h50 : q ≤ -a * p + b * q + h * r)
     (h20 : -c * p - e * q + k * r ≤ -a * p + b * q + h * r) : False := by
   have k1 := key_V hh hkh h50 h20
-  nlinarith [mul_nonneg hQ.le (sub_nonneg.2 h54), mul_pos hq (sub_pos.2 hV)]
+  linarith only [mul_nonneg hQ.le (sub_nonneg.2 h54), mul_pos hq (sub_pos.2 hV), k1, hQ, h54, hq,
+    hV]
 
 /-- `{2, 5} ≤ {0, 6}` with `2 ≤ 4` contradicts `V < 0` if `a k ≤ h (1 + c)`, and the edge view `x 2 - x 4`
 (with facet 356 at `0`) otherwise. -/
@@ -65,26 +67,31 @@ private theorem no_25_06 (hh : 0 < h) (hkh : h < k) (ha : 0 < a) (hs : 0 < s)
     (h24' : -c * p - e * q + k * r ≤ p)
     (h20 : -c * p - e * q + k * r ≤ -a * p + b * q + h * r) : False := by
   have k1 : p * (a * k - h * (1 + c)) ≤ q * (h * e - k * (1 - b)) := by
-    nlinarith [mul_nonneg (hh.trans hkh).le (sub_nonneg.2 h50), mul_nonneg hh.le (sub_nonneg.2 h24')]
+    linarith only [mul_nonneg (hh.trans hkh).le (sub_nonneg.2 h50),
+      mul_nonneg hh.le (sub_nonneg.2 h24'), hh, hkh, h50, h24']
   have k2 := key_V hh hkh h50 h20
   rcases le_or_gt (a * k - h * (1 + c)) 0 with hA | hA
   · have k3 : 0 ≤ q * h * (h * (1 + c + e) - k * (1 + a - b)) := by
-      nlinarith [mul_nonneg hQ.le (sub_nonneg.2 k1), mul_nonneg (neg_nonneg.2 hA) (sub_nonneg.2 k2)]
-    nlinarith [mul_pos (mul_pos hq hh) (sub_pos.2 hV)]
+      linarith only [mul_nonneg hQ.le (sub_nonneg.2 k1),
+        mul_nonneg (neg_nonneg.2 hA) (sub_nonneg.2 k2), hQ, k1, hA, k2]
+    linarith only [mul_pos (mul_pos hq hh) (sub_pos.2 hV), k3, hq, hh, hV]
   · have h3 := h24 hA
     have k4 : (a * p - q * (b + h - 1)) * (a * k - h * (1 + c)) ≤ 0 := by
-      nlinarith [mul_nonneg ha.le (sub_nonneg.2 k1), mul_nonneg (mul_pos hq hh).le (sub_nonneg.2 h3)]
+      linarith only [mul_nonneg ha.le (sub_nonneg.2 k1),
+        mul_nonneg (mul_pos hq hh).le (sub_nonneg.2 h3), ha, k1, hq, hh, h3]
     have k5 : a * p ≤ q * (b + h - 1) := by
       by_contra hc
       push Not at hc
-      nlinarith [mul_pos (sub_pos.2 hc) hA]
-    nlinarith [mul_nonneg hs.le (sub_nonneg.2 k5), mul_nonneg ha.le (sub_nonneg.2 h56), mul_pos hq h0]
+      linarith only [mul_pos (sub_pos.2 hc) hA, k4, hc, hA]
+    linarith only [mul_nonneg hs.le (sub_nonneg.2 k5), mul_nonneg ha.le (sub_nonneg.2 h56),
+      mul_pos hq h0, hs, k5, ha, h56, hq, h0]
 
 /-- Facet 346 at `0`, and the edge view `x 0 - x 2` is not live. -/
 private theorem shape_346 (hh : 0 < h) (hkh : h < k) (h7 : (1 - s) * b < t * (1 + a - h))
     (h02 : (c - a) * t + (1 - s) * (b + e) + (h - k) * t ≤ 0) :
     (1 - s) * (k * b + h * e) < t * (k - h) + t * (a * k - c * h) := by
-  nlinarith [mul_nonneg hh.le (neg_nonneg.2 h02), mul_pos (sub_pos.2 hkh) (sub_pos.2 h7)]
+  linarith only [mul_nonneg hh.le (neg_nonneg.2 h02), mul_pos (sub_pos.2 hkh) (sub_pos.2 h7), hh,
+    h02, hkh, h7]
 
 /-- `{2, 6} ≤ {0, 4}` is impossible. -/
 private theorem no_26_04 (hh : 0 < h) (hkh : h < k) (hs : 0 < s) (hs1 : s < 1) (hQ : 0 < a * k - c * h)
@@ -93,10 +100,11 @@ private theorem no_26_04 (hh : 0 < h) (hkh : h < k) (hs : 0 < s) (hs1 : s < 1) (
     (h20 : -c * p - e * q + k * r ≤ -a * p + b * q + h * r) : False := by
   have g := shape_346 hh hkh h7 h02
   have k1 : p * ((k - h) * s + (a * k - c * h)) ≤ q * (k * b + h * e - (k - h) * t) := by
-    nlinarith [mul_nonneg (sub_pos.2 hkh).le (sub_nonneg.2 h60), mul_nonneg hh.le (sub_nonneg.2 h20)]
+    linarith only [mul_nonneg (sub_pos.2 hkh).le (sub_nonneg.2 h60),
+      mul_nonneg hh.le (sub_nonneg.2 h20), hkh, h60, hh, h20]
   have hX : 0 < (k - h) * s + (a * k - c * h) := add_pos (mul_pos (sub_pos.2 hkh) hs) hQ
-  nlinarith [mul_nonneg (sub_pos.2 hs1).le (sub_nonneg.2 k1), mul_nonneg hX.le (sub_nonneg.2 h64),
-    mul_pos hq (sub_pos.2 g)]
+  linarith only [mul_nonneg (sub_pos.2 hs1).le (sub_nonneg.2 k1),
+    mul_nonneg hX.le (sub_nonneg.2 h64), mul_pos hq (sub_pos.2 g), hs1, k1, hX, h64, hq, g]
 
 /-- `6` is not below both `4` and `5`. -/
 private theorem no_6_45 (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (hp : 0 ≤ p) (hq : 0 < q)
@@ -118,7 +126,8 @@ private theorem tie_five (hkh : h < k) (hst : 1 < s + t) (hQ : 0 < a * k - c * h
     have e1 : (s * p - (1 - t) * q) * ((a * k - c * h) + (k - h)) =
         q * (s * (k * b + h * e) - (1 - t) * ((a * k - c * h) + (k - h))) := by linear_combination s * k1
     rw [e1]
-    nlinarith [mul_nonneg hq.le (sub_nonneg.2 hE), mul_pos hq (mul_pos (sub_pos.2 hst) (sub_pos.2 hkh))]
+    linarith only [mul_nonneg hq.le (sub_nonneg.2 hE),
+      mul_pos hq (mul_pos (sub_pos.2 hst) (sub_pos.2 hkh)), hq, hE, hst, hkh]
   linarith [(mul_pos_iff_of_pos_right hW).1 k2]
 
 /-- Facet 023 faces the view `x 5 - x 6`. -/
@@ -127,9 +136,9 @@ private theorem facet_023 (hh : 0 < h) (hh1 : h ≤ 1) (hk : 1 < k)
     (hE : k * (s * (1 - b) + (1 - t) * a) ≤ h * (s * (1 + e) + (1 - t) * c)) :
     0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
   have k1 : 0 ≤ h * ((s * e + (1 - t) * c) - (k - 1) * s) := by
-    nlinarith [mul_pos (one_pos.trans hk) h0]
+    linarith only [mul_pos (one_pos.trans hk) h0, hE, hk, h0]
   have k2 := (mul_nonneg_iff_of_pos_left hh).1 k1
-  nlinarith [mul_nonneg (sub_nonneg.2 hh1) k2, mul_pos (sub_pos.2 hk) h0]
+  linarith only [mul_nonneg (sub_nonneg.2 hh1) k2, mul_pos (sub_pos.2 hk) h0, hh1, k2, hk, h0]
 
 end Algebra
 
@@ -358,9 +367,9 @@ theorem rims_fail (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (h0 : N.h0 ≤ 1)
       (i = 0 ∧ j = 1 ∧ l = 3 ∧ m = 4) ∨ (i = 0 ∧ j = 2 ∧ l = 3 ∧ m = 4) ∨
       (i = 1 ∧ j = 2 ∧ l = 3 ∧ m = 4) := by omega
   have c25_06 : ⟪x 5, x 5 - x 1⟫ ≤ ⟪x 0, x 5 - x 1⟫ → ⟪x 5, x 5 - x 1⟫ ≤ ⟪x 6, x 5 - x 1⟫ → False := fun m1 m2 =>
-    no_25_06 (p := p) (r := r) hh hkh ha N.hs hQ hV' d0 e24 hq (by linarith) (by linarith) (by linarith) (by linarith)
+    no_25_06 (p := p) (r := r) hh hkh ha N.hs hQ hV' d0 e24 hq (by linarith only [z0, z5, m1, z6, m2, z4, z2, l24, l20]) (by linarith only [z0, z5, m1, z6, m2, z4, z2, l24, l20]) (by linarith only [z0, z5, m1, z6, m2, z4, z2, l24, l20]) (by linarith only [z0, z5, m1, z6, m2, z4, z2, l24, l20])
   have c25_04 : ⟪x 5, x 5 - x 1⟫ ≤ ⟪x 0, x 5 - x 1⟫ → ⟪x 5, x 5 - x 1⟫ ≤ ⟪x 4, x 5 - x 1⟫ → False := fun m1 m2 =>
-    no_25_04 (p := p) (r := r) hh hkh hQ hV' hq (by linarith) (by linarith) (by linarith)
+    no_25_04 (p := p) (r := r) hh hkh hQ hV' hq (by linarith only [z4, z5, m2, z0, m1, z2, l20]) (by linarith only [z4, z5, m2, z0, m1, z2, l20]) (by linarith only [z4, z5, m2, z0, m1, z2, l20])
   have c6_45 : ⟪x 6, x 5 - x 1⟫ ≤ ⟪x 4, x 5 - x 1⟫ → ⟪x 6, x 5 - x 1⟫ ≤ ⟪x 5, x 5 - x 1⟫ → False := fun m1 m2 =>
     no_6_45 N.hs N.ht N.hst hp hq (by linarith) (by linarith)
   rcases hcase with ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ |
@@ -371,14 +380,14 @@ theorem rims_fail (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (h0 : N.h0 ≤ 1)
   · -- `{2, 6} ≤ {0, 4}`
     change ⟪x 6, x 5 - x 1⟫ ≤ ⟪x 0, x 5 - x 1⟫ at m3
     change ⟪x 6, x 5 - x 1⟫ ≤ ⟪x 4, x 5 - x 1⟫ at m4
-    exact (no_26_04 (p := p) (r := r) hh hkh N.hs hs1 hQ e7 e02 hq (by linarith) (by linarith) (by linarith)).elim
+    exact (no_26_04 (p := p) (r := r) hh hkh N.hs hs1 hQ e7 e02 hq (by linarith only [z4, z6, m4, z0, m3, z2, l20]) (by linarith only [z4, z6, m4, z0, m3, z2, l20]) (by linarith only [z4, z6, m4, z0, m3, z2, l20])).elim
   · change ⟪x 0, x 5 - x 1⟫ ≤ ⟪x 2, x 5 - x 1⟫ at m1
     change ⟪x 4, x 5 - x 1⟫ ≤ ⟪x 2, x 5 - x 1⟫ at m3
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨by linarith only [l20, m3, l24, m1], by linarith only [l20, m3, l24, m1]⟩
   · exact (c25_04 m3 m4).elim
   · change ⟪x 0, x 5 - x 1⟫ ≤ ⟪x 2, x 5 - x 1⟫ at m1
     change ⟪x 4, x 5 - x 1⟫ ≤ ⟪x 2, x 5 - x 1⟫ at m3
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨by linarith only [l20, m3, l24, m1], by linarith only [l20, m3, l24, m1]⟩
   · exact (c25_06 m3 m4).elim
   · change ⟪x 6, x 5 - x 1⟫ ≤ ⟪x 2, x 5 - x 1⟫ at m3
     exact (c6_45 (m3.trans l24) m4).elim
@@ -421,7 +430,7 @@ private theorem tie_closed (N : NF29 x) (hOB : OB6 x) (h0 : N.h0 ≤ 1) (hk : 1 
     rw [facing_eq, slk_012, slk_012]
     ev_simp2
     refine mul_pos hD ?_
-    nlinarith [mul_pos (sub_pos.2 hst) (sub_pos.2 hkh), mul_pos N.hs (sub_pos.2 hkh)]
+    linarith only [mul_pos (sub_pos.2 hst) (sub_pos.2 hkh), mul_pos N.hs (sub_pos.2 hkh), hE, hkh]
   have u1 : LexPos3 ⟪(s0x_fac29 N.facets).N 1, x 5 - x 6⟫ ⟪(s0x_fac29 N.facets).N 1, x 2 - x 5⟫
       ⟪(s0x_fac29 N.facets).N 1, (0 : ℝ³)⟫ := Or.inl (edge_pos _ 1 (by decide) (by decide))
   have u2 : LexPos3 ⟪(s0x_fac29 N.facets).N 2, x 5 - x 6⟫ ⟪(s0x_fac29 N.facets).N 2, x 2 - x 5⟫
@@ -436,13 +445,14 @@ private theorem tie_closed (N : NF29 x) (hOB : OB6 x) (h0 : N.h0 ≤ 1) (hk : 1 
     (C := ⟪(s0x_fac29 N.facets).N 4, (0 : ℝ³)⟫) (by
       rw [facing_eq, slk_124, slk_124]
       ev_simp2
-      exact mul_neg_of_pos_of_neg hD (by nlinarith [mul_pos N.hh2 (sub_pos.2 ht1)]))
+      exact mul_neg_of_pos_of_neg hD (by linarith only [mul_pos N.hh2 (sub_pos.2 ht1), ht1]))
   have v6 := lexNeg (A := ⟪(s0x_fac29 N.facets).N 6, x 5 - x 6⟫) (B := ⟪(s0x_fac29 N.facets).N 6, x 2 - x 5⟫)
     (C := ⟪(s0x_fac29 N.facets).N 6, (0 : ℝ³)⟫) (by
       rw [facing_eq, slk_234, slk_234]
       ev_simp2
       refine mul_neg_of_pos_of_neg hD ?_
-      nlinarith [mul_pos (sub_pos.2 ht1) (sub_pos.2 hg), mul_pos (neg_pos.2 N.hb2) (sub_pos.2 hst)])
+      linarith only [mul_pos (sub_pos.2 ht1) (sub_pos.2 hg),
+        mul_pos (neg_pos.2 N.hb2) (sub_pos.2 hst), ht1, hg, hst])
   have v7 := lexNeg (A := ⟪(s0x_fac29 N.facets).N 7, x 5 - x 6⟫) (B := ⟪(s0x_fac29 N.facets).N 7, x 2 - x 5⟫)
     (C := ⟪(s0x_fac29 N.facets).N 7, (0 : ℝ³)⟫) (edge_neg _ 7 (by decide) (by decide))
   have f5 : ⟪(s0x_fac29 N.facets).N 5, x 5 - x 6⟫ = 0 := edge_zero _ 5 (by decide) (by decide)

@@ -108,7 +108,7 @@ theorem a1t_f3 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) :
   refine ⟨by linarith, ?_⟩
   by_contra hh
   push Not at hh
-  nlinarith [mul_nonneg hc5.le (sub_nonneg.2 hh), mul_pos hb5 hp2]
+  linarith only [mul_nonneg hc5.le (sub_nonneg.2 hh), mul_pos hb5 hp2, e5, hc5, hh, hb5, hp2]
 
 /-- Facet `046`: `f4 x2 < f4 x1`. -/
 private theorem a1t_f4 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) :
@@ -119,8 +119,10 @@ private theorem a1t_f4 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) 
   rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at e4
   by_contra hh
   push Not at hh
-  nlinarith [mul_nonneg hb4.le (sub_nonneg.2 hh), mul_pos (by linarith [L.h4] : 0 < oblX0 x 4 + oblX6 x 4 - 1)
-    (neg_pos.2 n1)]
+  linarith only [mul_nonneg hb4.le (sub_nonneg.2 hh),
+    mul_pos (by linarith [L.h4] : 0 < oblX0 x 4 + oblX6 x 4 - 1)
+    (neg_pos.2 n1), hc4, e4,
+    hb4, hh, n1]
 
 /-- Facet `025`: `f2 x6 < f2 x1`. -/
 theorem a1t_f2 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) :
@@ -131,7 +133,8 @@ theorem a1t_f2 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) :
   rw [F.zero 2 5 (by decide), F.zero 2 0 (by decide), F.zero 2 2 (by decide), L.h5] at e5
   by_contra hh
   push Not at hh
-  nlinarith [mul_nonneg hc5.le (sub_nonneg.2 hh), mul_pos hb5 (neg_pos.2 n1)]
+  linarith only [mul_nonneg hc5.le (sub_nonneg.2 hh), mul_pos hb5 (neg_pos.2 n1), e5, hc5, hh, hb5,
+    n1]
 
 /-- Facet `346`: `f8 x1 < f8 x2`. -/
 private theorem a1t_f8 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) :
@@ -155,11 +158,11 @@ private theorem a1t_f8 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) 
         (-F.f 8 (x 1)) := by
     linear_combination (1 + s * (oblX0 x 4 - 1)) * e4 - oblX0 x 4 * e3
   have hA : 0 < oblX0 x 4 * (s * oblX2 x 4 + t * oblX2 x 5) - (1 + s * (oblX0 x 4 - 1)) * oblX2 x 4 := by
-    nlinarith [mul_pos L.ht b3, mul_pos (sub_pos.2 L.hst) hb4]
+    linarith only [mul_pos L.ht b3, mul_pos (sub_pos.2 L.hst) hb4, b3, hb4]
   have hB : 0 < (oblX0 x 4 - (1 + s * (oblX0 x 4 - 1))) +
         ((1 + s * (oblX0 x 4 - 1)) * oblX6 x 4 - oblX0 x 4 * (s * oblX6 x 4 + t * oblX6 x 5)) := by
     have : 0 ≤ oblX0 x 4 - (1 + s * (oblX0 x 4 - 1)) := by
-      nlinarith [mul_nonneg (sub_nonneg.2 L.hs1) (sub_pos.2 L.h4).le]
+      linarith only [mul_nonneg (sub_nonneg.2 L.hs1) (sub_pos.2 L.h4).le]
     linarith
   have hr := mul_pos hB (neg_pos.2 n1)
   rw [← key] at hr
@@ -188,8 +191,9 @@ theorem a1t_step21 {a4 b4 c4 G02 G22 G26 : ℝ} (ha4 : 1 < a4) (hb4 : 0 < b4) (h
   by_contra h
   push Not at h
   obtain ⟨h1, h2, h3, h4⟩ := h
-  nlinarith [mul_nonneg (sub_nonneg.2 h2) (by linarith : (0:ℝ) ≤ a4), mul_nonneg (sub_nonneg.2 h4) hc4.le,
-    mul_pos hb4 hG22, mul_nonneg (sub_nonneg.2 h1) (by linarith : (0:ℝ) ≤ a4)]
+  nlinarith only [mul_nonneg (sub_nonneg.2 h2) (by linarith : (0:ℝ) ≤ a4),
+    mul_nonneg (sub_nonneg.2 h4) hc4.le, mul_pos hb4 hG22,
+    mul_nonneg (sub_nonneg.2 h1) (by linarith : (0:ℝ) ≤ a4), ha4, h2, hb4, hG22, h1, hc4, h3]
 
 /-- A strict first-level comparison of two vertices in a view `(x1 - xj, ., .)`. -/
 theorem a1t_lex_of (F : S0xFac 9 s0x_S24 x) (j : Fin 7) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³)
@@ -298,7 +302,7 @@ theorem a1t_w6 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) (hO : ¬
     rw [hE5, tie', real_inner_comm (x 5 - x 0) (x 6 - x 1)] at hpos
     by_contra hh
     push Not at hh
-    nlinarith [mul_nonneg (add_pos hb5 hc5).le (neg_nonneg.2 hh)]
+    linarith only [mul_nonneg (add_pos hb5 hc5).le (neg_nonneg.2 hh), hpos, hb5, hc5, hh]
   have hEq := hE6
   have zp : ∀ v, ⟪x v - x 1, x 6 - x 1⟫ = oblX0 x v * ⟪x 0 - x 1, x 6 - x 1⟫ +
       oblX2 x v * ⟪x 2 - x 1, x 6 - x 1⟫ + oblX6 x v * ⟪x 6 - x 1, x 6 - x 1⟫ := fun v => inner_rep F v (x 6 - x 1)
@@ -307,13 +311,13 @@ theorem a1t_w6 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) (hO : ¬
   have hc4' : oblX6 x 5 < oblX6 x 4 := by
     have b4 := L.b4
     rw [L.h5] at b4
-    nlinarith [mul_pos hc5 (sub_pos.2 L.h4)]
+    linarith only [mul_pos hc5 (sub_pos.2 L.h4), b4, hc5]
   have g4 := a1t_gen (a := oblX0 x 4) (b := oblX2 x 4) (c := oblX6 x 4) hG06 h26 hE hc5 hEq L.h4 hc4'
-    (by nlinarith [hK])
+    (by linarith only [hK])
   have g3 := a1t_gen (a := oblX0 x 3) (b := oblX2 x 3) (c := oblX6 x 3) hG06 h26 hE hc5 hEq
-    (by rw [ha3]; nlinarith [mul_pos L.hs (sub_pos.2 L.h4)])
-    (by rw [hc3]; nlinarith [mul_pos L.hs (sub_pos.2 hc4'), mul_pos (sub_pos.2 L.hst) hc5])
-    (by rw [hb3, hc3]; nlinarith [mul_pos L.hs hK])
+    (by rw [ha3]; linarith only [mul_pos L.hs (sub_pos.2 L.h4)])
+    (by rw [hc3]; linarith only [mul_pos L.hs (sub_pos.2 hc4'), mul_pos (sub_pos.2 L.hst) hc5, hc4', hc5])
+    (by rw [hb3, hc3]; linarith only [mul_pos L.hs hK, hK])
   rw [← zp 4] at g4
   rw [← zp 3] at g3
   rw [← hz5] at g4 g3

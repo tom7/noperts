@@ -1,6 +1,9 @@
 module
 
 public import Minimality.EdgeTiltBD
+public import Mathlib.MeasureTheory.Group.Measure
+import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 @[expose] public section
 

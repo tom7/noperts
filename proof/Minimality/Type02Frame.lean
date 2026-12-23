@@ -292,7 +292,7 @@ theorem f1Rect_of_X2_pf (F : Frame02 x) (hX : X2Set x) (h0 : ⟪x 0 - x 2, x 5 -
   have hh : F.S.hp = F.S.hm := by
     have htm : F.S.tm = 1 - F.S.tp := by linarith
     have : (F.S.hp - F.S.hm) * (F.S.hp + F.S.hm) * g = 0 := by
-      rw [htm] at hB; nlinarith [hA, hB]
+      rw [htm] at hB; linarith only [hA, hB]
     have h1 := (mul_eq_zero.mp this).resolve_right hg.ne'
     have h2 := (mul_eq_zero.mp h1).resolve_right (by linarith : 0 < F.S.hp + F.S.hm).ne'
     linarith
@@ -442,7 +442,7 @@ private theorem frame02_core (x : Fin 7 → ℝ³) (f1 f2 : ℝ³ →ᵃ[ℝ] �
   have A4 : φ012 (x 4) < 0 := (h012 4).2 (by decide)
   have kp_pos : 0 < kp :=
     z2_pos (a := φ012 (x 3) - φ012 (x 2)) (b := φ012 (x 4) - φ012 (x 2)) (c := φ012.linear e)
-      tp_pos sp_pos hp_pos (by have := ev0 φ012; linarith) (by have := ev1 φ012; linarith)
+      tp_pos sp_pos hp_pos (by have := ev0 φ012; linarith only [A0, A2, this, A1]) (by have := ev1 φ012; linarith only [A0, A2, this, A1])
       (by linarith) (by linarith)
   -- facets 3456, 0134
   have B2 : φ3456 (x 2) < 0 := (h3456 2).2 (by decide)
@@ -467,25 +467,25 @@ private theorem frame02_core (x : Fin 7 → ℝ³) (f1 f2 : ℝ³ →ᵃ[ℝ] �
     z6_rel (z6 := z6) (z4 := z5) (φ0 := φ3456 (x 2)) (a := φ3456 (x 3) - φ3456 (x 2))
       (b := φ3456 (x 4) - φ3456 (x 2)) (c := φ3456.linear e) tm_lt sm_lt B2 z5_neg'
       (by linarith) (by linarith) (by have := ev5 φ3456; linarith)
-      (by have := ev6 φ3456; linarith)
+      (by have := ev6 φ3456; linarith only [B6, this])
   -- planarity of 0134
   have plane_up' : hp / (1 - tp) = kp / (1 - sp) := by
     have hN : 0 < -φ0134 (x 2) := neg_pos.2 C2
     have q0 : φ0134.linear e * hp = (-φ0134 (x 2)) * (1 - tp) := by
-      have := ev0 φ0134; rw [C0, C3] at this; linarith
+      have := ev0 φ0134; rw [C0, C3] at this; linarith only [this]
     have q1 : φ0134.linear e * kp = (-φ0134 (x 2)) * (1 - sp) := by
-      have := ev1 φ0134; rw [C1, C4] at this; linarith
+      have := ev1 φ0134; rw [C1, C4] at this; linarith only [this]
     have hc : φ0134.linear e ≠ 0 := by
       intro h0
       rw [h0, zero_mul] at q0
       have : 0 < (-φ0134 (x 2)) * (1 - tp) := mul_pos hN (by linarith)
       linarith
-    rw [div_eq_div_iff (by linarith) (by linarith)]
+    rw [div_eq_div_iff (by linarith only [tp_lt, sp_lt]) (by linarith only [tp_lt, sp_lt])]
     apply mul_left_cancel₀ hc
     linear_combination (1 - sp) * q0 - (1 - tp) * q1
   have plane_dn' : (-z5) / (1 - tm) = (-z6) / (1 - sm) := by
-    rw [div_eq_div_iff (by linarith) (by linarith)]
-    linarith
+    rw [div_eq_div_iff (by linarith only [tm_lt, sm_lt]) (by linarith only [tm_lt, sm_lt])]
+    linarith only [z6_rel']
   let S : Shape02 :=
     { tp := tp, tm := tm, sp := sp, sm := sm, hp := hp, hm := -z5, kp := kp, km := -z6
       tp_pos := tp_pos, tp_lt := tp_lt, tm_pos := tm_pos, tm_lt := tm_lt

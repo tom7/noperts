@@ -81,7 +81,7 @@ theorem r2_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A42ge.PgCtx x F s t) : 
     have : 0 ≤ c - a := by
       rw [e, e2, e3]
       apply mul_nonneg hp.le
-      nlinarith [hmr]
+      linarith only [hmr]
     linarith
   have hb0 : b ≤ 0 := by
     have e : b = Yf x 3 0 * (⟪x 0 - x 1, x 2 - x 1⟫ + omega3 x * ⟪x 6 - x 1, x 2 - x 1⟫) := by
@@ -90,8 +90,8 @@ theorem r2_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A42ge.PgCtx x F s t) : 
     have c2 := hO.2.2
     rw [real_inner_comm] at c2
     rw [e]
-    exact mul_nonpos_of_nonneg_of_nonpos hp.le (by nlinarith [mul_nonneg hw.le (neg_nonneg.2 c2)])
-  have ha0 : 0 ≤ a := by nlinarith [mul_nonneg hw.le (neg_nonneg.2 hb0)]
+    exact mul_nonpos_of_nonneg_of_nonpos hp.le (by linarith only [mul_nonneg hw.le (neg_nonneg.2 c2), c1, hw, c2])
+  have ha0 : 0 ≤ a := by linarith only [mul_nonneg hw.le (neg_nonneg.2 hb0), hRH', hw, hb0]
   have hRu : ⟪x 3 - x 2, x 3 - x 5⟫ = (Yf x 3 0 - 1) * a + b + Yf x 3 2 * c := by
     rw [hu, hx3, inner_sub_right, hRN]
     simp only [inner_sub_right, inner_add_right, real_inner_smul_right, ha, hb, hc]
@@ -103,12 +103,11 @@ theorem r2_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A42ge.PgCtx x F s t) : 
     rw [e, hwp']
     have hr0 : 0 < Yf x 3 2 := by linarith
     rcases le_or_gt 0 (Yf x 3 2 - omega3 x - 1) with hm | hm
-    · nlinarith [mul_nonneg hm ha0, mul_pos (mul_pos hw hr0) hc0]
-    · nlinarith [mul_nonneg (neg_nonneg.2 hm.le) (sub_nonneg.2 hca),
-        mul_pos (mul_pos (sub_pos.2 hr) (add_pos one_pos hw)) hc0]
+    · linarith only [mul_nonneg hm ha0, mul_pos (mul_pos hw hr0) hc0, hRH', hm, ha0, hw, hr0, hc0]
+    · linarith only [mul_nonneg (neg_nonneg.2 hm.le) (sub_nonneg.2 hca), mul_pos (mul_pos (sub_pos.2 hr) (add_pos one_pos hw)) hc0, hRH', hm, hca, hr, hw, hc0]
   rw [hRu]
   by_contra hn; push Not at hn
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos hw.le hn]
+  linarith only [mul_nonpos_of_nonneg_of_nonpos hw.le hn, key, hw, hn]
 
 /-! ## independence of the normals of facets 3 and 6 -/
 
@@ -198,10 +197,10 @@ theorem signs_u (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A42ge.PgCtx x F s t) (
   have e8 : 0 < ⟪F.N 8, x 3 - x 5⟫ := by
     rw [F.inner_sub, F.zero 8 3 (by decide)]; linarith [F.neg 8 5 (by decide)]
   refine ⟨?_, ?_, ?_, ?_, ?_, e6, e7, e8⟩
-  · rw [key]; nlinarith [mul_neg_of_pos_of_neg hs (A38b.mN0 F), mul_neg_of_pos_of_neg hc N0]
-  · rw [key]; nlinarith [mul_neg_of_pos_of_neg hs (A38b.mN1 F), mul_neg_of_pos_of_neg hc N1]
-  · rw [key]; nlinarith [mul_neg_of_pos_of_neg hs (f4_n2 F), f5_n2 F]
-  · rw [key, A38b.mN4 F]; nlinarith [mul_neg_of_pos_of_neg hc (f5_n4 F)]
+  · rw [key]; linarith only [mul_neg_of_pos_of_neg hs (A38b.mN0 F), mul_neg_of_pos_of_neg hc N0, hs, hc, N0]
+  · rw [key]; linarith only [mul_neg_of_pos_of_neg hs (A38b.mN1 F), mul_neg_of_pos_of_neg hc N1, hs, hc, N1]
+  · rw [key]; nlinarith only [mul_neg_of_pos_of_neg hs (f4_n2 F), f5_n2 F, hs, ht]
+  · rw [key, A38b.mN4 F]; linarith only [mul_neg_of_pos_of_neg hc (f5_n4 F), hc]
   · rw [key, f4_n3 F, f5_n3 F]; ring
 
 /-- `T.u = s M.T` at `t = 1`. -/

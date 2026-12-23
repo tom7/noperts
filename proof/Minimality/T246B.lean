@@ -211,7 +211,7 @@ theorem t246m_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x) (hbox 
   have hX : 0 < Gm x 1 1 := by
     rcases hX0.lt_or_eq with h | h
     · exact h
-    · rw [← h] at hM'; nlinarith [sq_nonneg (-Gm x 1 2)]
+    · rw [← h] at hM'; linarith only [sq_nonneg (-Gm x 1 2), hM']
   have hdet : 0 < Gm x 0 0 * (Gm x 1 1 * Gm x 2 2 - (-Gm x 1 2) ^ 2) -
       (-Gm x 0 1) * ((-Gm x 0 1) * Gm x 2 2 + (-Gm x 0 2) * (-Gm x 1 2)) -
       (-Gm x 0 2) * ((-Gm x 0 1) * (-Gm x 1 2) + (-Gm x 0 2) * Gm x 1 1) := by
@@ -241,7 +241,7 @@ theorem t246m_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x) (hbox 
   have hpos : 0 < Yf x 5 0 + Yf x 5 1 + Yf x 5 2 - 1 := by
     have h5 : 0 < omega5 x := hC.2.2.1
     rw [y0, y1, y2]; rw [y2] at hf
-    nlinarith [mul_pos h5 hf]
+    linarith only [mul_pos h5 hf, hf, e5, h5]
   have hN7 : 0 < -coefB x 1 + -coefB x 2 - omega3 x * -coefB x 0 := by
     have := n7_neg (o3 := omega3 x) R0 R1 (by linarith) hpos (by linarith) hB0 hB2 (by linarith)
     exact this
@@ -263,7 +263,7 @@ theorem t246m_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x) (hbox 
     have e3 := T24.M4.eq3 F
     have l := T.lt236 (v := 5) (by decide)
     rw [this, y0, y1, y2] at *
-    nlinarith [mul_pos hp hd]
+    nlinarith only [mul_pos hp hd, hd, e3, hp, l]
   have f0 : 0 < ⟪F.N 0, bM x⟫ := by
     rw [bM, pair_zero3 F 0 _ (F.zero 0 0 (by decide)) (F.zero 0 1 (by decide)) (F.zero 0 2 (by decide))]
     exact mul_pos_of_neg_of_neg (by linarith) (F.neg 0 6 (by decide))

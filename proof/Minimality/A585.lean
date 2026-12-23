@@ -165,16 +165,16 @@ theorem aqbp_pos (F : S0xFac 9 s0x_S24 x) : 0 < oblX0 x 4 * oblX2 x 3 - oblX2 x 
   have hK : 0 < b * (1 - p - r) + q * (a + c - 1) := by
     have h1 : 0 < 1 - p - r + q * omega4 x := by
       have : F.f 4 (x 1) * (1 - p - r + q * omega4 x) < 0 := by
-        have := ev; rw [rel] at *; nlinarith
-      by_contra hcon; push Not at hcon; nlinarith [F.neg 4 1 (by decide)]
+        have := ev; rw [rel] at *; linarith only [f43, ev]
+      by_contra hcon; push Not at hcon; nlinarith only [F.neg 4 1 (by decide), this, hcon]
     have := mul_pos hb h1
-    nlinarith
+    nlinarith only [this, hq, hw4]
   by_contra hcon; push Not at hcon
   have i0 : (a * q - b * p) * (f0 - s) = (-s) * (q * (1 - c) - b * (1 - r)) := by
     linear_combination q * E2 - b * E1
   have : (a * q - b * p) * ((-s) - (f0 - s)) ≤ 0 := by
     apply mul_nonpos_of_nonpos_of_nonneg hcon; linarith
-  nlinarith [mul_pos hm hK]
+  linarith only [mul_pos hm hK, i0, this, hm, hK]
 
 /-- Facet `346` on the `x2 - x1` axis: `(a q - b p) n1 = w8 k` (`n1 = ⟪N8, x2 - x1⟫`, `k = -f8(x1)`). -/
 theorem nk_id (F : S0xFac 9 s0x_S24 x) :

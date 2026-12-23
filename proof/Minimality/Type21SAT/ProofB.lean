@@ -9,6 +9,8 @@ public import Minimality.SATRow
 @[expose] public section
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
+open Minimality.SignSAT
+attribute [local instance] Minimality.H21.SAT.shape
 namespace Minimality.H21.SAT.Lrat
 open Minimality.SAT.Checker
 /-- The clauses of core B: the literal codes of its rows. -/

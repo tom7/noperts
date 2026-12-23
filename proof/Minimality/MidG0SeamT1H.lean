@@ -41,7 +41,7 @@ private theorem facetG_b (F : S0xFac 9 s0x_S24 x) (a b c : ℝ)
   have c1 := inner_comb3 (F.N 6) _ _ _ _ a b c h1
   rw [hG4, hG6] at c1
   rw [z0] at i5
-  nlinarith
+  nlinarith only [n1, i5, i1, c1, n0]
 
 private theorem facetC_i (F : S0xFac 9 s0x_S24 x) (a b c p r : ℝ) (hr0 : 0 < r)
     (h1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c • (x 6 - x 0))
@@ -71,7 +71,7 @@ private theorem facetC_i (F : S0xFac 9 s0x_S24 x) (a b c p r : ℝ) (hr0 : 0 < r
   have h3 : a * m4 + c * m6 < 0 := by linarith
   have : m4 * (r * a - c * p) < 0 := by rw [e]; exact mul_neg_of_pos_of_neg hr0 h3
   by_contra hh; push Not at hh
-  nlinarith
+  nlinarith only [this, n4, hh, i4]
 
 private theorem facetH (F : S0xFac 9 s0x_S24 x) (s a b c p r al : ℝ) (hal : 0 < al) (hp : p = s - al)
     (h1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c • (x 6 - x 0))
@@ -113,7 +113,7 @@ private theorem facetH (F : S0xFac 9 s0x_S24 x) (s a b c p r al : ℝ) (hal : 0 
   refine ⟨?_, -A, hm, hn5⟩
   have := mul_lt_mul_of_pos_left hlt hal
   rw [hl2] at this
-  nlinarith
+  nlinarith only [this, n0]
 
 private theorem real_final (a b c p r al s q46 q66 : ℝ) (hs : 0 < s) (hp : p = s - al)
     (hsal : s < al) (hr0 : 0 < r) (hq : q46 ≤ 0) (q66p : 0 < q66)
@@ -123,10 +123,10 @@ private theorem real_final (a b c p r al s q46 q66 : ℝ) (hs : 0 < s) (hp : p =
   have hcr : r < c := by
     by_contra hh; push Not at hh
     rcases le_or_gt p a with hap | hap
-    · nlinarith [mul_nonneg (sub_nonneg.2 hap) (neg_nonneg.2 hq), mul_nonneg (sub_nonneg.2 hh) q66p.le]
+    · linarith only [mul_nonneg (sub_nonneg.2 hap) (neg_nonneg.2 hq), mul_nonneg (sub_nonneg.2 hh) q66p.le, hc, hap, hq, hh, q66p]
     · have h4 : (al - s) * r < (al - s) * c := by
         rw [hp] at hap hi
-        nlinarith
+        nlinarith only [hi, hr0, hap]
       have := lt_of_mul_lt_mul_left h4 (by linarith : 0 ≤ al - s)
       linarith
   have : 0 < (al - s * r) * (1 - b) := by
@@ -174,7 +174,7 @@ private theorem sign_core (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
     rw [real_inner_comm (x 4 - x 0) (x 6 - x 0), real_inner_comm (x 5 - x 0) (x 6 - x 0), h56] at this
     have h' : ⟪x 6 - x 0, x 1 - x 2⟫ = -(⟪x 1, x 0 - x 6⟫ - ⟪x 2, x 0 - x 6⟫) := by
       rw [← inner_sub_left, real_inner_comm, ← inner_neg_right]; congr 1; abel
-    nlinarith
+    linarith only [h12, this, h']
   have hk := real_final a b c p r al s _ _ hs hp hsal hr0 hq q66 hb1 hi hii hc
   have : 0 < al * ⟪F.N 7, x 5 - x 0⟫ := by rw [hn5]; exact mul_pos hm hk
   exact pos_of_mul_pos_right this hal.le

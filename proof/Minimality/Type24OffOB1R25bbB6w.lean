@@ -60,7 +60,7 @@ private theorem r25bbl_fcv_b6w_at (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hnu : �
     simp only at hij
     rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       rcases zmod5_cases j with rfl | rfl | rfl | rfl | rfl <;>
-      first | rfl | (exfalso; simp only [r0, r1, r2, r3, r4] at hij; first | linarith | exact d01 hij | exact d01 hij.symm)
+      first | rfl | (exfalso; simp only [r0, r1, r2, r3, r4] at hij; first | linarith only [d32, hij, d43, d20, d21] | exact d01 hij | exact d01 hij.symm)
   refine faceChordView_of_rimCert (k := 5) (by norm_num) F 6 u bbmRim_b6 0 bbmTn_b6 bbmTp_b6 bbmSp_b6
     bbm_cert_b6 hnu ?_ h7 ?_ hinj (Or.inl ?_) ?_
   · intro i hi
@@ -76,7 +76,7 @@ private theorem r25bbl_fcv_b6w_at (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hnu : �
     subst hq1
     exact hmid
   · refine off03_su5 _ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> simp only [r0, r1, r2, r3, r4] <;>
-      first | (intro h; linarith) | (intro h; exact d01 h)
+      first | (intro h; linarith only [d32, h, d43, d20, d21]) | (intro h; exact d01 h)
   · refine bbm_far F 6 bbmRim_b6 0 ⟨2, by decide⟩ ?_ ?_
     · intro i j hij hi hj
       rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -119,7 +119,8 @@ private theorem r25bbl_b6w_anchor (F : S0xFac 9 s0x_S24 x)
   have ne := fun {a b : Fin 7} (h : a ≠ b) => ViewGen.sub_ne_zero_of_ne F h
   have hC : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.mpr hc) (show (0:ℝ) ≤ s + t - 1 by linarith)]
+    linarith only [mul_nonneg (neg_nonneg.mpr hc) (show (0:ℝ) ≤ s + t - 1 by linarith), hst,
+      hQ, hQC, hc]
   have fz : ∀ T : Fin 9, ∀ q : Fin 7, q ∈ s0x_S24 T → F.f T (x q) = 0 := fun T q h => F.zero T q h
   have fn : ∀ T : Fin 9, ∀ q : Fin 7, q ∉ s0x_S24 T → F.f T (x q) < 0 := fun T q h => F.neg T q h
   -- orthogonal frame b = x3 - x5, c = x6 - x4, a = x0 - x5
@@ -152,7 +153,7 @@ private theorem r25bbl_b6w_anchor (F : S0xFac 9 s0x_S24 x)
     have h2 : ⟪F.N 0, x 2 - x 5⟫ = (1 + r) * ⟪F.N 0, x 6 - x 4⟫ := by rw [e25, real_inner_smul_right]
     have h3 := fn 0 5 (by decide)
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hρ.le (neg_nonneg.mpr hc)]
+    linarith only [mul_nonneg hρ.le (neg_nonneg.mpr hc), h, h2, h3, hρ, hc]
   have hN1c : 0 < ⟪F.N 1, x 6 - x 4⟫ := by
     rw [F.inner_sub 1 6 4, fz 1 6 (by decide)]; linarith [fn 1 4 (by decide)]
   have hN5c : 0 < ⟪F.N 5, x 6 - x 4⟫ := by
@@ -209,14 +210,14 @@ private theorem r25bbl_b6w_anchor (F : S0xFac 9 s0x_S24 x)
     · by_cases hm' : B1 + ((lo + ((lo + hi) / 2)) / 2) * C1 = 0
       · exfalso
         have hC1 : C1 = 0 := by
-          have : ((lo + hi) / 2 - (lo + ((lo + hi) / 2)) / 2) * C1 = 0 := by linarith
+          have : ((lo + hi) / 2 - (lo + ((lo + hi) / 2)) / 2) * C1 = 0 := by linarith only [hm, hm']
           rcases mul_eq_zero.mp this with h | h
           · exfalso; linarith
           · exact h
-        have hB1 : B1 = 0 := by rw [hC1] at hm; linarith
+        have hB1 : B1 = 0 := by rw [hC1] at hm; linarith only [hm]
         exact h01 ⟨hB1, hC1⟩
-      · exact ⟨_, by linarith, by linarith, hm'⟩
-    · exact ⟨_, by linarith, by linarith, hm⟩
+      · exact ⟨_, by linarith only [hlohi], by linarith only [hlohi], hm'⟩
+    · exact ⟨_, by linarith only [hlohi], by linarith only [hlohi], hm⟩
   have hl0 : 0 < lam := lt_of_le_of_lt (le_trans (le_max_left _ _) (le_max_left _ _)) hl1
   have hlN1 : -N1b / N1c < lam :=
     lt_of_le_of_lt (le_trans (le_max_right _ _) (le_max_left _ _)) hl1
@@ -277,39 +278,39 @@ private theorem r25bbl_b6w_anchor (F : S0xFac 9 s0x_S24 x)
   have ho4 : ⟪d, x 4 - x 2⟫ ≠ 0 := by
     rw [show x 4 - x 2 = (x 4 - x 5) - (x 2 - x 5) by abel, hdsub, ib2, ic4, ib4]
     have : ⟪x 2 - x 5, x 6 - x 4⟫ = R := rfl
-    rw [this]; intro h; linarith [mul_pos hR (neg_pos.mpr hQ)]
+    rw [this]; intro h; linarith only [mul_pos hR (neg_pos.mpr hQ), h, hR, hQ]
   have ho0 : ⟪d, x 0 - x 2⟫ ≠ 0 := by
     rw [show x 0 - x 2 = (x 0 - x 5) - (x 2 - x 5) by abel, hdsub, ib2, hab, hac]
     have : ⟪x 2 - x 5, x 6 - x 4⟫ = R := rfl
-    rw [this]; intro h; linarith [mul_pos hR hbb]
+    rw [this]; intro h; linarith only [mul_pos hR hbb, h, hR, hbb]
   have hK' : B1 * R < bb * (R - C1) := by rw [← hDR]; exact hK
   have ho1 : ⟪d, x 1 - x 2⟫ ≠ 0 := by
     rw [show x 1 - x 2 = (x 1 - x 5) - (x 2 - x 5) by abel, hdsub, ib2]
     have : ⟪x 2 - x 5, x 6 - x 4⟫ = R := rfl
-    rw [this]; intro h; linarith [hK']
+    rw [this]; intro h; linarith only [hK', h]
   -- assemble
   have hz6 : ⟪F.N 6, r25bbl_ub6 x lam⟫ = 0 := by rw [hND, hN6b, hN6c]; ring
   refine ⟨lam, hl0, hz6, ?_⟩
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, hcr 4 ho4, hcr 0 ho0, hcr 1 ho1⟩
-  · rw [hND, hN8c]; linarith
-  · rw [hND, hN3b]; linarith [mul_pos hl0 (neg_pos.mpr hN3c)]
-  · have : ⟪x 4, r25bbl_ub6 x lam⟫ - ⟪x 3, r25bbl_ub6 x lam⟫ < 0 := by linarith
+  · rw [hND, hN8c]; linarith only [hN8b]
+  · rw [hND, hN3b]; linarith only [mul_pos hl0 (neg_pos.mpr hN3c), hl0, hN3c]
+  · have : ⟪x 4, r25bbl_ub6 x lam⟫ - ⟪x 3, r25bbl_ub6 x lam⟫ < 0 := by linarith only [hQ, w3, w4]
     exact s2.2.mp this
-  · rw [hND]; linarith
-  · rw [hND]; linarith
-  · rw [hND]; linarith
-  · have : 0 < ⟪x 5, r25bbl_ub6 x lam⟫ - ⟪x 3, r25bbl_ub6 x lam⟫ := by linarith
+  · rw [hND]; linarith only [gN1]
+  · rw [hND]; linarith only [gN0]
+  · rw [hND]; linarith only [gN5]
+  · have : 0 < ⟪x 5, r25bbl_ub6 x lam⟫ - ⟪x 3, r25bbl_ub6 x lam⟫ := by linarith only [hbb, w3]
     exact s5.1.mp this
-  · rw [hND]; have := mul_pos hl0 hN7c; intro h; linarith
-  · linarith
-  · linarith
-  · linarith
-  · linarith [mul_pos hl0 hR]
-  · intro h; apply hl3; linarith
+  · rw [hND]; have := mul_pos hl0 hN7c; intro h; linarith only [hN7b, this, h]
+  · linarith only [hQ, w3, w4]
+  · linarith only [gR, w2, w3]
+  · linarith only [gB1, w1, w2, hlD]
+  · linarith only [mul_pos hl0 hR, w0, w2, hl0, hR]
+  · intro h; apply hl3; linarith only [w0, w1, h]
   · intro h
     have := F.inner_sub 6 4 0
     rw [q6] at this
-    linarith [mul_pos hc6 hC]
+    linarith only [mul_pos hc6 hC, h, this, hc6, hC]
   · exact hf0
   · exact hf1
 

@@ -69,7 +69,7 @@ private theorem w3c_of_tie (H : Cvx a b h c e k s t) (ht1 : t < 1) (hs1 : 1 ≤ 
     have := H.hc; rw [hc] at this; exact pos_of_mul_pos_right this hs.le
   have hk1 : 1 < k := by
     by_contra hk1; push Not at hk1
-    nlinarith [mul_nonneg ha.le (sub_nonneg.2 hk1), mul_pos hh H.hc]
+    linarith only [mul_nonneg ha.le (sub_nonneg.2 hk1), mul_pos hh H.hc, hJ, ha, hk1, hh]
   subst hc he
   have hH : 0 < k * b + h * (t * m) := add_pos (mul_pos hk hb) (mul_pos hh (mul_pos ht hm))
   have hd1 : 0 < 1 + m - k := by
@@ -77,7 +77,7 @@ private theorem w3c_of_tie (H : Cvx a b h c e k s t) (ht1 : t < 1) (hs1 : 1 ≤ 
     rw [e1] at h27; exact pos_of_mul_pos_right h27 ht.le
   have hJ' := sub_pos.2 hJ
   refine ⟨hJ, hu1, ?_, ?_, ?_, ?_, hF0, ?_⟩
-  · nlinarith [mul_nonneg (sub_nonneg.2 hs1) hH.le, mul_pos ht hK]
+  · linarith only [mul_nonneg (sub_nonneg.2 hs1) hH.le, mul_pos ht hK, hs1, hH, ht, hK]
   · -- `K3 = -(a t + b s) J`
     have e1 : s * (h * (a * (t * m) + b * (s * m)) + a * (b * (1 - k) + t * m * (1 - h))) + t * (a * (a * (1 - k) - s * m * (1 - h))) =
         -((a * t + b * s) * (a * (k - 1) - h * (s * m))) := by ring
@@ -85,7 +85,7 @@ private theorem w3c_of_tie (H : Cvx a b h c e k s t) (ht1 : t < 1) (hs1 : 1 ≤ 
     have := mul_pos (add_pos (mul_pos ha ht) (mul_pos hb hs)) hJ'
     linarith
   · -- `(1 + s m) (s k - L) = s k F1 + a k (1 - t) + s d (k a - h (1 + s m))`; for `d < 0`, `s k - L = k x0F8 - s h d`
-    have hX : 0 < k * a - h * (1 + s * m) := by nlinarith
+    have hX : 0 < k * a - h * (1 + s * m) := by linarith only [hah, hJ]
     rcases le_or_gt k m with hd | hd
     · have e1 : (1 + s * m) * (s * k - (s * (k * b + h * (t * m)) - (1 - t) * (k * a - h * (s * m)))) =
           s * k * ((1 + s * m) * (1 - b - h) + a * (k - t * m)) + a * k * (1 - t) + s * (m - k) * (k * a - h * (1 + s * m)) := by ring
@@ -137,7 +137,7 @@ private theorem j23_of_tie (H : Cvx a b h c e k s t) (hc : c = s * m) (he : e = 
     have := H.hc; rw [hc] at this; exact pos_of_mul_pos_right this hs.le
   have hk1 : 1 < k := by
     by_contra hk1; push Not at hk1
-    nlinarith [mul_nonneg ha.le (sub_nonneg.2 hk1), mul_pos hh H.hc]
+    linarith only [mul_nonneg ha.le (sub_nonneg.2 hk1), mul_pos hh H.hc, hJ, ha, hk1, hh]
   subst hc he
   have h27 := H.x2F7
   have hd1 : 0 < 1 + m - k := by
@@ -193,7 +193,7 @@ private theorem row_Drc (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 
   · exact r
   · fin_cases i
     all_goals first
-      | (left; simp [rimSgn, ffp, hvd]; linarith)
+      | (left; simp [rimSgn, ffp, hvd]; linarith only [hD, g3, hF4, hr2, g6, g8])
       | (right; constructor
          · refine le_of_eq ?_; simp [rimSgn, ffp, hvd]; ring
          · simp [rimSgn, ffp]; linarith)
@@ -427,7 +427,7 @@ theorem wallJTie_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
         refine (edgeTieResid N hN hD).live.2.2.1 ⟨?_, ?_⟩
         · rw [← hY, QuadView.inner_N_Y L]
           refine mul_neg_of_pos_of_neg (stageG_D2pos N) ?_
-          simp [ffp]; nlinarith
+          simp [ffp]; linarith only [hah, hJ']
         · rw [← hY, QuadView.inner_N_Y L]
           refine mul_neg_of_pos_of_neg (stageG_D2pos N) ?_
           simp [ffp]; linarith

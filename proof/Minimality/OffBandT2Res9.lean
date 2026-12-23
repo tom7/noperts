@@ -71,7 +71,7 @@ theorem par_A (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 
   rw [F.zero 0 2 (by decide)] at a
   have n5 := F.neg 0 5 (by decide)
   by_contra h; push Not at h
-  nlinarith [mul_nonneg hbe.le (sub_nonneg.2 h)]
+  linarith only [mul_nonneg hbe.le (sub_nonneg.2 h), a, n5, hbe, h]
 
 theorem par_perp {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) (hbe : 0 < be) {B : ℝ³}
     (h : ⟪x 5 - x 2, B⟫ = 0) : ⟪x 6 - x 4, B⟫ = 0 := by
@@ -105,7 +105,7 @@ private theorem f4v2 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be 
     · linarith
   rw [frF4_inner, F.zero 2 0 (by decide), e]
   have n := F.neg 2 4 (by decide)
-  nlinarith [mul_pos_of_neg_of_neg n (sub_neg.2 hA)]
+  linarith only [mul_pos_of_neg_of_neg n (sub_neg.2 hA), n, hA]
 
 private theorem f4v3 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, frF4 F⟫ := by
   rw [frF4_inner, F.zero 3 0 (by decide), F.zero 3 4 (by decide)]
@@ -123,7 +123,8 @@ private theorem f4v5 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be 
   have n4 := F.neg 5 4 (by decide)
   have n0 := F.neg 5 0 (by decide)
   have a6 := F.neg 0 6 (by decide)
-  nlinarith [mul_pos (neg_pos.2 a6) (neg_pos.2 n4), mul_pos (sub_pos.2 hA) (neg_pos.2 n0)]
+  linarith only [mul_pos (neg_pos.2 a6) (neg_pos.2 n4), mul_pos (sub_pos.2 hA) (neg_pos.2 n0), a6,
+    n4, hA, n0]
 
 private theorem f4v6 (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hst : 1 < s + t) (ht : 1 < t) :
@@ -144,9 +145,10 @@ private theorem f4v6 (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2 - x 5 =
     linear_combination -b
   have hneg : F.f 6 (x 4) - F.f 6 (x 0) < 0 := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (show 0 ≤ s + t - 1 by linarith) h, mul_pos (show 0 < t - 1 by linarith) (neg_pos.2 n4)]
+    linarith only [mul_nonneg (show 0 ≤ s + t - 1 by linarith) h,
+      mul_pos (show 0 < t - 1 by linarith) (neg_pos.2 n4), hst, ht, b, h, n4]
   rw [frF4_inner, e]
-  nlinarith [mul_pos_of_neg_of_neg hneg (sub_neg.2 hA)]
+  linarith only [mul_pos_of_neg_of_neg hneg (sub_neg.2 hA), hneg, hA]
 
 private theorem f4v7 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) :
     ⟪F.N 7, frF4 F⟫ < 0 := by
@@ -155,14 +157,15 @@ private theorem f4v7 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be 
   have n4 := F.neg 7 4 (by decide)
   have n0 := F.neg 7 0 (by decide)
   have a6 := F.neg 0 6 (by decide)
-  nlinarith [mul_pos (neg_pos.2 a6) (neg_pos.2 n4), mul_pos (sub_pos.2 hA) (neg_pos.2 n0)]
+  linarith only [mul_pos (neg_pos.2 a6) (neg_pos.2 n4), mul_pos (sub_pos.2 hA) (neg_pos.2 n0), a6,
+    n4, hA, n0]
 
 private theorem f4v8 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) :
     ⟪F.N 8, frF4 F⟫ < 0 := by
   have hA := par_A F hpar
   rw [frF4_inner, F.zero 8 4 (by decide), F.zero 8 6 (by decide)]
   have n0 := F.neg 8 0 (by decide)
-  nlinarith [mul_pos (sub_pos.2 hA) (neg_pos.2 n0)]
+  linarith only [mul_pos (sub_pos.2 hA) (neg_pos.2 n0), hA, n0]
 
 /-! ### The view lemma -/
 
@@ -195,7 +198,7 @@ private theorem z34_of (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = b
   have e2 : ⟪x 6 - x 0, x 3 - x 4⟫ = ⟪x 6 - x 4, x 3 - x 4⟫ + ⟪x 4 - x 0, x 3 - x 4⟫ := by
     rw [← inner_add_left]; congr 1; abel
   rw [e2, hQ] at e1
-  nlinarith [mul_pos (sub_pos.2 hA) hP]
+  linarith only [mul_pos (sub_pos.2 hA) hP, e1, hA, hP]
 
 /-- `z4 < z0` on the `52` pins (`x5 - x2 ⟂ x4 - x0`): `⟪x4 - x0, fr0⟫ = (f0 x4 - f0 x6) |x4 - x0|²`. -/
 private theorem z40_of (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
@@ -212,7 +215,7 @@ private theorem z40_of (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = b
   have e2 : ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 6 - x 4, x 4 - x 0⟫ + ⟪x 4 - x 0, x 4 - x 0⟫ := by
     rw [← inner_add_left]; congr 1; abel
   rw [e2, hQ] at e1
-  nlinarith [mul_pos (sub_pos.2 hA) hP]
+  linarith only [mul_pos (sub_pos.2 hA) hP, e1, hA, hP]
 
 /-- **(1) f4-tie view**: parallel stratum, `s + t > 1`, `t > 1`, `h0 < h4`, the `52` tie and the rim letter. -/
 theorem lexAny_of_f4tie (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
@@ -264,7 +267,7 @@ private theorem lexAny_f4tie_J (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     have n := F.neg 4 2 (by decide)
     have e : F.f 4 (x 3) = t * F.f 4 (x 2) := by rw [← h4]; linarith
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.2 hc) (neg_nonneg.2 n.le)]
+    linarith only [mul_nonneg (sub_nonneg.2 hc) (neg_nonneg.2 n.le), hE, e, hc, n]
   obtain ⟨hUB, hUD⟩ : ⟪x 5 - x 2, x 3 - x 4⟫ = 0 ∧ ⟪x 5 - x 2, x 4 - x 0⟫ = 0 := by
     rcases j0b_adj_pairs F hdec hs ht hA hNT with ⟨h1, h2⟩ | h
     · have e : x 5 - x 2 = (-be) • (x 6 - x 4) := by rw [neg_smul, ← hpar, neg_sub]
@@ -285,8 +288,9 @@ private theorem lexAny_f4tie_J (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
           _ = _ := by rw [inner_add_left, real_inner_smul_left, real_inner_smul_left]
       rw [inner_sub_left, inner_sub_left, inner_sub_left] at hB
       have b34 := b34_lt F
-      nlinarith [mul_pos (show 0 < s - 1 by linarith) (show 0 < ⟪x 0, x 3 - x 4⟫ - ⟪x 4, x 3 - x 4⟫ by linarith),
-        mul_nonneg ht.le (show 0 ≤ ⟪x 0, x 3 - x 4⟫ - ⟪x 5, x 3 - x 4⟫ by linarith)]
+      linarith only [mul_pos (show 0 < s - 1 by linarith) (show 0 < ⟪x 0, x 3 - x 4⟫ - ⟪x 4, x 3 - x 4⟫ by linarith),
+        mul_nonneg ht.le (show 0 ≤ ⟪x 0, x 3 - x 4⟫ - ⟪x 5, x 3 - x 4⟫ by linarith), hs, h, hB,
+        b34, ht, h5]
     · obtain ⟨hN4, hN5, -⟩ := spa5r_N3facts F
       have hb64 : ⟪x 6, x 3 - x 4⟫ = ⟪x 4, x 3 - x 4⟫ := by rw [inner_sub_left] at hnB; linarith
       have hd64 : ⟪x 6, x 4 - x 0⟫ = ⟪x 4, x 4 - x 0⟫ := by rw [inner_sub_left] at hnD; linarith

@@ -23,6 +23,8 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H29.SAT
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H16.SAT.shape
 namespace Minimality.H16.SAT
 
 /-- A solid on `Z`, not in `CaseT16`, with `C * [0134] ≤ 0` (`r ≤ 1`) is Rupert. -/

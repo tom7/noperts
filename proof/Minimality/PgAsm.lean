@@ -65,7 +65,7 @@ theorem zfacts_pge (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
       rw [hxY F 3, hq1, hr_eq]
     have hrd : Yf x 3 0 * Yf x 5 2 < omega3 x * Yf x 3 0 * Yf x 5 0 := by
       have := A38.rd_pf_yf' F
-      rw [hr_eq] at this; nlinarith [this]
+      rw [hr_eq] at this; linarith only [this]
     have b3' : ⟪x 3 - x 0, x 5 - x 0⟫ ≤ ⟪x 2 - x 0, x 5 - x 0⟫ := b3
     exact hnl (Minimality.A34.pview_q1 F hO hinj hw hp hr1 hx3' (hxY F 5) he1.le hrd hRH hcap hNP' b3' b6 hz6
       (n2P_neg' F hCR) hl)
@@ -89,7 +89,7 @@ theorem zfacts_pge (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
     rw [inner_add_right, real_inner_smul_right] at hNP0
     have c1 := real_inner_comm (x 5 - x 0) (x 0 - x 1)
     have c2 := real_inner_comm (x 5 - x 0) (x 6 - x 1)
-    nlinarith [mul_nonneg hw.le (neg_nonneg.2 hz6)]
+    nlinarith only [mul_nonneg hw.le (neg_nonneg.2 hz6), hNP0, c1, hw, hz6, c2]
   exact ⟨hz6, hz0⟩
 
 theorem TN_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
@@ -262,9 +262,9 @@ theorem jge_pd (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
   have hX := gX_pos F
   have hle : ⟪x 3 - x 5, x 2 - x 0⟫ ≤ 0 := by rw [inner_sub_left]; linarith
   rw [hu] at hle
-  nlinarith [mul_nonneg (sub_nonneg.2 hpd) (show 0 ≤ gG x + gI x by linarith),
+  linarith only [mul_nonneg (sub_nonneg.2 hpd) (show 0 ≤ gG x + gI x by linarith),
     mul_pos (sub_pos.2 hβ) (show 0 < gX x + gI x by linarith),
-    mul_nonneg (sub_nonneg.2 hγ) hjk]
+    mul_nonneg (sub_nonneg.2 hγ) hjk, hg, hi, hle, hpd, hβ, hX, hγ, hjk]
 
 /-- `t >= 1` on `HighQ1` when `d <= p`. -/
 theorem t1_highQ1 {F : S0xFac 9 s0x_S24 x} {t : ℝ} (hQ : HighQ1 x F t) (hpd : Yf x 5 0 ≤ Yf x 3 0) : 1 ≤ t := by
@@ -299,7 +299,7 @@ theorem pg2a_orth (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) (h 
     · linarith
   have hq : Yf x 5 1 < Yf x 3 1 := by rw [hq1]; exact he1
   have hr : Yf x 5 2 ≤ Yf x 3 2 := by
-    nlinarith [mul_pos hs hcc, mul_nonneg (sub_nonneg.2 ht1) hf5.le]
+    linarith only [mul_pos hs hcc, mul_nonneg (sub_nonneg.2 ht1) hf5.le, c2, hs, hcc, ht1, hf5]
   have hJ := jge_pd F hF (by rw [hp1, hd1]) hq hr
   have hD4 := d4_gt_one F hF hO hJ
   have hdet := (coords_h38 F hF).2.2.2.1
@@ -350,10 +350,10 @@ theorem pg2a_orth (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) (h 
       have hz' : gG x * aZ x (Hh x) = Hh x := by linarith
       have ha : aZ x (Hh x) ≤ 0 := by
         by_contra hpos; push Not at hpos
-        nlinarith [mul_pos hg hpos]
+        linarith only [mul_pos hg hpos, hH, hz, hg, hpos]
       rw [Fv_eq, h30, ← hβ, ← hγ, hβ0, hγ0]
       have h31 := F.neg 3 1 (by decide)
-      nlinarith [mul_nonneg (neg_nonneg.2 h31.le) (neg_nonneg.2 ha)]
+      linarith only [mul_nonneg (neg_nonneg.2 h31.le) (neg_nonneg.2 ha), h31, ha]
     · exact absurd hC.2.2 (by rw [hp1, hd1]; exact lt_irrefl _)
     · exact hD.1.2.1.le
   exact Minimality.Lem256.lem256_core F hF hO hA.le hD4 hF3

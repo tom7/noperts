@@ -152,7 +152,7 @@ theorem n4B_neg (hl : 0 < omega4 x) : ⟪F.N 4, x 2 - x 1⟫ < 0 := by
   have : Yf x 4 1 * (F.f 4 (x 2) - F.f 4 (x 1)) = F.f 4 (x 1) * (omega4 x * Yf x 4 1) := by
     rw [hlb]; linarith
   have h2 : (F.f 4 (x 2) - F.f 4 (x 1)) = F.f 4 (x 1) * omega4 x := by
-    have := this; field_simp at this ⊢; nlinarith
+    have := this; field_simp at this ⊢; linarith only [this]
   rw [h2]; exact mul_neg_of_neg_of_pos h1 hl
 
 end fv
@@ -210,19 +210,19 @@ theorem k0_lexAny (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
       rw [this, hd6]; linarith
   have l63 : LL x (x 2 - x 1) (x 1 - x 0) (x 1 - x 6) 6 3 := by
     refine ll_of_lt ?_
-    rw [ipx' 6, ipx' 3, dB6, dB3]; nlinarith [mul_pos hq3 hX]
+    rw [ipx' 6, ipx' 3, dB6, dB3]; linarith only [mul_pos hq3 hX, hq3, hX]
   have l64 : LL x (x 2 - x 1) (x 1 - x 0) (x 1 - x 6) 6 4 := by
     refine ll_of_lt ?_
-    rw [ipx' 6, ipx' 4, dB6, dB4]; nlinarith [mul_pos hb4 hX]
+    rw [ipx' 6, ipx' 4, dB6, dB4]; linarith only [mul_pos hb4 hX, hb4, hX]
   have l05 : LL x (x 2 - x 1) (x 1 - x 0) (x 1 - x 6) 0 5 := by
     refine ll_of_lt ?_
-    rw [ipx' 0, ipx' 5, dB0, dB5]; nlinarith [mul_pos he5 hX]
+    rw [ipx' 0, ipx' 5, dB0, dB5]; linarith only [mul_pos he5 hX, he5, hX]
   have l04 : LL x (x 2 - x 1) (x 1 - x 0) (x 1 - x 6) 0 4 := by
     refine ll_of_lt ?_
-    rw [ipx' 0, ipx' 4, dB0, dB4]; nlinarith [mul_pos hb4 hX]
+    rw [ipx' 0, ipx' 4, dB0, dB4]; linarith only [mul_pos hb4 hX, hb4, hX]
   have l53 : LL x (x 2 - x 1) (x 1 - x 0) (x 1 - x 6) 5 3 := by
     refine ll_of_lt ?_
-    rw [ipx' 5, ipx' 3, dB5, dB3]; nlinarith [mul_pos (sub_pos.2 heq) hX]
+    rw [ipx' 5, ipx' 3, dB5, dB3]; linarith only [mul_pos (sub_pos.2 heq) hX, heq, hX]
   -- facet signs
   have n0 : FU F (x 2 - x 1) (x 1 - x 0) (x 1 - x 6) 0 := by
     unfold FU

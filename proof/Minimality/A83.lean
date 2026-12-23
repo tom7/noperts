@@ -167,7 +167,7 @@ private theorem kap_lt (c : Ctx x F s t) : enKa x < WallEdges.mm x := by
   have hbb : oblX2 x 4 = WallEdges.F4 x * (WallEdges.mm x - enKa x) := by
     unfold enKa WallEdges.K4; field_simp; ring
   by_contra hc; push Not at hc
-  nlinarith [mul_nonneg hF4.le (sub_nonneg.2 hc)]
+  linarith only [mul_nonneg hF4.le (sub_nonneg.2 hc), hb, hbb, hF4, hc]
 
 theorem scA_of (c : Ctx x F s t) : ScA (sdOf x) := by
   have W := A54.wd_of A54.psiPos c.N
@@ -220,7 +220,7 @@ theorem sc6_of (c : Ctx x F s t) : Sc6 (sdOf x) := by
   set a := ⟪F.N 3, x 0 - x 2⟫ with ha_def
   set e := ⟪F.N 3, x 6 - x 2⟫ with he_def
   have hu : enU x = (a - lam x * e) / a := by
-    rw [eq_div_iff ha.ne']; rw [hom] at hua; linarith
+    rw [eq_div_iff ha.ne']; rw [hom] at hua; linarith only [hua]
   have hae' : 0 < a - e := by linarith
   have hd : enU x - (1 - lam x) = lam x * (a - e) / a := by rw [hu]; field_simp; ring
   have hdpos : 0 < enU x - (1 - lam x) := by rw [hd]; positivity
@@ -322,17 +322,18 @@ theorem sc_θd (c : Ctx x F s t) : th x * enD0 x ≤ WallEdges.hh x := by
     rw [hE, inner_sub_right]
   have hpos : 0 ≤ (⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫) * (-⟪x 0 - x 1, x 6 - x 1⟫) +
       (⟪x 0 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 2 - x 1⟫) * (-⟪x 2 - x 1, x 6 - x 1⟫) := by
-    nlinarith [mul_nonneg hX (neg_nonneg.2 hO.2.1), mul_nonneg (neg_nonneg.2 hO.1) (neg_nonneg.2 hO.2.2)]
+    linarith only [mul_nonneg hX (neg_nonneg.2 hO.2.1),
+      mul_nonneg (neg_nonneg.2 hO.1) (neg_nonneg.2 hO.2.2), hX]
   have h2 : 0 ≤ DD x * (hh x * enL0 x - th x * enWB x) := by rw [key]; exact mul_nonneg hZ.le hpos
   have h3 : 0 ≤ hh x * enL0 x - th x * enWB x := by
     have hD' : 0 < DD x := by unfold DD; exact hD
-    by_contra hc; push Not at hc; nlinarith [mul_neg_of_pos_of_neg hD' hc]
+    by_contra hc; push Not at hc; linarith only [mul_neg_of_pos_of_neg hD' hc, h2, hD', hc]
   rw [← e] at h3
   have h4 : 0 ≤ enL0 x * (hh x - th x * enD0 x) := by
     have : enL0 x * (hh x - th x * enD0 x) = hh x * enL0 x - th x * (enD0 x * enL0 x) := by ring
     rw [this]; exact h3
   have h5 : 0 ≤ hh x - th x * enD0 x := by
-    by_contra hc; push Not at hc; nlinarith [mul_neg_of_pos_of_neg hl hc]
+    by_contra hc; push Not at hc; linarith only [mul_neg_of_pos_of_neg hl hc, h3, hl, hc]
   linarith
 
 
@@ -473,7 +474,7 @@ private theorem sc_c13 (c : Ctx x F s t) : (1 - th x) * enD0 x ≤ mm x ∧
     simp only [inner_add_left, real_inner_smul_left]
     rw [real_inner_comm (x 0 - x 1) (x 2 - x 1), real_inner_comm (x 0 - x 1) (x 6 - x 1)]
   have hI2 : ⟪x 0 - x 2, x 0 - x 2⟫ = ⟪x 0 - x 1, x 0 - x 1⟫ - 2 * ⟪x 0 - x 1, x 2 - x 1⟫ + ⟪x 2 - x 1, x 2 - x 1⟫ := by
-    rw [hA2, gD]; have := real_inner_comm (x 0 - x 1) (x 2 - x 1); linarith
+    rw [hA2, gD]; have := real_inner_comm (x 0 - x 1) (x 2 - x 1); linarith only [this]
   have hg0 : 0 ≤ ⟪x 0 - x 1, x 0 - x 1⟫ := real_inner_self_nonneg
   obtain ⟨k1, k3⟩ := sc_alg ⟪x 0 - x 1, x 0 - x 1⟫ ⟪x 0 - x 1, x 2 - x 1⟫ ⟪x 0 - x 1, x 6 - x 1⟫
     ⟪x 2 - x 1, x 6 - x 1⟫ ⟪x 2 - x 1, x 2 - x 1⟫ ⟪x 6 - x 1, x 6 - x 1⟫ (pp x) (mm x) (hh x) (th x)
@@ -527,7 +528,7 @@ private theorem sc_c13 (c : Ctx x F s t) : (1 - th x) * enD0 x ≤ mm x ∧
           mm x * hh x * (DD x * enL0 x) - pp x * (enD0 x * enL0 x) * (DD x * R0) := by ring
       rw [e2]; exact h1
     have := (mul_nonneg_iff_of_pos_left hLD).1 h2
-    linarith
+    linarith only [this]
 
 /-- (8), (9): orthogonal wall coordinates, edge facts of `EdgeHyp`, Gram cofactors -/
 theorem sc8_of (c : Ctx x F s t) : Sc8 (sdOf x) :=
@@ -571,7 +572,7 @@ theorem k4_alg (p m h g ab ac bc X Y μ : ℝ)
         (p + m + h) * (p * ab + m * X + h * bc) * (g - 2 * ab + X)) * hμM
   rcases mul_eq_zero.1 E with h0 | h0
   · linarith
-  · linarith
+  · linarith only [h0]
 
 theorem k3_alg (p m h g ab ac bc X Y μ : ℝ)
     (R1 : p * ac + m * bc + h * Y = p * ab + m * X + h * bc)
@@ -588,8 +589,8 @@ theorem k3_alg (p m h g ab ac bc X Y μ : ℝ)
         (p + m + h) * (p * ab + m * X + h * bc) *
           ((g - 2 * ab + X) + (Y - 2 * bc + X) - 2 * (ac - bc - ab + X))) * hμM
   rcases mul_eq_zero.1 E with h0 | h0
-  · linarith
-  · linarith
+  · linarith only [hM, h0]
+  · linarith only [h0]
 
 theorem gm_pos83 (c : Ctx x F s t) : 0 < q83A x * q83B x - q83AB x ^ 2 ∧ 0 < q83A x * q83C x - q83AC x ^ 2 ∧
     q83AB x ≤ 0 ∧ q83AC x ≤ 0 ∧ q83BC x ≤ 0 ∧ 0 < q83A x ∧ 0 < q83B x ∧ 0 < q83C x := by
@@ -677,7 +678,7 @@ theorem gram_data (c : Ctx x F s t) :
   refine ⟨?_, ?_, hDD, hI2, hχ, ?_, hPP⟩
   · show _ = _; unfold q83AC q83BC q83C q83AB q83B; rw [hWC, hWB, hcb]
   · unfold q83A q83AB q83AC q83B q83BC; rw [hWA2, hWB, hcb]
-  · rw [hQ]; rw [hWB, hcb] at hQP; unfold q83AB q83B q83BC; linarith [hQP]
+  · rw [hQ]; rw [hWB, hcb] at hQP; unfold q83AB q83B q83BC; linarith only [hQP]
   
 /-- (10) `h R <= p d0 H` and (12) `θ R <= p H` -/
 private theorem sc10_k4k12 (c : Ctx x F s t) : (sdOf x).h * (sdOf x).R ≤ (sdOf x).p * (sdOf x).d0 * ((sdOf x).R0 + (sdOf x).θ) ∧
@@ -720,18 +721,18 @@ private theorem sc10_k4k12 (c : Ctx x F s t) : (sdOf x).h * (sdOf x).R ≤ (sdOf
   have hv : 0 < enV4 x := by have := b.hv01; have := b.hv0v; simp only [sdOf] at *; linarith
   have hR : 0 < enRR x := by
     have : 0 ≤ enKa x := a.hκ0
-    unfold enRR; linarith
+    unfold enRR; linarith only [hv, this]
   have h1 := mul_le_mul_of_nonneg_left hcap hhp.le
   have hk4 : hh x * enRR x ≤ pp x * enD0 x * (⟪x 0 - x 2, x 0 - x 2⟫ / DD x) := by
     apply le_of_mul_le_mul_right _ (by linarith : 0 < 1 + mu012 x)
-    linarith [h1, K4]
+    linarith only [h1, K4]
   have hθd := sc_θd c
   refine ⟨?_, ?_⟩
   · show hh x * enRR x ≤ pp x * enD0 x * (⟪x 0 - x 2, x 0 - x 2⟫ / DD x - th x + th x)
     rw [sub_add_cancel]; exact hk4
   · show th x * enRR x ≤ pp x * (⟪x 0 - x 2, x 0 - x 2⟫ / DD x)
     apply le_of_mul_le_mul_right _ hd0
-    linarith [mul_le_mul_of_nonneg_right hθd hR.le, hk4]
+    linarith only [mul_le_mul_of_nonneg_right hθd hR.le, hk4, hθd, hR]
 
 /-- (10), (12) -/
 private theorem sc10_k23 (c : Ctx x F s t) : (sdOf x).u ≤ (sdOf x).p + (sdOf x).h ∧
@@ -760,7 +761,7 @@ private theorem sc10_k23 (c : Ctx x F s t) : (sdOf x).u ≤ (sdOf x).p + (sdOf x
     apply div_nonneg _ hM3.le
     have h1 : 0 ≤ q83C x - q83AC x := by linarith
     have h2 : 0 ≤ q83A x - q83AC x := by linarith
-    exact add_nonneg (mul_nonneg h1 (by linarith)) (mul_nonneg h2 (by linarith))
+    exact add_nonneg (mul_nonneg h1 (by linarith only [hAB, hBC])) (mul_nonneg h2 (by linarith only [hAB, hBC]))
   have K := k3_alg (pp x) (mm x) (hh x) (q83A x) (q83AB x) (q83AC x) (q83BC x) (q83B x) (q83C x) (enMu' x)
     R1 R2 hμM hM3
   have hΦ : PP x * DD x = (q83A x - 2 * q83AB x + q83B x) * (q83C x - 2 * q83BC x + q83B x) -
@@ -784,10 +785,10 @@ private theorem sc10_k23 (c : Ctx x F s t) : (sdOf x).u ≤ (sdOf x).p + (sdOf x
   have hmm := mul_nonneg hm.le hμ0
   refine ⟨?_, ?_⟩
   · show enU x ≤ pp x + hh x
-    nlinarith [mul_nonneg hu.le hμ0, mul_nonneg hm.le hμ0]
+    linarith only [mul_nonneg hu.le hμ0, mul_nonneg hm.le hμ0, cap, hmm, hu, hμ0]
   · show mm x * enU x ≤ pp x * enD0 x * (⟪x 0 - x 2, x 0 - x 2⟫ / DD x - th x + (1 - th x))
     apply le_of_mul_le_mul_right _ (by linarith : 0 < 1 + enMu' x)
-    linarith [h1, K4]
+    linarith only [h1, K4]
 
 theorem sc10_of (c : Ctx x F s t) : Sc10 (sdOf x) :=
   ⟨sc10_k1 c, (sc10_k23 c).1, (sc10_k23 c).2, (sc10_k4k12 c).1, (sc10_k4k12 c).2⟩
@@ -813,8 +814,8 @@ theorem scD_vec (c : Ctx x F s t) :
   set e := ⟪F.N 3, x 6 - x 2⟫ with he_def
   have hu : enU x = (a - lam x * e) / a := by
     rw [eq_div_iff ha.ne']; rw [hom] at hua; linarith
-  have hae2 : 0 < a - lam x * e := by nlinarith
-  have hae3 : 0 < a - th x * e := by nlinarith
+  have hae2 : 0 < a - lam x * e := by nlinarith only [hl0, hae, hl1, ha]
+  have hae3 : 0 < a - th x * e := by nlinarith only [hth0, hae, hth1, ha]
   have hae' : 0 < a - e := by linarith
   have hys : ys F = (a - lam x * e) / (a - th x * e) := by
     unfold ys s3 Jv sJ
@@ -825,7 +826,8 @@ theorem scD_vec (c : Ctx x F s t) :
   have hyp : 0 < ys F := by rw [hys]; positivity
   have hyR : ys F < enRR x := by
     rw [hys, hR, div_lt_div_iff₀ hae3 hae']
-    nlinarith [mul_pos hae2 he, mul_nonneg hκ0 ha.le, mul_nonneg hκ0 (mul_nonneg ha.le hae3.le)]
+    nlinarith only [mul_pos hae2 he, mul_nonneg hκ0 ha.le,
+      mul_nonneg hκ0 (mul_nonneg ha.le hae3.le), hκ0, ha, hae3, hth1, hae2, he]
   have key : ys F * th x * (enRR x - enKa x - enU x) + enU x * enRR x = ys F * enRR x := by
     have hy : ys F * (a - th x * e) = a - lam x * e := by rw [hys]; exact div_mul_cancel₀ _ hae3.ne'
     have n2 : a ≠ 0 := ha.ne'
@@ -838,7 +840,7 @@ theorem scD_vec (c : Ctx x F s t) :
   have h4 : F5 x * enU x = 1 - L5 x := by unfold enU; field_simp
   refine ⟨ys F * th x / (F4 x * enRR x), (1 - ys F * th x / enRR x) / F5 x, by positivity, ?_, ?_⟩
   · have : 0 < 1 - ys F * th x / enRR x := by
-      rw [sub_pos, div_lt_one hRp]; nlinarith
+      rw [sub_pos, div_lt_one hRp]; nlinarith only [hth0, hyR, hth1, hRp]
     positivity
   have hM : x 4 - x 0 = F4 x • WallEdges.Wv x + (L4 x - 1) • (x 0 - x 2) + (K4 x + 1 - L4 x) • (x 6 - x 2) := by
     have := WallEdges.id4 F W.H.hO W.H.hR
@@ -853,12 +855,12 @@ theorem scD_vec (c : Ctx x F s t) :
   have c1 : ys F * th x / (F4 x * enRR x) * F4 x + (1 - ys F * th x / enRR x) / F5 x * F5 x = 1 := by
     field_simp; ring
   have c3 : ys F * th x / (F4 x * enRR x) * (K4 x + 1 - L4 x) = ys F * th x := by
-    have : K4 x + 1 - L4 x = F4 x * enRR x := by linarith
+    have : K4 x + 1 - L4 x = F4 x * enRR x := by linarith only [h1]
     rw [this]; field_simp
   have c2 : ys F * th x / (F4 x * enRR x) * (L4 x - 1) + (1 - ys F * th x / enRR x) / F5 x * (L5 x - 1) =
       -ys F := by
     have e4 : L4 x - 1 = -(F4 x * enV4 x) := by linarith
-    have e5 : L5 x - 1 = -(F5 x * enU x) := by linarith
+    have e5 : L5 x - 1 = -(F5 x * enU x) := by linarith only [h4]
     have ev : enV4 x = enRR x - enKa x := by unfold enRR; ring
     rw [e4, e5, ev]
     field_simp
@@ -895,7 +897,7 @@ theorem scD_n6 (c : Ctx x F s t) (ht : t < 1) : 0 < C5 x (ys F) := by
   have := mul_nonpos_of_nonneg_of_nonpos (neg_nonneg.2 hE6.le) hc
   have e2 : ys F * ((-⟪F.N 6, x 6 - x 2⟫) * (enR0 F (th x) * lam x + lam x / D5 x - th x)) =
       (-⟪F.N 6, x 6 - x 2⟫) * (ys F * (enR0 F (th x) * lam x + lam x / D5 x - th x)) := by ring
-  linarith
+  linarith only [h1, this]
 
 private theorem scD_n8 (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) : 0 < C4 x (ys F) := by
   have W := A54.wd_of A54.psiPos c.N
@@ -913,7 +915,8 @@ private theorem scD_n8 (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) : 0 < C4 x (y
     rw [F.inner_sub 8 3 0, F.inner_sub 8 4 0, F.zero 8 3 (by decide), F.zero 8 4 (by decide)] at e
     have hn := F.neg 8 0 (by decide)
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg ht0.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 hs) (neg_pos.2 hn)]
+    linarith only [mul_nonneg ht0.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 hs) (neg_pos.2 hn), e,
+      ht0, hc, hs, hn]
   have hE8 : 0 < ⟪F.N 8, x 6 - x 2⟫ := by
     rw [F.inner_sub 8 6 2, F.zero 8 6 (by decide)]; linarith [F.neg 8 2 (by decide)]
   have h1 : 0 < ⟪F.N 8, Tv x (ys F)⟫ := by
@@ -929,7 +932,7 @@ private theorem scD_n8 (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) : 0 < C4 x (y
   have := mul_nonpos_of_nonneg_of_nonpos hE8.le hc
   have e2 : ys F * (⟪F.N 8, x 6 - x 2⟫ * (enR0 F (th x) * (1 - lam x) - 1 + th x + ((1 - lam x) + enKa x) / D4 x)) =
       ⟪F.N 8, x 6 - x 2⟫ * (ys F * (enR0 F (th x) * (1 - lam x) - 1 + th x + ((1 - lam x) + enKa x) / D4 x)) := by ring
-  linarith
+  linarith only [h1, this]
 
 theorem scD_of (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) : ScD (sdOf x) := by
   have W := A54.wd_of A54.psiPos c.N
@@ -949,9 +952,9 @@ theorem scD_of (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) : ScD (sdOf x) := by
   · exact div_pos (WallEdges.L5_pos F W.H.hhp W.H.hwall) (WallEdges.F5_pos F W.H.hhp)
   · exact div_pos (WallEdges.L4_pos F W.H.hO W.H.hR) (WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC)
   · show D5 x ≤ enD0 x
-    rw [hd0, le_div_iff₀ (mul_pos hp0 hP)]; nlinarith [g5]
+    rw [hd0, le_div_iff₀ (mul_pos hp0 hP)]; linarith only [g5]
   · show D4 x ≤ enD0 x
-    rw [hd0, le_div_iff₀ (mul_pos hp0 hP)]; nlinarith [g4]
+    rw [hd0, le_div_iff₀ (mul_pos hp0 hP)]; linarith only [g4]
 
 /-! ## pure real algebra -/
 
@@ -987,7 +990,7 @@ theorem L_pos {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) : 0 < S.L := by
   have e : S.L = S.v * S.H - S.R * S.θ := by
     rw [a.eL, a.eR0, a.eR]; ring
   have := k.k12
-  nlinarith [mul_pos (sub_pos.2 hvp) hH]
+  linarith only [mul_pos (sub_pos.2 hvp) hH, e, this, hvp, hH]
 
 /-- (16): `Q <= u θ B0` -/
 private theorem q16 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) : S.Q ≤ S.u * S.θ * S.B0 := by
@@ -998,19 +1001,20 @@ private theorem q16 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) : S.Q ≤ S.u *
   have hη : 0 < 1 - S.lam := by have := a.hl1; linarith
   by_cases hc : (1 - S.lam) ≤ S.u * S.θ
   · have := g.q2
-    nlinarith [mul_le_mul_of_nonneg_right hc hB.le]
+    linarith only [mul_le_mul_of_nonneg_right hc hB.le, this, hc, hB]
   · push Not at hc
     -- σ > λ / v0, B0 >= v0 σ > λ
     have hσ : S.lam < S.v0 * (1 - S.θ) := by
       have h1 : S.u * (1 - S.θ) > S.u - (1 - S.lam) := by nlinarith
-      nlinarith [mul_lt_mul_of_pos_left h1 (show 0 < S.v0 by linarith)]
+      nlinarith only [mul_lt_mul_of_pos_left h1 (show 0 < S.v0 by linarith), hv0, hs2, h1, hu]
     have hB0 : S.v0 * (1 - S.θ) ≤ S.B0 := by
       rw [a.eB0]
       have := b.hv0v; have := a.hκ0; have := a.hθ1
       nlinarith [mul_le_mul_of_nonneg_right b.hv0v (show 0 ≤ 1 - S.θ by linarith)]
     have h2 : S.u * S.lam * S.θ ≤ S.u * S.θ * S.B0 := by
       have : 0 < S.u * S.θ := mul_pos hu a.hθ0
-      nlinarith [mul_le_mul_of_nonneg_left (show S.lam ≤ S.B0 by linarith) this.le]
+      linarith only [mul_le_mul_of_nonneg_left (show S.lam ≤ S.B0 by linarith) this.le, hσ,
+        hB0, this]
     linarith [g.q1]
 
 /-- the key positivity in (17) -/
@@ -1029,11 +1033,11 @@ private theorem key17 {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) :
   have h1 : S.p * S.v * (S.u - (1 - S.lam)) ≥ S.p * S.lam * S.u := by
     have : S.v0 * (S.u - (1 - S.lam)) ≤ S.v * (S.u - (1 - S.lam)) :=
       mul_le_mul_of_nonneg_right b.hv0v (by linarith [b.hηu])
-    nlinarith [mul_le_mul_of_nonneg_left this hp.le]
+    nlinarith only [mul_le_mul_of_nonneg_left this hp.le, this, hp, hs2]
   have h2 : (S.v - S.p) * (1 - S.lam) < (S.v - S.p) * S.p := mul_lt_mul_of_pos_left hpη (sub_pos.2 hvp)
   have h3 : (S.v - S.p) * S.p ≤ (S.lam - S.κ) * S.p := mul_le_mul_of_nonneg_right hvp' hp.le
-  nlinarith [mul_pos hu hp, mul_nonneg (mul_pos hu hp).le a.hκ0, mul_lt_mul_of_pos_left h2 hu,
-    mul_le_mul_of_nonneg_left h3 hu.le]
+  nlinarith only [mul_pos hu hp, mul_nonneg (mul_pos hu hp).le a.hκ0, mul_lt_mul_of_pos_left h2 hu,
+    mul_le_mul_of_nonneg_left h3 hu.le, h1, hu, hp, h2, h3]
 
 /-- (17): `Q (v + d0) <= u (Q - d0 L + R B0)` -/
 private theorem gap17 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) :
@@ -1059,11 +1063,11 @@ private theorem gap17 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) 
     have t1 : S.Q * (S.p * S.d0) ≤ S.u * S.θ * S.B0 * (S.p * S.d0) :=
       mul_le_mul_of_nonneg_right h16 (mul_pos hp hd0).le
     have t2 : S.Q * (S.u * (S.v - S.p) + S.p * S.v) ≤ (1 - S.lam) * S.B0 * (S.u * (S.v - S.p) + S.p * S.v) :=
-      mul_le_mul_of_nonneg_right hQ (by nlinarith [mul_pos hu (sub_pos.2 hvp), mul_pos hp (show 0 < S.v by linarith)])
+      mul_le_mul_of_nonneg_right hQ (by linarith only [mul_pos hu (sub_pos.2 hvp), mul_pos hp (show 0 < S.v by linarith), hp, hvp, hu])
     have t3 : 0 ≤ S.B0 * (S.u * S.p * S.κ + S.p * S.v * (S.u - (1 - S.lam)) - S.u * (S.v - S.p) * (1 - S.lam)) :=
       mul_nonneg hB.le hk.le
     rw [hR]
-    nlinarith [t1, t2, t3]
+    linarith only [t1, t2, t3]
   exact sub_nonneg.1 (nonneg_of_mul_nonneg_right hmain hp)
 
 set_option maxHeartbeats 1600000 in
@@ -1132,7 +1136,7 @@ private theorem key14 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) 
     · exact h
   have hκ0 : S.κ = 0 := by
     have h1 : 0 ≤ S.m * (1 - S.lam - S.h) := mul_nonneg hm.le (by linarith [a.hhη])
-    have h2 : S.κ * (S.u - (1 - S.lam)) = 0 := by linarith [mul_nonneg hκ (show 0 ≤ S.u - (1 - S.lam) by linarith)]
+    have h2 : S.κ * (S.u - (1 - S.lam)) = 0 := by linarith only [mul_nonneg hκ (show 0 ≤ S.u - (1 - S.lam) by linarith), hηu, hκ, w3, h1]
     rcases mul_eq_zero.1 h2 with h | h
     · exact h
     · linarith
@@ -1182,7 +1186,7 @@ private theorem depth_gaps {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc1
   have hd5 := d.d5
   have hd4 := d.d4
   have hv : 0 < S.v := by have := sc_vp b; have := a.hp; linarith
-  have h5 : 0 < S.Q - S.D5 * S.L := by nlinarith [mul_le_mul_of_nonneg_right d.d5d hL.le]
+  have h5 : 0 < S.Q - S.D5 * S.L := by linarith only [mul_le_mul_of_nonneg_right d.d5d hL.le, hg, hL]
   refine ⟨div_pos h5 (by linarith), ?_, ?_⟩
   · rw [div_lt_iff₀ (by linarith)]
     have := g.q2
@@ -1191,8 +1195,8 @@ private theorem depth_gaps {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc1
   · -- step a, b, c
     have sa : (S.Q - S.D5 * S.L) / (S.u + S.D5) < S.Q / S.u := by
       rw [div_lt_div_iff₀ (by linarith) hu]
-      nlinarith [mul_pos hd5 hL, mul_pos hu hd5, sc_Q_nn a, mul_pos hu (mul_pos hd5 hL),
-        mul_nonneg (sc_Q_nn a) hd5.le]
+      linarith only [mul_pos hd5 hL, mul_pos hu hd5, sc_Q_nn a, mul_pos hu (mul_pos hd5 hL),
+        mul_nonneg (sc_Q_nn a) hd5.le, hu, hd5, hL]
     have sb : S.Q / S.u ≤ (S.Q - S.d0 * S.L + S.R * S.B0) / (S.v + S.d0) := by
       rw [div_le_div_iff₀ hu (by linarith [a.hd0])]
       linarith [gap17 a b g k]
@@ -1202,10 +1206,11 @@ private theorem depth_gaps {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc1
       have hR : 0 ≤ S.R * S.B0 := by
         have : 0 < S.R := by rw [a.eR]; linarith [a.hκ0]
         positivity
-      nlinarith [sc_Q_nn a, mul_nonneg (sub_nonneg.2 d.d4d) hL.le, mul_nonneg (sub_nonneg.2 d.d4d) hR,
-        mul_nonneg (sub_nonneg.2 d.d4d) hv.le, mul_nonneg (mul_nonneg (sub_nonneg.2 d.d4d) hv.le) hL.le,
+      linarith only [sc_Q_nn a, mul_nonneg (sub_nonneg.2 d.d4d) hL.le,
+        mul_nonneg (sub_nonneg.2 d.d4d) hR, mul_nonneg (sub_nonneg.2 d.d4d) hv.le,
+        mul_nonneg (mul_nonneg (sub_nonneg.2 d.d4d) hv.le) hL.le,
         mul_nonneg (sub_nonneg.2 d.d4d) (sc_Q_nn a),
-        mul_nonneg (mul_nonneg (sub_nonneg.2 d.d4d) hv.le) hR]
+        mul_nonneg (mul_nonneg (sub_nonneg.2 d.d4d) hv.le) hR, hR, hv, hL]
     linarith
 
 /-! ## raw depth bridges -/
@@ -1347,9 +1352,10 @@ private theorem z21_pos (c : Ctx x F s t) : 0 < ⟪x 2 - x 1, x 4 - x 0⟫ := by
     have := hμX; rw [g12, g11] at this; exact this
   have i1 : 0 ≤ -⟪x 0 - x 1, x 2 - x 1⟫ := by rw [g01] at i0; exact i0
   have hx0 := core.1
-  nlinarith [mul_nonneg (sub_nonneg.2 hx0.le) i1, mul_pos (sub_pos.2 hx0) hX,
-    mul_nonneg hX6.le (sub_nonneg.2 hμX'), mul_nonneg hX6.le (show 0 ≤ mu012 x * ⟪x 2 - x 1, x 2 - x 1⟫ + ⟪x 2 - x 1, x 6 - x 1⟫ by linarith),
-    mul_nonneg hX6.le hμ0, mul_nonneg (mul_nonneg hX6.le hμ0) hX.le]
+  nlinarith only [mul_nonneg (sub_nonneg.2 hx0.le) i1, mul_pos (sub_pos.2 hx0) hX,
+    mul_nonneg hX6.le (sub_nonneg.2 hμX'),
+    mul_nonneg hX6.le (show 0 ≤ mu012 x * ⟪x 2 - x 1, x 2 - x 1⟫ + ⟪x 2 - x 1, x 6 - x 1⟫ by linarith),
+    mul_nonneg hX6.le hμ0, mul_nonneg (mul_nonneg hX6.le hμ0) hX.le, hx0, i1, hX, hX6, hμX', hcap2]
 /-- `z0(T) < 0`: `<x0 - x1, M> < 0` (coordinate column `(p - v, m - κ, h + R)` and the Gram signs) -/
 private theorem z01_neg (c : Ctx x F s t) : ⟪x 0 - x 1, x 4 - x 0⟫ < 0 := by
   have W := A54.wd_of A54.psiPos c.N
@@ -1370,7 +1376,8 @@ private theorem z01_neg (c : Ctx x F s t) : ⟪x 0 - x 1, x 4 - x 0⟫ < 0 := by
       oblX6 x 4 * ⟪x 0 - x 1, x 6 - x 1⟫ := by
     rw [hrep4 F]; simp only [inner_add_right, real_inner_smul_right]
   rw [e]
-  nlinarith [mul_pos (sub_pos.2 core.1) hg, mul_nonneg hX2.le i0, mul_nonneg hX6.le j0]
+  linarith only [mul_pos (sub_pos.2 core.1) hg, mul_nonneg hX2.le i0, mul_nonneg hX6.le j0, hg,
+    hX2, i0, hX6, j0]
 /-- `s + t > 1` -/
 private theorem st_gt (c : Ctx x F s t) : 1 < s + t := by
   have := Minimality.T24.TailHinge.s_add_t_gt_one F c.N.1.2.2.2.2.2.2.1
@@ -1427,7 +1434,7 @@ theorem wall_split_st' (c : Ctx x F s t) (ht : t < 1) (hs1 : s < 1) : Gen.SplitA
   have hz4 : 0 < ⟪x 4 - x 5, x 4 - x 0⟫ := by rw [p4]; linarith
   have hp : A54.pp x ≤ A54.ys F := c.R.1
   have z3 : 0 < ⟪x 3 - x 5, x 4 - x 0⟫ := by
-    rw [p3]; nlinarith [mul_pos hs hz4, mul_pos (sub_pos.2 hst) hN]
+    rw [p3]; linarith only [mul_pos hs hz4, mul_pos (sub_pos.2 hst) hN, hs, hz4, hst, hN]
   exact A82.wall_split_st c.N c.hV hp ht
     (Or.inl (by rw [p1]; linarith)) (Or.inl g1) (Or.inl z3) (Or.inl hz4) (Or.inl (by rw [p6]; linarith))
 

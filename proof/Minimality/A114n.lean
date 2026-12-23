@@ -51,7 +51,7 @@ private theorem raw_gaps_114m (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).
   have c3 : (sdOf x).p * (sdOf x).d0 * (sdOf x).R0 ≤ (sdOf x).m * (sdOf x).h := (sc_c13_101b c2).2
   have hF := DD_pos F
   have hl0 : 0 < (sdOf x).lam := lt_of_lt_of_le a.hm a.hmL
-  have hpv : (sdOf x).p < (sdOf x).v := by nlinarith [mul_pos hl0 b.hv]
+  have hpv : (sdOf x).p < (sdOf x).v := by linarith only [mul_pos hl0 b.hv, hp, hl0]
   obtain ⟨c1, c2', c3'⟩ := gaps_114m a.hp a.hm a.hκ0 a.hκm a.hmL a.hhη a.hθ0 a.hθ1 a.hd0 a.hR0 b.hv hpv
     b.hu1 a.hl1 b.hv0 b.hv01 b.hv0v b.e1 b.e2 a.eP a.eQ a.eR a.eB0 a.eL q1 q2 k1 k2 k3 k4 cc2 c3
     d.d5 d.d5d d.d4 d.d4d h10
@@ -81,7 +81,7 @@ private theorem R0pos_114n (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam
   have hpv : (sdOf x).p < (sdOf x).v := by nlinarith [mul_pos hl0 b.hv]
   obtain ⟨-, hK⟩ := Minimality.A114a.sc_K a.hp a.hκ0 a.hθ0 a.hd0 b.hv hpv a.eR k4 cc2
   by_contra hc; push Not at hc
-  nlinarith [mul_nonneg b.hv.le (neg_nonneg.2 hc), mul_nonneg a.hκ0 a.hθ0.le]
+  linarith only [mul_nonneg b.hv.le (neg_nonneg.2 hc), mul_nonneg a.hκ0 a.hθ0.le, hK, hc]
 
 theorem kj_114n (c : W3 x F s t)
     (hD : (sdOf x).h * (1 - (sdOf x).θ) - (sdOf x).p * (sdOf x).R0 ≤ 0) :
@@ -100,7 +100,7 @@ theorem kj_114n (c : W3 x F s t)
       (hh x * (1 - (sdOf x).θ) - mm x * (sdOf x).θ) -
         (hh x * (1 - (sdOf x).θ) - pp x * (sdOf x).R0) := by
     linear_combination d2 - d3
-  nlinarith [mul_pos hZ (sub_pos.2 hc)]
+  linarith only [mul_pos hZ (sub_pos.2 hc), d2, d3, h6, hD', hZ, hc]
 
 /-- `<x5 - x0, C> > 0` when `k <= j` -/
 private theorem sec5_114n (c : Ctx2b101b x F s t) (hkj : -q83BC x / DD x ≤ -q83AC x / DD x) :
@@ -168,14 +168,14 @@ private theorem rowP_z5s {g i j k X Y p m h Q : ℝ} (G : GF g i j k X Y p m h Q
   have hmu : u * m * (p * H + h * θ) ≤ p * d * (R0 + (1 - θ)) * (p * H + h * θ) := by
     have := mul_le_mul_of_nonneg_right hk3 (show 0 ≤ p * H + h * θ by
       have hHe : H = R0 + θ := by linarith
-      rw [hHe]; nlinarith [mul_nonneg G.hp.le hR00.le, mul_pos G.hp hθ0, mul_pos G.hh hθ0])
+      rw [hHe]; linarith only [mul_nonneg G.hp.le hR00.le, mul_pos G.hp hθ0, mul_pos G.hh hθ0, hR00, hθ0])
     linarith
   have : 0 < (p + m + h) * ((p * (p * g - h * j) + m * (-p * i - h * k) + h * (-p * j + h * Y))
         - u * ((p * g - h * j) - (-p * i - h * k))) := by
     rw [key]
     have e : (p + h) * Q - p * d * (R0 + (1 - θ)) * (p * H + h * θ) = p * d * (R0 * (h * (1 - θ) - p * R0)) := by
       rw [hd]; linear_combination (p * d) * hP
-    nlinarith [mul_pos (mul_pos G.hp hd0) (mul_pos hR00 hD)]
+    linarith only [mul_pos (mul_pos G.hp hd0) (mul_pos hR00 hD), hmu, e, hd0, hR00, hD]
   exact pos_of_mul_pos_right this hZ.le
 
 /-- `z0 < z5` strictly at `T = pA + hC` when `D > 0` -/
@@ -310,7 +310,7 @@ private theorem h10_core (c : W3 x F s t) (hV : 0 < Minimality.A101.V3 x F)
     (ξ := ξ) (J6 := J6) (I6 := I6) (D5 := D5 x) a.hp a.hm a.hmL a.hh hξ0 hξ1 hmp0 hmp hhm b.hu1 hD5 h13
     (by linarith) hE
   show pp x * (sdOf x).d0 * (1 - th x) - (sdOf x).u * (lam x - mm x) ≤ pp x * D5 x
-  nlinarith [this]
+  linarith only [this]
 
 theorem h10_114n (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (sdOf x).v) :
     (sdOf x).m ≤ (sdOf x).D4 → (sdOf x).p * (sdOf x).d0 * (1 - (sdOf x).θ) -
@@ -356,7 +356,7 @@ private theorem M_gaps_114n (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).la
   simp only [zM]
   refine ⟨by linarith, by linarith, by linarith, ?_⟩
   have hA : 0 < ⟪x 4, x 4 - x 0⟫ - ⟪x 5, x 4 - x 0⟫ := by linarith
-  nlinarith [mul_pos hs hA, mul_pos (sub_pos.2 hst) h50]
+  linarith only [mul_pos hs hA, mul_pos (sub_pos.2 hst) h50, r, hs, hA, hst, h50]
 
 /-- (i) `V > 0`, the split with the M gaps of `p < η v` -/
 theorem split_Vpos_114n (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (sdOf x).v)

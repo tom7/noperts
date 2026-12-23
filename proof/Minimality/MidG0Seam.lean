@@ -368,8 +368,8 @@ theorem midG0SeamT056 : MidG0SeamT056 := by
       by_contra hle
       push Not at hle
       have h0_eq : ⟪x 0, x 3 - x 2⟫ = (a0 + a2 + a3) * ⟪x 0, x 3 - x 2⟫ := by rw [ha1, one_mul]
-      nlinarith [mul_lt_mul_of_pos_left (lt_of_lt_of_le h23 hle) ha2,
-        mul_le_mul_of_nonneg_left hle ha3.le]
+      linarith only [mul_lt_mul_of_pos_left (lt_of_lt_of_le h23 hle) ha2,
+        mul_le_mul_of_nonneg_left hle ha3.le, hdot, h0_eq, h23, hle, ha2, ha3]
     linarith [h6]
   let L1 := ⟪x 2 - x 5, x 6 - x 0⟫
   let L2 := ⟪x 2 - x 6, x 6 - x 0⟫
@@ -387,16 +387,16 @@ theorem midG0SeamT056 : MidG0SeamT056 := by
     have h2 : l * |aE| ≤ (bE / (|aE| + 1)) * |aE| := mul_le_mul_of_nonneg_right h1 (abs_nonneg aE)
     have h3 : (bE / (|aE| + 1)) * |aE| < bE := by
       rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity : 0 < |aE| + 1)]
-      nlinarith
+      linarith only [hbE]
     have h4 : -|aE| ≤ aE := neg_abs_le aE
-    have h5' : -(l * |aE|) ≤ l * aE := by nlinarith [hl.le]
+    have h5' : -(l * |aE|) ≤ l * aE := by nlinarith only [hl.le, hl, h4]
     linarith
   have hl_L : 0 < -l * L1 - L2 := by
     have h1 : l ≤ (-L2) / (|L1| + 1) := min_le_right _ _
     have h2 : l * |L1| ≤ ((-L2) / (|L1| + 1)) * |L1| := mul_le_mul_of_nonneg_right h1 (abs_nonneg L1)
     have h3 : ((-L2) / (|L1| + 1)) * |L1| < -L2 := by
       rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity : 0 < |L1| + 1)]
-      nlinarith
+      linarith only [hL2]
     have h4 : L1 ≤ |L1| := le_abs_self L1
     have h5' : l * L1 ≤ l * |L1| := mul_le_mul_of_nonneg_left h4 hl.le
     linarith

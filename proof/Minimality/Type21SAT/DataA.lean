@@ -2,8 +2,8 @@
 module
 
 public meta import Minimality.SAT.Data
-public import Mathlib.Tactic
-public import Minimality.Type21SAT.Ent2
+public import MathlibSubset
+public import Minimality.Type21SAT.Shape
 
 @[expose] public section
 
@@ -17,6 +17,8 @@ the number of parameters, the parameters, and a code for each literal, `2 i + (1
 
 set_option maxRecDepth 100000
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H21.SAT.shape
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 

@@ -97,9 +97,9 @@ private theorem dw5_comb_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5
     (hQ : 0 < Q) : 0 < -⟪x 6 - x 2, x 5 - x 0⟫ * P + ⟪x 6 - x 2, x 4 - x 0⟫ * Q := by
   obtain ⟨-, hd4, hd5, -, -⟩ := hS
   rcases hd5.lt_or_eq with h5 | h5
-  · nlinarith [mul_pos (neg_pos.2 h5) hP, mul_nonneg hd4 hQ.le]
+  · linarith only [mul_pos (neg_pos.2 h5) hP, mul_nonneg hd4 hQ.le, h5, hP, hd4, hQ]
   · rcases hd4.lt_or_eq with h4 | h4
-    · rw [h5]; nlinarith [mul_pos h4 hQ]
+    · rw [h5]; linarith only [mul_pos h4 hQ, h4, hQ]
     · exact (dw4_d_not_both F hw4 hw5 b3 b4 h4.symm h5).elim
 
 /-- On `τ = 0`: `⟪x 0 - x 1, x v - x 0⟫ = (b_v + c_v) σ` for a top vertex, `σ = ⟪x 0 - x 1, x 6 - x 1⟫`. -/
@@ -278,7 +278,7 @@ private theorem dw5_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : 
   have hc54 : oblX6 x 5 < oblX6 x 4 := by rw [hw4, hw5] at b4; linarith
   have hc3 := dw5_c3 F hd
   have hq : 0 < oblX6 x 3 - oblX6 x 5 := by
-    rw [hc3]; nlinarith [mul_pos hs (sub_pos.2 hc54), mul_pos (sub_pos.2 hst) hc5]
+    rw [hc3]; linarith only [mul_pos hs (sub_pos.2 hc54), mul_pos (sub_pos.2 hst) hc5, hs, hc54, hst, hc5]
   have hN3 : 0 < ⟪F.N 3, F.N 3⟫ := real_inner_self_pos.mpr (n3_ne_zero F)
   have h53 := bs_n53_neg F hw4 hw5
   obtain ⟨f32, f36⟩ := dw5_f3 F hw4 hw5 b3 b4
@@ -294,10 +294,12 @@ private theorem dw5_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : 
       (oblX2 x 5 - oblX2 x 3) * (-F.f 6 (x 1)) := by linear_combination e5 - e3
   have hK6 : 0 < F.f 6 (x 6) - F.f 6 (x 1) := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos (sub_pos.2 hb35) (neg_pos.2 f61), mul_nonneg hq.le (neg_nonneg.2 hc)]
+    linarith only [mul_pos (sub_pos.2 hb35) (neg_pos.2 f61), mul_nonneg hq.le (neg_nonneg.2 hc),
+      e3, e5, hb35, f61, hq, hc]
   have hqb : oblX2 x 5 - oblX2 x 3 < oblX6 x 3 - oblX6 x 5 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_le_mul_of_nonneg_right hc (neg_pos.2 f61).le, mul_pos hq (by linarith : (0:ℝ) < -F.f 6 (x 6))]
+    linarith only [mul_le_mul_of_nonneg_right hc (neg_pos.2 f61).le,
+      mul_pos hq (by linarith : (0:ℝ) < -F.f 6 (x 6)), f66, e3, e5, hc, f61, hq]
   -- level-1 facts along `u = x 1 - x 6`
   have g66 : ⟪x 1 - x 6, x 2 - x 6⟫ = ⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫ := by
     rw [show x 1 - x 6 = -(x 6 - x 1) by abel, show x 2 - x 6 = (x 2 - x 1) - (x 6 - x 1) by abel, inner_neg_left,
@@ -310,7 +312,7 @@ private theorem dw5_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : 
   have l40 : ⟪x 4, x 1 - x 6⟫ < ⟪x 0, x 1 - x 6⟫ := by
     have := neg6 4
     rw [t4, inner_sub_left] at this
-    nlinarith [mul_pos hb4 hG, mul_pos hc4 hG6]
+    linarith only [mul_pos hb4 hG, mul_pos hc4 hG6, this, hb4, hG, hc4, hG6]
   have l35 : ⟪x 3, x 1 - x 6⟫ < ⟪x 5, x 1 - x 6⟫ := by
     have h3 := neg6 3
     have h5 := neg6 5
@@ -408,7 +410,8 @@ private theorem dw5_c0652 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : 
   have hb4 : 0 < oblX2 x 4 := T.X2_pos (by decide)
   have hc4 : 0 < oblX6 x 4 := T.X6_pos (by decide)
   have hD : 0 < oblX2 x 4 * (oblX6 x 3 - oblX6 x 5) - oblX6 x 4 * (oblX2 x 3 - oblX2 x 5) := by
-    nlinarith [mul_pos hb4 (sub_pos.2 hc53), mul_pos hc4 (sub_pos.2 hb35)]
+    linarith only [mul_pos hb4 (sub_pos.2 hc53), mul_pos hc4 (sub_pos.2 hb35), hb4, hc53, hc4,
+      hb35]
   set D := oblX2 x 4 * (oblX6 x 3 - oblX6 x 5) - oblX6 x 4 * (oblX2 x 3 - oblX2 x 5) with hDdef
   obtain ⟨ε, ⟨e1, e2, e3, e4⟩, hε⟩ :=
     (((dw2_eventually (oblX6 x 3 - oblX6 x 5) (by linarith : 0 < -(oblX2 x 3 - oblX2 x 5))).and
@@ -421,8 +424,8 @@ private theorem dw5_c0652 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : 
     rw [show x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) by abel, dw3_e F hw4, dw3_e F hw3, dw3_e F hw5, hDdef]
     module
   refine ⟨_, _, ε * D, D, e1, e2, mul_pos hε' hD, hD, hm, ?_, ?_⟩
-  · rw [hm, inner_add_right, real_inner_smul_right, real_inner_smul_right]; nlinarith [mul_pos hD e3]
-  · rw [hm, inner_add_right, real_inner_smul_right, real_inner_smul_right]; nlinarith [mul_pos hD e4]
+  · rw [hm, inner_add_right, real_inner_smul_right, real_inner_smul_right]; linarith only [mul_pos hD e3, hD, e3]
+  · rw [hm, inner_add_right, real_inner_smul_right, real_inner_smul_right]; linarith only [mul_pos hD e4, hD, e4]
 
 /-- **Mirror: `C0246` near the bottom ray `g2`** (from `⟪x 2 - x 0, g2⟫ > 0` and `⟪x 6 - x 4, g2⟫ > 0`). -/
 private theorem dw5_c0246 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
@@ -434,7 +437,8 @@ private theorem dw5_c0246 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : 
   have hb5 : 0 < oblX2 x 5 := T.X2_pos (by decide)
   have hc5 : 0 < oblX6 x 5 := T.X6_pos (by decide)
   have hD : 0 < oblX6 x 5 * (oblX2 x 3 - oblX2 x 4) - oblX2 x 5 * (oblX6 x 3 - oblX6 x 4) := by
-    nlinarith [mul_pos hc5 (sub_pos.2 hb43), mul_pos hb5 (sub_pos.2 hc34)]
+    linarith only [mul_pos hc5 (sub_pos.2 hb43), mul_pos hb5 (sub_pos.2 hc34), hc5, hb43, hb5,
+      hc34]
   set D := oblX6 x 5 * (oblX2 x 3 - oblX2 x 4) - oblX2 x 5 * (oblX6 x 3 - oblX6 x 4) with hDdef
   obtain ⟨ε, ⟨e1, e2, e3, e4⟩, hε⟩ :=
     (((dw2_eventually (oblX2 x 3 - oblX2 x 4) (by linarith : 0 < -(oblX6 x 3 - oblX6 x 4))).and
@@ -447,8 +451,8 @@ private theorem dw5_c0246 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : 
     rw [show x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) by abel, dw3_e F hw4, dw3_e F hw3, dw3_e F hw5, hDdef]
     module
   refine ⟨_, _, D, ε * D, e1, e2, hD, mul_pos hε' hD, hm, ?_, ?_⟩
-  · rw [hm, inner_add_right, real_inner_smul_right, real_inner_smul_right]; nlinarith [mul_pos hD e3]
-  · rw [hm, inner_add_right, real_inner_smul_right, real_inner_smul_right]; nlinarith [mul_pos hD e4]
+  · rw [hm, inner_add_right, real_inner_smul_right, real_inner_smul_right]; linarith only [mul_pos hD e3, hD, e3]
+  · rw [hm, inner_add_right, real_inner_smul_right, real_inner_smul_right]; linarith only [mul_pos hD e4, hD, e4]
 
 /-! ### The split on `τ = 0` -/
 
@@ -482,11 +486,9 @@ private theorem dw5_tau0 (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hw4 
     by_contra hg; push Not at hg
     exact hO ⟨by linarith, hσ, hg⟩
   have hc53 : oblX6 x 5 < oblX6 x 3 := by
-    rw [dw5_c3 F hd]; nlinarith [mul_pos hs (sub_pos.2 hc54),
-      mul_pos (sub_pos.2 hst) hc5]
+    rw [dw5_c3 F hd]; linarith only [mul_pos hs (sub_pos.2 hc54), mul_pos (sub_pos.2 hst) hc5, hs, hc54, hst, hc5]
   have hb43 : oblX2 x 4 < oblX2 x 3 := by
-    rw [dw5_b3 F hd]; nlinarith [mul_pos ht (sub_pos.2 hb45),
-      mul_pos (sub_pos.2 hst) hb4]
+    rw [dw5_b3 F hd]; linarith only [mul_pos ht (sub_pos.2 hb45), mul_pos (sub_pos.2 hst) hb4, ht, hb45, hst, hb4]
   have neg6 : ⟪x 2 - x 5, x 1 - x 6⟫ = -⟪x 2 - x 5, x 6 - x 1⟫ := by
     rw [show x 1 - x 6 = -(x 6 - x 1) by abel, inner_neg_right]
   have neg2 : ⟪x 6 - x 4, x 1 - x 2⟫ = -⟪x 6 - x 4, x 2 - x 1⟫ := by

@@ -57,7 +57,8 @@ theorem facN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t) :
     linarith
   have h8N : 0 < ⟪F.N 8, x 5 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg ht.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 hs1) h8M]
+    linarith only [mul_nonneg ht.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 hs1) h8M, e8, ht, hc,
+      hs1, h8M]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, h6N, (HB.hB_of_core h.cr h.q1 h.r1).2, h8N⟩
   · rw [F.inner_sub, F.zero 0 0 (by decide)]; linarith [F.neg 0 5 (by decide)]
   · rw [F.inner_sub, F.zero 1 0 (by decide)]; linarith [F.neg 1 5 (by decide)]
@@ -94,7 +95,7 @@ theorem facRowsP (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t) (hd : 1 <
               (if patPP k then ⟪F.N k, e⟫ else -⟪F.N k, e⟫) := by
   obtain ⟨n0, n1, n2, m2, n3, m3, n4, n6, n7, n8⟩ := facN F h
   have f5 := F.neg 5 0 (by decide)
-  have n5 : ⟪F.N 5, x 5 - x 0⟫ < 0 := by rw [n5N]; nlinarith
+  have n5 : ⟪F.N 5, x 5 - x 0⟫ < 0 := by rw [n5N]; nlinarith only [hd, f5]
   intro k
   fin_cases k <;> simp [patPP] <;>
     first
@@ -115,10 +116,10 @@ theorem facRowsQ (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t) (hd : obl
   have n5 : 0 < ⟪F.N 5, x 5 - x 0⟫ ∨ (⟪F.N 5, x 5 - x 0⟫ = 0 ∧ 0 < ⟪F.N 5, x 4 - x 0⟫) := by
     rw [n5N, n5M]
     rcases hd.lt_or_eq with hd | hd
-    · left; nlinarith
+    · left; nlinarith only [f5, hd]
     · right; constructor
       · rw [hd]; ring
-      · nlinarith
+      · nlinarith only [f5, ha]
   intro k
   fin_cases k <;> simp [pat125046] <;>
     first
@@ -437,7 +438,7 @@ theorem c_gt_alpha {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) : 1 - o
   have hn := n_eq (x := x) F
   have hnm : 0 < nF x - mF x := by rw [hn]; linarith
   by_contra hcon; push Not at hcon
-  nlinarith [mul_pos hnm hb, mul_nonneg hm.le (sub_nonneg.2 hcon)]
+  linarith only [mul_pos hnm hb, mul_nonneg hm.le (sub_nonneg.2 hcon), hnb, hnm, hb, hm, hcon]
 
 private theorem sw13 (Y N M : ℝ³) : det3 Y N M = -det3 M N Y := by
   simp only [det3_expand]; ring
@@ -467,7 +468,8 @@ private theorem delta_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) 
     linear_combination oblX6 x 4 * E5 - oblX6 x 5 * E4
   have hW : 0 < (1 - oblX0 x 4) * oblX6 x 5 - (1 - oblX0 x 5) * oblX6 x 4 := h.W
   by_contra hc; push Not at hc
-  nlinarith [mul_nonneg_of_nonpos_of_nonpos (P4c.nB_neg h).le hc, mul_pos hκ hW]
+  linarith only [mul_nonneg_of_nonpos_of_nonpos (P4c.nB_neg h).le hc, mul_pos hκ hW, key, hc, hκ,
+    hW]
 
 private theorem Kval (F : S0xFac 9 s0x_S24 x) :
     det3 (x 4 - x 0) (x 5 - x 0) (x 0 - x 1) =
@@ -504,9 +506,10 @@ private theorem phi3 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (h : PW x F s t) (hM :
     linear_combination det24 x * ps
   refine ⟨fun hu => ?_, fun hu => ?_, fun hu => ?_⟩
   · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.2 hc) hA.le, mul_pos (mul_pos (neg_pos.2 hu) hΔ) hD2]
+    linarith only [mul_nonneg (neg_nonneg.2 hc) hA.le, mul_pos (mul_pos (neg_pos.2 hu) hΔ) hD2,
+      key, hc, hA, hu, hΔ, hD2]
   · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hc hA.le, mul_pos (mul_pos hu hΔ) hD2]
+    linarith only [mul_nonneg hc hA.le, mul_pos (mul_pos hu hΔ) hD2, key, hc, hA, hu, hΔ, hD2]
   · have k2 : det3 (x 4 - x 0) (x 5 - x 0) u * det24 x * ⟪F.N 3, x 0 - x 1⟫ = 0 := by
       rw [key, hu]; ring
     rcases mul_eq_zero.1 k2 with h1 | h1
@@ -553,16 +556,18 @@ theorem det_A (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
     rw [← hpw] at hs7
     have h1 : oblX2 x 4 + oblX6 x 4 - 1 < oblX0 x 4 * omega3 x :=
       lt_of_mul_lt_mul_left (by linarith : oblX0 x 3 * (oblX2 x 4 + oblX6 x 4 - 1) < oblX0 x 3 * (oblX0 x 4 * omega3 x)) hp.le
-    nlinarith [mul_pos hd1 (sub_pos.2 h1), mul_pos ha (show 0 < oblX2 x 5 + oblX6 x 5 - (oblX0 x 5 - 1) * omega3 x by linarith)]
+    linarith only [mul_pos hd1 (sub_pos.2 h1),
+      mul_pos ha (show 0 < oblX2 x 5 + oblX6 x 5 - (oblX0 x 5 - 1) * omega3 x by linarith),
+      hco, hd1, h1, ha]
   refine ⟨det24 x, ?_, ?_, ?_, ?_⟩
   · -- g0
-    exact lex2 (Or.inr ⟨(by rw [D3 F 5 0 6 2 5 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring), rowpos hD2 (show (0:ℝ) < ((oblX2 x 4)+(oblX6 x 4))*((oblX0 x 5)-1) + (1-(oblX0 x 4))*((oblX2 x 5)+(oblX6 x 5)) from by nlinarith [mul_pos (add_pos hb hc) hd1, mul_pos hα' (add_pos he hf)]) (by rw [D3 F 5 0 6 2 4 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring)⟩)
+    exact lex2 (Or.inr ⟨(by rw [D3 F 5 0 6 2 5 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring), rowpos hD2 (show (0:ℝ) < ((oblX2 x 4)+(oblX6 x 4))*((oblX0 x 5)-1) + (1-(oblX0 x 4))*((oblX2 x 5)+(oblX6 x 5)) from by linarith only [mul_pos (add_pos hb hc) hd1, mul_pos hα' (add_pos he hf), hb, hc, hd1, hα', he, hf]) (by rw [D3 F 5 0 6 2 4 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring)⟩)
   · -- g1
     exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < ((oblX2 x 5)+(oblX6 x 5)) + (oblX0 x 5) - 1 from by linarith) (by rw [D3 F 2 5 6 2 5 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring)))
   · -- g3
     exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < ((oblX2 x 5)+(oblX6 x 5))*(oblX0 x 4) - ((oblX0 x 5)-1)*((oblX2 x 4)+(oblX6 x 4)-1) from by linarith [A4]) (by rw [D3 F 4 6 6 2 5 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring)))
   · -- g4
-    exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < (1-(oblX0 x 4))*((oblX2 x 5)+(oblX6 x 5)) + ((oblX0 x 5)-1)*((oblX2 x 4)+(oblX6 x 4)) from by nlinarith [mul_pos (add_pos hb hc) hd1, mul_pos hα' (add_pos he hf)]) (by rw [D3 F 0 4 6 2 5 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring)))
+    exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < (1-(oblX0 x 4))*((oblX2 x 5)+(oblX6 x 5)) + ((oblX0 x 5)-1)*((oblX2 x 4)+(oblX6 x 4)) from by linarith only [mul_pos (add_pos hb hc) hd1, mul_pos hα' (add_pos he hf), hb, hc, hd1, hα', he, hf]) (by rw [D3 F 0 4 6 2 5 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring)))
 
 private theorem det_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
     (hd : oblX0 x 5 ≤ 1) (e : ℝ³) :
@@ -580,10 +585,11 @@ private theorem det_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
   have hcα := c_gt_alpha h
   have B4 : 0 < oblX0 x 4 * oblX6 x 5 - (1 - oblX0 x 5) * (1 - oblX6 x 4) := by
     rcases le_or_gt 1 (oblX6 x 4) with h1 | h1
-    · nlinarith [mul_nonneg hβ (sub_nonneg.2 h1), mul_pos ha hf]
+    · linarith only [mul_nonneg hβ (sub_nonneg.2 h1), mul_pos ha hf, hβ, h1, ha, hf]
     · have h2 : 0 < oblX0 x 4 * oblX6 x 5 - (1 - oblX0 x 5) * (1 - oblX6 x 4) ∨ True := Or.inr trivial
       by_contra hneg; push Not at hneg
-      nlinarith [mul_pos hW (sub_pos.2 h1), mul_pos (sub_pos.2 hcα) hf, mul_nonneg hc.le (neg_nonneg.2 hneg)]
+      linarith only [mul_pos hW (sub_pos.2 h1), mul_pos (sub_pos.2 hcα) hf,
+        mul_nonneg hc.le (neg_nonneg.2 hneg), hW, h1, hcα, hf, hc, hneg]
   refine ⟨det24 x, ?_, ?_, ?_, ?_, ?_⟩
   · -- g1
     exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < (oblX6 x 5) from hf) (by rw [D3 F 5 2 2 1 5 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9]; ring)))
@@ -608,9 +614,9 @@ private theorem det_C (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
   have hneg : x 0 - x 4 = -(x 4 - x 0) := by abel
   refine ⟨-(det24 x), ?_, ?_, ?_, ?_⟩
   · refine lex2 (Or.inr ⟨by rw [d3z]; ring, ?_⟩)
-    rw [sw13]; have := (ph (x 2 - x 5)).1 p1; nlinarith
+    rw [sw13]; have := (ph (x 2 - x 5)).1 p1; linarith only [this]
   · refine lex2 (Or.inr ⟨by rw [d3z]; ring, ?_⟩)
-    rw [sw13]; have := (ph (x 6 - x 2)).2.1 p2; nlinarith
+    rw [sw13]; have := (ph (x 6 - x 2)).2.1 p2; linarith only [this]
   · refine lex2 (Or.inr ⟨by rw [d3z]; ring, ?_⟩)
     rw [sw13]; have := (ph (x 4 - x 6)).2.1 p3; nlinarith
   · refine Or.inr ⟨by rw [d3z]; ring, Or.inr ⟨?_, ?_⟩⟩
@@ -628,7 +634,7 @@ private theorem det_D (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
     intro Y; rw [hn0, negM, sw13]; ring
   refine ⟨-(det24 x), ?_, ?_, ?_, ?_, ?_⟩
   · refine lex2 (Or.inr ⟨by rw [hn0, d3zD]; ring, ?_⟩)
-    rw [vD]; have := (ph (x 2 - x 1)).1 p5; nlinarith
+    rw [vD]; have := (ph (x 2 - x 1)).1 p5; linarith only [this]
   · refine lex2 (Or.inr ⟨by rw [hn0, d3zD]; ring, ?_⟩)
     rw [vD]; have := (ph (x 5 - x 2)).2.1 p6; nlinarith
   · refine Or.inr ⟨by rw [hn0, d3zD]; ring, Or.inr ⟨?_, ?_⟩⟩

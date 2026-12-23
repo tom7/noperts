@@ -161,7 +161,7 @@ private lemma iv_S2 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) : (1-S
 private lemma iv_S3 (h : ¬ (0 < (S.hm*(1-S.sm*S.tp)-S.km*(1-S.tm)+S.hp*S.sm*(1-S.tm)) ∧ 0 < (S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km))) : 0 < (S.hm-(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km)) ∧ S.sm * S.hp < S.km := by
   have tm1 := S.tm1; have tp0 := S.tp_pos; have tm0 := S.tm_pos; have sm0 := S.sm_pos
   have hm0 := S.hm_pos; have hp0 := S.hp_pos; have sm1 := S.sm1
-  have hsmtp : S.sm * S.tp < 1 := by nlinarith [S.sm_lt, S.tp_lt]
+  have hsmtp : S.sm * S.tp < 1 := by nlinarith only [S.sm_lt, S.tp_lt, tp0, sm1]
   by_cases hD : (S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km) ≤ 0
   · refine ⟨by linarith, ?_⟩
     have e : S.tm * (S.km - S.sm*S.hp) = -(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km) + S.sm*S.hm*S.tp := by ring
@@ -184,7 +184,7 @@ private lemma iv_S3 (h : ¬ (0 < (S.hm*(1-S.sm*S.tp)-S.km*(1-S.tm)+S.hp*S.sm*(1-
     have : 0 < S.tm * (S.hm*(1-S.sm*S.tp)-S.km*(1-S.tm)+S.hp*S.sm*(1-S.tm)) := by
       rw [e1]
       have := mul_le_mul_of_nonneg_left hD2 tm1.le
-      nlinarith [mul_pos hm0 (sub_pos.2 hsmtp)]
+      linarith only [mul_pos hm0 (sub_pos.2 hsmtp), this, hm0, hsmtp]
     have := mul_nonpos_of_nonneg_of_nonpos tm0.le hA
     linarith
 
@@ -204,7 +204,7 @@ private lemma iv_S5 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) (hk : 
   have h1 : 0 ≤ -(S.tm * (S.tp*(S.kp*S.sm+S.km*S.sp)-S.sp*S.hp)) := by
     have := mul_nonpos_of_nonneg_of_nonpos S.tm_pos.le hB; linarith
   have h2 : 0 < S.tp*S.sp*(S.hm-(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km)) := by have := S.tp_pos; have := S.sp_pos; positivity
-  have h3 : 0 < (S.hm*S.tp+S.hp*S.tm) * (S.sp - S.tp*S.sm) := by nlinarith
+  have h3 : 0 < (S.hm*S.tp+S.hp*S.tm) * (S.sp - S.tp*S.sm) := by linarith only [e, h1, h2]
   have := pos_of_mul_pos_right h3 S.W_pos.le
   linarith
 
@@ -213,27 +213,27 @@ private lemma iv_S6 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) (hk : 
   have tm1 := S.tm1; have tp0 := S.tp_pos; have tm0 := S.tm_pos; have sm0 := S.sm_pos
   have hm0 := S.hm_pos; have hp0 := S.hp_pos; have sm1 := S.sm1; have sp0 := S.sp_pos
   have sp1 := S.sp1
-  have hsmtp : S.sm * S.tp < 1 := by nlinarith [S.sm_lt, S.tp_lt]
+  have hsmtp : S.sm * S.tp < 1 := by nlinarith only [S.sm_lt, S.tp_lt, tp0, sm1]
   have s5 := S.iv_S5 hV hk hB
   -- I1: tm A06 = (1-tm) D06 + hm (tm - sm tp), with D06 = hm - kap
   have i1 : S.hm*(1-S.sm*S.tp) ≤ (1-S.tm) * (S.hm-(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km)) := by
     have e1 : S.tm * (S.hm*(1-S.sm*S.tp)-S.km*(1-S.tm)+S.hp*S.sm*(1-S.tm)) = (1-S.tm) * (S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km) + S.hm * (S.tm - S.sm*S.tp) := by ring
     have := mul_nonpos_of_nonneg_of_nonpos tm0.le hA
-    nlinarith
+    linarith only [this]
   -- V3
   have e3 : S.tm * (S.tp*(S.kp*S.sm+S.km*S.sp)-S.sp*S.hp) = (S.hm*S.tp+S.hp*S.tm) * (S.tp*S.sm - S.sp) + S.tp*S.sp*(S.hm-(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km)) := by linear_combination (-S.sm*S.tp) * hV
   have v3 : S.tp*S.sp*(S.hm-(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km)) ≤ (S.hm*S.tp+S.hp*S.tm) * (S.sp - S.tp*S.sm) := by
-    have := mul_nonpos_of_nonneg_of_nonpos tm0.le hB; nlinarith
+    have := mul_nonpos_of_nonneg_of_nonpos tm0.le hB; linarith only [e3, this]
   -- hm sp tp (1 - sm tp) <= (1-tm) W (sp - tp sm)
   have k1 : S.hm*S.sp*S.tp*(1-S.sm*S.tp) ≤ (1-S.tm) * ((S.hm*S.tp+S.hp*S.tm) * (S.sp - S.tp*S.sm)) := by
     have a := mul_le_mul_of_nonneg_left i1 (mul_pos sp0 tp0).le
     have b := mul_le_mul_of_nonneg_left v3 tm1.le
-    nlinarith
+    linarith only [a, b]
   have k2 : (1-S.tm) * ((S.hm*S.tp+S.hp*S.tm) * (S.sp - S.tp*S.sm)) < (1-S.tm) * (S.hm*S.tp+S.hp*S.tm) * (1-S.sm*S.tp) := by
     have : 0 < (1-S.tm) * (S.hm*S.tp+S.hp*S.tm) * (1 - S.sp) := mul_pos (mul_pos tm1 S.W_pos) sp1
-    nlinarith
+    linarith only [this]
   have k3 : S.sp*S.tp*S.hm < (1-S.tm)*(S.hm*S.tp+S.hp*S.tm) := by
-    have h4 : S.sp*S.tp*S.hm * (1-S.sm*S.tp) < (1-S.tm)*(S.hm*S.tp+S.hp*S.tm) * (1-S.sm*S.tp) := by nlinarith
+    have h4 : S.sp*S.tp*S.hm * (1-S.sm*S.tp) < (1-S.tm)*(S.hm*S.tp+S.hp*S.tm) * (1-S.sm*S.tp) := by linarith only [k1, k2]
     exact lt_of_mul_lt_mul_right h4 (sub_pos.2 hsmtp).le
   -- V4
   have e4 : S.tm * (S.sp*(S.hm-S.km*(1-S.tm))-S.kp*S.sm*(1-S.tm)) = S.tm*S.sp*(S.hm*(1-S.sm*S.tp)-S.km*(1-S.tm)+S.hp*S.sm*(1-S.tm)) - S.sm*((1-S.tm)*(S.hm*S.tp+S.hp*S.tm) - S.sp*S.tp*S.hm) := by
@@ -351,17 +351,17 @@ private theorem iv_C5 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTy
   have z5 : F.dep ⟨-F.S.tp, 1, -F.S.hp⟩ 5 = 0 := Frame20.dep_5 F _
   have z2 : F.dep ⟨-F.S.tp, 1, -F.S.hp⟩ 2 = (F.a22 - F.a12*F.S.tp)*F.S.sp - F.gg*F.S.hp*F.S.kp := by rw [Frame20.dep_2]; ring
   have hT : 0 < F.a11*F.S.tp - F.a12 := by
-    have h1 : 0 < (1-F.S.tp) * (F.a11*F.S.tp - F.a12) := by nlinarith [mul_pos hg (pow_pos hp0 2)]
+    have h1 : 0 < (1-F.S.tp) * (F.a11*F.S.tp - F.a12) := by linarith only [mul_pos hg (pow_pos hp0 2), hL, hg, hp0]
     exact pos_of_mul_pos_right h1 tp1.le
   have hY : 0 < F.a22 - F.a12*F.S.tp := by linarith [mul_pos ha tp1]
   refine Minimality.H20S.robUni5_d ?_ ?_ ?_
   · show F.dep _ 1 < F.dep _ 3
-    rw [z1, z3]; nlinarith [mul_pos hT tm1, mul_pos hg (mul_pos hp0 hm0)]
+    rw [z1, z3]; linarith only [mul_pos hT tm1, mul_pos hg (mul_pos hp0 hm0), hT, tm1, hg, hp0, hm0]
   · show F.dep _ 3 < F.dep _ 5
     rw [z3, z5]
     have e : (1-F.S.tp) * (-(F.a11*F.S.tp - F.a12)*F.S.tm + F.gg*F.S.hp*F.S.hm) = -F.gg*F.S.hp*(F.S.hp*F.S.tm-F.S.hm*(1-F.S.tp)) - F.S.tm*((1-F.S.tp)*(F.a11*F.S.tp-F.a12)-F.gg*F.S.hp^2) := by ring
     have h1 : (1-F.S.tp) * (-(F.a11*F.S.tp - F.a12)*F.S.tm + F.gg*F.S.hp*F.S.hm) < 0 := by
-      rw [e]; nlinarith [mul_pos hg hp0, mul_pos (mul_pos hg hp0) A1, mul_nonneg F.S.tm_pos.le hL]
+      rw [e]; linarith only [mul_pos hg hp0, mul_pos (mul_pos hg hp0) A1, mul_nonneg F.S.tm_pos.le hL, hg, hp0, A1, hL]
     exact neg_of_mul_neg_right h1 tp1.le
   · show F.dep _ 0 < F.dep _ 2
     rw [z0, z2]
@@ -399,7 +399,7 @@ private theorem iv_C2 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTy
   · rintro ⟨a, b, c, d⟩
     have b' : F.dep ⟨0, 1 - F.S.sm, F.S.km⟩ 1 ≤ F.dep ⟨0, 1 - F.S.sm, F.S.km⟩ 4 := b
     rw [z1, z4] at b'
-    nlinarith
+    linarith only [hL, b']
   · rintro ⟨a, b, c, d⟩
     have b' : F.dep ⟨0, 1 - F.S.sm, F.S.km⟩ 0 ≤ F.dep ⟨0, 1 - F.S.sm, F.S.km⟩ 5 := b
     rw [z0, z5] at b'
@@ -460,7 +460,7 @@ private theorem iv_C6 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTy
   rw [e1]
   set T := F.a22*F.S.sm - F.a12 with hT
   have hT0 : 0 < T := by
-    have h1 : 0 < (1-F.S.sm) * T := by nlinarith [mul_pos hg (pow_pos km0 2)]
+    have h1 : 0 < (1-F.S.sm) * T := by linarith only [mul_pos hg (pow_pos km0 2), hL, hg, km0]
     exact pos_of_mul_pos_right h1 sm1.le
   have hY : 0 < F.a11 - F.a12*F.S.sm := by linarith [mul_pos ha sm1]
   have z2 : F.dep ⟨1, -F.S.sm, F.S.km⟩ 2 = -T*F.S.sp + F.gg*F.S.km*F.S.kp := by rw [Frame20.dep_2, hT]; ring
@@ -470,12 +470,12 @@ private theorem iv_C6 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTy
   have z6 : F.dep ⟨1, -F.S.sm, F.S.km⟩ 6 = -T := by rw [Frame20.dep_6, hT]; ring
   refine Minimality.H20S.robUni5_g ?_ ?_ ?_
   · show F.dep _ 6 < F.dep _ 2
-    rw [z6, z2]; nlinarith [mul_pos hT0 sp1, mul_pos hg (mul_pos km0 kp0)]
+    rw [z6, z2]; linarith only [mul_pos hT0 sp1, mul_pos hg (mul_pos km0 kp0), hT0, sp1, hg, km0, kp0]
   · show F.dep _ 2 < F.dep _ 5
     rw [z2, z5]
     have e : (1-F.S.sm) * (-T*F.S.sp + F.gg*F.S.km*F.S.kp) = -F.gg*F.S.km*(F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) - F.S.sp*((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2) := by rw [hT]; ring
     have h1 : (1-F.S.sm) * (-T*F.S.sp + F.gg*F.S.km*F.S.kp) < 0 := by
-      rw [e]; nlinarith [mul_pos (mul_pos hg km0) hA, mul_nonneg sp0.le hL]
+      rw [e]; linarith only [mul_pos (mul_pos hg km0) hA, mul_nonneg sp0.le hL, hg, km0, hA, sp0, hL]
     exact neg_of_mul_neg_right h1 sm1.le
   · show F.dep _ 4 < F.dep _ 3
     rw [z4, z3]
@@ -525,11 +525,11 @@ private theorem iv_C7 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTy
     rw [z1, z4]
     have e : (1-F.S.sm) * (F.a22*F.S.sp*F.S.sm - F.gg*F.S.km*F.S.kp - F.a12*F.S.sp) = F.S.sp*((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2) + F.gg*F.S.km*(F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) := by ring
     have h1 : 0 < (1-F.S.sm) * (F.a22*F.S.sp*F.S.sm - F.gg*F.S.km*F.S.kp - F.a12*F.S.sp) := by
-      rw [e]; nlinarith [mul_nonneg sp0.le hL, mul_pos (mul_pos hg km0) hA]
+      rw [e]; linarith only [mul_nonneg sp0.le hL, mul_pos (mul_pos hg km0) hA, sp0, hL, hg, km0, hA]
     have := pos_of_mul_pos_right h1 sm1.le
     linarith
   · show F.dep _ 4 < F.dep _ 6
-    rw [z4, z6]; nlinarith [mul_pos (mul_pos (lt_of_lt_of_le ha h22) sp0) sm1, mul_pos hg (mul_pos km0 kp0)]
+    rw [z4, z6]; linarith only [mul_pos (mul_pos (lt_of_lt_of_le ha h22) sp0) sm1, mul_pos hg (mul_pos km0 kp0), ha, h22, sp0, sm1, hg, km0, kp0]
   · show F.dep _ 0 < F.dep _ 2
     rw [z0, z2]
     have e : F.S.sm*(1-F.S.sm) * ((F.a22*F.S.sp^2 + F.gg*F.S.kp^2) - (F.a12*F.S.sp*F.S.tp + F.gg*F.S.hp*F.S.kp))
@@ -563,11 +563,11 @@ private theorem iv_C8 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTy
   · rintro ⟨a, b, c, d⟩
     have c' : F.dep ⟨-1, 1, 0⟩ 5 ≤ F.dep ⟨-1, 1, 0⟩ 0 := c
     rw [z5, z0] at c'
-    nlinarith [mul_pos (sub_pos.2 h11) tp0]
+    linarith only [mul_pos (sub_pos.2 h11) tp0, c', h11, tp0]
   · rintro ⟨a, b, c, d⟩
     have a' : F.dep ⟨-1, 1, 0⟩ 0 ≤ F.dep ⟨-1, 1, 0⟩ 1 := a
     rw [z0, z1] at a'
-    nlinarith [mul_pos (sub_pos.2 h11) tp1]
+    linarith only [mul_pos (sub_pos.2 h11) tp1, a', h11, tp1]
 
 /-- C9: `s25:0162`, needs `A2 < 0`, `a12 < a22`, `Phi >= 0`. -/
 private theorem iv_C9 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
@@ -593,7 +593,7 @@ private theorem iv_C9 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTy
   have hPsi : 0 < (F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) := by
     have e : (1-F.S.sm) * (F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) = F.S.sp * (F.gg*F.S.hm*F.S.km-F.a12*F.S.tm*(1-F.S.sm)) - F.gg*F.S.hm*(F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) := by ring
     have h1 : 0 < (1-F.S.sm) * (F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) := by
-      rw [e]; nlinarith [mul_nonneg sp0.le hP, mul_pos (mul_pos hg hm0) (neg_pos.2 hA)]
+      rw [e]; linarith only [mul_nonneg sp0.le hP, mul_pos (mul_pos hg hm0) (neg_pos.2 hA), sp0, hP, hg, hm0, hA]
     exact pos_of_mul_pos_right h1 sm1.le
   have z0 : F.dep ⟨0, F.S.sp, F.S.kp⟩ 0 = F.a12*F.S.sp*F.S.tp + F.gg*F.S.hp*F.S.kp := by rw [Frame20.dep_0]; ring
   have z1 : F.dep ⟨0, F.S.sp, F.S.kp⟩ 1 = F.a12*F.S.sp := by rw [Frame20.dep_1]; ring
@@ -614,11 +614,11 @@ private theorem iv_C9 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTy
       have := mul_nonneg sp1.le (sub_nonneg.2 c')
       positivity
     have h2 : 0 < (1-F.S.sp)*F.S.tp*(F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) := by positivity
-    linarith
+    linarith only [key, h1, h2]
   · rintro ⟨a, b, c, d⟩
     have c' : F.dep ⟨0, F.S.sp, F.S.kp⟩ 6 ≤ F.dep ⟨0, F.S.sp, F.S.kp⟩ 1 := c
     rw [z6, z1] at c'
-    nlinarith [mul_pos (sub_pos.2 h22) sp0]
+    linarith only [mul_pos (sub_pos.2 h22) sp0, c', h22, sp0]
 
 end IVT
 end Minimality.CaseC20
@@ -796,7 +796,7 @@ private theorem iv_C7p (hx : Function.Injective x) (hR : RealizesFaces x (sevenT
       have := pos_of_mul_pos_right h1 hm0.le
       linarith
     · show F.dep _ 4 < F.dep _ 6
-      rw [z4, z6]; nlinarith [mul_pos (mul_pos (lt_of_lt_of_le ha h22) sp0) sm1, mul_pos hg (mul_pos km0 kp0)]
+      rw [z4, z6]; linarith only [mul_pos (mul_pos (lt_of_lt_of_le ha h22) sp0) sm1, mul_pos hg (mul_pos km0 kp0), ha, h22, sp0, sm1, hg, km0, kp0]
     · show ¬ (F.dep _ 2 ≤ F.dep _ 0 ∧ F.dep _ 2 ≤ F.dep _ 6)
       rintro ⟨c', d'⟩
       rw [z2, z0] at c'
@@ -810,7 +810,7 @@ private theorem iv_C7p (hx : Function.Injective x) (hR : RealizesFaces x (sevenT
           (1-F.S.sp) * ((F.a12*F.S.sp*F.S.tp + F.gg*F.S.hp*F.S.kp) - (F.a22*F.S.sp^2 + F.gg*F.S.kp^2))) := by positivity
       have hPsi : (F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) = 0 := by
         have h2 : 0 ≤ (1-F.S.sp)*F.S.tp*(F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) := by positivity
-        have h3 : (1-F.S.sp)*F.S.tp*(F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) ≤ 0 := by linarith
+        have h3 : (1-F.S.sp)*F.S.tp*(F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) ≤ 0 := by linarith only [key, h1]
         have h4 : (1-F.S.sp)*F.S.tp*(F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) = 0 := le_antisymm h3 h2
         rcases mul_eq_zero.1 h4 with h | h
         · exact absurd h (mul_pos sp1 tp0).ne'
@@ -825,7 +825,7 @@ private theorem iv_C7p (hx : Function.Injective x) (hR : RealizesFaces x (sevenT
           rcases mul_eq_zero.1 h5 with h | h
           · exact absurd h tm0.ne'
           · exact h
-        have h7 : F.S.sp * (F.a22*F.S.sp - (F.a22*F.S.sp^2 + F.gg*F.S.kp^2)) = 0 := by linarith
+        have h7 : F.S.sp * (F.a22*F.S.sp - (F.a22*F.S.sp^2 + F.gg*F.S.kp^2)) = 0 := by linarith only [q1, q2, h6]
         rcases mul_eq_zero.1 h7 with h | h
         · exact absurd h sp0.ne'
         · exact h
@@ -841,7 +841,7 @@ private theorem iv_C7p (hx : Function.Injective x) (hR : RealizesFaces x (sevenT
         linear_combination (F.S.sp*F.S.sm) * E4 - F.S.km * E1
       have E6 : F.dep ⟨0, F.S.sp, F.S.kp⟩ 4 - F.dep ⟨0, F.S.sp, F.S.kp⟩ 1 < 0 := by
         have : F.S.hm * (F.dep ⟨0, F.S.sp, F.S.kp⟩ 4 - F.dep ⟨0, F.S.sp, F.S.kp⟩ 1) < 0 := by
-          rw [E5]; have := mul_pos (mul_pos ha sp0) hK; linarith
+          rw [E5]; have := mul_pos (mul_pos ha sp0) hK; linarith only [this]
         exact neg_of_mul_neg_right this hm0.le
       rw [z4, z1] at E6
       have E7 : (1-F.S.sm) * (F.a22*F.S.sp*F.S.sm - F.gg*F.S.km*F.S.kp - F.a12*F.S.sp) = F.S.sp*((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2) + F.gg*F.S.km*(F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) := by ring
@@ -898,7 +898,7 @@ private theorem iv_C2p (hx : Function.Injective x) (hR : RealizesFaces x (sevenT
       have h1 : 0 < F.S.hm * ((F.a12*F.S.sp*F.S.tp + F.gg*F.S.hp*F.S.kp) - F.a12*F.S.sp) := by
         rw [e]; have := mul_nonneg hp0.le Psi0; have := mul_pos (mul_pos ha sp0) A1; linarith
       have := pos_of_mul_pos_right h1 hm0.le
-      linarith
+      linarith only [this]
     · show F.dep _ 4 < F.dep _ 1
       rw [z4, z1]
       have e : (1-F.S.sm) * (F.a22*F.S.sp*F.S.sm - F.gg*F.S.km*F.S.kp - F.a12*F.S.sp) = F.S.sp*((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2) + F.gg*F.S.km*(F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) := by ring

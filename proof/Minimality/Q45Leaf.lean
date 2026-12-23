@@ -99,13 +99,13 @@ private theorem linearIndependent_cap_edges {x : Fin 7 → ℝ³} (F : S0xFac 9 
   simp only [inner_add_right, real_inner_smul_right, z0_0, z0_2, n0_6, mul_zero, add_zero, zero_add] at hN0
   have c0_eq : c 0 = 0 := by
     have neg5 := F.neg 5 0 (by decide)
-    nlinarith [hN5, neg5]
+    nlinarith only [hN5, neg5]
   have c1_eq : c 1 = 0 := by
     have neg1 := F.neg 1 2 (by decide)
-    nlinarith [hN1, neg1]
+    nlinarith only [hN1, neg1]
   have c2_eq : c 2 = 0 := by
     have neg0 := F.neg 0 6 (by decide)
-    nlinarith [hN0, neg0]
+    nlinarith only [hN0, neg0]
   intro i
   fin_cases i
   · exact c0_eq
@@ -446,7 +446,7 @@ theorem q45_B1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have h_om_ne := omega_ne_zero F
   have h_om_sq : 0 < Ω ^ 2 := sq_pos_of_ne_zero h_om_ne
   have h_rho_om : ρ * Ω < 0 := by
-    nlinarith [h_rim_orient, hN5_pos]
+    nlinarith only [h_rim_orient, hN5_pos, hs0, hs1]
   have h_om_det4 := omega_mul_det3_0246_pos_unconditional F
   have hkap := kappa_rim6402 x
   have h_om_kap : Ω * det3 (p_quad 2 - p_quad 0) (p_quad 3 - p_quad 1) (p_quad 0 - p_quad 1) < 0 := by
@@ -616,7 +616,7 @@ private lemma eventually_Bs1_middle_bounds (t : ℝ) (ht : 0 < t) :
     have hgt1 : 1 < 1 + ε * t := by linarith [mul_pos he ht]
     have hinv_lt1 : 1 / (1 + ε * t) < 1 := (div_lt_one hd).mpr hgt1
     have hinv_pos : 0 < 1 / (1 + ε * t) := div_pos (by norm_num) hd
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨by linarith only [hinv_lt1, hinv_pos], by linarith only [hinv_lt1, hinv_pos]⟩
   have h2 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < 1 - ε / (1 + ε * t) ∧ 1 - ε / (1 + ε * t) < 1 := by
     have hc_sub : ContinuousAt (fun ε : ℝ => 1 - ε / (1 + ε * t)) 0 := by
       exact ContinuousAt.sub continuousAt_const (ContinuousAt.div continuousAt_id hcD (by norm_num [hD0]))
@@ -792,7 +792,7 @@ theorem q45_Bs1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have h_om_ne := omega_ne_zero F
   have h_om_sq : 0 < Ω ^ 2 := sq_pos_of_ne_zero h_om_ne
   have h_rho_om : ρ * Ω < 0 := by
-    nlinarith [h_rim_orient, hN5_pos]
+    nlinarith only [h_rim_orient, hN5_pos]
   have h_om_det3 := omega_mul_det3_0236_pos_unconditional F
   have hkap := kappa_rim6302 x
   have h_om_kap : Ω * det3 (p_quad 2 - p_quad 0) (p_quad 3 - p_quad 1) (p_quad 0 - p_quad 1) < 0 := by
@@ -1116,7 +1116,7 @@ theorem q45_B2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     have hd_sub : (x 3).ofLp j - (x 4).ofLp j = (s - 1) * ((x 4).ofLp j - (x 0).ofLp j) + t * ((x 5).ofLp j - (x 0).ofLp j) := by
       have hdj := congr_arg (fun (v : Euc(3)) => v.ofLp j) hdecomp
       simp only [PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at hdj
-      linarith
+      linarith only [hdj]
     simp only [PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, PiLp.neg_apply]
     rw [hd_sub]
     ring
@@ -1136,7 +1136,7 @@ theorem q45_B2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have h_om_ne := omega_ne_zero F
   have h_om_sq : 0 < Ω ^ 2 := sq_pos_of_ne_zero h_om_ne
   have h_rho_om : ρ * Ω < 0 := by
-    nlinarith [h_rim_orient, hN5_pos]
+    nlinarith only [h_rim_orient, hN5_pos]
   have h_om_det3 := omega_mul_det3_2356_pos_unconditional F
   have hkap := kappa_rim6352 x
   have h_om_kap : Ω * det3 (p_quad 2 - p_quad 0) (p_quad 3 - p_quad 1) (p_quad 0 - p_quad 1) < 0 := by
@@ -1452,7 +1452,7 @@ theorem q45_C1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have h_om_ne := omega_ne_zero F
   have h_om_sq : 0 < Ω ^ 2 := sq_pos_of_ne_zero h_om_ne
   have h_rho_om : ρ * Ω < 0 := by
-    nlinarith [h_rim_orient, hN5_pos]
+    nlinarith only [h_rim_orient, hN5_pos, ht, ht1]
   have h_om_det3 := omega_mul_det3_0256_pos_unconditional F
   have hkap := kappa_rim6052_canonical x
   have h_om_kap : 0 < Ω * det3 (p_quad 2 - p_quad 0) (p_quad 3 - p_quad 1) (p_quad 0 - p_quad 1) := by
@@ -1779,7 +1779,7 @@ theorem q45_Ct1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have h_om_ne := omega_ne_zero F
   have h_om_sq : 0 < Ω ^ 2 := sq_pos_of_ne_zero h_om_ne
   have h_rho_om : ρ * Ω < 0 := by
-    nlinarith [h_rim_orient, hN5_pos]
+    nlinarith only [h_rim_orient, hN5_pos]
   have h_om_det3 := omega_mul_det3_0236_pos_unconditional F
   have hkap := kappa_rim6032 x
   have h_om_kap : 0 < Ω * det3 (p_quad 2 - p_quad 0) (p_quad 3 - p_quad 1) (p_quad 0 - p_quad 1) := by
@@ -2106,7 +2106,7 @@ theorem q45_C2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have h_om_ne := omega_ne_zero F
   have h_om_sq : 0 < Ω ^ 2 := sq_pos_of_ne_zero h_om_ne
   have h_rho_om : ρ * Ω < 0 := by
-    nlinarith [h_rim_orient, hN5_pos]
+    nlinarith only [h_rim_orient, hN5_pos]
   have h_om_det3 := omega_mul_det3_2346_pos_unconditional F
   have hkap := kappa_rim6432 x
   have h_om_kap : 0 < Ω * det3 (p_quad 2 - p_quad 0) (p_quad 3 - p_quad 1) (p_quad 0 - p_quad 1) := by

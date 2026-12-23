@@ -98,14 +98,14 @@ theorem l1_n3_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (h4 : 0 ≤ ⟪F.N 4, V0
   have hg2 : -(1 + omega4 x) * (-F.f 3 (x 1)) < F.f 3 (x 2) := by
     have h1 : Yf x 4 1 * (F.f 3 (x 2) + (1 + omega4 x) * (-F.f 3 (x 1))) =
         -(Yf x 4 2 * F.f 3 (x 6)) := by
-      nlinarith [he, ho4]
+      nlinarith only [he, ho4, hk3]
     have h3 : 0 < Yf x 4 1 * (F.f 3 (x 2) + (1 + omega4 x) * (-F.f 3 (x 1))) := by
-      rw [h1]; nlinarith [mul_pos hc (neg_pos.mpr h6)]
+      rw [h1]; linarith only [mul_pos hc (neg_pos.mpr h6), hc, h6]
     have := (mul_pos_iff_of_pos_left ha).mp h3
     linarith
   rw [n3_v012_eq' F]
-  nlinarith [mul_pos hk3 hA, mul_nonneg hk3.le hAB, mul_pos hB (sub_pos.mpr hg2),
-    mul_nonneg hB.le hk3.le]
+  linarith only [mul_pos hk3 hA, mul_nonneg hk3.le hAB, mul_pos hB (sub_pos.mpr hg2),
+    mul_nonneg hB.le hk3.le, hk3, hAB, hB, hg2]
 
 /-! ### 2. Lemma L2 -/
 

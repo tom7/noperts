@@ -223,20 +223,21 @@ private theorem core_lt_AgeB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t
       · rw [litJa0 C ht]; exact mul_pos hDv hB
       · rw [litJa1 C ht]
         have : 0 < Dv x * (A + B - 1) :=
-          mul_pos hDv (by nlinarith [mul_pos (sub_pos.2 hs1) hB])
-        nlinarith
+          mul_pos hDv (by linarith only [mul_pos (sub_pos.2 hs1) hB, hk, hs1, hB])
+        linarith only [this]
     · refine ppJbFO ?_ ?_ ?_
       · rw [litJb0 C ht]; exact mul_pos hDv (by linarith)
-      · rw [litJb1 C ht]; nlinarith [mul_nonneg hDv.le (sub_nonneg.2 hba)]
+      · rw [litJb1 C ht]; linarith only [mul_nonneg hDv.le (sub_nonneg.2 hba), hDv, hba]
       · intro _
         rw [litJb_I2 C ht, litJb0 C ht]
-        nlinarith [mul_pos (mul_pos hDv hDv) (mul_pos hA0 (sub_pos.2 (lt_of_le_of_lt hba hA1)))]
+        linarith only [mul_pos (mul_pos hDv hDv) (mul_pos hA0 (sub_pos.2 (lt_of_le_of_lt hba hA1))),
+          hDv, hA0, hba, hA1]
     · refine ppJcFO ?_ ?_ ?_
       · rw [litJc0 C ht]; exact mul_pos hDv hA0
-      · rw [litJc1 C ht]; nlinarith [mul_nonneg hDv.le (sub_nonneg.2 hba)]
+      · rw [litJc1 C ht]; linarith only [mul_nonneg hDv.le (sub_nonneg.2 hba), hDv, hba]
       · intro _
         rw [litJc_I3 C ht, litJc0 C ht]
-        nlinarith [mul_pos (mul_pos hDv hDv) (mul_pos hA0 hA0)]
+        linarith only [mul_pos (mul_pos hDv hDv) (mul_pos hA0 hA0), hDv, hA0]
 
 private theorem core_lt_AltB' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1)
     (hs0 : 0 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -268,14 +269,14 @@ private theorem core_lt_AltB' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s 
       · rw [litJa0 C ht]; exact mul_pos hDv hB
       · rw [litJa1 C ht]
         have : 0 < Dv x * (A + B - 1) :=
-          mul_pos hDv (by nlinarith [mul_pos (sub_pos.2 hs1) hB])
-        nlinarith
+          mul_pos hDv (by linarith only [mul_pos (sub_pos.2 hs1) hB, hk, hs1, hB])
+        linarith only [this]
     · refine ppJP ?_ ?_
       · rw [litJP0 C ht]; exact mul_pos hDv (sub_pos.2 hA1)
-      · rw [litJP1 C ht]; nlinarith [mul_pos hDv (sub_pos.2 hba)]
+      · rw [litJP1 C ht]; linarith only [mul_pos hDv (sub_pos.2 hba), hDv, hba]
     · refine ppJQ ?_ ?_
       · rw [litJQ0 C ht]; exact mul_pos hDv hB
-      · rw [litJQ1 C ht]; nlinarith [mul_pos hDv (sub_pos.2 hba)]
+      · rw [litJQ1 C ht]; linarith only [mul_pos hDv (sub_pos.2 hba), hDv, hba]
 
 /-! ### (b) `s > 1`, `1 - A - sB ≤ 0` -/
 
@@ -306,7 +307,7 @@ private theorem core_gt' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : �
     exact mul_pos (mul_pos (mul_pos hs hB) (sub_pos.2 hs1)) hm
   have f65 : 0 < ⟪x 5 - x 6, x 3 - x 4⟫ := by rw [k56 C ht g13 g23 hAG]; exact g33
   have d0 : det3 (x 6 - x 3) (x 5 - x 3) (x 3 - x 4) < 0 := by
-    rw [lit43_d0 C ht]; nlinarith [mul_pos hDv (mul_pos hs hB)]
+    rw [lit43_d0 C ht]; linarith only [mul_pos hDv (mul_pos hs hB), hDv, hs, hB]
   have d2 : 0 ≤ det3 (x 6 - x 3) (x 2 - x 5) (x 3 - x 4) := by
     rw [lit43_d2 C ht]; exact mul_nonneg hDv.le (by linarith)
   have d2' : 0 < det3 (x 6 - x 3) (x 2 - x 5) (x 2 - x 3) := by

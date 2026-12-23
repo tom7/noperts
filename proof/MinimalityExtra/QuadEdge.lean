@@ -200,7 +200,7 @@ variable {a b m f c g : ℝ}
 theorem kA (S : QS a b m f c g) (h1 : f ≤ a) (h2 : f ≤ c) (h3 : g ≤ a) (h4 : g ≤ c) : False := by
   obtain ⟨al, be, ga, s, t, u, hal, hbe, hga, hsum, hs0, hs1, ht0, ht1, hu0, hu1, r1, r0, hab⟩ := S
   have := bip32 (p1 := al) (p2 := be) (p3 := ga) (q1 := 1 - s) (q2 := s) (x1 := a) (x2 := b) (x3 := c)
-    (y1 := f) (y2 := g) hal hbe hga (by linarith) hs0 (by linarith) r1 h1 h3 (by linarith) (by linarith) h2 h4
+    (y1 := f) (y2 := g) hal hbe hga (by linarith only [hs1, hsum, h1, hab, h3]) hs0 (by linarith only [hs1, hsum, h1, hab, h3]) r1 h1 h3 (by linarith only [hs1, hsum, h1, hab, h3]) (by linarith only [hs1, hsum, h1, hab, h3]) h2 h4
   obtain ⟨e1, -, e3, -⟩ := this
   linarith
 
@@ -209,7 +209,7 @@ theorem kE (S : QS a b m f c g) (h1 : a ≤ f) (h2 : b ≤ f) (h3 : c ≤ f) (h4
     (h6 : c ≤ g) : False := by
   obtain ⟨al, be, ga, s, t, u, hal, hbe, hga, hsum, hs0, hs1, ht0, ht1, hu0, hu1, r1, r0, hab⟩ := S
   have := bip23 (p1 := 1 - s) (p2 := s) (q1 := al) (q2 := be) (q3 := ga) (x1 := f) (x2 := g)
-    (y1 := a) (y2 := b) (y3 := c) (by linarith) hs0 hal hbe hga (by linarith) (by linarith) h1 h2 h3 h4 h5 h6
+    (y1 := a) (y2 := b) (y3 := c) (by linarith only [hs1, hsum, r1]) hs0 hal hbe hga (by linarith only [hs1, hsum, r1]) (by linarith only [hs1, hsum, r1]) h1 h2 h3 h4 h5 h6
   obtain ⟨e1, e2, -⟩ := this
   linarith
 
@@ -217,7 +217,7 @@ theorem kE (S : QS a b m f c g) (h1 : a ≤ f) (h2 : b ≤ f) (h3 : c ≤ f) (h4
 theorem kQ (S : QS a b m f c g) (h1 : a ≤ f) (h2 : m ≤ b) (h3 : m ≤ f) : False := by
   obtain ⟨al, be, ga, s, t, u, hal, hbe, hga, hsum, hs0, hs1, ht0, ht1, hu0, hu1, r1, r0, hab⟩ := S
   have := bip22 (p1 := 1 - u) (p2 := u) (q1 := 1 - t) (q2 := t) (x1 := b) (x2 := f) (y1 := a) (y2 := m)
-    (by linarith) hu0 (by linarith) ht0 (by linarith) (by linarith) hab.le h2 h1 h3
+    (by linarith only [hu1, ht1, r0]) hu0 (by linarith only [hu1, ht1, r0]) ht0 (by linarith only [hu1, ht1, r0]) (by linarith only [hu1, ht1, r0]) hab.le h2 h1 h3
   obtain ⟨e1, -⟩ := this
   linarith
 
@@ -230,8 +230,8 @@ theorem kB2 (S : QS a b m f c g) (h1 : a ≤ f) (h2 : c ≤ f) (h3 : m ≤ f) (h
   have := bip23 (p1 := (1 - u) * (1 - s) + be * u) (p2 := (1 - u) * s)
     (q1 := (1 - u) * al + be * (1 - t)) (q2 := (1 - u) * (1 - al - be)) (q3 := be * t)
     (x1 := f) (x2 := g) (y1 := a) (y2 := c) (y3 := m)
-    (by nlinarith [mul_pos hu' (sub_pos.2 hs1), mul_pos hbe hu0]) (mul_pos hu' hs0)
-    (by nlinarith [mul_pos hu' hal, mul_pos hbe (sub_pos.2 ht1)]) (mul_pos hu' hga) (mul_pos hbe ht0)
+    (by linarith only [mul_pos hu' (sub_pos.2 hs1), mul_pos hbe hu0, hu', hs1, hbe, hu0]) (mul_pos hu' hs0)
+    (by linarith only [mul_pos hu' hal, mul_pos hbe (sub_pos.2 ht1), hu', hal, hbe, ht1]) (mul_pos hu' hga) (mul_pos hbe ht0)
     (by ring) (by linear_combination (-(1 - u)) * r1 - be * r0)
     h1 h2 h3 h4 h5 h6
   obtain ⟨e1, e2, e3, e4, e5, e6⟩ := this
@@ -270,9 +270,9 @@ theorem b6H1 (S : QS a b m f c g) (hgb : b ≤ g) (hgc : c ≤ g) (hfa : a ≤ f
   have t5 : 0 ≤ (s - be) * (1 - al - be) * (g - c) := mul_nonneg (mul_nonneg (by linarith) hga.le) (by linarith)
   have e2 : f - a = 0 := zero_of_pos_mul (mul_pos hs' hal) (by linarith)
   have e3 : f - c = 0 := zero_of_pos_mul (mul_pos hs' hga) (by linarith)
-  refine ⟨fun hlt => ?_, by linarith, by linarith⟩
+  refine ⟨fun hlt => ?_, by linarith only [hfa, e2, hfc, e3], by linarith only [hfa, e2, hfc, e3]⟩
   have e1 : g - b = 0 := zero_of_pos_mul (mul_pos hT hbe) (by linarith)
-  have e4 : g - a = 0 := zero_of_pos_mul (mul_pos (sub_pos.2 hlt) hal) (by linarith)
+  have e4 : g - a = 0 := zero_of_pos_mul (mul_pos (sub_pos.2 hlt) hal) (by linarith only [t4, hz, t1, t2, t3, t5])
   linarith
 end Core3
 
@@ -294,7 +294,7 @@ theorem b6H2 (S : QS a b m f c g) (hgb : b ≤ g) (hgc : c ≤ g) (hfc : c ≤ f
   by_cases hi : (1 - s) * (1 - t) ≤ al * u
   · -- case (i): no hypothesis needed
     exfalso
-    have hbd : 0 < u * be + (1 - s) * (1 - u) := by nlinarith [mul_pos hu0 hbe, mul_pos hs' hu']
+    have hbd : 0 < u * be + (1 - s) * (1 - u) := by linarith only [mul_pos hu0 hbe, mul_pos hs' hu', hu0, hbe, hs', hu']
     have hA : 0 ≤ u * al - (1 - s) * (1 - t) := by linarith
     rcases hA.lt_or_eq with hA | hA
     · have := bip23 (p1 := u * s) (p2 := (1 - s) * t) (q1 := u * al - (1 - s) * (1 - t))
@@ -328,14 +328,14 @@ theorem b6H2 (S : QS a b m f c g) (hgb : b ≤ g) (hgc : c ≤ g) (hfc : c ≤ f
     set c' := (1 - t) * (1 - al - be) - F with hc'
     have hGp : 0 < G := mul_pos ht' hs0
     have hMp : 0 < M := mul_pos hal ht0
-    have hdbp : 0 < db := by rw [hdb]; nlinarith [mul_pos ht' hbe, mul_pos hal hu']
-    have hc'0 : 0 ≤ c' := by rw [hc', hF]; nlinarith
+    have hdbp : 0 < db := by rw [hdb]; linarith only [mul_pos ht' hbe, mul_pos hal hu', ht', hbe, hal, hu']
+    have hc'0 : 0 ≤ c' := by rw [hc', hF]; linarith only [hH]
     have hz : (G + M) * F * (f - c) + G * db * (g - b) + G * c' * (g - c) + M * db * (m - b)
         + M * c' * (m - c) = 0 := by
       rw [hG, hM, hdb, hc', hF]
       linear_combination (-((1 - t) * s + al * t) * (1 - t)) * r1 + ((1 - t) * s + al * t) * al * r0
     have hcp : (1 - t) * ((1 - s) - (1 - al - be)) < al * u → 0 < c' := by
-      intro hlt; rw [hc', hF]; nlinarith
+      intro hlt; rw [hc', hF]; linarith only [hlt]
     clear_value F G M db c'
     clear hF hG hM hdb hc'
     have t1 : 0 ≤ (G + M) * F * (f - c) := mul_nonneg (mul_nonneg (add_pos hGp hMp).le hFp.le) (by linarith)
@@ -450,11 +450,13 @@ theorem h1_le {a b c f g : Fin 3 → ℝ} {p q r s : ℝ} (hq0 : 0 < q) (hsum : 
   constructor
   · by_contra h
     push Not at h
-    nlinarith [mul_pos (sub_pos.2 h) (sub_pos.2 hk), mul_nonneg hq0.le (sub_nonneg.2 hgb)]
+    linarith only [mul_pos (sub_pos.2 h) (sub_pos.2 hk), mul_nonneg hq0.le (sub_nonneg.2 hgb), key,
+      h, hk, hq0, hgb]
   · intro hlt
     by_contra h
     push Not at h
-    nlinarith [mul_pos (sub_pos.2 hlt) hq0, mul_nonneg (sub_nonneg.2 h) (sub_pos.2 hk).le]
+    linarith only [mul_pos (sub_pos.2 hlt) hq0, mul_nonneg (sub_nonneg.2 h) (sub_pos.2 hk).le, key,
+      hlt, hq0, h, hk]
 
 /-- `H2` gives `(1-t)((1-s)-r) ≤ p u`. -/
 theorem h2_le {a b m c f g : Fin 3 → ℝ} {p q r s t u : ℝ} (hr : 0 < r) (ht1 : t < 1)
@@ -478,11 +480,13 @@ theorem h2_le {a b m c f g : Fin 3 → ℝ} {p q r s t u : ℝ} (hr : 0 < r) (ht
   constructor
   · by_contra h
     push Not at h
-    nlinarith [mul_pos hX (sub_pos.2 h), mul_nonneg (mul_pos ht' hr).le (sub_nonneg.2 hcf)]
+    linarith only [mul_pos hX (sub_pos.2 h), mul_nonneg (mul_pos ht' hr).le (sub_nonneg.2 hcf), h3,
+      hX, h, ht', hr, hcf]
   · intro hlt
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg hX.le (sub_nonneg.2 h), mul_pos (mul_pos ht' hr) (sub_pos.2 hlt)]
+    linarith only [mul_nonneg hX.le (sub_nonneg.2 h), mul_pos (mul_pos ht' hr) (sub_pos.2 hlt), h3,
+      hX, h, ht', hr, hlt]
 
 theorem quadEdgeLemma : MinimalityExtra.QuadEdgeLemma := by
   intro a b m f c g hq hE hH w hw

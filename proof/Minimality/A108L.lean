@@ -25,7 +25,7 @@ theorem h8_108 {p q r d e f a b c : ℝ} (hp : 0 < p) (hc : 0 < c) (hb : b < 0) 
   have h3 : 0 < b * (p * e - d * q) := mul_pos_of_neg_of_neg hb (by linarith)
   have h4 : c * (d * (1 - r) + p * f - p) < 0 := by linarith
   have h5 : d * (1 - r) + p * f - p < 0 := by
-    by_contra h; push Not at h; nlinarith [mul_nonneg hc.le h]
+    by_contra h; push Not at h; linarith only [mul_nonneg hc.le h, h1, h2, h3, hc, h]
   linarith
 
 /-- the scalar core -/
@@ -107,7 +107,7 @@ private theorem n2_108 {f1 f6 d e f μ z : ℝ} (hf1 : f1 < 0) (hf : 0 < f) (hz 
   have h1 : f1 * ((d + e - 1) - f * μ) < 0 := mul_neg_of_neg_of_pos hf1 (by linarith)
   have h2 : z * (f1 * ((d + e - 1) - f * μ)) < 0 := mul_neg_of_pos_of_neg hz h1
   by_contra hn; push Not at hn
-  nlinarith [mul_nonneg hf.le hn]
+  linarith only [mul_nonneg hf.le hn, key, h2, hf, hn]
 
 /-- facet 4 (046): `f2 - f1 < 0` from `a + c > 1` -/
 private theorem b4_108 {f1 f2 a b c : ℝ} (hf1 : f1 < 0) (hb : 0 < b) (hac : 1 < a + c)
@@ -125,14 +125,15 @@ private theorem n4_108 {f1 f2 y z : ℝ} (hf1 : f1 < 0) (hb4 : f2 - f1 < 0) (hz1
 /-- facet 6 (235): `n6(R) > 0` -/
 private theorem n6_108 {f0 f1 f6 μ z : ℝ} (hf0 : f0 < 0) (hf1 : f1 < 0) (hj6 : 0 ≤ f6 - f1) (hμ : 0 ≤ μ)
     (hz : 0 < z) : 0 < -1 * (f0 - f1) + (1 + μ * z) * (0 - f1) + z * (f6 - f1) := by
-  nlinarith [mul_nonneg hμ (mul_pos hz (neg_pos.2 hf1)).le, mul_nonneg hz.le hj6]
+  linarith only [mul_nonneg hμ (mul_pos hz (neg_pos.2 hf1)).le, mul_nonneg hz.le hj6, hf0, hμ, hz,
+    hf1, hj6]
 
 /-- facet 8 (346): `n8(R) < 0` -/
 private theorem n8_108 {p q r a b c y z : ℝ} (hp : 0 < p) (hc : 0 < c) (hb : b < 0) (hq : 0 < q)
     (hv3 : p * a + q * b = (1 - r) * c) (hpz : p * z < 1 - r) (hy : 0 < y) :
     -1 * a + y * b + z * c < 0 := by
   have h1 : p * z * c < (1 - r) * c := mul_lt_mul_of_pos_right hpz hc
-  have h2 : p * a > p * (z * c) := by nlinarith [mul_pos hq (neg_pos.2 hb)]
+  have h2 : p * a > p * (z * c) := by linarith only [mul_pos hq (neg_pos.2 hb), hv3, h1, hq, hb]
   have h3 : a > z * c := lt_of_mul_lt_mul_left h2 hp.le
   nlinarith [mul_pos hy (neg_pos.2 hb)]
 
@@ -141,27 +142,27 @@ theorem n3_108 {f1 f2 f6 d e f μ z : ℝ} (hf1 : f1 < 0) (hf2 : f2 < 0) (hf6 : 
     (hz : 0 < z) (hz1 : z < 1) (hμ0 : 0 ≤ μ) (hμ5 : f * μ < d + e - 1) (hdf : 1 ≤ d + f)
     (E : 0 - f1 = d * (0 - f1) + e * (f2 - f1) + f * (f6 - f1)) :
     -1 * (0 - f1) + (1 + μ * z) * (f2 - f1) + z * (f6 - f1) < 0 := by
-  have hα : f1 + z * (f6 - f1) < 0 := by nlinarith [mul_pos hz (neg_pos.2 hf6), mul_pos (sub_pos.2 hz1) (neg_pos.2 hf1)]
+  have hα : f1 + z * (f6 - f1) < 0 := by linarith only [mul_pos hz (neg_pos.2 hf6), mul_pos (sub_pos.2 hz1) (neg_pos.2 hf1), hz, hf6, hz1, hf1]
   have h5 : f * (f1 + z * (f6 - f1) + (f2 - f1) * (1 + (d + e - 1) / f * z)) = f2 * (f - (1 - d) * z) := by
     field_simp
     linear_combination (-z) * E
   have hpos : 0 < f - (1 - d) * z := by
     rcases le_or_gt (1 - d) 0 with h | h
-    · nlinarith
-    · nlinarith [mul_pos h (sub_pos.2 hz1)]
+    · nlinarith only [hf, hz1, hz, hdf]
+    · linarith only [mul_pos h (sub_pos.2 hz1), hdf, h, hz1]
   have h6 : f1 + z * (f6 - f1) + (f2 - f1) * (1 + (d + e - 1) / f * z) < 0 := by
     have : f * (f1 + z * (f6 - f1) + (f2 - f1) * (1 + (d + e - 1) / f * z)) < 0 := by
       rw [h5]; exact mul_neg_of_neg_of_pos hf2 hpos
-    by_contra hn; push Not at hn; nlinarith [mul_nonneg hf.le hn]
+    by_contra hn; push Not at hn; linarith only [mul_nonneg hf.le hn, this, hf, hn]
   have hy5 : 1 + μ * z ≤ 1 + (d + e - 1) / f * z := by
     have : μ ≤ (d + e - 1) / f := by rw [le_div_iff₀ hf]; linarith
-    nlinarith
+    nlinarith only [hz, this]
   have e0 : -1 * (0 - f1) + (1 + μ * z) * (f2 - f1) + z * (f6 - f1) =
       f1 + z * (f6 - f1) + (f2 - f1) * (1 + μ * z) := by ring
   rw [e0]
   rcases le_or_gt (f2 - f1) 0 with hb | hb
-  · nlinarith [mul_nonneg (neg_nonneg.2 hb) (mul_nonneg hμ0 hz.le)]
-  · nlinarith [mul_le_mul_of_nonneg_left hy5 hb.le]
+  · linarith only [mul_nonneg (neg_nonneg.2 hb) (mul_nonneg hμ0 hz.le), hα, hb, hμ0, hz]
+  · linarith only [mul_le_mul_of_nonneg_left hy5 hb.le, h6, hy5, hb]
 
 section Geo
 

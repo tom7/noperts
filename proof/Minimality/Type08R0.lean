@@ -186,13 +186,14 @@ theorem rd_depths {zv zm zf zgf zgv zw s D A B C E lam mu : ℝ}
   -- `m` is not a valley
   have hval : ¬ (zm < zv ∧ zm < zf) := by
     rintro ⟨h1, h2⟩
-    nlinarith [mul_pos hs0 (sub_pos.mpr h2), mul_pos (sub_pos.mpr hs1) (sub_pos.mpr h1)]
+    linarith only [mul_pos hs0 (sub_pos.mpr h2), mul_pos (sub_pos.mpr hs1) (sub_pos.mpr h1), hm,
+      hD, hs0, h2, hs1, h1]
   have hfv : zm < zf → zv < zf := by
     intro h; by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_pos.mpr hs1).le (sub_nonneg.mpr hc)]
+    linarith only [mul_nonneg (sub_pos.mpr hs1).le (sub_nonneg.mpr hc), hm, hD, h, hs1, hc]
   have hvf : zm < zv → zf < zv := by
     intro h; by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hs0.le (sub_nonneg.mpr hc)]
+    linarith only [mul_nonneg hs0.le (sub_nonneg.mpr hc), hm, hD, h, hs0, hc]
   -- `g_f` is not a peak (`K_w` has a weak saddle, and the claim)
   have hgf : ¬ (zf < zgf ∧ zgv < zgf) := by
     rintro ⟨h1, h2⟩
@@ -234,10 +235,12 @@ theorem rd_depths {zv zm zf zgf zgv zw s D A B C E lam mu : ℝ}
       rcases lt_or_gt_of_ne hne with h' | h'
       · exact h'
       · rcases hNv.2 with hh | hh | hh | hh <;> linarith
-    nlinarith [mul_pos (sub_pos.mpr hl1) (sub_pos.mpr h), mul_nonneg hmu0.le (sub_pos.mpr hgf').le,
-      mul_nonneg (sub_pos.mpr hmu1).le (sub_pos.mpr p4).le]
+    linarith only [mul_pos (sub_pos.mpr hl1) (sub_pos.mpr h),
+      mul_nonneg hmu0.le (sub_pos.mpr hgf').le,
+      mul_nonneg (sub_pos.mpr hmu1).le (sub_pos.mpr p4).le, hcr, hgf', hl1, h, hmu1, p4]
   refine ⟨p1, p2, p3, p4, hfv', ?_⟩
-  nlinarith [mul_pos hl0 (sub_pos.mpr hfv'), mul_pos (sub_pos.mpr hmu1) (sub_pos.mpr p3)]
+  nlinarith only [mul_pos hl0 (sub_pos.mpr hfv'), mul_pos (sub_pos.mpr hmu1) (sub_pos.mpr p3), hcr,
+    hs0, hl0, hfv', hmu1, p3, hs1, hmu0]
 
 /-! ### (H2)–(H4) in coordinates -/
 

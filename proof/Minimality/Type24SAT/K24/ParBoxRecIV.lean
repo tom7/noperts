@@ -92,7 +92,7 @@ theorem rec_IV {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6
     linarith [mul_nonneg (add_pos hy2 hy6).le (sub_nonneg.2 h)]
   have hb0 : 0 < b := by linarith [mul_pos hy6 hxi, mul_pos hy2 hze]
   have hd : 0 < ze * c := mul_pos hze hc
-  have hcd : 0 < c - ze * c := by nlinarith
+  have hcd : 0 < c - ze * c := by nlinarith only [hc, hxi, hxs]
   have hx1 : 0 < 1 - xi := by linarith
   set d := ze * c with hd_def
   have hby6 : 0 < b - y6 := by
@@ -107,14 +107,15 @@ theorem rec_IV {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6
     by_contra h; push Not at h; linarith [mul_nonneg (neg_nonneg.2 h) hd.le]
   have huv : u < v := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 h) (mul_pos hb0 hd).le]
+    nlinarith only [mul_nonneg (sub_nonneg.2 h) (mul_pos hb0 hd).le, h, hb0, hd, hy6, hv, hy, hxi,
+      hiv, hze, hb, hxs, hu]
   obtain ⟨r, hr⟩ : ∃ r, r = (u + v) / 2 := ⟨_, rfl⟩
   have hr0 : 0 < r := by rw [hr]; linarith
   obtain ⟨eta, het⟩ : ∃ eta, eta = b * (v - u) / 4 := ⟨_, rfl⟩
   have het0 : 0 < eta := by rw [het]; linarith [mul_pos hb0 (sub_pos.2 huv)]
   obtain ⟨eps, hep⟩ : ∃ eps, eps * (5 * (1 + xi)) = eta := ⟨eta / (5 * (1 + xi)), by field_simp⟩
   have hep0 : 0 < eps := by
-    by_contra h; push Not at h; linarith [mul_nonneg (neg_nonneg.2 h) (by linarith : (0:ℝ) ≤ 5 * (1 + xi))]
+    by_contra h; push Not at h; linarith only [mul_nonneg (neg_nonneg.2 h) (by linarith : (0:ℝ) ≤ 5 * (1 + xi)), hxi, hze, hxs, het0, hep, h]
   have hDp : 0 < d * (v - u) / 2 := by linarith [mul_pos hd (sub_pos.2 huv)]
   obtain ⟨m, hm1, hm⟩ : ∃ m, 1 ≤ m ∧ d * c - (b - y6) * y6 + d * eps < m * (d * (v - u) / 2) := by
     refine ⟨1 + |d * c - (b - y6) * y6 + d * eps| / (d * (v - u) / 2), ?_, ?_⟩
@@ -129,21 +130,21 @@ theorem rec_IV {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6
     ⟨(d - eta - xi * (c + r * m + eps)) / (1 - xi), by field_simp⟩
   obtain ⟨p, hp⟩ : ∃ p, p * L = -m - c0y := ⟨(-m - c0y) / L, by field_simp⟩
   obtain ⟨q, hq⟩ : ∃ q, q * L = c + r * m + eps - c0z := ⟨(c + r * m + eps - c0z) / L, by field_simp⟩
-  have e1 : c0y + p * L = -m := by linarith
+  have e1 : c0y + p * L = -m := by linarith only [hp]
   have e2 : c0z + q * L = c + r * m + eps := by linarith
   have e3 : c0y + xi * (p * L) = b := by rw [hp]; linear_combination hc0y
   have e4 : c0z + xi * (q * L) = d - eta := by rw [hq]; linear_combination hc0z
   have hc0yy : y2 < c0y := by
     have h : (c0y - y2) * (1 - xi) = (b - y2) + xi * (m + y2) := by linear_combination hc0y
     have h2 : 0 < (c0y - y2) * (1 - xi) := by
-      rw [h]; linarith [mul_pos hxi (by linarith : (0:ℝ) < m + y2)]
+      rw [h]; linarith only [mul_pos hxi (by linarith : (0:ℝ) < m + y2), hy6, hy, hxi, hze, hxs, hm1, hb]
     have := (mul_pos_iff_of_pos_right hx1).1 h2
     linarith
   have hc0y0 : 0 < c0y := lt_trans hy2 hc0yy
   have hcz : c0z < c := by
     have h : (c0z - c) * (1 - xi) = d - eta - c - xi * (r * m + eps) := by linear_combination hc0z
     have h2 : d - eta - c < 0 := by linarith [mul_pos hb0 hu0]
-    have h3 : 0 < xi * (r * m + eps) := mul_pos hxi (by linarith [mul_pos hr0 (by linarith : (0:ℝ) < m)])
+    have h3 : 0 < xi * (r * m + eps) := mul_pos hxi (by linarith only [mul_pos hr0 (by linarith : (0:ℝ) < m), hxi, hze, hxs, hm1, hep0, hr0])
     have h4 : (c0z - c) * (1 - xi) < 0 := by rw [h]; linarith
     by_contra hh; push Not at hh
     linarith [mul_nonneg (sub_nonneg.2 hh) hx1.le]
@@ -165,15 +166,15 @@ theorem rec_IV {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6
   intro i hi
   fin_cases i
   · exact absurd rfl hi
-  · exact iv_c1 hL hr1 (by rw [e3, e4]; nlinarith) (by rw [e3, e4]; nlinarith)
+  · exact iv_c1 hL hr1 (by rw [e3, e4]; nlinarith only [hy6, hDp, hy, hb, hd, het, hcd, het0]) (by rw [e3, e4]; nlinarith only [hy6, hDp, hy, hb, hd, het, hcd, het0])
   · exact iv_c2 hL hy2 hcd hc0yy (by linarith [mul_nonneg (sub_nonneg.2 hb) (sub_pos.2 hc0yy).le, mul_pos hcd (sub_pos.2 hcz)])
   · have hmr : 0 < r * m := mul_pos hr0 hmp
     exact iv_c3 hL hc hr0 (by rw [e2]; linarith)
       (by rw [e1, e2]; have : c + r * m + eps - c + r * -m = eps := by ring
           linarith)
   · have hmr : 0 < r * m := mul_pos hr0 hmp
-    exact iv_c4 hL hc hy6 (by rw [e2]; linarith) (by rw [e1]; linarith)
+    exact iv_c4 hL hc hy6 (by rw [e2]; linarith only [hd, hcd, hep0, hmr, hxi, hze, hxs, hm1]) (by rw [e1]; linarith only [hd, hcd, hep0, hmr, hxi, hze, hxs, hm1])
   · exact iv_c5 hL hy2 hc0y0 hc5
-  · exact iv_c6 hL hy6 hd (by rw [e1]; linarith) (by rw [e1, e2]; linarith)
+  · exact iv_c6 hL hy6 hd (by rw [e1]; linarith only [hy6, hxi, hze, hxs, hm1, key6]) (by rw [e1, e2]; linarith only [hy6, hxi, hze, hxs, hm1, key6])
 
 end Minimality.T24.Par

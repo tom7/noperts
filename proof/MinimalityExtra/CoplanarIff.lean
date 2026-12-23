@@ -2,6 +2,9 @@ module
 
 public import MathlibSubset
 public import MinimalityExtra
+import Mathlib.Analysis.Convex.KreinMilman
+import Mathlib.Analysis.Convex.Strict.Extreme
+import Mathlib.LinearAlgebra.FreeModule.PID
 
 /-!
 # Coplanar silhouettes (Proposition 27.14, (i) ⇔ (ii))

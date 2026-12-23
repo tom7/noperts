@@ -70,7 +70,7 @@ private theorem crownB_false_pq (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < 
     · exact h
     · exfalso
       rw [h] at hy hbq
-      nlinarith
+      nlinarith only [hbq, hy, hr]
   exact C2E9.crownB_false_1b F hy.le hbq hq1 hpa hz0' (sub_nonpos.2 hz6) hB
 
 /-! ### `RN7` lies in crown A -/
@@ -110,7 +110,7 @@ private theorem crownA_of_rn7 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hRN : G13Co
   have i3' := le_of_mul_le_mul_left i3 hA
   have i4' := lt_of_mul_lt_mul_left i4 hA.le
   simp only [inner_sub_left] at i3' i4'
-  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+  exact ⟨by linarith only [hz02, i3', i4'], by linarith only [hz02, i3', i4'], by linarith only [hz02, i3', i4'], by linarith only [hz02, i3', i4']⟩
 
 /-! ### A11 (1) and §3: every `r > 1` point of `C` is in the common crown -/
 
@@ -237,11 +237,11 @@ private theorem z62_alg_q1 (e0 e2 e6 : ℝ³) (p q r w d e f : ℝ) (hq1 : q = 1
     real_inner_smul_right, c02, c06, c26] at htie h30 h04 ⊢
   have ha : ⟪e0, e0⟫ = ⟪e0, e2⟫ + w * ⟪e2, e2⟫ - w * ⟪e0, e2⟫ := by linarith
   rw [ha] at h30
-  have hpA : 0 ≤ p * (⟪e0, e2⟫ + w * ⟪e2, e2⟫ + w * ⟪e0, e6⟫ + w ^ 2 * ⟪e2, e6⟫) := by nlinarith [h30]
+  have hpA : 0 ≤ p * (⟪e0, e2⟫ + w * ⟪e2, e2⟫ + w * ⟪e0, e6⟫ + w ^ 2 * ⟪e2, e6⟫) := by linarith only [h30]
   have hA : 0 ≤ ⟪e0, e2⟫ + w * ⟪e2, e2⟫ + w * ⟪e0, e6⟫ + w ^ 2 * ⟪e2, e6⟫ := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_pos hp (neg_pos.2 hn)]
+    linarith only [mul_pos hp (neg_pos.2 hn), h30, hp, hn]
   by_contra hlt
   push Not at hlt
   have key : w * (⟪e2, e2⟫ - ⟪e0, e2⟫ - ⟪e2, e6⟫ + ⟪e0, e6⟫) =
@@ -260,7 +260,7 @@ private theorem z62_alg_q1 (e0 e2 e6 : ℝ³) (p q r w d e f : ℝ) (hq1 : q = 1
     have : (-⟪e2, e6⟫) * (w * (1 + w)) = 0 := by linarith
     rcases mul_eq_zero.1 this with h | h
     · linarith
-    · nlinarith
+    · nlinarith only [hw0, h]
   have hsum : w * (⟪e2, e2⟫ + ⟪e0, e6⟫) = 0 := by
     have : ⟪e0, e2⟫ + w * ⟪e2, e2⟫ + w * ⟪e0, e6⟫ + w ^ 2 * ⟪e2, e6⟫ = 0 := by linarith
     rw [hb, hk] at this
@@ -293,7 +293,7 @@ private theorem z6_lt_z2_e_q1 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hq : oblX2 
   have ho : 0 < omega3 x := by
     by_contra h
     push Not at h
-    nlinarith [mul_nonpos_of_nonpos_of_nonneg h hp.le]
+    linarith only [mul_nonpos_of_nonpos_of_nonneg h hp.le, hq, hr, hw, h, hp]
   have hrep3 := Minimality.Cell2LC.hrep x F 3
   have hrep5 := Minimality.Cell2LC.hrep x F 5
   have eb : C2E9.bE9 x = (x 0 - x 1) + omega3 x • (x 2 - x 1) := by
@@ -503,7 +503,7 @@ private theorem pq_gt_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRe
   rw [← mu012_eq] at hmu
   obtain ⟨-, -, y32⟩ := TailK1aClose.yf_obl F 3
   have hr0 : 0 < Yf x 3 2 := by rw [y32]; exact (T24.M4.type24OfFac F).X6_pos (v := 3) (by decide)
-  nlinarith [mul_nonneg hr0.le hmu]
+  linarith only [mul_nonneg hr0.le hmu, h3, hr0, hmu]
 
 /-- **A11 test 3**: `C ∧ q, r ≤ 1 ⟹ p + q > 1 ∧ p + r > 1`. -/
 theorem pq_pr_gt {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)

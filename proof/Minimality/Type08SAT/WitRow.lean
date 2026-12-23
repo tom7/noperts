@@ -21,6 +21,8 @@ open Minimality Minimality.H21
 
 open Minimality.H29.SAT
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08.SAT
 
 /-- The `Tp` signature in the clause (first positive `tpv e mask _` literal). -/

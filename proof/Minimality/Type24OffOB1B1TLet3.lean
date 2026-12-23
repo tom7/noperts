@@ -56,14 +56,14 @@ private theorem b3n0_alg {a4 b4 c4 a5 b5 c5 G6 c n : ℝ} (ha4 : 1 ≤ a4) (hb4 
   have a4pos : 0 < a4 := by linarith
   have hinner : 0 < c4 * M - S * c5 := by
     rcases le_or_gt a5 a4 with h | h
-    · have hc54 : c5 < c4 := by nlinarith
-      nlinarith [mul_pos hS (sub_pos.2 hc54), mul_pos hc4 (neg_pos.2 hK)]
+    · have hc54 : c5 < c4 := by nlinarith only [hB4, ha4, hc4, h]
+      linarith only [mul_pos hS (sub_pos.2 hc54), mul_pos hc4 (neg_pos.2 hK), hS, hc54, hc4, hK]
     · have ha41 : 1 < a4 := by
         by_contra hh
         have : a4 = 1 := le_antisymm (not_lt.1 hh) ha4
         subst this
-        nlinarith [mul_pos hS (sub_pos.2 h)]
-      have hpos1 : 0 < M * (a4 - 1) - S * (a5 - 1) := by rw [h1]; nlinarith
+        linarith only [mul_pos hS (sub_pos.2 h), hW, hS, h]
+      have hpos1 : 0 < M * (a4 - 1) - S * (a5 - 1) := by rw [h1]; nlinarith only [hW, ha4]
       have e : a4 * (a4 - 1) * (c4 * M - S * c5) =
           c4 * a4 * (M * (a4 - 1) - S * (a5 - 1)) + S * (a4 - 1) * (a5 * c4 - a4 * c5) +
             c4 * S * (a5 - a4) := by ring
@@ -115,7 +115,7 @@ private theorem kOm_neg_iff (hD : det24 x ≠ 0) (hK : kOm x < 0) :
   by_contra hh
   push Not at hh
   rw [hk] at hK
-  nlinarith [mul_nonneg hh (sq_nonneg (det24 x))]
+  linarith only [mul_nonneg hh (sq_nonneg (det24 x)), hK, hh]
 
 /-- `X6` (`f3 x6 < f3 x2`) is `W < 0` (A119 section 2.1), given the brackets `B3`, `B4`. -/
 theorem w_neg_of_X6 (F : S0xFac 9 s0x_S24 x) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
@@ -138,14 +138,15 @@ theorem w_neg_of_X6 (F : S0xFac 9 s0x_S24 x) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - 
     have b4p : 0 < b4 := T.X2_pos (v := 4) (by decide)
     have c4p : 0 < c4 := T.X6_pos (v := 4) (by decide)
     have : a4' * a5' * (b4 * c5 - b5 * c4) < 0 := by
-      nlinarith [mul_pos (mul_pos a5 b4p) hB4, mul_pos (mul_pos a5 c4p) hB3]
-    by_contra hh; push Not at hh; nlinarith [mul_nonneg (mul_pos a4 a5).le hh]
+      linarith only [mul_pos (mul_pos a5 b4p) hB4, mul_pos (mul_pos a5 c4p) hB3, a5, b4p, hB4, c4p,
+        hB3]
+    by_contra hh; push Not at hh; linarith only [mul_nonneg (mul_pos a4 a5).le hh, this, a4, a5, hh]
   have key : (b4 * c5 - b5 * c4) * (r - q) = p * ((a5' - 1) * (b4 + c4) - (a4' - 1) * (b5 + c5)) := by
     linear_combination (b5 + c5) * e4 - (b4 + c4) * e5
   have h2 : 0 < (b4 * c5 - b5 * c4) * (r - q) := mul_pos_of_neg_of_neg hDneg (by linarith)
   rw [key] at h2
   by_contra hh; push Not at hh
-  nlinarith [mul_nonneg (neg_nonneg.2 P.le) hh]
+  linarith only [mul_nonneg (neg_nonneg.2 P.le) hh, h2, P, hh]
 
 /-- The Gram data of the tie `H5` in the oblique frame (A119 section 2.1). -/
 private theorem sp6_gram (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) :
@@ -192,7 +193,7 @@ theorem sp6_N5_neg (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocu
     rw [F.inner_sub, e5]; ring
   have f0 : F.f 5 (x 0) < 0 := F.neg 5 0 (by decide)
   rw [sp4_inner, n4, n5]
-  nlinarith [mul_pos_of_neg_of_neg f0 f0, mul_pos alg (neg_pos.2 f0)]
+  linarith only [mul_pos_of_neg_of_neg f0 f0, mul_pos alg (neg_pos.2 f0), alg, f0]
 
 /-- Derived letter: `<N0, sp4U> < 0` on `B1T` with `X6` (Carbon A119 section 2.2 (2)). -/
 theorem sp6_N0_neg (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x)
@@ -215,7 +216,7 @@ theorem sp6_N0_neg (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocu
     rw [F.inner_sub, e5, F.zero 0 0 (by decide)]; ring
   have f6 : F.f 0 (x 6) < 0 := F.neg 0 6 (by decide)
   rw [sp4_inner, n4, n5]
-  nlinarith [mul_pos alg (neg_pos.2 f6)]
+  linarith only [mul_pos alg (neg_pos.2 f6), alg, f6]
 
 /-- **`B1TLet'''`**: `B1TLet''` without the two conjuncts `<N5, sp4U> < 0`, `<N0, sp4U> < 0` (derived on `X6`). -/
 def B1TLet3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=

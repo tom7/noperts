@@ -97,11 +97,11 @@ theorem hf6_of_K2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have hC1 := hK.hC1
   have hprod : (F.f 6 (x 0) - F.f 6 (x 1) - (F.f 6 (x 6) - F.f 6 (x 1))) * 
       (Matrix.of ![Yf x 3 - Yf x 2, Yf x 5 - Yf x 2, Yf x 1 - Yf x 2]).det < 0 := by
-    rw [key]; nlinarith
+    rw [key]; nlinarith only [hg1, hC1]
   rw [F.inner_sub]
   by_contra hle
   push Not at hle
-  nlinarith
+  nlinarith only [hprod, hD1, hle]
 
 theorem Gm_eq (x : Fin 7 → ℝ³) : Gm x = (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 := by
   ext i j; simp [Gm, frameGram_eq]

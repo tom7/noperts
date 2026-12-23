@@ -69,7 +69,7 @@ theorem ra84_k0_52 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 2 - x 5, x 5 - x 0⟫ = 0
       rw [hy, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
         real_inner_smul_right, n5, nw]; ring
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hn n4.le]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos hn n4.le, n6, e, hn, n4]
   have h26 : ⟪x 2 - x 6, x 0 - x 4⟫ = p * ⟪x 4 - x 0, x 4 - x 0⟫ := by
     have : x 2 - x 6 = (x 5 - x 0) + (x 2 - x 5) - (x 6 - x 0) := by abel
     rw [this, hy, show x 0 - x 4 = -(x 4 - x 0) by abel]
@@ -88,15 +88,15 @@ theorem ra84_k0_52 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 2 - x 5, x 5 - x 0⟫ = 0
   refine ⟨k0_up5 F ha4, ?_, Or.inl ⟨k0_dn6 F hs0 le_rfl hdec, ?_⟩⟩
   · left
     have q5 := F.neg 7 5 (by decide)
-    have : 0 < s * (-⟪F.N 7, x 0 - x 4⟫) := by rw [e]; nlinarith
-    by_contra hc2; push Not at hc2; nlinarith
+    have : 0 < s * (-⟪F.N 7, x 0 - x 4⟫) := by rw [e]; linarith only [q5]
+    by_contra hc2; push Not at hc2; nlinarith only [e, q5, hs0, hc2]
   · refine robUniLex_five_k0R _ ?_ ?_ (Or.inr (Or.inl ?_))
     · left
       show 0 < ⟪x 5, x 0 - x 4⟫ - ⟪x 3, x 0 - x 4⟫
       rw [← inner_sub_left, hsE]; positivity
     · left
       show 0 < ⟪x 3, x 0 - x 4⟫ - ⟪x 4, x 0 - x 4⟫
-      rw [← inner_sub_left, h34]; nlinarith
+      rw [← inner_sub_left, h34]; nlinarith only [hs1, hE]
     · left
       show 0 < ⟪x 2, x 0 - x 4⟫ - ⟪x 6, x 0 - x 4⟫
       rw [← inner_sub_left, h26]; positivity

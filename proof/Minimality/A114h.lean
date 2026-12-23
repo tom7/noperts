@@ -66,7 +66,7 @@ private theorem mv0_114h {m u v0 lam θ Q : ℝ} (hu : 1 < u) (hv0 : 0 < v0) (h�
     (e1 : lam * u = v0 * (u - (1 - lam))) : m * v0 ≤ lam * (v0 - lam) := by
   have h1 : m * u ≤ lam * (1 - lam) := by
     have h2 : m * u * θ ≤ lam * (θ - lam) := le_trans hQmu hQ
-    have h3 : lam * (θ - lam) ≤ lam * (1 - lam) * θ := by nlinarith [mul_nonneg (sq_nonneg lam) (sub_pos.2 hθ1).le]
+    have h3 : lam * (θ - lam) ≤ lam * (1 - lam) * θ := by linarith only [mul_nonneg (sq_nonneg lam) (sub_pos.2 hθ1).le, hθ1]
     exact le_of_mul_le_mul_right (le_trans h2 h3) hθ0
   -- v0 - lam = v0 (1 - lam) / u
   have h4 : u * (v0 - lam) = v0 * (1 - lam) := by linear_combination (-1) * e1
@@ -103,13 +103,13 @@ theorem sc4_of_w3 (c : W3 x F s t) (hV : A101.V3 x F = 0) (he : oblX2 x 5 ≤ ob
   have hed : ⟪F.N 3, x 6 - x 2⟫ < 0 := c.hVU
   have hlw : 0 < lam x := hl0
   have hu1 : 1 < (sdOf x).u := by
-    rw [hu, lt_div_iff₀ ha]; nlinarith [mul_neg_of_pos_of_neg hlw hed]
+    rw [hu, lt_div_iff₀ ha]; linarith only [mul_neg_of_pos_of_neg hlw hed, hlw, hed]
   have hv01 : (sdOf x).v0 < 1 := by
     have hl1w : 0 < 1 - lam x := sub_pos.2 a.hl1
-    rw [hv0e, div_lt_one (by linarith [hed, ha])]; nlinarith [mul_neg_of_pos_of_neg hl1w hed]
+    rw [hv0e, div_lt_one (by linarith only [hed, ha, hl1w])]; linarith only [mul_neg_of_pos_of_neg hl1w hed, ha, hed, hl1w]
   have hRv : (sdOf x).v0 ≤ (sdOf x).R := by
     have : 0 ≤ (sdOf x).κ / (sdOf x).u := div_nonneg a.hκ0 hu0.le
-    rw [b.e2]; nlinarith [b.hv0]
+    rw [b.e2]; nlinarith only [b.hv0, this]
   have e1 : (sdOf x).lam * (sdOf x).u = (sdOf x).v0 * ((sdOf x).u - (1 - (sdOf x).lam)) := by
     have h := b.e1
     rw [div_add_div _ _ hu0.ne' b.hv0.ne', div_eq_one_iff_eq (mul_ne_zero hu0.ne' b.hv0.ne')] at h
@@ -136,7 +136,7 @@ theorem sc4_of_w3 (c : W3 x F s t) (hV : A101.V3 x F = 0) (he : oblX2 x 5 ≤ ob
       rw [this, hV']; show _ = -(⟪F.N 3, x 2 - x 1⟫); ring
     have hU : nB3 F / G3 F = 1 - (sdOf x).v0 / (sdOf x).u := by
       have hN : 0 < ⟪F.N 3, x 0 - x 2⟫ - (lam x) * ⟪F.N 3, x 6 - x 2⟫ := by
-        nlinarith [mul_neg_of_pos_of_neg hlw hed]
+        linarith only [mul_neg_of_pos_of_neg hlw hed, ha, hlw, hed]
       have hae : ⟪F.N 3, x 0 - x 2⟫ - ⟪F.N 3, x 6 - x 2⟫ = G3 F := by rw [hBn]; linarith
       rw [hu, hv0e, hae]
       have hGa : G3 F = ⟪F.N 3, x 0 - x 2⟫ + nB3 F := by linarith
@@ -168,7 +168,7 @@ theorem sc4_of_w3 (c : W3 x F s t) (hV : A101.V3 x F = 0) (he : oblX2 x 5 ≤ ob
     rw [eQ]
     have := a.hR0; have := a.hθ0; have := a.hθ1
     have hpd := mul_pos a.hp a.hd0
-    nlinarith [mul_nonneg hpd.le (mul_nonneg a.hR0 a.hθ0.le)]
+    linarith only [mul_nonneg hpd.le (mul_nonneg a.hR0 a.hθ0.le), h1, hpd]
   refine
     { hp := a.hp, hl0 := hl0, hl1 := a.hl1, hθ0 := a.hθ0, hθ1 := a.hθ1, hh := a.hh, hhη := a.hhη,
       hκ0 := a.hκ0, hκm := a.hκm, hmL := a.hmL, hd := a.hd0, hD4 := A113f.D4_pos cw, hD4d := A114c.D4_le_d_114c c,

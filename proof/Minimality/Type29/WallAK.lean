@@ -294,7 +294,7 @@ theorem wallAK_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
         have h4' : (a - h) * g * nu = (a - h) * (x_ - e) := by dsimp only [x_]; ring
         have h5' : (s - 1) * (h * g * w) ≤ (s - 1) * ((a - h) * x_) :=
           mul_le_mul_of_nonneg_left hYT_sc (by linarith)
-        nlinarith [h3', h4', h5']
+        nlinarith only [h3', h4', h5', hck_pos]
       have := div_le_div_of_nonneg_right h2' hg_pos.le
       have hl : g * (a - h * s) * w / g = (a - h * s) * w := by field_simp [hg_pos.ne']
       have hr : (a - h) * (g * t - (s - 1) * e) / g = (a - h) * (t - (s - 1) * e / g) := by
@@ -375,7 +375,7 @@ theorem wallAK_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
     -- (9): 1 - b - h - a * r < 0
     have h9 : 1 - b - h - a * r < 0 := by
       rcases le_or_gt 1 (b + h) with hbh | hbh
-      · nlinarith [mul_pos H.ha hr_pos]
+      · linarith only [mul_pos H.ha hr_pos, hbh, hr_pos]
       · set n := 1 - b - h
         have hn_pos : 0 < n := by linarith
         have hκ' : k * n < h * (e - k + 1) := by
@@ -450,7 +450,7 @@ theorem wallAK_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
       have : r * (s - 1) < t := (lt_div_iff₀ (by linarith : 0 < s - 1)).mp h8c
       linarith
     have f8 : 0 < ⟪(s0x_fac29 N.facets).N 8, W⟫ := by
-      rw [FW 8, ffp_8]; exact mul_pos (stageG_D2pos N) (by nlinarith [H.ht, H.hs, hr_pos])
+      rw [FW 8, ffp_8]; exact mul_pos (stageG_D2pos N) (by nlinarith only [H.ht, H.hs, hr_pos, ht, hnu_neg, hs])
     -- Depths at W (shifted by ⟪x 1, W⟫)
     have hYW : ⟪Y_v, W⟫ = 0 := by rw [real_inner_comm]; exact hWY
     have hX_W : ⟪X, W⟫ = ⟪W, W⟫ := by

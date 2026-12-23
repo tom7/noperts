@@ -30,6 +30,8 @@ set_option maxRecDepth 100000
 open scoped RealInnerProductSpace
 open Finset
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08T.SAT
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT Minimality.H08.SAT
 

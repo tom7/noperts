@@ -88,7 +88,7 @@ private theorem k0p_sgn (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - 
     have h1 : F.f 2 (x 1) < 0 := F.neg 2 1 (by decide)
     have key : oblX6 x 5 * ⟪F.N 2, x 1 - x 6⟫ = -F.f 2 (x 1) * oblX2 x 5 := by
       rw [F.inner_sub]; linear_combination ev5
-    have : 0 < oblX6 x 5 * ⟪F.N 2, x 1 - x 6⟫ := by rw [key]; nlinarith
+    have : 0 < oblX6 x 5 * ⟪F.N 2, x 1 - x 6⟫ := by rw [key]; nlinarith only [hl, h1, hb4]
     exact pos_of_mul_pos_right this hc5.le
   · -- `235`: `(c3 - c5) (f6 - f1) = (b3 - b5) f1`, `c3 - c5 = (σ - 1) c4 + (1 - t) λ > 0`
     have ev3 := M4.fac_eval F 6 3
@@ -97,9 +97,9 @@ private theorem k0p_sgn (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - 
     rw [F.zero 6 2 (by decide), F.zero 6 5 (by decide), hA5] at ev5
     have h1 : F.f 6 (x 1) < 0 := F.neg 6 1 (by decide)
     have ht1 : 0 < 1 - t := by
-      rw [hb3] at hb53; nlinarith
+      rw [hb3] at hb53; nlinarith only [hb2, hb3, hst, hb4, hl]
     have hc35 : 0 < oblX6 x 3 - oblX6 x 5 := by
-      rw [hc3, hc5e]; nlinarith [mul_pos (by linarith : (0 : ℝ) < s + t - 1) hc4, mul_pos ht1 hl]
+      rw [hc3, hc5e]; linarith only [mul_pos (by linarith : (0 : ℝ) < s + t - 1) hc4, mul_pos ht1 hl, hst, hc4, ht1, hl]
     have key : (oblX6 x 3 - oblX6 x 5) * (F.f 6 (x 6) - F.f 6 (x 1)) =
         (oblX2 x 3 - oblX2 x 5) * F.f 6 (x 1) := by linear_combination ev5 - ev3
     have hp : 0 < (oblX6 x 3 - oblX6 x 5) * (F.f 6 (x 6) - F.f 6 (x 1)) := by
@@ -123,7 +123,7 @@ private theorem k0p_sgn (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - 
     rw [F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide)] at ev3 ev5
     have h2 : F.f 1 (x 2) < 0 := F.neg 1 2 (by decide)
     rw [F.inner_sub, ev3, ev5]
-    nlinarith [mul_pos hb53 (neg_pos.2 h2)]
+    linarith only [mul_pos hb53 (neg_pos.2 h2), hb53, h2]
 
 /-- The facet facts of `V1` (as `FacFacts`). -/
 private theorem k0p_ff (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)

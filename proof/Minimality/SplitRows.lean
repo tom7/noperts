@@ -399,12 +399,13 @@ theorem splitRows_of_isDepthSeparatedAt {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x
       · intro q1 hq1 q2 hq2 s t hs ht hst
         simp only [Set.mem_ofPred_eq, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at *
         have e : s * p c 0 + t * p c 0 = p c 0 := by rw [← add_mul, hst, one_mul]
-        nlinarith [mul_le_mul_of_nonneg_left hq1 hs, mul_le_mul_of_nonneg_left hq2 ht]
+        linarith only [mul_le_mul_of_nonneg_left hq1 hs, mul_le_mul_of_nonneg_left hq2 ht, e, hq1,
+          hs, hq2, ht]
     have := hS hq
     simp only [Set.mem_ofPred_eq] at this
     rw [hon]
     simp [PiLp.inner_apply, Fin.sum_univ_two]
-    nlinarith
+    nlinarith only [hnn0, this]
   obtain ⟨hup, hdown⟩ := hccw.incr_outNormal hcone
   set m : ℕ := (a - c).val with hm
   have hmk : m < k := ZMod.val_lt _
@@ -413,7 +414,7 @@ theorem splitRows_of_isDepthSeparatedAt {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x
     have := hccw.inner_outNormal_le a j
     rw [hon] at this
     simp [PiLp.inner_apply, Fin.sum_univ_two] at this
-    nlinarith
+    nlinarith only [this, hnn0]
   -- strictness off the edge a
   have hstrict : ∀ i, i ≠ a → p (i + 1) 0 ≠ p i 0 := by
     intro i hia hfl
@@ -429,7 +430,7 @@ theorem splitRows_of_isDepthSeparatedAt {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x
         have := hccw.2 i j h1 h2
         rw [hΔi] at this
         simp [Minimality.cross2] at this
-        nlinarith
+        nlinarith only [this, hneg]
       have hmn : ∀ j, p i 0 ≤ p j 0 := fun j => by
         by_cases h1 : j = i
         · rw [h1]
@@ -447,7 +448,7 @@ theorem splitRows_of_isDepthSeparatedAt {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x
         have := hccw.2 i j h1 h2
         rw [hΔi] at this
         simp [Minimality.cross2] at this
-        nlinarith
+        nlinarith only [this, hpos]
       by_cases hai : a = i + 1
       · have := hccw.cross2_edge_pos a
         have e1 : a - 1 = i := by rw [hai]; ring
@@ -474,7 +475,7 @@ theorem splitRows_of_isDepthSeparatedAt {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x
       have e1 : c + ((n + 1 : ℕ) : ZMod k) = i + 1 := by rw [← hin]; push_cast; ring
       rw [e1, hin, hon] at this
       simp [PiLp.inner_apply, Fin.sum_univ_two] at this
-      have h2 : 0 ≤ p (i + 1) 0 - p i 0 := by nlinarith
+      have h2 : 0 ≤ p (i + 1) 0 - p i 0 := by nlinarith only [this, hnn0]
       exact lt_of_le_of_ne h2 (fun e => hne (by linarith))
     · right
       refine ⟨?_, h⟩
@@ -482,7 +483,7 @@ theorem splitRows_of_isDepthSeparatedAt {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x
       have e1 : c + ((n + 1 : ℕ) : ZMod k) = i + 1 := by rw [← hin]; push_cast; ring
       rw [e1, hin, hon] at this
       simp [PiLp.inner_apply, Fin.sum_univ_two] at this
-      have h2 : p (i + 1) 0 - p i 0 ≤ 0 := by nlinarith
+      have h2 : p (i + 1) 0 - p i 0 ≤ 0 := by nlinarith only [this, hnn0]
       exact lt_of_le_of_ne h2 (fun e => hne (by linarith))
   -- ends of edges and arcs
   have hends : ∀ i j, i ≠ a → (j = i ∨ j = i + 1) → j ≠ c →
@@ -515,20 +516,20 @@ theorem splitRows_of_isDepthSeparatedAt {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x
       rcases hends i j hia hj hjc with ⟨hr, s, hs0, hsm, hsj⟩ | ⟨hr, s, hs0, hsk, hsj⟩
       · have := h1 s hs0 hsm
         rw [hsj] at this
-        nlinarith
+        nlinarith only [hr, this]
       · have := h2 s hs0 hsk
         rw [hsj] at this
-        nlinarith
+        nlinarith only [hr, this]
     · refine ⟨-1, fun i j hia hj hjc => ?_⟩
       show 0 < -1 * (⟪X j - X c, w⟫ * det3 (X (i + 1) - X i) d w)
       rw [hdet, inner_sub_left]
       rcases hends i j hia hj hjc with ⟨hr, s, hs0, hsm, hsj⟩ | ⟨hr, s, hs0, hsk, hsj⟩
       · have := h1 s hs0 hsm
         rw [hsj] at this
-        nlinarith
+        nlinarith only [hr, this]
       · have := h2 s hs0 hsk
         rw [hsj] at this
-        nlinarith
+        nlinarith only [hr, this]
   · have hac : a ≠ c := by
       intro h
       have := hmin' (a + 1) (by rw [h]; exact hk1)

@@ -122,9 +122,9 @@ theorem k0ws_pq {x : Fin 7 → ℝ³} (h3 : K0Orth3 x) (hα : 0 < ⟪x 0 - x 4, 
     rw [this]; module
   obtain ⟨c1, d1⟩ := k0ws_dec_coef _ _ h3.1 hα hβ _ _ hd'.symm.symm
   refine ⟨?_, ?_, ?_⟩
-  · by_contra h; push Not at h; nlinarith
-  · by_contra h; push Not at h; nlinarith
-  · by_contra h; push Not at h; nlinarith
+  · by_contra h; push Not at h; nlinarith only [ht, d1, ht0, h]
+  · by_contra h; push Not at h; nlinarith only [hs1, c1, ht0, h]
+  · by_contra h; push Not at h; nlinarith only [c1, d1, hs, ht0, ht, h]
 
 def k0ws_cd (A1 B1 C1 A2 B2 C2 A3 B3 C3 : ℝ) : ℝ :=
   (B1 * C2 - C1 * B2) * A3 + (C1 * A2 - A1 * C2) * B3 + (A1 * B2 - B1 * A2) * C3
@@ -197,23 +197,25 @@ private theorem k0ws_facts (a1 b1 c1 a2 b2 g : ℝ) (ha1 : 1 ≤ a1) (hb1 : 0 < 
     · linarith
     · by_contra h; push Not at h
       have hc' : 1 < c1 := by linarith
-      nlinarith [mul_nonneg hc1.le hA4, mul_pos (sub_pos.2 hc') hF04,
-        mul_nonpos_of_nonneg_of_nonpos hb1.le (sub_nonpos.2 h)]
+      linarith only [mul_nonneg hc1.le hA4, mul_pos (sub_pos.2 hc') hF04,
+        mul_nonpos_of_nonneg_of_nonpos hb1.le (sub_nonpos.2 h), hc1, hA4, hc', hF04, hb1, h]
   have hbb : b1 < b2 := by
-    have h : 0 < c1 * (b2 - b1) := by nlinarith [mul_pos hb1 (sub_pos.2 hfar)]
+    have h : 0 < c1 * (b2 - b1) := by linarith only [mul_pos hb1 (sub_pos.2 hfar), hF04, hb1, hfar]
     have := (pos_iff_pos_of_mul_pos h).1 hc1
     linarith
   have hy : 0 < (1 - c1) * a2 + (g - 1) * a1 := by
     by_cases hc : c1 ≤ 1
-    · nlinarith [mul_nonneg (sub_nonneg.2 hc) ha2.le, mul_pos (sub_pos.2 hg) (by linarith : (0:ℝ) < a1)]
+    · linarith only [mul_nonneg (sub_nonneg.2 hc) ha2.le, mul_pos (sub_pos.2 hg) (by linarith : (0:ℝ) < a1), ha1, hc, ha2, hg]
     · push Not at hc
       have h : 0 < b1 * ((1 - c1) * a2 + (g - 1) * a1) := by
-        nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ a1) hA4, mul_pos (sub_pos.2 hc) hF54]
+        linarith only [mul_nonneg (by linarith : (0:ℝ) ≤ a1) hA4, mul_pos (sub_pos.2 hc) hF54,
+          ha1, hA4, hc, hF54]
       exact (pos_iff_pos_of_mul_pos h).1 hb1
   refine ⟨hfar, hbb, hy, ?_⟩
   have h : 0 < (a1 + b1 + c1 - 1) * (a2 + b2 - a1 - b1) := by
-    nlinarith [mul_pos (by linarith : 0 < ((1 - c1) * a2 + (g - 1) * a1) + ((1 - c1) * b2 + (g - 1) * b1) )
-      (by linarith : 0 < a1 + b1 - 1), mul_pos hF03 (by linarith : 0 < a1 + b1)]
+    linarith only [mul_pos (by linarith : 0 < ((1 - c1) * a2 + (g - 1) * a1) + ((1 - c1) * b2 + (g - 1) * b1) )
+      (by linarith : 0 < a1 + b1 - 1),
+      mul_pos hF03 (by linarith : 0 < a1 + b1), hA4, hy, ha1, hb1, hF03]
   have := (pos_iff_pos_of_mul_pos h).1 hF13
   linarith
 
@@ -226,14 +228,14 @@ private theorem k0ws_W123 (α β lam a1 b1 c1 a2 b2 g : ℝ)
     0 < β * (c1 * b2 + g - c1 - g * b1) + lam * α * (g * a1 - c1 * a2) := by
   have h : 0 < (a1 * b2 - a2 * b1 - b1 * g + b1 + b2 * c1 - b2) *
       (β * (c1 * b2 + g - c1 - g * b1) + lam * α * (g * a1 - c1 * a2)) := by
-    nlinarith [mul_pos hF71 W012, mul_pos hF03 (sub_pos.2 W126)]
+    linarith only [mul_pos hF71 W012, mul_pos hF03 (sub_pos.2 W126), hF71, W012, hF03, W126]
   exact (pos_iff_pos_of_mul_pos h).1 hF06
 
 private theorem k0ws_depth_hi (a1 b1 a2 b2 lam : ℝ) (hl : 1 < lam) (hbb : b1 < b2) (hab : a1 + b1 < a2 + b2)
     (hD : a2 + lam * b2 ≠ lam) :
     (a2 + lam * b2 < lam ∧ (a1 + lam * b1 < 1 ∨ a1 + lam * b1 < a2 + lam * b2)) ∨
       (lam < a2 + lam * b2 ∧ a1 + lam * b1 < a2 + lam * b2) := by
-  have h : a1 + lam * b1 < a2 + lam * b2 := by nlinarith [mul_pos (sub_pos.2 hl) (sub_pos.2 hbb)]
+  have h : a1 + lam * b1 < a2 + lam * b2 := by linarith only [mul_pos (sub_pos.2 hl) (sub_pos.2 hbb), hab, hl, hbb]
   rcases lt_or_gt_of_ne hD with h1 | h1
   · exact Or.inl ⟨h1, Or.inr h⟩
   · exact Or.inr ⟨h1, h⟩
@@ -265,11 +267,11 @@ private theorem k0ws_window (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 1 ≤ a1) (hc1 :
     rw [hlo]
     refine max_lt (max_lt ?_ ?_) ?_
     · rw [div_lt_div_iff₀ hy016 ha2]
-      nlinarith [mul_pos (sub_pos.2 hg) hF13]
+      linarith only [mul_pos (sub_pos.2 hg) hF13, hF06, hg, hF13]
     · rw [div_lt_div_iff₀ hy126 ha2]
-      nlinarith [mul_pos (sub_pos.2 hg) hF71]
+      linarith only [mul_pos (sub_pos.2 hg) hF71, hg, hF71]
     · rw [div_lt_div_iff₀ hp ha2]
-      nlinarith
+      linarith only [hF66]
   have common : ∀ ν : ℝ, lo < ν → ν < (b2 + g - 1) / a2 →
       b1 < ν * (a1 + c1 - 1) ∧
       (1 - c1) * b2 + (g - 1) * b1 < ν * ((1 - c1) * a2 + (g - 1) * a1) ∧
@@ -291,11 +293,11 @@ private theorem k0ws_window (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 1 ≤ a1) (hc1 :
       rw [hlo]
       refine max_lt (max_lt ?_ ?_) ?_
       · rw [div_lt_div_iff₀ hy016 hny]
-        nlinarith [mul_pos hc1 hF06]
+        linarith only [mul_pos hc1 hF06, hc1, hF06]
       · rw [div_lt_div_iff₀ hy126 hny]
-        nlinarith [mul_pos (sub_pos.2 hfar) hF06]
+        linarith only [mul_pos (sub_pos.2 hfar) hF06, hfar, hF06]
       · rw [div_lt_div_iff₀ hp hny]
-        nlinarith
+        linarith only [hP']
     refine ⟨lo, min ((b2 + g - 1) / a2) ((b2 * c1 - b1 * g) / (-(g * (a1 - 1) - c1 * (a2 - 1)))),
       hl0.le, lt_min hlt1 hlt2, ?_⟩
     intro ν h1 h2
@@ -309,7 +311,7 @@ private theorem k0ws_window (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 1 ≤ a1) (hc1 :
     obtain ⟨w1, w2, w3, w4⟩ := common ν h1 h2
     refine ⟨w1, w2, w3, w4, ?_⟩
     have hν : 0 < ν := lt_trans hl0 h1
-    nlinarith [mul_nonneg hν.le hy]
+    linarith only [mul_nonneg hν.le hy, hF04, hν, hy]
 
 private theorem k0ws_toW (α β lam : ℝ) (hα : 0 < α) (hβ : 0 < β) (hlam : 0 < lam)
     (a1 b1 c1 a2 b2 g p q : ℝ) (hp1 : p ≤ 1) (hq : 1 < q)
@@ -339,8 +341,8 @@ private theorem k0ws_toW (α β lam : ℝ) (hα : 0 < α) (hβ : 0 < β) (hlam :
   rw [mul_add, e] at W012
   have W126' : β * ((1 - c1) * b2 + (g - 1) * b1) < lam * α * ((1 - c1) * a2 + (g - 1) * a1) := W126
   refine ⟨W016, W126', W7, W5a, ?_, W012, k0ws_W123 α β lam a1 b1 c1 a2 b2 g hF06 hF71 hF03 W012 W126'⟩
-  have : lam * α * (p - 1) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) (by linarith)
-  nlinarith [mul_pos hβ (by linarith : (0:ℝ) < q)]
+  have : lam * α * (p - 1) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) (by linarith only [hp1])
+  linarith only [mul_pos hβ (by linarith : (0:ℝ) < q), hq, this, hβ]
 
 private theorem k0ws_choose (α β : ℝ) (hα : 0 < α) (hβ : 0 < β)
     (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 1 ≤ a1) (hb1 : 0 < b1) (hc1 : 0 < c1) (ha2 : 0 < a2)
@@ -376,7 +378,7 @@ private theorem k0ws_choose (α β : ℝ) (hα : 0 < α) (hβ : 0 < β)
     rw [div_lt_iff₀ hβ]; have := (lt_div_iff₀ hα).1 h; linarith
   have hint : ∀ L H : ℝ, L < H → L * β / α < H * β / α := by
     intro L H h
-    rw [div_lt_div_iff₀ hα hα]; nlinarith [mul_pos (sub_pos.2 h) (mul_pos hβ hα)]
+    rw [div_lt_div_iff₀ hα hα]; linarith only [mul_pos (sub_pos.2 h) (mul_pos hβ hα), h, hβ, hα]
   by_cases hr : lo < α / β
   · obtain ⟨lam, hl1, hl2, t1, t2, t3⟩ := k0fc4_avoid3 (lo * β / α) (min hi (α / β) * β / α)
       (hint _ _ (lt_min hlohi hr)) (a2 - a1) (b2 - b1) (a2 - 1) b2 a2 (b2 - 1)
@@ -392,12 +394,12 @@ private theorem k0ws_choose (α β : ℝ) (hα : 0 < α) (hβ : 0 < β)
       have h := lt_of_lt_of_le hν2 (min_le_right _ _)
       have h' := (div_lt_div_iff₀ hβ hβ).1 h
       by_contra hc; push Not at hc
-      nlinarith [mul_pos hα hβ]
+      nlinarith only [mul_pos hα hβ, h', hc, hα, hβ]
     refine ⟨lam, hlam, W016, W126, W7, W5a, W5b, W012, W123, Or.inl ⟨hl1', ?_, ?_, ?_, ?_⟩⟩
-    · nlinarith [mul_pos hlam hb1]
-    · intro h; apply t1; linarith
-    · intro h; apply t2; linarith
-    · intro h; apply t3; linarith
+    · linarith only [mul_pos hlam hb1, ha1, hlam, hb1]
+    · intro h; apply t1; linarith only [h]
+    · intro h; apply t2; linarith only [h]
+    · intro h; apply t3; linarith only [h]
   · push Not at hr
     obtain ⟨lam, hl1, hl2, t1, t2, t3⟩ := k0fc4_avoid3 (lo * β / α) (hi * β / α)
       (hint _ _ hlohi) a1 (b1 - 1) a2 (b2 - 1) 1 0
@@ -408,16 +410,16 @@ private theorem k0ws_choose (α β : ℝ) (hα : 0 < α) (hβ : 0 < β)
       have h1 := (div_le_iff₀ hβ).1 hr
       have h2 := (div_lt_iff₀ hα).1 hl1
       by_contra hc; push Not at hc
-      nlinarith
+      nlinarith only [h1, h2, hα, hc]
     have hlam : 0 < lam := by linarith
     obtain ⟨w1, w2, w3, w4, w5⟩ := hW (lam * α / β) hν1 hν2
     obtain ⟨W016, W126, W7, W5a, W5b, W012, W123⟩ := k0ws_toW α β lam hα hβ hlam a1 b1 c1 a2 b2 g
       p q hp1 hq hF06 hF71 hF03 w1 w2 w3 w4 w5
-    have hD2c : a2 + lam * b2 ≠ lam := by intro h; apply t2; linarith
+    have hD2c : a2 + lam * b2 ≠ lam := by intro h; apply t2; linarith only [h]
     refine ⟨lam, hlam, W016, W126, W7, W5a, W5b, W012, W123, Or.inr ⟨hl1', ?_, ?_, ?_, ?_, hD2c,
       k0ws_depth_hi a1 b1 a2 b2 lam hl1' hbb hab hD2c⟩⟩
     · exact (by have := mul_pos hlam hb1; linarith : 1 < a1 + lam * b1).ne'
-    · intro h; apply t1; linarith
+    · intro h; apply t1; linarith only [h]
     · exact (by have := mul_pos (sub_pos.2 hl1') (sub_pos.2 hbb); linarith : a1 + lam * b1 < a2 + lam * b2).ne'
     · exact (by have := mul_pos (sub_pos.2 hl1') hb2; linarith : 1 < a2 + lam * b2).ne'
 
@@ -449,7 +451,7 @@ theorem k0G1_window_sub {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0O
         -a1 * g + a2 * c1 - b1 * g + b2 * c1 - c1 + g := by
     rcases hP6 with h | h
     · rw [v3, v4', div_le_div_iff_of_pos_right hF06] at h
-      left; linarith
+      left; linarith only [h]
     · rw [v5, v3, div_lt_div_iff_of_pos_right hF06] at h
       right; exact h
   obtain ⟨lam, hlam, W016, W126, W7, W5a, W5b, W012, W123, hcase⟩ :=

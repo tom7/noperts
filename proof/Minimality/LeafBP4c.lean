@@ -67,8 +67,9 @@ theorem fr_of (h : PW x F s t) : oblX6 x 5 < oblX6 x 3 := by
   have rc := A61.r_le_c F h.j8 pa hr'
   have hW : 0 < (1 - oblX0 x 4) * oblX6 x 5 - (1 - oblX0 x 5) * oblX6 x 4 := h.W
   by_contra hle; push Not at hle
-  nlinarith [mul_nonneg (sub_pos.2 pa).le (sub_nonneg.2 hle), mul_nonneg (sub_nonneg.2 pd) (sub_nonneg.2 rc),
-    mul_pos (sub_pos.2 hst) hW]
+  linarith only [mul_nonneg (sub_pos.2 pa).le (sub_nonneg.2 hle),
+    mul_nonneg (sub_nonneg.2 pd) (sub_nonneg.2 rc), mul_pos (sub_pos.2 hst) hW, key, pa, hle, pd,
+    rc, hst, hW]
 
 /-! ### facet frames -/
 
@@ -95,8 +96,9 @@ theorem DW_pos (F : S0xFac 9 s0x_S24 x) :
     linear_combination oblX6 x 5 * e4 - oblX6 x 4 * e5
   have hpos : 0 < oblX6 x 5 * (1 - oblX0 x 4 - oblX2 x 4) - oblX6 x 4 * (1 - oblX0 x 5 - oblX2 x 5) := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.2 hκ.le) (neg_nonneg.2 hc), mul_pos f0 (neg_pos.2 h4)]
-  nlinarith
+    linarith only [mul_nonneg (neg_nonneg.2 hκ.le) (neg_nonneg.2 hc), mul_pos f0 (neg_pos.2 h4),
+      key, hκ, hc, f0, h4]
+  linarith only [hpos]
 
 /-- facet 3 `{0,3,4,5}` in the frame: `p nA + q nB + r nC = nA` etc. -/
 theorem n3_frame_eqs (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : v ∈ s0x_S24 3) :
@@ -124,9 +126,9 @@ theorem nB_neg (h : PW x F s t) : ⟪F.N 3, x 2 - x 1⟫ < 0 := by
   have hW : 0 < (1 - oblX0 x 4) * oblX6 x 5 - (1 - oblX0 x 5) * oblX6 x 4 := h.W
   have hΔ : 0 < oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hAB.le (neg_nonneg.2 hc), mul_pos hκ DW]
+    linarith only [mul_nonneg hAB.le (neg_nonneg.2 hc), mul_pos hκ DW, key, hAB, hc, hκ, DW]
   by_contra hc; push Not at hc
-  nlinarith [mul_nonneg hc hΔ.le, mul_pos hκ hW]
+  linarith only [mul_nonneg hc hΔ.le, mul_pos hκ hW, key, hc, hΔ, hκ, hW]
 
 theorem nC_pos (h : PW x F s t) : 0 < ⟪F.N 3, x 6 - x 1⟫ := by
   have Tt := M4.type24OfFac F
@@ -137,7 +139,8 @@ theorem nC_pos (h : PW x F s t) : 0 < ⟪F.N 3, x 6 - x 1⟫ := by
   have E3 := n3_frame_eqs F 3 (by decide)
   have hB := nB_neg h
   by_contra hc; push Not at hc
-  nlinarith [mul_nonneg r0.le (neg_nonneg.2 hc), mul_pos hκ (sub_pos.2 h.p1), mul_pos q0 (neg_pos.2 hB)]
+  linarith only [mul_nonneg r0.le (neg_nonneg.2 hc), mul_pos hκ (sub_pos.2 h.p1),
+    mul_pos q0 (neg_pos.2 hB), E3, r0, hc, hκ, q0, hB]
 
 private theorem dp_id (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 3, x 0 - x 1⟫ * (oblX0 x 5 - oblX0 x 3) =
@@ -180,13 +183,13 @@ theorem dp_of (h : PW x F s t) : oblX0 x 3 < oblX0 x 5 := by
   rcases le_or_gt (oblX2 x 3) (oblX2 x 5) with hqe | hqe
   · by_contra hc; push Not at hc
     have : oblX0 x 5 - oblX0 x 3 ≤ 0 := by linarith
-    nlinarith [mul_pos (sub_pos.2 hfr) hC, mul_nonneg (sub_nonneg.2 hqe) (neg_nonneg.2 hB.le),
-      mul_nonneg hκ.le (neg_nonneg.2 this)]
+    linarith only [mul_pos (sub_pos.2 hfr) hC, mul_nonneg (sub_nonneg.2 hqe) (neg_nonneg.2 hB.le),
+      mul_nonneg hκ.le (neg_nonneg.2 this), hid, hfr, hC, hqe, hB, hκ, this]
   · rcases pd.lt_or_eq with h1 | h1
     · exact h1
     · exfalso
       rw [← h1] at K
-      nlinarith [mul_pos p0 (sub_pos.2 hqe)]
+      linarith only [mul_pos p0 (sub_pos.2 hqe), K, p0, hqe]
 
 /-! ### the crossing input for `B2 > 0` and the assembly -/
 
@@ -210,7 +213,8 @@ theorem h40c_pw (h : PW x F s t) : 0 < oblX6 x 4 - (1 - oblX0 x 4) * A61.zstar x
   have e : (oblX0 x 3 - oblX0 x 4) * (oblX6 x 4 - (1 - oblX0 x 4) * A61.zstar x) =
       t * ((1 - oblX0 x 4) * oblX6 x 5 - (1 - oblX0 x 5) * oblX6 x 4) := by
     linear_combination key - (1 - oblX0 x 4) * hc
-  nlinarith [mul_nonneg (sub_pos.2 pa).le (neg_nonneg.2 hle), mul_pos ht hW]
+  linarith only [mul_nonneg (sub_pos.2 pa).le (neg_nonneg.2 hle), mul_pos ht hW, e, pa, hle, ht,
+    hW]
 
 /-- the crossing view `T(z*)` (A61 (13)) does not have `x3` strictly deepest: `¬ Depth13`.  This is the
 source of Astra's (10) `Q0 <= Z J0` (`A61.closeA` + `noSplit_of_dom` + `¬LexAny`). -/

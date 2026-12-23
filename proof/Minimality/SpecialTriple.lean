@@ -122,10 +122,10 @@ theorem wedge_pos {f1 f2 h : ℝ³ → ℝ}
   rw [a1, a2] at D
   by_contra hy
   push Not at hy
-  have t1 : 0 ≤ (f1 r2 * f2 r1) * (-h y) := mul_nonneg (by nlinarith) (by linarith)
-  have t2 : 0 < (f1 r2 * f2 y) * h r1 := mul_pos (by nlinarith) c1
-  have t3 : 0 < (f1 y * f2 r1) * h r2 := mul_pos (by nlinarith) c2
-  nlinarith
+  have t1 : 0 ≤ (f1 r2 * f2 r1) * (-h y) := mul_nonneg (by nlinarith only [b1, b2, hy]) (by linarith only [b1, b2, hy])
+  have t2 : 0 < (f1 r2 * f2 y) * h r1 := mul_pos (by nlinarith only [b2, y2]) c1
+  have t3 : 0 < (f1 y * f2 r1) * h r2 := mul_pos (by nlinarith only [b1, y1]) c2
+  linarith only [D, t1, t2, t3]
 
 /-- **Two points of a facet below a second facet through an edge lie on one side.** `f1`,
 `f2`, `h` vanish on the line `pq`; `r1`, `r2` lie on `f1` strictly inside `f2`, and `y` is
@@ -143,7 +143,7 @@ theorem sameSide_of_facet {f1 f2 h : ℝ³ → ℝ}
   have : f1 y * (f2 r1 * h r2 - f2 r2 * h r1) = 0 := by linarith
   rcases mul_eq_zero.mp this with h0 | h0
   · exact y1 h0
-  · nlinarith
+  · nlinarith only [h0, b1, c2, b2, c1]
 
 /-- Affine maps are affine in coordinates. -/
 theorem affineMap_rep (f : ℝ³ →ᵃ[ℝ] ℝ) :
@@ -225,11 +225,11 @@ theorem isRupert_levelTri_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V : 
       · left; left; norm_num
       · right; left; rfl
       · right; right; rfl
-      · left; left; nlinarith
+      · left; left; linarith only [hab]
       · left; right
         refine ⟨by linarith, ?_⟩
         have : 0 < s * (z - c) * (1 + β) := mul_pos hz (by linarith)
-        nlinarith
+        linarith only [this]
     · intro hb' l hl h1 h2
       have hl0 : l = 0 := by omega
       subst hl0
@@ -240,7 +240,7 @@ theorem isRupert_levelTri_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V : 
       · exact absurd rfl h2
       · linarith
       · linarith [hpos.2]
-      · nlinarith
+      · linarith only [hz]
       · linarith
     · intro ha' l hl h1 h2
       have hl0 : l = 0 := by omega
@@ -252,7 +252,7 @@ theorem isRupert_levelTri_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V : 
       · linarith
       · exact absurd rfl h1
       · linarith [hpos.1]
-      · nlinarith
+      · linarith only [hz]
       · linarith
   · -- the mode: the far tilt values differ
     simp only [Nat.cast_one, one_mul, LexS]
@@ -329,15 +329,15 @@ theorem isRupert_levelTri_mid_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (
       rcases hc with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ |
           ⟨hpa, hpb, hab⟩ | ⟨hpa, hpa1, rfl, hz⟩ | ⟨rfl, hpb, hpb1, hz⟩ | ⟨hpa, hpb, hab, hz⟩
       · left; left; norm_num
-      · left; left; nlinarith
+      · left; left; linarith only [ham1]
       · right; left; rfl
       · right; right; rfl
-      · left; left; nlinarith
-      · left; left; nlinarith
-      · left; left; nlinarith
+      · left; left; linarith only [hab]
+      · left; left; linarith only [hpa1]
+      · left; left; linarith only [hpb1]
       · left; right
         refine ⟨by linarith, ?_⟩
-        nlinarith
+        linarith only [hz]
     · intro hb' l hl h1 h2
       subst hb'
       interval_cases l
@@ -346,21 +346,21 @@ theorem isRupert_levelTri_mid_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (
             ⟨hpa, hpb, hab⟩ | ⟨hpa, hpa1, -, hz⟩ | ⟨-, hpb, -⟩ | ⟨hpa, hpb, hab, hz⟩
         · exact absurd rfl h1
         · exact absurd rfl h2
-        · nlinarith
+        · linarith only [hzm]
         · linarith
         · linarith
-        · nlinarith
+        · nlinarith only [ham, hz, hzm, hpa]
         · linarith
         · linarith
       · rw [c1, c2, z1, z2] at *
         rcases hc with ⟨rfl, -, rfl⟩ | ⟨rfl, -, rfl⟩ | ⟨rfl, -, rfl⟩ | ⟨-, h, -⟩ |
             ⟨hpa, hpb, hab⟩ | ⟨hpa, hpa1, -, hz⟩ | ⟨-, hpb, -⟩ | ⟨hpa, hpb, hab, hz⟩
-        · nlinarith
+        · linarith only [hzm]
         · exact absurd rfl h1
         · exact absurd rfl h2
         · linarith
         · linarith
-        · nlinarith
+        · nlinarith only [ham1, hz, hzm, hpa1]
         · linarith
         · linarith
     · intro ha' l hl h1 h2
@@ -375,7 +375,7 @@ theorem isRupert_levelTri_mid_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (
       · subst ha'; exact absurd rfl h1
       · linarith
       · linarith
-      · nlinarith
+      · linarith only [hz]
       · linarith
   · simp only [c2, Nat.cast_one, one_mul, z2, z0, LexS]
     left
@@ -465,7 +465,7 @@ theorem isRupert_levelTri_two_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (
     intro α β hα hβ h
     refine core (-t) hnt α β hα hβ (fun z hz => ?_) (Or.inl ?_)
     · have : 0 < -(t * (z - c)) * (α + β) := mul_pos (by linarith) (by linarith)
-      nlinarith
+      linarith only [this]
     · have e1 : -t * (-t * α * n12 + -t * β * n22) = α * n12 + β * n22 := by
         linear_combination (α * n12 + β * n22) * ht2
       have e2 : -t * (-t * α * n11 + -t * β * n12) = α * n11 + β * n12 := by

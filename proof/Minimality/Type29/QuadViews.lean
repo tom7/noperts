@@ -100,8 +100,7 @@ private theorem cross1435 {v1 v2 v3 z3 z4 z5 : ℝ} (h1 : v1 ≤ 0) (h2 : v2 ≤
     (hQ : 0 < v1 * z4 + v2 * z5 + v3 * z3) : ¬ (0 ≤ z4 ∧ z3 ≤ z4 ∧ 0 ≤ z5 ∧ z3 ≤ z5) := by
   rintro ⟨a1, a2, a3, a4⟩
   rcases le_total z4 z5 with h | h
-  · nlinarith [mul_nonneg (neg_nonneg.2 h2) (sub_nonneg.2 h), mul_nonneg h3.le (sub_nonneg.2 a2),
-      mul_nonneg (neg_nonneg.2 hs) a1]
+  · linarith only [mul_nonneg (neg_nonneg.2 h2) (sub_nonneg.2 h), mul_nonneg h3.le (sub_nonneg.2 a2), mul_nonneg (neg_nonneg.2 hs) a1, hQ, h2, h, h3, a2, hs, a1]
   · nlinarith [mul_nonneg (neg_nonneg.2 h1) (sub_nonneg.2 h), mul_nonneg h3.le (sub_nonneg.2 a4),
       mul_nonneg (neg_nonneg.2 hs) a3]
 
@@ -110,8 +109,7 @@ private theorem crossQuad {A B C z2 z3 z5 : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (
     (hQ : 0 < A * z2 + B * z5 + C * z3) : ¬ (z2 ≤ 0 ∧ z2 ≤ z3 ∧ z5 ≤ 0 ∧ z5 ≤ z3) := by
   rintro ⟨a1, a2, a3, a4⟩
   rcases le_total z2 z5 with h | h
-  · nlinarith [mul_nonneg hA (sub_nonneg.2 h), mul_nonneg (neg_nonneg.2 hC) (sub_nonneg.2 a4),
-      mul_nonneg hs (neg_nonneg.2 a3)]
+  · linarith only [mul_nonneg hA (sub_nonneg.2 h), mul_nonneg (neg_nonneg.2 hC) (sub_nonneg.2 a4), mul_nonneg hs (neg_nonneg.2 a3), hQ, hA, h, hC, a4, hs, a3]
   · nlinarith [mul_nonneg hB (sub_nonneg.2 h), mul_nonneg (neg_nonneg.2 hC) (sub_nonneg.2 a2),
       mul_nonneg hs (neg_nonneg.2 a1)]
 
@@ -123,7 +121,8 @@ private theorem weights1235 {A B C e k K M J c g5 : ℝ} (hk : 0 < k) (he : 0 < 
   have hC : C ≤ 0 := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg hK.le f4, mul_nonneg hk.le (neg_nonneg.2 f0), mul_pos hn (mul_pos hc hJ)]
+    nlinarith only [mul_nonneg hK.le f4, mul_nonneg hk.le (neg_nonneg.2 f0),
+      mul_pos hn (mul_pos hc hJ), hK, f4, hk, f0, hn, hc, hJ, hid]
   have hB : 0 ≤ B := by
     by_contra hn
     push Not at hn
@@ -133,8 +132,9 @@ private theorem weights1235 {A B C e k K M J c g5 : ℝ} (hk : 0 < k) (he : 0 < 
   push Not at hn
   have hM : 0 < M := by
     by_contra h; push Not at h
-    nlinarith [mul_pos he hK, mul_pos hc hJ, mul_nonneg hk.le (neg_nonneg.2 h)]
-  nlinarith [mul_pos hM (neg_pos.2 hn), mul_nonneg hG.le hB]
+    linarith only [mul_pos he hK, mul_pos hc hJ, mul_nonneg hk.le (neg_nonneg.2 h), hid, he, hK,
+      hc, hJ, hk, h]
+  linarith only [mul_pos hM (neg_pos.2 hn), mul_nonneg hG.le hB, f2, hM, hn, hG, hB]
 
 /-- The weights of `x0, x4, x3` for the rim 0143. -/
 private theorem weights0143 {V E F J M a n : ℝ} (hJ : 0 < J) (hM : 0 < M) (han : 0 < a + n) (hF : 0 ≤ F)
@@ -213,14 +213,14 @@ theorem rows1435 (N : NF29 x) (hN : IsNopert (univ.image x)) {v1 v2 v3 : ℝ} (w
   rw [ff_1] at g1; rw [ff_4] at g4; rw [ff_7] at g7; rw [ff_8] at g8
   have ha := N.ha0; have hh := N.hh0; have hk := N.hh2; have he := N.hb2; have hS := N.hst
   have hv1 : v1 ≤ 0 := by
-    by_contra hn; push Not at hn; nlinarith [mul_pos hn hh, mul_pos h3 (neg_pos.2 ha)]
+    by_contra hn; push Not at hn; linarith only [mul_pos hn hh, mul_pos h3 (neg_pos.2 ha), g1, hn, hh, h3, ha]
   have hv2 : v2 ≤ 0 := by
-    by_contra hn; push Not at hn; nlinarith [mul_pos hn hk, mul_pos h3 (neg_pos.2 he)]
+    by_contra hn; push Not at hn; linarith only [mul_pos hn hk, mul_pos h3 (neg_pos.2 he), g4, hn, hk, h3, he]
   have hs : v1 + v2 + v3 ≤ 0 := by
     by_contra hn; push Not at hn
     have : v3 * (N.s + N.t - 1) + (v2 * (N.s - 1) - (v1 + v3) * N.t) + (v1 * (N.t - 1) - (v2 + v3) * N.s) =
       -(v1 + v2 + v3) := by ring
-    nlinarith [mul_pos h3 (by linarith : 0 < N.s + N.t - 1)]
+    linarith only [mul_pos h3 (by linarith : 0 < N.s + N.t - 1), hS, g7, g8, hn, h3]
   have hc := cross1435 hv1 hv2 h3 hs hQ
   by_contra hcon
   refine hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj (lexAny_quad N cycSlab_inj cycSlab_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
@@ -253,14 +253,14 @@ theorem rows1235 (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) {v
   rw [ff_0] at g0; rw [ff_1] at g1; rw [ff_2] at g2; rw [ff_4] at g4
   have ha := N.ha0; have hh := N.hh0; have hk := N.hh2; have he := N.hb2
   have hv1 : v1 ≤ 0 := by
-    by_contra hn; push Not at hn; nlinarith [mul_pos hn hh, mul_pos h3 (neg_pos.2 ha)]
+    by_contra hn; push Not at hn; linarith only [mul_pos hn hh, mul_pos h3 (neg_pos.2 ha), g1, hn, hh, h3, ha]
   have hcc : 0 < -N.a2 := neg_pos.2 ha2
   -- weights of x2, x5, x3 in `c v`
   obtain ⟨w5, w3, ws⟩ := weights1235 (A := -v1) (B := -N.a2 * v2 + N.b2 * v1) (C := -N.a2 * v3 + N.h2 * v1) (e := -N.b2)
     (k := N.h2) (K := N.h0 * N.a2 - N.h2 * N.a0) (M := N.a0 * N.b2 - N.a2 * N.b0) (J := N.h2 * N.b0 - N.h0 * N.b2)
     (c := -N.a2) (g5 := N.a2 * (1 - N.h0) - N.a0 * (1 - N.h2)) hk (neg_pos.2 he) N.hF5 hcc N.hF4 N.hDG5 (by ring)
-    (by nlinarith [mul_nonneg hcc.le (neg_nonneg.2 g0)]) (by nlinarith [mul_nonneg hcc.le g4])
-    (by nlinarith [mul_nonneg hcc.le (neg_nonneg.2 g2)])
+    (by linarith only [mul_nonneg hcc.le (neg_nonneg.2 g0), hcc, g0, g4]) (by linarith only [mul_nonneg hcc.le g4, hcc, g0, g4])
+    (by linarith only [mul_nonneg hcc.le (neg_nonneg.2 g2), hcc, g2])
   have hr : x 2 - x 1 = N.a2 • (x 4 - x 1) + N.b2 • (x 5 - x 1) + N.h2 • (x 3 - x 1) := by nf29_vec N
   have hz := congrArg (fun y => ⟪y, Y N v1 v2 v3⟫) hr
   simp only [inner_add_left, inner_sub_left, real_inner_smul_left] at hz
@@ -307,12 +307,12 @@ theorem rows0143 (N : NF29 x) (hN : IsNopert (univ.image x)) (hb0 : 0 < N.b0) {v
   rw [ff_0] at g0; rw [ff_3] at g3; rw [ff_4] at g4
   have ha := N.ha0; have hh := N.hh0; have hk := N.hh2; have he := N.hb2
   have hv2 : v2 ≤ 0 := by
-    by_contra hn; push Not at hn; nlinarith [mul_pos hn hk, mul_pos h3 (neg_pos.2 he)]
-  have hF : 0 ≤ N.b0 * v3 - N.h0 * v2 := by nlinarith [mul_pos hb0 h3, mul_nonneg hh.le (neg_nonneg.2 hv2)]
+    by_contra hn; push Not at hn; linarith only [mul_pos hn hk, mul_pos h3 (neg_pos.2 he), g4, hn, hk, h3, he]
+  have hF : 0 ≤ N.b0 * v3 - N.h0 * v2 := by linarith only [mul_pos hb0 h3, mul_nonneg hh.le (neg_nonneg.2 hv2), hb0, h3, hh, hv2]
   obtain ⟨w4, ws⟩ := weights0143 (V := v2) (E := N.b0 * v1 - N.a0 * v2) (F := N.b0 * v3 - N.h0 * v2)
     (J := N.h2 * N.b0 - N.h0 * N.b2) (M := N.a0 * N.b2 - N.a2 * N.b0) (a := -N.a0) (n := 1 - N.b0 - N.h0)
-    N.hF4 N.hDD (by linarith [N.t345_0]) hF (by nlinarith [mul_nonneg hb0.le (neg_nonneg.2 g0)])
-    (by nlinarith [mul_nonneg hb0.le g3]) (neg_pos.2 ha)
+    N.hF4 N.hDD (by linarith only [N.t345_0, hb0, g0]) hF (by linarith only [mul_nonneg hb0.le (neg_nonneg.2 g0), hb0, g0])
+    (by linarith only [mul_nonneg hb0.le g3, hb0, g3]) (neg_pos.2 ha)
   have hr : x 0 - x 1 = N.a0 • (x 4 - x 1) + N.b0 • (x 5 - x 1) + N.h0 • (x 3 - x 1) := by nf29_vec N
   have hz := congrArg (fun y => ⟪y, Y N v1 v2 v3⟫) hr
   simp only [inner_add_left, inner_sub_left, real_inner_smul_left] at hz

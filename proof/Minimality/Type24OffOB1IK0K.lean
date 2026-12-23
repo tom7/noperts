@@ -109,7 +109,7 @@ theorem k0k_c04 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
     intro h0
     have h7 := e40_f7 F hkJ hS3 h4 hst hdec
     rw [h0, inner_zero_right] at hq7
-    nlinarith
+    nlinarith only [hq7, hD, h7]
   have hqq : 0 < ⟪q, q⟫ := real_inner_self_pos.mpr hq
   have eqq : ⟪q, q⟫ = ⟪d, d⟫ * (⟪d, d⟫ * ⟪u, u⟫ - ⟪u, d⟫ * ⟪u, d⟫) := by
     simp only [q, inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right,
@@ -123,7 +123,7 @@ theorem k0k_c04 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
   rw [hp] at e
   have : zK x 4 = ⟪u, d⟫ := rfl
   rw [this] at e
-  nlinarith [mul_pos hδ hcs]
+  linarith only [mul_pos hδ hcs, e, hδ, hcs]
 
 /-- Along `wK`: `4 < 3`. -/
 theorem k0k_c43 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
@@ -135,7 +135,8 @@ theorem k0k_c43 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
   have hd := congrArg (fun v => ⟪v, wK x⟫) hdec
   simp only [inner_add_left, inner_sub_left, real_inner_smul_left] at hd
   rw [← h45] at hd
-  nlinarith [mul_pos (by linarith : (0 : ℝ) < s + t - 1) (by linarith : (0 : ℝ) < ⟪x 4, wK x⟫ - ⟪x 0, wK x⟫)]
+  linarith only [mul_pos (by linarith : (0 : ℝ) < s + t - 1) (by linarith : (0 : ℝ) < ⟪x 4, wK x⟫ - ⟪x 0, wK x⟫),
+    hst, h04, hd]
 
 /-! ### Facet signs -/
 
@@ -158,19 +159,19 @@ private theorem k0k_fw (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x
       zK x 5 * (F.f t (x 4) - F.f t (x 0)) := fun t => by rw [wK_inner, F.inner_sub, F.inner_sub]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [w, F.zero 0 0 (by decide)]
-    nlinarith [F.neg 0 5 (by decide), F.neg 0 4 (by decide)]
+    nlinarith only [F.neg 0 5 (by decide), F.neg 0 4 (by decide), hz4, hz5]
   · rw [w, F.zero 1 0 (by decide)]
-    nlinarith [F.neg 1 5 (by decide), F.neg 1 4 (by decide)]
+    nlinarith only [F.neg 1 5 (by decide), F.neg 1 4 (by decide), hz4, hz5]
   · rw [w, F.zero 4 0 (by decide), F.zero 4 4 (by decide)]
-    nlinarith [F.neg 4 5 (by decide)]
+    nlinarith only [F.neg 4 5 (by decide), hz4]
   · rw [F.inner_sub] at h6
     rw [w, F.zero 6 5 (by decide)]
-    nlinarith [F.neg 6 0 (by decide)]
+    nlinarith only [F.neg 6 0 (by decide), hz4, hz5, h6]
   · rw [k0k_f26w F hkJ hS3 h4 (by decide) (by decide)]
     exact mul_pos hz45 (e40_f7 F hkJ hS3 h4 hst hdec)
   · rw [F.inner_sub] at h8
     rw [w, F.zero 8 4 (by decide)]
-    nlinarith [F.neg 8 0 (by decide)]
+    nlinarith only [F.neg 8 0 (by decide), hz4, h8, hz5]
   · rw [w, F.zero 3 0 (by decide), F.zero 3 4 (by decide), F.zero 3 5 (by decide)]; ring
 
 /-- `0345` is level along `d` (`S3`). -/
@@ -237,8 +238,8 @@ theorem lexAny_of_k0k1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x
   simp only [inner_add_left, real_inner_smul_left] at hd
   have hz3 : zK x 5 < zK x 3 := by
     simp only [zK] at hz5 hz45 ⊢
-    nlinarith [mul_pos hs (by nlinarith [mul_pos hδ hD] : (0 : ℝ) < ⟪x 4 - x 0, x 6 - x 2⟫ - ⟪x 5 - x 0, x 6 - x 2⟫),
-      mul_pos (by linarith : (0 : ℝ) < s + t - 1) hz5]
+    linarith only [mul_pos hs (by nlinarith [mul_pos hδ hD] : (0 : ℝ) < ⟪x 4 - x 0, x 6 - x 2⟫ - ⟪x 5 - x 0, x 6 - x 2⟫),
+      mul_pos (by linarith : (0 : ℝ) < s + t - 1) hz5, hz45, hδ, hD, hd, hs, hst, hz5]
   -- the facet `0345`
   have f3 : FacLex F levK1 (fun _ => 0) 3 false := by
     have hle := s3_f3_le F hS3 h4
@@ -247,7 +248,7 @@ theorem lexAny_of_k0k1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x
     rw [F.inner_sub, F.inner_sub, F.inner_sub, hS3, F.zero 3 0 (by decide)]
     rcases hle.lt_or_eq with h | h
     · exact Or.inr ⟨by ring, Or.inl (by linarith)⟩
-    · exact Or.inr ⟨by ring, Or.inr ⟨by linarith, by linarith⟩⟩
+    · exact Or.inr ⟨by ring, Or.inr ⟨by linarith only [hS3, hle, h, n1], by linarith only [hS3, hle, h, n1]⟩⟩
   -- the rim letters
   have hm : ∀ a b : Fin 7, ⟪x a, x 2 - x 6⟫ - ⟪x b, x 2 - x 6⟫ = zK x b - zK x a := fun a b => by
     simp only [zK, inner_sub_left, inner_sub_right]; ring
@@ -281,7 +282,7 @@ theorem k0k_rimw (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x
   have hD := k0k_D F
   have h := e40_par F hkJ hS3 h4 (x 6 - x 2)
   have e : ⟪x 6, x 6 - x 2⟫ - ⟪x 2, x 6 - x 2⟫ = ⟪x 6 - x 2, x 6 - x 2⟫ := (inner_sub_left _ _ _).symm
-  constructor <;> nlinarith [mul_pos hδ hD]
+  constructor <;> nlinarith only [mul_pos hδ hD, h, hδ, hD, e]
 
 /-- **Branch 2** (`zK 5 ≤ 0`, `4 < 2` along `wK`): the view `(wK, x 6 - x 2, x 0 - x 1)`, rim `0 5 2 6 4`. -/
 theorem lexAny_of_k0k2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
@@ -301,7 +302,7 @@ theorem lexAny_of_k0k2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x
     have n6 := F.neg 2 6 (by decide)
     rw [w, F.inner_sub, F.zero 2 2 (by decide)]
     rcases hz5.lt_or_eq with h | h
-    · exact Or.inl (by nlinarith)
+    · exact Or.inl (by nlinarith only [n4, h])
     · rw [h]; exact Or.inr ⟨by ring, Or.inl (by linarith)⟩
   have l5 : FacLex F levK2 ![wK x, 0, 0] 5 false := by
     show LexPos3 (-⟪F.N 5, wK x⟫) (-⟪F.N 5, x 6 - x 2⟫) (-⟪F.N 5, x 0 - x 1⟫)
@@ -309,7 +310,7 @@ theorem lexAny_of_k0k2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x
       F.zero 5 6 (by decide), F.zero 5 2 (by decide), F.zero 5 1 (by decide)]
     have n0 := F.neg 5 0 (by decide)
     rcases h4.lt_or_eq with h | h
-    · exact Or.inl (by nlinarith [mul_pos hz45 (by linarith : (0 : ℝ) < oblX0 x 4 - 1)])
+    · exact Or.inl (by nlinarith only [mul_pos hz45 (by linarith : (0 : ℝ) < oblX0 x 4 - 1), h, n0, hz45])
     · rw [← h]; exact Or.inr ⟨by ring, Or.inr ⟨by ring, by linarith⟩⟩
   obtain ⟨r54, r26⟩ := k0k_rimw F hkJ hS3 h4 hbr
   have h04 := k0k_c04 F hkJ hS3 h4 hst hdec hbr
@@ -346,7 +347,7 @@ private theorem lexAny_of_k0k3 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) 
     have n6 := F.neg 2 6 (by decide)
     rw [w, F.inner_sub, F.zero 2 2 (by decide)]
     rcases hz5.lt_or_eq with h | h
-    · exact Or.inl (by nlinarith)
+    · exact Or.inl (by nlinarith only [n4, h])
     · rw [h]; exact Or.inr ⟨by ring, Or.inl (by linarith)⟩
   obtain ⟨r54, r26⟩ := k0k_rimw F hkJ hS3 h4 hbr
   have h43 := k0k_c43 F hkJ hS3 h4 hst hdec hbr
@@ -372,7 +373,7 @@ theorem k0k_z4 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
     simp only [zK, real_inner_comm (x 4 - x 0), inner_sub_left, inner_sub_right]
   obtain ⟨-, -, -, h54, -, -⟩ := hR
   simp only [ps40] at h54
-  nlinarith
+  nlinarith only [hp, h54, hδ, e]
 
 /-- On class `R1b`, `δ = b5 - b4 < 1` (`2 < 5 < 4 < 6` along `x 4 - x 0` telescopes). -/
 private theorem k0k_d1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
@@ -385,7 +386,7 @@ private theorem k0k_d1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x
   obtain ⟨-, -, h25, -, h46, -⟩ := hR
   simp only [ps40] at h25 h46
   by_contra h; push Not at h
-  nlinarith [mul_le_mul_of_nonneg_right h hz4.le]
+  nlinarith only [mul_le_mul_of_nonneg_right h hz4.le, hp, h25, h46, h, hz4, e]
 
 /-- **On class `R1b`, `346` up along `x 2 - x 1` puts it up along `x 5 - x 0`**:
 `a4 (f(x 5) - f(x 0)) = (a4 δ + b4) (f(x 2) - f(x 1)) - f(x 1) ((a4 - 1)(1 - δ) + c5)` with `0 < δ < 1`. -/
@@ -412,10 +413,10 @@ private theorem k0k_f8 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x
     rw [← hA] at e5
     linear_combination a * e5 - (a - 1) * e4 - (a - 1) * F.f 8 (x 1) * hσ
   have p1 : 0 < (a * (oblX2 x 5 - oblX2 x 4) + oblX2 x 4) * (F.f 8 (x 2) - F.f 8 (x 1)) :=
-    mul_pos (by nlinarith) (by linarith)
+    mul_pos (by nlinarith only [hb4, hδ, hd1, h4, hA8]) (by linarith only [hb4, hδ, hd1, h4, hA8])
   have p2 : 0 < -F.f 8 (x 1) * ((a - 1) * (1 - (oblX2 x 5 - oblX2 x 4)) + oblX6 x 5) :=
-    mul_pos (by linarith) (by nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ a - 1) (by linarith :
-      (0 : ℝ) ≤ 1 - (oblX2 x 5 - oblX2 x 4))])
+    mul_pos (by linarith only [n1, h4, hd1, hc5]) (by linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ a - 1) (by linarith :
+      (0 : ℝ) ≤ 1 - (oblX2 x 5 - oblX2 x 4)), n1, h4, hd1, hc5])
   have : 0 < a * (F.f 8 (x 5) - F.f 8 (x 0)) := by rw [key]; linarith
   exact pos_of_mul_pos_right this (by linarith)
 
@@ -453,7 +454,7 @@ private theorem k0k_a1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x
     rw [e1, r, e2]; simp only [S]; linear_combination ⟪x 2 - x 1, d⟫ * hσ
   have hz5' : zK x 5 = ⟪x 5 - x 0, d⟫ := rfl
   have hz4' : zK x 4 = ⟪u, d⟫ := rfl
-  have hSE : S * ⟪x 2 - x 1, d⟫ < 0 := by nlinarith [mul_pos hc5 hD]
+  have hSE : S * ⟪x 2 - x 1, d⟫ < 0 := by linarith only [mul_pos hc5 hD, hz5, r5, hz5', hc5, hD]
   have hS : 0 < S := by simp only [S]; linarith
   -- the three projections
   have hp := k0k_proj F hkJ hS3 h4 (x 2 - x 4)
@@ -485,10 +486,11 @@ private theorem k0k_a1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x
   by_contra hc; push Not at hc
   have hK0 : ⟪d, d⟫ * p2 - zK x 4 * q2 ≤ 0 := by
     by_contra h; push Not at h
-    nlinarith [mul_pos hδ h]
+    linarith only [mul_pos hδ h, hK, hc, hδ, h]
   have hq : 0 < q2 + ⟪d, d⟫ := by
     by_contra h; push Not at h
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hz4.le h, mul_pos hD h46]
+    nlinarith only [mul_nonpos_of_nonneg_of_nonpos hz4.le h, mul_pos hD h46, hK0, hz4, h, hD, h46,
+      hu6]
   have key : ⟪d, d⟫ * (S * ⟪x 6 - x 4, x 2 - x 1⟫) =
       (⟪d, d⟫ * p2 - zK x 4 * q2) + (q2 + ⟪d, d⟫) * (S * ⟪x 2 - x 1, d⟫) := by
     rw [hve2, hu6, hd6, hz4S]; ring

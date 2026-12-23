@@ -42,9 +42,10 @@ theorem wall_Dpos_scalar {g Y i j k e f β : ℝ} (hg : 0 < g) (hY : 0 < Y) (hi 
   push Not at h
   have h1 : (g + j) * (f * Y + β * j) ≤ (g + j) * (e * k) :=
     mul_le_mul_of_nonneg_left (by linarith) (by linarith)
-  nlinarith [mul_nonneg he.le (mul_nonneg (show 0 ≤ Y + j by linarith) hi), mul_pos hβ (mul_pos hg hY),
-    mul_nonneg hf.le (mul_nonneg hj hY.le), mul_nonneg hβ.le (mul_nonneg hg.le hj),
-    mul_nonneg hf.le (sq_nonneg j)]
+  linarith only [mul_nonneg he.le (mul_nonneg (show 0 ≤ Y + j by linarith) hi),
+    mul_pos hβ (mul_pos hg hY), mul_nonneg hf.le (mul_nonneg hj hY.le),
+    mul_nonneg hβ.le (mul_nonneg hg.le hj), mul_nonneg hf.le (sq_nonneg j), hY, hj, hcap, h1, he,
+    hi, hβ, hg, hf]
 
 theorem wall_V {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) (hU : Uq F = 0) :
     ∃ V : ℝ, 0 < V ∧ V < 1 ∧ oblX0 x 4 = 1 - V * oblX6 x 4 ∧ oblX0 x 5 = 1 - V * oblX6 x 5 ∧
@@ -79,7 +80,7 @@ theorem wall_V {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) (hU : Uq
   rw [y.1, y.2.2] at hgt
   have hV1 : Vq F < 1 := by
     by_contra hV; push Not at hV
-    nlinarith [mul_nonneg (sub_nonneg.2 hV) r0.le]
+    linarith only [mul_nonneg (sub_nonneg.2 hV) r0.le, e3, hgt, hV, r0]
   have hJ : 0 ≤ A59.J8 F := by
     unfold A59.J8
     exact div_nonneg hL.j8 (neg_pos.2 (F.neg 8 1 (by decide))).le
@@ -90,7 +91,7 @@ theorem wall_V {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) (hU : Uq
   have hp : oblX0 x 3 = 1 - Vq F * oblX6 x 3 := by linarith
   have ha : oblX0 x 4 = 1 - Vq F * oblX6 x 4 := by linarith
   rw [hp, ha] at K
-  nlinarith [mul_pos (sub_pos.2 hV1) (sub_pos.2 hlt)]
+  linarith only [mul_pos (sub_pos.2 hV1) (sub_pos.2 hlt), K, hV1, hlt]
 
 theorem wall_Dpos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hβ : 0 < 1 - oblX0 x 5) :
@@ -113,7 +114,7 @@ theorem wall_Dpos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F
   refine wall_Dpos_scalar (g := Gm x 0 0) (Y := Gm x 2 2) (i := -Gm x 0 1) (j := -Gm x 0 2)
     (k := -Gm x 1 2) (e := oblX2 x 5) (f := oblX6 x 5) (β := 1 - oblX0 x 5) g00 hY i0 j0 he hf hβ ?_
   have : Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2 = Gm x 0 0 * Gm x 2 2 - (-Gm x 0 2) ^ 2 := by ring
-  nlinarith [hcap]
+  linarith only [hcap]
 
 
 /-- `(x3 - x2) . (x2 - x0) < 0` (the `key` of `A81.z32_lt`). -/
@@ -140,7 +141,7 @@ theorem wall_key32 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
     rw [hv, hb, A81.inner_vBA]
   rw [c00, c01, c02, c11, c12] at P
   rw [eq]
-  nlinarith [P]
+  linarith only [P]
 
 set_option maxHeartbeats 3200000 in
 theorem part11b_proof : Part11b_Walls := by

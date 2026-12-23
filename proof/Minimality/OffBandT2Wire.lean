@@ -153,11 +153,11 @@ private theorem l5_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   exF at a1 a2 a6 f1 d5 d4 n81 hL'
   simp only [e30, e31, e32] at hG'
   have K := l5_guards (a := Y 4 0) (b := Y 4 1) (c := Y 4 2) (d := Y 5 0) (e := Y 5 1)
-    (f := Y 5 2) (s := s) (t := t) H.p41 H.p52 (by linarith) (by linarith) (by linarith)
-    (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
-    (by linarith) (by unfold lam589; linarith) hσ' hG'
+    (f := Y 5 2) (s := s) (t := t) H.p41 H.p52 (by linarith only [hr, hq1, e31, hA4]) (by linarith only [hr, hq1, e31, hA4]) (by linarith only [hr, hq1, e31, hA4])
+    (by linarith only [a1, a2, a6, f1, d5, d4]) (by linarith only [a1, a2, a6, f1, d5, d4]) (by linarith only [a1, a2, a6, f1, d5, d4]) (by linarith only [a1, a2, a6, f1, d5, d4]) (by linarith only [a1, a2, a6, f1, d5, d4]) (by linarith only [a1, a2, a6, f1, d5, d4])
+    (by linarith only [n81, hL']) (by unfold lam589; linarith only [n81, hL']) hσ' hG'
   obtain ⟨k1, k2, k3, k4, k5⟩ := K
-  exact l5_of_not_rupert H (by linarith) (by linarith) (by linarith) (by linarith)
+  exact l5_of_not_rupert H (by linarith only [k1, k2, k3, k4]) (by linarith only [k1, k2, k3, k4]) (by linarith only [k1, k2, k3, k4]) (by linarith only [k1, k2, k3, k4])
     (by linarith) E hE hnot
 
 /-- **Mirror**: `gdet (x o pi24) < 0` is `0 < gmB`. -/
@@ -181,7 +181,7 @@ theorem gm_of_mirror {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val, Pi.sub_apply, Function.comp_apply, s0, s1, s2, hY0, hY2, hY6] at hg'
   unfold gmB
-  nlinarith [hg']
+  linarith only [hg']
 
 /-- Named (sampled 363 / 363, exact) facts for P4: `p < a`, `q d - p (e-1) > 0`, and three
 facet-sign literals at `u34 = Y3 - Y4` (`hx2, hx5, hx8` of `p4_of_not_rupert`). -/
@@ -204,7 +204,7 @@ theorem xy_T2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 :
   unfold sigB at hσ'
   unfold tauB at hτ'
   have hX := x_nonneg_T2 (a := Y 4 0) (b := Y 4 1) (c := Y 4 2) (d := Y 5 0) (e := Y 5 1)
-    (f := Y 5 2) (s := s) (t := t) H.ht H.hst (by linarith) (by linarith)
+    (f := Y 5 2) (s := s) (t := t) H.ht H.hst (by linarith only [hσ', hτ']) (by linarith only [hσ', hτ'])
   have hYn := y_nonpos_T2 (a := Y 4 0) (b := Y 4 1) (c := Y 4 2) (d := Y 5 0) (e := Y 5 1)
     (f := Y 5 2) (s := s) (t := t) H.ht hs1 hX (by linarith)
   have he := e_gt_one_T2 (a := Y 4 0) (b := Y 4 1) (c := Y 4 2) (d := Y 5 0) (e := Y 5 1)
@@ -227,7 +227,7 @@ theorem p4_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 
   rw [e31, e30] at hqd'
   rw [e30] at hpa'
   exF at d5 g2 g5 g8
-  exact p4_of_not_rupert H hs1 (by linarith) (by linarith [hX, hYn, d5]) (by linarith) (by linarith)
+  exact p4_of_not_rupert H hs1 (by linarith only [g2, hX, hYn, d5, g5, hqd']) (by linarith only [hX, hYn, d5, g2, g5, hqd']) (by linarith only [g2, hX, hYn, d5, g5, hqd']) (by linarith only [g2, hX, hYn, d5, g5, hqd'])
     (by linarith) (by linarith) E hE hnot
 
 /-- **L2 row** (`T0536`). -/
@@ -246,7 +246,7 @@ private theorem l2_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   exF at a2
   have hD : 0 < Y 4 1 * (Y 5 0 + Y 5 1 + Y 5 2 - 1) +
       Y 5 1 * ((Y 5 1 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 4 1 * (Y 5 0 + Y 5 2)) := by
-    have h1 : 0 < Y 5 0 + Y 5 1 + Y 5 2 - 1 := by nlinarith
+    have h1 : 0 < Y 5 0 + Y 5 1 + Y 5 2 - 1 := by linarith only [hYn, a2]
     exact add_pos_of_pos_of_nonneg (mul_pos H.p41 h1) (mul_nonneg H.p51.le hX)
   have hs1p : 0 < s - 1 := sub_pos.2 hs1
   have hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
@@ -254,7 +254,7 @@ private theorem l2_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     have h1 := mul_pos hs1p hD
     have hz : Y 5 1 * ((s-1)*((Y 5 1 - 1)*(Y 4 0 + Y 4 2 - 1) - Y 4 1*(Y 5 0 + Y 5 2)) +
       t*((Y 4 2 - 1)*(Y 5 0 + Y 5 1 - 1) - Y 5 2*(Y 4 0 + Y 4 1))) = 0 := by rw [hσ']; ring
-    nlinarith [h1, hz]
+    linarith only [h1, hz]
   exact t0536_of_not_rupert H he hq1 hx0 hN E hE hnot
 
 /-! ## x-level wiring (frame Gram form `pr (Gm x) u v`) -/

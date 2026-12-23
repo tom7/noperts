@@ -4,6 +4,7 @@ public import Minimality.FaceChain
 public import Minimality.L8T3
 public import Minimality.SixClass
 public import Nopert
+import Mathlib.Analysis.InnerProductSpace.Dual
 
 @[expose] public section
 

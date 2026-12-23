@@ -28,21 +28,23 @@ theorem alg_e (gg gb gc bc YY w d1 e f : ℝ) (hw : 0 < w) (hgb : gb ≤ 0) (hbc
     (hPos : 0 < gg + 2 * w * gc + w ^ 2 * YY) (hd : 0 ≤ d1) (he : 0 < e) (hf : 0 < f)
     (hNP : d1 * (gg + w * gc) + e * (gb + w * bc) + f * (gc + w * YY) = 0) :
     w * (d1 + f) ≤ e := by
-  have hB0 : 0 ≤ -(gb + w * bc) := by nlinarith [mul_nonneg hw.le (neg_nonneg.2 hbc)]
+  have hB0 : 0 ≤ -(gb + w * bc) := by linarith only [mul_nonneg hw.le (neg_nonneg.2 hbc), hgb, hw, hbc]
   have hCA : gg + w * gc ≤ gc + w * YY := by linarith
-  have hAB : w * (-(gb + w * bc)) ≤ gg + w * gc := by nlinarith
+  have hAB : w * (-(gb + w * bc)) ≤ gg + w * gc := by linarith only [hPP]
   have hA0 : 0 ≤ gg + w * gc := le_trans (mul_nonneg hw.le hB0) hAB
   have hC0 : 0 < gc + w * YY := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg hw.le (sub_nonneg.2 hCA)]
+    nlinarith only [mul_nonneg hw.le (sub_nonneg.2 hCA), hcap, hPos, h, hw]
   have key : e * (-(gb + w * bc)) = d1 * (gg + w * gc) + f * (gc + w * YY) := by linarith
   have hBpos : 0 < -(gb + w * bc) := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg hd hA0, mul_pos hf hC0, mul_nonpos_of_nonneg_of_nonpos he.le h]
+    linarith only [mul_nonneg hd hA0, mul_pos hf hC0, mul_nonpos_of_nonneg_of_nonpos he.le h, hNP,
+      hd, hA0, hf, hC0, he, h]
   have : w * (d1 + f) * (-(gb + w * bc)) ≤ e * (-(gb + w * bc)) := by
     rw [key]
-    nlinarith [mul_nonneg hd (sub_nonneg.2 (le_trans hAB (le_refl _))), mul_le_mul_of_nonneg_left hAB hd,
-      mul_le_mul_of_nonneg_left (le_trans hAB hCA) hf.le]
+    linarith only [mul_nonneg hd (sub_nonneg.2 (le_trans hAB (le_refl _))),
+      mul_le_mul_of_nonneg_left hAB hd, mul_le_mul_of_nonneg_left (le_trans hAB hCA) hf.le, hd, hAB,
+      hCA, hf]
   exact le_of_mul_le_mul_right this hBpos
 
 private theorem gram_N (a b c n : ℝ³) (d' e f w : ℝ) (hn : n = d' • a + e • b + f • c) :
@@ -140,7 +142,7 @@ private theorem n7Pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s
   have hk := F.neg 7 1 (by decide)
   have hw := w_pos C.1.1
   apply mul_pos (neg_pos.2 hk)
-  nlinarith
+  nlinarith only [hc, hf, hw]
 
 theorem b6_lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t) :
     ⟪x 6 - x 0, x 5 - x 0⟫ < ⟪x 2 - x 0, x 5 - x 0⟫ := by
@@ -246,14 +248,16 @@ theorem sweep_gt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t) (
     have hX := n8_F4_pos F
     have hs1 : s ≤ 1 := by
       by_contra h; push Not at h
-      nlinarith [mul_pos (sub_pos.2 h) hX, mul_nonneg ht.le h8a]
+      linarith only [mul_pos (sub_pos.2 h) hX, mul_nonneg ht.le h8a, e83, e8, h, hX, ht, h8a]
     have e3 : ⟪x 3 - x 0, x 5 - x 0⟫ = s * ⟪x 4 - x 0, x 5 - x 0⟫ + t * ⟪x 5 - x 0, x 5 - x 0⟫ := by
       rw [hx3, inner_add_left, real_inner_smul_left, real_inner_smul_left]
     have hB4 : ⟪x 4 - x 0, x 5 - x 0⟫ < 0 := by
       by_contra h; push Not at h
-      nlinarith [mul_nonneg hs.le h, mul_nonneg (sub_nonneg.2 ht1) hB5.le]
+      linarith only [mul_nonneg hs.le h, mul_nonneg (sub_nonneg.2 ht1) hB5.le, hB3, hlt, e3, hs, h,
+        ht1, hB5]
     have h43 : ⟪x 4 - x 0, x 5 - x 0⟫ < ⟪x 3 - x 0, x 5 - x 0⟫ := by
-      nlinarith [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 hB4.le), mul_pos ht hB5]
+      linarith only [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 hB4.le), mul_pos ht hB5, e3, hs1,
+        hB4, ht, hB5]
     exact mmLong_closer2 F _ _ _ f6 f7 f8 g2 g3 g4 g5 (ll_of_lt (key 6 2 hB6)) l25
       (ll_of_lt (key 3 5 (by rw [hB3]; exact hlt))) (ll_of_lt (key 4 3 h43))
   · -- facet 8 down
@@ -279,7 +283,8 @@ theorem sweep_eq1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t) 
   have hz0e : ⟪x 0 - x 1, x 5 - x 0⟫ = 0 := by
     have h2 := n2
     rw [hd] at h2
-    nlinarith [mul_nonneg he.le (neg_nonneg.2 hO.1), mul_nonneg hf.le (neg_nonneg.2 hO.2.1)]
+    linarith only [mul_nonneg he.le (neg_nonneg.2 hO.1), mul_nonneg hf.le (neg_nonneg.2 hO.2.1),
+      hz0, h2, he, hf]
   have hNP1 : ⟪x 5 - x 0, (x 0 - x 1) + omega3 x • (x 6 - x 1)⟫ =
       ⟪x 0 - x 1, x 5 - x 0⟫ + omega3 x * ⟪x 6 - x 1, x 5 - x 0⟫ := by
     rw [inner_add_right, real_inner_smul_right, real_inner_comm (x 5 - x 0) (x 0 - x 1),
@@ -294,12 +299,12 @@ theorem sweep_eq1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t) 
   have hB5 := inner_F5_pos F
   have hz2 : 0 < ⟪x 2 - x 1, x 5 - x 0⟫ := by
     by_contra h; push Not at h
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos he.le h]
+    linarith only [mul_nonpos_of_nonneg_of_nonpos he.le h, hNN, hB5, he, h]
   have e : ⟪x 2 - x 5, x 5 - x 0⟫ = ⟪x 2 - x 1, x 5 - x 0⟫ - ⟪x 0 - x 1, x 5 - x 0⟫ -
       ⟪x 5 - x 0, x 5 - x 0⟫ := by
     rw [← inner_sub_left, ← inner_sub_left]; congr 1; abel
   rw [e, hz0e, hNN]
-  nlinarith [mul_pos hz2 (sub_pos.2 he1)]
+  linarith only [mul_pos hz2 (sub_pos.2 he1), hz2, he1]
 
 theorem swOpen38 : A41f2.SwOpen38 := by
   intro x F s t C

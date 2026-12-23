@@ -110,7 +110,7 @@ theorem par_lex (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hs : N.s < 
       have m3 : ⟪x _, x 6 - x 4⟫ ≤ ⟪x _, x 6 - x 4⟫ := key_base m3
       have m4 : ⟪x _, x 6 - x 4⟫ ≤ ⟪x _, x 6 - x 4⟫ := key_base m4
       simp at m1 m2 m3 m4
-      linarith
+      linarith only [k12, m1, k63, m4, k46, m2]
 
 /-- **T1 Step 2 (`K = 0`, `be > 0`)**: `U` is normal to facet `1456` (`⟪U, B⟫ = ⟪U, C⟫ = 0`),
     `⟪B, C⟫ < 0`.  The 3-level lex view `(U, -B, -C)` on the 6-vertex rim `021465` is unimodal. -/
@@ -249,7 +249,7 @@ theorem lu_be_pos (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hs : N.s 
   have zB_inc : ∀ a b : ℕ, 3 ≤ a → a < b → b < 6 → zB a < zB b := by
     intro a b ha hab hb
     have ha6 : a < 6 := by omega
-    interval_cases a <;> interval_cases b <;> simp [zB] <;> linarith
+    interval_cases a <;> interval_cases b <;> simp [zB] <;> linarith only [b46, b65]
   rcases hc with hc | hc
   · -- m1: j ≤ i, m2: j ≤ l, m3: r ≤ i, m4: r ≤ l
     obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
@@ -257,9 +257,9 @@ theorem lu_be_pos (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hs : N.s 
     have hl2 : 2 ≤ l := by omega
     have hj2 : 2 ≤ j := by
       by_contra h; push Not at h
-      linarith [zU_hi j h, zU_lo l hl2 (by omega)]
+      linarith only [zU_hi j h, zU_lo l hl2 (by omega), h2, h, hl2, hlr, hr6]
     have hl3 : 3 ≤ l := by omega
-    have t4 : zB r ≤ zB l := key_tilt m4 (by linarith [zU_lo r (by omega) hr6, zU_lo l hl2 (by omega)])
+    have t4 : zB r ≤ zB l := key_tilt m4 (by linarith only [zU_lo r (by omega) hr6, zU_lo l hl2 (by omega), hlr, hr6, hl3, hl2])
     linarith [zB_inc l r hl3 hlr hr6]
   · -- m1: i ≤ j, m2: i ≤ r, m3: l ≤ j, m4: l ≤ r
     obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
@@ -267,10 +267,10 @@ theorem lu_be_pos (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hs : N.s 
     have hr3 : 3 ≤ r := by omega
     have hi2 : 2 ≤ i := by
       by_contra h; push Not at h
-      linarith [zU_hi i h, zU_lo r (by omega) hr6]
+      linarith only [zU_hi i h, zU_lo r (by omega) hr6, h2, h, hr6, hr3]
     have h3j : 3 ≤ j := by omega
-    have t3 : zB l ≤ zB j := key_tilt m3 (by linarith [zU_lo l (by omega) (by omega), zU_lo j (by omega) (by omega)])
-    linarith [zB_inc j l h3j hjl (by omega)]
+    have t3 : zB l ≤ zB j := key_tilt m3 (by linarith only [zU_lo l (by omega) (by omega), zU_lo j (by omega) (by omega), hij, hjl, hi2, hlr, hr6, hr3, h3j])
+    linarith only [zB_inc j l h3j hjl (by omega), t3, h3j, hjl, hlr, hr6, hr3]
 
 /-- **T1 Step 2 (`K = 0`, `be = 0`)**: `U` is normal to facet `1456` (`⟪U, B⟫ = ⟪U, C⟫ = 0`),
     `⟪B, C⟫ < 0`, `be = 0` (so `t * k = e`, `F4(U) = 0`).
@@ -382,7 +382,7 @@ theorem lu_be_zero (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hs : N.s
     rw [inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left, real_inner_smul_left,
       real_inner_smul_left, hBU, hCU] at h
     have h' : ⟪x 2 - x 6, x 3 - x 6⟫ = N.h2 * ⟪x 3 - x 6, x 3 - x 6⟫ :=
-      mul_left_cancel₀ hsg.ne' (by linarith)
+      mul_left_cancel₀ hsg.ne' (by linarith only [h])
     rw [inner_sub_left] at h'; linarith [mul_pos N.hh2 hUU]
   have eB : ∀ y : ℝ³, ⟪y, x 6 - x 4⟫ = -⟪y, x 4 - x 6⟫ := fun y => by rw [← inner_neg_right, neg_sub]
   have b46 : ⟪x 4, x 6 - x 4⟫ < ⟪x 6, x 6 - x 4⟫ := by
@@ -399,7 +399,7 @@ theorem lu_be_zero (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hs : N.s
       have h1 := key_base m1; have h2 := key_base m2; have h3 := key_base m3; have h4 := key_base m4
       simp at h1 h2 h3 h4
       first
-        | linarith
+        | linarith only [u4, u2, h2, u0, u5, h1]
         | (have t4 := key_tilt m4 (by simp; linarith); simp at t4; linarith)
 
 /-- **T1 Step 1 (`R2`)**: view `(x 2 - x 0, x 2 - x 4, 0)` on the 4-vertex rim `0143`.
@@ -507,7 +507,7 @@ private theorem r2_step1 (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hk
     have b1 : ⟪x 1, x 2 - x 0⟫ ≤ ⟪x 0, x 2 - x 0⟫ := key_base m1
     have b4 : ⟪x 3, x 2 - x 0⟫ ≤ ⟪x 4, x 2 - x 0⟫ := key_base m4
     have hYgeX : (N.h2 - N.h0) * ⟪x 3 - x 6, x 3 - x 6⟫ ≤ m * ⟪x 4 - x 6, x 4 - x 6⟫ := by linarith
-    nlinarith [N.hh0]
+    nlinarith only [N.hh0, z01, b1, z36, z46, hp0_gt, hYpos, b4]
   · -- m1: 0 ≤ 1, m2: 0 ≤ 3, m3: 4 ≤ 1, m4: 4 ≤ 3
     obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
     have b3 : ⟪x 4, x 2 - x 0⟫ ≤ ⟪x 1, x 2 - x 0⟫ := key_base m3
@@ -635,7 +635,7 @@ private theorem r1_step1 (N : NF29 x) (hst : 1 < N.s + N.t) (hkh : N.h0 < N.h2)
     have : 0 < N.h2 - (N.h2 - -N.b2 / N.t) := by linarith
     have : 0 < N.h2 * ((N.h2 - N.h0) * ⟪x 3 - x 6, x 3 - x 6⟫) -
         (N.h2 - -N.b2 / N.t) * (m * ⟪x 4 - x 6, x 4 - x 6⟫) := by
-      nlinarith [N.hh2]
+      nlinarith only [N.hh2, hp2_lt, hYpos, hXY]
     linarith
   have hcase : (i = 0 ∧ j = 1 ∧ l = 2 ∧ r = 3) ∨ (i = 0 ∧ j = 1 ∧ l = 2 ∧ r = 4) ∨
       (i = 0 ∧ j = 1 ∧ l = 3 ∧ r = 4) ∨ (i = 0 ∧ j = 2 ∧ l = 3 ∧ r = 4) ∨
@@ -737,7 +737,7 @@ theorem m_pos (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hs : N.s < 1)
         mul_pos N.ht h356
       rw [hid356] at ht356
       have h1 : N.t < S * (N.b0 + N.t * N.h0) := by linarith [hSb, mul_pos hsg (mul_pos N.ht N.hh0)]
-      nlinarith [N.ht]
+      nlinarith only [N.ht, ht356, h1, hst, hs]
   have : 0 < (N.b0 + -N.b2 - N.t * (N.h2 - N.h0)) / N.t := div_pos hm_t N.ht
   have e : (N.b0 + -N.b2 - N.t * (N.h2 - N.h0)) / N.t = (N.b0 + -N.b2) / N.t - (N.h2 - N.h0) := by
     field_simp [N.ht.ne']
@@ -801,7 +801,7 @@ theorem par_closed (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hs : N.s
         rw [real_inner_smul_left, hK, mul_zero, inner_add_left, real_inner_smul_left,
           real_inner_smul_left, real_inner_comm (x 4 - x 6) (x 5 - x 6)] at h
         have : N.t * ⟪x 4 - x 6, x 5 - x 6⟫ = -((1 - N.t) * ⟪x 4 - x 6, x 4 - x 6⟫) := by linarith
-        nlinarith [mul_pos (sub_pos.2 ht1) hBB, N.ht]
+        nlinarith only [mul_pos (sub_pos.2 ht1) hBB, N.ht, h, ht1, hBB, hst, hs]
       rcases lt_or_eq_of_le hbe with hpos | heq
       · exact lu_be_pos N hb0 hst hs hX hV hgz hpos hUB hUC hBC
       · exact lu_be_zero N hb0 hst hs hX hV hgz heq.symm hUB hUC hBC

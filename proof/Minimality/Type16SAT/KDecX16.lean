@@ -1,15 +1,12 @@
 module
 
 public import Minimality.Type16SAT.KDecK16
-public import Minimality.Type16SAT.TabX
+public import Minimality.Type16SAT.Shape
 
 @[expose] public section
 
 /-!
-# Type 16: the dispatcher with a class clause and the extra triple routes (`rowSKX`, `caseSKX_of_unsat`)
-
-`row4OKX` is the family 13 check `row4OK` over the extended table `tab3X` (`TabX.lean`).  `rowSKXc` is `rowSKc` (`KDecK16`), or a
-family 13 row passing `row4OKX`.  The soundness proof is that of `row4OK_sound` with `entOK_tab3X`.
+# Type 16: a clause with both signs of a nonzero atom holds (`holdsW_atom_ne`)
 -/
 
 set_option autoImplicit false
@@ -19,6 +16,8 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H16.SAT.shape
 namespace Minimality.H16K.SAT
 open Minimality.H29.SAT Minimality.H16.SAT Minimality.H16T.SAT
 

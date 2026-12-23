@@ -2,6 +2,7 @@ module
 
 public import MathlibSubset
 public import MinimalityExtra.NoUnimodalCheck
+import Mathlib.Data.List.GetD
 
 /-!
 # Open neighbourhood of the no-unimodal-view point set: the checker

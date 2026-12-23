@@ -111,14 +111,14 @@ theorem tilt_exists_dot (a b : ℝ³) (hli : LinearIndependent ℝ ![a, b]) (e1 
 theorem neg_eps (u v : ℝ) (h : u < 0 ∨ v < 0) :
     ∃ e1 e2 : ℝ, 0 < e1 ∧ 0 < e2 ∧ u * e1 + v * e2 < 0 := by
   rcases h with h | h
-  · refine ⟨1, -u / (2 * (|v| + 1)), one_pos, by have := abs_nonneg v; apply div_pos <;> nlinarith, ?_⟩
+  · refine ⟨1, -u / (2 * (|v| + 1)), one_pos, by have := abs_nonneg v; apply div_pos <;> nlinarith only [h, this], ?_⟩
     have hv := le_abs_self v
     have hv' := neg_abs_le v
     have h0 := abs_nonneg v
     have hq : -u / (2 * (|v| + 1)) * (|v| + 1) = -u / 2 := by field_simp
     have : v * (-u / (2 * (|v| + 1))) ≤ |v| * (-u / (2 * (|v| + 1))) := by
       apply mul_le_mul_of_nonneg_right hv
-      apply div_nonneg <;> nlinarith
+      apply div_nonneg <;> nlinarith only [h, hv, hv']
     nlinarith
   · refine ⟨-v / (2 * (|u| + 1)), 1, by have := abs_nonneg u; apply div_pos <;> nlinarith, one_pos, ?_⟩
     have hu := le_abs_self u
@@ -310,7 +310,7 @@ theorem subC_ME {s t : ℝ} (hF : H38Facts x F s t) {u v : ℝ} (hv : 0 ≤ v)
     have hb : 0 < ⟪x 2 - x 6, F.N 2⟫ := by
       rw [real_inner_comm, F.inner_sub, F.zero 2 2 (by decide)]; have := F.neg 2 6 (by decide); linarith
     rw [hQ, inner_add_left, real_inner_smul_left, real_inner_smul_left, ha]
-    nlinarith [mul_nonneg hv hb.le]
+    linarith only [mul_nonneg hv hb.le, hv, hb]
   have hEE : 0 < ⟪x 2 - x 0, x 2 - x 0⟫ := real_inner_self_pos.2 hEne
   have hWW : 0 < ⟪Wn x, Wn x⟫ := real_inner_self_pos.2 hWne
   have hNN2 : 0 < ⟪F.N 2, F.N 2⟫ := real_inner_self_pos.2 hN2ne
@@ -322,9 +322,9 @@ theorem subC_ME {s t : ℝ} (hF : H38Facts x F s t) {u v : ℝ} (hv : 0 ≤ v)
     have t1 : ⟪x 4 - x 0, x 2 - x 0⟫ * ⟪F.N 3, x 2 - x 0⟫ / ⟪x 2 - x 0, x 2 - x 0⟫ < 0 :=
       div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hc hQE) hEE
     have t2 : ⟪x 4 - x 0, Wn x⟫ * ⟪F.N 3, Wn x⟫ / ⟪Wn x, Wn x⟫ ≤ 0 :=
-      div_nonpos_of_nonpos_of_nonneg (by nlinarith [hws.1]) hWW.le
+      div_nonpos_of_nonpos_of_nonneg (by nlinarith only [hws.1, hMW]) hWW.le
     have t3 : ⟪x 4 - x 0, F.N 2⟫ * ⟪F.N 3, F.N 2⟫ / ⟪F.N 2, F.N 2⟫ ≤ 0 :=
-      div_nonpos_of_nonpos_of_nonneg (by nlinarith) hNN2.le
+      div_nonpos_of_nonpos_of_nonneg (by nlinarith only [hMN2, hQN2]) hNN2.le
     linarith
   have hMN : ⟪x 4 - x 0, x 5 - x 0⟫ ≤ 0 := by
     have key := orth3_inner (x 2 - x 0) (Wn x) (F.N 2) (x 4 - x 0) (x 5 - x 0) hEne hWne hN2ne hEW hEN2 hWN2
@@ -335,9 +335,9 @@ theorem subC_ME {s t : ℝ} (hF : H38Facts x F s t) {u v : ℝ} (hv : 0 ≤ v)
       rw [real_inner_comm, F.inner_sub, F.zero 2 5 (by decide), F.zero 2 0 (by decide)]; ring
     rw [nN2] at key
     have t1 : ⟪x 4 - x 0, x 2 - x 0⟫ * ⟪x 5 - x 0, x 2 - x 0⟫ / ⟪x 2 - x 0, x 2 - x 0⟫ ≤ 0 :=
-      div_nonpos_of_nonpos_of_nonneg (by nlinarith) hEE.le
+      div_nonpos_of_nonpos_of_nonneg (by nlinarith only [hME, nE]) hEE.le
     have t2 : ⟪x 4 - x 0, Wn x⟫ * ⟪x 5 - x 0, Wn x⟫ / ⟪Wn x, Wn x⟫ ≤ 0 :=
-      div_nonpos_of_nonpos_of_nonneg (by nlinarith) hWW.le
+      div_nonpos_of_nonpos_of_nonneg (by nlinarith only [hMW, nW]) hWW.le
     rw [key]
     simp only [mul_zero, zero_div, add_zero]
     linarith
@@ -360,7 +360,8 @@ theorem subC {s t : ℝ} (hF : H38Facts x F s t) (hOpen : Open38 x)
   have hs := h38_hs hF
   by_contra hlt
   push Not at hlt
-  nlinarith [mul_nonneg hs.le (neg_nonneg.2 hMN), mul_pos hNN (sub_pos.2 hlt)]
+  linarith only [mul_nonneg hs.le (neg_nonneg.2 hMN), mul_pos hNN (sub_pos.2 hlt), hop, hs, hMN,
+    hNN, hlt]
 
 theorem subC_holds : SubC x F :=
   fun hF hOpen h5 hF2 hF6 hF3 => subC F (h38Facts_of_b17 hF) hOpen h5 hF2 hF6 hF3

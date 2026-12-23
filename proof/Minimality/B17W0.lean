@@ -30,30 +30,28 @@ variable {x : Fin 7 → ℝ³}
 
 theorem alg_B3 {p q r m B0 B2 B6 : ℝ} (hp : 0 < p) (hr : 1 < r) (hm : p + q ≤ m * (r - 1))
     (hB : B2 ≤ B0) (hB2 : B2 ≤ 0) (hW : 0 < B6 + m * B2) : B6 < p * B0 + q * B2 + r * B6 := by
-  nlinarith [mul_pos (sub_pos.2 hr) hW, mul_nonneg hp.le (sub_nonneg.2 hB),
-    mul_nonneg (sub_nonneg.2 hm) (neg_nonneg.2 hB2)]
+  linarith only [mul_pos (sub_pos.2 hr) hW, mul_nonneg hp.le (sub_nonneg.2 hB),
+    mul_nonneg (sub_nonneg.2 hm) (neg_nonneg.2 hB2), hr, hW, hp, hB, hm, hB2]
 
 private theorem alg_B5 {d e f m B0 B2 B6 : ℝ} (hd : 0 < d) (hf : 0 < f) (hm : d + e - 1 = m * f)
     (hB : B2 ≤ B0) (hW : 0 < B6 + m * B2) : B2 < d * B0 + e * B2 + f * B6 := by
   have : d * B0 + e * B2 + f * B6 - B2 = d * (B0 - B2) + f * (B6 + m * B2) := by
     linear_combination B2 * hm
-  nlinarith [mul_nonneg hd.le (sub_nonneg.2 hB), mul_pos hf hW]
+  linarith only [mul_nonneg hd.le (sub_nonneg.2 hB), mul_pos hf hW, this, hd, hB, hf, hW]
 
 private theorem alg_B4 {a b c m B0 B2 B6 : ℝ} (hc : 0 < c) (h1 : a + b - 1 < c * m) (h2 : a < 1 → b ≤ c * m)
     (hB : B2 ≤ B0) (hB0 : B0 ≤ 0) (hB2 : B2 ≤ 0) (hW : 0 < B6 + m * B2) :
     B0 < a * B0 + b * B2 + c * B6 := by
   rcases le_or_gt 1 a with ha | ha
-  · nlinarith [mul_nonneg (sub_nonneg.2 ha) (sub_nonneg.2 hB), mul_pos hc hW,
-      mul_nonneg (sub_pos.2 h1).le (neg_nonneg.2 hB2)]
-  · nlinarith [mul_nonneg (sub_pos.2 ha).le (neg_nonneg.2 hB0),
-      mul_nonneg (sub_nonneg.2 (h2 ha)) (neg_nonneg.2 hB2), mul_pos hc hW]
+  · linarith only [mul_nonneg (sub_nonneg.2 ha) (sub_nonneg.2 hB), mul_pos hc hW, mul_nonneg (sub_pos.2 h1).le (neg_nonneg.2 hB2), ha, hB, hc, hW, h1, hB2]
+  · linarith only [mul_nonneg (sub_pos.2 ha).le (neg_nonneg.2 hB0), mul_nonneg (sub_nonneg.2 (h2 ha)) (neg_nonneg.2 hB2), mul_pos hc hW, ha, hB0, hB2, hc, hW]
 
 private theorem alg_B64 {a b c m B0 B2 B6 : ℝ} (ha : 0 < a) (hm : 0 < m) (hab : 0 < a + b)
     (hc : a + b < m * (c - 1)) (hB : B2 ≤ B0) (hB2 : B2 ≤ 0) (hW : 0 < B6 + m * B2) :
     B6 < a * B0 + b * B2 + c * B6 := by
   have hc1 : 0 < c - 1 := (mul_pos_iff_of_pos_left hm).1 (by linarith)
-  nlinarith [mul_nonneg ha.le (sub_nonneg.2 hB), mul_nonneg (sub_pos.2 hc).le (neg_nonneg.2 hB2),
-    mul_pos hc1 hW]
+  linarith only [mul_nonneg ha.le (sub_nonneg.2 hB),
+    mul_nonneg (sub_pos.2 hc).le (neg_nonneg.2 hB2), mul_pos hc1 hW, ha, hB, hc, hB2, hc1, hW]
 
 /-- from `m u2 + g >= 0` and the two incidences of face `8`: `a + b < m (c - 1)`. -/
 theorem n8_alg {a b c p q r w m u0 u2 g : ℝ} (hg : 0 < g) (hu2 : u2 < g) (hp : 0 < p) (hq : 0 < q)
@@ -71,7 +69,8 @@ theorem n8_alg {a b c p q r w m u0 u2 g : ℝ} (hg : 0 < g) (hu2 : u2 < g) (hp :
     exact (mul_pos_iff_of_pos_right (sub_pos.2 hu2)).1 h0
   have hE : 0 < (p + q) * u2 + (r - 1) * g := by
     have h0 : 0 < m * ((p + q) * u2 + (r - 1) * g) := by
-      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ p + q) hn, mul_pos (sub_pos.2 hmr) hg]
+      linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ p + q) hn,
+        mul_pos (sub_pos.2 hmr) hg, hp, hq, hn, hmr, hg]
     exact (mul_pos_iff_of_pos_left hm0).1 h0
   have hu20 : 0 < u2 - u0 := by
     have h0 : p * (u2 - u0) = (p + q) * u2 + (r - 1) * g := by linear_combination (-1 : ℝ) * hA
@@ -87,8 +86,8 @@ theorem n8_alg {a b c p q r w m u0 u2 g : ℝ} (hg : 0 < g) (hu2 : u2 < g) (hp :
     exact (mul_pos_iff_of_pos_left (by linarith : (0 : ℝ) < p + q)).1 (by linarith)
   by_contra hn'
   push Not at hn'
-  nlinarith [mul_le_mul_of_nonneg_right hn' (by linarith : (0 : ℝ) ≤ r - 1),
-    mul_lt_mul_of_pos_right hmr hc1]
+  linarith only [mul_le_mul_of_nonneg_right hn' (by linarith : (0 : ℝ) ≤ r - 1),
+    mul_lt_mul_of_pos_right hmr hc1, hr, h5, hn', hmr, hc1]
 
 /-- `n6 . W0 > 0` algebra. -/
 private theorem alg_n6 {p q r d e f m h α γ : ℝ} (hd : 0 < d) (hm0 : 0 < m) (hh : 0 < h) (hrd : 0 < r * d - p * f)
@@ -96,7 +95,7 @@ private theorem alg_n6 {p q r d e f m h α γ : ℝ} (hd : 0 < d) (hm0 : 0 < m) 
     (e3 : h = p * α + q * h + r * γ) (e5 : h = d * α + e * h + f * γ) : 0 < m * h + γ := by
   have key : (r * d - p * f) * (m * h + γ) = d * (m * r - p - q + 1) * h := by
     linear_combination (-d) * e3 + p * e5 + (p * h) * hmf
-  have hpos : 0 < d * (m * r - p - q + 1) * h := mul_pos (mul_pos hd (by nlinarith)) hh
+  have hpos : 0 < d * (m * r - p - q + 1) * h := mul_pos (mul_pos hd (by linarith only [hm0, hmr])) hh
   rw [← key] at hpos
   exact (mul_pos_iff_of_pos_left hrd).1 hpos
 
@@ -105,20 +104,21 @@ theorem alg_cm_b {a b c d e f l m q r s t : ℝ} (hb : 0 < b) (hc : 0 < c) (hf :
     (ht : 0 < t) (hl : 0 < l) (hm : 0 < m) (hr : 0 < r) (F1 : a + b - 1 < c * m) (F2 : d + f - 1 < e * l)
     (hlb : l * b = a + c - 1) (hmf : d + e - 1 = m * f) (hq : q = s * b + t * e) (hr' : r = s * c + t * f)
     (hqm : q < m * r) : b < c * m := by
-  have h1 : (1 + l) * b < (1 + m) * c := by nlinarith
-  have h2 : (1 + m) * f < (1 + l) * e := by nlinarith
+  have h1 : (1 + l) * b < (1 + m) * c := by linarith only [F1, hlb]
+  have h2 : (1 + m) * f < (1 + l) * e := by linarith only [F2, hmf]
   have hAB : 0 < (1 + l) * (1 + m) := mul_pos (by linarith) (by linarith)
   have hbf : b * f < c * e := by
     have := mul_lt_mul'' h1 h2 (by positivity) (by positivity)
     by_contra h
     push Not at h
-    nlinarith [mul_le_mul_of_nonneg_left h hAB.le]
+    linarith only [mul_le_mul_of_nonneg_left h hAB.le, this, h, hAB]
   have hcq : b * r < c * q := by
     have : c * q - b * r = t * (c * e - b * f) := by rw [hq, hr']; ring
-    nlinarith [mul_pos ht (sub_pos.2 hbf)]
+    linarith only [mul_pos ht (sub_pos.2 hbf), this, ht, hbf]
   by_contra h
   push Not at h
-  nlinarith [mul_le_mul_of_nonneg_right h hr.le, mul_lt_mul_of_pos_left hqm hc]
+  linarith only [mul_le_mul_of_nonneg_right h hr.le, mul_lt_mul_of_pos_left hqm hc, hcq, h, hr,
+    hqm, hc]
 
 /-! ## 2. small frame facts -/
 
@@ -167,8 +167,8 @@ private theorem hst_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   rw [z3] at e
   by_contra h
   push Not at h
-  nlinarith [mul_nonneg (sub_nonneg.2 h) (neg_nonneg.2 n0.le), mul_pos hs (neg_pos.2 n4),
-    mul_pos ht (neg_pos.2 n5)]
+  linarith only [mul_nonneg (sub_nonneg.2 h) (neg_nonneg.2 n0.le), mul_pos hs (neg_pos.2 n4),
+    mul_pos ht (neg_pos.2 n5), e, h, n0, hs, n4, ht, n5]
 
 /-- crown `h2`: `p + q < m (r - 1)`, in frame coordinates. -/
 theorem m_r_gt (F : S0xFac 9 s0x_S24 x) (h2 : 0 < ⟪F.N 2, x 6 - x 3⟫) :
@@ -184,7 +184,7 @@ theorem m_r_gt (F : S0xFac 9 s0x_S24 x) (h2 : 0 < ⟪F.N 2, x 6 - x 3⟫) :
   rw [this, o5_eq_omega5 F] at h2'
   by_contra hc
   push Not at hc
-  nlinarith [mul_nonneg hk.le (sub_nonneg.2 hc)]
+  linarith only [mul_nonneg hk.le (sub_nonneg.2 hc), h2', hk, hc]
 
 /-- `a + b - 1 < c m` (strict support of face `025` at `x4`). -/
 theorem cm_gt (F : S0xFac 9 s0x_S24 x) : oblX0 x 4 + oblX2 x 4 - 1 < oblX6 x 4 * omega5 x := by
@@ -194,7 +194,7 @@ theorem cm_gt (F : S0xFac 9 s0x_S24 x) : oblX0 x 4 + oblX2 x 4 - 1 < oblX6 x 4 *
   have h1 := F.neg 2 1 (by decide)
   by_contra hc
   push Not at hc
-  nlinarith [mul_nonneg (neg_nonneg.2 h1.le) (sub_nonneg.2 hc)]
+  linarith only [mul_nonneg (neg_nonneg.2 h1.le) (sub_nonneg.2 hc), e, h4, h1, hc]
 
 /-- `d + f - 1 < e l` (strict support of face `046` at `x5`). -/
 private theorem df_lt (F : S0xFac 9 s0x_S24 x) : oblX0 x 5 + oblX6 x 5 - 1 < oblX2 x 5 * omega4 x := by
@@ -209,7 +209,7 @@ private theorem df_lt (F : S0xFac 9 s0x_S24 x) : oblX0 x 5 + oblX6 x 5 - 1 < obl
     have : F.f 4 (x 2) = F.f 4 (x 1) + -(omega4 x) * (-F.f 4 (x 1)) := by linarith
     rw [this] at e
     linear_combination e
-  nlinarith [mul_nonneg (neg_nonneg.2 h1.le) (sub_nonneg.2 hc)]
+  linarith only [mul_nonneg (neg_nonneg.2 h1.le) (sub_nonneg.2 hc), h5, e', h1, hc]
 
 /-- `w a - b - c + 1 > 0` at `x4` (strict `236` support), as `B17.wd_pos` at `x5`. -/
 private theorem wa4_pos (F : S0xFac 9 s0x_S24 x) :
@@ -228,8 +228,9 @@ private theorem wa4_pos (F : S0xFac 9 s0x_S24 x) :
     linear_combination (oblX0 x 3) * h5 - (oblX0 x 4) * h3 + (-(F.f 7 (x 1) * oblX0 x 4)) * hwp
   by_contra hn
   push Not at hn
-  nlinarith [mul_nonneg hp.le (neg_nonneg.2 hn), mul_pos hp (neg_pos.2 hu),
-    mul_nonneg (mul_nonneg hp.le (neg_nonneg.2 hn)) (neg_nonneg.2 hu.le), mul_pos hp (neg_pos.2 h50)]
+  linarith only [mul_nonneg hp.le (neg_nonneg.2 hn), mul_pos hp (neg_pos.2 hu),
+    mul_nonneg (mul_nonneg hp.le (neg_nonneg.2 hn)) (neg_nonneg.2 hu.le),
+    mul_pos hp (neg_pos.2 h50), key, hp, hn, hu, h50]
 
 /-- the `x3 = x0 + s (x4 - x0) + t (x5 - x0)` relation on the frame coordinates `b`, `c`. -/
 theorem quad_qr (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
@@ -368,7 +369,7 @@ theorem h86_W0 (F : S0xFac 9 s0x_S24 x) (hm0 : 0 < omega5 x)
   have hu2 : F.f 8 (x 2) - F.f 8 (x 1) < -F.f 8 (x 1) := by linarith [F.neg 8 2 (by decide)]
   rw [inner_N_W0, F.zero 8 6 (by decide)] at h
   exact n8_alg (u0 := F.f 8 (x 0) - F.f 8 (x 1)) (u2 := F.f 8 (x 2) - F.f 8 (x 1)) (g := -F.f 8 (x 1))
-    hg hu2 hp hq ha hb hr hwp (by linarith) (by linarith) hwa hm0 hmr (by linarith)
+    hg hu2 hp hq ha hb hr hwp (by linarith only [e3, e4, h]) (by linarith only [e3, e4, h]) hwa hm0 hmr (by linarith only [e3, e4, h])
 
 /-- **depth facts at `W0`** (frame coordinates `p q r = x3`, `a b c = x4`, `d e f = x5`). -/
 theorem wz_depth (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hO : OB1 x) (hm0 : 0 < omega5 x) (hr : 1 < oblX6 x 3)
@@ -397,7 +398,7 @@ theorem wz_depth (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hO : OB1 x) (hm0 : 0 
   have d6 := ds 6 1
   -- the facts on the frame coordinates
   have hcm1 := cm_gt F
-  have hqm : oblX2 x 3 < omega5 x * oblX6 x 3 := by nlinarith
+  have hqm : oblX2 x 3 < omega5 x * oblX6 x 3 := by linarith only [hm0, hmr, hp]
   obtain ⟨hq3, hr3⟩ := quad_qr F hx3
   have hl : 0 < omega4 x := hC.2.1
   have hlb : omega4 x * oblX2 x 4 = oblX0 x 4 + oblX6 x 4 - 1 := by unfold omega4; field_simp

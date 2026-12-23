@@ -51,14 +51,14 @@ theorem Shape09.thm_27_58' (S : Shape09) (hts : S.tm < S.sm) (hca : S.cp < S.ap)
       by_contra hh
       rw [not_le] at hh
       refine hAM ⟨hcmd, ?_, hAM3⟩
-      nlinarith [mul_lt_mul_of_pos_right hh htm, hspA]
+      nlinarith only [mul_lt_mul_of_pos_right hh htm, hspA, hamm, hh, htm]
     exact hT5 (S.t5_case_III hts hca hcb h h3 h2)
   refine ⟨?_, had, hcmd, ?_⟩
   · by_contra h
     rw [not_le] at h
     by_cases h3 : S.bp ≤ S.sp * S.A2
     · refine hAM ⟨hcmd, ?_, hAM3⟩
-      nlinarith [mul_lt_mul_of_pos_right (h.trans_le h3) htm, hspA]
+      nlinarith only [mul_lt_mul_of_pos_right (h.trans_le h3) htm, hspA, hamm, h, h3, htm]
     · exact caseIII h.le (not_le.1 h3)
   · by_contra h3
     rw [not_le] at h3
@@ -101,9 +101,9 @@ private theorem t1_cycE (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 <
     simp only [ST, Dc, C3.sub, t1P, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3,
       quint_4]
     first
-    | (left; linarith)
-    | (right; refine ⟨by linarith, by linarith⟩)
-    | (left; nlinarith)
+    | (left; linarith only [a1, hhm, a3, a2, a9, a4, a12, a5, a6])
+    | (right; refine ⟨by linarith only [H2, hkp], by linarith only [H2, hkp]⟩)
+    | (left; nlinarith only [hsp, a5, a12, hsp1, hsm, H2])
 
 private theorem t1_rest1E (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1)
@@ -136,8 +136,8 @@ private theorem t1_rest1E (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : 
   · simp only [ST, Dc, C3.sub, t1P, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3,
       quint_4]
     first
-    | (left; linarith)
-    | (right; refine ⟨by linarith, by linarith⟩)
+    | (left; linarith only [a9, H2, a10, a4, a14, a15, a16, a17])
+    | (right; refine ⟨by linarith only [hhp, a9, a10], by linarith only [hhp, a9, a10]⟩)
 
 private theorem t2_rest1E (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1)
@@ -165,8 +165,8 @@ private theorem t2_rest1E (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : 
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
   · simp only [ST, Dc, C3.sub, t2P, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
-    | (left; linarith)
-    | (right; refine ⟨by linarith, by nlinarith⟩)
+    | (left; linarith only [a1, a2, a3, a4, a9])
+    | (right; refine ⟨by linarith only [H3, hsp, hhp], by nlinarith only [H3, hsp, hhp]⟩)
 
 private theorem t1_cycD (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
@@ -201,7 +201,7 @@ private theorem t1_cycD (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 <
   all_goals
     simp only [ST, Dc, C3.sub, t1P, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3,
       quint_4]
-    left; linarith
+    left; linarith only [a1, hhm, a3, H2, a10, a11, a2, a9, a4, a12, a5, a6]
 
 private theorem t1_rest0D (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (dx : ℝ) (hl : -(tm * km) < dx * (sm * hm)) :
@@ -224,8 +224,8 @@ private theorem t1_rest0D (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0
   · simp only [ST, Dc, C3.sub, t1P, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3,
       quint_4]
     first
-    | (left; linarith)
-    | (right; refine ⟨by linarith, by linarith⟩)
+    | (left; linarith only [a1, a2, a4])
+    | (right; refine ⟨by linarith only [hhm, hl], by linarith only [hhm, hl]⟩)
 
 private theorem t1_rest1D (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1)
@@ -257,9 +257,9 @@ private theorem t1_rest1D (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : 
       quint_4]
     first
     | (left; linarith)
-    | (right; refine ⟨by linarith, by linarith⟩)
-    | (left; nlinarith)
-    | (right; refine ⟨by nlinarith, by nlinarith⟩)
+    | (right; refine ⟨by linarith only [hhp, H1], by linarith only [hhp, H1]⟩)
+    | (left; nlinarith only [H1, H2, hsp])
+    | (right; refine ⟨by nlinarith only [hsp, H1, hhp, hr, hkp, hhm], by nlinarith only [hsp, H1, hhp, hr, hkp, hhm]⟩)
 
 end T09S
 
@@ -346,10 +346,10 @@ theorem rimT1_sector_bp (hts : F.S.tm < F.S.sm) (H1 : F.S.am = F.S.bp)
       rw [div_lt_div_iff₀ hsh hph]
       have h1 : F.S.hm * F.S.sm * (1 - F.S.tp) < F.S.tm * (F.S.km * F.S.sp + F.S.sm * F.S.kp) * (1 - F.S.tp) := by
         have := mul_lt_mul_of_pos_left H3' htm
-        nlinarith [this, H1e]
+        nlinarith only [this, H1e, hts, htm]
       have h2 : F.S.hm * F.S.sm < F.S.tm * (F.S.km * F.S.sp + F.S.sm * F.S.kp) :=
         lt_of_mul_lt_mul_right h1 (sub_pos.2 htp1).le
-      nlinarith [h2, mul_pos hsm hhm]
+      nlinarith only [h2, mul_pos hsm hhm, htp1, hhm, h1]
     obtain ⟨d, hd1, hd2⟩ := exists_between key
     refine ⟨d, ?_, ?_⟩
     · rwa [div_lt_iff₀ hsh] at hd1

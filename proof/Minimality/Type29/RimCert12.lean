@@ -100,13 +100,13 @@ theorem quad_not_low (F : S0xFac m S x) (hx : Function.Injective x) (Y : ℝ³) 
       rw [hls]; field_simp; linarith
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg (neg_nonneg.2 hn) (neg_nonneg.2 φ0.le)]
+    linarith only [mul_nonneg (neg_nonneg.2 hn) (neg_nonneg.2 φ0.le), hf, e, hn, φ0]
   have hlr0 : 0 < lr := by
     have e : lr * F.f g (x r) = ⟪F.N g, Y⟫ := by
       rw [hlr]; field_simp; linarith
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg (neg_nonneg.2 hn) (neg_nonneg.2 ρ0.le)]
+    linarith only [mul_nonneg (neg_nonneg.2 hn) (neg_nonneg.2 ρ0.le), hg, e, hn, ρ0]
   have hY : ∀ w : ℝ³, ⟪w, Y⟫ = lq * ⟪w, x q - x p⟫ + lr * ⟪w, x r - x p⟫ + ls * ⟪w, x s - x p⟫ := by
     intro w
     conv_lhs => rw [hYeq]
@@ -130,9 +130,11 @@ theorem quad_not_low (F : S0xFac m S x) (hx : Function.Injective x) (Y : ℝ³) 
     have l2 := le_ a1 s
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg hn.le (mul_nonneg (neg_nonneg.2 hf.le) (neg_nonneg.2 l1)),
-      mul_pos hls0 (mul_pos h1 (neg_pos.2 φ0)), mul_nonneg hls0.le (mul_nonneg (neg_nonneg.2 hf.le) (neg_nonneg.2 l2)),
-      mul_pos hls0 (neg_pos.2 hf), mul_nonneg hn.le (neg_nonneg.2 l1)]
+    linarith only [mul_nonneg hn.le (mul_nonneg (neg_nonneg.2 hf.le) (neg_nonneg.2 l1)),
+      mul_pos hls0 (mul_pos h1 (neg_pos.2 φ0)),
+      mul_nonneg hls0.le (mul_nonneg (neg_nonneg.2 hf.le) (neg_nonneg.2 l2)),
+      mul_pos hls0 (neg_pos.2 hf), mul_nonneg hn.le (neg_nonneg.2 l1), s1, hn, hf, l1, hls0, h1, φ0,
+      l2]
   have hA0 : 0 ≤ lq + lr + ls := by
     have s2 := sil a2
     rw [fp, fq, fr, bq, br] at s2
@@ -140,8 +142,10 @@ theorem quad_not_low (F : S0xFac m S x) (hx : Function.Injective x) (Y : ℝ³) 
     have l2 := le_ a2 s
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg (neg_nonneg.2 hn.le) (mul_nonneg (neg_nonneg.2 hf.le) (neg_nonneg.2 l1)),
-      mul_pos hls0 (mul_pos h2 (neg_pos.2 φ0)), mul_nonneg hls0.le (mul_nonneg (neg_nonneg.2 hf.le) (neg_nonneg.2 l2))]
+    linarith only [mul_nonneg (neg_nonneg.2 hn.le) (mul_nonneg (neg_nonneg.2 hf.le) (neg_nonneg.2 l1)),
+      mul_pos hls0 (mul_pos h2 (neg_pos.2 φ0)),
+      mul_nonneg hls0.le (mul_nonneg (neg_nonneg.2 hf.le) (neg_nonneg.2 l2)), s2, hn, hf, l1, hls0,
+      h2, φ0, l2]
   -- the final comparison
   have hYY : 0 < lq * (⟪x q, Y⟫ - ⟪x p, Y⟫) + lr * (⟪x r, Y⟫ - ⟪x p, Y⟫) + ls * (⟪x s, Y⟫ - ⟪x p, Y⟫) := by
     have hne : Y ≠ 0 := by

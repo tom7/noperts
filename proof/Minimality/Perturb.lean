@@ -2,6 +2,8 @@ module
 
 public import Minimality.Thm73
 public import Minimality.BadViews
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.LocallyConvex.Separation
 
 @[expose] public section
 

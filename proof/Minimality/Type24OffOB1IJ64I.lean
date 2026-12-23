@@ -71,7 +71,8 @@ private theorem j64i_a51 (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4
   have hE0 : 0 < ⟪x 4 - x 0, x 4 - x 0⟫ := real_inner_self_pos.mpr (ViewGen.sub_ne_zero_of_ne F (by decide))
   have hs1 : 1 ≤ s := by
     by_contra h; push Not at h
-    nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - s) hE0, mul_nonpos_of_nonneg_of_nonpos ht0.le hc]
+    linarith only [mul_pos (by linarith : (0 : ℝ) < 1 - s) hE0,
+      mul_nonpos_of_nonneg_of_nonpos ht0.le hc, h, hR, hE0, ht0, hc]
   have h3 : x 3 = x 0 + s • (x 4 - x 0) + t • (x 5 - x 0) := by rw [add_assoc, ← hdec]; abel
   have c3 := Type24.oblX6_comb h3
   rw [Type24.oblX6_zero, mul_zero, zero_add] at c3
@@ -81,7 +82,8 @@ private theorem j64i_a51 (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4
   have hc4 : 0 < oblX6 x 4 := T.X6_pos (v := 4) (by decide)
   have hc5 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
   rw [a3, c3] at hw
-  nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s - 1) hc4.le, mul_pos (mul_pos ht0 (by linarith : (0 : ℝ) < oblX0 x 4)) hc5]
+  linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ s - 1) hc4.le,
+    mul_pos (mul_pos ht0 (by linarith : (0 : ℝ) < oblX0 x 4)) hc5, hs1, ha4, hw, hc4, ht0, hc5]
 
 /-- The plane algebra of `j64i_hlc` (orthogonal frame `i, j`, `|i|² = A`, `|j|² = B`; coordinates `⟪·, i⟫`,
 `⟪·, j⟫`: `(a1, b1)` of `u = x 1 - x 6`, `(aw, bw)` of `w = x 5 - x 3`, `(ae, be)` of `e5`, `(n, m)` of `N016`):
@@ -99,13 +101,13 @@ private theorem j64i_alg {A B a1 b1 aw bw ae be n m : ℝ} (hA : 0 < A) (hB : 0 
   have k2 : 0 < a1 * bw - aw * b1 := by
     have hBn := mul_pos hB hn
     by_contra h; push Not at h
-    nlinarith [mul_nonneg hBn.le (by linarith : (0 : ℝ) ≤ aw * b1 - a1 * bw)]
+    linarith only [mul_nonneg hBn.le (by linarith : (0 : ℝ) ≤ aw * b1 - a1 * bw), h, k1, hBn]
   have k3 : 0 < A * be * (a1 * bw - aw * b1) + aw * (B * ae * a1 + A * be * b1) :=
     add_pos (mul_pos (mul_pos hA hbe) k2) (mul_pos haw H1)
   have e : A * be * (a1 * bw - aw * b1) + aw * (B * ae * a1 + A * be * b1) = a1 * (B * ae * aw + A * be * bw) := by
     ring
   rw [e] at k3
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos ha1.le Hv]
+  linarith only [mul_nonpos_of_nonneg_of_nonpos ha1.le Hv, k3, ha1, Hv]
 
 /-- **On the double wall `6` below `1` along `e5` excludes the `5`-valley** (given `b5 > b3`): with the right angle
 `0 4 3`, `⟪x 6, e5⟫ < ⟪x 1, e5⟫` and `0 < a3 b5 - a5 b3`, the vertex `5` is strictly above `3` along `e5`. -/
@@ -146,7 +148,7 @@ private theorem j64i_hlc (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : o
   have hb : oblX2 x 3 < oblX2 x 5 := by rw [j64i_a3 F ha4 ha5, ha5] at hw; linarith
   have N3 : ⟪F.N 1, x 5 - x 3⟫ < 0 := by
     rw [F.inner_sub 1 5 3, ev1 5, ev1 3]
-    nlinarith [F.neg 1 2 (by decide)]
+    nlinarith only [F.neg 1 2 (by decide), hb]
   -- the four decompositions
   have D0 := j64h_dec F ha4 ha5 hra nu (F.N 1)
   have D3 := j64h_dec F ha4 ha5 hra nw (F.N 1)
@@ -219,10 +221,10 @@ private theorem j64i_smf (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4
   have hs1 := (j64e5_s F ht0 hdec hra).2 hc
   obtain ⟨_, k8⟩ := j64e5_quad F hdec
   refine ⟨?_, h7, ?_⟩
-  · rw [F.inner_sub 5 5 0, j64e5_ev5 F 5]; nlinarith [F.neg 5 0 (by decide)]
+  · rw [F.inner_sub 5 5 0, j64e5_ev5 F 5]; nlinarith only [F.neg 5 0 (by decide), ha5]
   · have : t * ⟪F.N 8, x 5 - x 0⟫ < 0 := by
       rw [k8]; nlinarith [F.neg 8 0 (by decide)]
-    by_contra h; push Not at h; nlinarith [mul_nonneg ht0.le h]
+    by_contra h; push Not at h; linarith only [mul_nonneg ht0.le h, this, ht0, h]
 
 set_option maxHeartbeats 2000000 in
 /-- **`J64SMa`**: on the right-angle `64` tie with `c < 0`, `a5 > 1`, `236` down along `e5` and `2` below `0` or

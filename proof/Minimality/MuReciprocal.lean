@@ -69,17 +69,17 @@ private theorem mu_reciprocal_bounds {g00 g11 g22 u01 u02 u12 : ℝ}
   have h1 : g22 * u01 + u02 * u12 < a * b := by
     have hsq : (g22 * u01 + u02 * u12) ^ 2 < M00 * M11 := by
       have hid := mul_M00_M11_sub_sq g00 g11 g22 u01 u02 u12
-      nlinarith [mul_pos hg2 hdet]
+      linarith only [mul_pos hg2 hdet, hid, hg2, hdet]
     exact (Real.lt_sqrt_of_sq_lt hsq).trans_eq (Real.sqrt_mul hM0.le M11)
   have h2 : g11 * u02 + u01 * u12 < a * c := by
     have hsq : (g11 * u02 + u01 * u12) ^ 2 < M00 * M22 := by
       have hid := mul_M00_M22_sub_sq g00 g11 g22 u01 u02 u12
-      nlinarith [mul_pos hg1 hdet]
+      linarith only [mul_pos hg1 hdet, hid, hg1, hdet]
     exact (Real.lt_sqrt_of_sq_lt hsq).trans_eq (Real.sqrt_mul hM0.le M22)
   have h3 : g00 * u12 + u01 * u02 < b * c := by
     have hsq : (g00 * u12 + u01 * u02) ^ 2 < M11 * M22 := by
       have hid := mul_M11_M22_sub_sq g00 g11 g22 u01 u02 u12
-      nlinarith [mul_pos hg0 hdet]
+      linarith only [mul_pos hg0 hdet, hid, hg0, hdet]
     exact (Real.lt_sqrt_of_sq_lt hsq).trans_eq (Real.sqrt_mul hM1.le M22)
   have hc2 : c ^ 2 = M22 := Real.sq_sqrt hM2.le
   have hb2 : b ^ 2 = M11 := Real.sq_sqrt hM1.le
@@ -89,17 +89,17 @@ private theorem mu_reciprocal_bounds {g00 g11 g22 u01 u02 u12 : ℝ}
     have hadd : (g11 + u01) * u02 + (g00 + u01) * u12 =
         (g11 * u02 + u01 * u12) + (g00 * u12 + u01 * u02) := by ring
     rw [hadd]
-    nlinarith
+    nlinarith only [ha, hc2, hb, hc, h2, h3]
   · dsimp only [mup]; rw [div_lt_div_iff₀ hM1 hb]
     have hadd : (g22 + u02) * u01 + (g00 + u02) * u12 =
         (g22 * u01 + u02 * u12) + (g00 * u12 + u01 * u02) := by ring
     rw [hadd]
-    nlinarith
+    nlinarith only [ha, hb2, hb, h1, h3, hc]
   · dsimp only [mupp]; rw [div_lt_div_iff₀ hM0 ha]
     have hadd : (g22 + u12) * u01 + (g11 + u12) * u02 =
         (g22 * u01 + u02 * u12) + (g11 * u02 + u01 * u12) := by ring
     rw [hadd]
-    nlinarith
+    nlinarith only [ha, h1, h2, hb, ha2, hc]
 
 /-- **A315 Theorem 1.1 (Reciprocal sum form):**
 `1 / (μ + 1) + 1 / (μ' + 1) + 1 / (μ'' + 1) > 1` for every PD + OB1 3×3 Gram matrix. -/
@@ -127,30 +127,30 @@ theorem mu_reciprocal_sum {g00 g11 g22 u01 u02 u12 : ℝ}
   have hb : 0 < b := Real.sqrt_pos.mpr hM1
   have hc : 0 < c := Real.sqrt_pos.mpr hM2
   have habc : 0 < a + b + c := by linarith
-  have hmu_nn : 0 ≤ mu := div_nonneg (by nlinarith) hM2.le
-  have hmup_nn : 0 ≤ mup := div_nonneg (by nlinarith) hM1.le
-  have hmupp_nn : 0 ≤ mupp := div_nonneg (by nlinarith) hM0.le
+  have hmu_nn : 0 ≤ mu := div_nonneg (by nlinarith only [hg0, hu12, hg1, hu02, hu01]) hM2.le
+  have hmup_nn : 0 ≤ mup := div_nonneg (by nlinarith only [hg0, hu12, hg2, hu01, hu02]) hM1.le
+  have hmupp_nn : 0 ≤ mupp := div_nonneg (by nlinarith only [hg1, hu02, hg2, hu01, hu12]) hM0.le
   have h1 : c / (a + b + c) < 1 / (mu + 1) := by
     rw [div_lt_div_iff₀ habc (by linarith)]
     have : mu + 1 < (a + b + c) / c := by
       have : (a + b) / c + 1 = (a + b + c) / c := by field_simp [hc.ne']
       linarith
     have := (lt_div_iff₀ hc).mp this
-    nlinarith
+    linarith only [this]
   have h2 : b / (a + b + c) < 1 / (mup + 1) := by
     rw [div_lt_div_iff₀ habc (by linarith)]
     have : mup + 1 < (a + b + c) / b := by
       have : (a + c) / b + 1 = (a + b + c) / b := by field_simp [hb.ne']; ring
       linarith
     have := (lt_div_iff₀ hb).mp this
-    nlinarith
+    linarith only [this]
   have h3 : a / (a + b + c) < 1 / (mupp + 1) := by
     rw [div_lt_div_iff₀ habc (by linarith)]
     have : mupp + 1 < (a + b + c) / a := by
       have : (b + c) / a + 1 = (a + b + c) / a := by field_simp [ha.ne']; ring
       linarith
     have := (lt_div_iff₀ ha).mp this
-    nlinarith
+    linarith only [this]
   have hsum : c / (a + b + c) + b / (a + b + c) + a / (a + b + c) = 1 := by
     field_simp [habc.ne']; ring
   linarith
@@ -184,7 +184,7 @@ private theorem G12a_L {g00 g11 u01 u02 u12 o4 : ℝ}
   let B := g00 + u01
   let Bp := g00 + u02
   let deltap := u01 - u12
-  have hBp : 0 < Bp := by dsimp [Bp]; linarith [show 0 < g00 by nlinarith [sq_nonneg u01]]
+  have hBp : 0 < Bp := by dsimp [Bp]; linarith only [show 0 < g00 by nlinarith [sq_nonneg u01], hM22, hA, hB, hu02]
   have hid : B * (Bp * o4 - deltap) =
       (g00 * g11 - u01 ^ 2) + A * u02 + B * u12 + (o4 * B - A) * Bp := by
     dsimp only [A, B, Bp, deltap]; ring

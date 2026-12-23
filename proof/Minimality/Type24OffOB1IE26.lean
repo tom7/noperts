@@ -160,14 +160,14 @@ theorem lexAny_of_ie26K0 (F : S0xFac 9 s0x_S24 x) {t : ℝ} (h4 : 1 ≤ oblX0 x 
   have hU := e26L_dVU_pos F
   have hV := e26L_dVE_s1 F hdec
   have hVp : 0 < oblX0 x 3 * (oblX2 x 4 + oblX6 x 4) - (oblX2 x 3 + oblX6 x 3 - 1) * (oblX0 x 4 - 1) := by
-    rw [hV]; nlinarith [mul_pos ht0 hZ]
+    rw [hV]; linarith only [mul_pos ht0 hZ, h4, hb4, hc4, ht0, hZ]
   -- facets
   have h5u := ie26_up5 F h4 h5
   have h7d : K0Dn F 7 := by
     left
     have e := ie26_f7 F
     have f1 : F.f 7 (x 1) < 0 := F.neg 7 1 (by decide)
-    have : 0 < oblX0 x 3 * (F.f 7 (x 4) - F.f 7 (x 0)) := by rw [e]; nlinarith
+    have : 0 < oblX0 x 3 * (F.f 7 (x 4) - F.f 7 (x 0)) := by rw [e]; nlinarith only [hVp, f1]
     have : 0 < F.f 7 (x 4) - F.f 7 (x 0) := pos_of_mul_pos_right this ha3.le
     rw [F.inner_sub 7 0 4]; linarith
   -- rim letters
@@ -178,7 +178,7 @@ theorem lexAny_of_ie26K0 (F : S0xFac 9 s0x_S24 x) {t : ℝ} (h4 : 1 ≤ oblX0 x 
     have e := ie26_P F hdec
     have hk4 : 0 < oblX0 x 4 - 1 + oblX2 x 4 + oblX6 x 4 := by linarith
     have : 0 < t * e26LZ x * ⟪x 6 - x 4, x 4 - x 0⟫ := by
-      rw [e]; nlinarith [mul_pos hU hE4, mul_pos (mul_pos hk4 ht0) (neg_pos.2 hE), mul_nonneg ht0.le (neg_nonneg.2 hK)]
+      rw [e]; linarith only [mul_pos hU hE4, mul_pos (mul_pos hk4 ht0) (neg_pos.2 hE), mul_nonneg ht0.le (neg_nonneg.2 hK), hU, hE4, hk4, ht0, hE, hK]
     exact pos_of_mul_pos_right this (mul_pos ht0 hZ).le
   have l64 : ⟪x 6, x 0 - x 4⟫ < ⟪x 4, x 0 - x 4⟫ := by
     have := bs1_isub (x 6) (x 4) (x 0) (x 4)
@@ -186,14 +186,14 @@ theorem lexAny_of_ie26K0 (F : S0xFac 9 s0x_S24 x) {t : ℝ} (h4 : 1 ≤ oblX0 x 
   have l43 : ⟪x 4, x 0 - x 4⟫ < ⟪x 3, x 0 - x 4⟫ := by
     have := bs1_isub (x 4) (x 3) (x 0) (x 4)
     rw [h34, real_inner_smul_left, real_inner_comm (x 4 - x 0) (x 5 - x 0)] at this
-    nlinarith [mul_pos ht0 (neg_pos.2 hE)]
+    linarith only [mul_pos ht0 (neg_pos.2 hE), this, ht0, hE]
   have l35 : t ≤ 1 → ⟪x 3, x 0 - x 4⟫ < ⟪x 5, x 0 - x 4⟫ := by
     intro ht1
     have := bs1_isub (x 3) (x 5) (x 0) (x 4)
     have e : x 5 - x 3 = (1 - t) • (x 5 - x 0) - (x 4 - x 0) := by
       rw [show x 5 - x 3 = (x 5 - x 0) - (x 3 - x 0) by abel, hdec, one_smul, sub_smul, one_smul]; abel
     rw [e, inner_sub_left, real_inner_smul_left, real_inner_comm (x 4 - x 0) (x 5 - x 0)] at this
-    nlinarith [mul_nonneg (sub_nonneg.2 ht1) (neg_nonneg.2 hE.le)]
+    linarith only [mul_nonneg (sub_nonneg.2 ht1) (neg_nonneg.2 hE.le), hE4, this, ht1, hE]
   have hT' : ⟪x 2, x 0 - x 5⟫ = ⟪x 6, x 0 - x 5⟫ := by
     unfold Q45TieLocusBs1 at hT; rw [inner_sub_right, inner_sub_right] at hT ⊢; linarith
   rcases hD.lt_or_eq with hD1 | hD0
@@ -211,7 +211,7 @@ theorem lexAny_of_ie26K0 (F : S0xFac 9 s0x_S24 x) {t : ℝ} (h4 : 1 ≤ oblX0 x 
         [] trivial (by decide)
   · have hpar := ie26_par F hT hD0.symm htau.ne
     have hq : ⟪x 2 - x 6, F.N 3⟫ < 0 := by
-      by_contra hc; push Not at hc; nlinarith
+      by_contra hc; push Not at hc; nlinarith only [hpar, htau, hc]
     have l26a : ⟪x 2, x 0 - x 4⟫ = ⟪x 6, x 0 - x 4⟫ := by
       have := bs1_isub (x 2) (x 6) (x 0) (x 4)
       rw [← neg_sub (x 2) (x 6), inner_neg_left] at this; linarith
@@ -256,7 +256,7 @@ private theorem bsCondSym_of_s1D0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s =
   have L21 : ⟪x 3, x 0 - x 5⟫ < ⟪x 4, x 0 - x 5⟫ := by
     have := bs1_isub (x 4) (x 3) (x 0) (x 5)
     rw [show x 3 - x 4 = t • (x 5 - x 0) from h34, real_inner_smul_left] at this
-    nlinarith [mul_pos ht0 hE5]
+    linarith only [mul_pos ht0 hE5, this, ht0, hE5]
   have L23 : ⟪x 3, x 0 - x 5⟫ < ⟪x 6, x 0 - x 5⟫ := by
     have := bs1_isub (x 3) (x 6) (x 0) (x 5)
     rw [← neg_sub (x 3) (x 6), inner_neg_left] at this
@@ -311,13 +311,13 @@ theorem lexAny_of_e26MFail (F : S0xFac 9 s0x_S24 x) {t : ℝ} (h4 : 1 ≤ oblX0 
   have h5 := e26M_a5_gt F ht0 hdec hb1
   obtain ⟨hD, hTZ, hDE⟩ := hF
   have hZ : 0 < e26LZ x := by
-    by_contra hc; push Not at hc; nlinarith
+    by_contra hc; push Not at hc; nlinarith only [hTZ, htau, hc]
   rcases hE0.lt_or_gt with hE | hE
   · exact lexAny_of_ie26K0 F h4 h5 ht0 hdec hT hD htau hZ hE hK
   · have hD0 : ⟪x 2 - x 6, x 4 - x 0⟫ = 0 := hDE.resolve_right (not_le.2 hE)
     have hq : ⟪x 2 - x 6, F.N 3⟫ < 0 := by
       have := ie26_par F hT hD0 htau.ne
-      by_contra hc; push Not at hc; nlinarith
+      by_contra hc; push Not at hc; nlinarith only [this, htau, hc]
     exact lexAny_of_bsView_sym F (bsViewOK_sym_of F one_pos ht0 hdec
       (bsCondSym_of_s1D0 F (s := 1) rfl ht0 hdec hT hB hD0 hq hE (Or.inl h5)))
 

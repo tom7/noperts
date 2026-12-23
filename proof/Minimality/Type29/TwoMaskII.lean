@@ -22,7 +22,8 @@ theorem sign13 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   subst hX
   rw [inner_smul_right, inner_sub_right, inner_smul_right, inner_smul_right]
   apply mul_nonneg (by positivity)
-  nlinarith [mul_nonneg (sub_nonneg.2 ht.le) (neg_nonneg.2 h4), mul_nonneg ht0 (neg_nonneg.2 h5)]
+  linarith only [mul_nonneg (sub_nonneg.2 ht.le) (neg_nonneg.2 h4),
+    mul_nonneg ht0 (neg_nonneg.2 h5), ht, h4, ht0, h5]
 
 /-- Depth algebra of sec. 1e on the rim `1235` (all depths unnormalized, `n = |X|²`):
 if the 4-cycle `[0,z,l,u]` fails RobUni, `l ≥ s n + t u` (14), then `1 - s - t u > 0` in the
@@ -38,39 +39,40 @@ theorem cellII_depth (a c e k s t d n u l z : ℝ)
   have hk1 : k < 1 + e := by
     by_contra hh
     push Not at hh
-    nlinarith [mul_nonneg ha.le (sub_nonneg.2 hh), mul_pos hc (sub_pos.2 hda)]
+    linarith only [mul_nonneg ha.le (sub_nonneg.2 hh), mul_pos hc (sub_pos.2 hda), hJ5, ha, hh, hc,
+      hda]
   have hP : (z ≤ 0 ∧ z ≤ l ∧ u ≤ 0 ∧ u ≤ l) := by
     by_contra hP
     apply hfail
     refine ⟨fun h => hP h, ?_⟩
     rintro ⟨h1, h2, h3, h4⟩
     have hu0 : 0 ≤ u := h4
-    have hl : 0 < l := by nlinarith [mul_pos hs hn, mul_nonneg ht.le hu0]
-    nlinarith [mul_nonneg he.le (sub_nonneg.2 h3), mul_pos he hl, mul_nonneg (sub_nonneg.2 hk1.le) hl.le,
-      mul_pos hc hn]
+    have hl : 0 < l := by linarith only [mul_pos hs hn, mul_nonneg ht.le hu0, h14, hs, hn, ht, hu0]
+    nlinarith only [mul_nonneg he.le (sub_nonneg.2 h3), mul_pos he hl,
+      mul_nonneg (sub_nonneg.2 hk1.le) hl.le, mul_pos hc hn, hz, h1, hk1, hl, hc, hn, he, h2]
   obtain ⟨hz0, -, hu0, -⟩ := hP
   rcases hguard with hs1 | ⟨hck, hne⟩
-  · nlinarith [mul_nonneg ht.le (neg_nonneg.2 hu0), mul_pos (sub_pos.2 hs1) hn]
+  · linarith only [mul_nonneg ht.le (neg_nonneg.2 hu0), mul_pos (sub_pos.2 hs1) hn, ht, hu0, hs1, hn]
   · by_contra hq
     push Not at hq
     -- s n + t u ≥ n
-    have hl1 : n ≤ l := by nlinarith
+    have hl1 : n ≤ l := by linarith only [h14, hq]
     -- z ≥ 0
     have hzge : 0 ≤ z := by
       rw [hz]
-      nlinarith [mul_nonneg hk.le (sub_nonneg.2 hl1), mul_nonneg he.le (neg_nonneg.2 hu0),
-        mul_nonneg (sub_nonneg.2 hck) hn.le]
+      linarith only [mul_nonneg hk.le (sub_nonneg.2 hl1), mul_nonneg he.le (neg_nonneg.2 hu0),
+        mul_nonneg (sub_nonneg.2 hck) hn.le, hk, hl1, he, hu0, hck, hn]
     have hz00 : z = 0 := le_antisymm hz0 hzge
     -- all three terms vanish
     have t1 : k * (l - n) = 0 := by
-      nlinarith [mul_nonneg hk.le (sub_nonneg.2 hl1), mul_nonneg he.le (neg_nonneg.2 hu0),
-        mul_nonneg (sub_nonneg.2 hck) hn.le]
+      linarith only [mul_nonneg hk.le (sub_nonneg.2 hl1), mul_nonneg he.le (neg_nonneg.2 hu0),
+        mul_nonneg (sub_nonneg.2 hck) hn.le, hk, hl1, hz, hz0, he, hu0, hck, hn]
     have t2 : e * u = 0 := by
-      nlinarith [mul_nonneg hk.le (sub_nonneg.2 hl1), mul_nonneg he.le (neg_nonneg.2 hu0),
-        mul_nonneg (sub_nonneg.2 hck) hn.le]
+      linarith only [mul_nonneg hk.le (sub_nonneg.2 hl1), mul_nonneg he.le (neg_nonneg.2 hu0),
+        mul_nonneg (sub_nonneg.2 hck) hn.le, hz, hz0, t1, hck, hn, he, hu0]
     have t3 : (k - c) * n = 0 := by
-      nlinarith [mul_nonneg hk.le (sub_nonneg.2 hl1), mul_nonneg he.le (neg_nonneg.2 hu0),
-        mul_nonneg (sub_nonneg.2 hck) hn.le]
+      linarith only [mul_nonneg hk.le (sub_nonneg.2 hl1), mul_nonneg he.le (neg_nonneg.2 hu0),
+        mul_nonneg (sub_nonneg.2 hck) hn.le, hz, hzge, t1, t2, hz0]
     have hl' : l = n := by
       rcases mul_eq_zero.1 t1 with h | h
       · exact absurd h hk.ne'
@@ -86,7 +88,7 @@ theorem cellII_depth (a c e k s t d n u l z : ℝ)
     apply hne
     refine ⟨?_, hc'⟩
     subst hu' hl'
-    nlinarith
+    nlinarith only [hq, hn, h14]
 
 /-- **Cell II, abstract** (Astra A163 sec. 1e): from the core hypotheses, `⟪U,X⟫ ≥ 0` (13),
 the rim `1235` failure `[0,⟪Z,X⟫,⟪L,X⟫,⟪Y,X⟫]` and the guard (17), conclude RobUni at linCH. -/
@@ -116,7 +118,7 @@ theorem cellII {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   apply core_robUni X O L U B4 V r R b A0 A1 A2 hV hr hR hV0 hrel hb hA0 hA1 hA2 hA2'
   rw [hV, inner_add_right, inner_smul_right, inner_smul_right, real_inner_comm U X,
     real_inner_comm B4 X, hBv]
-  nlinarith [mul_nonneg hr.le hUX, mul_pos hR hq]
+  linarith only [mul_nonneg hr.le hUX, mul_pos hR hq, hr, hUX, hR, hq]
 
 end H29TM
 end Minimality

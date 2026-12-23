@@ -96,9 +96,9 @@ theorem diagCross_not_high (p : ZMod 4 → ℝ³) (u : ℝ³) {ρ : ℝ}
     mul_nonneg (by linarith [hw0, hw2]) (by linarith [hm_le])
   have h_left : (w0 + w2) * m ≤ w1 * ⟪p 0, u⟫ + w3 * ⟪p 2, u⟫ := by
     rw [← h_rho_w]
-    nlinarith [min_le_0, min_le_2, hw1, hw3]
+    nlinarith only [min_le_0, min_le_2, hw1, hw3]
   have h_right : w2 * ⟪p 1, u⟫ + w0 * ⟪p 3, u⟫ ≤ (w0 + w2) * M := by
-    nlinarith [h1_le, h3_le, hw0, hw2]
+    nlinarith only [h1_le, h3_le, hw0, hw2, h_rhs_neg, h_rho_id, h_pos, h_left]
   have h_ge : 0 ≤ w1 * ⟪p 0, u⟫ + w3 * ⟪p 2, u⟫ - w2 * ⟪p 1, u⟫ - w0 * ⟪p 3, u⟫ := by
     linarith [h_pos, h_left, h_right]
   linarith [h_rho_id, h_rhs_neg, h_ge]
@@ -153,9 +153,9 @@ theorem diagCross_not_low (p : ZMod 4 → ℝ³) (u : ℝ³) {ρ : ℝ}
     linarith
   have h_left : w1 * ⟪p 0, u⟫ + w3 * ⟪p 2, u⟫ ≤ (w0 + w2) * M := by
     rw [← h_rho_w]
-    nlinarith [h0_le, h2_le, hw1, hw3]
+    nlinarith only [h0_le, h2_le, hw1, hw3]
   have h_right : (w0 + w2) * m ≤ w2 * ⟪p 1, u⟫ + w0 * ⟪p 3, u⟫ := by
-    nlinarith [min_le_1, min_le_3, hw0, hw2]
+    nlinarith only [min_le_1, min_le_3, hw0, hw2, h_rhs_pos, h_rho_id, h_nonpos, h_left]
   have h_le : w1 * ⟪p 0, u⟫ + w3 * ⟪p 2, u⟫ - w2 * ⟪p 1, u⟫ - w0 * ⟪p 3, u⟫ ≤ 0 := by
     linarith [h_nonpos, h_left, h_right]
   linarith [h_rho_id, h_rhs_pos, h_le]
@@ -198,9 +198,9 @@ theorem diagCross_zero (p : ZMod 4 → ℝ³) (u : ℝ³) {ρ : ℝ}
       mul_pos (by linarith [hw0, hw2]) (by linarith [hm_lt])
     have h_left : (w0 + w2) * m ≤ w1 * ⟪p 0, u⟫ + w3 * ⟪p 2, u⟫ := by
       rw [← h_rho_w]
-      nlinarith [min_le_0, min_le_2, hw1, hw3]
+      nlinarith only [min_le_0, min_le_2, hw1, hw3]
     have h_right : w2 * ⟪p 1, u⟫ + w0 * ⟪p 3, u⟫ ≤ (w0 + w2) * M := by
-      nlinarith [h1_le, h3_le, hw0, hw2]
+      nlinarith only [h1_le, h3_le, hw0, hw2, h_rho_id, h_pos, h_left]
     have h_gt : 0 < w1 * ⟪p 0, u⟫ + w3 * ⟪p 2, u⟫ - w2 * ⟪p 1, u⟫ - w0 * ⟪p 3, u⟫ := by
       linarith [h_pos, h_left, h_right]
     linarith [h_rho_id, h_gt]
@@ -216,9 +216,9 @@ theorem diagCross_zero (p : ZMod 4 → ℝ³) (u : ℝ³) {ρ : ℝ}
       mul_pos (by linarith [hw0, hw2]) (by linarith [hm_lt])
     have h_left : w1 * ⟪p 0, u⟫ + w3 * ⟪p 2, u⟫ ≤ (w0 + w2) * M := by
       rw [← h_rho_w]
-      nlinarith [h0_le, h2_le, hw1, hw3]
+      nlinarith only [h0_le, h2_le, hw1, hw3]
     have h_right : (w0 + w2) * m ≤ w2 * ⟪p 1, u⟫ + w0 * ⟪p 3, u⟫ := by
-      nlinarith [min_le_1, min_le_3, hw0, hw2]
+      nlinarith only [min_le_1, min_le_3, hw0, hw2, h_rho_id, h_pos, h_left]
     have h_lt : w1 * ⟪p 0, u⟫ + w3 * ⟪p 2, u⟫ - w2 * ⟪p 1, u⟫ - w0 * ⟪p 3, u⟫ < 0 := by
       linarith [h_pos, h_left, h_right]
     linarith [h_rho_id, h_lt]

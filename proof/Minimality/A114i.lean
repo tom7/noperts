@@ -34,7 +34,7 @@ theorem gf_of_ctx (c : Ctx2b101b x F s t) :
   obtain ⟨R1, R2, hDD, hI2, hχ, hQ, hPP⟩ := gram_data_2_101b c
   obtain ⟨gAB, gAC, gAB', gAC', gBC', gA, gB, gC⟩ := gm_pos83_2_101b c
   have a := scA_of_2_101b c
-  have hD : 0 < DD x := by rw [hDD]; nlinarith [gA, gB, gC, gBC', gAB', gAC']
+  have hD : 0 < DD x := by rw [hDD]; nlinarith only [gA, gB, gC, gBC', gAB', gAC']
   have hDD' : DD x = q83C x - 2 * q83BC x + q83B x := hDD
   have hQe : QQ x = pp x * enD0 x * PP x := by
     have := a.eQ
@@ -63,7 +63,7 @@ theorem gf_of_ctx (c : Ctx2b101b x F s t) :
   · positivity
   · positivity
   · rw [div_pow, div_mul_div_comm, ← sq]
-    exact div_lt_div_of_pos_right (by nlinarith) (by positivity)
+    exact div_lt_div_of_pos_right (by linarith only [gAC]) (by positivity)
 
 /-- the Gram variables as plain abbreviations -/
 theorem dict_theta (c : Ctx2b101b x F s t) :
@@ -71,7 +71,7 @@ theorem dict_theta (c : Ctx2b101b x F s t) :
     (sdOf x).H = q83A x / DD x + 2 * (-q83AB x / DD x) + q83B x / DD x := by
   obtain ⟨R1, R2, hDD, hI2, hχ, hQ, hPP⟩ := gram_data_2_101b c
   obtain ⟨gAB, gAC, gAB', gAC', gBC', gA, gB, gC⟩ := gm_pos83_2_101b c
-  have hD : 0 < DD x := by rw [hDD]; nlinarith [gA, gB, gC, gBC', gAB', gAC']
+  have hD : 0 < DD x := by rw [hDD]; nlinarith only [gA, gB, gC, gBC', gAB', gAC']
   constructor
   · simp only [sdOf, th]; rw [hχ]; field_simp; ring
   · simp only [sdOf]; rw [hI2]; field_simp; ring
@@ -89,7 +89,7 @@ private theorem h7full (c : Ctx2b101b x F s t) :
     have h1 := b.e1
     have hv := b.hv0
     field_simp at h1 ⊢
-    nlinarith [h1]
+    linarith only [h1]
   rw [e] at h7
   refine h7.trans ?_
   rw [mul_div_assoc', div_le_iff₀ (mul_pos hu0 hl0)]
@@ -179,10 +179,10 @@ theorem rowsP_114i (c : W3 x F s t) (hD : 0 ≤ hh x * (1 - th x) - pp x * (sdOf
   have h3' : z6' < pp x * z0' + (mm x + (1 - lam x)) * z2' + (hh x + lam x) * z6' := z3
   have hF5' := mul_nonneg hF5.le h5
   rw [hu5]
-  refine ⟨mul_pos hDD pz0, mul_le_mul_of_nonneg_left h6' hDD.le, by have := mul_lt_mul_of_pos_left h3' hDD; linarith, ?_⟩
+  refine ⟨mul_pos hDD pz0, mul_le_mul_of_nonneg_left h6' hDD.le, by have := mul_lt_mul_of_pos_left h3' hDD; linarith only [this], ?_⟩
   have : DD x * ((1 - F5 x * ((sdOf x).u - pp x)) * z0' + F5 x * ((sdOf x).u + mm x) * z2' + F5 x * hh x * z6') -
       DD x * z0' = DD x * (F5 x * ((pp x * z0' + mm x * z2' + hh x * z6') - (sdOf x).u * (z0' - z2'))) := by ring
   have := mul_nonneg hDD.le hF5'
-  linarith
+  linarith only [this]
 
 end Minimality.A114i

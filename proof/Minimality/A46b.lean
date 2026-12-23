@@ -46,10 +46,10 @@ theorem gram_strict (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   refine ⟨?_, ?_⟩
   · by_contra h
     push Not at h
-    nlinarith [mul_nonneg hw.le (sub_nonneg.2 h)]
+    linarith only [mul_nonneg hw.le (sub_nonneg.2 h), c1, g01, r0, hw, h]
   · by_contra h
     push Not at h
-    nlinarith [mul_nonneg hw.le (sub_nonneg.2 h)]
+    linarith only [mul_nonneg hw.le (sub_nonneg.2 h), c2, g02, r2, hw, h]
 
 theorem chi_eq (x : Fin 7 → ℝ³) :
     ⟪x 2 - x 0, x 2 - x 6⟫ = Gm x 1 1 - Gm x 1 2 - Gm x 0 1 + Gm x 0 2 := by
@@ -84,7 +84,7 @@ theorem nu_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hF5p : 0 < F5 := by
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 h) hden.le]
+    linarith only [mul_nonneg (neg_nonneg.2 h) hden.le, hnum, hF5, h, hden]
   have tie := footVec_tie (C := x 3) (hx.ne (show (2 : Fin 7) ≠ 6 by decide))
   have hVc := footVec_cap F
   have hperp7 : ⟪F.N 7, footVec (x 2) (x 6) (x 3)⟫ = 0 :=
@@ -117,7 +117,7 @@ theorem nu_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hB5p : 0 < B5 := by
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 h) (neg_pos.2 hf70).le]
+    linarith only [mul_nonneg (neg_nonneg.2 h) (neg_pos.2 hf70).le, hB5, h7, h, hf70]
   have n2N : ⟪F.N 2, x 5 - x 0⟫ = 0 := kfacet_perp F (by decide) (by decide)
   have n2A : ⟪F.N 2, x 2 - x 0⟫ = 0 := kfacet_perp F (by decide) (by decide)
   have n2D : ⟪F.N 2, x 2 - x 6⟫ = -F.f 2 (x 6) := by
@@ -128,10 +128,11 @@ theorem nu_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hK5p : 0 < K5 := by
     by_contra h
     push Not at h
-    nlinarith [mul_pos hF5p hn2V, mul_nonneg (neg_nonneg.2 h) (neg_pos.2 hf26).le]
+    linarith only [mul_pos hF5p hn2V, mul_nonneg (neg_nonneg.2 h) (neg_pos.2 hf26).le, h2, hF5p,
+      hn2V, h, hf26]
   rw [hid]
   simp only [inner_add_left, real_inner_smul_left, inner_neg_left, hVD]
-  nlinarith [mul_pos hB5p hχ, mul_pos hK5p hDD]
+  linarith only [mul_pos hB5p hχ, mul_pos hK5p hDD, hB5p, hχ, hK5p, hDD]
 
 /-- `rho = -(x4 - x0) . (x2 - x6) > 0` (mirror of `nu_pos`); uses `N7.(x4 - x0) > 0`. -/
 theorem rho_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -158,7 +159,7 @@ theorem rho_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   have hF4p : 0 < F4 := by
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 h) hden.le]
+    linarith only [mul_nonneg (neg_nonneg.2 h) hden.le, hnum, hF4, h, hden]
   have tie := footVec_tie (C := x 3) (hx.ne (show (2 : Fin 7) ≠ 6 by decide))
   have hVc := footVec_cap F
   have hperp7 : ⟪F.N 7, footVec (x 2) (x 6) (x 3)⟫ = 0 :=
@@ -191,7 +192,7 @@ theorem rho_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   have hB4p : 0 < B4 := by
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 h) (neg_pos.2 hf70).le]
+    linarith only [mul_nonneg (neg_nonneg.2 h) (neg_pos.2 hf70).le, hB4, h7, h, hf70]
   have n4M : ⟪F.N 4, x 4 - x 0⟫ = 0 := kfacet_perp F (by decide) (by decide)
   have n4C : ⟪F.N 4, x 6 - x 0⟫ = 0 := kfacet_perp F (by decide) (by decide)
   have n4D : ⟪F.N 4, x 2 - x 6⟫ = F.f 4 (x 2) := by
@@ -202,10 +203,10 @@ theorem rho_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   have hK4n : K4 < 0 := by
     by_contra h
     push Not at h
-    nlinarith [mul_pos hF4p hn4V, mul_nonneg h (neg_pos.2 hf42).le]
+    linarith only [mul_pos hF4p hn4V, mul_nonneg h (neg_pos.2 hf42).le, h4, hF4p, hn4V, h, hf42]
   rw [hid]
   simp only [inner_add_left, real_inner_smul_left, inner_neg_left, hVD]
-  nlinarith [mul_pos hB4p (neg_pos.2 hψ), mul_pos (neg_pos.2 hK4n) hDD]
+  linarith only [mul_pos hB4p (neg_pos.2 hψ), mul_pos (neg_pos.2 hK4n) hDD, hB4p, hψ, hK4n, hDD]
 
 /-! ### 3. the tangent view `T = nu M + rho N` and the ordered closer -/
 

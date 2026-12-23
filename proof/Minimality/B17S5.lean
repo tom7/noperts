@@ -347,7 +347,7 @@ theorem wfour_closer (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {s t : ℝ}
   have z50 : ⟪x 5, Wn x⟫ - ⟪x 0, Wn x⟫ = Yf x 5 2 * (R17 x + (o5_of x - rho17 x) * P17 x) := by
     rw [← inner_sub_left]; exact d5
   have z4p : 0 < ⟪x 4, Wn x⟫ - ⟪x 0, Wn x⟫ := by
-    rw [z40]; exact mul_pos hc4 (by nlinarith)
+    rw [z40]; exact mul_pos hc4 (by linarith only [hup])
   have hPm : 0 ≤ (o5_of x - rho17 x) * P17 x := by
     have : (o5_of x - rho17 x) * P17 x = (o5_of x - rho17 x) ^ 2 * Z17 x / (1 + T17 x) := by
       simp only [P17]; ring
@@ -386,7 +386,7 @@ theorem wfour_closer (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {s t : ℝ}
       rw [e1, inner_sub_left] at tv
       refine common ((x 0 - x 1) + (2 * B025 x / (A025 x + B025 x)) • (x 2 - x 0)) (-(x 0 - x 1))
         (Or.inl ⟨h3.le, fun h => absurd h h3.ne', tilt_n2 F _, fun h => absurd h (sc n5).ne,
-          Or.inr ⟨ll_of_eq_lt z02 (by linarith), ll_of_lt (by linarith), ll_of_lt h36⟩, h86⟩)
+          Or.inr ⟨ll_of_eq_lt z02 (by linarith only [hB', tv, z02, z60, hSP]), ll_of_lt (by linarith only [hB', tv, z02, z60, hSP]), ll_of_lt h36⟩, h86⟩)
   · have m3 : ⟪F.N 3, -(x 0 - x 1)⟫ < 0 := by
       rw [inner_neg_right, F.inner_sub, F.zero 3 0 (by decide)]
       have := F.neg 3 1 (by decide)

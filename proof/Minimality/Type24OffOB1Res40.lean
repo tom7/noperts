@@ -68,7 +68,7 @@ theorem k0OpenRAr_reduce7 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24
     · exact Or.inr (Or.inr (Or.inr ⟨h1, h2, Or.inl a⟩))
     · exact Or.inr (Or.inr (Or.inr ⟨h1, h2, Or.inr a⟩))
     · refine Or.inl (Sym.lexAny_sym F (k0asm_G2 (Sym.sym24 F) (fun hc => hO ((Minimality.T24.A19.ob1_comp_pi24 x).1 hc)) hkJ' hc' hRA' hdec' ht hs (by linarith) hDK'
-        (by rw [e4, e3, f33, f34]; nlinarith) (by rw [e3, e5, g5, g3]; nlinarith)
-        (by rw [e4, e5, g4, g5]; nlinarith) (by rw [e4]; exact h5) (by rw [e5]; exact h4) hcm ht1 hs1 hW hU hM))
+        (by rw [e4, e3, f33, f34]; linarith only [b2, b1]) (by rw [e3, e5, g5, g3]; linarith only [b2, b1])
+        (by rw [e4, e5, g4, g5]; linarith only [b4]) (by rw [e4]; exact h5) (by rw [e5]; exact h4) hcm ht1 hs1 hW hU hM))
 
 end Minimality.T24.OSpec

@@ -135,7 +135,7 @@ theorem t234_rim_B (F : S0xFac 9 s0x_S24 x) {b : ℝ³} (hb : b = n234 x ∨ b =
   apply robUniLex_five_e26
   · simp only [t234Z, e1, e2]; exact lexLt3_of_fst h21
   · simp only [t234Z, e3, e4]
-    exact Or.inr ⟨by simp only; linarith, Or.inl (by simp only; linarith)⟩
+    exact Or.inr ⟨by simp only; linarith only [t3, t4, l34], Or.inl (by simp only; linarith only [t3, t4, l34])⟩
   · simp only [t234Z, e4, e0]; exact lexLt3_of_fst (by simp only; linarith)
   · simp only [t234Z, e3, e0]; exact lexLt3_of_fst (by simp only; linarith)
 
@@ -314,7 +314,7 @@ private theorem t234_z1 (F : S0xFac 9 s0x_S24 x) {b : ℝ³} (hb : b = n234 x �
   by_contra hneg
   replace hneg := not_lt.mp hneg
   have : (G0 - G2) * (a3 * c4 - a4 * c3) ≤ 0 := by rw [key]; exact mul_nonpos_of_nonpos_of_nonneg hneg hPR.le
-  nlinarith [mul_pos h0 hP]
+  linarith only [mul_pos h0 hP, this, h0, hP]
 
 /-- Scalar-triple expansion with `N ⊥ e, a`: `⟪N, e × c⟫ ⟪a - c, e × c⟫ = -⟪N, c⟫ (|e|² ⟪a, c⟫ - ⟪e, a⟫ ⟪e, c⟫)`. -/
 theorem t234_triple_perp (N e a c : ℝ³) (hNe : ⟪N, e⟫ = 0) (hNa : ⟪N, a⟫ = 0) :
@@ -382,7 +382,7 @@ theorem t234_up3_prod (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 1 < s) (ht : 0 
     have := t234_lt34 F
     rw [he, inner_sub_left, inner_sub_right, inner_sub_right]
     rw [inner_sub_right, inner_sub_right] at this
-    nlinarith [real_inner_comm (x 3) (x 4)]
+    linarith only [real_inner_comm (x 3) (x 4), this]
   have hgram : 0 < ⟪e, e⟫ * ⟪a, a⟫ - ⟪e, a⟫ ^ 2 := by
     set w := ⟪e, e⟫ • a - ⟪e, a⟫ • e
     have h8e : ⟪F.N 8, e⟫ = 0 := by rw [he, F.inner_sub 8 4 3, F.zero 8 4 (by decide), F.zero 8 3 (by decide)]; ring
@@ -391,7 +391,7 @@ theorem t234_up3_prod (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 1 < s) (ht : 0 
     have hw8 : ⟪F.N 8, w⟫ = ⟪e, e⟫ * F.f 8 (x 5) := by
       simp only [w, inner_sub_right, real_inner_smul_right, h8e, h8a]; ring
     have hw0 : w ≠ 0 := by
-      intro h0; rw [h0, inner_zero_right] at hw8; nlinarith [mul_neg_of_pos_of_neg hee f85]
+      intro h0; rw [h0, inner_zero_right] at hw8; linarith only [mul_neg_of_pos_of_neg hee f85, hw8, hee, f85]
     have hww : 0 < ⟪w, w⟫ := real_inner_self_pos.mpr hw0
     have hww' : ⟪w, w⟫ = ⟪e, e⟫ * (⟪e, e⟫ * ⟪a, a⟫ - ⟪e, a⟫ ^ 2) := by
       simp only [w, inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right]
@@ -401,8 +401,8 @@ theorem t234_up3_prod (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 1 < s) (ht : 0 
   have hq : 0 < ⟪e, e⟫ * ⟪a, c⟫ - ⟪e, a⟫ * ⟪e, c⟫ := by
     rw [hcd, inner_add_right, inner_add_right, real_inner_comm d e, hde]
     rw [real_inner_comm a d] at hda
-    nlinarith [mul_nonneg hee.le hda]
-  nlinarith [mul_pos (neg_pos.mpr f32) hq]
+    linarith only [mul_nonneg hee.le hda, hgram, hee, hda]
+  linarith only [mul_pos (neg_pos.mpr f32) hq, f32, hq]
 
 /-! ### The T234 view on the B2 branch: three letters derived (OSPEC15) -/
 
@@ -435,7 +435,7 @@ theorem t234_derived (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) :
         · exact h'
         · rw [h', mul_zero] at hp; exact (lt_irrefl _ hp).elim
       have hN : ⟪F.N 3, n234 x⟫ < 0 := by
-        by_contra hc; nlinarith [mul_nonpos_of_nonneg_of_nonpos (not_lt.mp hc) h'.le]
+        by_contra hc; linarith only [mul_nonpos_of_nonneg_of_nonpos (not_lt.mp hc) h'.le, hp, hc, h']
       rw [inner_neg_right, inner_neg_right]; exact ⟨by linarith, by linarith⟩
   have hb := t234b_cases x
   have h0 : 0 < ⟪x 0 - x 2, t234b x⟫ := by
@@ -580,7 +580,7 @@ theorem t234_up6_prod (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 1 < s) (ht : 0 
       rw [hgd]; simp only [inner_add_left, inner_add_right]; rw [real_inner_comm d a]; ring
     have : ⟪g, g⟫ * ⟪a, E⟫ - ⟪g, a⟫ * ⟪g, E⟫ = ⟪a, E⟫ * (⟪a, d⟫ + ⟪d, d⟫) := by rw [e1, ← e2]; ring
     rw [this]; exact mul_pos htau (by have := real_inner_comm a d; linarith)
-  nlinarith [mul_pos (neg_pos.mpr f64) hq]
+  linarith only [mul_pos (neg_pos.mpr f64) hq, f64, hq]
 
 /-- **236 at `n234` as a metric sign** (identity; only the tie `h2 = h6`): `⟪N7, n⟫ ⟪x 6 - x 2, n⟫ = -f7(x 4) τ6 ⟪x 2 -
 x 3, x 2 - x 6⟫`, `τ6 = ⟪x 6 - x 3, x 4 - x 3⟫`.  So with `z6 < z2` and `τ > 0`, `236` down at `t234b` iff the angle
@@ -644,7 +644,7 @@ theorem t234_up6 (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) : T234Up F (t234b x) 
       · exact h'
       · rw [h', mul_zero] at hp; exact (lt_irrefl _ hp).elim
     have hN : ⟪F.N 6, n234 x⟫ < 0 := by
-      by_contra hc; nlinarith [mul_nonpos_of_nonneg_of_nonpos (not_lt.mp hc) h'.le]
+      by_contra hc; linarith only [mul_nonpos_of_nonneg_of_nonpos (not_lt.mp hc) h'.le, hp, hc, h']
     rw [inner_neg_right]; linarith
 
 /-- The B2 corner tie supplies `T234BrJ`. -/
@@ -725,24 +725,24 @@ private theorem t234_z6_of (F : S0xFac 9 s0x_S24 x) {b : ℝ³} (hb : b = n234 x
   · have hD0 : 0 < D := by
       by_contra hc
       have : 0 ≤ D * F.f 3 (x 2) := mul_nonneg_of_nonpos_of_nonpos (not_lt.mp hc) f32.le
-      nlinarith [mul_neg_of_pos_of_neg h5 f36]
+      linarith only [mul_neg_of_pos_of_neg h5 f36, I3, this, h5, f36]
     by_contra hc
     have : 0 ≤ ⟪x 6 - x 2, n234 x⟫ * F.f 8 (x 5) := by
-      rw [I8]; nlinarith [mul_pos hD0 (neg_pos.mpr f82)]
+      rw [I8]; linarith only [mul_pos hD0 (neg_pos.mpr f82), hD0, f82]
     have h0 : ⟪x 6 - x 2, n234 x⟫ = 0 := by
       rcases (not_lt.mp hc).lt_or_eq with h | h
-      · nlinarith [mul_neg_of_pos_of_neg h f85]
+      · linarith only [mul_neg_of_pos_of_neg h f85, h, this, f85]
       · exact h.symm
-    rw [h0, zero_mul] at I8; nlinarith [mul_pos hD0 (neg_pos.mpr f82)]
+    rw [h0, zero_mul] at I8; linarith only [mul_pos hD0 (neg_pos.mpr f82), I8, hD0, f82]
   · rw [inner_neg_right] at h5 ⊢
     have h5' : ⟪x 5 - x 2, n234 x⟫ < 0 := by linarith
     have hD0 : D < 0 := by
       by_contra hc
       have : D * F.f 3 (x 2) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (not_lt.mp hc) f32.le
-      nlinarith [mul_pos_of_neg_of_neg h5' f36]
-    have : ⟪x 6 - x 2, n234 x⟫ * F.f 8 (x 5) < 0 := by rw [I8]; nlinarith [mul_pos_of_neg_of_neg hD0 f82]
+      linarith only [mul_pos_of_neg_of_neg h5' f36, I3, this, h5', f36]
+    have : ⟪x 6 - x 2, n234 x⟫ * F.f 8 (x 5) < 0 := by rw [I8]; linarith only [mul_pos_of_neg_of_neg hD0 f82, hD0, f82]
     have : 0 < ⟪x 6 - x 2, n234 x⟫ := by
-      by_contra hc; nlinarith [mul_nonneg_of_nonpos_of_nonpos (not_lt.mp hc) f85.le]
+      by_contra hc; linarith only [mul_nonneg_of_nonpos_of_nonpos (not_lt.mp hc) f85.le, this, hc, f85]
     linarith
 
 /-- **`z6 < z2` at `t234b`** on the B2 branch (`x 5` above the plane `2 3 4` by `t234_derived`). -/
@@ -758,7 +758,7 @@ private theorem t234_lexDn_iff {A B C q K c : ℝ} (hq : q < 0) (hK : 0 < K) (hp
     by_contra hc
     have hKc : K * c < 0 := mul_neg_of_pos_of_neg hK (not_le.mp hc)
     rcases h with h | ⟨h, -⟩
-    · nlinarith [mul_pos_of_neg_of_neg (by linarith : A < 0) hq]
+    · linarith only [mul_pos_of_neg_of_neg (by linarith : A < 0) hq, h, hp, hKc, hq]
     · have : A = 0 := by linarith
       rw [this, zero_mul] at hp; linarith
   · intro hc
@@ -846,7 +846,8 @@ theorem t234_prod5 (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) :
     F.f 5 (x 3) * (⟪x 4 - x 3, x 4 - x 3⟫ - ⟪x 4 - x 3, x 2 - x 3⟫)), ?_, ?_⟩
   · have f54 : F.f 5 (x 4) < 0 := F.neg 5 4 (by decide)
     have f53 : F.f 5 (x 3) < 0 := F.neg 5 3 (by decide)
-    nlinarith [mul_neg_of_neg_of_pos f54 htau, mul_nonpos_of_nonpos_of_nonneg f53.le hh]
+    linarith only [mul_neg_of_neg_of_pos f54 htau, mul_nonpos_of_nonpos_of_nonneg f53.le hh, f54,
+      htau, f53, hh]
   · rw [t234b_prod, hG, real_inner_comm (x 4 - x 3) (x 2 - x 3), eg]; ring
 
 /-- **`126` down at `t234b` when the angle at `x 2` is acute** (`T234BrL`, `t234C > 0`). -/
@@ -856,7 +857,8 @@ theorem t234_dn5_of (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hc : 0 < t234C x)
   left
   have : 0 < ⟪F.N 5, t234b x⟫ * ⟪x 6 - x 2, t234b x⟫ := by rw [hp]; exact mul_pos hc hβ
   by_contra hn
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos (by linarith : (0:ℝ) ≤ ⟪F.N 5, t234b x⟫) hq.le]
+  linarith only [mul_nonpos_of_nonneg_of_nonpos (by linarith : (0:ℝ) ≤ ⟪F.N 5, t234b x⟫) hq.le,
+    this, hq]
 
 /-- **`126` up at `t234b` when the angle at `x 2` is obtuse** (`T234BrL`, `t234C < 0`): off `t234C = 0`, `126` and
 `236` flip together. -/
@@ -866,7 +868,7 @@ theorem t234_up5_of (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hc : t234C x < 0)
   left
   have : ⟪F.N 5, t234b x⟫ * ⟪x 6 - x 2, t234b x⟫ < 0 := by rw [hp]; exact mul_neg_of_neg_of_pos hc hβ
   by_contra hn
-  nlinarith [mul_nonneg_of_nonpos_of_nonpos (not_lt.mp hn) hq.le]
+  linarith only [mul_nonneg_of_nonpos_of_nonpos (not_lt.mp hn) hq.le, this, hq]
 
 /-- The B2 corner tie supplies `T234BrL`. -/
 theorem t234BrL_of_resB2T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) (ht : 0 < t)
@@ -934,7 +936,7 @@ theorem t234_up7_of (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (hc : t234C x < 0)
   left
   have : ⟪F.N 7, t234b x⟫ * ⟪x 6 - x 2, t234b x⟫ < 0 := by rw [hp]; exact mul_neg_of_pos_of_neg hK hc
   by_contra hn
-  nlinarith [mul_nonneg_of_nonpos_of_nonpos (not_lt.mp hn) hq.le]
+  linarith only [mul_nonneg_of_nonpos_of_nonpos (not_lt.mp hn) hq.le, this, hq]
 
 /-- `346` up at `t234b` when `X6 < 0` (`T234Br`). -/
 theorem t234_up8_of (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) (hX : t234X6 x < 0) : T234Up F (t234b x) 8 := by
@@ -945,7 +947,7 @@ theorem t234_up8_of (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) (hX : t234X6 x < 0)
   left
   have : ⟪F.N 8, t234b x⟫ * ⟪x 6 - x 2, t234b x⟫ < 0 := by rw [hp]; exact mul_neg_of_pos_of_neg hK hX
   by_contra hn
-  nlinarith [mul_nonneg_of_nonpos_of_nonpos (not_lt.mp hn) hq.le]
+  linarith only [mul_nonneg_of_nonpos_of_nonpos (not_lt.mp hn) hq.le, this, hq]
 
 /-- On the tie `h2 = h6`: `X2 - X6 = |e|² t234C` with `X2 = |e|² |g|² - ⟪e, g⟫² ≥ 0`, so `X6 < 0` forces `t234C > 0`. -/
 theorem t234C_pos_of_X6 (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (hX : t234X6 x < 0) : 0 < t234C x := by
@@ -964,7 +966,7 @@ theorem t234C_pos_of_X6 (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (hX : t234X6 x
   by_contra hc
   have : 0 ≤ -(⟪x 4 - x 3, x 4 - x 3⟫ * t234C x) := by
     have := mul_nonneg hee (neg_nonneg.mpr (not_lt.mp hc)); linarith
-  nlinarith
+  linarith only [hX, hX6, hCS, this]
 
 /-- Rim `0 1 2 3 6` written from `1` backwards (`346 046` up, `012` up). -/
 def rimTH : ZMod 5 → Fin 7 := ![1, 0, 6, 3, 2]
@@ -1096,7 +1098,7 @@ theorem e26_dihedral (F : S0xFac 9 s0x_S24 x) (N : ℝ³) (w : Fin 7) (hNd : ⟪
       rw [show Q * Q * (⟪N3, N3⟫ * ⟪N, N⟫) = Q * (O1 * O2 * (⟪N3, N3⟫ * ⟪N, N⟫)) by ring, hCC]; ring
     have hQQ : 0 < Q * Q * (⟪N3, N3⟫ * ⟪N, N⟫) := mul_pos (mul_self_pos.mpr hQ) hp1
     rw [this] at hQQ
-    by_contra hc; nlinarith [mul_nonneg (not_lt.mp hc) hfp.le]
+    by_contra hc; linarith only [mul_nonneg (not_lt.mp hc) hfp.le, hQQ, hfp]
   have key : ⟪N3, N⟫ * (⟪d, d⟫ * ⟪e5, e5⟫) * (K * Q) = -(P * Q) * (⟪e5, e5⟫ * ⟪N3, N3⟫ * ⟪d, d⟫ * ⟪N, N⟫) := by
     rw [show ⟪N3, N⟫ * (⟪d, d⟫ * ⟪e5, e5⟫) * (K * Q) = (⟪N3, N⟫ * (⟪d, d⟫ * ⟪e5, e5⟫) * K) * Q by ring, hmain]
     ring
@@ -1160,12 +1162,13 @@ theorem e26_orient (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
     have : F.f 7 (x 1) * (oblX0 x 3 + oblX2 x 3 + oblX6 x 3 - 1) = oblX0 x 3 * F.f 7 (x 0) := by
       linear_combination ev
     by_contra hc
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos f71.le (not_lt.mp hc), mul_neg_of_pos_of_neg ha3 f70]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos f71.le (not_lt.mp hc),
+      mul_neg_of_pos_of_neg ha3 f70, ev, f71, ha3, f70]
   have hDD : 0 < ⟪p, cross q r⟫ * ⟪p, cross q r⟫ := mul_self_pos.mpr hD
   rw [hO1, hO2, hO3]
   constructor
-  · nlinarith [mul_pos hk hDD]
-  · nlinarith [mul_pos (mul_pos hk hK) hDD]
+  · linarith only [mul_pos hk hDD, hk, hDD]
+  · linarith only [mul_pos (mul_pos hk hK) hDD, hk, hK, hDD]
 
 /-- **`E26Cond` from five inner-product signs** (OSPEC12's sampled mechanism, now derived): on `TBs1` with `s > 0`,
 `126` up iff (here: if) `⟪d, e4⟫ ⟪x1 - x6, e5⟫ > 0`, `236` up if `⟪d, e4⟫ ⟪x3 - x6, e5⟫ < 0` (`e26_dihedral`,

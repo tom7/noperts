@@ -137,14 +137,14 @@ private theorem facets01635 (hq : Yf x 3 1 = 1) (hp : 0 < Yf x 3 0) (hr : 0 < Yf
   · -- 1 : down
     have := n 1 2 (by decide)
     refine Or.inr ⟨?_, Or.inl ?_⟩
-    · simp [pat01635, nvv' F]; nlinarith
+    · simp [pat01635, nvv' F]; nlinarith only [e3, hp, z10, z11, hr, z16]
     · simp [pat01635, nvv' F]; linarith [z 1 1 (by decide)]
   · have := n 2 3 (by decide); have := z 2 2 (by decide)
     refine Or.inl ?_; simp [pat01635, nvv' F]; linarith
   · have := n 3 2 (by decide); have := z 3 3 (by decide)
     refine Or.inl ?_; simp [pat01635, nvv' F]; linarith
   · refine Or.inl ?_; simp [pat01635, nvv' F]
-    nlinarith [mul_pos (add_pos hp hr) (neg_pos.2 n41)]
+    nlinarith only [mul_pos (add_pos hp hr) (neg_pos.2 n41), e3', hp, hr, n41, z40, z46]
   · have := n 5 3 (by decide); have := z 5 2 (by decide)
     refine Or.inl ?_; simp [pat01635, nvv' F]; linarith
   · have := n 6 1 (by decide); have := z 6 2 (by decide); have := z 6 3 (by decide)
@@ -210,7 +210,7 @@ theorem splitAny_q1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
     linear_combination Yf x 3 0 * hNP - ⟪x 5 - x 0, x 6 - x 1⟫ * hwp
   have hAN : 0 ≤ ⟪x 0 - x 1, x 5 - x 0⟫ := by
     rw [real_inner_comm (x 5 - x 0) (x 0 - x 1)]
-    nlinarith [mul_nonneg hw.le (neg_nonneg.2 hCN')]
+    linarith only [mul_nonneg hw.le (neg_nonneg.2 hCN'), hNP, hw, hCN']
   have hNN : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ :=
     real_inner_self_pos.2 (sub_ne_zero.mpr ((Minimality.H24.SAT.inj_of_fac F).ne (by decide)))
   have hBN : 0 < ⟪x 2 - x 1, x 5 - x 0⟫ := by
@@ -230,7 +230,7 @@ theorem splitAny_q1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
     rw [real_inner_comm (x 0 - x 1) (x 6 - x 1), ← hwp]
     have := mul_le_mul_of_nonneg_left hmir hp.le
     unfold gJ at hJ
-    nlinarith [this]
+    linarith only [this]
   have hHB : ⟪x 6 - x 0, x 2 - x 1⟫ ≤ 0 := by
     rw [eH, inner_sub_left (x 6 - x 1) (x 0 - x 1)]
     unfold gI gK at hik
@@ -318,7 +318,7 @@ theorem dt_S1 (m l k a b c p q r : ℝ) (hm : 0 < m) (hl : 0 < l) (hk : 0 ≤ k)
   have hlm : 0 < l * m := mul_pos hl hm
   by_contra hneg
   push Not at hneg
-  nlinarith [mul_neg_of_pos_of_neg hlm hneg]
+  linarith only [mul_neg_of_pos_of_neg hlm hneg, h2, hlm, hneg]
 
 /-- `S2`: `p b + q (1-a) - b > 0` from the facet-6 and facet-4 equations. -/
 theorem dt_S2 (m l k mu be a b c p q r : ℝ) (hm : 0 < m) (hlm : l < m) (hk : 0 ≤ k) (hmu : 0 < mu)
@@ -329,10 +329,11 @@ theorem dt_S2 (m l k mu be a b c p q r : ℝ) (hm : 0 < m) (hlm : l < m) (hk : 0
   have key : (m * mu - be * k) * (p * b + q * (1 - a) - b) =
       (1 - a) * ((m - l) * mu - k * ((p + r - 1) * mu + q * be)) := by
     linear_combination (mu * (1 - p)) * E4 + (k * (p - 1)) * E4b - (mu * (1 - a)) * E3
-  have h1 : 0 < m * mu - be * k := by nlinarith [mul_pos hm hmu, mul_nonneg hk (neg_nonneg.2 hbe.le)]
+  have h1 : 0 < m * mu - be * k := by linarith only [mul_pos hm hmu, mul_nonneg hk (neg_nonneg.2 hbe.le), hm, hmu, hk, hbe]
   have h2 : 0 < (1 - a) * ((m - l) * mu - k * ((p + r - 1) * mu + q * be)) := by
     apply mul_pos (by linarith)
-    nlinarith [mul_pos (sub_pos.2 hlm) hmu, mul_nonneg hk (neg_nonneg.2 F3.le)]
+    linarith only [mul_pos (sub_pos.2 hlm) hmu, mul_nonneg hk (neg_nonneg.2 F3.le), hlm, hmu, hk,
+      F3]
   rw [← key] at h2
   exact pos_of_mul_pos_right h2 h1.le
 
@@ -559,7 +560,7 @@ theorem par_lemma (M N D v : ℝ³) (hMD : ⟪M, D⟫ = 0) (hMv : ⟪M, v⟫ = 0
   have B := det_row Q D v M hMD hMv
   have C := det_row Q D v Q hQD hQv
   have hd : Minimality.det3 M D v ≠ 0 := by
-    intro h0; rw [h0] at A; nlinarith [mul_pos hM hG]
+    intro h0; rw [h0] at A; linarith only [mul_pos hM hG, A, hM, hG]
   rw [hMQ, zero_mul] at B
   have hQ0 : Minimality.det3 Q D v = 0 := by
     rcases mul_eq_zero.1 B with h | h
@@ -652,7 +653,7 @@ theorem dt_final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PltLeft x F s t) (ht 
               hDM, hvM]; ring
           rw [hz, mul_zero] at par2
           have h2 := hF.h2
-          nlinarith [mul_pos h2 hMM]
+          linarith only [mul_pos h2 hMM, par2, h2, hMM]
         · exact hBM_of hB
       exact A48b.noSplit_of_dom F hCR
         (splitAny_dt F hF ht h8 ha hT.1 hT.2.2.2.2.2.2.2.1 hT.2.2.2.2.2.2.1 hBM hRM)

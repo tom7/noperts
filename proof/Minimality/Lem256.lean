@@ -1,6 +1,7 @@
 module
 
 public import Minimality.A42lt
+import Mathlib.GroupTheory.CosetCover
 
 @[expose] public section
 

@@ -76,7 +76,7 @@ theorem n4_f1_pos_w {g00 g11 g22 h01 h02 h12 d e f o3 o4 o5 : ℝ}
   have hTm : 0 < T - (o4 * o5 - 1) := by
     by_contra h
     push Not at h
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos he.le h]
+    linarith only [mul_nonpos_of_nonneg_of_nonpos he.le h, hTe, hlowE, hP, he, h]
   set κ := (o4 * o5 - o5 - 2) / e with hκdef
   have hκ : κ * e = o4 * o5 - o5 - 2 := by rw [hκdef]; field_simp
   have hκpos : 0 < κ := by positivity
@@ -93,14 +93,14 @@ theorem n4_f1_pos_w {g00 g11 g22 h01 h02 h12 d e f o3 o4 o5 : ℝ}
     have h2 : (T - κ * f) * (o3 * o5) = o4 * (o5 + 1) * o5 - κ * (o3 * (f * o5)) := by
       linear_combination o5 * hT
     have h3 : 0 < (T - κ * f) * (o3 * o5) := by
-      rw [h2]; nlinarith [mul_pos (mul_pos ho4 ho5) ho5]
+      rw [h2]; nlinarith only [mul_pos (mul_pos ho4 ho5) ho5, ho5, hκ, h1, ho4]
     exact (pos_iff_pos_of_mul_pos h3).2 (mul_pos ho3 ho5)
   have hC00 : 0 < (T - (o4 * o5 - 1)) - κ * (d + f - 1) := by
     have h1 : e * ((T - (o4 * o5 - 1)) - κ * (d + f - 1)) =
         e * (T - (o4 * o5 - 1)) - (o4 * o5 - o5 - 2) * (d + f - 1) := by
       linear_combination (-(d + f - 1)) * hκ
     have h2 : 0 < e * ((T - (o4 * o5 - 1)) - κ * (d + f - 1)) := by
-      rw [h1]; nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ o5 + 2) hdf0]
+      rw [h1]; nlinarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ o5 + 2) hdf0, ho5, he, hTe, hlowE, hdf0]
     exact (pos_iff_pos_of_mul_pos h2).1 he
   have hC02 : 0 < (T - (o4 * o5 - 1)) + κ * o3 * (d + f - 1) := by
     have := mul_nonneg (mul_pos hκpos ho3).le hdf0; linarith
@@ -111,7 +111,7 @@ theorem n4_f1_pos_w {g00 g11 g22 h01 h02 h12 d e f o3 o4 o5 : ℝ}
   have t4 := mul_pos hC00 hg00
   have t5 := mul_nonneg hC02.le h02p
   have t6 := mul_nonneg (mul_nonneg hK.le (by linarith : (0 : ℝ) ≤ 1 + o3)) h12p
-  linarith
+  linarith only [t1, t2, t3, t4, t5, t6]
 
 /-! ### Geometry -/
 
@@ -124,7 +124,7 @@ theorem df_ge_one {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F
   obtain ⟨hM0, hP2, -, -⟩ := core_facts hCR' (by rw [y32]; exact hq)
   rw [y40, y41, y42] at hP2
   have H : Facts (Yf x) s t := facts_of_fac F hCR.2.2.2.2.1 hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1
-  nlinarith [mul_nonneg H.p51.le hM0]
+  linarith only [mul_nonneg H.p51.le hM0, hP2, hM0]
 
 /-! ### A601 (c): `A593.fdl_pure` with weak `l1a` / `l1b` (audit only; not used by the `K` route) -/
 
@@ -141,7 +141,7 @@ private theorem fdl_pure_w {d e f o3 o4 o5 mu dl B : ℝ} (ho5 : 0 < o5) (hf : 0
   have e2 : f * o5 * (o5 + 1) < d * (2 * o5 + 1) := by
     have h' : f * o5 * (o5 + 1) = (d + e - 1) * (o5 + 1) := by rw [hfo5]
     linarith
-  have e3 : (o5 + 1) ^ 2 < o4 * o5 ^ 2 := by nlinarith [mul_le_mul_of_nonneg_right h1b ho5.le]
+  have e3 : (o5 + 1) ^ 2 < o4 * o5 ^ 2 := by linarith only [mul_le_mul_of_nonneg_right h1b ho5.le, h35, h1b, ho5]
   have hR : 0 < o5 * (2 * o5 + 1) * d * B :=
     mul_pos (mul_pos (mul_pos ho5 (by linarith)) hd) hB
   rcases le_or_gt dl 0 with h0 | h0
@@ -149,13 +149,13 @@ private theorem fdl_pure_w {d e f o3 o4 o5 mu dl B : ℝ} (ho5 : 0 < o5) (hf : 0
       mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hf.le h0) (pow_pos ho51 3).le
     linarith
   · have ho4 : 0 < o4 := by
-      by_contra hc'; push Not at hc'; nlinarith [mul_nonpos_of_nonpos_of_nonneg hc' ho5.le]
+      by_contra hc'; push Not at hc'; nlinarith only [mul_nonpos_of_nonpos_of_nonneg hc' ho5.le, ho5, e3, hc']
     have s1 : o4 * (f * dl * (o5 + 1) ^ 3) ≤ f * (o5 + 1) ^ 3 * B := by
       have := mul_le_mul_of_nonneg_left hdl (mul_pos hf (pow_pos ho51 3)).le
       linarith
     have s2 : f * (o5 + 1) ^ 3 * B < f * (o5 + 1) * B * (o4 * o5 ^ 2) := by
       have := mul_lt_mul_of_pos_left e3 (mul_pos (mul_pos hf ho51) hB)
-      nlinarith
+      linarith only [this]
     have s4 : o4 * o5 * B * (f * o5 * (o5 + 1)) < o4 * o5 * B * (d * (2 * o5 + 1)) :=
       mul_lt_mul_of_pos_left e2 (mul_pos (mul_pos ho4 ho5) hB)
     have : o4 * (f * dl * (o5 + 1) ^ 3) < o4 * (o5 * (2 * o5 + 1) * d * B) := by

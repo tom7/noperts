@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type16SAT.Row
+public import Minimality.Type16SAT.Shape
 public import Minimality.Type20Bridge
 
 @[expose] public section
@@ -25,6 +25,8 @@ open Minimality Minimality.H21
 
 open Minimality.H29.SAT
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H16.SAT.shape
 namespace Minimality.H16.SAT
 
 /-- The Gram identity behind the quad relation. -/

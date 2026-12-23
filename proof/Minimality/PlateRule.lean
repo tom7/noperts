@@ -34,12 +34,12 @@ theorem posComb_of_bary (V : Finset ℝ³) (R₂ : Matrix (Fin 3) (Fin 3) ℝ)
   set ε : ℝ := m / (1 + K) with hε
   have hεpos : 0 < ε := by positivity
   have hεK : ε * K < m := by
-    rw [hε, div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]; nlinarith
+    rw [hε, div_mul_eq_mul_div, div_lt_iff₀ (by linarith only [hK0, hmpos])]; linarith only [hK0, hmpos]
   have hbd : ∀ t : ℝ, |t| ≤ K → ε * t < m := by
     intro t ht
     have := neg_abs_le t
     have := le_abs_self t
-    nlinarith
+    nlinarith only [hεK, hεpos, ht, this]
   have ha₁ : 0 < l₁ x - ε * l₁ c := by
     have := hbd (l₁ c) (by simp only [hK]; linarith [abs_nonneg (l₂ c), abs_nonneg (l₃ c)])
     have := min_le_left (l₁ x) (min (l₂ x) (l₃ x))
@@ -154,14 +154,15 @@ private theorem boxApplies_of_plate_triangle (V : Finset ℝ³)
       field_simp
       ring
   · simp only [l₁]; rw [e2, e3]
-    nlinarith [mul_nonneg (mul_nonneg (sub_nonneg.2 ht'.2) hr0.le) hθ0,
+    nlinarith only [mul_nonneg (mul_nonneg (sub_nonneg.2 ht'.2) hr0.le) hθ0,
       mul_nonneg (sub_nonneg.2 ht'.2) hr0.le, mul_nonneg ht'.1 hr0.le,
       mul_nonneg (sub_nonneg.2 hθ1) (mul_nonneg (sub_nonneg.2 ht'.2) hr0.le),
-      mul_nonneg (sub_nonneg.2 hs'.2) hρ0.le]
+      mul_nonneg (sub_nonneg.2 hs'.2) hρ0.le, hsmall, hρ, hr, hσ, hθ1, hr0, hρ0]
   · rw [e2]
-    nlinarith [mul_nonneg (mul_nonneg (sub_nonneg.2 ht'.2) hr0.le) hθ0, mul_nonneg hs'.1 hρ0.le]
+    nlinarith only [mul_nonneg (mul_nonneg (sub_nonneg.2 ht'.2) hr0.le) hθ0,
+      mul_nonneg hs'.1 hρ0.le, hsmall, hρ, hr, hσ, hr0, hθ0, hρ0]
   · rw [e3]
-    nlinarith [mul_nonneg ht'.1 hr0.le]
+    nlinarith only [mul_nonneg ht'.1 hr0.le, hsmall, hρ, hr, hσ, hr0]
 
 /-- **Plate rule, triangle form** (see `boxApplies_of_plate_triangle`): `V` is Rupert. -/
 theorem isRupert_of_plate_triangle (V : Finset ℝ³)

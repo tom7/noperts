@@ -50,7 +50,7 @@ private theorem j0s_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     rw [e]; exact mul_pos (by linarith) ha
   by_contra hc
   push Not at hc
-  nlinarith [mul_nonneg ht.le (neg_nonneg.2 hc)]
+  linarith only [mul_nonneg ht.le (neg_nonneg.2 hc), hp, ht, hc]
 
 /-- `0 - 5` direction in the orthogonal frame at `x4`. -/
 private theorem j0s_e {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -89,8 +89,8 @@ private theorem j0s_z (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
   · have := key 0
     have h0 : ⟪x 0 - x 4, x 0 - x 4⟫ = vmA x := rfl
     rw [hAB, h0] at this
-    have : t * (⟪x 0, x 0 - x 5⟫ - ⟪x 4, x 0 - x 5⟫) < 0 := by rw [this]; nlinarith
-    nlinarith
+    have : t * (⟪x 0, x 0 - x 5⟫ - ⟪x 4, x 0 - x 5⟫) < 0 := by rw [this]; nlinarith only [hs, hA]
+    nlinarith only [this, ht]
   · have e8 := vm_expand F hc hr3 hd 8 2
     have e4 := vm_expand F hc hr3 hd 4 2
     rw [F.zero 8 4 (by decide), F.zero 8 3 (by decide), F.zero 8 6 (by decide)] at e8
@@ -102,18 +102,18 @@ private theorem j0s_z (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
     have hp : 0 < ⟪x 2 - x 4, x 0 - x 4⟫ := by
       by_contra hn
       have : ⟪x 2 - x 4, x 0 - x 4⟫ / vmA x ≤ 0 := div_nonpos_of_nonpos_of_nonneg (not_lt.1 hn) hA.le
-      nlinarith
+      nlinarith only [e8, n82, n80, this]
     have hq : 0 < ⟪x 2 - x 4, x 3 - x 4⟫ := by
       by_contra hn
       have : ⟪x 2 - x 4, x 3 - x 4⟫ / vmB x ≤ 0 := div_nonpos_of_nonpos_of_nonneg (not_lt.1 hn) hB.le
-      nlinarith
+      nlinarith only [e4, n42, n43, this]
     have := key 2
-    have : t * (⟪x 2, x 0 - x 5⟫ - ⟪x 4, x 0 - x 5⟫) < 0 := by rw [this]; nlinarith
+    have : t * (⟪x 2, x 0 - x 5⟫ - ⟪x 4, x 0 - x 5⟫) < 0 := by rw [this]; nlinarith only [hq, hs, hp]
     nlinarith
   · have := key 3
     have h3 : ⟪x 3 - x 4, x 3 - x 4⟫ = vmB x := rfl
     rw [hBA, h3] at this
-    have : t * (⟪x 3, x 0 - x 5⟫ - ⟪x 4, x 0 - x 5⟫) < 0 := by rw [this]; nlinarith
+    have : t * (⟪x 3, x 0 - x 5⟫ - ⟪x 4, x 0 - x 5⟫) < 0 := by rw [this]; linarith only [hB]
     nlinarith
   · have := key 6
     rw [hCA, hCB] at this

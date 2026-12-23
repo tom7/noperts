@@ -15,7 +15,7 @@ def PosComb (V : Finset ℝ³) (R₂ : Matrix (Fin 3) (Fin 3) ℝ) (q : ℝ²) :
   ∃ μ : ℝ³ → ℝ, (∀ w ∈ V, 0 < μ w) ∧ ∑ w ∈ V, μ w = 1 ∧
     q = ∑ w ∈ V, μ w • proj_xy (R₂.toEuclideanLin w)
 
-private theorem PosComb.convex (V : Finset ℝ³) (R₂ : Matrix (Fin 3) (Fin 3) ℝ) :
+theorem PosComb.convex (V : Finset ℝ³) (R₂ : Matrix (Fin 3) (Fin 3) ℝ) :
     Convex ℝ {q : ℝ² | PosComb V R₂ q} := by
   intro p hp q hq a b ha hb hab
   obtain ⟨μ, hμ, hμ1, hp⟩ := hp

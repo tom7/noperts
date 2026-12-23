@@ -52,16 +52,16 @@ theorem s3_c1_lt {a b c d e f s t p : ℝ} (hbc : 0 < b + c) (hef : 0 < e + f) (
   have ha : 1 < a := by
     by_contra hc
     push Not at hc
-    have h1 : (d - 1) * (b + c) ≤ 0 := by rw [hS3]; nlinarith
+    have h1 : (d - 1) * (b + c) ≤ 0 := by rw [hS3]; nlinarith only [hef, hc]
     have h2 : d - 1 ≤ 0 := by
-      by_contra h2; push Not at h2; nlinarith
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s - 1) (by linarith : (0 : ℝ) ≤ 1 - a),
-      mul_nonneg ht.le (by linarith : (0 : ℝ) ≤ 1 - d)]
+      by_contra h2; push Not at h2; nlinarith only [h1, hbc, h2]
+    linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ s - 1) (by linarith : (0 : ℝ) ≤ 1 - a),
+      mul_nonneg ht.le (by linarith : (0 : ℝ) ≤ 1 - d), hs, hc, hp, hap, ht, h2]
   have hd : 1 < d := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_pos (by linarith : (0 : ℝ) < a - 1) hef,
-      mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - d) hbc.le]
+    linarith only [mul_pos (by linarith : (0 : ℝ) < a - 1) hef,
+      mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - d) hbc.le, ha, hS3, hef, hc, hbc]
   refine ⟨ha, hd, ?_⟩
   have key : (b + c) * ((a - 1) * e - b * (d - 1)) = (a - 1) * (c * e - b * f) := by
     linear_combination (-b) * hS3
@@ -115,7 +115,8 @@ private theorem c1_lt_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s
     · linarith
   by_contra hc
   push Not at hc
-  nlinarith [mul_le_mul_of_nonneg_right hc (by linarith : (0 : ℝ) ≤ K + A)]
+  linarith only [mul_le_mul_of_nonneg_right hc (by linarith : (0 : ℝ) ≤ K + A), hK, ha1, E4,
+    hc]
 
 /-- The frame coordinates are linear in the vertex differences. -/
 private theorem frameY_sub (x : Fin 7 → ℝ³) (i j : Fin 7) :

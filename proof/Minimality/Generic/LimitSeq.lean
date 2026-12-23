@@ -5,6 +5,13 @@ public import Minimality.Type16Limit
 public import Minimality.LimitRim
 public import Minimality.Tilt
 public import Minimality.Type16NF
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.RingTheory.RegularLocalRing.Defs
 
 @[expose] public section
 

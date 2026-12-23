@@ -91,7 +91,7 @@ private theorem off03tb_fcv_2613 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT
   have hB2 : det3 (x 6 - x 2) (x 2 - x 3) (off03_n x) * det3 (x 6 - x 2) (x 3 - x 2) (off03_n x) < 0 := by
     rw [t9_det_neg _ (x 2) (x 3)]
     have := mul_self_pos.mpr hB
-    nlinarith
+    linarith only [this]
   have hB6 : det3 (x 6 - x 2) (x 6 - x 3) (off03_n x) * det3 (x 6 - x 2) (x 3 - x 2) (off03_n x) < 0 := by
     rw [show x 6 - x 3 = (x 6 - x 2) + (x 2 - x 3) by abel, t9_det_add]; exact hB2
   refine off03tb_slide (k := 5) (by norm_num) hC (-1 : ℝ) (by norm_num) off03Rim261 off03Tn261 off03Tp261
@@ -110,7 +110,7 @@ private theorem off03tb_fcv_2613 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT
       | exact absurd (by decide) hp
       | (simp only [r0, r1, r2, r3, r4]
          first | exact Or.inr f01 | exact Or.inr f10 | exact Or.inr f31 | exact Or.inr f13
-               | exact Or.inl (by rw [inner_sub_left]; intro h; linarith))
+               | exact Or.inl (by rw [inner_sub_left]; intro h; linarith only [h20, h, l0, z30, l3, h10]))
   · filter_upwards [self_mem_nhdsWithin,
       r25z_ev_lt (w := (-1 : ℝ) • (x 3 - x 0)) (show ⟪x 2, off03_n x⟫ < ⟪x 3, off03_n x⟫ by linarith),
       r25z_ev_lt (w := (-1 : ℝ) • (x 3 - x 0)) l3,
@@ -177,7 +177,7 @@ private theorem off03tb_fcv_6213 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT
   have hB2 : det3 (x 2 - x 6) (x 6 - x 3) (off03_n x) * det3 (x 2 - x 6) (x 3 - x 6) (off03_n x) < 0 := by
     rw [t9_det_neg _ (x 6) (x 3)]
     have := mul_self_pos.mpr hB
-    nlinarith
+    linarith only [this]
   have hB6 : det3 (x 2 - x 6) (x 2 - x 3) (off03_n x) * det3 (x 2 - x 6) (x 3 - x 6) (off03_n x) < 0 := by
     rw [show x 2 - x 3 = (x 2 - x 6) + (x 6 - x 3) by abel, t9_det_add]; exact hB2
   refine off03tb_slide (k := 5) (by norm_num) hC (1 : ℝ) one_ne_zero off03Rim621 off03Tn621 off03Tp621
@@ -196,7 +196,7 @@ private theorem off03tb_fcv_6213 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT
       | exact absurd (by decide) hp
       | (simp only [r0, r1, r2, r3, r4]
          first | exact Or.inr f01 | exact Or.inr f10 | exact Or.inr f31 | exact Or.inr f13
-               | exact Or.inl (by rw [inner_sub_left]; intro h; linarith))
+               | exact Or.inl (by rw [inner_sub_left]; intro h; linarith only [l0, h, h20, l3, z30, h10]))
   · filter_upwards [self_mem_nhdsWithin,
       r25z_ev_lt (w := (1 : ℝ) • (x 3 - x 0)) (show ⟪x 2, off03_n x⟫ < ⟪x 3, off03_n x⟫ by linarith),
       r25z_ev_lt (w := (1 : ℝ) • (x 3 - x 0)) l3,
@@ -305,7 +305,7 @@ private theorem off03_fcv_61r
       first
       | exact absurd rfl hij
       | exact absurd (by decide) hp
-      | (simp only [r0, r1, r2, r3]; intro h; first | linarith | exact h10 (by linarith))
+      | (simp only [r0, r1, r2, r3]; intro h; first | linarith only [l0, h, l3, z30, l1] | exact h10 (by linarith only [l0, h, l3, z30, l1]))
   · intro i j hij hi hj
     rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
       first
@@ -334,7 +334,7 @@ private theorem off03_fcv_61r
     rcases c2 with ⟨-, c2⟩ | ⟨-, c2⟩ <;>
     refine Or.inl (off03_su4 _ ?_ ?_ ?_ ?_ ?_ ?_) <;>
       simp only [r0, r1, r2, r3] <;>
-      (intro h; linarith)
+      (intro h; linarith only [hd, htp, h, c0, c2, c1])
 
 /-- The tie letters T9 / T10 (rims `0 3 2 6 1`, `0 3 6 2 1`; the rim is depth-separated, so the separation letters
 are explicit `det3` conjuncts).  `z2 ≠ z0` and `f3(2) ≠ f3(6)` of `Off03LetTie'` are implied. -/

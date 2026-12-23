@@ -19,6 +19,8 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H21.SAT.shape
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 
@@ -81,12 +83,12 @@ private theorem case_holds (F : S0xFac 8 S21 x)
 private theorem inF_lt (t i : Nat) (h : inF t i = true) : t < 8 ∧ i < 7 := by
   have ht : t < 8 := by
     by_contra hc
-    have e : FSl.getD t [] = [] := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none (by simp [FSl]; omega)]; rfl
-    have h' : (FSl.getD t []).contains i = true := h
+    have e : Shape.faces.getD t [] = [] := by
+      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none (by simp [Shape.faces]; omega)]; rfl
+    have h' : (Shape.faces.getD t []).contains i = true := h
     rw [e] at h'; simp at h'
   refine ⟨ht, ?_⟩
-  have key : ∀ t < 8, ∀ i ∈ FSl.getD t [], i < 7 := by decide
+  have key : ∀ t < 8, ∀ i ∈ Shape.faces.getD t [], i < 7 := by decide
   exact key t ht i (by simpa [inF] using h)
 
 /-- **`FacOK` of the real data of a type 21 shape.** -/

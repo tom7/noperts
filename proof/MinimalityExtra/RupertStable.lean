@@ -4,6 +4,8 @@ public import MathlibSubset
 public import MinimalityExtra
 public import MinimalityExtra.ShadowMap
 public import Minimality
+import Mathlib.Analysis.Normed.Affine.AddTorsor
+import Mathlib.Data.List.GetD
 
 /-!
 # Hausdorff stability of the Rupert property

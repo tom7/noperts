@@ -94,15 +94,15 @@ theorem W_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
     intro k
     rw [hW, hsub, inner_sub_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [hW, hrep, n0_frame]; nlinarith [mul_pos hh (neg_pos.2 (F.neg 0 6 (by decide)))]
+  · rw [hW, hrep, n0_frame]; linarith only [mul_pos hh (neg_pos.2 (F.neg 0 6 (by decide))), hh]
   · rw [hW, hrep, n1_frame]; nlinarith [mul_pos hm (neg_pos.2 (F.neg 1 2 (by decide)))]
   · have := hR.1
     rw [show ⟪F.N 2, A65.Wv x⟫ = -⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫ by
       unfold A65.Wv; rw [inner_neg_right]]
     linarith
   · rw [e3, F.zero 3 3 (by decide)]
-    nlinarith [mul_pos (sub_pos.2 hl1) (neg_pos.2 (F.neg 3 2 (by decide))),
-      mul_pos hl0 (neg_pos.2 (F.neg 3 6 (by decide)))]
+    linarith only [mul_pos (sub_pos.2 hl1) (neg_pos.2 (F.neg 3 2 (by decide))),
+      mul_pos hl0 (neg_pos.2 (F.neg 3 6 (by decide))), hl1, hl0]
   · have := hR.2.1
     rw [show ⟪F.N 4, A65.Wv x⟫ = -⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫ by
       unfold A65.Wv; rw [inner_neg_right]]
@@ -149,15 +149,15 @@ private theorem V_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
     rw [Wv_eq, WallEdges.Wv_rep F, N_frame, F.zero 5 1 (by decide), F.zero 5 2 (by decide),
       F.zero 5 6 (by decide)]; ring
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> rw [Vc_inner]
-  · nlinarith [mul_pos p0 (neg_pos.2 t0), mul_nonneg ha (neg_nonneg.2 w0.le)]
-  · nlinarith [mul_pos p0 (neg_pos.2 t1), mul_nonneg ha (neg_nonneg.2 w1.le)]
-  · nlinarith [mul_pos p0 (neg_pos.2 t2), mul_nonneg ha (neg_nonneg.2 w2.le)]
-  · rw [t3]; nlinarith [mul_nonneg ha w3.le]
-  · nlinarith [mul_pos p0 (neg_pos.2 t4), mul_nonneg ha (neg_nonneg.2 w4.le)]
+  · linarith only [mul_pos p0 (neg_pos.2 t0), mul_nonneg ha (neg_nonneg.2 w0.le), p0, t0, ha, w0]
+  · linarith only [mul_pos p0 (neg_pos.2 t1), mul_nonneg ha (neg_nonneg.2 w1.le), p0, t1, ha, w1]
+  · linarith only [mul_pos p0 (neg_pos.2 t2), mul_nonneg ha (neg_nonneg.2 w2.le), p0, t2, ha, w2]
+  · rw [t3]; linarith only [mul_nonneg ha w3.le, ha, w3]
+  · linarith only [mul_pos p0 (neg_pos.2 t4), mul_nonneg ha (neg_nonneg.2 w4.le), p0, t4, ha, w4]
   · rw [n5T, n5W]; ring
-  · nlinarith [mul_pos p0 t6, mul_nonneg ha w6.le]
-  · rw [w7]; nlinarith [mul_pos p0 t7]
-  · nlinarith [mul_pos p0 t8, mul_nonneg ha w8.le]
+  · linarith only [mul_pos p0 t6, mul_nonneg ha w6.le, p0, t6, ha, w6]
+  · rw [w7]; linarith only [mul_pos p0 t7, p0, t7]
+  · linarith only [mul_pos p0 t8, mul_nonneg ha w8.le, p0, t8, ha, w8]
 
 /-- `D = x2 - x6` is orthogonal to `V` and `W0`; `z2 = z6` at both. -/
 private theorem V_tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -181,8 +181,8 @@ private theorem V_depth45 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
   rw [inner_sub_left] at m4 m5
   rw [Vc_dep, Vc_dep, Vc_dep]
   constructor
-  · nlinarith [mul_pos p0 (sub_pos.2 d4), mul_nonneg ha m4.le]
-  · nlinarith [mul_pos p0 (sub_pos.2 d5), mul_nonneg ha m5.le]
+  · linarith only [mul_pos p0 (sub_pos.2 d4), mul_nonneg ha m4.le, p0, d4, ha, m4]
+  · linarith only [mul_pos p0 (sub_pos.2 d5), mul_nonneg ha m5.le, p0, d5, ha, m5]
 
 theorem V_low (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
@@ -211,10 +211,10 @@ theorem V_low (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t
       F.zero 0 1 (by decide), F.zero 0 2 (by decide)]; ring
   have hβ : 0 < β := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos h (F.neg 1 2 (by decide)).le]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos h (F.neg 1 2 (by decide)).le, s1, n1V, h]
   have hγ : 0 < γ := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos h (F.neg 0 6 (by decide)).le]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos h (F.neg 0 6 (by decide)).le, s0, n0V, h]
   have hV0 : Vc x ≠ 0 := fun h => by rw [h, inner_zero_right] at s1; exact lt_irrefl _ s1
   -- Gram inner products of `V`
   obtain ⟨c00, c01, c02, c11, c12, c22⟩ := A81.gm_in x
@@ -254,8 +254,8 @@ theorem V_low (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t
     rw [h2, h1, eC']
     linear_combination (-(oblX0 x v)) * P2
   have : (β * Gm x 1 1 + γ * Gm x 1 2) * (oblX2 x v + oblX6 x v - (1 + oblX0 x v * muCap x)) < 0 :=
-    mul_neg_of_pos_of_neg hu (by linarith)
-  linarith
+    mul_neg_of_pos_of_neg hu (by linarith only [hμ])
+  linarith only [key, this]
 
 private theorem V_rowsU (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)

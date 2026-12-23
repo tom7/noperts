@@ -48,7 +48,7 @@ private theorem j0iv_eps (P2 P6 c2 c6 : ℝ) (h2 : 0 < c2) (h6 : 0 < c6) :
         _ ≤ _ := mul_le_mul_of_nonneg_right h1 (abs_nonneg _)
     have h5 : c2 / (2 * (|P2| + 1)) * |P2| ≤ c2 / 2 := by
       rw [div_mul_eq_mul_div, div_le_div_iff₀ hp (by norm_num)]
-      nlinarith [abs_nonneg P2]
+      nlinarith only [abs_nonneg P2, h2]
     linarith
   · have h1 : min (c2 / (2 * (|P2| + 1))) (c6 / (2 * (|P6| + 1))) ≤ c6 / (2 * (|P6| + 1)) := min_le_right _ _
     have hp : 0 < 2 * (|P6| + 1) := by positivity
@@ -105,16 +105,16 @@ private theorem j0iv_cell3 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : �
     fin_cases hk
     · -- 4
       rw [F.zero 4 0 (by decide), F.zero 4 4 (by decide), F.zero 4 6 (by decide)]
-      nlinarith [mul_pos he (neg_pos.2 (F.neg 4 3 (by decide)))]
+      linarith only [mul_pos he (neg_pos.2 (F.neg 4 3 (by decide))), he]
     · -- 8
       rw [F.zero 8 3 (by decide), F.zero 8 4 (by decide), F.zero 8 6 (by decide)]
-      nlinarith [mul_pos he (neg_pos.2 (F.neg 8 0 (by decide)))]
+      linarith only [mul_pos he (neg_pos.2 (F.neg 8 0 (by decide))), he]
     · -- 6
       rw [F.zero 6 3 (by decide)]
-      nlinarith
+      linarith only [hl6]
     · -- 2
       rw [F.zero 2 0 (by decide)]
-      nlinarith
+      nlinarith only [hl2, r2, he]
 
 private theorem j0iv_hbt (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -126,7 +126,8 @@ private theorem j0iv_hbt (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have h2 : 0 < a131nC2 x s := by unfold a131nC2; nlinarith
   have h6 : 0 < a131nC6 x s t := by
     unfold a131nC6
-    nlinarith [mul_nonneg hm.le (sub_nonneg.2 h), mul_pos (sub_pos.2 ht1) (sub_pos.2 hD)]
+    linarith only [mul_nonneg hm.le (sub_nonneg.2 h), mul_pos (sub_pos.2 ht1) (sub_pos.2 hD), hm,
+      h, ht1, hD]
   exact hC (j0iv_cell3 F hRA hd hm h2 h6)
 
 private theorem j0iv_n6 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
@@ -140,7 +141,7 @@ private theorem j0iv_n6 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hid := j0iv_nC_id x s t
   have h2 : 0 < a131nC2 x s := by
     have : 0 < (t - 1) * a131nC2 x s := by
-      rw [hid]; nlinarith [mul_pos hs (sub_pos.2 hb)]
+      rw [hid]; linarith only [mul_pos hs (sub_pos.2 hb), h, hs, hb]
     exact (mul_pos_iff_of_pos_left (sub_pos.2 ht1)).1 this
   exact hC (j0iv_cell3 F hRA hd hm h2 h)
 
@@ -156,7 +157,7 @@ private theorem j0iv_D05_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t :
     have h2 : 0 < (1 - s) * vmA x := mul_pos h1s hA
     have h3 : 0 < t * vmAl x - (s + t - 1) := by
       by_contra h3; push Not at h3
-      nlinarith [mul_nonneg h2.le (neg_nonneg.2 h3)]
+      linarith only [mul_nonneg h2.le (neg_nonneg.2 h3), hfail, h1, h2, h3]
     linarith
   exact j0disp_D05_hyps_IV_gen F hRA hd hs ht0 hst hD hlam hs1 hfail
 
@@ -191,12 +192,12 @@ private theorem d35_lex0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = 
     have := j0lc_t35 hd (x 3 - x 4)
     ipzat I at this
     refine (mul_pos_iff_of_pos_left ht0).1 ?_
-    rw [this]; nlinarith [mul_pos (sub_pos.2 ht1) hB]
+    rw [this]; linarith only [mul_pos (sub_pos.2 ht1) hB, ht1, hB]
   have T2 : 0 < ⟪x 2 - x 4, x 3 - x 5⟫ := by
     have := j0lc_t35 hd (x 2 - x 4)
     ipzat I at this
     refine (mul_pos_iff_of_pos_left ht0).1 ?_
-    rw [this]; nlinarith
+    rw [this]; linarith only [hz]
   refine ⟨?_, ?_, ?_⟩
   · rw [d35_lt0]; ipz I
     rw [T4, T6]
@@ -227,16 +228,18 @@ private theorem a133_D35p_w0 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : 
     linear_combination e
   have g0 : ⟪F.N 0, x 3 - x 5⟫ < 0 := by
     rw [L, F.zero 0 0 (by decide)]
-    nlinarith [mul_pos hs (neg_pos.2 (F.neg 0 4 (by decide))), mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 0 5 (by decide)))]
+    linarith only [mul_pos hs (neg_pos.2 (F.neg 0 4 (by decide))),
+      mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 0 5 (by decide))), hs, ht1]
   have g1 : ⟪F.N 1, x 3 - x 5⟫ < 0 := by
     rw [L, F.zero 1 0 (by decide)]
-    nlinarith [mul_pos hs (neg_pos.2 (F.neg 1 4 (by decide))), mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 1 5 (by decide)))]
+    linarith only [mul_pos hs (neg_pos.2 (F.neg 1 4 (by decide))),
+      mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 1 5 (by decide))), hs, ht1]
   have g2 : ⟪F.N 2, x 3 - x 5⟫ < 0 := by
     rw [L, F.zero 2 0 (by decide), F.zero 2 5 (by decide)]
-    nlinarith [mul_pos hs (neg_pos.2 (F.neg 2 4 (by decide)))]
+    linarith only [mul_pos hs (neg_pos.2 (F.neg 2 4 (by decide))), hs]
   have g4 : ⟪F.N 4, x 3 - x 5⟫ < 0 := by
     rw [L, F.zero 4 0 (by decide), F.zero 4 4 (by decide)]
-    nlinarith [mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 4 5 (by decide)))]
+    linarith only [mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 4 5 (by decide))), ht1]
   have g5 : ⟪F.N 5, x 3 - x 5⟫ < 0 := by
     rw [L, j0la_f5v F 0, j0la_f5v F 4, j0la_f5v F 5]
     have g : F.f 5 (x 0) < 0 := F.neg 5 0 (by decide)
@@ -246,9 +249,9 @@ private theorem a133_D35p_w0 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : 
     rw [a0]
     have hb : 0 < s * (oblX0 x 4 - 1) + (t - 1) * (oblX0 x 5 - 1) := by
       rcases hcor with h | h
-      · nlinarith [mul_pos hs (sub_pos.2 h), mul_nonneg (sub_pos.2 ht1).le (sub_nonneg.2 h5)]
-      · nlinarith [mul_nonneg hs.le (sub_nonneg.2 h4), mul_pos (sub_pos.2 ht1) (sub_pos.2 h)]
-    nlinarith [mul_pos hb (neg_pos.2 g)]
+      · linarith only [mul_pos hs (sub_pos.2 h), mul_nonneg (sub_pos.2 ht1).le (sub_nonneg.2 h5), hs, h, ht1, h5]
+      · linarith only [mul_nonneg hs.le (sub_nonneg.2 h4), mul_pos (sub_pos.2 ht1) (sub_pos.2 h), hs, h4, ht1, h]
+    linarith only [mul_pos hb (neg_pos.2 g), hb, g]
   have g30 : ⟪F.N 3, x 3 - x 5⟫ = 0 := by
     rw [F.inner_sub, F.zero 3 3 (by decide), F.zero 3 5 (by decide)]; ring
   have g31 : ⟪F.N 3, x 6 - x 4⟫ < 0 := by
@@ -320,7 +323,7 @@ private theorem j0disp_IV2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : �
     · exact a133_D35p_w0 F hRA hd hs ht0 h4 h5 hcor ht1 (j0iv_n6 F hRA hd hs hst ht1 hD hC) hz
     · have hz' : (t - 1) * vmBe x * vmB x < (s + t - 1) * vmAl x * vmA x :=
         lt_of_le_of_ne (not_lt.1 hz) (fun h => hnotie h.symm)
-      have hP6 : (t - 1) * vmB x * vmBe x < (s + t - 1) * vmA x * vmAl x := by nlinarith
+      have hP6 : (t - 1) * vmB x * vmBe x < (s + t - 1) * vmA x * vmAl x := by linarith only [hz']
       obtain ⟨w, hw, h2, hf6, hp, hq⟩ := j0w_exists hA hB hal0 hbe hs hm tbe hD hP2 hP6
       exact j0disp_cell F hRA hd hs ht0 hst h4 h5 hcor hw h2 hf6 hbg hp hq
 

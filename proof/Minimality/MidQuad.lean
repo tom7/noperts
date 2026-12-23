@@ -1,6 +1,7 @@
 module
 
 public import Minimality.TailEVT
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 @[expose] public section
 

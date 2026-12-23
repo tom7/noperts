@@ -30,6 +30,8 @@ set_option linter.unnecessarySeqFocus false
 open scoped RealInnerProductSpace
 open Finset
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H16.SAT.shape
 namespace Minimality.NF16
 
 variable {x : Fin 7 → ℝ³}

@@ -58,7 +58,7 @@ theorem r25bbl_base5 (F : S0xFac 9 s0x_S24 x)
     have n6 := F.neg 3 6 (by decide)
     have n2 := F.neg 3 2 (by decide)
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.mpr hc) (neg_nonneg.mpr n6.le)]
+    linarith only [mul_nonneg (neg_nonneg.mpr hc) (neg_nonneg.mpr n6.le), fx2, n2, hc, n6]
   have o4_06 : ⟪x 0 - x 4, x 6 - x 4⟫ = 0 := by
     rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_left, real_inner_comm, h4, neg_zero]
   have o4_36 : ⟪x 3 - x 4, x 6 - x 4⟫ = 0 := v1
@@ -107,10 +107,12 @@ theorem r25bbl_base5 (F : S0xFac 9 s0x_S24 x)
   have hs1 : 1 < s := by
     by_contra hc; push Not at hc
     have h1 : 0 ≤ (1 - s) * ⟪g8, g8⟫ := mul_nonneg (by linarith) hP.le
-    nlinarith [mul_pos ht hQ, mul_nonneg h1 (by linarith : (0:ℝ) ≤ s + t - 1)]
+    linarith only [mul_pos ht hQ, mul_nonneg h1 (by linarith : (0:ℝ) ≤ s + t - 1), hst, hQt,
+      ht, hQ, h1]
   have hm : ⟪g8, g6⟫ < 0 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg ht.le hc, mul_pos (by linarith : (0:ℝ) < s - 1) hP]
+    linarith only [mul_nonneg ht.le hc, mul_pos (by linarith : (0:ℝ) < s - 1) hP, hs1, E1, ht,
+      hc, hP]
   refine ⟨1 + r, s, t, c8, c2, hρ, e25, hs, ht, hdec, hm, by linarith, hc8, ?_, hc2, ?_⟩
   · intro y
     rw [q8 y, real_inner_comm, show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_left]; ring
@@ -175,7 +177,7 @@ theorem r25bbl_nm_literals (F : S0xFac 9 s0x_S24 x)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ρ, hρ, ?_⟩
   · rw [Nn 3, F.zero 3 5 (by decide), F.zero 3 0 (by decide), F.zero 3 4 (by decide)]
     have := F.neg 3 6 (by decide)
-    nlinarith
+    nlinarith only [hRρ, this]
   · rw [Nn 6]
     have a := fr 6
     rw [F.zero 6 2 (by decide), F.zero 6 5 (by decide)] at a
@@ -186,7 +188,7 @@ theorem r25bbl_nm_literals (F : S0xFac 9 s0x_S24 x)
       · exact h
     rw [h64, F.zero 6 5 (by decide)]
     have := F.neg 6 0 (by decide)
-    nlinarith
+    nlinarith only [hρW, this]
   · rw [Nn 4]
     rw [F.zero 4 6 (by decide), F.zero 4 4 (by decide), F.zero 4 0 (by decide)]
     have := mul_neg_of_pos_of_neg hρW (F.neg 4 5 (by decide))

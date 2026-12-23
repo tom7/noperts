@@ -36,7 +36,7 @@ theorem core_raw (p q r o g X Y a b c : ℝ) (ho : 0 < o) (hr : 1 < r) (hq : q �
   have hj : 0 ≤ j := by linarith
   have hk : 0 ≤ k := by linarith
   have hu : 0 ≤ u := by linarith
-  have hSp : 0 < o * X - i := by nlinarith
+  have hSp : 0 < o * X - i := by linarith only [hS, t1]
   have hZ0 : p * g + (1 - u - 1) * -i + r * -j = r * i + u * (o * X - i) + o * r * k := by
     linear_combination horth + i * hpo
   have R3 : r * o * j = (r - u * (1 + o)) * (o * X - i) - r * o ^ 2 * k := by
@@ -45,10 +45,10 @@ theorem core_raw (p q r o g X Y a b c : ℝ) (ho : 0 < o) (hr : 1 < r) (hq : q �
       (u * (1 + o) * (o * X - i) + r * o * i + u * j + (r * o ^ 2 + o * u) * k) =
       r * (o * (Y + j) - (g + j)) := by
     linear_combination (-1) * R3 + r * t1 - j * hpo
-  have hbox' : 0 ≤ o * (Y + j) - (g + j) := by nlinarith
+  have hbox' : 0 ≤ o * (Y + j) - (g + j) := by linarith only [hbox]
   have B1 : u * (1 + o) * (o * X - i) + r * o * i + u * j + (r * o ^ 2 + o * u) * k ≤
       o * (p * -j + (1 - u - 1) * -k + r * Y) := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ r) hbox']
+    linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ r) hbox', hr, hE, hbox']
   have hL0 : 0 ≤ u * (1 + o) * (o * X - i) + r * o * i + u * j + (r * o ^ 2 + o * u) * k := by
     have h1 : 0 ≤ u * (1 + o) * (o * X - i) := by positivity
     have h2 : 0 ≤ r * o * i := by positivity
@@ -93,7 +93,7 @@ theorem core_raw (p q r o g X Y a b c : ℝ) (ho : 0 < o) (hr : 1 < r) (hq : q �
       subst hg
       have hOY : j < o * Y := by
         by_contra hn; push Not at hn
-        nlinarith [mul_nonneg hX.le (sub_nonneg.2 hn)]
+        linarith only [mul_nonneg hX.le (sub_nonneg.2 hn), hPD, hX, hn]
       have : o * (p * -j + (1 - 0 - 1) * -0 + r * Y) = r * (o * Y - j) := by
         linear_combination (-j) * hpo
       have : 0 < o * (p * -j + (1 - 0 - 1) * -0 + r * Y) := by
@@ -110,12 +110,13 @@ theorem core_raw (p q r o g X Y a b c : ℝ) (ho : 0 < o) (hr : 1 < r) (hq : q �
   have hW : (r - 1) * (o + 1) * (p * g + (1 - u - 1) * -i + r * -j) ≤
       r * o * (p * -j + (1 - u - 1) * -k + r * Y) -
         (o + 1 - r) * (p * g + (1 - u - 1) * -i + r * -j) := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ r) (sub_nonneg.2 B1),
+    linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ r) (sub_nonneg.2 B1),
       mul_nonneg (by linarith : (0 : ℝ) ≤ r) (sub_nonneg.2 (show o * (p * g + (1 - u - 1) * -i + r * -j) ≤
-        u * (1 + o) * (o * X - i) + r * o * i + u * j + (r * o ^ 2 + o * u) * k by linarith))]
+        u * (1 + o) * (o * X - i) + r * o * i + u * j + (r * o ^ 2 + o * u) * k by linarith)),
+      hr, B1, hdiff, hdnn]
   rcases hZ0nn.lt_or_eq with h | h
   · have : 0 < (r - 1) * (o + 1) * (p * g + (1 - u - 1) * -i + r * -j) := by
-      have : 0 < (r - 1) * (o + 1) := by nlinarith
+      have : 0 < (r - 1) * (o + 1) := by nlinarith only [hr, ho]
       exact mul_pos this h
     linarith
   · rw [← h]
@@ -141,7 +142,7 @@ theorem frame_core (e0 e2 e6 : ℝ³) (p q r o : ℝ) (ho : 0 < o) (hr : 1 < r) 
   simp only [inner_add_left, inner_add_right, inner_sub_left, real_inner_smul_left,
     real_inner_smul_right, c20, c60, c62] at t1 t3 horth hS ⊢
   have := core_raw p q r o ⟪e0, e0⟫ ⟪e2, e2⟫ ⟪e6, e6⟫ ⟪e0, e2⟫ ⟪e0, e6⟫ ⟪e2, e6⟫ ho hr hq hpo hX
-    ha hb hc hPD (by linarith) hbox (by linarith) (by linarith) (by linarith)
+    ha hb hc hPD (by linarith only [hS, t1, t3]) hbox (by linarith only [hS, t1, t3]) (by linarith only [hS, t1, t3]) (by linarith only [hS, t1, t3])
   obtain ⟨h1, h2⟩ := this
   refine ⟨by linarith, ?_⟩
   refine lt_of_lt_of_eq h2 ?_
@@ -226,7 +227,8 @@ theorem c2ResK0R_closed : C2K0.C2ResK0R := by
   have h53 : ⟪x 5, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ := by
     have : ⟪x 5 - x 0, x 3 - x 2⟫ < ⟪x 3 - x 0, x 3 - x 2⟫ := by
       by_contra hn; push Not at hn
-      nlinarith [mul_nonneg hr0.le (sub_nonneg.2 hn), mul_pos (sub_pos.2 hfr) hDpos]
+      linarith only [mul_nonneg hr0.le (sub_nonneg.2 hn), mul_pos (sub_pos.2 hfr) hDpos, key', hr0,
+        hn, hfr, hDpos]
     linarith
   have h16 : ⟪x 1, x 3 - x 2⟫ < ⟪x 6, x 3 - x 2⟫ := by linarith
   exact (hLx (U36.e23_lexAny F hq' h05 h53 h16)).elim

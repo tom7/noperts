@@ -238,7 +238,7 @@ theorem spa5r_N0_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
   have hc := spa5r_c_nonneg hT hn hNT hd
   have Q := spa5r_Q012 (a := a) (b := b) (c1 := c1) (A := -α) (be := β) (g := ⟪x 4 - x 0, x 4 - x 0⟫)
     (c := ⟪x 4 - x 0, x 5 - x 0⟫) (q := ⟪x 5 - x 0, x 5 - x 0⟫) hq (by linarith) (by linarith)
-    (by linarith) (by linarith) hb1 hc (by linarith) (by rw [wB] at hwB; linarith)
+    (by linarith only [hG, hP, hAB, hwB]) (by linarith only [hG, hP, hAB, hwB]) hb1 hc (by linarith only [hG, hP, hAB, hwB]) (by rw [wB] at hwB; linarith only [hG, hP, hAB, hwB])
   have id := spa5r_facet_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N 0)
     (N3 := F.N 3) (w := x 2 - x 6) (P := x 1 - x 0) (R := x 2 - x 0) (Y := x 4 - x 0)
     (pa := a) (pb := b) (pk := c1) (ra := α) (rb := β) (rk := 1) (ya := 1) (yb := 0) (yk := 0)
@@ -274,7 +274,7 @@ theorem spa5r_N2_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith only [hα]) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have id := spa5r_facet_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N 2)
@@ -309,7 +309,7 @@ private theorem spa5r_N1_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith only [hα]) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have id := spa5r_facet_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N 1)
@@ -322,7 +322,7 @@ private theorem spa5r_N1_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F
   have key : X * (b * α - a * β) = (⟪F.N 1, x 2 - x 0⟫ * ⟪F.N 3, x 6 - x 0⟫) *
       (a * ⟪x 4 - x 0, x 2 - x 6⟫ + b * ⟪x 5 - x 0, x 2 - x 6⟫) := by
     linear_combination id
-  exact spa5r_scale (by nlinarith [mul_pos_of_neg_of_neg hY hN]) key
+  exact spa5r_scale (by nlinarith only [mul_pos_of_neg_of_neg hY hN, hAB, hY, hN]) key
 
 private theorem spa5r_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
@@ -345,7 +345,7 @@ private theorem spa5r_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith only [hα]) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have id := spa5r_facet_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N 4)
@@ -380,7 +380,7 @@ private theorem spa5r_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW 
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith only [hα]) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have id := spa5r_facet_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N 7)
@@ -398,7 +398,7 @@ private theorem spa5r_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW 
   have key : X * (s * β - t * α) = ⟪F.N 7, x 0 - x 2⟫ * (⟪F.N 3, x 6 - x 0⟫ *
       (-(α * ⟪x 4 - x 0, x 2 - x 6⟫ + β * ⟪x 5 - x 0, x 2 - x 6⟫))) := by
     linear_combination id
-  exact spa5r_neg_of_pos_neg (by nlinarith) (mul_neg_of_neg_of_pos hY (mul_pos_of_neg_of_neg hN (by linarith))) key
+  exact spa5r_neg_of_pos_neg (by nlinarith only [ht, hs0, hα, hβ, hww]) (mul_neg_of_neg_of_pos hY (mul_pos_of_neg_of_neg hN (by linarith only [ht, hs0, hα, hβ, hww]))) key
 
 private theorem spa5r_N8_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
@@ -421,7 +421,7 @@ private theorem spa5r_N8_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW 
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith only [hα]) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have hz : ⟪x 4, x 2 - x 6⟫ < ⟪x 3, x 2 - x 6⟫ := spa5n_w34_geom hT hn hNT hd hdec hst hwB
@@ -469,7 +469,7 @@ private theorem spa5r_N5_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW 
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith only [hα]) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have id := spa5r_facet_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N 5)
@@ -497,7 +497,7 @@ theorem spa5r_ab {F : S0xFac 9 s0x_S24 x} {a b c1 : ℝ}
   rw [spa5r_ort F 4 4 0 (by decide) (by decide), spa5r_ort F 4 6 0 (by decide) (by decide)] at r4
   have n1 := spa5r_negg F 4 1 0 (by decide) (by decide)
   have n5 := spa5r_negg F 4 5 0 (by decide) (by decide)
-  have hb : 0 < b := by nlinarith
+  have hb : 0 < b := by nlinarith only [r4, n1, n5]
   have r1 := congrArg (fun w => ⟪F.N 1, w⟫) hx1
   simp only [inner_add_right, real_inner_smul_right] at r1
   rw [spa5r_ort F 1 1 0 (by decide) (by decide), spa5r_ort F 1 6 0 (by decide) (by decide)] at r1
@@ -513,7 +513,7 @@ theorem spa5r_N4w_neg {F : S0xFac 9 s0x_S24 x} {α β : ℝ} (hβ : 0 < β)
   rw [hd, inner_add_right, real_inner_smul_right, real_inner_smul_right,
     spa5r_ort F 4 4 0 (by decide) (by decide)]
   have := spa5r_negg F 4 5 0 (by decide) (by decide)
-  nlinarith
+  nlinarith only [hβ, this]
 
 /-- Depth identity (iv), general vertex: `y = pa e4 + pb e5 + pk e6` gives
 `⟪y, MD⟫ = hN * Gm * (pa be - pb al + pk Tq)`, `Tq = u be + v (-al)`. -/
@@ -664,7 +664,7 @@ theorem spa5r_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
   have v4 := dv 4 1 0 (-1) (by module)
   have v5 := dv 5 0 1 (-1) (by module)
   have v2 : ⟪x 2, spa5r_MD x (F.N 3)⟫ = ⟪x 6, spa5r_MD x (F.N 3)⟫ := by
-    have := spa5r_wMD x (F.N 3); rw [inner_sub_left] at this; linarith
+    have := spa5r_wMD x (F.N 3); rw [inner_sub_left] at this; linarith only [this]
   have hN3w : ⟪F.N 3, x 2 - x 6⟫ = 0 := by
     rw [hd, inner_add_right, real_inner_smul_right, real_inner_smul_right, hN3a, hN3b]; ring
   have hN3w' : ⟪F.N 3, x 6 - x 2⟫ = 0 := by
@@ -765,7 +765,7 @@ theorem spa5r_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     rw [inner_sub_right] at hN3w
     have c2 := real_inner_comm (x 2) (F.N 3)
     have c6 := real_inner_comm (x 6) (F.N 3)
-    linarith
+    linarith only [hN3w, c2, c6]
   refine spa5r_cover (MD := MD) (T = β ∧ ⟪x 4 - x 0, x 2 - x 6⟫ ≤ 0) (fun hB => ?_) (fun hB => ?_)
   · -- view D'
     refine ⟨f0, f2, f3, f7, f8, ?_, triDp 1 n1, triDp 4 n4, triDp 6 n6, ?_, d35, ?_, d26, d26N, d40, d60, d61, ?_⟩
@@ -821,7 +821,7 @@ theorem spa5r_cell {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     · rw [v5, v4]
       have := spa5r_cmp hK (show (1 * β - 0 * α + -1 * T) < (0 * β - 1 * α + -1 * T) by linarith)
       linarith
-    · have h0 : (1 : ℝ) * β - 0 * α + -1 * T = 0 := by linarith
+    · have h0 : (1 : ℝ) * β - 0 * α + -1 * T = 0 := by linarith only [hTb, hT1]
       rw [v4, h0]; ring
     · rw [hneg, hneg]
       rw [inner_sub_left] at hY

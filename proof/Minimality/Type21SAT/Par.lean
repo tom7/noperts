@@ -39,7 +39,7 @@ theorem cross_ne (u0 u1 u2 d0 d1 d2 s0 s1 s2 : ℝ) (hu : u0 ^ 2 + u1 ^ 2 + u2 ^
   intro h
   have sq3 : ∀ p q r : ℝ, p ^ 2 + q ^ 2 + r ^ 2 = 0 → p = 0 ∧ q = 0 ∧ r = 0 := by
     intro p q r h
-    refine ⟨?_, ?_, ?_⟩ <;> nlinarith [sq_nonneg p, sq_nonneg q, sq_nonneg r]
+    refine ⟨?_, ?_, ?_⟩ <;> nlinarith only [sq_nonneg p, sq_nonneg q, sq_nonneg r, h]
   obtain ⟨h0, h1, h2⟩ := sq3 _ _ _ h
   apply hsd
   have : (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (s0 * d0 + s1 * d1 + s2 * d2) = 0 := by
@@ -58,7 +58,7 @@ theorem parallel_of_perp (u d a b s : ℝ³) (hu : u ≠ 0) (ha : a ≠ 0)
     apply hu
     have sq3 : ∀ p q r : ℝ, p ^ 2 + q ^ 2 + r ^ 2 = 0 → p = 0 ∧ q = 0 ∧ r = 0 := by
       intro p q r h
-      refine ⟨?_, ?_, ?_⟩ <;> nlinarith [sq_nonneg p, sq_nonneg q, sq_nonneg r]
+      refine ⟨?_, ?_, ?_⟩ <;> nlinarith only [sq_nonneg p, sq_nonneg q, sq_nonneg r, h]
     obtain ⟨h0, h1, h2⟩ := sq3 _ _ _ h
     ext i; fin_cases i <;> simp [h0, h1, h2]
   have hn := cross_ne (u 0) (u 1) (u 2) (d 0) (d 1) (d 2) (s 0) (s 1) (s 2) hu2
@@ -66,7 +66,7 @@ theorem parallel_of_perp (u d a b s : ℝ³) (hu : u ≠ 0) (ha : a ≠ 0)
   obtain ⟨a0, a1, a2⟩ := perp_coords (u 0) (u 1) (u 2) (d 0) (d 1) (d 2) (a 0) (a 1) (a 2)
     (by linarith [hau]) (by linarith [had])
   obtain ⟨b0, b1, b2⟩ := perp_coords (u 0) (u 1) (u 2) (d 0) (d 1) (d 2) (b 0) (b 1) (b 2)
-    (by linarith [hbu]) (by linarith [hbd])
+    (by linarith only [hbu, hbd]) (by linarith only [hbd, hbu])
   set n0 := u 1 * d 2 - u 2 * d 1
   set n1 := u 2 * d 0 - u 0 * d 2
   set n2 := u 0 * d 1 - u 1 * d 0

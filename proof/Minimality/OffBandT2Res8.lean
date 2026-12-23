@@ -56,9 +56,8 @@ end L0
 theorem nz_pos {lam d e : ℝ} (hl0 : 0 < lam) (hl1 : lam < 1) (he : 1 < e)
     (h : lam * d ≤ 1 ∨ d ≤ 1) : 0 < e - lam * (d + e - 1) := by
   rcases h with h | h
-  · nlinarith [mul_pos (by linarith : (0 : ℝ) < e - 1) (by linarith : (0 : ℝ) < 1 - lam)]
-  · nlinarith [mul_pos (by linarith : (0 : ℝ) < e) (by linarith : (0 : ℝ) < 1 - lam),
-      mul_nonneg hl0.le (by linarith : (0 : ℝ) ≤ 1 - d)]
+  · linarith only [mul_pos (by linarith : (0 : ℝ) < e - 1) (by linarith : (0 : ℝ) < 1 - lam), he, hl1, h]
+  · linarith only [mul_pos (by linarith : (0 : ℝ) < e) (by linarith : (0 : ℝ) < 1 - lam), mul_nonneg hl0.le (by linarith : (0 : ℝ) ≤ 1 - d), hl0, hl1, he, h]
 
 example : (0 : ℝ) < 2 - (1 / 2) * (1 + 2 - 1) :=
   nz_pos (lam := 1 / 2) (d := 1) (e := 2) (by norm_num) (by norm_num) (by norm_num) (Or.inr le_rfl)
@@ -181,7 +180,7 @@ theorem lam_lt_one {s t lam : ℝ} (hs : 1 < s) (ht : 1 < t) (hl : 0 < lam)
     have h1 : t * (t - 1) * lam * (1 - lam) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos (mul_pos htt hl).le (by linarith)
     exact mul_nonpos_of_nonpos_of_nonneg h1 hU
-  nlinarith [mul_nonneg htt.le h26]
+  linarith only [mul_nonneg htt.le h26, hz, hD, this, htt, h26]
 
 /-! ## The V1 letters -/
 
@@ -223,13 +222,13 @@ theorem f8_letter (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (h
     linear_combination -(s - 1) * E1 - (d + e - 1) * E3 + (d + e - 1) * E34
       + (s - 1) * (e + lam * f) * E25
   have hS0 : 0 < t * d + (e - 1) * (s + t - 1) :=
-    by nlinarith [mul_pos ht hd, mul_pos (by linarith : (0 : ℝ) < e - 1) (by linarith : (0 : ℝ) < s + t - 1)]
+    by linarith only [mul_pos ht hd, mul_pos (by linarith : (0 : ℝ) < e - 1) (by linarith : (0 : ℝ) < s + t - 1), he, hs, ht, hd]
   have hW : 0 < (s - 1) * (d + e + f - 1) := mul_pos (by linarith) (by linarith)
   have h14 : ⟪F.N 8, x 1⟫ - ⟪F.N 8, x 4⟫ < 0 := by linarith
   have hneg : (t * d + (e - 1) * (s + t - 1)) * (⟪F.N 8, x 5⟫ - ⟪F.N 8, x 0⟫) < 0 := by
     rw [key]; exact mul_neg_of_pos_of_neg hW h14
   have h50 : ⟪F.N 8, x 5⟫ - ⟪F.N 8, x 0⟫ < 0 := by
-    by_contra hc; push Not at hc; nlinarith [mul_nonneg hS0.le hc]
+    by_contra hc; push Not at hc; linarith only [mul_nonneg hS0.le hc, hneg, hS0, hc]
   linarith
 
 /-- **V1 on the pinned X = 0 family**: every letter of `lexAny_of_e02_tie'`, given `N_z >= 0`. -/
@@ -265,8 +264,8 @@ private theorem v1_close (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 
     have hU : 0 ≤ ⟪x 5 - x 2, x 5 - x 2⟫ := real_inner_self_nonneg
     have hK : 0 < (s - 1) * ⟪x 4 - x 0, x 4 - x 0⟫ * ((s + t - 1) * (e - 1) + (t - 1) * d) := by
       apply mul_pos (mul_pos (by linarith) hA)
-      nlinarith [mul_pos (by linarith : (0 : ℝ) < s + t - 1) (by linarith : (0 : ℝ) < e - 1),
-        mul_pos (by linarith : (0 : ℝ) < t - 1) hd]
+      linarith only [mul_pos (by linarith : (0 : ℝ) < s + t - 1) (by linarith : (0 : ℝ) < e - 1),
+        mul_pos (by linarith : (0 : ℝ) < t - 1) hd, hs, ht, he, hd]
     have hU2 : 0 ≤ t * (t - 1) * ⟪x 5 - x 2, x 5 - x 2⟫ * (e - lam * (d + e - 1)) :=
       mul_nonneg (mul_nonneg (mul_pos (by linarith) (by linarith)).le hU) hNz
     have hc : 0 < t * (t - 1) * (d + e + f - 1) :=
@@ -454,7 +453,7 @@ theorem ad_le_of_notPred (hdom : CoreRestDomain x F s t) {lam : ℝ}
     rw [f5_frame F hE i] at k
     have h0 := F.neg 5 0 (by decide)
     rw [← k]
-    nlinarith [mul_pos (sub_pos.2 hi) (neg_pos.2 h0)]
+    linarith only [mul_pos (sub_pos.2 hi) (neg_pos.2 h0), hi, h0]
   unfold T24.Q45.Q45HalfHyp
   refine ⟨fun h => ?_, fun h => ?_, fun _ => ⟨f5 4 hcon.1, f5 5 hcon.2⟩⟩
   · rw [hk, zero_mul] at h; exact absurd h (lt_irrefl 0)
@@ -479,7 +478,7 @@ private theorem nz_pos_of (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : g
   have hl1 := lam_lt_one hs1 ht1 hl n40 hv hdom.2.2.2.2.2.2.1 hP hbr
   have hb : frameY x 1 0 2 6 4 1 =
       frameY x 1 0 2 6 4 1 / (frameY x 1 0 2 6 5 1 - 1) * (frameY x 1 0 2 6 5 1 - 1) := by
-    field_simp [(by linarith : (0 : ℝ) < frameY x 1 0 2 6 5 1 - 1).ne']
+    field_simp [(by linarith only [he] : (0 : ℝ) < frameY x 1 0 2 6 5 1 - 1).ne']
   unfold NzY
   rcases ad_le_of_notPred hdom ha hb hc hn with h | h
   · exact nz_pos hl hl1 he (Or.inl (by rw [← ha]; exact h))
@@ -589,7 +588,7 @@ theorem x0Pins_of_rows (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤
   set lam := Y 4 1 / (Y 5 1 - 1) with hlam
   have hE1 : 0 < Y 5 1 - 1 := by linarith
   have hb : Y 4 1 = lam * (Y 5 1 - 1) := by rw [hlam]; field_simp
-  have hp : Y 3 0 = 1 + s * (Y 4 0 - 1) + t * (Y 5 0 - 1) := by linarith
+  have hp : Y 3 0 = 1 + s * (Y 4 0 - 1) + t * (Y 5 0 - 1) := by linarith only [p0]
   have hq : Y 3 1 = s * Y 4 1 + t * Y 5 1 := by linarith
   have hr : Y 3 2 = s * Y 4 2 + t * Y 5 2 := by linarith
   have hgpos : 0 < gam46 Y := by

@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type29.TSAT.TRule
 public import Minimality.Type29.TSAT.TLink
+import Mathlib.Data.List.GetD
 
 @[expose] public section
 

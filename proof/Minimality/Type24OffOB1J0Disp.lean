@@ -59,7 +59,7 @@ theorem j0disp_f2_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s �
   constructor
   · intro h
     have : 0 < vmB x - w * (1 - s) * vmA x := by
-      by_contra h'; push Not at h'; nlinarith [mul_nonneg a2.le (neg_nonneg.2 h')]
+      by_contra h'; push Not at h'; linarith only [mul_nonneg a2.le (neg_nonneg.2 h'), h, a2, h']
     linarith
   · intro h
     have : 0 < vmB x - w * (1 - s) * vmA x := by linarith
@@ -82,9 +82,9 @@ theorem j0disp_f5_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s �
     mul_nonneg (mul_nonneg hg.le (sub_nonneg.2 h4)) hP'.le
   rcases hcor with h | h
   · have := mul_pos (mul_pos hg (sub_pos.2 h)) hP'
-    nlinarith
+    linarith only [t2, this]
   · have := mul_pos (mul_pos (mul_pos hw ht0) hA) (mul_pos hg (sub_pos.2 h))
-    nlinarith
+    linarith only [t1, this]
 
 theorem j0disp_f6_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     {w : ℝ} (hD : 0 < s + t - 1) :
@@ -103,9 +103,9 @@ theorem j0disp_f6_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s �
   constructor
   · intro h
     by_contra h'; push Not at h'
-    nlinarith [mul_nonneg b6.le (sub_nonneg.2 h')]
+    linarith only [mul_nonneg b6.le (sub_nonneg.2 h'), h, b6, h']
   · intro h
-    nlinarith [mul_pos b6 (sub_pos.2 h)]
+    linarith only [mul_pos b6 (sub_pos.2 h), b6, h]
 
 theorem j0disp_f7_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) {w : ℝ} (hw : 0 < w)
@@ -117,7 +117,7 @@ theorem j0disp_f7_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have b7 : 0 < -F.f 7 (x 4) := by linarith [F.neg 7 4 (by decide)]
   have a7 : F.f 7 (x 0) - F.f 7 (x 4) ≤ 0 := by
     by_contra h; push Not at h
-    nlinarith [mul_pos hal h, mul_nonneg b7.le (sub_nonneg.2 hbg)]
+    linarith only [mul_pos hal h, mul_nonneg b7.le (sub_nonneg.2 hbg), n7, hal, h, b7, hbg]
   rw [j0u_inner, F.zero 7 3 (by decide)]
   have h1 : (vmA x)⁻¹ * (F.f 7 (x 0) - F.f 7 (x 4)) ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.2 hA.le) a7
@@ -179,7 +179,7 @@ private theorem j0disp_z25_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t 
     rw [show x 2 - x 5 = (x 2 - x 4) - (x 5 - x 4) by abel, inner_sub_right, e2]
     linear_combination (-1) * h5
   rw [j0u_neg_iff _ _ ht0, mul_comm, key]
-  constructor <;> intro h <;> nlinarith
+  constructor <;> intro h <;> linarith only [h]
 
 /-! ### Drafted statements (common block B0) as wrappers of the minimal `_gen` forms. -/
 
@@ -214,12 +214,12 @@ theorem j0disp_D05_hyps_IV_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t 
   have hn2 : a131nC2 x s < 0 := by
     unfold a131nC2
     have : 0 < t * (vmAl x + (1 - s) * vmBe x - 1) := by
-      nlinarith [mul_pos h1s (sub_pos.2 tbe)]
+      linarith only [mul_pos h1s (sub_pos.2 tbe), hlam, h1s, tbe]
     have := (mul_pos_iff_of_pos_left ht0).1 this
-    nlinarith
+    linarith only [this]
   refine ⟨hn2, ?_, ?_⟩
   · unfold a131nC2 at hn2
-    nlinarith [mul_pos h1s hga]
+    linarith only [mul_pos h1s hga, hs, hn2, h1s, hga]
   · have hq : 0 < (1 - s) * vmA x := mul_pos h1s hA
     have htb : 0 < t * vmBe x - 1 := by linarith
     have e1 : vmBe x * (vmB x * (t * vmBe x - 1)) ≤ vmBe x * ((1 - s) * vmA x * (t * vmAl x - (s + t - 1))) :=
@@ -227,9 +227,9 @@ theorem j0disp_D05_hyps_IV_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t 
     have e2 : ((1 - s) * vmA x) * ((t * vmAl x - (s + t - 1)) * vmBe x) <
         ((1 - s) * vmA x) * (vmAl x * (t * vmBe x - 1)) := by
       apply mul_lt_mul_of_pos_left _ hq
-      nlinarith
+      linarith only [hD]
     have e3 : (vmBe x * vmB x) * (t * vmBe x - 1) < ((1 - s) * vmAl x * vmA x) * (t * vmBe x - 1) := by
-      nlinarith
+      linarith only [e1, e2]
     exact lt_of_mul_lt_mul_right e3 htb.le
 
 private theorem j0disp_D35p_n6_gen {s t : ℝ} (ht0 : 0 < t) (hst : 1 < s + t) (ht1 : 1 < t)
@@ -243,7 +243,7 @@ private theorem j0disp_D35p_n6_gen {s t : ℝ} (ht0 : 0 < t) (hst : 1 < s + t) (
   have h2 : 0 ≤ (t - 1) * (vmAl x * t - (s + t - 1)) := mul_nonneg (by linarith) (by linarith)
   have : 0 < t * ((s + t - 1) * (vmBe x - 1) + (t - 1) * vmAl x) := by rw [key]; linarith
   have := (mul_pos_iff_of_pos_left ht0).1 this
-  nlinarith
+  linarith only [hD, hlam]
 
 /-! ### Existence of the view parameter -/
 
@@ -257,7 +257,7 @@ theorem j0w_exists {A B al be s t : ℝ} (hA : 0 < A) (hB : 0 < B) (hal : 0 < al
   have hmA : 0 < (s + t - 1) * A := mul_pos hm hA
   have h0p : 0 < al / be := div_pos hal hbe
   have hqp : (t * al - (s + t - 1)) / (t * be - 1) < al / be := by
-    rw [div_lt_div_iff₀ htb' hbe]; nlinarith
+    rw [div_lt_div_iff₀ htb' hbe]; linarith only [hD]
   have hrp : (t - 1) * B / ((s + t - 1) * A) < al / be := by
     rw [div_lt_div_iff₀ hmA hbe]; nlinarith
   have hlop : max (max 0 ((t * al - (s + t - 1)) / (t * be - 1))) ((t - 1) * B / ((s + t - 1) * A)) < al / be :=
@@ -268,10 +268,10 @@ theorem j0w_exists {A B al be s t : ℝ} (hA : 0 < A) (hB : 0 < B) (hal : 0 < al
     have h1s : 0 < 1 - s := by linarith
     have hsA : 0 < (1 - s) * A := mul_pos h1s hA
     refine max_lt (max_lt (div_pos hB hsA) ?_) ?_
-    · rw [div_lt_div_iff₀ htb' hsA]; have := hP2 h1; nlinarith
+    · rw [div_lt_div_iff₀ htb' hsA]; have := hP2 h1; linarith only [this]
     · rw [div_lt_div_iff₀ hmA hsA]
       have : 0 < B * A * (s * t) := mul_pos (mul_pos hB hA) (mul_pos hs (by linarith))
-      nlinarith
+      linarith only [this]
   set lo := max (max 0 ((t * al - (s + t - 1)) / (t * be - 1))) ((t - 1) * B / ((s + t - 1) * A)) with hlo
   have hU : ∃ U : ℝ, U ≤ al / be ∧ (s < 1 → U ≤ B / ((1 - s) * A)) ∧ lo < U := by
     by_cases h1 : s < 1
@@ -288,12 +288,13 @@ theorem j0w_exists {A B al be s t : ℝ} (hA : 0 < A) (hB : 0 < B) (hal : 0 < al
       have hsA : 0 < (1 - s) * A := mul_pos h1s hA
       have : (lo + U) / 2 < B / ((1 - s) * A) := by linarith [hU2 h1]
       have := (lt_div_iff₀ hsA).1 this
-      nlinarith
+      nlinarith only [this]
     · have : 0 ≤ (lo + U) / 2 := by linarith
-      nlinarith [mul_nonneg this (sub_nonneg.2 (not_lt.1 h1)), mul_nonneg (mul_nonneg this (sub_nonneg.2 (not_lt.1 h1))) hA.le]
+      nlinarith only [mul_nonneg this (sub_nonneg.2 (not_lt.1 h1)),
+        mul_nonneg (mul_nonneg this (sub_nonneg.2 (not_lt.1 h1))) hA.le, hB, this, h1, hA]
   · have : (t - 1) * B / ((s + t - 1) * A) < (lo + U) / 2 := by linarith
     have := (div_lt_iff₀ hmA).1 this
-    nlinarith
+    nlinarith only [this]
   · have : (lo + U) / 2 < al / be := by linarith
     have := (lt_div_iff₀ hbe).1 this
     linarith
@@ -326,7 +327,7 @@ theorem j0disp_III (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       nlinarith
     obtain ⟨w, hw, h2, hf6, hp, hq⟩ := j0w_exists hA hB hal0 hbe hs hm tbe hD hP2 hP6
     have hbe1 : 1 < vmBe x := by
-      by_contra h; push Not at h; nlinarith
+      by_contra h; push Not at h; nlinarith only [ht1, tbe, ht0, h]
     exact j0disp_cell F hRA hd hs ht0 hst h4 h5 hcor hw h2 hf6 (by linarith) hp hq
 
 theorem j0disp_IV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
@@ -351,7 +352,7 @@ theorem j0disp_IV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     · exact a132_D35p_w F hRA hd hs ht0 h4 h5 hcor ht1 (j0disp_D35p_n6_gen ht0 hst ht1 hD hlam) hz
     · have hz' : (t - 1) * vmBe x * vmB x < (s + t - 1) * vmAl x * vmA x :=
         lt_of_le_of_ne (not_lt.1 hz) (fun h => hnotie h.symm)
-      have hP6 : (t - 1) * vmB x * vmBe x < (s + t - 1) * vmA x * vmAl x := by nlinarith
+      have hP6 : (t - 1) * vmB x * vmBe x < (s + t - 1) * vmA x * vmAl x := by linarith only [hz']
       obtain ⟨w, hw, h2, hf6, hp, hq⟩ := j0w_exists hA hB hal0 hbe hs hm tbe hD hP2 hP6
       exact j0disp_cell F hRA hd hs ht0 hst h4 h5 hcor hw h2 hf6 hbg hp hq
 

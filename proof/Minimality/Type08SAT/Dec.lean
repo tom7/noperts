@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type08SAT.RowSound
+public import Minimality.Type08SAT.Shape
 public import Minimality.SATRow
 
 @[expose] public section
@@ -13,6 +13,8 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 open Minimality.H29.SAT
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08.SAT
 
 export SATRow (decRow lget)

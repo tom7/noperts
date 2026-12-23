@@ -137,7 +137,7 @@ theorem TieFrame.aff {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e : ℝ³} (F : TieF
   have hq : ⟪n, q - v⟫ = φ q - φ v := (hn v q).symm
   have he : ⟪n, e⟫ = φ (v + e) - φ v := by rw [hn v (v + e), add_sub_cancel_left]
   rw [hp, hq, he] at h1
-  linarith
+  linarith only [h1]
 
 /-- **Two middles at the depth of `v` crossing** (Lemma 23.0, case (c)): a facet through a middle
 `a` of `Q1` and a middle `b` of `Q2`, not through `v`, forces the depths of `a` and `b`
@@ -179,12 +179,12 @@ private theorem TieFrame.cross_pos {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e : �
   set ta := (⟪a, e⟫ - ⟪v, e⟫) / ⟪e, e⟫
   set sb := (⟪b, e⟫ - ⟪v, e⟫) / ⟪e, e⟫
   set d := φ (v + e) - φ v
-  have h1 : 0 < ta * d := by nlinarith [mul_pos hl0 (neg_pos.mpr hφv)]
-  have h2 : 0 < sb * d := by nlinarith [mul_pos hm0 (neg_pos.mpr hφv)]
+  have h1 : 0 < ta * d := by nlinarith only [mul_pos hl0 (neg_pos.mpr hφv), A, hφv, hl2, hφp, hl0]
+  have h2 : 0 < sb * d := by nlinarith only [mul_pos hm0 (neg_pos.mpr hφv), B, hφv, hm2, hφq, hm0]
   have h3 : 0 < ta * sb := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_pos h1 h2, sq_nonneg d]
+    nlinarith only [mul_pos h1 h2, sq_nonneg d, h1, h2, hc]
   have : (⟪a, e⟫ - ⟪v, e⟫) * (⟪b, e⟫ - ⟪v, e⟫) = (ta * sb) * ⟪e, e⟫ ^ 2 := by
     simp only [ta, sb]; field_simp
   rw [this]; positivity
@@ -209,16 +209,16 @@ private theorem TieFrame.oneSided_left {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e 
   have B' : φ a2 = t2 * d := by rw [B]; ring
   rcases lt_trichotomy d 0 with hd | hd | hd
   · refine ⟨-1, Or.inr rfl, ?_, ?_⟩
-    · have : 0 < t1 := by by_contra hc; push Not at hc; nlinarith
-      nlinarith
-    · have : 0 < t2 := by by_contra hc; push Not at hc; nlinarith
-      nlinarith
+    · have : 0 < t1 := by by_contra hc; push Not at hc; nlinarith only [h1, A, hd, hc]
+      nlinarith only [u1, hee, this]
+    · have : 0 < t2 := by by_contra hc; push Not at hc; nlinarith only [h2, B, hd, hc]
+      nlinarith only [u2, hee, this]
   · rw [hd] at A'; linarith
   · refine ⟨1, Or.inl rfl, ?_, ?_⟩
-    · have : t1 < 0 := by by_contra hc; push Not at hc; nlinarith
-      nlinarith
-    · have : t2 < 0 := by by_contra hc; push Not at hc; nlinarith
-      nlinarith
+    · have : t1 < 0 := by by_contra hc; push Not at hc; nlinarith only [h1, A, hd, hc]
+      nlinarith only [u1, hee, this]
+    · have : t2 < 0 := by by_contra hc; push Not at hc; nlinarith only [h2, B, hd, hc]
+      nlinarith only [u2, hee, this]
 
 /-- **No case (c) at two quadrilaterals with the facets of types 07 and 14** (Lemma 23.0 and
 Theorem 24.5): `Q1 = {v, P, a1, a2}` and `Q2 = {v, Q, b1, b2}` meet only in `v`, `P` is opposite
@@ -357,9 +357,9 @@ private theorem triGenTieO_of_quads {V Q1 Q2 : Finset ℝ³} {v P a1 a2 Q b1 b2 
       set ub2 := ⟪b2, e⟫ - ⟪v, e⟫
       have key : ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ σ * ub1 < 0 ∧ σ * ub2 < 0 := by
         rcases lt_trichotomy ua 0 with hu | hu | hu
-        · exact ⟨1, Or.inl rfl, by nlinarith, by nlinarith⟩
+        · exact ⟨1, Or.inl rfl, by nlinarith only [u1, hu, u2], by nlinarith only [u1, hu, u2]⟩
         · rw [hu] at u1; simp at u1
-        · exact ⟨-1, Or.inr rfl, by nlinarith, by nlinarith⟩
+        · exact ⟨-1, Or.inr rfl, by nlinarith only [u1, hu, u2], by nlinarith only [u1, hu, u2]⟩
       obtain ⟨σ, hσ, k1, k2⟩ := key
       refine ⟨σ, hσ, fun x hx hxv hxq => ?_⟩
       show σ * ⟪x, e⟫ < σ * ⟪v, e⟫

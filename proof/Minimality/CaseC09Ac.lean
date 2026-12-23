@@ -52,7 +52,7 @@ private theorem t31II_rest1_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (ht
   · simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
     | (left; linarith)
-    | (right; refine ⟨by linarith, by nlinarith⟩)
+    | (right; refine ⟨by linarith only [H31, hsp, hhp], by nlinarith only [H31, hsp, hhp]⟩)
 
 private theorem t31IB_cyc_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
@@ -93,9 +93,9 @@ private theorem t31IB_cyc_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1
   all_goals
     simp only [ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
-    | (left; linarith)
+    | (left; linarith only [a2, a4, a1, a11, a12, a3, a13, a14, roof, H31])
     | (right; refine ⟨by linarith, by linarith⟩)
-    | (left; nlinarith)
+    | (left; nlinarith only [hkp, H31, hkm, roof, a1, a2])
 
 private theorem t31IB_rest3_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
@@ -132,7 +132,7 @@ private theorem t31IB_rest3_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (ht
   · simp only [ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
     | (left; linarith)
-    | (right; refine ⟨by linarith, by linarith⟩)
+    | (right; refine ⟨by linarith only [a2, a4, roof, H31, a11, a13], by linarith only [a2, a4, roof, H31, a11, a13]⟩)
 
 private theorem t31IB_rest4_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm) (hsm : 0 < sm) 
@@ -174,7 +174,7 @@ private theorem t31IB_rest4_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (ht
     first
     | (left; linarith)
     | (right; refine ⟨by linarith, by linarith⟩)
-    | (left; nlinarith)
+    | (left; nlinarith only [hsp, a13, hsp1, htm, Km, htm1, hkp, H31, hhm, roof, a1, a14, a19, a9, a17, hhp])
 
 private theorem t095_cyc5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
@@ -213,8 +213,8 @@ private theorem t095_cyc5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1
   all_goals
     simp only [ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
-    | (left; linarith)
-    | (left; nlinarith)
+    | (left; linarith only [a2, a4, a1, a11, a12, a3, a13, a14, roof, H])
+    | (left; nlinarith only [hkp, H, hhm, roof, a1, a2])
     | (right; refine ⟨by linarith, by nlinarith⟩)
 
 private theorem t095_rest3_5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
@@ -261,7 +261,7 @@ private theorem t095_rest3_5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (h
   · simp only [ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
     | (left; linarith)
-    | (right; refine ⟨by linarith, by linarith⟩)
+    | (right; refine ⟨by linarith only [htm1, c3, h2], by linarith only [htm1, c3, h2]⟩)
 
 private theorem t095_rest4_5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
@@ -307,8 +307,8 @@ private theorem t095_rest4_5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (h
   · simp only [ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
     | (left; linarith)
-    | (left; nlinarith)
-    | (right; refine ⟨by linarith, by nlinarith⟩)
+    | (left; nlinarith only [hkp, H, hhm, roof, a1, a2])
+    | (right; refine ⟨by linarith only [htm, h1, htm1, c3], by nlinarith only [htm, h1, htm1, c3]⟩)
 
 
 end Ac

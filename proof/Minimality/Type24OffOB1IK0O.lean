@@ -47,7 +47,7 @@ theorem k0o_delta {A b4 c4 l s t w3 w4 w5 : ℝ} (hA : 1 ≤ A) (hb4 : 0 < b4) (
     (hw3 : w3 * (1 + (s + t) * (A - 1)) = s * b4 + t * (b4 + l) + (s * c4 + t * (c4 - l)) - 1)
     (hw4 : w4 * b4 = A + c4 - 1) (hw5 : w5 * (c4 - l) = A + (b4 + l) - 1)
     (hD : 0 ≤ w3 * w4 * w5 - w3 - w4 - w5 - 2) : 1 ≤ (s + t) * l := by
-  have ha3 : 0 < 1 + (s + t) * (A - 1) := by nlinarith
+  have ha3 : 0 < 1 + (s + t) * (A - 1) := by nlinarith only [hA, hs, ht]
   have hM : 0 < A - 1 + b4 + c4 := by linarith
   have key : (w3 * w4 * w5 - w3 - w4 - w5 - 2) * ((1 + (s + t) * (A - 1)) * b4 * (c4 - l)) =
       (A - 1 + b4 + c4) ^ 2 * ((s + t) * l - 1) := by
@@ -59,7 +59,7 @@ theorem k0o_delta {A b4 c4 l s t w3 w4 w5 : ℝ} (hA : 1 ≤ A) (hb4 : 0 < b4) (
   have hp : 0 ≤ (A - 1 + b4 + c4) ^ 2 * ((s + t) * l - 1) := by
     rw [← key]; exact mul_nonneg hD (by positivity)
   by_contra h; push Not at h
-  nlinarith [mul_pos (pow_pos hM 2) (by linarith : (0 : ℝ) < 1 - (s + t) * l)]
+  linarith only [mul_pos (pow_pos hM 2) (by linarith : (0 : ℝ) < 1 - (s + t) * l), h, hp, hM]
 
 /-- **`c4 < λ (A + b4 + c4)`** from `σ λ ≥ 1` and the frame bracket `A c3 < a3 c4`. -/
 private theorem k0o_f2alg {A b4 c4 l s t : ℝ} (hA : 1 ≤ A) (hb4 : 0 < b4) (hc5 : 0 < c4 - l) (hl : 0 < l)
@@ -67,10 +67,13 @@ private theorem k0o_f2alg {A b4 c4 l s t : ℝ} (hA : 1 ≤ A) (hb4 : 0 < b4) (h
     (hb1 : A * (s * c4 + t * (c4 - l)) - (1 + (s + t) * (A - 1)) * c4 < 0) : c4 < l * (A + b4 + c4) := by
   have hc4 : 0 < c4 := by linarith
   have key : (s + t) * (c4 - l * (A + b4 + c4)) < 0 := by
-    nlinarith [mul_nonneg hc4.le (by linarith : (0 : ℝ) ≤ (s + t) * l - 1), mul_pos (mul_pos (by linarith : (0 : ℝ) < A) hs) hl,
-      mul_pos (mul_pos hb4 (by linarith : (0 : ℝ) < s + t)) hl]
+    linarith only [mul_nonneg hc4.le (by linarith : (0 : ℝ) ≤ (s + t) * l - 1),
+      mul_pos (mul_pos (by linarith : (0 : ℝ) < A) hs) hl,
+      mul_pos (mul_pos hb4 (by linarith : (0 : ℝ) < s + t)) hl, hσl, hA, hb1, hc4, hs, hl, hb4,
+      hst]
   by_contra h; push Not at h
-  nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t) (by linarith : (0 : ℝ) ≤ c4 - l * (A + b4 + c4))]
+  linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t) (by linarith : (0 : ℝ) ≤ c4 - l * (A + b4 + c4)),
+    hst, h, key]
 
 /-- `236` level-1 `≥ 0` (`(σ - 1) S ≥ A`) forces the `235` bracket negative: `A s λ + (σ - 1) c5 < (σ - 1) M λ`. -/
 private theorem k0o_67alg {A b4 c4 l s t : ℝ} (hl : 0 < l)
@@ -171,7 +174,7 @@ private theorem k0o_67lev (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 
   have q7 : oblX0 x 3 * (oblX2 x 4 + oblX6 x 4) - oblX0 x 4 * (oblX2 x 3 + oblX6 x 3 - 1) ≤ 0 := by
     by_contra hq; push Not at hq
     have : oblX0 x 3 * ⟪F.N 7, x 1 - x 4⟫ < 0 := by rw [key7]; exact mul_neg_of_neg_of_pos k1 hq
-    nlinarith [mul_nonneg ha3p.le h7]
+    linarith only [mul_nonneg ha3p.le h7, this, ha3p, h7]
   rw [ha3, hb3, hc3] at q7
   have hS : oblX0 x 4 ≤ (s + t - 1) * (oblX2 x 4 + oblX6 x 4) := by linarith
   rw [ha3, hc3] at hb1
@@ -278,7 +281,8 @@ private theorem k0o_53 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x
   refine ⟨Or.inl (by simp only [k0oP] at hp; show 0 < ⟪x 5, x 1 - x 4⟫ - ⟪x 0, x 1 - x 4⟫; linarith), Or.inl ?_⟩
   show 0 < ⟪x 3, x 1 - x 4⟫ - ⟪x 5, x 1 - x 4⟫
   rw [e]
-  nlinarith [mul_pos (by linarith : (0 : ℝ) < s + t - 1) hp, mul_nonneg (mul_pos hs hl).le (by linarith : (0 : ℝ) ≤ -zK x 4)]
+  linarith only [mul_pos (by linarith : (0 : ℝ) < s + t - 1) hp,
+    mul_nonneg (mul_pos hs hl).le (by linarith : (0 : ℝ) ≤ -zK x 4), hst, hz4, hp, hs, hl]
 
 /-- The rim facts left after the plane `0345` part (metric, involve `2` / `6`; not derived):
 A (`236` up): `p ≤ 0 → 0 < 6 ∨ 3 < 6 ∨ 3 < 5`; B (`235` up, `236` down): `6 < 0 ∨ 3 < 5 ∨ 3 < 2` and

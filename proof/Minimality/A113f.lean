@@ -164,7 +164,7 @@ theorem h46_geom (c : WCtx x F s t)
     exact pos_of_mul_pos_right h5 (mul_pos hZ hG).le
   have : ⟪x 4, bv F⟫ - ⟪x 6, bv F⟫ = (-G3 F) * ⟪x 4 - x 6, y • (x 0 - x 1) - (x 2 - x 1)⟫ := by
     rw [Minimality.A113e.dep (F := F) 4 6, bv_eq F, real_inner_smul_right]
-  nlinarith
+  nlinarith only [this, hG, hpos]
 
 /-! ## Part 4: facet 8 -/
 
@@ -230,7 +230,7 @@ theorem h8_geom (c : WCtx x F s t)
     linarith
   have : ⟪F.N 8, bv F⟫ = (-G3 F) * ⟪F.N 8, y • (x 0 - x 1) - (x 2 - x 1)⟫ := by
     rw [bv_eq F, real_inner_smul_right]
-  rw [this]; nlinarith
+  rw [this]; nlinarith only [hG, hneg]
 
 /-! ## Part 5: bridge to `Sc` -/
 
@@ -324,15 +324,16 @@ theorem claim1_113 :
   have hX4 : 0 < (sdOf x).D4 * (sdOf x).R0 + (sdOf x).κ * (sdOf x).θ := by
     have h1 : 0 < (sdOf x).R * (1 - (sdOf x).θ) := mul_pos hRp (by linarith [S.hθ1])
     have h2 : 0 ≤ L0T (sdOf x) * ((sdOf x).Q + (sdOf x).κ * ((sdOf x).R + (sdOf x).D4 * (sdOf x).θ)) :=
-      mul_nonneg hLp.le (by nlinarith [mul_nonneg S.hκ0 (add_pos hRp (mul_pos S.hD4 S.hθ0)).le])
-    nlinarith [mul_nonneg S.hκ0 S.hθ0.le]
+      mul_nonneg hLp.le (by linarith only [mul_nonneg S.hκ0 (add_pos hRp (mul_pos S.hD4 S.hθ0)).le, hQp, hRp])
+    linarith only [mul_nonneg S.hκ0 S.hθ0.le, hG, h1, h2]
   have hK8 : (sdOf x).v0 * ((sdOf x).Q + (sdOf x).h * ((sdOf x).D4 * (1 - (sdOf x).θ) - (sdOf x).κ)) <
       (((sdOf x).u - (sdOf x).h) * (sdOf x).v0 + (sdOf x).h * (sdOf x).u) *
         ((sdOf x).D4 * (sdOf x).R0 + (sdOf x).κ * (sdOf x).θ) := by
     by_cases hp1 : (sdOf x).p ≤ 1 - (sdOf x).v0
     · have h1 := Y4_lt S hLd hG hz'
       have h2 := K_ge S hLd hG hp1
-      nlinarith [mul_lt_mul_of_pos_left h1 S.hv0, mul_le_mul_of_nonneg_right h2 hX4.le]
+      linarith only [mul_lt_mul_of_pos_left h1 S.hv0, mul_le_mul_of_nonneg_right h2 hX4.le, h1, h2,
+        hX4]
     · push Not at hp1
       exact Y4_lt_K S hLd hG hp1
   have ha : 0 < ⟪F.N 3, x 0 - x 2⟫ := en_a3 F

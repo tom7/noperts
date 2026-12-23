@@ -15,6 +15,8 @@ Every realization of the faces of type 21 is Rupert.  Two unsatisfiability facts
 `Quot.sound` only.
 -/
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H21.SAT.shape
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 

@@ -63,14 +63,16 @@ theorem bq_le_of_not_facetCell {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   set lam := K / A + K / B with hlam
   have hl1 : K ≤ lam * A := by
     have : K / A * A = K := div_mul_cancel₀ _ hA.ne'
-    nlinarith [div_nonneg hKp.le hBp.le, mul_nonneg (div_nonneg hKp.le hBp.le) hA.le]
+    linarith only [div_nonneg hKp.le hBp.le, mul_nonneg (div_nonneg hKp.le hBp.le) hA.le, this,
+      hKp, hBp, hA]
   have hl2 : K ≤ lam * B := by
     have : K / B * B = K := div_mul_cancel₀ _ hBp.ne'
-    nlinarith [div_nonneg hKp.le hA.le, mul_nonneg (div_nonneg hKp.le hA.le) hBp.le]
+    linarith only [div_nonneg hKp.le hA.le, mul_nonneg (div_nonneg hKp.le hA.le) hBp.le, this, hKp,
+      hA, hBp]
   refine ⟨4, lam • (x 4 - x 3) + (x 1 - x 3), ?_, ?_⟩
   · rw [inner_add_right, inner_smul_right]
     have := neg_abs_le α
-    nlinarith [abs_nonneg β]
+    linarith only [abs_nonneg β, hl1, this]
   · intro s hs
     have : s = 3 ∨ s = 8 ∨ s = 1 := by revert s; decide
     rcases this with rfl | rfl | rfl
@@ -78,7 +80,7 @@ theorem bq_le_of_not_facetCell {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     · rw [inner_add_right, inner_smul_right, h8v]; linarith
     · rw [inner_add_right, inner_smul_right]
       have := le_abs_self β
-      nlinarith [abs_nonneg α]
+      linarith only [abs_nonneg α, hl2, this]
 
 /-- `0 < Qq` from `0 ≤ Lam`: `q Qq = b d0 + t Lam`. -/
 theorem qq_pos_of_lam_nonneg {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
@@ -135,7 +137,7 @@ theorem eo_core (g0 g1 g2 p q r a b c : ℝ)
         (a - p - (a * q - b * p)) * c) * hv3 -
       ((a - p - (a * q - b * p)) * (p - 1) - (c * p - a * r) * q +
         (a - p - (a * q - b * p)) * r) * hv4
-  nlinarith [mul_pos hu hmw, mul_nonneg hT hmu.le]
+  linarith only [mul_pos hu hmw, mul_nonneg hT hmu.le, key, hu, hmw, hT, hmu]
 
 theorem sym_dot447 (G : Matrix (Fin 3) (Fin 3) ℝ) (hs : Gᵀ = G) (u w : Fin 3 → ℝ) :
     (G *ᵥ w) ⬝ᵥ u = (G *ᵥ u) ⬝ᵥ w := by

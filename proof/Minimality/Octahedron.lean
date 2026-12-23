@@ -2,6 +2,7 @@ module
 
 public import Minimality.BicappedTetrahedron
 public import Minimality.Unimodal
+import Mathlib.Analysis.InnerProductSpace.Dual
 
 @[expose] public section
 

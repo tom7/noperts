@@ -30,13 +30,13 @@ private theorem k0g2g_S3 (p q r b g s t m : ℝ) (hm : m = s + t - 1) (hb : 0 < 
     0 < m * b * (t - 1) * (b - q) - (1 - b) * (m * b - p) := by
   have hm0 : 0 < m := by rw [hm]; linarith
   have ha : 0 < m * b := mul_pos hm0 hb
-  have hDn : 0 < m * b + b + g - 1 := by nlinarith
+  have hDn : 0 < m * b + b + g - 1 := by linarith only [hb, hg, hmb]
   have hT1 : 0 < b * s * p - m * (m * b + b + g - 1) * q := by
     have : b * s * p - m * (m * b + b + g - 1) * q = -(m * (q * (m * b + g - 1) + b * (1 - p - r))) - b * ((t - 1) * p + m * q + m * r - m) := by
       subst hm; ring
-    rw [this]; nlinarith [mul_neg_of_pos_of_neg hm0 E1, mul_neg_of_pos_of_neg hb L]
+    rw [this]; linarith only [mul_neg_of_pos_of_neg hm0 E1, mul_neg_of_pos_of_neg hb L, hm0, E1, hb, L]
   have hρ : 0 < m * b * b * (t - 1) * m * (t * b + g - 1) := by
-    have : 0 < t * b + g - 1 := by nlinarith
+    have : 0 < t * b + g - 1 := by linarith only [hg, htb]
     have : 0 < t - 1 := by linarith
     positivity
   have hc0 : 0 ≤ m * b * (b * t - 1) * m * (m * b + b + g - 1) :=
@@ -55,7 +55,8 @@ private theorem k0g2g_S3 (p q r b g s t m : ℝ) (hm : m = s + t - 1) (hb : 0 < 
     have hR : 0 < p * ((1 - b) * m * (m * b + b + g - 1) - m * b * (t - 1) * b * s) + m * b * (b * t - 1) * m * (m * b + b + g - 1) := by
       by_contra hn2; push Not at hn2
       have := mul_nonneg ha.le (neg_nonneg.2 hn2)
-      nlinarith [mul_pos hp (mul_pos hρ ha), mul_nonneg (sub_nonneg.2 hpm.le) hc0]
+      nlinarith only [mul_pos hp (mul_pos hρ ha), mul_nonneg (sub_nonneg.2 hpm.le) hc0, h2, this,
+        hpm, hc0, hp, hρ]
     linarith
   have hmm : 0 < m * (m * b + b + g - 1) := mul_pos hm0 hDn
   exact pos_of_mul_pos_right h3 hmm.le
@@ -77,10 +78,11 @@ private theorem k0g2g_U3 (A B C p q r b g s t m a4 : ℝ) (hm : m = s + t - 1)
   have hS3 := k0g2g_S3 p q r b g s t m hm hb hg hs1 ht1 hp htb hmb hpm E1 L
   have hK1 : 0 < m * b * (1 - r) - p * (1 - g) := by
     by_cases hg1 : g < 1
-    · nlinarith [mul_pos (sub_pos.2 hg1) (sub_pos.2 hpm), mul_pos (mul_pos hm0 hb) (sub_pos.2 hrg)]
+    · linarith only [mul_pos (sub_pos.2 hg1) (sub_pos.2 hpm), mul_pos (mul_pos hm0 hb) (sub_pos.2 hrg), hg1, hpm, hm0, hb, hrg]
     · push Not at hg1
-      nlinarith [mul_pos (mul_pos hm0 hb) (sub_pos.2 hr1), mul_nonneg hp.le (sub_nonneg.2 hg1)]
-  have hpr : 0 < p + r - 1 := by nlinarith
+      linarith only [mul_pos (mul_pos hm0 hb) (sub_pos.2 hr1), mul_nonneg hp.le (sub_nonneg.2 hg1),
+        hm0, hb, hr1, hp, hg1]
+  have hpr : 0 < p + r - 1 := by nlinarith only [C15, hs1, hq]
   have hU : 0 < b * (1 - r) - q * (1 - g) := by
     have key : (b * (1 - r) - q * (1 - g)) * (p + r - 1) =
         (1 - r) * (b * (p + r - 1) - q * (m * b + g - 1)) + q * (m * b * (1 - r) - p * (1 - g)) := by ring
@@ -91,7 +93,7 @@ private theorem k0g2g_U3 (A B C p q r b g s t m a4 : ℝ) (hm : m = s + t - 1)
     by_contra hn; push Not at hn
     have : a4 = 1 := le_antisymm hn h4
     subst this
-    nlinarith
+    linarith only [hU, ha4]
   have hM1 := hM ha41
   have ha40 : 0 < a4 := by linarith
   have hCg : C * g * (b * (1 - r) - q * (1 - g)) ≤ A * (m * b) * (b * p - m * b * q) := by
@@ -108,7 +110,7 @@ private theorem k0g2g_U3 (A B C p q r b g s t m a4 : ℝ) (hm : m = s + t - 1)
     have h1 := mul_le_mul_of_nonneg_right hD hU.le
     have h2 := mul_le_mul_of_nonneg_right hCg (sub_pos.2 hr1).le
     have key : q * (A * (m * b) * (m * b * (1 - r) - p * (1 - g))) ≤ q * (B * (1 - b) * (b * (1 - r) - q * (1 - g))) := by
-      nlinarith
+      linarith only [h1, h2]
     exact le_of_mul_le_mul_left key hq
   have hb1 : 0 < 1 - b := by
     by_contra hn; push Not at hn
@@ -122,7 +124,7 @@ private theorem k0g2g_U3 (A B C p q r b g s t m a4 : ℝ) (hm : m = s + t - 1)
           (b * t - 1) * (1 - g) * (m * b - p) * (b - q) + b * (g - r) * (m * b * (t - 1) * (b - q) - (1 - b) * (m * b - p)) := by ring
       rw [e]
       have h1 : 0 ≤ (b * t - 1) * (1 - g) * (m * b - p) * (b - q) :=
-        mul_nonneg (mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)) (by linarith)
+        mul_nonneg (mul_nonneg (mul_nonneg (by linarith only [htb, hg1, hpm, hqb]) (by linarith only [htb, hg1, hpm, hqb])) (by linarith only [htb, hg1, hpm, hqb])) (by linarith only [htb, hg1, hpm, hqb])
       have h2 : 0 < b * (g - r) * (m * b * (t - 1) * (b - q) - (1 - b) * (m * b - p)) :=
         mul_pos (mul_pos hb (sub_pos.2 hrg)) hS3
       linarith
@@ -155,15 +157,15 @@ private theorem k0g2g_G01s (A B C p q r b g M : ℝ) (hA : 0 < A) (hB : 0 < B) (
   by_cases hp1 : 1 ≤ p
   · have : A * (1 - p) * (M - p) ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hA.le (by linarith)) (by linarith)
-    nlinarith
+    linarith only [hBt, hCt, this]
   · push Not at hp1
     have h1 : 0 < (1 - p) * (M - p) := mul_pos (by linarith) (by linarith)
     have h2 : A * M * ((1 - p) * (M - p)) ≤ (b + g - 1) * C * ((1 - p) * (M - p)) :=
       mul_le_mul_of_nonneg_right hW h1.le
     have h3 : M * (A * (1 - p) * (M - p) + B * (-q) * (b - q) + C * (-r) * (g - r)) < 0 := by
-      nlinarith [mul_le_mul_of_nonneg_left hψ hC.le, mul_pos hM hBt]
+      linarith only [mul_le_mul_of_nonneg_left hψ hC.le, mul_pos hM hBt, h2, hψ, hC, hM, hBt]
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg hM.le hn]
+    linarith only [mul_nonneg hM.le hn, h3, hM, hn]
 
 end Minimality.T24.K0G2R
 
@@ -279,8 +281,8 @@ private theorem k0g2_fac (F : S0xFac 9 s0x_S24 x)
   have n6 := F.neg 3 6 (by decide)
   have n0 := F.neg 8 0 (by decide)
   constructor
-  · nlinarith [mul_pos (sub_pos.2 hrg) (neg_pos.2 n6)]
-  · nlinarith [mul_pos (sub_pos.2 hpm) (neg_pos.2 n0)]
+  · linarith only [mul_pos (sub_pos.2 hrg) (neg_pos.2 n6), a3, b3, hrg, n6]
+  · linarith only [mul_pos (sub_pos.2 hpm) (neg_pos.2 n0), a8, b8, hpm, n0]
 
 /-- z3 < z5 of the view D12 (U3 of the RISK note), from D >= 0 and hM; no g < 1, no hW / hU / hs / hcell needed. -/
 private theorem k0g2_U3 (F : S0xFac 9 s0x_S24 x)
@@ -333,7 +335,7 @@ private theorem k0g2_U3 (F : S0xFac 9 s0x_S24 x)
     have e0 : (s + t - 1) • (x 0 - x 4) + (1 - t) • (x 3 - x 4) = (s + t - 1) • (x 0 - x 4) + (1 - t) • (x 3 - x 4) + (0 : ℝ) • (x 6 - x 4) := by module
     rw [hw, e0, this]; ring
   have : 0 < t * (⟪x 5, x 1 - x 2⟫ - ⟪x 3, x 1 - x 2⟫) := by
-    rw [e, e2]; nlinarith
+    rw [e, e2]; linarith only [hU]
   have := pos_of_mul_pos_right this ht0.le
   linarith
 

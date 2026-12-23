@@ -1,6 +1,7 @@
 module
 
 public import Minimality.MidQuad2
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 @[expose] public section
 

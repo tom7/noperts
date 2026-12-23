@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type16SAT.TCore
-public import Minimality.Type08SAT.Ent3
+public import Minimality.Type08SAT.Shape
 public import Minimality.SplitLeaf
 
 @[expose] public section
@@ -23,6 +23,8 @@ set_option maxHeartbeats 0
 open scoped RealInnerProductSpace
 open Classical
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08T.SAT
 open Minimality.H29.SAT Minimality.H16T.SAT Minimality.H08.SAT
 
@@ -325,8 +327,8 @@ def lsS (view : Nat) (k : Int) (x : Nat) : S3 := if 0 < k then Tt view x else ne
 /-- Check of an `LS` line for a non-adjacent pair: `view = 21 + l`, `lines[l] = (t,s)` with `k = 1`, or `(s,t)` with `k = -1`. -/
 def lsLineChk (t s view : Nat) (k : Int) : Bool :=
   decide (21 ≤ view) &&
-    ((decide ((lines.getD (view - 21) (0, 0)) = (t, s)) && decide (k = 1)) ||
-     (decide ((lines.getD (view - 21) (0, 0)) = (s, t)) && decide (k = -1)))
+    ((decide ((Shape.lines.getD (view - 21) (0, 0)) = (t, s)) && decide (k = 1)) ||
+     (decide ((Shape.lines.getD (view - 21) (0, 0)) = (s, t)) && decide (k = -1)))
 
 private theorem Ls_eq_inner (g : Geo) (t s x : Nat) : Ls g t s x = ⟪cross (g.N t) (g.N s), g.dv x⟫ := rfl
 
@@ -335,7 +337,7 @@ private theorem ls_line_sound (g : Geo) {t s view : Nat} {k : Int} (h : lsLineCh
     Sg3 (rho g) (lsS view k x) (Ls g t s x) := by
   simp only [lsLineChk, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at h
   obtain ⟨h21, h⟩ := h
-  have hvv : g.vv view = cross (g.N (lines.getD (view - 21) (0, 0)).1) (g.N (lines.getD (view - 21) (0, 0)).2) := by
+  have hvv : g.vv view = cross (g.N (Shape.lines.getD (view - 21) (0, 0)).1) (g.N (Shape.lines.getD (view - 21) (0, 0)).2) := by
     unfold Geo.vv; rw [ite_eq_right (by omega)]
   have hx' : g.vv x = g.dv x := by unfold Geo.vv; rw [ite_eq_left hx]
   have T := Sg3_Tt g view x (fun h' h'' => by omega)

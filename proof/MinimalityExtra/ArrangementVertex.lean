@@ -2,6 +2,9 @@ module
 
 public import MathlibSubset
 public import MinimalityExtra
+import Mathlib.LinearAlgebra.CrossProduct
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.TotallySplit
 
 @[expose] public section
 

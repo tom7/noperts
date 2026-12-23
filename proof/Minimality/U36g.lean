@@ -40,7 +40,7 @@ private theorem gram2_pos (u v : ℝ³) (hu : 0 < ⟪u, u⟫) (hind : ∀ α β 
   have hww : ⟪⟪u, u⟫ • v - ⟪u, v⟫ • u, ⟪u, u⟫ • v - ⟪u, v⟫ • u⟫ = 0 := by
     simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right]
     have e3 : ⟪v, u⟫ = ⟪u, v⟫ := real_inner_comm _ _
-    rw [e3]; nlinarith [h0]
+    rw [e3]; nlinarith only [h0, hu, hC]
   have hz := inner_self_eq_zero.1 hww
   exact hind (-⟪u, v⟫) ⟪u, u⟫ hu.ne' (by rw [← hz]; module)
 
@@ -55,7 +55,7 @@ private theorem pdX (F : S0xFac 9 s0x_S24 x) :
     ⟪x 0 - x 1, x 2 - x 1⟫ ^ 2 < ⟪x 0 - x 1, x 0 - x 1⟫ * ⟪x 2 - x 1, x 2 - x 1⟫ := by
   have h := C2E9.c2_gram_pos F
   simp only [C2E9.cG00, C2E9.cG11, C2E9.ch01] at h
-  nlinarith [h]
+  linarith only [h]
 
 private theorem pd_core {o3 g X i : ℝ} (hX : 0 < X) (h0 : 0 ≤ -g + o3 * X + (o3 - 1) * i) (hpd : i ^ 2 < g * X)
     (hi : 0 ≤ i) : i < o3 * X := by
@@ -72,15 +72,16 @@ theorem lam_core_gen {p q r o3 g X Y i j k lam : ℝ} (hp : 0 < p) (ho : p * o3 
   have hX : 0 < X := by
     by_contra hX
     push Not at hX
-    nlinarith [sq_nonneg i, mul_nonpos_of_nonneg_of_nonpos hg.le hX]
+    linarith only [sq_nonneg i, mul_nonpos_of_nonneg_of_nonpos hg.le hX, pdX, hg, hX]
   have hY : 0 < Y := by
     by_contra hY
     push Not at hY
-    nlinarith [sq_nonneg j, mul_nonpos_of_nonneg_of_nonpos hg.le hY]
+    linarith only [sq_nonneg j, mul_nonpos_of_nonneg_of_nonpos hg.le hY, pdY, hg, hY]
   have ho3 : 0 < o3 := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hX.le hc, mul_nonneg hi hX.le, mul_nonneg hi (neg_nonneg.2 hc)]
+    linarith only [mul_nonpos_of_nonneg_of_nonpos hX.le hc, mul_nonneg hi hX.le,
+      mul_nonneg hi (neg_nonneg.2 hc), h0, hg, hi, hX, hc]
   have a2 := pd_core hX h0 pdX hi
   have a1 := pd_core hY h4 pdY hj
   have k1 : (lam - (1 - q)) * (X + Y + 2 * k) = p * ((o3 * Y - j) + o3 * k + i) := by
@@ -88,9 +89,9 @@ theorem lam_core_gen {p q r o3 g X Y i j k lam : ℝ} (hp : 0 < p) (ho : p * o3 
   have k2 : (r - lam) * (X + Y + 2 * k) = p * ((o3 * X - i) + o3 * k + j) := by
     linear_combination (-1) * hlam - (X + k) * ho
   have m1 : 0 < (lam - (1 - q)) * (X + Y + 2 * k) := by
-    rw [k1]; exact mul_pos hp (by nlinarith [mul_nonneg ho3.le hk])
+    rw [k1]; exact mul_pos hp (by linarith only [mul_nonneg ho3.le hk, hi, a1, ho3, hk])
   have m2 : 0 < (r - lam) * (X + Y + 2 * k) := by
-    rw [k2]; exact mul_pos hp (by nlinarith [mul_nonneg ho3.le hk])
+    rw [k2]; exact mul_pos hp (by linarith only [mul_nonneg ho3.le hk, hj, a2, ho3, hk])
   have := (pos_iff_pos_of_mul_pos m1).2 hden
   have := (pos_iff_pos_of_mul_pos m2).2 hden
   constructor <;> linarith
@@ -125,7 +126,7 @@ theorem lam_bounds (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows
     (Y := ⟪x 6 - x 1, x 6 - x 1⟫) (i := -⟪x 0 - x 1, x 2 - x 1⟫) (j := -⟪x 0 - x 1, x 6 - x 1⟫)
     (k := -⟪x 2 - x 1, x 6 - x 1⟫)
     (o3 := omega3 x) (T.X0_pos (v := 3) (by decide)) ho3 (by rw [hD] at hd; linarith) ?_
-    (holeRow0_frame hR) (U36f.holeRow4_frame hR) hg (by nlinarith [hpdX]) (by nlinarith [hpdY])
+    (holeRow0_frame hR) (U36f.holeRow4_frame hR) hg (by linarith only [hpdX, hpdY]) (by linarith only [hpdY, hpdX])
     (by linarith) (by linarith) (by linarith)
   rw [hD, hN] at hlam; linear_combination hlam - oblX6 x 3 * c
 
@@ -142,13 +143,13 @@ theorem n0_V236 (F : S0xFac 9 s0x_S24 x) (h : footLam (x 2) (x 6) (x 3) < oblX6 
   rw [U36f.inner_V236, F.zero 0 2 (by decide), lcFval F 0 3, F.zero 0 0 (by decide), F.zero 0 1 (by decide),
     F.zero 0 2 (by decide)]
   have := F.neg 0 6 (by decide)
-  nlinarith [mul_pos (sub_pos.2 h) (neg_pos.2 this)]
+  linarith only [mul_pos (sub_pos.2 h) (neg_pos.2 this), h, this]
 
 theorem n8_V236 (F : S0xFac 9 s0x_S24 x) (h1 : footLam (x 2) (x 6) (x 3) < 1) :
     ⟪F.N 8, footVec (x 2) (x 6) (x 3)⟫ < 0 := by
   rw [U36f.inner_V236, F.zero 8 3 (by decide), F.zero 8 6 (by decide)]
   have := F.neg 8 2 (by decide)
-  nlinarith [mul_pos (sub_pos.2 h1) (neg_pos.2 this)]
+  linarith only [mul_pos (sub_pos.2 h1) (neg_pos.2 this), h1, this]
 
 /-! ### the four quadrants -/
 

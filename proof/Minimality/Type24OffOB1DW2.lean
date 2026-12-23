@@ -57,8 +57,8 @@ private theorem dw2_below_of_comb {m u v w : ℝ³} {c p q : ℝ} (hm : m ≠ 0)
   simp only [inner_add_left, real_inner_smul_left, inner_sub_left] at e
   by_contra hc'
   push Not at hc'
-  nlinarith [mul_le_mul_of_nonneg_left (sub_nonpos.2 hc'.1) hp.le,
-    mul_le_mul_of_nonneg_left (sub_nonpos.2 hc'.2) hq.le, mul_pos hc hE]
+  linarith only [mul_le_mul_of_nonneg_left (sub_nonpos.2 hc'.1) hp.le,
+    mul_le_mul_of_nonneg_left (sub_nonpos.2 hc'.2) hq.le, mul_pos hc hE, e, hp, hq, hc, hE]
 
 private theorem dw2_ne_of_inner {m : ℝ³} {N : ℝ³} (h : ⟪N, m⟫ ≠ 0) : m ≠ 0 := by
   rintro rfl; exact h (inner_zero_right _)
@@ -70,7 +70,8 @@ private theorem dw2_f8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1) (ht0 :
   rw [F.zero 8 3 (by decide), F.zero 8 4 (by decide)] at e
   have h0 := F.neg 8 0 (by decide)
   by_contra hc; push Not at hc
-  nlinarith [mul_pos (sub_pos.2 hs1) (neg_pos.2 h0), mul_nonneg ht0.le (sub_nonneg.2 hc)]
+  linarith only [mul_pos (sub_pos.2 hs1) (neg_pos.2 h0), mul_nonneg ht0.le (sub_nonneg.2 hc), e,
+    hs1, h0, ht0, hc]
 
 /-- `f235(x 4) > f235(x 0)` (mirror of `dw2_f8`; `t < 1`, `s > 0`). -/
 private theorem dw2_f6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht1 : t < 1)
@@ -79,7 +80,8 @@ private theorem dw2_f6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht1 :
   rw [F.zero 6 3 (by decide), F.zero 6 5 (by decide)] at e
   have h0 := F.neg 6 0 (by decide)
   by_contra hc; push Not at hc
-  nlinarith [mul_pos (sub_pos.2 ht1) (neg_pos.2 h0), mul_nonneg hs0.le (sub_nonneg.2 hc)]
+  linarith only [mul_pos (sub_pos.2 ht1) (neg_pos.2 h0), mul_nonneg hs0.le (sub_nonneg.2 hc), e,
+    ht1, h0, hs0, hc]
 
 /-- `f025(x 3) = s f025(x 4)`. -/
 private theorem dw2_f2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -169,24 +171,27 @@ theorem lexAny_of_c0246 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : ob
     simp only [UC0246, Finset.mem_insert, Finset.mem_singleton] at hu
     rcases hu with rfl | rfl | rfl | rfl | rfl
     · left; rw [T, F.zero 2 5 (by decide), F.zero 2 0 (by decide), dw2_f2 F hdec]
-      nlinarith [mul_pos hδ (mul_pos (sub_pos.2 hs1) (neg_pos.2 (F.neg 2 4 (by decide))))]
+      linarith only [mul_pos hδ (mul_pos (sub_pos.2 hs1) (neg_pos.2 (F.neg 2 4 (by decide)))), hδ,
+        hs1]
     · right; refine ⟨?_, Or.inl hN3⟩
       rw [T, F.zero 3 5 (by decide), F.zero 3 0 (by decide), F.zero 3 3 (by decide), F.zero 3 4 (by decide)]; ring
     · left; rw [T, F.zero 6 5 (by decide), F.zero 6 3 (by decide)]
-      nlinarith [mul_pos hγ (neg_pos.2 (F.neg 6 0 (by decide))), mul_pos hδ (neg_pos.2 (F.neg 6 4 (by decide)))]
+      linarith only [mul_pos hγ (neg_pos.2 (F.neg 6 0 (by decide))),
+        mul_pos hδ (neg_pos.2 (F.neg 6 4 (by decide))), hγ, hδ]
     · left; rw [B, F.zero 7 2 (by decide), F.zero 7 6 (by decide)]
-      nlinarith [mul_pos (add_pos ha hb) (neg_pos.2 (F.neg 7 1 (by decide)))]
+      linarith only [mul_pos (add_pos ha hb) (neg_pos.2 (F.neg 7 1 (by decide))), ha, hb]
     · left; rw [T, F.zero 8 3 (by decide), F.zero 8 4 (by decide)]
-      nlinarith [mul_pos hγ (sub_pos.2 (dw2_f8 F hs1 ht0 hdec))]
+      linarith only [mul_pos hγ (sub_pos.2 (dw2_f8 F hs1 ht0 hdec)), hγ, hs1, ht0, hdec]
   · intro u hu
     simp only [DnC0246, Finset.mem_insert, Finset.mem_singleton] at hu
     rcases hu with rfl | rfl | rfl | rfl
     · left; rw [B, F.zero 0 2 (by decide), F.zero 0 1 (by decide)]
-      nlinarith [mul_pos hb (neg_pos.2 (F.neg 0 6 (by decide)))]
+      linarith only [mul_pos hb (neg_pos.2 (F.neg 0 6 (by decide))), hb]
     · left; rw [B, F.zero 1 6 (by decide), F.zero 1 1 (by decide)]
-      nlinarith [mul_pos ha (neg_pos.2 (F.neg 1 2 (by decide)))]
+      linarith only [mul_pos ha (neg_pos.2 (F.neg 1 2 (by decide))), ha]
     · left; rw [T, F.zero 4 0 (by decide), F.zero 4 4 (by decide)]
-      nlinarith [mul_pos hγ (neg_pos.2 (F.neg 4 5 (by decide))), mul_pos hδ (neg_pos.2 (F.neg 4 3 (by decide)))]
+      linarith only [mul_pos hγ (neg_pos.2 (F.neg 4 5 (by decide))),
+        mul_pos hδ (neg_pos.2 (F.neg 4 3 (by decide))), hγ, hδ]
     · right; refine ⟨?_, Or.inl (by linarith)⟩
       rw [B, F.zero 5 2 (by decide), F.zero 5 1 (by decide), F.zero 5 6 (by decide)]; ring
   · rw [inner_sub_left] at j1 j2
@@ -214,22 +219,25 @@ theorem lexAny_of_c0652 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : ob
     · right; refine ⟨?_, Or.inl hN3⟩
       rw [T, F.zero 3 5 (by decide), F.zero 3 0 (by decide), F.zero 3 3 (by decide), F.zero 3 4 (by decide)]; ring
     · left; rw [T, F.zero 4 4 (by decide), F.zero 4 0 (by decide), dw2_f4 F hdec]
-      nlinarith [mul_pos hδ (mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 4 5 (by decide))))]
+      linarith only [mul_pos hδ (mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 4 5 (by decide)))), hδ,
+        ht1]
     · left; rw [T, F.zero 6 5 (by decide), F.zero 6 3 (by decide)]
-      nlinarith [mul_pos hγ (sub_pos.2 (dw2_f6 F hs0 ht1 hdec))]
+      linarith only [mul_pos hγ (sub_pos.2 (dw2_f6 F hs0 ht1 hdec)), hγ, hs0, ht1, hdec]
     · left; rw [B, F.zero 7 2 (by decide), F.zero 7 6 (by decide)]
-      nlinarith [mul_pos (add_pos ha hb) (neg_pos.2 (F.neg 7 1 (by decide)))]
+      linarith only [mul_pos (add_pos ha hb) (neg_pos.2 (F.neg 7 1 (by decide))), ha, hb]
     · left; rw [T, F.zero 8 3 (by decide), F.zero 8 4 (by decide)]
-      nlinarith [mul_pos hγ (neg_pos.2 (F.neg 8 0 (by decide))), mul_pos hδ (neg_pos.2 (F.neg 8 5 (by decide)))]
+      linarith only [mul_pos hγ (neg_pos.2 (F.neg 8 0 (by decide))),
+        mul_pos hδ (neg_pos.2 (F.neg 8 5 (by decide))), hγ, hδ]
   · intro u hu
     simp only [DnC0652, Finset.mem_insert, Finset.mem_singleton] at hu
     rcases hu with rfl | rfl | rfl | rfl
     · left; rw [B, F.zero 0 2 (by decide), F.zero 0 1 (by decide)]
-      nlinarith [mul_pos hb (neg_pos.2 (F.neg 0 6 (by decide)))]
+      linarith only [mul_pos hb (neg_pos.2 (F.neg 0 6 (by decide))), hb]
     · left; rw [B, F.zero 1 6 (by decide), F.zero 1 1 (by decide)]
-      nlinarith [mul_pos ha (neg_pos.2 (F.neg 1 2 (by decide)))]
+      linarith only [mul_pos ha (neg_pos.2 (F.neg 1 2 (by decide))), ha]
     · left; rw [T, F.zero 2 0 (by decide), F.zero 2 5 (by decide)]
-      nlinarith [mul_pos hγ (neg_pos.2 (F.neg 2 4 (by decide))), mul_pos hδ (neg_pos.2 (F.neg 2 3 (by decide)))]
+      linarith only [mul_pos hγ (neg_pos.2 (F.neg 2 4 (by decide))),
+        mul_pos hδ (neg_pos.2 (F.neg 2 3 (by decide))), hγ, hδ]
     · right; refine ⟨?_, Or.inl (by linarith)⟩
       rw [B, F.zero 5 2 (by decide), F.zero 5 1 (by decide), F.zero 5 6 (by decide)]; ring
   · rw [inner_sub_left] at j1 j2
@@ -256,7 +264,7 @@ private theorem lexAny_of_c0152 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (
     rw [hm]; exact dw2_inner F u a b 2 6 1 6
   have n0 : 0 < ⟪F.N 0, m⟫ := by
     rw [B, F.zero 0 2 (by decide), F.zero 0 1 (by decide)]
-    nlinarith [mul_pos (add_pos ha hb) (neg_pos.2 (F.neg 0 6 (by decide)))]
+    linarith only [mul_pos (add_pos ha hb) (neg_pos.2 (F.neg 0 6 (by decide))), ha, hb]
   have hm0 : m ≠ 0 := dw2_ne_of_inner n0.ne'
   have h3 := dw2_x3 hdec
   have v3 : ⟪x 3, m⟫ < ⟪x 4, m⟫ ∨ ⟪x 3, m⟫ < ⟪x 5, m⟫ := by
@@ -274,24 +282,27 @@ private theorem lexAny_of_c0152 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (
     rcases hu with rfl | rfl | rfl
     · exact Or.inl n0
     · left; rw [T, F.zero 2 0 (by decide), F.zero 2 5 (by decide)]
-      nlinarith [mul_pos hγ (neg_pos.2 (F.neg 2 4 (by decide))), mul_pos hδ (neg_pos.2 (F.neg 2 3 (by decide)))]
+      linarith only [mul_pos hγ (neg_pos.2 (F.neg 2 4 (by decide))),
+        mul_pos hδ (neg_pos.2 (F.neg 2 3 (by decide))), hγ, hδ]
     · right; refine ⟨?_, Or.inl hN3⟩
       rw [T, F.zero 3 5 (by decide), F.zero 3 0 (by decide), F.zero 3 3 (by decide), F.zero 3 4 (by decide)]; ring
   · intro u hu
     simp only [DnC0152, Finset.mem_insert, Finset.mem_singleton] at hu
     rcases hu with rfl | rfl | rfl | rfl | rfl | rfl
     · left; rw [B, F.zero 1 6 (by decide), F.zero 1 1 (by decide)]
-      nlinarith [mul_pos ha (neg_pos.2 (F.neg 1 2 (by decide)))]
+      linarith only [mul_pos ha (neg_pos.2 (F.neg 1 2 (by decide))), ha]
     · left; rw [T, F.zero 4 0 (by decide), F.zero 4 4 (by decide), dw2_f4 F hdec]
-      nlinarith [mul_pos hδ (mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 4 5 (by decide))))]
+      linarith only [mul_pos hδ (mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 4 5 (by decide)))), hδ,
+        ht1]
     · right; refine ⟨?_, Or.inl (by linarith)⟩
       rw [B, F.zero 5 2 (by decide), F.zero 5 1 (by decide), F.zero 5 6 (by decide)]; ring
     · left; rw [T, F.zero 6 5 (by decide), F.zero 6 3 (by decide)]
-      nlinarith [mul_pos hγ (sub_pos.2 (dw2_f6 F hs0 ht1 hdec))]
+      linarith only [mul_pos hγ (sub_pos.2 (dw2_f6 F hs0 ht1 hdec)), hγ, hs0, ht1, hdec]
     · left; rw [B, F.zero 7 2 (by decide), F.zero 7 6 (by decide)]
-      nlinarith [mul_pos hb (neg_pos.2 (F.neg 7 1 (by decide)))]
+      linarith only [mul_pos hb (neg_pos.2 (F.neg 7 1 (by decide))), hb]
     · left; rw [T, F.zero 8 4 (by decide), F.zero 8 3 (by decide)]
-      nlinarith [mul_pos hγ (neg_pos.2 (F.neg 8 0 (by decide))), mul_pos hδ (neg_pos.2 (F.neg 8 5 (by decide)))]
+      linarith only [mul_pos hγ (neg_pos.2 (F.neg 8 0 (by decide))),
+        mul_pos hδ (neg_pos.2 (F.neg 8 5 (by decide))), hγ, hδ]
   · rw [inner_sub_left] at j1 j2
     have L : ∀ p q : ℝ × ℝ × ℝ, p.1 < q.1 → LexLt3 p q := fun p q h => Or.inl (by linarith)
     apply robUniLex_six_dw
@@ -318,7 +329,7 @@ private theorem lexAny_of_c0146 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (
     rw [hm]; exact dw2_inner F u a b 6 2 1 2
   have n1 : 0 < ⟪F.N 1, m⟫ := by
     rw [B, F.zero 1 6 (by decide), F.zero 1 1 (by decide)]
-    nlinarith [mul_pos (add_pos ha hb) (neg_pos.2 (F.neg 1 2 (by decide)))]
+    linarith only [mul_pos (add_pos ha hb) (neg_pos.2 (F.neg 1 2 (by decide))), ha, hb]
   have hm0 : m ≠ 0 := dw2_ne_of_inner n1.ne'
   have h3 := dw2_x3 hdec
   have v3 : ⟪x 3, m⟫ < ⟪x 5, m⟫ ∨ ⟪x 3, m⟫ < ⟪x 4, m⟫ := by
@@ -338,22 +349,25 @@ private theorem lexAny_of_c0146 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (
     · right; refine ⟨?_, Or.inl hN3⟩
       rw [T, F.zero 3 5 (by decide), F.zero 3 0 (by decide), F.zero 3 3 (by decide), F.zero 3 4 (by decide)]; ring
     · left; rw [T, F.zero 4 0 (by decide), F.zero 4 4 (by decide)]
-      nlinarith [mul_pos hγ (neg_pos.2 (F.neg 4 5 (by decide))), mul_pos hδ (neg_pos.2 (F.neg 4 3 (by decide)))]
+      linarith only [mul_pos hγ (neg_pos.2 (F.neg 4 5 (by decide))),
+        mul_pos hδ (neg_pos.2 (F.neg 4 3 (by decide))), hγ, hδ]
   · intro u hu
     simp only [DnC0146, Finset.mem_insert, Finset.mem_singleton] at hu
     rcases hu with rfl | rfl | rfl | rfl | rfl | rfl
     · left; rw [B, F.zero 0 2 (by decide), F.zero 0 1 (by decide)]
-      nlinarith [mul_pos ha (neg_pos.2 (F.neg 0 6 (by decide)))]
+      linarith only [mul_pos ha (neg_pos.2 (F.neg 0 6 (by decide))), ha]
     · left; rw [T, F.zero 2 0 (by decide), F.zero 2 5 (by decide), dw2_f2 F hdec]
-      nlinarith [mul_pos hδ (mul_pos (sub_pos.2 hs1) (neg_pos.2 (F.neg 2 4 (by decide))))]
+      linarith only [mul_pos hδ (mul_pos (sub_pos.2 hs1) (neg_pos.2 (F.neg 2 4 (by decide)))), hδ,
+        hs1]
     · right; refine ⟨?_, Or.inl (by linarith)⟩
       rw [B, F.zero 5 2 (by decide), F.zero 5 1 (by decide), F.zero 5 6 (by decide)]; ring
     · left; rw [T, F.zero 6 5 (by decide), F.zero 6 3 (by decide)]
-      nlinarith [mul_pos hγ (neg_pos.2 (F.neg 6 0 (by decide))), mul_pos hδ (neg_pos.2 (F.neg 6 4 (by decide)))]
+      linarith only [mul_pos hγ (neg_pos.2 (F.neg 6 0 (by decide))),
+        mul_pos hδ (neg_pos.2 (F.neg 6 4 (by decide))), hγ, hδ]
     · left; rw [B, F.zero 7 2 (by decide), F.zero 7 6 (by decide)]
-      nlinarith [mul_pos hb (neg_pos.2 (F.neg 7 1 (by decide)))]
+      linarith only [mul_pos hb (neg_pos.2 (F.neg 7 1 (by decide))), hb]
     · left; rw [T, F.zero 8 4 (by decide), F.zero 8 3 (by decide)]
-      nlinarith [mul_pos hγ (sub_pos.2 (dw2_f8 F hs1 ht0 hdec))]
+      linarith only [mul_pos hγ (sub_pos.2 (dw2_f8 F hs1 ht0 hdec)), hγ, hs1, ht0, hdec]
   · rw [inner_sub_left] at j1 j2
     have L : ∀ p q : ℝ × ℝ × ℝ, p.1 < q.1 → LexLt3 p q := fun p q h => Or.inl (by linarith)
     apply robUniLex_six_dw

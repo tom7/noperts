@@ -24,6 +24,8 @@ open Minimality Minimality.H21
 
 open Minimality.H29.SAT
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08.SAT
 
 variable {x : Fin 7 → ℝ³}
@@ -32,12 +34,12 @@ variable {x : Fin 7 → ℝ³}
 private theorem inF_lt (t i : Nat) (h : inF t i = true) : t < 7 ∧ i < 7 := by
   have ht : t < 7 := by
     by_contra hc
-    have e : FSl.getD t [] = [] := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none (by simp [FSl]; omega)]; rfl
-    have h' : (FSl.getD t []).contains i = true := h
+    have e : Shape.faces.getD t [] = [] := by
+      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none (by simp [Shape.faces]; omega)]; rfl
+    have h' : (Shape.faces.getD t []).contains i = true := h
     rw [e] at h'; simp at h'
   refine ⟨ht, ?_⟩
-  have key : ∀ t < 7, ∀ i ∈ FSl.getD t [], i < 7 := by decide
+  have key : ∀ t < 7, ∀ i ∈ Shape.faces.getD t [], i < 7 := by decide
   exact key t ht i (by simpa [inF] using h)
 
 /-- **`FacOK` of the real data of a type 08 shape.** -/

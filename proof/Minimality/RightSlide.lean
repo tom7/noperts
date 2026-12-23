@@ -124,7 +124,7 @@ private theorem row_H (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : 0 < p 0) (hY
   (ev_pos_pow 2 (-p 1 ^ 2 + κ * p 0 * p 1)
     (fun s => -p 0 * p 1 + L * p 1 / 2 - κ * p 1 ^ 2 - p 0 * s + h * p 1 * s -
       κ * h * p 0 * s + p 1 * s ^ 2) (by fun_prop)
-    (by nlinarith [mul_pos hY (sub_pos.2 hK)]) (fun s => by slide_simp; simp only [hZ]; ring)).and
+    (by linarith only [mul_pos hY (sub_pos.2 hK), hY, hK]) (fun s => by slide_simp; simp only [hZ]; ring)).and
   (ev_pos_pow 0 (h * p 1)
     (fun s => h * p 0 - L * h / 2 + p 1 ^ 2 * s - h ^ 2 * s - κ * p 0 * p 1 * s +
       κ * L * p 1 * s + p 0 * p 1 * s ^ 2 - L * p 1 * s ^ 2 / 2 + κ * p 1 ^ 2 * s ^ 2 +
@@ -145,7 +145,7 @@ private theorem row_mid (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : 0 < p 0) (
       h * p 2 * s + κ * p 0 * p 1 * s - p 0 * p 1 * s ^ 2 + L * p 1 * s ^ 2 / 2 -
       κ * p 2 ^ 2 * s ^ 2 - κ * p 1 ^ 2 * s ^ 2 - κ * h * p 2 * s ^ 2 - p 1 * p 2 * s ^ 3 -
       p 0 * s ^ 3 + κ * p 0 * p 2 * s ^ 3 + p 1 * s ^ 4) (by fun_prop)
-    (by nlinarith [mul_pos hY (show 0 < p 2 + h by linarith)])
+    (by linarith only [mul_pos hY (show 0 < p 2 + h by linarith), hZh, hY])
     (fun s => by slide_simp; ring)).and
   (ev_pos_pow 0 (-p 1 * p 2)
     (fun s => -p 0 * p 2 + L * p 2 / 2 - p 2 ^ 2 * s + p 1 ^ 2 * s - κ * p 0 * p 1 * s +
@@ -182,7 +182,7 @@ private theorem row_Fover (L h : ℝ) (p : ℝ³) (hL : 0 < L) (hh : 0 < h) (hX0
   have h3 : ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt 0 0 (-h) - pt L 0 0) (p - pt L 0 0) (U s) := by
     rcases hXL.lt_or_eq with hlt | heq
     · exact ev_pos_pow 0 (-h * p 0 + L * h) (fun s => h * p 1 - L * p 1 * s) (by fun_prop)
-        (by nlinarith) (fun s => by slide_simp; simp only [hZ]; ring)
+        (by nlinarith only [hh, hlt]) (fun s => by slide_simp; simp only [hZ]; ring)
     · exact ev_pos_pow 1 (h * p 1) (fun _ => -L * p 1) (by fun_prop) (by positivity)
         (fun s => by slide_simp; simp only [hZ, heq]; ring)
   exact (ev_pos_pow 0 (L * h) (fun _ => 0) (by fun_prop) (by positivity)
@@ -217,7 +217,7 @@ theorem slide_core {n : ℕ} (x : Fin n → ℝ³) (a b a' b' : Fin n) (L h : �
   have hκ : 0 < κ := by
     have := hKH q hqY hqZ
     by_contra hc
-    nlinarith [le_of_not_gt hc]
+    nlinarith only [le_of_not_gt hc, hqY, this, hqX]
   have mem : ∀ j, x j ∈ univ.image x := fun j => mem_image_of_mem x (mem_univ j)
   have hrow : ∀ i, ∀ᶠ s in 𝓝[>] (0:ℝ),
       TiltCert (univ.image x) (U s) (Om κ s) (Tau L s) (x i) := by
@@ -353,7 +353,7 @@ private theorem slide_tab {n : ℕ} (x : Fin n → ℝ³) (a b a' b' : Fin n) (e
       rw [hgg] at h2
       constructor
       · have : ‖g‖⁻¹ * G i ≤ ‖g‖ := by
-          rw [inv_mul_le_iff₀ hh]; nlinarith
+          rw [inv_mul_le_iff₀ hh]; linarith only [h2]
         linarith
       · have : 0 ≤ ‖g‖⁻¹ * G i := mul_nonneg (inv_nonneg.2 hh.le) h1
         linarith
@@ -380,7 +380,7 @@ private theorem slide_tab {n : ℕ} (x : Fin n → ℝ³) (a b a' b' : Fin n) (e
         · exact absurd h (inv_ne_zero hhn)
         · exact h
       have hXi : ⟪e, e⟫ < X i := by
-        rw [hee]; rw [lt_inv_mul_iff₀ hL] at h3; nlinarith
+        rw [hee]; rw [lt_inv_mul_iff₀ hL] at h3; linarith only [h3]
       have hk := hKF i hYi hGi hXi
       have : κ * ‖e‖ / ‖nQ‖ * (‖e‖⁻¹ * X i - ‖e‖) = ‖nQ‖⁻¹ * (κ * (X i - ⟪e, e⟫)) := by
         rw [hee]; field_simp

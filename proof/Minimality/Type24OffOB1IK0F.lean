@@ -159,15 +159,16 @@ private theorem k0f_five (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 -
   obtain ⟨h50, h53⟩ := hc
   -- s (ψ4 - ψ5) = (ψ3 - ψ5) - (s + t - 1) (ψ5 - ψ0) ≥ 0
   have hs45 : 0 ≤ s * (⟪x 4, x 2 - x 1⟫ - ⟪x 5, x 2 - x 1⟫) := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t - 1)
-      (by linarith : (0 : ℝ) ≤ ⟪x 0, x 2 - x 1⟫ - ⟪x 5, x 2 - x 1⟫)]
+    linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t - 1)
+      (by linarith : (0 : ℝ) ≤ ⟪x 0, x 2 - x 1⟫ - ⟪x 5, x 2 - x 1⟫),
+      hst, e3, h53, h50]
   have h45 : 0 ≤ ⟪x 4, x 2 - x 1⟫ - ⟪x 5, x 2 - x 1⟫ := nonneg_of_mul_nonneg_right (by linarith) hs0
   have hpm : p ≤ m := by
     by_contra h; push Not at h
-    nlinarith [mul_pos hlam (by linarith : (0 : ℝ) < p - m)]
+    linarith only [mul_pos hlam (by linarith : (0 : ℝ) < p - m), h, h54, h45, hlam]
   -- ψ5 - ψ0 = (a - 1) g + b5 p + c5 m > 0
-  nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ oblX0 x 4 - 1) hg, mul_pos hb5 hp,
-    mul_pos hc5 (by linarith : (0 : ℝ) < m)]
+  linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ oblX0 x 4 - 1) hg, mul_pos hb5 hp,
+    mul_pos hc5 (by linarith : (0 : ℝ) < m), h4, r0, r5, h50, hg, hb5, hp, hc5, hpm]
 
 /-- **`K0F6`: `1` and `3` are not both valleys along `x 2 - x 1`** (`g > 0`, `m ≤ p`, `CbarIn`): `6` below `1`, or
 `m ≥ 0` and `ψ3 - ψ6 = a3 g + b3 (p - m) + (b3 + c3 - 1) m > 0`. -/
@@ -183,9 +184,12 @@ private theorem k0f_six (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hg : 0 < ⟪x 
   rcases lt_or_ge ⟪x 6 - x 1, x 2 - x 1⟫ 0 with hm | hm
   · left; linarith
   · right
-    nlinarith [mul_pos ha3 hg, mul_nonneg hb3.le (by linarith : (0 : ℝ) ≤
-      ⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 6 - x 1, x 2 - x 1⟫), mul_nonneg (by linarith : (0 : ℝ) ≤
-        oblX2 x 3 + oblX6 x 3 - 1) hm]
+    linarith only [mul_pos ha3 hg,
+      mul_nonneg hb3.le (by linarith : (0 : ℝ) ≤
+      ⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 6 - x 1, x 2 - x 1⟫),
+      mul_nonneg (by linarith : (0 : ℝ) ≤
+        oblX2 x 3 + oblX6 x 3 - 1) hm, hmp, r3, r6,
+      ha3, hg, hb3, hbc, hm]
 
 /-- **`K0E2B`: on `kJ = 0 ∩ S3` with `g > 0`, `m ≤ p` and `346` not up along `x 2 - x 1`, `E2EView` closes.** -/
 theorem lexAny_of_k0e2B (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)

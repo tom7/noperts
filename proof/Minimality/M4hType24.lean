@@ -46,8 +46,8 @@ private theorem robUniLex_five_a2 (z : ZMod 5 → ℝ × ℝ × ℝ)
     | exact Or.inr (Or.inl h60)
     | exact Or.inr (Or.inr (Or.inl h60))
     | exact Or.inl (Or.inl (by linarith))
-    | exact Or.inr (Or.inl (Or.inl (by linarith)))
-    | exact Or.inr (Or.inr (Or.inl (Or.inl (by linarith))))
+    | exact Or.inr (Or.inl (Or.inl (by linarith only [hc, h10, h61])))
+    | exact Or.inr (Or.inr (Or.inl (Or.inl (by linarith only [h10, hc, h61]))))
     | exact Or.inr (Or.inr (Or.inr (Or.inl (by linarith))))
 
 private theorem sgn63_pure (a3 c3 a5 c5 g0 g1 g5 : ℝ) (ha3 : 0 < a3) (hg0 : g0 < 0) (hg1 : g1 < 0)
@@ -59,7 +59,8 @@ private theorem sgn63_pure (a3 c3 a5 c5 g0 g1 g5 : ℝ) (ha3 : 0 < a3) (hg0 : g0
     linear_combination (-a5) * e3 + (-a3) * e5
   constructor
   · by_contra h; push Not at h
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hg1.le h, mul_neg_of_pos_of_neg ha3 hg0]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos hg1.le h, mul_neg_of_pos_of_neg ha3 hg0, e3, hg1,
+      h, ha3, hg0]
   · by_contra h; push Not at h
     nlinarith [mul_nonneg_of_nonpos_of_nonpos hg1.le h, mul_neg_of_pos_of_neg ha3 hg5]
 
@@ -72,9 +73,11 @@ private theorem sgn50_pure (a3 c3 a5 c5 g6 g1 g3 : ℝ) (hc5 : 0 < c5) (hg6 : g6
     linear_combination (-c3) * e5 + (-c5) * e3
   constructor
   · by_contra h; push Not at h
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hg1.le h, mul_neg_of_pos_of_neg hc5 hg6]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos hg1.le h, mul_neg_of_pos_of_neg hc5 hg6, e5, hg1,
+      h, hc5, hg6]
   · by_contra h; push Not at h
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hg1.le h, mul_neg_of_pos_of_neg hc5 hg3]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos hg1.le h, mul_neg_of_pos_of_neg hc5 hg3, h2, hg1,
+      h, hc5, hg3]
 
 private theorem chord_a2_pure (a3 b3 c3 a5 b5 c5 gab gbc B : ℝ)
     (S1 : 0 < a5 + c5 - 1) (S2 : 0 < a5 * c3 - a3 * c5 + a3 - a5) (S3 : 0 < a3 + c3 - 1)
@@ -92,10 +95,8 @@ private theorem chord_a2_pure (a3 b3 c3 a5 b5 c5 gab gbc B : ℝ)
       = ((a3 + c3 - 1) * b5 - (a5 + c5 - 1) * b3) * B := by ring
   have hpos := mul_pos hpb hB
   rcases le_total gab (a3 * gab + b3 * B + c3 * gbc) with h | h
-  · nlinarith [mul_nonneg S1.le (sub_nonneg.mpr h), mul_nonneg S4.le (sub_nonneg.mpr hgb.le),
-      mul_nonneg S3.le (sub_nonneg.mpr k0)]
-  · nlinarith [mul_nonneg S2.le (sub_nonneg.mpr h), mul_nonneg S4.le (sub_nonneg.mpr k6),
-      mul_nonneg S3.le (sub_nonneg.mpr k3)]
+  · linarith only [mul_nonneg S1.le (sub_nonneg.mpr h), mul_nonneg S4.le (sub_nonneg.mpr hgb.le), mul_nonneg S3.le (sub_nonneg.mpr k0), hpos, S1, h, S4, hgb, S3, k0]
+  · linarith only [mul_nonneg S2.le (sub_nonneg.mpr h), mul_nonneg S4.le (sub_nonneg.mpr k6), mul_nonneg S3.le (sub_nonneg.mpr k3), hpos, S2, h, S4, k6, S3, k3]
 
 private theorem g63_pure (a3 b3 c3 a5 b5 c5 p7 p8 u8 q70 q80 q75 q85 : ℝ) (ha3 : 0 < a3) (hp7 : p7 < 0)
     (hβ : u8 < p8) (hq70 : q70 < 0) (hq80 : q80 < 0) (hq75 : q75 < 0) (hq85 : q85 < 0)
@@ -109,9 +110,9 @@ private theorem g63_pure (a3 b3 c3 a5 b5 c5 p7 p8 u8 q70 q80 q75 q85 : ℝ) (ha3
   have hp7' : 0 < -p7 := neg_pos.mpr hp7
   refine sgn63_pure a3 c3 a5 c5 ((p8 - u8) * q70 + (-p7) * q80) ((p8 - u8) * p7 + (-p7) * p8)
     ((p8 - u8) * q75 + (-p7) * q85) ha3 ?_ ?_ ?_ ?_ ?_
-  · nlinarith [mul_neg_of_pos_of_neg hp hq70, mul_neg_of_pos_of_neg hp7' hq80]
-  · nlinarith [mul_neg_of_pos_of_neg hp hp7, mul_neg_of_pos_of_neg hp7' hp8]
-  · nlinarith [mul_neg_of_pos_of_neg hp hq75, mul_neg_of_pos_of_neg hp7' hq85]
+  · linarith only [mul_neg_of_pos_of_neg hp hq70, mul_neg_of_pos_of_neg hp7' hq80, hp, hq70, hp7', hq80]
+  · linarith only [mul_neg_of_pos_of_neg hp hp7, mul_neg_of_pos_of_neg hp7' hp8, hp, hp7, hp7', hp8]
+  · linarith only [mul_neg_of_pos_of_neg hp hq75, mul_neg_of_pos_of_neg hp7' hq85, hp, hq75, hp7', hq85]
   · linear_combination (u8 - p8) * e73 + p7 * e83
   · linear_combination (p8 - u8) * e75 + (-p7) * e85
 
@@ -126,8 +127,8 @@ private theorem g50_pure (a3 b3 c3 a5 b5 c5 p2 p3 u3 q26 q36 q23 : ℝ) (hc5 : 0
   have hp2' : 0 < -p2 := neg_pos.mpr hp2
   refine sgn50_pure a3 c3 a5 c5 ((p3 - u3) * q26 + (-p2) * q36) ((p3 - u3) * p2 + (-p2) * p3)
     ((p3 - u3) * q23) hc5 ?_ ?_ ?_ ?_ ?_
-  · nlinarith [mul_neg_of_pos_of_neg hp hq26, mul_neg_of_pos_of_neg hp2' hq36]
-  · nlinarith [mul_neg_of_pos_of_neg hp hp2, mul_neg_of_pos_of_neg hp2' hp3]
+  · linarith only [mul_neg_of_pos_of_neg hp hq26, mul_neg_of_pos_of_neg hp2' hq36, hp, hq26, hp2', hq36]
+  · linarith only [mul_neg_of_pos_of_neg hp hp2, mul_neg_of_pos_of_neg hp2' hp3, hp, hp2, hp2', hp3]
   · exact mul_neg_of_pos_of_neg hp hq23
   · linear_combination (u3 - p3) * e25 + p2 * e35
   · linear_combination (p3 - u3) * e23 + (-p2) * e33
@@ -142,13 +143,14 @@ private theorem pb_pure (a3 b3 c3 a5 b5 c5 p3 u3 q36 : ℝ) (hβ : u3 < p3) (hq3
     linear_combination (-(a3 + c3 - 1)) * e35 + (a5 + c5 - 1) * e33
   by_contra h
   push Not at h
-  nlinarith [mul_nonneg_of_nonpos_of_nonpos h (sub_nonpos.mpr hβ.le), mul_neg_of_pos_of_neg S4 hq36]
+  linarith only [mul_nonneg_of_nonpos_of_nonpos h (sub_nonpos.mpr hβ.le),
+    mul_neg_of_pos_of_neg S4 hq36, key, h, hβ, S4, hq36]
 
 private theorem eta_aux {η s m A B : ℝ} (hη : 0 < η) (he : η * (2 * (s + 1)) = m) (hm : 0 < m)
     (hA : |A| ≤ s) (hB : m ≤ B) : 0 < η * A + B := by
   have h1 := (abs_le.1 hA).1
   have h2 := mul_le_mul_of_nonneg_left h1 hη.le
-  nlinarith
+  nlinarith only [hη, he, hm, hB, h2]
 
 /-- Two positive-constant conditions `0 < η A_i + B_i` hold for one small `η > 0`. -/
 private theorem exists_eta2 {A1 B1 A2 B2 : ℝ} (h1 : 0 < B1) (h2 : 0 < B2) :
@@ -266,7 +268,7 @@ theorem e12_A2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     rw [inner_sub_right, inner_neg_right, inner_smul_right, ← F.hN, ← F.hN, F.zero 5 6 (by decide),
       F.zero 5 1 (by decide)]
     have := F.neg 5 0 (by decide)
-    nlinarith
+    nlinarith only [hη, this]
   apply hU
   refine ⟨5, inferInstance, (![1, 6, 3, 5, 0] : ZMod 5 → Fin 7), {0, 2, 5, 6, 7}, {1, 3, 4, 8},
     x 2 - x 1, -(η • (x 0 - x 1)) - (x 6 - x 1), 0, by decide,

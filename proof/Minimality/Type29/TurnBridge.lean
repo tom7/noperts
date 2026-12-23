@@ -57,7 +57,7 @@ private theorem robUni_neg' {k : ℕ} {z : ZMod k → ℝ} (h : RobUni z) : RobU
   rw [e1, e2, e3]
   simp only at hh
   obtain ⟨h1, h2, h3, h4⟩ := hh
-  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+  exact ⟨by linarith only [h2, h4, h1, h3], by linarith only [h2, h4, h1, h3], by linarith only [h2, h4, h1, h3], by linarith only [h2, h4, h1, h3]⟩
 
 private theorem robUni_of_smul {k : ℕ} {z : ZMod k → ℝ} {σ : ℝ} (hσ : σ ≠ 0)
     (h : RobUni (fun i => σ * z i)) : RobUni z := by
@@ -90,7 +90,7 @@ theorem turnCone_row {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → ℝ³) 
   have key := turnCone_nonneg_R3 hk P (p := σ • p) (v := σ • v) (w := σ • w) (η := σ • v)
     (fun i j l h => by rw [det3_smul_rightW2]; exact hp i j l h)
     (fun i => by rw [det3_smul_rightW2]; exact hv i)
-    (by rw [real_inner_smul_left, real_inner_smul_right]; nlinarith)
+    (by rw [real_inner_smul_left, real_inner_smul_right]; nlinarith only [hσσ, hvv])
     (fun h => hfail (robUni_of_smul hσ (by
       have e : (fun i => ⟪σ • v, P i⟫) = fun i => σ * ⟪P i, v⟫ := by
         funext i; rw [real_inner_smul_left, real_inner_comm (P i) v]
@@ -252,7 +252,7 @@ private theorem fac15 (N : NF29 x) (hg5 : 0 < g5 N) (hah : N.a2 + N.h2 < 1) (hs1
   rcases ht with rfl | rfl | rfl
   · rw [stageG_fval, stageG_fval]
     have := slk_C_51 N
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD hg5]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith only [mul_pos hD hg5, hD, hg5, this]⟩
   · rw [stageG_fval, stageG_fval]
     have := slk_G_51 N
     exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD (show 0 < 1 - N.a2 - N.h2 by linarith)]⟩
@@ -307,13 +307,13 @@ private theorem zmod5_edge {Q : ZMod 5 → ZMod 5 → Prop}
 private theorem l1_row1 (N : NF29 x) (hres : H29GenResid N.facets) (hb0 : 0 < N.b0) (hg5 : 0 < g5 N)
     (hah : N.a2 + N.h2 < 1) (hs1 : N.s < 1) : 0 ≤ ⟪x 4 - x 3, x 5 - x 1⟫ := by
   have e0 : 0 < N.D * det3 (x 1 - x 0) (x 4 - x 0) (x 5 - x 1) := by
-    nf29_simp N; refine dpos N ?_; simp only [det3c]; nlinarith [N.hh0]
+    nf29_simp N; refine dpos N ?_; simp only [det3c]; linarith only [N.hh0]
   have e1 : 0 < N.D * det3 (x 4 - x 1) (x 3 - x 1) (x 5 - x 1) := by
     nf29_simp N; refine dpos N ?_; simp only [det3c]; nlinarith
   have e2 : 0 < N.D * det3 (x 3 - x 4) (x 0 - x 4) (x 5 - x 1) := by
     nf29_simp N; refine dpos N ?_; simp only [det3c]; nlinarith [N.t345_0]
   have e3 : 0 < N.D * det3 (x 0 - x 3) (x 1 - x 3) (x 5 - x 1) := by
-    nf29_simp N; refine dpos N ?_; simp only [det3c]; nlinarith [N.ha0]
+    nf29_simp N; refine dpos N ?_; simp only [det3c]; linarith only [N.ha0]
   have f0 : 0 ≤ N.D * det3 (x 1 - x 0) (x 4 - x 0) (x 4 - x 3) := by
     nf29_simp N; refine dnn N ?_; simp only [det3c]; nlinarith
   have f1 : 0 ≤ N.D * det3 (x 4 - x 1) (x 3 - x 1) (x 4 - x 3) := by
@@ -336,36 +336,36 @@ private theorem l1_row2 (N : NF29 x) (hres : H29GenResid N.facets) (hS : 0 < S N
   rw [slk_356] at sI2; simp at sI2
   -- base view `x3 - x1`, edge form (15 facts, orientation `-D`)
   have q02 : 0 < -N.D * det3 (x 2 - x 0) (x 4 - x 0) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [N.hDD, N.hb2, N.hF4, N.hF5, N.hE24]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [N.hDD, N.hb2, N.hF4, N.hF5, N.hE24]
   have q03 : 0 < -N.D * det3 (x 2 - x 0) (x 6 - x 0) (x 3 - x 1) := by
     nf29_simp N; refine dneg N ?_; simp only [det3c]
-    nlinarith [mul_pos N.ht N.hF5, mul_pos N.hs N.hF4, N.d023]
+    linarith only [mul_pos N.ht N.hF5, mul_pos N.hs N.hF4, N.d023]
   have q04 : 0 < -N.D * det3 (x 2 - x 0) (x 5 - x 0) (x 3 - x 1) := by
     nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [N.hE35, N.hF5]
   have q13 : 0 < -N.D * det3 (x 4 - x 2) (x 6 - x 2) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [mul_pos N.hh2 N.ht, N.d234]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [mul_pos N.hh2 N.ht, N.d234]
   have q14 : 0 < -N.D * det3 (x 4 - x 2) (x 5 - x 2) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [N.t345_2, N.hh2]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [N.t345_2, N.hh2]
   have q10 : 0 < -N.D * det3 (x 4 - x 2) (x 0 - x 2) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [N.hDD, N.hb2, N.hF4, N.hF5, N.hE24]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [N.hDD, N.hb2, N.hF4, N.hF5, N.hE24]
   have q24 : 0 < -N.D * det3 (x 6 - x 4) (x 5 - x 4) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [N.hst]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [N.hst]
   have q20 : 0 < -N.D * det3 (x 6 - x 4) (x 0 - x 4) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [sH0, mul_pos N.ht N.hh0]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [sH0, mul_pos N.ht N.hh0]
   have q21 : 0 < -N.D * det3 (x 6 - x 4) (x 2 - x 4) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [mul_pos N.hh2 N.ht, N.d234]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [mul_pos N.hh2 N.ht, N.d234]
   have q30 : 0 < -N.D * det3 (x 5 - x 6) (x 0 - x 6) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [N.d035, mul_pos N.hs N.hh0]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [N.d035, mul_pos N.hs N.hh0]
   have q31 : 0 < -N.D * det3 (x 5 - x 6) (x 2 - x 6) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [sI2, mul_pos N.hs N.hh2]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [sI2, mul_pos N.hs N.hh2]
   have q32 : 0 < -N.D * det3 (x 5 - x 6) (x 4 - x 6) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [N.hst]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [N.hst]
   have q41 : 0 < -N.D * det3 (x 0 - x 5) (x 2 - x 5) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [N.hE35, N.hF5]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [N.hE35, N.hF5]
   have q42 : 0 < -N.D * det3 (x 0 - x 5) (x 4 - x 5) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [N.t345_0, N.hh0]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [N.t345_0, N.hh0]
   have q43 : 0 < -N.D * det3 (x 0 - x 5) (x 6 - x 5) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [N.d035, mul_pos N.hs N.hh0]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [N.d035, mul_pos N.hs N.hh0]
   -- the ray `x6 - x4`
   have f0 : 0 ≤ -N.D * det3 (x 2 - x 0) (x 4 - x 0) (x 6 - x 4) := by
     nf29_simp N; refine dnp N ?_; simp only [det3c]; unfold W0L1 at hW0; linarith
@@ -374,7 +374,7 @@ private theorem l1_row2 (N : NF29 x) (hres : H29GenResid N.facets) (hS : 0 < S N
   have f2 : 0 ≤ -N.D * det3 (x 6 - x 4) (x 5 - x 4) (x 6 - x 4) := by
     nf29_simp N; refine dnp N ?_; simp only [det3c]; linarith
   have f3 : 0 ≤ -N.D * det3 (x 5 - x 6) (x 0 - x 6) (x 6 - x 4) := by
-    nf29_simp N; refine dnp N ?_; simp only [det3c]; unfold S at hS; nlinarith [mul_pos N.hh0 hS]
+    nf29_simp N; refine dnp N ?_; simp only [det3c]; unfold S at hS; linarith only [mul_pos N.hh0 hS, hS]
   have f4 : 0 ≤ -N.D * det3 (x 0 - x 5) (x 2 - x 5) (x 6 - x 4) := by
     nf29_simp N; refine dnp N ?_; simp only [det3c]; unfold W4L1 at hW4; linarith
   have hp := convR3_of_edge (by norm_num) (fun a : ZMod 5 => x ((![0, 2, 4, 6, 5] : ZMod 5 → Fin 7) a))
@@ -411,7 +411,7 @@ theorem l1_cell (N : NF29 x) (hC : CellL1 N) (hres : H29GenResid N.facets) (hOB 
   have hid := l1_identity N
   have hsum : 0 ≤ (1 - N.t) * ⟪x 3 - x 6, x 4 - x 6⟫ + (1 - N.s) * ⟪x 3 - x 6, x 5 - x 6⟫ +
       S N * ⟪x 4 - x 6, x 5 - x 6⟫ := by
-    nlinarith [mul_nonneg hS.le (add_nonneg r1 r2)]
+    linarith only [mul_nonneg hS.le (add_nonneg r1 r2), hid, hS, r1, r2]
   exact three_zero (sub_pos.2 ht1) (sub_pos.2 hs1) hS hOB.1 hOB.2.1 hOB.2.2 hsum
 
 end Minimality.H29.W2
@@ -440,13 +440,15 @@ private theorem w4_identity (N : NF29 x) :
 private theorem w0_le (N : NF29 x) (hV : V29 N ≤ 0) : W0L1 N ≤ 0 := by
   have h1 := N.hF4; have h2 := N.hst; have h3 := N.ht
   rw [w0_identity]
-  nlinarith [mul_nonneg h3.le (neg_nonneg.2 hV), mul_pos h1 (show 0 < N.s + N.t - 1 by linarith)]
+  linarith only [mul_nonneg h3.le (neg_nonneg.2 hV),
+    mul_pos h1 (show 0 < N.s + N.t - 1 by linarith), h2, h3, hV, h1]
 
 /-- `W4L1 <= 0` from NF29, `s <= 1` and K1a. -/
 private theorem w4_le (N : NF29 x) (hs1 : N.s ≤ 1) (hV : V29 N ≤ 0) : W4L1 N ≤ 0 := by
   have h1 := N.hF5; have h2 := N.hst
   rw [w4_identity]
-  nlinarith [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 hV), mul_pos h1 (show 0 < N.s + N.t - 1 by linarith)]
+  linarith only [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 hV),
+    mul_pos h1 (show 0 < N.s + N.t - 1 by linarith), h2, hs1, hV, h1]
 
 /-- Variant of `l1_cell` with `W0, W4 <= 0` replaced by K1a. -/
 theorem l1_cell' (N : NF29 x) (hV : V29 N ≤ 0)

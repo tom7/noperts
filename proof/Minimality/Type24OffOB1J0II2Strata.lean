@@ -40,8 +40,7 @@ private theorem j0cU_a3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have a0 : oblX0 x 0 = 1 := by simp only [oblX0, det24]; exact div_self hdet
   have ha := oblX0_comb' (v := 3) (a := 4) (b := 5) h3
   rw [a0] at ha
-  rcases hcor with h | h <;> nlinarith [mul_pos hs (sub_pos.2 h), mul_nonneg ht0.le (sub_nonneg.2 h5),
-    mul_pos ht0 (sub_pos.2 h), mul_nonneg hs.le (sub_nonneg.2 h4)]
+  rcases hcor with h | h <;> linarith only [mul_pos hs (sub_pos.2 h), mul_nonneg ht0.le (sub_nonneg.2 h5), mul_pos ht0 (sub_pos.2 h), mul_nonneg hs.le (sub_nonneg.2 h4), ha, hs, h, ht0, h5, h4]
 
 private theorem j0cU_lt (F : S0xFac 9 s0x_S24 x) (v w : Fin 7)
     (h : LexPos3 (⟪x w, x 0 - x 3⟫ - ⟪x v, x 0 - x 3⟫) (⟪x w, x 0 - x 4⟫ - ⟪x v, x 0 - x 4⟫)
@@ -61,7 +60,7 @@ theorem j0close_D1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   obtain ⟨i2A, i2B, i3A, i3B, i5A, i5B, i6A, i6B, i6C⟩ := a133_D03p_ip F hRA hd ht0
   have hm : 0 < s + t - 1 := by linarith
   have hbe : 0 < vmBe x := by
-    by_contra hh; push Not at hh; nlinarith [mul_nonpos_of_nonneg_of_nonpos ht0.le hh]
+    by_contra hh; push Not at hh; linarith only [mul_nonpos_of_nonneg_of_nonpos ht0.le hh, htb, ht0, hh]
   -- the tie `k = 0`
   have hk : (t * vmAl x - (s + t - 1)) * vmA x = vmB x * (t * vmBe x - 1) := by
     have e := a133_D03p_d0 (x := x) 5 2
@@ -71,8 +70,8 @@ theorem j0close_D1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     have e3 : ((t * vmAl x - (s + t - 1)) * vmA x - vmB x * (t * vmBe x - 1)) / t = 0 := by
       rw [← e2]; field_simp; ring
     have := (div_eq_zero_iff.1 e3).resolve_right ht0.ne'
-    linarith
-  have hlam : 0 < t * vmAl x - (s + t - 1) := by nlinarith [mul_pos ht0 (sub_pos.2 hD), mul_pos hm (sub_pos.2 htb)]
+    linarith only [this]
+  have hlam : 0 < t * vmAl x - (s + t - 1) := by linarith only [mul_pos ht0 (sub_pos.2 hD), mul_pos hm (sub_pos.2 htb), ht0, hD, hm, htb]
   have hmA : (s + t - 1) * vmA x - vmB x < 0 := by
     have e : (t * vmAl x - (s + t - 1)) * ((s + t - 1) * vmA x - vmB x) =
         -(t * vmB x * (vmAl x - (s + t - 1) * vmBe x)) := by linear_combination (s + t - 1) * hk
@@ -82,7 +81,7 @@ theorem j0close_D1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have hq : vmAl x * vmA x < vmB x * vmBe x := by
     have : t * (vmAl x * vmA x - vmBe x * vmB x) = (s + t - 1) * vmA x - vmB x := by
       linear_combination hk
-    nlinarith
+    nlinarith only [hk, hmA, ht0]
   have c35 : LexLt3 (lexZ F j0cU_L (![0, 0, 0] : Fin 3 → ℝ³) 3)
       (lexZ F j0cU_L (![0, 0, 0] : Fin 3 → ℝ³) 5) := by
     refine j0cU_lt F 3 5 ?_
@@ -93,7 +92,7 @@ theorem j0close_D1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
         ((s + t - 1) * vmA x + (t - 1) * vmB x) / t := by field_simp; ring
     rw [e]
     refine div_pos ?_ ht0
-    nlinarith [mul_pos hm hA, mul_nonneg (sub_nonneg.2 ht1) hB.le]
+    linarith only [mul_pos hm hA, mul_nonneg (sub_nonneg.2 ht1) hB.le, hm, hA, ht1, hB]
   have c52 : LexLt3 (lexZ F j0cU_L (![0, 0, 0] : Fin 3 → ℝ³) 5)
       (lexZ F j0cU_L (![0, 0, 0] : Fin 3 → ℝ³) 2) := by
     refine j0cU_lt F 5 2 ?_
@@ -111,7 +110,7 @@ theorem j0close_D1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     rw [a133_D03p_d0 2 6, i6A, i6B, i2A, i2B]
     unfold LexPos3
     left
-    nlinarith [hq, mul_comm (vmBe x) (vmB x)]
+    linarith only [hq, mul_comm (vmBe x) (vmB x)]
   have c64 : LexLt3 (lexZ F j0cU_L (![0, 0, 0] : Fin 3 → ℝ³) 6)
       (lexZ F j0cU_L (![0, 0, 0] : Fin 3 → ℝ³) 4) := by
     refine j0cU_lt F 6 4 ?_
@@ -122,7 +121,7 @@ theorem j0close_D1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     have e : ⟪x 4, F.N 3⟫ - ⟪x 6, F.N 3⟫ = F.f 3 (x 4) - F.f 3 (x 6) := by
       rw [← inner_sub_left, real_inner_comm, F.inner_sub]
     rw [e, F.zero 3 4 (by decide)]
-    linarith [F.neg 3 6 (by decide)]
+    linarith only [F.neg 3 6 (by decide)]
   exact lexAny_of_view F j0cU_L (![0, 0, 0] : Fin 3 → ℝ³) j0cU_Rim
     ({0, 1, 2, 3, 4, 5} : Finset (Fin 9)) ({6, 7, 8} : Finset (Fin 9)) [(5, 0, SignType.pos)]
     (a133_D03p_f5 F (j0cU_a3 F hd hs ht0 h4 h5 hcor)) [] trivial [] trivial
@@ -137,7 +136,7 @@ theorem j0close_S3 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
   obtain ⟨i2A, i2B, i3A, i3B, i5A, i5B, i6A, i6B, i6C⟩ := a133_D03p_ip F hRA hd ht0
   have hbe : 0 < vmBe x := by
-    by_contra hh; push Not at hh; nlinarith [mul_nonpos_of_nonneg_of_nonpos ht0.le hh]
+    by_contra hh; push Not at hh; linarith only [mul_nonpos_of_nonneg_of_nonpos ht0.le hh, htb, ht0, hh]
   have e26 := a133_D03p_d0 (x := x) 4 2
   have e56 := a133_D03p_d0 (x := x) 4 5
   have e46 := a133_D03p_d0 (x := x) 4 6

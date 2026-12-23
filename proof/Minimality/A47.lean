@@ -31,20 +31,20 @@ private theorem j_lt_Xi {g X i j k p q r w μ : ℝ} (hg : 0 < g) (hd : i ^ 2 < 
     have : j * (g * X - i ^ 2) ≤ (g * μ) * (g * X - i ^ 2) := by
       have e : (g * μ) * (g * X - i ^ 2) = g * ((X + i) * j + (g + i) * k) := by rw [mul_assoc, hμ]
       rw [e]
-      nlinarith [mul_nonneg hg.le (mul_nonneg hi hj), mul_nonneg (sq_nonneg i) hj,
-        mul_nonneg hg.le (mul_nonneg (add_nonneg hg.le hi) hk)]
+      linarith only [mul_nonneg hg.le (mul_nonneg hi hj), mul_nonneg (sq_nonneg i) hj,
+        mul_nonneg hg.le (mul_nonneg (add_nonneg hg.le hi) hk), hg, hi, hj, hk]
     exact le_of_mul_le_mul_right this hd'
   have hμ0 : 0 ≤ μ := by
     by_contra h; push Not at h
-    nlinarith [mul_neg_of_neg_of_pos h hd', mul_nonneg (add_nonneg hX.le hi) hj,
-      mul_nonneg (add_nonneg hg.le hi) hk]
-  have hr : p * w ≤ r := by nlinarith
-  have h4 : p * (w * μ) < p := by nlinarith [mul_le_mul_of_nonneg_right hr hμ0]
+    linarith only [mul_neg_of_neg_of_pos h hd', mul_nonneg (add_nonneg hX.le hi) hj,
+      mul_nonneg (add_nonneg hg.le hi) hk, hμ, h, hd', hX, hi, hj, hg, hk]
+  have hr : p * w ≤ r := by linarith only [hwp, hq]
+  have h4 : p * (w * μ) < p := by linarith only [mul_le_mul_of_nonneg_right hr hμ0, hq, h3, hr, hμ0]
   have h5 : w * μ < 1 := by
-    by_contra h; push Not at h; nlinarith
-  have h6 : w * j < g := by nlinarith [mul_le_mul_of_nonneg_left hjμ hw.le]
+    by_contra h; push Not at h; nlinarith only [h4, hp, h]
+  have h6 : w * j < g := by nlinarith only [mul_le_mul_of_nonneg_left hjμ hw.le, hjμ, hw, hg, h5]
   by_contra hcon; push Not at hcon
-  nlinarith [mul_le_mul_of_nonneg_left hcon hw.le]
+  linarith only [mul_le_mul_of_nonneg_left hcon hw.le, hi, hdiag, h6, hcon, hw]
 
 /-- **chi, psi > 0 on the N2 wall** (A47 sec. 1b), in the Gram coordinates `g, X, Y, i, j, k`:
 `chi = X + k + i - j > 0` and `psi = Y + k + j - i > 0`, from both A8 packages (`h012(3) > 1` and its
@@ -186,7 +186,8 @@ theorem star_lt {c e Q' S ys p : ℝ} (hQ : 0 < Q') (hc : 0 < c) (hys : 0 < ys) 
   have hS : 0 < S := by
     by_contra h; push Not at h
     have := hb1.2
-    nlinarith [mul_nonneg (show (0:ℝ) ≤ (ys + p) / 2 by linarith) (neg_nonneg.2 h)]
+    nlinarith only [mul_nonneg (show (0:ℝ) ≤ (ys + p) / 2 by linarith) (neg_nonneg.2 h), hys,
+      hlt, hQ, this, h]
   have hle : Q' ≤ ys * S := by
     by_contra h; push Not at h
     have ha : ys < Q' / S := (lt_div_iff₀ hS).2 h
@@ -209,8 +210,8 @@ theorem star_lt {c e Q' S ys p : ℝ} (hQ : 0 < Q') (hc : 0 < c) (hys : 0 < ys) 
     refine ⟨?_, ?_⟩
     · have hy : (Q' / S + ys) / 2 < (ys + p) / 2 := by linarith
       rcases le_or_gt e 0 with he | he
-      · nlinarith [mul_nonneg y3p.le (neg_nonneg.2 he)]
-      · nlinarith [mul_lt_mul_of_pos_right hy he, hb1.1]
+      · nlinarith only [mul_nonneg y3p.le (neg_nonneg.2 he), hc, y3p, he]
+      · nlinarith only [mul_lt_mul_of_pos_right hy he, hb1.1, hy, he]
     · have : Q' / S < (Q' / S + ys) / 2 := by linarith
       have := (div_lt_iff₀ hS).1 this
       linarith
@@ -240,10 +241,10 @@ private theorem bad_local {c e Q' S ys : ℝ} (hQ : 0 < Q') (hc : 0 < c) (hys : 
     intro y hy hy'
     set ε := (c - ys * e) / (|e| + 1) with hε
     have hε' : ε * (|e| + 1) = c - ys * e := by rw [hε]; field_simp
-    refine ⟨?_, by nlinarith⟩
+    refine ⟨?_, by nlinarith only [hQ, hy, hys, h1]⟩
     have a1 : (y - ys) * e ≤ (y - ys) * |e| := mul_le_mul_of_nonneg_left (le_abs_self e) (by linarith)
     have a2 : (y - ys) * |e| ≤ ε * |e| := mul_le_mul_of_nonneg_right (by linarith) (abs_nonneg e)
-    nlinarith
+    linarith only [hy, hy', hε', a1, a2]
   · right
     by_cases h : Q' ≤ ys * S
     · have h2 : c ≤ ys * e := by
@@ -299,8 +300,8 @@ theorem good_side {c e Q' S ys p : ℝ} (hQ : 0 < Q') (hc : 0 < c) (hp0 : 0 < p)
   apply hav ((Q' / S + p) / 2) (by linarith) (by linarith)
   refine ⟨?_, by have := (div_lt_iff₀ hS).1 hy1; linarith⟩
   rcases le_or_gt e 0 with he | he
-  · nlinarith [mul_nonneg (show (0:ℝ) ≤ (Q' / S + p) / 2 by linarith) (neg_nonneg.2 he)]
-  · nlinarith [mul_lt_mul_of_pos_right (show (Q' / S + p) / 2 < ys by linarith) he]
+  · nlinarith only [mul_nonneg (show (0:ℝ) ≤ (Q' / S + p) / 2 by linarith) (neg_nonneg.2 he), ha, hapos, hc, he]
+  · nlinarith only [mul_lt_mul_of_pos_right (show (Q' / S + p) / 2 < ys by linarith) he, hpys, ha, hloc, he]
 
 /-- The residue (12) from the covering requirements, when `y* >= p`. -/
 theorem residue12_of_cover {Q δ P p ys D5 c5 e5 D4 c4 e4 : ℝ}

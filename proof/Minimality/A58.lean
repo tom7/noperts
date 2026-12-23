@@ -78,10 +78,10 @@ theorem k1v_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (
     · exact Or.inl (neg_pos.2 n1)
     · exact Or.inl (neg_pos.2 n4)
     · have h5 : ⟪F.N 5, Vk x m P⟫ ≤ 0 := by
-        rw [n5]; nlinarith [mul_nonneg hm (mul_nonneg hp.le (neg_nonneg.2 f5.le))]
+        rw [n5]; linarith only [mul_nonneg hm (mul_nonneg hp.le (neg_nonneg.2 f5.le)), hm, hp, f5]
       rcases h5.lt_or_eq with h | h
       · exact Or.inl (neg_pos.2 h)
-      · exact Or.inr ⟨by rw [h, neg_zero], Or.inl (by rw [n5y]; nlinarith)⟩
+      · exact Or.inr ⟨by rw [h, neg_zero], Or.inl (by rw [n5y]; nlinarith only [hp, f5])⟩
     · exact lp_tie2 (by rw [n7, neg_zero]) (by rw [n7y, neg_zero]) (neg_pos.2 n7A)
     · exact Or.inl (neg_pos.2 n8)
   · intro p hp'
@@ -124,7 +124,7 @@ private theorem depth43 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
   have par := A49s1.par_uv hc hV7' hV3' hZ7 hZ3 (x 2 - x 6) V
   have hZD : 0 < ⟪x 2 - x 6, Z⟫ := by
     rw [real_inner_comm, hZ, inner_sub_left, real_inner_smul_left, real_inner_smul_left]
-    nlinarith [mul_pos h4 hν, mul_nonneg h5 (neg_nonneg.2 hμ)]
+    linarith only [mul_pos h4 hν, mul_nonneg h5 (neg_nonneg.2 hμ), h4, hν, h5, hμ]
   have hVne : V ≠ 0 := by intro h; rw [h, inner_zero_left] at hVD; exact lt_irrefl _ hVD
   have hVV : 0 < ⟪V, V⟫ := real_inner_self_pos.2 hVne
   have hDV : 0 < ⟪x 2 - x 6, V⟫ := by rw [real_inner_comm]; exact hVD
@@ -145,7 +145,7 @@ private theorem depth43 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
       real_inner_comm V (x 4 - x 0)]
   have key : h4v * ⟪x 3 - x 4, V⟫ = ⟪F.N 7, x 3 - x 4⟫ * ⟪x 4 - x 0, V⟫ + t * ⟪V, Z⟫ := by
     rw [d34, dZ, n7e]; ring
-  have : 0 < h4v * ⟪x 3 - x 4, V⟫ := by rw [key]; nlinarith [mul_pos n7d hMV, mul_pos ht hVZ]
+  have : 0 < h4v * ⟪x 3 - x 4, V⟫ := by rw [key]; linarith only [mul_pos n7d hMV, mul_pos ht hVZ, n7d, hMV, ht, hVZ]
   have := pos_of_mul_pos_right this h4.le
   rw [inner_sub_left] at this; linarith
 
@@ -172,18 +172,19 @@ theorem k1x_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (
   set a := -F.f 3 (x 6) with ha_def
   have hm : 0 < m := by
     by_contra hcon; push Not at hcon
-    nlinarith [mul_nonneg hμ ha.le, mul_nonpos_of_nonneg_of_nonpos hP.le hcon]
+    linarith only [mul_nonneg hμ ha.le, mul_nonpos_of_nonneg_of_nonpos hP.le hcon, h3', hμ, ha, hP,
+      hcon]
   have hV3 : ⟪F.N 3, Vk x m a⟫ = 0 := by
     simp only [Vk, inner_add_right, real_inner_smul_right]; rw [n3u, n3D]; ring
   have hV7 : ⟪F.N 7, Vk x m a⟫ = 0 := (k1_signs F hr hω5 m a hm.le ha).2.2.2.2.2.2.2
   have hMV : 0 < ⟪x 4 - x 0, Vk x m a⟫ := by
     have e : ⟪x 4 - x 0, Vk x m a⟫ = m * P4 x - a * mu4 x := by
       simp only [Vk, inner_add_right, real_inner_smul_right, P4, mu4]; ring
-    rw [e]; nlinarith
+    rw [e]; linarith only [h3']
   have hDD : 0 < ⟪x 2 - x 6, x 2 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide)))
   have hVD : 0 < ⟪Vk x m a, x 2 - x 6⟫ := by
     simp only [Vk, inner_add_left, real_inner_smul_left]
-    nlinarith [mul_nonneg hm.le hD, mul_pos ha hDD]
+    linarith only [mul_nonneg hm.le hD, mul_pos ha hDD, hm, hD, ha, hDD]
   have hμ' : ⟪x 4 - x 0, x 2 - x 6⟫ ≤ 0 := by unfold mu4 at hμ; linarith
   have hν' : 0 < ⟪x 5 - x 0, x 2 - x 6⟫ := by
     unfold mu5 at hν

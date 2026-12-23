@@ -125,7 +125,7 @@ theorem par_of_KD (F : S0xFac 9 s0x_S24 x)
     intro h
     have hb := h21_binet (F.N 4) (F.N 3) (x 5 - x 0) (x 2 - x 0)
     rw [h, inner_zero_left, IS, IS, IS, IS, zE0, zD0, zD5] at hb
-    nlinarith [mul_pos (neg_pos.2 hE5) (neg_pos.2 hD2)]
+    linarith only [mul_pos (neg_pos.2 hE5) (neg_pos.2 hD2), hb, hE5, hD2]
   obtain ⟨μ, hμ⟩ := h21_mul_cross hED rE rD
   obtain ⟨l, hl⟩ := h21_mul_cross hED (by rw [IS, zE4, zE0]; ring : ⟪F.N 4, x 4 - x 0⟫ = 0)
     (by rw [IS, zD4, zD0]; ring : ⟪F.N 3, x 4 - x 0⟫ = 0)
@@ -186,11 +186,11 @@ private theorem rect_slide_left (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 -
     have := fC 4
     rw [F.zero 3 4 (by decide), mul_zero, add_zero] at this
     have hC4 := F.neg 2 4 (by decide)
-    by_contra h; push Not at h; nlinarith
+    by_contra h; push Not at h; nlinarith only [this, hC4, hee, h]
   have hb : b < 0 := by
     have := fC 2
     rw [F.zero 2 2 (by decide)] at this
-    by_contra h; push Not at h; nlinarith [mul_pos (neg_pos.2 ha) h2]
+    by_contra h; push Not at h; nlinarith only [mul_pos (neg_pos.2 ha) h2, this, ha, h2, hD2, h]
   intro i hi
   have key : ∀ j : Fin 7, j ∉ s0x_S24 3 → j ∉ s0x_S24 2 → F.f 2 (x j) < 0 ∧ F.f 3 (x j) < 0 :=
     fun j h3 h2 => ⟨F.neg 2 j h2, F.neg 3 j h3⟩
@@ -199,7 +199,7 @@ private theorem rect_slide_left (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 -
     subst this; exact h2
   · obtain ⟨k1, k2⟩ := key i hi hi2
     have := fC i
-    by_contra h; push Not at h; nlinarith [mul_pos (neg_pos.2 hb) (neg_pos.2 k2), mul_nonneg_of_nonpos_of_nonpos ha.le h]
+    by_contra h; push Not at h; linarith only [mul_pos (neg_pos.2 hb) (neg_pos.2 k2), mul_nonneg_of_nonpos_of_nonpos ha.le h, k1, this, hb, k2, ha, h]
 
 /-- **Right end.**  On `R`, if `6` lies short of the plane through `4` orthogonal to `04`, so do `1` and `2`. -/
 private theorem rect_slide_right (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
@@ -231,12 +231,12 @@ private theorem rect_slide_right (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 
     have := fI 0
     rw [F.zero 3 0 (by decide), mul_zero, add_zero, sub_self, inner_zero_left, zero_sub] at this
     have hI0 := F.neg 8 0 (by decide)
-    by_contra h; push Not at h; nlinarith
+    by_contra h; push Not at h; nlinarith only [this, hI0, hee, h]
   have hb : b < 0 := by
     have := fI 6
     rw [F.zero 8 6 (by decide)] at this
     have hD6 := F.neg 3 6 (by decide)
-    by_contra h; push Not at h; nlinarith [mul_pos ha (sub_pos.2 h6)]
+    by_contra h; push Not at h; nlinarith only [mul_pos ha (sub_pos.2 h6), this, ha, h6, hD6, h]
   intro i hi
   by_cases hi8 : i ∈ s0x_S24 8
   · have : i = 6 := by revert i; decide
@@ -245,7 +245,8 @@ private theorem rect_slide_right (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 
     have k2 := F.neg 3 i hi
     have := fI i
     by_contra h; push Not at h
-    nlinarith [mul_pos (neg_pos.2 hb) (neg_pos.2 k2), mul_nonneg ha.le (sub_nonneg.2 h)]
+    linarith only [mul_pos (neg_pos.2 hb) (neg_pos.2 k2), mul_nonneg ha.le (sub_nonneg.2 h), k1,
+      this, hb, k2, ha, h]
 
 /-- **The stratum `D` parallelogram, `E ∥ G`, outside the double overhang `R''`.**  `E ∥ G` enters only as
 `⟪N_E, x 2 - x 3⟫ = 0`.  Cases: off the wall `05 ⊥ 23` (`isRupert_eg_offWall`); on it, `s < 0`, `h < 0` or `h, s > 0`

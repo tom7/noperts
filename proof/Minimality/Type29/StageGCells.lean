@@ -371,7 +371,7 @@ private theorem cross27_eq (N : NF29 x) (hb0 : 0 < N.b0) (hr : 0 < r N) :
     intro h0
     have := inner_V N 5
     rw [h0, inner_zero_right, linFace_F] at this
-    nlinarith
+    nlinarith only [this, hr, hD]
   have h2 : ⟪V N, F.N 2⟫ = 0 := by rw [real_inner_comm, hF, inner_V, linFace_C, mul_zero]
   have h7 : ⟪V N, F.N 7⟫ = 0 := by rw [real_inner_comm, hF, inner_V, linFace_H, mul_zero]
   have hU7 : ⟪F.N 7, x 3 - x 6⟫ = 0 := by
@@ -416,20 +416,20 @@ private theorem linCH_facings (N : NF29 x) (hb0 : 0 < N.b0) (hr : 0 < r N) (hB :
   · rw [inner_V, show linFace N ⟨0, by decide⟩ = _ from linFace_A N]
     exact ⟨fun _ => mul_pos hD (mul_pos hM (by linarith)), fun h => absurd h (by decide)⟩
   · rw [inner_V, show linFace N ⟨1, by decide⟩ = _ from linFace_B N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith only [hB, hD]⟩
   · exact absurd rfl h2
   · rw [inner_V, show linFace N ⟨3, by decide⟩ = _ from linFace_D N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hP0 hJ5]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith only [mul_pos hP0 hJ5, hD, hP0, hJ5]⟩
   · rw [inner_V, show linFace N ⟨4, by decide⟩ = _ from linFace_E N]
     refine ⟨fun _ => mul_pos hD ?_, fun h => absurd h (by decide)⟩
-    nlinarith [mul_pos he (sub_pos.2 hPD), mul_pos hP hD2]
+    linarith only [mul_pos he (sub_pos.2 hPD), mul_pos hP hD2, he, hPD, hP, hD2]
   · rw [inner_V, show linFace N ⟨5, by decide⟩ = _ from linFace_F N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith only [hr, hD]⟩
   · rw [inner_V, show linFace N ⟨6, by decide⟩ = _ from linFace_G N]
     exact ⟨fun _ => mul_pos hD (mul_pos hD2 hJ4), fun h => absurd h (by decide)⟩
   · exact absurd rfl h7
   · rw [inner_V, show linFace N ⟨8, by decide⟩ = _ from linFace_I N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hS hR]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith only [mul_pos hS hR, hD, hS, hR]⟩
 
 /-- A line leaf at a facet pair whose cross product is a positive multiple of `V`. -/
 private theorem linCH_view_leaf (N : NF29 x) (X Y : Fin 9) (hXY : (X = 2 ∧ Y = 7) ∨ (X = 7 ∧ Y = 2))
@@ -497,7 +497,7 @@ private theorem seg14_cellI_facings (N : NF29 x) (hC : CellI N) :
   rcases ht with rfl | rfl | rfl
   · rw [stageG_fval, stageG_fval]
     have := slk_C_41 N
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD hg4]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith only [mul_pos hD hg4, hD, hg4, this]⟩
   · rw [stageG_fval, stageG_fval]
     have := slk_D_41 N
     exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD (sub_pos.2 hda)]⟩
@@ -529,7 +529,7 @@ theorem cellI_leaf (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellI N) :
     intro h0
     have := inner_V N 5
     rw [h0, inner_zero_right, linFace_F] at this
-    nlinarith [stageG_D2pos N]
+    nlinarith only [stageG_D2pos N, this, hr]
   have hU0 := cellI (x 4 - x 1) (x 0 - x 1) (x 3 - x 1) (x 3 - x 6) (x 4 - x 6) (V N)
     (r N) (R N) N.b0 (M N * P0 N) (N.t * J4 N) (N.b0 * r N + N.t * N.h0 * J4 N)
     ⟪x 2, x 4 - x 1⟫ ⟪x 3, x 4 - x 1⟫ ⟪x 6, x 4 - x 1⟫ ⟪x 4, x 4 - x 1⟫
@@ -559,7 +559,7 @@ private theorem seg14_cellII_facings (N : NF29 x) (hC : CellII N) :
   rcases ht with rfl | rfl | rfl
   · rw [stageG_fval, stageG_fval]
     have := slk_C_41 N
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD hg4]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith only [mul_pos hD hg4, hD, hg4, this]⟩
   · rw [stageG_fval, stageG_fval]
     have := slk_D_41 N
     exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD (sub_pos.2 hda)]⟩
@@ -604,7 +604,7 @@ theorem cellII_leaf (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
     intro h0
     have := inner_V N 5
     rw [h0, inner_zero_right, linFace_F] at this
-    nlinarith [stageG_D2pos N]
+    nlinarith only [stageG_D2pos N, this, hr]
   have hUX : 0 ≤ ⟪x 3 - x 6, x 4 - x 1⟫ :=
     sign13 (x 3 - x 6) (x 4 - x 6) (x 5 - x 6) (x 4 - x 1) N.t (S N) (stageG_X_eq N) N.ht.le ht1 hS
       hOB.1 hOB.2.1

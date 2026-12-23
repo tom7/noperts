@@ -87,7 +87,8 @@ private lemma lit_G_seg (hD : F.S.tp * F.S.km < F.S.hp * (1 - F.S.sm)) :
     mul_neg_of_pos_of_neg (by linarith) (by linarith)
   by_contra hc
   push Not at hc
-  linarith [mul_nonneg F.S.km_pos.le (show 0 ≤ FF.f 6 (x 0) - FF.f 6 (x 5) by linarith)]
+  linarith only [mul_nonneg F.S.km_pos.le (show 0 ≤ FF.f 6 (x 0) - FF.f 6 (x 5) by linarith),
+    hc, key, h5]
 
 /-- The coordinate form of the line view `qL = (1 - sm, 0, km)` against a facet. -/
 private lemma facet_val_L (t : Fin 8) :
@@ -173,8 +174,9 @@ private lemma lcg_E : 0 < ⟪FF.N 4, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩�
       positivity)
   by_contra hc
   push Not at hc
-  linarith [mul_nonneg F.S.hp_pos.le (show 0 ≤ -((1 - F.S.sm) * (0 - FF.f 4 (x 5)) +
-    F.S.km * ⟪FF.N 4, F.e⟫) by linarith)]
+  linarith only [mul_nonneg F.S.hp_pos.le (show 0 ≤ -((1 - F.S.sm) * (0 - FF.f 4 (x 5)) +
+    F.S.km * ⟪FF.N 4, F.e⟫) by linarith),
+    key, h5, hc]
 
 /-- Line view `L_CG`, facet F is above exactly under `D1 > 0` (together with the roofs). -/
 private lemma lcg_F (hD : F.S.hp * (1 - F.S.sm) < F.S.tp * F.S.km) :
@@ -458,13 +460,13 @@ private theorem isRupert_IMA_pos (hx : Function.Injective x) (hR : RealizesFaces
     · rw [hc]
       refine F.robUni_of_dep _ _ (robUni5_b ?_ ?_ ?_ ?_)
       · show F.dep _ (h20s_LCG.c 3) < F.dep _ (h20s_LCG.c 4)
-        rw [e3, e4, dsc, dsc]; nlinarith
+        rw [e3, e4, dsc, dsc]; nlinarith only [o1, hneg]
       · show F.dep _ (h20s_LCG.c 2) < F.dep _ (h20s_LCG.c 3)
-        rw [e2, e3, dsc, dsc]; nlinarith
+        rw [e2, e3, dsc, dsc]; nlinarith only [o2, hneg]
       · show F.dep _ (h20s_LCG.c 0) < F.dep _ (h20s_LCG.c 2)
-        rw [e0, e2, dsc, dsc]; nlinarith
+        rw [e0, e2, dsc, dsc]; nlinarith only [o3, hneg]
       · show F.dep _ (h20s_LCG.c 1) < F.dep _ (h20s_LCG.c 0)
-        rw [e1, e0, dsc, dsc]; nlinarith
+        rw [e1, e0, dsc, dsc]; nlinarith only [o4, hneg]
   · refine h20s_I_LCG FF hx ?_ ?_ ?_ ?_ ?_ ?_ ?_
     · rw [hc, sc]; exact mul_neg_of_pos_of_neg hpos lA
     · rw [hc, sc]; exact mul_pos hpos lB
@@ -475,13 +477,13 @@ private theorem isRupert_IMA_pos (hx : Function.Injective x) (hR : RealizesFaces
     · rw [hc]
       refine F.robUni_of_dep _ _ (robUni5_a ?_ ?_ ?_ ?_)
       · show F.dep _ (h20s_LCG.c 4) < F.dep _ (h20s_LCG.c 3)
-        rw [e4, e3, dsc, dsc]; nlinarith
+        rw [e4, e3, dsc, dsc]; nlinarith only [o1, hpos]
       · show F.dep _ (h20s_LCG.c 3) < F.dep _ (h20s_LCG.c 2)
-        rw [e3, e2, dsc, dsc]; nlinarith
+        rw [e3, e2, dsc, dsc]; nlinarith only [o2, hpos]
       · show F.dep _ (h20s_LCG.c 2) < F.dep _ (h20s_LCG.c 0)
-        rw [e2, e0, dsc, dsc]; nlinarith
+        rw [e2, e0, dsc, dsc]; nlinarith only [o3, hpos]
       · show F.dep _ (h20s_LCG.c 0) < F.dep _ (h20s_LCG.c 1)
-        rw [e0, e1, dsc, dsc]; nlinarith
+        rw [e0, e1, dsc, dsc]; nlinarith only [o4, hpos]
 
 end Frame20
 end Minimality.CaseC20
@@ -559,7 +561,7 @@ private theorem isRupert_IMA_neg (hx : Function.Injective x) (hR : RealizesFaces
     have e2 : h20s_s05.c (2 : ZMod 4) = 6 := rfl
     have e3 : h20s_s05.c (3 : ZMod 4) = 2 := rfl
     simp only [e0, e1, e2, e3, dep_0, dep_1, dep_2, dep_6] at a1 a2 a3 a4
-    exact F.s05_no_low_d0 hO hD (by linarith) (by linarith)
+    exact F.s05_no_low_d0 hO hD (by linarith only [a1, a3]) (by linarith only [a1, a3])
   · rintro ⟨a1, a2, a3, a4⟩
     have e0 : h20s_s05.c (0 : ZMod 4) = 0 := rfl
     have e1 : h20s_s05.c (1 : ZMod 4) = 1 := rfl

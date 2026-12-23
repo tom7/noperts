@@ -10,6 +10,8 @@ public import Minimality.Type21SAT.TopB
 # `Minimality.H21.SAT.CoreUnsatB` from the kernel-checked LRAT proof
 -/
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H21.SAT.shape
 namespace Minimality.H21.SAT
 
 /-- **Core B is unsatisfiable**, from the kernel-checked LRAT certificate. -/

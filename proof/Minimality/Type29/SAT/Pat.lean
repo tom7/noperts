@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Tactic
+public import MathlibSubset
 public import Minimality.Type29SAT.Ent2
 
 @[expose] public section

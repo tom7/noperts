@@ -56,10 +56,12 @@ theorem se_pure {g i j k X Y p q r w d e f : ℝ} (hw : 0 < w) (hp : 0 < p) (hq0
   have hid : r * (p * (g + i - w * (X + i)) + (r - 1) * (X + i + k - j)) =
       p * (g + i - w * (X + i)) + (r - 1) * (p * (g + i - w * (X + i)) + r * (X + i + k - j)) := by ring
   have hz1 : p * (g + i - w * (X + i)) = 0 := by
-    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ r - 1) hP1, mul_nonpos_of_nonneg_of_nonpos (by linarith : (0:ℝ) ≤ r) hcon]
+    linarith only [mul_nonneg (by linarith : (0:ℝ) ≤ r - 1) hP1,
+      mul_nonpos_of_nonneg_of_nonpos (by linarith : (0:ℝ) ≤ r) hcon, hr, hpD, hP1, hcon]
   have hz2 : p * (g + i - w * (X + i)) + r * (X + i + k - j) = 0 := by
     have : (r - 1) * (p * (g + i - w * (X + i)) + r * (X + i + k - j)) ≤ 0 := by
-      nlinarith [mul_nonpos_of_nonneg_of_nonpos (by linarith : (0:ℝ) ≤ r) hcon]
+      linarith only [mul_nonpos_of_nonneg_of_nonpos (by linarith : (0:ℝ) ≤ r) hcon, hr, hpD,
+        hcon]
     have h0 : (r - 1) * (p * (g + i - w * (X + i)) + r * (X + i + k - j)) = 0 :=
       le_antisymm this (mul_nonneg (by linarith) hP1)
     rcases mul_eq_zero.1 h0 with h | h
@@ -94,12 +96,12 @@ theorem se_pure {g i j k X Y p q r w d e f : ℝ} (hw : 0 < w) (hp : 0 < p) (hq0
     have : p * (f * (w * Y - j)) ≤ 0 := by
       have e : p * (f * (w * Y - j)) = p * (d - 1) * g - p * f * j - w * p * (d - 1) * j + w * p * f * Y := by
         rw [hgj]; ring
-      nlinarith [hRN]
+      linarith only [hRN, e]
     have h2 : f * (w * Y - j) ≤ 0 := by
       by_contra hn; push Not at hn
-      nlinarith [mul_pos hp hn]
+      linarith only [mul_pos hp hn, this, hp, hn]
     by_contra hn; push Not at hn
-    nlinarith [mul_pos hf (sub_pos.2 hn)]
+    linarith only [mul_pos hf (sub_pos.2 hn), h2, hf, hn]
   have : g * Y ≤ j ^ 2 := by
     calc g * Y = j * (w * Y) := by rw [hgj]; ring
       _ ≤ j * j := mul_le_mul_of_nonneg_left hwY hj
@@ -230,8 +232,9 @@ theorem jge_of_a_lt_one_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x 
   have hi := gI_nn hO1
   have hX := gX_pos F
   rw [hME'] at hME
-  nlinarith [mul_pos (sub_pos.2 ha) (show 0 < gG x + gI x by linarith),
-    mul_pos hb (show 0 < gX x + gI x by linarith), mul_nonneg hc.le hjk]
+  linarith only [mul_pos (sub_pos.2 ha) (show 0 < gG x + gI x by linarith),
+    mul_pos hb (show 0 < gX x + gI x by linarith), mul_nonneg hc.le hjk, hg, hi, hME, ha, hb,
+    hX, hc, hjk]
 
 -- from A36b.redD_split
 private theorem redD_split_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)

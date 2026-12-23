@@ -26,17 +26,17 @@ private theorem no_h5_lt_h3_of_fr {a b c d e f s t r o5 h3 h4 h5 mu : ℝ}
     (hL : h3 - 1 = s * (h4 - 1) + t * (h5 - 1)) :
     ¬ (h5 < 1 ∧ h5 < h3) := by
   rintro ⟨h51, h53⟩
-  have k1 : s * (1 - h4) < (1 - t) * (1 - h5) := by nlinarith
-  have k2 : (1 - t) * f ≤ s * c := by nlinarith
+  have k1 : s * (1 - h4) < (1 - t) * (1 - h5) := by linarith only [hL, h53]
+  have k2 : (1 - t) * f ≤ s * c := by linarith only [hr, hfr]
   have k3 : s * f * (1 - h4) < (1 - t) * f * (1 - h5) := by
-    nlinarith [mul_lt_mul_of_pos_right k1 hf]
+    linarith only [mul_lt_mul_of_pos_right k1 hf, k1, hf]
   have k4 : (1 - t) * f * (1 - h5) ≤ s * c * (1 - h5) :=
     mul_le_mul_of_nonneg_right k2 (by linarith)
   have hX : 0 < f * (1 - h4) - c * (1 - h5) := by
     have : f * (1 - h4) - c * (1 - h5) = f * (o5 * c - (a + b - 1)) := by
       rw [hh4, hh5]; linear_combination c * he5
     rw [this]; exact mul_pos hf (by linarith)
-  nlinarith [mul_pos hs hX]
+  linarith only [mul_pos hs hX, k3, k4, hs, hX]
 
 /-- Instantiation at the tree's heights. -/
 private theorem no_h5_lt_h3_at {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
@@ -98,33 +98,34 @@ private theorem boxL1b_fail_false {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   -- Step 1: `h4 < 1`
   have h4lt : h012 x 4 < 1 := by
     by_cases hab : Yf x 4 0 + Yf x 4 1 ≤ 1
-    · have hle : h012 x 4 ≤ 1 := by rw [hh4]; nlinarith [mul_nonneg hmu_nn hpc.le]
+    · have hle : h012 x 4 ≤ 1 := by rw [hh4]; linarith only [mul_nonneg hmu_nn hpc.le, hab, hmu_nn, hpc]
       refine lt_of_le_of_ne hle (fun heq => hnT ?_)
       rw [lc012Tie_iff x F]
       exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨4, by simp, 2, by simp, by decide, by rw [heq, h2]⟩))))
     · have hpq1 : Yf x 3 0 + Yf x 3 1 ≤ 1 := by
         by_contra hh
         exact hnot ⟨by linarith, by linarith⟩
-      have hh3le : h012 x 3 ≤ 1 := by rw [hh3]; nlinarith [mul_nonneg hmu_nn hpr.le]
+      have hh3le : h012 x 3 ≤ 1 := by rw [hh3]; linarith only [mul_nonneg hmu_nn hpr.le, hpq1, hmu_nn, hpr]
       have hid := (a341_id_h34 F ht hx3).2
       by_contra hge
       push Not at hge
       have e : Yf x 4 2 * (h012 x 3 - 1) - Yf x 3 2 * (h012 x 4 - 1) =
           Yf x 4 2 * (Yf x 3 0 + Yf x 3 1 - 1) - Yf x 3 2 * (Yf x 4 0 + Yf x 4 1 - 1) := by
         rw [hh3, hh4]; ring
-      nlinarith [mul_nonneg hpr.le (sub_nonneg.mpr hge), mul_nonneg hpc.le (sub_nonneg.mpr hh3le)]
+      linarith only [mul_nonneg hpr.le (sub_nonneg.mpr hge),
+        mul_nonneg hpc.le (sub_nonneg.mpr hh3le), hid, e, hpr, hge, hpc, hh3le]
   have hr1 : h012 x 3 < h012 x 6 → 1 < Yf x 3 2 := by
     intro h
     rw [hh3, h6] at h
     by_contra hr
     push Not at hr
-    nlinarith [mul_nonneg hmu_nn (sub_nonneg.mpr hr)]
+    linarith only [mul_nonneg hmu_nn (sub_nonneg.mpr hr), hpp, hpq, h, hmu_nn, hr]
   have hc1 : h012 x 4 < h012 x 6 → 1 < Yf x 4 2 := by
     intro h
     rw [hh4, h6] at h
     by_contra hc
     push Not at hc
-    nlinarith [mul_nonneg hmu_nn (sub_nonneg.mpr hc)]
+    linarith only [mul_nonneg hmu_nn (sub_nonneg.mpr hc), hpa, hpb, h, hmu_nn, hc]
   have hN8 : ∀ h : h012 x 3 < h012 x 6 ∧ h012 x 4 < h012 x 6, ⟪F.N 8, V012 x⟫ < 0 := fun h =>
     a348_n8_neg F hO hC hL1 (hr1 h.1) (hc1 h.2)
   have hk := no_h5_lt_h3_at F hMne hx3 hch hfr

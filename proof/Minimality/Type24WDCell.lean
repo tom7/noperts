@@ -214,9 +214,9 @@ theorem hidden_of_three_facets {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {w
   have hp1m : x p1 ∈ ({x p0, x p1, x p2} : Finset ℝ³) := by simp
   have hp2m : x p2 ∈ ({x p0, x p1, x p2} : Finset ℝ³) := by simp
   rcases lt_or_gt_of_ne hne with hneg | hpos
-  · have h01 : Split.det3 e0 e1 w < 0 := by nlinarith
-    have h12 : Split.det3 e1 e2 w < 0 := by rw [heq12] at hd12; nlinarith
-    have h20 : Split.det3 e2 e0 w < 0 := by rw [heq20] at hd20; nlinarith
+  · have h01 : Split.det3 e0 e1 w < 0 := by nlinarith only [hd01, ht0, hneg, hlt_t0]
+    have h12 : Split.det3 e1 e2 w < 0 := by rw [heq12] at hd12; nlinarith only [hd12, ht1, hneg, hlt_t1]
+    have h20 : Split.det3 e2 e0 w < 0 := by rw [heq20] at hd20; nlinarith only [hd20, ht2, hneg, hlt_t2]
     refine ⟨x p0, hp0m, x p2, hp2m, x p1, hp1m, ?_, ?_, ?_, ?_⟩
     · have : Split.det3 (x p2 - x p0) (x p1 - x p0) w = -(Split.det3 (x p1 - x p0) (x p2 - x p0) w) := by
         simp only [Split.det3, PiLp.sub_apply]; ring
@@ -230,9 +230,9 @@ theorem hidden_of_three_facets {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {w
     · have : Split.det3 (x p0 - x p1) (x v - x p1) w = -(Split.det3 e0 e1 w) := by
         dsimp only [e0, e1]; simp only [Split.det3, PiLp.sub_apply]; ring
       linarith
-  · have h01 : 0 < Split.det3 e0 e1 w := by nlinarith
-    have h12 : 0 < Split.det3 e1 e2 w := by rw [heq12] at hd12; nlinarith
-    have h20 : 0 < Split.det3 e2 e0 w := by rw [heq20] at hd20; nlinarith
+  · have h01 : 0 < Split.det3 e0 e1 w := by nlinarith only [hd01, ht0, hpos, hlt_t0]
+    have h12 : 0 < Split.det3 e1 e2 w := by rw [heq12] at hd12; nlinarith only [hd12, ht1, hpos, hlt_t1]
+    have h20 : 0 < Split.det3 e2 e0 w := by rw [heq20] at hd20; nlinarith only [hd20, ht2, hpos, hlt_t2]
     refine ⟨x p0, hp0m, x p1, hp1m, x p2, hp2m, by linarith, ?_, ?_, ?_⟩
     · have : Split.det3 (x p1 - x p0) (x v - x p0) w = Split.det3 e0 e1 w := by
         dsimp only [e0, e1]; simp only [Split.det3, PiLp.sub_apply]; ring

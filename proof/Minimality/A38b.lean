@@ -85,7 +85,8 @@ theorem c_gt_one_b2neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomai
     have hE : 0 < ⟪F.N 8, x 2 - x 0⟫ := by
       by_contra hn
       push Not at hn
-      nlinarith [mul_nonneg hf.le h8, mul_nonneg_of_nonpos_of_nonpos hlam.le hn]
+      linarith only [mul_nonneg hf.le h8, mul_nonneg_of_nonpos_of_nonpos hlam.le hn, h8N, hD, hf,
+        h8, hlam, hn]
     have hr' : 1 < oblX6 x 3 := by rw [← (yf_obl F 3).2.2]; exact hr
     have := Edge02.e02_c_gt_one F hr' hE.le
     rwa [(yf_obl F 4).2.2]
@@ -163,7 +164,7 @@ theorem exists_tiltB {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain 
     have h2B := (tB_facts F hO).1
     have h2A : 0 < ⟪F.N 2, x 0 - x 1⟫ := by
       have := mA2 F; rw [inner_neg_right] at this; linarith
-    nlinarith [mul_pos h0 h2A]
+    linarith only [mul_pos h0 h2A, h2B, h0, h2A]
   · rw [inner_add_right, real_inner_smul_right]; linarith
   · have hBw := rn7_B F hRN
     have e : ⟪x 2 - x 0, (x 2 - x 1) + h • (x 0 - x 1)⟫ = A025 x * (1 - h * omega3 x) := by
@@ -215,7 +216,7 @@ theorem b2_lex_gen {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
       have h64 : 0 ≤ ⟪F.N 8, Wn x⟫ → LL x (Wn x) (x 2 - x 1) (x 6 - x 1) 6 4 := by
         intro h8
         have hc := c_gt_one_b2neg hCR hr hb2l h8
-        exact ll_of_lt (by nlinarith [mul_pos (add_pos ha4 hb4) hP, mul_pos (sub_pos.2 hc) (hP.trans hS)])
+        exact ll_of_lt (by linarith only [mul_pos (add_pos ha4 hb4) hP, mul_pos (sub_pos.2 hc) (hP.trans hS), zr6, zr4, ha4, hb4, hP, hc, hS])
       exact cl3d_inc' F (Wn x) (x 2 - x 1) hb hB2 (lp_neg (n3W_neg F hO hb2l)) (ll_of_eq_lt z02 hB02)
         (ll_of_lt hR) (ll_of_lt z63) h64 (h5.imp ll_of_lt (fun h => ⟨ll_of_lt h, ll_of_lt z05⟩))
   · have n3z := n3W_zero F hb2e
@@ -225,7 +226,7 @@ theorem b2_lex_gen {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
       have h04 : ⟪x 0, Wn x⟫ < ⟪x 4, Wn x⟫ := by
         have : 0 < (Yf x 4 0 + Yf x 4 1 + Yf x 4 2 - 1) * P17 x := mul_pos hsum hP
         rw [hS] at zr4
-        nlinarith
+        linarith only [zr4, this]
       exact cl3u_dec_dn F (Wn x) dd hb hd2 (lp_tie n3z hd3) (ll_of_eq_lt hR hdd62) h20 (ll_of_lt h04)
     · obtain ⟨d, hd2', hd3', hd02⟩ := exists_tiltB hCR hRN hk3
       exact cl3u_inc F (Wn x) d hb hd2' (lp_tie n3z hd3') (ll_of_eq_lt z02 hd02) (ll_of_lt hR)
@@ -261,7 +262,7 @@ theorem b2_lt_EE_a38b {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain
   have hf := yf52_pos' F
   have hA' : 0 < A025 x := by unfold A025; exact hA
   rw [b2_formula F, inner_EE, rn7_B F hRN]
-  nlinarith [mul_pos hA' hd, mul_lt_mul_of_pos_left hdel hf]
+  linarith only [mul_pos hA' hd, mul_lt_mul_of_pos_left hdel hf, hA', hd, hdel, hf]
 
 /-! ## B. the decisive `04` view -/
 
@@ -290,14 +291,17 @@ theorem crown_rows {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
   rw [h012_eq F hM, mu_eq_rho F hO] at h4
   have hc : 0 < Yf x 4 2 := (yf_pos' F 4 (by decide)).2.2
   have hge : omega3 x * (Yf x 3 0 + Yf x 3 1 - 1) ≤ Yf x 3 2 := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hq) (by linarith : (0 : ℝ) ≤ 1 + omega3 x)]
+    linarith only [mul_nonneg (sub_nonneg.2 hq) (by linarith : (0 : ℝ) ≤ 1 + omega3 x), hw,
+      hwp, hq]
   have hw1 : omega3 x * rho17 x ≤ 1 := by
     by_contra hn; push Not at hn
     have hpos : 0 < Yf x 3 0 + Yf x 3 1 - 1 := by linarith
-    nlinarith [mul_le_mul_of_nonneg_right hge hρ0, mul_lt_mul_of_pos_right hn hpos]
+    linarith only [mul_le_mul_of_nonneg_right hge hρ0, mul_lt_mul_of_pos_right hn hpos, hρr, hge,
+      hρ0, hn, hpos]
   refine ⟨hρ0, hw1, by linarith, ?_⟩
   have h1 : Yf x 4 0 + Yf x 4 1 - 1 < Yf x 4 2 * rho17 x := by linarith
-  nlinarith [mul_lt_mul_of_pos_left h1 hw, mul_le_mul_of_nonneg_left hw1 hc.le]
+  linarith only [mul_lt_mul_of_pos_left h1 hw, mul_le_mul_of_nonneg_left hw1 hc.le, h1, hw, hw1,
+    hc]
 
 theorem mN0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 0, x 4 - x 0⟫ < 0 := by
   rw [F.inner_sub, F.zero 0 0 (by decide)]; linarith [F.neg 0 4 (by decide)]
@@ -369,7 +373,7 @@ theorem mN7 {F : S0xFac 9 s0x_S24 x}
   rw [e]
   obtain ⟨a0, a1, a2⟩ := yf_obl F 4
   rw [← a0, ← a1, ← a2]
-  exact mul_pos (neg_pos.2 hk7) (by nlinarith)
+  exact mul_pos (neg_pos.2 hk7) (by nlinarith only [hcw, hb, hwp])
 
 /-- the nine facet inputs of the rim `0625` at `(M, A, e)` and the generic closer. -/
 theorem rimM_close (F : S0xFac 9 s0x_S24 x) (ha : 1 < Yf x 4 0) (h6 : 0 < ⟪F.N 6, x 4 - x 0⟫)
@@ -411,31 +415,32 @@ theorem pure_2b (w g G01 G02 G11 G12 G22 a b c d e f m : ℝ) (hw : 0 < w)
     (hd : d ≤ 1) (ha : 1 < a) (hb : 0 < b) (hf : 0 < f)
     (hm : f * m = d + e - 1) (hwm : 1 < w * m) (hcw : w * (a + b - 1) < c) :
     0 < (a - 1) * (G02 - g) + b * (G12 - G01) + c * (G22 - G02) := by
-  have hgQ : w * G11 + G01 ≤ g := by nlinarith [mul_nonneg hw.le (neg_nonneg.2 h01)]
+  have hgQ : w * G11 + G01 ≤ g := by linarith only [mul_nonneg hw.le (neg_nonneg.2 h01), hg, hw, h01]
   have hgw : 0 ≤ g + w * G02 := by
-    nlinarith [mul_nonneg (mul_nonneg hw.le hw.le) (neg_nonneg.2 h12)]
+    linarith only [mul_nonneg (mul_nonneg hw.le hw.le) (neg_nonneg.2 h12), hjk, hgQ, hw, h12]
   have hm0 : 0 < m := by
     by_contra hn; push Not at hn
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hw.le hn]
-  have hik : 0 ≤ -G01 + w * (-G12) := by nlinarith [mul_nonneg hw.le (neg_nonneg.2 h12)]
+    linarith only [mul_nonpos_of_nonneg_of_nonpos hw.le hn, hwm, hw, hn]
+  have hik : 0 ≤ -G01 + w * (-G12) := by linarith only [mul_nonneg hw.le (neg_nonneg.2 h12), h01, hw, h12]
   have hef : f * m ≤ e := by linarith
   have h1 : f * m * (-G01 + w * (-G12)) ≤ e * (-G01 + w * (-G12)) := mul_le_mul_of_nonneg_right hef hik
   have h2 : f * (G02 + w * G22) ≥ f * m * (-G01 + w * (-G12)) := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hd) hgw]
+    linarith only [mul_nonneg (sub_nonneg.2 hd) hgw, hNP, h1, hd, hgw]
   have h3 : G02 + w * G22 ≥ m * (-G01 + w * (-G12)) := by
     by_contra hn; push Not at hn
-    nlinarith [mul_lt_mul_of_pos_left hn hf]
+    linarith only [mul_lt_mul_of_pos_left hn hf, h2, hn, hf]
   have h4 : m * (-G01 + w * (-G12)) ≥ -G12 := by
-    nlinarith [mul_nonneg hm0.le (neg_nonneg.2 h01), mul_nonneg (neg_nonneg.2 h12) (sub_nonneg.2 hwm.le),
-      mul_nonneg hw.le (neg_nonneg.2 h12), mul_nonneg (mul_nonneg hw.le (neg_nonneg.2 h12)) (sub_nonneg.2 hwm.le)]
+    linarith only [mul_nonneg hm0.le (neg_nonneg.2 h01),
+      mul_nonneg (neg_nonneg.2 h12) (sub_nonneg.2 hwm.le), mul_nonneg hw.le (neg_nonneg.2 h12),
+      mul_nonneg (mul_nonneg hw.le (neg_nonneg.2 h12)) (sub_nonneg.2 hwm.le), hm0, h01, h12, hwm]
   have hk : w * G22 ≥ -G12 := by linarith
   have h5 : (a - 1) * (g - G02) ≤ (a - 1) * (w * (G22 - G02)) :=
     mul_le_mul_of_nonneg_left hcap (by linarith)
   have hY2 : 0 < G22 - G02 := by linarith
   have h6 : w * b * (G22 - G02) < (c - w * (a - 1)) * (G22 - G02) :=
     mul_lt_mul_of_pos_right (by linarith) hY2
-  nlinarith [mul_nonneg hb.le (sub_nonneg.2 hk), mul_nonneg hb.le (neg_nonneg.2 h01),
-    mul_nonneg (mul_nonneg hb.le hw.le) (neg_nonneg.2 h02)]
+  linarith only [mul_nonneg hb.le (sub_nonneg.2 hk), mul_nonneg hb.le (neg_nonneg.2 h01),
+    mul_nonneg (mul_nonneg hb.le hw.le) (neg_nonneg.2 h02), h5, h6, hb, hk, h01, hw, h02]
 
 theorem cz_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : G13Corner3Proof.RN7 x F) (hr : 1 < Yf x 3 2) (hd : Yf x 5 0 ≤ 1) (ha : 1 < Yf x 4 0)
@@ -452,7 +457,7 @@ theorem cz_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hjk : omega3 x * (-Gm x 0 2 - omega3 x * Gm x 1 2) ≤ omega3 x * Gm x 1 1 + Gm x 0 1 := by
     have e : -Gm x 0 2 - omega3 x * Gm x 1 2 = rho17 x * (omega3 x * Gm x 1 1 + Gm x 0 1) := by
       rw [hρ]; field_simp; ring
-    rw [e]; nlinarith [mul_le_mul_of_nonneg_right hw1 hQ.le]
+    rw [e]; linarith only [mul_le_mul_of_nonneg_right hw1 hQ.le, hw1, hQ]
   have hm := yf52_mul_o5 F
   have hwm : 1 < omega3 x * o5_of x := by
     rw [o5_eq_omega5 F]; exact ChainTails3.omega35_gt_one (ChainTails3.cbarIn_of_coreRestDomain hCR)
@@ -509,7 +514,7 @@ theorem close_N {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s
   have hE7 : 0 < ⟪F.N 7, x 2 - x 0⟫ := by
     rw [F.inner_sub, F.zero 7 2 (by decide)]; linarith [F.neg 7 0 (by decide)]
   have h7N : 0 < ⟪F.N 7, x 5 - x 0⟫ := by
-    rw [hD7]; nlinarith [mul_pos hf hW7, mul_pos (div_pos hb2 hAB) hE7]
+    rw [hD7]; linarith only [mul_pos hf hW7, mul_pos (div_pos hb2 hAB) hE7, hf, hW7, hb2, hAB, hE7]
   have h5 := (n5_F5_neg_iff F).2 hd
   have hb63 := b63 hCR hRN hr
   have hz62 := z62_N hCR hRN hr hb2
@@ -517,7 +522,8 @@ theorem close_N {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s
   have b3e := b3_eq hM
   have ll35 : ⟪x 3, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫ := by
     have : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫ := by
-      nlinarith [mul_nonneg hs.le (neg_nonneg.2 hb4), mul_pos (sub_pos.2 ht1) hb5]
+      linarith only [mul_nonneg hs.le (neg_nonneg.2 hb4), mul_pos (sub_pos.2 ht1) hb5, b3e, hs,
+        hb4, ht1, hb5]
     simp only [inner_sub_left] at this; linarith
   have ll63 : ⟪x 6, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫ := by
     simp only [inner_sub_left] at hb63; linarith
@@ -535,7 +541,8 @@ theorem close_N {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s
       linarith
     have ll43 : ⟪x 4, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫ := by
       have : ⟪x 4 - x 0, x 5 - x 0⟫ < ⟪x 3 - x 0, x 5 - x 0⟫ := by
-        nlinarith [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 hb4), mul_pos ht hb5]
+        linarith only [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 hb4), mul_pos ht hb5, b3e, hs1,
+          hb4, ht, hb5]
       simp only [inner_sub_left] at this; linarith
     refine gen_closer F mmLong (by norm_num) mmLong_inj _ _ mmLong_cyc (x 5 - x 0) (-(x 0 - x 1))
       (x 6 - x 1) ?_ ?_ [(2, 1), (3, 2), (4, 0)] ?_ (by decide)
@@ -597,10 +604,10 @@ theorem tLt1Closed : A38.TLt1Closed := by
     have hMW' : ⟪x 4 - x 0, Wn x⟫ ≤ 0 := by rw [inner_sub_left]; linarith
     have hle : ⟪x 4 - x 0, x 5 - x 0⟫ ≤
         ⟪x 5 - x 0, x 2 - x 0⟫ / (A025 x + B025 x) * ⟪x 4 - x 0, x 2 - x 0⟫ := by
-      rw [hdec]; nlinarith [mul_nonpos_of_nonneg_of_nonpos hf.le hMW']
+      rw [hdec]; linarith only [mul_nonpos_of_nonneg_of_nonpos hf.le hMW', hf, hMW']
     have hME : ⟪x 4 - x 0, x 5 - x 0⟫ < ⟪x 4 - x 0, x 2 - x 0⟫ := by
       by_contra hn; push Not at hn
-      nlinarith [mul_le_mul_of_nonneg_left hn hlam0.le]
+      nlinarith only [mul_le_mul_of_nonneg_left hn hlam0.le, hle, hn, hlam0, hlam1, hb4]
     have h05 : ⟪x 0, x 4 - x 0⟫ < ⟪x 5, x 4 - x 0⟫ := by
       have := real_inner_comm (x 4 - x 0) (x 5 - x 0)
       rw [inner_sub_left] at this; linarith

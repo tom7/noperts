@@ -87,10 +87,8 @@ theorem j64g_f5 (F : S0xFac 9 s0x_S24 x) (ha4 : 1 ≤ oblX0 x 4) (ha5 : 1 ≤ ob
   have P := F.neg 5 0 (by decide)
   rw [e, v4, v5]
   rcases hw with h | h
-  · nlinarith [mul_pos (mul_pos hs0 (by linarith : (0 : ℝ) < oblX0 x 4 - 1)) (by linarith : (0 : ℝ) < -F.f 5 (x 0)),
-      mul_nonneg (mul_nonneg ht0.le (by linarith : (0 : ℝ) ≤ oblX0 x 5 - 1)) (by linarith : (0 : ℝ) ≤ -F.f 5 (x 0))]
-  · nlinarith [mul_pos (mul_pos ht0 (by linarith : (0 : ℝ) < oblX0 x 5 - 1)) (by linarith : (0 : ℝ) < -F.f 5 (x 0)),
-      mul_nonneg (mul_nonneg hs0.le (by linarith : (0 : ℝ) ≤ oblX0 x 4 - 1)) (by linarith : (0 : ℝ) ≤ -F.f 5 (x 0))]
+  · linarith only [mul_pos (mul_pos hs0 (by linarith : (0 : ℝ) < oblX0 x 4 - 1)) (by linarith : (0 : ℝ) < -F.f 5 (x 0)), mul_nonneg (mul_nonneg ht0.le (by linarith : (0 : ℝ) ≤ oblX0 x 5 - 1)) (by linarith : (0 : ℝ) ≤ -F.f 5 (x 0)), h, P, hs0, ht0, ha5]
+  · linarith only [mul_pos (mul_pos ht0 (by linarith : (0 : ℝ) < oblX0 x 5 - 1)) (by linarith : (0 : ℝ) < -F.f 5 (x 0)), mul_nonneg (mul_nonneg hs0.le (by linarith : (0 : ℝ) ≤ oblX0 x 4 - 1)) (by linarith : (0 : ℝ) ≤ -F.f 5 (x 0)), h, P, ht0, hs0, ha4]
 
 /-- `x 6 - x 4 ⊥ x 0 - x 3` on the `64` tie (`x 3 - x 0 = s e4 + t e5`). -/
 theorem j64g_63 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) :
@@ -157,8 +155,10 @@ theorem j64g_p (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
   have hA : 0 < ⟪x 0 - x 4, x 0 - x 4⟫ := real_inner_self_pos.mpr (ViewGen.sub_ne_zero_of_ne F (by decide))
   have P0 := F.neg 8 0 (by decide); have P2 := F.neg 8 2 (by decide)
   by_contra hc; push Not at hc
-  nlinarith [mul_pos hA (by linarith : (0 : ℝ) < -F.f 8 (x 2)), mul_nonneg (by linarith : (0 : ℝ) ≤ -⟪x 2 - x 4, x 0 - x 4⟫)
-    (by linarith : (0 : ℝ) ≤ -F.f 8 (x 0))]
+  linarith only [mul_pos hA (by linarith : (0 : ℝ) < -F.f 8 (x 2)),
+    mul_nonneg (by linarith : (0 : ℝ) ≤ -⟪x 2 - x 4, x 0 - x 4⟫)
+    (by linarith : (0 : ℝ) ≤ -F.f 8 (x 0)),
+    P2, hc, e, hA, P0]
 
 /-! ### The views along `u0` -/
 
@@ -233,14 +233,17 @@ private theorem j64g_w25 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     have a1 : ⟪x 0 - x 5, x 0 - x 5⟫ = ⟪x 5 - x 0, x 5 - x 0⟫ := by rw [e05, inner_neg_neg]
     have a2 : ⟪x 0 - x 5, x 0 - x 3⟫ = ⟪x 0, x 0 - x 3⟫ - ⟪x 5, x 0 - x 3⟫ := inner_sub_left _ _ _
     rw [real_inner_comm (x 0 - x 5) (x 0 - x 5)] at a1
-    nlinarith [mul_pos hal p5, mul_nonneg hbe (by linarith : (0 : ℝ) ≤ ⟪x 0, x 0 - x 3⟫ - ⟪x 5, x 0 - x 3⟫)]
+    nlinarith only [mul_pos hal p5,
+      mul_nonneg hbe (by linarith : (0 : ℝ) ≤ ⟪x 0, x 0 - x 3⟫ - ⟪x 5, x 0 - x 3⟫), d50, hal,
+      p5, hbe, a1, a2]
   · rw [j64g_iw25]
     have a1 : ⟪x 5 - x 3, x 0 - x 5⟫ = ⟪x 3, x 5 - x 0⟫ - ⟪x 5, x 5 - x 0⟫ := by
       rw [e05, inner_neg_right, inner_sub_left]; ring
     have a2 : ⟪x 5 - x 3, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫ - ⟪x 3, x 0 - x 3⟫ := inner_sub_left _ _ _
     rw [a1, a2]
-    nlinarith [mul_nonneg hal.le (by linarith : (0 : ℝ) ≤ ⟪x 3, x 5 - x 0⟫ - ⟪x 5, x 5 - x 0⟫),
-      mul_nonneg hbe (by linarith : (0 : ℝ) ≤ ⟪x 5, x 0 - x 3⟫ - ⟪x 3, x 0 - x 3⟫)]
+    linarith only [mul_nonneg hal.le (by linarith : (0 : ℝ) ≤ ⟪x 3, x 5 - x 0⟫ - ⟪x 5, x 5 - x 0⟫),
+      mul_nonneg hbe (by linarith : (0 : ℝ) ≤ ⟪x 5, x 0 - x 3⟫ - ⟪x 3, x 0 - x 3⟫), hv3, hal,
+      hbe, d35]
 
 /-- Facet signs at `w25` from membership (`012 016 046` up, `235` down, `0345` edge-on, `025` and `126` at least
 edge-on, strictly up when `β > 0`). -/
@@ -254,28 +257,24 @@ private theorem j64g_f25 (F : S0xFac 9 s0x_S24 x) (ha4 : 1 ≤ oblX0 x 4) (ha5 :
   have hbe : 0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫ := by rw [inner_sub_left]; linarith
   have f5 := j64g_f5 F ha4 ha5 hw
   have v5 : 0 ≤ ⟪F.N 5, x 0 - x 5⟫ := by
-    rw [F.inner_sub 5 0 5, j64e5_ev5 F 5]; nlinarith [F.neg 5 0 (by decide)]
+    rw [F.inner_sub 5 0 5, j64e5_ev5 F 5]; nlinarith only [F.neg 5 0 (by decide), ha5]
   have u2 : 0 < ⟪F.N 2, x 0 - x 3⟫ := j64g_up F (by decide) (by decide)
   have z2 : ⟪F.N 2, x 0 - x 5⟫ = 0 := j64g_z F (by decide) (by decide)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, fun hb => ⟨?_, ?_⟩⟩ <;> rw [j64g_iw25]
-  · nlinarith [mul_pos hal (j64g_up F (t := 0) (a := 0) (b := 5) (by decide) (by decide)),
-      mul_nonneg hbe (j64g_up F (t := 0) (a := 0) (b := 3) (by decide) (by decide)).le]
-  · nlinarith [mul_pos hal (j64g_up F (t := 1) (a := 0) (b := 5) (by decide) (by decide)),
-      mul_nonneg hbe (j64g_up F (t := 1) (a := 0) (b := 3) (by decide) (by decide)).le]
-  · nlinarith [mul_pos hal (j64g_up F (t := 4) (a := 0) (b := 5) (by decide) (by decide)),
-      mul_nonneg hbe (j64g_up F (t := 4) (a := 0) (b := 3) (by decide) (by decide)).le]
+  · linarith only [mul_pos hal (j64g_up F (t := 0) (a := 0) (b := 5) (by decide) (by decide)), mul_nonneg hbe (j64g_up F (t := 0) (a := 0) (b := 3) (by decide) (by decide)).le, hal, hbe]
+  · linarith only [mul_pos hal (j64g_up F (t := 1) (a := 0) (b := 5) (by decide) (by decide)), mul_nonneg hbe (j64g_up F (t := 1) (a := 0) (b := 3) (by decide) (by decide)).le, hal, hbe]
+  · linarith only [mul_pos hal (j64g_up F (t := 4) (a := 0) (b := 5) (by decide) (by decide)), mul_nonneg hbe (j64g_up F (t := 4) (a := 0) (b := 3) (by decide) (by decide)).le, hal, hbe]
   · rw [j64g_z F (t := 3) (a := 0) (b := 5) (by decide) (by decide),
       j64g_z F (t := 3) (a := 0) (b := 3) (by decide) (by decide)]; ring
-  · nlinarith [mul_pos hal (by linarith [j64g_dn F (t := 6) (a := 0) (b := 5) (by decide) (by decide)] :
-      (0 : ℝ) < -⟪F.N 6, x 0 - x 5⟫),
-      mul_nonneg hbe (by linarith [j64g_dn F (t := 6) (a := 0) (b := 3) (by decide) (by decide)] :
-      (0 : ℝ) ≤ -⟪F.N 6, x 0 - x 3⟫)]
+  · linarith only [mul_pos hal (by linarith [j64g_dn F (t := 6) (a := 0) (b := 5) (by decide) (by decide)] :
+      (0 : ℝ) < -⟪F.N 6, x 0 - x 5⟫), mul_nonneg hbe (by linarith [j64g_dn F (t := 6) (a := 0) (b := 3) (by decide) (by decide)] :
+      (0 : ℝ) ≤ -⟪F.N 6, x 0 - x 3⟫), hal, hbe]
   · rw [z2]; nlinarith [mul_nonneg hbe u2.le]
-  · nlinarith [mul_nonneg hal.le v5, mul_nonneg hbe f5.le]
+  · linarith only [mul_nonneg hal.le v5, mul_nonneg hbe f5.le, hal, v5, hbe, f5]
   · have : 0 < ⟪x 2 - x 5, x 5 - x 0⟫ := by rw [inner_sub_left]; linarith
-    rw [z2]; nlinarith [mul_pos this u2]
+    rw [z2]; linarith only [mul_pos this u2, this, u2]
   · have : 0 < ⟪x 2 - x 5, x 5 - x 0⟫ := by rw [inner_sub_left]; linarith
-    nlinarith [mul_nonneg hal.le v5, mul_pos this f5]
+    linarith only [mul_nonneg hal.le v5, mul_pos this f5, hal, v5, this, f5]
 
 /-- **For `c > 0` the facets `236`, `346` are down along `w25`** (`j64e5_quad`: both down along `x 0 - x 5` when
 `s < 1`, and along `u0` by membership). -/
@@ -290,21 +289,19 @@ private theorem j64g_78 (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4�
   have e05 : x 0 - x 5 = -(x 5 - x 0) := by abel
   have q7 : ⟪F.N 7, x 0 - x 5⟫ < 0 := by
     have : 0 < t * ⟪F.N 7, x 5 - x 0⟫ := by
-      rw [k7]; nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - s) (by linarith [F.neg 7 0 (by decide)] :
-        (0 : ℝ) < -F.f 7 (x 0)), mul_pos hs0 (by linarith [F.neg 7 4 (by decide)] : (0 : ℝ) < -F.f 7 (x 4))]
+      rw [k7]; linarith only [mul_pos (by linarith : (0 : ℝ) < 1 - s) (by linarith [F.neg 7 0 (by decide)] :
+        (0 : ℝ) < -F.f 7 (x 0)), mul_pos hs0 (by linarith [F.neg 7 4 (by decide)] : (0 : ℝ) < -F.f 7 (x 4)), hs1, hs0]
     rw [e05, inner_neg_right]; linarith [pos_of_mul_pos_right this ht0.le]
   have q8 : ⟪F.N 8, x 0 - x 5⟫ < 0 := by
     have : 0 < t * ⟪F.N 8, x 5 - x 0⟫ := by
-      rw [k8]; nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - s) (by linarith [F.neg 8 0 (by decide)] :
-        (0 : ℝ) < -F.f 8 (x 0))]
+      rw [k8]; linarith only [mul_pos (by linarith : (0 : ℝ) < 1 - s) (by linarith [F.neg 8 0 (by decide)] :
+        (0 : ℝ) < -F.f 8 (x 0)), hs1]
     rw [e05, inner_neg_right]; linarith [pos_of_mul_pos_right this ht0.le]
   have d7 := j64g_dn F (t := 7) (a := 0) (b := 3) (by decide) (by decide)
   have d8 := j64g_dn F (t := 8) (a := 0) (b := 3) (by decide) (by decide)
   constructor <;> rw [j64g_iw25]
-  · nlinarith [mul_pos hal (by linarith : (0 : ℝ) < -⟪F.N 7, x 0 - x 5⟫),
-      mul_nonneg hbe (by linarith : (0 : ℝ) ≤ -⟪F.N 7, x 0 - x 3⟫)]
-  · nlinarith [mul_pos hal (by linarith : (0 : ℝ) < -⟪F.N 8, x 0 - x 5⟫),
-      mul_nonneg hbe (by linarith : (0 : ℝ) ≤ -⟪F.N 8, x 0 - x 3⟫)]
+  · linarith only [mul_pos hal (by linarith : (0 : ℝ) < -⟪F.N 7, x 0 - x 5⟫), mul_nonneg hbe (by linarith : (0 : ℝ) ≤ -⟪F.N 7, x 0 - x 3⟫), q7, hal, hbe, d7]
+  · linarith only [mul_pos hal (by linarith : (0 : ℝ) < -⟪F.N 8, x 0 - x 5⟫), mul_nonneg hbe (by linarith : (0 : ℝ) ≤ -⟪F.N 8, x 0 - x 3⟫), q8, hal, hbe, d8]
 
 def rimG3B : ZMod 4 → Fin 7 := ![2, 5, 3, 6]
 def UG3B : Finset (Fin 9) := {0, 1, 2, 3, 4, 5, 8}
@@ -411,7 +408,7 @@ private theorem j64g_w24 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
   have e64 : ⟪x 6 - x 4, x 0 - x 4⟫ = 0 := by
     rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_right, h4, neg_zero]
   have v5 : 0 ≤ ⟪F.N 5, x 0 - x 4⟫ := by
-    rw [F.inner_sub 5 0 4, j64e5_ev5 F 4]; nlinarith [F.neg 5 0 (by decide)]
+    rw [F.inner_sub 5 0 4, j64e5_ev5 F 4]; nlinarith only [F.neg 5 0 (by decide), ha4]
   have hB : 0 < ⟪x 3 - x 4, x 3 - x 4⟫ := real_inner_self_pos.mpr (ViewGen.sub_ne_zero_of_ne F (by decide))
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> rw [j64g_iw24]
   · rw [e30, inner_neg_right]; ring
@@ -419,22 +416,18 @@ private theorem j64g_w24 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
   · have a1 : ⟪x 3 - x 4, x 0 - x 3⟫ = -⟪x 3 - x 4, x 3 - x 4⟫ := by
       rw [show x 0 - x 3 = (x 0 - x 4) - (x 3 - x 4) by abel, inner_sub_right,
         real_inner_comm (x 0 - x 4) (x 3 - x 4), hra]; ring
-    rw [a1, real_inner_comm (x 0 - x 4) (x 3 - x 4), hra]; nlinarith [mul_pos hp hB]
-  · nlinarith [mul_pos hp (j64g_up F (t := 0) (a := 0) (b := 3) (by decide) (by decide)),
-      mul_pos hq (j64g_up F (t := 0) (a := 0) (b := 4) (by decide) (by decide))]
-  · nlinarith [mul_pos hp (j64g_up F (t := 1) (a := 0) (b := 3) (by decide) (by decide)),
-      mul_pos hq (j64g_up F (t := 1) (a := 0) (b := 4) (by decide) (by decide))]
-  · nlinarith [mul_pos hp (j64g_up F (t := 2) (a := 0) (b := 3) (by decide) (by decide)),
-      mul_pos hq (j64g_up F (t := 2) (a := 0) (b := 4) (by decide) (by decide))]
+    rw [a1, real_inner_comm (x 0 - x 4) (x 3 - x 4), hra]; linarith only [mul_pos hp hB, hp, hB]
+  · linarith only [mul_pos hp (j64g_up F (t := 0) (a := 0) (b := 3) (by decide) (by decide)), mul_pos hq (j64g_up F (t := 0) (a := 0) (b := 4) (by decide) (by decide)), hp, hq]
+  · linarith only [mul_pos hp (j64g_up F (t := 1) (a := 0) (b := 3) (by decide) (by decide)), mul_pos hq (j64g_up F (t := 1) (a := 0) (b := 4) (by decide) (by decide)), hp, hq]
+  · linarith only [mul_pos hp (j64g_up F (t := 2) (a := 0) (b := 3) (by decide) (by decide)), mul_pos hq (j64g_up F (t := 2) (a := 0) (b := 4) (by decide) (by decide)), hp, hq]
   · rw [j64g_z F (t := 4) (a := 0) (b := 4) (by decide) (by decide)]
-    nlinarith [mul_pos hp (j64g_up F (t := 4) (a := 0) (b := 3) (by decide) (by decide))]
-  · nlinarith [mul_pos hp (j64g_f5 F ha4 ha5 hw), mul_nonneg hq.le v5]
+    linarith only [mul_pos hp (j64g_up F (t := 4) (a := 0) (b := 3) (by decide) (by decide)), hp]
+  · linarith only [mul_pos hp (j64g_f5 F ha4 ha5 hw), mul_nonneg hq.le v5, hp, ha4, ha5, hq, v5]
   · rw [j64g_z F (t := 3) (a := 0) (b := 3) (by decide) (by decide),
       j64g_z F (t := 3) (a := 0) (b := 4) (by decide) (by decide)]; ring
-  · nlinarith [mul_pos hp (by linarith [j64g_dn F (t := 8) (a := 0) (b := 3) (by decide) (by decide)] :
-      (0 : ℝ) < -⟪F.N 8, x 0 - x 3⟫),
-      mul_pos hq (by linarith [j64g_dn F (t := 8) (a := 0) (b := 4) (by decide) (by decide)] :
-      (0 : ℝ) < -⟪F.N 8, x 0 - x 4⟫)]
+  · linarith only [mul_pos hp (by linarith [j64g_dn F (t := 8) (a := 0) (b := 3) (by decide) (by decide)] :
+      (0 : ℝ) < -⟪F.N 8, x 0 - x 3⟫), mul_pos hq (by linarith [j64g_dn F (t := 8) (a := 0) (b := 4) (by decide) (by decide)] :
+      (0 : ℝ) < -⟪F.N 8, x 0 - x 4⟫), hp, hq]
 
 /-- **`235` at or below level along `w24` (Carbon's identity)**: then `236` is down, `3 < 5` along `w24`, `5 < 0`
 when `235` is strictly down, and `235` is down along `x 4 - x 0` when it is edge-on along `w24`. -/
@@ -457,8 +450,8 @@ private theorem j64g_J4a (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
   have n60 := j64g_dn F (t := 6) (a := 0) (b := 3) (by decide) (by decide)
   have hm : 0 ≤ μ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos (by linarith : (0 : ℝ) < -μ) (by linarith : (0 : ℝ) < -⟪F.N 6, x 0 - x 3⟫),
-      mul_nonneg hs0.le (by linarith : (0 : ℝ) ≤ -⟪F.N 6, w24 x⟫)]
+    linarith only [mul_pos (by linarith : (0 : ℝ) < -μ) (by linarith : (0 : ℝ) < -⟪F.N 6, x 0 - x 3⟫),
+      mul_nonneg hs0.le (by linarith : (0 : ℝ) ≤ -⟪F.N 6, w24 x⟫), hc, n60, d6, hs0, hn6]
   obtain ⟨d35, d50⟩ := j64g_350 F hv3
   have qt : 0 < q * t := mul_pos hq ht0
   refine ⟨?_, ?_, fun h => ?_, fun h => ?_⟩
@@ -466,26 +459,25 @@ private theorem j64g_J4a (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     have a1 := j64g_dn F (t := 7) (a := 5) (b := 3) (by decide) (by decide)
     have a2 := j64g_dn F (t := 7) (a := 0) (b := 3) (by decide) (by decide)
     have : s * ⟪F.N 7, w24 x⟫ < 0 := by
-      rw [d7]; nlinarith [mul_pos qt (by linarith : (0 : ℝ) < -⟪F.N 7, x 5 - x 3⟫),
-        mul_nonneg hm (by linarith : (0 : ℝ) ≤ -⟪F.N 7, x 0 - x 3⟫)]
-    nlinarith
+      rw [d7]; linarith only [mul_pos qt (by linarith : (0 : ℝ) < -⟪F.N 7, x 5 - x 3⟫), mul_nonneg hm (by linarith : (0 : ℝ) ≤ -⟪F.N 7, x 0 - x 3⟫), a1, qt, hm, a2]
+    nlinarith only [this, hs0]
   · have d := j64g_dec24 (x := x) hdec (x 5 - x 3)
     have p53 : 0 < ⟪x 5 - x 3, x 5 - x 3⟫ := real_inner_self_pos.mpr (ViewGen.sub_ne_zero_of_ne F (by decide))
     have a2 : ⟪x 5 - x 3, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫ - ⟪x 3, x 0 - x 3⟫ := inner_sub_left _ _ _
     have : 0 < s * ⟪x 5 - x 3, w24 x⟫ := by
-      rw [d, a2]; nlinarith [mul_pos qt p53, mul_nonneg hm (by linarith : (0 : ℝ) ≤ ⟪x 5, x 0 - x 3⟫ - ⟪x 3, x 0 - x 3⟫)]
+      rw [d, a2]; linarith only [mul_pos qt p53, mul_nonneg hm (by linarith : (0 : ℝ) ≤ ⟪x 5, x 0 - x 3⟫ - ⟪x 3, x 0 - x 3⟫), d35, qt, p53, hm]
     exact pos_of_mul_pos_right this hs0.le
   · have hm' : 0 < μ := by
       by_contra hc; push Not at hc
       have : μ = 0 := le_antisymm hc hm
-      nlinarith [mul_pos hs0 (by linarith : (0 : ℝ) < -⟪F.N 6, w24 x⟫)]
+      nlinarith only [mul_pos hs0 (by linarith : (0 : ℝ) < -⟪F.N 6, w24 x⟫), h, d6, hs0, n60,
+        hc]
     have d := j64g_dec24 (x := x) hdec (x 0 - x 5)
     have a1 : ⟪x 0 - x 5, x 5 - x 3⟫ = ⟪x 3, x 5 - x 0⟫ - ⟪x 5, x 5 - x 0⟫ := by
       rw [real_inner_comm, show x 0 - x 5 = -(x 5 - x 0) by abel, inner_neg_right, inner_sub_left]; ring
     have a2 : ⟪x 0 - x 5, x 0 - x 3⟫ = ⟪x 0, x 0 - x 3⟫ - ⟪x 5, x 0 - x 3⟫ := inner_sub_left _ _ _
     have : 0 < s * ⟪x 0 - x 5, w24 x⟫ := by
-      rw [d, a1, a2]; nlinarith [mul_nonneg qt.le (by linarith : (0 : ℝ) ≤ ⟪x 3, x 5 - x 0⟫ - ⟪x 5, x 5 - x 0⟫),
-        mul_pos hm' (by linarith : (0 : ℝ) < ⟪x 0, x 0 - x 3⟫ - ⟪x 5, x 0 - x 3⟫)]
+      rw [d, a1, a2]; linarith only [mul_nonneg qt.le (by linarith : (0 : ℝ) ≤ ⟪x 3, x 5 - x 0⟫ - ⟪x 5, x 5 - x 0⟫), mul_pos hm' (by linarith : (0 : ℝ) < ⟪x 0, x 0 - x 3⟫ - ⟪x 5, x 0 - x 3⟫), hv3, qt, hm', d50]
     exact pos_of_mul_pos_right this hs0.le
   · have hm0 : μ = 0 := by
       rw [h] at d6
@@ -494,7 +486,8 @@ private theorem j64g_J4a (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
       · exact absurd h' n60.ne
     have ht1 : 1 < t := by
       by_contra hc; push Not at hc
-      nlinarith [mul_pos hs0 hp, mul_nonneg hq.le (by linarith : (0 : ℝ) ≤ 1 - t)]
+      linarith only [mul_pos hs0 hp, mul_nonneg hq.le (by linarith : (0 : ℝ) ≤ 1 - t), hc,
+        hm0, hs0, hp, hq]
     have i1 : ⟪F.N 6, x 0 - x 3⟫ = -(s * ⟪F.N 6, x 4 - x 0⟫ + t * ⟪F.N 6, x 5 - x 0⟫) := by
       rw [show x 0 - x 3 = -(x 3 - x 0) by abel, inner_neg_right, hdec, inner_add_right, real_inner_smul_right,
         real_inner_smul_right]
@@ -502,7 +495,8 @@ private theorem j64g_J4a (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     have a6 : ⟪F.N 6, x 0 - x 3⟫ = F.f 6 (x 0) := by rw [F.inner_sub, F.zero 6 3 (by decide)]; ring
     have P := F.neg 6 0 (by decide)
     rw [a6, b6] at i1
-    nlinarith [mul_pos (by linarith : (0 : ℝ) < t - 1) (by linarith : (0 : ℝ) < -F.f 6 (x 0))]
+    nlinarith only [mul_pos (by linarith : (0 : ℝ) < t - 1) (by linarith : (0 : ℝ) < -F.f 6 (x 0)),
+      ht1, n60, a6, i1, hs0]
 
 def rimG4b : ZMod 4 → Fin 7 := ![3, 4, 6, 2]
 def UG4b : Finset (Fin 9) := {0, 1, 2, 3, 4, 5, 6}
@@ -522,7 +516,7 @@ private theorem lexAny_of_j64G4a1 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x
   have hp := j64g_p F h4 hra
   have e64 : ⟪x 4, x 0 - x 4⟫ = ⟪x 6, x 0 - x 4⟫ := by
     apply j64g_46; rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_right, h4, neg_zero]
-  have r62 : ⟪x 6, w24 x⟫ = ⟪x 2, w24 x⟫ := by rw [inner_sub_left] at z24 z64; linarith
+  have r62 : ⟪x 6, w24 x⟫ = ⟪x 2, w24 x⟫ := by rw [inner_sub_left] at z24 z64; linarith only [z24, z64]
   have r62b : ⟪x 6, x 0 - x 4⟫ < ⟪x 2, x 0 - x 4⟫ := by rw [inner_sub_left] at hp; linarith
   have r25 : ⟪x 2, w24 x⟫ < ⟪x 5, w24 x⟫ := by rw [inner_sub_left] at z24 h54; linarith
   have r50 : ⟪x 5, w24 x⟫ < ⟪x 0, w24 x⟫ := by rw [inner_sub_left] at p05; linarith
@@ -598,7 +592,7 @@ private theorem facetCellF_of_j64G4b (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4
       rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_right, b, neg_zero]
     rw [j64g_iw24, b'] at a
     have := j64g_dn F (t := 7) (a := 0) (b := 3) (by decide) (by decide)
-    nlinarith [mul_pos hp (by linarith : (0 : ℝ) < -⟪F.N 7, x 0 - x 3⟫)]
+    linarith only [mul_pos hp (by linarith : (0 : ℝ) < -⟪F.N 7, x 0 - x 3⟫), this, a, hp]
   have u7 := j64g_lex_up hz l7
   have hN3 : 0 < ⟪F.N 3, F.N 3⟫ := real_inner_self_pos.mpr (ViewGen.N_ne_zero F 3)
   have u3 : LexPos3 ⟪F.N 3, w24 x⟫ ⟪F.N 3, x 4 - x 0⟫ ⟪F.N 3, F.N 3⟫ :=
@@ -614,7 +608,7 @@ private theorem facetCellF_of_j64G4b (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4
   · rw [inner_neg_right, iv]; linarith
   · have : s = 3 ∨ s = 4 ∨ s = 7 := by
       simp only [Z0.nb, Matrix.cons_val, Finset.mem_insert, Finset.mem_singleton] at hs; tauto
-    rcases this with rfl | rfl | rfl <;> rw [inner_neg_right, iv] <;> linarith
+    rcases this with rfl | rfl | rfl <;> rw [inner_neg_right, iv] <;> linarith only [e3, e4, e7]
 
 /-! ### What the `5`-valley views leave -/
 

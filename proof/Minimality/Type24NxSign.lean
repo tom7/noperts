@@ -69,20 +69,24 @@ theorem nx_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have hS4 : 0 < a4 + b4 + c4 - 1 := by
     by_contra h
     push Not at h
-    nlinarith [mul_pos hb4 (neg_pos.mpr q1), mul_nonneg hb4.le (neg_nonneg.mpr h), mul_pos hb4 (neg_pos.mpr q2)]
+    nlinarith only [mul_pos hb4 (neg_pos.mpr q1), mul_nonneg hb4.le (neg_nonneg.mpr h),
+      mul_pos hb4 (neg_pos.mpr q2), g4, hb4, q2, q1, h]
   have hPA : 0 < c4 * (a5 + b5 + c5 - 1) - c5 * (a4 + b4 + c4 - 1) := by
     by_contra h
     push Not at h
-    nlinarith [mul_pos hc5 (neg_pos.mpr p1), mul_pos hc4 (neg_pos.mpr p6), mul_nonneg (neg_pos.mpr p1).le (neg_nonneg.mpr h), mul_pos hc5 (neg_pos.mpr p4)]
+    nlinarith only [mul_pos hc5 (neg_pos.mpr p1), mul_pos hc4 (neg_pos.mpr p6),
+      mul_nonneg (neg_pos.mpr p1).le (neg_nonneg.mpr h), mul_pos hc5 (neg_pos.mpr p4), p1, h, hc5,
+      p4, hc4, e5, e4]
   have hPB : 0 < b5 * (a4 + b4 + c4 - 1) - b4 * (a5 + b5 + c5 - 1) := by
     by_contra h
     push Not at h
-    nlinarith [mul_pos hb4 (neg_pos.mpr q1), mul_pos hb4 (neg_pos.mpr q2), mul_pos hb5 (neg_pos.mpr q2), mul_pos hb4 (neg_pos.mpr q5)]
+    nlinarith only [mul_pos hb4 (neg_pos.mpr q1), mul_pos hb4 (neg_pos.mpr q2),
+      mul_pos hb5 (neg_pos.mpr q2), mul_pos hb4 (neg_pos.mpr q5), hb4, q5, g5, hb5, g4, q1, h]
   have key : (a4 + b4 + c4 - 1) * (b4 * c5 - c4 * b5) = -(b4 * (c4 * (a5 + b5 + c5 - 1) - c5 * (a4 + b4 + c4 - 1)) + c4 * (b5 * (a4 + b4 + c4 - 1) - b4 * (a5 + b5 + c5 - 1))) := by ring
   have : (a4 + b4 + c4 - 1) * (b4 * c5 - c4 * b5) < 0 := by
-    rw [key]; nlinarith [mul_pos hb4 hPA, mul_pos hc4 hPB]
+    rw [key]; linarith only [mul_pos hb4 hPA, mul_pos hc4 hPB, hb4, hPA, hc4, hPB]
   by_contra hh
   push Not at hh
-  nlinarith [mul_nonneg hS4.le hh]
+  linarith only [mul_nonneg hS4.le hh, this, hS4, hh]
 
 end Minimality.T24.A20

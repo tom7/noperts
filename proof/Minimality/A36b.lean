@@ -203,13 +203,13 @@ theorem f4_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO 
   have hκpos : 0 < κ := by
     rw [hκ, real_inner_smul_right] at n0Z
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.2 hc) (neg_nonneg.2 n0M.le)]
+    linarith only [mul_nonneg (neg_nonneg.2 hc) (neg_nonneg.2 n0M.le), n0Z, hc, n0M]
   obtain ⟨v0, v2, v6⟩ := dz_vals F (Hh x)
   have hZE : ⟪Zv x (Hh x), x 2 - x 0⟫ = 1 - Hh x := by
     rw [real_inner_comm, zdiff (Hh x) 2 0, v2, v0]
   have hH1 := Hh_lt_one F hF
   rw [hκ, real_inner_smul_left] at hZE
-  nlinarith [mul_nonneg hκpos.le (neg_nonneg.2 hME)]
+  linarith only [mul_nonneg hκpos.le (neg_nonneg.2 hME), hZE, hH1, hκpos, hME]
 
 private theorem q_eq (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) :
     Yf x 3 1 = s * Yf x 4 1 + t * Yf x 5 1 := by
@@ -233,7 +233,7 @@ theorem e_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (h
   obtain ⟨-, he, -⟩ := yf_pos' F 5 (by decide)
   obtain ⟨-, hb, -⟩ := yf_pos' F 4 (by decide)
   have := q_eq F hF
-  nlinarith [mul_pos hs hb, mul_nonneg (sub_nonneg.2 ht) he.le]
+  linarith only [mul_pos hs hb, mul_nonneg (sub_nonneg.2 ht) he.le, hq, this, hs, hb, ht, he]
 
 /-- `n8(x2 - x5) >= 0` from `n8(E) >= 0`. -/
 theorem n8y_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
@@ -273,7 +273,7 @@ theorem n8y_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) 
   have t2 : 0 ≤ ⟪F.N 8, Wn x⟫ * ⟪x 2 - x 5, Wn x⟫ / ⟪Wn x, Wn x⟫ := by
     apply div_nonneg _ hWW.le
     rw [hyW]
-    nlinarith [hws.2, mul_pos hfpos hWW]
+    nlinarith only [hws.2, mul_pos hfpos hWW, hfpos, hWW]
   rw [hyN2] at key
   simp only [mul_zero, zero_div, add_zero] at key
   rw [key]
@@ -313,8 +313,8 @@ theorem z4_gt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO :
   have hz : Yf x 4 0 * Hh x + Yf x 4 1 + Yf x 4 2 - 1 ≤ 0 := by linarith
   have hcoef : 0 < Yf x 4 1 * Yf x 5 0 + Yf x 4 0 * (1 - Yf x 5 1) := by
     have := mul_pos hb hd; have := mul_pos ha (sub_pos.2 he1); linarith
-  nlinarith [mul_nonneg ha.le hy, mul_pos hcoef (neg_pos.2 hT),
-    mul_nonneg (mul_nonneg hd.le (neg_nonneg.2 hz)) hC.le]
+  linarith only [mul_nonneg ha.le hy, mul_pos hcoef (neg_pos.2 hT),
+    mul_nonneg (mul_nonneg hd.le (neg_nonneg.2 hz)) hC.le, hn, ha, hy, hcoef, hT, hd, hz, hC]
 
 /-! ## 5. `Orth235` -/
 
@@ -370,7 +370,7 @@ theorem orth235_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) 
     have hn6 : 0 < ⟪F.N 6, F.N 6⟫ := real_inner_self_pos.2 (N_ne_zero F 6)
     rw [hκ, real_inner_smul_right] at hpos
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.2 hc) hn6.le]
+    linarith only [mul_nonneg (neg_nonneg.2 hc) hn6.le, hpos, hc, hn6]
 
 /-- **the facet-3 exception with `q < 1`** (needs `n8(E) ≥ 0`, i.e. `J ≥ I`). -/
 theorem fac3_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
@@ -392,11 +392,11 @@ theorem fac3_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (
     set ε : ℝ := v / (2 * (1 + u)) with hε
     have hεp : 0 < ε := by positivity
     have huε : u * ε < v := by
-      rw [hε, ← mul_div_assoc, div_lt_iff₀ (by positivity)]; nlinarith
+      rw [hε, ← mul_div_assoc, div_lt_iff₀ (by positivity)]; nlinarith only [hvp, hu, hv]
     obtain ⟨T, hT1, hT2⟩ := tilt_exists_dot _ _ (li_pair_5226 F) ε (-1)
     refine tilt2_false F hF hI hH hF2 hF6 hF3 hF4 hz4 T (by rw [hT1]; exact hεp) (by rw [hT2]; norm_num) ?_
     rw [hQ, inner_add_left, real_inner_smul_left, real_inner_smul_left, hT1, hT2]
-    nlinarith
+    linarith only [huε]
   subst hv0
   simp only [zero_smul, add_zero] at hQ
   have hupos : 0 < u := by

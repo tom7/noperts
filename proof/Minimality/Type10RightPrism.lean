@@ -170,7 +170,7 @@ private theorem isRupert_cap_translationPrism_right (A B C w y : ℝ³) (hw0 : w
       (by show 0 < cross2 (b - 0) (c - 0); rw [k5]; exact hpos)
       (by rw [hy0p]; show 0 < cross2 (b - 0) (q - 0); rw [k6]; nlinarith only [hpos, s1])
       (by rw [hy0p]; show 0 < cross2 (c - b) (q - b); nlinarith only [hpos, s3])
-      (by rw [hy0p]; show 0 < cross2 (0 - c) (q - c); rw [k7]; nlinarith)
+      (by rw [hy0p]; show 0 < cross2 (0 - c) (q - c); rw [k7]; nlinarith only [s2, hpos])
     rwa [rightPrism_tri] at this
 
 private theorem det3_cross_self (v w : ℝ³) :
@@ -308,7 +308,7 @@ theorem isRupert_type10_rightPrism (x : Fin 7 → ℝ³) (hx : Function.Injectiv
       have h1 : 0 < ⟪v, v⟫ := real_inner_self_pos.mpr hv0
       have h2 : 0 < ⟪w, w⟫ := real_inner_self_pos.mpr hw0
       nlinarith only [h1, h2]
-    nlinarith
+    nlinarith only [cr, uB, hpos]
   have hD2 : 0 < det3 u v w * det3 u v w := mul_self_pos.mpr hD
   have e1 : 0 < det3 u v w * det3 u z w := by
     have cr := det3_cramer_lin fA.linear u v w z

@@ -179,8 +179,8 @@ private theorem atomsW_core {a b c d e f s t p q r w : ℝ}
     rw [hp3, hq3, hr3]; simp only [Xf]; ring
   have hgam : gam (shp a b c d (e - 1) f w) ≤ 0 := by
     rw [egam]
-    nlinarith [mul_pos (mul_pos (sub_pos.2 ht1) hf) (by linarith : (0 : ℝ) < a + b + c - 1),
-      mul_pos (mul_pos hc (by linarith : (0 : ℝ) < s)) hX]
+    linarith only [mul_pos (mul_pos (sub_pos.2 ht1) hf) (by linarith : (0 : ℝ) < a + b + c - 1),
+      mul_pos (mul_pos hc (by linarith : (0 : ℝ) < s)) hX, hb, hA4, ht1, hf, hc, hs1, ht, hX]
   have egb : gam (shp a b c d (e - 1) f w) =
       b * (d * r - f * p) - (a + c - 1) * bep a b c d (e - 1) f w := by
     simp only [gam, shp, OffBandT2C625.bep, ← ep, ← eq, ← er]; ring
@@ -189,7 +189,7 @@ private theorem atomsW_core {a b c d e f s t p q r w : ℝ}
     push Not at h
     have h1 := mul_pos hb hf1
     have h2 := mul_nonneg (by linarith : (0 : ℝ) ≤ a + c - 1) (neg_nonneg.2 h)
-    nlinarith
+    linarith only [hgam, egb, h1, h2]
   have egcy : gcy a b c d (e - 1) f w = (1 - t) * a2f a b c d e f := by
     simp only [gcy, gam627, Y627, OffBandT2C625.f1, OffBandT2C625.bep, ← ep, ← eq, ← er]
     rw [hp3, hq3, hr3]; simp only [a2f]; ring

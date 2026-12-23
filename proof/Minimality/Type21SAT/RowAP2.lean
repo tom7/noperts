@@ -13,6 +13,8 @@ modules (every fourth, to balance them).
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
+open Minimality.SignSAT
+attribute [local instance] Minimality.H21.SAT.shape
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 

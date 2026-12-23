@@ -1,8 +1,9 @@
 module
 
 public import Minimality.Type08SAT.TSem
-public import Minimality.Type08SAT.Row
+public import Minimality.Type08SAT.Shape
 public import Minimality.Type21SAT.Lex2
+import Mathlib.Algebra.Order.Star.Int
 
 @[expose] public section
 
@@ -20,6 +21,8 @@ set_option maxHeartbeats 0
 open scoped RealInnerProductSpace Topology
 open Classical Filter
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H08.SAT.shape
 namespace Minimality.H08T.SAT
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT Minimality.H08.SAT
 

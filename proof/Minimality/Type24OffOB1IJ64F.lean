@@ -61,7 +61,7 @@ private theorem j64f_alg {c E A1 B1 A2 B2 a0 b0 a1 b1 : ℝ} (hc : 0 < c) (ha0 :
   have hX : A1 * B2 - B1 * A2 < 0 := by
     have e : a1 * (A1 * B2 - B1 * A2) = B2 * (A1 * a1 + B1 * b1) - B1 * (A2 * a1 + B2 * b1) := by ring
     rw [k1, mul_zero, zero_sub] at e
-    have : 0 < a1 * (A1 * B2 - B1 * A2) := by rw [e]; nlinarith
+    have : 0 < a1 * (A1 * B2 - B1 * A2) := by rw [e]; nlinarith only [hB1, k2]
     by_contra hn; push Not at hn; nlinarith
   have hDB : 0 < B2 - B1 := by
     have e : a0 * (A1 * B2 - B1 * A2) = (B2 - B1) * (A1 * a0 + B1 * b0) - B1 * ((A2 - A1) * a0 + (B2 - B1) * b0) := by
@@ -72,13 +72,13 @@ private theorem j64f_alg {c E A1 B1 A2 B2 a0 b0 a1 b1 : ℝ} (hc : 0 < c) (ha0 :
     by_contra hn; push Not at hn; nlinarith
   have hQ : E * a0 - c * b0 < 0 := by
     have e : B1 * (E * a0 - c * b0) = a0 * (A1 * c + B1 * E) - c * (A1 * a0 + B1 * b0) := by ring
-    have : B1 * (E * a0 - c * b0) < 0 := by rw [e]; nlinarith [mul_pos hc k0', mul_neg_of_neg_of_pos ha0 hH]
-    by_contra hn; push Not at hn; nlinarith
+    have : B1 * (E * a0 - c * b0) < 0 := by rw [e]; linarith only [mul_pos hc k0', mul_neg_of_neg_of_pos ha0 hH, hc, k0', ha0, hH]
+    by_contra hn; push Not at hn; nlinarith only [hc, k0', ha0, hH, hB1, hn]
   have e : a0 * ((A2 - A1) * c + (B2 - B1) * E) = c * ((A2 - A1) * a0 + (B2 - B1) * b0) + (B2 - B1) * (E * a0 - c * b0) := by
     ring
   rw [k0, mul_zero, zero_add] at e
   have : a0 * ((A2 - A1) * c + (B2 - B1) * E) < 0 := by rw [e]; exact mul_neg_of_pos_of_neg hDB hQ
-  by_contra hn; push Not at hn; nlinarith
+  by_contra hn; push Not at hn; nlinarith only [this, ha0, hn]
 
 /-- **`1` below `2` along `e5` on the double wall once `6` is below `1`** (`c > 0`): with `d1 = x 1 - x 6`,
 `d2 = x 2 - x 6` in the plane `span (e4, e5)` (`j64f_dec`), `046` gives `B1 > 0`, `016` (through `1 6`) and `012`
@@ -124,7 +124,7 @@ private theorem j64f_12 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : ob
   rw [real_inner_comm (x 4 - x 0) (x 5 - x 0)] at dh eh
   have hB1 : 0 < B1 := by
     have : G * ⟪F.N 4, x 1 - x 6⟫ < 0 := mul_neg_of_pos_of_neg hG n4d1
-    rw [d4] at this; by_contra hn; push Not at hn; nlinarith
+    rw [d4] at this; by_contra hn; push Not at hn; nlinarith only [this, n4v, hn]
   have k2 : A2 * ⟪F.N 1, x 4 - x 0⟫ + B2 * ⟪F.N 1, x 5 - x 0⟫ < 0 := by
     rw [← e1]; exact mul_neg_of_pos_of_neg hG n1d2
   have k0 : (A2 - A1) * ⟪F.N 0, x 4 - x 0⟫ + (B2 - B1) * ⟪F.N 0, x 5 - x 0⟫ = 0 := by linarith
@@ -157,13 +157,13 @@ theorem lexAny_of_j64E5D (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
   obtain ⟨k7, k8⟩ := j64e5_quad F hdec
   have q7 : 0 < ⟪F.N 7, x 5 - x 0⟫ := by
     have : 0 < t * ⟪F.N 7, x 5 - x 0⟫ := by
-      rw [k7]; nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - s) (by linarith [F.neg 7 0 (by decide)] :
-        (0 : ℝ) < -F.f 7 (x 0)), mul_pos hs0 (by linarith [F.neg 7 4 (by decide)] : (0 : ℝ) < -F.f 7 (x 4))]
+      rw [k7]; linarith only [mul_pos (by linarith : (0 : ℝ) < 1 - s) (by linarith [F.neg 7 0 (by decide)] :
+        (0 : ℝ) < -F.f 7 (x 0)), mul_pos hs0 (by linarith [F.neg 7 4 (by decide)] : (0 : ℝ) < -F.f 7 (x 4)), hs1, hs0]
     exact pos_of_mul_pos_right this ht0.le
   have q8 : 0 < ⟪F.N 8, x 5 - x 0⟫ := by
     have : 0 < t * ⟪F.N 8, x 5 - x 0⟫ := by
-      rw [k8]; nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - s) (by linarith [F.neg 8 0 (by decide)] :
-        (0 : ℝ) < -F.f 8 (x 0))]
+      rw [k8]; linarith only [mul_pos (by linarith : (0 : ℝ) < 1 - s) (by linarith [F.neg 8 0 (by decide)] :
+        (0 : ℝ) < -F.f 8 (x 0)), hs1]
     exact pos_of_mul_pos_right this ht0.le
   have z50 : ⟪F.N 5, x 5 - x 0⟫ = 0 := j64f_n5e F ha5
   have z51 : ⟪F.N 5, x 4 - x 5⟫ = 0 := by

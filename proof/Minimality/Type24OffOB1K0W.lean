@@ -74,7 +74,7 @@ private theorem wr_f2 {A C m t α β γ P nB nC : ℝ} (hγ : 0 < γ)
   have : γ * (-(C * P) - A * nC) < 0 := by
     rw [hkey]; exact mul_neg_of_pos_of_neg hP (by linarith)
   by_contra hn
-  nlinarith [mul_nonneg hγ.le (not_lt.1 hn)]
+  linarith only [mul_nonneg hγ.le (not_lt.1 hn), this, hγ]
 
 private theorem wr_f7 {A C α β γ P nA : ℝ} (hα0 : 0 < α) (hP : 0 < P)
     (hreg : A * α < C * (β + γ - 1)) (e2 : P = α * nA + β * P + γ * P) : 0 < -(C * nA) - A * P := by
@@ -88,9 +88,9 @@ private theorem wr_c4 {A C a4 a5 c4 c5 DK c6 : ℝ} (hA : 0 < A) (hC : 0 < C) (h
     A < c4 * (A + C) := by
   by_contra hn
   have hn' := not_lt.1 hn
-  have h1 : 0 < (a5 * c4 - c6) * (A + C) := mul_pos (by nlinarith [mul_pos ha4 hc5]) (add_pos hA hC)
+  have h1 : 0 < (a5 * c4 - c6) * (A + C) := mul_pos (by linarith only [mul_pos ha4 hc5, hd, ha4, hc5]) (add_pos hA hC)
   have h2 := mul_le_mul_of_nonneg_left hn' ha5.le
-  nlinarith
+  nlinarith only [hk, h1, h2, hA, hr]
 
 private theorem w_mS4 {a3 b3 c3 a4 b4 c4 a5 b5 c5 s t f0 f1 f4 : ℝ}
     (ha3 : a3 = 1 + s * (a4 - 1) + t * (a5 - 1)) (hb3 : b3 = s * b4 + t * b5) (hc3 : c3 = s * c4 + t * c5)
@@ -187,7 +187,8 @@ theorem w_pos_c2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x
   have hal := vm_alpha_pos F hc hRA hdec
   have ha4 := vm_a4_pos F
   by_contra hn
-  nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (mul_pos hal ht).le, mul_pos ha4 hm]
+  linarith only [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (mul_pos hal ht).le, mul_pos ha4 hm, h1,
+    hal, ht, ha4, hm]
 
 private theorem w_S4 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1) :
@@ -209,8 +210,9 @@ private theorem w_S4 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6
     (by linear_combination e4) (by linear_combination e3)
   by_contra hn
   have hn' := not_lt.1 hn
-  nlinarith [mul_nonneg hm.le (neg_nonneg.2 hn'), mul_pos a3pos (neg_pos.2 f4),
-    mul_nonneg (neg_nonneg.2 f1.le) (mul_nonneg hm.le (neg_nonneg.2 hn'))]
+  linarith only [mul_nonneg hm.le (neg_nonneg.2 hn'), mul_pos a3pos (neg_pos.2 f4),
+    mul_nonneg (neg_nonneg.2 f1.le) (mul_nonneg hm.le (neg_nonneg.2 hn')), key, a3pos, f4, f1, hm,
+    hn']
 
 private theorem w_delta (F : S0xFac 9 s0x_S24 x) :
     oblX0 x 3 * oblX2 x 4 * oblX6 x 5 * Delta24 x =
@@ -415,11 +417,11 @@ private theorem w_k6real_g {A C α β γ m t a4 a5 c2 c6 DK : ℝ} (hA : 0 < A) 
   have h2 : 1 ≤ t * β := by
     have : c2 * (t * β - 1) = -DK := by linear_combination hβ - hc2d
     by_contra hn
-    nlinarith [mul_pos hc2 (sub_pos.2 (not_le.1 hn))]
+    linarith only [mul_pos hc2 (sub_pos.2 (not_le.1 hn)), hβ, hc2d, hDK, hc2]
   have h3 : 0 < β + γ - 1 := by
     have : 0 < A * α := mul_pos hA hα0
     by_contra hn
-    nlinarith [mul_nonneg hC.le (neg_nonneg.2 (not_lt.1 hn))]
+    linarith only [mul_nonneg hC.le (neg_nonneg.2 (not_lt.1 hn)), hreg, this, hC]
   refine ⟨h1, h2, h3, ?_⟩
   have hβ' : β = a4 / (t * c2) := by field_simp; linarith
   have hγ'' : γ = c6 / c2 := by field_simp; linarith
@@ -439,8 +441,8 @@ private theorem w_k6real_g {A C α β γ m t a4 a5 c2 c6 DK : ℝ} (hA : 0 < A) 
     linarith
   by_contra hn
   have hn' := not_lt.1 hn
-  nlinarith [mul_nonneg h3.le (sub_nonneg.2 hn'), mul_le_mul_of_nonneg_left G1 hA.le,
-    mul_lt_mul_of_pos_left hreg hγ]
+  linarith only [mul_nonneg h3.le (sub_nonneg.2 hn'), mul_le_mul_of_nonneg_left G1 hA.le,
+    mul_lt_mul_of_pos_left hreg hγ, h3, hn', G1, hA, hreg, hγ]
 
 private theorem wr_f6_g {A C m t α β γ P nA nC : ℝ} (hA : 0 < A) (hC : 0 < C) (hm : 0 < m) (hγ : 0 < γ)
     (hP : 0 < P) (hβ : 1 ≤ t * β) (hα : α = m * β)
@@ -454,8 +456,8 @@ private theorem wr_f6_g {A C m t α β γ P nA nC : ℝ} (hA : 0 < A) (hC : 0 < 
     rcases hf with h | h
     · obtain ⟨h, h'⟩ := h
       rcases h' with h' | h'
-      · nlinarith [mul_nonneg (mul_nonneg hm.le (sub_nonneg.2 hβ)) hA.le, mul_pos (sub_pos.2 h') (mul_pos hC hγ)]
-      · nlinarith [mul_pos (mul_pos hm (sub_pos.2 h')) hA, mul_nonneg (sub_nonneg.2 h) (mul_pos hC hγ).le]
+      · linarith only [mul_nonneg (mul_nonneg hm.le (sub_nonneg.2 hβ)) hA.le, mul_pos (sub_pos.2 h') (mul_pos hC hγ), hm, hβ, hA, h', hC, hγ]
+      · linarith only [mul_pos (mul_pos hm (sub_pos.2 h')) hA, mul_nonneg (sub_nonneg.2 h) (mul_pos hC hγ).le, hm, h', hA, h, hC, hγ]
     · linarith
   have : 0 < m * γ * (-(C * nA) - A * nC) := by rw [hkey]; exact mul_pos hP hpos
   exact (mul_pos_iff_of_pos_left (mul_pos hm hγ)).1 this
@@ -483,9 +485,9 @@ private theorem w_core_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 -
   refine ⟨q1, q2, q3, q4, ?_, fun hd => ?_⟩
   swap
   · by_contra hn
-    nlinarith [mul_nonneg hc2.le (sub_nonneg.2 (not_lt.1 hn))]
+    linarith only [mul_nonneg hc2.le (sub_nonneg.2 (not_lt.1 hn)), r2, hc2d, hd, hc2, hn]
   have := mul_lt_mul_of_pos_left q4 hc2
-  nlinarith [this]
+  nlinarith only [this, hA, r2, hc2d, hC, r3]
 
 private theorem w_f6_g (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1)
@@ -526,7 +528,7 @@ private theorem w_lex_g (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
       have : t * (⟪x 5 - x 4, wV1 x⟫ - -(vmAl x + vmGa x)) =
           -(s + t - 1) + t * vmAl x + t * vmGa x := by linear_combination v5
       rw [this, hal]
-      nlinarith [mul_nonneg hm.le (sub_nonneg.2 hbe), mul_pos ht hga]
+      linarith only [mul_nonneg hm.le (sub_nonneg.2 hbe), mul_pos ht hga, hm, hbe, ht, hga]
     exact (mul_pos_iff_of_pos_left ht).1 h1
   constructor
   · show LexLt3 (⟪x 6, wV1 x⟫, ⟪x 6, x 0 - x 4⟫, ⟪x 6, x 4 - x 3⟫) (⟪x 0, wV1 x⟫, ⟪x 0, x 0 - x 4⟫, ⟪x 0, x 4 - x 3⟫)

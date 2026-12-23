@@ -77,10 +77,10 @@ theorem lexAny_of_j64RN4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
   have P5 := F.neg 5 0 (by decide)
   have P1 := F.neg 1 2 (by decide)
   have P0 := F.neg 0 6 (by decide)
-  have b4p : 0 < oblX2 x 4 := by have := F.neg 1 4 (by decide); rw [ev1 4] at this; nlinarith
-  have b5p : 0 < oblX2 x 5 := by have := F.neg 1 5 (by decide); rw [ev1 5] at this; nlinarith
-  have c4p : 0 < oblX6 x 4 := by have := F.neg 0 4 (by decide); rw [ev0 4] at this; nlinarith
-  have c5p : 0 < oblX6 x 5 := by have := F.neg 0 5 (by decide); rw [ev0 5] at this; nlinarith
+  have b4p : 0 < oblX2 x 4 := by have := F.neg 1 4 (by decide); rw [ev1 4] at this; nlinarith only [this, P1]
+  have b5p : 0 < oblX2 x 5 := by have := F.neg 1 5 (by decide); rw [ev1 5] at this; nlinarith only [this, P1]
+  have c4p : 0 < oblX6 x 4 := by have := F.neg 0 4 (by decide); rw [ev0 4] at this; nlinarith only [this, P0]
+  have c5p : 0 < oblX6 x 5 := by have := F.neg 0 5 (by decide); rw [ev0 5] at this; nlinarith only [this, P0]
   -- level-1 facet values (`⟪N t, -N4⟫ = κ ⟪N t, dA⟫`)
   have q0 : ⟪F.N 0, -F.N 4⟫ < 0 := by
     have key : ⟪F.N 0, -F.N 4⟫ = κ * ((E * oblX6 x 5 - c * oblX6 x 4) * F.f 0 (x 6)) := by
@@ -91,12 +91,14 @@ theorem lexAny_of_j64RN4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     rw [key]; exact mul_neg_of_pos_of_neg hκ (mul_neg_of_pos_of_neg this P0)
   have q1 : ⟪F.N 1, -F.N 4⟫ < 0 := by
     rw [hN, F.inner_sub 1 5 0, F.inner_sub 1 4 0, F.zero 1 0 (by decide), ev1 5, ev1 4]
-    have : 0 < E * oblX2 x 5 - c * oblX2 x 4 := by nlinarith
-    nlinarith [mul_pos hκ (mul_pos this (by linarith : (0 : ℝ) < -F.f 1 (x 2)))]
+    have : 0 < E * oblX2 x 5 - c * oblX2 x 4 := by nlinarith only [hcn, b4p, hE0, b5p]
+    linarith only [mul_pos hκ (mul_pos this (by linarith : (0 : ℝ) < -F.f 1 (x 2))), P1, hκ,
+      this]
   have q2 : ⟪F.N 2, -F.N 4⟫ < 0 := by
     rw [hN, F.inner_sub 2 5 0, F.inner_sub 2 4 0, F.zero 2 5 (by decide), F.zero 2 0 (by decide)]
-    nlinarith [mul_pos hκ (mul_pos (by linarith : (0 : ℝ) < -c) (by linarith [F.neg 2 4 (by decide)] :
-      (0 : ℝ) < -F.f 2 (x 4)))]
+    linarith only [mul_pos hκ (mul_pos (by linarith : (0 : ℝ) < -c) (by linarith [F.neg 2 4 (by decide)] :
+      (0 : ℝ) < -F.f 2 (x 4))),
+      hcn, hκ]
   have q3 : ⟪F.N 3, -F.N 4⟫ = 0 := by
     rw [hN, F.inner_sub 3 5 0, F.inner_sub 3 4 0, F.zero 3 5 (by decide), F.zero 3 4 (by decide),
       F.zero 3 0 (by decide)]; ring
@@ -105,8 +107,8 @@ theorem lexAny_of_j64RN4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
       rw [hN, F.inner_sub 5 5 0, F.inner_sub 5 4 0, ev5 5, ev5 4]; ring
     have : 0 < E * (oblX0 x 5 - 1) - c * (oblX0 x 4 - 1) := by
       rcases ha with h | h
-      · nlinarith [mul_nonneg hE0.le (by linarith : (0 : ℝ) ≤ oblX0 x 5 - 1)]
-      · nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ -c) (by linarith : (0 : ℝ) ≤ oblX0 x 4 - 1)]
+      · nlinarith only [mul_nonneg hE0.le (by linarith : (0 : ℝ) ≤ oblX0 x 5 - 1), ha5, hE0, hcn, h]
+      · nlinarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ -c) (by linarith : (0 : ℝ) ≤ oblX0 x 4 - 1), hcn, ha4, hE0, h]
     rw [key]; exact mul_neg_of_pos_of_neg hκ (mul_neg_of_pos_of_neg this P5)
   have q6 : 0 < ⟪F.N 6, -F.N 4⟫ := by
     have k6 := k0_f6 F hdec
@@ -114,7 +116,7 @@ theorem lexAny_of_j64RN4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
       rw [hN, F.inner_sub 6 5 0, F.inner_sub 6 4 0, F.zero 6 5 (by decide)]
       rw [F.inner_sub 6 0 4] at k6
       linear_combination (κ * c) * k6
-    have z : 0 < s * E + (t - 1) * c := by nlinarith
+    have z : 0 < s * E + (t - 1) * c := by linarith only [hra, hcn, hE0, hacI]
     have : 0 < s * ⟪F.N 6, -F.N 4⟫ := by
       rw [key]; exact mul_pos hκ (mul_pos (by linarith [F.neg 6 0 (by decide)]) z)
     exact pos_of_mul_pos_right this hs0.le
@@ -128,7 +130,7 @@ theorem lexAny_of_j64RN4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
       linear_combination (-(κ * E)) * h3
     have : 0 < t * ⟪F.N 7, -F.N 4⟫ := by
       rw [key, ← hacI, hra, mul_zero, zero_sub]
-      exact mul_pos hκ (by nlinarith [F.neg 7 4 (by decide)])
+      exact mul_pos hκ (by nlinarith only [F.neg 7 4 (by decide), hE0])
     exact pos_of_mul_pos_right this ht0.le
   have q8 : ⟪F.N 8, -F.N 4⟫ = 0 := by
     have k := j64_f8_05 F hdec
@@ -186,7 +188,8 @@ theorem j64_n5n3 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
       intro h; rw [h, inner_zero_left] at e3; exact lt_irrefl _ e3
     exact real_inner_self_pos.mpr this
   by_contra hc; push Not at hc
-  nlinarith [mul_pos hN3 e5, mul_nonneg hc (by linarith : (0 : ℝ) ≤ -⟪F.N 3, d⟫)]
+  linarith only [mul_pos hN3 e5, mul_nonneg hc (by linarith : (0 : ℝ) ≤ -⟪F.N 3, d⟫), e3, hX,
+    hN3, e5, hc]
 
 def rimRE4 : ZMod 4 → Fin 7 := ![0, 5, 2, 6]
 def URE4 : Finset (Fin 9) := {3, 4, 6, 7, 8}
@@ -214,7 +217,7 @@ theorem lexAny_of_j64RE4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e
     have v5 : ⟪F.N 5, x 4 - x 0⟫ = (oblX0 x 4 - 1) * F.f 5 (x 0) := by rw [F.inner_sub 5 4 0, e]; ring
     rcases ha4.lt_or_eq with h | h
-    · left; rw [v5]; nlinarith [F.neg 5 0 (by decide)]
+    · left; rw [v5]; nlinarith only [F.neg 5 0 (by decide), h]
     · right; refine ⟨by rw [v5, ← h]; ring, Or.inl ?_⟩
       linarith [j64_n5n3 F h4 h5]
   -- `235` up along `e4` means `t < 1`
@@ -222,15 +225,18 @@ theorem lexAny_of_j64RE4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     have k6 := k0_f6 F hdec
     rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_right] at k6
     by_contra hc; push Not at hc
-    nlinarith [mul_pos hs0 h235, mul_nonneg (by linarith : (0 : ℝ) ≤ t - 1)
-      (by linarith [F.neg 6 0 (by decide)] : (0 : ℝ) ≤ -F.f 6 (x 0))]
+    linarith only [mul_pos hs0 h235,
+      mul_nonneg (by linarith : (0 : ℝ) ≤ t - 1)
+      (by linarith [F.neg 6 0 (by decide)] : (0 : ℝ) ≤ -F.f 6 (x 0)),
+      hc, k6, hs0, h235]
   have q7 : 0 < ⟪F.N 7, x 4 - x 0⟫ := by
     have k7 := bs_f7 F hdec
     rw [show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_right, neg_neg] at k7
     have : 0 < s * ⟪F.N 7, x 4 - x 0⟫ := by
       rw [k7]
-      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - t) (by linarith [F.neg 7 0 (by decide)] :
-        (0 : ℝ) ≤ -F.f 7 (x 0)), mul_pos ht0 (by linarith [F.neg 7 5 (by decide)] : (0 : ℝ) < -F.f 7 (x 5))]
+      linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - t) (by linarith [F.neg 7 0 (by decide)] :
+        (0 : ℝ) ≤ -F.f 7 (x 0)),
+        mul_pos ht0 (by linarith [F.neg 7 5 (by decide)] : (0 : ℝ) < -F.f 7 (x 5)), ht1, ht0]
     exact pos_of_mul_pos_right this hs0.le
   have q8 : 0 < ⟪F.N 8, x 4 - x 0⟫ := by
     rw [F.inner_sub 8 4 0, F.zero 8 4 (by decide)]; linarith [F.neg 8 0 (by decide)]

@@ -48,12 +48,12 @@ private theorem cs_pure (M N n : ℝ³) (hM : 0 < ⟪M, M⟫) (hnM : ⟪n, M⟫ 
   generalize ⟪N, N⟫ = b at hpos ⊢
   have e : m / a * m = m ^ 2 / a := by ring
   have e2 : m / a * (m / a * a) = m ^ 2 / a := by field_simp
-  have : 0 < b - m ^ 2 / a := by nlinarith
+  have : 0 < b - m ^ 2 / a := by nlinarith only [hpos, e, e2]
   have h3 : 0 < (b * a - m ^ 2) / a := by
     have : (b * a - m ^ 2) / a = b - m ^ 2 / a := by field_simp
     rwa [this]
   have := (div_pos_iff_of_pos_right hM).1 h3
-  nlinarith
+  linarith only [this]
 
 theorem rs36_cs (F : S0xFac 9 s0x_S24 x) :
     ⟪x 4 - x 0, x 5 - x 0⟫ ^ 2 < ⟪x 4 - x 0, x 4 - x 0⟫ * ⟪x 5 - x 0, x 5 - x 0⟫ :=
@@ -69,7 +69,7 @@ theorem exists_lam {s t b4 b5 M2 : ℝ} (hs : 1 < s) (ht : 0 < t) (hb5 : 0 < b5)
   have hs1 : 0 < s - 1 := by linarith
   rcases le_or_gt 0 b4 with h4 | h4
   · have hl : 0 < t / (2 * (s - 1)) := by positivity
-    refine ⟨t / (2 * (s - 1)), hl, by nlinarith, ?_, by nlinarith⟩
+    refine ⟨t / (2 * (s - 1)), hl, by nlinarith only [h4, hb5, hl, hM2], ?_, by nlinarith only [h4, hb5, hl, hM2]⟩
     have : t / (2 * (s - 1)) * (s - 1) = t / 2 := by field_simp
     rw [this]; linarith
   · have hnb : 0 < -b4 := by linarith
@@ -162,15 +162,16 @@ theorem rs36_case4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   obtain ⟨T, hT⟩ : ∃ T : ℝ³, T = -(x 4 - x 0) - lam • (x 5 - x 0) := ⟨_, rfl⟩
   have c45 : ⟪x 5 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 5 - x 0⟫ := real_inner_comm _ _
   have hNT : ⟪x 5 - x 0, T⟫ < 0 := by
-    rw [hT, rs36_tilt, c45]; nlinarith
+    rw [hT, rs36_tilt, c45]; linarith only [hl1]
   have hMT : ⟪x 4 - x 0, T⟫ < 0 := by
-    rw [hT, rs36_tilt]; nlinarith
+    rw [hT, rs36_tilt]; linarith only [hl3]
   have h34T : ⟪x 3 - x 4, T⟫ < 0 := by
     have e : x 3 - x 4 = (s - 1) • (x 4 - x 0) + t • (x 5 - x 0) := by
       have : x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) := by abel
       rw [this, hx3]; module
     rw [e, inner_add_left, real_inner_smul_left, real_inner_smul_left]
-    nlinarith [mul_neg_of_pos_of_neg (sub_pos.2 hs) hMT, mul_neg_of_pos_of_neg ht hNT]
+    linarith only [mul_neg_of_pos_of_neg (sub_pos.2 hs) hMT, mul_neg_of_pos_of_neg ht hNT, hs, hMT,
+      ht, hNT]
   have hn8T : ⟪F.N 8, T⟫ < 0 := by
     have ea : ⟪F.N 8, x 4 - x 0⟫ = -F.f 8 (x 0) := by
       rw [← F.hN, F.zero 8 4 (by decide)]; ring
@@ -181,8 +182,8 @@ theorem rs36_case4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     have k2 : t * ⟪F.N 8, T⟫ = -(t - lam * (s - 1)) * ⟪F.N 8, x 4 - x 0⟫ := by
       rw [e, ea]; rw [ea] at ha; linear_combination (-lam) * key
     have : t * ⟪F.N 8, T⟫ < 0 := by
-      rw [k2]; nlinarith [mul_pos ha (sub_pos.2 hl2)]
-    by_contra h; push Not at h; nlinarith [mul_nonneg ht.le h]
+      rw [k2]; linarith only [mul_pos ha (sub_pos.2 hl2), ha, hl2]
+    by_contra h; push Not at h; linarith only [mul_nonneg ht.le h, this, ht, h]
   -- depths at v
   have hv_M : ⟪x 4, x 3 - x 6⟫ = ⟪x 0, x 3 - x 6⟫ := by
     rw [inner_sub_left] at hMv; linarith
@@ -278,7 +279,7 @@ theorem rs36_case1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
           t * ⟪x 5 - x 0, x 5 - x 0⟫ := by rw [e3]; ring
       have i3 := inner_sub_left (𝕜 := ℝ) (x 3) (x 0) (x 5 - x 0)
       have i4 := inner_sub_left (𝕜 := ℝ) (x 4) (x 0) (x 5 - x 0)
-      nlinarith [mul_pos (sub_pos.2 hs) h4, mul_pos ht hb5]
+      linarith only [mul_pos (sub_pos.2 hs) h4, mul_pos ht hb5, e3, i3, i4, hs, h4, ht, hb5]
     refine ppLong_closer F _ _ _ f2 f3 f6 f7 g0 g1 g4 g5 g8 [(0, 4), (0, 1), (3, 2), (4, 3)] ?_ (by decide)
     intro p hp
     simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
@@ -364,7 +365,7 @@ theorem resS36_closed : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t 
           rw [this, inner_sub_left, inner_add_left, real_inner_smul_left, real_inner_smul_left, hNv]; ring
         rw [e6'] at h
         have := inner_v_pos F
-        nlinarith [mul_pos_of_neg_of_neg (sub_neg.2 hs) hn]
+        linarith only [mul_pos_of_neg_of_neg (sub_neg.2 hs) hn, h, this, hs, hn]
     rcases hMv.lt_or_eq with hpos | hz
     · exact hL (rs36_case1 F hx3 hs ht h5 h7 h8 hb2 hNv hpos)
     · exact hL (rs36_case4 F hx3 hs ht hvE hr' h2 hz.symm hNv hb3)

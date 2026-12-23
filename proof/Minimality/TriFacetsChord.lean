@@ -355,16 +355,16 @@ theorem isRupert_facets_vertex_vertical_chord (V Q1 Q2 : Finset ℝ³) (v : ℝ�
     have := G2 p; rw [z2 p hp] at this
     exact (mul_eq_zero.mp this.symm).resolve_right m21.ne
   have hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p := fun p hp hq => by
-    have := n1 p hp hq; rw [G1] at this; nlinarith
+    have := n1 p hp hq; rw [G1] at this; nlinarith only [this, m12]
   have ha2' : ∀ p ∈ V, p ∉ Q2 → 0 < a p := fun p hp hq => by
-    have := n2 p hp hq; rw [G2] at this; nlinarith
+    have := n2 p hp hq; rw [G2] at this; nlinarith only [this, m21]
   have hinj : Set.InjOn (fun p => (a p, b p)) (V : Set ℝ³) := by
     intro p hp q hq e
     simp only [Prod.mk.injEq] at e
     by_contra hpq
     obtain ⟨c0, c1⟩ := hxy p; obtain ⟨d0, d1⟩ := hxy q
     rw [e.1, e.2] at c0 c1
-    rcases hpar p hp q hq hpq with h | h <;> apply h <;> linarith
+    rcases hpar p hp q hq hpq with h | h <;> apply h <;> linarith only [c0, d0, c1, d1]
   have hfar' : ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, a p' ≤ a p) → (∀ q' ∈ Q2, b q' ≤ b q) →
       p 2 ≠ q 2 := fun p hp q hq hpq h1 h2 =>
     hfarZ p hp q hq hpq (fun p' hp' => by
@@ -547,7 +547,7 @@ theorem isRupert_of_facets_vertex_chord (V : Finset ℝ³) (hgen : NoThreeCollin
         ((p1 1 - v 1) * (p2 0 - v 0) - (p1 0 - v 0) * (p2 1 - v 1)) * c2 +
         ((p1 2 - v 2) * (p2 1 - v 1) - (p1 1 - v 1) * (p2 2 - v 2)) * c0 +
         ((p1 0 - v 0) * (p2 2 - v 2) - (p1 2 - v 2) * (p2 0 - v 0)) * c1
-    nlinarith
+    nlinarith only [key, hn1, hn2]
   obtain ⟨hpar, hfarZ⟩ := hT f1 f2 z1 n1 z2 n2 e hne e1 e2
   obtain ⟨hin', hyc⟩ := hin f1 f2 z1 n1 z2 n2
   refine isRupert_facets_vertex_chord V Q1 Q2 v h1V h2V hint f1 f2 z1 n1 z2 n2 e hne e1 e2

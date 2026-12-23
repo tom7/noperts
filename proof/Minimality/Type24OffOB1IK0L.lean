@@ -78,7 +78,7 @@ theorem k0l_fw (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
       zK x 5 * (F.f t (x 4) - F.f t (x 0)) := fun t => by rw [wK_inner, F.inner_sub, F.inner_sub]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [w, F.zero 0 0 (by decide)]
-    nlinarith [F.neg 0 5 (by decide), F.neg 0 4 (by decide)]
+    nlinarith only [F.neg 0 5 (by decide), F.neg 0 4 (by decide), hz4, hz5]
   · rw [w, F.zero 1 0 (by decide)]
     nlinarith [F.neg 1 5 (by decide), F.neg 1 4 (by decide)]
   · rw [w, F.zero 4 0 (by decide), F.zero 4 4 (by decide)]
@@ -309,20 +309,20 @@ theorem lexAny_of_k0l (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 
   have f8p : zK x 3 < zK x 4 → 0 < ⟪F.N 8, wK x⟫ := fun h =>
     pos_of_mul_pos_right (a := t) (by rw [sp8]; exact mul_pos n8 (by linarith)) ht.le
   have f2n : zK x 5 < 0 → ⟪F.N 2, wK x⟫ < 0 := fun h => by
-    rw [k0l_f2]; nlinarith [F.neg 2 4 (by decide)]
+    rw [k0l_f2]; nlinarith only [F.neg 2 4 (by decide), h]
   have z5n : zK x 3 ≤ zK x 5 → zK x 5 < 0 := fun h => by
     rcases hz5.lt_or_eq with h' | h'
     · exact h'
-    · rw [h'] at h hz3; nlinarith [mul_pos hs hz4]
+    · rw [h'] at h hz3; linarith only [mul_pos hs hz4, hz3, h, hs, hz4]
   rcases lt_or_ge (zK x 4) (zK x 3) with hII | h34
   · have f8 : ⟪F.N 8, wK x⟫ < 0 := by
       have : t * ⟪F.N 8, wK x⟫ < 0 := by rw [sp8]; exact mul_neg_of_pos_of_neg n8 (by linarith)
-      nlinarith
+      nlinarith only [this, ht]
     exact k0lv_II F f0 f1 f4 f5 f7 f3 hS3 h43 h45 r26 hz5 (f6p (by linarith)) f8
   rcases lt_or_ge (zK x 3) (zK x 5) with hIII | h53
   · have f6 : ⟪F.N 6, wK x⟫ < 0 := by
       have : s * ⟪F.N 6, wK x⟫ < 0 := by rw [sp6]; exact mul_neg_of_pos_of_neg n6 (by linarith)
-      nlinarith
+      nlinarith only [this, hs]
     exact k0lv_III F f0 f1 f4 f5 f7 f3 hS3 h43 r26 (f2n (z5n hIII.le)) f6 (f8p (by linarith))
   have hC : ⟪x 2, wK x⟫ ≠ ⟪x 4, wK x⟫ := fun h => hT ⟨h, h53, h34⟩
   rcases h53.lt_or_eq with hI | hIb

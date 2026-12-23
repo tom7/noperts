@@ -399,14 +399,14 @@ private theorem i3_core {zz O P z3 R p q r α β γ f1 f0 : ℝ}
   rcases lt_or_ge (zz - P) 0 with hh | hh
   · -- h < 0
     have h1 : 0 < (α * (q + r - 1) - p * (β + γ - 1)) * (-(zz - P)) := mul_pos (by linarith) (by linarith)
-    have h2 : 0 < p * (α * (zz - O) + (β + γ - 1) * (zz - P)) := by nlinarith [mul_pos hα hDpos]
+    have h2 : 0 < p * (α * (zz - O) + (β + γ - 1) * (zz - P)) := by linarith only [mul_pos hα hDpos, h1, hα, hDpos]
     exact pos_of_mul_pos_right h2 hp.le |>.trans_le' le_rfl
   · have a1 : 0 ≤ α * ((zz - O) - (zz - P)) := mul_nonneg hα.le (by linarith)
     have a2 : 0 ≤ (α + β + γ - 1) * (zz - P) := mul_nonneg (by linarith) hh
     by_contra hn
     push Not at hn
-    have b1 : α * ((zz - O) - (zz - P)) = 0 := by nlinarith
-    have b2 : (α + β + γ - 1) * (zz - P) = 0 := by nlinarith
+    have b1 : α * ((zz - O) - (zz - P)) = 0 := by linarith only [a1, a2, hn]
+    have b2 : (α + β + γ - 1) * (zz - P) = 0 := by linarith only [a2, a1, hn]
     have hh0 : zz - P = 0 := by
       rcases mul_eq_zero.1 b2 with h | h
       · linarith
@@ -472,7 +472,8 @@ private theorem ineq3_v (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (v : Fin 7) 
     by_contra hle
     push Not at hle
     have a1 := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 hle) f31.le
-    nlinarith [mul_pos hβ (neg_pos.2 f32), mul_pos hγ (neg_pos.2 f36)]
+    linarith only [mul_pos hβ (neg_pos.2 f32), mul_pos hγ (neg_pos.2 f36), l3v, a1, hβ, f32, hγ,
+      f36]
   have hz3' : ⟪x 3, Vv x⟫ - ⟪x 1, Vv x⟫ = oblX0 x 3 * (⟪x 0, Vv x⟫ - ⟪x 1, Vv x⟫) +
       (oblX2 x 3 + oblX6 x 3) * (⟪x 2, Vv x⟫ - ⟪x 1, Vv x⟫) := by linear_combination hz3
   have hzv' : ⟪x v, Vv x⟫ - ⟪x 1, Vv x⟫ = oblX0 x v * (⟪x 0, Vv x⟫ - ⟪x 1, Vv x⟫) +
@@ -493,7 +494,8 @@ theorem i4_of (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) {s t : ℝ} (hs : 0 < 
   have hz := z3_lt F hS
   have hR : ⟪x 0, Vv x⟫ ≤ ⟪x 4, Vv x⟫ := le_trans hn (min_le_left _ _)
   have hS' : ⟪x 0, Vv x⟫ ≤ ⟪x 5, Vv x⟫ := le_trans hn (min_le_right _ _)
-  nlinarith [mul_nonneg hs.le (sub_nonneg.2 hR), mul_nonneg ht.le (sub_nonneg.2 hS')]
+  linarith only [mul_nonneg hs.le (sub_nonneg.2 hR), mul_nonneg ht.le (sub_nonneg.2 hS'), hPO, h3,
+    hz, hs, hR, ht, hS']
 
 /-! ## both facet signs negative is impossible (Astra A24 sec. 2) -/
 
@@ -545,13 +547,13 @@ theorem neg_core {p m n w u v : ℝ} (hp : 0 < p) (hw : p * w = m + n)
       · have := mul_lt_mul_of_pos_right h (show (0:ℝ) < 1 + v by linarith); linarith
     have e : p * (w * u * v - w - u - v - 2) = (m + n) * (1 + u) * (1 + v) - p * (1 + w) * (2 + u + v) := by
       linear_combination ((1 + u) * (1 + v)) * hw
-    have : p * (w * u * v - w - u - v - 2) < 0 := by nlinarith
-    nlinarith [mul_nonneg hp.le hΔ]
+    have : p * (w * u * v - w - u - v - 2) < 0 := by linarith only [hs', e]
+    linarith only [mul_nonneg hp.le hΔ, hs', e, hp, hΔ]
   constructor
   · rintro ⟨h2, h4⟩
-    refine key (by nlinarith) (by nlinarith) (Or.inr (by nlinarith))
+    refine key (by linarith only [hw, hB2, h2, hB4, h4]) (by linarith only [hw, hB2, h2, hB4, h4]) (Or.inr (by linarith only [hw, hB2, h2, hB4, h4]))
   · rintro ⟨h2, h4⟩
-    refine key (by nlinarith) (by nlinarith) (Or.inl (by nlinarith))
+    refine key (by linarith only [hw, hB2, h2, hB4, h4]) (by linarith only [hw, hB2, h2, hB4, h4]) (Or.inl (by linarith only [hw, hB2, h2, hB4, h4]))
 
 /-- On `CbarIn`: `N2 <= 0` forces `N4 >= 0`, and `N4 <= 0` forces `N2 >= 0`. -/
 theorem neg_excl (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) :

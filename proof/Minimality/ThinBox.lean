@@ -54,12 +54,12 @@ theorem posComb_of_bary_hull (V : Finset ℝ³) (R₂ : Matrix (Fin 3) (Fin 3) �
   set ε : ℝ := m / (1 + K) with hε
   have hεpos : 0 < ε := by positivity
   have hεK : ε * K < m := by
-    rw [hε, div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]; nlinarith
+    rw [hε, div_mul_eq_mul_div, div_lt_iff₀ (by linarith only [hK0, hmpos])]; linarith only [hK0, hmpos]
   have hbd : ∀ t : ℝ, |t| ≤ K → ε * t < m := by
     intro t ht
     have := neg_abs_le t
     have := le_abs_self t
-    nlinarith
+    nlinarith only [hεK, hεpos, ht, this]
   have ha₁ : 0 < l₁ x - ε * l₁ c := by
     have := hbd (l₁ c) (by simp only [hK]; linarith [abs_nonneg (l₂ c), abs_nonneg (l₃ c)])
     have := min_le_left (l₁ x) (min (l₂ x) (l₃ x))
@@ -90,7 +90,7 @@ theorem posComb_of_bary_hull (V : Finset ℝ³) (R₂ : Matrix (Fin 3) (Fin 3) �
     have h2 := hsum c
     field_simp
     simp only [a₁, a₂, a₃]
-    nlinarith [h1, h2]
+    nlinarith only [h1, h2, hεpos]
   · have hcsum : ε • c = ∑ w ∈ V, (ε / n) • φ w := by
       rw [hc, Finset.smul_sum]
       refine Finset.sum_congr rfl fun w _ => ?_

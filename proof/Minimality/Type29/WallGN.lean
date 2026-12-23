@@ -97,7 +97,7 @@ private theorem rim12364 (N : NF29 x) {q q2 q3 : ℝ³}
     · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
       first
       | (have h' := key_base m1; simp at h'; linarith)
-      | (have h' := key_base m3; simp at h'; linarith)
+      | (have h' := key_base m3; simp at h'; linarith only [z14, z46, h', z21, z63])
       | (simp at m1 m2 m3 m4; exact key_not_rev z46 z46' m4)
 
 /-- **`C.P ≤ 0`** (`A185` (4)), via `PRows.exchange2` + `(1 - t) * K < s * κ`. -/
@@ -150,13 +150,13 @@ theorem CP_nonpos (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
       have := congrArg (fun v => ⟪v, x 3 - x 4⟫) hK_eq
       simp only [inner_add_left, real_inner_smul_left] at this
       have hlhs : (k - h) * ⟪x 0 - x 5, x 3 - x 4⟫ + h * ⟪x 0 - x 2, x 3 - x 4⟫ ≤ 0 := by
-        nlinarith [sub_pos.2 hhk, H.hh, h05, h02]
+        nlinarith only [sub_pos.2 hhk, H.hh, h05, h02, hhk]
       linarith
     have hK_pos : 0 < k * a - h * c := H.x0F4
     have : s * (k * b + h * e - k + h) * ⟪x 5 - x 1, x 3 - x 4⟫ ≤
         (1 - t) * (k * a - h * c) * ⟪x 5 - x 1, x 3 - x 4⟫ := by
-      nlinarith [H.hs]
-    nlinarith
+      nlinarith only [H.hs, hKx, hs1, h2_ineq, hK_pos]
+    nlinarith only [this, hordS, hipY_pos]
   · exact hcp
 
 /-- **`U.C < 0`** (`A185` (6)), via the lex view `(-C, U, B)` on rim `12364`. -/
@@ -223,7 +223,7 @@ theorem UC_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
   · rw [FC 4]; refine mul_pos hD ?_; simp [ffp]; linarith [mul_pos H.hk ht0]
   · rw [FC 5]; simp [ffp]
   · rw [FU 5]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]
-  · rw [FC 6]; refine mul_pos hD ?_; simp [ffp]; nlinarith [mul_pos H.hs H.he, mul_pos hg ht0]
+  · rw [FC 6]; refine mul_pos hD ?_; simp [ffp]; linarith only [mul_pos H.hs H.he, mul_pos hg ht0, hg, ht0]
   · rw [FC 7]; refine mul_pos hD ?_; simp [ffp]; linarith
   · rw [FC 8]; simp [ffp]; exact Or.inr (by ring)
   · rw [FU 8]; simp [ffp]; exact Or.inr (by ring)
@@ -277,8 +277,8 @@ theorem G_pos (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
       dsimp [v0, w0]; linarith
     rcases le_or_gt β 0 with hβ | hβ
     · have : 0 ≤ -β * w0 := mul_nonneg (neg_nonneg.2 hβ) hw0_nonneg
-      nlinarith [mul_pos (mul_pos hS H.hk) hv0]
-    · nlinarith [mul_pos hSk_β hv0]
+      linarith only [mul_pos (mul_pos hS H.hk) hv0, h1, this, hS, hv0]
+    · nlinarith only [mul_pos hSk_β hv0, h1, hSk_β, hv0, hw0_le, hβ]
   exact pos_of_mul_pos_left hGC hCC.le
 
 end Minimality.H29.WallGN
@@ -334,7 +334,7 @@ private theorem rim02365L (N : NF29 x) {q : ℝ³} (f0 : ⟪(s0x_fac29 N.facets)
       have m3 : ⟪x _, q⟫ ≤ ⟪x _, q⟫ := key_base m3
       have m4 : ⟪x _, q⟫ ≤ ⟪x _, q⟫ := key_base m4
       simp at m1 m2 m3 m4
-      linarith
+      linarith only [z36, m4, z23, m3, z65]
 
 /-- `rowUY'` with `q ≤ 0`. -/
 private theorem rowUY0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
@@ -408,7 +408,7 @@ theorem wallGN_signs0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
       simp only [inner_add_left, inner_sub_left (_ • _) (_ • _), real_inner_smul_left] at hd
       have hYT' : ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 := by
         have hby : b * ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 := by
-          nlinarith [hd, h0T, hPT, hXT, H.hh, hah]
+          nlinarith only [hd, h0T, hPT, hXT, H.hh, hah]
         exact nonpos_of_mul_nonpos_right hby H.hb
       exact ⟨hYT', hPT⟩
     · obtain ⟨_, hYT', hPT⟩ := rowsT' N hN ha2 hb0 L H G hm
@@ -429,13 +429,13 @@ theorem wallGN_signs0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     simp only [inner_add_left, real_inner_smul_left] at hd
     have hH : 0 < k * b + h * e := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)
     have hXP : ⟪x 4 - x 1, x 3 - x 4⟫ < 0 := by
-      have : 0 < (-(k * a - h * c)) * ⟪x 4 - x 1, x 3 - x 4⟫ := by nlinarith [H.x0F4]
-      nlinarith [H.x0F4]
+      have : 0 < (-(k * a - h * c)) * ⟪x 4 - x 1, x 3 - x 4⟫ := by nlinarith only [H.x0F4, hQP, hd, hy, hH]
+      nlinarith only [H.x0F4, this]
     have hB_eq : x 4 - x 6 = (-(s - 1)) • (x 4 - x 1) + (-t) • (x 5 - x 1) := by
       rw [N.x1, N.x4, N.x5, N.x6]; simp only [nfP]; rw [← L.hs, ← L.ht]; module
     have hBdot := congrArg (fun v => ⟪v, x 3 - x 4⟫) hB_eq
     simp only [inner_add_left, real_inner_smul_left] at hBdot
-    nlinarith [H.ht]
+    nlinarith only [H.ht, hBP, hBdot, hs1, hXP, hy]
   have hDY : ⟪x 2 - x 3, x 5 - x 1⟫ < 0 := by
     have hTeq : TT x a h c e k = (-(a * (k - 1) - h * c)) • (x 3 - x 4) + (a - h) • (x 2 - x 3) := by
       unfold TT
@@ -444,7 +444,7 @@ theorem wallGN_signs0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     simp only [inner_add_right, real_inner_smul_right] at hd
     have hc1 : ⟪x 5 - x 1, x 2 - x 3⟫ = ⟪x 2 - x 3, x 5 - x 1⟫ := real_inner_comm _ _
     have hc2 : ⟪x 5 - x 1, TT x a h c e k⟫ = ⟪TT x a h c e k, x 5 - x 1⟫ := real_inner_comm _ _
-    nlinarith [mul_pos (neg_pos.2 hJ) hYP]
+    nlinarith only [mul_pos (neg_pos.2 hJ) hYP, hYT, hd, hJ, hYP, hah, hc1]
   have hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫ := by
     have hYeq : (s + t - 1) • (x 5 - x 1) = (-s) • (x 4 - x 6) + (s - 1) • (x 5 - x 6) := by
       rw [N.x1, N.x4, N.x5, N.x6]; simp only [nfP]; rw [← L.hs, ← L.ht]; module
@@ -454,7 +454,8 @@ theorem wallGN_signs0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
       real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
     have hc1 : ⟪x 5 - x 6, x 4 - x 6⟫ = ⟪x 4 - x 6, x 5 - x 6⟫ := real_inner_comm _ _
     have : 0 < (s + t - 1) * ⟪x 5 - x 6, x 5 - x 1⟫ := by
-      nlinarith [mul_pos hs1 hCC, mul_nonneg H.hs.le (neg_nonneg.2 hOB.2.2)]
+      nlinarith only [mul_pos hs1 hCC, mul_nonneg H.hs.le (neg_nonneg.2 hOB.2.2), hdC, hc1, hs1,
+        hCC]
     exact pos_of_mul_pos_right this hS.le
   have hUY := rowUY0 N hN L hs1 G.hg hq hCY hDY
   have hUB : ⟪x 3 - x 6, x 4 - x 6⟫ < 0 := by
@@ -464,7 +465,7 @@ theorem wallGN_signs0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     simp only [inner_add_right, real_inner_smul_right] at hd
     have : s * ⟪x 3 - x 6, x 4 - x 6⟫ < 0 := by
       have h1 : ⟪x 3 - x 6, x 5 - x 6⟫ < 0 := hUC
-      nlinarith [mul_neg_of_pos_of_neg hs1 h1, mul_nonneg hS.le hUY]
+      linarith only [mul_neg_of_pos_of_neg hs1 h1, mul_nonneg hS.le hUY, hd, hs1, h1, hS, hUY]
     exact neg_of_mul_neg_right this H.hs.le
   have hahs : h * s < a := by
     by_contra hle

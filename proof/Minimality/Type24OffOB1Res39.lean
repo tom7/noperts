@@ -64,23 +64,23 @@ private theorem j0close_tbe_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t :
     rw [hbe] at hD; have : (s + t - 1) * (1 / t) = (s + t - 1) / t := by ring
     linarith
   refine jc_rank5 _ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · exact jc_lt F hRA hd 4 6 0 0 0 0 0 1 h4 h6 (jc_lp3 (by ring) (by ring) (by nlinarith))
+  · exact jc_lt F hRA hd 4 6 0 0 0 0 0 1 h4 h6 (jc_lp3 (by ring) (by ring) (by linarith only [hf6]))
   · exact jc_lt F hRA hd 4 2 0 0 0 (vmAl x) (vmBe x) (vmGa x) h4 h2 (jc_lp1 (by
-      rw [hbe]; nlinarith [mul_pos hbpos hB]))
+      rw [hbe]; linarith only [mul_pos hbpos hB, hbpos, hB]))
   · exact jc_lt F hRA hd 4 5 0 0 0 ((s + t - 1) / t) (1 / t) 0 h4 h5' (jc_lp1 (by
-      nlinarith [mul_pos hbpos hB]))
-  · exact jc_lt F hRA hd 4 3 0 0 0 0 1 0 h4 h3 (jc_lp1 (by nlinarith))
+      linarith only [mul_pos hbpos hB, hbpos, hB]))
+  · exact jc_lt F hRA hd 4 3 0 0 0 0 1 0 h4 h3 (jc_lp1 (by linarith only [hB]))
   · exact jc_lt F hRA hd 6 2 0 0 1 (vmAl x) (vmBe x) (vmGa x) h6 h2 (jc_lp1 (by
-      rw [hbe]; nlinarith [mul_pos hbpos hB]))
+      rw [hbe]; linarith only [mul_pos hbpos hB, hbpos, hB]))
   · exact jc_lt F hRA hd 6 5 0 0 1 ((s + t - 1) / t) (1 / t) 0 h6 h5' (jc_lp1 (by
-      nlinarith [mul_pos hbpos hB]))
-  · exact jc_lt F hRA hd 6 3 0 0 1 0 1 0 h6 h3 (jc_lp1 (by nlinarith))
+      linarith only [mul_pos hbpos hB, hbpos, hB]))
+  · exact jc_lt F hRA hd 6 3 0 0 1 0 1 0 h6 h3 (jc_lp1 (by linarith only [hB]))
   · exact jc_lt F hRA hd 2 5 (vmAl x) (vmBe x) (vmGa x) ((s + t - 1) / t) (1 / t) 0 h2 h5'
-      (jc_lp2 (by rw [hbe]; ring) (by nlinarith [mul_pos hA hA']))
+      (jc_lp2 (by rw [hbe]; ring) (by linarith only [mul_pos hA hA', hA, hA']))
   · exact jc_lt F hRA hd 2 3 (vmAl x) (vmBe x) (vmGa x) 0 1 0 h2 h3
-      (jc_lp1 (by rw [hbe]; nlinarith [mul_pos (sub_pos.2 hb1) hB]))
+      (jc_lp1 (by rw [hbe]; linarith only [mul_pos (sub_pos.2 hb1) hB, hb1, hB]))
   · exact jc_lt F hRA hd 5 3 ((s + t - 1) / t) (1 / t) 0 0 1 0 h5' h3
-      (jc_lp1 (by nlinarith [mul_pos (sub_pos.2 hb1) hB]))
+      (jc_lp1 (by linarith only [mul_pos (sub_pos.2 hb1) hB, hb1, hB]))
 
 set_option maxHeartbeats 2000000 in
 /-- Piece fact 2. -/
@@ -99,7 +99,7 @@ private theorem j0close_ga_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : 
   have h2 := jc_x2 F hRA hd
   have hbe : 1 / t < vmBe x := by rw [div_lt_iff₀ ht0]; linarith
   have hbpos : 0 < 1 / t := by positivity
-  have hal : 0 < vmAl x := by nlinarith [mul_pos hm (hbpos.trans hbe)]
+  have hal : 0 < vmAl x := by linarith only [mul_pos hm (hbpos.trans hbe), hD, hm, hbpos, hbe]
   refine ⟨⟨3, 2, ?_⟩, Or.inr (Or.inl ⟨?_, ?_⟩)⟩
   · have hD' : x 4 - x 0 = -(x 0 - x 4) := (neg_sub _ _).symm
     have key := jc_ds_core (fun i => x (quad 6 4 5 2 i)) (x 4) (x 0 - x 4) (x 3 - x 4) (x 6 - x 4)
@@ -113,7 +113,7 @@ private theorem j0close_ga_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : 
       hga (by positivity) hbpos hal hbe
     rw [hD']
     exact key
-  · rw [jc_f2 F hRA hd]; nlinarith
+  · rw [jc_f2 F hRA hd]; nlinarith only [hn, hf6]
   · refine jc_chi (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) (F.N 3) (x 5 - x 4) (x 2 - x 4) hab hac hbc
       (real_inner_self_pos.2 (sub_ne_zero_of_ne F (by decide)))
       (real_inner_self_pos.2 (sub_ne_zero_of_ne F (by decide)))

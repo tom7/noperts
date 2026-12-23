@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type21SAT.RowSound
+public import Minimality.Type21SAT.Shape
 
 @[expose] public section
 
@@ -16,6 +16,8 @@ set_option maxRecDepth 100000
 open scoped RealInnerProductSpace
 open Classical
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H21.SAT.shape
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 

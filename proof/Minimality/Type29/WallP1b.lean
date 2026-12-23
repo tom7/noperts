@@ -128,20 +128,22 @@ private theorem row13_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a 
   have hdX : dX < 0 := by
     by_contra h0
     push Not at h0
-    nlinarith [mul_nonneg hK.le h0, mul_pos hH (neg_pos.2 hDY')]
+    linarith only [mul_nonneg hK.le h0, mul_pos hH (neg_pos.2 hDY'), hDQ, eQ, hK, h0, hH, hDY']
   have hBD : 0 < ⟪x 4 - x 6, x 2 - x 3⟫ := by
-    rw [e46]; nlinarith [mul_pos (by linarith : (0:ℝ) < s - 1) (neg_pos.2 hdX), mul_pos H.ht (neg_pos.2 hDY')]
+    rw [e46]; linarith only [mul_pos (by linarith : (0:ℝ) < s - 1) (neg_pos.2 hdX), mul_pos H.ht (neg_pos.2 hDY'), hs1, hdX, hDY']
   have hCD : 0 < ⟪x 5 - x 6, x 2 - x 3⟫ := by
     rw [e56]
     refine pos_of_mul_pos_right (a := k * a - h * c) ?_ hK.le
-    nlinarith [mul_le_mul_of_nonneg_left hKX H.hs.le, mul_pos hL (neg_pos.2 hDY')]
+    linarith only [mul_le_mul_of_nonneg_left hKX H.hs.le, mul_pos hL (neg_pos.2 hDY'), hKX, hL,
+      hDY']
   have hED : 0 < ⟪x 0 - x 5, x 2 - x 3⟫ := by
     rw [e05]
     refine pos_of_mul_pos_right (a := k) ?_ H.hk.le
     have e1 : k * (h * dP + (h - a) * dX + (b - 1) * dY) =
         h * (k * dP - (1 + c - k) * dX - e * dY) - ((k * a - h * c) - h) * dX + ((k * b + h * e) - k) * dY := by ring
     rw [e1]
-    nlinarith [mul_pos H.hh h24, mul_nonneg (sub_nonneg.2 hKh) (neg_pos.2 hdX).le, mul_pos (sub_pos.2 hHk) (neg_pos.2 hDY')]
+    nlinarith only [mul_pos H.hh h24, mul_nonneg (sub_nonneg.2 hKh) (neg_pos.2 hdX).le,
+      mul_pos (sub_pos.2 hHk) (neg_pos.2 hDY'), h24, hKh, hdX, hHk, hDY', e24, hK]
   have := Far.row_D N hN L hg hJ hk1 hBD hCD hED
   linarith
 
@@ -176,7 +178,7 @@ theorem openP1_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
     · have h1 : 0 < -N.a2 * (1 - N.h0) := mul_pos H.hc (sub_pos.2 hlt)
       by_contra hk
       push Not at hk
-      nlinarith [mul_nonneg H.ha.le (sub_nonneg.2 hk)]
+      linarith only [mul_nonneg H.ha.le (sub_nonneg.2 hk), hq, h1, hk]
     · rw [heq] at hhk
       rw [heq, sub_self, mul_zero] at hq'
       nlinarith [mul_pos H.ha (sub_pos.2 hhk)]
@@ -200,11 +202,11 @@ theorem openP1_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
       rcases WallH4.h4_or_tie H.ha H.hh hb hha H.hst (by linarith) hE' (fun h => hP hs (by rw [← mul_assoc]; exact h)) with h | h
       · linarith
       · have := Tie356.tie356_h4_le N (fun h => hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj h)) hD.hOB L
-          H.hb H.hh H.hc H.he H.hk (by nlinarith [H.x2F7, H.ht, H.he, hs]) hha hs H.ht ht (by linarith [H.x2F7])
+          H.hb H.hh H.hc H.he H.hk (by linarith only [H.x2F7, H.ht, H.he, hs, hq, hJ0, hk1]) hha hs H.ht ht (by linarith only [H.x2F7, hq, hJ0, hk1])
           (by linarith [H.x0F8]) h
         linarith
     · push Not at hb
-      nlinarith [H.hh, H.he, H.hk]
+      nlinarith only [H.hh, H.he, H.hk, hhk, hV, hb, hk1]
   have hu := WallU.u_of_h4 hha H.hst (by linarith [h4]) (fun h => hP hs (by rw [← mul_assoc]; exact h))
   have hGA := hWG hs.le hqle hhk
   -- the cell III of the strict order
@@ -232,13 +234,14 @@ theorem openP1_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
     rcases hGA.hga with h1 | h1
     · by_contra hkc
       push Not at hkc
-      nlinarith [mul_nonneg H.ht.le (sub_nonneg.2 hkc), mul_pos (sub_pos.2 hs) H.he]
-    · nlinarith [mul_pos H.hk (sub_pos.2 hs)]
+      linarith only [mul_nonneg H.ht.le (sub_nonneg.2 hkc), mul_pos (sub_pos.2 hs) H.he, h1, hkc,
+        hs]
+    · linarith only [mul_pos H.hk (sub_pos.2 hs), h1, hs]
   have hg : 0 < 1 + c - k := by linarith
-  have hal : 0 < h * c + a * (1 - k) := by nlinarith [H.hc]
+  have hal : 0 < h * c + a * (1 - k) := by linarith only [H.hc, hq]
   have G : GuardT a b h c e k s t := ⟨hs, ht, hg, hhk, hha, hHM, hck.le, h4, hal, hu⟩
   have hord := ordS0 N hN hD.hOB hD.ha2 hD.hb0 L H hs hq0 hk1 hhk hha hF4 /- ht -/ hHM (by linarith)
-  have hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c) := by nlinarith [mul_pos H.hs (sub_pos.2 hhk)]
+  have hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c) := by linarith only [mul_pos H.hs (sub_pos.2 hhk), hord, hhk]
   have hF0 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
     rw [hq0, sub_self, mul_zero, sub_zero]
     exact mul_pos H.hs (add_pos (mul_pos H.hb (by linarith)) (mul_pos H.he (by linarith)))
@@ -257,7 +260,7 @@ theorem openP1_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
   obtain ⟨hAC, -⟩ := rowsC N hN hD.ha2 hD.hb0 L H ht hg hL hF0
   have hUC := WallGN.UC_neg N hN hD.hOB hD.hZ L H ht hg hL hF0 hCP hAC
   have hGpos := WallGN.G_pos N L H ht hck.le hD.hOB.2.2 hUC hCP hAC
-  have hJ' : a * (k - 1) - h * c < 0 := by nlinarith [H.hc]
+  have hJ' : a * (k - 1) - h * c < 0 := by linarith only [H.hc, hal]
   obtain ⟨hYP, hCY, hDY, hUY, hUB, hahs⟩ :=
     wallGN_signs0 N hN hD.hOB hD.ha2 hD.hb0 L H G hL (by linarith) hJ' hUC hGA.has
   obtain ⟨-, hYT, hPT⟩ := rowsT' N hN hD.ha2 hD.hb0 L H G (by linarith)

@@ -81,7 +81,7 @@ theorem d45_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < D45 x := by
     have e24 : (-F.f 2 (x 1)) * (oblX0 x 4 + oblX2 x 4 - omega5 x * oblX6 x 4 - 1) = F.f 2 (x 4) := by
       rw [ev24, h6_eq]; ring
     have hpos1 : 0 < -F.f 2 (x 1) := by linarith
-    nlinarith
+    nlinarith only [hneg, e24, h1]
   have e_comb : (α - β) * D45 x +
       α * oblX6 x 5 * (oblX0 x 4 + oblX2 x 4 - omega5 x * oblX6 x 4 - 1) = 0 := by
     have := eq5 F
@@ -93,7 +93,7 @@ theorem d45_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < D45 x := by
     have : α * oblX6 x 5 * (oblX0 x 4 + oblX2 x 4 - omega5 x * oblX6 x 4 - 1) < 0 :=
       mul_neg_of_pos_of_neg (mul_pos hα hc5) (by linarith)
     linarith
-  nlinarith
+  nlinarith only [e_comb, hrhs_pos, f3_2]
 
 theorem lemmaM_coords {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     ∃ s t : ℝ, 0 < s ∧ 0 < t ∧

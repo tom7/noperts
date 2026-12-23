@@ -30,7 +30,7 @@ private theorem k0tie_d016_neg (A B C a1 b1 c1 b2 g : ℝ) (hA : 0 < A) (hB : 0 
     -A * a1 * (1 - a1) + B * b1 ^ 2 - C * c1 * (1 - c1) < 0 := by
   have hb2 : 0 < b2 := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg hc1.le (neg_nonneg.2 h), mul_pos hb1 hg]
+    linarith only [mul_nonneg hc1.le (neg_nonneg.2 h), mul_pos hb1 hg, hW, hc1, h, hb1, hg]
   have key : g * (-A * a1 * (1 - a1) + B * b1 ^ 2 - C * c1 * (1 - c1)) =
       -(g * A * a1 * (1 - a1)) - B * (b1 * (c1 * b2 - b1 * g) + c1 * b2 * (1 - c1 - b1)) := by
     linear_combination (-c1 * (1 - c1)) * htie
@@ -39,7 +39,7 @@ private theorem k0tie_d016_neg (A B C a1 b1 c1 b2 g : ℝ) (hA : 0 < A) (hB : 0 
   have h2 : 0 < B * (b1 * (c1 * b2 - b1 * g) + c1 * b2 * (1 - c1 - b1)) :=
     mul_pos hB (add_pos (mul_pos hb1 hW) (mul_pos (mul_pos hc1 hb2) (by linarith)))
   by_contra h; push Not at h
-  nlinarith [mul_nonneg hg.le h]
+  linarith only [mul_nonneg hg.le h, key, h1, h2, hg, h]
 
 theorem k0le_lexne (a b d0 d1 d2 : ℝ³)
     (h : ⟪a - b, d0⟫ ≠ 0 ∨ ⟪a - b, d1⟫ ≠ 0 ∨ ⟪a - b, d2⟫ ≠ 0) :
@@ -147,8 +147,8 @@ private theorem k0le_h5 (p q z0 z3 : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) (hz3 : 0 
     (1 - p) * z0 - q * z3 < 0 ∨ 0 < p * z0 + (q - 1) * z3 := by
   by_contra hh; push Not at hh
   obtain ⟨h1, h2⟩ := hh
-  nlinarith [mul_nonneg hp.le h1, mul_nonneg (sub_nonneg.2 hp1) (neg_nonneg.2 h2),
-    mul_pos hz3 (sub_pos.2 hpq)]
+  linarith only [mul_nonneg hp.le h1, mul_nonneg (sub_nonneg.2 hp1) (neg_nonneg.2 h2),
+    mul_pos hz3 (sub_pos.2 hpq), hp, h1, hp1, h2, hz3, hpq]
 
 set_option maxHeartbeats 1000000 in
 private theorem k0R4_tie_core (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
@@ -175,19 +175,19 @@ private theorem k0R4_tie_core (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c
     have K2 := k0fc_f_lin F 3 2 a2 b2 g hx2
     rw [F.zero 3 4 (by decide), F.zero 3 0 (by decide), F.zero 3 3 (by decide)] at K1 K2
     have n6 := F.neg 3 6 (by decide)
-    nlinarith [mul_pos (sub_pos.2 hcg) (neg_pos.2 n6)]
+    linarith only [mul_pos (sub_pos.2 hcg) (neg_pos.2 n6), K1, K2, hcg, n6]
   have f4 : F.f 4 (x 2) < F.f 4 (x 1) := by
     have K1 := k0fc_f_lin F 4 1 a1 b1 c1 hx1
     have K2 := k0fc_f_lin F 4 2 a2 b2 g hx2
     rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at K1 K2
     have n3 := F.neg 4 3 (by decide)
-    nlinarith [mul_pos (sub_pos.2 hbb) (neg_pos.2 n3)]
+    linarith only [mul_pos (sub_pos.2 hbb) (neg_pos.2 n3), K1, K2, hbb, n3]
   have f8 : F.f 8 (x 2) < F.f 8 (x 1) := by
     have K1 := k0fc_f_lin F 8 1 a1 b1 c1 hx1
     have K2 := k0fc_f_lin F 8 2 a2 b2 g hx2
     rw [F.zero 8 4 (by decide), F.zero 8 3 (by decide), F.zero 8 6 (by decide)] at K1 K2
     have n0 := F.neg 8 0 (by decide)
-    nlinarith [mul_pos (sub_pos.2 ha12) (neg_pos.2 n0)]
+    linarith only [mul_pos (sub_pos.2 ha12) (neg_pos.2 n0), K1, K2, ha12, n0]
   have hD' : det3 (x 2 - x 1) (x 2 - x 4) (x 0 - x 4) ≠ 0 := by
     have e1 : x 2 - x 1 = (a2 - a1) • (x 0 - x 4) + (b2 - b1) • (x 3 - x 4) +
         (g - c1) • (x 6 - x 4) := by
@@ -213,7 +213,7 @@ private theorem k0R4_tie_core (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c
       linear_combination (-(g - c1)) * htie
     rw [e36]
     by_contra h; push Not at h
-    nlinarith [mul_nonneg pg.le (neg_nonneg.2 h), mul_pos hβ hW]
+    linarith only [mul_nonneg pg.le (neg_nonneg.2 h), mul_pos hβ hW, key, pg, h, hβ, hW]
   have e10 : ⟪x 1 - x 0, x 2 - x 1⟫ = -⟪x 0 - x 1, x 2 - x 1⟫ := by
     rw [← inner_neg_left, neg_sub]
   have e61 : ⟪x 6 - x 1, x 2 - x 1⟫ = ⟪x 2 - x 1, x 6 - x 1⟫ := real_inner_comm _ _
@@ -261,8 +261,8 @@ theorem k0R4_Q2_tie_c (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 
   have hW := (k0ws_fac F a1 b1 c1 a2 b2 g 1 q hx1 hx2 hx5).1
   have hbb : b1 < b2 := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg pb1.le (sub_nonneg.2 hg1), mul_nonneg pc1.le (sub_nonneg.2 h),
-      mul_pos pb1 (by linarith : (0 : ℝ) < 1 - c1)]
+    linarith only [mul_nonneg pb1.le (sub_nonneg.2 hg1), mul_nonneg pc1.le (sub_nonneg.2 h),
+      mul_pos pb1 (by linarith : (0 : ℝ) < 1 - c1), hW, pb1, hg1, pc1, h, hbc]
   exact k0R4_tie_core F h3 a1 b1 c1 a2 b2 g 1 q hx1 hx2 hx5 ha1 (by linarith) hbb
     (by linarith) hbc le_rfl (by linarith) hO hr
 
@@ -312,12 +312,12 @@ theorem k0R4_split_b2'' (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   have hmuB := k0vb_mu_B3 F hmu
   have hmut : t < mu := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 h) hB3.le]
+    linarith only [mul_nonneg (sub_nonneg.2 h) hB3.le, hb2, hmuB, h, hB3]
   have hmu1 : 1 < mu := lt_trans ht1 hmut
   have hDK : k0DK x < 0 := by
-    rw [hDKe]; nlinarith
+    rw [hDKe]; nlinarith only [hb2, hmuB, ht1, hB3]
   have hb2g : 1 < b2 := by
-    rw [hb2']; nlinarith [mul_pos (sub_pos.2 hmut) hq0]
+    rw [hb2']; linarith only [mul_pos (sub_pos.2 hmut) hq0, htq, hmut, hq0]
   have hb1c1 := k0r4x_b1c1 F h3 a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hq1 hB2
   have hc1 : c1 < 1 := by linarith
   have hb1 : b1 < 1 := by linarith
@@ -327,7 +327,8 @@ theorem k0R4_split_b2'' (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   by_cases hV : a1 < 1 ∧ a1 < a2
   · have hf0 := k0vb_f0_sep F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hV.1 hV.2 hbb hcg
     have hA4 : 0 ≤ (1 - c1) * b2 + (g - 1) * b1 := by
-      nlinarith [mul_pos (sub_pos.2 hc1) pb2, mul_nonneg (sub_nonneg.2 hg1) pb1.le]
+      linarith only [mul_pos (sub_pos.2 hc1) pb2, mul_nonneg (sub_nonneg.2 hg1) pb1.le, hc1, pb2,
+        hg1, pb1]
     obtain ⟨hE1, hE5⟩ := k0vb_f15e F
     have hW1 := k0vb_f1w F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hg1
     have hW5 := k0vb_f5w F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hA4 hg1

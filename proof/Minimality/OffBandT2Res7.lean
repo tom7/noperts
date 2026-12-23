@@ -86,16 +86,18 @@ theorem t2_signs (F : S0xFac 9 s0x_S24 x) {al be : ℝ}
   have n43 := F.neg 4 3 (by decide)
   refine ⟨?_, ?_, by linarith, n43⟩
   · by_contra h; push Not at h
-    nlinarith [mul_nonneg (show 0 ≤ -be by linarith) (show 0 ≤ -F.f 3 (x 6) by linarith)]
+    linarith only [mul_nonneg (show 0 ≤ -be by linarith) (show 0 ≤ -F.f 3 (x 6) by linarith),
+      h, n36, a3, n32]
   · by_contra h; push Not at h
-    nlinarith [mul_nonneg (show 0 ≤ -(al + be) by linarith) (show 0 ≤ -F.f 7 (x 4) by linarith)]
+    linarith only [mul_nonneg (show 0 ≤ -(al + be) by linarith) (show 0 ≤ -F.f 7 (x 4) by linarith),
+      h, n74, a7, n75]
 
 theorem t2_al_neg (F : S0xFac 9 s0x_S24 x) {al be : ℝ}
     (hd : x 2 - x 5 = al • (x 3 - x 4) + be • (x 6 - x 4)) :
     al < 0 ↔ F.f 4 (x 5) < F.f 4 (x 2) := by
   obtain ⟨-, -, h, h3⟩ := t2_signs F hd
   constructor
-  · intro ha; nlinarith
+  · intro ha; nlinarith only [h, h3, ha]
   · intro hf; by_contra hc; push Not at hc; nlinarith
 
 /-- Facet 1 = `016` on T2: `f1 x5 < f1 x2` whenever `al ≤ 0`, `be > 0`, `s ≥ 1`, `t > 0`. -/
@@ -111,9 +113,10 @@ theorem t2_f1 (F : S0xFac 9 s0x_S24 x) {s t al be : ℝ} (hs : 1 ≤ s) (ht : 0 
   have n4 := F.neg 1 4 (by decide)
   have n5 := F.neg 1 5 (by decide)
   have k : F.f 1 (x 3) - F.f 1 (x 4) < 0 := by
-    nlinarith [mul_nonneg (show 0 ≤ s - 1 by linarith) (show 0 ≤ -F.f 1 (x 4) by linarith),
-      mul_pos ht (show 0 < -F.f 1 (x 5) by linarith)]
-  nlinarith [mul_nonneg_of_nonpos_of_nonpos hal k.le, mul_pos hbe (show 0 < -F.f 1 (x 4) by linarith)]
+    linarith only [mul_nonneg (show 0 ≤ s - 1 by linarith) (show 0 ≤ -F.f 1 (x 4) by linarith),
+      mul_pos ht (show 0 < -F.f 1 (x 5) by linarith), hs, n4, d1, ht, n5]
+  linarith only [mul_nonneg_of_nonpos_of_nonpos hal k.le,
+    mul_pos hbe (show 0 < -F.f 1 (x 4) by linarith), n4, a, hal, k, hbe]
 
 /-! ## (2) Pure lex lemmas for the popped rim `rimP3 = 6 4 3 5 2` -/
 
@@ -215,7 +218,8 @@ theorem lexAny_resB2T (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
       rw [h, mul_zero, zero_sub] at iid
       have hst : 0 < s + t - 1 := by linarith
       by_contra hc; push Not at hc
-      nlinarith [mul_nonneg hst.le hc, mul_pos (show 0 < s - 1 by linarith) q35]
+      linarith only [mul_nonneg hst.le hc, mul_pos (show 0 < s - 1 by linarith) q35, hs, iid,
+        hst, hc, q35]
     · exact h
   have hz : ⟪x 3 - x 4, x 5 - x 2⟫ = 0 := by
     rw [← neg_sub (x 2) (x 5), inner_neg_right, real_inner_comm, z25, neg_zero]
@@ -269,7 +273,7 @@ theorem lexAny_j64 (F : S0xFac 9 s0x_S24 x) {s t al be : ℝ}
     real_inner_self_pos.mpr (sub_ne_zero.2 (hinj.ne (by decide : (3 : Fin 7) ≠ 4)))
   have hb25 : ⟪x 2, x 3 - x 4⟫ - ⟪x 5, x 3 - x 4⟫ = al * ⟪x 3 - x 4, x 3 - x 4⟫ := by
     rw [← inner_sub_left]; exact i1
-  have h25 : ⟪x 2, x 3 - x 4⟫ < ⟪x 5, x 3 - x 4⟫ := by nlinarith [mul_neg_of_neg_of_pos hal hBB]
+  have h25 : ⟪x 2, x 3 - x 4⟫ < ⟪x 5, x 3 - x 4⟫ := by linarith only [mul_neg_of_neg_of_pos hal hBB, hb25, hal, hBB]
   have hb64 : ⟪x 6, x 3 - x 4⟫ = ⟪x 4, x 3 - x 4⟫ := by rw [inner_sub_left] at hnB; linarith
   have hd64 : ⟪x 6, x 4 - x 0⟫ = ⟪x 4, x 4 - x 0⟫ := by rw [inner_sub_left] at hnD; linarith
   have h24 : ⟪x 2, x 3 - x 4⟫ ≤ ⟪x 4, x 3 - x 4⟫ := by
@@ -291,8 +295,9 @@ theorem lexAny_j64 (F : S0xFac 9 s0x_S24 x) {s t al be : ℝ}
     rw [hB, inner_sub_left, inner_sub_left]
   have h04 : ⟪x 0, x 3 - x 4⟫ < ⟪x 4, x 3 - x 4⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (show 0 ≤ s - 1 by linarith) (show 0 ≤ ⟪x 0, x 3 - x 4⟫ - ⟪x 4, x 3 - x 4⟫ by linarith),
-      mul_pos ht (show 0 < ⟪x 0, x 3 - x 4⟫ - ⟪x 5, x 3 - x 4⟫ by linarith)]
+    linarith only [mul_nonneg (show 0 ≤ s - 1 by linarith) (show 0 ≤ ⟪x 0, x 3 - x 4⟫ - ⟪x 4, x 3 - x 4⟫ by linarith),
+      mul_pos ht (show 0 < ⟪x 0, x 3 - x 4⟫ - ⟪x 5, x 3 - x 4⟫ by linarith), hs, hc, hBB, hBB',
+      ht, h54]
   have hBD : ⟪x 3 - x 4, x 4 - x 0⟫ = ⟪x 4, x 3 - x 4⟫ - ⟪x 0, x 3 - x 4⟫ := by
     rw [real_inner_comm, inner_sub_left]
   have hR4 : ⟪x 0, x 5 - x 2⟫ < ⟪x 4, x 5 - x 2⟫ := by
@@ -300,7 +305,8 @@ theorem lexAny_j64 (F : S0xFac 9 s0x_S24 x) {s t al be : ℝ}
       rw [← inner_sub_left, ← neg_sub (x 2) (x 5), inner_neg_right,
         real_inner_comm (x 2 - x 5) (x 4 - x 0), i2]
     rw [hBD] at r4
-    nlinarith [mul_neg_of_neg_of_pos hal (show 0 < ⟪x 4, x 3 - x 4⟫ - ⟪x 0, x 3 - x 4⟫ by linarith)]
+    linarith only [mul_neg_of_neg_of_pos hal (show 0 < ⟪x 4, x 3 - x 4⟫ - ⟪x 0, x 3 - x 4⟫ by linarith),
+      h04, r4, hal]
   have hR1 : ⟪x 2, x 5 - x 2⟫ < ⟪x 0, x 5 - x 2⟫ := by
     have rf : ⟪x 0, x 5 - x 2⟫ - ⟪x 2, x 5 - x 2⟫ =
         al * ⟪x 2 - x 0, x 3 - x 4⟫ + be * ⟪x 2 - x 0, x 6 - x 4⟫ := by
@@ -316,9 +322,10 @@ theorem lexAny_j64 (F : S0xFac 9 s0x_S24 x) {s t al be : ℝ}
     have hnn : 0 ≤ ⟪x 6 - x 4, x 6 - x 4⟫ := real_inner_self_nonneg
     rcases le_or_gt 0 ⟪x 2 - x 0, x 3 - x 4⟫ with hc | hc
     · rw [fb] at rf
-      nlinarith [mul_nonneg hab.le hc, mul_pos hbe hZ]
+      linarith only [mul_nonneg hab.le hc, mul_pos hbe hZ, rf, hab, hc, hbe, hZ]
     · rw [fa] at rf
-      nlinarith [mul_pos_of_neg_of_neg hal hc, mul_nonneg (mul_nonneg hbe.le hbe.le) hnn]
+      linarith only [mul_pos_of_neg_of_neg hal hc, mul_nonneg (mul_nonneg hbe.le hbe.le) hnn, rf,
+        hal, hc, hbe, hnn]
   exact lexAny_of_e25_lvl0 F hσ h1 (Or.inl h4) hR1 (Or.inl hR4)
 
 /-- The `52`-pair tie left open: `x5 - x2 ⊥ x3 - x4, x4 - x0` and `x3 ≡ x5` at depth `x3 - x4`. -/

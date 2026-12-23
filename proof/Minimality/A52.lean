@@ -76,10 +76,10 @@ private theorem core {L m yJ yN nn S s lam h n8J n8N : ℝ} (hL : 0 < L) (hS : 0
     pos_of_mul_pos_right (by rw [e2]; exact mul_pos hL (by linarith)) hSh.le
   have hmL : m < lam * L := by
     have h1 : nn * L ≤ lam * m * L := mul_le_mul_of_nonneg_right MN hL.le
-    nlinarith
+    nlinarith only [ZN, hS, MN, hlam, ZJ, hh, hsl]
   have hyJ : yJ ≤ 0 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos hsl hc, mul_nonneg hSh.le yN0]
+    linarith only [mul_pos hsl hc, mul_nonneg hSh.le yN0, Zy, hsl, hc, hSh, yN0]
   have e3 : S * (lam * n8J + h * n8N) = lam * n8J * (S + h - h * s) := by
     linear_combination h * e8
   have hX : 0 ≤ S + h - h * s :=
@@ -87,7 +87,7 @@ private theorem core {L m yJ yN nn S s lam h n8J n8N : ℝ} (hL : 0 < L) (hS : 0
   have hkL : h * m ≤ lam * L := by
     by_contra hc; push Not at hc
     have h1 := mul_lt_mul_of_pos_left hc hs
-    nlinarith [mul_nonneg hX hm.le]
+    linarith only [mul_nonneg hX hm.le, ZJ, h1, hX, hm]
   have e4 : (S + h) * (yN * L + m * yJ) = 0 := by linear_combination L * Zy + yJ * ZJ
   have hyNL : yN * L = -m * yJ := by
     rcases mul_eq_zero.1 e4 with h1 | h1
@@ -95,7 +95,7 @@ private theorem core {L m yJ yN nn S s lam h n8J n8N : ℝ} (hL : 0 < L) (hS : 0
     · linarith
   have h64 : lam * L < L + yJ := by
     have h1 := mul_lt_mul_of_pos_right DN hL
-    have h2 : 0 < m * ((1 - lam) * L + yJ) := by nlinarith
+    have h2 : 0 < m * ((1 - lam) * L + yJ) := by linarith only [hyNL, h1]
     have := pos_of_mul_pos_right h2 hm.le
     linarith
   exact ⟨hm, hmL, hyJ, hkL, h64, hyNL⟩
@@ -125,7 +125,8 @@ theorem tieM {L m yJ yN yy p r a : ℝ} (hL : 0 < L) (hp : 0 < p) (hr : 0 < r) (
     linear_combination L * ey - (1 + r) * e1 + yJ * eJ
   by_contra hc; push Not at hc
   have h1 := mul_nonneg (mul_nonneg (add_pos hp hr).le hc) hL.le
-  nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 + r) (by linarith : 0 < yy * L - yJ ^ 2)]
+  linarith only [mul_pos (by linarith : (0 : ℝ) < 1 + r) (by linarith : 0 < yy * L - yJ ^ 2),
+    hr, hcs, hid, h1]
 
 /-! ## facet signs -/
 
@@ -269,7 +270,7 @@ private theorem n5facts (F : S0xFac 9 s0x_S24 x) {s t lam : ℝ} (C : PgCtx x F 
   · refine ⟨?_, h⟩
     rw [hu] at h
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hS.le hc]
+    linarith only [mul_nonneg hS.le hc, h, hS, hc]
   · exact ⟨h, by rw [hu]; nlinarith [mul_pos hS (neg_pos.2 h)]⟩
 
 /-- the Orth235 closing view `(Z, x6 - x5, 0)`, rim `5 2 6 3`, up set `{6, 7}`. -/
@@ -516,7 +517,7 @@ theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : �
     linarith only [hDN]
   rw [gyN] at hyN0
   obtain ⟨hm, hmL, hyJ, hkL, h64, hyNL⟩ := core (m := -NJ) (yJ := yJ) (yN := yN) (nn := nn) hL0 hS hs hlam hh
-    (by linear_combination -zJ) (by linear_combination zy) (by linarith) (by linarith) (by linarith)
+    (by linear_combination -zJ) (by linear_combination zy) (by linarith only [zN, mN, dN]) (by linarith only [zN, mN, dN]) (by linarith only [zN, mN, dN])
     hyN0 z8 e8 n8J
   have hk : S * NJ + s * lam * L = h * (-NJ) := by linear_combination zJ
   -- OB1 comparisons along `J`
@@ -600,7 +601,7 @@ theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : �
     linarith only [e, mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + Yf x 3 2) hc,
       mul_pos (by linarith : (0 : ℝ) < Yf x 3 0 - 1) (neg_pos.2 f31)]
   have n3C : ⟪F.N 3, x 6 - x 1⟫ < 0 := by
-    rw [show x 6 - x 1 = (x 2 - x 1) + (x 6 - x 2) by abel, inner_add_right, n3J]; linarith
+    rw [show x 6 - x 1 = (x 2 - x 1) + (x 6 - x 2) by abel, inner_add_right, n3J]; linarith only [n3B]
   have hT12 : ⟪F.N 5, x 2 - x 1⟫ = 0 := fz F 5 2 1 (by decide) (by decide)
   have hT16 : ⟪F.N 5, x 6 - x 1⟫ = 0 := fz F 5 6 1 (by decide) (by decide)
   have zJ5 : ⟪x 6 - x 2, F.N 5⟫ = 0 := by rw [real_inner_comm]; exact n5J
@@ -611,15 +612,15 @@ theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : �
   have e5_43 : 0 < ⟪F.N 5, x 4 - x 3⟫ := by
     rw [show x 4 - x 3 = (x 4 - x 5) - (x 3 - x 5) by abel, inner_sub_right, e4,
       real_inner_smul_right, n5J]
-    linarith
+    linarith only [h5u]
   have e5_04 : 0 < ⟪F.N 5, x 0 - x 4⟫ := by
     rw [show x 0 - x 4 = -(x 5 - x 0) - (x 4 - x 5) by abel, inner_sub_right, inner_neg_right, e4,
       real_inner_smul_right, n5J]
-    linarith
+    linarith only [h5N]
   have e5_10 : 0 < ⟪F.N 5, x 1 - x 0⟫ := fp F 5 1 0 (by decide) (by decide)
   have e5_36 : ⟪F.N 5, x 3 - x 6⟫ < 0 := fn F 5 3 6 (by decide) (by decide)
-  have e5_53 : 0 < ⟪F.N 5, x 5 - x 3⟫ := by rw [← neg_sub, inner_neg_right]; linarith
-  have e5_05 : 0 < ⟪F.N 5, x 0 - x 5⟫ := by rw [← neg_sub, inner_neg_right]; linarith
+  have e5_53 : 0 < ⟪F.N 5, x 5 - x 3⟫ := by rw [← neg_sub, inner_neg_right]; linarith only [h5u]
+  have e5_05 : 0 < ⟪F.N 5, x 0 - x 5⟫ := by rw [← neg_sub, inner_neg_right]; linarith only [h5N]
   -- the case split on `z0 - z1`
   rcases lt_trichotomy (-NJ - a1J) 0 with hc | hc | hc
   · -- `z1 > z0`: view `V- = (J, -y, N)`, rim `0 1 6 3 5`
@@ -636,19 +637,19 @@ theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : �
     · intro t ht
       simp only [Finset.mem_insert, Finset.mem_singleton] at ht
       rcases ht with rfl | rfl | rfl | rfl | rfl
-      · exact Or.inl (by linarith)
-      · exact Or.inl (by linarith)
-      · exact Or.inr ⟨by rw [n5J, neg_zero], Or.inl (by linarith)⟩
-      · exact Or.inl (by linarith)
-      · exact Or.inr ⟨by rw [n7J, neg_zero], Or.inl (by linarith)⟩
+      · exact Or.inl (by linarith only [n0J])
+      · exact Or.inl (by linarith only [n2J])
+      · exact Or.inr ⟨by rw [n5J, neg_zero], Or.inl (by linarith only [n5m])⟩
+      · exact Or.inl (by linarith only [n6J])
+      · exact Or.inr ⟨by rw [n7J, neg_zero], Or.inl (by linarith only [n7m])⟩
     · intro p hp
       simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
       rcases hp with rfl | rfl | rfl | rfl | rfl
-      · exact llG (v := 5) (w := 0) (Or.inl (by rw [dJ05]; linarith))
-      · exact llG (v := 0) (w := 1) (Or.inl (by rw [dJ10]; linarith))
+      · exact llG (v := 5) (w := 0) (Or.inl (by rw [dJ05]; linarith only [hm]))
+      · exact llG (v := 0) (w := 1) (Or.inl (by rw [dJ10]; linarith only [hc]))
       · exact llG (v := 1) (w := 6) (Or.inl ob1b)
       · exact llG (v := 5) (w := 3) (Or.inl (by rw [dJ35, hk]; exact mul_pos hh hm))
-      · exact llG (v := 3) (w := 6) (Or.inl (by rw [dJ63, hk]; linarith))
+      · exact llG (v := 3) (w := 6) (Or.inl (by rw [dJ63, hk]; linarith only [hkL, h64]))
   · -- the tie `z1 = z0`: splits at corner 3
     apply hNS
     rcases le_or_gt h 1 with hle | hgt
@@ -656,23 +657,23 @@ theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : �
       have lx03 : LexPos3 (1 * ⟪x 0 - x 3, x 6 - x 2⟫) (1 * ⟪x 0 - x 3, x 2 - x 5⟫)
           (1 * ⟪x 0 - x 3, x 0 - x 5⟫) := by
         rcases hle.lt_or_eq with hlt | heq
-        · exact dr_pos (by rw [dJ03, hk]; linarith [mul_pos (sub_pos.2 hlt) hm])
+        · exact dr_pos (by rw [dJ03, hk]; linarith only [mul_pos (sub_pos.2 hlt) hm, hlt, hm])
         · subst heq
-          exact dr_t2 (by rw [dJ03, hk]; ring) (by rw [dy03]; linarith) (by rw [dn03]; linarith)
+          exact dr_t2 (by rw [dJ03, hk]; ring) (by rw [dy03]; linarith only [zy, zN]) (by rw [dn03]; linarith only [zy, zN])
       have lx13 : LexPos3 (1 * ⟪x 1 - x 3, x 6 - x 2⟫) (1 * ⟪x 1 - x 3, x 2 - x 5⟫)
           (1 * ⟪x 1 - x 3, x 0 - x 5⟫) := by
         rcases hle.lt_or_eq with hlt | heq
-        · exact dr_pos (by rw [dJ13, hk]; linarith [mul_pos (sub_pos.2 hlt) hm])
+        · exact dr_pos (by rw [dJ13, hk]; linarith only [mul_pos (sub_pos.2 hlt) hm, hc, hlt, hm])
         · subst heq
           have KJ := keyR (x 6 - x 2)
           have Ky := keyR (x 2 - x 5)
           simp only [R0, R3, R6, gL, gNJ, gyJ, g1J, gJy, gNy, gyy, g1y] at KJ Ky
           have t01 : -NJ - a1J = 0 := hc
           have ha := tieM (L := L) (m := -NJ) (yJ := yJ) (yN := yN) (yy := yy) (p := Yf x 3 0)
-            (r := Yf x 3 2) (a := S * yN + s * lam * yJ - a1y) hL0 hp0 (by linarith) hcsy hyNL
+            (r := Yf x 3 2) (a := S * yN + s * lam * yJ - a1y) hL0 hp0 (by linarith only [hr1]) hcsy hyNL
             (by linear_combination KJ - zJ + (Yf x 3 0 + Yf x 3 2) * t01)
             (by linear_combination -Ky + (Yf x 3 0 + Yf x 3 2 + 1) * zy)
-          exact dr_t1 (by rw [dJ13]; linarith) (by rw [dy13]; linarith)
+          exact dr_t1 (by rw [dJ13]; linarith only [hc, zJ, ha]) (by rw [dy13]; linarith only [hc, zJ, ha])
       refine Gen.splitAny_of_lex3 F (by norm_num) c12 c12_inj patP c12_ok (x 6 - x 2) (x 2 - x 5)
         (x 0 - x 5) (facP F n0J n1J n2J n3J n3y n4J n5J n5y n6J n7J n7y (by rw [g8J]; exact n8J))
         0 2 (by decide) (by decide) ((-1) * Minimality.det3 (x 6 - x 2) (F.N 5) (F.N 3)) ?_
@@ -680,22 +681,22 @@ theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : �
       rcases rows_c i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
         ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · exact rowH F zJ5 zJ3 hLL (dep := x 2 - x 3) (E := x 3 - x 2) (T := x 2 - x 1)
-          (dr_neg (by rw [dJ23, hk]; linarith [mul_pos hh hm])) hT12
-          (by have := mul_pos_of_neg_of_neg e5_32 n3B; linarith)
+          (dr_neg (by rw [dJ23, hk]; linarith only [mul_pos hh hm, hyJ, hh, hm])) hT12
+          (by have := mul_pos_of_neg_of_neg e5_32 n3B; linarith only [this])
       · exact rowH F zJ5 zJ3 hLL (dep := x 4 - x 3) (E := x 4 - x 3) (T := x 2 - x 1)
-          (dr_pos (by rw [dJ43, hk]; linarith [mul_le_mul_of_nonneg_right hle hm.le])) hT12
-          (by have := mul_neg_of_pos_of_neg e5_43 n3B; linarith)
+          (dr_pos (by rw [dJ43, hk]; linarith only [mul_le_mul_of_nonneg_right hle hm.le, hmL, hle, hm])) hT12
+          (by have := mul_neg_of_pos_of_neg e5_43 n3B; linarith only [this])
       · exact rowH F zJ5 zJ3 hLL (dep := x 4 - x 3) (E := x 0 - x 4) (T := x 2 - x 1)
-          (dr_pos (by rw [dJ43, hk]; linarith [mul_le_mul_of_nonneg_right hle hm.le])) hT12
-          (by have := mul_neg_of_pos_of_neg e5_04 n3B; linarith)
+          (dr_pos (by rw [dJ43, hk]; linarith only [mul_le_mul_of_nonneg_right hle hm.le, hmL, hle, hm])) hT12
+          (by have := mul_neg_of_pos_of_neg e5_04 n3B; linarith only [this])
       · exact rowH F zJ5 zJ3 hLL (dep := x 0 - x 3) (E := x 0 - x 4) (T := x 2 - x 1) lx03 hT12
-          (by have := mul_neg_of_pos_of_neg e5_04 n3B; linarith)
+          (by have := mul_neg_of_pos_of_neg e5_04 n3B; linarith only [this])
       · exact rowH F zJ5 zJ3 hLL (dep := x 0 - x 3) (E := x 1 - x 0) (T := x 2 - x 1) lx03 hT12
-          (by have := mul_neg_of_pos_of_neg e5_10 n3B; linarith)
+          (by have := mul_neg_of_pos_of_neg e5_10 n3B; linarith only [this])
       · exact rowH F zJ5 zJ3 hLL (dep := x 1 - x 3) (E := x 1 - x 0) (T := x 2 - x 1) lx13 hT12
-          (by have := mul_neg_of_pos_of_neg e5_10 n3B; linarith)
+          (by have := mul_neg_of_pos_of_neg e5_10 n3B; linarith only [this])
     · -- base 16, view `V- = (J, -y, N)`
-      have hkm : -NJ < h * (-NJ) := by linarith [mul_pos (sub_pos.2 hgt) hm]
+      have hkm : -NJ < h * (-NJ) := by linarith only [mul_pos (sub_pos.2 hgt) hm, hgt, hm]
       refine Gen.splitAny_of_lex3 F (by norm_num) c16 c16_inj patM c16_ok (x 6 - x 2) (x 5 - x 2)
         (x 5 - x 0) (facM F n0J n1J n2J n3J n3m n4J n5J n5m n6J n7J n7m (by rw [g8J]; exact n8J))
         0 2 (by decide) (by decide) (1 * Minimality.det3 (x 6 - x 2) (F.N 5) (F.N 3)) ?_
@@ -703,32 +704,32 @@ theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : �
       rcases rows_c i j hi hj hjc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
         ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · exact rowH F zJ5 zJ3 hLL (dep := x 6 - x 3) (E := x 3 - x 6) (T := x 6 - x 1)
-          (dr_pos (by rw [dJ63, hk]; linarith)) hT16
-          (by have := mul_pos_of_neg_of_neg e5_36 n3C; linarith)
+          (dr_pos (by rw [dJ63, hk]; linarith only [hkL, h64])) hT16
+          (by have := mul_pos_of_neg_of_neg e5_36 n3C; linarith only [this])
       · exact rowH F zJ5 zJ3 hLL (dep := x 5 - x 3) (E := x 5 - x 3) (T := x 6 - x 1)
-          (dr_neg (by rw [dJ53, hk]; linarith [mul_pos hh hm])) hT16
-          (by have := mul_neg_of_pos_of_neg e5_53 n3C; linarith)
+          (dr_neg (by rw [dJ53, hk]; linarith only [mul_pos hh hm, hm, hkm])) hT16
+          (by have := mul_neg_of_pos_of_neg e5_53 n3C; linarith only [this])
       · exact rowH F zJ5 zJ3 hLL (dep := x 5 - x 3) (E := x 0 - x 5) (T := x 6 - x 1)
-          (dr_neg (by rw [dJ53, hk]; linarith [mul_pos hh hm])) hT16
-          (by have := mul_neg_of_pos_of_neg e5_05 n3C; linarith)
+          (dr_neg (by rw [dJ53, hk]; linarith only [mul_pos hh hm, hm, hkm])) hT16
+          (by have := mul_neg_of_pos_of_neg e5_05 n3C; linarith only [this])
       · exact rowH F zJ5 zJ3 hLL (dep := x 0 - x 3) (E := x 0 - x 5) (T := x 6 - x 1)
-          (dr_neg (by rw [dJ03, hk]; linarith)) hT16
-          (by have := mul_neg_of_pos_of_neg e5_05 n3C; linarith)
+          (dr_neg (by rw [dJ03, hk]; linarith only [hkm])) hT16
+          (by have := mul_neg_of_pos_of_neg e5_05 n3C; linarith only [this])
       · exact rowH F zJ5 zJ3 hLL (dep := x 0 - x 3) (E := x 1 - x 0) (T := x 6 - x 1)
-          (dr_neg (by rw [dJ03, hk]; linarith)) hT16
-          (by have := mul_neg_of_pos_of_neg e5_10 n3C; linarith)
+          (dr_neg (by rw [dJ03, hk]; linarith only [hkm])) hT16
+          (by have := mul_neg_of_pos_of_neg e5_10 n3C; linarith only [this])
       · exact rowH F zJ5 zJ3 hLL (dep := x 1 - x 3) (E := x 1 - x 0) (T := x 6 - x 1)
-          (dr_neg (by rw [dJ13, hk]; linarith)) hT16
-          (by have := mul_neg_of_pos_of_neg e5_10 n3C; linarith)
+          (dr_neg (by rw [dJ13, hk]; linarith only [hc, hkm])) hT16
+          (by have := mul_neg_of_pos_of_neg e5_10 n3C; linarith only [this])
   · -- `z1 < z0`: view `V+ = (J, y, -N)`, rim `0 1 2 3 4`
     apply hL
     have l34 : LL x (x 6 - x 2) (x 2 - x 5) (x 0 - x 5) 3 4 := by
       rcases hkL.lt_or_eq with hlt | heq
-      · exact llG (Or.inl (by rw [dJ43, hk]; linarith))
+      · exact llG (Or.inl (by rw [dJ43, hk]; linarith only [hlt]))
       · obtain ⟨t1, t2⟩ := tieK (L := L) (m := -NJ) (yJ := yJ) (yN := yN) (nn := nn) hS hs hm hh (by linear_combination -zJ)
-          (by linear_combination zy) (by linarith) heq
-        exact llG (Or.inr ⟨by rw [dJ43, hk]; linarith, Or.inr ⟨by rw [dy43]; linarith,
-          by rw [dn43]; linarith⟩⟩)
+          (by linear_combination zy) (by linarith only [zN]) heq
+        exact llG (Or.inr ⟨by rw [dJ43, hk]; linarith only [hkL, heq, t1], Or.inr ⟨by rw [dy43]; linarith only [hkL, heq, t1],
+          by rw [dn43]; linarith only [t2]⟩⟩)
     refine gen_closer F cP (by norm_num) cP_inj _ _ cP_cyc (x 6 - x 2) (x 2 - x 5) (x 0 - x 5) ?_ ?_
       [(2, 1), (1, 0), (0, 4), (2, 3), (3, 4)] ?_ (by decide)
     · intro t ht
@@ -742,17 +743,17 @@ theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : �
     · intro t ht
       simp only [Finset.mem_insert, Finset.mem_singleton] at ht
       rcases ht with rfl | rfl | rfl | rfl
-      · exact Or.inl (by linarith)
-      · exact Or.inl (by linarith)
-      · exact Or.inr ⟨by rw [n3J, neg_zero], Or.inl (by linarith)⟩
-      · exact Or.inl (by linarith)
+      · exact Or.inl (by linarith only [n0J])
+      · exact Or.inl (by linarith only [n2J])
+      · exact Or.inr ⟨by rw [n3J, neg_zero], Or.inl (by linarith only [n3y])⟩
+      · exact Or.inl (by linarith only [n6J])
     · intro p hp
       simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
       rcases hp with rfl | rfl | rfl | rfl | rfl
       · exact llG (v := 2) (w := 1) (Or.inl ob1a)
-      · exact llG (v := 1) (w := 0) (Or.inl (by rw [dJ01]; linarith))
-      · exact llG (v := 0) (w := 4) (Or.inl (by rw [dJ40]; linarith))
-      · exact llG (v := 2) (w := 3) (Or.inl (by rw [dJ32, hk]; linarith [mul_pos hh hm]))
+      · exact llG (v := 1) (w := 0) (Or.inl (by rw [dJ01]; linarith only [hc]))
+      · exact llG (v := 0) (w := 4) (Or.inl (by rw [dJ40]; linarith only [hmL]))
+      · exact llG (v := 2) (w := 3) (Or.inl (by rw [dJ32, hk]; linarith only [mul_pos hh hm, hyJ, hh, hm]))
       · exact l34
 
 /-- **A52**: the parallel-edge stratum is empty on `PgCtx`. -/

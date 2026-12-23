@@ -137,7 +137,7 @@ private theorem seg15_facings (N : NF29 x) (hC : CellT1 N) :
     exact H t hi hj
   rcases ht with rfl | rfl | rfl
   · rw [fdiffB, slk15_2]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD hg5]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by linarith only [mul_pos hD hg5, hD, hg5]⟩
   · rw [fdiffB, slk15_6]
     exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD hg]⟩
   · rw [fdiffB, slk15_7]
@@ -159,15 +159,15 @@ private theorem t1_robUni (a b h s t d0 d1 d3 d4 d5 : ℝ) (ha : 0 < a) (hb : 0 
     have hA : t * d5 ≤ (1 - s) * d4 := by linarith
     have hB0 : (1 - h) * (s * d4 + t * d5) ≤ (1 - h) * d3 := mul_le_mul_of_nonneg_left hd3 h1h
     have hB : (a + (1 - h) * s) * d4 ≤ (b - (1 - h) * t) * d5 := by
-      nlinarith
+      linarith only [hd0, e3, hB0]
     have hap : 0 ≤ a + (1 - h) * s := by positivity
     have k1 := mul_le_mul_of_nonneg_left hA hap
     have k2 := mul_le_mul_of_nonneg_left hB h1s.le
-    nlinarith [mul_pos hd5 hP0]
+    linarith only [mul_pos hd5 hP0, k1, k2, hd5, hP0]
   · rintro ⟨e1, e2, e3, e4⟩
     -- 0,4 below 1,3
-    nlinarith [mul_nonneg h1h (neg_nonneg.2 e3), mul_nonneg hh0.le (sub_nonneg.2 e4),
-      mul_nonneg ha.le (neg_nonneg.2 e1), mul_pos hb hd5]
+    linarith only [mul_nonneg h1h (neg_nonneg.2 e3), mul_nonneg hh0.le (sub_nonneg.2 e4),
+      mul_nonneg ha.le (neg_nonneg.2 e1), mul_pos hb hd5, hd0, h1h, e3, hh0, e4, ha, e1, hb, hd5]
 
 private theorem seg15_rob (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT1 N) :
     RobUni (fun a : ZMod 4 => ⟪x ((![0, 1, 4, 3] : ZMod 4 → Fin 7) a), x 5 - x 1⟫) := by
@@ -193,12 +193,13 @@ private theorem seg15_rob (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : Cell
   have hU : 0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫ := by
     by_contra hneg
     push Not at hneg
-    nlinarith [mul_pos hS (neg_pos.2 hneg), mul_nonneg (sub_nonneg.2 hs.le) (neg_nonneg.2 hOB.2.1),
-      mul_nonneg N.hs.le (neg_nonneg.2 hOB.1)]
+    linarith only [mul_pos hS (neg_pos.2 hneg),
+      mul_nonneg (sub_nonneg.2 hs.le) (neg_nonneg.2 hOB.2.1),
+      mul_nonneg N.hs.le (neg_nonneg.2 hOB.1), e2, hS, hneg, hs]
   have hP0 : 0 < N.t * (1 + (-N.a0) - N.h0) - N.b0 * (1 - N.s) := by
     have := (stageG_pos N hb0).2.2.2.2.2.2.2.2.2.2
     unfold P0 StageG.d StageG.S at this
-    nlinarith [this]
+    linarith only [this]
   have hRob0 := t1_robUni (-N.a0) N.b0 N.h0 N.s N.t ⟪x 0 - x 1, x 5 - x 1⟫ ⟪x 1 - x 1, x 5 - x 1⟫
     ⟪x 3 - x 1, x 5 - x 1⟫ ⟪x 4 - x 1, x 5 - x 1⟫ ⟪x 5 - x 1, x 5 - x 1⟫
     (by linarith [N.ha0]) hb0 N.hh0 hh N.hs hs hP0 (by simp) hd5 (by linarith) (by linarith)
@@ -247,7 +248,7 @@ private theorem seg56T0_facings (N : NF29 x) (hC : CellT0 N) :
     exact H t hi hj
   rcases ht with rfl | rfl | rfl | rfl
   · rw [fdiffB, slk56_0]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD h0]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by linarith only [mul_pos hD h0, hD, h0]⟩
   · rw [fdiffB, slk56_2]
     exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD h2]⟩
   · rw [fdiffB, slk56_4]
@@ -266,8 +267,9 @@ theorem t0_robUni (s t d1 d3 d4 d5 : ℝ) (hS : 0 < s + t - 1) (ht : 1 < t)
   · rintro ⟨e1, e2, e3, e4⟩
     linarith
   · rintro ⟨e1, e2, e3, e4⟩
-    nlinarith [mul_nonneg hS.le (sub_nonneg.2 e3), mul_nonneg (sub_nonneg.2 ht.le) (neg_nonneg.2 hd4),
-      mul_pos (by linarith : (0:ℝ) < t) hd5]
+    linarith only [mul_nonneg hS.le (sub_nonneg.2 e3),
+      mul_nonneg (sub_nonneg.2 ht.le) (neg_nonneg.2 hd4),
+      mul_pos (by linarith : (0:ℝ) < t) hd5, hd1, hS, e3, ht, hd4, hd5]
 
 private theorem seg56T0_rob (N : NF29 x) (hOB : OB6 x) (hC : CellT0 N) :
     RobUni (fun a : ZMod 4 => ⟪x ((![1, 4, 3, 5] : ZMod 4 → Fin 7) a), x 6 - x 5⟫) := by
@@ -378,15 +380,16 @@ private theorem V2_facings (N : NF29 x) (hC : CellT2 N) : ∀ t : Fin 9, t ≠ 0
     exact ⟨fun _ => mul_pos hD (add_pos (mul_pos N.hh0 hM) (mul_pos (by linarith) hQ)),
       fun h => absurd h (by decide)⟩
   · rw [inner_V2, show faceT2 N ⟨4, by decide⟩ = _ from faceT2_4 N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD (mul_pos N.hh2 hP)]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by linarith only [mul_pos hD (mul_pos N.hh2 hP), hD, hP]⟩
   · exact absurd rfl h5
   · rw [inner_V2, show faceT2 N ⟨6, by decide⟩ = _ from faceT2_6 N]
     exact ⟨fun h => absurd h (by decide), fun _ => by
-      nlinarith [mul_pos hD (mul_pos N.hh2 hM), mul_nonneg hD.le (mul_nonneg (sub_nonneg.2 hk1) hP.le)]⟩
+      linarith only [mul_pos hD (mul_pos N.hh2 hM),
+        mul_nonneg hD.le (mul_nonneg (sub_nonneg.2 hk1) hP.le), hD, hM, hk1, hP]⟩
   · rw [inner_V2, show faceT2 N ⟨7, by decide⟩ = _ from faceT2_7 N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD hB]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by linarith only [mul_pos hD hB, hD, hB]⟩
   · rw [inner_V2, show faceT2 N ⟨8, by decide⟩ = _ from faceT2_8 N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD (neg_pos.2 hA)]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by linarith only [mul_pos hD (neg_pos.2 hA), hD, hA]⟩
 
 /-- Pure algebra of T2. `c = -a2`, `e = -b2`, `k = h2`; `d_i = <x_i - x_1, V>`. -/
 private theorem t2_robUni (c e k P Q s t d1 d2 d3 d4 d5 : ℝ) (hc : 0 < c) (he : 0 < e) (hk0 : 0 < k)
@@ -400,28 +403,29 @@ private theorem t2_robUni (c e k P Q s t d1 d2 d3 d4 d5 : ℝ) (hc : 0 < c) (he 
     -- 2,5 below 1,3
     have : c * (P * d5 - Q * d4) = c * P * d5 + Q * ((1 - k) * d2 + k * (d2 - d3) + e * d5) := by
       rw [hd2]; ring
-    nlinarith [mul_nonneg (mul_nonneg hc.le hP.le) (neg_nonneg.2 e3),
+    linarith only [mul_nonneg (mul_nonneg hc.le hP.le) (neg_nonneg.2 e3),
       mul_nonneg hQ.le (mul_nonneg (sub_nonneg.2 hk1) (neg_nonneg.2 e1)),
       mul_nonneg hQ.le (mul_nonneg hk0.le (sub_nonneg.2 e2)),
-      mul_nonneg hQ.le (mul_nonneg he.le (neg_nonneg.2 e3)), mul_pos hc hv]
+      mul_nonneg hQ.le (mul_nonneg he.le (neg_nonneg.2 e3)), mul_pos hc hv, this, hc, hP, e3, hQ,
+      hk1, e1, hk0, e2, he, hv]
   · rintro ⟨e1, e2, e3, e4⟩
     -- 1,3 below 2,5:  d3 <= d2, d3 <= d5, 0 <= d2, 0 <= d5
     have hX : c * d4 + e * d5 ≤ 0 := by
-      nlinarith [mul_nonneg hk0.le (sub_nonneg.2 e1),
-      mul_nonneg (sub_nonneg.2 hk1) e3]
+      linarith only [mul_nonneg hk0.le (sub_nonneg.2 e1), mul_nonneg (sub_nonneg.2 hk1) e3, hd2,
+        hk0, e1, hk1, e3]
     have hY : (k * s - c) * d4 + (k * t - e) * d5 ≥ 0 := by
-      nlinarith [mul_nonneg hk0.le (sub_nonneg.2 hd3)]
+      linarith only [mul_nonneg hk0.le (sub_nonneg.2 hd3), hd2, e3, hk0, hd3]
     have hks : 0 < k * s - c := by linarith
     have hZ : d5 * (k * (e * s - c * t)) ≤ 0 := by
-      nlinarith [mul_nonneg hks.le (neg_nonneg.2 hX), mul_nonneg hc.le hY.le]
+      linarith only [mul_nonneg hks.le (neg_nonneg.2 hX), mul_nonneg hc.le hY.le, hks, hX, hc, hY]
     have hpos : 0 < k * (e * s - c * t) := mul_pos hk0 (by linarith)
     have hd5 : d5 = 0 := by
       rcases e4.eq_or_lt with h | h
       · exact h.symm
-      · nlinarith [mul_pos h hpos]
+      · linarith only [mul_pos h hpos, h, hZ, hpos]
     have hd4 : d4 = 0 := by
       subst hd5
-      nlinarith [mul_pos hc hks]
+      nlinarith only [mul_pos hc hks, hQ, hY, hcs, hv, hX, hc]
     rw [hd4, hd5] at hv
     simp at hv
 
@@ -458,8 +462,8 @@ private theorem V2_rob (N : NF29 x) (hOB : OB6 x) (hC : CellT2 N) :
   have hU : ⟪x 3 - x 6, VT2 N⟫ ≤ 0 := by
     by_contra hneg
     push Not at hneg
-    nlinarith [mul_pos hS hneg, mul_nonneg (neg_nonneg.2 hA.le) (neg_nonneg.2 hOB.1),
-      mul_nonneg hB.le (neg_nonneg.2 hOB.2.1)]
+    linarith only [mul_pos hS hneg, mul_nonneg (neg_nonneg.2 hA.le) (neg_nonneg.2 hOB.1),
+      mul_nonneg hB.le (neg_nonneg.2 hOB.2.1), e2, hS, hneg, hA, hB]
   have hRob0 := t2_robUni (-N.a2) (-N.b2) N.h2 (P N) (Q N) N.s N.t ⟪x 1 - x 1, VT2 N⟫
     ⟪x 2 - x 1, VT2 N⟫ ⟪x 3 - x 1, VT2 N⟫ ⟪x 4 - x 1, VT2 N⟫ ⟪x 5 - x 1, VT2 N⟫ (by linarith)
     (by linarith [N.hb2]) N.hh2 hk1 hP hQ (by linarith) (by linarith) (by simp)
@@ -564,27 +568,28 @@ private theorem V3_facings (N : NF29 x) (hC : CellT3 N) : ∀ t : Fin 9, t ≠ 1
   have hQ : 0 < Q N := N.hF5
   have hS : 0 < S N := by unfold S; linarith [N.hst]
   have hd234 := N.d234
-  have ha0 : N.a0 + N.h0 < 0 := by nlinarith [N.hh0]
+  have ha0 : N.a0 + N.h0 < 0 := by nlinarith only [N.hh0, ha, hs1]
   intro t
   fin_cases t <;> intro h1 h7 <;> try simp only [Fin.isValue] at h1 h7 ⊢
   · rw [inner_V3, show faceT3 N ⟨0, by decide⟩ = _ from faceT3_0 N]
     exact ⟨fun h => absurd h (by decide), fun _ => by
-      nlinarith [mul_pos hD (mul_pos hQ (by linarith : 0 < t3E3r N.a0 N.b0 N.h0 N.s N.t + (N.s - 1)))]⟩
+      linarith only [mul_pos hD (mul_pos hQ (by linarith : 0 < t3E3r N.a0 N.b0 N.h0 N.s N.t + (N.s - 1))),
+        hs1, hE3, hD, hQ]⟩
   · exact absurd rfl h1
   · rw [inner_V3, show faceT3 N ⟨2, by decide⟩ = _ from faceT3_2 N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD hE2]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by linarith only [mul_pos hD hE2, hD, hE2]⟩
   · rw [inner_V3, show faceT3 N ⟨3, by decide⟩ = _ from faceT3_3 N]
     exact ⟨fun _ => mul_pos hD (mul_pos (by linarith [N.ha0]) hE3), fun h => absurd h (by decide)⟩
   · rw [inner_V3, show faceT3 N ⟨4, by decide⟩ = _ from faceT3_4 N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD hE4]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by linarith only [mul_pos hD hE4, hD, hE4]⟩
   · rw [inner_V3, show faceT3 N ⟨5, by decide⟩ = _ from faceT3_5 N]
     exact ⟨fun _ => mul_pos hD (mul_pos N.hh0 (sub_pos.2 hs1)), fun h => absurd h (by decide)⟩
   · rw [inner_V3, show faceT3 N ⟨6, by decide⟩ = _ from faceT3_6 N]
     exact ⟨fun h => absurd h (by decide), fun _ => by
-      nlinarith [mul_pos hD (mul_pos (neg_pos.2 ha0) hd234)]⟩
+      linarith only [mul_pos hD (mul_pos (neg_pos.2 ha0) hd234), hD, ha0, hd234]⟩
   · exact absurd rfl h7
   · rw [inner_V3, show faceT3 N ⟨8, by decide⟩ = _ from faceT3_8 N]
-    exact ⟨fun _ => by nlinarith [mul_pos hD (mul_pos (neg_pos.2 ha) hS)],
+    exact ⟨fun _ => by linarith only [mul_pos hD (mul_pos (neg_pos.2 ha) hS), hD, ha, hS],
       fun h => absurd h (by decide)⟩
 
 /-- Pure algebra of T3. `a = -a0`, `b = b0`, `h = h0`; `ρ = t (a - h)`, `Rb = b (s-1) + ρ`;
@@ -596,16 +601,16 @@ theorem t3_robUni (a b h s t ρ Rb d0 d1 d3 d4 d5 : ℝ) (ha : 0 < a) (hb : 0 < 
     RobUni (tmZ4 d0 d1 d4 d3) := by
   rw [robUni4_iff]
   subst hd1
-  have hRbp : 0 < Rb := by rw [hRb]; nlinarith
+  have hRbp : 0 < Rb := by rw [hRb]; nlinarith only [hρ, hb, hs]
   constructor
   · rintro ⟨e1, e2, e3, e4⟩
     -- 1,3 below 0,4:  0 <= d0, 0 <= d4, d3 <= d0, d3 <= d4
-    have hd5 : d5 ≤ 0 := by nlinarith
+    have hd5 : d5 ≤ 0 := by nlinarith only [hC, e2, hs, ht]
     have hdd : a * d4 - b * d5 ≤ h * d3 - d0 := by linarith
-    have h3 : 0 ≤ d3 := by nlinarith
-    have hh : h * d3 ≤ d3 := by nlinarith
-    have h4 : a * d4 = 0 := by nlinarith [mul_nonneg ha.le e2, mul_nonneg hb.le (neg_nonneg.2 hd5)]
-    have h5 : b * d5 = 0 := by nlinarith [mul_nonneg ha.le e2, mul_nonneg hb.le (neg_nonneg.2 hd5)]
+    have h3 : 0 ≤ d3 := by nlinarith only [hd0, e1, ha, e2, hb, hd5, hh0]
+    have hh : h * d3 ≤ d3 := by nlinarith only [hh1, h3]
+    have h4 : a * d4 = 0 := by linarith only [mul_nonneg ha.le e2, mul_nonneg hb.le (neg_nonneg.2 hd5), ha, e2, hd0, e3, hh, hb, hd5]
+    have h5 : b * d5 = 0 := by linarith only [mul_nonneg ha.le e2, mul_nonneg hb.le (neg_nonneg.2 hd5), hd0, e3, hh, h4, hb, hd5]
     have h4' : d4 = 0 := by
       rcases mul_eq_zero.1 h4 with h | h
       · exact absurd h ha.ne'
@@ -617,12 +622,13 @@ theorem t3_robUni (a b h s t ρ Rb d0 d1 d3 d4 d5 : ℝ) (ha : 0 < a) (hb : 0 < 
     subst h4' h5'
     have hd0' : d0 = h * d3 := by linarith
     have : ρ * d0 - h * Rb * d3 = - (h * d3) * (b * (s - 1)) := by rw [hd0', hRb]; ring
-    nlinarith [mul_nonneg (mul_nonneg hh0.le h3) (mul_nonneg hb.le (sub_nonneg.2 hs.le))]
+    linarith only [mul_nonneg (mul_nonneg hh0.le h3) (mul_nonneg hb.le (sub_nonneg.2 hs.le)), hv,
+      this, hh0, h3, hb, hs]
   · rintro ⟨e1, e2, e3, e4⟩
     -- 0,4 below 1,3:  d4 <= 0, d4 <= d3, d0 <= 0, d0 <= d3
-    nlinarith [mul_nonneg hρ.le (neg_nonneg.2 e3), mul_nonneg hRbp.le (sub_nonneg.2 e2),
+    linarith only [mul_nonneg hρ.le (neg_nonneg.2 e3), mul_nonneg hRbp.le (sub_nonneg.2 e2),
       mul_nonneg (mul_nonneg hRbp.le (sub_nonneg.2 hha)) (neg_nonneg.2 e1),
-      mul_nonneg (mul_nonneg hRbp.le hh0.le) (sub_nonneg.2 e2)]
+      mul_nonneg (mul_nonneg hRbp.le hh0.le) (sub_nonneg.2 e2), hv, hρ, e3, hRbp, hha, e1, hh0, e2]
 
 private theorem V3_rob (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT3 N) :
     RobUni (fun a : ZMod 4 => ⟪x ((![0, 1, 4, 3] : ZMod 4 → Fin 7) a), VT3 N⟫) := by
@@ -658,11 +664,11 @@ private theorem V3_rob (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT3 
       mul_nonneg (mul_nonneg (by linarith) N.hh0.le) (neg_nonneg.2 hOB.2.1)
     have h2 : 0 ≤ (-N.a0 - N.s * N.h0) * (-⟪x 4 - x 6, x 5 - x 6⟫) :=
       mul_nonneg (by linarith) (neg_nonneg.2 hOB.2.2)
-    nlinarith
+    linarith only [h1, h2]
   have hRob0 := t3_robUni (-N.a0) N.b0 N.h0 N.s N.t ρ Rb ⟪x 0 - x 1, VT3 N⟫ ⟪x 1 - x 1, VT3 N⟫
     ⟪x 3 - x 1, VT3 N⟫ ⟪x 4 - x 1, VT3 N⟫ ⟪x 5 - x 1, VT3 N⟫ (by linarith [N.ha0]) hb0 N.hh0 hh1
     hah.le hs1 ht1 hρ rfl (by simp) (by rw [hd0]; ring)
-    (by nlinarith [mul_pos hb0 hvv]) (by rw [← hC5]; exact hC5')
+    (by linarith only [mul_pos hb0 hvv, hvv', hb0, hvv]) (by rw [← hC5]; exact hC5')
   have e : tmZ4 ⟪x 0 - x 1, VT3 N⟫ ⟪x 1 - x 1, VT3 N⟫ ⟪x 4 - x 1, VT3 N⟫ ⟪x 3 - x 1, VT3 N⟫ =
       fun i : ZMod 4 => ⟪x ((![0, 1, 4, 3] : ZMod 4 → Fin 7) i) - x 1, VT3 N⟫ := by
     funext i; fin_cases i <;> rfl

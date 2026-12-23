@@ -36,7 +36,7 @@ private theorem k0fc4_tri_pos {x : Fin 7 → ℝ³} (k0fc_cA k0fc_cB k0fc_cC : F
     have : K0 - lam * α / β * K1 = (β * K0 - lam * α * K1) / β := by field_simp
     rw [this]; exact div_neg_of_neg_of_pos h hβ
   have hD2 : 0 < D * D := mul_self_pos.mpr hD
-  nlinarith [mul_pos hD2 (neg_pos.mpr hE)]
+  linarith only [mul_pos hD2 (neg_pos.mpr hE), hD2, hE]
 
 private theorem k0fc4_depth_eq {x : Fin 7 → ℝ³} (lam : ℝ) (k0fc_cA k0fc_cB k0fc_cC : Fin 7 → ℝ)
     (hv : ∀ i, x i - x 4 = k0fc_cA i • (x 0 - x 4) + k0fc_cB i • (x 3 - x 4) + k0fc_cC i • (x 6 - x 4))
@@ -201,7 +201,7 @@ private theorem k0fcG1_R1lam_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       first
       | exact absurd rfl h1
       | exact absurd (by decide) h2
-      | (refine key _ _ _ ?_; simp [k0fc_rimR1, k0fc_cA, k0fc_cB, k0fc_cC]; linarith)
+      | (refine key _ _ _ ?_; simp [k0fc_rimR1, k0fc_cA, k0fc_cB, k0fc_cC]; linarith only [W012, hpr2, hpr5, W123, hpr4, hpr6])
   · intro q' hqS hqr i
     have h6 : q' = 6 := by
       fin_cases q' <;> first
@@ -211,7 +211,7 @@ private theorem k0fcG1_R1lam_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         | exact (hqr 2 rfl).elim
     subst h6
     rcases k0fc_zcases4 i with rfl | rfl | rfl | rfl <;>
-      (refine key _ _ _ ?_; simp [k0fc_rimR1, k0fc_cA, k0fc_cB, k0fc_cC]; linarith)
+      (refine key _ _ _ ?_; simp [k0fc_rimR1, k0fc_cA, k0fc_cB, k0fc_cC]; linarith only [W016, W126, W7, W5a, W5b])
   · intro q' hqS hqr
     have h45 : q' = 4 ∨ q' = 5 := by
       fin_cases q' <;> first
@@ -240,7 +240,7 @@ private theorem k0fcG1_R1lam_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     rcases k0fc_zcases4 m with rfl | rfl | rfl | rfl
     · exact absurd (by decide) hmS
     · show F.f 3 (x 2) < F.f 3 (x 1)
-      rw [hf1, hf2]; nlinarith [mul_neg_of_pos_of_neg (sub_pos.mpr hfar) hφ]
+      rw [hf1, hf2]; linarith only [mul_neg_of_pos_of_neg (sub_pos.mpr hfar) hφ, hfar, hφ]
     · exact absurd rfl hmw
     · exact absurd (by decide) hmS
   · left

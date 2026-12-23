@@ -2,6 +2,7 @@ module
 
 public import Minimality.Thm73
 public import Minimality.FaceFive
+import Mathlib.Analysis.InnerProductSpace.Dual
 
 @[expose] public section
 

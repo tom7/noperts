@@ -3,6 +3,7 @@ module
 public import MathlibSubset
 public import Minimality.Type16Main
 public import Minimality.Type21Facets
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 @[expose] public section
 

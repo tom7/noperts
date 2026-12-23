@@ -21,6 +21,8 @@ open Minimality Minimality.H21
 
 open Minimality.H29.SAT
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H16.SAT.shape
 namespace Minimality.H16.SAT
 
 /-- The clauses of a `T(L,L)` row (parameters `L`, `t`): a nonzero determinant sign implies `tp L L`. -/
@@ -40,9 +42,9 @@ theorem tllOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
   obtain ⟨⟨h1, h2, h3⟩, hc⟩ := h
   set L := prm p 0
   set t := prm p 1
-  have hlm : lineOf L ∈ lines := by
+  have hlm : lineOf L ∈ Shape.lines := by
     unfold lineOf
-    have : L - 21 < lines.length := by simp [lines]; omega
+    have : L - 21 < Shape.lines.length := by simp [Shape.lines]; omega
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem this]
     exact List.getElem_mem this
   have hb := lines_ok _ hlm

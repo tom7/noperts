@@ -2,6 +2,8 @@ module
 
 public import Minimality.FaceTieBridge
 public import Minimality.SeamUniform
+import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 @[expose] public section
 

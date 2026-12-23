@@ -40,21 +40,19 @@ private theorem b1tx2_Z1w_core {a b d m2 m4 s w1 w2 : ℝ} (ha : 0 < a) (hd : d 
   push Not at hcon
   obtain ⟨h1, h2, h3⟩ := hcon
   have h1m : 0 ≤ 1 - m2 := by linarith
-  have cAB : 0 < a * m4 - d * m2 := by nlinarith [mul_pos ha hm4, mul_pos_of_neg_of_neg hd (neg_neg_of_pos hm2)]
-  have hp' : 0 < a + b * m2 := by nlinarith
+  have cAB : 0 < a * m4 - d * m2 := by linarith only [mul_pos ha hm4, mul_pos_of_neg_of_neg hd (neg_neg_of_pos hm2), ha, hm4, hd, hm2]
+  have hp' : 0 < a + b * m2 := by nlinarith only [ha, hm4, hd, hm2, hr]
   have cTB : 0 < (1 - m2) * (b * m4 + d) + m4 * (a + b * m2) := by
-    nlinarith [mul_nonneg h1m hr.le, mul_pos hm4 hp']
-  have cTD : 0 < m4 - s * (1 - m2) := by nlinarith [mul_nonneg (sub_nonneg.mpr hs1.le) h1m]
+    linarith only [mul_nonneg h1m hr.le, mul_pos hm4 hp', hr, cAB]
+  have cTD : 0 < m4 - s * (1 - m2) := by linarith only [mul_nonneg (sub_nonneg.mpr hs1.le) h1m, hm24, hs1, h1m]
   have cAD : a * (s * (1 - m2) - m4) - (1 - a - b - d) * m2 * s + m2 * d * (1 - s) < 0 := by
     have t1 : a * (s * (1 - m2) - m4) < 0 := mul_neg_of_pos_of_neg ha (by linarith)
     have t2 : 0 < (1 - a - b - d) * m2 * s := mul_pos (mul_pos hw0 hm2) hs
     have t3 : m2 * d * (1 - s) < 0 := mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hm2 hd) (by linarith)
     linarith
   rcases le_total 0 (-((a + b * m2 - m2) * m4) - (b * m4 + d - m4) * (1 - m2)) with hK | hK
-  · nlinarith [mul_pos cAB (neg_pos.mpr hτ), mul_nonneg cTB.le (sub_nonneg.mpr h2),
-      mul_nonneg hK h1]
-  · nlinarith [mul_pos (neg_pos.mpr cAD) (neg_pos.mpr hτ), mul_nonneg cTD.le (sub_nonneg.mpr h2),
-      mul_nonneg (neg_nonneg.mpr hK) (sub_nonneg.mpr h3)]
+  · linarith only [mul_pos cAB (neg_pos.mpr hτ), mul_nonneg cTB.le (sub_nonneg.mpr h2), mul_nonneg hK h1, cAB, hτ, cTB, h2, hK, h1]
+  · linarith only [mul_pos (neg_pos.mpr cAD) (neg_pos.mpr hτ), mul_nonneg cTD.le (sub_nonneg.mpr h2), mul_nonneg (neg_nonneg.mpr hK) (sub_nonneg.mpr h3), cAD, hτ, cTD, h2, hK, h3]
 
 /-- `x2 - x0, x6 - x0, x4 - x0` span (they are independent: facets 4, 1, 5). -/
 theorem b1tx2_span (F : S0xFac 9 s0x_S24 x) (w : ℝ³) :
@@ -139,7 +137,7 @@ theorem b1tx2_e5dec (F : S0xFac 9 s0x_S24 x) :
   have hb2 : 0 < b2 := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hc n42.le]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos hc n42.le, n45, e4, hc, n42]
   have hb2e : b2 = -b6 * m2 := by
     have : (b2 + b6 * m2) * F.f 3 (x 2) = 0 := by rw [hm2] at e3; linarith
     rcases mul_eq_zero.mp this with h' | h'
@@ -153,7 +151,7 @@ theorem b1tx2_e5dec (F : S0xFac 9 s0x_S24 x) :
   have hb6 : b6 < 0 := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_nonneg hc pm2.le]
+    linarith only [mul_nonneg hc pm2.le, hb2, hb2e, hc, pm2]
   refine ⟨b6, hb6, ?_⟩
   rw [h, hb2e, hb4e]
 
@@ -166,10 +164,10 @@ private theorem b1tx2_shadow (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) :
   rw [h] at h0
   simp only [inner_add_left, real_inner_smul_left] at h0
   have : b6 * (⟪x 6 - x 0, x 6 - x 2⟫ - (F.f 3 (x 6) / F.f 3 (x 2)) * ⟪x 2 - x 0, x 6 - x 2⟫ -
-      (F.f 2 (x 6) / F.f 2 (x 4)) * ⟪x 4 - x 0, x 6 - x 2⟫) = 0 := by linarith
+      (F.f 2 (x 6) / F.f 2 (x 4)) * ⟪x 4 - x 0, x 6 - x 2⟫) = 0 := by linarith only [h0]
   rcases mul_eq_zero.mp this with h' | h'
   · exact absurd h' hb6.ne
-  · linarith
+  · linarith only [h']
 
 /-- `m2 + m4 > 1` (spec 7.2). -/
 private theorem b1tx2_m24 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x) :
@@ -249,22 +247,23 @@ theorem b1tx2_Z1w (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have ha : 0 < a := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hc n42.le]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos hc n42.le, n41, e4, hc, n42]
   have hd' : d < 0 := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_pos_of_neg_of_neg n12 (neg_neg_of_pos ha) , mul_nonneg hc (neg_nonneg.mpr n14.le)]
+    linarith only [mul_pos_of_neg_of_neg n12 (neg_neg_of_pos ha),
+      mul_nonneg hc (neg_nonneg.mpr n14.le), e1, n12, ha, hc, n14]
   have hw0 : 0 < 1 - a - b - d := by
     have h5 : -(F.f 5 (x 0)) * (1 - a - b - d) = d * F.f 5 (x 4) := by linarith
     have : 0 < d * F.f 5 (x 4) := mul_pos_of_neg_of_neg hd' n54
     by_contra hc
     push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.mpr n50.le) (neg_nonneg.mpr hc)]
+    linarith only [mul_nonneg (neg_nonneg.mpr n50.le) (neg_nonneg.mpr hc), e5, this, n50, hc]
   have hr : 0 < b * m4 + d := by
     have : (b * m4 + d) * F.f 2 (x 4) = F.f 2 (x 1) := by rw [hm4] at e2; linarith
     by_contra hc
     push Not at hc
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hc n24.le]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos hc n24.le, n21, this, hc, n24]
   have hne : x 6 - x 2 ≠ 0 := ViewGen.sub_ne_zero_of_ne F (by decide)
   have hu := real_inner_self_pos.mpr hne
   have hτ : ⟪x 2 - x 0, x 6 - x 2⟫ * (1 - m2) - ⟪x 4 - x 0, x 6 - x 2⟫ * m4 < 0 := by
@@ -320,7 +319,7 @@ theorem b1tx2_facets' (F : S0xFac 9 s0x_S24 x) (hX2 : F.f 3 (x 2) ≤ F.f 3 (x 6
   have z8 := F.zero 8 6 (by decide)
   have a3 := F.neg 3 6 (by decide)
   have z3 := F.zero 3 3 (by decide)
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith only [a0, z0, a1, z1, a2, z2, hX2, a3, z3, a4, z4, z5a, z5b, a5, a6, z6, z7a, z7b, z7c, a8, z8]
 
 theorem b1tx2_ev_pos_w {A B : ℝ} (hA : 0 ≤ A) (hB : 0 < B) :
     ∀ᶠ μ in 𝓝[>] (0 : ℝ), 0 < A + μ * B := by

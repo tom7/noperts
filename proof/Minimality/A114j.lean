@@ -76,7 +76,7 @@ private theorem n6Tw_le_114j (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).la
     have h1 := mul_pos hpL1 (add_pos hl0 a.hh)
     have h2 : 0 ≤ 1 + ((sdOf x).h + (sdOf x).κ) * L0' (sdOf x) :=
       add_nonneg zero_le_one (mul_nonneg (add_nonneg a.hh.le a.hκ0) hL0.le)
-    nlinarith [mul_nonneg a.hp.le h2]
+    linarith only [mul_nonneg a.hp.le h2, h1, h2]
   have key : (sdOf x).p * ⟪F.N 6, Tw x (L0' (sdOf x))⟫ = ⟪F.N 6, x 6 - x 1⟫ *
       ((1 - (sdOf x).p * L0' (sdOf x)) * ((sdOf x).lam + (sdOf x).h) +
         (sdOf x).p * (1 + ((sdOf x).h + (sdOf x).κ) * L0' (sdOf x))) := by
@@ -85,7 +85,7 @@ private theorem n6Tw_le_114j (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).la
   have h2 : (sdOf x).p * ⟪F.N 6, Tw x (L0' (sdOf x))⟫ ≤ 0 := by
     rw [key]; exact mul_nonpos_of_nonpos_of_nonneg hC hK
   by_contra hn; push Not at hn
-  nlinarith [mul_pos a.hp hn]
+  linarith only [mul_pos a.hp hn, h2, hn]
 
 /-- signs of facets 2,3,4 at `Tp (l, xs0)` (copy of `signs101u`, endpoint signs without `G4`) -/
 private theorem signs_114j (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
@@ -129,9 +129,9 @@ private theorem n6le_114j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0)
   have key : (sdOf x).p * ⟪F.N 6, Tp x (l96J x, xs)⟫ = (Yf x 3 2 + (sdOf x).p * xs) * ⟪F.N 6, x 6 - x 1⟫ := by
     rw [tp_inner]; simp only
     linear_combination (-1) * hrel + ⟪F.N 6, x 2 - x 1⟫ * hpl
-  have hpos : 0 < Yf x 3 2 + (sdOf x).p * xs := by nlinarith [mul_pos a.hp h0]
+  have hpos : 0 < Yf x 3 2 + (sdOf x).p * xs := by linarith only [mul_pos a.hp h0, hr, h0]
   by_contra hn; push Not at hn
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos hpos.le hC, mul_pos a.hp hn]
+  linarith only [mul_nonpos_of_nonneg_of_nonpos hpos.le hC, mul_pos a.hp hn, key, hpos, hC, hn]
 
 
 /-! ## Part 2: `T*` estimates without `t >= 1` (the n6 input is `hC`); `hlt_g`, `d3x_113b`, `d4_113b` are reused -/
@@ -178,7 +178,7 @@ private theorem d3xa_j (c : WCtx x F s t)
     have h1 : (sdOf x).Q = QQ x / DD x := rfl
     have h2 : (sdOf x).P = PP x / DD x := rfl
     rw [h1, h2] at eQ
-    field_simp at eQ; linarith
+    field_simp at eQ; linarith only [eQ]
   have hPP : PP x = ((sdOf x).R0 + (sdOf x).θ * (1 - (sdOf x).θ)) * DD x := by
     have h2 : (sdOf x).P = PP x / DD x := rfl
     rw [← eP, h2]; field_simp
@@ -186,7 +186,7 @@ private theorem d3xa_j (c : WCtx x F s t)
   have hth : th x = (sdOf x).θ := rfl
   rw [hdl, hθ, hth] at gB gG gE
   exact d3sJ (xs := xs0) (QQ := QQ x) (PP := PP x) (DD := DD x) _ _ _ _ _ _ _ _ _ _ a.hp a.hm a.hh a.hθ0 a.hd0 hl
-    (by linarith) c8.c1 he hDb hQd hPP (by linear_combination gB) (by linear_combination gG)
+    (by linarith only [hpl]) c8.c1 he hDb hQd hPP (by linear_combination gB) (by linear_combination gG)
     (by linear_combination gE)
 
 
@@ -239,7 +239,7 @@ private theorem d4a_j (c : WCtx x F s t) (hD : (sdOf x).D4 * (sdOf x).h ≤ (sdO
       have hDh := hD
       have e1 := mul_pos (show 0 < (sdOf x).p + (sdOf x).D4 by linarith [a.hp]) (sub_pos.2 hw)
       have e2 := mul_nonneg he.le (sub_nonneg.2 hDh)
-      nlinarith [e1, e2]
+      linarith only [e1, e2]
   exact d4sJ _ _ _ _ _ (WallEdges.F4 x) (WallEdges.L4 x) (WallEdges.K4 x) (sdOf x).p (sdOf x).h (sdOf x).lam
     (sdOf x).D4 (sdOf x).R hF4 hD4 hR hW hg4' a.hp hpos hg3'
 
@@ -279,7 +279,7 @@ private theorem start_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0)
       rw [tp_inner] at h0 ⊢
       show -⟪F.N 4, x 0 - x 1⟫ + e * ⟪F.N 4, x 2 - x 1⟫ + 1 * ⟪F.N 4, x 6 - x 1⟫ < 0
       have h0' : -⟪F.N 4, x 0 - x 1⟫ + 0 * ⟪F.N 4, x 2 - x 1⟫ + 1 * ⟪F.N 4, x 6 - x 1⟫ = 0 := h0
-      nlinarith [mul_neg_of_pos_of_neg he' (n4B_neg96J c)]
+      linarith only [mul_neg_of_pos_of_neg he' (n4B_neg96J c), h0, he']
     refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, hL⟩, h2⟩, h3⟩, hn4⟩, h6⟩, hz2⟩, hz6⟩, ?_, ?_⟩
     · show -e < 0; linarith
     · show -(1:ℝ) < 0; norm_num
@@ -332,13 +332,13 @@ private theorem limit_mem_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 
     have hz2 : ⟪x 2 - x 1, Tp x (e ^ 2, X + e)⟫ < 0 := by
       rw [z2_gram]
       show -q83AB x + e ^ 2 * q83B x + (X + e) * q83BC x < 0
-      nlinarith [mul_neg_of_pos_of_neg he' hg1]
+      linarith only [mul_neg_of_pos_of_neg he' hg1, hXBC, he', hg1]
     have hz6 : -⟪x 6 - x 1, Tp x (e ^ 2, X + e)⟫ < 0 := by
       rw [z6_gram]
       show -(-q83AC x + e ^ 2 * q83BC x + (X + e) * q83C x) < 0
-      nlinarith [mul_pos he' hg2, mul_nonneg hX0 hCC.le]
+      linarith only [mul_pos he' hg2, mul_nonneg hX0 hCC.le, hAC, he', hg2, hX0, hCC]
     refine ⟨⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, hL⟩, h2⟩, h3⟩, h4⟩, h6⟩, hz2⟩, hz6⟩
-    · show -e ^ 2 < 0; nlinarith [pow_pos he' 2]
+    · show -e ^ 2 < 0; linarith only [pow_pos he' 2, he']
     · show -(X + e) < 0; linarith
   refine mem_closure_of_tendsto (b := nhdsWithin (0:ℝ) (Set.Ioi 0)) (f := fun e : ℝ => ((e ^ 2 : ℝ), X + e)) ?_ hev
   have := (hγ.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0:ℝ)))
@@ -448,7 +448,7 @@ theorem D_bound_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) (hL : �
     have h1 : (sdOf x).Q = QQ x / DD x := rfl
     have h2 : (sdOf x).P = PP x / DD x := rfl
     rw [h1, h2] at eQ
-    field_simp at eQ; linarith
+    field_simp at eQ; linarith only [eQ]
   have hPP : PP x = (sdOf x).P * DD x := by
     have h2 : (sdOf x).P = PP x / DD x := rfl
     rw [h2]; field_simp
@@ -456,7 +456,7 @@ theorem D_bound_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) (hL : �
   have hDdef : D96J x * DD x = (sdOf x).h * (1 - (sdOf x).θ) * DD x -
       (sdOf x).p * (PP x - (sdOf x).θ * (1 - (sdOf x).θ) * DD x) := by
     unfold D96J
-    have : (sdOf x).R0 = (sdOf x).P - (sdOf x).θ * (1 - (sdOf x).θ) := by linarith
+    have : (sdOf x).R0 = (sdOf x).P - (sdOf x).θ * (1 - (sdOf x).θ) := by linarith only [eP]
     rw [this, hPP]; ring
   have hth : th x = (sdOf x).θ := rfl
   have hg3' : 0 ≤ ⟪x 3 - x 2, Tp x (0, r)⟫ := hg3
@@ -515,7 +515,7 @@ private theorem hDb_114j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0)
     have h0 : 0 ≤ (sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ) := by
       rw [sub_nonneg, le_div_iff₀ a.hd0]; linarith
     have hl : 0 < (sdOf x).lam := by linarith [a.hm, a.hmL]
-    nlinarith [mul_nonneg hl.le h0]
+    linarith only [mul_nonneg hl.le h0, hD, hl, h0]
 
 /-- A114 sec. 3d-3f: the nonpositive endpoint `z2end <= 0` of claim 4 -/
 theorem nonpos_114j (c : W3 x F s t) (hV : A101.V3 x F = 0) (he : oblX2 x 5 ≤ oblX2 x 3)

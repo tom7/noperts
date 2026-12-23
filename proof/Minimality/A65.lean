@@ -6,6 +6,7 @@ public import Minimality.GenericFree
 public import Minimality.GenericCovector
 public import Minimality.EdgePlane
 public import Minimality.A50
+import Mathlib.Analysis.InnerProductSpace.Dual
 
 @[expose] public section
 

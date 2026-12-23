@@ -93,8 +93,8 @@ theorem dw3_delta_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
   have hb4 : 0 < oblX2 x 4 := T.X2_pos (by decide)
   have hc5 : 0 < oblX6 x 5 := T.X6_pos (by decide)
   rw [hw4, hw5] at b3 b4
-  nlinarith [mul_pos (sub_pos.2 (by linarith : oblX2 x 4 < oblX2 x 5)) (T.X6_pos (v := 4) (by decide)),
-    mul_pos hb4 (sub_pos.2 (by linarith : oblX6 x 5 < oblX6 x 4))]
+  linarith only [mul_pos (sub_pos.2 (by linarith : oblX2 x 4 < oblX2 x 5)) (T.X6_pos (v := 4) (by decide)),
+    mul_pos hb4 (sub_pos.2 (by linarith : oblX6 x 5 < oblX6 x 4)), b3, hb4, b4]
 
 theorem dw3_e4_ne (F : S0xFac 9 s0x_S24 x) : x 4 - x 0 ≠ 0 := by
   intro h
@@ -186,7 +186,7 @@ private theorem dw3_split (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : 
     refine dw3_bsCond F hw4 hw5 ht1 (Or.inl ⟨hg, ?_⟩)
     have : 0 < (oblX2 x 5 * oblX6 x 4 - oblX2 x 4 * oblX6 x 5) * ⟪x 6 - x 2, x 4 - x 0⟫ := by
       rw [K]
-      nlinarith [mul_pos hA hE4, mul_nonneg hB.le (neg_nonneg.2 hg)]
+      linarith only [mul_pos hA hE4, mul_nonneg hB.le (neg_nonneg.2 hg), hA, hE4, hB, hg]
     exact pos_of_mul_pos_right this hΔ.le
   push Not at hg
   by_cases hd4 : ⟪x 6 - x 2, x 4 - x 0⟫ < 0
@@ -273,7 +273,7 @@ theorem dw4_d_not_both (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : obl
     rw [← real_inner_smul_right, dw3_comb F hw4 hw5, inner_sub_right, real_inner_smul_right, real_inner_smul_right]
   rw [h4, h5] at K
   have hd : 0 < ⟪x 6 - x 2, x 6 - x 2⟫ := real_inner_self_pos.2 (dw4_d_ne F)
-  nlinarith [mul_pos hΔ hd]
+  linarith only [mul_pos hΔ hd, K, hΔ, hd]
 
 /-- **`κ = ⟪x 2 - x 1, m*⟫ > 0`** on `DwSpec` (the cone `(e4, e5)` contains `m*`, `⟪e4, m*⟫ > 0`). -/
 theorem dw4_kappa_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
@@ -288,9 +288,9 @@ theorem dw4_kappa_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
   have he : 0 < ⟪x 4 - x 0, dwMs x⟫ := by
     rw [dwMs_inner]
     rcases hd5.lt_or_eq with h5 | h5
-    · nlinarith [mul_pos (neg_pos.2 h5) hE4, mul_nonneg hd4 hg.le]
+    · linarith only [mul_pos (neg_pos.2 h5) hE4, mul_nonneg hd4 hg.le, h5, hE4, hd4, hg]
     · rcases hd4.lt_or_eq with h4 | h4
-      · rw [h5]; nlinarith [mul_pos h4 hg]
+      · rw [h5]; linarith only [mul_pos h4 hg, h4, hg]
       · exact (dw4_d_not_both F hw4 hw5 b3 b4 h4.symm h5).elim
   rw [dw4_ms_top F hw4] at he
   exact pos_of_mul_pos_right he hl4.le
@@ -315,8 +315,8 @@ private theorem dw4_three_ext (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw
   have e5 := ev 5 hw5
   have n4 : F.f 7 (x 4) < 0 := F.neg 7 4 (by decide)
   have n5 : F.f 7 (x 5) < 0 := F.neg 7 5 (by decide)
-  have l4 : oblX2 x 4 + oblX6 x 4 < oblX2 x 3 + oblX6 x 3 := by nlinarith
-  have l5 : oblX2 x 5 + oblX6 x 5 < oblX2 x 3 + oblX6 x 3 := by nlinarith
+  have l4 : oblX2 x 4 + oblX6 x 4 < oblX2 x 3 + oblX6 x 3 := by nlinarith only [e3, e4, n4, f1]
+  have l5 : oblX2 x 5 + oblX6 x 5 < oblX2 x 3 + oblX6 x 3 := by nlinarith only [e3, e5, n5, f1]
   have q : ∀ v : Fin 7, oblX0 x v = 1 →
       ⟪x 3 - x v, dwMs x⟫ = (oblX2 x 3 + oblX6 x 3 - (oblX2 x v + oblX6 x v)) * ⟪x 2 - x 1, dwMs x⟫ := by
     intro v hv
@@ -346,9 +346,9 @@ private theorem dw4_x3_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 :
   · rcases hd4.lt_or_eq with h4 | h4
     · exact hH ⟨_, _, neg_pos.2 h5, h4, Or.inl ⟨hp, hq⟩⟩
     · rw [dwMs_inner, ← h4] at hq
-      nlinarith
+      nlinarith only [hq, hd5, hq1]
   · rw [dwMs_inner, h5] at hp
-    nlinarith
+    nlinarith only [hp, hd4, hp2]
 
 /-- Coordinate identities for the dihedral sign. -/
 private theorem dw4_bac (a b c d : ℝ³) : ⟪a, cross b (cross c d)⟫ = ⟪a, c⟫ * ⟪b, d⟫ - ⟪a, d⟫ * ⟪b, c⟫ := by
@@ -410,7 +410,7 @@ private theorem dw4_up7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
     mul_pos_of_neg_of_neg (mul_neg_of_pos_of_neg h n3g) n7a
   have hn : n73 < 0 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg o.le hc]
+    linarith only [mul_nonneg o.le hc, key, hp, o, hc]
   refine Or.inr ⟨n7d, Or.inl ?_⟩
   rw [inner_neg_right]; linarith
 
@@ -444,9 +444,11 @@ theorem dw4_angles (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x
   rw [k 5 hw5] at hd5
   constructor
   · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hb4.le (by nlinarith : (0:ℝ) ≤ -Y)]
+    nlinarith only [mul_nonneg hb4.le (by nlinarith : (0:ℝ) ≤ -Y), hd4, hb4, hXY, hdd, hc,
+      hc4]
   · by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hc5.le (by nlinarith : (0:ℝ) ≤ -X)]
+    nlinarith only [mul_nonneg hc5.le (by nlinarith : (0:ℝ) ≤ -X), hd5, hb5, hc, hc5, hXY,
+      hdd]
 
 /-- **A 5-cycle with `z1 < z0`, `z2 < z1`, `z3 < z4` and `z0`, `z4` comparable is `RobUniLex`** (case `z0 < z4`
 with the derived `z1, z2 < z4`; case `z4 < z0` with `z3 < z0`). -/
@@ -504,8 +506,8 @@ private theorem dw4_e26 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : ob
     have hc5 : 0 < oblX6 x 5 := T.X6_pos (by decide)
     rw [hw4, hw5] at b3 b4
     have hΔ : 0 < oblX2 x 5 * oblX6 x 4 - oblX2 x 4 * oblX6 x 5 := by
-      nlinarith [mul_pos (sub_pos.2 (by linarith : oblX2 x 4 < oblX2 x 5)) (T.X6_pos (v := 4) (by decide)),
-        mul_pos hb4 (sub_pos.2 (by linarith : oblX6 x 5 < oblX6 x 4))]
+      linarith only [mul_pos (sub_pos.2 (by linarith : oblX2 x 4 < oblX2 x 5)) (T.X6_pos (v := 4) (by decide)),
+        mul_pos hb4 (sub_pos.2 (by linarith : oblX6 x 5 < oblX6 x 4)), b3, hb4, b4]
     set A := F.f 3 (x 2) - F.f 3 (x 1)
     set B := F.f 3 (x 6) - F.f 3 (x 1)
     have hA : A = 0 := by
@@ -533,9 +535,9 @@ private theorem dw4_e26 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : ob
     have : 0 < ⟪x 5 - x 3, x 2 - x 6⟫ := by
       rw [h']
       rcases hd5.lt_or_eq with h5' | h5'
-      · nlinarith [mul_nonneg hs.le hd4, mul_pos (sub_pos.2 ht1) (neg_pos.2 h5')]
+      · linarith only [mul_nonneg hs.le hd4, mul_pos (sub_pos.2 ht1) (neg_pos.2 h5'), hs, hd4, ht1, h5']
       · rcases hd4.lt_or_eq with h4' | h4'
-        · rw [h5']; nlinarith [mul_pos hs h4']
+        · rw [h5']; linarith only [mul_pos hs h4', hs, h4']
         · exact (dw4_d_not_both F hw4 hw5 b3 b4 h4'.symm h5').elim
     rw [inner_sub_left] at this; linarith
   have f2 : ∀ v w : Fin 7, v ∈ s0x_S24 3 → w ∈ s0x_S24 3 → ⟪x v, -F.N 3⟫ = ⟪x w, -F.N 3⟫ := by

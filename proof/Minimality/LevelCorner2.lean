@@ -53,7 +53,7 @@ theorem exists_window2 {ι : Type*} [Finite ι] (h y : ι → ℝ) (lev : ι →
       refine (lc2_ev_affine _ _ (mul_nonneg y0.le (by linarith)) ?_).mono fun e he _ => he
       intro ha
       have hD : yW * h i - y i * hW = 0 := (mul_eq_zero.1 ha).resolve_left y0.ne'
-      have hlt : h i < m * y i := by nlinarith [mul_lt_mul_of_pos_left hm1' y0]
+      have hlt : h i < m * y i := by nlinarith only [mul_lt_mul_of_pos_left hm1' y0, hD, hm1', y0, hH, hyW]
       exact mul_pos (mul_pos hhW h0) (sub_pos.2 hlt)
     · exact Eventually.of_forall fun e h' => absurd h' hi
   obtain ⟨e, he, hall⟩ := ((eventually_gt_atTop 0).and (eventually_all.2 hev)).exists
@@ -66,7 +66,7 @@ theorem exists_window2 {ι : Type*} [Finite ι] (h y : ι → ℝ) (lev : ι →
     exact pos_of_mul_pos_right this hhW.le
   · have key : -(e * yW + m * hW) / hW * hW + e * yW = -(m * hW) := by
       field_simp; ring
-    rw [key]; nlinarith [mul_pos hhW (sub_pos.2 hm2')]
+    rw [key]; linarith only [mul_pos hhW (sub_pos.2 hm2'), hhW, hm2']
 
 /-- The Level Corner Slide Lemma with several level points, motion parameters given: every
 point other than `J` is short of `J` or level with it (off the floor) with the tilt inequality. -/
@@ -117,12 +117,12 @@ private theorem level_core2_param {n : ℕ} (x : Fin n → ℝ³) (c J M P W : F
     · filter_upwards [row_A L H (x i) hL hH h0 (hQ i).1 (hQ i).2 hA] with s hs
       exact Or.inr ⟨x c, mem c, x J, mem J, x M, mem M, by rw [hc, hJ, hM]; exact hs⟩
     rcases (hQ i).1.lt_or_eq with hx | hx
-    · have hy : 0 < x i 2 := by nlinarith [mul_pos hH (sub_pos.2 hiL)]
+    · have hy : 0 < x i 2 := by nlinarith only [mul_pos hH (sub_pos.2 hiL), hB, hH, hiL, hL]
       filter_upwards [row_D L e A t1 Tm (x i) hL h0 hx hiL hy] with s hs
       exact Or.inl ⟨x J, mem J, x c, mem c, by rw [hc, hJ]; exact hs⟩
     · have hy : x i 2 = H := by
         refine le_antisymm (hWu i hiW hx.symm) ?_
-        rw [← hx] at hB; nlinarith
+        rw [← hx] at hB; nlinarith only [hB, hL]
       filter_upwards [row_T L H (x i) (x W) hL hH h0 hx.symm hy hW1 hW2] with s hs
       exact Or.inr ⟨x J, mem J, x W, mem W, x M, mem M, by rw [hJ, hM]; exact hs⟩
   filter_upwards [Filter.eventually_all.2 hrow] with s hs
@@ -245,15 +245,15 @@ theorem level_corner_euclid2 {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n)
       rcases hNj i hi with h | ⟨h1, h2, h3⟩
       · left
         rw [hee] at h
-        rw [inv_mul_lt_iff₀ hL]; nlinarith
+        rw [inv_mul_lt_iff₀ hL]; linarith only [h]
       · right
         refine ⟨?_, mul_pos (inv_pos.2 hH) h2, ?_⟩
         · rw [h1, hee]; field_simp
         · have hk : 0 ≤ ‖f‖⁻¹ * ‖g‖⁻¹ := by positivity
-          nlinarith [mul_le_mul_of_nonneg_left h3 hk]
+          linarith only [mul_le_mul_of_nonneg_left h3 hk, h3, hk]
     · simp only [hd, pt_one, hWe, mul_zero]
     · simp only [hd, pt_two]
-      rw [lt_inv_mul_iff₀ hH]; nlinarith
+      rw [lt_inv_mul_iff₀ hH]; linarith only [hWf, hff]
     · intro i hi h0
       simp only [hd, pt_one, pt_two] at h0 ⊢
       have h0' : ⟪x i - x c, e⟫ = 0 := by
@@ -262,7 +262,7 @@ theorem level_corner_euclid2 {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n)
         · exact h
       have := hWu i hi h0'
       rw [hff] at this
-      rw [inv_mul_le_iff₀ hH]; nlinarith
+      rw [inv_mul_le_iff₀ hH]; linarith only [this]
   apply isRupert_of_frame_image (univ.image x) (v := x c) hFr
   rw [Finset.image_image]
   convert hcR using 2

@@ -144,7 +144,7 @@ theorem cross35_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     have e24 : (-F.f 2 (x 1)) * (oblX0 x 4 + oblX2 x 4 - omega5 x * oblX6 x 4 - 1) = F.f 2 (x 4) := by
       rw [ev24, h6_eq]; ring
     have hpos1 : 0 < -F.f 2 (x 1) := by linarith
-    nlinarith
+    nlinarith only [hneg, e24, h1]
   have hD45 : 0 < oblX2 x 5 * oblX6 x 4 - oblX2 x 4 * oblX6 x 5 := by
     have e_comb : (α - β) * (oblX2 x 5 * oblX6 x 4 - oblX2 x 4 * oblX6 x 5) +
         α * oblX6 x 5 * (oblX0 x 4 + oblX2 x 4 - omega5 x * oblX6 x 4 - 1) = 0 := by
@@ -156,7 +156,7 @@ theorem cross35_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
       have : α * oblX6 x 5 * (oblX0 x 4 + oblX2 x 4 - omega5 x * oblX6 x 4 - 1) < 0 :=
         mul_neg_of_pos_of_neg (mul_pos hα hc5) (by linarith)
       linarith
-    nlinarith
+    nlinarith only [e_comb, hrhs_pos, f3_2]
   -- Now use Lemma M (`lemmaM_quad_decomp`) to express `(b3, c3)` as `s (b4, c4) + t (b5, c5)`!
   obtain ⟨s, t, hs, -, -, hdec⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F
   have hdec1 : x 3 - x 1 = (1 - s - t) • (x 0 - x 1) + s • (x 4 - x 1) + t • (x 5 - x 1) := by

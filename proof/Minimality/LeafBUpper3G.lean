@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Tactic
+public import MathlibSubset
 public import Minimality.LeafBRows2
 public import Minimality.LeafBE05
 

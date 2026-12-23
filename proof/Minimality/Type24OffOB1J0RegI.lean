@@ -135,7 +135,7 @@ private theorem j0pI_hi (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   rw [c6] at e6
   rw [c2] at e2
   have h0 : ⟪x 6, x 5 - x 0⟫ = ⟪x 4, x 5 - x 0⟫ := by
-    norm_num at e6; linarith
+    norm_num at e6; linarith only [e6]
   rw [h0] at hnH
   have h2 : ⟪x 4, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫ := by
     rcases lt_max_iff.1 hnH with h | h
@@ -144,7 +144,7 @@ private theorem j0pI_hi (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have : 0 < (vmBe x * vmB x - (1 - s) * vmAl x * vmA x) / t := by
     rw [← sub_pos] at h2; rw [e2] at h2; exact h2
   have := (div_pos_iff_of_pos_right ht0).1 this
-  linarith
+  linarith only [this]
 
 private theorem j0pI_noTie (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
@@ -168,7 +168,7 @@ private theorem jrI_pi5 {s t A B al be : ℝ} (hA : 0 < A) (hbe : 0 < be) (hs1 :
   have h1s : 0 ≤ 1 - s := by linarith
   have h1 : (1 - s) * A * ((s + t - 1) * be) ≤ (1 - s) * A * al :=
     mul_le_mul_of_nonneg_left hD.le (mul_nonneg h1s hA.le)
-  have h2 : be * ((1 - s) * (s + t - 1) * A) < be * B := by nlinarith
+  have h2 : be * ((1 - s) * (s + t - 1) * A) < be * B := by linarith only [hP, h1]
   exact lt_of_mul_lt_mul_left h2 hbe.le
 
 private theorem jrI_G3 {s t A B al be : ℝ} (hA : 0 < A) (hbe : 0 < be) (hs1 : s ≤ 1) (ht1 : t < 1)
@@ -179,7 +179,7 @@ private theorem jrI_G3 {s t A B al be : ℝ} (hA : 0 < A) (hbe : 0 < be) (hs1 : 
   have h1 : (1 - s) * A * ((s + t - 1) * be) ≤ (1 - s) * A * ((1 - t) * al) :=
     mul_le_mul_of_nonneg_left hf (mul_nonneg h1s hA.le)
   have h3 : 0 < (1 - t) * (be * B - (1 - s) * al * A) := mul_pos h1t (by linarith)
-  have h2 : be * ((1 - s) * (s + t - 1) * A) < be * ((1 - t) * B) := by nlinarith
+  have h2 : be * ((1 - s) * (s + t - 1) * A) < be * ((1 - t) * B) := by linarith only [h1, h3]
   exact lt_of_mul_lt_mul_left h2 hbe.le
 
 /-- G2: the pair (2 -> 5) in the lex order, branch `t be <= 1`. -/
@@ -200,9 +200,9 @@ private theorem jrI_G2 {s t A B al be : ℝ} (ht0 : 0 < t) (hA : 0 < A) (hbe : 0
   by_cases hS : 0 < (1 - t * be) * B + (1 - s) * A * (t * al - (s + t - 1))
   · exact Or.inl hS
   · have hS0 : (1 - t * be) * B + (1 - s) * A * (t * al - (s + t - 1)) = 0 := by
-      rw [e] at hS ⊢; linarith
-    have hT2 : t * (1 - s) * A * (al - (s + t - 1) * be) = 0 := by rw [e] at hS0; linarith
-    have hT1 : (1 - t * be) * (B - (1 - s) * (s + t - 1) * A) = 0 := by rw [e] at hS0; linarith
+      rw [e] at hS ⊢; linarith only [T1, T2, hS]
+    have hT2 : t * (1 - s) * A * (al - (s + t - 1) * be) = 0 := by rw [e] at hS0; linarith only [T2, T1, hS]
+    have hT1 : (1 - t * be) * (B - (1 - s) * (s + t - 1) * A) = 0 := by rw [e] at hS0; linarith only [T1, T2, hS]
     have hs : 1 - s = 0 := by
       rcases mul_eq_zero.1 hT2 with h | h
       · rcases mul_eq_zero.1 h with h | h
@@ -217,9 +217,9 @@ private theorem jrI_G2 {s t A B al be : ℝ} (ht0 : 0 < t) (hA : 0 < A) (hbe : 0
       · exact absurd h (by linarith)
     have hs' : s = 1 := by linarith
     subst hs'
-    have hal1 : 1 < al := by nlinarith
+    have hal1 : 1 < al := by linarith only [htb, hD]
     refine Or.inr ⟨hS0, Or.inl ?_⟩
-    nlinarith [mul_pos hA (mul_pos ht0 (sub_pos.2 hal1))]
+    linarith only [mul_pos hA (mul_pos ht0 (sub_pos.2 hal1)), hA, ht0, hal1]
 
 set_option maxHeartbeats 2000000 in
 private theorem j0pI_tiltm (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
@@ -250,8 +250,8 @@ private theorem j0pI_tiltm (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : �
       (0 : ℝ) • (x 6 - x 4) := by rw [h5]; module
   have pi5t : 0 < (1 / t * vmB x - (1 - s) * ((s + t - 1) / t) * vmA x) - (0 * vmB x - (1 - s) * 0 * vmA x) :=
     jrI_posdiv ht0 (by field_simp; ring) (show 0 < vmB x - (1 - s) * (s + t - 1) * vmA x by linarith)
-  have L10 := jrI_lt F hRA hd ht0 4 6 0 0 0 0 0 1 h4 h6 (jc_lp3 (by ring) (by ring) (by linarith))
-  have L12 := jrI_lt F hRA hd ht0 4 3 0 0 0 0 1 0 h4 h3 (jc_lp1 (by linarith))
+  have L10 := jrI_lt F hRA hd ht0 4 6 0 0 0 0 0 1 h4 h6 (jc_lp3 (by ring) (by ring) (by linarith only [hf6]))
+  have L12 := jrI_lt F hRA hd ht0 4 3 0 0 0 0 1 0 h4 h3 (jc_lp1 (by linarith only [hB]))
   have L13 := jrI_lt F hRA hd ht0 4 5 0 0 0 ((s + t - 1) / t) (1 / t) 0 h4 h5' (jc_lp1 pi5t)
   have L14 := jrI_lt F hRA hd ht0 4 2 0 0 0 (vmAl x) (vmBe x) (vmGa x) h4 h2 (jc_lp1 (by linarith))
   have L02 := jrI_lt F hRA hd ht0 6 3 0 0 1 0 1 0 h6 h3 (jc_lp1 (by linarith))
@@ -357,7 +357,7 @@ private theorem j0dispI_z25 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : �
     rw [show x 2 - x 5 = (x 2 - x 4) - (x 5 - x 4) by abel, inner_sub_right, e2]
     linear_combination (-1) * h5
   rw [j0u_pos_iff _ _ ht0, mul_comm, key]
-  constructor <;> intro h <;> nlinarith
+  constructor <;> intro h <;> linarith only [h]
 
 private theorem j0dispI_z53 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (w : ℝ) :
@@ -369,7 +369,7 @@ private theorem j0dispI_z53 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : �
     rw [show x 3 - x 5 = (x 3 - x 4) - (x 5 - x 4) by abel, inner_sub_right, eB]
     linear_combination (-1) * h5
   rw [j0u_neg_iff _ _ ht0, mul_comm, key]
-  constructor <;> intro h <;> nlinarith
+  constructor <;> intro h <;> linarith only [h]
 
 /-- The explicit-view cell theorem, regime I (extra hypothesis `h4`, as in `j0disp_cell`). -/
 private theorem j0dispI_cell (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
@@ -401,10 +401,10 @@ private theorem j0dispI_D05_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s 
   have h1s : 0 < 1 - s := by linarith
   have hn2 : a131nC2 x s < 0 := by
     unfold a131nC2
-    nlinarith [mul_pos h1s hbe]
+    linarith only [mul_pos h1s hbe, hD, hbt]
   refine ⟨hn2, ?_, hfail⟩
   unfold a131nC2 at hn2
-  nlinarith [mul_pos h1s hga, mul_pos h1s hs]
+  linarith only [mul_pos h1s hga, mul_pos h1s hs, hs, hD, hbt, h1s, hga]
 
 private theorem j0dispI_D35p_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
@@ -420,13 +420,13 @@ private theorem j0dispI_D35p_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s
   · unfold a131nC6
     have h1 : (t - 1) * ((s + t - 1) * vmBe x) < (t - 1) * vmAl x :=
       mul_lt_mul_of_pos_left hD (by linarith)
-    nlinarith [mul_pos hm (sub_pos.2 hbt)]
-  · have h1 : vmBe x * (t * vmAl x - (s + t - 1)) > vmAl x * (t * vmBe x - 1) := by nlinarith
+    linarith only [mul_pos hm (sub_pos.2 hbt), h1, hm, hbt]
+  · have h1 : vmBe x * (t * vmAl x - (s + t - 1)) > vmAl x * (t * vmBe x - 1) := by linarith only [hD]
     have hmA : 0 < (s + t - 1) * vmA x := mul_pos hm hA
     have h2 : ((s + t - 1) * vmA x) * (vmAl x * (t * vmBe x - 1)) <
         ((s + t - 1) * vmA x) * (vmBe x * (t * vmAl x - (s + t - 1))) := mul_lt_mul_of_pos_left h1 hmA
     have h3 : (s + t - 1) * vmAl x * vmA x * (t * vmBe x - 1) < (t - 1) * vmBe x * vmB x * (t * vmBe x - 1) := by
-      nlinarith [mul_le_mul_of_nonneg_left hfail hbe.le]
+      linarith only [mul_le_mul_of_nonneg_left hfail hbe.le, h2, hfail, hbe]
     exact lt_of_mul_lt_mul_right h3 hq.le
 
 /-! ### existence of the view parameter, regime I -/
@@ -444,30 +444,30 @@ private theorem j0wI_exists {A B al be s t : ℝ} (hA : 0 < A) (hB : 0 < B) (hal
   have hlop : al / be ≤ lo := le_max_left _ _
   have hlor : (t - 1) * B / ((s + t - 1) * A) ≤ lo := le_max_right _ _
   have hwq : (t * al - (s + t - 1)) / (t * be - 1) > al / be := by
-    rw [gt_iff_lt, div_lt_div_iff₀ hbe htb']; nlinarith
+    rw [gt_iff_lt, div_lt_div_iff₀ hbe htb']; linarith only [hD]
   have hlq : lo < (t * al - (s + t - 1)) / (t * be - 1) := by
     refine max_lt hwq ?_
     by_cases ht1 : 1 < t
-    · rw [div_lt_div_iff₀ hmA htb']; have := hF6 ht1; nlinarith
+    · rw [div_lt_div_iff₀ hmA htb']; have := hF6 ht1; linarith only [this]
     · have : (t - 1) * B / ((s + t - 1) * A) ≤ 0 :=
-        div_nonpos_of_nonpos_of_nonneg (by nlinarith) hmA.le
+        div_nonpos_of_nonpos_of_nonneg (by nlinarith only [hB, ht1]) hmA.le
       linarith
   have hlF : s < 1 → lo < B / ((1 - s) * A) := by
     intro h1
     have h1s : 0 < 1 - s := by linarith
     have hsA : 0 < (1 - s) * A := mul_pos h1s hA
     refine max_lt ?_ ?_
-    · rw [div_lt_div_iff₀ hbe hsA]; have := hP2 h1; nlinarith
+    · rw [div_lt_div_iff₀ hbe hsA]; have := hP2 h1; linarith only [this]
     · rw [div_lt_div_iff₀ hmA hsA]
       have : 0 < B * A * (s * t) := mul_pos (mul_pos hB hA) (mul_pos hs ht0)
-      nlinarith
+      linarith only [this]
   have hlE : t < 1 → lo < (s + t - 1) / (1 - t) := by
     intro h1
     have h1t : 0 < 1 - t := by linarith
     refine max_lt ?_ ?_
-    · rw [div_lt_div_iff₀ hbe h1t]; have := hE h1; nlinarith
+    · rw [div_lt_div_iff₀ hbe h1t]; have := hE h1; linarith only [this]
     · have : (t - 1) * B / ((s + t - 1) * A) ≤ 0 :=
-        div_nonpos_of_nonpos_of_nonneg (by nlinarith) hmA.le
+        div_nonpos_of_nonpos_of_nonneg (by nlinarith only [hB, h1]) hmA.le
       have : 0 < (s + t - 1) / (1 - t) := div_pos hm h1t
       linarith
   have hU : ∃ U : ℝ, lo < U ∧ U ≤ (t * al - (s + t - 1)) / (t * be - 1) ∧
@@ -489,25 +489,26 @@ private theorem j0wI_exists {A B al be s t : ℝ} (hA : 0 < A) (hB : 0 < B) (hal
       have hsA : 0 < (1 - s) * A := mul_pos h1s hA
       have : (lo + U) / 2 < B / ((1 - s) * A) := by linarith [hU3 h1]
       have := (lt_div_iff₀ hsA).1 this
-      nlinarith
+      nlinarith only [this]
     · have h0 : 0 ≤ (lo + U) / 2 := by linarith
-      nlinarith [mul_nonneg (mul_nonneg h0 (sub_nonneg.2 (not_lt.1 h1))) hA.le]
+      nlinarith only [mul_nonneg (mul_nonneg h0 (sub_nonneg.2 (not_lt.1 h1))) hA.le, hB, h0, h1,
+        hA]
   · have : (t - 1) * B / ((s + t - 1) * A) < (lo + U) / 2 := by linarith
     have := (div_lt_iff₀ hmA).1 this
-    nlinarith
+    nlinarith only [this]
   · have : al / be < (lo + U) / 2 := by linarith
     have := (div_lt_iff₀ hbe).1 this
     linarith
   · have : (lo + U) / 2 < (t * al - (s + t - 1)) / (t * be - 1) := by linarith
     have := (lt_div_iff₀ htb').1 this
-    linarith
+    linarith only [this]
   · by_cases h2 : t < 1
     · have h1t : 0 < 1 - t := by linarith
       have : (lo + U) / 2 < (s + t - 1) / (1 - t) := by linarith [hU4 h2]
       have := (lt_div_iff₀ h1t).1 this
-      linarith
+      linarith only [this]
     · have : 0 < (lo + U) / 2 := by linarith
-      nlinarith [not_lt.1 h2]
+      nlinarith only [not_lt.1 h2, hm, hwp, h2, hlop, hU1]
 
 /-! ### the regime I dispatch -/
 
@@ -529,7 +530,7 @@ private theorem j0dispI (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     by_cases ht1 : 1 < t
     · exact (c4 ht1).le
     · have : t ≤ 1 := not_lt.1 ht1
-      nlinarith
+      nlinarith only [hbt, ht1, ht0, hga]
   have hP2 : s < 1 → (1 - s) * vmAl x * vmA x < vmBe x * vmB x := by
     intro h1
     by_contra h
@@ -607,7 +608,7 @@ private theorem j0pIV_hi (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     div_nonneg (by linarith) ht0.le
   have a2 : ((t - 1) * vmB x - (s + t - 1) ^ 2 * vmA x) / t ^ 2 ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)
-  rw [min_eq_right (by linarith), max_eq_left (by linarith)] at hnH
+  rw [min_eq_right (by linarith only [a1, a2]), max_eq_left (by linarith only [a1, a2])] at hnH
   linarith
 
 theorem j0pIV_noTie (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
@@ -623,6 +624,6 @@ theorem j0pIV_noTie (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   · linarith
   · have : 0 < (s + t - 1) * vmA x * ((s + t - 1) * vmBe x - vmAl x) :=
       mul_pos (mul_pos hm hA) (by linarith)
-    nlinarith [mul_pos hbe (sub_pos.2 h1)]
+    linarith only [mul_pos hbe (sub_pos.2 h1), h, this, hbe, h1]
 
 end Minimality.T24.OSpec
