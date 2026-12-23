@@ -123,7 +123,7 @@ theorem Forest.sound {s : ℕ} {f : Forest} (ok : f.test s = true) : Good s := b
     rcases le_or_gt z y with c|c
     · apply usePath .yzx (bca.resolve_left neq)
       simp only [sorted,Point.Nonneg]; exact ⟨by linarith,by linarith,by linarith,x0⟩
-    · apply usePath .zyx (cba.resolve_left (by rintro (h|h); exact neq h; exact c.not_ge (yz h)))
+    · apply usePath .zyx (cba.resolve_left (fun h => h.elim neq fun h => c.not_ge (yz h)))
       simp only [sorted,Point.Nonneg]; exact ⟨by linarith,by linarith,by linarith,x0⟩
 
 end
