@@ -58,9 +58,9 @@ theorem screen_inner {R : Rot} (hr : R ∈ Matrix.specialOrthogonalGroup (Fin 4)
     rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, Matrix.mulVec_mulVec, h,
       Matrix.one_mulVec]
   rw [← iso]
-  simp only [view, LinearMap.comp_apply, PiLp.inner_apply, Fin.sum_univ_three,
+  simp only [view, LinearMap.comp_apply, PiLp.inner_apply,
     Fin.sum_univ_four, last, inner_zero_left, add_zero]
-  rfl
+  exact Fin.sum_univ_three _
 
 theorem perpendicular (u : E4) :
     ⟪u, first u⟫ = 0 ∧ ⟪u, second u⟫ = 0 ∧ ⟪first u, second u⟫ = 0 := by

@@ -81,8 +81,8 @@ theorem IsSkew.smul {A : E4 →ₗ[ℝ] E4} (hA : IsSkew A) (c : ℝ) : IsSkew (
 looks along `u`. -/
 theorem exists_view (u : E4) (hu : u ≠ 0) :
     ∃ R ∈ Matrix.specialOrthogonalGroup (Fin 4) ℝ,
-      proj (n := 3) (R.toEuclideanLin u) = 0 ∧
-      ∀ x : E4, proj (n := 3) (R.toEuclideanLin x) = 0 → ∃ c : ℝ, x = c • u := by
+      proj (n := 4) (R.toEuclideanLin u) = 0 ∧
+      ∀ x : E4, proj (n := 4) (R.toEuclideanLin x) = 0 → ∃ c : ℝ, x = c • u := by
   set w : E4 := ‖u‖⁻¹ • u with hw
   have hw1 : ‖w‖ = 1 := norm_smul_inv_norm hu
   have hon : Orthonormal ℝ (({3} : Set (Fin 4)).domRestrict fun _ => w) := by
@@ -253,7 +253,7 @@ theorem exists_vertex_sign (J : Finset (Fin 5)) (hJ : J.card = 4) (β : Fin 5 �
 /-- **Every 4-simplex is Rupert.** -/
 theorem isRupert_of_simplex4 (V : Finset E4) (hcard : V.card = 5)
     (hsolid : (interior (convexHull ℝ (V : Set E4))).Nonempty) :
-    IsRupertND (n := 3) V := by
+    IsRupertND (n := 4) V := by
   classical
   -- the vertices, as an affine basis
   set v : Fin 5 → E4 := fun k => (V.equivFinOfCardEq hcard).symm k with hv
@@ -804,7 +804,7 @@ theorem isRupert_of_simplex4 (V : Finset E4) (hcard : V.card = 5)
     rw [h, inner_zero_right] at hNu
     exact (inv_pos.mpr hq).ne hNu
   obtain ⟨R, hR, hRu, hRker⟩ := exists_view u hu0
-  set L : E4 →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) := proj (n := 3) ∘ₗ R.toEuclideanLin with hL
+  set L : E4 →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) := proj (n := 4) ∘ₗ R.toEuclideanLin with hL
   have hLu : L u = 0 := hRu
   -- the shadows of the facet vertices form an affine basis of the screen
   set y : J → EuclideanSpace ℝ (Fin 3) := fun j => L (v j) with hy
@@ -834,7 +834,7 @@ theorem isRupert_of_simplex4 (V : Finset E4) (hcard : V.card = 5)
       finrank_euclideanSpace_fin,
       Fintype.card_coe, hJ]
   set yb : AffineBasis J ℝ (EuclideanSpace ℝ (Fin 3)) := ⟨y, hyind, hytot⟩ with hyb
-  set S := (fun p => proj (n := 3) (R.toEuclideanLin p)) '' convexHull ℝ (V : Set E4) with hS
+  set S := (fun p => proj (n := 4) (R.toEuclideanLin p)) '' convexHull ℝ (V : Set E4) with hS
   have hSL : S = L '' convexHull ℝ (V : Set E4) := rfl
   have hsub : convexHull ℝ (Set.range y) ⊆ S := by
     rw [hSL, L.image_convexHull]
@@ -886,7 +886,7 @@ theorem isRupert_of_simplex4 (V : Finset E4) (hcard : V.card = 5)
   apply isRupert_of_inward V R A' hR hA't (L τ)
   intro z hz
   obtain ⟨x, rfl⟩ : z ∈ Set.range v := by rw [hrange]; exact hz
-  have hvel : L τ + proj (n := 3) (A'.toEuclideanLin (R.toEuclideanLin (v x))) =
+  have hvel : L τ + proj (n := 4) (A'.toEuclideanLin (R.toEuclideanLin (v x))) =
       L (A (v x) + τ) := by
     rw [hA'R, map_add L (A (v x)) τ, add_comm]
     rfl
@@ -941,7 +941,7 @@ theorem isRupert_of_simplex4 (V : Finset E4) (hcard : V.card = 5)
 theorem ExistsNypertSizeSix : ∃ (V : Finset E4),
     V.card = 6 ∧
     (interior (convexHull ℝ (V : Set E4))).Nonempty ∧
-    ¬ IsRupertND (n := 3) V := by
+    ¬ IsRupertND (n := 4) V := by
   let vs := TriangularDuopyramid.vertices
   use vs
   let hcount : vs.card = 6 := TriangularDuopyramid.card_vertices

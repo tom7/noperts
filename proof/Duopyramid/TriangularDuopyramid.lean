@@ -44,7 +44,7 @@ theorem card_vertices : vertices.card = 6 := by
   simp
 
 /-- The triangular duopyramid admits no strict passage. -/
-def IsNypert : Prop := ¬ IsRupertND (n := 3) vertices
+def IsNypert : Prop := ¬ IsRupertND (n := 4) vertices
 
 theorem centers :
     vertex 0 + vertex 1 + vertex 2 = 0 ∧ vertex 3 + vertex 4 + vertex 5 = 0 := by
@@ -59,7 +59,7 @@ theorem frame (x : E4) : ∑ i, ⟪x, vertex i⟫ ^ 2 = 6 * ⟪x, x⟫ := by
   ring
 
 noncomputable def view (R : Rot) : E4 →ₗ[ℝ] E3 :=
-  (proj (n := 3)).comp R.toEuclideanLin
+  (proj (n := 4)).comp R.toEuclideanLin
 
 noncomputable def shadow (R : Rot) : Set E3 := view R '' convexHull ℝ (vertices : Set E4)
 
@@ -73,7 +73,7 @@ private theorem transpose_inner (R : Rot) (x y : E4) :
 theorem shadow_frame (R : Rot) (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 4) ℝ)
     (x : E3) : ∑ i, ⟪x, view R (vertex i)⟫ ^ 2 = 6 * ⟪x, x⟫ := by
   let y : E4 := WithLp.toLp 2 ![x 0, x 1, x 2, 0]
-  have lift (z : E4) : ⟪x, proj (n := 3) z⟫ = ⟪y, z⟫ := by
+  have lift (z : E4) : ⟪x, proj (n := 4) z⟫ = ⟪y, z⟫ := by
     simp [proj, y, PiLp.inner_apply, Fin.sum_univ_three, Fin.sum_univ_four]
     rfl
   have h : R * Rᵀ = 1 :=
@@ -93,7 +93,7 @@ def Configuration (R : Rot) (s : ℝ) (t : E3) (p : Fin 6 → E3) : Prop :=
   ∀ x : E3, ∑ i, ⟪x, p i⟫ ^ 2 = 6 * s ^ 2 * ⟪x, x⟫
 
 /-- A single common enlargement is possible because all six inclusions are strict. -/
-theorem configuration_of_passage (hp : IsRupertND (n := 3) vertices) :
+theorem configuration_of_passage (hp : IsRupertND (n := 4) vertices) :
     ∃ R ∈ Matrix.specialOrthogonalGroup (Fin 4) ℝ, ∃ s : ℝ, 1 < s ∧
       ∃ t p, Configuration R s t p := by
   obtain ⟨I, hI, t, R, hR, pass⟩ := hp
@@ -193,9 +193,9 @@ theorem narrow_of_parallel {R : Rot} (hR : R ∈ Matrix.specialOrthogonalGroup (
     have e := transpose_inner R (R.toEuclideanLin (normal i j)) z
     rw [undo] at e
     rw [e]
-    simp only [view, LinearMap.comp_apply, PiLp.inner_apply, Fin.sum_univ_three,
+    simp only [view, LinearMap.comp_apply, PiLp.inner_apply,
       Fin.sum_univ_four, hij, inner_zero_left, add_zero]
-    rfl
+    exact Fin.sum_univ_three _
   refine ⟨view R (normal i j), ?_, ?_⟩
   · rw [preserved]
     conv_lhs => rhs; unfold normal

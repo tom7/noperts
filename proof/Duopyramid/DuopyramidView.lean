@@ -52,9 +52,9 @@ theorem projected_sq (hr : R ∈ Matrix.specialOrthogonalGroup (Fin 4) ℝ) (B :
     simp [axis,Matrix.toLpLin_apply,Matrix.mulVec,dotProduct,PiLp.inner_apply,mul_comm]
   change _ = ⟪x,x⟫ - ⟪axis R,x⟫ ^ 2
   rw [← iso,← last]
-  simp only [view,LinearMap.comp_apply,PiLp.inner_apply,Fin.sum_univ_three,
+  simp only [view,LinearMap.comp_apply,PiLp.inner_apply,
     Fin.sum_univ_four,Real.inner_apply,sq,add_sub_cancel_right]
-  rfl
+  exact Fin.sum_univ_three _
 
 theorem load_eq (hr : R ∈ Matrix.specialOrthogonalGroup (Fin 4) ℝ) (B : Basis3) :
     load (fun k => scoresOf R (B k)) = 12 - 6 * tiltA (axis R) := by

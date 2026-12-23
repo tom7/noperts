@@ -33,13 +33,13 @@ local notation "E" k => EuclideanSpace ℝ (Fin k)
 theorem exists_inward_motion (V : Finset (E 5)) (hcard : V.card = 6)
     (hsolid : (interior (convexHull ℝ (V : Set (E 5)))).Nonempty) :
     ∃ R ∈ Matrix.specialOrthogonalGroup (Fin 5) ℝ, ∃ A : Matrix (Fin 5) (Fin 5) ℝ,
-      Aᵀ = -A ∧ ∃ τ : E 4, InwardMotion (n := 4) V R A τ := by
+      Aᵀ = -A ∧ ∃ τ : E 4, InwardMotion (n := 5) V R A τ := by
   sorry
 
 /-- Every 5-simplex is Rupert (modulo `exists_inward_motion`). -/
 theorem isRupert_of_simplex5 (V : Finset (E 5)) (hcard : V.card = 6)
     (hsolid : (interior (convexHull ℝ (V : Set (E 5)))).Nonempty) :
-    IsRupertND (n := 4) V := by
+    IsRupertND (n := 5) V := by
   obtain ⟨R, hR, A, hA, τ, h⟩ := exists_inward_motion V hcard hsolid
   exact isRupert_of_inward V R A hR hA τ h
 

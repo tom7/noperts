@@ -73,7 +73,7 @@ theorem extreme : (convexHull ℝ (vertices : Set E4)).extremePoints ℝ = verti
 theorem six_point_counterexample :
     ∃ V : Finset E4, V.card = 6 ∧ (convexHull ℝ (V : Set E4)).extremePoints ℝ = V ∧
        (interior (convexHull ℝ (V : Set E4))).Nonempty ∧
-      ¬ NopertND.IsRupertND (n := 3) V :=
+      ¬ NopertND.IsRupertND (n := 4) V :=
   ⟨vertices,card_vertices,extreme,solid,isNypert⟩
 
 end TriangularDuopyramid

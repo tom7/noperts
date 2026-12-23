@@ -14,7 +14,7 @@ public import Mathlib.Topology.Instances.Matrix
 /-!
 # The Rupert property in any dimension: first order suffices
 
-* `IsRupertND`: the Rupert property for the convex hull of a finite set in ℝⁿ⁺¹.
+* `IsRupertND`: the Rupert property for the convex hull of a finite set in ℝⁿ.
 * `isRupert_of_inward`: if, in some view `R`, an infinitesimal rotation `A`
   and shift `τ` move every vertex strictly into the shadow, then the polytope
   is Rupert. (The analogue of Lemma 1 in `Minimality/FirstOrder.lean`.)
@@ -31,21 +31,22 @@ variable {n : ℕ}
 
 local notation "E" k => EuclideanSpace ℝ (Fin k)
 
-/-- Drop the last coordinate. -/
-def proj : (E (n + 1)) →ₗ[ℝ] (E n) where
-  toFun v := WithLp.toLp 2 fun i => v i.castSucc
+/-- Drop the last coordinate, projecting ℝⁿ to ℝⁿ⁻¹. -/
+def proj : (E n) →ₗ[ℝ] (E (n - 1)) where
+  toFun v := WithLp.toLp 2 fun i => v (i.castLE (Nat.sub_le n 1))
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The Rupert property for the convex hull of `V ⊆ ℝⁿ⁺¹`. For `n = 2` this
-is the shape of `IsRupert` in `MainTheorem.lean`. -/
-def IsRupertND (V : Finset (E (n + 1))) : Prop :=
-  ∃ inner ∈ Matrix.specialOrthogonalGroup (Fin (n + 1)) ℝ,
-  ∃ offset : E n,
-  ∃ outer ∈ Matrix.specialOrthogonalGroup (Fin (n + 1)) ℝ,
-    {x | ∃ p ∈ convexHull ℝ (V : Set (E (n + 1))),
+/-- The Rupert property for the convex hull of `V ⊆ ℝⁿ`, whose shadows are in
+ℝⁿ⁻¹. For `n = 3` this is the shape of `IsRupert` in `MainTheorem.lean`.
+(For `n ≤ 1` the shadows are in ℝ⁰, so the property holds trivially.) -/
+def IsRupertND (V : Finset (E n)) : Prop :=
+  ∃ inner ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
+  ∃ offset : E (n - 1),
+  ∃ outer ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
+    {x | ∃ p ∈ convexHull ℝ (V : Set (E n)),
         offset + proj (inner.toEuclideanLin p) = x} ⊆
-      interior {x | ∃ p ∈ convexHull ℝ (V : Set (E (n + 1))),
+      interior {x | ∃ p ∈ convexHull ℝ (V : Set (E n)),
         proj (outer.toEuclideanLin p) = x}
 
 /-- Points of a convex set moving with a velocity that points strictly inward
@@ -174,24 +175,24 @@ theorem hasDerivAt_cayley {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) (hA : Aᵀ 
 
 /-- In the view `R`, the infinitesimal rotation `A` and shift `τ` move every
 point of `V` strictly into the shadow. -/
-def InwardMotion (V : Finset (E (n + 1))) (R A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
-    (τ : E n) : Prop :=
+def InwardMotion (V : Finset (E n)) (R A : Matrix (Fin n) (Fin n) ℝ)
+    (τ : E (n - 1)) : Prop :=
   ∀ v ∈ V, ∃ ε > (0 : ℝ),
     proj (R.toEuclideanLin v) + ε • (τ + proj (A.toEuclideanLin (R.toEuclideanLin v))) ∈
-      interior ((fun p => proj (R.toEuclideanLin p)) '' convexHull ℝ (V : Set (E (n + 1))))
+      interior ((fun p => proj (R.toEuclideanLin p)) '' convexHull ℝ (V : Set (E n)))
 
 /-- **First order suffices**, in every dimension. -/
-theorem isRupert_of_inward (V : Finset (E (n + 1)))
-    (R A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
-    (hR : R ∈ Matrix.specialOrthogonalGroup (Fin (n + 1)) ℝ) (hA : Aᵀ = -A) (τ : E n)
+theorem isRupert_of_inward (V : Finset (E n))
+    (R A : Matrix (Fin n) (Fin n) ℝ)
+    (hR : R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ) (hA : Aᵀ = -A) (τ : E (n - 1))
     (h : InwardMotion V R A τ) : IsRupertND V := by
-  set S := (fun p => proj (R.toEuclideanLin p)) '' convexHull ℝ (V : Set (E (n + 1))) with hSdef
+  set S := (fun p => proj (R.toEuclideanLin p)) '' convexHull ℝ (V : Set (E n)) with hSdef
   have hS : Convex ℝ S := (convex_convexHull ℝ _).linear_image (proj ∘ₗ R.toEuclideanLin)
-  set C : ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ := fun s => cayley ((s / 2) • A) with hC
+  set C : ℝ → Matrix (Fin n) (Fin n) ℝ := fun s => cayley ((s / 2) • A) with hC
   have hC0 : C 0 = 1 := by simp [hC, cayley_zero]
-  have hmem : ∀ s, C s ∈ Matrix.specialOrthogonalGroup (Fin (n + 1)) ℝ := fun s =>
+  have hmem : ∀ s, C s ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ := fun s =>
     cayley_mem _ (by rw [Matrix.transpose_smul, hA, smul_neg])
-  have happ : ∀ (s : ℝ) (p : E (n + 1)),
+  have happ : ∀ (s : ℝ) (p : E n),
       (C s * R).toEuclideanLin p = (C s).toEuclideanLin (R.toEuclideanLin p) := fun s p => by
     simp [Matrix.toLpLin_apply, Matrix.mulVec_mulVec]
   have hev : ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ v ∈ V,
@@ -208,7 +209,7 @@ theorem isRupert_of_inward (V : Finset (E (n + 1)))
       exact subset_closure ⟨v, subset_convexHull ℝ _ hv, rfl⟩
     · have hrot : HasDerivAt (fun s => (C s).toEuclideanLin (R.toEuclideanLin v))
           (A.toEuclideanLin (R.toEuclideanLin v)) 0 := by
-        have hL := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin (n + 1) => ℝ)).symm
+        have hL := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ)).symm
           |>.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt (0 : ℝ)
             (hasDerivAt_cayley A hA (R.toEuclideanLin v).ofLp)
         exact hL
@@ -221,16 +222,16 @@ theorem isRupert_of_inward (V : Finset (E (n + 1)))
       exact h v hv
   obtain ⟨s, hs⟩ := hev.exists
   refine ⟨C s * R, mul_mem (hmem s) hR, s • τ, R, hR, ?_⟩
-  have houter : {x | ∃ p ∈ convexHull ℝ (V : Set (E (n + 1))),
+  have houter : {x | ∃ p ∈ convexHull ℝ (V : Set (E n)),
       proj (R.toEuclideanLin p) = x} = S := rfl
   rw [houter]
   rintro x ⟨p, hp, rfl⟩
-  let g : (E (n + 1)) →ᵃ[ℝ] (E n) :=
-    (AffineEquiv.constVAdd ℝ (E n) (s • τ)).toAffineMap.comp
+  let g : (E n) →ᵃ[ℝ] (E (n - 1)) :=
+    (AffineEquiv.constVAdd ℝ (E (n - 1)) (s • τ)).toAffineMap.comp
       (proj ∘ₗ (C s * R).toEuclideanLin).toAffineMap
   have hg : ∀ q, g q = s • τ + proj ((C s * R).toEuclideanLin q) := fun q => by
     simp [g, vadd_eq_add]
-  have hsub : convexHull ℝ (V : Set (E (n + 1))) ⊆ g ⁻¹' interior S := by
+  have hsub : convexHull ℝ (V : Set (E n)) ⊆ g ⁻¹' interior S := by
     refine convexHull_min (fun v hv => ?_) (hS.interior.affine_preimage g)
     rw [Set.mem_preimage, hg, happ]
     exact hs v hv
