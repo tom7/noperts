@@ -141,203 +141,371 @@ theorem perms6_sound (g : Geo) (T p q r : Nat) (s : Int) (h : 0 < (s : ℝ) * Ar
   rcases hk with rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [e1, e2, e3, e4, e5] <;>
     push_cast <;> linarith
 
+private theorem ori_B_0_2_3_6 {g : Geo} (hchir : 0 < Bq g 2 0 3 6) :
+    0 < (-1:ℝ) * Bq g 0 2 3 6 := by
+    have e : Bq g 0 2 3 6 = - Bq g 2 0 3 6 := by bq_eq
+    linarith [hchir, e]
+
+private theorem ori_O_2_0_2_6 {g : Geo} (hF : FacOK g) (B_0_2_3_6 : 0 < (-1:ℝ) * Bq g 0 2 3 6) :
+    0 < (-1:ℝ) * Ar g 2 0 2 6 := by
+    have e : Bq g 0 2 6 3 = (-1:ℝ) * Bq g 0 2 3 6 := by bq_eq
+    have := brk_rev hF 2 0 2 6 3 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_0_2_3_6])
+    linarith
+
+private theorem ori_O_6_2_3_6 {g : Geo} (hF : FacOK g) (B_0_2_3_6 : 0 < (-1:ℝ) * Bq g 0 2 3 6) :
+    0 < (-1:ℝ) * Ar g 6 2 3 6 := by
+    have e : Bq g 2 3 6 0 = (-1:ℝ) * Bq g 0 2 3 6 := by bq_eq
+    have := brk_rev hF 6 2 3 6 0 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_0_2_3_6])
+    linarith
+
+private theorem ori_B_0_1_2_6 {g : Geo} (hF : FacOK g) (O_2_0_2_6 : 0 < (-1:ℝ) * Ar g 2 0 2 6) :
+    0 < (1:ℝ) * Bq g 0 1 2 6 := by
+    have e : Bq g 0 2 6 1 = (1:ℝ) * Bq g 0 1 2 6 := by bq_eq
+    have := brk_fwd hF 2 0 2 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_2_0_2_6
+    rw [e] at this
+    linarith
+
+private theorem ori_B_0_2_4_6 {g : Geo} (hF : FacOK g) (O_2_0_2_6 : 0 < (-1:ℝ) * Ar g 2 0 2 6) :
+    0 < (-1:ℝ) * Bq g 0 2 4 6 := by
+    have e : Bq g 0 2 6 4 = (-1:ℝ) * Bq g 0 2 4 6 := by bq_eq
+    have := brk_fwd hF 2 0 2 6 4 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_2_0_2_6
+    rw [e] at this
+    linarith
+
+private theorem ori_B_1_2_3_6 {g : Geo} (hF : FacOK g) (O_6_2_3_6 : 0 < (-1:ℝ) * Ar g 6 2 3 6) :
+    0 < (-1:ℝ) * Bq g 1 2 3 6 := by
+    have e : Bq g 2 3 6 1 = (-1:ℝ) * Bq g 1 2 3 6 := by bq_eq
+    have := brk_fwd hF 6 2 3 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_2_3_6
+    rw [e] at this
+    linarith
+
+private theorem ori_B_2_3_5_6 {g : Geo} (hF : FacOK g) (O_6_2_3_6 : 0 < (-1:ℝ) * Ar g 6 2 3 6) :
+    0 < (-1:ℝ) * Bq g 2 3 5 6 := by
+    have e : Bq g 2 3 6 5 = (-1:ℝ) * Bq g 2 3 5 6 := by bq_eq
+    have := brk_fwd hF 6 2 3 6 5 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_2_3_6
+    rw [e] at this
+    linarith
+
+private theorem ori_O_3_0_4_6 {g : Geo} (hF : FacOK g) (B_0_2_4_6 : 0 < (-1:ℝ) * Bq g 0 2 4 6) :
+    0 < (1:ℝ) * Ar g 3 0 4 6 := by
+    have e : Bq g 0 4 6 2 = (1:ℝ) * Bq g 0 2 4 6 := by bq_eq
+    have := brk_rev hF 3 0 4 6 2 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) (by rw [e]; linarith [B_0_2_4_6])
+    linarith
+
+private theorem ori_O_6_2_4_6 {g : Geo} (hF : FacOK g) (B_0_2_4_6 : 0 < (-1:ℝ) * Bq g 0 2 4 6) :
+    0 < (-1:ℝ) * Ar g 6 2 4 6 := by
+    have e : Bq g 2 4 6 0 = (-1:ℝ) * Bq g 0 2 4 6 := by bq_eq
+    have := brk_rev hF 6 2 4 6 0 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_0_2_4_6])
+    linarith
+
+private theorem ori_B_0_1_4_6 {g : Geo} (hF : FacOK g) (O_3_0_4_6 : 0 < (1:ℝ) * Ar g 3 0 4 6) :
+    0 < (-1:ℝ) * Bq g 0 1 4 6 := by
+    have e : Bq g 0 4 6 1 = (1:ℝ) * Bq g 0 1 4 6 := by bq_eq
+    have := brk_fwd hF 3 0 4 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_3_0_4_6
+    rw [e] at this
+    linarith
+
+private theorem ori_B_0_3_4_6 {g : Geo} (hF : FacOK g) (O_3_0_4_6 : 0 < (1:ℝ) * Ar g 3 0 4 6) :
+    0 < (-1:ℝ) * Bq g 0 3 4 6 := by
+    have e : Bq g 0 4 6 3 = (1:ℝ) * Bq g 0 3 4 6 := by bq_eq
+    have := brk_fwd hF 3 0 4 6 3 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_3_0_4_6
+    rw [e] at this
+    linarith
+
+private theorem ori_B_0_4_5_6 {g : Geo} (hF : FacOK g) (O_3_0_4_6 : 0 < (1:ℝ) * Ar g 3 0 4 6) :
+    0 < (1:ℝ) * Bq g 0 4 5 6 := by
+    have e : Bq g 0 4 6 5 = (-1:ℝ) * Bq g 0 4 5 6 := by bq_eq
+    have := brk_fwd hF 3 0 4 6 5 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_3_0_4_6
+    rw [e] at this
+    linarith
+
+private theorem ori_B_1_2_4_6 {g : Geo} (hF : FacOK g) (O_6_2_4_6 : 0 < (-1:ℝ) * Ar g 6 2 4 6) :
+    0 < (-1:ℝ) * Bq g 1 2 4 6 := by
+    have e : Bq g 2 4 6 1 = (-1:ℝ) * Bq g 1 2 4 6 := by bq_eq
+    have := brk_fwd hF 6 2 4 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_2_4_6
+    rw [e] at this
+    linarith
+
+private theorem ori_B_2_4_5_6 {g : Geo} (hF : FacOK g) (O_6_2_4_6 : 0 < (-1:ℝ) * Ar g 6 2 4 6) :
+    0 < (-1:ℝ) * Bq g 2 4 5 6 := by
+    have e : Bq g 2 4 6 5 = (-1:ℝ) * Bq g 2 4 5 6 := by bq_eq
+    have := brk_fwd hF 6 2 4 6 5 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_2_4_6
+    rw [e] at this
+    linarith
+
+private theorem ori_O_2_2_5_6 {g : Geo} (hF : FacOK g) (B_2_3_5_6 : 0 < (-1:ℝ) * Bq g 2 3 5 6) :
+    0 < (1:ℝ) * Ar g 2 2 5 6 := by
+    have e : Bq g 2 5 6 3 = (1:ℝ) * Bq g 2 3 5 6 := by bq_eq
+    have := brk_rev hF 2 2 5 6 3 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) (by rw [e]; linarith [B_2_3_5_6])
+    linarith
+
+private theorem ori_O_7_2_3_5 {g : Geo} (hF : FacOK g) (B_2_3_5_6 : 0 < (-1:ℝ) * Bq g 2 3 5 6) :
+    0 < (1:ℝ) * Ar g 7 2 3 5 := by
+    have e : Bq g 2 3 5 6 = (1:ℝ) * Bq g 2 3 5 6 := by bq_eq
+    have := brk_rev hF 7 2 3 5 6 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) (by rw [e]; linarith [B_2_3_5_6])
+    linarith
+
+private theorem ori_B_1_2_5_6 {g : Geo} (hF : FacOK g) (O_2_2_5_6 : 0 < (1:ℝ) * Ar g 2 2 5 6) :
+    0 < (1:ℝ) * Bq g 1 2 5 6 := by
+    have e : Bq g 2 5 6 1 = (-1:ℝ) * Bq g 1 2 5 6 := by bq_eq
+    have := brk_fwd hF 2 2 5 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_2_2_5_6
+    rw [e] at this
+    linarith
+
+private theorem ori_O_0_0_1_4 {g : Geo} (hF : FacOK g) (B_0_1_4_6 : 0 < (-1:ℝ) * Bq g 0 1 4 6) :
+    0 < (1:ℝ) * Ar g 0 0 1 4 := by
+    have e : Bq g 0 1 4 6 = (1:ℝ) * Bq g 0 1 4 6 := by bq_eq
+    have := brk_rev hF 0 0 1 4 6 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) (by rw [e]; linarith [B_0_1_4_6])
+    linarith
+
+private theorem ori_B_0_2_3_5 {g : Geo} (hF : FacOK g) (O_7_2_3_5 : 0 < (1:ℝ) * Ar g 7 2 3 5) :
+    0 < (1:ℝ) * Bq g 0 2 3 5 := by
+    have e : Bq g 2 3 5 0 = (-1:ℝ) * Bq g 0 2 3 5 := by bq_eq
+    have := brk_fwd hF 7 2 3 5 0 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_7_2_3_5
+    rw [e] at this
+    linarith
+
+private theorem ori_B_1_2_3_5 {g : Geo} (hF : FacOK g) (O_7_2_3_5 : 0 < (1:ℝ) * Ar g 7 2 3 5) :
+    0 < (1:ℝ) * Bq g 1 2 3 5 := by
+    have e : Bq g 2 3 5 1 = (-1:ℝ) * Bq g 1 2 3 5 := by bq_eq
+    have := brk_fwd hF 7 2 3 5 1 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_7_2_3_5
+    rw [e] at this
+    linarith
+
+private theorem ori_B_2_3_4_5 {g : Geo} (hF : FacOK g) (O_7_2_3_5 : 0 < (1:ℝ) * Ar g 7 2 3 5) :
+    0 < (1:ℝ) * Bq g 2 3 4 5 := by
+    have e : Bq g 2 3 5 4 = (-1:ℝ) * Bq g 2 3 4 5 := by bq_eq
+    have := brk_fwd hF 7 2 3 5 4 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_7_2_3_5
+    rw [e] at this
+    linarith
+
+private theorem ori_O_6_3_4_6 {g : Geo} (hF : FacOK g) (B_0_3_4_6 : 0 < (-1:ℝ) * Bq g 0 3 4 6) :
+    0 < (-1:ℝ) * Ar g 6 3 4 6 := by
+    have e : Bq g 3 4 6 0 = (-1:ℝ) * Bq g 0 3 4 6 := by bq_eq
+    have := brk_rev hF 6 3 4 6 0 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_0_3_4_6])
+    linarith
+
+private theorem ori_B_0_1_2_4 {g : Geo} (hF : FacOK g) (O_0_0_1_4 : 0 < (1:ℝ) * Ar g 0 0 1 4) :
+    0 < (1:ℝ) * Bq g 0 1 2 4 := by
+    have e : Bq g 0 1 4 2 = (-1:ℝ) * Bq g 0 1 2 4 := by bq_eq
+    have := brk_fwd hF 0 0 1 4 2 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_0_0_1_4
+    rw [e] at this
+    linarith
+
+private theorem ori_B_0_1_3_4 {g : Geo} (hF : FacOK g) (O_0_0_1_4 : 0 < (1:ℝ) * Ar g 0 0 1 4) :
+    0 < (1:ℝ) * Bq g 0 1 3 4 := by
+    have e : Bq g 0 1 4 3 = (-1:ℝ) * Bq g 0 1 3 4 := by bq_eq
+    have := brk_fwd hF 0 0 1 4 3 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_0_0_1_4
+    rw [e] at this
+    linarith
+
+private theorem ori_B_0_1_4_5 {g : Geo} (hF : FacOK g) (O_0_0_1_4 : 0 < (1:ℝ) * Ar g 0 0 1 4) :
+    0 < (-1:ℝ) * Bq g 0 1 4 5 := by
+    have e : Bq g 0 1 4 5 = (1:ℝ) * Bq g 0 1 4 5 := by bq_eq
+    have := brk_fwd hF 0 0 1 4 5 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_0_0_1_4
+    rw [e] at this
+    linarith
+
+private theorem ori_O_2_0_5_6 {g : Geo} (hF : FacOK g) (B_0_4_5_6 : 0 < (1:ℝ) * Bq g 0 4 5 6) :
+    0 < (-1:ℝ) * Ar g 2 0 5 6 := by
+    have e : Bq g 0 5 6 4 = (1:ℝ) * Bq g 0 4 5 6 := by bq_eq
+    have := brk_rev hF 2 0 5 6 4 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_0_4_5_6])
+    linarith
+
+private theorem ori_B_1_3_4_6 {g : Geo} (hF : FacOK g) (O_6_3_4_6 : 0 < (-1:ℝ) * Ar g 6 3 4 6) :
+    0 < (-1:ℝ) * Bq g 1 3 4 6 := by
+    have e : Bq g 3 4 6 1 = (-1:ℝ) * Bq g 1 3 4 6 := by bq_eq
+    have := brk_fwd hF 6 3 4 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_3_4_6
+    rw [e] at this
+    linarith
+
+private theorem ori_B_3_4_5_6 {g : Geo} (hF : FacOK g) (O_6_3_4_6 : 0 < (-1:ℝ) * Ar g 6 3 4 6) :
+    0 < (-1:ℝ) * Bq g 3 4 5 6 := by
+    have e : Bq g 3 4 6 5 = (-1:ℝ) * Bq g 3 4 5 6 := by bq_eq
+    have := brk_fwd hF 6 3 4 6 5 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_3_4_6
+    rw [e] at this
+    linarith
+
+private theorem ori_B_0_1_5_6 {g : Geo} (hF : FacOK g) (O_2_0_5_6 : 0 < (-1:ℝ) * Ar g 2 0 5 6) :
+    0 < (1:ℝ) * Bq g 0 1 5 6 := by
+    have e : Bq g 0 5 6 1 = (1:ℝ) * Bq g 0 1 5 6 := by bq_eq
+    have := brk_fwd hF 2 0 5 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_2_0_5_6
+    rw [e] at this
+    linarith
+
+private theorem ori_B_0_3_5_6 {g : Geo} (hF : FacOK g) (O_2_0_5_6 : 0 < (-1:ℝ) * Ar g 2 0 5 6) :
+    0 < (1:ℝ) * Bq g 0 3 5 6 := by
+    have e : Bq g 0 5 6 3 = (1:ℝ) * Bq g 0 3 5 6 := by bq_eq
+    have := brk_fwd hF 2 0 5 6 3 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_2_0_5_6
+    rw [e] at this
+    linarith
+
+private theorem ori_O_2_0_2_5 {g : Geo} (hF : FacOK g) (B_0_2_3_5 : 0 < (1:ℝ) * Bq g 0 2 3 5) :
+    0 < (1:ℝ) * Ar g 2 0 2 5 := by
+    have e : Bq g 0 2 5 3 = (-1:ℝ) * Bq g 0 2 3 5 := by bq_eq
+    have := brk_rev hF 2 0 2 5 3 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) (by rw [e]; linarith [B_0_2_3_5])
+    linarith
+
+private theorem ori_B_0_1_2_5 {g : Geo} (hF : FacOK g) (O_2_0_2_5 : 0 < (1:ℝ) * Ar g 2 0 2 5) :
+    0 < (-1:ℝ) * Bq g 0 1 2 5 := by
+    have e : Bq g 0 2 5 1 = (1:ℝ) * Bq g 0 1 2 5 := by bq_eq
+    have := brk_fwd hF 2 0 2 5 1 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_2_0_2_5
+    rw [e] at this
+    linarith
+
+private theorem ori_B_0_2_4_5 {g : Geo} (hF : FacOK g) (O_2_0_2_5 : 0 < (1:ℝ) * Ar g 2 0 2 5) :
+    0 < (1:ℝ) * Bq g 0 2 4 5 := by
+    have e : Bq g 0 2 5 4 = (-1:ℝ) * Bq g 0 2 4 5 := by bq_eq
+    have := brk_fwd hF 2 0 2 5 4 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_2_0_2_5
+    rw [e] at this
+    linarith
+
+private theorem ori_O_5_1_3_5 {g : Geo} (hF : FacOK g) (B_1_2_3_5 : 0 < (1:ℝ) * Bq g 1 2 3 5) :
+    0 < (-1:ℝ) * Ar g 5 1 3 5 := by
+    have e : Bq g 1 3 5 2 = (1:ℝ) * Bq g 1 2 3 5 := by bq_eq
+    have := brk_rev hF 5 1 3 5 2 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_1_2_3_5])
+    linarith
+
+private theorem ori_B_0_1_3_5 {g : Geo} (hF : FacOK g) (O_5_1_3_5 : 0 < (-1:ℝ) * Ar g 5 1 3 5) :
+    0 < (-1:ℝ) * Bq g 0 1 3 5 := by
+    have e : Bq g 1 3 5 0 = (-1:ℝ) * Bq g 0 1 3 5 := by bq_eq
+    have := brk_fwd hF 5 1 3 5 0 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_5_1_3_5
+    rw [e] at this
+    linarith
+
+private theorem ori_B_1_3_4_5 {g : Geo} (hF : FacOK g) (O_5_1_3_5 : 0 < (-1:ℝ) * Ar g 5 1 3 5) :
+    0 < (-1:ℝ) * Bq g 1 3 4 5 := by
+    have e : Bq g 1 3 5 4 = (-1:ℝ) * Bq g 1 3 4 5 := by bq_eq
+    have := brk_fwd hF 5 1 3 5 4 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_5_1_3_5
+    rw [e] at this
+    linarith
+
+private theorem ori_B_1_3_5_6 {g : Geo} (hF : FacOK g) (O_5_1_3_5 : 0 < (-1:ℝ) * Ar g 5 1 3 5) :
+    0 < (1:ℝ) * Bq g 1 3 5 6 := by
+    have e : Bq g 1 3 5 6 = (1:ℝ) * Bq g 1 3 5 6 := by bq_eq
+    have := brk_fwd hF 5 1 3 5 6 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_5_1_3_5
+    rw [e] at this
+    linarith
+
+private theorem ori_O_6_2_3_4 {g : Geo} (hF : FacOK g) (B_2_3_4_5 : 0 < (1:ℝ) * Bq g 2 3 4 5) :
+    0 < (-1:ℝ) * Ar g 6 2 3 4 := by
+    have e : Bq g 2 3 4 5 = (1:ℝ) * Bq g 2 3 4 5 := by bq_eq
+    have := brk_rev hF 6 2 3 4 5 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_2_3_4_5])
+    linarith
+
+private theorem ori_B_0_2_3_4 {g : Geo} (hF : FacOK g) (O_6_2_3_4 : 0 < (-1:ℝ) * Ar g 6 2 3 4) :
+    0 < (-1:ℝ) * Bq g 0 2 3 4 := by
+    have e : Bq g 2 3 4 0 = (-1:ℝ) * Bq g 0 2 3 4 := by bq_eq
+    have := brk_fwd hF 6 2 3 4 0 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_2_3_4
+    rw [e] at this
+    linarith
+
+private theorem ori_B_1_2_3_4 {g : Geo} (hF : FacOK g) (O_6_2_3_4 : 0 < (-1:ℝ) * Ar g 6 2 3 4) :
+    0 < (-1:ℝ) * Bq g 1 2 3 4 := by
+    have e : Bq g 2 3 4 1 = (-1:ℝ) * Bq g 1 2 3 4 := by bq_eq
+    have := brk_fwd hF 6 2 3 4 1 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_2_3_4
+    rw [e] at this
+    linarith
+
+private theorem ori_O_4_1_3_4 {g : Geo} (hF : FacOK g) (B_0_1_3_4 : 0 < (1:ℝ) * Bq g 0 1 3 4) :
+    0 < (1:ℝ) * Ar g 4 1 3 4 := by
+    have e : Bq g 1 3 4 0 = (-1:ℝ) * Bq g 0 1 3 4 := by bq_eq
+    have := brk_rev hF 4 1 3 4 0 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) (by rw [e]; linarith [B_0_1_3_4])
+    linarith
+
+private theorem ori_O_1_0_1_5 {g : Geo} (hF : FacOK g) (B_0_1_4_5 : 0 < (-1:ℝ) * Bq g 0 1 4 5) :
+    0 < (-1:ℝ) * Ar g 1 0 1 5 := by
+    have e : Bq g 0 1 5 4 = (-1:ℝ) * Bq g 0 1 4 5 := by bq_eq
+    have := brk_rev hF 1 0 1 5 4 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_0_1_4_5])
+    linarith
+
 set_option maxHeartbeats 0 in
 /-- **The orientation chain**: the chirality `0 < Bq g 2 0 3 6` forces all 14 orientations. -/
 theorem oriOK_of_chir {g : Geo} (hF : FacOK g) (hchir : 0 < Bq g 2 0 3 6) : OriOK g := by
-  have B_0_2_3_6 : 0 < (-1:ℝ) * Bq g 0 2 3 6 := by
-      have e : Bq g 0 2 3 6 = - Bq g 2 0 3 6 := by bq_eq
-      linarith [hchir, e]
-  have O_2_0_2_6 : 0 < (-1:ℝ) * Ar g 2 0 2 6 := by
-      have e : Bq g 0 2 6 3 = (-1:ℝ) * Bq g 0 2 3 6 := by bq_eq
-      have := brk_rev hF 2 0 2 6 3 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_0_2_3_6])
-      linarith
-  have O_6_2_3_6 : 0 < (-1:ℝ) * Ar g 6 2 3 6 := by
-      have e : Bq g 2 3 6 0 = (-1:ℝ) * Bq g 0 2 3 6 := by bq_eq
-      have := brk_rev hF 6 2 3 6 0 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_0_2_3_6])
-      linarith
-  have B_0_1_2_6 : 0 < (1:ℝ) * Bq g 0 1 2 6 := by
-      have e : Bq g 0 2 6 1 = (1:ℝ) * Bq g 0 1 2 6 := by bq_eq
-      have := brk_fwd hF 2 0 2 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_2_0_2_6
-      rw [e] at this
-      linarith
-  have B_0_2_4_6 : 0 < (-1:ℝ) * Bq g 0 2 4 6 := by
-      have e : Bq g 0 2 6 4 = (-1:ℝ) * Bq g 0 2 4 6 := by bq_eq
-      have := brk_fwd hF 2 0 2 6 4 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_2_0_2_6
-      rw [e] at this
-      linarith
-  have B_1_2_3_6 : 0 < (-1:ℝ) * Bq g 1 2 3 6 := by
-      have e : Bq g 2 3 6 1 = (-1:ℝ) * Bq g 1 2 3 6 := by bq_eq
-      have := brk_fwd hF 6 2 3 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_2_3_6
-      rw [e] at this
-      linarith
-  have B_2_3_5_6 : 0 < (-1:ℝ) * Bq g 2 3 5 6 := by
-      have e : Bq g 2 3 6 5 = (-1:ℝ) * Bq g 2 3 5 6 := by bq_eq
-      have := brk_fwd hF 6 2 3 6 5 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_2_3_6
-      rw [e] at this
-      linarith
-  have O_3_0_4_6 : 0 < (1:ℝ) * Ar g 3 0 4 6 := by
-      have e : Bq g 0 4 6 2 = (1:ℝ) * Bq g 0 2 4 6 := by bq_eq
-      have := brk_rev hF 3 0 4 6 2 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) (by rw [e]; linarith [B_0_2_4_6])
-      linarith
-  have O_6_2_4_6 : 0 < (-1:ℝ) * Ar g 6 2 4 6 := by
-      have e : Bq g 2 4 6 0 = (-1:ℝ) * Bq g 0 2 4 6 := by bq_eq
-      have := brk_rev hF 6 2 4 6 0 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_0_2_4_6])
-      linarith
-  have B_0_1_4_6 : 0 < (-1:ℝ) * Bq g 0 1 4 6 := by
-      have e : Bq g 0 4 6 1 = (1:ℝ) * Bq g 0 1 4 6 := by bq_eq
-      have := brk_fwd hF 3 0 4 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_3_0_4_6
-      rw [e] at this
-      linarith
-  have B_0_3_4_6 : 0 < (-1:ℝ) * Bq g 0 3 4 6 := by
-      have e : Bq g 0 4 6 3 = (1:ℝ) * Bq g 0 3 4 6 := by bq_eq
-      have := brk_fwd hF 3 0 4 6 3 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_3_0_4_6
-      rw [e] at this
-      linarith
-  have B_0_4_5_6 : 0 < (1:ℝ) * Bq g 0 4 5 6 := by
-      have e : Bq g 0 4 6 5 = (-1:ℝ) * Bq g 0 4 5 6 := by bq_eq
-      have := brk_fwd hF 3 0 4 6 5 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_3_0_4_6
-      rw [e] at this
-      linarith
-  have B_1_2_4_6 : 0 < (-1:ℝ) * Bq g 1 2 4 6 := by
-      have e : Bq g 2 4 6 1 = (-1:ℝ) * Bq g 1 2 4 6 := by bq_eq
-      have := brk_fwd hF 6 2 4 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_2_4_6
-      rw [e] at this
-      linarith
-  have B_2_4_5_6 : 0 < (-1:ℝ) * Bq g 2 4 5 6 := by
-      have e : Bq g 2 4 6 5 = (-1:ℝ) * Bq g 2 4 5 6 := by bq_eq
-      have := brk_fwd hF 6 2 4 6 5 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_2_4_6
-      rw [e] at this
-      linarith
-  have O_2_2_5_6 : 0 < (1:ℝ) * Ar g 2 2 5 6 := by
-      have e : Bq g 2 5 6 3 = (1:ℝ) * Bq g 2 3 5 6 := by bq_eq
-      have := brk_rev hF 2 2 5 6 3 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) (by rw [e]; linarith [B_2_3_5_6])
-      linarith
-  have O_7_2_3_5 : 0 < (1:ℝ) * Ar g 7 2 3 5 := by
-      have e : Bq g 2 3 5 6 = (1:ℝ) * Bq g 2 3 5 6 := by bq_eq
-      have := brk_rev hF 7 2 3 5 6 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) (by rw [e]; linarith [B_2_3_5_6])
-      linarith
-  have B_1_2_5_6 : 0 < (1:ℝ) * Bq g 1 2 5 6 := by
-      have e : Bq g 2 5 6 1 = (-1:ℝ) * Bq g 1 2 5 6 := by bq_eq
-      have := brk_fwd hF 2 2 5 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_2_2_5_6
-      rw [e] at this
-      linarith
-  have O_0_0_1_4 : 0 < (1:ℝ) * Ar g 0 0 1 4 := by
-      have e : Bq g 0 1 4 6 = (1:ℝ) * Bq g 0 1 4 6 := by bq_eq
-      have := brk_rev hF 0 0 1 4 6 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) (by rw [e]; linarith [B_0_1_4_6])
-      linarith
-  have B_0_2_3_5 : 0 < (1:ℝ) * Bq g 0 2 3 5 := by
-      have e : Bq g 2 3 5 0 = (-1:ℝ) * Bq g 0 2 3 5 := by bq_eq
-      have := brk_fwd hF 7 2 3 5 0 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_7_2_3_5
-      rw [e] at this
-      linarith
-  have B_1_2_3_5 : 0 < (1:ℝ) * Bq g 1 2 3 5 := by
-      have e : Bq g 2 3 5 1 = (-1:ℝ) * Bq g 1 2 3 5 := by bq_eq
-      have := brk_fwd hF 7 2 3 5 1 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_7_2_3_5
-      rw [e] at this
-      linarith
-  have B_2_3_4_5 : 0 < (1:ℝ) * Bq g 2 3 4 5 := by
-      have e : Bq g 2 3 5 4 = (-1:ℝ) * Bq g 2 3 4 5 := by bq_eq
-      have := brk_fwd hF 7 2 3 5 4 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_7_2_3_5
-      rw [e] at this
-      linarith
-  have O_6_3_4_6 : 0 < (-1:ℝ) * Ar g 6 3 4 6 := by
-      have e : Bq g 3 4 6 0 = (-1:ℝ) * Bq g 0 3 4 6 := by bq_eq
-      have := brk_rev hF 6 3 4 6 0 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_0_3_4_6])
-      linarith
-  have B_0_1_2_4 : 0 < (1:ℝ) * Bq g 0 1 2 4 := by
-      have e : Bq g 0 1 4 2 = (-1:ℝ) * Bq g 0 1 2 4 := by bq_eq
-      have := brk_fwd hF 0 0 1 4 2 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_0_0_1_4
-      rw [e] at this
-      linarith
-  have B_0_1_3_4 : 0 < (1:ℝ) * Bq g 0 1 3 4 := by
-      have e : Bq g 0 1 4 3 = (-1:ℝ) * Bq g 0 1 3 4 := by bq_eq
-      have := brk_fwd hF 0 0 1 4 3 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_0_0_1_4
-      rw [e] at this
-      linarith
-  have B_0_1_4_5 : 0 < (-1:ℝ) * Bq g 0 1 4 5 := by
-      have e : Bq g 0 1 4 5 = (1:ℝ) * Bq g 0 1 4 5 := by bq_eq
-      have := brk_fwd hF 0 0 1 4 5 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_0_0_1_4
-      rw [e] at this
-      linarith
-  have O_2_0_5_6 : 0 < (-1:ℝ) * Ar g 2 0 5 6 := by
-      have e : Bq g 0 5 6 4 = (1:ℝ) * Bq g 0 4 5 6 := by bq_eq
-      have := brk_rev hF 2 0 5 6 4 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_0_4_5_6])
-      linarith
-  have B_1_3_4_6 : 0 < (-1:ℝ) * Bq g 1 3 4 6 := by
-      have e : Bq g 3 4 6 1 = (-1:ℝ) * Bq g 1 3 4 6 := by bq_eq
-      have := brk_fwd hF 6 3 4 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_3_4_6
-      rw [e] at this
-      linarith
-  have B_3_4_5_6 : 0 < (-1:ℝ) * Bq g 3 4 5 6 := by
-      have e : Bq g 3 4 6 5 = (-1:ℝ) * Bq g 3 4 5 6 := by bq_eq
-      have := brk_fwd hF 6 3 4 6 5 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_3_4_6
-      rw [e] at this
-      linarith
-  have B_0_1_5_6 : 0 < (1:ℝ) * Bq g 0 1 5 6 := by
-      have e : Bq g 0 5 6 1 = (1:ℝ) * Bq g 0 1 5 6 := by bq_eq
-      have := brk_fwd hF 2 0 5 6 1 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_2_0_5_6
-      rw [e] at this
-      linarith
-  have B_0_3_5_6 : 0 < (1:ℝ) * Bq g 0 3 5 6 := by
-      have e : Bq g 0 5 6 3 = (1:ℝ) * Bq g 0 3 5 6 := by bq_eq
-      have := brk_fwd hF 2 0 5 6 3 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_2_0_5_6
-      rw [e] at this
-      linarith
-  have O_2_0_2_5 : 0 < (1:ℝ) * Ar g 2 0 2 5 := by
-      have e : Bq g 0 2 5 3 = (-1:ℝ) * Bq g 0 2 3 5 := by bq_eq
-      have := brk_rev hF 2 0 2 5 3 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) (by rw [e]; linarith [B_0_2_3_5])
-      linarith
-  have B_0_1_2_5 : 0 < (-1:ℝ) * Bq g 0 1 2 5 := by
-      have e : Bq g 0 2 5 1 = (1:ℝ) * Bq g 0 1 2 5 := by bq_eq
-      have := brk_fwd hF 2 0 2 5 1 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_2_0_2_5
-      rw [e] at this
-      linarith
-  have B_0_2_4_5 : 0 < (1:ℝ) * Bq g 0 2 4 5 := by
-      have e : Bq g 0 2 5 4 = (-1:ℝ) * Bq g 0 2 4 5 := by bq_eq
-      have := brk_fwd hF 2 0 2 5 4 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) O_2_0_2_5
-      rw [e] at this
-      linarith
-  have O_5_1_3_5 : 0 < (-1:ℝ) * Ar g 5 1 3 5 := by
-      have e : Bq g 1 3 5 2 = (1:ℝ) * Bq g 1 2 3 5 := by bq_eq
-      have := brk_rev hF 5 1 3 5 2 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_1_2_3_5])
-      linarith
-  have B_0_1_3_5 : 0 < (-1:ℝ) * Bq g 0 1 3 5 := by
-      have e : Bq g 1 3 5 0 = (-1:ℝ) * Bq g 0 1 3 5 := by bq_eq
-      have := brk_fwd hF 5 1 3 5 0 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_5_1_3_5
-      rw [e] at this
-      linarith
-  have B_1_3_4_5 : 0 < (-1:ℝ) * Bq g 1 3 4 5 := by
-      have e : Bq g 1 3 5 4 = (-1:ℝ) * Bq g 1 3 4 5 := by bq_eq
-      have := brk_fwd hF 5 1 3 5 4 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_5_1_3_5
-      rw [e] at this
-      linarith
-  have B_1_3_5_6 : 0 < (1:ℝ) * Bq g 1 3 5 6 := by
-      have e : Bq g 1 3 5 6 = (1:ℝ) * Bq g 1 3 5 6 := by bq_eq
-      have := brk_fwd hF 5 1 3 5 6 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_5_1_3_5
-      rw [e] at this
-      linarith
-  have O_6_2_3_4 : 0 < (-1:ℝ) * Ar g 6 2 3 4 := by
-      have e : Bq g 2 3 4 5 = (1:ℝ) * Bq g 2 3 4 5 := by bq_eq
-      have := brk_rev hF 6 2 3 4 5 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_2_3_4_5])
-      linarith
-  have B_0_2_3_4 : 0 < (-1:ℝ) * Bq g 0 2 3 4 := by
-      have e : Bq g 2 3 4 0 = (-1:ℝ) * Bq g 0 2 3 4 := by bq_eq
-      have := brk_fwd hF 6 2 3 4 0 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_2_3_4
-      rw [e] at this
-      linarith
-  have B_1_2_3_4 : 0 < (-1:ℝ) * Bq g 1 2 3 4 := by
-      have e : Bq g 2 3 4 1 = (-1:ℝ) * Bq g 1 2 3 4 := by bq_eq
-      have := brk_fwd hF 6 2 3 4 1 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) O_6_2_3_4
-      rw [e] at this
-      linarith
-  have O_4_1_3_4 : 0 < (1:ℝ) * Ar g 4 1 3 4 := by
-      have e : Bq g 1 3 4 0 = (-1:ℝ) * Bq g 0 1 3 4 := by bq_eq
-      have := brk_rev hF 4 1 3 4 0 (by decide) (by decide) (by decide) (by decide) (by decide) (-1:ℝ) (by rw [e]; linarith [B_0_1_3_4])
-      linarith
-  have O_1_0_1_5 : 0 < (-1:ℝ) * Ar g 1 0 1 5 := by
-      have e : Bq g 0 1 5 4 = (-1:ℝ) * Bq g 0 1 4 5 := by bq_eq
-      have := brk_rev hF 1 0 1 5 4 (by decide) (by decide) (by decide) (by decide) (by decide) (1:ℝ) (by rw [e]; linarith [B_0_1_4_5])
-      linarith
+  have B_0_2_3_6 : 0 < (-1:ℝ) * Bq g 0 2 3 6 :=
+    ori_B_0_2_3_6 hchir
+  have O_2_0_2_6 : 0 < (-1:ℝ) * Ar g 2 0 2 6 :=
+    ori_O_2_0_2_6 hF B_0_2_3_6
+  have O_6_2_3_6 : 0 < (-1:ℝ) * Ar g 6 2 3 6 :=
+    ori_O_6_2_3_6 hF B_0_2_3_6
+  have B_0_1_2_6 : 0 < (1:ℝ) * Bq g 0 1 2 6 :=
+    ori_B_0_1_2_6 hF O_2_0_2_6
+  have B_0_2_4_6 : 0 < (-1:ℝ) * Bq g 0 2 4 6 :=
+    ori_B_0_2_4_6 hF O_2_0_2_6
+  have B_1_2_3_6 : 0 < (-1:ℝ) * Bq g 1 2 3 6 :=
+    ori_B_1_2_3_6 hF O_6_2_3_6
+  have B_2_3_5_6 : 0 < (-1:ℝ) * Bq g 2 3 5 6 :=
+    ori_B_2_3_5_6 hF O_6_2_3_6
+  have O_3_0_4_6 : 0 < (1:ℝ) * Ar g 3 0 4 6 :=
+    ori_O_3_0_4_6 hF B_0_2_4_6
+  have O_6_2_4_6 : 0 < (-1:ℝ) * Ar g 6 2 4 6 :=
+    ori_O_6_2_4_6 hF B_0_2_4_6
+  have B_0_1_4_6 : 0 < (-1:ℝ) * Bq g 0 1 4 6 :=
+    ori_B_0_1_4_6 hF O_3_0_4_6
+  have B_0_3_4_6 : 0 < (-1:ℝ) * Bq g 0 3 4 6 :=
+    ori_B_0_3_4_6 hF O_3_0_4_6
+  have B_0_4_5_6 : 0 < (1:ℝ) * Bq g 0 4 5 6 :=
+    ori_B_0_4_5_6 hF O_3_0_4_6
+  have B_1_2_4_6 : 0 < (-1:ℝ) * Bq g 1 2 4 6 :=
+    ori_B_1_2_4_6 hF O_6_2_4_6
+  have B_2_4_5_6 : 0 < (-1:ℝ) * Bq g 2 4 5 6 :=
+    ori_B_2_4_5_6 hF O_6_2_4_6
+  have O_2_2_5_6 : 0 < (1:ℝ) * Ar g 2 2 5 6 :=
+    ori_O_2_2_5_6 hF B_2_3_5_6
+  have O_7_2_3_5 : 0 < (1:ℝ) * Ar g 7 2 3 5 :=
+    ori_O_7_2_3_5 hF B_2_3_5_6
+  have B_1_2_5_6 : 0 < (1:ℝ) * Bq g 1 2 5 6 :=
+    ori_B_1_2_5_6 hF O_2_2_5_6
+  have O_0_0_1_4 : 0 < (1:ℝ) * Ar g 0 0 1 4 :=
+    ori_O_0_0_1_4 hF B_0_1_4_6
+  have B_0_2_3_5 : 0 < (1:ℝ) * Bq g 0 2 3 5 :=
+    ori_B_0_2_3_5 hF O_7_2_3_5
+  have B_1_2_3_5 : 0 < (1:ℝ) * Bq g 1 2 3 5 :=
+    ori_B_1_2_3_5 hF O_7_2_3_5
+  have B_2_3_4_5 : 0 < (1:ℝ) * Bq g 2 3 4 5 :=
+    ori_B_2_3_4_5 hF O_7_2_3_5
+  have O_6_3_4_6 : 0 < (-1:ℝ) * Ar g 6 3 4 6 :=
+    ori_O_6_3_4_6 hF B_0_3_4_6
+  have B_0_1_2_4 : 0 < (1:ℝ) * Bq g 0 1 2 4 :=
+    ori_B_0_1_2_4 hF O_0_0_1_4
+  have B_0_1_3_4 : 0 < (1:ℝ) * Bq g 0 1 3 4 :=
+    ori_B_0_1_3_4 hF O_0_0_1_4
+  have B_0_1_4_5 : 0 < (-1:ℝ) * Bq g 0 1 4 5 :=
+    ori_B_0_1_4_5 hF O_0_0_1_4
+  have O_2_0_5_6 : 0 < (-1:ℝ) * Ar g 2 0 5 6 :=
+    ori_O_2_0_5_6 hF B_0_4_5_6
+  have B_1_3_4_6 : 0 < (-1:ℝ) * Bq g 1 3 4 6 :=
+    ori_B_1_3_4_6 hF O_6_3_4_6
+  have B_3_4_5_6 : 0 < (-1:ℝ) * Bq g 3 4 5 6 :=
+    ori_B_3_4_5_6 hF O_6_3_4_6
+  have B_0_1_5_6 : 0 < (1:ℝ) * Bq g 0 1 5 6 :=
+    ori_B_0_1_5_6 hF O_2_0_5_6
+  have B_0_3_5_6 : 0 < (1:ℝ) * Bq g 0 3 5 6 :=
+    ori_B_0_3_5_6 hF O_2_0_5_6
+  have O_2_0_2_5 : 0 < (1:ℝ) * Ar g 2 0 2 5 :=
+    ori_O_2_0_2_5 hF B_0_2_3_5
+  have B_0_1_2_5 : 0 < (-1:ℝ) * Bq g 0 1 2 5 :=
+    ori_B_0_1_2_5 hF O_2_0_2_5
+  have B_0_2_4_5 : 0 < (1:ℝ) * Bq g 0 2 4 5 :=
+    ori_B_0_2_4_5 hF O_2_0_2_5
+  have O_5_1_3_5 : 0 < (-1:ℝ) * Ar g 5 1 3 5 :=
+    ori_O_5_1_3_5 hF B_1_2_3_5
+  have B_0_1_3_5 : 0 < (-1:ℝ) * Bq g 0 1 3 5 :=
+    ori_B_0_1_3_5 hF O_5_1_3_5
+  have B_1_3_4_5 : 0 < (-1:ℝ) * Bq g 1 3 4 5 :=
+    ori_B_1_3_4_5 hF O_5_1_3_5
+  have B_1_3_5_6 : 0 < (1:ℝ) * Bq g 1 3 5 6 :=
+    ori_B_1_3_5_6 hF O_5_1_3_5
+  have O_6_2_3_4 : 0 < (-1:ℝ) * Ar g 6 2 3 4 :=
+    ori_O_6_2_3_4 hF B_2_3_4_5
+  have B_0_2_3_4 : 0 < (-1:ℝ) * Bq g 0 2 3 4 :=
+    ori_B_0_2_3_4 hF O_6_2_3_4
+  have B_1_2_3_4 : 0 < (-1:ℝ) * Bq g 1 2 3 4 :=
+    ori_B_1_2_3_4 hF O_6_2_3_4
+  have O_4_1_3_4 : 0 < (1:ℝ) * Ar g 4 1 3 4 :=
+    ori_O_4_1_3_4 hF B_0_1_3_4
+  have O_1_0_1_5 : 0 < (-1:ℝ) * Ar g 1 0 1 5 :=
+    ori_O_1_0_1_5 hF B_0_1_4_5
   intro e he
   simp only [oriTab, List.mem_cons, List.not_mem_nil, or_false] at he
   rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>

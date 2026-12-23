@@ -967,26 +967,6 @@ theorem tailInputs_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGD
   have e2 : l / ((1 + c - k) * l) = 1 / (1 + c - k) := by field_simp
   rw [e2] at hTI; rw [← hl]; exact hTI
 
-/-- **`tailInputs_of`**: on the main side, off both ties, with `1 < s` and `k < 1`, the A203 §1a reduced inputs
-hold with `θ = g l / k`, `z = 1/g` (`g = 1+c-k`, `l = h/(a-h)`), `r = (s-1) l`. -/
-theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
-    (hGN : WallA185.WallGNN N) (h14 : WallA185.Wall14NN N) (hK2S : Consolidate.WallK2SN N)
-    (hWM : WallM.WallMN N) (hUU : WallH4U.WallUUN N) (hCR : CoreRows.CoreRowsN N)
-    (hPV : PerpV.WallPerpVN N) (hTau : WallTau.WallTauN N) (hQR : WallQuadRow.WallQuadRowN N)
-    (hs : 1 < N.s)
-    (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0)
-    (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
-    (htcse : N.t * -N.a2 ≠ N.s * -N.b2)
-    (hm1ne : (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2)
-    (hk1 : N.h2 < 1) :
-    ∃ T v y ζ r, ThetaTails.TailInputs N.h2
-      ((1 + -N.a2 - N.h2) * (N.h0 / (-N.a0 - N.h0)) / N.h2) (1 / (1 + -N.a2 - N.h2)) N.h0 T v y ζ r :=
-  tailInputs_ofT N hN hD ht hMH hA hOS hGN h14 (fun a b c => hK2S a b c htcse)
-    (fun a b c d e f g => hWM a b c d e f g htcse) hUU (fun a b c => hCR a b c htcse)
-    (fun a b c => hPV a b c htcse) (fun a b c => hTau a b c htcse) (fun a b c => hQR a b c htcse) hs hq hJ hm1ne hk1
-
 end geom
 
 end Minimality.H29.TailInputsOf

@@ -208,7 +208,6 @@ theorem corner_false0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) 
   have f7 : ffp a b h c e k s t (s - 1) t 0 7 = 0 := by simp [ffp]; ring
   exact absurd r (not_le.2 (sep N hOB L H le_rfl (by rw [f8]; linarith [H.hst]) (Or.inr (by rw [f8]; linarith [H.hst])) (by rw [f7, zero_mul])))
 
-
 /-- `caseA_neg` with `q ≤ 0`. -/
 theorem caseA_neg0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hJ : a * (k - 1) < h * c) (hL : h < a) (hk : h ≤ k) (hs1 : 1 ≤ s)
@@ -364,12 +363,6 @@ theorem caseA_neg0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha
       have p8 := H.x0F8
       refine absurd hA (not_le.2 (sep N hOB L H le_rfl (by rw [f8]; linarith) (Or.inr (by rw [f8]; linarith)) ?_))
       rw [f7]; exact mul_nonneg (by linarith) hC
-
-/-- The row of 1435 at `x6 - x4 = (s - 1, t, 0)`: impossible by itself. -/
-theorem corner_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hs1 : 1 < s) (hn : 0 < 1 - b - h)
-    (hq : a * (1 - k) - c * (1 - h) < 0) (h7 : t * a ≤ (s - 1) * (1 - b - h)) : False :=
-  corner_false0 N hN hOB ha2 hb0 L H hs1 hn hq.le h7
 
 /-- **Case A is impossible for `a (k - 1) < h c`.** -/
 theorem caseA_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}

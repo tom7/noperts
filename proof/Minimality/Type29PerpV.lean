@@ -52,7 +52,6 @@ def WallPerpVNT (N : NF29 x) : Prop :=
     ⟪x 3 - x 1, V⟫ ≤ 0 ∧
     -N.a0 * ⟪x 3 - x 1, x 5 - x 1⟫ ≤ N.b0 * YY
 
-
 /-- **`WallPerpVN`**: equations `(4)`, `(5)`, `(7)` of Astra `A186` §1. -/
 def WallPerpVN (N : NF29 x) : Prop :=
   1 < N.s →
@@ -962,50 +961,6 @@ theorem perpV_core (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     perpV_v_le x a b h c e k s t N hN hOB L H hhk hha hordS hH_def hHM hM_def hK_pos hw_eq hwY_pos
       h1mz_pos hE_eq heq7 hZV
   exact ⟨hXV_neg, heq7, hZV, hvl⟩
-
-
-/-- Core proof of equations `(4)`, `(5)`, `(7)` of Astra `A186` §1. -/
-theorem perpV (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
-    (hs : 1 < s) (ht : t < 1) (hh1 : h ≤ 1) (hhk : h < k) (hha : h < a)
-    (hg : 0 < 1 + c - k) (hHM : k * b + h * e < a * e + b * c)
-    (hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h))
-    (hLpos : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
-    (hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)))
-    (htcse : t * c ≠ s * e)
-    (hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
-    (hKh : h < k * a - h * c)
-    (hGpos : 0 < t * (c - k) - (s - 1) * e)
-    (hJ : a * (k - 1) - h * c < 0)
-    (hahs : h * s < a)
-    (hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0)
-    (hYP : 0 < ⟪x 5 - x 1, x 3 - x 4⟫)
-    (hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫)
-    (hUY : 0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫)
-    (hYT : ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0)
-    (hQP : 0 < ⟪QQ x h k, x 3 - x 4⟫) :
-    let YY := ⟪x 5 - x 1, x 5 - x 1⟫
-    let z := ⟪x 0 - x 1, x 5 - x 1⟫ / YY
-    let V := (1 / h) • ((x 0 - x 1) - z • (x 5 - x 1))
-    ⟪x 4 - x 1, V⟫ < 0 ∧
-    a * h * (-⟪x 4 - x 1, V⟫) ≤ (1 - z) * (b * YY - a * ⟪x 4 - x 1, x 5 - x 1⟫) ∧
-    ⟪x 3 - x 1, V⟫ ≤ 0 ∧
-    a * ⟪x 3 - x 1, x 5 - x 1⟫ ≤ b * YY := by
-  have hDQ : 0 ≤ ⟪x 2 - x 3, QQ x h k⟫ := by
-    by_contra hlt
-    push Not at hlt
-    have hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e) :=
-      add_pos (mul_pos H.ht H.x0F4)
-        (mul_pos (sub_pos.2 hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)))
-    exact Transport.endgame N hN hOB (by linarith [L.hc, H.hc]) (by linarith [L.hb, H.hb])
-      L H hNn ht hg hhk hLpos hlt (Or.inr ⟨htcse, hF8⟩)
-  have hg4 : h * e < k * (1 - b) := by
-    have : (1 + c - k) * (k * (1 - b) - h * e) =
-        k * ((1 + c - k) * (1 - b) - e * (a - h)) + e * (k * a - h * c - h) := by ring
-    have hpos : 0 < (1 + c - k) * (k * (1 - b) - h * e) := by
-      rw [this]; linarith [mul_pos H.hk hm1, mul_pos H.he (sub_pos.2 hKh)]
-    linarith [pos_of_mul_pos_right hpos hg.le]
-  exact perpV_core N hN hOB L H hs hh1 hhk hha hg hHM hordS hDQ hm1 hg4 hGpos hJ hahs hCP hYP hCY hUY hYT hQP
 
 /-- Core proof of equations `(4)`, `(5)`, `(7)` of Astra `A186` §1. -/
 theorem perpVT (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)

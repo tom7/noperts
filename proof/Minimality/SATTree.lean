@@ -136,25 +136,6 @@ theorem fastFind_eq (L : List ((Nat × Nat × Nat) × α)) (t : KT α) (ht : toL
 The checkers of the rule rows looped over all of `range k` and tested `a < b` inside; looping over the larger indices
 only is the same list. -/
 
-theorem flatMap_range_above {β : Type} (a : Nat) (f : Nat → List β) (k : Nat) :
-    ((List.range k).flatMap fun b => if a < b then f b else []) = (List.range' (a + 1) (k - (a + 1))).flatMap f := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [List.range_succ, List.flatMap_append, ih]
-    by_cases h : a < k
-    · have e : k + 1 - (a + 1) = (k - (a + 1)) + 1 := by omega
-      have e' : a + 1 + (k - (a + 1)) = k := by omega
-      rw [e, List.range'_1_concat, List.flatMap_append, e']
-      simp [h]
-    · have e : k + 1 - (a + 1) = 0 := by omega
-      have e' : k - (a + 1) = 0 := by omega
-      simp [e, e', h]
-
-theorem flatMap_ite {β : Type} (p : Prop) [Decidable p] (l : List Nat) (f : Nat → List β) :
-    (l.flatMap fun x => if p then f x else []) = if p then l.flatMap f else [] := by
-  split <;> simp
-
 theorem all_range_above (a : Nat) (f : Nat → Bool) (k : Nat) :
     ((List.range k).all fun b => !decide (a < b) || f b) = (List.range' (a + 1) (k - (a + 1))).all f := by
   rw [Bool.eq_iff_iff]

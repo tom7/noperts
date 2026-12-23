@@ -25,9 +25,6 @@ theorem pair1_check2W :
   check2W_of_sets atomOK6 _ _ _ _ _ _ _ _ _ (by decide +kernel) (by decide +kernel)
     (by decide +kernel)
 
-def pair1_rMs1 : List Nat := []
-def pair1_m21 : Nat := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-
 theorem pair1_check1W :
     check1W s0x_S29 pair1_P pair1_swA [] pair1_D pair1_EA pair1_EB pair1_RA pair1_T1 pair1_B2 = true :=
   check1W_of_sets atomOK6 _ _ _ _ _ _ _ _ _ _ (by decide +kernel)

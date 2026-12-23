@@ -64,12 +64,10 @@ noncomputable def Geo.atom (g : Geo) : V → ℝ
 `(p1, p2, q1, q2)` with `p` at least `q`.  The enumeration of `failVar` of the encoder. -/
 def alts (c : List Nat) : List (Nat × Nat × Nat × Nat) :=
   let k := c.length
-  (List.range k).flatMap fun a => (List.range k).flatMap fun b => (List.range k).flatMap fun e =>
-    (List.range k).flatMap fun d =>
-      if a < b ∧ b < e ∧ e < d then
-        [(c.getD a 0, c.getD e 0, c.getD b 0, c.getD d 0),
-         (c.getD b 0, c.getD d 0, c.getD a 0, c.getD e 0)]
-      else []
+  (List.range k).flatMap fun a => (List.range' (a + 1) (k - (a + 1))).flatMap fun b =>
+    (List.range' (b + 1) (k - (b + 1))).flatMap fun e => (List.range' (e + 1) (k - (e + 1))).flatMap fun d =>
+      [(c.getD a 0, c.getD e 0, c.getD b 0, c.getD d 0),
+       (c.getD b 0, c.getD d 0, c.getD a 0, c.getD e 0)]
 
 /-- The four weak inequalities of an alternation at view `e`. -/
 noncomputable def Geo.yB (g : Geo) (e p1 p2 q1 q2 : Nat) : Bool :=

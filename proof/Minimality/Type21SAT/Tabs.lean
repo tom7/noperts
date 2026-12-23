@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type21SAT.KTree
 public import Minimality.Type21SAT.TriSound
 public import Minimality.Type21SAT.NlSound
 
@@ -15,6 +16,7 @@ public import Minimality.Type21SAT.NlSound
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Classical
+open Minimality.SATTree
 
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
@@ -23,13 +25,37 @@ open Minimality.H29.SAT
 def hasKey3 {α : Type} (L : List ((Nat × Nat × Nat) × α)) (a b c : Nat) : Bool :=
   (L.find? fun r => r.1 == (a, b, c)).isSome
 
-/-- The triple table: the entry of the route with this key (zero off the keys). -/
-def triOf (a b c : Nat) : S3 :=
-  ((triRoutes.find? fun r => r.1 == (a, b, c)).map fun r => r.2.ent).getD zeroS
+/-- The triple table: the entry of the route with this key (zero off the keys), looked up in the tree. -/
+def triOf (a b c : Nat) : S3 := ((fastFind triTree a b c).map fun r => r.ent).getD zeroS
 
 /-- The normal table. -/
-def nlOf (a b c : Nat) : S3 :=
-  ((nlRoutes.find? fun r => r.1 == (a, b, c)).map fun r => r.2.ent r.1).getD zeroS
+def nlOf (a b c : Nat) : S3 := ((fastFind nlTree a b c).map fun r => r.ent (a, b, c)).getD zeroS
+
+theorem triOf_eq (a b c : Nat) :
+    triOf a b c = ((triRoutes.find? fun r => r.1 == (a, b, c)).map fun r => r.2.ent).getD zeroS := by
+  unfold triOf; rw [triTree_find, Option.map_map]; rfl
+
+theorem nlOf_eq (a b c : Nat) :
+    nlOf a b c = ((nlRoutes.find? fun r => r.1 == (a, b, c)).map fun r => r.2.ent r.1).getD zeroS := by
+  unfold nlOf
+  rw [nlTree_find]
+  cases h : nlRoutes.find? fun r => r.1 == (a, b, c) with
+  | none => rfl
+  | some r =>
+    have e : r.1 = (a, b, c) := by simpa using List.find?_some h
+    simp [e]
+
+/-- `hasKey3 triRoutes` by the tree. -/
+def hasTri (a b c : Nat) : Bool := (fastFind triTree a b c).isSome
+
+/-- `hasKey3 nlRoutes` by the tree. -/
+def hasNl (a b c : Nat) : Bool := (fastFind nlTree a b c).isSome
+
+theorem hasTri_eq (a b c : Nat) : hasTri a b c = hasKey3 triRoutes a b c := by
+  simp only [hasTri, hasKey3, triTree_find, Option.isSome_map]
+
+theorem hasNl_eq (a b c : Nat) : hasNl a b c = hasKey3 nlRoutes a b c := by
+  simp only [hasNl, hasKey3, nlTree_find, Option.isSome_map]
 
 /-- The tables of the encoder. -/
 def tab3 : Tab := ⟨triOf, nlOf, fup3⟩
@@ -47,7 +73,7 @@ theorem entOK_tab3 {g : Geo} (hF : FacOK g) (hO : OriOK g) :
       have S := triRoutes_sound hF hO r (List.mem_of_find?_eq_some hf)
       rw [hk] at S
       show Sg3 _ (triOf a b c) _
-      simpa [triOf, hf] using S
+      simpa [triOf_eq, hf] using S
   nl a b c h := by
     unfold hasKey3 at h
     cases hf : nlRoutes.find? fun r => r.1 == (a, b, c) with
@@ -57,7 +83,7 @@ theorem entOK_tab3 {g : Geo} (hF : FacOK g) (hO : OriOK g) :
       have S := nlRoutes_sound hF hO r (List.mem_of_find?_eq_some hf)
       rw [hk] at S
       show Sg3 _ (nlOf a b c) _
-      simp only [nlOf, hf, Option.map_some, Option.getD_some]
+      simp only [nlOf_eq, hf, Option.map_some, Option.getD_some]
       rw [hk]; exact S
   fup t p q h := fup3_sound hF t p q h.1 h.2
 

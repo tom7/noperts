@@ -55,6 +55,7 @@ theorem kap_sign {g : Geo} (hO : OriOK g) (a x y : Nat) (s : Int)
 theorem cramerOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : cramerOK p cl = true) : Holds (rho g) cl := by
   unfold cramerOK at h
+  simp only [hasNl_eq] at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
   obtain ⟨⟨⟨⟨⟨⟨-, -, -, -, h1, h2⟩, k1⟩, k2⟩, k3⟩, k4⟩, hc⟩ := h
   exact anyCov_holds (rho_proper g) hc
@@ -73,6 +74,7 @@ theorem row3OK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
 theorem row4OK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : row4OK p cl = true) : Holds (rho g) cl := by
   unfold row4OK at h
+  simp only [hasTri_eq] at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
   obtain ⟨⟨⟨⟨⟨⟨-, h0, h1, h2, h3⟩, k1⟩, k2⟩, k3⟩, k4⟩, hcov⟩ := h
   exact anyCov_holds (rho_proper g) hcov

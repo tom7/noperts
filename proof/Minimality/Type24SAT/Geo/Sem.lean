@@ -1,6 +1,5 @@
 module
 
-public import Minimality.SATTree
 public import Minimality.Type29SAT.Core
 
 @[expose] public section
@@ -71,16 +70,6 @@ def alts (c : List Nat) : List (Nat × Nat × Nat × Nat) :=
     (List.range' (b + 1) (k - (b + 1))).flatMap fun e => (List.range' (e + 1) (k - (e + 1))).flatMap fun d =>
       [(c.getD a 0, c.getD e 0, c.getD b 0, c.getD d 0),
        (c.getD b 0, c.getD d 0, c.getD a 0, c.getD e 0)]
-
-/-- `alts` as the filtered loop over all quadruples. -/
-theorem alts_eq (c : List Nat) : alts c =
-    (List.range c.length).flatMap fun a => (List.range c.length).flatMap fun b =>
-      (List.range c.length).flatMap fun e => (List.range c.length).flatMap fun d =>
-        if a < b ∧ b < e ∧ e < d then
-          [(c.getD a 0, c.getD e 0, c.getD b 0, c.getD d 0),
-           (c.getD b 0, c.getD d 0, c.getD a 0, c.getD e 0)]
-        else [] := by
-  simp only [alts, ite_and, Minimality.SATTree.flatMap_ite, Minimality.SATTree.flatMap_range_above]
 
 /-- The four weak inequalities of an alternation at view `e`. -/
 noncomputable def Geo.yB (g : Geo) (e p1 p2 q1 q2 : Nat) : Bool :=

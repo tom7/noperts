@@ -167,10 +167,20 @@ def AltCover2 {k : ℕ} [NeZero k] (c : ZMod k → Fin 7) (cyc : List Nat) : Pro
 /-- Boolean check of `AltCover2` on lists. -/
 def altChk (L cyc : List Nat) : Bool :=
   let k := L.length
-  (List.range k).all fun B => (List.range k).all fun b => (List.range k).all fun e =>
-    (List.range k).all fun d =>
-      !(decide (0 < b ∧ b < e ∧ e < d)) ||
-      (alts cyc).any (fun t => mtB t (cv L B) (cv L ((B + e) % k)) (cv L ((B + b) % k)) (cv L ((B + d) % k)))
+  let A := alts cyc
+  (List.range k).all fun B => (List.range' 1 (k - 1)).all fun b => (List.range' (b + 1) (k - (b + 1))).all fun e =>
+    (List.range' (e + 1) (k - (e + 1))).all fun d =>
+      A.any (fun t => mtB t (cv L B) (cv L ((B + e) % k)) (cv L ((B + b) % k)) (cv L ((B + d) % k)))
+
+/-- `altChk` as the loop over all quadruples. -/
+theorem altChk_eq (L cyc : List Nat) : altChk L cyc =
+    (List.range L.length).all fun B => (List.range L.length).all fun b => (List.range L.length).all fun e =>
+      (List.range L.length).all fun d =>
+        !(decide (0 < b ∧ b < e ∧ e < d)) ||
+        (alts cyc).any (fun t => mtB t (cv L B) (cv L ((B + e) % L.length)) (cv L ((B + b) % L.length))
+          (cv L ((B + d) % L.length))) := by
+  simp only [altChk, Bool.decide_and, Bool.not_and, Bool.or_assoc, Minimality.SATTree.all_or_const,
+    Minimality.SATTree.all_range_above, Nat.zero_add]
 
 /-- Boolean check of injectivity and the up/down silhouette property of the cycle `L` for the pattern `pp`. -/
 def cycChk (pp : Nat) (L : List Nat) : Bool :=

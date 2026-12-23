@@ -333,7 +333,6 @@ theorem rim02365L (N : NF29 x) {q : ℝ³} (f0 : ⟪(s0x_fac29 N.facets).N 0, q�
       simp at m1 m2 m3 m4
       linarith
 
-
 /-- `rowUY'` with `q ≤ 0`. -/
 theorem rowUY0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (hs1 : 0 < s - 1) (hg : 0 < 1 + c - k) (hq : a * (1 - k) - c * (1 - h) ≤ 0)
@@ -372,13 +371,6 @@ end Minimality.H29.P1A205
 namespace Minimality.H29.WallGN
 
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
-
-/-- `U.Y ≥ 0`, reproved directly from `Transport.rim02365` (matching `PlanarRegion.rowUY`). -/
-theorem rowUY' (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
-    (hs1 : 0 < s - 1) (hg : 0 < 1 + c - k) (hq : a * (1 - k) - c * (1 - h) < 0)
-    (hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫) (hDY : ⟪x 2 - x 3, x 5 - x 1⟫ < 0) :
-    0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫ :=
-  P1A205.rowUY0 N hN L hs1 hg hq.le hCY hDY
 
 end Minimality.H29.WallGN
 
