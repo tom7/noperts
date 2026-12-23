@@ -112,10 +112,10 @@ theorem wallK1_rootT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
       rw [div_lt_iff₀ hg]; linarith only [hm]
     linarith only [e1, e2]
 
-/-- **Piece P3**: the tie `t c = s e` on the main side is impossible, given the tie-free root walls. -/
+/-- **The main side** (`1 < s`, `q < 0`, `J < 0`) is impossible, given the tie-free root walls: for `k < 1` two walls put
+`g` on both sides of 10, and `k < 1` is itself a wall. -/
 theorem openP3_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hs : 1 < N.s) (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0) (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
-    (_htie : N.t * -N.a2 = N.s * -N.b2)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N) (hOS : OrdStrict.WallOrdSN N)
     (hWC : WallCK.WallCKN N) (hGN : WallA185.WallGNN N) (h14 : WallA185.Wall14NN N)
     (hH4U : WallH4U.WallH4UN N) (hUU : WallH4U.WallUUN N) (hE : WallE01.WallE01N N) : False := by

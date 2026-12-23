@@ -10,13 +10,21 @@ public import Minimality.Type29SAT.Nf
 @[expose] public section
 
 /-!
-# Type 16: the closed classes (J9; renamed from Final.lean to Cls16.lean in J8)
+# Type 16: the statement of the one SAT core, `Core16One`
 
-`Cls16Closed x`: the strict sign vector `(sign C[0126], sign C[0134], sign C[1234], sign C[2346])` (C = `[3056]`, the
-chirality bracket) is one of `++-+`, `++--`, `+--+` (the three class cores) or their `sigma16` images `-+-+`, `---+`, `-+--`.
-`isRupert_cls3_of` takes the three core theorems (`rupert_of_core<K>`, for `S0xFac 8 V2.fIdx y` with `0 < C y` and the four signs)
-as hypotheses.  The bracket rule under `sigma16`: `C' = -C`, `[0126]' = [0126]`, `[0134]' = -[2346]`, `[1234]' = -[1234]`,
-`[2346]' = -[0134]`, so `s' = (-s1, s4, s3, s2)`.  The three core theorems are applied in `Final.lean` (J8).
+* `br16`, `C16`: the brackets, and the chirality bracket `C = [3056]`; their images under `sigma16` and the mirror.
+* `CaseT16 y`: the edge `y 1 - y 6` is not orthogonal to both `y 0 - y 3` and `y 0 - y 6`.
+* `ZShape16 y F`: the 18 shape entries of the stratum `Z` vanish: the seven brackets
+  `[0 1 5 | 3 6]`, `[0 1 6 | 3 5]`, `[1 2 5 | 3 6]`, `[1 2 6 | 3 5]`, `[2 3 6 | 1 5]`, `[3 4 6 | 1 5]`, `[3 4 5 | 1 6]`
+  (`det3 (y b - y a) (y c - y a) (y p - y q)`), the two mixed products `det3 (d15) (d36) (N B)`, `det3 (d16) (d35) (N B)`, the
+  eight facet equations `<N A, y1 - y6>`, `<N D, y1 - y4>`, `<N D, y1 - y5>`, `<N D, y4 - y5>`, `<N F, y0 - y3>`,
+  `<N F, y0 - y6>`, `<N F, y3 - y6>`, `<N G, y3 - y5>` (facets `A .. H = 0 .. 7`), and the determinant of the normals
+  `N C`, `N D`, `N F`.
+* `sigFac F`: the facet family of `y ∘ sigma16` obtained from a facet family `F` of `y` by the facet permutation `tau16`
+  (`sigma16 = (0 6)(1 2)` maps the facets `A B C D E F G H` to `B A G D E H C F`).
+* `OnPL16 y F`: `y` is on `Z`, not in `CaseT16`, and `C * [0134] ≤ 0`.  Such a solid is Rupert by hand
+  (`isRupert_PL_le`, `Main16.lean`).
+* `Core16One`: every other solid with `0 < C` and `0 ≤ [0126]` is Rupert.  Proved in `LinkONEH.lean` from one LRAT certificate.
 -/
 
 set_option autoImplicit false
@@ -63,70 +71,56 @@ theorem C16_mir (y : Fin 7 → ℝ³) : C16 (fun i => mir (y i)) = - C16 y := mi
 theorem br16_mir (y : Fin 7 → ℝ³) (a b c d : Fin 7) :
     br16 (fun i => mir (y i)) a b c d = - br16 y a b c d := mir_br _ _ _ _
 
-/-- **Closed classes**: the strict class vector `(C[0126], C[0134], C[1234], C[2346])` has the signs of one of
-`++-+`, `++--`, `+--+`, `-+-+`, `---+`, `-+--`. -/
-def Cls16Closed (x : Fin 7 → ℝ³) : Prop :=
-  let C := C16 x
-  let b1 := br16 x 0 1 2 6
-  let b2 := br16 x 0 1 3 4
-  let b3 := br16 x 1 2 3 4
-  let b4 := br16 x 2 3 4 6
-  (0 < C * b1 ∧ 0 < C * b2 ∧ C * b3 < 0 ∧ 0 < C * b4) ∨
-  (0 < C * b1 ∧ 0 < C * b2 ∧ C * b3 < 0 ∧ C * b4 < 0) ∨
-  (0 < C * b1 ∧ C * b2 < 0 ∧ C * b3 < 0 ∧ 0 < C * b4) ∨
-  (C * b1 < 0 ∧ 0 < C * b2 ∧ C * b3 < 0 ∧ 0 < C * b4) ∨
-  (C * b1 < 0 ∧ C * b2 < 0 ∧ C * b3 < 0 ∧ 0 < C * b4) ∨
-  (C * b1 < 0 ∧ 0 < C * b2 ∧ C * b3 < 0 ∧ C * b4 < 0)
+/-- `x 1 - x 6` is not orthogonal to both `x 0 - x 3` and `x 0 - x 6`. -/
+def CaseT16 (x : Fin 7 → ℝ³) : Prop :=
+  ⟪x 0 - x 3, x 1 - x 6⟫ ≠ 0 ∨ ⟪x 0 - x 6, x 1 - x 6⟫ ≠ 0
 
-/-- The shape of a core theorem for the class with signs `e1 e2 e3 e4 = ±1` of the four brackets, on `0 < C`
-(`rupert_of_core<K>` has this shape; `e = (1,1,-1,1)` for `++-+`, `(1,1,-1,-1)` for `++--`, `(1,-1,-1,1)` for `+--+`). -/
-def Core16 (e1 e2 e3 e4 : ℝ) : Prop :=
-  ∀ {y : Fin 7 → ℝ³}, S0xFac 8 Minimality.V2.fIdx y → 0 < C16 y →
-    0 < e1 * br16 y 0 1 2 6 → 0 < e2 * br16 y 0 1 3 4 → 0 < e3 * br16 y 1 2 3 4 → 0 < e4 * br16 y 2 3 4 6 →
-    IsRupert (univ.image y)
+/-- The mirror image has the same inner products. -/
+theorem caseT16_mir (y : Fin 7 → ℝ³) : CaseT16 (fun i => mir (y i)) ↔ CaseT16 y := by
+  simp only [CaseT16, ← mir_sub, mir_inner]
 
-/-- Both chiralities: a core for `0 < C` closes the class in the form of strict signs of the products `C * bracket`. -/
-theorem rupert_of_core_both {e1 e2 e3 e4 : ℝ} (hcore : Core16 e1 e2 e3 e4)
-    {y : Fin 7 → ℝ³} (F : S0xFac 8 Minimality.V2.fIdx y) (hC : C16 y ≠ 0)
-    (h1 : 0 < e1 * (C16 y * br16 y 0 1 2 6)) (h2 : 0 < e2 * (C16 y * br16 y 0 1 3 4))
-    (h3 : 0 < e3 * (C16 y * br16 y 1 2 3 4)) (h4 : 0 < e4 * (C16 y * br16 y 2 3 4 6)) :
-    IsRupert (univ.image y) := by
-  rcases lt_or_gt_of_ne hC with hn | hp
-  · refine isRupert_of_mir (hcore (mirFac F) ?_ ?_ ?_ ?_ ?_)
-    · rw [C16_mir]; linarith
-    · rw [br16_mir]; nlinarith
-    · rw [br16_mir]; nlinarith
-    · rw [br16_mir]; nlinarith
-    · rw [br16_mir]; nlinarith
-  · exact hcore F hp (by nlinarith) (by nlinarith) (by nlinarith) (by nlinarith)
+/-- The 18 shape entries of `Z` vanish (`F.N t` the normal of facet `t`). -/
+def ZShape16 (y : Fin 7 → ℝ³) (F : S0xFac 8 Minimality.V2.fIdx y) : Prop :=
+  det3 (y 1 - y 0) (y 5 - y 0) (y 3 - y 6) = 0 ∧ det3 (y 1 - y 0) (y 6 - y 0) (y 3 - y 5) = 0 ∧
+  det3 (y 1 - y 5) (y 3 - y 6) (F.N 1) = 0 ∧ det3 (y 1 - y 6) (y 3 - y 5) (F.N 1) = 0 ∧
+  ⟪F.N 0, y 1 - y 6⟫ = 0 ∧ ⟪F.N 3, y 1 - y 4⟫ = 0 ∧ ⟪F.N 3, y 1 - y 5⟫ = 0 ∧ ⟪F.N 3, y 4 - y 5⟫ = 0 ∧
+  ⟪F.N 5, y 0 - y 3⟫ = 0 ∧ ⟪F.N 5, y 0 - y 6⟫ = 0 ∧
+  det3 (y 2 - y 1) (y 5 - y 1) (y 3 - y 6) = 0 ∧ det3 (y 2 - y 1) (y 6 - y 1) (y 3 - y 5) = 0 ∧
+  ⟪F.N 5, y 3 - y 6⟫ = 0 ∧ ⟪F.N 6, y 3 - y 5⟫ = 0 ∧
+  det3 (y 3 - y 2) (y 6 - y 2) (y 1 - y 5) = 0 ∧ det3 (y 4 - y 3) (y 6 - y 3) (y 1 - y 5) = 0 ∧
+  det3 (y 4 - y 3) (y 5 - y 3) (y 1 - y 6) = 0 ∧ det3 (F.N 2) (F.N 3) (F.N 5) = 0
 
-/-- **Type 16, the three closed classes and their sigma images, from the three core theorems** (the hypothesis-free form is
-`isRupert_cls3` in `Final.lean`). -/
-theorem isRupert_cls3_of
-    (hA : Core16 1 1 (-1) 1) (hB : Core16 1 1 (-1) (-1)) (hC : Core16 1 (-1) (-1) 1)
-    {x : Fin 7 → ℝ³} (T : Type16 x) (h : Cls16Closed x) : IsRupert (univ.image x) := by
-  have hne : C16 x ≠ 0 := T.det_ne
-  have hne' : C16 (x ∘ sigma16) ≠ 0 := T.sigma.det_ne
-  have F := Minimality.H16A.h16g_fac T
-  have F' := Minimality.H16A.h16g_fac T.sigma
-  have e1 := C16_sigma x
-  have e2 := b1_sigma x
-  have e3 := b2_sigma x
-  have e4 := b3_sigma x
-  have e5 := b4_sigma x
-  simp only [Cls16Closed] at h
-  rcases h with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
-  · exact rupert_of_core_both hA F hne (by linarith) (by linarith) (by linarith) (by linarith)
-  · exact rupert_of_core_both hB F hne (by linarith) (by linarith) (by linarith) (by linarith)
-  · exact rupert_of_core_both hC F hne (by linarith) (by linarith) (by linarith) (by linarith)
-  · have := rupert_of_core_both hA F' hne' (by rw [e1, e2]; linarith) (by rw [e1, e3]; linarith)
-      (by rw [e1, e4]; linarith) (by rw [e1, e5]; linarith)
-    rwa [Minimality.image_sigma16] at this
-  · have := rupert_of_core_both hB F' hne' (by rw [e1, e2]; linarith) (by rw [e1, e3]; linarith)
-      (by rw [e1, e4]; linarith) (by rw [e1, e5]; linarith)
-    rwa [Minimality.image_sigma16] at this
-  · have := rupert_of_core_both hC F' hne' (by rw [e1, e2]; linarith) (by rw [e1, e3]; linarith)
-      (by rw [e1, e4]; linarith) (by rw [e1, e5]; linarith)
-    rwa [Minimality.image_sigma16] at this
+/-- The mirror image has the same zero entries. -/
+theorem zShape16_mir (y : Fin 7 → ℝ³) (F : S0xFac 8 Minimality.V2.fIdx y) :
+    ZShape16 (fun i => mir (y i)) (mirFac F) ↔ ZShape16 y F := by
+  simp only [ZShape16, mirFac, ← mir_sub, mir_det3, mir_inner, neg_eq_zero]
+
+/-- The facet permutation induced by `sigma16`. -/
+def tau16 : Fin 8 → Fin 8 := ![1, 0, 6, 3, 4, 7, 2, 5]
+
+theorem mem_fIdx_sigma16 : ∀ (t : Fin 8) (i : Fin 7),
+    i ∈ Minimality.V2.fIdx t ↔ sigma16 i ∈ Minimality.V2.fIdx (tau16 t) := by decide
+
+/-- The facet family of `y ∘ sigma16` from a facet family of `y`. -/
+def sigFac {y : Fin 7 → ℝ³} (F : S0xFac 8 Minimality.V2.fIdx y) : S0xFac 8 Minimality.V2.fIdx (y ∘ sigma16) where
+  f := fun t => F.f (tau16 t)
+  N := fun t => F.N (tau16 t)
+  hN := fun t => F.hN (tau16 t)
+  zero := fun t i hi => F.zero (tau16 t) (sigma16 i) ((mem_fIdx_sigma16 t i).1 hi)
+  neg := fun t i hi => F.neg (tau16 t) (sigma16 i) (fun h => hi ((mem_fIdx_sigma16 t i).2 h))
+
+/-- The part of `Z` that the Slide Lemma and the residue leaves close: on `Z`, not in `CaseT16`, and `C * [0134] ≤ 0`. -/
+def OnPL16 (y : Fin 7 → ℝ³) (F : S0xFac 8 Minimality.V2.fIdx y) : Prop :=
+  ZShape16 y F ∧ ¬ CaseT16 y ∧ C16 y * br16 y 0 1 3 4 ≤ 0
+
+theorem onPL16_mir (y : Fin 7 → ℝ³) (F : S0xFac 8 Minimality.V2.fIdx y) :
+    OnPL16 (fun i => mir (y i)) (mirFac F) ↔ OnPL16 y F := by
+  simp only [OnPL16, zShape16_mir, caseT16_mir, C16_mir, br16_mir, neg_mul_neg]
+
+/-- The statement of the single core: with `0 < C` and `0 ≤ [0126]` (free by `sigma16`), off `OnPL16` and off its `sigma16`
+image, every solid is Rupert. -/
+def Core16One : Prop :=
+  ∀ {y : Fin 7 → ℝ³} (F : S0xFac 8 Minimality.V2.fIdx y), 0 < C16 y → 0 ≤ br16 y 0 1 2 6 →
+    ¬ OnPL16 y F → ¬ OnPL16 (y ∘ sigma16) (sigFac F) → IsRupert (univ.image y)
 
 end Minimality.H16.SAT

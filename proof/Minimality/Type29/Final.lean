@@ -39,53 +39,17 @@ namespace Minimality.H29.Final
 
 variable {x : Fin 7 → ℝ³}
 
-/-- Glue: the root walls give the explicit hypotheses of `WallK1Wrap.wallK1_of` (pattern of `WallQ72.wallA28_root`). -/
-theorem wallK1_root (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
-    (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsN N) (hM : WallM.WallMN N)
-    (hH4U : WallH4UN N) (hUU : WallH4U.WallUUN N) (hFS : WallFarSN N) (hK2 : WallK2SN N)
-    (hSZ : Consolidate.WallSZSN N) (hPV : PerpV.WallPerpVN N) (hBK1 : BranchK1.WallBranchK1N N)
-    (hAK : WallAK.WallAKN N) (hA28 : WallA28.WallA28N N) :
-    WallK1.WallK1N N := by
-  have hck : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.h2 ≤ -N.a2 := by
-    intro hs hq hJ
-    have H := cvx_of N hD.ha2 hD.hb0
-    have h1 := hGN hs hq hJ
-    have : 0 < (N.s - 1) * -N.b2 := mul_pos (by linarith only [hs]) H.he
-    have h2 : 0 < N.t * (-N.a2 - N.h2) := by linarith only [h1.1, this]
-    have := pos_of_mul_pos_right h2 H.ht.le
-    linarith only [this]
-  refine WallK1Wrap.wallK1_of N hN hD ht hMH hA hOS hGN hUU ?_ hSZ ?_ ?_ hCR hPV hBK1 hAK hA28
-  · intro hs hq hJ htcse hm1ne
-    have r := hK2 hs hq hJ htcse hm1ne
-    exact ⟨r.1, fun hk => ⟨(r.2 hk).1, (r.2 hk).2.1⟩⟩
-  · intro hs hq hJ htcse hm1ne hk1
-    exact (hFS hs hq hJ htcse hm1ne (hck hs hq hJ)).2 hk1
-  · intro hs hq hJ htcse hm1ne
-    have H := cvx_of N hD.ha2 hD.hb0
-    have hm := hM hs hq hJ hm1ne (hck hs hq hJ) (hH4U hs hq hJ) (hUU hs hq hJ) htcse
-    have hg : 0 < 1 + -N.a2 - N.h2 := by
-      have := hck hs hq hJ
-      have := (hGN hs hq hJ).1
-      nlinarith [H.he, H.ht]
-    have e1 : (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2 = (-N.a0 - N.h0) * -N.b2 / (1 + -N.a2 - N.h2) := by ring
-    have e2 : (-N.a0 - N.h0) * -N.b2 / (1 + -N.a2 - N.h2) < 1 - N.b0 := by
-      rw [div_lt_iff₀ hg]; linarith only [hm]
-    linarith only [e1, e2]
-
 /-- **The type-29 contradiction**: the root walls (and the closed regions packaged in `hC`) are inconsistent.
 Weakest form of `stageGOpen29Q75_proof`: only the hypotheses actually used. -/
 theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsNopert (univ.image x)) (hD : StageGDomain N)
     (hC : ¬ StageGCells N) (h1 : N.h0 ≤ 1) (ht : N.t < 1) (hP2 : Planes.P356N N)
     (hWs : Chamber.WallsN N) (hWM : ChamberMH.WallMHN N) (hWA : ChamberHA.WallHAN N)
     (hWG : ChamberGA.WallGAN N) (hWJ : ChamberJ.WallJN N) (hQ1 : TieS1c.WallQ1N N)
-    (hWMm : WallM.WallMN N) (hWC : WallCK.WallCKN N) (hWE01 : WallE01.WallE01N N)
-    (hWOS : OrdStrict.WallOrdSN N) (hCF : WallFarSN N) (hCK2 : WallK2SN N)
-    (hCSZ : Consolidate.WallSZSN N) (hH4U : WallH4UN N) (hUU : WallH4U.WallUUN N)
-    (hM1K : WallM1K.WallM1KN N) (hGN : WallA185.WallGNN N) (hHKC : WallA185.WallHKCN N)
-    (h14 : WallA185.Wall14NN N) (hPV : PerpV.WallPerpVN N) (hBK1 : BranchK1.WallBranchK1N N)
-    (hCR : CoreRows.CoreRowsN N) (hAK : WallAK.WallAKN N) (hA28 : WallA28.WallA28N N)
-    (hTau : WallTau.WallTauN N) : False := by
+    (hWC : WallCK.WallCKN N) (hWE01 : WallE01.WallE01N N)
+    (hWOS : OrdStrict.WallOrdSN N)
+    (hH4U : WallH4UN N) (hUU : WallH4U.WallUUN N)
+    (hGN : WallA185.WallGNN N) (hHKC : WallA185.WallHKCN N)
+    (h14 : WallA185.Wall14NN N) : False := by
   have H := cvx_of N hD.ha2 hD.hb0
   -- q <= 0 everywhere
   have hqle : -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) := by
@@ -119,18 +83,6 @@ theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsNopert (univ.ima
     · exact hWA.hM hs1 hqle hhk
     · exact hWM (le_of_not_gt hs1) hqle hhk
   have hs : 1 < N.s := hWs.hs hha hMM (by linarith only [hJ]) hqle
-  by_cases htie : N.t * -N.a2 = N.s * -N.b2
-  · exact P3R.openP3_full N hI hD ht hs hq hJ htie hWM hWA hWG hWOS hWC hGN h14 hH4U hUU hWE01
-  by_cases hm1 : (1 - N.b0) * (1 + -N.a2 - N.h2) = (-N.a0 - N.h0) * -N.b2
-  · by_cases hk : N.h2 < 1
-    · exact WallM1Low.wallM1Low_of N hI hD ht hWM hWA hWG hWOS hWC hH4U hUU hs hq hJ htie hm1 hk
-    · exact hk (hM1K hs hq hJ htie hm1)
-  by_cases hk : N.h2 < 1
-  · have hbig := WallGBig.wallGBig_of N hI hD ht hWM hWA hWOS hGN h14 hCK2 hWMm hH4U hUU hCR hPV hTau hAK
-      hs hq hJ htie hm1 hk
-    have hsmall := WallG10.wallG10_of N hI hD ht hWM hWA hGN hWOS hCK2 hWMm hUU hCR hPV hTau hs hq hJ htie hm1 hk
-    linarith only [hbig, hsmall]
-  · exact hk (wallK1_root N hI hD ht hWM hWA hWOS hGN hCR hWMm hH4U hUU hCF hCK2 hCSZ hPV hBK1 hAK hA28
-      hs hq hJ htie hm1)
+  exact P3R.openP3_full N hI hD ht hs hq hJ hWM hWA hWG hWOS hWC hGN h14 hH4U hUU hWE01
 
 end Minimality.H29.Final

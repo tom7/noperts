@@ -172,7 +172,7 @@ import Minimality.Type08S.C2K17GD5D
 import Minimality.Type08S.C2K17F1A
 import Minimality.Type08S.C2K17F2A
 import Minimality.AcuteEdge
-import Minimality.Type16SAT.FinalW
+import Minimality.Type16SAT.Main16
 import Minimality.M4Type24
 import Minimality.M4bType24
 import Minimality.Type24Chamber
@@ -1139,8 +1139,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.Type08Sp.C2.k25_tie_cell2
 #assert_standard_axioms Minimality.Split.AcuteEdge.ael_euclid
 #assert_standard_axioms Minimality.Split.AcuteEdge.ael_core'_rupert
-#assert_standard_axioms Minimality.H16.SAT.isRupert_cls3
-#assert_standard_axioms Minimality.H16.SAT.isRupert_closed
+#assert_standard_axioms Minimality.H16.SAT.core16One
+#assert_standard_axioms Minimality.H16.SAT.isRupert_type16
 #assert_standard_axioms Minimality.T24.Sym.splitAny24_sym
 #print axioms Minimality.T24.Sym.splitAny24_sym
 #assert_standard_axioms Minimality.T24.A8.splitAny24_of_lex3'

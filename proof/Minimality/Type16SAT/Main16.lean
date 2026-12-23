@@ -1,59 +1,67 @@
 module
 
-public import Minimality.Type16SAT.FinalW
-public import Minimality.Type16SAT.FinalA16
-public import Minimality.Type16SAT.FinalZS16
-public import Minimality.Type16SAT.PLSlide16
-public import Minimality.Type16SAT.FinalPMPM16
-public import Minimality.Type16SAT.FinalW16
-public import Minimality.Type16SAT.FinalW16X
-public import Minimality.Type16SAT.FinalW16Y
-public import Minimality.Type16SAT.FinalLast16
-public import Minimality.Type16SAT.GPDead16
-public import Minimality.Type16SAT.Exh16
+public import Minimality.Type16SAT.ResA16
+public import Minimality.Type16SAT.LinkONEH
 
 @[expose] public section
 
 /-!
 # Type 16: every realizing solid is Rupert
 
-The sign-matrix SAT route in one theorem. `isRupert_type16 T` holds for every `T : Type16 x`, at every metric: the
-sign vector of the brackets `[0126] [0134] [1234] [2346]` (times `C16 x`) lies in one of the classes closed by a
-kernel-checked LRAT core (`isRupert_closed`, `isRupert_cls16A`, `isRupert_cls16Z`, `isRupert_cls16M_resid`,
-`isRupert_clsPMPM`, `isRupert_wallR_all`, `isRupert_wallX_all`, `isRupert_pmzm`, `isRupert_z2_all`, `isRupert_last`),
-is excluded by one sign relation of the brackets (`not_cls16Dead`), or is covered by none of them, which `cls16_exhaust`
-refutes.
+The sign-matrix SAT route in one theorem. `isRupert_type16 T` holds for every `T : Type16 x`, at every metric.
+
+* `isRupert_PL_le` (by hand): the solids of `OnPL16`, that is on the stratum `Z` (`g = d = q = 1` in the normal form), with
+  `x 1 - x 6` orthogonal to `x 0 - x 3` and `x 0 - x 6`, and `C * [0134] ≤ 0` (`r ≤ 1`).  The Slide Lemma
+  (`NF16.isRupert_PL_slide_le`) unless `r = 1` and `c = ⟪x 0 - x 3, x 6 - x 3⟫ = 0`; there the split leaves of `ResW16`
+  (`a ≠ 1`) and `ResA16` (`a = 1`).
+* `core16One` (`LinkONEH.lean`): all other solids with `0 < C` and `0 ≤ [0126]`, by one kernel-checked LRAT certificate.
+* The mirror image gives `0 < C`, and `sigma16`, which changes the sign of `C * [0126]`, gives `0 ≤ C * [0126]`.
 -/
 
-namespace Minimality.H16.SAT
-
+set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H29.SAT
 
+namespace Minimality.H16.SAT
+
+/-- A solid on `Z`, not in `CaseT16`, with `C * [0134] ≤ 0` (`r ≤ 1`) is Rupert. -/
+theorem isRupert_PL_le {x : Fin 7 → ℝ³} (T : Type16 x) (F : S0xFac 8 Minimality.V2.fIdx x)
+    (hb2 : C16 x * br16 x 0 1 3 4 ≤ 0) (hA : ¬ CaseT16 x) (hz : ZShape16 x F) :
+    IsRupert (univ.image x) := by
+  rcases lt_or_eq_of_le hb2 with h | h
+  · exact isRupert_PL16 T F h hA hz
+  have N := T.toNF
+  obtain ⟨hg, hd, hq⟩ := N.zshape_nf F hz
+  simp only [CaseT16, not_or, not_not] at hA
+  have hr := N.r_eq_one hg hd hq h
+  by_cases hc : ⟪x 0 - x 3, x 6 - x 3⟫ = 0
+  · by_cases ha : N.a = 1
+    · exact N.isRupert_PL_res1 F hg hd hq hA.1 hA.2 hr hc ha
+    · exact N.isRupert_PL_res F hg hd hq hA.1 hA.2 hr hc ha
+  · exact N.isRupert_PL_slide_le hg hd hq hA.1 hA.2 hr.le (Or.inr hc)
+
+/-- Type 16 with `0 ≤ C * [0126]`. -/
+theorem isRupert_type16_half {x : Fin 7 → ℝ³} (T : Type16 x)
+    (h0 : 0 ≤ C16 x * br16 x 0 1 2 6) : IsRupert (univ.image x) := by
+  have F := Minimality.H16A.h16g_fac T
+  by_cases hz : OnPL16 x F
+  · exact isRupert_PL_le T F hz.2.2 hz.2.1 hz.1
+  by_cases hz' : OnPL16 (x ∘ sigma16) (sigFac F)
+  · have := isRupert_PL_le T.sigma (sigFac F) hz'.2.2 hz'.2.1 hz'.1
+    rwa [Minimality.image_sigma16] at this
+  rcases lt_or_gt_of_ne T.det_ne with hn | hp
+  · refine isRupert_of_mir (core16One (mirFac F) ?_ ?_ (fun h => hz ((onPL16_mir x F).1 h))
+      (fun h => hz' ((onPL16_mir (x ∘ sigma16) (sigFac F)).1 h)))
+    · rw [C16_mir]; exact neg_pos.2 hn
+    · rw [br16_mir]; exact neg_nonneg.2 (nonpos_of_mul_nonneg_right h0 hn)
+  · exact core16One F hp (nonneg_of_mul_nonneg_right h0 hp) hz hz'
+
+/-- **Type 16: every realizing solid is Rupert.** -/
 theorem isRupert_type16 {x : Fin 7 → ℝ³} (T : Type16 x) : IsRupert (univ.image x) := by
-  by_cases hcl : Cls16Closed x ∨ Cls16ClosedW x
-  · exact isRupert_closed T hcl
-  by_cases hA : Cls16A x
-  · exact isRupert_cls16A T hA
-  by_cases hZ : Cls16Z x T
-  · exact isRupert_cls16Z T hZ
-  by_cases hM : Cls16M x
-  · exact isRupert_cls16M_resid T hM hA hZ
-  by_cases hP : (0 < C16 x * br16 x 0 1 2 6 ∧ C16 x * br16 x 0 1 3 4 < 0 ∧ 0 < C16 x * br16 x 1 2 3 4 ∧
-      C16 x * br16 x 2 3 4 6 < 0) ∨
-    (C16 x * br16 x 0 1 2 6 < 0 ∧ C16 x * br16 x 0 1 3 4 < 0 ∧ 0 < C16 x * br16 x 1 2 3 4 ∧
-      C16 x * br16 x 2 3 4 6 < 0)
-  · exact isRupert_clsPMPM T hP
-  by_cases hDead : Cls16Dead x
-  · exact (not_cls16Dead T hDead).elim
-  by_cases hW : Cls16WallR x ∨ Cls16WallX x ∨ (Vec16 1 (-1) 0 (-1) x ∨ Vec16 (-1) (-1) 0 (-1) x)
-  · rcases hW with hW | hW | hW
-    · exact isRupert_wallR_all T hW
-    · exact isRupert_wallX_all T hW
-    · exact isRupert_pmzm T hW
-  rcases cls16_exhaust x hcl hM hP hDead hW with h | h
-  · exact isRupert_z2_all T h
-  · exact isRupert_last T h
+  rcases le_total 0 (C16 x * br16 x 0 1 2 6) with h | h
+  · exact isRupert_type16_half T h
+  · have := isRupert_type16_half T.sigma (by rw [C16_sigma, b1_sigma]; linarith)
+    rwa [Minimality.image_sigma16] at this
 
 end Minimality.H16.SAT

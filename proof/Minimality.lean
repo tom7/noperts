@@ -31,16 +31,6 @@ public import Minimality.Type08S.C2FC1
 public import Minimality.Type16UW
 public import Minimality.Type16GenA
 public import Minimality.Type16SAT.Main16
-public import Minimality.Type16SAT.FinalW
-public import Minimality.Type16SAT.FinalA16
-public import Minimality.Type16SAT.FinalZS16
-public import Minimality.Type16SAT.PLSlide16
-public import Minimality.Type16SAT.FinalPMPM16
-public import Minimality.Type16SAT.GPDead16
-public import Minimality.Type16SAT.FinalW16Y
-public import Minimality.Type16SAT.ResW16
-public import Minimality.Type16SAT.FinalLast16
-public import Minimality.Type16SAT.Exh16
 public import Minimality.Type24SAT.K24.Wire24
 public import Minimality.Type24SAT.K24.Wire24Zero
 public import Minimality.Type24SAT.K24.Wire24Res
@@ -600,14 +590,14 @@ Where the hard types are closed (each proof is complete; the notes named are in 
 * Types 02, 09, 18, 20: normal-form frames (`Minimality/Type02*.lean`, `CaseC09*.lean`, `CaseC18*.lean`,
   `CaseC20*.lean`, PROOFS §§27, 34-40) with their special positions.
 * Type 08: `not_type08_closed` (the chain `Type08S/C2K*ZA` ending in `C2K47ZA`).
-* Type 16: every bracket sign vector (`Minimality.H16.SAT.cls16_exhaust`; sign-matrix SAT route and
-  the Slide Lemma).
+* Type 16: one sign-matrix SAT core (`Minimality.H16.SAT.core16One`), and by hand the solids it leaves out
+  (the Slide Lemma and split leaves, `Minimality.H16.SAT.isRupert_PL_le`).
 * Type 21: the sign-matrix SAT route.
 * Type 24 (12-18): `not_type24_closed`; `Minimality.T24.Hole24` is closed through
   `Minimality.OpenFiftySeven.not_hole24_of_open57` and the chain of `type24_open58small`, ending in
   `Minimality.LeafB.Final.leafBRestP1T_proof'` (notes LEAF-B-OUTLINE.md, TYPE24-CASE-STUDY.md).
 * Type 29 (12-21): classes K2, K3, K4 and the class boundaries by the SAT route and the Slide Lemma;
-  class K1 on the obtuse corner `OB6` by the flat assembly `Minimality.H29.type29_remaining_false'`
+  class K1 on the obtuse corner `OB6` by the flat assembly `Minimality.H29.type29_K1_OB6_false`
   (`Minimality/Type29/Main.lean`, ending in `Minimality.H29.Final.stageG_false`; notes TYPE29-CASE-STUDY.md). -/
 
 /-- A realized type with a face of 5 or 6 vertices is not a nopert (Theorem A). -/
@@ -1281,8 +1271,8 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     have hgen := noThreeCollinear_seven x hN hx
     exact quadPairPar14 hx hN rfl hR (Minimality.not_quadTripleRect_type14 hx hgen hR)
   · exact big {0, 1, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 15: Theorem A
-  · -- type 16: the sign-matrix SAT route (Type16SAT/Main16): at every metric the sign vector of the brackets
-    -- of the normal form is closed by a kernel-checked LRAT core, a sign relation or the exhaustion `cls16_exhaust`;
+  · -- type 16: the sign-matrix SAT route (Type16SAT/Main16): at every metric the solid is closed by the one
+    -- kernel-checked LRAT core `core16One`, or it is on `OnPL16`, closed by the Slide Lemma and split leaves;
     -- no tie, lex cell or arc cell is needed, only the eight facets of the type (`h16w_mkType16`)
     obtain ⟨fA, hfA⟩ := hR {0, 2, 3, 5} (by decide)
     obtain ⟨fB, hfB⟩ := hR {1, 3, 5, 6} (by decide)
@@ -1489,7 +1479,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
   · -- type 29: the octahedron `O = K − 6` with the cap `6` (`Minimality.type29_cap`) has the normal
     -- form `N` (Lemma 21.1); its class (Lemma 21.2) is the sign pattern of `(a2, b0, V)`. Classes K3
     -- and K4 are closed by the sign-matrix SAT route (`NF29.isRupert_K3a_closed`, …, Type29SAT/; no
-    -- general-position hypothesis). The class boundaries are closed by the SAT route with tie views (`NF29.isRupert_boundary`, Type29TSAT/), and K2 off `Z1` (`NF29.isRupert_K2_offZ1`, Type29KSAT/) and on `Z1` and `σ(Z1)` (case A by the SAT route, case B by the Slide Lemma and a residue core); K1 on the corner stratum `Z` (`NF29.isRupert_K1_Z`) and off the obtuse corner `OB6` (`NF29.isRupert_K1_offOB6`). Open in Lean: K1 on the obtuse corner `OB6` (all three face angles at vertex 6 non-acute) off `Z`
+    -- general-position hypothesis). The class boundaries are closed by the SAT route with tie views (`NF29.isRupert_boundary`, Type29TSAT/), and K2 off `Z1` (`NF29.isRupert_K2_offZ1`, Type29KSAT/) and on `Z1` and `σ(Z1)` (case A by the SAT route, case B by the Slide Lemma and a residue core); K1 on the corner stratum `Z` (`NF29.isRupert_K1_Z`) and off the obtuse corner `OB6` (`NF29.isRupert_K1_offOB6`). K1 on `OB6` (all three face angles at vertex 6 non-acute) off `Z` is closed by `Minimality.H29.type29_K1_OB6_false`
     obtain ⟨F, hd⟩ := Minimality.type29_cap hx hvert hR
     set N := Minimality.IsCap29.toNF29 hx F hd
     rcases N.classes with hbd | hK2 | hK1 | ⟨ha2, hb0, hV⟩ | ⟨ha2, hb0, hV⟩ | ⟨ha2, hb0, hV⟩ |
@@ -1527,66 +1517,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         exact hnR (N.isRupert_K1_Z hK1 hZ)
       · by_cases hOB : inner ℝ (x 3 - x 6) (x 4 - x 6) ≤ 0 ∧ inner ℝ (x 3 - x 6) (x 5 - x 6) ≤ 0 ∧
             inner ℝ (x 4 - x 6) (x 5 - x 6) ≤ 0
-        · rcases Minimality.H29.type29_cap_or_remaining N hK1 hZ hOB with hRup | ⟨y, M, hy, hCh, hcap⟩
-          · exact hnR hRup
-          have hyN : IsNopert (Finset.univ.image y) := hy.symm ▸ hN
-          have hcard : ∀ i : Fin 9, 3 ≤ (Minimality.H21.s0x_S29 i).card := by decide
-          refine byThm5Faces M.inj hyN (List.ofFn Minimality.H21.s0x_S29) ?_ (fun hF => ?_)
-          · intro f hf
-            obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hf
-            exact hcard i
-          · have hArc := hCh.forwardArcResidual29 hyN.2
-            refine Minimality.H29.type29_remaining_false' hyN ⟨⟨hCh, (fun i => hF _ (List.mem_ofFn.mpr ⟨i, rfl⟩)), hCh.not_chamber0143WidePair M,
-              (fun ht => hyN.2 (Minimality.H29.isRupert_of_chamberTriangle015Cell M ht)),
-              (fun hb => hyN.2 (Minimality.H29.isRupert_of_1456_lowerCorner M hCh.1.2.1 hb)), ?_⟩, hcap⟩ hArc
-                (Minimality.H29.wallAdjacentResidual29 M hyN.2)
-            intro hc hs
-            have hd := hCh.fourth01432_depth_failure M hc hs hyN.2
-            have hband := hCh.double_negative_height_band M hc hs
-            have hstrip := hCh.fourth01432_metric_strip M hc hs hd
-            refine ⟨?_, hCh.not_chamber0143ThirdCriticalFacings M hc hs, hband,
-              (fun hp => ⟨Minimality.H29.lowP0_D234_bound M hp,
-                Minimality.H29.FourthFifthHeightBand.lowP0_secondHeight M hband hCh.1.2.1 hc.1 hp,
-                (Minimality.H29.FourthFifthHeightBand.lowP0_cap_determinants M hband hCh.1.2.1
-                  hc.1 (hCh.double_negative_both_below M hc hs).1
-                  (hCh.double_negative_unit_height_cut M hc hs).1 hp).2.1,
-                hCh.lowP0_thirdCritical_slope_cut M hc hs hp,
-                hCh.lowP0_thirdCritical_cap_partition M hc hs hp,
-                hCh.lowP0_thirdCritical_obstructions M hc hs hp⟩),
-              ⟨hCh.upper02143_cap_cut M hc hs,
-                (fun r hg h14 => (hCh.chamber02143_upper_cases M hc hs r hg h14).resolve_left hyN.2),
-                (fun r hg h41 => (hCh.chamber02143_opposite_cases M hc hs r hg h41).resolve_left hyN.2)⟩,
-              ⟨hd, hstrip, hCh.fourth0143_wall_depth M hc hs,
-                (fun hw => hyN.2 (hCh.rupert_of_chamber023465Cover M hc hs hw))⟩,
-              (fun hp hf => ⟨(hCh.lowP0_lowerSlope_depth M hc hs hp hf).1,
-                (hCh.lowP0_lowerSlope_depth M hc hs hp hf).2,
-                hCh.lowP0_lowerSlope_metric_bound M hc hs hstrip hp hf,
-                hCh.lowP0_tie_fifth_band M hc hs hp hf,
-                ((Minimality.H29.fourth0143_axialChecks_iff_endpoints M hf).mp (fun r ⟨hl,hu⟩ => by
-                  obtain ⟨h1,h3,h4⟩ := (Minimality.H29.fourth0143_le_upperSlope_iff M hf r hl).mp hu
-                  exact hCh.lowP0_axialClosed_gram_bounds M hc hs hp hf r hl h1 h3 h4)),
-                (fun he => by
-                  let r := Minimality.H29.fourth0143UpperSlope M
-                  have hl : Minimality.H29.fourth0143LowerSlope M ≤ r :=
-                    (Minimality.H29.fourth0143_lowerSlope_lt_upperSlope M hf).le
-                  obtain ⟨h1,h3,h4⟩ := (Minimality.H29.fourth0143_le_upperSlope_iff M hf r hl).mp le_rfl
-                  obtain ⟨ha,hb,hdepth,hfifth,hlo,hhi,htriangle⟩ :=
-                    hCh.lowP0_axial_saturation M hc hs hp hf r hl h1 h3 h4 he
-                  obtain ⟨h14,hw⟩ :=
-                    hCh.lowP0_axial_saturation_walls M hc hs hp hf r hl h1 h3 h4 he
-                  obtain ⟨hstripLo,hstripHi⟩ :=
-                    hCh.lowP0_axial_saturation_strip M hc hs hp hf hstrip r hl h1 h3 h4 he
-                  exact ⟨ha,hb,hdepth,hfifth,hlo,hhi,htriangle,h14,hw,hstripLo,hstripHi,
-                    (fun hg => by
-                      rcases hg with h0123 | h1235 | htrim
-                      · exact hyN.2 (hCh.rupert_of_chamber0123SaturationCover M hc hs hp hf he h0123)
-                      · exact hyN.2 (hCh.rupert_of_chamber1235SaturationCover M hc hs hp hf he h1235)
-                      · exact hyN.2 (hCh.rupert_of_chamber01463TrimmedPlane M hc hs hp hf he htrim)),
-                    hCh.saturationCovector_metric_domain M hc hs hp hf he,
-                    (fun hg => hyN.2 (hCh.rupert_of_saturationRayPoint M hc hs hp hf he hg))⟩),
-                hCh.lowP0_effectiveCritical_obstruction M hc hs hp hf⟩)⟩
-            exact fun hg => hCh.not_chamber0143WidePair M
-              (hCh.chamber0143WidePair_of_criticalFacings M hc hs hg)
+        · exact Minimality.H29.type29_K1_OB6_false N hN hK1 hZ hOB
         · -- some face angle at vertex 6 is acute: the SAT route (`NF29.isRupert_K1_offOB6`)
           exact hnR (N.isRupert_K1_offOB6 hK1 hOB)
     · -- class K3a: the SAT route (`NF29.isRupert_K3a_closed`)

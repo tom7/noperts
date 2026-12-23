@@ -1,8 +1,7 @@
 module
 
 public import Minimality.RightSlide
-public import Minimality.Type16SAT.FinalA16
-public import Minimality.Type16SAT.FinalZS16
+public import Minimality.Type16SAT.Cls16
 
 @[expose] public section
 
@@ -25,11 +24,9 @@ the (K) condition holds at one of the two walls by `kdich`.
   hypothesis; `a, p, r > 0` and `b < 1` come from the normal form); at `r = 1` the residue of the wall is `c = 0`.
   Only the coordinate `X_4 = (1 - r) ℓ - p c` of the case `c ≤ 0` needs `r < 1`; at `r = 1` it is `-p c > 0` for `c < 0`.
 * `NF16.isRupert_PL_slide`: the case `r < 1`.
-* `NF16.zshape_nf`, `NF16.r_lt_one`: `ZShape16` gives `g = d = q = 1`; `C [0134] < 0` gives `r < 1`.
-* `H16.SAT.isRupert_PL16`, `isRupert_PL16_sigma`: the leaf for a type 16 shape (and its `sigma16`
-  image) with `C [0134] < 0` (resp. `C [2346] < 0`), both inner products zero and `ZShape16`.  This
-  covers every class with that sign, in particular `+---` and `+-+-`.
-* `H16.SAT.isRupert_cls16M_resid`: the class `+---` (or `----`) outside `Cls16A` and `Cls16Z`.
+* `NF16.zshape_nf`, `NF16.r_lt_one`: `ZShape16` gives `g = d = q = 1`; `C [0134] < 0` gives `r < 1`
+  (`NF16.r_eq_one`: `C [0134] = 0` gives `r = 1`).
+* `H16.SAT.isRupert_PL16`: the leaf for a type 16 shape with `C [0134] < 0`, both inner products zero and `ZShape16`.
 -/
 
 set_option autoImplicit false
@@ -235,6 +232,18 @@ theorem r_lt_one (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)
   push Not at hc
   nlinarith [mul_nonneg (sub_nonneg.2 hc) hD2.le]
 
+/-- **`r = 1` on the wall.**  On `g = d = q = 1`, `C [0134] = (r - 1) D²`, so a zero `C * [0134]` gives `r = 1`. -/
+theorem r_eq_one (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)
+    (h : H16.SAT.C16 x * H16.SAT.br16 x 0 1 3 4 = 0) : N.r = 1 := by
+  have e : H16.SAT.C16 x * H16.SAT.br16 x 0 1 3 4 = (N.r - 1) * det3 N.E₁ N.E₂ N.E₃ ^ 2 := by
+    simp only [H16.SAT.C16, H16.SAT.br16, N.x0, N.x1, N.x3, N.x4, N.x5, N.x6, nfP_sub,
+      det3_nfV, det3c, hg, hd, hq]
+    ring
+  rw [e] at h
+  have hD2 : det3 N.E₁ N.E₂ N.E₃ ^ 2 ≠ 0 := pow_ne_zero 2 N.hD
+  have := (mul_eq_zero.1 h).resolve_right hD2
+  linarith
+
 end Minimality.NF16
 
 namespace Minimality.H16.SAT
@@ -243,7 +252,7 @@ open Minimality
 
 /-- **Type 16 on `PL`.**  A type 16 shape with `C [0134] < 0` (`C = [3056]`), with `x 1 - x 6`
 orthogonal to `x 0 - x 3` and `x 0 - x 6` (`¬ CaseT16`) and the shape entries of `Z` zero (for any
-facet family) is Rupert.  Every class with that sign is covered (`+---`, `+-+-`, ...). -/
+facet family) is Rupert. -/
 theorem isRupert_PL16 {x : Fin 7 → ℝ³} (T : Type16 x) (F : H21.S0xFac 8 Minimality.V2.fIdx x)
     (hb2 : C16 x * br16 x 0 1 3 4 < 0) (hT : ¬ CaseT16 x) (hZ : ZShape16 x F) :
     IsRupert (univ.image x) := by
@@ -252,77 +261,4 @@ theorem isRupert_PL16 {x : Fin 7 → ℝ³} (T : Type16 x) (F : H21.S0xFac 8 Min
   simp only [CaseT16, not_or, not_not] at hT
   exact N.isRupert_PL_slide hg hd hq hT.1 hT.2 (N.r_lt_one hg hd hq hb2)
 
-/-- **The `sigma16` image**: `C [2346] < 0` and the hypotheses of `isRupert_PL16` for
-`x ∘ sigma16`. -/
-theorem isRupert_PL16_sigma {x : Fin 7 → ℝ³} (T : Type16 x)
-    (F' : H21.S0xFac 8 Minimality.V2.fIdx (x ∘ sigma16)) (hb4 : C16 x * br16 x 2 3 4 6 < 0)
-    (hT : ¬ CaseT16 (x ∘ sigma16)) (hZ : ZShape16 (x ∘ sigma16) F') :
-    IsRupert (univ.image x) := by
-  have := isRupert_PL16 T.sigma F' (by rw [C16_sigma, b2_sigma]; linarith) hT hZ
-  rwa [Minimality.image_sigma16] at this
-
-/-- The strict class vector (signs of `C * [0126]`, `C * [0134]`, `C * [1234]`, `C * [2346]`) is
-`+---` or its `sigma16` image `----`. -/
-def Cls16M (x : Fin 7 → ℝ³) : Prop :=
-  let C := C16 x
-  let b1 := br16 x 0 1 2 6
-  let b2 := br16 x 0 1 3 4
-  let b3 := br16 x 1 2 3 4
-  let b4 := br16 x 2 3 4 6
-  (0 < C * b1 ∧ C * b2 < 0 ∧ C * b3 < 0 ∧ C * b4 < 0) ∨
-  (C * b1 < 0 ∧ C * b2 < 0 ∧ C * b3 < 0 ∧ C * b4 < 0)
-
-/-- **Type 16, the class `+---` (and `----`): the residual of `Cls16A` and `Cls16Z` is Rupert.**
-Outside `Cls16A` both inner products of `CaseT16` vanish, outside `Cls16Z` all 18 shape entries of
-`Z` vanish: the stratum `PL`, closed by `isRupert_PL16` (`isRupert_PL16_sigma` for `----`). -/
-theorem isRupert_cls16M_resid {x : Fin 7 → ℝ³} (T : Type16 x) (hM : Cls16M x) (hA : ¬ Cls16A x)
-    (hZ : ¬ Cls16Z x T) : IsRupert (univ.image x) := by
-  simp only [Cls16M] at hM
-  rcases hM with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
-  · refine isRupert_PL16 T (Minimality.H16A.h16g_fac T) h2
-      (fun hc => hA (Or.inl ⟨h1, h2, h3, h4, hc⟩)) ?_
-    by_contra hc
-    exact hZ (Or.inl ⟨h1, h2, h3, h4, hc⟩)
-  · refine isRupert_PL16_sigma T (Minimality.H16A.h16g_fac T.sigma) h4
-      (fun hc => hA (Or.inr ⟨h1, h2, h3, h4, hc⟩)) ?_
-    by_contra hc
-    exact hZ (Or.inr ⟨h1, h2, h3, h4, hc⟩)
-
-/-- The class `+-+-` on `x`, from the two class cores of the shape of `Cls16C` / `Cls16Z` (off `PL`)
-and `isRupert_PL16` (on `PL`). -/
-theorem isRupert_pmpm_of (hT : Core16T 1 (-1) 1 (-1)) (hZc : Core16Z 1 (-1) 1 (-1))
-    {x : Fin 7 → ℝ³} (T : Type16 x)
-    (h1 : 0 < C16 x * br16 x 0 1 2 6) (h2 : C16 x * br16 x 0 1 3 4 < 0)
-    (h3 : 0 < C16 x * br16 x 1 2 3 4) (h4 : C16 x * br16 x 2 3 4 6 < 0) :
-    IsRupert (univ.image x) := by
-  have F := Minimality.H16A.h16g_fac T
-  have hne : C16 x ≠ 0 := T.det_ne
-  by_cases hc : CaseT16 x
-  · exact rupert_of_core_bothT hT F hne (by linarith) (by linarith) (by linarith) (by linarith) hc
-  by_cases hz : ZShape16 x F
-  · exact isRupert_PL16 T F h2 hc hz
-  · exact rupert_of_core_bothZ hZc F hne (by linarith) (by linarith) (by linarith) (by linarith) hz
-
-/-- **Type 16, the class `+-+-` and its `sigma16` image `--+-`, from two class cores** (the cores
-`Core16T 1 (-1) 1 (-1)` and `Core16Z 1 (-1) 1 (-1)` are the off-`PL` cases; `PL` is
-`isRupert_PL16`). -/
-theorem isRupert_clsPMPM_of (hT : Core16T 1 (-1) 1 (-1)) (hZc : Core16Z 1 (-1) 1 (-1))
-    {x : Fin 7 → ℝ³} (T : Type16 x)
-    (h : (0 < C16 x * br16 x 0 1 2 6 ∧ C16 x * br16 x 0 1 3 4 < 0 ∧ 0 < C16 x * br16 x 1 2 3 4 ∧
-        C16 x * br16 x 2 3 4 6 < 0) ∨
-      (C16 x * br16 x 0 1 2 6 < 0 ∧ C16 x * br16 x 0 1 3 4 < 0 ∧ 0 < C16 x * br16 x 1 2 3 4 ∧
-        C16 x * br16 x 2 3 4 6 < 0)) :
-    IsRupert (univ.image x) := by
-  rcases h with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
-  · exact isRupert_pmpm_of hT hZc T h1 h2 h3 h4
-  · have e1 := C16_sigma x
-    have e2 := b1_sigma x
-    have e3 := b2_sigma x
-    have e4 := b3_sigma x
-    have e5 := b4_sigma x
-    have := isRupert_pmpm_of hT hZc T.sigma (by rw [e1, e2]; linarith) (by rw [e1, e3]; linarith)
-      (by rw [e1, e4]; linarith) (by rw [e1, e5]; linarith)
-    rwa [Minimality.image_sigma16] at this
-
 end Minimality.H16.SAT
-
