@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type21SAT.TopT
+public import Minimality.Type29SAT.Mir
 
 @[expose] public section
 
@@ -19,29 +20,6 @@ open Minimality Minimality.H21
 
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
-
-/-- The reflection `diag(1, 1, -1)`. -/
-noncomputable def mir (v : ℝ³) : ℝ³ := !₂[v 0, v 1, -v 2]
-
-theorem mir_apply0 (v : ℝ³) : mir v 0 = v 0 := by simp [mir]
-theorem mir_apply1 (v : ℝ³) : mir v 1 = v 1 := by simp [mir]
-theorem mir_apply2 (v : ℝ³) : mir v 2 = - v 2 := by simp [mir]
-
-/-- The reflection is an involution. -/
-theorem mir_mir (v : ℝ³) : mir (mir v) = v := by
-  ext i; fin_cases i <;> simp [mir]
-
-/-- The reflection is additive. -/
-theorem mir_sub (a b : ℝ³) : mir (a - b) = mir a - mir b := by
-  ext i; fin_cases i <;> simp [mir]; ring
-
-/-- The reflection preserves inner products. -/
-theorem mir_inner (a b : ℝ³) : ⟪mir a, mir b⟫ = ⟪a, b⟫ := by
-  simp only [inn3, mir_apply0, mir_apply1, mir_apply2]; ring
-
-/-- The reflection negates determinants. -/
-theorem mir_det3 (a b c : ℝ³) : det3 (mir a) (mir b) (mir c) = - det3 a b c := by
-  simp only [det3_expand, mir_apply0, mir_apply1, mir_apply2]; ring
 
 /-- A facet of `x` gives a facet of the mirror image. -/
 noncomputable def _root_.Minimality.Face16.mir' {x : Fin 7 → ℝ³} {S : Finset (Fin 7)}
@@ -75,29 +53,6 @@ theorem chir_mir (x : Fin 7 → ℝ³) :
     det3 (mir (x 0) - mir (x 2)) (mir (x 3) - mir (x 2)) (mir (x 6) - mir (x 2)) =
       - det3 (x 0 - x 2) (x 3 - x 2) (x 6 - x 2) := by
   rw [← mir_sub, ← mir_sub, ← mir_sub, mir_det3]
-
-/-- The reflection as a matrix. -/
-def Mx : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, 1, 0; 0, 0, -1]
-
-/-- The matrix acts as `mir`. -/
-theorem Mx_lin (v : ℝ³) : Mx.toEuclideanLin v = mir v := by
-  ext i; fin_cases i <;>
-    simp [Mx, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three, mir]
-
-/-- The matrix is orthogonal. -/
-theorem Mx_mem : Mx ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
-  rw [Matrix.mem_orthogonalGroup_iff]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Mx, Matrix.mul_apply, Fin.sum_univ_three]
-
-/-- **Rupertness passes to the mirror image.** -/
-theorem isRupert_of_mir {x : Fin 7 → ℝ³} (h : IsRupert (univ.image fun i => mir (x i))) :
-    IsRupert (univ.image x) := by
-  have := Noperts.Pipeline.isRupert_image_similarity 0 1 one_pos Mx Mx_mem _ h
-  convert this using 1
-  rw [Finset.image_image]
-  congr 1
-  funext i
-  simp [Mx_lin, mir_mir]
 
 /-- **Case A, both chiralities.**  If the numbered clauses of core A are unsatisfiable, every shape with `Facets21 x`
 and `D`, `H` not parallel is Rupert (the other chirality by the reflection). -/
