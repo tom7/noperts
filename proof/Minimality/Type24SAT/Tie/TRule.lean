@@ -50,7 +50,7 @@ def lsTab : List (List (Nat × Int)) := [
 def lsT (t s : Nat) : Nat × Int := (lsTab.getD t []).getD s (0, 0)
 
 /-- Every off-diagonal entry of the table passes T2's check. -/
-private theorem lsT_ok : ∀ t < 9, ∀ s < 9, t ≠ s → lsOK t s (lsT t s).1 (lsT t s).2 = true := by decide +kernel
+theorem lsT_ok : ∀ t < 9, ∀ s < 9, t ≠ s → lsOK t s (lsT t s).1 (lsT t s).2 = true := by decide +kernel
 
 /-- The facing sign `Fp(s)` of the leaf `(t, f, sd)` with the table's `lineS`. -/
 def FpT (t f sd s : Nat) : S3W := FpW t f sd (lsT t s).1 (lsT t s).2 s
@@ -75,7 +75,7 @@ private theorem sdR_ne (sd : Nat) : sdR sd ≠ 0 := by unfold sdR; split_ifs <;>
 private theorem sdR_pm (sd : Nat) : sdR sd = 1 ∨ sdR sd = -1 := by unfold sdR; split_ifs <;> simp
 
 /-- The literals of `cl` that `s` asks for are all false when `cl` does not hold. -/
-private theorem false_of_covers {ρ : W → Bool} (hP : ProperW ρ) {cl s : List LitW} (hc : coversW cl s = true)
+theorem false_of_covers {ρ : W → Bool} (hP : ProperW ρ) {cl s : List LitW} (hc : coversW cl s = true)
     (hn : ¬ HoldsW ρ cl) : ∀ l ∈ s, evalW ρ l = false := by
   intro l hl
   by_contra h'
@@ -289,7 +289,7 @@ private theorem robUniL_of_altT {k : ℕ} [NeZero k] (g : Geo) {x : Fin 7 → �
 all context literals false (state of every facet and the guard `Z0`) give the cycle facts of the pattern's silhouette,
 `Z0` false (so `u = wf != 0`), and the lex facings `LP3` of every facet at `u = wf`, `d = sigma dplus`, `w = tau N_t`
 (the `hfac` of `s0x_lex2_rupert` and `split_lex2_rupert`). -/
-private theorem tie_ctx {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hG : GeoOK (geoF F))
+theorem tie_ctx {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hG : GeoOK (geoF F))
     {t f sd pp zs1 : Nat} (hp : tieParOK t f sd pp zs1)
     (hcyc : cycChk pp (patCyc.getD pp []) = true)
     (hno : ∀ l ∈ tieCtxLits t f sd pp zs1, evalW (rhoW (geoF F)) l = false) :

@@ -31,7 +31,7 @@ private theorem holdsW_of_cover {g : Geo} {cl : List LitW} {rows : List (List Li
 /-- The sign of `T(e, f)` over `W`. -/
 def TW (e f : Nat) : S3W := liftS (Tt e f)
 
-private theorem TW_sound {g : Geo} (hG : GeoOK g) {e f : Nat} (he : e < 21) (hf : f < 21) :
+theorem TW_sound {g : Geo} (hG : GeoOK g) {e f : Nat} (he : e < 21) (hf : f < 21) :
     SgW (rhoW g) (TW e f) ⟪g.dv e, g.dv f⟫ := by
   have := Sg3_Tt g e f (fun h' _ => hG.hv e he)
   rw [vv_lt g he, vv_lt g hf] at this
@@ -41,7 +41,7 @@ private theorem TW_sound {g : Geo} (hG : GeoOK g) {e f : Nat} (he : e < 21) (hf 
 def PW (t f q : Nat) : S3W := liftS (PS t f q)
 
 /-- Multiplication of three valued signs over `W`, real sign. -/
-private theorem mulW {g : Geo} {a b : S3W} {r s : ℝ} (ha : SgW (rhoW g) a r) (hb : SgW (rhoW g) b s) :
+theorem mulW {g : Geo} {a b : S3W} {r s : ℝ} (ha : SgW (rhoW g) a r) (hb : SgW (rhoW g) b s) :
     SgW (rhoW g) (mul3W a b) (r * s) := SgW.mul3 (rhoW_proper g) (rhoW_gateOK g) ha hb
 
 /-! ### Family 30: link -/

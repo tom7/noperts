@@ -544,8 +544,8 @@ Where the hard types are closed (each proof is complete; the notes named are in 
 * Type 16: one sign-matrix SAT core (`Minimality.H16.SAT.core16One`), and by hand the solids it leaves out
   (the Slide Lemma and split leaves, `Minimality.H16.SAT.isRupert_PL_le`).
 * Type 21: the sign-matrix SAT route.
-* Type 24 (12-18): `not_type24_closed`; `Minimality.T24.Hole24` is closed off `OB1` by
-  `T24.ChamberAssembly.open24Rupert_of_coreRest` and on `OB1` by the chain of `type24_coreRest`, ending in
+* Type 24 (12-18): `not_type24_closed`; closed off the obtuse corner `OB1` by one sign-matrix SAT core
+  (`Minimality.T24.isRupert_offOB1`), and on `OB1` by the chain of `type24_coreRest`, ending in
   `Minimality.LeafB.Final.leafBRestP1T_proof'` (notes LEAF-B-OUTLINE.md, TYPE24-CASE-STUDY.md).
 * Type 29 (12-21): one SAT core and the Slide Lemma (`Minimality/Type29/KSAT/OneFinal.lean`), except
   class K1 on the obtuse corner `OB6`: the flat assembly `Minimality.H29.type29_K1_OB6_false`
@@ -893,8 +893,8 @@ private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
     Minimality.Axis24.rgt1Empty_mixRB hML hTT
 
 /-- **Type 24 is closed** (12-18): no 7-point Nopert realizes the faces of type 24 (general and special
-positions).  SAT + region lemmas leave `Minimality.T24.Hole24` (`T24.type24_rupert_or_hole`), which
-`type24_coreRest` closes (off `OB1`: `T24.ChamberAssembly.open24Rupert_of_coreRest`); its last leaf is leaf b
+positions).  Off the obtuse corner `OB1`: one SAT core (`T24.isRupert_offOB1`).  On `OB1`: region lemmas leave
+`Minimality.T24.Hole24` (`T24.type24_rupert_or_hole`), which `type24_coreRest` closes; its last leaf is leaf b
 (`LeafB.Final.leafBRestP1T_proof'`). -/
 theorem not_type24_closed {x : Fin 7 → ℝ³}
     (hN : IsNopert (Finset.univ.image x))

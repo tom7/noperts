@@ -3,7 +3,6 @@ module
 public import Minimality.Type24SAT.Tie.TSem
 public import Minimality.Type24SAT.Geo.Row
 public import Minimality.Type21SAT.Lex2
-import Mathlib.Algebra.Order.Star.Int
 
 @[expose] public section
 
@@ -127,7 +126,7 @@ private theorem Rtie_eq (g : Geo) (t f q : Nat) : Rtie g t f q = ⟪Gv g t f, g.
   unfold Rtie Gv
   by_cases hz : Z0 g t f <;> simp [hz, Rr]
 
-private theorem dv_EI (g : Geo) {a b : Nat} (ha : a < 7) (hb : b < 7) (hab : a < b) :
+theorem dv_EI (g : Geo) {a b : Nat} (ha : a < 7) (hb : b < 7) (hab : a < b) :
     g.dv (EI a b) = g.x a - g.x b := by
   have h := vv_EI g hab hb
   have h21 := EI_lt21 a ha b hb hab

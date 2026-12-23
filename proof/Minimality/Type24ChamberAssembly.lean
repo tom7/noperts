@@ -8,15 +8,14 @@ public import MathlibSubset
 public import Minimality.GenericFree
 public import Minimality.Type24CoverOB1
 public import Minimality.Type24Kenobi
-public import Minimality.Type24OffOB1Final
+public import Minimality.Type24SAT.K24.OffOB1
 
 @[expose] public section
 
 /-!
 # Type 24 Chamber Assembly (`Type24ChamberAssembly`)
 
-Reduces `Open24Rupert` to the core predicate `CoreRest`: off `OB1` by `OSpec.resW_dispatch_final`, and on `OB1`
-after removing `LCTriAny F` and `Gen.FreeAny x`.  (The former tail / collar / moat region theorems were not used by
+Reduces `Open24Rupert` to the core predicate `CoreRest`: off `OB1` by the SAT core (`T24.isRupert_offOB1`), and on `OB1` after removing `LCTriAny F` and `Gen.FreeAny x`.  (The former tail / collar / moat region theorems were not used by
 the proof of `CoreRest` and are gone, 2026-12-23.)
 
 `s, t > 0` with `x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)` come from the Lemma-M decomposition
@@ -70,8 +69,6 @@ theorem open24Rupert_of_coreRest (h : CoreRest) : Open24Rupert := by
     by_cases hRup : IsRupert (univ.image x)
     · exact hRup
     · exact h x F hO hH hL hF s t hs ht hx3 hRup
-  rcases Minimality.T24.OSpec.all28_or_rupert_of_hole hH hO with r | hr
-  · exact r
-  exact Minimality.T24.OSpec.resW_dispatch_final hH hO hr
+  exact Minimality.T24.isRupert_offOB1 F hO
 
 end Minimality.T24.ChamberAssembly

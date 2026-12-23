@@ -79,7 +79,7 @@ theorem Q_pos_T0 {a b c d e f l j k μ Δ y : ℝ}
       linarith [mul_nonneg hj hc.le]
     have h2 : (l + (j - k)) * c ≤ (l + (j - k)) * (y * (b + c - (1 - a))) := by
       linarith only [mul_nonneg (neg_nonneg.2 hQ) (sub_nonneg.2 hyC.le)]
-    nlinarith
+    nlinarith only [ha1, hTR, h1, h2, hl]
   refine ⟨hkμ, hQ, hT, ?_⟩
   have : 0 < (l + (j - k)) * y * (b + c - (1 - a)) := by positivity
   linarith
@@ -120,7 +120,7 @@ theorem A0_nonneg {a b c l p r w : ℝ} (hl : 0 < l) (hp : 0 < p) (hr1 : r ≤ 1
     (h8 : 0 ≤ (1 - r) * (a * l - b - (c - 1)) - p * (w - l) * (c - 1)) :
     0 ≤ a * l - b - (c - 1) := by
   by_contra hneg; push Not at hneg
-  have hC0 : 0 < c - 1 := by nlinarith
+  have hC0 : 0 < c - 1 := by nlinarith only [hT0, hneg, hl]
   linarith [mul_nonneg (sub_nonneg.2 hr1) (neg_nonneg.2 hneg.le),
     mul_pos (mul_pos hp (sub_pos.2 hwl)) hC0]
 
@@ -176,10 +176,10 @@ theorem theta_pos {L S s t n u y C4 c μ : ℝ} (hL : 0 < L) (hs : 0 < s) (ht : 
   have h1 : c ≤ y * C4 := by
     have : (1 + μ) * c ≤ (1 + μ) * (y * C4) := by linarith [mul_le_mul_of_nonneg_right hh hC4.le]
     exact le_of_mul_le_mul_left this (by linarith)
-  have hSL : L ≤ S := by nlinarith
+  have hSL : L ≤ S := by nlinarith only [h13, hL, h1]
   have h2 : s * L ≤ s * S := mul_le_mul_of_nonneg_left hSL hs.le
   have h3 : t * n < L := by linarith [mul_lt_mul_of_pos_right ht1 hn0]
-  nlinarith
+  nlinarith only [h10, h2, h3, hL, hsu]
 
 /-- A148 (16) cleared, from (10), (12), (13) and `t e < 1`. -/
 private theorem elim16 {s t n u Q f L S y C4 C5 μ θ e : ℝ}
@@ -232,7 +232,7 @@ theorem scaled_21 {M0 μ D V z Q J L l h v : ℝ} (hzD : z = D + Q) (hL : L = Q 
     (hM : μ < M0) (hμ : 0 ≤ μ) (hhl : h ≤ l * μ)
     (h16 : (1 + μ) * (z - Q * v) * (l * M0 - h) < (M0 - μ) * D * V) :
     l * (1 + μ) < D - J := by
-  have hz0 : 0 < z := by nlinarith
+  have hz0 : 0 < z := by nlinarith only [hQ, hzQ, hv]
   have key : D * V ≤ (D - J) * (z - Q * v) := by
     have : (D - J) * (z - Q * v) - D * V = J * z * (v - 1) := by
       subst hV hL; rw [hzD]; ring
@@ -244,7 +244,7 @@ theorem scaled_21 {M0 μ D V z Q J L l h v : ℝ} (hzD : z = D + Q) (hL : L = Q 
     have : (z - Q * v) * ((1 + μ) * (l * M0 - h)) < (z - Q * v) * ((M0 - μ) * (D - J)) := by
       linarith
     exact lt_of_mul_lt_mul_left this hzQ.le
-  have h4 : (1 + μ) * (l * (M0 - μ)) ≤ (1 + μ) * (l * M0 - h) := by nlinarith
+  have h4 : (1 + μ) * (l * (M0 - μ)) ≤ (1 + μ) * (l * M0 - h) := by nlinarith only [hhl, hμ]
   have : (M0 - μ) * (l * (1 + μ)) < (M0 - μ) * (D - J) := by linarith
   exact lt_of_mul_lt_mul_left this hM0.le
 
@@ -281,8 +281,8 @@ theorem gram_pos_el {l i j k Y e β f E B R Δ μ det : ℝ} (hf : 0 < f) (hE : 
         - (E + l * B + (j - k)) ^ 2 := by
     by_contra hh; push Not at hh
     have h1 := mul_nonpos_of_nonpos_of_nonneg hh hΔ0.le
-    linarith [mul_pos (by linarith : (0:ℝ) < 1 + l) hdet0,
-      mul_nonneg (sq_nonneg Δ) (sq_nonneg (E - B - μ))]
+    linarith only [mul_pos (by linarith : (0:ℝ) < 1 + l) hdet0,
+      mul_nonneg (sq_nonneg Δ) (sq_nonneg (E - B - μ)), hl, hg, h1, hdet0]
   refine ⟨hpos, ?_⟩
   subst hE hB hR
   have := mul_pos (pow_pos hf 2) hpos
@@ -302,7 +302,7 @@ private theorem scale15 {e β u f E B v l h μ s t : ℝ} (hf : 0 < f) (hE : e =
   have : f ^ 2 * ((1 + l) * (((E + l * B + h) - (l + h) * v) * (1 + μ)))
       ≤ f ^ 2 * (t * f * ((((E + l * B + h) - (1 + l) * v) * (((E - B) - μ) * (E - l * (1 - B))))
         + (((E + l * B + h) - (l + h) * v) * (1 + μ)) * (E + l * B + h))) := by
-    linarith [hh]
+    linarith only [hh]
   exact le_of_mul_le_mul_left this (by positivity)
 
 set_option maxHeartbeats 1000000 in
@@ -438,13 +438,14 @@ theorem scaled_premises {l i j k Y a b c d e f p q r s t w u y μ Δ det E B v R
   have h12 := S12 (n := e + l * (1 - d) + f * (j - k)) (by linarith) hJ.le hLQJ hAd hSdef hnf hnum
     h9 hT' (by positivity)
   have h13 := S13 (Q := l + (j - k)) (J := 1 - (j - k)) hLQJ rfl hAd hSdef hT'
-  have hcμ : c * (1 + μ) ≤ b + c - (1 - a) := by linarith [hcap4']
-  have hy1 := theta_pos (L := 1 + l) (by linarith) hs ht ht1 hn0 hnL hu h10 h13 hcμ hμ0 hC4 hy0
+  have hcμ : c * (1 + μ) ≤ b + c - (1 - a) := by linarith only [hcap4']
+  have hy1 := theta_pos (L := 1 + l) (by linarith only [hl, ht, ht1]) hs ht ht1 hn0 hnL hu h10 h13 hcμ hμ0 hC4 hy0
   have h13' : (1 + l) * ((1 + μ) - (1 - y * (1 + μ)) * (b + c - (1 - a))) ≤ (1 + μ) * S := by
-    linarith [mul_le_mul_of_nonneg_left h13 (by linarith : (0:ℝ) ≤ 1 + μ),
-      mul_le_mul_of_nonneg_left hcμ (by linarith : (0:ℝ) ≤ 1 + l)]
+    linarith only [mul_le_mul_of_nonneg_left h13 (by linarith : (0:ℝ) ≤ 1 + μ),
+      mul_le_mul_of_nonneg_left hcμ (by linarith : (0:ℝ) ≤ 1 + l), hk, ht, ht1, hkμ, h13, hcμ,
+      hl]
   have hte : t * e < 1 := by linarith [mul_pos hs hb]
-  obtain ⟨b1, h16⟩ := elim16 (L := 1 + l) (by linarith) hs ht hu hte hy0 hy hC5 hμ0 (by linarith) rfl
+  obtain ⟨b1, h16⟩ := elim16 (L := 1 + l) (by linarith only [hl, ht, ht1, hy1]) hs ht hu hte hy0 hy hC5 hμ0 (by linarith only [hl, ht, ht1, hy1]) rfl
     hnf hnu hf0 h10 h12 h13'
   have h16s := scale16 hf0 hE hB hv h16
   have hV : f * ((E + l * B + (j - k)) - (1 + l) * v) =
@@ -458,42 +459,42 @@ theorem scaled_premises {l i j k Y a b c d e f p q r s t w u y μ Δ det E B v R
       linear_combination (-(1 + μ)) * hy
     rw [this, hE, hB]; ring
   have hv1 : 1 ≤ v := by
-    by_contra hh; push Not at hh; linarith [mul_lt_mul_of_pos_left hh hf0]
+    by_contra hh; push Not at hh; linarith only [mul_lt_mul_of_pos_left hh hf0, hv, hfu, hh, hf0]
   have hVp : 0 < (E + l * B + (j - k)) - (1 + l) * v := by
-    have : 0 < f * ((E + l * B + (j - k)) - (1 + l) * v) := by rw [hV]; linarith
+    have : 0 < f * ((E + l * B + (j - k)) - (1 + l) * v) := by rw [hV]; linarith only [hnLu]
     exact pos_of_mul_pos_right this hf0.le
   have hDp : 1 - (j - k) < E - l * (1 - B) := by
     have : 0 < f * ((E - l * (1 - B)) - (1 - (j - k))) := by
-      rw [hD]; linarith [mul_le_mul_of_nonneg_left hfu (by linarith : (0:ℝ) ≤ 1 + l)]
+      rw [hD]; linarith only [mul_le_mul_of_nonneg_left hfu (by linarith : (0:ℝ) ≤ 1 + l), hl, ht, ht1, hnLu, hfu]
     have := pos_of_mul_pos_right this hf0.le
-    linarith
+    linarith only [this]
   have hzQ : 0 < (E + l * B + (j - k)) - (l + (j - k)) * v := by
     have : 0 < f * ((E + l * B + (j - k)) - (l + (j - k)) * v) := by rw [hV']; exact hnu
     exact pos_of_mul_pos_right this hf0.le
   have hMp : μ < E - B := by
     have : 0 < f * ((E - B) - μ) := by
-      rw [hMμ]; exact mul_pos hC5 (by linarith)
+      rw [hMμ]; exact mul_pos hC5 (by linarith only [hy1])
     have := pos_of_mul_pos_right this hf0.le
-    linarith
+    linarith only [this]
   have hlμ : j - k ≤ l * μ := by
     have : Δ * μ ≤ l * μ := mul_le_mul_of_nonneg_right hΔl hμ0
-    linarith [mul_nonneg hl.le hk]
+    linarith only [mul_nonneg hl.le hk, hk, hμ, this, hl]
   have h21 := scaled_21 (M0 := E - B) (D := E - l * (1 - B)) (Q := l + (j - k))
     (J := 1 - (j - k)) (L := 1 + l) (l := l) (h := j - k) (z := E + l * B + (j - k))
     (V := (E + l * B + (j - k)) - (1 + l) * v) (v := v) (by ring) (by ring) rfl hv1 hJ hQ hzQ hMp
     hμ0 hlμ h16s
   have hB0 : 0 < B := by
-    have : 0 < f * B := by rw [← hB]; linarith
+    have : 0 < f * B := by rw [← hB]; linarith only [hd1]
     exact pos_of_mul_pos_right this hf0.le
   have hB1 : B ≤ 1 := by
-    by_contra hh; push Not at hh; linarith [mul_lt_mul_of_pos_left hh hf0]
-  have hs' : s = 1 - t * u := by linarith
+    by_contra hh; push Not at hh; linarith only [mul_lt_mul_of_pos_left hh hf0, hfd, hB, hh, hf0]
+  have hs' : s = 1 - t * u := by linarith only [hu]
   have b1s := scale15 (h := j - k) hf0 hE hB hv hs' b1
   have hu1 : u < 1 := by
     by_contra hh; push Not at hh
     have := mul_le_mul_of_nonneg_left hh ht.le
-    linarith
-  have hτ : 0 ≤ 1 - f * v := by rw [← hv]; linarith
+    linarith only [hst, hu, this]
+  have hτ : 0 ≤ 1 - f * v := by rw [← hv]; linarith only [hu1]
   have hRf : R = f ^ 2 * (E ^ 2 + l * B ^ 2 - i * (E - B) ^ 2 + 2 * j * B - 2 * k * E + Y) := by rw [hR, hE, hB]; ring
   have hnz : e + l * (1 - d) + f * (j - k) = f * (E + l * B + (j - k)) := by rw [hE, hB]; ring
   have hi' : (1 + t * (1 - f * v)) * f * (E ^ 2 + l * B ^ 2 - i * (E - B) ^ 2 + 2 * j * B - 2 * k * E + Y) ≤ (E + l * B + (j - k)) := by
@@ -504,13 +505,13 @@ theorem scaled_premises {l i j k Y a b c d e f p q r s t w u y μ Δ det E B v R
     exact le_of_mul_le_mul_left this hf0
   have hR0p : 0 < (E ^ 2 + l * B ^ 2 - i * (E - B) ^ 2 + 2 * j * B - 2 * k * E + Y) := by
     by_contra hh; push Not at hh
-    have := mul_nonpos_of_nonneg_of_nonpos (by linarith : (0:ℝ) ≤ 1 + l) hh
-    linarith [sq_nonneg (E + l * B + (j - k)), hG0]
+    have := mul_nonpos_of_nonneg_of_nonpos (by linarith only [hl, ht, ht1] : (0:ℝ) ≤ 1 + l) hh
+    linarith only [sq_nonneg (E + l * B + (j - k)), hG0, this]
   have hz0 : 0 < (E + l * B + (j - k)) := by
-    have := mul_pos hQ (by linarith : (0:ℝ) < v)
-    linarith
-  have hD0 : 0 < E - l * (1 - B) := by linarith
-  have hP1 : 0 < ((E + l * B + (j - k)) - (l + (j - k)) * v) * (1 + μ) := mul_pos hzQ (by linarith)
+    have := mul_pos hQ (by linarith only [ht, ht1, hv1] : (0:ℝ) < v)
+    linarith only [hl, ht, ht1, hQ, hlμ, h21]
+  have hD0 : 0 < E - l * (1 - B) := by linarith only [hl, ht, ht1, hlμ, h21]
+  have hP1 : 0 < ((E + l * B + (j - k)) - (l + (j - k)) * v) * (1 + μ) := mul_pos hzQ (by linarith only [hk, ht, ht1, hkμ])
   have hW0 : 0 < ((E + l * B + (j - k)) - (1 + l) * v) * (((E - B) - μ) * (E - l * (1 - B))) + (((E + l * B + (j - k)) - (l + (j - k)) * v) * (1 + μ)) * (E + l * B + (j - k)) := by
     have := mul_pos hVp (mul_pos (sub_pos.2 hMp) hD0)
     have := mul_pos hP1 hz0
@@ -519,8 +520,8 @@ theorem scaled_premises {l i j k Y a b c d e f p q r s t w u y μ Δ det E B v R
     (L := 1 + l) (Q := l + (j - k)) (J := 1 - (j - k)) (D := (E - l * (1 - B))) (M0 := (E - B)) (μ := μ)
     (V := ((E + l * B + (j - k)) - (1 + l) * v)) (P1 := ((E + l * B + (j - k)) - (l + (j - k)) * v) * (1 + μ))
     (W := ((E + l * B + (j - k)) - (1 + l) * v) * (((E - B) - μ) * (E - l * (1 - B))) + (((E + l * B + (j - k)) - (l + (j - k)) * v) * (1 + μ)) * (E + l * B + (j - k)))
-    (c0 := c0) hf0 hτ (by ring) rfl rfl rfl rfl (by linarith [b1s]) hi' hR0p hW0 hVp hP1
-    (sub_pos.2 hMp) hD0.le hμ0 hc0f (by linarith)
+    (c0 := c0) hf0 hτ (by ring) rfl rfl rfl rfl (by linarith only [b1s]) hi' hR0p hW0 hVp hP1
+    (sub_pos.2 hMp) hD0.le hμ0 hc0f (by linarith only [hl, ht, ht1])
   exact ⟨hB0, hB1, hMp, hv1, hVp, hJ, hDp, hzQ, hG0, hQ, hkμ, h21, h19⟩
 
 end Minimality.LeafB.SingleJK
