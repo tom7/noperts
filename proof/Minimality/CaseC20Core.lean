@@ -20,6 +20,9 @@ versions in `CaseC20Leaves` are one-line corollaries.  (Moved out of `CaseC20Sp`
 -/
 
 
+-- The unused-variable linter alone takes 16 s of CPU on the large case trees below.
+set_option linter.unusedVariables false
+
 namespace Minimality.CaseC20
 open Finset Filter Minimality.CaseC09 Minimality.CaseC18
 open scoped RealInnerProductSpace Topology

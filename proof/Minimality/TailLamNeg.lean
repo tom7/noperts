@@ -5,6 +5,8 @@ public import Minimality.TailFlipFacet
 @[expose] public section
 
 set_option linter.unusedSimpArgs false
+-- The unused-variable linter alone takes 20 s of CPU on the case trees below.
+set_option linter.unusedVariables false
 
 namespace Minimality.TailLamNeg
 

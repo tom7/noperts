@@ -122,7 +122,8 @@ theorem tie_core {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → ℝ)
     rw [hμdef, mul_sum]
     refine sum_le_sum fun j hj => ?_
     have : η * κ ≤ ζ j * M j := mul_le_mul (hζ j hj) (hM j hj) hκ.le (hη.le.trans (hζ j hj))
-    nlinarith [hl j hj]
+    have h := mul_le_mul_of_nonneg_left this (hl j hj)
+    linarith only [h]
   have hA : η * κ * μ ≤ δ * K * ν := by
     have e3 : -M3 ≤ K := (neg_le_abs M3).trans hM3
     have eb : -Mb ≤ K := (neg_le_abs Mb).trans hMb
@@ -142,7 +143,7 @@ theorem tie_core {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → ℝ)
     have h1 : l j * ζ j * (P j + L * δ) ≥ 0 := mul_nonneg (mul_nonneg (hl j hj) hz) (by linarith [hP j hj])
     have h2 : l j * (L * δ) * ζ j ≤ l j * (L * δ) * Z :=
       mul_le_mul_of_nonneg_left (hζZ j hj) (mul_nonneg (hl j hj) (mul_nonneg hL hδ.le))
-    nlinarith
+    linarith only [h1, h2]
   have hB : κ3 * P3 + κ2 * Pb ≤ L * Z * μ := by
     have : δ * (κ3 * P3 + κ2 * Pb) ≤ δ * (L * Z * μ) := by
       have e : δ * (κ3 * P3 + κ2 * Pb) = -(∑ j ∈ J, l j * ζ j * P j) := by linarith
@@ -163,7 +164,7 @@ theorem tie_core {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → ℝ)
   -- (D) `π3 = O(δ ν)`
   have hD : π3 * c3 ≤ (K + L * Z) * μ + L * δ * ν := by
     have : π3 * P3 ≤ π3 * (-c3) := mul_le_mul_of_nonneg_left hP3 h3
-    nlinarith
+    linarith only [this, hB, hC]
   set Q := ((K + L * Z) * K / (η * κ) + L) / c3 with hQ
   have hπ3 : π3 ≤ δ * ν * Q := by
     have hKL : 0 ≤ K + L * Z := by positivity
@@ -225,7 +226,7 @@ theorem tie_core {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → ℝ)
           gcongr
       _ = δ * ν * S := by rw [hS]; field_simp
   have hν : ν = 0 := by
-    have : ν * (1 - δ * S) ≤ 0 := by nlinarith
+    have : ν * (1 - δ * S) ≤ 0 := by linarith only [hνS]
     have hpos : 0 < 1 - δ * S := by rw [hS, hQ]; linarith
     exact le_antisymm (nonpos_of_mul_nonpos_left (by linarith) hpos) hν0
   have hμ' : μ = 0 := le_antisymm (hμ.trans (by rw [hν]; simp)) hμ0

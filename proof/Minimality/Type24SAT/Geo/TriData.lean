@@ -11,8 +11,8 @@ open Minimality.H29.SAT
 
 namespace Minimality.H24.SAT
 
-/-- A route for each used triple of edges. -/
-def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
+/-- Part 0 of `triRoutes`. -/
+def triRoutes0 : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 1, 2), (Rt.fac 0 0 1 2 2)),
   ((0, 1, 3), (Rt.fac 0 0 1 3 2)),
   ((0, 1, 4), (Rt.fac 0 0 1 4 2)),
@@ -37,7 +37,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 2, 5), (Rt.fac 1 0 5 2 1)),
   ((0, 2, 6), (Rt.fac 0 0 6 2 1)),
   ((0, 2, 7), Rt.zc),
-  ((0, 2, 8), (Rt.b4 3 0 3 4 1 (-1))),
+  ((0, 2, 8), (Rt.b4 3 0 3 4 1 (-1)))]
+
+/-- Part 1 of `triRoutes`. -/
+def triRoutes1 : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 2, 9), (Rt.b4 3 0 3 5 1 (-1))),
   ((0, 2, 10), (Rt.fac 1 0 10 2 1)),
   ((0, 2, 11), (Rt.b4 0 0 1 2 3 (-1))),
@@ -62,7 +65,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 3, 13), (Rt.at (V.lv 0 1 4 2 5) 1)),
   ((0, 3, 14), (Rt.at (V.lv 0 1 4 2 6) 1)),
   ((0, 3, 15), (Rt.fac 3 3 15 0 0)),
-  ((0, 3, 16), (Rt.fac 3 3 16 0 0)),
+  ((0, 3, 16), (Rt.fac 3 3 16 0 0))]
+
+/-- Part 2 of `triRoutes`. -/
+def triRoutes2 : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 3, 17), (Rt.at (V.lv 0 1 4 3 6) 1)),
   ((0, 3, 18), (Rt.fac 3 3 18 0 0)),
   ((0, 3, 19), (Rt.fac 4 3 19 0 0)),
@@ -87,7 +93,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 5, 7), (Rt.fac 1 0 5 7 2)),
   ((0, 5, 8), (Rt.fac 1 0 5 8 2)),
   ((0, 5, 9), (Rt.fac 1 0 5 9 2)),
-  ((0, 5, 10), Rt.zc),
+  ((0, 5, 10), Rt.zc)]
+
+/-- Part 3 of `triRoutes`. -/
+def triRoutes3 : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 5, 11), (Rt.fac 1 0 5 11 2)),
   ((0, 5, 12), (Rt.fac 1 0 5 12 2)),
   ((0, 5, 13), (Rt.fac 1 0 5 13 2)),
@@ -112,7 +121,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 6, 18), (Rt.fac 0 0 6 18 2)),
   ((0, 6, 19), (Rt.fac 0 0 6 19 2)),
   ((0, 6, 20), (Rt.fac 0 0 6 20 2)),
-  ((0, 7, 8), (Rt.b4 3 0 3 4 1 (-1))),
+  ((0, 7, 8), (Rt.b4 3 0 3 4 1 (-1)))]
+
+/-- Part 4 of `triRoutes`. -/
+def triRoutes4 : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 7, 9), (Rt.b4 3 0 3 5 1 (-1))),
   ((0, 7, 10), (Rt.fac 1 0 10 7 1)),
   ((0, 7, 11), (Rt.b4 0 0 1 2 3 (-1))),
@@ -137,7 +149,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 8, 18), (Rt.b4 3 0 4 5 1 (-1))),
   ((0, 8, 19), (Rt.b4 1 0 1 6 4 1)),
   ((0, 8, 20), (Rt.at (V.lv 0 1 4 5 6) 1)),
-  ((0, 9, 10), (Rt.fac 1 0 10 9 1)),
+  ((0, 9, 10), (Rt.fac 1 0 10 9 1))]
+
+/-- Part 5 of `triRoutes`. -/
+def triRoutes5 : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 9, 11), (Rt.at (V.lv 0 1 5 2 3) 1)),
   ((0, 9, 12), (Rt.at (V.lv 0 1 5 2 4) 1)),
   ((0, 9, 13), (Rt.b4 0 0 1 2 5 (-1))),
@@ -162,7 +177,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 11, 13), (Rt.fac 6 11 13 0 0)),
   ((0, 11, 14), (Rt.fac 7 11 14 0 0)),
   ((0, 11, 15), (Rt.at (V.lv 2 3 4 0 1) 1)),
-  ((0, 11, 16), (Rt.fac 6 11 16 0 0)),
+  ((0, 11, 16), (Rt.fac 6 11 16 0 0))]
+
+/-- Part 6 of `triRoutes`. -/
+def triRoutes6 : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 11, 17), (Rt.fac 7 11 17 0 0)),
   ((0, 11, 18), (Rt.at (V.mv 0 11 18) 1)),
   ((0, 11, 19), (Rt.at (V.mv 0 11 19) 1)),
@@ -187,7 +205,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 14, 17), (Rt.fac 7 14 17 0 0)),
   ((0, 14, 18), (Rt.at (V.mv 0 14 18) 1)),
   ((0, 14, 19), (Rt.at (V.lv 2 4 6 0 1) 1)),
-  ((0, 14, 20), (Rt.at (V.lv 2 5 6 0 1) 1)),
+  ((0, 14, 20), (Rt.at (V.lv 2 5 6 0 1) 1))]
+
+/-- Part 7 of `triRoutes`. -/
+def triRoutes7 : List ((Nat × Nat × Nat) × Rt) := [
   ((0, 15, 16), (Rt.fac 3 15 16 0 0)),
   ((0, 15, 17), (Rt.fac 8 15 17 0 0)),
   ((0, 15, 18), (Rt.fac 3 15 18 0 0)),
@@ -212,7 +233,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 2, 9), (Rt.at (V.lv 0 2 3 1 5) 1)),
   ((1, 2, 10), (Rt.at (V.lv 0 2 3 1 6) 1)),
   ((1, 2, 11), Rt.zc),
-  ((1, 2, 12), (Rt.b4 3 0 3 4 2 (-1))),
+  ((1, 2, 12), (Rt.b4 3 0 3 4 2 (-1)))]
+
+/-- Part 8 of `triRoutes`. -/
+def triRoutes8 : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 2, 13), (Rt.fac 2 1 13 2 1)),
   ((1, 2, 14), (Rt.b4 7 2 3 6 0 1)),
   ((1, 2, 15), (Rt.fac 3 2 15 1 0)),
@@ -237,7 +261,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 3, 17), (Rt.at (V.lv 0 2 4 3 6) 1)),
   ((1, 3, 18), (Rt.fac 3 3 18 1 0)),
   ((1, 3, 19), (Rt.fac 4 3 19 1 0)),
-  ((1, 3, 20), (Rt.at (V.lv 0 2 4 5 6) 1)),
+  ((1, 3, 20), (Rt.at (V.lv 0 2 4 5 6) 1))]
+
+/-- Part 9 of `triRoutes`. -/
+def triRoutes9 : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 4, 5), (Rt.fac 2 1 4 5 2)),
   ((1, 4, 6), (Rt.fac 0 1 6 4 1)),
   ((1, 4, 7), (Rt.fac 2 1 4 7 2)),
@@ -262,7 +289,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 5, 11), (Rt.b4 7 2 3 6 0 (-1))),
   ((1, 5, 12), (Rt.b4 4 0 4 6 2 1)),
   ((1, 5, 13), (Rt.fac 2 1 13 5 1)),
-  ((1, 5, 14), Rt.zc),
+  ((1, 5, 14), Rt.zc)]
+
+/-- Part 10 of `triRoutes`. -/
+def triRoutes10 : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 5, 15), (Rt.at (V.lv 0 2 6 3 4) 1)),
   ((1, 5, 16), (Rt.at (V.lv 0 2 6 3 5) 1)),
   ((1, 5, 17), (Rt.b4 7 2 3 6 0 1)),
@@ -287,7 +317,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 7, 9), (Rt.at (V.lv 1 3 5 0 2) 1)),
   ((1, 7, 10), (Rt.at (V.lv 1 3 6 0 2) 1)),
   ((1, 7, 11), (Rt.b4 0 0 1 2 3 (-1))),
-  ((1, 7, 12), (Rt.at (V.lv 0 2 4 1 3) (-1))),
+  ((1, 7, 12), (Rt.at (V.lv 0 2 4 1 3) (-1)))]
+
+/-- Part 11 of `triRoutes`. -/
+def triRoutes11 : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 7, 13), (Rt.fac 2 1 13 7 1)),
   ((1, 7, 14), (Rt.at (V.lv 0 2 6 1 3) (-1))),
   ((1, 7, 15), (Rt.at (V.lv 1 3 4 0 2) 1)),
@@ -312,7 +345,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 9, 11), (Rt.at (V.lv 0 2 3 1 5) (-1))),
   ((1, 9, 12), (Rt.at (V.lv 0 2 4 1 5) (-1))),
   ((1, 9, 13), (Rt.fac 2 1 13 9 1)),
-  ((1, 9, 14), (Rt.at (V.lv 0 2 6 1 5) (-1))),
+  ((1, 9, 14), (Rt.at (V.lv 0 2 6 1 5) (-1)))]
+
+/-- Part 12 of `triRoutes`. -/
+def triRoutes12 : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 9, 15), (Rt.at (V.mv 1 9 15) 1)),
   ((1, 9, 16), (Rt.at (V.lv 1 3 5 0 2) 1)),
   ((1, 9, 17), (Rt.at (V.mv 1 9 17) 1)),
@@ -337,7 +373,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 11, 17), (Rt.fac 7 11 17 1 0)),
   ((1, 11, 18), (Rt.at (V.lv 0 2 3 4 5) 1)),
   ((1, 11, 19), (Rt.at (V.lv 0 2 3 4 6) 1)),
-  ((1, 11, 20), (Rt.at (V.lv 0 2 3 5 6) 1)),
+  ((1, 11, 20), (Rt.at (V.lv 0 2 3 5 6) 1))]
+
+/-- Part 13 of `triRoutes`. -/
+def triRoutes13 : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 12, 13), (Rt.fac 2 1 13 12 1)),
   ((1, 12, 14), (Rt.b4 4 0 4 6 2 (-1))),
   ((1, 12, 15), (Rt.b4 3 0 3 4 2 (-1))),
@@ -362,7 +401,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 15, 16), (Rt.fac 3 15 16 1 0)),
   ((1, 15, 17), (Rt.fac 8 15 17 1 0)),
   ((1, 15, 18), (Rt.fac 3 15 18 1 0)),
-  ((1, 15, 19), (Rt.fac 8 15 19 1 0)),
+  ((1, 15, 19), (Rt.fac 8 15 19 1 0))]
+
+/-- Part 14 of `triRoutes`. -/
+def triRoutes14 : List ((Nat × Nat × Nat) × Rt) := [
   ((1, 15, 20), (Rt.at (V.mv 1 15 20) 1)),
   ((1, 16, 17), (Rt.at (V.lv 3 5 6 0 2) 1)),
   ((1, 16, 18), (Rt.fac 3 16 18 1 0)),
@@ -387,7 +429,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((2, 3, 14), (Rt.fac 3 2 3 14 2)),
   ((2, 3, 15), Rt.zc),
   ((2, 3, 16), (Rt.zq 3)),
-  ((2, 3, 17), (Rt.fac 3 2 3 17 2)),
+  ((2, 3, 17), (Rt.fac 3 2 3 17 2))]
+
+/-- Part 15 of `triRoutes`. -/
+def triRoutes15 : List ((Nat × Nat × Nat) × Rt) := [
   ((2, 3, 18), (Rt.zq 3)),
   ((2, 3, 19), (Rt.fac 3 2 3 19 2)),
   ((2, 3, 20), (Rt.fac 3 2 3 20 2)),
@@ -412,7 +457,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((2, 5, 8), (Rt.at (V.lv 0 3 6 1 4) 1)),
   ((2, 5, 9), (Rt.at (V.lv 0 3 6 1 5) 1)),
   ((2, 5, 10), (Rt.fac 1 5 10 2 0)),
-  ((2, 5, 11), (Rt.b4 7 2 3 6 0 (-1))),
+  ((2, 5, 11), (Rt.b4 7 2 3 6 0 (-1)))]
+
+/-- Part 16 of `triRoutes`. -/
+def triRoutes16 : List ((Nat × Nat × Nat) × Rt) := [
   ((2, 5, 12), (Rt.at (V.lv 0 3 6 2 4) 1)),
   ((2, 5, 13), (Rt.at (V.lv 0 3 6 2 5) 1)),
   ((2, 5, 14), (Rt.b4 7 2 3 6 0 (-1))),
@@ -437,7 +485,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((2, 6, 19), (Rt.at (V.mv 2 6 19) 1)),
   ((2, 6, 20), (Rt.at (V.mv 2 6 20) 1)),
   ((2, 7, 8), (Rt.b4 3 0 3 4 1 (-1))),
-  ((2, 7, 9), (Rt.b4 3 0 3 5 1 (-1))),
+  ((2, 7, 9), (Rt.b4 3 0 3 5 1 (-1)))]
+
+/-- Part 17 of `triRoutes`. -/
+def triRoutes17 : List ((Nat × Nat × Nat) × Rt) := [
   ((2, 7, 10), (Rt.b4 1 0 1 6 3 1)),
   ((2, 7, 11), (Rt.b4 0 0 1 2 3 (-1))),
   ((2, 7, 12), (Rt.at (V.lv 0 1 3 2 4) 1)),
@@ -462,7 +513,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((2, 8, 19), (Rt.at (V.lv 1 4 6 0 3) 1)),
   ((2, 8, 20), (Rt.at (V.mv 2 8 20) 1)),
   ((2, 9, 10), (Rt.at (V.lv 1 5 6 0 3) 1)),
-  ((2, 9, 11), (Rt.at (V.lv 0 2 3 1 5) (-1))),
+  ((2, 9, 11), (Rt.at (V.lv 0 2 3 1 5) (-1)))]
+
+/-- Part 18 of `triRoutes`. -/
+def triRoutes18 : List ((Nat × Nat × Nat) × Rt) := [
   ((2, 9, 12), (Rt.at (V.mv 2 9 12) 1)),
   ((2, 9, 13), (Rt.at (V.lv 1 2 5 0 3) 1)),
   ((2, 9, 14), (Rt.at (V.mv 2 9 14) 1)),
@@ -487,7 +541,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((2, 11, 14), (Rt.fac 7 11 14 2 0)),
   ((2, 11, 15), (Rt.fac 3 2 15 11 1)),
   ((2, 11, 16), (Rt.fac 3 2 16 11 1)),
-  ((2, 11, 17), (Rt.fac 7 11 17 2 0)),
+  ((2, 11, 17), (Rt.fac 7 11 17 2 0))]
+
+/-- Part 19 of `triRoutes`. -/
+def triRoutes19 : List ((Nat × Nat × Nat) × Rt) := [
   ((2, 11, 18), (Rt.fac 3 2 18 11 1)),
   ((2, 11, 19), (Rt.at (V.lv 0 2 3 4 6) 1)),
   ((2, 11, 20), (Rt.at (V.lv 0 2 3 5 6) 1)),
@@ -512,7 +569,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((2, 14, 18), (Rt.fac 3 2 18 14 1)),
   ((2, 14, 19), (Rt.at (V.lv 2 4 6 0 3) 1)),
   ((2, 14, 20), (Rt.at (V.lv 2 5 6 0 3) 1)),
-  ((2, 15, 16), (Rt.zq 3)),
+  ((2, 15, 16), (Rt.zq 3))]
+
+/-- Part 20 of `triRoutes`. -/
+def triRoutes20 : List ((Nat × Nat × Nat) × Rt) := [
   ((2, 15, 17), (Rt.fac 3 2 15 17 2)),
   ((2, 15, 18), (Rt.zq 3)),
   ((2, 15, 19), (Rt.fac 3 2 15 19 2)),
@@ -537,7 +597,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((3, 4, 12), (Rt.fac 3 3 4 12 2)),
   ((3, 4, 13), (Rt.fac 2 4 13 3 0)),
   ((3, 4, 14), (Rt.fac 3 3 4 14 2)),
-  ((3, 4, 15), (Rt.zq 3)),
+  ((3, 4, 15), (Rt.zq 3))]
+
+/-- Part 21 of `triRoutes`. -/
+def triRoutes21 : List ((Nat × Nat × Nat) × Rt) := [
   ((3, 4, 16), (Rt.zq 3)),
   ((3, 4, 17), (Rt.fac 3 3 4 17 2)),
   ((3, 4, 18), Rt.zc),
@@ -562,7 +625,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((3, 6, 8), (Rt.b4 0 0 1 2 4 (-1))),
   ((3, 6, 9), (Rt.at (V.lv 1 2 5 0 4) 1)),
   ((3, 6, 10), (Rt.fac 5 6 10 3 0)),
-  ((3, 6, 11), (Rt.at (V.lv 1 2 3 0 4) 1)),
+  ((3, 6, 11), (Rt.at (V.lv 1 2 3 0 4) 1))]
+
+/-- Part 22 of `triRoutes`. -/
+def triRoutes22 : List ((Nat × Nat × Nat) × Rt) := [
   ((3, 6, 12), (Rt.b4 0 0 1 2 4 (-1))),
   ((3, 6, 13), (Rt.at (V.lv 1 2 5 0 4) 1)),
   ((3, 6, 14), (Rt.fac 5 6 14 3 0)),
@@ -587,7 +653,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((3, 7, 20), (Rt.at (V.mv 3 7 20) 1)),
   ((3, 8, 9), (Rt.b4 3 0 4 5 1 (-1))),
   ((3, 8, 10), (Rt.b4 1 0 1 6 4 1)),
-  ((3, 8, 11), (Rt.at (V.lv 0 1 4 2 3) 1)),
+  ((3, 8, 11), (Rt.at (V.lv 0 1 4 2 3) 1))]
+
+/-- Part 23 of `triRoutes`. -/
+def triRoutes23 : List ((Nat × Nat × Nat) × Rt) := [
   ((3, 8, 12), (Rt.b4 0 0 1 2 4 (-1))),
   ((3, 8, 13), (Rt.at (V.lv 0 1 4 2 5) 1)),
   ((3, 8, 14), (Rt.at (V.lv 0 1 4 2 6) 1)),
@@ -612,7 +681,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((3, 10, 12), (Rt.at (V.lv 0 2 4 1 6) (-1))),
   ((3, 10, 13), (Rt.at (V.mv 3 10 13) 1)),
   ((3, 10, 14), (Rt.fac 5 10 14 3 0)),
-  ((3, 10, 15), (Rt.fac 3 3 15 10 1)),
+  ((3, 10, 15), (Rt.fac 3 3 15 10 1))]
+
+/-- Part 24 of `triRoutes`. -/
+def triRoutes24 : List ((Nat × Nat × Nat) × Rt) := [
   ((3, 10, 16), (Rt.fac 3 3 16 10 1)),
   ((3, 10, 17), (Rt.at (V.lv 1 3 6 0 4) 1)),
   ((3, 10, 18), (Rt.fac 3 3 18 10 1)),
@@ -637,7 +709,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((3, 12, 20), (Rt.at (V.lv 0 2 4 5 6) 1)),
   ((3, 13, 14), (Rt.at (V.lv 2 5 6 0 4) 1)),
   ((3, 13, 15), (Rt.fac 3 3 15 13 1)),
-  ((3, 13, 16), (Rt.fac 3 3 16 13 1)),
+  ((3, 13, 16), (Rt.fac 3 3 16 13 1))]
+
+/-- Part 25 of `triRoutes`. -/
+def triRoutes25 : List ((Nat × Nat × Nat) × Rt) := [
   ((3, 13, 17), (Rt.at (V.mv 3 13 17) 1)),
   ((3, 13, 18), (Rt.fac 3 3 18 13 1)),
   ((3, 13, 19), (Rt.fac 4 3 19 13 1)),
@@ -662,7 +737,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((3, 17, 20), (Rt.at (V.lv 3 5 6 0 4) 1)),
   ((3, 18, 19), (Rt.fac 3 3 18 19 2)),
   ((3, 18, 20), (Rt.fac 3 3 18 20 2)),
-  ((3, 19, 20), (Rt.fac 4 3 19 20 2)),
+  ((3, 19, 20), (Rt.fac 4 3 19 20 2))]
+
+/-- Part 26 of `triRoutes`. -/
+def triRoutes26 : List ((Nat × Nat × Nat) × Rt) := [
   ((4, 5, 6), (Rt.at (V.lv 0 5 6 1 2) 1)),
   ((4, 5, 7), (Rt.at (V.lv 0 5 6 1 3) 1)),
   ((4, 5, 8), (Rt.at (V.lv 0 5 6 1 4) 1)),
@@ -687,7 +765,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((4, 6, 13), (Rt.fac 2 4 13 6 1)),
   ((4, 6, 14), (Rt.fac 5 6 14 4 0)),
   ((4, 6, 15), (Rt.fac 3 4 15 6 1)),
-  ((4, 6, 16), (Rt.fac 3 4 16 6 1)),
+  ((4, 6, 16), (Rt.fac 3 4 16 6 1))]
+
+/-- Part 27 of `triRoutes`. -/
+def triRoutes27 : List ((Nat × Nat × Nat) × Rt) := [
   ((4, 6, 17), (Rt.at (V.mv 4 6 17) 1)),
   ((4, 6, 18), (Rt.fac 3 4 18 6 1)),
   ((4, 6, 19), (Rt.at (V.mv 4 6 19) 1)),
@@ -712,7 +793,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((4, 8, 13), (Rt.fac 2 4 13 8 1)),
   ((4, 8, 14), (Rt.at (V.mv 4 8 14) 1)),
   ((4, 8, 15), (Rt.fac 3 4 15 8 1)),
-  ((4, 8, 16), (Rt.fac 3 4 16 8 1)),
+  ((4, 8, 16), (Rt.fac 3 4 16 8 1))]
+
+/-- Part 28 of `triRoutes`. -/
+def triRoutes28 : List ((Nat × Nat × Nat) × Rt) := [
   ((4, 8, 17), (Rt.at (V.mv 4 8 17) 1)),
   ((4, 8, 18), (Rt.fac 3 4 18 8 1)),
   ((4, 8, 19), (Rt.at (V.lv 1 4 6 0 5) 1)),
@@ -737,7 +821,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((4, 10, 17), (Rt.at (V.lv 1 3 6 0 5) 1)),
   ((4, 10, 18), (Rt.fac 3 4 18 10 1)),
   ((4, 10, 19), (Rt.at (V.lv 1 4 6 0 5) 1)),
-  ((4, 10, 20), (Rt.b4 1 0 1 6 5 1)),
+  ((4, 10, 20), (Rt.b4 1 0 1 6 5 1))]
+
+/-- Part 29 of `triRoutes`. -/
+def triRoutes29 : List ((Nat × Nat × Nat) × Rt) := [
   ((4, 11, 12), (Rt.at (V.lv 2 3 4 0 5) 1)),
   ((4, 11, 13), (Rt.fac 2 4 13 11 1)),
   ((4, 11, 14), (Rt.fac 7 11 14 4 0)),
@@ -762,7 +849,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((4, 13, 18), (Rt.fac 2 4 13 18 2)),
   ((4, 13, 19), (Rt.fac 2 4 13 19 2)),
   ((4, 13, 20), (Rt.fac 2 4 13 20 2)),
-  ((4, 14, 15), (Rt.fac 3 4 15 14 1)),
+  ((4, 14, 15), (Rt.fac 3 4 15 14 1))]
+
+/-- Part 30 of `triRoutes`. -/
+def triRoutes30 : List ((Nat × Nat × Nat) × Rt) := [
   ((4, 14, 16), (Rt.fac 3 4 16 14 1)),
   ((4, 14, 17), (Rt.fac 7 14 17 4 0)),
   ((4, 14, 18), (Rt.fac 3 4 18 14 1)),
@@ -787,7 +877,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((5, 6, 8), (Rt.at (V.lv 1 2 4 0 6) 1)),
   ((5, 6, 9), (Rt.at (V.lv 1 2 5 0 6) 1)),
   ((5, 6, 10), (Rt.fac 1 5 10 6 1)),
-  ((5, 6, 11), (Rt.at (V.lv 1 2 3 0 6) 1)),
+  ((5, 6, 11), (Rt.at (V.lv 1 2 3 0 6) 1))]
+
+/-- Part 31 of `triRoutes`. -/
+def triRoutes31 : List ((Nat × Nat × Nat) × Rt) := [
   ((5, 6, 12), (Rt.at (V.lv 1 2 4 0 6) 1)),
   ((5, 6, 13), (Rt.at (V.lv 1 2 5 0 6) 1)),
   ((5, 6, 14), (Rt.fac 5 6 14 5 0)),
@@ -812,7 +905,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((5, 7, 20), (Rt.at (V.lv 0 5 6 1 3) (-1))),
   ((5, 8, 9), (Rt.at (V.lv 1 4 5 0 6) 1)),
   ((5, 8, 10), (Rt.fac 1 5 10 8 1)),
-  ((5, 8, 11), (Rt.at (V.mv 5 8 11) 1)),
+  ((5, 8, 11), (Rt.at (V.mv 5 8 11) 1))]
+
+/-- Part 32 of `triRoutes`. -/
+def triRoutes32 : List ((Nat × Nat × Nat) × Rt) := [
   ((5, 8, 12), (Rt.at (V.lv 1 2 4 0 6) 1)),
   ((5, 8, 13), (Rt.at (V.mv 5 8 13) 1)),
   ((5, 8, 14), (Rt.at (V.lv 0 2 6 1 4) (-1))),
@@ -837,7 +933,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((5, 10, 12), (Rt.fac 1 5 10 12 2)),
   ((5, 10, 13), (Rt.fac 1 5 10 13 2)),
   ((5, 10, 14), (Rt.fac 1 5 10 14 2)),
-  ((5, 10, 15), (Rt.fac 1 5 10 15 2)),
+  ((5, 10, 15), (Rt.fac 1 5 10 15 2))]
+
+/-- Part 33 of `triRoutes`. -/
+def triRoutes33 : List ((Nat × Nat × Nat) × Rt) := [
   ((5, 10, 16), (Rt.fac 1 5 10 16 2)),
   ((5, 10, 17), (Rt.fac 1 5 10 17 2)),
   ((5, 10, 18), (Rt.fac 1 5 10 18 2)),
@@ -862,7 +961,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((5, 12, 20), (Rt.at (V.lv 0 5 6 2 4) (-1))),
   ((5, 13, 14), (Rt.b4 2 0 2 5 6 (-1))),
   ((5, 13, 15), (Rt.at (V.mv 5 13 15) 1)),
-  ((5, 13, 16), (Rt.fac 6 13 16 5 0)),
+  ((5, 13, 16), (Rt.fac 6 13 16 5 0))]
+
+/-- Part 34 of `triRoutes`. -/
+def triRoutes34 : List ((Nat × Nat × Nat) × Rt) := [
   ((5, 13, 17), (Rt.at (V.lv 0 3 6 2 5) (-1))),
   ((5, 13, 18), (Rt.at (V.lv 2 4 5 0 6) 1)),
   ((5, 13, 19), (Rt.fac 4 5 19 13 1)),
@@ -887,7 +989,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((5, 17, 20), (Rt.b4 3 0 3 5 6 (-1))),
   ((5, 18, 19), (Rt.fac 4 5 19 18 1)),
   ((5, 18, 20), (Rt.b4 3 0 4 5 6 (-1))),
-  ((5, 19, 20), (Rt.fac 4 5 19 20 2)),
+  ((5, 19, 20), (Rt.fac 4 5 19 20 2))]
+
+/-- Part 35 of `triRoutes`. -/
+def triRoutes35 : List ((Nat × Nat × Nat) × Rt) := [
   ((6, 7, 8), (Rt.at (V.br 1 2 3 4) (-1))),
   ((6, 7, 9), (Rt.b4 6 2 3 5 1 1)),
   ((6, 7, 10), (Rt.fac 5 6 10 7 1)),
@@ -912,7 +1017,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((6, 8, 17), (Rt.at (V.lv 1 2 4 3 6) 1)),
   ((6, 8, 18), (Rt.at (V.br 1 2 4 5) (-1))),
   ((6, 8, 19), (Rt.b4 5 1 2 6 4 1)),
-  ((6, 8, 20), (Rt.at (V.lv 1 2 4 5 6) 1)),
+  ((6, 8, 20), (Rt.at (V.lv 1 2 4 5 6) 1))]
+
+/-- Part 36 of `triRoutes`. -/
+def triRoutes36 : List ((Nat × Nat × Nat) × Rt) := [
   ((6, 9, 10), (Rt.fac 5 6 10 9 1)),
   ((6, 9, 11), (Rt.b4 6 2 3 5 1 (-1))),
   ((6, 9, 12), (Rt.at (V.br 1 2 4 5) 1)),
@@ -937,7 +1045,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((6, 11, 12), (Rt.at (V.br 1 2 3 4) (-1))),
   ((6, 11, 13), (Rt.fac 6 11 13 6 0)),
   ((6, 11, 14), (Rt.fac 5 6 14 11 1)),
-  ((6, 11, 15), (Rt.at (V.br 1 2 3 4) (-1))),
+  ((6, 11, 15), (Rt.at (V.br 1 2 3 4) (-1)))]
+
+/-- Part 37 of `triRoutes`. -/
+def triRoutes37 : List ((Nat × Nat × Nat) × Rt) := [
   ((6, 11, 16), (Rt.fac 6 11 16 6 0)),
   ((6, 11, 17), (Rt.fac 7 11 17 6 0)),
   ((6, 11, 18), (Rt.at (V.lv 1 2 3 4 5) 1)),
@@ -962,7 +1073,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((6, 14, 16), (Rt.fac 5 6 14 16 2)),
   ((6, 14, 17), (Rt.fac 5 6 14 17 2)),
   ((6, 14, 18), (Rt.fac 5 6 14 18 2)),
-  ((6, 14, 19), (Rt.fac 5 6 14 19 2)),
+  ((6, 14, 19), (Rt.fac 5 6 14 19 2))]
+
+/-- Part 38 of `triRoutes`. -/
+def triRoutes38 : List ((Nat × Nat × Nat) × Rt) := [
   ((6, 14, 20), (Rt.fac 5 6 14 20 2)),
   ((6, 15, 16), (Rt.fac 3 15 16 6 0)),
   ((6, 15, 17), (Rt.fac 8 15 17 6 0)),
@@ -987,7 +1101,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((7, 8, 14), (Rt.at (V.lv 1 3 4 2 6) 1)),
   ((7, 8, 15), Rt.zc),
   ((7, 8, 16), (Rt.b4 3 3 4 5 1 1)),
-  ((7, 8, 17), (Rt.b4 8 3 4 6 1 1)),
+  ((7, 8, 17), (Rt.b4 8 3 4 6 1 1))]
+
+/-- Part 39 of `triRoutes`. -/
+def triRoutes39 : List ((Nat × Nat × Nat) × Rt) := [
   ((7, 8, 18), (Rt.b4 3 3 4 5 1 1)),
   ((7, 8, 19), (Rt.b4 8 3 4 6 1 1)),
   ((7, 8, 20), (Rt.at (V.lv 1 3 4 5 6) 1)),
@@ -1012,7 +1129,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((7, 10, 18), (Rt.at (V.lv 1 3 6 4 5) 1)),
   ((7, 10, 19), (Rt.b4 8 3 4 6 1 1)),
   ((7, 10, 20), (Rt.at (V.br 1 3 5 6) (-1))),
-  ((7, 11, 12), (Rt.at (V.br 1 2 3 4) (-1))),
+  ((7, 11, 12), (Rt.at (V.br 1 2 3 4) (-1)))]
+
+/-- Part 40 of `triRoutes`. -/
+def triRoutes40 : List ((Nat × Nat × Nat) × Rt) := [
   ((7, 11, 13), (Rt.fac 6 11 13 7 0)),
   ((7, 11, 14), (Rt.fac 7 11 14 7 0)),
   ((7, 11, 15), (Rt.at (V.br 1 2 3 4) (-1))),
@@ -1037,7 +1157,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((7, 13, 19), (Rt.at (V.mv 7 13 19) 1)),
   ((7, 13, 20), (Rt.at (V.lv 2 5 6 1 3) 1)),
   ((7, 14, 15), (Rt.at (V.lv 1 3 4 2 6) (-1))),
-  ((7, 14, 16), (Rt.at (V.lv 1 3 5 2 6) (-1))),
+  ((7, 14, 16), (Rt.at (V.lv 1 3 5 2 6) (-1)))]
+
+/-- Part 41 of `triRoutes`. -/
+def triRoutes41 : List ((Nat × Nat × Nat) × Rt) := [
   ((7, 14, 17), (Rt.fac 7 14 17 7 0)),
   ((7, 14, 18), (Rt.at (V.mv 7 14 18) 1)),
   ((7, 14, 19), (Rt.at (V.lv 2 4 6 1 3) 1)),
@@ -1062,7 +1185,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((8, 9, 12), (Rt.at (V.br 1 2 4 5) 1)),
   ((8, 9, 13), (Rt.at (V.br 1 2 4 5) 1)),
   ((8, 9, 14), (Rt.at (V.lv 1 4 5 2 6) 1)),
-  ((8, 9, 15), (Rt.b4 3 3 4 5 1 (-1))),
+  ((8, 9, 15), (Rt.b4 3 3 4 5 1 (-1)))]
+
+/-- Part 42 of `triRoutes`. -/
+def triRoutes42 : List ((Nat × Nat × Nat) × Rt) := [
   ((8, 9, 16), (Rt.b4 3 3 4 5 1 (-1))),
   ((8, 9, 17), (Rt.at (V.lv 1 4 5 3 6) 1)),
   ((8, 9, 18), Rt.zc),
@@ -1087,7 +1213,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((8, 11, 18), (Rt.at (V.lv 1 4 5 2 3) (-1))),
   ((8, 11, 19), (Rt.at (V.lv 1 4 6 2 3) (-1))),
   ((8, 11, 20), (Rt.at (V.mv 8 11 20) 1)),
-  ((8, 12, 13), (Rt.at (V.br 1 2 4 5) (-1))),
+  ((8, 12, 13), (Rt.at (V.br 1 2 4 5) (-1)))]
+
+/-- Part 43 of `triRoutes`. -/
+def triRoutes43 : List ((Nat × Nat × Nat) × Rt) := [
   ((8, 12, 14), (Rt.b4 5 1 2 6 4 1)),
   ((8, 12, 15), (Rt.at (V.br 1 2 3 4) (-1))),
   ((8, 12, 16), (Rt.at (V.lv 1 2 4 3 5) 1)),
@@ -1112,7 +1241,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((8, 15, 17), (Rt.fac 8 15 17 8 0)),
   ((8, 15, 18), (Rt.fac 3 15 18 8 0)),
   ((8, 15, 19), (Rt.fac 8 15 19 8 0)),
-  ((8, 15, 20), (Rt.at (V.lv 1 3 4 5 6) 1)),
+  ((8, 15, 20), (Rt.at (V.lv 1 3 4 5 6) 1))]
+
+/-- Part 44 of `triRoutes`. -/
+def triRoutes44 : List ((Nat × Nat × Nat) × Rt) := [
   ((8, 16, 17), (Rt.at (V.lv 3 5 6 1 4) 1)),
   ((8, 16, 18), (Rt.fac 3 16 18 8 0)),
   ((8, 16, 19), (Rt.at (V.lv 1 4 6 3 5) (-1))),
@@ -1137,7 +1269,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((9, 11, 13), (Rt.fac 6 11 13 9 0)),
   ((9, 11, 14), (Rt.fac 7 11 14 9 0)),
   ((9, 11, 15), (Rt.at (V.lv 2 3 4 1 5) 1)),
-  ((9, 11, 16), (Rt.fac 6 11 16 9 0)),
+  ((9, 11, 16), (Rt.fac 6 11 16 9 0))]
+
+/-- Part 45 of `triRoutes`. -/
+def triRoutes45 : List ((Nat × Nat × Nat) × Rt) := [
   ((9, 11, 17), (Rt.fac 7 11 17 9 0)),
   ((9, 11, 18), (Rt.at (V.lv 1 4 5 2 3) (-1))),
   ((9, 11, 19), (Rt.at (V.mv 9 11 19) 1)),
@@ -1162,7 +1297,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((9, 14, 17), (Rt.fac 7 14 17 9 0)),
   ((9, 14, 18), (Rt.at (V.lv 1 4 5 2 6) (-1))),
   ((9, 14, 19), (Rt.at (V.lv 2 4 6 1 5) 1)),
-  ((9, 14, 20), (Rt.b4 5 1 2 6 5 1)),
+  ((9, 14, 20), (Rt.b4 5 1 2 6 5 1))]
+
+/-- Part 46 of `triRoutes`. -/
+def triRoutes46 : List ((Nat × Nat × Nat) × Rt) := [
   ((9, 15, 16), (Rt.fac 3 15 16 9 0)),
   ((9, 15, 17), (Rt.fac 8 15 17 9 0)),
   ((9, 15, 18), (Rt.fac 3 15 18 9 0)),
@@ -1187,7 +1325,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((10, 11, 18), (Rt.at (V.mv 10 11 18) 1)),
   ((10, 11, 19), (Rt.at (V.lv 1 4 6 2 3) (-1))),
   ((10, 11, 20), (Rt.at (V.lv 1 5 6 2 3) (-1))),
-  ((10, 12, 13), (Rt.at (V.lv 2 4 5 1 6) 1)),
+  ((10, 12, 13), (Rt.at (V.lv 2 4 5 1 6) 1))]
+
+/-- Part 47 of `triRoutes`. -/
+def triRoutes47 : List ((Nat × Nat × Nat) × Rt) := [
   ((10, 12, 14), (Rt.fac 5 10 14 12 1)),
   ((10, 12, 15), (Rt.at (V.lv 2 3 4 1 6) 1)),
   ((10, 12, 16), (Rt.at (V.mv 10 12 16) 1)),
@@ -1212,7 +1353,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((10, 15, 17), (Rt.fac 8 15 17 10 0)),
   ((10, 15, 18), (Rt.fac 3 15 18 10 0)),
   ((10, 15, 19), (Rt.fac 8 15 19 10 0)),
-  ((10, 15, 20), (Rt.at (V.lv 1 5 6 3 4) (-1))),
+  ((10, 15, 20), (Rt.at (V.lv 1 5 6 3 4) (-1)))]
+
+/-- Part 48 of `triRoutes`. -/
+def triRoutes48 : List ((Nat × Nat × Nat) × Rt) := [
   ((10, 16, 17), (Rt.at (V.br 1 3 5 6) (-1))),
   ((10, 16, 18), (Rt.fac 3 16 18 10 0)),
   ((10, 16, 19), (Rt.at (V.lv 1 4 6 3 5) (-1))),
@@ -1237,7 +1381,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((11, 13, 17), (Rt.fac 6 11 13 17 2)),
   ((11, 13, 18), (Rt.fac 6 11 13 18 2)),
   ((11, 13, 19), (Rt.fac 6 11 13 19 2)),
-  ((11, 13, 20), (Rt.fac 6 11 13 20 2)),
+  ((11, 13, 20), (Rt.fac 6 11 13 20 2))]
+
+/-- Part 49 of `triRoutes`. -/
+def triRoutes49 : List ((Nat × Nat × Nat) × Rt) := [
   ((11, 14, 15), (Rt.fac 7 11 14 15 2)),
   ((11, 14, 16), (Rt.fac 6 11 16 14 1)),
   ((11, 14, 17), Rt.zc),
@@ -1262,7 +1409,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((12, 13, 14), (Rt.at (V.br 2 4 5 6) (-1))),
   ((12, 13, 15), (Rt.b4 3 3 4 5 2 (-1))),
   ((12, 13, 16), (Rt.fac 6 13 16 12 0)),
-  ((12, 13, 17), (Rt.at (V.lv 2 4 5 3 6) 1)),
+  ((12, 13, 17), (Rt.at (V.lv 2 4 5 3 6) 1))]
+
+/-- Part 50 of `triRoutes`. -/
+def triRoutes50 : List ((Nat × Nat × Nat) × Rt) := [
   ((12, 13, 18), Rt.zc),
   ((12, 13, 19), (Rt.at (V.br 2 4 5 6) (-1))),
   ((12, 13, 20), (Rt.at (V.br 2 4 5 6) (-1))),
@@ -1287,7 +1437,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((12, 18, 19), (Rt.at (V.br 2 4 5 6) (-1))),
   ((12, 18, 20), (Rt.at (V.br 2 4 5 6) (-1))),
   ((12, 19, 20), (Rt.at (V.br 2 4 5 6) (-1))),
-  ((13, 14, 15), (Rt.at (V.lv 2 5 6 3 4) 1)),
+  ((13, 14, 15), (Rt.at (V.lv 2 5 6 3 4) 1))]
+
+/-- Part 51 of `triRoutes`. -/
+def triRoutes51 : List ((Nat × Nat × Nat) × Rt) := [
   ((13, 14, 16), (Rt.fac 6 13 16 14 1)),
   ((13, 14, 17), (Rt.fac 7 14 17 13 0)),
   ((13, 14, 18), (Rt.at (V.br 2 4 5 6) 1)),
@@ -1312,7 +1465,10 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((14, 15, 17), (Rt.fac 7 14 17 15 1)),
   ((14, 15, 18), (Rt.fac 3 15 18 14 0)),
   ((14, 15, 19), (Rt.fac 8 15 19 14 0)),
-  ((14, 15, 20), (Rt.at (V.lv 2 5 6 3 4) (-1))),
+  ((14, 15, 20), (Rt.at (V.lv 2 5 6 3 4) (-1)))]
+
+/-- Part 52 of `triRoutes`. -/
+def triRoutes52 : List ((Nat × Nat × Nat) × Rt) := [
   ((14, 16, 17), (Rt.fac 7 14 17 16 1)),
   ((14, 16, 18), (Rt.fac 3 16 18 14 0)),
   ((14, 16, 19), (Rt.at (V.lv 2 4 6 3 5) (-1))),
@@ -1337,11 +1493,25 @@ def triRoutes : List ((Nat × Nat × Nat) × Rt) := [
   ((16, 17, 19), (Rt.fac 8 17 19 16 0)),
   ((16, 17, 20), Rt.zc),
   ((16, 18, 19), (Rt.fac 3 16 18 19 2)),
-  ((16, 18, 20), (Rt.fac 3 16 18 20 2)),
+  ((16, 18, 20), (Rt.fac 3 16 18 20 2))]
+
+/-- Part 53 of `triRoutes`. -/
+def triRoutes53 : List ((Nat × Nat × Nat) × Rt) := [
   ((16, 19, 20), (Rt.b4 3 3 4 5 6 (-1))),
   ((17, 18, 19), (Rt.fac 8 17 19 18 1)),
   ((17, 18, 20), (Rt.b4 3 3 4 5 6 (-1))),
   ((17, 19, 20), (Rt.fac 8 17 19 20 2)),
   ((18, 19, 20), Rt.zc)]
+
+/-- A route for each used triple of edges. -/
+def triRoutes : List ((Nat × Nat × Nat) × Rt) :=
+  List.flatten [triRoutes0, triRoutes1, triRoutes2, triRoutes3, triRoutes4, triRoutes5, triRoutes6,
+    triRoutes7, triRoutes8, triRoutes9, triRoutes10, triRoutes11, triRoutes12, triRoutes13,
+    triRoutes14, triRoutes15, triRoutes16, triRoutes17, triRoutes18, triRoutes19, triRoutes20,
+    triRoutes21, triRoutes22, triRoutes23, triRoutes24, triRoutes25, triRoutes26, triRoutes27,
+    triRoutes28, triRoutes29, triRoutes30, triRoutes31, triRoutes32, triRoutes33, triRoutes34,
+    triRoutes35, triRoutes36, triRoutes37, triRoutes38, triRoutes39, triRoutes40, triRoutes41,
+    triRoutes42, triRoutes43, triRoutes44, triRoutes45, triRoutes46, triRoutes47, triRoutes48,
+    triRoutes49, triRoutes50, triRoutes51, triRoutes52, triRoutes53]
 
 end Minimality.H24.SAT

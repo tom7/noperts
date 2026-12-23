@@ -315,19 +315,19 @@ theorem v5_close (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (ht
   have P4 := hP.2.2.2
   have hA : 0 < ⟪x 4 - x 0, x 4 - x 0⟫ := real_inner_self_pos.2 (sub_ne_zero.2 n40)
   have hU : 0 < ⟪x 5 - x 2, x 5 - x 2⟫ := real_inner_self_pos.2 (sub_ne_zero.2 n52)
-  have hW : 0 < d + e + f - 1 := by linarith
-  have hDE : 0 < d + e - 1 := by linarith
+  have hW : 0 < d + e + f - 1 := by linarith only [hd, he, hf]
+  have hDE : 0 < d + e - 1 := by linarith only [hd, he]
   -- facet signs at level 0
   have f0 : ⟪F.N 0, frV5 x d⟫ < 0 := by
     obtain ⟨-, hG, -, -, -⟩ := v5_rel F h6 h1 hx3 0
     rw [hG, F.zero 0 1 (by decide), F.zero 0 2 (by decide)]
     have n := F.neg 0 6 (by decide)
-    nlinarith [mul_pos hf (neg_pos.2 n)]
+    linarith only [mul_pos hf (neg_pos.2 n)]
   have f1 : ⟪F.N 1, frV5 x d⟫ < 0 := by
     obtain ⟨-, hG, -, -, -⟩ := v5_rel F h6 h1 hx3 1
     rw [hG, F.zero 1 1 (by decide), F.zero 1 6 (by decide)]
     have n := F.neg 1 2 (by decide)
-    nlinarith [mul_pos hDE (neg_pos.2 n)]
+    linarith only [mul_pos hDE (neg_pos.2 n)]
   have f2 : ⟪F.N 2, frV5 x d⟫ = 0 := by
     obtain ⟨hD, -, -, -, -⟩ := v5_rel F h6 h1 hx3 2
     rw [hD, F.zero 2 0 (by decide), F.zero 2 2 (by decide), F.zero 2 5 (by decide)]; ring
@@ -335,18 +335,18 @@ theorem v5_close (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (ht
     obtain ⟨hD, -, -, -, -⟩ := v5_rel F h6 h1 hx3 3
     rw [hD, F.zero 3 0 (by decide), F.zero 3 5 (by decide)]
     have n := F.neg 3 2 (by decide)
-    nlinarith [mul_pos (sub_pos.2 hd) (neg_pos.2 n)]
+    linarith only [mul_pos (sub_pos.2 hd) (neg_pos.2 n)]
   have f4 : ⟪F.N 4, frV5 x d⟫ < 0 := by
     obtain ⟨hD, -, -, R6, -⟩ := v5_rel F h6 h1 hx3 4
     rw [F.zero 4 4 (by decide), F.zero 4 6 (by decide)] at R6
     have e52 : F.f 4 (x 5) = F.f 4 (x 2) := by
-      have : lam * (F.f 4 (x 5) - F.f 4 (x 2)) = 0 := by linarith
+      have : lam * (F.f 4 (x 5) - F.f 4 (x 2)) = 0 := by linarith only [R6]
       rcases mul_eq_zero.1 this with h | h
       · exact absurd h hl.ne'
-      · linarith
+      · linarith only [h]
     rw [hD, F.zero 4 0 (by decide), e52]
     have n := F.neg 4 2 (by decide)
-    nlinarith [mul_pos (by linarith : (0 : ℝ) < d) (neg_pos.2 n)]
+    linarith only [mul_pos (by linarith only [hd] : (0 : ℝ) < d) (neg_pos.2 n)]
   have f5 : ⟪F.N 5, frV5 x d⟫ = 0 := by
     obtain ⟨-, hG, -, -, -⟩ := v5_rel F h6 h1 hx3 5
     rw [hG, F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)]; ring
@@ -354,38 +354,38 @@ theorem v5_close (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (ht
     obtain ⟨hD, -, -, -, -⟩ := v5_rel F h6 h1 hx3 6
     rw [hD, F.zero 6 2 (by decide), F.zero 6 5 (by decide)]
     have n := F.neg 6 0 (by decide)
-    nlinarith [mul_pos (by linarith : (0 : ℝ) < d) (neg_pos.2 n)]
+    linarith only [mul_pos (by linarith only [hd] : (0 : ℝ) < d) (neg_pos.2 n)]
   have f7 : 0 < ⟪F.N 7, frV5 x d⟫ := by
     obtain ⟨-, hG, -, -, -⟩ := v5_rel F h6 h1 hx3 7
     rw [hG, F.zero 7 2 (by decide), F.zero 7 6 (by decide)]
     have n := F.neg 7 1 (by decide)
-    nlinarith [mul_pos hW (neg_pos.2 n)]
+    linarith only [mul_pos hW (neg_pos.2 n)]
   have f8 : ⟪F.N 8, frV5 x d⟫ < 0 := by
     obtain ⟨hD, -, -, R6, -⟩ := v5_rel F h6 h1 hx3 8
     rw [F.zero 8 4 (by decide), F.zero 8 6 (by decide)] at R6
     have e52 : F.f 8 (x 5) = F.f 8 (x 2) := by
-      have : lam * (F.f 8 (x 5) - F.f 8 (x 2)) = 0 := by linarith
+      have : lam * (F.f 8 (x 5) - F.f 8 (x 2)) = 0 := by linarith only [R6]
       rcases mul_eq_zero.1 this with h | h
       · exact absurd h hl.ne'
-      · linarith
-    have hf8 := f8_letter F hs (by linarith) hl (by linarith) he hf h6 h1 hx3
+      · linarith only [h]
+    have hf8 := f8_letter F hs (by linarith only [ht]) hl (by linarith only [hd]) he hf h6 h1 hx3
     rw [hD, e52]
-    nlinarith [mul_pos (by linarith : (0 : ℝ) < d) (sub_pos.2 hf8)]
+    linarith only [mul_pos (by linarith only [hd] : (0 : ℝ) < d) (sub_pos.2 hf8)]
   -- facet 126 at level 1
   have f5' : ⟪F.N 5, x 3 - x 0⟫ < 0 := by
     obtain ⟨-, -, h5, R6, R3⟩ := v5_rel F h6 h1 hx3 5
     rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at h5
     rw [F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at R6
-    have e5 : F.f 5 (x 5) = d * F.f 5 (x 0) := by linarith
+    have e5 : F.f 5 (x 5) = d * F.f 5 (x 0) := by linarith only [h5]
     have e4 : F.f 5 (x 4) = lam * d * F.f 5 (x 0) := by linear_combination R6 + lam * e5
     have key : F.f 5 (x 3) - F.f 5 (x 0) = F.f 5 (x 0) * (s * (lam * d - 1) + t * (d - 1)) := by
       linear_combination R3 + s * e4 + t * e5
     rw [← F.hN, key]
     have n := F.neg 5 0 (by decide)
     have hk : 0 < s * (lam * d - 1) + t * (d - 1) := by
-      nlinarith [mul_pos (by linarith : (0 : ℝ) < s) (sub_pos.2 ha),
-        mul_pos (by linarith : (0 : ℝ) < t) (sub_pos.2 hd)]
-    nlinarith [mul_pos hk (neg_pos.2 n)]
+      linarith only [mul_pos (by linarith only [hs] : (0 : ℝ) < s) (sub_pos.2 ha),
+        mul_pos (by linarith only [ht] : (0 : ℝ) < t) (sub_pos.2 hd)]
+    linarith only [mul_pos hk (neg_pos.2 n)]
   -- rim letters
   have hfr : frV5 x d = d • (x 5 - x 0) + (1 - d) • (x 5 - x 2) := rfl
   have e35 : x 3 - x 5 = s • (x 4 - x 0) + (t - 1) • (x 5 - x 0) := by
@@ -399,7 +399,7 @@ theorem v5_close (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (ht
     rw [this, h6, hx3]; module
   have h53 : ⟪x 5, frV5 x d⟫ = ⟪x 3, frV5 x d⟫ := by
     have : ⟪x 3 - x 5, frV5 x d⟫ = 0 := by rw [e35, hfr]; exact v5_I1_abs P1 P2 P4'
-    rw [inner_sub_left] at this; linarith
+    rw [inner_sub_left] at this; linarith only [this]
   have h53' : ⟪x 5, x 3 - x 0⟫ < ⟪x 3, x 3 - x 0⟫ := by
     have e : x 3 - x 0 = (x 5 - x 0) - (x 5 - x 3) := by abel
     have hv : ⟪x 5 - x 3, x 5 - x 0⟫ = 0 := by
@@ -407,30 +407,31 @@ theorem v5_close (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (ht
     have : ⟪x 5 - x 3, x 3 - x 0⟫ < 0 := by
       rw [e, inner_sub_right, hv, zero_sub, neg_neg_iff_pos]
       exact real_inner_self_pos.2 (sub_ne_zero.2 n53)
-    rw [inner_sub_left] at this; linarith
+    rw [inner_sub_left] at this; linarith only [this]
   have h62 : ⟪x 6, frV5 x d⟫ < ⟪x 2, frV5 x d⟫ := by
     have hid : t * (t - 1) * ⟪x 2 - x 6, frV5 x d⟫ =
         d * (s - 1) * (s + t - 1) * ⟪x 4 - x 0, x 4 - x 0⟫ +
           t * (t - 1) * (1 - lam) * (d - 1) * ⟪x 5 - x 2, x 5 - x 2⟫ := by
       rw [e26, hfr]; exact v5_I2_abs P1 P2 P3 P4'
-    have htt : 0 < t * (t - 1) := mul_pos (by linarith) (by linarith)
+    have htt : 0 < t * (t - 1) := mul_pos (by linarith only [ht]) (by linarith only [ht])
     have k1 : 0 < d * (s - 1) * (s + t - 1) * ⟪x 4 - x 0, x 4 - x 0⟫ :=
-      mul_pos (mul_pos (mul_pos (by linarith) (by linarith)) (by linarith)) hA
+      mul_pos (mul_pos (mul_pos (by linarith only [hd]) (by linarith only [hs]))
+        (by linarith only [hs, ht])) hA
     have k2 : 0 ≤ t * (t - 1) * (1 - lam) * (d - 1) * ⟪x 5 - x 2, x 5 - x 2⟫ :=
-      mul_nonneg (mul_nonneg (mul_nonneg htt.le (by linarith)) (by linarith)) hU.le
-    have hpos : 0 < t * (t - 1) * ⟪x 2 - x 6, frV5 x d⟫ := by rw [hid]; linarith
+      mul_nonneg (mul_nonneg (mul_nonneg htt.le (by linarith only [hl1])) (by linarith only [hd])) hU.le
+    have hpos : 0 < t * (t - 1) * ⟪x 2 - x 6, frV5 x d⟫ := by rw [hid]; linarith only [k1, k2]
     have := (pos_iff_pos_of_mul_pos hpos).1 htt
-    rw [inner_sub_left] at this; linarith
+    rw [inner_sub_left] at this; linarith only [this]
   have h36 : ⟪x 3, frV5 x d⟫ < ⟪x 6, frV5 x d⟫ := by
     have hid : ⟪x 6 - x 3, frV5 x d⟫ =
         lam * (lam * d - 1) * ⟪x 5 - x 2, x 5 - x 2⟫ + d * ⟪x 2 - x 6, x 6 - x 3⟫ := by
       rw [e63, e26, hfr]; exact v5_I3_abs P1 P2 P3
-    have h26 : 0 ≤ ⟪x 2 - x 6, x 6 - x 3⟫ := by rw [inner_sub_left]; linarith
+    have h26 : 0 ≤ ⟪x 2 - x 6, x 6 - x 3⟫ := by rw [inner_sub_left]; linarith only [hbr]
     have k1 : 0 < lam * (lam * d - 1) * ⟪x 5 - x 2, x 5 - x 2⟫ :=
       mul_pos (mul_pos hl (sub_pos.2 ha)) hU
     have : 0 < ⟪x 6 - x 3, frV5 x d⟫ := by
-      rw [hid]; nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ d) h26]
-    rw [inner_sub_left] at this; linarith
+      rw [hid]; linarith only [k1, mul_nonneg (by linarith only [hd] : (0 : ℝ) ≤ d) h26]
+    rw [inner_sub_left] at this; linarith only [this]
   exact lexAny_of_v5 F d f0 f1 f2 f3 f4 f5 f5' f6 f7 f8 h53 h53' h36 h62
 
 end Pts

@@ -156,20 +156,26 @@ theorem rel_of {s t : ℝ} (ht : 0 < t)
   have n42 := F.neg 4 2 (by decide)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have : (s + t - 1) * F.f 8 (x 0) = t * F.f 8 (x 5) := by
-      rw [z8_3, z8_4, z8_6] at *; linarith
-    nlinarith
+      rw [z8_3, z8_4, z8_6] at v83; linear_combination v83
+    by_contra h
+    push Not at h
+    linarith only [this, mul_neg_of_pos_of_neg ht n85, mul_nonneg_of_nonpos_of_nonpos h n80.le]
   · rw [z3_0, z3_4, z3_5] at v32
-    nlinarith
+    by_contra h
+    push Not at h
+    linarith only [v32, n32, mul_nonneg_of_nonpos_of_nonpos h n36.le]
   · rw [z4_0, z4_4, z4_6] at v42
-    nlinarith
-  · rw [z8_3, z8_4] at v83; linarith
-  · rw [z6_3, z6_5] at v63; linarith
-  · rw [z8_4, z8_6] at v82; linarith
-  · rw [z6_2, z6_5] at v62; linarith
-  · rw [z2_0, z2_2, z2_5] at v22; linarith
-  · rw [z2_0, z2_5] at v23; linarith
-  · rw [z4_0, z4_4, z4_6] at v43; linarith
-  · rw [z4_0, z4_4, z4_6] at v42; linarith
+    by_contra h
+    push Not at h
+    linarith only [v42, n42, mul_nonneg_of_nonpos_of_nonpos h n45.le]
+  · rw [z8_3, z8_4] at v83; linarith only [v83]
+  · rw [z6_3, z6_5] at v63; linarith only [v63]
+  · rw [z8_4, z8_6] at v82; linarith only [v82]
+  · rw [z6_2, z6_5] at v62; linarith only [v62]
+  · rw [z2_0, z2_2, z2_5] at v22; linarith only [v22]
+  · rw [z2_0, z2_5] at v23; linarith only [v23]
+  · rw [z4_0, z4_4, z4_6] at v43; linarith only [v43]
+  · rw [z4_0, z4_4, z4_6] at v42; linarith only [v42]
 
 
 /-! ### Algebra -/
