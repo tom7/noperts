@@ -194,7 +194,7 @@ theorem k0g2_pqr (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
 
 set_option maxHeartbeats 800000 in
 /-- The linear facts in the frame coordinates `(p, q, r)` of `x 1` (G2). -/
-theorem k0g2_lin (F : S0xFac 9 s0x_S24 x)
+theorem k0g2d_lin2 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
@@ -211,7 +211,10 @@ theorem k0g2_lin (F : S0xFac 9 s0x_S24 x)
       0 < p ∧ 0 < q ∧ 0 < r ∧ r < 1 ∧ r < vmGa x ∧ q < vmBe x ∧ p < vmAl x ∧
       vmGa x * (p - 1) < (vmAl x - 1) * r ∧ q * vmGa x < vmBe x * r ∧
       0 < p + r - 1 - (s - 1) * q ∧
-      (F.f 2 (x 6) < F.f 2 (x 1) ∧ F.f 3 (x 6) < F.f 3 (x 1) ∧ F.f 6 (x 6) < F.f 6 (x 1)) := by
+      (F.f 2 (x 6) < F.f 2 (x 1) ∧ F.f 3 (x 6) < F.f 3 (x 1) ∧ F.f 6 (x 6) < F.f 6 (x 1)) ∧
+      q * ((s + t - 1) * vmBe x + vmGa x - 1) + vmBe x * (1 - p - r) < 0 ∧
+      0 < vmGa x * p - (s + t - 1) * vmBe x * r ∧
+      (t - 1) * p + (s + t - 1) * q + (s + t - 1) * r - (s + t - 1) < 0 := by
   have hm : 0 < s + t - 1 := by linarith
   obtain ⟨hal1, hbe, hal, htb⟩ := k0g2_al2 F hkJ hc hRA hdec ht0 hDK h4 hs1
   have hg := vm_gamma_pos F hc hRA hdec
@@ -308,7 +311,32 @@ theorem k0g2_lin (F : S0xFac 9 s0x_S24 x)
     exact Minimality.T24.K0G2R.k0g2r_g2F6 p q r b g s t (F.f 6 (x 4)) (F.f 6 (x 0)) (F.f 6 (x 6)) (F.f 6 (x 1)) hm hg
       (F.neg 6 4 (by decide)) hp hq hr1 ht1 htb J1 J2 J5
   rw [hal]
-  exact ⟨p, q, r, hdefs, hspan, hf, hp, hq, hr, hr1, hrg, hqb, hpm, Y, Z, C15, f2, f3, f6⟩
+  exact ⟨p, q, r, hdefs, hspan, hf, hp, hq, hr, hr1, hrg, hqb, hpm, Y, Z, C15, ⟨f2, f3, f6⟩, E1, P3, L⟩
+
+
+set_option maxHeartbeats 800000 in
+/-- The linear facts in the frame coordinates `(p, q, r)` of `x 1` (G2). -/
+theorem k0g2_lin (F : S0xFac 9 s0x_S24 x)
+    (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
+    (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
+    (hDK : k0DK x ≤ 0)
+    (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
+    (hB2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
+    (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (h4 : 1 ≤ oblX0 x 4)
+    (ht1 : 1 < t) (hs1 : 1 < s) :
+    ∃ p q r : ℝ, (p = ⟪x 1 - x 4, x 0 - x 4⟫ / vmA x ∧ q = ⟪x 1 - x 4, x 3 - x 4⟫ / vmB x ∧
+        r = ⟪x 1 - x 4, x 6 - x 4⟫ / vmC x) ∧
+      x 1 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4) + r • (x 6 - x 4) ∧
+      (∀ k : Fin 9, F.f k (x 1) - F.f k (x 4) = p * (F.f k (x 0) - F.f k (x 4)) +
+        q * (F.f k (x 3) - F.f k (x 4)) + r * (F.f k (x 6) - F.f k (x 4))) ∧
+      0 < p ∧ 0 < q ∧ 0 < r ∧ r < 1 ∧ r < vmGa x ∧ q < vmBe x ∧ p < vmAl x ∧
+      vmGa x * (p - 1) < (vmAl x - 1) * r ∧ q * vmGa x < vmBe x * r ∧
+      0 < p + r - 1 - (s - 1) * q ∧
+      (F.f 2 (x 6) < F.f 2 (x 1) ∧ F.f 3 (x 6) < F.f 3 (x 1) ∧ F.f 6 (x 6) < F.f 6 (x 1)) := by
+  obtain ⟨p, q, r, hdefs, hspan, hf, hp, hq, hr, hr1, hrg, hqb, hpm, Y, Z, C15, tri, -, -, -⟩ :=
+    k0g2d_lin2 F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1
+  exact ⟨p, q, r, hdefs, hspan, hf, hp, hq, hr, hr1, hrg, hqb, hpm, Y, Z, C15, tri⟩
 
 
 theorem k0g2_h236 (F : S0xFac 9 s0x_S24 x)

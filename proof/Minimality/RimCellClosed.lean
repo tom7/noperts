@@ -218,16 +218,16 @@ theorem det_ne_zero_of_cellAt {k : ℕ} [NeZero k] (hk : 3 ≤ k) (F : S0xFac m 
   exact mul_ne_zero hμ0 hQv.ne'
 
 open Minimality.RimCell in
-/-- **Lemma Q4 on a closed cell (Euclidean, no coplanarity hypothesis).**  A nonempty cell with a
-4-rim, a closure point `g` where some diagonal form is negative (`D1` fails) and a closure point
-`g'` where some diagonal form is positive (`D2` fails): Rupert. -/
-theorem isRupert_of_closedCell_q4 (F : S0xFac m S x) (hx : Function.Injective x)
+/-- The mixed-view step of Lemma Q4 on a closed cell: some view of the open cell has a negative and a positive
+diagonal form. -/
+theorem exists_mixed_cellAt (F : S0xFac m S x) (hx : Function.Injective x)
     {c : ZMod 4 → Fin n} (hc : Function.Injective c) {U Dn : Finset (Fin m)}
     (hcyc : S0xCycUD S c U Dn) {a g g' : ℝ³} (ha : CellAt F U Dn a)
     (hg : CellLe F U Dn g) (hg' : CellLe F U Dn g')
     (hn : ∃ p ∈ diagPairs, ⟪x (c p.1) - x (c p.2), g⟫ < 0)
     (hp : ∃ p ∈ diagPairs, 0 < ⟪x (c p.1) - x (c p.2), g'⟫) :
-    IsRupert (univ.image x) := by
+    ∃ u, CellAt F U Dn u ∧ (∃ p ∈ diagPairs, ⟪x (c p.1) - x (c p.2), u⟫ < 0) ∧
+      ∃ p ∈ diagPairs, 0 < ⟪x (c p.1) - x (c p.2), u⟫ := by
   set A : Set ℝ³ := {u | CellAt F U Dn u} with hA
   let f : {p // p ∈ diagPairs} → ℝ³ →ₗ[ℝ] ℝ := fun p =>
     (innerSL ℝ (x (c p.1.1) - x (c p.1.2))).toLinearMap
@@ -248,7 +248,6 @@ theorem isRupert_of_closedCell_q4 (F : S0xFac m S x) (hx : Function.Injective x)
       rcases hs.lt_or_eq with h | h
       · nlinarith
       · subst h; simp at hst; subst hst; simpa
-  -- a mixed cell view
   have hmix : ∃ u ∈ A, (∃ p, f p u < 0) ∧ ∃ p, 0 < f p u := by
     by_contra H
     have hz : ∀ u ∈ A, ∃ p, f p u ≠ 0 := by
@@ -265,7 +264,6 @@ theorem isRupert_of_closedCell_q4 (F : S0xFac m S x) (hx : Function.Injective x)
       have eQd : ⟪Q, d⟫ = -⟪P, cross Q u⟫ := by
         simp only [hd, inner3, cross_apply_zero, cross_apply_one, cross_apply_two,
           PiLp.sub_apply]; ring
-      -- move along d inside the cell
       have hev : ∀ᶠ ε in 𝓝[>] (0 : ℝ), CellAt F U Dn (u + ε • d) := by
         have e : ∀ t ε, ⟪F.N t, u + ε • d⟫ = ⟪F.N t, u⟫ + ε * ⟪F.N t, d⟫ := by
           intro t ε; rw [inner_add_right, inner_smul_right]
@@ -294,9 +292,23 @@ theorem isRupert_of_closedCell_q4 (F : S0xFac m S x) (hx : Function.Injective x)
     exact H (exists_mixed_sign_of_closure f hfc hAc hz (mem_closure_cell ha hg)
       (mem_closure_cell ha hg') ⟨⟨pn, hpn⟩, hpnv⟩ ⟨⟨pp, hpp⟩, hppv⟩)
   obtain ⟨u, hu, ⟨pn, hpn⟩, ⟨pp, hpp⟩⟩ := hmix
+  exact ⟨u, hu, ⟨pn.1, pn.2, hpn⟩, ⟨pp.1, pp.2, hpp⟩⟩
+
+open Minimality.RimCell in
+/-- **Lemma Q4 on a closed cell (Euclidean, no coplanarity hypothesis).**  A nonempty cell with a
+4-rim, a closure point `g` where some diagonal form is negative (`D1` fails) and a closure point
+`g'` where some diagonal form is positive (`D2` fails): Rupert. -/
+theorem isRupert_of_closedCell_q4 (F : S0xFac m S x) (hx : Function.Injective x)
+    {c : ZMod 4 → Fin n} (hc : Function.Injective c) {U Dn : Finset (Fin m)}
+    (hcyc : S0xCycUD S c U Dn) {a g g' : ℝ³} (ha : CellAt F U Dn a)
+    (hg : CellLe F U Dn g) (hg' : CellLe F U Dn g')
+    (hn : ∃ p ∈ diagPairs, ⟪x (c p.1) - x (c p.2), g⟫ < 0)
+    (hp : ∃ p ∈ diagPairs, 0 < ⟪x (c p.1) - x (c p.2), g'⟫) :
+    IsRupert (univ.image x) := by
+  obtain ⟨u, hu, ⟨pn, hpn, hpnv⟩, ⟨pp, hpp, hppv⟩⟩ := exists_mixed_cellAt F hx hc hcyc ha hg hg' hn hp
   refine isRupert_of_closedCell le_rfl F hx hc hcyc hu hu.cellLe (robUni_four_of_mixed ?_ ?_)
-  · exact ⟨pn.1, pn.2, by rw [← inner_sub_left]; exact hpn⟩
-  · exact ⟨pp.1, pp.2, by rw [← inner_sub_left]; exact hpp⟩
+  · exact ⟨pn, hpn, by rw [← inner_sub_left]; exact hpnv⟩
+  · exact ⟨pp, hpp, by rw [← inner_sub_left]; exact hppv⟩
 
 /-- A closed-cell point `u₀` with a tilt `v` deciding the edge-on facets (lex facings) gives a point of
 the open cell (`u₀ + ε v`, `ε > 0` small). -/

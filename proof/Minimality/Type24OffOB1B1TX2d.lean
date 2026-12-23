@@ -229,14 +229,19 @@ def B1TX2CSep {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     F.f 5 (x 3) < F.f 5 (x 0) ∧ F.f 5 (x 3) < F.f 5 (x 5)
 
 set_option maxHeartbeats 1000000 in
-/-- **View C for `f3 x1 > f3 x6`** (with or without `Z1D`): the C view with its standard rim `6 1 0 5 3`;
-strictly unimodal when `z0 < z1` at `u0`, else depth-separated (chord `6 -> 1`, far vertex `3`) under the named
-letter `B1TX2CSep`.  The gate clause of `B1TX2FC5Let` is replaced by `hC`. -/
-theorem b1tx2dg_viewC (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+/-- View C (`b1tx2dg_viewC`) with its letters as separate hypotheses (the unused letters `t21, t20, t23` dropped);
+the foot letter is required only for the (some) minimiser `hex` of `f5` on `{0, 3, 5}`. -/
+theorem b1tx2dg_viewC_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : s < 1) (hnH : ¬ HlexB1 x)
-    (hT : Q45TieLocusB1 x) (hX2 : F.f 3 (x 2) ≤ F.f 3 (x 6)) (hL : B1TX2CLet F)
+    (hT : Q45TieLocusB1 x) (hX2 : F.f 3 (x 2) ≤ F.f 3 (x 6))
+    (l10 : ⟪x 1 - x 0, x 6 - x 2⟫ ≠ 0) (l13 : ⟪x 1 - x 3, x 6 - x 2⟫ ≠ 0)
+    (l16 : ⟪x 1 - x 6, x 6 - x 2⟫ ≠ 0) (l63 : ⟪x 6 - x 3, x 6 - x 2⟫ ≠ 0)
+    (l60 : ⟪x 6 - x 0, x 6 - x 2⟫ ≠ 0) (lx2 : ⟪x 2 - x 6, x 4 - x 0⟫ ≠ 0)
+    (hex : ∃ w ∈ ({0, 3, 5} : Finset (Fin 7)),
+      ∀ m ∈ ({0, 3, 5} : Finset (Fin 7)), m ≠ w → F.f 5 (x w) < F.f 5 (x m))
+    (hfoot : ∀ w ∈ ({0, 3, 5} : Finset (Fin 7)),
+      (∀ m ∈ ({0, 3, 5} : Finset (Fin 7)), m ≠ w → F.f 5 (x w) < F.f 5 (x m)) → b1tx2fc5FootC F w)
     (hC : F.f 3 (x 6) < F.f 3 (x 1)) (hSep : B1TX2CSep F) : FaceChordView F 5 := by
-  obtain ⟨l10, l13, l16, l63, l60, l21, l20, l23, lx2, hex, hfoot⟩ := hL
   have hA35 := b1tx2fc5_hA35 F hd hnH hT lx2
   have h1c := b1tx2fc5_h1c F hnH hT
   have hZ1 := b1tx2_Z1w F hd hs1 hnH hT hX2
@@ -403,6 +408,17 @@ theorem b1tx2dg_viewC (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
             exact hmin 0 (by simp) (by decide) | exact hmin 3 (by simp) (by decide)
         · rw [a01, r0, r1, r3]; exact hft).exists
   exact hfin
+
+set_option maxHeartbeats 1000000 in
+/-- **View C for `f3 x1 > f3 x6`** (with or without `Z1D`): the C view with its standard rim `6 1 0 5 3`;
+strictly unimodal when `z0 < z1` at `u0`, else depth-separated (chord `6 -> 1`, far vertex `3`) under the named
+letter `B1TX2CSep`.  The gate clause of `B1TX2FC5Let` is replaced by `hC`. -/
+theorem b1tx2dg_viewC (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+    (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : s < 1) (hnH : ¬ HlexB1 x)
+    (hT : Q45TieLocusB1 x) (hX2 : F.f 3 (x 2) ≤ F.f 3 (x 6)) (hL : B1TX2CLet F)
+    (hC : F.f 3 (x 6) < F.f 3 (x 1)) (hSep : B1TX2CSep F) : FaceChordView F 5 := by
+  obtain ⟨l10, l13, l16, l63, l60, _, _, _, lx2, hex, hfoot⟩ := hL
+  exact b1tx2dg_viewC_core F hd hs1 hnH hT hX2 l10 l13 l16 l63 l60 lx2 hex hfoot hC hSep
 
 /-- **Dispatcher for the gate-false part of the `S3` corner**: `f3 x1 < f3 x6` goes to the diagonal view
 (facet `0345`), `f3 x6 < f3 x1` to view C (facet `126`), each under its named letters. -/

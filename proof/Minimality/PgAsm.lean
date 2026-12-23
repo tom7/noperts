@@ -273,8 +273,9 @@ theorem t1_highQ1 {F : S0xFac 9 s0x_S24 x} {t : ℝ} (hQ : HighQ1 x F t) (hpd : 
   · exact absurd h1.1 hlt.ne
   · exact absurd h1.2.1 (not_lt.2 hpd)
 
-theorem pg2a : A42ge.Pg2a := by
-  intro x F s t h hp1 hd1
+/-- `pg2a` with its `Orth235` conclusion exposed. -/
+theorem pg2a_orth (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) (h : H38Res4 x F s t)
+    (hp1 : Yf x 3 0 = 1) (hd1 : Yf x 5 0 = 1) : Orth235 x F := by
   have hF := h.1
   have hO := h.2.1
   have hCR := h38_dom hF
@@ -355,7 +356,9 @@ theorem pg2a : A42ge.Pg2a := by
       nlinarith [mul_nonneg (neg_nonneg.2 h31.le) (neg_nonneg.2 ha)]
     · exact absurd hC.2.2 (by rw [hp1, hd1]; exact lt_irrefl _)
     · exact hD.1.2.1.le
-  exact Or.inl (Minimality.Lem256.lem256_core F hF hO hA.le hD4 hF3)
+  exact Minimality.Lem256.lem256_core F hF hO hA.le hD4 hF3
+
+theorem pg2a : A42ge.Pg2a := fun x F s t h hp1 hd1 => Or.inl (pg2a_orth x F s t h hp1 hd1)
 
 theorem h38Res4_pge_final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : H38Res4 x F s t)
     (hpd : Yf x 5 0 ≤ Yf x 3 0) : Orth235 x F ∨ Copl2456 x ∨ Perp34_256 x := by
