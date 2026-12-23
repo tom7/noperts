@@ -539,25 +539,6 @@ theorem OneTieAt.rim {V : Finset ℝ³} {u : ℝ³} (h : OneTieAt V u) {k : ℕ}
   · exact Or.inl ⟨hx h1, hx h2⟩
   · exact Or.inr ⟨hx h1, hx h2⟩
 
-/-- At most one tie at `u` on a five-corner rim of distinct points of `V`, in the form used by
-`isRobustUnimodal_of_nhds`. -/
-theorem OneTieAt.rim5 {V : Finset ℝ³} {u : ℝ³} (h : OneTieAt V u) {p₀ p₁ p₂ p₃ p₄ : ℝ³}
-    (h₀ : p₀ ∈ V) (h₁ : p₁ ∈ V) (h₂ : p₂ ∈ V) (h₃ : p₃ ∈ V) (h₄ : p₄ ∈ V)
-    (hinj : Function.Injective (quint p₀ p₁ p₂ p₃ p₄)) :
-    ∀ a b a' b', a ≠ b → a' ≠ b' →
-      quint ⟪p₀, u⟫ ⟪p₁, u⟫ ⟪p₂, u⟫ ⟪p₃, u⟫ ⟪p₄, u⟫ a =
-        quint ⟪p₀, u⟫ ⟪p₁, u⟫ ⟪p₂, u⟫ ⟪p₃, u⟫ ⟪p₄, u⟫ b →
-      quint ⟪p₀, u⟫ ⟪p₁, u⟫ ⟪p₂, u⟫ ⟪p₃, u⟫ ⟪p₄, u⟫ a' =
-        quint ⟪p₀, u⟫ ⟪p₁, u⟫ ⟪p₂, u⟫ ⟪p₃, u⟫ ⟪p₄, u⟫ b' →
-      (a = a' ∧ b = b') ∨ (a = b' ∧ b = a') := by
-  have e : ∀ i, quint ⟪p₀, u⟫ ⟪p₁, u⟫ ⟪p₂, u⟫ ⟪p₃, u⟫ ⟪p₄, u⟫ i = ⟪quint p₀ p₁ p₂ p₃ p₄ i, u⟫ := by
-    intro i; rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;> rfl
-  intro a b a' b' hab ha'b' e1 e2
-  rw [e, e] at e1 e2
-  exact h.rim (x := quint p₀ p₁ p₂ p₃ p₄)
-    (fun i => by rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;> assumption) hinj
-    a b a' b' hab ha'b' e1 e2
-
 end Minimality
 
 end

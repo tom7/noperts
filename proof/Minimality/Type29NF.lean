@@ -2,7 +2,8 @@ module
 
 public import Minimality.Type29
 public import Minimality.Type16NF
-public import Minimality.Type16Pairs
+public import Minimality.Type16Cover
+public import Minimality.Type16Rims
 
 @[expose] public section
 

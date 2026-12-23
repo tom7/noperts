@@ -223,9 +223,4 @@ theorem eoRows_of' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
   fun E hE hnot =>
     eo_core_Y' C.facts ht1 C.hq1 (bq_le_of_not_facetCell F C.hnf) hLam E hE hnot
 
-theorem tailK2_closed' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (C : TailCtx x F s t) (hC : ClassC x F) (hK : CellK2 x) :
-    IsRupert (Finset.univ.image x) :=
-  tailK2_final C hC hK fun hL => eoRows_of' C (t_gt_one C hK) hL
-
 end Minimality.TailK2Closed

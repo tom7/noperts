@@ -83,10 +83,6 @@ theorem z3_gt_z6 (F : S0xFac 9 s0x_S24 x) (N : ℝ³) (hw : 0 < omega3 x) (hr : 
 
 /-! ### Section 2: the height function of edge `6 -> 1` -/
 
-/-- `H(y) = e y_A + u y_B`, `e = oblX2 x 5`, `u = 1 - oblX0 x 5`. -/
-noncomputable def hh (x : Fin 7 → ℝ³) (v : Fin 7) : ℝ :=
-  oblX2 x 5 * oblX0 x v + (1 - oblX0 x 5) * oblX2 x v
-
 /-! ### The five-rim for `s > 1` -/
 
 /-! ### Facings for `s > 1` at `(N, W) = (x5 - x0, x1 - x0)`: facet 8 is down -/

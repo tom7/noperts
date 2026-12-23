@@ -6,7 +6,7 @@ public import Minimality.SlideDS
 public import Minimality.RimHDN
 public import Minimality.Type24DS
 public import Minimality.RimCellConv
-public import Minimality.LinkDSP24
+public import Minimality.Type24Circle
 
 @[expose] public section
 

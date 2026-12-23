@@ -23,12 +23,6 @@ def cr3 (u v : Fin 3 → ℝ) : Fin 3 → ℝ :=
 /-- 3D dot product on `Fin 3 → ℝ`. -/
 def dotp (u v : Fin 3 → ℝ) : ℝ := u 0 * v 0 + u 1 * v 1 + u 2 * v 2
 
-lemma det_eq_dot (u w d : Fin 3 → ℝ) :
-    (Matrix.of ![u, w, d]).det = dotp (cr3 u w) d := by
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val, cr3, dotp]
-  ring
-
 /-- Canonical tie-breaking direction `d = n2 × (n1 × n2) + (n1 × n2) × n1`. -/
 def dirv (n1 n2 : Fin 3 → ℝ) : Fin 3 → ℝ :=
   cr3 n2 (cr3 n1 n2) + cr3 (cr3 n1 n2) n1

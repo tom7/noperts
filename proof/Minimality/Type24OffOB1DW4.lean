@@ -15,7 +15,6 @@ public import Minimality.SplitEdgePlane
 public import Minimality.EdgePlaneHidden
 public import Minimality.Type24SplitFamily
 public import Minimality.Type24LexEP
-public import Minimality.SameView
 public import Minimality.Type24WallFoot126
 public import Minimality.TieMerge
 public import Minimality.RobustUnimodal

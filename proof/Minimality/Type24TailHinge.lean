@@ -27,32 +27,13 @@ set_option maxHeartbeats 1000000
 namespace Minimality.T24.TailHinge
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell
+open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1
   Minimality.CoverOB1.K836Cell Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
   Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell
-  Minimality.T24.TieFighter Minimality.T24.TieFighterLex Minimality.LexCell
-  Minimality.T24.TailLabels Minimality.T24.TailF2 Minimality.T24.TailCover
+  Minimality.T24.TieFighter Minimality.LexCell
   Minimality.T24.TailCerts
 
 /-! ### 1. Hinge functionals `PhiA` and `PhiB` -/
-
-/-- Depth-plane functional `Φ_A = d0345(x1) d236(x0) + d0345(x2) (d236(x1) - d236(x0))`
-in frame coordinates `Y = frameY x 1 0 2 6`. -/
-def PhiA (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
-  (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det *
-      (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det +
-    (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det *
-      ((Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 1 - Y 2]).det -
-        (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det)
-
-/-- Depth-plane functional `Φ_B = d0345(x1) d236(x0) + d0345(x6) (d236(x1) - d236(x0))`
-in frame coordinates `Y = frameY x 1 0 2 6` (`π_24` mirror of `PhiA`). -/
-def PhiB (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
-  (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det *
-      (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det +
-    (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det *
-      ((Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 1 - Y 2]).det -
-        (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det)
 
 /-! ### 2. Frame coordinate and `S0xFac` depth helpers -/
 

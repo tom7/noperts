@@ -26,7 +26,6 @@ public import Minimality.SeamT1Wire
 public import Minimality.TailSplit
 public import Minimality.Type29.ChamberResidual
 public import Minimality.Type29.CapSegmentScreen
-public import Minimality.Type29.CellII42
 public import Minimality.SilS0XD
 public import Minimality.Type20IMA
 public import Minimality.Type20IV
@@ -84,8 +83,6 @@ public import Minimality.Type02FN
 public import Minimality.Type02FNB
 public import Minimality.Type02V12
 public import Minimality.Type02Assemble
-public import Minimality.SecondOrder
-public import Minimality.PolygonHalfPlanes
 public import Minimality.Type29.GA
 public import Minimality.A33Rows
 public import Minimality.B2Pos
@@ -187,7 +184,6 @@ public import Minimality.SplitEdgePlane
 public import Minimality.EdgePlaneHidden
 public import Minimality.Type24SplitFamily
 public import Minimality.Type24LexEP
-public import Minimality.SameView
 public import Minimality.Type24WallFoot126
 public import Minimality.TieMerge
 public import Minimality.RobustUnimodal
@@ -223,7 +219,6 @@ public import Minimality.Type24ViewGen
 public import Minimality.FootView012f
 public import Minimality.ChainAssembly
 public import Minimality.Type24ChamberAssembly
-public import Minimality.ChainTails
 public import Minimality.ChainTails3
 public import Minimality.ChainTails4
 public import Mathlib.Data.Finset.Max
@@ -242,17 +237,9 @@ public import Minimality.SplitRows
 public import Minimality.Type29.Hole
 public import Minimality.Tilt
 public import Mathlib.Analysis.InnerProductSpace.Basic
-public import Minimality.Type29.SubPencil
 public import Minimality.G13Assembly2
 public import Minimality.G10DUWire
 public import Minimality.Type29NF
-public import Minimality.Type29.SaturationThreePiece
-public import Minimality.Type29.CapArcSamples
-public import Minimality.Type29.CapSplitSamples
-public import Minimality.Type29.CellII41
-public import Minimality.Type29.CellII46
-public import Minimality.TailCornerAP2
-public import Minimality.Type29.SixSigns
 public import Minimality.Type29Facets
 
 /-!

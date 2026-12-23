@@ -7,7 +7,6 @@ public import Minimality.W7Circle
 public import Minimality.ChainTails13
 public import Minimality.Circle012Lex
 public import Minimality.L8T3
-public import Minimality.SweepIds
 
 @[expose] public section
 
@@ -29,7 +28,7 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
   Minimality.RimBridge Minimality.EdgeOrient24 Minimality.G13ViewA Minimality.G13ViewA2
-  Minimality.W7Circle Minimality.SweepIds
+  Minimality.W7Circle
 
 open Minimality.RimBridge24
 

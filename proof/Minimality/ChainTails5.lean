@@ -26,7 +26,7 @@ open Minimality.Frame Minimality.CoverOB1 Minimality.TailK2Close
 open Minimality.FootView012 Minimality.FootView012b
 open Minimality.FootView126 Minimality.FootView025
 open Minimality.MuReciprocal
-open Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
+open Minimality.ChainAssembly Minimality.ChainTails2
 open Minimality.ChainTails3 Minimality.ChainTails4
 
 namespace Minimality.ChainTails5

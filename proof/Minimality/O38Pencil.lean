@@ -1259,14 +1259,6 @@ section subBlem
 variable (F : S0xFac 9 s0x_S24 x)
 include F
 
-theorem hbox_of {s t : ℝ} (hF : B17Facts x F s t) : omega3 x * (gX x + gI x) < gG x + gI x := by
-  have hbox := Minimality.B17.boxL2_D_pos (facts_dom hF) (facts_boxL2 hF)
-  have g00 : Gm x 0 0 = gG x := rfl
-  have g01 : Gm x 0 1 = -gI x := by simp only [gI, neg_neg]; rfl
-  have g11 : Gm x 1 1 = gX x := rfl
-  rw [g00, g01, g11] at hbox
-  linarith
-
 theorem mirror_cut {s t : ℝ} (hF : H38Facts x F s t) (hq : Yf x 3 1 < 1) :
     0 ≤ Yf x 5 0 * (1 - Yf x 3 1) - Yf x 3 0 * (1 - Yf x 5 1) := by
   have hCR := h38_dom hF

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import MathlibSubset
-public import Minimality.Type24CollarA2
+public import Minimality.Type24CollarI1
 public import Minimality.Type24TailHinge
 
 @[expose] public section
@@ -29,19 +29,10 @@ set_option maxRecDepth 100000
 namespace Minimality.T24.CollarA2S
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell
+open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1
   Minimality.CoverOB1.K836Cell Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
   Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell
-  Minimality.T24.TailLabels Minimality.T24.TailF2 Minimality.T24.TailCover
-  Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.T24.CollarI1 Minimality.T24.CollarI2 Minimality.T24.CollarA2 Fz
-
-theorem I1 (p : Fz) : (p.t - 1) * (p.t * (1 - p.a1 - p.a3) + p.a2 * (p.s - 1)) =
-    p.t * p.f1 + (p.t - p.a2) * (p.s + p.t - 1) := by
-  simp only [Fz.f1]; ring
-
-theorem I2 (p : Fz) : (p.s + p.t - 1) * (p.a2 - 1) =
-    p.t * p.f1 + (p.t - 1) * (p.t * (p.a1 + p.a3) + (1 - p.s) * (p.a2 - 1)) := by
-  simp only [Fz.f1]; ring
+  Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.T24.CollarI1
 
 /-! ### Bridge to the tree -/
 

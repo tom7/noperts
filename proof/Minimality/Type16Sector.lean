@@ -31,28 +31,6 @@ open Finset Filter
 
 /-! ### The two-triangle views of type 16 -/
 
-/-- The six edges of type 16 between two triangles, `(v, w, a, b)` for the edge `vw` between the
-triangles `vwa` and `vwb`: `04` (`024`, `046`), `06` (`036`, `046`), `14` (`145`, `146`), `24`
-(`024`, `245`), `45` (`145`, `245`), `46` (`046`, `146`). -/
-def triEdge16 : Fin 6 → Fin 7 × Fin 7 × Fin 7 × Fin 7 :=
-  ![(0, 4, 2, 6), (0, 6, 3, 4), (1, 4, 5, 6), (2, 4, 0, 5), (4, 5, 1, 2), (4, 6, 0, 1)]
-
-/-- The vertex crossings of type 16 between two triangles: `046/145`, `036/146`, `046/245`,
-`036/024` (`vtx16` 0, 1, 3, 4). -/
-def TriVtx16 (t : Fin 6) : Prop := t = 0 ∨ t = 1 ∨ t = 3 ∨ t = 4
-
-/-- **The tilt alternative at a named view of type 16**: a two-triangle edge or vertex crossing
-with (G1). -/
-def Sec16 (x : Fin 7 → ℝ³) : (Fin 7 × Fin 7) ⊕ Fin 6 → Prop
-  | .inl (i, j) => ∃ e : Fin 6,
-      (((triEdge16 e).1 = i ∧ (triEdge16 e).2.1 = j) ∨
-        ((triEdge16 e).1 = j ∧ (triEdge16 e).2.1 = i)) ∧
-      G1Edge (univ.image x) (x (triEdge16 e).1) (x (triEdge16 e).2.1) (x (triEdge16 e).2.2.1)
-        (x (triEdge16 e).2.2.2)
-  | .inr t => TriVtx16 t ∧
-      G1Vtx (univ.image x) (vtxView16 x t) (x (vtx16 t).1.1) (x (vtx16 t).1.2.1)
-        (x (vtx16 t).1.2.2) (x (vtx16 t).2.1) (x (vtx16 t).2.2.1) (x (vtx16 t).2.2.2)
-
 theorem planeLine_eq_cross16 (p₀ p₁ p₂ q₀ q₁ q₂ : ℝ³) :
     planeLine p₀ p₁ p₂ q₀ q₁ q₂ =
       cross (cross (p₁ - p₀) (p₂ - p₀)) (cross (q₁ - q₀) (q₂ - q₀)) := by
@@ -79,89 +57,6 @@ theorem Face16.det3_ne {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x 
 
 theorem sgnB_cases (ε : Bool) : sgnB ε = 1 ∨ sgnB ε = -1 := by
   cases ε <;> simp [sgnB]
-
-theorem triEdge16_det {x : Fin 7 → ℝ³} (T : Type16 x) (e : Fin 6) :
-    det3 (x (triEdge16 e).2.1 - x (triEdge16 e).1) (x (triEdge16 e).2.2.1 - x (triEdge16 e).1)
-      (x (triEdge16 e).2.2.2 - x (triEdge16 e).1) ≠ 0 := by
-  have nc : ∀ {i j a : Fin 7}, i ≠ j → i ≠ a → j ≠ a → cross (x j - x i) (x a - x i) ≠ 0 :=
-    fun h1 h2 h3 => cross_ne_zero_of_noSeg T.inj T.noSeg h1 h2 h3
-  fin_cases e <;> simp only [triEdge16, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  · exact T.t024.det3_ne (by decide) (by decide) (by decide) (by decide) (nc (by decide)
-      (by decide) (by decide))
-  · exact T.t036.det3_ne (by decide) (by decide) (by decide) (by decide) (nc (by decide)
-      (by decide) (by decide))
-  · exact T.t145.det3_ne (by decide) (by decide) (by decide) (by decide) (nc (by decide)
-      (by decide) (by decide))
-  · exact T.t024.det3_ne (by decide) (by decide) (by decide) (by decide) (nc (by decide)
-      (by decide) (by decide))
-  · exact T.t145.det3_ne (by decide) (by decide) (by decide) (by decide) (nc (by decide)
-      (by decide) (by decide))
-  · exact T.t046.det3_ne (by decide) (by decide) (by decide) (by decide) (nc (by decide)
-      (by decide) (by decide))
-
-theorem triEdge16_ne (e : Fin 6) :
-    (triEdge16 e).1 ≠ (triEdge16 e).2.1 ∧ (triEdge16 e).2.1 ≠ (triEdge16 e).2.2.1 ∧
-      (triEdge16 e).1 ≠ (triEdge16 e).2.2.1 ∧ (triEdge16 e).2.1 ≠ (triEdge16 e).2.2.2 ∧
-      (triEdge16 e).1 ≠ (triEdge16 e).2.2.2 := by
-  fin_cases e <;> decide
-
-theorem triVtx16_ne {t : Fin 6} (ht : TriVtx16 t) :
-    (vtx16 t).1.1 ≠ (vtx16 t).1.2.1 ∧ (vtx16 t).1.2.1 ≠ (vtx16 t).1.2.2 ∧
-      (vtx16 t).1.1 ≠ (vtx16 t).1.2.2 ∧ (vtx16 t).2.1 ≠ (vtx16 t).2.2.1 ∧
-      (vtx16 t).2.2.1 ≠ (vtx16 t).2.2.2 ∧ (vtx16 t).2.1 ≠ (vtx16 t).2.2.2 := by
-  rcases ht with rfl | rfl | rfl | rfl <;> decide
-
-/-- **The tilt alternative gives a hiding tilt for the limit rim** of a certificate at a view
-with `Sec16`. -/
-theorem Sec16.tiltHides {x : Fin 7 → ℝ³} (T : Type16 x) {v : (Fin 7 × Fin 7) ⊕ Fin 6}
-    (hv0 : view16 x v ≠ 0) (hsec : Sec16 x v) (ε : Bool) {k : ℕ} [NeZero k]
-    {lab : ZMod k → Fin 7} {y : Fin 7 → ℝ³} (hy : RimCertAt y (sgnB ε • view16 y v) lab)
-    (hleft : ∀ m i, 0 ≤ det3 (x (lab (i + 1)) - x (lab i)) (x m - x (lab i))
-      (sgnB ε • view16 x v)) :
-    ∃ d, TiltHides (univ.image x) (sgnB ε • view16 x v) d (fun i => x (lab i)) := by
-  have hk := hy.three
-  have hlab := hy.lab_injective
-  have hσ := sgnB_cases ε
-  have hs := sgnB_ne_zero ε
-  rcases v with ⟨i, j⟩ | t
-  · obtain ⟨e, he, hpar, hG⟩ := hsec
-    obtain ⟨n1, n2, n3, n4, n5⟩ := triEdge16_ne e
-    set v₀ := (triEdge16 e).1
-    set w₀ := (triEdge16 e).2.1
-    set a₀ := (triEdge16 e).2.2.1
-    set b₀ := (triEdge16 e).2.2.2
-    -- the view is `± (w₀ − v₀)`
-    obtain ⟨c, hc, hview, hnot⟩ : ∃ c : ℝ, (c = 1 ∨ c = -1) ∧
-        sgnB ε • view16 x (.inl (i, j)) = c • (x w₀ - x v₀) ∧
-        ∀ m : ZMod k, ¬ ((lab m = v₀ ∧ lab (m + 1) = w₀) ∨ (lab m = w₀ ∧ lab (m + 1) = v₀)) := by
-      have hna := hy.not_axle (i₀ := i) (j₀ := j)
-      rcases he with ⟨e1, e2⟩ | ⟨e1, e2⟩
-      · refine ⟨sgnB ε, hσ, by rw [← e1, ← e2]; rfl, fun m => ?_⟩
-        rw [e1, e2]; exact hna m
-      · refine ⟨-sgnB ε, by rcases hσ with h | h <;> rw [h] <;> norm_num, ?_, fun m => ?_⟩
-        · show sgnB ε • (x j - x i) = _
-          rw [← e1, ← e2, neg_smul, ← smul_neg, neg_sub]
-        · rw [e1, e2]; exact fun h => hna m (Or.comm.mp h)
-    rw [hview] at hleft ⊢
-    refine exists_tiltHides_limit T.inj hk hlab (hpar.smul (by rcases hc with h | h <;> rw [h] <;>
-      norm_num)) hnot (p₁ := x v₀) (q₁ := x w₀) (r₁ := x a₀) (p₂ := x v₀) (q₂ := x w₀)
-      (r₂ := x b₀) ⟨T.inj.ne n1, T.inj.ne n2, T.inj.ne n3⟩ ⟨T.inj.ne n1, T.inj.ne n4, T.inj.ne n5⟩
-      ?_ (hG.sigma hc) hleft
-    rw [cross_cross_common]
-    exact smul_ne_zero (triEdge16_det T e) (sub_ne_zero.mpr (T.inj.ne n1).symm)
-  · obtain ⟨ht, hpar, hG⟩ := hsec
-    obtain ⟨n1, n2, n3, n4, n5, n6⟩ := triVtx16_ne ht
-    have hnot : ∀ m : ZMod k, ¬ ((lab m = (vtx16 t).1.1 ∧ lab (m + 1) = (vtx16 t).1.1) ∨
-        (lab m = (vtx16 t).1.1 ∧ lab (m + 1) = (vtx16 t).1.1)) := by
-      intro m h
-      have e : lab m = lab (m + 1) := by rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> rw [h1, h2]
-      exact zmod_ne_add_one (by omega) m (hlab e)
-    refine exists_tiltHides_limit T.inj hk hlab ((hpar.parOnly _).smul hs) hnot
-      ⟨T.inj.ne n1, T.inj.ne n2, T.inj.ne n3⟩ ⟨T.inj.ne n4, T.inj.ne n5, T.inj.ne n6⟩ ?_
-      (hG.sigma hσ) hleft
-    rw [← planeLine_eq_cross16]
-    exact hv0
 
 /-! ### The limit lemma with the tilt alternative -/
 

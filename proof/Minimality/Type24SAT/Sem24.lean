@@ -47,18 +47,12 @@ structure V3 (R : Type) where
 
 namespace V3
 variable {R S : Type} [CommRing R] [CommRing S]
-/-- Difference. -/
-def sub (a b : V3 R) : V3 R := ⟨a.x - b.x, a.y - b.y, a.z - b.z⟩
-/-- Scalar multiple. -/
-def smul (k : R) (a : V3 R) : V3 R := ⟨k * a.x, k * a.y, k * a.z⟩
 /-- Cross product (the convention of `Minimality.cross`). -/
 def cr (a b : V3 R) : V3 R := ⟨a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x⟩
 /-- Dot product. -/
 def dot (a b : V3 R) : R := a.x * b.x + a.y * b.y + a.z * b.z
 /-- `det (a, b, c) = (a × b) · c` (the convention of `Minimality.det3`). -/
 def det (a b c : V3 R) : R := dot (cr a b) c
-/-- Image under a ring homomorphism. -/
-def map (f : R →+* S) (a : V3 R) : V3 S := ⟨f a.x, f a.y, f a.z⟩
 end V3
 
 /-! ### The facets -/
@@ -109,15 +103,6 @@ end Coord
 noncomputable def nrm (x : Nat → ℝ³) (t : Nat) : ℝ³ :=
   ((sig t : ℝ)) • cross (x (fb t) - x (fa t)) (x (fc' t) - x (fa t))
 
-/-- **The real number whose sign a literal names.** -/
-noncomputable def val (x : Nat → ℝ³) : Lit24 → ℝ
-  | .br a b c d => det3 (x b - x a) (x c - x a) (x d - x a)
-  | .lv a b c d e => det3 (x b - x a) (x c - x a) (x d - x e)
-  | .mv a b c d e f => det3 (x a - x b) (x c - x d) (x e - x f)
-  | .fc t p q => ⟪nrm x t, x p - x q⟫
-  | .nv r s t => det3 (nrm x r) (nrm x s) (nrm x t)
-  | .kv t a b c d => ⟪cross (x a - x b) (x c - x d), nrm x t⟫
-
 /-- Convexity value of vertex `v` at facet `t` (positive on a strictly convex shape with these facets). -/
 noncomputable def cv (x : Nat → ℝ³) (t v : Nat) : ℝ := -⟪nrm x t, x v - x (fa t)⟫
 
@@ -141,9 +126,6 @@ theorem det3_eq_det (a b c : ℝ³) : det3 a b c = V3.det (toV3 a) (toV3 b) (toV
 
 section Map
 variable {R S : Type} [CommRing R] [CommRing S]
-
-theorem V3.map_sub (f : R →+* S) (a b : V3 R) : (V3.sub a b).map f = V3.sub (a.map f) (b.map f) := by
-  simp [V3.sub, V3.map]
 
 end Map
 

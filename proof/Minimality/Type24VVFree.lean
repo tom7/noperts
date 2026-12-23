@@ -1,7 +1,8 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type24CoverK836
+public import Minimality.CornerEQCert
+public import Minimality.Type24CoverOB1
 
 @[expose] public section
 
@@ -84,7 +85,6 @@ facets `0`, `7` are edge-on at `b`.  Rim `0 2 6 4`, depths `969/1000, 923/1000, 
 
 section example_sat
 
-open Minimality.CoverOB1.K836
 
 def cV : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
 

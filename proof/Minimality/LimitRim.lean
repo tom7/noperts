@@ -50,15 +50,6 @@ structure RimCertAt {n k : ℕ} (x : Fin n → ℝ³) (u : ℝ³) (lab : ZMod k 
   left : ∀ (m : Fin n) (i : ZMod k), 0 ≤ det3 (x (lab (i + 1)) - x (lab i)) (x m - x (lab i)) u
   robust : IsRobustUnimodal (fun i => ⟪x (lab i), u⟫)
 
-theorem RimCertAt.smul {n k : ℕ} {x : Fin n → ℝ³} {u : ℝ³} {lab : ZMod k → Fin n}
-    (h : RimCertAt x u lab) {c : ℝ} (hc : 0 < c) : RimCertAt x (c • u) lab where
-  three := h.three
-  cyc i j hi hj := by rw [det3_smul_right]; exact mul_pos hc (h.cyc i j hi hj)
-  left m i := by rw [det3_smul_right]; exact mul_nonneg hc.le (h.left m i)
-  robust := by
-    simp only [real_inner_smul_right]
-    exact h.robust.smul hc
-
 theorem RimCertAt.ne_zero {n k : ℕ} {x : Fin n → ℝ³} {u : ℝ³} {lab : ZMod k → Fin n}
     (h : RimCertAt x u lab) : u ≠ 0 := by
   rintro rfl
@@ -89,11 +80,6 @@ theorem Tendsto.det3' {ι : Type*} {l : Filter ι} {a b c : ι → ℝ³} {a₀ 
   exact ((((co 1 ha).mul (co 2 hb)).sub ((co 2 ha).mul (co 1 hb))).mul (co 0 hc)).add
     ((((co 2 ha).mul (co 0 hb)).sub ((co 0 ha).mul (co 2 hb))).mul (co 1 hc)) |>.add
     ((((co 0 ha).mul (co 1 hb)).sub ((co 1 ha).mul (co 0 hb))).mul (co 2 hc))
-
-theorem Tendsto.inner' {ι : Type*} {l : Filter ι} {a b : ι → ℝ³} {a₀ b₀ : ℝ³}
-    (ha : Tendsto a l (𝓝 a₀)) (hb : Tendsto b l (𝓝 b₀)) :
-    Tendsto (fun t => ⟪a t, b t⟫) l (𝓝 ⟪a₀, b₀⟫) :=
-  ha.inner hb
 
 /-- **Robust unimodality in the limit, with ties**: the ties of the limit are ties along the
 sequence (for instance, the limit has distinct entries, or the sequence keeps its ties). -/
@@ -142,41 +128,6 @@ theorem inner_eq_proj_of_perp {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) 
     exact (mul_eq_zero.mp this).resolve_left hr
   rw [inner_proj_xy_of_horizontal h2, inner_toEuclideanLin_SO3 hR]
 
-theorem RimCertAt.isCcwPolygon {n k : ℕ} {x : Fin n → ℝ³} {u : ℝ³} {lab : ZMod k → Fin n}
-    (h : RimCertAt x u lab) {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) {r : ℝ} (hr : 0 < r)
-    (hRu : R.toEuclideanLin u = r • ez) :
-    IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x (lab i)))) :=
-  ⟨h.three, fun i j hi hj => by
-    simp only [proj_rot_sub]; exact cross2_proj_rot_pos hR hr hRu (h.cyc i j hi hj)⟩
-
-/-- **The certified rim sees every point inside** (support-function form). -/
-theorem RimCertAt.suppIn {n k : ℕ} [NeZero k] {x : Fin n → ℝ³} {u : ℝ³} {lab : ZMod k → Fin n}
-    (h : RimCertAt x u lab) (m : Fin n) : SuppIn u (fun i => x (lab i)) (x m) := by
-  obtain ⟨R, hR, r, hr, hRu⟩ := exists_rotation_to_ez_pos u h.ne_zero
-  have hp := h.isCcwPolygon hR hr hRu
-  have hq : proj_xy (R.toEuclideanLin (x m)) ∈
-      convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x (lab i)))) := by
-    refine hp.mem_convexHull_of_left fun i => ?_
-    have := h.left m i
-    rw [← cross2_proj_rot hR hRu] at this
-    simp only [proj_rot_sub]
-    exact nonneg_of_mul_nonneg_right (by linarith) hr
-  intro w hw
-  obtain ⟨y', ⟨i, rfl⟩, hle⟩ := ((innerₛₗ ℝ (proj_xy (R.toEuclideanLin w))).convexOn
-    (convex_convexHull ℝ _)).exists_ge_of_mem_convexHull (subset_convexHull ℝ _) hq
-  refine ⟨i, ?_⟩
-  rw [inner_eq_proj_of_perp hR hr.ne' hRu hw, inner_eq_proj_of_perp hR hr.ne' hRu hw]
-  simpa only [innerₛₗ_apply_apply] using hle
-
-/-- **Strict convexity for every cyclic triple** (determinant form). -/
-theorem RimCertAt.cyc_all {n k : ℕ} [NeZero k] {x : Fin n → ℝ³} {u : ℝ³}
-    {lab : ZMod k → Fin n} (h : RimCertAt x u lab) {a b c : ZMod k} (hc : CycBetween a b c) :
-    0 < det3 (x (lab b) - x (lab a)) (x (lab c) - x (lab a)) u := by
-  obtain ⟨R, hR, r, hr, hRu⟩ := exists_rotation_to_ez_pos u h.ne_zero
-  have := (h.isCcwPolygon hR hr hRu).cross2_pos_of_cycBetween hc
-  rw [← cross2_proj_rot hR hRu, ← proj_rot_sub, ← proj_rot_sub]
-  exact mul_pos hr this
-
 theorem tendsto_perp {ι : Type*} {l : Filter ι} {us : ι → ℝ³} {u w : ℝ³} (hu : u ≠ 0)
     (hus : Tendsto us l (𝓝 u)) (hw : ⟪w, u⟫ = 0) :
     Tendsto (fun t => w - (⟪w, us t⟫ / ⟪us t, us t⟫) • us t) l (𝓝 w) := by
@@ -205,16 +156,6 @@ theorem suppIn_of_tendsto {k : ℕ} [NeZero k] {ι : Type*} {l : Filter ι} {us 
     (h.and_eventually hperp).mono fun t ⟨ht, hp⟩ => ht _ hp
   obtain ⟨i, hi⟩ := frequently_exists_of_finite hfreq
   exact ⟨i, le_of_tendsto_frequently (hws.inner hy) (hws.inner (hX i)) hi⟩
-
-/-- **Weak convexity in the limit**: the labelled rim of `K` is weakly counterclockwise. -/
-theorem cyc_nonneg_of_tendsto {n k : ℕ} [NeZero k] {ι : Type*} {l : Filter ι}
-    {xs : ι → Fin n → ℝ³} {x : Fin n → ℝ³} {us : ι → ℝ³} {u : ℝ³} {lab : ZMod k → Fin n}
-    (hxs : ∀ m, Tendsto (fun t => xs t m) l (𝓝 (x m))) (hus : Tendsto us l (𝓝 u))
-    (h : ∃ᶠ t in l, RimCertAt (xs t) (us t) lab) {a b c : ZMod k} (hc : CycBetween a b c) :
-    0 ≤ det3 (x (lab b) - x (lab a)) (x (lab c) - x (lab a)) u :=
-  le_of_tendsto_frequently tendsto_const_nhds
-    (Tendsto.det3' ((hxs _).sub (hxs _)) ((hxs _).sub (hxs _)) hus)
-    (h.mono fun _ ht => (ht.cyc_all hc).le)
 
 /-! ### Cyclic order by values, and enumerations -/
 

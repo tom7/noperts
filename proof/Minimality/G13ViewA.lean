@@ -121,16 +121,6 @@ theorem g13F2_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 /-- **G13F2**: `z0 < z2` at view A (equivalently `0 < ⟪F.N 4, V012 x⟫`, see `g13F2_iff`). -/
 def G13F2 (x : Fin 7 → ℝ³) : Prop := ⟪x 0 - x 2, uViewA x⟫ < 0
 
-private theorem r0234_a_mem' : ∀ i : ZMod 4,
-    (![0, 2, 3, 4] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![0, 7, 8, 4] : ZMod 4 → Fin 9) i) ∧
-    (![0, 2, 3, 4] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈ s0x_S24 ((![0, 7, 8, 4] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-
-private theorem r0234_b_mem' : ∀ i : ZMod 4,
-    (![0, 2, 3, 4] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![2, 6, 3, 3] : ZMod 4 → Fin 9) i) ∧
-    (![0, 2, 3, 4] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈ s0x_S24 ((![2, 6, 3, 3] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-
 /-- Facing signs of view A needed on rim `0-2-3-4` (all from `c > 1`, `omega4 > 0`). -/
 theorem facings_A {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hc : 1 < Yf x 4 2) :

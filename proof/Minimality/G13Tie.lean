@@ -20,7 +20,7 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.T24.Z0 Minimality.T24.ChamberAssembly
   Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal
-  Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
+  Minimality.ChainAssembly Minimality.ChainTails2
   Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails13
   Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
   Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2
@@ -42,11 +42,6 @@ theorem g13_generic_c (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     rw [inner_sub_left] at this ⊢; linarith
   exact g13_viewA_rupert_all' F hC hc hF2 (fun _ => noAlt_of_weak hW) (tieNoAlt_of_weak hW)
     (fun h => a349_noTwoMax5 ht hch.hst hx3 h02 (hM h).1 (hM h).2)
-
-/-- **Residual (c > 1 at ties):** on `b1` (`0 < N4.V`, `N7.V < 0`) with `LC012Tie x`, `1 < c`. -/
-def G13TieC : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    G13b1 x F → LC012Tie x F → 1 < Yf x 4 2
 
 theorem here2 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hb : G13b1 x F) (hc : 1 < Yf x 4 2) (hp : G13Props x F) (hR : ¬ IsRupert (univ.image x)) :

@@ -287,20 +287,6 @@ theorem isInwardAt_of_forall_normal {E : Type*} [NormedAddCommGroup E]
     rw [inner_sub_right]; linarith)
   linarith
 
-/-- Once some step along `d` enters the interior, all smaller steps do. -/
-theorem IsInwardAt.eventually {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
-    [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] {S : Set E} (hS : Convex ℝ S) {p d : E}
-    (hp : p ∈ closure S) (h : IsInwardAt S p d) :
-    ∀ᶠ ε in 𝓝[>] (0 : ℝ), p + ε • d ∈ interior S := by
-  obtain ⟨ε₀, hε₀, hin⟩ := h
-  filter_upwards [Ioo_mem_nhdsGT hε₀] with ε hε
-  have h1 : (1 - ε / ε₀) • p + (ε / ε₀) • (p + ε₀ • d) = p + ε • d := by
-    rw [smul_add, smul_smul, div_mul_cancel₀ _ hε₀.ne']
-    module
-  rw [← h1]
-  exact hS.combo_closure_interior_mem_interior hp hin
-    (by rw [sub_nonneg, div_le_one hε₀]; exact hε.2.le) (div_pos hε.1 hε₀) (by ring)
-
 /-- Every point of the interior is inward in every direction. -/
 theorem isInwardAt_of_mem_interior {E : Type*} [AddCommGroup E] [Module ℝ E]
     [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] {S : Set E} {p : E}

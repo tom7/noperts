@@ -36,8 +36,6 @@ structure Pk (D : P1Data) : Prop where
   hL0 : 0 ≤ D.L0
   hL2 : D.L2 ≤ 0
 
-theorem Pk.s1 {D : P1Data} (k : Pk D) : 0 < D.s - 1 := sub_pos.2 k.hs
-
 /-! ### 2. Sign facts for the multipliers -/
 
 /-! ### 3. Frame layer -/

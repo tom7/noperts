@@ -24,7 +24,7 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.T24.Z0 Minimality.T24.ChamberAssembly
   Minimality.FootView126 Minimality.FootView025
-  Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
+  Minimality.ChainAssembly Minimality.ChainTails2
   Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails5
   Minimality.ChainTails13
   Minimality.G13Assembly2 Minimality.G13Corner8Proof

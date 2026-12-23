@@ -35,26 +35,6 @@ structure VtxGen (V : Finset ℝ³) (u : ℝ³) (SA SB : Finset ℝ³) (NA : ℝ
   one : OneHDNDir V u
   footA : NormalFootGen V NA SA
 
-theorem VtxGen.smul {V : Finset ℝ³} {u : ℝ³} {SA SB : Finset ℝ³} {NA : ℝ³}
-    (h : VtxGen V u SA SB NA) {r : ℝ} (hr : 0 < r) : VtxGen V (r • u) SA SB NA where
-  par := fun y hy y' hy' hne => by
-    rw [cross_smul_right']; exact smul_ne_zero hr.ne' (h.par y hy y' hy' hne)
-  g1 := fun p hp q hq y hy hc hl h0 h1 h2 => by
-    refine h.g1 p hp q hq y hy ?_ ?_ ?_ h1 h2
-    · intro e; apply hc; rw [cross_smul_right', e, smul_zero]
-    · intro z hz; have := hl z hz; rw [det3_smul_right] at this
-      exact nonneg_of_mul_nonneg_right (by linarith) hr
-    · rw [det3_smul_right] at h0; exact (mul_eq_zero.mp h0).resolve_left hr.ne'
-  dist := fun y hy y' hy' hne e => by
-    rw [real_inner_smul_right, real_inner_smul_right] at e
-    exact h.dist y hy y' hy' hne (mul_left_cancel₀ hr.ne' e)
-  one := fun ℓ ℓ' h1 h2 => h.one ℓ ℓ'
-    ⟨h1.1, by have := h1.2.1; rw [real_inner_smul_right] at this
-              exact (mul_eq_zero.mp this).resolve_left hr.ne', h1.2.2⟩
-    ⟨h2.1, by have := h2.2.1; rw [real_inner_smul_right] at this
-              exact (mul_eq_zero.mp this).resolve_left hr.ne', h2.2.2⟩
-  footA := h.footA
-
 theorem VtxGen.neg {V : Finset ℝ³} {u : ℝ³} {SA SB : Finset ℝ³} {NA : ℝ³}
     (h : VtxGen V u SA SB NA) : VtxGen V (-u) SA SB NA where
   par := fun y hy y' hy' hne => by

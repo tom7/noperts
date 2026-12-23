@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type29.Arc6Rows
+public import Minimality.Type29.Arc6
 
 /-!
 # Type 29: one certificate from the three 4-rims 0143, 1235, 1435
@@ -40,33 +40,6 @@ def rimPair : Fin 3 → Fin 4 → Fin 7 × Fin 7 :=
 /-- Coordinates of `x_k - x_1` in `P = x4 - x1`, `Q = x5 - x1`, `R = x3 - x1`. -/
 def rimCpt (a b h c e k s t : ℝ) : Fin 7 → Fin 3 → ℝ :=
   ![![-a, b, h], ![0, 0, 0], ![-c, -e, k], ![0, 0, 1], ![1, 0, 0], ![0, 1, 0], ![s, t, 0]]
-
-/-- Coordinates in `P, Q, R` of `x_j - x_i`. -/
-def diffv (a b h c e k s t : ℝ) (pr : Fin 7 × Fin 7) : Fin 3 → ℝ :=
-  fun m => rimCpt a b h c e k s t pr.2 m - rimCpt a b h c e k s t pr.1 m
-
-/-- `S (p P + q Q + r R) = fU U + fB B + fC C` for `S = s + t - 1`, `U = x3 - x6`, `B = x4 - x6`, `C = x5 - x6`. -/
-def fU (s t : ℝ) (w : Fin 3 → ℝ) : ℝ := (s + t - 1) * w 2
-def fB (s t : ℝ) (w : Fin 3 → ℝ) : ℝ := -((1 - t) * w 0 + s * w 1 + s * w 2)
-def fC (s t : ℝ) (w : Fin 3 → ℝ) : ℝ := -(t * w 0 + (1 - s) * w 1 + t * w 2)
-
-/-- The coefficients (on `UU, BB, CC, UB, UC, BC`) of the row `(i, j)` at the view `v`. -/
-def rimRowC (a b h c e k s t : ℝ) (pr : Fin 7 × Fin 7) (v : Fin 3 → ℝ) : Fin 6 → ℝ :=
-  lfc (fU s t (diffv a b h c e k s t pr)) (fB s t (diffv a b h c e k s t pr)) (fC s t (diffv a b h c e k s t pr))
-    (fU s t v) (fB s t v) (fC s t v)
-
-/-- The total coefficient `k` of the twelve rows. -/
-def rimSum (a b h c e k s t : ℝ) (V : Fin 3 → Fin 4 → Fin 3 → ℝ) (j : Fin 6) : ℝ :=
-  ∑ m : Fin 3, ∑ i : Fin 4, rimRowC a b h c e k s t (rimPair m i) (V m i) j
-
-/-- **The certificate.** -/
-def RimCertL (a b h c e k s t : ℝ) : Prop :=
-  ∃ (V : Fin 3 → Fin 4 → Fin 3 → ℝ) (I : Fin 3 → Fin 3 → ℝ),
-    (∀ m i, ConeW (rimSgn m) a b h c e k s t (V m i)) ∧
-    (∀ m, ConeS (rimSgn m) a b h c e k s t (I m) ∨ ∀ i, V m i = 0) ∧
-    0 ≤ rimSum a b h c e k s t V 0 ∧ 0 ≤ rimSum a b h c e k s t V 1 ∧ 0 ≤ rimSum a b h c e k s t V 2 ∧
-    (0 < rimSum a b h c e k s t V 0 ∨ 0 < rimSum a b h c e k s t V 1 ∨ 0 < rimSum a b h c e k s t V 2) ∧
-    rimSum a b h c e k s t V 3 ≤ 0 ∧ rimSum a b h c e k s t V 4 ≤ 0 ∧ rimSum a b h c e k s t V 5 ≤ 0
 
 section geom
 variable {x : Fin 7 → ℝ³}
@@ -208,10 +181,6 @@ theorem weak_rows (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (
   linarith
 
 end geom
-
-/-- The certificate of `RimCertL` for a solid. -/
-def RimCert {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
-  RimCertL (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
 section geom2
 variable {x : Fin 7 → ℝ³}

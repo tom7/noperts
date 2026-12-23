@@ -2,7 +2,6 @@ module
 public import Minimality.QuadFacets
 public import Minimality.Type08Lemmas
 
-
 @[expose] public section
 
 /-!
@@ -62,45 +61,6 @@ structure IsCap29 {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c') (d : �
   ab'c' : F.ab'c'.f d < 0
   a'bc : F.a'bc.f d < 0
   a'b'c : F.a'b'c.f d < 0
-
-/-- The automorphism `σ = (0 2)(4 5)` of type 29. -/
-theorem IsCap29.sigma {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (h : IsCap29 F d) :
-    IsCap29 F.perm₂₃.perm₁₂.perm₂₃ d :=
-  ⟨h.a'bc', h.a'b'c', h.abc, h.a'bc, h.ab'c, h.a'b'c, h.abc', h.ab'c'⟩
-
-theorem IsCap29.ne {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (h : IsCap29 F d) :
-    d ≠ a ∧ d ≠ a' ∧ d ≠ b ∧ d ≠ b' ∧ d ≠ c ∧ d ≠ c' := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> rintro rfl
-  · have := h.abc; rw [F.abc.hP] at this; exact lt_irrefl _ this
-  · have := h.a'bc; rw [F.a'bc.hP] at this; exact lt_irrefl _ this
-  · have := h.abc; rw [F.abc.hQ] at this; exact lt_irrefl _ this
-  · have := h.ab'c; rw [F.ab'c.hQ] at this; exact lt_irrefl _ this
-  · have := h.abc; rw [F.abc.hR] at this; exact lt_irrefl _ this
-  · have := h.abc'; rw [F.abc'.hR] at this; exact lt_irrefl _ this
-
-/-- **Lemma 0 (b) of §12.**  `6 = 1 + s (4 − 1) + t (5 − 1)` with `s, t > 0` (`6` is
-beneath `015` and `124`) and `s + t > 1` (`6` is beyond `345`). -/
-theorem IsCap29.coords {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (h : IsCap29 F d) :
-    0 < F.abc'.f d / F.abc'.f a' ∧ 0 < F.a'bc.f d / F.a'bc.f c' ∧
-      1 < F.abc'.f d / F.abc'.f a' + F.a'bc.f d / F.a'bc.f c' ∧
-      d = b + (F.abc'.f d / F.abc'.f a') • (a' - b) + (F.a'bc.f d / F.a'bc.f c') • (c' - b) := by
-  have hnd := F.nodup
-  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
-    not_or, List.nodup_nil, and_true] at hnd
-  obtain ⟨⟨haa', hab, hab', hac, hac'⟩, ⟨ha'b, ha'b', ha'c, ha'c'⟩, ⟨hbb', hbc, hbc'⟩,
-    ⟨hb'c, hb'c'⟩, hcc', -⟩ := hnd
-  have n0 := F.a'bc'.neg a (by simp) haa' hab hac'
-  have n1 := F.abc'.neg a' (by simp) (Ne.symm haa') ha'b ha'c'
-  have n2 := F.a'bc.neg c' (by simp) (Ne.symm ha'c') (Ne.symm hbc') (Ne.symm hcc')
-  have hco := coords_of_affine3 F.a'bc'.hN F.abc'.hN F.a'bc.hN F.a'bc'.hQ F.a'bc'.hP
-    F.a'bc'.hR h.a'bc' n0.ne F.abc'.hQ F.abc'.hR n1.ne F.a'bc.hQ F.a'bc.hP n2.ne
-  set s := F.abc'.f d / F.abc'.f a'
-  set t := F.a'bc.f d / F.a'bc.f c'
-  refine ⟨div_pos_of_neg_of_neg h.abc' n1, div_pos_of_neg_of_neg h.a'bc n2, ?_, hco⟩
-  have hf := affine_frame F.a'b'c'.hN b a' c' s t
-  rw [← hco, F.a'b'c'.hP, F.a'b'c'.hR] at hf
-  have := F.a'b'c'.neg b (by simp) (Ne.symm ha'b) hbb' hbc'
-  nlinarith [h.a'b'c']
 
 /-! ### Lemma 3: the quad edges at 1 always lift -/
 

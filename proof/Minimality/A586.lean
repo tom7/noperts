@@ -27,29 +27,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### Pure algebra -/
 
-/-- Theorem 4, pure form. -/
-theorem p4 {a b c o4 o5 A B dl α γ : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 1 < c) (ho5 : 0 < o5)
-    (hα : α < 0) (hγ : γ < o5 * (-α)) (htie : (a + b) * α + (c - 1) * γ = 0)
-    (ho4b : o4 * b = a + c - 1) (hF1 : 0 < A * (o5 + 1) + (o4 + 1) * dl - B * (o4 * o5 - 1))
-    (hBd : 0 < B + dl) :
-    0 < b * A - a * B + (c - 1) * dl := by
-  have hg : 0 < γ := by
-    have h1 : 0 < (c - 1) * γ := by nlinarith
-    exact (pos_iff_pos_of_mul_pos h1 |>.1 (by linarith))
-  have hY : 0 < (c - 1) * o5 - (a + b) := by
-    have h1 : (a + b) * (-α) = (c - 1) * γ := by linarith
-    have h2 : (c - 1) * γ < (c - 1) * (o5 * (-α)) := mul_lt_mul_of_pos_left hγ (by linarith)
-    by_contra hcon
-    push Not at hcon
-    nlinarith [mul_nonneg (neg_nonneg.2 hcon) (neg_nonneg.2 hα.le)]
-  have key : (o5 + 1) * (b * A - a * B + (c - 1) * dl) =
-      b * (A * (o5 + 1) + (o4 + 1) * dl - B * (o4 * o5 - 1)) +
-        ((c - 1) * o5 - (a + b)) * (B + dl) := by
-    linear_combination (B * o5 - dl) * ho4b
-  have h3 : 0 < (o5 + 1) * (b * A - a * B + (c - 1) * dl) := by
-    rw [key]; nlinarith [mul_pos hb hF1, mul_pos hY hBd]
-  exact (pos_iff_pos_of_mul_pos h3).1 (by linarith)
-
 /-! ### Geometry -/
 
 theorem o5f (F : S0xFac 9 s0x_S24 x) : Yf x 5 2 * o5_of x = Yf x 5 0 + Yf x 5 1 - 1 := by

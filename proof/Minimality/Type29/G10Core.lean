@@ -55,7 +55,6 @@ def a : ℝ := P.h * P.S / P.l
 def b : ℝ := 1 - P.δ - P.h * P.f / P.l
 def c : ℝ := P.g - 1 + P.k
 def e : ℝ := P.g * P.f
-def s : ℝ := 1 + P.r / P.l
 def t : ℝ := P.J + P.r * P.f / P.l
 def B0 : ℝ := 1 - P.δ + P.f
 def H0 : ℝ := 1 - P.δ + P.h * P.f

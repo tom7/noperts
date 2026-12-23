@@ -38,12 +38,6 @@ noncomputable def H025 (x : Fin 7 → ℝ³) : ℝ :=
     (omega3 x * o5_of x - 1) * (Gm x 1 1 - Gm x 0 1) +
     (omega3 x + 1) * (Gm x 0 2 - Gm x 1 2)
 
-private theorem yf52_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 5 2 := by
-  have T := T24.M4.type24OfFac F
-  have h52 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
-  rw [← (yf_obl F 5).2.2] at h52
-  exact h52
-
 private theorem yf30_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
   have T := T24.M4.type24OfFac F
   have h30 : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)

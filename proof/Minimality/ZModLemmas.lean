@@ -17,9 +17,6 @@ namespace Minimality
 theorem zmod4_add_one : (0 : ZMod 4) + 1 = 1 ∧ (1 : ZMod 4) + 1 = 2 ∧ (2 : ZMod 4) + 1 = 3 ∧
     (3 : ZMod 4) + 1 = 0 := by decide
 
-theorem zmod4_sub_one : (0 : ZMod 4) - 1 = 3 ∧ (1 : ZMod 4) - 1 = 0 ∧ (2 : ZMod 4) - 1 = 1 ∧
-    (3 : ZMod 4) - 1 = 2 := by decide
-
 theorem zmod4_cases (i : ZMod 4) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by revert i; decide
 
 theorem zmod5_add_one :

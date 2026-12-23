@@ -3816,9 +3816,6 @@ neighbours, and `xb` (4) in the triangle `(v, m1+, m2+) = (5, 0, 1)`), every tes
 
 namespace Efam
 
-/-- `T = t+ + t-`. -/
-noncomputable def T (tp tm : ℝ) : ℝ := tp + tm
-
 /-- `κ = T/(γ t-) - 1/(t+ t-)` of Lemma D. -/
 noncomputable def kappa (tp tm γ : ℝ) : ℝ := (tp + tm) / (γ * tm) - 1 / (tp * tm)
 

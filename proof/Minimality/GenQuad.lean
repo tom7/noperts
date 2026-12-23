@@ -1,7 +1,7 @@
 module
 
 public import Minimality.GenericLeaves
-public import Minimality.SameView
+public import Minimality.Type24Corner
 
 @[expose] public section
 
@@ -48,18 +48,6 @@ theorem lexClause_of_notM {p q r s b d1 d2 : ℝ³}
   · by_contra hc; push Not at hc; exact hn.2.2.1.1 (by linarith)
   · by_contra hc; push Not at hc; exact hn.2.2.2.1 (by linarith)
 
-/-- A valley pair in front of the peak pair: the clause holds for every metric. -/
-theorem lexClause_of_frontOf {p q r s b d1 d2 : ℝ³} (hb : b ≠ 0) (h : FrontOf p q r s b) :
-    LexClause p q r s b d1 d2 := by
-  obtain ⟨lam, mu, eta, hl0, hl1, hm0, hm1, he, hv⟩ := h
-  apply lexClause_of_notM
-  rintro ⟨h1, h2, h3, h4⟩
-  have hbb : 0 < ⟪b, b⟫ := real_inner_self_pos.mpr hb
-  have hz := congrArg (fun v => ⟪v, b⟫) hv
-  simp only [inner_add_left, inner_smul_left, conj_trivial] at hz
-  nlinarith [mul_pos he hbb, mul_nonneg hl0 hm0, mul_nonneg (sub_nonneg.2 hl1) hm0,
-    mul_nonneg hl0 (sub_nonneg.2 hm1), mul_nonneg (sub_nonneg.2 hl1) (sub_nonneg.2 hm1)]
-
 /-- **Quadruple form of RobUniLex**: it suffices to give each alternating quadruple's clause. -/
 theorem robUniLex_of_clauses {k : ℕ} {p : ZMod k → ℝ³} {b d1 d2 : ℝ³}
     (h : ∀ (B : ZMod k) (b' c' d' : ℕ), 0 < b' → b' < c' → c' < d' → d' < k →
@@ -83,55 +71,6 @@ theorem lexAny_of_clauses {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n 
     Minimality.Gen.LexAny F :=
   ⟨k, inferInstance, c, U, Dn, b, d1, d2, hk, hc, hcyc, hU, hD,
     robUniLex_of_clauses (p := fun i => x (c i)) h⟩
-
-/-- Cramer identity in ℝ³ (makes `FrontOf` a sign check of four determinants). -/
-theorem cramer3 (A C b w : ℝ³) :
-    (Minimality.Split.det3 A C b) • w =
-      (Minimality.Split.det3 w C b) • A + (Minimality.Split.det3 A w b) • C +
-        (Minimality.Split.det3 A C w) • b := by
-  ext i; fin_cases i <;> simp [Minimality.Split.det3] <;> ring
-
-/-- Core of `frontOf_of_det`: Cramer coefficients as quotients. -/
-theorem frontOf_of_cramer {p q r s b : ℝ³} (hΔ : Split.det3 (p - q) (r - s) b ≠ 0)
-    (hl0 : 0 ≤ Split.det3 (s - q) (r - s) b / Split.det3 (p - q) (r - s) b)
-    (hl1 : Split.det3 (s - q) (r - s) b / Split.det3 (p - q) (r - s) b ≤ 1)
-    (hm0 : 0 ≤ -Split.det3 (p - q) (s - q) b / Split.det3 (p - q) (r - s) b)
-    (hm1 : -Split.det3 (p - q) (s - q) b / Split.det3 (p - q) (r - s) b ≤ 1)
-    (he : 0 < -Split.det3 (p - q) (r - s) (s - q) / Split.det3 (p - q) (r - s) b) :
-    FrontOf p q r s b := by
-  refine ⟨Split.det3 (s - q) (r - s) b / Split.det3 (p - q) (r - s) b,
-    -Split.det3 (p - q) (s - q) b / Split.det3 (p - q) (r - s) b,
-    -Split.det3 (p - q) (r - s) (s - q) / Split.det3 (p - q) (r - s) b, hl0, hl1, hm0, hm1, he, ?_⟩
-  have hc := cramer3 (p - q) (r - s) b (s - q)
-  have hw : s - q = (Split.det3 (s - q) (r - s) b / Split.det3 (p - q) (r - s) b) • (p - q) +
-      (Split.det3 (p - q) (s - q) b / Split.det3 (p - q) (r - s) b) • (r - s) +
-      (Split.det3 (p - q) (r - s) (s - q) / Split.det3 (p - q) (r - s) b) • b := by
-    have := congrArg (fun v => (Split.det3 (p - q) (r - s) b)⁻¹ • v) hc
-    simp only [smul_add, smul_smul] at this
-    rw [inv_mul_cancel₀ hΔ, one_smul] at this
-    simpa only [div_eq_inv_mul] using this
-  simp only [neg_div]
-  generalize Split.det3 (s - q) (r - s) b / Split.det3 (p - q) (r - s) b = X at hw ⊢
-  generalize Split.det3 (p - q) (s - q) b / Split.det3 (p - q) (r - s) b = Y at hw ⊢
-  generalize Split.det3 (p - q) (r - s) (s - q) / Split.det3 (p - q) (r - s) b = Z at hw ⊢
-  linear_combination (norm := module) (-1 : ℝ) • hw
-
-/-- Front pair `p q` over `r s` along `b`, from determinant signs (orientation `Δ > 0`). -/
-theorem frontOf_of_det {p q r s b : ℝ³} (hΔ : 0 < Split.det3 (p - q) (r - s) b)
-    (hl0 : 0 ≤ Split.det3 (s - q) (r - s) b) (hl1 : Split.det3 (s - q) (r - s) b ≤ Split.det3 (p - q) (r - s) b)
-    (hm0 : 0 ≤ -Split.det3 (p - q) (s - q) b) (hm1 : -Split.det3 (p - q) (s - q) b ≤ Split.det3 (p - q) (r - s) b)
-    (he : Split.det3 (p - q) (r - s) (s - q) < 0) : FrontOf p q r s b :=
-  frontOf_of_cramer hΔ.ne' (div_nonneg hl0 hΔ.le) ((div_le_one hΔ).2 hl1)
-    (div_nonneg hm0 hΔ.le) ((div_le_one hΔ).2 hm1) (div_pos (by linarith) hΔ)
-
-/-- Mirror of `frontOf_of_det` for `Δ < 0`. -/
-theorem frontOf_of_det_neg {p q r s b : ℝ³} (hΔ : Split.det3 (p - q) (r - s) b < 0)
-    (hl0 : Split.det3 (s - q) (r - s) b ≤ 0) (hl1 : Split.det3 (p - q) (r - s) b ≤ Split.det3 (s - q) (r - s) b)
-    (hm0 : -Split.det3 (p - q) (s - q) b ≤ 0) (hm1 : Split.det3 (p - q) (r - s) b ≤ -Split.det3 (p - q) (s - q) b)
-    (he : 0 < Split.det3 (p - q) (r - s) (s - q)) : FrontOf p q r s b :=
-  frontOf_of_cramer hΔ.ne (div_nonneg_of_nonpos hl0 hΔ.le) ((div_le_one_of_neg hΔ).2 hl1)
-    (div_nonneg_of_nonpos hm0 hΔ.le) ((div_le_one_of_neg hΔ).2 hm1)
-    (div_pos_of_neg_of_neg (by linarith) hΔ)
 
 theorem lexClause_swap_left {p q r s b d1 d2 : ℝ³} :
     LexClause p q r s b d1 d2 ↔ LexClause q p r s b d1 d2 := by
@@ -288,10 +227,5 @@ def FrontDet (p q r s b : ℝ³) : Prop :=
     Split.det3 (p - q) (r - s) b ≤ Split.det3 (s - q) (r - s) b ∧
     -Split.det3 (p - q) (s - q) b ≤ 0 ∧ Split.det3 (p - q) (r - s) b ≤ -Split.det3 (p - q) (s - q) b ∧
     0 < Split.det3 (p - q) (r - s) (s - q))
-
-theorem FrontDet.frontOf {p q r s b : ℝ³} (h : FrontDet p q r s b) : FrontOf p q r s b := by
-  rcases h with ⟨h1, h2, h3, h4, h5, h6⟩ | ⟨h1, h2, h3, h4, h5, h6⟩
-  · exact frontOf_of_det h1 h2 h3 h4 h5 h6
-  · exact frontOf_of_det_neg h1 h2 h3 h4 h5 h6
 
 end Minimality.GenQuad

@@ -107,9 +107,6 @@ noncomputable def frameGram (x : Fin n → ℝ³) (v p q r : Fin n) (a b : Fin 3
 /-- the row matrix of a depth row `⟪U, W⟫` in frame coordinates -/
 def outerM (u w : Fin 3 → ℝ) (a b : Fin 3) : ℝ := u a * w b
 
-/-- the row matrix of a pivot triple: `⟨G, pivC ρ σ⟩ = -ρᵀ G σ` for symmetric `G` -/
-noncomputable def pivC (ρ σ : Fin 3 → ℝ) (a b : Fin 3) : ℝ := -(ρ a * σ b + ρ b * σ a) / 2
-
 theorem frameGram_eq (x : Fin n → ℝ³) (v p q r : Fin n) (a b : Fin 3) :
     frameGram x v p q r a b = ((frameE x v p q r)ᵀ * frameE x v p q r) a b :=
   (frame_gram x v p q r a b).symm

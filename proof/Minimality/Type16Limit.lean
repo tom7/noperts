@@ -34,26 +34,6 @@ open Finset Filter
 
 /-! ### Shapes from parameters -/
 
-/-- The normal-form shape with parameters `θ = (a, b, g, d, p, q, r)` in the frame
-`o; E₁, E₂, E₃`. -/
-noncomputable def nfShape (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) : Fin 7 → ℝ³ :=
-  ![nfP o E₁ E₂ E₃ 1 0 0, nfP o E₁ E₂ E₃ 0 (θ 2) (θ 3), nfP o E₁ E₂ E₃ (θ 0) (θ 1) 0,
-    nfP o E₁ E₂ E₃ 0 0 0, nfP o E₁ E₂ E₃ (θ 4) (θ 5) (θ 6), nfP o E₁ E₂ E₃ 0 1 0,
-    nfP o E₁ E₂ E₃ 0 0 1]
-
-/-- Every normal form is a shape from its parameters. -/
-theorem NF16.eq_nfShape {x : Fin 7 → ℝ³} (N : NF16 x) :
-    x = nfShape N.o N.E₁ N.E₂ N.E₃ ![N.a, N.b, N.g, N.d, N.p, N.q, N.r] := by
-  funext i
-  fin_cases i
-  · exact N.x0
-  · exact N.x1
-  · exact N.x2
-  · exact N.x3
-  · exact N.x4
-  · exact N.x5
-  · exact N.x6
-
 theorem tendsto_nfP {ι : Type*} {l : Filter ι} {o E₁ E₂ E₃ : ι → ℝ³} {o₀ F₁ F₂ F₃ : ℝ³}
     {α β γ : ι → ℝ} {α₀ β₀ γ₀ : ℝ} (ho : Tendsto o l (𝓝 o₀)) (h₁ : Tendsto E₁ l (𝓝 F₁))
     (h₂ : Tendsto E₂ l (𝓝 F₂)) (h₃ : Tendsto E₃ l (𝓝 F₃)) (hα : Tendsto α l (𝓝 α₀))
@@ -269,16 +249,6 @@ theorem eventually_tiesG {W : Type*} [Finite W]
 
 /-! ### Ties at the named views of type 16 -/
 
-/-- Two ties that are one equation for every shape (`SameTieG`). -/
-abbrev SameTie16 (v : (Fin 7 × Fin 7) ⊕ Fin 6) (s t : Fin 7) (v' : (Fin 7 × Fin 7) ⊕ Fin 6) (s' t' : Fin 7) : Prop :=
-  SameTieG v s t v' s' t'
-
-/-- One equation holds at every shape where the other does. -/
-theorem SameTie16.inner_eq_zero {v : (Fin 7 × Fin 7) ⊕ Fin 6} {s t : Fin 7}
-    {v' : (Fin 7 × Fin 7) ⊕ Fin 6} {s' t' : Fin 7} (h : SameTie16 v s t v' s' t')
-    (y : Fin 7 → ℝ³) (h0 : ⟪y s - y t, view16 y v⟫ = 0) : ⟪y s' - y t', view16 y v'⟫ = 0 :=
-  SameTieG.inner_eq_zero (fun _ _ _ => rfl) h y h0
-
 theorem OneTieAt.smul {V : Finset ℝ³} {u : ℝ³} (h : OneTieAt V u) {c : ℝ} (hc : c ≠ 0) :
     OneTieAt V (c • u) := by
   intro s hs t ht s' hs' t' ht' hst hst' e1 e2
@@ -291,33 +261,6 @@ theorem OneTieAt.smul {V : Finset ℝ³} {u : ℝ³} (h : OneTieAt V u) {c : ℝ
 def sgnB (b : Bool) : ℝ := if b then 1 else -1
 
 theorem sgnB_ne_zero (b : Bool) : sgnB b ≠ 0 := by cases b <;> norm_num [sgnB]
-
-/-- A labelled certificate at a named view, with 3, 4 or 5 corners. -/
-def CertL16 (y : Fin 7 → ℝ³) (v : (Fin 7 × Fin 7) ⊕ Fin 6) (ε : Bool) :
-    ((ZMod 3 → Fin 7) ⊕ (ZMod 4 → Fin 7) ⊕ (ZMod 5 → Fin 7)) → Prop :=
-  Sum.elim (fun lab => RimCertAt y (sgnB ε • view16 y v) lab)
-    (Sum.elim (fun lab => RimCertAt y (sgnB ε • view16 y v) lab)
-      (fun lab => RimCertAt y (sgnB ε • view16 y v) lab))
-
-/-- **Normalizing a certificate**: labels, a named view and a sign. -/
-theorem Cert16.exists_certL {y : Fin 7 → ℝ³} (h : Cert16 y) :
-    ∃ v ε L, CertL16 y v ε L := by
-  obtain ⟨u, ⟨v, c, hc0, rfl⟩, k, hk, z, hz⟩ := h.toN
-  have hpos : 0 < |c|⁻¹ := inv_pos.mpr (abs_pos.mpr hc0)
-  have hz' := hz.smul hpos
-  rw [smul_smul] at hz'
-  have hsg : |c|⁻¹ * c = sgnB (decide (0 < c)) := by
-    rcases lt_or_gt_of_ne hc0 with h | h
-    · rw [abs_of_neg h, sgnB, decide_eq_false (not_lt.mpr h.le)]
-      field_simp; simp
-    · rw [abs_of_pos h, sgnB, decide_eq_true h, inv_mul_cancel₀ h.ne']; simp
-  rw [hsg] at hz'
-  obtain ⟨lab, -, hat⟩ := hz'.toAt
-  refine ⟨v, decide (0 < c), ?_⟩
-  rcases hk with rfl | rfl | rfl
-  · exact ⟨Sum.inl lab, hat⟩
-  · exact ⟨Sum.inr (Sum.inl lab), hat⟩
-  · exact ⟨Sum.inr (Sum.inr lab), hat⟩
 
 end Minimality
 

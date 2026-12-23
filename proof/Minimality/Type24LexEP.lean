@@ -13,7 +13,6 @@ public import Minimality.RimHDN
 public import Minimality.Type24DS
 public import Minimality.SplitLeaf
 public import Minimality.Type24SAT.K24.Wire24
-public import Minimality.Type24NoCoplanar
 
 /-!
 # Task FG / FH2: `LexAny → EdgePlaneAny` for type 24 (unconditional)
@@ -39,7 +38,7 @@ Route:
 
 open scoped RealInnerProductSpace Topology
 open Finset Filter
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Z0 Minimality.T24.NC
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Z0
 
 namespace Minimality.T24.LexEP
 

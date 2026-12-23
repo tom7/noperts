@@ -32,30 +32,9 @@ noncomputable def EP (x : Fin 7 → ℝ³) : ℝ := ⟪x 6 - x 1, x 4 - x 0⟫
 /-- the inputs of (6) that come from other Parts: `E > 0`, `D < E` (`nu_pos`), `D' > 0`, `D' < E'`. -/
 def SixIn (x : Fin 7 → ℝ³) : Prop := 0 < EE x ∧ DD x < EE x ∧ 0 < DP x ∧ DP x < EP x
 
-/-- the pencil direction `T(y) = y B - C` -/
-noncomputable def bv (x : Fin 7 → ℝ³) (y : ℝ) : ℝ³ := y • (x 2 - x 1) - (x 6 - x 1)
-
 /-! ### rims -/
 
 /-! ### inner products with the pencil -/
-
-theorem e0 (y : ℝ) : ⟪x 0 - x 1, bv x y⟫ = y * Gm x 0 1 - Gm x 0 2 := by
-  obtain ⟨-, g01, g02, -⟩ := A88.gm_inner x
-  unfold bv; rw [inner_sub_right, real_inner_smul_right, g01, g02]
-
-theorem e2 (y : ℝ) : ⟪x 2 - x 1, bv x y⟫ = y * Gm x 1 1 - Gm x 1 2 := by
-  obtain ⟨-, -, -, g11, g12, -⟩ := A88.gm_inner x
-  unfold bv; rw [inner_sub_right, real_inner_smul_right, g11, g12]
-
-theorem e5 (y : ℝ) : ⟪x 5 - x 0, bv x y⟫ = y * EE x - DD x := by
-  unfold bv EE DD
-  rw [inner_sub_right, real_inner_smul_right, real_inner_comm (x 5 - x 0) (x 2 - x 1),
-    real_inner_comm (x 5 - x 0) (x 6 - x 1)]
-
-theorem e4 (y : ℝ) : ⟪x 4 - x 0, bv x y⟫ = y * DP x - EP x := by
-  unfold bv DP EP
-  rw [inner_sub_right, real_inner_smul_right, real_inner_comm (x 4 - x 0) (x 2 - x 1),
-    real_inner_comm (x 4 - x 0) (x 6 - x 1)]
 
 /-! ### facet signs along the pencil, `0 < y < 1` -/
 

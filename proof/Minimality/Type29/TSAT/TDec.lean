@@ -159,10 +159,6 @@ def rowWc (U : List LitW) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
   (fam == 43 && chk43 (p.getD 0 0) (p.getD 1 0) (p.getD 2 0) cl))))
   )))))))))))))))
 
-/-- The check of a packed row. -/
-def rowW (U : List LitW) (chunks : List (List W)) (n : Nat) : Bool :=
-  rowWc U (decRow n).1 (decRow n).2.1 ((decRow n).2.2.map (litOfCW chunks))
-
 variable {x : Fin 7 → ℝ³}
 
 /-- **A checked row holds** under `rhoW` of every non-Rupert type 29 shape, given the class literals `U`. -/

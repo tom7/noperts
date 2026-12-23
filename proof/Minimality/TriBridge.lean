@@ -127,18 +127,6 @@ theorem noThreeCollinear_of_not_isRupert {V : Finset ℝ³} (hV : V.card = 7)
   obtain ⟨y, hy, hyh⟩ := exists_mem_convexHull_erase_of_collinear hp hq hr hpq hpr hqr h
   exact hR (isRupert_of_mem_convexHull_erase hV hsol hy hyh)
 
-/-- Strong general position at two facets `Q1`, `Q2` meeting in `v` (all depths
-distinct; the theorems use the weaker `TriGenFar`, see `TriGen.far`):
-for the line of their planes (any direction `e ≠ 0` along which supporting
-functionals of both vanish from `v`), no segment of `V` is parallel to it and the
-depths along it are distinct. -/
-def TriGen (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      (∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p ≠ c • e) ∧
-      Set.InjOn (fun p : ℝ³ => ⟪p, e⟫) (V : Set ℝ³)
-
 /-- General position for Lemma T at the line of the planes of two facets `Q1`,
 `Q2` (through `v`): no segment between points of `V` is parallel to the line,
 and the far ends of the two faces in the shadow (the point of `Q1` where `f2`
@@ -151,12 +139,6 @@ def TriGenFar (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
       (∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p ≠ c • e) ∧
       ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
         ⟪p, e⟫ ≠ ⟪q, e⟫
-
-theorem TriGen.far {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V)
-    (h : TriGen V Q1 Q2 v) : TriGenFar V Q1 Q2 v := by
-  intro f1 f2 z1 n1 z2 n2 e he e1 e2
-  obtain ⟨hpar, hZ⟩ := h f1 f2 z1 n1 z2 n2 e he e1 e2
-  exact ⟨hpar, fun p hp q hq hpq _ _ hd => hpq (hZ (h1V hp) (h2V hq) hd)⟩
 
 end Minimality
 

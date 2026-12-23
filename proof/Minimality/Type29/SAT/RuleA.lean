@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type29.SAT.Rule2
 public import Minimality.Type29.SAT.Dec
+public import Minimality.Type29.SAT.Rule2
+public import Minimality.SATRow
 
 @[expose] public section
 
@@ -38,10 +39,5 @@ theorem ruleOK_sound {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x) (hx : Functi
     have e : rho (geoF F) V.tru = true := rho_proper _
     simp [lfalse, evalL, e]
   · rw [← Bool.not_eq_true]; exact fun he' => hn ⟨l, h0, he'⟩
-
-/-- A packed row is not a rule row, or its rule check passes. -/
-def ruleD (chunks : List (List V)) (n : Nat) : Bool :=
-  let r := decRow n
-  r.1 != 17 || ruleOK r.2.1 (r.2.2.map (litOfC chunks))
 
 end Minimality.H29.SAT

@@ -1,9 +1,7 @@
 module
 
-public import Minimality.Type24CoverCell
+public import Minimality.CornerEQCert
 public import Minimality.Type24CoverOB1
-public import Minimality.Type24CoverCircuit
-public import Minimality.Type24CoverK836
 
 /-!
 # Type24CoverK836Cell
@@ -27,8 +25,7 @@ set_option maxHeartbeats 1000000
 set_option linter.dupNamespace false
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CornerEQ Minimality.CoverOB1 Minimality.CoverCell
-  Minimality.CoverOB1.Circuit Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.CoverOB1.K836
+open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CornerEQ Minimality.CoverOB1 Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
 
 namespace Minimality.CoverOB1.K836Cell
 
@@ -101,17 +98,6 @@ end L1
 
 section L2
 
-/-- Cramer circuit multiplier `α_i = s * (-1)^i * det(symCoords R_j on Pi, j ≠ i)`. -/
-def circuitAlpha {m : ℕ} (R : Fin (m + 1) → Fin 3 → Fin 3 → ℝ)
-    (Pi : Fin m → Fin 6) (s : ℝ) (i : Fin (m + 1)) : ℝ :=
-  s * (-1 : ℝ) ^ (i : ℕ) *
-    (Matrix.of fun (j : Fin m) (p : Fin m) => symCoords (R (i.succAbove j)) (Pi p)).det
-
-/-- Circuit coordinate evaluation `β_c = ∑ i, α_i * symCoords (R_i) c`. -/
-def circuitBeta {m : ℕ} (R : Fin (m + 1) → Fin 3 → Fin 3 → ℝ)
-    (Pi : Fin m → Fin 6) (s : ℝ) (c : Fin 6) : ℝ :=
-  ∑ i : Fin (m + 1), circuitAlpha R Pi s i * symCoords (R i) c
-
 end L2
 
 /-! ### Frame helpers for general `Y` -/
@@ -122,106 +108,6 @@ end FrameY
 
 /-! ### Symbolic pivot rows, instance rows, and `K836Cell` -/
 
-def cross3 (u v : Fin 3 → ℝ) : Fin 3 → ℝ :=
-  ![u 1 * v 2 - u 2 * v 1, u 2 * v 0 - u 0 * v 2, u 0 * v 1 - u 1 * v 0]
-
-def n26_3 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ := cross3 (Y 6 - Y 2) (Y 3 - Y 2)
-def n02_5 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ := cross3 (Y 2 - Y 0) (Y 5 - Y 0)
-def n60_4 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ := cross3 (Y 0 - Y 6) (Y 4 - Y 6)
-
-/-- Symbolic `ρ` for the 5 pivot triples `T436, T574, T591, T741, T904`. -/
-def rhoT (Y : Fin 7 → Fin 3 → ℝ) : Fin 5 → Fin 3 → ℝ
-  | 0 => Y 2 - Y 3
-  | 1 => cross3 (n26_3 Y) ![0, 0, 1]
-  | 2 => cross3 (n02_5 Y) (n26_3 Y)
-  | 3 => cross3 (n26_3 Y) (n60_4 Y)
-  | 4 => Y 0 - Y 6
-
-/-- Symbolic `σ` for the 5 pivot triples `T436, T574, T591, T741, T904`. -/
-def sigT (Y : Fin 7 → Fin 3 → ℝ) : Fin 5 → Fin 3 → ℝ
-  | 0 => Y 5 - Y 0
-  | 1 => Y 4 - Y 0
-  | 2 => Y 2 - Y 6
-  | 3 => Y 6 - Y 0
-  | 4 => Y 1 - Y 2
-
-/-- Pivot matrices `C_t = pivC (rhoT Y t) (sigT Y t)` for `t : Fin 5`. -/
-noncomputable def C5 (Y : Fin 7 → Fin 3 → ℝ) (t : Fin 5) : Fin 3 → Fin 3 → ℝ :=
-  pivC (rhoT Y t) (sigT Y t)
-
-/-- Instance rows `M0..M3` as a function of `Y`. -/
-noncomputable def MrowY (Y : Fin 7 → Fin 3 → ℝ) : Fin 4 → Fin 3 → Fin 3 → ℝ :=
-  ![symOuter (Y 5 - Y 0) (Y 5 - Y 0),
-    symOuter (Y 2 - Y 5) (Y 5 - Y 0),
-    symOuter (Y 5 - Y 4) (Y 5 - Y 0),
-    symOuter (Y 5 - Y 6) (Y 5 - Y 0)]
-
-/-- Validity literals for `pivLeaf_poly` at shape `Y`. -/
-def PivValid (Y : Fin 7 → Fin 3 → ℝ) {k : ℕ} [NeZero k] (cyc : ZMod k → Fin 7)
-    (ρ σ q0 s0 : Fin 3 → ℝ) : Prop :=
-  (∀ i : ZMod k, ∀ w : Fin 7, w ≠ cyc i → w ≠ cyc (i + 1) →
-    0 ≤ (Matrix.of ![Y (cyc (i + 1)) - Y (cyc i), Y w - Y (cyc i), ρ]).det) ∧
-  (∀ i : ZMod k, ∀ w : Fin 7, w ≠ cyc i → w ≠ cyc (i + 1) →
-    0 < (Matrix.of ![Y (cyc (i + 1)) - Y (cyc i), Y w - Y (cyc i), q0]).det) ∧
-  (∀ i : ZMod k, 0 ≤ omega σ (Y (cyc (i + 1)) - Y (cyc i)) (Y (cyc (i + 2)) - Y (cyc i))) ∧
-  (∀ i : ZMod k, 0 < omega s0 (Y (cyc (i + 1)) - Y (cyc i)) (Y (cyc (i + 2)) - Y (cyc i)))
-
-/-- Circuit row lists for `e1, e2, e3` (with `e0` handled directly by `M0 = symOuter u u`). -/
-noncomputable def rowsE1 (Y : Fin 7 → Fin 3 → ℝ) : Fin 4 → Fin 3 → Fin 3 → ℝ :=
-  ![C5 Y 0, C5 Y 3, C5 Y 4, MrowY Y 1]
-
-noncomputable def rowsE2 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → Fin 3 → Fin 3 → ℝ :=
-  ![C5 Y 1, C5 Y 2, MrowY Y 2]
-
-noncomputable def rowsE3 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → Fin 3 → Fin 3 → ℝ :=
-  ![C5 Y 1, C5 Y 2, MrowY Y 3]
-
-def piE1 : Fin 3 → Fin 6 := ![1, 2, 5]
-def piE2 : Fin 2 → Fin 6 := ![2, 4]
-def piE3 : Fin 2 → Fin 6 := ![3, 4]
-
-/-- **The semialgebraic cell `K836Cell Y`** around `k00836` (`OB1-K836-CELL-SPEC.md`, sec. 5). -/
-def K836Cell (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
-  -- (a) Pivot-leaf validity for T436, T574, T591, T741, T904
-  PivValid Y cA (rhoT Y 0) (sigT Y 0) qA qA ∧
-  PivValid Y cB (rhoT Y 1) (sigT Y 1) qB qB ∧
-  PivValid Y cB (rhoT Y 2) (sigT Y 2) qB qB ∧
-  PivValid Y cC (rhoT Y 3) (sigT Y 3) qC qC ∧
-  PivValid Y cD (rhoT Y 4) (sigT Y 4) qD qD ∧
-  -- (b) Instance 04625/62/5+@05-3-1+ facet and det literals
-  0 < (Matrix.of ![Y 2 - Y 1, Y 6 - Y 1, Y 5 - Y 0]).det *
-        (Matrix.of ![Y 2 - Y 1, Y 6 - Y 1, Y 0 - Y 1]).det ∧
-  (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 5 - Y 0]).det *
-    (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det < 0 ∧
-  (Matrix.of ![Y 4 - Y 3, Y 6 - Y 3, Y 5 - Y 0]).det *
-    (Matrix.of ![Y 4 - Y 3, Y 6 - Y 3, Y 0 - Y 3]).det < 0 ∧
-  (Matrix.of ![Y 0 - Y 1, Y 2 - Y 1, Y 6 - Y 1]).det *
-    (Matrix.of ![Y 4 - Y 0, Y 2 - Y 6, Y 5 - Y 0]).det < 0 ∧
-  (Matrix.of ![Y 0 - Y 1, Y 2 - Y 1, Y 6 - Y 1]).det *
-    (Matrix.of ![Y 6 - Y 4, Y 2 - Y 6, Y 5 - Y 0]).det < 0 ∧
-  0 < (Matrix.of ![Y 0 - Y 1, Y 2 - Y 1, Y 6 - Y 1]).det *
-        (Matrix.of ![Y 5 - Y 2, Y 2 - Y 6, Y 5 - Y 0]).det ∧
-  (Matrix.of ![Y 0 - Y 1, Y 2 - Y 1, Y 6 - Y 1]).det *
-    (Matrix.of ![Y 0 - Y 5, Y 2 - Y 6, Y 3 - Y 0]).det < 0 ∧
-  -- (c) Circuit minor sign literals for e1, e2, e3
-  (∀ i : Fin 4, 0 ≤ circuitAlpha (rowsE1 Y) piE1 (-1) i) ∧
-  0 < circuitBeta (rowsE1 Y) piE1 (-1) 0 ∧
-  0 ≤ circuitBeta (rowsE1 Y) piE1 (-1) 3 ∧
-  0 ≤ circuitBeta (rowsE1 Y) piE1 (-1) 4 ∧
-  (∀ i : Fin 3, 0 ≤ circuitAlpha (rowsE2 Y) piE2 (-1) i) ∧
-  0 ≤ circuitBeta (rowsE2 Y) piE2 (-1) 0 ∧
-  0 ≤ circuitBeta (rowsE2 Y) piE2 (-1) 1 ∧
-  0 ≤ circuitBeta (rowsE2 Y) piE2 (-1) 3 ∧
-  0 ≤ circuitBeta (rowsE2 Y) piE2 (-1) 5 ∧
-  (0 < circuitBeta (rowsE2 Y) piE2 (-1) 0 ∨ 0 < circuitBeta (rowsE2 Y) piE2 (-1) 1) ∧
-  (∀ i : Fin 3, 0 ≤ circuitAlpha (rowsE3 Y) piE3 (-1) i) ∧
-  0 ≤ circuitBeta (rowsE3 Y) piE3 (-1) 0 ∧
-  0 ≤ circuitBeta (rowsE3 Y) piE3 (-1) 1 ∧
-  0 ≤ circuitBeta (rowsE3 Y) piE3 (-1) 2 ∧
-  0 ≤ circuitBeta (rowsE3 Y) piE3 (-1) 5 ∧
-  (0 < circuitBeta (rowsE3 Y) piE3 (-1) 0 ∨ 0 < circuitBeta (rowsE3 Y) piE3 (-1) 1 ∨
-    0 < circuitBeta (rowsE3 Y) piE3 (-1) 2)
-
 /-! ### Symmetry helpers for `pivC` and `symOuter` -/
 
 /-! ### Main cell theorem -/
@@ -229,11 +115,6 @@ def K836Cell (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
 /-! ### Satisfiability at the centre `Yd` -/
 
 section Sat
-
-/-- A second point `Y1 ≠ Yd` inside the `h* = 7.249e-4` box (`dY3[2] = 1/2000`, `0345` coplanar). -/
-noncomputable def Y1 : Fin 7 → Fin 3 → ℝ := ![![1, 0, 0], ![0, 0, 0], ![0, 1, 0],
-  ![969/1000, 119/125, 1943/2000], ![951/1000, 13/250, 983/1000],
-  ![31759/31250, 123067/125000, 54309/1000000], ![0, 0, 1]]
 
 end Sat
 

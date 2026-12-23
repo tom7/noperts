@@ -1,7 +1,6 @@
 module
 
 public import Minimality.TentApex
-public import Minimality.CornerTransfer
 public import Minimality.Type24OutsideCbar
 public import Minimality.M4bType24
 public import Minimality.M4Type24
@@ -41,27 +40,6 @@ def ROff (x : Fin 7 → ℝ³) : Prop :=
 /-- Off `OB1` with `a4 >= 1` and `a5 >= 1` (the complement of S7's last hypothesis). -/
 def OffWall (x : Fin 7 → ℝ³) : Prop :=
   ¬ H24K.SAT.OB1 x ∧ 1 ≤ oblX0 x 4 ∧ 1 ≤ oblX0 x 5
-
-/-- A1: `a5 > 1`, `sigma <= 1` (in the `h346` form `f8(x0) <= f8(x5)`, A1PLAN section 1). -/
-def A1 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  1 < oblX0 x 5 ∧ F.f 8 (x 0) ≤ F.f 8 (x 5)
-
-/-- A2: `a5 > 1`, `sigma > 1`. -/
-def A2 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  1 < oblX0 x 5 ∧ F.f 8 (x 5) < F.f 8 (x 0)
-
-/-- C_a: `a5 < 1`, `sigma >= 1`, `a4 > 1`, `tau <= 1` (`tau <= 1` iff `f6(x0) <= f6(x4)`). -/
-def CA (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  oblX0 x 5 < 1 ∧ F.f 8 (x 5) ≤ F.f 8 (x 0) ∧ 1 < oblX0 x 4 ∧ F.f 6 (x 0) ≤ F.f 6 (x 4)
-
-/-- C_b: `a5 < 1`, `sigma >= 1`, `a4 <= 1`, `nC < 0`, `tau < 1`. -/
-def CB (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  oblX0 x 5 < 1 ∧ F.f 8 (x 5) ≤ F.f 8 (x 0) ∧ oblX0 x 4 ≤ 1 ∧ nC x < 0 ∧ F.f 6 (x 0) < F.f 6 (x 4)
-
-/-- C_c: the rest of `a5 < 1`, `sigma >= 1`. -/
-def CC (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  oblX0 x 5 < 1 ∧ F.f 8 (x 5) ≤ F.f 8 (x 0) ∧ oblX0 x 4 ≤ 1 ∧
-    ¬ (nC x < 0 ∧ F.f 6 (x 0) < F.f 6 (x 4))
 
 /-! ### sigma and tau in the `h`-forms -/
 
@@ -151,32 +129,5 @@ theorem resid24_frame_signs {x : Fin 7 → ℝ³} (h : Resid24 x) (hO : ¬ H24K.
 /-! ### The covering theorem -/
 
 /-! ### `a4 > 1` and `a5 > 1` contradict `not Q45HalfPred` -/
-
-/-- If `a4 > 1` and `a5 > 1` then `Q45HalfPred` holds (all three clauses of `Q45HalfHyp`, for every
-decomposition).  So `Hole24R` forces `a4 <= 1` or `a5 <= 1`. -/
-theorem q45HalfPred_of_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (ha4 : 1 < oblX0 x 4) (ha5 : 1 < oblX0 x 5) : Q45HalfPred F := by
-  intro s t hs ht _ hdec
-  have h0 : F.f 5 (x 0) < 0 := F.neg 5 0 (by decide)
-  have e4 : F.f 5 (x 4) = oblX0 x 4 * F.f 5 (x 0) := by
-    rw [Minimality.T24.M4.fac_eval F 5 4, F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)]; ring
-  have e5 : F.f 5 (x 5) = oblX0 x 5 * F.f 5 (x 0) := by
-    rw [Minimality.T24.M4.fac_eval F 5 5, F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)]; ring
-  have g4 : F.f 5 (x 4) - F.f 5 (x 0) < 0 := by rw [e4]; nlinarith
-  have g5 : F.f 5 (x 5) - F.f 5 (x 0) < 0 := by rw [e5]; nlinarith
-  have ev := congrArg (fun v => ⟪F.N 5, v⟫) hdec
-  rw [inner_add_right, real_inner_smul_right, real_inner_smul_right,
-    ← F.hN 5 (x 3) (x 0), ← F.hN 5 (x 4) (x 0), ← F.hN 5 (x 5) (x 0)] at ev
-  have i40 : ⟪F.N 5, x 4 - x 0⟫ = F.f 5 (x 4) - F.f 5 (x 0) := (F.hN 5 _ _).symm
-  have i50 : ⟪F.N 5, x 5 - x 0⟫ = F.f 5 (x 5) - F.f 5 (x 0) := (F.hN 5 _ _).symm
-  have i34 : ⟪F.N 5, x 3 - x 4⟫ = F.f 5 (x 3) - F.f 5 (x 4) := (F.hN 5 _ _).symm
-  have i35 : ⟪F.N 5, x 3 - x 5⟫ = F.f 5 (x 3) - F.f 5 (x 5) := (F.hN 5 _ _).symm
-  refine ⟨fun _ => ⟨fun _ => ?_, fun h1 => ?_⟩, fun _ => ⟨fun _ => ?_, fun h1 => ?_⟩, fun _ => ⟨?_, ?_⟩⟩
-  · rw [i50]; exact g5
-  · rw [i34]; nlinarith [mul_pos (sub_pos.mpr h1) (neg_pos.mpr g4), mul_pos ht (neg_pos.mpr g5)]
-  · rw [i40]; exact g4
-  · rw [i35]; nlinarith [mul_pos (sub_pos.mpr h1) (neg_pos.mpr g5), mul_pos hs (neg_pos.mpr g4)]
-  · rw [i40]; exact g4
-  · rw [i50]; exact g5
 
 end Minimality.T24.Reg

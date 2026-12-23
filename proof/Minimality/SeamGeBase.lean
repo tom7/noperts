@@ -5,7 +5,6 @@ public import Minimality.SeamRouteFrame
 public import Minimality.FaceTieBridge
 public import Minimality.ResidueRows
 public import Minimality.MidG0SeamS
-public import Minimality.SeamGe
 
 @[expose] public section
 

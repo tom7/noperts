@@ -4,7 +4,6 @@ public import MathlibSubset
 public import Basic
 public import Minimality.SVC
 public import Minimality.TailClassALits
-public import Minimality.TailK1aZ16Base
 public import Minimality.TailK2Closed
 
 /-!

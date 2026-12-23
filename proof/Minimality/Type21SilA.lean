@@ -1,10 +1,9 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type29HDN
+public import Minimality.Type29Faces
 
 @[expose] public section
-
 
 set_option autoImplicit true
 set_option linter.unusedVariables false
@@ -30,16 +29,6 @@ theorem h21_binet (A B u w : ℝ³) :
     ⟪A, u⟫ * ⟪B, w⟫ - ⟪A, w⟫ * ⟪B, u⟫ = ⟪cross A B, cross u w⟫ := by
   simp only [inner3, cross_apply_zero, cross_apply_one, cross_apply_two]
   ring
-
-theorem h21_cross_ne {A B u w : ℝ³} (hu : 0 < ⟪A, u⟫) (hv : ⟪B, u⟫ < 0)
-    (hA : ⟪A, w⟫ ≤ 0) (hB : ⟪B, w⟫ ≤ 0) (hs : ⟪A, w⟫ < 0 ∨ ⟪B, w⟫ < 0) :
-    cross A B ≠ 0 := by
-  intro h
-  have := h21_binet A B u w
-  rw [h] at this
-  simp only [inner_zero_left] at this
-  rcases hs with hs | hs <;> nlinarith [mul_pos hu (neg_pos.2 hv), mul_nonneg_of_nonpos_of_nonpos hA hv.le,
-    mul_nonpos_of_nonneg_of_nonpos hu.le hB, mul_neg_of_pos_of_neg hu hv]
 
 /-- A vector orthogonal to both is a multiple of the cross product. -/
 theorem h21_mul_cross {A B d : ℝ³} (hc : cross A B ≠ 0) (h1 : ⟪A, d⟫ = 0) (h2 : ⟪B, d⟫ = 0) :

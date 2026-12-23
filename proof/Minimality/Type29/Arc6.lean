@@ -2,7 +2,6 @@ module
 
 public import MathlibSubset
 public import Minimality.TailClassALits
-public import Minimality.TailK1aZ16Base
 public import Minimality.TailK2Closed
 public import Minimality.Type29.QuadViews
 

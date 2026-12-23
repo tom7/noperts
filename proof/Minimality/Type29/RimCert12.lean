@@ -363,10 +363,6 @@ theorem strict_rows12 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.im
 
 /-! ### Step 3: the certificate -/
 
-/-- The total coefficient `k` of the `4 * 12` rows. -/
-def rimSum12 (a b h c e k s t : ℝ) (V : Fin 12 → Fin 4 → Fin 3 → ℝ) (j : Fin 6) : ℝ :=
-  ∑ m : Fin 12, ∑ i : Fin 4, rimRowC a b h c e k s t (rimPair12 m i) (V m i) j
-
 section geom12
 variable {x : Fin 7 → ℝ³}
 

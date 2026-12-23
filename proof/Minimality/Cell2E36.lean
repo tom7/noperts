@@ -29,9 +29,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## Facet signs at `b = x6 - x3` (metric-free) -/
 
-theorem nb_eq (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
-    ⟪F.N t, x 6 - x 3⟫ = F.f t (x 6) - F.f t (x 3) := (F.hN t _ _).symm
-
 /-! ## The depth row `z0 < z2` at `b` -/
 
 theorem aux_e1 (e0 e2 : ℝ³) (w : ℝ) :

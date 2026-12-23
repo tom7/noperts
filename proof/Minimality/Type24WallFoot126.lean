@@ -56,11 +56,6 @@ theorem f4_rel (F : S0xFac 9 s0x_S24 x) : F.f 4 (x 2) - F.f 4 (x 1) = omega4 x *
 
 /-! ## The foot `r26` -/
 
-/-- The foot of the tie `z2 = z6` on the wall line of `126`: `r26 = (g_b - G_bc) / (g_c - G_bc)`. -/
-noncomputable def r26 (x : Fin 7 → ℝ³) : ℝ :=
-  (⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫) /
-    (⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫)
-
 /-! ## L2 = CW2: Lemma F4 on wall `126` (cells `0.5.2.6` above the window, `0.2.6.4` below it) -/
 
 /-! ## L3 = WF2: the window foot on wall `126` (pentagon `0.4.6.2.5`) -/

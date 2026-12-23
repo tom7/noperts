@@ -15,7 +15,6 @@ public import Minimality.Generic.LimitSeq
 public import Minimality.Type29.Bridge
 public import Minimality.Sector
 public import Minimality.Type16Sector
-public import Minimality.Type29.CertTie
 
 @[expose] public section
 

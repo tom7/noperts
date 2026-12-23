@@ -549,7 +549,6 @@ theorem det3_add_mid (v w w' u : ℝ³) : det3 v (w + w') u = det3 v w u + det3 
 theorem det3_smul_mid (v w u : ℝ³) (c : ℝ) : det3 v (c • w) u = c * det3 v w u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-
 theorem det3_mid_right (v u : ℝ³) : det3 v u u = 0 := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
@@ -736,9 +735,6 @@ theorem det3_add_right (v w x y : ℝ³) : det3 v w (x + y) = det3 v w x + det3 
 
 theorem det3_smul_right (v w x : ℝ³) (c : ℝ) : det3 v w (c • x) = c * det3 v w x := by
   simp [det3, real_inner_smul_right]
-
-theorem det3_self_right' (v w : ℝ³) : det3 v w w = 0 := by
-  simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 /-- **Case I** (§2B): the face `Q = V ∩ {z = h}` has at
 least three points, in strictly convex position; below it are exactly two

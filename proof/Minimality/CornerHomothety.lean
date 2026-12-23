@@ -1,8 +1,7 @@
 module
-public import Minimality.SameView
 public import Minimality.RimCellClosed
 public import MathlibSubset
-public import Minimality.CornerSnap
+public import Minimality.Type24WP
 
 /-!
 # Lemma LH (Laplacian homothety) and the scaling normal form of a metric

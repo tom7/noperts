@@ -62,7 +62,6 @@ theorem resS1_of_b17 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t
   exact resS1_reduce F (facts_hx3 hF) (facts_ht hF) ((n5_F5_neg_iff F).2 hd) (facts_h7 hF)
     (facts_hb2 hF) (facts_hnl hF)
 
-
 /-! ## frame coordinates and the mirror rows in inner-product form -/
 
 theorem hxY (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
@@ -87,10 +86,6 @@ theorem vA (A C : ℝ³) (w : ℝ) :
     ⟪C - A, A + w • C⟫ = ⟪A, C⟫ + w * ⟪C, C⟫ - ⟪A, A⟫ - w * ⟪A, C⟫ := by
   simp only [inner_sub_left, inner_add_right, real_inner_smul_right, real_inner_comm A C]; ring
 
-theorem vB (A B : ℝ³) (w : ℝ) :
-    ⟪B - A, A + w • B⟫ = ⟪A, B⟫ + w * ⟪B, B⟫ - ⟪A, A⟫ - w * ⟪A, B⟫ := by
-  simp only [inner_sub_left, inner_add_right, real_inner_smul_right, real_inner_comm A B]; ring
-
 /-- mirror rows (19) and (28) as inner products, `A = x0 - x1`, `C = x6 - x1`, `w = omega3 x` -/
 theorem mirror_rows {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) :
@@ -106,17 +101,6 @@ theorem mirror_rows {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x
   refine ⟨?_, e5⟩
   have : x 6 - x 0 = (x 6 - x 1) - (x 0 - x 1) := by abel
   rw [this, vA] at e6
-  linarith
-
-theorem crown_row {F : S0xFac 9 s0x_S24 x} (h7 : 0 < ⟪F.N 7, V012 x⟫) :
-    omega3 x * (⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 0 - x 1, x 2 - x 1⟫) <
-      ⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 2 - x 1⟫ := by
-  have h := (n7_V012_nonpos_iff F).not.1 (not_le.2 h7)
-  have h' := not_le.1 h
-  simp only [bE9, capView, one_smul, zero_smul, add_zero] at h'
-  have : x 2 - x 0 = (x 2 - x 1) - (x 0 - x 1) := by abel
-  have e := sub_neg.2 h'
-  rw [← inner_sub_left, this, vB] at e
   linarith
 
 theorem cs_strict (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) :
@@ -145,25 +129,6 @@ theorem hl_of_fac (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   have h2 : 0 < Yf x 4 1 * omega4 x * (-F.f 4 (x 1)) :=
     mul_pos (mul_pos hb0 ho) (by linarith)
   nlinarith
-
-/-- wrapper for `gate23_lexAny`: hypotheses `B17Facts`, `i > k` (`⟨A,B⟩ < ⟨B,C⟩`) and `K ≤ L`. -/
-theorem gate23_of_b17 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
-    (hik : ⟪x 0 - x 1, x 2 - x 1⟫ < ⟪x 2 - x 1, x 6 - x 1⟫)
-    (hKL : F.f 6 (x 6) ≤ F.f 6 (x 0)) : Gen.LexAny F := by
-  have hCR := facts_dom hF
-  have hO : OB1 x := hCR.1
-  have hq := facts_hq hF
-  have hr := facts_hr hF
-  have hw := w_pos hCR
-  have hwp := w_mul_p F
-  have hp := p_pos F
-  obtain ⟨h19, -⟩ := mirror_rows hCR hq
-  have h7 : 0 < ⟪F.N 7, V012 x⟫ := by
-    have hb : BoxL2 x F := by unfold B17Facts at hF; exact hF.2.1
-    exact hb.2
-  refine gate23_lexAny F (Yf x 3 0) (Yf x 3 1) (Yf x 3 2) (omega3 x) (hxY F 3) hp hq (by linarith) hw
-    (by linarith) h19 (crown_row h7) (cs_strict F hO) hik hO.2.2 hO.2.1 hKL (hl_of_fac F hCR)
-
 
 /-! ## the `d <= 1` branch -/
 
@@ -387,7 +352,6 @@ theorem d1_le_of_b17 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t
   d1_le_open38 F (facts_hx3 hF) (facts_hs hF) (facts_ht hF) (hst_of_fac F (facts_hx3 hF) (facts_hs hF)
     (facts_ht hF)) hs1 h8E (h5_of_d hd) (facts_h7 hF) (b1_nonneg (crownFacts_of_b17 hF) hd) (b12_of_b17 hF hd)
     (b16_of_b17 (crownFacts_of_b17 hF) hd) hb64 (facts_hnl hF)
-
 
 /-! ## reductions of the residue Props to `Open38` and named exceptions -/
 

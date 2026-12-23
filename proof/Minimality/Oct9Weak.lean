@@ -436,9 +436,6 @@ theorem weak_tau3 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
   rw [e1, e2, e3, e4] at h4
   linarith
 
-theorem det3_neg_mid (a b c : ℝ³) : det3 a (-b) c = -det3 a b c := by
-  simp only [det3_expand, PiLp.neg_apply]; ring
-
 /-- **Lemma 9.11, the 4-cycle `(y, p, y', p')`** (closing by `y`, lower chain on
 the top face), for a tilt `v` with the three sign conditions. -/
 theorem isRupert_weak_cycle4 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')

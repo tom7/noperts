@@ -80,66 +80,6 @@ theorem bq_le_of_not_facetCell {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       have := le_abs_self β
       nlinarith [abs_nonneg α]
 
-/-- `Lam < 0` at `b = q` (`q > 1`, `D > 0`, `A > 0`, `t > 0`). -/
-theorem lam_neg_of_bq {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
-    (hb : Yf x 4 1 = Yf x 3 1) (hq : 1 < Yf x 3 1)
-    (hD : 0 < Yf x 4 0 * (1 - Yf x 3 2) - Yf x 3 0 * (1 - Yf x 4 2))
-    (hA : 0 < Yf x 3 2 * Yf x 4 0 - Yf x 3 0 * Yf x 4 2) : LamF x < 0 := by
-  have h3 : Yf x 3 = s • (Yf x 4 - Yf x 0) + t • (Yf x 5 - Yf x 0) + Yf x 0 :=
-    eq_add_of_sub_eq H.hx3
-  have key : t * LamF x =
-      (Yf x 3 0 - 1) * Yf x 4 1 * (Yf x 3 1 + Yf x 3 2 - 1)
-        - Yf x 3 1 * (Yf x 4 0 - 1) * (Yf x 3 1 + Yf x 3 2 - 1)
-        + Yf x 3 1 * Yf x 4 2 * Yf x 3 0 - Yf x 3 2 * Yf x 4 1 * Yf x 3 0 := by
-    unfold LamF
-    have e : t * (Matrix.of ![Yf x 5 - Yf x 0, Yf x 4 - Yf x 0,
-        ![Yf x 3 0, 0, Yf x 3 1 + Yf x 3 2 - 1]]).det =
-        (Matrix.of ![Yf x 3 - Yf x 0, Yf x 4 - Yf x 0,
-        ![Yf x 3 0, 0, Yf x 3 1 + Yf x 3 2 - 1]]).det := by
-      rw [h3]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-        smul_eq_mul, H.hY0]
-      simp; ring
-    rw [e]
-    simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY0]
-    simp
-  rw [hb] at key
-  have hneg : t * LamF x < 0 := by
-    rw [key]
-    set p := Yf x 3 0
-    set q := Yf x 3 1
-    set r := Yf x 3 2
-    set a := Yf x 4 0
-    set c := Yf x 4 2
-    have hid : (p - 1) * q * (q + r - 1) - q * (a - 1) * (q + r - 1) + q * c * p - r * q * p =
-        -(q * (((a * (1 - r) - p * (1 - c)) + (r * a - p * c)) * (q - 1) + (r * a - p * c))) := by
-      ring
-    rw [hid]
-    have : 0 < q * (((a * (1 - r) - p * (1 - c)) + (r * a - p * c)) * (q - 1) + (r * a - p * c)) := by
-      have hq0 : 0 < q := by linarith
-      positivity
-    linarith
-  by_contra hge
-  push Not at hge
-  nlinarith [H.ht]
-
-theorem hbq_of_lam {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (C : TailCtx x F s t) (hC : ClassC x F) (hK : CellK2 x) (hLam : 0 ≤ LamF x) :
-    Yf x 4 1 < Yf x 3 1 := by
-  have H : Facts (Yf x) s t := C.facts
-  have hle := bq_le_of_not_facetCell F C.hnf
-  rcases hle.lt_or_eq with h | h
-  · exact h
-  · exfalso
-    have hD : 0 < Yf x 4 0 * (1 - Yf x 3 2) - Yf x 3 0 * (1 - Yf x 4 2) := by
-      have := hC.hD; rwa [Dcls_eq H] at this
-    have hA : 0 < Yf x 3 2 * Yf x 4 0 - Yf x 3 0 * Yf x 4 2 := by
-      have := hK.hA; rwa [Acell_eq H] at this
-    have := lam_neg_of_bq H h C.hq1 hD hA
-    linarith
-
 /-- `0 < Qq` from `0 ≤ Lam`: `q Qq = b d0 + t Lam`. -/
 theorem qq_pos_of_lam_nonneg {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
     (hLam : 0 ≤ LamF x) :
@@ -162,12 +102,6 @@ theorem qq_pos_of_lam_nonneg {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x)
   exact pos_of_mul_pos_right hprod H.p31.le
 
 /-! ### (2) the `Lam >= 0` branch -/
-
-theorem tailK2_lampos {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (C : TailCtx x F s t) (hC : ClassC x F) (hK : CellK2 x) (hLam : 0 ≤ LamF x)
-    (hN : 0 ≤ (Yf x 3 1 - 1) * (Yf x 4 2 - Yf x 3 2) - Yf x 3 2 * (Yf x 4 1 - Yf x 3 1)) :
-    IsRupert (Finset.univ.image x) :=
-  tailK2_rupert C hC hK (hbq_of_lam C hC hK hLam) hN (qq_pos_of_lam_nonneg C.facts hLam)
 
 /-! ### (3) the `Lam < 0` branch -/
 
@@ -208,78 +142,7 @@ theorem sym_dot447 (G : Matrix (Fin 3) (Fin 3) ℝ) (hs : Gᵀ = G) (u w : Fin 3
   have : Matrix.vecMul u G = G *ᵥ u := by rw [← Matrix.vecMul_transpose, hs]
   rw [dotProduct_comm, Matrix.dotProduct_mulVec, this]
 
-theorem tailK2_lamneg {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (C : TailCtx x F s t) (hC : ClassC x F) (hK : CellK2 x) (hLam : LamF x < 0)
-    (hmw : MW x) (hEO : LamF x < 0 → EORows x) :
-    IsRupert (Finset.univ.image x) := by
-  have hE := frameE_det_ne_of_fac F
-  have H : Facts (Yf x) s t := C.facts
-  have hD : 0 < Yf x 4 0 * (1 - Yf x 3 2) - Yf x 3 0 * (1 - Yf x 4 2) := by
-    have := hC.hD; rwa [Dcls_eq H] at this
-  have hA : 0 < Yf x 3 2 * Yf x 4 0 - Yf x 3 0 * Yf x 4 2 := by
-    have := hK.hA; rwa [Acell_eq H] at this
-  have hA4 : 0 < Yf x 4 0 + Yf x 4 2 - 1 := by linarith [C.hA4]
-  have hgdet : (Matrix.of ![Yf x 4 - Yf x 0, Yf x 6 - Yf x 0, Yf x 3 - Yf x 2]).det < 0 := C.hg
-  have hpa : Yf x 3 0 ≤ Yf x 4 0 := (tailK2_pa _ _ _ _ hD hA).le
-  have hb3 : 0 < Yf x 3 1 * (Yf x 4 0 + Yf x 4 2 - 1) - Yf x 4 1 * (Yf x 3 0 + Yf x 3 2 - 1) := by
-    have := H.b3
-    simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY6] at this
-    simp at this; nlinarith
-  have hg' : Yf x 4 1 * (Yf x 3 0 + Yf x 3 2) - (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 3 1 - 1) < 0 := by
-    have e : (Matrix.of ![Yf x 4 - Yf x 0, Yf x 6 - Yf x 0, Yf x 3 - Yf x 2]).det =
-        Yf x 4 1 * (Yf x 3 0 + Yf x 3 2) - (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 3 1 - 1) := by
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY2, H.hY6]
-      simp; ring
-    linarith [hgdet]
-  have hS3 := tailK2_S3 _ _ _ _ _ _ H.p30 H.p41 hA4 hA hD hg' hb3
-  by_contra hnot
-  obtain ⟨E, hEp, hG, hnotE⟩ : ∃ E : Matrix (Fin 3) (Fin 3) ℝ, 0 < E.det ∧
-      Eᵀ * E = (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 ∧
-      ¬ IsRupert ((Finset.univ.image (Yf x)).image (emb E)) := by
-    by_contra hcon
-    push Not at hcon
-    exact hnot (isRupert_of_frame x 1 0 2 6 hE hcon)
-  have rT := Minimality.TailRow12346.t12346_of_not_rupert H hgdet hA4 hK.hC1 hpa
-    (by linarith) (by linarith) E hEp hnotE
-  obtain ⟨e4, e5⟩ := hEO hLam E hEp hnotE
-  have hu0 : (Yf x 0 - Yf x 6) ≠ 0 := by
-    intro h
-    have := congrFun h 0
-    simp [H.hY0, H.hY6] at this
-  have hEu : E *ᵥ (Yf x 0 - Yf x 6) ≠ 0 := fun h =>
-    hu0 (Matrix.eq_zero_of_mulVec_eq_zero hEp.ne' h)
-  have hpd : 0 < ((Eᵀ * E) *ᵥ (Yf x 0 - Yf x 6)) ⬝ᵥ (Yf x 0 - Yf x 6) := by
-    rw [← Matrix.mulVec_mulVec, dotProduct_comm, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
-    have h0 : 0 ≤ (E *ᵥ (Yf x 0 - Yf x 6)) ⬝ᵥ (E *ᵥ (Yf x 0 - Yf x 6)) := by
-      simp only [dotProduct]; exact Finset.sum_nonneg fun i _ => mul_self_nonneg _
-    rcases h0.lt_or_eq with h | h
-    · exact h
-    · exact absurd (dotProduct_self_eq_zero.mp h.symm) hEu
-  rw [hG, ← Gm_eq] at e4 e5 rT hpd
-  have hsym := Gm_symm x
-  rw [sym_dot447 _ hsym] at rT
-  obtain ⟨g, hg⟩ : ∃ g, g = Gm x *ᵥ (Yf x 0 - Yf x 6) := ⟨_, rfl⟩
-  rw [← hg] at e4 e5 rT hpd
-  have h3 : g ⬝ᵥ (Yf x 3 - Yf x 0) = 0 := by
-    rw [H.hx3, dotProduct_add, dotProduct_smul, dotProduct_smul, e4, e5]; simp
-  simp only [dotProduct, Fin.sum_univ_three, Pi.sub_apply, H.hY0, H.hY6, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val] at e4 h3 rT hpd
-  simp at e4 h3 rT hpd
-  exact eo_core (g 0) (g 1) (g 2) _ _ _ _ _ _ (by linarith) (by linarith) (by linarith)
-    (by linarith) (by nlinarith) hmw
-
 /-! ### (4) the closer -/
-
-theorem tailK2_all {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (C : TailCtx x F s t) (hC : ClassC x F) (hK : CellK2 x)
-    (hN : 0 ≤ (Yf x 3 1 - 1) * (Yf x 4 2 - Yf x 3 2) - Yf x 3 2 * (Yf x 4 1 - Yf x 3 1))
-    (hmw : MW x) (hEO : LamF x < 0 → EORows x) :
-    IsRupert (Finset.univ.image x) := by
-  by_cases h : 0 ≤ LamF x
-  · exact tailK2_lampos C hC hK h hN
-  · exact tailK2_lamneg C hC hK (not_le.mp h) hmw hEO
 
 /-! ### discharge of `hN` and `hmw` (s446 identities) -/
 
@@ -305,36 +168,5 @@ theorem hN_pos {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t) (hq : 1 
     have h2 := mul_pos (mul_pos (by linarith [H.p32] : 0 < Yf x 3 1 + Yf x 3 2 - 1) H.ht) H.f4
     linarith
   exact pos_of_mul_pos_right hpos (mul_pos H.hst H.d0).le
-
-theorem mw_of {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
-    (hD : 0 < Yf x 4 0 * (1 - Yf x 3 2) - Yf x 3 0 * (1 - Yf x 4 2))
-    (hA : 0 < Yf x 3 2 * Yf x 4 0 - Yf x 3 0 * Yf x 4 2) : MW x := by
-  have h3 : Yf x 3 = s • (Yf x 4 - Yf x 0) + t • (Yf x 5 - Yf x 0) + Yf x 0 :=
-    eq_add_of_sub_eq H.hx3
-  have hid : (-(Yf x 3 2 * Yf x 4 0 - Yf x 3 0 * Yf x 4 2) + Yf x 3 2 - Yf x 4 2) *
-        (Yf x 4 0 - Yf x 3 0 - (Yf x 4 0 * Yf x 3 1 - Yf x 4 1 * Yf x 3 0)) -
-      (Yf x 3 2 * Yf x 4 0 - Yf x 3 0 * Yf x 4 2) *
-        ((Yf x 4 0 - 1) * Yf x 3 1 - Yf x 4 1 * (Yf x 3 0 - 1)) =
-      t * (Matrix.of ![Yf x 4 - Yf x 0, Yf x 5 - Yf x 0, Yf x 2 - Yf x 0]).det *
-        ((Yf x 4 0 * (1 - Yf x 3 2) - Yf x 3 0 * (1 - Yf x 4 2)) +
-          (Yf x 3 2 * Yf x 4 0 - Yf x 3 0 * Yf x 4 2)) := by
-    rw [h3]
-    simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-      smul_eq_mul, H.hY0, H.hY2, H.hY6]
-    simp; ring
-  unfold MW
-  rw [hid]
-  exact mul_pos (mul_pos H.ht H.a2) (add_pos hD hA)
-
-theorem tailK2_final {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (C : TailCtx x F s t) (hC : ClassC x F) (hK : CellK2 x) (hEO : LamF x < 0 → EORows x) :
-    IsRupert (Finset.univ.image x) := by
-  have H : Facts (Yf x) s t := C.facts
-  have hD : 0 < Yf x 4 0 * (1 - Yf x 3 2) - Yf x 3 0 * (1 - Yf x 4 2) := by
-    have := hC.hD; rwa [Dcls_eq H] at this
-  have hA : 0 < Yf x 3 2 * Yf x 4 0 - Yf x 3 0 * Yf x 4 2 := by
-    have := hK.hA; rwa [Acell_eq H] at this
-  exact tailK2_all C hC hK (hN_pos H C.hq1).le (mw_of H hD hA) hEO
 
 end Minimality.TailK2Final

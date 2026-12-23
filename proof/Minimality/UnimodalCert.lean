@@ -294,27 +294,6 @@ theorem exists_tiltCert_of_firstOrderInward (V : Finset ℝ³) (R : Matrix (Fin 
     refine Or.inl ⟨x (l + 1), hxV _, x l, hxV _, hint y hy hc l, hl1, ?_⟩
     rw [det3_sub_comm_left]; linarith
 
-/-- **Theorem 7.3, certificate form.**  At a view `u₀` (`R u₀ = r e_z`,
-`r > 0`) where the silhouette of `V` is the strictly convex counterclockwise
-polygon `x`, every other point projecting strictly inside, with cyclically
-unimodal depths and no horizontal double normal, some first-order motion
-`(ω, τ)` has a local certificate at every point of `V`, and moves each corner
-strictly to the inner side of both of its edges. -/
-theorem exists_tiltCert_of_unimodal (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
-    (hR : R ∈ SO3) {u₀ : ℝ³} {r : ℝ} (hr : 0 < r) (hRu : R.toEuclideanLin u₀ = r • ez)
-    {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
-    (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
-    (hin : ∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈
-      interior (convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x i)))))
-    (hz : IsCyclicUnimodal (fun i => (R.toEuclideanLin (x i)) 2))
-    (hnd : ¬ HasHorizontalDoubleNormal (fun i => proj_xy (R.toEuclideanLin (x i)))
-      (fun i => (R.toEuclideanLin (x i)) 2)) :
-    ∃ ω τ : ℝ³, (∀ y ∈ V, TiltCert V u₀ ω τ y) ∧
-      ∀ i, 0 < det3 (x (i + 1) - x i) (cross ω (x i) + τ) u₀ ∧
-        0 < det3 (x (i + 1) - x i) (cross ω (x (i + 1)) + τ) u₀ :=
-  exists_tiltCert_of_firstOrderInward V R hR hr hRu x hxV hp hin
-    (exists_firstOrderInward_image_of_unimodal V R x hxV hp hin hz hnd)
-
 /-- **Proposition 8.8 with a first-order free `K′`.**  Let `M ⊆ V` be the
 middles at the view `u₀` (`R u₀ = r e_z`, `r > 0`), each over a silhouette edge
 `[x i, x (i + 1)]` of the rest `K′`: `m = x i + s (x (i + 1) − x i) + δ u₀`,

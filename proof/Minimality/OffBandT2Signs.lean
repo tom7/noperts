@@ -50,18 +50,7 @@ def kJYf (a b c d e f : ℝ) : ℝ := d * (b + c - 1) - a * (e + f - 1)
 def bepF (e f q r : ℝ) : ℝ := r * (e - 1) - f * (q - 1)
 def gamF (a b c d e f p q r : ℝ) : ℝ :=
   b * (d * r - f * p) + (a + c - 1) * (r * (1 - e) - f * (1 - q))
-def Yv (d e f p q r : ℝ) : ℝ := (q - 1) * (d + f) - (e - 1) * (p + r)
 def F1f (b c e f : ℝ) : ℝ := c * (e - 1) - b * f
-
-theorem I1 (a b c d e f s t : ℝ) :
-    gamF a b c d e f (p3 a d s t) (q3 b e s t) (r3 c f s t) -
-      c * Yv d e f (p3 a d s t) (q3 b e s t) (r3 c f s t) = (1 - t) * a2f a b c d e f := by
-  simp only [gamF, Yv, p3, q3, r3, a2f]; ring
-
-theorem I2 (a b c d e f s t : ℝ) :
-    gamF a b c d e f (p3 a d s t) (q3 b e s t) (r3 c f s t) =
-      -(1 - t) * f * abc1f a b c - c * s * Xf a b c d e f := by
-  simp only [gamF, p3, q3, r3, abc1f, Xf]; ring
 
 theorem I3 (a b c d e f s t : ℝ) :
     F1f b c e f * gamF a b c d e f (p3 a d s t) (q3 b e s t) (r3 c f s t) +

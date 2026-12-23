@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.TailK1aZ16Base
+public import Minimality.TailK1aClose
 public import Minimality.TailK1bClosed
 public import Minimality.TailK1cClose
 public import Minimality.TailK2Closed

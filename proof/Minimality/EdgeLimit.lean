@@ -65,36 +65,6 @@ theorem rimCertPts_suppIn {k : ℕ} [NeZero k] {V : Finset ℝ³} {u : ℝ³} {y
   rw [inner_eq_proj_of_perp hR hr.ne' hRu hw, inner_eq_proj_of_perp hR hr.ne' hRu hw]
   simpa only [innerₛₗ_apply_apply] using hle
 
-/-- An edge pair in the clockwise orientation is the edge pair with `a`, `b` exchanged. -/
-theorem EPairData.flip {V : Finset ℝ³} {v w a b c : ℝ³} (h : EPairData V (-1) v w a b c) :
-    EPairData V 1 v w b a c := by
-  obtain ⟨-, q₁, q₂, q₃, q₄, hE, h3, hV⟩ := h
-  have e1 : det3 (b - v) (c - v) (w - v) = -det3 (b - c) (v - c) (w - v) := by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  have e2 : det3 (c - b) (a - b) (w - v) = -det3 (c - a) (b - a) (w - v) := by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  have e3 : det3 (a - c) (v - c) (w - v) = -det3 (a - v) (c - v) (w - v) := by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  have e4 : det3 (v - a) (b - a) (w - v) = -det3 (v - b) (a - b) (w - v) := by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  have eE : ∀ y, det3 (a - b) (c - b) (y - b) = -det3 (b - a) (c - a) (y - a) := by
-    intro y; simp only [det3_expand, PiLp.sub_apply]; ring
-  refine ⟨Or.inl rfl, by rw [one_mul, e1]; linarith, by rw [one_mul, e2]; linarith,
-    by rw [one_mul, e3]; linarith, by rw [one_mul, e4]; linarith, by rw [eE, eE]; linarith,
-    fun h => h3 ⟨h.2.symm, h.1.symm⟩, fun z hz => ?_⟩
-  rcases hV z hz with h | h | h | h | h | h | ⟨h1, h2, h3, h4⟩
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
-  · exact Or.inr (Or.inr (Or.inl h))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h.swap)))))
-  · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_, ?_, ?_⟩)))))
-    · rw [one_mul, det3_rev]; linarith
-    · rw [one_mul, det3_rev]; linarith
-    · rw [one_mul, det3_rev]; linarith
-    · rw [one_mul, det3_rev]; linarith
-
 /-- No weak saddle passes to a limit with distinct entries. -/
 theorem nws4_of_tendsto {ι : Type*} {l : Filter ι} {zs : ι → ZMod 4 → ℝ} {z : ZMod 4 → ℝ}
     (hlim : ∀ i, Tendsto (fun t => zs t i) l (𝓝 (z i))) (hinj : Function.Injective z)
@@ -425,24 +395,6 @@ theorem isRupert_ePair_limit_facts {n : ℕ} (x : Fin n → ℝ³) (hx : Functio
     exact hz.isRobustUnimodal
 
 /-! ### Triangle closings (two realizing circles) -/
-/-- A triangle closing in the clockwise orientation is the closing with `a`, `b` exchanged. -/
-theorem ETriData.flip {V : Finset ℝ³} {v w a b : ℝ³} (h : ETriData V (-1) v w a b) :
-    ETriData V 1 v w b a := by
-  obtain ⟨-, hT, hz, hV⟩ := h
-  have e : det3 (b - v) (a - v) (w - v) = -det3 (a - v) (b - v) (w - v) := by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  refine ⟨Or.inl rfl, by rw [one_mul, e]; linarith, fun h => hz ⟨h.1.trans h.2, h.2.symm⟩,
-    fun z hz' => ?_⟩
-  rcases hV z hz' with h | h | h | h | h | ⟨h1, h2, h3⟩
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
-  · exact Or.inr (Or.inr (Or.inl h))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h.swap))))
-  · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_, ?_⟩))))
-    · rw [one_mul, det3_rev]; linarith
-    · rw [one_mul, det3_rev]; linarith
-    · rw [one_mul, det3_rev]; linarith
 
 /-- **A face realizes the closing** when the side `p q` of the rim on it is an edge of the face
 (an adjacent facet through `p`, `q`, below at the other vertices): every other vertex `z` of the

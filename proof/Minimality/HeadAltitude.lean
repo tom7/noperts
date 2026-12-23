@@ -6,7 +6,6 @@ public import Minimality.TailClassALits
 public import Minimality.TailK1cTies
 public import Minimality.RimCellClosed
 public import Minimality.TailR0Cells
-public import Minimality.TailR0Walls
 
 @[expose] public section
 
@@ -27,7 +26,7 @@ namespace Minimality.HeadAltitude
 open scoped RealInnerProductSpace Topology Matrix
 open Finset Matrix Minimality Minimality.H21 Minimality.RimCell Minimality.LexCell
   Minimality.T24.SAT Minimality.T24 Minimality.Frame Minimality.T24.ResidueRows
-  Minimality.TailK2Close Minimality.T24.TailCerts Minimality.TailR0Cells Minimality.TailR0Walls
+  Minimality.TailK2Close Minimality.T24.TailCerts Minimality.TailR0Cells
 
 variable {x : Fin 7 → ℝ³}
 
@@ -122,13 +121,6 @@ theorem scales_pos {s t : ℝ} (H : Facts (Yf x) s t) :
   refine ⟨H.p52, H.p41, H.p30, by linarith, by linarith, by linarith⟩
 
 /-! ### 2. The wall-126 view and its depths -/
-
-/-- `β = G22 - G12`. -/
-noncomputable def be12 (x : Fin 7 → ℝ³) : ℝ := Gm x 2 2 - Gm x 1 2
-/-- `γ = G11 - G12`. -/
-noncomputable def ga12 (x : Fin 7 → ℝ³) : ℝ := Gm x 1 1 - Gm x 1 2
-/-- `g0 = -(G22 - G12) G01 - (G11 - G12) G02`. -/
-noncomputable def g0 (x : Fin 7 → ℝ³) : ℝ := -be12 x * Gm x 0 1 - ga12 x * Gm x 0 2
 
 /-! ### 3. The closer -/
 

@@ -105,10 +105,4 @@ theorem t_pos (F : S0xFac 9 s0x_S24 x) : 0 < oblX6 x 4 * oblX2 x 3 - oblX2 x 4 *
 
 /-! ## Gram form -/
 
-noncomputable def G00 (x : Fin 7 → ℝ³) : ℝ := ⟪x 0 - x 1, x 0 - x 1⟫
-noncomputable def G11 (x : Fin 7 → ℝ³) : ℝ := ⟪x 2 - x 1, x 2 - x 1⟫
-noncomputable def h01 (x : Fin 7 → ℝ³) : ℝ := -⟪x 0 - x 1, x 2 - x 1⟫
-noncomputable def h02 (x : Fin 7 → ℝ³) : ℝ := -⟪x 0 - x 1, x 6 - x 1⟫
-noncomputable def h12 (x : Fin 7 → ℝ³) : ℝ := -⟪x 2 - x 1, x 6 - x 1⟫
-
 end Minimality.VV03

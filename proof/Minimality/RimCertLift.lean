@@ -37,11 +37,6 @@ theorem CertV.line {K : Finset ℝ³} {L : ℝ³ → Prop} {E : ℝ³ → ℝ³ 
     (h : RimCert K u) : CertV K L E :=
   ⟨u, Or.inl hL, h⟩
 
-theorem CertV.mono {K : Finset ℝ³} {L L' : ℝ³ → Prop} {E : ℝ³ → ℝ³ → Prop} (h : CertV K L E)
-    (hL : ∀ u, L u → L' u) : CertV K L' E := by
-  obtain ⟨u, hu, hc⟩ := h
-  exact ⟨u, hu.imp_left (hL u), hc⟩
-
 /-- Changing the edge predicate. -/
 theorem CertV.monoE {K : Finset ℝ³} {L : ℝ³ → Prop} {E E' : ℝ³ → ℝ³ → Prop} (h : CertV K L E)
     (hE : ∀ v w, E v w → E' v w) : CertV K L E' := by

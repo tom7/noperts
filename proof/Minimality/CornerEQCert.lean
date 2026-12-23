@@ -65,15 +65,6 @@ theorem rank_one_nonneg (G : Matrix n n ℝ) (hG : G.PosSemidef) (s : n → ℝ)
     exact sum_congr rfl fun a _ => sum_congr rfl fun b _ => by ring
   rw [this]; exact h
 
-/-- **Lemma D, non-strict form.** -/
-theorem pairing_nonneg_of_psd_obtuse (S G : Matrix n n ℝ) (hSd : ∀ a, 0 ≤ S a a)
-    (hSo : ∀ a b, a ≠ b → S a b ≤ √(S a a) * √(S b b))
-    (hG : G.PosSemidef) (hGo : ∀ a b, a ≠ b → G a b ≤ 0) :
-    0 ≤ ∑ a, ∑ b, S a b * G a b := by
-  rw [pairing_split]
-  refine add_nonneg (sum_nonneg fun a _ => sum_nonneg fun b _ => ?_) (rank_one_nonneg G hG _)
-  exact split_term_nonneg S G hSd hSo hGo a b
-
 variable [DecidableEq n]
 
 /-- **Lemma D, strict form.**  `S_aa > 0`, `S_ab < √S_aa √S_bb` off the diagonal, `G` positive
@@ -223,23 +214,6 @@ theorem isRupert_of_eq_cert (L : ι → EQLeaf Y)
     IsRupert (Y.image (emb E)) :=
   isRupert_of_neg_leaf L E hE
     (pairing_pos_of_psd_obtuse _ _ hSd hSo (gram_psd E) (gram_ne_zero E hE) hGo)
-
-/-- **PD variant.**  If `S = - ∑ λ_i sym(σ_i ρ_iᵀ)` is positive definite, the same certificate
-works for every `E` with `det E > 0`: no obtuseness is needed. -/
-theorem isRupert_of_eq_cert_posDef (L : ι → EQLeaf Y) (hS : (certMatrix L).PosDef)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) :
-    IsRupert (Y.image (emb E)) := by
-  apply isRupert_of_neg_leaf L E hE
-  have hinj : Function.Injective E.vecMul := by
-    rw [Matrix.vecMul_injective_iff_isUnit, Matrix.isUnit_iff_isUnit_det]
-    exact isUnit_iff_ne_zero.2 hE.ne'
-  have hP := (hS.mul_mul_conjTranspose_same hinj).trace_pos
-  have : (E * certMatrix L * Eᴴ).trace = ∑ a, ∑ b, certMatrix L a b * (Eᵀ * E) a b := by
-    simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_three,
-      Matrix.conjTranspose_apply, Matrix.transpose_apply, star_trivial]
-    ring
-  rwa [this] at hP
-
 
 /-- A point is in the closure of `S` if the segment from it towards `q₀` enters `S` immediately. -/
 theorem mem_closure_of_segment {S : Set (Fin 3 → ℝ)} {ρ q₀ : Fin 3 → ℝ}

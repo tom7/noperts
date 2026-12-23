@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type24TailCover
+public import Minimality.Type24FacetCapView
+public import Minimality.Type24ViewGen
+public import Minimality.Type24CoverK836Cell
 
 /-!
 # Type24TailCerts (`OB1-TAIL-ASYM.md` sec. 8, `LAB9-SYM.txt`)
@@ -17,11 +19,10 @@ set_option relaxedAutoImplicit false
 set_option maxHeartbeats 1000000
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell
+open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1
   Minimality.CoverOB1.K836Cell Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
   Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell
-  Minimality.T24.TieFighter Minimality.T24.TieFighterLex Minimality.LexCell
-  Minimality.T24.TailLabels Minimality.T24.TailF2 Minimality.T24.TailCover
+  Minimality.T24.TieFighter Minimality.LexCell
 
 namespace Minimality.T24.TailCerts
 

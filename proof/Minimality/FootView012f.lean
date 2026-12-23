@@ -25,7 +25,7 @@ open Minimality.T24.Sym Minimality.TailK2Close Minimality.MidAssembly
 open Minimality.FootView012 Minimality.FootView012b Minimality.FootView012c
 open Minimality.T24.Z0 Minimality.T24.Kenobi Minimality.LexCell Minimality.GenQuad
 open Minimality.T24.TailCerts Minimality.T24.ResidueRows
-open Minimality.Frame Minimality.HeadDiagW Minimality.H24K.SAT Minimality.RimCell Minimality.TailR0Cells
+open Minimality.Frame Minimality.H24K.SAT Minimality.RimCell Minimality.TailR0Cells
 
 /-! ### 1. Five unrealizable masks `{18, 22, 24, 26, 30}` and `m29` (`0-2-6-4`) -/
 

@@ -1,7 +1,7 @@
 module
 
 public import Minimality.M4fType24
-public import Minimality.Type29.LeavesA16
+public import Minimality.Type29.Hole
 public import Minimality.GenQuad
 public import Minimality.GenQuadCross
 
@@ -41,8 +41,6 @@ theorem lexClause_of_z {x : Fin 7 → ℝ³} {b d1 d2 : ℝ³} {p q r s : Fin 7}
   exact max_le_iff.2 ⟨le_min (by linarith) (by linarith), le_min (by linarith) (by linarith)⟩
 
 /-! ### T26: line F025 x F126, tilt +-- -/
-
-private def c26 : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]
 
 /-! ### T25: line F025 x F235, tilt +-- (b along edge 25) -/
 

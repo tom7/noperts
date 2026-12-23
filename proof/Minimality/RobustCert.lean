@@ -205,40 +205,6 @@ theorem isRupert_of_edgeView_robust (V M : Finset ℝ³) (u₀ : ℝ³) (hu₀ :
   · exact hnd R hR r hr.ne' hRu k x
       (fun i => mem_erase.mpr ⟨corner_ne_axle hr hRu hp hw hh i, hxV i⟩) hp
 
-/-- **Lemma 16.27′ at an edge view given by determinant tests.**  The cycle `x` passes all
-triple tests at `u₀` (strictly convex, counterclockwise), every other point except the middles
-`M` and the doubles `D` is strictly inside, the depths `⟪x i, u₀⟫` are robustly unimodal and
-there is no horizontal double normal (`NoHDNAt W u₀` for a set `W` containing the rim).  Each
-middle lies over a side of `x` at a depth offset `δ ≠ 0`, each double over a corner.  Then `V`
-is Rupert. -/
-theorem isRupert_of_edgeView_uniform_robust (V M D W : Finset ℝ³) (u₀ : ℝ³) (hu₀ : u₀ ≠ 0)
-    {k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
-    (hxM : ∀ i, x i ∉ M)
-    (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (x (i + 1) - x i) (x j - x i) u₀)
-    (hrest : ∀ y ∈ V, y ∉ M → y ∉ D → (∀ j, y ≠ x j) → ∀ i,
-      0 < det3 (x (i + 1) - x i) (y - x i) u₀)
-    (hz : IsRobustUnimodal (fun i => ⟪x i, u₀⟫)) (hnd : NoHDNAt W u₀) (hxW : ∀ i, x i ∈ W)
-    (hM : ∀ m ∈ M, ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      m = x i + s • (x (i + 1) - x i) + δ • u₀)
-    (hD : ∀ y ∈ D, ∃ i : ZMod k, ∃ h : ℝ, h ≠ 0 ∧ y = x i - h • u₀) : IsRupert V := by
-  obtain ⟨R, hR, r, hr, hRu⟩ := exists_rotation_to_ez_pos u₀ hu₀
-  have hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))) := by
-    refine ⟨hk, fun i j hi hj => ?_⟩
-    simp only [proj_rot_sub]
-    exact cross2_proj_rot_pos hR hr hRu (hcyc i j hi hj)
-  have hdepth : ∀ y, (R.toEuclideanLin y) 2 = r⁻¹ * ⟪y, u₀⟫ := by
-    intro y
-    have : r * (R.toEuclideanLin y) 2 = ⟪y, u₀⟫ := by
-      rw [← inner_ez, ← real_inner_smul_right, ← hRu, inner_toEuclideanLin_SO3 hR]
-    rw [← this]; field_simp
-  refine isRupert_of_uniform_doubles_robustUnimodal V M D R hR hr hRu x hxV hxM hp ?_ ?_ ?_ hM hD
-  · intro y hy hyM hyD hyx
-    refine hp.mem_interior_of_left fun i => ?_
-    simp only [proj_rot_sub]
-    exact cross2_proj_rot_pos hR hr hRu (hrest y hy hyM hyD hyx i)
-  · simp only [hdepth]; exact hz.smul (inv_pos.mpr hr)
-  · exact hnd R hR r hr.ne' hRu k x hxW hp
-
 end Minimality
 
 end

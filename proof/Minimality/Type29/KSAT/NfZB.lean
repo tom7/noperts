@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.KSAT.KDec
+public import Minimality.Type29.TSAT.TTop
 
 @[expose] public section
 

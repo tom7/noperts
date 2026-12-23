@@ -1274,14 +1274,6 @@ theorem oneSided_tri {V Q : Finset ℝ³} (hgen : NoThreeCollinear V) (hQV : Q �
   · refine ⟨-1, Or.inr rfl, fun x hx h1 h2 => ?_⟩
     rw [only x hx h1 h2]; simp only; linarith
 
-/-- The former general position `TriGenParN`, kept for reference: as `TriGenPar`, with no segment
-at all parallel to the line of the two planes.  `TriGenParN.weaken` gives `TriGenPar`. -/
-def TriGenParN (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      ∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p ≠ c • e
-
 /-- General position for Lemma T when one face is a triangle: only the segments parallel to the
 line of the two planes matter (a triangle face settles every tie of the far ends, the triple tie
 included: `TriGenPar.tieS`), and **such a segment is allowed between two middles of one face, or
@@ -1295,14 +1287,6 @@ def TriGenPar (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
     ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
       ∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p = c • e →
         MidPair Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q') p q
-
-theorem TriGenTri.par {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenTri V Q1 Q2 v) :
-    TriGenPar V Q1 Q2 v := fun f1 f2 z1 n1 z2 n2 e he e1 e2 =>
-  (h f1 f2 z1 n1 z2 n2 e he e1 e2).1
-
-theorem TriGenTriN.par {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenTriN V Q1 Q2 v) :
-    TriGenParN V Q1 Q2 v := fun f1 f2 z1 n1 z2 n2 e he e1 e2 =>
-  (h f1 f2 z1 n1 z2 n2 e he e1 e2).1
 
 set_option maxHeartbeats 4000000 in
 /-- **A triangle face settles every tie at the far ends** (Lemma T at the tie, and

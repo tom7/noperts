@@ -59,10 +59,6 @@ namespace Minimality.ChainAssembly
 @[expose] public def BoxR1 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   BoxL1 (x ∘ pi24) (sym24 F)
 
-/-- `pi24` mirror box `R2`. -/
-@[expose] public def BoxR2 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  BoxL2 (x ∘ pi24) (sym24 F)
-
 /-- `pi24` mirror box `R3`. -/
 @[expose] public def BoxR3 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   BoxL3 (x ∘ pi24) (sym24 F)

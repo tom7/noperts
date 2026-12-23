@@ -46,18 +46,6 @@ theorem mem_closure_cellSet_wedge {k : ℕ} [NeZero k] {Y : Finset (Fin 3 → �
 
 /-! ### Row (4) weak literal -/
 
-lemma L1 (Y : Fin 7 → Fin 3 → ℝ) (v u : Fin 7) :
-    dotp (nE Y) (Y v - Y u) = dF Y u - dF Y v := by
-  simp only [dotp, nE, cr3, dF, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]
-  ring
-
-lemma L2 (Y : Fin 7 → Fin 3 → ℝ) (v u : Fin 7) :
-    dotp (nG Y) (Y v - Y u) = dBk Y v - dBk Y u := by
-  simp only [dotp, nG, cr3, dBk, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]
-  ring
-
 /-! ### (3) weak row (4) -/
 
 /-! ### (4) exact point ON the stratum `F4 = F6` -/

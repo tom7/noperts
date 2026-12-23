@@ -4,7 +4,6 @@ public import Minimality.FootView012b
 public import Minimality.HeadMirrorMid
 public import Minimality.TailR0Cells
 public import Minimality.GenQuad
-public import Minimality.HeadDiagW
 
 namespace Minimality.FootView012c
 
@@ -14,7 +13,7 @@ open Minimality.T24.Corner Minimality.T24.Kenobi Minimality.T24.Sym
 open Minimality.TailK2Close Minimality.MidAssembly
 open Minimality.GenQuad
 open Minimality.RimCell Minimality.CoverOB1 Minimality.TailR0Cells Minimality.Frame
-open Minimality.FootView012 Minimality.FootView012b Minimality.HeadDiagW
+open Minimality.FootView012 Minimality.FootView012b
 open Minimality.T24.TailCerts
 
 /-! ### 1. Named sub-step obligations (where `FootView012` defs are opaque across modules) -/

@@ -63,9 +63,6 @@ theorem rim_det_sign (F : S0xFac 9 s0x_S24 x) {k : ℕ} [NeZero k] (hk : 3 ≤ k
     have := Q i _ (fun e => hji (hc e)) (fun e => hj1 (hc e))
     nlinarith [h i]
 
-/-- Depth `⟪x v - x 1, u⟫`. -/
-noncomputable def zz (x : Fin 7 → ℝ³) (u : ℝ³) (v : Fin 7) : ℝ := ⟪x v - x 1, u⟫
-
 /-- **FW1 (`oc_splitAny_of_cell`, Carbon A87 §0/1):** at any open cell `CellAt F U Dn w`
 (`U ∪ Dn = univ`) with rim `c : ZMod k → Fin 7` (`k ≥ 3`), a strict height apex `cc ∉ {a, a+1}`
 over base edge `c a → c (a+1)` with one open arc strictly above `z(c cc)` and the other
@@ -158,17 +155,8 @@ theorem oc_splitAny_of_cell (F : S0xFac 9 s0x_S24 x) {k : ℕ} [NeZero k] (hk : 
 
 /-! ## The unconditional facet signs -/
 
-theorem inner_cap (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (α β γ : ℝ) :
-    ⟪F.N t, capView x α β γ⟫ = α * (F.f t (x 0) - F.f t (x 1)) +
-      β * (F.f t (x 2) - F.f t (x 1)) + γ * (F.f t (x 6) - F.f t (x 1)) := by
-  unfold capView
-  simp only [inner_add_right, real_inner_smul_right, F.inner_sub]
-
 variable (F : S0xFac 9 s0x_S24 x)
 
 /-! ## The four systems -/
-
-def cA : ZMod 5 → Fin 7 := ![1, 2, 5, 3, 6]
-def cB : ZMod 6 → Fin 7 := ![1, 2, 5, 3, 4, 6]
 
 end Minimality.T24.SF

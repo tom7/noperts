@@ -5,7 +5,7 @@ public import Minimality.SpecialTypes
 public import Minimality.Type21Vtx
 public import Minimality.Type25
 public import Minimality.Type26
-public import Minimality.Type29HDN
+public import Minimality.Type29Faces
 
 /-!
 # The non-simplicial 7-vertex types, case by case

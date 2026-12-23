@@ -47,12 +47,6 @@ end Frame7
 namespace Shape18
 variable (S : Shape18)
 
-/-- The view of `V`, scaled by `1 - s+`: `(t+ (1 - s+), 0, h+ (1 - s+) - k+)` (frame coordinates). -/
-def uV : C3 := ⟨-S.sp * S.tp + S.tp, 0, -S.hp * S.sp + S.hp - S.kp⟩
-
-/-- `φ(m1-)` along the view of `V`, in the normalization of `uV`. -/
-noncomputable def Vp : ℝ := (1 - S.sp) * (S.hp * S.tm + S.hm * S.tp) - S.kp * S.tm
-
 end Shape18
 
 theorem quadTie_of_nws {z0 z1 z2 z3 : ℝ} (hA : z0 < z1 ∨ z0 < z3 ∨ z2 < z1 ∨ z2 < z3)

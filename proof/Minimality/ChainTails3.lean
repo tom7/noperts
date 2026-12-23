@@ -18,7 +18,7 @@ open Minimality.T24.ChamberAssembly
 open Minimality.Frame Minimality.CoverOB1 Minimality.TailK2Close
 open Minimality.FootView012 Minimality.FootView012b
 open Minimality.FootView126 Minimality.FootView025
-open Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
+open Minimality.ChainAssembly Minimality.ChainTails2
 
 namespace Minimality.ChainTails3
 

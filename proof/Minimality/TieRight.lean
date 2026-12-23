@@ -434,23 +434,6 @@ theorem tie_no_forces_at_right (V X : Finset ℝ³) (w a b a0 b1 m p : ℝ³) (n
   · rw [hyb, hFb, hκ3, hκ2, zero_smul, zero_smul, add_zero]
   exact hzero y hy hyX hya hyb
 
-theorem inner_cross_sub_swap (b y G w : ℝ³) : ⟪cross (b - y) G, w⟫ = -⟪cross (y - b) G, w⟫ := by
-  simp only [cross, PiLp.inner_apply, Fin.sum_univ_three]; simp; ring
-
-/-- E3 about `b`, with the opposite orientation. -/
-theorem torque_about' {V : Finset ℝ³} {w : ℝ³} {F : ℝ³ → ℝ³} (hF : IsForceSys V w F) (b : ℝ³) :
-    ∑ y ∈ V, ⟪cross (b - y) (F y), w⟫ = 0 := by
-  simp only [inner_cross_sub_swap b, sum_neg_distrib, torque_about hF b, neg_zero]
-
-/-- At a right angle at `b` (`⟪a - b, b1 - b⟫ = 0`) the torque about `a`
-(opposite orientation) of `b`'s side generator is `⟪b1 - b, w⟫ ⟪a - b, w⟫`. -/
-theorem torque_side_right_b (a b b1 w : ℝ³) (h : ⟪a - b, b1 - b⟫ = 0) :
-    ⟪cross (a - b) (cross (b1 - b) w), w⟫ = ⟪b1 - b, w⟫ * ⟪a - b, w⟫ := by
-  have e : ⟪cross (a - b) (cross (b1 - b) w), w⟫ =
-      ⟪b1 - b, w⟫ * ⟪a - b, w⟫ - ⟪a - b, b1 - b⟫ * ⟪w, w⟫ := by
-    simp only [cross, PiLp.inner_apply, Fin.sum_univ_three]; simp; ring
-  rw [e, h, zero_mul, sub_zero]
-
 /-- At a right angle at `a` (`⟪a - b, a0 - a⟫ = 0`) the torque about `b` of
 `a`'s side generator is `⟪a0 - a, w⟫ ⟪b - a, w⟫`. -/
 theorem torque_side_right (a b a0 w : ℝ³) (h : ⟪a - b, a0 - a⟫ = 0) :

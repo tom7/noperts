@@ -108,19 +108,6 @@ theorem tailK2_S3_id (p q r a b c : ℝ) :
         (-(b * (p + r) - (a + c - 1) * (q - 1))) *
           ((r * a - p * c) + (a * (1 - r) - p * (1 - c))) := by ring
 
-theorem tailK2_S3 (p q r a b c : ℝ) (hp : 0 < p) (hb : 0 < b) (hk : 0 < a + c - 1)
-    (hA : 0 < r * a - p * c) (hD : 0 < a * (1 - r) - p * (1 - c))
-    (hg : b * (p + r) - (a + c - 1) * (q - 1) < 0)
-    (hb3 : 0 < q * (a + c - 1) - b * (p + r - 1)) :
-    0 < a * (q - 1) + p * (1 - b) := by
-  have h := tailK2_S3_id p q r a b c
-  have h1 : 0 < b * (r * a - p * c) := mul_pos hb hA
-  have h2 : 0 < p * (q * (a + c - 1) - b * (p + r - 1)) := mul_pos hp hb3
-  have h3 : 0 < (-(b * (p + r) - (a + c - 1) * (q - 1))) *
-      ((r * a - p * c) + (a * (1 - r) - p * (1 - c))) := mul_pos (by linarith) (by linarith)
-  have h4 : 0 < (a + c - 1) * (a * (q - 1) + p * (1 - b)) := by linarith
-  exact (pos_iff_pos_of_mul_pos h4).1 hk
-
 /-! ### Satisfiability (frame level): `p = 3/20, q = 3, r = 11/20, a = 1, b = 3/5, c = 3/10`,
 `G = (4, 4, 1; g01 = -1/10, g02 = -1/5, g12 = -3/10)`: every hypothesis of `tailK2_f1'`, `tailK2_pa`,
 `tailK2_sum`, `tailK2_S3`, `tailK2_hd5` holds (D = 69/200, A = 101/200, g = -9/50, rows 81/1000,

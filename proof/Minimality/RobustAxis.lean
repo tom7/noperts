@@ -86,18 +86,6 @@ theorem isRobustUnimodal_quad {z₀ z₁ z₂ z₃ : ℝ} (hq : QuadTie z₀ z�
     · exact ⟨fun h => l7 ⟨h.1, e, h.2⟩, fun h => l8 ⟨h.1, e, h.2⟩⟩
     · exact ⟨fun h => l1 ⟨h.1, e, h.2⟩, fun h => l2 ⟨h.1, e, h.2⟩⟩
 
-theorem QuadTie.mul {z₀ z₁ z₂ z₃ : ℝ} (h : QuadTie z₀ z₁ z₂ z₃) {t : ℝ} (ht : t = 1 ∨ t = -1) :
-    QuadTie (t * z₀) (t * z₁) (t * z₂) (t * z₃) := by
-  rcases ht with rfl | rfl
-  · simpa using h
-  · obtain ⟨t1, t2, t3, t4, l1, l2, l3, l4, l5, l6, l7, l8⟩ := h
-    unfold QuadTie
-    simp only [neg_one_mul, neg_inj, neg_lt_neg_iff]
-    exact ⟨t1, t2, t3, t4, fun h => l2 ⟨h.1, h.2.1, h.2.2⟩, fun h => l1 ⟨h.1, h.2.1, h.2.2⟩,
-      fun h => l4 ⟨h.1, h.2.1, h.2.2⟩, fun h => l3 ⟨h.1, h.2.1, h.2.2⟩,
-      fun h => l6 ⟨h.1, h.2.1, h.2.2⟩, fun h => l5 ⟨h.1, h.2.1, h.2.2⟩,
-      fun h => l8 ⟨h.1, h.2.1, h.2.2⟩, fun h => l7 ⟨h.1, h.2.1, h.2.2⟩⟩
-
 theorem tri_robust_smul {σ x y w : ℝ} (hσ0 : σ ≠ 0) (h : ¬ (x = y ∧ y = w)) :
     IsRobustUnimodal (tri (σ * x) (σ * y) (σ * w)) :=
   isRobustUnimodal_three fun ⟨h1, h2⟩ => h ⟨mul_left_cancel₀ hσ0 h1, mul_left_cancel₀ hσ0 h2⟩

@@ -68,50 +68,6 @@ variable (D : P1Data) (hs : D.s ≠ 0) (hβ : D.β ≠ 0) (hα : D.α ≠ 0) (ht
   (hf : sKf D ≠ 0) (hP : p3D D ≠ 0)
 include hs hβ hα ht hf
 
-theorem p3_s11 : D.s * D.β * D.e = D.s * D.β * p3m30 D + (D.s - 1) * D.β ^ 2 * p3mB D
-    - D.e ^ 2 * p3mOB D + sdf D ^ 2 * p3mG D := by
-  simp only [p3m30, skB, P1Data.L0]
-  field_simp
-  try simp only [sa1, sKe, sKf, sL1, spr, sdf, P1Data.L0]
-  ring
-
-theorem p3_s33 : -(D.t - 1) * D.q1 = -D.t * p3mB D - D.q1 ^ 2 * p3mOB D + spr D ^ 2 * p3mG D := by
-  simp only [p3mB, p3mG, skB, P1Data.L0]
-  field_simp
-  try simp only [sa1, sKe, sKf, sL1, spr, sdf, P1Data.L0]
-  ring
-
-theorem p3_s22 (hP : p3D D ≠ 0) : -D.s * D.α * D.L2 = (D.s - 1) * D.α ^ 2 * p3mB D
-    - D.L0 * D.L2 * p3mOB D + sL1 D ^ 2 * p3mG D := by
-  have hn : p3D D * p3mOB D = p3N D := by unfold p3mOB; field_simp
-  have e : ((D.s - 1) * D.α ^ 2 * p3mB D - D.L0 * D.L2 * p3mOB D + sL1 D ^ 2 * p3mG D)
-      - (-D.s * D.α * D.L2) = (1 / (D.t * sKf D ^ 2)) * (p3D D * p3mOB D - p3N D) := by
-    simp only [p3mB, p3mG, p3D, p3N, skB, P1Data.L0]
-    field_simp
-    try simp only [sa1, sKe, sKf, sL1, spr, sdf, P1Data.L0]
-    ring
-  rw [hn] at e
-  linarith
-
-theorem p3_s12 (hP : p3D D ≠ 0) : D.s * (D.β * D.L2 - D.α * D.e) = -D.s * D.α * p3m30 D
-    - 2 * (D.s - 1) * D.α * D.β * p3mB D - (D.L0 + D.L2) * D.e * p3mOB D
-    - 2 * sdf D * sL1 D * p3mG D := by
-  have hn : p3D D * p3mOB D = p3N D := by unfold p3mOB; field_simp
-  have e : (-D.s * D.α * p3m30 D
-    - 2 * (D.s - 1) * D.α * D.β * p3mB D - (D.L0 + D.L2) * D.e * p3mOB D
-    - 2 * sdf D * sL1 D * p3mG D) - D.s * (D.β * D.L2 - D.α * D.e)
-      = (-D.β / (D.α * D.t * sKf D ^ 2)) * (p3D D * p3mOB D - p3N D) := by
-    simp only [p3m30, p3mB, p3mG, p3D, p3N, skB, P1Data.L0]
-    field_simp
-    try simp only [sa1, sKe, sKf, sL1, spr, sdf, P1Data.L0]
-    ring
-  rw [hn] at e
-  linarith
-
-theorem p3_s23 : (D.t - 1) * D.L2 + D.s * D.α * D.q1 = p3m56 D - skB D * D.α * p3mB D
-    + (D.L0 + D.L2) * D.q1 * p3mOB D + 2 * sL1 D * spr D * p3mG D := by
-  simp only [p3m56, skB, P1Data.L0]
-  ring
 end p3
 
 /-! P4 -/
@@ -144,9 +100,6 @@ end p4
 
 /-! ### Positivity cores -/
 
-noncomputable def TfS (T : TS) (H11 H22 H33 H12 H23 : ℝ) : ℝ :=
-  T.T11 * H11 + T.T22 * H22 + T.T33 * H33 + T.T12 * H12 + T.T23 * H23
-
 /-- Target slots of `<w, x3 - x5>` for `w = a v1 + b v2 + c v3`, `x3 - x5 = s β v1 - s α v2 + (t-1) v3`. -/
 noncomputable def p2T (D : P1Data) (a b c : ℝ) : TS where
   T11 := a * (D.s * D.β)
@@ -160,53 +113,9 @@ def P2Lits (D : P1Data) (T : TS) : Prop :=
   0 < D.dl ∧ D.dl < D.d0 ∧ 0 < sa1 D ∧ D.β * D.dl ≤ sa1 D ∧ 0 < p2mG D T ∧ 0 ≤ p2mB D T ∧
     0 ≤ p2m43 D T ∧ 0 ≤ p2mha D T
 
-/-- P3 target (`Δ <x6 - x1, x3 - x5>`). -/
-noncomputable def p3T (D : P1Data) : TS where
-  T11 := D.s * D.β * D.e
-  T22 := -D.s * D.α * D.L2
-  T33 := -(D.t - 1) * D.q1
-  T12 := D.s * (D.β * D.L2 - D.α * D.e)
-  T23 := (D.t - 1) * D.L2 + D.s * D.α * D.q1
-
 def P3Lits (D : P1Data) : Prop :=
   0 < D.dl ∧ 0 < sa1 D ∧ 0 < sKe D ∧ 0 < sKf D ∧ 0 < p3mOB D ∧ 0 ≤ p3mB D ∧ 0 ≤ p3m30 D ∧
     0 ≤ p3m56 D
-
-theorem p3_pos (D : P1Data) (hs : 1 < D.s) (hβ : 0 < D.β) (hα : 0 < D.α) (ht : 0 < D.t)
-    (hL : P3Lits D) (H11 H22 H33 H12 H23 : ℝ)
-    (r56 : 0 ≤ H23) (r30 : 0 ≤ D.s * D.β * H11 - D.s * D.α * H12)
-    (rB : 0 ≤ (D.s - 1) * D.β ^ 2 * H11 - 2 * (D.s - 1) * D.α * D.β * H12
-      + (D.s - 1) * D.α ^ 2 * H22 - (D.t - D.s + 1) * D.α * H23 - D.t * H33)
-    (rOB : 0 ≤ -(D.e ^ 2 * H11 + D.q1 ^ 2 * H33 + (D.L0 + D.L2) * D.e * H12
-      + D.L0 * D.L2 * H22 - (D.L0 + D.L2) * D.q1 * H23))
-    (rG : 0 < sdf D ^ 2 * H11 + sL1 D ^ 2 * H22 + spr D ^ 2 * H33 - 2 * sdf D * sL1 D * H12
-      + 2 * sL1 D * spr D * H23) :
-    0 < TfS (p3T D) H11 H22 H33 H12 H23 := by
-  obtain ⟨hdl, ha, hKe, hKf, hOB, hB, h30, h56⟩ := hL
-  have hP : p3D D ≠ 0 := by
-    intro h0
-    have : p3mOB D = 0 := by simp only [p3mOB, h0, div_zero]
-    linarith
-  have hG : 0 < p3mG D := mul_pos (div_pos (mul_pos ha hKe) (pow_pos hKf 2)) hOB
-  have s11 := p3_s11 D (by linarith) hβ.ne' hα.ne' ht.ne' hKf.ne'
-  have s33 := p3_s33 D (by linarith) hβ.ne' hα.ne' ht.ne' hKf.ne'
-  have s22 := p3_s22 D (by linarith) hβ.ne' hα.ne' ht.ne' hKf.ne' hP
-  have s12 := p3_s12 D (by linarith) hβ.ne' hα.ne' ht.ne' hKf.ne' hP
-  have s23 := p3_s23 D (by linarith) hβ.ne' hα.ne' ht.ne' hKf.ne'
-  simp only [skB] at s23
-  have key : TfS (p3T D) H11 H22 H33 H12 H23 =
-      p3m56 D * H23 + p3m30 D * (D.s * D.β * H11 - D.s * D.α * H12)
-      + p3mB D * ((D.s - 1) * D.β ^ 2 * H11 - 2 * (D.s - 1) * D.α * D.β * H12
-        + (D.s - 1) * D.α ^ 2 * H22 - (D.t - D.s + 1) * D.α * H23 - D.t * H33)
-      + p3mOB D * (-(D.e ^ 2 * H11 + D.q1 ^ 2 * H33 + (D.L0 + D.L2) * D.e * H12
-        + D.L0 * D.L2 * H22 - (D.L0 + D.L2) * D.q1 * H23))
-      + p3mG D * (sdf D ^ 2 * H11 + sL1 D ^ 2 * H22 + spr D ^ 2 * H33
-        - 2 * sdf D * sL1 D * H12 + 2 * sL1 D * spr D * H23) := by
-    unfold TfS p3T
-    linear_combination H11 * s11 + H22 * s22 + H33 * s33 + H12 * s12 + H23 * s23
-  rw [key]
-  linarith [mul_nonneg h56 r56, mul_nonneg h30 r30, mul_nonneg hB rB, mul_nonneg hOB.le rOB,
-    mul_pos hG rG]
 
 def P4Lits (D : P1Data) : Prop :=
   0 < D.dl ∧ p4D D ≠ 0 ∧ 0 ≤ p4mOB D ∧ 0 ≤ p4mB D ∧ 0 ≤ p4m43 D ∧ 0 ≤ p4m30 D ∧ 0 < p4m60 D

@@ -1,10 +1,9 @@
 module
 
 public import Minimality.G10RN7Kill
-public import Minimality.ChainTails12
+public import Minimality.ChainTails5
 public import Minimality.G10Core3
 public import Minimality.G10DUWire
-public import Minimality.G11bCells
 
 @[expose] public section
 
@@ -18,10 +17,10 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
   Minimality.RimBridge Minimality.EdgeOrient24 Minimality.G13ViewA Minimality.G13ViewA2
-  Minimality.W7Circle Minimality.G11bCells Minimality.T24.Kenobi
+  Minimality.W7Circle Minimality.T24.Kenobi
   Minimality.FootView025 Minimality.G10RN7Kill Minimality.TailR0Cells
   Minimality.G13Carbon Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2
-  Minimality.G13Tie Minimality.G13Q Minimality.G13Corner8Proof Minimality.G13Corner3Proof Minimality.G13Corner7Proof Minimality.SweepIds
+  Minimality.G13Tie Minimality.G13Q Minimality.G13Corner8Proof Minimality.G13Corner3Proof Minimality.G13Corner7Proof
   Minimality.W7Mid Minimality.W7Line Minimality.W6Circle Minimality.W6Views Minimality.G10DUWire
   Minimality.G10Core1 Minimality.G10Core2 Minimality.G10Core3 Minimality.RimBridge24
 

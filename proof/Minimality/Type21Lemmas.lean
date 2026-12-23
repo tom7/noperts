@@ -323,18 +323,6 @@ theorem HiddenAt.neg {O : Finset ℝ³} {u m : ℝ³} (h : HiddenAt O u m) : Hid
   simp only [det3_rev_neg] at h1 h2 ⊢
   exact h B hB A hA h1 h2
 
-/-- `HiddenAt` for a supporting line in either orientation `σ`. -/
-theorem HiddenAt.sigma {O : Finset ℝ³} {u m : ℝ³} (h : HiddenAt O u m) {σ : ℝ}
-    (hσ : σ = 1 ∨ σ = -1) {A B : ℝ³} (hA : A ∈ O) (hB : B ∈ O)
-    (h1 : ∀ z ∈ O, 0 ≤ σ * det3 (B - A) (z - A) u)
-    (h2 : ∃ z ∈ O, 0 < σ * det3 (B - A) (z - A) u) : 0 < σ * det3 (B - A) (m - A) u := by
-  have e : ∀ z, -det3 (B - A) (z - A) u = det3 (A - B) (z - B) u := fun z => by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  rcases hσ with rfl | rfl
-  · simp only [one_mul] at h1 h2 ⊢; exact h A hA B hB h1 h2
-  · simp only [neg_mul, one_mul, e] at h1 h2 ⊢
-    exact h B hB A hA h1 h2
-
 end Minimality
 
 end

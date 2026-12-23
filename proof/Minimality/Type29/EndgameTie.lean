@@ -229,13 +229,13 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
     rcases hwj.lt_or_eq with hlt | heq
     · -- Case 2b: w > j
       set L := (c0 + u) / w
-      have hL : 0 < L := div_pos (by change 0 < (1 / 2 : ℝ) + u; linarith) hw
+      have hL : 0 < L := div_pos (by change 0 < (1 / 2 : ℝ) + u; linarith only [hu]) hw
       have hLw : L * w = c0 + u := div_mul_cancel₀ _ hw.ne'
       have hM : 0 < (w - j) * (v + L * j - c0) :=
-        mul_pos (sub_pos.2 hlt) (by change 0 < v + L * j - (1 / 2 : ℝ); linarith [mul_pos hL hj])
-      have hvu : 0 < (v + u) ^ 2 := sq_pos_of_pos (by linarith)
+        mul_pos (sub_pos.2 hlt) (by change 0 < v + L * j - (1 / 2 : ℝ); linarith only [mul_pos hL hj, hv])
+      have hvu : 0 < (v + u) ^ 2 := sq_pos_of_pos (by linarith only [hu, hv])
       set δ0 := min (L / 2) ((w - j) * (v + L * j - c0) / (2 * (v + u) ^ 2))
-      have hδ0p : 0 < δ0 := lt_min (by linarith) (div_pos hM (by positivity))
+      have hδ0p : 0 < δ0 := lt_min (by linarith only [hL]) (div_pos hM (by positivity))
       -- Halve δ0 if needed to avoid B * (v - 1) = j
       let δ := if (L - δ0) * (v - 1) = j then δ0 / 2 else δ0
       have hδpos : 0 < δ := by
@@ -246,42 +246,42 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
         dsimp only [δ]; split_ifs
         · exact half_le_self hδ0p.le
         · exact le_refl _
-      have hδL : δ < L := lt_of_le_of_lt (hδle.trans (min_le_left _ _)) (by linarith)
+      have hδL : δ < L := lt_of_le_of_lt (hδle.trans (min_le_left _ _)) (by linarith only [hL])
       have hδV : δ * (v + u) ^ 2 < (w - j) * (v + L * j - c0) := by
         have h1 : δ ≤ (w - j) * (v + L * j - c0) / (2 * (v + u) ^ 2) := hδle.trans (min_le_right _ _)
-        rw [le_div_iff₀ (by positivity)] at h1; linarith
+        rw [le_div_iff₀ (by positivity)] at h1; linarith only [h1, hM]
       set B := L - δ
       have hB : 0 < B := sub_pos.2 hδL
       have hBne : B * (v - 1) ≠ j := by
         dsimp only [B, δ]
         split_ifs with heqb
         · intro heq'
-          have hsub0 : (δ0 / 2) * (v - 1) = 0 := by linarith
+          have hsub0 : (δ0 / 2) * (v - 1) = 0 := by linarith only [heq', heqb]
           rcases mul_eq_zero.1 hsub0 with h0 | hv1
-          · linarith
-          · rw [hv1, mul_zero] at heqb; linarith
+          · linarith only [h0, hδ0p]
+          · rw [hv1, mul_zero] at heqb; linarith only [heqb, hj]
         · exact heqb
       set D := (B + L) * z / (2 * p)
-      have hD : 0 < D := div_pos (mul_pos (by linarith) hz) (by positivity)
+      have hD : 0 < D := div_pos (mul_pos (by linarith only [hδL, hδpos]) hz) (by positivity)
       set E := B * D * w + B * δ * w * z / (4 * p)
       have hd0 : 0 < E - B * D * w := by
         have : E - B * D * w = B * δ * w * z / (4 * p) := by ring
         rw [this]; positivity
       have hDlb : B * z / p < D := by
         have : D - B * z / p = δ * z / (2 * p) := by simp only [D, B]; field_simp; ring
-        linarith [show 0 < δ * z / (2 * p) by positivity]
+        linarith only [show 0 < δ * z / (2 * p) by positivity, hM, hp0, hu, hv, hw, hz, this]
       have hEub : u = 0 ∨ L = B → E < B * z * c0 / p := by
         rintro (hu0 | hLB)
         · have h2 : B * (L * w) * z / p - E = B * δ * w * z / (4 * p) := by
             simp only [E, D, B]; field_simp; ring
           have h3 : B * (L * w) * z / p = B * z * c0 / p := by rw [hLw, hu0]; ring
-          linarith [h2, h3, show 0 < B * δ * w * z / (4 * p) by positivity]
-        · linarith [hLB, show L - B = δ by ring]
+          linarith only [h2, h3, show 0 < B * δ * w * z / (4 * p) by positivity, hd0]
+        · linarith only [hLB, show L - B = δ by ring, hδpos]
       set f := (u + c0) * (E - B * D * w) / w - D * w
       have hLBd : L - B = δ := by simp [B]
-      refine ⟨L, B, D, E, f, hL, hB, hD, by linarith [mul_pos (mul_pos hB hD) hw], by linarith,
-        hDlb, by linarith, hEub, fun hLB => by linarith [show L - B = δ by ring],
-        fun _ => by rw [hLBd]; linarith,
+      refine ⟨L, B, D, E, f, hL, hB, hD, by linarith only [mul_pos (mul_pos hB hD) hw, hd0], by linarith only [hδpos],
+        hDlb, by linarith only [hd0], hEub, fun hLB => by linarith only [show L - B = δ by ring, hLB, hδpos],
+        fun _ => by rw [hLBd]; linarith only [hδV],
         fun h => absurd h hlt.ne', fun _ => ⟨by rw [hLBd]; exact hδpos, rfl, by ring⟩, hBne⟩
     · -- Case 2c: w = j
       -- Choose L = p / (16 * w), or p / (32 * w) if that gives L * (v - 1) = w
@@ -297,43 +297,43 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
         dsimp only [L]; split_ifs with heqb
         · intro heq'
           have h2 : p / (16 * w) * (v - 1) = 2 * (p / (32 * w) * (v - 1)) := by ring
-          have h1 : (p / (32 * w)) * (v - 1) = 0 := by linarith
+          have h1 : (p / (32 * w)) * (v - 1) = 0 := by linarith only [h2, heq', heqb, hoy0, hoyw]
           rcases mul_eq_zero.1 h1 with h0 | hv1
-          · linarith [show 0 < p / (32 * w) by positivity]
-          · rw [hv1, mul_zero] at heqb; linarith
+          · linarith only [show 0 < p / (32 * w) by positivity, h2, heq', heqb, hoy0, hoyw]
+          · rw [hv1, mul_zero] at heqb; linarith only [heqb, hoy0, hoyw]
         · exact heqb
       set D := 2 * L * z / p
       set E := L * z / 4
-      have hD : 0 < D := div_pos (mul_pos (by linarith) hz) hp0
+      have hD : 0 < D := div_pos (mul_pos (by linarith only [hL]) hz) hp0
       have hE : 0 < E := by positivity
       have hLw_le : L * w ≤ p / 16 := by
         have := mul_le_mul_of_nonneg_right hLle hw.le
         have e : p / (16 * w) * w = p / 16 := by field_simp
-        linarith
+        linarith only [e, this]
       have hBDw_le : L * D * w ≤ L * z / 8 := by
         have e : L * D * w = (2 * L * z / p) * (L * w) := by simp only [D]; ring
         rw [e]
         have := mul_le_mul_of_nonneg_left hLw_le (show 0 ≤ 2 * L * z / p by positivity)
         have e2 : (2 * L * z / p) * (p / 16) = L * z / 8 := by field_simp; ring
-        linarith
+        linarith only [e2, this]
       refine ⟨L, L, D, E, 0, hL, hL, hD, hE, le_refl _, ?_, ?_, ?_, ?_, ?_, ?_,
-        fun h => absurd h (by linarith : ¬ j < w), heq ▸ hLne⟩
+        fun h => absurd h (by linarith only [h, heq] : ¬ j < w), heq ▸ hLne⟩
       · have : D - L * z / p = L * z / p := by simp only [D]; ring
-        linarith [show 0 < L * z / p by positivity]
+        linarith only [show 0 < L * z / p by positivity, hD, this]
       · have hE_eq : E = L * z / 4 := rfl
         have hpz : 0 < L * z := mul_pos hL hz
-        linarith [hBDw_le, hE_eq, hpz]
+        linarith only [hBDw_le, hE_eq, hpz, hE]
       · intro _
         have hdiff : L * z * c0 / p - E = L * z * (2 - p) / (4 * p) := by simp only [E, hc0]; field_simp; ring
-        have h2p : 0 < 2 - p := by linarith
+        have h2p : 0 < 2 - p := by linarith only [hp1]
         have hpos : 0 < L * z * (2 - p) / (4 * p) := div_pos (mul_pos (mul_pos hL hz) h2p) (by positivity)
-        have : E < L * z * c0 / p := by linarith [hdiff, hpos]
+        have : E < L * z * c0 / p := by linarith only [hdiff, hpos]
         exact this
-      · intro _; show L * z / 4 < L * z / 2; linarith [mul_pos hL hz]
-      · intro h; linarith
+      · intro _; show L * z / 4 < L * z / 2; linarith only [mul_pos hL hz]
+      · intro h; linarith only [h, heq]
       · intro _; refine ⟨by ring, ?_, ?_⟩
-        · change 0 < (1 / 2 : ℝ) + u - L * w; linarith [hp1, hLw_le]
-        · change 0 < v + L * w - (1 / 2 : ℝ); linarith [mul_pos hL hw]
+        · change 0 < (1 / 2 : ℝ) + u - L * w; linarith only [hp1, hLw_le, hu]
+        · change 0 < v + L * w - (1 / 2 : ℝ); linarith only [mul_pos hL hw, hv]
   obtain ⟨L, B, D, E, f, hL, hB, hD, hE, hBL, hDlb, hBDw, hEub, hEhalf, hV_ineq, hEqCase, hLtCase, hBne⟩ := hparams
   set δ := L - B
   have hδnn : 0 ≤ δ := sub_nonneg.2 hBL
@@ -397,9 +397,9 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
     · rw [hsub, hsub, hdet_smul]; exact mul_pos (mul_pos hRlen hRlen) h1
     · rw [hsub, hsub, hdet_smul]; exact mul_pos (mul_pos hRlen hRlen) h2
     · rw [hsub, hsub, hdet_smul]; exact mul_pos (mul_pos hRlen hRlen) h3
-  have hDlb' : B * z < p * D := by rw [div_lt_iff₀ hp0] at hDlb; linarith
+  have hDlb' : B * z < p * D := by rw [div_lt_iff₀ hp0] at hDlb; linarith only [hDlb]
   have hEub' : u = 0 ∨ L = B → p * E < B * z * c0 := fun h => by
-    have := hEub h; rw [lt_div_iff₀ hp0] at this; linarith
+    have := hEub h; rw [lt_div_iff₀ hp0] at this; linarith only [this]
   -- 1. Corner I = (0,0,0) between T and F
   have ev_I : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       TiltCert V (so • vec ε (ε * B) 1) (so • vec (-(ε * D)) (-1) (ε * L)) (mkTau ε) (pt 0 0 0) := by
@@ -416,10 +416,10 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
               · have hδeq : δ = 0 := le_antisymm (not_lt.1 hδ0) hδnn
                 have hLB : L = B := sub_eq_zero.1 hδeq
                 exact Or.inr (Or.inr (Or.inl ⟨rfl, by simp [hδeq], by
-                  simp only [hδeq, mul_zero, zero_mul, sub_zero]; linarith [hEub' (Or.inr hLB)]⟩))
+                  simp only [hδeq, mul_zero, zero_mul, sub_zero]; linarith only [hEub' (Or.inr hLB)]⟩))
             · have hueq : u = 0 := le_antisymm (not_lt.1 hu0) hu
               exact Or.inr (Or.inr (Or.inl ⟨rfl, by simp [hueq], by
-                simp only [hueq, mul_zero, sub_zero]; linarith [hEub' (Or.inl hueq)]⟩)))
+                simp only [hueq, mul_zero, sub_zero]; linarith only [hEub' (Or.inl hueq)]⟩)))
       filter_upwards [h] with ε hε; rw [hdet_n]; convert hε using 1; ring
     have ev2 : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
         0 < det3 (vec (0 - (-u)) (0 - w) (0 - 0)) (vel ε 0 0 0) (so • vec ε (ε * B) 1) := by
@@ -439,7 +439,7 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
       filter_upwards with ε; rw [hdet_n]
       have e : (0 - -u - ε * (0 - 0)) * (j - w - ε * B * (0 - 0)) -
           (0 - w - ε * B * (0 - 0)) * (v - -u - ε * (0 - 0)) = u * j + w * v := by ring
-      rw [e]; exact add_pos_of_nonneg_of_pos (mul_nonneg hu hj.le) (mul_pos hw (by linarith))
+      rw [e]; exact add_pos_of_nonneg_of_pos (mul_nonneg hu hj.le) (mul_pos hw (by linarith only [hv]))
     have ev1 : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
         0 < det3 (vec (0 - (-u)) (0 - w) (0 - 0)) (vel ε (-u) w 0) (so • vec ε (ε * B) 1) := by
       have h := ev_pos2 (A := 0) (B := w * (c0 + u - L * w)) (C := w * (f + D * w) - u * (E - B * D * w))
@@ -465,13 +465,13 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
                 rw [hf_eq]; field_simp; ring
               exact Or.inr (Or.inr ⟨rfl, by rw [hLw]; ring, by
                 rw [hC]; exact div_pos (mul_pos hd0 (by
-                  have hvc : 0 < v - c0 := by change 0 < v - (1 / 2); linarith
-                  have huc : 0 < u + c0 := by change 0 < u + (1 / 2); linarith
+                  have hvc : 0 < v - c0 := by change 0 < v - (1 / 2); linarith only [hv]
+                  have huc : 0 < u + c0 := by change 0 < u + (1 / 2); linarith only [hu]
                   exact add_pos (mul_pos hw hvc) (mul_pos hj huc))) hw⟩)
             · have hw_eq : w = j := heq.symm
               exact Or.inr (Or.inr ⟨rfl, by rw [hw_eq]; ring, by
                 rw [hw_eq]; simp only [sub_self, zero_mul, sub_zero]
-                rw [← hw_eq]; exact mul_pos (by linarith) hd0⟩))
+                rw [← hw_eq]; exact mul_pos (by linarith only [hu, hv]) hd0⟩))
       filter_upwards [h] with ε hε; rw [hdet_n]; convert hε using 1; ring
     filter_upwards [ev0, ev1, ev2] with ε h0 h1 h2
     exact hcorner ε (-u) w 0 v j 0 0 0 0 (by simpa [pt] using hV) (by simpa [pt] using hI) h0 h1 h2
@@ -484,8 +484,8 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
         0 < det3 (vec (v - 1) (j - 0) (0 - 0)) (vel ε v j 0) (so • vec ε (ε * B) 1) := by
       have hB1 : 0 < (v - 1) * (δ * (v + u)) + j * (v + L * j - c0) := by
         have h1 : 0 ≤ (v - 1) * (δ * (v + u)) := mul_nonneg (sub_nonneg.2 hv) (by positivity)
-        have h2 : 0 < j * (v + L * j - c0) := mul_pos hj (by change 0 < v + L * j - (1 / 2 : ℝ); linarith [mul_pos hL hj])
-        linarith
+        have h2 : 0 < j * (v + L * j - c0) := mul_pos hj (by change 0 < v + L * j - (1 / 2 : ℝ); linarith only [mul_pos hL hj, hv])
+        linarith only [h1, h2]
       have h := ev_pos2 (A := 0) (B := (v - 1) * (δ * (v + u)) + j * (v + L * j - c0))
         (C := (v - 1) * (B * D * j - E) - j * (f + D * j)) (Or.inr (Or.inl ⟨rfl, hB1⟩))
       filter_upwards [h] with ε hε; rw [hdet_n]; convert hε using 1; ring
@@ -505,8 +505,8 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
         0 < det3 (vec (p - 0) (0 - 0) (z - 0)) (vel ε p 0 z) (so • vec ε (ε * B) 1) := by
       have hB1 : 0 < p * (δ * (p + u) + D * z) - B * z ^ 2 := by
         have h1 : 0 < z * (p * D - B * z) := mul_pos hz (sub_pos.2 hDlb')
-        have h2 : 0 ≤ p * (δ * (p + u)) := mul_nonneg hp0.le (mul_nonneg hδnn (by linarith))
-        linarith
+        have h2 : 0 ≤ p * (δ * (p + u)) := mul_nonneg hp0.le (mul_nonneg hδnn (by linarith only [hp0, hu]))
+        linarith only [h1, h2]
       have hexact := ev_pos3 (A := 0) (B := p * (δ * (p + u) + D * z) - B * z ^ 2)
         (C := -p * E + B * z * (c0 - p) - z * (δ * (p + u) + D * z))
         (D := z * E + B * z * f) (Or.inr (Or.inl ⟨rfl, hB1⟩))
@@ -516,8 +516,8 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
       obtain ⟨hp_eq, hBv⟩ := href
       have hv1 : 1 < v := by
         by_contra hle; push Not at hle
-        have : v - 1 = 0 := le_antisymm (by linarith) (sub_nonneg.2 hv)
-        rw [this, mul_zero] at hBv; linarith
+        have : v - 1 = 0 := le_antisymm (by linarith only [hle]) (sub_nonneg.2 hv)
+        rw [this, mul_zero] at hBv; linarith only [hBv, hj]
       have ev_F : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
           TiltCert V (so • vec ε (ε * B) 1) (so • vec (-(ε * D)) (-1) (ε * L)) (mkTau ε) (pt p 0 z) := by
         have e0 : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
@@ -562,14 +562,14 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
             0 < det3 (vec ((-u) - v) (w - j) (0 - 0)) (vec (p - v) (0 - j) (z - 0)) (so • vec ε (ε * B) 1) := by
           have h := eventually_pos_affine (A := (u + 1) * j + (v - 1) * w)
             (B := (u + v) * B * z + (w - j) * z)
-            (Or.inl (add_pos_of_pos_of_nonneg (mul_pos (by linarith) hj) (mul_nonneg (sub_nonneg.2 hv) hw.le)))
+            (Or.inl (add_pos_of_pos_of_nonneg (mul_pos (by linarith only [hu]) hj) (mul_nonneg (sub_nonneg.2 hv) hw.le)))
           filter_upwards [h] with ε hε; rw [hdet_n, hp_eq]; convert hε using 1; ring
         have e2 : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
             0 < det3 (vec (v - p) (j - 0) (0 - z)) (vel ε v j 0) (so • vec ε (ε * B) 1) := by
           have hB1 : 0 < (v - 1) * (δ * (v + u)) + j * (v + L * j - c0) := by
             have h1 : 0 ≤ (v - 1) * (δ * (v + u)) := mul_nonneg (sub_nonneg.2 hv) (by positivity)
-            have h2 : 0 < j * (v + L * j - c0) := mul_pos hj (by change 0 < v + L * j - (1 / 2 : ℝ); linarith [mul_pos hL hj])
-            linarith
+            have h2 : 0 < j * (v + L * j - c0) := mul_pos hj (by change 0 < v + L * j - (1 / 2 : ℝ); linarith only [mul_pos hL hj, hv1])
+            linarith only [h1, h2]
           have h := ev_pos3 (A := 0) (B := (v - 1) * (δ * (v + u)) + j * (v + L * j - c0))
             (C := (v - 1) * (B * D * j - E) + z * (δ * (v + u)) - j * (f + D * j) + B * z * (v - c0 + L * j))
             (D := z * (B * D * j - E) - B * z * (f + D * j))
@@ -595,7 +595,7 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
             0 < det3 (vec (1 - p) (0 - 0) (0 - z)) (vel ε p 0 z) (so • vec ε (ε * B) 1) := by
           have hB1 : 0 < (1 - p) * (δ * (p + u) + D * z) + B * z ^ 2 := by
             have h1 : 0 ≤ (1 - p) * (δ * (p + u) + D * z) := mul_nonneg (sub_nonneg.2 hp1) (by positivity)
-            linarith [mul_pos hB (sq_pos_of_pos hz)]
+            linarith only [mul_pos hB (sq_pos_of_pos hz), h1]
           have h := ev_pos3 (A := 0) (B := (1 - p) * (δ * (p + u) + D * z) + B * z ^ 2)
             (C := -(1 - p) * E + z * (δ * (p + u) + D * z) - B * z * (c0 - p))
             (D := -z * E - B * z * f) (Or.inr (Or.inl ⟨rfl, hB1⟩))
@@ -625,13 +625,13 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
                       have hE2 : E < B * z / 2 := hEhalf hLB
                       have hc0' : 1 - c0 = 1 / 2 := by norm_num [hc0]
                       rw [hc0']
-                      nlinarith [mul_pos hB hz, sub_pos.2 hlt]
+                      nlinarith only [mul_pos hB hz, sub_pos.2 hlt, hE, hE2, hp0]
                     exact Or.inr (Or.inr (Or.inl ⟨rfl, by simp [hδeq], by simpa [hδeq] using hC⟩))
                 · exact Or.inr (Or.inr (Or.inl ⟨rfl, by simp [heq], by
                     simp only [heq, sub_self, zero_mul, sub_zero]
                     have : 0 ≤ z * (δ * (1 + u)) := by positivity
                     have hc0' : 0 < 1 - c0 := by norm_num [hc0]
-                    linarith [mul_pos (mul_pos hB hz) hc0']⟩)))
+                    linarith only [mul_pos (mul_pos hB hz) hc0', this]⟩)))
           filter_upwards [h] with ε hε; dsimp only [vel]; rw [hdet_n]; convert hε using 1; ring
         have hJ_JV : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
             0 < det3 (vec (v - 1) (j - 0) (0 - 0)) (vel ε 1 0 0) (so • vec ε (ε * B) 1) := by
@@ -710,14 +710,14 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
     · -- Triangle (J, V, T)
       have hJVT : 0 < -sJT ∨ (-sJT = 0 ∧ oz < 0) := by
         rcases lt_trichotomy sJT 0 with h | h | h
-        · exact Or.inl (by linarith)
-        · exact Or.inr ⟨by linarith, lt_of_le_of_ne (not_lt.1 fun hp => hIJT (Or.inr ⟨h, hp⟩)) hoz⟩
+        · exact Or.inl (by linarith only [h])
+        · exact Or.inr ⟨by linarith only [h], lt_of_le_of_ne (not_lt.1 fun hp => hIJT (Or.inr ⟨h, hp⟩)) hoz⟩
         · exact absurd (Or.inl h) hIJT
       have hox_lt_v : ox < v := by
         rcases hoyj.lt_or_eq with hylt | hyeq
-        · have : 0 < j * (v - ox) := by nlinarith
+        · have : 0 < j * (v - ox) := by nlinarith only [hO_JV, hoyj, hv]
           exact sub_pos.1 (pos_of_mul_pos_right this hj.le)
-        · have : 0 < j * (v - ox) := by rw [hyeq] at hO_JV; linarith
+        · have : 0 < j * (v - ox) := by rw [hyeq] at hO_JV; linarith only [hO_JV]
           exact sub_pos.1 (pos_of_mul_pos_right this hj.le)
       have hTVO : 0 < (u + v) * (j - oy) + (w - j) * (v - ox) := by
         rcases hoyj.lt_or_eq with hylt | hyeq
@@ -783,7 +783,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
   have hn : ¬ LexAny29 (s0x_fac29 N.facets) :=
     fun hX => hN.2 (Minimality.Gen.lexAny_isRupert (s0x_fac29 N.facets) N.inj hX)
   have hh1 : h ≤ 1 := by rw [L.hh]; exact EdgeStrata.h0_le_one_of_noLex N ha2 hb0 hn
-  have hsg : 0 < s + t - 1 := by linarith [H.hst]
+  have hsg : 0 < s + t - 1 := by linarith only [H.hst]
   have hK := H.x0F4
   have hJ : 0 < k * b + h * e := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)
   obtain ⟨lam, hlam⟩ : ∃ l, l = (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) /
@@ -818,51 +818,51 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
         (1 - t + l * t) * (a * (1 - k) - c * (1 - h)) := by
     intro l h0 h1
     refine pos_of_mul_pos_right (a := lam) ?_ hl0.le
-    linarith [mul_pos (sub_pos.2 h1) hF0, mul_pos h0 hFl]
+    linarith only [mul_pos (sub_pos.2 h1) hF0, mul_pos h0 hFl]
   have mv := fun l h0 h1 => moving N hn hOB L H hNn ht1 hg hhk h0 (hin l h1) (hF l h0 h1)
   rw [af] at hDl
-  have hD1 : 0 < ⟪x 2 - x 3, x 4 - x 6⟫ := pos_of_mul_pos_right (a := lam) (by linarith) hl0.le
+  have hD1 : 0 < ⟪x 2 - x 3, x 4 - x 6⟫ := pos_of_mul_pos_right (a := lam) (by linarith only [c23, hDl]) hl0.le
   obtain ⟨l0, hl0_eq⟩ : ∃ l, l = ⟪x 2 - x 3, x 5 - x 6⟫ / ⟪x 2 - x 3, x 4 - x 6⟫ := ⟨_, rfl⟩
   have hlD : l0 * ⟪x 2 - x 3, x 4 - x 6⟫ = ⟪x 2 - x 3, x 5 - x 6⟫ := by
     rw [hl0_eq]; exact div_mul_cancel₀ _ hD1.ne'
   have hlnn : 0 ≤ l0 := by rw [hl0_eq]; exact div_nonneg c23 hD1.le
-  have hll : l0 < lam := lt_of_mul_lt_mul_right (by linarith) hD1.le
+  have hll : l0 < lam := lt_of_mul_lt_mul_right (by linarith only [hDl, hlD]) hD1.le
   have right : ∀ y : ℝ³, (∀ l', l0 < l' → l' < lam → 0 ≤ ⟪y, WW x l'⟫) → 0 ≤ ⟪y, WW x l0⟫ := by
     intro y hy; by_contra hc; push Not at hc
     obtain ⟨τ, h0, h1, e1, -⟩ := aff_near (B := -((lam - l0) * ⟪y, x 4 - x 6⟫)) (D := 0) hc (by norm_num : (-1 : ℝ) < 0)
     have p := mul_pos h0 (sub_pos.2 hll)
     have p' := mul_pos (sub_pos.2 h1) (sub_pos.2 hll)
-    have := hy (l0 + τ * (lam - l0)) (by linarith) (by linarith)
-    rw [af] at this e1; linarith
+    have := hy (l0 + τ * (lam - l0)) (by linarith only [p]) (by linarith only [p'])
+    rw [af] at this e1; linarith only [e1, this]
   have left : 0 < l0 → ∀ y : ℝ³, (∀ l', 0 < l' → l' < l0 → 0 ≤ ⟪y, WW x l'⟫) → 0 ≤ ⟪y, WW x l0⟫ := by
     intro hlp y hy; by_contra hc; push Not at hc
     obtain ⟨τ, h0, h1, e1, -⟩ := aff_near (B := l0 * ⟪y, x 4 - x 6⟫) (D := 0) hc (by norm_num : (-1 : ℝ) < 0)
     have p := mul_pos h0 hlp
     have p' := mul_pos (sub_pos.2 h1) hlp
-    have := hy (l0 - τ * l0) (by linarith) (by linarith)
-    rw [af] at this e1; linarith
+    have := hy (l0 - τ * l0) (by linarith only [p']) (by linarith only [p])
+    rw [af] at this e1; linarith only [e1, this]
   have neg1 : ∀ l', l0 < l' → ⟪x 2 - x 3, WW x l'⟫ < 0 := fun l' h => by
-    rw [af]; linarith [mul_pos (sub_pos.2 h) hD1]
+    rw [af]; linarith only [mul_pos (sub_pos.2 h) hD1, hlD]
   have pos1 : ∀ l', l' < l0 → 0 < ⟪x 2 - x 3, WW x l'⟫ := fun l' h => by
-    rw [af]; linarith [mul_pos (sub_pos.2 h) hD1]
-  have hD0 : ⟪x 2 - x 3, WW x l0⟫ = 0 := by rw [af]; linarith
+    rw [af]; linarith only [mul_pos (sub_pos.2 h) hD1, hlD]
+  have hD0 : ⟪x 2 - x 3, WW x l0⟫ = 0 := by rw [af]; linarith only [hlD]
   have u1 := right (x 3 - x 6) fun l' h h' => ((mv l' (lt_of_le_of_lt hlnn h) h').2 (neg1 l' h)).1
   have v1 := right (x 1 - x 2) fun l' h h' => by
     have := ((mv l' (lt_of_le_of_lt hlnn h) h').2 (neg1 l' h)).2
-    rw [← neg_sub (x 2) (x 1), inner_neg_left]; linarith
+    rw [← neg_sub (x 2) (x 1), inner_neg_left]; linarith only [this]
   have u2 : 0 ≤ ⟪x 6 - x 3, WW x l0⟫ := by
     rcases hlnn.lt_or_eq with hp | hp
     · refine left hp _ fun l' h h' => ?_
       have := ((mv l' h (h'.trans hll)).1 (pos1 l' h')).1
-      rw [← neg_sub (x 3) (x 6), inner_neg_left]; linarith
-    · rw [af, ← hp, ← neg_sub (x 3) (x 6), inner_neg_left]; linarith [hOB.2.1]
+      rw [← neg_sub (x 3) (x 6), inner_neg_left]; linarith only [this]
+    · rw [af, ← hp, ← neg_sub (x 3) (x 6), inner_neg_left]; linarith only [hOB.2.1]
   have v2 : 0 ≤ ⟪x 2 - x 1, WW x l0⟫ := by
     rcases hlnn.lt_or_eq with hp | hp
     · exact left hp _ fun l' h h' => ((mv l' h (h'.trans hll)).1 (pos1 l' h')).2
-    · rw [af, ← hp]; linarith
+    · rw [af, ← hp]; linarith only [c21]
   have hcc : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   have hγ : 0 < ⟪x 5 - x 6, WW x l0⟫ := by
-    rw [af, real_inner_comm (x 4 - x 6) (x 5 - x 6)]; linarith [mul_nonneg hlnn (neg_nonneg.2 hOB.2.2), hcc]
+    rw [af, real_inner_comm (x 4 - x 6) (x 5 - x 6)]; linarith only [mul_nonneg hlnn (neg_nonneg.2 hOB.2.2), hcc]
   -- Translate to x1 = 0
   set X := x 4 - x 1
   set Y := x 5 - x 1
@@ -887,19 +887,19 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
   -- Equal-depth consequences at W0
   have hAW0 : ⟪A, W0⟫ = 0 := by
     have h1 : ⟪x 2 - x 1, W0⟫ = 0 := by
-      rw [← neg_sub (x 2) (x 1), inner_neg_left] at v1; linarith
+      rw [← neg_sub (x 2) (x 1), inner_neg_left] at v1; linarith only [v1, v2]
     exact h1
   have hZW0 : ⟪Z, W0⟫ = 0 := by
     have h2 : ⟪x 3 - x 6, W0⟫ = 0 := by
-      rw [← neg_sub (x 3) (x 6), inner_neg_left] at u2; linarith
+      rw [← neg_sub (x 3) (x 6), inner_neg_left] at u2; linarith only [u1, u2]
     have : ⟪x 2 - x 3, W0⟫ = 0 := hD0
     simp only [Z, A, W0] at hAW0 ⊢
-    simp only [inner_sub_left] at hAW0 h2 this ⊢; linarith
+    simp only [inner_sub_left] at hAW0 h2 this ⊢; linarith only [hAW0, this]
   have hRW0 : ⟪R, W0⟫ = 0 := by
     have h2 : ⟪x 3 - x 6, W0⟫ = 0 := by
-      rw [← neg_sub (x 3) (x 6), inner_neg_left] at u2; linarith
+      rw [← neg_sub (x 3) (x 6), inner_neg_left] at u2; linarith only [u1, u2]
     simp only [R, Z, W0] at hZW0 ⊢
-    simp only [inner_sub_left] at hZW0 h2 ⊢; linarith
+    simp only [inner_sub_left] at hZW0 h2 ⊢; linarith only [h2, hZW0]
   -- Coordinate decomposition A = k Z - m R with m = c / s = e / t
   set m := c / s
   have hms : m * s = c := div_mul_cancel₀ c H.hs.ne'
@@ -907,7 +907,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
     have : m * t * s = e * s := by
       calc m * t * s = (m * s) * t := by ring
       _ = c * t := by rw [hms]
-      _ = s * e := by linarith [htie]
+      _ = s * e := by linarith only [htie]
       _ = e * s := by ring
     exact mul_right_cancel₀ H.hs.ne' this
   have hA_eq : A = k • Z - m • R := by
@@ -970,29 +970,29 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
       have hneg_rhs : (-s) * ⟪x 2 - x 3, x 4 - x 6⟫ - t * ⟪x 2 - x 3, x 5 - x 6⟫ < 0 := by
         have h1 : 0 < s * ⟪x 2 - x 3, x 4 - x 6⟫ := mul_pos H.hs hD1
         have h2 : 0 ≤ t * ⟪x 2 - x 3, x 5 - x 6⟫ := mul_nonneg H.ht.le c23
-        linarith
+        linarith only [h1, h2]
       exact neg_of_mul_neg_right (hpos_prod.symm ▸ hneg_rhs) hsg.le
     rw [hDR, inner_add_left, real_inner_smul_left, real_inner_smul_left, hWR, mul_zero, add_zero] at hDR_neg
-    have : 0 < (vv + uu) * ⟪R, R⟫ := by linarith
+    have : 0 < (vv + uu) * ⟪R, R⟫ := by linarith only [hDR_neg]
     exact pos_of_mul_pos_left this hR2_pos.le
   have hRB_neg : ⟪R, x 4 - x 6⟫ < 0 := by
     have hDB : 0 < ⟪x 2 - x 3, x 4 - x 6⟫ := hD1
     have hWB : ⟪W, x 4 - x 6⟫ = 0 := by
       rw [show x 4 - x 6 = X - R by simp only [X, R]; module, inner_sub_right, hWX, hWR]; ring
     rw [hDR, inner_add_left, real_inner_smul_left, real_inner_smul_left, hWB, mul_zero, add_zero] at hDB
-    have : (vv + uu) * ⟪R, x 4 - x 6⟫ < 0 := by linarith
+    have : (vv + uu) * ⟪R, x 4 - x 6⟫ < 0 := by linarith only [hDB]
     exact neg_of_mul_neg_right this hvu_pos.le
   have hRC_le : ⟪R, x 5 - x 6⟫ ≤ 0 := by
     have hDC := c23
     have hWC : ⟪W, x 5 - x 6⟫ = 0 := by
       rw [show x 5 - x 6 = Y - R by simp only [Y, R]; module, inner_sub_right, hWY, hWR]; ring
     rw [hDR, inner_add_left, real_inner_smul_left, real_inner_smul_left, hWC, mul_zero, add_zero] at hDC
-    have : (vv + uu) * ⟪R, x 5 - x 6⟫ ≤ 0 := by linarith
+    have : (vv + uu) * ⟪R, x 5 - x 6⟫ ≤ 0 := by linarith only [hDC]
     exact nonpos_of_mul_nonpos_right this hvu_pos
   -- From moving to the right of l0: vv ≥ 1 and uu ≥ 0
   have hWW_l : ⟪R, WW x ((l0 + lam) / 2)⟫ > 0 := by
     rw [af]; have h0 : ⟪R, x 5 - x 6⟫ - l0 * ⟪R, x 4 - x 6⟫ = 0 := by rw [← af]; exact hRW0
-    linarith [mul_pos (show 0 < (lam - l0) / 2 by linarith) (neg_pos.2 hRB_neg)]
+    linarith only [mul_pos (show 0 < (lam - l0) / 2 by linarith) (neg_pos.2 hRB_neg), h0, hll]
   have hW_l : ⟪W, WW x ((l0 + lam) / 2)⟫ = 0 := by
     rw [af]
     have hWB : ⟪W, x 4 - x 6⟫ = 0 := by
@@ -1001,18 +1001,18 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
       rw [show x 5 - x 6 = Y - R by simp only [Y, R]; module, inner_sub_right, hWY, hWR]; ring
     rw [hWB, hWC]; ring
   have hvv1 : 1 ≤ vv := by
-    have h1 := ((mv ((l0 + lam) / 2) (by linarith) (by linarith)).2 (neg1 ((l0 + lam) / 2) (by linarith))).1
+    have h1 := ((mv ((l0 + lam) / 2) (by linarith only [hl0, hlnn]) (by linarith only [hll])).2 (neg1 ((l0 + lam) / 2) (by linarith only [hll]))).1
     have h36 : x 3 - x 6 = (vv - 1) • R + W := by
       rw [show x 3 - x 6 = Z - R by simp only [Z, R]; module, show Z = vv • R + W by simp only [W]; module]; module
     rw [h36, inner_add_left, real_inner_smul_left, hW_l, add_zero] at h1
-    linarith [nonneg_of_mul_nonneg_left h1 hWW_l]
+    linarith only [nonneg_of_mul_nonneg_left h1 hWW_l]
   have huu0 : 0 ≤ uu := by
-    have h2 := ((mv ((l0 + lam) / 2) (by linarith) (by linarith)).2 (neg1 ((l0 + lam) / 2) (by linarith))).2
+    have h2 := ((mv ((l0 + lam) / 2) (by linarith only [hl0, hlnn]) (by linarith only [hll])).2 (neg1 ((l0 + lam) / 2) (by linarith only [hll]))).2
     have hA_RW : A = (-uu) • R + k • W := by
       rw [hA_eq, show Z = vv • R + W by simp only [W]; module]; simp only [uu]; module
     change ⟪A, WW x ((l0 + lam) / 2)⟫ ≤ 0 at h2
     rw [hA_RW, inner_add_left, real_inner_smul_left, real_inner_smul_left, hW_l, mul_zero, add_zero] at h2
-    linarith [nonpos_of_mul_nonpos_left h2 hWW_l]
+    linarith only [nonpos_of_mul_nonpos_left h2 hWW_l]
   -- Orthonormal basis (e1, e2, e3)
   set e1 := Rlen⁻¹ • R
   set e2 := Wlen⁻¹ • W
@@ -1052,18 +1052,18 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
         rO, rA, inner_add_right, inner_add_right, inner_sub_right, inner_sub_right]
       simp only [real_inner_smul_right, hWX, hWY, hWZ]; ring
     rw [hDR, inner_add_left, real_inner_smul_left, real_inner_smul_left, hWQ, mul_zero, add_zero] at h23
-    have : 0 < (vv + uu) * ⟪R, QQ x h k⟫ := by linarith
+    have : 0 < (vv + uu) * ⟪R, QQ x h k⟫ := by linarith only [h23]
     exact pos_of_mul_pos_right this hvu_pos.le
   have hrx_lt1 : rx < 1 := by
     have : ⟪R, X - R⟫ = ⟪X, R⟫ - ⟪R, R⟫ := by rw [inner_sub_right, real_inner_comm R X]
     have : rx - 1 = ⟪R, x 4 - x 6⟫ / ⟪R, R⟫ := by
-      rw [show x 4 - x 6 = X - R by simp only [X, R]; module, this]; field_simp; linarith [hrxR]
-    linarith [div_neg_of_neg_of_pos hRB_neg hR2_pos]
+      rw [show x 4 - x 6 = X - R by simp only [X, R]; module, this]; field_simp; linarith only [hrxR]
+    linarith only [div_neg_of_neg_of_pos hRB_neg hR2_pos, this]
   have hry_le1 : ry ≤ 1 := by
     have : ⟪R, Y - R⟫ = ⟪Y, R⟫ - ⟪R, R⟫ := by rw [inner_sub_right, real_inner_comm R Y]
     have : ry - 1 = ⟪R, x 5 - x 6⟫ / ⟪R, R⟫ := by
-      rw [show x 5 - x 6 = Y - R by simp only [Y, R]; module, this]; field_simp; linarith [hryR]
-    linarith [div_nonpos_of_nonpos_of_nonneg hRC_le hR2_pos.le]
+      rw [show x 5 - x 6 = Y - R by simp only [Y, R]; module, this]; field_simp; linarith only [hryR]
+    linarith only [div_nonpos_of_nonpos_of_nonneg hRC_le hR2_pos.le, this]
   have hry_pos : 0 < ry := by
     have hQR_exp : ⟪R, QQ x h k⟫ = (-(k * a - h * c)) * ⟪X, R⟫ + (k * b + h * e) * ⟪Y, R⟫ := by
       rw [rQ, rO, rA]
@@ -1081,10 +1081,10 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
       exact mul_pos H.hs hlin
     have hden : 0 < s * (k * b + h * e) + t * (k * a - h * c) :=
       add_pos (mul_pos H.hs hJ) (mul_pos H.ht hK)
-    have hmul : 0 < (s * (k * b + h * e) + t * (k * a - h * c)) * ry := by linarith [hK]
+    have hmul : 0 < (s * (k * b + h * e) + t * (k * a - h * c)) * ry := by linarith only [hK, hstep]
     exact pos_of_mul_pos_right hmul hden.le
   have hrx_pos : 0 < rx := by
-    have hsrx : s * rx = (1 - t) + t * (1 - ry) := by linarith [hsxty]
+    have hsrx : s * rx = (1 - t) + t * (1 - ry) := by linarith only [hsxty]
     have hpos : 0 < s * rx := by
       rw [hsrx]; exact add_pos_of_pos_of_nonneg (sub_pos.2 ht1) (mul_nonneg H.ht.le (sub_nonneg.2 hry_le1))
     exact pos_of_mul_pos_right hpos H.hs.le
@@ -1140,7 +1140,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
     split_ifs with hp
     · simpa using hp
     · rw [real_inner_smul_right]
-      linarith [lt_of_le_of_ne (not_lt.1 hp) hYe3_ne]
+      linarith only [lt_of_le_of_ne (not_lt.1 hp) hYe3_ne]
   -- Normalized depth zy = ⟪Y, e3'⟫ / Rlen > 0
   set zy := ⟪Y, e3'⟫ / Rlen
   have hzy : 0 < zy := div_pos hYe3'_pos hRlen
@@ -1162,13 +1162,13 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
         have := congrArg (fun u => ⟪u, e3'⟫) rR
         simp only [inner_add_left, real_inner_smul_left] at this
         have hR3 : ⟪R, e3'⟫ = 0 := by rw [hR_e1, real_inner_smul_left, he13', mul_zero]
-        linarith
+        linarith only [hR3, this]
       have hY3 : ⟪Y, e3'⟫ = Rlen * zy := by simp only [zy]; field_simp
       rw [hY3] at h0
       have : s * ⟪X, e3'⟫ = -(s * (Rlen * (t * zy / s))) := by
         have hs' : s ≠ 0 := H.hs.ne'
-        field_simp; linarith
-      exact mul_left_cancel₀ H.hs.ne' (by linarith)
+        field_simp; linarith only [h0]
+      exact mul_left_cancel₀ H.hs.ne' (by linarith only [this])
     rw [hproj, c1, c2, c3]; module
   have hY_exp : Y = Rlen • (ry • e1 + 0 • e2 + zy • e3') := by
     have hproj := expand_in_frame hso he11 he22 he33' he12 he13' he23' hc12' Y
@@ -1200,16 +1200,16 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
   have hO_63 : 0 < 1 + h * (vv - 1) - ro := by
     have h1 : (1 - t) * a + s * (1 - b - h) > 0 := by
       have hd := N.d035
-      have ea : N.a0 = -a := by linarith [L.ha]
+      have ea : N.a0 = -a := by linarith only [L.ha]
       have eb : N.b0 = b := L.hb.symm
       have eh : N.h0 = h := L.hh.symm
       have es : N.s = s := L.hs.symm
       have et : N.t = t := L.ht.symm
-      rw [ea, eb, eh, es, et] at hd; linarith
+      rw [ea, eb, eh, es, et] at hd; linarith only [hd]
     have hs_pos : 0 < s := H.hs
     have h2 : s * (1 + h * (vv - 1) - ro) = ((1 - t) * a + s * (1 - b - h)) + (s * b + a * t) * (1 - ry) := by
       simp only [ro]
-      have : s * rx = 1 - t * ry := by linarith [hsxty]
+      have : s * rx = 1 - t * ry := by linarith only [hsxty]
       linear_combination a * this
     have hpos : 0 < s * (1 + h * (vv - 1) - ro) := by
       rw [h2]
@@ -1249,7 +1249,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
       hry_pos hry_le1 hrx_pos.le hrx_lt1
       hzy (div_pos (mul_pos H.ht hzy) H.hs)
       (mul_pos H.hh hjj)
-      (by have := mul_le_mul_of_nonneg_right hh1 hjj.le; linarith)
+      (by have := mul_le_mul_of_nonneg_right hh1 hjj.le; linarith only [this])
       (mul_lt_mul_of_pos_right hhk hjj)
       (by have e : uu * (h * jj) + k * jj * ro = jj * (k * ro + h * uu) := by ring
           rw [e]; exact mul_pos hjj hO_12)

@@ -1,7 +1,6 @@
 module
 
 public import MathlibSubset
-public import Minimality.Farkas3D
 public import Minimality.Generic.PV.PVReal
 public import Minimality.ResidueRows
 public import Minimality.Type24OffOB1K0G1Face7
@@ -40,8 +39,6 @@ noncomputable def T22 : ℝ := -(D.s - 1) * D.α * (D.d0 - D.d5)
 noncomputable def T33 : ℝ := D.t * D.d0
 noncomputable def T12 : ℝ := (D.s - 1) * (D.β * (D.d0 - D.d5) + D.α * D.c6)
 noncomputable def T23 : ℝ := D.t * (D.d0 - D.d5) - (D.s - 1) * D.α * D.d0
-noncomputable def Tf (H11 H22 H33 H12 H23 : ℝ) : ℝ :=
-  D.T11 * H11 + D.T22 * H22 + D.T33 * H33 + D.T12 * H12 + D.T23 * H23
 noncomputable def nu : ℝ := (D.s - 1) * D.β * D.c6 / D.e ^ 2
 noncomputable def mha : ℝ := (D.t * D.d0 + D.q1 ^ 2 * D.nu) / (D.d0 - D.dl)
 noncomputable def U22 : ℝ := D.T22 + D.L0 * D.L2 * D.nu
@@ -50,7 +47,6 @@ noncomputable def DP : ℝ := D.t * D.L2 - (D.s - 1) * D.α * D.q1
 noncomputable def m43 : ℝ := (D.q1 * D.U22 + D.L2 * D.U23) / D.DP
 noncomputable def nu2 : ℝ := (-(D.s - 1) * D.α * D.U23 - D.t * D.U22) / D.DP
 noncomputable def mG : ℝ := D.nu2 / D.dl
-noncomputable def mOB : ℝ := D.nu + D.mG
 noncomputable def m60 : ℝ :=
   D.T12 - (D.s - 1) * D.β * D.m43 + (D.L0 + D.L2) * D.e * D.nu + D.e * D.nu2
 
@@ -58,62 +54,6 @@ noncomputable def m60 : ℝ :=
 derived (all are polynomial inequalities in the frame data). -/
 def Lits : Prop :=
   0 < D.dl ∧ D.dl < D.d0 ∧ D.DP < 0 ∧ 0 < D.mG ∧ 0 ≤ D.m43 ∧ 0 ≤ D.m60
-
-theorem slots (he : D.e ≠ 0) (hd : D.d0 - D.dl ≠ 0) (hP : D.DP ≠ 0) (hl : D.dl ≠ 0) :
-    D.e ^ 2 * (D.mG - D.mOB) = D.T11 ∧
-    -(D.s - 1) * D.α * D.m43 - D.L0 * D.L2 * D.mOB + D.L2 ^ 2 * D.mG = D.T22 ∧
-    (D.d0 - D.dl) * D.mha + D.q1 ^ 2 * (D.mG - D.mOB) = D.T33 ∧
-    D.m60 + (D.s - 1) * D.β * D.m43 - (D.L0 + D.L2) * D.e * D.mOB + 2 * D.e * D.L2 * D.mG
-      = D.T12 ∧
-    D.c3 * D.mha + D.t * D.m43 + (D.L0 + D.L2) * D.q1 * D.mOB - 2 * D.L2 * D.q1 * D.mG
-      = D.T23 := by
-  have hnu : D.e ^ 2 * D.nu = (D.s - 1) * D.β * D.c6 := by unfold nu; field_simp
-  have hmha : (D.d0 - D.dl) * D.mha = D.t * D.d0 + D.q1 ^ 2 * D.nu := by unfold mha; field_simp
-  have hm43 : D.DP * D.m43 = D.q1 * D.U22 + D.L2 * D.U23 := by unfold m43; field_simp
-  have hnu2 : D.DP * D.nu2 = -(D.s - 1) * D.α * D.U23 - D.t * D.U22 := by unfold nu2; field_simp
-  have hmG : D.dl * D.mG = D.nu2 := by unfold mG; field_simp
-  have hDP : D.DP = D.t * D.L2 - (D.s - 1) * D.α * D.q1 := rfl
-  have hL0 : D.L0 = D.L2 + D.dl := rfl
-  have hOB : D.mOB = D.nu + D.mG := rfl
-  have hU22 : D.U22 = D.T22 + D.L0 * D.L2 * D.nu := rfl
-  have hU23 : D.U23 = D.T23 - D.c3 * D.mha - (D.L0 + D.L2) * D.q1 * D.nu := rfl
-  have hm60 : D.m60 = D.T12 - (D.s - 1) * D.β * D.m43 + (D.L0 + D.L2) * D.e * D.nu
-      + D.e * D.nu2 := rfl
-  have hT11 : D.T11 = -(D.s - 1) * D.β * D.c6 := rfl
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · rw [hOB, hT11]; linear_combination -hnu
-  · have h : D.DP * ((D.s - 1) * D.α * D.m43 + D.L2 * D.nu2 + D.U22) = 0 := by
-      rw [hDP] at hm43 hnu2 ⊢
-      linear_combination ((D.s - 1) * D.α) * hm43 + D.L2 * hnu2
-    have h' := (mul_eq_zero.1 h).resolve_left hP
-    rw [hU22] at h'
-    rw [hOB]; simp only [hL0] at h' ⊢
-    linear_combination (-1) * h' + (-D.L2) * hmG
-  · have hT33 : D.T33 = D.t * D.d0 := rfl
-    rw [hOB, hT33]; linear_combination hmha
-  · have hh : D.m60 + (D.s - 1) * D.β * D.m43 = D.T12 + (D.L0 + D.L2) * D.e * D.nu + D.e * D.nu2 := by
-      rw [hm60]; ring
-    rw [hOB]; simp only [hL0] at hh ⊢
-    linear_combination hh + (-D.e) * hmG
-  · have h : D.DP * (D.t * D.m43 + D.q1 * D.nu2 - D.U23) = 0 := by
-      rw [hDP] at hm43 hnu2 ⊢
-      linear_combination D.t * hm43 + D.q1 * hnu2
-    have h' := (mul_eq_zero.1 h).resolve_left hP
-    rw [hOB]; rw [hU23] at h'; simp only [hL0] at h' ⊢
-    linear_combination h' + D.q1 * hmG
-
-theorem ident (he : D.e ≠ 0) (hd : D.d0 - D.dl ≠ 0) (hP : D.DP ≠ 0) (hl : D.dl ≠ 0)
-    (H11 H22 H33 H12 H23 : ℝ) :
-    D.Tf H11 H22 H33 H12 H23 =
-      D.m60 * H12 + D.mha * (D.c3 * H23 + (D.d0 - D.dl) * H33)
-      + D.m43 * ((D.s - 1) * D.β * H12 - (D.s - 1) * D.α * H22 + D.t * H23)
-      + D.mOB * (-(D.e ^ 2 * H11 + D.q1 ^ 2 * H33 + (D.L0 + D.L2) * D.e * H12
-          + D.L0 * D.L2 * H22 - (D.L0 + D.L2) * D.q1 * H23))
-      + D.mG * (D.e ^ 2 * H11 + 2 * D.e * D.L2 * H12 + D.L2 ^ 2 * H22 + D.q1 ^ 2 * H33
-          - 2 * D.L2 * D.q1 * H23) := by
-  obtain ⟨s1, s2, s3, s4, s5⟩ := D.slots he hd hP hl
-  unfold Tf
-  linear_combination (-H11) * s1 + (-H22) * s2 + (-H33) * s3 + (-H12) * s4 + (-H23) * s5
 
 end P1Data
 

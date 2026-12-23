@@ -64,12 +64,6 @@ private theorem p3_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < Yf x
   rw [show Yf x 3 0 = oblX0 x 3 by simp [Yf, hob]]
   exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
 
-private theorem f5_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 5 2 := by
-  have hE := frameE_det_ne_of_fac F
-  have hob := frameY_eq_obl hE 5
-  rw [show Yf x 5 2 = oblX6 x 5 by simp [Yf, hob]]
-  exact (Minimality.T24.M4.type24OfFac F).X6_pos (v := 5) (by decide)
-
 private theorem omega3_mul_p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     omega3 x * Yf x 3 0 = Yf x 3 1 + Yf x 3 2 - 1 := by
   have hE := frameE_det_ne_of_fac F
@@ -77,14 +71,6 @@ private theorem omega3_mul_p {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have hp := (p3_pos F).ne'
   have ho3 : omega3 x = (Yf x 3 1 + Yf x 3 2 - 1) / Yf x 3 0 := by simp [omega3, Yf, hob]
   rw [ho3]; field_simp
-
-private theorem omega5_mul_f {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    omega5 x * Yf x 5 2 = Yf x 5 0 + Yf x 5 1 - 1 := by
-  have hE := frameE_det_ne_of_fac F
-  have hob := frameY_eq_obl hE 5
-  have hf := (f5_pos F).ne'
-  have ho5 : omega5 x = (Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2 := by simp [omega5, Yf, hob]
-  rw [ho5]; field_simp
 
 private theorem f7_01 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     F.f 7 (x 0) - F.f 7 (x 1) = -omega3 x * (-F.f 7 (x 1)) := by
@@ -98,31 +84,6 @@ private theorem f7_01 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   apply mul_left_cancel₀ hp
   linear_combination -h3 + (-F.f 7 (x 1)) * ho3
 
-private theorem f4_21 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    F.f 4 (x 2) - F.f 4 (x 1) = -omega4 x * (-F.f 4 (x 1)) := by
-  have h4 := f_expand F 4 4
-  have h44 : F.f 4 (x 4) = 0 := F.zero 4 4 (by decide)
-  have h40 : F.f 4 (x 0) = 0 := F.zero 4 0 (by decide)
-  have h46 : F.f 4 (x 6) = 0 := F.zero 4 6 (by decide)
-  rw [h44, h40, h46] at h4
-  have hb := (ViewA.b4_pos F).ne'
-  have ho4 := ViewA.omega4_mul_b F
-  change omega4 x * Yf x 4 1 = Yf x 4 0 + Yf x 4 2 - 1 at ho4
-  apply mul_left_cancel₀ hb
-  linear_combination -h4 + (-F.f 4 (x 1)) * ho4
-
-private theorem f2_61 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    F.f 2 (x 6) - F.f 2 (x 1) = -omega5 x * (-F.f 2 (x 1)) := by
-  have h5 := f_expand F 2 5
-  have h25 : F.f 2 (x 5) = 0 := F.zero 2 5 (by decide)
-  have h20 : F.f 2 (x 0) = 0 := F.zero 2 0 (by decide)
-  have h22 : F.f 2 (x 2) = 0 := F.zero 2 2 (by decide)
-  rw [h25, h20, h22] at h5
-  have hf := (f5_pos F).ne'
-  have ho5 := omega5_mul_f F
-  apply mul_left_cancel₀ hf
-  linear_combination -h5 + (-F.f 2 (x 1)) * ho5
-
 /-! ### 3. Exact `omega3` equivalences for `BoxL2` and `BoxR2` -/
 
 theorem n7_v012_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
@@ -131,124 +92,5 @@ theorem n7_v012_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   rw [V012_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right,
     F.inner_sub 7 0 1, F.inner_sub 7 2 1, f7_01 F, F.zero 7 2 (by decide)]
   ring
-
-theorem n4_v012_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 4, V012 x⟫ =
-      (-F.f 4 (x 1)) * ((Gm x 1 1 - Gm x 0 1) - omega4 x * (Gm x 0 0 - Gm x 0 1)) := by
-  rw [V012_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-    F.inner_sub 4 0 1, F.inner_sub 4 2 1, f4_21 F, F.zero 4 0 (by decide)]
-  ring
-
-theorem boxL2_iff_omega3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hO : OB1 x) (hC : CbarIn x) :
-    BoxL2 x F ↔ omega3 x * (Gm x 1 1 - Gm x 0 1) < Gm x 0 0 - Gm x 0 1 := by
-  obtain ⟨hA, hB, _hM22, _hmu⟩ := v012_pos_of_ob1 F hO
-  have hk7 : 0 < -F.f 7 (x 1) := neg_pos.mpr (F.neg 7 1 (by decide))
-  have hk4 : 0 < -F.f 4 (x 1) := neg_pos.mpr (F.neg 4 1 (by decide))
-  constructor
-  · intro hL2
-    have hpos : 0 < ⟪F.N 7, V012 x⟫ := hL2.2
-    rw [n7_v012_eq F] at hpos
-    have hdiff := pos_of_mul_pos_right hpos hk7.le
-    linarith
-  · intro hlt
-    refine ⟨?_, ?_⟩
-    · rw [n4_v012_eq F]
-      have ho3_pos : 0 < omega3 x := hC.1
-      have ho4_pos : 0 < omega4 x := hC.2.1
-      have ho5_pos : 0 < omega5 x := hC.2.2.1
-      have hDelta : 0 ≤ Delta24 x := hC.2.2.2
-      have h34 : 1 < omega3 x * omega4 x := by
-        dsimp only [Delta24] at hDelta
-        nlinarith [mul_pos ho3_pos ho4_pos]
-      have hAB : (Gm x 1 1 - Gm x 0 1) - omega4 x * (Gm x 0 0 - Gm x 0 1) ≤ 0 := by
-        nlinarith [mul_pos ho4_pos hB]
-      exact mul_nonpos_of_nonneg_of_nonpos hk4.le hAB
-    · rw [n7_v012_eq F]
-      exact mul_pos hk7 (by linarith)
-
-private theorem yf_pi24_swap {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (u v : Fin 7) (huv : (x ∘ pi24) u = x v) :
-    Yf (x ∘ pi24) u 0 = Yf x v 0 ∧ Yf (x ∘ pi24) u 1 = Yf x v 2 ∧
-      Yf (x ∘ pi24) u 2 = Yf x v 1 := by
-  have hE := frameE_det_ne_of_fac F
-  have hE' := frameE_det_ne_of_fac (sym24 F)
-  have hu' := frame_eq (x ∘ pi24) 1 0 2 6 hE' u
-  have hv := frame_eq x 1 0 2 6 hE v
-  have hemb : emb (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) u) = emb (frameE x 1 0 2 6) (Yf x v) := by
-    have h1x : (x ∘ pi24) 1 = x 1 := rfl
-    rw [huv, h1x] at hu'
-    exact add_left_cancel (hu'.symm.trans hv)
-  have hmul : Matrix.mulVec (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) u) =
-      Matrix.mulVec (frameE x 1 0 2 6) (Yf x v) := congrArg WithLp.ofLp hemb
-  let z : Fin 3 → ℝ := ![Yf (x ∘ pi24) u 0, Yf (x ∘ pi24) u 2, Yf (x ∘ pi24) u 1]
-  have hz : Matrix.mulVec (frameE x 1 0 2 6) z =
-      Matrix.mulVec (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) u) := by
-    ext i
-    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_three, frameE, Matrix.of_apply,
-      Function.comp_apply, pi24, z, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two]
-    fin_cases i <;> simp [Matrix.vecHead, Matrix.vecTail] <;> ring
-  have hzu : z = Yf x v := by
-    have hu : IsUnit (frameE x 1 0 2 6).det := isUnit_iff_ne_zero.2 hE
-    have hinv := congrArg (Matrix.mulVec (frameE x 1 0 2 6)⁻¹) (hz.trans hmul)
-    simpa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hu, Matrix.one_mulVec] using hinv
-  exact ⟨congrFun hzu 0, congrFun hzu 2, congrFun hzu 1⟩
-
-theorem boxR2_iff_omega3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hO : OB1 x) (hC : CbarIn x) :
-    BoxR2 x F ↔ omega3 x * (Gm x 2 2 - Gm x 0 2) < Gm x 0 0 - Gm x 0 2 := by
-  have hO' : OB1 (x ∘ pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
-  obtain ⟨_hA', hB', _hM22', _hmu'⟩ := v012_pos_of_ob1 (sym24 F) hO'
-  have hE := frameE_det_ne_of_fac F
-  have hE' := frameE_det_ne_of_fac (sym24 F)
-  have h3 := yf_pi24_swap F 3 3 rfl
-  have h4 := yf_pi24_swap F 4 5 rfl
-  have ho3 : omega3 (x ∘ pi24) = omega3 x := by
-    have hp := frameY_eq_obl hE 3
-    have hp' := frameY_eq_obl hE' 3
-    have e0 : oblX0 (x ∘ pi24) 3 = oblX0 x 3 := by
-      have := h3.1; simp only [Yf, hp, hp'] at this; exact this
-    have e1 : oblX2 (x ∘ pi24) 3 = oblX6 x 3 := by
-      have := h3.2.1; simp only [Yf, hp, hp'] at this; exact this
-    have e2 : oblX6 (x ∘ pi24) 3 = oblX2 x 3 := by
-      have := h3.2.2; simp only [Yf, hp, hp'] at this; exact this
-    simp only [omega3, e0, e1, e2]; ring
-  have ho4 : omega4 (x ∘ pi24) = omega5 x := by
-    have hb' := frameY_eq_obl hE' 4
-    have hf := frameY_eq_obl hE 5
-    have e0 : oblX0 (x ∘ pi24) 4 = oblX0 x 5 := by
-      have := h4.1; simp only [Yf, hb', hf] at this; exact this
-    have e1 : oblX2 (x ∘ pi24) 4 = oblX6 x 5 := by
-      have := h4.2.1; simp only [Yf, hb', hf] at this; exact this
-    have e2 : oblX6 (x ∘ pi24) 4 = oblX2 x 5 := by
-      have := h4.2.2; simp only [Yf, hb', hf] at this; exact this
-    simp only [omega4, omega5, e0, e1, e2]
-  have hg00 : Gm (x ∘ pi24) 0 0 = Gm x 0 0 := rfl
-  have hg11 : Gm (x ∘ pi24) 1 1 = Gm x 2 2 := rfl
-  have hg01 : Gm (x ∘ pi24) 0 1 = Gm x 0 2 := rfl
-  have hk7 : 0 < -(sym24 F).f 7 ((x ∘ pi24) 1) := neg_pos.mpr ((sym24 F).neg 7 1 (by decide))
-  have hk4 : 0 < -(sym24 F).f 4 ((x ∘ pi24) 1) := neg_pos.mpr ((sym24 F).neg 4 1 (by decide))
-  constructor
-  · intro hR2
-    have hpos : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫ := hR2.2
-    rw [n7_v012_eq (sym24 F), ho3, hg00, hg11, hg01] at hpos
-    have hdiff := pos_of_mul_pos_right hpos hk7.le
-    linarith
-  · intro hlt
-    refine ⟨?_, ?_⟩
-    · rw [n4_v012_eq (sym24 F), ho4, hg00, hg11, hg01]
-      have ho3_pos : 0 < omega3 x := hC.1
-      have ho4_pos : 0 < omega4 x := hC.2.1
-      have ho5_pos : 0 < omega5 x := hC.2.2.1
-      have hDelta : 0 ≤ Delta24 x := hC.2.2.2
-      have h35 : 1 < omega3 x * omega5 x := by
-        dsimp only [Delta24] at hDelta
-        nlinarith [mul_pos ho3_pos ho5_pos]
-      have hB'' : 0 < Gm x 0 0 - Gm x 0 2 := by simpa [hg00, hg01] using hB'
-      have hAB : (Gm x 2 2 - Gm x 0 2) - omega5 x * (Gm x 0 0 - Gm x 0 2) ≤ 0 := by
-        nlinarith [mul_pos ho5_pos hB'']
-      exact mul_nonpos_of_nonneg_of_nonpos hk4.le hAB
-    · rw [n7_v012_eq (sym24 F), ho3, hg00, hg11, hg01]
-      exact mul_pos hk7 (by linarith)
 
 end Minimality.ViewP

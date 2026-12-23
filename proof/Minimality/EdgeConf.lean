@@ -78,9 +78,6 @@ namespace EdgeConf
 variable {V : Finset ℝ³} {u v w a b c : ℝ³} {h : ℝ} {Na Nb : ℝ³} {κa κb : ℝ}
   {Ma Mb : Finset ℝ³}
 
-theorem det3_self_left (A U : ℝ³) : det3 A A U = 0 := by
-  simp only [det3_expand]; ring
-
 theorem det3_cross_self (A U : ℝ³) : det3 A (cross A U) U = -⟪cross A U, cross A U⟫ := by
   simp only [det3_expand, cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply,
     conj_trivial]

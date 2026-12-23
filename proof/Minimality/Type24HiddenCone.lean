@@ -52,10 +52,4 @@ theorem li_of_det3 (a b c : ℝ³) (h : det3 a b c ≠ 0) : LinearIndependent �
   ext i : 1
   fin_cases i <;> rfl
 
-theorem inner_cross_right (b c d : ℝ³) : ⟪d, cross b c⟫ = det3 b c d := by
-  rw [real_inner_comm]; rfl
-
-theorem det3_cyc (a b c : ℝ³) : det3 b c a = det3 a b c := by
-  simp only [det3_expand]; ring
-
 end Minimality.T24.HC

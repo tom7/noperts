@@ -3,13 +3,11 @@ module
 public import Minimality.RCell24
 public import Minimality.Type24
 public import Minimality.RDispatch24
-public import Minimality.SameView
 public import Minimality.LexCell
 public import Minimality.SplitLeaf
 public import Minimality.RimFromSigns
 public import Minimality.Cell0234
 public import Minimality.OctaTools
-public import Minimality.FrontDiag
 
 @[expose] public section
 

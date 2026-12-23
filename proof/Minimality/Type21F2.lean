@@ -289,10 +289,6 @@ def VQuadData (a a' b b' c c' d u : ℝ³) : Prop :=
 def VRim (K : Finset ℝ³) (a a' b b' c c' d u : ℝ³) : Prop :=
   (RimCertPts K u (quad b d b' c) ∧ VQuadData a a' b b' c c' d u) ∨ RimCertPts K u (tri b d c)
 
-theorem VRim.rimCert {K : Finset ℝ³} {a a' b b' c c' d u : ℝ³} (h : VRim K a a' b b' c c' d u) :
-    RimCert K u :=
-  h.elim (·.1.rimCert4) (·.rimCert3)
-
 /-- **`cert_type21_F2` with the tie hypotheses abstracted**: everything but the use of the ties.
 The tie-dependent steps are the hypotheses `htri₁`, `htri₂` (no triple of equal depths at the
 triangle rims), `hB` (the weak sign of `V′` at `u_V` when `V′` is not robustly unimodal) and

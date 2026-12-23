@@ -40,14 +40,6 @@ namespace Minimality.T24.A20
 open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
   Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24
 
-/-- Radon weight of `x 3`: `a4 + b4 + c4 - 1` (`= b4 (1 + om4)`). -/
-noncomputable def mu3 (x : Fin 7 → ℝ³) : ℝ := oblX0 x 4 + oblX2 x 4 + oblX6 x 4 - 1
-
-/-- Radon weight of `x 4`: `1 - (a3 + b3 + c3)` (`= -a3 (1 + om3)`). -/
-noncomputable def mu4 (x : Fin 7 → ℝ³) : ℝ := 1 - (oblX0 x 3 + oblX2 x 3 + oblX6 x 3)
-
-noncomputable def mu0 (x : Fin 7 → ℝ³) : ℝ := -(mu3 x * oblX0 x 3 + mu4 x * oblX0 x 4)
-
 /-- `0 < 1 + omega3 x` from `F : S0xFac 9 s0x_S24 x` alone (via facet `3 = {0, 3, 4, 5}` at `x 3`). -/
 theorem one_add_omega3_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < 1 + omega3 x := by

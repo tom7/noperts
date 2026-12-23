@@ -1,6 +1,6 @@
 module
 
-public import Minimality.ChainTails
+public import Minimality.ChainAssembly
 
 /-!
 # HT234 (`A323`): `G9a` Glue Elimination (`coreRest_of_tails'`) and `ChainTailG13` (`G13.1-G13.4`)
@@ -25,7 +25,7 @@ open Minimality.T24.ChamberAssembly
 open Minimality.Frame Minimality.CoverOB1 Minimality.TailK2Close
 open Minimality.FootView012 Minimality.FootView012b
 open Minimality.FootView126 Minimality.FootView025
-open Minimality.ChainAssembly Minimality.ChainTails
+open Minimality.ChainAssembly
 
 namespace Minimality.ChainTails2
 

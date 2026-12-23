@@ -1,8 +1,6 @@
 module
 
 public import Minimality.Type29.ChamberResidual
-public import Minimality.Type29.CellII42
-public import Minimality.ArcEnvelope
 
 @[expose] public section
 

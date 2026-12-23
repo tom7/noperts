@@ -2,7 +2,6 @@ module
 
 public import MathlibSubset
 public import Minimality.TailClassALits
-public import Minimality.TailK1aZ16Base
 public import Minimality.TailK2Closed
 
 @[expose] public section
@@ -31,12 +30,6 @@ open Finset Filter Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT M
   Minimality.T24.TailCerts Minimality.RimCell
 
 /-! ### 1. Facet inner products in `frameE x 1 0 2 6` -/
-
-private theorem emb_frameE_eq (x : Fin 7 → ℝ³) (v : Fin 3 → ℝ) :
-    emb (frameE x 1 0 2 6) v = v 0 • (x 0 - x 1) + v 1 • (x 2 - x 1) + v 2 • (x 6 - x 1) := by
-  ext k
-  simp [emb, frameE, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
-  ring
 
 /-! ### 1b. Mirror `016` circle `w016 lam eps = ![lam, eps, 1]` -/
 

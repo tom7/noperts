@@ -26,9 +26,6 @@ theorem nu_eq (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
 theorem n7_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 7, x 3 - x 5⟫ := by
   rw [nu_eq, F.zero 7 3 (by decide)]; linarith [F.neg 7 5 (by decide)]
 
-theorem n8_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 8, x 3 - x 5⟫ := by
-  rw [nu_eq, F.zero 8 3 (by decide)]; linarith [F.neg 8 5 (by decide)]
-
 theorem n2_neg (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, x 3 - x 5⟫ < 0 := by
   rw [nu_eq, F.zero 2 5 (by decide)]; linarith [F.neg 2 3 (by decide)]
 
@@ -115,8 +112,6 @@ theorem n4_expr (F : S0xFac 9 s0x_S24 x) :
   rw [e3', e5', key]; ring
 
 /-! ## tilt `w = x6 - x1`, second tilt `v2 = (x1 - x0) + (x1 - x2)` -/
-
-noncomputable def v2 (x : Fin 7 → ℝ³) : ℝ³ := (x 1 - x 0) + (x 1 - x 2)
 
 /-! ## lex helpers -/
 

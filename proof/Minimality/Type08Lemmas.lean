@@ -379,71 +379,6 @@ theorem type08_lemma7 {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c')
     hnd.2.1.2.2.1 (self a) (by rw [anti]; linarith) (by rw [anti a a', anti a c]; linarith)
     (by rw [anti]; linarith) hba.le hb'a.le
 
-/-- **Lemma 6 of §10 (a non-quad pair).**  With all three `κ` nonzero, some
-relabelling of the pairs (a permutation of `a, b, c` with the primes following,
-cf. the `S3` symmetry of type 08) and possibly the mirrored Gale vectors
-(`σ = −1`) give the labelling of Lemma 7: `κ_a, κ_b > 0` and `[b c] < 0`.  The
-six disjuncts are the roles `(a, b, c)` taken by `(a, b, c)`, `(b, a, c)`,
-`(a, c, b)`, `(c, a, b)`, `(b, c, a)`, `(c, b, a)`.  The inputs are the pole
-signs (G3) `[a b][a c] < 0` etc. (`pole_signs`). -/
-theorem type08_lemma6 {l m : ℝ³ → ℝ} {a a' b b' c c' : ℝ³}
-    (hκa : galeD l m a a' ≠ 0) (hκb : galeD l m b b' ≠ 0) (hκc : galeD l m c c' ≠ 0)
-    (hA : galeD l m a b * galeD l m a c < 0) (hB : galeD l m b a * galeD l m b c < 0)
-    (hC : galeD l m c a * galeD l m c b < 0) :
-    ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
-      ((0 < σ * galeD l m a a' ∧ 0 < σ * galeD l m b b' ∧ σ * galeD l m b c < 0) ∨
-       (0 < σ * galeD l m b b' ∧ 0 < σ * galeD l m a a' ∧ σ * galeD l m a c < 0) ∨
-       (0 < σ * galeD l m a a' ∧ 0 < σ * galeD l m c c' ∧ σ * galeD l m c b < 0) ∨
-       (0 < σ * galeD l m c c' ∧ 0 < σ * galeD l m a a' ∧ σ * galeD l m a b < 0) ∨
-       (0 < σ * galeD l m b b' ∧ 0 < σ * galeD l m c c' ∧ σ * galeD l m c a < 0) ∨
-       (0 < σ * galeD l m c c' ∧ 0 < σ * galeD l m b b' ∧ σ * galeD l m b a < 0)) := by
-  have anti := galeD_anti l m
-  have hC' : galeD l m a c * galeD l m b c < 0 := by
-    have := hC; rw [anti a c, anti b c] at this; linarith [neg_mul_neg (galeD l m a c) (galeD l m b c)]
-  have hB' : galeD l m a b * galeD l m c b < 0 := by
-    have := hB; rw [anti a b, anti c b] at this; linarith [neg_mul_neg (galeD l m a b) (galeD l m c b)]
-  have hA' : galeD l m b a * galeD l m c a < 0 := by
-    have := hA; rw [anti b a, anti c a] at this; linarith [neg_mul_neg (galeD l m b a) (galeD l m c a)]
-  have ne1 : ∀ x y : ℝ, x * y < 0 → (x < 0 ∧ 0 < y) ∨ (0 < x ∧ y < 0) := by
-    intro x y h
-    rcases lt_or_gt_of_ne (show x ≠ 0 by rintro rfl; simp at h) with hx | hx
-    · exact Or.inl ⟨hx, by nlinarith⟩
-    · exact Or.inr ⟨hx, by nlinarith⟩
-  rcases lt_or_gt_of_ne hκa with ha | ha <;> rcases lt_or_gt_of_ne hκb with hb | hb <;>
-    rcases lt_or_gt_of_ne hκc with hc | hc
-  · refine ⟨-1, Or.inr rfl, ?_⟩
-    rcases ne1 _ _ hC' with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact Or.inl ⟨by linarith, by linarith, by linarith⟩
-    · exact Or.inr (Or.inl ⟨by linarith, by linarith, by linarith⟩)
-  · refine ⟨-1, Or.inr rfl, ?_⟩
-    rcases ne1 _ _ hC' with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact Or.inl ⟨by linarith, by linarith, by linarith⟩
-    · exact Or.inr (Or.inl ⟨by linarith, by linarith, by linarith⟩)
-  · refine ⟨-1, Or.inr rfl, ?_⟩
-    rcases ne1 _ _ hB' with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith⟩))
-    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith⟩)))
-  · refine ⟨1, Or.inl rfl, ?_⟩
-    rcases ne1 _ _ hA' with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨by linarith, by linarith, by linarith⟩))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith⟩))))
-  · refine ⟨-1, Or.inr rfl, ?_⟩
-    rcases ne1 _ _ hA' with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith⟩))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨by linarith, by linarith, by linarith⟩))))
-  · refine ⟨1, Or.inl rfl, ?_⟩
-    rcases ne1 _ _ hB' with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith⟩)))
-    · exact Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith⟩))
-  · refine ⟨1, Or.inl rfl, ?_⟩
-    rcases ne1 _ _ hC' with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact Or.inr (Or.inl ⟨by linarith, by linarith, by linarith⟩)
-    · exact Or.inl ⟨by linarith, by linarith, by linarith⟩
-  · refine ⟨1, Or.inl rfl, ?_⟩
-    rcases ne1 _ _ hC' with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact Or.inr (Or.inl ⟨by linarith, by linarith, by linarith⟩)
-    · exact Or.inl ⟨by linarith, by linarith, by linarith⟩
-
 /-! ### The cap -/
 
 /-- The cap `d` of a type-08 point set over the octahedron `O = {a, a', b, b', c, c'}`
@@ -525,40 +460,6 @@ theorem IsCap.Qac_coords {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c
 theorem IsCap.Qbc_coords {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd : IsCap F d) :
     ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ 1 < α + β ∧ a' = d + α • (b - d) + β • (c - d) :=
   hd.perm₁₂.Qac_coords
-
-/-- `Q_ab = (d, a, c', b)` is convex. -/
-theorem IsCap.Qab_coords {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd : IsCap F d) :
-    ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ 1 < α + β ∧ c' = d + α • (a - d) + β • (b - d) :=
-  hd.perm₂₃.Qac_coords
-
-/-- **Lemma 2 of §10 (the cap is a middle).**  If `a' → c` is a quad edge of `O`
-(its first facet inequality, Lemma 9.1 (a) with the face `abc'`, which is also
-Lemma 1 (a)), then at the view along `a' c` the cap lies over the chord from `c`
-to the far end `b` of `Q_bc`, strictly between them, on the side away from `a'`:
-`d = c + s (b − c) + δ (c − a')` with `0 < s < 1`, `δ > 0`. -/
-theorem IsCap.middle_Qbc {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd : IsCap F d)
-    (hfar : F.abc'.f a' < F.abc'.f c) :
-    ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ 0 < δ ∧ d = c + s • (b - c) + δ • (c - a') := by
-  have hnd := F.nodup
-  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
-    not_or, List.nodup_nil, and_true] at hnd
-  obtain ⟨⟨haa', hab, hab', hac, hac'⟩, ⟨ha'b, ha'b', ha'c, ha'c'⟩, ⟨hbb', hbc, hbc'⟩,
-    ⟨hb'c, hb'c'⟩, hcc', -⟩ := hnd
-  have n1 := F.a'bc.neg a (by simp) haa' hab hac
-  have n2 := F.a'b'c.neg b (by simp) (Ne.symm ha'b) hbb' hbc
-  have n3 := F.abc.neg a' (by simp) (Ne.symm haa') ha'b ha'c
-  have n4 := F.abc'.neg c (by simp) (Ne.symm hac) (Ne.symm hbc) hcc'
-  have hco := coords_of_affine3 F.a'bc.hN F.a'b'c.hN F.abc.hN F.a'bc.hR F.a'bc.hQ F.a'bc.hP
-    hd.a'bc n1.ne F.a'b'c.hR F.a'b'c.hP n2.ne F.abc.hR F.abc.hQ n3.ne
-  set s := F.a'b'c.f d / F.a'b'c.f b
-  set t := F.abc.f d / F.abc.f a'
-  have hs : 0 < s := div_pos_of_neg_of_neg hd.a'b'c n2
-  have ht : t < 0 := div_neg_of_pos_of_neg hd.abc n3
-  refine ⟨s, -t, hs, ?_, by linarith, ?_⟩
-  · have hf := affine_frame F.abc'.hN c b a' s t
-    rw [← hco, hd.abc', F.abc'.hQ] at hf
-    nlinarith [mul_pos_of_neg_of_neg ht (show F.abc'.f a' - F.abc'.f c < 0 by linarith)]
-  · rw [hco]; module
 
 /-- **Lemma 1 (c) of §10, the planar part.**  A convex quadrilateral
 `P₀ P₁ P₂ P₃` (`P₂ = P₀ + α (P₁ − P₀) + β (P₃ − P₀)`, `α, β > 0`, `α + β > 1`) with an
@@ -649,38 +550,6 @@ theorem axis_quad_signs {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c
     · rw [← det3_rot3]; exact E2 c (by simp) (Ne.symm hbc) (Ne.symm ha'c)
     · rw [← det3_rot3]; exact E3 c (by simp) (Ne.symm ha'c) (Ne.symm hb'c)
     · rw [← det3_rot3]; exact E4 c (by simp) (Ne.symm hb'c) (Ne.symm hac)
-
-/-- **The T4 edge is not bad** (the third case of Theorem 10.1): in the labelling of
-Lemma 6, Lemma 9.7 (dependency `[a' ·]`) puts the axis point `c` inside the
-triangle `b' a b` in the view along `c c'`, Lemma 4 moves `a` to the cap `d`, and
-Lemma 3 with `x = d`, `y = b`, `y' = b'`, `p, p' = c, c'` gives
-`max (z b, z b') > min (z c, z c')` for `z = ⟪·, b − d⟫`.  The hypothesis `hopp`
-(`c`, `c'` on opposite sides of the plane `d b b'`) holds when `b'` is a corner
-of the view along `d b`. -/
-theorem type08_t4_not_bad {a a' b b' c c' d : ℝ³} (h : IsOctahedron a a' b b' c c')
-    (F : OctFacets a a' b b' c c') (hd : IsCap F d) (G : GaleData a a' b b' c c')
-    (hκa : 0 < galeD G.l G.m a a') (hκb : 0 < galeD G.l G.m b b')
-    (hκc : galeD G.l G.m c c' ≠ 0) (hU : galeD G.l G.m b c < 0)
-    (hopp : det3 (b - d) (b' - d) (c - d) * det3 (b - d) (b' - d) (c' - d) < 0) :
-    ¬ max ⟪b, b - d⟫ ⟪b', b - d⟫ ≤ min ⟪c, b - d⟫ ⟪c', b - d⟫ := by
-  obtain ⟨-, -, -, -, -, -, -, ha'b, ha'b', -, -, -, -, -, -⟩ := type08_signs F G hκa hκb hκc hU
-  obtain ⟨e, he, sab, sba', -, sb'a⟩ := axis_quad_signs h
-  obtain ⟨hBCD, -⟩ := inTri_of_dep (G.hl.galeD G.hm a') (galeD_self _ _ a')
-    (by rw [galeD_anti]; linarith) ha'b ha'b' he sab
-  obtain ⟨-, hii, hiii⟩ := hd.axis_facts e (by rw [det3_swap12]; linarith) sba'.ne'
-  obtain ⟨h1, h2, h3⟩ := inTri_cap_BD sba' sb'a hii hiii hBCD
-  have hnd := F.nodup
-  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
-    not_or, List.nodup_nil, and_true] at hnd
-  refine not_bad_of_inTri (g := fun X => det3 (b - d) (b' - d) (X - d))
-    (N := cross (b - d) (b' - d)) (fun s t => by simp only [det3, ← inner_sub_right]; abel_nf)
-    (by simp only [sub_self]; simp [det3_expand]) (by simp only [det3_expand]; ring)
-    (by simp only [det3_expand]; ring) hopp (hd.ne.2.2.1) ?_
-  rcases he with rfl | rfl
-  · exact Or.inl ⟨h2, h3, h1⟩
-  · right
-    simp only [show c - c' = -(c' - c) by abel, det3_neg_right] at h1 h2 h3
-    exact ⟨by linarith, by linarith, by linarith⟩
 
 end Minimality
 

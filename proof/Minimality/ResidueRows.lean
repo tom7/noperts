@@ -9,7 +9,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 2000000
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell
+open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1
   Minimality.T24 Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.H24.SAT Minimality.T24.SAT
   Minimality.Split Minimality.H21 Minimality.CoverOB1.K836Cell
 
@@ -73,23 +73,11 @@ theorem Facts.h345 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
   ring
 
-theorem c6_eval : c6 0 = 0 ∧ c6 1 = 4 ∧ c6 2 = 6 ∧ c6 3 = 2 ∧ c6 4 = 3 ∧ c6 5 = 5 := by decide
-theorem z6a1 : ((0:ZMod 6)+1 = 1) ∧ ((1:ZMod 6)+1 = 2) ∧ ((2:ZMod 6)+1 = 3) ∧ ((3:ZMod 6)+1 = 4) ∧
-    ((4:ZMod 6)+1 = 5) ∧ ((5:ZMod 6)+1 = 0) := by decide
-theorem z6a2 : ((0:ZMod 6)+2 = 2) ∧ ((1:ZMod 6)+2 = 3) ∧ ((2:ZMod 6)+2 = 4) ∧ ((3:ZMod 6)+2 = 5) ∧
-    ((4:ZMod 6)+2 = 0) ∧ ((5:ZMod 6)+2 = 1) := by decide
-
 set_option hygiene false in
 macro "zs" l:Lean.Parser.Tactic.location : tactic => `(tactic| simp only [z6a1.1, z6a1.2.1, z6a1.2.2.1,
   z6a1.2.2.2.1, z6a1.2.2.2.2.1, z6a1.2.2.2.2.2, z6a2.1, z6a2.2.1, z6a2.2.2.1, z6a2.2.2.2.1, z6a2.2.2.2.2.1,
   z6a2.2.2.2.2.2, c6_eval.1, c6_eval.2.1, c6_eval.2.2.1, c6_eval.2.2.2.1, c6_eval.2.2.2.2.1,
   c6_eval.2.2.2.2.2] $l:location)
-
-theorem det_smul3 (e v d : Fin 3 → ℝ) (c : ℝ) :
-    (Matrix.of ![e, v, c • d]).det = c * (Matrix.of ![e, v, d]).det := by
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-    Pi.smul_apply, smul_eq_mul]
-  ring
 
 theorem facts_of_fac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : Facts (frameY x 1 0 2 6) s t := by

@@ -7,7 +7,6 @@ public import Minimality.Sym24Transport
 public import Minimality.TheoremP24
 public import Minimality.TorqueLeaves
 public import Minimality.Type24SAT.K24.Wire24
-public import Minimality.Type24SAT.Tie.DataNotation
 public import Minimality.Type24SAT.Tie.TRule
 
 @[expose] public section
@@ -339,16 +338,6 @@ theorem isRupert_edgeView_link_torque (F : S0xFac m S x) (hx : Function.Injectiv
     (((FaceCircle.ev_parPairAt d hpp).and (FaceCircle.ev_depthSepZ d hz)).mono fun _ h => depthSepAt_of h.1 h.2) hW
 
 /-! ### Lemma BD: the back diagonal -/
-
-theorem CellAt.neg {F : S0xFac m S x} {U Dn : Finset (Fin m)} {u : ℝ³} (h : CellAt F U Dn u) :
-    CellAt F Dn U (-u) :=
-  ⟨fun t ht => by rw [inner_neg_right]; linarith [h.2 t ht],
-    fun t ht => by rw [inner_neg_right]; linarith [h.1 t ht]⟩
-
-theorem CellLe.neg {F : S0xFac m S x} {U Dn : Finset (Fin m)} {u : ℝ³} (h : CellLe F U Dn u) :
-    CellLe F Dn U (-u) :=
-  ⟨fun t ht => by rw [inner_neg_right]; linarith [h.2 t ht],
-    fun t ht => by rw [inner_neg_right]; linarith [h.1 t ht]⟩
 
 section Type24
 open Minimality.T24.SAT Minimality.T24.TheoremP

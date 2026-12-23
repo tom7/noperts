@@ -699,13 +699,6 @@ theorem MidPair.swap {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {p q : 
   · exact Or.inl h
   · exact Or.inr (Or.inr ⟨b, a, d, c⟩)
 
-theorem MidPair.comm {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {p q : ℝ³}
-    (h : MidPair Q1 Q2 far1 far2 p q) : MidPair Q1 Q2 far1 far2 q p := by
-  rcases h with ⟨a, b, c, d⟩ | ⟨a, b, c, d⟩ | ⟨a, b, c, d⟩
-  · exact Or.inl ⟨b, a, d, c⟩
-  · exact Or.inr (Or.inl ⟨b, a, d, c⟩)
-  · exact Or.inr (Or.inr ⟨c, d, a, b⟩)
-
 /-- A pair of middles for smaller far predicates (a vertex far in the smaller sense is far in the
 larger). -/
 theorem MidPair.mono {Q1 Q2 : Finset ℝ³} {far1 far2 far1' far2' : ℝ³ → Prop} {p q : ℝ³}
@@ -1228,11 +1221,6 @@ def EdgePar (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) : Prop :=
     (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
     ∀ p ∈ V, ∀ q ∈ V, p ≠ q → ({p, q} : Finset ℝ³) ≠ {v, w} → ∀ c : ℝ, q - p = c • (w - v) →
       MidPair Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q') p q
-
-/-- No other parallel segment at all gives `EdgePar`. -/
-theorem EdgeParN.weaken {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h : EdgeParN V v w) :
-    EdgePar V Q1 Q2 v w :=
-  fun _ _ _ _ _ _ p hp q hq hpq hne c hc => absurd hc (h p hp q hq hpq hne c)
 
 /-- `EdgePar` does not depend on the orientation of the edge. -/
 theorem EdgePar.rev {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h : EdgePar V Q1 Q2 v w) :

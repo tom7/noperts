@@ -265,22 +265,6 @@ def NoBadNormalR {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (u₀ e : ℝ³) : 
   ∀ i j, ¬ EdgesApart (fun m => ⟪x m, u₀⟫) i j → ∀ l ∈ pairDirs x i j,
     ⟪l, u₀⟫ ≠ 0 ∨ ⟪l, e⟫ ≠ 0 ∨ NoFeet x i j l
 
-theorem NoBadNormal.toR {k : ℕ} [NeZero k] {x : ZMod k → ℝ³} {u₀ e : ℝ³}
-    (h : NoBadNormal x u₀ e) : NoBadNormalR x u₀ e := fun i j hov l hl =>
-  (h i j hov l hl).elim Or.inl fun h' => Or.inr (Or.inl h')
-
-/-- `NoBadNormalR` depends only on the plane of `u₀` and `e`. -/
-theorem NoBadNormalR.of_span {k : ℕ} [NeZero k] {x : ZMod k → ℝ³} {u₀ e e' : ℝ³}
-    (h : NoBadNormalR x u₀ e) (α β : ℝ) (he : e = α • u₀ + β • e') : NoBadNormalR x u₀ e' := by
-  intro i j hov l hl
-  rcases h i j hov l hl with h1 | h1 | h1
-  · exact Or.inl h1
-  · by_cases h0 : ⟪l, u₀⟫ = 0
-    · refine Or.inr (Or.inl fun h2 => h1 ?_)
-      rw [he, inner_add_right, real_inner_smul_right, real_inner_smul_right, h0, h2]; ring
-    · exact Or.inl h0
-  · exact Or.inr (Or.inr h1)
-
 /-! ### Proposition 8.8 at a view and along a slide -/
 
 /-- **Proposition 8.8 at a view given by determinant tests, unimodal or depth-separated.**
@@ -493,40 +477,6 @@ strictly unimodal (Theorem 7.3 along the slide), or it has a depth-separated pai
 (Theorem 8.10 along the slide; Lemma H (c)). -/
 def UniOrSep {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (u : ℝ³) : Prop :=
   StrictUnimodal (fun i => ⟪x i, u⟫) ∨ ∃ a c : ZMod k, DepthSepAt x u a c
-
-/-- **The slide from the tests at `u₀`** (as `isRupert_of_slide''`; a vertex may poke out
-along the slide): the rim is strictly unimodal or has a depth-separated pair at `u₀`
-(`UniOrSep`), and `NoBadNormalR` holds along the circle. -/
-theorem isRupert_of_slide_uos (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ} [NeZero k]
-    (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M) (hxinj : Function.Injective x)
-    (hk : 3 ≤ k) (ρ : ℝ) (hρ : ρ ≠ 0)
-    (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → SlideTest ρ (x (i + 1) - x i) (x j - x i) u₀ e)
-    (hrest : ∀ y ∈ V, y ∉ M → (∀ j, y ≠ x j) → ∀ i,
-      SlideTest ρ (x (i + 1) - x i) (y - x i) u₀ e)
-    (hM : ∀ m ∈ M, ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      m = x i + s • (x (i + 1) - x i) + δ • (u₀ + t • e))
-    (hz : UniOrSep x u₀) (hbad : NoBadNormalR x u₀ e) : IsRupert V := by
-  classical
-  refine isRupert_of_slideG V M u₀ e hu₀ x hxV hxM hxinj hk ρ hρ ?_ hbad
-  have h1 := eventually_forall_cycle fun i j hi hj => eventually_det3_slide (hcyc i j hi hj)
-  have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ y ∈ V, ∀ i : ZMod k, y ∉ M → (∀ j, y ≠ x j) →
-      0 < ρ * det3 (x (i + 1) - x i) (y - x i) (u₀ + t • e) := by
-    refine (eventually_all_finset V).mpr fun y hy => eventually_all.mpr fun i => ?_
-    by_cases hyM : y ∉ M
-    · by_cases hyx : ∀ j, y ≠ x j
-      · filter_upwards [eventually_det3_slide (hrest y hy hyM hyx i)] with t ht _ _ using ht
-      · filter_upwards with t _ h using absurd h hyx
-    · filter_upwards with t h using absurd h hyM
-  have h3 := (eventually_all_finset M).mpr hM
-  have h4 : ∀ᶠ t in 𝓝[>] (0 : ℝ),
-      (Function.Injective (fun i => ⟪x i, u₀ + t • e⟫) →
-          IsCyclicUnimodal (fun i => ⟪x i, u₀ + t • e⟫)) ∨
-        ∃ a c : ZMod k, DepthSepAt x (u₀ + t • e) a c := by
-    rcases hz with hz | ⟨a, c, hds⟩
-    · filter_upwards [eventually_unimodal_of_strict x u₀ e hz] with t ht using Or.inl ht
-    · filter_upwards [eventually_depthSepAt (e := e) hds] with t ht using Or.inr ⟨a, c, ht⟩
-  filter_upwards [h1, h2, h3, h4] with t ht1 ht2 ht3 ht4
-  exact ⟨ht1, fun y hy hyM hyx i => ht2 y hy i hyM hyx, ht3, ht4⟩
 
 end Minimality
 

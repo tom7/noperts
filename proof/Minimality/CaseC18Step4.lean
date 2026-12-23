@@ -335,18 +335,6 @@ end Shape18
 namespace Shape18
 variable (S : Shape18)
 
-/-- Splitting `xa` over the chord at `uV`: tests of `xa` are convex combinations of those of `m1±`. -/
-theorem Dc_xa_split (E Q : C3) (s δ : ℝ)
-    (e1 : 1 = S.tp + s * (S.tm - S.tp) + δ * S.uV.x)
-    (e2 : 0 = S.hp + s * (-S.hm - S.hp) + δ * S.uV.z) :
-    Dc E ((⟨1, 0, 0⟩ : C3).sub Q) S.uV =
-      (1 - s) * Dc E ((⟨S.tp, 0, S.hp⟩ : C3).sub Q) S.uV +
-        s * Dc E ((⟨S.tm, 0, -S.hm⟩ : C3).sub Q) S.uV := by
-  simp only [Shape18.uV] at e1 e2
-  simp only [Dc, C3.sub, Shape18.uV]
-  linear_combination (-E.y * (-S.hp * S.sp + S.hp - S.kp)) * e1 +
-    (E.y * (-S.sp * S.tp + S.tp)) * e2
-
 end Shape18
 
 namespace Shape18

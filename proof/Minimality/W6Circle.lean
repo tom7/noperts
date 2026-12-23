@@ -30,9 +30,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 1. The line `w6(u)` and the facing identities -/
 
-/-- The 235-circle line: `w6(u) = (x3 - x2) - u (x5 - x2)`. -/
-noncomputable def w6 (x : Fin 7 → ℝ³) (u : ℝ) : ℝ³ := (x 3 - x 2) - u • (x 5 - x 2)
-
 /-- Vertex coordinates of facet values: `f_t(x_i) - f_t(x_1)` in the frame `E0, E1, E2`. -/
 theorem w6_fexp (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7) :
     F.f t (x i) - F.f t (x 1) =

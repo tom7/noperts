@@ -828,23 +828,6 @@ theorem inner_obl_angle2 (O r1 r2 : ℝ²) (A B c z0 : ℝ) :
       -(B * (r2 0 * (A * r1 0 - B * r2 0) + r2 1 * (A * r1 1 - B * r2 1))) := by
   simp [oblPt, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem TieHR.swap {Q1 Q2 : Finset ℝ³} {v p q : ℝ³} {h : ℝ³ → ℝ} (H : TieHR Q1 Q2 v p q h) :
-    TieHR Q2 Q1 v q p h := by
-  rcases H with H | ⟨e, hv⟩
-  · exact Or.inl H.swap
-  · exact Or.inr ⟨e.symm, by rw [← e]; exact hv⟩
-
-theorem TieHR.map {Q1 Q2 : Finset ℝ³} {v p q : ℝ³} {h h' : ℝ³ → ℝ} (g : ℝ³ → ℝ³)
-    {r : ℝ} (hr : 0 < r) (hh : ∀ x, h' (g x) = h x / r)
-    (H : TieHR Q1 Q2 v p q h) [DecidableEq ℝ³] (_hlin : ∀ x y, g (x - y) = g x - g y)
-    (_hip : ∀ x y, ⟪g x, g y⟫ = ⟪x, y⟫) :
-    TieHR (Q1.image g) (Q2.image g) (g v) (g p) (g q) h' := by
-  rcases H with H | ⟨e, hv⟩
-  · exact Or.inl (H.map g hr hh)
-  · refine Or.inr ⟨by rw [hh, hh, e], fun e' => hv ?_⟩
-    rw [hh, hh] at e'
-    have := congrArg (· * r) e'; simp only [div_mul_cancel₀ _ hr.ne'] at this; exact this
-
 theorem interior_convexHull_image_rot {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) {V : Finset ℝ³}
     (h : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) :
     (interior (convexHull ℝ ((V.image R.toEuclideanLin : Finset ℝ³) : Set ℝ³))).Nonempty := by

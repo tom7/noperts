@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.TieD1
+public import Minimality.Type29.WallE01
 
 /-!
 # Type 29: strict order wall `(1 - t) K < s κ` (`HT478a`, `A181.txt`)
@@ -400,7 +400,7 @@ open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
 open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.TieKC Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU Minimality.H29.WallFar Minimality.H29.WallCK Minimality.H29.TieHK Minimality.H29.Coverage2 Minimality.H29.PlanarS
-open Minimality.H29.WallE01 Minimality.H29.TieD1
+open Minimality.H29.WallE01
 variable {x : Fin 7 → ℝ³}
 
 /-- **Strict order wall** (Astra A181; Lean by Hydrogen, HT478a): `(1 - t) K < s κ` on the main side, with no exception at

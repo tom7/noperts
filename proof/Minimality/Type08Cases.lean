@@ -47,10 +47,6 @@ theorem NoHDNAt.neg {V : Finset ℝ³} {u : ℝ³} (h : NoHDNAt V u) : NoHDNAt V
   rw [map_neg] at hRu
   rw [neg_smul, ← hRu, neg_neg]
 
-theorem NoHDNAt.mono {V W : Finset ℝ³} {u : ℝ³} (h : NoHDNAt W u) (hVW : V ⊆ W) :
-    NoHDNAt V u :=
-  fun R hR r hr hRu k x hx => h R hR r hr hRu k x (fun i => hVW (hx i))
-
 theorem IsCyclicUnimodal.smul {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (hz : IsCyclicUnimodal z)
     {c : ℝ} (hc : 0 < c) : IsCyclicUnimodal (fun i => c * z i) := by
   refine ⟨fun i j hij => hz.1 (mul_left_cancel₀ hc.ne' hij), ?_⟩
@@ -320,23 +316,6 @@ theorem det3_ne_zero_of_affine3 {f₀ f₁ f₂ : ℝ³ → ℝ} {N₀ N₁ N₂
     det3 (e₀ - o) (e₁ - o) (e₂ - o) ≠ 0 := by
   rw [h₀ e₀, h₀ e₁, h₀ e₂, h₁ e₀, h₁ e₁, h₁ e₂, h₂ e₀, h₂ e₁, h₂ e₂, ← det3_mul_det3] at hdet
   exact right_ne_zero_of_mul hdet
-
-/-- The plane of `Q_ac` does not contain the direction `b − d`. -/
-theorem IsCap.det_Qac_ne {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd : IsCap F d) :
-    det3 (a - d) (c - d) (b - d) ≠ 0 := by
-  have hnd := F.nodup
-  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
-    not_or, List.nodup_nil, and_true] at hnd
-  obtain ⟨⟨haa', hab, hab', hac, hac'⟩, ⟨ha'b, ha'b', ha'c, ha'c'⟩, ⟨hbb', hbc, hbc'⟩,
-    ⟨hb'c, hb'c'⟩, hcc', -⟩ := hnd
-  refine det3_ne_zero_of_affine3 F.ab'c.hN F.a'bc.hN F.abc'.hN d a c b ?_
-  rw [hd.ab'c, hd.a'bc, hd.abc', F.ab'c.hP, F.ab'c.hR, F.a'bc.hR, F.a'bc.hQ, F.abc'.hP,
-    F.abc'.hQ]
-  have n1 := F.ab'c.neg b (by simp) (Ne.symm hab) hbb' hbc
-  have n2 := F.a'bc.neg a (by simp) haa' hab hac
-  have n3 := F.abc'.neg c (by simp) (Ne.symm hac) (Ne.symm hbc) hcc'
-  simp only [sub_zero, mul_zero, zero_mul, sub_self, zero_add]
-  exact mul_ne_zero n1.ne (mul_ne_zero n2.ne n3.ne)
 
 /-- The determinant tests of the case Q, as multiples of
 `D = det3 (a − d) (c − d) u` (for the rim `d, a, b', c` and its reverse). -/

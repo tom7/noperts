@@ -19,7 +19,7 @@ open Minimality.Frame Minimality.CoverOB1 Minimality.TailK2Close
 open Minimality.FootView012 Minimality.FootView012b
 open Minimality.FootView126 Minimality.FootView025
 open Minimality.MuReciprocal
-open Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2 Minimality.ChainTails3
+open Minimality.ChainAssembly Minimality.ChainTails2 Minimality.ChainTails3
 
 namespace Minimality.ChainTails4
 

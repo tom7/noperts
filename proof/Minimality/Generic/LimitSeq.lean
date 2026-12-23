@@ -51,16 +51,9 @@ structure LabTest (n : ℕ) where
 
 attribute [instance] LabTest.hk
 
-/-- The test is certified at the shape `y`: a labelled rim certificate at its view. -/
-def LabTest.Cert {n : ℕ} (T : LabTest n) (y : Fin n → ℝ³) : Prop :=
-  RimCertAt y (T.view y) T.lab
-
 /-- Corner depths of the test's rim at the shape `y`. -/
 noncomputable def LabTest.depth {n : ℕ} (T : LabTest n) (y : Fin n → ℝ³) : ZMod T.k → ℝ :=
   fun i => ⟪y (T.lab i), T.view y⟫
-
-/-- The sign flip of a test (the certificate may sit at `-u`). -/
-def LabTest.neg {n : ℕ} (T : LabTest n) : LabTest n := { T with view := fun y => -T.view y }
 
 /-- Apply a linear map to every point of a shape. -/
 def mapShape {n : ℕ} (L : ℝ³ →L[ℝ] ℝ³) (y : Fin n → ℝ³) : Fin n → ℝ³ := fun i => L (y i)
@@ -71,62 +64,6 @@ def CovView {n : ℕ} (view : (Fin n → ℝ³) → ℝ³) : Prop :=
     view (mapShape L y) = L (view y)
 
 /-! ### The finite-certificate limit theorem -/
-
-theorem exists_limit_rimCert_aux {n : ℕ} (x : Fin n → ℝ³)
-    (hsp : ∃ i j l m : Fin n, det3 (x j - x i) (x l - x i) (x m - x i) ≠ 0)
-    {k : ℕ} [NeZero k] (lab : ZMod k → Fin n) {u : ℝ³} (hu : u ≠ 0)
-    {ι : Type*} {l : Filter ι} (xs : ι → Fin n → ℝ³) (us : ι → ℝ³)
-    (hxs : ∀ m, Tendsto (fun t => xs t m) l (𝓝 (x m))) (hus : Tendsto us l (𝓝 u))
-    (hcert : ∃ᶠ t in l, RimCertAt (xs t) (us t) lab ∧
-      ∀ i j, ⟪x (lab i), u⟫ = ⟪x (lab j), u⟫ → ⟪xs t (lab i), us t⟫ = ⟪xs t (lab j), us t⟫) :
-    ∃ (k' : ℕ) (_ : NeZero k') (σ : ZMod k' → ZMod k), RimCertAt x u (lab ∘ σ) := by
-  classical
-  set X : ZMod k → ℝ³ := fun i => x (lab i) with hXdef
-  have hc := hcert.mono fun _ h => h.1
-  -- Lemma 18.2 at `K`
-  have hW : ∀ a b c, CycBetween a b c → 0 ≤ det3 (X b - X a) (X c - X a) u :=
-    fun a b c h => cyc_nonneg_of_tendsto hxs hus hc h
-  have hS : ∀ m, SuppIn u X (x m) := fun m =>
-    suppIn_of_tendsto hu hus (fun i => hxs (lab i)) (hxs m) (hc.mono fun t ht => ht.suppIn m)
-  have hZ : IsRobustUnimodal (fun i => ⟪X i, u⟫) :=
-    isRobustUnimodal_of_tendsto_ties (fun i => (hxs (lab i)).inner hus)
-      (hcert.mono fun t ht => ⟨ht.1.robust, ht.2⟩)
-  -- the frame at `K`
-  obtain ⟨R, hR, r, hr, hRu, hW2, hhull, hNC⟩ := exists_screen_frame x hsp lab hu hW hS
-  set P : ℝ³ → ℝ² := fun v => proj_xy (R.toEuclideanLin v) with hPdef
-  have hPsub : ∀ a b, P a - P b = P (a - b) := fun a b => proj_rot_sub R a b
-  set p : ZMod k → ℝ² := fun i => P (X i) with hpdef
-  -- the corner rim
-  obtain ⟨k', hk', σ, hσcyc, hq, hpin⟩ := exists_cornerRim p hW2 hNC
-  have hhull' : ∀ m, P (x m) ∈ convexHull ℝ (Set.range (p ∘ σ)) := fun m =>
-    convexHull_min (by rintro _ ⟨i, rfl⟩; exact hpin i) (convex_convexHull ℝ _) (hhull m)
-  refine ⟨k', hk', σ, ?_⟩
-  have hPd : ∀ a b : ℝ³, r * cross2 (P a) (P b) = det3 a b u := fun a b =>
-    cross2_proj_rot hR hRu a b
-  refine ⟨hq.1, fun i j hi hj => ?_, fun m i => ?_, hZ.comp σ hσcyc⟩
-  · have := hq.2 i j hi hj
-    simp only [Function.comp, hpdef, hXdef] at this ⊢
-    rw [hPsub, hPsub] at this
-    rw [← hPd]
-    exact mul_pos hr this
-  · have := hq.left_of_mem_convexHull i (hhull' m)
-    simp only [Function.comp, hpdef, hXdef] at this ⊢
-    rw [hPsub, hPsub] at this
-    rw [← hPd]
-    exact mul_nonneg hr.le this
-
-theorem exists_limit_rimCert {n : ℕ} {ι : Type*} [Finite ι] (T : ι → LabTest n)
-    (x : Fin n → ℝ³)
-    (hsp : ∃ i j l m : Fin n, det3 (x j - x i) (x l - x i) (x m - x i) ≠ 0)
-    (hview0 : ∀ c, (T c).view x ≠ 0)
-    (K : ℕ → Fin n → ℝ³) (hK : ∀ m, Tendsto (fun j => K j m) atTop (𝓝 (x m)))
-    (hview : ∀ c, Tendsto (fun j => (T c).view (K j)) atTop (𝓝 ((T c).view x)))
-    (c : ι) (hcf : ∃ᶠ j in atTop, (T c).Cert (K j) ∧
-      ∀ i j' : ZMod (T c).k, ⟪x ((T c).lab i), (T c).view x⟫ = ⟪x ((T c).lab j'), (T c).view x⟫ →
-        ⟪K j ((T c).lab i), (T c).view (K j)⟫ = ⟪K j ((T c).lab j'), (T c).view (K j)⟫) :
-    ∃ (k' : ℕ) (_ : NeZero k') (σ : ZMod k' → ZMod (T c).k),
-      RimCertAt x ((T c).view x) ((T c).lab ∘ σ) :=
-  exists_limit_rimCert_aux x hsp (T c).lab (hview0 c) K (fun j => (T c).view (K j)) hK (hview c) hcf
 
 /-! ### Realizing prescribed tie values by unimodular maps -/
 
@@ -193,32 +130,6 @@ theorem tieΦ_surjective {q : ℕ} (d u : Fin q → ℝ³) (h : TieIndep d u) :
   rw [hx, map_sum]
   simp only [map_smul, smul_eq_mul]
   simp [congrFun hlam]
-
-/-- Independence of the tie functionals is an open condition on `(d, u)` (finite-dimensional:
-injectivity of a linear map `ℝ^q → (ℝ³ →L ℝ³)*` depending continuously on `(d, u)`). -/
-theorem TieIndep.eventually {q : ℕ} {d u : Fin q → ℝ³} (h : TieIndep d u) :
-    ∀ᶠ p in 𝓝 (d, u), TieIndep p.1 p.2 := by
-  have hs := tieΦ_surjective d u h
-  choose G hG using fun r : Fin q => hs (Pi.single r 1)
-  let A : ((Fin q → ℝ³) × (Fin q → ℝ³)) → Matrix (Fin q) (Fin q) ℝ :=
-    fun p t r => ⟪p.1 t, G r (p.2 t)⟫ + ⟪p.2 t, G r (p.1 t)⟫
-  have hA0 : A (d, u) = 1 := by
-    ext t r
-    have := congrFun (hG r) t
-    simp only [tieΦ, LinearMap.coe_mk, AddHom.coe_mk] at this
-    simp only [A, this, Matrix.one_apply, Pi.single_apply]
-  have hcont : Continuous fun p => (A p).det := by
-    refine Continuous.matrix_det (continuous_pi fun t => continuous_pi fun r => ?_)
-    have h1 : Continuous fun p : (Fin q → ℝ³) × (Fin q → ℝ³) => p.1 t := by fun_prop
-    have h2 : Continuous fun p : (Fin q → ℝ³) × (Fin q → ℝ³) => p.2 t := by fun_prop
-    exact (h1.inner ((G r).continuous.comp h2)).add (h2.inner ((G r).continuous.comp h1))
-  have hne : ∀ᶠ p in 𝓝 (d, u), (A p).det ≠ 0 := by
-    apply hcont.continuousAt.eventually_ne
-    simp [hA0]
-  refine hne.mono fun p hp lam hlam => ?_
-  apply Matrix.eq_zero_of_vecMul_eq_zero hp
-  funext r
-  simpa [Matrix.vecMul, dotProduct, A] using hlam (G r)
 
 /-- Unimodular normalization of `1 + K`: `lamC K = det(1+K)^(-1/3)`. -/
 noncomputable def lamC (K : ℝ³ →L[ℝ] ℝ³) : ℝ := (detC (1 + K)) ^ (-(1/3 : ℝ))
@@ -402,56 +313,6 @@ theorem exists_L_prescribed_ties {q : ℕ} (d u : Fin q → ℝ³) (h0 : ∀ t, 
       ∃ L : ℝ³ →L[ℝ] ℝ³, ‖L - 1‖ < ν ∧ LinearMap.det (L : ℝ³ →ₗ[ℝ] ℝ³) = 1 ∧
         ∀ t, ⟪L (d' t), L (u' t)⟫ = c t := by
   exact exists_L_prescribed_ties_core d u h0 hind
-
-/-- **Restoring ties along a generic sequence** (generalizes `exists_certSeq29`'s shear step; the
-paper has ≤ 2 ties, the statement allows any independent list).  The `q` ties are
-`⟪y (ab t).1 - y (ab t).2, view t y⟫ = 0` for covariant views; they hold at the limit shape
-`shape θ` and are independent there.  Then there are `θs j → θ` off the zero set of `P` and unimodular
-`L j → 1` such that the ties hold at `mapShape (L j) (shape (θs j))`. -/
-theorem exists_seq_restore_ties {m n q : ℕ} (shape : (Fin m → ℝ) → Fin n → ℝ³)
-    (hshape : Continuous shape) (P : MvPolynomial (Fin m) ℝ) (hP : P ≠ 0) (θ : Fin m → ℝ)
-    (ab : Fin q → Fin n × Fin n) (view : Fin q → (Fin n → ℝ³) → ℝ³) (hview : ∀ t, CovView (view t))
-    (hties : ∀ t, ⟪shape θ (ab t).1 - shape θ (ab t).2, view t (shape θ)⟫ = 0)
-    (hind : TieIndep (fun t => shape θ (ab t).1 - shape θ (ab t).2) (fun t => view t (shape θ))) :
-    ∃ (θs : ℕ → Fin m → ℝ) (L : ℕ → ℝ³ →L[ℝ] ℝ³),
-      Tendsto θs atTop (𝓝 θ) ∧ Tendsto L atTop (𝓝 1) ∧ (∀ j, MvPolynomial.eval (θs j) P ≠ 0) ∧
-      (∀ j, LinearMap.det (L j : ℝ³ →ₗ[ℝ] ℝ³) = 1) ∧
-      ∀ j t, ⟪mapShape (L j) (shape (θs j)) (ab t).1 - mapShape (L j) (shape (θs j)) (ab t).2,
-        view t (mapShape (L j) (shape (θs j)))⟫ = 0 := by
-  obtain ⟨θs, hθs, hPθ⟩ := exists_seq_eval_ne_zero_fin hP θ
-  let dd : (Fin m → ℝ) → Fin q → ℝ³ := fun θ' t => shape θ' (ab t).1 - shape θ' (ab t).2
-  let uu : (Fin m → ℝ) → Fin q → ℝ³ := fun θ' t => view t (shape θ')
-  have hdd : Continuous dd := by
-    refine continuous_pi fun t => ?_
-    exact ((continuous_apply (ab t).1).comp hshape).sub ((continuous_apply (ab t).2).comp hshape)
-  have huu : Continuous uu := continuous_pi fun t => (hview t).1.comp hshape
-  have hcore := exists_L_prescribed_ties (dd θ) (uu θ) hties hind
-  have key : ∀ j : ℕ, ∃ n ≥ j, ∃ L : ℝ³ →L[ℝ] ℝ³, ‖L - 1‖ < 1 / ((j : ℝ) + 1) ∧
-      LinearMap.det (L : ℝ³ →ₗ[ℝ] ℝ³) = 1 ∧ ∀ t, ⟪L (dd (θs n) t), L (uu (θs n) t)⟫ = 0 := by
-    intro j
-    obtain ⟨η, hη, hL⟩ := hcore (1 / ((j : ℝ) + 1)) (by positivity)
-    have h1 : ∀ᶠ n in atTop, dd (θs n) ∈ Metric.ball (dd θ) η :=
-      ((hdd.tendsto θ).comp hθs).eventually (Metric.ball_mem_nhds _ hη)
-    have h2 : ∀ᶠ n in atTop, uu (θs n) ∈ Metric.ball (uu θ) η :=
-      ((huu.tendsto θ).comp hθs).eventually (Metric.ball_mem_nhds _ hη)
-    obtain ⟨n, hn1, hn2, hn3⟩ := (h1.and (h2.and (eventually_ge_atTop j))).exists
-    rw [Metric.mem_ball, dist_pi_lt_iff hη] at hn1 hn2
-    obtain ⟨L, hL1, hL2, hL3⟩ := hL (dd (θs n)) (uu (θs n)) (fun _ => 0) (fun t => by
-      refine ⟨?_, ?_, by simpa using hη⟩
-      · simpa [dist_eq_norm] using hn1 t
-      · simpa [dist_eq_norm] using hn2 t)
-    exact ⟨n, hn3, L, hL1, hL2, hL3⟩
-  choose n hn L hL1 hL2 hL3 using key
-  refine ⟨fun j => θs (n j), L, hθs.comp (tendsto_atTop_mono hn tendsto_id), ?_, fun j => hPθ _,
-    hL2, ?_⟩
-  · rw [tendsto_iff_norm_sub_tendsto_zero]
-    exact squeeze_zero (fun _ => norm_nonneg _) (fun j => (hL1 j).le)
-      tendsto_one_div_add_atTop_nhds_zero_nat
-  · intro j t
-    have hc := (hview t).2 (L j) (shape (θs (n j))) (hL2 j)
-    simp only [mapShape]
-    rw [hc, ← map_sub]
-    exact hL3 j t
 
 /-! ### The assembled limit theorem -/
 

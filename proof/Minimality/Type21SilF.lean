@@ -42,10 +42,5 @@ noncomputable def fac8 {x : Fin 7 → ℝ³} (T : Facets21 x) : Fac8 x where
 
 variable {x : Fin 7 → ℝ³}
 
-/-- Facing up: `j` in the facet, `i` not. -/
-theorem Fac8.up (F : Fac8 x) (t : Fin 8) {i j : Fin 7} (hj : j ∈ h21S t) (hi : i ∉ h21S t) :
-    0 < F.f t (x j) - F.f t (x i) := by
-  rw [F.zero t j hj]; linarith [F.neg t i hi]
-
 end H21
 end Minimality

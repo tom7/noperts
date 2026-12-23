@@ -2,7 +2,7 @@ module
 public import Minimality.FaceTieBridge
 public import Minimality.ResidueRows
 public import Minimality.FaceCircleClosed
-public import Minimality.SeamGe
+public import Minimality.SeamInstances
 
 @[expose] public section
 

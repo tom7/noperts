@@ -66,69 +66,11 @@ def CovFails (Xa Xb Xc : Fin 7 → ℝ) (ua ub uc : ℝ) (d₀ d₁ e₀ e₁ : 
     max (covDepth Xa Xb Xc ua ub uc e₀) (covDepth Xa Xb Xc ua ub uc e₁) ≤
       min (covDepth Xa Xb Xc ua ub uc d₀) (covDepth Xa Xb Xc ua ub uc d₁)
 
-/-- The depth in a frame: `⟪x v, w⟫ = ⟪o, w⟫ + u · X(v)`, `u = (⟪e_a, w⟫, ⟪e_b, w⟫, ⟪e_c, w⟫)`. -/
-theorem inner_covDepth {x : Fin 7 → ℝ³} {o ea eb ec : ℝ³} {Xa Xb Xc : Fin 7 → ℝ}
-    (hrep : ∀ v, x v = o + Xa v • ea + Xb v • eb + Xc v • ec) (w : ℝ³) (v : Fin 7) :
-    ⟪x v, w⟫ = ⟪o, w⟫ + covDepth Xa Xb Xc ⟪ea, w⟫ ⟪eb, w⟫ ⟪ec, w⟫ v := by
-  rw [hrep v]
-  simp only [inner_add_left, real_inner_smul_left, covDepth]
-  ring
-
-/-- **Proposition 20.1 (a).**  A 4-corner test fails at the view `w` iff its rim fails for the
-covector depths at `u = G w`: failure is X-only given `u`. -/
-theorem fails4_iff_covFails {x : Fin 7 → ℝ³} {o ea eb ec : ℝ³} {Xa Xb Xc : Fin 7 → ℝ}
-    (hrep : ∀ v, x v = o + Xa v • ea + Xb v • eb + Xc v • ec) (w : ℝ³) (d₀ d₁ e₀ e₁ : Fin 7) :
-    Fails4 (x d₀) (x d₁) (x e₀) (x e₁) w ↔
-      CovFails Xa Xb Xc ⟪ea, w⟫ ⟪eb, w⟫ ⟪ec, w⟫ d₀ d₁ e₀ e₁ := by
-  simp only [Fails4, CovFails, max_le_iff, le_min_iff, inner_covDepth hrep w,
-    add_le_add_iff_left]
-
 /-! ### Lemma 20.2 (b): unimodal unless a far corner dips -/
 
 /-! ### The rim of a cap-edge crossing, without a radius -/
 
-/-- **The rim of a cap-edge crossing** (17.9), without the radius of Lemma C: the rim of `K_1`
-at the view `u = x ax − x 1` is the cycle `x ∘ r` (`r 0 = 1`, the far path `r 1, …, r (k − 1)`
-from one of `ay`, `aw` to the other; strictly convex counterclockwise, every other point except
-`x ax` strictly inside), with distinct depths and no horizontal double normal. -/
-def CapRim0 (x : Fin 7 → ℝ³) (ax ay aw : Fin 7) (k : ℕ) [NeZero k] (r : ZMod k → Fin 7) :
-    Prop :=
-  3 ≤ k ∧ r 0 = 1 ∧ ((r 1 = ay ∧ r ((k - 1 : ℕ) : ZMod k) = aw) ∨
-      (r 1 = aw ∧ r ((k - 1 : ℕ) : ZMod k) = ay)) ∧
-    (∀ i j, j ≠ i → j ≠ i + 1 →
-      0 < det3 (x (r (i + 1)) - x (r i)) (x (r j) - x (r i)) (x ax - x 1)) ∧
-    (∀ v, v ≠ ax → (∀ j, v ≠ r j) → ∀ i,
-      0 < det3 (x (r (i + 1)) - x (r i)) (x v - x (r i)) (x ax - x 1)) ∧
-    Function.Injective (fun i => ⟪x (r i), x ax - x 1⟫) ∧
-    NoHDNAt (univ.image fun i => x (r i)) (x ax - x 1)
-
-/-- **A cap-edge crossing with unimodal rim depths certifies `K`** (Theorem 8.9 with Theorem 7.3;
-the axis vertex `x ax` is a double over `1`, Lemma 16.27′). -/
-theorem isRupert_capRim0 {x : Fin 7 → ℝ³} (hinj : Function.Injective x) {ax ay aw : Fin 7}
-    (hax : ax ≠ 1) {k : ℕ} [NeZero k] {r : ZMod k → Fin 7} (hR : CapRim0 x ax ay aw k r)
-    (hz : IsCyclicUnimodal fun i => ⟪x (r i), x ax - x 1⟫) : IsRupert (univ.image x) := by
-  classical
-  obtain ⟨hk, hr0, -, hcyc, hrest, -, hnd⟩ := hR
-  have hu : x ax - x 1 ≠ 0 := sub_ne_zero.mpr (hinj.ne hax)
-  refine isRupert_of_edgeView_uniform (univ.image x) ∅ {x ax} (univ.image fun i => x (r i))
-    (x ax - x 1) hu hk (fun i => x (r i)) (fun i => mem_image_of_mem x (mem_univ _))
-    (fun _ => Finset.notMem_empty _) hcyc ?_ hz hnd (fun i => mem_image_of_mem _ (mem_univ _))
-    (fun m hm => absurd hm (Finset.notMem_empty _)) ?_
-  · intro v hv _ hvD hvx i
-    obtain ⟨w, -, rfl⟩ := mem_image.mp hv
-    exact hrest w (fun e => hvD (by rw [e]; exact mem_singleton_self _))
-      (fun j e => hvx j (by rw [e])) i
-  · intro d hd'
-    rw [mem_singleton.mp hd']
-    exact ⟨0, -1, by norm_num, by simp only [hr0, neg_one_smul, sub_neg_eq_add]; abel⟩
-
 /-! ### Acute-safety and Lemma 20.2 (a) -/
-
-theorem isCyclicUnimodal_const_add {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (c : ℝ)
-    (h : IsCyclicUnimodal z) : IsCyclicUnimodal (fun i => c + z i) := by
-  refine ⟨fun i j e => h.1 (add_left_cancel e), ?_⟩
-  simp only [add_lt_add_iff_left]
-  exact h.2
 
 /-! ### The far corner of a 4-corner cap-edge rim -/
 

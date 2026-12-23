@@ -46,25 +46,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## The rims: cycles and cells (engine cells, gated) -/
 
-/-- Rim `0.2.6.4`, cell up `{2,3,6,7,8}` (025, 0345, 235, 236, 346), down `{0,1,4,5}`. -/
-def c1 : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
-def D1 : Finset (Fin 9) := {0, 1, 4, 5}
-/-- Rim `0.4.6.2.5`, cell up `{3,6,7,8}`, down `{0,1,2,4,5}`. -/
-def c2 : ZMod 5 → Fin 7 := ![0, 4, 6, 2, 5]
-def D2 : Finset (Fin 9) := {0, 1, 2, 4, 5}
-/-- Rim `0.2.3.6.4`, cell up `{2,3,6,8}`, down `{0,1,4,5,7}`. -/
-def c3 : ZMod 5 → Fin 7 := ![0, 2, 3, 6, 4]
-def D3 : Finset (Fin 9) := {0, 1, 4, 5, 7}
-/-- Rim `0.5.2.3.6`, cell up `{3,4,6,8}`, down `{0,1,2,5,7}`. -/
-def c4 : ZMod 5 → Fin 7 := ![0, 5, 2, 3, 6]
-def U4 : Finset (Fin 9) := {3, 4, 6, 8}
-def D4 : Finset (Fin 9) := {0, 1, 2, 5, 7}
-/-- Rim `0.2.3.4`, cell up `{2,3,6}`, down `{0,1,4,5,7,8}`. -/
-def c5 : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
-def D5 : Finset (Fin 9) := {0, 1, 4, 5, 7, 8}
-
-theorem cyc4 : S0xCycUD s0x_S24 c4 U4 D4 := by decide
-
 /-! ## Frame values of the corner coordinates -/
 
 /-! ## (i) The order lemmas (corner coordinates only; `A_v := a_v + b_v`) -/

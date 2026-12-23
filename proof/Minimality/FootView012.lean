@@ -81,8 +81,6 @@ public theorem h012_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-! ### 2. All 15 cycles through `0-2` avoiding `1` and their `S0xCycUD` certificates -/
 
-public def c0234   : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
-
 -- Key S0xCycUD rim certificates for the 9 length-5/6 patterns (masks 1, 3, 7, 12, 13, 17, 19, 21, 28)
 
 -- Sample length-4 S0xCycUD certificates (masks 5, 4, 23, 25)

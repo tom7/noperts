@@ -97,12 +97,6 @@ end vec3
 
 /-! ### Point reflection (copies of the private lemmas of `SeamRoute5`) -/
 
-private theorem i1 (a b c : ℝ³) : ⟪-a, -b - -c⟫ = ⟪a, b - c⟫ := by
-  simp only [inner_sub_right, inner_neg_left, inner_neg_right]; ring
-
-private theorem i2 (a b c d : ℝ³) : ⟪-a - -b, -c - -d⟫ = ⟪a - b, c - d⟫ := by
-  simp only [inner_sub_right, inner_sub_left, inner_neg_left, inner_neg_right]; ring
-
 /-- Satisfiability: shape s208seamR6P103_009051. -/
 example :
     let p : ℝ := 39530034134316988528773 / 38691502669550000000000

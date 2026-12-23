@@ -6,7 +6,6 @@ public import Mathlib.Tactic
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Minimality.Type24CoverOB1
-public import Minimality.Farkas3D
 
 @[expose] public section
 
@@ -26,7 +25,7 @@ set_option maxHeartbeats 4000000
 -/
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell
+open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1
   Minimality.T24 Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.H24.SAT Minimality.T24.SAT
   Minimality.Split Minimality.H21 Minimality.CoverOB1.K836Cell
 

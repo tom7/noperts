@@ -2,7 +2,7 @@ module
 
 public import Minimality.SilS0XC
 public import Minimality.Type24Regions
-public import Minimality.Type24TieSigma
+public import Minimality.Type24Quad
 public import Minimality.CSLCorner
 
 /-!

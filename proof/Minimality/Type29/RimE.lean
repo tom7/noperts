@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type29.RimX
+public import Minimality.Type29.RimW
 
 /-!
 # Type 29: the rim 01465 at the edge 12
@@ -25,7 +25,7 @@ open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.RimE
-open Minimality.H29.Edge34 Minimality.H29.RimX
+open Minimality.H29.Edge34
 
 def cycE : ZMod 5 → Fin 7 := ![0, 1, 4, 6, 5]
 def upE : Finset (Fin 9) := {1, 5}

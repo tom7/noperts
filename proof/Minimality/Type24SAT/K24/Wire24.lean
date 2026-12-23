@@ -164,24 +164,6 @@ def clsz24 (x : Fin 7 → ℝ³) (s0 s1 s2 s3 s4 : Option Bool) : Prop :=
     (0 < chi24 x ∧ sgz (flipz s0) (b1234 x) ∧ sgz (flipz s1) (b1245 x) ∧ sgz (flipz s2) (b1356 x) ∧
       sgz (flipz s3) (b1456 x) ∧ sgz (flipz s4) (b2456 x))
 
-/-- The bracket of four vertices, `[a b c d]`. -/
-@[reducible] noncomputable def Bk (x : Fin 7 → ℝ³) (a b c d : Fin 7) : ℝ := det3 (x b - x a) (x c - x a) (x d - x a)
-
-/-- A forced bracket (a facet's reference triple and a vertex off it) is nonzero, in either orientation. -/
-theorem fne24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v i j k : Fin 7)
-    (hv : v ∉ s0x_S24 t) (hi : fA t = i) (hj : fB t = j) (hk : fC t = k) : Bk x i j k v ≠ 0 := by
-  intro h
-  rcases lt_or_gt_of_ne (chi24_ne F) with hc | hc
-  · have := forced24 F hc t v i j k _ hv hi hj hk rfl
-    rw [show det3 (x j - x i) (x k - x i) (x v - x i) = 0 from h, mul_zero] at this
-    exact lt_irrefl _ this
-  · have := forced24 (mirFac F) (by show det3 _ _ _ < 0; rw [mdet24]; exact neg_neg_of_pos hc) t v i j k _ hv hi hj hk rfl
-    have h' : det3 (mir (x j) - mir (x i)) (mir (x k) - mir (x i)) (mir (x v) - mir (x i)) = 0 := by
-      rw [mdet24]; rw [show det3 (x j - x i) (x k - x i) (x v - x i) = 0 from h, neg_zero]
-    rw [show det3 ((fun i => mir (x i)) j - (fun i => mir (x i)) i) ((fun i => mir (x i)) k - (fun i => mir (x i)) i)
-      ((fun i => mir (x i)) v - (fun i => mir (x i)) i) = 0 from h', mul_zero] at this
-    exact lt_irrefl _ this
-
 /-- The nine facets of type 24 as an `S0xFac` from affine witnesses. -/
 noncomputable def mkFac24 {x : Fin 7 → ℝ³} (fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ)
     (h : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0)) :

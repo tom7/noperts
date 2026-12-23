@@ -32,9 +32,6 @@ open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.
 
 /-! ### Part 0: Definitions and Transport Helpers -/
 
-noncomputable def Dl (x : Fin 7 → ℝ³) : ℝ :=
-  (1 - oblX6 x 3) * (1 - oblX0 x 5) - oblX0 x 3 * oblX6 x 5
-
 noncomputable def u07 (x : Fin 7 → ℝ³) : ℝ³ :=
   (x 0 - x 1) + omega3 x • (x 2 - x 1)
 

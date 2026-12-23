@@ -410,8 +410,6 @@ def J64RA64 (x : Fin 7 → ℝ³) : Prop :=
 def J64RA52 (x : Fin 7 → ℝ³) : Prop :=
   ⟪x 2 - x 5, x 5 - x 0⟫ = 0 ∧ ⟪x 2 - x 5, x 4 - x 0⟫ = 0 ∧ ⟪x 0 - x 5, x 3 - x 5⟫ = 0
 
-theorem J64RA64.w {x : Fin 7 → ℝ³} (h : J64RA64 x) : J64RA64w x := h.1
-
 /-- **The `64` shrink** on J0a: `64` tie, `hin`, and `¬J0TiltOK` give `c ≥ 0` and the `5`-valley. -/
 theorem adj64_shrink (F : S0xFac 9 s0x_S24 x) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0))
     (hin : ⟪x 6, x 5 - x 0⟫ < max ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫)

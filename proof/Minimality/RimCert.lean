@@ -216,93 +216,12 @@ theorem rimCertPts_closing (V : Finset ℝ³) {u y o a b c : ℝ³} {t : ℝ} (h
         (by simp only [quad_0, quad_3, zero_smul, add_zero]; rw [hm, he'])
   · exact Or.inr hid
 
-/-- **Lemma E with ties, certificate form** (`isRupert_edgePair_robust` without the horizontal
-double normal): one of the closings `(v, a, c, b)`, `(w, a, c, b)` at `u = w − v` is a rim
-certificate. -/
-theorem rimCert_edgePair_robust {v w a b c : ℝ³} (V : Finset ℝ³)
-    (hvV : v ∈ V) (hwV : w ∈ V) (haV : a ∈ V) (hbV : b ∈ V) (hcV : c ∈ V)
-    (q₁ : 0 < det3 (a - v) (c - v) (w - v)) (q₂ : 0 < det3 (c - a) (b - a) (w - v))
-    (q₃ : 0 < det3 (b - c) (v - c) (w - v)) (q₄ : 0 < det3 (v - b) (a - b) (w - v))
-    (hE : det3 (b - a) (c - a) (v - a) * det3 (b - a) (c - a) (w - a) ≤ 0)
-    (h3 : ¬ (⟪a, w - v⟫ = ⟪c, w - v⟫ ∧ ⟪c, w - v⟫ = ⟪b, w - v⟫))
-    (hV : ∀ z ∈ V, z = v ∨ z = w ∨ z = a ∨ z = b ∨ z = c ∨ EdgeMid v w a b z ∨
-      EdgeHidden (w - v) v a c b z) :
-    RimCert V (w - v) := by
-  have mid : ∀ z, EdgeMid v w a b z → ∃ e : ℝ³, ∃ s δ : ℝ, (e = v ∨ e = w) ∧ 0 < s ∧ s < 1 ∧
-      (z = e + s • (a - e) + δ • (w - v) ∨ z = b + s • (e - b) + δ • (w - v)) := by
-    rintro z ⟨s, δ, hs0, hs1, -, h⟩
-    rcases h with h | h | h | h
-    · exact ⟨v, s, -δ, Or.inl rfl, hs0, hs1, Or.inl (by rw [h]; module)⟩
-    · exact ⟨v, s, -δ, Or.inl rfl, hs0, hs1, Or.inr (by rw [h]; module)⟩
-    · exact ⟨w, s, δ, Or.inr rfl, hs0, hs1, Or.inl h⟩
-    · exact ⟨w, s, δ, Or.inr rfl, hs0, hs1, Or.inr h⟩
-  rcases edgePair_nws q₁ q₂ q₃ q₄ hE h3 with hN | hN
-  · refine (rimCertPts_closing V (o := w) (t := 1) (by module) hvV haV hbV hcV q₁ q₂ q₃ q₄
-      (fun z hz => ?_) hN).rimCert (by norm_num)
-    rcases hV z hz with h | h | h | h | h | h | h
-    · exact Or.inl h
-    · exact Or.inr (Or.inl h)
-    · exact Or.inr (Or.inr (Or.inl h))
-    · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (mid z h))))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
-  · refine (rimCertPts_closing V (o := v) (t := -1) (by module) hwV haV hbV hcV
-      (by rw [det3_vw_both]; exact q₁) q₂ (by rw [det3_vw_right]; exact q₃)
-      (by rw [det3_vw_left]; exact q₄) (fun z hz => ?_) hN).rimCert (by norm_num)
-    rcases hV z hz with h | h | h | h | h | h | h
-    · exact Or.inr (Or.inl h)
-    · exact Or.inl h
-    · exact Or.inr (Or.inr (Or.inl h))
-    · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
-    · obtain ⟨e, s, δ, he, hs0, hs1, hm⟩ := mid z h
-      exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨e, s, δ, he.symm, hs0, hs1,
-        hm⟩)))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h.shift)))))
-
-/-- **A triangle closing, certificate form** (`isRupert_edgeTri_robust` without the horizontal
-double normal). -/
-theorem rimCert_edgeTri_robust {v w a b : ℝ³} (V : Finset ℝ³)
-    (hvV : v ∈ V) (haV : a ∈ V) (hbV : b ∈ V)
-    (hT : 0 < det3 (a - v) (b - v) (w - v))
-    (hz : ¬ (⟪v, w - v⟫ = ⟪a, w - v⟫ ∧ ⟪a, w - v⟫ = ⟪b, w - v⟫))
-    (hV : ∀ z ∈ V, z = v ∨ z = w ∨ z = a ∨ z = b ∨ EdgeMid v w a b z ∨
-      TriHidden (w - v) v a b z) :
-    RimCert V (w - v) := by
-  refine (rimCertPts_tri V hvV haV hbV hT (fun z hz' => ?_) hz).rimCert (by norm_num)
-  rcases hV z hz' with h | h | h | h | ⟨s, δ, hs0, hs1, -, hm⟩ | ⟨r1, r2, r3⟩
-  · exact Or.inl ⟨0, 0, 0, 0, le_rfl, zero_le_one, by rw [h]; simp [tri_0]⟩
-  · exact Or.inl (class_double (y := tri v a b) 0 1 (by rw [h, tri_0]; module))
-  · exact Or.inl ⟨1, 1, 0, 0, le_rfl, zero_le_one, by rw [h]; simp [tri_1]⟩
-  · exact Or.inl ⟨2, 2, 0, 0, le_rfl, zero_le_one, by rw [h]; simp [tri_2]⟩
-  · left
-    rcases hm with h | h | h | h
-    · exact class_middle (y := tri v a b) 0 1 0 0 s (-δ) hs0.le hs1.le
-        (by simp only [tri_0, tri_1, zero_smul, add_zero]; rw [h]; module)
-    · exact class_middle (y := tri v a b) 2 0 0 0 s (-δ) hs0.le hs1.le
-        (by simp only [tri_0, tri_2, zero_smul, add_zero]; rw [h]; module)
-    · exact class_middle (y := tri v a b) 0 1 1 0 s δ hs0.le hs1.le
-        (by simp only [tri_0, tri_1, zero_smul, add_zero, one_smul]; rw [h]; module)
-    · exact class_middle (y := tri v a b) 2 0 0 1 s δ hs0.le hs1.le
-        (by simp only [tri_0, tri_2, zero_smul, add_zero, one_smul]; rw [h]; module)
-  · exact Or.inr ⟨r1, r2, r3⟩
-
 /-! ### Ties at the segment views -/
 
 /-- **At most one tie at the view along each segment** (the tie clause of `GenPosTie`, without
 the parallel clause). -/
 structure TieSeg (V : Finset ℝ³) : Prop where
   tie : ∀ v ∈ V, ∀ w ∈ V, v ≠ w → OneTieAt V (w - v)
-
-/-- `TieSeg`: at an edge view, no three points have equal depths (as `GenPosTie.noTriple`). -/
-theorem TieSeg.noTriple {V : Finset ℝ³} (hg : TieSeg V) {v w s t r : ℝ³} (hv : v ∈ V)
-    (hw : w ∈ V) (hs : s ∈ V) (ht : t ∈ V) (hr : r ∈ V) (hvw : v ≠ w) (hst : s ≠ t)
-    (htr : t ≠ r) (hsr : s ≠ r) : ¬ (⟪s, w - v⟫ = ⟪t, w - v⟫ ∧ ⟪t, w - v⟫ = ⟪r, w - v⟫) := by
-  rintro ⟨e1, e2⟩
-  rcases hg.tie v hv w hw hvw s hs t ht t ht r hr hst htr e1 e2 with ⟨h1, -⟩ | ⟨h1, -⟩
-  · exact hst h1
-  · exact hsr h1
 
 /-! ### Orientation signs -/
 

@@ -3,7 +3,6 @@ public import Minimality.OpenSeven
 public import Minimality.TailMirror
 public import Minimality.MidQuad2
 public import Minimality.TailSplit
-public import Minimality.TailBandTies
 
 @[expose] public section
 

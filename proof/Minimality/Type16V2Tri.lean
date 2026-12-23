@@ -1,6 +1,6 @@
 module
 public import MathlibSubset
-public import Minimality.Type29HDN
+public import Minimality.Type29Faces
 
 @[expose] public section
 

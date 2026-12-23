@@ -75,90 +75,7 @@ open scoped RealInnerProductSpace
 
 /-! ### Lemma W -/
 
-/-- **Lemma W (the window lemma), Rupert form.**  Let `p ∈ V` and `B = V ∖ {p}`.  At the view
-`u₀`, the cycle `x` is a certified reduced rim of `B` (Lemma 16.27′ with Theorem 7.3: strictly
-convex counterclockwise, every other point of `B` outside `M ∪ D` strictly inside, middles `M`
-over sides, doubles `D` over corners, cyclically unimodal depths, no horizontal double normal).
-If the view hides `p`, strictly inside the rim or over an open side of it at a nonzero depth
-offset (the closed window), `V` is Rupert. -/
-theorem isRupert_lemmaW (V M D Wn : Finset ℝ³) (p u₀ : ℝ³) (hu₀ : u₀ ≠ 0) (hpV : p ∈ V)
-    {k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³) (hxB : ∀ i, x i ∈ V.erase p)
-    (hxM : ∀ i, x i ∉ M)
-    (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (x (i + 1) - x i) (x j - x i) u₀)
-    (hrest : ∀ y ∈ V.erase p, y ∉ M → y ∉ D → (∀ j, y ≠ x j) → ∀ i,
-      0 < det3 (x (i + 1) - x i) (y - x i) u₀)
-    (hz : IsCyclicUnimodal (fun i => ⟪x i, u₀⟫)) (hnd : NoHDNAt Wn u₀) (hxW : ∀ i, x i ∈ Wn)
-    (hM : ∀ m ∈ M, ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      m = x i + s • (x (i + 1) - x i) + δ • u₀)
-    (hD : ∀ y ∈ D, ∃ i : ZMod k, ∃ h : ℝ, h ≠ 0 ∧ y = x i - h • u₀)
-    (hp : (∀ i, 0 < det3 (x (i + 1) - x i) (p - x i) u₀) ∨
-      ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-        p = x i + s • (x (i + 1) - x i) + δ • u₀) :
-    IsRupert V := by
-  classical
-  have hxV : ∀ i, x i ∈ V := fun i => mem_of_mem_erase (hxB i)
-  have hxp : ∀ i, x i ≠ p := fun i => ne_of_mem_erase (hxB i)
-  rcases hp with hp | hp
-  · refine isRupert_of_edgeView_uniform V M D Wn u₀ hu₀ hk x hxV hxM hcyc ?_ hz hnd hxW hM hD
-    intro y hy hyM hyD hyx
-    by_cases hyp : y = p
-    · subst hyp; exact hp
-    · exact hrest y (mem_erase.mpr ⟨hyp, hy⟩) hyM hyD hyx
-  · refine isRupert_of_edgeView_uniform V (insert p M) D Wn u₀ hu₀ hk x hxV ?_ hcyc ?_ hz hnd
-      hxW ?_ hD
-    · intro i hi
-      rcases mem_insert.mp hi with h | h
-      · exact hxp i h
-      · exact hxM i h
-    · intro y hy hyM hyD hyx
-      have hyp : y ≠ p := fun e => hyM (mem_insert.mpr (Or.inl e))
-      exact hrest y (mem_erase.mpr ⟨hyp, hy⟩) (fun h => hyM (mem_insert_of_mem h)) hyD hyx
-    · intro m hm
-      rcases mem_insert.mp hm with h | h
-      · subst h; exact hp
-      · exact hM m h
-
 /-! ### 5-cycles with four consecutive monotone corners -/
-
-/-- A 5-cycle whose corners `0, 1, 2, 3` rise is unimodal (the fifth is free). -/
-theorem isCyclicUnimodal_five_inc {z : ZMod 5 → ℝ} (hinj : Function.Injective z)
-    (h01 : z 0 < z 1) (h12 : z 1 < z 2) (h23 : z 2 < z 3) : IsCyclicUnimodal z := by
-  obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
-  obtain ⟨b0, b1, b2, b3, b4⟩ := zmod5_sub_one
-  have key : ∀ i : ZMod 5, z (i - 1) < z i ∧ z (i + 1) < z i → i = 3 ∨ i = 4 := by
-    intro i hi
-    rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl
-    · rw [a0] at hi; linarith [hi.2]
-    · rw [a1] at hi; linarith [hi.2]
-    · rw [a2] at hi; linarith [hi.2]
-    · exact Or.inl rfl
-    · exact Or.inr rfl
-  refine isCyclicUnimodal_of_atMostOne (by norm_num) hinj fun i j hi hj => ?_
-  rcases key i hi with rfl | rfl <;> rcases key j hj with rfl | rfl
-  · rfl
-  · rw [a3] at hi; rw [b4] at hj; linarith [hi.2, hj.1]
-  · rw [b4] at hi; rw [a3] at hj; linarith [hi.1, hj.2]
-  · rfl
-
-/-- A 5-cycle whose corners `0, 1, 2, 3` fall is unimodal (the fifth is free). -/
-theorem isCyclicUnimodal_five_dec {z : ZMod 5 → ℝ} (hinj : Function.Injective z)
-    (h01 : z 1 < z 0) (h12 : z 2 < z 1) (h23 : z 3 < z 2) : IsCyclicUnimodal z := by
-  obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
-  obtain ⟨b0, b1, b2, b3, b4⟩ := zmod5_sub_one
-  have key : ∀ i : ZMod 5, z (i - 1) < z i ∧ z (i + 1) < z i → i = 0 ∨ i = 4 := by
-    intro i hi
-    rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl
-    · exact Or.inl rfl
-    · rw [b1] at hi; linarith [hi.1]
-    · rw [b2] at hi; linarith [hi.1]
-    · rw [b3] at hi; linarith [hi.1]
-    · exact Or.inr rfl
-  refine isCyclicUnimodal_of_atMostOne (by norm_num) hinj fun i j hi hj => ?_
-  rcases key i hi with rfl | rfl <;> rcases key j hj with rfl | rfl
-  · rfl
-  · rw [b0] at hi; rw [a4] at hj; linarith [hi.1, hj.2]
-  · rw [a4] at hi; rw [b0] at hj; linarith [hi.2, hj.1]
-  · rfl
 
 /-! ### WP as a Rupert item -/
 
@@ -166,35 +83,11 @@ theorem isCyclicUnimodal_five_dec {z : ZMod 5 → ℝ} (hinj : Function.Injectiv
 noncomputable def wpView (x : Fin 7 → ℝ³) (b : Fin 7) (t : ℝ) : ℝ³ :=
   (x 0 - x 1) + t • (x b - x 1)
 
-/-- **On the arc (`t > 0`) the cap `1` lies over the open side `0 b`** (the closed window of
-`1`): `x 1 = x 0 + t/(1 + t) (x b − x 0) − 1/(1 + t) d`. -/
-theorem cap_middle (x : Fin 7 → ℝ³) (b : Fin 7) {t : ℝ} (ht : 0 < t) :
-    x 1 = x 0 + (t / (1 + t)) • (x b - x 0) + (-(1 / (1 + t))) • wpView x b t := by
-  have h : (1 + t) ≠ 0 := by positivity
-  ext i
-  simp only [wpView, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
-  field_simp
-  ring
-
-/-- The same, read along the side `b 0`. -/
-theorem cap_middle' (x : Fin 7 → ℝ³) (b : Fin 7) {t : ℝ} (ht : 0 < t) :
-    x 1 = x b + (1 / (1 + t)) • (x 0 - x b) + (-(1 / (1 + t))) • wpView x b t := by
-  have h : (1 + t) ≠ 0 := by positivity
-  ext i
-  simp only [wpView, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
-  field_simp
-  ring
-
 /-- **The rim of `B = K − 1` at a WP view**: the 5-cycle `p` is strictly convex and
 counterclockwise at `u`, and the vertex `x i` is strictly inside. -/
 def WPRim (x : Fin 7 → ℝ³) (u : ℝ³) (p : ZMod 5 → ℝ³) (i : Fin 7) : Prop :=
   (∀ k j, j ≠ k → j ≠ k + 1 → 0 < det3 (p (k + 1) - p k) (p j - p k) u) ∧
     ∀ k, 0 < det3 (p (k + 1) - p k) (x i - p k) u
-
-/-- **WP's depth chain** on the arc of `1 0 b`: `z_c < z_q < z_0 < z_b`. -/
-def WPChain (x : Fin 7 → ℝ³) (b c q : Fin 7) (t : ℝ) : Prop :=
-  ⟪x c, wpView x b t⟫ < ⟪x q, wpView x b t⟫ ∧ ⟪x q, wpView x b t⟫ < ⟪x 0, wpView x b t⟫ ∧
-    ⟪x 0, wpView x b t⟫ < ⟪x b, wpView x b t⟫
 
 /-- **The WP item at the arc view `t`, certified up to its depth chain**: `B`'s rim is the
 pentagon `(c, q, 0, b, 3)` (either orientation) with `i` strictly inside, `z_3` differs from the
@@ -205,94 +98,6 @@ def WPItem (x : Fin 7 → ℝ³) (b c q i : Fin 7) (t : ℝ) : Prop :=
     ⟪x 3, wpView x b t⟫ ≠ ⟪x c, wpView x b t⟫ ∧ ⟪x 3, wpView x b t⟫ ≠ ⟪x q, wpView x b t⟫ ∧
     ⟪x 3, wpView x b t⟫ ≠ ⟪x 0, wpView x b t⟫ ∧ ⟪x 3, wpView x b t⟫ ≠ ⟪x b, wpView x b t⟫ ∧
     NoHDNAt {x c, x q, x 0, x b, x 3} (wpView x b t)
-
-/-- **WP as a Rupert item (Fact 17.0 with Lemma W).**  On the arc `e_a + t e_b` (`t > 0`) of the
-cap face `1 0 b`, with the vertices `1, c, q, 0, b, 3, i` exhausting `K`: if the WP item is
-certified (`WPItem`) and WP's depth chain `z_c < z_q < z_0 < z_b` holds, `K` is Rupert. -/
-theorem isRupert_wp {x : Fin 7 → ℝ³} (T : Type24 x) {b c q i : Fin 7} (hb : b ≠ 1) (hc : c ≠ 1)
-    (hq : q ≠ 1) (hall : ∀ v : Fin 7, v = 1 ∨ v = c ∨ v = q ∨ v = 0 ∨ v = b ∨ v = 3 ∨ v = i)
-    {t : ℝ} (ht : 0 < t) (hI : WPItem x b c q i t) (hC : WPChain x b c q t) :
-    IsRupert (univ.image x) := by
-  classical
-  obtain ⟨hR, n1, n2, n3, n4, hnd⟩ := hI
-  obtain ⟨c1, c2, c3⟩ := hC
-  set u := wpView x b t with hu_def
-  have hu : u ≠ 0 := by
-    intro h0; rw [h0, inner_zero_right, inner_zero_right] at c1; exact lt_irrefl _ c1
-  have mem : ∀ v, x v ∈ univ.image x := fun v => mem_image_of_mem x (mem_univ v)
-  have hne : ∀ v, v ≠ 1 → x v ∈ (univ.image x).erase (x 1) := fun v hv =>
-    mem_erase.mpr ⟨T.inj.ne hv, mem v⟩
-  obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
-  have h01 : (0 : Fin 7) ≠ 1 := by decide
-  have h31 : (3 : Fin 7) ≠ 1 := by decide
-  have hpos : 0 < t / (1 + t) := by positivity
-  have hlt : t / (1 + t) < 1 := by rw [div_lt_one (by positivity)]; linarith
-  have hpos' : 0 < 1 / (1 + t) := by positivity
-  have hlt' : 1 / (1 + t) < 1 := by rw [div_lt_one (by positivity)]; linarith
-  have hδ : -(1 / (1 + t)) ≠ 0 := by
-    have : (0 : ℝ) < 1 / (1 + t) := by positivity
-    linarith
-  -- the other points of `B`: only `x i`
-  have hother : ∀ y ∈ (univ.image x).erase (x 1), y ≠ x c → y ≠ x q → y ≠ x 0 → y ≠ x b →
-      y ≠ x 3 → y = x i := by
-    intro y hy yc yq y0 yb y3
-    obtain ⟨hy1, hyV⟩ := mem_erase.mp hy
-    obtain ⟨v, -, rfl⟩ := mem_image.mp hyV
-    rcases hall v with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    exacts [absurd rfl hy1, absurd rfl yc, absurd rfl yq, absurd rfl y0, absurd rfl yb,
-      absurd rfl y3, rfl]
-  rcases hR with ⟨hcyc, h5⟩ | ⟨hcyc, h5⟩
-  · refine isRupert_lemmaW (univ.image x) ∅ ∅ {x c, x q, x 0, x b, x 3} (x 1) u hu (mem 1)
-      (k := 5) (by norm_num) (quint (x c) (x q) (x 0) (x b) (x 3)) ?_
-      (fun _ => notMem_empty _) hcyc ?_ ?_ hnd ?_ (fun _ h => absurd h (notMem_empty _))
-      (fun _ h => absurd h (notMem_empty _)) ?_
-    · intro k
-      rcases zmod5_cases k with rfl | rfl | rfl | rfl | rfl
-      exacts [hne c hc, hne q hq, hne 0 h01, hne b hb, hne 3 h31]
-    · intro y hy _ _ hyx k
-      rw [hother y hy (hyx 0) (hyx 1) (hyx 2) (hyx 3) (hyx 4)]
-      exact h5 k
-    · rw [quint_inner]
-      refine isCyclicUnimodal_five_inc (quint_injective c1.ne (by linarith) (by linarith)
-        (Ne.symm n1) c2.ne (by linarith) (Ne.symm n2) c3.ne (Ne.symm n3) (Ne.symm n4))
-        c1 c2 c3
-    · intro k
-      rcases zmod5_cases k with rfl | rfl | rfl | rfl | rfl <;> simp [quint_0, quint_1,
-        quint_2, quint_3, quint_4]
-    · refine Or.inr ⟨2, t / (1 + t), -(1 / (1 + t)), hpos, hlt, hδ, ?_⟩
-      rw [a2, quint_2, quint_3]
-      exact cap_middle x b ht
-  · refine isRupert_lemmaW (univ.image x) ∅ ∅ {x c, x q, x 0, x b, x 3} (x 1) u hu (mem 1)
-      (k := 5) (by norm_num) (quint (x b) (x 0) (x q) (x c) (x 3)) ?_
-      (fun _ => notMem_empty _) hcyc ?_ ?_ hnd ?_ (fun _ h => absurd h (notMem_empty _))
-      (fun _ h => absurd h (notMem_empty _)) ?_
-    · intro k
-      rcases zmod5_cases k with rfl | rfl | rfl | rfl | rfl
-      exacts [hne b hb, hne 0 h01, hne q hq, hne c hc, hne 3 h31]
-    · intro y hy _ _ hyx k
-      rw [hother y hy (hyx 3) (hyx 2) (hyx 1) (hyx 0) (hyx 4)]
-      exact h5 k
-    · rw [quint_inner]
-      refine isCyclicUnimodal_five_dec (quint_injective c3.ne' (by linarith) (by linarith)
-        (Ne.symm n4) c2.ne' (by linarith) (Ne.symm n3) c1.ne' (Ne.symm n2) (Ne.symm n1))
-        c3 c2 c1
-    · intro k
-      rcases zmod5_cases k with rfl | rfl | rfl | rfl | rfl <;> simp [quint_0, quint_1,
-        quint_2, quint_3, quint_4]
-    · refine Or.inr ⟨0, 1 / (1 + t), -(1 / (1 + t)), hpos', hlt', hδ, ?_⟩
-      rw [a0, quint_0, quint_1]
-      exact cap_middle' x b ht
-
-/-- **WP_2 as a Rupert item**: `B`'s rim `(6, 4, 0, 2, 3)` on the arc of `1 0 2`, `5` inside. -/
-theorem isRupert_wp2 {x : Fin 7 → ℝ³} (T : Type24 x) {t : ℝ} (ht : 0 < t)
-    (hI : WPItem x 2 6 4 5 t) (hC : WPChain x 2 6 4 t) : IsRupert (univ.image x) :=
-  isRupert_wp T (by decide) (by decide) (by decide) (by decide) ht hI hC
-
-/-- **WP_6 as a Rupert item** (the mirror): `B`'s rim `(2, 5, 0, 6, 3)` on the arc of `1 0 6`,
-`4` inside. -/
-theorem isRupert_wp6 {x : Fin 7 → ℝ³} (T : Type24 x) {t : ℝ} (ht : 0 < t)
-    (hI : WPItem x 6 2 5 4 t) (hC : WPChain x 6 2 5 t) : IsRupert (univ.image x) :=
-  isRupert_wp T (by decide) (by decide) (by decide) (by decide) ht hI hC
 
 /-! ### M1 with WP discharged -/
 
@@ -312,13 +117,6 @@ namespace Type24
 variable {x : Fin 7 → ℝ³} (T : Type24 x)
 include T
 
-/-- The ratio of 17.14 (a) at the view `α e_a + β e_b`: `ν = β g_b / (α g_a) = (β / α) κ`. -/
-theorem nu_eq {α β : ℝ} (hα : 0 < α) :
-    β * ⟪x 2 - x 1, x 2 - x 1⟫ / (α * ⟪x 0 - x 1, x 0 - x 1⟫) =
-      β / α * (⟪x 2 - x 1, x 2 - x 1⟫ / ⟪x 0 - x 1, x 0 - x 1⟫) := by
-  have ga := T.ga_pos
-  field_simp
-
 end Type24
 
 /-! ### Radii: 17.1, 17.1′ and WP's radius (17.11) -/
@@ -327,12 +125,6 @@ namespace Type24
 
 variable {x : Fin 7 → ℝ³} (T : Type24 x)
 include T
-
-theorem diff_frame (v w : Fin 7) : x v - x w =
-    (oblX0 x v - oblX0 x w) • (x 0 - x 1) + (oblX2 x v - oblX2 x w) • (x 2 - x 1) +
-      (oblX6 x v - oblX6 x w) • (x 6 - x 1) := by
-  conv_lhs => rw [T.rep v, T.rep w]
-  module
 
 end Type24
 

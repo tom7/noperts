@@ -95,41 +95,6 @@ variable (F : Frame)
 
 /-! ### L1: `x*` is strictly beneath `P`, `Q`, `R` -/
 
-theorem dQ_pos : 0 < F.dQ := by
-  by_contra h
-  push Not at h
-  have h0 := F.hQ0
-  rw [F.hQ3] at h0
-  nlinarith [mul_lt_mul_of_pos_left F.hQ5 F.hg0,
-    mul_nonneg (sub_nonneg.2 F.hT0.le) (neg_nonneg.2 h)]
-
-theorem dP_pos : 0 < F.dP := by
-  by_contra h
-  push Not at h
-  have h0 := F.hP1
-  rw [F.hP4] at h0
-  nlinarith [mul_lt_mul_of_pos_left F.hP5 F.hg1,
-    mul_nonneg (sub_nonneg.2 F.hT1.le) (neg_nonneg.2 h)]
-
-theorem dR_pos : 0 < F.dR := by
-  by_contra h
-  push Not at h
-  have h0 := F.hR0
-  rw [F.hR5] at h0
-  nlinarith [mul_lt_mul_of_pos_left F.hR3 F.ha0,
-    mul_nonneg (sub_nonneg.2 F.hT0.le) (neg_nonneg.2 h)]
-
-/-- The facing covector of `P`: `nu_P = d_P ((1 - b2)/a2, 1, (1 - b1)/g1)`. -/
-theorem nP_eq : F.nP = ![F.dP * ((1 - F.b2) / F.a2), F.dP, F.dP * ((1 - F.b1) / F.g1)] := by
-  have e2 := F.hP2
-  have e1 := F.hP1
-  rw [F.hP4] at e2 e1
-  have h0 : F.nP 0 = F.dP * ((1 - F.b2) / F.a2) := by
-    field_simp [F.ha2.ne']; linarith
-  have h2 : F.nP 2 = F.dP * ((1 - F.b1) / F.g1) := by
-    field_simp [F.hg1.ne']; linarith
-  ext i; fin_cases i <;> simp [F.hP4, h0, h2]
-
 /-! ### L2: the facet table -/
 
 /-- The seven vertices in frame coordinates: `0, 1, 2` (cap), `3, 4, 5` (frame, `= e_a`), `6 = x*`. -/
@@ -137,35 +102,14 @@ def pt : Fin 7 → Fin 3 → ℝ :=
   ![![F.a0, 0, F.g0], ![0, F.b1, F.g1], ![F.a2, F.b2, 0], ![1, 0, 0], ![0, 1, 0], ![0, 0, 1],
     ![0, 0, 0]]
 
-/-- The six facets of `conv (insert x* O)` meeting `Z`, as outward covectors: `0 = P, 1 = Q, 2 = R`,
-`3, 4, 5 = X_3, X_4, X_5` (covector `-e_a`, constant `0`). -/
-def nu : Fin 6 → Fin 3 → ℝ := ![F.nP, F.nQ, F.nR, ![-1, 0, 0], ![0, -1, 0], ![0, 0, -1]]
-
-/-- The constants `d_F` of the six facets. -/
-def dd : Fin 6 → ℝ := ![F.dP, F.dQ, F.dR, 0, 0, 0]
-
 /-- The set of frame coordinates of the vertices of `insert x* O`. -/
 noncomputable def Y : Finset (Fin 3 → ℝ) := by classical exact Finset.univ.image F.pt
 
 end Frame
 
-/-- Vertices of each facet: `P = 124`, `Q = 0123`, `R = 015`, `X_3 = 1456`, `X_4 = 0356`, `X_5 = 2346`. -/
-def incL : Fin 6 → List (Fin 7) :=
-  ![[1, 2, 4], [0, 1, 2, 3], [0, 1, 5], [1, 4, 5, 6], [0, 3, 5, 6], [2, 3, 4, 6]]
-
-/-- Facet `f` contains vertex `j`. -/
-def inc (f : Fin 6) (j : Fin 7) : Bool := decide (j ∈ incL f)
-
 namespace Frame
 
 variable (F : Frame)
-
-theorem facet_lt (f : Fin 6) (j : Fin 7) (h : inc f j = false) : F.nu f ⬝ᵥ F.pt j < F.dd f := by
-  have := F.dP_pos; have := F.dQ_pos; have := F.dR_pos
-  fin_cases f <;> fin_cases j <;>
-    simp [inc, incL, nu, pt, dd, dotProduct, Fin.sum_univ_three] at h ⊢ <;>
-    linarith [F.hQ4, F.hQ5, F.hP0, F.hP3, F.hP5, F.hR2, F.hR3, F.hR4, F.ha0, F.hg0, F.hb1, F.hg1,
-      F.ha2, F.hb2]
 
 end Frame
 

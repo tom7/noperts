@@ -30,10 +30,6 @@ open scoped RealInnerProductSpace Topology
 namespace Shape18
 variable (S : Shape18)
 
-/-- The slide direction `m1- - m1+` of `F1`'s circle, in frame coordinates (`y = 0`).  The sign
-is irrelevant for `NoPersistHDN` (it only uses `⟪·, e⟫ = 0`). -/
-def eF1 : C3 := ⟨S.tm - S.tp, 0, -S.hm - S.hp⟩
-
 end Shape18
 
 namespace Frame18
@@ -83,26 +79,9 @@ theorem mid_slide_gen (px pz qx qz mx mz ux uz ex ez : ℝ)
 namespace Shape18
 variable (S : Shape18)
 
-/-- `m2+ = sp xb + (1 - sp) m1+ - uV` (it lies in the plane of the face `014`, edge-on at `uV`). -/
-theorem Dc_m2p (a P : C3) :
-    Dc a ((⟨0, S.sp, S.kp⟩ : C3).sub P) S.uV =
-      S.sp * Dc a ((⟨0, 1, 0⟩ : C3).sub P) S.uV +
-        (1 - S.sp) * Dc a ((⟨S.tp, 0, S.hp⟩ : C3).sub P) S.uV := by
-  simp only [Dc, C3.sub, uV]; ring
-
 theorem Dc_self (a w : C3) : Dc a a w = 0 := by simp only [Dc]; ring
 theorem Dc_zero_right (a w : C3) (P : C3) : Dc a (P.sub P) w = 0 := by
   simp only [Dc, C3.sub]; ring
-
-/-- The tangent test of `m2+` along the slide: it is exactly `η (Vp + k+ t+)`. -/
-theorem tang_slide (η : ℝ) :
-    PS 1 (C3.slide S.uV S.eF1 η) ((⟨S.tp, 0, S.hp⟩ : C3).sub ⟨0, 1, 0⟩)
-        ((⟨0, S.sp, S.kp⟩ : C3).sub ⟨0, 1, 0⟩) ↔ 0 < η * (S.Vp + S.kp * S.tp) := by
-  have : Dc ((⟨S.tp, 0, S.hp⟩ : C3).sub ⟨0, 1, 0⟩) ((⟨0, S.sp, S.kp⟩ : C3).sub ⟨0, 1, 0⟩)
-      (C3.slide S.uV S.eF1 η) = η * (S.Vp + S.kp * S.tp) := by
-    simp only [Dc, C3.sub, C3.slide, uV, eF1, Vp]; ring
-  unfold PS
-  rw [this, one_mul]
 
 end Shape18
 

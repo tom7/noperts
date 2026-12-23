@@ -31,19 +31,6 @@ namespace Minimality.H29.CertTree
 def modeRows {m : ℕ} [NeZero m] (c : ZMod m → Fin 7) (v : Fin 3 → ℝ) (B : ZMod m) (b' c' d' : ℕ) : List Row :=
   [((c (B + b'), c B), v), ((c (B + b'), c (B + c')), v), ((c (B + d'), c B), v), ((c (B + d'), c (B + c')), v)]
 
-/-- **Certificate trees.**  `Cert … E`: the rows `E` cannot hold together for a Nopert of this shape. -/
-inductive Cert (a b h c e k s t : ℝ) : List Row → Prop
-  | leaf {E : List Row} (R : RimCertE a b h c e k s t E.get) : Cert a b h c e k s t E
-  | exch {E : List Row} (ha : h < a) (hM : b * k + h * e < a * e + b * c)
-      (hA : Cert a b h c e k s t (((5, 6), v34) :: ((5, 0), v34) :: E))
-      (hB : Cert a b h c e k s t (((6, 5), v34) :: ((0, 2), v34) :: E)) : Cert a b h c e k s t E
-  | rim {E : List Row} {m : ℕ} [NeZero m] (hm : 4 ≤ m) (cyc : ZMod m → Fin 7) (hc : Function.Injective cyc)
-      (U D : Finset (Fin 9)) (hcyc : S0xCycUD s0x_S29 cyc U D) (v I : Fin 3 → ℝ)
-      (hU : ∀ i ∈ U, 0 ≤ ffp a b h c e k s t (v 0) (v 1) (v 2) i ∧ 0 < ffp a b h c e k s t (I 0) (I 1) (I 2) i)
-      (hD : ∀ i ∈ D, ffp a b h c e k s t (v 0) (v 1) (v 2) i ≤ 0 ∧ ffp a b h c e k s t (I 0) (I 1) (I 2) i < 0)
-      (hmode : ∀ (B : ZMod m) (b' c' d' : ℕ), 0 < b' → b' < c' → c' < d' → d' < m →
-        Cert a b h c e k s t (modeRows cyc v B b' c' d' ++ E)) : Cert a b h c e k s t E
-
 variable {x : Fin 7 → ℝ³}
 
 /-- The row `z_i ≤ z_j` at its view. -/

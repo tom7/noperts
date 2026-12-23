@@ -708,12 +708,6 @@ def edgeSet21 : Finset (Finset (Fin 7)) :=
   {{0, 1}, {0, 4}, {1, 4}, {0, 5}, {1, 5}, {2, 6}, {0, 6}, {2, 5}, {4, 6}, {1, 3}, {3, 4}, {3, 5},
     {2, 3}}
 
-/-- **The views used by the certificates of the cover**: the segments along the thirteen edges and
-the eight vertex crossings.  The non-edge segments `02, 03, 12, 16, 24, 36, 45, 56` are not used. -/
-def UsedV21 : (Fin 7 × Fin 7) ⊕ Fin 8 → Prop
-  | .inl (i, j) => ({i, j} : Finset (Fin 7)) ∈ edgeSet21
-  | .inr _ => True
-
 /-- `u` is a nonzero multiple of a named view satisfying `P`. -/
 def NamedP21 (P : (Fin 7 × Fin 7) ⊕ Fin 8 → Prop) (x : Fin 7 → ℝ³) (u : ℝ³) : Prop :=
   ∃ v : (Fin 7 × Fin 7) ⊕ Fin 8, P v ∧ ∃ c : ℝ, c ≠ 0 ∧ u = c • view21 x v
@@ -733,11 +727,6 @@ theorem edge21_labels {x : Fin 7 → ℝ³} (hx : Function.Injective x) {i j : F
 /-- A rim certificate (3, 4 or 5 corners) at a named view satisfying `P`. -/
 def CertP21 (P : (Fin 7 × Fin 7) ⊕ Fin 8 → Prop) (x : Fin 7 → ℝ³) : Prop :=
   ∃ u, NamedP21 P x u ∧ RimCert (univ.image x) u
-
-/-- **A type-21 certificate**: a rim certificate (3, 4 or 5 corners) at a named view.  The tier
-cover ends in one; with no horizontal double normal at its view it
-makes the shape Rupert, and it passes to limits (`isRupert_of_tendsto_rimCert`). -/
-abbrev Cert21 (x : Fin 7 → ℝ³) : Prop := CertP21 UsedV21 x
 
 /-- A labelled certificate at a named view, with 3, 4 or 5 corners. -/
 def CertL21 (y : Fin 7 → ℝ³) (v : (Fin 7 × Fin 7) ⊕ Fin 8) (ε : Bool) :
@@ -1040,12 +1029,6 @@ theorem test21_of_perp {o E₁ E₂ E₃ : ℝ³} {θ : Fin 7 → ℝ} (hD : det
     ∃ c : ℝ, c ≠ 0 ∧ u = c • vtxView21 (nfShape21 o E₁ E₂ E₃ θ) (tests21 e).2.2.2 := by
   obtain ⟨⟨c, hc, rfl⟩, hdet⟩ := vtxView21_of_perp _ _ hu h₁ h₂ (nfShape21_test hD hg e)
   exact ⟨hdet, c, hc, rfl⟩
-
-theorem NoTieAt.smul {V : Finset ℝ³} {u : ℝ³} (h : NoTieAt V u) {c : ℝ} (hc : c ≠ 0) :
-    NoTieAt V (c • u) := by
-  intro s hs t ht hst e
-  simp only [real_inner_smul_right] at e
-  exact h s hs t ht hst (mul_left_cancel₀ hc e)
 
 /-- The facet functions of a normal-form shape vanish on their facets. -/
 theorem detAff_nfShape21 (κ : ℝ) (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (P Q R i : Fin 7) :

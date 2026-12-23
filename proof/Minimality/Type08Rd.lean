@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type08Slide
+public import Minimality.QuadFacets
+public import Minimality.SlideDS
+public import Minimality.Type08T4
 
 @[expose] public section
 
@@ -244,7 +246,6 @@ theorem rdHidden_of_sign {V : Finset ℝ³} {w x a b c : ℝ³} {ρ : ℝ} (ha :
   · exact ⟨a, ha, b, hb, c, hc, pos_of_mul_pos_right h0 hρ.le, pos_of_mul_pos_right h1 hρ.le,
       pos_of_mul_pos_right h2 hρ.le, pos_of_mul_pos_right h3 hρ.le⟩
 
-
 /-- `x` is hidden at first order along the tilt `T + κ U` (`κ → 0⁺`): inside a triangle of
 points of `V` at every small tilt, from tests that are strict at `T` or vanish there with a
 positive derivative along `U` (either orientation `ρ`). -/
@@ -464,7 +465,6 @@ theorem isRupert_rd_std (V M : Finset ℝ³) {sm tm sf tf s1 t1 s2 t2 h : ℝ}
   exact isRupert_rdG_std V M hv hm hf hgf hgv hh hsm hmf h12 htm ht1 htf ht2 hρ W1 W2 W3 W4 W5
     W6 W7 W8 W9 hM fun x hx hxM => by have := hrest x hx hxM; tauto
 
-
 /-- An orthonormal frame `S, T, N` (any orientation). -/
 def IsFrame (S T N : ℝ³) : Prop :=
   ⟪S, S⟫ = 1 ∧ ⟪T, T⟫ = 1 ∧ ⟪N, N⟫ = 1 ∧ ⟪S, T⟫ = 0 ∧ ⟪S, N⟫ = 0 ∧ ⟪T, N⟫ = 0
@@ -665,150 +665,6 @@ theorem isRupert_of_rdRim (V M : Finset ℝ³) {v m f gf gv e : ℝ³} (hR : RdR
     · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
     · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
     · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (h.smul (inv_pos.mpr hn))))))
-
-/-- At a quad edge `x → y` of an octahedron (`x'` hidden in the quadrilateral `y p y' p'`
-at the view along `y − x`), `x'` lies strictly inside one of the triangles `y p y'`,
-`y y' p'` (off the diagonal `y y'`), `p y' p'`, `p p' y` (off the diagonal `p p'`), or, at
-the crossing of the diagonals, `m y' p'` for a point `m` over the open side `(y, p)`. -/
-theorem rdHidden_quad_edge {x x' y y' p p' m : ℝ³} (F : OctFacets x x' y y' p p')
-    (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hq₂ : F.a'b'c'.f x < F.a'b'c'.f y) {V : Finset ℝ³}
-    (hy : y ∈ V) (hy' : y' ∈ V) (hp : p ∈ V) (hp' : p' ∈ V) (hm : m ∈ V)
-    (hmid : ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ m = y + s • (p - y) + δ • (y - x)) :
-    RdHidden V (y - x) x' := by
-  obtain ⟨E1, E2, E3, E4⟩ := quad_edge_tests_or F hq₁ hq₂
-  set ρ := det3 (p - y) (p' - y) (y - x)
-  have hnd := F.nodup
-  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
-    not_or, List.nodup_nil, and_true] at hnd
-  obtain ⟨⟨hxx', hxy, hxy', hxp, hxp'⟩, ⟨hx'y, hx'y', hx'p, hx'p'⟩, ⟨hyy', hyp, hyp'⟩,
-    ⟨hy'p, hy'p'⟩, hpp', -⟩ := hnd
-  have mx' : x' ∈ ({x, x', y, y', p, p'} : Finset ℝ³) := by simp
-  have my : y ∈ ({x, x', y, y', p, p'} : Finset ℝ³) := by simp
-  have my' : y' ∈ ({x, x', y, y', p, p'} : Finset ℝ³) := by simp
-  have mp : p ∈ ({x, x', y, y', p, p'} : Finset ℝ³) := by simp
-  have mp' : p' ∈ ({x, x', y, y', p, p'} : Finset ℝ³) := by simp
-  have e1x := E1 x' mx' hx'y hx'p (Ne.symm hxx')
-  have e2x := E2 x' mx' hx'p hx'y'
-  have e3x := E3 x' mx' hx'y' hx'p'
-  have e4x := E4 x' mx' hx'p' hx'y (Ne.symm hxx')
-  have e1y' := E1 y' my' (Ne.symm hyy') hy'p (Ne.symm hxy')
-  have e2p' := E2 p' mp' (Ne.symm hpp') (Ne.symm hy'p')
-  have e3y := E3 y my hyy' hyp'
-  have e4p := E4 p mp hpp' (Ne.symm hyp) (Ne.symm hxp)
-  have r1 : ∀ a b c : ℝ³, det3 (b - a) (c - a) (y - x) = det3 (c - b) (a - b) (y - x) := by
-    intro a b c; simp only [det3_expand, PiLp.sub_apply]; ring
-  have r2 : ∀ a b c : ℝ³, det3 (a - b) (c - b) (y - x) = -det3 (b - a) (c - a) (y - x) := by
-    intro a b c; simp only [det3_expand, PiLp.sub_apply]; ring
-  by_cases hD1 : det3 (y' - y) (x' - y) (y - x) = 0
-  · by_cases hD2 : det3 (p' - p) (x' - p) (y - x) = 0
-    · -- the crossing of the diagonals: strictly inside `m y' p'`
-      obtain ⟨s, δ, hs0, hs1, rfl⟩ := hmid
-      have hs1' : 0 < 1 - s := by linarith
-      have g0 : det3 (y' - (y + s • (p - y) + δ • (y - x))) (p' - (y + s • (p - y) + δ • (y - x)))
-          (y - x) = (1 - s) * det3 (p' - y') (y - y') (y - x) +
-            s * det3 (y' - p) (p' - p) (y - x) := by
-        simp only [det3_expand, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
-        ring
-      have g1 : det3 (y' - (y + s • (p - y) + δ • (y - x))) (x' - (y + s • (p - y) + δ • (y - x)))
-          (y - x) = (1 - s) * det3 (y' - y) (x' - y) (y - x) +
-            s * det3 (y' - p) (x' - p) (y - x) := by
-        simp only [det3_expand, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
-        ring
-      have g3 : det3 (y + s • (p - y) + δ • (y - x) - p') (x' - p') (y - x) =
-          (1 - s) * det3 (y - p') (x' - p') (y - x) - s * det3 (p' - p) (x' - p) (y - x) := by
-        simp only [det3_expand, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
-        ring
-      refine rdHidden_of_sign (ρ := ρ) hm hy' hp' ?_ ?_ e3x ?_
-      · rw [g0, mul_add, mul_left_comm, mul_left_comm ρ s]
-        exact add_pos (mul_pos hs1' e3y) (mul_pos hs0 e2p')
-      · rw [g1, hD1, mul_zero, zero_add, mul_left_comm]; exact mul_pos hs0 e2x
-      · rw [g3, hD2, mul_zero, sub_zero, mul_left_comm]; exact mul_pos hs1' e4x
-    · rcases lt_or_gt_of_ne (mul_ne_zero (quad_orient_ne F) hD2) with hs | hs
-      · -- strictly inside `p y' p'`
-        refine rdHidden_of_sign hp hy' hp' e2p' e2x e3x ?_
-        rw [r2 p p' x']; linarith
-      · -- strictly inside `p p' y`
-        refine rdHidden_of_sign hp hp' hy ?_ hs e4x e1x
-        rw [r1 p p' y]; exact e4p
-  · rcases lt_or_gt_of_ne (mul_ne_zero (quad_orient_ne F) hD1) with hs | hs
-    · -- strictly inside `y p y'`
-      refine rdHidden_of_sign hy hp hy' e1y' e1x e2x ?_
-      rw [r2 y y' x']; linarith
-    · -- strictly inside `y y' p'`
-      refine rdHidden_of_sign hy hy' hp' ?_ hs e3x e4x
-      rw [r1 y y' p']; exact e3y
-
-/-- **Theorem R for `K_y` (N2–`K_c`).**  At a quad edge `x → y` of an octahedron (`x'`
-hidden) with one more point `m` over the chord from `y` to `p` (case N2 of Theorem 10.1,
-with `x, x', y, y', p, p', m = a', a, c, c', b, b', 2`): if the five-corner rim
-`y m p y' p'` of Lemma H satisfies the `R_d` conditions at the view along `y − x`
-(`RdRim`), the seven points are Rupert (along the circle of the face `x y p'`, whose
-middle is `x`). -/
-theorem isRupert_quad_edge_middle_rd {x x' y y' p p' m : ℝ³} (F : OctFacets x x' y y' p p')
-    (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hq₂ : F.a'b'c'.f x < F.a'b'c'.f y)
-    (hmid : ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ m = y + s • (p - y) + δ • (y - x))
-    (hR : RdRim y m p y' p' (y - x)) :
-    IsRupert (insert m {x, x', y, y', p, p'}) := by
-  classical
-  have hnd := F.nodup
-  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
-    not_or, List.nodup_nil, and_true] at hnd
-  obtain ⟨⟨-, hxy, -⟩, -⟩ := hnd
-  have hV : ∀ z, z ∈ ({x, x', y, y', p, p'} : Finset ℝ³) → z ∈ insert m {x, x', y, y', p, p'} :=
-    fun z hz => mem_insert_of_mem hz
-  refine isRupert_of_rdRim _ {x} hR (sub_ne_zero.mpr (Ne.symm hxy)) (hV y (by simp))
-    (mem_insert_self _ _) (hV p (by simp)) (hV y' (by simp)) (hV p' (by simp)) ?_ ?_
-  · intro z hz
-    rw [mem_singleton.mp hz]
-    exact ⟨0, -1, by module, by norm_num, Or.inr ⟨rfl, by norm_num⟩⟩
-  · intro z hz hzM
-    simp only [mem_insert, mem_singleton] at hz hzM
-    rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · exact Or.inr (Or.inl rfl)
-    · exact absurd rfl hzM
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-        (rdHidden_quad_edge F hq₁ hq₂ (hV y (by simp)) (hV y' (by simp)) (hV p (by simp))
-          (hV p' (by simp)) (mem_insert_self _ _) hmid)))))
-    · exact Or.inl rfl
-    · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
-    · exact Or.inr (Or.inr (Or.inl rfl))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
-
-/-- **Theorem R for `K_b` (T4).**  In the frame `d; a, c, b` with
-`c' = d + α₁ (a − d) + β₁ (b − d)` (`α₁ > 1`: the far end of `Q_ab` along `d b` is `c'`;
-`β₁ > 0`): if the five-corner rim `b a' c b' c'` of Lemma H satisfies the `R_d` conditions
-at the view along `b − d` (`RdRim`), `K` is Rupert (along the circle of `Q_ab`, whose
-middles `d` and `a` lie over its side `[c', b]`). -/
-theorem isRupert_t4b_rd {a a' b b' c c' d : ℝ³} {α₁ β₁ : ℝ}
-    (hc' : c' = d + α₁ • (a - d) + β₁ • (b - d)) (hα₁ : 1 < α₁) (hβ₁ : 0 < β₁) (hbd : b ≠ d)
-    (hR : RdRim b a' c b' c' (b - d)) :
-    IsRupert (insert d ({a, a', b, b', c, c'} : Finset ℝ³)) := by
-  classical
-  have hα₁0 : α₁ ≠ 0 := by positivity
-  refine isRupert_of_rdRim _ {d, a} hR (sub_ne_zero.mpr hbd) (by simp) (by simp) (by simp)
-    (by simp) (by simp) ?_ ?_
-  · intro z hz
-    simp only [mem_insert, mem_singleton] at hz
-    rcases hz with rfl | rfl
-    · exact ⟨0, -1, by module, by norm_num, Or.inr ⟨rfl, by norm_num⟩⟩
-    · refine ⟨1 / α₁, (1 - β₁ - α₁) / α₁, ?_, ?_, Or.inl ⟨by positivity, ?_⟩⟩
-      · rw [hc']
-        ext i
-        simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
-        field_simp
-        ring
-      · exact div_ne_zero (by linarith) hα₁0
-      · rw [div_lt_one (by linarith)]; exact hα₁
-  · intro z hz hzM
-    simp only [mem_insert, mem_singleton, not_or] at hz hzM
-    rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · exact absurd rfl hzM.1
-    · exact absurd rfl hzM.2
-    · exact Or.inr (Or.inl rfl)
-    · exact Or.inl rfl
-    · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
-    · exact Or.inr (Or.inr (Or.inl rfl))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
 
 end Minimality
 

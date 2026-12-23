@@ -21,8 +21,6 @@ namespace Minimality.H08.SAT
 
 /-- Cyclic rotation of the three arguments of `det3`. -/
 theorem det3_cyc (a b c : ℝ³) : det3 a b c = det3 b c a := by simp only [det3_expand]; ring
-/-- Swapping the first two arguments of `det3` negates it. -/
-theorem det3_swap (a b c : ℝ³) : det3 a b c = - det3 b a c := by simp only [det3_expand]; ring
 /-- Swapping the last two arguments of `det3` negates it. -/
 theorem det3_swap2 (a b c : ℝ³) : det3 a b c = - det3 a c b := by simp only [det3_expand]; ring
 

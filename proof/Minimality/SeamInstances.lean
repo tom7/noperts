@@ -2,7 +2,6 @@ module
 
 public import MathlibSubset
 public import Minimality.EdgeTieBridge
-public import Minimality.Farkas3D
 public import Minimality.Generic.PV.PVReal
 public import Minimality.ResidueRows
 public import Minimality.Type24OffOB1K0G1Face7
@@ -38,13 +37,6 @@ theorem face_down_of_mem {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n �
 noncomputable def xe : Fin 7 → ℝ³ :=
   ![!₂[1, 0, 0], !₂[0, 0, 0], !₂[0, 1, 0], !₂[101/100, 38/25, 17/10], !₂[7/8, 1/4, 3/2],
     !₂[17/16, 9/16, 1/16], !₂[0, 0, 1]]
-
-noncomputable def Ne : Fin 9 → ℝ³ :=
-  ![!₂[0, 0, -1], !₂[0, -1, 0], !₂[1, 1, -10], !₂[106, -13, 11], !₂[2, -11, 2], !₂[-1, 0, 0],
-    !₂[1242, 2789, -1591], !₂[-222, 101, 101], !₂[-234, -43, 431]]
-
-theorem inner3 (a b : ℝ³) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b 2 := by
-  simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]; ring
 
 /-- The determinant-literal form of the facings (`facing_up_of_det`) holds on the example too (facet A at
 view 34, facet F at view 53). -/

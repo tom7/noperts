@@ -85,12 +85,6 @@ theorem vol3_mul_inner (N1 N2 N3 e1 e2 e3 : ℝ³) :
 
 /-! ### The side crossings in a frame (Lemma 15.5, Theorem 15.7) -/
 
-/-- The view of the side crossing at the axis vertex `pc` between the side faces
-`G_ac` (coefficient `ω_ac`) and `G_bc` (`ω_bc`): oblique direction
-`(1 + ω_ac, 1 + ω_bc, ω_ac ω_bc − 1)` in the frame `o; pa, pb, pc`. -/
-def sideView (o pa pb pc : ℝ³) (wac wbc : ℝ) : ℝ³ :=
-  (1 + wac) • (pa - o) + (1 + wbc) • (pb - o) + (wac * wbc - 1) • (pc - o)
-
 /-! ### Type 24 -/
 
 /-- A face of `x` from a set of labels (`Face16`): two labels on different sides of it give
@@ -359,18 +353,6 @@ theorem lt025 {v : Fin 7} (hv : v ∉ ({0, 2, 5} : Finset (Fin 7))) :
   have h := T.t025.neg v hv
   nlinarith
 
-/-- The oblique coordinates in the frame `x 1; x 0, x 6, x 2`. -/
-theorem rep062 (v : Fin 7) : x v = x 1 + oblX0 x v • (x 0 - x 1) + oblX6 x v • (x 6 - x 1) +
-    oblX2 x v • (x 2 - x 1) := by
-  conv_lhs => rw [T.rep v]
-  abel
-
-/-- The oblique coordinates in the frame `x 1; x 2, x 6, x 0`. -/
-theorem rep260 (v : Fin 7) : x v = x 1 + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) +
-    oblX0 x v • (x 0 - x 1) := by
-  conv_lhs => rw [T.rep v]
-  abel
-
 end Type24
 
 theorem fin7_cases (i : Fin 7) :
@@ -378,18 +360,6 @@ theorem fin7_cases (i : Fin 7) :
   fin_cases i <;> simp
 
 /-! ### Theorem 15.7, case B: the three side crossings -/
-
-/-- The view of `S_6 = 046/236`: oblique `(1 + ω4, 1 + ω3, ω3 ω4 − 1)`. -/
-noncomputable def view6 (x : Fin 7 → ℝ³) : ℝ³ :=
-  sideView (x 1) (x 0) (x 2) (x 6) (omega4 x) (omega3 x)
-
-/-- The view of `S_2 = 025/236`: oblique `(1 + ω5, ω3 ω5 − 1, 1 + ω3)`. -/
-noncomputable def view2 (x : Fin 7 → ℝ³) : ℝ³ :=
-  sideView (x 1) (x 0) (x 6) (x 2) (omega5 x) (omega3 x)
-
-/-- The view of `S_0 = 025/046`: oblique `(ω4 ω5 − 1, 1 + ω5, 1 + ω4)`. -/
-noncomputable def view0 (x : Fin 7 → ℝ³) : ℝ³ :=
-  sideView (x 1) (x 2) (x 6) (x 0) (omega5 x) (omega4 x)
 
 /-- Generic oblique-view frame lemma (the window frame's `key`, factored for any view coefficients
 `da, db, dc` with `0 < da + db + dc`). -/

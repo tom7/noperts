@@ -44,20 +44,4 @@ theorem lexLt3_of_lexKey_lt {y z w d1 d2 : ℝ³} (h : lexKey y w d1 d2 < lexKey
 
 /-! ### Multi-rim tie-tolerant SVC check and theorem -/
 
-/-- Order exclusion for `SVC` (forced pairs and signed dependencies). -/
-def exclOK_svc {p : ℕ} (forced : List (Fin p × Fin p)) (deps : List (Fin p → SignType))
-    (L : List (Fin p)) : Bool :=
-  forced.any (fun ij => Nat.blt (rk L ij.1) (rk L ij.2)) ||
-    deps.any (fun s => sepR s L || sepR (fun i => -s i) L)
-
-def fact : ℕ → ℕ
-  | 0 => 1
-  | n + 1 => (n + 1) * fact n
-
-def lehmerAux {p : ℕ} : List (Fin p) → ℕ
-  | [] => 0
-  | x :: xs =>
-    let cnt := xs.foldl (fun acc y => if y < x then acc + 1 else acc) 0
-    cnt * fact xs.length + lehmerAux xs
-
 end Minimality.SVC

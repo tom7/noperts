@@ -17,12 +17,6 @@ open scoped Topology Matrix
 open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows Minimality.TailRowsEG
   Minimality.WedgeClosure Minimality.PStarPivot Minimality.TailLamPos
 
-private lemma det3_add_smul (a b u v : Fin 3 → ℝ) (ε : ℝ) :
-    (Matrix.of ![a, b, u + ε • v]).det =
-      (Matrix.of ![a, b, u]).det + ε * (Matrix.of ![a, b, v]).det := by
-  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
-
 /-- Lam = 0 case: closure of the cell cone of `rho1` via the wedge lemma. -/
 lemma rho1_closure_lam0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hw : 0 < Y 3 1 + Y 3 2 - 1) (hq1 : 1 < Y 3 1)

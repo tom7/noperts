@@ -35,14 +35,6 @@ open Finset Filter
 
 /-! ### Tools -/
 
-theorem EdgeMiddle.swap {u v w A B : ℝ³} {h : ℝ} {m : ℝ³} (H : EdgeMiddle u v w A B h m) :
-    EdgeMiddle u v w B A h m := by
-  obtain ⟨c, s, δ, hc, hs0, hs1, hδ, hm⟩ := H
-  refine ⟨c, 1 - s, δ, hc, by linarith, by linarith, hδ, ?_⟩
-  rcases hm with hm | hm
-  · right; rw [hm]; module
-  · left; rw [hm]; module
-
 /-- The barycentric identity for the affine function `det3 (D − P) (· − P) u` on the
 screen (the view along `u`). -/
 theorem det3_bary (A B C X D P u : ℝ³) :
