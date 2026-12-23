@@ -178,101 +178,7 @@ public import Minimality.LeafBP11d
 public import Minimality.LeafBLe
 public import Minimality.LeafBGt
 public import Minimality.LeafBFinal
-public import Minimality.Type29StageGCells
-public import Minimality.Type29ArcView
-public import Minimality.Type29SlabT1
-public import Minimality.Type29ResidueT1
-public import Minimality.Type29StageGOpen
-public import Minimality.Type29EdgeTies
-public import Minimality.Type29SlabH0
-public import Minimality.Type29SlabH2
-public import Minimality.Type29SlabAH
-public import Minimality.Type29EdgeStrata
-public import Minimality.Type29StageGTies
-public import Minimality.Type29SlabTlt
-public import Minimality.Type29QuadViews
-public import Minimality.Type29Arc6
-public import Minimality.Type29Arc6Rows
-public import Minimality.Type29SlideRegion
-public import Minimality.Type29Extent
-public import Minimality.Type29RimCert
-public import Minimality.Type29RimCert12
-public import Minimality.Type29CertTree
-public import Minimality.Type29Edge34C
-public import Minimality.Type29Triangle
-public import Minimality.Type29RimW
-public import Minimality.Type29RimV
-public import Minimality.Type29RimX
-public import Minimality.Type29PRows
-public import Minimality.Type29RimE
-public import Minimality.Type29RimF
-public import Minimality.Type29RimG
-public import Minimality.Type29Angle34
-public import Minimality.Type29RimH
-public import Minimality.Type29Edge36
-public import Minimality.Type29Edge56
-public import Minimality.Type29Plane356
-public import Minimality.Type29Planes
-public import Minimality.Type29Rim0235
-public import Minimality.Type29Rim0143
-public import Minimality.Type29Two356
-public import Minimality.Type29Rim03415
-public import Minimality.Type29Rim03415B
-public import Minimality.Type29Edge23
-public import Minimality.Type29Chamber
-public import Minimality.Type29ChamberMH
-public import Minimality.Type29ChamberHA
-public import Minimality.Type29TieS1
-public import Minimality.Type29ChamberGA
-public import Minimality.Type29Transport
-public import Minimality.Type29ChamberB
-public import Minimality.Type29ChamberJ
-public import Minimality.Type29TieS1b
-public import Minimality.Type29Far
-public import Minimality.Type29FarRegion
-public import Minimality.Type29MoveRegion
-public import Minimality.Type29PlanarRegion
-public import Minimality.Type29TieKC
-public import Minimality.Type29WallOrd
-public import Minimality.Type29TieS1c
-public import Minimality.Type29WallM
-public import Minimality.Type29WallH4
-public import Minimality.Type29WallU
-public import Minimality.Type29WallFar
-public import Minimality.Type29WallCK
-public import Minimality.Type29TieHK
-public import Minimality.Type29WallK2
-public import Minimality.Type29PlanarEC
-public import Minimality.Type29SlideReduce
-public import Minimality.Type29PlanarS
-public import Minimality.Type29WallE01
-public import Minimality.Type29TieD1
-public import Minimality.Type29OrdStrict
-public import Minimality.Type29Tie356
-public import Minimality.Type29Consolidate
-public import Minimality.Type29WallH4U
-public import Minimality.Type29MoveTie
-public import Minimality.Type29WallM1
-public import Minimality.Type29WallM1K
-public import Minimality.Type29WallQ58
-public import Minimality.Type29WallQ59
-public import Minimality.Type29WallQ60
-public import Minimality.Type29WallQ61
-public import Minimality.Type29WallQ62
-public import Minimality.Type29WallQ63
-public import Minimality.Type29WallQ64
-public import Minimality.Type29WallQ65
-public import Minimality.Type29WallQ66
-public import Minimality.Type29WallQ67
-public import Minimality.Type29WallQ68
-public import Minimality.Type29WallQ69
-public import Minimality.Type29WallQ70
-public import Minimality.Type29WallQ71
-public import Minimality.Type29WallQ72
-public import Minimality.Type29WallQ73
-public import Minimality.Type29WallQ74
-public import Minimality.Type29WallQ75
-public import Minimality.Type29Final
+public import Minimality.Type29.Main
 public import Minimality.Type21SilD
 public import Minimality.SilS0XB
 public import Minimality.Type24CornerOpen
@@ -426,6 +332,7 @@ modules (see `Minimality/README.md` for an overview).
   (`AnySevenVertexNopertIsSimplicial`, `MainTheorem.lean`), split into the 29
   non-simplicial types; the per-type theorems are in `Minimality/Cases.lean`,
   the types in `Minimality/SevenTypes.lean`.
+* The type-29 wiring (flat assembly of the stage-G walls) lives in `Minimality/Type29/Main.lean`.
 
 All results depend only on the three standard axioms `propext`,
 `Classical.choice` and `Quot.sound` (checked at the end of this file).
@@ -700,8 +607,8 @@ Where the hard types are closed (each proof is complete; the notes named are in 
   `Minimality.OpenFiftySeven.not_hole24_of_open57` and the chain of `type24_open58small`, ending in
   `Minimality.LeafB.Final.leafBRestP1T_proof'` (notes LEAF-B-OUTLINE.md, TYPE24-CASE-STUDY.md).
 * Type 29 (12-21): classes K2, K3, K4 and the class boundaries by the SAT route and the Slide Lemma;
-  class K1 on the obtuse corner `OB6` by the final assembly `Minimality.H29.Final.stageGOpen29Q75_proof`
-  of `Minimality.H29.WallQ75.StageGOpen29Q75` (notes TYPE29-CASE-STUDY.md). -/
+  class K1 on the obtuse corner `OB6` by the flat assembly `Minimality.H29.type29_remaining_false'`
+  (`Minimality/Type29/Main.lean`, ending in `Minimality.H29.Final.stageG_false`; notes TYPE29-CASE-STUDY.md). -/
 
 /-- A realized type with a face of 5 or 6 vertices is not a nopert (Theorem A). -/
 theorem not_isNopert_of_realizes_big_face {x : Fin 7 → ℝ³} (hx : Function.Injective x)
@@ -1050,184 +957,6 @@ private theorem type24_open :
       (Minimality.ChainTails9.ChainTailG12_12a_rem6 ∧ Minimality.ChainTails9.ChainTailG12_12b_rem4) ∧
       Minimality.ChainTails6.ChainTailG13_leaf2 :=
   Minimality.A8.type24_open_of_open58NoG11b (Minimality.A8.open58NoG11b_iff_small.mpr type24_open58small)
-
-/-- **The open Type 29 obligation** (Stage G of the 12-18 plan, nopert229 notes/TYPE29-PLAN.md): the
-cap-sandwich residue with the residual arc / wall hypotheses, minus the proved Stage G cells
-`Minimality.H29.StageGCells` (I, II: Astra A163 two-mask theorem; III, IV, T0 .. T3: one-leaf theorems;
-V: `W2.l1_cell'`; `CellT1Slab`: one leaf, with exact ties, and the right-angle stratum at `t = 1`).
-`Minimality.H29.EdgeTieResid` adds that no K1a edge-view cell is live (exact ties included), `h0 <= 1`, and the
-reduction of the slab `h2 <= h0` to a boundary.  `t < 1` and `a2 + h2 <= 1` are hypotheses too (slabs closed 12-19).
-`¬ RegionSlidePerp` (12-19): outside the region of `Minimality.H29.SlidePerp.region_false` (perpendicular to edge 15 on the slide).
-`¬ RegionExtent` (12-19): no two views of the outline 0143 satisfy the linear conditions of `Minimality.H29.Extent.extent_false`.
-`¬ RimCert12` (12-19): no sign certificate from the twelve quadrilateral rims (`Minimality.H29.RimCerts12.rim_cert12_false`).
-`¬ CertN` (12-20): the shape has no certificate tree, a finite case analysis on the failures of views (`Minimality.H29.CertTree.Cert`, `cert_sound`);
-it replaces `¬ RimCert12`, which it implies.  Nodes: the exchange of 3 and 4 (`Minimality.H29.Exchange.exchange`) or any rim at any view of its closed cone.
-`¬ RegionExchN` (12-20): outside the explicit region of `Minimality.H29.Exchange.region_false` (one scalar `w`, inequalities linear in `w`).
-`¬ Region34N` (12-20): not (`h < a`, `M > H`, `q < 0`, `D2 ≥ 0`, `D3 < 0`), five polynomial inequalities in the letters (`Minimality.H29.Edge34.region34_false`).
-`¬ Region34BN` (12-20): the same at the facets 015 and 346, for `1 < s`, `D3 > 0`, `D4 < 0` and one more inequality `hG` (`Minimality.H29.Edge34.region34B_false`).
-`¬ Region34CN` (12-20): the same with the rim 1435 at the facets 035/234 and 035/346, for `D4 > 0` and two scalar conditions `hA`, `hB8` (`Minimality.H29.Edge34.region34C_false`).
-`NoTriangle N` (12-20): no view sees exactly one triangular facet (`Minimality.H29.Triangle.triangle_false`); `WallKN N`: `h c < a (k - 1)` implies `0 ≤ k P + e h q` (`wallK`).
-`¬ RegionW1N N` (12-20): `h c < a (k - 1)`, with the common direction of the facets 012 and 1456 in the closed cone of the rim 12364 and `x1 - x2` of signs `+`, `-` on `x4 - x6`, `x5 - x6` (`Minimality.H29.RimW.w1_false`); `¬ RegionW2N N`: the same with `t (k - c) > (1 - s) e` and one more inequality (`w2_false`).
-`¬ RegionW3N N` (12-20): no condition on `x1 - x2`; a second view, the rim 02465 at the line of 1456 and 234, when the first one fails (`Minimality.H29.RimV.w3_false`).
-`¬ RegionW4N N` (12-20): the first region for `a (k - 1) < h c`: the rim 12364 at the line of 012 and 1456, refuted by one row of the rim 1435 (`Minimality.H29.RimX.w4_false`).
-`¬ RegionW5N N` (12-20): the exchange of 3 and 4 with three rows in each case; case A is impossible for `a (k - 1) < h c`, case B when its own rows separate 3 and 4 (`Minimality.H29.PRows.w5_false`).
-`¬ RegionW6N N` (12-20): the rim 01465 at the edge 12 (`Minimality.H29.RimE.w6_false`); almost all of the known part `a e + b c ≤ k b + h e`.
-`¬ RegionW7N N` (12-20): the rim 02465 at the line of 1456 and 234, for `h c < a (k - 1)` (`Minimality.H29.RimF.w7_false`).
-`¬ RegionW8N N` (12-20): the rim 01432 along the edge 23, for `h c < a (k - 1)` and `u1 ≤ 0` (`Minimality.H29.RimG.w8_false`).
-`Angle34N x N` (12-20), a wall: for `h c ≤ a (k - 1)`, `h < a`, `k b + h e < a e + b c` the angle at `x4` in `x2 x3 x4` is not obtuse (`Minimality.H29.Angle34.angle34`).
-`¬ RegionW9N N` (12-20): the rim 01465 along the edge 12 with its joint failure (`Minimality.H29.RimH.w9_false`); almost all of the known part `a e + b c ≤ k b + h e`.
-The wall `Edge36N` (12-20): `1 < s`, `a < h s`, `e < t k` never hold together, the view is the edge 36 (`Minimality.H29.Edge36.edge36_false`).
-The wall `Edge56N` (12-20): one row along the edge 56 (`Minimality.H29.Edge56.edge56_false`).
-`¬ RegionW10N N` (12-20): two rows in the plane of the facet 356 (`Minimality.H29.Plane356.w10_false`).
-The walls `P1456N` (`c ≤ k s` gives `s e ≤ t c`) and `P356N` (12-20): views in the plane of one facet (`Minimality.H29.Planes.plane1456_false`, `plane356_false`).
-`¬ RegionW11N N` (12-20): the rim 0235 in the plane of the facet 356 (`Minimality.H29.Rim0235.w11_false`).
-`¬ RegionW12N N` (12-20): the rim 0143 in the plane of the facet 346 (`Minimality.H29.Rim0143.w12_false`).
-`¬ RegionW13N N` (12-20): the rims 0235 and 1235 in the plane of the facet 356 (`Minimality.H29.Two356.w13_false`).
-`¬ RegionW14N N` (12-20): a total order on the rim 03415 inside the plane of the facet 346 (`Minimality.H29.Rim03415.w14_false`).
-`¬ RegionW15N N` (12-20): the same total order, for `1 < b + h`, with three other rows for `y0 < y3` (`Minimality.H29.Rim03415B.w15_false`).
-`¬ WallJ23N N` (12-20): for `h c ≤ a (k - 1)`, two inequalities from the view along the edge 23 (`Minimality.H29.Edge23.wallJ23_false`).
-`WallsN N` (12-20): simple inequalities that hold on the whole open region, consequences of the cells and regions above (`Minimality.H29.Chamber.walls_of`).
-`WallMHN N` (12-20): `H < M` for `1 ≤ s` (`Minimality.H29.ChamberMH.wallMH_of`).
-`WallHAN N` (12-20): `H ≤ M` for `s < 1`, and `h < a` (`Minimality.H29.ChamberHA.wallHA_of`).
-`WallS1N x N` (12-20): the tie `s = 1`, `0 < q` only with `a ≤ h` and `⟪x 3 - x 6, x 4 - x 6⟫ = 0` (`Minimality.H29.TieS1.wallS1_of`).
-`WallGAN N` (12-20): for `1 ≤ s`, `h s ≤ a`, `t k < c`, and `ga ≤ 0` or `k s < c` (`Minimality.H29.ChamberGA.wallGA_of`).
-`¬ RegionTrN N` (12-20): the region of the transport argument from the edge 34 to the line of the facets 012 and 1456 (`Minimality.H29.Transport.regionTr_false`).
-`WallBN N` (12-20): for `1 < s`, `J < 0` and `t c ≠ s e`: `b < 1`, and `b + h w ≤ 1` where the guards at `T` hold (`Minimality.H29.ChamberB.wallB_of`).
-`WallJN N` (12-20): `J < 0` off the tie `t c = s e` (for `s < 1` also up to `k = 1 + c` and `N ≤ 0`; `Minimality.H29.ChamberJ.wallJ_of`).
-`WallS1bN x N` (12-20): `s = 1` and `0 < q` only with `h = 1` and `x3 - x6` orthogonal to the plane of 1456 (`Minimality.H29.TieS1b.wallS1b_of`).
-`¬ RegionFarN N` (12-20): the region of the pentagon 20564 at the far end of the plane of 234, for `b + h w < 1` (`Minimality.H29.FarRegion.regionFar_false`).
-`¬ RegionMoveN N` (12-20): the region of the moving view beyond `x5 - x6` (`Minimality.H29.MoveRegion.regionMove_false`).
-`¬ RegionPlanarN N` (12-20): the planar region, the rim 0143 at `x0 - x5` with the moving view (`Minimality.H29.PlanarRegion.regionPlanar_false`).
-`WallKCN N` (12-20): for `s < 1` also `k < 1 + c` (`Minimality.H29.TieKC.wallKC_of`).
-`WallOrdN N` (12-20): `(1 - t) K ≤ s κ` on the main side, off `m = 1`; W5 and the cell III close the rest (`Minimality.H29.WallOrd.wallOrd_of`).
-`WallQ1N N` (12-20): `q ≤ 0` at `s = 1`, no exception (`Minimality.H29.TieS1c.wallQ1_of`).
-`WallMN N` (12-20): `m < 1` on the main side with the guards `k ≤ c`, `h (1 + c) ≤ k a`, `u ≥ 0`, off `m = 1` and `t c = s e`; the other side is `RegionTr` (`Minimality.H29.WallM.wallM_of`).
-`WallH4N N` (12-20): `h (1 + c) ≤ k a` on the main side, off `t c = s e` and `(1 - t)(1 + c) + s e = s k`; the other side is the edge cell E24a2 with `P356N` (`Minimality.H29.WallH4.wallH4_of`; algebra by Hydrogen).
-`WallUN N` (12-20): `u ≥ 0` on the main side off the two ties of `WallH4N`; from `h4` and `P356N` (`Minimality.H29.WallU.wallU_of`; identity by Hydrogen).
-`WallFarN N` (12-20): with the guards and off the ties (incl. the order tie), the far pentagon fails as ONE polynomial inequality `FarFails` (`Minimality.H29.WallFar.wallFar_of`).
-`WallCKN N` (12-20): `k ≤ c` on the main side, no exception; the other side is W9 or the cell III after `P1456N` (`Minimality.H29.WallCK.wallCK_of`; W9 algebra by Hydrogen).
-`WallHKN x N` (12-20): the tie `h = k = 1` up to two special positions (`Minimality.H29.TieHK.wallHK_of`; Lean by Hydrogen from the hand proof A177 section 2, whose step U.P = 0 had a gap).
-`WallK2N N` (12-20): consequences of `FarFails` (A179 section 1): `h < K`, and for `k < 1` also `H < K`, `c < a`, `h α < k (a - h) K` (`Minimality.H29.Coverage2.wallK2_of`; algebra by Hydrogen).
-`WallECN N` (12-20): for `k ≥ 1`, `e < c` on the main side off the ties; on `c ≤ e` the region Planar holds (A179 section 3; `Minimality.H29.PlanarEC.wallEC_of`, algebra by Hydrogen).
-`WallSPN N` (12-20): with `g n < a e` (d < 1) and SlidePerp's field P8, its field h3 fails (A180 section 2: the other 29 fields follow from the walls; `Minimality.H29.SlideReduce.wallSP_of`, Lean by Hydrogen).
-`WallSZN N` (12-20): for `k ≥ 1`, `K < h s` on the main side off the ties; on `h s ≤ K` the region Planar holds (A180 section 1; `Minimality.H29.PlanarS.wallSZ_of`, Lean by Hydrogen).
-`WallE01N N` (12-20): `(1 - t) a ≤ s (b + h)` on the main side, from the edge cell E01 (`Minimality.H29.WallE01.wallE01_of`).
-`WallD1N N` (12-20): for `s > 1`, `k < 1`, `g n < a e` (d < 1; closes the tie d = 1 of the strict cell III; `Minimality.H29.TieD1.wallD1_of`, view and Lean by Hydrogen).
-`WallOrdSN N` (12-20): the STRICT order wall `(1 - t) K < s κ` on the main side, with no exception at `m = 1` (closes the order tie; Astra A181, `Minimality.H29.OrdStrict.wallOrdS_of`, Lean by Hydrogen).
-`WallH4SN N` (12-20): `h (1 + c) ≤ k a` on the main side without the exception of the 356 tie `(1 - t)(1 + c) + s e = s k` (`Minimality.H29.Tie356.wallH4S_of`; view and Lean by Hydrogen).
-`WallUSN`, `WallFarSN`, `WallK2SN`, `WallECSN`, `WallSPSN`, `WallSZSN` (12-20): the walls of 12-20 without the antecedents of the 356 tie and the order tie (`Minimality.H29.Consolidate`).
-`WallH4UN`, `WallUUN` (12-20): h4 `h (1 + c) ≤ k a` and `u ≥ 0` on the main side with no tie exception (`Minimality.H29.WallH4U`; `b ≥ 1` direct, `b < 1` by `h4_or_tie` and the 356-tie lemma; Astra A182 remark).
-`¬ RegionMoveTieN N` (12-20): Move on the tie `t c = s e` without its guard, with `h ≤ K` (Astra A182; Lean by Hydrogen, HT481a-b; `Minimality.H29.MoveTie.moveTie_false`).
-`¬ RegionPlanarM1N N` (12-20): Planar at `m = 1` for `k ≥ 1` (with `h s < a`, `K ≤ h s`; `Minimality.H29.WallM1.regionPlanarM1_false`; Lean by Hydrogen HT480c-d).
-`WallM1KN N` (12-20): `m = 1 → k < 1` on the main side off the tie `t c = s e` (`Minimality.H29.WallM1K.wallM1K_of`; Far and Planar for `m1 ≥ 0`, Lean pieces by Hydrogen HT480c-f).
-  -- Q75 (12-21): WallTauN, tau < 1 + f on k < 1 (A199 section 1c).
-`WallTheta2N` (12-21, A197 section 2b, Lean by Hydrogen HT502a): on k < 1, for every theta in [0,1], NOT CloseCond, unless the nu > 0 branch test fails (c > ks and NOT (beta < m and m^2 B < 4q)).
-`WallThetaN` (A196/A197 theta-wall, k < 1), the full `WallNeedle2N` (both sides of k = 1), `WallF1NoBT` (12-21, Lean by Hydrogen).
-`WallA28N` (12-21, Astra A194, Lean by Hydrogen HT498a): on the main side, off ties, a < 28.
-`WallA64N` (12-21, Astra A193, Lean by Hydrogen HT498a): on the main side, off ties, a < 64 (a >= 64 is Rupert by an explicit needle gap).
-`WallAKN` (12-21, Astra A192 section 1a, Lean by Hydrogen HT494b): on k >= 1, p0 > 0 and a(k-1) < k(1-h) (moving lex views).
-`WallF1N`, `WallF2N` (12-21, exact Farkas certificates with letter multipliers, Lean by Hydrogen HT495a): under b <= at and the multiplier signs, Sigma1 <= 0 (k >= 1) and Sigma2 <= 0 (k < 1).
-`WallNeedle2LtN` (12-21, A192 section 1, Lean by Hydrogen + wiring): on k < 1 the guards (3) follow from landed walls, so NOT NeedlePhi and NOT yp < ym hold unconditionally (main side, off ties).
-`WallNeedleN` (12-21, Astra A191, Lean by Hydrogen HT492a): under the guards (3), the parametric needle region NeedlePhi is Rupert.
-`WallBoxN` (12-21, Astra A190, Lean by Hydrogen HT492a): the decimal needle box is Rupert (needle-gap passage); to be superseded by the parametric A191 region.
-`WallXLexN` (12-21, Astra A190 case (14)): on `p0 = b(1-k)+e(1-h) < 0`, `b + h > 1`, `c <= a`, `b <= a t` the lex view (X, -Y, -Z) on rim 0512 is Rupert.
-`WallPVEN` (12-21, Astra A189): with `b <= a t` and `Lambda >= 0`, the letter inequality `G0 <= 0` (five-row certificate: Y.T, U.Y, A.X, C.P, (aX-bY).E).
-`WallECN` (12-21, Lean by Hydrogen HT488a): the A188 endpoint test fails (P_D, P_E at y* on both branches, from the core rows).
-`WallUYTN` (12-21): `g(sh-a)b + a^2 g t <= s a (a-h) e`, from `Y.T <= 0`, `U.Y >= 0`, `v <= b/a` (the dominant certificate of the exact A187 elimination).
-`CoreRowsN` (12-21, Lean by Hydrogen HT486g): the core metric rows of the A186/A187 residue (Y.T, U.Y, E.P, (O-A).P, the moving row on both branches, A.C, (18), D.Q, U.B, Z.V, v <= b/a, the far row).
-`Wall16KN` (12-21, Astra A186 (16), Lean by Hydrogen HT486d): the scalar wall (16) for `k ≥ 1` off the ties.
-`Wall18N`, `WallPerpVN`, `WallBranchK1N`, `Wall17N` (12-21, Astra A186, Lean by Hydrogen HT486a): the F row (18) for `k < 1`; the perpendicular rows `Z.V ≤ 0`, `v ≤ b/a`; `k ≥ 1 → X.Y < 0`; the scalar wall (17) for `k < 1`.
-`WallGNN`, `WallHKCN`, `Wall14NN` (12-20, Astra A185, Lean by Hydrogen HT484a/b): `G = t (c - k) - (s - 1) e > 0` and `h s < a` on the main side; no `h = k = 1`; the quadratic wall (14) on `c ≤ k s`.
-It follows from the cleaner target `Minimality.H29.StageGClean29` (no upstream residual hypotheses) by
-`Minimality.H29.stageGOpen29T_of_clean`. -/
-private theorem type29_stageG_open : Minimality.H29.WallQ75.StageGOpen29Q75 :=
-  Minimality.H29.Final.stageGOpen29Q75_proof
-
-/-- The outstanding Type 29 case in its canonical corner labeling. -/
-private theorem type29_remaining_false {x : Fin 7 → ℝ³} {N : Minimality.NF29 x}
-    (hN : IsNopert (Finset.univ.image x)) (h : Minimality.H29.CapSandwichHole29 N)
-    (hArc : Minimality.H29.ForwardArcResidual29 N)
-    (hWall : Minimality.H29.WallAdjacentResidual29 N) : False :=
-  Minimality.H29.type29_remaining_false_of_stageGR
-    (Minimality.H29.stageGOpen29R_of_ties (Minimality.H29.SlabT.stageGOpen29T_of_t_lt_one
-      (Minimality.H29.SlidePerp.stageGOpen29L_of_M
-        (Minimality.H29.Extent.stageGOpen29M_of_N
-          (Minimality.H29.RimCerts12.stageGOpen29N_of_P
-            (Minimality.H29.CertTree.stageGOpen29P_of_Q
-              (Minimality.H29.Edge34.stageGOpen29Q_of_Q2
-                (Minimality.H29.Triangle.stageGOpen29Q2_of_Q3
-                  (Minimality.H29.RimW.stageGOpen29Q3_of_Q5
-                    (Minimality.H29.RimV.stageGOpen29Q5_of_Q6
-                      (Minimality.H29.RimX.stageGOpen29Q6_of_Q7
-                        (Minimality.H29.PRows.stageGOpen29Q7_of_Q8
-                          (Minimality.H29.RimE.stageGOpen29Q8_of_Q9
-                            (Minimality.H29.RimF.stageGOpen29Q9_of_Q10
-                              (Minimality.H29.RimG.stageGOpen29Q10_of_Q11
-                                (Minimality.H29.Angle34.stageGOpen29Q11_of_Q12
-                                  (Minimality.H29.RimH.stageGOpen29Q12_of_Q13
-                                    (Minimality.H29.Edge36.stageGOpen29Q13_of_Q14
-                                      (Minimality.H29.Edge56.stageGOpen29Q14_of_Q15
-                                        (Minimality.H29.Plane356.stageGOpen29Q15_of_Q16
-                                          (Minimality.H29.Planes.stageGOpen29Q16_of_Q17
-                                            (Minimality.H29.Rim0235.stageGOpen29Q17_of_Q18
-                                              (Minimality.H29.Rim0143.stageGOpen29Q18_of_Q19
-                                                (Minimality.H29.Two356.stageGOpen29Q19_of_Q20
-                                                  (Minimality.H29.Rim03415.stageGOpen29Q20_of_Q21
-                                                    (Minimality.H29.Rim03415B.stageGOpen29Q21_of_Q22
-                                                      (Minimality.H29.Edge23.stageGOpen29Q22_of_Q23
-                                                        (Minimality.H29.Chamber.stageGOpen29Q23_of_Q24
-                                                          (Minimality.H29.ChamberMH.stageGOpen29Q24_of_Q25
-                                                            (Minimality.H29.ChamberHA.stageGOpen29Q25_of_Q26
-                                                              (Minimality.H29.TieS1.stageGOpen29Q26_of_Q27
-                                                                (Minimality.H29.ChamberGA.stageGOpen29Q27_of_Q28
-                                                                (Minimality.H29.Transport.stageGOpen29Q28_of_Q29
-                                                                (Minimality.H29.ChamberB.stageGOpen29Q29_of_Q30
-                                                                (Minimality.H29.ChamberJ.stageGOpen29Q30_of_Q31
-                                                                (Minimality.H29.TieS1b.stageGOpen29Q31_of_Q32
-                                                                (Minimality.H29.FarRegion.stageGOpen29Q32_of_Q33
-                                                                  (Minimality.H29.MoveRegion.stageGOpen29Q33_of_Q34
-                                                                    (Minimality.H29.PlanarRegion.stageGOpen29Q34_of_Q35
-                                                                      (Minimality.H29.TieKC.stageGOpen29Q35_of_Q36
-                                                                        (Minimality.H29.WallOrd.stageGOpen29Q36_of_Q37
-                                                                          (Minimality.H29.TieS1c.stageGOpen29Q37_of_Q38
-                                                                            (Minimality.H29.WallM.stageGOpen29Q38_of_Q39
-                                                                              (Minimality.H29.WallH4.stageGOpen29Q39_of_Q40
-                                                                                (Minimality.H29.WallU.stageGOpen29Q40_of_Q41
-                                                                                  (Minimality.H29.WallFar.stageGOpen29Q41_of_Q42
-                                                                                    (Minimality.H29.WallCK.stageGOpen29Q42_of_Q43
-                                                                                      (Minimality.H29.TieHK.stageGOpen29Q43_of_Q44
-                                                                                        (Minimality.H29.Coverage2.stageGOpen29Q44_of_Q45
-                                                                                          (Minimality.H29.PlanarEC.stageGOpen29Q45_of_Q46
-                                                                                            (Minimality.H29.SlideReduce.stageGOpen29Q46_of_Q47
-                                                                                              (Minimality.H29.PlanarS.stageGOpen29Q47_of_Q48
-                                                                                                (Minimality.H29.WallE01.stageGOpen29Q48_of_Q49
-                                                                                                  (Minimality.H29.TieD1.stageGOpen29Q49_of_Q50
-                                                                                                    (Minimality.H29.OrdStrict.stageGOpen29Q50_of_Q51
-                                                                                                      (Minimality.H29.Tie356.stageGOpen29Q51_of_Q52
-                                                                                                        (Minimality.H29.Consolidate.stageGOpen29Q52_of_Q53
-                                                                                                          (Minimality.H29.WallH4U.stageGOpen29Q53_of_Q54
-                                                                                                            (Minimality.H29.MoveTie.stageGOpen29Q54_of_Q55
-                                                                                                              (Minimality.H29.WallM1.stageGOpen29Q55_of_Q56
-                                                                                                                (Minimality.H29.WallM1K.stageGOpen29Q56_of_Q57
-                                                                                                                  (Minimality.H29.WallQ58.stageGOpen29Q57_of_Q58
-                                                                                                                    (Minimality.H29.WallQ59.stageGOpen29Q58_of_Q59
-                                                                                                                      (Minimality.H29.WallQ60.stageGOpen29Q59_of_Q60
-                                                                                                                        (Minimality.H29.WallQ61.stageGOpen29Q60_of_Q61
-                                                                                                                          (Minimality.H29.WallQ62.stageGOpen29Q61_of_Q62
-                                                                                                                            (Minimality.H29.WallQ63.stageGOpen29Q62_of_Q63
-                                                                                                                              (Minimality.H29.WallQ64.stageGOpen29Q63_of_Q64
-                                                                                                                                (Minimality.H29.WallQ65.stageGOpen29Q64_of_Q65
-                                                                                                                                  (Minimality.H29.WallQ66.stageGOpen29Q65_of_Q66
-                                                                                                                                    (Minimality.H29.WallQ67.stageGOpen29Q66_of_Q67
-                                                                                                                                      (Minimality.H29.WallQ68.stageGOpen29Q67_of_Q68
-                                                                                                                                        (Minimality.H29.WallQ69.stageGOpen29Q68_of_Q69
-                                                                                                                                          (Minimality.H29.WallQ70.stageGOpen29Q69_of_Q70
-                                                                                                                                            (Minimality.H29.WallQ71.stageGOpen29Q70_of_Q71
-                                                                                                                                              (Minimality.H29.WallQ72.stageGOpen29Q71_of_Q72
-                                                                                                                                                (Minimality.H29.WallQ73.stageGOpen29Q72_of_Q73
-                                                                                                                                                  (Minimality.H29.WallQ74.stageGOpen29Q73_of_Q74
-                                                                                                                                                    (Minimality.H29.WallQ75.stageGOpen29Q74_of_Q75 type29_stageG_open)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-    hN h hArc hWall
 
 /-- **Type 24 is closed** (12-18): no 7-point Nopert realizes the faces of type 24 (general and special
 positions).  SAT + region lemmas leave `Minimality.T24.Hole24` (`T24.type24_rupert_or_hole`), which
@@ -1807,7 +1536,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
             obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hf
             exact hcard i
           · have hArc := hCh.forwardArcResidual29 hyN.2
-            refine type29_remaining_false hyN ⟨⟨hCh, (fun i => hF _ (List.mem_ofFn.mpr ⟨i, rfl⟩)), hCh.not_chamber0143WidePair M,
+            refine Minimality.H29.type29_remaining_false' hyN ⟨⟨hCh, (fun i => hF _ (List.mem_ofFn.mpr ⟨i, rfl⟩)), hCh.not_chamber0143WidePair M,
               (fun ht => hyN.2 (Minimality.H29.isRupert_of_chamberTriangle015Cell M ht)),
               (fun hb => hyN.2 (Minimality.H29.isRupert_of_1456_lowerCorner M hCh.1.2.1 hb)), ?_⟩, hcap⟩ hArc
                 (Minimality.H29.wallAdjacentResidual29 M hyN.2)
