@@ -112,6 +112,11 @@ private theorem band0 (N : NF29 x) (hw : SaturationThreePieceWitness N) (e C : �
   refine ⟨ray0,facets0 N ⟨ha,hb,hh,hc,hj,hk,hs,ht⟩,?_⟩
   intro j flip
   have atC {c : ℝ} (h : c ∈ ({C,C} : Set ℝ)) : c = C := by simpa using h
+  -- Normalise the enclosure once, not in each of the ten goals.
+  obtain ⟨hlo,hhi,hnonneg,hlimit,h03,h01,h51,hq0,hq1,hq2⟩ := hm
+  norm_num [saturationRayDepth,Chamber234Cert.scaledEdge,Chamber234Cert.scaledVertex,
+      Pi.sub_apply,ray0, saturationCovector01465Cycle, fifthPentagonQuartet,Matrix.cons_val,hl,ha,hb,hh,hc,hj,hk,hs,ht,r,l,E,d,K,p,D,S,W,cut,tangent,NF29.P0_sp,NF29.P2_sp,NF29.D035_sp,NF29.D234,NF29.S_sp,a0,b0,h0,a2,b2,h2,s,t] at hlo hhi hnonneg hlimit h03 h01 h51 hq0 hq1 hq2
+  ring_nf at hlo hhi hnonneg hlimit h03 h01 h51 hq0 hq1 hq2
   fin_cases j <;> cases flip
   on_goal 1 => refine ⟨0,0,fun c hc' => ?_⟩
   on_goal 2 => refine ⟨1,1,fun c hc' => ?_⟩
@@ -125,10 +130,9 @@ private theorem band0 (N : NF29 x) (hw : SaturationThreePieceWitness N) (e C : �
   on_goal 10 => refine ⟨1,1,fun c hc' => ?_⟩
   all_goals
     rw [atC hc']
-    obtain ⟨hlo,hhi,hnonneg,hlimit,h03,h01,h51,hq0,hq1,hq2⟩ := hm
     norm_num [saturationRayDepth,Chamber234Cert.scaledEdge,Chamber234Cert.scaledVertex,
-      Pi.sub_apply,ray0, saturationCovector01465Cycle, fifthPentagonQuartet,Matrix.cons_val,hl,ha,hb,hh,hc,hj,hk,hs,ht,r,l,E,d,K,p,D,S,W,cut,tangent,NF29.P0_sp,NF29.P2_sp,NF29.D035_sp,NF29.D234,NF29.S_sp,a0,b0,h0,a2,b2,h2,s,t] at *
-    ring_nf at hlo hhi hnonneg hlimit h03 h01 h51 hq0 hq1 hq2 ⊢
+      Pi.sub_apply,ray0, saturationCovector01465Cycle, fifthPentagonQuartet,Matrix.cons_val,hl,ha,hb,hh,hc,hj,hk,hs,ht,r,l,E,d,K,p,D,S,W,cut,tangent,NF29.P0_sp,NF29.P2_sp,NF29.D035_sp,NF29.D234,NF29.S_sp,a0,b0,h0,a2,b2,h2,s,t]
+    ring_nf
     linarith only [hlo,hhi,hnonneg,hlimit,h03,h01,h51,hq0,hq1,hq2]
 
 private def ray1 : Fin 3 → ℝ := ![(31721626777513 / 2251799813685248),(-1),(-732711785238623 / 9007199254740992)]
@@ -161,6 +165,11 @@ private theorem band1 (N : NF29 x) (hw : SaturationThreePieceWitness N) (e C : �
   refine ⟨ray1,facets1 N ⟨ha,hb,hh,hc,hj,hk,hs,ht⟩,?_⟩
   intro j flip
   have atC {c : ℝ} (h : c ∈ ({C,C} : Set ℝ)) : c = C := by simpa using h
+  -- Normalise the enclosure once, not in each of the ten goals.
+  obtain ⟨hlo,hhi,hnonneg,hlimit,h03,h01,h51,hq0,hq1,hq2⟩ := hm
+  norm_num [saturationRayDepth,Chamber234Cert.scaledEdge,Chamber234Cert.scaledVertex,
+      Pi.sub_apply,ray1, saturationCovector02465Cycle, fifthPentagonQuartet,Matrix.cons_val,hl,ha,hb,hh,hc,hj,hk,hs,ht,r,l,E,d,K,p,D,S,W,cut,tangent,NF29.P0_sp,NF29.P2_sp,NF29.D035_sp,NF29.D234,NF29.S_sp,a0,b0,h0,a2,b2,h2,s,t] at hlo hhi hnonneg hlimit h03 h01 h51 hq0 hq1 hq2 hcoup
+  ring_nf at hlo hhi hnonneg hlimit h03 h01 h51 hq0 hq1 hq2 hcoup
   fin_cases j <;> cases flip
   on_goal 1 => refine ⟨1,0,fun c hc' => ?_⟩
   on_goal 2 => refine ⟨0,0,fun c hc' => ?_⟩
@@ -174,10 +183,9 @@ private theorem band1 (N : NF29 x) (hw : SaturationThreePieceWitness N) (e C : �
   on_goal 10 => refine ⟨0,0,fun c hc' => ?_⟩
   all_goals
     rw [atC hc']
-    obtain ⟨hlo,hhi,hnonneg,hlimit,h03,h01,h51,hq0,hq1,hq2⟩ := hm
     norm_num [saturationRayDepth,Chamber234Cert.scaledEdge,Chamber234Cert.scaledVertex,
-      Pi.sub_apply,ray1, saturationCovector02465Cycle, fifthPentagonQuartet,Matrix.cons_val,hl,ha,hb,hh,hc,hj,hk,hs,ht,r,l,E,d,K,p,D,S,W,cut,tangent,NF29.P0_sp,NF29.P2_sp,NF29.D035_sp,NF29.D234,NF29.S_sp,a0,b0,h0,a2,b2,h2,s,t] at *
-    ring_nf at hlo hhi hnonneg hlimit h03 h01 h51 hq0 hq1 hq2 hcoup ⊢
+      Pi.sub_apply,ray1, saturationCovector02465Cycle, fifthPentagonQuartet,Matrix.cons_val,hl,ha,hb,hh,hc,hj,hk,hs,ht,r,l,E,d,K,p,D,S,W,cut,tangent,NF29.P0_sp,NF29.P2_sp,NF29.D035_sp,NF29.D234,NF29.S_sp,a0,b0,h0,a2,b2,h2,s,t]
+    ring_nf
     linarith only [hlo,hhi,hnonneg,hlimit,h03,h01,h51,hq0,hq1,hq2,hcoup]
 
 private def ray2 : Fin 3 → ℝ := ![(17590447847987 / 562949953421312),(-1),(-436374972074083 / 2251799813685248)]
@@ -210,6 +218,11 @@ private theorem band2 (N : NF29 x) (hw : SaturationThreePieceWitness N) (e C : �
   refine ⟨ray2,facets2 N ⟨ha,hb,hh,hc,hj,hk,hs,ht⟩,?_⟩
   intro j flip
   have atC {c : ℝ} (h : c ∈ ({C,C} : Set ℝ)) : c = C := by simpa using h
+  -- Normalise the enclosure once, not in each of the ten goals.
+  obtain ⟨hlo,hhi,hnonneg,hlimit,h03,h01,h51,hq0,hq1,hq2⟩ := hm
+  norm_num [saturationRayDepth,Chamber234Cert.scaledEdge,Chamber234Cert.scaledVertex,
+      Pi.sub_apply,ray2, saturationCovector01465Cycle, fifthPentagonQuartet,Matrix.cons_val,hl,ha,hb,hh,hc,hj,hk,hs,ht,r,l,E,d,K,p,D,S,W,cut,tangent,NF29.P0_sp,NF29.P2_sp,NF29.D035_sp,NF29.D234,NF29.S_sp,a0,b0,h0,a2,b2,h2,s,t] at hlo hhi hnonneg hlimit h03 h01 h51 hq0 hq1 hq2 hcoup
+  ring_nf at hlo hhi hnonneg hlimit h03 h01 h51 hq0 hq1 hq2 hcoup
   fin_cases j <;> cases flip
   on_goal 1 => refine ⟨0,1,fun c hc' => ?_⟩
   on_goal 2 => refine ⟨0,0,fun c hc' => ?_⟩
@@ -223,10 +236,9 @@ private theorem band2 (N : NF29 x) (hw : SaturationThreePieceWitness N) (e C : �
   on_goal 10 => refine ⟨0,1,fun c hc' => ?_⟩
   all_goals
     rw [atC hc']
-    obtain ⟨hlo,hhi,hnonneg,hlimit,h03,h01,h51,hq0,hq1,hq2⟩ := hm
     norm_num [saturationRayDepth,Chamber234Cert.scaledEdge,Chamber234Cert.scaledVertex,
-      Pi.sub_apply,ray2, saturationCovector01465Cycle, fifthPentagonQuartet,Matrix.cons_val,hl,ha,hb,hh,hc,hj,hk,hs,ht,r,l,E,d,K,p,D,S,W,cut,tangent,NF29.P0_sp,NF29.P2_sp,NF29.D035_sp,NF29.D234,NF29.S_sp,a0,b0,h0,a2,b2,h2,s,t] at *
-    ring_nf at hlo hhi hnonneg hlimit h03 h01 h51 hq0 hq1 hq2 hcoup ⊢
+      Pi.sub_apply,ray2, saturationCovector01465Cycle, fifthPentagonQuartet,Matrix.cons_val,hl,ha,hb,hh,hc,hj,hk,hs,ht,r,l,E,d,K,p,D,S,W,cut,tangent,NF29.P0_sp,NF29.P2_sp,NF29.D035_sp,NF29.D234,NF29.S_sp,a0,b0,h0,a2,b2,h2,s,t]
+    ring_nf
     linarith only [hlo,hhi,hnonneg,hlimit,h03,h01,h51,hq0,hq1,hq2,hcoup]
 
 

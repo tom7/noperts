@@ -86,6 +86,19 @@ structure RegionPlanar0 (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e 
     c * ((1 - b - h * v + a * ν) * (b - a * ν)) + a * (h * c + a * (1 - k)) * (ν * (e + c * ν - k * v)) <
       a * ((k * b + h * e - (k * a - h * c) * ν) * (e + c * ν + (1 - k) * v))
 
+/-- `RegionPlanarT` with `m1 ≥ 0` (the case `m1 = 0` uses Hydrogen's `TieM1Wire` lemmas, HT480d). -/
+structure RegionPlanar0T (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
+  hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
+  hm : 0 ≤ (1 + c - k) * (1 - b) - e * (a - h)
+  hq : a * (1 - k) - c * (1 - h) < 0
+  h1 : h ≤ 1
+  hka : 0 < h * (1 + e) - k * (1 - b)
+  pos : ∀ ν v : ℝ, 0 ≤ ν → a * ν < b → s * ν + t ≤ v → (1 + c - k) * h * v ≤ (1 + c - k) * a * ν + e * (a - h) →
+    c * ((1 - b - h * v + a * ν) * (b - a * ν)) < a * ((k * b + h * e - (k * a - h * c) * ν) * (e + c * ν + (1 - k) * v))
+  neg : ∀ ν v : ℝ, ν ≤ 0 → s * ν + t ≤ v → (1 + c - k) * h * v ≤ (1 + c - k) * a * ν + e * (a - h) →
+    c * ((1 - b - h * v + a * ν) * (b - a * ν)) + a * (h * c + a * (1 - k)) * (ν * (e + c * ν - k * v)) <
+      a * ((k * b + h * e - (k * a - h * c) * ν) * (e + c * ν + (1 - k) * v))
+
 /-- `RegionPlanar` is the part `m1 > 0` of `RegionPlanar0`. -/
 theorem RegionPlanar.toP0 {a b h c e k s t : ℝ} (R : RegionPlanar a b h c e k s t) : RegionPlanar0 a b h c e k s t :=
   { R.toGuardT with hL := R.hL, hm := R.hm.le, hq := R.hq, h1 := R.h1, hne := R.hne, hka := R.hka, pos := R.pos, neg := R.neg }
@@ -227,8 +240,8 @@ theorem rowUY (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k 
 
 set_option maxHeartbeats 800000 in
 /-- **`x2` is below `x3` at `Q`** in the region. -/
-theorem belowP (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionPlanar0 a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
+theorem belowPT (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionPlanar0T a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
   have G := R.toGuardT
   obtain ⟨-, h5, h34⟩ : ⟪x 4 - x 1, TT x a h c e k⟫ ≤ 0 ∧ ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫ := by
     rcases R.hm.lt_or_eq with hm' | hm'
@@ -496,6 +509,12 @@ theorem belowP (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : 
   rcases R.hm.lt_or_eq with hm' | hm'
   · exact planar H.ha H.hh H.hc H.hk G.hg H.x0F4 G.hal hm' hξ0 E DQ S1 S2 UY YT R.pos R.neg
   · exact TieM1Wire.planar_m1_eq_zero H.ha H.hh H.hc H.hk G.hg H.x0F4 G.hal (by linarith) hξ0 E DQ S1 S2 UY YT R.pos R.neg
+
+/-- **`x2` is below `x3` at `Q`** in the region. -/
+theorem belowP (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionPlanar0 a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 :=
+  belowPT N hN hOB ha2 hb0 L H
+    { R.toGuardT with hL := R.hL, hm := R.hm, hq := R.hq, h1 := R.h1, hka := R.hka, pos := R.pos, neg := R.neg }
 
 /-- **No Nopert in the region `RegionPlanar`.** -/
 theorem planar0_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)

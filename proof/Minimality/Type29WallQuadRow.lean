@@ -59,9 +59,21 @@ def WallQuadRowN {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
     let P : ℝ³ := x 3 - x 4
     Rstar_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s * ⟪F, P⟫ ≤ ⟪P, P⟫
 
+/-- The `N`-level quadrilateral row `(3)` (`HT505a` step 1). -/
+def WallQuadRowNT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
+  1 < N.s →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+  tau_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 < 1 + f_of (-N.a2) (-N.b2) N.h2 →
+    let F : ℝ³ := (N.s - 1) • (x 4 - x 1) +
+      E_of (-N.a2) (-N.b2) N.h2 N.s • (x 5 - x 1)
+    let P : ℝ³ := x 3 - x 4
+    Rstar_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s * ⟪F, P⟫ ≤ ⟪P, P⟫
+
 /-- Exact facing identities proving `vDG3 > 0`, `ffp[0,1,2,4] < 0`, `ffp[7,8] > 0`,
 and `YDG = vDG3 • (R* • F - P)` (Astra `A198` §1b). -/
-theorem wallQuadRow_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
+theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
     (hD : StageGDomain N) (ht : N.t < 1)
     (hA : ChamberHA.WallHAN N)
     (hGN : WallA185.WallGNN N)
@@ -69,17 +81,17 @@ theorem wallQuadRow_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.i
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) +
         N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
     (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
         N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
           (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0))
     (hδ_pos : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
         0 < del_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2)
     (hh_lt1 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
         N.h0 < 1) :
-    WallQuadRowN N := by
-  intro hs1 hq hJ htcse hm1ne htau_lt
+    WallQuadRowNT N := by
+  intro hs1 hq hJ hm1ne htau_lt
   set a := -N.a0; set b := N.b0; set h := N.h0
   set c := -N.a2; set e := -N.b2; set k := N.h2
   set s := N.s; set t := N.t
@@ -89,9 +101,9 @@ theorem wallQuadRow_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.i
   have hhk : h < k := Edge34.hk_of H h1 hq
   have hha : h < a := hA.ha (by linarith only [hq]) hhk
   obtain ⟨hgn1, hgn2⟩ := hGN hs1 hq hJ
-  have hK_gt_h : h < k * a - h * c := (hK2S hs1 hq hJ htcse hm1ne).1
-  have hδp : 0 < del_of a b h c e k := hδ_pos hs1 hq hJ htcse hm1ne
-  have hh1 : h < 1 := hh_lt1 hs1 hq hJ htcse hm1ne
+  have hK_gt_h : h < k * a - h * c := (hK2S hs1 hq hJ hm1ne).1
+  have hδp : 0 < del_of a b h c e k := hδ_pos hs1 hq hJ hm1ne
+  have hh1 : h < 1 := hh_lt1 hs1 hq hJ hm1ne
   have hUU' : 0 ≤ (1 - t) * (a * (1 + c - k)) + s * (e * (a - h) - h * (1 + c - k)) :=
     hUU hs1 hq hJ
   have hs1_pos : 0 < s - 1 := by linarith only [hs1]
@@ -285,5 +297,30 @@ theorem wallQuadRow_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.i
     by_contra hc; push Not at hc
     linarith only [hraw, mul_pos hv3_pos hc]
   linarith only [hle]
+
+
+/-- Exact facing identities proving `vDG3 > 0`, `ffp[0,1,2,4] < 0`, `ffp[7,8] > 0`,
+and `YDG = vDG3 • (R* • F - P)` (Astra `A198` §1b). -/
+theorem wallQuadRow_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
+    (hD : StageGDomain N) (ht : N.t < 1)
+    (hA : ChamberHA.WallHAN N)
+    (hGN : WallA185.WallGNN N)
+    (hUU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) +
+        N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
+    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
+          (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0))
+    (hδ_pos : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        0 < del_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2)
+    (hh_lt1 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        N.h0 < 1) :
+    WallQuadRowN N := by
+  intro hs1 hq hJ htcse hm1ne htau_lt
+  exact wallQuadRow_ofT N hN hD ht hA hGN hUU (fun a b c => hK2S a b c htcse) (fun a b c => hδ_pos a b c htcse)
+    (fun a b c => hh_lt1 a b c htcse) hs1 hq hJ hm1ne htau_lt
 
 end Minimality.H29.WallQuadRow

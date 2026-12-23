@@ -76,6 +76,26 @@ structure RegionFar0 (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s
       (k - 1) * (a - h) * ((1 - t) * (k * a - h * c) - s * (h * (1 + e) - k * (1 - b))) <
         (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) * (h * c + a * (1 - k)))
 
+/-- `RegionFarT` with `m1 ≥ 0` (at `m1 = 0` the rows of `TieM1Wire`, Hydrogen HT480d/f). -/
+structure RegionFar0T (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
+  hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
+  hm : 0 ≤ (1 + c - k) * (1 - b) - e * (a - h)
+  hq : a * (1 - k) - c * (1 - h) ≤ 0
+  h1 : h ≤ 1
+  hx : (1 - t) * (k * a - h * c) ≤ s * (h * (1 + e) - k * (1 - b)) →
+    (k < 1 ∧ k * (a - h) * ((h * c + a * (1 - k)) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)) +
+        (1 - k) * (k * a - h * c) * ((1 + c - k) * (1 - b) - e * (a - h))) <
+      h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)))) ∨
+    (1 ≤ k ∧ (a - h) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)) <
+      ((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)))
+  hμ : s * (h * (1 + e) - k * (1 - b)) ≤ (1 - t) * (k * a - h * c) →
+    (k < 1 ∧ k * (a - h) * ((k * a - h * c) * (s * (1 - k) * ((1 + c - k) * (1 - b) - e * (a - h)) + (h * c + a * (1 - k)) * ((1 + c - k) * (1 - t) + s * e))) <
+      s * (h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))))) ∨
+    (1 ≤ k ∧ (a - h) * ((k * a - h * c) * ((1 + c - k) * (1 - t) + s * e)) <
+        s * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))) ∧
+      (k - 1) * (a - h) * ((1 - t) * (k * a - h * c) - s * (h * (1 + e) - k * (1 - b))) <
+        (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) * (h * c + a * (1 - k)))
+
 /-- `RegionFar` is the part `m1 > 0` of `RegionFar0`. -/
 theorem RegionFar.toF0 {a b h c e k s t : ℝ} (R : RegionFar a b h c e k s t) : RegionFar0 a b h c e k s t :=
   { R.toGuardT with hL := R.hL, hm := R.hm.le, hq := R.hq, h1 := R.h1, hne := R.hne, hx := R.hx, hμ := R.hμ }
@@ -105,8 +125,8 @@ theorem hg_x2 (N : NF29 x) (L : Lt N a b h c e k s t) : (h * (1 + c - k)) • (x
   rw [L.hc, L.he, L.hk, N.x1, N.x2, N.x3, N.x4, N.x5]; simp only [nfP]; module
 
 /-- **`x2` is below `x3` at `Q`** in the region. -/
-theorem belowF (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFar0 a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
+theorem belowFT (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFar0T a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
   have G := R.toGuardT
   obtain ⟨-, h5, h34⟩ : ⟪x 4 - x 1, TT x a h c e k⟫ ≤ 0 ∧ ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫ := by
     rcases R.hm.lt_or_eq with hm' | hm'
@@ -320,6 +340,11 @@ theorem belowF (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : 
     have := Far.row_R N hN L H G.ht1 hg R.h1 hk1 hBR hCR h05
     rw [e24] at this
     linarith
+
+/-- **`x2` is below `x3` at `Q`** in the region. -/
+theorem belowF (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFar0 a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 :=
+  belowFT N hN hOB ha2 hb0 L H { R.toGuardT with hL := R.hL, hm := R.hm, hq := R.hq, h1 := R.h1, hx := R.hx, hμ := R.hμ }
 
 /-- **No Nopert in the region `RegionFar`.** -/
 theorem far0_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)

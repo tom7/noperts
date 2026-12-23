@@ -363,7 +363,7 @@ theorem chamberCapFiveTilt_at_t_one (N : NF29 x) (ht : N.t = 1)
       LexPos3 ⟪F.N i, v⟫ ⟪F.N i, -d⟫ 0 := by
     have hi' : i ∈ ({4, 5, 6, 7, 8} : Finset (Fin 9)) := by
       simp only [mem_insert, mem_singleton] at hi ⊢
-      tauto
+      exact hi.imp_right (Or.imp_right fun h => Or.inr (Or.inr h))
     have h := hdown i hi'
     change LexPos3 (-⟪F.N i, v⟫) (-⟪F.N i, d⟫) 0 at h
     rw [hzero i hi, neg_zero] at h

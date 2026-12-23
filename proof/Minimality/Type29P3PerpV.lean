@@ -7,7 +7,7 @@ public import Minimality.Type29P3Consolidate
 # Type 29, P3 replay: `PerpV` without the tie guard `t c ≠ s e`
 
 `PerpV.WallPerpVNT`, `perpVT` and `wallPerpV_ofT` now live in `Type29PerpV`.
-Here: `WallM.WallMN1T`, `WallMN` without the tie guard (proved by `WallM.wallMN_of_T`).
+Here: `WallM.wallMN1T_of` (`WallMN1T` is defined in `Type29WallM`).
 -/
 
 @[expose] public section
@@ -19,13 +19,6 @@ open Finset
 namespace Minimality.H29.WallM
 
 variable {x : Fin 7 → ℝ³}
-
-/-- `WallMN` without the tie guard. -/
-def WallMN1T (N : NF29 x) : Prop :=
-  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-    (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 → N.h2 ≤ -N.a2 → N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0 →
-      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)) →
-          (1 + -N.a2 - N.h2) * (N.b0 - 1) + -N.b2 * (-N.a0 - N.h0) < 0
 
 theorem wallMN1T_of (N : NF29 x) (hM : WallMNT N) : WallMN1T N := wallMN_of_T N hM
 

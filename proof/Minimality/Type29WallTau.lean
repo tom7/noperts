@@ -133,15 +133,25 @@ def WallTauN {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
 
 variable {x : Fin 7 → ℝ³}
 
-theorem wallTau_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+/-- `WallTauNT`: `0 < vDG3` on the main side with `k < 1`. -/
+def WallTauNT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
+  1 < N.s →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+  N.h2 < 1 →
+    0 < vDG3 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2
+
+set_option maxHeartbeats 1600000 in
+theorem wallTau_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
     (hOS : OrdStrict.WallOrdSN N)
     (hGN : WallA185.WallGNN N)
     (hUU : WallH4U.WallUUN N)
-    (hK2S : Consolidate.WallK2SN N) :
-    WallTauN N := by
-  intro hs hq hJ htcse hm1ne hk1
+    (hK2S : Consolidate.WallK2SNT N) :
+    WallTauNT N := by
+  intro hs hq hJ hm1ne hk1
   set a := -N.a0; set b := N.b0; set h := N.h0
   set c := -N.a2; set e := -N.b2; set k := N.h2
   set s := N.s; set t := N.t
@@ -151,7 +161,7 @@ theorem wallTau_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
   have hhk : h < k := Edge34.hk_of H h1 hq
   have hha : h < a := hA.ha (by linarith only [hq]) hhk
   obtain ⟨hgn1, hgn2⟩ := hGN hs hq hJ
-  have hK : h < k * a - h * c := (hK2S hs hq hJ htcse hm1ne).1
+  have hK : h < k * a - h * c := (hK2S hs hq hJ hm1ne).1
   have hUU' : 0 ≤ (1 - t) * (a * (1 + c - k)) + s * (e * (a - h) - h * (1 + c - k)) := hUU hs hq hJ
   have hck : k < c := by
     have h1' : 0 < (s - 1) * e := mul_pos (sub_pos.2 hs) H.he
@@ -160,7 +170,7 @@ theorem wallTau_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
   have hg : 0 < 1 + c - k := by linarith only [hck]
   by_contra hv
   push Not at hv
-  -- glue as in coreRows_of
+  -- glue as in coreRows_ofT
   have hHM : k * b + h * e < a * e + b * c := by
     have := hMH hs.le (by linarith only [hq]) hhk; linarith [mul_comm b k]
   have hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h) := by
@@ -235,5 +245,17 @@ theorem wallTau_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
     rw [hfin]; exact hpos
   have := pos_of_mul_pos_right this hd0.le
   linarith only [hG, this]
+
+
+theorem wallTau_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+    (ht : N.t < 1)
+    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
+    (hOS : OrdStrict.WallOrdSN N)
+    (hGN : WallA185.WallGNN N)
+    (hUU : WallH4U.WallUUN N)
+    (hK2S : Consolidate.WallK2SN N) :
+    WallTauN N := by
+  intro hs hq hJ htcse hm1ne hk1
+  exact wallTau_ofT N hN hD ht hMH hA hOS hGN hUU (fun a b c => hK2S a b c htcse) hs hq hJ hm1ne hk1
 
 end Minimality.H29.WallTau

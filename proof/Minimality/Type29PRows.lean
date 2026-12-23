@@ -164,10 +164,10 @@ theorem row_flat (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (h
   · left; simp [sg1435, ffp]; linarith
   · left; simp [sg1435, ffp]; linarith
 
-/-- The row of 1435 at `x6 - x4 = (s - 1, t, 0)`: impossible by itself. -/
-theorem corner_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+/-- `corner_false` with `q ≤ 0`. -/
+theorem corner_false0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hs1 : 1 < s) (hn : 0 < 1 - b - h)
-    (hq : a * (1 - k) - c * (1 - h) < 0) (h7 : t * a ≤ (s - 1) * (1 - b - h)) : False := by
+    (hq : a * (1 - k) - c * (1 - h) ≤ 0) (h7 : t * a ≤ (s - 1) * (1 - b - h)) : False := by
   have h1h : 0 < 1 - h := by linarith [H.hb]
   have hs' := sub_pos.2 hs1
   have hp : 0 < b * (1 - k) + e * (1 - h) := by
@@ -175,14 +175,14 @@ theorem corner_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (
         (1 - b - h) * -(a * (1 - k) - c * (1 - h)) := by ring
     refine (mul_pos_iff_of_pos_left H.ha).1 ?_
     rw [e1]
-    exact add_pos (mul_pos h1h H.x2F3) (mul_pos hn (neg_pos.2 hq))
+    exact add_pos_of_pos_of_nonneg (mul_pos h1h H.x2F3) (mul_nonneg hn.le (neg_nonneg.2 hq))
   have f2 : 0 < (s - 1) * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) := by
     refine (mul_pos_iff_of_pos_left H.ha).1 ?_
     have e1 : a * ((s - 1) * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h))) =
         (s - 1) * ((1 - h) * (a * e + a * (1 - k) - c * (1 - b - h))) +
         ((s - 1) * (1 - b - h) - t * a) * -(a * (1 - k) - c * (1 - h)) := by ring
     rw [e1]
-    exact add_pos_of_pos_of_nonneg (mul_pos hs' (mul_pos h1h H.x2F3)) (mul_nonneg (sub_nonneg.2 h7) (neg_pos.2 hq).le)
+    exact add_pos_of_pos_of_nonneg (mul_pos hs' (mul_pos h1h H.x2F3)) (mul_nonneg (sub_nonneg.2 h7) (neg_nonneg.2 hq))
   have f0 := add_pos (mul_pos (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)) hs') (mul_pos H.x0F4 H.ht)
   have f1 := mul_pos H.hh hs'
   have f4 := mul_pos H.hk H.ht
@@ -208,10 +208,11 @@ theorem corner_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (
   have f7 : ffp a b h c e k s t (s - 1) t 0 7 = 0 := by simp [ffp]; ring
   exact absurd r (not_le.2 (sep N hOB L H le_rfl (by rw [f8]; linarith [H.hst]) (Or.inr (by rw [f8]; linarith [H.hst])) (by rw [f7, zero_mul])))
 
-/-- **Case A is impossible for `a (k - 1) < h c`.** -/
-theorem caseA_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+
+/-- `caseA_neg` with `q ≤ 0`. -/
+theorem caseA_neg0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hJ : a * (k - 1) < h * c) (hL : h < a) (hk : h ≤ k) (hs1 : 1 ≤ s)
-    (hq : a * (1 - k) - c * (1 - h) < 0) (h1 : h ≤ 1) (hD : (1 - b) * (1 + c - k) ≠ (a - h) * e)
+    (hq : a * (1 - k) - c * (1 - h) ≤ 0) (h1 : h ≤ 1) (hD : (1 - b) * (1 + c - k) ≠ (a - h) * e)
     (hZh : (1 - b) * (1 + c - k) < (a - h) * e → h < k * a - h * c) (hF4 : k * b + h * e - k + h < k * a - h * c)
     (hC : 0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫) (h05 : ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0) (h02 : ⟪x 0 - x 2, x 3 - x 4⟫ ≤ 0) : False := by
   have ha := H.ha
@@ -339,7 +340,7 @@ theorem caseA_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2
           linarith [mul_pos ht ha]
     rcases hA with hA | ⟨h1s, hn, h7⟩
     swap
-    · exact corner_false N hN hOB ha2 hb0 L H h1s hn hq h7
+    · exact corner_false0 N hN hOB ha2 hb0 L H h1s hn hq h7
     rcases lt_or_ge ((s - 1) * (1 - b - h)) (t * a) with h7 | h7
     · -- `x6 - x4` between the two rows
       have hw : 0 ≤ (s - 1) * (k * b + h * e - k + h) + t * (k * a - h * c) := by
@@ -363,6 +364,20 @@ theorem caseA_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2
       have p8 := H.x0F8
       refine absurd hA (not_le.2 (sep N hOB L H le_rfl (by rw [f8]; linarith) (Or.inr (by rw [f8]; linarith)) ?_))
       rw [f7]; exact mul_nonneg (by linarith) hC
+
+/-- The row of 1435 at `x6 - x4 = (s - 1, t, 0)`: impossible by itself. -/
+theorem corner_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hs1 : 1 < s) (hn : 0 < 1 - b - h)
+    (hq : a * (1 - k) - c * (1 - h) < 0) (h7 : t * a ≤ (s - 1) * (1 - b - h)) : False :=
+  corner_false0 N hN hOB ha2 hb0 L H hs1 hn hq.le h7
+
+/-- **Case A is impossible for `a (k - 1) < h c`.** -/
+theorem caseA_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hJ : a * (k - 1) < h * c) (hL : h < a) (hk : h ≤ k) (hs1 : 1 ≤ s)
+    (hq : a * (1 - k) - c * (1 - h) < 0) (h1 : h ≤ 1) (hD : (1 - b) * (1 + c - k) ≠ (a - h) * e)
+    (hZh : (1 - b) * (1 + c - k) < (a - h) * e → h < k * a - h * c) (hF4 : k * b + h * e - k + h < k * a - h * c)
+    (hC : 0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫) (h05 : ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0) (h02 : ⟪x 0 - x 2, x 3 - x 4⟫ ≤ 0) : False :=
+  caseA_neg0 N hN hOB ha2 hb0 L H hJ hL hk hs1 hq.le h1 hD hZh hF4 hC h05 h02
 
 /-- **Case B is impossible when the sum of its two rows separates 3 and 4.** -/
 theorem caseB_K (N : NF29 x) (hOB : OB6 x) {a b h c e k s t : ℝ}

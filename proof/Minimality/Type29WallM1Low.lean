@@ -73,7 +73,7 @@ theorem tie_alg {a b h c e k NN MM XG W LL : ℝ} (ha : 0 < a) (hha : h < a) (hh
   have hz := mul_eq_zero_of_left hm1
     ((k * a - h * c) * ((1 + c - k) * h * W - (a - h) * XG) + a * (a - h) * k * ((1 - k) * W + XG) -
       a * ((1 + c - k) * h + (a - h) * (1 - k)) * h * W)
-  nlinarith [mul_nonneg hK.le F1, mul_nonneg hlp F5, mul_nonneg (mul_nonneg hcc hh.le) F4,
+  linarith only [hz, hpos, mul_nonneg hK.le F1, mul_nonneg hlp F5, mul_nonneg (mul_nonneg hcc hh.le) F4,
     mul_nonneg (mul_nonneg hcc (sub_pos.2 hhk).le) F3, mul_nonneg hmu (neg_nonneg.2 FD)]
 
 /-- Copy of `PerpV.rimM0143_local` (private there). -/
@@ -343,7 +343,7 @@ theorem wallM1Low_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
     have : 0 ≤ (1 + c - k) * (k * (1 - b) - h * e) := by
       rw [e1, hm1, mul_zero, zero_add]; exact mul_nonneg H.he.le (by linarith)
     by_contra hc'; push Not at hc'
-    nlinarith [mul_pos hg (by linarith : 0 < h * e - k * (1 - b))]
+    linarith only [this, mul_pos hg (by linarith only [hc'] : 0 < h * e - k * (1 - b))]
   have hrowE : 0 ≤ a * ⟪x 4 - x 1, x 0 - x 5⟫ - b * ⟪x 5 - x 1, x 0 - x 5⟫ := by
     rcases rowE_tie N hN LtN H hha hg (by linarith) H.ht hg4 hm1.ge hYE with hXE | ⟨hOE', hZE⟩
     · have h1' := mul_nonneg H.ha.le hXE

@@ -711,6 +711,7 @@ theorem endgame (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 :
     have q5 := (mul_eq_zero.1 j).resolve_left (sub_ne_zero.2 hne)
     linarith
 
+set_option linter.unusedVariables false in
 /-- **Transport for `m < 1`**: the rim 1435 at `T`, the exchange, and the rim 02365 at `x5 - x1`. -/
 theorem belowB (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (G : GuardT a b h c e k s t) (R : GuardB a b h c e k s t) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))

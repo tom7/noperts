@@ -70,6 +70,13 @@ theorem wallFarS_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
     exact hF ⟨⟨hs, ht, by linarith, hhk, hA.ha (by linarith) hhk, by linarith [hHM, mul_comm N.b0 N.h2], hck, h4', by linarith, hu⟩,
       hp.2, by linarith, by linarith, h1, htie, fun _ => Or.inr ⟨hk, hc⟩, fun h => absurd h (not_le.2 o')⟩
 
+/-- `WallK2SN` without the tie guard. -/
+def WallK2SNT (N : NF29 x) : Prop :=
+  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
+          (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0 ∧
+            N.h0 * (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) < N.h2 * (-N.a0 - N.h0) * (N.h2 * -N.a0 - N.h0 * -N.a2))
+
 def WallK2SN (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
         N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧

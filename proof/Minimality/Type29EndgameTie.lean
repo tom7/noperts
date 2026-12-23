@@ -1237,6 +1237,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
   have h3_eq : x 3 = x 1 + Rlen • (vv • e1 + jj • e2 + 0 • e3') := by rw [← hZ_exp]; simp only [Z]; abel
   have h2_eq : x 2 = x 1 + Rlen • ((-uu) • e1 + (k * jj) • e2 + 0 • e3') := by rw [← hA_exp]; simp only [A]; abel
   have h0_eq : x 0 = x 1 + Rlen • (ro • e1 + (h * jj) • e2 + zO • e3') := by rw [← hO_exp]; simp only [O]; abel
+  clear_value e1 e2 e3' Rlen so rx ry jj vv uu zy ro zO W X Y Z A O R
   by_cases hk1 : 1 ≤ k
   · -- k ≥ 1: use frame (e1, e2, e3') around x 1
     exact hN.2 (coplanar_quad_isRupert (univ.image x) (x 1) e1 e2 e3' Rlen so

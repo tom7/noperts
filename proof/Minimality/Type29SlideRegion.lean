@@ -390,8 +390,9 @@ theorem region_core (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0)
   have htpos : 0 < t := by rw [L.ht]; exact N.ht
   have hLp : 0 < 1 + c - k := by linarith
   have hg0 : 0 < g := by
-    by_contra hn; push Not at hn; nlinarith [mul_nonpos_of_nonpos_of_nonneg hn hLp.le]
-  have hA1 : 1 < A := by nlinarith
+    by_contra hn; push Not at hn
+    linarith only [mul_nonpos_of_nonpos_of_nonneg hn hLp.le, hepos, heg]
+  have hA1 : 1 < A := lt_of_mul_lt_mul_left (by linarith only [hAk, hkc] : k * 1 < k * A) hkpos.le
   have hS : 0 < s + t - 1 := by linarith
   have hEk : E * k = e := by rw [hE, heg]; field_simp
   have e1P : ffp a b h c e k s t (-A) (-E) 1 1 = 0 := by rw [ffp_1]; linarith
@@ -447,7 +448,7 @@ theorem region_core (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0)
     have := T7
     rw [ffp_7, hJR] at this
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ R - 1) (sub_nonneg.2 hn)]
+    linarith only [this, mul_nonneg (by linarith only [hAR, hA1] : (0:ℝ) ≤ R - 1) (sub_nonneg.2 hn)]
   have huP : 0 < uf s t A (g * (1 + c - k) / k) := by
     have : uf s t A (g * (1 + c - k) / k) = ffp a b h c e k s t (-A) (-E) 1 8 / (s + t - 1) := by
       rw [ffp_8, ← hE]; unfold uf; congr 1; ring

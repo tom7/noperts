@@ -188,6 +188,21 @@ theorem type29_cap {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   obtain ⟨φ234, h234⟩ := hR {2, 3, 4} (by decide)
   obtain ⟨φ346, h346⟩ := hR {3, 4, 6} (by decide)
   obtain ⟨φ356, h356⟩ := hR {3, 5, 6} (by decide)
+  -- The seven facet records are built here, before the context grows (5 s each further down).
+  let F_abc : FacetFn {x 0, x 4, x 1, x 3, x 2, x 5} (x 0) (x 1) (x 2) :=
+    facetFnK φ012 _ h012 0 1 2 (by decide) (by decide) (by decide) (by decide)
+  let F_abcp : FacetFn {x 0, x 4, x 1, x 3, x 2, x 5} (x 0) (x 1) (x 5) :=
+    facetFnK φ015 _ h015 0 1 5 (by decide) (by decide) (by decide) (by decide)
+  let F_abpc : FacetFn {x 0, x 4, x 1, x 3, x 2, x 5} (x 0) (x 3) (x 2) :=
+    facetFnK φ023 _ h023 0 3 2 (by decide) (by decide) (by decide) (by decide)
+  let F_abpcp : FacetFn {x 0, x 4, x 1, x 3, x 2, x 5} (x 0) (x 3) (x 5) :=
+    facetFnK φ035 _ h035 0 3 5 (by decide) (by decide) (by decide) (by decide)
+  let F_apbc : FacetFn {x 0, x 4, x 1, x 3, x 2, x 5} (x 4) (x 1) (x 2) :=
+    facetFnK φ124 _ h124 4 1 2 (by decide) (by decide) (by decide) (by decide)
+  let F_apbcp : FacetFn {x 0, x 4, x 1, x 3, x 2, x 5} (x 4) (x 1) (x 5) :=
+    facetFnK φQ _ hQ 4 1 5 (by decide) (by decide) (by decide) (by decide)
+  let F_apbpc : FacetFn {x 0, x 4, x 1, x 3, x 2, x 5} (x 4) (x 3) (x 2) :=
+    facetFnK φ234 _ h234 4 3 2 (by decide) (by decide) (by decide) (by decide)
   -- `0, 6` and `2, 6` on opposite sides of `345`
   have s035 := facet_same_sign φ035 ((h035 0).1 (by decide)) ((h035 3).1 (by decide))
     ((h035 5).1 (by decide)) (nc 0 3 5 (by decide) (by decide) (by decide))
@@ -310,19 +325,21 @@ theorem type29_cap {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   have q1 : -D x 3 4 5 1 * D x 3 4 5 1 < 0 := by
     have := mul_self_pos.mpr d1; linarith
   have q2 : -D x 3 4 5 1 * D x 3 4 5 2 < 0 := same_side psi26 psi16
+  let F_apbpcp : FacetFn {x 0, x 4, x 1, x 3, x 2, x 5} (x 4) (x 3) (x 5) :=
+    facetFn345 (-D x 3 4 5 1) q0 q1 q2
   let F : OctFacets (x 0) (x 4) (x 1) (x 3) (x 2) (x 5) :=
     { nodup := by
         have : [x 0, x 4, x 1, x 3, x 2, x 5] = [0, 4, 1, 3, 2, 5].map x := rfl
         rw [this]
         exact (List.nodup_map_iff hx).mpr (by decide)
-      abc := facetFnK φ012 _ h012 0 1 2 (by decide) (by decide) (by decide) (by decide)
-      abc' := facetFnK φ015 _ h015 0 1 5 (by decide) (by decide) (by decide) (by decide)
-      ab'c := facetFnK φ023 _ h023 0 3 2 (by decide) (by decide) (by decide) (by decide)
-      ab'c' := facetFnK φ035 _ h035 0 3 5 (by decide) (by decide) (by decide) (by decide)
-      a'bc := facetFnK φ124 _ h124 4 1 2 (by decide) (by decide) (by decide) (by decide)
-      a'bc' := facetFnK φQ _ hQ 4 1 5 (by decide) (by decide) (by decide) (by decide)
-      a'b'c := facetFnK φ234 _ h234 4 3 2 (by decide) (by decide) (by decide) (by decide)
-      a'b'c' := facetFn345 (-D x 3 4 5 1) q0 q1 q2 }
+      abc := F_abc
+      abc' := F_abcp
+      ab'c := F_abpc
+      ab'c' := F_abpcp
+      a'bc := F_apbc
+      a'bc' := F_apbcp
+      a'b'c := F_apbpc
+      a'b'c' := F_apbpcp }
   refine ⟨F, ⟨(hQ 6).1 (by decide), ?_, (h012 6).2 (by decide), (h015 6).2 (by decide),
     (h023 6).2 (by decide), (h035 6).2 (by decide), (h124 6).2 (by decide),
     (h234 6).2 (by decide)⟩⟩

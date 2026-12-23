@@ -52,6 +52,13 @@ def WallMN (N : NF29 x) : Prop :=
         N.t * -N.a2 ≠ N.s * -N.b2 →
           (1 + -N.a2 - N.h2) * (N.b0 - 1) + -N.b2 * (-N.a0 - N.h0) < 0
 
+/-- `WallMN` without the tie guard. -/
+def WallMN1T (N : NF29 x) : Prop :=
+  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 → N.h2 ≤ -N.a2 → N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0 →
+      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)) →
+          (1 + -N.a2 - N.h2) * (N.b0 - 1) + -N.b2 * (-N.a0 - N.h0) < 0
+
 theorem wallM_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hTr : ¬ Transport.RegionTrN N) (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hO : WallOrdN N) : WallMN N := by
   intro hs hq hJ hm1 hck h4 hu htie

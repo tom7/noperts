@@ -654,27 +654,26 @@ lemma ti_norm {A B YY : ℝ} (hY : 0 < YY) (h : A * YY ≤ B * YY) : A ≤ B := 
 
 variable {x : Fin 7 → ℝ³}
 
-set_option maxHeartbeats 350000 in
-/-- **`tailInputs_of`**: on the main side, off both ties, with `1 < s` and `k < 1`, the A203 §1a reduced inputs
+set_option maxHeartbeats 8000000 in
+/-- **`tailInputs_ofT`**: on the main side, off both ties, with `1 < s` and `k < 1`, the A203 §1a reduced inputs
 hold with `θ = g l / k`, `z = 1/g` (`g = 1+c-k`, `l = h/(a-h)`), `r = (s-1) l`. -/
-theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+theorem tailInputs_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
-    (hGN : WallA185.WallGNN N) (h14 : WallA185.Wall14NN N) (hK2S : Consolidate.WallK2SN N)
-    (hWM : WallM.WallMN N) (hUU : WallH4U.WallUUN N) (hCR : CoreRows.CoreRowsN N)
-    (hPV : PerpV.WallPerpVN N) (hTau : WallTau.WallTauN N) (hQR : WallQuadRow.WallQuadRowN N)
+    (hGN : WallA185.WallGNN N) (h14 : WallA185.Wall14NN N) (hK2S : Consolidate.WallK2SNT N)
+    (hWM : WallM.WallMN1T N) (hUU : WallH4U.WallUUN N) (hCR : CoreRows.CoreRowsNT N)
+    (hPV : PerpV.WallPerpVNT N) (hTau : WallTau.WallTauNT N) (hQR : WallQuadRow.WallQuadRowNT N)
     (hs : 1 < N.s)
     (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0)
     (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
-    (htcse : N.t * -N.a2 ≠ N.s * -N.b2)
     (hm1ne : (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2)
     (hk1 : N.h2 < 1) :
     ∃ T v y ζ r, ThetaTails.TailInputs N.h2
       ((1 + -N.a2 - N.h2) * (N.h0 / (-N.a0 - N.h0)) / N.h2) (1 / (1 + -N.a2 - N.h2)) N.h0 T v y ζ r := by
-  obtain ⟨c1, c2, c3, c4, c5, c6, -, c8, c9, -, c11, c12, c13, -⟩ := hCR hs hq hJ htcse hm1ne
-  obtain ⟨-, p2, -, -⟩ := hPV hs hq hJ htcse hm1ne
-  have QR := hQR hs hq hJ htcse hm1ne
-  have htauv := hTau hs hq hJ htcse hm1ne hk1
+  obtain ⟨c1, c2, c3, c4, c5, c6, -, c8, c9, -, c11, c12, c13, -⟩ := hCR hs hq hJ hm1ne
+  obtain ⟨-, p2, -, -⟩ := hPV hs hq hJ hm1ne
+  have QR := hQR hs hq hJ hm1ne
+  have htauv := hTau hs hq hJ hm1ne hk1
   have hOB : ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0 := hD.hOB.2.2
   set a := -N.a0 with ha_def; set b := N.b0 with hb_def; set h := N.h0 with hh_def
   set c := -N.a2 with hc_def; set e := -N.b2 with he_def; set k := N.h2 with hk_def
@@ -685,7 +684,7 @@ theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDo
   have hhk : h < k := Edge34.hk_of H h1 hq
   have hha : h < a := hA.ha (by linarith only [hq]) hhk
   obtain ⟨hgn1, hgn2⟩ := hGN hs hq hJ
-  obtain ⟨hK, hK2⟩ := hK2S hs hq hJ htcse hm1ne
+  obtain ⟨hK, hK2⟩ := hK2S hs hq hJ hm1ne
   obtain ⟨hKb, -, -⟩ := hK2 hk1
   have hck : k < c := by
     have h1' : 0 < (s - 1) * e := mul_pos (sub_pos.2 hs) H.he
@@ -698,7 +697,7 @@ theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDo
     have := hOS hs.le hq hJ; linarith
   have hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 := WallGN.CP_nonpos N hN hD.hOB LtN H hs hhk hha hHM hordS
   have h4' : h * (1 + c) ≤ k * a := by linarith only [hK, H.hh]
-  have hδ := hWM hs hq hJ hm1ne hck.le h4' (hUU hs hq hJ) htcse
+  have hδ := hWM hs hq hJ hm1ne hck.le h4' (hUU hs hq hJ)
   have hba : b < a := by
     have : k * b < k * a := by linarith [mul_pos H.hh H.he, mul_pos H.hh H.hc]
     exact lt_of_mul_lt_mul_left this H.hk.le
@@ -967,6 +966,26 @@ theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDo
   refine ⟨T, v, y, ζ, (s - 1) * l, ?_⟩
   have e2 : l / ((1 + c - k) * l) = 1 / (1 + c - k) := by field_simp
   rw [e2] at hTI; rw [← hl]; exact hTI
+
+/-- **`tailInputs_of`**: on the main side, off both ties, with `1 < s` and `k < 1`, the A203 §1a reduced inputs
+hold with `θ = g l / k`, `z = 1/g` (`g = 1+c-k`, `l = h/(a-h)`), `r = (s-1) l`. -/
+theorem tailInputs_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+    (ht : N.t < 1)
+    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
+    (hGN : WallA185.WallGNN N) (h14 : WallA185.Wall14NN N) (hK2S : Consolidate.WallK2SN N)
+    (hWM : WallM.WallMN N) (hUU : WallH4U.WallUUN N) (hCR : CoreRows.CoreRowsN N)
+    (hPV : PerpV.WallPerpVN N) (hTau : WallTau.WallTauN N) (hQR : WallQuadRow.WallQuadRowN N)
+    (hs : 1 < N.s)
+    (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0)
+    (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
+    (htcse : N.t * -N.a2 ≠ N.s * -N.b2)
+    (hm1ne : (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2)
+    (hk1 : N.h2 < 1) :
+    ∃ T v y ζ r, ThetaTails.TailInputs N.h2
+      ((1 + -N.a2 - N.h2) * (N.h0 / (-N.a0 - N.h0)) / N.h2) (1 / (1 + -N.a2 - N.h2)) N.h0 T v y ζ r :=
+  tailInputs_ofT N hN hD ht hMH hA hOS hGN h14 (fun a b c => hK2S a b c htcse)
+    (fun a b c d e f g => hWM a b c d e f g htcse) hUU (fun a b c => hCR a b c htcse)
+    (fun a b c => hPV a b c htcse) (fun a b c => hTau a b c htcse) (fun a b c => hQR a b c htcse) hs hq hJ hm1ne hk1
 
 end geom
 
